@@ -1,0 +1,200 @@
+/************************************************************************
+'*  ファイル名: tjf010.css
+'*  機能概要　: 固有スタイルシート
+'*  備考　　　:
+'*  更新履歴　: Rev.11.11.18 新規作成 by 田坂
+'*  　　　　　: Rev.12.6.15  出力パターンの追加、受注内容の画面表示 by 神田
+'*	 　　　　 : Rev 12.9.19  発注コメント機能追加 by tamura
+'*	 　　　　 : Rev 13.12.5  複数便、ﾋﾟｯｷﾝｸﾞ日検索対応 by 内田
+'***********************************************************************/
+.doyoubi
+{
+	background:-webkit-gradient(linear, left top, left bottom, from(#4169E1), to(#0000FF));
+    filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#4169E1,EndColorStr=#0000FF);
+}
+.kyuujitu
+{
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffdab9), to(#ff0000));
+    filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffdab9,EndColorStr=#ff0000);
+}
+.forMessage
+{
+    vertical-align: bottom;
+}
+td.tdDenInfoHeader {
+    padding:0px;
+    width: 100%;
+    font-size: 8pt;
+    color: blue;
+}
+
+td.tdDenInfoField {
+    padding-left:5px;
+    width: 100%;
+    font-size: 12pt;
+}
+
+.kigyou_header_Color
+{
+    background: -webkit-gradient(linear, left top, left bottom, from(#2fa84f), to(#00c000));
+}
+
+.cell_field_HattyuComment_Disable
+{
+	background:-webkit-gradient(linear, left top, left bottom, from(#dcdcdc), to(#A9AAA1));
+    filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#dcdcdc,EndColorStr=#A9AAA1);
+}
+
+div.divCommandLock {
+	background-color: white;
+	position: fixed;
+	top: 0px;
+	left: 0px;
+	margin-top:0px;
+	 
+	/* IEのposition:fixedを実現 */
+	position: expression('absolute');
+	top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+}
+/********************************
+  発注コメント項目のcss(明細用)
+*********************************/
+.TdHattyuCommentTitle{
+    padding-left:5px;
+    width: 100%;
+    height: 28px;
+    font-size: 11pt;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:-webkit-gradient(linear, left top, left bottom, from(#a0d8ef), to(#2ca9e1));
+	filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#a0d8ef,EndColorStr=#2ca9e1);
+}
+.TdHattyuCommentMeisai{
+	padding: 5px 5px 5px 5px;
+	height: 28px;
+	border: 1px #bbbbbb solid;
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffffff), to(#d2f4fa));
+	filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffff,EndColorStr=#d2f4fa);
+}
+/************************
+  radiusのcss
+*************************/
+td.td_radius_TopLeft{
+	-webkit-border-top-left-radius: 8px;
+}
+td.td_radius_TopRight{
+	-webkit-border-top-right-radius: 8px;
+}
+
+td.td_radius_BottomLeft{
+	-webkit-border-bottom-left-radius: 8px;
+}
+td.td_radius_BottomRight{
+	-webkit-border-bottom-right-radius: 8px;
+}
+
+/************************
+  ヘッダー情報tableのcss
+*************************/
+.divPdfMeisaiFrame {
+	background-color:white;
+}
+
+.tblPdfMeisaiHeaderInfo {
+	display: inline;
+	vertical-align: top;
+}
+
+/************************
+  食材単位tableのcss
+*************************/
+.tbl_ShokuzaiMeisai {
+	width: 800px;
+}
+
+.tbl_ShokuzaiMeisai_1 {
+	width: 850px;
+}
+
+.tbl_ShokuzaiMeisai_2 {
+	width: 950px;
+}
+.tbl_ShokuzaiMeisai_2_1 {
+	width: 1030px;
+}
+/************************
+  食材単位tableのcss(スマホ・タブレット)
+*************************/
+.tbl_ShokuzaiMeisai_Tablet {
+	width: 100%;
+}
+
+/************************
+  ヘッダーのcss
+*************************/
+td.cell_headerSub {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+
+	color: white;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#69b076, #007b43);
+	background:-webkit-gradient(linear, left top, left bottom, from(#69b076), to(#007b43));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#69b076,EndColorStr=#007b43);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#69b076,EndColorStr=#007b43)";
+}
+
+/************************
+  ヘッダーサブ1の背景色
+*************************/
+td.tdSubHeaderColor_1{
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(mediumseagreen, #00947a);
+	background:-webkit-gradient(linear, left top, left bottom, from(mediumseagreen), to(#00947a));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=mediumseagreen,EndColorStr=#00947a);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=mediumseagreen,EndColorStr=#00947a)";
+}
+
+/************************
+  ヘッダーサブ2の背景色
+*************************/
+td.tdSubHeaderColor_2{
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(lightgreen, #65ab31);
+	background:-webkit-gradient(linear, left top, left bottom, from(lightgreen), to(#65ab31));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=lightgreen,EndColorStr=#65ab31);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=lightgreen,EndColorStr=#65ab31)";
+}
+
+/************************
+  スマホ・フォント
+*************************/
+td.tdInfoHeader {
+	padding:0px;
+	width: 100%;
+	font-size: 8pt;
+	text-align: left;
+	color: blue;
+}
+
+td.tdInfoField {
+	padding-left:5px;
+	width: 100%;
+	font-size: 12pt;
+	text-align: left;
+}
+.disabledSwitchFont {
+	POSITION:absolute;
+	top:5px;
+	left:8px;
+	-webkit-transform:rotate(-90deg);
+}

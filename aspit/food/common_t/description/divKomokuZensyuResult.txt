@@ -1,0 +1,17 @@
+<div style="width:500px;height:120px;">
+	<input type="hidden" class="LayerHeight" value="120">
+    <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+    <div class="divTitleBox1 divTitleBox1_th">
+        <div class="divTitleBox2 divTitleBox2_th">
+            <div class="divTitleBox3">「前週実績」の説明</div>
+        </div>
+    </div>
+    <div class="divDescriptionFrame" style="margin-top: 10px;">
+        前週同曜日の発注実績
+    </div>
+    <div style="margin-top: 10px; color:red; font-size:11px; line-height:13px;">
+        ※本部専用機能である「発注基本マスタ」にある「発注入力項目制御設定」で本項目を非表示にすると<br/>
+        &emsp;検索実行から当画面が表示されるまでの時間が早くなります。<br/>
+        ※ご利用の環境やネットワークの負荷状況によっては、早くならないケースがございますのでご了承ください。
+    </div>
+</div>

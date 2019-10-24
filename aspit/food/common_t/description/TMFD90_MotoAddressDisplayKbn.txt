@@ -1,0 +1,27 @@
+<div style="width:800px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「請求元住所表示区分」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		請求書に請求元として自社の住所情報を表示するか、しないかの設定です。<br /><br />
+		 ・表示する<br />
+                　 …[郵便番号][住所１][住所２]に表示されている情報を表示します。<br />
+	　　　　　＜ラベル表示＞<br />
+	　　　　　　取引設定マスタの基本設定の登録情報が表示されます。<br />
+	　　　　　　「編集」を押すと住所情報の編集が可能です。<br />
+	　　　　　＜補足事項＞<br />
+	　　　　　　※基本設定の情報が更新された場合、ラベル表示は連動して更新されます。<br />
+	　　　　　　※現在画面表示されている外食企業に対してのみ住所情報を変更する場合は「編集」を押して住所情報を入力してください。<br />
+	　　　　　　※営業所を指定して出力する場合、[営業所指定出力時設定]が「営業所情報を表示する」設定であれば<br />
+	　　　　　　　「営業所情報設定」で設定されている営業所の住所情報を表示します。<br /><br />
+		 ・表示しない<br />
+                　 …請求書に請求先の住所情報を表示しません。(初期値)
+	</div>
+</div>

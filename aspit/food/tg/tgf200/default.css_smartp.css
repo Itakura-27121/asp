@@ -1,0 +1,375 @@
+body {
+    padding: 0px;
+    margin: 0px;
+    border: 0px;
+    background-image: url("../../../food/common_t/images/background/smartphone.jpg");
+    background-attachment: fixed;
+    font-family: 'ArialMT';
+    font-size: 12pt;
+    -webkit-text-size-adjust: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    word-break: break-all;
+}
+table {
+    border-collapse:separate;
+    border-spacing:0;
+}
+
+tr {
+    font-size: 12pt;
+    font-family: 'ArialMT';
+}
+td {
+    font-size: 12pt;
+    font-family: 'ArialMT';
+}
+
+ul, ol, li {
+    margin: 0px;
+    padding: 0px;
+    list-style: none;
+}
+
+/***********************************************************************
+ スマートフォン向けのスタイル
+    #header             : 画面ヘッダ部
+    #wrapper            : 画面メイン部１
+    #scroller           : 画面メイン部２
+    #footer             : 画面フッタ部
+    #divKensaku         : 検索部
+    table.tbl_radius    : 角丸
+    table.tbl_shadow    : 影をつける
+    table.tbl_border    : 線を引く
+    table.tbl_meisai    : 明細テーブル用class
+    tr.cell_searchtitle : 検索条件タイトル
+    .cell_header        : 明細ヘッダ項目        ※paddingと高さを変える
+    .cell_header_search : 明細検索用ヘッダ項目  ※paddingと高さを変える
+    .cell_field         : 明細フィールド値項目  ※paddingと高さを変える
+*/
+#header {
+    position:fixed;
+    z-index: 3;
+    top:     0px;
+    left:    0px;
+    width:   100%;
+    height:  42px;
+    padding: 0px;
+    vertical-align: middle;
+    background:linear-gradient(to bottom, #666666, #000000);
+    background:-webkit-gradient(linear, center top, center bottom, from(#666666), to(#000000));
+    background:-moz-linear-gradient(#666666, #000000);
+}
+#wrapper {
+    z-index:  1;
+    width:    100%;
+    overflow: auto;
+}
+#scroller {
+    z-index:  2;
+    width:    100%;
+    padding:  0px;
+    -webkit-tap-highlight-color:rgba(0,0,0,0);
+}
+#footer {
+    position:fixed;
+    z-index: 3;
+    bottom:  0px;
+    left:    0px;
+    width:   100%;
+    height:  35px;
+    padding: 0px;
+    vertical-align: middle;
+    background:linear-gradient(to bottom, #666666, #000000);
+    background:-webkit-gradient(linear, center top, center bottom, from(#666666), to(#000000));
+    background:-moz-linear-gradient(#666666, #000000);
+}
+#divKensaku {
+    border-style: none;
+}
+
+/*角丸用CSSココカラ*/
+table.tbl_radius{
+    -webkit-border-radius: 8px;
+    border-radius: 8px;
+}
+table.tbl_radius>tbody>tr:first-child>td:first-child{
+    -webkit-border-top-left-radius: 8px;
+    border-top-left-radius: 8px;
+}
+table.tbl_radius>tbody>tr:first-child>td:last-child {
+    -webkit-border-top-right-radius: 8px;
+    border-top-right-radius: 8px;
+}
+table.tbl_radius>tbody>tr:last-child >td:first-child{
+    -webkit-border-bottom-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+table.tbl_radius>tbody>tr:last-child >td:last-child {
+    -webkit-border-bottom-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+/*角丸用CSSココマデ*/
+
+table.tbl_shadow{
+    -webkit-box-shadow: 3px 3px 3px gray;
+    box-shadow: 3px 3px 3px gray;
+}
+
+table.tbl_border {
+}
+table.tbl_border>tbody>tr>td{
+    border: 1px #bbbbbb solid;
+}
+table.tbl_meisai {
+    width           : 98%;
+    margin-bottom   : 3px;
+    border          : 1px #696969 solid;
+    background      : -webkit-gradient(linear, center top, center bottom, from(#fffff0), to(#ffe4e1));
+}
+table.tbl_discon {
+    width           : 98%;
+    margin-bottom   : 3px;
+    border          : 1px #696969 solid;
+    background      : -webkit-gradient(linear, center top, center bottom, from(#a0a0a0), to(#a0a0a0));
+}
+
+tr.cell_searchtitle {
+    height: 45px;
+    background: -webkit-gradient(linear, left top, left bottom, from(floralwhite), to(#ffccd4));
+    font-weight: bold;
+    text-align: center;
+    text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
+}
+.cell_header {
+    padding: 0px 5px 0px 5px;
+    height: 50px;
+}
+.cell_header_search {
+    padding: 0px 5px 0px 5px;
+    height: 50px;
+}
+.cell_field {
+    padding: 0px 5px 0px 5px;
+    height: 50px;
+}
+
+/***********************************************************************
+ 画面ヘッダ部(固定エリア)
+    div.divArrowBtn         : 領域共通
+    #divArrowBtnTop         : 領域(トップ)
+    #divArrowBtnMenu        : 領域(メニュー)
+    #divArrowBtnTop         : 領域(戻る)
+    span.arrowBtn           : ボタン文字
+*/
+div.divArrowBtn {
+    height  : 36px;
+    position: relative;
+    top     : 0px;
+    left    : 0px
+}
+#divArrowBtnTop {
+    width   : 55px;
+}
+#divArrowBtnMenu {
+    width   : 75px;
+}
+#divArrowBtnBack {
+    width   : 60px;
+}
+span.arrowbtn {
+    position: absolute;
+    padding : 5px 0px 5px 5px;
+    top     : 3px;
+    left    : 10px;
+    color   : #000080;
+    font-size   : 10pt;
+    font-weight : bold;
+    text-shadow : 1px 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/***********************************************************************
+ 画面フッタ部(固定エリア)
+    #imgPagePrev_Footer     : 前のデータボタン
+    #idPageNumber_Footer    : ページ番号
+    #imgPageNext_Footer     : 次のデータボタン
+    input.btnPageChange     : ページ遷移ボタン
+*/
+#idPageNumber_Footer {
+    font-size   : 14pt;
+    color       : white;
+}
+input.btnPageChange {
+    font-size       : 11pt;
+    text-align      : center;
+    width           : 100px;
+    background-color: gray;
+    visibility      : hidden;
+}
+
+/***********************************************************************
+ ボタン
+    table.tblSearchBtn  : 検索テーブルボタン
+    table.tblSubmitBtn  : 更新テーブルボタン
+    button.disabledSwitchBtn    : 表示切替ボタン
+    input.btnPlus               : ＋ボタン
+    input.btnMinus              : －ボタン
+*/
+table.tblSearchBtn {
+    height      : 45px;
+    padding     : 0px 5px 0px 5px;
+    border      : 1px gray solid;
+    white-space : nowrap;
+    -webkit-border-radius : 4px;
+    border-radius : 4px;
+    background : -webkit-gradient(linear, center top, center bottom, from(navajowhite), to(orange));
+}
+table.tblSearchBtn img{
+    width       : 24px;
+    height      : 24px;
+}
+
+table.tblSubmitBtn {
+    width       : 80px;
+    height      : 36px;
+    border      : 1px gray solid;
+    font-weight : bold;
+    text-shadow : -1px -1px 0 rgba(0, 0, 0, 0.5);
+    color       : white;
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
+    background: -webkit-gradient(linear, left top, left bottom, from(#ffddbb), color-stop(0.5, #ff7755), color-stop(0.5, #ff6644), to(#ff3311));
+}
+button.disabledSwitchBtn {
+    position    : relative;
+    top         : 1px;
+    width       : 30px;
+    height      : 25px;
+    font-size   : 8pt;
+    text-shadow : -1px -1px 0 rgba(0, 0, 0, 0.5);
+    color       : white;
+    -webkit-appearance: none;
+    -webkit-border-radius: 6px;
+    border-radius: 6px;
+    background: -webkit-gradient(linear, left top, left bottom, from(#1e90ff), to(#191970));
+}
+button.disabledSwitchBtn span {
+    -webkit-transform: rotate(-90deg);
+    display: block;
+    font-size: 7pt;
+}
+input.btnPlus {
+    height      : 33px;
+    font-size   : 12pt;
+    font-weight : bold;
+    color       : #228b22;
+}
+input.btnMinus {
+    height      : 33px;
+    font-size   : 12pt;
+    font-weight : bold;
+    color       : #ff0000;
+}
+
+
+/***********************************************************************
+ 詳細説明部
+*/
+table.tblDetailInfo {
+    display         : none;
+    width           : 100%;
+    border-top-width: 1px;
+    border-top-style: solid;
+}
+
+/***********************************************************************
+ レイヤー用CSS
+    divTanaCalendarLayer        : 棚卸カレンダーレイヤ
+*/
+#divTanaCalendarLayer {
+    background-color:white;
+    width:auto;
+    height:auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+
+
+/***********************************************************************
+ Ajax用CSS
+    imgAjaxWait           : AjaxWait画像
+    idAjaxWaitBlock       : Wait中操作のブロックレイヤー
+
+*/
+
+#imgAjaxWait {
+    z-index:60;
+    position:absolute;
+    top:50%;
+    left:50%;
+    margin-top:-5px;
+    margin-left:-5px;
+    display:none;
+}
+#idAjaxWaitBlock {
+    z-index:50;
+    position:absolute;
+    top:0px; left:0px;
+    width:100%;
+    height:100%;
+    display:none;
+    background-color:black;
+    opacity:0.4;
+}
+
+
+/***********************************************************************
+ その他
+
+*/
+select.MultipleSelectBox {
+    width:300px;
+}
+
+img.CommandButton {
+    display:none;
+}
+
+input {
+    vertical-align: middle;
+}
+select {
+    vertical-align: middle;
+}
+img.imgCalender {
+    vertical-align: middle;
+}
+div.wrapTxtCodeFrom {
+}
+div.wrapTxtCodeTo {
+}
+
+input.txtCode {
+}
+textarea.txtCode {
+    width: 110px;
+    height: 57px;
+}
+input.txtName {
+    width: 70%;
+}
+#idWarningCount, #idErrorCount {
+    font-size: 18pt;
+}
+span.isWarning {
+    font-weight: bold;
+    color: blue;
+}
+span.isError {
+    font-weight: bold;
+    color: red;
+}
+/* txtAlphabetを上書き */
+input.txtAlphabet {
+    text-align: left;
+}

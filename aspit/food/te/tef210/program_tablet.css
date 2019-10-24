@@ -1,0 +1,266 @@
+html {
+    height: 100%;
+}
+body {
+    height: 100%;
+    background: url(null) fixed;
+}
+
+div.divCommandLock {
+    background-color: white;
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    height: 88px;
+    margin-top:0px;
+}
+
+div.divMain {
+    margin-bottom:40px;
+}
+div.divMeisaiMain {
+    margin-top:5px;
+    width:850px;
+}
+
+/***********************************************************************
+ レイヤー用CSS
+    idShiftOfDayLayer     : シフト時間設定レイヤ
+*/
+#idShiftOfDayLayer {
+    background-color:white;
+    width: 800px;
+    height: auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+
+/***********************************************************************
+ 検索画面領域用CSS
+*/
+span.TargetKikanArea {
+    display: none;
+}
+.cell_header_sub {
+    background:linear-gradient(to bottom, #99e0a6, #30ab73);
+    background:-webkit-gradient(linear, left top, left bottom, from(#99e0a6), to(#30ab73));
+    background:-moz-linear-gradient(#99e0a6, #30ab73);
+}
+
+/***********************************************************************
+ 明細画面フィールド用CSS
+    cell_refer     : 勤務設定・申請データ、複写
+    cell_modified  : 未更新データ（更新ボタンで反映）
+    cell_disabled  : 編集不可データ（入社前or退職済）
+*/
+.cell_bar {
+    height: 25px;
+    border: 0px;
+    background:linear-gradient(to bottom, #008020, #004020);
+    background:-webkit-gradient(linear, left top, left bottom, from(#008020), to(#004020));
+    background:-moz-linear-gradient(#008020, #004020);
+}
+.cell_refer {
+    padding: 0px 5px 0px 5px;
+    height: 28px;
+    vertical-align: middle;
+    color: black;
+    border: 1px #bbbbbb solid;
+    background-color: #92d050;
+}
+.cell_modified {
+    padding: 0px 5px 0px 5px;
+    height: 28px;
+    vertical-align: middle;
+    color: black;
+    border: 1px #bbbbbb solid;
+    background-color: #ffb3b3;
+}
+.cell_disabled {
+    padding: 0px 5px 0px 5px;
+    height: 28px;
+    vertical-align: middle;
+    color: black;
+    border: 1px #bbbbbb solid;
+    background-color: gray;
+}
+/***********************************************************************
+ タブレットではSuperTable用CSS無し
+*/
+/***********************************************************************
+ 明細画面セルサイズ設定用CSS
+*/
+td.cell_TotalInfo {
+    width: 60px;
+    text-align: right;
+}
+#tblMeisaiMinimizeHeader {
+    width:912px;
+    margin-right:224px;
+}
+table.tblMeisaiLeft {
+    width: 300px;
+}
+
+td.cell_PatternHeader {
+    width: 200px;
+    height: 22px;
+}
+td.cell_PatternMeisai {
+    width: 90px;
+    height: 22px;
+}
+
+td.cell_DataHeaderLeft {
+    height: 56px;
+}
+td.cell_jugyoin {
+    height: 40px;
+}
+td.cell_Date {
+    width: 90px;
+}
+td.cell_DataRight {
+    width: 90px;
+}
+
+td.cell_JugyoinKubun {
+    position: relative;
+    padding: 0px;
+    width: 30px;
+}
+td.cell_JugyoinCodeData {
+    width: 50px;
+}
+td.cell_JugyoinCode {
+    position: relative;
+    padding: 0px;
+    width: 60px;
+}
+td.cell_JugyoinName {
+}
+td.cell_Nenshosha {
+    position: relative;
+    padding: 0px;
+    width: 50px;
+}
+td.cell_KanriKubun {
+    position: relative;
+    padding: 0px;
+    width: 182px;
+}
+td.cell_ShiftRank {
+    position: relative;
+    padding: 0px;
+    width: 40px;
+}
+td.cell_Hyouka {
+    position: relative;
+    padding: 0px;
+    width: 75px;
+}
+td.cell_JugyoinWorkTime {
+    width: 50px;
+}
+td.cell_CheckAll {
+    width: 30px;
+}
+td.cell_ShiftPattenData {
+    padding: 0px;
+}
+img.imgCloseMeisai {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+}
+span.linkShiftPatten {
+    cursor:pointer;
+    color:blue;
+}
+span.smallApply {
+    font-size: 8pt;
+    vertical-align; top;
+}
+
+/***********************************************************************
+ Ajax用CSS
+    imgAjaxWait           : AjaxWait画像
+    idAjaxWaitBlock       : Wait中操作のブロックレイヤー
+
+*/
+
+#imgAjaxWait {
+    z-index:60;
+    position:absolute;
+    top:50%;
+    left:50%;
+    margin-top:-5px;
+    margin-left:-5px;
+    display:none;
+}
+#idAjaxWaitBlock {
+    z-index:50;
+    position:absolute;
+    top:0px; left:0px;
+    width:100%;
+    height:100%;
+    display:none;
+    background-color:black;
+    opacity:0.4;
+}
+
+
+/***********************************************************************
+ その他
+
+*/
+
+select.MultipleSelectBox {
+    width:300px;
+}
+
+img.CommandButton {
+    display:none;
+}
+
+input {
+    vertical-align: middle;
+}
+select {
+    vertical-align: middle;
+}
+img.imgCalender {
+    vertical-align: middle;
+}
+input.hasError {
+    background-color: pink;
+    border-color: red;
+}
+span.hasError {
+    color: red;
+}
+/*
+ 明細ヘッダ項目（日曜日）
+*/
+.cell_header_Sun {
+    padding: 0px 5px 0px 5px;
+    vertical-align: middle;
+    color: white;
+    border: 1px #bbbbbb solid;
+    background:linear-gradient(to bottom, #ff7f50, #bf0000);
+    background:-webkit-gradient(linear, left top, left bottom, from(#ff7f50), to(#bf0000));
+    background:-moz-linear-gradient(#ff7f50, #bf0000);
+}
+
+/*
+ 明細ヘッダ項目（土曜日）
+*/
+.cell_header_Sat {
+    padding: 0px 5px 0px 5px;
+    vertical-align: middle;
+    color: white;
+    border: 1px #bbbbbb solid;
+    background:linear-gradient(to bottom, #3366FF, #0039e5);
+    background:-webkit-gradient(linear, left top, left bottom, from(#3366FF), to(#0039e5));
+    background:-moz-linear-gradient(#3366FF, #0039e5);
+}

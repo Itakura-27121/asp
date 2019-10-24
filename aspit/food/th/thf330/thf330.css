@@ -1,0 +1,31 @@
+/************************************************************************
+'*	ファイル名		: thf330.css
+'*	機能概要		: 卸在庫実績ダウンロード固有スタイルシート
+'*	備考			:
+'*	更新履歴		: Rev 11.11.16  新規作成 by 吉村
+'************************************************************************/
+div.div_sub_title {
+	height: 35px;
+	margin: 5px;
+	font-size: 15pt;
+}
+div.div_sub_title_item {
+	float: left;
+	margin: 1px 2px;
+}
+img.img_tree_icon {
+	width: 15px;
+	height: 15px;
+	margin: 5px 1px;
+}
+td.cell_button {
+	padding-top: 3px;
+}
+
+/*
+ ダウンロード条件入力画面
+*/
+.cell_header_noborder {
+	border-top: 0px #bbbbbb solid;
+	border-bottom: 0px #bbbbbb solid;
+}

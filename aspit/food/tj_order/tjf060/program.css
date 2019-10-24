@@ -1,0 +1,265 @@
+body {
+	background: url(null) fixed;
+}
+
+div.divCommandLock {
+	background-color: white;
+	position: fixed;
+	top: 0px;
+	left: 0px;
+	margin-top:0px;
+	 
+	/* IEのposition:fixedを実現 */
+	position: expression('absolute');
+	top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+}
+
+div.divMain {
+	margin-bottom:40px;
+}
+div.divMeisaiMain {
+	margin-top:5px;
+	width:850px;
+}
+
+/***********************************************************************
+ レイヤー用CSS
+	idMeisaiTestLayer  : 明細テストレイヤー
+*/
+#idKensakuLayer {
+	background-color:white;
+	width:550px;
+	height:auto;
+	padding: 20 20 20 20;
+	text-align:left;
+}
+
+/***********************************************************************
+ Ajax用CSS
+	imgAjaxWait           : AjaxWait画像
+	idAjaxWaitBlock       : Wait中操作のブロックレイヤー
+	idAjaxWaitBlockIFrame : Wait中操作のブロックレイヤー(IE用)
+
+*/
+
+#imgAjaxWait {
+	z-index:60;
+	position:absolute;
+	top:50%;
+	left:50%;
+	margin-top:-5px;
+	margin-left:-5px;
+	display:none;
+}
+#idAjaxWaitBlock {
+	z-index:50;
+	position:absolute;
+	top:0px; left:0px;
+	width:100%;
+	height:100%;
+	display:none;
+	background-color:black;
+	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
+	filter:alpha( opacity=0 );			/*IE7以前用*/
+	opacity:0;							/*IE以外用*/
+}
+#idAjaxWaitBlockIFrame {
+	z-index:50;
+	position:absolute;
+	top:0px; left:0px;
+	width:100%;
+	height:100%;
+	display:none;
+	background-color:black;
+	-ms-filter:'alpha( opacity=40 )';	/*IE8以降用*/
+	filter:alpha( opacity=40 );			/*IE7以前用*/
+	opacity:0.4;						/*IE以外用*/
+}
+
+
+/***********************************************************************
+ その他
+
+*/
+
+.CommandBackgroundIFrame {
+	z-index:10;
+	position: fixed;
+	top:0px; left:0px;
+	width:800px;
+	height:87px;
+	display:block;
+	background-color:black;
+	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
+	filter:alpha( opacity=0 );			/*IE7以前用*/
+	opacity:0;							/*IE以外用*/
+	/* IEのposition:fixedを実現 */
+	position: expression('absolute');
+	top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+	left: expression((documentElement.scrollLeft || document.body.scrollLeft) + 'px');
+}
+
+select.MultipleSelectBox {
+	width:300px;
+}
+
+.MultipleSelectSearchButton {
+	width:20px;
+	height:20px;
+}
+
+img.ShohinImage {
+	width:60px;
+	height:60px;
+}
+
+img.CommandButton {
+	display:none;
+}
+
+select {
+	vertical-align: middle;
+}
+img.imgCalender {
+	vertical-align: middle;
+}
+
+
+/*▼▼▼▼▼PC画面用▼▼▼▼▼▼▼▼▼▼*/
+
+.cell_field_hight23 {
+	padding: 0px 5px 0px 5px;
+	height: 23px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#e0ebaf, #b9d08b);
+	background:-webkit-gradient(linear, left top, left bottom, from(#e0ebaf), to(#b9d08b));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#e0ebaf,EndColorStr=#b9d08b);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#e0ebaf,EndColorStr=#b9d08b)";
+}
+
+.cell_header_hight23 {
+	padding: 0px 5px 0px 5px;
+	height: 23px;
+	vertical-align: middle;
+	color: white;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#69b076, #007b43);
+	background:-webkit-gradient(linear, left top, left bottom, from(#69b076), to(#007b43));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#69b076,EndColorStr=#0007b43);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#69b076,EndColorStr=#007b43)";
+}
+
+.cell_header_search_height23 {
+	padding: 0px 5px 0px 5px;
+	height: 23px;
+	vertical-align: middle;
+	color: white;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#c5c56a, #7b8d42);
+	background:-webkit-gradient(linear, left top, left bottom, from(#c5c56a), to(#7b8d42));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#c5c56a,EndColorStr=#7b8d42);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#c5c56a,EndColorStr=#7b8d42)";
+}
+
+
+.cell_header_teisei 
+{
+	padding: 0px 5px 0px 5px;
+	height: 23px;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#FFC2C1, #ff69b4);
+	background:-webkit-gradient(linear, left top, left bottom, from(#FFC2C1), to(#ff69b4));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FFC2C1,EndColorStr=#ff69b4);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FFC2C1,EndColorStr=#ff69b4)";
+}
+.cell_field_teisei {
+    padding: 0px 5px 0px 5px;
+    height: 23px;
+    color: black;
+    border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#fef4f4 , #FFC2C1);
+	background:-webkit-gradient(linear, left top, left bottom, from(#fef4f4 ), to(#FFC2C1));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fef4f4 ,EndColorStr=#FFC2C1);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fef4f4 ,EndColorStr=#FFC2C1)";
+}
+
+.cell_hedder_blue {
+    padding: 0px 5px 0px 5px;
+    height: 24px;
+    color: black;
+    border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#CCE6FF,#99CCFF);
+	background:-webkit-gradient(linear, left top, left bottom, from(#CCE6FF), to(#99CCFF));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#CCE6FF,EndColorStr=#99CCFF);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#CCE6FF,EndColorStr=#99CCFF)";
+}
+
+div.divHedderFrame{
+	width:100%;
+	height:auto;
+	border-width:2px;
+	border-style:solid;;
+	padding:5px;
+	border-color: green;
+}
+
+/*▲▲▲▲▲PC画面用▲▲▲▲▲▲▲▲▲▲*/
+/*▼▼▼▼▼ﾀﾌﾞﾚｯﾄ・ｽﾏｰﾄﾌｫﾝ用▼▼▼▼▼*/
+td.tdDenInfoField {
+	padding-left:5px;
+	width: 100%;
+	font-size: 12pt;
+	text-align: left;
+}
+
+td.tdDenInfoHeader {
+	padding:0;
+	width: 100%;
+	font-size: 8pt;
+	text-align: left;
+	color: blue;
+}
+
+td.tdDenInfoHeader2 {
+	padding:0;
+	width: 100%;
+	font-size: 7pt;
+	text-align: left;
+	color: blue;
+}
+
+.cell_DenpyoInfo_Toggle {
+	display: none;
+}
+
+/* スライドページ */
+div.slide2
+{
+    display: none;
+
+}
+
+table.tblSubmitBtn {
+    height:46px;
+    background: -webkit-gradient(linear, left top, left bottom, from(#ffddbb), color-stop(0.5, #ff7755), color-stop(0.5, #ff6644), to(#ff3311));
+    -webkit-border-radius: 4px;
+    font-weight: bold;
+    text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.5);
+    color: #fff;
+    border: 1px gray solid;
+}
+
+table.tblBtnDisable {
+    background: -webkit-gradient(linear, left top, left bottom, from(#ffeecc), color-stop(0.5, #ffddcc), color-stop(0.5, #ffccbb), to(#ffaa99));
+    height:46px;
+    -webkit-border-radius: 4px;
+    font-weight: bold;
+    text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.5);
+    color: #ccc;
+    border: 1px gray solid;
+}
+
+/*▲▲▲▲▲ﾀﾌﾞﾚｯﾄ・ｽﾏｰﾄﾌｫﾝ用▲▲▲▲▲*/

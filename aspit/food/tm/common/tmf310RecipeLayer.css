@@ -1,0 +1,188 @@
+body {
+	background: url(null) fixed;
+}
+/*	レシピ設定画面 明細行 店舗未設定食材行
+*/
+.cell_TMF310LayerTenpoMisetteiSyokuzai {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;	
+	background:linear-gradient(to bottom, #d3d3d3, #d3d3d3);
+	background:-webkit-gradient(linear, left top, left bottom, from(#d3d3d3), to(#d3d3d3));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=1,StartColorStr=#d3d3d3,EndColorStr=#d3d3d3);	
+}
+/*	リンク (共通レシピを複写) 一部画像
+*/
+.TMF310LayerLinkClass {
+	text-decoration: underline;
+	font-size: small;
+	color: blue;
+	cursor: pointer;
+}
+/*  メッセージ部
+*/
+.TMF310LayerMessage {
+	height: 200px;
+	vertical-align:middle;
+}
+/***********************************************************************
+ レイヤー用CSS
+	idTMF310LayerMeisaiTestLayer  : 明細テストレイヤー
+*/
+#idTMF310LayerMeisaiTestLayer {
+	background-color:white;
+	width:550px;
+	height:auto;
+	padding: 20px 20px 20px 20px;
+	text-align:left;
+}
+#idTMF310LayerRecipeSetteiLayer {
+	background-color:white;
+	width:1000px;
+	height:auto;
+	text-align:left;
+}
+/***********************************************************************
+ レイヤー用CSS
+	idRecipeChangeLayer  : 明細テストレイヤー
+*/
+#divTMF310LayerRecipeSetteiFrame {
+	background-color:white;
+	height:auto;
+	text-align:left;
+}
+.divTMF310LayerFrameClass {
+	background-color:white;
+	height:auto;
+	text-align:left;
+}
+#spanTMF310LayerCommonRecipeCopy{
+	font-size:16px;
+}
+/***********************************************************************
+ その他
+
+*/
+
+div.TMF310LayerLargeSegmentBlock {
+	margin-top:5px;
+	padding:5px;
+	color: black;
+	border-bottom: 2px #bbbbbb solid;
+	border-right: 2px #bbbbbb solid;	
+	background:linear-gradient(to right, #ffe4b5, #fffff0);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffe4b5), to(#fffff0));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=1,StartColorStr=#ffe4b5,EndColorStr=#fffff0);	
+}
+div.TMF310LayerLargeSegmentTitleHeader {
+	padding:3px;
+	vertical-align:middle;
+	background:linear-gradient(to right, #303030, #fffff0);
+	background:-webkit-gradient(linear, left top, left bottom, from(#303030), to(#fffff0));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=1,StartColorStr=#303030,EndColorStr=#fffff0);	
+}
+div.TMF310LayerLargeSegmentTitleHeader td {
+	color:white;
+}
+div.TMF310LayerLargeSegmentMeisai {
+	padding:10px;
+}
+
+.recipe_info_header{
+	padding: 0px 5px 0px 5px;
+	height: 20px;
+	color: black;
+	vertical-align: middle;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #000000, #ffffff);
+	background:-webkit-gradient(linear, left top, left bottom, from(#000000), to(#ffffff));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=1,StartColorStr=#000000,EndColorStr=#ffffff);	
+}
+.TMF310Layercell_field_tyoritanihenko{
+	padding: 0px 5px 0px 5px;
+	height: 20px;
+	color: black;
+	vertical-align: middle;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #FCEBEA, #FBDADE);
+	background:-webkit-gradient(linear, left top, left bottom, from(#FCEBEA), to(#FBDADE));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=1,StartColorStr=#FCEBEA,EndColorStr=#FBDADE);	
+}
+#tblTMF310LayerCommonReceiptOtherShokuzai tbody td.cell_header_black{
+	padding: 0px 5px 0px 5px;
+	height: 20px;
+	color: white;
+	text-align: left;
+	vertical-align: middle;
+	background:linear-gradient(to right, #303030, #fffff0);
+	background:-webkit-gradient(linear, left top, left bottom, from(#303030), to(#fffff0));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=1,StartColorStr=#303030,EndColorStr=#fffff0);	
+}
+#tblTMF310LayerCommonReceiptOtherShokuzai tbody td.search_cell_header_red {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	color: white;
+	vertical-align: middle;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ff7f50, #ff3333);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ff7f50), to(#ff3333));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#ff3333);
+}
+#tblTMF310LayerCommonFirstReceiptOtherShokuzai tbody td { 
+	text-align: center;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ffffff, #ffffff);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffffff), to(#ffffff));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=1,StartColorStr=#ffffff,EndColorStr=#ffffff);	
+
+	} 
+#tblTMF310LayerCommonSecondReceiptOtherShokuzai tbody td { 
+	text-align: center;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ffffff, #ffffff);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffffff), to(#ffffff));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=1,StartColorStr=#ffffff,EndColorStr=#ffffff);	
+
+	} 
+#tblTMF310LayerNewReceiptOtherShokuzai tbody td.cell_header_black{
+	padding: 0px 5px 0px 5px;
+	height: 20px;
+	color: white;
+	text-align: left;
+	vertical-align: middle;
+	background:linear-gradient(to right, #303030, #fffff0);
+	background:-webkit-gradient(linear, left top, left bottom, from(#303030), to(#fffff0));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=1,StartColorStr=#303030,EndColorStr=#fffff0);	
+}
+#tblTMF310LayerNewReceiptOtherShokuzai tbody td.search_cell_header_red {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	color: white;
+	vertical-align: middle;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ff7f50, #ff3333);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ff7f50), to(#ff3333));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#ff3333);
+}
+#tblTMF310LayerNewFirstReceiptOtherShokuzai tbody td { 
+	text-align: center;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ffffff, #ffffff);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffffff), to(#ffffff));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=1,StartColorStr=#ffffff,EndColorStr=#ffffff);	
+
+	} 
+#tblTMF310LayerNewSecondReceiptOtherShokuzai tbody td { 
+	text-align: center;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ffffff, #ffffff);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffffff), to(#ffffff));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=1,StartColorStr=#ffffff,EndColorStr=#ffffff);	
+
+	} 

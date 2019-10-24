@@ -1,0 +1,15 @@
+<div style="width:600px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1">
+		<div class="divTitleBox2">
+			<div class="divTitleBox3">「合計金額」の説明</div>
+		</div>
+	</div>
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		合計金額 = 合計数 × 売価</br>
+        ※日単位で計算した結果の積み上げとなります。</br>
+        　よって、期間指定での出力 かつ 期間内で売価に変動有り の場合、</br>
+        　画面に表示している売価と合計数量での計算結果とは異なることになります。
+	</div>
+</div>

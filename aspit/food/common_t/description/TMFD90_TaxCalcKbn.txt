@@ -1,0 +1,23 @@
+<div style="width:600px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「消費税計算区分」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		外食企業側で設定している消費税の端数処理設定です。<br />
+		 ・企業請求単位<br />
+                　 …企業の合計金額に消費税がかかります。<br /><br />
+		 ・店舗請求単位<br />
+                　 …店舗の合計金額ごとに消費税がかかります。<br /><br />
+		 ・部門請求単位<br />
+                　 …部門の合計金額ごとに消費税がかかります。<br /><br />
+		 ・伝票単位<br />
+                　 …伝票の合計金額ごとに消費税がかかります。
+	</div>
+</div>

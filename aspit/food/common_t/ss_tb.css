@@ -1,0 +1,337 @@
+/************************************************************************
+'*  ファイル名      : ss_tb.css
+'*  機能概要        : 勤怠系のスタイルシート
+'*  備考            : タイトル：緑系、表：緑系
+'*  更新履歴        : Rev 11.5.11  新規作成 by 鈴木
+'*  更新履歴        : Rev 12.1.13  te系を追加 ※te系はほぼtb系と同じなので、ss_tb.cssに追加。
+'*                  :              ss_te.cssは作成しない by 神田
+'*                  : Rev 12.5.14  cell_field_odd、cell_field_evenを追加 by 小川
+'*                  : Rev 12.6.11  cell_header2、cell_header3を追加 by 吉村
+'*                  : Rev 12.7.23  divMeisaiFrameを追加 by 神田
+'*                  : Rev 12.7.24  cell_header4を追加 by 佐藤
+'*                  : Rev 13.10.29 divDescriptionFrameを追加 by 吉村
+'*                  : Rev 14.4.14  グラデーション記述の統一 by 吉村
+'************************************************************************/
+/*
+ bodyの背景指定
+*/
+body.main {  
+	background-color: white;
+}  
+
+/*
+ 画面構造用
+	div.divKensakuFrame  : 検索画面枠
+	div.divDescriptionFrame : 説明画面枠
+*/
+div.divKensakuFrame{
+	border-color:green;
+}
+div.divDescriptionFrame{
+	border-color:green;
+}
+
+/*
+ セル属性クラス
+	cell_header     : 明細ヘッダ項目
+	cell_header2    : 明細ヘッダ項目(企業)
+	cell_header3    : 明細ヘッダ項目(店舗)
+	cell_header4    : 明細ヘッダ項目(部署)
+	cell_field      : 明細フィールド値項目
+	sub_cell_header : 明細ヘッダ項目（レイヤ用）
+	sub_cell_field  : 明細フィールド値項目（レイヤ用）
+	cell_Shime_End  : 締済フィールド項目
+	cell_Shime_Exe  : 締実行中フィールド項目
+	
+	※グラデーションについて
+	background:linear-gradient      : 今後の標準(IE10～)
+	background:-webkit-gradient     : webkit系ブラウザ(iOS/Android)
+	background:-moz-linear-gradient : mozilla系ブラウザ(Firefox)
+	-ms-filter                      : IE8、IE9
+	//filter                        : IE7以前
+*/
+.cell_header {
+	color: white;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #69b076, #007b43);
+	background:-webkit-gradient(linear, left top, left bottom, from(#69b076), to(#007b43));
+	background:-moz-linear-gradient(#69b076, #007b43);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#69b076,EndColorStr=#007b43)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#69b076,EndColorStr=#007b43);
+}
+.cell_header2 {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #00CCCC, #008080);
+	background:-webkit-gradient(linear, left top, left bottom, from(#00CCCC), to(#008080));
+	background:-moz-linear-gradient(#00CCCC, #008080);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#00CCCC,EndColorStr=#008080)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#00CCCC,EndColorStr=#008080);
+}
+.cell_header3 {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #88EEBB, #66CC99);
+	background:-webkit-gradient(linear, left top, left bottom, from(#88EEBB), to(#66CC99));
+	background:-moz-linear-gradient(#88EEBB, #66CC99);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#88EEBB,EndColorStr=#66CC99)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#88EEBB,EndColorStr=#66CC99);
+}
+.cell_header4 {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #88EEBB, #66CC99);
+	background:-webkit-gradient(linear, left top, left bottom, from(#88EEBB), to(#66CC99));
+	background:-moz-linear-gradient(#88EEBB, #66CC99);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#88EEBB,EndColorStr=#66CC99)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#88EEBB,EndColorStr=#66CC99);
+}
+
+.cell_field {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #f5f5dc, #e0ebaf);
+	background:-webkit-gradient(linear, left top, left bottom, from(#f5f5dc), to(#e0ebaf));
+	background:-moz-linear-gradient(#f5f5dc, #e0ebaf);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#f5f5dc,EndColorStr=#e0ebaf)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#f5f5dc,EndColorStr=#e0ebaf);
+}
+.cell_field2 {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #B0C4DE, #6495ED);
+	background:-webkit-gradient(linear, left top, left bottom, from(#B0C4DE), to(#6495ED));
+	background:-moz-linear-gradient(#B0C4DE, #6495ED);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#B0C4DE,EndColorStr=#6495ED)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#B0C4DE,EndColorStr=#6495ED);
+}
+.cell_header_search{
+	color: white;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #c5c56a, #7b8d42);
+	background:-webkit-gradient(linear, left top, left bottom, from(#c5c56a), to(#7b8d42));
+	background:-moz-linear-gradient(#c5c56a, #7b8d42);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#c5c56a,EndColorStr=#7b8d42)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#c5c56a,EndColorStr=#7b8d42);
+}
+.sub_cell_header {
+	color: white;
+	background-color: #ff3333;
+	border: 1px #bbbbbb solid;
+}
+.sub_cell_field {
+	color: black;
+	background-color: #fff0f8;
+	border: 1px #bbbbbb solid;
+}
+.cell_Shime_End {
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #a9a9a9, #696969);
+	background:-webkit-gradient(linear, left top, left bottom, from(#a9a9a9), to(#696969));
+	background:-moz-linear-gradient(#a9a9a9, #696969);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#a9a9a9,EndColorStr=#696969)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#a9a9a9,EndColorStr=#696969);
+}
+.cell_Shime_Exe {
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #b0c4de, #4682b4);
+	background:-webkit-gradient(linear, left top, left bottom, from(#b0c4de), to(#4682b4));
+	background:-moz-linear-gradient(#b0c4de, #4682b4);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#b0c4de,EndColorStr=#4682b4)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#b0c4de,EndColorStr=#4682b4);
+}
+.cell_error {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ffe4e1, #ffb6c1);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffe4e1), to(#ffb6c1));
+	background:-moz-linear-gradient(#ffe4e1, #ffb6c1);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffe4e1,EndColorStr=#ffb6c1)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffe4e1,EndColorStr=#ffb6c1);
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+}
+.cell_ouen {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #fffacd, #fafad2);
+	background:-webkit-gradient(linear, left top, left bottom, from(#fffacd), to(#fafad2));
+	background:-moz-linear-gradient(#fffacd, #fafad2);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fffacd,EndColorStr=#fafad2)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fffacd,EndColorStr=#fafad2);
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+}
+.cell_dakokusai {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #f0f8ff, #87cefa);
+	background:-webkit-gradient(linear, left top, left bottom, from(#f0f8ff), to(#87cefa));
+	background:-moz-linear-gradient(#f0f8ff, #87cefa);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#f0f8ff,EndColorStr=#87cefa)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#f0f8ff,EndColorStr=#87cefa);
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+}
+.cell_bushoerr {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ffebcd, #ffdab9);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffebcd), to(#ffdab9));
+	background:-moz-linear-gradient(#ffebcd, #ffdab9);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffebcd,EndColorStr=#ffdab9)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffebcd,EndColorStr=#ffdab9);
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+}
+.cell_Alert {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color:white;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, lightcoral, red);
+	background:-webkit-gradient(linear, left top, left bottom, from(lightcoral), to(red));
+	background:-moz-linear-gradient(lightcoral, red);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=lightcoral,EndColorStr=red)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=lightcoral,EndColorStr=red);
+}
+
+.cell_bar {
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #008020, #004020);
+	background:-webkit-gradient(linear, left top, left bottom, from(#008020), to(#004020));
+	background:-moz-linear-gradient(#008020, #004020);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#008020,EndColorStr=#004020)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#008020,EndColorStr=#004020);
+}
+
+.cell_field_odd {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ffffff, #ffffff);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffffff), to(#ffffff));
+	background:-moz-linear-gradient(#ffffff, #ffffff);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffff,EndColorStr=#ffffff)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffff,EndColorStr=#ffffff);
+}
+
+.cell_field_even {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ffffdd, #ffff88);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffffdd), to(#ffff88));
+	background:-moz-linear-gradient(#ffffdd, #ffff88);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffdd,EndColorStr=#ffff88)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffdd,EndColorStr=#ffff88);
+}
+
+/* ************************** class/id 関連 *************************** */
+/*
+ 画面構造用
+	div.divImageBox  : コマンド内画像のdiv
+	div.divTitleBox1 : タイトル左側の矩形1
+	div.divTitleBox2 : タイトル左側の矩形2
+*/
+div.divImageBox {
+	border-bottom-color: green;
+}
+div.divTitleBox1 {
+	border-left-color: green;
+}
+div.divTitleBox2 {
+	border-left-color: lightgreen;
+}
+div.divMeisaiFrame{
+  border-color    :green;
+}
+
+/* **********************************************************************
+ フォント属性クラス
+	font_bold	: フォント（太文字）
+	font_red	: フォント（赤文字）
+	font_blue	: フォント（青文字）
+*/
+.font_bold {
+	font-weight: bold;
+}
+.font_red{
+	color : red;
+}
+.font_blue {
+	color : blue;
+}
+.font_white {
+	color : white;
+}
+
+/*
+ ボタンクラス
+    disabledSwitchBtn  : 表示切替ボタン
+ */
+ 
+.disabledSwitchBtn {
+	color: #fff;
+	background:linear-gradient(to bottom, #1e90ff, #191970);
+	background:-webkit-gradient(linear, left top, left bottom, from(#1e90ff), to(#191970));
+	background:-moz-linear-gradient(#1e90ff, #191970);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#1e90ff,EndColorStr=#191970)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#1e90ff,EndColorStr=#191970);
+	-webkit-border-radius: 6px;
+	-webkit-appearance: none;
+	position: relative;
+	top: 1px;
+	width: 30px;
+	height: 25px;
+	font-size: 8pt;
+	text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.disabledSwitchBtn font {
+	-webkit-transform: rotate(-90deg);
+	display: block;
+	font-size: 7pt;
+}
+
+
+.disabledSwitchBtn_pc {
+	color: #fff;
+	background:linear-gradient(to bottom, #1e90ff, #191970);
+	background:-webkit-gradient(linear, left top, left bottom, from(#1e90ff), to(#191970));
+	background:-moz-linear-gradient(#1e90ff, #191970);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#1e90ff,EndColorStr=#191970)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#1e90ff,EndColorStr=#191970);
+	-webkit-border-radius: 6px;
+	-webkit-appearance: none;
+	position: relative;
+	top: 1px;
+	width: 30px;
+	height: 25px;
+	font-size: 8pt;
+	text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.rotation90 {
+	display:block;
+	font-size: 7pt;
+	width:15px;
+	
+	/* 回転 : cos sin -sin cos : Y軸下向きが正 */
+	-moz-transform:matrix(0, -1, 1, 0, 0, 0);
+	-webkit-transform:matrix(0, -1, 1, 0, 0, 0);
+	-o-transform:matrix(0, -1, 1, 0, 0, 0);
+	transform:matrix(0, -1, 1, 0, 0, 0);
+	filter: progid:DXImageTransform.Microsoft.BasicImage(rotation=3);
+}
+
+
+.rotation0 {
+	display:block;
+	font-size: 7pt;
+	width:15px;
+	filter: progid:DXImageTransform.Microsoft.BasicImage(rotation=0);
+}

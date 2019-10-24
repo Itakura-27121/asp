@@ -1,0 +1,27 @@
+/************************************************************************
+'*	ファイル名		: tsf260.css
+'*	機能概要		: 入荷予定・実績ダウンロード固有スタイルシート
+'*	備考			:
+'*  更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'************************************************************************/
+div.div_sub_title {
+	height: 35px;
+	margin: 5px;
+	font-size: 15pt;
+}
+div.div_sub_title_item {
+	float: left;
+	margin: 1px 2px;
+}
+td.cell_button {
+	padding-top: 3px;
+}
+.cell_header2 {
+	color: white;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #48D1CC, #1E90FF);
+	background:-webkit-gradient(linear, left top, left bottom, from(#48D1CC), to(#1E90FF));
+	background:-moz-linear-gradient(#48D1CC, #1E90FF);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#48D1CC,EndColorStr=#1E90FF)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#48D1CC,EndColorStr=#1E90FF);
+}

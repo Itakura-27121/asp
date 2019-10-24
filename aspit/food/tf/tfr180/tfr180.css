@@ -1,0 +1,33 @@
+/************************************************************************
+'*  ファイル名: tfr180.css
+'*  機能概要　: 固有スタイルシート
+'*  備考　　　:
+'*  更新履歴　: Rev.12.12.3 新規作成 by 福岡
+'***********************************************************************/
+.tdMeisai
+{
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+
+	color: black;
+	border: 1px #bbbbbb solid;
+
+    background: white;
+}
+.minColor
+{
+    background-color: #ff99cc;
+}
+.maxColor
+{
+    background-color: #ccffcc;
+}
+.cell_field_subtotal {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#ffffff, #f7e013);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffffff), to(#f7e013));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffff,EndColorStr=#f7e013);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffff,EndColorStr=#f7e013)";
+}

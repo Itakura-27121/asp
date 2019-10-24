@@ -1,0 +1,18 @@
+<!-- title.asp -->
+<%
+'************************************************************************
+'*  ファイル名　　: title.asp
+'*  機能概要　　　: ﾀｲﾄﾙ画面を表示
+'*  備考　　　　　:
+'*  更新履歴　　  : Rev 12.1.5 新規作成 by 西野
+'************************************************************************
+%>
+<div class="divTitleBox1">
+	<div class="divTitleBox2">
+		<div class="divTitleBox3 clearfix">
+		    <span class="left"><%=P_CON_TITLE%></span>
+			<img src="<%=G_CON_IMG_BTN_CLOSE_SEARCH_LAYER_TB%>" id="imgSearchLayer" name="imgSearchLayer" 
+			     alt="出力条件を非表示にします" class="img_button img_right" onclick="asChangeKensakuDisplay();">
+	    </div>
+	</div>
+</div>

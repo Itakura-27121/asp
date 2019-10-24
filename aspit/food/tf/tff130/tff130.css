@@ -1,0 +1,23 @@
+/* tff130.css Rev 12.12.6 */
+
+/* IMEモード：初期値=日本語 */
+.imeActive {
+	ime-mode: active;
+}
+
+/* IMEモード：OFF=英数のみ */
+.imeDisabled {
+	ime-mode: disabled;
+}
+
+/* font-color */
+.font_red {
+	color: red;
+}
+
+/**/
+.divMeisaiSmartPhoneMeisai {
+	width:100%;
+	padding:1%;
+	margin:1%;
+}

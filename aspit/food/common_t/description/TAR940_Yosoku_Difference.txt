@@ -1,0 +1,14 @@
+<div style="width:600px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1">
+		<div class="divTitleBox2">
+			<div class="divTitleBox3">
+				「予測差」の説明
+			</div>
+		</div>
+	</div>
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		(実労働時間 ＋ 実績日の翌日以降から月末までのシフト時間) － 予測労働時間
+	</div>
+</div>

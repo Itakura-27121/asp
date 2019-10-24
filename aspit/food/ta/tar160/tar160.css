@@ -1,0 +1,38 @@
+/************************************************************************
+'*	ファイル名		: tar160.css
+'*	機能概要		: ABC分析固有スタイルシート
+'*	備考			:
+'*	更新履歴		: Rev 11.6.2  新規作成 by 池松
+'************************************************************************/
+
+
+/* 検索条件ﾃｰﾌﾞﾙ(本部) */
+.tbl_kensaku{
+    width       : 820px;
+}
+
+/* 検索条件ﾃｰﾌﾞﾙ共通(店舗) */
+.tbl_kensakuTenpo{
+    width       : 820px;
+}
+
+/* 検索条件表示(明細部) */
+.div_kensakuInfo{
+    width           : 820px;
+    margin          : 10px 0px;
+    border-color    : red;
+    border-width    : 2px;
+    border-style    : solid;
+}
+
+/* ﾘﾝｸﾃｰﾌﾞﾙ */
+.tbl_link{
+    width           : 800px;
+}
+
+/* 次へ/前へﾎﾞﾀﾝ */
+.tbl_pageMoveBtn{
+    width            : 800px;
+    height           : 20px;
+    margin           : 10px 0px;
+}

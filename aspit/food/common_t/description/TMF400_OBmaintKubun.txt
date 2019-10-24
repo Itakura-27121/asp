@@ -1,0 +1,18 @@
+<div style="width:800px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「OBメンテ区分」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		オーダーブックへの食材の追加、削除などのメンテナンスを仕入先に許可するかどうか設定します。<br>
+        　メンテ不可：仕入先ではオーダーブックの設定内容は確認できますが、メンテナンスはできません。<br>
+        　メンテ可：仕入先でもオーダーブックのメンテナンスができます（初期値）<br>
+        　特定分類のみ可：許可したオーダーブックのみ仕入先でもメンテナンスができます。
+	</div>
+</div>

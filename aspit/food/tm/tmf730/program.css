@@ -1,0 +1,172 @@
+html {
+	height: 100%;
+}
+body {
+	height: 100%;
+	background: url(null) fixed;
+}
+
+div.divCommandLock {
+	background-color: white;
+	position        : fixed;
+	top             : 0px;
+	left            : 0px;
+	height          : 88px;
+	margin-top      : 0px;
+	
+	/* IEのposition  :fixedを実現(IE10以前の互換表示) */
+	position        : expression('absolute');
+	top             : expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+}
+
+div.divMain {
+	margin-bottom:40px;
+}
+div.divMeisaiMain {
+	margin-top:5px;
+	width:850px;
+}
+
+/***********************************************************************
+ セル属性クラス
+	cell_field_shiiresaki : 明細フィールド値項目(仕入先ヘッダ)
+*/
+.cell_field_shiiresaki
+{
+	height: 22px;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background-color: #c5d9f1;
+	background:linear-gradient(to bottom, #c5d9f1, #c5d9f1);
+	background:-webkit-gradient(linear, left top, left bottom, from(#c5d9f1), to(#c5d9f1));
+	background:-moz-linear-gradient(#c5d9f1, #c5d9f1);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#c5d9f1,EndColorStr=#c5d9f1)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#c5d9f1,EndColorStr=#c5d9f1);
+}
+
+/***********************************************************************
+ レイヤー用CSS
+	idMeisaiTestLayer  : 明細テストレイヤー
+	idUploadLayer         : アップロードレイヤー
+	idUploadHistoryLayer  : アップロード履歴レイヤー
+*/
+#idMeisaiTestLayer {
+	background-color:white;
+	width:550px;
+	height:auto;
+	padding: 20px 20px 20px 20px;
+	text-align:left;
+}
+#idUploadLayer {
+	background-color:white;
+	width:550px;
+	height:auto;
+	padding: 20px 20px 20px 20px;
+	text-align:left;
+}
+#idUploadHistoryLayer {
+	background-color:white;
+	width:550px;
+	height:auto;
+	padding: 20px 20px 20px 20px;
+	text-align:left;
+}
+
+/***********************************************************************
+ Ajax用CSS
+	imgAjaxWait           : AjaxWait画像
+	idAjaxWaitBlock       : Wait中操作のブロックレイヤー
+
+*/
+
+#imgAjaxWait {
+	z-index:60;
+	position:absolute;
+	top:50%;
+	left:50%;
+	margin-top:-5px;
+	margin-left:-5px;
+	display:none;
+}
+#idAjaxWaitBlock {
+	z-index:50;
+	position:absolute;
+	top:0px; left:0px;
+	width:100%;
+	height:100%;
+	display:none;
+	background-color:black;
+	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
+	filter:alpha( opacity=0 );			/*IE7以前用*/
+	opacity:0;							/*IE以外用*/
+}
+
+
+/***********************************************************************
+ その他
+
+*/
+
+#idTitle_LastUpdateDate_Header {
+	font-size: 8pt;
+	text-align : center;
+	color : white;
+	background-color: #00B0F0;
+	padding : 4px 10px;
+}
+#idTitle_LastUpdateDate_Detail {
+	font-size: 9pt;
+	text-align : center;
+	border: 1px solid #00B0F0;
+	padding : 4px;
+}
+
+select.MultipleSelectBox {
+	width:300px;
+}
+
+.MultipleSelectSearchButton {
+	width:20px;
+	height:20px;
+}
+
+
+img.CommandButton {
+	display:none;
+}
+
+select {
+	vertical-align: middle;
+}
+img.imgCalender {
+	vertical-align: middle;
+}
+div.wrapTxtCodeFrom {
+	width: 165px;
+}
+div.wrapTxtCodeTo {
+	width: 215px;
+}
+
+input.txtCode {
+	width: 160px;
+}
+textarea.txtCode {
+	width: 160px;
+	height: 75px;
+}
+input.txtName {
+	width: 380px;
+}
+
+/***********************************************************************
+ IE9以下のテーブル枠線対応
+*/
+.underIE9 .cell_header {outline:#bbbbbb solid 1px;}
+.underIE9 .cell_field  {outline:#bbbbbb solid 1px;}
+.underIE9 .sub_cell_header {outline:#bbbbbb solid 1px;}
+.underIE9 .sub_cell_field {outline:#bbbbbb solid 1px;}
+.underIE9 .cell_header_search {outline:#bbbbbb solid 1px;}
+.underIE9 .common_search_cell_header {outline:#bbbbbb solid 1px;}
+.underIE9 .common_search_cell_field {outline:#bbbbbb solid 1px;}
+

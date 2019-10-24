@@ -1,0 +1,77 @@
+<div style="width:420px; heihg">
+    <input type="hidden" class="LayerHeight" value="60">
+    <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+    <div class="divTitleBox1">
+        <div class="divTitleBox2">
+            <div class="divTitleBox3">色説明</div>
+        </div>
+    </div>
+    <div style="margin-top: 10px;">
+        <table class="tbl_radius tbl_shadow tbl_border" style="width:100%">
+        <tr>
+            <td class="cell_header cell_left">
+                明細セル背景色の説明
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_field" style="padding: 5px;">
+                <table>
+                <tr>
+                    <td class="cell_refer" style="width: 22px; height: 22px;">&nbsp;</td>
+                    <td style="padding-left: 10px;">勤務設定・申請データ、複写</td>
+                </tr>
+                <tr>
+                    <td style="height: 1px;">&nbsp;</td>
+                </tr>
+                <tr>
+                    <td class="cell_field" style="width: 22px; height: 22px;">&nbsp;</td>
+                    <td style="padding-left: 10px;">入力データ</td>
+                </tr>
+                <tr>
+                    <td style="height: 1px;">&nbsp;</td>
+                </tr>
+                <tr>
+                    <td class="cell_modified" style="width: 22px; height: 22px;">&nbsp;</td>
+                    <td style="padding-left: 10px;">未更新データ</td>
+                </tr>
+                <tr>
+                    <td style="height: 1px;">&nbsp;</td>
+                </tr>
+                <tr>
+                    <td class="cell_ouen" style="width: 22px; height: 22px;">&nbsp;</td>
+                    <td style="padding-left: 10px;">応援データ</td>
+                </tr>
+                <tr>
+                    <td style="height: 1px;">&nbsp;</td>
+                </tr>
+                <tr>
+                    <td class="cell_disabled" style="width: 22px; height: 22px;">&nbsp;</td>
+                    <td style="padding-left: 10px;">退職者データ</td>
+                </tr>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header cell_left">
+                テキスト背景色の説明
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_field" style="padding: 5px;">
+                <table>
+                <tr>
+                    <td>
+                        <input type="text" class="txtNum5 txt_center hasError" maxlength="5" disabled>
+                    </td>
+                    <td style="padding-left: 10px;">
+                        入力時刻に以下のようなエラーがある場合<br>
+                        ・入力時刻が開始・終了の片方だけ<br>
+                        ・シフト開始時刻をまたいでいる
+                    </td>
+                </tr>
+                </table>
+            </td>
+        </tr>
+        </table>
+    </div>
+</div>

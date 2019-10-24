@@ -1,0 +1,32 @@
+
+/* ヘッダ情報部 */
+.HeadeInfoArea {
+	background: -webkit-gradient(linear, left top, right top, from(#3cb371), to(#ffffff));
+}
+
+/* ユーザ情報表示文字列 */
+.UserInfoText {
+    font-size:9pt;
+    color:blue;
+    line-height:130%;
+    text-align:left;
+}
+
+/* メニューボタン表示部 */
+.MenuButtonArea {
+	padding-top:10px;
+	padding-bottom:10px;
+	background: -webkit-gradient(linear, left top, right top, from(#ffb6c1), to(#ffffff));
+}
+
+/* ヘッダ情報セパレートライン */
+.HeaderInfoSeparateLine {
+	height:5px;
+	width:100%;
+	background-color:blue;
+}
+
+/* 店舗セレクト */
+.TenpoSelect {
+	width:100%;
+}

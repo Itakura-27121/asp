@@ -1,0 +1,5850 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ActiveReportsLayout 
+	GUIDLIB="{43820671-D2D1-4257-B684-ED4AD8612611}" GUIDREP="{A5097519-316E-46B4-A173-BE890BEFB717}" 
+	LICENSE="1000020061DE9B3D01F1D011A8E100A0C90F29FC30007900790074007400680078006900750069006F0071007200650064007400660068006700640072003400
+		7400660000003B7FD2001B26564594C48DAC4C674BED30006400790033007400680078006900750069006F007100720034003500320066006800670064007200
+		3400740066000000"
+	PrintWidth="15255"
+	DocumentName="ActiveReportsﾄﾞｷｭﾒﾝﾄ"
+	ScriptLang="VBScript"
+>
+<Watermark
+		>
+</Watermark>
+<Script>
+<![CDATA[
+Sub OnReportStart
+	rpt.PrintWidth = rpt.Printer.PaperWidth - (rpt.PageSettings.LeftMargin + rpt.PageSettings.RightMargin)
+End Sub
+]]></Script>
+<PageSettings	LeftMargin="1000"
+	RightMargin="1000"
+	TopMargin="600"
+	BottomMargin="400"
+	PaperSize="9"
+	PaperWidth="11911"
+	PaperHeight="16843"
+	Orientation="2"
+>
+</PageSettings>
+<StyleSheet>
+	<Style Name="Normal"
+	Value="font-family: ＭＳ Ｐゴシック; font-style: normal; font-variant: inherit; font-weight: normal; font-size: 10pt; font-size-adjust: inherit; font-stretch: inherit; color: rgb(0,0,0); background-color: rgb(255,255,255); background-image: inherit; background-repeat: inherit; background-attachment: inherit; background-x-position: inherit; background-y-position: inherit; opacity: inherit; word-spacing: inherit; letter-spacing: inherit; text-decoration: none; vertical-align: inherit; text-transform: inherit; text-align: inherit; text-indent: inherit; unicode-bidi: inherit; line-height: inherit; white-space: inherit; ddo-can-grow: inherit; ddo-can-shrink: inherit; ddo-char-set: 128; "
+	/>
+	<Style Name="Heading1"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 16pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading2"
+	Value="font-family: Times New Roman; font-style: italic; font-variant: inherit; font-weight: bold; font-size: 14pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading3"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 13pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading4"
+	/>
+</StyleSheet>
+<Sections>
+	<Section Type="PageHeader" Name="PageHeader"
+		Height="600"
+		BackStyle="1"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="Label1"
+		Left="0"
+		Top="210"
+		Width="14655"
+		Height="495"
+		Caption="従業員別シフト表"
+		ClassName="Normal"
+		Style="font-size: 18pt; font-style: italic; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblPrintDateTime"
+		Left="11700"
+		Top="0"
+		Width="2948"
+		Height="283"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+	</Section>
+	<Section Type="GroupHeader" Name="ghSyain"
+		Height="1470"
+		DataField="社員CD"
+		NewPage="1"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="Label47"
+		Left="345"
+		Top="1191"
+		Width="345"
+		Height="285"
+		Caption="曜"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label6"
+		Left="0"
+		Top="1191"
+		Width="345"
+		Height="285"
+		Caption="日"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label7"
+		Left="695"
+		Top="1191"
+		Width="900"
+		Height="285"
+		Caption="勤務区分"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMM1"
+		Left="1625"
+		Top="1191"
+		Width="424"
+		Height="285"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMM2"
+		Left="2049"
+		Top="1191"
+		Width="424"
+		Height="283"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMM3"
+		Left="2473"
+		Top="1191"
+		Width="424"
+		Height="283"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMM4"
+		Left="2895"
+		Top="1191"
+		Width="420"
+		Height="285"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMM5"
+		Left="3321"
+		Top="1191"
+		Width="424"
+		Height="283"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMM6"
+		Left="3745"
+		Top="1191"
+		Width="424"
+		Height="283"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMM7"
+		Left="4169"
+		Top="1191"
+		Width="424"
+		Height="283"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMM8"
+		Left="4593"
+		Top="1191"
+		Width="424"
+		Height="283"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMM9"
+		Left="5017"
+		Top="1191"
+		Width="424"
+		Height="285"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMM10"
+		Left="5441"
+		Top="1191"
+		Width="424"
+		Height="283"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMM11"
+		Left="5865"
+		Top="1191"
+		Width="424"
+		Height="283"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMM12"
+		Left="6289"
+		Top="1191"
+		Width="424"
+		Height="283"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label20"
+		Left="11810"
+		Top="1191"
+		Width="840"
+		Height="285"
+		Caption="予定時間"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label21"
+		Left="13560"
+		Top="1191"
+		Width="1095"
+		Height="285"
+		Caption="人件費"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMM13"
+		Left="6713"
+		Top="1191"
+		Width="424"
+		Height="283"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMM14"
+		Left="7137"
+		Top="1191"
+		Width="424"
+		Height="285"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMM15"
+		Left="7561"
+		Top="1191"
+		Width="424"
+		Height="283"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMM16"
+		Left="7985"
+		Top="1191"
+		Width="424"
+		Height="283"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMM17"
+		Left="8409"
+		Top="1191"
+		Width="424"
+		Height="283"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMM18"
+		Left="8833"
+		Top="1191"
+		Width="424"
+		Height="283"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMM19"
+		Left="9257"
+		Top="1191"
+		Width="424"
+		Height="283"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMM20"
+		Left="9681"
+		Top="1191"
+		Width="425"
+		Height="283"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMM21"
+		Left="10105"
+		Top="1191"
+		Width="424"
+		Height="283"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMM22"
+		Left="10529"
+		Top="1191"
+		Width="424"
+		Height="285"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMM23"
+		Left="10953"
+		Top="1191"
+		Width="424"
+		Height="283"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMM24"
+		Left="11370"
+		Top="1191"
+		Width="420"
+		Height="285"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label41"
+		Left="12705"
+		Top="1191"
+		Width="840"
+		Height="285"
+		Caption="ｼﾌﾄ時間"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line1"
+		X1="695"
+		Y1="1155"
+		X2="695"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line2"
+		X1="1625"
+		Y1="1155"
+		X2="1625"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line3"
+		X1="2049"
+		Y1="1155"
+		X2="2049"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line4"
+		X1="2473"
+		Y1="1155"
+		X2="2473"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line5"
+		X1="2897"
+		Y1="1155"
+		X2="2897"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line6"
+		X1="3321"
+		Y1="1155"
+		X2="3321"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line7"
+		X1="3745"
+		Y1="1155"
+		X2="3745"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line8"
+		X1="4169"
+		Y1="1155"
+		X2="4169"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line9"
+		X1="4593"
+		Y1="1155"
+		X2="4593"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line10"
+		X1="5017"
+		Y1="1155"
+		X2="5017"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line11"
+		X1="5441"
+		Y1="1155"
+		X2="5441"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line12"
+		X1="5865"
+		Y1="1155"
+		X2="5865"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line13"
+		X1="6289"
+		Y1="1155"
+		X2="6289"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line14"
+		X1="6713"
+		Y1="1155"
+		X2="6713"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line15"
+		X1="7137"
+		Y1="1155"
+		X2="7137"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line16"
+		X1="7561"
+		Y1="1155"
+		X2="7561"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line17"
+		X1="7985"
+		Y1="1155"
+		X2="7985"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line18"
+		X1="8409"
+		Y1="1155"
+		X2="8409"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line19"
+		X1="8833"
+		Y1="1155"
+		X2="8833"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line20"
+		X1="9257"
+		Y1="1155"
+		X2="9257"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line21"
+		X1="9681"
+		Y1="1155"
+		X2="9681"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line22"
+		X1="10105"
+		Y1="1155"
+		X2="10105"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line23"
+		X1="10529"
+		Y1="1155"
+		X2="10529"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line24"
+		X1="10953"
+		Y1="1155"
+		X2="10953"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line25"
+		X1="11370"
+		Y1="1155"
+		X2="11370"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line26"
+		X1="11794"
+		Y1="1155"
+		X2="11794"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line27"
+		X1="12660"
+		Y1="1155"
+		X2="12660"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line28"
+		X1="13545"
+		Y1="1155"
+		X2="13545"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label43"
+		Left="13130"
+		Top="815"
+		Width="424"
+		Height="100"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label44"
+		Left="13560"
+		Top="765"
+		Width="1095"
+		Height="225"
+		Caption="予定時間"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label45"
+		Left="13560"
+		Top="945"
+		Width="1095"
+		Height="225"
+		Caption="ｼﾌﾄ時間"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line91"
+		X1="0"
+		Y1="1155"
+		X2="14640"
+		Y2="1155"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line92"
+		X1="0"
+		Y1="1450"
+		X2="14640"
+		Y2="1450"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line93"
+		X1="0"
+		Y1="1155"
+		X2="0"
+		Y2="1457"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line94"
+		X1="14637"
+		Y1="1155"
+		X2="14637"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line95"
+		X1="350"
+		Y1="1155"
+		X2="350"
+		Y2="1455"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="Shape1"
+		Left="13130"
+		Top="970"
+		Width="424"
+		Height="100"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblSiteibi"
+		Left="60"
+		Top="375"
+		Width="765"
+		Height="225"
+		Caption="店舗　 ："
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label2"
+		Left="60"
+		Top="855"
+		Width="765"
+		Height="225"
+		Caption="従業員："
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label3"
+		Left="60"
+		Top="135"
+		Width="765"
+		Height="225"
+		Caption="企業　 ："
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt店舗CD"
+		DataField="店舗CD"
+		Left="795"
+		Top="375"
+		Width="855"
+		Height="225"
+		Text="店舗CD"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt店舗名称"
+		DataField="店舗名称"
+		Left="1710"
+		Top="375"
+		Width="3570"
+		Height="225"
+		Text="店舗名称"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSyainCd"
+		DataField="社員CD"
+		Left="795"
+		Top="855"
+		Width="855"
+		Height="225"
+		Text="社員CD"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtName"
+		DataField="社員名称"
+		Left="1665"
+		Top="855"
+		Width="3585"
+		Height="225"
+		Text="氏名"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label40"
+		Left="60"
+		Top="615"
+		Width="765"
+		Height="225"
+		Caption="対象日："
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt企業CD"
+		DataField="企業CD"
+		Left="795"
+		Top="135"
+		Width="855"
+		Height="225"
+		Text="企業CD"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt"
+		DataField="対象日"
+		Left="795"
+		Top="615"
+		Width="4470"
+		Height="225"
+		Text="対象日"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt企業名"
+		DataField="企業名称"
+		Left="1710"
+		Top="135"
+		Width="3570"
+		Height="225"
+		Text="企業名"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+dim xDummy
+
+    '開始日設定
+    rpt.lblMM1.Caption = CInt(rpt.Fields("開始時間").Value)
+    if rpt.lblMM1.Caption = 24 then
+        rpt.lblMM1.Caption = rpt.lblMM1.Caption - 24
+    end if
+    rpt.lblMM2.Caption =  rpt.lblMM1.Caption + 1
+    if rpt.lblMM2.Caption = 24 then
+        rpt.lblMM2.Caption = rpt.lblMM2.Caption - 24
+    end if
+    rpt.lblMM3.Caption =  rpt.lblMM2.Caption + 1
+    if rpt.lblMM3.Caption = 24 then
+        rpt.lblMM3.Caption = rpt.lblMM3.Caption - 24
+    end if
+    rpt.lblMM4.Caption =  rpt.lblMM3.Caption + 1
+    if rpt.lblMM4.Caption = 24 then
+        rpt.lblMM4.Caption = rpt.lblMM4.Caption - 24
+    end if
+    rpt.lblMM5.Caption =  rpt.lblMM4.Caption + 1
+    if rpt.lblMM5.Caption = 24 then
+        rpt.lblMM5.Caption = rpt.lblMM5.Caption - 24
+    end if
+    rpt.lblMM6.Caption =  rpt.lblMM5.Caption + 1
+    if rpt.lblMM6.Caption = 24 then
+        rpt.lblMM6.Caption = rpt.lblMM6.Caption - 24
+    end if
+    rpt.lblMM7.Caption =  rpt.lblMM6.Caption + 1
+    if rpt.lblMM7.Caption = 24 then
+        rpt.lblMM7.Caption = rpt.lblMM7.Caption - 24
+    end if
+    rpt.lblMM8.Caption =  rpt.lblMM7.Caption + 1
+    if rpt.lblMM8.Caption = 24 then
+        rpt.lblMM8.Caption = rpt.lblMM8.Caption - 24
+    end if
+    rpt.lblMM9.Caption =  rpt.lblMM8.Caption + 1
+    if rpt.lblMM9.Caption = 24 then
+        rpt.lblMM9.Caption = rpt.lblMM9.Caption - 24
+    end if
+    rpt.lblMM10.Caption =  rpt.lblMM9.Caption + 1
+    if rpt.lblMM10.Caption = 24 then
+        rpt.lblMM10.Caption = rpt.lblMM10.Caption - 24
+    end if
+    rpt.lblMM11.Caption =  rpt.lblMM10.Caption + 1
+    if rpt.lblMM11.Caption = 24 then
+        rpt.lblMM11.Caption = rpt.lblMM11.Caption - 24
+    end if
+    rpt.lblMM12.Caption =  rpt.lblMM11.Caption + 1
+    if rpt.lblMM12.Caption = 24 then
+        rpt.lblMM12.Caption = rpt.lblMM12.Caption - 24
+    end if
+    rpt.lblMM13.Caption =  rpt.lblMM12.Caption + 1
+    if rpt.lblMM13.Caption =  24 then
+        rpt.lblMM13.Caption = rpt.lblMM13.Caption - 24
+    end if
+    rpt.lblMM14.Caption =  rpt.lblMM13.Caption + 1
+    if rpt.lblMM14.Caption = 24 then
+        rpt.lblMM14.Caption = rpt.lblMM14.Caption - 24
+    end if
+    rpt.lblMM15.Caption =  rpt.lblMM14.Caption + 1
+    if rpt.lblMM15.Caption = 24 then
+        rpt.lblMM15.Caption = rpt.lblMM15.Caption - 24
+    end if
+    rpt.lblMM16.Caption =  rpt.lblMM15.Caption + 1
+    if rpt.lblMM16.Caption = 24 then
+        rpt.lblMM16.Caption = rpt.lblMM16.Caption - 24
+    end if
+    rpt.lblMM17.Caption =  rpt.lblMM16.Caption + 1
+    if rpt.lblMM17.Caption = 24 then
+        rpt.lblMM17.Caption = rpt.lblMM17.Caption - 24
+    end if
+    rpt.lblMM18.Caption =  rpt.lblMM17.Caption + 1
+    if rpt.lblMM18.Caption = 24 then
+        rpt.lblMM18.Caption = rpt.lblMM18.Caption - 24
+    end if
+    rpt.lblMM19.Caption =  rpt.lblMM18.Caption + 1
+    if rpt.lblMM19.Caption = 24 then
+        rpt.lblMM19.Caption = rpt.lblMM19.Caption - 24
+    end if
+    rpt.lblMM20.Caption =  rpt.lblMM19.Caption + 1
+    if rpt.lblMM20.Caption =  24 then
+        rpt.lblMM20.Caption = rpt.lblMM20.Caption - 24
+    end if
+    rpt.lblMM21.Caption =  rpt.lblMM20.Caption + 1
+    if rpt.lblMM21.Caption = 24 then
+        rpt.lblMM21.Caption = rpt.lblMM21.Caption - 24
+    end if
+    rpt.lblMM22.Caption =  rpt.lblMM21.Caption + 1
+    if rpt.lblMM22.Caption = 24 then
+        rpt.lblMM22.Caption = rpt.lblMM22.Caption - 24
+    end if
+    rpt.lblMM23.Caption =  rpt.lblMM22.Caption + 1
+    if rpt.lblMM23.Caption = 24 then
+        rpt.lblMM23.Caption = rpt.lblMM23.Caption - 24
+    end if
+    rpt.lblMM24.Caption =  rpt.lblMM23.Caption + 1
+    if rpt.lblMM24.Caption = 24 then
+        rpt.lblMM24.Caption = rpt.lblMM24.Caption - 24
+    end if
+
+    '合計のクリア
+    for xIdx = 0 to 23
+        Set xDummy= rpt.gfSyain.Controls("lblKei" & (xIdx + 1))
+        xDummy.Caption = 0
+    next
+    rpt.gf_txtWktime.text = 0
+    rpt.gf_txtSWktime.text = 0
+    rpt.gf_txtJinkenhi.text = 0
+
+End Sub
+
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghYmd"
+		Height="0"
+		DataField="年月日"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+    dim strData
+
+    '<明細編集>
+    '曜日
+	rpt.lblYoubi.Caption = ""
+       	 Select Case Weekday(rpt.Fields("年月日").Value)
+             Case 1
+		rpt.lblYoubi.Caption = "日"
+             Case 2
+		rpt.lblYoubi.Caption = "月"
+             Case 3
+		rpt.lblYoubi.Caption = "火"
+             Case 4
+		rpt.lblYoubi.Caption = "水"
+             Case 5
+		rpt.lblYoubi.Caption = "木"
+             Case 6
+		rpt.lblYoubi.Caption = "金"
+             Case 7
+		rpt.lblYoubi.Caption = "土"
+	 End Select
+
+     'ﾃﾞｰﾀのある行のみ表示
+     rpt.txtKinKbn.Text= rpt.Fields("勤務区分").Value
+     strData = rpt.txtKinKbn.Text
+     If strData  <> 99 Then
+        '勤務区分
+        Select Case strData 
+        Case 0
+	 rpt.txtKinKbn.Text= "通常"
+        Case 1
+             rpt.txtKinKbn.Text= "休出"
+        Case 2
+             rpt.txtKinKbn.Text= "公休"
+        Case 3
+             rpt.txtKinKbn.Text= "有給"
+        Case 4
+             rpt.txtKinKbn.Text= "代休"
+        Case 5
+             rpt.txtKinKbn.Text= "欠勤"
+        Case 6
+             rpt.txtKinKbn.Text= "忌引"
+        End Select
+
+    '人員配置Fがない時
+    Else
+        '勤務区分
+        rpt.txtKinKbn.Text = ""
+    End If 
+
+'    Select Case rpt.Fields("出力元区分").Value
+    '◆人員配置F(下線)◆
+'    Case 1
+
+    '◆ｼﾌﾄ申請F,社員M(上線)◆
+'    Case 2, 3
+
+'    End Select
+
+End Sub
+
+]]></Script>
+	</Section>
+	<Section Type="Detail" Name="Detail"
+		Height="285"
+		BackStyle="1"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+		<Control 
+		Type="AR.Line"
+		Name="Line85"
+		X1="0"
+		Y1="270"
+		X2="14655"
+		Y2="270"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtDd"
+		DataField="年月日"
+		Left="0"
+		Top="30"
+		Width="330"
+		Height="240"
+		OutputFormat="d"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKinKbn"
+		Left="705"
+		Top="15"
+		Width="900"
+		Height="240"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtWktime"
+		DataField="予定時間"
+		Left="11835"
+		Top="30"
+		Width="840"
+		Height="240"
+		OutputFormat="##0.00"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtJinkenhi"
+		DataField="人件費"
+		Left="13550"
+		Top="30"
+		Width="1095"
+		Height="240"
+		OutputFormat="##,###,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSWktime"
+		DataField="ｼﾌﾄ時間"
+		Left="12715"
+		Top="30"
+		Width="840"
+		Height="240"
+		OutputFormat="##0.00"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblYoubi"
+		Left="350"
+		Top="30"
+		Width="355"
+		Height="240"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line29"
+		X1="695"
+		Y1="0"
+		X2="695"
+		Y2="272"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line30"
+		X1="1625"
+		Y1="0"
+		X2="1625"
+		Y2="272"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line31"
+		X1="2049"
+		Y1="0"
+		X2="2049"
+		Y2="272"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line32"
+		X1="2473"
+		Y1="0"
+		X2="2473"
+		Y2="272"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line33"
+		X1="2897"
+		Y1="0"
+		X2="2897"
+		Y2="272"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line37"
+		X1="4593"
+		Y1="0"
+		X2="4593"
+		Y2="272"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line38"
+		X1="5010"
+		Y1="0"
+		X2="5010"
+		Y2="270"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line39"
+		X1="5445"
+		Y1="0"
+		X2="5445"
+		Y2="270"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line40"
+		X1="5865"
+		Y1="0"
+		X2="5865"
+		Y2="272"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line41"
+		X1="6289"
+		Y1="0"
+		X2="6289"
+		Y2="272"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line42"
+		X1="6713"
+		Y1="0"
+		X2="6713"
+		Y2="272"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line43"
+		X1="7137"
+		Y1="0"
+		X2="7137"
+		Y2="272"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line44"
+		X1="7561"
+		Y1="0"
+		X2="7561"
+		Y2="272"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line45"
+		X1="7985"
+		Y1="0"
+		X2="7985"
+		Y2="272"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line46"
+		X1="8409"
+		Y1="0"
+		X2="8409"
+		Y2="272"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line47"
+		X1="8833"
+		Y1="0"
+		X2="8833"
+		Y2="272"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line48"
+		X1="9257"
+		Y1="0"
+		X2="9257"
+		Y2="272"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line49"
+		X1="9681"
+		Y1="0"
+		X2="9681"
+		Y2="272"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line50"
+		X1="10105"
+		Y1="0"
+		X2="10105"
+		Y2="272"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line51"
+		X1="10529"
+		Y1="0"
+		X2="10529"
+		Y2="272"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line52"
+		X1="10950"
+		Y1="0"
+		X2="10950"
+		Y2="270"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line53"
+		X1="11370"
+		Y1="0"
+		X2="11370"
+		Y2="272"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line54"
+		X1="11794"
+		Y1="0"
+		X2="11794"
+		Y2="272"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line55"
+		X1="12660"
+		Y1="0"
+		X2="12660"
+		Y2="272"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line56"
+		X1="13545"
+		Y1="0"
+		X2="13545"
+		Y2="272"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine0"
+		Left="1640"
+		Top="45"
+		Width="106"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line86"
+		X1="0"
+		Y1="0"
+		X2="0"
+		Y2="270"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line87"
+		X1="14637"
+		Y1="0"
+		X2="14637"
+		Y2="272"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line96"
+		X1="350"
+		Y1="0"
+		X2="350"
+		Y2="272"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line34"
+		X1="3315"
+		Y1="0"
+		X2="3315"
+		Y2="270"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line35"
+		X1="3745"
+		Y1="0"
+		X2="3745"
+		Y2="272"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line36"
+		X1="4169"
+		Y1="0"
+		X2="4169"
+		Y2="272"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine4"
+		Left="2055"
+		Top="45"
+		Width="120"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine5"
+		Left="2175"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine6"
+		Left="2280"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine7"
+		Left="2385"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine8"
+		Left="2475"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine9"
+		Left="2580"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine10"
+		Left="2685"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine11"
+		Left="2779"
+		Top="45"
+		Width="115"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine12"
+		Left="2895"
+		Top="45"
+		Width="113"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine13"
+		Left="3007"
+		Top="45"
+		Width="110"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine14"
+		Left="3112"
+		Top="45"
+		Width="110"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine15"
+		Left="3217"
+		Top="45"
+		Width="110"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine16"
+		Left="3322"
+		Top="45"
+		Width="114"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine17"
+		Left="3428"
+		Top="45"
+		Width="110"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine18"
+		Left="3533"
+		Top="45"
+		Width="110"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine19"
+		Left="3638"
+		Top="45"
+		Width="110"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine20"
+		Left="3750"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine21"
+		Left="3855"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine22"
+		Left="3960"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine23"
+		Left="4065"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine24"
+		Left="4163"
+		Top="45"
+		Width="110"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine25"
+		Left="4268"
+		Top="45"
+		Width="110"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine26"
+		Left="4373"
+		Top="45"
+		Width="110"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine27"
+		Left="4478"
+		Top="45"
+		Width="113"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine28"
+		Left="4590"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine29"
+		Left="4695"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine30"
+		Left="4800"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine31"
+		Left="4905"
+		Top="45"
+		Width="110"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine32"
+		Left="5010"
+		Top="45"
+		Width="120"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine33"
+		Left="5130"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine34"
+		Left="5235"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine35"
+		Left="5340"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine36"
+		Left="5445"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine37"
+		Left="5550"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine38"
+		Left="5655"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine39"
+		Left="5760"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine40"
+		Left="5850"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine41"
+		Left="5955"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine42"
+		Left="6060"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine43"
+		Left="6165"
+		Top="45"
+		Width="113"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine44"
+		Left="6273"
+		Top="45"
+		Width="115"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine45"
+		Left="6390"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine46"
+		Left="6495"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine47"
+		Left="6600"
+		Top="45"
+		Width="113"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine48"
+		Left="6709"
+		Top="45"
+		Width="115"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine49"
+		Left="6820"
+		Top="45"
+		Width="113"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine50"
+		Left="6926"
+		Top="45"
+		Width="113"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine51"
+		Left="7015"
+		Top="45"
+		Width="115"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine52"
+		Left="7127"
+		Top="45"
+		Width="115"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine53"
+		Left="7242"
+		Top="45"
+		Width="113"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine54"
+		Left="7350"
+		Top="45"
+		Width="110"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine55"
+		Left="7440"
+		Top="45"
+		Width="115"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine56"
+		Left="7545"
+		Top="45"
+		Width="120"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine57"
+		Left="7650"
+		Top="45"
+		Width="110"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine58"
+		Left="7755"
+		Top="45"
+		Width="115"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine59"
+		Left="7865"
+		Top="45"
+		Width="115"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine60"
+		Left="7980"
+		Top="45"
+		Width="115"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine61"
+		Left="8085"
+		Top="45"
+		Width="113"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine62"
+		Left="8190"
+		Top="45"
+		Width="113"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine63"
+		Left="8295"
+		Top="45"
+		Width="113"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine64"
+		Left="8400"
+		Top="45"
+		Width="115"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine65"
+		Left="8517"
+		Top="45"
+		Width="113"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine66"
+		Left="8625"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine67"
+		Left="8730"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine68"
+		Left="8835"
+		Top="45"
+		Width="110"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine69"
+		Left="8940"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine70"
+		Left="9045"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine71"
+		Left="9150"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine72"
+		Left="9255"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine73"
+		Left="9360"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine74"
+		Left="9465"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine75"
+		Left="9570"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine76"
+		Left="9675"
+		Top="45"
+		Width="110"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine77"
+		Left="9780"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine78"
+		Left="9885"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine79"
+		Left="9990"
+		Top="45"
+		Width="115"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine80"
+		Left="10110"
+		Top="45"
+		Width="115"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine81"
+		Left="10215"
+		Top="45"
+		Width="113"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine82"
+		Left="10320"
+		Top="45"
+		Width="110"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine83"
+		Left="10410"
+		Top="45"
+		Width="113"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine84"
+		Left="10515"
+		Top="45"
+		Width="113"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine85"
+		Left="10605"
+		Top="45"
+		Width="113"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine86"
+		Left="10710"
+		Top="45"
+		Width="113"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine87"
+		Left="10815"
+		Top="45"
+		Width="115"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine88"
+		Left="10935"
+		Top="45"
+		Width="113"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine89"
+		Left="11040"
+		Top="45"
+		Width="113"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine90"
+		Left="11145"
+		Top="45"
+		Width="113"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine91"
+		Left="11250"
+		Top="45"
+		Width="113"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine92"
+		Left="11355"
+		Top="45"
+		Width="113"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine93"
+		Left="11460"
+		Top="45"
+		Width="113"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine94"
+		Left="11565"
+		Top="45"
+		Width="113"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine1"
+		Left="1740"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine2"
+		Left="1845"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine3"
+		Left="1950"
+		Top="45"
+		Width="105"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDumyTLine95"
+		Left="11670"
+		Top="45"
+		Width="115"
+		Height="100"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,255); font-size: 6pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="dummy1"
+		DataField="人件費"
+		Left="14715"
+		Top="45"
+		Width="120"
+		Height="195"
+		Visible="0"
+		OutputFormat="##,###,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.DataControl"
+		Name="AdoConn"
+		Left="418"
+		Top="429"
+		Width="511"
+		Height="453"
+		Visible="0"
+		LockType="1"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="dummy2"
+		DataField="人件費"
+		Left="14865"
+		Top="45"
+		Width="210"
+		Height="195"
+		Visible="0"
+		OutputFormat="##,###,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="dummy3"
+		DataField="人件費"
+		Left="15060"
+		Top="45"
+		Width="165"
+		Height="195"
+		Visible="0"
+		OutputFormat="##,###,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm0"
+		Left="1625"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm1"
+		Left="1731"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm2"
+		Left="1837"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm3"
+		Left="1942"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm4"
+		Left="2049"
+		Top="600"
+		Width="106"
+		Height="285"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm5"
+		Left="2155"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm6"
+		Left="2261"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm7"
+		Left="2367"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm8"
+		Left="2473"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm9"
+		Left="2579"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm10"
+		Left="2685"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm11"
+		Left="2790"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm12"
+		Left="2897"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm13"
+		Left="3003"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm14"
+		Left="3109"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm15"
+		Left="3215"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm16"
+		Left="3315"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm17"
+		Left="3421"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm18"
+		Left="3527"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm19"
+		Left="3632"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm20"
+		Left="3745"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm21"
+		Left="3851"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm22"
+		Left="3957"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm23"
+		Left="4063"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm24"
+		Left="4169"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm25"
+		Left="4275"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm26"
+		Left="4381"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm27"
+		Left="4487"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm28"
+		Left="4593"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm29"
+		Left="4699"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm30"
+		Left="4805"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm31"
+		Left="4911"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm32"
+		Left="5010"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm33"
+		Left="5116"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm34"
+		Left="5222"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm35"
+		Left="5328"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm36"
+		Left="5445"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm37"
+		Left="5551"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm38"
+		Left="5657"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm39"
+		Left="5763"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm40"
+		Left="5865"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm41"
+		Left="5971"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm42"
+		Left="6077"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm43"
+		Left="6183"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm44"
+		Left="6289"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm45"
+		Left="6395"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm46"
+		Left="6501"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm47"
+		Left="6607"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm48"
+		Left="6713"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm49"
+		Left="6818"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm50"
+		Left="6925"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm51"
+		Left="7031"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm52"
+		Left="7137"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm53"
+		Left="7243"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm54"
+		Left="7349"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm55"
+		Left="7455"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm56"
+		Left="7561"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm57"
+		Left="7667"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm58"
+		Left="7773"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm59"
+		Left="7879"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm60"
+		Left="7985"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm61"
+		Left="8091"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm62"
+		Left="8197"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm63"
+		Left="8303"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm64"
+		Left="8409"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm65"
+		Left="8515"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm66"
+		Left="8621"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm67"
+		Left="8727"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm68"
+		Left="8833"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm69"
+		Left="8939"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm70"
+		Left="9045"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm71"
+		Left="9151"
+		Top="600"
+		Width="106"
+		Height="280"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm72"
+		Left="9257"
+		Top="600"
+		Width="106"
+		Height="285"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm73"
+		Left="9363"
+		Top="600"
+		Width="106"
+		Height="285"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm74"
+		Left="9469"
+		Top="600"
+		Width="106"
+		Height="285"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm75"
+		Left="9575"
+		Top="600"
+		Width="106"
+		Height="285"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm76"
+		Left="9681"
+		Top="600"
+		Width="106"
+		Height="285"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm77"
+		Left="9787"
+		Top="600"
+		Width="106"
+		Height="285"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm78"
+		Left="9893"
+		Top="600"
+		Width="106"
+		Height="285"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm79"
+		Left="9999"
+		Top="600"
+		Width="106"
+		Height="285"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm80"
+		Left="10105"
+		Top="600"
+		Width="106"
+		Height="285"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm81"
+		Left="10211"
+		Top="600"
+		Width="106"
+		Height="285"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm82"
+		Left="10317"
+		Top="600"
+		Width="106"
+		Height="285"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm83"
+		Left="10423"
+		Top="600"
+		Width="106"
+		Height="285"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm84"
+		Left="10529"
+		Top="600"
+		Width="106"
+		Height="285"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm85"
+		Left="10635"
+		Top="600"
+		Width="106"
+		Height="285"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm86"
+		Left="10741"
+		Top="600"
+		Width="106"
+		Height="285"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm87"
+		Left="10847"
+		Top="600"
+		Width="106"
+		Height="285"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm88"
+		Left="10950"
+		Top="600"
+		Width="106"
+		Height="285"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm89"
+		Left="11056"
+		Top="600"
+		Width="106"
+		Height="285"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm90"
+		Left="11162"
+		Top="600"
+		Width="106"
+		Height="285"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm91"
+		Left="11268"
+		Top="600"
+		Width="106"
+		Height="285"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm92"
+		Left="11370"
+		Top="600"
+		Width="106"
+		Height="285"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm93"
+		Left="11476"
+		Top="600"
+		Width="106"
+		Height="285"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm94"
+		Left="11581"
+		Top="600"
+		Width="106"
+		Height="285"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpOenTenpoNm95"
+		Left="11688"
+		Top="600"
+		Width="106"
+		Height="285"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm0"
+		Left="1635"
+		Top="315"
+		Width="825"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm1"
+		Left="1740"
+		Top="315"
+		Width="825"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm2"
+		Left="1845"
+		Top="315"
+		Width="825"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm3"
+		Left="1950"
+		Top="315"
+		Width="825"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm4"
+		Left="2055"
+		Top="315"
+		Width="825"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm5"
+		Left="2160"
+		Top="315"
+		Width="825"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm6"
+		Left="2265"
+		Top="315"
+		Width="825"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm7"
+		Left="2370"
+		Top="315"
+		Width="825"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm8"
+		Left="2475"
+		Top="315"
+		Width="825"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm9"
+		Left="2580"
+		Top="315"
+		Width="825"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm10"
+		Left="2685"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm11"
+		Left="2790"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm12"
+		Left="2895"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm13"
+		Left="3000"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm14"
+		Left="3105"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm15"
+		Left="3210"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm16"
+		Left="3330"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm17"
+		Left="3435"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm18"
+		Left="3540"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm19"
+		Left="3645"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm20"
+		Left="3750"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm21"
+		Left="3855"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm22"
+		Left="3960"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm23"
+		Left="4065"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm24"
+		Left="4185"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm25"
+		Left="4290"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm26"
+		Left="4395"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm27"
+		Left="4500"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm28"
+		Left="4605"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm29"
+		Left="4710"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm30"
+		Left="4815"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm31"
+		Left="4920"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm32"
+		Left="5025"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm33"
+		Left="5130"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm34"
+		Left="5235"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm35"
+		Left="5340"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm36"
+		Left="5445"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm37"
+		Left="5550"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm38"
+		Left="5655"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm39"
+		Left="5760"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm40"
+		Left="5880"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm41"
+		Left="5985"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm42"
+		Left="6090"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm43"
+		Left="6195"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm44"
+		Left="6300"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm45"
+		Left="6405"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm46"
+		Left="6510"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm47"
+		Left="6615"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm48"
+		Left="6720"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm49"
+		Left="6825"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm50"
+		Left="6930"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm51"
+		Left="7035"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm52"
+		Left="7140"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm53"
+		Left="7245"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm54"
+		Left="7350"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm55"
+		Left="7455"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm56"
+		Left="7560"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm57"
+		Left="7665"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm58"
+		Left="7770"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm59"
+		Left="7875"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm60"
+		Left="7980"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm61"
+		Left="8085"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm62"
+		Left="8190"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm63"
+		Left="8295"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm64"
+		Left="8400"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm65"
+		Left="8520"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm66"
+		Left="8625"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm67"
+		Left="8730"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm68"
+		Left="8835"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm69"
+		Left="8940"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm70"
+		Left="9045"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm71"
+		Left="9150"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm72"
+		Left="9270"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm73"
+		Left="9375"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm74"
+		Left="9480"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm75"
+		Left="9585"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm76"
+		Left="9690"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm77"
+		Left="9795"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm78"
+		Left="9900"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm79"
+		Left="10005"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm80"
+		Left="10110"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm81"
+		Left="10215"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm82"
+		Left="10320"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm83"
+		Left="10425"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm84"
+		Left="10530"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm85"
+		Left="10635"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm86"
+		Left="10740"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm87"
+		Left="10845"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm88"
+		Left="10965"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm89"
+		Left="11070"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm90"
+		Left="11175"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm91"
+		Left="11280"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm92"
+		Left="11385"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm93"
+		Left="11490"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm94"
+		Left="11595"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOenTenpoNm95"
+		Left="11700"
+		Top="315"
+		Width="690"
+		Height="210"
+		Visible="0"
+		Caption="店舗"
+		HyperLink="ÿÀ"
+		ClassName="Normal"
+		Style="color: rgb(192,0,0); "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+dim xIdx
+dim xIdx2
+dim xColumName
+dim xTenpoName
+dim xDummy
+dim xDummy2
+dim xDummy3
+dim xCount
+dim xGokei
+dim xCtl
+dim xCtl2
+dim xPoint
+
+    xColumName = ""
+    for xIdx = 0 to 95
+        Set xDummy= rpt.Detail.Controls("lblDumyTLine" & xIdx)
+        xDummy.visible = false
+        rpt.dummy1.text="0"
+        xColumName= "予定" & (xIdx + 1)
+        rpt.dummy1.text= rpt.Fields( xColumName).Value
+        if rpt.dummy1.text  = "1" then
+            xDummy.visible = true
+        end if
+    next
+ 
+    '時間ごとシフト時間計
+    xColumName = ""
+    xCount = 0
+    for xIdx = 0 to 23
+        Set xDummy2= rpt.gfSyain.Controls("lblKei" & (xIdx + 1))
+        xCount = xDummy2.Caption
+        rpt.dummy2.text = 0
+        for xIdx2 = 0 to 3
+            xColumName= "ｼﾌﾄ" & (xIdx2 + 1 + (xIdx * 4))
+            rpt.dummy2.text = rpt.Fields( xColumName).Value
+            if left(rpt.dummy2.text,1) = "1" then
+                xCount = xCount + 1
+            end if
+        next
+        xDummy2.Caption = xCount
+    next
+
+    '総計（予定時間/シフト時間/人件費）
+    rpt.gf_txtWktime.text = ccur(rpt.gf_txtWktime.text) + ccur(rpt.txtWktime.text)
+    rpt.gf_txtSWktime.text = ccur(rpt.gf_txtSWktime.text) + ccur(rpt.txtSWktime.text)
+    rpt.gf_txtJinkenhi.text = ccur(rpt.gf_txtJinkenhi.text) + ccur(rpt.txtJinkenhi.text)
+
+    'ｼﾌﾄ表示
+    xCount = 0
+    xPoint = 0
+
+    for xIdx = 0 to 95
+        xColumName = "ｼﾌﾄ" & (xIdx + 1)
+        rpt.dummy3.text= rpt.Fields( xColumName).Value
+        if left(rpt.dummy3.text,1)  = "1" then
+            xTenpoNameS= rpt.dummy3.text
+            xIdx = 96
+        end if
+    next
+
+    for xIdx = 0 to 95
+        rpt.Detail.Controls("ShpOenTenpoNm" & xIdx).visible = False
+        xColumName = "ｼﾌﾄ" & (xIdx + 1)
+        rpt.dummy3.text= rpt.Fields(xColumName).Value
+
+        'ｼﾌﾄﾌﾗｸﾞ=1であればカウントしていく
+        if left(rpt.dummy3.text,1)  = "1" then
+            '時間が連続して他の店舗がｼﾌﾄしている場合
+            if xCount > 0 and rpt.dummy3.text <> "1" then
+                '表示(ｼﾌﾄ枠)
+                rpt.Detail.Controls("ShpOenTenpoNm" & xPoint).Top = 0
+                rpt.Detail.Controls("ShpOenTenpoNm" & xPoint).Width = 105.9  * (xCount + 1) - 50
+                rpt.Detail.Controls("ShpOenTenpoNm" & xPoint).LineWeight = 3 
+                rpt.Detail.Controls("ShpOenTenpoNm" & xPoint).BackStyle= 0
+                rpt.Detail.Controls("ShpOenTenpoNm" & xPoint).Visible = True
+                '表示(部署名/応援店舗名)
+                rpt.Detail.Controls("lblOenTenpoNm" & xPoint).Caption = xTenpoName
+                rpt.Detail.Controls("lblOenTenpoNm" & xPoint).Top = 15
+                rpt.Detail.Controls("lblOenTenpoNm" & xPoint).Width = 106  * (xCount + 1)
+                rpt.Detail.Controls("lblOenTenpoNm" & xPoint).BackStyle= 0
+                rpt.Detail.Controls("lblOenTenpoNm" & xPoint).Visible = True
+                xCount = 0
+            end if
+
+            if xCount = 0 then
+                'ｼﾌﾄの開始位置決定：xPoint
+                xPoint = xIdx 
+                '部署/店舗名称
+                xTenpoName = mid(rpt.dummy3.text,2,80)
+            end if
+            xCount = xCount + 1
+        else
+            if xCount <> 0 then
+                '表示(ｼﾌﾄ枠)
+                rpt.Detail.Controls("ShpOenTenpoNm" & xPoint).Top = 0
+                rpt.Detail.Controls("ShpOenTenpoNm" & xPoint).Width = 105.9 * (xCount + 1) - 50
+                rpt.Detail.Controls("ShpOenTenpoNm" & xPoint).LineWeight = 3 
+                rpt.Detail.Controls("ShpOenTenpoNm" & xPoint).BackStyle= 0
+                rpt.Detail.Controls("ShpOenTenpoNm" & xPoint).Visible = True
+                '表示(部署名/応援店舗名)
+                rpt.Detail.Controls("lblOenTenpoNm" & xPoint).Caption = xTenpoName
+                rpt.Detail.Controls("lblOenTenpoNm" & xPoint).Top = 15
+                rpt.Detail.Controls("lblOenTenpoNm" & xPoint).Width = 106  * (xCount + 1)
+                rpt.Detail.Controls("lblOenTenpoNm" & xPoint).BackStyle= 0
+                rpt.Detail.Controls("lblOenTenpoNm" & xPoint).Visible = True
+            end if
+            xCount = 0
+        end if
+
+    next
+
+    if  xCount  <> 0 then
+        '表示(ｼﾌﾄ枠)
+        rpt.Detail.Controls("ShpOenTenpoNm" & xPoint).Top = 0
+        rpt.Detail.Controls("ShpOenTenpoNm" & xPoint).Width = 105.9 * (xCount + 1) - 50
+        rpt.Detail.Controls("ShpOenTenpoNm" & xPoint).LineWeight = 3 
+        rpt.Detail.Controls("ShpOenTenpoNm" & xPoint).BackStyle= 0
+        rpt.Detail.Controls("ShpOenTenpoNm" & xPoint).Visible = True
+        '表示(部署名/応援店舗名)
+        rpt.Detail.Controls("lblOenTenpoNm" & xPoint).Caption = xTenpoName
+        rpt.Detail.Controls("lblOenTenpoNm" & xPoint).Top = 15
+        rpt.Detail.Controls("lblOenTenpoNm" & xPoint).Width = 106  * (xCount + 1)
+        rpt.Detail.Controls("lblOenTenpoNm" & xPoint).BackStyle= 0
+        rpt.Detail.Controls("lblOenTenpoNm" & xPoint).Visible = True
+    end if
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfYmd"
+		Height="0"
+		BackStyle="1"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfSyain"
+		Height="330"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="Label42"
+		Left="705"
+		Top="36"
+		Width="900"
+		Height="250"
+		Caption="ｼﾌﾄ時間"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKei1"
+		Left="1620"
+		Top="36"
+		Width="445"
+		Height="250"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKei2"
+		Left="2049"
+		Top="36"
+		Width="445"
+		Height="250"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKei3"
+		Left="2473"
+		Top="36"
+		Width="445"
+		Height="250"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKei4"
+		Left="2897"
+		Top="36"
+		Width="445"
+		Height="250"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKei5"
+		Left="3321"
+		Top="36"
+		Width="445"
+		Height="250"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKei6"
+		Left="3745"
+		Top="36"
+		Width="445"
+		Height="250"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKei7"
+		Left="4169"
+		Top="36"
+		Width="445"
+		Height="250"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKei8"
+		Left="4593"
+		Top="36"
+		Width="445"
+		Height="250"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKei9"
+		Left="5017"
+		Top="36"
+		Width="445"
+		Height="250"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKei10"
+		Left="5441"
+		Top="36"
+		Width="445"
+		Height="250"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKei11"
+		Left="5865"
+		Top="36"
+		Width="445"
+		Height="250"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKei12"
+		Left="6289"
+		Top="36"
+		Width="445"
+		Height="250"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKei13"
+		Left="6713"
+		Top="36"
+		Width="445"
+		Height="250"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKei14"
+		Left="7137"
+		Top="36"
+		Width="445"
+		Height="250"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKei15"
+		Left="7561"
+		Top="36"
+		Width="445"
+		Height="250"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKei16"
+		Left="7985"
+		Top="36"
+		Width="445"
+		Height="250"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKei17"
+		Left="8409"
+		Top="36"
+		Width="445"
+		Height="250"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKei18"
+		Left="8833"
+		Top="36"
+		Width="445"
+		Height="250"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKei19"
+		Left="9257"
+		Top="36"
+		Width="445"
+		Height="250"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKei20"
+		Left="9681"
+		Top="36"
+		Width="445"
+		Height="250"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKei21"
+		Left="10105"
+		Top="36"
+		Width="445"
+		Height="250"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKei22"
+		Left="10529"
+		Top="36"
+		Width="445"
+		Height="250"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKei23"
+		Left="10953"
+		Top="36"
+		Width="445"
+		Height="250"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKei24"
+		Left="11377"
+		Top="36"
+		Width="445"
+		Height="250"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line57"
+		X1="695"
+		Y1="0"
+		X2="695"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line58"
+		X1="1625"
+		Y1="0"
+		X2="1625"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line59"
+		X1="2049"
+		Y1="0"
+		X2="2049"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line60"
+		X1="2473"
+		Y1="0"
+		X2="2473"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line61"
+		X1="2897"
+		Y1="0"
+		X2="2897"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line62"
+		X1="3321"
+		Y1="0"
+		X2="3321"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line63"
+		X1="3745"
+		Y1="0"
+		X2="3745"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line64"
+		X1="4169"
+		Y1="0"
+		X2="4169"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line65"
+		X1="4593"
+		Y1="0"
+		X2="4593"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line66"
+		X1="5017"
+		Y1="0"
+		X2="5017"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line67"
+		X1="5441"
+		Y1="0"
+		X2="5441"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line68"
+		X1="5865"
+		Y1="0"
+		X2="5865"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line69"
+		X1="6289"
+		Y1="0"
+		X2="6289"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line70"
+		X1="6713"
+		Y1="0"
+		X2="6713"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line71"
+		X1="7137"
+		Y1="0"
+		X2="7137"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line72"
+		X1="7561"
+		Y1="0"
+		X2="7561"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line73"
+		X1="7985"
+		Y1="0"
+		X2="7985"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line74"
+		X1="8409"
+		Y1="0"
+		X2="8409"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line75"
+		X1="8833"
+		Y1="0"
+		X2="8833"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line76"
+		X1="9257"
+		Y1="0"
+		X2="9257"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line77"
+		X1="9681"
+		Y1="0"
+		X2="9681"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line78"
+		X1="10105"
+		Y1="0"
+		X2="10105"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line79"
+		X1="10529"
+		Y1="0"
+		X2="10529"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line80"
+		X1="10953"
+		Y1="0"
+		X2="10953"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line81"
+		X1="11370"
+		Y1="0"
+		X2="11370"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line82"
+		X1="11794"
+		Y1="0"
+		X2="11794"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line83"
+		X1="12660"
+		Y1="0"
+		X2="12660"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line84"
+		X1="13545"
+		Y1="0"
+		X2="13545"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line88"
+		X1="0"
+		Y1="285"
+		X2="14640"
+		Y2="285"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line89"
+		X1="0"
+		Y1="0"
+		X2="0"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line90"
+		X1="14637"
+		Y1="0"
+		X2="14637"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="gf_txtJinkenhi"
+		Left="13575"
+		Top="30"
+		Width="1095"
+		Height="240"
+		Text="0"
+		OutputFormat="##,###,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="gf_txtWktime"
+		Left="11805"
+		Top="45"
+		Width="840"
+		Height="240"
+		Text="0"
+		OutputFormat="##0.00"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="gf_txtSWktime"
+		Left="12705"
+		Top="45"
+		Width="840"
+		Height="240"
+		Text="0"
+		OutputFormat="##0.00"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+dim xIdx 
+dim xDummy
+dim xData
+
+    'ｼﾌﾄ時間(時間別合計)
+    for xIdx = 0 to 23
+        Set xDummy= rpt.gfSyain.Controls("lblKei" & (xIdx + 1))
+        xData = xDummy.Caption
+        xDummy.Caption= FormatNumber(xData / 4,2,-1,0,0)
+    next
+
+    '予定時間(合計)
+    rpt.gf_txtWktime.text= FormatNumber(rpt.gf_txtWktime,2,-1,0,0)
+
+    'ｼﾌﾄ時間(合計)
+    rpt.gf_txtSWktime.text= FormatNumber(rpt.gf_txtSWktime,2,-1,0,0)
+
+    '人件費(合計)
+    rpt.gf_txtJinkenhi.text= FormatNumber(rpt.gf_txtJinkenhi,0,-1,0,-1)
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="PageFooter" Name="PageFooter"
+		Height="360"
+		BackStyle="1"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+</Sections>
+</ActiveReportsLayout>

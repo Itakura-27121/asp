@@ -1,0 +1,26 @@
+/**** PC—pClass *******************/
+
+.cell_field_error {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #FFC2C1, #ff69b4);
+	background:-webkit-gradient(linear, left top, left bottom, from(#FFC2C1), to(#ff69b4));
+	background:-moz-linear-gradient(#FFC2C1, #ff69b4);
+	filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FFC2C1,EndColorStr=#ff69b4);
+}
+.cell_field_green {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #bdf9d6, #3ac474);
+	background:-webkit-gradient(linear, left top, left bottom, from(#bdf9d6), to(#3ac474));
+	background:-moz-linear-gradient(#bdf9d6, #3ac474);
+	filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#bdf9d6,EndColorStr=#3ac474);
+}
+
+

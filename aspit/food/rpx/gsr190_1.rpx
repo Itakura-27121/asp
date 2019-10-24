@@ -1,0 +1,702 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ActiveReportsLayout 
+	GUIDLIB="{43820671-D2D1-4257-B684-ED4AD8612611}" GUIDREP="{A5097519-316E-46B4-A173-BE890BEFB717}" 
+	LICENSE="1000020061DE9B3D01F1D011A8E100A0C90F29FC30007900790074007400680078006900750069006F0071007200650064007400660068006700640072003400
+		7400660000003B7FD2001B26564594C48DAC4C674BED30006400790033007400680078006900750069006F007100720034003500320066006800670064007200
+		3400740066000000"
+	PrintWidth="14850"
+	DocumentName="ActiveReportsﾄﾞｷｭﾒﾝﾄ"
+	ScriptLang="VBScript"
+>
+<Watermark
+		>
+</Watermark>
+<Script>
+<![CDATA[
+Sub OnReportStart
+    rpt.PrintWidth = rpt.Printer.PaperWidth - (rpt.PageSettings.LeftMargin + rpt.PageSettings.RightMargin)
+End Sub
+]]></Script>
+<PageSettings	LeftMargin="1000"
+	RightMargin="1000"
+	TopMargin="1000"
+	BottomMargin="1000"
+	PaperSize="9"
+	PaperWidth="11911"
+	PaperHeight="16843"
+	Orientation="2"
+>
+</PageSettings>
+<StyleSheet>
+	<Style Name="Normal"
+	Value="font-family: ＭＳ Ｐゴシック; font-style: normal; font-variant: inherit; font-weight: normal; font-size: 10pt; font-size-adjust: inherit; font-stretch: inherit; color: rgb(0,0,0); background-color: rgb(255,255,255); background-image: inherit; background-repeat: inherit; background-attachment: inherit; background-x-position: inherit; background-y-position: inherit; opacity: inherit; word-spacing: inherit; letter-spacing: inherit; text-decoration: none; vertical-align: inherit; text-transform: inherit; text-align: inherit; text-indent: inherit; unicode-bidi: inherit; line-height: inherit; white-space: inherit; ddo-can-grow: inherit; ddo-can-shrink: inherit; ddo-char-set: 128; "
+	/>
+	<Style Name="Heading1"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 16pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading2"
+	Value="font-family: Times New Roman; font-style: italic; font-variant: inherit; font-weight: bold; font-size: 14pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading3"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 13pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading4"
+	/>
+</StyleSheet>
+<Sections>
+	<Section Type="ReportHeader" Name="ReportHeader"
+		Height="0"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="PageHeader" Name="PageHeader"
+		Height="945"
+		BackStyle="1"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="phLabel01Title"
+		Left="0"
+		Top="0"
+		Width="15180"
+		Height="495"
+		Caption="食材別仕入表(仕入先単位)"
+		ClassName="Normal"
+		Style="font-size: 18pt; font-style: italic; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblPrintDateTime"
+		Left="11235"
+		Top="0"
+		Width="3555"
+		Height="285"
+		Caption="lblPrintDateTime"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="phLabel02Kikan"
+		Left="20"
+		Top="670"
+		Width="800"
+		Height="250"
+		Caption="期　間"
+		ClassName="Normal"
+		Style="font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="phLabel03Kikan"
+		Left="850"
+		Top="670"
+		Width="200"
+		Height="250"
+		Caption="："
+		ClassName="Normal"
+		Style="font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="phField01Kikan"
+		DataField="期間"
+		Left="1080"
+		Top="670"
+		Width="6570"
+		Height="250"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="savDaibunrui"
+		Left="0"
+		Top="0"
+		Width="820"
+		Height="250"
+		Visible="0"
+		Text="大分類CD"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; background-color: rgb(255,255,128); "
+		>
+		</Control>
+<Script>
+<![CDATA[
+
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghKigyo"
+		Height="0"
+		DataField="企業CD"
+		RepeatStyle="1"
+		CanShrink="1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghShiire"
+		Height="780"
+		DataField="仕入先CD"
+		GroupKeepTogether="2"
+		RepeatStyle="4"
+		ColumnLayout="0"
+	>
+		<Control 
+		Type="AR.Shape"
+		Name="Shape1"
+		Left="0"
+		Top="525"
+		Width="14805"
+		Height="255"
+		BackStyle="1"
+		BackColor="14737632"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="ghsField01ShiiresakiCd"
+		DataField="仕入先CD"
+		Left="1080"
+		Top="300"
+		Width="850"
+		Height="250"
+		Text="仕入先CD"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="ghsField02ShiiresakiNm"
+		DataField="仕入先名"
+		Left="2000"
+		Top="300"
+		Width="6060"
+		Height="250"
+		Text="仕入先名"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="ghtLabel03DaibunruiCd"
+		Left="0"
+		Top="535"
+		Width="1440"
+		Height="220"
+		Caption="分類コード"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="ghtLabel04DaibunruiNm"
+		Left="1440"
+		Top="535"
+		Width="2265"
+		Height="220"
+		Caption="分類名称"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="ghtLabel05SyokuzaiCd"
+		Left="3700"
+		Top="535"
+		Width="1640"
+		Height="220"
+		Caption="食材コード"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="ghtLabel06SyokuzaiNm"
+		Left="5340"
+		Top="535"
+		Width="4425"
+		Height="220"
+		Caption="食　材　名　称"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="ghtLabel07ShiireSuryo"
+		Left="9750"
+		Top="535"
+		Width="1600"
+		Height="220"
+		Caption="仕入数量"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="ghtLabel08ShiireKingaku"
+		Left="11360"
+		Top="535"
+		Width="1600"
+		Height="220"
+		Caption="仕入金額"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="ghtLabel09HeikinTanka"
+		Left="12965"
+		Top="535"
+		Width="1600"
+		Height="220"
+		Caption="平均単価"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="ghtLine03"
+		X1="0"
+		Y1="755"
+		X2="14800"
+		Y2="755"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line1"
+		X1="0"
+		Y1="515"
+		X2="14800"
+		Y2="515"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label1"
+		Left="0"
+		Top="285"
+		Width="800"
+		Height="250"
+		Caption="仕入先名"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label2"
+		Left="850"
+		Top="285"
+		Width="200"
+		Height="250"
+		Caption="："
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblZeeKigyoNm"
+		Left="0"
+		Top="0"
+		Width="800"
+		Height="250"
+		Caption="企業名(E)"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="ghkLabel02ZeeKigyoNm"
+		Left="850"
+		Top="0"
+		Width="200"
+		Height="250"
+		Caption="："
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZeeKigyoCd"
+		DataField="FCジー企業CD"
+		Left="1080"
+		Top="0"
+		Width="850"
+		Height="250"
+		Text="99999999"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZeeKigyoNm"
+		DataField="FCジー企業名称"
+		Left="2000"
+		Top="0"
+		Width="5490"
+		Height="250"
+		Text="企業名（E)"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMeKigyoCd"
+		DataField="企業CD"
+		Left="7695"
+		Top="0"
+		Width="820"
+		Height="250"
+		Visible="0"
+		Text="企業CD"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; background-color: rgb(255,255,128); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtOutKbn"
+		DataField="出力区分"
+		Left="8910"
+		Top="0"
+		Width="1440"
+		Height="220"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; vertical-align: bottom; background-color: rgb(128,255,128); "
+		>
+		</Control>
+<Script>
+<![CDATA[
+
+
+Sub OnFormat
+	if rpt.txtMeKigyoCd.text=rpt.txtZeeKigyoCd.text  then
+		rpt.txtZeeKigyoCd.visible=false
+		rpt.txtZeeKigyoNm.visible=false
+		rpt.lblZeeKigyoNm.visible=false
+		rpt.ghkLabel02ZeeKigyoNm.visible=false
+	else
+		if rpt.txtZeeKigyoCd.text=999999999 then
+			rpt.txtZeeKigyoCd.visible=false
+			rpt.txtZeeKigyoNm.visible=false
+			rpt.ghkLabel02ZeeKigyoNm.visible=false
+			rpt.lblZeeKigyoNm.caption="総  合  計"
+		else
+			rpt.lblZeeKigyoNm.visible=true
+			rpt.txtZeeKigyoCd.visible=true
+			rpt.txtZeeKigyoNm.visible=true
+			rpt.ghkLabel02ZeeKigyoNm.visible=true
+		end if
+	end if
+End Sub
+
+]]></Script>
+	</Section>
+	<Section Type="Detail" Name="Detail"
+		Height="250"
+		BackStyle="1"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="txtDaibunruiNm"
+		DataField="大分類名"
+		Left="1440"
+		Top="0"
+		Width="2270"
+		Height="210"
+		Text="大分類名"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSyokuzaiCd"
+		DataField="企業食材CD"
+		Left="3700"
+		Top="0"
+		Width="1640"
+		Height="210"
+		Text="食材CD"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSyokuzaiNm"
+		DataField="食材名"
+		Left="5340"
+		Top="0"
+		Width="4395"
+		Height="210"
+		Text="食材名"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.DataControl"
+		Name="AdoConn"
+		Left="0"
+		Top="850"
+		Width="480"
+		Height="480"
+		Visible="0"
+		LockType="1"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtDaibunruiCd"
+		DataField="大分類CD"
+		Left="0"
+		Top="0"
+		Width="1440"
+		Height="210"
+		Text="大分類CD"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtShiireSuryo"
+		DataField="仕入数量"
+		Left="9750"
+		Top="0"
+		Width="1600"
+		Height="210"
+		Text="999,999,999"
+		OutputFormat="###,##0.000"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtShiireKingaku"
+		DataField="合計金額"
+		Left="11345"
+		Top="0"
+		Width="1600"
+		Height="210"
+		Text="999,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHeikinTanka"
+		Left="12920"
+		Top="0"
+		Width="1600"
+		Height="210"
+		Text="999,999.00"
+		OutputFormat="#,##0.00"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="detField10hidDaibunruiCd"
+		Left="0"
+		Top="360"
+		Width="1440"
+		Height="200"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+
+Sub OnFormat
+	if ccur(rpt.txtShiireSuryo.text)=0 then
+		rpt.txtHeikinTanka.text=0
+	else
+		rpt.txtHeikinTanka.text=FormatNumber(ccur(rpt.txtShiireKingaku.text)/ccur(rpt.txtShiireSuryo.text),vbTrue,vbFalse,vbTrue)
+	end if
+End Sub
+
+
+Sub OnAfterPrint
+	rpt.savDaibunrui.text=rpt.txtDaibunruiCd.text
+End Sub
+
+Sub OnBeforePrint
+	if  rpt.savDaibunrui.text=rpt.txtDaibunruiCd.text then
+		rpt.txtDaibunruiCd.visible=false
+		rpt.txtDaibunruiNm.visible=false
+	else
+		rpt.txtDaibunruiCd.visible=true
+		rpt.txtDaibunruiNm.visible=true
+	end if
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfShiire"
+		Height="270"
+		NewPage="2"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="gfsLabel01TotalTitle"
+		Left="9750"
+		Top="50"
+		Width="1600"
+		Height="220"
+		Caption="仕入先合計"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="gfsField01GokeiKingaku"
+		DataField="合計金額"
+		Left="11345"
+		Top="45"
+		Width="1605"
+		Height="220"
+		Text="9,999,999,999"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghShiire"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="gfsLine01"
+		X1="0"
+		Y1="0"
+		X2="14800"
+		Y2="0"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+
+Sub OnAfterPrint
+
+End Sub
+
+Sub OnBeforePrint
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfKigyo"
+		Height="0"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+
+Sub OnBeforePrint
+
+End Sub
+
+Sub OnAfterPrint
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="PageFooter" Name="PageFooter"
+		Height="360"
+		BackStyle="1"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+	rpt.savDaibunrui.text=0
+End Sub
+
+Sub OnBeforePrint
+
+End Sub
+
+Sub OnAfterPrint
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="ReportFooter" Name="ReportFooter"
+		Height="0"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.SubReport"
+		Name="srptTotal"
+		Left="0"
+		Top="0"
+		Width="14800"
+		Height="465"
+		Visible="0"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+</Sections>
+</ActiveReportsLayout>

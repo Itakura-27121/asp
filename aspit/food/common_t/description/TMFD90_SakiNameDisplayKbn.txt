@@ -1,0 +1,22 @@
+<div style="width:600px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「企業名称表示区分」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		 納品明細書・請求書の宛名に外食企業名を表示するか、しないかの設定です。<br />
+		 ・表示する<br />
+                　 …納品明細書・請求書の宛先に[表示企業名称]の名称を表示します。(初期値)<br /><br />
+		 ・表示しない<br />
+                　 …納品明細書・請求書の宛先が空白になります。<br />
+                　 　※店舗名や部門名も空白となります。<br /><br />
+		 ・企業名は空白で表示する<br />
+                　 …納品明細書・請求書の宛先が企業名のみ空白になります。
+	</div>
+</div>

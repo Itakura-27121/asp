@@ -1,0 +1,86 @@
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<%
+'************************************************************************
+' INCLUDE 
+'************************************************************************
+%>
+<!--#INCLUDE FILE="../../common/include.asp"-->
+<%
+'************************************************************************
+'*  ファイル名	: default.asp
+'*  版数		: 001
+'*  機能概要	: フレームを表示
+'*  備考		:
+'*  更新履歴	: 2004/01/15 Ver 001 版数を001とする  by toho大森
+'*				: 2004/02/13 Rev 4.2.13   操作監視履歴作成処理追加  by toho大森
+'*				: 2005/02/05 Rev 5.2.5    レスポンス改善(第一弾) by 山村
+'*				: 2005/09/28 Rev 5.9.28   レスポンス改善(第２弾) by 山村
+'*				: 2006/10/02 Rev 6.10.2   伝票制御機能追加 by T.Yoshimura
+'*				: 2010/10/18 Rev 10.10.18 買掛締の確認テーブルを『S_買掛締F』から『VJ_買掛締』に変更 by 鈴木
+'*  　　　　    : 2011/04/28 Rev 11.4.20  CK在庫対応(ﾏｽﾀ単価反映機能追加) BY 江﨑
+'*  　　　　    : 2011/08/02 Rev 11.8.2   エラー時のメッセージ変更 BY 鈴木
+'*  　　　　    : Rev11.10.23 VM_企業店舗食材の廃止 BY 鈴木
+'*  　　　　    : Rev18.4.27  レスポンス対応 BY 鈴木
+'*              : Rev18.9.14  No.18_037 レスポンス改善(s-867) By 松尾
+'************************************************************************
+%>
+<html>
+<!-- Revision 18.9.14 -->
+<head>
+<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
+<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
+<script Language="JavaScript">
+<!--
+	//ブラウザの戻るボタンを無効化
+	history.forward();
+-->
+</script>
+<title>出荷単価一括変更</title>
+</head>
+
+<%
+
+	SESSION("PROCID") = "GJF130"
+	
+	'メイン
+	Call asMain
+
+
+Sub asMain()
+
+	'セッションの値設定
+	Call cfSessionSet
+	
+	'セッションチェック
+	If Not cfSessionChk Then Exit Sub
+	
+	'使用可能ユーザであるかどうかチェック
+	Call csCheckUseFunction(SESSION("PROCID"))
+	
+	Dim xTitleAsp
+	xTitleAsp="title.asp?hidPhase=" & Request("hidPhase")
+%>
+<frameset rows="170px,*" frameborder="yes" border="1" framespacing="1" cols="*">
+	<frameset cols="*,400px,120px" frameborder="yes" border="1" framespacing="1" rows="*">
+		<!--タイトル部分のファイル指定(上左)-->
+		<frame name="fraTitle" scrolling="no" src="<% =xTitleAsp %>" marginheight="5px" marginwidth="5px">
+		<!--検索部分のファイル指定(上中)-->
+		<frame name="fraKensaku" scrolling="no" src="kensaku.asp" marginheight="5px" marginwidth="5px">
+		<!--コマンドボタン部分のファイル指定(上右)-->
+		<frame name="fraCommand" scrolling="no" src="command.asp" marginheight="5px" marginwidth="5px">
+	</frameset>
+	<!--明細部分のファイル指定(下)-->
+	<frame name="fraList" scrolling="auto" src="../null.asp" marginheight="5px" marginwidth="5px">
+</frameset>
+	
+<!--フレームが使用できないブラウザでの処理-->
+<noframes>
+<body>
+	<p>このページにはフレームが使用されていますが、お使いのブラウザではサポートされていません。</p>
+</body>
+</noframes>
+</html>
+<%
+End Sub
+%>

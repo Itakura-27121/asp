@@ -1,0 +1,2681 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ActiveReportsLayout 
+	GUIDLIB="{00EB2602-5BE3-4FC1-B261-059E1BBEE968}" GUIDREP="{8ACDE1D4-E457-4EFE-94C6-F933DD655F16}" 
+	LICENSE="100001003B7FD2001B26564594C48DAC4C674BED30006400790033007400680078006900750069006F0071007200340035003200660068006700640072003400
+		740066000000"
+	PrintWidth="16020"
+	DocumentName="ActiveReportsﾄﾞｷｭﾒﾝﾄ"
+	ScriptLang="VBScript"
+>
+<Watermark
+		>
+</Watermark>
+<Script>
+<![CDATA[
+Sub OnReportStart
+	rpt.PrintWidth = rpt.Printer.PaperWidth - (rpt.PageSettings.LeftMargin + rpt.PageSettings.RightMargin)
+End Sub
+]]></Script>
+<PageSettings	LeftMargin="500"
+	RightMargin="500"
+	TopMargin="600"
+	BottomMargin="720"
+	PaperSize="9"
+	PaperWidth="11904"
+	PaperHeight="16833"
+	Orientation="2"
+>
+</PageSettings>
+<StyleSheet>
+	<Style Name="Normal"
+	Value="font-family: ＭＳ Ｐゴシック; font-style: normal; font-variant: inherit; font-weight: normal; font-size: 10pt; font-size-adjust: inherit; font-stretch: inherit; color: rgb(0,0,0); background-color: rgb(255,255,255); background-image: inherit; background-repeat: inherit; background-attachment: inherit; background-x-position: inherit; background-y-position: inherit; opacity: inherit; word-spacing: inherit; letter-spacing: inherit; text-decoration: none; vertical-align: inherit; text-transform: inherit; text-align: inherit; text-indent: inherit; unicode-bidi: inherit; line-height: inherit; white-space: inherit; ddo-can-grow: inherit; ddo-can-shrink: inherit; ddo-char-set: 128; "
+	/>
+	<Style Name="Heading1"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 16pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading2"
+	Value="font-family: Times New Roman; font-style: italic; font-variant: inherit; font-weight: bold; font-size: 14pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading3"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 13pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading4"
+	/>
+</StyleSheet>
+<Sections>
+	<Section Type="PageHeader" Name="PageHeader"
+		Height="465"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="Label1"
+		Left="0"
+		Top="0"
+		Width="14882"
+		Height="425"
+		Caption="地域別売上"
+		ClassName="Normal"
+		Style="font-size: 18pt; font-style: italic; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblPrintDateTime"
+		Left="11055"
+		Top="0"
+		Width="4677"
+		Height="283"
+		Caption="lblPrintDateTime"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+End Sub
+Sub OnBeforePrint
+
+End Sub
+
+Sub OnAfterPrint
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghTenpoCd"
+		Height="1560"
+		DataField="改頁店舗CD"
+		RepeatStyle="4"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="hidFcKigyoCd"
+		DataField="FC企業CD"
+		Left="14457"
+		Top="283"
+		Width="1134"
+		Height="284"
+		Visible="0"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderRightStyle="1"
+		BorderRightColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="FC企業CD"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label67"
+		Left="142"
+		Top="283"
+		Width="992"
+		Height="284"
+		Caption="対象日 ："
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field116"
+		DataField="対象期間"
+		Left="992"
+		Top="283"
+		Width="6378"
+		Height="284"
+		Text="9999年99月99日～9999年99月99日"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label68"
+		Left="142"
+		Top="568"
+		Width="992"
+		Height="283"
+		Caption="店舗名 ："
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoCd"
+		DataField="店舗CD"
+		Left="992"
+		Top="568"
+		Width="709"
+		Height="283"
+		Text="店舗CD"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoNm"
+		DataField="店舗名称"
+		Left="2126"
+		Top="568"
+		Width="3543"
+		Height="283"
+		Text="店舗名称"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label69"
+		Left="142"
+		Top="0"
+		Width="992"
+		Height="283"
+		Caption="企業名 ："
+		ClassName="Normal"
+		Style="ddo-char-set: 128; font-family: ＭＳ ゴシック; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKigyoNm"
+		DataField="企業名称"
+		Left="2126"
+		Top="0"
+		Width="3118"
+		Height="283"
+		Text="企業名称"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKigyoCd"
+		DataField="企業CD"
+		Left="992"
+		Top="0"
+		Width="1134"
+		Height="283"
+		Text="12345678"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtFcKigyoCdNm"
+		DataField="FC企業CD"
+		Left="5386"
+		Top="0"
+		Width="10346"
+		Height="283"
+		Text="企業名(E)：99999999■■■■■□□□□□■■■■■□□□□□■■■■■"
+		Multiline="0"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label70"
+		Left="0"
+		Top="992"
+		Width="3543"
+		Height="567"
+		BorderTopStyle="7"
+		BorderTopColor="0"
+		BorderLeftStyle="7"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Caption="地域"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label71"
+		Left="9787"
+		Top="1276"
+		Width="620"
+		Height="283"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Caption="前年比"
+		ClassName="Normal"
+		Style="font-size: 8pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label72"
+		Left="11607"
+		Top="1276"
+		Width="580"
+		Height="283"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Caption="新規数"
+		ClassName="Normal"
+		Style="font-size: 8pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label73"
+		Left="10987"
+		Top="1276"
+		Width="620"
+		Height="283"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Caption="構成比"
+		ClassName="Normal"
+		Style="font-size: 8pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label74"
+		Left="10407"
+		Top="1276"
+		Width="580"
+		Height="283"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Caption="顧客数"
+		ClassName="Normal"
+		Style="font-size: 8pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label75"
+		Left="12767"
+		Top="1276"
+		Width="580"
+		Height="283"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Caption="脱落数"
+		ClassName="Normal"
+		Style="font-size: 8pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label76"
+		Left="13347"
+		Top="1276"
+		Width="620"
+		Height="283"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Caption="注文率"
+		ClassName="Normal"
+		Style="font-size: 8pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label77"
+		Left="13967"
+		Top="1276"
+		Width="620"
+		Height="283"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Caption="ﾘﾋﾟｰﾄ率"
+		ClassName="Normal"
+		Style="font-size: 8pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label78"
+		Left="12187"
+		Top="1276"
+		Width="580"
+		Height="283"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Caption="離反数"
+		ClassName="Normal"
+		Style="font-size: 8pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label79"
+		Left="15167"
+		Top="1276"
+		Width="620"
+		Height="283"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderRightStyle="7"
+		BorderRightColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Caption="顧客率"
+		ClassName="Normal"
+		Style="font-size: 8pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label80"
+		Left="14587"
+		Top="1276"
+		Width="580"
+		Height="283"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Caption="世帯数"
+		ClassName="Normal"
+		Style="font-size: 8pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label81"
+		Left="3543"
+		Top="1276"
+		Width="992"
+		Height="283"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Caption="売上金額"
+		ClassName="Normal"
+		Style="font-size: 8pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label82"
+		Left="9187"
+		Top="1276"
+		Width="600"
+		Height="283"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Caption="単価"
+		ClassName="Normal"
+		Style="font-size: 8pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label83"
+		Left="5135"
+		Top="1276"
+		Width="600"
+		Height="283"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Caption="単価"
+		ClassName="Normal"
+		Style="font-size: 8pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label84"
+		Left="6727"
+		Top="1276"
+		Width="620"
+		Height="283"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Caption="構成比"
+		ClassName="Normal"
+		Style="font-size: 8pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label85"
+		Left="7967"
+		Top="1276"
+		Width="600"
+		Height="283"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Caption="件数"
+		ClassName="Normal"
+		Style="font-size: 8pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label86"
+		Left="7347"
+		Top="1276"
+		Width="620"
+		Height="283"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Caption="前年比"
+		ClassName="Normal"
+		Style="font-size: 8pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label87"
+		Left="8567"
+		Top="1276"
+		Width="620"
+		Height="283"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Caption="前年比"
+		ClassName="Normal"
+		Style="font-size: 8pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label88"
+		Left="4535"
+		Top="1276"
+		Width="600"
+		Height="283"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Caption="件数"
+		ClassName="Normal"
+		Style="font-size: 8pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label89"
+		Left="5735"
+		Top="1276"
+		Width="992"
+		Height="283"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Caption="売上金額"
+		ClassName="Normal"
+		Style="font-size: 8pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label90"
+		Left="3543"
+		Top="992"
+		Width="2192"
+		Height="284"
+		BorderTopStyle="7"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="前年実績"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label91"
+		Left="5735"
+		Top="992"
+		Width="4672"
+		Height="284"
+		BorderTopStyle="7"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="当年実績"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label92"
+		Left="10410"
+		Top="990"
+		Width="5377"
+		Height="285"
+		BorderTopStyle="7"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderRightStyle="7"
+		BorderRightColor="0"
+		Caption="顧客実績"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidID"
+		DataField="ID"
+		Left="16441"
+		Top="0"
+		Width="283"
+		Height="283"
+		Visible="0"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderRightStyle="1"
+		BorderRightColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="ID"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidFcKigyoNm"
+		DataField="FC企業名称"
+		Left="14457"
+		Top="567"
+		Width="1134"
+		Height="283"
+		Visible="0"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderRightStyle="1"
+		BorderRightColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="FC企業名称"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line17"
+		X1="0"
+		Y1="1701"
+		X2="15787"
+		Y2="1701"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line18"
+		X1="0"
+		Y1="1560"
+		X2="15787"
+		Y2="1560"
+		LineStyle="0"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	rpt.txtFcKigyoCdNm.text=""
+	select case rpt.hidID.text
+		case "GIR270" , "GIR273"
+			rpt.txtFcKigyoCdNm.visible=false
+		case "GIR271" 
+			rpt.txtFcKigyoCdNm.visible=true
+			rpt.txtFcKigyoCdNm.text="企業名(E)：" & rpt.hidFcKigyoCd.text & "  " & rpt.hidFcKigyoNm.text
+		case "GIR272"		
+			rpt.txtFcKigyoCdNm.visible=true
+			rpt.txtFcKigyoCdNm.text="企業名(R)：" & rpt.hidFcKigyoCd.text & "  " & rpt.hidFcKigyoNm.text	
+	end select
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghEria"
+		Height="285"
+		DataField="ｴﾘｱCD"
+		RepeatStyle="4"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="txtEriaNm"
+		DataField="ｴﾘｱ名称"
+		Left="0"
+		Top="0"
+		Width="15787"
+		Height="283"
+		BorderLeftStyle="7"
+		BorderLeftColor="0"
+		BorderRightStyle="7"
+		BorderRightColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="エリア"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: left; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidEriaCd"
+		DataField="ｴﾘｱCD"
+		Left="16299"
+		Top="0"
+		Width="1134"
+		Height="283"
+		Visible="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="エリアCD"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidEriaNm"
+		DataField="ｴﾘｱ名称"
+		Left="17575"
+		Top="0"
+		Width="1134"
+		Height="283"
+		Visible="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="エリア名称"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line15"
+		X1="0"
+		Y1="0"
+		X2="15787"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line16"
+		X1="0"
+		Y1="283"
+		X2="15787"
+		Y2="283"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	rpt.txtEriaNm.text=""
+	rpt.txtEriaNm.text="エリア：" & rpt.hidEriaCd.text & "  " & rpt.hidEriaNm.text
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="Detail" Name="Detail"
+		Height="285"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="txtTiikiNm"
+		DataField="地域名称"
+		Left="0"
+		Top="0"
+		Width="3540"
+		Height="283"
+		BorderLeftStyle="7"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="地域名称"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: left; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="ZennenUriage"
+		DataField="前年売上金額"
+		Left="3543"
+		Top="0"
+		Width="992"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="99,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="TounenUriage"
+		DataField="当年売上金額"
+		Left="5735"
+		Top="0"
+		Width="992"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="99,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="ZennenKensu"
+		DataField="前年件数"
+		Left="4535"
+		Top="0"
+		Width="600"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="99,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="ZennenTanka"
+		DataField="前年単価"
+		Left="5135"
+		Top="0"
+		Width="600"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="99,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="TounenKouseihi"
+		DataField="当年構成比"
+		Left="6727"
+		Top="0"
+		Width="620"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="999.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Setaisu"
+		DataField="世帯数"
+		Left="14587"
+		Top="0"
+		Width="580"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="9,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Kokyakuritu"
+		DataField="顧客率"
+		Left="15167"
+		Top="0"
+		Width="620"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderRightStyle="7"
+		BorderRightColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="999.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Ripitosu"
+		DataField="ﾘﾋﾟｰﾄ率"
+		Left="13967"
+		Top="0"
+		Width="620"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="999.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="KokyakuKouseihi"
+		DataField="顧客構成比"
+		Left="10987"
+		Top="0"
+		Width="620"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="999.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="TankaZennenhi"
+		DataField="単価前年比"
+		Left="9787"
+		Top="0"
+		Width="620"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="999.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Tyumonritu"
+		DataField="注文率"
+		Left="13347"
+		Top="0"
+		Width="620"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="999.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="KensuZennenhi"
+		DataField="件数前年比"
+		Left="8567"
+		Top="0"
+		Width="620"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="999.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="UriageZennenhi"
+		DataField="売上金額前年比"
+		Left="7347"
+		Top="0"
+		Width="620"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="999.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Daturakusu"
+		DataField="脱落数"
+		Left="12767"
+		Top="0"
+		Width="580"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="9,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Rihansu"
+		DataField="離反数"
+		Left="12187"
+		Top="0"
+		Width="580"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="9,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Sinkisu"
+		DataField="新規数"
+		Left="11607"
+		Top="0"
+		Width="580"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="9,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Kokyakusu"
+		DataField="顧客数"
+		Left="10407"
+		Top="0"
+		Width="580"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="9,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="TounenKensu"
+		DataField="当年件数"
+		Left="7967"
+		Top="0"
+		Width="600"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="99,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="TounenTanka"
+		DataField="当年単価"
+		Left="9187"
+		Top="0"
+		Width="600"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="99,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.DataControl"
+		Name="AdoConn"
+		Left="709"
+		Top="425"
+		Width="992"
+		Height="851"
+		Visible="0"
+		LockType="1"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidUriageZennenhi"
+		DataField="売上金額前年比"
+		Left="15874"
+		Top="0"
+		Width="1417"
+		Height="283"
+		Visible="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="売上金額前年比"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidKensuZennenhi"
+		DataField="件数前年比"
+		Left="16724"
+		Top="0"
+		Width="1134"
+		Height="283"
+		Visible="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="件数前年比"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidTankaZennenhi"
+		DataField="単価前年比"
+		Left="17717"
+		Top="0"
+		Width="1133"
+		Height="283"
+		Visible="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="単価前年比"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line13"
+		X1="0"
+		Y1="283"
+		X2="15787"
+		Y2="283"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line14"
+		X1="0"
+		Y1="0"
+		X2="15787"
+		Y2="0"
+		LineStyle="0"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	
+	
+	if CDbl(rpt.hidUriageZennenhi.text)>=10 then	'売上金額前年比
+		rpt.UriageZennenhi.style = "font-size: 8pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+	else
+		rpt.UriageZennenhi.style = "font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+	end if
+	if CDbl(rpt.hidKensuZennenhi.text)>=10 then	'件数前年比
+		rpt.KensuZennenhi.style="font-size: 8pt; text-align: right; vertical-align: middle; "
+	else
+		rpt.KensuZennenhi.style="font-size: 9pt; text-align: right; vertical-align: middle; "
+	end if
+	if CDbl(rpt.hidTankaZennenhi.text)>=10 then	'単価前年比
+		rpt.TankaZennenhi.style="font-size: 8pt; text-align: right; vertical-align: middle; "
+	else
+		rpt.TankaZennenhi.style="font-size: 9pt; text-align: right; vertical-align: middle; "
+	end if
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfEria"
+		Height="285"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="txtEriaKei"
+		DataField="ｴﾘｱ名称"
+		Left="0"
+		Top="0"
+		Width="3543"
+		Height="283"
+		BorderLeftStyle="7"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="エリア"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: left; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="ZennenUriageEria"
+		DataField="前年売上金額"
+		Left="3543"
+		Top="0"
+		Width="992"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="99,999,999"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghEria"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="TounenUriageEria"
+		DataField="当年売上金額"
+		Left="5735"
+		Top="0"
+		Width="992"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="99,999,999"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghEria"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="ZennenKensuEria"
+		DataField="前年件数"
+		Left="4535"
+		Top="0"
+		Width="600"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="99,999"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghEria"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="SetaisuEria"
+		DataField="世帯数"
+		Left="14587"
+		Top="0"
+		Width="580"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="9,999"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghEria"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field90"
+		DataField="脱落数"
+		Left="12767"
+		Top="0"
+		Width="580"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="9,999"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghEria"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field91"
+		DataField="離反数"
+		Left="12187"
+		Top="0"
+		Width="580"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="9,999"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghEria"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field92"
+		DataField="新規数"
+		Left="11607"
+		Top="0"
+		Width="580"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="9,999"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghEria"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="KokyakusuEria"
+		DataField="顧客数"
+		Left="10407"
+		Top="0"
+		Width="580"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="9,999"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghEria"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="TounenKensuEria"
+		DataField="当年件数"
+		Left="7967"
+		Top="0"
+		Width="600"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="99,999"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghEria"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label66"
+		Left="3118"
+		Top="0"
+		Width="425"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Caption="計"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidUriageZennenhi2"
+		DataField="売上金額前年比"
+		Left="15874"
+		Top="0"
+		Width="1417"
+		Height="283"
+		Visible="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="売上金額前年比"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		SummaryType="3"
+		SummaryFunc="1"
+		SummaryRunning="1"
+		SummaryGroup="ghEria"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidKensuZennenhi2"
+		DataField="件数前年比"
+		Left="16724"
+		Top="0"
+		Width="1134"
+		Height="283"
+		Visible="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="件数前年比"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		SummaryType="3"
+		SummaryFunc="1"
+		SummaryRunning="1"
+		SummaryGroup="ghEria"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidTankaZennenhi2"
+		DataField="単価前年比"
+		Left="17717"
+		Top="0"
+		Width="1133"
+		Height="283"
+		Visible="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="単価前年比"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		SummaryType="3"
+		SummaryFunc="1"
+		SummaryRunning="1"
+		SummaryGroup="ghEria"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="ZennenTankaEria"
+		Left="5135"
+		Top="0"
+		Width="600"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="99,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="UriageZennenhiEria"
+		Left="7347"
+		Top="0"
+		Width="620"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="999.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="KensuZennenhiEria"
+		Left="8567"
+		Top="0"
+		Width="620"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="999.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="TankaZennenhiEria"
+		Left="9787"
+		Top="0"
+		Width="620"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="999.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="TyumonrituEria"
+		Left="13347"
+		Top="0"
+		Width="620"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="999.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="TounenTankaEria"
+		Left="9187"
+		Top="0"
+		Width="600"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="99,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidTenpoKokyakusu"
+		DataField="店舗顧客数"
+		Left="18567"
+		Top="0"
+		Width="1134"
+		Height="283"
+		Visible="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="店舗顧客数"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="RepeatrituEria"
+		Left="13967"
+		Top="0"
+		Width="620"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="999.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="KokyakurituEria"
+		Left="15167"
+		Top="0"
+		Width="620"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderRightStyle="7"
+		BorderRightColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="999.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidTenpoUriagekeiEria"
+		DataField="店舗売上金額合計"
+		Left="19134"
+		Top="0"
+		Width="1559"
+		Height="283"
+		Visible="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="店舗売上金額合計"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidRepeatsu"
+		DataField="ﾘﾋﾟｰﾄ数"
+		Left="20409"
+		Top="0"
+		Width="709"
+		Height="283"
+		Visible="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="ﾘﾋﾟｰﾄ数"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghEria"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="UriageKouseihiEria"
+		Left="6727"
+		Top="0"
+		Width="620"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="999.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="KokyakuKouseihiEria"
+		Left="10987"
+		Top="0"
+		Width="620"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="999.9%"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidTiikiKokyakusuEria"
+		DataField="地域顧客数"
+		Left="20835"
+		Top="0"
+		Width="1134"
+		Height="283"
+		Visible="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="地域顧客数"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghEria"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line11"
+		X1="0"
+		Y1="283"
+		X2="15787"
+		Y2="283"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line12"
+		X1="0"
+		Y1="0"
+		X2="15787"
+		Y2="0"
+		LineStyle="0"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	rpt.txtEriaKei.text="エリア：" &  rpt.hidEriaCd.text & "  " & rpt.txtEriaKei.text
+
+dim xtxt1
+dim xtxt2
+	'前年単価
+	xtxt1=rpt.ZennenUriageEria.text
+	xtxt2=rpt.ZennenKensuEria.text
+	if clng(xtxt2)<>0 then
+		rpt.ZennenTankaEria.text=FormatNumber(ccur(xtxt1)/ccur(xtxt2),0,-1,-1,-1)
+	else	
+		rpt.ZennenTankaEria.text=0
+	end if
+	'売上構成比
+	xtxt1=rpt.TounenUriageEria.text
+	xtxt2=rpt.hidTenpoUriagekeiEria.text
+	if clng(xtxt2)<>0 then
+		rpt.UriageKouseihiEria.text=FormatPercent(ccur(xtxt1)/ccur(xtxt2),1,-1,-1,0)
+	else	
+		rpt.UriageKouseihiEria.text=FormatPercent(0,1,-1,-1,0)
+	end if
+	'売上前年比
+	rpt.UriageZennenhiEria.style = "font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+	xtxt1=rpt.TounenUriageEria.text
+	xtxt2=rpt.ZennenUriageEria.text
+	if clng(xtxt2)<>0 then
+		if (ccur(xtxt1)/ccur(xtxt2))>=10 then	
+			rpt.UriageZennenhiEria.style = "font-size: 8pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		else
+			rpt.UriageZennenhiEria.style = "font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		end if
+		rpt.UriageZennenhiEria.text=FormatPercent(ccur(xtxt1)/ccur(xtxt2),1,-1,-1,0)
+	else	
+		rpt.UriageZennenhiEria.text=FormatPercent(0,1,-1,-1,0)
+	end if
+	'件数前年比
+	rpt.KensuZennenhiEria.style="font-size: 9pt; text-align: right; vertical-align: middle; "
+	xtxt1=rpt.TounenKensuEria.text
+	xtxt2=rpt.ZennenKensuEria.text
+	if clng(xtxt2)<>0 then
+		
+		if (ccur(xtxt1)/ccur(xtxt2))>=10 then
+			rpt.KensuZennenhiEria.style="font-size: 8pt; text-align: right; vertical-align: middle; "'
+		else
+			rpt.KensuZennenhiEria.style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		end if	
+		rpt.KensuZennenhiEria.text=FormatPercent(ccur(xtxt1)/ccur(xtxt2),1,-1,-1,0)
+	else	
+		rpt.KensuZennenhiEria.text=FormatPercent(0,1,-1,-1,0)
+	end if
+	'当年単価
+	xtxt1=rpt.TounenUriageEria.text
+	xtxt2=rpt.TounenKensuEria.text
+	if clng(xtxt2)<>0 then
+		rpt.TounenTankaEria.text=FormatNumber(ccur(xtxt1)/ccur(xtxt2),0,-1,-1,-1)
+	else	
+		rpt.TounenTankaEria.text=0
+	end if
+	'単価前年比
+	rpt.TankaZennenhiEria.style="font-size: 9pt; text-align: right; vertical-align: middle; "
+	xtxt1=rpt.TounenTankaEria.text
+	xtxt2=rpt.ZennenTankaEria.text
+	if clng(xtxt2)<>0 then
+		if (ccur(xtxt1)/ccur(xtxt2))>=10 then
+			rpt.TankaZennenhiEria.style="font-size: 8pt; text-align: right; vertical-align: middle; "
+		else
+			rpt.TankaZennenhiEria.style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		end if
+		rpt.TankaZennenhiEria.text=FormatPercent(ccur(xtxt1)/ccur(xtxt2),1,-1,-1,0)
+	else	
+		rpt.TankaZennenhiEria.text=FormatPercent(0,1,-1,-1,0)
+	end if
+	'顧客構成比
+	xtxt1=rpt.KokyakusuEria.text
+	xtxt2=rpt.hidTenpoKokyakusu.text
+	if clng(xtxt2)<>0 then
+		rpt.KokyakuKouseihiEria.text=FormatPercent(ccur(xtxt1)/ccur(xtxt2),1,-1,-1,0)
+	else	
+		rpt.KokyakuKouseihiEria.text=FormatPercent(0,1,-1,-1,0)
+	end if
+	'注文率
+	xtxt1=rpt.KokyakusuEria.text
+	xtxt2=rpt.hidTiikiKokyakusuEria.text
+	if clng(xtxt2)<>0 then
+		rpt.TyumonrituEria.text=FormatPercent(ccur(xtxt1)/ccur(xtxt2),1,-1,-1,0)
+	else	
+		rpt.TyumonrituEria.text=FormatPercent(0,1,-1,-1,0)
+	end if
+	'ﾘﾋﾟｰﾄ率
+	xtxt1=rpt.hidRepeatsu.text
+	xtxt2=rpt.KokyakusuEria.text
+	if clng(xtxt2)<>0 then
+		rpt.RepeatrituEria.text=FormatPercent(ccur(xtxt1)/ccur(xtxt2),1,-1,-1,0)
+	else	
+		rpt.RepeatrituEria.text=FormatPercent(0,1,-1,-1,0)
+	end if
+	'顧客率
+	xtxt1=rpt.KokyakusuEria.text
+	xtxt2=rpt.SetaisuEria.text
+	if clng(xtxt2)<>0 then
+		rpt.KokyakurituEria.text=FormatPercent(ccur(xtxt1)/ccur(xtxt2),1,-1,-1,0)
+	else	
+		rpt.KokyakurituEria.text=FormatPercent(0,1,-1,-1,0)
+	end if
+'
+
+	'世帯数１０万台以上の場合ﾌｫﾝﾄ9→8
+	if clng(rpt.SetaisuEria.text)>=100000 then
+		rpt.SetaisuEria.style="font-size: 8pt; text-align: right; vertical-align: middle; "
+	end if
+End Sub]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="ghTenpo"
+		Height="285"
+		NewPage="2"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="ZennenUriageGoukei"
+		DataField="前年売上金額"
+		Left="3543"
+		Top="0"
+		Width="992"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="7"
+		BorderBottomColor="0"
+		Text="99,999,999"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghTenpoCd"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="TounenUriageGoukei"
+		DataField="当年売上金額"
+		Left="5735"
+		Top="0"
+		Width="992"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="7"
+		BorderBottomColor="0"
+		Text="99,999,999"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghTenpoCd"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="ZennenKensuGoukei"
+		DataField="前年件数"
+		Left="4535"
+		Top="0"
+		Width="600"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="7"
+		BorderBottomColor="0"
+		Text="99,999"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghTenpoCd"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="SetaisuGoukei"
+		DataField="世帯数"
+		Left="14587"
+		Top="0"
+		Width="580"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="7"
+		BorderBottomColor="0"
+		Text="9,999"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghTenpoCd"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field135"
+		DataField="脱落数"
+		Left="12767"
+		Top="0"
+		Width="580"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="7"
+		BorderBottomColor="0"
+		Text="9,999"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghTenpoCd"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field136"
+		DataField="離反数"
+		Left="12187"
+		Top="0"
+		Width="580"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="7"
+		BorderBottomColor="0"
+		Text="9,999"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghTenpoCd"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field137"
+		DataField="新規数"
+		Left="11607"
+		Top="0"
+		Width="580"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="7"
+		BorderBottomColor="0"
+		Text="9,999"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghTenpoCd"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="KokyakusuGoukei"
+		DataField="顧客数"
+		Left="10407"
+		Top="0"
+		Width="580"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="7"
+		BorderBottomColor="0"
+		Text="9,999"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghTenpoCd"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="TounenKensuGoukei"
+		DataField="当年件数"
+		Left="7967"
+		Top="0"
+		Width="600"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="7"
+		BorderBottomColor="0"
+		Text="99,999"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghTenpoCd"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label93"
+		Left="0"
+		Top="0"
+		Width="3543"
+		Height="283"
+		BorderLeftStyle="7"
+		BorderLeftColor="0"
+		BorderBottomStyle="7"
+		BorderBottomColor="0"
+		Caption="合計"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidUriageZennenhi3"
+		DataField="売上金額前年比"
+		Left="16016"
+		Top="0"
+		Width="1417"
+		Height="283"
+		Visible="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="売上金額前年比"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		SummaryType="3"
+		SummaryFunc="1"
+		SummaryRunning="1"
+		SummaryGroup="ghTenpoCd"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidKensuZennenhi3"
+		DataField="件数前年比"
+		Left="16724"
+		Top="0"
+		Width="1134"
+		Height="283"
+		Visible="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="件数前年比"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		SummaryType="3"
+		SummaryFunc="1"
+		SummaryRunning="1"
+		SummaryGroup="ghTenpoCd"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidTankaZennenhi3"
+		DataField="単価前年比"
+		Left="17717"
+		Top="0"
+		Width="1133"
+		Height="283"
+		Visible="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="単価前年比"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		SummaryType="3"
+		SummaryFunc="1"
+		SummaryRunning="1"
+		SummaryGroup="ghTenpoCd"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="ZennenTankaGoukei"
+		Left="5135"
+		Top="0"
+		Width="600"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="7"
+		BorderBottomColor="0"
+		Text="99,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="UriageZennenhiGoukei"
+		Left="7347"
+		Top="0"
+		Width="620"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="7"
+		BorderBottomColor="0"
+		Text="999.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="KensuZennenhiGoukei"
+		Left="8567"
+		Top="0"
+		Width="620"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="7"
+		BorderBottomColor="0"
+		Text="999.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="TankaZennenhiGoukei"
+		Left="9787"
+		Top="0"
+		Width="620"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="7"
+		BorderBottomColor="0"
+		Text="999.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="TyumonrituGoukei"
+		Left="13347"
+		Top="0"
+		Width="620"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="7"
+		BorderBottomColor="0"
+		Text="999.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="RepeatrituGoukei"
+		Left="13967"
+		Top="0"
+		Width="620"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="7"
+		BorderBottomColor="0"
+		Text="999.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="KokyakurituGoukei"
+		Left="15167"
+		Top="0"
+		Width="620"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderRightStyle="7"
+		BorderRightColor="0"
+		BorderBottomStyle="7"
+		BorderBottomColor="0"
+		Text="999.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="TounenTankaGoukei"
+		Left="9187"
+		Top="0"
+		Width="600"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="7"
+		BorderBottomColor="0"
+		Text="99,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidTenpoKokyakusuGoukei"
+		DataField="店舗顧客数"
+		Left="18850"
+		Top="0"
+		Width="1134"
+		Height="283"
+		Visible="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="店舗顧客数"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidTenpoUriageGoukei"
+		DataField="店舗売上金額合計"
+		Left="19559"
+		Top="0"
+		Width="1559"
+		Height="283"
+		Visible="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="店舗売上金額合計"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidRepeatsuGoukei"
+		DataField="ﾘﾋﾟｰﾄ数"
+		Left="20976"
+		Top="0"
+		Width="709"
+		Height="283"
+		Visible="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="ﾘﾋﾟｰﾄ数"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghTenpoCd"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="UriageKouseihiGoukei"
+		Left="6727"
+		Top="0"
+		Width="620"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="7"
+		BorderBottomColor="0"
+		Text="999.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="KokyakuKouseihiGoukei"
+		Left="10987"
+		Top="0"
+		Width="620"
+		Height="283"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="7"
+		BorderBottomColor="0"
+		Text="999.9%"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidTiikiKokyakusuGoukei"
+		DataField="地域顧客数"
+		Left="21402"
+		Top="0"
+		Width="1133"
+		Height="283"
+		Visible="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="地域顧客数"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghTenpoCd"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line9"
+		X1="0"
+		Y1="283"
+		X2="15787"
+		Y2="283"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line10"
+		X1="0"
+		Y1="0"
+		X2="15787"
+		Y2="0"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+Dim xtxt1
+Dim xtxt2
+	'前年単価
+	xtxt1=rpt.ZennenUriageGoukei.text
+	xtxt2=rpt.ZennenKensuGoukei.text
+	if clng(xtxt2)<>0 then
+		rpt.ZennenTankaGoukei.text=FormatNumber(ccur(xtxt1)/ccur(xtxt2),0,-1,-1,-1)
+	else
+		rpt.ZennenTankaGoukei.text=0
+	end if
+	'売上構成比
+	xtxt1=rpt.TounenUriageGoukei.text
+	xtxt2=rpt.hidTenpoUriageGoukei.text
+	if clng(xtxt2)<>0 then
+		rpt.UriageKouseihiGoukei.text=FormatPercent(ccur(xtxt1)/ccur(xtxt2),1,-1,-1,0)
+	else
+		rpt.UriageKouseihiGoukei.text=FormatPercent(0,1,-1,-1,0)
+	end if
+	'売上前年比
+	rpt.UriageZennenhiGoukei.style = "font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+	xtxt1=rpt.TounenUriageGoukei.text
+	xtxt2=rpt.ZennenUriageGoukei.text
+	if clng(xtxt2)<>0 then
+		if ccur(xtxt1)/ccur(xtxt2)>=10 then
+			rpt.UriageZennenhiGoukei.style = "font-size: 8pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		else
+			rpt.UriageZennenhiGoukei.style = "font-size: 9pt; text-align: right; vertical-align: middle; white-space: nowrap; "
+		end if
+		rpt.UriageZennenhiGoukei.text=FormatPercent(ccur(xtxt1)/ccur(xtxt2),1,-1,-1,0)
+	else
+		rpt.UriageZennenhiGoukei.text=FormatPercent(0,1,-1,-1,0)
+	end if
+	'件数前年比
+	rpt.KensuZennenhiGoukei.style="font-size: 9pt; text-align: right; vertical-align: middle; "
+	xtxt1=rpt.TounenKensuGoukei.text
+	xtxt2=rpt.ZennenKensuGoukei.text
+	if clng(xtxt2)<>0 then
+		if ccur(xtxt1)/ccur(xtxt2)>=10 then
+			rpt.KensuZennenhiGoukei.style="font-size: 8pt; text-align: right; vertical-align: middle; "
+		else
+			rpt.KensuZennenhiGoukei.style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		end if
+		rpt.KensuZennenhiGoukei.text=FormatPercent(ccur(xtxt1)/ccur(xtxt2),1,-1,-1,0)
+	else
+		rpt.KensuZennenhiGoukei.text=FormatPercent(0,1,-1,-1,0)
+	end if
+	'当年単価
+	xtxt1=rpt.TounenUriageGoukei.text
+	xtxt2=rpt.TounenKensuGoukei.text
+	if clng(xtxt2)<>0 then
+		rpt.TounenTankaGoukei.text=FormatNumber(ccur(xtxt1)/ccur(xtxt2),0,-1,-1,-1)
+	else
+		rpt.TounenTankaGoukei.text=0
+	end if
+	'単価前年比
+	rpt.TankaZennenhiGoukei.style="font-size: 9pt; text-align: right; vertical-align: middle; "
+	xtxt1=rpt.TounenTankaGoukei.text
+	xtxt2=rpt.ZennenTankaGoukei.text
+	if clng(xtxt2)<>0 then
+		if ccur(xtxt1)/ccur(xtxt2)>=10 then
+			rpt.TankaZennenhiGoukei.style="font-size: 8pt; text-align: right; vertical-align: middle; "
+		else
+			rpt.TankaZennenhiGoukei.style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		end if
+		rpt.TankaZennenhiGoukei.text=FormatPercent(ccur(xtxt1)/ccur(xtxt2),1,-1,-1,0)
+	else
+		rpt.TankaZennenhiGoukei.text=FormatPercent(0,1,-1,-1,0)
+	end if
+	'顧客構成比
+	xtxt1=rpt.KokyakusuGoukei.text
+	xtxt2=rpt.hidTenpoKokyakusuGoukei.text
+	if clng(xtxt2)<>0 then
+		rpt.KokyakuKouseihiGoukei.text=FormatPercent(ccur(xtxt1)/ccur(xtxt2),1,-1,-1,0)
+	else
+		rpt.KokyakuKouseihiGoukei.text=FormatPercent(0,1,-1,-1,0)
+	end if
+	'注文率
+	xtxt1=rpt.KokyakusuGoukei.text
+	xtxt2=rpt.hidTiikiKokyakusuGoukei.text
+	if clng(xtxt2)<>0 then
+		rpt.TyumonrituGoukei.text=FormatPercent(ccur(xtxt1)/ccur(xtxt2),1,-1,-1,0)
+	else
+		rpt.TyumonrituGoukei.text=FormatPercent(0,1,-1,-1,0)
+	end if	
+	'ﾘﾋﾟｰﾄ率
+	xtxt1=rpt.hidRepeatsuGoukei.text
+	xtxt2=rpt.KokyakusuGoukei.text
+	if clng(xtxt2)<>0 then
+		rpt.RepeatrituGoukei.text=FormatPercent(ccur(xtxt1)/ccur(xtxt2),1,-1,-1,0)
+	else
+		rpt.RepeatrituGoukei.text=FormatPercent(0,1,-1,-1,0)
+	end if
+	'顧客率
+	xtxt1=rpt.KokyakusuGoukei.text
+	xtxt2=rpt.SetaisuGoukei.text
+	if clng(xtxt2)<>0 then
+		rpt.KokyakurituGoukei.text=FormatPercent(ccur(xtxt1)/ccur(xtxt2),1,-1,-1,0)
+	else
+		rpt.KokyakurituGoukei.text=FormatPercent(0,1,-1,-1,0)
+	end if
+
+	'世帯数10万台以上の場合ﾌｫﾝﾄ9→8
+	if clng(rpt.SetaisuGoukei.text)>=100000 then
+		rpt.SetaisuGoukei.style="font-size: 8pt; text-align: right; vertical-align: middle; "
+	end if
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="PageFooter" Name="PageFooter"
+		Height="360"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+</Sections>
+</ActiveReportsLayout>

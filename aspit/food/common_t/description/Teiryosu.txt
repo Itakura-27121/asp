@@ -1,0 +1,13 @@
+<div style="width:800px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_th">
+		<div class="divTitleBox2 divTitleBox2_th">
+			<div class="divTitleBox3">「定量数」の説明</div>
+		</div>
+	</div>
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+	    更新押下により、ここに入力した値が設定店舗のマスタに登録されます。<br>
+	    ※定量数は発注単位の数量です。
+	</div>
+</div>

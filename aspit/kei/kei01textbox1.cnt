@@ -1,0 +1,51 @@
+<!-- ﾃｷｽﾄﾌｨｰﾙﾄﾞ(1行) -->
+<%
+Session("Text_Cnt") = Session("Text_Cnt") + 1
+Session("Enqueteobj").Add IDX,""
+
+'--------------
+' 入力ﾁｪｯｸ確認
+'--------------
+select case Application(MyAppSubID & "ItemType" & IDX)
+	' 数値ﾁｪｯｸ
+	case "numeric"
+		ItemCheck = " onblur=""EBJSNancheck(this.form.text" & Session("Text_Cnt") & ")"""
+
+	' ﾒｰﾙｱﾄﾞﾚｽﾁｪｯｸ
+	case "mail"
+		ItemCheck = " onblur=""EBJSmailcheck(this.form.text" & Session("Text_Cnt") & ")"""
+
+	' 数値ﾁｪｯｸ（自動計算用）
+	case "numericCal"
+		ItemCheck = " onblur=""if (EBJSNancheck(this.form.text" & Session("Text_Cnt") & ") == true){cal(this.form)}"""
+
+	' ﾁｪｯｸなし
+	case else
+		ItemCheck = ""
+end select
+
+'-------------------
+' ﾗﾍﾞﾙの表示位置確認
+'-------------------
+'%CUSTOMIZE 1(1)↓%
+LabelName = Application(MyAppSubID & "ItemName" & IDX)
+'%CUSTOMIZE 2(1)↓%
+ItemLen = Application(MyAppSubID & "ItemLength" & IDX)
+
+' 必須表示
+if Application(MyAppSubID & "Hisuu" & IDX) = 2 then
+	LabelName = LabelName & "(必須)"
+end if
+
+InputObj = "<INPUT type=""text"" name=""text" & Session("Text_Cnt") & """ value=""" & Session("text" & Session("Text_Cnt")) & """" _
+	& " size=""" & ItemLen & """ maxlength=""" & ItemLen & """" & ItemCheck & ">"
+
+select case Application(MyAppSubID & "NamePosition" & IDX)
+	' ﾗﾍﾞﾙ(左表示)
+	case 1 %><TD NOWRAP width=12% align="right" valign="top">
+		<IMG src="../Image/midashi/title.gif">&nbsp;&nbsp;</TD><TD NOWRAP width=83% align=left><%=InputObj%></TD><TD width=5% align="left" valign="top"><IMG src="../image/mark/Hs-8pt.gif"></TD><%
+       ' ﾗﾍﾞﾙ(右表示)
+	case else %>
+		<%=InputObj%>&nbsp;<%= LabelName %><%
+end select
+%>

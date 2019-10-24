@@ -1,0 +1,27 @@
+BODY
+{
+    BACKGROUND-ATTACHMENT: fixed;
+    BACKGROUND-IMAGE: url("images/gh.gif");
+    FONT-FAMILY: '‚l‚r ‚oƒSƒVƒbƒN';
+    FONT-SIZE: 10pt
+}
+P
+{
+    FONT-FAMILY: '‚l‚r ‚oƒSƒVƒbƒN';
+    FONT-SIZE: 10pt
+}
+TR
+{
+    FONT-FAMILY: '‚l‚r ‚oƒSƒVƒbƒN';
+    FONT-SIZE: 10pt
+}
+TD
+{
+    FONT-FAMILY: '‚l‚r ‚oƒSƒVƒbƒN';
+    FONT-SIZE: 10pt
+}
+IMG.CMDBTN
+{
+    height:18px;
+    width:90px;
+}

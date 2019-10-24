@@ -1,0 +1,151 @@
+<!-- default_dim.asp -->
+<%
+Response.Charset = "Shift_JIS"
+'************************************************************************
+'*  ファイル名  : default_dim.asp
+'*  機能概要    : モジュールグローバル変数の宣言
+'*  備考        : 定数はdefault_const.asp
+'*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分、消費税率区分追加 by田原
+'************************************************************************
+
+'【デバッグモードフラグ】※food/common/const.aspで定義
+'  フラグがTrueの場合、必要に応じてデバッグログの出力を行って下さい。
+'  （引継ぎ変数値、SQL文、ajaxのエラーHTML、等）
+agblnDebugMode = False
+'agblnDebugMode = True
+'  デバッグ情報コレクション
+Dim apDebugInformation
+
+'【ログ出力用名称】※food/common/const.aspで定義
+'Ajax呼出時は適切に受け渡すこと
+'Dim agstrLogName
+
+'【タイトル】
+Dim apstrTitle
+
+'【サブタイトル】
+Dim apstrSubTitle
+
+'【結果コード】
+Dim aplngResultCode
+    aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
+
+'【処理モード】
+Dim aplngDefault_ShoriMode
+    aplngDefault_ShoriMode = P_CON_SHORI_MODE_KENSAKU
+
+'【標準定義変数（テンプレートで使用など）】
+'・テンプレート内
+Dim apRequestDataMap            'パラメータリスト取得用
+Dim apPageMoveUtil              'プログラム間画面遷移用
+'・セレクト・レイヤ向け
+Dim apstrKitenDay               '基点日
+'・Ajax処理で頻出
+Dim apstrWorkCreateDate         'ワーク作成日時
+Dim apstrUpdateDate             '更新日付
+Dim apstrSourceId               'イベント起動元ID
+
+
+'【取引情報明細検索画面用】
+Dim aplngDisplayCount           '表示件数
+Dim apstrKigyoCodeFrom          'コード(From)
+Dim apstrKigyoCodeTo            'コード(To)
+Dim aplngKigyoCodeShiteiMethod  'コード(指定条件)
+Dim apstrKigyoName              '企業名称
+Dim aplngKigyoNameShiteiMethod  '企業名称(指定条件)
+Dim aplngSettingMethod          '設定有無
+Dim apblnPrecedence             '設定済を優先とする
+
+Dim aplngDataCount              'データ件数
+Dim aplngPageHoukou             'ページ方向
+Dim aplngRcdNumber              '検索開始レコード位置
+Dim apMeisaiDBResult            '明細表示用のDBResult
+Dim aplngCurrentPage            '現在ページ
+
+'【基本設定画面用】
+Dim apstrShiireName
+Dim apstrShiireRyakusho
+Dim apstrShiireZipCode
+Dim apstrShiireAddress1
+Dim apstrShiireAddress2
+Dim apstrShiireTel
+Dim apstrShiireFax
+Dim aplngShiireBankCode
+Dim aplngShiireBankBranchCode
+Dim aplngShiireYokinType
+Dim apstrShiireKouzaNumber
+Dim apstrShiireKouzaName
+Dim apstrSeikyusyoHakkouZigyosyaNo
+Dim apintDaihyoTaxRateKubun
+
+'【営業所情報明細検索画面用】
+Dim apstrEigyoshoCodeFrom
+Dim apstrEigyoshoCodeTo
+Dim apstrEigyoshoName
+Dim apstrLayerName
+Dim aplngSelectedKigyoCode
+
+'【取引情報更新用】
+Dim aplngExistsSelectedKigyoSetting ' 取引設定ﾏｽﾀの有無（画面）
+Dim aplngExistsSelectedKigyoRecord  ' 取引設定ﾏｽﾀの有無（トランザクション内）
+Dim aplngKigyoExecuteMode           ' 取引設定ﾏｽﾀの処理モード
+
+' 取引設定情報タブPOST値
+Dim aplngKigyoJidoSyukkaKbn
+Dim aplngKigyoOroshizaikoKbn
+Dim aplngKigyoFtpDataKbn
+Dim aplngKigyoHacchuCommentKbn
+Dim aplngKigyoHacchuMailKbn
+Dim aplngKigyoTsuikaHaisoKbn
+Dim aplngKigyoNKaUseKbn
+Dim aplngKigyoKigyoEigyoshoKbn
+Dim aplngKigyoSyukkaDataAutoSyokuzaiCdKbn
+Dim apintTaxRateKubun
+
+' 請求先情報タブPOST値
+Dim aplngKigyoSakiNameDisplayKbn
+Dim apstrKigyoSakiName
+Dim aplngKigyoSakiAddressDisplayKbn
+Dim apstrKigyoSakiZipCode
+Dim apstrKigyoSakiAddress1
+Dim apstrKigyoSakiAddress2
+Dim aplngKigyoSakiFcKbn
+
+' 請求元情報タブPOST値
+Dim aplngKigyoMotoNameDisplayKbn
+Dim apstrKigyoMotoName
+Dim aplngKigyoMotoAddressDisplayKbn
+Dim apstrKigyoMotoZipCode
+Dim apstrKigyoMotoAddress1
+Dim apstrKigyoMotoAddress2
+Dim apstrKigyoMotoTel
+Dim apstrKigyoMotoFax
+Dim aplngKigyoMotoFurikomiDisplayKbn
+Dim aplngKigyoMotoBankCd
+Dim aplngKigyoMotoBankBranchCd
+Dim aplngKigyoMotoYokinType
+Dim apstrKigyoMotoBankAccountNumber
+Dim apstrKigyoMotoBankAccountName
+Dim aplngKigyoMotoEigyoshoOutputKbn
+
+' 表示制御ﾌﾗｸﾞPOST値
+Dim apbolKigyoSakiNameUpdateFlg
+Dim apbolKigyoSakiAddressUpdateFlg
+Dim apbolKigyoMotoNameUpdateFlg
+Dim apbolKigyoMotoAddressUpdateFlg
+Dim apbolKigyoMotoBankUpdateFlg
+
+'【営業所情報設定更新用】
+Dim apblnEigyoshoInfoTempUpdateFlg
+
+'【営業所設定更新用】
+Dim apblnEigyoshoTempUpdateFlg
+Dim aplngEigyoshoCheckAll
+
+'【帳票出力用】
+Dim bHeaderAdded                'SendHTMLHeader内で使用するグローバル変数（※変数名固定）
+Dim apstrPdfType                '"sample_1":縦の帳票、"sample_2":横の帳票
+Dim apstrPdfName                'PDFファイル名
+
+%>

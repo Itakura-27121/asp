@@ -1,0 +1,27 @@
+/************************************************************************
+'*	ファイル名		: tbr020.css
+'*	機能概要		: 勤怠一覧表の固有スタイルシート
+'*	備考			:
+'*	更新履歴		: Rev 12.2.24 No.303 新勤怠管理 by 吉村
+'************************************************************************/
+div.divTitleBox3 {
+	width: 875px;
+}
+.commonArea {
+	width: 900px;
+}
+#divKensaku {
+	width: 900px;
+	margin-bottom: 15px;
+	display: none;
+}
+#divKensakuInfo {
+	width: 900px;
+}
+td.cell_multiselect {
+	padding: 3px;
+}
+td.cell_ouen_header {
+	padding: 0px 1px 0px 1px;
+	height: 23px;
+}

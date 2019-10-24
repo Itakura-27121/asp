@@ -1,0 +1,17 @@
+<div style="width:800px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「業者委任」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		企業食材マスタの企業側の項目の変更を仕入先へ委任するかどうか設定します。<br>
+        　可：「企業食材名称」「企業食材ｶﾅ名称」「大分類」「中分類」の変更を許可します。<br>
+        　不可：上記情報の仕入先側での変更を禁止します。（初期値）
+	</div>
+</div>

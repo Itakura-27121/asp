@@ -1,0 +1,82 @@
+<!-- ﾃｷｽﾄﾌｨｰﾙﾄﾞ(1行) -->
+<%
+Session("Text_Cnt") = Session("Text_Cnt") + 1
+Session("Enqueteobj").Add IDX,""
+
+%>
+
+		<TD NOWRAP width=12% align="right" valign="top"><IMG src="../Image/midashi/kaitou-kigen.gif">&nbsp;&nbsp;</TD>
+			<TD width=83%>
+<SELECT name="KigenNen"><!-- %CUSTOMIZE 2(3)% -->
+<OPTION value="">　</OPTION>
+     <% for i = Year(now) to Year(now)+3 step 1
+	     if Session("KigenNen") <> "" then
+		    Session("KigenNen") = Cint(Session("KigenNen"))
+	     end if
+            if Session("KigenNen") = "" and Session("DateFlag") <> "NG" then
+               if i = Year(now) then %>
+                     <OPTION value="<%= i %>" selected><%= i %></OPTION> <%
+               else %>
+                     <OPTION value="<%= i %>"><%= i %></OPTION> <%
+               end if
+            else
+               if Session("KigenNen") = i then %>
+			         <OPTION value="<%= i %>" selected><%= i %></OPTION> <% 
+               else %>
+			         <OPTION value="<%= i %>"><%= i %></OPTION> <%
+	           end if
+            end if
+        next %>
+</SELECT>
+年
+
+
+
+<SELECT name="KigenTuki"><!-- %CUSTOMIZE 2(3)% -->
+<OPTION value="">　</OPTION>
+     <% for i =  1 to 12
+	     if Session("KigenTuki") <> "" then
+		    Session("KigenTuki") = Cint(Session("KigenTuki"))
+	     end if
+            if Session("KigenTuki") = "" and Session("DateFlag") <> "NG" then
+               if i = Month(now) then %>
+                     <OPTION value="<%= i %>" selected><%= i %></OPTION> <%
+               else %>
+                     <OPTION value="<%= i %>"><%= i %></OPTION> <%
+               end if
+            else
+               if Session("KigenTuki") = i then %>
+			<OPTION value="<%= i %>" selected><%= i %></OPTION> <%
+               else %>
+			<OPTION value="<%= i %>"><%= i %></OPTION> <%
+	        end if
+            end if
+        next %>
+</SELECT>
+月
+
+
+<SELECT name="KigenHi"><!-- %CUSTOMIZE 2(3)% -->
+<OPTION value="">　</OPTION>
+     <% for i = 1 to 31
+		if Session("KigenHi") <> "" then
+			SessioN("KigenHi") = Cint(SessioN("KigenHi"))
+		end if
+            if Session("KigenHi") = "" and Session("DateFlag") <> "NG" then
+               if i = Day(now) then %>
+                     <OPTION value="<%= i %>" selected><%= i %></OPTION> <%
+               else %>
+                     <OPTION value="<%= i %>"><%= i %></OPTION> <%
+               end if
+            else
+               if Session("KigenHi") = i then %>
+			<OPTION value="<%= i %>" selected><%= i %></OPTION> <%
+               else %>
+			<OPTION value="<%= i %>"><%= i %></OPTION> <%
+		 end if
+            end if
+        next %>
+</SELECT>
+日
+<INPUT type="hidden" name="text<%= Session("Text_Cnt") %>" value="<%= Session("text" & Session("Text_Cnt")) %>" size="<%= ItemLen %>" maxlength="<%= ItemLen %>">　<IMG src="../image/mark/Hs-8pt.gif"></TD><TD width=5% align="left" valign="top"></TD>
+

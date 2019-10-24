@@ -1,0 +1,190 @@
+/**** ã§í Class ***************************/
+.tdDateHeight{
+	height:27px;
+}
+
+.ColorSaturday{
+	color:mediumblue;
+}
+
+.ColorSunday{
+	color:red;
+}
+
+.MeisaiSum{
+	background: -webkit-gradient(linear, center top, center bottom, from(mistyrose), to(lightpink));
+}
+
+
+/**** SmartPhoneópClass *******************/
+
+/*ójì˙ÕØ¿ﬁ∞*/
+.week_header {
+    padding: 0px 5px 0px 5px;
+    height: 40px;
+    color: black;
+    vertical-align: middle;
+//    background: -webkit-gradient(linear, left top, left bottom, from(snow), to(silver));
+}
+
+.week_sum{
+    padding: 0px 5px 0px 5px;
+    height: 40px;
+    color: black;
+    vertical-align: middle;
+    background: -webkit-gradient(linear, left top, left bottom, from(mistyrose), to(lightpink));
+}
+
+.HeaderBlack{
+	background: -webkit-gradient(linear, center top, center bottom, from(#666666), to(#000000));
+}
+
+.cell_field2 {
+    padding: 0px 5px 0px 5px;
+    vertical-align: middle;
+}
+.cell_field2:nth-child(even) {
+    background: -webkit-gradient(linear, left top, left bottom, from(#f0f8ff), to(#b0c4de));
+}
+.cell_field2:nth-child(odd) {
+    background: -webkit-gradient(linear, left top, left bottom, from(#f5f5f5), to(#c0c0c0));
+}
+
+td.weekdate{
+	font-size:8pt;
+}
+
+td.weekheight{
+	height:30px;
+}
+
+/*
+table.fontSmall{
+	font-size:10pt;
+}
+*/
+table.fontSmall>tbody>tr>td{
+	font-size:10pt;
+}
+
+.TrTopInfo{
+	background: -webkit-gradient(linear, center top, center bottom, from(lightcyan), to(palegreen));
+}
+
+.TrTitle{
+	background: -webkit-gradient(linear, center top, center bottom, from(powderblue), to(lightskyblue));
+}
+
+.TrMeisai{
+	background: -webkit-gradient(linear, center top, center bottom, from(gainsboro), to(silver));
+}
+
+.TrHattyuCommentTitle{
+	background: -webkit-gradient(linear, center top, center bottom, from(#fdff99), to(yellow));
+}
+
+.TrHattyuCommentMeisai{
+	background: -webkit-gradient(linear, center top, center bottom, from(#fcffe5), to(#faffcc));
+}
+
+/**** TabletópClass ***********************/
+
+.divBackImage{
+    background-image: url("../../common/images/gh_ipad.jpg");
+    background-attachment: fixed;
+}
+
+#headerBlack {
+	background: -webkit-gradient(linear, center top, center bottom, from(#666666), to(#000000));
+}
+
+.inputBtnColor{
+	background-color :gray;
+}
+
+/* ìXï‹Selectòg */
+.tblTenpoSelect{
+	margin:10px;
+	padding:10px;
+	border:solid 3px blue;
+	background-color:white;
+}
+
+/* ïîñÂÅEâ»ñ⁄îwåiêF(óŒ) */
+.BumonKamokuColor {
+    background: -webkit-gradient(linear, center top, center bottom, from(lightcyan), to(mediumseagreen));
+    padding-left:5px;
+}
+
+/* ∑∞çÄñ⁄îwåiêF(â©êF) */
+.KeyColor{
+    background: -webkit-gradient(linear, center top, center bottom, from(#ffef99), to(gold));
+    padding-left:5px;
+}
+
+/* ñæç◊ÉwÉbÉ_ */
+.cell_field_head {
+    padding: 0px 5px 0px 5px;
+    height: 55px;
+    vertical-align: middle;
+    background: -webkit-gradient(linear, left top, left bottom, from(#b0c4de), to(#4682b4));
+}
+
+.cell_field2_head_0 {
+    padding: 0px 5px 0px 5px;
+    vertical-align: middle;
+    background: -webkit-gradient(linear, left top, left bottom, from(#d3d3d3), to(#a9a9a9));
+}
+.cell_field2_head_1 {
+    padding: 0px 5px 0px 5px;
+    vertical-align: middle;
+    background: -webkit-gradient(linear, left top, left bottom, from(#b0c4de), to(#4682b4));
+}
+
+.MeisaiSum_head{
+	background: -webkit-gradient(linear, center top, center bottom, from(lightpink), to(lightcoral));
+}
+
+/* ñæç◊ */
+.cell_field2_0 {
+    padding: 0px 5px 0px 5px;
+    vertical-align: middle;
+    background: -webkit-gradient(linear, left top, left bottom, from(#f5f5f5), to(#c0c0c0));
+}
+.cell_field2_1 {
+    padding: 0px 5px 0px 5px;
+    vertical-align: middle;
+    background: -webkit-gradient(linear, left top, left bottom, from(#f0f8ff), to(#b0c4de));
+}
+
+/* çáåv */
+.cell_field_sum {
+    padding: 0px 5px 0px 5px;
+    height: 55px;
+    vertical-align: middle;
+    background: -webkit-gradient(linear, left top, left bottom, from(#4682b4), to(#b0c4de));
+}
+
+.cell_field2_sum_0 {
+    padding: 0px 5px 0px 5px;
+    vertical-align: middle;
+    background: -webkit-gradient(linear, left top, left bottom, from(#a9a9a9), to(#d3d3d3));
+}
+.cell_field2_sum_1 {
+    padding: 0px 5px 0px 5px;
+    vertical-align: middle;
+    background: -webkit-gradient(linear, left top, left bottom, from(#4682b4), to(#b0c4de));
+}
+
+.MeisaiSum_sum{
+	background: -webkit-gradient(linear, center top, center bottom, from(lightcoral), to(lightpink));
+}
+
+
+.fntBottom{
+	vertical-align:bottom;
+}
+
+.fntCenter{
+	text-align:center;
+}

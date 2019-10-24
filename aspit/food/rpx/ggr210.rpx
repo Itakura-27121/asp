@@ -1,0 +1,1140 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ActiveReportsLayout 
+	GUIDLIB="{BD1AD6F6-0BA2-4C6E-BAC0-23517704F9A8}" GUIDREP="{1769CAF7-0C90-4EA8-8812-908A9612E386}" 
+	LICENSE="1000020061DE9B3D01F1D011A8E100A0C90F29FC30007900790074007400680078006900750069006F0071007200650064007400660068006700640072003400
+		7400660000003B7FD2001B26564594C48DAC4C674BED30006400790033007400680078006900750069006F007100720034003500320066006800670064007200
+		3400740066000000"
+	PrintWidth="10365"
+	DocumentName="ActiveReportsﾄﾞｷｭﾒﾝﾄ"
+	ScriptLang="VBScript"
+>
+<Watermark
+		>
+</Watermark>
+<Script>
+<![CDATA[
+Sub OnReportStart
+	rpt.PrintWidth = rpt.Printer.PaperWidth - (rpt.PageSettings.LeftMargin + rpt.PageSettings.RightMargin)
+End Sub
+]]></Script>
+<PageSettings	LeftMargin="800"
+	RightMargin="800"
+	TopMargin="1000"
+	BottomMargin="1000"
+	PaperSize="9"
+	PaperWidth="11911"
+	PaperHeight="16843"
+	Orientation="1"
+>
+</PageSettings>
+<StyleSheet>
+	<Style Name="Normal"
+	Value="font-family: ＭＳ Ｐゴシック; font-style: normal; font-variant: inherit; font-weight: normal; font-size: 10pt; font-size-adjust: inherit; font-stretch: inherit; color: rgb(0,0,0); background-color: rgb(255,255,255); background-image: inherit; background-repeat: inherit; background-attachment: inherit; background-x-position: inherit; background-y-position: inherit; opacity: inherit; word-spacing: inherit; letter-spacing: inherit; text-decoration: none; vertical-align: inherit; text-transform: inherit; text-align: inherit; text-indent: inherit; unicode-bidi: inherit; line-height: inherit; white-space: inherit; ddo-can-grow: inherit; ddo-can-shrink: inherit; ddo-char-set: 128; "
+	/>
+	<Style Name="Heading1"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 16pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading2"
+	Value="font-family: Times New Roman; font-style: italic; font-variant: inherit; font-weight: bold; font-size: 14pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading3"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 13pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading4"
+	/>
+</StyleSheet>
+<Sections>
+	<Section Type="PageHeader" Name="PageHeader"
+		Height="660"
+		BackStyle="1"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="lblTitle"
+		Left="0"
+		Top="0"
+		Width="10350"
+		Height="425"
+		Caption="棚卸一覧（分類別）"
+		ClassName="Normal"
+		Style="font-size: 18pt; font-style: italic; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblPrintDateTime"
+		Left="7250"
+		Top="0"
+		Width="2977"
+		Height="283"
+		Caption="lblPrintDateTime"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdZeeKigyoCd"
+		DataField="FCｼﾞｰ企業CD"
+		Left="1701"
+		Top="425"
+		Width="8504"
+		Height="284"
+		Text="企業名(E):9999999 NNNNNNNNNNNNNNNNN"
+		ClassName="Normal"
+		Style="white-space: nowrap; text-align: right; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+	if cstr(rpt.fldKensakuJoken.text) = "00" or cstr(rpt.fldKensakuJoken.text) = "01" then
+		rpt.lblTitle.caption="棚卸一覧"
+	end if
+
+	'一行目は項目表示
+	rpt.fldFoodCdWk.text=""
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghNewPg"
+		Height="1835"
+		DataField="改頁Key"
+		RepeatStyle="4"
+		NewPage="1"
+		KeepTogether="-1"
+		CanShrink="1"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="lblHdKikaku"
+		Left="4260"
+		Top="1484"
+		Width="1700"
+		Height="300"
+		Caption="規格"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field24"
+		DataField="店舗名称"
+		Left="2250"
+		Top="568"
+		Width="4252"
+		Height="284"
+		Text="店舗名称"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label93"
+		Left="1120"
+		Top="568"
+		Width="142"
+		Height="284"
+		Caption="："
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label94"
+		Left="0"
+		Top="568"
+		Width="1100"
+		Height="284"
+		Caption="店舗名"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field25"
+		DataField="店舗CD"
+		Left="1320"
+		Top="568"
+		Width="567"
+		Height="284"
+		Text="1234"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdBumonNm"
+		DataField="部門名称"
+		Left="2250"
+		Top="852"
+		Width="4252"
+		Height="284"
+		Text="部門名称"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label95"
+		Left="1120"
+		Top="852"
+		Width="142"
+		Height="284"
+		Caption="："
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label96"
+		Left="0"
+		Top="852"
+		Width="1100"
+		Height="284"
+		Caption="部門名"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdBumonCd"
+		DataField="部門CD"
+		Left="1320"
+		Top="852"
+		Width="567"
+		Height="284"
+		Text="1234"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label97"
+		Left="1120"
+		Top="0"
+		Width="142"
+		Height="284"
+		Caption="："
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label98"
+		Left="0"
+		Top="0"
+		Width="1100"
+		Height="284"
+		Caption="棚卸実施日"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblHdCd"
+		Left="20"
+		Top="1484"
+		Width="1350"
+		Height="300"
+		Caption=" 食材ｺｰﾄﾞ"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblHdNm"
+		Left="1350"
+		Top="1484"
+		Width="2920"
+		Height="300"
+		Caption=" 食材名"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblHdSu"
+		Left="5960"
+		Top="1484"
+		Width="1300"
+		Height="300"
+		Caption="棚卸数 "
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblHdTani"
+		Left="7260"
+		Top="1484"
+		Width="840"
+		Height="300"
+		Caption="棚卸単位"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblHdTanka"
+		Left="8100"
+		Top="1484"
+		Width="1200"
+		Height="300"
+		Caption="単価 "
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblHdKin"
+		Left="9300"
+		Top="1484"
+		Width="1000"
+		Height="300"
+		Caption="棚卸金額 "
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="LineHd"
+		X1="0"
+		Y1="1764"
+		X2="10300"
+		Y2="1764"
+		LineWeight="2"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label114"
+		Left="1120"
+		Top="284"
+		Width="142"
+		Height="284"
+		Caption="："
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKigyoNm"
+		Left="0"
+		Top="284"
+		Width="1100"
+		Height="284"
+		Caption="企業名"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field34"
+		DataField="企業CD"
+		Left="1320"
+		Top="284"
+		Width="900"
+		Height="284"
+		Text="12345678"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKensakuJoken"
+		DataField="検索条件"
+		Left="8504"
+		Top="709"
+		Width="1276"
+		Height="283"
+		Visible="0"
+		Text="検索条件"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="white-space: nowrap; background-color: rgb(255,192,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field33"
+		DataField="企業名称"
+		Left="2250"
+		Top="284"
+		Width="4252"
+		Height="284"
+		Text="企業名称"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdTanaoroshibi"
+		DataField="棚卸日"
+		Left="1320"
+		Top="0"
+		Width="2126"
+		Height="283"
+		Text="yyyy年mm月dd日(N) "
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdHattyuNm"
+		DataField="発注分類名称"
+		Left="2250"
+		Top="1136"
+		Width="4252"
+		Height="283"
+		Text="発注分類名称"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblHdTen"
+		Left="1120"
+		Top="1136"
+		Width="142"
+		Height="283"
+		Caption="："
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblHdHattyu"
+		Left="0"
+		Top="1136"
+		Width="1134"
+		Height="283"
+		Caption="発注分類名"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdHattyuCd"
+		DataField="発注分類CD"
+		Left="1320"
+		Top="1136"
+		Width="567"
+		Height="283"
+		Text="1234"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldFoodCdWk"
+		Left="8504"
+		Top="283"
+		Width="1276"
+		Height="284"
+		Visible="0"
+		Text="fldFoodCdWk"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="white-space: nowrap; background-color: rgb(255,192,255); "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+	'分類別、集計値の場合、発注分類を非表示
+	if cstr(rpt.fldKensakuJoken.text) = "11" then
+
+		rpt.ghNewPg.height=1537
+
+		rpt.lblHdHattyu.visible=false
+		rpt.lblHdTen.visible=false
+		rpt.fdHattyuCd.visible=false
+		rpt.fdHattyuNm.visible=false
+
+		rpt.lblHdCd.top=1200
+		rpt.lblHdNm.top=1200
+		rpt.lblHdKikaku.top=1200
+		rpt.lblHdSu.top=1200
+		rpt.lblHdTani.top=1200
+		rpt.lblHdTanka.top=1200
+		rpt.lblHdKin.top=1200
+
+		rpt.LineHd.y1=1480
+		rpt.LineHd.y2=1480
+
+	end if
+
+
+	'0の場合表示しない
+	if cstr(rpt.fdBumonCd.text) ="0" then
+		rpt.fdBumonCd.text =""
+	end if
+	if cstr(rpt.fdHattyuCd.text) ="99999" then
+		rpt.fdHattyuCd.text =""
+	end if
+
+	'発注分類CD → 業態＆店舗同一CD時対応
+	If Len(rpt.fdHattyuCd.Text) = 5 And Left(rpt.fdHattyuCd.Text, 1) = "1" Then
+	        rpt.fdHattyuCd.Text = ccur(Mid(rpt.fdHattyuCd.Text, 2))
+	End If
+
+	'FCｼﾞｰ
+	if rpt.fdZeeKigyoCd.text <>"" then
+		rpt.lblKigyoNm.caption ="企業名(R)"
+	end if
+
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghDaibunrui"
+		Height="360"
+		DataField="大分類CD"
+		RepeatStyle="4"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Shape"
+		Name="Shape1"
+		Left="0"
+		Top="0"
+		Width="10300"
+		Height="360"
+		BackStyle="1"
+		BackColor="14737632"
+		LineColor="14737632"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line26"
+		X1="0"
+		Y1="460"
+		X2="9700"
+		Y2="460"
+		LineWeight="2"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label88"
+		Left="20"
+		Top="30"
+		Width="709"
+		Height="300"
+		Caption="大分類"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label90"
+		Left="850"
+		Top="30"
+		Width="200"
+		Height="300"
+		Caption="："
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdDaibunruiCd"
+		DataField="大分類CD"
+		Left="1000"
+		Top="30"
+		Width="567"
+		Height="300"
+		Text="1234"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdDaibunruiNm"
+		DataField="大分類名称"
+		Left="1600"
+		Top="30"
+		Width="7512"
+		Height="300"
+		Text="あいうえおあいうえおあいうえおあいうえおあいうえお"
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+	if cstr(rpt.fldKensakuJoken.text) ="00" or cstr(rpt.fldKensakuJoken.text) ="01" then
+		rpt.ghDaibunrui.visible= false
+	else
+		rpt.ghDaibunrui.visible= true
+	end if
+
+	if cstr(rpt.fdBumonCd.text) ="0" then
+		rpt.fdDaibunruiCd.text =""
+	end if
+
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghTyuubunrui"
+		Height="360"
+		DataField="中分類CD"
+		RepeatStyle="4"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Shape"
+		Name="Shape2"
+		Left="0"
+		Top="0"
+		Width="10300"
+		Height="360"
+		BackStyle="1"
+		BackColor="14737632"
+		LineColor="14737632"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line29"
+		X1="0"
+		Y1="460"
+		X2="9700"
+		Y2="460"
+		LineWeight="2"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label91"
+		Left="220"
+		Top="30"
+		Width="709"
+		Height="300"
+		Caption="中分類"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label92"
+		Left="1050"
+		Top="30"
+		Width="200"
+		Height="300"
+		Caption="："
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdTyuubunruiCd"
+		DataField="中分類CD"
+		Left="1200"
+		Top="30"
+		Width="567"
+		Height="300"
+		Text="1234"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdTyuubunruiNm"
+		DataField="中分類名称"
+		Left="1800"
+		Top="30"
+		Width="7512"
+		Height="300"
+		Text="あいうえおあいうえおあいうえおあいうえおあいうえお"
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	if cstr(rpt.fldKensakuJoken.text) ="00" or cstr(rpt.fldKensakuJoken.text) ="01" then
+		rpt.ghTyuubunrui.visible= false
+	else
+		rpt.ghTyuubunrui.visible= true
+	end if
+
+	if cstr(rpt.fdTyuubunruiCd.text) ="0" then
+		rpt.fdTyuubunruiCd.text =""
+	end if
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="Detail" Name="Detail"
+		Height="360"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.DataControl"
+		Name="Adoconn"
+		Left="9213"
+		Top="425"
+		Width="425"
+		Height="425"
+		Visible="0"
+		LockType="1"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldFoodCd"
+		DataField="企業食材CD"
+		Left="0"
+		Top="30"
+		Width="1350"
+		Height="300"
+		Text="1234567890123"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldFoodNm"
+		DataField="企業食材名称"
+		Left="1350"
+		Top="30"
+		Width="2920"
+		Height="300"
+		Text="あいうえおあいうえおあいうえおあいうえおあいうえお"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdTanaoroshiKingaku"
+		DataField="棚卸金額"
+		Left="9300"
+		Top="30"
+		Width="1000"
+		Height="300"
+		Text="999,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field19"
+		DataField="単位名称"
+		Left="7260"
+		Top="30"
+		Width="840"
+		Height="300"
+		Text="ＮＮＮＮ"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field29"
+		DataField="棚卸数"
+		Left="5960"
+		Top="30"
+		Width="1300"
+		Height="300"
+		Text="999,999,999.999"
+		OutputFormat="#,##0.000"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field30"
+		DataField="棚卸単価"
+		Left="8100"
+		Top="30"
+		Width="1200"
+		Height="300"
+		Text="999,999,999.99"
+		OutputFormat="#,##0.00"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKikaku"
+		DataField="規格"
+		Left="4260"
+		Top="30"
+		Width="1700"
+		Height="300"
+		Text="あいうえおあいうえおあいうえおあいうえおあいうえお"
+		CanShrink="-1"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidFoodCd"
+		DataField="企業食材CD"
+		Left="885"
+		Top="30"
+		Width="510"
+		Height="300"
+		Visible="0"
+		Text="cd"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: top; background-color: rgb(255,192,255); "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+
+Sub OnBeforePrint
+
+	if cstr(rpt.fldFoodCdWk.text)=cstr(rpt.hidFoodCd.text) then	
+		rpt.fldFoodCd.text=""
+		rpt.fldFoodNm.text=""
+		rpt.fldKikaku.text=""
+		rpt.fdTanaoroshiKingaku.text=""
+	end if
+	rpt.fldFoodCdWk.text=rpt.hidFoodCd.text
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfTyuubunrui"
+		Visible="0"
+		Height="360"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="Label106"
+		Left="4720"
+		Top="30"
+		Width="760"
+		Height="300"
+		Caption="中分類"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdTyuubunruiNm_footer"
+		DataField="中分類名称"
+		Left="5460"
+		Top="30"
+		Width="2976"
+		Height="300"
+		Text="あいうえおあいうえおあいうえお"
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label107"
+		Left="8400"
+		Top="30"
+		Width="320"
+		Height="300"
+		Caption="計"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line31"
+		X1="0"
+		Y1="30"
+		X2="10300"
+		Y2="30"
+		LineWeight="2"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field35"
+		DataField="合計用棚卸金額"
+		Left="9300"
+		Top="30"
+		Width="1000"
+		Height="300"
+		Text="999,999,999"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghTyuubunrui"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+	if cstr(rpt.fldKensakuJoken.text) ="00" or cstr(rpt.fldKensakuJoken.text) ="01" then
+		rpt.gfTyuubunrui.visible= false
+	else
+		rpt.gfTyuubunrui.visible= true
+	end if
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfDaibunrui"
+		Visible="0"
+		Height="360"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="Label108"
+		Left="4720"
+		Top="30"
+		Width="760"
+		Height="300"
+		Caption="大分類"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdDaibunruiNm_footer"
+		DataField="大分類名称"
+		Left="5460"
+		Top="30"
+		Width="2976"
+		Height="300"
+		Text="あいうえおあいうえおあいうえお"
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label109"
+		Left="8400"
+		Top="30"
+		Width="320"
+		Height="300"
+		Caption="計"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line32"
+		X1="0"
+		Y1="30"
+		X2="10300"
+		Y2="30"
+		LineWeight="2"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field36"
+		DataField="合計用棚卸金額"
+		Left="9300"
+		Top="30"
+		Width="1000"
+		Height="300"
+		Text="999,999,999"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghDaibunrui"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	if cstr(rpt.fldKensakuJoken.text) ="00" or cstr(rpt.fldKensakuJoken.text) ="01" then
+		rpt.gfDaibunrui.visible= false
+	else
+		rpt.gfDaibunrui.visible= true
+	end if
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfNewPg"
+		Visible="0"
+		Height="330"
+		NewPage="2"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="lblBumonNm"
+		Left="4720"
+		Top="30"
+		Width="760"
+		Height="300"
+		Caption="部門名"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdBumonNm2"
+		DataField="部門名称"
+		Left="5460"
+		Top="30"
+		Width="2976"
+		Height="300"
+		Text="あいうえおあいうえおあいうえお"
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label113"
+		Left="8400"
+		Top="30"
+		Width="320"
+		Height="300"
+		Caption="計"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line33"
+		X1="0"
+		Y1="30"
+		X2="10300"
+		Y2="30"
+		LineWeight="2"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field37"
+		DataField="合計用棚卸金額"
+		Left="9300"
+		Top="30"
+		Width="1000"
+		Height="300"
+		Text="999,999,999"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghNewPg"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field39"
+		DataField="分類単位ﾌﾗｸﾞ"
+		Left="0"
+		Top="0"
+		Width="1000"
+		Height="300"
+		Visible="0"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	if cstr(rpt.fldKensakuJoken.text) ="0" then
+		rpt.gfNewPg.visible= true
+		rpt.lblBumonNm.visible= false
+		rpt.fdBumonNm2.visible= false
+	else
+		rpt.gfNewPg.visible= true
+		rpt.lblBumonNm.visible= true
+		rpt.fdBumonNm2.visible= true
+	end if
+End Sub]]></Script>
+	</Section>
+	<Section Type="PageFooter" Name="PageFooter"
+		Height="585"
+		BackStyle="1"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="Label115"
+		Left="8700"
+		Top="0"
+		Width="1600"
+		Height="300"
+		Caption="※発注分類別出力"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field38"
+		DataField="分類単位ﾌﾗｸﾞ"
+		Left="0"
+		Top="0"
+		Width="1000"
+		Height="300"
+		Visible="0"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	if cInt(rpt.Field38.text)=1 then	
+		rpt.Label115.visible=true
+	else
+		rpt.Label115.visible=false
+	end if
+End Sub
+]]></Script>
+	</Section>
+</Sections>
+</ActiveReportsLayout>

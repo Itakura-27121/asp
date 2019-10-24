@@ -1,0 +1,1 @@
+regsvr32 C:\Inetpub\wwwroot\aspit\food\ardll\DataChkR132.dll

@@ -1,0 +1,13 @@
+<!-- ”ñ•\Ž¦ -->
+<%
+
+Session("Hidden_Cnt") = Session("Hidden_Cnt") + 1
+Session("Enqueteobj").Add IDX,""
+
+InputObj = "<INPUT type=""Hidden"" name=""Hidden" & Session("Hidden_Cnt") & """ value=""" & Session("Hidden" & Session("Hidden_Cnt")) & """" & ">"
+
+%>
+<%=InputObj%>
+<%
+
+%>

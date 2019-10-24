@@ -1,0 +1,19 @@
+<div style="width:600px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「FCオーナー名表示設定」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		納品明細書・請求書の宛名にFCオーナー名を表示するか、しないかの設定です。<br />
+		 ・表示する<br />
+                　 …FC店舗については納品明細書・請求書の宛名にFCオーナー企業名が表示されます。<br /><br />
+		 ・表示しない<br />
+                　 …FC店舗の場合も[表示企業名称]の名称が表示されます。(初期値)
+	</div>
+</div>

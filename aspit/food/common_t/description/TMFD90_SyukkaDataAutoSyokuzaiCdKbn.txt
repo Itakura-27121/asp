@@ -1,0 +1,20 @@
+<div style="width:800px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「出荷データ自動企業食材CD設定区分」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		FTPで出荷データを送信する際、ASPIT上の企業食材CDを自動設定するか、しないかの設定です。<br />
+		 ・自動設定する<br />
+                　 …企業食材CDが未設定でも出荷データ送信が可能です。(初期値)<br /><br />
+		 ・自動設定しない<br />
+                　 …出荷データ送信時、貴社側で企業食材CDの設定が必要です。<br />
+                　 　企業食材CDが未設定もしくは設定に不備がある場合、出荷データ送信時エラーになります。
+	</div>
+</div>

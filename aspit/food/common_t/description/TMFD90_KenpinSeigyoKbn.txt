@@ -1,0 +1,19 @@
+<div style="width:800px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「検品制御区分」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		未出荷伝票に対しての検品を制御するか、しないかの設定です。<br>
+		 ・なし<br>
+                　 …検品制御を行いません。未出荷の伝票も外食企業にて検品が可能です。<br><br>
+		 ・未出荷時は検品不可<br>
+                　 …検品制御を行います。未出荷の伝票については外食企業で検品が行えないように制御します。
+	</div>
+</div>

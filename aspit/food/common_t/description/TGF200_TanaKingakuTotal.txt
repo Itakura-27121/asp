@@ -1,0 +1,41 @@
+<div style="width:700px; height: auto;">
+    <input type="hidden" class="LayerHeight" value="60">
+    <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+    <div class="divTitleBox1">
+        <div class="divTitleBox2">
+            <div class="divTitleBox3">前回棚卸日(前月末棚卸日)、<br>前回棚卸金額(前月末棚卸金額)、<br>今回棚卸金額について</div>
+        </div>
+    </div>
+    <div class="divDescriptionFrame" style="width:660px; margin: 10px;">
+        <table>
+        <tr>
+            <td style="padding: 5px; vertical-align:top;" nowrap>【前回棚卸日】</td>
+            <td style="padding: 5px;">
+                指定店舗・部門単位での過去直近の棚卸日です。<br>
+                ※絞込み条件によっては、表示食材の中で過去直近の棚卸日ではない場合もあります。
+            </td>
+        </tr>
+        <tr>
+            <td style="padding: 5px; vertical-align:top;" nowrap>【前回棚卸金額】</td>
+            <td style="padding: 5px;">
+                前回棚卸日に棚卸された食材の金額です。<br>
+                ※絞込み条件によっては、表示食材の中で前回棚卸日のデータが含まれない場合もあります。<br>
+                　その場合は前回棚卸金額は0円となります。<br>
+                ※検索対象外の食材の金額は含まれません。
+            </td>
+        </tr>
+        <tr>
+            <td style="padding: 5px; vertical-align:top;" nowrap>【今回棚卸金額】</td>
+            <td style="padding: 5px;">
+                現在表示されている食材の棚卸金額です。<br>
+                ※検索対象外の食材の金額は含まれません。
+            </td>
+        </tr>
+        <tr>
+            <td style="padding: 5px;" colspan="2">
+                ※棚卸実施日に月末を指定した場合「前月末棚卸日」「前月末棚卸金額」と表示名称が変わります。
+            </td>
+        </tr>
+        </table>
+    </div>
+</div>

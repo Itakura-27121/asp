@@ -1,0 +1,814 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ActiveReportsLayout 
+	GUIDLIB="{43820671-D2D1-4257-B684-ED4AD8612611}" GUIDREP="{A5097519-316E-46B4-A173-BE890BEFB717}" 
+	LICENSE="1000020061DE9B3D01F1D011A8E100A0C90F29FC30007900790074007400680078006900750069006F0071007200650064007400660068006700640072003400
+		7400660000003B7FD2001B26564594C48DAC4C674BED30006400790033007400680078006900750069006F007100720034003500320066006800670064007200
+		3400740066000000"
+	PrintWidth="10605"
+	DocumentName="ActiveReportsﾄﾞｷｭﾒﾝﾄ"
+	ScriptLang="VBScript"
+>
+<Watermark
+		>
+</Watermark>
+<Script>
+<![CDATA[
+Sub OnReportStart
+
+    rpt.PrintWidth = rpt.Printer.PaperWidth - (rpt.PageSettings.LeftMargin + rpt.PageSettings.RightMargin)
+
+End Sub
+
+Sub OnPageStart
+
+    rpt.lblBrkFlg.caption = "1"
+
+End Sub
+]]></Script>
+<PageSettings	LeftMargin="800"
+	RightMargin="500"
+	TopMargin="1000"
+	BottomMargin="1000"
+	PaperSize="9"
+	PaperWidth="11911"
+	PaperHeight="16843"
+	Orientation="1"
+>
+</PageSettings>
+<StyleSheet>
+	<Style Name="Normal"
+	Value="font-family: ＭＳ Ｐゴシック; font-style: normal; font-variant: inherit; font-weight: normal; font-size: 10pt; font-size-adjust: inherit; font-stretch: inherit; color: rgb(0,0,0); background-color: rgb(255,255,255); background-image: inherit; background-repeat: inherit; background-attachment: inherit; background-x-position: inherit; background-y-position: inherit; opacity: inherit; word-spacing: inherit; letter-spacing: inherit; text-decoration: none; vertical-align: inherit; text-transform: inherit; text-align: inherit; text-indent: inherit; unicode-bidi: inherit; line-height: inherit; white-space: inherit; ddo-can-grow: inherit; ddo-can-shrink: inherit; ddo-char-set: 128; "
+	/>
+	<Style Name="Heading1"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 16pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading2"
+	Value="font-family: Times New Roman; font-style: italic; font-variant: inherit; font-weight: bold; font-size: 14pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading3"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 13pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading4"
+	/>
+</StyleSheet>
+<Sections>
+	<Section Type="PageHeader" Name="PageHeader"
+		Height="930"
+		BackStyle="1"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="Label1"
+		Left="0"
+		Top="0"
+		Width="10500"
+		Height="495"
+		Caption="本部受注照会"
+		ClassName="Normal"
+		Style="font-size: 18pt; font-style: italic; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblPrintDateTime"
+		Left="6950"
+		Top="350"
+		Width="3555"
+		Height="300"
+		Caption="Label9"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblHeader"
+		Left="0"
+		Top="630"
+		Width="1250"
+		Height="300"
+		Caption="納品日 ："
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt指定日付"
+		DataField="指定日付"
+		Left="1300"
+		Top="630"
+		Width="1800"
+		Height="300"
+		Text="指定日付"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: left; background-color: rgb(255,255,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtColorChgKbn"
+		DataField="改頁"
+		Left="0"
+		Top="0"
+		Width="405"
+		Height="195"
+		Visible="0"
+		Text="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; background-color: rgb(255,0,0); "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+    
+    '納品日・発注日の表示
+    select case rpt.[txt日付区分].Text
+    case 0        '出荷予定日選択の場合
+        rpt.lblHeader.Caption = "出荷予定日 ："
+    case 1        '受注日選択の場合
+        rpt.lblHeader.Caption = "受注日 ："
+    case 2        '納品日選択の場合
+        rpt.lblHeader.Caption = "納品日 ："
+    End select
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghHaiso"
+		Height="315"
+		DataField="配送部門CD"
+		GroupKeepTogether="1"
+		RepeatStyle="4"
+		BackStyle="1"
+		BackColor="10526880"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="fldTenpoNm"
+		DataField="配送部門名"
+		Left="1550"
+		Top="0"
+		Width="6105"
+		Height="300"
+		Text="配送部門名称"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldTenpoCd"
+		DataField="配送部門CD"
+		Left="1000"
+		Top="0"
+		Width="500"
+		Height="300"
+		Text="配送部門CD"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label10"
+		Left="0"
+		Top="0"
+		Width="950"
+		Height="300"
+		Caption="配送部門："
+		ClassName="Normal"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghDetailTitle"
+		Height="630"
+		GroupKeepTogether="1"
+		RepeatStyle="4"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="Label4"
+		Left="1515"
+		Top="0"
+		Width="6245"
+		Height="300"
+		Caption="食材名称【規格】"
+		Multiline="0"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label8"
+		Left="9525"
+		Top="315"
+		Width="1005"
+		Height="300"
+		Visible="0"
+		Caption="前週実績"
+		Multiline="0"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMeisai"
+		Left="60"
+		Top="310"
+		Width="1150"
+		Height="300"
+		Caption="納品日"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label13"
+		Left="8685"
+		Top="315"
+		Width="990"
+		Height="300"
+		Caption="数量"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label11"
+		Left="1255"
+		Top="315"
+		Width="550"
+		Height="300"
+		Caption="店CD"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label14"
+		Left="1840"
+		Top="315"
+		Width="4000"
+		Height="300"
+		Caption="店舗名称"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label2"
+		Left="5860"
+		Top="315"
+		Width="700"
+		Height="300"
+		Caption="部門CD"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label15"
+		Left="6580"
+		Top="315"
+		Width="2165"
+		Height="300"
+		Caption="部門名称"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label3"
+		Left="5"
+		Top="-5"
+		Width="1450"
+		Height="300"
+		Caption="食材コード"
+		Multiline="0"
+		ClassName="Normal"
+		Style="text-align: left; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label6"
+		Left="7790"
+		Top="-5"
+		Width="900"
+		Height="300"
+		Caption="入数"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label7"
+		Left="9690"
+		Top="0"
+		Width="900"
+		Height="300"
+		Caption="発注単位"
+		ClassName="Normal"
+		Style="text-align: center; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghKamoku"
+		Height="0"
+		DataField="科目CD"
+		RepeatStyle="4"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghSyokuzai"
+		Height="640"
+		DataField="食材CD"
+		RepeatStyle="4"
+		BackStyle="1"
+		BackColor="12632256"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="Field2"
+		DataField="数量"
+		Left="8685"
+		Top="360"
+		Width="990"
+		Height="250"
+		Text="数量"
+		OutputFormat="###,###,##0.0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="0"
+		SummaryGroup="ghSyokuzai"
+		ClassName="Normal"
+		Style="text-align: right; font-family: ＭＳ ゴシック; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field1"
+		DataField="食規"
+		Left="1515"
+		Top="360"
+		Width="6245"
+		Height="250"
+		Text="ＷＷＷＷＷＷＷＷＷＷＷＷＷＷＷＷＷＷＷＷ"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSyokzaiCd"
+		DataField="食材CD"
+		Left="0"
+		Top="360"
+		Width="1450"
+		Height="250"
+		Text="食材CD"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldIrisu"
+		DataField="入数"
+		Left="7790"
+		Top="360"
+		Width="900"
+		Height="250"
+		Text="入数"
+		OutputFormat="###,###,##0.000"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldTanni"
+		DataField="単位"
+		Left="9690"
+		Top="360"
+		Width="900"
+		Height="250"
+		Text="ＷＷＷＷ"
+		ClassName="Normal"
+		Style="text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line1"
+		X1="0"
+		Y1="0"
+		X2="10550"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKamokuNm"
+		DataField="科目名称"
+		Left="735"
+		Top="45"
+		Width="5130"
+		Height="300"
+		Text="科目名称"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKamokuCd"
+		DataField="科目CD"
+		Left="0"
+		Top="45"
+		Width="700"
+		Height="300"
+		Text="科CD"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblBrkFlg"
+		Left="2970"
+		Top="15"
+		Width="465"
+		Height="195"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(255,255,0); "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+    rpt.lblBrkFlg.caption = "1"
+
+End Sub
+
+Sub OnBeforePrint
+
+    '明細行の背景色切り替え
+    rpt.txtColorChgKbn.text = 0
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghTenpo"
+		Height="0"
+		DataField="店舗CD"
+		GroupKeepTogether="1"
+		RepeatStyle="4"
+		BackStyle="1"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghBumon"
+		Height="0"
+		DataField="部門CD"
+		GroupKeepTogether="1"
+		RepeatStyle="4"
+		BackStyle="1"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="Detail" Name="Detail"
+		Height="315"
+		BackStyle="1"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="fldTenpoNm2"
+		DataField="店舗名"
+		Left="1840"
+		Top="0"
+		Width="4000"
+		Height="300"
+		Text="店舗名称"
+		ClassName="Normal"
+		Style="vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.DataControl"
+		Name="Adoconn"
+		Left="0"
+		Top="0"
+		Width="480"
+		Height="480"
+		Visible="0"
+		LockType="1"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldHatyubi"
+		DataField="納品日"
+		Left="60"
+		Top="0"
+		Width="1150"
+		Height="300"
+		Text="納品日"
+		ClassName="Normal"
+		Style="vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldJisseki"
+		DataField="前週実績"
+		Left="9525"
+		Top="0"
+		Width="1005"
+		Height="300"
+		Visible="0"
+		Text="前週実績"
+		OutputFormat="###,###,##0.0"
+		ClassName="Normal"
+		Style="text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt数量"
+		DataField="数量"
+		Left="8685"
+		Top="0"
+		Width="990"
+		Height="300"
+		Text="数量"
+		OutputFormat="###,###,##0.0"
+		ClassName="Normal"
+		Style="text-align: right; font-family: ＭＳ ゴシック; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldTenpoCd2"
+		DataField="店舗CD"
+		Left="1255"
+		Top="0"
+		Width="550"
+		Height="300"
+		Text="店CD"
+		ClassName="Normal"
+		Style="vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldBumonCD"
+		DataField="部門CD"
+		Left="5860"
+		Top="0"
+		Width="700"
+		Height="300"
+		Text="部CD"
+		OutputFormat="#"
+		ClassName="Normal"
+		Style="text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldBumonNm"
+		DataField="部門名称"
+		Left="6555"
+		Top="0"
+		Width="2160"
+		Height="300"
+		Text="部門名称"
+		ClassName="Normal"
+		Style="vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt日付区分"
+		DataField="日付区分"
+		Left="5265"
+		Top="0"
+		Width="405"
+		Height="195"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; background-color: rgb(0,255,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt出力区分"
+		DataField="出力区分"
+		Left="5790"
+		Top="0"
+		Width="405"
+		Height="195"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; background-color: rgb(0,255,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt改頁"
+		DataField="改頁"
+		Left="9360"
+		Top="0"
+		Width="405"
+		Height="195"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; background-color: rgb(255,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblBakHatyubi"
+		Left="2775"
+		Top="0"
+		Width="1110"
+		Height="195"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(255,255,0); text-align: right; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+    
+    If CLng(rpt.fldIrisu.Text) = 0 Then
+         rpt.fldIrisu.Text = ""
+    Else
+         rpt.fldIrisu.Text = FormatNumber(rpt.fldIrisu.Text,3,-1,0,-1)
+    End If
+    
+    If CLng(rpt.fldJisseki.Text) = 0 Then
+         rpt.fldJisseki.Text = ""
+    Else
+         rpt.fldJisseki.Text = FormatNumber(rpt.fldJisseki.Text,3,-1,0,-1)
+    End If
+
+End Sub
+
+Sub OnBeforePrint
+
+    '明細行の背景色切り替え
+    if rpt.txtColorChgKbn.text = 0 then
+        rpt.Detail.backcolor = &H00FFFFFF&
+        rpt.txtColorChgKbn.text = 1
+    else
+        rpt.Detail.backcolor = &H00E0E0E0&
+        rpt.txtColorChgKbn.text = 0
+    end if
+
+    '重複日付は非表示とする：部門GRの1行目は表示
+    if rpt.lblBakHatyubi.caption = rpt.fldHatyubi.Text and rpt.lblBrkFlg.caption = "0" then
+        rpt.fldHatyubi.visible = false
+    else
+        rpt.fldHatyubi.visible = true
+    end if
+    rpt.lblBakHatyubi.caption = rpt.fldHatyubi.Text
+    rpt.lblBrkFlg.caption = "0"
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfBumon"
+		Height="0"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+    rpt.fldHatyubi.Text = ""
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfTenpo"
+		Height="0"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+    rpt.fldHatyubi.Text = ""
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfSyokuzai"
+		Height="0"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+    rpt.fldHatyubi.Text = ""
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfKamoku"
+		Height="0"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfDetailTitle"
+		Height="0"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfHaisao"
+		Height="0"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+    rpt.fldHatyubi.Text = ""
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="PageFooter" Name="PageFooter"
+		Height="1000"
+		BackStyle="1"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+</Sections>
+</ActiveReportsLayout>

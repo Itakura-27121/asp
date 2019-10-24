@@ -1,0 +1,471 @@
+/*
+ 基本タグ関連
+*/
+
+body {
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background-image: url("images/gh_ipad.jpg");
+    background-attachment: fixed;
+    font-family: 'ArialMT';
+    font-size: 16pt;
+    -webkit-text-size-adjust: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    word-break: break-all
+}
+
+table {
+	border-collapse:separate;
+	border-spacing:0;
+}
+
+ul, ol, li {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+tr {
+	font-size: 12pt;
+	font-family: 'ArialMT';
+}
+td {
+	font-size: 12pt;
+	font-family: 'ArialMT';
+}
+
+/*
+ セクション分類クラス
+    global-header : ヘッダ部
+    global-main   : メイン部
+    global-footer : フッタ部
+    fix-header : 固定ヘッダ部
+    fix-footer : 固定フッタ部
+    foodMeisaiBody : 食材明細ブロック
+    foodMeisai     : 食材明細
+ */
+.global-header {
+    padding:2px 15px 0px 15px;
+    height: 60px;
+    vertical-align:middle;
+}
+
+.global-main {
+    padding:0px 15px 20px 15px;
+}
+
+.global-footer {
+    padding:0px 15px 20px 15px;
+    vertical-align:middle;
+}
+
+.fix-header {
+    width: 100%;
+    height: 42px;
+    vertical-align:middle;
+    background: -webkit-gradient(linear, center top, center bottom, from(#666666), to(#000000));
+}
+
+.fix-footer {
+    width: 100%;
+    height: 35px;
+    background: -webkit-gradient(linear, center top, center bottom, from(#666666), to(#000000));
+}
+
+div.foodMeisaiBody {
+     width:100%;
+     margin:15px 15px 0px 15px;
+}
+div.foodMeisai {
+     width:100%;
+     margin-top:5px;
+}
+
+/*
+ テーブル属性クラス
+    tbl_radius : 角丸
+    tbl_shadow : 影をつける
+    tbl_border : 線を引く
+    
+    tbl_foodmeisai : 食材明細
+ */
+table.tbl_radius{-webkit-border-radius: 8px; border-radius: 8px;}
+table.tbl_radius>tbody>tr:first-child>td:first-child{-webkit-border-top-left-radius: 8px;}
+table.tbl_radius>tbody>tr:first-child>td:last-child {-webkit-border-top-right-radius: 8px;}
+table.tbl_radius>tbody>tr:last-child >td:first-child{-webkit-border-bottom-left-radius: 8px;}
+table.tbl_radius>tbody>tr:last-child >td:last-child {-webkit-border-bottom-right-radius: 8px;}
+
+table.tbl_shadow{-webkit-box-shadow: 3px 3px 3px gray;}
+
+table.tbl_border{}
+table.tbl_border>tbody>tr>td{border: 1px #bbbbbb solid;} 
+
+table.tbl_foodmeisai {
+    width:100%;
+    margin-bottom: 3px;
+    background: -webkit-gradient(linear, center top, center bottom, from(#fffff0), to(#ffe4e1));
+    border: 1px #696969 solid;
+}
+
+/*
+ セル属性クラス
+    cell_header      : 明細ヘッダ項目
+    cell_field       : 明細フィールド値項目
+    cell_field2      : 明細フィールド値項目(交互に色変更)※自動版
+    cell_field_2     : 明細フィールド値項目(交互に色変更)※手動版
+    cell_movelist    : ページ遷移リスト
+    cell_searchtitle : 検索条件タイトル
+ */
+.cell_header {
+    padding: 0px 5px 0px 5px;
+    height: 55px;
+    color: white;
+    vertical-align: middle;
+//  background: -webkit-gradient(linear, left top, left bottom, from(#0000ff), to(#191970));
+    background: -webkit-gradient(linear, left top, left bottom, from(#deb887), to(#bf783e));
+}
+
+.cell_header_selected {
+    height: 55px;
+    color: white;
+    vertical-align: middle;
+    background: -webkit-gradient(linear, left top, left bottom, from(#9400d3), to(#4b0082));
+}
+
+.cell_header_searchable {
+    padding: 0px 2px 0px 2px;
+    height: 55px;
+    color: white;
+    vertical-align: middle;
+    cursor:pointer;
+//  background: -webkit-gradient(linear, left top, left bottom, from(#008080), to(#2f4f4f));
+    background: -webkit-gradient(linear, left top, left bottom, from(#e9967a), to(#cd5c5c));
+}
+.cell_header_searchable img {
+    position: relative;
+    top: 5px;
+    left: 4px;
+    width: 23px;
+    height: 23px;
+}
+
+.cell_field {
+    padding: 0px 5px 0px 5px;
+    height: 55px;
+    vertical-align: middle;
+//  background: -webkit-gradient(linear, left top, left bottom, from(#f0f8ff), to(#b0c4de));
+    background: -webkit-gradient(linear, left top, left bottom, from(#fffacd), to(#f5deb3));
+}
+
+.cell_field2 {
+    padding: 0px 5px 0px 5px;
+    height: 55px;
+    vertical-align: middle;
+}
+.cell_field2:nth-child(even) {
+//  background: -webkit-gradient(linear, left top, left bottom, from(#f0f8ff), to(#b0c4de));
+    background: -webkit-gradient(linear, left top, left bottom, from(#fffacd), to(#f5deb3));
+}
+.cell_field2:nth-child(odd) {
+//  background: -webkit-gradient(linear, left top, left bottom, from(#f5f5f5), to(#c0c0c0));
+    background: -webkit-gradient(linear, left top, left bottom, from(#f6e5cc), to(#fad09e));
+}
+
+.cell_field_2 {
+    padding: 0px 5px 0px 5px;
+    height: 55px;
+    vertical-align: middle;
+    background: -webkit-gradient(linear, left top, left bottom, from(#f6e5cc), to(#fad09e));
+}
+
+.cell_movelist {   
+    height: 60px;
+    background: -webkit-gradient(linear, left top, left bottom, from(#f5f5f5), to(#c0c0c0));
+    font-weight: bold;
+    text-align: center;
+    text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.cell_searchtitle {
+    height: 45px;
+    background: -webkit-gradient(linear, left top, left bottom, from(floralwhite), to(#ffccd4));
+    font-weight: bold;
+    text-align: center;
+    text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/*
+ ボタンクラス
+    btnSubmit          : 処理実行ボタン
+    tblPageInfoBtn     : 画面説明ボタン
+    tblSearchBtn       : 検索テーブルボタン
+    tblResetBtn        : リセットボタン
+    tblPreviewBtn      : プレビューボタン
+    tblDenpyoUpdateBtn : 伝票情報変更ボタン
+    tblDeleteBtn       : 削除ボタン
+    disabledSwitchBtn  : 表示切替ボタン
+    btnShiftDate       : 日付移動ボタン
+    btnAmountAdd       : 数量加算ボタン
+    btnAmountMinus     : 数量減算ボタン
+    btnPageChange      : ページ遷移ボタン
+ */
+input[type="button"].btnSubmit {
+    -webkit-appearance: none;
+    width: 60px;
+    height: 45px;
+    -webkit-border-radius: 4px;
+    background: -webkit-gradient(linear, left top, left bottom,
+                   from(#ffddbb),
+                   color-stop(0.5, #ff7755),
+                   color-stop(0.5, #ff6644),
+                   to(#ff3311)
+                );
+    color: #fff;
+    padding:0px;
+    margin:0px;
+    text-align:center;
+    vertical-align:middle;
+    font-size: 12pt;
+    font-weight: bold;
+    text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.5);
+}
+
+table.tblSubmitBtn {
+    height:46px;
+    background: -webkit-gradient(linear, left top, left bottom, from(#ffddbb), color-stop(0.5, #ff7755), color-stop(0.5, #ff6644), to(#ff3311));
+    -webkit-border-radius: 4px;
+    font-weight: bold;
+    text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.5);
+    color: #fff;
+    border: 1px gray solid;
+}
+
+table.tblPageInfoBtn {
+    height:45px;
+    background: -webkit-gradient(linear, left top, left bottom, from(lightgreen), to(seagreen));
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
+    border: 1px gray solid;
+    color: white;
+}
+table.tblPageInfoBtn img {
+    width: 25px;
+    height: 25px;
+}
+
+table.tblSearchBtn {
+    padding:0px 5px 0px 5px;
+    height: 45px;
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
+    background: -webkit-gradient(linear, center top, center bottom, from(navajowhite), to(orange));
+    border: 1px gray solid;
+    white-space: nowrap;
+}
+table.tblSearchBtn img{
+    width: 24px;
+    height: 24px;
+}
+
+table.tblResetBtn{
+    padding: 2px;
+    height: 45px;
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
+    background: -webkit-gradient(linear, center top, center bottom, from(navajowhite), to(orange));
+    border: 1px gray solid;
+    white-space: nowrap;
+    vertical-align:middle;
+    text-align:center;
+}
+
+table.tblPreviewBtn {
+    padding: 2px;
+    height: 45px;
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
+    background: -webkit-gradient(linear, center top, center bottom, from(navajowhite), to(orange));
+    border: 1px gray solid;
+    white-space: nowrap;
+    vertical-align:middle;
+    text-align:center;
+}
+table.tblPreviewBtn img{
+    width: 28px;
+    height: 28px;
+}
+
+table.tblDenpyoUpdateBtn {
+    height:36px;
+    background: -webkit-gradient(linear, left top, left bottom, from(lightgreen), to(seagreen));
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
+    border: 1px gray solid;
+    color: white;
+}
+table.tblDenpyoUpdateBtn img {
+    width: 25px;
+    height: 25px;
+}
+
+table.tblDeleteBtn {
+    height:30px;
+    background: -webkit-gradient(linear, left top, left bottom, from(#ff6347), to(#ff0000));
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
+    border: 1px gray solid;
+    color: white;
+    text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.disabledSwitchBtn {
+    -webkit-appearance: none;
+    width: 43px;
+    height: 30px;
+    -webkit-border-radius: 8px;
+    background: -webkit-gradient(linear, left top, left bottom, from(#1e90ff), to(#191970));
+    color: #fff;
+    font-size: 9pt;
+    text-shadow: -1px -1px 0 rgba(0, 0, 0, 0.5);
+    position: relative;
+    top: 1px;
+}
+.disabledSwitchBtn font {
+    -webkit-transform: rotate(-90deg);
+    display: block;
+}
+
+.btnShiftDate {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 36px;
+    -webkit-border-radius: 4px;
+    background: -webkit-gradient(linear, left top, left bottom, from(#dcdcdc), to(#808080));
+    font-size: 8pt;
+}
+.btnShiftDate font{
+    position:relative;
+    left:-3px;
+}
+
+input[type="button"].btnAmountAdd {
+    width: 100%;
+    height: 33px;
+    font-size: 12pt;
+    color: #228b22;
+    font-weight: bold;
+}
+
+input[type="button"].btnAmountMinus {
+    width: 100%;
+    height: 33px;
+    font-size: 12pt;
+    color: #ff0000;
+    font-weight: bold;
+}
+
+input[type="button"].btnPageChange {
+    width:150px;
+    height:40px;
+}
+
+/*
+ フォントクラス
+    arrowbtn         : 矢印ボタン文字用クラス
+    fontErrorMessage : エラーメッセージ用クラス
+ */
+
+font.arrowbtn {
+    position: absolute;
+    padding:9px 0px 9px 5px;
+    top: 3px;
+    left: 13px;
+    color: #000080;
+    font-size: 12pt;
+    font-weight: bold;
+    text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+font.fontErrorMessage {
+    color: red;
+    font-weight: bold;
+}
+
+
+/*
+ 入力フォーム用クラス
+    numberCalender : カレンダー入力用クラス
+    txtCode        : コード入力用テキストボックス
+    txtAmount      : 数量入力用テキストボックス
+ */
+
+
+select {
+    font-size: 12pt;
+}
+
+input {
+    font-size: 12pt;
+}
+
+input[type="number"] {
+    width: 100%;
+    text-align: right;
+}
+input[type="number"]:disabled {
+    background:gray;
+}
+
+input[type="checkbox"] {
+    height:25px;
+    width:25px;
+}
+
+input[type="checkbox"]:disabled{
+    background-color:black;
+}
+
+input[type="radio"] {
+    height: 20px;
+    width: 20px;
+}
+
+input[type="button"] {
+    font-size: 11pt;
+    text-align: center;
+}
+
+input[type="number"].numberCalender {
+    width: 110px;
+    text-align: left;
+    padding-right:0px;
+}
+
+input[type="text"].txtCode {
+    text-align: right;
+}
+
+input[type="text"].txtAmount {
+    text-align: right;
+}
+
+
+/*
+ スライドページ
+ */
+div.slide
+{
+    display: none;
+    height: 100%;
+    width: 100%;
+    position: absolute;
+}
+div.activepage {
+  display: block;
+}
+
+
+
+

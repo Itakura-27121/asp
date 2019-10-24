@@ -1,0 +1,13 @@
+<div style="width:600px; height: auto;">
+    <input type="hidden" class="LayerHeight" value="60">
+    <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+    <div class="divTitleBox1">
+        <div class="divTitleBox2">
+            <div class="divTitleBox3">入庫数の説明</div>
+        </div>
+    </div>
+    <div class="divDescriptionFrame" style="width:560px; margin: 10px;">
+        前回棚卸日(前月末棚卸日)から今回棚卸日までの入庫数計が表示されます。<br>
+        入庫数には仕入入庫、移動入庫、生産入庫が含まれます。
+    </div>
+</div>

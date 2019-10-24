@@ -1,0 +1,288 @@
+html {
+    height: 100%;
+}
+body {
+    height: 100%;
+    background: url(null) fixed;
+}
+
+div.divCommandLock {
+    background-color: white;
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    height: 88px;
+    margin-top:0px;
+     
+    /* IEのposition:fixedを実現(IE10以前の互換表示) */
+    position: expression('absolute');
+    top: expression(((documentElement ? documentElement.scrollTop : 0) || document.body.scrollTop) + 'px');
+}
+
+div.divMain {
+    margin-bottom:40px;
+}
+div.divMeisaiMain {
+    margin-top:5px;
+    width:850px;
+}
+
+/***********************************************************************
+ レイヤー用CSS
+    idShiftOfDayLayer     : シフト時間設定レイヤ
+*/
+#idShiftOfDayLayer {
+    background-color:white;
+    width: 800px;
+    height: auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+
+/***********************************************************************
+ 検索画面領域用CSS
+*/
+span.TargetKikanArea {
+    display: none;
+}
+.cell_header_sub {
+    background:linear-gradient(to bottom, #99e0a6, #30ab73);
+    background:-webkit-gradient(linear, left top, left bottom, from(#99e0a6), to(#30ab73));
+    background:-moz-linear-gradient(#99e0a6, #30ab73);
+    -ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#99e0a6,EndColorStr=#30ab73)";
+    //filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#99e0a6,EndColorStr=#30ab73);
+}
+
+/***********************************************************************
+ 明細画面フィールド用CSS
+    cell_refer     : 勤務設定・申請データ、複写
+    cell_modified  : 未更新データ（更新ボタンで反映）
+    cell_disabled  : 編集不可データ（入社前or退職済）
+*/
+.cell_bar {
+    height: 25px;
+    border: 0px;
+    background:linear-gradient(to bottom, #008020, #004020);
+    background:-webkit-gradient(linear, left top, left bottom, from(#008020), to(#004020));
+    background:-moz-linear-gradient(#008020, #004020);
+    -ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#008020,EndColorStr=#004020)";
+    //filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#008020,EndColorStr=#004020);
+}
+.cell_refer {
+    padding: 0px 5px 0px 5px;
+    height: 28px;
+    vertical-align: middle;
+    color: black;
+    border: 1px #bbbbbb solid;
+    background-color: #92d050;
+}
+.cell_modified {
+    padding: 0px 5px 0px 5px;
+    height: 28px;
+    vertical-align: middle;
+    color: black;
+    border: 1px #bbbbbb solid;
+    background-color: #ffb3b3;
+}
+.cell_disabled {
+    padding: 0px 5px 0px 5px;
+    height: 28px;
+    vertical-align: middle;
+    color: black;
+    border: 1px #bbbbbb solid;
+    background-color: gray;
+}
+
+/***********************************************************************
+ SuperTable用CSS
+  #divLinkageScrollHorizontal : スクロールの従となる右上部分(連動して水平スクロール)
+  #divLinkageScrollVertical   : スクロールの従となる左下部分(連動して垂直スクロール)
+  #divScroll                  : スクロールの主となる明細右下部分
+*/
+#divLinkageScrollHorizontal {
+    overflow : hidden;
+    width    : 700px;
+}
+#divLinkageScrollVertical {
+    overflow : hidden;
+    height   : 300px;
+}
+#divScroll {
+    overflow : scroll;
+    width    : 717px;
+    height   : 317px;
+}
+/***********************************************************************
+ 明細画面セルサイズ設定用CSS
+*/
+td.cell_TotalInfo {
+    width: 60px;
+    text-align: right;
+}
+#tblMeisaiMinimizeHeader {
+    width:912px;
+    margin-right:17px;
+}
+table.tblMeisaiLeft {
+    width: 300px;
+}
+
+td.cell_PatternHeader {
+    width: 200px;
+    height: 20px;
+}
+td.cell_PatternMeisai {
+    width: 65px;
+    height: 20px;
+}
+
+td.cell_DataHeaderLeft {
+    height: 56px;
+}
+td.cell_jugyoin {
+    height: 31px;
+}
+td.cell_Date {
+    width: 65px;
+}
+td.cell_DataRight {
+    width: 65px;
+}
+
+td.cell_JugyoinKubun {
+    padding: 0px;
+    width: 30px;
+}
+td.cell_JugyoinCodeData {
+    width: 50px;
+}
+td.cell_JugyoinCode {
+    padding: 0px;
+    width: 60px;
+}
+td.cell_JugyoinName {
+}
+td.cell_Nenshosha {
+    padding: 0px;
+    width: 50px;
+}
+td.cell_KanriKubun {
+    padding: 0px;
+    width: 175px;
+    line-height:100%;
+}
+td.cell_ShiftRank {
+    padding: 0px;
+    width: 40px;
+}
+td.cell_Hyouka {
+    padding: 0px;
+    width: 65px;
+}
+td.cell_JugyoinWorkTime {
+    width: 50px;
+}
+td.cell_CheckAll {
+    width: 30px;
+}
+td.cell_ShiftPattenData {
+    padding: 0px;
+}
+span.linkShiftPatten {
+    cursor:pointer;
+    color:blue;
+}
+span.smallApply {
+    font-size: 8pt;
+    vertical-align; top;
+}
+
+/***********************************************************************
+ Ajax用CSS
+    imgAjaxWait           : AjaxWait画像
+    idAjaxWaitBlock       : Wait中操作のブロックレイヤー
+
+*/
+
+#imgAjaxWait {
+    z-index:60;
+    position:absolute;
+    top:50%;
+    left:50%;
+    margin-top:-5px;
+    margin-left:-5px;
+    display:none;
+}
+#idAjaxWaitBlock {
+    z-index:50;
+    position:absolute;
+    top:0px; left:0px;
+    width:100%;
+    height:100%;
+    display:none;
+    background-color:black;
+    opacity:0.4;                        /*標準*/
+    -ms-filter:'alpha( opacity=40 )';   /*IE8以降用*/
+    //filter:alpha( opacity=40 );       /*IE7以前用*/
+}
+
+
+/***********************************************************************
+ その他
+
+*/
+
+select.MultipleSelectBox {
+    width:300px;
+}
+
+img.CommandButton {
+    display:none;
+}
+
+input {
+    vertical-align: middle;
+}
+select {
+    vertical-align: middle;
+}
+img.imgCalender {
+    vertical-align: middle;
+}
+input.hasError {
+    background-color: pink;
+    border-color: red;
+}
+span.hasError {
+    color: red;
+}
+
+/*
+ 明細ヘッダ項目（日曜日）
+*/
+.cell_header_Sun {
+    padding: 0px 5px 0px 5px;
+    vertical-align: middle;
+    color: white;
+    border: 1px #bbbbbb solid;
+    background:linear-gradient(to bottom, #ff7f50, #bf0000);
+    background:-webkit-gradient(linear, left top, left bottom, from(#ff7f50), to(#bf0000));
+    background:-moz-linear-gradient(#ff7f50, #bf0000);
+    -ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#bf0000)";
+    //filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#bf0000);
+}
+
+/*
+ 明細ヘッダ項目（土曜日）
+*/
+.cell_header_Sat {
+    padding: 0px 5px 0px 5px;
+    vertical-align: middle;
+    color: white;
+    border: 1px #bbbbbb solid;
+    background:linear-gradient(to bottom, #3366FF, #0039e5);
+    background:-webkit-gradient(linear, left top, left bottom, from(#3366FF), to(#0039e5));
+    background:-moz-linear-gradient(#3366FF, #0039e5);
+    -ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#3366FF,EndColorStr=#0039e5)";
+    //filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#3366FF,EndColorStr=#0039e5);
+}

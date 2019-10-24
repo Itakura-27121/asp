@@ -1,0 +1,32 @@
+<!-- title.asp -->
+<%
+Response.Charset = "Shift_JIS"
+
+'検索条件表示切替ボタンの有無
+Dim apblnTitle_ButtonFlag
+'現時点で検索機能は未実装 apblnTitle_ButtonFlag = (apintDefault_ShoriMode = P_CON_SHORI_MODE_MEISAI) And (apintDefault_ErrCd = 0)
+apblnTitle_ButtonFlag = False
+%>
+
+<div class="divTitleBox1 divTitleBox1Red"><%'複数機能にまたがるので特別に赤%>
+	<div class="divTitleBox2 divTitleBox2Red"><%'複数機能にまたがるので特別に赤%>
+		<% If apblnTitle_ButtonFlag Then %>
+		<table width="90%">
+		<tr>
+			<td>
+				<div class="divTitleBox3"><% Call csWriteTitle2(apstrTitle, apstrSubTitle, apblnConst_DebugMode) %></div>
+			</td>
+			<td align="right">
+				<%If cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then%>
+				<img src="<% = G_CON_IMG_BTN_CLOSE_SEARCH_LAYER_TA %>" id="idSearchLayer" name="imgSearchLayer" alt="出力条件を非表示にします" style="cursor:pointer;" class="img_kensaku_button img_right" onclick="asToggleDivKensaku();">
+				<%Else%>
+				<img src="<% = G_CON_IMG_BTN_CLOSE_SEARCH_LAYER_TA %>" id="idSearchLayer" name="imgSearchLayer" alt="出力条件を非表示にします" style="cursor:pointer;" class="img_button img_right" onclick="asToggleDivKensaku();">
+				<%End If%>
+			</td>
+		</tr>
+		</table>
+		<% Else %>
+		<div class="divTitleBox3"><% Call csWriteTitle2(apstrTitle, apstrSubTitle, apblnConst_DebugMode) %></div>
+		<% End If %>
+	</div>
+</div>

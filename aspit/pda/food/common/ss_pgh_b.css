@@ -1,0 +1,81 @@
+BODY
+{
+    FONT-SIZE: 18pt;
+    FONT-FAMILY: '‚l‚r ‚oƒSƒVƒbƒN'
+}
+P
+{
+    FONT-SIZE: 18pt;
+    FONT-FAMILY: '‚l‚r ‚oƒSƒVƒbƒN'
+}
+TR
+{
+    FONT-SIZE: 18pt;
+    FONT-FAMILY: '‚l‚r ‚oƒSƒVƒbƒN';
+    HEIGHT: 20pt
+}
+TD
+{
+    FONT-SIZE: 18pt;
+    FONT-FAMILY: '‚l‚r ‚oƒSƒVƒbƒN';
+    HEIGHT: 20pt
+}
+SELECT
+{
+    FONT-SIZE: 18pt;
+    WIDTH: 90%
+}
+.INPUT_BUTTON
+{
+    FONT-SIZE: 18pt;
+    WIDTH: 80px;
+    FONT-FAMILY: '‚l‚r ‚oƒSƒVƒbƒN'
+}
+.INPUT_TEXT
+{
+    FONT-SIZE: 16pt;
+    FONT-FAMILY: '‚l‚r ‚oƒSƒVƒbƒN';
+    HEIGHT: 24px
+}
+.ERROR_MSG
+{
+    FONT-SIZE: 12pt;
+    COLOR: red;
+    FONT-FAMILY: '‚l‚r ‚oƒSƒVƒbƒN'
+}
+BUTTON
+{
+    FONT-SIZE: 12px;
+    COLOR: black;
+    TEXT-ALIGN: right
+}
+.ymd
+{
+    FONT-SIZE: 18pt
+}
+.XDATE
+{
+    FONT-SIZE: 12pt;
+    HEIGHT: 20pt
+}
+.button
+{
+    FONT-SIZE: 25px;
+    HEIGHT: 50px;
+    TEXT-ALIGN: center
+}
+.err_msg
+{
+    FONT-SIZE: 9px;
+    COLOR: red
+}
+.kensaku
+{
+    FONT-SIZE: 25px;
+    HEIGHT: 50px;
+    TEXT-ALIGN: center
+}
+.joukenBody
+{
+    OVERFLOW: hidden
+}

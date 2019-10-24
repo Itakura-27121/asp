@@ -1,0 +1,15 @@
+CREATE TABLE [EB004Kouho] (
+
+	[KouhoID] [char] (50) NOT NULL ,
+
+	[KouhoSeq] [int] NULL ,
+
+	[KouhoName] [char] (50) NULL ,
+
+	[KouhoValue] [char] (50) NOT NULL,
+
+        CONSTRAINT PK_EB004Kouho PRIMARY KEY (KouhoID,KouhoValue)
+
+)
+
+GO

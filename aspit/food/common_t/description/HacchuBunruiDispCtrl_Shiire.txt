@@ -1,0 +1,12 @@
+<div style="width:650px;height:120px;">
+	<input type="hidden" class="LayerHeight" value="120">
+    <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloserSecond">
+    <div class="divTitleBox1 divTitleBox1_ta">
+        <div class="divTitleBox2 divTitleBox2_ta">
+            <div class="divTitleBox3">「発注分類表示制御仕入先設定」の説明</div>
+        </div>
+    </div>
+    <div class="divDescriptionFrame" style="margin-top: 10px;">
+    仕入先と発注分類の関連付けを行います。<br />設定すると、発注入力画面で関連付けられた発注分類のみ表示されます。
+    </div>
+</div>

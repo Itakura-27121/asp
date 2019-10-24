@@ -1,0 +1,67 @@
+<div style="width:420px; heihg">
+    <input type="hidden" class="LayerHeight" value="60">
+    <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+    <div class="divTitleBox1">
+        <div class="divTitleBox2">
+            <div class="divTitleBox3">明細内容表示説明</div>
+        </div>
+    </div>
+    <div style="margin-top: 10px;">
+        <table class="tbl_radius tbl_shadow tbl_border" style="width:100%">
+        <tr>
+            <td class="cell_header cell_left">
+                括弧つきのパターン略称について
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_field">
+                シフトパターン選択後出勤時刻等変更をした場合は括弧つきになります
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header cell_left">
+                開始時間表示について
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_field" style="height: 40px;">
+                シフトパターンを選択せず、出勤・退勤時刻を入力した場合は<br>
+                開始時刻を明細に表示します
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header cell_left">
+                申請情報について
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_field" style="height: 53px;">
+                ○⇒申請データ有<br>
+                ×⇒申請データ有（休暇データ）<br>
+                任⇒申請データ有（おまかせ）
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header cell_left">
+                入社前、退社後の社員の表示について
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_field">
+                入社前、退社後の表示はグレーになります
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header cell_left">
+                休暇と応援出の表示について
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_field" style="height: 40px;">
+                休⇒休暇<br>
+                応⇒応援出
+            </td>
+        </tr>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,45 @@
+/************************************************************************
+'*	ファイル名		: tar170.css
+'*	機能概要		: ABCD分析固有スタイルシート
+'*	備考			:
+'*	更新履歴		: Rev 11.6.17  新規作成 by 池松
+'************************************************************************/
+
+/* 検索部div(店舗) */
+.divKensakuTenpo{
+    width       : 760px;
+    height      : 210px;
+    text-align  : center;
+}
+
+/* 検索条件ﾃｰﾌﾞﾙ(本部) */
+.tbl_kensaku{
+    width       : 730px;
+}
+
+/* 検索条件ﾃｰﾌﾞﾙ共通(店舗) */
+.tbl_kensakuTenpo{
+    width       : 730px;
+}
+
+/* 検索条件表示(明細部) */
+.div_kensakuInfo{
+    width           : 760px;
+    margin          : 10px 0px;
+    border-color    : red;
+    border-width    : 2px;
+    border-style    : solid;
+}
+
+/* ﾘﾝｸﾃｰﾌﾞﾙ */
+.tbl_link{
+    width           : 745px;
+    text-align      : right;
+}
+
+/* 次へ/前へﾎﾞﾀﾝ */
+.tbl_pageMoveBtn{
+    width            : 760px;
+    height           : 20px;
+    margin           : 10px 0px;
+}

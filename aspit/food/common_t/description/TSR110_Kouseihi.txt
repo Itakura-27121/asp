@@ -1,0 +1,32 @@
+<div style="width:700px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「構成比」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;width:675px;">
+		<table width="100%">
+			<tr>
+				<td>
+					店舗単位で算出
+				</td>
+				<td>
+					明細を表示する単位で構成比を算出します（食材の条件指定有無に関わらず一定値）。
+				</td>
+			</tr>
+			<tr>
+				<td>
+					検索範囲内で算出
+				</td>
+				<td>
+					検索条件で絞り込んだ範囲で構成比を算出します（食材の条件指定により可変）。
+				</td>
+			</tr>
+		</table>
+	</div>
+</div>

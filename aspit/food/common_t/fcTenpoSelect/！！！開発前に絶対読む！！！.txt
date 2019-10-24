@@ -1,0 +1,2 @@
+このフォルダ「fcTenpoSelect」配下には今後新たにファイル追加しないでください。
+「common_t\selectbox_param」、「common_t\selectbox_shiiresaki」、「common_t\selectbox_special」を使ってください。

@@ -1,0 +1,29 @@
+<div style="width:800px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「割戻伝票出力区分」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		<table>
+		<tr>
+			<td colspan="3">割戻伝票の作成先の設定です。</td>
+		</tr>
+		<tr>
+			<td style="padding-left:1em;">指定店舗</td>
+			<td>：</td>
+			<td>割戻伝票を[割戻伝票出力店舗]で選択した店舗に作成する場合に選択します。</td>
+		</tr>
+		<tr>
+			<td style="padding-left:1em;">店舗部門単位</td>
+			<td>：</td>
+			<td>割戻伝票を店舗部門ごとに作成する場合に選択します。</td>
+		</tr>
+		</table>
+	</div>
+</div>

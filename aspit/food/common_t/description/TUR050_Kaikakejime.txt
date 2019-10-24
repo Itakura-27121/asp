@@ -1,0 +1,27 @@
+<div style="width:610px;height:460px;">
+	<input type="hidden" class="LayerHeight" value="120">
+    <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+    <div class="divTitleBox1">
+        <div class="divTitleBox2">
+            <div class="divTitleBox3">「買掛締」の説明</div>
+        </div>
+    </div>
+    <div class="divDescriptionFrame" style="width:590px;margin-top: 10px;">
+    	買掛締の状況を表示します。<br>
+        &nbsp;・済<br>
+        &nbsp;&nbsp;&nbsp;・・・出力対象期間末日時点が買掛締済みの場合に表示します。<br><br>
+        &nbsp;・仮締済<br>
+        &nbsp;&nbsp;&nbsp;・・・出力対象期間末日時点が買掛仮締済みで仮締承認を使用しない設定の場合に表示します。<br><br>
+        &nbsp;・仮締承認済<br>
+        &nbsp;&nbsp;&nbsp;・・・出力対象期間末日時点が買掛仮締済みで仮締承認済みの場合に表示します。<br><br>
+        &nbsp;・仮締未承認<br>
+        &nbsp;&nbsp;&nbsp;・・・出力対象期間末日時点が買掛仮締済みで仮締承認がされていない場合に表示します。<br><br>
+        &nbsp;・日付表示<br>
+        &nbsp;&nbsp;&nbsp;・・・出力対象期間末日時点に買掛締・買掛仮締がされておらず<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;過去2年以内に買掛締がされている場合に、最後に買掛締を行った日付を表示します。<br><br>
+        &nbsp;・空欄<br>
+        &nbsp;&nbsp;&nbsp;・・・出力対象期間末日時点に買掛締・買掛仮締がされておらず<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;過去2年以内に買掛締がされていない場合は空欄表示になります。<br>
+
+    </div>
+</div>

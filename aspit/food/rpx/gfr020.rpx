@@ -1,0 +1,1775 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ActiveReportsLayout 
+	GUIDLIB="{43820671-D2D1-4257-B684-ED4AD8612611}" GUIDREP="{A5097519-316E-46B4-A173-BE890BEFB717}" 
+	LICENSE="1000020061DE9B3D01F1D011A8E100A0C90F29FC30007900790074007400680078006900750069006F0071007200650064007400660068006700640072003400
+		7400660000003B7FD2001B26564594C48DAC4C674BED30006400790033007400680078006900750069006F007100720034003500320066006800670064007200
+		3400740066000000"
+	PrintWidth="16035"
+	DocumentName="ActiveReportsﾄﾞｷｭﾒﾝﾄ"
+	ScriptLang="VBScript"
+>
+<Watermark
+		>
+</Watermark>
+<Script>
+<![CDATA[
+Sub OnReportStart
+End Sub
+]]></Script>
+<PageSettings	LeftMargin="700"
+	RightMargin="100"
+	TopMargin="400"
+	BottomMargin="100"
+	PaperSize="9"
+	PaperWidth="11911"
+	PaperHeight="16843"
+	Orientation="2"
+>
+</PageSettings>
+<StyleSheet>
+	<Style Name="Normal"
+	Value="font-family: ＭＳ Ｐゴシック; font-style: normal; font-variant: inherit; font-weight: normal; font-size: 10pt; font-size-adjust: inherit; font-stretch: inherit; color: rgb(0,0,0); background-color: rgb(255,255,255); background-image: inherit; background-repeat: inherit; background-attachment: inherit; background-x-position: inherit; background-y-position: inherit; opacity: inherit; word-spacing: inherit; letter-spacing: inherit; text-decoration: none; vertical-align: inherit; text-transform: inherit; text-align: inherit; text-indent: inherit; unicode-bidi: inherit; line-height: inherit; white-space: inherit; ddo-can-grow: inherit; ddo-can-shrink: inherit; ddo-char-set: 128; "
+	/>
+	<Style Name="Heading1"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 16pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading2"
+	Value="font-family: Times New Roman; font-style: italic; font-variant: inherit; font-weight: bold; font-size: 14pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading3"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 13pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading4"
+	/>
+</StyleSheet>
+<Sections>
+	<Section Type="PageHeader" Name="PageHeader"
+		Height="615"
+		BackStyle="1"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="Label60"
+		Left="725"
+		Top="375"
+		Width="225"
+		Height="240"
+		Caption="："
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label61"
+		Left="0"
+		Top="375"
+		Width="720"
+		Height="240"
+		Caption="企業名"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label1"
+		Left="0"
+		Top="0"
+		Width="15495"
+		Height="390"
+		Caption="日次損益表"
+		ClassName="Normal"
+		Style="font-size: 18pt; font-style: italic; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblPrintDateTime"
+		Left="12015"
+		Top="270"
+		Width="2948"
+		Height="283"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKigyoName"
+		DataField="企業名称"
+		Left="2010"
+		Top="375"
+		Width="6345"
+		Height="240"
+		Text="企業名称"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKigyoCd"
+		DataField="企業CD"
+		Left="945"
+		Top="375"
+		Width="1050"
+		Height="240"
+		Text="企業CD"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidUriageRuikei"
+		Left="8385"
+		Top="390"
+		Width="510"
+		Height="225"
+		Visible="0"
+		Text="売上累計"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShiireRuikei"
+		Left="8940"
+		Top="390"
+		Width="510"
+		Height="225"
+		Visible="0"
+		Text="仕入累計"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidJinkenhiRuikei"
+		Left="9480"
+		Top="390"
+		Width="510"
+		Height="225"
+		Visible="0"
+		Text="人件費累計"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidKeihiRuikei"
+		Left="10005"
+		Top="375"
+		Width="510"
+		Height="225"
+		Visible="0"
+		Text="経費累計"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidEigyoRuikei"
+		Left="10530"
+		Top="375"
+		Width="510"
+		Height="225"
+		Visible="0"
+		Text="営業利益累計"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,0,0); "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	' 各累計額計算用バッファに初期値を設定
+	rpt.hidUriageRuikei.Text = 0
+	rpt.hidShiireRuikei.Text = 0
+	rpt.hidJinkenhiRuikei.Text = 0
+	rpt.hidKeihiRuikei.Text = 0
+	rpt.hidEigyoRuikei.Text = 0
+	rpt.fdUriKin.Text = 0
+	rpt.fdUriRui.Text = 0
+	rpt.fdShiKin.Text = 0
+	rpt.fdShiRui.Text = 0
+	rpt.fdJinKin.Text = 0
+	rpt.fdJinRui.Text = 0
+	rpt.fdKeiKin.Text = 0
+	rpt.fdKeiRui.Text = 0
+	rpt.fdRieKin.Text = 0
+	rpt.fdRieRui.Text = 0
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghTenpo"
+		Height="1065"
+		DataField="店舗CD"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="Label6"
+		Left="0"
+		Top="780"
+		Width="310"
+		Height="240"
+		Caption="日"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label7"
+		Left="660"
+		Top="780"
+		Width="435"
+		Height="240"
+		Caption="天"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label20"
+		Left="1090"
+		Top="780"
+		Width="1050"
+		Height="240"
+		Caption="金 額"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label36"
+		Left="2130"
+		Top="780"
+		Width="1050"
+		Height="240"
+		Caption="累  計"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label41"
+		Left="5250"
+		Top="780"
+		Width="1000"
+		Height="240"
+		Caption="原価率"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label42"
+		Left="3170"
+		Top="780"
+		Width="1050"
+		Height="240"
+		Caption="金 額"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label43"
+		Left="4210"
+		Top="780"
+		Width="1050"
+		Height="240"
+		Caption="累  計"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label44"
+		Left="8435"
+		Top="780"
+		Width="900"
+		Height="240"
+		Caption="人件費率"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label45"
+		Left="6250"
+		Top="780"
+		Width="1060"
+		Height="240"
+		Caption="金 額"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label46"
+		Left="7350"
+		Top="780"
+		Width="1060"
+		Height="240"
+		Caption="累  計"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label47"
+		Left="11620"
+		Top="780"
+		Width="780"
+		Height="240"
+		Caption="経費率"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label48"
+		Left="9330"
+		Top="780"
+		Width="1170"
+		Height="240"
+		Caption="金 額"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label49"
+		Left="10460"
+		Top="780"
+		Width="1170"
+		Height="240"
+		Caption="累  計"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label50"
+		Left="14715"
+		Top="780"
+		Width="780"
+		Height="240"
+		Caption="利益率"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label51"
+		Left="12410"
+		Top="780"
+		Width="1180"
+		Height="240"
+		Caption="金 額"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label52"
+		Left="13555"
+		Top="780"
+		Width="1180"
+		Height="240"
+		Caption="累  計"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label58"
+		Left="345"
+		Top="780"
+		Width="310"
+		Height="240"
+		Caption="曜"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label53"
+		Left="1080"
+		Top="535"
+		Width="2100"
+		Height="250"
+		Caption="売  上"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label54"
+		Left="3170"
+		Top="535"
+		Width="3100"
+		Height="250"
+		Caption="仕  入"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label55"
+		Left="6250"
+		Top="535"
+		Width="3100"
+		Height="250"
+		Caption="人件費"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label56"
+		Left="9330"
+		Top="535"
+		Width="3100"
+		Height="250"
+		Caption="経  費"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label57"
+		Left="12410"
+		Top="535"
+		Width="3100"
+		Height="250"
+		Caption="営業利益"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoName"
+		DataField="店舗名称"
+		Left="2005"
+		Top="250"
+		Width="3570"
+		Height="240"
+		Text="店舗名称"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line1"
+		X1="1080"
+		Y1="535"
+		X2="15490"
+		Y2="535"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line2"
+		X1="0"
+		Y1="1020"
+		X2="15495"
+		Y2="1020"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line4"
+		X1="0"
+		Y1="780"
+		X2="15490"
+		Y2="780"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line5"
+		X1="1080"
+		Y1="535"
+		X2="1080"
+		Y2="1055"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line6"
+		X1="3170"
+		Y1="540"
+		X2="3170"
+		Y2="1055"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line7"
+		X1="6250"
+		Y1="540"
+		X2="6250"
+		Y2="1055"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line8"
+		X1="9330"
+		Y1="555"
+		X2="9330"
+		Y2="1055"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line9"
+		X1="12410"
+		Y1="555"
+		X2="12410"
+		Y2="1055"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line10"
+		X1="15490"
+		Y1="540"
+		X2="15490"
+		Y2="1055"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line11"
+		X1="0"
+		Y1="780"
+		X2="0"
+		Y2="1055"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line12"
+		X1="14715"
+		Y1="780"
+		X2="14715"
+		Y2="1055"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line13"
+		X1="13570"
+		Y1="780"
+		X2="13570"
+		Y2="1055"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line14"
+		X1="11620"
+		Y1="780"
+		X2="11620"
+		Y2="1055"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line15"
+		X1="10460"
+		Y1="780"
+		X2="10460"
+		Y2="1055"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line16"
+		X1="8420"
+		Y1="795"
+		X2="8420"
+		Y2="1055"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line17"
+		X1="7350"
+		Y1="795"
+		X2="7350"
+		Y2="1055"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line18"
+		X1="5250"
+		Y1="780"
+		X2="5250"
+		Y2="1055"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line19"
+		X1="4210"
+		Y1="795"
+		X2="4210"
+		Y2="1055"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line20"
+		X1="2130"
+		Y1="795"
+		X2="2130"
+		Y2="1055"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line39"
+		X1="315"
+		Y1="780"
+		X2="315"
+		Y2="1055"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line40"
+		X1="660"
+		Y1="780"
+		X2="660"
+		Y2="1055"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKoron"
+		Left="725"
+		Top="250"
+		Width="225"
+		Height="240"
+		Caption="："
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblTen"
+		Left="0"
+		Top="250"
+		Width="720"
+		Height="240"
+		Caption="店舗名"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoCd"
+		DataField="店舗CD"
+		Left="945"
+		Top="250"
+		Width="1035"
+		Height="240"
+		Text="店舗CD"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label15"
+		Left="725"
+		Top="0"
+		Width="240"
+		Height="240"
+		Caption="："
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label16"
+		Left="0"
+		Top="0"
+		Width="720"
+		Height="240"
+		Caption="対象月"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtNengetu"
+		DataField="対象年月"
+		Left="960"
+		Top="0"
+		Width="1560"
+		Height="240"
+		Text="月度"
+		OutputFormat="yyyy年mm月度"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line61"
+		X1="0"
+		Y1="1050"
+		X2="15495"
+		Y2="1050"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	If CStr(rpt.txtTenpoCd.Text) = "99999" Then
+		rpt.lblTen.Caption = "総合計"
+		rpt.lblKoron.Caption = ""
+		rpt.txtTenpoCd.Text = ""
+		rpt.txtTenpoName.Text = ""
+	End If
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghSyuukei"
+		Visible="0"
+		Height="270"
+		DataField="週計区分"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="Label62"
+		Left="0"
+		Top="45"
+		Width="720"
+		Height="195"
+		Caption="週 計"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidSyuukeiKbn"
+		DataField="週計区分"
+		Left="1020"
+		Top="45"
+		Width="1050"
+		Height="230"
+		Visible="0"
+		Text="週計区分"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line41"
+		X1="0"
+		Y1="255"
+		X2="15495"
+		Y2="255"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	If rpt.hidSyuukeiKbn.Text = 1 Then
+		rpt.Sections("ghSyuukei").Visible = True
+	Else
+		rpt.Sections("ghSyuukei").Visible = False
+	End If
+
+	' 各累計額を0に戻す
+	rpt.hidUriageRuikei.Text = 0
+	rpt.hidShiireRuikei.Text = 0
+	rpt.hidJinkenhiRuikei.Text = 0
+	rpt.hidKeihiRuikei.Text = 0
+	rpt.hidEigyoRuikei.Text = 0
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="Detail" Name="Detail"
+		Height="210"
+		BackStyle="1"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="txtDay"
+		DataField="年月日"
+		Left="10"
+		Top="0"
+		Width="310"
+		Height="210"
+		Text="日"
+		OutputFormat="d"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdWeekday"
+		DataField="年月日"
+		Left="315"
+		Top="0"
+		Width="360"
+		Height="210"
+		Text="曜"
+		OutputFormat="aaa"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdWether"
+		DataField="天候"
+		Left="660"
+		Top="0"
+		Width="435"
+		Height="210"
+		Text="天"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdUriKin"
+		DataField="純売上"
+		Left="1080"
+		Top="0"
+		Width="1050"
+		Height="210"
+		Text="-999,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; font-family: ＭＳ Ｐゴシック; ddo-char-set: 0; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdUriRui"
+		Left="2130"
+		Top="0"
+		Width="1050"
+		Height="210"
+		Text="999,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; font-family: ＭＳ Ｐゴシック; ddo-char-set: 0; "
+		>
+		</Control>
+		<Control 
+		Type="AR.DataControl"
+		Name="Adoconn"
+		Left="283"
+		Top="1134"
+		Width="511"
+		Height="453"
+		Visible="0"
+		LockType="1"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdShiKin"
+		DataField="伝票合計金額"
+		Left="3170"
+		Top="0"
+		Width="1050"
+		Height="210"
+		Text="0"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdShiRui"
+		Left="4230"
+		Top="0"
+		Width="1050"
+		Height="210"
+		Text="0"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdShiGen"
+		Left="5250"
+		Top="0"
+		Width="1000"
+		Height="210"
+		Text="0"
+		OutputFormat="0.00"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdJinKin"
+		DataField="人件費"
+		Left="6300"
+		Top="0"
+		Width="1060"
+		Height="210"
+		Text="0"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdJinRui"
+		Left="7350"
+		Top="0"
+		Width="1060"
+		Height="210"
+		Text="0"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdJinRitu"
+		Left="8450"
+		Top="0"
+		Width="900"
+		Height="210"
+		Text="0"
+		OutputFormat="0.00"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdKeiKin"
+		DataField="予算金額"
+		Left="9330"
+		Top="0"
+		Width="1160"
+		Height="210"
+		Text="0"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdKeiRui"
+		Left="10460"
+		Top="0"
+		Width="1170"
+		Height="210"
+		Text="0"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdKeiRitu"
+		Left="11620"
+		Top="0"
+		Width="780"
+		Height="210"
+		Text="0"
+		OutputFormat="0.00"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line3"
+		X1="0"
+		Y1="210"
+		X2="15490"
+		Y2="210"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line21"
+		X1="0"
+		Y1="-20"
+		X2="0"
+		Y2="210"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lineWeekday"
+		X1="315"
+		Y1="-20"
+		X2="315"
+		Y2="210"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lineWether"
+		X1="660"
+		Y1="-20"
+		X2="660"
+		Y2="210"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line24"
+		X1="1080"
+		Y1="-20"
+		X2="1080"
+		Y2="210"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line25"
+		X1="2130"
+		Y1="-20"
+		X2="2130"
+		Y2="210"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line26"
+		X1="3170"
+		Y1="-20"
+		X2="3170"
+		Y2="210"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line27"
+		X1="4210"
+		Y1="-20"
+		X2="4210"
+		Y2="210"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line28"
+		X1="5250"
+		Y1="-20"
+		X2="5250"
+		Y2="210"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line29"
+		X1="6250"
+		Y1="-20"
+		X2="6250"
+		Y2="210"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line30"
+		X1="7350"
+		Y1="-5"
+		X2="7350"
+		Y2="225"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line31"
+		X1="8420"
+		Y1="-5"
+		X2="8420"
+		Y2="210"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line32"
+		X1="9330"
+		Y1="-20"
+		X2="9330"
+		Y2="210"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line33"
+		X1="10460"
+		Y1="-20"
+		X2="10460"
+		Y2="210"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line34"
+		X1="11620"
+		Y1="-5"
+		X2="11620"
+		Y2="210"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line35"
+		X1="12410"
+		Y1="-20"
+		X2="12410"
+		Y2="210"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line36"
+		X1="13570"
+		Y1="-5"
+		X2="13570"
+		Y2="210"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line37"
+		X1="14715"
+		Y1="-5"
+		X2="14715"
+		Y2="210"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line38"
+		X1="15490"
+		Y1="-20"
+		X2="15490"
+		Y2="210"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSyuukeiNengetu"
+		DataField="年月日"
+		Left="15"
+		Top="15"
+		Width="1065"
+		Height="210"
+		Visible="0"
+		Text="99月99日～"
+		OutputFormat="mm月dd日～"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: center; vertical-align: middle; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdRieKin"
+		DataField="予算金額"
+		Left="12410"
+		Top="0"
+		Width="1170"
+		Height="210"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; font-family: ＭＳ Ｐゴシック; ddo-char-set: 0; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdRieRui"
+		Left="13570"
+		Top="0"
+		Width="1170"
+		Height="210"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; font-family: ＭＳ Ｐゴシック; ddo-char-set: 0; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdRieRitu"
+		Left="14715"
+		Top="0"
+		Width="780"
+		Height="210"
+		Text="0"
+		OutputFormat="0.00"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; font-family: ＭＳ Ｐゴシック; ddo-char-set: 0; "
+		>
+		</Control>
+<Script>
+<![CDATA[Sub OnFormat
+	If rpt.hidSyuukeiKbn.Text = 2 Then
+		' 表示対象範囲外なので詳細行を表示しない
+		rpt.Sections("Detail").Visible = False
+	Else
+		rpt.Sections("Detail").Visible = True
+
+		If rpt.hidSyuukeiKbn.Text = 0 Then
+			' 日明細行を表示
+			rpt.txtDay.Visible = True
+			rpt.fdWeekday.Visible = True
+			rpt.fdWether.Visible = True
+			rpt.lineWeekday.Visible = True
+			rpt.lineWether.Visible = True
+			rpt.txtSyuukeiNengetu.Visible = False
+		Else
+			' 週計行を表示
+			rpt.txtDay.Visible = False
+			rpt.fdWeekday.Visible = False
+			rpt.fdWether.Visible = False
+			rpt.lineWeekday.Visible = False
+			rpt.lineWether.Visible = False
+			rpt.txtSyuukeiNengetu.Visible = True
+		End If
+	End If
+
+	' 天候を設定
+	Select Case rpt.fdWether.Text
+		Case 1
+			rpt.fdWether.Text = "晴"
+		Case 2
+			rpt.fdWether.Text = "曇"
+		Case 3
+			rpt.fdWether.Text = "雨"
+		Case 4
+			rpt.fdWether.Text = "雪"
+		Case 5
+			rpt.fdWether.Text = "他"
+		Case Else
+			rpt.fdWether.Text = ""
+	End Select
+
+	' 売上累計額を計算
+	rpt.hidUriageRuikei.Text = CCur(rpt.hidUriageRuikei.Text) + CCur(rpt.fdUriKin.Text)
+	rpt.fdUriRui.Text = FormatNumber(rpt.hidUriageRuikei.Text, 0)
+	' 仕入累計額を計算
+	rpt.hidShiireRuikei.Text = CCur(rpt.hidShiireRuikei.Text) + CCur(rpt.fdShiKin.Text)
+	rpt.fdShiRui.Text = FormatNumber(rpt.hidShiireRuikei.Text, 0)
+	' 人件費累計額を計算
+	rpt.hidJinkenhiRuikei.Text = CCur(rpt.hidJinkenhiRuikei.Text) + CCur(rpt.fdJinKin.Text)
+	rpt.fdJinRui.Text = FormatNumber(rpt.hidJinkenhiRuikei.Text, 0)
+	' 経費累計額を計算
+	rpt.hidKeihiRuikei.Text = CCur(rpt.hidKeihiRuikei.Text) + CCur(rpt.fdKeiKin.Text)
+	rpt.fdKeiRui.Text = FormatNumber(rpt.hidKeihiRuikei.Text, 0)
+	' 営業利益金額を計算
+	rpt.fdRieKin.Text= FormatNumber((CCur(rpt.fdUriKin.Text) - CCur(rpt.fdShiKin.Text) - CCur(rpt.fdJinKin.Text) - CCur(rpt.fdKeiKin.Text)), 0)
+	' 営業利益累計金額を計算
+	rpt.hidEigyoRuikei.Text = CCur(rpt.hidEigyoRuikei.Text) + CCur(rpt.fdRieKin.Text)
+	rpt.fdRieRui.Text = FormatNumber(rpt.hidEigyoRuikei.Text, 0)
+
+	If CCur(rpt.fdUriKin.Text) > 0 Then
+		' 仕入原価率を計算
+		rpt.fdShiGen.Text = FormatNumber(Round((CCur(rpt.fdShiKin.Text) / CCur(rpt.fdUriKin.Text)) * 100, 1), 1)
+		' 人件費原価率を計算
+		rpt.fdJinRitu.Text = FormatNumber(Round((CCur(rpt.fdJinKin.Text) / CCur(rpt.fdUriKin.Text)) * 100, 1), 1)
+		' 経費原価率を計算
+		rpt.fdKeiRitu.Text = FormatNumber(Round((CCur(rpt.fdKeiKin.Text) / CCur(rpt.fdUriKin.Text)) * 100, 1), 1)
+		' 営業利益利益率を計算
+		rpt.fdRieRitu.Text = FormatNumber(Round((CCur(rpt.fdRieKin.Text) / CCur(rpt.fdUriKin.Text)) * 100, 1), 1)
+	Else
+		rpt.fdShiGen.Text = "0.0"
+		rpt.fdJinRitu.Text = "0.0"
+		rpt.fdKeiRitu.Text = "0.0"
+		rpt.fdRieRitu.Text = "0.0"
+	End If
+End Sub]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfSyuukei"
+		Height="250"
+	>
+		<Control 
+		Type="AR.Shape"
+		Name="Shape1"
+		Left="0"
+		Top="30"
+		Width="15495"
+		Height="210"
+		BackStyle="1"
+		BackColor="14737632"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTukiUriageKingaku"
+		Left="1080"
+		Top="30"
+		Width="1050"
+		Height="210"
+		Text="-999,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; font-family: ＭＳ Ｐゴシック; ddo-char-set: 0; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field5"
+		Left="2130"
+		Top="30"
+		Width="1050"
+		Height="210"
+		Visible="0"
+		Text="999,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; font-family: ＭＳ Ｐゴシック; ddo-char-set: 0; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTukiShiireKingaku"
+		Left="3170"
+		Top="30"
+		Width="1050"
+		Height="210"
+		Text="0"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field7"
+		Left="4230"
+		Top="30"
+		Width="1050"
+		Height="210"
+		Visible="0"
+		Text="0"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTukiShiireGenkaRitu"
+		Left="5250"
+		Top="30"
+		Width="1000"
+		Height="210"
+		Text="0"
+		OutputFormat="0.00"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTukiJinkenhiKingaku"
+		Left="6300"
+		Top="30"
+		Width="1060"
+		Height="210"
+		Text="0"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field10"
+		Left="7350"
+		Top="30"
+		Width="1060"
+		Height="210"
+		Visible="0"
+		Text="0"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTukiJinkenhiRitu"
+		Left="8450"
+		Top="30"
+		Width="900"
+		Height="210"
+		Text="0"
+		OutputFormat="0.00"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTukiKeihiKingaku"
+		Left="9330"
+		Top="30"
+		Width="1160"
+		Height="210"
+		Text="0"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field13"
+		Left="10460"
+		Top="30"
+		Width="1170"
+		Height="210"
+		Visible="0"
+		Text="0"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTukiKeihiRitu"
+		Left="11620"
+		Top="30"
+		Width="780"
+		Height="210"
+		Text="0"
+		OutputFormat="0.00"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line42"
+		X1="0"
+		Y1="240"
+		X2="15490"
+		Y2="240"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line46"
+		X1="1080"
+		Y1="-10"
+		X2="1080"
+		Y2="240"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line47"
+		X1="2130"
+		Y1="-10"
+		X2="2130"
+		Y2="240"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line48"
+		X1="3170"
+		Y1="-10"
+		X2="3170"
+		Y2="240"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line49"
+		X1="4210"
+		Y1="-10"
+		X2="4210"
+		Y2="240"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line50"
+		X1="5250"
+		Y1="-10"
+		X2="5250"
+		Y2="240"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line51"
+		X1="6250"
+		Y1="-10"
+		X2="6250"
+		Y2="240"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line52"
+		X1="7350"
+		Y1="-10"
+		X2="7350"
+		Y2="240"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line53"
+		X1="8420"
+		Y1="-10"
+		X2="8420"
+		Y2="240"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line54"
+		X1="9330"
+		Y1="-10"
+		X2="9330"
+		Y2="240"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line55"
+		X1="10460"
+		Y1="-10"
+		X2="10460"
+		Y2="240"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line56"
+		X1="11620"
+		Y1="-10"
+		X2="11620"
+		Y2="240"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line60"
+		X1="15490"
+		Y1="-10"
+		X2="15490"
+		Y2="240"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTukiEigyoRiekiKingaku"
+		Left="12410"
+		Top="30"
+		Width="1170"
+		Height="210"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; font-family: ＭＳ Ｐゴシック; ddo-char-set: 0; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field17"
+		Left="13570"
+		Top="30"
+		Width="1170"
+		Height="210"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; font-family: ＭＳ Ｐゴシック; ddo-char-set: 0; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTukiEigyoRiekiRitu"
+		Left="14715"
+		Top="30"
+		Width="780"
+		Height="210"
+		Text="0"
+		OutputFormat="0.00"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; font-family: ＭＳ Ｐゴシック; ddo-char-set: 0; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field18"
+		Left="0"
+		Top="30"
+		Width="1065"
+		Height="210"
+		Text="月  計"
+		OutputFormat="mm月dd日～"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: center; vertical-align: middle; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line62"
+		X1="0"
+		Y1="20"
+		X2="15510"
+		Y2="20"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line57"
+		X1="12410"
+		Y1="-10"
+		X2="12410"
+		Y2="240"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line58"
+		X1="13570"
+		Y1="-10"
+		X2="13570"
+		Y2="240"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line59"
+		X1="14715"
+		Y1="-10"
+		X2="14715"
+		Y2="240"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line43"
+		X1="0"
+		Y1="-10"
+		X2="0"
+		Y2="240"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	If rpt.hidSyuukeiKbn.Text = 0 Then
+		rpt.Sections("gfSyuukei").Visible = True
+	Else
+		rpt.Sections("gfSyuukei").Visible = False
+	End If
+
+	rpt.txtTukiUriageKingaku.Text = rpt.fdUriRui.Text
+	rpt.txtTukiShiireKingaku.Text = rpt.fdShiRui.Text
+	rpt.txtTukiJinkenhiKingaku.Text = rpt.fdJinRui.Text
+	rpt.txtTukiKeihiKingaku.Text = rpt.fdKeiRui.Text
+	rpt.txtTukiEigyoRiekiKingaku.Text = rpt.fdRieRui.Text
+	If CCur(rpt.txtTukiUriageKingaku.Text) > 0 Then
+		rpt.txtTukiShiireGenkaRitu.Text = FormatNumber(Round((CCur(rpt.txtTukiShiireKingaku.Text) / CCur(rpt.txtTukiUriageKingaku.Text)) * 100, 1), 1)
+		rpt.txtTukiJinkenhiRitu.Text = FormatNumber(Round(CCur(rpt.txtTukiJinkenhiKingaku.Text) / CCur(rpt.txtTukiUriageKingaku.Text) * 100, 1), 1)
+		rpt.txtTukiKeihiRitu.Text = FormatNumber(Round(CCur(rpt.txtTukiKeihiKingaku.Text) / CCur(rpt.txtTukiUriageKingaku.Text) * 100, 1), 1)
+		rpt.txtTukiEigyoRiekiRitu.Text = FormatNumber(Round((CCur(rpt.txtTukiEigyoRiekiKingaku.Text) / CCur(rpt.txtTukiUriageKingaku.Text)) * 100, 1), 1)
+	Else
+		rpt.txtTukiShiireGenkaRitu.Text = "0.0"
+		rpt.txtTukiJinkenhiRitu.Text = "0.0"
+		rpt.txtTukiKeihiRitu.Text = "0.0"
+		rpt.txtTukiEigyoRiekiRitu.Text = "0.0"
+	End If
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfTenpo"
+		Height="0"
+		NewPage="2"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="PageFooter" Name="PageFooter"
+		Height="435"
+		BackStyle="1"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+</Sections>
+</ActiveReportsLayout>

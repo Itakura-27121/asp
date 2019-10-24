@@ -1,0 +1,22 @@
+<div style="width:700px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="•Â‚¶‚é" title="•Â‚¶‚é" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1">
+		<div class="divTitleBox2">
+			<div class="divTitleBox3">
+				uƒVƒtƒg’²®‚ª•K—v‚ÈŽžŠÔv‚Ìà–¾
+			</div>
+		</div>
+	</div>
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		<div style="margin-bottom: 15px">
+			—\ŽZ’B¬‚Ì‚½‚ß‚Ì˜J“­ŽžŠÔ | ŒŽ––‚Ü‚Å‚Ì—\‘ª˜J“­ŽžŠÔ</br>
+		</div>
+		¦—\ŽZ’B¬‚Ì‚½‚ß‚Ì˜J“­ŽžŠÔF”„ã’B¬˜J“­ŽžŠÔ { ŽÀÑ“ú‚Ì—‚“úˆÈ~‚©‚çŒŽ––‚Ü‚Å‚Ì”„ã—\‘ª˜J“­ŽžŠÔ</br>
+		¦ŒŽ––‚Ü‚Å‚Ì—\‘ª˜J“­ŽžŠÔFŽÀ˜J“­ŽžŠÔ  ˜J“­ŽžŠÔ‚ÌŽÀÑiŒŽŒv’lj{ ŽÀÑ“ú‚Ì—‚“úˆÈ~‚©‚çŒŽ––‚Ü‚Å‚ÌƒVƒtƒgŽžŠÔ</br>
+		¦¦”„ã’B¬˜J“­ŽžŠÔF”„ãŽÀÑ‹àŠz ~ —\ŽZlŒ”ï—¦ € •½‹ÏŽž‹‹</br>
+		¦¦”„ã—\‘ª˜J“­ŽžŠÔF”„ã—\‘ª‹àŠz ~ —\ŽZlŒ”ï—¦ € •½‹ÏŽž‹‹</br>
+		¦¦¦—\ŽZlŒ”ï—¦FlŒ”ï—\ŽZ € —\ŽZ”„ã</br>
+		¦¦¦•½‹ÏŽž‹‹F—\ŽZ”„ã ~ —\ŽZlŒ”ï—¦ € —\ŽZ‘˜J“­ŽžŠÔ(“X•Ü•Ê“úŽŸ—\ŽÀ•\‚Ì—\ŽZ˜J“­ŽžŠÔ)
+	</div>
+</div>

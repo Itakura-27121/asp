@@ -1,0 +1,216 @@
+BODY
+{
+	-webkit-user-select: none;
+	-webkit-touch-callout: none;
+	-webkit-text-size-adjust: none;
+	font-size: 8pt;
+	font-family: 'ArialMT';
+	margin: 0;
+	padding: 0;
+	background-image: url("images/menu_iphone.jpg");
+}
+
+/**** Err•”•ª ****/
+#divErrMenu{
+	width: 100%;
+	height: 100%;
+	font-size: 11pt;
+	position: absolute; top:55px; left:0px;
+}
+
+/**** Head•”•ª ****/
+#divHead
+{
+	font-size: 9pt;
+	width: 100%;
+	margin:0px; padding:0px;
+	height: 45px;
+}
+
+#divHead.green{background-color: #3b7960;opacity:0.9;}
+#divHead.blue{background-color: royalblue;}
+#divHead.red{background-color: #bb5548;opacity:0.9;}
+
+#divHeadHeight{
+	height:auto; min-height:45px;
+}
+
+#divBorder
+{
+	font-size: 1pt;
+	width: 100%;
+	height: 10px;
+	margin:0px; padding:0px;
+}
+
+#divBorder.green{background-color: #1e3333;opacity:0.9;}
+#divBorder.blue{background-color: #191970;}
+#divBorder.red{background-color: #640125;opacity:0.9;}
+
+
+/* Top‚É–ß‚éƒ{ƒ^ƒ“ */
+#divHead DIV.topbtn
+{
+	width:55px;
+	height:36px;
+	position:relative;
+	top:5px;
+	left:0px;
+}
+
+#divHead TD
+{
+	font-size: 8pt;
+}
+
+#divHead IMG.aspitlogo
+{
+	height: 20px;
+	width: 60px;
+}
+
+#divHead FONT.usertitle
+{
+	color: black;
+	font-weight: bold;
+}
+
+#divHead FONT.username
+{
+	color: white;
+	font-weight: bold;
+}
+
+#divHead FONT.topbtn_name
+{
+    position: absolute;
+    padding:5px 0px 5px 3px;
+    top: 3px;
+    left: 10px;
+    color: #000080;
+    font-size: 10pt;
+    font-weight: bold;
+    text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/**** Menu•”•ª ****/
+#divMenu
+{
+	width: 100%;
+	height: auto;
+	font-size: 11pt;
+	margin:0px; padding:0px;
+	min-height:100%;
+}
+/*
+#divMenu.green{background-image: url("images/menu_iphone.jpg");}
+#divMenu.blue{background-image: url("images/menu_iphone.jpg");}
+#divMenu.red{background-image: url("images/menu_iphone.jpg");}
+*/
+
+#divMenu TABLE.flame
+{
+	-webkit-border-radius: 10px;
+	border: 1px dimgray solid;
+	padding: 0px;
+	background-color: #fcf9ff;
+	-webkit-box-shadow: 2px 2px 2px gray;
+}
+#divMenu TABLE.flame TR:first-child TD:first-child {-webkit-border-top-left-radius: 10px;}
+#divMenu TABLE.flame TR:first-child TD:last-child  {-webkit-border-top-right-radius: 10px;}
+#divMenu TABLE.flame TR:last-child  TD:first-child {-webkit-border-bottom-left-radius: 10px;}
+#divMenu TABLE.flame TR:last-child  TD:last-child  {-webkit-border-bottom-right-radius: 10px;}
+#divMenu .subtitle
+{	border-top:1px dimgray solid;}
+#divMenu .menu
+{	height: 40px;
+	border-top:1px dimgray solid;}
+/*Green*/
+#divMenu .title_green{
+	background: -webkit-gradient(linear, center top, center bottom, from(#00a381), to(#003333));
+	opacity:0.8;
+	color:white;
+}
+#divMenu .subtitle_green{
+	background: -webkit-gradient(linear, center top, center bottom, from(#82ae46), to(#004c00));
+	opacity:0.8;
+	color:white;
+}
+#divMenu .menu_green{
+	background: -webkit-gradient(linear, center top, center bottom, from(white), to(gainsboro));}
+
+
+/*Blue*/
+#divMenu .title_blue{
+	background: -webkit-gradient(linear, left top, left bottom, from(floralwhite), to(#ffccd4));
+	opacity:0.9;
+	color:black;
+}
+#divMenu .subtitle_blue{
+	background: -webkit-gradient(linear, left top, left bottom, from(#0000ff), to(#191970));
+	opacity:0.9;
+	color:white;
+}
+#divMenu .menu_blue{
+	background: -webkit-gradient(linear, left top, left bottom, from(#f0f8ff), to(#b0c4de));
+}
+
+/*Red*/
+#divMenu .title_red{
+	background: -webkit-gradient(linear, center top, center bottom, from(#d7a98c), to(#330000));
+	opacity:0.8;
+	color:white;
+}
+#divMenu .subtitle_red{
+	background: -webkit-gradient(linear, center top, center bottom, from(#ee827c), to(#660000));
+	opacity:0.8;
+	color:white;
+}
+#divMenu .menu_red{
+	background: -webkit-gradient(linear, center top, center bottom, from(white), to(gainsboro));}
+
+#divMenu TD.title{
+	font-size: 12pt;
+	font-weight: bold;
+	text-shadow: 1px 1px 0 white;
+}
+
+#divMenu TD.subtitle{
+	font-size: 12pt;
+	font-weight: bold;
+	text-shadow: 1px 1px 0 black;
+}
+
+#divMenu TD.menufont
+{
+    text-align: center;
+    text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
+	font-size: 12pt;
+	height:50px;
+}
+
+#divMenu TD.menuline
+{
+	border-top:0px dimgray solid;
+	border-right:1px dimgray solid;
+	border-left:0px dimgray solid;
+	border-bottom:0px dimgray solid;
+}
+
+#divMenu IMG.select
+{
+	height: 15px;
+	width: 40px;
+}
+
+#divMenu IMG.mark
+{
+	height: 10px;
+	width: 10px;
+}
+
+#divMenu IMG.mark_next
+{
+	height: 20px;
+	width: 20px;
+}

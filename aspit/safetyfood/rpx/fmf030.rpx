@@ -1,0 +1,742 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ActiveReportsLayout 
+	GUIDLIB="{0BA53A59-3676-4B34-ADA4-BD305691FA91}" GUIDREP="{957C963F-463C-4775-8B3C-27BB0A01D5DA}" 
+	LICENSE="1000020061DE9B3D01F1D011A8E100A0C90F29FC30007900790074007400680078006900750069006F0071007200650064007400660068006700640072003400
+		7400660000003B7FD2001B26564594C48DAC4C674BED30006400790033007400680078006900750069006F007100720034003500320066006800670064007200
+		3400740066000000"
+	PrintWidth="15555"
+	DocumentName="ActiveReportsﾄﾞｷｭﾒﾝﾄ"
+	ScriptLang="VBScript"
+>
+<Watermark
+		>
+</Watermark>
+<Script>
+<![CDATA[
+Sub OnReportStart
+	rpt.PrintWidth = rpt.Printer.PaperWidth - (rpt.PageSettings.LeftMargin + rpt.PageSettings.RightMargin)
+End Sub
+]]></Script>
+<PageSettings	LeftMargin="850"
+	RightMargin="700"
+	TopMargin="1000"
+	BottomMargin="500"
+	PaperSize="9"
+	PaperWidth="11911"
+	PaperHeight="16843"
+	Orientation="2"
+>
+</PageSettings>
+<StyleSheet>
+	<Style Name="Normal"
+	Value="font-family: ＭＳ Ｐゴシック; font-style: normal; font-variant: inherit; font-weight: normal; font-size: 10pt; font-size-adjust: inherit; font-stretch: inherit; color: rgb(0,0,0); background-color: rgb(255,255,255); background-image: inherit; background-repeat: inherit; background-attachment: inherit; background-x-position: inherit; background-y-position: inherit; opacity: inherit; word-spacing: inherit; letter-spacing: inherit; text-decoration: none; vertical-align: inherit; text-transform: inherit; text-align: inherit; text-indent: inherit; unicode-bidi: inherit; line-height: inherit; white-space: inherit; ddo-can-grow: inherit; ddo-can-shrink: inherit; ddo-char-set: 128; "
+	/>
+	<Style Name="Heading1"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 16pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading2"
+	Value="font-family: Times New Roman; font-style: italic; font-variant: inherit; font-weight: bold; font-size: 14pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading3"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 13pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading4"
+	/>
+</StyleSheet>
+<Sections>
+	<Section Type="PageHeader" Name="PageHeader"
+		Height="990"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="Label2"
+		Left="2490"
+		Top="100"
+		Width="10320"
+		Height="435"
+		Caption="商品情報登録依頼"
+		ClassName="Normal"
+		Style="font-size: 20.5pt; text-align: center; font-family: ＭＳ ゴシック; font-weight: bold; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblPrintDateTime"
+		Left="13279"
+		Top="645"
+		Width="1984"
+		Height="319"
+		ClassName="Normal"
+		Style="text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line49"
+		X1="0"
+		Y1="30"
+		X2="15400"
+		Y2="30"
+		LineWeight="4"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line50"
+		X1="0"
+		Y1="545"
+		X2="15400"
+		Y2="545"
+		LineWeight="4"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="GroupHeader1"
+		Height="2475"
+		DataField="店舗CD"
+		RepeatStyle="1"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="lblComment"
+		Left="15"
+		Top="1050"
+		Width="1065"
+		Height="270"
+		Caption="【コメント】"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label27"
+		Left="2850"
+		Top="2185"
+		Width="1300"
+		Height="240"
+		Caption="共通商品ｺｰﾄﾞ"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label4"
+		Left="0"
+		Top="2205"
+		Width="915"
+		Height="240"
+		Caption="ﾒｰｶｰｺｰﾄﾞ"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label7"
+		Left="9270"
+		Top="2200"
+		Width="3430"
+		Height="240"
+		Caption="業者食材名称【規格】"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line1"
+		X1="15"
+		Y1="2160"
+		X2="15285"
+		Y2="2160"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line3"
+		X1="0"
+		Y1="2460"
+		X2="15285"
+		Y2="2460"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line4"
+		X1="2800"
+		Y1="2160"
+		X2="2800"
+		Y2="2460"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line6"
+		X1="1000"
+		Y1="2160"
+		X2="1000"
+		Y2="2460"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line8"
+		X1="13300"
+		Y1="2160"
+		X2="13300"
+		Y2="2460"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line9"
+		X1="15280"
+		Y1="2160"
+		X2="15280"
+		Y2="2460"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line36"
+		X1="4200"
+		Y1="2175"
+		X2="4200"
+		Y2="2475"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label21"
+		Left="13350"
+		Top="2200"
+		Width="1900"
+		Height="240"
+		Caption="備考"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label26"
+		Left="1015"
+		Top="2205"
+		Width="1750"
+		Height="240"
+		Caption="ﾒｰｶｰﾌﾟﾗｲﾍﾞｰﾄｺｰﾄﾞ"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line45"
+		X1="0"
+		Y1="2160"
+		X2="0"
+		Y2="2460"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDestination"
+		Left="15"
+		Top="30"
+		Width="1100"
+		Height="270"
+		Caption="【送付先】"
+		ClassName="Normal"
+		Style="vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label28"
+		Left="4250"
+		Top="2215"
+		Width="3430"
+		Height="240"
+		Caption="商品名称"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line47"
+		X1="9250"
+		Y1="2175"
+		X2="9250"
+		Y2="2475"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdOriginator"
+		DataField="発信元"
+		Left="10200"
+		Top="315"
+		Width="5085"
+		Height="1725"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: top; background-color: rgb(255,255,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdComment"
+		DataField="コメント"
+		Left="1125"
+		Top="1050"
+		Width="6630"
+		Height="1005"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: top; background-color: rgb(255,255,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblOriginator"
+		Left="10200"
+		Top="15"
+		Width="1100"
+		Height="270"
+		Caption="【発信元】"
+		ClassName="Normal"
+		Style="vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdDestination"
+		DataField="送信先"
+		Left="1125"
+		Top="30"
+		Width="6630"
+		Height="1000"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: top; background-color: rgb(255,255,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdWkMakerCd"
+		Left="8520"
+		Top="60"
+		Width="1110"
+		Height="255"
+		Visible="0"
+		Text="ﾒｰｶｰｺｰﾄﾞ"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; text-align: center; background-color: rgb(255,128,128); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdWkMakerPriCd"
+		Left="8520"
+		Top="390"
+		Width="1110"
+		Height="255"
+		Visible="0"
+		Text="ﾒｰｶｰﾌﾟﾗｲﾍﾞｰﾄｺｰﾄﾞ"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 6pt; vertical-align: middle; text-align: center; background-color: rgb(255,128,128); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdWkComItemCd"
+		Left="8520"
+		Top="705"
+		Width="1110"
+		Height="255"
+		Visible="0"
+		Text="共通商品ｺｰﾄﾞ"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; background-color: rgb(255,128,128); text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdWkFdbNm"
+		Left="8520"
+		Top="1035"
+		Width="1110"
+		Height="255"
+		Visible="0"
+		Text="FDB商品名称"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; vertical-align: middle; text-align: center; background-color: rgb(255,128,128); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label29"
+		Left="7750"
+		Top="2220"
+		Width="1450"
+		Height="240"
+		Caption="業者食材CD"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line52"
+		X1="7700"
+		Y1="2160"
+		X2="7700"
+		Y2="2460"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+            rpt.fdWkMakerCd.text = ""
+            rpt.fdWkMakerPriCd.text = ""
+            rpt.fdWkComItemCd.text = ""
+            rpt.fdWkFdbNm.text = ""
+end Sub
+
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="GroupHeader2"
+		Height="0"
+		UnderlayNext="-1"
+		DataField="購入日"
+		RepeatStyle="4"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="fdHead"
+		DataField="購入日"
+		Left="15"
+		Top="30"
+		Width="975"
+		Height="255"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	if rpt.fdHead.text = "9999/99/99" then
+	  rpt.fdHead.text = ""
+	end if
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="Detail" Name="Detail"
+		Height="300"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="fdFdbNm"
+		DataField="FDB商品名称"
+		Left="4250"
+		Top="30"
+		Width="3430"
+		Height="255"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; text-align: left; background-color: rgb(255,255,255); white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdMakerPriCd"
+		DataField="メーカープライベートコード"
+		Left="1015"
+		Top="30"
+		Width="1750"
+		Height="255"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; text-align: right; background-color: rgb(255,255,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdComItemCd"
+		DataField="共通商品コード"
+		Left="2850"
+		Top="30"
+		Width="1300"
+		Height="255"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; background-color: rgb(255,255,255); text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.DataControl"
+		Name="AdoConn"
+		Left="0"
+		Top="2280"
+		Width="484"
+		Height="472"
+		Visible="0"
+		LockType="1"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line20"
+		X1="0"
+		Y1="283"
+		X2="15290"
+		Y2="283"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line23"
+		X1="0"
+		Y1="0"
+		X2="0"
+		Y2="290"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line26"
+		X1="13300"
+		Y1="0"
+		X2="13300"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line27"
+		X1="15280"
+		Y1="0"
+		X2="15280"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line37"
+		X1="9250"
+		Y1="0"
+		X2="9250"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdStandard"
+		DataField="規格"
+		Left="11370"
+		Top="30"
+		Width="1500"
+		Height="255"
+		Visible="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: left; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdShokuzaiNm"
+		DataField="業者食材名称"
+		Left="9270"
+		Top="30"
+		Width="2025"
+		Height="255"
+		Visible="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: left; vertical-align: middle; background-color: rgb(255,255,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line42"
+		X1="1000"
+		Y1="0"
+		X2="1000"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line44"
+		X1="2800"
+		Y1="0"
+		X2="2800"
+		Y2="301"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdPage"
+		Left="14205"
+		Top="45"
+		Width="1050"
+		Height="210"
+		Visible="0"
+		Text="0"
+		BackStyle="1"
+		SummaryType="4"
+		SummaryFunc="0"
+		SummaryRunning="2"
+		ClassName="Normal"
+		Style="background-color: rgb(255,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line48"
+		X1="4200"
+		Y1="0"
+		X2="4200"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdMakerCd"
+		DataField="メーカーコード"
+		Left="0"
+		Top="30"
+		Width="900"
+		Height="255"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; text-align: right; background-color: rgb(255,255,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line51"
+		X1="7700"
+		Y1="0"
+		X2="7700"
+		Y2="300"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field1"
+		DataField="業者食材CD"
+		Left="7750"
+		Top="30"
+		Width="1450"
+		Height="255"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; text-align: left; background-color: rgb(255,255,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdShokuzaiNmStandard"
+		Left="9270"
+		Top="15"
+		Width="3430"
+		Height="255"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: left; vertical-align: middle; background-color: rgb(255,255,255); white-space: nowrap; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+
+	
+End Sub
+
+Sub OnAfterPrint
+	'rpt.hidZan.visible = false
+End Sub
+
+Sub OnBeforePrint
+	'if (rpt.fdKounyuDate.text=rpt.wkKounyuDate.text) or (rpt.fdKounyuDate.text = "9999/99/99") then
+		'rpt.fdKounyuDate.visible=false
+	'else
+		'rpt.fdKounyuDate.visible=true
+		'rpt.fdWkKamoku.Text=""
+	'end if
+	'rpt.wkKounyuDate.text=rpt.fdKounyuDate.text
+
+
+	'if (rpt.fdKamoku.text=rpt.fdWkKamoku.text)  then
+		'rpt.fdKamoku.visible=false
+	'else
+		'rpt.fdKamoku.visible=true
+	'end if
+            'rpt.fdWkKamoku.text=rpt.fdKamoku.text
+	
+	if (rpt.fdMakerCd.text=rpt.fdWkMakerCd.text) and (rpt.fdWkMakerPriCd.text=rpt.fdMakerPriCd.text) and (rpt.fdWkComItemCd.text=rpt.fdComItemCd.text) and (rpt.fdWkFdbNm.text=rpt.fdFdbNm.text) then	
+		rpt.fdMakerCd.visible=false
+                        rpt.fdMakerPriCd.visible=false
+                        rpt.fdComItemCd.visible=false
+		rpt.fdFdbNm.visible=false
+	else
+		rpt.fdMakerCd.visible=true
+                        rpt.fdMakerPriCd.visible=true
+		rpt.fdComItemCd.visible=true	
+		rpt.fdFdbNm.visible=true
+	end if
+ 
+	rpt.fdWkMakerCd.text=rpt.fdMakerCd.text
+	rpt.fdWkMakerPriCd.text=rpt.fdMakerPriCd.text
+	rpt.fdWkComItemCd.text=rpt.fdComItemCd.text
+	rpt.fdWkFdbNm.text=rpt.fdFdbNm.text
+	if (rpt.fdStandard.text="") then
+		rpt.fdShokuzaiNmStandard.text= rpt.fdShokuzaiNm.text
+	else
+		rpt.fdShokuzaiNmStandard.text= rpt.fdShokuzaiNm.text & "【" & rpt.fdStandard.text & "】"
+	end if
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="GroupFooter2"
+		Height="0"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="GroupFooter1"
+		Height="0"
+		NewPage="2"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="PageFooter" Name="PageFooter"
+		Height="540"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+	
+End Sub
+
+]]></Script>
+	</Section>
+</Sections>
+</ActiveReportsLayout>

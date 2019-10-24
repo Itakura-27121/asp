@@ -1,0 +1,73 @@
+/************************************************************************
+'*  ファイル名: tar810.css
+'*  機能概要　: 固有スタイルシート
+'*  備考　　　:
+'*  更新履歴　: Rev.11.8.1 新規作成 by 田坂
+'*			  : Rev 18.8.6 No.18_035  売上カレンダーと売上比較分析の対象曜日に祝日項目の追加(s-831) by 松尾み
+'***********************************************************************/
+.common_search_cell_header
+{
+    white-space:nowrap
+}
+.cell_field
+{
+    white-space: nowrap;
+}
+/*
+.divKensakuFrame
+{
+    width: 748px;
+}
+#divKensaku
+{
+    height: 400px;
+}
+*/
+.tdMeisai
+{
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+
+	color: black;
+	border: 1px #bbbbbb solid;
+
+    background: white;
+}
+.meisai_Title
+{
+    border-right-style: none;
+    white-space: nowrap;
+}
+.rowClose
+{
+    border-left-style: none;
+}
+.minColor
+{
+    background-color: #ff99cc;
+}
+.maxColor
+{
+    background-color: #ccffcc;
+}
+.td_nodisp
+{
+    display:none;
+}
+div.lblTani {
+	display: inline-block;
+    position:relative;
+    bottom: 5px;
+}
+div.number12 {
+    width: 100px;
+    height:15px;
+}
+div.number9 {
+    width: 70px;
+    height:15px;
+}
+div.numberArea {
+	display:inline-block;
+}

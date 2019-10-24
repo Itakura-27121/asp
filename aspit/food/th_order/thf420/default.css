@@ -1,0 +1,248 @@
+html {
+    height: 100%;
+}
+body {
+    height: 100%;
+    background: url(null) fixed;
+}
+
+div.divCommandLock {
+    background-color: white;
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    height: 88px;
+    margin-top:0px;
+     
+    /* IEのposition:fixedを実現(IE10以前の互換表示) */
+    position: expression('absolute');
+    top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+}
+
+div.divMain {
+    margin-bottom:40px;
+}
+div.divMeisaiMain {
+    margin-top:5px;
+    width:850px;
+}
+
+/***********************************************************************
+ レイヤー用CSS
+    divInsertLayer        : 新規登録レイヤ
+*/
+#divInsertLayer {
+    background-color:white;
+    width:600px;
+    height:auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+/***********************************************************************
+ Ajax用CSS
+    imgAjaxWait           : AjaxWait画像
+    idAjaxWaitBlock       : Wait中操作のブロックレイヤー
+
+*/
+
+#imgAjaxWait {
+    z-index:60;
+    position:absolute;
+    top:50%;
+    left:50%;
+    margin-top:-5px;
+    margin-left:-5px;
+    display:none;
+}
+#idAjaxWaitBlock {
+    z-index:50;
+    position:absolute;
+    top:0px; left:0px;
+    width:100%;
+    height:100%;
+    display:none;
+    background-color:black;
+    -ms-filter:'alpha( opacity=40 )';   /*IE8以降用*/
+    filter:alpha( opacity=40 );         /*IE7以前用*/
+    opacity:0.4;                        /*IE以外用*/
+}
+
+
+/***********************************************************************
+ その他
+
+*/
+
+select.MultipleSelectBox {
+    width:300px;
+}
+
+img.CommandButton {
+    display:none;
+}
+
+input {
+    vertical-align: middle;
+}
+select {
+    vertical-align: middle;
+}
+img.imgCalender {
+    vertical-align: middle;
+}
+
+div.wrapTxtCodeFrom {
+    width: 117px;
+}
+div.wrapTxtCodeTo {
+    width: 167px;
+}
+
+input.txtCode {
+    width: 160px;
+}
+textarea.txtCode {
+    width: 117px;
+    height: 75px;
+}
+input.txtName {
+    width: 450px;
+}
+/* ここまでがプロトタイプ、以降は独自に追加 */
+
+/***********************************************************************
+ 現在の時刻 thf020から流用
+***********************************************************************/
+.GenzainoJikoku_Header,.GenzainoJikoku_Value
+{
+    border-color:Red;
+    text-align:center;
+    font-weight:bold;
+}
+
+.GenzainoJikoku_Header
+{
+    border-top-width:thick;
+    border-left:thick;
+    border-right:thick;
+    background-color:Red;
+    color:White;
+    padding-top:5px;
+}
+
+.GenzainoJikoku_Value
+{
+    border:solid;
+    color:Red;
+    font-size:20px;
+}
+
+/***********************************************************************
+ 検索条件関連
+***********************************************************************/
+
+/***********************************************************************
+ 明細部関連
+***********************************************************************/
+.SearchConditionDisplay_td
+{
+    padding-left:15px;
+}
+.nowrap
+{
+    white-space:nowrap;
+}
+.vertical_align_top
+{
+    vertical-align:top;
+}
+.ReferenceDate_BackgroundColor  /*基準日(背景色)*/
+{
+    background-color:Green;
+    background-image:none; /*IE11はこれがないと.cell_field等の色が優先される*/
+    filter:"";             /*IE9はこれがないと.cell_field等の色が優先される*/
+}
+.Saturday_BackgroundColor       /*土曜日(背景色)*/
+{
+    background-color:DeepSkyBlue;
+    background-image:none; /*IE11はこれがないと.cell_field等の色が優先される*/
+    filter:"";             /*IE9はこれがないと.cell_field等の色が優先される*/
+}
+.Holiday_BackgroundColor        /*日祝日(背景色)*/
+{
+    background-color:red;
+    background-image:none; /*IE11はこれがないと.cell_field等の色が優先される*/
+    filter:"";             /*IE9はこれがないと.cell_field等の色が優先される*/
+}
+.WithoutSlipFontColor
+{
+    color:blue;
+}
+.IngredientsInformation                 /*入力方法=食材単位の場合の食材情報*/
+{
+    background-color:LightYellow;
+    white-space:nowrap;
+    font-weight:bold;
+}
+.AverageShipmentCount_BackgroundColor   /*平均出荷数(背景色)*/
+{
+    background-color:Pink;
+    background-image:none; /*IE11はこれがないと.cell_field等の色が優先される*/
+    filter:"";             /*IE9はこれがないと.cell_field等の色が優先される*/
+}
+.OrderRecommendation_BackgroundColor    /*発注勧告(背景色)*/
+{
+    background-color:Orange;
+    background-image:none; /*IE11はこれがないと.cell_field等の色が優先される*/
+    filter:"";             /*IE9はこれがないと.cell_field等の色が優先される*/
+}
+
+#idFixArea
+{
+    z-index:2;
+    position:absolute;
+}
+#idIngredientsInformationTable
+{
+    z-index:0;
+    position:absolute;
+    left:10px;
+}
+#idScrollArea
+{
+    z-index:1;
+    position:absolute;
+}
+/***********************************************************************
+ レイヤー用CSS
+    divColorDescriptionLayer        : 色説明レイヤ
+    divStockMoveInputLayer          : 在庫移動入力レイヤ
+*/
+#divColorDescriptionLayer,#divStockMoveInputLayer{
+    background-color:white;
+    height:auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+#divColorDescriptionLayer{
+    width:450px;
+}
+#divStockMoveInputLayer{
+    width:800px;
+}
+.ColorDescription_field
+{
+    padding-left:20px;
+    padding-top:5px;
+    padding-bottom:5px;
+}
+.ColorExampleFrame {
+    padding: 0px 15px;
+    margin: 0px 5px;
+    border: 1px black solid;
+}
+
+#divAjaxErrorMessage
+{
+    text-align:center;
+}

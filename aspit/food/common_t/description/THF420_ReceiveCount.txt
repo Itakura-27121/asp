@@ -1,0 +1,13 @@
+<div style="width:800px;">
+  <input type="hidden" class="LayerHeight" value="60">
+  <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+  <div class="divTitleBox1">
+    <div class="divTitleBox2">
+      <div class="divTitleBox3">「入荷数」の説明</div>
+    </div>
+  </div>
+  <div class="divDescriptionFrame" style="margin-top: 10px;">
+      物流センターに入荷の食材の合計数量を表示<br>
+      (検品済み、入庫入力、移動入庫の数量)
+  </div>
+</div>

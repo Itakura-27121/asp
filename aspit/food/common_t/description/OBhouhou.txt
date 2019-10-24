@@ -1,0 +1,41 @@
+<div style="width:600;height:160;">
+	<input type="hidden" class="LayerHeight" value="120">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+	<div class="divTitleBox1">
+		<div class="divTitleBox2">
+			<div class="divTitleBox3">「登録方法」の説明</div>
+		</div>
+	</div>
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		<table width="100%" class="tbl_radius tbl_shadow tbl_border">
+		<colgroup>
+			<col width="100px">
+			<col width="*">
+		</colgroup>
+		<tr>
+			<td class="common_search_cell_header">
+				一食材
+			</td>
+			<td class="cell_field">
+				１つの食材を、複数のオーダーブックに対して追加・削除します。
+			</td>
+		</tr>
+		<tr>
+			<td class="common_search_cell_header">
+				複数食材追加
+			</td>
+			<td class="cell_field">
+				複数の食材を、複数のオーダーブックに追加します。
+			</td>
+		</tr>
+		<tr>
+			<td class="common_search_cell_header">
+				複数食材削除
+			</td>
+			<td class="cell_field">
+				複数の食材を、複数のオーダーブックより削除します。
+			</td>
+		</tr>
+		</table>
+	</div>
+</div>

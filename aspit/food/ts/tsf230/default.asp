@@ -1,0 +1,47 @@
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<!-- Rev 19.9.5 -->
+<%
+'************************************************************************
+' INCLUDE 
+'************************************************************************
+%>
+<!--#INCLUDE FILE="../../common/multidevice.asp"-->
+<!--#INCLUDE FILE="../../common/format.asp"-->
+<!--#INCLUDE FILE="../../common/javascript.asp"-->
+<!--#INCLUDE FILE="../../common/javacheck.asp"-->
+
+<!--#INCLUDE FILE="../../common_t/include_core.asp"-->
+<!--#INCLUDE FILE="../../common_t/vbs_html.asp"-->
+<!--#INCLUDE FILE="../../common_t/vbs_vbscript_view.asp"-->	
+<!--#INCLUDE FILE="../../common_t/vbs_vbscript_sub.asp"-->
+<!--#INCLUDE FILE="../../common_t/selectbox/common.asp"-->
+
+<!--#INCLUDE FILE="../../common_t/selectbox/kigyo/KigyoSelect_js.asp"-->
+
+<!--#INCLUDE FILE="../tsf230/common_vbs.asp"-->
+<!--#INCLUDE FILE="../tsf230/common_js.asp"-->
+<!--#INCLUDE FILE="../../common_t/selectbox_param/common.asp"-->
+<!--#INCLUDE FILE="../../common_t/selectbox_param/common_js.asp"-->
+<!--#INCLUDE FILE="../../common_t/maintenance_vbs.asp"-->
+<%
+'************************************************************************
+'*	ファイル名		: default.asp
+'*	機能概要		: 会計連携ダウンロード：初期画面を表示
+'*	備考			: 
+'*	更新履歴		: Rev 11.11.4  新規作成 by 高木
+'*					: Rev 12.3.30  FC企業セレクトボックス表示対象を[店舗]→[店舗+本部]に修正 by 田坂
+'*					: Rev 12.3.30  FC企業レイヤが正しく表示されない不具合を修正 by 田坂
+'*					: Rev 12.4.6   DL前実行ｽﾄｱﾄﾞ名追加 by 田坂
+'*					: Rev 12.4.27  [ﾍｯﾀﾞﾃﾞｰﾀ有無区分]、[ﾍｯﾀﾞﾃﾞｰﾀ区分]、[固定出力区分]追加 by 吉村
+'*					: Rev 12.5.9   yymmdd(和暦)フォーマットに対応（商奉行対応） by 吉村
+'*					: Rev 15.6.18  定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*					: Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
+'*                  : Rev 19.2.21  変換表設定レイヤのレイアウトが崩れている部分を修正(help-3384) by 末永
+'*                  : Rev 19.9.5   No.18_015 軽減税率対応(s-57) 区分値説明を追加 by 岩武
+'************************************************************************
+
+	SESSION("PROCID") = "TSF230"
+%>
+
+<!--#INCLUDE FILE="../tsf230/default_Control.asp"-->

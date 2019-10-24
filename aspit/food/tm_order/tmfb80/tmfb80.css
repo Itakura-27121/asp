@@ -1,0 +1,387 @@
+html {
+	height: 100%;
+}
+body {
+	height: 100%;
+	background: url(null) fixed;
+}
+
+div.divCommandLock {
+	background-color: white;
+	position: fixed;
+	top: 0px;
+	left: 0px;
+	height: 88px;
+	margin-top:0px;
+	 
+	/* IEのposition:fixedを実現(IE10以前の互換表示) */
+	position: expression('absolute');
+	top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+}
+
+div.divMain {
+	margin-bottom:40px;
+}
+div.divMeisaiMain {
+	margin-top:5px;
+	width:850px;
+}
+
+/***********************************************************************
+ レイヤー用CSS
+	idInsertLayer  : 新規登録レイヤ
+	frmInsertKensaku      : レイヤ内form
+*/
+#idInsertLayer {
+	background-color:white;
+	width:600px;
+	height:auto;
+	padding: 20px 20px 20px 20px;
+	text-align:left;
+}
+#frmInsertKensaku {
+	width:auto;
+	height:auto;
+}
+
+#idHacchubiSettei{
+    width: 850px;
+	height:auto;
+    border: 3px #bbbbbb solid;
+    background:#ffffff;
+    display:none;
+}
+
+#idShimejikanSettei{
+    width: 850px;
+    border: 3px #bbbbbb solid;
+    background:#ffffff;
+    display:none;
+}
+
+#idKyujituSettei{
+    width: 650px;
+    border: 3px #bbbbbb solid;
+    background:#ffffff;
+    display:none;
+}
+
+/***********************************************************************
+ Ajax用CSS
+	imgAjaxWait           : AjaxWait画像
+	idAjaxWaitBlock       : Wait中操作のブロックレイヤー
+
+*/
+
+#imgAjaxWait {
+	z-index:60;
+	position:absolute;
+	top:50%;
+	left:50%;
+	margin-top:-5px;
+	margin-left:-5px;
+	display:none;
+}
+#idAjaxWaitBlock {
+	z-index:50;
+	position:absolute;
+	top:0px; left:0px;
+	width:100%;
+	height:100%;
+	display:none;
+	background-color:black;
+	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
+	filter:alpha( opacity=0 );			/*IE7以前用*/
+	opacity:0;							/*IE以外用*/
+}
+
+
+/***********************************************************************
+ その他
+
+*/
+
+select.MultipleSelectBox {
+	width:300px;
+}
+
+img.CommandButton {
+	display:none;
+}
+
+input {
+	vertical-align: middle;
+}
+select {
+	vertical-align: middle;
+}
+img.imgCalender {
+	vertical-align: middle;
+}
+div.wrapTxtCodeFrom {
+	width: 70px;
+}
+div.wrapTxtCodeTo {
+	width: 120px;
+}
+
+input.txtCode {
+	width: 160px;
+}
+textarea.txtCode {
+	width: 62px;
+	height: 75px;
+}
+input.txtName {
+	width: 450px;
+}
+
+.cell_header_tm {
+	color: white;
+	outline:#bbbbbb solid 1px;
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	background:linear-gradient(to bottom, #ff7f50, #ff3333);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ff7f50), to(#ff3333));
+	background:-moz-linear-gradient(#ff7f50, #ff3333);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#ff3333)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#ff3333);
+}
+
+.cell_header_tm2 {
+	color: white;
+	outline:#bbbbbb solid 1px;
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	background:linear-gradient(to bottom, #990000, #990000);
+	background:-webkit-gradient(linear, left top, left bottom, from(#990000), to(#990000));
+	background:-moz-linear-gradient(#990000, #990000);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#990000,EndColorStr=#990000)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#990000,EndColorStr=#990000);
+}
+
+.cell_field_tm {
+	color: black;
+	outline:#bbbbbb solid 1px;
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	background:linear-gradient(to bottom, #fff0f8, #ffe4b5);
+	background:-webkit-gradient(linear, left top, left bottom, from(#fff0f8), to(#ffe4b5));
+	background:-moz-linear-gradient(#fff0f8, #ffe4b5);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fff0f8,EndColorStr=#ffe4b5)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fff0f8,EndColorStr=#ffe4b5);
+}
+
+.cell_field_tm_orange {
+	color: black;
+	outline:#bbbbbb solid 1px;
+	background:linear-gradient(to bottom, #ffa500, #ee7600);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffa500), to(#ee7600));
+	background:-moz-linear-gradient(#ffa500, #ee7600);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffa500,EndColorStr=#ee7600)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffa500,EndColorStr=#ee7600);
+}
+
+.cell_header_Sun
+{
+    color: white;
+	outline:#bbbbbb solid 1px;
+	background:linear-gradient(to bottom, #ff7f50, #bf0000);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ff7f50), to(#bf0000));
+	background:-moz-linear-gradient(#ff7f50, #bf0000);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#bf0000)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#bf0000);
+}
+
+.cell_header_Sat
+{
+    color: white;
+	outline:#bbbbbb solid 1px;
+	background:linear-gradient(to bottom, #3366FF, #0039e5);
+	background:-webkit-gradient(linear, left top, left bottom, from(#3366FF), to(#0039e5));
+	background:-moz-linear-gradient(#3366FF, #0039e5);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#3366FF,EndColorStr=#0039e5)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#3366FF,EndColorStr=#0039e5);
+}
+
+.cell_cal_field_paleblue 
+{
+	color: black;
+	outline:#bbbbbb solid 1px;
+	background:#ffffff;
+}
+
+.cell_cal_field_blue 
+{
+	color: black;
+	outline:#bbbbbb solid 1px;
+	background:#7298b2;
+}
+
+.cell_cal_field_red 
+{
+	color: black;
+	outline:#bbbbbb solid 1px;
+	background:#FA8072;
+}
+
+.cell_field_no_color
+{
+	color: black;
+	outline:#bbbbbb solid 1px;
+	background:linear-gradient(to bottom,White, White);
+    background:-moz-linear-gradient(White, White);
+	background:-webkit-gradient(linear, left top, left bottom, from(White), to(White));
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=White,EndColorStr=White)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=White,EndColorStr=White);
+}
+
+.cell_field_Light_Yellow
+{
+	color: black;
+	outline:#bbbbbb solid 1px;
+	background:linear-gradient(to bottom,#ffff99, #feff32);
+	background:-moz-linear-gradient(#ffff99, #feff32);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffff99), to(#feff32));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffff99,EndColorStr=#feff32);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffff99,EndColorStr=#feff32)";
+}
+
+.cell_field_chiku
+{
+	color: black;
+	outline:#bbbbbb solid 1px;
+	background:linear-gradient(to bottom,#ffcb6b, #ffae19);
+    background:-moz-linear-gradient(#ffcb6b, #ffae19);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffcb6b), to(#ffae19));
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffcb6b,EndColorStr=#ffae19)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffcb6b,EndColorStr=#ffae19);
+}
+
+.cell_field_zen_chiku
+{
+	color: black;
+	outline:#bbbbbb solid 1px;
+	background:linear-gradient(to bottom,#58FA58, #58FA58);
+	background:-moz-linear-gradient(#58FA58, #58FA58);
+	background:-webkit-gradient(linear, left top, left bottom, from(#58FA58), to(#58FA58));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#58FA58,EndColorStr=#58FA58);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#58FA58,EndColorStr=#58FA58)";
+}
+
+.calTDClass
+{
+    width:110px;
+    margin:0px;
+    padding:0px;
+}
+
+/*カレンダー締時間*/
+.calSetClassSColor
+{
+    background:#00FF00;
+	outline:#bbbbbb solid 1px;
+}
+
+/*カレンダー配送*/
+.calSetClassHColor
+{
+    background:#00B1BB;
+	outline:#bbbbbb solid 1px;
+}
+
+/*カレンダー休日*/
+.calSetClassQColor
+{
+    background:#f20000;
+	outline:#bbbbbb solid 1px;
+}
+
+/*カレンダー締時間背景色*/
+.calS_Color
+{
+    background:#00FF00;
+}
+
+/*カレンダー追加配送背景色*/
+.calH_Color
+{
+    background:#00B1BB;
+}
+
+/*カレンダー休日背景色*/
+.calQ_Color
+{
+    background:#f20000;
+}
+/* 注意書き（赤文字） */
+.Attention
+{
+    color:Red;    
+}
+
+/* カレンダーの情報説明部の文字色 */
+
+/* 臨時休日設定 */
+.RinjiHoliday
+{
+    color:#F20000;
+}
+
+/* 臨時配送設定 */
+.RinjiHaiso
+{
+    color:#00b1bb;
+}
+
+/* 臨時締時間設定 */
+.RinjiShimejikan
+{
+    color:#00ff00;
+}
+
+/* 祝日 */
+.PublicHoliday
+{
+    color:#fa8072;
+}
+
+/*カレンダー締時間*/
+.calSetClassS
+{
+    text-align:center;
+    background:#00FF00;
+    width:100%;
+    margin:0px;
+    padding:0px;
+    color:#ffffff;
+}
+
+/*カレンダー配送*/
+.calSetClassH
+{
+    text-align:center;
+    background:#00B1BB;
+    width:100%;
+    margin:0px;
+    padding:0px;
+    color:#ffffff;
+}
+
+/*カレンダー休日*/
+.calSetClassQ
+{
+    text-align:center;
+    background:#f20000;
+    width:100%;
+    margin:0px;
+    padding:0px;
+    color:#ffffff;
+}
+
+.selheight_22{
+    height:22px;
+}

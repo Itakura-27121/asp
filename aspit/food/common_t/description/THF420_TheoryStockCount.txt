@@ -1,0 +1,14 @@
+<div style="width:800px;">
+  <input type="hidden" class="LayerHeight" value="60">
+  <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+  <div class="divTitleBox1">
+    <div class="divTitleBox2">
+      <div class="divTitleBox3">「理論在庫数」の説明</div>
+    </div>
+  </div>
+  <div class="divDescriptionFrame" style="margin-top: 10px;">
+      対象食材の理論在庫数を表示<br>
+      前日理論在庫数＋入荷数（＋入荷予定数※）－出荷数（or 出荷予測数）－出庫数－移動数<br>
+      ※入荷数（伝票データ）がない場合、入荷予定数を理論在庫数に含める
+  </div>
+</div>

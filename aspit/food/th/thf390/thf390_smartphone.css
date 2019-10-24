@@ -1,0 +1,65 @@
+/*
+ スマートフォン用
+*/
+
+/***********************************************************************
+ 明細のセル用CSS
+	shiireaski_head_iphone			: 仕入先ヘッダ
+	cell_field_teiryohacchu_iphone	: 定量（売上連動）
+	cell_field_teiryofixed_iphone	: 定量（固定）
+	cell_fieldmeisai_iphone			: 発注数量計算
+*/
+.shiireaski_head_iphone{
+	background: -webkit-gradient(linear, center top, center bottom, from(#fdff99), to(yellow));
+}
+.cell_field_teiryohacchu_iphone {
+	width:100%;
+	color: black;
+	height: 20px;
+	border: 1px #bbbbbb solid;
+	margin-bottom: 3px;
+	vertical-align: middle;
+	background: -webkit-gradient(linear, left top, left bottom, from(#edffdb), to(#aaff72));
+	filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#edffdb,EndColorStr=#aaff72);
+}
+.cell_field_teiryofixed_iphone {
+	width:100%;
+	color: black;
+	height: 20px;
+	border: 1px #bbbbbb solid;
+	margin-bottom: 3px;
+	vertical-align: middle;
+	background: -webkit-gradient(linear, left top, left bottom, from(#ffdab9), to(#eecfa1));
+	filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffdab9,EndColorStr=#eecfa1);
+}
+.cell_fieldmeisai_iphone{
+	width:100%;
+	margin-bottom: 3px;
+	background: -webkit-gradient(linear, center top, center bottom, from(#F0F8FF), to(#E6E6FA));
+	border: 1px #696969 solid;
+}
+/***********************************************************************
+ フッタ部用CSS
+	command_description_Math_iphone
+*/
+.command_description_Math_iphone {
+	width   : 10px;
+	height  : 20px;
+	padding : 0px 3px;
+	margin: 0px 3px;
+	vertical-align: middle;
+}
+
+
+
+
+/***********************************************************************
+ TimeoutHTML用
+	cell_field2_1	: 納品日・締時間表示セル
+*/
+.cell_field2_1 {
+	padding: 0px 5px 0px 5px;
+	height: 55px;
+	vertical-align: middle;
+	background: -webkit-gradient(linear, left top, left bottom, from(#f0f8ff), to(#b0c4de));
+}

@@ -1,0 +1,19 @@
+<div style="width:800px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「企業営業所設定区分」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		外食企業側で店舗と営業所のひもづけを行えるようにするか、しないかの設定です。<br />
+		 ・設定可<br />
+                　 …外食企業側の「店舗仕入先営業所設定マスタ」で店舗と貴社仕入先のひもづけが可能です。(初期値)<br /><br />
+		 ・設定不可<br />
+                　 …外食企業側の「店舗仕入先営業所設定マスタ」で貴社が非表示になります。
+	</div>
+</div>

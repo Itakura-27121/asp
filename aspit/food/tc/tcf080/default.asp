@@ -1,0 +1,109 @@
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<!-- Rev 17.2.6 default.asp -->
+<%
+Response.Charset = "Shift_JIS"
+'************************************************************************
+'*  ファイル名  : default.asp
+'*  機能概要    : 「調理工程表一覧」・初期アクセスファイル(通常ログイン)
+'*  備考        : 
+'*  更新履歴    : Rev 17.2.6 No.16_059 レシピPJ(調理工程表) 新規作成 by 森川
+'************************************************************************
+%>
+<!--#INCLUDE FILE="../tcf080/include_default.asp"-->
+<%
+SESSION("PROCID") = "tcf080"
+If agblnDebugMode Then
+    agstrLogName = SESSION("PROCID") & "_DebugMode"
+Else
+    agstrLogName = SESSION("PROCID")
+End If
+aplngFcMode = G_CON_FC_MODE_NORMAL
+
+
+Call asInitialize_Default()
+
+
+'ファイル説明（画面依存）
+'　================================================================
+'　|
+'　|●kensaku_***.asp
+'　|　検索画面の処理
+'　|
+'　|●kensakuLoad_meisai.asp
+'　|　明細検索処理時のajax処理
+'　|
+'　|
+'　|［レイアウト一括変更レイヤ］
+'　|●kensakuLoad_ChangeLayoutAllLayer.asp
+'　|●kensakuLoad_ChangeLayoutAllLayer_js.asp 
+'　|　レイアウト一括変更レイヤのajax処理・JavaScript関数定義
+'　|●kensakuLoad_ChangeLayoutAllLayerAjax_getCount.asp
+'　|　レイアウト一括変更レイヤ・対象調理工程表件数取得のajax処理
+'　|●kensakuLoad_ChangeLayoutAllLayerAjax_update.asp
+'　|　レイアウト一括変更レイヤ・一括変更処理時のajax処理
+'　|
+'　|
+'　|［レイアウト選択レイヤ］
+'　|●kensakuLoad_ChoiceLayoutLayer.asp
+'　|●kensakuLoad_ChoiceLayoutLayer_js.asp
+'　|　レイアウト選択レイヤのajax処理・JavaScript関数定義
+'　|
+'　|
+'　|［調理工程表一括複写レイヤ］
+'　|●kensakuLoad_CopyChoriKouteihyoAllLayer.asp
+'　|●kensakuLoad_CopyChoriKouteihyoAllLayer_js.asp
+'　|　調理工程表一括複写レイヤのajax処理・JavaScript関数定義
+'　|●kensakuLoad_CopyChoriKouteihyoAllLayerLoad_SearchGyotaiTenpo.asp
+'　|　調理工程表一括複写レイヤの業態店舗検索のajax処理
+'　|●kensakuLoad_CopyChoriKouteihyoAllLayerLoad_CopyExecute.asp
+'　|　調理工程表一括複写レイヤの複写処理のajax処理
+'　|
+'　|
+'　|［調理工程表の複写レイヤ］
+'　|●kensakuLoad_CopyChoriKouteihyoLayer.asp
+'　|●kensakuLoad_CopyChoriKouteihyoLayer_js.asp
+'　|　調理工程表の複写レイヤのajax処理・JavaScript関数定義
+'　|●kensakuLoad_CopyChoriKouteihyoLayerLoad_SearchMenu.asp
+'　|　調理工程表の複写レイヤのメニュー検索のajax処理
+'　|●kensakuLoad_CopyChoriKouteihyoLayerAjax_PrepareTCF090.asp
+'　|　調理工程表の複写レイヤのTCF090ポップアップ前準備のajax処理
+'　|
+'　================================================================
+'
+'
+'ファイル説明（画面非依存）
+'　================================================================
+'　|
+'　|●default.asp
+'　|　初期呼び出しファイル
+'　|
+'　|●default.css
+'　|　プログラム固有CSSファイル
+'　|
+'　|●default.js
+'　|　プログラム固有JSファイル
+'　|
+'　|●default_const.asp
+'　|　定数定義ファイル
+'　|
+'　|●default_dim.asp
+'　|　変数定義ファイル
+'　|
+'　|●default_dispatcher.asp
+'　|　振り分け処理ASP
+'　|
+'　|●default_framework.asp
+'　|　フレームワーク処理ASP。原則編集禁止
+'　|
+'　|●default_vbsfunction.asp
+'　|　VBScript関数定義ファイル
+'　|
+'　|●include_ajax.asp
+'　|　ajax呼び出し受付asp用の一括INCLUDEファイル
+'　|
+'　|●include_default.asp
+'　|　default.aspのための一括INCLUDEファイル
+'　|
+'　================================================================
+%>

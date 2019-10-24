@@ -1,0 +1,572 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ActiveReportsLayout 
+	GUIDLIB="{EC221FA0-5EE7-4935-9049-8E3D12613832}" GUIDREP="{7DEA7D39-7BD1-45C4-A187-7E29657F50BB}" 
+	LICENSE="1000020061DE9B3D01F1D011A8E100A0C90F29FC30007900790074007400680078006900750069006F0071007200650064007400660068006700640072003400
+		7400660000003B7FD2001B26564594C48DAC4C674BED2000640065006D006F006C0069006300410052003400350036003200330034000000"
+	PrintWidth="2610"
+	DocumentName="ActiveReportsﾄﾞｷｭﾒﾝﾄ"
+	ScriptLang="VBScript"
+>
+<Watermark
+		>
+</Watermark>
+<Script>
+<![CDATA[
+Sub OnReportStart
+
+End Sub
+]]></Script>
+<PageSettings	LeftMargin="0"
+	RightMargin="0"
+	TopMargin="0"
+	BottomMargin="0"
+>
+</PageSettings>
+<StyleSheet>
+	<Style Name="Normal"
+	Value="font-family: ＭＳ Ｐゴシック; font-style: normal; font-variant: inherit; font-weight: normal; font-size: 10pt; font-size-adjust: inherit; font-stretch: inherit; color: rgb(0,0,0); background-color: rgb(255,255,255); background-image: inherit; background-repeat: inherit; background-attachment: inherit; background-x-position: inherit; background-y-position: inherit; opacity: inherit; word-spacing: inherit; letter-spacing: inherit; text-decoration: none; vertical-align: inherit; text-transform: inherit; text-align: inherit; text-indent: inherit; unicode-bidi: inherit; line-height: inherit; white-space: inherit; ddo-can-grow: inherit; ddo-can-shrink: inherit; ddo-char-set: 128; "
+	/>
+	<Style Name="Heading1"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 16pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading2"
+	Value="font-family: Times New Roman; font-style: italic; font-variant: inherit; font-weight: bold; font-size: 14pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading3"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 13pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading4"
+	/>
+</StyleSheet>
+<Sections>
+	<Section Type="PageHeader" Name="PageHeader"
+		Height="0"
+		KeepTogether="-1"
+	>
+	</Section>
+	<Section Type="Detail" Name="Detail"
+		Height="3720"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.DataControl"
+		Name="adoConn"
+		Left="1677"
+		Top="0"
+		Width="378"
+		Height="295"
+		Visible="0"
+		LockType="1"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTicket_Kaishu"
+		DataField="ﾁｹｯﾄ回収枚数"
+		Left="1600"
+		Top="295"
+		Width="898"
+		Height="284"
+		Text="99,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTicket_Hanbai"
+		DataField="ﾁｹｯﾄ販売冊数"
+		Left="1600"
+		Top="1713"
+		Width="898"
+		Height="283"
+		Text="99,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label37"
+		Left="0"
+		Top="295"
+		Width="1600"
+		Height="284"
+		Caption="ｺｰﾋｰﾁｹｯﾄ回収"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label36"
+		Left="0"
+		Top="1713"
+		Width="1600"
+		Height="307"
+		Caption="ｺｰﾋｰﾁｹｯﾄ販売冊数"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line1"
+		X1="0"
+		Y1="1984"
+		X2="2500"
+		Y2="1984"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line4"
+		X1="0"
+		Y1="295"
+		X2="0"
+		Y2="1430"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line46"
+		X1="1600"
+		Y1="295"
+		X2="1600"
+		Y2="1430"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line20"
+		X1="0"
+		Y1="579"
+		X2="2500"
+		Y2="579"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label8"
+		Left="0"
+		Top="0"
+		Width="1535"
+		Height="280"
+		Caption="ﾁｹｯﾄ回収"
+		ClassName="Normal"
+		Style="vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line25"
+		X1="0"
+		Y1="280"
+		X2="2500"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line3"
+		X1="2500"
+		Y1="283"
+		X2="2500"
+		Y2="1430"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtDM_Kaishu"
+		DataField="DM回収枚数"
+		Left="1600"
+		Top="591"
+		Width="898"
+		Height="283"
+		Text="99,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label39"
+		Left="0"
+		Top="591"
+		Width="1600"
+		Height="283"
+		Caption="DMﾊｶﾞｷ回収"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line47"
+		X1="0"
+		Y1="874"
+		X2="2500"
+		Y2="874"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKyakusu_GK"
+		Left="1600"
+		Top="3413"
+		Width="898"
+		Height="284"
+		Text="99,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKyakusu_Kissa"
+		DataField="喫茶客数"
+		Left="1600"
+		Top="3142"
+		Width="898"
+		Height="271"
+		Text="99,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKyakusu_Buppan"
+		DataField="物販客数"
+		Left="1600"
+		Top="2858"
+		Width="898"
+		Height="284"
+		Text="99,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label42"
+		Left="0"
+		Top="3413"
+		Width="1600"
+		Height="284"
+		Caption="合計"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label43"
+		Left="0"
+		Top="3142"
+		Width="1600"
+		Height="271"
+		Caption="喫茶"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label44"
+		Left="0"
+		Top="2858"
+		Width="1600"
+		Height="284"
+		Caption="物販"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line54"
+		X1="0"
+		Y1="3106"
+		X2="2500"
+		Y2="3106"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line55"
+		X1="0"
+		Y1="2823"
+		X2="0"
+		Y2="3661"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line56"
+		X1="1600"
+		Y1="2823"
+		X2="1600"
+		Y2="3661"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label45"
+		Left="0"
+		Top="2539"
+		Width="1535"
+		Height="284"
+		Caption="客数"
+		ClassName="Normal"
+		Style="vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line58"
+		X1="0"
+		Y1="2823"
+		X2="2500"
+		Y2="2823"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line60"
+		X1="2500"
+		Y1="2823"
+		X2="2500"
+		Y2="3661"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line59"
+		X1="0"
+		Y1="3661"
+		X2="2500"
+		Y2="3661"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line57"
+		X1="0"
+		Y1="3378"
+		X2="2500"
+		Y2="3378"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtGift"
+		DataField="別注ｷﾞﾌﾄｾｯﾄ数"
+		Left="1600"
+		Top="1984"
+		Width="898"
+		Height="284"
+		Text="99,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label46"
+		Left="0"
+		Top="1984"
+		Width="1600"
+		Height="284"
+		Caption="別注ｷﾞﾌﾄｾｯﾄ数"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line61"
+		X1="0"
+		Y1="2268"
+		X2="2500"
+		Y2="2268"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtGiftKin"
+		DataField="別注ｷﾞﾌﾄ金額"
+		Left="1600"
+		Top="2268"
+		Width="898"
+		Height="271"
+		Text="99,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label47"
+		Left="0"
+		Top="2268"
+		Width="1600"
+		Height="271"
+		Caption="別注ｷﾞﾌﾄ金額"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line62"
+		X1="0"
+		Y1="1429"
+		X2="2500"
+		Y2="1429"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtShinKen"
+		DataField="無料試飲券回収枚数"
+		Left="1600"
+		Top="874"
+		Width="898"
+		Height="272"
+		Text="99,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label48"
+		Left="0"
+		Top="874"
+		Width="1600"
+		Height="272"
+		Caption="無料試飲券"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line63"
+		X1="0"
+		Y1="1146"
+		X2="2500"
+		Y2="1146"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHansoku"
+		DataField="その他販促券回収枚数"
+		Left="1600"
+		Top="1146"
+		Width="898"
+		Height="283"
+		Text="99,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label49"
+		Left="0"
+		Top="1146"
+		Width="1600"
+		Height="283"
+		Caption="その他販促券"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line64"
+		X1="0"
+		Y1="2528"
+		X2="2500"
+		Y2="2528"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label50"
+		Left="0"
+		Top="1429"
+		Width="1535"
+		Height="284"
+		Caption="販売"
+		ClassName="Normal"
+		Style="vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line65"
+		X1="0"
+		Y1="1713"
+		X2="2500"
+		Y2="1713"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line66"
+		X1="0"
+		Y1="2528"
+		X2="0"
+		Y2="1713"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line67"
+		X1="1600"
+		Y1="2528"
+		X2="1600"
+		Y2="1713"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line68"
+		X1="2500"
+		Y1="2528"
+		X2="2500"
+		Y2="1713"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+    If rpt.txtKyakusu_Buppan.Text = "" Or rpt.txtKyakusu_Buppan.Text = "" Then Exit Sub
+    
+    rpt.txtKyakusu_GK.Text = FormatNumber(CLng(rpt.txtKyakusu_Buppan.Text) + CLng(rpt.txtKyakusu_Kissa.Text),0,-1,0,-1)
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="PageFooter" Name="PageFooter"
+		Height="0"
+		KeepTogether="-1"
+	>
+	</Section>
+</Sections>
+</ActiveReportsLayout>

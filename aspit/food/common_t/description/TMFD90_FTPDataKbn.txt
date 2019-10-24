@@ -1,0 +1,20 @@
+<div style="width:800px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「FTP出荷データ更新区分」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		FTPで出荷データを送信する際、貴社システムの単価とASPIT上の単価が異なる場合どのようにするかの設定です。<br />
+		 ・自社の単価を使用<br />
+                　 …ASPIT上の単価と相違がある場合、エラーになります。(初期値)<br /><br />
+		 ・ASPIT上の単価を使用<br />
+                　 …ASPIT上の単価と相違がある場合、ASPIT上の単価で出荷データを送信します。<br />
+                　  　 「営業所設定」でチェック有の営業所のみ対象になります。
+	</div>
+</div>

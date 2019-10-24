@@ -1,0 +1,18 @@
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<!-- include_ajax_shokuzai_meisai.asp -->
+<%
+Response.Charset = "Shift_JIS"
+'************************************************************************
+'*  ファイル名  : include_ajax_shokuzai_meisai.asp
+'*  機能概要    : 旧食材中間マスタを利用時にインクルードするファイル(検索実行時)
+'*  備考        : 
+'*  更新履歴    : Rev 18.2.22 新規作成 by 矢俣
+'************************************************************************
+
+%>
+<!--#INCLUDE FILE="../tgr210/include_ajax.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/vbs_sql_shokuzai.asp"-->
+<!--#INCLUDE FILE="../tgr210/kensakuLoad_meisai.asp"-->
+
+

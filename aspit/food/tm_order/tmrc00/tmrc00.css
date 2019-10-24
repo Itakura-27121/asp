@@ -1,0 +1,279 @@
+body {
+	background: url(null) fixed;
+}
+
+div.divCommandLock {
+	background-color: white;
+	position: fixed;
+	top: 0px;
+	left: 0px;
+	margin-top:0px;
+	 
+	/* IEのposition:fixedを実現 */
+	position: expression('absolute');
+	top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+}
+
+div.divMain {
+	margin-bottom:40px;
+}
+div.divMeisaiMain {
+	margin-top:5px;
+	width:850px;
+}
+
+/***********************************************************************
+ レイヤー用CSS
+*/
+#idHaisoSetteiLayer {
+	background-color:white;
+	width:550px;
+	height:auto;
+	padding: 20px 20px 20px 20px;
+	text-align:left;
+}
+
+#idShimejikanSetteiLayer {
+	background-color:white;
+	width:550px;
+	height:auto;
+	padding: 20px 20px 20px 20px;
+	text-align:left;
+}
+
+/***********************************************************************
+ Ajax用CSS
+	imgAjaxWait           : AjaxWait画像
+	idAjaxWaitBlock       : Wait中操作のブロックレイヤー
+	idAjaxWaitBlockIFrame : Wait中操作のブロックレイヤー(IE用)
+
+*/
+
+#imgAjaxWait {
+	z-index:60;
+	position:absolute;
+	top:50%;
+	left:50%;
+	margin-top:-5px;
+	margin-left:-5px;
+	display:none;
+}
+#idAjaxWaitBlock {
+	z-index:50;
+	position:absolute;
+	top:0px; left:0px;
+	width:100%;
+	height:100%;
+	display:none;
+	background-color:black;
+	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
+	filter:alpha( opacity=0 );			/*IE7以前用*/
+	opacity:0;							/*IE以外用*/
+}
+#idAjaxWaitBlockIFrame {
+	z-index:50;
+	position:absolute;
+	top:0px; left:0px;
+	width:100%;
+	height:100%;
+	display:none;
+	background-color:black;
+	-ms-filter:'alpha( opacity=40 )';	/*IE8以降用*/
+	filter:alpha( opacity=40 );			/*IE7以前用*/
+	opacity:0.4;						/*IE以外用*/
+}
+
+
+/***********************************************************************
+ その他
+
+*/
+
+.CommandBackgroundIFrame {
+	z-index:10;
+	position: fixed;
+	top:0px; left:0px;
+	width:800px;
+	height:87px;
+	display:block;
+	background-color:black;
+	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
+	filter:alpha( opacity=0 );			/*IE7以前用*/
+	opacity:0;							/*IE以外用*/
+	/* IEのposition:fixedを実現 */
+	position: expression('absolute');
+	top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+	left: expression((documentElement.scrollLeft || document.body.scrollLeft) + 'px');
+}
+
+select.MultipleSelectBox {
+	width:300px;
+}
+
+.MultipleSelectSearchButton {
+	width:20px;
+	height:20px;
+}
+
+img.ShohinImage {
+	width:60px;
+	height:60px;
+}
+
+img.CommandButton {
+	display:none;
+}
+
+select {
+	vertical-align: middle;
+}
+img.imgCalender {
+	vertical-align: middle;
+}
+
+.cell_header_Sun
+{
+    color: white;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#ff7f50, #bf0000);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ff7f50), to(#bf0000));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#bf0000);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#bf0000)";
+}
+
+.cell_header_Sat
+{
+    color: white;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#3366FF, #0039e5);
+	background:-webkit-gradient(linear, left top, left bottom, from(#3366FF), to(#0039e5));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#3366FF,EndColorStr=#0039e5);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#3366FF,EndColorStr=#0039e5)";
+}
+
+.cell_field_Bisque
+{
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#ffe4c4, #ffb053);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffe4c4), to(#ffb053));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffe4c4,EndColorStr=#ffb053);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffe4c4,EndColorStr=#ffb053)";
+}
+
+.cell_field_even {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#ffffdd, #ffff88);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffffdd), to(#ffff88));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffdd,EndColorStr=#ffff88);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffdd,EndColorStr=#ffff88)";
+}
+
+/* カレンダ内のセル*/
+.cell_field_Calender {
+	padding: 0px 0px 0px 0px;
+	height: 22px;
+	vertical-align: middle;
+	border: 1px #bbbbbb;
+}
+
+.cell_field_Padding_On {
+	padding: 0px 5px 0px 5px;
+	border-style: solid;
+}
+
+
+/* 文字色：黒*/
+.cell_FontBlack {
+	color: black;
+}
+
+/* 文字色：青*/
+.cell_FontBlue {
+	color: blue;
+}
+
+.cell_border_On {
+	border-style: solid;
+}
+
+/* 上下枠無し*/
+.cell_field1_tmrc00
+{   
+    border-style: none solid;
+}
+
+/* 下枠無し*/
+.cell_field2_tmrc00
+{    
+    border-style: solid solid none solid;
+}
+
+/* 下辺枠囲み無し*/
+.cell_hidden_bottom {
+	border-style: solid solid hidden;
+}
+
+/* 上辺枠点線*/
+.cell_dotted_top {
+	border-style: dotted solid solid;
+}
+
+/* 上辺枠囲み無し*/
+.cell_hidden_top {
+	border-style: hidden solid solid;
+}
+
+/* 左辺枠太線*/
+.cell_borderL_Bold {
+    border-left-width: 2px;
+}
+
+.cell_BGColor_field {
+/*    background-color: #b5ffe4;*/
+	background:-moz-linear-gradient(#fff0f8, #ffe4b5);
+	background:-webkit-gradient(linear, left top, left bottom, from(#fff0f8), to(#ffe4b5));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fff0f8,EndColorStr=#ffe4b5);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fff0f8,EndColorStr=#ffe4b5)";
+}
+
+/* 土曜日(シアン)*/
+.cell_BGColor_SaturDay {
+    background-color: #00FFFF;
+}
+
+/* 日曜日(？)*/
+.cell_BGColor_SunDay {
+    background-color: #ffafaf;
+}
+
+/* 休日設定(赤)*/
+.cell_BGColor_HoiiDay {
+    background-color: #FF0000;
+}
+
+/* 臨時設定(黄)*/
+.cell_BGColor_Modify {
+    background-color: #FFFF00;
+}
+
+/* 先付締設定により先行で締処理が行われる設定(緑)*/
+.cell_BGColor_AffectedPrevShime {
+    background-color: #228B22;
+}
+
+/* 先付締設定(ｵﾚﾝｼﾞ)*/
+.cell_BGColor_PrevShime {
+    background-color: #FFA500;
+}
+
+/* 右辺枠囲み無し*/
+.border_RightNone { 
+    border-right-style:none;
+}
+
+/* 左辺枠囲み無し*/
+.border_LeftNone { 
+    border-left-style:none;
+}

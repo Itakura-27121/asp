@@ -1,0 +1,34 @@
+/* tef050.css Rev 12.8.17 */
+
+/* 社員テキスト */
+.txtShainCodeClass {
+	width:80px;
+	ime-mode:disabled;
+}
+
+/* テキストエリア */
+.txtAreaClass {
+	ime-mode: active;
+}
+
+/* 明細画面 差異データ背景 */
+.tdSaiTaishou{
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#ffffe0, #f0e68c);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffffe0), to(#f0e68c));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffe0,EndColorStr=#f0e68c);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffe0,EndColorStr=#f0e68c)";
+}
+/* エラー画面 中央寄せ*/
+#margin-center {
+	width:100%;
+	margin-left : auto ; 
+	margin-right : auto ;
+}
+/* Ajaxﾀｲﾑｱｳﾄ時 文字色変更*/
+span.color-red {
+	color:red;
+}

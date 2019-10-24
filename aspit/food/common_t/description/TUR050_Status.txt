@@ -1,0 +1,12 @@
+<div style="width:540px;height:80px;">
+	<input type="hidden" class="LayerHeight" value="120">
+    <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+    <div class="divTitleBox1">
+        <div class="divTitleBox2">
+            <div class="divTitleBox3">「処理ｽﾃｰﾀｽ」の説明</div>
+        </div>
+    </div>
+    <div class="divDescriptionFrame" style="width:520px;margin-top: 10px;">
+    	「異常終了」となった場合は、ASPIT管理者にご連絡ください。<br>
+    </div>
+</div>

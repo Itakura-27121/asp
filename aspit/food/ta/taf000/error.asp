@@ -1,0 +1,28 @@
+<!-- Rev 11.5.6 error.asp -->
+
+<%
+Response.Charset = "Shift_JIS"
+%>
+
+<table height="70%" width="100%">
+<tr>
+	<td align="center">
+		<font color="red"><strong>
+			<%
+			Select Case apintPortal_ErrorCd
+				Case 1
+					Response.Write(Replace(MSG_INF005, "{0}", "Šé‹Æ"))
+				Case 2
+					Response.Write(Replace(MSG_INF005, "{0}", "“X•Ü"))
+				Case 3
+					Response.Write(Replace(MSG_INF005, "{0}", "”„ã‘JˆÚæ"))
+				Case 10
+					Response.Write(MSG_INF005_1)
+				Case Else
+					Response.Write(MSG_ERR001)
+			End Select
+			%>
+		<br></strong></font>
+	</td>
+</tr>
+</table>

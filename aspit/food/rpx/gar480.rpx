@@ -1,0 +1,6665 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ActiveReportsLayout 
+	GUIDLIB="{1488EFEA-51CA-4A38-9635-4CB4C73D58D3}" GUIDREP="{75D2F71D-7EBB-4C56-BCCC-1F460A4DC6C5}" 
+	LICENSE="1000020061DE9B3D01F1D011A8E100A0C90F29FC30007900790074007400680078006900750069006F0071007200650064007400660068006700640072003400
+		7400660000003B7FD2001B26564594C48DAC4C674BED30006400790033007400680078006900750069006F007100720034003500320066006800670064007200
+		3400740066000000"
+	PrintWidth="16455"
+	DocumentName="ActiveReportsﾄﾞｷｭﾒﾝﾄ"
+	ScriptLang="VBScript"
+>
+<Watermark
+		>
+</Watermark>
+<Script>
+<![CDATA[
+Sub OnReportStart
+    rpt.PrintWidth = rpt.Printer.PaperWidth - (rpt.PageSettings.LeftMargin + rpt.PageSettings.RightMargin)
+    ' 最初にヘッダ等設定
+
+    If rpt.Fields("KigyoCD").Value = "" Then
+        rpt.lblKigyoNm.Caption = ""
+        rpt.lblKigyoLbl.Visible = True
+        rpt.lblKigyolbl2.Visible = True
+        rpt.txtKigyoH.Visible = True
+        rpt.txtKigyoCdH.Visible = True
+        rpt.ghKigyo.Visible = False
+    Else
+        '企業名(FCｼﾞｰ)の表示
+        rpt.lblKigyoNm.Caption = "企業名(E)： " & rpt.Fields("KigyoCD").Value & " " & rpt.Fields("KigyoNM").Value
+        rpt.lblKigyoLbl.Visible = False
+        rpt.lblKigyolbl2.Visible = False
+        rpt.txtKigyoH.Visible = False
+        rpt.txtKigyoCdH.Visible = False
+        rpt.ghKigyo.Visible = True
+    End If
+    '対象期間の表示
+    rpt.lblHead.Caption = rpt.Fields("Date").Value & rpt.Fields("Youbi").Value
+    ' 年別のとき、及び、累計非表示指定の場合、累計を表示しない
+
+    If rpt.Fields("Shitei").Value = 1 Then
+        '累計非表示
+        rpt.lineGfJyokenMid.Visible = False
+        rpt.lneGyo_KizonMid.Visible = False
+        rpt.lneKigyoMid.Visible = False
+        rpt.lneKigyoKizonMid.Visible = False
+        rpt.lneGokeiMid.Visible = False
+        rpt.lneGokei_KizonMid.Visible = False
+        rpt.Detail.Height = 260
+        rpt.gfJyoken.Height = 260
+        rpt.gfJyoken2.Height = 260
+        rpt.gfGokei.Height = 260
+        rpt.gfGokei2.Height = 260
+        rpt.gfKigyo.Height = 260
+        rpt.gfKigyo2.Height = 260
+        rpt.lneDetailBottom.Y1 = 250
+        rpt.lneDetailBottom.Y2 = 250
+        rpt.lneDetail1.Y2 = 260
+        rpt.lneDetail2.Y2 = 260
+        rpt.lneDetail3.Y2 = 260
+        rpt.lneDetail4.Y2 = 260
+        rpt.lneDetail5.Y2 = 260
+        rpt.lneDetail6.Y2 = 260
+        rpt.lneDetail7.Y2 = 260
+        rpt.lneDetail8.Y2 = 260
+        rpt.lneDetail9.Y2 = 260
+        rpt.lneDetail10.Y2 = 260
+        rpt.lneDetail11.Y2 = 260
+        rpt.lneDetail12.Y2 = 260
+        rpt.lneDetail13.Y2 = 260
+        rpt.lneDetail14.Y2 = 260
+        rpt.lneDetail15.Y2 = 260
+        rpt.lneDetail16.Y2 = 260
+        rpt.lneDetail17.Y2 = 260
+        rpt.lineGfJyokenTop.Y1 = 5
+        rpt.lineGfJyokenTop.Y2 = 5
+        rpt.lineGfJyokenBottom.Y1 = 260
+        rpt.lineGfJyokenBottom.Y2 = 260
+        rpt.lneGyo1.Y2 = 265
+        rpt.lneGyo2.Y2 = 265
+        rpt.lneGyo3.Y2 = 265
+        rpt.lneGyo4.Y2 = 265
+        rpt.lneGyo5.Y2 = 265
+        rpt.lneGyo6.Y2 = 265
+        rpt.lneGyo7.Y2 = 265
+        rpt.lneGyo8.Y2 = 265
+        rpt.lneGyo9.Y2 = 265
+        rpt.lneGyo10.Y2 = 265
+        rpt.lneGyo11.Y2 = 265
+        rpt.lneGyo12.Y2 = 265
+        rpt.lneGyo13.Y2 = 265
+        rpt.lneGyo14.Y2 = 265
+        rpt.lneGyo15.Y2 = 265
+        rpt.lneGyo16.Y2 = 265
+        rpt.lneGyo17.Y2 = 265
+        rpt.lneGyo_KizonBottom.Y1 = 260
+        rpt.lneGyo_KizonBottom.Y2 = 260
+        rpt.lneGyo_Kizon1.Y2 = 265
+        rpt.lneGyo_Kizon2.Y2 = 265
+        rpt.lneGyo_Kizon3.Y2 = 265
+        rpt.lneGyo_Kizon4.Y2 = 265
+        rpt.lneGyo_Kizon5.Y2 = 265
+        rpt.lneGyo_Kizon6.Y2 = 265
+        rpt.lneGyo_Kizon7.Y2 = 265
+        rpt.lneGyo_Kizon8.Y2 = 265
+        rpt.lneGyo_Kizon9.Y2 = 265
+        rpt.lneGyo_Kizon10.Y2 = 265
+        rpt.lneGyo_Kizon11.Y2 = 265
+        rpt.lneGyo_Kizon12.Y2 = 265
+        rpt.lneGyo_Kizon13.Y2 = 265
+        rpt.lneGyo_Kizon14.Y2 = 265
+        rpt.lneGyo_Kizon15.Y2 = 265
+        rpt.lneGyo_Kizon16.Y2 = 265
+        rpt.lneGyo_Kizon17.Y2 = 265
+        rpt.lneKigyoTop.Y1 = 8
+        rpt.lneKigyoTop.Y2 = 8
+        rpt.lneKigyoBottom.Y1 = 260
+        rpt.lneKigyoBottom.Y2 = 260
+        rpt.lneKigyo1.Y2 = 265
+        rpt.lneKigyo2.Y2 = 265
+        rpt.lneKigyo3.Y2 = 265
+        rpt.lneKigyo4.Y2 = 265
+        rpt.lneKigyo5.Y2 = 265
+        rpt.lneKigyo6.Y2 = 265
+        rpt.lneKigyo7.Y2 = 265
+        rpt.lneKigyo8.Y2 = 265
+        rpt.lneKigyo9.Y2 = 265
+        rpt.lneKigyo10.Y2 = 265
+        rpt.lneKigyo11.Y2 = 265
+        rpt.lneKigyo12.Y2 = 265
+        rpt.lneKigyo13.Y2 = 265
+        rpt.lneKigyo14.Y2 = 265
+        rpt.lneKigyo15.Y2 = 265
+        rpt.lneKigyo16.Y2 = 265
+        rpt.lneKigyo17.Y2 = 265
+        rpt.lneKigyoKizonBottom.Y1 = 260
+        rpt.lneKigyoKizonBottom.Y2 = 260
+        rpt.lneKigyoKizon1.Y2 = 265
+        rpt.lneKigyoKizon2.Y2 = 265
+        rpt.lneKigyoKizon3.Y2 = 265
+        rpt.lneKigyoKizon4.Y2 = 265
+        rpt.lneKigyoKizon5.Y2 = 265
+        rpt.lneKigyoKizon6.Y2 = 265
+        rpt.lneKigyoKizon7.Y2 = 265
+        rpt.lneKigyoKizon8.Y2 = 265
+        rpt.lneKigyoKizon9.Y2 = 265
+        rpt.lneKigyoKizon10.Y2 = 265
+        rpt.lneKigyoKizon11.Y2 = 265
+        rpt.lneKigyoKizon12.Y2 = 265
+        rpt.lneKigyoKizon13.Y2 = 265
+        rpt.lneKigyoKizon14.Y2 = 265
+        rpt.lneKigyoKizon15.Y2 = 265
+        rpt.lneKigyoKizon16.Y2 = 265
+        rpt.lneKigyoKizon17.Y2 = 265
+        rpt.lneGokeiTop.Y1 = 8
+        rpt.lneGokeiTop.Y2 = 8
+        rpt.lneGokeiBottom.Y1 = 255
+        rpt.lneGokeiBottom.Y2 = 255
+        rpt.lneGokei1.Y2 = 265
+        rpt.lneGokei2.Y2 = 265
+        rpt.lneGokei3.Y2 = 265
+        rpt.lneGokei4.Y2 = 265
+        rpt.lneGokei5.Y2 = 265
+        rpt.lneGokei6.Y2 = 265
+        rpt.lneGokei7.Y2 = 265
+        rpt.lneGokei8.Y2 = 265
+        rpt.lneGokei9.Y2 = 265
+        rpt.lneGokei10.Y2 = 265
+        rpt.lneGokei11.Y2 = 265
+        rpt.lneGokei12.Y2 = 265
+        rpt.lneGokei13.Y2 = 265
+        rpt.lneGokei14.Y2 = 265
+        rpt.lneGokei15.Y2 = 265
+        rpt.lneGokei16.Y2 = 265
+        rpt.lneGokei17.Y2 = 265
+        rpt.lneGokei_KizonBottom.Y1 = 260
+        rpt.lneGokei_KizonBottom.Y2 = 260
+        rpt.lneGokei_Kizon1.Y2 = 265
+        rpt.lneGokei_Kizon2.Y2 = 265
+        rpt.lneGokei_Kizon3.Y2 = 265
+        rpt.lneGokei_Kizon4.Y2 = 265
+        rpt.lneGokei_Kizon5.Y2 = 265
+        rpt.lneGokei_Kizon6.Y2 = 265
+        rpt.lneGokei_Kizon7.Y2 = 265
+        rpt.lneGokei_Kizon8.Y2 = 265
+        rpt.lneGokei_Kizon9.Y2 = 265
+        rpt.lneGokei_Kizon10.Y2 = 265
+        rpt.lneGokei_Kizon11.Y2 = 265
+        rpt.lneGokei_Kizon12.Y2 = 265
+        rpt.lneGokei_Kizon13.Y2 = 265
+        rpt.lneGokei_Kizon14.Y2 = 265
+        rpt.lneGokei_Kizon15.Y2 = 265
+        rpt.lneGokei_Kizon16.Y2 = 265
+        rpt.lneGokei_Kizon17.Y2 = 265
+        rpt.shapeGfJyoken1.Top = 5
+        rpt.shapeGfJyoken_Kizon1.Top = 5
+        rpt.shapeGfGokei1.Top = 5
+        rpt.shapeGfGokei_Kizon1.Top = 5
+        rpt.shapeGfKigyo1.Top = 5
+        rpt.shapeGfKigyo_Kizon1.Top = 5
+        rpt.lblMeisaiHeader.Caption=""
+        rpt.lblMeisaiHeader.Visible = False
+    Else
+        '累計を表示する
+        rpt.Detail.Height = 510
+        rpt.gfJyoken.Height = 525
+        rpt.gfJyoken2.Height = 525
+        rpt.gfKigyo.Height = 525
+        rpt.gfKigyo2.Height = 525
+        rpt.gfGokei.Height = 525
+        rpt.gfGokei2.Height = 525
+        rpt.lneDetailBottom.Y1 = 510
+        rpt.lneDetailBottom.Y2 = 510
+        rpt.lneDetail1.Y2 = 520
+        rpt.lneDetail2.Y2 = 520
+        rpt.lneDetail3.Y2 = 520
+        rpt.lneDetail4.Y2 = 520
+        rpt.lneDetail5.Y2 = 520
+        rpt.lneDetail6.Y2 = 520
+        rpt.lneDetail7.Y2 = 520
+        rpt.lneDetail8.Y2 = 520
+        rpt.lneDetail9.Y2 = 520
+        rpt.lneDetail10.Y2 = 520
+        rpt.lneDetail11.Y2 = 520
+        rpt.lneDetail12.Y2 = 520
+        rpt.lneDetail13.Y2 = 520
+        rpt.lneDetail14.Y2 = 520
+        rpt.lneDetail15.Y2 = 520
+        rpt.lneDetail16.Y2 = 520
+        rpt.lneDetail17.Y2 = 520
+        rpt.lineGfJyokenBottom.Y1 = 525
+        rpt.lineGfJyokenBottom.Y2 = 525
+        rpt.lneGyo1.Y2 = 530
+        rpt.lneGyo2.Y2 = 530
+        rpt.lneGyo3.Y2 = 530
+        rpt.lneGyo4.Y2 = 530
+        rpt.lneGyo5.Y2 = 530
+        rpt.lneGyo6.Y2 = 530
+        rpt.lneGyo7.Y2 = 530
+        rpt.lneGyo8.Y2 = 530
+        rpt.lneGyo9.Y2 = 530
+        rpt.lneGyo10.Y2 = 530
+        rpt.lneGyo11.Y2 = 530
+        rpt.lneGyo12.Y2 = 530
+        rpt.lneGyo13.Y2 = 530
+        rpt.lneGyo14.Y2 = 530
+        rpt.lneGyo15.Y2 = 530
+        rpt.lneGyo16.Y2 = 530
+        rpt.lneGyo17.Y2 = 530
+        rpt.lneGyo_KizonBottom.Y1 = 525
+        rpt.lneGyo_KizonBottom.Y2 = 525
+        rpt.lneGyo_Kizon1.Y2 = 530
+        rpt.lneGyo_Kizon2.Y2 = 530
+        rpt.lneGyo_Kizon3.Y2 = 530
+        rpt.lneGyo_Kizon4.Y2 = 530
+        rpt.lneGyo_Kizon5.Y2 = 530
+        rpt.lneGyo_Kizon6.Y2 = 530
+        rpt.lneGyo_Kizon7.Y2 = 530
+        rpt.lneGyo_Kizon8.Y2 = 530
+        rpt.lneGyo_Kizon9.Y2 = 530
+        rpt.lneGyo_Kizon10.Y2 = 530
+        rpt.lneGyo_Kizon11.Y2 = 530
+        rpt.lneGyo_Kizon12.Y2 = 530
+        rpt.lneGyo_Kizon13.Y2 = 530
+        rpt.lneGyo_Kizon14.Y2 = 530
+        rpt.lneGyo_Kizon15.Y2 = 530
+        rpt.lneGyo_Kizon16.Y2 = 530
+        rpt.lneGyo_Kizon17.Y2 = 530
+        rpt.lneKigyoBottom.Y1 = 525
+        rpt.lneKigyoBottom.Y2 = 525
+        rpt.lneKigyo1.Y2 = 530
+        rpt.lneKigyo2.Y2 = 530
+        rpt.lneKigyo3.Y2 = 530
+        rpt.lneKigyo4.Y2 = 530
+        rpt.lneKigyo5.Y2 = 530
+        rpt.lneKigyo6.Y2 = 530
+        rpt.lneKigyo7.Y2 = 530
+        rpt.lneKigyo8.Y2 = 530
+        rpt.lneKigyo9.Y2 = 530
+        rpt.lneKigyo10.Y2 = 530
+        rpt.lneKigyo11.Y2 = 530
+        rpt.lneKigyo12.Y2 = 530
+        rpt.lneKigyo13.Y2 = 530
+        rpt.lneKigyo14.Y2 = 530
+        rpt.lneKigyo15.Y2 = 530
+        rpt.lneKigyo16.Y2 = 530
+        rpt.lneKigyo17.Y2 = 530
+        rpt.lneKigyoKizonBottom.Y1 = 525
+        rpt.lneKigyoKizonBottom.Y2 = 525
+        rpt.lneKigyoKizon1.Y2 = 530
+        rpt.lneKigyoKizon2.Y2 = 530
+        rpt.lneKigyoKizon3.Y2 = 530
+        rpt.lneKigyoKizon4.Y2 = 530
+        rpt.lneKigyoKizon5.Y2 = 530
+        rpt.lneKigyoKizon6.Y2 = 530
+        rpt.lneKigyoKizon7.Y2 = 530
+        rpt.lneKigyoKizon8.Y2 = 530
+        rpt.lneKigyoKizon9.Y2 = 530
+        rpt.lneKigyoKizon10.Y2 = 530
+        rpt.lneKigyoKizon11.Y2 = 530
+        rpt.lneKigyoKizon12.Y2 = 530
+        rpt.lneKigyoKizon13.Y2 = 530
+        rpt.lneKigyoKizon14.Y2 = 530
+        rpt.lneKigyoKizon15.Y2 = 530
+        rpt.lneKigyoKizon16.Y2 = 530
+        rpt.lneKigyoKizon17.Y2 = 530
+        rpt.lneGokeiTop.Y1 = 5
+        rpt.lneGokeiTop.Y2 = 5
+        rpt.lneGokeiBottom.Y1 = 520
+        rpt.lneGokeiBottom.Y2 = 520
+        rpt.lneGokei1.Y2 = 525
+        rpt.lneGokei2.Y2 = 525
+        rpt.lneGokei3.Y2 = 525
+        rpt.lneGokei4.Y2 = 525
+        rpt.lneGokei5.Y2 = 525
+        rpt.lneGokei6.Y2 = 525
+        rpt.lneGokei7.Y2 = 525
+        rpt.lneGokei8.Y2 = 525
+        rpt.lneGokei9.Y2 = 525
+        rpt.lneGokei10.Y2 = 525
+        rpt.lneGokei11.Y2 = 525
+        rpt.lneGokei12.Y2 = 525
+        rpt.lneGokei13.Y2 = 525
+        rpt.lneGokei14.Y2 = 525
+        rpt.lneGokei15.Y2 = 525
+        rpt.lneGokei16.Y2 = 525
+        rpt.lneGokei17.Y2 = 525
+        rpt.lneGokei_KizonBottom.Y1 = 520
+        rpt.lneGokei_KizonBottom.Y2 = 520
+        rpt.lneGokei_Kizon1.Y2 = 525
+        rpt.lneGokei_Kizon2.Y2 = 525
+        rpt.lneGokei_Kizon3.Y2 = 525
+        rpt.lneGokei_Kizon4.Y2 = 525
+        rpt.lneGokei_Kizon5.Y2 = 525
+        rpt.lneGokei_Kizon6.Y2 = 525
+        rpt.lneGokei_Kizon7.Y2 = 525
+        rpt.lneGokei_Kizon8.Y2 = 525
+        rpt.lneGokei_Kizon9.Y2 = 525
+        rpt.lneGokei_Kizon10.Y2 = 525
+        rpt.lneGokei_Kizon11.Y2 = 525
+        rpt.lneGokei_Kizon12.Y2 = 525
+        rpt.lneGokei_Kizon13.Y2 = 525
+        rpt.lneGokei_Kizon14.Y2 = 525
+        rpt.lneGokei_Kizon15.Y2 = 525
+        rpt.lneGokei_Kizon16.Y2 = 525
+        rpt.lneGokei_Kizon17.Y2 = 525
+        rpt.shapeGfJyoken1.Top = 250
+        rpt.shapeGfJyoken_Kizon1.Top = 250
+        rpt.shapeGfGokei1.Top = 250
+        rpt.shapeGfGokei_Kizon1.Top = 250
+        rpt.shapeGfKigyo1.Top = 250
+        rpt.shapeGfKigyo_Kizon1.Top = 250
+    End If
+    '明細ﾍｯﾀﾞの指定
+
+    Select Case rpt.Fields("Sort").Value
+    Case 2
+        rpt.lblMeisaiHead.Caption = "［　地区別　］"
+    Case 3
+        rpt.lblMeisaiHead.Caption = "［　店舗別　］"
+        ' 店舗別の場合、ghJyoken、ghJyoken2、gfJyoken2、gfJyokenを無効化する
+
+        rpt.ghJyoken.DataField = "企業CD"
+        rpt.ghJyoken2.DataField = "企業CD"
+        rpt.ghJyoken.Visible = False
+        rpt.ghJyoken2.Visible = False
+        rpt.gfJyoken2.Visible = False
+        rpt.gfJyoken.Visible = False
+    Case Else
+        rpt.lblMeisaiHead.Caption = "［　業態別　］"
+    End Select
+    ' 合計非表示
+    If rpt.Fields("GokeiFlg").Value = 0 Then
+        rpt.gfGokei.Visible = False
+        rpt.gfGokei2.Visible = False
+    End If
+End Sub
+]]></Script>
+<PageSettings	LeftMargin="1000"
+	RightMargin="300"
+	TopMargin="1000"
+	BottomMargin="1000"
+	PaperSize="9"
+	PaperWidth="11911"
+	PaperHeight="16843"
+	Orientation="2"
+>
+</PageSettings>
+<StyleSheet>
+	<Style Name="Normal"
+	Value="font-family: ＭＳ Ｐゴシック; font-style: normal; font-variant: inherit; font-weight: normal; font-size: 10pt; font-size-adjust: inherit; font-stretch: inherit; color: rgb(0,0,0); background-color: rgb(255,255,255); background-image: inherit; background-repeat: inherit; background-attachment: inherit; background-x-position: inherit; background-y-position: inherit; opacity: inherit; word-spacing: inherit; letter-spacing: inherit; text-decoration: none; vertical-align: inherit; text-transform: inherit; text-align: inherit; text-indent: inherit; unicode-bidi: inherit; line-height: inherit; white-space: inherit; ddo-can-grow: inherit; ddo-can-shrink: inherit; ddo-char-set: 128; "
+	/>
+	<Style Name="Heading1"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 16pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading2"
+	Value="font-family: Times New Roman; font-style: italic; font-variant: inherit; font-weight: bold; font-size: 14pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading3"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 13pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading4"
+	/>
+</StyleSheet>
+<Sections>
+	<Section Type="PageHeader" Name="PageHeader"
+		Height="1650"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Line"
+		Name="linePageHeaderMid1"
+		X1="2965"
+		Y1="1087"
+		X2="15405"
+		Y2="1087"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="linePageHeaderMid2"
+		X1="0"
+		Y1="1358"
+		X2="15405"
+		Y2="1358"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="linePageHeaderBottom1"
+		X1="0"
+		Y1="1606"
+		X2="15405"
+		Y2="1606"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="linePageHeaderBottom2"
+		X1="0"
+		Y1="1642"
+		X2="15405"
+		Y2="1642"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="linePageHeader1"
+		X1="0"
+		Y1="1356"
+		X2="0"
+		Y2="1650"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="linePageHeader2"
+		X1="2965"
+		Y1="1085"
+		X2="2965"
+		Y2="1642"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="linePageHeader17"
+		X1="15405"
+		Y1="1085"
+		X2="15405"
+		Y2="1650"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line14"
+		X1="4016"
+		Y1="1358"
+		X2="4016"
+		Y2="1642"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line15"
+		X1="5091"
+		Y1="1358"
+		X2="5091"
+		Y2="1642"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line16"
+		X1="5669"
+		Y1="1358"
+		X2="5669"
+		Y2="1642"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line17"
+		X1="6520"
+		Y1="1358"
+		X2="6520"
+		Y2="1642"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line18"
+		X1="8185"
+		Y1="1358"
+		X2="8185"
+		Y2="1642"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line19"
+		X1="8965"
+		Y1="1358"
+		X2="8965"
+		Y2="1642"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line22"
+		X1="9555"
+		Y1="1358"
+		X2="9555"
+		Y2="1642"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line26"
+		X1="10500"
+		Y1="1358"
+		X2="10500"
+		Y2="1642"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line28"
+		X1="11433"
+		Y1="1358"
+		X2="11433"
+		Y2="1642"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line30"
+		X1="12000"
+		Y1="1358"
+		X2="12000"
+		Y2="1642"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line32"
+		X1="13110"
+		Y1="1358"
+		X2="13110"
+		Y2="1642"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line35"
+		X1="14799"
+		Y1="1358"
+		X2="14799"
+		Y2="1642"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line112"
+		X1="7583"
+		Y1="1358"
+		X2="7583"
+		Y2="1642"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line116"
+		X1="14232"
+		Y1="1358"
+		X2="14232"
+		Y2="1642"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label1"
+		Left="0"
+		Top="0"
+		Width="15360"
+		Height="495"
+		Caption="売上報告書"
+		ClassName="Normal"
+		Style="font-size: 18pt; font-style: italic; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblPrintDateTime"
+		Left="13453"
+		Top="0"
+		Width="1984"
+		Height="307"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblHead"
+		Left="980"
+		Top="815"
+		Width="9059"
+		Height="248"
+		Caption="ＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮ"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label31"
+		Left="709"
+		Top="815"
+		Width="236"
+		Height="248"
+		Caption="："
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label32"
+		Left="0"
+		Top="815"
+		Width="720"
+		Height="248"
+		Caption="対象日"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKigyoNm"
+		Left="9319"
+		Top="520"
+		Width="6094"
+		Height="260"
+		Caption="企業名(E)：99999999 ＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮ"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label5"
+		Left="0"
+		Top="1394"
+		Width="2988"
+		Height="177"
+		Caption="店　舗"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label6"
+		Left="2965"
+		Top="1394"
+		Width="1098"
+		Height="212"
+		Caption="売上予算"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label7"
+		Left="4063"
+		Top="1394"
+		Width="1004"
+		Height="212"
+		Caption="売上実績"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label8"
+		Left="5091"
+		Top="1394"
+		Width="602"
+		Height="212"
+		Caption="予算比"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label9"
+		Left="8185"
+		Top="1394"
+		Width="803"
+		Height="212"
+		Caption="客数"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label11"
+		Left="8965"
+		Top="1394"
+		Width="614"
+		Height="212"
+		Caption="客単価"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label16"
+		Left="5705"
+		Top="1394"
+		Width="862"
+		Height="212"
+		Caption="平均売上"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label17"
+		Left="6531"
+		Top="1394"
+		Width="1052"
+		Height="212"
+		Caption="前年実績"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label18"
+		Left="7618"
+		Top="1394"
+		Width="579"
+		Height="212"
+		Caption="前年比"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lbl予定労働H"
+		Left="9591"
+		Top="1394"
+		Width="885"
+		Height="212"
+		Caption="予定労働H"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label20"
+		Left="13134"
+		Top="1394"
+		Width="1122"
+		Height="212"
+		Caption="実績人時売上"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lbl予定人時売上"
+		Left="12000"
+		Top="1394"
+		Width="1146"
+		Height="212"
+		Caption="予定人時売上"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lbl回転率"
+		Left="14846"
+		Top="1394"
+		Width="544"
+		Height="212"
+		Caption="回転率"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMeisaiHeader"
+		Left="3425"
+		Top="1146"
+		Width="11953"
+		Height="177"
+		Caption="上段　：　日計　　下段　：　累計"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMeisaiHead"
+		Left="0"
+		Top="1146"
+		Width="2941"
+		Height="177"
+		Caption="[　業態別　]"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label33"
+		Left="10512"
+		Top="1394"
+		Width="933"
+		Height="177"
+		Caption="実働労働H"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lbl予算費_人時"
+		Left="14232"
+		Top="1394"
+		Width="603"
+		Height="212"
+		Caption="予算比"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label34"
+		Left="11450"
+		Top="1394"
+		Width="567"
+		Height="212"
+		Caption="予算比"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKigyolbl2"
+		Left="709"
+		Top="484"
+		Width="236"
+		Height="272"
+		Caption="："
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKigyoLbl"
+		Left="0"
+		Top="484"
+		Width="720"
+		Height="272"
+		Caption="企業名"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKigyoH"
+		DataField="企業名称"
+		Left="1937"
+		Top="496"
+		Width="4937"
+		Height="236"
+		Text="NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKigyoCdH"
+		DataField="企業CD"
+		Left="980"
+		Top="496"
+		Width="945"
+		Height="236"
+		Text="12345678"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); text-align: right; vertical-align: middle; "
+		>
+		</Control>
+	</Section>
+	<Section Type="GroupHeader" Name="ghGokei2"
+		Visible="0"
+		Height="0"
+		KeepTogether="-1"
+	>
+	</Section>
+	<Section Type="GroupHeader" Name="ghGokei"
+		Height="0"
+		GroupKeepTogether="1"
+		RepeatStyle="1"
+		KeepTogether="-1"
+	>
+	</Section>
+	<Section Type="GroupHeader" Name="ghKigyo2"
+		Visible="0"
+		Height="0"
+		DataField="企業CD"
+		RepeatStyle="1"
+		KeepTogether="-1"
+	>
+	</Section>
+	<Section Type="GroupHeader" Name="ghKigyo"
+		Visible="0"
+		Height="280"
+		DataField="企業CD"
+		RepeatStyle="1"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Shape"
+		Name="shapeGhKigyo"
+		Left="5"
+		Top="2"
+		Width="15395"
+		Height="288"
+		BackStyle="1"
+		BackColor="12632256"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lineGhKigyoBottom"
+		X1="0"
+		Y1="290"
+		X2="15405"
+		Y2="290"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lineGhKigyo1"
+		X1="0"
+		Y1="0"
+		X2="0"
+		Y2="295"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lineGhKigyo17"
+		X1="15405"
+		Y1="0"
+		X2="15405"
+		Y2="295"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKigyoNm"
+		DataField="企業名称"
+		Left="1972"
+		Top="0"
+		Width="5894"
+		Height="236"
+		Text="NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN"
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKigyoCD"
+		DataField="企業CD"
+		Left="980"
+		Top="0"
+		Width="922"
+		Height="236"
+		Text="12345678"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKigyoza"
+		Left="0"
+		Top="0"
+		Width="933"
+		Height="260"
+		Caption="企業名(R)"
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label4"
+		Left="874"
+		Top="0"
+		Width="189"
+		Height="283"
+		Caption="："
+		ClassName="Normal"
+		>
+		</Control>
+	</Section>
+	<Section Type="GroupHeader" Name="ghJyoken2"
+		Visible="0"
+		Height="0"
+		DataField="業態CD"
+		RepeatStyle="4"
+		KeepTogether="-1"
+	>
+	</Section>
+	<Section Type="GroupHeader" Name="ghJyoken"
+		Height="260"
+		DataField="業態CD"
+		RepeatStyle="1"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Line"
+		Name="lineGhJyokenBottom"
+		X1="0"
+		Y1="255"
+		X2="15405"
+		Y2="255"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lineGhJyoken1"
+		X1="0"
+		Y1="0"
+		X2="0"
+		Y2="265"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lineGhJyoken2"
+		X1="2965"
+		Y1="0"
+		X2="2965"
+		Y2="265"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lineGhJyoken3"
+		X1="4016"
+		Y1="0"
+		X2="4016"
+		Y2="265"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lineGhJyoken4"
+		X1="5091"
+		Y1="0"
+		X2="5091"
+		Y2="265"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lineGhJyoken5"
+		X1="5669"
+		Y1="0"
+		X2="5669"
+		Y2="265"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lineGhJyoken6"
+		X1="6520"
+		Y1="0"
+		X2="6520"
+		Y2="265"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lineGhJyoken7"
+		X1="7583"
+		Y1="0"
+		X2="7583"
+		Y2="265"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lineGhJyoken8"
+		X1="8185"
+		Y1="0"
+		X2="8185"
+		Y2="265"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lineGhJyoken9"
+		X1="8965"
+		Y1="0"
+		X2="8965"
+		Y2="265"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lineGhJyoken10"
+		X1="9555"
+		Y1="0"
+		X2="9555"
+		Y2="265"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lineGhJyoken11"
+		X1="10500"
+		Y1="0"
+		X2="10500"
+		Y2="265"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lineGhJyoken12"
+		X1="11433"
+		Y1="0"
+		X2="11433"
+		Y2="265"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lineGhJyoken13"
+		X1="12000"
+		Y1="0"
+		X2="12000"
+		Y2="265"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lineGhJyoken14"
+		X1="13110"
+		Y1="0"
+		X2="13110"
+		Y2="265"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lineGhJyoken15"
+		X1="14232"
+		Y1="0"
+		X2="14232"
+		Y2="265"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lineGhJyoken16"
+		X1="14799"
+		Y1="0"
+		X2="14799"
+		Y2="265"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lineGhJyoken17"
+		X1="15405"
+		Y1="0"
+		X2="15405"
+		Y2="265"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblSortNM"
+		Left="0"
+		Top="30"
+		Width="2450"
+		Height="201"
+		Caption="lblSortNM"
+		ClassName="Normal"
+		Style="font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidGyotaiNm"
+		DataField="業態名称"
+		Left="1800"
+		Top="30"
+		Width="1000"
+		Height="200"
+		Visible="0"
+		Text="hidGyotaiNm"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		ClassName="Normal"
+		Style="background-color: rgb(255,255,255); font-size: 8.5pt; text-align: left; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidGyotaiCd"
+		DataField="業態CD"
+		Left="850"
+		Top="30"
+		Width="950"
+		Height="200"
+		Visible="0"
+		Text="hidGyotaiCd"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		ClassName="Normal"
+		Style="background-color: rgb(255,255,255); font-size: 8.5pt; text-align: left; vertical-align: bottom; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+    rpt.lblSortNM.Caption = rpt.hidGyotaiCd.Text & " " & rpt.hidGyotaiNm.Text
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="Detail" Name="Detail"
+		Height="525"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Shape"
+		Name="Shape3"
+		Left="2965"
+		Top="250"
+		Width="12437"
+		Height="250"
+		BackStyle="1"
+		BackColor="14737632"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetailMid"
+		X1="2965"
+		Y1="250"
+		X2="15405"
+		Y2="250"
+		LineStyle="3"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetailBottom"
+		X1="0"
+		Y1="500"
+		X2="15402"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail1"
+		X1="0"
+		Y1="0"
+		X2="0"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail2"
+		X1="2965"
+		Y1="0"
+		X2="2965"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail3"
+		X1="4016"
+		Y1="0"
+		X2="4016"
+		Y2="496"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail4"
+		X1="5091"
+		Y1="0"
+		X2="5091"
+		Y2="496"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail5"
+		X1="5669"
+		Y1="0"
+		X2="5669"
+		Y2="496"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail6"
+		X1="6520"
+		Y1="0"
+		X2="6520"
+		Y2="496"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail7"
+		X1="7583"
+		Y1="0"
+		X2="7583"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail8"
+		X1="8185"
+		Y1="0"
+		X2="8185"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail9"
+		X1="8965"
+		Y1="0"
+		X2="8965"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail10"
+		X1="9555"
+		Y1="0"
+		X2="9555"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail11"
+		X1="10500"
+		Y1="0"
+		X2="10500"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail12"
+		X1="11433"
+		Y1="0"
+		X2="11433"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail13"
+		X1="12000"
+		Y1="0"
+		X2="12000"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail14"
+		X1="13110"
+		Y1="0"
+		X2="13110"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail15"
+		X1="14232"
+		Y1="0"
+		X2="14232"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail16"
+		X1="14799"
+		Y1="0"
+		X2="14799"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail17"
+		X1="15405"
+		Y1="0"
+		X2="15405"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYosan"
+		DataField="売上予算"
+		Left="2965"
+		Top="0"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYosanHiRui"
+		DataField="累計売上予算比"
+		Left="5140"
+		Top="260"
+		Width="530"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldHeikinRui"
+		DataField="累計平均売上"
+		Left="5660"
+		Top="260"
+		Width="885"
+		Height="240"
+		Text="99,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldZennenHi"
+		DataField="売上前年比"
+		Left="7660"
+		Top="0"
+		Width="540"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSeisanRui"
+		DataField="累計実績人事売上"
+		Left="13200"
+		Top="260"
+		Width="1000"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKaitenRui"
+		DataField="累計回転率"
+		Left="14811"
+		Top="260"
+		Width="600"
+		Height="240"
+		Text="99.999"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYosanHi"
+		DataField="売上予算比"
+		Left="5140"
+		Top="0"
+		Width="530"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldJisseki"
+		DataField="売上実績"
+		Left="4030"
+		Top="0"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKyakusu"
+		DataField="客数"
+		Left="8230"
+		Top="0"
+		Width="760"
+		Height="240"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKyakutanka"
+		DataField="客単価"
+		Left="8946"
+		Top="0"
+		Width="635"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSeisan"
+		DataField="実績人事売上"
+		Left="13200"
+		Top="0"
+		Width="1000"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKaiten"
+		DataField="回転率"
+		Left="14811"
+		Top="0"
+		Width="602"
+		Height="240"
+		Text="99.999"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldJissekiRui"
+		DataField="累計売上実績"
+		Left="4030"
+		Top="260"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYosanRui"
+		DataField="累計売上予算"
+		Left="2965"
+		Top="260"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldZennen"
+		DataField="前年実績"
+		Left="6520"
+		Top="0"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKyakutankaRui"
+		DataField="累計客単価"
+		Left="8946"
+		Top="260"
+		Width="635"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKyakusuRui"
+		DataField="累計客数"
+		Left="8230"
+		Top="260"
+		Width="760"
+		Height="240"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.DataControl"
+		Name="AdoConn"
+		Left="47"
+		Top="720"
+		Width="473"
+		Height="485"
+		Visible="0"
+		LockType="1"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSouRoudou"
+		DataField="実労働時間"
+		Left="10520"
+		Top="0"
+		Width="921"
+		Height="240"
+		Text="999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSouRoudouRui"
+		DataField="実労働時間累計"
+		Left="10520"
+		Top="260"
+		Width="920"
+		Height="240"
+		Text="999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSeisanHi"
+		DataField="人時売上予算費"
+		Left="14232"
+		Top="0"
+		Width="591"
+		Height="240"
+		Text="999.9"
+		OutputFormat="#0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSeisanHiRui"
+		DataField="累計人時売上予算費"
+		Left="14232"
+		Top="260"
+		Width="591"
+		Height="240"
+		Text="999.9"
+		OutputFormat="#0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldHeikin"
+		DataField="平均売上"
+		Left="5660"
+		Top="0"
+		Width="885"
+		Height="240"
+		Text="99,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldZenennRui"
+		DataField="累計前年実績"
+		Left="6520"
+		Top="260"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldZennenHiRui"
+		DataField="累計売上前年比"
+		Left="7660"
+		Top="260"
+		Width="540"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYoteiKintai"
+		DataField="予定労働時間"
+		Left="9600"
+		Top="0"
+		Width="921"
+		Height="240"
+		Text="999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYoteiKintaiRui"
+		DataField="累計予定労働時間"
+		Left="9600"
+		Top="260"
+		Width="921"
+		Height="240"
+		Text="999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldRoudouHi"
+		DataField="労働予算比"
+		Left="11450"
+		Top="0"
+		Width="550"
+		Height="236"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldRoudouHiRui"
+		DataField="累計労働予算比"
+		Left="11450"
+		Top="260"
+		Width="550"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYoteiSeisanRui"
+		DataField="累計予定人時売上"
+		Left="12094"
+		Top="260"
+		Width="1004"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYoteiSeisan"
+		DataField="予定人時売上"
+		Left="12094"
+		Top="0"
+		Width="1004"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblShinKbn"
+		Left="106"
+		Top="0"
+		Width="130"
+		Height="260"
+		Caption="*"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblTenpoData"
+		Left="1394"
+		Top="272"
+		Width="248"
+		Height="248"
+		Caption="～"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtNewFlg"
+		DataField="新店ﾌﾗｸﾞ"
+		Left="15413"
+		Top="0"
+		Width="307"
+		Height="236"
+		Visible="0"
+		Text="99.999"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidZenDispKbn"
+		DataField="ZenDispKbn"
+		Left="6520"
+		Top="567"
+		Width="1134"
+		Height="283"
+		Visible="0"
+		Text="hidZenDispKbn"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: left; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidKizonKbn"
+		DataField="KizonKbn"
+		Left="7795"
+		Top="567"
+		Width="1134"
+		Height="283"
+		Visible="0"
+		Text="hidKizonKbn"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: left; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidGokeiFlg"
+		DataField="GokeiFlg"
+		Left="9071"
+		Top="567"
+		Width="1134"
+		Height="283"
+		Visible="0"
+		Text="hidGokeiFlg"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: left; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoDataF"
+		DataField="開始日"
+		Left="106"
+		Top="260"
+		Width="1347"
+		Height="248"
+		Text="9999年99月99日"
+		Multiline="0"
+		CanGrow="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoDataT"
+		DataField="終了日"
+		Left="1606"
+		Top="250"
+		Width="1347"
+		Height="248"
+		Text="9999年99月99日"
+		Multiline="0"
+		CanGrow="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoNM"
+		DataField="店舗名称"
+		Left="661"
+		Top="0"
+		Width="2292"
+		Height="260"
+		Text="ＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮ"
+		Multiline="0"
+		CanGrow="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenCd"
+		DataField="店舗CD"
+		Left="142"
+		Top="0"
+		Width="519"
+		Height="260"
+		Text="9999"
+		OutputFormat="0"
+		CanGrow="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShitei"
+		DataField="Shitei"
+		Left="2268"
+		Top="600"
+		Width="708"
+		Height="283"
+		Visible="0"
+		Text="hidShitei"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: left; vertical-align: bottom; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+Dim xTenpoDataF
+Dim xTenpoDataT
+    If rpt.hidZenDispKbn.Text = 0 Then  '前年表示
+        rpt.fldZennen.Visible = False
+        rpt.fldZennenHi.Visible = False
+    Else
+        rpt.fldZennen.Visible = True
+        rpt.fldZennenHi.Visible = True
+    End If
+    If rpt.txtNewFlg.Text = 1 Then
+        rpt.lblShinKbn.Visible = True
+        xTenpoDataF = rpt.txtTenpoDataF.Text
+        xTenpoDataT = rpt.txtTenpoDataT.Text
+        if xTenpoDataF <> "" then
+            rpt.txtTenpoDataF.Text = FormatDateTime(xTenpoDataF , vbLongDate)
+        end if
+        if xTenpoDataT <> "" then
+            rpt.txtTenpoDataT.Text = FormatDateTime(xTenpoDataT , vbLongDate)
+        end if
+        rpt.lblTenpoData.Caption = "～"
+    Else
+        rpt.lblShinKbn.Visible = False
+        rpt.txtTenpoDataF.Text = ""
+        rpt.txtTenpoDataT.Text = ""
+        rpt.lblTenpoData.Caption = ""
+    End If
+    If rpt.hidShitei.Text = 1 Then
+        '累計非表示
+        rpt.txtTenpoDataF.Visible = False
+        rpt.txtTenpoDataT.Visible = False
+        rpt.lblTenpoData.Visible = False
+        rpt.fldYosanRui.Visible = False
+        rpt.fldJissekiRui.Visible = False
+        rpt.fldYosanHiRui.Visible = False
+        rpt.fldHeikinRui.Visible = False
+        rpt.fldZenennRui.Visible = False
+        rpt.fldZennenHiRui.Visible = False
+        rpt.fldKyakusuRui.Visible = False
+        rpt.fldKyakutankaRui.Visible = False
+        rpt.fldYoteiKintaiRui.Visible = False
+        rpt.fldSouRoudouRui.Visible = False
+        rpt.fldRoudouHiRui.Visible = False
+        rpt.fldYoteiSeisanRui.Visible = False
+        rpt.fldSeisanRui.Visible = False
+        rpt.fldSeisanHiRui.Visible = False
+        rpt.fldKaitenRui.Visible = False
+        rpt.Shape3.Visible = False
+        rpt.Detail.height = 260
+    End If
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfJyoken"
+		Height="525"
+		BackColor="14737632"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Shape"
+		Name="shapeGfJyoken1"
+		Left="2965"
+		Top="250"
+		Width="12437"
+		Height="270"
+		BackStyle="1"
+		BackColor="14737632"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="shapeGfJyoken2"
+		Left="5"
+		Top="5"
+		Width="2955"
+		Height="515"
+		BackStyle="1"
+		BackColor="14737632"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lineGfJyokenTop"
+		X1="0"
+		Y1="5"
+		X2="15402"
+		Y2="5"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lineGfJyokenMid"
+		X1="2965"
+		Y1="250"
+		X2="15405"
+		Y2="250"
+		LineStyle="3"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lineGfJyokenBottom"
+		X1="0"
+		Y1="525"
+		X2="15402"
+		Y2="525"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo1"
+		X1="0"
+		Y1="0"
+		X2="0"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo2"
+		X1="2965"
+		Y1="0"
+		X2="2965"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo3"
+		X1="4016"
+		Y1="0"
+		X2="4016"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo4"
+		X1="5091"
+		Y1="0"
+		X2="5091"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo5"
+		X1="5669"
+		Y1="0"
+		X2="5669"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo6"
+		X1="6520"
+		Y1="0"
+		X2="6520"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo7"
+		X1="7583"
+		Y1="0"
+		X2="7583"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo8"
+		X1="8185"
+		Y1="0"
+		X2="8185"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo9"
+		X1="8965"
+		Y1="0"
+		X2="8965"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo10"
+		X1="9555"
+		Y1="0"
+		X2="9555"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo11"
+		X1="10500"
+		Y1="0"
+		X2="10500"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo12"
+		X1="11433"
+		Y1="0"
+		X2="11433"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo13"
+		X1="12000"
+		Y1="0"
+		X2="12000"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo14"
+		X1="13110"
+		Y1="0"
+		X2="13110"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo15"
+		X1="14232"
+		Y1="0"
+		X2="14232"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo16"
+		X1="14799"
+		Y1="0"
+		X2="14799"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo17"
+		X1="15405"
+		Y1="0"
+		X2="15405"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYosanKei"
+		DataField="売上予算合計"
+		Left="2965"
+		Top="0"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYosanHiRuiKei"
+		DataField="累計売上予算比合計"
+		Left="5140"
+		Top="272"
+		Width="530"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldHeikinRuiKei"
+		DataField="累計平均売上合計"
+		Left="5660"
+		Top="260"
+		Width="885"
+		Height="240"
+		Text="99,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldZennenHiKei"
+		DataField="売上前年比合計"
+		Left="7660"
+		Top="0"
+		Width="540"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSeisanRuiKei"
+		DataField="累計実績人事売上合計"
+		Left="13200"
+		Top="236"
+		Width="1000"
+		Height="240"
+		Text="999,999"
+		OutputFormat="#,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKaitenRuiKei"
+		DataField="累計回転率合計"
+		Left="14811"
+		Top="272"
+		Width="602"
+		Height="240"
+		Text="99.999"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYosanHiKei"
+		DataField="売上予算比合計"
+		Left="5140"
+		Top="0"
+		Width="530"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldJissekiKei"
+		DataField="売上実績合計"
+		Left="4030"
+		Top="0"
+		Width="1087"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKyakusuKei"
+		DataField="客数合計"
+		Left="8230"
+		Top="0"
+		Width="760"
+		Height="240"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKyakutankaKei"
+		DataField="客単価合計"
+		Left="8946"
+		Top="0"
+		Width="635"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSeisanKei"
+		DataField="実績人事売上合計"
+		Left="13200"
+		Top="0"
+		Width="1000"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKaitenKei"
+		DataField="回転率合計"
+		Left="14811"
+		Top="0"
+		Width="602"
+		Height="240"
+		Text="99.999"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldJissekiRuiKei"
+		DataField="累計売上実績合計"
+		Left="4030"
+		Top="272"
+		Width="1087"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYosanRuiKei"
+		DataField="累計売上予算合計"
+		Left="2965"
+		Top="272"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldZennenKei"
+		DataField="前年実績合計"
+		Left="6520"
+		Top="0"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKyakutankaRuiKei"
+		DataField="累計客単価合計"
+		Left="8946"
+		Top="272"
+		Width="635"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKyakusuRuiKei"
+		DataField="累計客数合計"
+		Left="8230"
+		Top="272"
+		Width="760"
+		Height="240"
+		Text="9,999,999"
+		OutputFormat="#,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblSortGoukeiNM"
+		Left="0"
+		Top="0"
+		Width="2941"
+		Height="236"
+		Caption="WWWWWWWWWW 合計"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSouRoudouKei"
+		DataField="実労働時間合計"
+		Left="10520"
+		Top="0"
+		Width="920"
+		Height="240"
+		Text="999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSouRoudouRuiKei"
+		DataField="累計実労働時間合計"
+		Left="10520"
+		Top="272"
+		Width="920"
+		Height="240"
+		Text="999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldHeikinKei"
+		DataField="平均売上合計"
+		Left="5660"
+		Top="0"
+		Width="885"
+		Height="240"
+		Text="99,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldZenennRuiKei"
+		DataField="累計前年実績合計"
+		Left="6520"
+		Top="260"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldZennenHiRuiKei"
+		DataField="累計売上前年比合計"
+		Left="7660"
+		Top="260"
+		Width="540"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYoteiKintaiKei"
+		DataField="予定労働時間合計"
+		Left="9600"
+		Top="0"
+		Width="921"
+		Height="240"
+		Text="999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYoteiKintaiRuiKei"
+		DataField="累計予定労働時間合計"
+		Left="9600"
+		Top="272"
+		Width="921"
+		Height="240"
+		Text="999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldRoudouHiKei"
+		DataField="労働予算比合計"
+		Left="11450"
+		Top="0"
+		Width="550"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldRoudouHiRuiKei"
+		DataField="累計労働予算比合計"
+		Left="11450"
+		Top="260"
+		Width="550"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYoteiSeisanRuiKei"
+		DataField="累計予定人時売上合計"
+		Left="12094"
+		Top="236"
+		Width="1004"
+		Height="240"
+		Text="999,999"
+		OutputFormat="#,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYoteiSeisanKei"
+		DataField="予定人時売上合計"
+		Left="12094"
+		Top="0"
+		Width="1004"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSeisanHiKei"
+		DataField="人時売上予算費合計"
+		Left="14232"
+		Top="0"
+		Width="591"
+		Height="240"
+		Text="999.9"
+		OutputFormat="#0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSeisanHiRuiKei"
+		DataField="累計人時売上予算費合計"
+		Left="14232"
+		Top="260"
+		Width="591"
+		Height="240"
+		Text="999.9"
+		OutputFormat="#0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKensuuKei"
+		DataField="件数合計"
+		Left="5811"
+		Top="567"
+		Width="709"
+		Height="283"
+		Visible="0"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKensuuRuiKei"
+		DataField="累計件数合計"
+		Left="5811"
+		Top="850"
+		Width="709"
+		Height="284"
+		Visible="0"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKensuuSekisuuKei"
+		DataField="件数ｘ席数合計"
+		Left="14740"
+		Top="567"
+		Width="709"
+		Height="283"
+		Visible="0"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKensuuSekisuuRuiKei"
+		DataField="件数累計ｘ席数合計"
+		Left="14740"
+		Top="850"
+		Width="709"
+		Height="284"
+		Visible="0"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+    If rpt.hidZenDispKbn.Text = 0 Then  '前年表示
+        rpt.fldZennenHiKei.Visible = False
+        rpt.fldZennenKei.Visible = False
+    Else
+        rpt.fldZennenHiKei.Visible = True
+        rpt.fldZennenKei.Visible = True
+    End If
+    '合計表示
+    rpt.lblSortGoukeiNM.Caption = Left(rpt.hidGyotaiNm.Text, 8) & " 合計"
+    If rpt.hidShitei.Text = 1 Then
+        '累計非表示
+        rpt.fldYosanRuiKei.Visible = False
+        rpt.fldJissekiRuiKei.Visible = False
+        rpt.fldYosanHiRuiKei.Visible = False
+        rpt.fldHeikinRuiKei.Visible = False
+        rpt.fldZenennRuiKei.Visible = False
+        rpt.fldZennenHiRuiKei.Visible = False
+        rpt.fldKyakusuRuiKei.Visible = False
+        rpt.fldKyakutankaRuiKei.Visible = False
+        rpt.fldYoteiKintaiRuiKei.Visible = False
+        rpt.fldSouRoudouRuiKei.Visible = False
+        rpt.fldRoudouHiRuiKei.Visible = False
+        rpt.fldYoteiSeisanRuiKei.Visible = False
+        rpt.fldSeisanRuiKei.Visible = False
+        rpt.fldSeisanHiRuiKei.Visible = False
+        rpt.fldKaitenRuiKei.Visible = False
+        rpt.shapeGfJyoken1.Height = 250
+        rpt.shapeGfJyoken2.Height = 250
+        rpt.gfJyoken.Height = 260
+    End If
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfJyoken2"
+		Height="525"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Shape"
+		Name="shapeGfJyoken_Kizon1"
+		Left="2965"
+		Top="250"
+		Width="12437"
+		Height="250"
+		BackStyle="1"
+		BackColor="14737632"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="shapeGfJyoken_Kizon2"
+		Left="5"
+		Top="5"
+		Width="2955"
+		Height="515"
+		BackStyle="1"
+		BackColor="14737632"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo_KizonMid"
+		X1="2965"
+		Y1="250"
+		X2="15405"
+		Y2="250"
+		LineStyle="3"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo_KizonBottom"
+		X1="0"
+		Y1="490"
+		X2="15402"
+		Y2="490"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo_Kizon1"
+		X1="0"
+		Y1="0"
+		X2="0"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo_Kizon2"
+		X1="2965"
+		Y1="0"
+		X2="2965"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo_Kizon3"
+		X1="4016"
+		Y1="0"
+		X2="4016"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo_Kizon4"
+		X1="5091"
+		Y1="0"
+		X2="5091"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo_Kizon5"
+		X1="5669"
+		Y1="0"
+		X2="5669"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo_Kizon6"
+		X1="6520"
+		Y1="0"
+		X2="6520"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo_Kizon7"
+		X1="7583"
+		Y1="0"
+		X2="7583"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo_Kizon8"
+		X1="8185"
+		Y1="0"
+		X2="8185"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo_Kizon9"
+		X1="8965"
+		Y1="0"
+		X2="8965"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo_Kizon10"
+		X1="9555"
+		Y1="0"
+		X2="9555"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo_Kizon11"
+		X1="10500"
+		Y1="0"
+		X2="10500"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo_Kizon12"
+		X1="11433"
+		Y1="0"
+		X2="11433"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo_Kizon13"
+		X1="12000"
+		Y1="0"
+		X2="12000"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo_Kizon14"
+		X1="13110"
+		Y1="0"
+		X2="13110"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo_Kizon15"
+		X1="14232"
+		Y1="0"
+		X2="14232"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo_Kizon16"
+		X1="14799"
+		Y1="0"
+		X2="14799"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGyo_Kizon17"
+		X1="15405"
+		Y1="0"
+		X2="15405"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYosan_Kizon"
+		DataField="既存売上予算合計"
+		Left="2965"
+		Top="0"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYosanHiRui_Kizon"
+		DataField="既存累計売上予算比合計"
+		Left="5140"
+		Top="272"
+		Width="530"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldHeikinRui_Kizon"
+		DataField="既存累計平均売上合計"
+		Left="5660"
+		Top="260"
+		Width="885"
+		Height="240"
+		Text="99,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldZennenHi_Kizon"
+		DataField="既存売上前年比合計"
+		Left="7660"
+		Top="0"
+		Width="540"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSeisanRui_Kizon"
+		DataField="既存累計実績人事売上合計"
+		Left="13193"
+		Top="236"
+		Width="1004"
+		Height="248"
+		Text="999,999"
+		OutputFormat="#,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKaitenRui_Kizon"
+		DataField="既存累計回転率合計"
+		Left="14811"
+		Top="272"
+		Width="602"
+		Height="240"
+		Text="99.999"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYosanHi_Kizon"
+		DataField="既存売上予算比合計"
+		Left="5140"
+		Top="0"
+		Width="530"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldJisseki_Kizon"
+		DataField="既存売上実績合計"
+		Left="4030"
+		Top="0"
+		Width="1087"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKyakusu_Kizon"
+		DataField="既存客数合計"
+		Left="8230"
+		Top="0"
+		Width="760"
+		Height="240"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKyakutanka_Kizon"
+		DataField="既存客単価合計"
+		Left="8946"
+		Top="0"
+		Width="635"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSeisan_Kizon"
+		DataField="既存実績人事売上合計"
+		Left="13200"
+		Top="0"
+		Width="1000"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKaiten_Kizon"
+		DataField="既存回転率合計"
+		Left="14811"
+		Top="0"
+		Width="602"
+		Height="240"
+		Text="99.999"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldJissekiRui_Kizon"
+		DataField="既存累計売上実績合計"
+		Left="4030"
+		Top="272"
+		Width="1087"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYosanRui_Kizon"
+		DataField="既存累計売上予算合計"
+		Left="2965"
+		Top="272"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldZennen_Kizon"
+		DataField="既存前年実績合計"
+		Left="6520"
+		Top="0"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKyakutankaRui_Kizon"
+		DataField="既存累計客単価合計"
+		Left="8946"
+		Top="272"
+		Width="635"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKyakusuRui_Kizon"
+		DataField="既存累計客数合計"
+		Left="8230"
+		Top="272"
+		Width="760"
+		Height="240"
+		Text="9,999,999"
+		OutputFormat="#,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="LblOldJyoken"
+		Left="0"
+		Top="0"
+		Width="2941"
+		Height="236"
+		Caption="WWWWWWWWWW 合計(既存店)"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSouRoudou_Kizon"
+		DataField="既存実労働時間合計"
+		Left="10520"
+		Top="0"
+		Width="920"
+		Height="240"
+		Text="999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSouRoudouRui_Kizon"
+		DataField="既存累計実労働時間合計"
+		Left="10520"
+		Top="272"
+		Width="920"
+		Height="240"
+		Text="999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldHeikin_Kizon"
+		DataField="既存平均売上合計"
+		Left="5660"
+		Top="0"
+		Width="885"
+		Height="240"
+		Text="99,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldZenennRui_Kizon"
+		DataField="既存累計前年実績合計"
+		Left="6520"
+		Top="260"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldZennenHiRui_Kizon"
+		DataField="既存累計売上前年比合計"
+		Left="7660"
+		Top="260"
+		Width="540"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYoteiKintai_Kizon"
+		DataField="既存予定労働時間合計"
+		Left="9600"
+		Top="0"
+		Width="921"
+		Height="240"
+		Text="999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYoteiKintaiRui_Kizon"
+		DataField="既存累計予定労働時間合計"
+		Left="9600"
+		Top="272"
+		Width="921"
+		Height="240"
+		Text="999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldRoudouHi_Kizon"
+		DataField="既存労働予算比合計"
+		Left="11450"
+		Top="0"
+		Width="550"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldRoudouHiRui_Kizon"
+		DataField="既存累計労働予算比合計"
+		Left="11450"
+		Top="260"
+		Width="550"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYoteiSeisanRui_Kizon"
+		DataField="既存累計予定人時売上合計"
+		Left="12094"
+		Top="236"
+		Width="1004"
+		Height="240"
+		Text="999,999"
+		OutputFormat="#,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYoteiSeisan_Kizon"
+		DataField="既存累計予定人時売上合計"
+		Left="12094"
+		Top="0"
+		Width="1004"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSeisanHi_Kizon"
+		DataField="既存人時売上予算費合計"
+		Left="14232"
+		Top="0"
+		Width="591"
+		Height="240"
+		Text="999.9"
+		OutputFormat="#0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSeisanHiRui_Kizon"
+		DataField="既存累計人時売上予算費合計"
+		Left="14232"
+		Top="260"
+		Width="591"
+		Height="240"
+		Text="999.9"
+		OutputFormat="#0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label38"
+		Left="2700"
+		Top="12"
+		Width="272"
+		Height="189"
+		Caption="注)"
+		ClassName="Normal"
+		Style="font-size: 7pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtNewGFlg"
+		DataField="新店ﾌﾗｸﾞ"
+		Left="15425"
+		Top="0"
+		Width="307"
+		Height="236"
+		Visible="0"
+		Text="99.999"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghJyoken2"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKensuu_Kizon"
+		DataField="既存件数合計"
+		Left="5811"
+		Top="567"
+		Width="709"
+		Height="283"
+		Visible="0"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKensuuRui_Kizon"
+		DataField="既存累計件数合計"
+		Left="5811"
+		Top="850"
+		Width="709"
+		Height="284"
+		Visible="0"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKensuuSekisuu_Kizon"
+		DataField="既存件数ｘ席数合計"
+		Left="14740"
+		Top="567"
+		Width="709"
+		Height="283"
+		Visible="0"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKensuuSekisuuRui_Kizon"
+		DataField="既存累計件数ｘ席数合計"
+		Left="14740"
+		Top="850"
+		Width="709"
+		Height="284"
+		Visible="0"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidSort"
+		DataField="Sort"
+		Left="1417"
+		Top="250"
+		Width="1134"
+		Height="284"
+		Visible="0"
+		Text="hidSort"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: left; vertical-align: bottom; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+    If rpt.txtNewGFlg.Text = 0 Or rpt.hidKizonKbn.Text = 0 Or rpt.hidZenDispKbn.Text = 0 Or rpt.hidSort.Text = 3 Then
+        rpt.gfJyoken2.Visible = False
+    Else
+        rpt.gfJyoken2.Visible = True
+    End If
+    '合計表示
+    rpt.LblOldJyoken.Caption = Left(rpt.hidGyotaiNm.Text, 8) & " 合計(既存店)"
+    If rpt.hidShitei.Text = 1 Then
+        '累計非表示
+        rpt.fldYosanRui_Kizon.Visible = False
+        rpt.fldJissekiRui_Kizon.Visible = False
+        rpt.fldYosanHiRui_Kizon.Visible = False
+        rpt.fldHeikinRui_Kizon.Visible = False
+        rpt.fldZenennRui_Kizon.Visible = False
+        rpt.fldZennenHiRui_Kizon.Visible = False
+        rpt.fldKyakusuRui_Kizon.Visible = False
+        rpt.fldKyakutankaRui_Kizon.Visible = False
+        rpt.fldYoteiKintaiRui_Kizon.Visible = False
+        rpt.fldSouRoudouRui_Kizon.Visible = False
+        rpt.fldRoudouHiRui_Kizon.Visible = False
+        rpt.fldYoteiSeisanRui_Kizon.Visible = False
+        rpt.fldSeisanRui_Kizon.Visible = False
+        rpt.fldSeisanHiRui_Kizon.Visible = False
+        rpt.fldKaitenRui_Kizon.Visible = False
+        rpt.shapeGfJyoken_Kizon1.Height = 250
+        rpt.shapeGfJyoken_Kizon2.Height = 250
+        rpt.gfJyoken2.Height = 260
+    End If
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfKigyo"
+		Height="510"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Shape"
+		Name="shapeGfKigyo1"
+		Left="2965"
+		Top="250"
+		Width="12437"
+		Height="270"
+		BackStyle="1"
+		BackColor="14737632"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="shapeGfKigyo2"
+		Left="5"
+		Top="5"
+		Width="2955"
+		Height="515"
+		BackStyle="1"
+		BackColor="14737632"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyoTop"
+		X1="0"
+		Y1="5"
+		X2="15402"
+		Y2="5"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyoMid"
+		X1="2965"
+		Y1="250"
+		X2="15405"
+		Y2="250"
+		LineStyle="3"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyoBottom"
+		X1="0"
+		Y1="520"
+		X2="15402"
+		Y2="520"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyo1"
+		X1="0"
+		Y1="0"
+		X2="0"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyo2"
+		X1="2965"
+		Y1="0"
+		X2="2965"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyo3"
+		X1="4016"
+		Y1="0"
+		X2="4016"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyo4"
+		X1="5091"
+		Y1="0"
+		X2="5091"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyo5"
+		X1="5669"
+		Y1="0"
+		X2="5669"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyo6"
+		X1="6520"
+		Y1="0"
+		X2="6520"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyo7"
+		X1="7583"
+		Y1="0"
+		X2="7583"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyo8"
+		X1="8185"
+		Y1="0"
+		X2="8185"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyo9"
+		X1="8965"
+		Y1="0"
+		X2="8965"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyo10"
+		X1="9555"
+		Y1="0"
+		X2="9555"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyo11"
+		X1="10500"
+		Y1="0"
+		X2="10500"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyo12"
+		X1="11433"
+		Y1="0"
+		X2="11433"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyo13"
+		X1="12000"
+		Y1="0"
+		X2="12000"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyo14"
+		X1="13110"
+		Y1="0"
+		X2="13110"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyo15"
+		X1="14232"
+		Y1="0"
+		X2="14232"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyo16"
+		X1="14799"
+		Y1="0"
+		X2="14799"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyo17"
+		X1="15405"
+		Y1="0"
+		X2="15405"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKYosanKei"
+		DataField="売上予算企業合計"
+		Left="2965"
+		Top="0"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKYosanHiRuiKei"
+		DataField="累計売上予算比企業合計"
+		Left="5140"
+		Top="272"
+		Width="530"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKHeikinRuiKei"
+		DataField="累計平均売上企業合計"
+		Left="5660"
+		Top="260"
+		Width="885"
+		Height="240"
+		Text="99,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKZennenHiKei"
+		DataField="売上前年比企業合計"
+		Left="7660"
+		Top="0"
+		Width="540"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKSeisanRuiKei"
+		DataField="累計実績人事売上企業合計"
+		Left="13200"
+		Top="236"
+		Width="1000"
+		Height="240"
+		Text="999,999"
+		OutputFormat="#,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKKaitenRuiKei"
+		DataField="累計回転率企業合計"
+		Left="14811"
+		Top="272"
+		Width="602"
+		Height="240"
+		Text="99.999"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKYosanHiKei"
+		DataField="売上予算比企業合計"
+		Left="5140"
+		Top="0"
+		Width="530"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKJissekiKei"
+		DataField="売上実績企業合計"
+		Left="4030"
+		Top="0"
+		Width="1087"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKKyakusuKei"
+		DataField="客数企業合計"
+		Left="8230"
+		Top="0"
+		Width="760"
+		Height="240"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKKyakutankaKei"
+		DataField="客単価企業合計"
+		Left="8946"
+		Top="0"
+		Width="635"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKSeisanKei"
+		DataField="実績人事売上企業合計"
+		Left="13200"
+		Top="0"
+		Width="1000"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKKaitenKei"
+		DataField="回転率企業合計"
+		Left="14811"
+		Top="0"
+		Width="602"
+		Height="240"
+		Text="99.999"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKJissekiRuiKei"
+		DataField="累計売上実績企業合計"
+		Left="4030"
+		Top="272"
+		Width="1087"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKYosanRuiKei"
+		DataField="累計売上予算企業合計"
+		Left="2965"
+		Top="272"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKZennenKei"
+		DataField="前年実績企業合計"
+		Left="6520"
+		Top="0"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKKyakutankaRuiKei"
+		DataField="累計客単価企業合計"
+		Left="8946"
+		Top="272"
+		Width="635"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKKyakusuRuiKei"
+		DataField="累計客数企業合計"
+		Left="8230"
+		Top="272"
+		Width="760"
+		Height="240"
+		Text="9,999,999"
+		OutputFormat="#,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKSortGoukeiNM"
+		Left="2480"
+		Top="0"
+		Width="237"
+		Height="248"
+		Caption="計"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKHeikinKei"
+		DataField="平均売上企業合計"
+		Left="5660"
+		Top="0"
+		Width="885"
+		Height="240"
+		Text="99,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKZenennRuiKei"
+		DataField="累計前年実績企業合計"
+		Left="6520"
+		Top="260"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKZennenHiRuiKei"
+		DataField="累計売上前年比企業合計"
+		Left="7660"
+		Top="260"
+		Width="540"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKYoteiKintaiKei"
+		DataField="予定労働時間企業合計"
+		Left="9600"
+		Top="0"
+		Width="921"
+		Height="240"
+		Text="999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKYoteiKintaiRuiKei"
+		DataField="累計予定労働時間企業合計"
+		Left="9600"
+		Top="272"
+		Width="921"
+		Height="240"
+		Text="999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKRoudouHiKei"
+		DataField="労働予算比企業合計"
+		Left="11450"
+		Top="0"
+		Width="550"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKRoudouHiRuiKei"
+		DataField="累計労働予算比企業合計"
+		Left="11450"
+		Top="260"
+		Width="550"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKYoteiSeisanRuiKei"
+		DataField="累計予定人時売上企業合計"
+		Left="12094"
+		Top="236"
+		Width="1004"
+		Height="240"
+		Text="999,999"
+		OutputFormat="#,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKYoteiSeisanKei"
+		DataField="予定人時売上企業合計"
+		Left="12094"
+		Top="0"
+		Width="1004"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKSeisanHiKei"
+		DataField="人時売上予算費企業合計"
+		Left="14232"
+		Top="0"
+		Width="591"
+		Height="240"
+		Text="999.9"
+		OutputFormat="#0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKSeisanHiRuiKei"
+		DataField="累計人時売上予算費企業合計"
+		Left="14232"
+		Top="260"
+		Width="591"
+		Height="240"
+		Text="999.9"
+		OutputFormat="#0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field1"
+		DataField="企業名称"
+		Left="0"
+		Top="12"
+		Width="2445"
+		Height="248"
+		Text="ＮＮＮＮＮＮＮＮＮＮ"
+		Multiline="0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKSouRoudouRuiKei"
+		DataField="累計実労働時間企業合計"
+		Left="10520"
+		Top="272"
+		Width="920"
+		Height="240"
+		Text="999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKSouRoudouKei"
+		DataField="実労働時間企業合計"
+		Left="10520"
+		Top="0"
+		Width="920"
+		Height="240"
+		Text="999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKKensuuKei"
+		DataField="件数企業合計"
+		Left="5811"
+		Top="567"
+		Width="709"
+		Height="283"
+		Visible="0"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKKensuuRuiKei"
+		DataField="累計件数企業合計"
+		Left="5811"
+		Top="850"
+		Width="709"
+		Height="284"
+		Visible="0"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKKensuuSekisuuKei"
+		DataField="件数ｘ席数企業合計"
+		Left="14740"
+		Top="567"
+		Width="709"
+		Height="283"
+		Visible="0"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKKensuuSekisuuRuiKei"
+		DataField="件数累計ｘ席数企業合計"
+		Left="14740"
+		Top="850"
+		Width="709"
+		Height="284"
+		Visible="0"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+    If rpt.hidZenDispKbn.Text = 0 Then  '前年表示
+        rpt.fldKZennenHiKei.Visible = False
+        rpt.fldKZennenKei.Visible = False
+    Else
+        rpt.fldKZennenHiKei.Visible = True
+        rpt.fldKZennenKei.Visible = True
+    End If
+    If rpt.hidShitei.Text = 1 Then
+        '累計非表示
+        rpt.fldKYosanRuiKei.Visible = False
+        rpt.fldKJissekiRuiKei.Visible = False
+        rpt.fldKYosanHiRuiKei.Visible = False
+        rpt.fldKHeikinRuiKei.Visible = False
+        rpt.fldKZenennRuiKei.Visible = False
+        rpt.fldKZennenHiRuiKei.Visible = False
+        rpt.fldKKyakusuRuiKei.Visible = False
+        rpt.fldKKyakutankaRuiKei.Visible = False
+        rpt.fldKYoteiKintaiRuiKei.Visible = False
+        rpt.fldKSouRoudouRuiKei.Visible = False
+        rpt.fldKRoudouHiRuiKei.Visible = False
+        rpt.fldKYoteiSeisanRuiKei.Visible = False
+        rpt.fldKSeisanRuiKei.Visible = False
+        rpt.fldKSeisanHiRuiKei.Visible = False
+        rpt.fldKKaitenRuiKei.Visible = False
+        rpt.shapeGfKigyo1.Height = 250
+        rpt.shapeGfKigyo2.Height = 250
+        rpt.gfKigyo.Height = 260
+    End If
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfKigyo2"
+		Height="525"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="fldKSouRoudou_Kizon"
+		DataField="既存実労働時間企業合計"
+		Left="10520"
+		Top="0"
+		Width="920"
+		Height="240"
+		Text="999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="shapeGfKigyo_Kizon1"
+		Left="2965"
+		Top="250"
+		Width="12437"
+		Height="270"
+		BackStyle="1"
+		BackColor="14737632"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="shapeGfKigyo_Kizon2"
+		Left="5"
+		Top="5"
+		Width="2955"
+		Height="515"
+		BackStyle="1"
+		BackColor="14737632"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyoKizonMid"
+		X1="2965"
+		Y1="265"
+		X2="15405"
+		Y2="265"
+		LineStyle="3"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyoKizonBottom"
+		X1="0"
+		Y1="500"
+		X2="15402"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyoKizon1"
+		X1="0"
+		Y1="0"
+		X2="0"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyoKizon2"
+		X1="2965"
+		Y1="0"
+		X2="2965"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyoKizon3"
+		X1="4016"
+		Y1="0"
+		X2="4016"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyoKizon4"
+		X1="5091"
+		Y1="0"
+		X2="5091"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyoKizon5"
+		X1="5669"
+		Y1="0"
+		X2="5669"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyoKizon6"
+		X1="6520"
+		Y1="0"
+		X2="6520"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyoKizon7"
+		X1="7583"
+		Y1="0"
+		X2="7583"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyoKizon8"
+		X1="8185"
+		Y1="0"
+		X2="8185"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyoKizon9"
+		X1="8965"
+		Y1="0"
+		X2="8965"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyoKizon10"
+		X1="9555"
+		Y1="0"
+		X2="9555"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyoKizon11"
+		X1="10500"
+		Y1="0"
+		X2="10500"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyoKizon12"
+		X1="11433"
+		Y1="0"
+		X2="11433"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyoKizon13"
+		X1="12000"
+		Y1="0"
+		X2="12000"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyoKizon14"
+		X1="13110"
+		Y1="0"
+		X2="13110"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyoKizon15"
+		X1="14232"
+		Y1="0"
+		X2="14232"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyoKizon16"
+		X1="14799"
+		Y1="0"
+		X2="14799"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneKigyoKizon17"
+		X1="15405"
+		Y1="0"
+		X2="15405"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKYosan_Kizon"
+		DataField="既存売上予算企業合計"
+		Left="2965"
+		Top="0"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKYosanHiRui_Kizon"
+		DataField="既存累計売上予算比企業合計"
+		Left="5140"
+		Top="272"
+		Width="530"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKHeikinRui_Kizon"
+		DataField="既存累計平均売上企業合計"
+		Left="5660"
+		Top="260"
+		Width="885"
+		Height="240"
+		Text="99,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKZennenHi_Kizon"
+		DataField="既存売上前年比企業合計"
+		Left="7660"
+		Top="0"
+		Width="540"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKSeisanRui_Kizon"
+		DataField="既存累計実績人事売上企業合計"
+		Left="13200"
+		Top="236"
+		Width="1000"
+		Height="240"
+		Text="999,999"
+		OutputFormat="#,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKKaitenRui_Kizon"
+		DataField="既存累計回転率企業合計"
+		Left="14811"
+		Top="272"
+		Width="602"
+		Height="240"
+		Text="99.999"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKYosanHi_Kizon"
+		DataField="既存売上予算比企業合計"
+		Left="5140"
+		Top="0"
+		Width="530"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKJisseki_Kizon"
+		DataField="既存売上実績企業合計"
+		Left="4030"
+		Top="0"
+		Width="1087"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKKyakusu_Kizon"
+		DataField="既存客数企業合計"
+		Left="8230"
+		Top="0"
+		Width="760"
+		Height="240"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKKyakutanka_Kizon"
+		DataField="既存客単価企業合計"
+		Left="8946"
+		Top="0"
+		Width="635"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKSeisan_Kizon"
+		DataField="既存実績人事売上企業合計"
+		Left="13200"
+		Top="0"
+		Width="1000"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKKaiten_Kizon"
+		DataField="既存回転率企業合計"
+		Left="14811"
+		Top="0"
+		Width="602"
+		Height="240"
+		Text="99.999"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKJissekiRui_Kizon"
+		DataField="既存累計売上実績企業合計"
+		Left="4030"
+		Top="272"
+		Width="1087"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKYosanRui_Kizon"
+		DataField="既存累計売上予算企業合計"
+		Left="2965"
+		Top="272"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKZennen_Kizon"
+		DataField="既存前年実績企業合計"
+		Left="6520"
+		Top="0"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKKyakutankaRui_Kizon"
+		DataField="既存累計客単価企業合計"
+		Left="8946"
+		Top="272"
+		Width="635"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKKyakusuRui_Kizon"
+		DataField="既存累計客数企業合計"
+		Left="8230"
+		Top="272"
+		Width="760"
+		Height="240"
+		Text="9,999,999"
+		OutputFormat="#,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="LblKOldJyoken"
+		Left="2480"
+		Top="0"
+		Width="212"
+		Height="248"
+		Caption="計"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKSouRoudouRui_Kizon"
+		DataField="既存累計実労働時間企業合計"
+		Left="10520"
+		Top="272"
+		Width="920"
+		Height="240"
+		Text="999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKHeikin_Kizon"
+		DataField="既存平均売上企業合計"
+		Left="5660"
+		Top="0"
+		Width="885"
+		Height="240"
+		Text="99,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKZenennRui_Kizon"
+		DataField="既存累計前年実績企業合計"
+		Left="6520"
+		Top="260"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKZennenHiRui_Kizon"
+		DataField="既存累計売上前年比企業合計"
+		Left="7660"
+		Top="260"
+		Width="540"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKYoteiKintai_Kizon"
+		DataField="既存予定労働時間企業合計"
+		Left="9600"
+		Top="0"
+		Width="921"
+		Height="240"
+		Text="999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKYoteiKintaiRui_Kizon"
+		DataField="既存累計予定労働時間企業合計"
+		Left="9600"
+		Top="272"
+		Width="921"
+		Height="240"
+		Text="999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKRoudouHi_Kizon"
+		DataField="既存労働予算比企業合計"
+		Left="11450"
+		Top="0"
+		Width="550"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKRoudouHiRui_Kizon"
+		DataField="既存累計労働予算比企業合計"
+		Left="11450"
+		Top="260"
+		Width="550"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKYoteiSeisanRui_Kizon"
+		DataField="既存累計予定人時売上企業合計"
+		Left="12094"
+		Top="236"
+		Width="1004"
+		Height="240"
+		Text="999,999"
+		OutputFormat="#,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKYoteiSeisan_Kizon"
+		DataField="既存予定人時売上企業合計"
+		Left="12094"
+		Top="0"
+		Width="1004"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKSeisanHi_Kizon"
+		DataField="既存人時売上予算費企業合計"
+		Left="14232"
+		Top="0"
+		Width="591"
+		Height="240"
+		Text="999.9"
+		OutputFormat="#0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKSeisanHiRui_Kizon"
+		DataField="既存累計人時売上予算費企業合計"
+		Left="14232"
+		Top="260"
+		Width="591"
+		Height="240"
+		Text="999.9"
+		OutputFormat="#0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label40"
+		Left="2700"
+		Top="12"
+		Width="272"
+		Height="189"
+		Caption="注)"
+		ClassName="Normal"
+		Style="font-size: 7pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field2"
+		DataField="企業名称"
+		Left="0"
+		Top="0"
+		Width="2445"
+		Height="248"
+		Text="ＮＮＮＮＮＮＮＮＮＮ"
+		Multiline="0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtNewKFlg"
+		DataField="新店ﾌﾗｸﾞ"
+		Left="15449"
+		Top="0"
+		Width="307"
+		Height="236"
+		Visible="0"
+		Text="99.999"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghKigyo2"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKKensuu_Kizon"
+		DataField="既存件数企業合計"
+		Left="5811"
+		Top="567"
+		Width="709"
+		Height="283"
+		Visible="0"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKKensuuRui_Kizon"
+		DataField="既存累計件数企業合計"
+		Left="5811"
+		Top="850"
+		Width="709"
+		Height="284"
+		Visible="0"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKKensuuSekisuu_Kizon"
+		DataField="既存件数ｘ席数企業合計"
+		Left="14740"
+		Top="567"
+		Width="709"
+		Height="283"
+		Visible="0"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKKensuuSekisuuRui_Kizon"
+		DataField="既存累計件数ｘ席数企業合計"
+		Left="14740"
+		Top="850"
+		Width="709"
+		Height="284"
+		Visible="0"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+    If rpt.txtNewKFlg.Text = 0 Or rpt.hidKizonKbn.Text = 0 Or rpt.hidZenDispKbn.Text = 0 Then
+        rpt.gfKigyo2.Visible = False
+    Else
+        rpt.gfKigyo2.Visible = True
+    End If
+    If rpt.hidShitei.Text = 1 Then
+        '累計非表示
+        rpt.fldKYosanRui_Kizon.Visible = False
+        rpt.fldKJissekiRui_Kizon.Visible = False
+        rpt.fldKYosanHiRui_Kizon.Visible = False
+        rpt.fldKHeikinRui_Kizon.Visible = False
+        rpt.fldKZenennRui_Kizon.Visible = False
+        rpt.fldKZennenHiRui_Kizon.Visible = False
+        rpt.fldKKyakusuRui_Kizon.Visible = False
+        rpt.fldKKyakutankaRui_Kizon.Visible = False
+        rpt.fldKYoteiKintaiRui_Kizon.Visible = False
+        rpt.fldKSouRoudouRui_Kizon.Visible = False
+        rpt.fldKRoudouHiRui_Kizon.Visible = False
+        rpt.fldKYoteiSeisanRui_Kizon.Visible = False
+        rpt.fldKSeisanRui_Kizon.Visible = False
+        rpt.fldKSeisanHiRui_Kizon.Visible = False
+        rpt.fldKKaitenRui_Kizon.Visible = False
+        rpt.shapeGfKigyo_Kizon1.Height = 250
+        rpt.shapeGfKigyo_Kizon2.Height = 250
+        rpt.gfKigyo2.Height = 260
+    End If
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfGokei"
+		Height="510"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+		<Control 
+		Type="AR.Shape"
+		Name="shapeGfGokei1"
+		Left="2965"
+		Top="250"
+		Width="12437"
+		Height="270"
+		BackStyle="1"
+		BackColor="14737632"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="shapeGfGokei2"
+		Left="5"
+		Top="5"
+		Width="2955"
+		Height="510"
+		BackStyle="1"
+		BackColor="14737632"
+		LineColor="14737632"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokeiTop"
+		X1="0"
+		Y1="5"
+		X2="15402"
+		Y2="5"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokeiBottom"
+		X1="0"
+		Y1="500"
+		X2="15402"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokeiMid"
+		X1="2965"
+		Y1="250"
+		X2="15405"
+		Y2="250"
+		LineStyle="3"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei1"
+		X1="0"
+		Y1="0"
+		X2="0"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei2"
+		X1="2965"
+		Y1="0"
+		X2="2965"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei3"
+		X1="4016"
+		Y1="0"
+		X2="4016"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei4"
+		X1="5091"
+		Y1="0"
+		X2="5091"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei5"
+		X1="5669"
+		Y1="0"
+		X2="5669"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei6"
+		X1="6520"
+		Y1="0"
+		X2="6520"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei7"
+		X1="7583"
+		Y1="0"
+		X2="7583"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei8"
+		X1="8185"
+		Y1="0"
+		X2="8185"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei9"
+		X1="8965"
+		Y1="0"
+		X2="8965"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei10"
+		X1="9555"
+		Y1="0"
+		X2="9555"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei11"
+		X1="10500"
+		Y1="0"
+		X2="10500"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei12"
+		X1="11433"
+		Y1="0"
+		X2="11433"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei13"
+		X1="12000"
+		Y1="0"
+		X2="12000"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei14"
+		X1="13110"
+		Y1="0"
+		X2="13110"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei15"
+		X1="14232"
+		Y1="0"
+		X2="14232"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei16"
+		X1="14799"
+		Y1="0"
+		X2="14799"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei17"
+		X1="15405"
+		Y1="0"
+		X2="15405"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label28"
+		Left="10"
+		Top="12"
+		Width="2938"
+		Height="189"
+		Caption="総　合　計"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYosanZen"
+		DataField="売上予算全合計"
+		Left="2965"
+		Top="0"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYosanHiRuiZen"
+		DataField="累計売上予算比全合計"
+		Left="5140"
+		Top="250"
+		Width="530"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldHeikinRuiZen"
+		DataField="累計平均売上全合計"
+		Left="5660"
+		Top="250"
+		Width="885"
+		Height="240"
+		Text="99,999,999"
+		OutputFormat="###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldZennenHiRuiZen"
+		DataField="累計売上前年比全合計"
+		Left="7660"
+		Top="250"
+		Width="540"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSeisanRuiZen"
+		DataField="累計実績人事売上全合計"
+		Left="13200"
+		Top="250"
+		Width="1000"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKaitenRuiZen"
+		DataField="累計回転率全合計"
+		Left="14811"
+		Top="250"
+		Width="603"
+		Height="240"
+		Text="99.999"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYosanHiZen"
+		DataField="売上予算比全合計"
+		Left="5140"
+		Top="0"
+		Width="530"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldJissekiZen"
+		DataField="売上実績全合計"
+		Left="4030"
+		Top="0"
+		Width="1087"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKyakusuZen"
+		DataField="客数全合計"
+		Left="8230"
+		Top="0"
+		Width="756"
+		Height="240"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKyakutankaZen"
+		DataField="客単価全合計"
+		Left="8946"
+		Top="0"
+		Width="635"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSeisanZen"
+		DataField="実績人事売上全合計"
+		Left="13200"
+		Top="0"
+		Width="1000"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKaitenZen"
+		DataField="回転率全合計"
+		Left="14811"
+		Top="0"
+		Width="603"
+		Height="240"
+		Text="99.999"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldJissekiRuiZen"
+		DataField="累計売上実績全合計"
+		Left="4030"
+		Top="250"
+		Width="1087"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYosanRuiZen"
+		DataField="累計売上予算全合計"
+		Left="2965"
+		Top="250"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldZenennRuiZen"
+		DataField="累計前年実績全合計"
+		Left="6520"
+		Top="250"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKyakutankaRuiZen"
+		DataField="累計客単価全合計"
+		Left="8946"
+		Top="250"
+		Width="635"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKyakusuRuiZen"
+		DataField="累計客数全合計"
+		Left="8230"
+		Top="250"
+		Width="760"
+		Height="240"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSouRoudouZen"
+		DataField="実労働時間全合計"
+		Left="10520"
+		Top="0"
+		Width="921"
+		Height="240"
+		Text="999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSouRoudouRuiZen"
+		DataField="累計実労働時間全合計"
+		Left="10520"
+		Top="250"
+		Width="921"
+		Height="240"
+		Text="999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYoteiSeisanRuiZen"
+		DataField="累計予定人時売上全合計"
+		Left="12094"
+		Top="250"
+		Width="1004"
+		Height="240"
+		Text="999,999"
+		OutputFormat="#,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYoteiSeisanZen"
+		DataField="予定人時売上全合計"
+		Left="12094"
+		Top="0"
+		Width="1004"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldRoudouHiZen"
+		DataField="労働予算比全合計"
+		Left="11450"
+		Top="0"
+		Width="550"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldRoudouHiRuiZen"
+		DataField="累計労働予算比全合計"
+		Left="11450"
+		Top="250"
+		Width="550"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYoteiKintaiZen"
+		DataField="予定労働時間全合計"
+		Left="9591"
+		Top="0"
+		Width="921"
+		Height="240"
+		Text="999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYoteiKintaiRuiZen"
+		DataField="累計予定労働時間全合計"
+		Left="9591"
+		Top="250"
+		Width="921"
+		Height="240"
+		Text="999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSeisanHiZen"
+		DataField="人時売上予算費全合計"
+		Left="14232"
+		Top="0"
+		Width="591"
+		Height="240"
+		Text="999.9"
+		OutputFormat="#0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSeisanHiRuiZen"
+		DataField="累計人時売上予算費全合計"
+		Left="14232"
+		Top="250"
+		Width="591"
+		Height="240"
+		Text="999.9"
+		OutputFormat="#0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldZennenHiZen"
+		DataField="売上前年比全合計"
+		Left="7660"
+		Top="0"
+		Width="540"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldZennenZen"
+		DataField="前年実績全合計"
+		Left="6520"
+		Top="0"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldHeikinZen"
+		DataField="平均売上全合計"
+		Left="5660"
+		Top="0"
+		Width="885"
+		Height="240"
+		Text="99,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKensuuZen"
+		DataField="件数全合計"
+		Left="5811"
+		Top="567"
+		Width="709"
+		Height="283"
+		Visible="0"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKensuuRuiZen"
+		DataField="累計件数全合計"
+		Left="5811"
+		Top="850"
+		Width="709"
+		Height="284"
+		Visible="0"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKensuuSekisuuZen"
+		DataField="件数ｘ席数全合計"
+		Left="14740"
+		Top="567"
+		Width="709"
+		Height="283"
+		Visible="0"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKensuuSekisuuRuiZen"
+		DataField="件数累計ｘ席数全合計"
+		Left="14740"
+		Top="850"
+		Width="709"
+		Height="284"
+		Visible="0"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+    If rpt.hidZenDispKbn.Text = 0 Then  '前年表示
+        rpt.fldZennenZen.Visible = False
+        rpt.fldZennenHiZen.Visible = False
+    Else
+        rpt.fldZennenZen.Visible = True
+        rpt.fldZennenHiZen.Visible = True
+    End If
+    If rpt.hidShitei.Text = 1 Then
+        '累計非表示
+        rpt.fldYosanRuiZen.Visible = False
+        rpt.fldJissekiRuiZen.Visible = False
+        rpt.fldYosanHiRuiZen.Visible = False
+        rpt.fldHeikinRuiZen.Visible = False
+        rpt.fldZenennRuiZen.Visible = False
+        rpt.fldZennenHiRuiZen.Visible = False
+        rpt.fldKyakusuRuiZen.Visible = False
+        rpt.fldKyakutankaRuiZen.Visible = False
+        rpt.fldYoteiKintaiRuiZen.Visible = False
+        rpt.fldSouRoudouRuiZen.Visible = False
+        rpt.fldRoudouHiRuiZen.Visible = False
+        rpt.fldYoteiSeisanRuiZen.Visible = False
+        rpt.fldSeisanRuiZen.Visible = False
+        rpt.fldSeisanHiRuiZen.Visible = False
+        rpt.fldKaitenRuiZen.Visible = False
+        rpt.shapeGfGokei1.Height = 250
+        rpt.shapeGfGokei2.Height = 250
+        rpt.gfGokei.Height = 260
+    End If
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfGokei2"
+		Height="510"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Shape"
+		Name="shapeGfGokei_Kizon1"
+		Left="2965"
+		Top="250"
+		Width="12437"
+		Height="270"
+		BackStyle="1"
+		BackColor="14737632"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="shapeGfGokei_Kizon2"
+		Left="5"
+		Top="5"
+		Width="2955"
+		Height="510"
+		BackStyle="1"
+		BackColor="14737632"
+		LineColor="14737632"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei_KizonBottom"
+		X1="0"
+		Y1="500"
+		X2="15402"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei_KizonMid"
+		X1="2965"
+		Y1="250"
+		X2="15405"
+		Y2="250"
+		LineStyle="3"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei_Kizon1"
+		X1="0"
+		Y1="0"
+		X2="0"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei_Kizon2"
+		X1="2965"
+		Y1="0"
+		X2="2965"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei_Kizon3"
+		X1="4016"
+		Y1="0"
+		X2="4016"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei_Kizon4"
+		X1="5091"
+		Y1="0"
+		X2="5091"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei_Kizon5"
+		X1="5669"
+		Y1="0"
+		X2="5669"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei_Kizon6"
+		X1="6520"
+		Y1="0"
+		X2="6520"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei_Kizon7"
+		X1="7583"
+		Y1="0"
+		X2="7583"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei_Kizon8"
+		X1="8185"
+		Y1="0"
+		X2="8185"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei_Kizon9"
+		X1="8965"
+		Y1="0"
+		X2="8965"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei_Kizon10"
+		X1="9555"
+		Y1="0"
+		X2="9555"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei_Kizon11"
+		X1="10500"
+		Y1="0"
+		X2="10500"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei_Kizon12"
+		X1="11433"
+		Y1="0"
+		X2="11433"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei_Kizon13"
+		X1="12000"
+		Y1="0"
+		X2="12000"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei_Kizon14"
+		X1="13110"
+		Y1="0"
+		X2="13110"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei_Kizon15"
+		X1="14232"
+		Y1="0"
+		X2="14232"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei_Kizon16"
+		X1="14799"
+		Y1="0"
+		X2="14799"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei_Kizon17"
+		X1="15405"
+		Y1="0"
+		X2="15405"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label36"
+		Left="10"
+		Top="12"
+		Width="2933"
+		Height="189"
+		Caption="総　合　計　(既存店) "
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label37"
+		Left="2700"
+		Top="12"
+		Width="271"
+		Height="189"
+		Caption="注)"
+		ClassName="Normal"
+		Style="font-size: 7pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYosanZen_Kizon"
+		DataField="既存売上予算全合計"
+		Left="2965"
+		Top="0"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYosanHiRuiZen_Kizon"
+		DataField="既存累計売上予算比全合計"
+		Left="5140"
+		Top="250"
+		Width="530"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldHeikinRuiZen_Kizon"
+		DataField="既存累計平均売上全合計"
+		Left="5660"
+		Top="250"
+		Width="885"
+		Height="240"
+		Text="99,999,999"
+		OutputFormat="###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldZennenHiRuiZen_Kizon"
+		DataField="既存累計売上前年比全合計"
+		Left="7660"
+		Top="250"
+		Width="540"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSeisanRuiZen_Kizon"
+		DataField="既存累計実績人事売上全合計"
+		Left="13200"
+		Top="250"
+		Width="1000"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKaitenRuiZen_Kizon"
+		DataField="既存累計回転率全合計"
+		Left="14811"
+		Top="250"
+		Width="603"
+		Height="240"
+		Text="99.999"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYosanHiZen_Kizon"
+		DataField="既存売上予算比全合計"
+		Left="5140"
+		Top="0"
+		Width="530"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldJissekiZen_Kizon"
+		DataField="既存売上実績全合計"
+		Left="4030"
+		Top="0"
+		Width="1087"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKyakusuZen_Kizon"
+		DataField="既存客数全合計"
+		Left="8230"
+		Top="0"
+		Width="760"
+		Height="240"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKyakutankaZen_Kizon"
+		DataField="既存客単価全合計"
+		Left="8946"
+		Top="0"
+		Width="635"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSeisanZen_Kizon"
+		DataField="既存実績人事売上全合計"
+		Left="13200"
+		Top="0"
+		Width="1000"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKaitenZen_Kizon"
+		DataField="既存回転率全合計"
+		Left="14811"
+		Top="0"
+		Width="603"
+		Height="240"
+		Text="99.999"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldJissekiRuiZen_Kizon"
+		DataField="既存累計売上実績全合計"
+		Left="4030"
+		Top="250"
+		Width="1087"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYosanRuiZen_Kizon"
+		DataField="既存累計売上予算全合計"
+		Left="2965"
+		Top="250"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldZenennRuiZen_Kizon"
+		DataField="既存累計前年実績全合計"
+		Left="6520"
+		Top="250"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKyakutankaRuiZen_Kizon"
+		DataField="既存累計客単価全合計"
+		Left="8946"
+		Top="250"
+		Width="635"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKyakusuRuiZen_Kizon"
+		DataField="既存累計客数全合計"
+		Left="8230"
+		Top="250"
+		Width="760"
+		Height="240"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSouRoudouZen_Kizon"
+		DataField="既存実労働時間全合計"
+		Left="10520"
+		Top="0"
+		Width="921"
+		Height="240"
+		Text="9,999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSouRoudouRuiZen_Kizon"
+		DataField="既存累計実労働時間全合計"
+		Left="10520"
+		Top="250"
+		Width="921"
+		Height="240"
+		Text="999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYoteiSeisanRuiZen_Kizon"
+		DataField="既存累計予定人時売上全合計"
+		Left="12094"
+		Top="250"
+		Width="1004"
+		Height="240"
+		Text="999,999"
+		OutputFormat="#,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYoteiSeisanZen_Kizon"
+		DataField="既存予定人時売上全合計"
+		Left="12094"
+		Top="0"
+		Width="1004"
+		Height="240"
+		Text="999,999"
+		OutputFormat="###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldRoudouHiZen_Kizon"
+		DataField="既存労働予算比全合計"
+		Left="11450"
+		Top="0"
+		Width="550"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldRoudouHiRuiZen_Kizon"
+		DataField="既存累計労働予算比全合計"
+		Left="11450"
+		Top="250"
+		Width="550"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYoteiKintaiZen_Kizon"
+		DataField="既存予定労働時間全合計"
+		Left="9591"
+		Top="0"
+		Width="921"
+		Height="240"
+		Text="999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldYoteiKintaiRuiZen_Kizon"
+		DataField="既存累計予定労働時間全合計"
+		Left="9591"
+		Top="250"
+		Width="921"
+		Height="240"
+		Text="999,999.00"
+		OutputFormat="###,##0.00"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSeisanHiZen_Kizon"
+		DataField="既存人時売上予算費全合計"
+		Left="14232"
+		Top="0"
+		Width="591"
+		Height="240"
+		Text="999.9"
+		OutputFormat="#0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSeisanHiRuiZen_Kizon"
+		DataField="既存累計人時売上予算費全合計"
+		Left="14232"
+		Top="250"
+		Width="591"
+		Height="240"
+		Text="999.9"
+		OutputFormat="#0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldZennenHiZen_Kizon"
+		DataField="既存売上前年比全合計"
+		Left="7660"
+		Top="0"
+		Width="540"
+		Height="240"
+		Text="999.9"
+		OutputFormat="##0.0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldZennenZen_Kizon"
+		DataField="既存前年実績全合計"
+		Left="6520"
+		Top="0"
+		Width="1080"
+		Height="240"
+		Text="9,999,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldHeikinZen_Kizon"
+		DataField="既存平均売上全合計"
+		Left="5660"
+		Top="0"
+		Width="885"
+		Height="240"
+		Text="99,999,999"
+		OutputFormat="#,###,###,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtNewZenFlg"
+		DataField="新店ﾌﾗｸﾞ"
+		Left="15425"
+		Top="0"
+		Width="307"
+		Height="236"
+		Visible="0"
+		Text="99.999"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghGokei2"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKensuuSekisuuZen_Kizon"
+		DataField="既存件数ｘ席数全合計"
+		Left="14740"
+		Top="567"
+		Width="709"
+		Height="283"
+		Visible="0"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKensuuSekisuuRuiZen_Kizon"
+		DataField="既存累計件数ｘ席数全合計"
+		Left="14740"
+		Top="850"
+		Width="709"
+		Height="284"
+		Visible="0"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKensuuZen_Kizon"
+		DataField="既存件数全合計"
+		Left="5811"
+		Top="567"
+		Width="709"
+		Height="283"
+		Visible="0"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKensuuRuiZen_Kizon"
+		DataField="既存累計件数全合計"
+		Left="5811"
+		Top="850"
+		Width="709"
+		Height="284"
+		Visible="0"
+		Text="9,999,999"
+		OutputFormat="##,##0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+    If rpt.txtNewZenFlg.Text = 0 Or rpt.hidKizonKbn.Text = 0 Or rpt.hidZenDispKbn.Text = 0 Or rpt.hidGokeiFlg.Text = 0 Then
+        rpt.gfGokei2.Visible = False
+    Else
+        rpt.gfGokei2.Visible = True
+    End If
+    If rpt.hidShitei.Text = 1 Then
+        '累計非表示
+        rpt.fldYosanRuiZen_Kizon.Visible = False
+        rpt.fldJissekiRuiZen_Kizon.Visible = False
+        rpt.fldYosanHiRuiZen_Kizon.Visible = False
+        rpt.fldHeikinRuiZen_Kizon.Visible = False
+        rpt.fldZenennRuiZen_Kizon.Visible = False
+        rpt.fldZennenHiRuiZen_Kizon.Visible = False
+        rpt.fldKyakusuRuiZen_Kizon.Visible = False
+        rpt.fldKyakutankaRuiZen_Kizon.Visible = False
+        rpt.fldYoteiKintaiRuiZen_Kizon.Visible = False
+        rpt.fldSouRoudouRuiZen_Kizon.Visible = False
+        rpt.fldRoudouHiRuiZen_Kizon.Visible = False
+        rpt.fldYoteiSeisanRuiZen_Kizon.Visible = False
+        rpt.fldSeisanRuiZen_Kizon.Visible = False
+        rpt.fldSeisanHiRuiZen_Kizon.Visible = False
+        rpt.fldKaitenRuiZen_Kizon.Visible = False
+        rpt.shapeGfGokei_Kizon1.Height = 250
+        rpt.shapeGfGokei_Kizon2.Height = 250
+        rpt.gfGokei2.Height = 260
+    End If
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="PageFooter" Name="PageFooter"
+		Height="510"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="lblChusyaku"
+		Left="0"
+		Top="0"
+		Width="8067"
+		Height="201"
+		Caption="* : 前年比較の実績範囲が検索条件と異なる店舗(合計欄のみ)"
+		ClassName="Normal"
+		Style="font-size: 9pt; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+    If rpt.hidZenDispKbn.Text = 0 Then
+        rpt.lblChusyaku.Caption = ""
+    Else
+        Select Case rpt.hidKizonKbn.Text
+        Case 1  ' 店舗単位除外
+
+            rpt.lblChusyaku.Caption = "注)*印の店舗については、集計されていません"
+        Case 2  ' 日付単位除外
+
+            rpt.lblChusyaku.Caption = "注)*印の店舗については、前期／当期が共に営業期間の実績のみを集計しています"
+        Case Else   ' 不要
+
+            rpt.lblChusyaku.Caption = ""
+        End Select
+    End If
+End Sub
+]]></Script>
+	</Section>
+</Sections>
+</ActiveReportsLayout>

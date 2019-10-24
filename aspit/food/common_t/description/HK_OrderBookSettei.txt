@@ -1,0 +1,20 @@
+<div style="width:800px;height:120px;">
+	<input type="hidden" class="LayerHeight" value="120">
+    <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+    <div class="divTitleBox1 divTitleBox1_th">
+        <div class="divTitleBox2 divTitleBox2_th">
+            <div class="divTitleBox3">「オーダーブック設定有無」の説明</div>
+        </div>
+    </div>
+    <div class="divDescriptionFrame" style="margin-top: 10px;">
+        画面の明細からオーダーブックを表示する機能について<br><br>
+        簡易オーダーブック機能を利用する<br>
+        &nbsp;&nbsp;&nbsp;・・・追加する発注分類を選択するだけの簡易画面を表示します。<br><br>
+        オーダーブック（食材指定）画面をポップアップで表示する<br>
+        &nbsp;&nbsp;&nbsp;・・・より詳細なオーダーブックのメンテナンスを行う為、<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;オーダーブック（食材指定）の画面を表示します。<br><br>
+        発注・週間発注入力画面からオーダーブック設定は行わない<br>
+        &nbsp;&nbsp;&nbsp;・・・発注・週間発注入力画面にオーダーブックのメンテナンスを<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;行う為のボタンを表示しません。
+    </div>
+</div>

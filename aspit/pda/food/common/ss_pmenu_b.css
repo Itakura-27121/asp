@@ -1,0 +1,42 @@
+BODY
+{
+    OVERFLOW-Y: auto;
+    OVERFLOW-X: hidden;
+    BACKGROUND-COLOR: #c3d2ff
+}
+TD
+{
+    FONT-SIZE: 15pt
+}
+A
+{
+    TEXT-DECORATION: none
+}
+A:hover
+{
+    COLOR: red;
+    TEXT-DECORATION: underline
+}
+.Btn
+{
+    FONT-SIZE: 27px;
+    WIDTH: 200px;
+    FONT-FAMILY: 'ÇlÇr ÉSÉVÉbÉN';
+    HEIGHT: 76px;
+    TEXT-ALIGN: center;
+    bgcolor: Silver
+}
+.MenuTitle
+{
+    FONT-WEIGHT: bold;
+    FONT-SIZE: 27px;
+    COLOR: white
+}
+.Logoff_Btn
+{
+    FONT-SIZE: 25px;
+    WIDTH: 120px;
+    FONT-FAMILY: 'ÇlÇr ÉSÉVÉbÉN';
+    HEIGHT: 35px;
+    bgcolor: Silver
+}

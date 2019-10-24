@@ -1,0 +1,20 @@
+<div style="width:540px;height:300px;">
+	<input type="hidden" class="LayerHeight" value="120">
+    <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+    <div class="divTitleBox1">
+        <div class="divTitleBox2">
+            <div class="divTitleBox3">「消費税計算区分」の説明</div>
+        </div>
+    </div>
+    <div class="divDescriptionFrame" style="width:520px;margin-top: 10px;">
+    	外食企業側で設定されている消費税の計算区分です。<br>
+        &nbsp;・企業単位<br>
+        &nbsp;&nbsp;&nbsp;・・・企業の合計金額に消費税がかかります。<br><br>
+        &nbsp;・店舗単位<br>
+        &nbsp;&nbsp;&nbsp;・・・店舗の合計金額ごとに消費税がかかります。<br><br>
+        &nbsp;・伝票単位<br>
+        &nbsp;&nbsp;&nbsp;・・・伝票の合計金額ごとに消費税がかかります。<br><br>
+        &nbsp;&nbsp;&nbsp;※企業単位・店舗単位の設定の場合、買掛締後に消費税調整伝票が作成されます。<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;買掛締前後で合計金額に差異が発生する場合がございますのでご注意ください。<br>
+    </div>
+</div>

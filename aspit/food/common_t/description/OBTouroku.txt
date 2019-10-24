@@ -1,0 +1,57 @@
+<div style="width:600px;height:auto;">
+	<input type="hidden" class="LayerHeight" value="120">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+	<div class="divTitleBox1">
+		<div class="divTitleBox2">
+			<div class="divTitleBox3">「登録状況」の説明</div>
+		</div>
+	</div>
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		<table width="100%" class="tbl_radius tbl_shadow tbl_border">
+		<colgroup>
+			<col width="100px">
+			<col width="*">
+		</colgroup>
+		<tr>
+			<td class="common_search_cell_header">
+				全て
+			</td>
+			<td class="cell_field">
+				オーダーブックに設定済・未設定に関わらず、全ての食材を検索します。
+			</td>
+		</tr>
+		<tr>
+			<td class="common_search_cell_header">
+				設定済
+			</td>
+			<td class="cell_field">
+				オーダーブックに設定済の食材を検索します。
+			</td>
+		</tr>
+		<tr>
+			<td class="common_search_cell_header">
+				発注未設定
+			</td>
+			<td class="cell_field">
+				発注管理のオーダーブックに未設定の食材を検索します。
+			</td>
+		</tr>
+		<tr>
+			<td class="common_search_cell_header">
+				在庫未設定
+			</td>
+			<td class="cell_field">
+				在庫管理のオーダーブックに未設定の食材を検索します。
+			</td>
+		</tr>
+		<tr>
+			<td class="common_search_cell_header">
+				未設定
+			</td>
+			<td class="cell_field">
+				オーダーブックに未設定の食材を検索します。
+			</td>
+		</tr>
+		</table>
+	</div>
+</div>

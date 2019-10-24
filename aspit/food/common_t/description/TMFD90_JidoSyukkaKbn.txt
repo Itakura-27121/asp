@@ -1,0 +1,22 @@
+<div style="width:800px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「自動出荷区分」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		自動的に出荷確定するか、しないかの設定です。<br />
+		自動で出荷確定を行う場合、外食企業が検品した情報で出荷確定されます。<br /><br />
+		 ・自動出荷なし<br />
+                　 …自動で出荷確定を行いません。「未出荷一覧」から出荷確定してください。(初期値)<br /><br />
+		 ・発注分<br />
+                　 …企業から発注があった伝票のみ自動で出荷確定します。企業が伝票登録した伝票は「未出荷一覧」から出荷確定してください。<br /><br />
+		 ・全伝票<br />
+                　 …全ての伝票を自動で出荷確定します。<br />
+	</div>
+</div>

@@ -1,0 +1,59 @@
+/*******************************
+Calender Class
+********************************/
+
+table.TblCalender{}
+
+img.CalenderClose{
+	width="15px"
+	height="15px"
+}
+
+img.CalenderNext{
+	width="5px";
+	height="5px";
+}
+
+table.TblCalender > tbody > tr.TrDate{
+	height:40px;
+}
+
+table.TblCalender > tbody > tr.TrBody{
+	background: -webkit-gradient(linear, left top, left bottom, from(ghostwhite), to(gainsboro));
+	opacity:0.7;
+}
+
+table.TblCalender > tbody > tr > td.noneday{
+	background: -webkit-gradient(linear, left top, left bottom, from(ghostwhite), to(gainsboro));
+	opacity:0.7;
+}
+
+table.TblCalender > tbody > tr > td.today{
+	background: -webkit-gradient(linear, left top, left bottom, from(orange), to(darkorange));
+	opacity:0.7;
+	color:black;
+}
+
+table.TblCalender > tbody > tr > td.weekday{
+	background: -webkit-gradient(linear, left top, left bottom, from(floralwhite), to(antiquewhite));
+	opacity:0.7;
+	color:black;
+}
+
+table.TblCalender > tbody > tr > td.saturday{
+	background: -webkit-gradient(linear, left top, left bottom, from(blue), to(darkblue));
+	opacity:0.7;
+	color:white;
+}
+
+table.TblCalender > tbody > tr > td.sunday{
+	background: -webkit-gradient(linear, left top, left bottom, from(red), to(crimson));
+	opacity:0.7;
+	color:white;
+}
+
+table.TblCalender > tbody > tr > td.holiday{
+	background: -webkit-gradient(linear, left top, left bottom, from(red), to(crimson));
+	opacity:0.7;
+	color:white;
+}

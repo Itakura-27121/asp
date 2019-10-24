@@ -1,0 +1,16 @@
+<div style="width:700px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「卸在庫管理使用区分」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		卸在庫の機能を使用するか、しないかの設定です。<br>
+		　※管理者にて設定を行わないと機能を使用できません。設定変更についてはアスピットへご相談ください。 
+	</div>
+</div>

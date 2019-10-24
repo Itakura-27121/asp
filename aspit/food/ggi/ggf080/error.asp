@@ -1,0 +1,81 @@
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<%
+'************************************************************************
+'*  ファイル名　  : error.asp
+'*  版数　　　　　: 001
+'*  機能概要　　　: 該当データ無しを表示
+'*  備考　　　　　:
+'*  更新履歴　　　: 2002/02/14 Ver 001 版数を001とする  by 中本
+'*                : Rev 12.9.9  新ﾚｼﾋﾟに対応 by tamura
+'************************************************************************
+%>
+<%
+'************************************************************************
+' INCLUDE 
+'************************************************************************	
+%>
+
+<!--#INCLUDE FILE="../../common/include.asp"-->
+
+<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
+<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
+<link rel="StyleSheet" type="text/css" href="<% = GG_STYLESHEET %>">
+
+<script language="JavaScript">
+<!--
+
+//ブラウザの戻るボタンを無効化
+history.forward();
+	
+-->
+</script>
+
+<html>
+<head>
+<title>該当データなしまたはDBエラー</title>
+</head>
+
+<body>
+	<center>
+	<table border="0" cellspacing="0" cellpadding="0" align="center" height="100%" width="100%">
+	<tr align="center"><td nowrap align="center">
+	<%
+	select case Request("errorCd")
+	case "0"
+		%>
+		<font color="red"><strong>店舗マスタに必要なデータが存在しませんでした<br></strong></font>
+		<%
+	case "1"
+		%>
+		<font color="red"><strong>部門マスタに必要なデータが存在しませんでした<br></strong></font>
+		<%
+	case "2"
+		%>
+		<font color="red"><strong>企業マスタに必要なデータが存在しませんでした<br></strong></font>
+		<%
+	case "3"
+		%>
+		<font color="red"><strong>在庫基本マスタに必要なデータが存在しませんでした<br></strong></font>
+		<%
+	case "9"
+		%>
+		<font color="red"><strong>在庫管理日付範囲外です<br></strong></font>
+		<%
+	case "99"
+	'DBエラー処理
+		%>
+		<font color="red"><strong>処理がタイムアウトになりました<br>時間をおいて再度実行してください<br></strong></font>
+		<%
+	end select
+	%>
+	<%if Request("errorCd") <> "9" then%>
+	<p>
+	<form action="../../menu/default.asp?hidMenuType=<% = Session("WK_ComType") %>" method="POST" name="frmMenu" target="_parent">
+	<INPUT type="submit" value="ﾒﾆｭｰに戻る" style="HEIGHT: 25px; WIDTH: 100px" id="submit1" name="submit1"></form>
+	<%end if%>
+	</td></tr></table>
+	</center>
+</body>
+</html>
+

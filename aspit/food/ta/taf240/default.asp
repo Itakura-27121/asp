@@ -1,0 +1,249 @@
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<!-- Revision 16.3.29 -->
+<%
+'************************************************************************
+' INCLUDE 
+'************************************************************************
+%>
+<!--#INCLUDE FILE="../../../food/common/format.asp"-->
+<!--#INCLUDE FILE="../../../food/common/javascript.asp"-->
+<!--#INCLUDE FILE="../../../food/common/javacheck.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/include_core.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/vbs_multidevice.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/vbs_sql.asp"-->	
+<!--#INCLUDE FILE="../../../food/common_t/vbs_html.asp"-->			
+<!--#INCLUDE FILE="../../../food/common_t/vbs_vbscript_view.asp"-->	
+<!--#INCLUDE FILE="../../../food/common_t/vbs_vbscript_sub.asp"-->	
+<!--#INCLUDE FILE="../../../food/common_t/selectbox/common.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox/kigyo/KigyoSelect.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox/kigyo/KigyoSelect_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox/tenpo/TenpoSelect.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox/tenpo/TenpoSelect_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox/tenpo/TenpoSearch.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox/tenpo/TenpoSearch_js.asp"-->
+<!--#INCLUDE FILE="../../../drillDown.asp"-->
+<!--#INCLUDE FILE="../../../food/ta/common/include.asp"-->
+<!--#INCLUDE FILE="./error.asp"-->
+<!--#INCLUDE FILE="./kensaku.asp"-->
+<!--#INCLUDE FILE="./meisai.asp"-->
+<%
+'************************************************************************
+'*  ファイル名      : default.asp
+'*  機能概要        : 月別売上予算入力：開始画面
+'*  備考            :
+'*  更新履歴        : Rev 11.6.13 新規作成 by 橋本
+'*                  : Rev 14.10.21 includeファイルの変更  by 末永
+'*                  : Rev 16.3.29  No.16_006 InputNumber追加対応 by 末永
+'************************************************************************
+'定数宣言
+Const P_CON_TITLE = "月別売上予算入力"
+Const P_CON_LINK = "月別売上比率入力"
+Const P_CON_UPDATE = "UPDATE"
+Const P_CON_SEARCH = "SEARCH"
+Const P_CON_LOG_NAME = "taf240"
+Const P_CON_KINGAKU = "金額"
+Const P_CON_KYAKUSU = "客数"
+Const P_CON_URL = "../taf240/default.asp"
+
+'変数宣言
+Dim apStrDetail                 
+Dim apStrPhase                  'ボタンアクション
+Dim apStrStartMode              '開始モード
+Dim apStrSearchFlg              '検索フラグ
+Dim apStrNextSearchExecuteFlg   '検索実行フラグ
+
+'SESSIONIDを設定
+SESSION("PROCID") = "TAF240"
+
+'セッションの値設定
+Call cfSessionSet
+
+'セッションチェック
+If Not cfSessionChk() Then
+    Response.End()
+end if
+
+'使用可能ユーザであるかどうかチェック
+Call csCheckUseFunction(SESSION("PROCID"))
+    
+Call asMain_Init()
+
+Sub asMain_Init()
+'************************************************************************
+'*  関数名      : Sub asMain_Init()
+'*  機能概要    : 初期処理
+'*  引数        : 
+'*  備考        :
+'*  更新履歴    : Rev 11.6.13 新規作成 by 橋本
+'************************************************************************  
+  apIntDefault_ErrCd = 0
+  apStrPhase = CStr(Request("hidPhase"))
+  apStrStartMode = CStr(Request("hidStartMode"))
+  apLngKigyoCd = CStr(Session("Wk_ComCd"))
+  apStrSearchFlg = CStr(Request("hidSearchDispFlg"))
+  apStrBackURL = "../" & LCase(SESSION("PROCID")) & "/default.asp"
+  
+  If Session("Wk_ComType") = "4" Then
+    apIntTenpoCd = Session("wk_BrcCD")
+    apStrSelTenpoName = Session("wk_BrcName")
+  End If
+  
+  'DB接続
+  If Not cfConnectDatabase Then
+    apIntDefault_ErrCd = 99
+    Exit Sub
+  End If
+  
+  '更新
+  If apStrPhase = P_CON_UPDATE Then
+    Call asSetSearchCondition()
+    If Not afDataTouroku Then
+      Exit Sub
+    End If
+  End If
+  
+  '年度を取得
+  If Not afGetHiduke() Then
+    Call cfCloseDatabase
+    Exit Sub
+  End If
+  
+  '検索条件設定
+  Call asSetSearchCondition()
+  
+  '店舗を取得
+  If Not afGetTenpo() Then
+    Call cfCloseDatabase
+    Exit Sub
+  End If
+  
+  '店舗リストデータ存在チェック
+  If Not cfIsExsistTenpoList(Cint(Right(Session("PROCID"),1)), apLngKigyoCd, Session("LOGONID"), 0, apStrKitenDay, False) Then
+    apIntDefault_ErrCd = 2
+    Exit Sub
+  End If
+  
+  If apIntDefault_ErrCd = 0 Then
+    '明細を取得(検索ボタン押下時)
+    If apStrSearchFlg <> "0" And apStrSearchFlg <> "" Then
+      If afGetInitData() Then
+        Call asGetM_Data()
+      End If
+    End If    
+  End If
+  
+  'データベース接続解除
+  Call cfCloseDatabase
+  
+  '更新ボタン設定
+  If apStrPhase = "" or apStrPhase = P_CON_UPDATE Then
+    apBlnImgUpdateVisible = "false"
+  Else
+    apBlnImgUpdateVisible = "true"
+  End If
+  
+  '検索ボタン設定
+  apBlnImgSearchVisible = "true"
+
+  'リセット用の値設定
+  If apStrPhase = "TAF250" Or  apStrPhase = "TAF260" Then
+    apStrResetSelNendo  = apStrSelNendo
+    apStrResetRdoJyoken = apStrRdoJyoken
+    apIntResetTenpoIdx  = apStrSelTenpo
+  ElseIf apStrPhase = "" Then
+    apStrResetSelNendo   = apStrNendo
+    apStrResetRdoJyoken = "1"
+    apIntResetTenpoIdx = ""
+  Else
+    apStrResetSelNendo  = Request("hidResetNendo")
+    apStrResetRdoJyoken = Request("hidResetRdoJyoken")
+    apIntResetTenpoIdx = Request("hidResetTenpoIdx")
+  End If  
+End Sub
+%>
+
+<html>
+  <head>
+    <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
+    <meta name="GENERATOR" Content="Microsoft Visual Studio 6.0">
+    <meta name="format-detection" content="telephone=no">
+    <title>
+      <%= P_CON_TITLE %>
+    </title>
+    <link rel="StyleSheet" type="text/css" href="<%= TA_CSS %>">
+    <% Call csIncludeCommonCssHtmlHeader()
+       Call csIncludeCommonJavascriptHtmlHeader()
+       Call csIncludeCommonJavascript_Ta()
+       Call csIncludeTenpoSelectHeader()
+       Call csIncludeTenpoSearchHeader()
+       Call csGetCookie
+       Call csSetCookie
+       Call csSetCookieDdown
+       Call csCommonDivHtml() %>
+  </head>
+  <body<% If apStrPhase = P_CON_SEARCH And apIntDefault_ErrCd = "0" Then Response.Write " onload=document.getElementById('txtNenYosan').focus();" %>>
+    <div id="idDivMain">
+    <div class="divHeader">
+      <div class="divCommand">
+        <% 'コマンド用のASPファイルをインクルード %>
+        <!--#INCLUDE FILE="command.asp"-->
+      </div>
+      <div class="divTitle" style="width:95%">
+        <% 'タイトル用のASPファイルをインクルード %>
+        <!--#INCLUDE FILE="title.asp"-->
+      </div>
+    </div>
+    <% '明細部の表示 %>
+    <div class="divMain">
+    <% If apIntDefault_ErrCd <> 0  And apIntDefault_ErrCd <> 5 Then
+       'エラーメッセージ
+        Call asDisplayMsg(apIntDefault_ErrCd)
+       Else
+        '検索条件入力欄
+        Call asMakeHTML()
+        '更新の場合
+        If apStrPhase = P_CON_UPDATE Then          
+          If apIntDefault_ErrCd = "0" Then
+            '正常終了メッセージ
+            Call asDisplayMsg(3)
+          Else
+            Call asDisplayMsg(apIntDefault_ErrCd)
+          End If
+        '検索の場合
+        ElseIf apStrSearchFlg ="1" Then
+          If apIntDefault_ErrCd = "0" Then
+            '明細データ
+            Call asMakeMeisaiHTML()
+          Else
+            Call asDisplayMsg(apIntDefault_ErrCd)
+          End If
+        End If
+       End If %>
+    </div>
+    <% 'POPUP 店舗検索画面
+        Call csCreateTenpoSearchHtml() %>
+    </div>
+  </body>
+  <script Language="JavaScript">
+  <!--
+    /**
+     * 初期ロード処理
+     */
+    $(document).ready(function()
+    {
+      // コマンドボタン表示制御
+      $("#imgSearch").toggle(<%= apBlnImgSearchVisible %>);
+      $("#imgRtn").toggle(<%= apBlnImgRtnVisible %>);
+      $("#imgUpdate").toggle(<%= apBlnImgUpdateVisible %>);      
+    });
+    
+    <% If apIntDefault_ErrCd = 0 Or apIntDefault_ErrCd = 5 Then %>
+    asjSetCondition();
+    <% End If %>
+    
+    //ブラウザの戻るボタンを無効化
+    history.forward();
+  -->
+  </script>
+</html>

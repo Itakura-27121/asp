@@ -1,0 +1,253 @@
+body {
+	background: url(null) fixed;
+}
+
+div.divCommandLock {
+	background-color: white;
+	position: fixed;
+	top: 0px;
+	left: 0px;
+	margin-top:0px;
+	 
+	/* IEのposition:fixedを実現 */
+	position: expression('absolute');
+	top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+}
+
+div.divMain {
+	margin-bottom:40px;
+}
+div.divMeisaiMain {
+	margin-top:5px;
+	width:850px;
+}
+
+/*
+	ヘッダー背景色
+	tblKigyo : 企業ヘッダー(緑)
+	tblTenpo : 店舗ヘッダー(青)
+	tblBumon : 部門ヘッダー(黄色)
+*/
+
+/* 企業 */
+table.tblKigyo {
+    background: -webkit-gradient(linear, center top, center bottom, from(#ffef99), to(gold));
+    border: 1px #bbbbbb solid;
+    margin-top:5px;
+    height:20px;
+}
+table.tblKigyo td {
+    padding-left:10px;
+}
+
+/* 店舗 */
+table.tblTenpo{
+    background: -webkit-gradient(linear, center top, center bottom, from(lightcyan), to(mediumseagreen));
+	border: 1px #bbbbbb solid;
+    margin-top:5px;
+    height:20px;
+}
+table.tblTenpo td {
+    padding-left:10px;
+}
+
+/* 部門 */
+table.tblBumon {
+    margin-top:5px;
+}
+
+table.tblBumon > tbody > tr:first-child > td:first-child{
+    padding:3px;
+    border-right:0px;
+}
+table.tblBumon > tbody > tr:first-child > td:last-child{
+	padding:3px;
+	border-left:0px;
+}
+
+tr.trBumon{
+	background: -webkit-gradient(linear, center top, center bottom, from(lightsteelblue), to(steelblue));
+}
+
+
+
+/*伝票表示ボタン*/
+.btnDenpyou {
+    padding:0px;
+    width: 80px;
+    height: 30px;
+    -webkit-border-radius: 4px;
+    background: -webkit-gradient(linear, left top, left bottom,
+                   from(wheat),
+                   color-stop(0.5, sandybrown),
+                   color-stop(0.5, #ffa333),
+                   to(darkorange)
+                );
+    color: black;
+    border:2px solid lightgrey;
+    text-shadow: -1px -1px 0 lightgrey;
+    text-align:center;
+}
+
+
+/*買掛締済み*/
+tr.trShime{
+	background: -webkit-gradient(linear, center top, center bottom, from(gainsboro), to(silver));
+}
+
+/*未出荷伝票*/
+tr.trHenpin{
+	background: -webkit-gradient(linear, center top, center bottom, from(mistyrose), to(lightcoral));
+}
+
+/*小さめフォント*/
+font.fontSmall{
+	font-size:9pt;
+}
+
+div.denMeisaiBody {
+    width:97%;
+    margin:0px auto;
+    margin-bottom:220px;
+}
+td.tdDenInfoHeader {
+    padding:0px;
+    width: 100%;
+    font-size: 8pt;
+    color: blue;
+}
+
+td.tdDenInfoHeader_Tablet {
+    padding:0px;
+    width: 100%;
+    font-size: 10pt;
+    color: blue;
+}
+
+td.tdDenInfoField {
+    padding-left:5px;
+    width: 100%;
+    font-size: 12pt;
+}
+
+table.tblDenpyoBtn {
+    padding:0px 5px 0px 5px;
+    height: 45px;
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
+    background: -webkit-gradient(linear, center top, center bottom, from(navajowhite), to(orange));
+    border: 1px gray solid;
+    white-space: nowrap;
+}
+
+table.tblDenpyoBtn_S {
+    padding:0px 2px 0px 2px;
+    height: 36px;
+    -webkit-border-radius: 4px;
+    border-radius: 4px;
+    background: -webkit-gradient(linear, center top, center bottom, from(navajowhite), to(orange));
+    border: 1px gray solid;
+    white-space: nowrap;
+}
+
+/***********************************************************************
+ レイヤー用CSS
+*/
+
+/***********************************************************************
+ Ajax用CSS
+	imgAjaxWait           : AjaxWait画像
+	idAjaxWaitBlock       : Wait中操作のブロックレイヤー
+	idAjaxWaitBlockIFrame : Wait中操作のブロックレイヤー(IE用)
+
+*/
+
+#imgAjaxWait {
+	z-index:60;
+	position:absolute;
+	top:50%;
+	left:50%;
+	margin-top:-5px;
+	margin-left:-5px;
+	display:none;
+}
+#idAjaxWaitBlock {
+	z-index:50;
+	position:absolute;
+	top:0px; left:0px;
+	width:100%;
+	height:100%;
+	display:none;
+	background-color:black;
+	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
+	filter:alpha( opacity=0 );			/*IE7以前用*/
+	opacity:0;							/*IE以外用*/
+}
+#idAjaxWaitBlockIFrame {
+	z-index:50;
+	position:absolute;
+	top:0px; left:0px;
+	width:100%;
+	height:100%;
+	display:none;
+	background-color:black;
+	-ms-filter:'alpha( opacity=40 )';	/*IE8以降用*/
+	filter:alpha( opacity=40 );			/*IE7以前用*/
+	opacity:0.4;						/*IE以外用*/
+}
+
+
+/***********************************************************************
+ その他
+
+*/
+
+.CommandBackgroundIFrame {
+	z-index:10;
+	position: fixed;
+	top:0px; left:0px;
+	width:800px;
+	height:87px;
+	display:block;
+	background-color:black;
+	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
+	filter:alpha( opacity=0 );			/*IE7以前用*/
+	opacity:0;							/*IE以外用*/
+	/* IEのposition:fixedを実現 */
+	position: expression('absolute');
+	top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+	left: expression((documentElement.scrollLeft || document.body.scrollLeft) + 'px');
+}
+
+select.MultipleSelectBox {
+	width:300px;
+}
+
+.MultipleSelectSearchButton {
+	width:20px;
+	height:20px;
+}
+
+img.ShohinImage {
+	width:60px;
+	height:60px;
+}
+
+img.CommandButton {
+	display:none;
+}
+
+select {
+	vertical-align: middle;
+}
+img.imgCalender {
+	vertical-align: middle;
+}
+
+.cell_NoColor {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: black;
+	border: 1px gray solid;
+}

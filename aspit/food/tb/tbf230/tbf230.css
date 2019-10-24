@@ -1,0 +1,479 @@
+/* tbf230.css Rev 18.2.11 */
+
+
+/* 背景色なしフィールド */
+.defaultCell {
+	border: 1px #bbbbbb solid;
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+}
+
+.defaultShortCell {
+	border: 1px #bbbbbb solid;
+	padding: 0px 5px 0px 5px;
+	height: 23px;
+	vertical-align: middle;
+}
+
+.pointer {
+	cursor:pointer;
+}
+
+.visible_hidden{
+	visibility: hidden;
+}
+
+.clearfix:after{
+    content:".";
+    display:block;
+    height:0;
+    clear:both;
+    visibility:hidden;
+}
+
+.clearfix{
+    display:inline-block;
+    min-height:1%;  /* for IE 7*/
+}
+
+
+.cellTime_header {
+	padding: 0px 5px 0px 5px;
+	vertical-align: middle;
+	color: white;
+	font-weight:bold;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#69b076, #007b43);
+	background:-webkit-gradient(linear, left top, left bottom, from(#69b076), to(#007b43));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#69b076,EndColorStr=#007b43);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#69b076,EndColorStr=#007b43)";
+}
+
+.cellTime_field {
+	padding: 0px 5px 0px 5px;
+	vertical-align: middle;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#f5f5dc, #e0ebaf);
+	background:-webkit-gradient(linear, left top, left bottom, from(#f5f5dc), to(#e0ebaf));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#f5f5dc,EndColorStr=#e0ebaf);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#f5f5dc,EndColorStr=#e0ebaf)";
+}
+
+.cellTime_ouen {
+	padding: 0px 5px 0px 5px;
+	vertical-align: middle;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#fffacd, #fafad2);
+	background:-webkit-gradient(linear, left top, left bottom, from(#fffacd), to(#fafad2));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fffacd,EndColorStr=#fafad2);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fffacd,EndColorStr=#fafad2)";
+}
+
+.cellTime_header_search{
+	padding: 0px 5px 0px 5px;
+	vertical-align: middle;
+	color: white;
+	font-weight:bold;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#c5c56a, #7b8d42);
+	background:-webkit-gradient(linear, left top, left bottom, from(#c5c56a), to(#7b8d42));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#c5c56a,EndColorStr=#7b8d42);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#c5c56a,EndColorStr=#7b8d42)";
+}
+
+.cell_short {
+	height: 23px;
+}
+
+.cell_default {
+	height: 28px;
+}
+
+/* positionのclear */
+.positionClear {
+	clear: both;
+}
+
+.colorBlack {
+	color: black;
+}
+
+.colorRed {
+	color: red;
+}
+
+/* 選択不可（長押し時のポップアップメニュー無効化） */
+.select-none{
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+}
+
+
+/*************************
+    デフォルト画面
+**************************/
+
+/* GPS設定画面 */
+#divSetGPS {
+	background-color: white;
+	width: 500px;
+	height: 250px;
+	margin-left: 10px;
+}
+
+/* パスワード設定画面 */
+#divPassWord {
+	background-color: white;
+	width: 400px;
+	height: 250px;
+	margin-left:10px;
+}
+
+
+/*************************
+    ヘッダー画面
+**************************/
+
+/* タイトル背景DIV */
+#divHeaderTitle {
+	background-color: #e0ebaf;
+	color: darkgreen;
+	border-bottom-width: 3px;
+	border-bottom-style: solid;
+	border-color: #006400;
+	padding-bottom: 5px;
+	padding-top: 5px;
+	width: 100%;
+	height: 40px;
+	position: relative;
+}
+
+/* タイトル部タイトル名 */
+#divHeaderTitleName {
+	position: absolute;
+	bottom: 5px;
+	left: 10px;
+}
+
+/* タイトル部企業店舗名 */
+#divHeaderKigyoTenpo {
+	position: absolute;
+	bottom: 5px;
+	left: 200px;
+}
+
+/* タイトル部二重起動メッセージ */
+#tblDoubleLoginMsg {
+	border-style: double;
+	border-color: red;
+	position: absolute;
+	top: 0px;
+	right: 110px;
+}
+
+/* タイトル部ボタン */
+#divHeaderButton {
+	position: absolute;
+	bottom: 0px;
+	right: 10px;
+}
+
+/* ヘッダータイトル名のフォント */
+.HeaderTitleFont {
+	font-size:18pt;
+	font-weight:bold;
+}
+
+/* ヘッダー企業店舗名の位置 */
+.HeaderKigyoTenpoPosition {
+	margin-left: 40px;
+}
+
+
+/*************************
+    タイムレコーダー画面
+**************************/
+
+/* アナログ時計 */
+.clock_face {
+	width: 152px;
+	height: 152px;
+	background-image: url("images/clock_back.gif");
+	position: relative;
+}
+
+.clock_hours,
+.clock_minutes,
+.clock_seconds,
+.clock_center {
+	width: 152px;
+	height: 152px;
+	position: absolute;
+	top: 0;
+	left: 0;
+}
+
+
+/* 年月日タイトル */
+.DateTitleFont {
+	font-family: 'HG丸ｺﾞｼｯｸM-PRO',sans-serif ;
+	font-size: 12pt;
+}
+
+.DateTitleBack {
+	width: 690px;
+	background-color: #e0ebaf;
+	height: 30px;
+	padding: 5px;
+	font-weight: bold;
+	border: solid 2px #808080;
+}
+
+.DateTitleDate {
+/*
+	color:#006400;
+*/
+	color:black;
+	padding-left: 10px;
+	padding-right: 5px;
+}
+
+.DateTitleTime {
+/*
+	color:#0000cd;
+*/
+	color:blue;
+	padding-left: 5px;
+	padding-right: 10px;
+}
+
+/* タイトル部背景グラデーション */
+.TitleBackGroundGradation {
+	background:-moz-linear-gradient(#66cc33, white);
+	background:-webkit-gradient(linear, left top, left bottom, from(#66cc33), to(white));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#66cc33,EndColorStr=white);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#66cc33,EndColorStr=white)";
+}
+
+
+/* 選択従業員背景 */
+.SelectJugyouin {
+	background:-moz-linear-gradient(#ffc04c, orange);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffc04c), to(orange));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffc04c,EndColorStr=orange);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffc04c,EndColorStr=orange)";
+}
+
+
+/* 選択時フィールド背景 */
+.SelectField {
+	color:white;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(red, red);
+	background:-webkit-gradient(linear, left top, left bottom, from(red), to(red));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=red,EndColorStr=red);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=red,EndColorStr=red)";
+}
+
+/* 出勤時間背景 */
+.ShukkinColor {
+	color:white;
+	font-weight:bold;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#ffccdd, #ff6699);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffccdd), to(#ff6699));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffccdd,EndColorStr=#ff6699);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffccdd,EndColorStr=#ff6699)";
+}
+
+/* 入店時間背景 */
+.NyuutenColor {
+	color:white;
+	font-weight:bold;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#ffa899, tomato);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffa899), to(tomato));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffa899,EndColorStr=tomato);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffa899,EndColorStr=tomato)";
+}
+
+/* 退勤時間背景 */
+.TaikinColor {
+	color:white;
+	font-weight:bold;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#7ab0cc, #3399cc);
+	background:-webkit-gradient(linear, left top, left bottom, from(#7ab0cc), to(#3399cc));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#7ab0cc,EndColorStr=#3399cc);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#7ab0cc,EndColorStr=#3399cc)";
+}
+
+/* 退店時間背景 */
+.TaitenColor {
+	color:white;
+	font-weight:bold;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#ad8ecc, #9966cc);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ad8ecc), to(#9966cc));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ad8ecc,EndColorStr=#9966cc);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ad8ecc,EndColorStr=#9966cc)";
+}
+
+/* 休憩時間背景 */
+.RestTimeColor {
+	color:white;
+	font-weight:bold;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#b0cca3, #66cc33);
+	background:-webkit-gradient(linear, left top, left bottom, from(#b0cca3), to(#66cc33));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#b0cca3,EndColorStr=#66cc33);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#b0cca3,EndColorStr=#66cc33)";
+}
+
+/* 氏名背景 */
+.ShimeiColor {
+	color:white;
+	font-weight:bold;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#999999, #666666);
+	background:-webkit-gradient(linear, left top, left bottom, from(#999999), to(#666666));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#999999,EndColorStr=#666666);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#999999,EndColorStr=#666666)";
+}
+
+/* カウント背景 */
+.CountColor {
+	color:white;
+	font-weight:bold;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#ffbf7f, #ff9933);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffbf7f), to(#ff9933));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffbf7f,EndColorStr=#ff9933);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffbf7f,EndColorStr=#ff9933)";
+}
+
+/* 氏名フィールド背景 */
+.ShimeiFieldColor {
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#ffefd5, #ffefd5);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffefd5), to(#ffefd5));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffefd5,EndColorStr=#ffefd5);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffefd5,EndColorStr=#ffefd5)";
+}
+
+
+
+/* ボタンテーブル背景 */
+.ButtonTableColor {
+	border: 1px #ffdead solid;
+	background:-moz-linear-gradient(#ffefd5, #ffefd5);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffefd5), to(#ffefd5));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffefd5,EndColorStr=#ffefd5);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffefd5,EndColorStr=#ffefd5)";
+}
+
+/* ボタンテーブル背景(グラデーションバージョン) */
+.ButtonTableColorGradation {
+	border: none;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* 出退勤ボタン共通スタイル */
+.InputButton {
+	border:0px;
+	cursor:pointer;
+	margin:2px;
+}
+.btntext {
+/*
+	font-family: 'HG丸ｺﾞｼｯｸM-PRO',sans-serif ;
+*/
+	font-weight:bolder;
+	font-size:11pt;
+	color:black;
+/*
+	text-shadow: 1px 1px 3px dimgray ;
+	filter: dropshadow( color=dimgray, offx=2, offy=2, positive=1 );
+*/
+	width:100%;
+}
+.btntext_Kakutei {
+	font-family: 'HG丸ｺﾞｼｯｸM-PRO',sans-serif ;
+	font-weight:bolder;
+	font-size:11pt;
+	color:black ;
+/*
+	text-shadow: 1px 1px 3px dimgray ;
+	filter: dropshadow( color=dimgray, offx=2, offy=2, positive=1 );
+*/
+	width:100%;
+}
+
+
+/*************************
+    出勤者一覧画面
+**************************/
+
+/* 表示非表示×ボタンの透過 */
+.Transparent{
+	filter: Alpha(opacity=50); /* IE系 */
+	opacity: 0.5;/* Mozzila系 */
+}
+
+/* 休憩中背景色 */
+.RestNowColor {
+	padding: 0px 5px 0px 5px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#cee5ce, #99cc99);
+	background:-webkit-gradient(linear, left top, left bottom, from(#cee5ce), to(#99cc99));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#cee5ce,EndColorStr=#99cc99);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#cee5ce,EndColorStr=#99cc99)";
+}
+
+/* 退勤・エラー背景色 */
+.TaikinErrorColor {
+	padding: 0px 5px 0px 5px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#e6e6e6, #cccccc);
+	background:-webkit-gradient(linear, left top, left bottom, from(#e6e6e6), to(#cccccc));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#e6e6e6,EndColorStr=#cccccc);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#e6e6e6,EndColorStr=#cccccc)";
+}
+
+
+
+/*************************
+    出勤予定者一覧画面
+**************************/
+
+/* 出勤予定チェック背景色 */
+.YoteiCheckColor {
+	padding: 0px 5px 0px 5px;
+	vertical-align: middle;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#efa7a7, #f08080);
+	background:-webkit-gradient(linear, left top, left bottom, from(#efa7a7), to(#f08080));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#efa7a7,EndColorStr=#f08080);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#efa7a7,EndColorStr=#f08080)";
+}
+
+
+
+
+/*************************
+    サブウィンドウ画面
+**************************/
+
+/* サブウィンドウ明細画面DIV */
+.divSubWindowMeisai {
+	padding:20px;
+}
+

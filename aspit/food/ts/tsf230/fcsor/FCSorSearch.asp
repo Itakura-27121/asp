@@ -1,0 +1,211 @@
+<!-- Rev 12.3.30 FCSorSearch.asp -->
+<%
+'************************************************************************
+'*  モジュール名	: FCSorSearch.asp
+'*  機能概要		: FCｻﾞｰ検索レイヤー共通処理
+'*  備考			: 
+'*  更新履歴		: Rev 11.11.11 新規作成 By 高木
+'*  更新履歴        : Rev 12.3.30 レイヤが正しく表示されない不具合を修正 By 田坂
+'************************************************************************
+
+Sub csCreateFCSorSearchHtml()
+'************************************************************************
+'*  関数名		: Sub csCreateFCSorSearchHtml()
+'*  機能概要	: FCｻﾞｰ検索画面のHTMLを作成
+'*  引数		: 無し
+'*  備考		: 
+'*  更新履歴	: Rev 11.11.11 新規作成 By 高木
+'*  更新履歴	: Rev 12.3.30 レイヤが正しく表示されない不具合を修正 By 田坂
+'************************************************************************
+%>
+<div id="idFCSorSecondSearchArea" class="PopupWrapper common_search_background" style="width:400px; height:auto;">
+	
+	<%'タイトル部%>
+	<div class="common_search_div_title">
+		<div class="common_search_divArrow" style="float:left;">&gt;&gt;</div>
+		<div style="float:left;">FCｻﾞｰ選択</div>
+		<img src="<% = G_CON_IMG_BTN_CLOSE_LAYER %>" class="img_button PopupCloser" style="float:right;">
+		<div style="clear:both;">
+		</div>
+	</div>
+		
+	<%'検索条件入力部%>
+	<div style="width:100%; text-align:left;">
+		<form name="frmFCSorListSearch">
+			<table class="TenpoSearchArea_SearchTable" style="width:100%; float:left;">
+			<tr>
+				<td colspan="2" class="common_search_cell_header">FCｻﾞｰ検索</td>
+			</tr>
+			<tr>
+				<td width="80px" class="common_search_cell_header">
+					表示件数
+				</td>
+				<td width="*" class="common_search_cell_field">
+					<select size="1" name="selDispNum" class="selNum2">
+						<option value="5">5</option>
+						<option value="10" selected>10</option>
+						<option value="15">15</option>
+						<option value="20">20</option>
+						<option value="25">25</option>
+					</select>件
+				</td>
+			</tr>
+			<tr>
+				<td class="common_search_cell_header">
+					コード
+				</td>
+				<td class="common_search_cell_field">
+					<input type="text" name="txtCodeFrom" maxlength="8" class="txtNum8">
+					～
+					<input type="text" name="txtCodeTo" maxlength="8" class="txtNum8">
+				</td>
+			</tr>
+			<tr>
+				<td class="common_search_cell_header">
+					名称
+				</td>
+				<td class="common_search_cell_field">
+					＊<input type="text" name="txtName" style="width:200px;">＊
+				</td>
+			</tr>
+			</table>
+			<div style="clear:both;">
+			</div>
+		</form>
+		<%'Ajax待ち画像%>
+		<div id="idAjaxWaitGif_FC" style="position:absolute; top:100px; left:175px; display:none;">
+			<table class="tbl_radius tbl_border" align="center">
+			<tr><td style="padding:10px; background: white;">
+				<img src="<%=G_CON_IMG_ICON_AJAX_WAIT%>">
+			</td></tr>
+			</table>
+		</div>
+	</div>
+		
+	<%'明細部%>
+	<div id="idFCSorSecondSearchArea_MeisaiWrapper" style="width:100%;">
+	</div>
+
+	<%'コマンドボタン部%>
+	<div id="idFCSorSecondSearchArea_CommandWrapper" style="width:100%; height:30px;">
+		<table width="100%">
+		<tr>
+			<td width="50%" align="center">
+				<img src="<% = G_CON_IMG_BTN_SUB_CLEAR%>" class="img_button" onclick="document.frmFCSorListSearch.reset();">
+			</td>
+			<td width="50%" align="center">
+				<img src="<% = G_CON_IMG_BTN_SUB_SEARCH%>" class="img_button" onclick="if(cfFcFCSorSelectInputCheck() == true){cfExecuteFCSorSearch(0, 0);}">
+			</td>
+		</tr>
+		</table>
+	</div>
+	
+</div>
+<%
+End Sub
+
+Sub csCreateFCSorSearchHtml_NoFrame()
+'************************************************************************
+'*  関数名		: Sub csCreateFCSorSearchHtml_NoFrame()
+'*  機能概要	: FCｵｰﾅｰ検索画面のHTMLを作成(フレーム無し)
+'*  引数		: 無し
+'*  備考		: 
+'*  更新履歴	: Rev 11.10.23 新規作成 By 高木
+'*  更新履歴	: Rev 12.3.30 レイヤが正しく表示されない不具合を修正 By 田坂
+'************************************************************************
+%>
+<div id="idFCSorSecondSearchArea" class="PopupWrapper common_search_background">
+	
+	<%'タイトル部%>
+	<div class="common_search_div_title" style="width:94%; margin-left:3%; margin-right:3%;">
+		<div class="common_search_divArrow" style="float:left;">&gt;&gt;</div>
+		<div style="float:left;">FCｵｰﾅｰ選択</div>
+		<img src="<% = G_CON_IMG_BTN_CLOSE_LAYER %>" class="img_button PopupCloser" style="float:right;">
+		<div style="clear:both;">
+		</div>
+	</div>
+	
+	<%'検索条件入力部%>
+	<div style="width:94%; margin-left:3%; margin-right:3%;">
+		<form name="frmFCSorListSearch">
+			<table class="TenpoSearchArea_SearchTable" style="width:100%;">
+			<tr>
+				<td colspan="2" class="common_search_cell_header">FCｻﾞｰ検索</td>
+			</tr>
+			<tr>
+				<td width="60px" class="common_search_cell_header">
+					表示件数
+				</td>
+				<td width="*" class="common_search_cell_field">
+					<select size="1" name="selDispNum" class="selNum2">
+						<option value="5">5</option>
+						<option value="10" selected>10</option>
+						<option value="15">15</option>
+						<option value="20">20</option>
+						<option value="25">25</option>
+					</select>件
+				</td>
+			</tr>
+			<tr>
+				<td class="common_search_cell_header">
+					コード
+				</td>
+				<td class="common_search_cell_field">
+					<input type="text" name="txtCodeFrom" maxlength="4" class="txtNum4">
+					～
+					<input type="text" name="txtCodeTo" maxlength="4" class="txtNum4">
+				</td>
+			</tr>
+			<tr>
+				<td class="common_search_cell_header">
+					名称
+				</td>
+				<td class="common_search_cell_field">
+					<table style="width:100%">
+					<tr>
+						<td>＊</td>
+						<td><input type="text" name="txtName" class="txt_100per"></td>
+						<td>＊</td>
+					</tr>
+					</table>
+				</td>
+			</tr>
+			</table>
+		</form>
+				
+		<%'Ajax待ち画像%>
+		<table id="idAjaxWaitGif_FC" style="position:absolute; top:90px; left:0px; width:100%; display:none;">
+		<tr>
+			<td class="cell_center">
+				<table align="center" class="tbl_radius" style="background-color:white;">
+				<tr>
+					<td><img src="<%=G_CON_IMG_ICON_AJAX_WAIT%>"></td>
+				</tr>
+				</table>
+			</td>
+		</tr>
+		</table>
+	</div>
+	
+	<%'明細部%>
+	<div id="idFCSorSecondSearchArea_MeisaiWrapper" style="width:94%; margin-left:3%; margin-right:3%;">
+	</div>
+	
+	<%'コマンドボタン部%>
+	<div id="idFCSorSecondSearchArea_CommandWrapper" style="width:94%; margin-left:3%; margin-right:3%; height:30px;">
+		<table width="100%">
+		<tr>
+			<td width="50%" align="center">
+				<img src="<% = G_CON_IMG_BTN_SUB_CLEAR%>" class="img_button" onclick="document.frmFCSorListSearch.reset();">
+			</td>
+			<td width="50%" align="center">
+				<img src="<% = G_CON_IMG_BTN_SUB_SEARCH%>" class="img_button" onclick="if(cfFcFCSorSelectInputCheck() == true){cfExecuteFCSorSearch(0, 0);}">
+			</td>
+		</tr>
+		</table>
+	</div>
+	
+</div>
+<%
+End Sub
+%>

@@ -1,0 +1,1103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ActiveReportsLayout 
+	GUIDLIB="{017E27C5-1149-44D6-8206-40DA1AB4A690}" GUIDREP="{860C328A-0935-46A4-9D21-E35F2A0977EA}" 
+	LICENSE="1000020061DE9B3D01F1D011A8E100A0C90F29FC30007900790074007400680078006900750069006F0071007200650064007400660068006700640072003400
+		7400660000003B7FD2001B26564594C48DAC4C674BED2000640065006D006F006C0069006300410052003400350036003200330034000000"
+	PrintWidth="15060"
+	DocumentName="ActiveReportsﾄﾞｷｭﾒﾝﾄ"
+	ScriptLang="VBScript"
+>
+<Watermark
+		>
+</Watermark>
+<Script>
+<![CDATA[
+Sub OnReportStart
+	rpt.PrintWidth = rpt.Printer.PaperWidth - (rpt.PageSettings.LeftMargin + rpt.PageSettings.RightMargin)
+End Sub
+]]></Script>
+<PageSettings	LeftMargin="1000"
+	RightMargin="500"
+	TopMargin="500"
+	BottomMargin="500"
+	PaperSize="9"
+	PaperWidth="11904"
+	PaperHeight="16836"
+	Orientation="2"
+>
+</PageSettings>
+<StyleSheet>
+	<Style Name="Normal"
+	Value="font-family: ＭＳ Ｐゴシック; font-style: normal; font-variant: inherit; font-weight: normal; font-size: 10pt; font-size-adjust: inherit; font-stretch: inherit; color: rgb(0,0,0); background-color: rgb(255,255,255); background-image: inherit; background-repeat: inherit; background-attachment: inherit; background-x-position: inherit; background-y-position: inherit; opacity: inherit; word-spacing: inherit; letter-spacing: inherit; text-decoration: none; vertical-align: inherit; text-transform: inherit; text-align: inherit; text-indent: inherit; unicode-bidi: inherit; line-height: inherit; white-space: inherit; ddo-can-grow: inherit; ddo-can-shrink: inherit; ddo-char-set: 128; "
+	/>
+	<Style Name="Heading1"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 16pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading2"
+	Value="font-family: Times New Roman; font-style: italic; font-variant: inherit; font-weight: bold; font-size: 14pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading3"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 13pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading4"
+	/>
+</StyleSheet>
+<Sections>
+	<Section Type="PageHeader" Name="PageHeader"
+		Height="1365"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="Label1"
+		Left="0"
+		Top="75"
+		Width="14760"
+		Height="420"
+		Caption="店別仕分リスト"
+		ClassName="Normal"
+		Style="font-size: 18pt; font-style: italic; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblNouhin"
+		Left="6315"
+		Top="765"
+		Width="885"
+		Height="255"
+		Caption="納品日 ："
+		Multiline="0"
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label25"
+		Left="0"
+		Top="1185"
+		Width="1855"
+		Height="300"
+		Caption="商品CD・単位/商品名"
+		ClassName="Normal"
+		Style="text-align: left; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblGoukeiSub"
+		Left="1785"
+		Top="1185"
+		Width="1380"
+		Height="300"
+		Caption="数量/単価/金額"
+		ClassName="Normal"
+		Style="text-align: left; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label29"
+		Left="3200"
+		Top="1185"
+		Width="2100"
+		Height="300"
+		Caption="店コード/店名/数量"
+		ClassName="Normal"
+		Style="font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtNouhinbi"
+		DataField="納品日"
+		Left="7170"
+		Top="765"
+		Width="1545"
+		Height="255"
+		Text="9999/99/99"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label30"
+		Left="6315"
+		Top="1050"
+		Width="855"
+		Height="255"
+		Caption="発注日 ："
+		Multiline="0"
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHattyuDay"
+		DataField="発注日"
+		Left="7170"
+		Top="1050"
+		Width="1110"
+		Height="255"
+		Text="9999/99/99"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtShiiresakiNm"
+		DataField="仕入先名称"
+		Left="2055"
+		Top="495"
+		Width="4725"
+		Height="255"
+		Text="ＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮ"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKigyoName"
+		DataField="企業名称"
+		Left="12120"
+		Top="330"
+		Width="2880"
+		Height="255"
+		Text="ＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮ"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTEL"
+		DataField="電話番号"
+		Left="13695"
+		Top="840"
+		Width="1300"
+		Height="255"
+		Text="0999-99-9999"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtFAX"
+		DataField="FAX番号"
+		Left="13695"
+		Top="1110"
+		Width="1300"
+		Height="255"
+		Text="0999-99-9999"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label31"
+		Left="13095"
+		Top="840"
+		Width="630"
+		Height="255"
+		Caption="TEL ："
+		Multiline="0"
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label32"
+		Left="13095"
+		Top="1110"
+		Width="630"
+		Height="255"
+		Caption="FAX ："
+		Multiline="0"
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtEigyoNm"
+		DataField="営業所名称"
+		Left="2055"
+		Top="750"
+		Width="3825"
+		Height="255"
+		Text="ＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮ"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label33"
+		Left="0"
+		Top="495"
+		Width="1185"
+		Height="255"
+		Caption="受注企業名："
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtShiireCd"
+		DataField="仕入先CD"
+		Left="1185"
+		Top="495"
+		Width="870"
+		Height="255"
+		Text="99999999"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label34"
+		Left="0"
+		Top="750"
+		Width="1185"
+		Height="255"
+		Caption="営業所名　 ："
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtEigyoCd"
+		DataField="営業所CD"
+		Left="1185"
+		Top="750"
+		Width="870"
+		Height="255"
+		Text="999"
+		OutputFormat="#"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoNm"
+		DataField="店舗名称"
+		Left="12120"
+		Top="585"
+		Width="2865"
+		Height="255"
+		Text="ＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮ"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label35"
+		Left="10410"
+		Top="330"
+		Width="885"
+		Height="255"
+		Caption="企業名 ："
+		Multiline="0"
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label36"
+		Left="10410"
+		Top="585"
+		Width="885"
+		Height="255"
+		Caption="店舗名 ："
+		Multiline="0"
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKigyoCD"
+		DataField="企業CD"
+		Left="11220"
+		Top="330"
+		Width="900"
+		Height="255"
+		Text="99999999"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoCd"
+		DataField="店舗CD"
+		Left="11220"
+		Top="585"
+		Width="900"
+		Height="255"
+		Text="9999"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblPrintDateTime"
+		Left="11280"
+		Top="0"
+		Width="3705"
+		Height="255"
+		Caption="ﾌﾟﾘﾝﾄ日付"
+		Multiline="0"
+		ClassName="Normal"
+		Style="vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtBkSyoku"
+		Left="360"
+		Top="150"
+		Width="100"
+		Height="255"
+		Visible="0"
+		Text="9999999"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblGoukei"
+		Left="1770"
+		Top="975"
+		Width="795"
+		Height="240"
+		Caption="【合計】 "
+		ClassName="Normal"
+		Style="text-align: center; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidDispFlg"
+		DataField="表示フラグ"
+		Left="9150"
+		Top="1020"
+		Width="885"
+		Height="255"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+	'単位/金額の表示判定
+	if rpt.hidDispFlg.text=0 then
+		rpt.lblGoukei.visible=false
+		rpt.lblGoukeiSub.caption="    【合計】数量"
+	else
+		rpt.lblGoukei.visible=true
+		rpt.lblGoukeiSub.caption="数量/単価/金額"
+	end if
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghKigyo"
+		Height="0"
+		DataField="企業CD"
+		GroupKeepTogether="1"
+		KeepTogether="-1"
+	>
+	</Section>
+	<Section Type="GroupHeader" Name="ghTenpo"
+		Height="0"
+		DataField="店舗CD"
+		GroupKeepTogether="1"
+		NewPage="1"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghNohin"
+		Height="0"
+		DataField="納品日"
+		NewPage="1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghJutyu"
+		Height="0"
+		DataField="発注日"
+		RepeatStyle="4"
+		NewPage="1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="Detail" Name="Detail"
+		Height="885"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.DataControl"
+		Name="adoConn"
+		Left="1290"
+		Top="915"
+		Width="480"
+		Height="480"
+		Visible="0"
+		LockType="1"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSyohinCD"
+		DataField="企業食材CD"
+		Left="0"
+		Top="0"
+		Width="1290"
+		Height="255"
+		Text="9999999"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSyohinNM"
+		DataField="企業食材名称"
+		Left="0"
+		Top="240"
+		Width="2085"
+		Height="465"
+		Text="ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄABCDEFGHIJKLMNOPQRST"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCd1"
+		DataField="仕分店舗CD1"
+		Left="3120"
+		Top="0"
+		Width="900"
+		Height="255"
+		Text="99999999"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field11"
+		DataField="仕分店舗名1"
+		Left="3120"
+		Top="255"
+		Width="900"
+		Height="255"
+		Text="XXXXXXXX"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtGokei"
+		DataField="発注数量計"
+		Left="2100"
+		Top="0"
+		Width="870"
+		Height="255"
+		Text="99999.99"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSu1"
+		DataField="発注数量1"
+		Left="3120"
+		Top="510"
+		Width="900"
+		Height="255"
+		Text="99999999"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCd2"
+		DataField="仕分店舗CD2"
+		Left="4225"
+		Top="0"
+		Width="900"
+		Height="255"
+		Text="99999999"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCd3"
+		DataField="仕分店舗CD3"
+		Left="5325"
+		Top="0"
+		Width="900"
+		Height="255"
+		Text="99999999"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCd4"
+		DataField="仕分店舗CD4"
+		Left="6425"
+		Top="0"
+		Width="900"
+		Height="255"
+		Text="99999999"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCd5"
+		DataField="仕分店舗CD5"
+		Left="7525"
+		Top="0"
+		Width="900"
+		Height="255"
+		Text="99999999"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCd6"
+		DataField="仕分店舗CD6"
+		Left="8625"
+		Top="0"
+		Width="900"
+		Height="255"
+		Text="99999999"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCd7"
+		DataField="仕分店舗CD7"
+		Left="9725"
+		Top="0"
+		Width="900"
+		Height="255"
+		Text="99999999"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCd8"
+		DataField="仕分店舗CD8"
+		Left="10825"
+		Top="0"
+		Width="900"
+		Height="255"
+		Text="99999999"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCd9"
+		DataField="仕分店舗CD9"
+		Left="11925"
+		Top="0"
+		Width="900"
+		Height="255"
+		Text="99999999"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCd10"
+		DataField="仕分店舗CD10"
+		Left="13025"
+		Top="0"
+		Width="900"
+		Height="255"
+		Text="99999999"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCd11"
+		DataField="仕分店舗CD11"
+		Left="14125"
+		Top="0"
+		Width="900"
+		Height="255"
+		Text="99999999"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field25"
+		DataField="仕分店舗名2"
+		Left="4225"
+		Top="255"
+		Width="900"
+		Height="255"
+		Text="XXXXXXXX"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSu2"
+		DataField="発注数量2"
+		Left="4225"
+		Top="510"
+		Width="900"
+		Height="255"
+		Text="99999999"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field27"
+		DataField="仕分店舗名3"
+		Left="5325"
+		Top="255"
+		Width="900"
+		Height="255"
+		Text="XXXXXXXX"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSu3"
+		DataField="発注数量3"
+		Left="5325"
+		Top="510"
+		Width="900"
+		Height="255"
+		Text="99999999"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field29"
+		DataField="仕分店舗名4"
+		Left="6425"
+		Top="255"
+		Width="900"
+		Height="255"
+		Text="XXXXXXXX"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSu4"
+		DataField="発注数量4"
+		Left="6425"
+		Top="510"
+		Width="900"
+		Height="255"
+		Text="99999999"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field31"
+		DataField="仕分店舗名5"
+		Left="7525"
+		Top="255"
+		Width="900"
+		Height="255"
+		Text="XXXXXXXX"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSu5"
+		DataField="発注数量5"
+		Left="7525"
+		Top="510"
+		Width="900"
+		Height="255"
+		Text="99999999"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field33"
+		DataField="仕分店舗名6"
+		Left="8625"
+		Top="255"
+		Width="900"
+		Height="255"
+		Text="XXXXXXXX"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSu6"
+		DataField="発注数量6"
+		Left="8625"
+		Top="510"
+		Width="900"
+		Height="255"
+		Text="99999999"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field35"
+		DataField="仕分店舗名7"
+		Left="9725"
+		Top="255"
+		Width="900"
+		Height="255"
+		Text="XXXXXXXX"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSu7"
+		DataField="発注数量7"
+		Left="9725"
+		Top="510"
+		Width="900"
+		Height="255"
+		Text="99999999"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field37"
+		DataField="仕分店舗名8"
+		Left="10825"
+		Top="255"
+		Width="900"
+		Height="255"
+		Text="XXXXXXXX"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSu8"
+		DataField="発注数量8"
+		Left="10825"
+		Top="510"
+		Width="900"
+		Height="255"
+		Text="99999999"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field39"
+		DataField="仕分店舗名9"
+		Left="11925"
+		Top="255"
+		Width="900"
+		Height="255"
+		Text="XXXXXXXX"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSu9"
+		DataField="発注数量9"
+		Left="11925"
+		Top="510"
+		Width="900"
+		Height="255"
+		Text="99999999"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field41"
+		DataField="仕分店舗名10"
+		Left="13025"
+		Top="255"
+		Width="900"
+		Height="255"
+		Text="XXXXXXXX"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSu10"
+		DataField="発注数量10"
+		Left="13025"
+		Top="510"
+		Width="900"
+		Height="255"
+		Text="99999999"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field43"
+		DataField="仕分店舗名11"
+		Left="14125"
+		Top="255"
+		Width="900"
+		Height="255"
+		Text="XXXXXXXX"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSu11"
+		DataField="発注数量11"
+		Left="14125"
+		Top="510"
+		Width="900"
+		Height="255"
+		Text="99999999"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneMeisai"
+		X1="0"
+		Y1="0"
+		X2="14970"
+		Y2="0"
+		LineStyle="3"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTani"
+		DataField="発注単位"
+		Left="960"
+		Top="0"
+		Width="885"
+		Height="255"
+		Text="NNNN"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTanka"
+		DataField="発注単価"
+		Left="1830"
+		Top="255"
+		Width="1140"
+		Height="255"
+		Text="99,999.99"
+		OutputFormat="#,##0.00"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKingaku"
+		DataField="発注金額計"
+		Left="1575"
+		Top="510"
+		Width="1380"
+		Height="255"
+		Text="9,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	if rpt.txtBkSyoku.text<>rpt.txtSyohinCD.Text then
+		rpt.txtSyohinCD.visible=true
+		rpt.txtSyohinNM.visible=true
+		rpt.txtTani.Visible=true
+		rpt.txtGokei.Visible=true
+		rpt.txtTanka.Visible=true
+		rpt.txtKingaku.Visible=true
+       		rpt.lneMeisai.X1 = 15
+        		rpt.lneMeisai.LineStyle = 1
+	else
+		rpt.txtSyohinCD.visible=false
+		rpt.txtSyohinNM.visible=false
+		rpt.txtTani.Visible=false
+		rpt.txtGokei.Visible=false
+		rpt.txtTanka.Visible=false
+		rpt.txtKingaku.Visible=false
+       		rpt.lneMeisai.X1 = 3120
+        		rpt.lneMeisai.LineStyle = 3
+	end if
+	rpt.txtBkSyoku.text=rpt.txtSyohinCD.Text
+
+	' 空白および濁点を含む文字が含まれる場合の問題に対応するため8byteできる
+	rpt.Field11.text = left(rpt.Field11.text, 8)
+	rpt.Field25.text = left(rpt.Field25.text, 8)
+	rpt.Field27.text = left(rpt.Field27.text, 8)
+	rpt.Field29.text = left(rpt.Field29.text, 8)
+	rpt.Field31.text = left(rpt.Field31.text, 8)
+	rpt.Field33.text = left(rpt.Field33.text, 8)
+	rpt.Field35.text = left(rpt.Field35.text, 8)
+	rpt.Field37.text = left(rpt.Field37.text, 8)
+	rpt.Field39.text = left(rpt.Field39.text, 8)
+	rpt.Field41.text = left(rpt.Field41.text, 8)
+	rpt.Field43.text = left(rpt.Field43.text, 8)	
+
+	'単位/金額の表示判定
+	if rpt.hidDispFlg.text=0 then
+		rpt.txtTanka.visible=false
+		rpt.txtKingaku.visible=false
+	else
+		rpt.txtTanka.visible=true
+		rpt.txtKingaku.visible=true
+	end if
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfjutyu"
+		Height="0"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfNohin"
+		Height="0"
+	>
+	</Section>
+	<Section Type="GroupFooter" Name="gfTenpo"
+		Height="0"
+		KeepTogether="-1"
+	>
+	</Section>
+	<Section Type="GroupFooter" Name="gfKigyo"
+		Height="0"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[
+]]></Script>
+	</Section>
+	<Section Type="PageFooter" Name="PageFooter"
+		Height="420"
+		KeepTogether="-1"
+	>
+	</Section>
+</Sections>
+</ActiveReportsLayout>

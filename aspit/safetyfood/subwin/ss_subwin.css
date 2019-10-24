@@ -1,0 +1,55 @@
+BODY
+{
+    FONT-SIZE: 10pt;
+    FONT-FAMILY: '‚l‚r ‚oƒSƒVƒbƒN';
+    BACKGROUND-COLOR: floralwhite
+}
+P
+{
+    FONT-SIZE: 10pt;
+    FONT-FAMILY: '‚l‚r ‚oƒSƒVƒbƒN'
+}
+TR
+{
+    FONT-SIZE: 10pt;
+    FONT-FAMILY: '‚l‚r ‚oƒSƒVƒbƒN'
+}
+TD
+{
+    FONT-SIZE: 10pt;
+    FONT-FAMILY: '‚l‚r ‚oƒSƒVƒbƒN'
+}
+.tdHead
+{
+    COLOR: white;
+    BACKGROUND-COLOR: green
+}
+.tdData
+{
+    BACKGROUND-COLOR: white
+}
+.tblTitle
+{
+	BORDER-RIGHT: black 1px solid;
+    BORDER-TOP: black 1px solid;
+    BORDER-LEFT: black 1px solid;
+    BORDER-BOTTOM: black 1px solid;
+    BACKGROUND-COLOR: darkgray;
+    border-spacing: 5px;
+    cellspacing: 1;
+    cellpadding: 2;
+    bordercolor: black;
+    bordercolordark: darkgray;
+    bordercolorlight: gray
+}
+.tblCommand
+{
+    BORDER-RIGHT: 0px;
+    BORDER-TOP: 0px;
+    BORDER-LEFT: 0px;
+    BORDER-BOTTOM: 0px;
+    cellspacing: 0;
+    cellpadding: 0;
+    align: center;
+    valign: center
+}

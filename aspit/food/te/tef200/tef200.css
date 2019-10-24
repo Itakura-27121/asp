@@ -1,0 +1,67 @@
+/* tef200.css Rev 12.9.5 */
+
+/* テキストエリア */
+.txtAreaClass {
+	ime-mode: active;
+}
+
+/* ボタンの基本クラス */
+.btnButton{
+	border: 0;
+	background: none;
+	width: auto;
+	overflow: visible;
+	padding: 0px;
+}
+
+/* PC・タブレットのtd基本 */
+.tdDefault {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: black;
+}
+
+/* スマホのtd基本 */
+.tdDefault_Phone {
+	height: 40px;
+	vertical-align: middle;
+	color: black;
+}
+
+/* 背景色("出","任意"押下時) */
+.tdShukkin {
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#f5f5dc, #e0ebaf);
+	background:-webkit-gradient(linear, left top, left bottom, from(#f5f5dc), to(#e0ebaf));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#f5f5dc,EndColorStr=#e0ebaf);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#f5f5dc,EndColorStr=#e0ebaf)";
+}
+
+/* 背景色("変"押下時) */
+.tdHenkou {
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#b0c4de, #4682b4);
+	background:-webkit-gradient(linear, left top, left bottom, from(#b0c4de), to(#4682b4));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#b0c4de,EndColorStr=#4682b4);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#b0c4de,EndColorStr=#4682b4)";
+}
+
+
+/* 背景色("休"押下時) */
+.tdRest {
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#ffdead, #f4a460);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffdead), to(#f4a460));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffdead,EndColorStr=#f4a460);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffdead,EndColorStr=#f4a460)";
+}
+
+/* 背景色(修正不可時) */
+.tdDisabled {
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#dcdcdc, #c0c0c0);
+	background:-webkit-gradient(linear, left top, left bottom, from(#dcdcdc), to(#c0c0c0));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#dcdcdc,EndColorStr=#c0c0c0);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#dcdcdc,EndColorStr=#c0c0c0)";
+}

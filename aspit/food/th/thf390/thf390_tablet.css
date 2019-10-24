@@ -1,0 +1,49 @@
+/*
+ タブレット用
+*/
+/***********************************************************************
+ ヘッダ部用CSS
+	cell_field2_head_1			: 発注数量計算
+*/
+.cell_field2_head_1 {
+    padding: 0px 5px 0px 5px;
+    height: 55px;
+    vertical-align: middle;
+    background: -webkit-gradient(linear, left top, left bottom, from(#b0c4de), to(#4682b4));
+}
+
+/***********************************************************************
+ 明細のセル用CSS
+	cell_shiire_header			: 仕入先ヘッダ
+	cell_field_teiryohacchu_ipad: 定量（売上連動）
+	cell_field_teiryofixed_ipad	: 定量（固定）
+	cell_field2_1				: 発注数量計算
+*/
+.cell_shiire_header{
+	background: -webkit-gradient(linear, center top, center bottom, from(#ffef99), to(gold));
+	padding-left:5px;
+}
+.cell_field_teiryohacchu_ipad {
+	color: black;
+	height: 55px;
+	border: 1px #bbbbbb solid;
+	padding: 0px 5px 0px 5px;
+	vertical-align: middle;
+	background: -webkit-gradient(linear, left top, left bottom, from(#edffdb), to(#aaff72));
+	filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#edffdb,EndColorStr=#aaff72);
+}
+.cell_field_teiryofixed_ipad {
+	color: black;
+	height: 55px;
+	border: 1px #bbbbbb solid;
+	padding: 0px 5px 0px 5px;
+	vertical-align: middle;
+	background: -webkit-gradient(linear, left top, left bottom, from(#ffdab9), to(#eecfa1));
+	filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffdab9,EndColorStr=#eecfa1);
+}
+.cell_field2_1 {
+	padding: 0px 5px 0px 5px;
+	height: 55px;
+	vertical-align: middle;
+	background: -webkit-gradient(linear, left top, left bottom, from(#f0f8ff), to(#b0c4de));
+}

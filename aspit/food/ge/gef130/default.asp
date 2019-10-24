@@ -1,0 +1,60 @@
+<%@ Language=VBScript %><% Option Explicit %>
+<%
+'************************************************************************
+' INCLUDE 
+'************************************************************************
+%>
+<!--#INCLUDE FILE="../../common/include.asp"-->
+
+<!-- Revision 1.0.0 2002/03/06 -->
+
+<html>
+<head>
+<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
+<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
+
+<script Language="JavaScript">
+<!--
+	//ブラウザの戻るボタンを無効化
+	history.forward();
+-->
+</script>
+<title>最少人員入力</title>
+</head>
+
+<%
+	SESSION("PROCID") = "GEF130"	
+	'メイン
+	call asMain
+	
+Sub asMain()
+
+	'セッションの値設定
+	call cfSessionSet
+	
+	'セッションチェック
+	if not cfSessionChk then exit sub
+	%>
+	<frameset rows="120px,*" frameborder="YES" border="1" framespacing="1" cols="*">
+		<frameset cols="*,410px,110px" frameborder="YES" border="1" framespacing="1" cols="*">
+			<!--タイトル部分のファイル指定(上左)-->
+			<frame name="fraTitle" scrolling="no" src="title.asp" marginheight="5px" marginwidth="5px">
+			<!--検索部分のファイル指定(上中)-->
+			<frame name="fraKensaku" scrolling="no" src="kensaku.asp" marginheight="5px" marginwidth="5px">
+			<!--コマンド部分のファイル指定(上右)-->
+			<frame name="fraCommand" scrolling="no" src="command.asp" marginheight="5px" marginwidth="5px">
+		</frameset>
+		<!--明細部分のファイル指定(下)-->
+		<frame name="fraMeisai" scrolling="auto" src="../null.asp" marginheight="5px" marginwidth="5px">
+	</frameset>
+
+	<!--フレームが使用できないブラウザでの処理-->
+	<noframes>
+	<body>
+	<p>このページにはフレームが使用されていますが、お使いのブラウザではサポートされていません。
+	</body>
+	</noframes>
+	</html>
+	<%
+end sub
+%>

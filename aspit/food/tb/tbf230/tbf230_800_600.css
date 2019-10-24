@@ -1,0 +1,153 @@
+/* tbf230_default.css Rev 12.8.2 */
+
+
+/* disabledƒ{ƒ^ƒ“ LongVer */
+.Button_Disabled_Long {
+	background:url(images/800_600/disabled.jpg) no-repeat;
+	width:85px;
+	height:70px;
+	cursor:default;
+	word-wrap: break-word;
+}
+
+/* disabledƒ{ƒ^ƒ“ ShortVer */
+.Button_Disabled_Short {
+	background:url(images/800_600/disabled.jpg) no-repeat;
+	width:85px;
+	height:70px;
+	cursor:default;
+	word-wrap: break-word;
+}
+
+/* disabledƒ{ƒ^ƒ“ CountVer */
+.Button_Disabled_Count {
+	background:url(images/800_600/disabled_count.jpg) no-repeat;
+	width:115px;
+	height:35px;
+	cursor:default;
+	word-wrap: break-word;
+}
+
+/* disabledƒ{ƒ^ƒ“ Šm’èVer */
+.Button_Disabled_Kakutei {
+	background:url(images/800_600/disabled_kakutei.jpg) no-repeat;
+	width:355px;
+	height:35px;
+	cursor:default;
+}
+
+/* o‹Îƒ{ƒ^ƒ“”wŒi */
+.Button_Shukkin_off {
+	background:url(images/800_600/shukkin_off.jpg) no-repeat;
+	width:85px;
+	height:70px;
+}
+.Button_Shukkin_on {
+	background:url(images/800_600/shukkin_on.jpg) no-repeat;
+	width:85px;
+	height:70px;
+}
+
+/* ‹xŒeŠJnƒ{ƒ^ƒ“”wŒi */
+.Button_RestStart_off {
+	background:url(images/800_600/rest_start_off.jpg) no-repeat;
+	width:85px;
+	height:70px;
+}
+.Button_RestStart_on {
+	background:url(images/800_600/rest_start_on.jpg) no-repeat;
+	width:85px;
+	height:70px;
+}
+
+/* ‹xŒeI—¹ƒ{ƒ^ƒ“”wŒi */
+.Button_RestEnd_off {
+	background:url(images/800_600/rest_end_off.jpg) no-repeat;
+	width:85px;
+	height:70px;
+}
+.Button_RestEnd_on {
+	background:url(images/800_600/rest_end_on.jpg) no-repeat;
+	width:85px;
+	height:70px;
+}
+
+/* ‘Ş‹Îƒ{ƒ^ƒ“”wŒi */
+.Button_Taikin_off {
+	background:url(images/800_600/taikin_off.jpg) no-repeat;
+	width:85px;
+	height:70px;
+}
+.Button_Taikin_on {
+	background:url(images/800_600/taikin_on.jpg) no-repeat;
+	width:85px;
+	height:70px;
+}
+
+/* “ü“Xƒ{ƒ^ƒ“”wŒi */
+.Button_Nyuten_off {
+	background:url(images/800_600/nyuten_off.jpg) no-repeat;
+	width:85px;
+	height:70px;
+	word-wrap: break-word;
+}
+.Button_Nyuten_on {
+	background:url(images/800_600/nyuten_on.jpg) no-repeat;
+	width:85px;
+	height:70px;
+	word-wrap: break-word;
+}
+
+/* ‘Ş“Xƒ{ƒ^ƒ“”wŒi */
+.Button_Taiten_off {
+	background:url(images/800_600/taiten_off.jpg) no-repeat;
+	width:85px;
+	height:70px;
+	word-wrap: break-word;
+}
+.Button_Taiten_on {
+	background:url(images/800_600/taiten_on.jpg) no-repeat;
+	width:85px;
+	height:70px;
+	word-wrap: break-word;
+}
+
+/* ‹xŒeƒ{ƒ^ƒ“”wŒi */
+.Button_RestTime_off {
+	background:url(images/800_600/rest_off.jpg) no-repeat;
+	width:85px;
+	height:70px;
+}
+.Button_RestTime_on {
+	background:url(images/800_600/rest_on.jpg) no-repeat;
+	width:85px;
+	height:70px;
+}
+
+/* ƒJƒEƒ“ƒgƒ{ƒ^ƒ“”wŒi */
+.Button_Count_off {
+	background:url(images/800_600/count_off.jpg) no-repeat;
+	width:115px;
+	height:35px;
+	cursor:pointer;
+	word-wrap: break-word;
+}
+.Button_Count_on {
+	background:url(images/800_600/count_on.jpg) no-repeat;
+	width:115px;
+	height:35px;
+	cursor:pointer;
+	word-wrap: break-word;
+}
+
+/* Šm’èƒ{ƒ^ƒ“”wŒi */
+.Button_Kakutei_off {
+	background:url(images/800_600/kakutei_off.jpg) no-repeat;
+	width:355px;
+	height:35px;
+}
+.Button_Kakutei_on {
+	background:url(images/800_600/kakutei_on.jpg) no-repeat;
+	width:355px;
+	height:35px;
+}

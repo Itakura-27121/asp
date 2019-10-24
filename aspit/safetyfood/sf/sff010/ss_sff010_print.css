@@ -1,0 +1,58 @@
+
+/***********************************************************************
+ コマンド部用CSS
+*/
+.Command_Row
+{
+    display: none;
+}
+/***********************************************************************
+ 明細部用CSS
+*/
+td {
+    width:auto;
+    font-size:80%;
+}
+
+.cell_header {
+	height: auto;
+	vertical-align: middle;
+    font-size:70%;
+    padding: 0px 0px 0px 0px;
+    color: Black;
+    background-color: #c7c55a;
+}
+.cell_field {
+	height: 12px;
+	vertical-align: middle;
+}
+
+.cell_field_header_sp {
+    font-size:70%;
+}
+
+.cell_field_pop_td {
+	font-size:80%;
+}
+
+.cell_field_pop_td2 {
+	font-size:70%;
+}
+
+.table_default {
+    width:auto;
+}
+
+.cell_font01 {
+	color: Black;
+}
+
+.vertical{
+    text-align:center;
+    writing-mode: tb-rl;
+    direction: ltr;
+}
+
+.cell_slash {
+    visibility:hidden;
+}

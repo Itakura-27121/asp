@@ -1,0 +1,485 @@
+<%@ Language=VBScript %><% Option Explicit %>
+<%
+'************************************************************************
+' INCLUDE 
+'************************************************************************
+%>
+<!--#INCLUDE FILE="../../common/include.asp"-->
+<!--#INCLUDE FILE="../../common/putlog.asp"-->
+<!--#INCLUDE FILE="../../common/fccommon.asp"-->
+<%
+'************************************************************************
+'*  ファイル名　  : kensaku.asp
+'*  版数　　　　　: 001
+'*  機能概要　　　: 検索画面を表示
+'*  備考　　　　　:
+'*  更新履歴　　　: 2002/03/14 Ver 001 版数を001とする  by 林田
+'*  　　　　　　　: 2011/04/26 Rev 11.4.26 金額赤字表示機能追加 by 神田
+'*  　　　　　　　: Rev 17.6.6   No.17_033  在庫履歴ファイルのデータ削除対応 検索条件部対象月範囲変更  by tamura
+'************************************************************************
+%>
+
+<%
+'変数宣言
+Dim aglngKigyoCd				'所属企業コード
+Dim aglngTenpoCd				'所属店舗コード
+
+Dim agvalTblData()				'検索結果データ
+Dim agvalTblCnt					'検索結果データ
+
+Dim agintError					'エラー処理コード
+Dim agstrSysDate				'システム日付
+Dim i							'カウンタ
+Dim agintTenpoKbn				'店舗区分（0：店舗 1:本部）
+Dim agstrSql					'SQL文
+Dim	agstrMonth					'今月度
+Dim agstrTenpoData              '店舗データ
+Dim apBaseDate
+%>
+<html>
+<head>
+<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
+<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
+<link rel="StyleSheet" type="text/css" href="<% = GF_STYLESHEET %>">
+<script Language="JavaScript">
+<!--
+//ブラウザの戻るボタンを無効化
+history.forward();
+
+//年月チェック(プレビューボタン押下時)
+function afNengetuChk()
+{
+	var xDate;
+	//システム月以後はエラー
+	xDate = document.frmKensaku.Taisho_Year.value + '/' + document.frmKensaku.Taisho_Month.value;
+	if (frmKensaku.hidMonth.value<xDate){
+		alert("未来日付は指定できません");
+		return false;
+	}
+	if (frmKensaku.selTenpo.value==''){
+		alert("店舗を選択してください");
+		return false;			
+	}
+	return true;
+}
+
+//店舗検索ウィンドウclose
+function afjWinClose(){
+	if(window.subWin){
+		window.subWin.close();
+	}
+}
+	
+//-->
+</script>
+</head>
+<%
+
+	Call asMain()
+
+%>
+
+<%
+Sub asMain
+'************************************************************************
+'*  関数名　　: Sub asMain() 
+'*  版数　　　: 001
+'*  機能概要　: メイン処理
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2001/01/17 Ver 001 版数を001とする  by 大谷
+'************************************************************************
+	
+	aglngKigyoCd   = Session("wk_ComCD")
+	aglngTenpoCd   = Session("wk_BrcCD")
+
+	'システム日付取得(yyyy/mm/dd)
+	agstrSysDate=left(cfSetDatetime(),10)
+
+	'検索条件の店舗データ取得
+	if right(trim(SESSION("ProcId")),1) = "0" then
+		if Not (afGetTenpoKbn()) then
+			call asErrorHTML
+			exit sub
+		end if
+	else
+		agintTenpoKbn = "1"
+	end if
+
+	'本部
+	'if (agintTenpoKbn = "1") then
+		'検索条件の店舗データ取得
+		if Not (afGetTenpo()) then
+			call asErrorHTML
+			exit sub
+		end if
+	'end if
+
+	'在庫ｺﾝﾄﾛｰﾙﾏｽﾀ取得
+	if Not (afGetZaikoM()) then
+		call asErrorHTML
+		exit sub
+	end if
+	
+	'HTML作成
+	call asMakeHTML
+	
+End Sub
+%>
+
+<%
+Sub asMakeHTML()
+'************************************************************************
+'*  関数名　　: Sub asMakeHTML() 
+'*  版数　　　: 001
+'*  機能概要　: HTML文作成
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2001/08/08 Ver 001 版数を001とする  by 大谷
+'*  　　　　  : Rev 17.6.6 検索条件部対象月範囲変更  by tamura
+'************************************************************************
+Dim apintYear_First		'年始め
+Dim apintYear_Last		'年終わり
+Dim aplngIdx			'ループカウンタ
+Dim apintYear
+Dim apintMonth
+Dim apstrSQL 
+
+	
+	'年始め、終わりセット
+	apintYear_First = DatePart("yyyy",dateadd("yyyy",-2,agstrSysDate))
+	apintYear_Last = left(agstrSysDate,4)
+		
+	apintYear = year(agstrmonth)
+	apintMonth = month(agstrmonth)
+%>
+	<!--HTML本文開始-->
+	<body onload="frmKensaku.Taisho_Year.focus();" onunload="afjWinClose()">
+	<form action="crw.asp" method="POST" name="frmKensaku" onsubmit="return false" target="fraMeisai">
+
+	<!--検索条件ヘッダ-->
+	<table align="center" height="100%" width="100%">
+	<tr><td>
+
+	<!--検索条件-->
+	<table ALIGN="center" WIDTH="420px" BORDER="1" CELLSPACING="1" CELLPADDING="2" bordercolor="<% = GF_TABLE_BORDERCOLOR %>" bordercolordark="<% = GF_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = GF_TABLE_BORDERCOLORLIGHT %>">
+
+	<tr>
+		<td WIDTH="80px" bgcolor="<% = GF_TABLE_TITLE %>" nowrap>
+			<font color="white">対象月</font>
+		</td>
+
+		<td noWrap HEIGHT="20px" bgcolor="<% = GF_TABLE_FIELD %>">
+			<!--年-->
+			<select size="1" name="Taisho_Year" style="HEIGHT: 20px; WIDTH: 55px">
+			<%
+			for aplngIdx = apintYear_First to  apintYear_Last
+				if (aplngIdx = apintYear) then	'システム年か？%>
+					<option value="<%=aplngIdx%>" selected><%=aplngIdx%></option>
+				<%else%>
+					<option value="<%=aplngIdx%>"><%=aplngIdx%></option><%
+				end if			
+			next 
+			%>
+			</select>
+			年
+			
+			<!--月-->
+			<select size="1" name="Taisho_Month" style="HEIGHT: 20px; WIDTH: 40px">
+			<%
+			for aplngIdx = 1 to  12
+		
+				if (aplngIdx = apintMonth) then	'システム月度か？%>
+					<option value="<%=right("00" & aplngIdx,2)%>" selected><%=aplngIdx%></option>
+				<%else%>
+					<option value="<%=right("00" & aplngIdx,2)%>"><%=aplngIdx%></option><%
+				end if
+			next 
+			%>
+			</select>
+			月度
+			
+		</td>
+	</tr>
+<%
+	'本部
+	if (agintTenpoKbn = "1") then
+%>
+	<tr>
+		<td nowrap width="80px" bgcolor="<%=GF_TABLE_TITLE_SEARCH%>">
+			<table width="100%" border="0" cellpadding="0" cellspacing="0" style="padding:0; margin:0; cursor:pointer;"
+		<%if right(trim(SESSION("ProcId")),1) = "0" then%>
+			onclick="csOpenTenpoSubWinS_multiChk('frmKensaku.selTenpo',<%=aglngKigyoCd%>,'<%=apBaseDate%>',0,0,0,undefined,4)">		
+		<%else%>
+			onclick="csOpenTenpoSubWinS_multiChk('frmKensaku.selTenpo',<%=aglngKigyoCd%>,'<%=apBaseDate%>',0,3,'',undefined,12)">
+		<%end if%>
+			<tr>
+				<td align="left">
+					<font color="white">店舗名</font>
+				</td align="right">
+				<td align="right">
+					<img src="../images/megane.png" width="23px" height="23px">
+				</td>
+				<td width="5px"></td>
+			</tr>
+			</table>
+		</td>
+		<td nowrap width="340px" bgcolor="<% = GF_TABLE_FIELD %>">
+			<select name="selTenpo" style="WIDTH:100%" multiple size="5">
+				<option selected value="NOSELECT">選択無し</option>
+			<%
+				for i=0 to agvalTblCnt-1
+			%>
+					<option value="<% = agvalTblData(0,i)%>"><% = agvalTblData(1,i) %></option>
+			<%
+				next
+			%>
+			</select>
+		</td>
+		<!--
+		<td nowrap bgcolor="<% = GF_TABLE_FIELD %>" width="90px" align="center">
+		<input type="button" value="店舗検索" style="WIDTH: 90px" name="btnTenpoSearch" 
+		<%if right(trim(SESSION("ProcId")),1) = "0" then%>
+			onclick="csOpenTenpoSubWinS_multiChk('frmKensaku.selTenpo',<%=aglngKigyoCd%>,'<%=apBaseDate%>',0,0,0,undefined,4)"></td>		
+		<%else%>
+			onclick="csOpenTenpoSubWinS_multiChk('frmKensaku.selTenpo',<%=aglngKigyoCd%>,'<%=apBaseDate%>',0,3,'',undefined,12)"></td>		
+		<%end if%>
+		-->
+	</tr>
+<%
+	else
+%>	
+	<input type="hidden" name="selTenpo" value="<% =aglngTenpoCd %>">
+<%	
+	end if
+%>
+	</table>
+	</td>
+	</tr>
+	
+	</table>
+		<input type="hidden" name="hidKigyoCd"		value="<% =aglngKigyoCd %>">
+		<input type="hidden" name="hidTenpoData"	value="<% =agstrTenpoData%>">
+		<input type="hidden" name="hidTenpoKBN"		value="<% =agintTenpoKbn%>">
+		<input type="hidden" name="hidMonth"		value="<% =agstrMonth%>"> 
+		<input type="hidden" name="hidBaseDate"		value="<% =apBaseDate%>"> 
+		
+	</form>
+	</body>
+
+	</html>
+<%
+	call csOpenTenpoSubWinS_multiChk
+
+End Sub
+%>
+
+<%
+function afGetTenpoKbn()
+'************************************************************************
+'*  関数名　　: function afGetTenpoKbn() 
+'*  版数　　　: 001
+'*  機能概要　: 検索条件の店舗データ取得
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2001/01/17 Ver 001 版数を001とする  by 大谷
+'************************************************************************
+
+	afGetTenpoKbn = false
+	
+	'店舗マスタからデータ取得
+	agstrSql = "SELECT M_店舗.店舗区分 " _
+			 & "FROM M_店舗 " _
+			 & "WHERE M_店舗.企業CD = " & aglngKigyoCd & " " _
+			 & "AND	  M_店舗.店舗CD = " & aglngTenpoCd & ""
+			 
+	select case cfGetSearchData(agstrSql,agintTenpoKbn,True)
+	case SQL_NG
+	'エラー
+		agintError = 99
+		call csOutputLogTxt(err.number, "afGetTenpoKbn(kensaku.asp):" & err.Description & "【SQL】" & agstrSql, "Error",SESSION("PROCID"))
+		exit function
+	case SQL_DATA_NONE
+	'検索データ無し
+		agintError = 1
+		exit function
+	case SQL_SUCCESS
+
+	end select
+	
+	afGetTenpoKbn = true
+	
+End function
+%>
+
+<%
+function afGetTenpo()
+'************************************************************************
+'*  関数名　　: function afGetTenpo() 
+'*  版数　　　: 001
+'*  機能概要　: 検索条件の店舗データ取得
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2001/01/17 Ver 001 版数を001とする  by 大谷
+'************************************************************************
+dim apstrSql	'SQL文
+Dim apintidx
+
+Dim apstrTemp()
+Dim apintTemp
+Dim xTemp
+Dim xResult
+
+	afGetTenpo = false
+	
+	'月度情報取得
+	apstrSQL = "SELECT 決算日,月度ﾌﾗｸﾞ FROM M_企業 WHERE 企業CD = " & aglngKigyoCd
+	select case cfMkArraySearchData(apstrSQL,apintTemp,apstrTemp,true)
+	case SQL_NG
+	'エラー
+		agintError = 99
+		call csOutputLogTxt(err.number, "afGetTenpo(kensaku.asp):" & err.Description & "【SQL】" & apstrSQL, "Error",SESSION("PROCID"))
+		call asErrorHTML
+		exit function
+	case SQL_DATA_NONE
+	'検索データ無し
+		agintError = 2
+		call asErrorHTML
+		exit function
+	end select
+
+	
+	call csGetGetudo(left(cfSetDatetime,10),apstrTemp(0,0),apstrTemp(1,0),agstrMonth)	'月度取得
+	call csGetGetudoDate(agstrMonth,cint(apstrTemp(0,0)),cint(apstrTemp(1,0)),apBaseDate,xTemp)	'対象日取得	
+	
+	
+	if (agintTenpoKbn = "1") then
+	
+		'店舗マスタからデータ取得
+		'apstrSql = "SELECT 店舗CD, 店舗名称 " _
+		'		 & "FROM M_店舗 " _
+		'		 & "WHERE 企業CD=" & aglngKigyoCd & " AND 店舗区分 = 0 " _
+		'		 & "ORDER BY 店舗CD" 
+		'
+		'select case cfMkArraySearchData(apstrSql,agvalTblCnt,agvalTblData,True)
+			
+
+		if right(trim(SESSION("ProcId")),1) = "0" then 
+			'通常版
+			xResult = cfGetTenpo(aglngKigyoCd, apBaseDate, 0, agvalTblCnt, agvalTblData, True)
+	
+		else
+			'SVR
+			xResult = cfGetTenpoSVR(aglngKigyoCd, SESSION("LogonID"), apBaseDate, 0, agvalTblCnt, agvalTblData, True)
+					
+		end if
+	
+		select case xResult
+		case SQL_NG
+		'エラー
+			agintError = 99
+			exit function
+		case SQL_DATA_NONE
+		'検索データ無し
+			agintError = 1
+			exit function
+		case SQL_SUCCESS
+
+		end select
+	
+	end if
+	
+	
+	'選択無し対応のため、全店舗分の店舗ｺｰﾄﾞも変数にもっておく
+''	agstrTenpoData = ""
+''	for apintidx = 0 to ubound(agvalTblData,2)
+''		if apintidx = 0 then
+''			agstrTenpoData = agvalTblData(0,apintidx)
+''		else
+''			agstrTenpoData = agstrTenpoData & "," & agvalTblData(0,apintidx)
+''		end if
+''	next
+	
+	afGetTenpo = true
+	
+End function
+%>
+
+<%
+function afGetZaikoM()
+'************************************************************************
+'*  関数名　　: function afGetZaikoM() 
+'*  版数　　　: 001
+'*  機能概要　: 在庫ｺﾝﾄﾛｰﾙﾏｽﾀ取得
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2002/03/20 Ver 001 版数を001とする  by 林田
+'************************************************************************
+Dim apstrSql	'SQL文
+Dim apintCD
+
+	afGetZaikoM = false
+	
+	'店舗マスタからデータ取得
+	if right(trim(SESSION("ProcId")),1) = "0" then 
+		'通常版	
+		apstrSql = "SELECT 企業CD " _
+				 & "FROM M_在庫ｺﾝﾄﾛｰﾙ " _
+				 & "WHERE 企業CD=" & aglngKigyoCd
+	else
+		apstrSql = "SELECT 企業CD "
+		apstrSql = apstrSql & "FROM M_在庫ｺﾝﾄﾛｰﾙ "
+		apstrSql = apstrSql & "WHERE 企業CD in "
+		apstrSql = apstrSql & "(select distinct 企業CD from M_SVR担当店舗 " 
+		apstrSql = apstrSql & "  where ﾛｸﾞｲﾝ企業CD=" & aglngKigyoCd
+		apstrSql = apstrSql & "    and ﾛｸﾞｲﾝﾕｰｻﾞID='" & SESSION("LogonID") & "')"
+	end if				 
+	
+	select case cfGetSearchData(apstrSql,apintCD,True)
+	case SQL_NG
+	'エラー
+		agintError = 99
+		call csOutputLogTxt(err.number, "afGetZaikoM(kensaku.asp):" & err.Description & "【SQL】" & apstrSQL, "Error",SESSION("PROCID"))
+		exit function
+	case SQL_DATA_NONE
+	'検索データ無し
+		agintError = 2
+		exit function
+	case SQL_SUCCESS
+
+	end select
+	
+	afGetZaikoM = true
+	
+End function
+%>
+
+<%
+Sub asErrorHTML()
+'************************************************************************
+'*  関数名　　: Sub asErrorHTML() 
+'*  版数　　　: 001
+'*  機能概要　: エラーHTML文作成
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2001/01/17 Ver 001 版数を001とする  by 大谷
+'************************************************************************
+%>
+	<script Language="JavaScript">
+	<!--
+	function GotoError()
+	{
+		top.location.href = "error.asp?errorCd=<% = agintError %>";
+	}
+	-->
+	</script>
+	<body OnLoad="GotoError();"></body>
+<%
+End Sub
+%>

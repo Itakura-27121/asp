@@ -1,0 +1,885 @@
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<%
+'************************************************************************
+'*  ファイル名　　: default.asp
+'*  版数　　　　　: 001
+'*  機能概要　　　: 初期画面を表示
+'*  備考　　　　　:
+'*  更新履歴　　　: 2004/10/14 Ver 001 版数を001とする  by toho大森
+'************************************************************************
+%>
+<%
+'************************************************************************
+' INCLUDE 
+'************************************************************************
+%>
+<!--#INCLUDE FILE="../../common/include.asp"-->
+<!--#INCLUDE FILE="../../common/dispStatus.asp"-->
+<html>
+<head>
+<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
+<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
+<link rel="StyleSheet" type="text/css" href="<% = GG_StyleSheet %>">
+<script Language="JavaScript">
+<!--
+//ブラウザの戻るボタンを無効化
+history.forward();
+-->
+</script>
+</head>
+
+<%
+    Response.Buffer = true 
+
+'共通    
+    Dim rptServer
+    Dim fName
+    Dim bRunSuccess
+    Dim bHeaderAdded
+    Dim iWhichRpt
+
+	Dim apstrSessionID						'SESSIONID
+	Dim apstrSysDate						'ｼｽﾃﾑ日付
+    Dim aglngFCKigyoCd                      'FC企業コード
+    Dim aglngKigyoCd                        '企業コード
+
+    Dim agintKensakuJyouken                 '検索条件
+    Dim aglngTenpoCd                        '店舗コード
+    Dim aglngBumonCd                        '部門コード
+    Dim aglngHattyuuBunruiCd                '発注分類コード
+    Dim aglngHattyuuBunruiCd_T()            '発注分類コード(店舗)
+    Dim aglngHattyuuBunruiCdCnt_T           '発注分類コード(店舗)件数
+    Dim aglngHattyuuBunruiCd_G()            '発注分類コード(業態)
+    Dim aglngHattyuuBunruiCdCnt_G           '発注分類コード(業態)件数
+    Dim agblnHattyuuBunruiTourokunashiFlg   '「発注分類選択なし」選択フラグ
+    Dim aglngDaiBunruiCd                    '大分類コード
+    Dim aglngTyuuBunruiCd                   '中分類コード
+
+	'企業単位変数
+	Dim apselKigyoCd						'処理企業CD
+	Dim apselKigyoNm						'処理企業名称
+    Dim agstrKessanbi                       '決算日
+    Dim agintGetsudoFlg                     '月度フラグ
+    Dim agintTankaKeisanKbn                 '単価計算区分
+    Dim agstrShimeNengetsu                  '在庫締年月
+    Dim agintRZaikoKbn                      '理論在庫表示区分
+
+	Dim apDataFlg							'データ有無ﾌﾗｸﾞ
+    
+        
+	call asMain
+%>
+
+<%
+Sub asMain()
+'************************************************************************
+'*  関数名　　: Sub asMain() 
+'*  版数　　　: 001
+'*  機能概要　: ﾒｲﾝ処理
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2004/10/14 Ver 001 版数を001とする  by toho大森
+'************************************************************************
+	Dim xKigyoData()	'処理対象企業
+	Dim xIdx			'ｲﾝﾃﾞｯｸｽ
+
+	'セッションチェック
+	if not cfSessionChk then exit sub
+
+'☆☆☆　Satus表示　☆☆☆☆
+	apcntStatus=20
+	call csSetPGSTATUS_H()
+'☆☆☆　Satus表示　☆☆☆☆
+	
+	'ｾｯｼｮﾝID、WK作成日時    
+    apstrSessionID	= session.SessionID     'セッションID   
+	apstrSysDate = cfSetDatetime()			'システム日付
+	apDataFlg=false
+
+	'操作監視履歴(検索開始)
+	if PG_KANSHI="ON" then
+		call cfSrchWriteLog(false,apstrSysDate)
+	end if
+
+	'情報取得
+	call asGetParams
+		
+	'企業情報取得
+	if afGetKigyo(xKigyoData) = false then Exit Sub
+	
+'☆☆☆　Satus表示　☆☆☆☆
+	call csSetPGSTATUS_Bar(1)
+'☆☆☆　Satus表示　☆☆☆☆
+
+	'データ抽出
+	for xIdx=0 to Ubound(xKigyoData,2)
+		apselKigyoCd   = xKigyoData(0,xIdx)					'企業CD
+		apselKigyoNm   = xKigyoData(1,xIdx)					'企業略称
+		agstrKessanbi = Right("00" & xKigyoData(2,xIdx),2)	'決算日
+		agintGetsudoFlg = xKigyoData(3,xIdx)                '月度ﾌﾗｸﾞ
+        agintTankaKeisanKbn = xKigyoData(4,xIdx)			'単価計算区分
+        agstrShimeNengetsu = xKigyoData(5,xIdx)				'締年月
+        agintRZaikoKbn = xKigyoData(6,xIdx)					'理論在庫表示区分
+		'WKファイル作成
+		if afMkWkData = false then Exit Sub
+	
+'☆☆☆　Satus表示　☆☆☆☆
+		call csSetPGSTATUS_Bar(1)
+'☆☆☆　Satus表示　☆☆☆☆
+	next
+
+    '存在チェック
+'    if afChkExist = false then exit sub
+	if Not(apDataFlg) then
+		call asErrorHTML(1)
+		exit sub
+	end if
+    
+    '理論在庫表示区分取得
+'	call afGetZaikoControl
+
+%>
+<script Language="JavaScript">
+<!--
+function ajPrevOn(){
+	parent.fraCommand.imgPreview.disabled=false;
+	parent.fraCommand.imgPreview.src="../images/preview.gif";
+}
+
+ajPrevOn();
+-->
+</script>
+<%
+
+    '帳票作成
+    call asCrtReport
+
+end sub
+
+Sub asGetParams()
+'************************************************************************
+'*  関数名　　: Sub asGetParams() 
+'*  版数　　　: 001
+'*  機能概要　: パラメータ情報の取得
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2004/10/14 Ver 001 版数を001とする  by toho大森
+'************************************************************************
+    Dim apstrWork           'ワーク
+    Dim aplngIdx            'ループカウンタ
+
+    '企業コード
+    aglngKigyoCd = Session("wk_ComCD")
+
+	aglngFCKigyoCd = Request("selkigyo")	'企業CD(FCｻﾞｰ)
+	if aglngFCKigyoCd="" then
+	'通常棚卸
+		aglngFCKigyoCd = aglngKigyoCd
+	end if
+
+    '検索条件
+    agintKensakuJyouken = Request("radKensakuJyouken")
+    '店舗コード
+    aglngTenpoCd = Request("selTenpo")
+    '部門コード
+    aglngBumonCd = Request("selBumon")
+    
+    '発注分類コード
+    apstrWork = Request("selHattyuuBunrui")
+    aglngHattyuuBunruiCd =  split(cstr(apstrWork),",",-1,1)
+
+    aglngHattyuuBunruiCdCnt_T = 0       '発注分類コード(業態)件数
+    aglngHattyuuBunruiCdCnt_G = 0       '発注分類コード(店舗)件数
+    agblnHattyuuBunruiTourokunashiFlg = false   '「未設定」選択フラグ
+    for aplngIdx = 0 to Ubound(aglngHattyuuBunruiCd)
+        '「未設定」を選んでいるか
+        if trim(aglngHattyuuBunruiCd(aplngIdx)) = "0" then
+            agblnHattyuuBunruiTourokunashiFlg = true
+        else
+            if Instr(aglngHattyuuBunruiCd(aplngIdx),"G") <> 0 then
+            '業態発注分類
+                Redim Preserve aglngHattyuuBunruiCd_G(aglngHattyuuBunruiCdCnt_G)
+                aglngHattyuuBunruiCd_G(aglngHattyuuBunruiCdCnt_G) = Replace(aglngHattyuuBunruiCd(aplngIdx),"G","")
+                aglngHattyuuBunruiCdCnt_G = aglngHattyuuBunruiCdCnt_G + 1
+            else
+            '店舗発注分類
+                Redim Preserve aglngHattyuuBunruiCd_T(aglngHattyuuBunruiCdCnt_T)
+                aglngHattyuuBunruiCd_T(aglngHattyuuBunruiCdCnt_T) = aglngHattyuuBunruiCd(aplngIdx)
+                aglngHattyuuBunruiCdCnt_T = aglngHattyuuBunruiCdCnt_T + 1
+            end if
+        end if
+    next
+
+    '大分類コード
+    aglngDaiBunruiCd = Request("selDaiBunrui")
+    if aglngDaiBunruiCd = "" then
+        aglngDaiBunruiCd = "NOSELECT"
+    end if    
+    '中分類コード
+    aglngTyuuBunruiCd = Request("selTyuuBunrui")
+    if aglngTyuuBunruiCd = "" then
+        aglngTyuuBunruiCd = "NOSELECT"
+    end if    
+end sub
+
+function afGetKigyo(xpArray())
+'************************************************************************
+'*  関数名　　: function afGetKigyo(xpArray) 
+'*  版数　　　: 001
+'*  機能概要　: 企業情報取得
+'*  引数　　　: xpArray()
+'*  戻り値　　: xpArray()
+'*  備考　　　:
+'*  更新履歴　: 2004/08/27 Ver 001 版数を001とする  by 山村
+'************************************************************************
+Dim xSql		'SQL文
+Dim xResult		'検索結果
+Dim xTemp		'Temp
+
+	afGetKigyo = false	'初期化
+	
+	xSql = " SELECT M_企業.企業CD,M_企業.企業略称,決算日,月度ﾌﾗｸﾞ,単価計算区分,締年月,理論在庫表示区分 FROM M_企業"
+	xSql = xSql & " INNER JOIN M_在庫ｺﾝﾄﾛｰﾙ" 
+	xSql = xSql & " ON M_企業.企業CD=M_在庫ｺﾝﾄﾛｰﾙ.企業CD" 
+	if aglngFCKigyoCd="0" then
+		xSql = xSql & " INNER JOIN (SELECT 企業CD FROM M_店舗 WHERE FCｵｰﾅｰ企業CD=" & aglngKigyoCd & ") FC_店舗"
+		xSql = xSql & " ON M_企業.企業CD=FC_店舗.企業CD"
+	else
+		xSql = xSql & " WHERE M_企業.企業CD =" & aglngFCKigyoCd 
+	end if
+	xSql = xSql & " GROUP BY M_企業.企業CD,M_企業.企業略称,決算日,月度ﾌﾗｸﾞ,単価計算区分,締年月,理論在庫表示区分 " 
+	xSql = xSql & " ORDER BY 1" 
+	
+	xResult = cfMkArraySearchData(xSql,xTemp,xpArray,true)		
+	select case xResult
+	case SQL_SUCCESS
+		afGetKigyo = true	'戻値セット
+	case else
+	'データ無し、エラー処理
+		call asErrorHTML(1)
+	end select
+
+end function
+
+function afChkExist()
+'************************************************************************
+'*  関数名　　: function afChkExist() 
+'*  版数　　　: 001
+'*  機能概要　: SQL文の作成
+'*  引数　　　: apintFlg:0=存在チェック,1=データ取得
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2004/10/14 Ver 001 版数を001とする  by toho大森
+'************************************************************************
+    Dim apstrSQL        'SQL
+    Dim apstrResutl     '戻り値            
+
+    afChkExist = false  
+
+	'SQL文作成
+	apstrSQL = afCrtSQL(0)
+
+    select case cfGetSearchData(apstrSQL,apstrResutl,true)
+    case SQL_SUCCESS
+        if apstrResutl = 0 then
+		    call asErrorHTML(1)
+            exit function
+        end if
+    case SQL_DATA_NONE
+		call asErrorHTML(1)
+        exit function
+    case SQL_NG
+		call asErrorHTML(99)
+        exit function
+    end select
+    
+    afChkExist = true
+    
+end function
+
+function afMkWkData()
+'************************************************************************
+'*  関数名　　: function afMkWkData() 
+'*  版数　　　: 001
+'*  機能概要　: WKファイル作成
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2002/05/13 Ver 001 版数を001とする  by 中本
+'************************************************************************
+	Dim xSql		'SQL文
+	Dim xTenpoMSQL
+	Dim xTemp
+
+    Dim apstrTanka          '単価区分
+    Dim apblnWork           'ワーク
+    Dim apstrGetsudo        '月度
+	
+	'DB接続
+	if Not(cfConnectDatabase) then
+		call asErrorHTML(99)
+		exit function
+	end if
+
+	on error resume next
+	
+	afMkWkData = false		'初期化
+	
+    '店舗抽出SQL
+	xTenpoMSQL = " (SELECT 店舗CD FROM M_店舗"
+	xTenpoMSQL = xTenpoMSQL & " WHERE FCｵｰﾅｰ企業CD=" & aglngKigyoCd
+	xTenpoMSQL = xTenpoMSQL & " AND 企業CD=" & apselKigyoCd & ")"
+
+    'SQL
+	xSql = "INSERT INTO WG_棚卸記入表 (SESSIONID,作成日時,FCKEY, "
+	xSql = xSql & "企業CD,企業名称,店舗CD,店舗名称,部門CD,部門名称,登録区分, "
+	xSql = xSql & "発注分類CD,発注分類名称, "
+	xSql = xSql & "大分類CD,大分類名称,中分類CD,中分類名称, "
+'' add-sta 2006/07/31 by 安倍 
+	xSql = xSql & " 優先順位, "
+'' add-end 2006/07/31 by 安倍 
+	xSql = xSql & "企業食材CD,企業食材名称,規格,現在庫数,単位名称 ) "
+
+	xSql = xSql & "SELECT '" & apstrSessionID & "','" & apstrSysDate & "', "
+	xSql = xSql & "'" & cfZeroFmt(apselKigyoCd,8) & "'+RIGHT('00000'+CONVERT(VARCHAR,VM_企業店舗食材.店舗CD),5), "
+	xSql = xSql & "" & apselKigyoCd & ",'" &  apselKigyoNm & "', "
+    xSql = xSql & "VM_企業店舗食材.店舗CD,M_店舗.店舗名称, "
+    xSql = xSql & "M_部門.部門CD,M_部門.部門名称, "
+    xSql = xSql & "ISNULL(VM_店舗ｵｰﾀﾞﾌﾞｯｸ.登録区分,0) as 登録区分, "
+    xSql = xSql & "ISNULL(VM_店舗ｵｰﾀﾞﾌﾞｯｸ.発注分類CD,0) as 発注分類CD, "
+    xSql = xSql & "ISNULL(VM_店舗ｵｰﾀﾞﾌﾞｯｸ.発注分類名称,'未設定') as 発注分類名称, "
+    xSql = xSql & "VM_企業店舗食材.大分類CD, "
+    xSql = xSql & "ISNULL(M_大分類.大分類名称,'未設定') as 大分類名称, "
+    xSql = xSql & "VM_企業店舗食材.中分類CD, "
+    xSql = xSql & "ISNULL(M_中分類.中分類名称,'未設定') as 中分類名称, "
+'' add-sta 2006/07/31 by 安倍 
+	xSql = xSql & " isnull(VM_店舗ｵｰﾀﾞﾌﾞｯｸ.優先順位, 9999) as 優先順位, "
+'' add-end 2006/07/31 by 安倍 
+    xSql = xSql & "VM_企業店舗食材.企業食材CD,VM_企業店舗食材.企業食材名称, "
+    xSql = xSql & "規格 = CASE"
+    xSql = xSql & " WHEN VM_企業店舗食材.新仕入先開始日 > '" & Format(now,"yyyy/mm/dd") & "' THEN VM_企業店舗食材.規格"
+    xSql = xSql & " ELSE VM_企業店舗食材.新規格"
+    xSql = xSql & " END, "
+    xSql = xSql & "G_在庫F.現在庫数,"
+'本部在庫単位を考慮 2006/11/16 --s
+    xSql = xSql & "CASE WHEN VM_企業店舗食材.半製品区分=1 OR VM_企業店舗食材.配送部門CD<>0 THEN WK_本部在庫単位.単位名称 ELSE M_単位.単位名称 END "
+'本部在庫単位を考慮 2006/11/16 --e
+    xSql = xSql & "FROM ((((((VM_企業店舗食材 "
+    xSql = xSql & "LEFT JOIN ( "
+    xSql = xSql & " SELECT 店舗CD,部門CD,部門名称 FROM M_部門 WHERE 企業CD=" & apselKigyoCd
+    xSql = xSql & " UNION SELECT 店舗CD,0 AS 部門CD,'未設定' AS 部門名称 FROM M_店舗 WHERE 企業CD=" & apselKigyoCd
+    xSql = xSql & " ) AS M_部門 "
+    xSql = xSql & "ON VM_企業店舗食材.店舗CD=M_部門.店舗CD) "
+    xSql = xSql & "LEFT JOIN "
+    xSql = xSql & " (SELECT * FROM G_在庫F WHERE 企業CD=" & apselKigyoCd
+
+    '店舗コード：選択・未選択／通常・FCにより条件付与
+'    xSql = xSql & " AND 店舗CD=" & aglngTenpoCd
+    if aglngTenpoCd = "NOSELECT" then	'店舗未選択
+		'FC版かどうかの判断
+		if aglngFCKigyoCd <> aglngKigyoCd then	'FC
+			xSql = xSql & " AND 店舗CD IN " & xTenpoMSQL
+		end if
+	else								'店舗選択
+		'FC版かどうかの判断
+		if aglngFCKigyoCd = aglngKigyoCd then	'通常
+			xSql = xSql & " AND 店舗CD=" & aglngTenpoCd
+		else									'FC
+			'現在の企業CDと画面選択した店舗の合成コードの企業CD部分を比較
+			if clng(apselKigyoCd) = clng(left(aglngTenpoCd,8)) then		'一致
+			    xSql = xSql & " AND 店舗CD=" & clng(right(aglngTenpoCd,4))
+			end if
+		end if
+    end if
+
+    '部門コード
+    if aglngBumonCd <> "NOSELECT" then
+        xSql = xSql & " AND 部門CD=" & aglngBumonCd
+    end if
+    xSql = xSql & " ) AS G_在庫F "
+    xSql = xSql & "ON (VM_企業店舗食材.企業CD=G_在庫F.企業CD "
+    xSql = xSql & "AND VM_企業店舗食材.店舗CD=G_在庫F.店舗CD "
+    xSql = xSql & "AND M_部門.部門CD=G_在庫F.部門CD "
+    xSql = xSql & "AND VM_企業店舗食材.企業食材CD=G_在庫F.企業食材CD)) "
+    xSql = xSql & "LEFT JOIN VM_店舗ｵｰﾀﾞﾌﾞｯｸ "
+    xSql = xSql & "ON (VM_企業店舗食材.企業CD=VM_店舗ｵｰﾀﾞﾌﾞｯｸ.企業CD "
+    xSql = xSql & "AND VM_企業店舗食材.店舗CD=VM_店舗ｵｰﾀﾞﾌﾞｯｸ.店舗CD "
+    xSql = xSql & "AND VM_企業店舗食材.企業食材CD=VM_店舗ｵｰﾀﾞﾌﾞｯｸ.食材CD)) "
+    xSql = xSql & "LEFT JOIN M_店舗 "
+    xSql = xSql & "ON (VM_企業店舗食材.企業CD=M_店舗.企業CD "
+    xSql = xSql & "AND VM_企業店舗食材.店舗CD=M_店舗.店舗CD)) "
+    xSql = xSql & "LEFT JOIN M_中分類 "
+    xSql = xSql & "ON (VM_企業店舗食材.企業CD=M_中分類.企業CD "
+    xSql = xSql & "AND VM_企業店舗食材.大分類CD=M_中分類.大分類CD "
+    xSql = xSql & "AND VM_企業店舗食材.中分類CD=M_中分類.中分類CD)) "
+    xSql = xSql & "LEFT JOIN M_大分類 "
+    xSql = xSql & "ON (VM_企業店舗食材.企業CD=M_大分類.企業CD "
+    xSql = xSql & "AND VM_企業店舗食材.大分類CD=M_大分類.大分類CD)) "
+    xSql = xSql & "LEFT JOIN M_単位 "
+    xSql = xSql & "ON CASE "
+	xSql = xSql & "WHEN VM_企業店舗食材.新仕入先開始日 > '" & Format(now,"yyyy/mm/dd") & "' "
+	xSql = xSql & "THEN VM_企業店舗食材.単価単位 "
+	xSql = xSql & "ELSE VM_企業店舗食材.新単価単位 "
+	xSql = xSql & "END = M_単位.単位CD "
+'本部在庫単位を考慮 2006/11/16 --s
+    xSql = xSql & "LEFT JOIN M_単位 WK_本部在庫単位 "
+	xSql = xSql & "ON VM_企業店舗食材.本部在庫単位 = WK_本部在庫単位.単位CD "
+'本部在庫単位を考慮 2006/11/16 --e
+    xSql = xSql & "WHERE VM_企業店舗食材.企業CD=" & apselKigyoCd
+
+    '店舗コード：選択・未選択／通常・FCにより条件付与
+'    xSql = xSql & " AND VM_企業店舗食材.店舗CD=" & aglngTenpoCd
+    if aglngTenpoCd = "NOSELECT" then	'店舗未選択
+		'FC版かどうかの判断
+		if aglngFCKigyoCd <> aglngKigyoCd then	'FC
+			xSql = xSql & " AND VM_企業店舗食材.店舗CD IN " & xTenpoMSQL
+		end if
+	else								'店舗選択
+		'FC版かどうかの判断
+		if aglngFCKigyoCd = aglngKigyoCd then	'通常
+			xSql = xSql & " AND VM_企業店舗食材.店舗CD=" & aglngTenpoCd
+		else									'FC
+			'現在の企業CDと画面選択した店舗の合成コードの企業CD部分を比較
+			if clng(apselKigyoCd) = clng(left(aglngTenpoCd,8)) then		'一致
+			    xSql = xSql & " AND VM_企業店舗食材.店舗CD=" & clng(right(aglngTenpoCd,4))
+			end if
+		end if
+    end if
+
+    '部門コード
+    if aglngBumonCd <> "NOSELECT" then
+        xSql = xSql & " AND M_部門.部門CD=" & aglngBumonCd
+    end if
+    '発注分類コード
+    if aglngHattyuuBunruiCd(0) <> "NOSELECT" then
+        xSql = xSql & " AND ("
+        apblnWork = false
+        '店舗
+        if aglngHattyuuBunruiCdCnt_T <> 0 then
+            xSql = xSql & " (VM_店舗ｵｰﾀﾞﾌﾞｯｸ.発注分類CD IN (" & join(aglngHattyuuBunruiCd_T,",") & ")"
+            xSql = xSql & " AND VM_店舗ｵｰﾀﾞﾌﾞｯｸ.登録区分=0)"
+            apblnWork = true
+        end if
+        '業態
+        if aglngHattyuuBunruiCdCnt_G <> 0 then
+            if apblnWork = false then
+                xSql = xSql & " (VM_店舗ｵｰﾀﾞﾌﾞｯｸ.発注分類CD IN (" & join(aglngHattyuuBunruiCd_G,",") & ")"
+                xSql = xSql & " AND VM_店舗ｵｰﾀﾞﾌﾞｯｸ.登録区分=1)"
+                apblnWork = true
+            else             
+                xSql = xSql & " OR (VM_店舗ｵｰﾀﾞﾌﾞｯｸ.発注分類CD IN (" & join(aglngHattyuuBunruiCd_G,",") & ")"
+                xSql = xSql & " AND VM_店舗ｵｰﾀﾞﾌﾞｯｸ.登録区分=1)"
+            end if
+        end if
+        '登録なし
+        if agblnHattyuuBunruiTourokunashiFlg = true then
+            if apblnWork = false then
+                xSql = xSql & " (VM_店舗ｵｰﾀﾞﾌﾞｯｸ.発注分類CD IS NULL)"
+            else
+                xSql = xSql & " OR (VM_店舗ｵｰﾀﾞﾌﾞｯｸ.発注分類CD IS NULL)"
+            end if
+        end if
+        xSql = xSql & " )"
+    end if
+    '大分類コード
+    if aglngDaiBunruiCd <> "NOSELECT" then
+        xSql = xSql & " AND VM_企業店舗食材.大分類CD=" & aglngDaiBunruiCd
+    end if
+    '中分類コード
+    if aglngTyuuBunruiCd <> "NOSELECT" then
+        xSql = xSql & " AND VM_企業店舗食材.中分類CD=" & aglngTyuuBunruiCd
+    end if
+    xSql = xSql & " ORDER BY M_部門.部門CD,ISNULL(VM_店舗ｵｰﾀﾞﾌﾞｯｸ.登録区分,-1)"
+    xSql = xSql & ",ISNULL(VM_店舗ｵｰﾀﾞﾌﾞｯｸ.発注分類CD,9999)"
+    if agintKensakuJyouken = "1" then
+        xSql = xSql & ",VM_企業店舗食材.大分類CD, VM_企業店舗食材.中分類CD"
+    else
+        xSql = xSql & ",ISNULL(VM_店舗ｵｰﾀﾞﾌﾞｯｸ.優先順位,9999)"
+    end if
+    xSql = xSql & ",VM_企業店舗食材.企業食材CD"
+
+	xTemp=0
+	objconn.execute xsql,xTemp
+	
+	if err<>0 then 
+		call asErrorHTML(99)
+		exit function
+	end if
+	
+	if xTemp>0 then
+		apDataFlg=true
+	end if
+	
+	'DB切断
+	call cfCloseDatabase()
+	
+	afMkWkData = true		'戻り値ｾｯﾄ
+
+end function
+
+Sub asCrtReport()
+'************************************************************************
+'*  関数名　　: Sub asCrtReport() 
+'*  版数　　　: 001
+'*  機能概要　: レポートの作成
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2004/10/14 Ver 001 版数を001とする  by toho大森
+'************************************************************************
+    Dim apstrSQL                'SQL 
+
+    'オブジェクト生成
+ 	Set rptServer = CreateObject(AR_GGR190 & ".ReportServer")
+ 	
+ 	rptServer.CommandTime= RPT_TIMEOUT
+
+    'パラメータ設定
+	rptServer.rptConnectString = DB_CONNECTSTRING_ARPT      'DB接続文字列
+
+	iWhichRpt = CInt(Request.QueryString("cboReport"))
+
+	rptServer.Report = cint(RPT_GGR190)                     '起動レポート
+	rptServer.EnhancedLogging = False                       '        
+	rptServer.RptPath = RPT_OUTPUT_PATH                     '出力フォルダ
+
+	'ﾊﾟﾗﾒｰﾀ指定(ﾍﾟｰｼﾞ・日付・時間)
+	rptServer.PagePtn = Request("hidPage")
+	rptServer.DatePtn = Request("hidDate")
+	rptServer.timePtn = Request("hidTime")
+	rptServer.SessionId = SESSION.SessionID
+	rptServer.RecordTime = Left(cfSetDatetime(),10)
+	
+	'検索条件
+	rptServer.ggr190_KensakuJyouken = agintKensakuJyouken
+	'理論在庫表示区分
+	rptServer.ggr190_RZaikoKbn = agintRZaikoKbn
+
+	rptServer.Biko	  = Request("selkigyo")					'FCｼﾞｰCDとして使用
+	rptServer.KigyoCd = aglngKigyoCd
+	rptServer.KigyoNm = Session("wk_ComName")
+	
+	'SQL文作成
+	apstrSQL = "SELECT * FROM WG_棚卸記入表 "
+	apstrSQL = apstrSQL & "WHERE SESSIONID='" & apstrSessionID & "' "
+	apstrSQL = apstrSQL & "AND 作成日時='" & apstrSysDate & "' "
+	apstrSQL = apstrSQL & "ORDER BY 企業CD,店舗CD,部門CD,発注分類CD, "
+'' chg-sta 2006/07/31 by Abe
+	If agintKensakuJyouken = "1" Then
+		' 検索条件に分類が選択順されている場合
+		apstrSQL = apstrSQL & " 大分類CD, 中分類CD "
+	Else
+		' 検索条件にコード順が選択されている場合
+		apstrSQL = apstrSQL & " 優先順位 "
+	End If
+	apstrSQL = apstrSQL & ", 企業食材CD "
+''	apstrSQL = apstrSQL & "大分類CD,中分類CD,企業食材CD "
+'' chg-end 2006/07/31 by Abe
+'	apstrSQL = afCrtSQL(1)
+	
+	rptServer.SQL = apstrSQL                                'SQL
+		
+	'レポート作成
+	bRunSuccess = rptServer.RunReport() 
+
+    '作成ファイル名の取得
+	fName = rptServer.FileName
+	
+	'操作監視履歴(検索終了)
+	if PG_KANSHI="ON" then
+		call cfSrchWriteEndLog(false,apstrSysDate)
+	end if
+'☆☆☆　Satus表示　☆☆☆☆
+	call csSetPGSTATUS_F()
+	call csClsPGSTATUS()	
+'☆☆☆　Satus表示　☆☆☆☆
+				
+	if bRunSuccess then ' 成功
+		'ActiveX Controlのコードを作成します。
+		call SendActiveXHTML(false,"parent.fraCommand.afPreview();")
+	else '<!-- rptServer.RunReport() 失敗 -->
+		call SendRunReportError()
+	end if
+			
+	Set rptServer = Nothing
+
+	call CloseAndCleanup()
+
+end sub
+
+function afCrtSQL(apintFlg)
+'************************************************************************
+'*  関数名　　: function afCrtSQL() 
+'*  版数　　　: 001
+'*  機能概要　: SQL文の作成
+'*  引数　　　: apintFlg:0=存在チェック,1=データ取得
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2004/10/14 Ver 001 版数を001とする  by toho大森
+'************************************************************************
+    Dim apstrSQL            'SQL文
+    Dim aplngIdx            'ループカウンタ
+    Dim apblnWork           'ワーク
+    
+    if apintFlg = 0 then
+    '存在チェック
+        apstrSQL = "SELECT COUNT(VM_企業店舗食材.企業CD)"
+        apstrSQL = apstrSQL & " FROM "
+        apstrSQL = apstrSQL & " (VM_企業店舗食材"
+        apstrSQL = apstrSQL & " LEFT JOIN ("
+        apstrSQL = apstrSQL & " SELECT 店舗CD,部門CD,部門名称 FROM M_部門 WHERE 企業CD=" & aglngKigyoCd
+        apstrSQL = apstrSQL & " UNION SELECT 店舗CD,0 AS 部門CD,'未設定' AS 部門名称 FROM M_店舗 WHERE 企業CD=" & aglngKigyoCd
+        apstrSQL = apstrSQL & " ) AS M_部門"
+        apstrSQL = apstrSQL & " ON VM_企業店舗食材.店舗CD=M_部門.店舗CD)"
+        '発注分類コードが条件に指定されているか
+        if aglngHattyuuBunruiCd(0) <> "NOSELECT" then
+            apstrSQL = apstrSQL & " LEFT JOIN VM_店舗ｵｰﾀﾞﾌﾞｯｸ"
+            apstrSQL = apstrSQL & " ON (VM_企業店舗食材.企業CD=VM_店舗ｵｰﾀﾞﾌﾞｯｸ.企業CD"
+            apstrSQL = apstrSQL & " AND VM_企業店舗食材.店舗CD=VM_店舗ｵｰﾀﾞﾌﾞｯｸ.店舗CD"
+            apstrSQL = apstrSQL & " AND VM_企業店舗食材.企業食材CD=VM_店舗ｵｰﾀﾞﾌﾞｯｸ.食材CD)"
+        end if
+        apstrSQL = apstrSQL & " WHERE VM_企業店舗食材.企業CD=" & aglngKigyoCd
+        apstrSQL = apstrSQL & " AND VM_企業店舗食材.店舗CD=" & aglngTenpoCd
+        '部門コード
+        if aglngBumonCd <> "NOSELECT" then
+            apstrSQL = apstrSQL & " AND M_部門.部門CD=" & aglngBumonCd
+        end if
+        '発注分類コード
+        if aglngHattyuuBunruiCd(0) <> "NOSELECT" then
+            apstrSQL = apstrSQL & " AND ("
+            apblnWork = false
+            '店舗
+            if aglngHattyuuBunruiCdCnt_T <> 0 then
+                apstrSQL = apstrSQL & " (VM_店舗ｵｰﾀﾞﾌﾞｯｸ.発注分類CD IN (" & join(aglngHattyuuBunruiCd_T,",") & ")"
+                apstrSQL = apstrSQL & " AND VM_店舗ｵｰﾀﾞﾌﾞｯｸ.登録区分=0)"
+                apblnWork = true
+            end if
+            '業態
+            if aglngHattyuuBunruiCdCnt_G <> 0 then
+                if apblnWork = false then
+                    apstrSQL = apstrSQL & " (VM_店舗ｵｰﾀﾞﾌﾞｯｸ.発注分類CD IN (" & join(aglngHattyuuBunruiCd_G,",") & ")"
+                    apstrSQL = apstrSQL & " AND VM_店舗ｵｰﾀﾞﾌﾞｯｸ.登録区分=1)"
+                    apblnWork = true
+                else             
+                    apstrSQL = apstrSQL & " OR (VM_店舗ｵｰﾀﾞﾌﾞｯｸ.発注分類CD IN (" & join(aglngHattyuuBunruiCd_G,",") & ")"
+                    apstrSQL = apstrSQL & " AND VM_店舗ｵｰﾀﾞﾌﾞｯｸ.登録区分=1)"
+                end if
+            end if
+            '登録なし
+            if agblnHattyuuBunruiTourokunashiFlg = true then
+                if apblnWork = false then
+                    apstrSQL = apstrSQL & " (VM_店舗ｵｰﾀﾞﾌﾞｯｸ.発注分類CD IS NULL)"
+                else
+                    apstrSQL = apstrSQL & " OR (VM_店舗ｵｰﾀﾞﾌﾞｯｸ.発注分類CD IS NULL)"
+                end if
+            end if
+            apstrSQL = apstrSQL & " )"
+        end if
+        '大分類コード
+        if aglngDaiBunruiCd <> "NOSELECT" then
+            apstrSQL = apstrSQL & " AND VM_企業店舗食材.大分類CD=" & aglngDaiBunruiCd
+        end if
+        '中分類コード
+        if aglngTyuuBunruiCd <> "NOSELECT" then
+            apstrSQL = apstrSQL & " AND VM_企業店舗食材.中分類CD=" & aglngTyuuBunruiCd
+        end if
+    else
+    'データ取得
+        apstrSQL = "SELECT VM_企業店舗食材.店舗CD,M_店舗.店舗名称"
+        apstrSQL = apstrSQL & ",M_部門.部門CD,M_部門.部門名称"
+        apstrSQL = apstrSQL & ",VM_店舗ｵｰﾀﾞﾌﾞｯｸ.登録区分"
+        apstrSQL = apstrSQL & ",VM_店舗ｵｰﾀﾞﾌﾞｯｸ.発注分類CD"
+        apstrSQL = apstrSQL & ",ISNULL(VM_店舗ｵｰﾀﾞﾌﾞｯｸ.発注分類名称,'未設定') as 発注分類名称"
+        apstrSQL = apstrSQL & ",VM_企業店舗食材.大分類CD"
+        apstrSQL = apstrSQL & ",ISNULL(M_大分類.大分類名称,'未設定') as 大分類名称"
+        apstrSQL = apstrSQL & ",VM_企業店舗食材.中分類CD"
+        apstrSQL = apstrSQL & ",ISNULL(M_中分類.中分類名称,'未設定') as 中分類名称"
+        apstrSQL = apstrSQL & ",VM_企業店舗食材.企業食材CD,VM_企業店舗食材.企業食材名称"
+        apstrSQL = apstrSQL & ",規格 = CASE"
+        apstrSQL = apstrSQL & " WHEN VM_企業店舗食材.新仕入先開始日 > '" & Format(now,"yyyy/mm/dd") & "' THEN VM_企業店舗食材.規格"
+        apstrSQL = apstrSQL & " ELSE VM_企業店舗食材.新規格"
+        apstrSQL = apstrSQL & " END"
+        apstrSQL = apstrSQL & ",G_在庫F.現在庫数,M_単位.単位名称"
+        apstrSQL = apstrSQL & " FROM ((((((VM_企業店舗食材"
+        apstrSQL = apstrSQL & " LEFT JOIN ("
+        apstrSQL = apstrSQL & " SELECT 店舗CD,部門CD,部門名称 FROM M_部門 WHERE 企業CD=" & aglngKigyoCd
+        apstrSQL = apstrSQL & " UNION SELECT 店舗CD,0 AS 部門CD,'未設定' AS 部門名称 FROM M_店舗 WHERE 企業CD=" & aglngKigyoCd
+        apstrSQL = apstrSQL & " ) AS M_部門"
+        apstrSQL = apstrSQL & " ON VM_企業店舗食材.店舗CD=M_部門.店舗CD)"
+        apstrSQL = apstrSQL & " LEFT JOIN"
+        apstrSQL = apstrSQL & " (SELECT * FROM G_在庫F WHERE 企業CD=" & aglngKigyoCd
+        apstrSQL = apstrSQL & " AND 店舗CD=" & aglngTenpoCd
+        if aglngBumonCd <> "NOSELECT" then
+            apstrSQL = apstrSQL & " AND 部門CD=" & aglngBumonCd
+        end if
+        apstrSQL = apstrSQL & " ) AS G_在庫F"
+        apstrSQL = apstrSQL & " ON (VM_企業店舗食材.企業CD=G_在庫F.企業CD"
+        apstrSQL = apstrSQL & " AND VM_企業店舗食材.店舗CD=G_在庫F.店舗CD"
+        apstrSQL = apstrSQL & " AND M_部門.部門CD=G_在庫F.部門CD"
+        apstrSQL = apstrSQL & " AND VM_企業店舗食材.企業食材CD=G_在庫F.企業食材CD))"
+        apstrSQL = apstrSQL & " LEFT JOIN VM_店舗ｵｰﾀﾞﾌﾞｯｸ"
+        apstrSQL = apstrSQL & " ON (VM_企業店舗食材.企業CD=VM_店舗ｵｰﾀﾞﾌﾞｯｸ.企業CD"
+        apstrSQL = apstrSQL & " AND VM_企業店舗食材.店舗CD=VM_店舗ｵｰﾀﾞﾌﾞｯｸ.店舗CD"
+        apstrSQL = apstrSQL & " AND VM_企業店舗食材.企業食材CD=VM_店舗ｵｰﾀﾞﾌﾞｯｸ.食材CD))"
+        apstrSQL = apstrSQL & " LEFT JOIN M_店舗"
+        apstrSQL = apstrSQL & " ON (VM_企業店舗食材.企業CD=M_店舗.企業CD"
+        apstrSQL = apstrSQL & " AND VM_企業店舗食材.店舗CD=M_店舗.店舗CD))"
+        apstrSQL = apstrSQL & " LEFT JOIN M_中分類"
+        apstrSQL = apstrSQL & " ON (VM_企業店舗食材.企業CD=M_中分類.企業CD"
+        apstrSQL = apstrSQL & " AND VM_企業店舗食材.大分類CD=M_中分類.大分類CD"
+        apstrSQL = apstrSQL & " AND VM_企業店舗食材.中分類CD=M_中分類.中分類CD))"
+        apstrSQL = apstrSQL & " LEFT JOIN M_大分類"
+        apstrSQL = apstrSQL & " ON (VM_企業店舗食材.企業CD=M_大分類.企業CD"
+        apstrSQL = apstrSQL & " AND VM_企業店舗食材.大分類CD=M_大分類.大分類CD))"
+        apstrSQL = apstrSQL & " LEFT JOIN M_単位"
+        apstrSQL = apstrSQL & " ON CASE"
+	    apstrSQL = apstrSQL & " WHEN VM_企業店舗食材.新仕入先開始日 > '" & Format(now,"yyyy/mm/dd") & "' THEN VM_企業店舗食材.単価単位"
+	    apstrSQL = apstrSQL & " ELSE VM_企業店舗食材.新単価単位"
+	    apstrSQL = apstrSQL & " END = M_単位.単位CD"
+        apstrSQL = apstrSQL & " WHERE VM_企業店舗食材.企業CD=" & aglngKigyoCd
+        apstrSQL = apstrSQL & " AND VM_企業店舗食材.店舗CD=" & aglngTenpoCd
+        '部門コード
+        if aglngBumonCd <> "NOSELECT" then
+            apstrSQL = apstrSQL & " AND M_部門.部門CD=" & aglngBumonCd
+        end if
+        '発注分類コード
+        if aglngHattyuuBunruiCd(0) <> "NOSELECT" then
+            apstrSQL = apstrSQL & " AND ("
+            apblnWork = false
+            '店舗
+            if aglngHattyuuBunruiCdCnt_T <> 0 then
+                apstrSQL = apstrSQL & " (VM_店舗ｵｰﾀﾞﾌﾞｯｸ.発注分類CD IN (" & join(aglngHattyuuBunruiCd_T,",") & ")"
+                apstrSQL = apstrSQL & " AND VM_店舗ｵｰﾀﾞﾌﾞｯｸ.登録区分=0)"
+                apblnWork = true
+            end if
+            '業態
+            if aglngHattyuuBunruiCdCnt_G <> 0 then
+                if apblnWork = false then
+                    apstrSQL = apstrSQL & " (VM_店舗ｵｰﾀﾞﾌﾞｯｸ.発注分類CD IN (" & join(aglngHattyuuBunruiCd_G,",") & ")"
+                    apstrSQL = apstrSQL & " AND VM_店舗ｵｰﾀﾞﾌﾞｯｸ.登録区分=1)"
+                    apblnWork = true
+                else             
+                    apstrSQL = apstrSQL & " OR (VM_店舗ｵｰﾀﾞﾌﾞｯｸ.発注分類CD IN (" & join(aglngHattyuuBunruiCd_G,",") & ")"
+                    apstrSQL = apstrSQL & " AND VM_店舗ｵｰﾀﾞﾌﾞｯｸ.登録区分=1)"
+                end if
+            end if
+            '登録なし
+            if agblnHattyuuBunruiTourokunashiFlg = true then
+                if apblnWork = false then
+                    apstrSQL = apstrSQL & " (VM_店舗ｵｰﾀﾞﾌﾞｯｸ.発注分類CD IS NULL)"
+                else
+                    apstrSQL = apstrSQL & " OR (VM_店舗ｵｰﾀﾞﾌﾞｯｸ.発注分類CD IS NULL)"
+                end if
+            end if
+            apstrSQL = apstrSQL & " )"
+        end if
+        '大分類コード
+        if aglngDaiBunruiCd <> "NOSELECT" then
+            apstrSQL = apstrSQL & " AND VM_企業店舗食材.大分類CD=" & aglngDaiBunruiCd
+        end if
+        '中分類コード
+        if aglngTyuuBunruiCd <> "NOSELECT" then
+            apstrSQL = apstrSQL & " AND VM_企業店舗食材.中分類CD=" & aglngTyuuBunruiCd
+        end if
+        apstrSQL = apstrSQL & " ORDER BY M_部門.部門CD,ISNULL(VM_店舗ｵｰﾀﾞﾌﾞｯｸ.登録区分,-1)"
+        apstrSQL = apstrSQL & ",ISNULL(VM_店舗ｵｰﾀﾞﾌﾞｯｸ.発注分類CD,9999)"
+        if agintKensakuJyouken = "1" then
+            apstrSQL = apstrSQL & ",VM_企業店舗食材.大分類CD, VM_企業店舗食材.中分類CD"
+        else
+            apstrSQL = apstrSQL & ",ISNULL(VM_店舗ｵｰﾀﾞﾌﾞｯｸ.優先順位,9999)"
+        end if
+        apstrSQL = apstrSQL & ",VM_企業店舗食材.企業食材CD"
+    end if
+
+    afCrtSQL = apstrSQL
+    
+end function
+
+function afGetZaikoControl()
+'************************************************************************
+'*  関数名　　: function afGetZaikoControl() 
+'*  版数　　　: 001
+'*  機能概要　: 理論在庫表示区分の取得
+'*  引数　　　: 無し
+'*  戻り値　　: True:正常終了、False:異常終了
+'*  備考　　　:
+'*  更新履歴　: 2004/10/14 Ver 001 版数を001とする  by toho大森
+'************************************************************************
+    Dim apstrSQL				'SQL文
+
+    afGetZaikoControl = false
+    
+    apstrSQL = "SELECT 理論在庫表示区分 FROM M_在庫ｺﾝﾄﾛｰﾙ WHERE 企業CD=" & aglngKigyoCd
+    
+    select case cfGetSearchData(apstrSQL,agintRZaikoKbn,true)
+    case SQL_SUCCESS
+	case SQL_DATA_NONE
+		call asErrorHTML(1)
+		exit function
+	case SQL_NG
+		call asErrorHTML(99)
+		exit function
+    end select
+    
+    afGetZaikoControl = true
+    
+end function        
+
+Sub asErrorHTML(apintError)
+'************************************************************************
+'*  関数名　　: Sub asErrorHTML() 
+'*  版数　　　: 001
+'*  機能概要　: DBエラー時のHTML文作成
+'*  引数　　　: apintError
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2004/10/14 Ver 001 版数を001とする  by toho大森
+'************************************************************************
+	Dim apstrMsg  'エラーメッセージ
+	
+	'エラー分別
+	select case apintError
+	case 1
+		apstrMsg = "検索データはありませんでした"
+		'操作監視履歴(検索終了)
+		if PG_KANSHI="ON" then
+			call cfSrchWriteEndLog(false,apstrSysDate)
+		end if
+	case 99
+		apstrMsg = "処理がタイムアウトになりました<br>時間をおいて再度実行してください"
+	end select
+'☆☆☆　Satus表示　☆☆☆☆
+	call csSetPGSTATUS_F()
+	call csClsPGSTATUS()	
+'☆☆☆　Satus表示　☆☆☆☆
+	
+	'HTML作成
+%>
+	<!--<body onload="setTimeout('csClrRPTSTATUS()',3000)">-->
+	<body>
+	<center>
+	<table border="0" cellspacing="0" cellpadding="0" align="center" height="100%" width="100%">
+	<tr align="center">
+		<td nowrap align="center"><font color="red"><strong><% = apstrMsg%><strong></font>
+	</td></tr>
+	</table>
+	</center>
+
+	<script Language="JavaScript">
+	<!--
+	function ajPrevOn(){
+		parent.fraCommand.imgPreview.disabled=false;
+		parent.fraCommand.imgPreview.src="../images/preview.gif";
+	}
+	ajPrevOn();
+	-->
+	</script>
+
+	</body>
+	</html>
+<%
+end sub
+%>

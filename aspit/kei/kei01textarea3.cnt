@@ -1,0 +1,27 @@
+<!-- ﾃｷｽﾄﾌｨｰﾙﾄﾞ(複数行) -->
+<%
+Session("TextArea_Cnt") = Session("TextArea_Cnt") + 1
+Session("Enqueteobj").Add IDX,""
+
+'-------------------
+' ﾗﾍﾞﾙの表示位置確認
+'-------------------
+LabelName = Application(MyAppSubID & "ItemName" & IDX)		'%CUSTOMIZE 1(1)%
+ItemLen = Application(MyAppSubID & "ItemLength" & IDX)
+
+' 必須表示
+if Application(MyAppSubID & "Hisuu" & IDX) = 2 then
+	LabelName = LabelName & "(必須)"
+end if
+
+select case Application(MyAppSubID & "NamePosition" & IDX)
+	' ﾗﾍﾞﾙ(左表示)
+	case 1 %><TD NOWRAP width=12% align="right" valign="top">
+		<IMG src="../Image/midashi/naiyou.gif">&nbsp;&nbsp;</TD><TD NOWRAP width=83% align="left">
+		<TEXTAREA name="textarea<%= Session("TextArea_Cnt") %>" rows="7" cols="70"><%= Session("textarea" & Session("TextArea_Cnt")) %></TEXTAREA></TD><TD width=5% align="left" valign="top"><IMG src="../image/mark/Hs-8pt.gif"></TD><!-- %CUSTOMIZE 2(1)①% --><%
+	' ﾗﾍﾞﾙ(右表示)
+	case else %>
+		<TEXTAREA name="textarea<%= Session("TextArea_Cnt") %>" rows="5" cols="50"><%= Session("textarea" & Session("TextArea_Cnt")) %></TEXTAREA><!-- %CUSTOMIZE 2(1)②% -->
+			&nbsp;<%= LabelName %><%
+end select
+%>

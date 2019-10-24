@@ -1,0 +1,60 @@
+/************************************************************************
+'*	ファイル名		: tmfj90.css
+'*	機能概要		: 営業日報マスタ設定
+'*	備考			:
+'*	更新履歴		: Rev 15.02.02  新規作成 by 八太
+'************************************************************************/
+
+.cell_field_even {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#ffffdd, #ffff88);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffffdd), to(#ffff88));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffdd,EndColorStr=#ffff88);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffdd,EndColorStr=#ffff88)";
+}
+
+.cell_alltenpo {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: white;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #FF77FF, #FF4F50);
+	background:-webkit-gradient(linear, left top, left bottom, from(##FF00FF), to(#FF4F50));
+	background:-moz-linear-gradient(#FF77FF, #FF4F50);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FF77FF,EndColorStr=#FF4F50)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FF77FF,EndColorStr=#FF4F50);
+}
+
+.cell_gyotai {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: white;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #FF8856, #FF5F17);
+	background:-webkit-gradient(linear, left top, left bottom, from(#FF8856), to(#FF5F17));
+	background:-moz-linear-gradient(#FF8856, #FF5F17);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FF8856,EndColorStr=#FF5F17)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FF8856,EndColorStr=#FF5F17);
+}
+
+.cell_tenpo {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: white;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #FFBEDA, #FF82B2);
+	background:-webkit-gradient(linear, left top, left bottom, from(#FFBEDA), to(#FF82B2));
+	background:-moz-linear-gradient(#FFBEDA, #FF82B2);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FFBEDA,EndColorStr=#FF82B2)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FFBEDA,EndColorStr=#FF82B2);
+}
+
+input.txtNum14 {
+	text-align: left;
+	ime-mode: disabled;
+	width: 139px;
+}

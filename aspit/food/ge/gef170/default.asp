@@ -1,0 +1,71 @@
+<%@ Language=VBScript %><% Option Explicit %>
+<%
+'************************************************************************
+'*  ファイル名　  : default.asp
+'*  版数　　　　　: 001
+'*  機能概要　　　: 初期画面を表示
+'*  備考　　　　　:
+'*  更新履歴　　　: 2007/12/03 Rev 7.12.3 新規作成 by 安倍
+'*                : 2008/06/24 Rev 8.6.24 店舗ログイン時に人数が変更できない不具合に対応 by 安倍
+'************************************************************************
+%>
+<%
+'************************************************************************
+' INCLUDE 
+'************************************************************************
+%>
+<!--#INCLUDE FILE="../../common/include.asp"-->
+
+<!-- Rev 8.6.24 -->
+
+<html>
+<head>
+<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
+<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
+
+<script Language="JavaScript">
+<!--
+	//ブラウザの戻るボタンを無効化
+	history.forward();
+-->
+</script>
+<title>曜日別必要人員入力</title>
+</head>
+
+<%
+	SESSION("PROCID") = "GEF170"	
+	'メイン
+	call asMain
+	
+Sub asMain()
+
+	'セッションの値設定
+	call cfSessionSet
+	'セッションチェック
+	if not cfSessionChk then exit sub
+	' ユーザ使用制限チェック
+	Call csCheckUseFunction("GEF170")
+	%>
+	<frameset rows="120px,*" frameborder="YES" border="1" framespacing="1" cols="*">
+		<frameset cols="*,410px,110px" frameborder="YES" border="1" framespacing="1" cols="*">
+			<!--タイトル部分のファイル指定(上左)-->
+			<frame name="fraTitle" scrolling="no" src="title.asp" marginheight="5px" marginwidth="5px">
+			<!--検索部分のファイル指定(上中)-->
+			<frame name="fraKensaku" scrolling="no" src="list.asp" marginheight="5px" marginwidth="5px">
+			<!--コマンド部分のファイル指定(上右)-->
+			<frame name="fraCommand" scrolling="no" src="command.asp" marginheight="5px" marginwidth="5px">
+		</frameset>
+		<!--明細部分のファイル指定(下)-->
+		<frame name="fraMeisai" scrolling="auto" src="../null.asp" marginheight="5px" marginwidth="5px">
+	</frameset>
+
+	<!--フレームが使用できないブラウザでの処理-->
+	<noframes>
+	<body>
+	<p>このページにはフレームが使用されていますが、お使いのブラウザではサポートされていません。
+	</body>
+	</noframes>
+	</html>
+	<%
+end sub
+%>

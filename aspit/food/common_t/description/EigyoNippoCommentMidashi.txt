@@ -1,0 +1,20 @@
+<div style="width:600px;height:120px;">
+    <input type="hidden" class="LayerHeight" value="120">
+    <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+    <div class="divTitleBox1 divTitleBox1_ta">
+        <div class="divTitleBox2 divTitleBox2_ta">
+            <div class="divTitleBox3">「日次／週次／月次コメント」の説明</div>
+        </div>
+    </div>
+    <div class="divDescriptionFrame" style="margin-top: 10px;">
+    	営業コメント入力でコメントが表示される期間が異なります。
+    	<br>
+    	<br>
+        日次コメント：登録した売上日のみ表示
+        <br>
+        週次コメント：登録した売上日の週の間表示
+        <br>
+        月次コメント：登録した売上日の月の間表示
+        <br>
+    </div>
+</div>

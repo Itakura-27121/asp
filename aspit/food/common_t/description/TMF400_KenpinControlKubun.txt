@@ -1,0 +1,22 @@
+<div style="width:800px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「検品制御区分」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+出荷確定を行っていない伝票について検品できないよう制御するか、しないかの設定です。</br>
+　　※[伝票制御区分]が「双方確定後(発注分常時)」「双方確定後」の場合のみ設定可能です。</br>
+　　　　検品後に出荷確定を行うと違算が発生するので、出荷確定前に検品できないよう制御するための機能です。</br></br>
+
+　　なし：検品制御を行いません。未出荷の伝票も検品が可能です。</br>
+　　未出荷時は検品不可：検品制御を行います。未出荷の伝票については検品ができません。
+
+ 
+	</div>
+</div>

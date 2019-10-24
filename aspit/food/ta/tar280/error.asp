@@ -1,0 +1,105 @@
+<!-- error.asp -->
+<%
+'************************************************************************
+'*  ファイル名　　: error.asp
+'*  機能概要　　　: ｴﾗｰ画面を表示
+'*  備考　　　　　:
+'*  更新履歴　　　: Rev 11.8.11 新規作成 by 神田
+'************************************************************************
+%>
+
+<%
+Sub asMakeErrorHtml()
+'************************************************************************
+'*  関数名　　　: Sub asMakeErrorHtml()
+'*  機能概要　　: ｴﾗｰ画面のHTML作成
+'*  引数　　　　: 無し
+'*  備考　　　　: 
+'*  更新履歴　　: Rev 11.8.11 新規作成 by 神田
+'************************************************************************
+
+	If Request("processing") <> "" Then
+		'操作監視履歴(検索終了)
+		If PG_KANSHI="ON" Then
+			Call cfSrchWriteEndLog(False, apstrCreateDate)
+		End If%>
+
+		<script type="text/javascript">
+		$(function () {
+		
+			//検索条件のCookie保存(ﾍﾟｰｼﾞ遷移用)
+			asSetCookieForDrillDown();
+		})
+		</script>
+
+<%	End If%>
+
+<table width="95%" height="200px">
+<tr>
+	<td class="forMessage" align="center">
+			<%
+			Select Case Cstr(apintErrCd)
+			'*** ｴﾗｰ系 ***
+				Case "1"
+					'「企業マスタより決算月・決算日を取得できませんでした」
+					Response.Write(MSG_INF009)
+				Case "2"
+					'「店舗マスタに必要なデータが存在しませんでした」
+					Response.Write(Replace(MSG_INF006, "{0}", "店舗マスタ"))
+				Case "3"
+					'「企業マスタに必要なデータが存在しませんでした」
+					Response.Write(Replace(MSG_INF006, "{0}", "企業マスタ"))
+				Case "4"
+					'「当画面では範囲外のデータが指定されています。<br>「戻る」ボタンで前画面へ戻って再度検索してください。」
+					Response.Write(MSG_ERR020)
+
+
+				Case "99"
+					'「処理がタイムアウトになりました<br>時間をおいて再度実行してください」
+					Response.Write(MSG_ERR001)
+			
+			'*** ﾒｯｾｰｼﾞ系 ***
+				Case "10"
+					'「検索データはありませんでした」
+					Response.Write(MSG_INF007)
+				Case "11"
+					'「対象期間の設定が異なりますので合計は表示できません<br>同一条件になるように条件を絞って検索してください。」
+					Response.Write(MSG_ERR018)
+			End Select
+			%>
+	</td>
+</tr>
+</table>
+
+<script language="javascript">
+<!--
+
+<%
+Select Case Cstr(apintErrCd)
+	Case "10","11","99"
+%>	//何もしない
+
+<%
+	Case Else
+%>		//各ﾎﾞﾀﾝﾎﾞﾀﾝ非表示
+
+		$("#imgSearch").hide();
+		$("#imgPreview").hide();
+		$("#imgDetail").hide();
+		$("#imgPdfBase").hide();
+		$("#imgSearchLayer").hide();
+		
+		//検索部非表示
+		if ($("#divKensaku").length!=0){
+			$("#divKensaku").hide();
+		}
+<%
+End Select
+%>
+
+//-->
+</script>
+
+<%
+End Sub
+%>

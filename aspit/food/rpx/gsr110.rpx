@@ -1,0 +1,1337 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ActiveReportsLayout 
+	GUIDLIB="{43820671-D2D1-4257-B684-ED4AD8612611}" GUIDREP="{A5097519-316E-46B4-A173-BE890BEFB717}" 
+	LICENSE="1000020061DE9B3D01F1D011A8E100A0C90F29FC30007900790074007400680078006900750069006F0071007200650064007400660068006700640072003400
+		7400660000003B7FD2001B26564594C48DAC4C674BED30006400790033007400680078006900750069006F007100720034003500320066006800670064007200
+		3400740066000000"
+	PrintWidth="15390"
+	DocumentName="ActiveReportsﾄﾞｷｭﾒﾝﾄ"
+	ScriptLang="VBScript"
+>
+<Watermark
+		>
+</Watermark>
+<Script>
+<![CDATA[
+Sub OnReportStart
+	rpt.PrintWidth = rpt.Printer.PaperWidth - (rpt.PageSettings.LeftMargin + rpt.PageSettings.RightMargin)
+End Sub]]></Script>
+<PageSettings	LeftMargin="1000"
+	RightMargin="1000"
+	TopMargin="1000"
+	BottomMargin="500"
+	PaperSize="9"
+	PaperWidth="11911"
+	PaperHeight="16843"
+	Orientation="2"
+>
+</PageSettings>
+<StyleSheet>
+	<Style Name="Normal"
+	Value="font-family: ＭＳ Ｐゴシック; font-style: normal; font-variant: inherit; font-weight: normal; font-size: 9pt; font-size-adjust: inherit; font-stretch: inherit; color: rgb(0,0,0); background-color: rgb(255,255,255); background-image: inherit; background-repeat: inherit; background-attachment: inherit; background-x-position: inherit; background-y-position: inherit; opacity: inherit; word-spacing: inherit; letter-spacing: inherit; text-decoration: none; vertical-align: inherit; text-transform: inherit; text-align: inherit; text-indent: inherit; unicode-bidi: inherit; line-height: inherit; white-space: inherit; ddo-can-grow: inherit; ddo-can-shrink: inherit; ddo-char-set: 128; "
+	/>
+	<Style Name="Heading1"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 16pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading2"
+	Value="font-family: Times New Roman; font-style: italic; font-variant: inherit; font-weight: bold; font-size: 14pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading3"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 13pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading4"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: inherit; font-size: 9pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+</StyleSheet>
+<Sections>
+	<Section Type="ReportHeader" Name="ReportHeader"
+		Height="0"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="PageHeader" Name="PageHeader"
+		Height="1065"
+		BackStyle="1"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="lblPrintDateTime"
+		Left="11625"
+		Top="550"
+		Width="3555"
+		Height="285"
+		Caption="Label9"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label1"
+		Left="0"
+		Top="0"
+		Width="15180"
+		Height="495"
+		Caption="食材別推移表"
+		ClassName="Normal"
+		Style="font-size: 18pt; font-style: italic; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKikanTitle"
+		Left="0"
+		Top="735"
+		Width="1080"
+		Height="285"
+		Caption="期　間　 ："
+		ClassName="Normal"
+		Style="font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKikan"
+		DataField="対象期間"
+		Left="1080"
+		Top="735"
+		Width="3750"
+		Height="315"
+		Text="対象期間"
+		ClassName="Normal"
+		Style="font-size: 9pt; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghTikuCd"
+		Height="315"
+		DataField="地区CD"
+		RepeatStyle="4"
+		ColumnLayout="0"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="txtAreaCD"
+		DataField="地区CD"
+		Left="1080"
+		Top="30"
+		Width="1440"
+		Height="200"
+		Text="地区CD"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtAreaNM"
+		DataField="地区名"
+		Left="2500"
+		Top="30"
+		Width="4830"
+		Height="200"
+		Text="地区名"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKbnNm"
+		Left="0"
+		Top="30"
+		Width="1005"
+		Height="200"
+		Caption="[種別]名"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSyuFlg"
+		DataField="集計フラグ"
+		Left="7875"
+		Top="45"
+		Width="810"
+		Height="195"
+		Visible="0"
+		Text="集計ﾌﾗｸﾞ"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; background-color: rgb(255,192,192); color: rgb(0,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtFlagAllTotal"
+		Left="9150"
+		Top="15"
+		Width="270"
+		Height="195"
+		Visible="0"
+		Text="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; background-color: rgb(255,192,192); color: rgb(0,0,0); "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	'集計単位に応じてラベル変更
+	If rpt.txtSyuFlg.Text = "0" Then
+		rpt.lblKbnNm.Caption = "地区名　："
+	Else
+		rpt.lblKbnNm.Caption = "業態名　："
+	End If
+	'総合計の場合、非表示
+	If (rpt.txtFlagAllTotal.Text <> "0") Or (rpt.txtAreaCD.Text = "99999" And rpt.txtAreaNM.Text = "総合計") Then
+       		rpt.lblKbnNm.Caption = ""
+        		rpt.txtAreaCD.Text = ""
+        		rpt.txtAreaNM.Text = ""
+        		rpt.lblTotalTitle.Caption = "総 合 計"
+		'総合計フラグ
+		rpt.txtFlagAllTotal.Text = "1"
+    	End If
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghTenpo"
+		Height="0"
+		DataField="店舗CD"
+		GroupKeepTogether="1"
+		RepeatStyle="4"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+	
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghBumon"
+		Height="780"
+		DataField="部門CD"
+		GroupKeepTogether="1"
+		RepeatStyle="4"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+		<Control 
+		Type="AR.Shape"
+		Name="Shape1"
+		Left="0"
+		Top="250"
+		Width="14805"
+		Height="500"
+		BackStyle="1"
+		BackColor="14737632"
+		LineColor="14737632"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoCD"
+		DataField="店舗CD"
+		Left="1080"
+		Top="30"
+		Width="1440"
+		Height="200"
+		Text="店舗CD"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoNM"
+		DataField="店舗名"
+		Left="2505"
+		Top="30"
+		Width="4860"
+		Height="195"
+		Text="店舗名"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblTenpoTitle"
+		Left="15"
+		Top="30"
+		Width="1005"
+		Height="195"
+		Caption="店舗名　："
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line1"
+		X1="0"
+		Y1="250"
+		X2="14800"
+		Y2="250"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblFoodCDTitle"
+		Left="795"
+		Top="280"
+		Width="1050"
+		Height="195"
+		Caption="食材コード"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblFoodNMTitle"
+		Left="2500"
+		Top="280"
+		Width="1695"
+		Height="195"
+		Caption="食　材　名"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="linGH3"
+		X1="0"
+		Y1="500"
+		X2="14805"
+		Y2="500"
+		LineStyle="2"
+		LineColor="8421504"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="linGH4"
+		X1="0"
+		Y1="750"
+		X2="14805"
+		Y2="750"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtBumonCD"
+		DataField="部門CD"
+		Left="8505"
+		Top="30"
+		Width="1440"
+		Height="200"
+		Text="部門CD"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtBumonNM"
+		DataField="部門名"
+		Left="9930"
+		Top="30"
+		Width="4860"
+		Height="195"
+		Text="部門名"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblBumon"
+		Left="7440"
+		Top="30"
+		Width="1020"
+		Height="195"
+		Caption="部門名　："
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblTankaTitle"
+		Left="7605"
+		Top="285"
+		Width="1410"
+		Height="195"
+		Caption="現　在　単　価"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblJissekiTitle"
+		Left="13500"
+		Top="285"
+		Width="1275"
+		Height="195"
+		Caption="仕入実績合計"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon01"
+		DataField="月01"
+		Left="0"
+		Top="525"
+		Width="1230"
+		Height="195"
+		Text="月01"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(255,128,128); font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon02"
+		DataField="月02"
+		Left="1230"
+		Top="525"
+		Width="1230"
+		Height="195"
+		Text="月02"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(255,128,128); font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon03"
+		DataField="月03"
+		Left="2460"
+		Top="525"
+		Width="1230"
+		Height="195"
+		Text="月03"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(255,128,128); font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon04"
+		DataField="月04"
+		Left="3690"
+		Top="525"
+		Width="1230"
+		Height="195"
+		Text="月04"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(255,128,128); font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon05"
+		DataField="月05"
+		Left="4920"
+		Top="525"
+		Width="1230"
+		Height="195"
+		Text="月05"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(255,128,128); font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon06"
+		DataField="月06"
+		Left="6150"
+		Top="525"
+		Width="1230"
+		Height="195"
+		Text="月06"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(255,128,128); font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon07"
+		DataField="月07"
+		Left="7380"
+		Top="525"
+		Width="1230"
+		Height="195"
+		Text="月07"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(255,128,128); font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon08"
+		DataField="月08"
+		Left="8610"
+		Top="525"
+		Width="1230"
+		Height="195"
+		Text="月08"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(255,128,128); font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon09"
+		DataField="月09"
+		Left="9840"
+		Top="525"
+		Width="1230"
+		Height="195"
+		Text="月09"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(255,128,128); font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon10"
+		DataField="月10"
+		Left="11070"
+		Top="525"
+		Width="1230"
+		Height="195"
+		Text="月10"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(255,128,128); font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon11"
+		DataField="月11"
+		Left="12300"
+		Top="525"
+		Width="1230"
+		Height="195"
+		Text="月11"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(255,128,128); font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon12"
+		DataField="月12"
+		Left="13530"
+		Top="525"
+		Width="1230"
+		Height="195"
+		Text="月12"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(255,128,128); font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	
+End Sub
+
+Sub OnBeforePrint
+	'期間が12ヶ月未満の場合、不使用の項目は非表示
+	If rpt.txtMon01.Text = 0 Then
+		rpt.txtMon01.Visible = False
+	Else
+		rpt.txtMon01.Text = rpt.txtMon01.Text & "月"
+	End If
+	If rpt.txtMon02.Text = 0 Then
+		rpt.txtMon02.Visible = False
+	Else
+		rpt.txtMon02.Text = rpt.txtMon02.Text & "月"
+	End If
+	If rpt.txtMon03.Text = 0 Then
+		rpt.txtMon03.Visible = False
+	Else
+		rpt.txtMon03.Text = rpt.txtMon03.Text & "月"
+	End If
+	If rpt.txtMon04.Text = 0 Then
+		rpt.txtMon04.Visible = False
+	Else
+		rpt.txtMon04.Text = rpt.txtMon04.Text & "月"
+	End If
+	If rpt.txtMon05.Text = 0 Then
+		rpt.txtMon05.Visible = False
+	Else
+		rpt.txtMon05.Text = rpt.txtMon05.Text & "月"
+	End If
+	If rpt.txtMon06.Text = 0 Then
+		rpt.txtMon06.Visible = False
+	Else
+		rpt.txtMon06.Text = rpt.txtMon06.Text & "月"
+	End If
+	If rpt.txtMon07.Text = 0 Then
+		rpt.txtMon07.Visible = False
+	Else
+		rpt.txtMon07.Text = rpt.txtMon07.Text & "月"
+	End If
+	If rpt.txtMon08.Text = 0 Then
+		rpt.txtMon08.Visible = False
+	Else
+		rpt.txtMon08.Text = rpt.txtMon08.Text & "月"
+	End If
+	If rpt.txtMon09.Text = 0 Then
+		rpt.txtMon09.Visible = False
+	Else
+		rpt.txtMon09.Text = rpt.txtMon09.Text & "月"
+	End If
+	If rpt.txtMon10.Text = 0 Then
+		rpt.txtMon10.Visible = False
+	Else
+		rpt.txtMon10.Text = rpt.txtMon10.Text & "月"
+	End If
+	If rpt.txtMon11.Text = 0 Then
+		rpt.txtMon11.Visible = False
+	Else
+		rpt.txtMon11.Text = rpt.txtMon11.Text & "月"
+	End If
+	If rpt.txtMon12.Text = 0 Then
+		rpt.txtMon12.Visible = False
+	Else
+		rpt.txtMon12.Text = rpt.txtMon12.Text & "月"
+	End If
+	'部門表示設定
+	If rpt.txtBumonCD.Text = "99999" Then
+        		rpt.lblBumon.Visible = False
+        		rpt.txtBumonCD.Visible = False
+        		rpt.txtBumonNM.Visible = False
+    	Else
+        		If rpt.txtBumonCD.Text = "0" Then
+			rpt.txtBumonCD.Visible = False
+        		Else
+		            rpt.txtBumonCD.Visible = True
+        		End If
+		rpt.lblBumon.Visible = True
+        		rpt.txtBumonNM.Visible = True
+    	End If
+	'店舗表示設定
+	If rpt.txtTenpoCD.Text = "99999" Then
+		'店舗名に応じてタイトルラベルを変更
+		If rpt.txtTenpoNM.Text = "総合計" Then
+			rpt.lblTenpoTitle.Caption = "総 合 計"
+		End If
+		If rpt.txtTenpoNM.Text = "地区合計" Then
+			rpt.lblTenpoTitle.Caption = "地区合計"
+		End If
+		If rpt.txtTenpoNM.Text = "業態合計" Then
+			rpt.lblTenpoTitle.Caption = "業態合計"
+		End If
+		'店舗CD、名称をクリア
+		rpt.txtTenpoCD.Text = ""
+		rpt.txtTenpoNM.Text = ""
+	End If
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="Detail" Name="Detail"
+		Height="535"
+		BackStyle="1"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+		<Control 
+		Type="AR.DataControl"
+		Name="Adoconn"
+		Left="15"
+		Top="720"
+		Width="480"
+		Height="480"
+		Visible="0"
+		ConnectionString="Provider=SQLOLEDB.1;Persist Security Info=False;User ID=toho;Data Source=tohosv;password=3pun"
+		RecordSource="SELECT * FROM WS_食材別仕入高推移
+ORDER BY 地区CD,店舗CD,大分類CD,中分類CD,食材CD"
+		LockType="1"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtFoodCD"
+		DataField="食材CD"
+		Left="15"
+		Top="30"
+		Width="1695"
+		Height="200"
+		Text="食材CD"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtFoodNM"
+		DataField="食材名"
+		Left="1995"
+		Top="30"
+		Width="4995"
+		Height="200"
+		Text="食材名"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="linDetailMid"
+		X1="15"
+		Y1="250"
+		X2="14800"
+		Y2="250"
+		LineStyle="2"
+		LineColor="12632256"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="linDetailBottom"
+		X1="0"
+		Y1="500"
+		X2="14800"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon01Detail"
+		DataField="月01計"
+		Left="0"
+		Top="280"
+		Width="1230"
+		Height="200"
+		Text="月01計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="background-color: rgb(255,128,128); font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon02Detail"
+		DataField="月02計"
+		Left="1230"
+		Top="280"
+		Width="1230"
+		Height="200"
+		Text="月02計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon03Detail"
+		DataField="月03計"
+		Left="2460"
+		Top="280"
+		Width="1230"
+		Height="200"
+		Text="月03計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon04Detail"
+		DataField="月04計"
+		Left="3690"
+		Top="280"
+		Width="1230"
+		Height="200"
+		Text="月04計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon05Detail"
+		DataField="月05計"
+		Left="4920"
+		Top="280"
+		Width="1230"
+		Height="200"
+		Text="月05計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon06Detail"
+		DataField="月06計"
+		Left="6150"
+		Top="280"
+		Width="1230"
+		Height="200"
+		Text="月06計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon07Detail"
+		DataField="月07計"
+		Left="7380"
+		Top="280"
+		Width="1230"
+		Height="200"
+		Text="月07計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon08Detail"
+		DataField="月08計"
+		Left="8610"
+		Top="280"
+		Width="1230"
+		Height="200"
+		Text="月08計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon09Detail"
+		DataField="月09計"
+		Left="9840"
+		Top="280"
+		Width="1230"
+		Height="200"
+		Text="月09計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon10Detail"
+		DataField="月10計"
+		Left="11070"
+		Top="280"
+		Width="1230"
+		Height="200"
+		Text="月10計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon11Detail"
+		DataField="月11計"
+		Left="12300"
+		Top="280"
+		Width="1230"
+		Height="200"
+		Text="月11計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon12Detail"
+		DataField="月12計"
+		Left="13530"
+		Top="280"
+		Width="1230"
+		Height="200"
+		Text="月12計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTannka"
+		DataField="単価"
+		Left="7830"
+		Top="30"
+		Width="1185"
+		Height="195"
+		Text="9,999,999.99"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKei"
+		DataField="年計"
+		Left="13530"
+		Top="30"
+		Width="1230"
+		Height="200"
+		Text="9,999,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	'期間が12ヶ月未満の場合、不使用の項目は非表示
+	If rpt.txtMon01.text = 0 Then rpt.txtMon01Detail.Visible = False
+	If rpt.txtMon02.text = 0 Then rpt.txtMon02Detail.Visible = False
+	If rpt.txtMon03.text = 0 Then rpt.txtMon03Detail.Visible = False
+	If rpt.txtMon04.text = 0 Then rpt.txtMon04Detail.Visible = False
+	If rpt.txtMon05.text = 0 Then rpt.txtMon05Detail.Visible = False
+	If rpt.txtMon06.text = 0 Then rpt.txtMon06Detail.Visible = False
+	If rpt.txtMon07.text = 0 Then rpt.txtMon07Detail.Visible = False
+	If rpt.txtMon08.text = 0 Then rpt.txtMon08Detail.Visible = False
+	If rpt.txtMon09.text = 0 Then rpt.txtMon09Detail.Visible = False
+	If rpt.txtMon10.text = 0 Then rpt.txtMon10Detail.Visible = False
+	If rpt.txtMon11.text = 0 Then rpt.txtMon11Detail.Visible = False
+	If rpt.txtMon12.text = 0 Then rpt.txtMon12Detail.Visible = False
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfBumon"
+		Height="870"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="lblTotalTitle"
+		Left="0"
+		Top="40"
+		Width="900"
+		Height="200"
+		Caption="店舗合計"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="linTotalMid"
+		X1="0"
+		Y1="250"
+		X2="14800"
+		Y2="250"
+		LineStyle="2"
+		LineColor="12632256"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="linTotalBottom"
+		X1="0"
+		Y1="500"
+		X2="14800"
+		Y2="500"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon01_Total"
+		DataField="月01計"
+		Left="0"
+		Top="280"
+		Width="1230"
+		Height="200"
+		Text="月01計"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghBumon"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon02_Total"
+		DataField="月02計"
+		Left="1230"
+		Top="280"
+		Width="1230"
+		Height="200"
+		Text="月02計"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghBumon"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon03_Total"
+		DataField="月03計"
+		Left="2460"
+		Top="280"
+		Width="1230"
+		Height="200"
+		Text="月03計"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghBumon"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon04_Total"
+		DataField="月04計"
+		Left="3690"
+		Top="280"
+		Width="1230"
+		Height="200"
+		Text="月04計"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghBumon"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon05_Total"
+		DataField="月05計"
+		Left="4920"
+		Top="280"
+		Width="1230"
+		Height="200"
+		Text="月05計"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghBumon"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon06_Total"
+		DataField="月06計"
+		Left="6150"
+		Top="280"
+		Width="1230"
+		Height="200"
+		Text="月06計"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghBumon"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon07_Total"
+		DataField="月07計"
+		Left="7380"
+		Top="280"
+		Width="1230"
+		Height="200"
+		Text="月07計"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghBumon"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon08_Total"
+		DataField="月08計"
+		Left="8610"
+		Top="280"
+		Width="1230"
+		Height="200"
+		Text="月08計"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghBumon"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon09_Total"
+		DataField="月09計"
+		Left="9840"
+		Top="280"
+		Width="1230"
+		Height="200"
+		Text="月09計"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghBumon"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon10_Total"
+		DataField="月10計"
+		Left="11070"
+		Top="280"
+		Width="1230"
+		Height="200"
+		Text="月10計"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghBumon"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon11_Total"
+		DataField="月11計"
+		Left="12300"
+		Top="280"
+		Width="1230"
+		Height="200"
+		Text="月11計"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghBumon"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMon12_Total"
+		DataField="月12計"
+		Left="13530"
+		Top="280"
+		Width="1230"
+		Height="200"
+		Text="月12計"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghBumon"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line2"
+		X1="0"
+		Y1="25"
+		X2="14800"
+		Y2="25"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoKei"
+		DataField="年計"
+		Left="13530"
+		Top="60"
+		Width="1230"
+		Height="200"
+		Text="9,999,999,999"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghBumon"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	'期間が12ヶ月未満の場合、不使用の項目は非表示
+	If rpt.txtMon01.text = 0 Then rpt.txtMon01_Total.Visible = False
+	If rpt.txtMon02.text = 0 Then rpt.txtMon02_Total.Visible = False
+	If rpt.txtMon03.text = 0 Then rpt.txtMon03_Total.Visible = False
+	If rpt.txtMon04.text = 0 Then rpt.txtMon04_Total.Visible = False
+	If rpt.txtMon05.text = 0 Then rpt.txtMon05_Total.Visible = False
+	If rpt.txtMon06.text = 0 Then rpt.txtMon06_Total.Visible = False
+	If rpt.txtMon07.text = 0 Then rpt.txtMon07_Total.Visible = False
+	If rpt.txtMon08.text = 0 Then rpt.txtMon08_Total.Visible = False
+	If rpt.txtMon09.text = 0 Then rpt.txtMon09_Total.Visible = False
+	If rpt.txtMon10.text = 0 Then rpt.txtMon10_Total.Visible = False
+	If rpt.txtMon11.text = 0 Then rpt.txtMon11_Total.Visible = False
+	If rpt.txtMon12.text = 0 Then rpt.txtMon12_Total.Visible = False
+End Sub
+
+Sub OnBeforePrint
+	rpt.lblTotalTitle.Caption = "店舗合計"
+	If rpt.txtTenpoCD.Text = "99999" And rpt.txtTenpoNM.Text = "総合計" Then
+		rpt.lblTotalTitle.Caption = "総 合 計"
+	End If
+	If rpt.txtTenpoCD.Text = "99999" And rpt.txtTenpoNM.Text = "地区合計" Then
+		rpt.lblTotalTitle.Caption = "地区合計"
+	End If
+	If rpt.txtTenpoCD.Text = "99999" And rpt.txtTenpoNM.Text = "業態合計" Then
+		rpt.lblTotalTitle.Caption = "業態合計"
+	End If
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfTenpo"
+		Height="0"
+		BackColor="12648384"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfTikuCd"
+		Height="0"
+		BackColor="12640511"
+		NewPage="2"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+		<Control 
+		Type="AR.SubReport"
+		Name="srptTikuTotal"
+		Left="0"
+		Top="0"
+		Width="15510"
+		Height="570"
+		CanShrink="0"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="PageFooter" Name="PageFooter"
+		Height="360"
+		BackStyle="1"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="ReportFooter" Name="ReportFooter"
+		Height="0"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.SubReport"
+		Name="srptTotal"
+		Left="0"
+		Top="0"
+		Width="15420"
+		Height="570"
+		Visible="0"
+		CanShrink="0"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+</Sections>
+</ActiveReportsLayout>

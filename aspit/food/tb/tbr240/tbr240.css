@@ -1,0 +1,68 @@
+/* tbr240.css Rev 12.7.25 */
+
+/* meisaiTable */
+.tableMeisai_Phone {
+	width:97%;
+	margin-left:5px;
+	margin-right:5px; 
+}
+
+/* ï∂éöêFîí */
+.fontWhite {
+	color:white;
+}
+
+/* ãxåeíÜîwåiêF */
+.RestNowColor {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#cee5ce, #99cc99);
+	background:-webkit-gradient(linear, left top, left bottom, from(#cee5ce), to(#99cc99));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#cee5ce,EndColorStr=#99cc99);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#cee5ce,EndColorStr=#99cc99)";
+}
+
+/* ëﬁãŒÅEÉGÉâÅ[îwåiêF */
+.TaikinErrorColor {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#e6e6e6, #cccccc);
+	background:-webkit-gradient(linear, left top, left bottom, from(#e6e6e6), to(#cccccc));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#e6e6e6,EndColorStr=#cccccc);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#e6e6e6,EndColorStr=#cccccc)";
+}
+
+
+/* infoâÊñ ÇÃtd*/
+.tdInfo {
+	border: 1px #bbbbbb solid;
+}
+
+/* infoâÊñ ÇÃí èÌîwåiêF */
+.InfoSuccessColor {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;
+}
+
+/* infoâÊñ ÇÃÉGÉâÅ[îwåiêF */
+.InfoErrorColor {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;
+	border-right:0px;
+	background:-moz-linear-gradient(#ffa07a, #fa8072);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffa07a), to(#fa8072));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffa07a,EndColorStr=#fa8072);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffa07a,EndColorStr=#fa8072)";
+}

@@ -1,0 +1,83 @@
+<%@ Language=VBScript %>
+<% Option Explicit %>
+
+<%
+'************************************************************************
+'*  ファイル名	: default.asp
+'*  版数			: 001
+'*  機能概要		: 初期画面を表示
+'*  備考			:
+'*  更新履歴		: 2001/07/24 Ver 001 版数を001とする  by 田中
+'*  更新履歴		: 2002/01/11 Ver 002 応援元・応援先ボタン追加  by 宮城
+'*  更新履歴		: 2002/02/04 Ver 002 応援元・応援先ボタンにともなうリクエストエラー修正  by 宮城
+'*  更新履歴		: 2002/02/07 Ver 002 応援先検索時の更新異常修正  by 宮城
+'*  更新履歴　　　: 2002/02/07 Ver 002 応援先・応援元を同じフォーマットに修正  by 宮城
+'*  更新履歴　　　: 2002/02/07 Rev 1.4.3 検索条件追加＆SQL文改造  by 宮城
+'*  更新履歴　　　: 2002/02/22 Rev 1.5.4 退職者の表示範囲変更  by 宮城
+'*  　　　　		 : 2002/04/26 Rev 1.6.4 年月の初期表示変更  by 中本
+'*  　　　　		 : 2002/05/21 Rev 1.6.5 年月の初期表示修正・update.aspの応援元店舗表示修正  by 宮城
+'*  　　　　		 : 2003/08/29 Rev 3.8.29 エラー表示時のＳＱＬ修正  by 藤田
+'*  　　　　		 : 2003/09/22 Rev 3.9.22 店舗のソート順修正  by 山村
+'*  　　　　		 : 2003/10/03 Rev 3.10.3 エラー表示時のSQｌ条件を日付を加味して作成  by 山村
+'************************************************************************
+%>
+<%
+'************************************************************************
+' INCLUDE 
+'************************************************************************
+%>
+<!--#INCLUDE FILE="../../common/include.asp"-->
+
+<html>
+<!-- Revision 3.10.3 -->
+<head>
+<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
+<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
+<title>応援入力</title>
+</head>
+
+<script Language="JavaScript">
+<!--
+	//ブラウザの戻るボタンを無効化
+	history.forward();
+-->
+</script>
+<%
+	SESSION("PROCID") = "GBF010"
+		
+	'メイン
+	call asMain
+	
+Sub asMain()
+
+	'セッションの値設定
+	call cfSessionSet
+	
+	'セッションチェック
+	if not cfSessionChk then exit sub
+	%>
+	<frameset cols="*" frameborder="YES" border="1" framespacing="1" rows="175px,*,65px">
+		<frameset rows="*" frameborder="YES" border="1" framespacing="1" cols="*,425px,100px">
+			<!--タイトル部分のファイル指定(上右)-->
+			<frame name="fraTitle" scrolling="no" src="title.asp" marginheight="5px" marginwidth="5px">
+			<!--検索部分のファイル指定(上中)-->
+			<frame name="fraList" scrolling="no" src="list.asp" marginheight="5px" marginwidth="5px">
+			<!--コマンドボタン部分のファイル指定(上左)-->
+			<frame name="fraCommand" scrolling="no" src="command.asp" marginheight="5px" marginwidth="5px">
+		</frameset>
+		<!--明細部分のファイル指定(中)-->
+		<frame name="fraMeisai" scrolling="auto" src="../null.asp" marginheight="5px" marginwidth="5px">
+		<!--入力部分のファイル指定(下)-->
+		<frame name="fraUpdate" scrolling="no" src="../null.asp" marginheight="5px" marginwidth="5px">
+	</frameset>
+	
+	<!--フレームが使用できないブラウザでの処理-->
+	<noframes>
+	<body>
+	<p>このページにはフレームが使用されていますが、お使いのブラウザではサポートされていません。
+	</body>
+	</noframes>
+	</html>
+	<%
+end sub
+%>

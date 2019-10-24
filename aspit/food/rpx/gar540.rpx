@@ -1,0 +1,4881 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ActiveReportsLayout 
+	GUIDLIB="{1488EFEA-51CA-4A38-9635-4CB4C73D58D3}" GUIDREP="{75D2F71D-7EBB-4C56-BCCC-1F460A4DC6C5}" 
+	LICENSE="1000020061DE9B3D01F1D011A8E100A0C90F29FC30007900790074007400680078006900750069006F0071007200650064007400660068006700640072003400
+		7400660000003B7FD2001B26564594C48DAC4C674BED2000640065006D006F006C0069006300410052003400350036003200330034000000"
+	PrintWidth="16320"
+	DocumentName="ActiveReportsﾄﾞｷｭﾒﾝﾄ"
+	ScriptLang="VBScript"
+>
+<Watermark
+		>
+</Watermark>
+<Script>
+<![CDATA[
+Sub OnReportStart
+	rpt.PrintWidth = rpt.Printer.PaperWidth - (rpt.PageSettings.LeftMargin + rpt.PageSettings.RightMargin)
+End Sub
+]]></Script>
+<PageSettings	LeftMargin="500"
+	RightMargin="500"
+	TopMargin="1000"
+	BottomMargin="800"
+	PaperSize="9"
+	PaperWidth="11904"
+	PaperHeight="16836"
+	Orientation="2"
+>
+</PageSettings>
+<StyleSheet>
+	<Style Name="Normal"
+	Value="font-family: ＭＳ Ｐゴシック; font-style: normal; font-variant: inherit; font-weight: normal; font-size: 10pt; font-size-adjust: inherit; font-stretch: inherit; color: rgb(0,0,0); background-color: rgb(255,255,255); background-image: inherit; background-repeat: inherit; background-attachment: inherit; background-x-position: inherit; background-y-position: inherit; opacity: inherit; word-spacing: inherit; letter-spacing: inherit; text-decoration: none; vertical-align: inherit; text-transform: inherit; text-align: inherit; text-indent: inherit; unicode-bidi: inherit; line-height: inherit; white-space: inherit; ddo-can-grow: inherit; ddo-can-shrink: inherit; ddo-char-set: 128; "
+	/>
+	<Style Name="Heading1"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 16pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading2"
+	Value="font-family: Times New Roman; font-style: italic; font-variant: inherit; font-weight: bold; font-size: 14pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading3"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 13pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading4"
+	/>
+</StyleSheet>
+<Sections>
+	<Section Type="PageHeader" Name="PageHeader"
+		Height="1095"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="Label1"
+		Left="0"
+		Top="0"
+		Width="15791"
+		Height="496"
+		Caption="売上日計"
+		ClassName="Normal"
+		Style="font-size: 18pt; font-style: italic; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblPrintDateTime"
+		Left="13028"
+		Top="165"
+		Width="2752"
+		Height="307"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label29"
+		Left="709"
+		Top="520"
+		Width="236"
+		Height="260"
+		Caption="："
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label30"
+		Left="0"
+		Top="520"
+		Width="720"
+		Height="260"
+		Caption="企業名"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label31"
+		Left="709"
+		Top="791"
+		Width="236"
+		Height="260"
+		Caption="："
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label32"
+		Left="0"
+		Top="791"
+		Width="720"
+		Height="260"
+		Caption="対象日"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKigyoNm"
+		DataField="企業名称"
+		Left="980"
+		Top="520"
+		Width="6059"
+		Height="248"
+		Text="ＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮ"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label80"
+		Left="13075"
+		Top="839"
+		Width="2752"
+		Height="236"
+		Caption="※前年実績は同日比較"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="dmyCoffUri"
+		Left="0"
+		Top="0"
+		Width="1134"
+		Height="283"
+		Visible="0"
+		Text="0"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="dmyCoffZen"
+		Left="0"
+		Top="142"
+		Width="1134"
+		Height="283"
+		Visible="0"
+		Text="0"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="dmyFlg"
+		Left="5386"
+		Top="0"
+		Width="1134"
+		Height="283"
+		Visible="0"
+		Text="0"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="dmyCoffKgZen"
+		Left="1134"
+		Top="0"
+		Width="1134"
+		Height="283"
+		Visible="0"
+		Text="0"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="dmyMonoUri"
+		Left="1134"
+		Top="142"
+		Width="1134"
+		Height="283"
+		Visible="0"
+		Text="0"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="dmyCoffKgUri"
+		Left="0"
+		Top="283"
+		Width="1134"
+		Height="284"
+		Visible="0"
+		Text="0"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="dmyMonoZen"
+		Left="1134"
+		Top="283"
+		Width="1134"
+		Height="284"
+		Visible="0"
+		Text="0"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="dmyTeaUri"
+		Left="2268"
+		Top="0"
+		Width="1134"
+		Height="283"
+		Visible="0"
+		Text="0"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="dmyTeaZen"
+		Left="2268"
+		Top="142"
+		Width="1134"
+		Height="283"
+		Visible="0"
+		Text="0"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="dmyYosan"
+		Left="2268"
+		Top="283"
+		Width="1134"
+		Height="284"
+		Visible="0"
+		Text="0"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="dmyMonoSu"
+		Left="3402"
+		Top="0"
+		Width="1133"
+		Height="283"
+		Visible="0"
+		Text="0"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="dmyTeaSu"
+		Left="3402"
+		Top="142"
+		Width="1133"
+		Height="283"
+		Visible="0"
+		Text="0"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTaisyoubi"
+		DataField="対象日"
+		Left="992"
+		Top="791"
+		Width="6095"
+		Height="283"
+		Text="ＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮ"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghGokei"
+		Height="550"
+		GroupKeepTogether="1"
+		RepeatStyle="4"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="Label5"
+		Left="0"
+		Top="295"
+		Width="2173"
+		Height="201"
+		Caption="店　舗"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label6"
+		Left="2220"
+		Top="35"
+		Width="1772"
+		Height="225"
+		Caption="珈琲豆売上(千円)"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line14"
+		X1="3400"
+		Y1="272"
+		X2="3400"
+		Y2="555"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line15"
+		X1="4004"
+		Y1="0"
+		X2="4004"
+		Y2="555"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line16"
+		X1="4600"
+		Y1="272"
+		X2="4600"
+		Y2="555"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line17"
+		X1="5200"
+		Y1="272"
+		X2="5200"
+		Y2="555"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line18"
+		X1="6400"
+		Y1="272"
+		X2="6400"
+		Y2="555"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line19"
+		X1="7000"
+		Y1="272"
+		X2="7000"
+		Y2="555"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line22"
+		X1="7606"
+		Y1="0"
+		X2="7606"
+		Y2="555"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line26"
+		X1="8200"
+		Y1="272"
+		X2="8200"
+		Y2="555"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line28"
+		X1="8800"
+		Y1="272"
+		X2="8800"
+		Y2="555"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line30"
+		X1="9402"
+		Y1="0"
+		X2="9402"
+		Y2="555"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line32"
+		X1="10000"
+		Y1="272"
+		X2="10000"
+		Y2="555"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line35"
+		X1="11200"
+		Y1="272"
+		X2="11200"
+		Y2="555"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line38"
+		X1="0"
+		Y1="272"
+		X2="15800"
+		Y2="272"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line41"
+		X1="0"
+		Y1="520"
+		X2="15800"
+		Y2="520"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line42"
+		X1="0"
+		Y1="0"
+		X2="0"
+		Y2="555"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line43"
+		X1="0"
+		Y1="0"
+		X2="15800"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line44"
+		X1="2200"
+		Y1="0"
+		X2="2200"
+		Y2="555"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line46"
+		X1="15800"
+		Y1="0"
+		X2="15800"
+		Y2="555"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line112"
+		X1="5799"
+		Y1="0"
+		X2="5799"
+		Y2="555"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line116"
+		X1="10600"
+		Y1="272"
+		X2="10600"
+		Y2="555"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line168"
+		X1="11800"
+		Y1="272"
+		X2="11800"
+		Y2="555"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line169"
+		X1="12400"
+		Y1="272"
+		X2="12400"
+		Y2="555"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line170"
+		X1="13004"
+		Y1="0"
+		X2="13004"
+		Y2="555"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line171"
+		X1="14100"
+		Y1="272"
+		X2="14100"
+		Y2="555"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line172"
+		X1="15200"
+		Y1="272"
+		X2="15200"
+		Y2="555"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line173"
+		X1="2800"
+		Y1="272"
+		X2="2800"
+		Y2="555"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label39"
+		Left="4016"
+		Top="35"
+		Width="1771"
+		Height="225"
+		Caption="珈琲豆販売Kg数"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label40"
+		Left="5811"
+		Top="35"
+		Width="1772"
+		Height="225"
+		Caption="その他物販売上(千円)"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label41"
+		Left="7642"
+		Top="35"
+		Width="1748"
+		Height="225"
+		Caption="喫茶売上(千円)"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label42"
+		Left="9425"
+		Top="35"
+		Width="3567"
+		Height="225"
+		Caption="合計売上(千円)"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label43"
+		Left="13039"
+		Top="35"
+		Width="2752"
+		Height="225"
+		Caption="客数/客単価(円)"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label44"
+		Left="2220"
+		Top="300"
+		Width="579"
+		Height="225"
+		Caption="本年"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label45"
+		Left="2870"
+		Top="295"
+		Width="508"
+		Height="225"
+		Caption="前年"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label46"
+		Left="3425"
+		Top="307"
+		Width="579"
+		Height="224"
+		Caption="前年比"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label47"
+		Left="4016"
+		Top="295"
+		Width="590"
+		Height="225"
+		Caption="本年"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label48"
+		Left="4642"
+		Top="307"
+		Width="590"
+		Height="224"
+		Caption="前年"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label49"
+		Left="5232"
+		Top="307"
+		Width="591"
+		Height="224"
+		Caption="前年比"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label50"
+		Left="5823"
+		Top="295"
+		Width="602"
+		Height="225"
+		Caption="本年"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label51"
+		Left="6425"
+		Top="307"
+		Width="591"
+		Height="224"
+		Caption="前年"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label52"
+		Left="7004"
+		Top="295"
+		Width="626"
+		Height="225"
+		Caption="前年比"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label53"
+		Left="7642"
+		Top="295"
+		Width="590"
+		Height="225"
+		Caption="本年"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label54"
+		Left="8232"
+		Top="307"
+		Width="591"
+		Height="224"
+		Caption="前年"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label55"
+		Left="8823"
+		Top="295"
+		Width="567"
+		Height="225"
+		Caption="前年比"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label56"
+		Left="9425"
+		Top="295"
+		Width="591"
+		Height="225"
+		Caption="本年"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label57"
+		Left="10016"
+		Top="307"
+		Width="590"
+		Height="224"
+		Caption="前年"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label58"
+		Left="10606"
+		Top="295"
+		Width="626"
+		Height="225"
+		Caption="予算"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label59"
+		Left="11220"
+		Top="295"
+		Width="626"
+		Height="225"
+		Caption="予算比"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label60"
+		Left="11823"
+		Top="307"
+		Width="626"
+		Height="224"
+		Caption="前年比"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label61"
+		Left="12425"
+		Top="295"
+		Width="626"
+		Height="225"
+		Caption="未達"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label62"
+		Left="15177"
+		Top="283"
+		Width="626"
+		Height="225"
+		Caption="合計"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label63"
+		Left="13016"
+		Top="295"
+		Width="1075"
+		Height="225"
+		Caption="物販"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label64"
+		Left="14102"
+		Top="283"
+		Width="1063"
+		Height="225"
+		Caption="喫茶"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghChiku"
+		Height="270"
+		DataField="地区CD"
+		GroupKeepTogether="1"
+		RepeatStyle="4"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Shape"
+		Name="Shape9"
+		Left="0"
+		Top="0"
+		Width="15800"
+		Height="260"
+		BackStyle="1"
+		BackColor="14737632"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line36"
+		X1="0"
+		Y1="255"
+		X2="15800"
+		Y2="255"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line37"
+		X1="0"
+		Y1="0"
+		X2="0"
+		Y2="255"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line39"
+		X1="15800"
+		Y1="0"
+		X2="15800"
+		Y2="260"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtChiku"
+		DataField="地区名称"
+		Left="1394"
+		Top="0"
+		Width="6791"
+		Height="236"
+		Text="ＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮ"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtChikuCd"
+		DataField="地区CD"
+		Left="909"
+		Top="0"
+		Width="449"
+		Height="236"
+		Text="9999"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label65"
+		Left="0"
+		Top="35"
+		Width="992"
+		Height="201"
+		Caption="地区名称："
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line229"
+		X1="0"
+		Y1="0"
+		X2="15800"
+		Y2="0"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghKizon"
+		Height="0"
+		DataField="新店ﾌﾗｸﾞ"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="Detail" Name="Detail"
+		Height="270"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="txtYosan"
+		DataField="売上予算"
+		Left="10630"
+		Top="0"
+		Width="600"
+		Height="236"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMameZenK"
+		DataField="珈琲前年販売KG"
+		Left="4630"
+		Top="0"
+		Width="602"
+		Height="236"
+		Text="999.99"
+		OutputFormat="#,0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMonoUri"
+		Left="5830"
+		Top="0"
+		Width="602"
+		Height="236"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMonoZen"
+		Left="6430"
+		Top="0"
+		Width="603"
+		Height="236"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTeaUri"
+		Left="7630"
+		Top="0"
+		Width="602"
+		Height="236"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTeaZen"
+		Left="8230"
+		Top="0"
+		Width="602"
+		Height="236"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMameK"
+		DataField="珈琲販売KG"
+		Left="4030"
+		Top="0"
+		Width="602"
+		Height="236"
+		Text="999.99"
+		OutputFormat="#,0.0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCoffZen"
+		Left="2830"
+		Top="0"
+		Width="602"
+		Height="236"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCoffUri"
+		Left="2230"
+		Top="0"
+		Width="603"
+		Height="236"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTeaTan"
+		DataField="回転率"
+		Left="14700"
+		Top="0"
+		Width="519"
+		Height="236"
+		Text="9,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidCoffUri"
+		DataField="珈琲売上実績"
+		Left="2575"
+		Top="0"
+		Width="260"
+		Height="236"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidCoffZen"
+		DataField="珈琲前年実績"
+		Left="3213"
+		Top="0"
+		Width="224"
+		Height="236"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCoffRate"
+		Left="3425"
+		Top="0"
+		Width="603"
+		Height="236"
+		Text="99.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMameRate"
+		Left="5232"
+		Top="0"
+		Width="603"
+		Height="236"
+		Text="99.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidMonoUri"
+		DataField="その他物販売上実績"
+		Left="6224"
+		Top="0"
+		Width="213"
+		Height="236"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidMonoZen"
+		DataField="その他物販前年実績"
+		Left="6839"
+		Top="0"
+		Width="177"
+		Height="236"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMonoRate"
+		Left="7030"
+		Top="0"
+		Width="602"
+		Height="236"
+		Text="99.9%"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidTeaUri"
+		DataField="喫茶売上実績"
+		Left="8055"
+		Top="0"
+		Width="177"
+		Height="236"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidTeaZen"
+		DataField="喫茶前年実績"
+		Left="8657"
+		Top="0"
+		Width="178"
+		Height="236"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTeaRate"
+		Left="8835"
+		Top="0"
+		Width="602"
+		Height="236"
+		Text="99.9%"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTotalUri"
+		Left="9430"
+		Top="0"
+		Width="603"
+		Height="236"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTotalZen"
+		Left="10030"
+		Top="0"
+		Width="602"
+		Height="236"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidYosan"
+		DataField="売上予算"
+		Left="10972"
+		Top="0"
+		Width="213"
+		Height="248"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtYosanRate"
+		Left="11230"
+		Top="0"
+		Width="603"
+		Height="236"
+		Text="99.9%"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTotalRate"
+		Left="11835"
+		Top="0"
+		Width="602"
+		Height="236"
+		Text="99.9%"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMitatu"
+		Left="12430"
+		Top="0"
+		Width="603"
+		Height="236"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMonoSu"
+		DataField="物販客数"
+		Left="13004"
+		Top="0"
+		Width="602"
+		Height="236"
+		Text="999,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMonoTan"
+		DataField="珈琲売上実績"
+		Left="13630"
+		Top="0"
+		Width="510"
+		Height="236"
+		Text="9,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTeaSu"
+		DataField="喫茶客数"
+		Left="14114"
+		Top="0"
+		Width="591"
+		Height="236"
+		Text="999,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTotalSu"
+		Left="15230"
+		Top="0"
+		Width="615"
+		Height="236"
+		Text="99,999"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label66"
+		Left="13500"
+		Top="0"
+		Width="260"
+		Height="250"
+		Caption="/"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label67"
+		Left="14587"
+		Top="0"
+		Width="271"
+		Height="250"
+		Caption="/"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field1"
+		DataField="店舗CD"
+		Left="0"
+		Top="0"
+		Width="461"
+		Height="236"
+		Text="9999"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail16"
+		X1="11200"
+		Y1="0"
+		X2="11200"
+		Y2="255"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail14"
+		X1="10000"
+		Y1="0"
+		X2="10000"
+		Y2="255"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail13"
+		X1="9400"
+		Y1="0"
+		X2="9400"
+		Y2="255"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail2"
+		X1="2200"
+		Y1="0"
+		X2="2200"
+		Y2="255"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail3"
+		X1="3400"
+		Y1="0"
+		X2="3400"
+		Y2="255"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail4"
+		X1="4000"
+		Y1="0"
+		X2="4000"
+		Y2="255"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail5"
+		X1="4600"
+		Y1="0"
+		X2="4600"
+		Y2="255"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail6"
+		X1="5200"
+		Y1="0"
+		X2="5200"
+		Y2="255"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail7"
+		X1="5800"
+		Y1="0"
+		X2="5800"
+		Y2="255"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail8"
+		X1="6400"
+		Y1="0"
+		X2="6400"
+		Y2="255"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail9"
+		X1="7000"
+		Y1="0"
+		X2="7000"
+		Y2="255"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail10"
+		X1="7600"
+		Y1="0"
+		X2="7600"
+		Y2="255"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail11"
+		X1="8200"
+		Y1="0"
+		X2="8200"
+		Y2="255"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail12"
+		X1="8800"
+		Y1="0"
+		X2="8800"
+		Y2="255"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail1"
+		X1="0"
+		Y1="0"
+		X2="0"
+		Y2="255"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail17"
+		X1="15800"
+		Y1="0"
+		X2="15800"
+		Y2="255"
+		>
+		</Control>
+		<Control 
+		Type="AR.DataControl"
+		Name="adoConn"
+		Left="47"
+		Top="720"
+		Width="473"
+		Height="485"
+		Visible="0"
+		DataSourceName="toho_aspit"
+		LockType="1"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneDetail15"
+		X1="10600"
+		Y1="0"
+		X2="10600"
+		Y2="255"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field2"
+		DataField="店舗名称"
+		Left="496"
+		Top="0"
+		Width="1689"
+		Height="236"
+		Text="ＮＮＮＮＮＮＮＮＮＮ"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line161"
+		X1="0"
+		Y1="260"
+		X2="15803"
+		Y2="260"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line174"
+		X1="2800"
+		Y1="0"
+		X2="2800"
+		Y2="255"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line175"
+		X1="11800"
+		Y1="0"
+		X2="11800"
+		Y2="255"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line176"
+		X1="12400"
+		Y1="0"
+		X2="12400"
+		Y2="255"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line177"
+		X1="13000"
+		Y1="0"
+		X2="13000"
+		Y2="255"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line178"
+		X1="14100"
+		Y1="0"
+		X2="14100"
+		Y2="255"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line179"
+		X1="15200"
+		Y1="0"
+		X2="15200"
+		Y2="255"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+    '珈琲豆売上
+	rpt.txtCoffUri.Text =FormatNumber(rpt.hidCoffUri.Text/1000,0,-1,0,-1)
+    '珈琲豆前年売上
+	rpt.txtCoffZen.Text =FormatNumber(rpt.hidCoffZen.Text/1000,0,-1,0,-1)
+    '珈琲豆売上前年比
+    If CCur(rpt.hidCoffZen.Text) <> 0 Then
+        rpt.txtCoffRate.Text = FormatPercent(CCur(rpt.hidCoffUri.Text) / CCur(rpt.hidCoffZen.Text),1,-1,0,0)
+    Else
+        rpt.txtCoffRate.Text = "0.0%"
+    End If
+    '珈琲豆販売Kg前年比
+    If CCur(rpt.txtMameZenK.Text) <> 0 Then
+        rpt.txtMameRate.Text = FormatPercent(CCur(rpt.txtMameK.Text) / CCur(rpt.txtMameZenK.Text),1,-1,0,0)
+    Else
+        rpt.txtMameRate.Text = "0.0%"
+    End If
+    'その他物販売上
+    rpt.txtMonoUri.Text = FormatNumber(CCur(rpt.hidMonoUri.Text) / 1000,0,-1,0,-1)
+    'その他物販前年売上
+    rpt.txtMonoZen.Text = FormatNumber(CCur(rpt.hidMonoZen.Text) / 1000,0,-1,0,-1)
+    'その他物販売上前年比
+    If CCur(rpt.hidMonoZen.Text) <> 0 Then
+        rpt.txtMonoRate.Text = FormatPercent(CCur(rpt.hidMonoUri.Text) / CCur(rpt.hidMonoZen.Text),1,-1,0,0)
+    Else
+        rpt.txtMonoRate.Text = "0.0%"
+    End If
+    '喫茶売上
+    rpt.txtTeaUri.Text = FormatNumber(CCur(rpt.hidTeaUri.Text) / 1000,0,-1,0,-1)
+    '喫茶前年売上
+    rpt.txtTeaZen.Text = FormatNumber(CCur(rpt.hidTeaZen.Text) / 1000,0,-1,0,-1)
+    '喫茶売上前年比
+    If CCur(rpt.hidTeaZen.Text) <> 0 Then
+        rpt.txtTeaRate.Text = FormatPercent(CCur(rpt.hidTeaUri.Text) / CCur(rpt.hidTeaZen.Text),1,-1,0,0)
+    Else
+        rpt.txtTeaRate.Text = "0.0%"
+    End If
+    '本年売上合計
+    rpt.txtTotalUri.Text = FormatNumber((CCur(rpt.hidCoffUri.Text) + CCur(rpt.hidMonoUri.Text) + CCur(rpt.hidTeaUri.Text)) / 1000,0,-1,0,-1)
+    '前年売上合計
+    rpt.txtTotalZen.Text = FormatNumber((CCur(rpt.hidCoffZen.Text) + CCur(rpt.hidMonoZen.Text) + CCur(rpt.hidTeaZen.Text)) / 1000,0,-1,0,-1)
+    '予算売上
+    rpt.txtYosan.Text = FormatNumber(CCur(rpt.hidYosan.Text) / 1000,0,-1,0,-1)
+    '売上予算比
+    If CCur(rpt.hidYosan.Text) <> 0 Then
+        rpt.txtYosanRate.Text = FormatPercent((CCur(rpt.hidCoffUri.Text) + CCur(rpt.hidMonoUri.Text) + CCur(rpt.hidTeaUri.Text)) / CCur(rpt.hidYosan.Text),1,-1,0,0)
+    Else
+        rpt.txtYosanRate.Text = "0.0%"
+    End If
+    '売上前年比
+    If (CCur(rpt.hidCoffZen.Text) + CCur(rpt.hidMonoZen.Text) + CCur(rpt.hidTeaZen.Text)) <> 0 Then
+        rpt.txtTotalRate.Text = FormatPercent((CCur(rpt.hidCoffUri.Text) + CCur(rpt.hidMonoUri.Text) + CCur(rpt.hidTeaUri.Text)) / (CCur(rpt.hidCoffZen.Text) + CCur(rpt.hidMonoZen.Text) + CCur(rpt.hidTeaZen.Text)),1,-1,0,0)
+    Else
+        rpt.txtTotalRate.Text = "0.0%"
+    End If
+    '未達
+    rpt.txtMitatu.Text = FormatNumber(((CCur(rpt.hidCoffUri.Text) + CCur(rpt.hidMonoUri.Text) + CCur(rpt.hidTeaUri.Text)) - CCur(rpt.hidYosan.Text)) / 1000,0,-1,0,-1)
+    '物販客単価
+    If CCur(rpt.txtMonoSu.Text) <> 0 Then
+        rpt.txtMonoTan.Text = FormatNumber((CCur(rpt.hidCoffUri.Text) + CCur(rpt.hidMonoUri.Text)) / CCur(rpt.txtMonoSu.Text),0,-1,0,-1)
+    Else
+        rpt.txtMonoTan.Text = 0
+    End If
+    '喫茶客単価
+    If CCur(rpt.txtTeaSu.Text) <> 0 Then
+        rpt.txtTeaTan.Text = FormatNumber(CCur(rpt.hidTeaUri.Text) / CCur(rpt.txtTeaSu.Text),0,-1,0,-1)
+    Else
+        rpt.txtTeaTan.Text = 0
+    End If
+    '客数合計
+    rpt.txtTotalSu.Text = FormatNumber(CCur(rpt.txtMonoSu.Text) + CCur(rpt.txtTeaSu.Text),0,-1,0,-1)
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfKizon"
+		Height="280"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="txtMameZenKT"
+		DataField="珈琲前年販売KG"
+		Left="4630"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="999.99"
+		OutputFormat="#,0.0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghKizon"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMameKT"
+		DataField="珈琲販売KG"
+		Left="4030"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="999.99"
+		OutputFormat="#,0.0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghKizon"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCoffRateT"
+		Left="3425"
+		Top="0"
+		Width="603"
+		Height="248"
+		Text="99.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCoffZenT"
+		Left="2830"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidCoffZenT"
+		DataField="珈琲前年実績"
+		Left="3213"
+		Top="35"
+		Width="224"
+		Height="248"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghKizon"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCoffUriT"
+		Left="2230"
+		Top="0"
+		Width="603"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidCoffUriT"
+		DataField="珈琲売上実績"
+		Left="2575"
+		Top="35"
+		Width="260"
+		Height="248"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghKizon"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtYosanT"
+		DataField="売上予算"
+		Left="10630"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMonoUriT"
+		Left="5830"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMonoZenT"
+		Left="6430"
+		Top="0"
+		Width="603"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTeaUriT"
+		Left="7630"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTeaZenT"
+		Left="8230"
+		Top="0"
+		Width="603"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTeaTanT"
+		DataField="回転率"
+		Left="14700"
+		Top="0"
+		Width="510"
+		Height="248"
+		Text="9,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMameRateT"
+		Left="5232"
+		Top="0"
+		Width="603"
+		Height="248"
+		Text="99.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidMonoUriT"
+		DataField="その他物販売上実績"
+		Left="6224"
+		Top="35"
+		Width="213"
+		Height="248"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghKizon"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidMonoZenT"
+		DataField="その他物販前年実績"
+		Left="6839"
+		Top="35"
+		Width="177"
+		Height="248"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghKizon"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMonoRateT"
+		Left="7030"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="99.9%"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidTeaUriT"
+		DataField="喫茶売上実績"
+		Left="8055"
+		Top="35"
+		Width="177"
+		Height="248"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghKizon"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidTeaZenT"
+		DataField="喫茶前年実績"
+		Left="8657"
+		Top="35"
+		Width="178"
+		Height="248"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghKizon"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTeaRateT"
+		Left="8835"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="99.9%"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTotalUriT"
+		Left="9430"
+		Top="0"
+		Width="603"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTotalZenT"
+		Left="10030"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidYosanT"
+		DataField="売上予算"
+		Left="11020"
+		Top="35"
+		Width="212"
+		Height="248"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghKizon"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtYosanRateT"
+		Left="11230"
+		Top="0"
+		Width="603"
+		Height="248"
+		Text="99.9%"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTotalRateT"
+		Left="11835"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="99.9%"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMitatuT"
+		Left="12430"
+		Top="0"
+		Width="603"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMonoSuT"
+		DataField="物販客数"
+		Left="12957"
+		Top="0"
+		Width="649"
+		Height="260"
+		Text="999,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghKizon"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMonoTanT"
+		DataField="珈琲売上実績"
+		Left="13630"
+		Top="0"
+		Width="510"
+		Height="248"
+		Text="9,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTeaSuT"
+		DataField="喫茶客数"
+		Left="14067"
+		Top="0"
+		Width="638"
+		Height="260"
+		Text="999,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghKizon"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTotalSuT"
+		Left="15230"
+		Top="0"
+		Width="626"
+		Height="248"
+		Text="99,999"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label68"
+		Left="13500"
+		Top="0"
+		Width="260"
+		Height="250"
+		Caption="/"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label69"
+		Left="14587"
+		Top="0"
+		Width="271"
+		Height="250"
+		Caption="/"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line183"
+		X1="2200"
+		Y1="0"
+		X2="2200"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line194"
+		X1="0"
+		Y1="0"
+		X2="0"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line198"
+		X1="2800"
+		Y1="0"
+		X2="2800"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lineGFmid"
+		X1="0"
+		Y1="5"
+		X2="15800"
+		Y2="5"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line180"
+		X1="11200"
+		Y1="0"
+		X2="11200"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line181"
+		X1="10000"
+		Y1="0"
+		X2="10000"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line182"
+		X1="9400"
+		Y1="0"
+		X2="9400"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line184"
+		X1="3400"
+		Y1="0"
+		X2="3400"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line185"
+		X1="4000"
+		Y1="0"
+		X2="4000"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line186"
+		X1="4600"
+		Y1="0"
+		X2="4600"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line187"
+		X1="5200"
+		Y1="0"
+		X2="5200"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line188"
+		X1="5800"
+		Y1="0"
+		X2="5800"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line189"
+		X1="6400"
+		Y1="0"
+		X2="6400"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line190"
+		X1="7000"
+		Y1="0"
+		X2="7000"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line191"
+		X1="7600"
+		Y1="0"
+		X2="7600"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line192"
+		X1="8200"
+		Y1="0"
+		X2="8200"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line193"
+		X1="8800"
+		Y1="0"
+		X2="8800"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line195"
+		X1="15800"
+		Y1="0"
+		X2="15800"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line196"
+		X1="10600"
+		Y1="0"
+		X2="10600"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line197"
+		X1="0"
+		Y1="283"
+		X2="15803"
+		Y2="283"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line199"
+		X1="11800"
+		Y1="0"
+		X2="11800"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line200"
+		X1="12400"
+		Y1="0"
+		X2="12400"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line201"
+		X1="13000"
+		Y1="0"
+		X2="13000"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line202"
+		X1="14100"
+		Y1="0"
+		X2="14100"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line203"
+		X1="15200"
+		Y1="0"
+		X2="15200"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label70"
+		Left="0"
+		Top="71"
+		Width="2173"
+		Height="212"
+		Caption="既存店地区計"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtNew"
+		DataField="新店ﾌﾗｸﾞ"
+		Left="0"
+		Top="0"
+		Width="260"
+		Height="248"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghKizon"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtNewChiku"
+		DataField="地区新店ﾌﾗｸﾞ"
+		Left="283"
+		Top="0"
+		Width="260"
+		Height="248"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghKizon"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+	if  rpt.txtNew.Text = 0 And rpt.txtNewChiku.Text > 0 Then
+		rpt.gfKizon.Visible = True
+		rpt.dmyFlg.Text=1
+	else
+		rpt.dmyCoffUri.Text = ccur(rpt.dmyCoffUri.Text) + CCur(rpt.hidCoffUriT.Text)          '新店(閉店)珈琲売上計
+		rpt.dmyCoffZen.Text = ccur(rpt.dmyCoffZen.Text) + CCur(rpt.hidCoffZenT.Text)          '新店(閉店)珈琲前年売上計
+		rpt.dmyCoffKgUri.Text = ccur(rpt.dmyCoffKgUri.Text) + ccur(rpt.txtMameKT.Text)        '新店(閉店)珈琲販売Kg計
+		rpt.dmyCoffKgZen.Text = ccur(rpt.dmyCoffKgZen.Text) + ccur(rpt.txtMameZenKT.Text)     '新店(閉店)珈琲前年販売Kg計
+		rpt.dmyMonoUri.Text = ccur(rpt.dmyMonoUri.Text) + ccur(rpt.hidMonoUriT.Text)          '新店(閉店)物販売上計
+		rpt.dmyMonoZen.Text = ccur(rpt.dmyMonoZen.Text) + ccur(rpt.hidMonoZenT.Text)          '新店(閉店)物販前年売上計
+		rpt.dmyTeaUri.Text = ccur(rpt.dmyTeaUri.Text) + ccur(rpt.hidTeaUriT.Text)             '新店(閉店)喫茶売上計
+		rpt.dmyTeaZen.Text = ccur(rpt.dmyTeaZen.Text) + ccur(rpt.hidTeaZenT.Text)             '新店(閉店)喫茶前年売上計
+		rpt.dmyYosan.Text = ccur(rpt.dmyYosan.Text) + ccur(rpt.hidYosanT.Text)                '新店(閉店)予算計
+		rpt.dmyMonoSu.Text = ccur(rpt.dmyMonoSu.Text) + ccur(rpt.txtMonoSuT.Text)             '物販客数
+		rpt.dmyTeaSu.Text = ccur(rpt.dmyTeaSu.Text) + ccur(rpt.txtTeaSuT.Text)                '喫茶客数
+		rpt.gfKizon.Visible = false
+		Exit Sub	
+	end if
+	'珈琲豆売上
+	rpt.txtCoffUriT.Text = FormatNumber(CCur(rpt.hidCoffUriT.Text) / 1000,0,-1,0,-1)
+	'珈琲豆前年売上
+	rpt.txtCoffZenT.Text = FormatNumber(CCur(rpt.hidCoffZenT.Text) / 1000,0,-1,0,-1)
+	'珈琲豆売上前年比
+	If CCur(rpt.hidCoffZenT.Text) <> 0 Then
+		rpt.txtCoffRateT.Text = FormatPercent(CCur(rpt.hidCoffUriT.Text) / CCur(rpt.hidCoffZenT.Text),1,-1,0,0)
+	Else
+		rpt.txtCoffRateT.Text = "0.0%"
+	End If
+	'珈琲豆販売Kg前年比
+	If CCur(rpt.txtMameZenKT.Text) <> 0 Then
+		rpt.txtMameRateT.Text = FormatPercent(CCur(rpt.txtMameKT.Text) / CCur(rpt.txtMameZenKT.Text),1,-1,0,0)
+	Else
+		rpt.txtMameRateT.Text = "0.0%"
+	End If
+	'その他物販売上
+	rpt.txtMonoUriT.Text = FormatNumber(CCur(rpt.hidMonoUriT.Text) / 1000,0,-1,0,-1)
+	'その他物販前年売上
+	rpt.txtMonoZenT.Text = FormatNumber(CCur(rpt.hidMonoZenT.Text) / 1000,0,-1,0,-1)
+	'その他物販売上前年比
+	If CCur(rpt.hidMonoZenT.Text) <> 0 Then
+		rpt.txtMonoRateT.Text = FormatPercent(CCur(rpt.hidMonoUriT.Text) / CCur(rpt.hidMonoZenT.Text),1,-1,0,0)
+	Else
+		rpt.txtMonoRateT.Text = "0.0%"
+	End If
+	'喫茶売上
+	rpt.txtTeaUriT.Text = FormatNumber(CCur(rpt.hidTeaUriT.Text) / 1000,0,-1,0,-1)
+	'喫茶前年売上
+	rpt.txtTeaZenT.Text = FormatNumber(CCur(rpt.hidTeaZenT.Text) / 1000,0,-1,0,-1)
+	'喫茶売上前年比
+	If CCur(rpt.hidTeaZenT.Text) <> 0 Then
+		rpt.txtTeaRateT.Text = FormatPercent(CCur(rpt.hidTeaUriT.Text) / CCur(rpt.hidTeaZenT.Text),1,-1,0,0)
+	Else
+		rpt.txtTeaRateT.Text = "0.0%"
+	End If
+	'本年売上合計
+	rpt.txtTotalUriT.Text = FormatNumber((CCur(rpt.hidCoffUriT.Text) + CCur(rpt.hidMonoUriT.Text) + CCur(rpt.hidTeaUriT.Text)) / 1000,0,-1,0,-1)
+	'前年売上合計
+	rpt.txtTotalZenT.Text = FormatNumber((CCur(rpt.hidCoffZenT.Text) + CCur(rpt.hidMonoZenT.Text) + CCur(rpt.hidTeaZenT.Text)) / 1000,0,-1,0,-1)
+	'予算売上
+	rpt.txtYosanT.Text = FormatNumber(CCur(rpt.hidYosanT.Text) / 1000,0,-1,0,-1)
+	'売上予算比
+	If CCur(rpt.hidYosanT.Text) <> 0 Then
+		rpt.txtYosanRateT.Text = FormatPercent((CCur(rpt.hidCoffUriT.Text) + CCur(rpt.hidMonoUriT.Text) + CCur(rpt.hidTeaUriT.Text)) / CCur(rpt.hidYosanT.Text),1,-1,0,0)
+	Else
+		rpt.txtYosanRateT.Text = "0.0%"
+	End If
+	'売上前年比
+	If (CCur(rpt.hidCoffZenT.Text) + CCur(rpt.hidMonoZenT.Text) + CCur(rpt.hidTeaZenT.Text)) <> 0 Then
+		rpt.txtTotalRateT.Text = FormatPercent((CCur(rpt.hidCoffUriT.Text) + CCur(rpt.hidMonoUriT.Text) + CCur(rpt.hidTeaUriT.Text)) / (CCur(rpt.hidCoffZenT.Text) + CCur(rpt.hidMonoZenT.Text) + CCur(rpt.hidTeaZenT.Text)),1,-1,0,0)
+	Else
+		rpt.txtTotalRateT.Text = "0.0%"
+	End If
+	'未達
+	rpt.txtMitatuT.Text = FormatNumber(((CCur(rpt.hidCoffUriT.Text) + CCur(rpt.hidMonoUriT.Text) + CCur(rpt.hidTeaUriT.Text)) - CCur(rpt.hidYosanT.Text)) / 1000,0,-1,0,-1)
+	'物販客単価
+	If CCur(rpt.txtMonoSuT.Text) <> 0 Then
+		rpt.txtMonoTanT.Text = FormatNumber((CCur(rpt.hidCoffUriT.Text) + CCur(rpt.hidMonoUriT.Text)) / CCur(rpt.txtMonoSuT.Text),0,-1,0,-1)
+	Else
+		rpt.txtMonoTanT.Text = 0
+	End If
+	'喫茶客単価
+	If CCur(rpt.txtTeaSuT.Text) <> 0 Then
+		rpt.txtTeaTanT.Text = FormatNumber(CCur(rpt.hidTeaUriT.Text) / CCur(rpt.txtTeaSuT.Text),0,-1,0,-1)
+	Else
+		rpt.txtTeaTan.Text = 0
+	End If
+	'客数合計
+	rpt.txtTotalSuT.Text = FormatNumber(CCur(rpt.txtMonoSuT.Text) + CCur(rpt.txtTeaSuT.Text),0,-1,0,-1)
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfChiku"
+		Height="285"
+		BackColor="14737632"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="txtMameZenKC"
+		DataField="珈琲前年販売KG"
+		Left="4630"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="999.99"
+		OutputFormat="#,0.0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghChiku"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMameKC"
+		DataField="珈琲販売KG"
+		Left="4030"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="999.99"
+		OutputFormat="#,0.0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghChiku"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCoffRateC"
+		Left="3425"
+		Top="0"
+		Width="603"
+		Height="248"
+		Text="99.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCoffZenC"
+		Left="2830"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidCoffZenC"
+		DataField="珈琲前年実績"
+		Left="3213"
+		Top="35"
+		Width="224"
+		Height="248"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghChiku"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCoffUriC"
+		Left="2230"
+		Top="0"
+		Width="603"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidCoffUriC"
+		DataField="珈琲売上実績"
+		Left="2575"
+		Top="35"
+		Width="260"
+		Height="248"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghChiku"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtYosanC"
+		DataField="売上予算"
+		Left="10630"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMonoUriC"
+		Left="5830"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMonoZenC"
+		Left="6430"
+		Top="0"
+		Width="603"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTeaUriC"
+		Left="7630"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTeaZenC"
+		Left="8230"
+		Top="0"
+		Width="603"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTeaTanC"
+		DataField="回転率"
+		Left="14700"
+		Top="0"
+		Width="510"
+		Height="248"
+		Text="9,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMameRateC"
+		Left="5232"
+		Top="0"
+		Width="603"
+		Height="248"
+		Text="99.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidMonoUriC"
+		DataField="その他物販売上実績"
+		Left="6224"
+		Top="35"
+		Width="213"
+		Height="248"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghChiku"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidMonoZenC"
+		DataField="その他物販前年実績"
+		Left="6839"
+		Top="35"
+		Width="177"
+		Height="248"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghChiku"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMonoRateC"
+		Left="7030"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="99.9%"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidTeaUriC"
+		DataField="喫茶売上実績"
+		Left="8055"
+		Top="35"
+		Width="177"
+		Height="248"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghChiku"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidTeaZenC"
+		DataField="喫茶前年実績"
+		Left="8657"
+		Top="35"
+		Width="178"
+		Height="248"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghChiku"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTeaRateC"
+		Left="8835"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="99.9%"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTotalUriC"
+		Left="9430"
+		Top="0"
+		Width="603"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTotalZenC"
+		Left="10030"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidYosanC"
+		DataField="売上予算"
+		Left="11020"
+		Top="35"
+		Width="212"
+		Height="248"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghChiku"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtYosanRateC"
+		Left="11230"
+		Top="0"
+		Width="603"
+		Height="248"
+		Text="99.9%"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTotalRateC"
+		Left="11835"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="99.9%"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMitatuC"
+		Left="12430"
+		Top="0"
+		Width="603"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMonoSuC"
+		DataField="物販客数"
+		Left="12980"
+		Top="0"
+		Width="626"
+		Height="260"
+		Text="999,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghChiku"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMonoTanC"
+		DataField="珈琲売上実績"
+		Left="13630"
+		Top="0"
+		Width="510"
+		Height="248"
+		Text="9,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTeaSuC"
+		DataField="喫茶客数"
+		Left="14091"
+		Top="0"
+		Width="614"
+		Height="260"
+		Text="999,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghChiku"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTotalSuC"
+		Left="15230"
+		Top="0"
+		Width="626"
+		Height="248"
+		Text="99,999"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label71"
+		Left="13500"
+		Top="0"
+		Width="260"
+		Height="250"
+		Caption="/"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label72"
+		Left="14587"
+		Top="0"
+		Width="271"
+		Height="250"
+		Caption="/"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line204"
+		X1="2200"
+		Y1="0"
+		X2="2200"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line205"
+		X1="0"
+		Y1="0"
+		X2="0"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line206"
+		X1="2800"
+		Y1="0"
+		X2="2800"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line207"
+		X1="11200"
+		Y1="0"
+		X2="11200"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line208"
+		X1="10000"
+		Y1="0"
+		X2="10000"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line209"
+		X1="9400"
+		Y1="0"
+		X2="9400"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line210"
+		X1="3400"
+		Y1="0"
+		X2="3400"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line211"
+		X1="4000"
+		Y1="0"
+		X2="4000"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line212"
+		X1="4600"
+		Y1="0"
+		X2="4600"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line213"
+		X1="5200"
+		Y1="0"
+		X2="5200"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line214"
+		X1="5800"
+		Y1="0"
+		X2="5800"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line215"
+		X1="6400"
+		Y1="0"
+		X2="6400"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line216"
+		X1="7000"
+		Y1="0"
+		X2="7000"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line217"
+		X1="7600"
+		Y1="0"
+		X2="7600"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line218"
+		X1="8200"
+		Y1="0"
+		X2="8200"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line219"
+		X1="8800"
+		Y1="0"
+		X2="8800"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line220"
+		X1="15800"
+		Y1="0"
+		X2="15800"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line221"
+		X1="10600"
+		Y1="0"
+		X2="10600"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line222"
+		X1="0"
+		Y1="280"
+		X2="15803"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line223"
+		X1="11800"
+		Y1="0"
+		X2="11800"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line224"
+		X1="12400"
+		Y1="0"
+		X2="12400"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line225"
+		X1="13000"
+		Y1="0"
+		X2="13000"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line226"
+		X1="14100"
+		Y1="0"
+		X2="14100"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line227"
+		X1="15200"
+		Y1="0"
+		X2="15200"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label73"
+		Left="0"
+		Top="71"
+		Width="2173"
+		Height="212"
+		Caption="地区計"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line228"
+		X1="0"
+		Y1="5"
+		X2="15800"
+		Y2="5"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	'珈琲豆売上
+	rpt.txtCoffUriC.Text = FormatNumber(CCur(rpt.hidCoffUriC.Text) / 1000, 0, -1, 0, -1)
+	'珈琲豆前年売上
+	rpt.txtCoffZenC.Text = FormatNumber(CCur(rpt.hidCoffZenC.Text) / 1000, 0, -1, 0, -1)
+	'珈琲豆売上前年比
+	If CCur(rpt.hidCoffZenC.Text) <> 0 Then
+		rpt.txtCoffRateC.Text = FormatPercent(CCur(rpt.hidCoffUriC.Text) / CCur(rpt.hidCoffZenC.Text), 1, -1, 0, 0)
+	Else
+		rpt.txtCoffRateC.Text = "0.0%"
+	End If
+	'珈琲豆販売Kg前年比
+	If CCur(rpt.txtMameZenKC.Text) <> 0 Then
+		rpt.txtMameRateC.Text = FormatPercent(CCur(rpt.txtMameKC.Text) / CCur(rpt.txtMameZenKC.Text), 1, -1, 0, 0)
+	Else
+		rpt.txtMameRateC.Text = "0.0%"
+	End If
+	'その他物販売上
+	rpt.txtMonoUriC.Text = FormatNumber(CCur(rpt.hidMonoUriC.Text) / 1000, 0, -1, 0, -1)
+	'その他物販前年売上
+	rpt.txtMonoZenC.Text = FormatNumber(CCur(rpt.hidMonoZenC.Text) / 1000, 0, -1, 0, -1)
+	'その他物販売上前年比
+	If CCur(rpt.hidMonoZenC.Text) <> 0 Then
+		rpt.txtMonoRateC.Text = FormatPercent(CCur(rpt.hidMonoUriC.Text) / CCur(rpt.hidMonoZenC.Text), 1, -1, 0, 0)
+	Else
+		rpt.txtMonoRateC.Text = "0.0%"
+	End If
+	'喫茶売上
+	rpt.txtTeaUriC.Text = FormatNumber(CCur(rpt.hidTeaUriC.Text) / 1000, 0, -1, 0, -1)
+	'喫茶前年売上
+	rpt.txtTeaZenC.Text = FormatNumber(CCur(rpt.hidTeaZenC.Text) / 1000, 0, -1, 0, -1)
+	'喫茶売上前年比
+	If CCur(rpt.hidTeaZenC.Text) <> 0 Then
+		rpt.txtTeaRateC.Text = FormatPercent(CCur(rpt.hidTeaUriC.Text) / CCur(rpt.hidTeaZenC.Text), 1, -1, 0, 0)
+	Else
+		rpt.txtTeaRateC.Text = "0.0%"
+	End If
+	'本年売上合計
+	rpt.txtTotalUriC.Text = FormatNumber((CCur(rpt.hidCoffUriC.Text) + CCur(rpt.hidMonoUriC.Text) + CCur(rpt.hidTeaUriC.Text)) / 1000, 0, -1, 0, -1)
+	'前年売上合計
+	rpt.txtTotalZenC.Text = FormatNumber((CCur(rpt.hidCoffZenC.Text) + CCur(rpt.hidMonoZenC.Text) + CCur(rpt.hidTeaZenC.Text)) / 1000, 0, -1, 0, -1)
+	'予算売上
+	rpt.txtYosanC.Text = FormatNumber(CCur(rpt.hidYosanC.Text) / 1000, 0, -1, 0, -1)
+	'売上予算比
+	If CCur(rpt.hidYosanC.Text) <> 0 Then
+		rpt.txtYosanRateC.Text = FormatPercent((CCur(rpt.hidCoffUriC.Text) + CCur(rpt.hidMonoUriC.Text) + CCur(rpt.hidTeaUriC.Text)) / CCur(rpt.hidYosanC.Text), 1, -1, 0, 0)
+	Else
+		rpt.txtYosanRateC.Text = "0.0%"
+	End If
+	'売上前年比
+	If (CCur(rpt.hidCoffZenC.Text) + CCur(rpt.hidMonoZenC.Text) + CCur(rpt.hidTeaZenC.Text)) <> 0 Then
+		rpt.txtTotalRateC.Text = FormatPercent((CCur(rpt.hidCoffUriC.Text) + CCur(rpt.hidMonoUriC.Text) + CCur(rpt.hidTeaUriC.Text)) / (CCur(rpt.hidCoffZenC.Text) + CCur(rpt.hidMonoZenC.Text) + CCur(rpt.hidTeaZenC.Text)), 1, -1, 0, 0)
+	Else
+		rpt.txtTotalRateC.Text = "0.0%"
+	End If
+	'未達
+	rpt.txtMitatuC.Text = FormatNumber(((CCur(rpt.hidCoffUriC.Text) + CCur(rpt.hidMonoUriC.Text) + CCur(rpt.hidTeaUriC.Text)) - CCur(rpt.hidYosanC.Text)) / 1000, 0, -1, 0, -1)
+	'物販客単価
+	If CCur(rpt.txtMonoSuC.Text) <> 0 Then
+		rpt.txtMonoTanC.Text = FormatNumber((CCur(rpt.hidCoffUriC.Text) + CCur(rpt.hidMonoUriC.Text)) / CCur(rpt.txtMonoSuC.Text), 0, -1, 0, -1)
+	Else
+		rpt.txtMonoTanC.Text = 0
+	End If
+	'喫茶客単価
+	If CCur(rpt.txtTeaSuC.Text) <> 0 Then
+		rpt.txtTeaTanC.Text = FormatNumber(CCur(rpt.hidTeaUriC.Text) / CCur(rpt.txtTeaSuC.Text), 0, -1, 0, -1)
+	Else
+		rpt.txtTeaTanC.Text = 0
+	End If
+	'客数合計
+	rpt.txtTotalSuC.Text = FormatNumber(CCur(rpt.txtMonoSuC.Text) + CCur(rpt.txtTeaSuC.Text), 0, -1, 0, -1)
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfGokei"
+		Height="570"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="txtMameZenKA"
+		DataField="珈琲前年販売KG"
+		Left="4630"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="999.99"
+		OutputFormat="#,0.0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghGokei"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMameKA"
+		DataField="珈琲販売KG"
+		Left="4030"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="999.99"
+		OutputFormat="#,0.0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghGokei"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCoffRateA"
+		Left="3425"
+		Top="0"
+		Width="603"
+		Height="248"
+		Text="99.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCoffZenA"
+		Left="2830"
+		Top="0"
+		Width="590"
+		Height="260"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidCoffZenA"
+		DataField="珈琲前年実績"
+		Left="3213"
+		Top="35"
+		Width="224"
+		Height="248"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghGokei"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCoffUriA"
+		Left="2230"
+		Top="0"
+		Width="603"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidCoffUriA"
+		DataField="珈琲売上実績"
+		Left="2575"
+		Top="35"
+		Width="260"
+		Height="248"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghGokei"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtYosanA"
+		DataField="売上予算"
+		Left="10630"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMonoUriA"
+		Left="5830"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMonoZenA"
+		Left="6430"
+		Top="0"
+		Width="603"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTeaUriA"
+		Left="7630"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTeaZenA"
+		Left="8230"
+		Top="0"
+		Width="603"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTeaTanA"
+		DataField="回転率"
+		Left="14700"
+		Top="0"
+		Width="510"
+		Height="248"
+		Text="9,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMameRateA"
+		Left="5232"
+		Top="0"
+		Width="603"
+		Height="248"
+		Text="99.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidMonoUriA"
+		DataField="その他物販売上実績"
+		Left="6224"
+		Top="35"
+		Width="213"
+		Height="248"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghGokei"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidMonoZenA"
+		DataField="その他物販前年実績"
+		Left="6839"
+		Top="35"
+		Width="177"
+		Height="248"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghGokei"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMonoRateA"
+		Left="7030"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="99.9%"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidTeaUriA"
+		DataField="喫茶売上実績"
+		Left="8055"
+		Top="35"
+		Width="177"
+		Height="248"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghGokei"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidTeaZenA"
+		DataField="喫茶前年実績"
+		Left="8657"
+		Top="35"
+		Width="178"
+		Height="248"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghGokei"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTeaRateA"
+		Left="8835"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="99.9%"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTotalUriA"
+		Left="9430"
+		Top="0"
+		Width="603"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTotalZenA"
+		Left="10030"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidYosanA"
+		DataField="売上予算"
+		Left="11020"
+		Top="35"
+		Width="212"
+		Height="248"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghGokei"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtYosanRateA"
+		Left="11230"
+		Top="0"
+		Width="603"
+		Height="248"
+		Text="99.9%"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTotalRateA"
+		Left="11835"
+		Top="0"
+		Width="602"
+		Height="248"
+		Text="99.9%"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMitatuA"
+		Left="12430"
+		Top="0"
+		Width="603"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMonoSuA"
+		DataField="物販客数"
+		Left="12992"
+		Top="0"
+		Width="614"
+		Height="260"
+		Text="999,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghGokei"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMonoTanA"
+		DataField="珈琲売上実績"
+		Left="13630"
+		Top="0"
+		Width="510"
+		Height="248"
+		Text="9,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTeaSuA"
+		DataField="喫茶客数"
+		Left="14102"
+		Top="0"
+		Width="603"
+		Height="260"
+		Text="999,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghGokei"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTotalSuA"
+		Left="15230"
+		Top="0"
+		Width="626"
+		Height="248"
+		Text="99,999"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label74"
+		Left="13500"
+		Top="0"
+		Width="260"
+		Height="250"
+		Caption="/"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label75"
+		Left="14587"
+		Top="0"
+		Width="271"
+		Height="250"
+		Caption="/"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei1"
+		X1="2200"
+		Y1="0"
+		X2="2200"
+		Y2="560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei0"
+		X1="0"
+		Y1="0"
+		X2="0"
+		Y2="560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei2"
+		X1="2800"
+		Y1="0"
+		X2="2800"
+		Y2="560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei16"
+		X1="11200"
+		Y1="0"
+		X2="11200"
+		Y2="560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei14"
+		X1="10000"
+		Y1="0"
+		X2="10000"
+		Y2="560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei13"
+		X1="9400"
+		Y1="0"
+		X2="9400"
+		Y2="560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei3"
+		X1="3400"
+		Y1="0"
+		X2="3400"
+		Y2="560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei4"
+		X1="4000"
+		Y1="0"
+		X2="4000"
+		Y2="560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei5"
+		X1="4600"
+		Y1="0"
+		X2="4600"
+		Y2="560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei6"
+		X1="5200"
+		Y1="0"
+		X2="5200"
+		Y2="560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei7"
+		X1="5800"
+		Y1="0"
+		X2="5800"
+		Y2="560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei8"
+		X1="6400"
+		Y1="0"
+		X2="6400"
+		Y2="560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei9"
+		X1="7000"
+		Y1="0"
+		X2="7000"
+		Y2="560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei10"
+		X1="7600"
+		Y1="0"
+		X2="7600"
+		Y2="560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei11"
+		X1="8200"
+		Y1="0"
+		X2="8200"
+		Y2="560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei12"
+		X1="8800"
+		Y1="0"
+		X2="8800"
+		Y2="560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei22"
+		X1="15800"
+		Y1="0"
+		X2="15800"
+		Y2="560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei15"
+		X1="10600"
+		Y1="0"
+		X2="10600"
+		Y2="560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line248"
+		X1="0"
+		Y1="280"
+		X2="15803"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei17"
+		X1="11800"
+		Y1="0"
+		X2="11800"
+		Y2="560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei18"
+		X1="12400"
+		Y1="0"
+		X2="12400"
+		Y2="560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei19"
+		X1="13000"
+		Y1="0"
+		X2="13000"
+		Y2="560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei20"
+		X1="14100"
+		Y1="0"
+		X2="14100"
+		Y2="560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lneGokei21"
+		X1="15200"
+		Y1="0"
+		X2="15200"
+		Y2="560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label76"
+		Left="47"
+		Top="71"
+		Width="2126"
+		Height="212"
+		Caption="総合計"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line254"
+		X1="0"
+		Y1="5"
+		X2="15800"
+		Y2="5"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMameZenKAK"
+		DataField="珈琲前年販売KG"
+		Left="4630"
+		Top="283"
+		Width="602"
+		Height="248"
+		Text="999.99"
+		OutputFormat="#,0.0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghGokei"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMameKAK"
+		DataField="珈琲販売KG"
+		Left="4030"
+		Top="283"
+		Width="602"
+		Height="248"
+		Text="999.99"
+		OutputFormat="#,0.0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghGokei"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCoffRateAK"
+		Left="3425"
+		Top="283"
+		Width="603"
+		Height="248"
+		Text="99.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCoffZenAK"
+		Left="2830"
+		Top="283"
+		Width="602"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidCoffZenAK"
+		DataField="珈琲前年実績"
+		Left="3213"
+		Top="319"
+		Width="224"
+		Height="236"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghGokei"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCoffUriAK"
+		Left="2230"
+		Top="283"
+		Width="603"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidCoffUriAK"
+		DataField="珈琲売上実績"
+		Left="2575"
+		Top="319"
+		Width="260"
+		Height="236"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghGokei"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtYosanAK"
+		DataField="売上予算"
+		Left="10630"
+		Top="283"
+		Width="602"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMonoUriAK"
+		Left="5830"
+		Top="283"
+		Width="602"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMonoZenAK"
+		Left="6430"
+		Top="283"
+		Width="603"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTeaUriAK"
+		Left="7630"
+		Top="283"
+		Width="602"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTeaZenAK"
+		Left="8230"
+		Top="283"
+		Width="603"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTeaTanAK"
+		DataField="回転率"
+		Left="14700"
+		Top="283"
+		Width="507"
+		Height="248"
+		Text="9,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMameRateAK"
+		Left="5232"
+		Top="283"
+		Width="603"
+		Height="248"
+		Text="99.9%"
+		OutputFormat="0.0%"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidMonoUriAK"
+		DataField="その他物販売上実績"
+		Left="6224"
+		Top="319"
+		Width="213"
+		Height="236"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghGokei"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidMonoZenAK"
+		DataField="その他物販前年実績"
+		Left="6839"
+		Top="319"
+		Width="177"
+		Height="236"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghGokei"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMonoRateAK"
+		Left="7030"
+		Top="283"
+		Width="602"
+		Height="248"
+		Text="99.9%"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidTeaUriAK"
+		DataField="喫茶売上実績"
+		Left="8055"
+		Top="319"
+		Width="177"
+		Height="236"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghGokei"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidTeaZenAK"
+		DataField="喫茶前年実績"
+		Left="8657"
+		Top="319"
+		Width="178"
+		Height="236"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghGokei"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTeaRateAK"
+		Left="8835"
+		Top="283"
+		Width="602"
+		Height="248"
+		Text="99.9%"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTotalUriAK"
+		Left="9430"
+		Top="283"
+		Width="603"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTotalZenAK"
+		Left="10030"
+		Top="283"
+		Width="602"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidYosanAK"
+		DataField="売上予算"
+		Left="11020"
+		Top="319"
+		Width="212"
+		Height="236"
+		Visible="0"
+		Text="99,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghGokei"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtYosanRateAK"
+		Left="11230"
+		Top="283"
+		Width="603"
+		Height="248"
+		Text="99.9%"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTotalRateAK"
+		Left="11835"
+		Top="283"
+		Width="602"
+		Height="248"
+		Text="99.9%"
+		OutputFormat="#0.000"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMitatuAK"
+		Left="12430"
+		Top="283"
+		Width="603"
+		Height="248"
+		Text="99,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMonoSuAK"
+		DataField="物販客数"
+		Left="12992"
+		Top="283"
+		Width="614"
+		Height="237"
+		Text="999,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghGokei"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMonoTanAK"
+		DataField="珈琲売上実績"
+		Left="13630"
+		Top="283"
+		Width="508"
+		Height="248"
+		Text="9,999"
+		OutputFormat="#,0"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTeaSuAK"
+		DataField="喫茶客数"
+		Left="14114"
+		Top="283"
+		Width="591"
+		Height="237"
+		Text="999,999"
+		OutputFormat="#,0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghGokei"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTotalSuAK"
+		Left="15230"
+		Top="283"
+		Width="626"
+		Height="248"
+		Text="99,999"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label77"
+		Left="13500"
+		Top="295"
+		Width="260"
+		Height="225"
+		Caption="/"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label78"
+		Left="14587"
+		Top="250"
+		Width="271"
+		Height="260"
+		Caption="/"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line273"
+		X1="0"
+		Y1="555"
+		X2="15803"
+		Y2="555"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label79"
+		Left="0"
+		Top="354"
+		Width="2173"
+		Height="201"
+		Caption="既存店合計"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line274"
+		X1="0"
+		Y1="300"
+		X2="15803"
+		Y2="300"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	'珈琲豆売上
+	rpt.txtCoffUriA.Text = FormatNumber(CCur(rpt.hidCoffUriA.Text) / 1000,0,-1,0,-1)
+	'珈琲豆前年売上
+	rpt.txtCoffZenA.Text = FormatNumber(CCur(rpt.hidCoffZenA.Text) / 1000,0,-1,0,-1)
+	'珈琲豆売上前年比
+	If CCur(rpt.hidCoffZenA.Text) <> 0 Then
+		rpt.txtCoffRateA.Text = FormatPercent(CCur(rpt.hidCoffUriA.Text) / CCur(rpt.hidCoffZenA.Text),1,-1,0,0)
+	Else
+		rpt.txtCoffRateA.Text = "0.0%"
+	End If
+	'珈琲豆販売Kg前年比
+	If CCur(rpt.txtMameZenKA.Text) <> 0 Then
+		rpt.txtMameRateA.Text = FormatPercent(CCur(rpt.txtMameKA.Text) / CCur(rpt.txtMameZenKA.Text),1,-1,0,0)
+	Else
+		rpt.txtMameRateA.Text = "0.0%"
+	End If
+	'その他物販売上
+	rpt.txtMonoUriA.Text = FormatNumber(CCur(rpt.hidMonoUriA.Text) / 1000,0,-1,0,-1)
+	'その他物販前年売上
+	rpt.txtMonoZenA.Text = FormatNumber(CCur(rpt.hidMonoZenA.Text) / 1000,0,-1,0,-1)
+	'その他物販売上前年比
+	If CCur(rpt.hidMonoZenA.Text) <> 0 Then
+		rpt.txtMonoRateA.Text = FormatPercent(CCur(rpt.hidMonoUriA.Text) / CCur(rpt.hidMonoZenA.Text),1,-1,0,0)
+	Else
+		rpt.txtMonoRateA.Text = "0.0%"
+	End If
+	'喫茶売上
+	rpt.txtTeaUriA.Text = FormatNumber(CCur(rpt.hidTeaUriA.Text) / 1000,0,-1,0,-1)
+	'喫茶前年売上
+	rpt.txtTeaZenA.Text = FormatNumber(CCur(rpt.hidTeaZenA.Text) / 1000,0,-1,0,-1)
+	'喫茶売上前年比
+	If CCur(rpt.hidTeaZenA.Text) <> 0 Then
+		rpt.txtTeaRateA.Text = FormatPercent(CCur(rpt.hidTeaUriA.Text) / CCur(rpt.hidTeaZenA.Text),1,-1,0,0)
+	Else
+		rpt.txtTeaRateA.Text = "0.0%"
+	End If
+	'本年売上合計
+	rpt.txtTotalUriA.Text = FormatNumber((CCur(rpt.hidCoffUriA.Text) + CCur(rpt.hidMonoUriA.Text) + CCur(rpt.hidTeaUriA.Text)) / 1000,0,-1,0,-1)
+	'前年売上合計
+	rpt.txtTotalZenA.Text = FormatNumber((CCur(rpt.hidCoffZenA.Text) + CCur(rpt.hidMonoZenA.Text) + CCur(rpt.hidTeaZenA.Text)) / 1000,0,-1,0,-1)
+	'予算売上
+	rpt.txtYosanA.Text = FormatNumber(CCur(rpt.hidYosanA.Text) / 1000,0,-1,0,-1)
+	'売上予算比
+	If CCur(rpt.hidYosanA.Text) <> 0 Then
+		rpt.txtYosanRateA.Text = FormatPercent((CCur(rpt.hidCoffUriA.Text) + CCur(rpt.hidMonoUriA.Text) + CCur(rpt.hidTeaUriA.Text)) / CCur(rpt.hidYosanA.Text),1,-1,0,0)
+	Else
+		rpt.txtYosanRateA.Text = "0.0%"
+	End If
+	'売上前年比
+	If (CCur(rpt.hidCoffZenA.Text) + CCur(rpt.hidMonoZenA.Text) + CCur(rpt.hidTeaZenA.Text)) <> 0 Then
+		rpt.txtTotalRateA.Text = FormatPercent((CCur(rpt.hidCoffUriA.Text) + CCur(rpt.hidMonoUriA.Text) + CCur(rpt.hidTeaUriA.Text)) / (CCur(rpt.hidCoffZenA.Text) + CCur(rpt.hidMonoZenA.Text) + CCur(rpt.hidTeaZenA.Text)),1,-1,0,0)
+	Else
+		rpt.txtTotalRateA.Text = "0.0%"
+	End If
+	'未達
+	rpt.txtMitatuA.Text = FormatNumber(((CCur(rpt.hidCoffUriA.Text) + CCur(rpt.hidMonoUriA.Text) + CCur(rpt.hidTeaUriA.Text)) - CCur(rpt.hidYosanA.Text)) / 1000,0,-1,0,-1)
+	'物販客単価
+	If CCur(rpt.txtMonoSuA.Text) <> 0 Then
+		rpt.txtMonoTanA.Text = FormatNumber((CCur(rpt.hidCoffUriA.Text) + CCur(rpt.hidMonoUriA.Text)) / CCur(rpt.txtMonoSuA.Text),0,-1,0,-1)
+	Else
+		rpt.txtMonoTanA.Text = 0
+	End If
+	'喫茶客単価
+	If CCur(rpt.txtTeaSuA.Text) <> 0 Then
+		rpt.txtTeaTanA.Text = FormatNumber(CCur(rpt.hidTeaUriA.Text) / CCur(rpt.txtTeaSuA.Text),0,-1,0,-1)
+	Else
+		rpt.txtTeaTanA.Text = 0
+	End If
+	'客数合計
+	rpt.txtTotalSuA.Text = FormatNumber(CCur(rpt.txtMonoSuA.Text) + CCur(rpt.txtTeaSuA.Text),0,-1,0,-1)
+
+	If rpt.dmyFlg.Text = 1 Then
+		rpt.gfGokei.Height = 580
+	Else
+		rpt.gfGokei.Height = 285
+		rpt.lneGokei0.Y2 = 280
+		rpt.lneGokei1.Y2 = 280
+		rpt.lneGokei2.Y2 = 280
+		rpt.lneGokei3.Y2 = 280
+		rpt.lneGokei4.Y2 = 280
+		rpt.lneGokei5.Y2 = 280
+		rpt.lneGokei6.Y2 = 280
+		rpt.lneGokei7.Y2 = 280
+		rpt.lneGokei8.Y2 = 280
+		rpt.lneGokei9.Y2 = 280
+		rpt.lneGokei10.Y2 = 280
+		rpt.lneGokei11.Y2 = 280
+		rpt.lneGokei12.Y2 = 280
+		rpt.lneGokei13.Y2 = 280
+		rpt.lneGokei14.Y2 = 280
+		rpt.lneGokei15.Y2 = 280
+		rpt.lneGokei16.Y2 = 280
+		rpt.lneGokei17.Y2 = 280
+		rpt.lneGokei18.Y2 = 280
+		rpt.lneGokei19.Y2 = 280
+		rpt.lneGokei20.Y2 = 280
+		rpt.lneGokei21.Y2 = 280
+		rpt.lneGokei22.Y2 = 280
+		Exit Sub
+	End If
+	
+	'☆☆☆☆☆☆　既存店総合計　☆☆☆☆☆☆
+
+	rpt.hidCoffUriAK.Text = CCur(rpt.hidCoffUriA.Text) - rpt.dmyCoffUri.Text      '新店(閉店)珈琲売上計
+	rpt.hidCoffZenAK.Text = CCur(rpt.hidCoffZenA.Text) - rpt.dmyCoffZen.Text      '新店(閉店)珈琲前年売上計
+	rpt.txtMameKAK.Text = CCur(rpt.txtMameKA.Text) - rpt.dmyCoffKgUri.Text        '新店(閉店)珈琲販売Kg計
+	rpt.txtMameZenKAK.Text = CCur(rpt.txtMameZenKA.Text) - rpt.dmyCoffKgZen.Text  '新店(閉店)珈琲前年販売Kg計
+	rpt.hidMonoUriAK.Text = CCur(rpt.hidMonoUriA.Text) - rpt.dmyMonoUri.Text      '新店(閉店)物販売上計
+	rpt.hidMonoZenAK.Text = CCur(rpt.hidMonoZenA.Text) - rpt.dmyMonoZen.Text      '新店(閉店)物販前年売上計
+	rpt.hidTeaUriAK.Text = CCur(rpt.hidTeaUriA.Text) - rpt.dmyTeaUri.Text         '新店(閉店)喫茶売上計
+	rpt.hidTeaZenAK.Text = CCur(rpt.hidTeaZenA.Text) - rpt.dmyTeaZen.Text         '新店(閉店)喫茶前年売上計
+	rpt.hidYosanAK.Text = CCur(rpt.hidYosanA.Text) - rpt.dmyYosan.Text            '新店(閉店)予算計
+	rpt.txtMonoSuAK.Text = CCur(rpt.txtMonoSuA.Text) - rpt.dmyMonoSu.Text         '物販客数
+	rpt.txtTeaSuAK.Text = CCur(rpt.txtTeaSuA.Text) - rpt.dmyTeaSu.Text            '喫茶客数
+
+	'珈琲豆売上
+	rpt.txtCoffUriAK.Text = FormatNumber(CCur(rpt.hidCoffUriAK.Text) / 1000,0,-1,0,-1)
+	'珈琲豆前年売上
+	rpt.txtCoffZenAK.Text = FormatNumber(CCur(rpt.hidCoffZenAK.Text) / 1000,0,-1,0,-1)
+	'珈琲豆売上前年比
+	If CCur(rpt.hidCoffZenAK.Text) <> 0 Then
+		rpt.txtCoffRateAK.Text = FormatPercent(CCur(rpt.hidCoffUriAK.Text) / CCur(rpt.hidCoffZenAK.Text),1,-1,0,0)
+	Else
+		rpt.txtCoffRateAK.Text = "0.0%"
+	End If
+	'珈琲豆販売Kg前年比
+	If CCur(rpt.txtMameZenKAK.Text) <> 0 Then
+		rpt.txtMameRateAK.Text = FormatPercent(CCur(rpt.txtMameKAK.Text) / CCur(rpt.txtMameZenKAK.Text),1,-1,0,0)
+	Else
+		rpt.txtMameRateAK.Text = "0.0%"
+	End If
+	'その他物販売上
+	rpt.txtMonoUriAK.Text = FormatNumber(CCur(rpt.hidMonoUriAK.Text) / 1000,0,-1,0,-1)
+	'その他物販前年売上
+	rpt.txtMonoZenAK.Text = FormatNumber(CCur(rpt.hidMonoZenAK.Text) / 1000,0,-1,0,-1)
+	'その他物販売上前年比
+	If CCur(rpt.hidMonoZenAK.Text) <> 0 Then
+		rpt.txtMonoRateAK.Text = FormatPercent(CCur(rpt.hidMonoUriAK.Text) / CCur(rpt.hidMonoZenAK.Text),1,-1,0,0)
+	Else
+		rpt.txtMonoRateAK.Text = "0.0%"
+	End If
+	'喫茶売上
+	rpt.txtTeaUriAK.Text = FormatNumber(CCur(rpt.hidTeaUriAK.Text) / 1000,0,-1,0,-1)
+	'喫茶前年売上
+	rpt.txtTeaZenAK.Text = FormatNumber(CCur(rpt.hidTeaZenAK.Text) / 1000,0,-1,0,-1)
+	'喫茶売上前年比
+	If CCur(rpt.hidTeaZenAK.Text) <> 0 Then
+		rpt.txtTeaRateAK.Text = FormatPercent(CCur(rpt.hidTeaUriAK.Text) / CCur(rpt.hidTeaZenAK.Text),1,-1,0,0)
+	Else
+		rpt.txtTeaRateAK.Text = "0.0%"
+	End If
+	'本年売上合計
+	rpt.txtTotalUriAK.Text = FormatNumber((CCur(rpt.hidCoffUriAK.Text) + CCur(rpt.hidMonoUriAK.Text) + CCur(rpt.hidTeaUriAK.Text)) / 1000,0,-1,0,-1)
+	'前年売上合計
+	rpt.txtTotalZenAK.Text = FormatNumber((CCur(rpt.hidCoffZenAK.Text) + CCur(rpt.hidMonoZenAK.Text) + CCur(rpt.hidTeaZenAK.Text)) / 1000,0,-1,0,-1)
+	'予算売上
+	rpt.txtYosanAK.Text = FormatNumber(CCur(rpt.hidYosanAK.Text) / 1000,0,-1,0,-1)
+	'売上予算比
+	If CCur(rpt.hidYosanAK.Text) <> 0 Then
+		rpt.txtYosanRateAK.Text = FormatPercent((CCur(rpt.hidCoffUriAK.Text) + CCur(rpt.hidMonoUriAK.Text) + CCur(rpt.hidTeaUriAK.Text)) / CCur(rpt.hidYosanAK.Text),1,-1,0,0)
+	Else
+		rpt.txtYosanRateAK.Text = "0.0%"
+	End If
+	'売上前年比
+	If (CCur(rpt.hidCoffZenAK.Text) + CCur(rpt.hidMonoZenAK.Text) + CCur(rpt.hidTeaZenAK.Text)) <> 0 Then
+		rpt.txtTotalRateAK.Text = FormatNumber((CCur(rpt.hidCoffUriAK.Text) + CCur(rpt.hidMonoUriAK.Text) + CCur(rpt.hidTeaUriAK.Text)) / (CCur(rpt.hidCoffZenAK.Text) + CCur(rpt.hidMonoZenAK.Text) + CCur(rpt.hidTeaZenAK.Text)),1,-1,0,0)
+	Else
+		rpt.txtTotalRateAK.Text = "0.0%"
+	End If
+	'未達
+	rpt.txtMitatuAK.Text = FormatNumber(((CCur(rpt.hidCoffUriAK.Text) + CCur(rpt.hidMonoUriAK.Text) + CCur(rpt.hidTeaUriAK.Text)) - CCur(rpt.hidYosanAK.Text)) / 1000,0,-1,0,-1)
+	'物販客単価
+	If CCur(rpt.txtMonoSuAK.Text) <> 0 Then
+		rpt.txtMonoTanAK.Text = FormatNumber((CCur(rpt.hidCoffUriAK.Text) + CCur(rpt.hidMonoUriAK.Text)) / CCur(rpt.txtMonoSuAK.Text),0,-1,0,-1)
+	Else
+		rpt.txtMonoTanAK.Text = 0
+	End If
+	'喫茶客単価
+	If CCur(rpt.txtTeaSuAK.Text) <> 0 Then
+		rpt.txtTeaTanAK.Text = FormatNumber(CCur(rpt.hidTeaUriAK.Text) / CCur(rpt.txtTeaSuAK.Text),0,-1,0,-1)
+	Else
+		rpt.txtTeaTanAK.Text = 0
+	End If
+	'客数合計
+	rpt.txtTotalSuAK.Text = FormatNumber(CCur(rpt.txtMonoSuAK.Text) + CCur(rpt.txtTeaSuAK.Text),0,-1,0,-1)
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="PageFooter" Name="PageFooter"
+		Height="510"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+</Sections>
+</ActiveReportsLayout>

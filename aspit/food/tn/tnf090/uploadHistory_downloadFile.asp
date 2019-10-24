@@ -1,0 +1,137 @@
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<%
+'************************************************************************
+' INCLUDE 
+'************************************************************************
+%>
+<!--#INCLUDE FILE="../../../food/common_t/vbs_vbscript_sub.asp"-->
+<!--#INCLUDE FILE="../tnf090/include_default.asp"-->
+<%
+'************************************************************************
+'*  ファイル名  : uploadHistory_downloadFile.asp
+'*  機能概要    : アップロード履歴レイヤのファイルダウンロード処理
+'*  備考        : 
+'*  更新履歴    : Rev 16.1.4 No.15_044 国分発注代行アップロード 新規作成 by末永
+'************************************************************************
+	'■変数宣言
+	Dim apstrShoriId
+	Dim apintFileType
+	Dim apstrFileName		'ファイル名
+	Dim apstrFilePath		'ファイルパス
+	
+	'POSTされた値を取得
+	agstrLogName		= cfRequestToCStr("hidLogName")
+	apstrShoriId		= cfRequestToCStr("hidShoriId")
+	apintFileType		= cfRequestToCInt("hidFileType", 1)
+	aplngResultCode     = G_CON_RESULT_CODE_SUCCESSFUL
+	'--------------------------------------------------------
+	' セッションチェック
+	'--------------------------------------------------------
+    If Not cfValidateSessionConnection() Then
+        Err.Raise 9999, , "Session Timeout"
+    End If
+	
+	'--------------------------------------------------
+	' ファイル情報取得処理
+	'--------------------------------------------------
+	If Not(afGetFile()) Then
+        Call asInitialize_Default()
+		Response.End
+	End If
+	
+	'--------------------------------------------------
+	' ダウンロードレスポンス作成
+	'--------------------------------------------------
+    If aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL Then
+    	Call asCreateDownloadResponse()
+	End If
+
+Function afGetFile()
+'************************************************************************
+'*  関数名      : Function afGetFile
+'*  機能概要    : ファイル情報取得処理
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 16.1.4 No.15_044 国分発注代行アップロード 新規作成 by末永
+'************************************************************************
+	Dim xSql
+	Dim xParameterList
+    Dim xDBResult
+	
+	afGetFile = False
+	
+	'--------------------------------------------------
+	' DB接続
+	'--------------------------------------------------
+	If cfConnectDatabase = False Then
+		Exit Function
+	End If
+	
+	'登録処理
+	Set xParameterList = New ParameterList
+	'SQL文
+	xSql = ""
+	xSql = xSql & "SELECT"
+	If apintFileType = 2 Then
+		xSql = xSql & " 'err_' + [処理対象ﾌｧｲﾙ名]"
+		xSql = xSql & ",[ｴﾗｰﾌｧｲﾙ名]"
+	Else
+		xSql = xSql & " [処理対象ﾌｧｲﾙ名]"
+		xSql = xSql & ",[ﾊﾞｯｸｱｯﾌﾟﾌｧｲﾙ名]"
+	End If
+	xSql = xSql & " FROM [L_ｱｯﾌﾟﾛｰﾄﾞﾛｸﾞF_仕入先発注代行] WITH(NOLOCK)"
+	xSql = xSql & " WHERE [処理ID] = ?"
+	Call xParameterList.AddNumeric(apstrShoriId, 32, 0)	'処理ID:Numeric(32, 0)
+	'SQL実行
+
+    Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afGetFile(uploadHistory_downloadFile.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+		apstrFileName = Trim(CStr(xDBResult.RecordTbl(0, 0)))
+		apstrFilePath = Server.MapPath(G_CON_ALIAS_FILE_BACKUP) & "\TNP090\" & Trim(CStr(xDBResult.RecordTbl(1, 0)))
+		afGetFile = True
+
+    Case SQL_DATA_NONE
+		aplngResultCode = G_CON_RESULT_CODE_NG
+    Case Else
+        'SQL_NG
+        If xDBResult.IsSystemRetryPossible() Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = G_CON_RESULT_CODE_NG
+        End If
+    End Select
+
+	Set xParameterList = Nothing
+	
+	'--------------------------------------------------
+	' DB接続解除
+	'--------------------------------------------------
+	Call cfCloseDatabase
+	
+End Function
+
+Sub asCreateDownloadResponse()
+'************************************************************************
+'*  関数名      : Sub asCreateDownloadResponse()
+'*  機能概要    : ダウンロードレスポンス作成
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 16.1.4 No.15_044 国分発注代行アップロード 新規作成 by末永
+'************************************************************************
+	Dim objBASP
+    On Error Resume Next
+	Call csOutputLogDebug("asCreateDownloadResponse(uploadHistory_downloadFile.asp)", "apstrFileName＝" & apstrFileName & vbCrLf _
+						& "apstrFilePath＝" & apstrFilePath, agblnDebugMode)
+	Set objBASP = Server.CreateObject("BASP21")
+	'HTTPレスポンスの生成
+	Response.Clear()
+	Response.ContentType = "application/octet-stream"
+	Response.AddHeader "Content-disposition", "attachment; filename=""" & apstrFileName & """"
+	Response.BinaryWrite objBASP.BinaryRead(apstrFilePath)
+	Set objBASP = Nothing
+	Response.End()
+End Sub
+%>

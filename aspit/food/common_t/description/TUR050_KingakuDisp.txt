@@ -1,0 +1,13 @@
+<div style="width:680px;height:100px;">
+	<input type="hidden" class="LayerHeight" value="120">
+    <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+    <div class="divTitleBox1">
+        <div class="divTitleBox2">
+            <div class="divTitleBox3">「金額表示区分」の説明</div>
+        </div>
+    </div>
+    <div class="divDescriptionFrame" style="width:660px;margin-top: 10px;">
+    	帳票に表示する金額の区分です。<br>
+        外食企業にて店舗単価を使用する設定がされている場合、表示単価を本部単価・店舗単価から選択できます。<br>
+    </div>
+</div>

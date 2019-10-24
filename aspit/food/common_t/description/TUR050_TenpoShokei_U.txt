@@ -1,0 +1,18 @@
+<div style="width:400px;">
+	<input type="hidden" class="LayerHeight" value="120">
+    <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+    <div class="divTitleBox1">
+        <div class="divTitleBox2">
+            <div class="divTitleBox3">「小計表示」の説明</div>
+        </div>
+    </div>
+    <div class="divDescriptionFrame" style="width:380px;margin-top: 10px;">
+        &nbsp;・店舗小計表示<br>
+        &nbsp;&nbsp;&nbsp;・・・各店舗ごとの小計を表示します。<br><br>
+        &nbsp;・部門小計表示<br>
+        &nbsp;&nbsp;&nbsp;・・・各部門ごとの小計を表示します。<br>
+		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;店舗小計表示が選択されている場合のみ選択可能です。<br><br>
+        &nbsp;・伝票小計表示<br>
+        &nbsp;&nbsp;&nbsp;・・・各伝票ごとの小計を表示します。<br>
+    </div>
+</div>

@@ -1,0 +1,16 @@
+<div style="width:650px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1">
+		<div class="divTitleBox2">
+			<div class="divTitleBox3">
+				「店舗レシピの存在有無」の説明
+			</div>
+		</div>
+	</div>
+	<div class="divDescriptionFrame" style="margin-top: 10px;width:625px;">
+		対象半製品に対して、店舗専用のレシピ情報が登録されている場合「有」と表示します。</br>
+		この店舗に対して調理工程表を公開した場合、レシピ情報は店舗専用のマスタ内容で公開されることになります。</br>
+		※現在は店舗レシピが存在せず、公開後に店舗レシピが作成された場合、次回当画面を表示した際は「非公開」と表示されます。
+	</div>
+</div>

@@ -1,0 +1,55 @@
+BODY
+{
+    BACKGROUND-COLOR: #FFFFEC;
+    BACKGROUND-IMAGE: none;
+    BACKGROUND-REPEAT: repeat;
+    COLOR: #000000;
+    FONT-FAMILY: MS UI Gothic;
+    FONT-SIZE: x-small
+}
+A
+{
+    COLOR: #000000;
+    FONT-FAMILY: MS UI Gothic;
+    FONT-SIZE: x-small
+}
+TABLE
+{
+    COLOR: #000000;
+    FONT-SIZE: x-small
+}
+H3
+{
+    BORDER-BOTTOM: white;
+    BORDER-LEFT: white;
+    BORDER-RIGHT: white;
+    BORDER-TOP: white;
+    COLOR: #000000;
+    FONT-FAMILY: MS UI Gothic;
+    FONT-SIZE: medium
+}
+TH
+{
+    BACKGROUND-COLOR: lightgoldenrodyellow;
+    COLOR: #000000;
+    FONT-FAMILY: MS UI Gothic;
+    FONT-SIZE: x-small
+}
+TD
+{
+    COLOR: #000000;
+    FONT-FAMILY: MS UI Gothic;
+    FONT-SIZE: x-small
+}
+#ichiran
+{
+    COLOR: #000000;
+    FONT-FAMILY: MS UI Gothic;
+    FONT-SIZE: x-small
+}
+H1
+{
+    COLOR: #000000;
+    FONT-FAMILY: MS UI Gothic;
+    FONT-SIZE: medium
+}

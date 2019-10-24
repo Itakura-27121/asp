@@ -1,0 +1,73 @@
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<%
+'************************************************************************
+' INCLUDE 
+'************************************************************************
+%>
+<!--#INCLUDE FILE="../../common/include.asp"-->
+<%
+'************************************************************************
+'*  ファイル名　  : default.asp
+'*  版数　　　　　: 001
+'*  機能概要　　　: 初期画面を表示
+'*  備考　　　　　: SVR(ｽｰﾊﾟｰﾊﾞｲｻﾞｰ)用
+'*  更新履歴　　　: 2007/10/10 Rev 7.10.10 新規作成  by 田村
+'*                : 2008/06/10 Rev 8.6.10 離反・脱退数の取得方法を変更 by 安倍
+'*          　　　: 2009/06/08 Rev 9.6.8  PF2次フェーズ対応 by 北原
+'*				  : Rev 12.12.6 レイアウト改修（チラシ配布実績　追加） by 高木
+'************************************************************************
+%>
+
+<html>
+<!--Revision 12.12.6 -->
+<head>
+<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
+<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
+
+<script Language="JavaScript">
+<!--
+	//ブラウザの戻るボタンを無効化
+	history.forward();
+-->
+</script>
+<title>地域別売上</title>
+</head>
+
+<%
+	SESSION("PROCID") = "GIR273"
+	'メイン
+	call asMain
+	
+Sub asMain()
+
+	'セッションの値設定
+	call cfSessionSet
+	' 画面の使用制限チェック
+	call csCheckUseFunction(SESSION("PROCID"))
+	'セッションチェック
+	if not cfSessionChk then exit sub
+	%>
+	<frameset rows="150px,*" frameborder="YES" border="1" framespacing="1" cols="*">
+		<frameset cols="*,490px,110px" frameborder="YES" border="1" framespacing="1" cols="*">
+			<!--タイトル部分のファイル指定(上左)-->
+			<frame name="fraTitle" scrolling="no" src="../gir270/title.asp" marginheight="5px" marginwidth="5px">
+			<!--検索部分のファイル指定(上中)-->
+			<frame name="fraKensaku" scrolling="no" src="../gir270/kensaku.asp" marginheight="5px" marginwidth="5px">
+			<!--コマンド部分のファイル指定(上右)-->
+			<frame name="fraCommand" scrolling="no" src="../gir270/command.asp" marginheight="5px" marginwidth="5px">
+		</frameset>
+		<!--ﾌﾟﾚﾋﾞｭｰ部分のファイル指定(下)-->
+		<frame name="fraPreview" scrolling="no" src="../null.asp" marginheight="5px" marginwidth="5px">
+	</frameset>
+
+	<!--フレームが使用できないブラウザでの処理-->
+	<noframes>
+	<body>
+	<p>このページにはフレームが使用されていますが、お使いのブラウザではサポートされていません。
+	</body>
+	</noframes>
+	</html>
+	<%
+end sub
+%>

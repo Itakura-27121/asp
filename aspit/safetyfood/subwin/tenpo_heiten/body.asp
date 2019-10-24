@@ -1,0 +1,412 @@
+<%@ Language=VBScript %><% Option Explicit %>
+<!--#INCLUDE FILE="../../../food/common/include.asp"-->
+<%
+'************************************************************************
+'*  ファイル名　  : body.asp
+'*  版数　　　　　: 001
+'*  機能概要　　　: 検索結果を表示
+'*  備考　　　　　:
+'*  更新履歴　　　: 2008/12/24 Ver 8.12.24 新規作成 by M.Iiduka
+'************************************************************************
+%>
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
+<META NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
+<link rel="StyleSheet" type="text/css" href="../ss_subwin.css">
+</HEAD>
+
+<%
+	Dim agvalTblData()		'検索結果データ
+	Dim agintRcdNum			'レコードナンバー
+	Dim agintTotalData		'検索データ総数
+	Dim agintResultFlg      '検索結果フラグ
+	Dim agintIndex			'カウンタ
+
+	If Request("hidKensakuHoukou") = "" Then
+		Call asEditDefault()
+	Else
+		Call asEditTable()
+	End If
+%>
+
+
+<%
+Sub asEditDefault()
+%>
+	<BODY>
+	</BODY>
+	</HTML>
+<%
+End Sub
+%>
+<%
+Sub asEditTable()
+	dim apintTenpo_From		'検索条件(店舗FROM)
+	dim apintTenpo_To		'検索条件(店舗TO)
+	dim apstrTenpo_Nm		'検索条件(店舗名称)
+	dim apstrSQL			'SQL文格納変数
+
+	if Request("txtFrom")="" then
+		apintTenpo_From = 0
+	else
+		apintTenpo_From = cint(Request("txtFrom"))
+	end if
+
+	if Request("txtTo")="" then
+		apintTenpo_To = 9999
+	else
+		apintTenpo_To = cint(Request("txtTo"))
+	end if
+	
+	if Request("txtKana")="" then
+		apstrTenpo_Nm = ""
+	else
+		apstrTenpo_Nm = Request("txtKana")
+	end if
+	
+	if not Request.QueryString("apstrKigyo") = "NOSELECT" then
+		'SQL文
+		apstrSQL = "SELECT M_店舗.店舗CD,M_店舗.店舗名称 FROM M_店舗"
+		apstrSQL = apstrSQL & " LEFT JOIN M_店舗詳細 ON M_店舗.企業CD = M_店舗詳細.企業CD AND M_店舗.店舗CD = M_店舗詳細.店舗CD"
+		apstrSQL = apstrSQL & " LEFT JOIN M_企業修正 ON M_店舗.企業CD = M_企業修正.企業CD"
+		apstrSQL = apstrSQL & " WHERE M_店舗.企業CD = " & Request.QueryString("apstrKigyo")
+		apstrSQL = apstrSQL & " AND M_店舗.店舗CD >= " & apintTenpo_From & " AND M_店舗.店舗CD <= " & apintTenpo_To
+		if apstrTenpo_Nm <> "" then
+			apstrSQL = apstrSQL & " AND M_店舗.店舗名称 LIKE '%" & apstrTenpo_Nm & "%'"
+		end if
+		select case Request.QueryString("apstrTenpoFlg")
+		case "0" '店舗
+			apstrSQL = apstrSQL & " AND M_店舗.店舗区分 = 0 "
+		case "1" '店舗+本部
+			apstrSQL = apstrSQL & " AND ( M_店舗.店舗区分 = 0 OR M_店舗.店舗区分 = 1 ) "
+		case "2" '店舗+配送
+			apstrSQL = apstrSQL & " AND ( M_店舗.店舗区分 = 0 OR M_店舗.店舗区分 = 2 ) "
+		case "3" '本部+配送
+			apstrSQL = apstrSQL & " AND ( M_店舗.店舗区分 = 1 OR M_店舗.店舗区分 = 2 ) "
+		end select
+		apstrSQL = apstrSQL & " AND (CASE WHEN M_店舗詳細.aspitデータ終了日付<>'9999/99/99' "
+		apstrSQL = apstrSQL & " THEN CONVERT(VARCHAR,DATEADD(MONTH,M_企業修正.終了店舗表示期間,M_店舗詳細.aspitデータ終了日付),111) "
+		apstrSQL = apstrSQL & " ELSE '9999/99/99' END)>='" & Request.QueryString("apstrBaseDate") & "'"
+		apstrSQL = apstrSQL & " ORDER BY M_店舗.店舗CD"
+	
+		'検索開始レコード位置設定
+		agintRcdNum = Request("hidRcdNumber")
+
+		'検索データの取得
+		agintResultFlg = cfMkSearchTbl(apstrSQL,Request("hidKensakuHoukou"),CInt(Request("selHyoujiKensuList")),agintRcdNum,agintTotalData,agvalTblData,true)
+	else
+		agintResultFlg=SQL_DATA_NONE
+	end if	
+	
+	select case agintResultFlg
+	case SQL_DATA_NONE
+	'データ無し処理
+		call asNullHTML
+	case SQL_DATA_DEL
+	'他ユーザからのデータ削除時の処理
+		call asDelHTML
+	case SQL_NG
+	'DBエラー時の処理
+		call asErrorHTML		
+	case else
+	'HTML文作成
+		call asEditHTML
+	end select
+End Sub
+%>
+<%
+Sub asEditHTML()
+'************************************************************************
+'*  関数名　　: Sub asEditHTML() 
+'*  版数　　　: 001
+'*  機能概要　: 検索データ表示HTML文作成
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2001/01/18 Ver 001 版数を001とする  by Yama。
+'************************************************************************
+	'HTML作成
+	%>
+	<BODY>
+	
+	<% 
+	'ページ判定処理
+	select case agintResultFlg
+	case BUTTON_NONE
+	'初回検索時,残りデータ無しの処理
+		'検索結果データ表示
+		call asKekkaTbl
+		%>
+		</BODY>
+		</HTML>
+		<%
+	case BUTTON_BACK
+	'最後のページのときの処理
+		%>
+		<TABLE WIDTH=100% ALIGN=center BORDER=0 CELLSPACING=0 CELLPADDING=0>
+			<TR>
+				<TD NOWRAP align=center height=27px valign=top>
+				<INPUT type="button" value="前のデータ" id=button1 name=button1 
+				onclick=beforedata.submit();></TD>
+				<TD NOWRAP align=center height=27px valign=top>
+				<INPUT type="button" value="次のデータ" id=button1 name=button1 disabled>
+				</TD>
+			</TR>
+		</TABLE>
+		<%
+		'検索結果データ表示
+		Call asKekkaTbl
+
+		Call asEditBack
+		%>
+		</BODY>
+		</HTML>
+		<%
+	case BUTTON_BOTH
+	'途中のページのときの処理
+		%>
+		<TABLE WIDTH=100% ALIGN=center BORDER=0 CELLSPACING=0 CELLPADDING=0>
+			<TR>
+				<TD NOWRAP align=center height=27px valign=top>
+				<INPUT type="button" value="前のデータ" id=button1 name=button1
+				onclick=beforedata.submit();></TD>
+				<TD NOWRAP align=center height=27px valign=top>
+				<INPUT type="button" value="次のデータ" id=button1 name=button1
+				onclick=nextdata.submit();></TD>
+			</TR>
+		</TABLE>
+		<%
+		'検索結果データ表示
+		Call asKekkaTbl
+		Call asEditBack
+		Call asEditNext
+		%>
+		</FORM>
+		</BODY>
+		</HTML>
+		<%
+	case BUTTON_NEXT
+		%>
+		<TABLE WIDTH=100% ALIGN=center BORDER=0 CELLSPACING=0 CELLPADDING=0>
+			<TR>
+				<TD NOWRAP align=center height=27px valign=top>
+				<INPUT type="button" value="前のデータ" id=button1 name=button1 disabled>
+				</TD>
+				<TD NOWRAP align=center height=27px valign=top>
+				<INPUT type="button" value="次のデータ" id=button1 name=button1 
+				onclick=nextdata.submit();></TD>
+			</TR>
+		</TABLE>
+		<%
+		'検索結果データ表示
+		Call asKekkaTbl
+		Call asEditNext
+		%>
+		</BODY>
+		</HTML>
+		<%
+	end select %>
+
+<script language="JavaScript">
+<!--
+function fncSetValue(iTenpoCd,iTenpoNm){
+	var intTenpoCd		//店舗コード
+	var strTenpoNm		//店舗名称
+	var blnMutchFlg		//マッチフラグ
+	var intIdx			//繰り返し処理用添え字
+		
+	blnMutchFlg = false;
+	intTenpoCd = iTenpoCd;
+	strTenpoNm = iTenpoNm;
+		
+<%
+	'選択店舗コードと等しい店舗コードをリストボックスの範囲より検索し
+	'一致した行を選択行とする
+%>	
+	
+	for (intIdx=0; intIdx<parent.opener.document.<%= Request.QueryString("selTenpo") %>.length ;intIdx++){
+		//選択CDが引数である場合その行を選択状態とする。
+		if (intTenpoCd == parent.opener.document.<%= Request.QueryString("selTenpo") %>[intIdx].value) {
+			parent.opener.document.<%= Request.QueryString("selTenpo") %>[intIdx].selected = true
+			blnMutchFlg = true
+			break
+		} 	
+	}
+
+<%
+	'もしリストボックスに無いときは最終行に追加し、
+	'一致した行を選択行とする
+%>				
+	if (blnMutchFlg == false){
+		parent.opener.document.<%= Request.QueryString("selTenpo") %>.length = intIdx + 1;
+	    parent.opener.document.<%= Request.QueryString("selTenpo") %>[intIdx].value = intTenpoCd;
+	    parent.opener.document.<%= Request.QueryString("selTenpo") %>[intIdx].text = strTenpoNm;
+		parent.opener.document.<%= Request.QueryString("selTenpo") %>[intIdx].selected = true
+	}
+	parent.opener.document.<%= Request.QueryString("selTenpo") %>.focus();
+	if (("<%= Request.QueryString("apstrFunc") %>" != "undefined") && ("<%= Request.QueryString("apstrFunc") %>" != "")) {
+		parent.opener.<%= Request.QueryString("apstrFunc") %>;
+    }
+	parent.close();
+}
+
+//-->
+</script>
+
+<%
+end sub
+%>
+
+<%
+Sub asKekkaTbl()
+'************************************************************************
+'*  関数名　　: Sub KekkaTbl() 
+'*  版数　　　: 001
+'*  機能概要　: 検索結果のテーブルHTML文作成
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2001/01/18 Ver 001 版数を001とする  by Yama。
+'************************************************************************
+	Dim apintIndex
+%>
+<table class="tblTitle" width="290px" align="center">
+<tr align="center">
+	<td class="tdHead" nowrap height="15px">
+		件数：<STRONG><% = agintTotalData %></STRONG>件（<% = agintRcdNum/CInt(Request("selHyoujiKensuList"))+1%> / <% = (agintTotalData + CInt(Request("selHyoujiKensuList"))-1)\CInt(Request("selHyoujiKensuList")) %>ページ）
+	</td>
+</tr>
+</table>
+<!--明細,複写用フォーム(コマンド画面へのデータ引き渡しで使用)-->
+<table class="tblTitle" width="290px" align="center">
+<tr>
+	<td class="tdHead" width="55px" height="15px" align="center">コード</td>
+	<td class="tdHead" width="200px" height="15px" align="center">店舗名称</td>
+</tr>
+<input type="hidden" name="hidFunc" value="<%= Request.QueryString("apstrFunc") %>">
+<%
+	apintIndex = 0
+	Do Until apintIndex> UBound(agvalTblData,2) 
+%>
+<tr bgcolor=<% = SUBWIN_TABLE_FIELD %>>
+	<!--店舗CD-->
+	<td class="tdData" width="55px" align="right"><A href="JavaScript:fncSetValue(<%= agvalTblData(0,apintIndex) %>,'<%= agvalTblData(1,apintIndex) %>')"><% = agvalTblData(0,apintIndex) %></a></td>
+	<!--店舗名称-->
+	<td class="tdData" width="200px"><A href="JavaScript:fncSetValue(<%= agvalTblData(0,apintIndex) %>,'<%= agvalTblData(1,apintIndex) %>')"><% = cfSetSpace(agvalTblData(1,apintIndex)) %></a></td>
+</tr>
+<%
+		apintIndex = apintIndex + 1
+	Loop
+%>
+</table>
+<%
+End Sub
+%>
+
+
+<%
+Sub asNullHTML()
+'************************************************************************
+'*  関数名　　: Sub asNullHTML() 
+'*  版数　　　: 001
+'*  機能概要　: 検索データ無し時のHTML文作成
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2001/01/18 Ver 001 版数を001とする  by Yama。
+'************************************************************************
+
+	'HTML作成
+	%>
+	<BODY>
+	<CENTER>
+	<STRONG><FONT color=red>検索データはありませんでした</FONT></STRONG>
+	<P>
+	</CENTER>
+	</BODY>
+	</HTML>
+	<%
+End Sub
+%>
+
+<%
+Sub asDelHTML()
+'************************************************************************
+'*  関数名　　: Sub asDelHTML() 
+'*  版数　　　: 001
+'*  機能概要　: ユーザからのデータ削除時の処理
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2001/01/18 Ver 001 版数を001とする  by Yama。
+'************************************************************************
+
+	'HTML作成
+	%>
+	<BODY>
+	<CENTER>
+	<STRONG><FONT color=red>ユーザによりデータが削除されています。<BR>
+	検索をやり直してください。</FONT></STRONG>
+	<P>
+	</CENTER>
+	</BODY>
+	</HTML>
+	<%
+end sub
+%>
+
+<%
+Sub asErrorHTML()
+'************************************************************************
+'*  関数名　　: asErrorHTML 
+'*  版数　　　: 001
+'*  機能概要　: Dbエラー時のHTML文作成
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2001/01/18 Ver 001 版数を001とする  by Yama。
+'*  更新履歴　: 2008/11/28 Ver 8.11.5 引数apstrTenpoFlgの追加 by 北原
+'************************************************************************
+
+	'HTML作成
+	%>
+	<body>
+	<center>
+	<strong><font color="red">データベースエラー(管理者に問い合わせてください)</font></strong>
+	</center>
+	</body>
+	</html>
+	<%
+end sub
+%>
+
+<%
+Sub asEditBack()
+%>
+		<FORM action="body.asp?selTenpo=<%=Request.QueryString("selTenpo")%>&apstrKigyo=<%=Request.QueryString("apstrKigyo")%>&apstrBaseDate=<%=Request.QueryString("apstrBaseDate")%>&apstrFunc=<%=Request.QueryString("apstrFunc")%>&apstrTenpoFlg=<%=Request.QueryString("apstrTenpoFlg")%>" method="post" name="beforedata" target="fraBody">
+		<INPUT type="hidden" name="hidKensakuHoukou" value=2>
+		<INPUT type="hidden" name="hidRcdNumber" value=<% = agintRcdNum %>>
+		<INPUT type="hidden" name="selHyoujiKensuList" value=<% = Request("selHyoujiKensuList") %>>
+		<INPUT type="hidden" name="txtFrom" value=<% = Request("txtFrom") %>>
+		<INPUT type="hidden" name="txtTo" value=<% = Request("txtTo") %>>
+		<INPUT type="hidden" name="txtKana" value=<% = Request("txtKana") %>>
+		</FORM>
+<%
+End Sub
+%>
+
+<%
+Sub asEditNext()
+%>
+		<FORM action="body.asp?selTenpo=<%=Request.QueryString("selTenpo")%>&apstrKigyo=<%=Request.QueryString("apstrKigyo")%>&apstrBaseDate=<%=Request.QueryString("apstrBaseDate")%>&apstrFunc=<%=Request.QueryString("apstrFunc")%>&apstrTenpoFlg=<%=Request.QueryString("apstrTenpoFlg")%>" method="post" name="nextdata" target="fraBody">
+		<INPUT type="hidden" name="hidKensakuHoukou" value=1>
+		<INPUT type="hidden" name="hidRcdNumber" value=<% = agintRcdNum %>>
+		<INPUT type="hidden" name="selHyoujiKensuList" value=<% = Request("selHyoujiKensuList") %>>
+		<INPUT type="hidden" name="txtFrom" value=<% = Request("txtFrom") %>>
+		<INPUT type="hidden" name="txtTo" value=<% = Request("txtTo") %>>
+		<INPUT type="hidden" name="txtKana" value=<% = Request("txtKana") %>>
+		</FORM>
+<%
+End Sub
+%>

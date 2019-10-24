@@ -1,0 +1,48 @@
+CREATE TABLE [*MyAppID*_EB004ItemDef] (
+
+	[ID] [char] (6) NULL ,
+
+	[ItemId] [char] (50) NULL ,
+
+	[ItemName] [char] (200) NULL ,
+
+	[HTML] [char] (20) NULL ,
+
+	[ItemType] [char] (20) NULL ,
+
+	[ItemLength] [int] NULL ,
+
+	[Seq] [int] NULL ,
+
+	[NamePosition] [int] NULL ,
+
+	[Hisuu] [int] NULL ,
+
+	[Kouho] [int] NULL ,
+
+	[KouhoTable] [char] (50) NULL ,
+
+	[KouhoItem] [char] (50) NULL ,
+
+	[KouhoValue] [char] (50) NULL ,
+
+	[KouhoID] [char] (50) NULL ,
+
+	[Image] [char] (3) NULL ,
+
+	[SysDate] [int] NULL ,
+
+	[ItemGroup] [char] (50) NULL ,
+
+	[InitValue] [char] (100) NULL,
+
+	[LenMin] [char] (100) NULL,
+
+	[LenMax] [char] (100) NULL,
+
+	[TypeName] [char] (20) NULL
+
+) ON [PRIMARY]
+
+GO
+

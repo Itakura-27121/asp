@@ -1,0 +1,17 @@
+<div style="width:800px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「伝票単価制御区分」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		仕入先で申請中の単価（未承認）での伝票登録を許可するかどうか設定します。<br>
+        　未承認単価を許可しない：承認済みの単価での伝票登録のみ許可します。<br>
+        　未承認単価を許可する：食材マスタに登録がある未承認の単価での伝票登録を許可します。（初期値）
+	</div>
+</div>

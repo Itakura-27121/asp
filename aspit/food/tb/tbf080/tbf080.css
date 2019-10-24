@@ -1,0 +1,31 @@
+/************************************************************************
+'*	ファイル名		: tbf080.css
+'*	版数			: 001
+'*	機能概要		: 勤怠締固有スタイルシート
+'*	備考			:
+'*	更新履歴		: Rev 11.12.14 新規作成 by 高木
+'************************************************************************/
+/*
+ 締解除マーク
+*/
+.kaizyo_Mark {
+	margin-left: 10px;
+	color: red;
+	background-color: transparent;
+	font-size: 11pt;
+	font-weight: bold;
+	border: 5px #FF0000 double;
+	text-align: center;
+}
+
+/* **********************************************************************
+ セル属性クラス
+	cell_field_tbf080  : 明細フィールド値項目(対象店舗用）
+*/
+.cell_field_tbf080 {
+	padding: 0px 0px 0px 0px;
+	height: 28px;
+	vertical-align: middle;
+}
+
+

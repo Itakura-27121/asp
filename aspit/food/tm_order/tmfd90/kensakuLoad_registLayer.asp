@@ -1,0 +1,1944 @@
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<%
+Response.Charset = "Shift_JIS"
+'************************************************************************
+' INCLUDE (include_ajax.aspと個別INCLUDEを記載すること)
+'************************************************************************
+%>
+<!--#INCLUDE FILE="../tmfd90/include_ajax.asp"-->
+<%
+Response.Clear()
+'************************************************************************
+'*  ファイル名  : kensakuLoad_registLayer.asp
+'*  機能概要    : 取引設定レイヤのajax処理
+'*  備考        : 
+'*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) by 田原
+'************************************************************************
+    Dim apBlnUseNewJyuhacchuFlg
+    '--------------------------------------------------------
+    ' セッションチェック
+    '--------------------------------------------------------
+    If Not cfValidateSessionConnection() Then
+        Err.Raise 9999, , "Session Timeout"
+    End If
+    
+    '--------------------------------------------------------
+    ' POSTされた値を取得
+    '--------------------------------------------------------
+    Set apRequestDataMap = New RequestDataMap
+    agstrLogName                     = apRequestDataMap.GetStr("strLogName")
+    apstrWorkCreateDate              = apRequestDataMap.GetStrNullToDefault("strWorkCreateDate", cfSetDatetime())
+    aplngSelectedKigyoCode           = apRequestDataMap.GetStr("lngKigyoCode")
+    aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
+    
+    
+    '--------------------------------------------------
+    ' メイン処理
+    '--------------------------------------------------
+    'DB接続
+    If cfConnectDatabase Then
+
+        'メイン処理呼び出し
+        Call asAjaxSearchMain()
+        
+        'DB接続解除
+        Call cfCloseDatabase
+    Else
+        'DB接続エラー
+        aplngResultCode = G_CON_RESULT_CODE_NG
+    End If
+    
+    
+    '--------------------------------------------------------
+    ' 返却データ作成
+    '--------------------------------------------------------
+    Response.Clear()
+    Response.ContentType = "text/html"
+    Response.Charset = "Shift_JIS"
+    If aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL Then
+        Call asCreateHtml_KigyoSettingSearch()
+    Else
+        Call asCreateHtml_KigyoSettingSearch_Error()
+    End If
+    Set apRequestDataMap = Nothing
+    
+Sub asAjaxSearchMain()
+'************************************************************************
+'*  関数名      : Sub asAjaxSearchMain()
+'*  機能概要    : 取引設定検索処理
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'************************************************************************
+    
+    '--------------------------------------------------------
+    ' 選択企業が新受発注を利用しているか
+    '--------------------------------------------------------
+    If Not afGetNewJyuHacchuFlg() Then
+        Exit Sub
+    End If
+
+    '--------------------------------------------------------
+    ' WM_取引設定_営業所情報_一時保存の削除
+    '--------------------------------------------------------
+    If Not afDeleteTempSave_EigyoshoInfoSetting() Then
+        Exit Sub
+    End If
+        
+    '--------------------------------------------------------
+    ' WM_取引設定_FTP出荷ﾃﾞｰﾀ営業所設定_一時保存の削除
+    '--------------------------------------------------------
+    If Not afDeleteTempSave_EigyoshoSetting() Then
+        Exit Sub
+    End If
+
+    '--------------------------------------------------------
+    ' 取引設定用データを取得
+    '--------------------------------------------------------
+    If Not afGetKigyoSettingData() Then
+        Exit Sub
+    End If
+    If apstrSourceId = "" And apMeisaiDBResult.RecordCnt = 0 Then
+    
+        aplngResultCode = G_CON_RESULT_CODE_NO_DATA
+    End If    
+    
+End Sub
+
+Function afGetNewJyuHacchuFlg()
+'************************************************************************
+'*  関数名      : Function afGetNewJyuHacchuFlg
+'*  機能概要    : 選択企業が新受発注を利用しているか
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+    
+    afGetNewJyuHacchuFlg = False
+    apBlnUseNewJyuhacchuFlg = False
+    Set xParameterList = New ParameterList
+    
+    'SQL文(表示用リスト取得)
+    xSql = ""
+    xSql = xSql & " SELECT  "
+    xSql = xSql & "     M_発注ｺﾝﾄﾛｰﾙ.企業CD "                                          '0
+    xSql = xSql & " FROM "
+    xSql = xSql & "     M_発注ｺﾝﾄﾛｰﾙ "
+    xSql = xSql & " WHERE "
+    xSql = xSql & "     M_発注ｺﾝﾄﾛｰﾙ.企業CD = ? "
+    Call xParameterList.AddNumeric(aplngSelectedKigyoCode, 8, 0)    '企業CD, numeric(8, 0)
+    
+    Set apMeisaiDBResult = cfIsExistData(xSql, xParameterList, "afGetNewJyuHacchuFlg(kensakuLoad_registLayser.asp)")
+    Select Case apMeisaiDBResult.DetailCode
+    Case SQL_SUCCESS
+        apBlnUseNewJyuhacchuFlg = true
+    Case SQL_DATA_NONE
+        apBlnUseNewJyuhacchuFlg = false
+    Case Else
+        'SQL_NG
+        If apMeisaiDBResult.IsSystemRetryPossible() Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
+    
+    afGetNewJyuHacchuFlg = true
+    
+End Function
+
+Function afDeleteTempSave_EigyoshoInfoSetting()
+'************************************************************************
+'*  関数名      : Function afDeleteTempSave_EigyoshoInfoSetting
+'*  機能概要    : WM_取引設定_営業所情報_一時保存の削除
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+    
+    afDeleteTempSave_EigyoshoInfoSetting = False
+    
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "DELETE FROM WM_取引設定_営業所情報_一時保存 "
+    xSql = xSql & " WHERE SESSIONID = ?"
+    xSql = xSql & " AND 作成日時 <= ?"
+    xSql = xSql & " AND サーバー名 = ?"
+    xSql = xSql & " AND 仕入先CD = ?"
+    xSql = xSql & " AND 企業CD = ?"
+    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバー名, varchar(20)
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)    '仕入先CD, numeric(8, 0)
+    Call xParameterList.AddNumeric(aplngSelectedKigyoCode, 8, 0)    '企業CD, numeric(8, 0)
+
+    'DELETE実行
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afDeleteTempSave_EigyoshoInfoSetting(kensakuLoad_registLayser.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        afDeleteTempSave_EigyoshoInfoSetting = True
+    Case Else
+        'SQL_NG
+        afDeleteTempSave_EigyoshoInfoSetting = False
+        If xDBResult.IsSystemRetryPossible() Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = G_CON_RESULT_CODE_NG
+        End If
+    End Select
+    Set xParameterList = Nothing
+    
+End Function
+
+Function afDeleteTempSave_EigyoshoSetting()
+'************************************************************************
+'*  関数名      : Function afDeleteTempSave_EigyoshoSetting
+'*  機能概要    : WM_取引設定_FTP出荷ﾃﾞｰﾀ営業所設定_一時保存の削除
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+    
+    afDeleteTempSave_EigyoshoSetting = False
+    
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "DELETE FROM WM_取引設定_FTP出荷ﾃﾞｰﾀ営業所設定_一時保存 "
+    xSql = xSql & " WHERE SESSIONID = ?"
+    xSql = xSql & " AND 作成日時 <= ?"
+    xSql = xSql & " AND サーバー名 = ?"
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名, varchar(20)
+    
+    'DELETE実行
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afDeleteTempSave_EigyoshoSetting(kensakuLoad_registLayser.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        afDeleteTempSave_EigyoshoSetting = True
+    Case Else
+        'SQL_NG
+        afDeleteTempSave_EigyoshoSetting = False
+        If xDBResult.IsSystemRetryPossible() Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = G_CON_RESULT_CODE_NG
+        End If
+    End Select
+    Set xParameterList = Nothing
+    
+End Function
+
+
+Function afGetKigyoSettingData()
+'************************************************************************
+'*  関数名      : Function afGetKigyoSettingData
+'*  機能概要    : 取引設定用データを取得
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) 代表消費税率区分,消費税計算方法切替月度,消費税計算方法区分,適格請求書発行事業者登録番号出力区分追加 by田原
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+    
+    afGetKigyoSettingData = False
+    Set xParameterList = New ParameterList
+    
+    'SQL文(表示用リスト取得)
+    xSql = ""
+    xSql = xSql & " SELECT  "
+    ' ------------------取引設定情報
+    xSql = xSql & "      M_企業.企業名称 "                                          '0
+    xSql = xSql & "     ,M_企業.企業CD "                                            '1
+    xSql = xSql & "     ,M_企業.企業略称 "                                          '2
+    xSql = xSql & "     ,ISNULL(M_取引設定.自動出荷区分, 0) AS 自動出荷区分 "       '3
+    xSql = xSql & "     ,CASE M_企業仕入先.検品制御区分 "           
+    xSql = xSql & "          WHEN 0 THEN '無し' "
+    xSql = xSql & "          WHEN 1 THEN '未出荷時は検品不可' "
+    xSql = xSql & "          ELSE ''  "
+    xSql = xSql & "          END AS 検品制御区分 "                                  '4
+    xSql = xSql & "     ,ISNULL(M_企業仕入先.伝票制御区分, 0) 伝票制御区分 "        '5
+    xSql = xSql & "     ,CASE M_企業仕入先.相場品使用区分 "
+    xSql = xSql & "          WHEN 0 THEN '使用不可' "
+    xSql = xSql & "          WHEN 1 THEN '使用可' "
+    xSql = xSql & "          ELSE ''  "
+    xSql = xSql & "          END AS 相場品使用区分 "                 '6
+    xSql = xSql & "     ,ISNULL(M_取引設定.卸在庫管理使用区分, 0) AS 卸在庫管理使用区分 "                             '7
+    xSql = xSql & "     ,ISNULL(M_取引設定.FTP出荷ﾃﾞｰﾀ更新区分, 0) AS FTP出荷ﾃﾞｰﾀ更新区分 "                           '8
+    xSql = xSql & "     ,ISNULL(M_取引設定.発注時ｺﾒﾝﾄ使用区分, 0) AS 発注時ｺﾒﾝﾄ使用区分 "                             '9
+    xSql = xSql & "     ,ISNULL(M_取引設定.発注ｺﾒﾝﾄﾒｰﾙ受信区分, 0) AS 発注ｺﾒﾝﾄﾒｰﾙ受信区分 "                           '10
+    xSql = xSql & "     ,ISNULL(M_取引設定.追加配送区分, 0) AS 追加配送区分 "                                         '11
+    xSql = xSql & "     ,ISNULL(M_取引設定.N価使用区分, 0) AS N価使用区分 "                                           '12
+    xSql = xSql & "     ,ISNULL(M_取引設定.企業営業所設定区分, 1) AS 企業営業所設定区分 "                             '13
+    xSql = xSql & "     ,ISNULL(M_取引設定.出荷ﾃﾞｰﾀ自動企業食材CD設定区分, 1) AS 出荷ﾃﾞｰﾀ自動企業食材CD設定区分 "     '14
+    xSql = xSql & "     ,CASE ISNULL(M_企業仕入先.締日,0) "
+    xSql = xSql & "          WHEN 0 THEN M_企業.締日 "
+    xSql = xSql & "          ELSE M_企業仕入先.締日 "
+    xSql = xSql & "          END AS 締日 "                           '15
+    xSql = xSql & "     ,CASE M_企業仕入先.残高管理区分 "
+    xSql = xSql & "          WHEN 0 THEN '残高管理しない' "
+    xSql = xSql & "          WHEN 1 THEN '残高管理する' "
+    xSql = xSql & "          ELSE ''  "
+    xSql = xSql & "          END AS 残高管理区分 "                   '16 
+    xSql = xSql & "     ,CASE (CASE WHEN M_企業仕入先.支払ｻｲﾄ IS NULL THEN M_企業.支払ｻｲﾄ ELSE M_企業仕入先.支払ｻｲﾄ END) "
+    xSql = xSql & "          WHEN 0 THEN '当月' "
+    xSql = xSql & "          WHEN 1 THEN '翌月' "
+    xSql = xSql & "          WHEN 2 THEN '翌々月' "
+    xSql = xSql & "          ELSE CONVERT(varchar,(CASE WHEN M_企業仕入先.支払ｻｲﾄ IS NULL THEN M_企業.支払ｻｲﾄ ELSE M_企業仕入先.支払ｻｲﾄ END)) + 'ヶ月後'  "
+    xSql = xSql & "          END AS 支払ｻｲﾄ "                        '17
+    xSql = xSql & "     ,ISNULL(M_企業仕入先.支払区分,0) AS 支払区分"                        '18
+    xSql = xSql & "     ,CASE WHEN ISNULL(M_企業仕入先.支払日, 0) = 0 "
+    xSql = xSql & "          THEN M_企業.支払日  "
+    xSql = xSql & "          ELSE M_企業仕入先.支払日 "
+    xSql = xSql & "          END AS 支払日 "                         '19
+    xSql = xSql & "     ,CASE (CASE WHEN M_企業仕入先.支払方法 IS NULL THEN M_企業.支払方法 ELSE M_企業仕入先.支払方法 END) "
+    xSql = xSql & "          WHEN 0 THEN '振込' "
+    xSql = xSql & "          WHEN 1 THEN '現金' "
+    xSql = xSql & "          WHEN 2 THEN '小切手' "
+    xSql = xSql & "          WHEN 3 THEN '手形' "
+    xSql = xSql & "          WHEN 4 THEN '相殺' "
+    xSql = xSql & "          ELSE '' "
+    xSql = xSql & "          END AS 支払方法 "                       '20
+    xSql = xSql & "     ,CASE (CASE WHEN M_企業仕入先.消費税計算区分 IS NULL THEN M_企業.消費税計算区分 ELSE M_企業仕入先.消費税計算区分 END) "
+    xSql = xSql & "          WHEN 0 THEN '企業請求単位' "
+    xSql = xSql & "          WHEN 1 THEN '伝票単位' "
+    xSql = xSql & "          WHEN 2 THEN '店舗請求単位' "
+    xSql = xSql & "          WHEN 3 THEN '部門請求単位' "
+    xSql = xSql & "          ELSE '' "
+    xSql = xSql & "          END AS 消費税計算区分 "                 '21  
+    xSql = xSql & "     ,CASE (CASE WHEN M_企業仕入先.消費税区分 IS NULL THEN M_企業.消費税区分 ELSE M_企業仕入先.消費税区分 END) "
+    xSql = xSql & "          WHEN 0 THEN '外税' "
+    xSql = xSql & "          WHEN 1 THEN '内税' "
+    xSql = xSql & "          WHEN 2 THEN '非課税' "
+    xSql = xSql & "          ELSE '' "
+    xSql = xSql & "          END AS 消費税区分 "                     '22
+    xSql = xSql & "     ,CASE (CASE WHEN M_企業仕入先.消費税端数桁数 IS NULL THEN M_企業.消費税端数桁数 ELSE M_企業仕入先.消費税端数桁数 END) "
+    xSql = xSql & "          WHEN 1 THEN '1円' "
+    xSql = xSql & "          WHEN 2 THEN '10円' "
+    xSql = xSql & "          WHEN 3 THEN '100円' "
+    xSql = xSql & "          ELSE '' "
+    xSql = xSql & "          END AS 消費税端数桁数 "                 '23
+    xSql = xSql & "     ,CASE (CASE WHEN M_企業仕入先.消費税端数処理区分 IS NULL THEN M_企業.消費税端数処理区分 ELSE M_企業仕入先.消費税端数処理区分 END) "
+    xSql = xSql & "          WHEN 0 THEN '切り捨て' "
+    xSql = xSql & "          WHEN 1 THEN '四捨五入' "
+    xSql = xSql & "          WHEN 2 THEN '切り上げ' "
+    xSql = xSql & "          ELSE '' "
+    xSql = xSql & "          END AS 消費税端数処理区分 "             '24
+    ' ------------------請求先情報
+    xSql = xSql & "     ,ISNULL(M_取引設定.企業表示区分, 1) AS 企業名表示区分 "                               '25
+    xSql = xSql & "     ,ISNULL(M_取引設定.企業表示名称, M_企業.企業名称) AS 表示企業名称 "                   '26
+    xSql = xSql & "     ,M_企業.企業名称 AS 表示企業名称_ﾏｽﾀ "                                                '27
+    xSql = xSql & "     ,ISNULL(M_取引設定.企業所在地表示区分, 0) AS 請求先住所表示区分 "                     '28
+    xSql = xSql & "     ,ISNULL(M_取引設定.請求先所在地郵便番号, M_企業.所在地郵便番号) AS 請求先郵便番号 "   '29
+    xSql = xSql & "     ,ISNULL(M_取引設定.請求先所在地1, M_企業.所在地1) AS 請求先所在地1 "                  '30
+    xSql = xSql & "     ,ISNULL(M_取引設定.請求先所在地2, M_企業.所在地2) AS 請求先所在地2 "                  '31
+    xSql = xSql & "     ,M_企業.所在地郵便番号 AS 請求先郵便番号_ﾏｽﾀ "                                        '32
+    xSql = xSql & "     ,M_企業.所在地1 AS 請求先所在地1_ﾏｽﾀ "                                                '33
+    xSql = xSql & "     ,M_企業.所在地2 AS 請求先所在地2_ﾏｽﾀ "                                                '34
+    xSql = xSql & "     ,ISNULL(M_取引設定.FCｵｰﾅｰ企業名称表示区分, 0) AS FCオーナー名表示設定 "               '35
+    ' ------------------請求元情報
+    xSql = xSql & "     ,ISNULL(M_取引設定.自社表示区分, 1) AS 自社名表示区分 "                                        '36
+    xSql = xSql & "     ,ISNULL(M_取引設定.自社表示名称, M_仕入先.仕入先名称) AS 表示自社名称 "                        '37
+    xSql = xSql & "     ,M_仕入先.仕入先名称 AS 表示自社名称_ﾏｽﾀ "                                                     '38
+    xSql = xSql & "     ,ISNULL(M_取引設定.自社所在地表示区分, 0) AS 請求元住所表示区分 "                              '39
+    xSql = xSql & "     ,ISNULL(M_取引設定.請求元所在地郵便番号, M_仕入先.所在地郵便番号) AS 請求元郵便番号 "          '40
+    xSql = xSql & "     ,ISNULL(M_取引設定.請求元所在地1, M_仕入先.所在地1) AS 請求元所在地1 "                         '41
+    xSql = xSql & "     ,ISNULL(M_取引設定.請求元所在地2, M_仕入先.所在地2) AS 請求元所在地2 "                         '42
+    xSql = xSql & "     ,ISNULL(M_取引設定.請求元電話番号, M_仕入先.電話番号) AS 請求元電話番号 "                      '43
+    xSql = xSql & "     ,ISNULL(M_取引設定.請求元FAX番号, M_仕入先.FAX番号) AS 請求元FAX番号 "                         '44
+    xSql = xSql & "     ,M_仕入先.所在地郵便番号 AS 請求元郵便番号_ﾏｽﾀ "                                               '45
+    xSql = xSql & "     ,M_仕入先.所在地1 AS 請求元所在地1_ﾏｽﾀ "                                                       '46
+    xSql = xSql & "     ,M_仕入先.所在地2 AS 請求元所在地2_ﾏｽﾀ "                                                       '47
+    xSql = xSql & "     ,M_仕入先.電話番号 AS 請求元電話番号_ﾏｽﾀ "                                                     '48
+    xSql = xSql & "     ,M_仕入先.FAX番号 AS 請求元FAX番号_ﾏｽﾀ "                                                       '49
+    xSql = xSql & "     ,ISNULL(M_取引設定.自社振込先表示区分, 0) AS 振込先情報表示設定 "                              '50
+    xSql = xSql & "     ,ISNULL(M_取引設定.請求元取引銀行CD, M_仕入先.取引銀行CD) AS 請求元取引銀行CD "                '51
+    xSql = xSql & "     ,ISNULL(M_取引設定.請求元取引銀行支店CD, M_仕入先.取引銀行支店CD) AS 請求元取引銀行支店CD "    '52
+    xSql = xSql & "     ,ISNULL(M_取引設定.請求元預金種別, M_仕入先.預金種別) AS 請求元預金種別 "                      '53
+    xSql = xSql & "     ,ISNULL(M_取引設定.請求元口座番号, M_仕入先.口座番号) AS 請求元口座番号 "                      '54
+    xSql = xSql & "     ,ISNULL(M_取引設定.請求元口座名, M_仕入先.口座名) AS 請求元口座名 "                            '55
+    xSql = xSql & "     ,M_仕入先.取引銀行CD AS 請求元取引銀行CD_ﾏｽﾀ "                                                 '56
+    xSql = xSql & "     ,M_銀行.銀行名 AS 請求元取引銀行名_ﾏｽﾀ "                                                       '57
+    xSql = xSql & "     ,M_仕入先.取引銀行支店CD AS 請求元取引銀行支店CD_ﾏｽﾀ "                                         '58
+    xSql = xSql & "     ,M_銀行支店.支店名 AS 請求元取引銀行支店名_ﾏｽﾀ "                                               '59
+    xSql = xSql & "     ,M_仕入先.預金種別 AS 請求元預金種別_ﾏｽﾀ "                                                     '60
+    xSql = xSql & "     ,M_仕入先.口座番号 AS 請求元口座番号_ﾏｽﾀ "                                                     '61
+    xSql = xSql & "     ,M_仕入先.口座名 AS 請求元口座名_ﾏｽﾀ "                                                         '62
+    xSql = xSql & "     ,ISNULL(M_取引設定.営業所指定出力時設定区分,0) AS 営業所指定出力時設定 "                       '63
+    xSql = xSql & "     ,CASE WHEN M_取引設定.企業CD IS NULL THEN 0 ELSE 1 END AS 選択企業の取引設定ﾏｽﾀの有無 "        '64
+    ' ------------------請求先情報_表示制御用
+    xSql = xSql & "     ,CASE WHEN ISNULL(M_取引設定.企業表示名称, '') = '' THEN 1 ELSE 0 END AS 表示企業名称ﾏｽﾀ表示ﾌﾗｸﾞ "                  '65
+    xSql = xSql & "     ,CASE WHEN ISNULL(M_取引設定.請求先所在地郵便番号, '') = '' THEN 1 ELSE 0 END AS 請求先所在地ﾏｽﾀ表示ﾌﾗｸﾞ "          '66
+    ' ------------------請求元情報_表示制御用
+    xSql = xSql & "     ,CASE WHEN ISNULL(M_取引設定.自社表示名称, '') = '' THEN 1 ELSE 0 END AS 自社表示名称ﾏｽﾀ表示ﾌﾗｸﾞ "                  '67
+    xSql = xSql & "     ,CASE WHEN ISNULL(M_取引設定.請求元所在地郵便番号, '') = '' THEN 1 ELSE 0 END AS 請求元所在地ﾏｽﾀ表示ﾌﾗｸﾞ "          '68
+    xSql = xSql & "     ,CASE WHEN ISNULL(M_取引設定.請求元取引銀行CD, 0) = 0 THEN 1 ELSE 0 END AS 請求元取引銀行ﾏｽﾀ表示ﾌﾗｸﾞ "            '69
+    ' ---軽減税率対応分
+    xSql = xSql & "     ,ISNULL(M_取引設定.消費税率区分, ?) AS 代表消費税率区分 "                                                         '70
+    Call xParameterList.AddNumeric(P_CON_KIGYO_SETTING_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_BASE_CONFORM, 1, 0)
+    xSql = xSql & "     ,CONCAT(LEFT(M_企業仕入先.消費税計算方法切替月度, 4),'年',RIGHT(M_企業仕入先.消費税計算方法切替月度, 2),'月度') " '71
+    xSql = xSql & "         AS 消費税計算方法切替月度 "
+    xSql = xSql & "     ,CASE WHEN M_企業仕入先.消費税計算方法区分 = 1 THEN '税抜金額の積上げ' "
+    xSql = xSql & "           WHEN M_企業仕入先.消費税計算方法区分 = 2 THEN '税込金額の積上げ' "
+    xSql = xSql & "           ELSE '' "
+    xSql = xSql & "     END AS 消費税計算方法区分 "                                                                     '72
+    xSql = xSql & "     ,CASE WHEN M_企業仕入先.適格請求書発行事業者登録番号出力区分 = 0 THEN '出力しない' "
+    xSql = xSql & "           WHEN M_企業仕入先.適格請求書発行事業者登録番号出力区分 = 1 THEN '請求書に出力' "
+    xSql = xSql & "           WHEN M_企業仕入先.適格請求書発行事業者登録番号出力区分 = 2 THEN '支払通知書に出力' "
+    xSql = xSql & "           WHEN M_企業仕入先.適格請求書発行事業者登録番号出力区分 = 3 THEN '納品明細書に出力' "
+    xSql = xSql & "           ELSE '' "
+    xSql = xSql & "     END AS 適格請求書発行事業者登録番号出力区分 "                                                                     '73
+    xSql = xSql & " FROM "
+    xSql = xSql & "     M_企業 "
+    xSql = xSql & " LEFT JOIN "
+    xSql = xSql & "     M_企業仕入先 "
+    xSql = xSql & " ON "
+    xSql = xSql & "     M_企業仕入先.企業CD = M_企業.企業CD "
+    xSql = xSql & " AND M_企業仕入先.仕入先CD = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)    '仕入先CD, numeric(8, 0)
+    xSql = xSql & " INNER JOIN "
+    xSql = xSql & "     M_仕入先 "
+    xSql = xSql & " ON "
+    xSql = xSql & "     M_仕入先.仕入先CD = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)    '仕入先CD, numeric(8, 0)
+    xSql = xSql & " LEFT JOIN "
+    xSql = xSql & "     M_取引設定 "
+    xSql = xSql & " ON "
+    xSql = xSql & "     M_取引設定.企業CD = M_企業.企業CD "
+    xSql = xSql & " AND M_取引設定.仕入先CD = M_仕入先.仕入先CD "
+    xSql = xSql & " LEFT JOIN "
+    xSql = xSql & "     M_銀行 "
+    xSql = xSql & " ON "
+    xSql = xSql & "     M_銀行.銀行CD = M_仕入先.取引銀行CD "
+    xSql = xSql & " LEFT JOIN "
+    xSql = xSql & "     M_銀行支店 "
+    xSql = xSql & " ON "
+    xSql = xSql & "     M_銀行支店.銀行CD = M_仕入先.取引銀行CD "
+    xSql = xSql & " AND M_銀行支店.銀行支店CD = M_仕入先.取引銀行支店CD "
+    xSql = xSql & " WHERE "
+    xSql = xSql & "     M_企業.企業CD = ? "
+    Call xParameterList.AddNumeric(aplngSelectedKigyoCode, 8, 0)    '企業CD, numeric(8, 0)
+
+    Set apMeisaiDBResult = cfSelectArrayData(xSql, xParameterList, "afGetKigyoSettingData(kensakuLoad_registLayser.asp)")
+    
+    Select Case apMeisaiDBResult.Code
+    Case SQL_SUCCESS
+    Case SQL_DATA_NONE
+        aplngResultCode = G_CON_RESULT_CODE_NG
+        Set xParameterList = Nothing
+        Exit Function
+    Case Else
+        'SQL_NG
+        If apMeisaiDBResult.IsSystemRetryPossible() Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
+    
+    afGetKigyoSettingData = True
+    
+End Function
+%>
+
+<%
+Sub asCreateHtml_KigyoSettingSearch()
+'************************************************************************
+'*  関数名      : Sub asCreateHtml_KigyoSettingSearch()
+'*  機能概要    : 検索処理結果HTMLを出力する
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) 代表消費税率区分,消費税計算方法切替月度,消費税計算方法区分,適格請求書発行事業者登録番号出力区分追加 by田原
+'************************************************************************
+    Dim xMessageHacchuKbn
+    Dim xMessageHacchuKbnBody1
+    Dim xMessageHacchuKbnBody21
+    Dim xMessageHacchuKbnBody22
+    Dim xMessageHacchuKbnBody31
+    Dim xMessageHacchuKbnBody32
+
+    Dim xSakiNameInput
+    Dim xSakiZipCodeInput
+    Dim xSakiAddress1Input
+    Dim xSakiAddress2Input
+    Dim xMotoNameInput
+    Dim xMotoZipCodeInput
+    Dim xMotoAddress1Input
+    Dim xMotoAddress2Input
+    Dim xMotoTelInput
+    Dim xMotoFaxInput
+
+    Dim xMotoBankCodeInput
+    Dim xMotoBankBranchCodeInput
+    Dim xMotoYokinTypeInput
+    Dim xMotoBankAccountNumberInput
+    Dim xMotoBankAccountNameInput
+
+    Select Case Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_DENPYO_SEIGYO_KBN,0))
+    Case P_CON_KIGYO_SETTING_DATA_DENPYO_SEIGYO_NON
+        xMessageHacchuKbn = "無し"
+        xMessageHacchuKbnBody1 = "買掛締実行以後、伝票訂正できません"
+        xMessageHacchuKbnBody21 = "買掛締実行以後、伝票訂正できません"
+        xMessageHacchuKbnBody22 = ""
+        xMessageHacchuKbnBody31 = "買掛締実行以後、伝票訂正できません"
+        xMessageHacchuKbnBody32 = ""
+    Case P_CON_KIGYO_SETTING_DATA_DENPYO_SEIGYO_ALWAYS
+        xMessageHacchuKbn = "発注分常時"
+        xMessageHacchuKbnBody1 = "常に伝票訂正(数量、金額)できません"
+        xMessageHacchuKbnBody21 = "買掛締実行以後、伝票訂正できません"
+        xMessageHacchuKbnBody22 = ""
+        xMessageHacchuKbnBody31 = "買掛締実行以後、伝票訂正できません"
+        xMessageHacchuKbnBody32 = ""
+    Case P_CON_KIGYO_SETTING_DATA_DENPYO_SEIGYO_SOHO_ALWAYS
+        xMessageHacchuKbn = "双方確定後（発注分常時）"
+        xMessageHacchuKbnBody1 = "常に伝票訂正(数量、金額)できません"
+        xMessageHacchuKbnBody21 = "出荷完了以後、伝票訂正できません"
+        xMessageHacchuKbnBody22 = "出荷確定時も違算が発生する内容での伝票確定できません"
+        xMessageHacchuKbnBody31 = "検品完了以後、伝票訂正できません"
+        xMessageHacchuKbnBody32 = "検品時も違算が発生する内容での伝票確定できません"
+    Case P_CON_KIGYO_SETTING_DATA_DENPYO_SEIGYO_SOHO
+        xMessageHacchuKbn = "双方確定後"
+        xMessageHacchuKbnBody1 = "出荷と検品が双方完了以後、伝票訂正できません"
+        xMessageHacchuKbnBody21 = "出荷完了以後、伝票訂正できません"
+        xMessageHacchuKbnBody22 = "出荷確定時も違算が発生する内容での伝票確定できません"
+        xMessageHacchuKbnBody31 = "検品完了以後、伝票訂正できません"
+        xMessageHacchuKbnBody32 = "検品時も違算が発生する内容での伝票確定できません"
+    End Select
+
+    IF apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_NAME,0) = "" Then
+        xSakiNameInput = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_NAME_MASTER,0)
+    Else
+        xSakiNameInput = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_NAME,0)
+    End If
+    IF apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_ZIPCODE,0) = "" Then
+        xSakiZipCodeInput = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_ZIPCODE_MASTER,0)
+    Else
+        xSakiZipCodeInput = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_ZIPCODE,0)
+    End If
+    IF apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_ZIPCODE,0) = "" Then
+        xSakiAddress1Input = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_ADDR1_MASTER,0)
+    Else
+        xSakiAddress1Input = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_ADDR1,0)
+    End If
+    IF apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_ZIPCODE,0) = "" Then
+        xSakiAddress2Input = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_ADDR2_MASTER,0)
+    Else
+        xSakiAddress2Input = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_ADDR2,0)
+    End If
+
+    IF apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_NAME,0) = "" Then
+        xMotoNameInput = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_NAME_MASTER,0)
+    Else
+        xMotoNameInput = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_NAME,0)
+    End If
+    IF apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ZIPCODE,0) = "" Then
+        xMotoZipCodeInput = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ZIPCODE_MASTER,0)
+    Else
+        xMotoZipCodeInput = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ZIPCODE,0)
+    End If
+    IF apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ZIPCODE,0) = "" Then
+        xMotoAddress1Input = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ADDR1_MASTER,0)
+    Else
+        xMotoAddress1Input = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ADDR1,0)
+    End If
+    IF apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ZIPCODE,0) = "" Then
+        xMotoAddress2Input = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ADDR2_MASTER,0)
+    Else
+        xMotoAddress2Input = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ADDR2,0)
+    End If
+    IF apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ZIPCODE,0) = "" Then
+        xMotoTelInput = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_TEL_MASTER,0)
+    Else
+        xMotoTelInput = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_TEL,0)
+    End If
+    IF apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ZIPCODE,0) = "" Then
+        xMotoFaxInput = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_FAX_MASTER,0)
+    Else
+        xMotoFaxInput = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_FAX,0)
+    End If
+
+    IF Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_CODE,0)) = P_CON_BANK_SELECT_NON Then
+        xMotoBankCodeInput = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_CODE_MASTER,0)
+    Else
+        xMotoBankCodeInput = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_CODE,0)
+    End If
+    IF Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_CODE,0)) = P_CON_BANK_SELECT_NON Then
+        xMotoBankBranchCodeInput = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_BRANCH_CODE_MASTER,0)
+    Else
+        xMotoBankBranchCodeInput = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_BRANCH_CODE,0)
+    End If
+    IF Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_CODE,0)) = P_CON_BANK_SELECT_NON Then
+        xMotoYokinTypeInput = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_YOKIN_TYPE_MASTER,0)
+    Else
+        xMotoYokinTypeInput = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_YOKIN_TYPE,0)
+    End If
+    IF Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_CODE,0)) = P_CON_BANK_SELECT_NON Then
+        xMotoBankAccountNumberInput = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_ACCOUNT_NUMBER_MASTER,0)
+    Else
+        xMotoBankAccountNumberInput = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_ACCOUNT_NUMBER,0)
+    End If
+    IF Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_CODE,0)) = P_CON_BANK_SELECT_NON Then
+        xMotoBankAccountNameInput = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_ACCOUNT_NAME_MASTER,0)
+    Else
+        xMotoBankAccountNameInput = apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_ACCOUNT_NAME,0)
+    End If
+
+%>
+<form id="frmKigyoSetting" name="frmKigyoSetting">
+	<div id="divShiiresakiName" style="margin-top:20px;margin-bottom:10px;">
+		<table>
+		<tr>
+            <td class="cell_header" width="720px">
+                <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_KIGYO_NAME,0)) %>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <img src="<% cwStr(G_CON_IMG_BTN_SUB_RESET) %>" name="imgReset_KigyoSetting" class="img_button right" style="margin: 10px 10px 0px 0px;"
+            alt="入力リセット" title="入力リセット" />
+            </td>
+		</tr>
+		</table>
+	</div>
+
+    <div style="width: 100%">
+
+    </div>
+
+    <%'--------- タブヘッダ部分 ---------- '%>
+	<div id="divTab">
+		<table width="150px" id="tab_Torihiki" class="tbl_TabHead" onClick="asChangeTab(<% cwStr(P_CON_TAB_TORIHIKI) %>);">
+		<tr>
+			<td class="cell_tab cell_tab_on cell_center cell_tab" id="cell_Torihiki" nowrap>取引設定情報</td>
+		</tr>
+		</table>
+		<table width="150px" id="tab_Seikyusaki" class="tbl_TabHead" onClick="asChangeTab(<% cwStr(P_CON_TAB_SEIKYUSAKI) %>);">
+		<tr>
+			<td class="cell_tab cell_tab_off cell_center cell_tab" id="cell_Seikyusaki" nowrap>請求先情報</td>
+		</tr>
+		</table>
+		<table width="150px" id="tab_Seikyumoto" class="tbl_TabHead" onClick="asChangeTab(<% cwStr(P_CON_TAB_SEIKYUMOTO) %>);">
+		<tr>
+			<td class="cell_tab cell_tab_off cell_center cell_tab" id="cell_Seikyumoto" nowrap>請求元情報</td>
+		</tr>
+		</table>
+		<table width="720px" style="clear:both;">
+		<tr>
+			<td style="height: 1px; background-color: #ff3333; font-size: 1pt;">&nbsp</td>
+		</tr>
+		</table>
+	</div>
+
+    <%'--------- 取引設定情報タブ ---------- '%>
+    <table width="100%" id="tbl_Torihiki" class="tbl_radius tbl_shadow tbl_border tbl_Tab">
+
+        <% Call asOutputRowByArrIndex("企業コード",P_CON_KIGYO_SETTING_DATA_INDEX_KIGYO_CODE) %>
+        <% Call asOutputRowByArrIndex("企業略称",P_CON_KIGYO_SETTING_DATA_INDEX_KIGYO_RYAKUSHO) %>
+
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_JidoSyukkaKbn')">
+                    自動出荷区分
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <label for="idJidoSyukkaKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_JIDO_SYUKKA_NON) %>">
+                    <input type="radio" name="idJidoSyukkaKbn"
+                        id="idJidoSyukkaKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_JIDO_SYUKKA_NON) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_JIDO_SYUKKA_NON) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_JIDO_SYUKKA_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_JIDO_SYUKKA_NON)) %>
+                        />自動出荷なし
+                </label>
+                <label for="idJidoSyukkaKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_JIDO_SYUKKA_ON) %>">
+                    <input type="radio" name="idJidoSyukkaKbn"
+                        id="idJidoSyukkaKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_JIDO_SYUKKA_ON) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_JIDO_SYUKKA_ON) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_JIDO_SYUKKA_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_JIDO_SYUKKA_ON)) %>
+                        />発注分
+                </label>
+                <label for="idJidoSyukkaKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_JIDO_SYUKKA_ALL) %>">
+                    <input type="radio" name="idJidoSyukkaKbn"
+                        id="idJidoSyukkaKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_JIDO_SYUKKA_ALL) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_JIDO_SYUKKA_ALL) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_JIDO_SYUKKA_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_JIDO_SYUKKA_ALL)) %>
+                        />全伝票
+                </label>
+                <input type="hidden" id="hidJidoSyukkaKbn" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_JIDO_SYUKKA_KBN,0)) %>" />
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_KenpinSeigyoKbn')">
+                    検品制御区分
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                    <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_KENPIN_SEIGYO_KBN,0)) %>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header" rowspan="2">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_DenpyoSeigyoKbn')">
+                    伝票制御区分
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                    <% cwStr(xMessageHacchuKbn) %>
+            </td>
+        </tr>
+        <tr>
+            <td class="" nowrap>
+                <table style="width:100.8%;margin:-1.5px -2px -2px -2px;">
+                    <tbody>
+                        <tr>
+                            <td class="cell_field" nowrap="">
+                                発注伝票
+                            </td>
+                            <td class="cell_field" style="width:360px;" nowrap="">
+                                <% cwStr(xMessageHacchuKbnBody1) %>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="cell_field" nowrap="">
+                                企業起票新規伝票
+                            </td>
+                            <td class="cell_field" nowrap="">
+                                <% cwStr(xMessageHacchuKbnBody21) %>
+                                <% If xMessageHacchuKbnBody22 <> "" Then %>
+                                    <br>
+                                    <% cwStr(xMessageHacchuKbnBody22) %>
+                                <% End If %>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="cell_field" nowrap="">
+                                仕入先起票新規伝票
+                            </td>
+                            <td class="cell_field" nowrap="">
+                                <% cwStr(xMessageHacchuKbnBody31) %>
+                                <% If xMessageHacchuKbnBody32 <> "" Then %>
+                                    <br>
+                                    <% cwStr(xMessageHacchuKbnBody32) %>
+                                <% End If %>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_SoubahinKbn')">
+                    相場品使用区分
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                    <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SOUBAHIN_KBN,0)) %>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_Oroshizaiko')">
+                    卸在庫管理使用区分
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <% If apblnIsAspit Then %>
+                <span class="input_kigyo_setting_oroshizaiko">
+                    <label for="idOroshizaikoKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>">
+                        <input type="radio" name="idOroshizaikoKbn"
+                            id="idOroshizaikoKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                            value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                            <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_OROSHIZAIKO_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)) %>
+                            />使用しない
+                    </label>
+                    <label for="idOroshizaikoKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>">
+                        <input type="radio" name="idOroshizaikoKbn"
+                            id="idOroshizaikoKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                            value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                            <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_OROSHIZAIKO_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON)) %>
+                            />使用する
+                    </label>
+                    <input type="hidden" id="hidOroshizaikoKbn" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_OROSHIZAIKO_KBN,0)) %>" />
+                </span>
+                <% Else %>
+                <span class="lbl_kigyo_setting_oroshizaiko">
+                    <% If CLng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_OROSHIZAIKO_KBN,0)) = P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON Then %>
+                        使用する
+                    <% Else %>
+                        使用しない
+                    <% End If %>
+                    <input type="hidden" id="hidOroshizaikoKbn" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_OROSHIZAIKO_KBN,0)) %>" />
+                </span>
+                <% End If %>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_FTPDataKbn')">
+                    ＦＴＰ出荷データ更新区分
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <label for="idFtpDataKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_FTP_JISYA) %>">
+                    <input type="radio" name="idFtpDataKbn"
+                        id="idFtpDataKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_FTP_JISYA) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_FTP_JISYA) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_FTP_SYUKKA_DATA_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_FTP_JISYA)) %>
+                        />自社の単価を使用(ASPIT上の単価とのチェック有)
+                </label>
+                <label for="idFtpDataKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_FTP_ASPIT) %>">
+                    <input type="radio" name="idFtpDataKbn"
+                        id="idFtpDataKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_FTP_ASPIT) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_FTP_ASPIT) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_FTP_SYUKKA_DATA_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_FTP_ASPIT)) %>
+                        />ASPIT上の単価を使用
+                </label>
+                
+                    <img src="<% cwStr(G_CON_IMG_BTN_EIGYOSHO_SETTING_GRAY) %>" name="imgKigyoSettingEigyoshoSettingGray" class="img_button" alt="営業所設定" title="営業所設定" 
+                        disabled="true" style="vertical-align: middle;cursor:default;
+                        <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_FTP_SYUKKA_DATA_KBN,0)) = P_CON_KIGYO_SETTING_DATA_VALUE_FTP_ASPIT Then %>
+                        display:none;
+                        <% End If %>
+                        ">
+                    <img src="<% cwStr(G_CON_IMG_BTN_EIGYOSHO_SETTING) %>" name="imgKigyoSettingEigyoshoSetting" class="img_button" alt="営業所設定" title="営業所設定"
+                        style="vertical-align: middle;
+                        <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_FTP_SYUKKA_DATA_KBN,0)) = P_CON_KIGYO_SETTING_DATA_VALUE_FTP_JISYA Then %>
+                        display:none;
+                        <% End If %>
+                        ">
+
+                <input type="hidden" id="hidFtpDataKbn" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_FTP_SYUKKA_DATA_KBN,0)) %>" />
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_HacchuCommentKbn')">
+                    発注時コメント使用区分
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <label for="idHacchuCommentKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>">
+                    <input type="radio" name="idHacchuCommentKbn"
+                        id="idHacchuCommentKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_HACCHU_COMMENT_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)) %>
+                        />使用しない
+                </label>
+                <label for="idHacchuCommentKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>">
+                    <input type="radio" name="idHacchuCommentKbn"
+                        id="idHacchuCommentKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_HACCHU_COMMENT_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON)) %>
+                        />使用する
+                </label>
+                <input type="hidden" id="hidHacchuCommentKbn" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_HACCHU_COMMENT_KBN,0)) %>" />
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_HacchuCommentMail')">
+                    発注コメントメール受信区分
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <label for="idHacchuMailKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>">
+                    <input type="radio" name="idHacchuMailKbn"
+                        id="idHacchuMailKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_HACCHU_COMMENT_MAIL_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)) %>
+                        />受信しない
+                </label>
+                <label for="idHacchuMailKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>">
+                    <input type="radio" name="idHacchuMailKbn"
+                        id="idHacchuMailKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_HACCHU_COMMENT_MAIL_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON)) %>
+                        />受信する
+                </label>
+                <input type="hidden" id="hidHacchuMailKbn" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_HACCHU_COMMENT_MAIL_KBN,0)) %>" />
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_TsuikaHaisoKbn')">
+                    追加配送区分
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <label for="idTsuikaHaisoKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>">
+                    <input type="radio" name="idTsuikaHaisoKbn"
+                        id="idTsuikaHaisoKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TSUIKA_HAISO_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)) %>
+                        <% If apBlnUseNewJyuhacchuFlg = false Then%>
+                            disabled="true"
+                        <% End If %>
+                        />使用しない
+                </label>
+                <label for="idTsuikaHaisoKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>">
+                    <input type="radio" name="idTsuikaHaisoKbn"
+                        id="idTsuikaHaisoKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TSUIKA_HAISO_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON)) %>
+                        <% If apBlnUseNewJyuhacchuFlg = false Then%>
+                            disabled="true"
+                        <% End If %>
+                        />使用する
+                </label>
+                <input type="hidden" id="hidTsuikaHaisoKbn" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TSUIKA_HAISO_KBN,0)) %>" />
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_NKaUseKbn')">
+                    N価使用区分
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <label for="idNKaUseKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>">
+                    <input type="radio" name="idNKaUseKbn"
+                        id="idNKaUseKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_NKA_USE_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)) %>
+                        <% If apBlnUseNewJyuhacchuFlg = false Or apblnIsAspit = false Then%>
+                            disabled="true"
+                        <% End If %>
+                        />使用しない
+                </label>
+                <label for="idNKaUseKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>">
+                    <input type="radio" name="idNKaUseKbn"
+                        id="idNKaUseKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_NKA_USE_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON)) %>
+                        <% If apBlnUseNewJyuhacchuFlg = false Or apblnIsAspit = false Then%>
+                            disabled="true"
+                        <% End If %>
+                        />使用する
+                </label>
+                <input type="hidden" id="hidNKaUseKbn" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_NKA_USE_KBN,0)) %>" />
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_KigyoEigyoshoKbn')">
+                    企業営業所設定区分
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <label for="idKigyoEigyoshoKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>">
+                    <input type="radio" name="idKigyoEigyoshoKbn"
+                        id="idKigyoEigyoshoKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_KIGYO_EIGYOSHO_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)) %>
+                        <% If apBlnUseNewJyuhacchuFlg = false Or apblnIsAspit = false Then%>
+                            disabled="true"
+                        <% End If %>
+                        />設定不可
+                </label>
+                <label for="idKigyoEigyoshoKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>">
+                    <input type="radio" name="idKigyoEigyoshoKbn"
+                        id="idKigyoEigyoshoKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_KIGYO_EIGYOSHO_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON)) %>
+                        <% If apBlnUseNewJyuhacchuFlg = false Or apblnIsAspit = false Then%>
+                            disabled="true"
+                        <% End If %>
+                        />設定可
+                </label>
+                <input type="hidden" id="hidKigyoEigyoshoKbn" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_KIGYO_EIGYOSHO_KBN,0)) %>" />
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_SyukkaDataAutoSyokuzaiCdKbn')">
+                    出荷ﾃﾞｰﾀ自動企業食材CD設定区分
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <label for="idSyukkaDataAutoSyokuzaiCdKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>">
+                    <input type="radio" name="idSyukkaDataAutoSyokuzaiCdKbn"
+                        id="idSyukkaDataAutoSyokuzaiCdKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SYUKKA_DATA_AUTO_SYOKUZAI_CD_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)) %>
+                        />自動設定しない
+                </label>
+                <label for="idSyukkaDataAutoSyokuzaiCdKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>">
+                    <input type="radio" name="idSyukkaDataAutoSyokuzaiCdKbn"
+                        id="idSyukkaDataAutoSyokuzaiCdKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SYUKKA_DATA_AUTO_SYOKUZAI_CD_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON)) %>
+                        />自動設定する
+                </label>
+                <input type="hidden" id="hidSyukkaDataAutoSyokuzaiCdKbn" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SYUKKA_DATA_AUTO_SYOKUZAI_CD_KBN,0)) %>" />
+            </td>
+        </tr>
+
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_Shimebi')">
+                    締日
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                    <% 
+                        IF apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SHIMEBI,0) = "99" THEN
+                            cwStr("月末")
+                        ELSE
+                            cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SHIMEBI,0)&"日")
+                        END IF
+                    %>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_ZandakaKanriKbn')">
+                    残高管理区分
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                    <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_ZANDAKA_KANRI_KBN,0)) %>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_PaymentSite')">
+                    支払サイト
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                    <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_SITE,0)) %>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_PaymentDay')">
+                    支払日
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <% 
+                    IF apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_DAY,0) = "99" THEN
+                        cwStr("月末")
+                    ELSE
+                        cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_DAY,0)&"日")
+                    END IF
+
+                    IF Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_KBN,0)) = P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_BEFORE THEN
+                        cwStr("（土日祝祭日前）")
+                    ELSEIF Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_KBN,0)) = P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_AFTER THEN
+                        cwStr("（土日祝祭日明け）")
+                    ELSEIF Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_KBN,0)) = P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_UNRELATED THEN
+                        cwStr("（土日祝祭日考慮しない）")
+                    END IF
+                %>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_PayentMethod')">
+                    支払方法
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                    <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_METHOD,0)) %>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_TaxCalcKbn')">
+                    消費税計算区分
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                    <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_CALC_KBN,0)) %>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                消費税区分
+            </td>
+            <td class="cell_field" nowrap>
+                    <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_KBN,0)) %>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                代表消費税率区分
+            </td>
+            <td class="cell_field" nowrap>
+                <label for="idDaihyoTaxRateKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_BASE_CONFORM) %>">
+                    <input type="radio" name="idDaihyoTaxRateKbn"
+                        id="idDaihyoTaxRateKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_BASE_CONFORM) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_BASE_CONFORM) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_DAIHYO_TAX_RATE_KUBUN,0), P_CON_KIGYO_SETTING_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_BASE_CONFORM)) %>
+                        />基本設定に準拠する
+                </label>
+                <label for="idDaihyoTaxRateKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_KEIGEN) %>">
+                    <input type="radio" name="idDaihyoTaxRateKbn"
+                        id="idDaihyoTaxRateKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_KEIGEN) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_KEIGEN) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_DAIHYO_TAX_RATE_KUBUN,0), P_CON_KIGYO_SETTING_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_KEIGEN)) %>
+                        />軽減税率
+                </label>
+                <label for="idDaihyoTaxRateKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_HYOZYUN) %>">
+                    <input type="radio" name="idDaihyoTaxRateKbn"
+                        id="idDaihyoTaxRateKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_HYOZYUN) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_HYOZYUN) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_DAIHYO_TAX_RATE_KUBUN,0), P_CON_KIGYO_SETTING_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_HYOZYUN)) %>
+                        />標準税率
+                </label>
+                <input type="hidden" id="hidDaihyoTaxRateKbn" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_DAIHYO_TAX_RATE_KUBUN,0)) %>" />
+            </td>
+
+        </tr>
+        <tr>
+            <td class="cell_header">
+                消費税端数桁数
+            </td>
+            <td class="cell_field" nowrap>
+                    <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_HASU_DIGIT,0)) %>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                消費税端数処理区分
+            </td>
+            <td class="cell_field" nowrap>
+                    <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_HASU_EXEC_KBN,0)) %>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_TaxKeisanhouhouKirikaeGetsudo')">
+                    消費税計算方法切替月度
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                    <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_KEISANHOUHOU_KIRIKAE_GETSUDO,0)) %>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_TaxKeisanhouhouKubun')">
+                    消費税計算方法区分
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                    <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_KEISANHOUHOU_KUBUN,0)) %>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_SeikyusyoHakkouZigyosyaNoOutputKubun')">
+                    適格請求書発行事業者登録番号出力区分
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                    <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO_OUTPUT_KUBUN,0)) %>
+            </td>
+        </tr>
+    </table>
+
+    <%'--------- 請求先情報タブ ---------- '%>
+    <table width="100%" id="tbl_Seikyusaki" class="tbl_radius tbl_shadow tbl_border tbl_Tab nodisp">
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_SakiNameDisplayKbn')">
+                    企業名称表示区分
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <label for="idSakiNameDisplayKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>">
+                    <input type="radio" name="idSakiNameDisplayKbn"
+                        id="idSakiNameDisplayKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_NAME_DISPLAY_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)) %>
+                        />表示しない
+                </label>
+                <label for="idSakiNameDisplayKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>">
+                    <input type="radio" name="idSakiNameDisplayKbn"
+                        id="idSakiNameDisplayKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_NAME_DISPLAY_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON)) %>
+                        />表示する
+                </label>
+                <label for="idSakiNameDisplayKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_BLANK_KIGYO_NAME) %>">
+                    <input type="radio" name="idSakiNameDisplayKbn"
+                        id="idSakiNameDisplayKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_BLANK_KIGYO_NAME) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_BLANK_KIGYO_NAME) %>"
+                        <% 
+                        IF Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_NAME_DISPLAY_KBN,0)) = P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON _
+                        AND Trim(CStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_NAME,0))) = "" _
+                        AND Len(CStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_NAME,0))) > 0 THEN
+                         %>
+                        checked
+                        <% END IF %>
+                        />企業名は空白で表示する
+                </label>
+                <input type="hidden" id="hidSakiNameDisplayKbn" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_NAME_DISPLAY_KBN,0)) %>" />
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_SakiName')">
+                    表示企業名称
+                </span>
+                <span class="span_kigyo_setting_saki_name_display">
+                    <span class="input_kigyo_setting_saki_name" 
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_NAME_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_ON Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" id="img1" style="margin-left:5px;"/>
+                    </span>
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <span class="span_kigyo_setting_saki_name_display">
+                    <span class="lbl_kigyo_setting_saki_name"
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_NAME_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_OFF Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <span style="vertical-align:middle;line-height: 1.5;"><% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_NAME_MASTER,0)) %></span>
+                        <img src="<% cwStr(G_CON_IMG_BTN_EDIT_GRAY_LONG) %>" name="imgKigyoSettingSakiEditNameShow" class="img_button right" style="vertical-align: middle;" alt="請求先情報名称編集" title="請求先情報名称編集">
+                    </span>
+                    <span class="input_kigyo_setting_saki_name" 
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_NAME_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_ON Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <input type="text" id="idSakiName" value="<% cwStr(xSakiNameInput) %>" maxlength="50" style="width:300px;" />
+                        <img src="<% cwStr(G_CON_IMG_BTN_RETURN_TO_LABEL) %>" name="imgKigyoSettingSakiEditNameHide" class="img_button right" style="vertical-align: middle;" alt="請求先情報名称をラベルに戻す" title="請求先情報名称をラベルに戻す">
+                    </span>
+                    <input type="hidden" id="hidSakiNameUpdateFlg" value="0" />
+                </span>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_SakiAddressDisplayKbn')">
+                    請求先住所表示区分
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <label for="idSakiAddressDisplayKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>">
+                    <input type="radio" name="idSakiAddressDisplayKbn"
+                        id="idSakiAddressDisplayKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_ADDRESS_DISPLAY_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)) %>
+                        />表示しない
+                </label>
+                <label for="idSakiAddressDisplayKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>">
+                    <input type="radio" name="idSakiAddressDisplayKbn"
+                        id="idSakiAddressDisplayKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_ADDRESS_DISPLAY_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON)) %>
+                        />表示する
+                </label>
+                <input type="hidden" id="hidSakiAddressDisplayKbn" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_ADDRESS_DISPLAY_KBN,0)) %>" />
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header indent_left">
+                郵便番号
+                <span class="span_kigyo_setting_saki_address_display">
+                    <span class="input_kigyo_setting_saki_address" 
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_ADDRESS_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_ON Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" id="img2" style="margin-left:5px;"/>
+                    </span>
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <span class="span_kigyo_setting_saki_address_display">
+                    <span class="lbl_kigyo_setting_saki_address"
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_ADDRESS_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_OFF Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <span style="vertical-align:middle;line-height: 1.8;"><% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_ZIPCODE_MASTER,0)) %></span>
+                        <img src="<% cwStr(G_CON_IMG_BTN_EDIT_GRAY_LONG) %>" name="imgKigyoSettingSakiEditAddressShow" class="img_button right" alt="請求先情報住所編集" title="請求先情報住所編集">
+                    </span>
+                    <span class="input_kigyo_setting_saki_address" 
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_ADDRESS_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_ON Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <input type="text" id="idSakiZipCode" value="<% cwStr(xSakiZipCodeInput) %>" maxlength="8" style="width:80px;ime-mode:disabled;" />
+                        <img src="<% cwStr(G_CON_IMG_BTN_RETURN_TO_LABEL) %>" name="imgKigyoSettingSakiEditAddressHide" class="img_button right" alt="請求先情報住所をラベルに戻す" title="請求先情報住所をラベルに戻す">
+                    </span>
+                    <input type="hidden" id="hidSakiAddressUpdateFlg" value="0" />
+                </span>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header indent_left">
+                住所1
+                <span class="span_kigyo_setting_saki_address_display">
+                    <span class="input_kigyo_setting_saki_address" 
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_ADDRESS_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_ON Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" id="img3" style="margin-left:5px;"/>
+                    </span>
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <span class="span_kigyo_setting_saki_address_display">
+                    <span class="lbl_kigyo_setting_saki_address"
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_ADDRESS_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_OFF Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_ADDR1_MASTER,0)) %>
+                    </span>
+                    <span class="input_kigyo_setting_saki_address" 
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_ADDRESS_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_ON Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <input type="text" id="idSakiAddress1" value="<% cwStr(xSakiAddress1Input) %>" maxlength="50" style="width:300px;" />
+                    </span>
+                </span>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header indent_left">
+                住所2
+            </td>
+            <td class="cell_field" nowrap>
+                <span class="span_kigyo_setting_saki_address_display">
+                    <span class="lbl_kigyo_setting_saki_address"
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_ADDRESS_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_OFF Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_ADDR2_MASTER,0)) %>
+                    </span>
+                    <span class="input_kigyo_setting_saki_address" 
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_ADDRESS_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_ON Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <input type="text" id="idSakiAddress2" value="<% cwStr(xSakiAddress2Input) %>" maxlength="50" style="width:300px;" />
+                    </span>
+                </span>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_SakiFcKbn')">
+                    FCｵｰﾅｰ名表示設定
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <label for="idSakiFcKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>">
+                    <input type="radio" name="idSakiFcKbn"
+                        id="idSakiFcKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_FC_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)) %>
+                        />表示しない
+                </label>
+                <label for="idSakiFcKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>">
+                    <input type="radio" name="idSakiFcKbn"
+                        id="idSakiFcKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_FC_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON)) %>
+                        />表示する
+                </label>
+                <input type="hidden" id="hidSakiFcKbn" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_FC_KBN,0)) %>" />
+            </td>
+        </tr>
+    </table>
+        
+    <%'--------- 請求元情報タブ ---------- '%>
+    <table width="100%" id="tbl_Seikyumoto" class="tbl_radius tbl_shadow tbl_border tbl_Tab nodisp">
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_MotoNameDisplayKbn')">
+                    自社名称表示区分
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <label for="idMotoNameDisplayKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>">
+                    <input type="radio" name="idMotoNameDisplayKbn"
+                        id="idMotoNameDisplayKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_NAME_DISPLAY_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)) %>
+                        />表示しない
+                </label>
+                <label for="idMotoNameDisplayKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>">
+                    <input type="radio" name="idMotoNameDisplayKbn"
+                        id="idMotoNameDisplayKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_NAME_DISPLAY_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON)) %>
+                        />表示する
+                </label>
+                <label for="idMotoNameDisplayKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_BLANK_JISYA_NAME) %>">
+                    <input type="radio" name="idMotoNameDisplayKbn"
+                        id="idMotoNameDisplayKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_BLANK_JISYA_NAME) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_BLANK_JISYA_NAME) %>"
+                        <% 
+                        IF Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_NAME_DISPLAY_KBN,0)) = P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON _
+                        AND Trim(CStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_NAME,0))) = "" _
+                        AND Len(CStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_NAME,0))) > 0 THEN
+                         %>
+                        checked
+                        <% END IF %>
+                        />自社名は空白で表示する
+                </label>
+                <input type="hidden" id="Hidden1" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_NAME_DISPLAY_KBN,0)) %>" />
+
+                <input type="hidden" id="hidMotoNameDisplayKbn" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_NAME_DISPLAY_KBN,0)) %>" />
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_MotoName')">
+                    表示自社名称
+                </span>
+                <span class="span_kigyo_setting_moto_name_display">
+                    <span class="input_kigyo_setting_moto_name" 
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_NAME_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_ON Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" id="img4" style="margin-left:5px;"/>
+                    </span>
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <span class="span_kigyo_setting_moto_name_display">
+                    <span class="lbl_kigyo_setting_moto_name"
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_NAME_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_OFF Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <span style="vertical-align:middle;line-height: 1.5;"><% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_NAME_MASTER,0)) %></span>
+                        <img src="<% cwStr(G_CON_IMG_BTN_EDIT_GRAY_LONG) %>" name="imgKigyoSettingMotoEditNameShow" class="img_button right" alt="請求元情報名称編集" title="請求元情報名称編集">
+                    </span>
+                    <span class="input_kigyo_setting_moto_name" 
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_NAME_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_ON Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <input type="text" id="idMotoName" value="<% cwStr(xMotoNameInput) %>" maxlength="50" style="width:300px;" />
+                        <img src="<% cwStr(G_CON_IMG_BTN_RETURN_TO_LABEL) %>" name="imgKigyoSettingMotoEditNameHide" class="img_button right" alt="請求元情報名称をラベルに戻す" title="請求元情報名称をラベルに戻す">
+                    </span>
+                </span>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_MotoAddressDisplayKbn')">
+                    請求元住所表示区分
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <label for="idMotoAddressDisplayKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>">
+                    <input type="radio" name="idMotoAddressDisplayKbn"
+                        id="idMotoAddressDisplayKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ADDRESS_DISPLAY_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)) %>
+                        />表示しない
+                </label>
+                <label for="idMotoAddressDisplayKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>">
+                    <input type="radio" name="idMotoAddressDisplayKbn"
+                        id="idMotoAddressDisplayKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ADDRESS_DISPLAY_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON)) %>
+                        />表示する
+                </label>
+                <input type="hidden" id="hidMotoAddressDisplayKbn" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ADDRESS_DISPLAY_KBN,0)) %>" />
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header indent_left">
+                郵便番号
+                <span class="span_kigyo_setting_moto_address_display">
+                    <span class="input_kigyo_setting_moto_address" 
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ADDRESS_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_ON Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" id="img5" style="margin-left:5px;"/>
+                    </span>
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <span class="span_kigyo_setting_moto_address_display">
+                    <span class="lbl_kigyo_setting_moto_address"
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ADDRESS_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_OFF Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <span style="vertical-align:middle;line-height: 1.8;"><% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ZIPCODE_MASTER,0)) %></span>
+                        <img src="<% cwStr(G_CON_IMG_BTN_EDIT_GRAY_LONG) %>" name="imgKigyoSettingMotoEditAddressShow" class="img_button right" alt="請求元情報住所編集" title="請求元情報住所編集">
+                    </span>
+                    <span class="input_kigyo_setting_moto_address" 
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ADDRESS_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_ON Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <input type="text" id="idMotoZipCode" value="<% cwStr(xMotoZipCodeInput) %>" maxlength="8" style="width:80px;ime-mode:disabled;" />
+                        <img src="<% cwStr(G_CON_IMG_BTN_RETURN_TO_LABEL) %>" name="imgKigyoSettingMotoEditAddressHide" class="img_button right" alt="請求元情報住所をラベルに戻す" title="請求元情報住所をラベルに戻す">
+                    </span>
+                </span>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header indent_left">
+                住所1
+                <span class="span_kigyo_setting_moto_address_display">
+                    <span class="input_kigyo_setting_moto_address" 
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ADDRESS_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_ON Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" id="img6" style="margin-left:5px;"/>
+                    </span>
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <span class="span_kigyo_setting_moto_address_display">
+                    <span class="lbl_kigyo_setting_moto_address"
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ADDRESS_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_OFF Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ADDR1_MASTER,0)) %>
+                    </span>
+                    <span class="input_kigyo_setting_moto_address" 
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ADDRESS_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_ON Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <input type="text" id="idMotoAddress1" value="<% cwStr(xMotoAddress1Input) %>" maxlength="50" style="width:300px;" />
+                    </span>
+                </span>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header indent_left">
+                住所2
+            </td>
+            <td class="cell_field" nowrap>
+                <span class="span_kigyo_setting_moto_address_display">
+                    <span class="lbl_kigyo_setting_moto_address"
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ADDRESS_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_OFF Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ADDR2_MASTER,0)) %>
+                    </span>
+                    <span class="input_kigyo_setting_moto_address" 
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ADDRESS_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_ON Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <input type="text" id="idMotoAddress2" value="<% cwStr(xMotoAddress2Input) %>" maxlength="50" style="width:300px;" />
+                    </span>
+                </span>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header indent_left">
+                電話番号
+                <span class="span_kigyo_setting_moto_address_display">
+                    <span class="input_kigyo_setting_moto_address" 
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ADDRESS_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_ON Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" id="img7" style="margin-left:5px;"/>
+                    </span>
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <span class="span_kigyo_setting_moto_address_display">
+                    <span class="lbl_kigyo_setting_moto_address"
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ADDRESS_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_OFF Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_TEL_MASTER,0)) %>
+                    </span>
+                    <span class="input_kigyo_setting_moto_address" 
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ADDRESS_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_ON Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <input type="text" id="idMotoTel" value="<% cwStr(xMotoTelInput) %>" maxlength="13" style="width:100px;ime-mode:disabled;" />
+                    </span>
+                </span>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header indent_left">
+                FAX番号
+            </td>
+            <td class="cell_field" nowrap>
+                <span class="span_kigyo_setting_moto_address_display">
+                    <span class="lbl_kigyo_setting_moto_address"
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ADDRESS_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_OFF Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_FAX_MASTER,0)) %>
+                    </span>
+                    <span class="input_kigyo_setting_moto_address" 
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_ADDRESS_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_ON Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <input type="text" id="idMotoFax" value="<% cwStr(xMotoFaxInput) %>" maxlength="13" style="width:100px;ime-mode:disabled;" />
+                    </span>
+                </span>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_MotoFurikomiDisplayKbn')">
+                    振込先情報表示設定
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <label for="idMotoFurikomiDisplayKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>">
+                    <input type="radio" name="idMotoFurikomiDisplayKbn"
+                        id="idMotoFurikomiDisplayKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_FURIKOMI_DISPLAY_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)) %>
+                        />表示しない
+                </label>
+                <label for="idMotoFurikomiDisplayKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>">
+                    <input type="radio" name="idMotoFurikomiDisplayKbn"
+                        id="idMotoFurikomiDisplayKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_FURIKOMI_DISPLAY_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON)) %>
+                        />表示する
+                </label>
+                <input type="hidden" id="hidMotoFurikomiDisplayKbn" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_FURIKOMI_DISPLAY_KBN,0)) %>" />
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header indent_left">
+                <span style="vertical-align:middle;line-height: 1.8;">取引銀行</span>
+                <span class="span_kigyo_setting_moto_bank_display">
+                    <span class="input_kigyo_setting_moto_bank" 
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_ON Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <img src="<% cwStr(G_CON_IMG_ICON_SEARCH_ICON_TM) %>" class="img_kigyo_setting_moto_bank_table_header img img_button" id="btnSearch_Bank_Kigyo" style="float:right;">
+                    </span>
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <span class="span_kigyo_setting_moto_bank_display">
+                    <span class="lbl_kigyo_setting_moto_bank"
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_OFF Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <span style="vertical-align:middle;line-height: 1.8;"><% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_NAME_MASTER,0)) %></span>
+                        <img src="<% cwStr(G_CON_IMG_BTN_EDIT_GRAY_LONG) %>" name="imgKigyoSettingMotoEditBankShow" class="img_button right" alt="請求元情報銀行編集" title="請求元情報銀行編集">
+                    </span>
+                    <span class="input_kigyo_setting_moto_bank" 
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_ON Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <select id="idBank_Kigyo" style="float:left;width:300px;margin: 3px 0px;">
+                        </select>
+                        <input type="hidden" id="hidMotoBankCode" value="<% cwStr(xMotoBankCodeInput) %>" />
+                        <img src="<% cwStr(G_CON_IMG_BTN_RETURN_TO_LABEL) %>" name="imgKigyoSettingMotoEditBankHide" class="img_button right" alt="請求元情報銀行をラベルに戻す" title="請求元情報銀行をラベルに戻す">
+                    </span>
+                </span>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header indent_left">
+                <span style="vertical-align:middle;line-height: 1.8;">取引銀行支店</span>
+                <span class="span_kigyo_setting_moto_bank_display">
+                    <span class="input_kigyo_setting_moto_bank"  
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_ON Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" class="img_kigyo_setting_moto_bank_table_header" id="imgKigyoSettingBankBranchRequired" style="margin-left:5px;"/>
+                        <img src="<% cwStr(G_CON_IMG_ICON_SEARCH_ICON_TM) %>" class="img_kigyo_setting_moto_bank_table_header img img_button" id="btnSearch_BankBranch_Kigyo" style="float:right;">
+                    </span>
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <span class="span_kigyo_setting_moto_bank_display">
+                    <span class="lbl_kigyo_setting_moto_bank"
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_OFF Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_BRANCH_NAME_MASTER,0)) %>
+                    </span>
+                    <span class="input_kigyo_setting_moto_bank" 
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_ON Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <select id="idBankBranch_Kigyo" style="float:left;width:300px;margin: 3px 0px;">
+                        </select>
+                        <input type="hidden" id="hidMotoBankBranchCode" value="<% cwStr(xMotoBankBranchCodeInput) %>" />
+                    </span>
+                </span>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header indent_left">
+                預金種別
+            </td>
+            <td class="cell_field" nowrap>
+                <span class="span_kigyo_setting_moto_bank_display">
+                    <span class="lbl_kigyo_setting_moto_bank"
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_OFF Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <% If CLng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_YOKIN_TYPE_MASTER,0)) = P_CON_DATA_VALUE_YOKIN_TYPE_FUTSU Then %>
+                            普通
+                        <% ElseIf CLng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_YOKIN_TYPE_MASTER,0)) = P_CON_DATA_VALUE_YOKIN_TYPE_TOUZA Then %>
+                            当座
+                        <% End If %>
+                    </span>
+                    <span class="input_kigyo_setting_moto_bank" 
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_ON Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <label for="idMotoYokinType_<% cwStr(P_CON_DATA_VALUE_YOKIN_TYPE_FUTSU) %>">
+                            <input type="radio" name="idMotoYokinType"
+                                id="idMotoYokinType_<% cwStr(P_CON_DATA_VALUE_YOKIN_TYPE_FUTSU) %>"
+                                value="<% cwStr(P_CON_DATA_VALUE_YOKIN_TYPE_FUTSU) %>"
+                                <% cwStr(cfCompareToChecked(xMotoYokinTypeInput, P_CON_DATA_VALUE_YOKIN_TYPE_FUTSU)) %>
+                                />普通
+                        </label>
+                        <label for="idMotoYokinType_<% cwStr(P_CON_DATA_VALUE_YOKIN_TYPE_TOUZA) %>">
+                            <input type="radio" name="idMotoYokinType"
+                                id="idMotoYokinType_<% cwStr(P_CON_DATA_VALUE_YOKIN_TYPE_TOUZA) %>"
+                                value="<% cwStr(P_CON_DATA_VALUE_YOKIN_TYPE_TOUZA) %>"
+                                <% cwStr(cfCompareToChecked(xMotoYokinTypeInput, P_CON_DATA_VALUE_YOKIN_TYPE_TOUZA)) %>
+                                />当座
+                        </label>
+                        <input type="hidden" id="hidMotoYokinType" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_YOKIN_TYPE,0)) %>" />
+                    </span>
+                </span>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header indent_left">
+                <span style="vertical-align:middle;line-height: 1.8;">口座番号</span>
+                <span class="span_kigyo_setting_moto_bank_display">
+                    <span class="input_kigyo_setting_moto_bank" 
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_ON Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" class="img_kigyo_setting_moto_bank_table_header" id="imgKigyoSettingKouzaNumberRequired" style="margin-left:5px;"/>
+                    </span>
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <span class="span_kigyo_setting_moto_bank_display">
+                    <span class="lbl_kigyo_setting_moto_bank"
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_OFF Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_ACCOUNT_NUMBER_MASTER,0)) %>
+                    </span>
+                    <span class="input_kigyo_setting_moto_bank" 
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_ON Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <input type="text" id="idMotoBankAccountNumber" value="<% cwStr(xMotoBankAccountNumberInput) %>" maxlength="7" style="width:80px;ime-mode:disabled;" />
+                    </span>
+                </span>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header indent_left">
+                <span style="vertical-align:middle;line-height: 1.8;">口座名</span>
+                <span class="span_kigyo_setting_moto_bank_display">
+                    <span class="input_kigyo_setting_moto_bank" id="imgKigyoSettingKouzaNameRequired" 
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_ON Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" class="img_kigyo_setting_moto_bank_table_header" style="margin-left:5px;"/>
+                    </span>
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <span class="span_kigyo_setting_moto_bank_display">
+                    <span class="lbl_kigyo_setting_moto_bank"
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_OFF Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_ACCOUNT_NAME_MASTER,0)) %>
+                    </span>
+                    <span class="input_kigyo_setting_moto_bank" 
+                    <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_BANK_MASTER_DISPLAY_FLG,0)) = P_CON_KIGYO_SETTING_DATA_MASTER_DISPLAY_ON Then %>
+                        style="display:none;"
+                    <% End If %>
+                    >
+                        <input type="text" id="idMotoBankAccountName" value="<% cwStr(xMotoBankAccountNameInput) %>" maxlength="50" style="width:300px;" />
+                    </span>
+                </span>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_MotoEigyoshoOutputKbn')">
+                    営業所指定出力時設定
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <label for="idMotoEigyoshoOutputKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_MOTO_EIGYOSHO_OUTPUT_EIGYOSHO) %>">
+                    <input type="radio" name="idMotoEigyoshoOutputKbn"
+                        id="idMotoEigyoshoOutputKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_MOTO_EIGYOSHO_OUTPUT_EIGYOSHO) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_MOTO_EIGYOSHO_OUTPUT_EIGYOSHO) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_EIGYOSHO_OUTPUT_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_MOTO_EIGYOSHO_OUTPUT_EIGYOSHO)) %>
+                        />営業所情報を表示
+                </label>
+                <label for="idMotoEigyoshoOutputKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_MOTO_EIGYOSHO_OUTPUT_SHIIRESAKI) %>">
+                    <input type="radio" name="idMotoEigyoshoOutputKbn"
+                        id="idMotoEigyoshoOutputKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_MOTO_EIGYOSHO_OUTPUT_SHIIRESAKI) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_MOTO_EIGYOSHO_OUTPUT_SHIIRESAKI) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_EIGYOSHO_OUTPUT_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_MOTO_EIGYOSHO_OUTPUT_SHIIRESAKI)) %>
+                        />仕入先情報を表示
+                </label>
+                <input type="hidden" id="hidMotoEigyoshoOutputKbn" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_MOTO_EIGYOSHO_OUTPUT_KBN,0)) %>" />
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_KigyoSettingEigyoshoInfo')">
+                    営業所情報
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <img src="<% cwStr(G_CON_IMG_BTN_EIGYOSHO_INFO_SETTING) %>" name="imgKigyoSettingEigyoshoInfo" class="img_button" alt="営業所情報設定" title="営業所情報設定">
+            </td>
+        </tr>
+    </table>
+    <div class="tab_caution" style="color: red;font-weight:700;">
+        <p>※この設定が参照されるのは、納品明細書と請求書のみとなります。</p>
+    </div>
+
+    <div style="width: 100%">
+        <% If Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_EXIST_SELECTED_KIGYO_SETTING, 0)) = P_CON_KIGYO_SETTING_UPDATE Then %>
+        <img src="<% cwStr(G_CON_IMG_BTN_SUB_DELETE) %>" name="imgKigyoSettingDelete" class="img_button right" style="margin: 10px 10px 0px 0px;"
+            alt="削除" title="削除" />
+        <% End If %>
+        <img src="<% cwStr(G_CON_IMG_BTN_SUB_UPDATE) %>" name="imgKigyoSettingUpdate" class="img_button right" style="margin: 10px 10px 0px 0px;"
+            alt="更新" title="更新" />
+    </div>
+
+    <input type="hidden" id="lngSelectedKigyoCode"                          value="<% cwStr(aplngSelectedKigyoCode) %>" />
+    <input type="hidden" id="lngExistsSelectedKigyoSetting"                 value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_EXIST_SELECTED_KIGYO_SETTING, 0)) %>" />
+    <input type="hidden" id="lngShiiresakiCode"                             value="<% cwStr(aplngLogonShiiresakiCd) %>" />
+    <input type="hidden" id="strKigyoSettingWorkCreateDate"                 value="<% cwStr(apstrWorkCreateDate) %>" />
+    <input type="hidden" id="hidKigyoSearchResult_KigyoSettingLayer"        value="<% cwStr(aplngResultCode) %>" />
+    <input type="hidden" id="hidMeisaiSearchResult_bankCode_Kigyo"          value="<% cwStr(xMotoBankCodeInput) %>" />
+    <input type="hidden" id="hidMeisaiSearchResult_bankBranchCode_Kigyo"    value="<% cwStr(xMotoBankBranchCodeInput) %>" />
+    <input type="hidden" id="hidAspitAdmin"                                 value="<% cwStr(cfIIf(apblnIsAspit,1,0)) %>" />
+
+
+</form>
+<%
+
+End Sub
+
+Sub asOutputRowByArrIndex(vStrHeaderTitle,vColumnIdx)
+'************************************************************************
+'*  関数名      : Sub asOutputRowByArrIndex
+'*  機能概要    : 取引設定レイヤのHTMLで、明細1行分(ラベル行)を出力する
+'*  引数        : vStrHeaderTitle : 左のﾍｯﾀﾞ部分の文字列
+'*              : vColumnIdx      : 右のﾌｨｰﾙﾄﾞ部分の値が入っている配列のカラム値
+'*  備考        : 
+'*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'************************************************************************
+%>
+    <tr>
+        <td class="cell_header">
+            <% cwStr(vStrHeaderTitle) %>
+        </td>
+        <td class="cell_field" nowrap>
+            <% cwStr(apMeisaiDBResult.RecordTbl(vColumnIdx, 0)) %>
+        </td>
+    </tr>
+
+<%
+End Sub
+
+Sub asCreateHtml_KigyoSettingSearch_Error()
+'************************************************************************
+'*  関数名      : Sub asCreateHtml_KigyoSettingSearch_Error()
+'*  機能概要    : エラー時の検索処理結果HTMLを出力する
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'************************************************************************
+    Dim xMessage
+    Select Case aplngResultCode
+    Case G_CON_RESULT_CODE_NO_DATA
+        '"検索データはありませんでした。"
+        xMessage = MSG_INF007
+    Case G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        '"処理がタイムアウトになりました。<br>時間をおいて再度実行してください。"
+        xMessage = afGetMessage(G_CON_RESULT_CODE_NG_RETRY_POSSIBLE)
+    Case Else
+        '"サーバーエラーです。"
+        xMessage = afGetMessage(G_CON_RESULT_CODE_NG)
+    End Select
+
+    Response.Clear()
+    Response.ContentType = "text/html"
+    Response.Charset = "Shift_JIS"
+%>
+<input type="hidden" id="hidKigyoSearchResult_KigyoSettingLayer" value="<% cwStr(aplngResultCode) %>" />
+
+<%  
+End Sub
+%>

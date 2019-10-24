@@ -1,0 +1,18 @@
+/***************************************************
+ システムポータル用
+****************************************************/
+
+/* ユーザ情報表示文字列 */
+.UserInfoText {
+    font-size:9pt;
+    color:saddlebrown;
+    text-align:left;
+}
+
+/* ヘッダ情報セパレートライン */
+.HeaderInfoSeparateLine {
+	height:5px;
+	width:100%;
+	background-color:gold;
+}
+

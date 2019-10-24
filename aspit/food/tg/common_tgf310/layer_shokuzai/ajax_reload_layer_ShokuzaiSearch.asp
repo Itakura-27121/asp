@@ -1,0 +1,520 @@
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<%
+'************************************************************************
+' INCLUDE 
+'************************************************************************
+%>
+<!--#INCLUDE FILE="../../../../food/common_t/include_core.asp"-->
+<!--#INCLUDE FILE="../../../../food/common/javacheck.asp"-->
+<!--#INCLUDE FILE="../../../../food/common/javascript.asp"-->
+<!--#INCLUDE FILE="../../../../food/common/format.asp"-->
+<!--#INCLUDE FILE="../../../../food/common_t/vbs_html.asp"-->
+<!--#INCLUDE FILE="../../../../food/common_t/vbs_vbscript_view.asp"-->
+<!--#INCLUDE FILE="../../../../food/common_t/vbs_vbscript_sub.asp"-->
+<!--#INCLUDE FILE="../../../../food/common_t/vbs_multidevice.asp"-->
+<!--#INCLUDE FILE="../../../../food/common_t/selectbox_param/common.asp"-->
+<!--#INCLUDE FILE="../../../../food/common_t/selectbox_param/common_js.asp"-->
+<!--#INCLUDE FILE="../../../../food/common_t/selectbox_param/kigyo/KigyoSelect.asp"-->
+<!--#INCLUDE FILE="../../../../food/common_t/selectbox_param/tenpo/TenpoSelect.asp"-->
+<!--#INCLUDE FILE="../../../../food/common_t/selectbox_param/tenpo/TenpoSelect_js.asp"-->
+<!--#INCLUDE FILE="../../../../food/common_t/selectbox_param/bumon/BumonSelect.asp"-->
+<!--#INCLUDE FILE="../../../../food/common_t/selectbox_param/kamoku/KamokuSelect.asp"-->
+<!--#INCLUDE FILE="../../../../food/common_t/selectbox_param/kamoku/KamokuSelect_js.asp"-->
+<!--#INCLUDE FILE="../../../../food/common_t/selectbox_param/tenpo/TenpoSearch.asp"-->
+<!--#INCLUDE FILE="../../../../food/common_t/selectbox_param/tenpo/TenpoSearch_js.asp"-->
+<!--#INCLUDE FILE="../../../../food/common_t/selectbox_param/shiiresaki/ShiiresakiSearch.asp"-->
+<!--#INCLUDE FILE="../../common_tgf310/vbs_vbscript.asp"-->
+
+<!--#INCLUDE FILE="../../../common_t/vbs_sql_shokuzai.asp"-->
+<%
+'************************************************************************
+'*  ファイル名	: ajax_reload_layer_ShokuzaiSearch.asp
+'*  機能概要	: 食材検索レイヤーの再読込み
+'*  備考		:
+'*  更新履歴	: Rev 15.2.11  新規作成 by 末永
+'*              : Rev 15.7.2   棚卸実施単位が部門単位の場合で部門が空行場合の対応(不具合対応) by tamura
+'*              : Rev 15.8.5   ページ遷移時、検索条件で指定の値が無効になる不具合対応 by 高木
+'************************************************************************
+
+'**************************************************************
+'共通定数定義
+'**************************************************************
+
+	'【検索条件区分値】
+	'--半製品区分
+	Const G_CON_HANSEIHIN_KBN_ALL			= 0 '-- 全て
+	Const G_CON_HANSEIHIN_KBN_SHOKUZAI		= 1 '-- 食材のみ
+	Const G_CON_HANSEIHIN_KBN_HANSEIHIN		= 2 '-- 半製品のみ
+
+	'--発注仕入取扱食材
+	Const G_CON_HACCHUU_SHIIRE_SHOKUZAI_TORIATSUKAICHUU = 0 '-- 取扱中
+	Const G_CON_HACCHUU_SHIIRE_SHOKUZAI_ALL				= 1 '-- 全て
+	Const G_CON_HACCHUU_SHIIRE_SHOKUZAI_SHUURYOU		= 2 '-- 取扱終了
+	'-- 食材ｺｰﾄﾞ
+	Const G_CON_MEISAI_SYOKUZAI_VALUE 		= 1	'-- 値指定
+	Const G_CON_MEISAI_SYOKUZAI_VALUES		= 2	'-- 複数指定
+	Const G_CON_MEISAI_SYOKUZAI_FRONTMATCH	= 3	'-- 前方一致
+	Const G_CON_MEISAI_SYOKUZAI_FANGE		= 4	'-- 範囲指定
+
+	Dim objBASP
+	Dim xIdx
+	Dim xSql
+	Dim xSecond
+	Dim xParameterList
+	Dim xintResult
+	
+	'食材検索情報保持配列
+	' 列0 : 企業食材CD
+	' 列1 : 企業食材名
+    ' 列2 : 単価
+	Dim xShokuzaiSearchTbl()       '食材情報格納
+	Dim xShokuzaiSearchCnt         '食材情報レコード件数
+	
+	' 【パラメータ格納変数】
+    '-- ページング関連変数
+	Dim xintPageHoukou			    '初回(=0)、次ページ処理(=1)、前ページ処理(=2)
+	Dim xlngRcdNumber			    'レコード位置
+	Dim xintMaxCount			    '1ページ最大表示件数
+	
+	Dim xlngLogonKigyoCd            'ログイン企業CD
+	Dim xstrFurikaeMotoTenpoCd      '振替元店舗CD
+	Dim xstrFurikaeMotoBumonCd      '振替元部門CD
+	
+	Dim xlngTenpoCd
+	Dim xstrTenpoNm
+	Dim xstrTenpoKbn
+	
+	'-- 検索条件情報
+	Dim xstrFurikaebi               '振替日
+	Dim xintShokuzaiCd_kbn          '-- 食材ｺｰﾄﾞFromの指定区分（1：値指定　2：複数指定　3：前方一致　4：範囲指定）
+	Dim xstrShokuzaiCodeFrom        '-- 食材ｺｰﾄﾞ指定（From）
+	Dim xstrShokuzaiCodeTo          '-- 食材ｺｰﾄﾞ指定（To）
+	Dim xstrShokuzaiNm              '-- 食材名称
+	
+	Dim xstrStartUpDateTime
+
+    Dim xObjArgument
+    
+    Dim xintHanseihinKbn			'半製品区分
+    Dim xintToriatsukaiShokuzaiKbn	'発注仕入取扱食材区分
+    Dim xstrKikaku					'規格
+    
+    '共通SQL関数用オブジェクト生成
+    Set xObjArgument = New Argument_TenpoShiyoShokuzai
+
+    xObjArgument.Select_KigyoItem = True
+    xObjArgument.Select_ShiiresakiItem = True
+    xObjArgument.Select_BaikaItem = True
+
+
+    Set objBASP = Server.CreateObject("BASP21")
+    Set xParameterList = New ParameterList
+
+    xlngLogonKigyoCd       = cfTryCLng(Trim(Session("wk_ComCd")), 0)    'ログオン企業CD
+	'--------------------------------------------------
+	' POSTされた値を取得
+	'　※JavaScriptのAjax呼出時に「afAjaxSearch_EscapeSJIS」で変換した項目はobjBASPを使用する必要があります
+	'--------------------------------------------------
+    xintPageHoukou        = cfRequestToCInt("intPageHoukou", 0)
+    xlngRcdNumber         = cfRequestToCInt("lngRcdNumber", 0)	
+    xintMaxCount          = cfRequestToCInt("intMaxCount", 0)
+ 
+    xstrFurikaeMotoTenpoCd = cfRequestToCStr("strFurikaeMotoTenpoCd")
+    xstrFurikaeMotoBumonCd = cfRequestToCStr("strFurikaeMotoBumonCd")
+    xstrFurikaebi          = cfRequestToCStrWithBASP("strFurikaebi", objBASP)
+    
+    xintShokuzaiCd_kbn     = cfRequestToCInt("shokuzaiCd_kbn", 0)
+    xstrShokuzaiCodeFrom   = Trim(CStr(Request("strShokuzaiCode_From")))
+    xstrShokuzaiCodeTo     = Trim(CStr(Request("strShokuzaiCode_To")))
+    xstrShokuzaiNm         = cfRequestToCStrWithBASP("strshokuzaiNm", objBASP)
+
+    xintHanseihinKbn	   = cfRequestToCInt("strHanseihinKbn", 0)
+    xintToriatsukaiShokuzaiKbn = cfRequestToCInt("strToriatsukaiShokuzaiKbn", 0)
+    xstrKikaku			   = cfRequestToCStrWithBASP("strKikaku", objBASP)
+    xstrStartUpDateTime    = cfRequestToCStrWithBASP("strStartUpDateTime", objBASP) '-- アプリケーション起動日時
+
+    
+    'If afGetShimeNengatsu(xShimeNengatsu) = False Then Exit Function
+
+	'--------------------------------------------------------
+	' セッションチェック
+	'--------------------------------------------------------
+	If Not(cfSessionCheck_t) Then
+		Response.End
+	End If
+
+    '--------------------------------------------------
+	' DB接続
+	'--------------------------------------------------
+	If cfConnectDatabase = False Then
+		Response.End
+	End If
+
+    '----------------------------------------------
+	' 店舗名称取得
+	'----------------------------------------------				
+	If Not(afGetTenpo(xlngTenpoCd, xstrTenpoNm, xstrTenpoKbn)) Then 
+		xintResult = 99
+	End If
+
+	'--------------------------------------------------
+	' メイン処理
+	'--------------------------------------------------
+	xSql = ""	
+	' SELECT
+	xSql = xSql & " SELECT DISTINCT"
+	xSql = xSql & "  [SYOKUZAI].[企業食材CD]"
+	xSql = xSql & " ,[SYOKUZAI].[企業食材名称]" 
+	if cint(xstrTenpoKbn)=2 then
+    	xSql = xSql & " ," & cfGetSqlJissekiTanka(xstrFurikaebi,0,1) & " AS [単価]"
+    else
+		xSql = xSql & " ," & cfGetSqlJissekiTanka(xstrFurikaebi,1,1) & " AS [単価]"
+	end if
+	xSql = xSql & " ,CASE WHEN [SYOKUZAI].発注配送部門CD = 0 THEN CASE WHEN [SYOKUZAI].半製品区分=1 THEN [M_振替単位].[単位名称] ELSE [M_単位].[単位名称] END ELSE [M_振替単位].[単位名称] END "
+	xSql = xSql & " ,IsNull( WTS_振替伝票MF_食材.行番号,0) 選択済フラグ"
+	' FROM 
+	xSql = xSql & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS SYOKUZAI "
+	xSql = xSql & " LEFT JOIN M_単位"
+	xSql = xSql &   " ON SYOKUZAI.単価単位 = M_単位.単位CD " 
+	xSql = xSql & " LEFT JOIN M_単位 AS M_振替単位"
+	xSql = xSql &   " ON SYOKUZAI.本部在庫単位 = M_振替単位.単位CD " 
+
+	xSql = xSql & " LEFT JOIN"
+	xSql = xSql &      " (SELECT "
+	xSql = xSql &        "  CASE WHEN 年月 = dbo.fn_GetGetsudo('" & xstrFurikaebi & "',決算日,月度ﾌﾗｸﾞ) THEN 当月末本部最終仕入単価 ELSE 翌月末本部最終仕入単価 END as 本部単価"
+	xSql = xSql &        " ,CASE WHEN 年月 = dbo.fn_GetGetsudo('" & xstrFurikaebi & "',決算日,月度ﾌﾗｸﾞ) THEN 当月末最終仕入単価 ELSE 翌月末最終仕入単価 END as 店舗単価"
+	xSql = xSql &        " ,M_企業.企業CD,店舗CD,部門CD,企業食材CD FROM G_在庫F "
+	xSql = xSql & "		  LEFT JOIN M_企業"
+	xSql = xSql & "		  ON M_企業.企業CD = G_在庫F.企業CD"
+	xSql = xSql &      " WHERE G_在庫F.企業CD = " & xlngLogonKigyoCd & " AND 店舗CD = " & xlngTenpoCd 
+	if cfTryCLng(xstrFurikaeMotoBumonCd,-1)=-1 then
+		xSql = xSql &      " AND 部門CD = 0"
+	else
+		xSql = xSql &      " AND 部門CD = " & xstrFurikaeMotoBumonCd
+	end if
+	xSql = xSql & ") as WK"
+	xSql = xSql & " ON SYOKUZAI.企業CD =  WK.企業CD "
+	xSql = xSql & " AND SYOKUZAI.店舗CD =  WK.店舗CD "
+	xSql = xSql & " AND SYOKUZAI.企業食材CD =  WK.企業食材CD "
+
+	xSql = xSql & " LEFT JOIN (SELECT * FROM WTS_振替伝票MF_食材 WHERE SESSIONID = '" & Session.SessionID & "' AND 作成日時 = '" & xstrStartUpDateTime & "') AS  WTS_振替伝票MF_食材"
+	xSql = xSql & " ON SYOKUZAI.企業CD = WTS_振替伝票MF_食材.企業CD"
+	xSql = xSql & " AND SYOKUZAI.企業食材CD = WTS_振替伝票MF_食材.企業食材CD"
+
+	' WHERE
+	xSql = xSql & " WHERE"
+	xSql = xSql & " [SYOKUZAI].[企業CD] = " & xlngLogonKigyoCd
+	xSql = xSql & " AND [SYOKUZAI].[店舗CD] = " & xlngTenpoCd
+	'開始終了は加味しない 2014/4/8
+	'xSql = xSql & " AND [SYOKUZAI].[取扱開始日] <= '" & xstrFurikaebi & "'"
+	'xSql = xSql & " AND [SYOKUZAI].[取扱終了日] > '" & xstrFurikaebi & "'"
+	xSql = xSql & " AND [SYOKUZAI].[開始日] <= '" & xstrFurikaebi & "'"
+	xSql = xSql & " AND [SYOKUZAI].[終了日] > '" & xstrFurikaebi & "'"
+	xSql = xSql & " AND NOT ("
+	xSql = xSql & "      [SYOKUZAI].[ロス管理対象区分] = 0 AND "
+	xSql = xSql & "      [SYOKUZAI].[半製品区分] = 1 "
+	'xSql = xSql & "      AND ("
+	'xSql = xSql & "           [SYOKUZAI].[配送部門CD] <> 0 "
+	'xSql = xSql & "           OR  [SYOKUZAI].[配送区分] <> 0 "
+	'xSql = xSql & "         )"
+	xSql = xSql & "     )"
+
+	'▼▼▼検索条件▼▼▼
+	'【半製品】
+		Select Case xintHanseihinKbn
+		Case G_CON_HANSEIHIN_KBN_SHOKUZAI
+			xSql = xSql & "AND [SYOKUZAI].[半製品区分] = 0"
+		Case G_CON_HANSEIHIN_KBN_HANSEIHIN
+			xSql = xSql & "AND [SYOKUZAI].[半製品区分] = 1"
+		End Select
+	'【発注仕入取扱食材】
+		Select Case xintToriatsukaiShokuzaiKbn
+		Case G_CON_HACCHUU_SHIIRE_SHOKUZAI_TORIATSUKAICHUU
+			xSql = xSql & "AND [SYOKUZAI].[取扱終了日] >= '" & xstrFurikaebi & "'"
+		Case G_CON_HACCHUU_SHIIRE_SHOKUZAI_SHUURYOU
+			xSql = xSql & "AND [SYOKUZAI].[取扱終了日] < '" & xstrFurikaebi & "'"
+		End Select
+	'【取扱終了日】
+		xSql = xSql & "AND [SYOKUZAI].[取扱終了日_在庫] >= '" & xstrFurikaebi & "'"
+    '【食材ｺｰﾄﾞ】
+    '
+        Select Case xintShokuzaiCd_kbn
+            Case G_CON_MEISAI_SYOKUZAI_VALUE
+                If xstrShokuzaiCodeFrom <> "" Then
+                    xSql = xSql & " AND [SYOKUZAI].[企業食材CD] = '" & xstrShokuzaiCodeFrom & "'"
+                End If
+            Case G_CON_MEISAI_SYOKUZAI_VALUES
+                If xstrShokuzaiCodeFrom <> "" Then
+                    xSql = xSql & " AND	[SYOKUZAI].[企業食材CD] IN (" & xstrShokuzaiCodeFrom &")"
+                End If
+            Case G_CON_MEISAI_SYOKUZAI_FRONTMATCH
+                xSql = xSql & " AND	[SYOKUZAI].[企業食材CD] LIKE '" & xstrShokuzaiCodeFrom &"%'"
+            Case G_CON_MEISAI_SYOKUZAI_FANGE
+                If xstrShokuzaiCodeFrom <> "" then
+                    xSql = xSql & " AND	[SYOKUZAI].[企業食材CD] >= '" & xstrShokuzaiCodeFrom & "'"
+                end If
+                If xstrShokuzaiCodeTo <> "" then
+                    xSql = xSql & " AND	[SYOKUZAI].[企業食材CD] <= '" & xstrShokuzaiCodeTo & "'"
+                end If
+        End Select
+    'End If
+    
+    ' 【食材名称】
+    If xstrShokuzaiNm <> "" Then
+        xSql = xSql & " AND ([SYOKUZAI].[企業食材名称] LIKE '%" & xstrShokuzaiNm & "%'"
+        xSql = xSql & " OR [SYOKUZAI].[企業食材ｶﾅ名称] LIKE '%" & xstrShokuzaiNm & "%')"
+    End If
+	If xstrKikaku <> "" Then
+		xSql = xSql & " AND [SYOKUZAI].[規格] LIKE '%" & xstrKikaku & "%'"
+	End If
+    '▲▲▲検索条件▲▲▲
+    
+    ' ORDER BY
+    xSql = xSql & " ORDER BY [SYOKUZAI].[企業食材CD]"
+
+	'SQL実行
+    Select Case cfMkSearchTbl_Param(xSql,xParameterList,xintPageHoukou, xintMaxCount,xlngRcdNumber, xShokuzaiSearchCnt, xShokuzaiSearchTbl,"Syokuzai_Itiran(ajax_reload_layer_SyokuzaiSearch.asp)", "layer_shokuzai", False)
+		Case SQL_NG
+			xintResult = 99
+		Case SQL_DATA_NONE
+           Call csOutputSqlLogError_Param("afCreateSQL(meisai_ajax_search.asp):SQL_DATA_NONE", xSql, xParameterList)
+		    xintResult = 0
+    	Case Else
+		xintResult = 1
+	End Select
+	
+	'--------------------------------------------------
+	' DB切断
+	'--------------------------------------------------
+	cfCloseDatabase
+
+    '--------------------------------------------------------
+	' 返却データ作成
+	'--------------------------------------------------------
+	Response.Clear()
+	Response.ContentType = "text/html"
+	Response.Charset = "Shift_JIS"
+	
+	Select Case xintResult
+	Case 99		'エラー発生
+		Response.Write("err")
+		Response.End
+	Case 0		'検索結果無し
+		Response.Write("data_none")
+		Response.End
+	Case 1	'検索成功
+	    Call asCreateHtml_Shokuzai_Search_Header
+        Call asCreateHtml_Shokuzai_Search
+	End Select
+
+   
+    
+Sub asCreateHtml_Shokuzai_Search()
+'************************************************************************
+'*  関数名      : Sub asCreateHtml_Shokuzai_Search()
+'*  機能概要    : 明細部
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴	: Rev 15.2.11 新規作成 by 末永
+'************************************************************************
+%>
+<table width="100%" class="tbl_radius tbl_shadow tbl_border">
+    <colgroup>
+        <col width="20%">
+        <col width="60%">
+        <col width="20%">
+    </colgroup>
+        <tr>
+            <td class="cell_header cell_left" nowrap>食材コード</td>
+            <td class="cell_header cell_left" nowrap>食材名称</td>
+            <td class="cell_header cell_center" nowrap>選択</td>
+        </tr>
+        <%For xIdx = 0 To UBound(xShokuzaiSearchTbl,2)%>
+        <tr>
+            <%' 【食材ｺｰﾄﾞ】 %>
+            <td class="cell_field" id="idShokuzaiSearch_ShokuzaiCd_<%= xIdx %>" name="<%= xIdx %>"><% = xShokuzaiSearchTbl(0, xIdx) %></td>
+            <%' 【食材名称】 %>
+            <td class="cell_field" id="idShokuzaiSearch_ShokuzaiNm_<%= xIdx %>" name="<%= xIdx %>"><% = xShokuzaiSearchTbl(1, xIdx) %></td>
+            <%' 【追加ボタン】%>
+            <% if cstr(xShokuzaiSearchTbl(4, xIdx))="0" then %>
+            <td class="cell_field" id="idShokuzaiSearch_ShokuzaiSentaku_<% = xIdx %>" name="<%= xIdx %>"><img src="<%= G_CON_IMG_BTN_SUB_ADDTION %>" name="ShokuzaiSentaku" alt="食材追加" class="img_button img_center ShokuzaiSentaku" style="margin-top:5px;" id="idShokuzaiSesrch_ShokuzaiSentaku_<% = xIdx %>"/></td>
+            <% else %> 
+            <td class="cell_field" id="idShokuzaiSearch_ShokuzaiSentaku_<% = xIdx %>" name="<%= xIdx %>"><img src="<%= G_CON_IMG_BTN_SUB_NOADDTION %>" name="<%= xIdx %>" alt="食材追加済" class="img_button img_center" style="margin-top:5px;"/></td>
+            <% end if %> 
+            <%' 【食材単価（非表示）】 %>
+            <input type="hidden" id="idShokuzaiSearch_ShokuzaiTani_<% = xIdx %>" name="<%= xIdx %>" value="<% = xShokuzaiSearchTbl(3, xIdx) %>" />
+            <input type="hidden" id="idShokuzaiSearch_ShokuzaiTanka_<% = xIdx %>" name="<%= xIdx %>" value="<% = xShokuzaiSearchTbl(2, xIdx) %>" />
+        </tr>
+        <% Next %>
+</table>
+<%
+End Sub
+ %>
+
+<%
+Sub asCreateHtml_Shokuzai_Search_Header()
+'************************************************************************
+'*  関数名      : Sub asCreateHtml_Shokuzai_Search_Header()
+'*  機能概要    : 明細ヘッダ部
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴	: Rev 15.2.11 新規作成 by 末永
+'*              : Rev 15.8.5  ページ遷移時、検索条件で指定の値が無効になる不具合対応 by 高木
+'************************************************************************
+	Dim xIdx
+	Dim xPage				'現在ページ
+	Dim xPageMax			'総ページ数
+	Dim xVisibleBtnPrev		'前ページボタン表示スタイル
+	Dim xVisibleBtnNext		'次ページボタン表示スタイル
+
+	'--- 現在ページ
+	xPage = xlngRcdNumber/xintMaxCount + 1
+	'--- 総ページ数
+	xPageMax = (clng(xShokuzaiSearchCnt) + clng(xintMaxCount) - 1) \ clng(xintMaxCount)
+	'xPageMax = 5
+	If xPage > 1 Then
+		xVisibleBtnPrev = "visible"
+	Else
+		xVisibleBtnPrev = "hidden"
+	End If
+	If xPage < xPageMax Then
+		xVisibleBtnNext = "visible"
+	Else
+		xVisibleBtnNext = "hidden"
+	End If
+
+%>
+	<div id="divPageButtons">
+
+		<table style="width:100%;">
+		<colgroup>
+			<col />
+			<col width="30%">
+		</colgroup>
+		<tr>
+			<td class="cell_center">
+				<table>
+				<col width="10%">
+				<col width="10%">
+				<col />
+				<col width="10%">
+				<col width="10%">
+				<tr>
+					<td class="cell_center">
+						<img src="<% = G_CON_IMG_BTN_PAGE_PREV2 %>" id="imgPagePrev2" class="img_button" style="visibility:<% = xVisibleBtnPrev %>;" alt="先頭ページに戻る"
+							onclick="asPageMove(this);" />
+					</td class="cell_center">
+					<td>
+						<img src="<% = G_CON_IMG_BTN_PAGE_PREV %>" id="imgPagePrev" class="img_button" style="visibility:<% = xVisibleBtnPrev %>;" alt="前ページに戻る"
+							onclick="asPageMove(this);" />
+					</td>
+					<td class="cell_center" nowrap>
+						<select id="selPage" class="selNum3" onchange="asPageMove(this);">
+						<%
+						For xIdx = 1 To xPageMax
+						%>	
+							<option value="<% = xIdx %>" <% = cfCompareToSelected(xIdx, xPage) %>><% = xIdx %></option>
+						<%
+						Next
+						%>
+						</select>
+						/ <%=xPageMax%>ページ&nbsp;&nbsp;（<%=xShokuzaiSearchCnt%>件）
+					</td>
+					<td class="cell_center">
+						<img src="<% = G_CON_IMG_BTN_PAGE_NEXT %>" id="imgPageNext" class="img_button" style="visibility:<% = xVisibleBtnNext %>;" alt="次ページに進む"
+							onclick="asPageMove(this);" />
+					</td>
+					<td class="cell_center">
+						<img src="<% = G_CON_IMG_BTN_PAGE_NEXT2 %>" id="imgPageNext2" class="img_button" style="visibility:<% = xVisibleBtnNext %>;" alt="最終ページに進む"
+							onclick="asPageMove(this);" />
+					</td>			
+				</tr>
+				</table>
+			</td>
+		</tr>
+		</table>
+
+		<%'ページ遷移用hidden項目 %>
+		<input type="hidden" id="hidPageMax"			value="<%= xPageMax %>">
+
+		<input type="hidden" id="hidMaxCount"      value="<% = xintMaxCount %>" />
+	    <input type="hidden" id="hidRcdNumber"     value="<% = xlngRcdNumber %>" />
+
+	    <input type="hidden" id="hidHanseihinKbn"           value="<% = xintHanseihinKbn %>" />
+	    <input type="hidden" id="hidToriatsukaiShokuzaiKbn" value="<% = xintToriatsukaiShokuzaiKbn %>" />
+	    <input type="hidden" id="hidKikaku"                 value="<% = xstrKikaku %>" />
+	</div>
+<%
+End Sub
+%>
+
+<%
+
+Function afGetTenpo(ByRef rTenpoCd, ByRef rTenpoNm, ByRef rTenpoKbn)
+'************************************************************************
+'*  関数名      : Function afGetTenpo
+'*  機能概要    : 店舗名称を取得
+'*  引数        : ByRef rTenpoCd  : 選択店舗CD(OUT)
+'*		        : ByRef rTenpoNm  : 選択店舗名称(OUT)
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴	: Rev 15.2.11 新規作成 by 末永
+'************************************************************************
+	'----------------------------------------------
+	'　セッション/システム値/初期値を取得
+	'----------------------------------------------
+
+	Dim xintFcMode
+	Dim xstrLogonUserId
+	Dim xstrKitenDay
+	Dim xintTenpoKbn
+	Dim xSql
+	Dim xParameterList
+	Dim xTempCnt
+	Dim xTempTbl()	
+
+	xintFcMode	= G_CON_FC_MODE_NORMAL
+	xlngLogonKigyoCd = cfTryCLng(Trim(Session("wk_ComCd")), 0)
+	xstrLogonUserId = Trim(Session("LogonId"))
+	xintTenpoKbn = G_CON_TENPO_KBN_ALL
+	
+	afGetTenpo = False
+	
+	Set xParameterList = New ParameterList
+	
+	xSql = "SELECT "
+	xSql = xSql & "  [店舗CD]"
+	xSql = xSql & " ,[店舗名称]"
+	xSql = xSql & " ,[店舗区分]"
+	xSql = xSql & " FROM [M_店舗] WITH (NOLOCK)"	
+	xSql = xSql & " WHERE EXISTS "
+	xSql = xSql & "(SELECT * FROM ("
+	xSql = xSql & cfGetSelectedTenpoSubQuery_Param(xintFcMode, xlngLogonKigyoCd, xstrLogonUserId, xintTenpoKbn, xstrKitenDay, "0", xstrFurikaeMotoTenpoCd, xParameterList)
+	xSql = xSql & ") AS WK_店舗"
+	xSql = xSql & " WHERE WK_店舗.企業CD = [M_店舗].[企業CD]"
+	xSql = xSql & " AND WK_店舗.店舗CD = [M_店舗].[店舗CD]"
+	xSql = xSql & ")"
+	
+	Select Case cfMkArraySearchData_Param(xSql, xParameterList, xTempCnt, xTempTbl, "afGetTenpo(default_vbs.asp)", "layer_shokuzai", False)
+	Case SQL_NG, SQL_DATA_NONE
+
+''	Case SQL_DATA_NONE
+''		Call csOutputSqlLogError_Param("afGetTenpo(default_vbs.asp):SQL_DATA_NONE", xSql, xParameterList)
+''		apintResult = G_CON_MEISAI_RESULT_DATA_NONE
+	Case Else
+		'SQL_SUCCESS
+		rTenpoCd	= xTempTbl(0,0)
+		rTenpoNm	= xTempTbl(1,0)
+		rTenpoKbn	= xTempTbl(2,0)
+		
+		afGetTenpo = True
+	End Select
+	
+	Set xParameterList = Nothing
+	
+End Function
+
+
+ %>
+ 

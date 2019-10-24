@@ -1,0 +1,109 @@
+<!-- pattern_vbs.asp -->
+<%
+Response.Charset = "Shift_JIS"
+	
+	'■変数宣言
+	Dim apintPattern_MaxCount			'データ表示件数
+	Dim aplngPattern_RcdNumber			'データレコード位置
+	Dim apintPattern_RcdCount			'データ数
+	Dim apstrPattern_ListTbl()			'データリスト
+	Dim apintPattern_SearchResult		'データ検索結果
+	
+Sub asInitialize_Pattern()
+'************************************************************************
+'*  関数名      : Sub asInitialize_Pattern()
+'*  機能概要    : パターン設定画面の初期処理
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev YY.M.D 新規作成 by----
+'************************************************************************
+	Dim xSql
+	Dim xParameterList
+	
+	
+	'--------------------------------------------------
+	'【prototype】前画面からの引継値を取得
+	'--------------------------------------------------
+	apintPattern_MaxCount	= cfRequestToCInt("selMaxCount", P_CON_MAX_COUNT_DEFAULT)
+	aplngPattern_RcdNumber	= 0
+	
+	
+	
+	'--------------------------------------------------
+	' 【prototype】パターン設定画面表示用データを取得
+	'--------------------------------------------------
+	apintPattern_SearchResult = afSelectList_Pattern(0, _
+													 apintPattern_MaxCount, _
+													 aplngPattern_RcdNumber, _
+													 apintPattern_RcdCount, _
+													 apstrPattern_ListTbl, _
+													 apstrLogName)
+	
+End Sub
+
+Function afSelectList_Pattern(ByVal vintPageHoukou, ByVal vintMaxCount, ByRef rlngRcdNumber, ByRef rintRcdCount, ByRef rstrListTbl(), ByVal vstrLogName)
+'************************************************************************
+'*  関数名      : Function afSelectList_Pattern()
+'*  機能概要    : パターン設定画面表示用データ取得処理
+'*  引数        : ByVal vintPageHoukou : 初回(=0),次ページ処理(=1),前ページ処理(=0,1以外)(IN)
+'*              : ByVal vintMaxCount   : データ表示件数(IN)
+'*              : ByRef rlngRcdNumber  : データレコード位置(IN/OUT)
+'*              : ByRef rintRcdCount   : データ数(OUT)
+'*              : ByRef rstrListTbl    : データリスト(OUT)
+'*              : ByVal vstrLogName    : ログ名称(IN)
+'*  戻り値      : データ検索結果（SQL_DATA_NONE:パターンデータ無し、SQL_NG:異常時、…など）
+'*  備考        :
+'*  更新履歴    : Rev YY.M.D 新規作成 by----
+'************************************************************************
+	Dim xstrHonbuKbn
+	Dim xSql
+	Dim xParameterList
+	
+	Select Case CStr(Session("WK_ComType"))
+	Case CON_SIIRE
+		xstrHonbuKbn = CON_SIIRE
+	Case CON_HONBU
+		xstrHonbuKbn = CON_HONBU
+	Case CON_TENPO
+		xstrHonbuKbn = CON_HONBU
+	End Select
+	
+	Set xParameterList = New ParameterList
+	xSql = "SELECT"
+	xSql = xSql & " パターン.[ﾊﾟﾀｰﾝCD]"
+	xSql = xSql & ",パターン.[ﾊﾟﾀｰﾝ名称]"
+	xSql = xSql & " FROM [M_卸在庫DLﾊﾟﾀｰﾝ] AS パターン WITH(NOLOCK)"
+	xStr = xStr & " WHERE (パターン.企業CD = 0)"
+	xStr = xStr & " OR (パターン.企業区分 = ?"
+	Call xParameterList.AddNumeric(xstrHonbuKbn, 1, 0)						'企業区分…Numeric(1, 0)
+	xStr = xStr & " AND パターン.企業CD = ?"
+	Call xParameterList.AddNumeric(Session("WK_ComCd"), 8, 0)				'企業CD…Numeric(8, 0)
+	xStr = xStr & " AND パターン.DL対象 = 0)"
+	xStr = xStr & " OR (パターン.企業区分 = ?"
+	Call xParameterList.AddNumeric(Session("WK_ComType"), 1, 0)				'企業区分…Numeric(1, 0)
+	xStr = xStr & " AND パターン.企業CD = ?"
+	Call xParameterList.AddNumeric(Session("WK_ComCd"), 8, 0)				'企業CD…Numeric(8, 0)
+	xStr = xStr & " AND パターン.店舗CD = ?"
+	Call xParameterList.AddNumeric(Trim(Session("wk_BrcCd")), 4, 0)			'店舗CD…Numeric(4, 0)
+	xStr = xStr & " AND パターン.DL対象 = 1)"
+	xSql = xSql & " ORDER BY"
+	xSql = xSql & " [企業CD] DESC"
+	xSql = xSql & ",[DL対象] DESC"
+	xSql = xSql & ",[ﾊﾟﾀｰﾝ名称]"
+	xSql = xSql & ",[ﾊﾟﾀｰﾝCD]"
+	xSql = xSql & ""
+	'SQL実行
+	afSelectList_Pattern = cfMkSearchTbl_Param(xSql, _
+											  xParameterList, _
+											  vintPageHoukou, _
+											  vintMaxCount, _
+											  rlngRcdNumber, _
+											  rintRcdCount, _
+											  rstrListTbl, _
+											  "afSelectList_Pattern(pattern_vbs.asp)", _
+											  vstrLogName, _
+											  apblnConst_DebugMode)
+	Set xParameterList = Nothing
+	
+End Function
+%>

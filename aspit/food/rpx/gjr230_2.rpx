@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ActiveReportsLayout 
+	GUIDLIB="{43820671-D2D1-4257-B684-ED4AD8612611}" GUIDREP="{A5097519-316E-46B4-A173-BE890BEFB717}" 
+	LICENSE="1000020061DE9B3D01F1D011A8E100A0C90F29FC30007900790074007400680078006900750069006F0071007200650064007400660068006700640072003400
+		7400660000003B7FD2001B26564594C48DAC4C674BED30006400790033007400680078006900750069006F007100720034003500320066006800670064007200
+		3400740066000000"
+	PrintWidth="10500"
+	DocumentName="ActiveReportsﾄﾞｷｭﾒﾝﾄ"
+	ScriptLang="VBScript"
+>
+<Watermark
+		>
+</Watermark>
+<Script>
+<![CDATA[
+Sub OnReportStart
+	Dim intColNum
+	Dim intRowNum
+	Dim dblColumnSpace
+	Dim dblMarginLeft
+	Dim dblMarginRight
+	Dim dblMarginTop
+	Dim dblMarginBottom
+	Dim dblConTwisp
+	'************** 用紙設定 **************
+	'行列数
+	intColNum = 2
+	intRowNum = 6
+	'余白設定(mm単位)
+	dblMarginLeft     = 19.5
+	dblMarginRight    = 19.5
+	dblMarginTop      = 21.5
+	dblMarginBottom =  21.5
+	dblColumnSpace = 2.6
+	'*************************************
+	'Twips変換係数の設定
+	dblConTwisp = 56.7
+	'余白の設定(mmで指定)
+	rpt.PageSettings.LeftMargin     = CLng(Fix(dblConTwisp * dblMarginLeft))
+	rpt.PageSettings.RightMargin    = CLng(Fix(dblConTwisp * dblMarginRight))
+	rpt.PageSettings.TopMargin      = CLng(Fix(dblConTwisp * dblMarginTop))
+	rpt.PageSettings.BottomMargin = CLng(Fix(dblConTwisp * dblMarginBottom))
+	rpt.Detail.ColumnSpacing        = CLng(Fix(dblConTwisp * dblColumnSpace ))
+	'印刷範囲の設定
+	rpt.PrintWidth = rpt.Printer.PaperWidth - (rpt.PageSettings.LeftMargin + rpt.PageSettings.RightMargin)
+	'列数による設定
+	rpt.Detail.ColumnCount = intColNum 
+	'行数による設定
+	rpt.Detail.Height  = Fix((rpt.Printer.PaperHeight - rpt.PageSettings.TopMargin - rpt.PageSettings.BottomMargin) / intRowNum)
+End Sub]]></Script>
+<PageSettings	LeftMargin="800"
+	RightMargin="730"
+	TopMargin="1080"
+	BottomMargin="1000"
+	PaperSize="9"
+	PaperWidth="11911"
+	PaperHeight="16843"
+	Orientation="1"
+>
+</PageSettings>
+<StyleSheet>
+	<Style Name="Normal"
+	Value="font-family: ＭＳ Ｐゴシック; font-style: normal; font-variant: inherit; font-weight: normal; font-size: 10pt; font-size-adjust: inherit; font-stretch: inherit; color: rgb(0,0,0); background-color: rgb(255,255,255); background-image: inherit; background-repeat: inherit; background-attachment: inherit; background-x-position: inherit; background-y-position: inherit; opacity: inherit; word-spacing: inherit; letter-spacing: inherit; text-decoration: none; vertical-align: inherit; text-transform: inherit; text-align: inherit; text-indent: inherit; unicode-bidi: inherit; line-height: inherit; white-space: inherit; ddo-can-grow: inherit; ddo-can-shrink: inherit; ddo-char-set: 128; "
+	/>
+	<Style Name="Heading1"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 16pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading2"
+	Value="font-family: Times New Roman; font-style: italic; font-variant: inherit; font-weight: bold; font-size: 14pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading3"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 13pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading4"
+	/>
+</StyleSheet>
+<Sections>
+	<Section Type="PageHeader" Name="PageHeader"
+		Visible="0"
+		Height="0"
+		BackStyle="1"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="lblPrintDateTime"
+		Left="7275"
+		Top="0"
+		Width="2925"
+		Height="225"
+		Visible="0"
+		Caption="lblPrintDateTime"
+		ClassName="Normal"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="Detail" Name="Detail"
+		Height="2325"
+		ColumnCount="2"
+		ColumnDirection="1"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+		<Control 
+		Type="AR.DataControl"
+		Name="AdoConn"
+		Left="9071"
+		Top="0"
+		Width="425"
+		Height="425"
+		Visible="0"
+		ConnectionString="Provider=SQLOLEDB.1;Password=sa;Persist Security Info=True;User ID=sa;Initial Catalog=aspit;Data Source=tohosv"
+		LockType="1"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDate"
+		Left="280"
+		Top="360"
+		Width="810"
+		Height="260"
+		Caption="納品日"
+		ClassName="Normal"
+		Style="vertical-align: middle; font-size: 12pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblSama"
+		Left="4185"
+		Top="615"
+		Width="315"
+		Height="555"
+		Caption="様"
+		ClassName="Normal"
+		Style="vertical-align: middle; font-size: 13pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtDate"
+		DataField="日付"
+		Left="1005"
+		Top="360"
+		Width="1590"
+		Height="255"
+		Text="9999/99/99"
+		ClassName="Normal"
+		Style="font-size: 12pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoCD"
+		DataField="仕分店舗CD"
+		Left="3105"
+		Top="360"
+		Width="1275"
+		Height="255"
+		Text="99999999"
+		ClassName="Normal"
+		Style="font-size: 12pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoNM"
+		DataField="仕分店舗名称"
+		Left="285"
+		Top="615"
+		Width="3930"
+		Height="555"
+		Text="ABCDEFGHIJABCDEFGHIJABCDEFGHIJABCDEFGHIJABCDEFGHIJ"
+		ClassName="Normal"
+		Style="font-size: 13pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtFoodNM"
+		DataField="企業食材名称"
+		Left="285"
+		Top="1170"
+		Width="4035"
+		Height="630"
+		Text="ＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮ"
+		ClassName="Normal"
+		Style="font-size: 15pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtAmount"
+		DataField="発注数量"
+		Left="1545"
+		Top="1750"
+		Width="1260"
+		Height="320"
+		Text="99.99"
+		ClassName="Normal"
+		Style="text-align: right; font-size: 14.5pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTanni"
+		DataField="発注単位名称"
+		Left="2865"
+		Top="1750"
+		Width="1000"
+		Height="315"
+		Text="NNNN"
+		ClassName="Normal"
+		Style="font-size: 14.5pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="boxHide"
+		Left="0"
+		Top="0"
+		Width="4785"
+		Height="75"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoNMByteLength"
+		DataField="店舗名称バイト数"
+		Left="3075"
+		Top="315"
+		Width="1365"
+		Height="165"
+		Visible="0"
+		Text="店舗名称バイト数"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 8.5pt; vertical-align: top; background-color: rgb(192,192,255); "
+		>
+		</Control>
+<Script>
+<![CDATA[Sub OnFormat
+	'非表示ボックスの高さを設定
+	rpt.boxHide.Height = rpt.Detail.Height - 200
+	'仕分店舗CDが0の場合、ラベル非表示
+	If CLng(rpt.txtTenpoCD.Text) = 0 Then
+		'塗りつぶし
+		rpt.boxHide.BackStyle = 1
+	Else
+		'透過
+		rpt.boxHide.BackStyle = 0
+	End If
+	'文字バイト数にあわせてFontSizeを変更
+	If CInt(rpt.txtTenpoNMByteLength.Text) < 20 Then
+		rpt.txtTenpoNM.Font.Size = "15"
+	Else
+		rpt.txtTenpoNM.Font.Size = "13"
+	End If
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="PageFooter" Name="PageFooter"
+		Visible="0"
+		Height="0"
+		BackStyle="1"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+
+]]></Script>
+	</Section>
+</Sections>
+</ActiveReportsLayout>

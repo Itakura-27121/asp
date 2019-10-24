@@ -1,0 +1,12 @@
+<div style="width:420px;height:80px;">
+	<input type="hidden" class="LayerHeight" value="120">
+    <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+    <div class="divTitleBox1">
+        <div class="divTitleBox2">
+            <div class="divTitleBox3">「未検品金額」の説明</div>
+        </div>
+    </div>
+    <div class="divDescriptionFrame" style="width:400px;margin-top: 10px;">
+    	外食企業側で未検品の伝票金額です。<br>
+    </div>
+</div>

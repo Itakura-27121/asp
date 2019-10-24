@@ -1,0 +1,79 @@
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<%
+'************************************************************************
+'*  ファイル名　  : title.asp
+'*  機能概要　　　: タイトル画面を表示
+'*  備考　　　　　:
+'*  更新履歴　　　: 2001/03/02 Ver 001 版数を001とする  by 林田
+'************************************************************************
+%>
+<%
+'************************************************************************
+' INCLUDE 
+'************************************************************************
+%>
+<!--#INCLUDE FILE="../../common/include.asp"-->
+
+<html>
+<!-- Revision 1.1.0 2002/03/25 -->
+
+<head>
+<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
+<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
+<link rel="StyleSheet" type="text/css" href="<% = MASTER_STYLESHEET %>">
+</head>
+
+<SCRIPT Language="JavaScript">
+<!--
+//ブラウザの戻るボタンを無効化
+history.forward();
+
+-->
+</SCRIPT>
+
+<body>
+
+	<table BORDER="0" CELLSPACING="0" CELLPADDING="0" ALIGN="left">
+	<tr>
+		<td NOWRAP width="175px" valign="top">
+		<!--タイトル画像-->
+		<%if request("hidKidouFlg") <> "1" then%>
+			<img SRC="images/gmf430.gif" WIDTH="170" HEIGHT="40">
+		<%else%>
+			<img SRC="images/kigyosyokuzaim_title.gif" WIDTH="170" HEIGHT="40">
+		<%end if%>
+		</td>
+	</tr>
+	</table>
+
+	<table BORDER="1" CELLSPACING="1" CELLPADDING="2" bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>" bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
+	<tr>
+		<td bgcolor="<% = MASTER_TABLE_TITLE %>" width="60px" height="12px" nowrap>
+			<font color="white">USER</font>
+		</td>
+		<td colspan="3" NOWRAP bgcolor="<% = MASTER_TABLE_FIELD %>" height="12px">
+			<% = Session("LogonID") %>
+		</td>
+	</tr>
+
+	<tr>
+		<td bgcolor="<% = MASTER_TABLE_TITLE %>" width="60px" height="12px" NOWRAP>
+			<font color="white">企業名</font>
+		</td>
+		<td bgcolor="<% = MASTER_TABLE_FIELD %>" height="12px" NOWRAP>
+			<% = Session("wk_ComName") %>
+		</td>
+
+	</tr>
+	</table>
+
+	<form name="frmList" target="fraList" action="list.asp" method="post">
+		<input type="hidden" name="hidKensakuHoukou" value=0>
+		<input type="hidden" name="selHyoujiList">
+	</form>		
+	<form name="frmCommand" target="fraCommand" action="command.asp" method="post">
+		<input type="hidden" name="selHyoujiList">
+	</form>		
+</body>
+</html>

@@ -1,0 +1,160 @@
+html {
+    height: 100%;
+}
+body {
+    height: 100%;
+    background: url(null) fixed;
+}
+
+div.divCommandLock {
+    background-color: white;
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    height: 88px;
+    margin-top:0px;
+     
+    /* IEのposition:fixedを実現(IE10以前の互換表示) */
+    position: expression('absolute');
+    top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+}
+
+div.divMain {
+    margin-bottom:40px;
+}
+div.divMeisaiMain {
+    margin-top:5px;
+    width:850px;
+}
+div.divKensaku {
+    height:500px;
+}
+
+/***********************************************************************
+ レイヤー用CSS
+    divRuikeiLayer        : 累計金額/原価表示レイヤ
+    divBunruiBetsuLayer   : 商品分類別表示レイヤ
+*/
+#divRuikeiLayer {
+    background-color:white;
+    width:400px;
+    height:auto;
+    padding: 10px 20px 20px 20px;
+    text-align:left;
+}
+#divBunruiBetsuLayer {
+    background-color:white;
+    height:auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+
+/***********************************************************************
+ ﾒﾆｭｰ別生産計画入力画面用CSS
+*/
+.menuHeaderLock {
+    background-color: white;
+    z-index: 11;
+    position: fixed;
+}
+td.menuMeisai_MenuName {
+    width: 200px;
+}
+td.menuMeisai_TotalAmount {
+    width: 50px;
+}
+td.menuMeisai_MochikomiAmount {
+    width: 45px;
+}
+td.menuMeisai_SeisanTotalAmount {
+    width: 44px;
+}
+td.menuMeisai_SeisanAmount {
+    width: 44px;
+}
+td.menuMeisai_TeppanAmount {
+    width: 38px;
+}
+td.menuMeisai_MochidashiAmount {
+    width: 45px;
+}
+td.menuMeisai_MenuCode {
+    width: 120px;
+}
+td.menuMeisai_Kiji {
+    width: 100px;
+}
+td.menuMeisai_Bunrui {
+    width: 100px;
+}
+td.menuMeisai_Baika {
+    width: 45px;
+}
+td.menuMeisai_SeisanGenka {
+    width: 60px;
+}
+td.menuMeisai_MochikomiGenka {
+    width: 60px;
+}
+td.cell_header2 {
+    height: 22px;
+}
+/***********************************************************************
+ Ajax用CSS
+    imgAjaxWait           : AjaxWait画像
+    idAjaxWaitBlock       : Wait中操作のブロックレイヤー
+
+*/
+
+#imgAjaxWait {
+    z-index:60;
+    position:absolute;
+    top:50%;
+    left:50%;
+    margin-top:-5px;
+    margin-left:-5px;
+    display:none;
+}
+#idAjaxWaitBlock {
+    z-index:50;
+    position:absolute;
+    top:0px; left:0px;
+    width:100%;
+    height:100%;
+    display:none;
+    background-color:black;
+    -ms-filter:'alpha( opacity=40 )';   /*IE8以降用*/
+    filter:alpha( opacity=40 );         /*IE7以前用*/
+    opacity:0.4;                        /*IE以外用*/
+}
+
+
+/***********************************************************************
+ その他
+
+*/
+
+select.MultipleSelectBox {
+    width:300px;
+}
+
+img.CommandButton {
+    display:none;
+}
+
+input {
+    vertical-align: middle;
+}
+select {
+    vertical-align: middle;
+}
+img.imgCalender {
+    vertical-align: middle;
+}
+td.updated {
+    color: red;
+}
+input.hasError {
+    background-color: pink;
+    border-color: red;
+}

@@ -1,0 +1,256 @@
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<%
+'************************************************************************
+'*  ?t?@?C?????@  : command.asp
+'*  ?A???@?@?@?@?@: 001
+'*  ?@?\?T?v?@?@?@: ?R?}???h?a?E?d?\?|
+'*  ?o?l?@?@?@?@?@:
+'*  ?X?V???d?@?@?@: 2001/03/29 Ver 001 ?A???d001?A?・?e  by ???I
+'*                : 2006/07/03 Rev 6.6.29 自社仕入先CD対応 by 安倍
+'*          　    : 2009/02/17 Ver 9.2.17 イートアンド対応 by 北原
+'************************************************************************
+%>
+<%
+'************************************************************************
+' INCLUDE 
+'************************************************************************
+%>
+<!--#INCLUDE FILE="../../common/include.asp"-->
+
+<html>
+<head>
+<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
+<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
+<link rel="StyleSheet" type="text/css" href="<% = PURCHASE_STYLESHEET %>">
+<script Language="JavaScript">
+<!--
+
+//ブラウザの戻るボタンを無効化
+	history.forward();
+
+//検索画面の値を取得
+function afSend_Value()
+{
+	var		apstrMonth;
+	var		apstrYear;
+	
+	//企業CDの値を取得
+	document.frmMeisai.hidKigyoCd.value = parent.fraList.document.frmSearch.hidKigyoCd.value;
+	//店舗CDの値を取得
+	document.frmMeisai.hidTenpoCd.value = parent.fraList.document.frmSearch.hidTenpoCd.value;
+	if (parent.fraList.document.frmSearch.hidHonbu.value == 1) {
+		//出力単位の値を取得
+		if (parent.fraList.document.frmSearch.radTani_T(0).checked == true){
+			document.frmMeisai.hidTani.value = 0;
+		}else{
+			document.frmMeisai.hidTani.value = 1;
+		}	
+	} else {
+		// 店舗起動時
+		document.frmMeisai.hidTani.value = parent.fraList.document.frmSearch.hidTani.value;
+	}
+	//出力単位の値を取得
+	//引継仕入日
+	document.frmMeisai.hidYear.value = parent.fraList.document.frmSearch.ShiireFrom_Year.value;
+	document.frmMeisai.hidMonth.value = parent.fraList.document.frmSearch.ShiireFrom_Month.value;
+	//店舗区分
+	document.frmMeisai.hidHonbu.value = parent.fraList.document.frmSearch.hidHonbu.value;
+	if (parent.fraList.document.frmSearch.hidHonbu.value == 1)
+	{
+		// 本部起動の場合は選択されている店舗をチェック
+		if (afSend_Tenpo() == false)
+		{
+			return false;
+		}
+	}
+	else
+	{
+		document.frmMeisai.hidselTenpoCnt.value = 1;
+		document.frmMeisai.hidselTenpoCd(0).value = parent.fraList.document.frmSearch.hidselTenpoCd.value;	
+	}		 
+
+// add-sta 2006/07/04 by Abe
+	if(parent.fraList.document.frmSearch.rdoYusen(0).checked == true) {
+		document.frmMeisai.hidYusen.value = 0;
+	} else {
+		document.frmMeisai.hidYusen.value = 1;
+	}
+// add-end 2006/07/04 by Abe
+//	document.frmMeisai.submit();
+	afPreview();
+	return true;
+}
+function afSend_Tenpo()
+{
+	var apintCnt
+	if (parent.fraList.document.frmSearch.selDataTenpo(0).selected)
+	{
+		document.frmMeisai.hidselTenpoCnt.value = 1;
+		document.frmMeisai.hidselTenpoCd(0).value = "NOSELECT";
+	}
+	else
+	{
+		apintCnt = 0;
+		for(var i = 0;i<= parent.fraList.document.frmSearch.selDataTenpo.length-1;i++)
+		{
+			if (parent.fraList.document.frmSearch.selDataTenpo(i).selected)
+			{
+				document.frmMeisai.hidselTenpoCd(apintCnt).value = parent.fraList.document.frmSearch.hidselTenpoCd(i).value;
+				apintCnt = apintCnt + 1; 
+			}
+		}
+		//2009/02/17 Dell 100店舗ﾁｪｯｸ削除 by kita
+		//if (apintCnt > 100)
+		//{
+			//alert("店舗は100件以内で選択してください");
+			//return false;	
+		//}
+		//else 
+		//{
+			if (apintCnt == 0)
+			{
+				alert("店舗を選択してください");
+				return false;
+			}
+			else
+			{
+				document.frmMeisai.hidselTenpoCnt.value = apintCnt;
+				return true;
+			}
+		//}
+	}
+	return true;
+}
+
+//コマンドボタン動作処理
+function afPreviewimg1()
+{
+	if(document.imgPreview.disabled == false) {
+		document.imgPreview.src="../images/preview_on.gif";
+	}
+}
+function afPreviewimg2()
+{
+	if(document.imgPreview.disabled == false) {
+		document.imgPreview.src="../images/preview.gif";
+	}
+}
+function afMenuimg1()
+{
+document.imgMenu.src="../images/menu_on.gif";
+}
+function afMenuimg2()
+{
+document.imgMenu.src="../images/menu.gif";
+}
+function afTopimg1()
+{
+document.imgTop.src="../images/top_on.gif";
+}
+function afTopimg2()
+{
+document.imgTop.src="../images/top.gif";
+}
+
+function afAskEnd()
+{
+	//プログラム終了確認
+	<% csAskEnd "仕入先別推移表" %>
+	return true;
+}
+function afPreview()
+{
+
+	if (parent.fraList.frmSearch.hidGokei.value==1 && parent.fraList.frmSearch.hidChiku.value==1 && parent.fraList.frmSearch.hidBumon.value==3){
+		alert("表示単位は全て無は選択できません");
+		return false;
+	}
+
+	// ﾌﾟﾚﾋﾞｭｰを無効状態にする
+	document.imgPreview.disabled = true;
+	document.imgPreview.src = "../images/preview_disable.gif"
+
+	parent.fraList.afSetCookie();
+
+	parent.fraList.document.frmSearch.action='../gsr100/meisai.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
+	parent.fraList.document.frmSearch.submit();
+}
+
+-->
+</script>
+<% 
+	call csGetCookie	'クッキー取得関数の呼び出し
+	call csSetCookie
+%>
+</head>
+
+<body onload="">
+	<table align="center" border="0" cellspacing="0" cellpadding="0" width="100%" height="100%">
+	<tr><td nowrap>
+	<!--コマンドボタン-->
+	<table align="center" width="100%" border="0" cellspacing="0" cellpadding="0">
+		<tr>
+			<!--プレビューボタン(使用可)-->
+			<td nowrap align="center"><a href="command.asp#" target="_self" onMouseOver="afPreviewimg1()" onMouseOut="afPreviewimg2()">
+			<img src="../images/preview.gif" name="imgPreview" alt="プレビュー" onclick="afSend_Value();" border="0" width="90" height="18"></td></a>
+		</tr>
+		<tr>
+		    <!--ﾒﾆｭｰに戻るボタン(使用可)-->
+			<td nowrap align="center"><a href="command.asp#" target="_self" onMouseOver="afMenuimg1()" onMouseOut="afMenuimg2()">
+			<img src="../images/menu.gif" name="imgMenu" alt="ﾒﾆｭｰに戻る" onclick="if(afAskEnd()){frmMenu.submit();}" border="0" width="90" height="18"></td></a>
+		</tr>
+		<tr>
+		    <!--ﾛｸﾞｲﾝ画面に戻るボタン(使用可)-->
+			<td nowrap align="center"><a href="command.asp#" target="_self" onMouseOver="afTopimg1()" onMouseOut="afTopimg2()">
+			<img src="../images/top.gif" name="imgTop" alt="topに戻る" onclick="if(afAskEnd()){frmLogin.submit();}" border="0" width="90" height="18"></td></a>
+		</tr>
+	</table>
+	</td></tr>
+
+
+<!--明細表示-->
+<form action="../gsr100/meisai.asp" method="POST" name="frmMeisai" target="fraMeisai" onsubmit="return false">
+	<input type="hidden" name="hidKigyoCd">		<!--検索画面での企業CDからvalueが設定-->
+	<input type="hidden" name="hidTenpoCd">		<!--検索画面での店舗CDからvalueが設定-->
+	<input type="hidden" name="hidTani">		<!--検索画面での出力単位からvalueが設定-->
+	<input type="hidden" name="hidYear">		<!--検索画面での仕入日年（From）-->
+	<input type="hidden" name="hidMonth">		<!--検索画面での仕入日月（From）-->
+	<input type="hidden" name="hidselTenpoCnt">	<!--指定店舗数-->
+	<input type="hidden" name="hidHonbu">		<!--店舗区分 ０：店舗 １：本部-->
+<!-- add-sta 2006/07/04 by Abe -->
+	<input type="hidden" name="hidYusen">		<!-- 自社仕入先優先区分 0:仕入先CD 1:自社仕入先CD -->
+<!-- add-end 2006/07/04 by Abe -->
+	
+<%
+	Dim apintI
+	Dim xIndex
+	
+	'店舗数の取得
+
+	if Session("WK_COMTYPE") = "4"   Then				'店舗
+		xIndex = 2
+	else
+		xIndex = cint(Request("hidIndex")) + 1
+	end if
+
+
+
+	apintI = 0 
+	While apintI < xIndex
+%>
+		<input type="hidden" name="hidselTenpoCd" value="0">
+<%		apintI = apintI + 1
+	Wend
+%>
+</form>
+<!--ﾒﾆｭｰ画面に戻る-->
+<form action="../../menu/default.asp?hidMenuType=<%= Session("WK_ComType")%>" method="POST" name="frmMenu" target="_parent">
+</form>
+<!--ﾛｸﾞｲﾝID入力画面に戻る-->
+<form action="<%=Application("Food_To_Portal")%>" method="POST" name="frmLogin" target="_parent" onsubmit="return false">
+</form>
+	</table>
+
+</body>
+</html>

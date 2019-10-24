@@ -1,0 +1,26 @@
+##############################
+#                            #
+#  ASP向けフォルダ           #
+#                            #
+##############################
+
+# /urlcheck/urlcheck.asp を管理外とする。urlcheck-default.asp をコピーして作ること。
+/urlcheck/urlcheck.asp
+
+# /aspit/food/common/config.asp を管理外とする。config-default.asp をコピーして作ること。
+/aspit/food/common/config.asp
+
+# /aspit/tmpfile 配下は基本的に管理外
+/aspit/tmpfile/*
+!/aspit/tmpfile/.gitkeep
+
+# /aspit/food/rdf 配下は基本的に管理外
+/aspit/food/rdf/*
+!/aspit/food/rdf/.gitkeep
+
+#*.log、*.tmp、*.vbw、.tfignore、Thumbs.db は管理外
+*.log
+*.tmp
+*.vbw
+.tfignore
+Thumbs.db

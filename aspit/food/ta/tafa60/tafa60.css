@@ -1,0 +1,110 @@
+/************************************************************************
+'*	ファイル名		: tafa60.css
+'*	機能概要		: 売上データダウンロード固有スタイルシート
+'*	備考			:
+'*  更新履歴		: Rev 13.7.22  新規作成 by 佐藤
+'*          		: Rev 16.8.18  No.16_021 売上データダウンロードの汎用項目追加（#218）by 藤本
+'*                  : Rev 18.7.25  No.18_034 売上データダウンロード項目追加の件②(s-853) by 松尾み
+'************************************************************************/
+div.div_sub_title {
+	height: 35px;
+	margin: 5px;
+	font-size: 15pt;
+}
+div.div_sub_title_item {
+	float: left;
+	margin: 1px 2px;
+}
+td.cell_button {
+	padding-top: 3px;
+}
+img.img_tree_icon {
+	width: 15px;
+	height: 15px;
+	margin: 5px 1px;
+}
+div.divConvertDetailArea {
+	background-color:white;
+	margin-top: auto;
+	margin-bottom: auto;
+	width:910px;
+	height:500px;
+	top:40px;
+	left:60px;
+}
+/***********************************************************************
+ Ajax用CSS
+	imgAjaxWait           : AjaxWait画像
+	idAjaxWaitBlock       : Wait中操作のブロックレイヤー
+
+*/
+
+#imgAjaxWait {
+	z-index:60;
+	position:absolute;
+	top:50%;
+	left:50%;
+	margin-top:-5px;
+	margin-left:-5px;
+	display:none;
+}
+#idAjaxWaitBlock {
+	z-index:50;
+	position:absolute;
+	top:0px; left:0px;
+	width:100%;
+	height:100%;
+	display:none;
+	background-color:black;
+    -ms-filter:'alpha( opacity=40 )';   /*IE8以降用*/
+    filter:alpha( opacity=40 );         /*IE7以前用*/
+    opacity:0.4;                        /*IE以外用*/
+}
+
+/*
+ 計算項目追加画面(レイヤ)
+*/
+div#divConfigFormulaLayer {
+	background-color:white;
+	margin-top: auto;
+	margin-bottom: auto;
+	width:680px;
+	top:20px;
+	left:30px;
+}
+div.div_sub_title {
+	height: 35px;
+	margin: 5px;
+	font-size: 15pt;
+}
+div.div_sub_title_item {
+	float: left;
+	margin: 1px 2px;
+}
+img.img_tree_icon {
+	width: 15px;
+	height: 15px;
+	margin: 5px 1px;
+}
+td.cell_button {
+	padding-top: 3px;
+}
+
+/*
+ ダウンロード履歴(レイヤ)
+*/
+#divDownloadExecuteHistoryLayer {
+	background-color:white;
+	width:830px;
+	height:auto;
+	padding: 20px 20px 20px 20px;
+	text-align:left;
+}
+
+/*
+ ダウンロード実行履歴補足
+*/
+.divHosoku {
+    margin-top: 10px;
+	color:red;
+}

@@ -1,0 +1,83 @@
+<!-- ﾄﾞﾛｯﾌﾟﾀﾞｳﾝ -->
+<%
+Session("DropDown_Cnt") = Session("DropDown_Cnt") + 1
+Session("Enqueteobj").Add IDX,""
+
+	'vErrorIDに初期値をセット
+	vErrorID = ""
+	if Session("LinkType") = "取引先様への問い合わせ" then
+		if Session("Comtype") = 1 then
+			sql = "Select 企業CD,企業名称 from [M_ユーザ] where 利用者区分 = 2 "
+		else
+			sql = "Select [M_ユーザ].企業CD,[M_ユーザ].企業名称 from M_企業選択 INNER JOIN [M_ユーザ] ON M_企業選択.仕入先CD = [M_ユーザ].企業CD where (M_企業選択.企業CD =" & Session("ComCD") & ")"
+		end if
+	elseif Session("LinkType") = "外食企業様へのお知らせ" then
+		if Session("Comtype") = 1 then
+			sql = "Select 企業CD,企業名称 from [M_ユーザ] where 利用者区分 = 3 "
+		else
+			sql = "Select Distinct [M_ユーザ].企業CD,[M_ユーザ].企業名称 from M_企業選択 INNER JOIN [M_ユーザ] ON M_企業選択.企業CD = [M_ユーザ].企業CD where (M_企業選択.仕入先CD =" & Session("ComCD") & ")"
+		end if
+	end if
+	set rs = server.createobject("adodb.recordset")
+	rs.open sql,Session(MyAppID & "UDbconnection"),adOpenStatic,adLockReadOnly
+
+       '選択レコードが削除されている場合はエラー表示を行う	
+	if rs.eof then
+		rs.close
+		set rs = nothing
+		No_torihiki = 1
+	end if
+
+	if err.Number <> 0 then
+	    Session("ErrorSql") = sql
+	    Session("ErrorNumber") = err.Number
+	    Session("ErrorDescription") = err.Description
+	    Session("ErrorID") = ErrDBConnection
+	    rs.close
+	    set rs = nothing
+	    Response.Redirect "./errors.asp"
+	end if
+
+' ﾃﾞｨｸｼｮﾅﾘｵﾌﾞｼﾞｪｸﾄの生成
+set Session("Dropdownobj" & Session("DropDown_Cnt")) = CreateObject("Scripting.Dictionary")
+
+%>
+
+	<TD NOWRAP width=12% align="right" valign="top">
+		<IMG src="../Image/midashi/toukou-taishou.gif">&nbsp;
+	</TD>
+	<TD NOWRAP width=83% align="left">
+	<SELECT name="dropdown<%= Session("dropdown_Cnt") %>">
+	<OPTION value="">　</OPTION>
+<%
+    if No_torihiki <> 1 then
+	'表示読み込み
+	rs.movefirst
+
+	do while (not rs.eof)
+			wKouhoValue = trim(rs.fields("企業CD"))
+			wKouhoName = trim(rs.fields("企業名称"))
+
+		'候補をﾃﾞｨｸｼｮﾅﾘｵﾌﾞｼﾞｪｸﾄに格納 
+		Session("Dropdownobj" & Session("DropDown_Cnt")).Add wKouhoValue,wKouhoName
+			
+			if Session("Dropdown1") <> "" then 
+				Session("Dropdown" & Session("DropDown_Cnt"))  = Session("Dropdown" & Session("DropDown_Cnt"))
+			else 
+			   Session("Dropdown1") = ""
+			end if
+			if CStr(Session("Dropdown" & Session("DropDown_Cnt"))) = wKouhoValue then %>
+			<OPTION value="<%= wKouhoValue %>" selected><%= wKouhoName %></OPTION>
+			<% else %>
+			<OPTION value="<%= wKouhoValue %>"><%= wKouhoName %></OPTION>
+			<% end if
+		rs.movenext
+	loop
+
+	'クローズ処理
+	rs.Close
+	set rs = nothing
+	end if
+%>
+</SELECT></TD>
+<TD width=5% align="left" valign="top"></TD>

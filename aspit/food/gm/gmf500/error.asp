@@ -1,0 +1,68 @@
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<%
+'************************************************************************
+'*  ファイル名　  : error.asp
+'*  版数　　　　　: 002
+'*  機能概要　　　: 該当データ無しを表示
+'*  備考　　　　　:
+'*  更新履歴　　　: 2001/05/07 Ver 001 版数を001とする  by 田中
+'************************************************************************
+%>
+<%
+'************************************************************************
+' INCLUDE 
+'************************************************************************	
+%>
+
+<!--#INCLUDE FILE="../../common/include.asp"-->
+
+<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
+<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
+<link rel="StyleSheet" type="text/css" href="<% = MASTER_STYLESHEET %>">
+
+<script language="JavaScript">
+<!--
+
+//ブラウザの戻るボタンを無効化
+history.forward();
+	
+-->
+</script>
+
+<html>
+<head>
+<title>該当データなしまたはDBエラー</title>
+</head>
+
+<body>
+<table border="0" cellspacing="0" cellpadding="0" align="center" height="100%" width="100%">
+<tr align="center"><td nowrap align="center">
+<center>
+<%
+select case Request("errorCd")
+case "0"
+	%>
+	<font color="red" size="4"><strong>企業仕入先マスタに必要なデータが存在しませんでした<br></strong></font>
+	<%
+case "1"
+	%>
+	<font color="red" size="4"><strong>大分類マスタに必要なデータが存在しませんでした<br></strong></font>
+	<%
+case "99"
+'DBエラー処理
+	%>
+	<font color="red" size="4"><strong>処理がタイムアウトになりました<br>時間をおいて再度実行してください<br></strong></font>
+	<%
+end select
+%>
+<p>
+		<!--ﾒﾆｭｰ画面に戻る-->
+			<form action="../../menu/default.asp?hidMenuType=<%= Session("WK_ComType")%>" method="post" id="form1" name="form1">
+				<input type="submit" value="メニュー画面へ" style="HEIGHT: 25px; WIDTH: 110px" id="submit1" name="submit1">
+			</form>
+</center>
+</td></tr></table>
+</body>
+</html>
+

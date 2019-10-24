@@ -1,0 +1,18 @@
+<div style="width:800px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「マスタ単価自動反映区分」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		発注時と納品時で食材マスタの単価が変更された場合、変更後の単価を反映するかどうか設定します。<br>
+        ※発注時は単価変更申請が未承認の状態で、納品時には承認されているケースなど。<br>
+        　反映無し：発注時の単価のままで変更は反映しません。<br>
+        　未検品伝票に反映：変更後の食材マスタの単価を反映します。（検品済みの伝票には反映されません。）（初期値）
+	</div>
+</div>

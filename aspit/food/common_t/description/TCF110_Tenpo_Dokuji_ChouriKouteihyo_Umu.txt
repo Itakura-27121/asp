@@ -1,0 +1,16 @@
+<div style="width:650px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1">
+		<div class="divTitleBox2">
+			<div class="divTitleBox3">
+				「店舗独自の調理工程表有無」の説明
+			</div>
+		</div>
+	</div>
+	<div class="divDescriptionFrame" style="margin-top: 10px;width:625px;">
+		店舗メニューにて、既に同じメニューCDの調理工程表が作成されている場合「有」と表示します。</br>
+		その場合、業態メニューの調理工程表は無条件に該当店舗には「非公開」となります。</br>
+		業態メニューの調理工程表を公開したい場合、店舗メニューの調理工程表の削除処理を実施してください。
+	</div>
+</div>

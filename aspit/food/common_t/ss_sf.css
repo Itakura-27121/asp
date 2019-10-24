@@ -1,0 +1,103 @@
+/************************************************************************
+'*  ファイル名      : ss_sf.css
+'*  機能概要        : 食の安心用のスタイルシート
+'*  備考            : タイトル：茶系、表：緑系
+'*  更新履歴        : Rev 11.6.17  新規作成 by 吉村
+'*                  : Rev 13.10.29 divDescriptionFrameを追加 by 吉村
+'*                  : Rev 14.4.14  グラデーション記述の統一 by 吉村
+'************************************************************************/
+/*
+ bodyの背景指定
+*/
+body.main {  
+	background-color: white;
+}
+
+/*
+ 画面構造用
+	div.divKensakuFrame  : 検索画面枠
+	div.divDescriptionFrame : 説明画面枠
+*/
+div.divKensakuFrame{
+	border-color:#daa520;
+}
+div.divDescriptionFrame{
+	border-color:#daa520;
+}
+
+/*
+ セル属性クラス
+	cell_header        : 明細ヘッダ項目
+	cell_field         : 明細フィールド値項目
+	cell_header2       : 明細ヘッダ項目（マスタ系色…ポータルの環境設定で使用）
+	cell_field2        : 明細フィールド値項目（マスタ系色…ポータルの環境設定で使用）
+	
+	※グラデーションについて
+	background:linear-gradient      : 今後の標準(IE10～)
+	background:-webkit-gradient     : webkit系ブラウザ(iOS/Android)
+	background:-moz-linear-gradient : mozilla系ブラウザ(Firefox)
+	-ms-filter                      : IE8、IE9
+	//filter                        : IE7以前
+*/
+.cell_header {
+	color: white;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #45cd45, #008000);
+	background:-webkit-gradient(linear, left top, left bottom, from(#45cd45), to(#008000));
+	background:-moz-linear-gradient(#45cd45, #008000);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#45cd45,EndColorStr=#008000)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#45cd45,EndColorStr=#008000);
+}
+.cell_header2 {
+	color: white;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ff7f50, #ff3333);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ff7f50), to(#ff3333));
+	background:-moz-linear-gradient(#ff7f50, #ff3333);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#ff3333)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#ff3333);
+}
+.cell_header3 {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #d3ffa8, #59e159);
+	background:-webkit-gradient(linear, left top, left bottom, from(#d3ffa8), to(#59e159));
+	background:-moz-linear-gradient(#d3ffa8, #59e159);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#d3ffa8,EndColorStr=#59e159)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#d3ffa8,EndColorStr=#59e159);
+}
+.cell_field {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #fff0f8, #ffe4b5);
+	background:-webkit-gradient(linear, left top, left bottom, from(#fff0f8), to(#ffe4b5));
+	background:-moz-linear-gradient(#fff0f8, #ffe4b5);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fff0f8,EndColorStr=#ffe4b5)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fff0f8,EndColorStr=#ffe4b5);
+}
+.cell_field2 {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #fff0f8, #ffe4b5);
+	background:-webkit-gradient(linear, left top, left bottom, from(#fff0f8), to(#ffe4b5));
+	background:-moz-linear-gradient(#fff0f8, #ffe4b5);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fff0f8,EndColorStr=#ffe4b5)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fff0f8,EndColorStr=#ffe4b5);
+}
+
+/* ************************** class/id 関連 *************************** */
+/*
+ 画面構造用
+	div.divImageBox  : コマンド内画像のdiv
+	div.divTitleBox1 : タイトル左側の矩形1
+	div.divTitleBox2 : タイトル左側の矩形2
+*/
+div.divImageBox {
+	border-bottom-color: #daa520;
+}
+div.divTitleBox1 {
+	border-left-color: #8b4513;
+}
+div.divTitleBox2 {
+	border-left-color: #daa520;
+}

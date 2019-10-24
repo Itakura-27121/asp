@@ -1,0 +1,74 @@
+/************************************************************************
+'*  ファイル名: tmfi10.css
+'*  機能概要　: 固有スタイルシート
+'*  備考　　　:
+'*  更新履歴　: Rev11.6.10 新規作成 by 田坂
+'***********************************************************************/
+div.divTouroku {
+    background-color:white;
+    margin-top: auto;
+    margin-bottom: auto;
+    width:480px;
+    height:200px;
+    top:20px;
+    left:30px;
+}
+
+div.divKensaku {
+    background-color:white;
+    margin-top: auto;
+    margin-bottom: auto;
+    width:600px;
+    height:200px;
+    top:20px;
+    left:30px;
+}
+
+.divScroll {
+    width: 517px;
+    height: 282px;
+    overflow: auto;
+    margin-left:10px;
+    text-align:left;
+}
+
+table.tablewidth{
+	width: 500px;;
+}
+
+table.tablemargin_top_0{
+	margin-top: 0px;
+	border-top-style:none;
+}
+
+table.tablemargin_bottom_0{
+	margin-bottom: 0px;
+	border-bottom-style:none;
+}
+
+/********************************
+    登録画面
+********************************/
+/* 分析グループCD */
+.lblAnalysisGroupCodewidth{
+	width: 30px;
+}
+
+
+/********************************
+    共通
+********************************/
+/* 分析グループ名称 */
+.txtAnalysisGroupNamewidth{
+	width: 210px;
+}
+
+/* エラーメッセージ */
+.error_massage {
+	color: red;
+	font-weight: bold;
+}
+body
+{
+    overflow-x: hidden;
+}

@@ -1,0 +1,30 @@
+BODY
+{
+    BACKGROUND-COLOR: #ffffec;
+    BACKGROUND-IMAGE: none;
+    BACKGROUND-REPEAT: repeat;
+    COLOR: #000000;
+    FONT-FAMILY: 'ArialMT';
+    FONT-SIZE: 18px;
+}
+A
+{
+    COLOR: #333399;
+    FONT-FAMILY: 'ArialMT';
+    FONT-SIZE: 18px
+}
+TABLE
+{
+    FONT-SIZE: 18px
+}
+
+.clsTopCategory
+{
+    BACKGROUND-COLOR: #FFFFC8;
+    BACKGROUND-IMAGE: none;
+    BACKGROUND-REPEAT: repeat;
+    COLOR: #000000;
+    FONT-FAMILY: 'ArialMT';
+    FONT-SIZE: 18px
+}
+

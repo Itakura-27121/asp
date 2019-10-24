@@ -1,0 +1,19 @@
+<div style="width:600px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「発注時コメント使用区分」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		発注入力時に外食企業がコメント入力できるようにするか、しないかの設定です。<br />
+		 ・使用する<br />
+                　 …外食企業の発注画面で、納品日ごとにコメントを入力できるようになります。<br /><br />
+		 ・使用しない<br />
+                　 …外食企業側で発注コメントの入力はできません。 (初期値)
+	</div>
+</div>

@@ -1,0 +1,14 @@
+/*Rev14.11.13*/
+
+.cell_header_warningdisp{
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #bbeebb, #ccffcc);
+	background:-webkit-gradient(linear, left top, left bottom, from(#bbeebb), to(#ccffcc));
+	background:-moz-linear-gradient(#bbeecc, #ccffcc);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#bbeebb,EndColorStr=#ccffcc)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#bbeebb,EndColorStr=#ccffcc);
+}

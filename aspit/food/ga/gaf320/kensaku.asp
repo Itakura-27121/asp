@@ -1,0 +1,537 @@
+<%@ Language=VBScript %><% Option Explicit %>
+<%
+'************************************************************************
+'*  ﾌｧｲﾙ名		: kensaku.asp
+'*  版数			: 001
+'*  機能概要		: 検索画面を表示
+'*  備考			:
+'*  更新履歴　　	: 2001/09/20 Ver 001 版数を001とする  by 宮城
+'*                  : 2008/01/07 Rev 8.1.7 売上年表示の不具合に対応 by 安倍
+'************************************************************************
+%>
+<%
+'************************************************************************
+' INCLUDE 
+'************************************************************************
+'変数宣言
+Dim aglngKigyoCd				'所属企業ｺｰﾄﾞ
+Dim Kbn
+Dim agintError					'ｴﾗｰ処理ｺｰﾄﾞ
+
+Dim agstrSysDate				'ｼｽﾃﾑ日付
+Dim agstrDateN_F				'対象期間FROM
+Dim agstrDateN_T				'対象期間TO
+Dim agstrDateG_F				'対象期間月度FROM
+Dim agstrDateG_T				'対象期間月度TO
+
+Dim agstrDateP_F				'対象期間先月度FROM
+Dim agstrDateP_T				'対象期間先月度TO
+
+Dim agstrKessanD				'決算日
+Dim agstrKessanM				'決算月
+
+Dim agintIndex					'ｶｳﾝﾀ
+DIm agintNendoFlg				'年度フラグ
+Dim agintGetudoFlg				'月度フラグ
+Dim agstrNendo					'年度
+Dim agstrGetudo					'月度
+
+Dim agintKBN					'店舗区分
+Dim agstrTenpoDataTbl()			'店舗保存配列
+Dim agstrTenpoDataCnt			'店舗保存配列・件数
+Dim agstrTenpoData				'全店舗ｺｰﾄﾞ格納文字列
+Dim strFlg
+
+%>
+<!--#INCLUDE FILE="../../common/include.asp"-->
+
+<html>
+<head>
+<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
+<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
+<link rel="StyleSheet" type="text/css" href="<% = SELL_STYLESHEET %>">
+
+<script Language="JavaScript">
+<!--
+	//ﾌﾞﾗｳｻﾞの戻るﾎﾞﾀﾝを無効化
+	history.forward();
+-->
+</script>
+
+</head>
+
+<%
+
+	call asMain()
+
+%>
+
+<%
+Sub asMain
+'************************************************************************
+'*  関数名　　: Sub asMain() 
+'*  版数　　　: 001
+'*  機能概要　: ﾒｲﾝ処理
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2001/07/25 Ver 001 版数を001とする  by 林田
+'************************************************************************
+	
+	aglngKigyoCd   = Session("wk_ComCD")
+	
+	'検索条件の日付ﾃﾞｰﾀ取得
+	if (afGetHiduke=false) then
+		call asErrorHTML
+		exit sub
+	end if
+
+	'検索条件の店舗ﾃﾞｰﾀ取得
+	if (afGetTenpo=false) then
+		call asErrorHTML
+		exit sub
+	end if
+	
+	call asMakeMonth
+
+	'HTML作成
+	call asMakeHTML
+	
+End Sub
+%>
+
+<%
+function afGetHiduke()
+'************************************************************************
+'*  関数名　　: function afGetHiduke() 
+'*  版数　　　: 001
+'*  機能概要　: 決算日取得
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2001/07/25 Ver 001 版数を001とする  by 林田
+'************************************************************************
+	Dim apstrSql				'SQL文字列
+	Dim apintKensu				'件数
+	Dim apstrData()				'決算ﾃﾞｰﾀ
+	Dim apstrNendo	
+	Dim apstrbefore
+	
+	'ｼｽﾃﾑ日付取得(yyyy/mm/dd)
+	agstrSysDate=left(cfSetDatetime(),10)
+	'先月
+	apstrbefore = dateadd("m",-1,agstrSysDate)
+	'決算月・決算日を抽出
+	apstrSql = " SELECT 決算月,決算日,年度ﾌﾗｸﾞ,月度ﾌﾗｸﾞ FROM M_企業" & _
+			   " WHERE 企業CD=" & aglngKigyoCd
+
+	Select Case cfMkArraySearchData(apstrSql,apintKensu,apstrData,true)
+	case SQL_NG
+	'ｴﾗｰ
+		agintError = SQL_NG
+		exit function
+	case SQL_DATA_NONE
+	'検索ﾃﾞｰﾀ無し
+		agintError = 1
+		exit function
+	case SQL_SUCCESS
+	end select
+
+	'年度ﾌﾗｸﾞ,月度ﾌﾗｸﾞ
+	agintNendoFlg = apstrData(2,0)
+	agintGetudoFlg = apstrData(3,0)
+	
+	'月・日の累計期間を算出するときに比較する
+	agstrKessanM = right("00" & clng(apstrData(0,0)),2)
+	agstrKessanD = right("00" & clng(apstrData(1,0)),2)
+	
+	'月度を検索
+	agstrGetudo=cfChangeNengetudo(format(agstrSysDate,"yyyy/mm/dd"),agstrKessanM,agstrKessanD,agintNendoFlg,agintGetudoFlg)
+	'先月度
+	apstrbefore=cfChangeNengetudo(format(apstrbefore,"yyyy/mm/dd"),agstrKessanM,agstrKessanD,agintNendoFlg,agintGetudoFlg)
+	'年度を検索
+	agstrNendo= left(agstrGetudo,4)
+	
+	call csChangeNendo(left(agstrGetudo,4),right("00" & agstrKessanM,2),right("00" & agstrKessanD,2),agintNendoFlg,agintGetudoFlg,agstrDateN_F,agstrDateN_T)
+	call csChangeGetudo(agstrGetudo,right("00" & agstrKessanM,2),right("00" & agstrKessanD,2),agintNendoFlg,agintGetudoFlg,agstrDateG_F,agstrDateG_T)
+	'先月度の開始日付
+	call csChangeGetudo(apstrbefore,right("00" & agstrKessanM,2),right("00" & agstrKessanD,2),agintNendoFlg,agintGetudoFlg,agstrDateP_F,agstrDateP_T)
+
+	afGetHiduke = true
+
+End function
+%>
+
+
+<%
+function afGetTenpo()
+'************************************************************************
+'*  関数名　　: function afGetTenpo() 
+'*  版数　　　: 001
+'*  機能概要　: 検索条件の店舗ﾃﾞｰﾀ取得
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2001/07/25 Ver 001 版数を001とする  by 林田
+'************************************************************************
+Dim apstrSql		'SQL文
+Dim aplngTenpoCd	'店舗ｺｰﾄﾞ
+Dim aplngIndex		'ﾙｰﾌﾟｶｳﾝﾀ
+
+	afGetTenpo = false
+	
+	aplngTenpoCd = Session("wk_BrcCD")
+
+	'店舗ｺｰﾄﾞが本部か店舗か判断	
+	apstrSql = "SELECT 店舗区分 FROM M_店舗" & _
+			   " WHERE 店舗CD=" & aplngTenpoCd & " and 企業CD = " & aglngKigyoCd 
+ 
+	Select Case cfGetSearchData(apstrSql,agintKBN,true)
+	case SQL_NG
+	'ｴﾗｰ
+		agintError = SQL_NG
+		exit function
+	case SQL_DATA_NONE
+	'検索ﾃﾞｰﾀ無し
+		agintError = 2
+		exit function
+	case SQL_SUCCESS
+	end select
+	
+	'店舗ﾏｽﾀからﾃﾞｰﾀ取得
+	'店舗区分が「店舗」のみ
+	apstrSql = " SELECT 店舗CD,店舗名称" & _
+			   " FROM M_店舗" & _
+			   " WHERE 企業CD=" & aglngKigyoCd & _
+			   " AND 店舗区分=0"
+			   
+	'自店舗の店舗区分が「本部」の場合のみ全店舗表示
+	if agintKBN = "0" then
+		apstrSql = apstrSql & _
+				   " AND 店舗CD=" & aplngTenpoCd
+	end if
+
+	apstrSql = apstrSql & _
+		   " ORDER BY 店舗CD" 
+	
+	select case cfMkArraySearchData(apstrSql,agstrTenpoDataCnt,agstrTenpoDataTbl,True)
+	case SQL_NG
+	'ｴﾗｰ
+		agintError = SQL_NG
+		exit function
+	case SQL_DATA_NONE
+	'検索ﾃﾞｰﾀ無し
+		agintError = 2
+		exit function
+	case SQL_SUCCESS
+	end select
+	
+	'選択無し対応のため、全店舗分の店舗ｺｰﾄﾞも変数にもっておく
+	agstrTenpoData = ""
+	for aplngIndex = 0 to ubound(agstrTenpoDataTbl,2)
+		if aplngIndex = 0 then
+			agstrTenpoData = agstrTenpoDataTbl(0,aplngIndex)
+		else
+			agstrTenpoData = agstrTenpoData & "," & agstrTenpoDataTbl(0,aplngIndex)
+		end if
+	next
+
+	afGetTenpo = true
+
+End function
+%>
+
+<%
+Sub asMakeHTML()
+'************************************************************************
+'*  関数名　　: Sub asMakeHTML() 
+'*  版数　　　: 001
+'*  機能概要　: HTML文作成
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2001/09/17 Ver 001 版数を001とする  by 宮城
+'************************************************************************
+dim apintIdx
+dim apintyyyy
+dim apintmm
+dim apintd
+dim apdate
+%>
+	<!--HTML本文開始-->
+	<body onload="afInnerHTML();afGetYoubi();">
+	<form action="meisai.asp" method="POST" name="frmKensaku" onsubmit="return false" target="fraMeisai">
+	<!--リセットボタン-->
+	<table  ALIGN="center" width="370px" border="0">
+		<tr>
+		<td width="270px"></td>
+			
+		<tr>
+	</table>
+	<!--検索条件ヘッダ-->
+	<table ALIGN="center" WIDTH="370px" BORDER="1" CELLSPACING="1" CELLPADDING="2" bordercolor="<% = BUYING_TABLE_BORDERCOLOR %>" bordercolordark="<% = SELL_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = SELL_TABLE_BORDERCOLORLIGHT %>">
+
+    <tr>
+		<td WIDTH="60px" bgcolor="<% = SELL_TABLE_TITLE %>" nowrap>
+			<font color="white">売上日</font>
+		</td>
+		
+		<td WIDTH="250px" noWrap HEIGHT="20px" bgcolor="<% = SELL_TABLE_FIELD %>" id="idTaisyo"></td>
+		<td bgcolor="<% = SELL_TABLE_FIELD %>">
+			<input type="button" value="入力リセット" style="WIDTH: 100px" id="reset1" name="btnReset" 
+				 onclick="reset();afInnerHTML();afGetYoubi();">
+		</td>
+	</tr>
+	
+	<% if agintkbn = "1" then %>
+		<tr>
+			<td width="60px" nowrap bgcolor="<% = SELL_TABLE_TITLE %>">
+				<font color="white">店舗名</font>
+			</td>
+			<td nowrap bgcolor="<% = SELL_TABLE_FIELD %>" colspan=2>
+				<select name="selTenpo" style="WIDTH: 200px" >
+				<%
+				for apintIdx=0 to agstrTenpoDataCnt-1
+				%>
+				<option value="<% = agstrTenpoDataTbl(0,apintIdx)%>"><% = agstrTenpoDataTbl(1,apintIdx) %></option>
+				<%
+				next
+				%>
+				</select>	
+			</td>
+		</tr>
+	
+	<% else %>
+		<input type="hidden" name="selTenpo" value="<%=Session("wk_BrcCD")%>">
+	
+	<% end if %>
+	
+	</table>
+	
+		<input type="hidden" name="hidKigyoCd" value="<% = aglngKigyoCd %>">
+		<input type="hidden" name="hidKessanD" value="<% = agstrKessanD %>">
+		<input type="hidden" name="hidKessanM" value="<% = agstrKessanM %>">
+		<input type="hidden" name="hidNendoFlg" value="<% = agintNendoFlg %>">
+		<input type="hidden" name="hidGetudoFlg" value="<% = agintGetudoFlg %>">
+		<input type="hidden" name="hidSysYear" value="<% = DatePart("yyyy",now) %>">
+		<input type="hidden" name="hidSysMonth" value="<% = DatePart("m",now) %>">
+		<input type="hidden" name="hidSysDay" value="<% = DatePart("d",now) %>">
+		<input type="hidden" name="hidGatudoy" value="<% = DatePart("yyyy",agstrDateG_F)%>">
+		<input type="hidden" name="hidGatudom" value="<% = DatePart("m",agstrDateG_F)%>">
+		<input type="hidden" name="hidGatudoPm" value="<% = DatePart("m",agstrDateP_F)%>">
+		<input type="hidden" name="hidGatudod" value="<% = DatePart("d",agstrDateG_F)%>">
+		<input type="hidden" name="hidGatudoPd" value="<% = DatePart("d",agstrDateP_F)%>">
+		<input type="hidden" name="hidkbn" value="<% = agintkbn %>">
+		<input type="hidden" name="hidTenpoData" value="<% = agstrTenpoData %>">
+		<input type="hidden" name="nextjyoken" value="<%=request("nextjyoken")%>">
+	</form>
+	</body>
+	</html>
+<%
+End Sub
+%>
+
+<%
+Sub asErrorHTML()
+'************************************************************************
+'*  関数名　　: Sub asErrorHTML() 
+'*  版数　　　: 001
+'*  機能概要　: ｴﾗｰHTML文作成
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2001/07/25 Ver 001 版数を001とする  by 林田
+'************************************************************************
+%>
+	<script Language="JavaScript">
+	<!--
+	function GotoError()
+	{
+		top.location.href = "error.asp?errorCd=<% = agintError %>";
+	}
+	-->
+	</script>
+	<body OnLoad="GotoError();"></body>
+<%
+End Sub
+%>
+
+<%
+Sub asMakeMonth()
+'************************************************************************
+'*  関数名　　: Sub asMakeMonth() 
+'*  版数　　　: 001
+'*  機能概要　: 日付HTML作成
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2001/09/17 Ver 001 版数を001とする  by 宮城
+'************************************************************************
+Dim apintIdx
+
+%>
+<script Language="JavaScript">
+<!--
+var agstrSysDate = "" + <%=left(agstrSysDate,4)%> + <%=mid(agstrSysDate,6,2)%> + <%=right(agstrSysDate,2)%>;
+var agstrDateG   = "" + <%=left(agstrDateG_F,4)%> + <%=mid(agstrDateG_F,6,2)%> + <%=right(agstrDateG_F,2)%>;
+
+function afInnerHTML()
+{
+var apstrHTML;
+
+	//対象日
+	apstrHTML = "<select size='1' name='Taisyo_Year' style='HEIGHT: 20px; WIDTH: 55px' onclick='afGetYoubi();'>";
+	<%	for apintIdx = cint(left(agstrDateN_F,4)) - URIAGE_YEARRANGE to cint(left(agstrDateN_T,4))
+	%>	apstrHTML = apstrHTML + "<option value='<% = apintIdx %>'><%=apintIdx%></option>";
+	<%	next
+	%>	
+	apstrHTML = apstrHTML + "</select>&nbsp;年&nbsp;";
+	apstrHTML = apstrHTML + "<select name='Taisyo_Month' size='1' style='HEIGHT: 20px; WIDTH: 40px' onclick='afGetYoubi();'>";
+	<%	for apintIdx = 1 to 12
+	%>	apstrHTML = apstrHTML + "<option value='<% = right("00" & apintIdx,2) %>'><%=apintIdx%></option>";
+	<%	next
+	%>		
+	apstrHTML = apstrHTML + "</select>&nbsp;月&nbsp;";
+	apstrHTML = apstrHTML + "<select name='Taisyo_Day' size='1' style='HEIGHT: 20px; WIDTH: 40px' onclick='afGetYoubi();'>";
+	<%	for apintIdx = 1 to 31
+	%>	apstrHTML = apstrHTML + "<option value='<% = right("00" & apintIdx,2) %>'><%=apintIdx%></option>";
+	<%	next
+	%>	apstrHTML = apstrHTML + "</select>&nbsp;日&nbsp;<font id='Youbi'></font>";
+
+	idTaisyo.innerHTML=apstrHTML;
+	
+	frmKensaku.Taisyo_Year.value=<% = left(agstrSysDate,4) %>;
+	frmKensaku.Taisyo_Month.value="<% = mid(agstrSysDate,6,2) %>";
+	frmKensaku.Taisyo_Day.value="<% = right(agstrSysDate,2) %>";
+	
+	if (<%=request("hidstart")%>==1){if (<%=request("hidstr")%>==0)
+	{
+		frmKensaku.Taisyo_Year.value=<% = left(request("hidDate"),4) %>;
+		frmKensaku.Taisyo_Month.value="<% = mid(request("hidDate"),6,2) %>";
+		frmKensaku.Taisyo_Day.value="<% =right(request("hidDate"),2) %>";
+		frmKensaku.selTenpo.value = <% = request("hidTenpocd")%>;
+		frmKensaku.action='meisai.asp?hidPhase=0&hidstart=<%=Request("hidstart")%>&nextjyoken=<%=request("nextjyoken")%>';
+		frmKensaku.submit();
+	}
+	}
+	
+	//店舗選択コンボ
+	if (<%=agintkbn%>==1){
+	
+		apstrHTML = "<table ALIGN='center' WIDTH='370px' BORDER='1' CELLSPACING='1' CELLPADDING='2' bordercolor='<% = BUYING_TABLE_BORDERCOLOR %>' bordercolordark='<% = SELL_TABLE_BORDERCOLORDARK %>' bordercolorlight='<% = SELL_TABLE_BORDERCOLORLIGHT %>'>"
+		apstrHTML = apstrHTML + "<tr>"
+		apstrHTML = apstrHTML + "	<td width='60px' nowrap bgcolor='<% = SELL_TABLE_TITLE %>'><font color='white'>店舗名</font></td>"
+		apstrHTML = apstrHTML + "		<td width='310px' bgcolor='<% = SELL_TABLE_FIELD %>' nowrap>"
+		apstrHTML = apstrHTML + "			<select name='selTenpo' style='WIDTH: 200px' >"
+		<%
+		for apintIdx=0 to agstrTenpoDataCnt-1
+		%>
+		apstrHTML = apstrHTML + "<option value='<% = agstrTenpoDataTbl(0,apintIdx)%>'><% = agstrTenpoDataTbl(1,apintIdx) %></option>"
+		<%
+		next
+		%>
+		apstrHTML = apstrHTML + "			</select>	"
+		apstrHTML = apstrHTML + "		</td>"
+		apstrHTML = apstrHTML + "	</tr>"
+		apstrHTML = apstrHTML + "</table>"
+		//idTenpo.innerHTML=apstrHTML;
+		//apstrHTML = "<font color='white'>店舗名</font>"
+		//idTenpo1.innerHTML=apstrHTML;
+		//idTenpo.innerHTML="";
+		//idTenpo1.innerHTML="";
+	}
+}
+
+//対象日チェック
+function afTaisyobiChk()
+{
+	
+	//システム日付以降はエラー
+	if (afSysDateCompare(document.frmKensaku.Taisyo_Year,document.frmKensaku.Taisyo_Month,document.frmKensaku.Taisyo_Day)==false){return false};
+	<%csChkDate "parent.fraKensaku.frmKensaku.Taisyo_Year","parent.fraKensaku.frmKensaku.Taisyo_Month","parent.fraKensaku.frmKensaku.Taisyo_Day"%>	 
+	return true;
+
+}
+
+//システム日付大小比較チェック
+function afSysDateCompare(xYear,xMonth,xDay)
+{
+	var xSysYear = document.frmKensaku.hidSysYear.value;
+	var xSysMonth = document.frmKensaku.hidSysMonth.value;
+	var xSysDay = document.frmKensaku.hidSysDay.value;
+	var xGetuY = document.frmKensaku.hidGatudoy.value;
+	var xGetuM = document.frmKensaku.hidGatudoPm.value;
+	var xGetuD = document.frmKensaku.hidGatudoPd.value;
+	var xGetDate
+	var xSysDate;
+	var xTaisyoTo;
+	
+	//システム月のフォーマット
+	xSysDate = xSysYear;
+	if (xSysMonth.length == 1){
+		xSysDate = xSysDate + "0" + xSysMonth;
+	}else{
+		xSysDate = xSysDate + xSysMonth;
+	}
+	
+	//システム日のフォーマット
+	if (xSysDay.length == 1){
+		xSysDate = xSysDate + "0" + xSysDay;
+	}else{
+		xSysDate = xSysDate + xSysDay;
+	}
+	//月のフォーマット
+	xGetDate = xSysYear;
+	//xGetuM = eval(xGetuM
+	if (xGetuM.length == 1){
+		xGetDate = xGetDate + "0" + xGetuM;
+	}else{
+		xGetDate = xGetDate + xGetuM;
+	}
+	
+	//日のフォーマット
+	if (xGetuD.length == 1){
+		xGetDate = xGetDate + "0" + xGetuD;
+	}else{
+		xGetDate = xGetDate + xGetuD;
+	}
+	//対象月TOのフォーマット
+	xTaisyo = xYear.value;
+	if (xMonth.value.length == 1){
+		xTaisyo = xTaisyo + "0" + xMonth.value;
+	}else{
+		xTaisyo = xTaisyo + xMonth.value;
+	}
+	
+	//対象日TOのフォーマット
+	if (xDay.value.length == 1){
+		xTaisyo = xTaisyo + "0" + xDay.value;
+	}else{
+		xTaisyo = xTaisyo + xDay.value;
+	}
+
+	//大小比較
+	if (eval(xTaisyo) > eval(xSysDate)){
+		alert("今日の日付以降は入力できません");
+		return false;
+	}
+	//if (eval(xTaisyo) < eval(xGetDate)){
+	//	alert("前々月以前は入力できません");
+	//	return false;
+	//}
+	return true;
+}
+//曜日名表示
+function afGetYoubi()
+{
+	<% csGetDayname "document.frmKensaku.Taisyo_Year", _
+					"document.frmKensaku.Taisyo_Month", _
+					"document.frmKensaku.Taisyo_Day","Youbi" %>
+	return true;
+}
+//-->
+</script>
+
+<%
+end sub
+%>

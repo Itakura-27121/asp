@@ -1,0 +1,1765 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ActiveReportsLayout 
+	GUIDLIB="{00EB2602-5BE3-4FC1-B261-059E1BBEE968}" GUIDREP="{8ACDE1D4-E457-4EFE-94C6-F933DD655F16}" 
+	LICENSE="100001003B7FD2001B26564594C48DAC4C674BED30006400790033007400680078006900750069006F0071007200340035003200660068006700640072003400
+		740066000000"
+	PrintWidth="23115"
+	DocumentName="ActiveReportsﾄﾞｷｭﾒﾝﾄ"
+	ScriptLang="VBScript"
+>
+<Watermark
+		>
+</Watermark>
+<Script>
+<![CDATA[
+Sub OnReportStart
+	rpt.PrintWidth = rpt.Printer.PaperWidth - (rpt.PageSettings.LeftMargin + rpt.PageSettings.RightMargin)
+End Sub
+
+Sub OnDataInitialize
+
+
+End Sub
+]]></Script>
+<PageSettings	LeftMargin="500"
+	RightMargin="500"
+	TopMargin="600"
+	BottomMargin="720"
+	PaperSize="8"
+	PaperWidth="16843"
+	PaperHeight="23815"
+	Orientation="2"
+>
+</PageSettings>
+<StyleSheet>
+	<Style Name="Normal"
+	Value="font-family: &apos;ＭＳ Ｐゴシック&apos;; font-style: normal; font-variant: inherit; font-weight: normal; font-size: 10pt; font-size-adjust: inherit; font-stretch: inherit; color: rgb(0,0,0); background-color: rgb(255,255,255); background-image: inherit; background-repeat: inherit; background-attachment: inherit; background-x-position: inherit; background-y-position: inherit; opacity: inherit; word-spacing: inherit; letter-spacing: inherit; text-decoration: none; vertical-align: inherit; text-transform: inherit; text-align: inherit; text-indent: inherit; unicode-bidi: inherit; line-height: inherit; white-space: inherit; ddo-can-grow: inherit; ddo-can-shrink: inherit; ddo-char-set: 128; "
+	/>
+	<Style Name="Heading1"
+	Value="font-family: &apos;inherit&apos;; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 16pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading2"
+	Value="font-family: &apos;Times New Roman&apos;; font-style: italic; font-variant: inherit; font-weight: bold; font-size: 14pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading3"
+	Value="font-family: &apos;inherit&apos;; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 13pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading4"
+	/>
+</StyleSheet>
+<Sections>
+	<Section Type="PageHeader" Name="PageHeader"
+		Height="2205"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="Label1"
+		Left="0"
+		Top="0"
+		Width="22750"
+		Height="425"
+		Caption="日別売上ランキング"
+		ClassName="Normal"
+		Style="font-size: 18pt; font-style: italic; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblTaisyobi"
+		Left="142"
+		Top="1559"
+		Width="992"
+		Height="284"
+		Caption="対象日 ："
+		ClassName="Normal"
+		Style="font-family: &apos;ＭＳ ゴシック&apos;; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKikan"
+		DataField="対象期間"
+		Left="992"
+		Top="1559"
+		Width="1417"
+		Height="284"
+		Text="9999年99月度"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKensakuJoken"
+		Left="135"
+		Top="1845"
+		Width="1140"
+		Height="285"
+		Text="【売上金額】"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblkigyoNm"
+		Left="142"
+		Top="1276"
+		Width="992"
+		Height="283"
+		Caption="企業名 ："
+		ClassName="Normal"
+		Style="ddo-char-set: 128; font-family: &apos;ＭＳ ゴシック&apos;; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKigyoNm"
+		DataField="企業名称"
+		Left="2126"
+		Top="1276"
+		Width="3402"
+		Height="283"
+		Text="ＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮ"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKigyoCD"
+		DataField="企業CD"
+		Left="992"
+		Top="1276"
+		Width="1134"
+		Height="283"
+		Text="99999999"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtUriageKbn"
+		DataField="売上区分"
+		Left="21720"
+		Top="1843"
+		Width="567"
+		Height="283"
+		Text="純売"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZeiKbn"
+		DataField="税区分"
+		Left="22150"
+		Top="1843"
+		Width="600"
+		Height="283"
+		Text="(税抜)"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidSyuturyokuTani"
+		DataField="出力単位"
+		Left="7087"
+		Top="1417"
+		Width="850"
+		Height="284"
+		Visible="0"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderRightStyle="1"
+		BorderRightColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="出力単位"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidSyuturyokuJoken"
+		DataField="出力条件"
+		Left="5953"
+		Top="1417"
+		Width="850"
+		Height="284"
+		Visible="0"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderRightStyle="1"
+		BorderRightColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="出力条件"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidPageFlag"
+		DataField="頁ﾌﾗｸﾞ"
+		Left="8079"
+		Top="1417"
+		Width="850"
+		Height="284"
+		Visible="0"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderRightStyle="1"
+		BorderRightColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="頁ﾌﾗｸﾞ"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidFCKigyoNm"
+		DataField="FC企業名称"
+		Left="16583"
+		Top="1276"
+		Width="1134"
+		Height="283"
+		Visible="0"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderRightStyle="1"
+		BorderRightColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="FC企業名称"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidID"
+		DataField="ID"
+		Left="9354"
+		Top="1417"
+		Width="567"
+		Height="284"
+		Visible="0"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderRightStyle="1"
+		BorderRightColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="ID"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidFCKigyoCD"
+		DataField="FC企業CD"
+		Left="18142"
+		Top="1276"
+		Width="1134"
+		Height="283"
+		Visible="0"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderRightStyle="1"
+		BorderRightColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="FC企業CD"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtFCKigyo"
+		Left="13465"
+		Top="709"
+		Width="9235"
+		Height="425"
+		Text="企業名(E)：99999999■■■■■□□□□□■■■■■□□□□□■■■■"
+		Multiline="0"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblPrintDateTime"
+		Left="18142"
+		Top="142"
+		Width="4677"
+		Height="283"
+		Caption="lblPrintDateTime"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	if Cint(rpt.hidSyuturyokuJoken.text)=0 then
+		rpt.txtKensakuJoken.text="【売上金額】"
+	else
+		rpt.txtKensakuJoken.text="【客数】"
+		rpt.txtUriageKbn.visible=false
+		rpt.txtZeiKbn.visible=false
+	end if
+	rpt.txtUriageKbn.text=left(rpt.txtUriageKbn.text,2)
+	rpt.txtZeiKbn.text="(" & rpt.txtZeiKbn.text & ")"
+
+	select case rpt.hidID.text
+		case "GAR650","GAR653"
+			rpt.txtFCKigyo.visible=false
+			rpt.txtKigyoCD.text=rpt.hidFCKigyoCD.text
+			rpt.txtKigyoNm.text=rpt.hidFCKigyoNm.text
+		case "GAR651"
+			rpt.txtFCKigyo.visible=true
+			rpt.txtFCKigyo.text="企業名(E)：" & rpt.hidFCKigyoCD.text & "  " & rpt.hidFCKigyoNm.text
+		case "GAR652"
+			rpt.txtFCKigyo.visible=true
+			rpt.txtFCKigyo.text="企業名(R)：" & rpt.hidFCKigyoCD.text & "  " & rpt.hidFCKigyoNm.text
+	end select
+End Sub]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghPage"
+		Height="570"
+		DataField="頁ﾌﾗｸﾞ"
+		RepeatStyle="1"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="Label2"
+		Left="0"
+		Top="280"
+		Width="2600"
+		Height="280"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="店舗名"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHyojiKbn1"
+		DataField="表示区分1"
+		Left="2600"
+		Top="0"
+		Width="1550"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="表示区分"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHyojiKbn12"
+		DataField="表示区分12"
+		Left="19650"
+		Top="0"
+		Width="1550"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="表示区分"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHyojiKbn13"
+		DataField="表示区分13"
+		Left="21200"
+		Top="0"
+		Width="1550"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="表示区分"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHyojiKbn11"
+		DataField="表示区分11"
+		Left="18100"
+		Top="0"
+		Width="1550"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="表示区分"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHyojiKbn10"
+		DataField="表示区分10"
+		Left="16550"
+		Top="0"
+		Width="1550"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="表示区分"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHyojiKbn9"
+		DataField="表示区分9"
+		Left="15000"
+		Top="0"
+		Width="1550"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="表示区分"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHyojiKbn8"
+		DataField="表示区分8"
+		Left="13450"
+		Top="0"
+		Width="1550"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="表示区分"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHyojiKbn7"
+		DataField="表示区分7"
+		Left="11900"
+		Top="0"
+		Width="1550"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="表示区分"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHyojiKbn6"
+		DataField="表示区分6"
+		Left="10350"
+		Top="0"
+		Width="1550"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="表示区分"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHyojiKbn5"
+		DataField="表示区分5"
+		Left="8800"
+		Top="0"
+		Width="1550"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="表示区分"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHyojiKbn4"
+		DataField="表示区分4"
+		Left="7250"
+		Top="0"
+		Width="1550"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="表示区分"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHyojiKbn3"
+		DataField="表示区分3"
+		Left="5700"
+		Top="0"
+		Width="1550"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="表示区分"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHyojiKbn2"
+		DataField="表示区分2"
+		Left="4150"
+		Top="0"
+		Width="1550"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="表示区分"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblSyuturyokuJoken1"
+		Left="2600"
+		Top="280"
+		Width="1100"
+		Height="280"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="売上金額"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblSyuturyokuJoken2"
+		Left="4150"
+		Top="280"
+		Width="1100"
+		Height="280"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="売上金額"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblSyuturyokuJoken13"
+		Left="21200"
+		Top="280"
+		Width="1100"
+		Height="280"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="売上金額"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblSyuturyokuJoken12"
+		Left="19650"
+		Top="280"
+		Width="1100"
+		Height="280"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="売上金額"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblSyuturyokuJoken11"
+		Left="18100"
+		Top="280"
+		Width="1100"
+		Height="280"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="売上金額"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblSyuturyokuJoken10"
+		Left="16550"
+		Top="280"
+		Width="1100"
+		Height="280"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="売上金額"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblSyuturyokuJoken9"
+		Left="15000"
+		Top="280"
+		Width="1100"
+		Height="280"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="売上金額"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblSyuturyokuJoken8"
+		Left="13450"
+		Top="280"
+		Width="1100"
+		Height="280"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="売上金額"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblSyuturyokuJoken7"
+		Left="11900"
+		Top="280"
+		Width="1100"
+		Height="280"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="売上金額"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblSyuturyokuJoken6"
+		Left="10350"
+		Top="280"
+		Width="1100"
+		Height="280"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="売上金額"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblSyuturyokuJoken5"
+		Left="8800"
+		Top="280"
+		Width="1100"
+		Height="284"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="売上金額"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblSyuturyokuJoken4"
+		Left="7250"
+		Top="280"
+		Width="1100"
+		Height="280"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="売上金額"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblSyuturyokuJoken3"
+		Left="5700"
+		Top="280"
+		Width="1100"
+		Height="280"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="売上金額"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label87"
+		Left="3700"
+		Top="280"
+		Width="450"
+		Height="280"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="順位"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label88"
+		Left="22300"
+		Top="280"
+		Width="450"
+		Height="280"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="順位"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label89"
+		Left="20750"
+		Top="280"
+		Width="450"
+		Height="280"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="順位"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label90"
+		Left="19200"
+		Top="280"
+		Width="450"
+		Height="280"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="順位"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label91"
+		Left="17650"
+		Top="280"
+		Width="450"
+		Height="280"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="順位"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label92"
+		Left="16100"
+		Top="280"
+		Width="450"
+		Height="280"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="順位"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label93"
+		Left="14550"
+		Top="280"
+		Width="450"
+		Height="280"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="順位"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label94"
+		Left="13000"
+		Top="280"
+		Width="450"
+		Height="280"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="順位"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label95"
+		Left="11450"
+		Top="280"
+		Width="450"
+		Height="280"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="順位"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label96"
+		Left="9900"
+		Top="280"
+		Width="450"
+		Height="280"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="順位"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label97"
+		Left="8350"
+		Top="280"
+		Width="450"
+		Height="280"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="順位"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label98"
+		Left="6800"
+		Top="280"
+		Width="450"
+		Height="280"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="順位"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label99"
+		Left="5250"
+		Top="280"
+		Width="450"
+		Height="280"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="順位"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; font-size: 9pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line2"
+		X1="22750"
+		Y1="0"
+		X2="22750"
+		Y2="560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line5"
+		X1="2600"
+		Y1="1"
+		X2="22750"
+		Y2="1"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	if Cint(rpt.hidSyuturyokuJoken.text)=0 then
+		rpt.lblSyuturyokuJoken1.Caption="売上金額"
+		rpt.lblSyuturyokuJoken2.Caption="売上金額"
+		rpt.lblSyuturyokuJoken3.Caption="売上金額"
+		rpt.lblSyuturyokuJoken4.Caption="売上金額"
+		rpt.lblSyuturyokuJoken5.Caption="売上金額"
+		rpt.lblSyuturyokuJoken6.Caption="売上金額"
+		rpt.lblSyuturyokuJoken7.Caption="売上金額"
+		rpt.lblSyuturyokuJoken8.Caption="売上金額"
+		rpt.lblSyuturyokuJoken9.Caption="売上金額"
+		rpt.lblSyuturyokuJoken10.Caption="売上金額"
+		rpt.lblSyuturyokuJoken11.Caption="売上金額"
+		rpt.lblSyuturyokuJoken12.Caption="売上金額"
+		rpt.lblSyuturyokuJoken13.Caption="売上金額"
+	else
+		rpt.lblSyuturyokuJoken1.Caption="客数"
+		rpt.lblSyuturyokuJoken2.Caption="客数"
+		rpt.lblSyuturyokuJoken3.Caption="客数"
+		rpt.lblSyuturyokuJoken4.Caption="客数"
+		rpt.lblSyuturyokuJoken5.Caption="客数"
+		rpt.lblSyuturyokuJoken6.Caption="客数"
+		rpt.lblSyuturyokuJoken7.Caption="客数"
+		rpt.lblSyuturyokuJoken8.Caption="客数"
+		rpt.lblSyuturyokuJoken9.Caption="客数"
+		rpt.lblSyuturyokuJoken10.Caption="客数"
+		rpt.lblSyuturyokuJoken11.Caption="客数"
+		rpt.lblSyuturyokuJoken12.Caption="客数"
+		rpt.lblSyuturyokuJoken13.Caption="客数"
+	end if
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="GhKey"
+		Height="285"
+		DataField="KeyCD"
+		RepeatStyle="1"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="txtKeyNm"
+		DataField="Key名称"
+		Left="0"
+		Top="0"
+		Width="22750"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="Key名"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: left; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidKeyCD"
+		DataField="KeyCD"
+		Left="23102"
+		Top="0"
+		Width="851"
+		Height="280"
+		Visible="0"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderRightStyle="1"
+		BorderRightColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="KeyCD"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidTenpoCD"
+		DataField="店舗CD"
+		Left="24236"
+		Top="0"
+		Width="851"
+		Height="280"
+		Visible="0"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderRightStyle="1"
+		BorderRightColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="店舗CD"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidKeyNM"
+		DataField="Key名称"
+		Left="26504"
+		Top="0"
+		Width="850"
+		Height="283"
+		Visible="0"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderRightStyle="1"
+		BorderRightColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="Key名称"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; background-color: rgb(255,128,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line3"
+		X1="22750"
+		Y1="0"
+		X2="22750"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line8"
+		X1="0"
+		Y1="0"
+		X2="22750"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line10"
+		X1="0"
+		Y1="280"
+		X2="22750"
+		Y2="280"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	select case rpt.hidSyuturyokuTani.text	'表示順位：全国
+	case 0
+		rpt.GhKey.Repeat=0
+		if ( (clng(  rpt.hidTenpoCD.text ) > 9998) and (rpt.hidKeyCD.text = 999)) then	'集計部分の全店合計と全店平均のみ
+			rpt.GhKey.visible=true
+			rpt.txtKeyNm.visible=true
+			rpt.txtKeyNm.style="font-size: 9pt; text-align: center; vertical-align: middle; "
+			rpt.txtKeyNm.text="集計"
+		else	
+			rpt.GhKey.visible=false
+			rpt.txtKeyNm.visible=false
+			rpt.txtKeyNm.text=""	
+		end if
+	case 1,2				'表示順位：業態、地区
+		if (clng( rpt.hidTenpoCD.text ) > 9998) then					'集計部分のみ
+			rpt.txtKeyNm.style="font-size: 9pt; text-align: left; vertical-align: middle;"
+			if rpt.hidKeyCD.text=999 then
+				rpt.txtKeyNm.style="font-size: 9pt; text-align: center; vertical-align: middle; "
+				rpt.txtKeyNm.text="集計"
+			else
+				'rpt.txtKeyNm.visible=false
+				rpt.GhKey.visible=false
+			end if
+		else		
+			rpt.txtKeyNm.visible=true
+			rpt.GhKey.visible=true
+			rpt.txtKeyNm.text=""
+			rpt.txtKeyNm.text=rpt.hidKeyCD.text & "    " & rpt.hidKeyNM.text
+
+		end if
+	end select
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="Detail" Name="Detail"
+		Height="285"
+		BackStyle="1"
+	>
+		<Control 
+		Type="AR.Shape"
+		Name="Shape1"
+		Left="0"
+		Top="0"
+		Width="22750"
+		Height="280"
+		Visible="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BackColor="12648447"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="Shape2"
+		Left="0"
+		Top="0"
+		Width="22750"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.DataControl"
+		Name="AdoConn"
+		Left="0"
+		Top="850"
+		Width="283"
+		Height="426"
+		Visible="0"
+		LockType="1"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoNm"
+		DataField="店舗名称"
+		Left="0"
+		Top="0"
+		Width="2551"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="店舗名"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: left; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtJunni1"
+		DataField="順位1"
+		Left="3700"
+		Top="0"
+		Width="450"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSyuturyokuJoken1"
+		DataField="売上1"
+		Left="2600"
+		Top="0"
+		Width="1100"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="9,999,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtJunni2"
+		DataField="順位2"
+		Left="5250"
+		Top="0"
+		Width="450"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSyuturyokuJoken2"
+		DataField="売上2"
+		Left="4150"
+		Top="0"
+		Width="1100"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="9,999,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSyuturyokuJoken13"
+		DataField="売上13"
+		Left="21200"
+		Top="0"
+		Width="1100"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="9,999,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtJunni12"
+		DataField="順位12"
+		Left="20750"
+		Top="0"
+		Width="450"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSyuturyokuJoken12"
+		DataField="売上12"
+		Left="19650"
+		Top="0"
+		Width="1100"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="9,999,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtJunni8"
+		DataField="順位8"
+		Left="14550"
+		Top="0"
+		Width="450"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSyuturyokuJoken8"
+		DataField="売上8"
+		Left="13450"
+		Top="0"
+		Width="1100"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="9,999,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtJunni7"
+		DataField="順位7"
+		Left="13000"
+		Top="0"
+		Width="450"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSyuturyokuJoken7"
+		DataField="売上7"
+		Left="11900"
+		Top="0"
+		Width="1100"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="9,999,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtJunni6"
+		DataField="順位6"
+		Left="11450"
+		Top="0"
+		Width="450"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSyuturyokuJoken6"
+		DataField="売上6"
+		Left="10350"
+		Top="0"
+		Width="1100"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="9,999,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtJunni5"
+		DataField="順位5"
+		Left="9900"
+		Top="0"
+		Width="450"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSyuturyokuJoken5"
+		DataField="売上5"
+		Left="8800"
+		Top="0"
+		Width="1100"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="9,999,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtJunni4"
+		DataField="順位4"
+		Left="8350"
+		Top="0"
+		Width="450"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSyuturyokuJoken4"
+		DataField="売上4"
+		Left="7250"
+		Top="0"
+		Width="1100"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="9,999,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtJunni3"
+		DataField="順位3"
+		Left="6800"
+		Top="0"
+		Width="450"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSyuturyokuJoken3"
+		DataField="売上3"
+		Left="5700"
+		Top="0"
+		Width="1100"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="9,999,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtJunni11"
+		DataField="順位11"
+		Left="19200"
+		Top="0"
+		Width="450"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSyuturyokuJoken11"
+		DataField="売上11"
+		Left="18100"
+		Top="0"
+		Width="1100"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="9,999,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtJunni10"
+		DataField="順位10"
+		Left="17650"
+		Top="0"
+		Width="450"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSyuturyokuJoken10"
+		DataField="売上10"
+		Left="16550"
+		Top="0"
+		Width="1100"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="9,999,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtJunni9"
+		DataField="順位9"
+		Left="16100"
+		Top="0"
+		Width="450"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSyuturyokuJoken9"
+		DataField="売上9"
+		Left="15000"
+		Top="0"
+		Width="1100"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="9,999,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line6"
+		X1="0"
+		Y1="0"
+		X2="22750"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line7"
+		X1="0"
+		Y1="280"
+		X2="22750"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtJunni13"
+		DataField="順位13"
+		Left="22300"
+		Top="0"
+		Width="450"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Text="999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line9"
+		X1="22750"
+		Y1="0"
+		X2="22750"
+		Y2="280"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	if rpt.shape1.visible=true then
+		rpt.shape1.visible=false
+		rpt.shape2.visible=true
+	else
+		rpt.shape1.visible=true
+		rpt.shape2.visible=false
+	end if
+
+	if rpt.txtHyojiKbn8.text="" then
+		rpt.txtSyuturyokuJoken8.text=""
+		rpt.txtJunni8.text=""
+	end if
+	if rpt.txtHyojiKbn9.text="" then
+		rpt.txtSyuturyokuJoken9.text=""
+		rpt.txtJunni9.text=""
+	end if
+	if rpt.txtHyojiKbn10.text="" then
+		rpt.txtSyuturyokuJoken10.text=""
+		rpt.txtJunni10.text=""
+	end if
+	if rpt.txtHyojiKbn11.text="" then
+		rpt.txtSyuturyokuJoken11.text=""
+		rpt.txtJunni11.text=""
+	end if
+	if rpt.txtHyojiKbn12.text="" then
+		rpt.txtSyuturyokuJoken12.text=""
+		rpt.txtJunni12.text=""
+	end if
+	if rpt.txtHyojiKbn13.text="" then
+		rpt.txtSyuturyokuJoken13.text=""
+		rpt.txtJunni13.text=""
+	end if
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="GfKey"
+		Height="0"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfPage"
+		Height="0"
+		NewPage="2"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="PageFooter" Name="PageFooter"
+		Height="660"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+</Sections>
+</ActiveReportsLayout>

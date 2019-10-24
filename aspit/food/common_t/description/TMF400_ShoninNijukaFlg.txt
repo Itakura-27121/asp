@@ -1,0 +1,17 @@
+<div style="width:800px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「承認２重化使用フラグ」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		食材承認を行うユーザーと別のユーザーで承認状況の確認を行う「２重チェック機能」を使用するかどうか設定します。<br>
+        　使用しない：食材承認２重チェック機能を使用しません。（初期値）<br>
+        　使用する：食材承認２重チェック機能を使用します。
+	</div>
+</div>

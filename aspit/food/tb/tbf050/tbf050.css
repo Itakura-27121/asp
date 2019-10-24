@@ -1,0 +1,43 @@
+/************************************************************************
+'*	ファイル名		: tbf050.css
+'*	機能概要		: 勤怠入力固有ｽﾀｲﾙｼｰﾄ
+'*	備考			:
+'*	更新履歴		: Rev 12.1.5 新規作成 by 西野
+'*	                : Rev 15.8.28  自動チェックツールの判定箇所を修正 by 力久
+'*	                : Rev 15.9.1 【№15_035】店舗ごとに部署作成・時間表記対応 by 江崎
+'*	                : Rev 16.2.18  Rev15.9.1は不要の為ロールバック by 鈴木
+'************************************************************************/
+
+div.divOuenNyuryoku {
+	background-color:white;
+	margin-top: auto;
+	margin-bottom: auto;
+	width:805px;
+
+}
+
+div#divTenpoCheck {
+	background-color:white;
+	margin-top: auto;
+	margin-bottom: auto;
+	width:650px;
+	top:40px;
+	left:60px;
+}
+
+.forLinkOune {
+	cursor:pointer;
+	text-decoration:underline;
+}
+
+.detailBtn {
+    
+    -webkit-appearance: none;
+    width: 30px;
+    height: 25px;
+    background-color:004ce5;
+    color: #fff;
+    font-size: 8pt;
+    position: relative;
+
+}

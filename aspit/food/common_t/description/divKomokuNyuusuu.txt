@@ -1,0 +1,12 @@
+<div style="width:500px;height:120px;">
+	<input type="hidden" class="LayerHeight" value="120">
+    <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="•Â‚¶‚é" title="•Â‚¶‚é" class="img_button img_right PopupCloser">
+    <div class="divTitleBox1 divTitleBox1_th">
+        <div class="divTitleBox2 divTitleBox2_th">
+            <div class="divTitleBox3">u“ü”v‚Ìà–¾</div>
+        </div>
+    </div>
+    <div class="divDescriptionFrame" style="margin-top: 10px;">
+        ”­’’PˆÊ‚ ‚½‚è‚Ì“ü”
+    </div>
+</div>

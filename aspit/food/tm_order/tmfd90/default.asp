@@ -1,0 +1,91 @@
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<!-- Rev 19.3.15 default.asp -->
+<%
+Response.Charset = "Shift_JIS"
+'************************************************************************
+'*  ファイル名  : default.asp
+'*  機能概要    : 取引設定マスタ
+'*  備考        : 
+'*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) 基本設定、取引設定情報の項目追加 by田原
+'************************************************************************
+%>
+<!--#INCLUDE FILE="../tmfd90/include_default.asp"-->
+<%
+SESSION("PROCID") = "tmfd90"
+If agblnDebugMode Then
+    agstrLogName = SESSION("PROCID") & "_DebugMode"
+Else
+    agstrLogName = SESSION("PROCID")
+End If
+
+
+Call asInitialize_Default()
+
+
+'ファイル説明（画面依存）
+'　================================================================
+'　|
+'　|●kensaku_***.asp
+'　|　検索画面の処理
+'　|
+'　|●kensakuLoad_meisai.asp
+'　|　明細検索処理時のajax処理
+'　|
+'　|●kensakuAjax_registLayer.asp
+'　|　新規登録レイヤのajax処理
+'　|
+'　|●kensakuAjax_update.asp
+'　|　明細更新処理時のajax処理
+'　|
+'　|●kensakuAjax_insert.asp
+'　|　登録処理時のajax処理
+'　|
+'　|●kensakuAjax_preview.asp
+'　|　帳票出力処理時のajax処理
+'　|
+'　|●pop_pdf.asp
+'　|　PDF画面を表示
+'　|
+'　|●kensakuAjax_sample.asp
+'　|　サンプルコード片のファイル(Exe実行/ダウンロード)
+'　|
+'　================================================================
+'
+'
+'ファイル説明（画面非依存）
+'　================================================================
+'　|
+'　|●default.asp
+'　|　初期呼び出しファイル
+'　|
+'　|●default.css
+'　|　プログラム固有CSSファイル
+'　|
+'　|●default.js
+'　|　プログラム固有JSファイル
+'　|
+'　|●default_const.asp
+'　|　定数定義ファイル
+'　|
+'　|●default_dim.asp
+'　|　変数定義ファイル
+'　|
+'　|●default_dispatcher.asp
+'　|　振り分け処理ASP
+'　|
+'　|●default_framework.asp
+'　|　フレームワーク処理ASP。原則編集禁止
+'　|
+'　|●default_vbsfunction.asp
+'　|　VBScript関数定義ファイル
+'　|
+'　|●include_ajax.asp
+'　|　ajax呼び出し受付asp用の一括INCLUDEファイル
+'　|
+'　|●include_default.asp
+'　|　default.aspのための一括INCLUDEファイル
+'　|
+'　================================================================
+%>

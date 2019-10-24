@@ -1,0 +1,18 @@
+<div style="width:520px;height:240px;">
+	<input type="hidden" class="LayerHeight" value="120">
+    <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+    <div class="divTitleBox1">
+        <div class="divTitleBox2">
+            <div class="divTitleBox3">「合計金額欄」の説明</div>
+        </div>
+    </div>
+    <div class="divDescriptionFrame" style="width:500px;margin-top: 10px;">
+    	帳票上部に表示される[前月繰越金額]～[今回ご請求金額]欄に表示される金額です。<br>
+        &nbsp;・企業単位<br>
+        &nbsp;&nbsp;&nbsp;・・・企業の合計金額を表示したい場合に選択してください。<br><br>
+        &nbsp;・店舗単位<br>
+        &nbsp;&nbsp;&nbsp;・・・店舗ごとに、店舗の合計金額を表示したい場合に選択してください。<br><br>
+        &nbsp;・部門単位<br>
+        &nbsp;&nbsp;&nbsp;・・・部門ごとに、部門の合計金額を表示したい場合に選択してください。<br>
+    </div>
+</div>

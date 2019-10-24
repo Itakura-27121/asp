@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ActiveReportsLayout 
+	GUIDLIB="{017E27C5-1149-44D6-8206-40DA1AB4A690}" GUIDREP="{860C328A-0935-46A4-9D21-E35F2A0977EA}" 
+	LICENSE="1000020061DE9B3D01F1D011A8E100A0C90F29FC30007900790074007400680078006900750069006F0071007200650064007400660068006700640072003400
+		7400660000003B7FD2001B26564594C48DAC4C674BED30006400790033007400680078006900750069006F007100720034003500320066006800670064007200
+		3400740066000000"
+	PrintWidth="10875"
+	DocumentName="ActiveReportsﾄﾞｷｭﾒﾝﾄ"
+	ScriptLang="VBScript"
+>
+<Watermark
+		>
+</Watermark>
+<Script>
+<![CDATA[
+Sub OnReportStart
+    
+    rpt.PrintWidth = rpt.Printer.PaperWidth - (rpt.PageSettings.LeftMargin + rpt.PageSettings.RightMargin)
+
+End Sub
+]]></Script>
+<PageSettings	LeftMargin="480"
+	RightMargin="480"
+	TopMargin="800"
+	BottomMargin="800"
+	PaperSize="9"
+	PaperWidth="11911"
+	PaperHeight="16843"
+	Orientation="1"
+>
+</PageSettings>
+<StyleSheet>
+	<Style Name="Normal"
+	Value="font-family: ＭＳ Ｐゴシック; font-style: normal; font-variant: inherit; font-weight: normal; font-size: 10pt; font-size-adjust: inherit; font-stretch: inherit; color: rgb(0,0,0); background-color: rgb(255,255,255); background-image: inherit; background-repeat: inherit; background-attachment: inherit; background-x-position: inherit; background-y-position: inherit; opacity: inherit; word-spacing: inherit; letter-spacing: inherit; text-decoration: none; vertical-align: inherit; text-transform: inherit; text-align: inherit; text-indent: inherit; unicode-bidi: inherit; line-height: inherit; white-space: inherit; ddo-can-grow: inherit; ddo-can-shrink: inherit; ddo-char-set: 128; "
+	/>
+	<Style Name="Heading1"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 16pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading2"
+	Value="font-family: Times New Roman; font-style: italic; font-variant: inherit; font-weight: bold; font-size: 14pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading3"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 13pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading4"
+	/>
+</StyleSheet>
+<Sections>
+	<Section Type="PageHeader" Name="PageHeader"
+		Height="1350"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="Label1"
+		Left="0"
+		Top="75"
+		Width="10755"
+		Height="420"
+		Caption="受注予定"
+		ClassName="Normal"
+		Style="font-size: 18pt; font-style: italic; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblSiteibi"
+		Left="0"
+		Top="615"
+		Width="800"
+		Height="300"
+		Caption="納品日 ："
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblPrintDateTime"
+		Left="7665"
+		Top="615"
+		Width="3090"
+		Height="285"
+		ClassName="Normal"
+		Style="text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line1"
+		X1="0"
+		Y1="1320"
+		X2="10800"
+		Y2="1320"
+		LineWeight="3"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblJyutyuyoteisuryo"
+		Left="8515"
+		Top="1005"
+		Width="1220"
+		Height="300"
+		Caption="受注予定数量"
+		ClassName="Normal"
+		Style="text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblSyokuzaiCd"
+		Left="0"
+		Top="1005"
+		Width="1500"
+		Height="300"
+		Caption="食材コード"
+		ClassName="Normal"
+		Style="text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblSyokuzaiNm"
+		Left="1530"
+		Top="1005"
+		Width="4400"
+		Height="300"
+		Caption="食材名称"
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblIrisu"
+		Left="7990"
+		Top="1005"
+		Width="500"
+		Height="300"
+		Caption="入数"
+		ClassName="Normal"
+		Style="text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblTani"
+		Left="9760"
+		Top="1005"
+		Width="950"
+		Height="300"
+		Caption="単位"
+		ClassName="Normal"
+		Style="text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKikaku"
+		Left="6170"
+		Top="1005"
+		Width="2000"
+		Height="300"
+		Caption="規格"
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line5"
+		X1="0"
+		Y1="1000"
+		X2="10800"
+		Y2="1000"
+		LineWeight="3"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldHiduke"
+		DataField="日付表示"
+		Left="800"
+		Top="615"
+		Width="1800"
+		Height="300"
+		Text="9999/99/99(N)"
+		ClassName="Normal"
+		Style="text-align: left; vertical-align: middle; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghKigyo"
+		Height="0"
+		DataField="企業CD"
+		GroupKeepTogether="1"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="Detail" Name="Detail"
+		Height="315"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.DataControl"
+		Name="Adoconn"
+		Left="0"
+		Top="0"
+		Width="480"
+		Height="480"
+		Visible="0"
+		LockType="1"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldGyosyaCD"
+		DataField="業者食材CD"
+		Left="0"
+		Top="0"
+		Width="1500"
+		Height="300"
+		Text="業者食材CD"
+		ClassName="Normal"
+		Style="text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldGyosyaNM"
+		DataField="業者食材名称"
+		Left="1530"
+		Top="0"
+		Width="4400"
+		Height="300"
+		Text="業者食材名称"
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKikaku"
+		DataField="規格"
+		Left="5960"
+		Top="0"
+		Width="2000"
+		Height="300"
+		Text="規格"
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldIrisu"
+		DataField="入数"
+		Left="7990"
+		Top="0"
+		Width="500"
+		Height="300"
+		Text="発注入数"
+		ClassName="Normal"
+		Style="text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldHaccyuTani"
+		DataField="発注単位"
+		Left="9760"
+		Top="0"
+		Width="950"
+		Height="300"
+		Text="発注単位"
+		ClassName="Normal"
+		Style="text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldJyutyuyoteiSuryo"
+		DataField="受注予定数量"
+		Left="8515"
+		Top="0"
+		Width="1220"
+		Height="300"
+		Text="受注予定数量"
+		OutputFormat="#,##0.000"
+		ClassName="Normal"
+		Style="text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line4"
+		X1="0"
+		Y1="300"
+		X2="10800"
+		Y2="300"
+		LineStyle="3"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfKigyo"
+		Height="0"
+		NewPage="2"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="PageFooter" Name="PageFooter"
+		Height="390"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+</Sections>
+</ActiveReportsLayout>

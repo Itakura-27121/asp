@@ -1,0 +1,43 @@
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<%
+'************************************************************************
+'*  ファイル名　  : error.asp
+'*  版数　　　　　: 002
+'*  機能概要　　　: データ無しを表示
+'*  備考　　　　　:
+'*  更新履歴　　　: 2008/12/15 Rev 8.12.15 新規作成  by 北原
+'************************************************************************
+
+'************************************************************************
+' INCLUDE 
+'************************************************************************	
+%>
+<!--#INCLUDE FILE="../../../food/common/include.asp"-->
+<html>
+<head>
+<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
+<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
+<link rel="StyleSheet" type="text/css" href="../../common/ss_fm.css">
+
+<script language="javascript">
+<!--
+	history.forward(); 
+-->
+</script>
+
+<title>データベースエラー</title>
+</head>
+<body>
+<table class="tblCommand" align="center" height="100%" width="100%">
+<tr align="center"><td nowrap align="center">
+<center><font color="red"><strong><%=request("errMsg")%></strong></font>
+<p>
+<%'ﾒﾆｭｰに戻る%>
+<form action="../../../food/menu/default.asp?hidMenuType=<%= Session("WK_ComType")%>" method="POST" name="frmMenu" target="_parent">
+<input type="submit" value="メニューに戻る" style="HEIGHT: 25px; WIDTH: 110px" id="submit1" name="submit1">
+</form>
+</center>
+</td></tr></table>
+</body>
+</html>

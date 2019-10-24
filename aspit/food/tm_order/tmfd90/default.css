@@ -1,0 +1,226 @@
+html {
+    height: 100%;
+}
+body {
+    height: 100%;
+}
+
+div.divCommandLock {
+    background-color: white;
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    height: 88px;
+    margin-top:0px;
+}
+
+div.divMain {
+    margin-bottom:40px;
+}
+div.divMeisaiMain {
+    margin-top:5px;
+    width:850px;
+}
+
+/***********************************************************************
+ レイヤー用CSS
+    divInsertLayer                  : 新規登録レイヤ
+    divBaseSettingLayer             : 基本設定レイヤ
+    divKigyoSettingLayer_main       : 取引設定レイヤ
+    divEigyoshoInfoSettingLayer     : 営業所情報設定レイヤ
+    divEigyoshoSettingLayer         : 営業所設定レイヤ
+*/
+#divInsertLayer {
+    background-color:white;
+    width:600px;
+    height:auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+#divBaseSettingLayer {
+    background-color:white;
+    width:720px;
+    height:auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+#divKigyoSettingLayer_main {
+    background-color:white;
+    width:720px;
+    height:auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+#divEigyoshoInfoSettingLayer {
+    background-color:white;
+    width:1800px;
+    height:auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+#divEigyoshoSettingLayer {
+    background-color:white;
+    width:720px;
+    height:auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+
+/*
+    基本設定レイヤ用
+*/
+.cell_header_bank_search_Base {
+    cursor:pointer;
+}
+.cell_header_bank_branch_search_Base {
+    cursor:pointer;
+}
+
+
+/*
+ タブ作成
+*/
+div.divTab {
+	height: 40px;
+}
+table.tbl_TabHead {
+	float: left;
+}
+.cell_tab {
+	width: 100%;
+	height: 28px;
+	border: 1px #ff3333 solid;
+	cursor: pointer;
+}
+.cell_tab_on {
+	color: white;
+
+	background-color: #ff7f50;
+	background:linear-gradient(to bottom, #ff7f50, #ff3333);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ff7f50), to(#ff3333));
+	background:-moz-linear-gradient(#ff7f50, #ff3333);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#ff3333)";
+	filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#ff3333);
+}
+
+.cell_tab_off {
+	color: black;
+
+	background-color: #fff0f8;
+	background:linear-gradient(to bottom, #fff0f8, #fff0f8);
+	background:-webkit-gradient(linear, left top, left bottom, from(#fff0f8), to(#fff0f8));
+	background:-moz-linear-gradient(#fff0f8, #fff0f8);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fff0f8,EndColorStr=#fff0f8)";
+	filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fff0f8,EndColorStr=#fff0f8);
+}
+/*
+    取引設定レイヤ
+*/
+#divKigyoSettingLayer_main table.tbl_Tab .cell_header {
+    width: 30%;
+}
+#frmKigyoSetting td.indent_left {
+    padding-left: 20px;
+}
+
+/*
+    営業所設定レイヤ
+*/
+#divEigyoshoSearchToggle {
+    color:white;
+    width: 650px;
+    height:30px;
+    text-align:center;
+	display: table-cell;
+	vertical-align: middle;
+    background:linear-gradient(to bottom, #ff7f50, #ff3333);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ff7f50), to(#ff3333));
+	background:-moz-linear-gradient(#ff7f50, #ff3333);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#ff3333)";
+    cursor:pointer;
+}
+#divEigyoshoSearchToggle span.spanPMToggle {
+    margin-right:10px;
+    float:right;
+    color:black;
+    background-color:white;
+    cursor:pointer;
+}
+img.img_tree_icon {
+    width: 15px;
+}
+#tblResult_EigyoshoInfoSettingMeisaiSearch >tbody > tr > td {
+    padding:2px;
+    word-wrap:break-word;
+    word-break:break-all;
+}
+
+
+
+/***********************************************************************
+ Ajax用CSS
+    imgAjaxWait           : AjaxWait画像
+    idAjaxWaitBlock       : Wait中操作のブロックレイヤー
+
+*/
+
+#imgAjaxWait {
+    z-index:60;
+    position:absolute;
+    top:50%;
+    left:50%;
+    margin-top:-5px;
+    margin-left:-5px;
+    display:none;
+}
+#idAjaxWaitBlock {
+    z-index:50;
+    position:absolute;
+    top:0px; left:0px;
+    width:100%;
+    height:100%;
+    display:none;
+    background-color:black;
+    opacity:0.4;
+}
+
+
+/***********************************************************************
+ その他
+
+*/
+
+select.MultipleSelectBox {
+    width:300px;
+}
+
+img.CommandButton {
+    display:none;
+}
+
+input {
+    vertical-align: middle;
+}
+select {
+    vertical-align: middle;
+}
+img.imgCalender {
+    vertical-align: middle;
+}
+div.wrapTxtCodeFrom {
+    width: 70px;
+}
+div.wrapTxtCodeTo {
+    width: 120px;
+}
+
+input.txtCode {
+    width: 160px;
+}
+textarea.txtCode {
+    width: 62px;
+    height: 75px;
+}
+input.txtName {
+    width: 450px;
+}

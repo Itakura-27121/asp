@@ -1,0 +1,22 @@
+/* tff140.css Rev 12.12.17 */
+
+/* 前無しの背景色 */
+.cell_BackNone {
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#ffddcc, #e6bfab);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffddcc), to(#e6bfab));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffddcc,EndColorStr=#e6bfab);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffddcc,EndColorStr=#e6bfab)";
+}
+
+/* 締解除マーク */
+.ShimeCancel_Mark {
+	margin-left: 10px;
+	color: red;
+	background-color: transparent;
+	font-size: 11pt;
+	font-weight: bold;
+	border: 5px #FF0000 double;
+	text-align: center;
+	width: 100px;
+}

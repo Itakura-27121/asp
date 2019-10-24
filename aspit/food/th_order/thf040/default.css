@@ -1,0 +1,204 @@
+html {
+    height: 100%;
+}
+body {
+    height: 100%;
+    background: url(null) fixed;
+}
+
+div.divCommandLock {
+    background-color: white;
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    height: 88px;
+    margin-top:0px;
+     
+    /* IEのposition:fixedを実現(IE10以前の互換表示) */
+    position: expression('absolute');
+    top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+}
+
+div.divMain {
+    margin-bottom:40px;
+}
+div.divMeisaiMain {
+    margin-top:5px;
+    width:850px;
+}
+
+/***********************************************************************
+ Ajax用CSS
+    imgAjaxWait           : AjaxWait画像
+    idAjaxWaitBlock       : Wait中操作のブロックレイヤー
+
+*/
+
+#imgAjaxWait {
+    z-index:60;
+    position:absolute;
+    top:50%;
+    left:50%;
+    margin-top:-5px;
+    margin-left:-5px;
+    display:none;
+}
+#idAjaxWaitBlock {
+    z-index:50;
+    position:absolute;
+    top:0px; left:0px;
+    width:100%;
+    height:100%;
+    display:none;
+    background-color:black;
+    -ms-filter:'alpha( opacity=40 )';   /*IE8以降用*/
+    filter:alpha( opacity=40 );         /*IE7以前用*/
+    opacity:0.4;                        /*IE以外用*/
+}
+
+
+/***********************************************************************
+ ヘッダ用
+    idCurrentTime   : 現在の時刻
+    idKamokuName    : 科目指定
+*/
+#idCurrentTime {
+    width: 130px;
+}
+#idCurrentTimeHead {
+    border: red solid;
+    text-align: center;
+    font-weight: bold;
+    color: white;
+    background-color: red;
+}
+#idCurrentTimeMain {
+    border: red solid;
+    text-align: center;
+    font-weight: bold;
+    font-size: 20px;
+    color: red;
+}
+#idKamokuName {
+    width: 200px;
+    display: none;
+}
+#idKamokuNameHead {
+    border: blue solid;
+    text-align: center;
+    font-weight: bold;
+    background-color: blue;
+    color: white;
+}
+#idKamokuNameMain {
+    border: blue solid;
+    text-align: center;
+    font-weight: bold;
+    font-size: 18px;
+    color: blue;
+}
+
+
+/***********************************************************************
+ 明細用
+*/
+.headerLock {
+    background-color: white;
+    z-index: 11;
+    position: fixed;
+}
+td.meisai_TenpoCode {
+    width: 50px;
+}
+td.meisai_TenpoName {
+    width: 200px;
+}
+td.meisai_BumonCode {
+    width: 50px;
+}
+td.meisai_BumonName {
+    width: 135px;
+}
+td.meisai_HaisouPattern {
+    width: 135px;
+}
+td.meisai_HacchuAmount {
+    width: 90px;
+}
+td.meisai_HacchuTani {
+    width: 60px;
+}
+td.meisai_HacchuIrisu {
+    width: 60px;
+}
+td.meisai_Kikaku {
+    width: 135px;
+}
+td.meisai_ShimeZumiAmount {
+    width: 70px;
+}
+td.meisai_HacchuTanka {
+    width: 60px;
+}
+td.meisai_Kingaku {
+    width: 75px;
+}
+.cell_header2 {
+    color: white;
+    border: 1px #bbbbbb solid;
+    background: #223a70;
+}
+
+/***********************************************************************
+ その他
+
+*/
+
+select.MultipleSelectBox {
+    width:300px;
+}
+
+img.CommandButton {
+    display:none;
+}
+
+input {
+    vertical-align: middle;
+}
+select {
+    vertical-align: middle;
+}
+img.imgCalender {
+    vertical-align: middle;
+}
+img.img_button {
+    vertical-align: middle;
+}
+span.attention {
+    color: red;
+    font-size: 9pt;
+}
+span.notUpdated {
+    color: red;
+}
+span.different {
+    color: red;
+}
+div.wrapTxtCodeFrom {
+    width: 70px;
+}
+div.wrapTxtCodeTo {
+    width: 120px;
+}
+
+input.txtCode {
+    width: 160px;
+}
+textarea.txtCode {
+    width: 62px;
+    height: 75px;
+    ime-mode: disabled;
+}
+input.txtName {
+    width: 235px;
+}

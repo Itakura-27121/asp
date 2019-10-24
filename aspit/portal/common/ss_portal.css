@@ -1,0 +1,58 @@
+BODY
+{
+    FONT-SIZE: 12px;
+    BACKGROUND-IMAGE: none;
+    COLOR: #000000;
+    BACKGROUND-REPEAT: repeat;
+    FONT-FAMILY: 'ÇlÇr ÉSÉVÉbÉN';
+    BACKGROUND-COLOR: #ffffec
+}
+A
+{
+    FONT-SIZE: 12px;
+    COLOR: #333399;
+    FONT-FAMILY: 'ÇlÇr ÉSÉVÉbÉN'
+}
+TABLE
+{
+    FONT-SIZE: 12px
+}
+.clsTopCategory
+{
+    FONT-SIZE: 12px;
+    BACKGROUND-IMAGE: none;
+    COLOR: #000000;
+    BACKGROUND-REPEAT: repeat;
+    FONT-FAMILY: 'ÇlÇr ÉSÉVÉbÉN';
+    BACKGROUND-COLOR: #ffffc8
+}
+.clsCategorySeikyu
+{
+    FONT-SIZE: 14px;
+    BACKGROUND-IMAGE: none;
+    COLOR: #ffffff;
+    BACKGROUND-REPEAT: repeat;
+    FONT-FAMILY: 'ÇlÇr ÉSÉVÉbÉN';
+    HEIGHT: 22px;
+    BACKGROUND-COLOR: #ee5c42
+}
+.clsCategoryKinkyu
+{
+    FONT-SIZE: 14px;
+    BACKGROUND-IMAGE: none;
+    COLOR: #ffffff;
+    BACKGROUND-REPEAT: repeat;
+    FONT-FAMILY: 'ÇlÇr ÉSÉVÉbÉN';
+    HEIGHT: 22px;
+    BACKGROUND-COLOR: #ff0000
+}
+.clsCategoryUser
+{
+    FONT-SIZE: 14px;
+    BACKGROUND-IMAGE: none;
+    COLOR: #ffffff;
+    BACKGROUND-REPEAT: repeat;
+    FONT-FAMILY: 'ÇlÇr ÉSÉVÉbÉN';
+    HEIGHT: 22px;
+    BACKGROUND-COLOR: #008b00
+}

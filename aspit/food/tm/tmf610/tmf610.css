@@ -1,0 +1,82 @@
+/************************************************************************
+'*	ファイル名		: tmf610.css
+'*	版数			: 001
+'*	機能概要		: 勤怠基本マスタ固有スタイルシート
+'*	備考			:
+'*	更新履歴		: 2011/04/28 Rev 11.4.28  版数を001とする by 吉村
+'*					: Rev 12.4.11  No.303 新勤怠管理(2次フェーズ) by 神田
+'*					: Rev 14.9.11   勤怠シフト改善(2次) by 藤本
+'*                  : Rev 15.8.27  №15_035 店舗ごとに部署作成・時間表記対応 by 藤本
+'************************************************************************/
+/*
+ 従業員検索部(レイヤ)
+*/
+div.divSearchShainArea {
+	background-color:white;
+	margin-top: auto;
+	margin-bottom: auto;
+	width:635px;
+	height:635px;
+	top:20px;
+	left:30px;
+}
+/*
+ 最終番号検索部(レイヤ)
+*/
+div.divLastNumberArea {
+	background-color:white;
+	margin-top: auto;
+	margin-bottom: auto;
+	width:450px;
+	height:275px;
+	top:20px;
+	left:30px;
+}
+/*
+ タブ作成
+*/
+div.divTab {
+	height: 40px;
+}
+table.tbl_TabHead {
+	float: left;
+}
+.cell_tab {
+	width: 100%;
+	height: 28px;
+}
+.cell_tab_on {
+	color: white;
+	cursor: pointer;
+	background:-moz-linear-gradient(#ff7f50, #ff3333);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ff7f50), to(#ff3333));
+	filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#ff3333);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#ff3333)";
+}
+.cell_tab_off {
+	border: 1px #ff3333 solid;
+	cursor: pointer;
+	color: black;
+	background:-moz-linear-gradient(#fff0f8, #fff0f8);
+	background:-webkit-gradient(linear, left top, left bottom, from(#fff0f8), to(#fff0f8));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fff0f8,EndColorStr=#fff0f8);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fff0f8,EndColorStr=#fff0f8)";
+}
+
+/*************************
+　従業員別応援先店舗画面
+*************************/
+
+/*
+全店舗応援field
+*/
+.cell_all_ouen {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#fffacd, #fff27f);
+	background:-webkit-gradient(linear, left top, left bottom, from(#fffacd), to(#fff27f));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fffacd,EndColorStr=#fff27f);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fffacd,EndColorStr=#fff27f)";
+}

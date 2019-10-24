@@ -1,0 +1,44 @@
+/************************************************************************
+'*  僼傽僀儖柤丂: ss_common_Android.css
+'*  婡擻奣梫丂丂: Android梡嫟捠僗僞僀儖僔乕僩
+'*  旛峫丂丂丂丂: Android偺応崌偺傒撉傒崬傓
+'*  峏怴棜楌丂丂: Rev 11.11.14 怴婯嶌惉 by 恄揷
+'************************************************************************/
+
+/*
+	联无綏p攚宨怓
+	ChkDisabled        : disabled惂屼桳傝(尒偊側偔偡傞)
+	CheckBoxFrameTab   : 联无綐g仌攚宨怓亂Tablet梡亃
+	CheckBoxFramePhone : 联无綐g仌攚宨怓亂SmartPhone梡亃
+*/
+
+/*disabled惂屼*/
+input[type="checkbox"]:disabled {
+	visibility:hidden;
+}
+
+.ChkDisabled {
+	visibility:hidden;
+}
+
+/*Tablet梡*/
+.CheckBoxFrameTab {
+	padding:3px;
+	border:1px solid black;
+	background-color:white;
+}
+
+.CheckBoxFrameTab input[type="checkbox"] {
+	margin:0px;
+	vertical-align:top;
+}
+
+/*SmartPhone梡*/
+.CheckBoxFramePhone {
+	padding:4px;
+	border:1px solid black;
+	background-color:white;
+}
+.CheckBoxFramePhone input[type="checkbox"] {
+	margin:0px;
+}

@@ -1,0 +1,52 @@
+BODY
+{
+    background-attachment: fixed;
+    font-family: '‚l‚r ‚oƒSƒVƒbƒN';
+    font-size: 10pt
+}
+
+TABLE.MAINTABLE
+{
+	height: 100px;
+	width: 600px;
+}
+
+IMG.LOGO
+{
+	height: 197px;
+	width: 387px;
+}
+
+IMG.TITLE
+{
+	height: 17px;
+	width: 112px;
+}
+
+IMG.BUTTON
+{
+	height: 60px;
+	width: 61px;
+}
+
+FONT
+{
+	font-size: 9pt;
+}
+
+FONT.MAINTENANCE
+{
+	color: #FF0000;
+}
+
+FONT.ERROR
+{
+	color: #FF0000;
+}
+
+INPUT
+{
+    font-family: '‚l‚r ‚oƒSƒVƒbƒN';
+	//font-size: 10pt;
+	ime-mode: disabled;
+}

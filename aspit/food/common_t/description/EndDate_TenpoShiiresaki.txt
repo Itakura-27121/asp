@@ -1,0 +1,12 @@
+<div style="width:650px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1Red"><!--マスタでは赤-->
+		<div class="divTitleBox2 divTitleBox2Red"><!--マスタでは赤-->
+			<div class="divTitleBox3">「取引終了日（店舗仕入先マスタ）」の説明</div>
+		</div>
+	</div>
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		店舗仕入先マスタに設定されている取引終了日
+	</div>
+</div>

@@ -1,0 +1,39 @@
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<%
+'************************************************************************
+' INCLUDE 
+'************************************************************************
+%>
+<%
+'************************************************************************
+'*  ファイル名  : default.asp
+'*  版数        : 001
+'*  機能概要    : 発注量計算
+'*  備考        :
+'*  更新履歴    : Rev 12.10.22 新規作成 by tamura
+'*              : Rev 12.12.18 バグ修正（業態・部門が複数存在時ｴﾗｰとなるバグ） by tamura
+'*              : Rev 14.2.14  棚卸未実施、未検品/使用数ﾏｲﾅｽチェック機能追加(M_棚卸カレンダー加味) by tamura
+'*              : Rev 14.7.2   確認処理の追加、前回実行時刻の表示追加対応 by 吉村
+'*              : Rev 14.9.24  No.14_030 アメイズ発注量制限対応 by 吉村
+'************************************************************************
+%>
+<!-- Revision 14.9.24 -->
+<%
+	SESSION("PROCID") = "THF390"
+	
+
+	'使用ﾃﾞﾊﾞｲｽﾁｪｯｸ
+	If cfEqDeviceType(G_CON_DEVICE_TABLET) Then
+		'ﾀﾌﾞﾚｯﾄ
+		Response.Redirect("kensaku_ipad.asp")
+		Response.End
+	End If
+	If cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then
+		'ｽﾏｰﾄﾌｫﾝ
+		Response.Redirect("kensaku_iphone.asp")
+		Response.End
+	End If
+
+%>
+<!--#INCLUDE FILE="../thf390/default_ctrl.asp"-->

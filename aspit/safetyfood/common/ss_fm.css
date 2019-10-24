@@ -1,0 +1,162 @@
+BODY
+{
+    FONT-SIZE: 10pt;
+    FONT-FAMILY: 'ÇlÇr ÇoÉSÉVÉbÉN';
+    BACKGROUND-COLOR: #FFFAF0
+}
+TD
+{
+    FONT-SIZE: 10pt;
+    FONT-FAMILY: 'ÇlÇr ÇoÉSÉVÉbÉN'
+}
+.tblTitle
+{
+    BORDER-RIGHT: black 1px solid;
+    BORDER-TOP: black 1px solid;
+    BORDER-LEFT: black 1px solid;
+    BORDER-BOTTOM: black 1px solid;
+    BACKGROUND-COLOR: #A9A9A9;
+    border-spacing: 5px;
+    cellspacing: 1;
+    cellpadding: 2;
+    border-color: black;
+    bordercolordark: #A9A9A9;
+    bordercolorlight: #BEBEBE;
+}
+.tblCommand
+{
+    BORDER-RIGHT: 0px;
+    BORDER-TOP: 0px;
+    BORDER-LEFT: 0px;
+    BORDER-BOTTOM: 0px;
+    cellspacing: 0;
+    cellpadding: 0;
+    align: center;
+    valign: center
+}
+.tblList
+{
+    BORDER-RIGHT: black 1px solid;
+    BORDER-TOP: black 1px solid;
+    BORDER-LEFT: black 1px solid;
+    BORDER-BOTTOM: black 1px solid;
+    BACKGROUND-COLOR: white;
+    border-spacing: 3px
+}
+.tdHeadSonota
+{
+    BACKGROUND-COLOR: #336633
+}
+.tdHead
+{
+    BACKGROUND-COLOR: green
+}
+.tdHeadSub
+{
+    BACKGROUND-COLOR: #483D8B
+}
+.tdHeadNormal
+{
+    BACKGROUND-COLOR: #FFE4E1
+}
+.tdHeadHissu
+{
+    BACKGROUND-COLOR: green
+}
+.tdSub
+{
+    BACKGROUND-COLOR: orange
+}
+.tdData
+{
+    BACKGROUND-COLOR: white
+}
+.tdNewShokuzai
+{
+    BACKGROUND-COLOR: #FFE4E1
+}
+.font01
+{
+    COLOR: white
+}
+.font02
+{
+    COLOR: red
+}
+.font03
+{
+    FONT-WEIGHT: bold;
+    COLOR: red
+}
+.fontNormal
+{
+    COLOR: #006400;
+}
+.fontHissuSetsumei
+{
+    font-size:11pt;
+    font-weight:bold;
+    color:#006400;
+}
+.fontHissu
+{
+    COLOR: white;
+}
+.tdCategory
+{
+    BACKGROUND-COLOR: #ffff99
+}
+.tdSelect
+{
+    BACKGROUND-COLOR: #FFE4E1
+}
+.tdKigyoTouroku
+{
+    BACKGROUND-COLOR: #CCFFFF
+}
+.tdUpdateDate
+{
+    BACKGROUND-COLOR: #483D8B
+}
+.tdChgData
+{
+    BACKGROUND-COLOR: #ffff99
+}
+.tdNoOpenData
+{
+    BACKGROUND-COLOR: #A9A9A9
+}
+.tdCmdExLink
+{
+    COLOR: white;
+}
+.imgCalender {
+	vertical-align: middle;
+}
+.point{
+	cursor: pointer
+}
+.img_nodisp {
+	display: none;
+}
+.right {
+	float: right;
+}
+.left {
+	float: left;
+}
+.selNum2{
+	width: 40px;
+}
+.selNum4 {
+	width: 55px;
+}
+/* É|ÉbÉvÉAÉbÉvÇÃÉâÉbÉpÅ[ */
+.PopupWrapper {
+	z-index:12;
+	position:absolute;
+	display:none;
+	border:solid 2px darkgray;
+	text-align:center;
+	vertical-align:middle;
+}

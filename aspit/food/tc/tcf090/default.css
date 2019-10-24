@@ -1,0 +1,222 @@
+html {
+    height: 100%;
+}
+body {
+    height: 100%;
+    background: url(null) fixed;
+}
+
+div.divCommandLock {
+    background-color: white;
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    height: 88px;
+    margin-top:0px;
+     
+    /* IEのposition:fixedを実現(IE10以前の互換表示) */
+    position: expression('absolute');
+    top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+}
+
+div.divMain {
+    margin-bottom:40px;
+}
+div.divMeisaiMain {
+    margin-top:5px;
+    width:850px;
+}
+
+/***********************************************************************
+ レイヤー用CSS
+    divInsertLayer        : 新規登録レイヤ
+*/
+#divInsertLayer {
+    background-color:white;
+    width:600px;
+    height:auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+
+/***********************************************************************
+ Ajax用CSS
+    imgAjaxWait           : AjaxWait画像
+    idAjaxWaitBlock       : Wait中操作のブロックレイヤー
+
+*/
+
+#imgAjaxWait {
+    z-index:60;
+    position:absolute;
+    top:50%;
+    left:50%;
+    margin-top:-5px;
+    margin-left:-5px;
+    display:none;
+}
+#idAjaxWaitBlock {
+    z-index:50;
+    position:absolute;
+    top:0px; left:0px;
+    width:100%;
+    height:100%;
+    display:none;
+    background-color:black;
+    -ms-filter:'alpha( opacity=40 )';   /*IE8以降用*/
+    filter:alpha( opacity=40 );         /*IE7以前用*/
+    opacity:0.4;                        /*IE以外用*/
+}
+
+
+/***********************************************************************
+ その他
+
+*/
+
+select.MultipleSelectBox {
+    width:300px;
+}
+
+img.CommandButton {
+    display:none;
+}
+
+input {
+    vertical-align: middle;
+}
+select {
+    vertical-align: middle;
+}
+img.imgCalender {
+    vertical-align: middle;
+}
+div.wrapTxtCodeFrom {
+    width: 70px;
+}
+div.wrapTxtCodeTo {
+    width: 120px;
+}
+
+input.txtCode {
+    width: 160px;
+}
+textarea.txtCode {
+    width: 62px;
+    height: 75px;
+}
+input.txtName {
+    width: 450px;
+}
+
+div.div_TabTitle{
+    height:30px;
+    width:900px;
+}
+
+div.div_TabCommon{
+    height:60px;
+    width:920px;
+}
+
+div.div_ResetButton{
+    float:left;
+    margin-left:20px;
+    margin-top:20px;
+}
+
+div.div_TabUnique{
+    clear:both;
+    height:auto;
+}
+
+div.div_TabUniqueWidth{
+    width:900px;
+}
+
+div.div_TabContents{
+    height:auto;
+    width:auto;
+}
+
+div.div_PreShokuzaiTable{
+    height:30px;
+}
+
+table.tbl_tabTitle{
+    width:auto;
+    height:30px;
+}
+
+td.cell_tabTitle{
+    width:150px;
+    border-color: red;
+}
+
+td.cell_tabTitleSelected{
+	cursor:default;
+}
+td.cell_tabTitleUnSelected{
+	cursor: pointer;
+}
+div.tabUnderLine {
+    width:645px;
+    height: 4px;
+    background-color: #ff3333;
+    font-size: 1pt;
+}
+
+td.cell_WidthMenuLabel{
+    width:95px;
+}
+td.cell_widthMenuValue{
+    width:575px;
+}
+td.cell_WidthMenuValue_Half{
+    width:282px;
+}
+td.cell_WidthMenuNote{
+    width:195px;
+}
+
+td.cell_WidthKouteiLabel{
+    width:95px;
+}
+td.cell_widthKouteiValue{
+    width:615px;
+}
+td.cell_WidthKouteiNote{
+    width:155px;
+}
+
+td.cell_header_koukai{
+	color: white;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #507fff, #3333ff);
+	background:-webkit-gradient(linear, left top, left bottom, from(#507fff), to(#3333ff));
+	background:-moz-linear-gradient(#507fff, #3333ff);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#507fff,EndColorStr=#3333ff)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#507fff,EndColorStr=#3333ff);
+}
+
+td.cell_isDifferent{
+    color:red;
+}
+td.cell_deleted{
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #f8f0ff, #b5e4ff);
+	background:-webkit-gradient(linear, left top, left bottom, from(#f8f0ff), to(#b5e4ff));
+	background:-moz-linear-gradient(#f8f0ff, #b5e4ff);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#f8f0ff,EndColorStr=#b5e4ff)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#f8f0ff,EndColorStr=#b5e4ff);
+}
+
+textarea.textarea_margin{
+    margin-top:5px;
+    margin-bottom:5px;
+}
+
+span.validateMessage{
+    color:red;
+}

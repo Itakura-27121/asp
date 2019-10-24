@@ -1,0 +1,34 @@
+/************************************************************************
+'*	ファイル名	: thr350.css
+'*	機能概要	: 発注書固有スタイルシート
+'*	備考		:
+'*  更新履歴	: Rev 12.2.2 新規作成 by 高木
+'************************************************************************/
+/*
+	備考入力部(レイヤ)
+*/
+div.divCommentSetArea {
+	background-color:white;
+	margin-top: auto;
+	margin-bottom: auto;
+	width:600px;
+	height:300px;
+	top:40px;
+	left:60px;
+}
+/*
+ 疑似リンク
+*/
+span.btnLink {
+	font-size:9.8pt;
+	color:blue;
+	text-decoration:underline;
+}
+/*
+ 備考入力欄
+*/
+.CommentLineBreak {
+	white-space: normal;
+	word-break: break-all;
+	line-break: strict;
+}

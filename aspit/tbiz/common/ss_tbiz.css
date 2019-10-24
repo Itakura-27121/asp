@@ -1,0 +1,46 @@
+/* 共通 */
+BODY
+{
+    FONT-SIZE: 10pt;
+    BACKGROUND-COLOR: white;
+    FONT-FAMILY: 'ＭＳ Ｐゴシック'
+}
+
+TD
+{
+    FONT-SIZE: 10pt;
+    FONT-FAMILY: 'ＭＳ Ｐゴシック'
+}
+
+
+/* ﾃｰﾌﾞﾙ */
+.tblBase {border:0px; border-spacing:5px; cellspacing:1; cellpadding:5;border-collapse: collapse;}
+.tblShinki {border:1px solid dimgray; border-spacing:5px; cellspacing:1; cellpadding:5;border-collapse: collapse;
+			bordercolor:dimgray; bordercolordark:dimgray; bordercolorlight:gray;border-style: none solid none solid;}}		
+
+/* ﾃｰﾌﾞﾙ行 */
+.tdHeadBlue {border:1px solid dimgray; background-color:darkblue;color:white;}
+.tdHeadGreen {border:1px solid dimgray; background-color:darkgreen;color:white;}
+.tdHeadPaleGreen {border:1px solid dimgray; background-color:#B7FFC7;}
+.tdHeadGray {border:1px solid dimgray; background-color:lightgrey;}
+.tdHeadYellow {border:1px solid orange; background-color:#FFFF8E;}
+
+.tdFieldBlue {border:1px solid dimgray; background-color:lightsteelblue;}
+.tdFieldWhite {border:1px solid dimgray; background-color:White;}
+.tdFieldGreen {border:1px solid dimgray; background-color:#B7FFC7;}
+.tdFieldDelete {border:1px solid dimgray; background-color:silver;}
+.tdFieldYellow {border:1px solid orange; background-color:White;}
+
+/* ﾌｫﾝﾄ */
+.fontTitle {font-weight:bold;FONT-SIZE: 14pt;}
+.fontSubTitle {font-weight:bold;FONT-SIZE: 11pt;}
+.fontSubTitleRed {font-weight:bold;FONT-SIZE: 11pt;color:red;}
+.fontComment {color:dimgray;font-weight:bold;FONT-SIZE: 10pt;}
+.fontSuccess {color:darkblue;font-weight:bold;FONT-SIZE: 12pt;}
+
+/* サブウィンドウ */
+.subWin{BACKGROUND-COLOR: lightsteelblue;}
+
+/* リンク */
+a.linkWhite:link { color : white ; }
+a.linkWhite:visited { color : white ; }

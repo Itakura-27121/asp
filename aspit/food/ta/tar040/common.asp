@@ -1,0 +1,102 @@
+<!-- common.asp Rev 11.7.5 -->
+<%
+'************************************************************************
+' INCLUDE 
+'************************************************************************
+%>
+<%
+'************************************************************************
+'*  ファイル名　  : common.asp
+'*  版数　　　　　: 001
+'*  機能概要　　　: 初期画面を表示
+'*  備考　　　　　:
+'*  更新履歴　    : Rev 11.7.5 新規作成 by 江崎
+'************************************************************************
+
+'************************************************************************
+' 変数定義
+'************************************************************************
+
+'************************************************************************
+' 定数定義
+'************************************************************************
+CONST P_CON_TITLE = "メニュー部門別売上" ' プログラム名
+
+%>
+<html>
+<head>
+<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
+<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
+<link rel="StyleSheet" type="text/css" href="<% = TA_CSS %>">
+<%
+'*** 共通JavaScript読込 ***
+Call csIncludeCommonCssHtmlHeader()
+Call csIncludeCommonJavascriptHtmlHeader()
+Call csIncludeDetailAnalyzeJavascriptHtmlHeader()
+Call csSetCookieDdown
+Call csGetCookie
+Call csSetCookie
+
+Call asCreateJavascript_common
+
+%>
+<title><%= P_CON_TITLE %></title>
+</head>
+
+<%  'メイン処理呼び出し
+	Call asMain 
+
+
+Sub asMain()
+%>
+
+<body>
+	<div id="idDivMain">
+		<div class="divHeader">
+			<div class="divCommand">
+				<%'コマンド用のASPファイルをインクルード%>
+				<!--#INCLUDE FILE="command.asp"-->
+			</div>
+			<div class="divTitle" style="width:850px;">
+				<%'タイトル用のASPファイルをインクルード%>
+				<!--#INCLUDE FILE="title.asp"-->
+			</div>
+		</div>
+
+		<div class="divMain">
+			<%'検索部作成%>
+			<div id="divKensaku" style="width:850px;">
+				<% Call asKensakuMain() %>
+			</div>
+
+			<%'明細部%>
+			<div id="divMeisai" style="width:100%;">
+			</div>
+
+			<%'明細部(PDF出力時ﾛｰﾄﾞ用)%>
+			<div id="divMeisaiForPDF" style="width:100%;">
+			</div>
+
+			<%'検索待機中画像
+			Call csCommonAjaxWaitHtml()%>
+		</div>
+	    
+	<%'ポップアップ時背景 & カレンダー%>
+	<%Call csCommonDivHtml()%>
+	  
+	<%'詳細分析レイヤー表示用HTML呼び出し%>
+	<%Call csDetailAnalyzeDivHtml()%>
+	</div>
+</body>
+<script Language="JavaScript">
+<!--
+	// 検索実行フラグが1の場合、検索処理を実行する
+	if(frmKensaku.hidNextSearchExecuteFlg.value == 1){
+		asjPrepareExecuteForPageMove();
+	}
+-->
+</script>
+</html>
+<%
+End Sub
+%>

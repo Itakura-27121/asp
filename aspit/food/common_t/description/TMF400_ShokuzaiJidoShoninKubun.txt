@@ -1,0 +1,19 @@
+<div style="width:800px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「食材自動承認区分」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		仕入先より申請された食材登録の承認を自動にするかどうか設定します。<br>
+        　承認無し：承認は手動で行います。（初期値）<br>
+        　承認有り（新規食材のみ）：新規登録された食材のみ承認を自動にします。<br>
+        　承認有り（更新食材のみ）：登録内容が更新された食材のみ承認を自動にします。<br>
+        　承認有り（新規食材・更新食材両方）：新規登録された食材および登録内容が更新された食材両方とも承認を自動にします。
+	</div>
+</div>

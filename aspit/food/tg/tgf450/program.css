@@ -1,0 +1,153 @@
+body {
+	background: url(null) fixed;
+}
+
+div.divCommandLock {
+	background-color: white;
+	position: fixed;
+	top: 0px;
+	left: 0px;
+	margin-top:0px;
+	 
+	/* IEのposition:fixedを実現 */
+	position: expression('absolute');
+	top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+}
+
+div.divMain {
+	margin-bottom:40px;
+}
+div.divMeisaiMain {
+	margin-top:5px;
+	width:850px;
+}
+
+div.divKensakuFrame_tgf450{
+	width:100%;
+	height:auto;
+	border-width:2px;
+	border-style:solid;
+	margin-top:10px;
+	padding:10px;
+	border-color:red;
+    color:Red;
+    font-weight:bold;
+}
+
+/***********************************************************************
+ レイヤー用CSS
+	idMeisaiTestLayer  : 明細テストレイヤー
+*/
+#idMeisaiTestLayer {
+	background-color:white;
+	width:550px;
+	height:auto;
+	padding: 20px 20px 20px 20px;
+	text-align:left;
+}
+
+/***********************************************************************
+ Ajax用CSS
+	imgAjaxWait           : AjaxWait画像
+	idAjaxWaitBlock       : Wait中操作のブロックレイヤー
+	idAjaxWaitBlockIFrame : Wait中操作のブロックレイヤー(IE用)
+
+*/
+
+#imgAjaxWait {
+	z-index:60;
+	position:absolute;
+	top:50%;
+	left:50%;
+	margin-top:-5px;
+	margin-left:-5px;
+	display:none;
+}
+#idAjaxWaitBlock {
+	z-index:50;
+	position:absolute;
+	top:0px; left:0px;
+	width:100%;
+	height:100%;
+	display:none;
+	background-color:black;
+    -ms-filter:'alpha( opacity=40 )';   /*IE8以降用*/
+    filter:alpha( opacity=40 );         /*IE7以前用*/
+    opacity:0.4;                        /*IE以外用*/
+}
+
+
+/***********************************************************************
+ その他
+
+*/
+
+.CommandBackgroundIFrame {
+	z-index:10;
+	position: fixed;
+	top:0px; left:0px;
+	width:800px;
+	height:87px;
+	display:block;
+	background-color:black;
+	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
+	filter:alpha( opacity=0 );			/*IE7以前用*/
+	opacity:0;							/*IE以外用*/
+	/* IEのposition:fixedを実現 */
+	position: expression('absolute');
+	top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+	left: expression((documentElement.scrollLeft || document.body.scrollLeft) + 'px');
+}
+
+select.MultipleSelectBox {
+	width:300px;
+}
+
+.MultipleSelectSearchButton {
+	width:20px;
+	height:20px;
+}
+
+img.ShohinImage {
+	width:60px;
+	height:60px;
+}
+
+img.CommandButton {
+	display:none;
+}
+
+img.imgCalender {
+	vertical-align: middle;
+}
+
+/* 廃棄数量入力テキスト */
+.txtSuryo_Input {
+	width:100%;
+	ime-mode:disabled;
+	text-align:right;
+}
+
+.cell_td {
+	color: black;
+	background:-moz-linear-gradient(#F5F5CB, #E6E6AA)!important;
+	background:-webkit-gradient(linear, left top, left bottom, from(#F5F5CB), to(#E6E6AA))!important;
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#F5F5CB,EndColorStr=#E6E6AA);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#F5F5CB,EndColorStr=#E6E6AA)";
+}
+
+.cell_td_odd {
+	color: black;
+	background:-moz-linear-gradient(#ffffff, #ffffff)!important;
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffffff), to(#ffffff))!important;
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffff,EndColorStr=#ffffff);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffff,EndColorStr=#ffffff)";
+}
+
+.ErrWarning_font_Red {
+    color: Red;
+}
+
+.ErrWarning_font_Blue {
+    color: Blue;
+}

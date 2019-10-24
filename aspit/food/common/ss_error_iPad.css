@@ -1,0 +1,22 @@
+BODY
+{
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background-color: darkgray;
+    background-attachment: fixed;
+    font-family: 'ArialMT';
+    font-size: 13pt;
+    //min-height: 418px;
+    -webkit-text-size-adjust: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    
+}
+
+INPUT.BTN
+{
+    font-size: 13pt;
+	height: 40px;
+	width: 150px;
+}

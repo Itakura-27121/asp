@@ -1,0 +1,233 @@
+body {
+	background: url(null) fixed;
+}
+
+.divCommand {
+	background-color: white;
+	position: fixed;
+	top: 0px;
+	left: 0px;
+	margin-top:0px;
+	 
+	/* IEのposition:fixedを実現 */
+	position: expression('absolute');
+	top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+}
+
+.divMain {
+	margin-bottom:40px;
+}
+.cell_header_select
+{
+    color: white;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#0000ff, #4876ff);
+	background:-webkit-gradient(linear, left top, left bottom, from(#0000ff), to(#4876ff));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#0000ff,EndColorStr=#4876ff);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#0000ff,EndColorStr=#4876ff)";
+}
+#divGuidance
+{
+	width:850px;
+	height:auto;
+	border-width:2px;
+	border-style:solid;
+	border-color:blue;
+	margin-top:10px;
+	padding:5px;
+}
+.divGuidanceTitle
+{
+	display:none;
+	font-size:16px;
+	font-weight:bold;
+}
+.divGuidanceMain
+{
+	display:none;
+	width:100%;
+	margin-top:5px;
+}
+.divGuidanceExplain
+{
+	width:100%;
+}
+.divGuidanceDetail
+{
+	width:100%;
+	margin-left:20px;
+	padding:5px;
+}
+.guidanceLinkText {
+	cursor:hand;
+	color:blue;
+	text-decoration:underline;
+	margin-top: 7px;
+}
+#divSearch
+{
+	width:850px;
+	height:auto;
+	margin-top:10px;
+	padding:10px;
+}
+#divDisplayJyoken
+{
+	width:850px;
+	height:auto;
+	border-width:2px;
+	border-style:solid;
+	border-color:e46c0a;
+	margin-top:10px;
+	padding:10px;
+}
+#divDisplayJyokenLayer
+{
+	width:560px;
+	height:auto;
+	border-width:2px;
+	border-style:solid;
+	border-color:e46c0a;
+	margin-bottom:10px;
+	padding:7px;
+}
+#divPatternJyoken
+{
+	width:850px;
+	height:auto;
+	margin-top:10px;
+	padding:10px;
+}
+#divPageButtons
+{
+	width:850px;
+	height:auto;
+	margin-top:10px;
+	padding-top:5px;
+	padding-left:5px;
+}
+.divMaisaiMain
+{
+	width:850px;
+	height:auto;
+	margin-top:0px;
+	padding:5px;
+}
+#divObPatternDetailLayer_DisplayJyoken
+{
+	width:820px;
+	height:auto;
+	border-width:2px;
+	border-style:solid;
+	border-color:e46c0a;
+	margin-top:10px;
+	padding:10px;
+}
+#divObPatternDetailLayer_JyokenMain
+{
+	width:820px;
+	height:auto;
+	margin-top:10px;
+	padding:2px;
+}
+ 
+/***********************************************************************
+ レイヤー用CSS
+	idHistoryLayer  : オーダーブック作成支援実行履歴画面（レイヤ）
+	※widthはクラス指定をHTML上の指定で上書きで調整
+*/
+.tmfe00Layer {
+	background-color:white;
+	width:550px;
+	height:auto;
+	padding: 20 20 20 20;
+	text-align:left;
+}
+
+/***********************************************************************
+ Ajax用CSS
+	imgAjaxWait           : AjaxWait画像
+	idAjaxWaitBlock       : Wait中操作のブロックレイヤー
+	idAjaxWaitBlockIFrame : Wait中操作のブロックレイヤー(IE用)
+	//display:none;
+
+*/
+
+#imgAjaxWait {
+	z-index:60;
+	position:absolute;
+	top:50%;
+	left:50%;
+	margin-top:-5px;
+	margin-left:-5px;
+}
+#idAjaxWaitBlock {
+	z-index:50;
+	position:absolute;
+	top:0px; left:0px;
+	width:100%;
+	height:100%;
+	background-color:black;
+	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
+	filter:alpha( opacity=0 );			/*IE7以前用*/
+	opacity:0;							/*IE以外用*/
+}
+#idAjaxWaitBlockIFrame {
+	z-index:50;
+	position:absolute;
+	top:0px; left:0px;
+	width:100%;
+	height:100%;
+	background-color:black;
+	-ms-filter:'alpha( opacity=40 )';	/*IE8以降用*/
+	filter:alpha( opacity=40 );			/*IE7以前用*/
+	opacity:0.4;						/*IE以外用*/
+}
+
+
+/***********************************************************************
+ その他
+
+*/
+
+.CommandBackgroundIFrame {
+	z-index:10;
+	position: fixed;
+	top:0px; left:0px;
+	width:800px;
+	height:87px;
+	display:block;
+	background-color:black;
+	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
+	filter:alpha( opacity=0 );			/*IE7以前用*/
+	opacity:0;							/*IE以外用*/
+	/* IEのposition:fixedを実現 */
+	position: expression('absolute');
+	top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+	left: expression((documentElement.scrollLeft || document.body.scrollLeft) + 'px');
+}
+
+select.MultipleSelectBox {
+	width:300px;
+}
+
+.MultipleSelectSearchButton {
+	width:20px;
+	height:20px;
+}
+
+img.CommandButton {
+	display:none;
+}
+img.img_tree_icon {
+	width: 15px;
+	height: 15px;
+}
+
+select {
+	vertical-align: middle;
+}
+img.imgCalender {
+	vertical-align: middle;
+}
+

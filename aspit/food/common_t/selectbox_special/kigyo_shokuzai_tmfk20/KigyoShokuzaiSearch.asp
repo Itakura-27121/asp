@@ -1,0 +1,173 @@
+<!-- KigyoShokuzaiSearch.asp -->
+
+<%
+'************************************************************************
+'*  モジュール名    : KigyoShokuzaiSearch.asp
+'*  機能概要        : 企業食材検索レイヤー共通処理
+'*  備考            : 
+'*  更新履歴        : Rev 16.4.23   No.15_015 selectbox_param/kigyo_shokuzai/*を元に新規作成 by 八太
+'************************************************************************
+
+Sub csCreateKigyoShokuzaiSearchLayerHtml_Param(ByVal vblnIsSecond)
+'************************************************************************
+'*  関数名      : Sub csCreateKigyoShokuzaiSearchLayerHtml_Param
+'*  機能概要    : 企業食材検索画面のHTMLを作成
+'*  引数        : ByVal vblnIsSecond  : 二番名のレイヤになりうる場合True
+'*  備考        :
+'*  更新履歴    : Rev 16.4.23   No.15_015 新規作成 by 八太
+'************************************************************************
+    Call csCreateKigyoShokuzaiSearchLayerHtml_Param_FlagNoSelect(vblnIsSecond, 1, 1)
+End Sub
+
+Sub csCreateKigyoShokuzaiSearchLayerHtml_Param_FlagNoSelect(ByVal vblnIsSecond, ByVal vintDaibunruiFlagNoSelect, ByVal vintChubunruiFlagNoSelect)
+'************************************************************************
+'*  関数名      : Sub csCreateKigyoShokuzaiSearchLayerHtml_Param_FlagNoSelect
+'*  機能概要    : 企業食材検索画面のHTMLを作成（セレクトボックスの選択無し表示フラグ指定可能版）
+'*  引数        : ByVal vblnIsSecond              : 二番名のレイヤになりうる場合True
+'*              : ByVal vintDaibunruiFlagNoSelect : 大分類セレクト選択無し表示フラグ(0:表示しない、1:表示する、2:連動の直近の親(企業)が選択無しの場合選択無しのみ)
+'*              : ByVal vintChubunruiFlagNoSelect : 中分類セレクト選択無し表示フラグ(0:表示しない、1:表示する、2:連動の直近の親(大分類)が選択無しの場合選択無しのみ)
+'*  備考        :
+'*  更新履歴    : Rev 16.4.23   No.15_015 新規作成 by 八太
+'************************************************************************
+Dim xSecond
+	xSecond = cfIIf(vblnIsSecond, "Second", "")
+%>
+<div id="idKigyoShokuzaiSearchArea<% = xSecond %>_Param" class="PopupWrapper<% = xSecond %> common_search_background" style="width:850px; height:auto;">
+	
+	<%'タイトル部%>
+	<div class="common_search_div_title clearfix">
+		<div class="common_search_divArrow left">&gt;&gt;</div>
+		<div class="left">企業食材選択</div>
+		<img src="<% = G_CON_IMG_BTN_CLOSE_LAYER %>" class="img_button img_right PopupCloser<% = xSecond %>" alt="閉じる" title="閉じる">
+	</div>
+	
+	<%'検索条件入力部%>
+	<div style="width:100%; text-align:left;">
+		<form id="frmKigyoShokuzaiSearch<% = xSecond %>_Param" class="clearfix">
+			<table style="width:100%; float:left;">
+			<tr>
+				<td colspan="4" class="common_search_cell_header">企業食材検索</td>
+			</tr>
+			<tr>
+				<td class="common_search_cell_header">
+					表示件数
+				</td>
+				<td class="common_search_cell_field" colspan="3">
+					<select id="idKigyoShokuzaiSearch<% = xSecond %>_Param_intDispMaxCnt" class="selNum2">
+						<option value="5">5</option>
+						<option value="10" selected>10</option>
+						<option value="15">15</option>
+						<option value="20">20</option>
+						<option value="25">25</option>
+					</select>件
+				</td>
+			</tr>
+			<tr>
+				<td class="common_search_cell_header" width="120px">
+					大分類
+				</td>
+				<td class="common_search_cell_field" >
+					<select id="idKigyoShokuzaiSearch<% = xSecond %>_Param_intDaiBunruiCd" class="sel_100per">
+					</select>
+					<input type="hidden" id="idKigyoShokuzaiSearch<% = xSecond %>_Param_intDaiBunruiCd_ValueType"    value="<% = G_CON_SHOKUZAI_DAI_BUNRUI_SELECT_VALUE_TYPE_CODE %>">
+                    <input type="hidden" id="idKigyoShokuzaiSearch<% = xSecond %>_Param_intDaiBunruiCd_FlagNoSelect" value="<% = vintDaibunruiFlagNoSelect %>">
+				</td>
+				<td class="common_search_cell_header" width="120px">
+					中分類
+				</td>
+				<td class="common_search_cell_field" >
+					<select id="idKigyoShokuzaiSearch<% = xSecond %>_Param_intChuBunruiCd" class="sel_100per">
+					</select>
+					<input type="hidden" id="idKigyoShokuzaiSearch<% = xSecond %>_Param_intChuBunruiCd_ValueType"    value="<% = G_CON_SHOKUZAI_CHU_BUNRUI_SELECT_VALUE_TYPE_CODE %>">
+					<input type="hidden" id="idKigyoShokuzaiSearch<% = xSecond %>_Param_intChuBunruiCd_IdDaiBunrui"  value="idKigyoShokuzaiSearch<% = xSecond %>_Param_intDaiBunruiCd">
+                    <input type="hidden" id="idKigyoShokuzaiSearch<% = xSecond %>_Param_intChuBunruiCd_FlagNoSelect" value="<% = vintChubunruiFlagNoSelect %>">
+				</td>
+			</tr>
+			<tr>
+				<td class="common_search_cell_header">
+					食材コード
+				</td>
+				<td class="common_search_cell_field" colspan="3">
+					<textarea id="idKigyoShokuzaiSearch<% = xSecond %>_Param_strCode" class="txtDisabled" style="display:none; ime-mode: disabled; width: 117px; height: 75px; vertical-align: middle;"></textarea>
+					<input type="hidden" id="idKigyoShokuzaiSearch<% = xSecond %>_Param_strCodeTemp" />
+					<input type="text" id="idKigyoShokuzaiSearch<% = xSecond %>_Param_strCodeFrom" maxlength="13" class="txtNum13 txt_left">
+					～
+					<input type="text" id="idKigyoShokuzaiSearch<% = xSecond %>_Param_strCodeTo" maxlength="13" class="txtNum13 txt_left">
+					
+					<label for="idKigyoShokuzaiSearch<% = xSecond %>_Param_intCodeShiteiMethod_<%=G_CON_SHITEI_METHOD_VALUE%>">
+						<input type="radio" name="idKigyoShokuzaiSearch<% = xSecond %>_Param_intCodeShiteiMethod"
+						 id="idKigyoShokuzaiSearch<% = xSecond %>_Param_intCodeShiteiMethod_<%=G_CON_SHITEI_METHOD_VALUE%>"
+						 value="<%=G_CON_SHITEI_METHOD_VALUE%>"
+						 checked
+						 />値指定
+					</label>
+					<label for="idKigyoShokuzaiSearch<% = xSecond %>_Param_intCodeShiteiMethod_<%=G_CON_SHITEI_METHOD_MULTIPLE%>">
+						<input type="radio" name="idKigyoShokuzaiSearch<% = xSecond %>_Param_intCodeShiteiMethod"
+						 id="idKigyoShokuzaiSearch<% = xSecond %>_Param_intCodeShiteiMethod_<%=G_CON_SHITEI_METHOD_MULTIPLE%>"
+						 value="<%=G_CON_SHITEI_METHOD_MULTIPLE%>"
+						 />複数指定
+					</label>
+					<label for="idKigyoShokuzaiSearch<% = xSecond %>_Param_intCodeShiteiMethod_<%=G_CON_SHITEI_METHOD_PREFIX_SEARCH%>">
+						<input type="radio" name="idKigyoShokuzaiSearch<% = xSecond %>_Param_intCodeShiteiMethod"
+						 id="idKigyoShokuzaiSearch<% = xSecond %>_Param_intCodeShiteiMethod_<%=G_CON_SHITEI_METHOD_PREFIX_SEARCH%>"
+						 value="<%=G_CON_SHITEI_METHOD_PREFIX_SEARCH%>"
+						 />前方一致
+					</label>
+					<label for="idKigyoShokuzaiSearch<% = xSecond %>_Param_intCodeShiteiMethod_<%=G_CON_SHITEI_METHOD_RANGE%>">
+						<input type="radio" name="idKigyoShokuzaiSearch<% = xSecond %>_Param_intCodeShiteiMethod"
+						 id="idKigyoShokuzaiSearch<% = xSecond %>_Param_intCodeShiteiMethod_<%=G_CON_SHITEI_METHOD_RANGE%>"
+						 value="<%=G_CON_SHITEI_METHOD_RANGE%>"
+						 />範囲指定
+					</label>
+				</td>
+			</tr>
+			<tr>
+				<td class="common_search_cell_header">
+					食材名称
+				</td>
+				<td class="common_search_cell_field">
+					＊<input type="text" id="idKigyoShokuzaiSearch<% = xSecond %>_Param_strName" maxlength="50" style="width:230px;" value="">＊
+				</td>
+				<td class="common_search_cell_header">
+					規格
+				</td>
+				<td class="common_search_cell_field">
+					＊<input type="text" id="idKigyoShokuzaiSearch<% = xSecond %>_Param_strKikaku" maxlength="20" style="width:230px;" value="">＊
+				</td>
+			</tr>
+			</table>
+		</form>
+	</div>
+	
+	<%'明細部%>
+	<div id="idKigyoShokuzaiSearchArea<% = xSecond %>_Param_MeisaiWrapper" style="width:100%; margin-top:10px;"></div>
+	
+	<%'コマンドボタン部%>
+	<div id="idKigyoShokuzaiSearchArea<% = xSecond %>_Param_CommandWrapper" style="width:100%; height:30px;">
+		<table width="100%">
+		<tr>
+			<td width="50%" align="center">
+				<img src="<% = G_CON_IMG_BTN_SUB_CLEAR%>" class="img_button" id="idKigyoShokuzaiSearchArea<% = xSecond %>_Param_btnClear" alt="クリア" title="クリア" />
+			</td>
+			<td width="50%" align="center">
+				<img src="<% = G_CON_IMG_BTN_SUB_SEARCH%>" class="img_button" id="idKigyoShokuzaiSearchArea<% = xSecond %>_Param_btnSearch" alt="検索" title="検索" />
+			</td>
+		</tr>
+		</table>
+	</div>
+</div>
+<%
+End Sub
+
+
+Sub csCreateKigyoShokuzaiSearchLayerHtml_NoFrame_Param(ByVal vblnIsSecond)
+'************************************************************************
+'*  関数名      : Sub csCreateKigyoShokuzaiSearchLayerHtml_NoFrame_Param
+'*  機能概要    : 企業食材検索画面のHTMLを作成（フレームなし画面向けに見た目を調整）
+'*  引数        : ByVal vblnIsSecond  : 二番名のレイヤになりうる場合True
+'*  備考        :
+'*  更新履歴    : （未実装・必要になってから作成してください。）
+'************************************************************************
+	Call csCreateKigyoShokuzaiSearchLayerHtml_Param(vblnIsSecond)
+End Sub
+%>

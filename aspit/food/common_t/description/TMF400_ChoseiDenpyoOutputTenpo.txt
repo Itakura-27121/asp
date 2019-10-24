@@ -1,0 +1,17 @@
+<div style="width:800px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「調整伝票出力店舗」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		[消費税計算区分]で「企業請求単位」「店舗請求単位」「部門請求単位」のいずれかを選択している場合、<br>
+        買掛締をした際に端数が発生するケースがあります。その端数調整用の伝票をどこの店舗（本部）に作成するか設定します。
+ 
+	</div>
+</div>

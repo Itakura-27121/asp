@@ -1,0 +1,71 @@
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<%
+'************************************************************************
+' Revision : 2.0.0 2001/09/14 by 山村　H,F追加 
+'************************************************************************
+%>
+<%
+'************************************************************************
+'*  ファイル名　  : default.asp
+'*  版数　　　　　: 001
+'*  機能概要　　　: 初期画面を表示
+'*  備考　　　　　:
+'*  更新履歴　　　: 2001/03/13 Ver 001 版数を001とする  by 白石
+'*  　　　　　　　: 2005/01/06 Rev 5.1.6 年月コンボの設定変更  by toho大森
+'************************************************************************
+%>
+<%
+'************************************************************************
+' INCLUDE 
+'************************************************************************
+%>
+<!--#INCLUDE FILE="../../common/include.asp"-->
+
+<html>
+<!-- Revision 5.1.6 2005/01/06 -->
+<head>
+<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
+<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
+<title>入金データ受信</title>
+</head>
+
+<%
+	SESSION("PROCID") = "GUS030"	'Insert 2001/03/16(Fri) By Yamaguchi.
+	'メイン
+	call asMain
+	
+Sub asMain()
+
+	'セッションの値設定
+	call cfSessionSet
+	
+	'セッションチェック
+	if not cfSessionChk then exit sub
+	%>
+	<frameset rows="120px,*" frameborder="YES" border="1" framespacing="1" cols="*">
+		<frameset cols="*,130px" frameborder="YES" border="1" framespacing="1" cols="*">
+			<!--タイトル部分のファイル指定(上左)-->
+			<frame name="fraTitle" scrolling="no" src="title.asp" marginheight="5px" marginwidth="5px">
+			<!--コマンド部分のファイル指定(上右)-->
+			<frame name="fraCommand" scrolling="no" src="command.asp" marginheight="5px" marginwidth="5px">
+		</frameset>
+		<!--明細部分のファイル指定(下)-->
+		<frame name="fraMeisai" scrolling="auto" src="jyusin1.asp" marginheight="5px" marginwidth="5px">
+	</frameset>
+	
+	<!--フレームが使用できないブラウザでの処理-->
+	<noframes>
+	<body>
+	<p>このページにはフレームが使用されていますが、お使いのブラウザではサポートされていません。
+	</body>
+	</noframes>
+	</html>
+	<%
+end sub
+%>
+<SCRIPT Language="JavaScript">
+<!--
+	history.forward();		//ブラウザの戻るボタンを無効化
+-->
+</SCRIPT>

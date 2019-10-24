@@ -1,0 +1,67 @@
+/*
+ PC用
+*/
+
+/***********************************************************************
+ 明細のセル用CSS
+	cell_shiire_header_PC			: 仕入先ヘッダ
+	cell_field_teiryohacchu			: 定量（売上連動）
+	cell_field_teiryohacchu_kingaku	: 定量（売上連動）
+	cell_field_teiryofixed			: 定量（固定）
+	cell_field_teiryofixed_kingaku	: 定量（固定）
+*/
+.cell_shiire_header_PC {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #fff959, #fffa0c);
+	background: -webkit-gradient(linear, left top, left bottom, from(#fff959), to(#fffa0c));
+	background:-moz-linear-gradient(#fff959, #fffa0c);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fff959,EndColorStr=#fffa0c)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fff959,EndColorStr=#fffa0c);
+}
+
+.cell_field_teiryohacchu {
+	color: black;
+	border: 1px #bbbbbb solid;
+	padding: 0px 5px 0px 5px;
+	vertical-align: middle;
+	background:linear-gradient(to bottom, #a8ff8c, #79ff4c);
+	background: -webkit-gradient(linear, left top, left bottom, from(#a8ff8c), to(#79ff4c));
+	background:-moz-linear-gradient(#a8ff8c, #79ff4c);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#a8ff8c,EndColorStr=#79ff4c)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#a8ff8c,EndColorStr=#79ff4c);
+}
+.cell_field_teiryohacchu_kingaku {
+	color: black;
+	vertical-align: middle;
+	background:linear-gradient(to bottom, #a8ff8c, #79ff4c);
+	background: -webkit-gradient(linear, left top, left bottom, from(#a8ff8c), to(#79ff4c));
+	background:-moz-linear-gradient(#a8ff8c, #79ff4c);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#a8ff8c,EndColorStr=#79ff4c)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#a8ff8c,EndColorStr=#79ff4c);
+}
+
+.cell_field_teiryofixed {
+	color: black;
+	border: 1px #bbbbbb solid;
+	padding: 0px 5px 0px 5px;
+	vertical-align: middle;
+	background:linear-gradient(to bottom, #ffdab9, #eecfa1);
+	background: -webkit-gradient(linear, left top, left bottom, from(#ffdab9), to(#eecfa1));
+	background:-moz-linear-gradient(#ffdab9, #eecfa1);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffdab9,EndColorStr=#eecfa1)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffdab9,EndColorStr=#eecfa1);
+}
+.cell_field_teiryofixed_kingaku {
+	color: black;
+	vertical-align: middle;
+	background:linear-gradient(to bottom, #ffdab9, #eecfa1);
+	background: -webkit-gradient(linear, left top, left bottom, from(#ffdab9), to(#eecfa1));
+	background:-moz-linear-gradient(#ffdab9, #eecfa1);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffdab9,EndColorStr=#eecfa1)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffdab9,EndColorStr=#eecfa1);
+}
+

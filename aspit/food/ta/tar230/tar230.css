@@ -1,0 +1,17 @@
+/************************************************************************
+'*  ファイル名      : tar230.css
+'*  機能概要        : 予算実績表(店舗別)のスタイルシート
+'*  備考            : 
+'*  更新履歴        : Rev 15.1.15  新規作成 by 内田
+'**********************************************************************/
+.cell_field_kigyosum {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ffa500, #ee7600);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffa500), to(#ee7600));
+	background:-moz-linear-gradient(#ffa500, #ee7600);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffa500,EndColorStr=#ee7600)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffa500,EndColorStr=#ee7600);
+}

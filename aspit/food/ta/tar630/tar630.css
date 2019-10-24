@@ -1,0 +1,37 @@
+/************************************************************************
+'*	ファイル名		: tar630.css
+'*	機能概要		: 商品別売上推移表固有スタイルシート
+'*	備考			:
+'*	更新履歴		: Rev 11.6.2  新規作成 by 佐藤
+'************************************************************************/
+
+/* 検索部div(店舗) */
+.divKensakuTenpo{
+    width       : 900px;
+    height      : 320px;
+    text-align  : center;
+}
+
+/* 検索条件ﾃｰﾌﾞﾙ(本部) */
+/*
+.tbl_kensaku{
+    width       : 870px;
+}
+*/
+
+/* 検索条件表示(明細部) */
+.div_kensakuInfo{
+    width           : 900px;
+    margin          : 10px 0px;
+    border-color    : red;
+    border-width    : 2px;
+    border-style    : solid;
+	padding         :10px 0px;
+}
+
+/* 次へ/前へﾎﾞﾀﾝ */
+.tbl_pageMoveBtn{
+    width            : 900px;
+    height           : 20px;
+    margin           : 10px 0px;
+}

@@ -1,0 +1,152 @@
+body {
+    font-family: 'ArialMT';
+    font-size: 9pt;
+    -webkit-text-size-adjust: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    word-break: break-all
+}
+
+/* システムメニューアイコンの表示部 */
+.SystemMenuIconArea {
+	float:left;
+	width:80px;
+	//height:70px;
+	font-size: 10pt;
+	text-align:center;
+}
+
+/* 表示中システム */
+.CurrentSystem {
+    color:blue;
+    font-weight:bold;
+}
+
+/* システムメニューアイコン画像 */
+.ImgSystemMenuIcon {
+    width:60px;
+    height:60px;
+    display:block;
+    margin-left:auto;
+    margin-right:auto;
+}
+
+/* トグルボタン画像 */
+.ImgToggleButton {
+
+}
+
+/* システムメニュータイトル画像 */
+.ImgSystemMenuTitle {
+	width: 150px;
+	height: 30px;
+}
+
+/* 会社ロゴ画像 */
+.ImgCompanyLogo {
+	width: 100px;
+	height: 18px;
+}
+
+/* システムメニューアイコンの表示部 */
+.SysMenuIconArea {
+	height:100%
+	width:100%;
+	text-align:center;
+	vertical-align:middle;
+}
+
+/* システムサブメニューアイコン画像(on時) */
+.ImgSysSubMenuIcon_On {
+    width:70px;
+    height:70px;
+    display:none;
+    margin-bottom:10px;
+    margin-left:5px;
+    margin-right:5px;
+    float:left;
+}
+
+/* システムサブメニューアイコン画像(off時) */
+.ImgSysSubMenuIcon_Off {
+    width:70px;
+    height:70px;
+    display:block;
+    margin-bottom:5px;
+    margin-left:5px;
+    margin-right:5px;
+    float:left;
+}
+
+
+/* 機能メニュー一覧の表示ブロック */
+.MenuListArea {
+	display:none;
+	text-align:center;
+}
+
+
+/* メニューリストの閉じるボタン表示行 */
+.MenuListArea_CloseButtonLine {
+	width:100%;
+	height:34px;
+	line-height:34px;
+	text-align:right;
+	vertical-align:middle;
+	border-top-style:solid;
+	border-bottom-style:solid;
+	border-width:1px;
+	background:-webkit-gradient(linear, left top, left bottom, from(#b0c4de), to(#4682b4));
+}
+
+
+/* 閉じるボタン行のボタン */
+.MenuListArea_CloseButton {
+	width:112px;
+	height:27px;
+	margin-top:3px;
+	margin-right:8px;
+}
+
+
+/* システムサブメニューヘッダ表示行 */
+.MenuListArea_SysSubMenuLine {
+	width:100%;
+	height:25px;
+	line-height:25px;
+	text-align:center;
+	vertical-align:middle;
+	font-size:10pt;
+	font-weight:bold;
+	border-bottom-style:solid;
+	border-width:1px;
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffdab9), to(#ff7f50));
+}
+
+/* 機能メニューボタン表示行 */
+.MenuListArea_MenuButtonLine {
+	width:100%;
+	// background:-webkit-gradient(linear, left top, left bottom, from(#ffeeee), to(#ffb6c1));
+}
+
+/* 機能メニューボタン(table) */
+.MenuListArea_MenuButton {
+	width:100%;
+	height:50px;
+	text-align:center;
+	color:navy;
+	background: -webkit-gradient(linear, left top, left bottom, from(#f5f5f5), to(#c0c0c0));
+	text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
+	border-bottom-style:solid;
+	border-width:1px;
+}
+
+/* パスワード入力部 */
+.PasswordRequestArea {
+	background-color:white;
+	width:96%;
+	height:150px;
+	top:0px;
+	left:0px;
+	margin-left:5px;
+}

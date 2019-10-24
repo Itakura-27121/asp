@@ -1,0 +1,154 @@
+/************************************************************************
+'*  ファイル名      : ss_tc.css
+'*  機能概要        : 生産管理系のスタイルシート
+'*  備考            : タイトル：赤系、表：赤系
+'*  更新履歴        : Rev 16.1.5   新規作成 by 吉村
+'*                  : Rev 16.5.24  cell_field_odd追加 by 吉村
+'**********************************************************************/
+/*
+ bodyの背景指定
+*/
+body.main {  
+	background-color: white;
+}  
+
+/*
+ 画面構造用
+	div.divKensakuFrame  : 検索画面枠
+	div.divDescriptionFrame : 説明画面枠
+*/
+div.divKensakuFrame{
+	border-color:red;
+}
+div.divDescriptionFrame{
+	border-color:red;
+}
+
+/*
+ セル属性クラス
+	cell_header     : 明細ヘッダ項目
+	cell_header2    : 明細ヘッダ項目2
+	cell_field      : 明細フィールド値項目
+	
+	※グラデーションについて
+	background:linear-gradient      : 今後の標準(IE10～)
+	background:-webkit-gradient     : webkit系ブラウザ(iOS/Android)
+	background:-moz-linear-gradient : mozilla系ブラウザ(Firefox)
+	-ms-filter                      : IE8、IE9
+	//filter                        : IE7以前
+*/
+.cell_header {
+	color: white;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ff7f50, #ff3333);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ff7f50), to(#ff3333));
+	background:-moz-linear-gradient(#ff7f50, #ff3333);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#ff3333)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#ff3333);
+}
+.cell_header2 {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ffc000, #efd000);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffc000), to(#efd000));
+	background:-moz-linear-gradient(#ffc000, #efd000);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffc000,EndColorStr=#efd000)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffc000,EndColorStr=#efd000);
+}
+.cell_field {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #fff0f8, #ffe4b5);
+	background:-webkit-gradient(linear, left top, left bottom, from(#fff0f8), to(#ffe4b5));
+	background:-moz-linear-gradient(#fff0f8, #ffe4b5);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fff0f8,EndColorStr=#ffe4b5)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fff0f8,EndColorStr=#ffe4b5);
+}
+.cell_field_odd {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #fff9ef, #fff8ee);
+	background:-webkit-gradient(linear, left top, left bottom, from(#fff9ef), to(#fff8ee));
+	background:-moz-linear-gradient(#fff9ef, #fff8ee);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fff9ef,EndColorStr=#fff8ee)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fff9ef,EndColorStr=#fff8ee);
+}
+
+.cell_header_search{
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ffdead, #ffa500);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffdead), to(#ffa500));
+	background:-moz-linear-gradient(#ffdead, #ffa500);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffdead,EndColorStr=#ffa500)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffdead,EndColorStr=#ffa500);
+}
+
+
+/* ************************** class/id 関連 *************************** */
+/*
+ 画面構造用
+	div.divImageBox  : コマンド内画像のdiv
+	div.divTitleBox1 : タイトル左側の矩形1
+	div.divTitleBox2 : タイトル左側の矩形2
+*/
+div.divImageBox {
+	border-bottom-color: red;
+}
+div.divTitleBox1 {
+	border-left-color: red;
+}
+div.divTitleBox2 {
+	border-left-color: tomato;
+}
+div.divKensakuJyoken{
+  border-color    :red;
+}
+div.divMeisaiFrame{
+  border-color    :red;
+}
+
+
+/* ************************** カレンダー用CSS *************************** */
+span.headMessage {
+	color:red;
+}
+span.calName {
+	font-weight:bold;
+}
+table.tbl_day {
+	height: 20px;
+	text-align: center;
+	color: black;
+	background:linear-gradient(to bottom, floralwhite, antiquewhite);
+	background:-webkit-gradient(linear, left top, left bottom, from(floralwhite), to(antiquewhite));
+	background:-moz-linear-gradient(floralwhite, antiquewhite);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=floralwhite,EndColorStr=antiquewhite);;alpha(opacity=70)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=floralwhite,EndColorStr=antiquewhite);alpha(opacity=70);
+	opacity:0.7;
+}
+td.cell_dayHead {
+	height: 20px;
+	text-align: center;
+	vertical-align: middle;
+	background-color:#f2dcdb;
+}
+td.cell_dayHead0 {color: red;}
+td.cell_dayHead1 {color: red;}
+td.cell_dayHead2 {color: black;}
+td.cell_dayHead3 {color: black;}
+td.cell_dayHead4 {color: black;}
+td.cell_dayHead5 {color: black;}
+td.cell_dayHead6 {color: black;}
+td.cell_dayHead7 {color: blue;}
+
+td.cell_dayField {
+	font-size:13px;
+}
+td.cell_hand {
+	cursor: pointer;
+}
+td.cell_title_month {
+	font-weight:bold;
+	font-size:20px;
+}

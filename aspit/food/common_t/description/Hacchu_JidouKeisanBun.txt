@@ -1,0 +1,13 @@
+<div style="width:550px;height:120px;">
+	<input type="hidden" class="LayerHeight" value="120">
+    <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+    <div class="divTitleBox1 divTitleBox1_th">
+        <div class="divTitleBox2 divTitleBox2_th">
+            <div class="divTitleBox3">「自動計算分(発注単位)」の説明</div>
+        </div>
+    </div>
+    <div class="divDescriptionFrame" style="margin-top: 10px;">
+        発注支援機能を使用して発注量を自動計算した値(単価単位)です。
+        <br>かっこ内は発注単位の値です。
+    </div>
+</div>

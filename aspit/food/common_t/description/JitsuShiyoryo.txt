@@ -1,0 +1,14 @@
+<div style="width:800px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_th">
+		<div class="divTitleBox2 divTitleBox2_th">
+			<div class="divTitleBox3">「実使用量」の説明</div>
+		</div>
+	</div>
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+	    実績元店舗の基準日数あたりの使用量<br>
+	    (実績元店舗の対象期間の使用量 ÷ 対象期間) × 基準日数<br>
+	    ※実使用量は単価単位の数量です。
+	</div>
+</div>

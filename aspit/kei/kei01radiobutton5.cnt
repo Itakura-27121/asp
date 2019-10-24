@@ -1,0 +1,34 @@
+<!-- ﾗｼﾞｵﾎﾞﾀﾝ -->
+<%
+Session("RadioBtn_Cnt") = Session("RadioBtn_Cnt") + 1
+Session("Enqueteobj").Add IDX,""
+
+' ﾃﾞｨｸｼｮﾅﾘｵﾌﾞｼﾞｪｸﾄの生成
+set Session("Radiobtnobj" & Session("RadioBtn_Cnt")) = CreateObject("Scripting.Dictionary")
+
+' 項目名表示
+LabelName = "投稿者以外への回答閲覧を許可しますか？"			'%CUSTOMIZE 1(1)%
+
+if Application(MyAppSubID & "Hisuu" & IDX) = 2 then
+	LabelName = LabelName & "(必須)"
+end if
+%>
+<TD NOWRAP width=12% align="right" valign="top">
+<!-- %CUSTOMIZE 1(2)% -->
+<IMG src="../Image/midashi/kaitou-etsuran.gif">&nbsp;&nbsp;</TD><TD NOWRAP width=83% align="left">
+<%
+
+	Session("Radiobtnobj" & Session("RadioBtn_Cnt")).Add wKouhoValue,wKouhoName
+	'-------------------
+	' ﾗﾍﾞﾙの表示位置確認
+	'-------------------
+
+			if Session("radiobtn" & Session("RadioBtn_Cnt")) = "1" or Session("radiobtn" & Session("RadioBtn_Cnt")) = "" then %>
+				<INPUT type="radio" name="radiobtn<%= Session("RadioBtn_Cnt") %>" value="0">許可する
+				<INPUT type="radio" name="radiobtn<%= Session("RadioBtn_Cnt") %>" value="1" checked>許可しない<%
+			else %>
+				<INPUT type="radio" name="radiobtn<%= Session("RadioBtn_Cnt") %>" value="0" checked>許可する
+				<INPUT type="radio" name="radiobtn<%= Session("RadioBtn_Cnt") %>" value="1">許可しない<%
+			end if %>
+</TD><TD width=5% align=left></TD>
+

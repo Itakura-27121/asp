@@ -1,0 +1,166 @@
+body {
+	background: url(null) fixed;
+}
+
+.divCommand {
+	z-index:11;
+	background-color: white;
+	position: fixed;
+	top: 0px;
+	left: 0px;
+	margin-top:0px;
+	 
+	/* IEのposition:fixedを実現 */
+	position: expression('absolute');
+	top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+}
+.CommandBackgroundIFrame {
+	z-index:10;
+	position: fixed;
+	top:0px; left:0px;
+	width:800px;
+	height:87px;
+	display:block;
+	background-color:black;
+	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
+	filter:alpha( opacity=0 );			/*IE7以前用*/
+	opacity:0;							/*IE以外用*/
+	/* IEのposition:fixedを実現 */
+	position: expression('absolute');
+	top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+}
+
+/***********************************************************************/
+/**
+ * ランキング表示画面用
+ */
+div#divCondition {
+	margin-bottom: 12px;
+}
+table#tblAccess {
+	width:480px;
+	float:left;
+}
+table#tblKeyword {
+	width:360px;
+	float:left;
+	margin-left:10px;
+}
+td#headAccessRank {
+	height:50px;
+	padding: 0px 30px;
+}
+td#headKeywordRank {
+	height:50px;
+	padding: 0px 22px;
+}
+div.divHead {
+	font-size: 18pt;
+	margin-top:3px;
+}
+td#cellAccessRank {
+	vertical-align: top;
+	height:400px;
+}
+td#cellKeyWordRank {
+	vertical-align: top;
+	height:400px;
+}
+.divContent {
+	display:none;
+}
+
+/**
+ * 環境設定画面用
+ */
+table#tblConfig2 {
+	margin-top:20px;
+}
+
+/**
+ * ユーザ設定画面用
+ */
+table#tblUserConfig {
+	margin-top: 5px;
+}
+div#divAddUser {
+	margin-top: 5px;
+	width: 680px;
+	clear: both;
+}
+table#tblUserAddBase {
+	display: none;
+}
+label.lblPostUser {
+	margin-left: 5px;
+}
+
+/**
+ * ランキング用
+ */
+.cellImgRank {
+	width: 38px;
+}
+.celImgShohin {
+	width: 70px;
+}
+.celKeyWordRank {
+	valign: middle;
+}
+img.imgRank {
+	width: 32px;
+	height: 32px;
+}
+img.imgShohin {
+	width: 64px;
+	height: 48px;
+}
+span.ShohinRankLink {
+	font-weight: bold;
+}
+label.ShohinRank {
+	valign: middle;
+}
+label.keyWordRank1 {
+	font-size: 18pt;
+	font-weight: bold;
+}
+label.keyWordRank2 {
+	font-size: 18pt;
+	font-weight: bold;
+}
+label.keyWordRank3 {
+	font-size: 18pt;
+	font-weight: bold;
+}
+label.keyWordRank4 {
+	font-size: 16pt;
+	font-weight: bold;
+}
+label.keyWordRank5 {
+	font-size: 16pt;
+	font-weight: bold;
+}
+label.keyWordRank6 {
+	font-size: 16pt;
+	font-weight: bold;
+}
+label.keyWordRank7 {
+	font-size: 16pt;
+	font-weight: bold;
+}
+label.keyWordRank8 {
+	font-size: 16pt;
+	font-weight: bold;
+}
+label.keyWordRank9 {
+	font-size: 16pt;
+	font-weight: bold;
+}
+label.keyWordRank10 {
+	font-size: 16pt;
+	font-weight: bold;
+}
+label.timeStamp {
+	float: right;
+}

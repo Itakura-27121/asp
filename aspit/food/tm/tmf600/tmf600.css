@@ -1,0 +1,87 @@
+/************************************************************************
+'*	ファイル名		: tmf600.css
+'*	版数			: 001
+'*	機能概要		: 勤怠基本マスタ固有スタイルシート
+'*	備考			:
+'*	更新履歴		: 2012/04/04 Rev 12.4.4   新規作成 by 小川
+'*                  : Rev 15.8.17  №15_035 店舗ごとに部署作成・時間表記対応 by 藤本
+'************************************************************************/
+/*
+ 部門検索部(レイヤ)
+*/
+div.divSearchBusyoArea {
+	background-color:white;
+	margin-top: auto;
+	margin-bottom: auto;
+	width:620px;
+	height:580px;
+	top:20px;
+	left:30px;
+}
+/*
+ タブ作成
+*/
+div.divTab {
+	height: 40px;
+}
+table.tbl_TabHead {
+	float: left;
+}
+.cell_tab {
+	width: 100%;
+	height: 28px;
+}
+.cell_tab_on {
+	color: white;
+	cursor: pointer;
+	background:-moz-linear-gradient(#ff7f50, #ff3333);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ff7f50), to(#ff3333));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#ff3333);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#ff3333)";
+}
+.cell_tab_off {
+	cursor: pointer;
+	color: black;
+	background:-moz-linear-gradient(#fff0f8, #fff0f8);
+	background:-webkit-gradient(linear, left top, left bottom, from(#fff0f8), to(#fff0f8));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fff0f8,EndColorStr=#fff0f8);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fff0f8,EndColorStr=#fff0f8)";
+}
+
+/***********************************************************************
+ Ajax用CSS
+    imgAjaxWait           : AjaxWait画像
+    idAjaxWaitBlock       : Wait中操作のブロックレイヤー
+
+*/
+
+#imgAjaxWait {
+    z-index:60;
+    position:absolute;
+    top:50%;
+    left:50%;
+    margin-top:-5px;
+    margin-left:-5px;
+    display:none;
+}
+#idAjaxWaitBlock {
+    z-index:50;
+    position:absolute;
+    top:0px; left:0px;
+    width:100%;
+    height:100%;
+    display:none;
+    background-color:black;
+    -ms-filter:'alpha( opacity=40 )';   /*IE8以降用*/
+    filter:alpha( opacity=40 );         /*IE7以前用*/
+    opacity:0.4;                        /*IE以外用*/
+}
+
+
+/*
+    店舗部署設定　検索画面
+*/
+textarea.txtCode {
+    width: 62px;
+    height: 75px;
+}

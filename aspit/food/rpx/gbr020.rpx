@@ -1,0 +1,1527 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ActiveReportsLayout 
+	GUIDLIB="{00EB2602-5BE3-4FC1-B261-059E1BBEE968}" GUIDREP="{8ACDE1D4-E457-4EFE-94C6-F933DD655F16}" 
+	LICENSE="100001003B7FD2001B26564594C48DAC4C674BED30006400790033007400680078006900750069006F0071007200340035003200660068006700640072003400
+		740066000000"
+	PrintWidth="15450"
+	DocumentName="ActiveReportsﾄﾞｷｭﾒﾝﾄ"
+	ScriptLang="VBScript"
+>
+<Watermark
+		>
+</Watermark>
+<Script>
+<![CDATA[
+Sub OnReportStart
+	rpt.PrintWidth = rpt.Printer.PaperWidth - (rpt.PageSettings.LeftMargin + rpt.PageSettings.RightMargin)
+End Sub
+]]></Script>
+<PageSettings	LeftMargin="1000"
+	RightMargin="500"
+	TopMargin="600"
+	BottomMargin="720"
+	PaperSize="9"
+	PaperWidth="11906"
+	PaperHeight="16838"
+	Orientation="2"
+>
+</PageSettings>
+<StyleSheet>
+	<Style Name="Normal"
+	Value="font-family: ＭＳ Ｐゴシック; font-style: normal; font-variant: inherit; font-weight: normal; font-size: 10pt; font-size-adjust: inherit; font-stretch: inherit; color: rgb(0,0,0); background-color: rgb(255,255,255); background-image: inherit; background-repeat: inherit; background-attachment: inherit; background-x-position: inherit; background-y-position: inherit; opacity: inherit; word-spacing: inherit; letter-spacing: inherit; text-decoration: none; vertical-align: inherit; text-transform: inherit; text-align: inherit; text-indent: inherit; unicode-bidi: inherit; line-height: inherit; white-space: inherit; ddo-can-grow: inherit; ddo-can-shrink: inherit; ddo-char-set: 128; "
+	/>
+	<Style Name="Heading1"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 16pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading2"
+	Value="font-family: Times New Roman; font-style: italic; font-variant: inherit; font-weight: bold; font-size: 14pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading3"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 13pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading4"
+	/>
+</StyleSheet>
+<Sections>
+	<Section Type="PageHeader" Name="PageHeader"
+		Height="1980"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="Label1"
+		Left="0"
+		Top="0"
+		Width="14854"
+		Height="454"
+		Caption="勤怠一覧表（従業員別）"
+		ClassName="Normal"
+		Style="font-size: 18pt; font-style: italic; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label6"
+		Left="0"
+		Top="1410"
+		Width="810"
+		Height="240"
+		Caption="日   曜"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label7"
+		Left="810"
+		Top="1410"
+		Width="570"
+		Height="240"
+		Caption="勤務"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: left; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label8"
+		Left="1365"
+		Top="1410"
+		Width="570"
+		Height="240"
+		Caption="出勤"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label9"
+		Left="1935"
+		Top="1410"
+		Width="570"
+		Height="240"
+		Caption="退勤"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label10"
+		Left="2745"
+		Top="1410"
+		Width="570"
+		Height="240"
+		Caption="休憩１"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: left; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label11"
+		Left="3300"
+		Top="1410"
+		Width="570"
+		Height="240"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: left; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label12"
+		Left="3870"
+		Top="1410"
+		Width="570"
+		Height="240"
+		Caption="休憩２"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: left; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label13"
+		Left="4440"
+		Top="1410"
+		Width="570"
+		Height="240"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: left; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label14"
+		Left="5010"
+		Top="1410"
+		Width="570"
+		Height="240"
+		Caption="休憩３"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: left; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label15"
+		Left="5430"
+		Top="1410"
+		Width="705"
+		Height="240"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: left; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label16"
+		Left="6135"
+		Top="1410"
+		Width="660"
+		Height="240"
+		Caption="実労働"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label17"
+		Left="6803"
+		Top="1410"
+		Width="662"
+		Height="236"
+		Caption="単価１"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label18"
+		Left="7465"
+		Top="1410"
+		Width="708"
+		Height="236"
+		Caption="単価２"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label19"
+		Left="8173"
+		Top="1410"
+		Width="803"
+		Height="236"
+		Caption="単価３"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label20"
+		Left="11008"
+		Top="1410"
+		Width="803"
+		Height="236"
+		Caption="休憩"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label21"
+		Left="13512"
+		Top="1410"
+		Width="1134"
+		Height="236"
+		Caption="人件費"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label22"
+		Left="2745"
+		Top="1635"
+		Width="570"
+		Height="330"
+		Caption="開始"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: left; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label27"
+		Left="3300"
+		Top="1635"
+		Width="570"
+		Height="330"
+		Caption="終了"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: left; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label28"
+		Left="3870"
+		Top="1635"
+		Width="570"
+		Height="330"
+		Caption="開始"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: left; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label29"
+		Left="5010"
+		Top="1635"
+		Width="570"
+		Height="330"
+		Caption="開始"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: left; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label30"
+		Left="4440"
+		Top="1635"
+		Width="570"
+		Height="330"
+		Caption="終了"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: left; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label31"
+		Left="5580"
+		Top="1635"
+		Width="570"
+		Height="330"
+		Caption="終了"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: left; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label32"
+		Left="6135"
+		Top="1635"
+		Width="660"
+		Height="330"
+		Caption="時間"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label33"
+		Left="6803"
+		Top="1635"
+		Width="662"
+		Height="331"
+		Caption="時間"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label34"
+		Left="7465"
+		Top="1635"
+		Width="708"
+		Height="331"
+		Caption="時間"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label35"
+		Left="8173"
+		Top="1635"
+		Width="803"
+		Height="331"
+		Caption="時間"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label36"
+		Left="11008"
+		Top="1635"
+		Width="803"
+		Height="331"
+		Caption="時間"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line1"
+		X1="0"
+		Y1="1365"
+		X2="14835"
+		Y2="1365"
+		LineWeight="5"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label38"
+		Left="8976"
+		Top="1410"
+		Width="662"
+		Height="236"
+		Caption="単価４"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label39"
+		Left="8976"
+		Top="1635"
+		Width="662"
+		Height="331"
+		Caption="時間"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line2"
+		X1="0"
+		Y1="1875"
+		X2="14835"
+		Y2="1875"
+		LineWeight="2"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtName"
+		DataField="氏名"
+		Left="1935"
+		Top="1125"
+		Width="3645"
+		Height="330"
+		Text="氏名"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSyainCd"
+		DataField="社員CD"
+		Left="1035"
+		Top="1125"
+		Width="1005"
+		Height="330"
+		Text="社員CD"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label2"
+		Left="90"
+		Top="1125"
+		Width="945"
+		Height="330"
+		Caption="氏名  ："
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label40"
+		Left="90"
+		Top="885"
+		Width="945"
+		Height="330"
+		Caption="年月度："
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtGatudo"
+		DataField="月度"
+		Left="1035"
+		Top="885"
+		Width="1470"
+		Height="330"
+		Text="9999 年 99 月度"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKikan"
+		DataField="期間"
+		Left="2505"
+		Top="885"
+		Width="3645"
+		Height="330"
+		Text="9999年99月99日～9999年99月99日"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblSiteibi"
+		Left="90"
+		Top="645"
+		Width="945"
+		Height="330"
+		Caption="店舗  ："
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt店舗CD"
+		DataField="店舗CD1"
+		Left="1035"
+		Top="645"
+		Width="660"
+		Height="330"
+		Text="店舗CD"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt店舗名称"
+		DataField="店舗名称1"
+		Left="1935"
+		Top="645"
+		Width="3645"
+		Height="330"
+		Text="店舗名称"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label3"
+		Left="90"
+		Top="420"
+		Width="945"
+		Height="240"
+		Caption="企業  ："
+		ClassName="Normal"
+		Style="ddo-char-set: 128; font-family: ＭＳ ゴシック; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt企業名称"
+		DataField="企業名称"
+		Left="1935"
+		Top="420"
+		Width="3075"
+		Height="240"
+		Text="企業名称"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKigyoCD"
+		DataField="企業CD"
+		Left="1035"
+		Top="420"
+		Width="1140"
+		Height="240"
+		Text="12345678"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label41"
+		Left="9638"
+		Top="1410"
+		Width="661"
+		Height="236"
+		Caption="早出"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label42"
+		Left="9638"
+		Top="1635"
+		Width="661"
+		Height="331"
+		Caption="時間"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label43"
+		Left="10299"
+		Top="1410"
+		Width="709"
+		Height="236"
+		Caption="残業"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label44"
+		Left="10299"
+		Top="1635"
+		Width="709"
+		Height="331"
+		Caption="時間"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field30"
+		DataField="ｶｳﾝﾄ1名称"
+		Left="12000"
+		Top="1360"
+		Width="567"
+		Height="567"
+		Text="食事回数"
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field31"
+		DataField="ｶｳﾝﾄ2名称"
+		Left="12567"
+		Top="1360"
+		Width="567"
+		Height="567"
+		Text="ｶｳﾝﾄ2"
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field32"
+		DataField="ｶｳﾝﾄ3名称"
+		Left="13134"
+		Top="1360"
+		Width="567"
+		Height="567"
+		Text="ｶｳﾝﾄ3"
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label45"
+		Left="810"
+		Top="1635"
+		Width="570"
+		Height="330"
+		Caption="区分"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: left; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblPrintDateTime"
+		Left="11679"
+		Top="0"
+		Width="3175"
+		Height="454"
+		Caption="lblPrintDateTime"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKigyoCDNm2"
+		DataField="KigyoCDNm2"
+		Left="8100"
+		Top="390"
+		Width="6800"
+		Height="284"
+		Text="企業名(E)：99999999■■■■■□□□□□■■■■■□□□□□■■■■■"
+		Multiline="0"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKanrikbnNm"
+		DataField="管理区分名称"
+		Left="7654"
+		Top="1125"
+		Width="3543"
+		Height="283"
+		Text="管理区分名称"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKanrikbnCd"
+		DataField="管理区分CD"
+		Left="6945"
+		Top="1125"
+		Width="709"
+		Height="283"
+		Text="99"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKanrikbn"
+		Left="5953"
+		Top="1125"
+		Width="992"
+		Height="283"
+		Caption="管理区分："
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblBusyo"
+		Left="5955"
+		Top="645"
+		Width="990"
+		Height="283"
+		Caption="部署　　："
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtBusyoCd"
+		DataField="部署CD"
+		Left="6945"
+		Top="645"
+		Width="705"
+		Height="283"
+		Text="9999"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtBusyoNm"
+		DataField="部署名称"
+		Left="7650"
+		Top="645"
+		Width="3540"
+		Height="283"
+		Text="部署名称"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="Shape2"
+		Left="13080"
+		Top="567"
+		Width="851"
+		Height="709"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="Shape3"
+		Left="12230"
+		Top="567"
+		Width="850"
+		Height="709"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="Shape4"
+		Left="11380"
+		Top="567"
+		Width="850"
+		Height="709"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="Shape5"
+		Left="10515"
+		Top="567"
+		Width="851"
+		Height="709"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderRightStyle="1"
+		BorderRightColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="Shape1"
+		Left="13940"
+		Top="567"
+		Width="850"
+		Height="709"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderRightStyle="1"
+		BorderRightColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		LineStyle="0"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	
+	if rpt.txtGatudo.Text <> "" then
+		'対象日
+		rpt.txtGatudo.Text = left(rpt.txtGatudo.Text,4) & "年" & mid(rpt.txtGatudo.Text,6,2) & "月度"
+	
+		'期間
+		rpt.txtKikan.Text = "[" & left(rpt.txtKikan.Text,4) & "年" & mid(rpt.txtKikan.Text,6,2) & "月" & mid(rpt.txtKikan.Text,9,2) & "日～"  & _
+			mid(rpt.txtKikan.Text,11,4) & "年" & mid(rpt.txtKikan.Text,16,2) & "月" & mid(rpt.txtKikan.Text,19,2) & "日]"
+	else
+		rpt.Label40.Caption="年月日："
+		'期間のみ表示
+		rpt.txtKikan.Text =  left(rpt.txtKikan.Text,4) & "年" & mid(rpt.txtKikan.Text,6,2) & "月" & mid(rpt.txtKikan.Text,9,2) & "日～"  & _
+			mid(rpt.txtKikan.Text,11,4) & "年" & mid(rpt.txtKikan.Text,16,2) & "月" & mid(rpt.txtKikan.Text,19,2) & "日"
+		rpt.txtKikan.left = 1035
+	end if
+	if rpt.txtKigyoCD.text = rpt.Fields("KigyoCD2").Value then
+		rpt.txtKigyoCDNm2.Text = ""
+	end if
+	if CInt(rpt.txtKanrikbnCd.text) = 0 then
+		rpt.txtKanrikbnCd.text = ""
+		rpt.txtKanrikbnNm.text = ""
+	end if
+End Sub]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghSyain"
+		Height="15"
+		DataField="店舗社員CD"
+		KeepTogether="-1"
+	>
+	</Section>
+	<Section Type="Detail" Name="Detail"
+		Height="255"
+	>
+		<Control 
+		Type="AR.DataControl"
+		Name="AdoConn"
+		Left="0"
+		Top="850"
+		Width="283"
+		Height="426"
+		Visible="0"
+		LockType="1"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt日"
+		DataField="年月日"
+		Left="0"
+		Top="0"
+		Width="397"
+		Height="230"
+		Text="日"
+		OutputFormat="d"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field8"
+		DataField="曜日"
+		Left="398"
+		Top="0"
+		Width="397"
+		Height="230"
+		Text="曜"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field2"
+		DataField="出勤区分名"
+		Left="850"
+		Top="0"
+		Width="567"
+		Height="230"
+		Text="通常"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: left; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field3"
+		DataField="出勤時間"
+		Left="1370"
+		Top="0"
+		Width="567"
+		Height="230"
+		Text="00:00"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field4"
+		DataField="退勤時間"
+		Left="1937"
+		Top="0"
+		Width="567"
+		Height="230"
+		Text="00:00"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field5"
+		DataField="休憩1開始時間"
+		Left="2551"
+		Top="0"
+		Width="567"
+		Height="230"
+		Text="00:00"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field6"
+		DataField="休憩2開始時間"
+		Left="3732"
+		Top="0"
+		Width="567"
+		Height="230"
+		Text="00:00"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field9"
+		DataField="休憩3終了時間"
+		Left="5480"
+		Top="0"
+		Width="567"
+		Height="230"
+		Text="00:00"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field10"
+		DataField="休憩1終了時間"
+		Left="3118"
+		Top="0"
+		Width="567"
+		Height="230"
+		Text="00:00"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field11"
+		DataField="休憩2終了時間"
+		Left="4299"
+		Top="0"
+		Width="567"
+		Height="230"
+		Text="00:00"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field12"
+		DataField="休憩3開始時間"
+		Left="4913"
+		Top="0"
+		Width="567"
+		Height="230"
+		Text="00:00"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtJitudo"
+		DataField="実労働時間"
+		Left="6094"
+		Top="0"
+		Width="709"
+		Height="230"
+		Text="999"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTan1"
+		DataField="単価1時間"
+		Left="6803"
+		Top="0"
+		Width="709"
+		Height="230"
+		Text="999"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTan2"
+		DataField="単価2時間"
+		Left="7512"
+		Top="0"
+		Width="708"
+		Height="230"
+		Text="999"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTan3"
+		DataField="単価3時間"
+		Left="8220"
+		Top="0"
+		Width="709"
+		Height="230"
+		Text="999"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtRest"
+		DataField="休憩時間"
+		Left="11055"
+		Top="0"
+		Width="709"
+		Height="230"
+		Text="999"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field18"
+		DataField="人件費"
+		Left="13606"
+		Top="0"
+		Width="992"
+		Height="230"
+		Text="人件費"
+		OutputFormat="##,###,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTan4"
+		DataField="単価4時間"
+		Left="8929"
+		Top="0"
+		Width="709"
+		Height="230"
+		Text="999"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHayade"
+		DataField="早出時間"
+		Left="9638"
+		Top="0"
+		Width="708"
+		Height="230"
+		Text="999"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZangyo"
+		DataField="残業時間"
+		Left="10346"
+		Top="0"
+		Width="709"
+		Height="230"
+		Text="999"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field33"
+		DataField="ｶｳﾝﾄ1"
+		Left="12047"
+		Top="0"
+		Width="425"
+		Height="230"
+		Text="99"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field34"
+		DataField="ｶｳﾝﾄ2"
+		Left="12614"
+		Top="0"
+		Width="425"
+		Height="230"
+		Text="99"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field35"
+		DataField="ｶｳﾝﾄ3"
+		Left="13181"
+		Top="0"
+		Width="425"
+		Height="230"
+		Text="99"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblErr"
+		Left="14598"
+		Top="0"
+		Width="284"
+		Height="230"
+		ClassName="Normal"
+		Style="font-family: ＭＳ ゴシック; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKintai"
+		DataField="出勤区分"
+		Left="709"
+		Top="0"
+		Width="425"
+		Height="230"
+		Visible="0"
+		Text="2"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: left; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+'エラー*
+if rpt.txtKintai.text = 0 and rpt.txtJitudo.text = 0 then
+	rpt.lblErr.caption = "*"
+else	
+	rpt.lblErr.caption = ""
+end if
+'実労働時間(少数第3位切捨)
+rpt.txtJitudo.text = FormatNumber(Fix(ccur(rpt.txtJitudo.text) * 100) / 100,2,-1,0,-1)
+'単価1時間(少数第3位切捨)
+rpt.txtTan1.text = FormatNumber(Fix(ccur(rpt.txtTan1.text) * 100) / 100,2,-1,0,-1)
+'単価2時間(少数第3位切捨)
+rpt.txtTan2.text = FormatNumber(Fix(ccur(rpt.txtTan2.text) * 100) / 100,2,-1,0,-1)
+'単価3時間(少数第3位切捨)
+rpt.txtTan3.text = FormatNumber(Fix(ccur(rpt.txtTan3.text) * 100) / 100,2,-1,0,-1)
+'単価4時間(少数第3位切捨)
+rpt.txtTan4.text = FormatNumber(Fix(ccur(rpt.txtTan4.text) * 100) / 100,2,-1,0,-1)
+'早出時間
+rpt.txtHayade.text = FormatNumber(Fix(ccur(rpt.txtHayade.text) * 100) / 100,2,-1,0,-1)
+'残業時間
+rpt.txtZangyo.text = FormatNumber(Fix(ccur(rpt.txtZangyo.text) * 100) / 100,2,-1,0,-1)
+'休憩時間
+rpt.txtRest.text = FormatNumber(Fix(ccur(rpt.txtRest.text) * 100) / 100,2,-1,0,-1)
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfSyain"
+		Height="255"
+		NewPage="2"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="Label37"
+		Left="4245"
+		Top="45"
+		Width="1695"
+		Height="230"
+		Caption="合     計"
+		HyperLink="ÿ"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="gf_txtJitudo"
+		DataField="実労働時間"
+		Left="6090"
+		Top="45"
+		Width="705"
+		Height="230"
+		Text="999"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghSyain"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="gf_txtTan1"
+		DataField="単価1時間"
+		Left="6810"
+		Top="45"
+		Width="705"
+		Height="230"
+		Text="999"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghSyain"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="gf_txtTan2"
+		DataField="単価2時間"
+		Left="7515"
+		Top="45"
+		Width="705"
+		Height="230"
+		Text="999"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghSyain"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="gf_txtTan3"
+		DataField="単価3時間"
+		Left="8220"
+		Top="45"
+		Width="705"
+		Height="230"
+		Text="999"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghSyain"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="gf_txtRest"
+		DataField="休憩時間"
+		Left="11055"
+		Top="45"
+		Width="705"
+		Height="230"
+		Text="999"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghSyain"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field41"
+		DataField="人件費"
+		Left="13605"
+		Top="45"
+		Width="990"
+		Height="230"
+		Text="人件費"
+		OutputFormat="##,###,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghSyain"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="gf_txtTan4"
+		DataField="単価4時間"
+		Left="8925"
+		Top="45"
+		Width="705"
+		Height="230"
+		Text="999"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghSyain"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="gf_txtHayade"
+		DataField="早出時間"
+		Left="9645"
+		Top="45"
+		Width="705"
+		Height="230"
+		Text="999"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghSyain"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="gf_txtZangyo"
+		DataField="残業時間"
+		Left="10350"
+		Top="45"
+		Width="705"
+		Height="230"
+		Text="999"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghSyain"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field45"
+		DataField="ｶｳﾝﾄ1"
+		Left="11910"
+		Top="45"
+		Width="570"
+		Height="230"
+		Text="99"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghSyain"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field46"
+		DataField="ｶｳﾝﾄ2"
+		Left="12465"
+		Top="45"
+		Width="570"
+		Height="230"
+		Text="99"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghSyain"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field47"
+		DataField="ｶｳﾝﾄ3"
+		Left="13035"
+		Top="45"
+		Width="570"
+		Height="230"
+		Text="99"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghSyain"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line3"
+		X1="0"
+		Y1="0"
+		X2="14900"
+		Y2="0"
+		LineWeight="2"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+'実労働時間(少数第3位切捨)
+rpt.gf_txtJitudo.text = FormatNumber(Fix(ccur(rpt.gf_txtJitudo.text) * 100) / 100,2,-1,0,-1)
+'単価1時間(少数第3位切捨)
+rpt.gf_txtTan1.text = FormatNumber(Fix(ccur(rpt.gf_txtTan1.text) * 100) / 100,2,-1,0,-1)
+'単価2時間(少数第3位切捨)
+rpt.gf_txtTan2.text = FormatNumber(Fix(ccur(rpt.gf_txtTan2.text) * 100) / 100,2,-1,0,-1)
+'単価3時間(少数第3位切捨)
+rpt.gf_txtTan3.text = FormatNumber(Fix(ccur(rpt.gf_txtTan3.text) * 100) / 100,2,-1,0,-1)
+'単価4時間(少数第3位切捨)
+rpt.gf_txtTan4.text = FormatNumber(Fix(ccur(rpt.gf_txtTan4.text) * 100) / 100,2,-1,0,-1)
+'早出時間
+rpt.gf_txtHayade.text = FormatNumber(Fix(ccur(rpt.gf_txtHayade.text) * 100) / 100,2,-1,0,-1)
+'残業時間
+rpt.gf_txtZangyo.text = FormatNumber(Fix(ccur(rpt.gf_txtZangyo.text) * 100) / 100,2,-1,0,-1)
+'休憩時間
+rpt.gf_txtRest.text = FormatNumber(Fix(ccur(rpt.gf_txtRest.text) * 100) / 100,2,-1,0,-1)
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="PageFooter" Name="PageFooter"
+		Height="345"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+</Sections>
+</ActiveReportsLayout>

@@ -1,0 +1,454 @@
+body {
+	background: url(null) fixed;
+}
+
+.divCommand {
+	background-color: white;
+	position: fixed;
+	top: 0px;
+	left: 0px;
+	margin-top:0px;
+	 
+	/* IEのposition:fixedを実現 */
+	position: expression('absolute');
+	top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+}
+
+.divMain {
+	margin-bottom:40px;
+}
+/*	ガイダンスタイトル
+*/
+.divTitleGuidance {
+	text-decoration: underline;
+	font-size: small;
+	color: blue;
+	cursor: pointer;
+	display:none;
+}
+/*	ガイダンスリンク
+*/
+.divGuidanceLink {
+	text-decoration: underline;
+	font-size: small;
+	color: blue;
+	cursor: pointer;
+}
+/*	レシピ設定画面 明細行 店舗未設定食材行
+*/
+.cell_TenpoMisetteiSyokuzai {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#d3d3d3, #d3d3d3);
+	background:-webkit-gradient(linear, left top, left bottom, from(#d3d3d3), to(#d3d3d3));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#d3d3d3,EndColorStr=#d3d3d3);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#d3d3d3,EndColorStr=#d3d3d3)";
+}
+/*	リンク (共通レシピを複写) 一部画像
+*/
+.divLinkClass {
+	text-decoration: underline;
+	font-size: small;
+	color: blue;
+	cursor: pointer;
+}
+.divUploadLayer {
+	background-color:white;
+	width:550px;
+	height:auto;
+	padding: 20 20 20 20;
+	text-align:left;
+}
+.upload_header {
+	padding: 0px 5px 0px 5px;
+	height: 18px;
+	color: white;
+	vertical-align: middle;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#ff7f50, #ff3333);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ff7f50), to(#ff3333));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#ff3333);
+}
+.cell_UploadFile {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+}
+/*  アップロード履歴 ULファイル
+*/
+.divULFileClass {
+	font-size: 10pt;
+	color: blue;
+	cursor: pointer;
+}
+/*	ガイダンス選択項目
+*/
+.cell_header_select
+{
+    color: white;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#0000ff, #4876ff);
+	background:-webkit-gradient(linear, left top, left bottom, from(#0000ff), to(#4876ff));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#0000ff,EndColorStr=#4876ff);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#0000ff,EndColorStr=#4876ff)";
+}
+#divGuidance
+{
+	width:850px;
+	height:auto;
+	border-width:2px;
+	border-style:solid;
+	border-color:blue;
+	margin-top:10px;
+	padding:5px;
+}
+.divGuidanceMain
+{
+	display:none;
+	width:100%;
+	margin-top:5px;
+}
+/*	ガイダンスタイトル
+*/
+.divGuidanceTitle
+{
+	display:none;
+	font-size:16px;
+	font-weight:bold;
+}
+.divGuidanceExplain
+{
+	width:100%;
+}
+/*	ガイダンス明細
+*/
+.divGuidanceDetail
+{
+	width:100%;
+	margin-left:20px;
+	padding:5px;
+}
+.guidanceLinkText {
+	cursor:hand;
+	color:blue;
+	text-decoration:underline;
+	margin-top: 7px;
+}
+/*  メッセージ部
+*/
+.divMessage {
+	height: 200px;
+	vertical-align:middle;
+}
+/***********************************************************************
+ レイヤー用CSS
+	idMeisaiTestLayer  : 明細テストレイヤー
+*/
+#idMeisaiTestLayer {
+	background-color:white;
+	width:550px;
+	height:auto;
+	padding: 20 20 20 20;
+	text-align:left;
+}
+#idRecipeSetteiLayer {
+	background-color:white;
+	width:1000px;
+	height:auto;
+	text-align:left;
+}
+/***********************************************************************
+ レイヤー用CSS
+	idRecipeChangeLayer  : 明細テストレイヤー
+*/
+#idMeisaiSyokuzaiSetteiLayer {
+	background-color:white;
+	height:auto;
+	text-align:left;
+}
+#divSyokuzaiKensakuHeader {
+	background-color:white;
+	text-align:left;
+}
+#search_syokuzai_detail {
+	background-color:white;
+	height:auto;
+	text-align:left;
+}
+#divRecipeSetteiFrame {
+	background-color:white;
+	height:auto;
+	text-align:left;
+}
+.divFrameClass {
+	background-color:white;
+	height:auto;
+	text-align:left;
+}
+.divCommonMessageLayer {
+	width:800px;
+	height:auto;
+	top: 20px;
+	margin-left:30px;
+	align:center;
+}
+.divSyokuzaiSearchLayerClass {
+	width:800px;
+}
+.divUploadLayer{
+	width:450px;
+}
+.divUploadHistoryLayer{
+	width:90%;
+}
+/***********************************************************************
+ Ajax用CSS
+	imgAjaxWait           : AjaxWait画像
+	idAjaxWaitBlock       : Wait中操作のブロックレイヤー
+	idAjaxWaitBlockIFrame : Wait中操作のブロックレイヤー(IE用)
+
+*/
+
+#imgAjaxWait {
+	z-index:60;
+	position:absolute;
+	top:50%;
+	left:50%;
+	margin-top:-5px;
+	margin-left:-5px;
+	display:none;
+}
+#idAjaxWaitBlock {
+	z-index:50;
+	position:absolute;
+	top:0px; left:0px;
+	width:100%;
+	height:100%;
+	display:none;
+	background-color:black;
+	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
+	filter:alpha( opacity=0 );			/*IE7以前用*/
+	opacity:0;							/*IE以外用*/
+}
+#idAjaxWaitBlockIFrame {
+	z-index:50;
+	position:absolute;
+	top:0px; left:0px;
+	width:100%;
+	height:100%;
+	display:none;
+	background-color:black;
+	-ms-filter:'alpha( opacity=40 )';	/*IE8以降用*/
+	filter:alpha( opacity=40 );			/*IE7以前用*/
+	opacity:0.4;						/*IE以外用*/
+}
+/* 食材変更画面食材設定のポップアップのラッパー */
+.PopupWrapper_SyokuzaiChangeSyokuzaiSearchLayer {
+	z-index:12;
+	position:absolute;
+	display:none;
+	border:solid 2px darkgray;
+	text-align:center;
+	vertical-align:middle;
+}
+/* 食材変更画面食材設定のポップアップ背景 */
+.PopupBackgroundWrapper_SyokuzaiChange {
+	z-index:11;
+	position:absolute;
+	top:0px; left:0px;
+	width:100%;
+	height:100%;
+	display:none;
+	background-color:black;
+	-ms-filter:'alpha( opacity=40 )';	/*IE8以降用*/
+	filter:alpha( opacity=40 );			/*IE7以前用*/
+	opacity:0.4;						/*IE以外用*/
+}
+/***********************************************************************
+ その他
+
+*/
+
+.SyokuzaiChangeTyoritani {
+
+}
+
+div.LargeSegmentBlock {
+	margin-top:5px;
+	padding:5px;
+	color: black;
+	border-bottom: 2px #bbbbbb solid;
+	border-right: 2px #bbbbbb solid;
+	background:-moz-linear-gradient(left, #ffe4b5, #fffff0);
+	background:-webkit-gradient(linear, left top, right top, from(#ffe4b5), to(#fffff0));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=1,StartColorStr=#ffe4b5,EndColorStr=#fffff0);
+}
+div.LargeSegmentTitleHeader {
+	padding:3px;
+	vertical-align:middle;
+	background:-moz-linear-gradient(left, #303030, #fffff0);
+	background:-webkit-gradient(linear, left top, right top, from(#303030), to(#fffff0));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=1,StartColorStr=#303030,EndColorStr=#fffff0);	
+}
+div.LargeSegmentTitleHeader td {
+	color:white;
+}
+div.LargeSegmentMeisai {
+	padding:10px;
+}
+
+.CommandBackgroundIFrame {
+	z-index:10;
+	width:800px;
+	height:87px;
+	display:block;
+	background-color:black;
+	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
+	opacity: 0;
+	filter: alpha( opacity=0 );/*IE7以前用*/
+}
+
+select.MultipleSelectBox {
+	width:300px;
+}
+
+.MultipleSelectSearchButton {
+	width:20px;
+	height:20px;
+}
+
+img.ShohinImage {
+	width:60px;
+	height:60px;
+}
+
+img.CommandButton {
+	display:none;
+}
+
+
+.search_cell_group_header {
+	padding: 0px 5px 0px 5px;
+	height: 20px;
+	color: white;
+	text-align: center;
+	vertical-align: middle;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#ffaa00, #ff6600);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffaa00), to(#ff6600));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffaa00,EndColorStr=#ff6600);
+}
+
+.gyotai_cell_header{
+	padding: 0px 5px 0px 5px;
+	height: 20px;
+	color: black;
+	vertical-align: middle;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#ffffb2, #ffff66);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffffb2), to(#ffff66));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffb2,EndColorStr=#ffff66);
+}
+
+.recipe_info_header{
+	padding: 0px 5px 0px 5px;
+	height: 20px;
+	color: black;
+	vertical-align: middle;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(left,#000000, #ffffff);
+	background:-webkit-gradient(linear, left top, left bottom, from(#000000), to(#ffffff));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=1,StartColorStr=#000000,EndColorStr=#ffffff);
+}
+.cell_field_tyoritanihenko{
+	padding: 0px 5px 0px 5px;
+	height: 20px;
+	color: black;
+	vertical-align: middle;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(left,#FCEBEA, #FBDADE);
+	background:-webkit-gradient(linear, left top, left bottom, from(#FCEBEA), to(#FBDADE));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FCEBEA,EndColorStr=#FBDADE);
+}
+#tblCommonReceiptOtherShokuzai tbody td.cell_header_black{
+	padding: 0px 5px 0px 5px;
+	height: 20px;
+	color: white;
+	text-align: left;
+	vertical-align: middle;
+	background:-moz-linear-gradient(left, #303030, #fffff0);
+	background:-webkit-gradient(linear, left top, right top, from(#303030), to(#fffff0));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=1,StartColorStr=#303030,EndColorStr=#fffff0);	
+}
+#tblCommonReceiptOtherShokuzai tbody td.search_cell_header_red {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	color: white;
+	vertical-align: middle;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ff7f50, #ff3333);
+	background:-ms-linear-gradient(top, #ff7f50, #ff3333);
+	background:-moz-linear-gradient(#ff7f50, #ff3333);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ff7f50), to(#ff3333));
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#ff3333)";
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#ff3333);
+}
+#tblCommonReceiptOtherShokuzai tbody td { 
+	text-align: center;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ffffff, #ffffff);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffffff), to(#ffffff));
+	background:-moz-linear-gradient(#ffffff, #ffffff);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffff,EndColorStr=#ffffff)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffff,EndColorStr=#ffffff);
+
+	} 
+
+.font_color_blue{
+	color: blue;
+}
+.font_color_red{
+	color: red;
+}
+/*
+ガイダンス対象ヘッダー スタイルシート
+*/
+.guidance_search_cell_header {
+	padding: 0px 5px 0px 5px;
+	vertical-align: middle;
+	height: 28px;
+	color: white;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#0b2bd7, #3a2d6b);
+	background:-webkit-gradient(linear, left top, left bottom, from(#0b2bd7), to(#3a2d6b));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#0b2bd7,EndColorStr=#3a2d6b);
+}
+
+
+
+
+
+/* **********************************************************************
+ ガイダンス部枠 テーブル属性クラス
+	tbl_radius : 角丸（なし）
+	tbl_shadow : 影をつける（なし）
+	tbl_border : 線を引く
+*/
+table.guidance_tbl_radius{
+	border-radius: 8px;
+}
+table.guidance_tbl_radius>tbody>tr:first-child>td:first-child{-webkit-border-top-left-radius: 8px;}
+table.guidance_tbl_radius>tbody>tr:first-child>td:last-child {-webkit-border-top-right-radius: 8px;}
+table.guidance_tbl_radius>tbody>tr:last-child >td:first-child{-webkit-border-bottom-left-radius: 8px;}
+table.guidance_tbl_radius>tbody>tr:last-child >td:last-child {-webkit-border-bottom-right-radius: 8px;}
+
+table.guidance_tbl_shadow{
+}
+
+table.guidance_tbl_border{
+	border: 1px blue solid;
+}

@@ -1,0 +1,259 @@
+html {
+    height: 100%;
+}
+body {
+    height: 100%;
+    background: url(null) fixed;
+}
+
+div.divCommandLock {
+    background-color: white;
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    height: 88px;
+    margin-top:0px;
+     
+    /* IEのposition:fixedを実現(IE10以前の互換表示) */
+    position: expression('absolute');
+    top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+}
+
+div.divMain {
+    margin-bottom:40px;
+}
+div.divMeisaiMain {
+    margin-top:5px;
+    width:850px;
+}
+
+/***********************************************************************
+ レイヤー用CSS
+    divKaitoushaShiteiLayer        : 回答者指定レイヤ
+    divUriageCommentLayer       : 売上コメント入力レイヤ
+    divCommentInfo_CommentInsertLayer : コメント入力レイヤ(コメント情報部)
+    divCommentInfo_DispSetsumeiLayer  : 画面説明レイヤ(コメント情報部)
+*/
+#divKaitoushaShiteiLayer {
+    background-color:white;
+    width:750px;
+    height:auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+
+#divUriageCommentLayer {
+    background-color:white;
+    width:600px;
+    height:auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+
+#divCommentInfo_CommentInsertLayer {
+    background-color:white;
+    width:600px;
+    height:auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+
+#divCommentInfo_DispSetsumeiLayer {
+    background-color:white;
+    width:660px;
+    height:auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+
+.cell_CommnetInfoBlock {
+	padding: 5px 5px 5px 5px;
+	height: 28px;
+	color: black;
+	vertical-align: middle;
+	border: 1px #bbbbbb solid;
+        background:linear-gradient(to bottom, #ffffcc, #ffffe6);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffffcc), to(#ffffe6));
+	background:-moz-linear-gradient(#ffffcc, #ffffe6);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffcc,EndColorStr=#ffffe6)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffcc,EndColorStr=#ffffe6)
+}
+
+/***********************************************************************
+ Ajax用CSS
+    imgAjaxWait           : AjaxWait画像
+    idAjaxWaitBlock       : Wait中操作のブロックレイヤー
+
+*/
+
+#imgAjaxWait {
+    z-index:60;
+    position:absolute;
+    top:50%;
+    left:50%;
+    margin-top:-5px;
+    margin-left:-5px;
+    display:none;
+}
+#idAjaxWaitBlock {
+    z-index:50;
+    position:absolute;
+    top:0px; left:0px;
+    width:100%;
+    height:100%;
+    display:none;
+    background-color:black;
+    -ms-filter:'alpha( opacity=40 )';   /*IE8以降用*/
+    filter:alpha( opacity=40 );         /*IE7以前用*/
+    opacity:0.4;                        /*IE以外用*/
+}
+
+/***********************************************************************
+ 明細
+    UriageInfoBlock           : 売上情報部ブロック
+    UtiageInfoHeader          : 売上情報部：ヘッダー
+    UtiageInfoArea            : 売上情報部：表示エリア
+    CommnetInfoBlock          : コメント情報部ブロック
+    CommentInfoArea_Header    : コメント情報部：ヘッダー
+    CommentInfoArea           : コメント情報部：表示エリア
+    CommentInfoMyHeader       : コメント情報部：回答者ヘッダー(ﾛｸﾞｲﾝﾕｰｻﾞ)
+    cell_Areaheader           : 各エリアのヘッダー
+*/
+
+#UriageInfoBlock {
+	margin-top:10px;
+	margin-left:5px;
+	padding:5px;
+	color: black;
+	border-bottom: 2px #bbbbbb solid;
+	border-right: 2px #bbbbbb solid;
+	background:linear-gradient(to bottom, #FFDEFF, #FFEEFF);
+	background:-webkit-gradient(linear, left top, left bottom, from(#FFDEFF), to(#FFEEFF));
+	background:-moz-linear-gradient(#FFDEFF, #FFEEFF);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FFDEFF,EndColorStr=#FFEEFF)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FFDEFF,EndColorStr=#FFEEFF)
+	clear:both;
+}
+
+div.UriageInfoArea_Header {
+	padding: 8px 5px 5px 10px;
+	height: 25px;
+	color: white;
+	vertical-align: middle;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ff3333, #F66780);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ff3333), to(#F66780));
+	background:-moz-linear-gradient(#ff3333, #F66780);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff3333,EndColorStr=#F66780)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff3333,EndColorStr=#F66780)
+}
+
+#UtiageInfoArea {
+	margin-top:10px;
+	margin-left:10px;
+}
+
+#CommnetInfoBlock {
+	margin-top:10px;
+	margin-left:5px;
+	padding:5px;
+	color: black;
+	border-bottom: 2px #bbbbbb solid;
+	border-right: 2px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ffff99, #ffffcc);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffff99), to(#ffffcc));
+	background:-moz-linear-gradient(#ffff99, #ffffcc);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffff99,EndColorStr=#ffffcc)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffff99,EndColorStr=#ffffcc)
+}
+
+div.CommentInfoArea_Header {
+	padding: 8px 5px 5px 10px;
+	height: 25px;
+	color: white;
+	vertical-align: middle;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #381915, #AA7A40);
+	background:-webkit-gradient(linear, left top, left bottom, from(#381915), to(#AA7A40));
+	background:-moz-linear-gradient(#381915, #AA7A40);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#381915,EndColorStr=#AA7A40)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#381915,EndColorStr=#AA7A40)
+}
+
+#CommentInfoArea {
+	margin-top:10px;
+	margin-left:10px;
+}
+
+.CommentInfoMyHeader {
+	padding: 5px 5px 5px 5px;
+	height: 28px;
+	color: white;
+	vertical-align: middle;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #FFFF99, #FFCC33);
+	background:-webkit-gradient(linear, left top, left bottom, from(#FFFF99), to(#FFCC33));
+	background:-moz-linear-gradient(#FFFF99, #FFCC33);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FFFF99,EndColorStr=#FFCC33)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FFFF99,EndColorStr=#FFCC33)
+}
+
+.cell_Areaheader {
+	padding: 5px 5px 5px 5px;
+	color: white;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #e2a471, #E46C0A);
+	background:-webkit-gradient(linear, left top, left bottom, from(#e2a471), to(#E46C0A));
+	background:-moz-linear-gradient(#e2a471, #E46C0A);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#e2a471,EndColorStr=#E46C0A)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#e2a471,EndColorStr=#E46C0A)
+}
+
+/***********************************************************************
+ その他
+
+*/
+
+select.MultipleSelectBox {
+    width:300px;
+}
+
+img.CommandButton {
+    display:none;
+}
+
+input {
+    vertical-align: middle;
+}
+select {
+    vertical-align: middle;
+}
+img.imgCalender {
+    vertical-align: middle;
+}
+div.wrapTxtCodeFrom {
+    width: 70px;
+}
+div.wrapTxtCodeTo {
+    width: 120px;
+}
+
+input.txtCode {
+    width: 160px;
+}
+textarea.txtCode {
+    width: 62px;
+    height: 75px;
+}
+input.txtName {
+    width: 450px;
+}
+
+.color_white{
+    color: white;
+}
+
+img.img_button_sub {
+	cursor: pointer;
+	border: 0;
+}

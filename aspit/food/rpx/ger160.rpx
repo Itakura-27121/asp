@@ -1,0 +1,3605 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ActiveReportsLayout 
+	GUIDLIB="{7094E5DC-D3FF-4D4B-903C-0E484A1567A8}" GUIDREP="{3A0ECC59-B9B2-48F3-93A5-7B9CC1D9EE57}" 
+	LICENSE="100001003B7FD2001B26564594C48DAC4C674BED30006400790033007400680078006900750069006F0071007200340035003200660068006700640072003400
+		740066000000"
+	PrintWidth="15210"
+	DocumentName="ActiveReports Document"
+	ScriptLang="VBScript"
+>
+<Watermark
+		>
+</Watermark>
+<Script>
+<![CDATA[
+Sub OnReportStart
+	rpt.PrintWidth = rpt.Printer.PaperWidth - (rpt.PageSettings.LeftMargin + rpt.PageSettings.RightMargin)
+End Sub
+]]></Script>
+<PageSettings	LeftMargin="1000"
+	RightMargin="500"
+	TopMargin="600"
+	BottomMargin="720"
+	PaperSize="9"
+	PaperWidth="11911"
+	PaperHeight="16843"
+	Orientation="2"
+>
+</PageSettings>
+<StyleSheet>
+	<Style Name="Normal"
+	Value="font-family: ＭＳ Ｐゴシック; font-style: normal; font-variant: inherit; font-weight: normal; font-size: 10pt; font-size-adjust: inherit; font-stretch: inherit; color: rgb(0,0,0); background-color: rgb(255,255,255); background-image: inherit; background-repeat: inherit; background-attachment: inherit; background-x-position: inherit; background-y-position: inherit; opacity: inherit; word-spacing: inherit; letter-spacing: inherit; text-decoration: none; vertical-align: inherit; text-transform: inherit; text-align: inherit; text-indent: inherit; unicode-bidi: inherit; line-height: inherit; white-space: inherit; ddo-can-grow: inherit; ddo-can-shrink: inherit; ddo-char-set: 128; "
+	/>
+	<Style Name="Heading1"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 16pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading2"
+	Value="font-family: Times New Roman; font-style: italic; font-variant: inherit; font-weight: bold; font-size: 14pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading3"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 13pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading4"
+	/>
+</StyleSheet>
+<Sections>
+	<Section Type="PageHeader" Name="PageHeader"
+		Height="570"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="Label1"
+		Left="0"
+		Top="142"
+		Width="15165"
+		Height="425"
+		Caption="シフト表"
+		ClassName="Normal"
+		Style="font-size: 18pt; font-style: italic; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblPrintDateTime"
+		Left="12189"
+		Top="142"
+		Width="2976"
+		Height="283"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghTenpoCd"
+		Height="885"
+		DataField="店舗CD"
+		RepeatStyle="4"
+		NewPage="1"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="lblSiteibi"
+		Left="165"
+		Top="240"
+		Width="645"
+		Height="225"
+		Caption="店舗 ："
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label3"
+		Left="165"
+		Top="0"
+		Width="645"
+		Height="225"
+		Caption="企業 ："
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoCd"
+		DataField="店舗CD"
+		Left="825"
+		Top="240"
+		Width="915"
+		Height="225"
+		Text="店舗CD"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoNm"
+		DataField="店舗名称"
+		Left="1843"
+		Top="240"
+		Width="2409"
+		Height="225"
+		Text="店舗名称"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKigyoCd"
+		DataField="企業CD"
+		Left="825"
+		Top="0"
+		Width="945"
+		Height="225"
+		Text="企業CD"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKigyoNm"
+		DataField="企業名称"
+		Left="1830"
+		Top="0"
+		Width="3570"
+		Height="225"
+		Text="企業名称"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKikan"
+		DataField="年月日"
+		Left="4252"
+		Top="240"
+		Width="3827"
+		Height="225"
+		Text="期間"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label4"
+		Left="0"
+		Top="600"
+		Width="2126"
+		Height="283"
+		Caption="氏名"
+		ClassName="Normal"
+		Style="vertical-align: middle; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line22"
+		X1="0"
+		Y1="880"
+		X2="15165"
+		Y2="880"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line23"
+		X1="0"
+		Y1="567"
+		X2="15165"
+		Y2="567"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line24"
+		X1="0"
+		Y1="880"
+		X2="0"
+		Y2="567"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line25"
+		X1="2126"
+		Y1="880"
+		X2="2126"
+		Y2="567"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line26"
+		X1="2976"
+		Y1="880"
+		X2="2976"
+		Y2="567"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line27"
+		X1="3827"
+		Y1="880"
+		X2="3827"
+		Y2="567"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line28"
+		X1="4677"
+		Y1="880"
+		X2="4677"
+		Y2="567"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line29"
+		X1="5528"
+		Y1="880"
+		X2="5528"
+		Y2="567"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line30"
+		X1="6378"
+		Y1="880"
+		X2="6378"
+		Y2="567"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line31"
+		X1="7228"
+		Y1="880"
+		X2="7228"
+		Y2="567"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line32"
+		X1="8079"
+		Y1="880"
+		X2="8079"
+		Y2="567"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line33"
+		X1="8929"
+		Y1="880"
+		X2="8929"
+		Y2="567"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line34"
+		X1="9780"
+		Y1="880"
+		X2="9780"
+		Y2="567"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line35"
+		X1="10630"
+		Y1="880"
+		X2="10630"
+		Y2="567"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line36"
+		X1="11480"
+		Y1="880"
+		X2="11480"
+		Y2="567"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line37"
+		X1="12331"
+		Y1="880"
+		X2="12331"
+		Y2="567"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line38"
+		X1="13181"
+		Y1="880"
+		X2="13181"
+		Y2="567"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line39"
+		X1="14031"
+		Y1="880"
+		X2="14031"
+		Y2="567"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line40"
+		X1="14598"
+		Y1="880"
+		X2="14598"
+		Y2="567"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line41"
+		X1="15165"
+		Y1="880"
+		X2="15165"
+		Y2="567"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDate1"
+		Left="2140"
+		Top="600"
+		Width="820"
+		Height="283"
+		Caption="○日 月"
+		ClassName="Normal"
+		Style="vertical-align: middle; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDate2"
+		Left="2990"
+		Top="600"
+		Width="840"
+		Height="283"
+		Caption="○日 月"
+		ClassName="Normal"
+		Style="vertical-align: middle; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDate3"
+		Left="3840"
+		Top="600"
+		Width="850"
+		Height="283"
+		Caption="○日 月"
+		ClassName="Normal"
+		Style="vertical-align: middle; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDate4"
+		Left="4690"
+		Top="600"
+		Width="840"
+		Height="283"
+		Caption="○日 月"
+		ClassName="Normal"
+		Style="vertical-align: middle; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDate5"
+		Left="5540"
+		Top="600"
+		Width="840"
+		Height="283"
+		Caption="○日 月"
+		ClassName="Normal"
+		Style="vertical-align: middle; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDate6"
+		Left="6378"
+		Top="600"
+		Width="850"
+		Height="283"
+		Caption="○日 月"
+		ClassName="Normal"
+		Style="vertical-align: middle; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDate7"
+		Left="7228"
+		Top="600"
+		Width="851"
+		Height="283"
+		Caption="○日 月"
+		ClassName="Normal"
+		Style="vertical-align: middle; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDate8"
+		Left="8079"
+		Top="600"
+		Width="850"
+		Height="283"
+		Caption="○日 月"
+		ClassName="Normal"
+		Style="vertical-align: middle; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDate9"
+		Left="8929"
+		Top="600"
+		Width="851"
+		Height="283"
+		Caption="○日 月"
+		ClassName="Normal"
+		Style="vertical-align: middle; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDate10"
+		Left="9780"
+		Top="600"
+		Width="850"
+		Height="283"
+		Caption="○日 月"
+		ClassName="Normal"
+		Style="vertical-align: middle; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDate11"
+		Left="10630"
+		Top="600"
+		Width="850"
+		Height="283"
+		Caption="○日 月"
+		ClassName="Normal"
+		Style="vertical-align: middle; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDate12"
+		Left="11480"
+		Top="600"
+		Width="851"
+		Height="283"
+		Caption="○日 月"
+		ClassName="Normal"
+		Style="vertical-align: middle; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDate13"
+		Left="12331"
+		Top="600"
+		Width="850"
+		Height="283"
+		Caption="○日 月"
+		ClassName="Normal"
+		Style="vertical-align: middle; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDate14"
+		Left="13185"
+		Top="600"
+		Width="840"
+		Height="285"
+		Caption="○日 月"
+		ClassName="Normal"
+		Style="vertical-align: middle; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label20"
+		Left="14031"
+		Top="600"
+		Width="567"
+		Height="283"
+		Caption="時間"
+		ClassName="Normal"
+		Style="vertical-align: middle; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label21"
+		Left="14598"
+		Top="600"
+		Width="567"
+		Height="283"
+		Caption="日数"
+		ClassName="Normal"
+		Style="vertical-align: middle; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field18"
+		DataField="店舗CD"
+		Left="825"
+		Top="240"
+		Width="915"
+		Height="225"
+		Text="店舗CD"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field19"
+		DataField="店舗名称"
+		Left="1843"
+		Top="240"
+		Width="2409"
+		Height="225"
+		Text="店舗名称"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label122"
+		Left="10635"
+		Top="240"
+		Width="2265"
+		Height="240"
+		Caption="最終ｼﾌﾄ作成日時 ："
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtLastUpdDate"
+		Left="12900"
+		Top="240"
+		Width="2265"
+		Height="240"
+		Text="9999年99月99日 99:99:99"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidLastUpdDate"
+		DataField="ｼﾌﾄ作成日時"
+		Left="12898"
+		Top="0"
+		Width="2267"
+		Height="283"
+		Visible="0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+Dim apstrDate
+	'期間
+	apstrDate= left(rpt.Fields("年月日").Value,4) & "年" & mid(rpt.Fields("年月日").Value,6,2) & "月" & right(rpt.Fields("年月日").Value,2) & "日"
+	apstrDate= apstrDate& " ～ "
+	apstrDate= apstrDate& left(DateAdd("d", 13, rpt.Fields("年月日").Value),4) & "年"
+	apstrDate= apstrDate& mid(DateAdd("d", 13, rpt.Fields("年月日").Value),6,2) & "月"
+	apstrDate= apstrDate& right(DateAdd("d", 13, rpt.Fields("年月日").Value),2) & "日"
+	rpt.txtKikan.text = apstrDate
+	'最終ｼﾌﾄ作成日時
+	rpt.txtLastUpdDate.text = left(rpt.hidLastUpdDate.text,4) & "年"
+	rpt.txtLastUpdDate.text = rpt.txtLastUpdDate.text  & mid(rpt.hidLastUpdDate.text,6,2) & "月"
+	rpt.txtLastUpdDate.text = rpt.txtLastUpdDate.text  & mid(rpt.hidLastUpdDate.text,9,2) & "日"	
+	rpt.txtLastUpdDate.text = rpt.txtLastUpdDate.text  & " " & right(rpt.hidLastUpdDate.text,8)
+	'項目ﾀｲﾄﾙ
+	rpt.lblDate1.Caption = right(rpt.Fields("年月日").Value,2) & " " & afGetYoubi(rpt.Fields("年月日").Value)
+	rpt.lblDate2.Caption = right(DateAdd("d", 1, rpt.Fields("年月日").Value),2) & " " & afGetYoubi(DateAdd("d", 1, rpt.Fields("年月日").Value))
+	rpt.lblDate3.Caption = right(DateAdd("d", 2, rpt.Fields("年月日").Value),2) & " " & afGetYoubi(DateAdd("d", 2, rpt.Fields("年月日").Value))
+	rpt.lblDate4.Caption = right(DateAdd("d", 3, rpt.Fields("年月日").Value),2) & " " & afGetYoubi(DateAdd("d", 3, rpt.Fields("年月日").Value))
+	rpt.lblDate5.Caption = right(DateAdd("d", 4, rpt.Fields("年月日").Value),2) & " " & afGetYoubi(DateAdd("d", 4, rpt.Fields("年月日").Value))
+	rpt.lblDate6.Caption = right(DateAdd("d", 5, rpt.Fields("年月日").Value),2) & " " & afGetYoubi(DateAdd("d", 5, rpt.Fields("年月日").Value))
+	rpt.lblDate7.Caption = right(DateAdd("d", 6, rpt.Fields("年月日").Value),2) & " " & afGetYoubi(DateAdd("d", 6, rpt.Fields("年月日").Value))
+	rpt.lblDate8.Caption = right(DateAdd("d", 7, rpt.Fields("年月日").Value),2) & " " & afGetYoubi(DateAdd("d", 7, rpt.Fields("年月日").Value))
+	rpt.lblDate9.Caption = right(DateAdd("d", 8, rpt.Fields("年月日").Value),2) & " " & afGetYoubi(DateAdd("d", 8, rpt.Fields("年月日").Value))
+	rpt.lblDate10.Caption = right(DateAdd("d", 9, rpt.Fields("年月日").Value),2) & " " & afGetYoubi(DateAdd("d", 9, rpt.Fields("年月日").Value))
+	rpt.lblDate11.Caption = right(DateAdd("d", 10, rpt.Fields("年月日").Value),2) & " " & afGetYoubi(DateAdd("d", 10, rpt.Fields("年月日").Value))
+	rpt.lblDate12.Caption = right(DateAdd("d", 11, rpt.Fields("年月日").Value),2) & " " & afGetYoubi(DateAdd("d", 11, rpt.Fields("年月日").Value))
+	rpt.lblDate13.Caption = right(DateAdd("d", 12, rpt.Fields("年月日").Value),2) & " " & afGetYoubi(DateAdd("d", 12, rpt.Fields("年月日").Value))
+	rpt.lblDate14.Caption = right(DateAdd("d", 13, rpt.Fields("年月日").Value),2) & " " & afGetYoubi(DateAdd("d", 13, rpt.Fields("年月日").Value))
+
+End Sub
+
+Function afGetYoubi(xDate)
+
+    '曜日
+    Select Case Weekday(xDate)
+        Case 1
+            afGetYoubi = "日"
+        Case 2
+            afGetYoubi = "月"
+        Case 3
+            afGetYoubi = "火"
+        Case 4
+            afGetYoubi = "水"
+        Case 5
+            afGetYoubi = "木"
+        Case 6
+            afGetYoubi = "金"        
+        Case 7
+            afGetYoubi = "土"
+    End Select
+
+End Function]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghBushoCd"
+		Height="255"
+		DataField="部署CD"
+		RepeatStyle="1"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="Label22"
+		Left="0"
+		Top="0"
+		Width="709"
+		Height="283"
+		Caption="部署 ："
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line44"
+		X1="0"
+		Y1="283"
+		X2="0"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line45"
+		X1="15165"
+		Y1="283"
+		X2="15165"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field17"
+		DataField="部署名称"
+		Left="709"
+		Top="0"
+		Width="3543"
+		Height="283"
+		Text="店舗名称"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line143"
+		X1="0"
+		Y1="0"
+		X2="15165"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line144"
+		X1="0"
+		Y1="283"
+		X2="15165"
+		Y2="283"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="Detail" Name="Detail"
+		Height="270"
+	>
+		<Control 
+		Type="AR.DataControl"
+		Name="AdoConn"
+		Left="283"
+		Top="4252"
+		Width="567"
+		Height="425"
+		Visible="0"
+		LockType="1"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtColumn1"
+		DataField="項目1"
+		Left="2126"
+		Top="0"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtColumn2"
+		DataField="項目2"
+		Left="2976"
+		Top="0"
+		Width="851"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtColumn3"
+		DataField="項目3"
+		Left="3827"
+		Top="0"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtColumn4"
+		DataField="項目4"
+		Left="4677"
+		Top="0"
+		Width="851"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtColumn5"
+		DataField="項目5"
+		Left="5528"
+		Top="0"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtColumn6"
+		DataField="項目6"
+		Left="6378"
+		Top="0"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtColumn7"
+		DataField="項目7"
+		Left="7228"
+		Top="0"
+		Width="851"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtColumn8"
+		DataField="項目8"
+		Left="8079"
+		Top="0"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtColumn9"
+		DataField="項目9"
+		Left="8929"
+		Top="0"
+		Width="851"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtColumn10"
+		DataField="項目10"
+		Left="9780"
+		Top="0"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtColumn11"
+		DataField="項目11"
+		Left="10630"
+		Top="0"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtColumn12"
+		DataField="項目12"
+		Left="11480"
+		Top="0"
+		Width="851"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtColumn13"
+		DataField="項目13"
+		Left="12331"
+		Top="0"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtColumn14"
+		DataField="項目14"
+		Left="13181"
+		Top="0"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZikan"
+		DataField="ｼﾌﾄ時間"
+		Left="14031"
+		Top="0"
+		Width="567"
+		Height="283"
+		Text="999"
+		ClassName="Normal"
+		Style="font-size: 8pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtNissu"
+		DataField="ｼﾌﾄ日数"
+		Left="14595"
+		Top="0"
+		Width="570"
+		Height="285"
+		Text="999"
+		ClassName="Normal"
+		Style="font-size: 8pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtName"
+		DataField="氏名"
+		Left="0"
+		Top="0"
+		Width="2130"
+		Height="285"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line1"
+		X1="0"
+		Y1="283"
+		X2="15165"
+		Y2="283"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line2"
+		X1="0"
+		Y1="0"
+		X2="15165"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line3"
+		X1="0"
+		Y1="283"
+		X2="0"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line4"
+		X1="2126"
+		Y1="283"
+		X2="2126"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line5"
+		X1="2976"
+		Y1="283"
+		X2="2976"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line6"
+		X1="3827"
+		Y1="283"
+		X2="3827"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line7"
+		X1="4677"
+		Y1="283"
+		X2="4677"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line8"
+		X1="5528"
+		Y1="283"
+		X2="5528"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line9"
+		X1="6378"
+		Y1="283"
+		X2="6378"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line10"
+		X1="7228"
+		Y1="283"
+		X2="7228"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line11"
+		X1="8079"
+		Y1="283"
+		X2="8079"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line12"
+		X1="8929"
+		Y1="283"
+		X2="8929"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line13"
+		X1="9780"
+		Y1="283"
+		X2="9780"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line14"
+		X1="10630"
+		Y1="283"
+		X2="10630"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line15"
+		X1="11480"
+		Y1="283"
+		X2="11480"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line16"
+		X1="12331"
+		Y1="283"
+		X2="12331"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line17"
+		X1="13181"
+		Y1="283"
+		X2="13181"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line18"
+		X1="14031"
+		Y1="283"
+		X2="14031"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line19"
+		X1="14598"
+		Y1="283"
+		X2="14598"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line21"
+		X1="15165"
+		Y1="283"
+		X2="15165"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidCount1"
+		Left="2126"
+		Top="425"
+		Width="850"
+		Height="284"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidCount2"
+		Left="2976"
+		Top="425"
+		Width="851"
+		Height="284"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidCount3"
+		Left="3827"
+		Top="425"
+		Width="850"
+		Height="284"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidCount4"
+		Left="4677"
+		Top="425"
+		Width="851"
+		Height="284"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidCount5"
+		Left="5535"
+		Top="420"
+		Width="840"
+		Height="285"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidCount6"
+		Left="6375"
+		Top="420"
+		Width="855"
+		Height="285"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidCount7"
+		Left="7230"
+		Top="420"
+		Width="855"
+		Height="285"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidCount8"
+		Left="8079"
+		Top="425"
+		Width="850"
+		Height="284"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidCount9"
+		Left="8929"
+		Top="425"
+		Width="851"
+		Height="284"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidCount10"
+		Left="9780"
+		Top="425"
+		Width="850"
+		Height="284"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidCount11"
+		Left="10630"
+		Top="425"
+		Width="850"
+		Height="284"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidCount12"
+		Left="11480"
+		Top="425"
+		Width="851"
+		Height="284"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidCount13"
+		Left="12331"
+		Top="425"
+		Width="850"
+		Height="284"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidCount14"
+		Left="13181"
+		Top="425"
+		Width="850"
+		Height="284"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidHyoziFlg"
+		DataField="表示ﾌﾗｸﾞ"
+		Left="992"
+		Top="425"
+		Width="851"
+		Height="284"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifutoZ1"
+		Left="2126"
+		Top="709"
+		Width="850"
+		Height="283"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifutoZ2"
+		Left="2976"
+		Top="709"
+		Width="851"
+		Height="283"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifutoZ3"
+		Left="3827"
+		Top="709"
+		Width="850"
+		Height="283"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifutoZ4"
+		Left="4677"
+		Top="709"
+		Width="851"
+		Height="283"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifutoZ5"
+		Left="5528"
+		Top="709"
+		Width="850"
+		Height="283"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifutoZ6"
+		Left="6378"
+		Top="709"
+		Width="850"
+		Height="283"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifutoZ7"
+		Left="7228"
+		Top="709"
+		Width="851"
+		Height="283"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifutoZ8"
+		Left="8079"
+		Top="709"
+		Width="850"
+		Height="283"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifutoZ9"
+		Left="8929"
+		Top="709"
+		Width="851"
+		Height="283"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifutoZ10"
+		Left="9780"
+		Top="709"
+		Width="850"
+		Height="283"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifutoZ11"
+		Left="10630"
+		Top="709"
+		Width="850"
+		Height="283"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifutoZ12"
+		Left="11480"
+		Top="709"
+		Width="851"
+		Height="283"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifutoZ13"
+		Left="12331"
+		Top="709"
+		Width="850"
+		Height="283"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifutoZ14"
+		Left="13181"
+		Top="709"
+		Width="850"
+		Height="283"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidTenpoFlg"
+		DataField="店舗ﾌﾗｸﾞ"
+		Left="992"
+		Top="709"
+		Width="851"
+		Height="283"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+<Script>
+<![CDATA[Sub OnFormat
+Dim apstrSta
+Dim apstrEnd
+
+	'部署計のレコードは表示無し
+	if rpt.hidHyoziFlg.text = "1" then
+		rpt.detail.visible=false
+		'【部署計】
+		'必要人数
+		rpt.txtHituyo1.text = rpt.Fields("項目1").Value
+		rpt.txtHituyo2.text = rpt.Fields("項目2").Value
+		rpt.txtHituyo3.text = rpt.Fields("項目3").Value
+		rpt.txtHituyo4.text = rpt.Fields("項目4").Value
+		rpt.txtHituyo5.text = rpt.Fields("項目5").Value
+		rpt.txtHituyo6.text = rpt.Fields("項目6").Value
+		rpt.txtHituyo7.text = rpt.Fields("項目7").Value
+		rpt.txtHituyo8.text = rpt.Fields("項目8").Value
+		rpt.txtHituyo9.text = rpt.Fields("項目9").Value
+		rpt.txtHituyo10.text = rpt.Fields("項目10").Value
+		rpt.txtHituyo11.text = rpt.Fields("項目11").Value
+		rpt.txtHituyo12.text = rpt.Fields("項目12").Value
+		rpt.txtHituyo13.text = rpt.Fields("項目13").Value
+		rpt.txtHituyo14.text = rpt.Fields("項目14").Value
+	else
+		rpt.detail.visible=true
+		'【部署計】
+		'必要人数
+		rpt.txtHituyo1.text = ""
+		rpt.txtHituyo2.text = ""
+		rpt.txtHituyo3.text = ""
+		rpt.txtHituyo4.text = ""
+		rpt.txtHituyo5.text = ""
+		rpt.txtHituyo6.text = ""
+		rpt.txtHituyo7.text = ""
+		rpt.txtHituyo8.text = ""
+		rpt.txtHituyo9.text = ""
+		rpt.txtHituyo10.text = ""
+		rpt.txtHituyo11.text = ""
+		rpt.txtHituyo12.text = ""
+		rpt.txtHituyo13.text = ""
+		rpt.txtHituyo14.text = ""
+		'ｼﾌﾄ人数
+		if rpt.txtColumn1.text <> "" then
+			rpt.hidCount1.text = CInt(rpt.hidCount1.text) + 1
+		end if
+		if rpt.txtColumn2.text <> "" then
+			rpt.hidCount2.text = CInt(rpt.hidCount2.text) + 1
+		end if
+		if rpt.txtColumn3.text <> "" then
+			rpt.hidCount3.text = CInt(rpt.hidCount3.text) + 1
+		end if
+		if rpt.txtColumn4.text <> "" then
+			rpt.hidCount4.text = CInt(rpt.hidCount4.text) + 1
+		end if
+		if rpt.txtColumn5.text <> "" then
+			rpt.hidCount5.text = CInt(rpt.hidCount5.text) + 1
+		end if
+		if rpt.txtColumn6.text <> "" then
+			rpt.hidCount6.text = CInt(rpt.hidCount6.text) + 1
+		end if
+		if rpt.txtColumn7.text <> "" then
+			rpt.hidCount7.text = CInt(rpt.hidCount7.text) + 1
+		end if
+		if rpt.txtColumn8.text <> "" then
+			rpt.hidCount8.text = CInt(rpt.hidCount8.text) + 1
+		end if
+		if rpt.txtColumn9.text <> "" then
+			rpt.hidCount9.text = CInt(rpt.hidCount9.text) + 1
+		end if
+		if rpt.txtColumn10.text <> "" then
+			rpt.hidCount10.text = CInt(rpt.hidCount10.text) + 1
+		end if
+		if rpt.txtColumn11.text <> "" then
+			rpt.hidCount11.text = CInt(rpt.hidCount11.text) + 1
+		end if
+		if rpt.txtColumn12.text <> "" then
+			rpt.hidCount12.text = CInt(rpt.hidCount12.text) + 1
+		end if
+		if rpt.txtColumn13.text <> "" then
+			rpt.hidCount13.text = CInt(rpt.hidCount13.text) + 1
+		end if
+		if rpt.txtColumn14.text <> "" then
+			rpt.hidCount14.text = CInt(rpt.hidCount14.text) + 1
+		end if
+		'店舗計ｼﾌﾄ時間
+		if rpt.Fields("項目1").Value <> "" then
+			apstrSta="2007/01/01 " & left(rpt.Fields("項目1").Value,5) & ":00"
+			if  right(rpt.Fields("項目1").Value,5) >left(rpt.Fields("項目1").Value,5) then
+				apstrEnd="2007/01/01 " & right(rpt.Fields("項目1").Value,5) & ":00"
+			else
+				apstrEnd="2007/01/02 " & right(rpt.Fields("項目1").Value,5) & ":00"
+			end if
+			rpt.hidShifutoZ1.text = CSng(rpt.hidShifutoZ1.text) + DateDiff( "n", apstrSta, apstrEnd) / 60
+		end if
+		if rpt.Fields("項目2").Value <> "" then
+			apstrSta="2007/01/01 " & left(rpt.Fields("項目2").Value,5) & ":00"
+			if  right(rpt.Fields("項目2").Value,5) >left(rpt.Fields("項目2").Value,5) then
+				apstrEnd="2007/01/01 " & right(rpt.Fields("項目2").Value,5) & ":00"
+			else
+				apstrEnd="2007/01/02 " & right(rpt.Fields("項目2").Value,5) & ":00"
+			end if
+			rpt.hidShifutoZ2.text = CSng(rpt.hidShifutoZ2.text) + DateDiff( "n", apstrSta, apstrEnd) / 60
+		end if
+		if rpt.Fields("項目3").Value <> "" then
+			apstrSta="2007/01/01 " & left(rpt.Fields("項目3").Value,5) & ":00"
+			if  right(rpt.Fields("項目3").Value,5) >left(rpt.Fields("項目3").Value,5) then
+				apstrEnd="2007/01/01 " & right(rpt.Fields("項目3").Value,5) & ":00"
+			else
+				apstrEnd="2007/01/02 " & right(rpt.Fields("項目3").Value,5) & ":00"
+			end if
+			rpt.hidShifutoZ3.text = CSng(rpt.hidShifutoZ3.text) + DateDiff( "n", apstrSta, apstrEnd) / 60
+		end if
+		if rpt.Fields("項目4").Value <> "" then
+			apstrSta="2007/01/01 " & left(rpt.Fields("項目4").Value,5) & ":00"
+			if  right(rpt.Fields("項目4").Value,5) >left(rpt.Fields("項目4").Value,5) then
+				apstrEnd="2007/01/01 " & right(rpt.Fields("項目4").Value,5) & ":00"
+			else
+				apstrEnd="2007/01/02 " & right(rpt.Fields("項目4").Value,5) & ":00"
+			end if
+			rpt.hidShifutoZ4.text = CSng(rpt.hidShifutoZ4.text) + DateDiff( "n", apstrSta, apstrEnd) / 60
+		end if
+		if rpt.Fields("項目5").Value <> "" then
+			apstrSta="2007/01/01 " & left(rpt.Fields("項目5").Value,5) & ":00"
+			if  right(rpt.Fields("項目5").Value,5) >left(rpt.Fields("項目5").Value,5) then
+				apstrEnd="2007/01/01 " & right(rpt.Fields("項目5").Value,5) & ":00"
+			else
+				apstrEnd="2007/01/02 " & right(rpt.Fields("項目5").Value,5) & ":00"
+			end if
+			rpt.hidShifutoZ5.text = CSng(rpt.hidShifutoZ5.text) + DateDiff( "n", apstrSta, apstrEnd) / 60
+		end if
+		if rpt.Fields("項目6").Value <> "" then
+			apstrSta="2007/01/01 " & left(rpt.Fields("項目6").Value,5) & ":00"
+			if  right(rpt.Fields("項目6").Value,5) >left(rpt.Fields("項目6").Value,5) then
+				apstrEnd="2007/01/01 " & right(rpt.Fields("項目6").Value,5) & ":00"
+			else
+				apstrEnd="2007/01/02 " & right(rpt.Fields("項目6").Value,5) & ":00"
+			end if
+			rpt.hidShifutoZ6.text = CSng(rpt.hidShifutoZ6.text) + DateDiff( "n", apstrSta, apstrEnd) / 60
+		end if
+		if rpt.Fields("項目7").Value <> "" then
+			apstrSta="2007/01/01 " & left(rpt.Fields("項目7").Value,5) & ":00"
+			if  right(rpt.Fields("項目7").Value,5) >left(rpt.Fields("項目7").Value,5) then
+				apstrEnd="2007/01/01 " & right(rpt.Fields("項目7").Value,5) & ":00"
+			else
+				apstrEnd="2007/01/02 " & right(rpt.Fields("項目7").Value,5) & ":00"
+			end if
+			rpt.hidShifutoZ7.text = CSng(rpt.hidShifutoZ7.text) + DateDiff( "n", apstrSta, apstrEnd) / 60
+		end if
+		if rpt.Fields("項目8").Value <> "" then
+			apstrSta="2007/01/01 " & left(rpt.Fields("項目8").Value,5) & ":00"
+			if  right(rpt.Fields("項目8").Value,5) >left(rpt.Fields("項目8").Value,5) then
+				apstrEnd="2007/01/01 " & right(rpt.Fields("項目8").Value,5) & ":00"
+			else
+				apstrEnd="2007/01/02 " & right(rpt.Fields("項目8").Value,5) & ":00"
+			end if
+			rpt.hidShifutoZ8.text = CSng(rpt.hidShifutoZ8.text) + DateDiff( "n", apstrSta, apstrEnd) / 60
+		end if
+		if rpt.Fields("項目9").Value <> "" then
+			apstrSta="2007/01/01 " & left(rpt.Fields("項目9").Value,5) & ":00"
+			if  right(rpt.Fields("項目9").Value,5) >left(rpt.Fields("項目9").Value,5) then
+				apstrEnd="2007/01/01 " & right(rpt.Fields("項目9").Value,5) & ":00"
+			else
+				apstrEnd="2007/01/02 " & right(rpt.Fields("項目9").Value,5) & ":00"
+			end if
+			rpt.hidShifutoZ9.text = CSng(rpt.hidShifutoZ9.text) + DateDiff( "n", apstrSta, apstrEnd) / 60
+		end if
+		if rpt.Fields("項目10").Value <> "" then
+			apstrSta="2007/01/01 " & left(rpt.Fields("項目10").Value,5) & ":00"
+			if  right(rpt.Fields("項目10").Value,5) >left(rpt.Fields("項目10").Value,5) then
+				apstrEnd="2007/01/01 " & right(rpt.Fields("項目10").Value,5) & ":00"
+			else
+				apstrEnd="2007/01/02 " & right(rpt.Fields("項目10").Value,5) & ":00"
+			end if
+			rpt.hidShifutoZ10.text = CSng(rpt.hidShifutoZ10.text) + DateDiff( "n", apstrSta, apstrEnd) / 60
+		end if
+		if rpt.Fields("項目11").Value <> "" then
+			apstrSta="2007/01/01 " & left(rpt.Fields("項目11").Value,5) & ":00"
+			if  right(rpt.Fields("項目11").Value,5) >left(rpt.Fields("項目11").Value,5) then
+				apstrEnd="2007/01/01 " & right(rpt.Fields("項目11").Value,5) & ":00"
+			else
+				apstrEnd="2007/01/02 " & right(rpt.Fields("項目11").Value,5) & ":00"
+			end if
+			rpt.hidShifutoZ11.text = CSng(rpt.hidShifutoZ11.text) + DateDiff( "n", apstrSta, apstrEnd) / 60
+		end if
+		if rpt.Fields("項目12").Value <> "" then
+			apstrSta="2007/01/01 " & left(rpt.Fields("項目12").Value,5) & ":00"
+			if  right(rpt.Fields("項目12").Value,5) >left(rpt.Fields("項目12").Value,5) then
+				apstrEnd="2007/01/01 " & right(rpt.Fields("項目12").Value,5) & ":00"
+			else
+				apstrEnd="2007/01/02 " & right(rpt.Fields("項目12").Value,5) & ":00"
+			end if
+			rpt.hidShifutoZ12.text = CSng(rpt.hidShifutoZ12.text) + DateDiff( "n", apstrSta, apstrEnd) / 60
+		end if
+		if rpt.Fields("項目13").Value <> "" then
+			apstrSta="2007/01/01 " & left(rpt.Fields("項目13").Value,5) & ":00"
+			if  right(rpt.Fields("項目13").Value,5) >left(rpt.Fields("項目13").Value,5) then
+				apstrEnd="2007/01/01 " & right(rpt.Fields("項目13").Value,5) & ":00"
+			else
+				apstrEnd="2007/01/02 " & right(rpt.Fields("項目13").Value,5) & ":00"
+			end if
+			rpt.hidShifutoZ13.text = CSng(rpt.hidShifutoZ13.text) + DateDiff( "n", apstrSta, apstrEnd) / 60
+		end if
+		if rpt.Fields("項目14").Value <> "" then
+			apstrSta="2007/01/01 " & left(rpt.Fields("項目14").Value,5) & ":00"
+			if  right(rpt.Fields("項目14").Value,5) >left(rpt.Fields("項目14").Value,5) then
+				apstrEnd="2007/01/01 " & right(rpt.Fields("項目14").Value,5) & ":00"
+			else
+				apstrEnd="2007/01/02 " & right(rpt.Fields("項目14").Value,5) & ":00"
+			end if
+			rpt.hidShifutoZ14.text = CSng(rpt.hidShifutoZ14.text) + DateDiff( "n", apstrSta, apstrEnd) / 60
+		end if
+	end if
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfBushoCd"
+		Height="855"
+	>
+		<Control 
+		Type="AR.Line"
+		Name="Line46"
+		X1="0"
+		Y1="850"
+		X2="15165"
+		Y2="850"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line69"
+		X1="2126"
+		Y1="567"
+		X2="2126"
+		Y2="283"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line70"
+		X1="2976"
+		Y1="567"
+		X2="2976"
+		Y2="283"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line71"
+		X1="3827"
+		Y1="567"
+		X2="3827"
+		Y2="283"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line72"
+		X1="4677"
+		Y1="567"
+		X2="4677"
+		Y2="283"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line73"
+		X1="5528"
+		Y1="567"
+		X2="5528"
+		Y2="283"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line74"
+		X1="6378"
+		Y1="567"
+		X2="6378"
+		Y2="283"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line75"
+		X1="7228"
+		Y1="567"
+		X2="7228"
+		Y2="283"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line76"
+		X1="8079"
+		Y1="567"
+		X2="8079"
+		Y2="283"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line77"
+		X1="8929"
+		Y1="567"
+		X2="8929"
+		Y2="283"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line78"
+		X1="9780"
+		Y1="567"
+		X2="9780"
+		Y2="283"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line86"
+		X1="0"
+		Y1="283"
+		X2="15165"
+		Y2="283"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line87"
+		X1="0"
+		Y1="0"
+		X2="15165"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line88"
+		X1="0"
+		Y1="850"
+		X2="0"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line89"
+		X1="2126"
+		Y1="850"
+		X2="2126"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line90"
+		X1="2976"
+		Y1="850"
+		X2="2976"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line91"
+		X1="3827"
+		Y1="850"
+		X2="3827"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line92"
+		X1="4677"
+		Y1="850"
+		X2="4677"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line93"
+		X1="5528"
+		Y1="850"
+		X2="5528"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line94"
+		X1="6378"
+		Y1="850"
+		X2="6378"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line95"
+		X1="7228"
+		Y1="850"
+		X2="7228"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line96"
+		X1="8079"
+		Y1="850"
+		X2="8079"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line97"
+		X1="8929"
+		Y1="850"
+		X2="8929"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line98"
+		X1="9780"
+		Y1="850"
+		X2="9780"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line99"
+		X1="10630"
+		Y1="850"
+		X2="10630"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line100"
+		X1="11480"
+		Y1="850"
+		X2="11480"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line101"
+		X1="12331"
+		Y1="850"
+		X2="12331"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line102"
+		X1="13181"
+		Y1="850"
+		X2="13181"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line103"
+		X1="14031"
+		Y1="850"
+		X2="14031"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line104"
+		X1="14598"
+		Y1="850"
+		X2="14598"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line105"
+		X1="15165"
+		Y1="850"
+		X2="15165"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line79"
+		X1="10630"
+		Y1="567"
+		X2="10630"
+		Y2="283"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line106"
+		X1="0"
+		Y1="567"
+		X2="15165"
+		Y2="567"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line107"
+		X1="850"
+		Y1="0"
+		X2="850"
+		Y2="850"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label72"
+		Left="0"
+		Top="0"
+		Width="850"
+		Height="283"
+		Caption="部署計"
+		ClassName="Normal"
+		Style="vertical-align: middle; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label73"
+		Left="850"
+		Top="0"
+		Width="1276"
+		Height="283"
+		Caption="必要人数"
+		ClassName="Normal"
+		Style="vertical-align: middle; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label74"
+		Left="850"
+		Top="283"
+		Width="1276"
+		Height="284"
+		Caption="ｼﾌﾄ人数"
+		ClassName="Normal"
+		Style="vertical-align: middle; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label75"
+		Left="850"
+		Top="567"
+		Width="1276"
+		Height="283"
+		Caption="不足人数"
+		ClassName="Normal"
+		Style="vertical-align: middle; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHituyo1"
+		Left="2126"
+		Top="0"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHituyo2"
+		Left="2976"
+		Top="0"
+		Width="851"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHituyo3"
+		Left="3827"
+		Top="0"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHituyo4"
+		Left="4677"
+		Top="0"
+		Width="851"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHituyo5"
+		Left="5528"
+		Top="0"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHituyo6"
+		Left="6378"
+		Top="0"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHituyo7"
+		Left="7228"
+		Top="0"
+		Width="851"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHituyo8"
+		Left="8079"
+		Top="0"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHituyo9"
+		Left="8929"
+		Top="0"
+		Width="851"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHituyo10"
+		Left="9780"
+		Top="0"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHituyo11"
+		Left="10630"
+		Top="0"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHituyo12"
+		Left="11480"
+		Top="0"
+		Width="851"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHituyo13"
+		Left="12331"
+		Top="0"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHituyo14"
+		Left="13181"
+		Top="0"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtShifuto1"
+		Left="2126"
+		Top="283"
+		Width="850"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtShifuto2"
+		Left="2976"
+		Top="283"
+		Width="851"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtShifuto3"
+		Left="3827"
+		Top="283"
+		Width="850"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtShifuto4"
+		Left="4677"
+		Top="283"
+		Width="851"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtShifuto5"
+		Left="5528"
+		Top="283"
+		Width="850"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtShifuto6"
+		Left="6378"
+		Top="283"
+		Width="850"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtShifuto7"
+		Left="7228"
+		Top="283"
+		Width="851"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtShifuto8"
+		Left="8079"
+		Top="283"
+		Width="850"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtShifuto9"
+		Left="8929"
+		Top="283"
+		Width="851"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtShifuto10"
+		Left="9780"
+		Top="283"
+		Width="850"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtShifuto11"
+		Left="10630"
+		Top="283"
+		Width="850"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtShifuto12"
+		Left="11480"
+		Top="283"
+		Width="851"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtShifuto13"
+		Left="12331"
+		Top="283"
+		Width="850"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtShifuto14"
+		Left="13181"
+		Top="283"
+		Width="850"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtFusoku1"
+		Left="2126"
+		Top="567"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtFusoku2"
+		Left="2976"
+		Top="567"
+		Width="851"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtFusoku3"
+		Left="3827"
+		Top="567"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtFusoku4"
+		Left="4677"
+		Top="567"
+		Width="851"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtFusoku5"
+		Left="5528"
+		Top="567"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtFusoku6"
+		Left="6378"
+		Top="567"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtFusoku7"
+		Left="7228"
+		Top="567"
+		Width="851"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtFusoku8"
+		Left="8079"
+		Top="567"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtFusoku9"
+		Left="8929"
+		Top="567"
+		Width="851"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtFusoku10"
+		Left="9780"
+		Top="567"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtFusoku11"
+		Left="10630"
+		Top="567"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtFusoku12"
+		Left="11480"
+		Top="567"
+		Width="851"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtFusoku13"
+		Left="12331"
+		Top="567"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtFusoku14"
+		Left="13181"
+		Top="567"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifuto1"
+		Left="2126"
+		Top="992"
+		Width="850"
+		Height="284"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifuto2"
+		Left="2976"
+		Top="992"
+		Width="851"
+		Height="284"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifuto3"
+		Left="3827"
+		Top="992"
+		Width="850"
+		Height="284"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifuto4"
+		Left="4677"
+		Top="992"
+		Width="851"
+		Height="284"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifuto5"
+		Left="5528"
+		Top="992"
+		Width="850"
+		Height="284"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifuto6"
+		Left="6378"
+		Top="992"
+		Width="850"
+		Height="284"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifuto7"
+		Left="7228"
+		Top="992"
+		Width="851"
+		Height="284"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifuto8"
+		Left="8079"
+		Top="992"
+		Width="850"
+		Height="284"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifuto9"
+		Left="8929"
+		Top="992"
+		Width="851"
+		Height="284"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifuto10"
+		Left="9780"
+		Top="992"
+		Width="850"
+		Height="284"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifuto11"
+		Left="10630"
+		Top="992"
+		Width="850"
+		Height="284"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifuto12"
+		Left="11480"
+		Top="992"
+		Width="851"
+		Height="284"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifuto13"
+		Left="12331"
+		Top="992"
+		Width="850"
+		Height="284"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidShifuto14"
+		Left="13181"
+		Top="992"
+		Width="850"
+		Height="284"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line142"
+		X1="0"
+		Y1="0"
+		X2="15165"
+		Y2="0"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+	'ｼﾌﾄ人数設定
+	rpt.txtShifuto1.text = rpt.hidCount1.text
+	rpt.txtShifuto2.text = rpt.hidCount2.text
+	rpt.txtShifuto3.text = rpt.hidCount3.text
+	rpt.txtShifuto4.text = rpt.hidCount4.text
+	rpt.txtShifuto5.text = rpt.hidCount5.text
+	rpt.txtShifuto6.text = rpt.hidCount6.text
+	rpt.txtShifuto7.text = rpt.hidCount7.text
+	rpt.txtShifuto8.text = rpt.hidCount8.text
+	rpt.txtShifuto9.text = rpt.hidCount9.text
+	rpt.txtShifuto10.text = rpt.hidCount10.text
+	rpt.txtShifuto11.text = rpt.hidCount11.text
+	rpt.txtShifuto12.text = rpt.hidCount12.text
+	rpt.txtShifuto13.text = rpt.hidCount13.text
+	rpt.txtShifuto14.text = rpt.hidCount14.text
+	'部署ｼﾌﾄ人数計hiddenクリア
+	rpt.hidCount1.text = 0
+	rpt.hidCount2.text = 0
+	rpt.hidCount3.text = 0
+	rpt.hidCount4.text = 0
+	rpt.hidCount5.text = 0
+	rpt.hidCount6.text = 0
+	rpt.hidCount7.text = 0
+	rpt.hidCount8.text = 0
+	rpt.hidCount9.text = 0
+	rpt.hidCount10.text = 0
+	rpt.hidCount11.text = 0
+	rpt.hidCount12.text = 0
+	rpt.hidCount13.text = 0
+	rpt.hidCount14.text = 0
+	'【部署計】
+	'必要人数
+	rpt.hidShifuto1.text = CInt(rpt.hidShifuto1.text) + CInt(rpt.txtShifuto1.text)
+	rpt.hidShifuto2.text = CInt(rpt.hidShifuto2.text) + CInt(rpt.txtShifuto2.text)
+	rpt.hidShifuto3.text = CInt(rpt.hidShifuto3.text) + CInt(rpt.txtShifuto3.text)
+	rpt.hidShifuto4.text = CInt(rpt.hidShifuto4.text) + CInt(rpt.txtShifuto4.text)
+	rpt.hidShifuto5.text = CInt(rpt.hidShifuto5.text) + CInt(rpt.txtShifuto5.text)
+	rpt.hidShifuto6.text = CInt(rpt.hidShifuto6.text) + CInt(rpt.txtShifuto6.text)
+	rpt.hidShifuto7.text = CInt(rpt.hidShifuto7.text) + CInt(rpt.txtShifuto7.text)
+	rpt.hidShifuto8.text = CInt(rpt.hidShifuto8.text) + CInt(rpt.txtShifuto8.text)
+	rpt.hidShifuto9.text = CInt(rpt.hidShifuto9.text) + CInt(rpt.txtShifuto9.text)
+	rpt.hidShifuto10.text = CInt(rpt.hidShifuto10.text) + CInt(rpt.txtShifuto10.text)
+	rpt.hidShifuto11.text = CInt(rpt.hidShifuto11.text) + CInt(rpt.txtShifuto11.text)
+	rpt.hidShifuto12.text = CInt(rpt.hidShifuto12.text) + CInt(rpt.txtShifuto12.text)
+	rpt.hidShifuto13.text = CInt(rpt.hidShifuto13.text) + CInt(rpt.txtShifuto13.text)
+	rpt.hidShifuto14.text = CInt(rpt.hidShifuto14.text) + CInt(rpt.txtShifuto14.text)
+	'不足人数
+	if rpt.txtHituyo1.text = "" then
+		rpt.txtFusoku1.text  = ""
+	else
+		rpt.txtFusoku1.text  = CInt(rpt.txtHituyo1.text) - CInt(rpt.txtShifuto1.text)
+	end if
+	if rpt.txtHituyo2.text = "" then
+		rpt.txtFusoku2.text  = ""
+	else
+		rpt.txtFusoku2.text  = CInt(rpt.txtHituyo2.text) - CInt(rpt.txtShifuto2.text)
+	end if
+	if rpt.txtHituyo3.text = "" then
+		rpt.txtFusoku3.text  = ""
+	else
+		rpt.txtFusoku3.text  = CInt(rpt.txtHituyo3.text) - CInt(rpt.txtShifuto3.text)
+	end if
+	if rpt.txtHituyo4.text = "" then
+		rpt.txtFusoku4.text  = ""
+	else
+		rpt.txtFusoku4.text  = CInt(rpt.txtHituyo4.text) - CInt(rpt.txtShifuto4.text)
+	end if
+	if rpt.txtHituyo5.text = "" then
+		rpt.txtFusoku5.text  = ""
+	else
+		rpt.txtFusoku5.text  = CInt(rpt.txtHituyo5.text) - CInt(rpt.txtShifuto5.text)
+	end if
+	if rpt.txtHituyo6.text = "" then
+		rpt.txtFusoku6.text  = ""
+	else
+		rpt.txtFusoku6.text  = CInt(rpt.txtHituyo6.text) - CInt(rpt.txtShifuto6.text)
+	end if
+	if rpt.txtHituyo7.text = "" then
+		rpt.txtFusoku7.text  = ""
+	else
+		rpt.txtFusoku7.text  = CInt(rpt.txtHituyo7.text) - CInt(rpt.txtShifuto7.text)
+	end if
+	if rpt.txtHituyo8.text = "" then
+		rpt.txtFusoku8.text  = ""
+	else
+		rpt.txtFusoku8.text  = CInt(rpt.txtHituyo8.text) - CInt(rpt.txtShifuto8.text)
+	end if
+	if rpt.txtHituyo9.text = "" then
+		rpt.txtFusoku9.text  = ""
+	else
+		rpt.txtFusoku9.text  = CInt(rpt.txtHituyo9.text) - CInt(rpt.txtShifuto9.text)
+	end if
+	if rpt.txtHituyo10.text = "" then
+		rpt.txtFusoku10.text  = ""
+	else
+		rpt.txtFusoku10.text  = CInt(rpt.txtHituyo10.text) - CInt(rpt.txtShifuto10.text)
+	end if
+	if rpt.txtHituyo11.text = "" then
+		rpt.txtFusoku11.text  = ""
+	else
+		rpt.txtFusoku11.text  = CInt(rpt.txtHituyo11.text) - CInt(rpt.txtShifuto11.text)
+	end if
+	if rpt.txtHituyo12.text = "" then
+		rpt.txtFusoku12.text  = ""
+	else
+		rpt.txtFusoku12.text  = CInt(rpt.txtHituyo12.text) - CInt(rpt.txtShifuto12.text)
+	end if
+	if rpt.txtHituyo13.text = "" then
+		rpt.txtFusoku13.text  = ""
+	else
+		rpt.txtFusoku13.text  = CInt(rpt.txtHituyo13.text) - CInt(rpt.txtShifuto13.text)
+	end if
+	if rpt.txtHituyo14.text = "" then
+		rpt.txtFusoku14.text  = ""
+	else
+		rpt.txtFusoku14.text  = CInt(rpt.txtHituyo14.text) - CInt(rpt.txtShifuto14.text)
+	end if
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfTenpoCd"
+		Height="570"
+	>
+		<Control 
+		Type="AR.Line"
+		Name="Line108"
+		X1="0"
+		Y1="1276"
+		X2="15165"
+		Y2="1276"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line109"
+		X1="2126"
+		Y1="567"
+		X2="2126"
+		Y2="283"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line110"
+		X1="2976"
+		Y1="567"
+		X2="2976"
+		Y2="283"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line111"
+		X1="3827"
+		Y1="567"
+		X2="3827"
+		Y2="283"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line112"
+		X1="4677"
+		Y1="567"
+		X2="4677"
+		Y2="283"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line113"
+		X1="5528"
+		Y1="567"
+		X2="5528"
+		Y2="283"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line114"
+		X1="6378"
+		Y1="567"
+		X2="6378"
+		Y2="283"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line115"
+		X1="7228"
+		Y1="567"
+		X2="7228"
+		Y2="283"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line116"
+		X1="8079"
+		Y1="567"
+		X2="8079"
+		Y2="283"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line117"
+		X1="8929"
+		Y1="567"
+		X2="8929"
+		Y2="283"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line118"
+		X1="9780"
+		Y1="567"
+		X2="9780"
+		Y2="283"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line119"
+		X1="0"
+		Y1="283"
+		X2="15165"
+		Y2="283"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line120"
+		X1="0"
+		Y1="0"
+		X2="15165"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line121"
+		X1="0"
+		Y1="567"
+		X2="0"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line122"
+		X1="2126"
+		Y1="567"
+		X2="2126"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line123"
+		X1="2976"
+		Y1="567"
+		X2="2976"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line124"
+		X1="3827"
+		Y1="567"
+		X2="3827"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line125"
+		X1="4677"
+		Y1="567"
+		X2="4677"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line126"
+		X1="5528"
+		Y1="567"
+		X2="5528"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line127"
+		X1="6378"
+		Y1="567"
+		X2="6378"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line128"
+		X1="7228"
+		Y1="567"
+		X2="7228"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line129"
+		X1="8079"
+		Y1="567"
+		X2="8079"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line130"
+		X1="8929"
+		Y1="567"
+		X2="8929"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line131"
+		X1="9780"
+		Y1="567"
+		X2="9780"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line132"
+		X1="10630"
+		Y1="567"
+		X2="10630"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line133"
+		X1="11480"
+		Y1="567"
+		X2="11480"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line134"
+		X1="12331"
+		Y1="567"
+		X2="12331"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line135"
+		X1="13181"
+		Y1="567"
+		X2="13181"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line136"
+		X1="14031"
+		Y1="567"
+		X2="14031"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line137"
+		X1="14598"
+		Y1="567"
+		X2="14598"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line138"
+		X1="15165"
+		Y1="567"
+		X2="15165"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line139"
+		X1="10630"
+		Y1="567"
+		X2="10630"
+		Y2="283"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line140"
+		X1="0"
+		Y1="567"
+		X2="15165"
+		Y2="567"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line141"
+		X1="850"
+		Y1="0"
+		X2="850"
+		Y2="567"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label118"
+		Left="0"
+		Top="0"
+		Width="850"
+		Height="283"
+		Caption="店舗計"
+		ClassName="Normal"
+		Style="vertical-align: middle; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label120"
+		Left="850"
+		Top="0"
+		Width="1276"
+		Height="283"
+		Caption="ｼﾌﾄ人数"
+		ClassName="Normal"
+		Style="vertical-align: middle; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label121"
+		Left="850"
+		Top="283"
+		Width="1276"
+		Height="284"
+		Caption="ｼﾌﾄ時間"
+		ClassName="Normal"
+		Style="vertical-align: middle; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoN1"
+		Left="2126"
+		Top="0"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoN2"
+		Left="2976"
+		Top="0"
+		Width="851"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoN3"
+		Left="3827"
+		Top="0"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoN4"
+		Left="4677"
+		Top="0"
+		Width="851"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoN5"
+		Left="5528"
+		Top="0"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoN6"
+		Left="6378"
+		Top="0"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoN7"
+		Left="7228"
+		Top="0"
+		Width="851"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoN8"
+		Left="8079"
+		Top="0"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoN9"
+		Left="8929"
+		Top="0"
+		Width="851"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoN10"
+		Left="9780"
+		Top="0"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoN11"
+		Left="10630"
+		Top="0"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoN12"
+		Left="11480"
+		Top="0"
+		Width="851"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoN13"
+		Left="12331"
+		Top="0"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoN14"
+		Left="13181"
+		Top="0"
+		Width="850"
+		Height="283"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoZ1"
+		Left="2126"
+		Top="283"
+		Width="850"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoZ2"
+		Left="2976"
+		Top="283"
+		Width="851"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoZ3"
+		Left="3827"
+		Top="283"
+		Width="850"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoZ4"
+		Left="4677"
+		Top="283"
+		Width="851"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoZ5"
+		Left="5528"
+		Top="283"
+		Width="850"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoZ6"
+		Left="6378"
+		Top="283"
+		Width="850"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoZ7"
+		Left="7228"
+		Top="283"
+		Width="851"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoZ8"
+		Left="8079"
+		Top="283"
+		Width="850"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoZ9"
+		Left="8929"
+		Top="283"
+		Width="851"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoZ10"
+		Left="9780"
+		Top="283"
+		Width="850"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoZ11"
+		Left="10630"
+		Top="283"
+		Width="850"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoZ12"
+		Left="11480"
+		Top="283"
+		Width="851"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoZ13"
+		Left="12331"
+		Top="283"
+		Width="850"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTShifutoZ14"
+		Left="13181"
+		Top="283"
+		Width="850"
+		Height="284"
+		ClassName="Normal"
+		Style="font-size: 8pt; vertical-align: middle; text-align: right; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	if rpt.hidTenpoFlg.text = "0" then
+		rpt.gfTenpoCd.visible = false
+		exit sub
+	end if
+	'ｼﾌﾄ人数設定
+	rpt.txtTShifutoN1.text = rpt.hidShifuto1.text
+	rpt.txtTShifutoN2.text = rpt.hidShifuto2.text
+	rpt.txtTShifutoN3.text = rpt.hidShifuto3.text
+	rpt.txtTShifutoN4.text = rpt.hidShifuto4.text
+	rpt.txtTShifutoN5.text = rpt.hidShifuto5.text
+	rpt.txtTShifutoN6.text = rpt.hidShifuto6.text
+	rpt.txtTShifutoN7.text = rpt.hidShifuto7.text
+	rpt.txtTShifutoN8.text = rpt.hidShifuto8.text
+	rpt.txtTShifutoN9.text = rpt.hidShifuto9.text
+	rpt.txtTShifutoN10.text = rpt.hidShifuto10.text
+	rpt.txtTShifutoN11.text = rpt.hidShifuto11.text
+	rpt.txtTShifutoN12.text = rpt.hidShifuto12.text
+	rpt.txtTShifutoN13.text = rpt.hidShifuto13.text
+	rpt.txtTShifutoN14.text = rpt.hidShifuto14.text
+	'部署ｼﾌﾄ人数計hiddenクリア
+	rpt.hidShifuto1.text = 0
+	rpt.hidShifuto2.text = 0
+	rpt.hidShifuto3.text = 0
+	rpt.hidShifuto4.text = 0
+	rpt.hidShifuto5.text = 0
+	rpt.hidShifuto6.text = 0
+	rpt.hidShifuto7.text = 0
+	rpt.hidShifuto8.text = 0
+	rpt.hidShifuto9.text = 0
+	rpt.hidShifuto10.text = 0
+	rpt.hidShifuto11.text = 0
+	rpt.hidShifuto12.text = 0
+	rpt.hidShifuto13.text = 0
+	rpt.hidShifuto14.text = 0
+	'ｼﾌﾄ時間設定
+	rpt.txtTShifutoZ1.text = FormatNumber(rpt.hidShifutoZ1.text, 2, true, false, TristateTrue) & "h"
+	rpt.txtTShifutoZ2.text = FormatNumber(rpt.hidShifutoZ2.text, 2, true, false, TristateTrue) & "h"
+	rpt.txtTShifutoZ3.text = FormatNumber(rpt.hidShifutoZ3.text, 2, true, false, TristateTrue) & "h"
+	rpt.txtTShifutoZ4.text = FormatNumber(rpt.hidShifutoZ4.text, 2, true, false, TristateTrue) & "h"
+	rpt.txtTShifutoZ5.text = FormatNumber(rpt.hidShifutoZ5.text, 2, true, false, TristateTrue) & "h"
+	rpt.txtTShifutoZ6.text = FormatNumber(rpt.hidShifutoZ6.text, 2, true, false, TristateTrue) & "h"
+	rpt.txtTShifutoZ7.text = FormatNumber(rpt.hidShifutoZ7.text, 2, true, false, TristateTrue) & "h"
+	rpt.txtTShifutoZ8.text = FormatNumber(rpt.hidShifutoZ8.text, 2, true, false, TristateTrue) & "h"
+	rpt.txtTShifutoZ9.text = FormatNumber(rpt.hidShifutoZ9.text, 2, true, false, TristateTrue) & "h"
+	rpt.txtTShifutoZ10.text = FormatNumber(rpt.hidShifutoZ10.text, 2, true, false, TristateTrue) & "h"
+	rpt.txtTShifutoZ11.text = FormatNumber(rpt.hidShifutoZ11.text, 2, true, false, TristateTrue) & "h"
+	rpt.txtTShifutoZ12.text = FormatNumber(rpt.hidShifutoZ12.text, 2, true, false, TristateTrue) & "h"
+	rpt.txtTShifutoZ13.text = FormatNumber(rpt.hidShifutoZ13.text, 2, true, false, TristateTrue) & "h"
+	rpt.txtTShifutoZ14.text = FormatNumber(rpt.hidShifutoZ14.text, 2, true, false, TristateTrue) & "h"
+	'部署ｼﾌﾄ人数計hiddenクリア
+	rpt.hidShifutoZ1.text = 0
+	rpt.hidShifutoZ2.text = 0
+	rpt.hidShifutoZ3.text = 0
+	rpt.hidShifutoZ4.text = 0
+	rpt.hidShifutoZ5.text = 0
+	rpt.hidShifutoZ6.text = 0
+	rpt.hidShifutoZ7.text = 0
+	rpt.hidShifutoZ8.text = 0
+	rpt.hidShifutoZ9.text = 0
+	rpt.hidShifutoZ10.text = 0
+	rpt.hidShifutoZ11.text = 0
+	rpt.hidShifutoZ12.text = 0
+	rpt.hidShifutoZ13.text = 0
+	rpt.hidShifutoZ14.text = 0
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="PageFooter" Name="PageFooter"
+		Height="360"
+	>
+	</Section>
+</Sections>
+</ActiveReportsLayout>

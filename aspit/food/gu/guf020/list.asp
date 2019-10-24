@@ -1,0 +1,314 @@
+<%@ Language=VBScript %>
+<% Option Explicit %>
+
+<%
+'************************************************************************
+'*  ファイル名      : list.asp
+'*  版数            : 002
+'*  機能概要        : 売掛伝票概要情報を表示
+'*  備考            :
+'*  更新履歴        : 2000/01/26 Ver 001 版数を001とする  by 林田
+'*                  : 2003/03/21 Ver 002 精算仕入日表示対応  by toho大森
+'*                  : 2006/10/24 Ver 6.10.24 違算消込機能追加 by T.Yoshimura
+'*  　　　　　　    : 2011/09/20 Rev 11.9.20 金額非表示対応 by y.ikematsu
+'*  　　　　　　　  : 2019/05/27 Rev 19.5.27 No.18_015 軽減税率対応(s-57) by 石川
+'************************************************************************
+%>
+<%
+'************************************************************************
+' INCLUDE 
+'************************************************************************
+%>
+<!--#INCLUDE FILE="../../common/include.asp"-->
+<!--#INCLUDE FILE="../../common/putlog.asp"-->
+
+<html>
+<head>
+<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
+<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
+<link rel="StyleSheet" type="text/css" href="<% = SELLING_STYLESHEET %>">
+<title>売掛明細照合</title>
+<script Language="JavaScript">
+<!--
+//ブラウザの戻るボタンを無効化
+	history.forward();
+-->
+</script>
+</head>
+
+<%
+'グローバル定数定義
+Const TABLE_WIDTH = "380px"
+Const COL1_WIDTH = "130px"
+Const COL2_WIDTH = "250px"  
+
+'グローバル変数定義
+Dim agstrKigyo			'企業コード
+Dim agstrTenpo			'店舗コード
+Dim agstrNouhinbi		'納品日
+Dim agstrShiirebi		'精算仕入日
+Dim agstrDenpyoNo		'伝票番号
+Dim agstrSaiKingaku		'差異金額
+Dim agstrUriagebi		'売上日
+Dim agstrKigyoNM		'企業名
+Dim agstrTenpoNM		'店舗名
+' --- add sta Rev 11.9.20 ---
+Dim apstrKingakuHyojiFlg '金額表示ﾌﾗｸﾞ
+' --- add end Rev 11.9.20 ---
+Dim agstrSaiZeinuki		'差異税抜金額
+Dim agstrSaiTax         '差異消費税
+
+	Dim agstrSql			'SQL文
+	Dim agblnResultFlg		'結果フラグ
+
+	Call asMain
+
+Sub asMain()
+'************************************************************************
+'*  関数名      : Sub asMain()
+'*  版数        : 001
+'*  機能概要    : メイン処理
+'*  引数        : 無し
+'*  戻り値      : 無し
+'*  備考        :
+'*  更新履歴    : 2001/04/13 Ver 001 版数を001とする  by 林田
+'*              : 2006/10/13 Ver 6.10.13 違算消込機能追加 by T.Yoshimura
+'*  　　　　　　: 2011/09/20 Rev 11.9.20 金額非表示対応 by y.ikematsu
+'*  　　　　　　: 2019/05/27 Rev 19.5.27 No.18_015 軽減税率対応(s-57) by 石川
+'************************************************************************
+Dim xSql
+	
+	'@@@@@@@@@@@@@@@@@@@@@@@@@@ １．セッションチェック
+	If Not cfSessionChk Then Exit Sub
+	
+	'@@@@@@@@@@@@@@@@@@@@@@@@@@ ２．Request変数取得
+	agstrKigyo = Request("KigyoCD")
+	agstrTenpo = Request("TenpoCD")
+	agstrNouhinbi = Request("Nouhinbi")
+	agstrShiirebi = Request("Shiirebi")
+	If IsNull(agstrShiirebi) or Trim(agstrShiirebi)="" Then
+		agstrShiirebi="　"
+	End If
+	agstrDenpyoNo = Request("DenpyoNo")
+	agstrSaiKingaku = Request("SaiKingaku")
+	agstrUriagebi = Request("Uriagebi")
+	If IsNull(agstrUriagebi) or Trim(agstrUriagebi)="" Then
+		agstrUriagebi="　"
+	End If
+' --- add sta Rev 11.9.20 ---
+	apstrKingakuHyojiFlg = Request("KingakuHyoji")
+' --- add end Rev 11.9.20 ---
+    agstrSaiZeinuki = Request("hdnSaiZeinuki")
+    agstrSaiTax = Request("hdnSaiTax")
+    	
+	'@@@@@@@@@@@@@@@@@@@@@@@@@@ ３．企業名取得
+	xSql = "SELECT 企業略称 FROM M_企業"
+	xSql = xSql & " WHERE 企業CD=" & CLng(agstrKigyo)
+	'検索データの取得
+	'Response.Write vbCRLF & "<textarea name=""debug"" cols=""60"" rows=""8"">" & xSql & "</textarea>"
+	'Response.End
+	Select Case cfGetSearchData(xSql,agstrKigyoNM,True)
+	Case SQL_DATA_NONE
+		'データ無し処理
+		Call asErrorHTML(1)
+		Exit Sub
+	Case SQL_NG
+		Call csOutputLogTxt(err.number, "asMain(list.asp):" & err.Description & "【SQL】" & xSql , "Error", "GUF020")
+		Call asErrorHTML(99)
+		Exit Sub
+	End Select
+	
+	'@@@@@@@@@@@@@@@@@@@@@@@@@@ ４．店舗名取得
+	xSql = "SELECT 店舗名称 FROM M_店舗"
+	xSql = xSql & " WHERE 企業CD=" & Clng(agstrKigyo)
+	xSql = xSql & " AND 店舗CD=" & Clng(agstrTenpo)
+	'検索データの取得
+	'Response.Write vbCRLF & "<textarea name=""debug"" cols=""60"" rows=""8"">" & xSql & "</textarea>"
+	'Response.End
+	Select Case cfGetSearchData(xSql,agstrTenpoNM,True)
+	Case SQL_DATA_NONE
+		'データ無し処理
+		Call asErrorHTML(2)
+		Exit Sub
+	Case SQL_NG
+		Call csOutputLogTxt(err.number, "asMain(list.asp):" & err.Description & "【SQL】" & xSql , "Error", "GUF020")
+		Call asErrorHTML(99)
+		Exit Sub
+	End Select
+	
+	'@@@@@@@@@@@@@@@@@@@@@@@@@@ ９９９．画面出力
+	Call asCreate_HTML
+	
+End Sub
+
+
+Sub asCreate_HTML()
+'************************************************************************
+'*  関数名      : asCreate_HTML()
+'*  版数        : 001
+'*  機能概要    : 画面表示HTML
+'*  引数        : 無し
+'*  戻り値      : 無し
+'*  備考        :
+'*  更新履歴    : 2006/10/24 Ver 6.10.24 違算消込機能追加 by T.Yoshimura
+'*  　　　　　　: 2011/09/20 Rev 11.9.20 金額非表示対応 by y.ikematsu
+'************************************************************************
+%>
+<body>
+	<table width="100%" height="100%">
+	<tr>
+		<td align="center">
+		<form action="meisai.asp" method="post" name="frmSearch" target="fraMeisai" onsubmit="return false">
+		<table width="<% = TABLE_WIDTH %>" BORDER="1" CELLSPACING="1" CELLPADDING="2"
+		 BORDERCOLOR="<% = PURCHASE_TABLE_BORDERCOLOR %>"
+		 BORDERCOLORDARK="<% = PURCHASE_TABLE_BORDERCOLORDARK %>"
+		 BORDERCOLORLIGHT="<% = PURCHASE_TABLE_BORDERCOLORLIGHT %>">
+		<!--企業名-->
+		<tr HEIGHT="20px">
+			<td WIDTH="<% = COL1_WIDTH %>" ALIGN="left" BGCOLOR="<% = SELLING_TABLE_TITLE %>">
+				<font color="white">企業名</font>
+			</td>
+			<td WIDTH="<% = COL2_WIDTH %>" ALIGN="left" BGCOLOR="<% = SELLING_TABLE_FIELD %>" NOWRAP>
+				<% =agstrKigyoNM %>
+			</td>
+		</tr>
+		<!--店舗名-->
+		<tr HEIGHT="20px">
+			<td WIDTH="<% = COL1_WIDTH %>" ALIGN="left" BGCOLOR="<% = SELLING_TABLE_TITLE %>">
+				<font color="white">店舗名</font>
+			</td>
+			<td WIDTH="<% = COL2_WIDTH %>" ALIGN="left" BGCOLOR="<% = SELLING_TABLE_FIELD %>" NOWRAP>
+				<% =agstrTenpoNM %>
+			</td>
+		</tr>
+		<!--納品日-->
+		<tr HEIGHT="20px">
+			<td WIDTH="<% = COL1_WIDTH %>" ALIGN="left" BGCOLOR="<% = SELLING_TABLE_TITLE %>">
+				<font color="white">出荷日</font>
+			</td>
+			<td WIDTH="<% = COL2_WIDTH %>" ALIGN="left" BGCOLOR="<% = SELLING_TABLE_FIELD %>" NOWRAP>
+				<% =agstrNouhinbi %>
+			</td>
+		</tr>
+		<!--精算仕入日-->
+		<tr HEIGHT="20px">
+			<td WIDTH="<% = COL1_WIDTH %>" ALIGN="left" BGCOLOR="<% = SELLING_TABLE_TITLE %>">
+				<font color="white">精算仕入日</font>
+			</td>
+			<td WIDTH="<% = COL2_WIDTH %>" ALIGN="left" BGCOLOR="<% = SELLING_TABLE_FIELD %>" NOWRAP>
+				<% =agstrShiirebi %>
+			</td>
+		</tr>
+		<!--売上日-->
+		<tr HEIGHT="20px">
+			<td WIDTH="<% = COL1_WIDTH %>" ALIGN="left" BGCOLOR="<% = SELLING_TABLE_TITLE %>">
+				<font color="white">売上日</font>
+			</td>
+			<td WIDTH="<% = COL2_WIDTH %>" ALIGN="left" BGCOLOR="<% = SELLING_TABLE_FIELD %>" NOWRAP>
+				<% =agstrUriagebi %>
+			</td>
+		</tr>
+		<!--伝票番号-->
+		<tr HEIGHT="20px">
+			<td WIDTH="<% = COL1_WIDTH %>" ALIGN="left" BGCOLOR="<% = SELLING_TABLE_TITLE %>">
+				<font color="white">伝票番号</font>
+			</td>
+			<td WIDTH="<% = COL2_WIDTH %>" ALIGN="left" BGCOLOR="<% = SELLING_TABLE_FIELD %>" NOWRAP>
+				<% =CLng(agstrDenpyoNo) %>
+			</td>
+		</tr>
+        <% If cint(Request("hdnOldFlg")) = 1 then %>
+		    <!--差異金額-->
+		    <tr HEIGHT="20px">
+			    <td WIDTH="<% = COL1_WIDTH %>" ALIGN="left" BGCOLOR="<% = SELLING_TABLE_TITLE %>">
+				    <font color="white">差異金額（円）</font>
+			    </td>
+			    <td WIDTH="<% = COL2_WIDTH %>" ALIGN="left" BGCOLOR="<% = SELLING_TABLE_FIELD %>" NOWRAP>
+			    <% ' --- upd sta Rev 11.9.20 --- %>
+			        <%' =FormatNumber(CLng(agstrSaiKingaku),0) %>
+    <%			    If apstrKingakuHyojiFlg = "1" Then %> 
+					    &nbsp;
+    <%				Else
+					    Response.Write FormatNumber(CLng(agstrSaiKingaku),0)
+			        End If		
+			    ' --- upd end Rev 11.9.20 --- %>
+			    </td>
+		    </tr>
+        <% Else %>
+		    <!--差異税抜金額-->
+		    <tr HEIGHT="20px">
+			    <td WIDTH="<% = COL1_WIDTH %>" ALIGN="left" BGCOLOR="<% = SELLING_TABLE_TITLE %>">
+				    <font color="white">差異税抜金額（円）</font>
+			    </td>
+			    <td WIDTH="<% = COL2_WIDTH %>" ALIGN="left" BGCOLOR="<% = SELLING_TABLE_FIELD %>" NOWRAP>
+				    <% =FormatNumber(Clng(agstrSaiZeinuki),0) %>
+			    </td>
+		    </tr>
+		    <!--差異消費税-->
+		    <tr HEIGHT="20px">
+			    <td WIDTH="<% = COL1_WIDTH %>" ALIGN="left" BGCOLOR="<% = SELLING_TABLE_TITLE %>">
+				    <font color="white">差異消費税（円）</font>
+			    </td>
+			    <td WIDTH="<% = COL2_WIDTH %>" ALIGN="left" BGCOLOR="<% = SELLING_TABLE_FIELD %>" NOWRAP>
+				    <% =FormatNumber(Clng(agstrSaiTax),0) %>
+			    </td>
+		    </tr>
+        <% End If %>
+
+		</table>
+		</form>
+		</td>
+	</tr>
+	</table>
+</body>
+</html>
+<%
+End Sub
+
+
+Sub asErrorHTML(apintMsgCd)
+'************************************************************************
+'*  関数名      : asErrorHTML()
+'*  版数        : 001
+'*  機能概要    : エラーHTML文作成
+'*  引数        : apintMsgCd:メッセージCD
+'*  戻り値      : 無し
+'*  備考        :
+'*  更新履歴    : 2000/01/24 Ver 001 版数を001とする  by 林田
+'*              : 2006/10/24 Ver 6.10.24 違算消込機能追加 by T.Yoshimura
+'************************************************************************
+Dim xMsg
+	Select Case apintMsgCd
+	Case 1
+		xMsg = "企業マスタにデータがありませんでした"
+	Case 2
+		xMsg = "店舗マスタにデータがありませんでした"
+	Case Else
+		'xMsg = "処理がタイムアウトになりました<br>時間をおいて再度実行してください"
+		xMsg = "データベースエラー<br>(管理者に問い合わせてください)"
+	End Select
+%>
+	<script Language="JavaScript">
+	<!--
+	function GotoError()
+	{
+		parent.location.href="data_none.asp?xMsg=<% =xMsg %>";
+	}
+	-->
+	</script>
+	<body onload="GotoError();">
+	<center>
+		<table BORDER="0" CELLSPACING="0" CELLPADDING="0" align="center" height="100%" width="100%">
+		<tr align="center">
+			<td NOWRAP align="center">
+				<font color="red"><strong><% =xMsg %><strong></font>
+			</td>
+		</tr>
+		</table>
+	</center>
+	</body>
+</html>
+<%
+End Sub
+%>
+

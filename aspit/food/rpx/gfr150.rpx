@@ -1,0 +1,630 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ActiveReportsLayout 
+	GUIDLIB="{516CA878-5ACA-4609-8634-60D987942C06}" GUIDREP="{2EE5FF89-417E-4C84-94C6-658E7FAF3790}" 
+	LICENSE="1000020061DE9B3D01F1D011A8E100A0C90F29FC30007900790074007400680078006900750069006F0071007200650064007400660068006700640072003400
+		7400660000003B7FD2001B26564594C48DAC4C674BED30006400790033007400680078006900750069006F007100720034003500320066006800670064007200
+		3400740066000000"
+	PrintWidth="14760"
+	DocumentName="ActiveReportsﾄﾞｷｭﾒﾝﾄ"
+	ScriptLang="VBScript"
+>
+<Watermark
+		>
+</Watermark>
+<Script>
+<![CDATA[Sub OnReportStart
+	rpt.PrintWidth = rpt.Printer.PaperWidth - (rpt.PageSettings.LeftMargin + rpt.PageSettings.RightMargin)
+
+End Sub]]></Script>
+<PageSettings	LeftMargin="1300"
+	RightMargin="500"
+	TopMargin="1000"
+	BottomMargin="500"
+	PaperSize="9"
+	PaperWidth="11911"
+	PaperHeight="16843"
+	Orientation="2"
+>
+</PageSettings>
+<StyleSheet>
+	<Style Name="Normal"
+	Value="font-family: ＭＳ Ｐゴシック; font-style: normal; font-variant: inherit; font-weight: normal; font-size: 10pt; font-size-adjust: inherit; font-stretch: inherit; color: rgb(0,0,0); background-color: rgb(255,255,255); background-image: inherit; background-repeat: inherit; background-attachment: inherit; background-x-position: inherit; background-y-position: inherit; opacity: inherit; word-spacing: inherit; letter-spacing: inherit; text-decoration: none; vertical-align: inherit; text-transform: inherit; text-align: inherit; text-indent: inherit; unicode-bidi: inherit; line-height: inherit; white-space: inherit; ddo-can-grow: inherit; ddo-can-shrink: inherit; ddo-char-set: 128; "
+	/>
+	<Style Name="Heading1"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 16pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading2"
+	Value="font-family: Times New Roman; font-style: italic; font-variant: inherit; font-weight: bold; font-size: 14pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading3"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 13pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading4"
+	/>
+</StyleSheet>
+<Sections>
+	<Section Type="PageHeader" Name="PageHeader"
+		Height="615"
+		KeepTogether="-1"
+		CanShrink="1"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="lblPageHeader1"
+		Left="0"
+		Top="0"
+		Width="14457"
+		Height="425"
+		Caption="小口現金支出一覧表"
+		ClassName="Normal"
+		Style="font-size: 18pt; font-style: italic; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblPrintDateTime"
+		Left="10630"
+		Top="0"
+		Width="3827"
+		Height="283"
+		Caption="lblPrintDateTime"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghTenpo"
+		Height="1500"
+		DataField="店舗CD"
+		RepeatStyle="4"
+		NewPage="1"
+		KeepTogether="-1"
+		CanShrink="1"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="lblTenpoCd"
+		Left="0"
+		Top="300"
+		Width="1200"
+		Height="300"
+		Caption="店舗名　： "
+		Multiline="0"
+		ClassName="Normal"
+		Style="vertical-align: middle; font-size: 10pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldghTenpoCD"
+		DataField="店舗CD"
+		Left="1200"
+		Top="300"
+		Width="992"
+		Height="300"
+		Text="9999"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 10pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKigyoH"
+		Left="0"
+		Top="0"
+		Width="1200"
+		Height="300"
+		Caption="企業名　： "
+		Multiline="0"
+		ClassName="Normal"
+		Style="vertical-align: middle; font-size: 10pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKigyoCd"
+		DataField="企業CD"
+		Left="1200"
+		Top="0"
+		Width="992"
+		Height="300"
+		Text="99999999"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 10pt; ddo-char-set: 1; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKigyoNm"
+		DataField="企業名称"
+		Left="2200"
+		Top="0"
+		Width="8000"
+		Height="300"
+		Text="ＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮ"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 10pt; ddo-char-set: 1; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldghTenpoNm"
+		DataField="店舗名称"
+		Left="2200"
+		Top="300"
+		Width="8000"
+		Height="300"
+		Text="ＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮ"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 10pt; ddo-char-set: 1; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblTaisyobi"
+		Left="0"
+		Top="600"
+		Width="1200"
+		Height="300"
+		Caption="対象期間　： "
+		Multiline="0"
+		ClassName="Normal"
+		Style="vertical-align: middle; font-size: 10pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldTaisyobi"
+		DataField="対象期間"
+		Left="1200"
+		Top="600"
+		Width="9000"
+		Height="300"
+		Text="ＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮ"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 10pt; ddo-char-set: 1; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblDate"
+		Left="0"
+		Top="1200"
+		Width="1500"
+		Height="283"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="購入日"
+		ClassName="Normal"
+		Style="font-size: 10pt; ddo-char-set: 1; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKamoku"
+		Left="1500"
+		Top="1200"
+		Width="5000"
+		Height="283"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="科目名"
+		ClassName="Normal"
+		Style="font-size: 10pt; ddo-char-set: 1; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblHinmoku"
+		Left="6500"
+		Top="1200"
+		Width="6000"
+		Height="283"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		Caption="品目"
+		ClassName="Normal"
+		Style="font-size: 10pt; ddo-char-set: 1; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKingaku"
+		Left="12500"
+		Top="1200"
+		Width="2000"
+		Height="283"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderRightStyle="1"
+		BorderRightColor="0"
+		Caption="購入金額"
+		ClassName="Normal"
+		Style="font-size: 10pt; ddo-char-set: 1; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidMeisaiFlg"
+		DataField="明細出力"
+		Left="12500"
+		Top="567"
+		Width="1984"
+		Height="283"
+		Visible="0"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderRightStyle="1"
+		BorderRightColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="hidMeisaiFlg"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 10pt; text-align: center; vertical-align: middle; background-color: rgb(255,192,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label1"
+		Left="0"
+		Top="1483"
+		Width="14500"
+		Height="22"
+		BorderTopStyle="1"
+		BorderTopColor="0"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderRightStyle="1"
+		BorderRightColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		ClassName="Normal"
+		Style="font-size: 10pt; ddo-char-set: 1; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+
+if cint(rpt.hidMeisaiFlg.text) = 0 then
+	rpt.lblKamoku.width = 11000
+	rpt.lblHinmoku.visible=false
+
+end if
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghKamoku"
+		Height="285"
+		UnderlayNext="-1"
+		DataField="科目CD"
+		RepeatStyle="4"
+		ColumnLayout="0"
+		KeepTogether="-1"
+		CanShrink="1"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="Field5"
+		DataField="科目名称"
+		Left="1500"
+		Top="0"
+		Width="5000"
+		Height="280"
+		Text="ＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮ"
+		Multiline="0"
+		CanGrow="0"
+		ClassName="Normal"
+		Style="font-size: 10pt; text-align: left; vertical-align: middle; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghDate"
+		Height="285"
+		UnderlayNext="-1"
+		DataField="年月日"
+		RepeatStyle="4"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="Field4"
+		DataField="年月日"
+		Left="0"
+		Top="0"
+		Width="1500"
+		Height="280"
+		Text="9999/99/99"
+		ClassName="Normal"
+		Style="font-size: 10pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="Detail" Name="Detail"
+		Height="285"
+		KeepTogether="-1"
+		CanShrink="1"
+	>
+		<Control 
+		Type="AR.DataControl"
+		Name="AdoConn"
+		Left="1245"
+		Top="376"
+		Width="484"
+		Height="472"
+		Visible="0"
+		LockType="1"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldDate"
+		Left="0"
+		Top="0"
+		Width="1500"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		ClassName="Normal"
+		Style="font-size: 10pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKamoku"
+		Left="1500"
+		Top="0"
+		Width="5000"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Multiline="0"
+		CanGrow="0"
+		ClassName="Normal"
+		Style="font-size: 10pt; text-align: left; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKingaku"
+		DataField="購入金額"
+		Left="12500"
+		Top="0"
+		Width="2000"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderRightStyle="1"
+		BorderRightColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="99,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 10pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldHinmoku"
+		DataField="品目"
+		Left="6500"
+		Top="0"
+		Width="6000"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="ＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮ"
+		Multiline="0"
+		CanGrow="0"
+		ClassName="Normal"
+		Style="font-size: 10pt; text-align: left; vertical-align: middle; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+
+
+Sub OnFormat
+
+if cint(rpt.hidMeisaiFlg.text) = 0 then
+	rpt.fldKamoku.width = 11000
+	rpt.fldHinmoku.visible=false
+end if 
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfDate"
+		Height="0"
+	>
+	</Section>
+	<Section Type="GroupFooter" Name="gfKamoku"
+		Height="285"
+		ColumnLayout="0"
+		KeepTogether="-1"
+		CanShrink="1"
+	>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpKamoku"
+		Left="0"
+		Top="0"
+		Width="14500"
+		Height="283"
+		BackStyle="1"
+		BackColor="14737632"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKamokuKei"
+		Left="0"
+		Top="0"
+		Width="12500"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Caption="科目計"
+		ClassName="Normal"
+		Style="font-size: 10pt; ddo-char-set: 1; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldKamokuKei"
+		DataField="購入金額"
+		Left="12500"
+		Top="0"
+		Width="2000"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderRightStyle="1"
+		BorderRightColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="99,999,999"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghKamoku"
+		ClassName="Normal"
+		Style="font-size: 10pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+<Script>
+<![CDATA[Sub OnFormat
+
+
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfTenpo"
+		Height="285"
+		KeepTogether="-1"
+		CanShrink="1"
+	>
+		<Control 
+		Type="AR.Shape"
+		Name="ShpTenpo"
+		Left="0"
+		Top="0"
+		Width="14500"
+		Height="283"
+		BackStyle="1"
+		BackColor="12632256"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldTenpoKei"
+		DataField="購入金額"
+		Left="12500"
+		Top="0"
+		Width="2000"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderRightStyle="1"
+		BorderRightColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Text="99,999,999"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghTenpo"
+		ClassName="Normal"
+		Style="font-size: 10pt; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblTenpoKei"
+		Left="0"
+		Top="0"
+		Width="12500"
+		Height="280"
+		BorderLeftStyle="1"
+		BorderLeftColor="0"
+		BorderBottomStyle="1"
+		BorderBottomColor="0"
+		Caption="店舗計"
+		ClassName="Normal"
+		Style="font-size: 10pt; ddo-char-set: 1; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+if cint(rpt.hidMeisaiFlg.text) = 0 then
+	rpt.lblKamoku.width = 11000
+	rpt.lblHinmoku.visible=false
+
+end if
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="PageFooter" Name="PageFooter"
+		Height="390"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+</Sections>
+</ActiveReportsLayout>

@@ -1,0 +1,14 @@
+<div style="width:600px;>
+	<input type="hidden" class="LayerHeight" value="120">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+	<div class="divTitleBox1">
+		<div class="divTitleBox2">
+			<div class="divTitleBox3">「予測期間」の説明</div>
+		</div>
+	</div>
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+	    対象期間の売上を予測するために使用する売上実績のあった期間です。</br>
+        予測期間の売上実績、売上予算を元に計算した値が曜日別達成率の初期値として表示されます。</br>
+		※曜日別達成率：（期間内の対象曜日の売上実績の合計）÷（期間内の対象曜日の売上予算の合計）
+	</div>
+</div>

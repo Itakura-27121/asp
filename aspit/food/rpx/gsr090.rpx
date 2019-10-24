@@ -1,0 +1,1008 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ActiveReportsLayout 
+	GUIDLIB="{43820671-D2D1-4257-B684-ED4AD8612611}" GUIDREP="{A5097519-316E-46B4-A173-BE890BEFB717}" 
+	LICENSE="1000020061DE9B3D01F1D011A8E100A0C90F29FC30007900790074007400680078006900750069006F0071007200650064007400660068006700640072003400
+		7400660000003B7FD2001B26564594C48DAC4C674BED30006400790033007400680078006900750069006F007100720034003500320066006800670064007200
+		3400740066000000"
+	PrintWidth="14835"
+	DocumentName="ActiveReportsﾄﾞｷｭﾒﾝﾄ"
+	ScriptLang="VBScript"
+>
+<Watermark
+		>
+</Watermark>
+<Script>
+<![CDATA[
+Sub OnReportStart
+    rpt.PrintWidth = rpt.Printer.PaperWidth - (rpt.PageSettings.LeftMargin + rpt.PageSettings.RightMargin)
+End Sub
+]]></Script>
+<PageSettings	LeftMargin="1000"
+	RightMargin="1000"
+	TopMargin="1000"
+	BottomMargin="1000"
+	PaperSize="9"
+	PaperWidth="11911"
+	PaperHeight="16843"
+	Orientation="2"
+>
+</PageSettings>
+<StyleSheet>
+	<Style Name="Normal"
+	Value="font-family: ＭＳ Ｐゴシック; font-style: normal; font-variant: inherit; font-weight: normal; font-size: 10pt; font-size-adjust: inherit; font-stretch: inherit; color: rgb(0,0,0); background-color: rgb(255,255,255); background-image: inherit; background-repeat: inherit; background-attachment: inherit; background-x-position: inherit; background-y-position: inherit; opacity: inherit; word-spacing: inherit; letter-spacing: inherit; text-decoration: none; vertical-align: inherit; text-transform: inherit; text-align: inherit; text-indent: inherit; unicode-bidi: inherit; line-height: inherit; white-space: inherit; ddo-can-grow: inherit; ddo-can-shrink: inherit; ddo-char-set: 128; "
+	/>
+	<Style Name="Heading1"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 16pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading2"
+	Value="font-family: Times New Roman; font-style: italic; font-variant: inherit; font-weight: bold; font-size: 14pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading3"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 13pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading4"
+	/>
+</StyleSheet>
+<Sections>
+	<Section Type="ReportHeader" Name="ReportHeader"
+		Height="0"
+		KeepTogether="-1"
+	>
+	</Section>
+	<Section Type="PageHeader" Name="PageHeader"
+		Height="930"
+		BackStyle="1"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="lblPrintDateTime"
+		Left="11250"
+		Top="600"
+		Width="3555"
+		Height="285"
+		Caption="lblPrintDateTime"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="phLabel01Title"
+		Left="0"
+		Top="0"
+		Width="15180"
+		Height="495"
+		Caption="食材別仕入表(店舗単位)"
+		ClassName="Normal"
+		Style="font-size: 18pt; font-style: italic; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="phLabel02Kikan"
+		Left="20"
+		Top="670"
+		Width="800"
+		Height="200"
+		Caption="期　間"
+		ClassName="Normal"
+		Style="font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="phLabel03Kikan"
+		Left="850"
+		Top="670"
+		Width="200"
+		Height="200"
+		Caption="："
+		ClassName="Normal"
+		Style="font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="phField01Kikan"
+		DataField="期間"
+		Left="1080"
+		Top="670"
+		Width="6570"
+		Height="200"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="phField02hidDaibunruiCd"
+		Left="0"
+		Top="0"
+		Width="1440"
+		Height="200"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="phField03hidDaibunruiNm"
+		Left="1440"
+		Top="0"
+		Width="1440"
+		Height="200"
+		Visible="0"
+		Text="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+	</Section>
+	<Section Type="GroupHeader" Name="ghKigyo"
+		Height="200"
+		DataField="FCジー企業CD"
+		GroupKeepTogether="1"
+		RepeatStyle="3"
+		NewPage="1"
+		KeepTogether="-1"
+		CanShrink="1"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="ghkLabel01ZeeKigyoNm"
+		Left="0"
+		Top="0"
+		Width="800"
+		Height="200"
+		Caption="企業名(E)"
+		ClassName="Normal"
+		Style="font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="ghkLabel02ZeeKigyoNm"
+		Left="850"
+		Top="0"
+		Width="200"
+		Height="200"
+		Caption="："
+		ClassName="Normal"
+		Style="font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="ghkField01ZeeKigyoCd"
+		DataField="FCジー企業CD"
+		Left="1080"
+		Top="0"
+		Width="900"
+		Height="200"
+		Text="99999999"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="ghkField02ZeeKigyoNm"
+		DataField="FCジー企業名称"
+		Left="2000"
+		Top="0"
+		Width="5490"
+		Height="200"
+		Text="企業名（E)"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+Dim xZeeKigyoCd
+    xZeeKigyoCd = rpt.ghkField01ZeeKigyoCd.Text
+    If xZeeKigyoCd = "0" or xZeeKigyoCd = "999999999" or xZeeKigyoCd = "" Then
+        rpt.ghkLabel01ZeeKigyoNm.Caption = ""
+        rpt.ghkLabel02ZeeKigyoNm.Caption = ""
+        rpt.ghkField01ZeeKigyoCd.Text = ""
+        rpt.ghkField02ZeeKigyoNm.Text = ""
+        rpt.ghkLabel01ZeeKigyoNm.Visible = False
+        rpt.ghkLabel02ZeeKigyoNm.Visible = False
+        rpt.ghkField01ZeeKigyoCd.Visible = False
+        rpt.ghkField02ZeeKigyoNm.Visible = False
+        rpt.ghKigyo.CanGrow = 1
+        rpt.ghKigyo.CanShrink = 1
+        rpt.ghKigyo.Height = 0
+    Else
+        rpt.ghkLabel01ZeeKigyoNm.Caption = "企業名(E)"
+        rpt.ghkLabel02ZeeKigyoNm.Caption = "："
+        rpt.ghkLabel01ZeeKigyoNm.Visible = True
+        rpt.ghkLabel02ZeeKigyoNm.Visible = True
+        rpt.ghkField01ZeeKigyoCd.Visible = True
+        rpt.ghkField02ZeeKigyoNm.Visible = True
+        rpt.ghKigyo.CanGrow = 1
+        rpt.ghKigyo.CanShrink = 1
+        rpt.ghKigyo.Height = 200
+    End If
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghChiku"
+		Height="240"
+		DataField="地区CD"
+		GroupKeepTogether="1"
+		RepeatStyle="3"
+		NewPage="1"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="ghcField01KbnNm"
+		DataField="出力区分"
+		Left="0"
+		Top="30"
+		Width="800"
+		Height="200"
+		Text="地区名"
+		Multiline="0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="ghcLabel01KbnNm"
+		Left="850"
+		Top="30"
+		Width="200"
+		Height="200"
+		Caption="："
+		ClassName="Normal"
+		Style="font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="ghcField02ChikuCd"
+		DataField="地区CD"
+		Left="1080"
+		Top="30"
+		Width="500"
+		Height="230"
+		Text="9999"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: left; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="ghcField03ChikuNm"
+		DataField="地区名"
+		Left="1600"
+		Top="30"
+		Width="5490"
+		Height="200"
+		Text="地区名"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+Dim xChikuCd
+    xChikuCd = CStr(rpt.ghcField02ChikuCd.Text)
+    If xChikuCd = "99999" or xChikuCd = "" Then
+        rpt.ghcField01KbnNm.Text = ""
+        rpt.ghcLabel01KbnNm.Caption = ""
+        rpt.ghcField02ChikuCd.Text = ""
+        rpt.ghcField03ChikuNm.Text = ""
+        rpt.ghcField01KbnNm.Visible = False
+        rpt.ghcLabel01KbnNm.Visible = False
+        rpt.ghcField02ChikuCd.Visible = False
+        rpt.ghcField03ChikuNm.Visible = False
+        'rpt.ghChiku.Height = 0
+    Else
+        rpt.ghcLabel01KbnNm.Caption = "："
+        rpt.ghcField01KbnNm.Visible = True
+        rpt.ghcLabel01KbnNm.Visible = True
+        rpt.ghcField02ChikuCd.Visible = True
+        rpt.ghcField03ChikuNm.Visible = True
+        'rpt.ghChiku.Height = 240
+    End If
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghTenpo"
+		Height="730"
+		DataField="BreakKey"
+		GroupKeepTogether="2"
+		RepeatStyle="4"
+		ColumnLayout="0"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Shape"
+		Name="ghtShape01"
+		Left="0"
+		Top="250"
+		Width="14805"
+		Height="480"
+		BackStyle="1"
+		BackColor="14737632"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="ghtLabel01TenpoNm"
+		Left="0"
+		Top="30"
+		Width="800"
+		Height="225"
+		Caption="店舗名"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="ghtLabel02TenpoNm"
+		Left="850"
+		Top="30"
+		Width="200"
+		Height="200"
+		Caption="："
+		ClassName="Normal"
+		Style="font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="ghtField01TenpoCd"
+		DataField="店舗CD"
+		Left="1080"
+		Top="30"
+		Width="500"
+		Height="200"
+		Text="9999"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: left; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="ghtField02TenpoNm"
+		DataField="店舗名"
+		Left="1600"
+		Top="30"
+		Width="4995"
+		Height="195"
+		Text="店舗名"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="ghtLabel02BumonNm"
+		Left="7560"
+		Top="30"
+		Width="1005"
+		Height="225"
+		Caption="部門名　："
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="ghtField03BumonCd"
+		DataField="部門CD"
+		Left="8580"
+		Top="30"
+		Width="500"
+		Height="195"
+		Text="9999"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: left; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="ghtField04BumonNm"
+		DataField="部門名"
+		Left="9100"
+		Top="30"
+		Width="5535"
+		Height="195"
+		Text="部門名"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="ghtLabel01ShiiresakiCd"
+		Left="0"
+		Top="280"
+		Width="1440"
+		Height="200"
+		Caption="仕入先コード"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="ghtLabel02ShiiresakiNm"
+		Left="1440"
+		Top="280"
+		Width="2265"
+		Height="200"
+		Caption="仕入先名称"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="ghtField01hidShiiresakiCd"
+		DataField="仕入先CD"
+		Left="3705"
+		Top="280"
+		Width="1440"
+		Height="200"
+		Visible="0"
+		Text="hid仕入先CD"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="ghtLabel03DaibunruiCd"
+		Left="0"
+		Top="510"
+		Width="1440"
+		Height="200"
+		Caption="分類コード"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="ghtLabel04DaibunruiNm"
+		Left="1440"
+		Top="510"
+		Width="2265"
+		Height="200"
+		Caption="分類名称"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="ghtLabel05SyokuzaiCd"
+		Left="3700"
+		Top="510"
+		Width="1640"
+		Height="200"
+		Caption="食材コード"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="ghtLabel06SyokuzaiNm"
+		Left="5340"
+		Top="510"
+		Width="4425"
+		Height="200"
+		Caption="食　材　名　称"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="ghtLabel07ShiireSuryo"
+		Left="9750"
+		Top="510"
+		Width="1600"
+		Height="200"
+		Caption="仕入数量"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="ghtLabel08ShiireKingaku"
+		Left="11360"
+		Top="510"
+		Width="1600"
+		Height="200"
+		Caption="仕入金額"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="ghtLabel09HeikinTanka"
+		Left="12965"
+		Top="510"
+		Width="1600"
+		Height="200"
+		Caption="平均単価"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="ghtLine01"
+		X1="0"
+		Y1="250"
+		X2="14800"
+		Y2="250"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="ghtLine02"
+		X1="0"
+		Y1="480"
+		X2="14800"
+		Y2="480"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="ghtLine03"
+		X1="0"
+		Y1="710"
+		X2="14800"
+		Y2="710"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+    If rpt.ghtField01hidShiiresakiCd.Text = "99999999" Then
+        rpt.ghtLabel01ShiiresakiCd.Caption = ""
+        rpt.ghtLabel02ShiiresakiNm.Caption = ""
+        rpt.ghtLabel01ShiiresakiCd.Visible = False
+        rpt.ghtLabel02ShiiresakiNm.Visible = False
+        rpt.ghtLine03.Visible = False
+        rpt.ghtShape01.Height = 250
+        rpt.ghtLabel03DaibunruiCd.Top = 280
+        rpt.ghtLabel04DaibunruiNm.Top = 280
+        rpt.ghtLabel05SyokuzaiCd.Top = 280
+        rpt.ghtLabel06SyokuzaiNm.Top = 280
+        rpt.ghtLabel07ShiireSuryo.Top = 280
+        rpt.ghtLabel08ShiireKingaku.Top = 280
+        rpt.ghtLabel09HeikinTanka.Top = 280
+        rpt.ghTenpo.Height = 500
+    End If
+End Sub
+Sub OnBeforePrint
+    If rpt.ghtField01TenpoCd.Text = "99999" or rpt.ghtField01TenpoCd.Text = "" Then
+        If rpt.ghtField02TenpoNm.Text = "総 合 計" Then
+            rpt.ghtLabel01TenpoNm.Caption = "総 合 計"
+        ElseIf rpt.ghtField02TenpoNm.Text = "企業合計" Then
+            rpt.ghtLabel01TenpoNm.Caption = "企業合計"
+        ElseIf rpt.ghtField02TenpoNm.Text = "地区合計" Then
+            rpt.ghtLabel01TenpoNm.Caption = "地区合計"
+        ElseIf rpt.ghtField02TenpoNm.Text = "業態合計" Then
+            rpt.ghtLabel01TenpoNm.Caption = "業態合計"
+        End If
+        rpt.ghtLabel02TenpoNm.Caption = ""
+        rpt.ghtField01TenpoCd.Text = ""
+        rpt.ghtField02TenpoNm.Text = ""
+    End If
+    If rpt.ghtField03BumonCd.Text = "99999" Then
+        rpt.ghtField03BumonCd.Text = ""
+        rpt.ghtLabel02BumonNm.Caption = ""
+        rpt.ghtField04BumonNm.Text = ""
+    ElseIf rpt.ghtField03BumonCd.Text = "0" Then
+        rpt.ghtField03BumonCd.Text = ""
+    End If
+End Sub
+Sub OnAfterPrint
+    rpt.ghtLabel02TenpoNm.Caption = "："
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghShiire"
+		Height="220"
+		DataField="仕入先CD"
+		GroupKeepTogether="2"
+		RepeatStyle="3"
+		ColumnLayout="0"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="ghsField01ShiiresakiCd"
+		DataField="仕入先CD"
+		Left="0"
+		Top="10"
+		Width="1440"
+		Height="200"
+		Text="仕入先CD"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="ghsField02ShiiresakiNm"
+		DataField="仕入先名"
+		Left="1440"
+		Top="10"
+		Width="2270"
+		Height="200"
+		Text="仕入先名"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+    If rpt.ghsField01ShiiresakiCd.Text = "99999999" Then
+        rpt.ghsField01ShiiresakiCd.Visible = False
+        rpt.ghsField02ShiiresakiNm.Visible = False
+        rpt.ghShiire.Visible = False
+        rpt.gfShiire.Visible = False
+        rpt.ghShiire.Height = 0
+        rpt.gfShiire.Height = 0
+    End If
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="Detail" Name="Detail"
+		Height="280"
+		BackStyle="1"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.DataControl"
+		Name="AdoConn"
+		Left="0"
+		Top="850"
+		Width="480"
+		Height="480"
+		Visible="0"
+		LockType="1"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="detField03DaibunruiCd"
+		DataField="大分類CD"
+		Left="0"
+		Top="30"
+		Width="1440"
+		Height="200"
+		Text="大分類CD"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="detField04DaibunruiNm"
+		DataField="大分類名"
+		Left="1440"
+		Top="30"
+		Width="2270"
+		Height="200"
+		Text="大分類名"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="detField05SyokuzaiCd"
+		DataField="企業食材CD"
+		Left="3700"
+		Top="30"
+		Width="1640"
+		Height="200"
+		Text="食材CD"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="detField06SyokuzaiNm"
+		DataField="食材名"
+		Left="5340"
+		Top="30"
+		Width="4395"
+		Height="200"
+		Text="食材名"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="detField07ShiireSuryo"
+		DataField="仕入数量"
+		Left="9750"
+		Top="30"
+		Width="1600"
+		Height="200"
+		Text="999,999,999"
+		OutputFormat="###,##0.000"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="detField08ShiireKingaku"
+		DataField="合計金額"
+		Left="11345"
+		Top="30"
+		Width="1600"
+		Height="200"
+		Text="999,999,999"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="detField09HeikinTanka"
+		Left="12920"
+		Top="30"
+		Width="1600"
+		Height="200"
+		Text="999,999.00"
+		OutputFormat="#,##0.00"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnBeforePrint
+    If (rpt.phField02hidDaibunruiCd.Text = rpt.detField03DaibunruiCd.Text) And (rpt.phField03hidDaibunruiNm.Text = rpt.detField04DaibunruiNm.Text) Then
+        rpt.detField03DaibunruiCd.Visible = False
+        rpt.detField04DaibunruiNm.Visible = False
+    Else
+        rpt.detField03DaibunruiCd.Visible = True
+        rpt.detField04DaibunruiNm.Visible = True
+    End If
+End Sub
+Sub OnFormat
+    If rpt.detField07ShiireSuryo.Text = 0 Then
+        rpt.detField09HeikinTanka.Text = 0
+    Else
+        rpt.detField09HeikinTanka.Text = _
+            FormatNumber(CCur(rpt.detField08ShiireKingaku.Text) / CCur(rpt.detField07ShiireSuryo.Text),2,vbTrue,vbFalse,vbTrue)
+    End If
+End Sub
+Sub OnAfterPrint
+    rpt.phField02hidDaibunruiCd.Text = rpt.detField03DaibunruiCd.Text
+    rpt.phField03hidDaibunruiNm.Text = rpt.detField04DaibunruiNm.Text
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfShiire"
+		Height="240"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="gfsLabel01TotalTitle"
+		Left="9750"
+		Top="20"
+		Width="1600"
+		Height="220"
+		Caption="仕入先合計"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="gfsField01GokeiKingaku"
+		DataField="合計金額"
+		Left="11345"
+		Top="15"
+		Width="1605"
+		Height="220"
+		Text="9,999,999,999"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghShiire"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="gfsLine01"
+		X1="0"
+		Y1="0"
+		X2="14800"
+		Y2="0"
+		>
+		</Control>
+	</Section>
+	<Section Type="GroupFooter" Name="gfTenpo"
+		Height="315"
+		BackColor="12648384"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="gftLabel01TotalTitle"
+		Left="9750"
+		Top="20"
+		Width="1600"
+		Height="220"
+		Caption="店舗合計"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="gftField01GokeiKingaku"
+		DataField="合計金額"
+		Left="11345"
+		Top="15"
+		Width="1605"
+		Height="220"
+		Text="9,999,999,999"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghTenpo"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="gftField02hidTenpoCd"
+		DataField="店舗CD"
+		Left="1080"
+		Top="15"
+		Width="500"
+		Height="200"
+		Visible="0"
+		Text="9999"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: left; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="gftField03hidTenpoNm"
+		DataField="店舗名"
+		Left="1600"
+		Top="15"
+		Width="4995"
+		Height="195"
+		Visible="0"
+		Text="店舗名"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="gftField04hidBumonCd"
+		DataField="部門CD"
+		Left="8580"
+		Top="15"
+		Width="500"
+		Height="195"
+		Visible="0"
+		Text="9999"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: left; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="gftLine01"
+		X1="0"
+		Y1="0"
+		X2="14800"
+		Y2="0"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnBeforePrint
+    If rpt.gftField02hidTenpoCd.Text = "99999" And rpt.gftField03hidTenpoNm.Text = "総 合 計" Then
+        rpt.gftLabel01TotalTitle.Caption = "総 合 計"
+    ElseIf rpt.gftField02hidTenpoCd.Text = "99999" And rpt.gftField03hidTenpoNm.Text = "企業合計" Then
+        rpt.gftLabel01TotalTitle.Caption = "企業合計"
+    ElseIf rpt.gftField02hidTenpoCd.Text = "99999" And rpt.gftField03hidTenpoNm.Text = "地区合計" Then
+        rpt.gftLabel01TotalTitle.Caption = "地区合計"
+    ElseIf rpt.gftField02hidTenpoCd.Text = "99999" And rpt.gftField03hidTenpoNm.Text = "業態合計" Then
+        rpt.gftLabel01TotalTitle.Caption = "業態合計"
+    ElseIf rpt.gftField02hidTenpoCd.Text <> "" Then
+        If rpt.gftField04hidBumonCd.Text = "99999" Then
+            rpt.gftLabel01TotalTitle.Caption = "店舗合計"
+        Else
+            rpt.gftLabel01TotalTitle.Caption = "部門合計"
+        End If
+    End If
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfChiku"
+		Height="0"
+	>
+		<Control 
+		Type="AR.SubReport"
+		Name="srptTikuTotal"
+		Left="0"
+		Top="0"
+		Width="14805"
+		Height="570"
+		Visible="0"
+		>
+		</Control>
+	</Section>
+	<Section Type="GroupFooter" Name="gfKigyo"
+		Height="0"
+	>
+	</Section>
+	<Section Type="PageFooter" Name="PageFooter"
+		Height="360"
+		BackStyle="1"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+    rpt.phField02hidDaibunruiCd.Text = ""
+    rpt.phField03hidDaibunruiNm.Text = ""
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="ReportFooter" Name="ReportFooter"
+		Height="0"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.SubReport"
+		Name="srptTotal"
+		Left="0"
+		Top="0"
+		Width="14800"
+		Height="465"
+		Visible="0"
+		>
+		</Control>
+	</Section>
+</Sections>
+</ActiveReportsLayout>

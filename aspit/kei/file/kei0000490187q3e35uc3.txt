@@ -1,0 +1,7 @@
+select A.* 
+from	 (select DISTINCT (SentouToukouNo) sentou 
+	from [dbo].[MST_JYU_Content] 
+	where ((ToukouHizuke between DATEADD(month,-1,getdate()) and 
+	getdate()))) B LEFT OUTER JOIN 
+	[dbo].[MST_JYU_Content] A on A.SentouToukouNO = B.sentou 
+order by SentouToukouNO DESC , Kaisou ASC 

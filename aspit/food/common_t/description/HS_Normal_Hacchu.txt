@@ -1,0 +1,12 @@
+<div style="width:500px;height:auto;">
+	<input type="hidden" class="LayerHeight" value="120">
+    <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+    <div class="divTitleBox1 divTitleBox1_th">
+        <div class="divTitleBox2 divTitleBox2_th">
+            <div class="divTitleBox3">「通常発注」の説明</div>
+        </div>
+    </div>
+    <div class="divDescriptionFrame" style="margin-top: 10px;">
+        通常の配送・締時間を設定します。
+    </div>
+</div>

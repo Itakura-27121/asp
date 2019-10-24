@@ -1,0 +1,585 @@
+body {
+	background: url(null) fixed;
+}
+
+div.divCommandLock {
+	background-color: white;
+	position: fixed;
+	top: 0px;
+	left: 0px;
+	margin-top:0px;
+	 
+	/* IEのposition:fixedを実現 */
+	position: expression('absolute');
+	top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+}
+
+div.divMain {
+	margin-bottom:40px;
+}
+div.divMeisaiMain {
+	margin-top:5px;
+	width:850px;
+}
+
+/***********************************************************************
+ レイヤー用CSS
+	idMeisaiTestLayer  : 明細テストレイヤー
+*/
+#idMeisaiTestLayer {
+	background-color:white;
+	width:550px;
+	height:auto;
+	padding: 20px 20px 20px 20px;
+	text-align:left;
+}
+
+/***********************************************************************
+ Ajax用CSS
+	imgAjaxWait           : AjaxWait画像
+	idAjaxWaitBlock       : Wait中操作のブロックレイヤー
+	idAjaxWaitBlockIFrame : Wait中操作のブロックレイヤー(IE用)
+
+*/
+
+#imgAjaxWait {
+	z-index:60;
+	position:absolute;
+	top:50%;
+	left:50%;
+	margin-top:-5px;
+	margin-left:-5px;
+	display:none;
+}
+#idAjaxWaitBlock {
+	z-index:50;
+	position:absolute;
+	top:0px; left:0px;
+	width:100%;
+	height:100%;
+	display:none;
+	background-color:black;
+	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
+	filter:alpha( opacity=0 );			/*IE7以前用*/
+	opacity:0;							/*IE以外用*/
+}
+#idAjaxWaitBlockIFrame {
+	z-index:50;
+	position:absolute;
+	top:0px; left:0px;
+	width:100%;
+	height:100%;
+	display:none;
+	background-color:black;
+	-ms-filter:'alpha( opacity=40 )';	/*IE8以降用*/
+	filter:alpha( opacity=40 );			/*IE7以前用*/
+	opacity:0.4;						/*IE以外用*/
+}
+
+
+/***********************************************************************
+ その他
+
+*/
+
+.CommandBackgroundIFrame {
+	z-index:10;
+	position: fixed;
+	top:0px; left:0px;
+	width:800px;
+	height:87px;
+	display:block;
+	background-color:black;
+	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
+	filter:alpha( opacity=0 );			/*IE7以前用*/
+	opacity:0;							/*IE以外用*/
+	/* IEのposition:fixedを実現 */
+	position: expression('absolute');
+	top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+	left: expression((documentElement.scrollLeft || document.body.scrollLeft) + 'px');
+}
+
+select.MultipleSelectBox {
+	width:300px;
+}
+
+.MultipleSelectSearchButton {
+	width:20px;
+	height:20px;
+}
+
+img.ShohinImage {
+	width:60px;
+	height:60px;
+}
+
+img.CommandButton {
+	display:none;
+}
+
+select {
+	vertical-align: middle;
+}
+img.imgCalender {
+	vertical-align: middle;
+}
+
+/*                                   */
+
+.button
+{
+	cursor: pointer;
+
+}
+/* 注意書き（赤文字） */
+.Attention
+{
+    color:Red;    
+}
+
+/* カレンダーの情報説明部の文字色 */
+
+/* 臨時休日設定 */
+.RinjiHoliday
+{
+    color:#F20000;
+}
+
+/* 臨時配送設定 */
+.RinjiHaiso
+{
+    color:#00b1bb;
+}
+
+/* 臨時締時間設定 */
+.RinjiShimejikan
+{
+    color:#00ff00;
+}
+
+/* 祝日 */
+.PublicHoliday
+{
+    color:#fa8072;
+}
+
+/* カレンダー(6週間分)のspan要素 */
+
+/*カレンダー締時間*/
+.calSetClassS
+{
+    text-align:center;
+    background:#00FF00;
+    width:100%;
+    margin:0px;
+    padding:0px;
+    color:#ffffff;
+}
+
+/*カレンダー配送*/
+.calSetClassH
+{
+    text-align:center;
+    background:#00B1BB;
+    width:100%;
+    margin:0px;
+    padding:0px;
+    color:#ffffff;
+}
+
+/*カレンダー休日*/
+.calSetClassQ
+{
+    text-align:center;
+    background:#f20000;
+    width:100%;
+    margin:0px;
+    padding:0px;
+    color:#ffffff;
+}
+
+/*カレンダー締時間*/
+.calSetClassSColor
+{
+    background:#00FF00;
+    border: 1px #bbbbbb solid;
+}
+
+/*カレンダー配送*/
+.calSetClassHColor
+{
+    background:#00B1BB;
+    border: 1px #bbbbbb solid;
+}
+
+/*カレンダー休日*/
+.calSetClassQColor
+{
+    background:#f20000;
+    border: 1px #bbbbbb solid;
+}
+
+/*カレンダー締時間背景色*/
+.calS_Color
+{
+    background:#00FF00;
+}
+
+/*カレンダー追加配送背景色*/
+.calH_Color
+{
+    background:#00B1BB;
+}
+
+/*カレンダー休日背景色*/
+.calQ_Color
+{
+    background:#f20000;
+}
+
+/* カレンダー(6週間分)の横幅など(td) */
+.calTDClass
+{
+    width:110px;
+    margin:0px;
+    padding:0px;
+}
+
+/* 休日・追加配送・締時間 */
+
+.class_kensaku_N
+{
+    display:none;    
+}
+
+.class_kensaku_G
+{
+    /*background:gray;*/
+    display:inline;
+}
+
+.class_kensaku_K
+{
+    /*background:pink;*/
+    display:inline;
+}
+
+.class_kensaku_T
+{
+    /*background:skyblue;*/
+    display:inline;
+}
+
+.class_kensaku_S
+{
+    /*background:lightgreen;*/
+    display:inline;
+}
+
+.class_kensaku_None
+{
+    display:none;
+}
+
+
+
+/*テーブル背景*/
+.cell_field_Bisque
+{
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#ffe4c4, #ffb053);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffe4c4), to(#ffb053));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffe4c4,EndColorStr=#ffb053);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffe4c4,EndColorStr=#ffb053)";
+}
+
+
+.cell_field_choco
+{
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#d2691e, #ffb053);
+	background:-webkit-gradient(linear, left top, left bottom, from(#d2691e), to(#ffb053));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#d2691e,EndColorStr=#ffb053);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#d2691e,EndColorStr=#ffb053)";
+}
+
+.cell_field_Light_Yellow
+{
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#ffff99, #feff32);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffff99), to(#feff32));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffff99,EndColorStr=#feff32);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffff99,EndColorStr=#feff32)";
+}
+
+.cell_field_even {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#ffffdd, #ffff88);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffffdd), to(#ffff88));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffdd,EndColorStr=#ffff88);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffdd,EndColorStr=#ffff88)";
+}
+
+
+
+
+/*月－金曜日*/
+.cell_cal_header_paleblue 
+{
+    text-align:center;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#B0E0E6, #C8DFD4);
+	background:-webkit-gradient(linear, left top, left bottom, from(#B0E0E6), to(#C8DFD4));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#B0E0E6,EndColorStr=#C8DFD4);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#B0E0E6,EndColorStr=#C8DFD4)";
+}
+
+.cell_cal_field_paleblue 
+{
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:#ffffff;
+}
+
+.cell_cal_field_paleblue a{ color:#000000;}
+
+/*土曜日*/
+.cell_cal_header_blue 
+{
+    text-align:center;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#3366cc, #B0E0E6);
+	background:-webkit-gradient(linear, left top, left bottom, from(#3366cc), to(#B0E0E6));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#3366cc,EndColorStr=#B0E0E6);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#3366cc,EndColorStr=#B0E0E6)";
+}
+
+.cell_cal_field_blue 
+{
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:#7298b2;
+}
+
+.cell_cal_field_blue a{ color:#000000;}
+
+/*日曜日*/
+.cell_cal_header_red 
+{
+    text-align:center;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#FF0000, #EF454A);
+	background:-webkit-gradient(linear, left top, left bottom, from(#FF0000), to(#EF454A));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FF0000,EndColorStr=#EF454A);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FF0000,EndColorStr=#EF454A)";
+}
+
+.cell_cal_field_red 
+{
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:#FA8072;
+}
+
+.cell_cal_field_red a{ color:#000000;}
+
+#idDispCondition_s .settingDisp_table
+{
+    background: orange;
+    margin-bottom: 10px;
+    width: 970px; 
+    margin-left:0px;
+    border-collapse: collapse;
+    /*border: 2px orange solid;*/
+}
+
+.settingDisp_table
+{
+    background: orange;
+    margin-bottom: 10px;
+    width: 970px; 
+    margin-left:0px;
+    border-collapse: collapse;
+    /*border: 2px orange solid;*/
+}
+
+.settingDisp_table2
+{
+    margin-bottom: 10px;
+    width: 900px; 
+    margin-left:0px;
+    border:0px;
+    border-collapse: collapse;
+    /*border: 2px orange solid;*/
+}
+
+.divImageBox4
+{
+    border: 2px #bbbbbb solid;
+}
+
+.divImageBox4 table
+{
+    width:945px; 
+    margin-left:20px; 
+    margin-top:5px;
+}
+
+
+#idDispCondition_t table tr td
+{
+    border: 1px #bbbbbb solid;
+}
+
+#idDispCalender{}
+#idDispCalender table {
+    width: 840px;  
+    margin-top: 12px; 
+    margin-bottom: 30px;
+}
+
+#idDispSetting{}
+#idDispSetting table
+{
+ width: 840px; 
+}
+
+#idSet1
+{
+    width: 850px;
+    border: 3px #bbbbbb solid;
+    background:#ffffff;
+    display:none;
+
+}
+
+
+#idSet2
+{
+    width: 850px;
+    border: 3px #bbbbbb solid;
+    background:#ffffff;
+    display:none;
+
+}
+
+#idSet3
+{
+    width: 650px;
+    border: 3px #bbbbbb solid;
+    background:#ffffff;
+    display:none;
+
+}
+
+.kensakuMark
+{
+    background:green;
+}
+
+.kensakuMarkBase
+{
+    background:pink;
+}
+
+#idkensakuJuchuDateMark
+{
+    width:75px;
+    height:75px;
+    /*background:pink;*/ 
+}
+
+.cell_field_ZEN
+{
+    display:inline;
+    background:"#58FA58"
+}
+
+.cell_field_EI
+{
+    background:"#81F7F3"
+    /*
+    display:inline;
+    background:-moz-linear-gradient(#ffa500, #fab733);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffa500), to(#fab733));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffa500,EndColorStr=#fab733);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffa500,EndColorStr=#fab733)";
+    */
+}
+
+.cell_field_KI
+{
+    display:inline;
+    background:-moz-linear-gradient(#ffcb6b, #ffae19);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffcb6b), to(#ffae19));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffcb6b,EndColorStr=#ffae19);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffcb6b,EndColorStr=#ffae19)";
+}
+
+.cell_field_TE
+{
+    display:inline;
+    background:-moz-linear-gradient(#ffff7f, #ffff4c);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffff7f), to(#ffff4c9));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffff7f,EndColorStr=#ffff4c);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffff7f,EndColorStr=#ffff4c)";
+}
+
+.class_kensaku_N
+{
+    display:none;    
+}
+
+
+
+.exist_class
+{
+    display:block;
+}
+
+.none_class
+{
+    display:none;
+}
+
+.cell_header_Sun
+{
+    color: white;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#ff7f50, #bf0000);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ff7f50), to(#bf0000));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#bf0000);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#bf0000)";
+}
+
+.cell_header_Sat
+{
+    color: white;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#3366FF, #0039e5);
+	background:-webkit-gradient(linear, left top, left bottom, from(#3366FF), to(#0039e5));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#3366FF,EndColorStr=#0039e5);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#3366FF,EndColorStr=#0039e5)";
+}
+
+#idSettingAll table tr td
+{
+    height : 25px;    
+}
+
+.cell_RowSpan
+{
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	color: white;
+	vertical-align: middle;
+	border-left:solid 1px #bbbbb;
+	background-color:#ff4d4d;
+}

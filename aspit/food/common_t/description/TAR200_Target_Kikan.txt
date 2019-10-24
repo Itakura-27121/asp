@@ -1,0 +1,18 @@
+<div style="width:600px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1">
+		<div class="divTitleBox2">
+			<div class="divTitleBox3">
+				「対象期間」の説明
+			</div>
+		</div>
+	</div>
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		<div style="margin-bottom: 15px">
+			休前日集計を表示する場合、祝前日と金曜日のデータを集計して表示します。</br>
+		</div>
+		祝前日：祝日の前日を指します。</br>
+		休前日：祝前日と金曜日を指します。
+	</div>
+</div>

@@ -1,0 +1,631 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ActiveReportsLayout 
+	GUIDLIB="{43820671-D2D1-4257-B684-ED4AD8612611}" GUIDREP="{A5097519-316E-46B4-A173-BE890BEFB717}" 
+	LICENSE="1000020061DE9B3D01F1D011A8E100A0C90F29FC30007900790074007400680078006900750069006F0071007200650064007400660068006700640072003400
+		7400660000003B7FD2001B26564594C48DAC4C674BED30006400790033007400680078006900750069006F007100720034003500320066006800670064007200
+		3400740066000000"
+	PrintWidth="15795"
+	DocumentName="ActiveReportsﾄﾞｷｭﾒﾝﾄ"
+	ScriptLang="VBScript"
+>
+<Watermark
+		>
+</Watermark>
+<Script>
+<![CDATA[
+Sub OnReportStart
+	rpt.PrintWidth = rpt.Printer.PaperWidth - (rpt.PageSettings.LeftMargin + rpt.PageSettings.RightMargin)
+End Sub
+]]></Script>
+<PageSettings	LeftMargin="750"
+	RightMargin="200"
+	TopMargin="750"
+	BottomMargin="750"
+	PaperSize="9"
+	PaperWidth="11911"
+	PaperHeight="16843"
+	Orientation="2"
+>
+</PageSettings>
+<StyleSheet>
+	<Style Name="Normal"
+	Value="font-family: ＭＳ Ｐゴシック; font-style: normal; font-variant: inherit; font-weight: normal; font-size: 10pt; font-size-adjust: inherit; font-stretch: inherit; color: rgb(0,0,0); background-color: rgb(255,255,255); background-image: inherit; background-repeat: inherit; background-attachment: inherit; background-x-position: inherit; background-y-position: inherit; opacity: inherit; word-spacing: inherit; letter-spacing: inherit; text-decoration: none; vertical-align: inherit; text-transform: inherit; text-align: inherit; text-indent: inherit; unicode-bidi: inherit; line-height: inherit; white-space: inherit; ddo-can-grow: inherit; ddo-can-shrink: inherit; ddo-char-set: 128; "
+	/>
+	<Style Name="Heading1"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 16pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading2"
+	Value="font-family: Times New Roman; font-style: italic; font-variant: inherit; font-weight: bold; font-size: 14pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading3"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 13pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading4"
+	/>
+</StyleSheet>
+<Sections>
+	<Section Type="PageHeader" Name="PageHeader"
+		Height="1890"
+		BackStyle="1"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="lblPrintDateTime"
+		Left="11250"
+		Top="570"
+		Width="4395"
+		Height="285"
+		Caption="Label9"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label1"
+		Left="0"
+		Top="0"
+		Width="15675"
+		Height="495"
+		Caption="支払予定表"
+		ClassName="Normal"
+		Style="font-size: 18pt; font-style: italic; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label15"
+		Left="0"
+		Top="900"
+		Width="1230"
+		Height="285"
+		Caption="支払予定日："
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label16"
+		Left="0"
+		Top="1200"
+		Width="1230"
+		Height="285"
+		Caption="企業名　　　："
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt企業CD"
+		DataField="企業CD"
+		Left="1185"
+		Top="1200"
+		Width="855"
+		Height="270"
+		Text="99999999"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label23"
+		Left="0"
+		Top="1575"
+		Width="1100"
+		Height="285"
+		Caption="支払予定日"
+		ClassName="Normal"
+		Style="vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label24"
+		Left="1125"
+		Top="1575"
+		Width="1200"
+		Height="285"
+		Caption="支払先名"
+		ClassName="Normal"
+		Style="vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label26"
+		Left="4980"
+		Top="1575"
+		Width="855"
+		Height="285"
+		Caption="締日"
+		ClassName="Normal"
+		Style="vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label27"
+		Left="6150"
+		Top="1575"
+		Width="765"
+		Height="285"
+		Caption="支払"
+		ClassName="Normal"
+		Style="vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label28"
+		Left="6935"
+		Top="1575"
+		Width="1440"
+		Height="285"
+		Caption="仕入期間"
+		ClassName="Normal"
+		Style="vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label29"
+		Left="9420"
+		Top="1575"
+		Width="1300"
+		Height="285"
+		Caption="前期残高"
+		ClassName="Normal"
+		Style="text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label33"
+		Left="10695"
+		Top="1575"
+		Width="1300"
+		Height="285"
+		Caption="仕入金額"
+		ClassName="Normal"
+		Style="text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label34"
+		Left="13080"
+		Top="1575"
+		Width="1300"
+		Height="285"
+		Caption="支払金額"
+		ClassName="Normal"
+		Style="text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label35"
+		Left="11985"
+		Top="1575"
+		Width="1095"
+		Height="285"
+		Caption="消費税金額"
+		ClassName="Normal"
+		Style="text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label36"
+		Left="14355"
+		Top="1575"
+		Width="1300"
+		Height="285"
+		Caption="残高金額"
+		ClassName="Normal"
+		Style="text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line1"
+		X1="0"
+		Y1="1875"
+		X2="15660"
+		Y2="1875"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt企業名"
+		DataField="企業名"
+		Left="2115"
+		Top="1200"
+		Width="4725"
+		Height="270"
+		Text="99999999"
+		ClassName="Normal"
+		Style="text-align: left; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt対象期間"
+		DataField="対象期間"
+		Left="1245"
+		Top="900"
+		Width="5535"
+		Height="270"
+		ClassName="Normal"
+		Style="text-align: left; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="GroupHeader1"
+		Height="0"
+	>
+	</Section>
+	<Section Type="Detail" Name="Detail"
+		Height="285"
+		BackStyle="1"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="Label30"
+		Left="12105"
+		Top="1830"
+		Width="1440"
+		Height="285"
+		Caption="仕入金額"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label31"
+		Left="13695"
+		Top="1830"
+		Width="1440"
+		Height="285"
+		Caption="消費税金額"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label32"
+		Left="15255"
+		Top="1830"
+		Width="1440"
+		Height="285"
+		Caption="支払金額"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field6"
+		DataField="支払予定日"
+		Left="0"
+		Top="0"
+		Width="1100"
+		Height="270"
+		Text="支払予定日"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt支払先CD"
+		DataField="支払先CD"
+		Left="1125"
+		Top="0"
+		Width="900"
+		Height="270"
+		Text="支払先CD"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt支払先名"
+		DataField="支払先名"
+		Left="2040"
+		Top="0"
+		Width="2925"
+		Height="270"
+		Text="支払先名"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt締日"
+		DataField="締日"
+		Left="4980"
+		Top="0"
+		Width="1110"
+		Height="270"
+		Text="締日"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt支払方法"
+		DataField="支払方法"
+		Left="6150"
+		Top="0"
+		Width="765"
+		Height="270"
+		Text="支払方法"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt仕入期間"
+		DataField="仕入期間"
+		Left="6930"
+		Top="0"
+		Width="1110"
+		Height="270"
+		Text="仕入期間"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldZenki"
+		DataField="前期残高"
+		Left="9420"
+		Top="0"
+		Width="1300"
+		Height="270"
+		Text="9,999,999,999"
+		OutputFormat="###,###,##0"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSiire"
+		DataField="仕入金額"
+		Left="10695"
+		Top="0"
+		Width="1300"
+		Height="270"
+		Text="9,999,999,999"
+		OutputFormat="###,###,##0"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSyohizei"
+		DataField="消費税金額"
+		Left="11985"
+		Top="0"
+		Width="1095"
+		Height="270"
+		Text="99,999,999"
+		OutputFormat="###,###,##0"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldSiharai"
+		DataField="支払金額"
+		Left="13080"
+		Top="0"
+		Width="1300"
+		Height="270"
+		Text="9,999,999,999"
+		OutputFormat="###,###,##0"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fldZandaka"
+		DataField="残高金額"
+		Left="14385"
+		Top="0"
+		Width="1300"
+		Height="270"
+		Text="9,999,999,999"
+		OutputFormat="###,###,##0"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.DataControl"
+		Name="Adoconn"
+		Left="0"
+		Top="360"
+		Width="480"
+		Height="480"
+		Visible="0"
+		LockType="1"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field7"
+		DataField="締日"
+		Left="8280"
+		Top="0"
+		Width="1125"
+		Height="270"
+		Text="締日"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label37"
+		Left="8025"
+		Top="0"
+		Width="300"
+		Height="210"
+		Caption="～"
+		ClassName="Normal"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="GroupFooter1"
+		Height="375"
+	>
+		<Control 
+		Type="AR.Line"
+		Name="Line2"
+		X1="0"
+		Y1="0"
+		X2="15660"
+		Y2="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt前期残高合計"
+		DataField="前期残高"
+		Left="9420"
+		Top="45"
+		Width="1300"
+		Height="270"
+		Text="9,999,999,999"
+		OutputFormat="###,###,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="0"
+		SummaryGroup="GroupHeader1"
+		ClassName="Normal"
+		Style="text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt仕入金額合計"
+		DataField="仕入金額"
+		Left="10695"
+		Top="45"
+		Width="1300"
+		Height="270"
+		Text="9,999,999,999"
+		OutputFormat="###,###,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="GroupHeader1"
+		ClassName="Normal"
+		Style="text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt消費税金額合計"
+		DataField="消費税金額"
+		Left="11985"
+		Top="45"
+		Width="1095"
+		Height="270"
+		Text="99,999,999"
+		OutputFormat="###,###,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="GroupHeader1"
+		ClassName="Normal"
+		Style="text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt支払金額合計"
+		DataField="支払金額"
+		Left="13080"
+		Top="45"
+		Width="1300"
+		Height="270"
+		Text="9,999,999,999"
+		OutputFormat="###,###,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="GroupHeader1"
+		ClassName="Normal"
+		Style="text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt残高金額合計"
+		DataField="残高金額"
+		Left="14385"
+		Top="45"
+		Width="1300"
+		Height="270"
+		Text="9,999,999,999"
+		OutputFormat="###,###,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="GroupHeader1"
+		ClassName="Normal"
+		Style="text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label38"
+		Left="7305"
+		Top="45"
+		Width="1440"
+		Height="285"
+		Caption="合計"
+		ClassName="Normal"
+		Style="vertical-align: bottom; text-align: right; "
+		>
+		</Control>
+	</Section>
+	<Section Type="PageFooter" Name="PageFooter"
+		Height="360"
+		BackStyle="1"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+</Sections>
+</ActiveReportsLayout>

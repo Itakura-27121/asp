@@ -1,0 +1,65 @@
+<div style="margin: 5px 5px 5px -5px; padding-right: 10px; height: auto;">
+    <input type="hidden" class="LayerHeight" value="60">
+    <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+    <div class="divTitleBox1">
+        <div class="divTitleBox2">
+            <div class="divTitleBox3">棚卸入力支援ボタン説明</div>
+        </div>
+    </div>
+    <div class="divDescriptionFrame" style="margin: 10px 90px 5px 0px;">
+        ボタンを押すと説明が表示されます
+        <table>
+        <tr>
+            <td nowrap onclick="$('#tdFilterByWarning_divDescription_TGF200_FilterButton').toggle();">
+                <img src="../../../food/common_t/images/button/FilterByWarning.gif" style="vertical-align:middle;" alt="警告" title="警告">ボタン：
+            </td>
+        </tr>
+        <tr id="tdFilterByWarning_divDescription_TGF200_FilterButton" style="display:none;">
+            <td style="padding: 5px; border:1px solid #e46c0a">
+                前回棚卸数または入庫数があり棚卸数量が未入力の場合、<br>
+                [棚卸数量]の右横に<span class="isWarning">Ｗ</span>が表示されます。<br>
+                <img src="../../../food/common_t/images/button/FilterByWarning.gif" style="vertical-align:middle;" alt="警告" title="警告">ボタンを押すと
+                <span class="isWarning">Ｗ</span>が表示されている食材を絞り込むことができます。 <br>
+                ※「<span class="isWarning">Ｗ</span>」：Warning（警告）の意味になります。<br>
+            </td>
+        </tr>
+
+        <tr>
+            <td nowrap onclick="$('#tdFilterByError_divDescription_TGF200_FilterButton').toggle();">
+                <img src="../../../food/common_t/images/button/FilterByError.gif" style="vertical-align:middle;" alt="エラー" title="エラー">ボタン：
+            </td>
+        </tr>
+        <tr id="tdFilterByError_divDescription_TGF200_FilterButton" style="display:none;">
+            <td style="padding: 5px; border:1px solid #e46c0a">
+                入力した棚卸数量が前回棚卸数と入出庫数を足した数量よりも多い場合、<br>
+                [棚卸数量]の右横に<span class="isError">Ｅ</span>が表示されます。<br>
+                <img src="../../../food/common_t/images/button/FilterByError.gif" style="vertical-align:middle;" alt="エラー" title="エラー">ボタンを押すと
+                <span class="isError">Ｅ</span>が表示されている食材を絞り込むことができます。 <br>
+                ※「<span class="isError">Ｅ</span>」：Error（誤り）の意味になります。<br>
+            </td>
+        </tr>
+
+        <tr>
+            <td nowrap onclick="$('#tdFilterByDiscon_divDescription_TGF200_FilterButton').toggle();">
+                <img src="../../../food/common_t/images/button/FilterByDiscon.jpg" style="vertical-align:middle;" alt="取扱終了分のみ表示" title="取扱終了分のみ表示">ボタン：
+            </td>
+        </tr>
+        <tr id="tdFilterByDiscon_divDescription_TGF200_FilterButton" style="display:none;">
+            <td style="padding: 5px; border:1px solid #e46c0a">
+                取扱終了した食材を絞り込むことができます。 
+            </td>
+        </tr>
+
+        <tr>
+            <td nowrap onclick="$('#tdFilterByAll_divDescription_TGF200_FilterButton').toggle();">
+                <img src="../../../food/common_t/images/button/FilterByAll.jpg" style="vertical-align:middle;" alt="全て" title="全て">ボタン：
+            </td>
+        </tr>
+        <tr id="tdFilterByAll_divDescription_TGF200_FilterButton" style="display:none;">
+            <td style="padding: 5px; border:1px solid #e46c0a">
+                検索実行時に検索された全ての食材を表示します。
+            </td>
+        </tr>
+        </table>
+    </div>
+</div>

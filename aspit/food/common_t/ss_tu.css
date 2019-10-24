@@ -1,0 +1,193 @@
+/************************************************************************
+'*	ファイル名		: ss_tu.css
+'*	機能概要		: 仕入系のスタイルシート
+'*	備考			: タイトル：茶系、表：茶系
+'*	更新履歴		: Rev 14.8.1  新規作成 by 藤本
+'************************************************************************/
+/*
+ bodyの背景指定
+*/
+body.main {  
+	background-color: white;
+}
+
+/*
+ 画面構造用
+	div.divKensakuFrame  : 検索画面枠
+	div.divDescriptionFrame : 説明画面枠
+	div.divKensakuJyoken	:検索条件（明細部内）枠
+*/
+div.divKensakuFrame{
+	border-color:#B8B400;
+}
+div.divDescriptionFrame{
+	border-color:#B8B400;
+}
+div.divKensakuJyoken{
+	border-color:#B8B400;
+}
+
+/*
+ セル属性クラス
+	cell_header        : 明細ヘッダ項目
+	cell_header_search : 明細ヘッダ項目（検索機能用）
+	cell_field         : 明細フィールド値項目
+	sub_cell_header    : 明細ヘッダ項目（レイヤ用）
+	sub_cell_field     : 明細フィールド値項目（レイヤ用）
+	
+	※グラデーションについて
+	background:linear-gradient      : 今後の標準(IE10～)
+	background:-webkit-gradient     : webkit系ブラウザ(iOS/Android)
+	background:-moz-linear-gradient : mozilla系ブラウザ(Firefox)
+	-ms-filter                      : IE8、IE9
+	//filter                        : IE7以前
+*/
+.cell_header {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom,  #FEFED0, #A7A31A);
+	background:-webkit-gradient(linear, left top, left bottom, from(#FEFED0), to(#A7A31A));
+	background:-moz-linear-gradient(#FEFED0, #A7A31A);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FEFED0,EndColorStr=#A7A31A)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FEFED0,EndColorStr=#A7A31A);
+}
+.cell_header_search {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #FEE2D1, #A66310);
+	background:-webkit-gradient(linear, left top, left bottom, from(#FEE2D1), to(#A66310));
+	background:-moz-linear-gradient(#FEE2D1, #A66310);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FEE2D1,EndColorStr=#A66310)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FEE2D1,EndColorStr=#A66310);
+}
+
+.cell_field {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #FFF4CD, #FFFFCD);
+	background:-webkit-gradient(linear, left top, left bottom, from(#FFF4CD), to(#FFFFCD));
+	background:-moz-linear-gradient(#FFF4CD, #FFFFCD);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FFF4CD,EndColorStr=#FFFFCD)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FFF4CD,EndColorStr=#FFFFCD);
+}
+
+.cell_field_TenpoHeader {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #FCEDED, #EA9595);
+	background:-webkit-gradient(linear, left top, left bottom, from(#F0F8FF), to(#E6E6FA));
+	background:-moz-linear-gradient(#F0F8FF, #E6E6FA);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#F0F8FF,EndColorStr=#E6E6FA)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#F0F8FF,EndColorStr=#E6E6FA);
+}
+
+.cell_field_DenpyoGokei {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #FFF4CD, #FFFFCD);
+	background:-webkit-gradient(linear, left top, left bottom, from(#F0F8FF), to(#E6E6FA));
+	background:-moz-linear-gradient(#F0F8FF, #E6E6FA);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#F0F8FF,EndColorStr=#E6E6FA)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#F0F8FF,EndColorStr=#E6E6FA);
+}
+
+.cell_field_DenpyoGokei_sai {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #FFE3F7, #FFA4E1);
+	background:-webkit-gradient(linear, left top, left bottom, from(#F0F8FF), to(#E6E6FA));
+	background:-moz-linear-gradient(#F0F8FF, #E6E6FA);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#F0F8FF,EndColorStr=#E6E6FA)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#F0F8FF,EndColorStr=#E6E6FA);
+}
+
+.cell_field_Gokei {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #FFFECA, #FFCD68);
+	background:-webkit-gradient(linear, left top, left bottom, from(#F0F8FF), to(#E6E6FA));
+	background:-moz-linear-gradient(#F0F8FF, #E6E6FA);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#F0F8FF,EndColorStr=#E6E6FA)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#F0F8FF,EndColorStr=#E6E6FA);
+}
+
+.cell_field_Gokei_sai {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #FFE3F7, #FFA4E1);
+	background:-webkit-gradient(linear, left top, left bottom, from(#F0F8FF), to(#E6E6FA));
+	background:-moz-linear-gradient(#F0F8FF, #E6E6FA);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#F0F8FF,EndColorStr=#E6E6FA)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#F0F8FF,EndColorStr=#E6E6FA);
+}
+
+.meisai_cell_header {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #FCE8D8, #E46E1C);
+	background:-webkit-gradient(linear, left top, left bottom, from(#4169E1), to(#0000FF));
+	background:-moz-linear-gradient(#4169E1, #0000FF);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#4169E1,EndColorStr=#0000FF)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#4169E1,EndColorStr=#0000FF);
+}
+.meisai_cell_field {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #FEF2E8, #FDEADA);
+	background:-webkit-gradient(linear, left top, left bottom, from(#4169E1), to(#0000FF));
+	background:-moz-linear-gradient(#4169E1, #0000FF);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#4169E1,EndColorStr=#0000FF)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#4169E1,EndColorStr=#0000FF);
+}
+
+.meisai_cell_field_sai {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #FFE3F7, #FFA4E1);
+	background:-webkit-gradient(linear, left top, left bottom, from(#4169E1), to(#0000FF));
+	background:-moz-linear-gradient(#4169E1, #0000FF);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#4169E1,EndColorStr=#0000FF)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#4169E1,EndColorStr=#0000FF);
+}
+
+
+/* ************************** class/id 関連 *************************** */
+/*
+ 画面構造用
+	div.divImageBox  : コマンド内画像のdiv
+	div.divTitleBox1 : タイトル左側の矩形1
+	div.divTitleBox2 : タイトル左側の矩形2
+*/
+div.divImageBox {
+	border-bottom-color: #B8B400;
+}
+div.divTitleBox1 {
+	border-left-color: #B8B400;
+}
+div.divTitleBox2 {
+	border-left-color: #B8B400;
+}

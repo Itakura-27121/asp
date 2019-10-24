@@ -1,0 +1,160 @@
+/************************************************************************
+'*  ファイル名      : ss_tj.css
+'*  機能概要        : 業者_受注管理系のスタイルシート
+'*  備考            :
+'*  更新履歴        : Rev 11.11.22 新規作成 by 田坂
+'*  更新履歴        : Rev 12.6.15  divKensakuJyoken divMeisaiFrame を追加 by 神田
+'*                  : Rev 13.10.29 divDescriptionFrameを追加 by 吉村
+'*                  : Rev 14.3.20  "background:linear-gradient"、"background:-ms-linear-gradient"を追加 by 吉村
+'*                  : Rev 14.4.14  グラデーション記述の統一 by 吉村
+'************************************************************************/
+/*
+ bodyの背景指定
+*/
+body.main {  
+	background-color: white;
+}  
+
+/*
+ 画面構造用
+	div.divKensakuFrame  : 検索画面枠
+	div.divDescriptionFrame : 説明画面枠
+*/
+div.divKensakuFrame{
+	border-color:green;
+}
+div.divDescriptionFrame{
+	border-color:green;
+}
+
+/*
+ セル属性クラス
+	cell_header      : 明細ヘッダ項目
+	cell_headerSub_1 : 明細ヘッダ(サブ1)項目
+	cell_headerSub_2 : 明細ヘッダ(サブ2)項目
+	cell_field       : 明細フィールド値項目
+	sub_cell_header  : 明細ヘッダ項目（レイヤ用）
+	sub_cell_field   : 明細フィールド値項目（レイヤ用）
+	
+	※グラデーションについて
+	background:linear-gradient      : 今後の標準(IE10～)
+	background:-webkit-gradient     : webkit系ブラウザ(iOS/Android)
+	background:-moz-linear-gradient : mozilla系ブラウザ(Firefox)
+	-ms-filter                      : IE8、IE9
+	//filter                        : IE7以前
+*/
+.cell_header {
+	color: white;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #69b076, #007b43);
+	background:-webkit-gradient(linear, left top, left bottom, from(#69b076), to(#007b43));
+	background:-moz-linear-gradient(#69b076, #007b43);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#69b076,EndColorStr=#007b43)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#69b076,EndColorStr=#007b43);
+}
+
+.cell_headerSub_1{
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, mediumseagreen, #00947a);
+	background:-webkit-gradient(linear, left top, left bottom, from(mediumseagreen), to(#00947a));
+	background:-moz-linear-gradient(mediumseagreen, #00947a);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=mediumseagreen,EndColorStr=#00947a)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=mediumseagreen,EndColorStr=#00947a);
+}
+.cell_headerSub_2{
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, lightgreen, #65ab31);
+	background:-webkit-gradient(linear, left top, left bottom, from(lightgreen), to(#65ab31));
+	background:-moz-linear-gradient(lightgreen, #65ab31);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=lightgreen,EndColorStr=#65ab31)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=lightgreen,EndColorStr=#65ab31);
+}
+
+.cell_field {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #e0ebaf, #b9d08b);
+	background:-webkit-gradient(linear, left top, left bottom, from(#e0ebaf), to(#b9d08b));
+	background:-moz-linear-gradient(#e0ebaf, #b9d08b);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#e0ebaf,EndColorStr=#b9d08b)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#e0ebaf,EndColorStr=#b9d08b);
+}
+.cell_header_search{
+	color: white;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #c5c56a, #7b8d42);
+	background:-webkit-gradient(linear, left top, left bottom, from(#c5c56a), to(#7b8d42));
+	background:-moz-linear-gradient(#c5c56a, #7b8d42);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#c5c56a,EndColorStr=#7b8d42)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#c5c56a,EndColorStr=#7b8d42);
+}
+.sub_cell_header {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ffdab9, #ff7f50);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffdab9), to(#ff7f50));
+	background:-moz-linear-gradient(#ffdab9, #ff7f50);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffdab9,EndColorStr=#ff7f50)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffdab9,EndColorStr=#ff7f50);
+}
+.sub_cell_field {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #fffff0, #ffe4b5);
+	background:-webkit-gradient(linear, left top, left bottom, from(#fffff0), to(#ffe4b5));
+	background:-moz-linear-gradient(#fffff0, #ffe4b5);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fffff0,EndColorStr=#ffe4b5)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fffff0,EndColorStr=#ffe4b5);
+}
+
+.cell_field_odd {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ffffff, #ffffff);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffffff), to(#ffffff));
+	background:-moz-linear-gradient(#ffffff, #ffffff);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffff,EndColorStr=#ffffff)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffff,EndColorStr=#ffffff);
+}
+
+.cell_field_even {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ffffdd, #ffff88);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffffdd), to(#ffff88));
+	background:-moz-linear-gradient(#ffffdd, #ffff88);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffdd,EndColorStr=#ffff88)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffdd,EndColorStr=#ffff88);
+}
+
+
+/* ************************** class/id 関連 *************************** */
+/*
+ 画面構造用
+	div.divImageBox  : コマンド内画像のdiv
+	div.divTitleBox1 : タイトル左側の矩形1
+	div.divTitleBox2 : タイトル左側の矩形2
+*/
+div.divImageBox {
+	border-bottom-color: green;
+}
+div.divTitleBox1 {
+	border-left-color: green;
+}
+div.divTitleBox2 {
+	border-left-color: lightgreen;
+}
+div.divKensakuJyoken{
+  border-color    :green;
+}
+div.divMeisaiFrame{
+  border-color    :green;
+}

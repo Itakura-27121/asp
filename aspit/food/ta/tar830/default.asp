@@ -1,0 +1,50 @@
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<!-- Revision 19.9.4 -->
+<%
+'************************************************************************
+' INCLUDE 
+'************************************************************************
+%>
+<!--#INCLUDE FILE="common.asp"-->
+
+
+<!--#INCLUDE FILE="../../../food/common_t/include_core.asp"-->
+<!--#INCLUDE FILE="../../../food/common/format.asp"-->
+<!--#INCLUDE FILE="../../../food/common/javascript.asp"-->
+<!--#INCLUDE FILE="../../../food/common/javacheck.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/vbs_html.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/vbs_vbscript_view.asp"-->	
+<!--#INCLUDE FILE="../../../food/common_t/vbs_vbscript_sub.asp"-->	
+<!--#INCLUDE FILE="../../../food/common_t/selectbox/common.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox/kigyo/KigyoSelect.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox/kigyo/KigyoSelect_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox/tenpo/TenpoSelect.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox/tenpo/TenpoSelect_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox/tenpo/TenpoSearch.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox/tenpo/TenpoSearch_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/layer/detailanalyze/include.asp"-->
+<!--#INCLUDE FILE="../../../food/ta/common/include.asp"-->
+<!--#INCLUDE FILE="../../../drillDown.asp"-->
+<!--#INCLUDE FILE="../../../food/common/fccommon.asp"-->
+
+<!--#INCLUDE FILE="kensaku.asp"-->
+<!--#INCLUDE FILE="meisai.asp"-->
+
+<%
+'************************************************************************
+'*	ファイル名: default.asp
+'*  機能概要　: 初期画面表示
+'*  備考　　　:
+'*  更新履歴　: Rev.11.7.13 新規作成 by 田坂
+'*			  : Rev 12.1.26 NEC/日幸商事(No337)対応 by 高木
+'*            : Rev 14.10.21 includeファイルの変更  by 末永
+'*            : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
+'************************************************************************
+
+	SESSION("PROCID") = P_CON_PROGRAM_ID_HONBU
+	
+	'メイン
+	Call asMain
+
+%>

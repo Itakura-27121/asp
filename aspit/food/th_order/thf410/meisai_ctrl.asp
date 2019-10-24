@@ -1,0 +1,266 @@
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<%Response.Buffer = TRUE%>
+<%
+Dim rptServer
+Dim fName
+Dim bRunSuccess
+Dim bHeaderAdded
+Dim iWhichRpt
+%>
+<%
+'************************************************************************
+' INCLUDE 
+'************************************************************************
+%>
+<!--#INCLUDE FILE="../../common_t/include_core.asp"-->
+<!--#INCLUDE FILE="../../common_t/vbs_order.asp"-->
+<!--#INCLUDE FILE="../../common_t/vbs_html.asp"-->
+<!--#INCLUDE FILE="../../common_t/vbs_vbscript_view.asp"-->
+<!--#INCLUDE FILE="../../common_t/vbs_vbscript_sub.asp"-->
+<!--#INCLUDE FILE="../../common/javascript.asp"-->
+<!--#INCLUDE FILE="../../common/format.asp"-->
+<!--#INCLUDE FILE="../../common/haisocommon2.asp"-->
+<!--#INCLUDE FILE="../../common/dispStatus.asp"-->
+<!--#INCLUDE FILE="../../common/putlog.asp"-->
+<!--#INCLUDE FILE="../../common/multidevice.asp"-->
+<!--#INCLUDE FILE="UserActionLog.asp"-->
+<!--#INCLUDE FILE="common_vbs.asp"-->
+<!--#INCLUDE FILE="common_js.asp"-->
+<!--#INCLUDE FILE="meisai_common_vbs.asp"-->
+
+<%
+'************************************************************************
+'*  ファイル名  : meisai_ctrl.asp
+'*  版数        : 007
+'*  機能概要    : 発注量計算の明細画面を作成
+'*  備考        :
+'*  更新履歴    : Rev 12.10.22  新規作成 by tamura
+'*              : Rev 14.2.14   棚卸未実施、未検品/使用数ﾏｲﾅｽチェック機能追加(M_棚卸カレンダー加味) by tamura
+'*              : Rev 14.7.2    確認処理の追加対応 by 吉村
+'*              : Rev 15.1.5    No.14_040 新受発注対応 by 安田
+'************************************************************************
+%>
+<html>
+<head>
+<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
+<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
+<link rel="StyleSheet" type="text/css" href="<% = TH_CSS %>">
+<link rel="StyleSheet" type="text/css" href="<% = P_CON_CSS_THF410 %>">
+<title><%=P_CON_TITLE%></title>
+</head>
+
+<%
+	'--- セッションチェック
+	If Not(cfSessionCheck_t) Then
+		Response.End()
+	End If
+	
+	'--- 引数情報取得
+	call asRequestSet
+
+	'DB接続
+	If Not cfConnectDatabase() Then
+		call asKoushinHTML(99,"")
+		Response.End()
+	End If
+	
+	'主処理
+	Call asMain
+	
+	'DB接続解除
+	Call cfCloseDatabase
+%>
+
+<%
+Sub asMain()
+'************************************************************************
+'*  関数名      : asMain() 
+'*  機能概要    : ﾒｲﾝ処理
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev 12.10.22 新規作成 by tamura
+'*              : Rev 14.2.14  棚卸未実施、未検品/使用数ﾏｲﾅｽチェック機能追加(M_棚卸カレンダー加味) by tamura
+'*              : Rev 14.7.2   確認処理の追加対応 by 吉村
+'*              : Rev 15.1.5   No.14_040 新受発注対応 by 安田
+'************************************************************************
+
+	Select Case apintPhase
+		Case 0		'予測結果表示ボタン押下遷移
+		
+			'◆◆◆◆◆◆◆操作ログ出力(検索開始)◆◆◆◆◆◆◆
+			Call asPutUserActionLog_Search_Start(0, apintHyojiKensu, aplngTenpoCd, aplngBumonCd, apintSelBunrui, apintSelShiire)
+			
+			'選択店舗のValue値変換
+			if not afGetSelectedTenpoValueFeedBack(aplngTenpoCd,aplngTenpoCd) then
+				call asKoushinHTML(apintError,"")
+				Exit Sub
+			end if
+			
+			'指定条件検索 (ID取得)
+			If Not afGetHacchuKeisanShiteiJyokenF() Then
+				call asKoushinHTML(apintError,"")
+				Exit Sub
+			End If
+			
+			if apstrID = "" then
+				'検索データなし
+				call asKoushinHTML(90,"")
+				Exit Sub
+			end if
+		
+			'WK一時作成
+			If Not afInsTempWK() Then
+				call asKoushinHTML(apintError,"")
+				Exit Sub
+			End If
+			
+			'未検品データ存在チェック
+			If Not afIsExistsMikenpin() Then
+				call asKoushinHTML(apintError,"")
+				Exit Sub
+			End If
+
+			'データ取得処理
+			If Not afGetTempWK() Then
+				call asKoushinHTML(apintError,"")
+				Exit Sub
+			End If
+
+			'売上日データ存在チェック
+			If Not afGetUriageDataNoneDayExsistFlag() Then
+				call asKoushinHTML(apintError,"")
+				Exit Sub
+			End If
+			
+			'◆◆◆◆◆◆◆操作ログ出力(検索終了)◆◆◆◆◆◆◆ページ移動時は出力対象外
+			Call asPutUserActionLog_Search_End(aplngRecCnt)
+			
+			'明細表示
+			call asMakeMeisaiHTML
+	
+		Case 1		'発注数量計算ボタン押下遷移
+		
+			' 操作監視履歴に開始を記録
+			If PG_KANSHI = "ON" Then
+				Call cfSrchWriteLog(false, apstrSysDate)
+			End If
+			
+			'◆◆◆◆◆◆◆操作ログ出力(検索開始)◆◆◆◆◆◆◆
+			Call asPutUserActionLog_Search_Start(1, apintHyojiKensu, aplngTenpoCd, aplngBumonCd, apintSelBunrui, apintSelShiire)
+					
+			'選択店舗のValue値変換
+			if not afGetSelectedTenpoValueFeedBack(aplngTenpoCd,aplngTenpoCd) then
+				call asKoushinHTML(apintError,"")
+				Exit Sub
+			end if
+			
+			'H_発注量計算指定条件F登録 - ID取得
+			If Not afInsHacchuKeisanShiteiJyokenF() Then
+				call asKoushinHTML(apintError,"")
+				Exit Sub
+			End If
+			'thp400.exe起動
+			If Not afExecuteBatch Then
+				call asKoushinHTML(apintError,"")
+				Exit Sub
+			End If
+			'Call asRunExe()
+			
+		Case 2	'ページ移動時処理押下処理			
+			'WK一時更新
+			If Not afUpdTempWK() Then
+				call asKoushinHTML(apintError,"")
+				Exit Sub
+			End If
+	
+			'H_発注量計算食材F データ取得処理
+			If Not afGetTempWK() Then
+				call asKoushinHTML(apintError,"")
+				Exit Sub
+			End If
+			
+			'明細表示
+			call asMakeMeisaiHTML
+			
+		Case 3	'更新押下時処理					
+			'WK一時更新
+			If Not afUpdTempWK() Then
+				call asKoushinHTML(apintError,"")
+				Exit Sub
+			End If
+			
+			'H_発注量計算食材F更新
+			If Not afUpdHacchuryoKeisanSyokuzaiF() Then
+				call asKoushinHTML(apintError,"")
+				Exit Sub
+			End If			
+			
+			'発注F更新用WK作成
+			If Not afInsWK() Then
+				if apintError = 12 then
+					call asErrorChkHTML()
+				else
+					call asKoushinHTML(apintError,"")
+				end if
+				Exit Sub
+			End If	
+			
+			'◆◆◆◆◆◆◆操作ログ出力(更新開始)◆◆◆◆◆◆◆
+			Call asPutUserActionLog_Update_Start()
+	
+			'発注データ登録(H_発注F or H_発注予定F)
+			If Not afInsHacchuData() Then
+				call asKoushinHTML(apintError,"")
+				Exit Sub
+			End If
+		
+			if apErrCnt = 0 then
+				call asKoushinHTML(2,"")
+			else
+				call asTimeoutHTML()
+			end if
+		
+		Case 100   'EXE処理終了:正常終了(100)	
+			'WK作成
+			If Not afInsTempWK() Then
+				call asKoushinHTML(apintError,"")
+				Exit Sub
+			End If
+				
+			'未検品データ存在チェック
+			If Not afIsExistsMikenpin() Then
+				call asKoushinHTML(apintError,"")
+				Exit Sub
+			End If
+
+			'H_発注量計算食材F データ取得処理
+			If Not afGetTempWK() Then
+				call asKoushinHTML(apintError,"")
+				Exit Sub
+			End If
+			
+			'売上日データ存在チェック
+			If Not afGetUriageDataNoneDayExsistFlag() Then
+				call asKoushinHTML(apintError,"")
+				Exit Sub
+			End If
+			
+			'◆◆◆◆◆◆◆操作ログ出力(検索終了)◆◆◆◆◆◆◆ページ移動時は出力対象外
+			Call asPutUserActionLog_Search_End(aplngRecCnt)
+			
+			'明細表示
+			call asMakeMeisaiHTML
+			
+		Case 998	'EXE処理終了:データ無し
+			call asKoushinHTML(91,"")
+			exit sub
+			
+		Case else	'EXE処理終了:エラー(999)
+			call asKoushinHTML(99,"")
+			exit sub
+			
+	End Select
+	
+End Sub
+%>

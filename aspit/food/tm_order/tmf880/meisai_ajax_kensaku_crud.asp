@@ -1,0 +1,477 @@
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<!-- Rev 13.12.18 meisai_ajax_kensaku_crud.asp -->
+<%
+'************************************************************************
+' INCLUDE 
+'************************************************************************
+%>
+<!--#INCLUDE FILE="../../../food/common_t/include_core.asp"-->
+<!--#INCLUDE FILE="../../../food/common/javacheck.asp"-->
+<!--#INCLUDE FILE="../../../food/common/javascript.asp"-->
+<!--#INCLUDE FILE="../../../food/common/format.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/vbs_html.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/vbs_vbscript_view.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/vbs_vbscript_print.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/vbs_vbscript_sub.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/vbs_multidevice.asp"-->
+<!--#INCLUDE FILE="../defaultConnection.asp"-->
+<!--#INCLUDE FILE="../tmf880/const.asp"-->
+<!--#INCLUDE FILE="../tmf880/default_html.asp"-->
+
+<!--#INCLUDE FILE="../tmf880/default_vbs.asp"-->
+<%
+'************************************************************************
+'*  ファイル名  : meisai_ajax_kensaku_crud.asp
+'*  機能概要    : データ更新のajax処理
+'*  備考        : 
+'*  更新履歴    : Rev 13.12.18 新規作成 by minenaga
+'************************************************************************
+	'■変数宣言
+	Dim xintList				'選択データの値（企業CD）
+	Dim xstrListName			'選択データのテキスト（企業名称）
+	Dim xstrTest				'テスト入力文字列
+	Dim xintKensaku				'検索処理結果
+	
+	''xDataMap 
+	Dim xReqEigyoshoCD ''request("xEigyoshoCD")
+	Dim xReqKigyoCD ''request("xKigyoCD")
+	Dim xReqTenpoCD ''request("xTenpoCD")
+    Dim xReqHaisoCD ''request("xHaisoCD")
+    Dim xReqJuchuDate   ''request("xJuchuDate")
+    Dim xReqShimetime   ''request("xShimeTime")
+    
+    Dim xReqQKubun      ''request("xQKubun")    ''12:締時間解除時追加
+    Dim xReqNohinBi     ''request("xNohinBi")
+    
+    Dim xReqDataSendFlag''request("xDataSendFlag")
+    Dim xReqFromHaisoFlag ''request("xFromHaisoFlag")
+    
+    Dim xReqDateNum     ''request("xDateNum")
+    
+    Dim xstrNohinBi ''日付型納品日(Date)
+    
+    Dim xRecData        ''request("xData")
+	
+	Dim objBASP
+	Dim xSql
+	Dim xParameterList
+	Dim xTemp()
+	Dim xIdx
+	Dim apYear	'年
+    Dim apMonth	'月
+    Dim apDay	'日
+ 
+	
+	'POSTされた値を取得
+	'JavaScriptのAjax呼出時に「afAjaxSearch_EscapeSJIS」で変換した項目はobjBASPを使用する必要があります
+On Error Resume Next
+	Set objBASP = Server.CreateObject("BASP21")
+	apstrLogName = cfRequestToCStr("strLogName")
+	
+	xReqEigyoshoCD  = Split(cfRequestToCStr("xEigyoshoCD"),",")
+	xReqKigyoCD     = Split(cfRequestToCStr("xKigyoCD"),",")
+	xReqTenpoCD     = Split(cfRequestToCStr("xTenpoCD"),",")
+    xReqHaisoCD     = cfRequestToCStr("xHaisoCD")
+    
+    xReqJuchuDate   = Split(cfRequestToCStr("xJuchuDate"),",")
+    xReqShimetime   = Split(cfRequestToCStr("xShimetime"),",")
+    xReqQKubun      = Split(cfRequestToCStr("xQKubun"),",")
+    
+    xReqDataSendFlag= Split(cfRequestToCStr("xDataSendFlag"),",")
+    xReqFromHaisoFlag =Split(cfRequestToCStr("xFromHaisoFlag"),",")
+    
+    xReqDateNum     =Split(cfRequestToCStr("xDateNum"),",")
+    
+    xReqNohinBi     = cfRequestToCStr("xNohinBi")
+    
+    apstrSysDateTime = cfSetDatetime()
+    apstrSysDate     = Format(apstrSysDateTime, "YYYY/MM/DD")
+    
+    apintResult = "" ''初期値(SUCCESS---case else)
+    
+	Set objBASP = Nothing
+	
+On Error GoTo 0
+	
+	'--------------------------------------------------------
+	' セッションチェック
+	'--------------------------------------------------------
+	If Not(cfSessionCheck_t) Then
+		Response.End
+	End If
+	
+	
+	'--------------------------------------------------
+	' DB接続
+	'--------------------------------------------------
+	If cfConnectDatabase = False Then
+		Response.End
+	End If
+	
+	'--------------------------------------------------------
+	' 更新処理
+	'--------------------------------------------------------
+	If afUpdateKensakuData = False Then
+
+	End If
+	
+	'--------------------------------------------------
+	' DB接続解除
+	'--------------------------------------------------
+	Call cfCloseDatabase
+	
+	
+	'--------------------------------------------------------
+	' 返却データ作成
+	'--------------------------------------------------------
+	Response.Clear()
+    
+	Select Case apintResult
+	
+	Case P_CON_MEISAI_KENSAKU_ERROR
+	    'エラー発生
+		Call asCreateHtml_CreateMessageHtml("処理がタイムアウトになりました。時間をおいて再度実行してください。")
+	Case Else
+		'処理完了
+	    Call asCreateHtml_CreateMessageHtml("更新が終了しました")
+	End Select
+
+
+'************************************************************************
+'*	関数名      : afUpdateKensakuData
+'*	機能概要    : 更新処理
+'*	引数        : 無し
+'*	備考        : true:取得OK、false:取得NG
+'*  更新履歴    : Rev 13.12.18 新規作成 by minenaga
+'************************************************************************
+
+Function afUpdateKensakuData()
+
+    Dim xSql
+    Dim xParameterList
+    Dim xRecCnt
+    Dim xIdx
+    Dim yIdx
+
+    afUpdateKensakuData = False    '初期値でFalse
+    
+    objConn.BeginTrans	            'トランザクション開始
+    
+    For xIdx=0 To UBound(xReqEigyoshoCD, 1)
+        
+        ''納品日(Date型)を初期化
+        xstrNohinBi     = DateAdd("d", 0, xReqNohinBi)  ''Date型へ変換
+        
+        ''####################################################################
+        '' DELETE処理
+        ''####################################################################
+	
+	    ''休日日数分ループ(追加配送は常に1回だけ)
+        For yIdx = 1 To xReqDateNum(xIdx)
+        
+            ''締時間以外のとき
+           if Clng(xReqQKubun(xIdx)) <> 9 then
+        
+	            Set xParameterList = New ParameterList
+            	
+	            xSql = ""
+	            xSql = xSql & " DELETE FROM M_仕入先ｶﾚﾝﾀﾞ"
+                xSql = xSql & " WHERE 仕入先CD = ?"
+                xSql = xSql & " AND 企業CD = ? "
+                xSql = xSql & " AND 配送パターンCD = ? "
+                xSql = xSql & " AND 日付 = ? "
+                xSql = xSql & " AND 営業所CD = ? "
+                xSql = xSql & " AND 店舗CD = ? "
+
+                '仕入先CD
+                Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)
+                '企業CD
+                Call xParameterList.AddNumeric(Clng(xReqKigyoCD(xIdx)), 8, 0)
+                '配送ﾊﾟﾀｰﾝCD
+                Call xParameterList.AddNumeric(Clng(xReqHaisoCD), 8, 0)
+                '日付
+	            Call xParameterList.AddVarchar(Cstr(xstrNohinBi), 10)
+                '営業所CD
+                if Clng(xReqTenpoCD(xIdx)) <> 0 then
+                    Call xParameterList.AddNumeric(0, 8, 0) ''店舗CDがある際には営業所CD=0
+                else
+                    Call xParameterList.AddNumeric(Clng(xReqEigyoshoCD(xIdx)), 8, 0)
+                end if
+                '店舗CD
+                Call xParameterList.AddNumeric(Clng(xReqTenpoCD(xIdx)), 8, 0)    
+                
+                'DELETE実行
+                If Not cfExecSql_Param(xSql, xParameterList, xRecCnt, "afUpdateKensakuData(meisai_ajax_kensaku_crud.asp)", apstrLogName, apblnConst_DebugMode) Then
+    	            call csInsLog_Param(P_CON_INS_UPD_DEL,xSql,xParameterList,0)
+                    Set xParameterList = Nothing
+                    objConn.RollbackTrans           'ロールバック
+                    apintResult = P_CON_MEISAI_KENSAKU_ERROR
+                    Exit Function
+                Else
+	                call csInsLog_Param(P_CON_INS_UPD_DEL,xSql,xParameterList,xRecCnt)
+                End If
+                
+                Set xParameterList = Nothing
+            
+            End if
+            
+            ''1日後
+            xstrNohinBi = DateAdd("d", 1, xstrNohinBi)
+        
+        Next
+        
+        '締時間更新 Or 更新時に追加配送(締時間有) Or 締時間画面での削除(12)
+        if Clng(xReqQKubun(xIdx)) = 9 Or Clng(xReqQKubun(xIdx)) = 12 Or ( Clng(xReqQKubun(xIdx)) = 1 And xReqShimetime(xIdx) <> "99:99") then
+        
+            Set xParameterList = New ParameterList
+        	
+	        xSql = ""
+	        xSql = xSql & " DELETE FROM M_発注締時間"
+            xSql = xSql & " WHERE 仕入先CD = ?"
+            xSql = xSql & " AND 企業CD = ? "
+            xSql = xSql & " AND 配送パターンCD = ? "
+            xSql = xSql & " AND 発注日 = ? "
+            xSql = xSql & " AND 営業所CD = ? "
+            xSql = xSql & " AND 店舗CD = ? "
+            xSql = xSql & " AND 発注曜日 = 0 "
+            '仕入先CD
+            Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)
+            '企業CD
+            Call xParameterList.AddNumeric(Clng(xReqKigyoCD(xIdx)), 8, 0)
+            '配送ﾊﾟﾀｰﾝCD
+            Call xParameterList.AddNumeric(Clng(xReqHaisoCD), 8, 0)
+            
+            '発注日
+            if Clng(xReqQKubun(xIdx)) = 1 then
+                    
+                if cstr(xReqJuchuDate(xIdx)) = "9999/99/99" then
+                    Call xParameterList.AddVarchar("", 10)
+                else
+                    Call xParameterList.AddVarchar(xReqJuchuDate(xIdx), 10)
+                end if
+            ''締時間表示では発注日はxReqNohinBiに格納されている
+            elseif Clng(xReqQKubun(xIdx)) = 9 Or Clng(xReqQKubun(xIdx)) = 12 then
+    	            Call xParameterList.AddVarchar(xReqNohinBi, 10)
+    	    end if
+    	    
+            '営業所CD
+            if Clng(xReqTenpoCD(xIdx)) <> 0 then
+                Call xParameterList.AddNumeric(0, 8, 0) ''店舗CDがある際には営業所CD=0
+            else
+                Call xParameterList.AddNumeric(Clng(xReqEigyoshoCD(xIdx)), 8, 0)
+            end if
+
+            '店舗CD
+            Call xParameterList.AddNumeric(Clng(xReqTenpoCD(xIdx)), 8, 0) 
+            
+            'DELETE実行
+            If Not cfExecSql_Param(xSql, xParameterList, xRecCnt, "afUpdateKensakuData(meisai_ajax_kensaku_crud.asp)", apstrLogName, apblnConst_DebugMode) Then
+    	        call csInsLog_Param(P_CON_INS_UPD_DEL,xSql,xParameterList,0)
+                Set xParameterList = Nothing
+                objConn.RollbackTrans           'ロールバック
+                apintResult = P_CON_MEISAI_KENSAKU_ERROR
+                Exit Function
+            Else
+	            call csInsLog_Param(P_CON_INS_UPD_DEL,xSql,xParameterList,xRecCnt)
+            End If
+            
+            Set xParameterList = Nothing
+            
+        end if
+        
+        
+    
+    Next
+    
+    
+    For xIdx=0 To UBound(xReqEigyoshoCD, 1): Do
+    
+        ''納品日(Date型)を初期化
+        xstrNohinBi     = DateAdd("d", 0, xReqNohinBi)  ''Date型へ変換
+        
+        ''####################################################################
+        '' INSERT処理
+        ''####################################################################
+        
+        'Flagが2のときINSERTしない
+        
+        ''締時間のとき
+        If Clng(xReqDataSendFlag(xIdx)) = 2 And Clng(xReqQKubun(xIdx)) = 9 Then Exit Do
+        
+        ''休日のとき
+        If Clng(xReqDataSendFlag(xIdx)) = 2 And Clng(xReqQKubun(xIdx)) = 0 Then Exit Do
+        
+        ''休日区分
+        if Clng(xReqQKubun(xIdx)) <> 5 then
+        
+            '締時間
+            if Clng(xReqQKubun(xIdx)) <> 0 And xReqShimetime(xIdx) <> "99:99" then
+        
+                Set xParameterList = New ParameterList
+	            xSql = ""
+	            xSql = xSql & " INSERT INTO M_発注締時間( "
+	            xSql = xSql & " 仕入先CD,営業所CD,店舗CD,発注曜日,"
+	            xSql = xSql & " 発注締時間,企業CD,配送ﾊﾟﾀｰﾝCD,発注日,"
+	            xSql = xSql & " 当日納品区分,ﾕｰｻﾞID,更新日付"
+	            xSql = xSql & " ) VALUES ( "
+	            xSql = xSql & " ?,"
+	            '仕入先CD
+                Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)
+	            xSql = xSql & " ?,"
+	            '営業所CD
+	            if Clng(xReqTenpoCD(xIdx)) <> 0 then
+                    Call xParameterList.AddNumeric(0, 8, 0) ''店舗CDがある際には営業所CD=0
+                else
+                    Call xParameterList.AddNumeric(Clng(xReqEigyoshoCD(xIdx)), 8, 0)
+                end if
+	            xSql = xSql & " ?,"
+	            '店舗CD
+                Call xParameterList.AddNumeric(Clng(xReqTenpoCD(xIdx)), 8, 0)    
+	            xSql = xSql & " 0,"'発注曜日
+    	        
+	            xSql = xSql & " ?,"
+	            '発注締時間
+	            Call xParameterList.AddVarchar(xReqShimetime(xIdx), 5)  
+	            xSql = xSql & " ?,"
+	            '企業CD
+                Call xParameterList.AddNumeric(Clng(xReqKigyoCD(xIdx)), 8, 0)
+	            xSql = xSql & " ?,"
+	            '配送ﾊﾟﾀｰﾝCD
+                Call xParameterList.AddNumeric(Clng(xReqHaisoCD), 8, 0)
+	            xSql = xSql & " ?,"
+	            
+	            
+	            '発注日
+                if Clng(xReqQKubun(xIdx)) = 1 then
+                        
+                    if cstr(xReqJuchuDate(xIdx)) = "9999/99/99" then
+                        Call xParameterList.AddVarchar("", 10)
+                    else
+                        Call xParameterList.AddVarchar(xReqJuchuDate(xIdx), 10)
+                    end if
+                ''締時間表示では発注日はxReqNohinBiに格納されている
+                elseif Clng(xReqQKubun(xIdx)) = 9 then
+    	                Call xParameterList.AddVarchar(xReqNohinBi, 10)
+    	        end if
+	           
+	            xSql = xSql & " 0,"'当日納品区分
+
+	            xSql = xSql & " ?,"
+	            'ﾕｰｻﾞID
+	            Call xParameterList.AddVarchar(apstrLogonUserId, 8)	            'ユーザID…Varchar(8)
+	            xSql = xSql & " ?) "
+	            '更新日時
+	            Call xParameterList.AddVarchar(apstrSysDateTime, 19)	            '更新日付…Varchar(19)
+        	    
+                'INSERT実行
+                If Not cfExecSql_Param(xSql, xParameterList, xRecCnt, "afUpdateKensakuData(meisai_ajax_kensaku_crud.asp)", apstrLogName, apblnConst_DebugMode) Then
+    	            call csInsLog_Param(P_CON_INS_UPD_DEL,xSql,xParameterList,0)
+                    Set xParameterList = Nothing
+                    objConn.RollbackTrans           'ロールバック
+                    apintResult = P_CON_MEISAI_KENSAKU_ERROR
+                    Exit Function
+                Else
+	                call csInsLog_Param(P_CON_INS_UPD_DEL,xSql,xParameterList,xRecCnt)
+                End If
+                
+                Set xParameterList = Nothing
+                
+            end if  '締時間--END
+            
+            ''Flag=2のとき
+            If Clng(xReqDataSendFlag(xIdx)) = 2 Then Exit Do
+        
+            '休日・追加配送
+            if Clng(xReqQKubun(xIdx)) = 0 Or Clng(xReqQKubun(xIdx)) = 1 then
+                
+                ''休日日数分ループ(追加配送は常に1回だけ)
+                For yIdx = 1 To xReqDateNum(xIdx)
+            
+    	            Set xParameterList = New ParameterList
+	                xSql = ""
+	                xSql = xSql & " INSERT INTO M_仕入先ｶﾚﾝﾀﾞ( "
+	                xSql = xSql & " 仕入先CD,営業所CD,店舗CD,日付,"
+	                xSql = xSql & " 休日区分,企業CD,配送ﾊﾟﾀｰﾝCD,発注日,"
+	                xSql = xSql & " 納品日,ﾕｰｻﾞID,更新日付"
+	                xSql = xSql & " ) VALUES ( "
+	                xSql = xSql & " ?,"
+	                '仕入先CD
+                    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)
+	                xSql = xSql & " ?,"
+	                '営業所CD
+	                if Clng(xReqTenpoCD(xIdx)) <> 0 then
+                        Call xParameterList.AddNumeric(0, 8, 0) ''店舗CDがある際には営業所CD=0
+                    else
+                        Call xParameterList.AddNumeric(Clng(xReqEigyoshoCD(xIdx)), 8, 0)
+                    end if
+	                xSql = xSql & " ?,"
+	                '店舗CD
+                    Call xParameterList.AddNumeric(Clng(xReqTenpoCD(xIdx)), 8, 0)    
+	                xSql = xSql & " ?,"
+	                '日付
+	                Call xParameterList.AddVarchar(Cstr(xstrNohinBi), 10)
+	                xSql = xSql & " ?,"
+	                '休日区分
+	                Call xParameterList.AddNumeric(Clng(xReqQKubun(xIdx)), 1, 0)    
+	                xSql = xSql & " ?,"
+	                '企業CD
+                    Call xParameterList.AddNumeric(Clng(xReqKigyoCD(xIdx)), 8, 0)
+	                xSql = xSql & " ?,"
+	                '配送ﾊﾟﾀｰﾝCD
+                    Call xParameterList.AddNumeric(Clng(xReqHaisoCD), 8, 0)
+	                xSql = xSql & " ?,"
+	                '発注日
+	                if xReqJuchuDate(xIdx) = "9999/99/99" then
+                        Call xParameterList.AddVarchar("", 10)
+                    else
+                        Call xParameterList.AddVarchar(xReqJuchuDate(xIdx), 10)
+                    end if
+	                xSql = xSql & " ?,"
+	                '納品日
+	                if Clng(xReqQKubun(xIdx)) = 1 then
+	                    Call xParameterList.AddVarchar(Cstr(xstrNohinBi), 10)
+	                else
+	                    Call xParameterList.AddVarchar("", 10)
+	                end if
+	                xSql = xSql & " ?,"
+	                'ﾕｰｻﾞID
+	                Call xParameterList.AddVarchar(apstrLogonUserId, 8)	            'ユーザID…Varchar(8)
+	                xSql = xSql & " ?) "
+	                '更新日時
+	                Call xParameterList.AddVarchar(apstrSysDateTime, 19)	            '更新日付…Varchar(19)
+            	    
+
+                    'INSERT実行
+                    If Not cfExecSql_Param(xSql, xParameterList, xRecCnt, "afUpdateKensakuData(meisai_ajax_kensaku_crud.asp)", apstrLogName, apblnConst_DebugMode) Then
+    	                call csInsLog_Param(P_CON_INS_UPD_DEL,xSql,xParameterList,0)
+                        Set xParameterList = Nothing
+                        objConn.RollbackTrans           'ロールバック
+                        apintResult = P_CON_MEISAI_KENSAKU_ERROR
+                        Exit Function
+                    Else
+	                    call csInsLog_Param(P_CON_INS_UPD_DEL,xSql,xParameterList,xRecCnt)
+                    End If
+                    
+                    Set xParameterList = Nothing
+                    
+                    ''1日後
+                    xstrNohinBi = DateAdd("d", 1, xstrNohinBi)
+                
+                Next
+            
+            end if  '休日・追加配送--END
+        
+        
+            
+            
+        end if  '休日区分--END
+        
+    Loop Until 1: Next
+    
+    objConn.CommitTrans             'コミット
+    
+    afUpdateKensakuData = True
+
+End Function
+%>

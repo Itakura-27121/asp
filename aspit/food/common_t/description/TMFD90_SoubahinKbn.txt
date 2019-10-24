@@ -1,0 +1,19 @@
+<div style="width:800px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「相場品使用区分」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		外食企業側で設定している相場品商品の登録を許可するか、しないかの設定です。<br />
+		 ・使用可<br />
+                　 …相場品商品の登録が可能です。食材マスタの[相場品区分]を「相場品」にすると、出荷確定時に単価入力が可能になります。<br /><br />
+		 ・使用不可<br />
+                　 …相場品商品の登録はできません。
+	</div>
+</div>

@@ -1,0 +1,12 @@
+<div style="width:800px;">
+	<input type="hidden" class="LayerHeight" value="70">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+	<div class="divTitleBox1 divTitleBox1Red"><!--マスタでは赤-->
+		<div class="divTitleBox2 divTitleBox2Red"><!--マスタでは赤-->
+			<div class="divTitleBox3">「発注入数」の説明</div>
+		</div>
+	</div>
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		発注単位あたりの入数
+	</div>
+</div>

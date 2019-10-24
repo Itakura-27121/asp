@@ -1,0 +1,2298 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ActiveReportsLayout 
+	GUIDLIB="{6ED705CC-9D56-4E14-A6D2-9ED823C743F1}" GUIDREP="{07901137-A760-4951-8663-177BF06011CB}" 
+	LICENSE="1000020061DE9B3D01F1D011A8E100A0C90F29FC30007900790074007400680078006900750069006F0071007200650064007400660068006700640072003400
+		7400660000003B7FD2001B26564594C48DAC4C674BED2000640065006D006F006C0069006300410052003400350036003200330034000000"
+	PrintWidth="10485"
+	DocumentName="ActiveReportsﾄﾞｷｭﾒﾝﾄ"
+	ScriptLang="VBScript"
+>
+<Watermark
+		>
+</Watermark>
+<Script>
+<![CDATA[
+Sub OnReportStart
+	rpt.PrintWidth = rpt.Printer.PaperWidth - (rpt.PageSettings.LeftMargin + rpt.PageSettings.RightMargin)
+End Sub
+]]></Script>
+<PageSettings	LeftMargin="1000"
+	RightMargin="500"
+	TopMargin="1000"
+	BottomMargin="500"
+	PaperSize="9"
+	PaperWidth="11904"
+	PaperHeight="16836"
+	Orientation="1"
+>
+</PageSettings>
+<StyleSheet>
+	<Style Name="Normal"
+	Value="font-family: ＭＳ Ｐゴシック; font-style: normal; font-variant: inherit; font-weight: normal; font-size: 10pt; font-size-adjust: inherit; font-stretch: inherit; color: rgb(0,0,0); background-color: rgb(255,255,255); background-image: inherit; background-repeat: inherit; background-attachment: inherit; background-x-position: inherit; background-y-position: inherit; opacity: inherit; word-spacing: inherit; letter-spacing: inherit; text-decoration: none; vertical-align: inherit; text-transform: inherit; text-align: inherit; text-indent: inherit; unicode-bidi: inherit; line-height: inherit; white-space: inherit; ddo-can-grow: inherit; ddo-can-shrink: inherit; ddo-char-set: 128; "
+	/>
+	<Style Name="Heading1"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 16pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading2"
+	Value="font-family: Times New Roman; font-style: italic; font-variant: inherit; font-weight: bold; font-size: 14pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading3"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 13pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading4"
+	/>
+</StyleSheet>
+<Sections>
+	<Section Type="ReportHeader" Name="ReportHeader"
+		Height="0"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="PageHeader" Name="PageHeader"
+		Height="1170"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="Label2"
+		Left="0"
+		Top="0"
+		Width="10350"
+		Height="435"
+		Caption="営業日報"
+		ClassName="Normal"
+		Style="font-size: 18pt; text-align: center; vertical-align: middle; font-style: italic; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblPrintDateTime"
+		Left="8374"
+		Top="118"
+		Width="1984"
+		Height="319"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTaisyobi"
+		DataField="対象日"
+		Left="1290"
+		Top="675"
+		Width="4680"
+		Height="260"
+		Text="2004年08月21日(日)"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label38"
+		Left="15"
+		Top="675"
+		Width="1275"
+		Height="260"
+		Caption="対象日　　　　："
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label37"
+		Left="15"
+		Top="930"
+		Width="1280"
+		Height="260"
+		Caption="企業名　　　　："
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKigyoCd"
+		DataField="企業CD"
+		Left="1290"
+		Top="930"
+		Width="800"
+		Height="260"
+		Text="9999"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKigyoNm"
+		DataField="企業名称"
+		Left="2100"
+		Top="930"
+		Width="3000"
+		Height="260"
+		Text="ＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮ"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; vertical-align: middle; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="gTenpo"
+		Height="255"
+		DataField="店舗CD"
+		RepeatStyle="4"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="lblTenpoCd"
+		Left="15"
+		Top="0"
+		Width="1275"
+		Height="255"
+		Caption="店舗名　　　　："
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoCd"
+		DataField="店舗CD"
+		Left="1290"
+		Top="0"
+		Width="720"
+		Height="255"
+		Text="9999"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoNm"
+		DataField="店舗名称"
+		Left="2100"
+		Top="0"
+		Width="2970"
+		Height="255"
+		Text="ＮＮＮＮＮＮＮＮＮＮＮＮＮＮＮ"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; vertical-align: middle; "
+		>
+		</Control>
+	</Section>
+	<Section Type="GroupHeader" Name="ghTenpo"
+		Height="4020"
+		DataField="店舗CD"
+		GroupKeepTogether="1"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Shape"
+		Name="Shape2"
+		Left="15"
+		Top="250"
+		Width="10425"
+		Height="3310"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMidasi33"
+		Left="270"
+		Top="3130"
+		Width="1730"
+		Height="200"
+		Caption="その他"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line83"
+		X1="1990"
+		Y1="250"
+		X2="1990"
+		Y2="3560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line84"
+		X1="3160"
+		Y1="480"
+		X2="3160"
+		Y2="3560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line87"
+		X1="4510"
+		Y1="250"
+		X2="4510"
+		Y2="3560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line88"
+		X1="5830"
+		Y1="480"
+		X2="5830"
+		Y2="3560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMidasi11"
+		Left="2025"
+		Top="490"
+		Width="1120"
+		Height="200"
+		Caption="日　計"
+		ClassName="Normal"
+		Style="text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMidasi12"
+		Left="3220"
+		Top="490"
+		Width="1260"
+		Height="200"
+		Caption="累　計"
+		ClassName="Normal"
+		Style="text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMidasi21"
+		Left="15"
+		Top="710"
+		Width="1800"
+		Height="200"
+		Caption="総売上"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMidasi22"
+		Left="15"
+		Top="930"
+		Width="1800"
+		Height="200"
+		Caption="消費税"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMidasi23"
+		Left="15"
+		Top="1150"
+		Width="1800"
+		Height="200"
+		Caption="値引金額"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMidasi24"
+		Left="15"
+		Top="1370"
+		Width="1800"
+		Height="200"
+		Caption="純売上"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMidasi25"
+		Left="15"
+		Top="1590"
+		Width="285"
+		Height="1960"
+		Caption="支　払　内　訳"
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMidasi26"
+		Left="255"
+		Top="1590"
+		Width="1730"
+		Height="200"
+		Caption="現金"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMidasi27"
+		Left="255"
+		Top="1810"
+		Width="1730"
+		Height="200"
+		Caption="クレジット"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMidasi28"
+		Left="255"
+		Top="2030"
+		Width="1730"
+		Height="200"
+		Caption="金券"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMidasi29"
+		Left="255"
+		Top="2250"
+		Width="1730"
+		Height="200"
+		Caption="クーポン（釣銭あり）"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMidasi30"
+		Left="255"
+		Top="2470"
+		Width="1730"
+		Height="200"
+		Caption="クーポン（釣銭なし）"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMidasi32"
+		Left="255"
+		Top="2910"
+		Width="1730"
+		Height="200"
+		Caption="掛売"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMidasi34"
+		Left="255"
+		Top="3350"
+		Width="1730"
+		Height="200"
+		Caption="端数値引"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSouUriage"
+		DataField="総売上金額日計"
+		Left="2025"
+		Top="710"
+		Width="1120"
+		Height="200"
+		Text="総売上金額日計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtNebikiKingaku"
+		DataField="値引金額日計"
+		Left="2025"
+		Top="1150"
+		Width="1120"
+		Height="200"
+		Text="値引金額日計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtJyunUriage"
+		DataField="純売上金額日計"
+		Left="2025"
+		Top="1370"
+		Width="1120"
+		Height="200"
+		Text="純売上金額日計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSyohizei"
+		DataField="消費税金額日計"
+		Left="2025"
+		Top="930"
+		Width="1120"
+		Height="200"
+		Text="消費税金額日計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHasuNebikiKingaku"
+		DataField="端数値引金額日計"
+		Left="2025"
+		Top="3350"
+		Width="1120"
+		Height="200"
+		Text="端数値引金額日計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKakeuriUriageKingaku"
+		DataField="掛売金額日計"
+		Left="2025"
+		Top="2910"
+		Width="1120"
+		Height="200"
+		Text="掛売金額日計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCooponUriageTurisenAriKingaku"
+		DataField="クーポン釣銭あり金額日計"
+		Left="2025"
+		Top="2250"
+		Width="1120"
+		Height="200"
+		Text="クーポン釣銭あり金額日計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCooponUriageTurisenNashiKingaku"
+		DataField="クーポン釣銭なし金額日計"
+		Left="2025"
+		Top="2470"
+		Width="1120"
+		Height="200"
+		Text="クーポン釣銭なし金額日計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKinkenUriageKingaku"
+		DataField="金券金額日計"
+		Left="2025"
+		Top="2030"
+		Width="1120"
+		Height="200"
+		Text="金券金額日計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCreditUriageKingaku"
+		DataField="クレジット金額日計"
+		Left="2025"
+		Top="1810"
+		Width="1120"
+		Height="200"
+		Text="クレジット金額日計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtGenkin"
+		DataField="現金金額日計"
+		Left="2025"
+		Top="1590"
+		Width="1120"
+		Height="200"
+		Text="現金金額日計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line89"
+		X1="6640"
+		Y1="250"
+		X2="6640"
+		Y2="3560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtRSouUriage"
+		DataField="総売上金額累計"
+		Left="3220"
+		Top="710"
+		Width="1260"
+		Height="200"
+		Text="総売上金額累計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; font-size: 10pt; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtRNebikiKingaku"
+		DataField="値引金額累計"
+		Left="3220"
+		Top="1150"
+		Width="1260"
+		Height="200"
+		Text="値引金額累計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtRJyunUriage"
+		DataField="純売上金額累計"
+		Left="3220"
+		Top="1370"
+		Width="1260"
+		Height="200"
+		Text="純売上金額累計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtRSyohizei"
+		DataField="消費税金額累計"
+		Left="3220"
+		Top="930"
+		Width="1260"
+		Height="200"
+		Text="消費税金額累計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtRGenkin"
+		DataField="現金金額累計"
+		Left="3220"
+		Top="1590"
+		Width="1260"
+		Height="200"
+		Text="現金金額累計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtRCreditUriageKingaku"
+		DataField="クレジット金額累計"
+		Left="3220"
+		Top="1810"
+		Width="1260"
+		Height="200"
+		Text="クレジット金額累計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtRKinkenUriageKingaku"
+		DataField="金券金額累計"
+		Left="3220"
+		Top="2030"
+		Width="1260"
+		Height="200"
+		Text="金券金額累計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtRCooponUriageTurisenAriKingaku"
+		DataField="クーポン釣銭あり金額累計"
+		Left="3220"
+		Top="2250"
+		Width="1260"
+		Height="200"
+		Text="クーポン釣銭あり金額累計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtRCooponUriageTurisenNashiKingaku"
+		DataField="クーポン釣銭なし金額累計"
+		Left="3220"
+		Top="2470"
+		Width="1260"
+		Height="200"
+		Text="クーポン釣銭なし金額累計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtRKakeuriUriageKingaku"
+		DataField="掛売金額累計"
+		Left="3220"
+		Top="2910"
+		Width="1260"
+		Height="200"
+		Text="掛売金額累計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtRHasuNebikiKingaku"
+		DataField="端数値引金額累計"
+		Left="3220"
+		Top="3350"
+		Width="1260"
+		Height="200"
+		Text="端数値引金額累計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMidasi31"
+		Left="255"
+		Top="2690"
+		Width="1730"
+		Height="200"
+		Caption="クーポン差額"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCooponSagaku"
+		DataField="クーポン差額金額日計"
+		Left="2025"
+		Top="2690"
+		Width="1120"
+		Height="200"
+		Text="クーポン差額金額日計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtRCooponSagaku"
+		DataField="クーポン差額金額累計"
+		Left="3220"
+		Top="2690"
+		Width="1260"
+		Height="200"
+		Text="クーポン差額金額累計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line92"
+		X1="255"
+		Y1="1580"
+		X2="255"
+		Y2="3560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSonotaKingaku"
+		DataField="その他金額日計"
+		Left="2025"
+		Top="3130"
+		Width="1120"
+		Height="200"
+		Text="その他金額日計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtRSonotaKingaku"
+		DataField="その他金額累計"
+		Left="3220"
+		Top="3130"
+		Width="1260"
+		Height="200"
+		Text="その他金額累計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMidasi0"
+		Left="15"
+		Top="45"
+		Width="1185"
+		Height="195"
+		Caption="売上日報"
+		ClassName="Normal"
+		Style="text-align: left; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMidasi1"
+		Left="2025"
+		Top="270"
+		Width="2460"
+		Height="200"
+		Caption="金　額"
+		ClassName="Normal"
+		Style="text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMidasi13"
+		Left="4560"
+		Top="490"
+		Width="1260"
+		Height="200"
+		Caption="当月予算"
+		ClassName="Normal"
+		Style="text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtYosanNebiki"
+		DataField="値引金額当月予算"
+		Left="4560"
+		Top="1150"
+		Width="1260"
+		Height="200"
+		Text="値引金額当月予算"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtYosanNebikiHi"
+		DataField="値引金額予算比"
+		Left="5870"
+		Top="1150"
+		Width="760"
+		Height="200"
+		Text="9999,99%"
+		OutputFormat="#,##0.00"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line96"
+		X1="8770"
+		Y1="250"
+		X2="8770"
+		Y2="3560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtGenkinKen"
+		DataField="現金件数日計"
+		Left="8800"
+		Top="1590"
+		Width="761"
+		Height="200"
+		Text="現金件数日計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtRCreditKen"
+		DataField="クレジット件数累計"
+		Left="9645"
+		Top="1810"
+		Width="761"
+		Height="200"
+		Text="クレジット件数累計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line97"
+		X1="9600"
+		Y1="480"
+		X2="9600"
+		Y2="3560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMidasi14"
+		Left="5870"
+		Top="490"
+		Width="760"
+		Height="200"
+		Caption="予算比"
+		ClassName="Normal"
+		Style="text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMidasi2"
+		Left="4560"
+		Top="270"
+		Width="2070"
+		Height="200"
+		Caption="予　算"
+		ClassName="Normal"
+		Style="text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMidasi3"
+		Left="6675"
+		Top="270"
+		Width="2070"
+		Height="200"
+		Caption="前年実績"
+		ClassName="Normal"
+		Style="text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMidasi4"
+		Left="8800"
+		Top="270"
+		Width="1600"
+		Height="200"
+		Caption="件　数"
+		ClassName="Normal"
+		Style="text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMidasi17"
+		Left="8820"
+		Top="490"
+		Width="760"
+		Height="200"
+		Caption="日計"
+		ClassName="Normal"
+		Style="text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMidasi18"
+		Left="9645"
+		Top="490"
+		Width="760"
+		Height="200"
+		Caption="累計"
+		ClassName="Normal"
+		Style="text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMidasi15"
+		Left="6690"
+		Top="490"
+		Width="1260"
+		Height="200"
+		Caption="前年同月"
+		ClassName="Normal"
+		Style="text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMidasi16"
+		Left="7995"
+		Top="490"
+		Width="760"
+		Height="200"
+		Caption="前年比"
+		ClassName="Normal"
+		Style="text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line98"
+		X1="7965"
+		Y1="480"
+		X2="7965"
+		Y2="3560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtYosanJyunuri"
+		DataField="純売上金額当月予算"
+		Left="4560"
+		Top="1370"
+		Width="1260"
+		Height="200"
+		Text="純売上金額当月予算"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtYosanJyunuriHi"
+		DataField="純売上金額予算比"
+		Left="5870"
+		Top="1370"
+		Width="760"
+		Height="200"
+		Text="9999,99%"
+		OutputFormat="#,##0.00"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZennenNebiki"
+		DataField="値引金額前年実績"
+		Left="6690"
+		Top="1150"
+		Width="1260"
+		Height="200"
+		Text="値引金額前年実績"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZennenNebikiHi"
+		DataField="値引金額前年前年比"
+		Left="7995"
+		Top="1150"
+		Width="760"
+		Height="200"
+		Text="9999,99%"
+		OutputFormat="#,##0.00"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZennenJyunuri"
+		DataField="純売上金額前年実績"
+		Left="6690"
+		Top="1370"
+		Width="1260"
+		Height="200"
+		Text="純売上金額前年実績"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZennenJyunuriHi"
+		DataField="純売上金額前年前年比"
+		Left="7995"
+		Top="1370"
+		Width="760"
+		Height="200"
+		Text="9999,99%"
+		OutputFormat="#,##0.00"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtRGenkinKen"
+		DataField="現金件数累計"
+		Left="9645"
+		Top="1590"
+		Width="761"
+		Height="200"
+		Text="現金件数累計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCreditKen"
+		DataField="クレジット件数日計"
+		Left="8800"
+		Top="1810"
+		Width="761"
+		Height="200"
+		Text="クレジット件数日計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKinkenKen"
+		DataField="金券件数日計"
+		Left="8800"
+		Top="2030"
+		Width="761"
+		Height="200"
+		Text="金券件数日計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCooponAriKen"
+		DataField="クーポン釣銭あり件数日計"
+		Left="8800"
+		Top="2250"
+		Width="761"
+		Height="200"
+		Text="クーポン釣銭あり件数日計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtCooponNasiKen"
+		DataField="クーポン釣銭なし件数日計"
+		Left="8800"
+		Top="2470"
+		Width="761"
+		Height="200"
+		Text="クーポン釣銭なし件数日計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKakeuriKen"
+		DataField="掛売件数日計"
+		Left="8800"
+		Top="2910"
+		Width="761"
+		Height="200"
+		Text="掛売件数日計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSonotaKen"
+		DataField="その他件数日計"
+		Left="8800"
+		Top="3130"
+		Width="761"
+		Height="200"
+		Text="その他件数日計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtHasuNebikiKen"
+		DataField="端数値引件数日計"
+		Left="8800"
+		Top="3350"
+		Width="761"
+		Height="200"
+		Text="端数値引件数日計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtRKinkenKen"
+		DataField="金券件数累計"
+		Left="9645"
+		Top="2030"
+		Width="761"
+		Height="200"
+		Text="金券件数累計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtRCooponAriKen"
+		DataField="クーポン釣銭あり件数累計"
+		Left="9645"
+		Top="2250"
+		Width="761"
+		Height="200"
+		Text="クーポン釣銭あり件数累計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtRCooponNasiKen"
+		DataField="クーポン釣銭なし件数累計"
+		Left="9645"
+		Top="2470"
+		Width="761"
+		Height="200"
+		Text="クーポン釣銭なし件数累計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtRKakeuriKen"
+		DataField="掛売件数累計"
+		Left="9645"
+		Top="2910"
+		Width="761"
+		Height="200"
+		Text="掛売件数累計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtRSonotaKen"
+		DataField="その他件数累計"
+		Left="9645"
+		Top="3130"
+		Width="761"
+		Height="200"
+		Text="その他件数累計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtRHasuNebikiKen"
+		DataField="端数値引件数累計"
+		Left="9645"
+		Top="3350"
+		Width="761"
+		Height="200"
+		Text="端数値引件数累計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label43"
+		Left="15"
+		Top="3580"
+		Width="1467"
+		Height="200"
+		Caption="グループ別内訳"
+		ClassName="Normal"
+		Style="text-align: left; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label44"
+		Left="2750"
+		Top="3810"
+		Width="1400"
+		Height="200"
+		Caption="売上金額"
+		ClassName="Normal"
+		Style="text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label45"
+		Left="4250"
+		Top="3810"
+		Width="900"
+		Height="200"
+		Caption="構成比"
+		ClassName="Normal"
+		Style="text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line99"
+		X1="2700"
+		Y1="3800"
+		X2="2700"
+		Y2="4035"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line100"
+		X1="4200"
+		Y1="3800"
+		X2="4200"
+		Y2="4035"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZennenGenkin"
+		DataField="現金前年実績"
+		Left="6690"
+		Top="1590"
+		Width="1260"
+		Height="200"
+		Text="現金前年実績"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZennenCredit"
+		DataField="クレジット前年実績"
+		Left="6690"
+		Top="1810"
+		Width="1260"
+		Height="200"
+		Text="クレジット前年実績"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZennenKinken"
+		DataField="金券前年実績"
+		Left="6690"
+		Top="2030"
+		Width="1260"
+		Height="200"
+		Text="金券前年実績"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZennenCuTuriAri"
+		DataField="クーポン釣銭あり前年実績"
+		Left="6690"
+		Top="2250"
+		Width="1260"
+		Height="200"
+		Text="クーポン釣銭あり前年実績"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZennenCuTuriNasi"
+		DataField="クーポン釣銭なし前年実績"
+		Left="6690"
+		Top="2470"
+		Width="1260"
+		Height="200"
+		Text="クーポン釣銭なし前年実績"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZennenCuSagaku"
+		DataField="クーポン差額前年実績"
+		Left="6690"
+		Top="2690"
+		Width="1260"
+		Height="200"
+		Text="クーポン差額前年実績"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZennenKake"
+		DataField="掛売前年実績"
+		Left="6690"
+		Top="2910"
+		Width="1260"
+		Height="200"
+		Text="掛売前年実績"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZennenSonota"
+		DataField="その他前年実績"
+		Left="6690"
+		Top="3130"
+		Width="1260"
+		Height="200"
+		Text="その他前年実績"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZennenHasu"
+		DataField="端数値引前年実績"
+		Left="6690"
+		Top="3350"
+		Width="1260"
+		Height="200"
+		Text="端数値引前年実績"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZennenGenkinHi"
+		DataField="現金前年前年比"
+		Left="7995"
+		Top="1590"
+		Width="760"
+		Height="200"
+		Text="9999,99%"
+		OutputFormat="#,##0.00"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZennenCreditHi"
+		DataField="クレジット前年前年比"
+		Left="7995"
+		Top="1810"
+		Width="760"
+		Height="200"
+		Text="9999,99%"
+		OutputFormat="#,##0.00"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZennenKinkenHi"
+		DataField="金券前年前年比"
+		Left="7995"
+		Top="2030"
+		Width="760"
+		Height="200"
+		Text="9999,99%"
+		OutputFormat="#,##0.00"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZennenCuTuriAriHi"
+		DataField="クーポン釣銭あり前年前年比"
+		Left="7995"
+		Top="2250"
+		Width="760"
+		Height="200"
+		Text="9999,99%"
+		OutputFormat="#,##0.00"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZennenCuTuriNasiHi"
+		DataField="クーポン釣銭なし前年前年比"
+		Left="7995"
+		Top="2470"
+		Width="760"
+		Height="200"
+		Text="9999,99%"
+		OutputFormat="#,##0.00"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZennenCuSagakuHi"
+		DataField="クーポン差額前年前年比"
+		Left="7995"
+		Top="2690"
+		Width="760"
+		Height="200"
+		Text="9999,99%"
+		OutputFormat="#,##0.00"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZennenKakeHi"
+		DataField="掛売前年前年比"
+		Left="7995"
+		Top="2910"
+		Width="760"
+		Height="200"
+		Text="9999,99%"
+		OutputFormat="#,##0.00"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZennenSonotaHi"
+		DataField="その他前年前年比"
+		Left="7995"
+		Top="3130"
+		Width="760"
+		Height="200"
+		Text="9999,99%"
+		OutputFormat="#,##0.00"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZennenHasuHi"
+		DataField="端数値引前年前年比"
+		Left="7995"
+		Top="3350"
+		Width="760"
+		Height="200"
+		Text="9999,99%"
+		OutputFormat="#,##0.00"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line101"
+		X1="0"
+		Y1="3800"
+		X2="0"
+		Y2="4035"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line102"
+		X1="5200"
+		Y1="3800"
+		X2="5200"
+		Y2="4035"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line103"
+		X1="0"
+		Y1="3800"
+		X2="5200"
+		Y2="3800"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line95"
+		X1="1995"
+		Y1="480"
+		X2="10425"
+		Y2="480"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line1"
+		X1="0"
+		Y1="700"
+		X2="10425"
+		Y2="700"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line2"
+		X1="15"
+		Y1="920"
+		X2="10425"
+		Y2="920"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line3"
+		X1="15"
+		Y1="1140"
+		X2="10425"
+		Y2="1140"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line4"
+		X1="15"
+		Y1="1360"
+		X2="10425"
+		Y2="1360"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line5"
+		X1="0"
+		Y1="1580"
+		X2="10425"
+		Y2="1580"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line71"
+		X1="270"
+		Y1="1800"
+		X2="10425"
+		Y2="1800"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line24"
+		X1="270"
+		Y1="2020"
+		X2="10425"
+		Y2="2020"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line25"
+		X1="270"
+		Y1="2240"
+		X2="10425"
+		Y2="2240"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line26"
+		X1="270"
+		Y1="2460"
+		X2="10425"
+		Y2="2460"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line72"
+		X1="270"
+		Y1="2680"
+		X2="10425"
+		Y2="2680"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line28"
+		X1="270"
+		Y1="2900"
+		X2="10425"
+		Y2="2900"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line29"
+		X1="270"
+		Y1="3120"
+		X2="10425"
+		Y2="3120"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line94"
+		X1="270"
+		Y1="3340"
+		X2="10425"
+		Y2="3340"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line104"
+		X1="0"
+		Y1="4020"
+		X2="5200"
+		Y2="4020"
+		>
+		</Control>
+<Script>
+<![CDATA[
+
+Sub OnFormat
+	if rpt.txtSouUriage.text = "" then rpt.txtSouUriage.text = 0
+	if rpt.txtSyohizei.text = "" then rpt.txtSyohizei.text = 0
+	if rpt.txtNebikiKingaku.text = "" then rpt.txtNebikiKingaku.text = 0
+	if rpt.txtJyunUriage.text = "" then rpt.txtJyunUriage.text = 0
+	if rpt.txtGenkin.text = "" then rpt.txtGenkin.text = 0
+	if rpt.txtCreditUriageKingaku.text = "" then rpt.txtCreditUriageKingaku.text = 0
+	if rpt.txtKinkenUriageKingaku.text = "" then rpt.txtKinkenUriageKingaku.text = 0
+	if rpt.txtCooponUriageTurisenAriKingaku.text = "" then rpt.txtCooponUriageTurisenAriKingaku.text = 0
+	if rpt.txtCooponUriageTurisenNashiKingaku.text = "" then rpt.txtCooponUriageTurisenNashiKingaku.text = 0
+	if rpt.txtCooponSagaku.text = "" then rpt.txtCooponSagaku.text = 0
+	if rpt.txtKakeuriUriageKingaku.text = "" then rpt.txtKakeuriUriageKingaku.text = 0
+	if rpt.txtSonotaKingaku.text = "" then rpt.txtSonotaKingaku.text = 0
+	if rpt.txtHasuNebikiKingaku.text = "" then rpt.txtHasuNebikiKingaku.text = 0
+
+	if rpt.txtRSouUriage.text = "" then rpt.txtRSouUriage.text = 0
+	if rpt.txtRSyohizei.text = "" then rpt.txtRSyohizei.text = 0
+	if rpt.txtRNebikiKingaku.text = "" then rpt.txtRNebikiKingaku.text = 0
+	if rpt.txtRJyunUriage.text = "" then rpt.txtRJyunUriage.text = 0
+	if rpt.txtRGenkin.text = "" then rpt.txtRGenkin.text = 0
+	if rpt.txtRCreditUriageKingaku.text = "" then rpt.txtRCreditUriageKingaku.text = 0
+	if rpt.txtRKinkenUriageKingaku.text = "" then rpt.txtRKinkenUriageKingaku.text = 0
+	if rpt.txtRCooponUriageTurisenAriKingaku.text = "" then rpt.txtRCooponUriageTurisenAriKingaku.text = 0
+	if rpt.txtRCooponUriageTurisenNashiKingaku.text = "" then rpt.txtRCooponUriageTurisenNashiKingaku.text = 0
+	if rpt.txtRCooponSagaku.text = "" then rpt.txtRCooponSagaku.text = 0
+	if rpt.txtRKakeuriUriageKingaku.text = "" then rpt.txtRKakeuriUriageKingaku.text = 0
+	if rpt.txtRSonotaKingaku.text = "" then rpt.txtRSonotaKingaku.text = 0
+	if rpt.txtRHasuNebikiKingaku.text = "" then rpt.txtRHasuNebikiKingaku.text = 0
+
+	if rpt.txtYosanNebiki.text = "" then rpt.txtYosanNebiki.text = 0
+	if rpt.txtYosanJyunuri.text = "" then rpt.txtYosanJyunuri.text = 0
+	if rpt.txtYosanNebikiHi.text = "" then rpt.txtYosanNebikiHi.text = "0.00"
+	if rpt.txtYosanJyunuriHi.text = "" then rpt.txtYosanJyunuriHi.text = "0.00"
+
+	if rpt.txtZennenNebiki.text = "" then rpt.txtZennenNebiki.text = 0
+	if rpt.txtZennenJyunuri.text = "" then rpt.txtZennenJyunuri.text = 0
+	if rpt.txtZennenGenkin.text = "" then rpt.txtZennenGenkin.text = 0
+	if rpt.txtZennenCredit.text = "" then rpt.txtZennenCredit.text = 0
+	if rpt.txtZennenKinken.text = "" then rpt.txtZennenKinken.text = 0
+	if rpt.txtZennenCuTuriAri.text = "" then rpt.txtZennenCuTuriAri.text = 0
+	if rpt.txtZennenCuTuriNasi.text = "" then rpt.txtZennenCuTuriNasi.text = 0
+	if rpt.txtZennenCuSagaku.text = "" then rpt.txtZennenCuSagaku.text = 0
+	if rpt.txtZennenKake.text = "" then rpt.txtZennenKake.text = 0
+	if rpt.txtZennenSonota.text = "" then rpt.txtZennenSonota.text = 0
+	if rpt.txtZennenHasu.text = "" then rpt.txtZennenHasu.text = 0
+
+	if rpt.txtZennenNebikiHi.text = "" then rpt.txtZennenNebikiHi.text = "0.00"
+	if rpt.txtZennenJyunuriHi.text = "" then rpt.txtZennenJyunuriHi.text = "0.00"
+	if rpt.txtZennenGenkinHi.text = "" then rpt.txtZennenGenkinHi.text = "0.00"
+	if rpt.txtZennenCreditHi.text = "" then rpt.txtZennenCreditHi.text = "0.00"
+	if rpt.txtZennenKinkenHi.text = "" then rpt.txtZennenKinkenHi.text = "0.00"
+	if rpt.txtZennenCuTuriAriHi.text = "" then rpt.txtZennenCuTuriAriHi.text = "0.00"
+	if rpt.txtZennenCuTuriNasiHi.text = "" then rpt.txtZennenCuTuriNasiHi.text = "0.00"
+	if rpt.txtZennenCuSagakuHi.text = "" then rpt.txtZennenCuSagakuHi.text = "0.00"
+	if rpt.txtZennenKakeHi.text = "" then rpt.txtZennenKakeHi.text = "0.00"
+	if rpt.txtZennenSonotaHi.text = "" then rpt.txtZennenSonotaHi.text = "0.00"
+	if rpt.txtZennenHasuHi.text = "" then rpt.txtZennenHasuHi.text = "0.00"
+
+	if rpt.txtGenkinKen.text = "" then rpt.txtGenkinKen.text = 0
+	if rpt.txtCreditKen.text = "" then rpt.txtCreditKen.text = 0
+	if rpt.txtKinkenKen.text = "" then rpt.txtKinkenKen.text = 0
+	if rpt.txtCooponAriKen.text = "" then rpt.txtCooponAriKen.text = 0
+	if rpt.txtCooponNasiKen.text = "" then rpt.txtCooponNasiKen.text = 0
+	if rpt.txtKakeuriKen.text = "" then rpt.txtKakeuriKen.text = 0
+	if rpt.txtSonotaKen.text = "" then rpt.txtSonotaKen.text = 0
+	if rpt.txtHasuNebikiKen.text = "" then rpt.txtHasuNebikiKen.text = 0
+
+	if rpt.txtRGenkinKen.text = "" then rpt.txtRGenkinKen.text = 0
+	if rpt.txtRCreditKen.text = "" then rpt.txtRCreditKen.text = 0
+	if rpt.txtRKinkenKen.text = "" then rpt.txtRKinkenKen.text = 0
+	if rpt.txtRCooponAriKen.text = "" then rpt.txtRCooponAriKen.text = 0
+	if rpt.txtRCooponNasiKen.text = "" then rpt.txtRCooponNasiKen.text = 0
+	if rpt.txtRKakeuriKen.text = "" then rpt.txtRKakeuriKen.text = 0
+	if rpt.txtRSonotaKen.text = "" then rpt.txtRSonotaKen.text = 0
+	if rpt.txtRHasuNebikiKen.text = "" then rpt.txtRHasuNebikiKen.text = 0
+
+
+ 	rpt.[txtYosanNebikiHi].Text = rpt.[txtYosanNebikiHi].Text + "%"
+ 	rpt.[txtYosanJyunuriHi].Text = rpt.[txtYosanJyunuriHi].Text + "%"
+ 	rpt.[txtZennenNebikiHi].Text = rpt.[txtZennenNebikiHi].Text + "%"
+ 	rpt.[txtZennenJyunuriHi].Text = rpt.[txtZennenJyunuriHi].Text + "%"
+ 	rpt.[txtZennenGenkinHi].Text = rpt.[txtZennenGenkinHi].Text + "%"
+ 	rpt.[txtZennenCreditHi].Text = rpt.[txtZennenCreditHi].Text + "%"
+ 	rpt.[txtZennenKinkenHi].Text = rpt.[txtZennenKinkenHi].Text + "%"
+ 	rpt.[txtZennenCuTuriAriHi].Text = rpt.[txtZennenCuTuriAriHi].Text + "%"
+ 	rpt.[txtZennenCuTuriNasiHi].Text = rpt.[txtZennenCuTuriNasiHi].Text + "%"
+ 	rpt.[txtZennenCuSagakuHi].Text = rpt.[txtZennenCuSagakuHi].Text + "%"
+ 	rpt.[txtZennenKakeHi].Text = rpt.[txtZennenKakeHi].Text + "%"
+ 	rpt.[txtZennenSonotaHi].Text = rpt.[txtZennenSonotaHi].Text + "%"
+ 	rpt.[txtZennenHasuHi].Text = rpt.[txtZennenHasuHi].Text + "%"
+	
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="Detail" Name="Detail"
+		Height="165"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="txtGroupNm"
+		DataField="ﾒﾆｭｰｸﾞﾙｰﾌﾟ名称"
+		Left="0"
+		Top="0"
+		Width="2600"
+		Height="200"
+		Text="NNNNNNNNNNNN"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.DataControl"
+		Name="AdoConn"
+		Left="0"
+		Top="2280"
+		Width="484"
+		Height="472"
+		Visible="0"
+		LockType="1"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line23"
+		X1="0"
+		Y1="0"
+		X2="0"
+		Y2="230"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line46"
+		X1="2700"
+		Y1="0"
+		X2="2700"
+		Y2="230"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line47"
+		X1="5200"
+		Y1="0"
+		X2="5200"
+		Y2="230"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line51"
+		X1="4200"
+		Y1="0"
+		X2="4200"
+		Y2="230"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtGroupUriagekin"
+		DataField="売上金額"
+		Left="2750"
+		Top="0"
+		Width="1401"
+		Height="200"
+		Text="売上金額"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtGroupKoseihi"
+		DataField="構成比"
+		Left="4250"
+		Top="0"
+		Width="906"
+		Height="200"
+		Text="9999,99%"
+		OutputFormat="#,##0.00"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; text-align: right; font-size: 9pt; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line20"
+		X1="0"
+		Y1="210"
+		X2="5200"
+		Y2="210"
+		>
+		</Control>
+<Script>
+<![CDATA[
+
+Sub OnFormat
+	if rpt.txtGroupUriagekin.text = "" then
+		rpt.[txtGroupUriagekin].Text = "0"
+	end if
+
+	if rpt.txtGroupKoseihi.text = "" then
+		rpt.txtGroupKoseihi.text = "0.00"	
+	end if
+
+	rpt.[txtGroupKoseihi].Text = rpt.[txtGroupKoseihi].Text + "%"
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfTenpo"
+		Height="3015"
+		NewPage="2"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="txtgfKigyoCd"
+		DataField="企業CD"
+		Left="6885"
+		Top="0"
+		Width="525"
+		Height="255"
+		Visible="0"
+		Text="9999"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtgfTenpoCd"
+		DataField="店舗CD"
+		Left="7425"
+		Top="0"
+		Width="540"
+		Height="255"
+		Visible="0"
+		Text="9999"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.SubReport"
+		Name="srptJikantai"
+		Left="0"
+		Top="240"
+		Width="10485"
+		Height="400"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidSession"
+		DataField="SESSIONID"
+		Left="8415"
+		Top="0"
+		Width="540"
+		Height="255"
+		Visible="0"
+		Text="9999"
+		CanGrow="0"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="hidWkTime"
+		DataField="作成日時"
+		Left="9045"
+		Top="0"
+		Width="540"
+		Height="255"
+		Visible="0"
+		Text="9999"
+		CanGrow="0"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.SubReport"
+		Name="srptShain"
+		Left="15"
+		Top="885"
+		Width="10000"
+		Height="400"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line57"
+		X1="0"
+		Y1="0"
+		X2="0"
+		Y2="220"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line59"
+		X1="2700"
+		Y1="0"
+		X2="2700"
+		Y2="220"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line64"
+		X1="4200"
+		Y1="0"
+		X2="4200"
+		Y2="220"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line65"
+		X1="5200"
+		Y1="0"
+		X2="5200"
+		Y2="220"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label46"
+		Left="15"
+		Top="0"
+		Width="2600"
+		Height="200"
+		Caption="合　計"
+		ClassName="Normal"
+		Style="text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtGroupUriagekinKei"
+		DataField="売上金額"
+		Left="2750"
+		Top="0"
+		Width="1401"
+		Height="200"
+		Text="売上金額"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghTenpo"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line69"
+		X1="0"
+		Y1="210"
+		X2="5200"
+		Y2="210"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="Shape3"
+		Left="0"
+		Top="1425"
+		Width="7935"
+		Height="1560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Shape"
+		Name="Shape4"
+		Left="8230"
+		Top="1940"
+		Width="2180"
+		Height="1000"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label47"
+		Left="45"
+		Top="1440"
+		Width="1185"
+		Height="195"
+		Caption="[コ メ ン ト]"
+		ClassName="Normal"
+		Style="text-align: left; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line105"
+		X1="9320"
+		Y1="1940"
+		X2="9320"
+		Y2="2940"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line106"
+		X1="130"
+		Y1="1870"
+		X2="7750"
+		Y2="1870"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line107"
+		X1="130"
+		Y1="2140"
+		X2="7750"
+		Y2="2140"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line108"
+		X1="130"
+		Y1="2410"
+		X2="7750"
+		Y2="2410"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line109"
+		X1="130"
+		Y1="2680"
+		X2="7750"
+		Y2="2680"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line110"
+		X1="8230"
+		Y1="2170"
+		X2="10410"
+		Y2="2170"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label48"
+		Left="8270"
+		Top="1980"
+		Width="980"
+		Height="195"
+		Caption="店長　印"
+		ClassName="Normal"
+		Style="text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label49"
+		Left="9380"
+		Top="1980"
+		Width="980"
+		Height="195"
+		Caption="担当者　印"
+		ClassName="Normal"
+		Style="text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label13"
+		Left="0"
+		Top="675"
+		Width="1326"
+		Height="200"
+		Caption="勤怠内訳"
+		ClassName="Normal"
+		Style="text-align: left; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+
+Sub OnFormat
+	set rpt.srptJikantai.object = MyClass.GetSubrpt700(rpt.txtgfKigyoCd.Text,rpt.txtgfTenpoCd.Text,rpt.hidSession.Text,rpt.hidWkTime.Text,0)
+	set rpt.srptShain.object = MyClass.GetSubrpt700(rpt.txtgfKigyoCd.Text,rpt.txtgfTenpoCd.Text,rpt.hidSession.Text,rpt.hidWkTime.Text,1)
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="GroupFooter1"
+		Visible="0"
+		Height="0"
+	>
+	</Section>
+	<Section Type="PageFooter" Name="PageFooter"
+		Height="360"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="ReportFooter" Name="ReportFooter"
+		Height="0"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+</Sections>
+</ActiveReportsLayout>

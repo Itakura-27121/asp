@@ -1,0 +1,12 @@
+<div style="width:500px;height:120px;">
+	<input type="hidden" class="LayerHeight" value="120">
+    <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloserSecond">
+    <div class="divTitleBox1 divTitleBox1_ta">
+        <div class="divTitleBox2 divTitleBox2_ta">
+            <div class="divTitleBox3">「使用終了日」の説明</div>
+        </div>
+    </div>
+    <div class="divDescriptionFrame" style="margin-top: 10px;">
+        発注分類の使用終了日
+    </div>
+</div>

@@ -1,0 +1,21 @@
+<div style="width:800px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「営業所指定出力時設定」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		[請求元住所表示区分]が「表示する」設定で営業所を指定して請求書を出力する場合、<br>
+		この画面上に表示されている請求元住所情報・振込先情報を表示するか、<br>
+		「営業所情報設定」の住所情報・振込先情報を表示するかの設定です。<br><br>
+		 ・営業所情報を表示<br>
+                　 …営業所指定出力時は「営業所情報設定」で設定されている営業所の情報を表示します。(初期値)<br><br>
+		 ・仕入先情報を表示<br>
+                　 …営業所指定出力時もこの画面内に表示されている住所情報・振込先情報を表示します。
+	</div>
+</div>

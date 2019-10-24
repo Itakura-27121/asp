@@ -1,0 +1,331 @@
+body {
+	background: url(null) fixed;
+}
+
+/***********************************************************************
+ コマンド部用CSS
+*/
+.divCommand {
+	background-color: white;
+	position: fixed;
+	top: 0px;
+	left: 0px;
+	margin-top:0px;
+	 
+	/* IEのposition:fixedを実現 */
+	position: expression('absolute');
+	top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+	left: expression((documentElement.scrollLeft || document.body.scrollLeft) + 'px');
+}
+
+.divMain {
+	margin-bottom:40px;
+}
+
+.divCommandSelect {
+	width:130px;
+}
+
+.divImageLBlock {
+	position: relative;
+}
+
+.divImageMBlock {
+	position: absolute;
+	top: 10px;
+	left: 0px;
+}
+
+/***********************************************************************
+ DIV用CSS
+	LargeSegmentBlock        : 大ブロック
+	LargeSegmentTitleHeader  : 大ブロックのタイトル
+	LargeSegmentMidashi      : 大ブロックの見出し＋クリアボタン部
+	MiddleSegmentBlock       : 中ブロック
+	MiddleSegmentButtonBlock : 中ブロックの表示切替ボタン配置ブロック
+	ShohinMeisaiBlock_Odd    : 商品明細ブロック(奇数行)
+	ShohinMeisaiBlock_Even   : 商品明細ブロック(偶数行)
+	SelectedShohinBlock_Odd  : 選択済商品ブロック(奇数行)
+	SelectedShohinBlock_Even : 選択済商品ブロック(偶数行)
+	PageInfoBlock            : ページ情報
+	FullWidth                : 画面の横幅をフルに使うDIV用
+	HalfWidth                : 画面の横幅を半分使うDIV用
+*/
+
+div.LargeSegmentBlock {
+	margin-top:10px;
+	margin-left:5px;
+	padding:5px;
+	color: black;
+	border-bottom: 2px #bbbbbb solid;
+	border-right: 2px #bbbbbb solid;
+	background:-moz-linear-gradient(left, #ffe4b5, #fffff0);
+	background:-webkit-gradient(linear, left top, right top, from(#ffe4b5), to(#fffff0));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=1,StartColorStr=#ffe4b5,EndColorStr=#fffff0);
+}
+div.LargeSegmentTitleHeader {
+	padding:3px;
+	vertical-align:middle;
+	background:-moz-linear-gradient(left, #303030, #fffff0);
+	background:-webkit-gradient(linear, left top, right top, from(#303030), to(#fffff0));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=1,StartColorStr=#303030,EndColorStr=#fffff0);	
+}
+div.LargeSegmentTitleHeader td {
+	color:white;
+}
+div.LargeSegmentMidashi {
+	margin-top:2px;
+	padding:3px;
+	border:1px #008000 solid;
+	background:-moz-linear-gradient(#f0fff0, #90ee90);
+	background:-webkit-gradient(linear, left top, left bottom, from(#f0fff0), to(#90ee90));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#f0fff0,EndColorStr=#90ee90);	
+}
+div.LargeSegmentMidashi_Gray {
+	background:-moz-linear-gradient(#fff8dc, #d2b48c);
+	background:-webkit-gradient(linear, left top, left bottom, from(#fff8dc), to(#d2b48c));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fff8dc,EndColorStr=#d2b48c);	
+}
+div.LargeSegmentMidashi table td {
+	font-size:16px;
+	vertical-align:middle;
+}
+div.MiddleSegmentButtonBlock {
+	padding:3px;
+}
+div.MiddleSegmentBlock {
+	border:1px black solid;
+	padding:3px;
+	margin-bottom:3px;
+	display:none;
+}
+div.ShohinMeisaiBlock_Odd {
+	background-color:#ffdab9;
+	padding:1 5 1 5;
+}
+div.ShohinMeisaiBlock_Even {
+	background-color:#ffffff;
+	padding:1 5 1 5;
+}
+div.SelectedShohinBlock_Odd {
+	background-color:#fffacd;
+	padding:3 3 3 3;
+}
+div.SelectedShohinBlock_Even {
+	padding:3 3 3 3;
+}
+div.PageInfoBlock {
+	margin-top:5px;
+	margin-left:5px;
+}
+div.FullWidth {
+	width:900px;
+}
+div.FullWidth div {
+	width:890px;
+}
+div.FullWidth div div {
+	width:880px;
+}
+div.HalfWidth {
+	width:440px;
+}
+div.HalfWidth div {
+	width:430px;
+}
+div.HalfWidth div div {
+	width:420px;
+}
+
+/***********************************************************************
+ 明細部用CSS
+*/
+
+.cell_header_ssf010 {
+	width:200px;
+	padding:5px;
+}
+
+.cell_header_ssf010_2 {
+	width:170px;
+	padding:5px;
+}
+
+.cell_field_always {
+	width:500px;
+	padding:5px;
+}
+
+.cell_field_always_2 {
+	width:450px;
+	padding:5px;
+}
+
+.cell_field_img {
+	width:200px;
+	border: 1px #bbbbbb solid;
+	bgcolor:white;
+}
+
+.cell_field_img_2 {
+	width:100px;
+	border: 1px #bbbbbb solid;
+	bgcolor:white;
+}
+
+.cell_field_normal {
+	width:700px;
+	padding:5px;
+}
+
+.cell_field_normal_2 {
+	width:600px;
+	padding:5px;
+}
+
+.cell_font01 {
+	color: white;
+}
+
+.cell_font02 {
+	color: blue;
+}
+
+.ShohinImage {
+	width:200px;
+	height:160px;
+}
+
+.ShohinImage_2 {
+	width:150px;
+	height:140px;
+}
+
+.cell_field_pop_tr {
+	bgcolor:lightgreen;
+}
+
+.cell_field_pop_td {
+	border: 1px #bbbbbb solid;
+	padding: 2;
+}
+
+.cell_field_pop_td2 {
+	align: center;
+	bgcolor:lightgreen;
+}
+
+.cell_field_pop_td_Sp {
+	border: 1px #707070 solid;
+	padding: 5;
+}
+
+.cell_border_sp {
+	border: 1px #707070 solid;
+}
+
+.table_default{
+    width:925px;
+}
+
+.vertical {
+    text-align:center;
+    writing-mode: tb-rl;
+    direction: ltr;
+}
+/***********************************************************************
+ レイヤー用CSS
+*/
+.tblLayer {
+	width: 100%;
+	border: 1px #bbbbbb solid;
+}
+
+.trLayer {
+	height: 30px;
+	border: 1px #bbbbbb solid;
+}
+
+.trLayer2 {
+	height: 100px;
+	border: 1px #bbbbbb solid;
+}
+
+.tdLayer {
+	width: 80px;
+	border: 1px #bbbbbb solid;
+}
+
+.tdLayer2 {
+	border: 1px #bbbbbb solid;
+}
+
+#idCatalogLayer {
+	background-color:white;
+	width:500px;
+	height:auto;
+	padding: 20 20 20 20;
+	text-align:left;
+}
+
+#idSelectDownloadLayer {
+	background-color:white;
+	width:900px;
+	height:auto;
+	padding: 20 20 20 20;
+	text-align:left;
+}
+
+#idDownloadLayer {
+	background-color:white;
+	width:500px;
+	height:auto;
+	padding: 20 20 20 20;
+	text-align:left;
+}
+
+#idDivPopTenkai {
+	vertical-align:top;
+}
+
+/***********************************************************************
+ Ajax用CSS
+	imgAjaxWait           : AjaxWait画像
+	idAjaxWaitBlock       : Wait中操作のブロックレイヤー
+	idAjaxWaitBlockIFrame : Wait中操作のブロックレイヤー(IE用)
+
+*/
+
+#imgAjaxWait {
+	z-index:60;
+	position:absolute;
+	top:50%;
+	left:50%;
+	margin-top:-5px;
+	margin-left:-5px;
+	display:none;
+}
+#idAjaxWaitBlock {
+	z-index:50;
+	position:absolute;
+	top:0px; left:0px;
+	width:100%;
+	height:100%;
+	display:none;
+	background-color:black;
+	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
+	filter:alpha( opacity=0 );			/*IE7以前用*/
+	opacity:0;							/*IE以外用*/
+}
+#idAjaxWaitBlockIFrame {
+	z-index:50;
+	position:absolute;
+	top:0px; left:0px;
+	width:100%;
+	height:100%;
+	display:none;
+	background-color:black;
+	-ms-filter:'alpha( opacity=40 )';	/*IE8以降用*/
+	filter:alpha( opacity=40 );			/*IE7以前用*/
+	opacity:0.4;						/*IE以外用*/
+}

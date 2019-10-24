@@ -1,0 +1,19 @@
+<div style="width:800px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「食材自動切替区分」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		１つの企業食材に対して業者食材の切替え（終売→後継品等）があった場合、自動で切替えるかどうか設定します。<br>
+        ※食材自動承認区分で「承認有り（新規食材/更新食材両方）」を選択している場合のみ設定できます。<br>
+        　切替なし：食材仕入先設定で手動で行います。（初期値）<br>
+        　切替あり：自動で切り替えます。
+
+	</div>
+</div>

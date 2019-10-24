@@ -1,0 +1,18 @@
+<div style="width:540px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1">
+		<div class="divTitleBox2">
+			<div class="divTitleBox3">
+				「その他使用食材」の説明
+			</div>
+		</div>
+	</div>
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		「その他使用食材」は、ASPIT上で取引のない(企業食材マスタ上に存在しない）食材を、</BR>
+		調理工程表の使用食材として表示したい場合に入力します。</BR>
+		なお、ここで入力できる内容は、「食材名称」「使用数量」「調理単位」のみです。</BR>
+		単価は入力できないため、メニューの原価にも反映されません。</BR>
+		メニューの原価として反映させたい場合は、企業食材マスタで食材として登録を行ってください。
+	</div>
+</div>

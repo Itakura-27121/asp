@@ -1,0 +1,42 @@
+/***********************************************************************
+ 食材レイヤー用CSS
+***********************************************************************/
+#idSafetyFoodInfoLayer_Shokuzai {
+	background-color:white;
+	height:auto;
+	padding: 10px 10px 10px 10px;
+	text-align:left;
+}
+
+div.divLayerFrame{
+	width:92%;
+	border:2px solid blue;
+	margin-top:10px;
+	padding:10px;
+}
+
+#idSafetyFoodInfoLayer_Shokuzai {
+	width:710px;
+}
+
+/*食材名表示*/
+.Layer_Shokuzai
+{
+    color:Blue;
+    font-weight:bold;
+}
+
+/*レイヤタイトル矢印用*/
+.Layer_Arrow
+{
+    color:Blue;
+    font-weight:bold;
+    font-size:28px;
+}
+
+/*レイヤタイトル用*/
+.Layer_Title
+{
+    font-weight:bold;
+    font-size:20px;
+}

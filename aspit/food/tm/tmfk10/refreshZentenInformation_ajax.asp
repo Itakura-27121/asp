@@ -1,0 +1,114 @@
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<%
+Response.Charset = "Shift_JIS"
+'************************************************************************
+' INCLUDE (include_ajax.aspと個別INCLUDEを記載すること)
+'************************************************************************
+%>
+<!--#INCLUDE FILE="../tmfk10/include_ajax.asp"-->
+<%
+Response.Clear()
+'************************************************************************
+'*  ファイル名  : refreshZentenInformation_ajax.asp
+'*  機能概要    : 全店準拠の「次へ」ボタン表示有無
+'*  備考        : 
+'*  更新履歴    : Rev 15.10.21 新規作成 by 八太
+'************************************************************************
+    
+    '--------------------------------------------------------
+    ' セッションチェック
+    '--------------------------------------------------------
+    If Not(cfSessionCheck_t) Then
+        Response.End
+    End If
+    
+    '--------------------------------------------------------
+    ' POSTされた値を取得
+    '--------------------------------------------------------
+    Set apRequestDataMap = New RequestDataMap
+    agstrLogName                = apRequestDataMap.GetStr("strLogName")
+    aplngKigyoCd                = apRequestDataMap.GetLng("idKigyoCd", 0)
+    aplngPosType                = apRequestDataMap.GetLng("idPosType", 0)
+
+    aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
+    Call csOutputLogDebug("MAIN(refreshZentenInformation_ajax.asp)", "agstrLogName:" & agstrLogName, agblnDebugMode)
+    Call csOutputLogDebug("MAIN(refreshZentenInformation_ajax.asp)", "aplngKigyoCd:" & aplngKigyoCd, agblnDebugMode)
+    Call csOutputLogDebug("MAIN(refreshZentenInformation_ajax.asp)", "aplngPosType:" & aplngPosType, agblnDebugMode)
+
+    '--------------------------------------------------
+    ' DB接続
+    '--------------------------------------------------
+    If cfConnectDatabase = False Then
+        Response.End
+    End If
+    
+    '--------------------------------------------------
+    ' メイン処理
+    '--------------------------------------------------
+    If afGetZentenInformation() Then
+        '取得OK（取得値そのまま）
+    Else
+        '取得NG
+    End If
+
+    If afGetPosTypeInformation() Then
+        '取得OK（取得値そのまま）
+    Else
+        '取得NG
+    End If
+    
+    '--------------------------------------------------
+    ' DB接続解除
+    '--------------------------------------------------
+    Call cfCloseDatabase
+    
+    
+    '--------------------------------------------------------
+    ' 返却データ作成
+    '--------------------------------------------------------
+    Call asCreateJSON_RefreshZentenInformation()
+    Set apRequestDataMap = Nothing
+    
+
+Sub asCreateJSON_RefreshZentenInformation()
+'************************************************************************
+'*  関数名      : Sub asCreateJSON_RefreshZentenInformation()
+'*  機能概要    : 結果JSON返却処理
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 15.10.21 新規作成 by 八太
+'************************************************************************
+    Dim xlngUsableZenten
+
+    If apPosTypeInformation.RecordCnt <> 0 Then
+        xlngUsableZenten = apPosTypeInformation.RecordTbl(P_CON_IDX_FORMAT_ZENTENUSE, 0)
+    Else 
+        xlngUsableZenten = 0
+    End If
+    Dim xMessage
+    Select Case aplngResultCode
+    Case G_CON_RESULT_CODE_SUCCESSFUL
+        '"登録が終了しました。"
+        xMessage = MSG_INF001
+    Case G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        '"処理がタイムアウトになりました。<br>時間をおいて再度実行してください。"
+        xMessage = MSG_ERR001
+    Case Else
+        '"サーバーエラーです。"
+        xMessage = MSG_ERR057
+    End Select
+    
+    Response.Clear()
+    Response.ContentType = "text/html"
+    Response.Charset = "Shift_JIS"
+%>
+{
+ "lngResultCode"    : <% cwStr(aplngResultCode) %>
+,"strResultMessage" : "<% Response.Write xMessage %>"
+,"lngUsableZenten"  : <% cwStr(xlngUsableZenten) %>
+,"lngExistsZenten"  : <% cwStr(apZentenInformation.RecordCnt) %>
+}
+<%
+End Sub
+%>

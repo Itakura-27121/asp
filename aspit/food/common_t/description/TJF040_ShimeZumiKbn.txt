@@ -1,0 +1,14 @@
+<div style="width:500px;height:120px;">
+	<input type="hidden" class="LayerHeight" value="120">
+    <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+    <div class="divTitleBox1">
+        <div class="divTitleBox2">
+            <div class="divTitleBox3">「締済伝票表示区分」の説明</div>
+        </div>
+    </div>
+    <div class="divDescriptionFrame" style="margin-top: 10px;">
+        表示する：買掛締済かつ未出荷の伝票を表示する。<br>
+		&nbsp;<br>
+        表示しない：買掛締済かつ未出荷の伝票は表示しない。(初期値)<br>
+    </div>
+</div>

@@ -1,0 +1,11 @@
+if exists (select * from sysobjects where id = object_id(N'[*UserID*].[*MyAppID*_Kouho]') and OBJECTPROPERTY(id, N'IsUserTable') = 1)
+drop table [*UserID*].[*MyAppID*_Kouho]
+GO
+
+CREATE TABLE [*UserID*].[*MyAppID*_Kouho] (
+	[KouhoID] [char] (50) NULL ,
+	[KouhoSeq] [int] NULL ,
+	[KouhoName] [char] (50) NULL ,
+	[KouhoValue] [char] (50) NULL
+) ON [PRIMARY]
+GO

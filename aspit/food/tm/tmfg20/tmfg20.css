@@ -1,0 +1,98 @@
+/************************************************************************
+'*  ファイル名: tmfg20.css
+'*  機能概要　: 固有スタイルシート
+'*  備考　　　:
+'*  更新履歴　: Rev11.10.7 新規作成 by 高木
+'***********************************************************************/
+div.divCopyArea {
+    background-color:white;
+    margin-top: auto;
+    margin-bottom: auto;
+    width:600px;
+    height:600px;
+    top:20px;
+    left:30px;
+}
+
+div.divTourokuArea {
+    background-color:white;
+    margin-top: auto;
+    margin-bottom: auto;
+    width:600px;
+    height:200px;
+    top:20px;
+    left:30px;
+}
+
+.divScroll {
+    width: 517px;
+    height: 282px;
+    overflow: auto;
+    margin-left:10px;
+    text-align:left;
+}
+
+table.tablewidth{
+	width: 500px;;
+}
+
+table.tablemargin_top_0{
+	margin-top: 0px;
+	border-top-style:none;
+}
+
+table.tablemargin_bottom_0{
+	margin-bottom: 0px;
+	border-bottom-style:none;
+}
+
+/*
+ セル属性クラス
+	cell_header     : 明細ヘッダ項目
+	cell_field      : 明細フィールド値項目
+	sub_cell_header : 明細ヘッダ項目（レイヤ用）
+	sub_cell_field  : 明細フィールド値項目（レイヤ用）
+*/
+.cell_field2 {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#FFDAB9, #F4A460);
+	background:-webkit-gradient(linear, left top, left bottom, from(#FFDAB9), to(#F4A460));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FFDAB9,EndColorStr=#F4A460);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FFDAB9,EndColorStr=#F4A460)";
+}
+.cell_field3 {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#FFF0F5, #FFC0CB);
+	background:-webkit-gradient(linear, left top, left bottom, from(#FFF0F5), to(#FFC0CB));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FFF0F5,EndColorStr=#FFC0CB);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FFF0F5,EndColorStr=#FFC0CB)";
+}
+.cell_field4 {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#fff0f8, #FFA07A);
+	background:-webkit-gradient(linear, left top, left bottom, from(#fff0f8), to(#FFA07A));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fff0f8,EndColorStr=#FFA07A);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fff0f8,EndColorStr=#FFA07A)";
+}
+
+/********************************
+    共通
+********************************/
+
+/* メッセージ */
+.font_red{
+	color: red;
+	font-weight: bold;
+}
+.font_black{
+	color: black;
+	font-weight: bold;
+}
+
+body
+{
+    overflow-x: hidden;
+}

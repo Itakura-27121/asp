@@ -1,0 +1,17 @@
+<div style="width:800px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「諸口置換」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		使用できない食材の出荷データ（伝票データ）がFTP経由で送られてきた際、「諸口」で登録されている食材に置き換えるかどうか設定します。<br>
+        　しない：置き換えません。（初期値）<br>
+        　する：置き換えます。どの食材に置き換えるか「食材表示」ボタンを押して設定します。
+	</div>
+</div>

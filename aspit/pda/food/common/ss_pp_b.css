@@ -1,0 +1,71 @@
+BODY
+{
+    FONT-SIZE: 10pt;
+    OVERFLOW: hidden;
+    FONT-FAMILY: '‚l‚r ‚oƒSƒVƒbƒN'
+}
+P
+{
+    FONT-SIZE: 10pt;
+    FONT-FAMILY: '‚l‚r ‚oƒSƒVƒbƒN'
+}
+TR
+{
+    FONT-SIZE: 10pt;
+    FONT-FAMILY: '‚l‚r ‚oƒSƒVƒbƒN'
+}
+TD
+{
+    FONT-SIZE: 10pt;
+    FONT-FAMILY: '‚l‚r ‚oƒSƒVƒbƒN'
+}
+TD.txtTitle
+{
+    FONT-WEIGHT: bold;
+    FONT-SIZE: 56px;
+    COLOR: #0000ff;
+    HEIGHT: 23%
+}
+TD.txtMongon
+{
+    FONT-SIZE: 18px
+}
+TD.txtbgcolor
+{
+    FONT-SIZE: 20pt;
+    WIDTH: 25%;
+    COLOR: white;
+    BACKGROUND-COLOR: #d296ff;
+    TEXT-ALIGN: center
+}
+TD.Err
+{
+    FONT-WEIGHT: bold;
+    FONT-SIZE: 20px;
+    COLOR: red
+}
+.Err_Btn
+{
+    FONT-SIZE: 18px;
+    WIDTH: 200px;
+    HEIGHT: 50px
+}
+.Kara
+{
+    WIDTH: 5%
+}
+TD.Txt_TD
+{
+    WIDTH: 45%
+}
+.Txt
+{
+    FONT-SIZE: 20pt;
+    WIDTH: 235px
+}
+.Btn
+{
+    FONT-SIZE: 30px;
+    WIDTH: 160px;
+    HEIGHT: 60px
+}

@@ -1,0 +1,274 @@
+body {
+	background: url(null) fixed;
+}
+
+div.divCommandLock {
+	background-color: white;
+	position: fixed;
+	top: 0px;
+	left: 0px;
+	margin-top:0px;
+	 
+	/* IEのposition:fixedを実現 */
+	position: expression('absolute');
+	top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+}
+
+div.divMain {
+	padding-top:0px;
+	margin-bottom:40px;
+}
+#divMeisai
+{
+    height:auto;
+}
+.divMessageClass{
+	text-align: center;
+}
+
+
+/***********************************************************************
+ Ajax用CSS
+	imgAjaxWait           : AjaxWait画像
+	idAjaxWaitBlock       : Wait中操作のブロックレイヤー
+	idAjaxWaitBlockIFrame : Wait中操作のブロックレイヤー(IE用)
+
+*/
+
+#imgAjaxWait {
+	z-index:60;
+	position:absolute;
+	top:50%;
+	left:50%;
+	margin-top:-5px;
+	margin-left:-5px;
+	display:none;
+}
+#idAjaxWaitBlock {
+	z-index:50;
+	position:absolute;
+	top:0px; left:0px;
+	width:100%;
+	height:100%;
+	display:none;
+	background-color:black;
+	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
+	filter:alpha( opacity=0 );			/*IE7以前用*/
+	opacity:0;							/*IE以外用*/
+}
+#idAjaxWaitBlockIFrame {
+	z-index:50;
+	position:absolute;
+	top:0px; left:0px;
+	width:100%;
+	height:100%;
+	display:none;
+	background-color:black;
+	-ms-filter:'alpha( opacity=40 )';	/*IE8以降用*/
+	filter:alpha( opacity=40 );			/*IE7以前用*/
+	opacity:0.4;						/*IE以外用*/
+}
+
+/***********************************************************************
+ 明細部
+***********************************************************************/
+/*明細ヘッダ固定用*/
+.FixedArea{Z-INDEX: 11; WIDTH:100%; POSITION: fixed;
+   POSITION: expression('relative'); BACKGROUND-COLOR: white; 
+   MARGIN-TOP: 0px; TOP: 0px;TOP: expression((documentElement.scrollTop || document.body.scrollTop) + 'px'); LEFT: 0px;
+}
+
+/*<br>した部分のせいで固定部分が動いてしまう対応*/
+.meisai_cell_header {
+	padding: 0px 5px 0px 5px;
+	height: 30px;
+	vertical-align: middle;
+	color: white;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#4169E1, #0000FF);
+	background:-webkit-gradient(linear, left top, left bottom, from(#4169E1), to(#0000FF));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#4169E1,EndColorStr=#0000FF);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#4169E1,EndColorStr=#0000FF)";
+}
+
+.cell_field_haisobumon {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#ccffcc, #b7ffb7);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ccffcc), to(#b7ffb7));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ccffcc,EndColorStr=#b7ffb7);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ccffcc,EndColorStr=#b7ffb7)";
+}
+.cell_field_hachusoteinohin {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#ffff9e, #ffff84);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffff9e), to(#ffff84));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffff9e,EndColorStr=#ffff84);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffff9e,EndColorStr=#ffff84)";
+}
+/*******************
+ ﾀﾌﾞﾚｯﾄ・ｽﾏﾎ
+*******************/
+/*条件を変えて再検索部*/
+TABLE.kensakuJyokenChange {
+    width: 100%;
+    padding: 3px;
+    margin-bottom: 5px;
+    background: -webkit-gradient(linear, center top, center bottom, from(whitesmoke), to(silver));
+    -webkit-box-shadow: gray 3px 3px 3px;
+    border: 1px #696969 solid;
+}
+/*配送部門*/
+.haiso{
+	background: -webkit-gradient(linear, center top, center bottom, from(lightblue), to(#9bbfcc));
+}  
+/*指定日発注*/
+.Select{
+	background: -webkit-gradient(linear, center top, center bottom, from(lavender), to(#d3d3e5));
+}
+  /*○×専用フォント*/
+.Maru{font-size: 24px;}
+  /*下線有り*/
+.Line{
+    text-decoration: underline;
+    text-underline-position: below;
+}
+
+TABLE.shiireTbl {
+	border: 1px dimgray solid;
+	padding: 0px;
+	-webkit-box-shadow: 3px 3px 3px gray;
+}
+TABLE.shiireTbl TD.title{
+	background: -webkit-gradient(linear, center top, center bottom, from(lightcyan), to(lightblue));
+	padding:5px;
+}
+TABLE.shiireTbl TD.pattern{
+	background: -webkit-gradient(linear, center top, center bottom, from(gainsboro), to(whitesmoke));
+	border-top:1px dimgray solid;
+	padding:6px;
+}
+
+/*日付テーブル*/
+TABLE.shiireTbl tbody TR TD.pattern TABLE.DateTbl{
+    border:0px dimgray solid;
+}
+TABLE.shiireTbl TD.pattern TABLE.DateTbl TD{border: 1px #bbbbbb solid;}
+TABLE.shiireTbl TD.pattern TABLE.DateTbl TR{height: 30px;}
+TABLE.shiireTbl TD.pattern TABLE.DateTbl .DateTitle{
+	background: -webkit-gradient(linear, center top, center bottom, from(slateblue), to(#5b4eb2));
+	color: white;
+}
+
+.CircleLink {
+	cursor:pointer;
+	text-decoration:underline;
+}
+
+
+
+
+/***********************************************************************
+ 発注コメント
+***********************************************************************/
+
+.cell_comment_header_input{
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: white;
+	text-align:left;
+	background:-moz-linear-gradient(#0099FF, #0033FF);
+	background:-webkit-gradient(linear, left top, left bottom, from(#8C8C8C), to(#0033FF));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#0099FF,EndColorStr=#0033FF);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#0099FF,EndColorStr=#0033FF)";
+}
+.cell_comment_header_read{
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: white;
+	text-align:left;
+	background:-moz-linear-gradient(#8C8C8C, #636363);
+	background:-webkit-gradient(linear, left top, left bottom, from(#8C8C8C), to(#636363));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#8C8C8C,EndColorStr=#636363);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#8C8C8C,EndColorStr=#636363)";
+}
+
+.cell_field_read {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#F0F8FF, #E6E6FA);
+	background:-webkit-gradient(linear, left top, left bottom, from(#F0F8FF), to(#E6E6FA));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#F0F8FF,EndColorStr=#E6E6FA);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#F0F8FF,EndColorStr=#E6E6FA)";
+}
+
+TABLE.commentOffTbl {
+	border: 1px dimgray solid;
+	padding: 0px;
+	-webkit-box-shadow: 3px 3px 3px gray;
+}
+TABLE.commentOffTbl TD.title{
+	background: -webkit-gradient(linear, center top, center bottom, from(silver), to(gray));
+	padding:5px;
+}
+TABLE.commentOffTbl TD.pattern{
+	background: -webkit-gradient(linear, center top, center bottom, from(gainsboro), to(whitesmoke));
+	border-top:1px dimgray solid;
+	padding:6px;
+}
+/*臨時設定の文字色*/
+.Temporary
+{
+    color:Red;
+}
+
+/***********************************************************************
+ その他
+
+*/
+img.CommandButton {
+	display:none;
+}
+
+select {
+	vertical-align: middle;
+}
+img.imgCalender {
+	vertical-align: middle;
+}
+
+
+/*発注コメント入力(スマートフォン)*/
+td.inputHacchuComment{
+	font-size:12px;
+}
+/*全選択/全選択解除ボタン後の空間調整*/
+td.buttonsAfter {
+	font-size:5pt;
+}
+/*フッター（タブレット・スマホ用のページ数表示）*/
+.PageNumber
+{
+    font-size: 14pt;
+    color:black;
+}
+/*閉じるボタン*/
+input.inputCloseButton{
+}
+/**/
+td.titleHacchubi{
+	font-size: 13pt;
+	font-weight: bold;
+}

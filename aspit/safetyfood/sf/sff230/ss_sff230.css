@@ -1,0 +1,339 @@
+body {
+	background: url(null) fixed;
+}
+
+.divCommand {
+	background-color: white;
+	position: fixed;
+	top: 0px;
+	left: 0px;
+	margin-top:0px;
+	 
+	/* IEのposition:fixedを実現 */
+	position: expression('absolute');
+	top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+}
+
+.divMain {
+	margin-bottom:40px;
+}
+
+/***********************************************************************
+ DIV用CSS
+	LargeSegmentBlock        : 大ブロック
+	LargeSegmentTitleHeader  : 大ブロックのタイトル
+	LargeSegmentMidashi      : 大ブロックの見出し＋クリアボタン部
+	MiddleSegmentBlock       : 中ブロック
+	MiddleSegmentButtonBlock : 中ブロックの表示切替ボタン配置ブロック
+	ShohinMeisaiBlock_Odd    : 商品明細ブロック(奇数行)
+	ShohinMeisaiBlock_Even   : 商品明細ブロック(偶数行)
+	MitumoriMeisaiHeader     : 見積明細ブロック(ヘッダー)
+	MitumoriMeisaiBlock_Odd  : 見積明細ブロック(奇数行)
+	MitumoriMeisaiBlock_Even : 見積明細ブロック(偶数行)
+	MitumoriMeisaiBlockSub_Odd  : 見積明細Subブロック(奇数行)
+	MitumoriMeisaiBlockSub_Even : 見積明細Subブロック(偶数行)
+	SelectedShohinBlock_Odd  : 選択済商品ブロック(奇数行)
+	SelectedShohinBlock_Even : 選択済商品ブロック(偶数行)
+	PageInfoBlock            : ページ情報
+	FullWidth                : 画面の横幅をフルに使うDIV用
+	HalfWidth                : 画面の横幅を半分使うDIV用
+*/
+
+div.LargeSegmentBlock {
+	margin-top:10px;
+	margin-left:5px;
+	padding:5px;
+	color: black;
+	border-bottom: 2px #bbbbbb solid;
+	border-right: 2px #bbbbbb solid;
+	background:-moz-linear-gradient(left, #ffe4b5, #fffff0);
+	background:-webkit-gradient(linear, left top, right top, from(#ffe4b5), to(#fffff0));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=1,StartColorStr=#ffe4b5,EndColorStr=#fffff0);
+}
+div.LargeSegmentTitleHeader {
+	padding:3px;
+	vertical-align:middle;
+	background:-moz-linear-gradient(left, #303030, #fffff0);
+	background:-webkit-gradient(linear, left top, right top, from(#303030), to(#fffff0));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=1,StartColorStr=#303030,EndColorStr=#fffff0);	
+}
+div.LargeSegmentTitleHeader td {
+	color:white;
+}
+div.LargeSegmentMidashi {
+	margin-top:2px;
+	padding:3px;
+	border:1px #008000 solid;
+	background:-moz-linear-gradient(#f0fff0, #90ee90);
+	background:-webkit-gradient(linear, left top, left bottom, from(#f0fff0), to(#90ee90));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#f0fff0,EndColorStr=#90ee90);	
+}
+div.LargeSegmentMidashi_Gray {
+	background:-moz-linear-gradient(#fff8dc, #d2b48c);
+	background:-webkit-gradient(linear, left top, left bottom, from(#fff8dc), to(#d2b48c));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fff8dc,EndColorStr=#d2b48c);	
+}
+div.LargeSegmentMidashi table td {
+	font-size:16px;
+	vertical-align:middle;
+}
+div.MiddleSegmentButtonBlock {
+	padding:3px;
+}
+div.MiddleSegmentBlock {
+	border:1px black solid;
+	padding:3px;
+	margin-bottom:3px;
+	display:none;
+}
+div.ShohinMeisaiBlock_Odd {
+	background-color:white;
+	padding:1 5 1 5;
+	word-break:break-all;
+}
+div.ShohinMeisaiBlock_Even {
+	background-color:#ffdab9;
+	padding:1 5 1 5;
+	word-break:break-all;
+}
+div.MitumoriMeisaiHeader {
+	padding:1 5 1 5;
+	height:30px;
+	background:-moz-linear-gradient(left, #336699, #f5f5f5);
+	background:-webkit-gradient(linear, left top, right top, from(#336699), to(#f5f5f5));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=1,StartColorStr=#336699,EndColorStr=#f5f5f5);
+}
+div.MitumoriMeisaiHeader td {
+	color:white;
+}
+div.MitumoriMeisaiBlock_Odd {
+	background-color:#ffdab9;
+	padding:1 5 1 5;
+	word-break:break-all;
+}
+div.MitumoriMeisaiBlock_Even {
+	background-color:#ffffff;
+	padding:1 5 1 5;
+	word-break:break-all;
+}
+div.MitumoriMeisaiBlockSub_Odd {
+	background-color:#fff1df;
+	padding:1 5 1 5;
+	word-break:break-all;
+}
+div.MitumoriMeisaiBlockSub_Even {
+	background-color:#ffffff;
+	padding:1 5 1 5;
+	word-break:break-all;
+}
+div.SelectedShohinBlock_Odd {
+	background-color:#fffacd;
+	padding:3 3 3 3;
+}
+div.SelectedShohinBlock_Even {
+	padding:3 3 3 3;
+}
+div.PageInfoBlock {
+	margin-top:5px;
+	margin-left:5px;
+}
+div.FullWidth {
+	width:900px;
+}
+div.FullWidth div {
+	width:890px;
+}
+div.FullWidth div div {
+	width:880px;
+}
+div.FullWidth div div div{
+	width:830px;
+}
+
+div.HalfWidth {
+	width:440px;
+}
+div.HalfWidth div {
+	width:430px;
+}
+div.HalfWidth div div {
+	width:420px;
+}
+
+
+/***********************************************************************
+ SPAN用CSS
+	MitumoriNumber   : 見積書番号
+	ShohinMeisaiName : 商品明細名
+*/
+span.MitumoriNumber {
+	font-size:12px;
+}
+span.ShohinMeisaiName {
+	font-size:14px;
+}
+
+/***********************************************************************
+ レイヤー用CSS
+	idUploadLayer    : アップロードレイヤー
+	sff220PopupLayer : 見積書発行・連絡表出力レイヤー
+*/
+#idUploadLayer {
+	background-color:white;
+	width:500px;
+	height:auto;
+	padding: 20 20 20 20;
+	text-align:left;
+}
+.sff220PopupLayer {
+	background-color: white;
+	height: auto;
+	padding: 20 20 20 20;
+	text-align: left;
+}
+
+
+/***********************************************************************
+ Ajax用CSS
+	imgAjaxWait           : AjaxWait画像
+	idAjaxWaitBlock       : Wait中操作のブロックレイヤー
+	idAjaxWaitBlockIFrame : Wait中操作のブロックレイヤー(IE用)
+	idAjaxWaitBlock_ForUpload       : アップロード時の背景レイヤー
+	idAjaxWaitBlockIFrame_ForUpload : アップロード時の背景レイヤー
+*/
+
+#imgAjaxWait {
+	z-index:60;
+	position:absolute;
+	top:50%;
+	left:50%;
+	margin-top:-5px;
+	margin-left:-5px;
+	display:block;
+}
+#idAjaxWaitBlock {
+	z-index:50;
+	position:absolute;
+	top:0px; left:0px;
+	width:100%;
+	height:100%;
+	display:block;
+	background-color:black;
+	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
+	filter:alpha( opacity=0 );			/*IE7以前用*/
+	opacity:0;							/*IE以外用*/
+}
+#idAjaxWaitBlockIFrame {
+	z-index:50;
+	position:absolute;
+	top:0px; left:0px;
+	width:100%;
+	height:100%;
+	display:block;
+	background-color:black;
+	-ms-filter:'alpha( opacity=40 )';	/*IE8以降用*/
+	filter:alpha( opacity=40 );			/*IE7以前用*/
+	opacity:0.4;						/*IE以外用*/
+}
+
+#idAjaxWaitBlock_ForUpload {
+	z-index:12;
+	position:absolute;
+	top:0px; left:0px;
+	width:100%;
+	height:100%;
+	display:none;
+	background-color:black;
+	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
+	filter:alpha( opacity=0 );			/*IE7以前用*/
+	opacity:0;							/*IE以外用*/
+}
+#idAjaxWaitBlockIFrame_ForUpload {
+	z-index:12;
+	position:absolute;
+	top:0px; left:0px;
+	width:100%;
+	height:100%;
+	display:none;
+	background-color:black;
+	-ms-filter:'alpha( opacity=40 )';	/*IE8以降用*/
+	filter:alpha( opacity=40 );			/*IE7以前用*/
+	opacity:0.4;						/*IE以外用*/
+}
+
+
+/***********************************************************************
+ その他
+
+*/
+
+.CommandBackgroundIFrame {
+	z-index:10;
+	position: fixed;
+	top:0px; left:0px;
+	width:800px;
+	height:87px;
+	display:block;
+	background-color:black;
+	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
+	filter:alpha( opacity=0 );			/*IE7以前用*/
+	opacity:0;							/*IE以外用*/
+	/* IEのposition:fixedを実現 */
+	position: expression('absolute');
+	top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+	left: expression((documentElement.scrollLeft || document.body.scrollLeft) + 'px');
+}
+
+select.MultipleSelectBox {
+	width:300px;
+}
+
+.MultipleSelectSearchButton {
+	width:20px;
+	height:20px;
+}
+
+img.ShohinImage {
+	width:60px;
+	height:60px;
+}
+
+img.CommandButton {
+	display:none;
+}
+textarea.txtNum13 {
+	text-align: right;
+	ime-mode: disabled;
+	width: 97px;
+}
+
+td.joken_header {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+}
+td.joken_field {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+}
+span.vertical_align_top {
+	vertical-align:top;
+}
+span.vertical_align_top * {
+	vertical-align:top;
+}
+span.vertical_align_top label {
+	position:relative;
+	top:3px;
+}
+
+td.progress_1 {
+	border: 1px #bbbbbb solid;
+	color:white;
+	background-color:ff6699;
+}
+td.progress_2 {
+	border: 1px #bbbbbb solid;
+	background-color:dcdcdc;
+}

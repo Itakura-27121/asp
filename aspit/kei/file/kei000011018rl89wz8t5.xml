@@ -1,0 +1,527 @@
+<?xml version="1.0" encoding="Shift_JIS" ?>
+<system>
+<systemID>tssap</systemID>
+<app>
+  	<appID>MEM02</appID>
+	<appVirDir>tssap</appVirDir>
+	<appName></appName>
+	<appOutputDir> d:\tssap\</appOutputDir>
+	<appTimeout>30</appTimeout>
+	<systemDir>d:\tssap\</systemDir>
+	<display>
+		<CopyWriteChk />
+    	<copyWrite />
+    	<cssChk />
+    	<cssType />
+  	</display>
+	<security>
+		<way>0</way>
+		<password />
+	</security>
+	<db>
+		<dbServer>Bizserver</dbServer>
+	    <dbName>tsstest</dbName>
+  	    <dbUserID>tsstest</dbUserID>
+  	    <dbPassword>tsstest</dbPassword>
+  	</db>
+            <StartURL />
+	<FacultyNumber>1</FacultyNumber>
+            <ItemDef1>
+	    <ContentsID>MEM02</ContentsID>
+  	    <EnqName>会員情報修正</EnqName>
+  	    <TableID>[dbo].[mem_info]</TableID>
+                <DataTableKey>userid</DataTableKey>
+  	    <ImageDataPath />
+  	    <EnqueteURL>MEM02Enquete.asp</EnqueteURL>
+  	    <EnqueteCheckURL>MEM02EnqueteCheck.asp</EnqueteCheckURL>
+  	    <KakuninURL>MEM02Kakunin.asp</KakuninURL> 
+  	    <KakuninAfterURL>MEM02KakuninAfter.asp</KakuninAfterURL>
+  	    <UpLoadURL />
+  	    <RepostURL />
+  	    <EndURL>MEM02End.asp</EndURL>
+
+  	    <ItemID1>userid</ItemID1>
+  	    <ItemName1>ユーザＩＤ</ItemName1>
+  	    <HTML1>Textbox</HTML1>
+  	    <ItemType1 />
+  	    <ItemLength1>10</ItemLength1>
+  	    <NamePosition1>1</NamePosition1>
+  	    <Hisuu1>1</Hisuu1>
+  	    <Kouho1 />
+  	    <KouhoTable1 />
+  	    <KouhoItem1 />
+  	    <KouhoValue1 />
+  	    <KouhoID1 />
+  	    <Image1 />
+  	    <Sysdate1 />
+  	    <Group1 />
+  	    <InitValue1 />
+  	    <LenMin1 />
+  	    <LenMax1 />
+	    <TypeName1>char</TypeName1>
+
+  	    <ItemID2>password</ItemID2>
+  	    <ItemName2>パスワード</ItemName2>
+  	    <HTML2>Textbox</HTML2>
+  	    <ItemType2 />
+  	    <ItemLength2>10</ItemLength2>
+  	    <NamePosition2>1</NamePosition2>
+  	    <Hisuu2>1</Hisuu2>
+  	    <Kouho2 />
+  	    <KouhoTable2 />
+  	    <KouhoItem2 />
+  	    <KouhoValue2 />
+  	    <KouhoID2 /> 
+  	    <Image2 /> 
+  	    <Sysdate2 /> 
+  	    <Group2 />
+  	    <InitValue2 />
+  	    <LenMin2 />
+  	    <LenMax2 />
+  	    <TypeName2>char</TypeName2>
+
+  	    <ItemID3>lastname</ItemID3>
+  	    <ItemName3>姓（漢字）</ItemName3>
+  	    <HTML3>Textbox</HTML3>
+  	    <ItemType3 />
+  	    <ItemLength3>20</ItemLength3>
+  	    <NamePosition3>1</NamePosition3>
+  	    <Hisuu3>1</Hisuu3>
+  	    <Kouho3 />
+  	    <KouhoTable3 />
+  	    <KouhoItem3 />
+  	    <KouhoValue3 />
+  	    <KouhoID3 />
+  	    <Image3 />
+  	    <Sysdate3 />
+  	    <Group3 />
+  	    <InitValue3 />
+  	    <LenMin3 />
+  	    <LenMax3 />
+	    <TypeName3>varchar</TypeName3>
+
+  	    <ItemID4>firstname</ItemID4>
+  	    <ItemName4>名（漢字）</ItemName4>
+  	    <HTML4>Textbox</HTML4>
+  	    <ItemType4 />
+  	    <ItemLength4>20</ItemLength4>
+  	    <NamePosition4>1</NamePosition4>
+  	    <Hisuu4>1</Hisuu4>
+  	    <Kouho4 />
+  	    <KouhoTable4 />
+  	    <KouhoItem4 />
+  	    <KouhoValue4 />
+  	    <KouhoID4 /> 
+  	    <Image4 /> 
+  	    <Sysdate4 /> 
+  	    <Group4 />
+  	    <InitValue4 />
+  	    <LenMin4 />
+  	    <LenMax4 />
+  	    <TypeName4>varchar</TypeName4>
+
+  	    <ItemID5>lastnamekn</ItemID5>
+  	    <ItemName5>姓（カナ）</ItemName5>
+  	    <HTML5>Textbox</HTML5>
+  	    <ItemType5 />
+  	    <ItemLength5>20</ItemLength5>
+  	    <NamePosition5>1</NamePosition5>
+  	    <Hisuu5>1</Hisuu5>
+  	    <Kouho5 />
+  	    <KouhoTable5 />
+  	    <KouhoItem5 />
+  	    <KouhoValue5 />
+  	    <KouhoID5 />
+  	    <Image5 />
+  	    <Sysdate5 />
+  	    <Group5 />
+  	    <InitValue5 />
+  	    <LenMin5 />
+  	    <LenMax5 />
+	    <TypeName5>varchar</TypeName5>
+
+  	    <ItemID6>firstnamekn</ItemID6>
+  	    <ItemName6>名（カナ）</ItemName6>
+  	    <HTML6>Textbox</HTML6>
+  	    <ItemType6 />
+  	    <ItemLength6>20</ItemLength6>
+  	    <NamePosition6>1</NamePosition6>
+  	    <Hisuu6>1</Hisuu6>
+  	    <Kouho6 />
+  	    <KouhoTable6 />
+  	    <KouhoItem6 />
+  	    <KouhoValue6 />
+  	    <KouhoID6 /> 
+  	    <Image6 /> 
+  	    <Sysdate6 /> 
+  	    <Group6 />
+  	    <InitValue6 />
+  	    <LenMin6 />
+  	    <LenMax6 />
+  	    <TypeName6>varchar</TypeName6>
+
+  	    <ItemID7>sexcd</ItemID7>
+  	    <ItemName7>性別</ItemName7>
+  	    <HTML7>RadioButton</HTML7>
+  	    <ItemType7 />
+  	    <ItemLength7>1</ItemLength7>
+  	    <NamePosition7>3</NamePosition7>
+  	    <Hisuu7>1</Hisuu7>
+  	    <Kouho7>2</Kouho7>
+  	    <KouhoTable7>tssinp_Kouho</KouhoTable7>
+  	    <KouhoItem7>KouhoName</KouhoItem7>
+  	    <KouhoValue7>KouhoValue</KouhoValue7>
+  	    <KouhoID7>性別</KouhoID7> 
+  	    <Image7 /> 
+  	    <Sysdate7 /> 
+  	    <Group7 />
+  	    <InitValue7>1</InitValue7>
+  	    <LenMin7 />
+  	    <LenMax7 />
+  	    <TypeName7>char</TypeName7>
+
+  	    <ItemID8>birth</ItemID8>
+  	    <ItemName8>生年月日</ItemName8>
+  	    <HTML8>Textbox</HTML8>
+  	    <ItemType8>datetime</ItemType8>
+  	    <ItemLength8>10</ItemLength8>
+  	    <NamePosition8>1</NamePosition8>
+  	    <Hisuu8>1</Hisuu8>
+  	    <Kouho8 />
+  	    <KouhoTable8 />
+  	    <KouhoItem8 />
+  	    <KouhoValue8 />
+  	    <KouhoID8 />
+  	    <Image8 />
+  	    <Sysdate8 />
+  	    <Group8 />
+  	    <InitValue8 />
+  	    <LenMin8 />
+  	    <LenMax8 />
+	    <TypeName8>datetime</TypeName8>
+
+  	    <ItemID9>citycd</ItemID9>
+  	    <ItemName9>都道府県</ItemName9>
+  	    <HTML9>Dropdown</HTML9>
+  	    <ItemType9 />
+  	    <ItemLength9>2</ItemLength9>
+  	    <NamePosition9>1</NamePosition9>
+  	    <Hisuu9 />
+  	    <Kouho9>2</Kouho9>
+  	    <KouhoTable9>tssinp_Kouho</KouhoTable9>
+  	    <KouhoItem9>KouhoName</KouhoItem9>
+  	    <KouhoValue9>KouhoValue</KouhoValue9>
+  	    <KouhoID9>県名</KouhoID9>
+  	    <Image9 />
+  	    <Sysdate9 />
+  	    <Group9 />
+  	    <InitValue9>34</InitValue9>
+  	    <LenMin9 />
+  	    <LenMax9 />
+	    <TypeName9>char</TypeName9>
+
+  	    <ItemID10>posttop</ItemID10>
+  	    <ItemName10>郵便番号</ItemName10>
+  	    <HTML10>Textbox</HTML10>
+  	    <ItemType10>numeric</ItemType10>
+  	    <ItemLength10>3</ItemLength10>
+  	    <NamePosition10>1</NamePosition10>
+  	    <Hisuu10>1</Hisuu10>
+  	    <Kouho10 />
+  	    <KouhoTable10 />
+  	    <KouhoItem10 />
+  	    <KouhoValue10 />
+  	    <KouhoID10 />
+  	    <Image10 />
+  	    <Sysdate10 />
+  	    <Group10 />
+  	    <InitValue10 />
+  	    <LenMin10 />
+  	    <LenMax10 />
+	    <TypeName10>char</TypeName10>
+
+  	    <ItemID11>postbottom</ItemID11>
+  	    <ItemName11 />
+  	    <HTML11>Textbox</HTML11>
+  	    <ItemType11>numeric</ItemType11>
+  	    <ItemLength11>4</ItemLength11>
+  	    <NamePosition11>1</NamePosition11>
+  	    <Hisuu11>1</Hisuu11>
+  	    <Kouho11 />
+  	    <KouhoTable11 />
+  	    <KouhoItem11 />
+  	    <KouhoValue11 />
+  	    <KouhoID11 />
+  	    <Image11 />
+  	    <Sysdate11 />
+  	    <Group11 />
+  	    <InitValue11 />
+  	    <LenMin11 />
+  	    <LenMax11 />
+	    <TypeName11>char</TypeName11>
+
+  	    <ItemID12>address</ItemID12>
+  	    <ItemName12>住所</ItemName12>
+  	    <HTML12>TextArea</HTML12>
+  	    <ItemType12 />
+  	    <ItemLength12>256</ItemLength12>
+  	    <NamePosition12>1</NamePosition12>
+  	    <Hisuu12>1</Hisuu12>
+  	    <Kouho12 />
+  	    <KouhoTable12 />
+  	    <KouhoItem12 />
+  	    <KouhoValue12 />
+  	    <KouhoID12 />
+  	    <Image12 />
+  	    <Sysdate12 />
+  	    <Group12 />
+  	    <InitValue12 />
+  	    <LenMin12 />
+  	    <LenMax12 />
+	    <TypeName12>varchar</TypeName12>
+
+  	    <ItemID13>apartment</ItemID13>
+  	    <ItemName13>マンションアパート名</ItemName13>
+  	    <HTML13>Textbox</HTML13>
+  	    <ItemType13 />
+  	    <ItemLength13>50</ItemLength13>
+  	    <NamePosition13>1</NamePosition13>
+  	    <Hisuu13 />
+  	    <Kouho13 />
+  	    <KouhoTable13 />
+  	    <KouhoItem13 />
+  	    <KouhoValue13 />
+  	    <KouhoID13 />
+  	    <Image13 />
+  	    <Sysdate13 />
+  	    <Group13 />
+  	    <InitValue13 />
+  	    <LenMin13 />
+  	    <LenMax13 />
+	    <TypeName13>varchar</TypeName13>
+
+  	    <ItemID14>telno</ItemID14>
+  	    <ItemName14>自宅</ItemName14>
+  	    <HTML14>Textbox</HTML14>
+  	    <ItemType14 />
+  	    <ItemLength14>20</ItemLength14>
+  	    <NamePosition14>1</NamePosition14>
+  	    <Hisuu14 />
+  	    <Kouho14 />
+  	    <KouhoTable14 />
+  	    <KouhoItem14 />
+  	    <KouhoValue14 />
+  	    <KouhoID14 />
+  	    <Image14 />
+  	    <Sysdate14 />
+  	    <Group14 />
+  	    <InitValue14 />
+  	    <LenMin14 />
+  	    <LenMax14 />
+	    <TypeName14>char</TypeName14>
+
+  	    <ItemID15>faxno</ItemID15>
+  	    <ItemName15>ＦＡＸ</ItemName15>
+  	    <HTML15>Textbox</HTML15>
+  	    <ItemType15 />
+  	    <ItemLength15>20</ItemLength15>
+  	    <NamePosition15>1</NamePosition15>
+  	    <Hisuu15 />
+  	    <Kouho15 />
+  	    <KouhoTable15 />
+  	    <KouhoItem15 />
+  	    <KouhoValue15 />
+  	    <KouhoID15 />
+  	    <Image15 />
+  	    <Sysdate15 />
+  	    <Group15 />
+  	    <InitValue15 />
+  	    <LenMin15 />
+  	    <LenMax15 />
+	    <TypeName15>char</TypeName15>
+
+  	    <ItemID16>email</ItemID16>
+  	    <ItemName16>パソコンＥ－Ｍａｉｌアドレス</ItemName16>
+  	    <HTML16>Textbox</HTML16>
+  	    <ItemType16>mail</ItemType16>
+  	    <ItemLength16>50</ItemLength16>
+  	    <NamePosition16>1</NamePosition16>
+  	    <Hisuu16 />
+  	    <Kouho16 />
+  	    <KouhoTable16 />
+  	    <KouhoItem16 />
+  	    <KouhoValue16 />
+  	    <KouhoID16 />
+  	    <Image16 />
+  	    <Sysdate16 />
+  	    <Group16 />
+  	    <InitValue16 />
+  	    <LenMin16 />
+  	    <LenMax16 />
+	    <TypeName16>char</TypeName16>
+
+  	    <ItemID17>emailacceptancycd</ItemID17>
+  	    <ItemName17>E-mail送付</ItemName17>
+  	    <HTML17>RadioButton</HTML17>
+  	    <ItemType17 />
+  	    <ItemLength17>1</ItemLength17>
+  	    <NamePosition17>3</NamePosition17>
+  	    <Hisuu17>1</Hisuu17>
+  	    <Kouho17>2</Kouho17>
+  	    <KouhoTable17>tssinp_Kouho</KouhoTable17>
+  	    <KouhoItem17>KoihoName</KouhoItem17>>
+  	    <KouhoValue17>KouhoValue</KouhoValue17>
+  	    <KouhoID17>Ｅ－Ｍａｉｌ受け取り</KouhoID17>
+  	    <Image17 />
+  	    <Sysdate17 />
+  	    <Group17 />
+  	    <InitValue17>1</InitValue17>
+  	    <LenMin17 />
+  	    <LenMax17 />
+	    <TypeName17>char</TypeName17>
+
+  	    <ItemID18>jobcd</ItemID18>
+  	    <ItemName18>職業</ItemName18>
+  	    <HTML18>Dropdown</HTML18>
+  	    <ItemType18 />
+  	    <ItemLength18>2</ItemLength18>
+  	    <NamePosition18>1</NamePosition18>
+  	    <Hisuu18 />
+  	    <Kouho18>2</Kouho18>
+  	    <KouhoTable18>tssinp_Kouho</KouhoTable18>
+  	    <KouhoItem18>KouhoName</KouhoItem18>>
+  	    <KouhoValue18>Kouhovalue</KouhoValue18>
+  	    <KouhoID18>職業</KouhoID18>
+  	    <Image18 />
+  	    <Sysdate18 />
+  	    <Group18 />
+  	    <InitValue18 />
+  	    <LenMin18 />
+  	    <LenMax18 />
+	    <TypeName18>char</TypeName18>
+
+  	    <ItemID19>maritalflg</ItemID19>
+  	    <ItemName19>婚姻</ItemName19>
+  	    <HTML19>RadioButton</HTML19>
+  	    <ItemType19 />
+  	    <ItemLength19>1</ItemLength19>
+  	    <NamePosition19>3</NamePosition19>
+  	    <Hisuu19>1</Hisuu19>
+  	    <Kouho19>2</Kouho19>
+  	    <KouhoTable19>tssinp_Kouho</KouhoTable19>
+  	    <KouhoItem19>KouhoName</KouhoItem19>
+  	    <KouhoValue19>KouhoValue</KouhoValue19>
+  	    <KouhoID19>婚姻</KouhoID19>
+  	    <Image19 />
+  	    <Sysdate19 />
+  	    <Group19 />
+  	    <InitValue19>2</InitValue19>
+  	    <LenMin19 />
+  	    <LenMax19 />
+	    <TypeName19>char</TypeName19>
+
+  	    <ItemID20>familycount</ItemID20>
+  	    <ItemName20>家族数</ItemName20>
+  	    <HTML20>Dropdown</HTML20>
+  	    <ItemType20 />
+  	    <ItemLength20>11</ItemLength20>
+  	    <NamePosition20>1</NamePosition20>
+  	    <Hisuu20 />
+  	    <Kouho20>2</Kouho20>
+  	    <KouhoTable20>tssinp_Kouho</KouhoTable20>
+  	    <KouhoItem20>KouhoName</KouhoItem20>
+  	    <KouhoValue20>KouhoValue</KouhoValue20>
+  	    <KouhoID20>あり／なし</KouhoID20>
+  	    <Image20 />
+  	    <Sysdate20 />
+  	    <Group20>どんなところがいい？</Group20>
+  	    <InitValue20 />
+  	    <LenMin20>-2147483648</LenMin20>
+  	    <LenMax20>2147483647</LenMax20>
+	    <TypeName20>int</TypeName20>
+
+  	    <ItemID21>club01</ItemID21>
+  	    <ItemName21>カープファンですか？</ItemName21>
+  	    <HTML21>RadioButton</HTML21>
+  	    <ItemType21 />
+  	    <ItemLength21>1</ItemLength21>
+  	    <NamePosition21>3</NamePosition21>
+  	    <Hisuu21>1</Hisuu21>
+  	    <Kouho21>2</Kouho21>
+  	    <KouhoTable21>tssinp_Kouho</KouhoTable21>
+  	    <KouhoItem21>KouhoName</KouhoItem21>
+  	    <KouhoValue21>KouhoValue</KouhoValue21>
+  	    <KouhoID21>はい／いいえ</KouhoID21>
+  	    <Image21 />
+  	    <Sysdate21 />
+  	    <Group21 />
+  	    <InitValue21>1</InitValue21>
+  	    <LenMin21 />
+  	    <LenMax21 />
+	    <TypeName21>char</TypeName21>
+
+  	    <ItemID22>update_dt</ItemID22>
+  	    <ItemName22 />
+  	    <HTML22 />
+  	    <ItemType22 />
+  	    <ItemLength22 />
+  	    <NamePosition22>1</NamePosition22>
+  	    <Hisuu22 />
+  	    <Kouho22 />
+  	    <KouhoTable22 />
+  	    <KouhoItem22 />
+  	    <KouhoValue22 />
+  	    <KouhoID22 />
+  	    <Image22 />
+  	    <Sysdate22>1</Sysdate22>
+  	    <Group22 />
+  	    <InitValue22 />
+  	    <LenMin22 />
+  	    <LenMax22 />
+	    <TypeName22 />
+
+  	    <ItemID23>cellno</ItemID23>
+  	    <ItemName23>携帯電話</ItemName23>
+  	    <HTML23>Textbox</HTML23>
+  	    <ItemType23 />
+  	    <ItemLength23>20</ItemLength23>
+  	    <NamePosition23>1</NamePosition23>
+  	    <Hisuu23 />
+  	    <Kouho23 />
+  	    <KouhoTable23 />
+  	    <KouhoItem23 />
+  	    <KouhoValue23 />
+  	    <KouhoID23 />
+  	    <Image23 />
+  	    <Sysdate23 />
+  	    <Group23 />
+  	    <InitValue23 />
+  	    <LenMin23 />
+  	    <LenMax23 />
+	    <TypeName23>char</TypeName23>
+
+  	    <ItemID24>cellmail</ItemID24>
+  	    <ItemName24>携帯端末E-Mailアドレス</ItemName24>
+  	    <HTML24>Textbox</HTML24>
+  	    <ItemType24>mail</ItemType24>
+  	    <ItemLength24>50</ItemLength24>
+  	    <NamePosition24>1</NamePosition24>
+  	    <Hisuu24 />
+  	    <Kouho24 />
+  	    <KouhoTable24 />
+  	    <KouhoItem24 />
+  	    <KouhoValue24 />
+  	    <KouhoID24 />
+  	    <Image24 />
+  	    <Sysdate24 />
+  	    <Group24 />
+  	    <InitValue24 />
+  	    <LenMin24 />
+  	    <LenMax24 />
+	    <TypeName24>char</TypeName24>
+
+	</ItemDef1>
+</app>
+</system>
+
+

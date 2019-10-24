@@ -1,0 +1,27 @@
+<div style="width:590px;height:470px;">
+	<input type="hidden" class="LayerHeight" value="120">
+    <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+    <div class="divTitleBox1">
+        <div class="divTitleBox2">
+            <div class="divTitleBox3">「明細出力内容」の説明</div>
+        </div>
+    </div>
+    <div class="divDescriptionFrame" style="width:570px;margin-top: 10px;">
+    	帳票の出力内容です。<br>
+        &nbsp;・店舗合計<br>
+        &nbsp;&nbsp;&nbsp;・・・店舗の合計金額を一覧で表示したい場合に選択してください。<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[改ページ単位]が部門単位の場合は選択できません。<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[小計表示]は選択できません。<br><br>
+        &nbsp;・部門合計<br>
+        &nbsp;&nbsp;&nbsp;・・・部門の合計金額を一覧で表示したい場合に選択してください。<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[小計表示]で店舗小計表示を選択すると、店舗ごとの小計を表示します。<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[小計表示]で部門・科目・伝票小計は選択できません。<br><br>
+        &nbsp;・伝票合計<br>
+        &nbsp;&nbsp;&nbsp;・・・伝票の合計金額を一覧で表示したい場合に選択してください。<br>    
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[小計表示]で店舗・部門小計表示を選択すると、店舗・部門ごとの小計を表示します。<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[小計表示]で伝票小計は選択できません。<br><br>
+        &nbsp;・伝票明細<br>
+        &nbsp;&nbsp;&nbsp;・・・伝票の明細を一覧で表示します。<br>    
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[小計表示]で各小計表示を選択すると、店舗・部門・科目・伝票ごとの小計を表示します。<br>
+    </div>
+</div>

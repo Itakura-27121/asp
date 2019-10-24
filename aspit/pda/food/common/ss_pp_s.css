@@ -1,0 +1,69 @@
+BODY
+{
+    OVERFLOW-Y: auto;
+    FONT-SIZE: 8pt;
+    OVERFLOW-X: hidden;
+    OVERFLOW: hidden;
+    FONT-FAMILY: '‚l‚r ‚oƒSƒVƒbƒN'
+}
+P
+{
+    FONT-SIZE: 8pt;
+    FONT-FAMILY: '‚l‚r ‚oƒSƒVƒbƒN'
+}
+TR
+{
+    FONT-SIZE: 8pt;
+    FONT-FAMILY: '‚l‚r ‚oƒSƒVƒbƒN'
+}
+TD
+{
+    FONT-SIZE: 8pt;
+    FONT-FAMILY: '‚l‚r ‚oƒSƒVƒbƒN'
+}
+TD.txtbgcolor
+{
+    FONT-SIZE: 10pt;
+    WIDTH: 45%;
+    COLOR: white;
+    BACKGROUND-COLOR: #d296ff;
+    TEXT-ALIGN: center
+}
+TD.txtTitle
+{
+    FONT-WEIGHT: bold;
+    FONT-SIZE: 28px;
+    COLOR: #0000ff
+}
+TD.txtMongon
+{
+    FONT-SIZE: 10px
+}
+.Kara
+{
+    WIDTH: 5%
+}
+TD.Txt_TD
+{
+}
+.Txt
+{
+    WIDTH: 120px
+}
+.Btn
+{
+    WIDTH: 80px;
+    HEIGHT: 30px
+}
+TD.Err
+{
+    FONT-WEIGHT: bold;
+    FONT-SIZE: 11pt;
+    COLOR: #ff0000
+}
+.Err_Btn
+{
+    FONT-SIZE: 12pt;
+    WIDTH: 140px;
+    HEIGHT: 35px
+}

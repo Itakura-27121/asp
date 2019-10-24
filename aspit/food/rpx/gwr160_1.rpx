@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ActiveReportsLayout 
+	GUIDLIB="{863D251A-EABE-4D2B-997D-AD97E2B79659}" GUIDREP="{E74BA299-8DD1-448A-9935-8CC1A476A2C6}" 
+	LICENSE="10000100013D21EF4AA6D311B0C5005004A82F01700042006100720043006F00640065002E004F0043005800200043006F007000790072006900670068007400
+		2000280063002900200031003900390039002000420075006E006B00610020004F007200690065006E007400200043006F00720070006F007200610074006900
+		6F006E000000"
+	PrintWidth="10890"
+	DocumentName="ActiveReportsﾄﾞｷｭﾒﾝﾄ"
+	ScriptLang="VBScript"
+>
+<Watermark
+		>
+</Watermark>
+<Script>
+<![CDATA[
+Sub OnReportStart
+    	rpt.PrintWidth = rpt.Printer.PaperWidth - (rpt.PageSettings.LeftMargin + rpt.PageSettings.RightMargin)
+End Sub
+
+]]></Script>
+<PageSettings	LeftMargin="500"
+	RightMargin="500"
+	TopMargin="500"
+	BottomMargin="500"
+	PaperSize="9"
+	PaperWidth="11904"
+	PaperHeight="16833"
+	Orientation="1"
+>
+</PageSettings>
+<StyleSheet>
+	<Style Name="Normal"
+	Value="font-family: ＭＳ Ｐゴシック; font-style: normal; font-variant: inherit; font-weight: normal; font-size: 10pt; font-size-adjust: inherit; font-stretch: inherit; color: rgb(0,0,0); background-color: rgb(255,255,255); background-image: inherit; background-repeat: inherit; background-attachment: inherit; background-x-position: inherit; background-y-position: inherit; opacity: inherit; word-spacing: inherit; letter-spacing: inherit; text-decoration: none; vertical-align: inherit; text-transform: inherit; text-align: inherit; text-indent: inherit; unicode-bidi: inherit; line-height: inherit; white-space: inherit; ddo-can-grow: inherit; ddo-can-shrink: inherit; ddo-char-set: 128; "
+	/>
+	<Style Name="Heading1"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 16pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading2"
+	Value="font-family: Times New Roman; font-style: italic; font-variant: inherit; font-weight: bold; font-size: 14pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading3"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 13pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading4"
+	/>
+</StyleSheet>
+<Sections>
+	<Section Type="PageHeader" Name="PageHeader"
+		Height="1000"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="lblPrintDateTime"
+		Left="8250"
+		Top="0"
+		Width="2610"
+		Height="285"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; vertical-align: top; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoCd"
+		DataField="店舗CD"
+		Left="1134"
+		Top="142"
+		Width="850"
+		Height="283"
+		Multiline="0"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; vertical-align: bottom; text-align: left; font-size: 14.5pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoNm"
+		DataField="店舗名称"
+		Left="1984"
+		Top="142"
+		Width="6378"
+		Height="283"
+		Multiline="0"
+		ClassName="Normal"
+		Style="ddo-char-set: 128; vertical-align: bottom; text-align: left; font-size: 14.5pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblHed"
+		Left="0"
+		Top="142"
+		Width="1134"
+		Height="283"
+		Caption="店舗名："
+		Multiline="0"
+		ClassName="Normal"
+		Style="vertical-align: middle; font-size: 14.5pt; "
+		>
+		</Control>
+		<Control 
+		Type="BarCodeLib.BarCode.1"
+		CLSID="{EF213D01-A64A-11D3-B0C5-005004A82F01}"
+		Name="barCodeTenpo"
+		DataField="BarCode_店舗CD"
+		Left="0"
+		Top="570"
+		Width="2700"
+		Height="404"
+		>
+<![CDATA[040000000300110000000300010000000B00000009000352E30B918FCE119DE300AA004BB851010000009001DC7C01000F826C827220826F835383568362834E
+		0300000000000B00FFFF0300000000000300FFFFFF000300000000000B00FFFF0B00000003006400000008001600000031003200330034003500360037003800
+		390030000000080012000000340037002E003500320020006D006D00000008001000000037002E003100340020006D006D000000000002000000000000000200
+		00000000000002000000000000000200000000000000020000000000000002000000000000000200000000000000020000000000000002000000000000000200
+		0000000003000000000000000200000000000000020000000000]]>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	rpt.PageHeader.height = 1000
+	rpt.barCodeTenpo.height = 404
+End Sub
+
+Sub OnBeforePrint
+	rpt.barCodeTenpo.CheckDigit= false
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghTenpo"
+		Height="0"
+		DataField="店舗CD"
+		RepeatStyle="4"
+		ColumnLayout="0"
+		NewPage="2"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="Detail" Name="Detail"
+		Height="1305"
+		ColumnCount="4"
+		ColumnDirection="1"
+		KeepTogether="-1"
+		CanShrink="1"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="txtBarCode_NM"
+		DataField="BarCode_NM"
+		Left="0"
+		Top="142"
+		Width="2693"
+		Height="567"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; vertical-align: bottom; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.DataControl"
+		Name="AdoConn"
+		Left="0"
+		Top="425"
+		Width="142"
+		Height="142"
+		Visible="0"
+		LockType="1"
+		>
+		</Control>
+		<Control 
+		Type="BarCodeLib.BarCode.1"
+		CLSID="{EF213D01-A64A-11D3-B0C5-005004A82F01}"
+		Name="barCodeDisp"
+		DataField="BarCode_CD"
+		Left="0"
+		Top="705"
+		Width="2700"
+		Height="404"
+		>
+<![CDATA[040000000300050000000300010000000B00000009000352E30B918FCE119DE300AA004BB851010000009001DC7C01000F826C827220826F835383568362834E
+		0300000000000B00FFFF0300000000000300FFFFFF000300000000000B00FFFF0B00000003006400000008001600000031003200330034003500360037003800
+		390030000000080010000000340037002E00360020006D006D00000008001000000037002E003100340020006D006D0000000000020000000000000002000000
+		00000000020000000000000002000000000000000200000000000000020000000000000002000000000000000200000000000000020000000000000002000000
+		000003000000000000000200000000000000020000000000]]>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	'高さ設定
+	rpt.barCodeDisp.height=400
+	rpt.Detail.height=1305
+End Sub
+	
+Sub OnBeforePrint
+	'高さ設定
+	rpt.barCodeDisp.height=400
+	rpt.Detail.height=1305
+End Sub
+
+Sub OnAfterPrint
+	rpt.barCodeDisp.height=400
+	rpt.Detail.height=1305
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfTenpo"
+		Height="0"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="PageFooter" Name="PageFooter"
+		Height="650"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+</Sections>
+</ActiveReportsLayout>

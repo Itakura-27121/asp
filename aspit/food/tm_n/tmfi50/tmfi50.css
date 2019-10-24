@@ -1,0 +1,34 @@
+/************************************************************************
+'*  ファイル名: tmfi50.css
+'*  機能概要　: 固有スタイルシート
+'*  備考　　　:
+'*  更新履歴　: Rev12.11.7 新規作成 by 井上
+'***********************************************************************/
+div.divCopyArea {
+    background-color:white;
+    margin-top: auto;
+    margin-bottom: auto;
+    width:600px;
+    height:600px;
+    top:20px;
+    left:30px;
+}
+
+table.tablewidth{
+	width: 500px;;
+}
+
+input.txtNum {
+	text-align: right;
+	ime-mode: disabled;
+}
+
+/********************************
+    共通
+********************************/
+
+/* メッセージ */
+body
+{
+    overflow-x: hidden;
+}

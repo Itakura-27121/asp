@@ -1,0 +1,6 @@
+
+regsvr32 (登録するDLLのフルパス)
+
+を実行すること
+
+例）regsvr32 D:\aspit\food\dll\DataChkR987.dll

@@ -1,0 +1,245 @@
+html {
+	height: 100%;
+}
+body {
+	height: 100%;
+	background: url(null) fixed;
+}
+
+div.divCommandLock {
+	background-color: white;
+	position        : fixed;
+	top             : 0px;
+	left            : 0px;
+	height          : 88px;
+	margin-top      : 0px;
+	
+	/* IEのposition  :fixedを実現(IE10以前の互換表示) */
+	position        : expression('absolute');
+	top             : expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+}
+
+div.divMain {
+	margin-bottom:5px;
+}
+div.divMeisaiMain {
+	margin-top:5px;
+	width     :850px;
+}
+div.divAlertFrame {
+	width  : 250px;
+	height : auto;
+	border : 2px solid red;
+	margin : 5px 0px 0px 5px;
+	padding: 10px;
+}
+/***********************************************************************
+ レイヤー用CSS
+	idInsertRecordLayer           : 食材コード無し行追加レイヤー
+	idMessageBlock_InsertRecord   : メッセージブロック
+	idInputBikouLayer             : 発注書備考入力レイヤー
+	idMessageBlock_InputBikou     : メッセージブロック
+	idDisplayAmountOrderedLayer   : 発注済数量表示レイヤー
+	idHacchuMotoDenpyoNoListLayer : 発注元伝票番号表示レイヤー
+*/
+#idInsertRecordLayer {
+	background-color: white;
+	width           : 750px;
+	height          : auto;
+	padding         : 20px 20px 20px 20px;
+	text-align      : left;
+}
+#idMessageBlock_InsertRecord {
+	width        : 740px;
+	margin-top   : 20px;
+	margin-bottom: 5px;
+}
+#idInputBikouLayer {
+	background-color: white;
+	width           : 850px;
+	height          : auto;
+	padding         : 20px 20px 20px 20px;
+	text-align      : left;
+}
+#idMessageBlock_InputBikou {
+	width        : 840px;
+	margin-top   : 20px;
+	margin-bottom: 5px;
+}
+#idDisplayAmountOrderedLayer {
+	background-color:white;
+	height          :auto;
+	padding         : 20px 20px 20px 20px;
+	text-align      :left;
+}
+#idHacchuMotoDenpyoNoListLayer {
+	background-color:white;
+	height          :auto;
+	padding         : 20px 20px 20px 20px;
+	text-align      :left;
+}
+#idChangeDenpyoLayer {
+	background-color: white;
+	width           : 750px;
+	height          : auto;
+	padding         : 20px 20px 20px 20px;
+	text-align      : left;
+}
+/***********************************************************************
+ Ajax用CSS
+	imgAjaxWait           : AjaxWait画像
+	idAjaxWaitBlock       : Wait中操作のブロックレイヤー
+
+*/
+
+#imgAjaxWait {
+	z-index    :60;
+	position   :absolute;
+	top        :50%;
+	left       :50%;
+	margin-top :-5px;
+	margin-left:-5px;
+	display    :none;
+}
+#idAjaxWaitBlock {
+	z-index         :50;
+	position        :absolute;
+	top             :0px; left:0px;
+	width           :100%;
+	height          :100%;
+	display         :none;
+	background-color:black;
+	-ms-filter      :'alpha( opacity=0 )';	/*IE8以降用*/
+	filter          :alpha( opacity=0 );	/*IE7以前用*/
+	opacity         :0;						/*IE以外用*/
+}
+
+
+/***********************************************************************
+ その他
+
+*/
+
+#idTitle_LastUpdateDate_Header {
+	font-size: 8pt;
+	text-align : center;
+	border: 1px solid #00B0F0;
+	color : white;
+	background-color: #00B0F0;
+	padding : 4px 10px;
+}
+#idTitle_LastUpdateDate_Detail {
+	font-size: 9pt;
+	text-align : center;
+	border: 1px solid #00B0F0;
+	padding : 4px;
+}
+
+#idTitle_CurrentTime_Header {
+	font-size: 8pt;
+	text-align : center;
+	border: 1px solid red;
+	color : white;
+	background-color: red;
+	padding : 4px 10px;
+}
+#idTitle_CurrentTime_Detail {
+	font-size: 9pt;
+	text-align : center;
+	border: 1px solid red;
+	padding : 4px;
+}
+
+#divKensaku {
+	width : 920px;
+	height: auto;
+}
+#divKensaku>table {
+	width : 920px;
+}
+#divKensaku>table>tbody>tr>td.cell_header, #divKensaku>table>tbody>tr>td.cell_header_search {
+	width : 120px;
+}
+#divResult_MeisaiSearch select {
+	height:19.33px;
+}
+select.MultipleSelectBox {
+	width:300px;
+}
+
+img.CommandButton {
+	display:none;
+}
+
+input {
+	vertical-align: middle;
+}
+select {
+	vertical-align: middle;
+}
+img.middle {
+	vertical-align: middle;
+}
+img.imgCalender {
+	vertical-align: middle;
+}
+div.wrapTxtCodeFrom {
+	width: 170px;
+}
+div.wrapTxtCodeTo {
+	width: 220px;
+}
+
+input.txtCode {
+	width: 160px;
+}
+textarea.txtCode {
+	width: 160px;
+	height: 75px;
+}
+input.txtName {
+	width: 350px;
+}
+#idKeyword {
+	padding-top: 2px;
+	padding-bottom: 2px;
+}
+input.txtKeyword {
+	width: 350px;
+	margin-top    : 2px;
+	margin-bottom : 2px;
+	vertical-align: baseline;
+}
+#idInputBikou {
+	padding-top: 2px;
+	padding-bottom: 2px;
+}
+input.txtInputBikou {
+	width: 100%;
+	margin-top    : 2px;
+	margin-bottom : 2px;
+	vertical-align: baseline;
+}
+span.red {
+	color : red;
+}
+
+span.blue {
+	color : blue;
+}
+span.RegisteredShokuzai {
+	color: black;
+	font-weight: normal;
+}
+
+/***********************************************************************
+ IE9以下のテーブル枠線対応
+*/
+.underIE9 .cell_header {outline:#bbbbbb solid 1px;}
+.underIE9 .cell_field  {outline:#bbbbbb solid 1px;}
+.underIE9 .sub_cell_header {outline:#bbbbbb solid 1px;}
+.underIE9 .sub_cell_field {outline:#bbbbbb solid 1px;}
+.underIE9 .cell_header_search {outline:#bbbbbb solid 1px;}
+.underIE9 .common_search_cell_header {outline:#bbbbbb solid 1px;}
+.underIE9 .common_search_cell_field {outline:#bbbbbb solid 1px;}
+.underIE9 .cell_field_odd {outline:#bbbbbb solid 1px;}

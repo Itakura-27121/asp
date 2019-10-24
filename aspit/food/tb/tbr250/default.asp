@@ -1,0 +1,50 @@
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<!-- Rev 19.3.1 -->
+<%
+Response.Charset = "Shift_JIS"
+'************************************************************************
+'*  ファイル名  : default.asp
+'*  機能概要    : 警告者一覧：初期画面を表示
+'*  備考        :
+'*  更新履歴    : Rev 12.9.10  新規作成 by 佐藤
+'*              : Rev 12.11.19 iOS6,Android4対応 by 高木
+'*              : Rev 14.11.13 勤怠シフト改善（４次）対応 by 安田
+'*              : Rev 14.12.18 バッチファイルのフォルダ構成変更 by 内田
+'*              : Rev 15.10.5  部署管理単位が１つ以上店舗単位管理の場合、従業員検索の部署セレクトが店舗連動するように修正
+'*              :              従業員検索レイヤ自体を差し替え・ついでにINCLUDE順整理 by 吉村
+'*              : Rev 16.1.13 tb/common → tb/common_old に変更（エラー検知ログ未対応のため）  by 土井
+'*              : Rev 16.3.31  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
+'*	            : Rev 19.3.1   No.17_088 勤怠大改修PJ_2次（s-682） by 吉村み
+'************************************************************************
+%>
+<!--#INCLUDE FILE="../tbr250/include_default.asp"-->
+<%
+	'SESSIONIDを設定
+	SESSION("PROCID") = "TBR250"
+
+	'セッションの値設定
+	Call cfSessionSet
+		
+	Call asMakeMain
+	
+	'セッションチェック
+	If Not cfSessionCheck_t() Then
+		Response.End()
+	End If
+
+	'使用可能ユーザであるかどうかチェック
+	Call csCheckUseFunction(SESSION("PROCID"))
+	
+	'初期処理呼出
+	Call asMainInit()
+	
+	'ダウンロード呼出
+	If Request("hidPhase") = "CSV" Then
+	    Call asMainDownload()
+	End If
+	
+	'HTML作成
+	Call asCreateHTML()
+%>
+

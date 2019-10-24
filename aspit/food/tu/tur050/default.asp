@@ -1,0 +1,97 @@
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<!-- Rev 19.10.29 default.asp -->
+<%
+Response.Charset = "Shift_JIS"
+'************************************************************************
+'*  ファイル名  : default.asp
+'*  機能概要    : 「売掛元帳」・初期アクセスファイル(仕入先ログイン)
+'*  備考        : 
+'*  更新履歴    : Rev 16.8.31  新規作成 by 佐藤
+'*              : Rev 16.12.7  店舗セレクト用絞込みボタンをなくすなどの改修対応 by 吉村
+'*              : Rev 17.3.28  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) by 力久
+'*              : Rev 17.7.31  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) 請求書・売掛元帳の機能改修 by 力久
+'*              : Rev 17.10.31 【保守対応】店舗小計表示選択時のみ部門小計表示選択可能に対応（help-1566） by 力久
+'*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 19.10.8  取引していない企業を買掛締状況一覧から除外する対応(help-4424)  by 白水
+'*              : Rev 19.10.29 No.19_035  ios12,android9対応(s-978) by 小川
+'************************************************************************
+%>
+<!--#INCLUDE FILE="../tur050/include_default.asp"-->
+<%
+SESSION("PROCID") = "tur050"
+If agblnDebugMode Then
+    agstrLogName = SESSION("PROCID") & "_DebugMode"
+Else
+    agstrLogName = SESSION("PROCID")
+End If
+
+
+Call asInitialize_Default()
+
+
+'ファイル説明（画面依存）
+'　================================================================
+'　|
+'　|●kensaku_***.asp
+'　|　検索画面の処理
+'　|
+'　|●kensakuLoad_meisai.asp
+'　|　明細検索処理時のajax処理
+'　|
+'　|●kensakuAjax_create_output_data.asp
+'　|　選択データ出力時のajax処理
+'　|
+'　|●kensakuAjax_historyLayer.asp
+'　|　出力履歴レイヤのajax処理
+'　|
+'　|●kensakuAjax_KaikakejimeLayer.asp
+'　|　買掛締状況一覧レイヤのajax処理
+'　|
+'　|●kensakuAjax_SetteiLayer.asp
+'　|　金額計算設定内容レイヤのajax処理
+'　|
+'　|●kensakuAjax_preview.asp
+'　|　帳票出力処理時のajax処理
+'　|
+'　|●pop_pdf.asp
+'　|　PDF画面を表示
+'　|
+'　================================================================
+'
+'
+'ファイル説明（画面非依存）
+'　================================================================
+'　|
+'　|●default.asp
+'　|　初期呼び出しファイル
+'　|
+'　|●default.css
+'　|　プログラム固有CSSファイル
+'　|
+'　|●default.js
+'　|　プログラム固有JSファイル
+'　|
+'　|●default_const.asp
+'　|　定数定義ファイル
+'　|
+'　|●default_dim.asp
+'　|　変数定義ファイル
+'　|
+'　|●default_dispatcher.asp
+'　|　振り分け処理ASP
+'　|
+'　|●default_framework.asp
+'　|　フレームワーク処理ASP。原則編集禁止
+'　|
+'　|●default_vbsfunction.asp
+'　|　VBScript関数定義ファイル
+'　|
+'　|●include_ajax.asp
+'　|　ajax呼び出し受付asp用の一括INCLUDEファイル
+'　|
+'　|●include_default.asp
+'　|　default.aspのための一括INCLUDEファイル
+'　|
+'　================================================================
+%>

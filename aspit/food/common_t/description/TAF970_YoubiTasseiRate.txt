@@ -1,0 +1,36 @@
+<div style="width:750px;line-height:120%;">
+	<input type="hidden" class="LayerHeight" value="120">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+	<div class="divTitleBox1">
+		<div class="divTitleBox2">
+			<div class="divTitleBox3">「曜日別達成率」の説明</div>
+		</div>
+	</div>
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		<div style="margin-bottom: 15px">
+			曜日別達成率：（期間内の対象曜日の売上実績の合計）÷（期間内の対象曜日の売上予算の合計）</br>
+			※祝日、祝前日の売上はポータルの環境設定にしたがって何曜日として扱うかを判断します。</br>
+		</div>
+		<div style="margin-left: 20px;margin-bottom: 15px;text-indent: -20px">
+			【例①】ポータルで以下の設定をし、検索条件で「祝日の売上を予測期間に含める」を選択した場合</br>
+			祝日：日曜日として扱う</br>
+			祝前日：考慮しない</br>
+			祝日かつ祝前日の場合：祝日として扱う</br>
+			<div style="margin-left: 25px;text-indent: -13px">
+				⇒日曜日の曜日別達成率の計算には対象期間内の日曜日と祝日（祝日かつ祝前日を含む）のデータを用います。</br>
+				祝前日のデータは該当曜日の曜日別達成率の計算に用います。</br>
+			</div>
+		</div>
+		<div style="margin-left: 20px;text-indent: -20px">
+			【例②】ポータルで以下の設定をし、検索条件で「祝日の売上を予測期間に含めない」を選択した場合</br>
+			祝日：日曜日として扱う</br>
+			祝前日：金曜日として扱う</br>
+			祝日かつ祝前日の場合：祝日として扱う</br>
+			<div style="margin-left: 25px;text-indent: -13px">
+				⇒日曜日の曜日別達成率の計算には対象期間内の日曜日のデータを用います。</br>
+				金曜日の曜日別達成率の計算には対象期間内の金曜日と祝前日（祝日かつ祝前日は除く）のデータを用います。</br>
+				※祝日のデータは曜日別達成率の計算に含まれません。</br>
+			</div>
+		</div>
+	</div>
+</div>

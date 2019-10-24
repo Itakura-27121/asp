@@ -1,0 +1,38 @@
+<!--#INCLUDE FILE="../../common/include.asp"-->
+
+
+<%
+'************************************************************************
+'*  ファイル名　  : error.asp
+'*  版数　　　　　: 001
+'*  機能概要　　　: エラー画面を表示
+'*  備考　　　　　:
+'*  更新履歴　　　: 2010/11/22 Ver 001 版数を001とする  by 土井
+'************************************************************************
+%>
+<HTML>
+<HEAD>
+<META HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
+<META NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
+<LINK rel="StyleSheet" type="text/css" href="<% = SUBWIN_STYLESHEET %>">
+</HEAD>
+
+<body>
+<table BORDER="0" CELLSPACING="0" CELLPADDING="0" align="center" height="100%" width="100%">
+<tr align="center">
+	<td NOWRAP align="center">
+	<center>
+
+		<font color="red"><strong><%=Request("errorMsg")%><br></strong></font>
+	<p>
+	<!--ﾒﾆｭｰ画面に戻る-->
+	<form method="POST" name="frmMenu" target="_parent">
+	<INPUT type="button" value="閉じる" style="HEIGHT: 25px; WIDTH: 110px" onclick="top.window.close();" id=button1 name=button1>
+	</form>
+	</center>
+
+	</td>
+</tr></table>
+</body>
+
+</html>

@@ -1,0 +1,26 @@
+/************************************************************************
+'*	ファイル名		: tar940.css
+'*	機能概要		: FL管理表の固有スタイルシート
+'*	備考			:
+'*	更新履歴		: Rev 12.4.9 新勤怠管理3次フェーズ対応 by 池松
+'************************************************************************/
+td.cell_HeaderClosable {
+	padding: 0px 0px 0px 0px;
+}
+
+td.cell_Meisai {
+    white-space:   nowrap;
+}
+
+div.divHeaderColClosable {
+	width: 100%;
+	height: 100%;
+	position: static;
+	text-align: center;
+}
+div.divButtonClose {
+	width: 100%;
+	height: 100%;
+	position: absolute;
+}
+

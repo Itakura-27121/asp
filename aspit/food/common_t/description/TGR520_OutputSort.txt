@@ -1,0 +1,13 @@
+<div style="width:620px;height:120px;">
+	<input type="hidden" class="LayerHeight" value="120">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+	<div class="divTitleBox1">
+		<div class="divTitleBox2">
+			<div class="divTitleBox3">「出力順」の説明</div>
+		</div>
+	</div>
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		仕入先/優先順位順：仕入先優先順位、仕入先CD、食材優先順位、大分類CD、中分類CD、食材CD の順<br/>
+		ロケーション順：ロケーション表示順、ロケーション番号、食材CD の順
+	</div>
+</div>

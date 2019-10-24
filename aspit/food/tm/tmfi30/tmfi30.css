@@ -1,0 +1,20 @@
+/************************************************************************
+'*	ファイル名		: tmfi30.css
+'*	機能概要		: キャンペーン商品設定マスタ固有スタイルシート
+'*	備考			:
+'*	更新履歴		: Rev 12.5.24  新規作成 by 佐藤
+'************************************************************************/
+
+.cell_field_even {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#ffffdd, #ffff88);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffffdd), to(#ffff88));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffdd,EndColorStr=#ffff88);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffdd,EndColorStr=#ffff88)";
+}
+input.txtNum14 {
+	text-align: left;
+	ime-mode: disabled;
+	width: 139px;
+}

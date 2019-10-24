@@ -1,0 +1,1603 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ActiveReportsLayout 
+	GUIDLIB="{D805E20F-BDC5-4FD6-96C0-DC39E956FF44}" GUIDREP="{EDB227A4-EF7C-4797-BD01-0906532E286B}" 
+	LICENSE="1000020061DE9B3D01F1D011A8E100A0C90F29FC30007900790074007400680078006900750069006F0071007200650064007400660068006700640072003400
+		7400660000003B7FD2001B26564594C48DAC4C674BED30006400790033007400680078006900750069006F007100720034003500320066006800670064007200
+		3400740066000000"
+	PrintWidth="10905"
+	DocumentName="ActiveReportsﾄﾞｷｭﾒﾝﾄ"
+	ScriptLang="VBScript"
+>
+<Watermark
+		>
+</Watermark>
+<Script>
+<![CDATA[
+Sub OnReportStart
+
+    rpt.PrintWidth = rpt.Printer.PaperWidth - (rpt.PageSettings.LeftMargin + rpt.PageSettings.RightMargin)
+
+End Sub
+]]></Script>
+<PageSettings	LeftMargin="500"
+	RightMargin="500"
+	TopMargin="980"
+	BottomMargin="0"
+	PaperSize="9"
+	PaperWidth="11904"
+	PaperHeight="16833"
+	Orientation="1"
+>
+</PageSettings>
+<StyleSheet>
+	<Style Name="Normal"
+	Value="font-family: ＭＳ Ｐゴシック; font-style: normal; font-variant: inherit; font-weight: normal; font-size: 10pt; font-size-adjust: inherit; font-stretch: inherit; color: rgb(0,0,0); background-color: rgb(255,255,255); background-image: inherit; background-repeat: inherit; background-attachment: inherit; background-x-position: inherit; background-y-position: inherit; opacity: inherit; word-spacing: inherit; letter-spacing: inherit; text-decoration: none; vertical-align: inherit; text-transform: inherit; text-align: inherit; text-indent: inherit; unicode-bidi: inherit; line-height: inherit; white-space: inherit; ddo-can-grow: inherit; ddo-can-shrink: inherit; ddo-char-set: 128; "
+	/>
+	<Style Name="Heading1"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 16pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading2"
+	Value="font-family: Times New Roman; font-style: italic; font-variant: inherit; font-weight: bold; font-size: 14pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading3"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 13pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading4"
+	/>
+</StyleSheet>
+<Sections>
+	<Section Type="ReportHeader" Name="ReportHeader"
+		Height="0"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="PageHeader" Name="PageHeader"
+		Height="7250"
+		BackStyle="1"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="lblSeikyuNo"
+		Left="7890"
+		Top="705"
+		Width="2700"
+		Height="225"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMeisyo1"
+		Left="510"
+		Top="930"
+		Width="4995"
+		Height="300"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMeisyo2"
+		Left="510"
+		Top="1260"
+		Width="4995"
+		Height="795"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblSimebi"
+		Left="8175"
+		Top="1560"
+		Width="2310"
+		Height="255"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblGokei"
+		Left="8175"
+		Top="1995"
+		Width="1995"
+		Height="255"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblSiharaibi"
+		Left="8175"
+		Top="2430"
+		Width="2310"
+		Height="255"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblYubin"
+		Left="405"
+		Top="0"
+		Width="2940"
+		Height="270"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblJyusyo1"
+		Left="510"
+		Top="315"
+		Width="4500"
+		Height="270"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblJyusyo2"
+		Left="510"
+		Top="615"
+		Width="4500"
+		Height="270"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblNengetu2"
+		Left="1395"
+		Top="6345"
+		Width="4650"
+		Height="270"
+		Visible="0"
+		Caption="に御社指定口座より引落しさせていただきます。"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblNengetu"
+		Left="300"
+		Top="6345"
+		Width="1095"
+		Height="270"
+		Visible="0"
+		Caption="99年99月"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label29"
+		Left="0"
+		Top="6645"
+		Width="10905"
+		Height="585"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(224,224,224); font-size: 11.5pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label2"
+		Left="30"
+		Top="6795"
+		Width="4065"
+		Height="255"
+		Caption="請求項目/納品先企業様"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label3"
+		Left="9585"
+		Top="6705"
+		Width="1200"
+		Height="255"
+		Caption="ASPIT"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line8"
+		X1="0"
+		Y1="6645"
+		X2="10905"
+		Y2="6645"
+		LineWeight="2"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line9"
+		X1="0"
+		Y1="7230"
+		X2="10905"
+		Y2="7230"
+		LineWeight="2"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label39"
+		Left="4170"
+		Top="6795"
+		Width="2355"
+		Height="255"
+		Caption="請求対象期間"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label40"
+		Left="6600"
+		Top="6795"
+		Width="1680"
+		Height="255"
+		Caption="通過金額(円)"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line18"
+		X1="8310"
+		Y1="6645"
+		X2="8310"
+		Y2="7230"
+		LineWeight="2"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line19"
+		X1="4125"
+		Y1="6645"
+		X2="4125"
+		Y2="7230"
+		LineWeight="2"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line20"
+		X1="6555"
+		Y1="6645"
+		X2="6555"
+		Y2="7230"
+		LineWeight="2"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label41"
+		Left="9585"
+		Top="6960"
+		Width="1200"
+		Height="255"
+		Caption="ご請求金額"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line29"
+		X1="9390"
+		Y1="6645"
+		X2="9390"
+		Y2="7230"
+		LineWeight="2"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label42"
+		Left="8355"
+		Top="6795"
+		Width="1005"
+		Height="255"
+		Caption="料率(％)"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line35"
+		X1="0"
+		Y1="7230"
+		X2="10905"
+		Y2="7230"
+		LineWeight="2"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field1"
+		DataField="問合せ1"
+		Left="5970"
+		Top="2910"
+		Width="4245"
+		Height="315"
+		ClassName="Normal"
+		Style="font-size: 16pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field9"
+		DataField="問合せ2"
+		Left="5970"
+		Top="3240"
+		Width="4245"
+		Height="225"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field3"
+		DataField="問合せ3"
+		Left="5970"
+		Top="3480"
+		Width="4245"
+		Height="225"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field10"
+		DataField="問合せ4"
+		Left="5970"
+		Top="3735"
+		Width="4245"
+		Height="210"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field11"
+		DataField="問合せ5"
+		Left="5970"
+		Top="3990"
+		Width="4245"
+		Height="255"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field12"
+		DataField="問合せ6"
+		Left="5970"
+		Top="4275"
+		Width="4245"
+		Height="225"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field13"
+		DataField="口座情報1"
+		Left="5850"
+		Top="4665"
+		Width="4500"
+		Height="255"
+		ClassName="Normal"
+		Style="font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field14"
+		DataField="口座情報2"
+		Left="5850"
+		Top="4935"
+		Width="4500"
+		Height="285"
+		ClassName="Normal"
+		Style="font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field15"
+		DataField="口座情報3"
+		Left="5850"
+		Top="5250"
+		Width="4500"
+		Height="240"
+		ClassName="Normal"
+		Style="font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field16"
+		DataField="口座情報4"
+		Left="5850"
+		Top="5505"
+		Width="4500"
+		Height="240"
+		ClassName="Normal"
+		Style="font-size: 9pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="m_RecCnt"
+		DataField="表示明細数"
+		Left="0"
+		Top="0"
+		Width="630"
+		Height="240"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; background-color: rgb(255,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="m_Pages"
+		Left="810"
+		Top="0"
+		Width="630"
+		Height="240"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; background-color: rgb(255,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtYubin"
+		DataField="郵便番号"
+		Left="3390"
+		Top="15"
+		Width="630"
+		Height="240"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; background-color: rgb(0,0,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtJyusyo1"
+		DataField="住所1"
+		Left="5070"
+		Top="330"
+		Width="630"
+		Height="240"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; background-color: rgb(0,0,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtJyusyo2"
+		DataField="住所2"
+		Left="5070"
+		Top="645"
+		Width="630"
+		Height="240"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; background-color: rgb(0,0,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtMeisyo"
+		DataField="名称"
+		Left="5535"
+		Top="975"
+		Width="630"
+		Height="240"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; background-color: rgb(0,0,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSyamei"
+		DataField="社名"
+		Left="6210"
+		Top="975"
+		Width="630"
+		Height="240"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; background-color: rgb(0,0,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtBusyo"
+		DataField="部署"
+		Left="3420"
+		Top="2190"
+		Width="630"
+		Height="240"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; background-color: rgb(0,0,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtDaihyo"
+		DataField="代表者名"
+		Left="4110"
+		Top="2190"
+		Width="630"
+		Height="240"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; background-color: rgb(0,0,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtYaku"
+		DataField="役職"
+		Left="4800"
+		Top="2190"
+		Width="630"
+		Height="240"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; background-color: rgb(0,0,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSeiNo"
+		DataField="請求書番号"
+		Left="8640"
+		Top="960"
+		Width="630"
+		Height="240"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; background-color: rgb(0,0,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSimeD"
+		DataField="締日"
+		Left="9330"
+		Top="960"
+		Width="630"
+		Height="240"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; background-color: rgb(0,0,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZenZan"
+		DataField="前月残高"
+		Left="180"
+		Top="4605"
+		Width="630"
+		Height="240"
+		Visible="0"
+		OutputFormat="###,###,###,##0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; background-color: rgb(0,255,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTouSei"
+		DataField="当月請求額"
+		Left="870"
+		Top="4605"
+		Width="630"
+		Height="240"
+		Visible="0"
+		OutputFormat="###,###,###,##0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; background-color: rgb(0,255,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtNyuYotei"
+		DataField="入金予定日"
+		Left="1560"
+		Top="4605"
+		Width="630"
+		Height="240"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; background-color: rgb(0,255,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZenSagaku"
+		DataField="前月課金差額"
+		Left="2415"
+		Top="4605"
+		Width="630"
+		Height="240"
+		Visible="0"
+		OutputFormat="###,###,###,##0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; background-color: rgb(0,255,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtNyuKin"
+		DataField="入金金額"
+		Left="3105"
+		Top="4605"
+		Width="630"
+		Height="240"
+		Visible="0"
+		OutputFormat="###,###,###,##0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; background-color: rgb(0,255,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtNebiki"
+		DataField="値引金額"
+		Left="3795"
+		Top="4605"
+		Width="630"
+		Height="240"
+		Visible="0"
+		OutputFormat="###,###,###,##0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; background-color: rgb(0,255,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTesuu"
+		DataField="振込手数料金額"
+		Left="4470"
+		Top="4605"
+		Width="630"
+		Height="240"
+		Visible="0"
+		OutputFormat="###,###,###,##0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; background-color: rgb(0,255,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtJidouKbn"
+		DataField="自動引落区分"
+		Left="5145"
+		Top="4605"
+		Width="630"
+		Height="240"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; background-color: rgb(0,255,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="lblNyukin"
+		Left="3945"
+		Top="4905"
+		Width="1275"
+		Height="270"
+		OutputFormat="###,###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="lblZan"
+		Left="180"
+		Top="5745"
+		Width="1275"
+		Height="270"
+		OutputFormat="###,###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="lblZSeikyuS"
+		Left="1440"
+		Top="4905"
+		Width="1275"
+		Height="270"
+		OutputFormat="###,###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="lblSZSeikyu"
+		Left="2730"
+		Top="4905"
+		Width="1215"
+		Height="270"
+		OutputFormat="###,###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="lblZSeikyu"
+		Left="180"
+		Top="4905"
+		Width="1275"
+		Height="270"
+		OutputFormat="###,###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="lblTSeikyu"
+		Left="1440"
+		Top="5745"
+		Width="1275"
+		Height="270"
+		OutputFormat="###,###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="lblKSeikyu"
+		Left="2730"
+		Top="5745"
+		Width="1215"
+		Height="270"
+		OutputFormat="###,###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblPrintDateTime"
+		Left="8610"
+		Top="345"
+		Width="1980"
+		Height="315"
+		Visible="0"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="iRow"
+		Left="1695"
+		Top="0"
+		Width="360"
+		Height="240"
+		Visible="0"
+		Text="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="font-size: 9pt; background-color: rgb(255,0,0); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblSysDate"
+		Left="7635"
+		Top="420"
+		Width="2955"
+		Height="240"
+		ClassName="Normal"
+		Style="text-align: right; font-size: 8.5pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTokui"
+		DataField="得意先CD"
+		Left="9375"
+		Top="1020"
+		Width="1290"
+		Height="255"
+		ClassName="Normal"
+		Style="text-align: right; font-size: 8pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMongon1"
+		Left="315"
+		Top="6165"
+		Width="6120"
+		Height="165"
+		Visible="0"
+		Caption="振込手数料は御社でご負担くださいます様、お願い申し上げます。"
+		ClassName="Normal"
+		Style="font-size: 8pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMongon2"
+		Left="315"
+		Top="6315"
+		Width="6120"
+		Height="165"
+		Visible="0"
+		Caption="尚、自動引落につきましては手数料を弊社で負担致します。"
+		ClassName="Normal"
+		Style="font-size: 8pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblMongon3"
+		Left="315"
+		Top="6465"
+		Width="6120"
+		Height="165"
+		Visible="0"
+		Caption="ご希望の方は㈱アスピットまでご連絡くださいませ。"
+		ClassName="Normal"
+		Style="font-size: 8pt; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+    Dim apcurSeikyu	'請求金額合計
+    Dim apstrSiharai	'支払い予定日
+    Dim apstrMeisyo	'名称
+    Dim gg		'和暦年号
+    Dim yy		'和暦年
+
+    rpt.iRow.text = 0
+
+    '発行日
+    If date <= DateSerial(1912, 7, 29) Then
+        gg = "明治"
+        yy = Year(date) - 1867
+    End If
+    If date >= DateSerial(1912, 7, 30) And date <= DateSerial(1926, 12, 24) Then
+        gg = "大正"
+        yy = Year(date) - 1911
+    End If
+    If date >= DateSerial(1926, 12, 25) And date <= DateSerial(1989, 1, 7) Then
+        gg = "昭和"
+        yy = Year(date) - 1925
+    End If
+    If date >= DateSerial(1989, 1, 8) Then
+        gg = "平成"
+        yy = Year(date) - 1988
+    End If
+    rpt.lblSysDate.Caption = gg & yy & "年　" & month(date) & "月" & day(date) & "日発行"
+
+    '請求書番号
+    If rpt.txtSimeD.text = "" Or IsNull(rpt.txtSimeD.text) = True Then
+        rpt.lblSeikyuNo.Caption = "請求№ " & rpt.txtSeiNo.text
+    Else
+        rpt.lblSeikyuNo.Caption = Month(rpt.txtSimeD.text) & _
+                                "月分   請求№ " & rpt.txtSeiNo.text
+    End If
+    
+    '締日
+    If rpt.txtSimeD.text = "" Or IsNull(rpt.txtSimeD.text) = True Then
+        rpt.lblSimebi.Caption = ""
+    Else
+        If rpt.txtSimeD.text <= DateSerial(1912, 7, 29) Then
+            gg = "明治"
+            yy = Year(rpt.txtSimeD.text) - 1867
+        End If
+        If rpt.txtSimeD.text >= DateSerial(1912, 7, 30) And rpt.txtSimeD.text <= DateSerial(1926, 12, 24) Then
+            gg = "大正"
+            yy = Year(rpt.txtSimeD.text) - 1911
+        End If
+        If rpt.txtSimeD.text >= DateSerial(1926, 12, 25) And rpt.txtSimeD.text <= DateSerial(1989, 1, 7) Then
+            gg = "昭和"
+            yy = Year(rpt.txtSimeD.text) - 1925
+        End If
+        If rpt.txtSimeD.text >= DateSerial(1989, 1, 8) Then
+            gg = "平成"
+            yy = Year(rpt.txtSimeD.text) - 1988
+        End If
+        rpt.lblSimebi.Caption =  gg & yy & "年 " & _
+                                Month(rpt.txtSimeD.text) & "月 " & _
+                                Day(rpt.txtSimeD.text) & "日 "
+    End If
+    
+    '得意先CD
+    If rpt.txtTokui.text = 0 Then
+        rpt.txtTokui.Visible = False
+    Else
+        rpt.txtTokui.Visible = True
+    End If
+
+    '郵便番号
+    If rpt.txtYubin.text = "" Or IsNull(rpt.txtYubin.text) = True Then
+        rpt.lblYubin.Caption = ""
+    Else
+        rpt.lblYubin.Caption = "〒 " & rpt.txtYubin.text
+    End If
+    
+    '住所1
+    rpt.lblJyusyo1.Caption = rpt.txtJyusyo1.text
+    '住所2
+    rpt.lblJyusyo2.Caption = rpt.txtJyusyo2.text
+    
+    '名称2
+    If rpt.txtBusyo.text = "" Or IsNull(rpt.txtBusyo.text) = True Then rpt.txtBusyo.text = ""
+    If rpt.txtDaihyo.text = "" Or IsNull(rpt.txtDaihyo.text) = True Then rpt.txtDaihyo.text = ""
+    If rpt.txtYaku.text = "" Or IsNull(rpt.txtYaku.text) = True Then rpt.txtYaku.text = ""
+    apstrMeisyo = rpt.txtBusyo.text & " " & _
+                  rpt.txtDaihyo.text & " " & _
+                  rpt.txtYaku.text
+
+    If Not (IsNull(apstrMeisyo) = True Or Trim(apstrMeisyo) = "") Then
+        '名称1
+        '社名が設定されていたら名称1に優先表示する → 追加
+        If Trim(rpt.txtSyamei.text) = "" Then
+            rpt.lblMeisyo1.Caption = rpt.txtMeisyo.text
+        Else
+            rpt.lblMeisyo1.Caption = rpt.txtSyamei.text
+        End If
+
+        apstrMeisyo = apstrMeisyo & " 殿"
+    Else
+        '名称1
+        '社名が設定されていたら名称1に優先表示する → 追加
+        If Trim(rpt.txtSyamei.text) = "" Then
+            rpt.lblMeisyo1.Caption = rpt.txtMeisyo.text & " 御中"
+        Else
+            rpt.lblMeisyo1.Caption = rpt.txtSyamei.text & " 御中"
+        End If
+    End If
+
+    rpt.lblMeisyo2.Caption = apstrMeisyo
+       
+    '今回ご入金額
+    If rpt.txtNyuKin.text = "" Or IsNull(rpt.txtNyuKin.text) = True Then rpt.txtNyuKin.text = 0
+    If rpt.txtNebiki.text = "" Or IsNull(rpt.txtNebiki.text) = True Then rpt.txtNebiki.text = 0
+    If rpt.txtTesuu.text = "" Or IsNull(rpt.txtTesuu.text) = True Then rpt.txtTesuu.text = 0
+    rpt.lblNyukin.text = FormatNumber(CDbl(rpt.txtNyuKin.text) + CDbl(rpt.txtNebiki.text) + CDbl(rpt.txtTesuu.text),0,-1,0,-1)
+
+    '繰越残高
+    rpt.lblZan.text = FormatNumber(CCur(rpt.txtZenZan.text) + CCur(rpt.txtZenSagaku.text) - CCur(rpt.lblNyukin.text),0,-1,0,-1)
+
+    '前回ご請求額の修正額
+    rpt.lblZSeikyuS.text = FormatNumber(rpt.txtZenSagaku.text,0,-1,0,-1)
+
+    '修正後前回ご請求額
+    rpt.lblSZSeikyu.text = FormatNumber(CCur(rpt.lblZan.text) + CCur(rpt.lblNyukin.text),0,-1,0,-1)
+
+    '前回ご請求額
+    rpt.lblZSeikyu.text = FormatNumber(CCur(rpt.lblSZSeikyu.text) - CCur(rpt.txtZenSagaku.text),0,-1,0,-1)
+
+    '当月請求額
+    rpt.lblTSeikyu.text = FormatNumber(rpt.txtTouSei.text,0,-1,0,-1)
+
+    '合計請求額
+    apcurSeikyu = CCur(rpt.lblZan.text) + CCur(rpt.lblTSeikyu.text)
+    rpt.lblKSeikyu.text = FormatNumber(apcurSeikyu,0,-1,0,-1)
+
+    'ご請求金額合計
+    rpt.lblGokei.Caption = "￥" & FormatNumber(rpt.lblKSeikyu.text,0,-1,0,-1)
+
+    'お支払日
+    If rpt.txtNyuYotei.text = "" Or IsNull(rpt.txtNyuYotei.text) = True Then
+        rpt.lblSiharaibi.Caption = ""
+        rpt.lblNengetu.Visible = False
+        rpt.lblNengetu2.Visible = False
+    Else
+        apstrSiharai = rpt.txtNyuYotei.text
+        If apstrSiharai <= DateSerial(1912, 7, 29) Then
+            gg = "明治"
+            yy = Year(apstrSiharai) - 1867
+        End If
+        If apstrSiharai >= DateSerial(1912, 7, 30) And apstrSiharai <= DateSerial(1926, 12, 24) Then
+            gg = "大正"
+            yy = Year(apstrSiharai) - 1911
+        End If
+        If apstrSiharai >= DateSerial(1926, 12, 25) And apstrSiharai <= DateSerial(1989, 1, 7) Then
+            gg = "昭和"
+            yy = Year(apstrSiharai) - 1925
+        End If
+        If apstrSiharai >= DateSerial(1989, 1, 8) Then
+            gg = "平成"
+            yy = Year(apstrSiharai) - 1988
+        End If
+        rpt.lblSiharaibi.Caption = gg & yy & "年 " & _
+                               Month(apstrSiharai) & "月 " & _
+                               Day(apstrSiharai) & "日 "
+        '自動引落区分：ONの場合は文言表示 → 追加
+        If rpt.txtJidouKbn.text = "1" Then
+            rpt.lblNengetu.Visible = True
+            rpt.lblNengetu2.Visible = True
+            rpt.lblNengetu.Caption = Month(apstrSiharai) & "月 " & _
+                                 Day(apstrSiharai) & "日 "
+	rpt.lblMongon1.Visible = False
+	rpt.lblMongon2.Visible = False
+	rpt.lblMongon3.Visible = False
+        Else
+            rpt.lblNengetu.Visible = False
+            rpt.lblNengetu2.Visible = False
+	rpt.lblMongon1.Visible = True
+	rpt.lblMongon2.Visible = True
+	rpt.lblMongon3.Visible = True
+        End If
+    End If
+
+    '履歴課金区分=1～4(取引先)の時、単価料率を表示 → 追加
+    Select Case rpt.Field8.text
+    Case "1"      '固定
+        rpt.Label40.Caption = ""
+        rpt.Label42.Caption = ""
+    Case "2"      '通常
+        rpt.Label40.Caption = "通過金額(円)"
+        rpt.Label42.Caption = "料率(％)"
+    Case "3"      '行数
+        rpt.Label40.Caption = "発行行数"
+        rpt.Label42.Caption = "単価(円)"
+    Case "4"      'FAX
+        rpt.Label40.Caption = "FAX伝票枚数"
+        rpt.Label42.Caption = "単価(円)"
+    Case "5"       '商品
+        rpt.Label40.Caption = "商品数"
+        rpt.Label42.Caption = "単価(円)"
+    Case "9"
+        rpt.Label40.Caption = ""
+        rpt.Label42.Caption = ""
+    Case Else   '例外：非表示
+        rpt.Label40.Caption = ""
+        rpt.Label42.Caption = ""
+    End Select
+
+End Sub]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghSeiNo"
+		Height="0"
+		DataField="合成CD"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="Detail" Name="Detail"
+		Height="315"
+		BackStyle="1"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="lblTaisyoKikan"
+		Left="4170"
+		Top="30"
+		Width="2355"
+		Height="255"
+		Visible="0"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field2"
+		DataField="明細名称"
+		Left="30"
+		Top="30"
+		Width="4065"
+		Height="255"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.DataControl"
+		Name="adoConn"
+		Left="0"
+		Top="30"
+		Width="540"
+		Height="480"
+		Visible="0"
+		LockType="1"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field4"
+		DataField="明細金額"
+		Left="6945"
+		Top="30"
+		Width="1350"
+		Height="255"
+		Text="999,999,999"
+		OutputFormat="###,###,###,###"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; text-align: right; background-color: rgb(255,255,255); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field5"
+		DataField="請求金額"
+		Left="9560"
+		Top="30"
+		Width="1200"
+		Height="255"
+		OutputFormat="###,###,###,##0"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line21"
+		X1="4125"
+		Y1="0"
+		X2="4125"
+		Y2="310"
+		LineWeight="2"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lnSeparator"
+		X1="0"
+		Y1="297"
+		X2="10900"
+		Y2="297"
+		Visible="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line28"
+		X1="8310"
+		Y1="0"
+		X2="8310"
+		Y2="310"
+		LineWeight="2"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line33"
+		X1="9390"
+		Y1="0"
+		X2="9390"
+		Y2="310"
+		LineWeight="2"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field6"
+		DataField="単価料率"
+		Left="8360"
+		Top="30"
+		Width="1000"
+		Height="255"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field7"
+		DataField="調整ﾌﾗｸﾞ"
+		Left="8550"
+		Top="75"
+		Width="210"
+		Height="195"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(255,0,0); font-size: 11.5pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field8"
+		DataField="履歴課金区分"
+		Left="8775"
+		Top="75"
+		Width="210"
+		Height="195"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,0); font-size: 11.5pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKakko1"
+		Left="9440"
+		Top="50"
+		Width="120"
+		Height="260"
+		Visible="0"
+		Caption="("
+		ClassName="Normal"
+		Style="font-size: 11.5pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKakko2"
+		Left="10750"
+		Top="50"
+		Width="120"
+		Height="260"
+		Visible="0"
+		Caption=")"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field17"
+		DataField="明細課金区分"
+		Left="9045"
+		Top="75"
+		Width="210"
+		Height="195"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(0,255,0); font-size: 11.5pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtGyoNo"
+		DataField="行番号"
+		Left="945"
+		Top="0"
+		Width="210"
+		Height="195"
+		Visible="0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="background-color: rgb(255,0,0); font-size: 11.5pt; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSeiKikanF"
+		DataField="請求期間自"
+		Left="4170"
+		Top="30"
+		Width="1072"
+		Height="255"
+		Text="9999/99/99"
+		ClassName="Normal"
+		Style="font-size: 10pt; text-align: right; font-family: ＭＳ Ｐゴシック; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtSeiKikanT"
+		DataField="請求期間至"
+		Left="5445"
+		Top="30"
+		Width="1072"
+		Height="255"
+		Text="9999/99/99"
+		ClassName="Normal"
+		Style="font-size: 10pt; text-align: right; background-color: rgb(255,255,255); font-family: ＭＳ Ｐゴシック; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblSeikikan"
+		Left="5230"
+		Top="30"
+		Width="225"
+		Height="255"
+		Caption="～"
+		ClassName="Normal"
+		Style="font-size: 10pt; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="Field18"
+		Left="6535"
+		Top="30"
+		Width="550"
+		Height="255"
+		Text="(通過)"
+		ClassName="Normal"
+		Style="font-size: 9pt; text-align: left; font-family: ＭＳ Ｐゴシック; vertical-align: bottom; white-space: nowrap; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line22"
+		X1="6555"
+		Y1="0"
+		X2="6555"
+		Y2="310"
+		LineWeight="2"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+    Dim apstrKikan	'対象期間
+
+    '行番号をインクリメントします。
+    rpt.iRow.text = clng(rpt.iRow.text) + 1
+    
+    If clng(rpt.iRow.text) Mod 2 = 0 Then
+        rpt.Detail.BackColor = &H00E0E0E0&
+    Else
+        rpt.Detail.BackColor = &H00FFFFFF&
+    End If
+    
+    If (clng(rpt.iRow.text) <> 21) And _
+        (((clng(rpt.iRow.text) - 21) Mod 21) <> 0) Then
+        rpt.lnSeparator.Visible = False
+    Else
+        rpt.lnSeparator.Visible = True
+        rpt.lnSeparator.LineStyle = 1
+    End If
+
+    'まず一旦表示する → 追加
+    rpt.Label40.Visible = True
+    rpt.Field4.Visible = True
+    rpt.Label42.Visible = True
+    rpt.Field6.Visible = True
+
+    '調整ﾌﾗｸﾞ=1(ON)の時、単価料率を非表示 → 追加
+    If rpt.Field7.text = "1" Then
+        rpt.Label42.Visible = False
+        rpt.Field6.Visible = False
+    Else
+        rpt.Label42.Visible = True
+        rpt.Field6.Visible = True
+    End If
+
+    '明細課金区分=1～4(取引先)の時、単価料率を表示 → 追加
+    Select Case rpt.Field17.text
+    Case "1"      '固定
+        if rpt.Field8.text = rpt.Field17.text then
+            rpt.Field6.text = ""
+        else
+            rpt.Field6.text = "固定"
+        end if
+        rpt.Field6.OutputFormat = ""
+        rpt.Field18.text = ""
+    Case "2"      '通常
+'        rpt.Field6.OutputFormat = "###,###,###,##0.00"
+        if rpt.Field8.text = "9" then      '複合
+            rpt.Field6.text = FormatNumber(rpt.Field6.text,2,-1,0,-1) & " %"
+        else
+            rpt.Field6.text = FormatNumber(rpt.Field6.text,2,-1,0,-1)
+        end if
+        if rpt.Field8.text = rpt.Field17.text then
+            rpt.Field18.text = ""
+        else
+            rpt.Field18.text = "(通過)"
+        end if
+    Case "3"      '行数
+'        rpt.Field6.OutputFormat = "###,###,###,##0"
+        rpt.Field6.text = FormatNumber(rpt.Field6.text,0,-1,0,-1)
+        if rpt.Field8.text = rpt.Field17.text then
+            rpt.Field18.text = ""
+        else
+            rpt.Field18.text = "(発注)"
+        end if
+    Case "4"      'FAX
+'        rpt.Field6.OutputFormat = "###,###,###,##0"
+        rpt.Field6.text = FormatNumber(rpt.Field6.text,0,-1,0,-1)
+        if rpt.Field8.text = rpt.Field17.text then
+            rpt.Field18.text = ""
+        else
+            rpt.Field18.text = "(FAX)"
+        end if
+    Case "5"
+	if rpt.Field6.text <> "" then
+		rpt.Field6.text = FormatNumber(rpt.Field6.text,0,-1,0,-1)
+		if rpt.Field8.text = rpt.Field17.text then
+			rpt.Field18.text = ""
+		else
+			rpt.Field18.text = "(商品)"
+		end if
+	else
+		rpt.Field18.text = ""
+	end if
+    Case Else   '例外：非表示
+        rpt.Field4.Visible = False
+        rpt.Field6.Visible = False
+        rpt.Field18.text = ""
+   End Select
+'    apstrKikan = rpt.txtSeiKikanF.text & "～" & rpt.txtSeiKikanT.text
+'    If Trim(apstrKikan) = "～" Then apstrKikan = ""
+'    rpt.lblTaisyoKikan.Caption = apstrKikan
+    If rpt.txtSeiKikanT.text = "" Or IsNull(rpt.txtSeiKikanT.text) = True Then
+        rpt.lblSeikikan.Caption = ""
+    else
+        rpt.lblSeikikan.Caption = "～"
+    end if
+
+    'システム明細の金額欄の表示設定
+    Select Case rpt.txtGyoNo.text
+    Case "9974","9975","9976","9977","9978","9979","9980","9981","9982","9983"
+        rpt.lblKakko1.Visible = True
+        rpt.lblKakko2.Visible = True
+    Case Else
+        rpt.lblKakko1.Visible = False
+        rpt.lblKakko2.Visible = False
+    End Select
+
+End Sub]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfSeiNo"
+		Height="1110"
+		NewPage="2"
+	>
+		<Control 
+		Type="AR.Shape"
+		Name="shpBiko"
+		Left="90"
+		Top="100"
+		Width="10725"
+		Height="1000"
+		Shape="2"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblBiko"
+		Left="285"
+		Top="135"
+		Width="600"
+		Height="240"
+		Caption="備考"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="lblBiko1"
+		DataField="備考1"
+		Left="300"
+		Top="360"
+		Width="10050"
+		Height="240"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="lblBiko2"
+		DataField="備考2"
+		Left="300"
+		Top="600"
+		Width="10050"
+		Height="240"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="lblBiko3"
+		DataField="備考3"
+		Left="300"
+		Top="840"
+		Width="10050"
+		Height="240"
+		ClassName="Normal"
+		Style="font-size: 11.5pt; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="PageFooter" Name="PageFooter"
+		Height="0"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="ReportFooter" Name="ReportFooter"
+		Height="0"
+		KeepTogether="-1"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+</Sections>
+</ActiveReportsLayout>

@@ -1,0 +1,1262 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ActiveReportsLayout 
+	GUIDLIB="{43820671-D2D1-4257-B684-ED4AD8612611}" GUIDREP="{A5097519-316E-46B4-A173-BE890BEFB717}" 
+	LICENSE="1000020061DE9B3D01F1D011A8E100A0C90F29FC30007900790074007400680078006900750069006F0071007200650064007400660068006700640072003400
+		7400660000003B7FD2001B26564594C48DAC4C674BED30006400790033007400680078006900750069006F007100720034003500320066006800670064007200
+		3400740066000000"
+	PrintWidth="10065"
+	DocumentName="ActiveReportsﾄﾞｷｭﾒﾝﾄ"
+	ScriptLang="VBScript"
+>
+<Watermark
+		>
+</Watermark>
+<Script>
+<![CDATA[
+Sub OnReportStart
+    rpt.PrintWidth = rpt.Printer.PaperWidth - (rpt.PageSettings.LeftMargin + rpt.PageSettings.RightMargin)
+End Sub
+]]></Script>
+<PageSettings	LeftMargin="900"
+	RightMargin="800"
+	TopMargin="1000"
+	BottomMargin="1000"
+	PaperSize="9"
+	PaperWidth="11911"
+	PaperHeight="16843"
+	Orientation="1"
+>
+</PageSettings>
+<StyleSheet>
+	<Style Name="Normal"
+	Value="font-family: ＭＳ Ｐゴシック; font-style: normal; font-variant: inherit; font-weight: normal; font-size: 10pt; font-size-adjust: inherit; font-stretch: inherit; color: rgb(0,0,0); background-color: rgb(255,255,255); background-image: inherit; background-repeat: inherit; background-attachment: inherit; background-x-position: inherit; background-y-position: inherit; opacity: inherit; word-spacing: inherit; letter-spacing: inherit; text-decoration: none; vertical-align: inherit; text-transform: inherit; text-align: inherit; text-indent: inherit; unicode-bidi: inherit; line-height: inherit; white-space: inherit; ddo-can-grow: inherit; ddo-can-shrink: inherit; ddo-char-set: 128; "
+	/>
+	<Style Name="Heading1"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 16pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading2"
+	Value="font-family: Times New Roman; font-style: italic; font-variant: inherit; font-weight: bold; font-size: 14pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading3"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 13pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading4"
+	/>
+</StyleSheet>
+<Sections>
+	<Section Type="PageHeader" Name="PageHeader"
+		Height="1160"
+		BackStyle="1"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="lblPrintDateTime"
+		Left="6510"
+		Top="570"
+		Width="3555"
+		Height="285"
+		Caption="Label9"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label1"
+		Left="0"
+		Top="0"
+		Width="10065"
+		Height="495"
+		Caption="買掛元帳"
+		ClassName="Normal"
+		Style="font-size: 18pt; font-style: italic; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label15"
+		Left="0"
+		Top="870"
+		Width="915"
+		Height="285"
+		Caption="対象日"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label50"
+		Left="945"
+		Top="870"
+		Width="165"
+		Height="285"
+		Caption="："
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTaisyoDay"
+		DataField="対象日"
+		Left="1155"
+		Top="870"
+		Width="5500"
+		Height="285"
+		Text="9999年99月99日～9999年99月99日"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtWk_Day"
+		Left="0"
+		Top="0"
+		Width="840"
+		Height="240"
+		Visible="0"
+		Text="Dummy"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; background-color: rgb(255,255,128); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKamokuKbn"
+		DataField="科目表示区分"
+		Left="0"
+		Top="270"
+		Width="1065"
+		Height="240"
+		Visible="0"
+		Text="科目表示区分"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; background-color: rgb(255,255,128); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZan"
+		Left="2430"
+		Top="0"
+		Width="1095"
+		Height="270"
+		Visible="0"
+		Text="残高金額"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; background-color: rgb(255,128,128); "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghShiire"
+		Height="1100"
+		DataField="仕入先CD"
+		RepeatStyle="4"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="Label16"
+		Left="0"
+		Top="0"
+		Width="915"
+		Height="285"
+		Caption="企業名"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label33"
+		Left="0"
+		Top="750"
+		Width="1110"
+		Height="285"
+		Caption="仕入年月日"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label34"
+		Left="1380"
+		Top="750"
+		Width="1110"
+		Height="285"
+		Caption="伝票番号"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label37"
+		Left="4185"
+		Top="750"
+		Width="1230"
+		Height="285"
+		Caption="仕入金額"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label38"
+		Left="5430"
+		Top="750"
+		Width="1095"
+		Height="285"
+		Caption="消費税金額"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label39"
+		Left="6525"
+		Top="750"
+		Width="1275"
+		Height="285"
+		Caption="合計仕入金額"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label40"
+		Left="8985"
+		Top="750"
+		Width="915"
+		Height="285"
+		Caption="残高金額"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label41"
+		Left="0"
+		Top="300"
+		Width="915"
+		Height="285"
+		Caption="仕入先名"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line2"
+		X1="0"
+		Y1="690"
+		X2="10065"
+		Y2="690"
+		LineWeight="3"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label45"
+		Left="7785"
+		Top="750"
+		Width="1065"
+		Height="285"
+		Caption="支払金額"
+		ClassName="Normal"
+		Style="text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt企業CD"
+		DataField="企業CD"
+		Left="1155"
+		Top="0"
+		Width="945"
+		Height="285"
+		Text="99999999"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt仕入先CD"
+		DataField="仕入先CD"
+		Left="1155"
+		Top="300"
+		Width="945"
+		Height="285"
+		Text="99999999"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txt仕入先名"
+		DataField="仕入先名"
+		Left="2160"
+		Top="300"
+		Width="4320"
+		Height="285"
+		Text="仕入先名"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line5"
+		X1="0"
+		Y1="1080"
+		X2="10065"
+		Y2="1080"
+		LineWeight="3"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label51"
+		Left="945"
+		Top="0"
+		Width="165"
+		Height="285"
+		Caption="："
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label52"
+		Left="945"
+		Top="300"
+		Width="165"
+		Height="285"
+		Caption="："
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKigyoNm"
+		DataField="企業名称"
+		Left="2160"
+		Top="0"
+		Width="4320"
+		Height="285"
+		Text="企業名"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZeiKbn"
+		DataField="税計算区分"
+		Left="6615"
+		Top="0"
+		Width="1065"
+		Height="240"
+		Visible="0"
+		Text="税計算区分"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; background-color: rgb(255,255,128); "
+		>
+		</Control>
+	</Section>
+	<Section Type="GroupHeader" Name="ghZankin"
+		Height="345"
+		DataField="仕入先CD"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="lblKurikoshi"
+		Left="60"
+		Top="0"
+		Width="2775"
+		Height="285"
+		ClassName="Normal"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZanKin"
+		DataField="残高金額"
+		Left="8835"
+		Top="0"
+		Width="1095"
+		Height="270"
+		Text="残高金額"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblHoshi"
+		Left="9935"
+		Top="0"
+		Width="140"
+		Height="270"
+		Visible="0"
+		Caption="*"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtShiireKbnH"
+		DataField="仕入区分"
+		Left="3135"
+		Top="0"
+		Width="840"
+		Height="240"
+		Visible="0"
+		Text="仕入区分"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; background-color: rgb(255,255,128); "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	rpt.txtZan.text=rpt.txtZanKin.text
+    	If rpt.txtShiireKbnH.text= "2" Then
+      		 rpt.lblKurikoshi.Caption = "*  繰越残高（前回締なし）  *"
+      		 rpt.lblHoshi.Visible = True
+    	Else
+        		rpt.lblKurikoshi.Caption = "*  繰越残高  *"
+       		 rpt.lblHoshi.Visible = False
+   	End If
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghTenpo"
+		Height="250"
+		DataField="店舗CD"
+		RepeatStyle="4"
+		BackColor="12632256"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Shape"
+		Name="shpTenpo"
+		Left="0"
+		Top="0"
+		Width="10065"
+		Height="260"
+		BackStyle="1"
+		BackColor="14737632"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoCd"
+		DataField="店舗CD"
+		Left="540"
+		Top="0"
+		Width="600"
+		Height="250"
+		Text="9999"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoNm"
+		DataField="店舗名称"
+		Left="1140"
+		Top="0"
+		Width="6150"
+		Height="250"
+		Text="店舗名称"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblTenpo"
+		Left="135"
+		Top="0"
+		Width="700"
+		Height="250"
+		Caption="店舗："
+		ClassName="Normal"
+		Style="vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtDenKbn"
+		DataField="伝票区分"
+		Left="2430"
+		Top="0"
+		Width="480"
+		Height="250"
+		Visible="0"
+		Text="伝票区分"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: bottom; background-color: rgb(128,255,128); "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	if rpt.txtTenpoCd.text="0" or rpt.txtDenKbn.text="端数" then
+		rpt.gfTenpo.visible=false
+		rpt.ghTenpo.height=0
+		rpt.txtTenpoCd.visible=false
+		rpt.txtTenpoNm.visible=false
+		rpt.lblTenpo.visible=false
+		rpt.shpTenpo.visible=false
+	else
+		rpt.gfTenpo.visible=true
+		rpt.ghTenpo.height=250
+		rpt.txtTenpoCd.visible=true
+		rpt.txtTenpoNm.visible=true
+		rpt.lblTenpo.visible=true
+		rpt.shpTenpo.visible=true
+	end if
+
+End Sub
+
+]]></Script>
+	</Section>
+	<Section Type="GroupHeader" Name="ghKamoku"
+		Height="250"
+		DataField="科目CD"
+		RepeatStyle="4"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Shape"
+		Name="shpKamoku"
+		Left="0"
+		Top="0"
+		Width="10065"
+		Height="260"
+		BackStyle="1"
+		BackColor="12632256"
+		LineStyle="0"
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="lblKamoku"
+		Left="675"
+		Top="0"
+		Width="700"
+		Height="250"
+		Caption="科目："
+		ClassName="Normal"
+		Style="vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKamokuCd"
+		DataField="科目CD"
+		Left="1080"
+		Top="0"
+		Width="600"
+		Height="250"
+		Text="9999"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKamokuNm"
+		DataField="科目名称"
+		Left="1680"
+		Top="0"
+		Width="6150"
+		Height="250"
+		Text="科目名称"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line11"
+		X1="0"
+		Y1="0"
+		X2="10065"
+		Y2="0"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	if rpt.txtKamokuCd.text="0" or rpt.txtKamokuKbn.text="0" then
+		rpt.gfKamoku.visible=false
+		rpt.ghKamoku.height=0
+		rpt.txtKamokuCd.visible=false
+		rpt.txtKamokuNm.visible=false
+		rpt.lblKamoku.visible=false
+		rpt.shpKamoku.visible=false
+	else
+		rpt.gfKamoku.visible=true
+		rpt.ghKamoku.height=250
+		rpt.txtKamokuCd.visible=true
+		rpt.txtKamokuNm.visible=true
+		rpt.lblKamoku.visible=true
+		rpt.shpKamoku.visible=true
+	end if
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="Detail" Name="Detail"
+		Height="330"
+		BackStyle="1"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="txtSeisanDay"
+		DataField="仕入年月日"
+		Left="0"
+		Top="0"
+		Width="1110"
+		Height="270"
+		Text="仕入年月日"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.DataControl"
+		Name="Adoconn"
+		Left="15"
+		Top="720"
+		Width="480"
+		Height="480"
+		Visible="0"
+		LockType="1"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="lineTensen"
+		X1="0"
+		Y1="315"
+		X2="10065"
+		Y2="315"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKbn"
+		DataField="仕入区分"
+		Left="0"
+		Top="0"
+		Width="300"
+		Height="240"
+		Visible="0"
+		Text="仕入区分"
+		BackStyle="1"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; background-color: rgb(255,255,128); vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtDenpNo"
+		DataField="伝票番号"
+		Left="1380"
+		Top="0"
+		Width="1110"
+		Height="270"
+		Text="伝票番号"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtShiireKin"
+		DataField="仕入金額"
+		Left="4320"
+		Top="0"
+		Width="1095"
+		Height="270"
+		Text="仕入金額"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtShiharai"
+		DataField="支払金額"
+		Left="7755"
+		Top="0"
+		Width="1095"
+		Height="270"
+		Text="支払金額"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZei"
+		DataField="消費税額"
+		Left="5430"
+		Top="0"
+		Width="1095"
+		Height="270"
+		Text="消費税額"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtDenpKin"
+		DataField="合計仕入金額"
+		Left="6660"
+		Top="0"
+		Width="1095"
+		Height="270"
+		Text="合計仕入金額"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtDenpKbn"
+		DataField="伝票区分"
+		Left="3615"
+		Top="0"
+		Width="480"
+		Height="270"
+		Text="伝票区分"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: bottom; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtRuikei"
+		DataField="合計仕入金額"
+		Left="2475"
+		Top="0"
+		Width="1095"
+		Height="270"
+		Visible="0"
+		Text="合計仕入金額"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghSiireCd"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: bottom; background-color: rgb(255,255,128); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZanRuikei"
+		Left="8835"
+		Top="0"
+		Width="1095"
+		Height="270"
+		Text="残高累計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: bottom; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	select case rpt.txtKbn.text
+	case "1" 
+		rpt.Detail.visible=true
+		rpt.txtShiireKin.visible=false
+		rpt.txtZei.visible=false
+		rpt.txtDenpKin.visible=false
+		rpt.txtZanRuikei.visible=true
+		rpt.txtShiharai.visible=true
+		rpt.txtZanRuikei.text=FormatNumber(ccur(rpt.txtZan.text)-ccur(rpt.txtShiharai.text),0,-1,0,-1)
+		rpt.txtZan.text=ccur(rpt.txtZan.text)-ccur(rpt.txtShiharai.text)
+	case "0"
+		rpt.Detail.visible=true
+		rpt.txtShiireKin.visible=true
+		rpt.txtZei.visible=true
+		rpt.txtDenpKin.visible=true
+		rpt.txtZanRuikei.visible=true
+		rpt.txtShiharai.visible=false
+		rpt.txtZanRuikei.text=FormatNumber(ccur(rpt.txtZan.text)+ccur(rpt.txtRuikei.text),0,-1,0,-1)
+		if rpt.txtZeiKbn=1 then
+			rpt.txtZei.visible=true
+			rpt.txtDenpKin.visible=true
+			rpt.txtZanRuikei.visible=true
+		else
+			rpt.txtZei.visible=false
+			rpt.txtDenpKin.visible=false
+			rpt.txtZanRuikei.visible=false
+		end if
+	case else
+		rpt.Detail.visible=false
+	end select
+
+	if rpt.txtDenpKbn.text="端数" then
+		rpt.Detail.visible=false
+	end if
+End Sub
+
+Sub OnBeforePrint
+	if rpt.txtSeisanDay.text=rpt.txtWk_Day.text then
+		rpt.txtSeisanDay.visible=false
+	else
+		rpt.txtSeisanDay.visible=true
+	end if
+End Sub
+
+Sub OnAfterPrint
+	rpt.txtWk_Day.text=rpt.txtSeisanDay.text
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfKamoku"
+		Height="360"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="txtKamoku"
+		DataField="仕入金額"
+		Left="4320"
+		Top="20"
+		Width="1095"
+		Height="270"
+		Text="仕入金額"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghKamoku"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKamokuZei"
+		DataField="消費税額"
+		Left="5430"
+		Top="20"
+		Width="1095"
+		Height="270"
+		Text="消費税額"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghKamoku"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label53"
+		Left="2745"
+		Top="20"
+		Width="1410"
+		Height="270"
+		Caption="＜科目計＞"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKamokuDenpKin"
+		DataField="合計仕入金額"
+		Left="6660"
+		Top="20"
+		Width="1095"
+		Height="270"
+		Text="合計仕入金額"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghKamoku"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtZanKamokuRuikei"
+		Left="8835"
+		Top="20"
+		Width="1095"
+		Height="270"
+		Text="残高累計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtKamokuRuikei"
+		DataField="合計仕入金額"
+		Left="0"
+		Top="20"
+		Width="1095"
+		Height="270"
+		Visible="0"
+		Text="合計仕入金額"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghShiire"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: top; background-color: rgb(255,255,128); "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line14"
+		X1="0"
+		Y1="0"
+		X2="10065"
+		Y2="0"
+		LineWeight="2"
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	if rpt.txtZeiKbn=1 then
+		rpt.txtKamokuZei.visible=true
+		rpt.txtKamokuDenpKin.visible=true
+		rpt.txtZanKamokuRuikei.visible=true
+		rpt.txtZanKamokuRuikei.text=FormatNumber(ccur(rpt.txtZan.text)+ccur(rpt.txtKamokuRuikei.text),0,-1,0,-1)
+	else
+		rpt.txtKamokuZei.visible=false
+		rpt.txtKamokuDenpKin.visible=false
+		rpt.txtZanKamokuRuikei.visible=false
+	end if
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfTenpo"
+		Height="360"
+		BackColor="16761024"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoShiire"
+		DataField="仕入金額"
+		Left="4320"
+		Top="20"
+		Width="1095"
+		Height="270"
+		Text="仕入金額"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghTenpo"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoZei"
+		DataField="消費税額"
+		Left="5430"
+		Top="20"
+		Width="1095"
+		Height="270"
+		Text="消費税額"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghTenpo"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label46"
+		Left="2745"
+		Top="20"
+		Width="1410"
+		Height="270"
+		Caption="＜店舗計＞"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoTotal"
+		DataField="合計仕入金額"
+		Left="6660"
+		Top="20"
+		Width="1095"
+		Height="270"
+		Text="合計仕入金額"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghTenpo"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line12"
+		X1="0"
+		Y1="0"
+		X2="10065"
+		Y2="0"
+		LineWeight="2"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoZanRuikei"
+		Left="8835"
+		Top="20"
+		Width="1095"
+		Height="270"
+		Text="残高累計"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTenpoRuikei"
+		DataField="合計仕入金額"
+		Left="0"
+		Top="20"
+		Width="1095"
+		Height="270"
+		Visible="0"
+		Text="合計仕入金額"
+		OutputFormat="#,##0"
+		BackStyle="1"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghShiire"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: top; background-color: rgb(255,255,128); "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	if rpt.txtZeiKbn<>"0" then
+		rpt.txtTenpoZei.visible=true
+		rpt.txtTenpoTotal.visible=true
+		rpt.txtTenpoZanRuikei.visible=true
+	else
+		rpt.txtTenpoZei.visible=false
+		rpt.txtTenpoTotal.visible=false
+		rpt.txtTenpoZanRuikei.visible=false
+	end if
+	rpt.txtTenpoZanRuikei.text=FormatNumber(ccur(rpt.txtZan.text)+ccur(rpt.txtTenpoRuikei.text),0,-1,0,-1)
+	rpt.txtWk_Day.text=""
+
+End Sub
+
+Sub OnAfterPrint
+
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfZankin"
+		Height="330"
+		BackColor="12640511"
+		KeepTogether="-1"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="txtGokeiShiire"
+		DataField="仕入金額"
+		Left="4320"
+		Top="20"
+		Width="1095"
+		Height="270"
+		Text="仕入金額"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghShiire"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="lblGokeiZai"
+		DataField="消費税額"
+		Left="5430"
+		Top="20"
+		Width="1095"
+		Height="270"
+		Text="消費税額"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghShiire"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label47"
+		Left="2745"
+		Top="20"
+		Width="1410"
+		Height="270"
+		Caption="＜合計＞"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: center; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line10"
+		X1="0"
+		Y1="0"
+		X2="10065"
+		Y2="0"
+		LineWeight="2"
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTotalDenpKin"
+		DataField="合計仕入金額"
+		Left="6660"
+		Top="20"
+		Width="1095"
+		Height="270"
+		Text="合計仕入金額"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghShiire"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTotalShiharai"
+		DataField="支払金額"
+		Left="7755"
+		Top="20"
+		Width="1095"
+		Height="270"
+		Text="支払金額"
+		OutputFormat="#,##0"
+		SummaryType="3"
+		SummaryFunc="0"
+		SummaryRunning="1"
+		SummaryGroup="ghShiire"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: top; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="txtTotalZan"
+		Left="8835"
+		Top="20"
+		Width="1095"
+		Height="270"
+		Text="当月残高"
+		OutputFormat="#,##0"
+		ClassName="Normal"
+		Style="ddo-char-set: 1; text-align: right; vertical-align: top; "
+		>
+		</Control>
+<Script>
+<![CDATA[
+Sub OnFormat
+	rpt.txtTotalZan.text=FormatNumber(ccur(rpt.txtZan.text)+ccur(rpt.txtTotalDenpKin.text),0,-1,0,-1)
+	rpt.txtWk_Day.text=""
+End Sub
+]]></Script>
+	</Section>
+	<Section Type="GroupFooter" Name="gfShiire"
+		Height="0"
+		NewPage="2"
+	>
+	</Section>
+	<Section Type="PageFooter" Name="PageFooter"
+		Height="360"
+		BackStyle="1"
+		KeepTogether="-1"
+		CanGrow="0"
+	>
+<Script>
+<![CDATA[
+Sub OnFormat
+	rpt.txtWk_Day.text=""
+End Sub
+]]></Script>
+	</Section>
+</Sections>
+</ActiveReportsLayout>

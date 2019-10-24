@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ActiveReportsLayout 
+	GUIDLIB="{EC221FA0-5EE7-4935-9049-8E3D12613832}" GUIDREP="{7DEA7D39-7BD1-45C4-A187-7E29657F50BB}" 
+	LICENSE="1000020061DE9B3D01F1D011A8E100A0C90F29FC30007900790074007400680078006900750069006F0071007200650064007400660068006700640072003400
+		7400660000003B7FD2001B26564594C48DAC4C674BED2000640065006D006F006C0069006300410052003400350036003200330034000000"
+	PrintWidth="4000"
+	DocumentName="ActiveReportsﾄﾞｷｭﾒﾝﾄ"
+	ScriptLang="VBScript"
+>
+<Watermark
+		>
+</Watermark>
+<PageSettings	LeftMargin="0"
+	RightMargin="0"
+	TopMargin="0"
+	BottomMargin="0"
+>
+</PageSettings>
+<StyleSheet>
+	<Style Name="Normal"
+	Value="font-family: ＭＳ Ｐゴシック; font-style: normal; font-variant: inherit; font-weight: normal; font-size: 10pt; font-size-adjust: inherit; font-stretch: inherit; color: rgb(0,0,0); background-color: rgb(255,255,255); background-image: inherit; background-repeat: inherit; background-attachment: inherit; background-x-position: inherit; background-y-position: inherit; opacity: inherit; word-spacing: inherit; letter-spacing: inherit; text-decoration: none; vertical-align: inherit; text-transform: inherit; text-align: inherit; text-indent: inherit; unicode-bidi: inherit; line-height: inherit; white-space: inherit; ddo-can-grow: inherit; ddo-can-shrink: inherit; ddo-char-set: 128; "
+	/>
+	<Style Name="Heading1"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 16pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading2"
+	Value="font-family: Times New Roman; font-style: italic; font-variant: inherit; font-weight: bold; font-size: 14pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading3"
+	Value="font-family: inherit; font-style: inherit; font-variant: inherit; font-weight: bold; font-size: 13pt; font-size-adjust: inherit; font-stretch: inherit; "
+	/>
+	<Style Name="Heading4"
+	/>
+</StyleSheet>
+<Sections>
+	<Section Type="PageHeader" Name="PageHeader"
+		Height="0"
+		KeepTogether="-1"
+	>
+	</Section>
+	<Section Type="GroupHeader" Name="ghTenpo"
+		Height="570"
+		RepeatStyle="4"
+	>
+		<Control 
+		Type="AR.Label"
+		Name="Label35"
+		Left="2988"
+		Top="290"
+		Width="898"
+		Height="280"
+		Caption="数量"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label36"
+		Left="0"
+		Top="290"
+		Width="2965"
+		Height="280"
+		Caption="品名"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: center; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Label"
+		Name="Label8"
+		Left="0"
+		Top="0"
+		Width="1535"
+		Height="280"
+		Caption="物品サービス"
+		ClassName="Normal"
+		Style="vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line20"
+		X1="0"
+		Y1="560"
+		X2="3880"
+		Y2="560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line22"
+		X1="0"
+		Y1="280"
+		X2="0"
+		Y2="560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line25"
+		X1="0"
+		Y1="280"
+		X2="3880"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line37"
+		X1="2970"
+		Y1="280"
+		X2="2970"
+		Y2="560"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line38"
+		X1="3874"
+		Y1="280"
+		X2="3874"
+		Y2="560"
+		>
+		</Control>
+	</Section>
+	<Section Type="Detail" Name="Detail"
+		Height="280"
+	>
+		<Control 
+		Type="AR.Field"
+		Name="fdSuryo"
+		DataField="数量"
+		Left="2990"
+		Top="10"
+		Width="900"
+		Height="280"
+		Text="99,999,999"
+		OutputFormat="#,##0.00"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; text-align: right; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Field"
+		Name="fdMenuNm"
+		DataField="ﾒﾆｭｰ名称"
+		Left="0"
+		Top="10"
+		Width="2970"
+		Height="280"
+		Text="スペシャルブレンド"
+		ClassName="Normal"
+		Style="font-size: 9pt; ddo-char-set: 1; vertical-align: middle; "
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line1"
+		X1="0"
+		Y1="280"
+		X2="3880"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line3"
+		X1="3874"
+		Y1="0"
+		X2="3874"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line4"
+		X1="0"
+		Y1="0"
+		X2="0"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.Line"
+		Name="Line46"
+		X1="2970"
+		Y1="0"
+		X2="2970"
+		Y2="280"
+		>
+		</Control>
+		<Control 
+		Type="AR.DataControl"
+		Name="adoConn"
+		Left="425"
+		Top="0"
+		Width="567"
+		Height="142"
+		Visible="0"
+		LockType="1"
+		>
+		</Control>
+	</Section>
+	<Section Type="GroupFooter" Name="gfTenpo"
+		Height="0"
+	>
+	</Section>
+	<Section Type="PageFooter" Name="PageFooter"
+		Height="0"
+		KeepTogether="-1"
+	>
+	</Section>
+</Sections>
+</ActiveReportsLayout>

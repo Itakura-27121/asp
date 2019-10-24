@@ -1,0 +1,158 @@
+/* tef060.css Rev 12.9.14 */
+
+font {
+
+	font-size: 10pt;
+}
+
+/*****************
+    検索画面
+******************/
+
+/* 警告条件テキスト */
+.txtAlertClass {
+	width:40px;
+	ime-mode:disabled;
+	text-align:left;
+}
+
+/* 社員テキスト */
+.txtShainCodeClass {
+	width:80px;
+	ime-mode:disabled;
+}
+
+
+/*****************
+    明細画面
+******************/
+
+/* 年月日ヘッダー・店舗ヘッダー・部署フッター */
+
+.tdDateHeaderColor{
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(#d3d3d3, #a9a9a9);
+	background:-webkit-gradient(linear, left top, left bottom, from(#d3d3d3), to(#a9a9a9));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#d3d3d3,EndColorStr=#a9a9a9);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#d3d3d3,EndColorStr=#a9a9a9)";
+}
+
+.tdTenpoHeaderColor{
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(mediumseagreen, #00947a);
+	background:-webkit-gradient(linear, left top, left bottom, from(mediumseagreen), to(#00947a));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=mediumseagreen,EndColorStr=#00947a);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=mediumseagreen,EndColorStr=#00947a)";
+}
+
+.tdBushoHeaderColor{
+	border: 1px #bbbbbb solid;
+	background:-moz-linear-gradient(lightgreen, #65ab31);
+	background:-webkit-gradient(linear, left top, left bottom, from(lightgreen), to(#65ab31));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=lightgreen,EndColorStr=#65ab31);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=lightgreen,EndColorStr=#65ab31)";
+}
+
+.tdHeaderColorHeight_PC{
+	height:20px;
+}
+
+.tdHeaderColorHeight_TABLET{
+	height:30px;
+}
+
+
+/* 申請・予定テーブル & 実働テーブル */
+.border_Yotei {
+	border:1px LightSteelBlue solid;
+}
+
+.backcolor_Yotei {
+	background-color:LightSteelBlue;
+}
+
+.border_Shift {
+	border:1px #79c06e solid;
+}
+
+.border_Shift_bold {
+	border:2px #79c06e solid;
+}
+
+
+
+/* 項目の高さ */
+.tdHeaderHeight {
+	height:20px;
+}
+
+
+/* シフト時間設定レイヤー */
+
+#divShiftSet {
+
+	padding:10px;
+	width:350px;
+	background-color:white;
+}
+
+.ShiftSet_TimeSpan {
+	width:110px;
+	text-align:center;
+}
+
+/* 従業員追加 or 入替レイヤー */
+
+#divShainAdd {
+	padding:10px;
+	width:550px;
+	background-color:white;
+}
+
+.txtShainNameClass {
+	width:100px;
+	ime-mode:active;
+}
+
+#idTblShainAddTitle {
+	margin-top:10px;
+	margin-bottom:10px;
+}
+
+.noVisible {
+	visibility: hidden;
+}
+
+
+/* メール送信設定レイヤー */
+
+#divMailSend {
+
+	padding:10px;
+	width:600px;
+	background-color:white;
+}
+
+/* 時間設定色の説明レイヤー */
+
+#divColorDescription {
+
+	padding:10px;
+	width:600px;
+	height:300px;
+	background-color:white;
+}
+
+
+/* テキストエリア */
+.txtAreaClass {
+	ime-mode: active;
+}
+
+/* 各div table のｽﾀｲﾙ */
+
+div.divShainAddScrollStyle {
+	height:345px;
+	overflow:auto;
+	padding:0px;
+}

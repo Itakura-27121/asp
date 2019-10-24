@@ -1,0 +1,77 @@
+/************************************************************************
+'*	ファイル名		: tar010.css
+'*	機能概要		: 売上日報固有スタイルシート
+'*	備考			:
+'*	更新履歴		: Rev 11.6.2  新規作成 by T.Yamamura
+'*				    : Rev 16.1.27 No.15_060 取消項目追加及びレシート取消情報内訳機能 by 力久
+'************************************************************************/
+
+/* 検索部div(本部) */
+.divKensaku{
+    width       : 820px;
+    height      : 220px;
+    text-align  : center;
+}
+
+/* 検索条件表示(明細部) */
+.div_kensakuInfo{
+    width           : 800px;
+    height      : 220px;
+    margin          : 10px 0px;
+    border-color    : red;
+    border-width    : 2px;
+    border-style    : solid;
+}
+
+/* 検索部div(店舗) */
+.divKensakuTenpo{
+    width       : 500px;
+    height      : 280px;
+    text-align  : center;
+}
+
+/* 検索条件ﾃｰﾌﾞﾙ(本部) */
+.tbl_kensaku{
+    width       : 770px;
+}
+
+/* 検索条件ﾃｰﾌﾞﾙ共通(店舗) */
+.tbl_kensakuTenpo{
+    width       : 470px;
+}
+
+/* ﾘﾝｸﾃｰﾌﾞﾙ */
+.tbl_link{
+    width           : 800px;
+}
+
+/* 次へ/前へﾎﾞﾀﾝ */
+.tbl_pageMoveBtn{
+    width            : 800px;
+    height           : 20px;
+    margin           : 10px 0px;
+}
+
+.tbl_Meisai{
+    text-align: left;
+    vertical-align: top;
+}
+
+/*----------------------------------------------------------------------------*/
+/*  データセル(<TD>タグにおいてclass="xxx"で指定)                             */
+/*----------------------------------------------------------------------------*/
+/* ------------------------------------ チケット・クレジット                        */
+TD.tkcre {
+    text-align: left;
+    vertical-align: top;
+}
+
+/*文字色変更*/
+span.color-red {
+	color:red;
+}
+
+span.color-white {
+	color:white;
+
+}

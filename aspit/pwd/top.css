@@ -1,0 +1,26 @@
+BODY
+{
+    BACKGROUND-COLOR: #ffcccc;
+    BACKGROUND-IMAGE: none;
+    BACKGROUND-REPEAT: repeat;
+    COLOR: #993366;
+    FONT-FAMILY: MS UI Gothic;
+    FONT-SIZE: small;
+    MARGIN: 0px
+}
+A
+{
+    COLOR: #993366;
+    FONT-FAMILY: MS UI Gothic;
+    FONT-SIZE: small
+}
+TABLE
+{
+    COLOR: #993366;
+    FONT-SIZE: small;
+    MARGIN: 0px
+}
+TD
+{
+    COLOR: #993366
+}

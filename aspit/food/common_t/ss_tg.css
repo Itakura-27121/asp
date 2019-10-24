@@ -1,0 +1,190 @@
+/************************************************************************
+'*  ファイル名      : ss_tg.css
+'*  機能概要        : 在庫系のスタイルシート
+'*  備考            : タイトル：茶系、表：茶系
+'*  更新履歴        : Rev 11.11.22 新規作成 by 吉村
+'*                  : Rev 13.7.24  cell_field_odd,cell_field_sum1,cell_field_sum2を追加 by 佐藤
+'*                  : Rev 13.10.29 divDescriptionFrameを追加 by 吉村
+'*                  : Rev 14.4.14  グラデーション記述の統一 by 吉村
+'*                  : Rev 14.7.16  カレンダー用CSS追加 by 吉村
+'*                  : Rev 14.7.29  「cursor:hand」を「cursor:pointer」に修正 by 吉村
+'*                  : Rev 15.3.11  divKensakuJyoken divMeisaiFrame を追加 by 吉村
+'************************************************************************/
+/*
+ bodyの背景指定
+*/
+body.main {  
+	background-color: white;
+}  
+
+/*
+ 画面構造用
+	div.divKensakuFrame  : 検索画面枠
+	div.divDescriptionFrame : 説明画面枠
+*/
+div.divKensakuFrame{
+	border-color:#8B4513;
+}
+div.divDescriptionFrame{
+	border-color:#8B4513;
+}
+
+/*
+ セル属性クラス
+	cell_header        : 明細ヘッダ項目
+	cell_header_search : 明細ヘッダ項目（検索機能用）
+	cell_field         : 明細フィールド値項目
+	sub_cell_header    : 明細ヘッダ項目（レイヤ用）
+	sub_cell_field     : 明細フィールド値項目（レイヤ用）
+	
+	※グラデーションについて
+	background:linear-gradient      : 今後の標準(IE10～)
+	background:-webkit-gradient     : webkit系ブラウザ(iOS/Android)
+	background:-moz-linear-gradient : mozilla系ブラウザ(Firefox)
+	-ms-filter                      : IE8、IE9
+	//filter                        : IE7以前
+*/
+.cell_header {
+	color: white;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #9E866D, #4F4336);
+	background:-webkit-gradient(linear, left top, left bottom, from(#9E866D), to(#4F4336));
+	background:-moz-linear-gradient(#9E866D, #4F4336);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#9E866D,EndColorStr=#4F4336)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#9E866D,EndColorStr=#4F4336);
+}
+.cell_header_search {
+	color: white;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #cc907a, #99604c);
+	background:-webkit-gradient(linear, left top, left bottom, from(#cc907a), to(#99604c));
+	background:-moz-linear-gradient(#cc907a, #99604c);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#cc907a,EndColorStr=#99604c)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#cc907a,EndColorStr=#99604c);
+}
+
+.cell_field {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #F5F5CB, #E6E6AA);
+	background:-webkit-gradient(linear, left top, left bottom, from(#F5F5CB), to(#E6E6AA));
+	background:-moz-linear-gradient(#F5F5CB, #E6E6AA);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#F5F5CB,EndColorStr=#E6E6AA)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#F5F5CB,EndColorStr=#E6E6AA);
+}
+.cell_field2 {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #B0C4DE, #6495ED);
+	background:-webkit-gradient(linear, left top, left bottom, from(#B0C4DE), to(#6495ED));
+	background:-moz-linear-gradient(#B0C4DE, #6495ED);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#B0C4DE,EndColorStr=#6495ED)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#B0C4DE,EndColorStr=#6495ED);
+}
+.cell_field_odd {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ffffff, #ffffff);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffffff), to(#ffffff));
+	background:-moz-linear-gradient(#ffffff, #ffffff);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffff,EndColorStr=#ffffff)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffff,EndColorStr=#ffffff);
+}
+.sub_cell_header {
+	color: white;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #4F4336, #9E866D);
+	background:-webkit-gradient(linear, left top, left bottom, from(#4F4336), to(#9E866D));
+	background:-moz-linear-gradient(#4F4336, #9E866D);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#4F4336,EndColorStr=#9E866D)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#4F4336,EndColorStr=#9E866D);
+}
+.sub_cell_field {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #F5F5CB, #E6E6AA);
+	background:-webkit-gradient(linear, left top, left bottom, from(#F5F5CB), to(#E6E6AA));
+	background:-moz-linear-gradient(#F5F5CB, #E6E6AA);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#F5F5CB,EndColorStr=#E6E6AA)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#F5F5CB,EndColorStr=#E6E6AA);
+}
+
+.cell_field_sum1 {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #DFC59E, #D5B47C);
+	background:-webkit-gradient(linear, left top, left bottom, from(#DFC59E), to(#D5B47C));
+	background:-moz-linear-gradient(#DFC59E, #D5B47C);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#DFC59E,EndColorStr=#D5B47C)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#DFC59E,EndColorStr=#D5B47C);
+}
+
+.cell_field_sum2 {
+	color: white;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #cc907a, #99604c);
+	background:-webkit-gradient(linear, left top, left bottom, from(#cc907a), to(#99604c));
+	background:-moz-linear-gradient(#cc907a, #99604c);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#cc907a,EndColorStr=#99604c)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#cc907a,EndColorStr=#99604c);
+}
+
+/* ************************** class/id 関連 *************************** */
+/*
+ 画面構造用
+	div.divImageBox  : コマンド内画像のdiv
+	div.divTitleBox1 : タイトル左側の矩形1
+	div.divTitleBox2 : タイトル左側の矩形2
+*/
+div.divImageBox {
+	border-bottom-color: #8B4513;
+}
+div.divTitleBox1 {
+	border-left-color: #8b4513;
+}
+div.divTitleBox2 {
+	border-left-color: #daa520;
+}
+div.divKensakuJyoken{
+  border-color    :#8B4513;
+}
+div.divMeisaiFrame{
+  border-color    :#8B4513;
+}
+
+
+/* ************************** カレンダー用CSS *************************** */
+span.headMessage {
+	color:red;
+}
+span.calName {
+	font-weight:bold;
+}
+table.tbl_day {
+	height: 20px;
+	text-align: center;
+	color: black;
+	background-color:linear-gradient(to bottom, floralwhite, antiquewhite);
+	background:-webkit-gradient(linear, left top, left bottom, from(floralwhite), to(antiquewhite));
+	background:-moz-linear-gradient(floralwhite, antiquewhite);
+	opacity:0.7;
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=floralwhite,EndColorStr=antiquewhite);;alpha(opacity=70)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=floralwhite,EndColorStr=antiquewhite);alpha(opacity=70);
+}
+td.cell_dayHead {
+	height: 20px;
+	text-align: center;
+	vertical-align: middle;
+	color: white;
+	background-color:#996633;
+}
+td.cell_dayField {
+	font-size:13px;
+}
+td.cell_hand {
+	cursor: pointer;
+}
+td.cell_title_month {
+	font-weight:bold;
+	font-size:20px;
+}

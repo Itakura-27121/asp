@@ -1,0 +1,17 @@
+<div style="width:800px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「発注未使用区分」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		発注対象仕入先（発注入力画面から発注可能）にするかどうか設定します。<br>
+        発注関係で使用する：発注入力画面から発注可能にします。（初期値）<br>
+        発注関係で使用しない：発注入力画面から発注できないようにします。伝票登録は可能です。
+	</div>
+</div>

@@ -1,0 +1,15 @@
+/***********************************************************************
+ 商品情報印刷用ウィンドウの印刷用CSS
+*/
+img {
+	display:none;
+}
+textarea {
+	border: 1px black solid;
+}
+.cell_header3 {
+	border: 1px black solid;
+}
+.cell_field {
+	border: 1px black solid;
+}

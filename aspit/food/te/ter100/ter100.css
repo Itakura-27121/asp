@@ -1,0 +1,76 @@
+/* ter100.css Rev 12.7.11 */
+
+/*****************
+    明細画面
+******************/
+
+/* シフト時間 */
+.cell_field_shift {
+    margin: 0px; 
+	background-color: #00ffff;
+}
+
+/* 実働時間 */
+.cell_field_jitudo {
+	background-color: #0000ff;
+}
+
+
+/* 高さ */
+.tdColorHeight {
+	height:5px;
+}
+
+.cell_mod0 {
+    padding:0px;
+	background:-moz-linear-gradient(#ffffff, #ffffff);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffffff), to(#ffffff));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffff,EndColorStr=#ffffff);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffff,EndColorStr=#ffffff)";
+}
+
+.cell_mod1_1 {
+    padding:0px;
+	background:-moz-linear-gradient(#ffffdd, #ffffb4);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffffdd), to(#ffffdd));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffdd,EndColorStr=#ffffdd);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffdd,EndColorStr=#ffffdd)";
+}
+
+.cell_mod1_2 {
+    padding:0px;
+	background:-moz-linear-gradient(#ffffb4, #ffff88);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffffdd), to(#ffff88));
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffdd,EndColorStr=#ffff88);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffdd,EndColorStr=#ffff88)";
+}
+
+/* 疑似リンク*/
+span.btnLink {
+	font-size:9.8pt;
+	color:white;
+	text-decoration:underline;
+	cursor: pointer;
+}
+
+/* 乖離時間説明(レイヤ)*/
+div.divConfigKairiTimeArea {
+	background-color:white;
+	margin-top: auto;
+	margin-bottom: auto;
+	width:420px;
+	height:150px;
+	top:40px;
+	left:600px;
+}
+
+/* 着地予測説明(レイヤ)*/
+div.divConfigChakuchiYosokuArea {
+	background-color:white;
+	margin-top: auto;
+	margin-bottom: auto;
+	width:500px;
+	height:250px;
+	top:40px;
+	left:600px;
+}

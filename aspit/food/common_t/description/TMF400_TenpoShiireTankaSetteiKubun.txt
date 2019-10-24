@@ -1,0 +1,19 @@
+<div style="width:800px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「店舗仕入単価設定区分」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		店舗価格マスタの設定価格を仕入先に表示させるかどうか設定します。<br>
+        ※店舗価格マスタとは、食材マスタの店舗売価とは別に独自の価格設定を行う機能です。<br>
+        　無し：店舗価格の設定を行いません。（店舗価格マスタを使用していない企業はこの設定になります。）（初期値）<br>
+        　企業設定（業者閲覧不可）：設定価格を仕入先に表示させません。<br>
+        　企業設定（業者閲覧可）：設定価格を仕入先にも表示させます。
+	</div>
+</div>

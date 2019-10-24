@@ -1,0 +1,15 @@
+TD
+{
+    FONT-SIZE: 10pt
+}
+
+A
+{
+    TEXT-DECORATION: none
+}
+
+A:hover
+{
+    COLOR: red;
+    TEXT-DECORATION: underline
+}

@@ -1,0 +1,727 @@
+body {
+	background: url(null) fixed;
+}
+
+div.divCommandLock {
+	background-color: white;
+	position: fixed;
+	top: 0px;
+	left: 0px;
+	margin-top:0px;
+	 
+	/* IEのposition:fixedを実現 */
+	position: expression('absolute');
+	top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+}
+
+div.divMain 
+{
+    /*
+	margin-bottom:40px;
+    */
+}
+div.divMeisaiMain {
+	margin-top:5px;
+	width:850px;
+}
+
+/***********************************************************************
+ Ajax用CSS
+	imgAjaxWait           : AjaxWait画像
+	idAjaxWaitBlock       : Wait中操作のブロックレイヤー
+	idAjaxWaitBlockIFrame : Wait中操作のブロックレイヤー(IE用)
+
+*/
+
+#imgAjaxWait {
+	z-index:60;
+	position:absolute;
+	top:50%;
+	left:50%;
+	margin-top:-5px;
+	margin-left:-5px;
+	display:none;
+}
+#idAjaxWaitBlock {
+	z-index:50;
+	position:absolute;
+	top:0px; left:0px;
+	width:100%;
+	height:100%;
+	display:none;
+	background-color:black;
+	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
+	filter:alpha( opacity=0 );			/*IE7以前用*/
+	opacity:0;							/*IE以外用*/
+}
+#idAjaxWaitBlockIFrame {
+	z-index:50;
+	position:absolute;
+	top:0px; left:0px;
+	width:100%;
+	height:100%;
+	display:none;
+	background-color:black;
+	-ms-filter:'alpha( opacity=40 )';	/*IE8以降用*/
+	filter:alpha( opacity=40 );			/*IE7以前用*/
+	opacity:0.4;						/*IE以外用*/
+}
+
+
+/***********************************************************************
+ その他
+
+*/
+
+.CommandBackgroundIFrame {
+	z-index:10;
+	width:800px;
+	height:87px;
+	display:block;
+	background-color:black;
+	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
+	opacity: 0;
+    filter: alpha( opacity=0 );/*IE7以前用*/
+}
+
+select.MultipleSelectBox {
+	width:300px;
+}
+
+.MultipleSelectSearchButton {
+	width:20px;
+	height:20px;
+}
+
+img.ShohinImage {
+	width:60px;
+	height:60px;
+}
+
+img.CommandButton {
+	display:none;
+}
+
+select {
+	vertical-align: middle;
+}
+img.imgCalender {
+	vertical-align: middle;
+}
+
+/* ここまでがプロトタイプ、以降は独自に追加 */
+
+/***********************************************************************
+ 現在の時刻
+***********************************************************************/
+.GenzainoJikoku_Header,.GenzainoJikoku_Value
+{
+    border-color:Red;
+    text-align:center;
+    font-weight:bold;
+}
+
+.GenzainoJikoku_Header
+{
+    border-top:thick;
+    border-left:thick;
+    border-right:thick;
+    background-color:Red;
+    color:White;
+    padding-top:5px;
+}
+
+.GenzainoJikoku_Value
+{
+    border:solid;
+    color:Red;
+    font-size:20px;
+}
+
+/***********************************************************************
+ 科目指定
+***********************************************************************/
+.KamokuShitei_Header,.KamokuShitei_Value
+{
+    border-color:Blue;
+    text-align:center;
+    font-weight:bold;
+}
+
+.KamokuShitei_Header
+{
+    border-top:thick;
+    border-left:thick;
+    border-right:thick;
+    background-color:Blue;
+    color:White;
+    padding-top:5px;
+}
+
+.KamokuShitei_Value
+{
+    border:solid;
+    color:Blue;
+    font-size:20px;
+}
+
+/***********************************************************************
+ 累計期間
+***********************************************************************/
+.TotalPeriod
+{
+    color:Navy;
+    font-weight:bold;
+}
+
+/***********************************************************************
+ 発注合計金額
+***********************************************************************/
+.OrderTotalAmount_Message
+{
+    color:Red;
+}
+.OrderTotalAmount
+{
+    color:Blue;
+    font-weight:bold;
+    font-size:medium;
+}
+
+/***********************************************************************
+ 確定入力納品日セル背景
+***********************************************************************/
+.EstablishedCellBackground
+{
+    background-color:limegreen;
+    background-image: -ms-linear-gradient(limegreen,limegreen);
+    filter:""
+}
+
+/***********************************************************************
+ 食材使用不可納品日セル背景
+***********************************************************************/
+.FoodNotAvailableCellBackground
+{
+    background-color:Gray;
+    filter:"";
+    border: 1px #bbbbbb solid;
+}
+
+/***********************************************************************
+ 太字赤
+***********************************************************************/
+.BoldRed
+{
+    color:Red;
+    font-weight:bold;
+}
+
+/***********************************************************************
+ 中央に表示
+***********************************************************************/
+.DispCenter
+{
+    vertical-align:middle;
+    text-align:center;
+    width:100%;
+}
+
+
+/***********************************************************************
+ タブレットヘッダ固定用
+***********************************************************************/
+.FixedArea_Tablet
+{
+    Z-INDEX: 11;
+    WIDTH:100%;
+    POSITION: fixed;
+    POSITION: expression('relative');
+    BACKGROUND-COLOR: Black;
+    MARGIN-TOP: 0px;
+    TOP: 0px;
+    TOP: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+    LEFT: 0px;
+}
+
+/***********************************************************************
+ 明細ヘッダ固定用
+***********************************************************************/
+.FixedAreaCommandTitle
+{
+    position:fixed;
+    z-index:1;
+}
+.FixedAreaKensaku
+{
+    position:fixed;
+    top:157px;
+    background-color:White;
+    z-index:1;
+    left:0px;
+    padding-left:10px;
+    padding-bottom:15px;
+}
+.FixedAreaMeisai
+{
+    position:fixed;
+    z-index:1;
+}
+.idMeisaiTable
+{
+    position:relative;
+    top:100px;
+}
+
+/***********************************************************************
+ 明細部
+***********************************************************************/
+#divMeisai
+{
+    height:auto;
+}
+
+/*---------------------------------------------------------------------
+ ヘッダー
+----------------------------------------------------------------------*/
+.OBSETTEI_Width           /*OB設定*/
+{
+    width:56px;
+}
+.TEKIYO_Width             /*摘要*/
+{
+    width:30px;
+}
+.SHOKUZAICD_Width         /*食材コード*/
+{
+    width:95px;
+}
+.SHOKUZAIMEI_Width        /*食材名【規格】*/
+{
+    width:300px;
+}
+.NOHIMBI_Width            /*納品日*/
+{
+    width:45px;
+}
+.HAISOPATTERNCD_Width     /*配送パターンCD*/
+{
+}
+.HAISOPATTERN_Width       /*配送パターン*/
+{
+    width:100px;
+}
+.KITEMBIZENJITSU_Width    /*基点日前日*/
+{
+    width:60px;
+}
+.past_BackgroundColor     /*基点日前日、前週累計数量、前週累計金額*/
+{
+    background-color:#00994c;
+    background-image: -ms-linear-gradient(#00994c,#00994c);
+    filter:""
+}
+.KITEMBIFUKUMU1SHUKAN_Width    /*基点日含む1週間*/
+{
+    width:75px;
+}
+.Weekday_Color               /*平日(文字色)*/
+{
+    color:White;
+}
+.Saturday_BackgroundColor    /*土曜日(背景色)*/
+{
+    background-color:#33ccff;
+    background-image: -ms-linear-gradient(#33ccff,#33ccff);
+    filter:""
+}
+.Saturday_Color              /*土曜日(文字色)*/
+{
+    color:#33ccff;
+}
+.Holiday_BackgroundColor    /*日祝日(背景色)*/
+{
+    background-color:Red;
+    background-image: -ms-linear-gradient(Red,Red);
+    filter:""
+}
+.Holiday_Color              /*日祝日(文字色)*/
+{
+    color:Red;
+}
+.SelectedDay_BackgroundColor    /*選択日付*/
+{
+    background:-webkit-gradient(linear, left top, left bottom, from(#9370db), to(#4b0082));
+}
+
+.txtHatchuryoSelected {
+    border-color: #800080 !important;
+    border-width: 2px !important;
+}
+
+.TOSHURUIKEISURYO_Width     /*当週累計数量*/
+{
+    width:85px;
+}
+.TOSHURUIKEIKINGAKU_Width   /*当週累計金額*/
+{
+    width:85px;
+}
+.ZENSHURUIKEISURYO_Width    /*前週累計数量*/
+{
+    width:85px;
+}
+.ZENSHURUIKEIKINGAKU_Width  /*前週累計金額*/
+{
+    width:85px;
+}
+.HATCHUTANICD_Width       /*発注単位CD*/
+{
+}
+.HATCHUTANI_Width         /*発注単位*/
+{
+    width:70px;
+}
+.IRISU_Width              /*入数*/
+{
+    width:35px;
+}
+.TANKATANI_Width         /*発注単位*/
+{
+    width:55px;
+}
+.TANKA_Width              /*単価*/
+{
+    width:70px;
+}
+.HATCHUTANKA_Width        /*発注単価*/
+{
+    width:70px;
+}
+.SHIIRESAKICD_Width        /*仕入先CD*/
+{
+}
+.SHIIRESAKIMEI_Width       /*仕入先名*/
+{
+    width:200px;
+}
+.DAIBUNRUICD_Width        /*大分類CD*/
+{
+}
+.DAIBUNRUIMEI_Width       /*大分類名*/
+{
+    width:140px;
+}
+.CHUBUNRUICD_Width        /*中分類CD*/
+{
+}
+.CHUBUNRUIMEI_Width       /*中分類名*/
+{
+    width:140px;
+}
+.TANICD_Width             /*単位CD*/
+{
+}
+.TANIMEI_Width            /*単位名*/
+{
+    width:55px;
+}
+
+/*---------------------------------------------------------------------
+ 明細
+----------------------------------------------------------------------*/
+.OBSETTEI_Meisai           /*OB設定*/
+{
+    text-align:center;
+}
+.TEKIYO_Meisai             /*摘要*/
+{
+    text-align:center;
+}
+.SHOKUZAICD_Meisai         /*食材コード*/
+{
+    text-align:left;
+}
+.SHOKUZAIMEI_Meisai,.SHOKUZAIMEI_Meisai_link /*食材名【規格】*/
+{
+    text-align:left;
+}
+.SHOKUZAIMEI_Meisai_link ,.orderbook_add,.orderbook_delete,.orderbook_setting   /*リンク(押下可)*/
+{
+    text-decoration:underline;
+    cursor:pointer;
+    color:Blue;
+}
+.SHOKUZAIMEI_Detail_Table
+{
+     border-width: 1px 0px 0px;
+     border-style: solid;
+     width:100%;
+}
+.NOHIMBI_Meisai            /*納品日*/
+{
+    text-align:center;
+}
+.HAISOPATTERNCD_Meisai     /*配送パターンCD*/
+{
+}
+.HAISOPATTERN_Meisai       /*配送パターン*/
+{
+    text-align:left;
+}
+.KITEMBIZENJITSU_Meisai    /*基点日前日*/
+{
+    text-align:right;
+}
+.KITEMBIFUKUMU1SHUKAN_Meisai    /*基点日含む1週間*/
+{
+    text-align:right;
+}
+.HATCHURYO_Meisai          /*発注量*/
+{
+    text-align:right;
+}
+input[type="button"].btnPlus,input[type="button"].btnMinus /*＋ーボタン*/
+{
+    height: 33px;
+    font-size: 12pt;
+    font-weight: bold;
+}
+
+input[type="button"].btnPlus    /*＋ボタン*/
+{
+    color: #228b22;
+}
+
+input[type="button"].btnMinus   /*ーボタン*/
+{
+    color: #ff0000;
+}
+
+.HATCHUSHIMEZUMIRYO_Meisai /*発注締済量*/
+{
+    text-align:right;
+}
+.GOKEIHATCHURYO_Meisai     /*合計発注量*/
+{
+    text-align:right;
+}
+.TOSHURUIKEISURYO_Meisai    /*当週累計数量*/
+{
+    text-align:right;
+}
+.TOSHURUIKEIKINGAKU_Meisai  /*当週累計金額*/
+{
+    text-align:right;
+}
+.ZENSHURUIKEISURYO_Meisai   /*前週累計数量*/
+{
+    text-align:right;
+}
+.ZENSHURUIKEIKINGAKU_Meisai /*前週累計金額*/
+{
+    text-align:right;
+}
+.HATCHUTANICD_Meisai       /*発注単位CD*/
+{
+}
+.HATCHUTANI_Meisai         /*発注単位*/
+{
+    text-align:center;
+}
+.IRISU_Meisai              /*入数*/
+{
+    text-align:right;
+}
+.IRISU_Meisai_Smartphone    /*入数(スマホ)*/
+{
+    color: blue;
+}
+.TANKATANI_Meisai         /*単価単位*/
+{
+    text-align:center;
+}
+.TANKA_Meisai              /*単価*/
+{
+    text-align:right;
+}
+.HATCHUTANKA_Meisai        /*発注単価*/
+{
+    text-align:right;
+}
+.KINGAKU_Meisai            /*金額*/
+{
+    text-align:right;
+}
+.ZENSHUJISSEKI_Meisai      /*前週実績*/
+{
+    text-align:right;
+}
+.ZENKAIHATCHUBI_Meisai     /*前回発注日*/
+{
+    text-align:center;
+}
+.ZENKAIJISSEKI_Meisai      /*前回実績*/
+{
+    text-align:right;
+}
+.SHIIRESAKICD_Meisai        /*仕入先CD*/
+{
+}
+.SHIIRESAKIMEI_Meisai       /*仕入先名*/
+{
+
+    text-align:left;
+}
+.DAIBUNRUICD_Meisai        /*大分類CD*/
+{
+}
+.DAIBUNRUIMEI_Meisai       /*大分類名*/
+{
+
+    text-align:left;
+}
+.CHUBUNRUICD_Meisai        /*中分類CD*/
+{
+}
+.CHUBUNRUIMEI_Meisai       /*中分類名*/
+{
+
+    text-align:left;
+}
+.TANICD_Meisai             /*単位CD*/
+{
+}
+.TANIMEI_Meisai            /*単位名*/
+{
+    text-align:center;
+}
+.Meisai_Smartphone            /*スマホ用明細文字サイズ*/
+{
+    font-size: 8pt;
+}
+
+/*---------------------------------------------------------------------
+ フッター（タブレット・スマホ用のページ数表示）
+----------------------------------------------------------------------*/
+.PageNumber
+{
+    font-size: 14pt;
+    color:White;
+}
+/***********************************************************************
+ レイヤー用CSS
+	idMeisaiTestLayer  : 明細テストレイヤー
+***********************************************************************/
+
+/*レイヤ共通*/
+#idLayer_OrderBookAdd {
+	background-color:white;
+	height:auto;
+	padding: 10px 10px 10px 10px;
+	text-align:left;
+}
+
+div.divKensakuFrameTHF110{
+	width:95%;
+	border-width:2px;
+	border-style:solid;
+	margin-top:10px;
+	padding:10px;
+	border-color: blue;
+}
+
+/*----------------------------------------------------------------------
+ オーダーブック追加レイヤ用
+----------------------------------------------------------------------*/
+#idLayer_OrderBookAdd {
+	width:710px;
+}
+
+/*レイヤタイトル矢印用*/
+.Layer_Arrow
+{
+    color:Blue;
+    font-weight:bold;
+    font-size:28px;
+}
+
+/*レイヤタイトル用*/
+.Layer_Title
+{
+    font-weight:bold;
+    font-size:20px;
+}
+
+/*----------------------------------------------------------------------
+ 食材レイヤ用
+----------------------------------------------------------------------*/
+
+/*
+#idDivTekiyo
+{
+    height:140px;
+}
+*/
+.Nouhinbi_Width     /*納品日*/
+{
+    width:50px;
+}
+.BumonMei_Width     /*部門名*/
+{
+    width:150px;
+}
+.TekiyoMeisho_Width /*摘要名称*/
+{
+    width:200px;
+}
+.TekiyoMongon_Width /*摘要文言*/
+{
+    width:355px;
+}
+#idImage
+{
+    cursor:pointer;
+}
+#idReset
+{
+    vertical-align:top;
+    margin-top: 5px;
+}
+
+/*----------------------------------------------------------------------
+ タブレット日付位置調整用
+----------------------------------------------------------------------*/
+td.LeftOfDateWidth
+{
+    width:90px;
+}
+td.RightOfDateWidth
+{
+    width:120px;
+}
+td.sub_cell_header
+{
+    padding:0px;
+}
+.DateFont_Tablet
+{
+    font-size: 13pt;
+    color:White;
+}
+/*----------------------------------------------------------------------
+ スマホ用
+----------------------------------------------------------------------*/
+span.HatchuRowFontSize
+{
+    font-size:9px;
+}
+/*----------------------------------------------------------------------
+ IE8、IE9調整用
+----------------------------------------------------------------------*/
+td.cell_field_IE8IE9 {
+	outline:#bbbbbb solid 1px;
+}
+td.cell_field_odd_IE8IE9 {
+	outline:#bbbbbb solid 1px;
+}

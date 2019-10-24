@@ -1,0 +1,41 @@
+/************************************************************************
+'*	ファイル名		: tmfc80.css
+'*	機能概要		: 管理区分マスタ固有スタイルシート
+'*	備考			:
+'*	更新履歴		: Rev 12.6.4  新規作成 by 高木
+'************************************************************************/
+/*
+ 管理区分検索部(レイヤ)
+*/
+div.divSearchMasterArea {
+	background-color:white;
+	margin-top: auto;
+	margin-bottom: auto;
+	width:620px;
+	height:580px;
+	top:20px;
+	left:30px;
+}
+table.tbl_TabHead {
+	float: left;
+}
+.cell_tab {
+	width: 100%;
+	height: 28px;
+}
+.cell_tab_on {
+	color: white;
+	cursor: hand;
+	background:-moz-linear-gradient(#ff7f50, #ff3333);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ff7f50), to(#ff3333));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#ff3333);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#ff3333)";
+}
+.cell_tab_off {
+	cursor: hand;
+	color: black;
+	background:-moz-linear-gradient(#fff0f8, #fff0f8);
+	background:-webkit-gradient(linear, left top, left bottom, from(#fff0f8), to(#fff0f8));
+	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fff0f8,EndColorStr=#fff0f8);
+	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fff0f8,EndColorStr=#fff0f8)";
+}

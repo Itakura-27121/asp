@@ -1,0 +1,41 @@
+/************************************************************************
+'*	ファイル名		: taf110.css
+'*	機能概要		: 売上日報入力の固有スタイルシート
+'*	備考			:
+'*	更新履歴		: Rev 16.1.27 新規作成 by 力久
+'************************************************************************/
+
+/*文字色変更*/
+span.color-red {
+	color:red;
+}
+
+span.color-white {
+	color:white;
+}
+/*この画面固有の配置設定*/
+div.numberArea {
+	float:right;
+}
+div.number5 {
+	width:41px;
+}
+div.number6 {
+	width:48px;
+}
+div.number7 {
+	width:55px;
+}
+div.number11 {
+	width:83px;
+}
+
+div.textTani {
+	float:right;
+	padding: 9px 3px;
+	display:inline-block;
+}
+
+div.numberArea {
+	display:inline-block;
+}

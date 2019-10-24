@@ -1,0 +1,27 @@
+<%@ Language=VBScript %><% Option Explicit %>
+<!--#INCLUDE FILE="../../../common/include.asp"-->
+
+<%
+	'メイン
+	call asMain
+
+Sub asMain()
+	'セッションチェック
+'	if not cfSessionChk then exit sub
+	'HTML文作成
+%>
+	<html>
+	<head>
+	<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
+	<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
+	<title>業者食材検索</title>
+	</head>
+	<frameset frameborder="YES" border="0" rows="90,*,70"> 
+		<frame name="fraHed" scrolling="auto" src="hed.asp?cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>&cgbolNew=<%=Request.QueryString("cgbolNew")%>&cgstrProc=<%=Request.QueryString("cgstrProc")%>&cgstrSyokuzai=<%=Request.QueryString("cgstrSyokuzai")%>">
+		<frame name="fraBody" scrolling="auto" src="body.asp?cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>&cgbolNew=<%=Request.QueryString("cgbolNew")%>&cgstrProc=<%=Request.QueryString("cgstrProc")%>&cgstrSyokuzai=<%=Request.QueryString("cgstrSyokuzai")%>&hidKensakuHoukou=0&hidRcdNumber=0&selHyoujiKensuList=10">
+		<frame name="fraBottom" scrolling="auto" src="bottom.asp?cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>&cgbolNew=<%=Request.QueryString("cgbolNew")%>&cgstrProc=<%=Request.QueryString("cgstrProc")%>&cgstrSyokuzai=<%=Request.QueryString("cgstrSyokuzai")%>">
+	</frameset>
+	</html>
+<%
+End Sub
+%>

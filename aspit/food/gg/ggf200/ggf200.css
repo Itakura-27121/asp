@@ -1,0 +1,70 @@
+/* Rev 12.2.15 */
+
+
+/****************************************
+ iScroll‚ÌŒÅ’èÍ¯ÀŞ°‚Ì”wŒiF‚ÌØ¾¯Ä
+*****************************************/
+
+#header {
+    background: rgba(0,0,0,0);
+}
+#wrapper {
+}
+#scroller {
+}
+#footer {
+}
+
+/***************************
+ Í¯ÀŞ°‚Ì”wŒiF‚Ìİ’è
+****************************/
+.divHeaderBlack {
+    background: -webkit-gradient(linear, center top, center bottom, from(#666666), to(#000000));
+}
+
+.divFooterBlack {
+    background: -webkit-gradient(linear, center top, center bottom, from(#666666), to(#000000));
+}
+
+/********
+ SmartPhone—pcss
+*********/
+.cell_heightSmartPhone{
+    height: 26px;
+}
+
+
+/**********
+ ‚»‚Ì‘¼
+***********/
+.divBackImage{
+    background-image: url("../../common/images/gh_ipad.jpg");
+}
+
+.divBackImage_Phone{
+    background-image: url("../../common/images/gh_iphone.jpg");
+}
+
+
+.NoDisp{
+    display:none;
+}
+
+.FontTanni{
+    color:red;
+}
+
+.inputBtnColor{
+	background-color :gray;
+}
+
+.cell_MeisaiHeader {
+	height:35px;
+}
+
+/**********
+ ‹¤’Ê“X•ÜŒŸõÚ²Ô°‚Ì½À²Ù•ÏX
+***********/
+.selNum2{
+	font-size:10pt;
+}

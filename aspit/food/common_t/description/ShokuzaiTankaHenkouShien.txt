@@ -1,0 +1,18 @@
+<div style="width:800px;height:120px;">
+	<input type="hidden" class="LayerHeight" value="120">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+	<div class="divTitleBox1 divTitleBox1Red"><!--マスタでは赤-->
+		<div class="divTitleBox2 divTitleBox2Red"><!--マスタでは赤-->
+			<div class="divTitleBox3">「食材単価変更支援」の説明</div>
+		</div>
+	</div>
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		「単価変更」を押し、新単価開始日や新本部売価、新店舗売価を入力し<br>
+		「単価変更反映」を押すと入力情報が新売価情報にセットされます。<br>
+　        ※食材の売価データに新情報が登録済みの場合、現在登録の新売価情報が<br>
+　　      &nbsp旧売価情報となり、単価支援にて入力の売価情報が新たに新売価情報としてセットされます。<br><br>
+        ※注意点<br>
+        ・既に新単価開始日が登録済みの場合は登録の新単価開始日より過去日となる日は反映できません。<br>
+        ・既に新単価開始日が登録済みの場合で、登録の新単価開始日がまだ適用されていない（未来日）の場合単価反映できません。
+	</div>
+</div>

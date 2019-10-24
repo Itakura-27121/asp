@@ -1,0 +1,199 @@
+html {
+    height: 100%;
+}
+body {
+    height: 100%;
+    background: url(null) fixed;
+}
+
+div.divCommandLock {
+    background-color: white;
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    height: 88px;
+    margin-top:0px;
+     
+    /* IEのposition:fixedを実現(IE10以前の互換表示) */
+    position: expression('absolute');
+    top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
+}
+
+div.divMain {
+    margin-bottom:40px;
+}
+div.divMeisaiMain {
+    margin-top:5px;
+    width:850px;
+}
+
+/***********************************************************************
+ レイヤー用CSS
+    divWatchTCP130Layer             : 公開バッチ監視レイヤ
+    divChangeLayoutAllLayer         : レイアウト一括変更レイヤ
+    divChoiceLayoutLayer            : レイアウト選択レイヤ
+    divCopyChoriKouteihyoAllLayer   : 調理工程表一括複写レイヤ
+    divCopyChoriKouteihyoLayer      : 調理工程表の複写レイヤ
+    divButtonDescription            : ボタン説明レイヤ
+*/
+#divWatchTCP130Layer {
+    background-color:white;
+    width:600px;
+    height:auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+#divChangeLayoutAllLayer {
+    background-color:white;
+    width:600px;
+    height:auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+#divChoiceLayoutLayer {
+    background-color:white;
+    width:700px;
+    height:auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+#divCopyChoriKouteihyoAllLayer {
+    background-color:white;
+    width:620px;
+    height:auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+#divCopyChoriKouteihyoLayer {
+    background-color:white;
+    width:720px;
+    height:auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+#divButtonDescription {
+    background-color:white;
+    height:auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+
+/***********************************************************************
+ ボタン説明レイヤのテーブルヘッダセル
+    cell_CreateStatus_L : 作成ステータスと操作ボタン説明（左）
+    cell_CreateStatus_R : 作成ステータスと操作ボタン説明（右）
+    cell_KoukaiStatus_L : 公開ステータスと公開ボタン説明（左）
+    cell_KoukaiStatus_R : 公開ステータスと公開ボタン説明（右）
+    cell_OtherButtons   : その他ボタン説明（左）
+    cell_ButtonDescription : ボタン説明
+*/
+.cell_CreateStatus_L {
+    background:linear-gradient(to bottom, #ff7f50, #ff3300);
+    background:-webkit-gradient(linear, left top, left bottom, from(#ff7f50), to(#ff3300));
+    //filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#ff3300);
+}
+.cell_CreateStatus_R {
+    background:linear-gradient(to bottom, #ffbb55, #ff9933);
+    background:-webkit-gradient(linear, left top, left bottom, from(#ffbb55), to(#ff9933));
+    //filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffbb55,EndColorStr=#ff9933);
+}
+.cell_KoukaiStatus_L {
+    background:linear-gradient(to bottom, #1199dd, #0070C0);
+    background:-webkit-gradient(linear, left top, left bottom, from(#1199dd), to(#0070C0));
+    //filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#1199dd,EndColorStr=#0070C0);
+}
+.cell_KoukaiStatus_R {
+    background:linear-gradient(to bottom, #77bbff, #6699ff);
+    background:-webkit-gradient(linear, left top, left bottom, from(#77bbff), to(#6699ff));
+    //filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#77bbff,EndColorStr=#6699ff);
+}
+.cell_OtherButtons {
+    background:linear-gradient(to bottom, #aadd60, #92d050);
+    background:-webkit-gradient(linear, left top, left bottom, from(#aadd60), to(#92d050));
+    //filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#aadd60,EndColorStr=#92d050);
+}
+.cell_ButtonDescription {
+    font-size: 9pt;
+}
+
+/***********************************************************************
+ Ajax用CSS
+    imgAjaxWait           : AjaxWait画像
+    idAjaxWaitBlock       : Wait中操作のブロックレイヤー
+
+*/
+
+#imgAjaxWait {
+    z-index:60;
+    position:absolute;
+    top:50%;
+    left:50%;
+    margin-top:-5px;
+    margin-left:-5px;
+    display:none;
+}
+#idAjaxWaitBlock {
+    z-index:50;
+    position:absolute;
+    top:0px; left:0px;
+    width:100%;
+    height:100%;
+    display:none;
+    background-color:black;
+    -ms-filter:'alpha( opacity=40 )';   /*IE8以降用*/
+    filter:alpha( opacity=40 );         /*IE7以前用*/
+    opacity:0.4;                        /*IE以外用*/
+}
+
+
+/***********************************************************************
+ その他
+
+*/
+
+select.MultipleSelectBox {
+    width:300px;
+}
+
+img.CommandButton {
+    display:none;
+}
+
+input {
+    vertical-align: middle;
+}
+select {
+    vertical-align: middle;
+}
+img.imgCalender {
+    vertical-align: middle;
+}
+div.wrapTxtCodeFrom {
+    width: 130px;
+}
+div.wrapTxtCodeTo {
+    width: 180px;
+}
+
+input.txtCode {
+    width: 120px;
+}
+textarea.txtCode {
+    width: 120px;
+    height: 75px;
+}
+input.txtName {
+    width: 450px;
+}
+#divTCP130WaitMessage {
+	width: 600px; 
+	padding: 6px;
+	margin-top:40px; 
+	margin-bottom:20px;
+	background-color:#fcd5b5
+}
+img.img_tree_icon {
+    width: 15px;
+    height: 15px;
+    margin: 5px 1px;
+}

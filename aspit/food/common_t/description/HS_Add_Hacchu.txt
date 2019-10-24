@@ -1,0 +1,19 @@
+<div style="width:500px;height:120px;">
+	<input type="hidden" class="LayerHeight" value="120">
+    <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+    <div class="divTitleBox1 divTitleBox1_th">
+        <div class="divTitleBox2 divTitleBox2_th">
+            <div class="divTitleBox3">「即受け追加発注」の説明</div>
+        </div>
+    </div>
+    <div class="divDescriptionFrame" style="margin-top: 10px;">
+        通常の配送・締時間を過ぎてから追加で注文を受け付ける場合に設定します。<br>
+        【例】基本は、前日の20:00で注文を締め切るが、<br>
+        　　　特別に当日の朝10:00まで追加注文を受け付ける<br>
+        [設定]<br>
+        ・通常発注：リードタイム前日 締時間20:00<br>
+        ・即受け追加発注：リードタイム当日 締時間10:00<br>
+        上記の場合、前日の夜20:00締後から当日の朝10:00までの間に<br>
+        発注したデータについては、発注した時点で即受注データとなります。
+    </div>
+</div>

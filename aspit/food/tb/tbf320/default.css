@@ -1,0 +1,219 @@
+html {
+    height: 100%;
+}
+body {
+    height: 100%;
+    background: url(null) fixed;
+}
+
+div.divCommandLock {
+    background-color: white;
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    height: 88px;
+    margin-top:0px;
+     
+    /* IEのposition:fixedを実現(IE10以前の互換表示) */
+    position: expression('absolute');
+    top: expression((document.documentElement.scrollTop || document.body.scrollTop) + 'px');
+}
+
+div.divMain {
+    margin-bottom:40px;
+}
+div.divMeisaiMain {
+    margin-top:5px;
+    width:850px;
+}
+
+/***********************************************************************
+ レイヤー用CSS
+    divReCalcRirekiLayer        : 再実行履歴レイヤ
+    divKintaiRirekiLayer        : 勤怠基本マスタ変更履歴レイヤ
+    divStaffRirekiLayer        : 従業員マスタ変更履歴レイヤ
+*/
+#divReCalcRirekiLayer {
+    background-color:white;
+    width:980px;
+    height:auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+#divKintaiRirekiLayer {
+    background-color:white;
+    width:600px;
+    height:auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+#divStaffRirekiLayer {
+    background-color:white;
+    width:600px;
+    height:auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+#divIsanLayer {
+    background-color:white;
+    width:650px;
+    height:auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+
+#divRirekiDetailLayer {
+    background-color:white;
+    width:auto;
+    height:auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+
+/***********************************************************************
+ Ajax用CSS
+    imgAjaxWait           : AjaxWait画像
+    idAjaxWaitBlock       : Wait中操作のブロックレイヤー
+
+*/
+
+#imgAjaxWait {
+    z-index:60;
+    position:absolute;
+    top:50%;
+    left:50%;
+    margin-top:-5px;
+    margin-left:-5px;
+    display:none;
+}
+#idAjaxWaitBlock {
+    z-index:50;
+    position:absolute;
+    top:0px; left:0px;
+    width:100%;
+    height:100%;
+    display:none;
+    background-color:black;
+    -ms-filter:'alpha( opacity=40 )';   /*IE8以降用*/
+    filter:alpha( opacity=40 );         /*IE7以前用*/
+    opacity:0.4;                        /*IE以外用*/
+}
+
+#imgAjaxWait_IsanLayer {
+    z-index:60;
+    position:absolute;
+    top:30%;
+    left:70%;
+    margin-top:-5px;
+    margin-left:-5px;
+    display:none;
+}
+
+/***********************************************************************
+ その他
+
+*/
+
+select.MultipleSelectBox {
+    width:300px;
+}
+
+img.CommandButton {
+    display:none;
+}
+
+input {
+    vertical-align: middle;
+}
+select {
+    vertical-align: middle;
+}
+img.imgCalender {
+    vertical-align: middle;
+}
+div.wrapTxtCodeFrom {
+    width: 70px;
+}
+div.wrapTxtCodeTo {
+    width: 120px;
+}
+
+input.txtCode {
+    width: 160px;
+}
+textarea.txtCode {
+    width: 62px;
+    height: 75px;
+}
+input.txtName {
+    width: 450px;
+}
+
+td.cell_none {
+    border-left: 1px #ffffff solid;
+    border-top: 1px #ffffff solid;
+}
+
+td.cell_header_layer {
+	padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+	color: white;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #69b076, #007b43);
+	background:-webkit-gradient(linear, left top, left bottom, from(#69b076), to(#007b43));
+	background:-moz-linear-gradient(#69b076, #007b43);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#69b076,EndColorStr=#007b43)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#69b076,EndColorStr=#007b43);
+}
+
+td.cell_field_layer {
+	padding: 0px 5px 0px 5px;
+	height: 22px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #f5f5dc, #e0ebaf);
+	background:-webkit-gradient(linear, left top, left bottom, from(#f5f5dc), to(#e0ebaf));
+	background:-moz-linear-gradient(#f5f5dc, #e0ebaf);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#f5f5dc,EndColorStr=#e0ebaf)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#f5f5dc,EndColorStr=#e0ebaf);
+}
+td.cell_field_layer_same {
+	padding: 0px 5px 0px 5px;
+	height: 22px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ffffff, #ffffff);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffffff), to(#ffffff));
+	background:-moz-linear-gradient(#ffffff, #ffffff);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffff,EndColorStr=#ffffff)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffff,EndColorStr=#ffffff);
+}
+
+td.cell_field_layer_different {
+	padding: 0px 5px 0px 5px;
+	height: 22px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ffccff, #ffcccc);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffccff), to(#ffcccc));
+	background:-moz-linear-gradient(#ffccff, #ffcccc);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffccff,EndColorStr=#ffcccc)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffccff,EndColorStr=#ffcccc);
+}
+
+td.cell_field_layer_kotsuhi {
+	padding: 0px 5px 0px 5px;
+	height: 22px;
+	vertical-align: middle;
+	color: black;
+	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ffffdd, #ffff88);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffffdd), to(#ffff88));
+	background:-moz-linear-gradient(#ffffdd, #ffff88);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffdd,EndColorStr=#ffff88)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffdd,EndColorStr=#ffff88);
+}
