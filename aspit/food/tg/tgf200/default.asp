@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 19.9.10 default.asp -->
+<!-- Rev 19.11.19 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -43,6 +43,7 @@ Response.Charset = "Shift_JIS"
 '*              :              No.19_014 ’I’I‰µ“ü—Í‚vƒ{ƒ^ƒ“u•”–å–¢Ý’èvŽž‚ÌŽd—l‚ÌŒ(s-963) by tamura
 '*              : Rev 19.8.5   ŒŸõŽÀsŽž‚ÌŒ”Žæ“¾•s‹ï‡C³(help-4016) by ––‰i
 '*              : Rev 19.9.10 No.19_018  ŒŽ––’I‰µ‚ðs‚¤Û‚Ì–¢—ˆ“úƒ`ƒFƒbƒN‚ÉŠÖ‚·‚é‰üC‚ÌŒ(s-958) by “c’†()
+'*              : Rev 19.11.19 No.19_035  ios12,android9‘Î‰ž(s-978) by ì˜Q
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tgf200/include_default.asp"-->
