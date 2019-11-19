@@ -3420,14 +3420,6 @@ Dim xIdx
 	<!-- åüçıèåèï\é¶ïî -->
 	<div class="divKensakuFrame">
 		<table class="tbl_link">
-		<colgroup>
-			<col width="70px">
-			<col width="5px">
-			<col width="400px">
-			<col width="65px">
-			<col width="5px">
-			<col width="*">
-		</colgroup>
 		<tr>
 			<td style="width:70px;">ëŒè€ä˙ä‘</td>
 			<td style="width:5px;">ÅF</td>
