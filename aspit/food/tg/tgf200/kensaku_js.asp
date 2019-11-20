@@ -1747,6 +1747,136 @@ function asUpdate_Meisai() {
         }
     });
 }
+<%'
+'*************************************************************************
+'*   JS関数名    : asShowDescription
+'*   機能概要    : 項目説明の表示
+'*   引数        : vObj   : 起動元の<span>オブジェクト
+'*               : vKeyId : 項目説明識別用の文字列
+'*   備考        : スマホ版対応用
+'* ***********************************************************************/
+%>
+function asShowDescription(vObj, vKeyId) {
+    asShowDescriptionSub(vObj, vKeyId, false);
+}
+<%'
+'*************************************************************************
+'*  JS関数名    : asShowDescriptionSecond
+'*   機能概要    : 項目説明の表示(二段目のレイヤ用)
+'*   引数        : vObj   : 起動元の<span>オブジェクト
+'*               : vKeyId : 項目説明識別用の文字列
+'*   備考        : スマホ版対応用
+'* ***********************************************************************/
+%>
+function asShowDescriptionSecond(vObj, vKeyId) {
+    asShowDescriptionSub(vObj, vKeyId, true);
+}
+<%'
+'************************************************************************
+'*  JS関数名    : asShowDescriptionSub
+'*  機能概要    : 項目説明の表示
+'*  引数        : vObj      : 起動元の<span>オブジェクト
+'*              : vKeyId    : 項目説明識別用の文字列
+'*              : vIsSecond : 二段目のレイヤの場合true
+'*  備考        : スマホ版対応用
+'************************************************************************/
+%>
+function asShowDescriptionSub(vObj, vKeyId, vIsSecond) {
+    var xId = "divDescription_" + vKeyId + "_" + (vIsSecond ? 2 : 1);
+    var $divDescription = $("#" + xId);
+    if ($divDescription.length === 1) {
+        saShowDescriptionSub_Show(vObj, xId, vIsSecond);
+        return;
+    } else if ($divDescription.length > 1) {
+        $divDescription.remove();
+    }
+    var xOptions = {
+        url		: "../../../food/common_t/vbs_html_description.asp"
+        , cache		: false
+        , data		: { strKeyId : vKeyId, strSecond : (vIsSecond ? "Second" : "") }
+        , timeout	: 10000
+        , type		: "POST"
+    };
+    if ($.fn.jquery === "1.5.1") {
+        $.ajax(xOptions)
+        .success(function(text) {
+            asShowDescriptionSub_Done(text, vObj, vKeyId, vIsSecond);
+        })
+        .error(function(text) {
+            asShowDescriptionSub_Fail(text, vObj, vKeyId, vIsSecond);
+        });
+    } else {
+        $.ajax(xOptions)
+        .done(function(text) {
+            asShowDescriptionSub_Done(text, vObj, vKeyId, vIsSecond);
+        })
+        .fail(function(text) {
+            asShowDescriptionSub_Fail(text, vObj, vKeyId, vIsSecond);
+        });
+    }
+}
+//コールバック関数
+function asShowDescriptionSub_Done(text, vObj, vKeyId, vIsSecond) {
+    if (text === "") {
+        return;
+    }
+    var xId = "divDescription_" + vKeyId + "_" + (vIsSecond ? 2 : 1);
+    var xContent;
+    if (vIsSecond) {
+        xContent = "<div id='" + xId + "' class='PopupWrapperSecond divLayerBase'>" + text + "</div>";
+    } else {
+        xContent = "<div id='" + xId + "' class='PopupWrapper divLayerBase'>" + text + "</div>";
+    }
+    $("#idPopupBackgroundWrapper").after(xContent);
+    asShowDescriptionSub_Show(vObj, xId, vIsSecond);
+}
+function asShowDescriptionSub_Fail(text, vObj, vKeyId, vIsSecond) {
+    if (window.console) {
+        window.console.log("KeyId=" + vKeyId);
+        window.console.log(text);
+    }
+}
+function asShowDescriptionSub_Show(vObj, vId, vIsSecond) {
+    var jPosition = "body";
+    if (cfEqBrowserType(G_CON_BROWSER_IE)) {
+        jPosition = document;
+    }
+    var $divDescription = $("#" + vId);
+    if ($divDescription.length !== 1) {
+        return;
+    }
+    var xBounds = vObj.getBoundingClientRect();
+    var xTop = (xBounds.top + $(jPosition).scrollTop() - 10);
+    var xLeft = ($(window).scrollLeft() + 20);
+    if ($divDescription.children(".LayerHeight").size() === 1) {
+        xTop = xTop - $divDescription.children(".LayerHeight").val();
+        if (cfEqDeviceType(G_CON_DEVICE_TABLET)) {
+            xTop = xTop - 40;
+        }
+    }
+    if (vIsSecond) {
+        cfOpenPopupSecond(vId, xTop, xLeft);
+        $divDescription.find("img.PopupCloserSecond").click(cfClosePopupSecond);
+    } else {
+        cfOpenPopup(vId, xTop, xLeft);
+        $divDescription.find("img.PopupCloser").click(cfClosePopup);
+    }
+    var xWidth = $divDescription.width();
+    var xHeight = $divDescription.height();
+    if (isFinite(xWidth) && isFinite(xHeight)) {
+        $divDescription.css("top", "100%");
+        $divDescription.css("left", "50%");
+        $divDescription.css("margin-left", ($(jPosition).scrollLeft() - (xWidth / 2)) + "px");
+        $divDescription.css("margin-top", ($(jPosition).scrollTop() - (xHeight / 2)) + "px");
+    } else {
+        var xLeftMinLimit = ($(window).scrollLeft() + 20);
+        var xLeftMaxLimit = ($(window).scrollLeft() + $(window).width() - 20 - $divDescription.attr("offsetWidth"));
+        var xNewLeft = xBounds.left + 5;
+        if (xNewLeft < xLeftMinLimit) { xNewLeft = xLeftMinLimit }
+        if (xNewLeft > xLeftMaxLimit) { xNewLeft = xLeftMaxLimit }
+        $divDescription.css("left", xNewLeft + "px");
+    }
+}
 
 <%'
 '************************************************************************
@@ -1809,6 +1939,7 @@ function asMeisaiSearchWithEditFlgOff() {
         });
     }
 }
+
 
 
 
