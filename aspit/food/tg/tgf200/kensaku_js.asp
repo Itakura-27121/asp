@@ -1760,18 +1760,6 @@ function asShowDescription(vObj, vKeyId) {
     asShowDescriptionSub(vObj, vKeyId, false);
 }
 <%'
-'*************************************************************************
-'*  JS関数名    : asShowDescriptionSecond
-'*   機能概要    : 項目説明の表示(二段目のレイヤ用)
-'*   引数        : vObj   : 起動元の<span>オブジェクト
-'*               : vKeyId : 項目説明識別用の文字列
-'*   備考        : スマホ版対応用
-'* ***********************************************************************/
-%>
-function asShowDescriptionSecond(vObj, vKeyId) {
-    asShowDescriptionSub(vObj, vKeyId, true);
-}
-<%'
 '************************************************************************
 '*  JS関数名    : asShowDescriptionSub
 '*  機能概要    : 項目説明の表示
