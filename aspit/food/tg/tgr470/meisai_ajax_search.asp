@@ -27,6 +27,7 @@
 '*  更新履歴    : Rev 15.2.6   No.14_045 新在庫棚卸管理システム対応 新規作成 by 森川
 '*              : Rev 17.4.18 回転数の桁数処理修正 by 末永 
 '*              : Rev 19.10.30 No.19_037 棚卸変換倍率の計算式変更(s-957) by 力久 
+'*              : Rev 19.11.19 No.19_035  ios12,android9対応(s-978) by 川浪
 '************************************************************************
 
 
@@ -3333,6 +3334,7 @@ Sub asCreateHtml_Kensaku()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 15.2.6 新在庫棚卸管理システム対応 新規作成 by 森川
+'*              : Rev 19.11.19 No.19_035  ios12,android9対応(s-978) by 川浪
 '************************************************************************
 Dim xVisibilityButtonPrev		'「前のデータ」ボタンのvisibility値
 Dim xVisibilityButtonNext		'「次のデータ」ボタンのvisibility値
@@ -3418,20 +3420,12 @@ Dim xIdx
 	<!-- 検索条件表示部 -->
 	<div class="divKensakuFrame">
 		<table class="tbl_link">
-		<colgroup>
-			<col width="70px">
-			<col width="5px">
-			<col width="400px">
-			<col width="65px">
-			<col width="5px">
-			<col width="*">
-		</colgroup>
 		<tr>
-			<td>対象期間</td>
-			<td>：</td>
-			<td><% = apstrTaishoKikan %></td>
-			<td>出力条件</td>
-			<td>：</td>
+			<td style="width:70px;">対象期間</td>
+			<td style="width:5px;">：</td>
+			<td style="width:400px;"><% = apstrTaishoKikan %></td>
+			<td style="width:65px;">出力条件</td>
+			<td style="width:5px;">：</td>
 			<td><% = afOutputJyokenText() %></td>
 		</tr>
 		<%
