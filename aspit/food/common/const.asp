@@ -499,7 +499,7 @@
 '商品情報条件設定用定期ﾊﾟｯﾁ最大件数
 	CONST CON_MAXPATCH_CNT = 1
 '商品情報チェック用COM
-	CONST CON_DATACHK_COM = "DataChkR135"
+	CONST CON_DATACHK_COM = "DataChkR136"
 
 'CSVダウンロード件数上限
 	CONST CSV_LIMIT_ERROR = -510
