@@ -4296,7 +4296,7 @@ On Error Resume Next
 	xSql = xSql & "          AND A_“ú•Ê‹ÆÑF.“X•ÜCD = TBL_¶Ş½.“X•ÜCD "
 	xSql = xSql & "        WHERE A_“ú•Ê‹ÆÑF.Šé‹ÆCD = " & aplngKigyoCd
 	xSql = xSql & "          AND A_“ú•Ê‹ÆÑF.“X•ÜCD IN (" & apstrTenpoCd & ") "
-	xSql = xSql & "          AND A_“ú•Ê‹ÆÑF.”„ã“ú >= dateadd(d, -1,'" & apstrDateF & "' )"
+	xSql = xSql & "          AND A_“ú•Ê‹ÆÑF.”„ã“ú >= dateadd(d, -31,'" & apstrDateF & "' )"
 	xSql = xSql & "          AND A_“ú•Ê‹ÆÑF.”„ã“ú <= '" & apstrDateT & "' "
 	xSql = xSql & "          AND A_“ú•Ê‹ÆÑF.¶Ş½ <> 0 "
 	xSql = xSql & "        GROUP BY A_“ú•Ê‹ÆÑF.Šé‹ÆCD "
@@ -4330,7 +4330,7 @@ On Error Resume Next
 	xSql = xSql & "          AND A_“ú•Ê‹ÆÑF.“X•ÜCD = TBL_…“¹.“X•ÜCD "
 	xSql = xSql & "        WHERE A_“ú•Ê‹ÆÑF.Šé‹ÆCD = " & aplngKigyoCd
 	xSql = xSql & "          AND A_“ú•Ê‹ÆÑF.“X•ÜCD IN (" & apstrTenpoCd & ") "
-	xSql = xSql & "          AND A_“ú•Ê‹ÆÑF.”„ã“ú >= dateadd(d, -1,'" & apstrDateF &  "' )"
+	xSql = xSql & "          AND A_“ú•Ê‹ÆÑF.”„ã“ú >= dateadd(d, -31,'" & apstrDateF &  "' )"
 	xSql = xSql & "          AND A_“ú•Ê‹ÆÑF.”„ã“ú <= '" & apstrDateT & "' "
 	xSql = xSql & "          AND A_“ú•Ê‹ÆÑF.…“¹ <> 0 "
 	xSql = xSql & "        GROUP BY A_“ú•Ê‹ÆÑF.Šé‹ÆCD "
@@ -4364,7 +4364,7 @@ On Error Resume Next
 	xSql = xSql & "          AND A_“ú•Ê‹ÆÑF.“X•ÜCD = TBL_“d‹C_100V.“X•ÜCD "
 	xSql = xSql & "        WHERE A_“ú•Ê‹ÆÑF.Šé‹ÆCD = " & aplngKigyoCd
 	xSql = xSql & "          AND A_“ú•Ê‹ÆÑF.“X•ÜCD IN (" & apstrTenpoCd & ") "
-	xSql = xSql & "          AND A_“ú•Ê‹ÆÑF.”„ã“ú >= dateadd(d, -1,'" & apstrDateF & "') "
+	xSql = xSql & "          AND A_“ú•Ê‹ÆÑF.”„ã“ú >= dateadd(d, -31,'" & apstrDateF & "') "
 	xSql = xSql & "          AND A_“ú•Ê‹ÆÑF.”„ã“ú <= '" & apstrDateT & "' "
 	xSql = xSql & "          AND A_“ú•Ê‹ÆÑF.“d‹C_100V <> 0 "
 	xSql = xSql & "        GROUP BY A_“ú•Ê‹ÆÑF.Šé‹ÆCD "
@@ -4398,7 +4398,7 @@ On Error Resume Next
 	xSql = xSql & "          AND A_“ú•Ê‹ÆÑF.“X•ÜCD = TBL_“d‹C_200V.“X•ÜCD "
 	xSql = xSql & "        WHERE A_“ú•Ê‹ÆÑF.Šé‹ÆCD = " & aplngKigyoCd
 	xSql = xSql & "          AND A_“ú•Ê‹ÆÑF.“X•ÜCD IN (" & apstrTenpoCd & ") "
-	xSql = xSql & "          AND A_“ú•Ê‹ÆÑF.”„ã“ú >= dateadd(d, -1,'" & apstrDateF & "' )"
+	xSql = xSql & "          AND A_“ú•Ê‹ÆÑF.”„ã“ú >= dateadd(d, -31,'" & apstrDateF & "' )"
 	xSql = xSql & "          AND A_“ú•Ê‹ÆÑF.”„ã“ú <= '" & apstrDateT & "' "
 	xSql = xSql & "          AND A_“ú•Ê‹ÆÑF.“d‹C_200V <> 0 "
 	xSql = xSql & "        GROUP BY A_“ú•Ê‹ÆÑF.Šé‹ÆCD "
