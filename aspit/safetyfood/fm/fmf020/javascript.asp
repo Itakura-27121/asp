@@ -10,6 +10,7 @@
 '*				  : 2014/05/08 Rev 14.4.24 食の安心１次対応 (DB項目追加他) by 鶴田
 '*				  : 2014/06/26 Rev 14.6.19 食の安心２次対応  by 鶴田
 '*                : Rev 16.3.2  全角チェックの不具合修正（"´¨±×÷°§¶"を2バイトとして数えるように修正） by 森川
+'*                : Rev 19.11.26  No.19_036  食の安心改修(s-971) by 川浪
 '************************************************************************
 %>
 
@@ -1445,6 +1446,62 @@ function afInputChkHozon(HyojiFlg, Flg, Kubun)
 		//桁数ﾁｪｯｸ
 		if (document.frmMeisai.hidKetasu[apIdx].value>=1) {
 			if (cfChkLength(document.frmMeisai.hidCtgryData[apIdx],document.frmMeisai.hidKetasu[apIdx].value,document.frmMeisai.hidCtgryName[apIdx].value,document.frmMeisai.hidCtgryInputName[apIdx].value)==false){return false;}
+		}
+	    //少数点のチェック（一時保存に追加）
+		if (document.frmMeisai.hidJavascript[apIdx].value!='') {			
+		    if (document.frmMeisai.hidCtgryData[apIdx].value != ''){
+		        if (document.frmMeisai.hidJavascript[apIdx].value=='asKirisute') {
+		            // 該当がある場合、アラートメッセージを出力する
+		            // 小数点以下がある場合
+		            mathData = document.frmMeisai.hidCtgryData[apIdx].value;
+		            length= mathData.indexOf(".");
+
+		            if(length != -1 && mathData.substring(length).length > 0){
+		                alert(document.frmMeisai.hidCtgryName[apIdx].value + " : 小数点以下は切り捨てられます。");
+		            }					
+		            asKirisute1(document.frmMeisai.hidCtgryData[apIdx])
+		        }
+		        if (document.frmMeisai.hidJavascript[apIdx].value=='asKirisute2') {
+			
+		            // 該当がある場合、アラートメッセージを出力する
+		            // 小数点以下がある場合
+		            mathData = document.frmMeisai.hidCtgryData[apIdx].value;
+		            length= mathData.indexOf(".");
+
+		            if(length != -1 && mathData.substring(length).length > 3){
+		                alert(document.frmMeisai.hidCtgryName[apIdx].value + " : 小数点第2位以下は切り捨てられます。");
+		            }
+			
+		            asKirisute2(document.frmMeisai.hidCtgryData[apIdx])
+		        }
+		        if (document.frmMeisai.hidJavascript[apIdx].value=='asKirisute3') {
+			
+		            // 該当がある場合、アラートメッセージを出力する
+		            // 小数点以下がある場合
+		            mathData = document.frmMeisai.hidCtgryData[apIdx].value;
+		            length= mathData.indexOf(".");
+
+		            if(length != -1 && mathData.substring(length).length > 4){
+		                alert(document.frmMeisai.hidCtgryName[apIdx].value + " : 小数点第3位以下は切り捨てられます。");
+		            }
+			
+		            asKirisute3(document.frmMeisai.hidCtgryData[apIdx])
+		        }
+		        if (document.frmMeisai.hidJavascript[apIdx].value=='asKirisute4') {
+					
+		            // 該当がある場合、アラートメッセージを出力する
+		            // 小数点以下がある場合
+		            mathData = document.frmMeisai.hidCtgryData[apIdx].value;
+		            length= mathData.indexOf(".");
+
+		            if(length != -1 && mathData.substring(length).length > 5){
+		                alert(document.frmMeisai.hidCtgryName[apIdx].value + " : 小数点第4位以下は切り捨てられます。");
+		            }
+			
+		            asKirisute4(document.frmMeisai.hidCtgryData[apIdx])
+		        }
+		    }
+			
 		}
 		apIdx++;
 	}
