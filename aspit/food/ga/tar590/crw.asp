@@ -4296,7 +4296,7 @@ On Error Resume Next
 	xSql = xSql & "          AND A_日別業績F.店舗CD = TBL_ｶﾞｽ.店舗CD "
 	xSql = xSql & "        WHERE A_日別業績F.企業CD = " & aplngKigyoCd
 	xSql = xSql & "          AND A_日別業績F.店舗CD IN (" & apstrTenpoCd & ") "
-	xSql = xSql & "          AND A_日別業績F.売上日 >= dateadd(d, -1,'" & apstrDateF & "' )"
+	xSql = xSql & "          AND A_日別業績F.売上日 >= dateadd(d, -31,'" & apstrDateF & "' )"
 	xSql = xSql & "          AND A_日別業績F.売上日 <= '" & apstrDateT & "' "
 	xSql = xSql & "          AND A_日別業績F.ｶﾞｽ <> 0 "
 	xSql = xSql & "        GROUP BY A_日別業績F.企業CD "
@@ -4330,7 +4330,7 @@ On Error Resume Next
 	xSql = xSql & "          AND A_日別業績F.店舗CD = TBL_水道.店舗CD "
 	xSql = xSql & "        WHERE A_日別業績F.企業CD = " & aplngKigyoCd
 	xSql = xSql & "          AND A_日別業績F.店舗CD IN (" & apstrTenpoCd & ") "
-	xSql = xSql & "          AND A_日別業績F.売上日 >= dateadd(d, -1,'" & apstrDateF &  "' )"
+	xSql = xSql & "          AND A_日別業績F.売上日 >= dateadd(d, -31,'" & apstrDateF &  "' )"
 	xSql = xSql & "          AND A_日別業績F.売上日 <= '" & apstrDateT & "' "
 	xSql = xSql & "          AND A_日別業績F.水道 <> 0 "
 	xSql = xSql & "        GROUP BY A_日別業績F.企業CD "
@@ -4364,7 +4364,7 @@ On Error Resume Next
 	xSql = xSql & "          AND A_日別業績F.店舗CD = TBL_電気_100V.店舗CD "
 	xSql = xSql & "        WHERE A_日別業績F.企業CD = " & aplngKigyoCd
 	xSql = xSql & "          AND A_日別業績F.店舗CD IN (" & apstrTenpoCd & ") "
-	xSql = xSql & "          AND A_日別業績F.売上日 >= dateadd(d, -1,'" & apstrDateF & "') "
+	xSql = xSql & "          AND A_日別業績F.売上日 >= dateadd(d, -31,'" & apstrDateF & "') "
 	xSql = xSql & "          AND A_日別業績F.売上日 <= '" & apstrDateT & "' "
 	xSql = xSql & "          AND A_日別業績F.電気_100V <> 0 "
 	xSql = xSql & "        GROUP BY A_日別業績F.企業CD "
@@ -4398,7 +4398,7 @@ On Error Resume Next
 	xSql = xSql & "          AND A_日別業績F.店舗CD = TBL_電気_200V.店舗CD "
 	xSql = xSql & "        WHERE A_日別業績F.企業CD = " & aplngKigyoCd
 	xSql = xSql & "          AND A_日別業績F.店舗CD IN (" & apstrTenpoCd & ") "
-	xSql = xSql & "          AND A_日別業績F.売上日 >= dateadd(d, -1,'" & apstrDateF & "' )"
+	xSql = xSql & "          AND A_日別業績F.売上日 >= dateadd(d, -31,'" & apstrDateF & "' )"
 	xSql = xSql & "          AND A_日別業績F.売上日 <= '" & apstrDateT & "' "
 	xSql = xSql & "          AND A_日別業績F.電気_200V <> 0 "
 	xSql = xSql & "        GROUP BY A_日別業績F.企業CD "
@@ -4956,8 +4956,8 @@ On Error Resume Next
 		xSql = xSql & " + SUBSTRING(CONVERT(VARCHAR,100 + MONTH(DATEADD(d," & agAddZennen & ",B_日別実働時間F.年月日))),2,2) + '/' "
 		xSql = xSql & " + SUBSTRING(CONVERT(VARCHAR,100 + DAY(DATEADD(d," & agAddZennen & ",B_日別実働時間F.年月日))),2,2)"
 		xSql = xSql & "),1) AS 曜日"
-		xSql = xSql & ",B_日別実働時間F.実労働時間 AS 実労働時間"
-		xSql = xSql & ",B_日別実働時間F.人数 AS 人数"
+		xSql = xSql & ",SUM(ISNULL(B_日別実働時間F.実労働時間,0)) AS 実労働時間"
+		xSql = xSql & ",SUM(ISNULL(B_日別実働時間F.人数,0)) AS 人数"
 		'項目ﾀｲﾄﾙ
 		For xIdx = 1 To 9
 			'企業設定を表示
@@ -5043,8 +5043,8 @@ On Error Resume Next
 	xSql = xSql & " AND B_日別実働時間F.年月日 <= '" & apstrDateT_Z & "'"
 	'店舗のみ出力
 	xSql = xSql & " AND M_店舗.店舗区分 = 0 "
-	'(店舗別)
 	If agOutKbn <> "0" Then
+	'(地区別、業態別)
 		xSql = xSql & " GROUP BY "
 		xSql = xSql & " B_日別実働時間F.企業CD"
 		xSql = xSql & ",B_日別実働時間F.店舗CD"
@@ -5074,6 +5074,33 @@ On Error Resume Next
 			xSql = xSql & ",M_店舗.業態CD"
 			xSql = xSql & ",M_業態.業態名称"
 		End If
+	Else
+	'(店舗別)
+		xSql = xSql & " GROUP BY "
+		xSql = xSql & " B_日別実働時間F.企業CD"
+		xSql = xSql & ",M_企業.企業名称"
+		xSql = xSql & ",B_日別実働時間F.店舗CD"
+		xSql = xSql & ",M_店舗.店舗名称"
+		xSql = xSql & ",CONVERT(VARCHAR,YEAR(DATEADD(d," & agAddZennen & ",B_日別実働時間F.年月日))) + '/' "
+		xSql = xSql & " + SUBSTRING(CONVERT(VARCHAR,100 + MONTH(DATEADD(d," & agAddZennen & ",B_日別実働時間F.年月日))),2,2) + '/' "
+		xSql = xSql & " + SUBSTRING(CONVERT(VARCHAR,100 + DAY(DATEADD(d," & agAddZennen & ",B_日別実働時間F.年月日))),2,2)"
+		xSql = xSql & ",LEFT(DATENAME(WEEKDAY,"
+		xSql = xSql & "CONVERT(VARCHAR,YEAR(DATEADD(d," & agAddZennen & ",B_日別実働時間F.年月日))) + '/' "
+		xSql = xSql & " + SUBSTRING(CONVERT(VARCHAR,100 + MONTH(DATEADD(d," & agAddZennen & ",B_日別実働時間F.年月日))),2,2) + '/' "
+		xSql = xSql & " + SUBSTRING(CONVERT(VARCHAR,100 + DAY(DATEADD(d," & agAddZennen & ",B_日別実働時間F.年月日))),2,2)"
+		xSql = xSql & "),1)"
+		'項目ﾀｲﾄﾙ
+		For xIdx = 1 To 9
+			'企業設定を表示
+			xSql = xSql & ",ISNULL(M_FFF業績項目.項目名" & xIdx
+			xSql = xSql & "       ,ISNULL(M_FFF業績項目2.項目名" & xIdx
+			xSql = xSql & "              ,ISNULL(M_FFF業績項目3.項目名" & xIdx  & ",''))) "
+		Next
+		' 改ﾍﾟｰｼﾞﾌﾗｸﾞ
+		xSql = xSql & ",ISNULL(M_FFF業績項目3.優先順位,0) "
+		xSql = xSql & ",CASE WHEN ISNULL(M_店舗詳細.ASPITﾃﾞｰﾀ開始日付,'" & agDummyDate & "') <= '" & apstrDateF_Z & "'"
+		xSql = xSql & "       AND ISNULL(M_店舗詳細.ASPITﾃﾞｰﾀ終了日付,'" & agDummyDate2 & "') >= '" & apstrDateT & "'"
+		xSql = xSql & "      THEN 1 ELSE 0 END "
 	End If
 	'** 実行 **
 	objRs.Open xSql, objConn
