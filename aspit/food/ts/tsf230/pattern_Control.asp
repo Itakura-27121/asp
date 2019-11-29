@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*					: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
 '*					: Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
 '*                  : Rev 19.9.18  No.18_015 軽減税率対応(s-57) パターン名拡張 by 岩武
+'*                  : Rev 19.11.28 No.26 会計連携ダウンロードタイムアウトエラーの改善（s-1011） by 松尾
 '************************************************************************
 
 
@@ -153,6 +154,7 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName, 
 '*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
 '*					: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
 '*					: Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
+'*                  : Rev 19.11.28 No.26 会計連携ダウンロードタイムアウトエラーの改善（s-1011） by 松尾
 '************************************************************************
 	
 	afGetColumnMotoList = False
@@ -292,6 +294,9 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName, 
 	xStr = xStr & "		AND M_会計連携DLﾊﾟﾀｰﾝ.機能区分 = 9) "
 	xStr = xStr & "	AND M_会計連携DLﾊﾟﾀｰﾝ詳細.企業CD = " & Session("wk_ComCd")
 	xStr = xStr & " WHERE sys.objects.name = '" & vViewName & "'"
+	xStr = xStr & "   AND sys.columns.name <> '作成日時'"
+	xStr = xStr & "   AND sys.columns.name <> 'SESSIONID'"
+	xStr = xStr & "   AND sys.columns.name <> 'サーバー名'"
 	xStr = xStr & " UNION"
 	xStr = xStr & " "
 	xStr = xStr & "SELECT"
