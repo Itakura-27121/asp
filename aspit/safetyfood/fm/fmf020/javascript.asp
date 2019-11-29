@@ -10,7 +10,6 @@
 '*				  : 2014/05/08 Rev 14.4.24 食の安心１次対応 (DB項目追加他) by 鶴田
 '*				  : 2014/06/26 Rev 14.6.19 食の安心２次対応  by 鶴田
 '*                : Rev 16.3.2  全角チェックの不具合修正（"´¨±×÷°§¶"を2バイトとして数えるように修正） by 森川
-'*                : Rev 19.11.26  No.19_036  食の安心改修(s-971) by 川浪
 '************************************************************************
 %>
 
@@ -1050,6 +1049,20 @@ function setGensankokuCD(Index, Name, Renban)
 	}
 }
 
+//消費税率
+function setZeiritsu(Index, Name, Renban)
+{
+    if (Renban=='91') {
+        if {
+        frmMeisai.input90.value = "1"
+        document.frmMeisai.hidCtgryData[62].value = "10"
+    } else {
+
+    }
+}
+
+
+
 //読込みボタン押下時（未完了）
 function afReadWKData(Index)
 {
@@ -1447,12 +1460,10 @@ function afInputChkHozon(HyojiFlg, Flg, Kubun)
 		if (document.frmMeisai.hidKetasu[apIdx].value>=1) {
 			if (cfChkLength(document.frmMeisai.hidCtgryData[apIdx],document.frmMeisai.hidKetasu[apIdx].value,document.frmMeisai.hidCtgryName[apIdx].value,document.frmMeisai.hidCtgryInputName[apIdx].value)==false){return false;}
 		}
-	    //少数点のチェック（一時保存に追加）
-		if (document.frmMeisai.hidJavascript[apIdx].value!='') {			
+	    //小数点以下がある場合
+		if (document.frmMeisai.hidJavascript[apIdx].value!='') {
 		    if (document.frmMeisai.hidCtgryData[apIdx].value != ''){
 		        if (document.frmMeisai.hidJavascript[apIdx].value=='asKirisute') {
-		            // 該当がある場合、アラートメッセージを出力する
-		            // 小数点以下がある場合
 		            mathData = document.frmMeisai.hidCtgryData[apIdx].value;
 		            length= mathData.indexOf(".");
 
