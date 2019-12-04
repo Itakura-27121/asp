@@ -24,7 +24,6 @@
 '*				  : 2010/08/23 Rev 10.8.23 食の安心改善対応（食材マスタ遷移機能追加他） by M.Iiduka
 '*				  : 2014/05/08 Rev 14.4.24 食の安心１次対応 (DB項目追加他) by 鶴田
 '*				  : 2014/06/18 Rev 14.4.24 食の安心１次不具合対応 by 鶴田
-'*                : Rev 19.12.3  No.19_035  ios12,android9対応(s-978) by 川浪
 '************************************************************************
 %>
 <html>
@@ -89,8 +88,6 @@ history.forward();
 	Dim agblTblFlg			'ﾃｰﾌﾞﾙ判定ﾌﾗｸﾞ　0：既存ﾏｽﾀ　1：_企業ﾏｽﾀ
 	Dim agintRirekiMax		'履歴保持件数
 	Dim agHozonData(6)      '一時保存ﾃﾞｰﾀｷｰ
-	Dim apShinzeiritsu      '消費税率
-	Dim apKeigenzeiritsu    '軽減税率
 	
 	Dim agstrTransferMakerName 'ﾏｽﾀ遷移用HIDDENﾒｰｶｰ名
 	Dim agstrTransferItemName  'ﾏｽﾀ遷移用HIDDEN商品名・長
@@ -102,9 +99,6 @@ history.forward();
 	agintErrFlg = 0
 	agstrWarnPopup = 0
 	
-    apShinzeiritsu    = Request("hidShinzeiritsu")
-    apKeigenzeiritsu  = Request("hidKeigenzeiritsu")    
-
 	agKosin = Request("Kosin")
 	agSinkiFlg = Request("SinkiFlg")
 

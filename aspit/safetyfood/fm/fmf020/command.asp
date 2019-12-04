@@ -12,7 +12,6 @@
 '*					: 2010/08/23 Rev 10.8.23 食の安心改善対応（食材マスタ遷移機能追加他） by M.Iiduka
 '*					: 2014/06/30 Rev 14.6.19 食の安心２次対応  by 鶴田
 '*                  : Rev 19.2.13 No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) ASP画面遷移を一部PHP新画面へ切替 by 藤本
-'*                  : Rev 19.12.3  No.19_035  ios12,android9対応(s-978) by 川浪
 '************************************************************************
 %>
 <%
@@ -34,7 +33,6 @@ function asGetHattyuuFlg()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2014/06/30  新規作成  鶴田
-'*            : Rev 19.12.3  No.19_035  ios12,android9対応(s-978) by 川浪
 '************************************************************************
 Dim xSql
 Dim xTemp
@@ -457,8 +455,6 @@ Const INSERT_WITH_FDB = "11"
 	Dim agstrWkTime			'作成日時
 	Dim agJishaKubun		'自社登録商品区分
 	Dim agTransferFlg    	'遷移先ﾌﾗｸﾞ
-	Dim apShinzeiritsu      '消費税率
-	Dim apKeigenzeiritsu    '軽減税率
 	
 	if cfConnectDatabase = false then	'DB接続
 		call asDisplayMsg(99)
@@ -476,51 +472,9 @@ Const INSERT_WITH_FDB = "11"
 			agTransferFlg=0
 		end if
 	end if
-
-   '消費税率の取得
-    Call asGetZeiritsu() 
 	
 	call cfCloseDatabase 'データベース切断
 %>
-
-<% 
-function asGetZeiritsu()
-'************************************************************************
-'*  関数名　　: asGetZeiritsu() 
-'*  版数　　　: 006
-'*  機能概要　: 消費税率の取得
-'*  引数　　　: なし
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴  : Rev 19.12.3  No.19_035  ios12,android9対応(s-978) by 川浪
-'************************************************************************
-Dim xSql
-Dim xTemp
-Dim xData()
-
-	asGetZeiritsu = false
-
-    xSql = "SELECT CASE WHEN 新消費税開始日 <= CONVERT(VARCHAR, GETDATE(), 111) THEN 新消費税率 ELSE 旧消費税率 END AS 消費税率 "
-    xSql = xSql & "     , CASE WHEN 新消費税開始日 <= CONVERT(VARCHAR, GETDATE(), 111) THEN 新軽減税率 ELSE 旧軽減税率 END AS 軽減税率 "
-	xSql = xSql & "FROM M_ｺﾝﾄﾛｰﾙ "
- 	xSql = xSql & "WHERE ID = 1 "
-    
-	select case cfMkArraySearchData(xSql,xTemp,xData,false)
-	case SQL_NG, SQL_DATA_NONE
-		call csOutputLogTxt(err.number, "afZeiritsu(crwcommon.asp):" & err.Description & "【SQL】" & xSql, "Error","fmf020")
-		call asDisplayMsg(99)
-		exit function
-	case SQL_SUCCESS
-		apShinzeiritsu    = xData(0,0)  '消費税率
-		apKeigenzeiritsu  = xData(1,0)  '軽減税率
-	end select
-		
-	asGetZeiritsu = true
-
-
-end function
-%>
-
 <%
 function asGetTransferFlg()
 '************************************************************************
@@ -531,7 +485,6 @@ function asGetTransferFlg()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2010/08/23  新規作成  by M.Iiduka
-'*            : Rev 19.12.3  No.19_035  ios12,android9対応(s-978) by 川浪
 '************************************************************************
 Dim xSql
 Dim xTemp
@@ -700,8 +653,6 @@ end function
 	<input type="hidden" name="hidflgSecretKak" value="<%=Request("hidflgSecretKak")%>">
 	<input type="hidden" name="hidTmpReadFlg" value="0"> <%'1:添付読込ﾃﾞｰﾀ%>
 	<input type="hidden" name="hidTransferFlg" value="<%=agTransferFlg%>">
-	<input type="hidden" name="hidShinzeiritsu" value="<%=apShinzeiritsu%>">
-	<input type="hidden" name="hidKeigenzeiritsu" value="<%=apKeigenzeiritsu%>">
 	</table>
 </form>
 <!--ﾒﾆｭｰ画面に戻る-->

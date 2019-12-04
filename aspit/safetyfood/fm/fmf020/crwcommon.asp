@@ -14,7 +14,6 @@ function afGetCatgoryTitle()
 '*  更新履歴　: 2008/11/20 Rev 8.11.20 新規作成  by 土井
 '*			  : 2014/05/08 Rev 14.4.24 食の安心１次対応 (DB項目追加他) by 鶴田
 '*			  : 2014/06/26 Rev 14.6.19 食の安心２次対応  by 鶴田
-'*            : Rev 19.12.3  No.19_035  ios12,android9対応(s-978) by 川浪
 '************************************************************************
 Dim xSql		'SQL
 Dim xResult		'検索結果
@@ -278,14 +277,9 @@ Dim xLinkNo
 					end select
 				end select
 			end if
-            select case Renban
-			case 90
-			xInputType = xInputType & "<select size=1 id=select1 name=" & xName & xDisabled & strValue & _
-										" onchange='setZeiritsu(this.value," & Index & ");'>"
-		    case else
+
 			xInputType = xInputType & "<select size=1 id=select1 name=" & xName & xDisabled & strValue & _
 										" onblur='afSetData(this.value," & Index & ");' onfocus='afSetData(this.value," & Index & ");'>"
-	        end select
 			'必須でない場合Null行追加
 			if cint(xstrCtgryData(1,0))<>1 then
 				xInputType = xInputType & "<option></option>"
@@ -365,7 +359,6 @@ Dim xLinkNo
 		end select		
 	end if
 
-	
 	xADDIU = 0
 	if Request("hidAddIUCode")<>"" then
 		xADDIU = 1
