@@ -89,7 +89,7 @@ history.forward();
 	Dim agblTblFlg			'ﾃｰﾌﾞﾙ判定ﾌﾗｸﾞ　0：既存ﾏｽﾀ　1：_企業ﾏｽﾀ
 	Dim agintRirekiMax		'履歴保持件数
 	Dim agHozonData(6)      '一時保存ﾃﾞｰﾀｷｰ
-	Dim apShinzeiritsu      '消費税率
+	Dim apHyoujyunzeiritsu  '消費税率
 	Dim apKeigenzeiritsu    '軽減税率
 	
 	Dim agstrTransferMakerName 'ﾏｽﾀ遷移用HIDDENﾒｰｶｰ名
@@ -102,7 +102,7 @@ history.forward();
 	agintErrFlg = 0
 	agstrWarnPopup = 0
 	
-    apShinzeiritsu    = Request("hidShinzeiritsu")
+    apHyoujyunzeiritsu    = Request("hidShinzeiritsu")
     apKeigenzeiritsu  = Request("hidKeigenzeiritsu")    
 
 	agKosin = Request("Kosin")

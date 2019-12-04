@@ -1178,15 +1178,12 @@ function afSetData(xValue, xIndex)
 //è¡îÔê≈ó¶
 function setZeiritsu(vValue, vIndex)
 {
-
-
     if (document.getElementsByName('input91')[0]  !== undefined ) {
-
         if ( document.getElementsByName('input90')[0].value == '2'){
             document.getElementsByName('input91')[0].value = 0 ;
-             } else if ( document.getElementsByName('input90')[0].value ==  '3'){ 
+        } else if ( document.getElementsByName('input90')[0].value ==  '3'){ 
                  document.getElementsByName('input91')[0].value = document.getElementsByName('hidShinzeiritsu')[0].value;
-             } else if ( document.getElementsByName('input90')[0].value ==  '5'){ 
+        } else if ( document.getElementsByName('input90')[0].value ==  '5'){ 
                  document.getElementsByName('input91')[0].value = document.getElementsByName('hidKeigenzeiritsu')[0].value ;  
         } else {
             document.getElementsByName('input91')[0].value = '' ;

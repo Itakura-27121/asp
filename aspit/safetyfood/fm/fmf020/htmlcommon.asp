@@ -707,7 +707,8 @@ Dim xRecCnt		'•\Ž¦€–Ú”
 	<input type="hidden" name="GCd" value="<%=Request("GCd")%>">
 	<input type="hidden" name="GSyokuzaiCd" value="<%=Request("GSyokuzaiCd")%>">
 	<input type="hidden" name="JisyaSyohin" value="<%=agJishaKubun%>">
-
+	<input type="hidden" name="hidflgSecretHin" value="<%=Request("hidflgSecretHin")%>">
+	<input type="hidden" name="hidflgSecretKak" value="<%=Request("hidflgSecretKak")%>">
 	<input type="hidden" name="hidTmpReadFlg" value=1> <%'1:“Y•t“ÇžÃÞ°À%>
 	<input type="hidden" name="hidTransferFlg" value=<%=Request("hidTransferFlg")%>>
 	<input type="hidden" name="hidKanrenUserID" value=<%=agKanrenUserID%>>

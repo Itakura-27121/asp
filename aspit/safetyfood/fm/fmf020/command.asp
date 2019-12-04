@@ -457,7 +457,7 @@ Const INSERT_WITH_FDB = "11"
 	Dim agstrWkTime			'ì¬“ú
 	Dim agJishaKubun		'©Ğ“o˜^¤•i‹æ•ª
 	Dim agTransferFlg    	'‘JˆÚæÌ×¸Ş
-	Dim apShinzeiritsu      'Á”ïÅ—¦
+	Dim apHyoujyunzeiritsu  'Á”ïÅ—¦
 	Dim apKeigenzeiritsu    'ŒyŒ¸Å—¦
 	
 	if cfConnectDatabase = false then	'DBÚ‘±
@@ -511,8 +511,8 @@ Dim xData()
 		call asDisplayMsg(99)
 		exit function
 	case SQL_SUCCESS
-		apShinzeiritsu    = xData(0,0)  'Á”ïÅ—¦
-		apKeigenzeiritsu  = xData(1,0)  'ŒyŒ¸Å—¦
+		apHyoujyunzeiritsu = xData(0,0)  'Á”ïÅ—¦
+		apKeigenzeiritsu   = xData(1,0)  'ŒyŒ¸Å—¦
 	end select
 		
 	asGetZeiritsu = true
@@ -700,7 +700,7 @@ end function
 	<input type="hidden" name="hidflgSecretKak" value="<%=Request("hidflgSecretKak")%>">
 	<input type="hidden" name="hidTmpReadFlg" value="0"> <%'1:“Y•t“ÇÃŞ°À%>
 	<input type="hidden" name="hidTransferFlg" value="<%=agTransferFlg%>">
-	<input type="hidden" name="hidShinzeiritsu" value="<%=apShinzeiritsu%>">
+	<input type="hidden" name="hidShinzeiritsu" value="<%=apHyoujyunzeiritsu%>">
 	<input type="hidden" name="hidKeigenzeiritsu" value="<%=apKeigenzeiritsu%>">
 	</table>
 </form>
