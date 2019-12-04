@@ -10,6 +10,7 @@
 '*				  : 2014/05/08 Rev 14.4.24 食の安心１次対応 (DB項目追加他) by 鶴田
 '*				  : 2014/06/26 Rev 14.6.19 食の安心２次対応  by 鶴田
 '*                : Rev 16.3.2  全角チェックの不具合修正（"´¨±×÷°§¶"を2バイトとして数えるように修正） by 森川
+'*                : Rev 19.12.3  No.19_035  ios12,android9対応(s-978) by 川浪
 '************************************************************************
 %>
 
@@ -1049,19 +1050,6 @@ function setGensankokuCD(Index, Name, Renban)
 	}
 }
 
-//消費税率
-function setZeiritsu(Index, Name, Renban)
-{
-    if (Renban=='91') {
-        if {
-        frmMeisai.input90.value = "1"
-        document.frmMeisai.hidCtgryData[62].value = "10"
-    } else {
-
-    }
-}
-
-
 
 //読込みボタン押下時（未完了）
 function afReadWKData(Index)
@@ -1183,6 +1171,28 @@ function aflimitChars(target,maxlength)
 function afSetData(xValue, xIndex)
 {
 	document.frmMeisai.hidCtgryData[xIndex].value = xValue
+}
+
+
+    
+//消費税率
+function setZeiritsu(vValue, vIndex)
+{
+
+
+    if (document.getElementsByName('input91')[0]  !== undefined ) {
+
+        if ( document.getElementsByName('input90')[0].value == '2'){
+            document.getElementsByName('input91')[0].value = 0 ;alert("A");
+             } else if ( document.getElementsByName('input90')[0].value ==  '3'){ 
+                 document.getElementsByName('input91')[0].value = document.getElementsByName('hyojiFlg')[0].value;
+             } else if ( document.getElementsByName('input90')[0].value ==  '5'){ 
+                      document.getElementsByName('input91')[0].value = vValue ; alert("C");   
+        } else {
+            document.getElementsByName('input91')[0].value = '' ;
+        } 
+    } 
+   afSetData(vValue, vIndex) ;
 }
 
 //◆◆◆入力値データチェック◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆
