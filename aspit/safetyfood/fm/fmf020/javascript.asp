@@ -10,6 +10,7 @@
 '*				  : 2014/05/08 Rev 14.4.24 食の安心１次対応 (DB項目追加他) by 鶴田
 '*				  : 2014/06/26 Rev 14.6.19 食の安心２次対応  by 鶴田
 '*                : Rev 16.3.2  全角チェックの不具合修正（"´¨±×÷°§¶"を2バイトとして数えるように修正） by 森川
+'*                : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
 '************************************************************************
 %>
 
@@ -1049,6 +1050,7 @@ function setGensankokuCD(Index, Name, Renban)
 	}
 }
 
+
 //読込みボタン押下時（未完了）
 function afReadWKData(Index)
 {
@@ -1169,6 +1171,25 @@ function aflimitChars(target,maxlength)
 function afSetData(xValue, xIndex)
 {
 	document.frmMeisai.hidCtgryData[xIndex].value = xValue
+}
+
+
+    
+//消費税率
+function setZeiritsu(vValue, vIndex)
+{
+    if (document.getElementsByName('input91')[0]  !== undefined ) {
+        if ( document.getElementsByName('input90')[0].value == '2'){
+            document.getElementsByName('input91')[0].value = 0 ;
+        } else if ( document.getElementsByName('input90')[0].value ==  '3'){ 
+            document.getElementsByName('input91')[0].value = document.getElementsByName('hidHyoujyunzeiritsu')[0].value;
+        } else if ( document.getElementsByName('input90')[0].value ==  '5'){ 
+            document.getElementsByName('input91')[0].value = document.getElementsByName('hidKeigenzeiritsu')[0].value ;  
+        } else {
+            document.getElementsByName('input91')[0].value = '' ;
+        } 
+    } 
+   afSetData(vValue, vIndex) ;
 }
 
 //◆◆◆入力値データチェック◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆
@@ -1445,6 +1466,62 @@ function afInputChkHozon(HyojiFlg, Flg, Kubun)
 		//桁数ﾁｪｯｸ
 		if (document.frmMeisai.hidKetasu[apIdx].value>=1) {
 			if (cfChkLength(document.frmMeisai.hidCtgryData[apIdx],document.frmMeisai.hidKetasu[apIdx].value,document.frmMeisai.hidCtgryName[apIdx].value,document.frmMeisai.hidCtgryInputName[apIdx].value)==false){return false;}
+		}
+	    //小数点以下がある場合
+		if (document.frmMeisai.hidJavascript[apIdx].value!='') {
+		    if (document.frmMeisai.hidCtgryData[apIdx].value != ''){
+		        if (document.frmMeisai.hidJavascript[apIdx].value=='asKirisute') {
+		            mathData = document.frmMeisai.hidCtgryData[apIdx].value;
+		            length= mathData.indexOf(".");
+
+		            // 該当がある場合、アラートメッセージを出力する
+		            // 小数点以下がある場合
+		            if(length != -1 && mathData.substring(length).length > 0){
+		                alert(document.frmMeisai.hidCtgryName[apIdx].value + " : 小数点以下は切り捨てられます。");
+		            }					
+		            asKirisute1(document.frmMeisai.hidCtgryData[apIdx])
+		        }
+		        if (document.frmMeisai.hidJavascript[apIdx].value=='asKirisute2') {
+			
+		            // 該当がある場合、アラートメッセージを出力する
+		            // 小数点以下がある場合
+		            mathData = document.frmMeisai.hidCtgryData[apIdx].value;
+		            length= mathData.indexOf(".");
+
+		            if(length != -1 && mathData.substring(length).length > 3){
+		                alert(document.frmMeisai.hidCtgryName[apIdx].value + " : 小数点第2位以下は切り捨てられます。");
+		            }
+			
+		            asKirisute2(document.frmMeisai.hidCtgryData[apIdx])
+		        }
+		        if (document.frmMeisai.hidJavascript[apIdx].value=='asKirisute3') {
+			
+		            // 該当がある場合、アラートメッセージを出力する
+		            // 小数点以下がある場合
+		            mathData = document.frmMeisai.hidCtgryData[apIdx].value;
+		            length= mathData.indexOf(".");
+
+		            if(length != -1 && mathData.substring(length).length > 4){
+		                alert(document.frmMeisai.hidCtgryName[apIdx].value + " : 小数点第3位以下は切り捨てられます。");
+		            }
+			
+		            asKirisute3(document.frmMeisai.hidCtgryData[apIdx])
+		        }
+		        if (document.frmMeisai.hidJavascript[apIdx].value=='asKirisute4') {
+					
+		            // 該当がある場合、アラートメッセージを出力する
+		            // 小数点以下がある場合
+		            mathData = document.frmMeisai.hidCtgryData[apIdx].value;
+		            length= mathData.indexOf(".");
+
+		            if(length != -1 && mathData.substring(length).length > 5){
+		                alert(document.frmMeisai.hidCtgryName[apIdx].value + " : 小数点第4位以下は切り捨てられます。");
+		            }
+			
+		            asKirisute4(document.frmMeisai.hidCtgryData[apIdx])
+		        }
+		    }
+			
 		}
 		apIdx++;
 	}

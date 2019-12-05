@@ -87,6 +87,7 @@ function afGetInputType(ByVal MstCD, ByVal Renban, ByVal Index, ByVal Index2, By
 '*  更新履歴  : 2008/11/20 Rev 8.11.20 新規作成  by 土井
 '*			  : 2014/06/26 Rev 14.6.19 食の安心２次対応  by 鶴田
 '*            : Rev19.1.25 No.18_058 食の安心の改善要件(s-902)ﾏｽﾀｺｰﾄﾞﾘｽﾄのｺｰﾄﾞ値に*が含まれる場合のｾﾚｸﾄﾎﾞｯｸｽの表示順修正 by 酒匂
+'*            : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
 '************************************************************************
 Dim xIdx
 Dim xSql		'SQL
@@ -277,9 +278,16 @@ Dim xLinkNo
 					end select
 				end select
 			end if
-
+            '消費税区分を判別して消費税率を表示
+            select case Renban
+			case 90
+			xInputType = xInputType & "<select size=1 id=select1 name=" & xName & xDisabled & strValue & _
+										" onchange='setZeiritsu(this.value," & Index & ");'>"
+            '消費税率以外の表示
+		    case else
 			xInputType = xInputType & "<select size=1 id=select1 name=" & xName & xDisabled & strValue & _
 										" onblur='afSetData(this.value," & Index & ");' onfocus='afSetData(this.value," & Index & ");'>"
+	        end select
 			'必須でない場合Null行追加
 			if cint(xstrCtgryData(1,0))<>1 then
 				xInputType = xInputType & "<option></option>"
@@ -359,6 +367,7 @@ Dim xLinkNo
 		end select		
 	end if
 
+	
 	xADDIU = 0
 	if Request("hidAddIUCode")<>"" then
 		xADDIU = 1
