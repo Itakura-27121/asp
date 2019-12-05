@@ -1,16 +1,16 @@
 ##############################
 #                            #
-#  ASPŒü‚¯ƒtƒHƒ‹ƒ_           #
+#  ASPå‘ã‘ãƒ•ã‚©ãƒ«ãƒ€           #
 #                            #
 ##############################
 
-# /urlcheck/urlcheck.asp ‚ğŠÇ—ŠO‚Æ‚·‚éBurlcheck-default.asp ‚ğƒRƒs[‚µ‚Äì‚é‚±‚ÆB
+# /urlcheck/urlcheck.asp ã‚’ç®¡ç†å¤–ã¨ã™ã‚‹ã€‚urlcheck-default.asp ã‚’ã‚³ãƒ”ãƒ¼ã—ã¦ä½œã‚‹ã“ã¨ã€‚
 /urlcheck/urlcheck.asp
 
-# /aspit/food/common/config.asp ‚ğŠÇ—ŠO‚Æ‚·‚éBconfig-default.asp ‚ğƒRƒs[‚µ‚Äì‚é‚±‚ÆB
+# /aspit/food/common/config.asp ã‚’ç®¡ç†å¤–ã¨ã™ã‚‹ã€‚config-default.asp ã‚’ã‚³ãƒ”ãƒ¼ã—ã¦ä½œã‚‹ã“ã¨ã€‚
 /aspit/food/common/config.asp
 
-# /aspit/food/common_t/help/ ”z‰º‚Ìƒwƒ‹ƒvƒtƒ@ƒCƒ‹”z’u—pƒtƒHƒ‹ƒ_‚ğƒo[ƒWƒ‡ƒ“ŠÇ—ŠO‚Æ‚·‚é
+# /aspit/food/common_t/help/ é…ä¸‹ã®ãƒ˜ãƒ«ãƒ—ãƒ•ã‚¡ã‚¤ãƒ«é…ç½®ç”¨ãƒ•ã‚©ãƒ«ãƒ€ã‚’ãƒãƒ¼ã‚¸ãƒ§ãƒ³ç®¡ç†å¤–ã¨ã™ã‚‹
 /aspit/food/common_t/help/sf
 /aspit/food/common_t/help/ta
 /aspit/food/common_t/help/tb
@@ -28,19 +28,25 @@
 /aspit/food/common_t/help/tu
 /aspit/food/common_t/help/tz
 
-# /aspit/food/common_t/help/pos_mapping ”z‰º‚ÌEXCELƒtƒ@ƒCƒ‹‚ğƒo[ƒWƒ‡ƒ“ŠÇ—ŠO‚Æ‚·‚é
+# /aspit/food/common_t/help/pos_mapping é…ä¸‹ã®EXCELãƒ•ã‚¡ã‚¤ãƒ«ã‚’ãƒãƒ¼ã‚¸ãƒ§ãƒ³ç®¡ç†å¤–ã¨ã™ã‚‹
 /aspit/food/common_t/help/pos_mapping/*.xls
 
 
-# /aspit/tmpfile ”z‰º‚ÍŠî–{“I‚ÉŠÇ—ŠO
+# /aspit/tmpfile é…ä¸‹ã¯åŸºæœ¬çš„ã«ç®¡ç†å¤–
 /aspit/tmpfile/*
 !/aspit/tmpfile/.gitkeep
 
-# /aspit/food/rdf ”z‰º‚ÍŠî–{“I‚ÉŠÇ—ŠO
+# /aspit/food/rdf é…ä¸‹ã¯åŸºæœ¬çš„ã«ç®¡ç†å¤–
 /aspit/food/rdf/*
 !/aspit/food/rdf/.gitkeep
 
-#*.logA*.tmpA*.vbwA.tfignoreAThumbs.db ‚ÍŠÇ—ŠO
+# /aspit/food/ã‚µãƒ³ãƒ—ãƒ«ã€/aspit/food/ãƒ†ã‚¹ãƒˆã€/aspit/food/ãƒ¢ãƒƒã‚¯ã€/aspit/food/å…±é€šå‡¦ç†ãƒ†ã‚¹ãƒˆ é…ä¸‹ã¯ç®¡ç†å¤–
+/aspit/food/ã‚µãƒ³ãƒ—ãƒ«
+/aspit/food/ãƒ†ã‚¹ãƒˆ
+/aspit/food/ãƒ¢ãƒƒã‚¯
+/aspit/food/å…±é€šå‡¦ç†ãƒ†ã‚¹ãƒˆ
+
+#*.logã€*.tmpã€*.vbwã€.tfignoreã€Thumbs.db ã¯ç®¡ç†å¤–
 *.log
 *.tmp
 *.vbw
