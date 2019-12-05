@@ -10,6 +10,28 @@
 # /aspit/food/common/config.asp を管理外とする。config-default.asp をコピーして作ること。
 /aspit/food/common/config.asp
 
+# /aspit/food/common_t/help/ 配下のヘルプファイル配置用フォルダをバージョン管理外とする
+/aspit/food/common_t/help/sf
+/aspit/food/common_t/help/ta
+/aspit/food/common_t/help/tb
+/aspit/food/common_t/help/tc
+/aspit/food/common_t/help/te
+/aspit/food/common_t/help/tf
+/aspit/food/common_t/help/tg
+/aspit/food/common_t/help/th
+/aspit/food/common_t/help/ti
+/aspit/food/common_t/help/tj
+/aspit/food/common_t/help/tk
+/aspit/food/common_t/help/tm
+/aspit/food/common_t/help/tn
+/aspit/food/common_t/help/ts
+/aspit/food/common_t/help/tu
+/aspit/food/common_t/help/tz
+
+# /aspit/food/common_t/help/pos_mapping 配下のEXCELファイルをバージョン管理外とする
+/aspit/food/common_t/help/pos_mapping/*.xls
+
+
 # /aspit/tmpfile 配下は基本的に管理外
 /aspit/tmpfile/*
 !/aspit/tmpfile/.gitkeep
