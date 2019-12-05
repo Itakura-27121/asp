@@ -13,7 +13,7 @@ sub asEditHTML()
 '*		      : 2010/12/07 Rev 10.12.7 ﾒｰｶｰなりすまし仕入先ﾛｸﾞｲﾝ時閲覧バグ修正 by M.Iiduka
 '*			  : 2014/05/08 Rev 14.5.8  食の安心１次対応 (DB項目追加他) by 鶴田
 '*			  : 2014/09/11 Rev 14.9.11 食の安心３次対応 (常時表示項目を非公開にしたときﾚｲｱｳﾄが崩れるﾊﾞｸﾞ修正) by 西野
-'*            : Rev 19.12.3  No.19_035  ios12,android9対応(s-978) by 川浪
+'*            : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
 '************************************************************************
 Dim xIdx		'ｶｳﾝﾀ
 Dim xIdx2
@@ -559,7 +559,7 @@ end if
 	<input type="hidden" name="hidKanrenUserID" value=<%=agKanrenUserID%>>
 	<input type="hidden" name="hidTblFlg" value=<%=agblTblFlg%>>
 	<input type="hidden" name="hidFdbFlg" value=<%=agFdbFlg%>>
-	<input type="hidden" name="hidShinzeiritsu" value="<%=Request("hidShinzeiritsu")%>">
+	<input type="hidden" name="hidHyoujyunzeiritsu" value="<%=Request("hidHyoujyunzeiritsu")%>">
 	<input type="hidden" name="hidKeigenzeiritsu" value="<%=Request("hidKeigenzeiritsu")%>">
 	<%if agstrWkTble = "M_FDB商品情報_商品基本他" or agstrWkTble = "WM_FDB商品情報_商品基本他" then%>
 	<input type="hidden" name="hidTransferMakerName" value="<%=agstrTransferMakerName%>">
@@ -595,7 +595,7 @@ sub asGazoEditHTML()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2008/11/20 Rev 8.11.20 新規作成  by 土井
-'*            : Rev 19.12.3  No.19_035  ios12,android9対応(s-978) by 川浪
+'*            : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
 '************************************************************************
 Dim xIdx		'ｶｳﾝﾀ
 Dim xIdx2
@@ -713,7 +713,7 @@ Dim xRecCnt		'表示項目数
 	<input type="hidden" name="hidTransferFlg" value=<%=Request("hidTransferFlg")%>>
 	<input type="hidden" name="hidKanrenUserID" value=<%=agKanrenUserID%>>
 	<input type="hidden" name="hidTblFlg" value=<%=agblTblFlg%>>
-	<input type="hidden" name="hidShinzeiritsu" value="<%=Request("hidShinzeiritsu")%>">
+	<input type="hidden" name="hidHyoujyunzeiritsu" value="<%=Request("hidHyoujyunzeiritsu")%>">
 	<input type="hidden" name="hidKeigenzeiritsu" value="<%=Request("hidKeigenzeiritsu")%>">
 	<input type="hidden" name="hidFdbFlg" value=<%=Request("hidFdbFlg")%>>
 	<input type="hidden" name="hidTransferMakerName" value="<%=Request("hidTransferMakerName")%>">
@@ -749,7 +749,7 @@ sub asHozonEditHTML(ByVal apstrNoData)
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2010/07/07 Rev 10.6.29 新規作成  by M.Iiduka
-'*            : Rev 19.12.3  No.19_035  ios12,android9対応(s-978) by 川浪
+'*            : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
 '************************************************************************
 Dim xIdx
 %>
@@ -814,7 +814,7 @@ Dim xIdx
 	<input type="hidden" name="hidTransferFlg" value=<%=Request("hidTransferFlg")%>>
 	<input type="hidden" name="hidKanrenUserID" value=<%=agKanrenUserID%>>
 	<input type="hidden" name="hidTblFlg" value=<%=agblTblFlg%>>
-	<input type="hidden" name="hidShinzeiritsu" value="<%=Request("hidShinzeiritsu")%>">
+	<input type="hidden" name="hidHyoujyunzeiritsu" value="<%=Request("hidHyoujyunzeiritsu")%>">
 	<input type="hidden" name="hidKeigenzeiritsu" value="<%=Request("hidKeigenzeiritsu")%>">
 	<input type="hidden" name="hidFdbFlg" value=<%=Request("hidFdbFlg")%>>
 	<input type="hidden" name="hidTransferMakerName" value="<%=Request("hidTransferMakerName")%>">
@@ -843,7 +843,7 @@ sub asGazoMeisaiHTML()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2008/11/20 Rev 8.11.20 新規作成  by 土井
-'*            : Rev 19.12.3  No.19_035  ios12,android9対応(s-978) by 川浪
+'*            : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
 '************************************************************************
 Dim xIdx		'ｶｳﾝﾀ
 Dim xIdx2
@@ -1064,7 +1064,7 @@ end select
 	<input type="hidden" name="hidTransferFlg" value=<%=Request("hidTransferFlg")%>>
 	<input type="hidden" name="hidKanrenUserID" value=<%=agKanrenUserID%>>
 	<input type="hidden" name="hidTblFlg" value=<%=agblTblFlg%>>
-	<input type="hidden" name="hidShinzeiritsu" value="<%=Request("hidShinzeiritsu")%>">
+	<input type="hidden" name="hidHyoujyunzeiritsu" value="<%=Request("hidHyoujyunzeiritsu")%>">
 	<input type="hidden" name="hidKeigenzeiritsu" value="<%=Request("hidKeigenzeiritsu")%>">
 	<input type="hidden" name="hidFdbFlg" value=<%=Request("hidFdbFlg")%>>
 	<input type="hidden" name="hidTransferMakerName" value="<%=Request("hidTransferMakerName")%>">
@@ -1099,7 +1099,7 @@ sub asEditHTMLWork()
 '*  備考　　　:
 '*  更新履歴　: 2008/11/20 Rev 8.11.20 新規作成  by 土井
 '*			  : 2010/06/29 Rev 10.6.29 食の安心改善対応（一時保存、複写機能他） by M.Iiduka
-'*            : Rev 19.12.3  No.19_035  ios12,android9対応(s-978) by 川浪
+'*            : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
 '************************************************************************
 Dim xIdx
 Dim xJmpFlg
@@ -1292,7 +1292,7 @@ end if
 	<input type="hidden" name="hidTransferFlg" value=<%=Request("hidTransferFlg")%>>
 	<input type="hidden" name="hidKanrenUserID" value=<%=agKanrenUserID%>>
 	<input type="hidden" name="hidTblFlg" value=<%=agblTblFlg%>>
-	<input type="hidden" name="hidShinzeiritsu" value="<%=Request("hidShinzeiritsu")%>">
+	<input type="hidden" name="hidHyoujyunzeiritsu" value="<%=Request("hidHyoujyunzeiritsu")%>">
 	<input type="hidden" name="hidKeigenzeiritsu" value="<%=Request("hidKeigenzeiritsu")%>">
 	<input type="hidden" name="hidFdbFlg" value=<%=Request("hidFdbFlg")%>>
 	<input type="hidden" name="hidTransferMakerName" value="<%=Request("hidTransferMakerName")%>">
@@ -1347,7 +1347,7 @@ Sub asDisplayMsg(apintMsgCd)
 '*  備考　　　:
 '*  更新履歴　: 2008/11/20  新規作成  by 土井
 '*			  : 2010/06/29 Rev 10.6.29 食の安心改善対応（一時保存、複写機能他） by M.Iiduka
-'*            : Rev 19.12.3  No.19_035  ios12,android9対応(s-978) by 川浪
+'*            : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
 '************************************************************************
 Dim apstrMsg	'ﾒｯｾｰｼﾞ
 
@@ -1474,7 +1474,7 @@ Dim apstrMsg	'ﾒｯｾｰｼﾞ
 	<input type="hidden" name="hidTransferFlg" value=<%=Request("hidTransferFlg")%>>
 	<input type="hidden" name="hidKanrenUserID" value=<%=agKanrenUserID%>>
 	<input type="hidden" name="hidTblFlg" value=<%=agblTblFlg%>>
-	<input type="hidden" name="hidShinzeiritsu" value="<%=Request("hidShinzeiritsu")%>">
+	<input type="hidden" name="hidHyoujyunzeiritsu" value="<%=Request("hidHyoujyunzeiritsu")%>">
 	<input type="hidden" name="hidKeigenzeiritsu" value="<%=Request("hidKeigenzeiritsu")%>">
 	<input type="hidden" name="hidFdbFlg" value=<%=Request("hidFdbFlg")%>>
 	<input type="hidden" name="hidTransferMakerName" value="<%=agstrTransferMakerName%>">

@@ -12,7 +12,7 @@
 '*					: 2010/08/23 Rev 10.8.23 食の安心改善対応（食材マスタ遷移機能追加他） by M.Iiduka
 '*					: 2014/06/30 Rev 14.6.19 食の安心２次対応  by 鶴田
 '*                  : Rev 19.2.13 No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) ASP画面遷移を一部PHP新画面へ切替 by 藤本
-'*                  : Rev 19.12.3  No.19_035  ios12,android9対応(s-978) by 川浪
+'*                  : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
 '************************************************************************
 %>
 <%
@@ -34,7 +34,7 @@ function asGetHattyuuFlg()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2014/06/30  新規作成  鶴田
-'*            : Rev 19.12.3  No.19_035  ios12,android9対応(s-978) by 川浪
+'*            : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
 '************************************************************************
 Dim xSql
 Dim xTemp
@@ -457,7 +457,7 @@ Const INSERT_WITH_FDB = "11"
 	Dim agstrWkTime			'作成日時
 	Dim agJishaKubun		'自社登録商品区分
 	Dim agTransferFlg    	'遷移先ﾌﾗｸﾞ
-	Dim apHyoujyunzeiritsu  '消費税率
+	Dim apHyoujyunzeiritsu  '標準税率
 	Dim apKeigenzeiritsu    '軽減税率
 	
 	if cfConnectDatabase = false then	'DB接続
@@ -492,7 +492,7 @@ function asGetZeiritsu()
 '*  引数　　　: なし
 '*  戻り値　　: 無し
 '*  備考　　　:
-'*  更新履歴  : Rev 19.12.3  No.19_035  ios12,android9対応(s-978) by 川浪
+'*  更新履歴  : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
 '************************************************************************
 Dim xSql
 Dim xTemp
@@ -511,7 +511,7 @@ Dim xData()
 		call asDisplayMsg(99)
 		exit function
 	case SQL_SUCCESS
-		apHyoujyunzeiritsu = xData(0,0)  '消費税率
+		apHyoujyunzeiritsu = xData(0,0)  '標準税率
 		apKeigenzeiritsu   = xData(1,0)  '軽減税率
 	end select
 		
@@ -531,7 +531,7 @@ function asGetTransferFlg()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2010/08/23  新規作成  by M.Iiduka
-'*            : Rev 19.12.3  No.19_035  ios12,android9対応(s-978) by 川浪
+'*            : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
 '************************************************************************
 Dim xSql
 Dim xTemp
@@ -700,7 +700,7 @@ end function
 	<input type="hidden" name="hidflgSecretKak" value="<%=Request("hidflgSecretKak")%>">
 	<input type="hidden" name="hidTmpReadFlg" value="0"> <%'1:添付読込ﾃﾞｰﾀ%>
 	<input type="hidden" name="hidTransferFlg" value="<%=agTransferFlg%>">
-	<input type="hidden" name="hidShinzeiritsu" value="<%=apHyoujyunzeiritsu%>">
+	<input type="hidden" name="hidHyoujyunzeiritsu" value="<%=apHyoujyunzeiritsu%>">
 	<input type="hidden" name="hidKeigenzeiritsu" value="<%=apKeigenzeiritsu%>">
 	</table>
 </form>

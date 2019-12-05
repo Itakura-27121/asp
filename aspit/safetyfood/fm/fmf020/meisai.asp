@@ -24,7 +24,7 @@
 '*				  : 2010/08/23 Rev 10.8.23 食の安心改善対応（食材マスタ遷移機能追加他） by M.Iiduka
 '*				  : 2014/05/08 Rev 14.4.24 食の安心１次対応 (DB項目追加他) by 鶴田
 '*				  : 2014/06/18 Rev 14.4.24 食の安心１次不具合対応 by 鶴田
-'*                : Rev 19.12.3  No.19_035  ios12,android9対応(s-978) by 川浪
+'*                : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
 '************************************************************************
 %>
 <html>
@@ -102,7 +102,7 @@ history.forward();
 	agintErrFlg = 0
 	agstrWarnPopup = 0
 	
-    apHyoujyunzeiritsu    = Request("hidShinzeiritsu")
+    apHyoujyunzeiritsu    = Request("hidHyoujyunzeiritsu")
     apKeigenzeiritsu  = Request("hidKeigenzeiritsu")    
 
 	agKosin = Request("Kosin")
