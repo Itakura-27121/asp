@@ -206,17 +206,17 @@ Sub asCreateHtml_MeisaiSearch_Result_smartp()
 %>
 <div style="color: blue; margin: 5px 0px; width: 100%; font-size: 10pt">
     <div class="clearfix">
-        <span class="right forLinkText" onclick="cfShowDescription(this, 'TGF200_TanaKingakuTotal_smartphone')">
+        <span class="right forLinkText" onclick="asShowDescription(this, 'TGF200_TanaKingakuTotal_smartphone')">
             <% cwStr(cfIIf(apblnIsEndDate, "ëOåéññíIâµì˙", "ëOâÒíIâµì˙")) %>ÅF<span id="idTextZenTanaDate_YMDW"><% cwStr(xstrZenTanaoroshiDateText) %></span>
         </span>
     </div>
     <div class="clearfix">
-        <span class="right forLinkText" onclick="cfShowDescription(this, 'TGF200_TanaKingakuTotal_smartphone')">
+        <span class="right forLinkText" onclick="asShowDescription(this, 'TGF200_TanaKingakuTotal_smartphone')">
             <% cwStr(cfIIf(apblnIsEndDate, "ëOåéññíIâµã‡äz", "ëOâÒíIâµã‡äz")) %>ÅF<span id="idTextZenTanaKingaku"><% awFormatKingaku(apcurZenTanaKingakuText) %></span>â~
         </span>
     </div>
     <div class="clearfix">
-        <span class="right forLinkText" onclick="cfShowDescription(this, 'TGF200_TanaKingakuTotal_smartphone')">
+        <span class="right forLinkText" onclick="asShowDescription(this, 'TGF200_TanaKingakuTotal_smartphone')">
             ç°âÒíIâµã‡äzÅF<span id="idTextKonTanaKingaku"><% awFormatKingaku(apcurKonTanaKingakuText) %></span>â~
         </span>
     </div>

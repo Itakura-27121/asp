@@ -43,7 +43,7 @@ Sub asInitialize_Download()
 	
 	' バッチ処理EXEを実行
 	xExe = ""
-	xExe = xExe & SERVER_EXEPATH & "TGP470.exe"
+	xExe = xExe & SERVER_EXEPATH & "BATCH\TGP470\TGP470.exe"
 	xExe = xExe & " """ & "1" & """"
 	xExe = xExe & " """ & Right("00000000000000000000" & apstrSessionId,20) & apstrCreateDate & cfGetServerName() & """"
 
