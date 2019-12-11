@@ -5,6 +5,7 @@
 '*  機能概要　　　: ﾀﾞｳﾝﾛｰﾄﾞ用JavaScript
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 11.11.7 新規作成 by 高木
+'*                : Rev 19.11.28 No.26 会計連携ダウンロードタイムアウトエラーの改善（s-1011） by 松尾
 '************************************************************************
 %>
 
@@ -16,6 +17,7 @@ Sub asCreateDLJyokenJavascript()
 '*  備考　　　:
 '*  更新履歴　: Rev 11.11.7 新規作成 by 高木
 '*			  : Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*            : Rev 19.11.28 No.26 会計連携ダウンロードタイムアウトエラーの改善（s-1011） by 松尾
 '************************************************************************
 	
 	'エラー発生時はJavascriptを読み込まない
@@ -399,7 +401,19 @@ function afOnClickDownload() {
 			<% csDatecompare "frmJyoken.selStartY","frmJyoken.selStartM","frmJyoken.selStartD", _
 						     "frmJyoken.selEndY"  ,"frmJyoken.selEndM"  ,"frmJyoken.selEndD" %>
 		}
-	
+		// 範囲チェック(期間の指定範囲がxか月を超えている場合はエラー)
+		var xStartDate = new Date($("#idStartY").val() + '/' + $("#idStartM").val() + '/' + $("#idStartD").val());
+		var xEndDate = new Date($("#idEndY").val() + '/' + $("#idEndM").val() + '/' + $("#idEndD").val());
+		
+		xStartDate.setMonth(xStartDate.getMonth() + 1);
+		xStartDate.setDate(xStartDate.getDate() - 1);
+		
+		// チェックエラーの場合、メッセージを表示しフォーカスを当てる
+		if (xStartDate < xEndDate){
+			$("#idStartY").focus();
+			alert("日付の範囲指定は1カ月以内を設定してください。");
+			return false;
+		}
 	}
 	// 『DLファイル名』チェック(ファイル名に使用不可の文字は消す)
 	if (!csFuncChkSQL(frmJyoken.txtDlFileName)) {
