@@ -1881,6 +1881,28 @@ Dim xDataAfter()
 		call xDebugLog("crwcommon.asp","asShohinUpdate",2,Trim(xCtgryData(1)),Trim(xCtgryData(2)),Trim(xCtgryData(3)),xSql) '★★★デバッグログ
 		exit function
 	end if
+
+    '消費税率自動更新
+	'「消費税区分が」が「「非課税」0（ゼロ）」の場合、「0：（ゼロ）」「3」の場合、「標準税率」を自動セットします。
+	'「消費税区分が」が「5」の場合、「軽減税率」「その他」の場合、「空白」を自動セットします。
+	xSql = "UPDATE WM_FDB商品情報_価格他 "
+	xSql = xSql & " SET 消費税率 = "
+	xSql = xSql & " CASE WHEN 消費税区分 = 2 THEN '0' WHEN 消費税区分 =3  THEN '"& Request("hidHyoujyunzeiritsu") &"' WHEN 消費税区分 =5  THEN '"& Request("hidKeigenzeiritsu") &"' ELSE '' END "
+	xSql = xSql & " WHERE SESSIONID='" & Session.SessionID & "'"
+	xSql = xSql & " AND 作成日時='" & agstrWkTime & "'"
+	xSql = xSql & " AND 業者CD=" & agstrGyosyaCd
+	xSql = xSql & " AND メーカーコード='" & Trim(xCtgryData(1)) & "'"
+	xSql = xSql & " AND メーカープライベートコード='" & Trim(xCtgryData(2)) & "'"
+	xSql = xSql & " AND 共通商品コード='" & Trim(xCtgryData(3)) & "'"
+	call xDebugLog("crwcommon.asp","asShohinUpdate",3,Trim(xCtgryData(1)),Trim(xCtgryData(2)),Trim(xCtgryData(3)),xSql) '★★★デバッグログ
+	objConn.execute xSql
+	if err<>0 then
+		call csOutputLogTxt(err.number, "asShohinUpdate(crwcommon.asp):" & err.Description & "【SQL】" & xSql, "Error","fmf020")
+		call asDisplayMsg(99)
+		call xDebugLog("crwcommon.asp","asShohinUpdate",2,Trim(xCtgryData(1)),Trim(xCtgryData(2)),Trim(xCtgryData(3)),xSql) '★★★デバッグログ
+		exit function
+	end if
+
 	
 	'調理方法有無区分自動更新
 	'「揚げる」～「希釈」の調理方法の該当状況を自動セット
@@ -5366,7 +5388,7 @@ Dim xEiyoUpdF
 		end if
 	end if
 	if xJokenUpdF=1 then
-		xSql = "UPDATE WM_FDB商品情報_価格他 SET [納価・条件情報の更新日]='" & format(Now(),"yyyy/mm/dd") & "' "
+		xSql = "UPDATE WM_FDB商品情報_価格他 SET [消費税率]='"& Request("input91") &"' , [納価・条件情報の更新日]='" & format(Now(),"yyyy/mm/dd") & "' "
 		xSql = xSql & "WHERE 業者CD=" & agstrGyosyaCd
 		xSql = xSql & "AND メーカーコード='" & Request("wkMakerCd") & "' "
 		xSql = xSql & "AND メーカープライベートコード='" & Request("wkMakerPrvCd") & "' "
