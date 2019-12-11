@@ -1,4 +1,4 @@
-<!-- Rev 19.5.13 vbs_sql_tenposhokuzai.asp -->
+<!-- Rev 19.12.10 vbs_sql_tenposhokuzai.asp -->
 <%
 '************************************************************************
 '*  モジュール名    : 共通SQL関数(食材関連)
@@ -8,6 +8,7 @@
 '*  更新履歴        : Rev 17.10.4 新規作成 by 鈴木
 '*                  : Rev 18.9.18 【保守対応】タイムアウト対応(loop join制御追加 help-3135) by tamura
 '*                  : Rev 19.5.13  No.18_015 消費税率区分、新消費税区分、新消費税区分開始日の項目追加対応 by 松尾
+'*                  : Rev 19.12.10 保守対応・No56 PM_食材中間データ作成エラー時自動再作成・「asExecuteReCreateProcedure()」を追加 by 吉村
 '************************************************************************
 '************************************************************************
 ' 使い方(店舗使用食材)
@@ -1139,6 +1140,7 @@ End Class
 '*  戻り値      : True：成功、False：失敗
 '*  備考        : 
 '*  更新履歴    : Rev 17.10.4 新規作成 by 鈴木
+'*              : Rev 19.12.10 保守対応・No56 PM_食材中間データ作成エラー時自動再作成・「asExecuteReCreateProcedure()」を追加 by 吉村
 '************************************************************************
 Function afCreateTmpTenpoShiyoFood(ByVal vKigyoCd, ByVal vTenpoCd)
     Dim xerrCd
@@ -1181,6 +1183,8 @@ On Error Resume Next
         'プロシージャ実行エラー
         call csOutputLogTxt(err.number, "PM_食材中間データ作成(vbs_sql_tenposhokuzai.asp):" & err.Description, "Error", "vbs_sql_tenposhokuzai")
         Set xobjCommand = Nothing
+        '[PM_食材中間データ作成]を再作成
+        Call asExecuteReCreateProcedure()
         Exit Function
     End If
     If xerrCd <> 0 Then
@@ -1197,6 +1201,51 @@ On Error Resume Next
     afCreateTmpTenpoShiyoFood = True
 
 End Function
+
+'************************************************************************
+'*  関数名      : asExecuteReCreateProcedure()
+'*  機能概要    : [PM_食材中間データ作成]を再作成するプロシージャ[PM_食材中間データ作成_再作成]の実行処理。
+'*  引数        : 無し
+'*  備考        : この処理自体がエラー処理のため、エラー発生を無視する。
+'*  更新履歴    : Rev 19.12.10 保守対応・No56 PM_食材中間データ作成エラー時自動再作成・「asExecuteReCreateProcedure()」を追加 by 吉村
+'************************************************************************
+
+Sub asExecuteReCreateProcedure()
+    Dim xobjCommand
+    
+On Error Resume Next
+    
+    'オブジェクト生成
+    Set xobjCommand = Server.CreateObject("ADODB.Command")
+    
+    's_仕入伝票更新処理
+    With xobjCommand
+        'ｺﾈｸﾄ
+        Set .ActiveConnection = objConn
+        'TimeOut時間の設定
+        .CommandTimeout = SQL_TIMEOUT
+        'ｺﾏﾝﾄﾞﾀｲﾌﾟをｽﾄｱﾄﾞに設定
+        .CommandType = 4
+        'ｽﾄｱﾄﾞ名設定    
+        .CommandText = "PM_食材中間データ作成_再作成"
+        
+        'ﾊﾟﾗﾒｰﾀ設定
+        .Parameters.Append .CreateParameter("intError",3,4)
+        .Parameters.Append .CreateParameter("intType",3,1,,0)
+        
+        '実行
+        .Execute
+    End With
+    
+    '処理結果確認
+    If Err.number <> 0 Then
+        'プロシージャ実行エラー
+        call csOutputLogTxt(err.number, "PM_食材中間データ作成_再作成(vbs_sql_tenposhokuzai.asp):" & err.Description, "Error", "vbs_sql_tenposhokuzai")
+    End If
+    
+    'オブジェクト破棄
+    Set xobjCommand = Nothing
+End Sub
 
 '************************************************************************
 '*  クラス名  : Argument_KigyoGyotaiShokuzai
