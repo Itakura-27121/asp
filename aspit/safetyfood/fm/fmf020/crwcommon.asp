@@ -14,6 +14,7 @@ function afGetCatgoryTitle()
 '*  更新履歴　: 2008/11/20 Rev 8.11.20 新規作成  by 土井
 '*			  : 2014/05/08 Rev 14.4.24 食の安心１次対応 (DB項目追加他) by 鶴田
 '*			  : 2014/06/26 Rev 14.6.19 食の安心２次対応  by 鶴田
+'*            : Rev 19.12.11  No.19_036  食の安心改修(s-971) by 川浪
 '************************************************************************
 Dim xSql		'SQL
 Dim xResult		'検索結果
@@ -1418,6 +1419,7 @@ Function asShohinUpdate(ByVal apintCtgryCd)
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2008/11/20 Rev 8.11.20 新規作成  by 土井
+'*            : Rev 19.12.11  No.19_036  食の安心改修(s-971) by 川浪
 '************************************************************************
 Dim xSql
 Dim xTemp
@@ -1887,7 +1889,7 @@ Dim xDataAfter()
 	'「消費税区分が」が「5」の場合、「軽減税率」「その他」の場合、「空白」を自動セットします。
 	xSql = "UPDATE WM_FDB商品情報_価格他 "
 	xSql = xSql & " SET 消費税率 = "
-	xSql = xSql & " CASE WHEN 消費税区分 = 2 THEN '0' WHEN 消費税区分 =3  THEN '"& Request("hidHyoujyunzeiritsu") &"' WHEN 消費税区分 =5  THEN '"& Request("hidKeigenzeiritsu") &"' ELSE '' END "
+	xSql = xSql & " CASE WHEN 消費税区分 = 2 THEN '0' WHEN 消費税区分 =3  THEN '"& Request("hidHyoujyunzeiritsu") &"' WHEN 消費税区分 =5  THEN '"& Request("hidKeigenzeiritsu") &"' ELSE NULL END "
 	xSql = xSql & " WHERE SESSIONID='" & Session.SessionID & "'"
 	xSql = xSql & " AND 作成日時='" & agstrWkTime & "'"
 	xSql = xSql & " AND 業者CD=" & agstrGyosyaCd
@@ -5388,7 +5390,7 @@ Dim xEiyoUpdF
 		end if
 	end if
 	if xJokenUpdF=1 then
-		xSql = "UPDATE WM_FDB商品情報_価格他 SET [消費税率]='"& Request("input91") &"' , [納価・条件情報の更新日]='" & format(Now(),"yyyy/mm/dd") & "' "
+		xSql = "UPDATE WM_FDB商品情報_価格他 SET [納価・条件情報の更新日]='" & format(Now(),"yyyy/mm/dd") & "' "
 		xSql = xSql & "WHERE 業者CD=" & agstrGyosyaCd
 		xSql = xSql & "AND メーカーコード='" & Request("wkMakerCd") & "' "
 		xSql = xSql & "AND メーカープライベートコード='" & Request("wkMakerPrvCd") & "' "
