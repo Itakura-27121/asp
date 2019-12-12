@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 定数および、実質的に定数であるモジュールグローバル変数の宣言
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.16  No.15_021 生産管理(ベーカリー店舗内向け) 新規作成 by 末永
+'*              : Rev 19.12.5  No.44 生産管理データダウンロードで期間設定の改修  by 松尾
 '************************************************************************
 
 '【ポータルシステムID】
@@ -119,7 +120,7 @@ Const P_CON_MAX_CODE_MULTIPLE = 500
 '年最小値・最大値
 Dim P_CON_MIN_YEAR
 Dim P_CON_MAX_YEAR
-P_CON_MIN_YEAR = (Year(Now)-1)
+P_CON_MIN_YEAR = (Year(Now)-2)
 P_CON_MAX_YEAR = (Year(Now)+1)
 
 '【画像パス】
