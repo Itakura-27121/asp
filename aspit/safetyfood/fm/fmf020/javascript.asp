@@ -1338,7 +1338,7 @@ function afInputChk(HyojiFlg, Flg, Kubun)
 					mathData = document.frmMeisai.hidCtgryData[apIdx].value;
 					length= mathData.indexOf(".");
 
-					if(length != -1 && mathData.substring(length).length > 3){
+					if(length != -1 && mathData.substring(length).length > 2){
 						alert(document.frmMeisai.hidCtgryName[apIdx].value + " : 小数点第2位以下は切り捨てられます。");
 					}
 			
@@ -1351,7 +1351,7 @@ function afInputChk(HyojiFlg, Flg, Kubun)
 					mathData = document.frmMeisai.hidCtgryData[apIdx].value;
 					length= mathData.indexOf(".");
 
-					if(length != -1 && mathData.substring(length).length > 4){
+					if(length != -1 && mathData.substring(length).length > 3){
 						alert(document.frmMeisai.hidCtgryName[apIdx].value + " : 小数点第3位以下は切り捨てられます。");
 					}
 			
@@ -1364,7 +1364,7 @@ function afInputChk(HyojiFlg, Flg, Kubun)
 					mathData = document.frmMeisai.hidCtgryData[apIdx].value;
 					length= mathData.indexOf(".");
 
-					if(length != -1 && mathData.substring(length).length > 5){
+					if(length != -1 && mathData.substring(length).length > 4){
 						alert(document.frmMeisai.hidCtgryName[apIdx].value + " : 小数点第4位以下は切り捨てられます。");
 					}
 			
@@ -1488,7 +1488,7 @@ function afInputChkHozon(HyojiFlg, Flg, Kubun)
 		            mathData = document.frmMeisai.hidCtgryData[apIdx].value;
 		            length= mathData.indexOf(".");
 
-		            if(length != -1 && mathData.substring(length).length > 3){
+		            if(length != -1 && mathData.substring(length).length > 2){
 		                alert(document.frmMeisai.hidCtgryName[apIdx].value + " : 小数点第2位以下は切り捨てられます。");
 		            }
 			
@@ -1501,7 +1501,7 @@ function afInputChkHozon(HyojiFlg, Flg, Kubun)
 		            mathData = document.frmMeisai.hidCtgryData[apIdx].value;
 		            length= mathData.indexOf(".");
 
-		            if(length != -1 && mathData.substring(length).length > 4){
+		            if(length != -1 && mathData.substring(length).length > 3){
 		                alert(document.frmMeisai.hidCtgryName[apIdx].value + " : 小数点第3位以下は切り捨てられます。");
 		            }
 			
@@ -1514,7 +1514,7 @@ function afInputChkHozon(HyojiFlg, Flg, Kubun)
 		            mathData = document.frmMeisai.hidCtgryData[apIdx].value;
 		            length= mathData.indexOf(".");
 
-		            if(length != -1 && mathData.substring(length).length > 5){
+		            if(length != -1 && mathData.substring(length).length > 4){
 		                alert(document.frmMeisai.hidCtgryName[apIdx].value + " : 小数点第4位以下は切り捨てられます。");
 		            }
 			

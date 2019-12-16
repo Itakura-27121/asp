@@ -17,6 +17,7 @@
 '*              : 2010/06/29 Rev 10.6.29 食の安心改善対応（一時保存、複写機能他） by M.Iiduka
 '*              : Rev12.10.1 品質230対応にあわせて各所既存バグの修正 by 鈴木
 '*              : 2014/08/05 Rev 14.6.19 食の安心２次対応 で発覚した障害の対応 by 鶴田
+'*              : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 岩武
 '************************************************************************
 %>
 <html>
@@ -407,7 +408,7 @@ function afInputChk(xHyojiFlg)
 					mathData = parent.fraMeisai.document.frmMeisai.hidCtgryData[apIdx].value;
 					length= mathData.indexOf(".");
 
-					if(length != -1 && mathData.substring(length).length > 3){
+					if(length != -1 && mathData.substring(length).length > 2){
 						alert(parent.fraMeisai.document.frmMeisai.hidCtgryName[apIdx].value + " : 小数点第2位以下は切り捨てられます。");
 					}
 					asKirisute2(parent.fraMeisai.document.frmMeisai.hidCtgryData[apIdx])
@@ -418,7 +419,7 @@ function afInputChk(xHyojiFlg)
 					mathData = parent.fraMeisai.document.frmMeisai.hidCtgryData[apIdx].value;
 					length= mathData.indexOf(".");
 
-					if(length != -1 && mathData.substring(length).length > 4){
+					if(length != -1 && mathData.substring(length).length > 3){
 						alert(parent.fraMeisai.document.frmMeisai.hidCtgryName[apIdx].value + " : 小数点第3位以下は切り捨てられます。");
 					}
 					asKirisute3(parent.fraMeisai.document.frmMeisai.hidCtgryData[apIdx])
@@ -428,7 +429,7 @@ function afInputChk(xHyojiFlg)
 					mathData = parent.fraMeisai.document.frmMeisai.hidCtgryData[apIdx].value;
 					length= mathData.indexOf(".");
 
-					if(length != -1 && mathData.substring(length).length > 5){
+					if(length != -1 && mathData.substring(length).length > 4){
 						alert(parent.fraMeisai.document.frmMeisai.hidCtgryName[apIdx].value + " : 小数点第4位以下は切り捨てられます。");
 					}
 					asKirisute4(parent.fraMeisai.document.frmMeisai.hidCtgryData[apIdx])
