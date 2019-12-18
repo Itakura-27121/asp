@@ -1154,7 +1154,6 @@ On Error Resume Next
     'オブジェクト生成
 	Set xobjCommand = Server.CreateObject ("ADODB.Command")
 	
-	's_仕入伝票更新処理
 	With xobjCommand
 		'ｺﾈｸﾄ
 		Set .ActiveConnection = objConn
@@ -1183,6 +1182,10 @@ On Error Resume Next
         'プロシージャ実行エラー
         call csOutputLogTxt(err.number, "PM_食材中間データ作成(vbs_sql_tenposhokuzai.asp):" & err.Description, "Error", "vbs_sql_tenposhokuzai")
         Set xobjCommand = Nothing
+        
+        'DB接続を再接続
+        Call cfCloseDatabase
+        Call cfConnectDatabase
         '[PM_食材中間データ作成]を再作成
         Call asExecuteReCreateProcedure()
         Exit Function
@@ -1218,7 +1221,6 @@ On Error Resume Next
     'オブジェクト生成
     Set xobjCommand = Server.CreateObject("ADODB.Command")
     
-    's_仕入伝票更新処理
     With xobjCommand
         'ｺﾈｸﾄ
         Set .ActiveConnection = objConn
