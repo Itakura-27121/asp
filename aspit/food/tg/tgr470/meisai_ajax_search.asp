@@ -28,6 +28,7 @@
 '*              : Rev 17.4.18 回転数の桁数処理修正 by 末永 
 '*              : Rev 19.10.30 No.19_037 棚卸変換倍率の計算式変更(s-957) by 力久 
 '*              : Rev 19.11.19 No.19_035  ios12,android9対応(s-978) by 川浪
+'*              : Rev 19.12.23 No.66  【保守】棚卸分析比較表棚卸数表示不具合 by 力久 
 '************************************************************************
 
 
@@ -928,6 +929,7 @@ Function afMakeWk_Meisai(ByVal pKigyoCd, ByVal pTenpoCd, ByVal vstrKessanD, ByVa
 '*  更新履歴    : Rev 15.2.6   新在庫棚卸管理システム対応 新規作成 by 森川
 '*              : Rev 17.4.18  回転数の桁数処理修正 by 末永 
 '*              : Rev 19.10.30 No.19_037 棚卸変換倍率の計算式変更(s-957) by 力久 
+'*              : Rev 19.12.23 No.66  【保守】棚卸分析比較表棚卸数表示不具合 by 力久 
 '************************************************************************
 Dim xZenTanaYM		'前回棚卸日の年月
 Dim xKonTanaYM		'今回棚卸日の年月
@@ -1714,18 +1716,20 @@ Dim xObjArgument
 	If (apintTankaTani = 1) OR (apintTankaTani = 2 AND (aplngHacchuTaniUseKubun = 1 Or aplngCookTaniUseKubun = 1)) Then
 		'単価単位使用区分＝1:(単価単位使用) または 単価単位使用区分＝2:(棚卸単位優先) かつ 発注単位使用区分=1または調理単位使用区分=1
 	    xSql = xSql & ",ISNULL([G_棚卸F].棚卸数,0)     AS 棚卸数"
+	    xSql = xSql & ",ISNULL([G_棚卸F].棚卸金額,0)   AS 棚卸金額"
+	    xSql = xSql & " FROM [G_棚卸F] WITH(NOLOCK)"
     Else
 		'単価単位使用区分＝2:(棚卸単位優先)
 	    xSql = xSql & ",ISNULL([G_中間棚卸F].棚卸数,0) AS 棚卸数"
+	    xSql = xSql & ",ISNULL([G_棚卸F].棚卸金額,0)   AS 棚卸金額"
+	    xSql = xSql & " FROM [G_棚卸F] WITH(NOLOCK)"
+	    xSql = xSql & " INNER JOIN [G_中間棚卸F] WITH(NOLOCK)"
+        xSql = xSql & "    ON  [G_中間棚卸F].企業CD     = G_棚卸F.[企業CD] "
+        xSql = xSql & "    AND [G_中間棚卸F].店舗CD     = G_棚卸F.[店舗CD]  "
+        xSql = xSql & "    AND [G_中間棚卸F].部門CD     = G_棚卸F.[部門CD]  "
+        xSql = xSql & "    AND [G_中間棚卸F].年月日     = G_棚卸F.[年月日] "
+        xSql = xSql & "    AND [G_中間棚卸F].企業食材CD = G_棚卸F.[企業食材CD] "
     End If
-	xSql = xSql & ",ISNULL([G_棚卸F].棚卸金額,0)   AS 棚卸金額"
-	xSql = xSql & " FROM [G_棚卸F] WITH(NOLOCK)"
-	xSql = xSql & " INNER JOIN [G_中間棚卸F] WITH(NOLOCK)"
-    xSql = xSql & "    ON  [G_中間棚卸F].企業CD     = G_棚卸F.[企業CD] "
-    xSql = xSql & "    AND [G_中間棚卸F].店舗CD     = G_棚卸F.[店舗CD]  "
-    xSql = xSql & "    AND [G_中間棚卸F].部門CD     = G_棚卸F.[部門CD]  "
-    xSql = xSql & "    AND [G_中間棚卸F].年月日     = G_棚卸F.[年月日] "
-    xSql = xSql & "    AND [G_中間棚卸F].企業食材CD = G_棚卸F.[企業食材CD] "
 	xSql = xSql & " WHERE [G_棚卸F].年月日 = ? "	'前回棚卸日
 	Call xParameterList.AddVarchar(apstrZenTanaDate, 10)
 	xSql = xSql & ") AS TMP_前回棚卸"
