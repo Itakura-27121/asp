@@ -1750,18 +1750,20 @@ Dim xObjArgument
 	If (apintTankaTani = 1) OR (apintTankaTani = 2 AND (aplngHacchuTaniUseKubun = 1 Or aplngCookTaniUseKubun = 1)) Then
 		'’P‰¿’PˆÊŽg—p‹æ•ª1:(’P‰¿’PˆÊŽg—p) ‚Ü‚½‚Í ’P‰¿’PˆÊŽg—p‹æ•ª2:(’I‰µ’PˆÊ—Dæ) ‚©‚Â ”­’’PˆÊŽg—p‹æ•ª=1‚Ü‚½‚Í’²—’PˆÊŽg—p‹æ•ª=1
 	    xSql = xSql & ",ISNULL([G_’I‰µF].’I‰µ”,0)     AS ’I‰µ”"
+	    xSql = xSql & ",ISNULL([G_’I‰µF].’I‰µ‹àŠz,0)   AS ’I‰µ‹àŠz"
+	    xSql = xSql & " FROM G_’I‰µF WITH(NOLOCK)"
     Else
 		'’P‰¿’PˆÊŽg—p‹æ•ª2:(’I‰µ’PˆÊ—Dæ)
 	    xSql = xSql & ",ISNULL([G_’†ŠÔ’I‰µF].’I‰µ”,0) AS ’I‰µ”"
+	    xSql = xSql & ",ISNULL([G_’I‰µF].’I‰µ‹àŠz,0)   AS ’I‰µ‹àŠz"
+	    xSql = xSql & " FROM G_’I‰µF WITH(NOLOCK)"
+	    xSql = xSql & " INNER JOIN [G_’†ŠÔ’I‰µF] WITH(NOLOCK)"
+        xSql = xSql & "    ON  [G_’†ŠÔ’I‰µF].Šé‹ÆCD     = G_’I‰µF.[Šé‹ÆCD] "
+        xSql = xSql & "    AND [G_’†ŠÔ’I‰µF].“X•ÜCD     = G_’I‰µF.[“X•ÜCD]  "
+        xSql = xSql & "    AND [G_’†ŠÔ’I‰µF].•”–åCD     = G_’I‰µF.[•”–åCD]  "
+        xSql = xSql & "    AND [G_’†ŠÔ’I‰µF].”NŒŽ“ú     = G_’I‰µF.[”NŒŽ“ú] "
+        xSql = xSql & "    AND [G_’†ŠÔ’I‰µF].Šé‹ÆHÞCD = G_’I‰µF.[Šé‹ÆHÞCD] "
     End If
-	xSql = xSql & ",ISNULL([G_’I‰µF].’I‰µ‹àŠz,0)   AS ’I‰µ‹àŠz"
-	xSql = xSql & " FROM G_’I‰µF WITH(NOLOCK)"
-	xSql = xSql & " INNER JOIN [G_’†ŠÔ’I‰µF] WITH(NOLOCK)"
-    xSql = xSql & "    ON  [G_’†ŠÔ’I‰µF].Šé‹ÆCD     = G_’I‰µF.[Šé‹ÆCD] "
-    xSql = xSql & "    AND [G_’†ŠÔ’I‰µF].“X•ÜCD     = G_’I‰µF.[“X•ÜCD]  "
-    xSql = xSql & "    AND [G_’†ŠÔ’I‰µF].•”–åCD     = G_’I‰µF.[•”–åCD]  "
-    xSql = xSql & "    AND [G_’†ŠÔ’I‰µF].”NŒŽ“ú     = G_’I‰µF.[”NŒŽ“ú] "
-    xSql = xSql & "    AND [G_’†ŠÔ’I‰µF].Šé‹ÆHÞCD = G_’I‰µF.[Šé‹ÆHÞCD] "
 	xSql = xSql & " WHERE [G_’I‰µF].”NŒŽ“ú = ? "	'¡‰ñ’I‰µ“ú
 	Call xParameterList.AddVarchar(apstrKonTanaDate, 10)
 	xSql = xSql & ") AS TMP_¡‰ñ’I‰µ"
