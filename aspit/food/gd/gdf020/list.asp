@@ -31,6 +31,7 @@
 '*                  : Rev 17.3.30 請求モジュール名称変更に伴う、WEB請求お知らせメールの文言変更 by 末永
 '*                  : Rev 19.1.4  【保守対応】WEB請求お知らせメールの文言変更 by tamura
 '*                  : Rev 19.4.5 【保守対応】請求処理済正常化対応 by tamura
+'*                  : No.76　　　【保守】請求処理操作ログ追加 by 西野
 '************************************************************************
 %>
 
@@ -138,6 +139,7 @@ Sub Main()
 '*  更新履歴　　: 2004/12/22 Ver 001 版数を001とする  by 山村
 '*              : 2009/05/08 Rev 9.5.8 請求先にメーカーを追加 by 鈴木
 '*              : 2011/05/16 Rev 11.5.16 表示条件に「振込」追加、WEB発行確定時のﾒｰﾙ送信処理追加　by 高木
+'*            　: No.76　　　【保守】請求処理操作ログ追加 by 西野
 '************************************************************************
 	Dim wshShell
 	Dim xSql
@@ -215,6 +217,7 @@ Sub Main()
 			xSql = xSql & " WHERE SESSIONID = '" & Session.SessionID & "'"
 			xSql = xSql & "   AND 作成日時 = '" & apWkTime & "'"
 			xSql = xSql & "   AND 処理対象ﾌﾗｸﾞ = 1"
+            Call csOutputLogTxt("【請求締EXE起動前　処理対象の更新】Main(),  xSql, "Error", "gdf020")
 			objConn.execute xSql
 			If Err<>0 Then
 				'エラー
@@ -282,6 +285,7 @@ Function afUpdData()
 '*  更新履歴　: 2004/12/22 Ver 001 版数を001とする  by 山村
 '*            : 2009/05/08 Rev 9.5.8 請求先が仕入先の場合、前月再集計チェックを追加 by 鈴木
 '*            : 2014/07/15 Rev 14.7.15 ﾍﾟｰｼﾞ遷移した際、Web発行ﾌﾗｸﾞのﾁｪｯｸﾎﾞｯｸｽが全行に表示されるバグ修正 by 酒匂
+'*            : No.76　　　【保守】請求処理操作ログ追加 by 西野
 '************************************************************************
 	Dim xSql
 	Dim xOutCnt
@@ -295,6 +299,8 @@ Function afUpdData()
 On Error Resume Next
 	
 	afUpdData = False
+
+    Call  csOutputLogTxt("【処理対象ﾃﾞｰﾀの更新】afUpdData()：チェックされた項目の処理対象ﾌﾗｸﾞをｵﾝにしてそれ以外はオフに設定",  xSql, "Error", "gdf020" & Session("LOGONID"))
 
 	'チェックされた項目を配列に格納
 	xCheckd = Split(Request("chkSeikyu"), ",")
@@ -320,6 +326,7 @@ On Error Resume Next
 		xSql = xSql & "   AND 作成日時     = '" & apWkTime & "'"
 		xSql = xSql & "   AND 請求先企業CD = " & Trim(xKigyoCd(xOutCnt))
 		xSql = xSql & "   AND 企業CD       = 0"
+        Call  csOutputLogTxt(Err.number,  xSql, "Error", "gdf020" & Session("LOGONID"))
 		
 		objConn.execute xSql
 		If Err <> 0 Then
@@ -354,7 +361,7 @@ On Error Resume Next
 '		xSql = xSql & "   AND 請求先企業CD = " & Trim(xKigyoCd(xOutCnt))
 '		xSql = xSql & "   AND 企業CD       = 0"
 '		xSql = xSql & "   AND Web発行ﾌﾗｸﾞ   <> 0"
-		
+		Call  csOutputLogTxt("【WEB発行ﾌﾗｸﾞの更新】" & Err.number,  xSql, "Error", "gdf020" & Session(Call  csOutputLogTxt(Err.number,  xSql, "Error", "gdf020" & Session("LOGONID"))
 '		objConn.execute xSql
 '		If Err <> 0 Then
 '			Call asDisplayMsg(99)
@@ -390,7 +397,7 @@ On Error Resume Next
 			xSql = xSql & "   AND 作成日時     = '" & apWkTime & "'"
 			xSql = xSql & "   AND 請求書番号 = '" & Trim(xSeikyuNo(xIdx)) & "'"
 			xSql = xSql & "   AND 企業CD       = 0"
-		
+		    Call  csOutputLogTxt("【WEB発行ﾌﾗｸﾞの更新】" & Err.number,  xSql, "Error", "gdf020" & Session("LOGONID"))
 			objConn.execute xSql
 			If Err <> 0 Then
 				Call asDisplayMsg(99)
@@ -429,6 +436,7 @@ On Error Resume Next
 			xSql = xSql & "   AND 企業CD         =  " & Trim(Split(xKeyZengetsu(xIdx), "|")(1))
 			'SQL実行
 			objConn.execute xSql
+            Call  csOutputLogTxt( Err.number,  xSql, "Error", "gdf020" & Session("LOGONID"))
 			If Err <> 0 Then
 				Call asDisplayMsg(99)
 				Call csInsLog(0, xSql, 0, Err.Number, Err.Description, FALSE)
@@ -558,6 +566,7 @@ Function afWebhakkoukakutei()
 '*  更新履歴　: 2010/10/14 Rev 6.6.22 新規作成 by 東嶋
 '*            : 2011/05/16 Rev 11.5.16 表示条件に「振込」追加、WEB発行確定時のﾒｰﾙ送信処理追加　by 高木
 '*            : 2011/06/04 Rev 11.6.4 画面単位でなく、チェック単位(WK内)で確定できるように修正　by 山村
+'*            : No.76　　　【保守】請求処理操作ログ追加 by 西野
 '************************************************************************
 	Dim xSql
 	Dim xCheck
@@ -569,6 +578,8 @@ Function afWebhakkoukakutei()
 On Error Resume Next
 	
 	afWebhakkoukakutei = False
+
+    Call  csOutputLogTxt("【選択された請求書のWEB発行済みにする：afWebhakkoukakutei】",  xSql, "Error", "gdf020" & Session("LOGONID"))
 	
 	'◆◇◆◇ WEB発行確定対象を取得 ◇◆◇◆
 	xSql = ""
@@ -578,6 +589,7 @@ On Error Resume Next
 	xSql = xSql & "   AND 作成日時       = '" & apWkTime & "'"
 	xSql = xSql & "   AND Web発行ﾌﾗｸﾞ=1"
 	xSql = xSql & "   AND 企業CD=0"
+
 	Select Case cfMkArraySearchData(xSql, xCnt, xSeikyuNo, False)
 	Case SQL_DATA_NONE	'ﾃﾞｰﾀ無し
 		Call asDisplayMsg(14)
@@ -588,6 +600,7 @@ On Error Resume Next
 		Call csOutputLogTxt(Err.number,  xSql, "Error", "gdf020")
 		Exit Function
 	End Select
+    Call  csOutputLogTxt(Err.number,  xSql, "Error", "gdf020" & Session("LOGONID"))
 	
 	'If Trim(CStr(Request("chkwebhakou"))) <> "" Then
 		
@@ -601,7 +614,7 @@ On Error Resume Next
 			'If xSeikyuNo <> ""  Then
 				' D_請求書履歴から該当請求書の情報をweb発行済みﾌﾗｸﾞを更新
 				xSql = "UPDATE D_請求書履歴 SET WEB発行済ﾌﾗｸﾞ = 1 WHERE 請求書番号 = '" & xSeikyuNo(0,xIdx) & "' "
-				
+				Call  csOutputLogTxt("【WEB発行済ﾌﾗｸﾞの更新】" & Err.number,  xSql, "Error", "gdf020" & Session("LOGONID"))
 				objConn.Execute xSql
 				If Err <> 0 Then
 					'--- 上位処理にてメッセージ表示
@@ -967,6 +980,7 @@ Function afSetData()
 '*            : 2011/05/16 Rev 11.5.16 表示条件に「振込」追加、WEB発行確定時のﾒｰﾙ送信処理追加　by高木
 '*            : 2014/07/15 Rev 14.7.15 表示条件項目変更、WEB発行確定全選択,全選択解除ボタン追加　by 酒匂
 '*            : Rev 19.4.5 【保守対応】請求処理済正常化対応 by tamura
+'*            : No.76　　　【保守】請求処理操作ログ追加 by 西野
 '************************************************************************
 	Dim xSql
 	Dim xCnt
@@ -983,6 +997,8 @@ Function afSetData()
 'On Error Resume Next
 
 	afSetData = False
+
+	Call  csOutputLogTxt("【検索実行】afSetData()",  xSql, "Error", "gdf020" & Session("LOGONID"))
 	
 	'◆◇◆◇ 他ユーザーによる請求処理をチェック ◇◆◇◆
 	xSql = ""
@@ -1435,6 +1451,8 @@ Function afSetData()
 			'************** SQL実行
 			xCnt=0
 			objConn.execute xSql,xCnt
+
+	        Call  csOutputLogTxt("【企業：WD_請求処理登録】",  xSql, "Error", "gdf020" & Session("LOGONID"))
 
 '☆☆☆　Satus表示　☆☆☆☆
 			Call csSetPGSTATUS_Bar(1)
@@ -2094,7 +2112,9 @@ Function afSetData()
 '☆☆☆　Satus表示　☆☆☆☆
 						Call csSetPGSTATUS_Bar(1)
 '☆☆☆　Satus表示　☆☆☆☆
-	
+	                  
+        	            Call  csOutputLogTxt("【仕入先：WD_請求処理登録】",  xSql, "Error", "gdf020" & Session("LOGONID"))
+
 						If Err<>0 Then
 							Call asDisplayMsg(99)
 							Call csInsLog(0, xSql, 0, Err.Number, Err.Description, FALSE)
@@ -2355,6 +2375,8 @@ Function afSetData()
 			objConn.execute xSql
 '☆☆☆　Satus表示　☆☆☆☆
 			Call csSetPGSTATUS_Bar(1)
+
+            Call  csOutputLogTxt("【仕入先：WD_請求処理登録】",  xSql, "Error", "gdf020" & Session("LOGONID"))
 '☆☆☆　Satus表示　☆☆☆☆
 	
 			If Err<>0 Then
@@ -2834,7 +2856,9 @@ Function afSetData()
 			    xSql=xSql & "         AND (TBL_履歴.当月請求金額+TBL_履歴.当月消費税 = 0))))"	
 			End If	
 '--end	
-            				
+
+            Call  csOutputLogTxt("【メーカー：WD_請求処理登録】",  xSql, "Error", "gdf020" & Session("LOGONID"))
+		
 			'SQL実行
 			xCnt=0
 			objConn.execute xSql,xCnt
