@@ -217,7 +217,7 @@ Sub Main()
 			xSql = xSql & " WHERE SESSIONID = '" & Session.SessionID & "'"
 			xSql = xSql & "   AND 作成日時 = '" & apWkTime & "'"
 			xSql = xSql & "   AND 処理対象ﾌﾗｸﾞ = 1"
-            Call csOutputLogTxt("【請求締EXE起動前　処理対象の更新】Main(),  xSql, "Error", "gdf020")
+            Call csOutputLogTxt("【請求締EXE起動前　処理対象の更新】Main()",  xSql, "Error", "gdf020")
 			objConn.execute xSql
 			If Err<>0 Then
 				'エラー
@@ -361,7 +361,7 @@ On Error Resume Next
 '		xSql = xSql & "   AND 請求先企業CD = " & Trim(xKigyoCd(xOutCnt))
 '		xSql = xSql & "   AND 企業CD       = 0"
 '		xSql = xSql & "   AND Web発行ﾌﾗｸﾞ   <> 0"
-		Call  csOutputLogTxt("【WEB発行ﾌﾗｸﾞの更新】" & Err.number,  xSql, "Error", "gdf020" & Session(Call  csOutputLogTxt(Err.number,  xSql, "Error", "gdf020" & Session("LOGONID"))
+		Call  csOutputLogTxt("【WEB発行ﾌﾗｸﾞの更新】" & Err.number,  xSql, "Error", "gdf020" & Session("LOGONID"))
 '		objConn.execute xSql
 '		If Err <> 0 Then
 '			Call asDisplayMsg(99)
