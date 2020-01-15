@@ -33,6 +33,7 @@
 '*                : Rev 17.4.6  No.17_017 汎用CSVダウンロードの制御 DL件数チェック追加 by 樋野
 '*                : Rev 19.3.7  仕入先ログイン時、 「全選択」「全選択解除」ボタンを表示 by 末永
 '*                : Rev 19.8.28 No.18_015 軽減税率対応(s-57) - ②受発注：入力機能 by 鈴木
+'*                : Rev 20.1.14  No.34 店舗価格、本部価格の表示の改修（s-1014） by 川村
 '************************************************************************
 %>
 <html>
@@ -301,6 +302,7 @@ function afMakeSQL()
 '*            : Rev 16.2.22  No.15_087 ＣＳＶＤＬのＤＬ項目追加 by 高木
 '*            : Rev 16.4.7  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
 '*            : Rev 17.4.6  No.17_017 汎用CSVダウンロードの制御 DL件数チェック追加 by 樋野
+'*            : Rev 20.1.14  No.34 店舗価格、本部価格の表示の改修（s-1014） by 川村
 '************************************************************************
 Dim apstrGroup
 Dim apstrTemp()
@@ -643,11 +645,13 @@ Dim xDBResult
 	xstr = "insert into WM_CSVﾀﾞｳﾝﾛｰﾄﾞ " & _
 		   "(SESSIONID" & _
 		   ",作成日時" & _
+		   ",サーバー名" & _
 		   ",SQL文" & _
 		   ",企業CD" & _
+		   ",利用者区分" & _
 		   ",処理ﾌﾗｸﾞ" & _
 		   ",ﾃｰﾌﾞﾙ名称" & _
-		   ",選択項目) values ('" & agstrSessionID & "','" & agstrKoushin & "','" & apstrSQL & "'," & aglngKigyoCd & ",0,'" & agstrFileNm & "','" & apstrKoumoku & "')"
+		   ",選択項目) values ('" & agstrSessionID & "','" & agstrKoushin & "','" & cfGetServerName() & "','" & apstrSQL & "'," & aglngKigyoCd & "," & agintComType & ",0,'" & agstrFileNm & "','" & apstrKoumoku & "')"
     
     'SQL実行
     If Not cfExecSql(xstr) Then
@@ -917,14 +921,16 @@ function afExeKick()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2002/05/13 Ver 001 版数を001とする  by 宮城
+'*            : Rev 20.1.14  No.34 店舗価格、本部価格の表示の改修（s-1014） by 川村
 '************************************************************************
 Dim wshShell		'オブジェクト
 Dim apstrCommand	
 
 	afExeKick = false
 	
-	apstrCommand = right("00000000000000000000" & session.SessionID,20)	'セッションID
-	apstrCommand = apstrCommand & agstrKoushin					'更新日付
+	apstrCommand = right("00000000000000000000" & session.SessionID,20)                 'セッションID
+	apstrCommand = apstrCommand & agstrKoushin                                          '更新日付
+	apstrCommand = apstrCommand & right("                    " & cfGetServerName(),20)  'サーバー名
 	
 	Set wshShell = Server.CreateObject("WScript.Shell")
 	wshShell.Run SERVER_EXEPATH & "gmf510.exe " & apstrCommand & ASPIT_TYPE		
@@ -1042,13 +1048,14 @@ function afChkFile()
 '*  備考　　　:
 '*  更新履歴　: 2001/05/13 Ver 001 版数を001とする  by 宮城
 '*  更新履歴  : 2010/05/10 Rev 10.5.10 ログ出力処理追加 by 田坂
+'*            : Rev 20.1.14  No.34 店舗価格、本部価格の表示の改修（s-1014） by 川村
 '************************************************************************
 Dim apstrTemp()
 Dim aplngCnt
 
 	afChkFile = false
 	
-	xstr = "select 処理ﾌﾗｸﾞ from WM_CSVﾀﾞｳﾝﾛｰﾄﾞ where SESSIONID = '" & agstrSessionID & "' and 作成日時 = '" & left(agstrKoushin,10) & " " & right(agstrKoushin,8) & "'"
+	xstr = "select 処理ﾌﾗｸﾞ from WM_CSVﾀﾞｳﾝﾛｰﾄﾞ where SESSIONID = '" & agstrSessionID & "' and 作成日時 = '" & left(agstrKoushin,10) & " " & right(agstrKoushin,8) & "' and サーバー名 = '" & cfGetServerName() & "'"
 	'検索データの取得
 	select case cfMkArraySearchData(xStr,aplngCnt,apstrTemp,true)
 	case SQL_NG
