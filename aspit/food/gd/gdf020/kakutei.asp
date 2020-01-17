@@ -15,7 +15,7 @@
 '*  備考			:
 '*  更新履歴　　	: 2006/01/24 Rev 6.1.23 by 安倍
 '*          　      : 2009/05/08 Rev 9.5.8 請求対象にメーカーを追加 by 鈴木
-'*                  : No.76　　 【保守】請求処理操作ログ追加 by 西野
+'*                  : Rev 20.1.10 No.76【保守】請求処理操作ログ追加 by 西野
 '************************************************************************
 %>
 
@@ -114,7 +114,7 @@ Function afSeikyuKakutei()
 '*  更新履歴　: 2006/01/23 Rev 6.1.23 新規作成 by 安倍
 '*          　: 2009/05/08 Rev 9.5.8 請求対象にメーカーを追加 by 鈴木
 '*          　: 2010/10/14 Rev 10.10.14 D_請求書履歴のWEB発行済ﾌﾗｸﾞの更新追加　by東嶋
-'*            : No.76　　　【保守】請求処理操作ログ追加 by 西野
+'*            : Rev 20.1.10 No.76【保守】請求処理操作ログ追加 by 西野
 '************************************************************************
 	Dim xSql
 	Dim xRecCount
@@ -125,7 +125,7 @@ Function afSeikyuKakutei()
 	' トランザクションを実行
 	objConn.BeginTrans
 
-	Call  csOutputLogTxt("【請求確定処理】afSeikyuKakutei()",  xSql, "Error", "gdf020" & Session("LOGONID"))
+	Call  csOutputLogTxt("【請求確定処理】afSeikyuKakutei(kakutei.asp)",  xSql, "Error", "gdf020_" & Session("LOGONID"))
 
 	' 選択請求年月を取得
 	xNow = Request("hidYear") & "/" & Request("hidMonth") & "/01 00:00:00"
@@ -159,8 +159,8 @@ Function afSeikyuKakutei()
 	xSql = xSql & " WHERE 企業区分      =  " & CStr(Request("hidSeikyu"))
 	xSql = xSql & "   AND LEFT(締日, 7) = '" & Left(xNow, 5) & "' "
 	objConn.Execute xSql, xRecCount
-
-	Call  csOutputLogTxt(Err.number,  xSql, "Error", "gdf020" & Session("LOGONID"))
+ 
+	Call  csOutputLogTxt(Err.number,  xSql, "Error", "gdf020_" & Session("LOGONID"))
 
 	If Err.Number = 0 Then
 		Call csInsLog(0, xSql, xRecCount, Err.Number, Err.Description, FALSE)
@@ -199,8 +199,8 @@ Function afSeikyuKakutei()
 			xSql = xSql & "            AND D_請求.請求開始月  = " & right(Left(xNow, 7),2)
 			xSql = xSql & "           )"
 			xSql = xSql & "       )"
-
-	Call  csOutputLogTxt("【WEB発行済ﾌﾗｸﾞの更新】" & Err.number,  xSql, "Error", "gdf020" & Session("LOGONID"))
+ 
+	Call  csOutputLogTxt("【WEB発行済ﾌﾗｸﾞの更新】" & Err.number,  xSql, "Error", "gdf020_" & Session("LOGONID"))
 	
     objConn.Execute xSql, xRecCount
 	If Err.Number = 0 Then
