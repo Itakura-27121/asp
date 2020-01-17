@@ -648,10 +648,9 @@ Dim xDBResult
 		   ",サーバー名" & _
 		   ",SQL文" & _
 		   ",企業CD" & _
-		   ",利用者区分" & _
 		   ",処理ﾌﾗｸﾞ" & _
 		   ",ﾃｰﾌﾞﾙ名称" & _
-		   ",選択項目) values ('" & agstrSessionID & "','" & agstrKoushin & "','" & cfGetServerName() & "','" & apstrSQL & "'," & aglngKigyoCd & "," & agintComType & ",0,'" & agstrFileNm & "','" & apstrKoumoku & "')"
+		   ",選択項目) values ('" & agstrSessionID & "','" & agstrKoushin & "','" & cfGetServerName() & "','" & apstrSQL & "'," & aglngKigyoCd & ",0,'" & agstrFileNm & "','" & apstrKoumoku & "')"
     
     'SQL実行
     If Not cfExecSql(xstr) Then
