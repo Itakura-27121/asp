@@ -96,7 +96,7 @@ Sub asCreateHtml_JyokenInput_KikanDate()
 	        <%Next%>
         </select>日
         <font id="idKikanDateFromYoubi"></font>&nbsp;
-        <img id="idCalenderKikanDateFrom" src="<%= G_CON_IMG_CALENDER%>" class="img_button imgCalender" alt="カレンダーを表示します" onclick="csSetCalender('txtKikanDateFromYear', 'selKikanDateFromMonth', 'selKikanDateFromDay', '期間From', '', cfGetYoubi_KikanDateFrom, '0', '9999', $(this).position().top-100, 400);<%If Not cfEqDeviceType(G_CON_DEVICE_PC) Then%>$('#divCalender').css('top', ($(this).position().top-100)+'px');<%End If%>">
+        <img id="idCalenderKikanDateFrom" src="<%= G_CON_IMG_CALENDER%>" class="img_button imgCalender" alt="カレンダーを表示します" onclick="csSetCalender('txtKikanDateFromYear', 'selKikanDateFromMonth', 'selKikanDateFromDay', '期間From', '', cfGetYoubi_KikanDateFrom, '0', '9999', $(this).position().top-100, 400);">
 　        ～　
         <input type="text" name="txtKikanDateToYear" id="txtKikanDateToYear" class="txtNum4" maxlength="4" value="" onchange="cfGetYoubi_KikanDateTo();">年
         <select name="selKikanDateToMonth" id="selKikanDateToMonth" onchange="cfGetYoubi_KikanDateTo();">
@@ -112,7 +112,7 @@ Sub asCreateHtml_JyokenInput_KikanDate()
 	        <%Next%>
         </select>日
         <font id="idKikanDateToYoubi"></font>&nbsp;
-        <img id="idCalenderKikanDateTo" src="<%= G_CON_IMG_CALENDER%>" class="img_button imgCalender" alt="カレンダーを表示します" onclick="csSetCalender('txtKikanDateToYear', 'selKikanDateToMonth', 'selKikanDateToDay', '期間To', '', cfGetYoubi_KikanDateTo, '0', '9999', $(this).position().top-100, 400);<%If Not cfEqDeviceType(G_CON_DEVICE_PC) Then%>$('#divCalender').css('top', ($(this).position().top-100)+'px');<%End If%>">
+        <img id="idCalenderKikanDateTo" src="<%= G_CON_IMG_CALENDER%>" class="img_button imgCalender" alt="カレンダーを表示します" onclick="csSetCalender('txtKikanDateToYear', 'selKikanDateToMonth', 'selKikanDateToDay', '期間To', '', cfGetYoubi_KikanDateTo, '0', '9999', $(this).position().top-100, 400);">
     </td>
 </tr>
 <tr>
