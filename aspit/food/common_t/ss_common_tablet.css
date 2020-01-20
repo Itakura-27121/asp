@@ -35,7 +35,11 @@ body {
 	font-family: 'ArialMT';
 	font-size: 10pt;
 	background-color: white;
-	-webkit-text-size-adjust: none; /*iPadOSで自動拡大させない*/
+	/*
+	このファイルはタブレット用でPC版では読まないため「-webkit-text-size-adjust: none」による副作用の問題は生じない。
+	また、「-webkit-text-size-adjust: 100%」では要件を満たさなかった。
+	*/
+	-webkit-text-size-adjust: none;
 }
 form {
 	margin: 0;
