@@ -13,6 +13,7 @@
 '*                  : Rev 17.8.22  No.17_039 【タイムアウト・内部エラー改善】仕入実績DL 検索レイヤ(deferred版)用<div>を追加 by 吉村
 '*                  : Rev 17.9.5   障害対応・ss_common.cssのRev 17.3.29の検索レイヤ用CSSを追加 by 吉村
 '*                  : Rev 19.10.25 タブレットでの説明レイヤの赤枠がはみ出ていたレイアウトバグの修正 by 小川
+'*                  : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） bodyに「-webkit-text-size-adjust: none」追加 by 川村
 '************************************************************************/
 /*
  基本タグ関連
@@ -34,6 +35,11 @@ body {
 	font-family: 'ArialMT';
 	font-size: 10pt;
 	background-color: white;
+	/*
+	このファイルはタブレット用でPC版では読まないため「-webkit-text-size-adjust: none」による副作用の問題は生じない。
+	また、「-webkit-text-size-adjust: 100%」では要件を満たさなかった。
+	*/
+	-webkit-text-size-adjust: none;
 }
 form {
 	margin: 0;
