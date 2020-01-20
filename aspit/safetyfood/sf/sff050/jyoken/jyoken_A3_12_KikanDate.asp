@@ -1,4 +1,4 @@
-<!-- Rev 16.11.16 jyoken_A3_12_KikanDate.asp -->
+<!-- Rev 20.1.20 jyoken_A3_12_KikanDate.asp -->
 <%
 Response.Charset = "Shift_JIS"
 
@@ -75,6 +75,7 @@ End Function
 '*  戻り値      : 無し
 '*  備考        :
 '*  更新履歴    : Rev 16.11.16 No.16_037 国分商品検索画面改修(新規作成) by 藤本 
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 Sub asCreateHtml_JyokenInput_KikanDate()
 	Dim xIdx

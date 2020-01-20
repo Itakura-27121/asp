@@ -1,4 +1,4 @@
-<!-- Rev 13.9.26 jyoken_A1_12_KijyunDate.asp -->
+<!-- Rev 20.1.20 jyoken_A1_12_KijyunDate.asp -->
 <%
 Response.Charset = "Shift_JIS"
 
