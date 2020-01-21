@@ -138,6 +138,7 @@ Sub asCreateHtml_Meisai_Search_Main()
 '*              : Rev 14.7.11  優先順位非活性時背景色を灰色に変更 by 福岡
 '*              : Rev 14.10.2  表示順に「優先順位」を追加 by 森川
 '*              : Rev 16.11.24 No.16_062 オーダーブックマスタ画面での店舗別取扱終了食材の確認 by 力久
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
     Dim xPage               '現在ページ
     Dim xPageMax            '総ページ数
@@ -377,7 +378,7 @@ Sub asCreateHtml_Meisai_Search_Main()
             End If
             '取扱終了日が過ぎている場合は背景色をグレーにする
             If apResultTbl(P_CON_COL_USE_ENDDAY,xIdx) < LEFT(agstrSysDate,10) Then
-                xBgColor = "style='background-color:DarkGray; border:1px black solid; border-color:lightgray; padding: 5px' nowrap"
+                xBgColor = "style='background-color:DarkGray; border:1px black solid; border-color:lightgray; padding: 5px'"
                 xClass   = ""
                 xGrayFlg = 1
             Else
@@ -392,16 +393,16 @@ Sub asCreateHtml_Meisai_Search_Main()
         %>
         <tr>
             <!--大分類名称-->
-            <td class="<%=xClass%>" align="left" <%=xBgColor%>>
+            <td class="<%=xClass%>" align="left" <%=xBgColor%> nowrap>
                 <%= apResultTbl(P_CON_COL_DAIBUNRUI_NM,xIdx) %>
                 <input type="hidden" id="hidMeisaiMain_Code_<% = xIdx %>" value="<% = apResultTbl(P_CON_COL_CODE, xIdx) %>" />
             </td>
             <!--中分類名称-->
-            <td class="<%=xClass%>" align="left" <%=xBgColor%>>
+            <td class="<%=xClass%>" align="left" <%=xBgColor%> nowrap>
                 <%= apResultTbl(P_CON_COL_CHUBUNRUI_NM,xIdx) %>
             </td>
             <!--食材コード-->
-            <td class="<%=xClass%>" align="left" <%=xBgColor%>>
+            <td class="<%=xClass%>" align="left" <%=xBgColor%> nowrap>
                 <%= apResultTbl(P_CON_COL_FOOD_CD,xIdx) %>
                 <input type="hidden" id="hidMeisaiMain_ShokuzaiCd_<% = xIdx %>" value="<% = apResultTbl(P_CON_COL_FOOD_CD, xIdx) %>" />
             </td>
@@ -419,24 +420,24 @@ Sub asCreateHtml_Meisai_Search_Main()
                 <%= apResultTbl(P_CON_COL_FOOD_NM,xIdx) %>
             </td>
             <!--規格-->
-            <td class="<%=xClass%>" align="center" <%=xBgColor%>>
+            <td class="<%=xClass%>" align="center" <%=xBgColor%> nowrap>
                 <%= apResultTbl(P_CON_COL_STANDARD,xIdx) %> 
             </td>
             <!--選択-->
-            <td class="<%=xClass%>" align="center" <%=xBgColor%>>
+            <td class="<%=xClass%>" align="center" <%=xBgColor%> nowrap>
                 <input type="checkbox" name="chkSelection" id="chkSelection_<%= xIdx %>" value="1" <%= xSentakuChecked %> <%= xCheckDisa %>> 
             </td>
             <!--優先順位-->
-            <td class="<%=xClass%>" align="center" <%=xBgColor%>>
+            <td class="<%=xClass%>" align="center" <%=xBgColor%> nowrap>
                 <input type="text" id="txtPriority_<%= xIdx %>" value="<%= xYuusen %>"
                  style="HEIGHT: 20px; WIDTH: 73px; ime-mode: disabled; text-align:right;<%=xYuusenBgColor%>" maxlength="4" <%= xYuusenDis %>>
             </td>
             <!--仕入先名称-->
-            <td class="<%=xClass%>" align="left" <%=xBgColor%>>
+            <td class="<%=xClass%>" align="left" <%=xBgColor%> nowrap>
                 <%= apResultTbl(P_CON_COL_SHIIRESAKI_NM,xIdx) %>
             </td>
             <!--色設定-->
-            <td class="<%=xClass%>" align="center" <%=xBgColor%>>
+            <td class="<%=xClass%>" align="center" <%=xBgColor%> nowrap>
                 <% If xKassei = "" Then %>
                 <img src="<%= P_CON_IMG_COLOR_SETUP %>" name="btnColor" id="idColor_<%= xIdx %>" style="cursor: pointer;" onclick="afShowColorLayer(<%= xIdx %>);">
                 <% Else %>
@@ -445,13 +446,13 @@ Sub asCreateHtml_Meisai_Search_Main()
             </td>
             <% If apstrComType = CON_SIIRE Then %>
             <!--承認-->
-            <td class="<%=xClass%>" align="center" <%=xBgColor%>>
+            <td class="<%=xClass%>" align="center" <%=xBgColor%> nowrap>
                 <% IF CINT(apResultTbl(P_CON_COL_SHOUNIN,xIdx)) = 0 Then %>
                 未承認
                 <% End If %>
             </td>
             <!--店舗別取扱終了日-->
-            <td class="<%=xClass%>" align="center" <%=xBgColor%>>
+            <td class="<%=xClass%>" align="center" <%=xBgColor%> nowrap>
                 <table style="width:100%">
                 <tr>
                     <td class="cell_left" style="width:65px" nowrap>
@@ -485,7 +486,7 @@ Sub asCreateHtml_Meisai_Search_Main()
             <% End If %>            
             <% If apstrComType = CON_HONBU And agintUnit = P_CON_UNIT_GYOTAI Then %>
             <!--店舗別取扱終了日-->
-                <td class="<%=xClass%>" align="center" <%=xBgColor%>>
+                <td class="<%=xClass%>" align="center" <%=xBgColor%> nowrap>
                     <table style="width:100%">
                     <tr>
                         <td class="cell_left" nowrap>
