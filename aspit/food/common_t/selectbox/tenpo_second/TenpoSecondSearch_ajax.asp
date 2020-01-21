@@ -18,6 +18,7 @@
 '*  　　		: 　tenpo_second は二重目のﾚｲﾔｰなだけで、処理は同じ！
 '*  更新履歴	: Rev 11.9.9 新規作成 by 神田
 '*				: Rev 11.10.25 FC区分(店舗単価適用)の判断を追加 by 高木
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 	Dim objBASP
 	Dim xIdx
@@ -202,6 +203,7 @@ Sub asCreateMultipleMeisaiHtml()
 '*  戻り値		: 無し
 '*  備考		:
 '*  更新履歴	: Rev 11.9.9 新規作成 By 神田
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 	Dim xIdx
 	Dim xCurrentPage
@@ -274,7 +276,7 @@ Sub asCreateMultipleMeisaiHtml()
 	<td class="common_search_cell_field" style="text-align:right;">
 		<%= xTempTbl(1, xIdx)%>
 	</td>
-	<td class="common_search_cell_field">
+	<td class="common_search_cell_field" style="word-break:break-all;">
 		<%= xTempTbl(2, xIdx)%>
 	</td>
 </tr>
@@ -293,6 +295,7 @@ Sub asCreateMeisaiHtml()
 '*  戻り値		: 無し
 '*  備考		:
 '*  更新履歴	: Rev 11.9.9 新規作成 By 神田
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 	Dim xIdx
 	Dim xCurrentPage
@@ -349,7 +352,7 @@ Sub asCreateMeisaiHtml()
 			<%= xTempTbl(1, xIdx)%>
 		</span>
 	</td>
-	<td class="common_search_cell_field">
+	<td class="common_search_cell_field" style="word-break:break-all;">
 		<span class="forLinkText" onclick="cfOnClickSelectedTenpoLink(<%= xTempTbl(3, xIdx)%>);">
 			<%= xTempTbl(2, xIdx)%>
 		</span>
