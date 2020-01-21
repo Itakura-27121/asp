@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!--Revision 14.10.21-->
+<!--Revision 20.1.20-->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -37,6 +37,7 @@
 '*  備考　　　　　: taf110を流用
 '*  更新履歴　　　: Rev 13.3.25 新規作成 by 田坂
 '*                : Rev 14.10.21 includeファイルの変更  by 末永
+'*                : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 	Response.Charset = "Shift_JIS"
 	SESSION("PROCID") = P_CON_PROGRAM_ID

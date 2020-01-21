@@ -8,6 +8,7 @@
 '*  　　　　　　　: Rev 13.1.18 直営FC別売上表示機能追加 by 神田
 '*      　　　　　: Rev 14.11.10 Aaxのタイムアウトを3分→5分に延長 by 福岡
 '*                : Rev 16.5.23  [No.16_011] 検索条件制御(売上一部機能) by 江崎
+'*                : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 Const P_CON_SELECT_KIGYO  = "0"         '企業セレクトボックス
 Const P_CON_SELECT_CHIKU  = "1"         '地区セレクトボックス
@@ -25,6 +26,7 @@ Sub asCreateJavascriptForSearch()
 '*  　　　　　: Rev 13.1.18 直営FC別売上表示機能追加 by 神田
 '*  　　　　　: Rev 14.11.10 Aaxのタイムアウトを3分→5分に延長 by 福岡
 '*            : Rev 16.5.23  [No.16_011] 検索条件制御(売上一部機能) by 江崎
+'*            : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -698,8 +700,8 @@ function afTaisyobiChk()
 		if(apstrHaniJyoken == "2"){
 			if (frmKensaku.selFromYear.value > frmKensaku.selToYear.value){
 				// 「年の範囲指定が間違っています」
-				frmKensaku.selFromYear.focus();
 				alert(cfReplaceMessage(MSG_ERR002_1, '年'));
+				frmKensaku.selFromYear.focus();
 				return false;
 			}
 		}
@@ -709,8 +711,8 @@ function afTaisyobiChk()
 		if(apstrHaniJyoken == "2"){
 			if (frmKensaku.selFromYear.value + "/" + frmKensaku.selFromMonth.value > frmKensaku.selToYear.value + "/" + frmKensaku.selToMonth.value) {
 				// 「月の範囲指定が間違っています」
-				frmKensaku.selFromYear.focus();
 				alert(cfReplaceMessage(MSG_ERR002_1, '月'));
+				frmKensaku.selFromYear.focus();
 				return false;
 			}
 		}
@@ -733,8 +735,8 @@ function afTaisyobiChk()
 			dayT = frmKensaku.selToYear.value + "/" + frmKensaku.selToMonth.value + "/" + frmKensaku.selToDay.value;
 			if(dayF > dayT){
 				// 「日付の範囲指定が間違っています」
-				frmKensaku.selFromYear.focus();
 				alert(cfReplaceMessage(MSG_ERR002_1, '日付'));
+				frmKensaku.selFromYear.focus();
 				return false;
 			}
 		}
