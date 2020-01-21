@@ -25,6 +25,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 15.1.6 新規作成  by 藤本
 '*              : Rev 15.6.5 No.15_020 食材管理設定項目追加 対応 by 藤本
 '*              : Rev 19.6.10 No.19_007  イートアンド新受発注対応_発注支援（s-898）by 白水
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
     Dim apstrKitenDay           '基点日
     Dim apTenpoMeisho           '店舗名称
@@ -1477,6 +1478,7 @@ Sub asCreateHtml_MeisaiSearch()
 '*  更新履歴    : Rev 15.1.6 新規作成  by 藤本
 '*              : Rev 15.6.5 No.15_020 食材管理設定項目追加 対応 by 藤本
 '*              : Rev 19.6.10 No.19_007  イートアンド新受発注対応_発注支援（s-898）by 白水
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 	Dim xMaxPage			'総ページ数
 	Dim xVisibleBtnPrev		'前ページボタン表示スタイル
@@ -1609,7 +1611,7 @@ Response.Charset = "Shift_JIS"
 	<table>
 	<tr>
 		<td colspan="9">
-			<div class="divKensakuJyoken" style="margin : 10px 0px 5px 0px;">
+			<div class="divKensakuJyoken" style="width:900px;margin : 10px 0px 5px 0px;">
 				<table>
 <!--
 				<tr>
@@ -1731,12 +1733,9 @@ Response.Charset = "Shift_JIS"
 		</td>
 	</tr>
 	<tr>
-		<td width="120px">
+		<td width="auto">
 
-		</td>
-		<td width="120px">
-
-		</td>		
+		</td>	
 		<td width="25px">
 			<img src="<% = G_CON_IMG_BTN_PAGE_PREV2 %>" id="imgPagePrev2_MeisaiSearch" class="img_button" style="visibility:<% = xVisibleBtnPrev %>;" alt="先頭ページに戻る" title="先頭ページに戻る"
 			 onclick="asReDisplay_MeisaiSearch(this);" />
@@ -1777,6 +1776,9 @@ Response.Charset = "Shift_JIS"
 			</select>
 			件
 		</td>
+		<td width="120px">
+
+		</td>	
 	</tr>
 	</table>
 </div>
