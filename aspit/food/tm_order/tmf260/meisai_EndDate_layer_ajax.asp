@@ -19,6 +19,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 14.8.25  No.13_023 アメイズ発注支援再構築 新規作成 by 吉村
 '*              : Rev 15.10.5  No.15_058 iOS9対応 レイヤーのレイアウト調整 by 吉村
 '*              : Rev 16.11.24 No.16_062 オーダーブックマスタ画面での店舗別取扱終了食材の確認 by 力久
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
     Dim apRequestDataMap
     Dim aplngRecordCnt              '表示レコード件数
@@ -234,6 +235,7 @@ Sub asCreateHtml_EndDate_ShowLayer()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 14.8.25  No.13_023 アメイズ発注支援再構築 新規作成 by 吉村
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
     Dim xToday
     Dim xdateEndDate_Hacchu_Edit
@@ -267,7 +269,7 @@ Sub asCreateHtml_EndDate_ShowLayer()
 <div id="idDisplayLayerEndDate" style="margin-top:5px">
     <table id="tableLayerMeisai" class="tbl_radius tbl_shadow tbl_border" style="width:auto">
     <tr>
-        <td class="common_search_cell_header cell_center" style="width: 60px" nowrap>店舗コード</td>
+        <td class="common_search_cell_header cell_center" style="width: 100px" nowrap>店舗コード</td>
         <td class="common_search_cell_header cell_center" style="width: 200px" nowrap>店舗名称</td>
         <td class="common_search_cell_header cell_center cell_nopadding" style="width: 200px" nowrap>
             <table style="width:100%">
@@ -292,12 +294,12 @@ Sub asCreateHtml_EndDate_ShowLayer()
     %>
     <tr>
         <!--店舗コード-->
-        <td class="cell_field right" nowrap>
+        <td class="cell_field cell_right" nowrap>
             <% = cfHtmlEncode(aparrRecordTbl(0, xIdx)) %>
             <input type="hidden" id="intLayerTenpoCd_<% = xIdx %>" value="<% = aparrRecordTbl(0, xIdx) %>" />
         </td>
         <!--店舗名称-->
-        <td class="cell_field left" nowrap>
+        <td class="cell_field cell_left" nowrap>
             <% = cfHtmlEncode(aparrRecordTbl(1, xIdx)) %>
         </td>
         <!--取扱終了日-->
@@ -343,6 +345,7 @@ Sub asCreateHtml_Confirm_EndDate_ShowLayer()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 16.11.24 No.16_062 オーダーブックマスタ画面での店舗別取扱終了食材の確認 by 力久
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
     Dim xToday
     Dim xdateEndDate_Hacchu_Edit
@@ -357,7 +360,7 @@ Sub asCreateHtml_Confirm_EndDate_ShowLayer()
 <div id="idDisplayLayerEndDate" style="margin-top:5px">
     <table id="tableLayerMeisai" class="tbl_radius tbl_shadow tbl_border" style="width:auto">
     <tr>
-        <td class="common_search_cell_header cell_center" style="width: 60px" nowrap>店舗コード</td>
+        <td class="common_search_cell_header cell_center" style="width: 100px" nowrap>店舗コード</td>
         <td class="common_search_cell_header cell_center" style="width: 200px" nowrap>店舗名称</td>
         <td class="common_search_cell_header cell_center cell_nopadding" style="width: 200px" nowrap>
             <table style="width:100%">
@@ -378,12 +381,12 @@ Sub asCreateHtml_Confirm_EndDate_ShowLayer()
     %>
     <tr>
         <!--店舗コード-->
-        <td class="cell_field right" nowrap>
+        <td class="cell_field cell_right" nowrap>
             <%cwStr(cfHtmlEncode(aparrRecordTbl(0, xIdx))) %>
             <input type="hidden" id="intLayerTenpoCd_<%cwStr(xIdx) %>" value="<%cwStr(aparrRecordTbl(0, xIdx)) %>" />
         </td>
         <!--店舗名称-->
-        <td class="cell_field left" nowrap>
+        <td class="cell_field cell_left" nowrap>
             <%cwStr(cfHtmlEncode(aparrRecordTbl(1, xIdx))) %>
         </td>
         <!--取扱終了日-->

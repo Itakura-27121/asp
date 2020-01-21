@@ -16,6 +16,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 13.4.23 新規作成 by 江崎
 '*                : Rev 16.1.13 tb/common → tb/common_old に変更（エラー検知ログ未対応のため）  by 土井
+'*                : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 
 '************************************************************************
@@ -157,6 +158,7 @@ Sub asCreateHTML()
 '*  機能概要	: HTML画面表示
 '*  備考		:
 '*  更新履歴　　: Rev 13.4.23 新規作成 by 江崎
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 <!-- HTML作成 -->
@@ -218,28 +220,6 @@ Sub asCreateHTML()
 
 	<%'ポップアップ時背景 & カレンダー%>
 	<%Call csCommonDivHtml()%>
-
-	<%
-	'タブレット端末の場合
-	If cfEqDeviceType(G_CON_DEVICE_PC) = false Then
-	%>
-
-	<SCRIPT LANGUAGE="JavaScript">
-	<!--
-	var jScreenWidth = document.body.clientWidth;//画面サイズ
-
-	var jTableWidth = 1500; // 明細のTABLE幅
-
-	var jScreenZoom = jScreenWidth / jTableWidth * 98.5;
-
-	document.body.style.zoom=jScreenZoom+'%';
-	//-->
-	</SCRIPT>
-	
-	<%
-	End If
-	%>
-
 
 </body>
 </html>
