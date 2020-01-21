@@ -7,6 +7,7 @@
 '*  更新履歴　　　: Rev 11.7.26 新規作成  by 池松
 '*  　　　　　　　: Rev 12.1.23 出力レイアウト追加 by 神田
 '*                : Rev 15.1.5  計出力内容の追加  by 内田
+'*                : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 
@@ -18,6 +19,7 @@ Sub asCreateJavascriptForSearch()
 '*  備考　　　:
 '*  更新履歴　: Rev 11.7.26 新規作成  by 池松
 '*            : Rev 15.1.5  計出力内容の追加  by 内田
+'*            : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -464,8 +466,8 @@ function csjTaisyobiChk()
 		if(jHani == "2"){
 			if (frmKensaku.selFromYear.value > frmKensaku.selToYear.value){
 				// 「年の範囲指定が間違っています」
-				frmKensaku.selFromYear.focus();
 				alert(cfReplaceMessage(MSG_ERR002_1, '年'));
+				frmKensaku.selFromYear.focus();
 				return false;
 			}
 		}
@@ -475,8 +477,8 @@ function csjTaisyobiChk()
 		if(jHani == "2"){
 			if (frmKensaku.selFromYear.value + "/" + frmKensaku.selFromMonth.value > frmKensaku.selToYear.value + "/" + frmKensaku.selToMonth.value) {
 				// 「月の範囲指定が間違っています」
-				frmKensaku.selFromYear.focus();
 				alert(cfReplaceMessage(MSG_ERR002_1, '月'));
+				frmKensaku.selFromYear.focus();
 				return false;
 			}
 		}
@@ -498,8 +500,8 @@ function csjTaisyobiChk()
 			dayT = frmKensaku.selToYear.value + "/" + frmKensaku.selToMonth.value + "/" + frmKensaku.selToDay.value;
 			if(dayF > dayT){
 				// 「日付の範囲指定が間違っています」
-				frmKensaku.selFromYear.focus();
 				alert(cfReplaceMessage(MSG_ERR002_1, '日付'));
+				frmKensaku.selFromYear.focus();
 				return false;
 			}
 		}
