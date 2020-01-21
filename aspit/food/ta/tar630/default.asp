@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Revision 14.10.21 -->
+<!-- Revision 20.1.20 -->
 <%
 '************************************************************************
 ' INCLUDE <!--#INCLUDE FILE="common.asp"-->
@@ -51,6 +51,7 @@
 '*            　  : Rev 12.5.11 ﾒﾆｭｰCD型・桁数変更対応 by tamura
 '*			　　  : Rev 12.11.16 iOS6,Android4対応 by 高木
 '*                : Rev 14.10.21 includeファイルの変更  by 末永
+'*                : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 
 	'SESSIONIDを設定

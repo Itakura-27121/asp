@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Revision 15.6.5 -->
+<!-- Revision 20.1.20 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -40,6 +40,7 @@
 '*  　　　　　: Rev.13.2.27 IN/OUT別時間別売上一覧追加(虎Corp) by 福岡
 '*            : Rev 14.10.21 includeファイルの変更  by 末永
 '*	          : Rev 15.6.5 平均客数算出方法変更 by 田中
+'*            : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 
 	SESSION("PROCID") = P_CON_PROGRAM_ID_HONBU

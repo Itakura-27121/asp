@@ -7,6 +7,7 @@
 '*  更新履歴　　　  : 2011/06/02 Rev 11.6.2 新規作成  by 佐藤
 '*			　		: Rev 11.8.10 画面遷移処理追加 by 田坂
 '*			　　	: Rev 12.11.16 iOS6,Android4対応 by 高木
+'*                  : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 '************************************************************************
 ' 変数宣言
@@ -510,6 +511,7 @@ Sub asMakeHTMLForTenpo()
 '*  備考        :
 '*  更新履歴　　: Rev 11.6.16 新規作成 by 佐藤
 '*			  　: Rev 11.8.10 画面遷移処理追加 by 田坂
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 Dim xIdx
 
@@ -541,7 +543,7 @@ Dim xIdx
 					<input type="text" class="txtNum4" id="selTaisyoY" name="selTaisyoY" value='<%=datepart("yyyy",apstrSysDate)%>' 
 					maxlength="4">
 				<%else%>
-					<select size="1" id="selTaisyoY" name="selTaisyoY" style="HEIGHT:20px;WIDTH:55px">
+					<select size="1" id="selTaisyoY" name="selTaisyoY" class="selNum4">
 					<% for xIdx = datepart("yyyy",apstrSysDate)- URIAGE_YEARRANGE_PREV to  datepart("yyyy",apstrSysDate)	%>
 						<% if ( xIdx = datepart("yyyy",apstrGetudo)) then	%>
 							<option value='<%=xIdx%>' selected><%=xIdx%></option>
@@ -552,7 +554,7 @@ Dim xIdx
 					</select> 
 				<% end if %>
 				 年
-				 <select size='1' id="selTaisyoM" name='selTaisyoM' style='HEIGHT:20px; WIDTH:40px'>
+				 <select size='1' id="selTaisyoM" name='selTaisyoM' class="selNum2">
 					<% for xIdx = 1 to 12	%>
 						<% if (xIdx = datepart("m",apstrGetudo)) then %>
 							<option value='<%=xIdx%>' selected><%=xIdx%></option>
