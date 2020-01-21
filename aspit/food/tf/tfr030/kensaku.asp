@@ -7,6 +7,7 @@
 '*  更新履歴         : Rev 13.4.23 新規作成 by 江崎
 '*                   : Rev 15.10.30 No.15_063 検索条件『各比率計算対象』の追加 by 末永
 '*          　      : Rev 17.8.9 日次損益表・店舗別日次損益表への振替原価反映(S-565) by 矢俣
+'*                   : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 <%
@@ -254,6 +255,7 @@ Sub asKensakuMakeHTML()
 '*  備考        :
 '*  更新履歴　　: Rev 13.4.23 新規作成 by 江崎
 '*          　  : Rev 17.8.9 日次損益表・店舗別日次損益表への振替原価反映(S-565) by 矢俣
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 Dim xDate				'システム日付
 Dim xTaisyo_Year
@@ -263,9 +265,6 @@ Dim xIndex
 
 Dim xKigyoTitle
 Dim xKigyoCode
-
-Dim xYearWidth
-Dim xDayWidth
 
 
 	'システム日付を取得
@@ -290,15 +289,6 @@ Dim xDayWidth
 			xKigyoCode = 0
 	End Select
 
-	'タブレット端末の場合
-	If cfEqDeviceType(G_CON_DEVICE_PC) = false Then
-		xYearWidth = "80px"
-		xDayWidth = "70px"
-	Else
-		xYearWidth = "60px"
-		xDayWidth = "50px"
-	End If
-
 %>
 
 <!--HTML本文開始-->
@@ -320,7 +310,7 @@ Dim xDayWidth
 				<input type="text" class="txtNum4" id="Taisho_Year" name="Taisho_Year" value='<%=datepart("yyyy",xDate)%>' 
 				maxlength="4">
 			<%else%>
-				<select size="1" id="idTaisho_Year" name="Taisho_Year" style="HEIGHT: 20px; WIDTH:<%=xYearWidth%>" onchange="afGetYoubi();">
+				<select size="1" id="idTaisho_Year" name="Taisho_Year" class="selNum4" onchange="afGetYoubi();">
 				<%
 				for xIndex = xTaisyo_Year - 2 to  xTaisyo_Year
 					if xIndex = xTaisyo_Year then	'システム年か？%>
@@ -334,7 +324,7 @@ Dim xDayWidth
 			<%end if%>
 			年
 			<!--月-->
-			<select size="1" id="idTaisho_Month" name="Taisho_Month" style="HEIGHT: 20px; WIDTH:<%=xDayWidth%>" onchange="afGetYoubi();">
+			<select size="1" id="idTaisho_Month" name="Taisho_Month" class="selNum2" onchange="afGetYoubi();">
 			<%
 			for xIndex = 1 to  12
 				
@@ -348,7 +338,7 @@ Dim xDayWidth
 			</select>
 			月
 			<!--日-->
-			<select size="1" id="idTaisho_Day" name="Taisho_Day" style="HEIGHT: 20px; WIDTH:<%=xDayWidth%>" onchange="afGetYoubi();">
+			<select size="1" id="idTaisho_Day" name="Taisho_Day" class="selNum2" onchange="afGetYoubi();">
 			<%
 			for xIndex = 1 to  31
 				
