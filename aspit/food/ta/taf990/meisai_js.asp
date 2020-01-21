@@ -5,6 +5,7 @@
 '*  機能概要　　　: 明細画面用JavaScript
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 13.3.25 新規作成 by 田坂
+'*                : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 Dim xIdx
 Sub asMeisaiJavaScript()
@@ -14,6 +15,7 @@ Sub asMeisaiJavaScript()
 '*  引数　　　　: 無し
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 13.3.25 新規作成 by 田坂
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 <script type="text/javascript">
@@ -328,8 +330,8 @@ function afTourokuChk(){
 	
     //記入者名チェック
     if (document.frmMeisai.selKinyushamei.value == 0){
-        document.frmMeisai.selKinyushamei.focus();
         alert('記入者名を選択してください');
+        document.frmMeisai.selKinyushamei.focus();
         return false;
     }
 
