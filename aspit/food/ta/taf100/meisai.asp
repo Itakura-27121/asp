@@ -1,4 +1,4 @@
-<!-- Rev 18.6.13 meisai.asp -->
+<!-- Rev 20.1.20 meisai.asp -->
 <%
 Response.Charset = "Shift_JIS"
 
@@ -9,7 +9,8 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴　　: Rev 11.6.2 新規作成　by takaki
 '*  		    : Rev 15.2.17 売上入力改修 営業コメント入力機能追加 by 田中
 '*  		    :             営業コメント用明細列追加apstrOX(7)→apstrOX(8)
-'*              : Rev 18.6.13 予算が表示されない不具合を修正(help-2681) by 末永
+'*              : Rev 18.6.13 予算が表示されない不具合を修正(help-2681) by 末永    
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 '■定数宣言
 const P_CON_MENU_NIPPOU_COMMENT   	= "営業日報入力"
@@ -976,6 +977,7 @@ sub csMeisaiHTML_ForSmartPhone()
 '*  引数　　　: 無し
 '*  備考　　　:
 '*  更新履歴　: Rev 11.6.2 新規作成　by takaki
+'*            : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 dim apintIdx
 dim dateF
@@ -989,12 +991,12 @@ Dim xDay
 <form action="default.asp" method="post" name="frmMeisai" onsubmit="return false">
 
 	<%	if apintJyoken = 2 then	%>
-		<table id="tblMain" class="tbl_radius tbl_shadow tbl_border">
+		<table id="tblMain" class="tbl_radius tbl_shadow tbl_border tbl_smartphone">
 			<colgroup>
 				<col width= "10%">
-				<col width= "25%">
-				<col width= "13%">
-				<col width= "18%">
+				<col width= "19%">
+				<col width= "14%">
+				<col width= "19%">
 				<col width= "9%">
 				<col width= "9%">
 			</colgroup>
@@ -1005,7 +1007,7 @@ Dim xDay
 				<td class="cell_header cell_center" colspan="4" nowrap>実　績</td>
 			</tr>
 			<tr>
-				<td class="cell_header " nowrap>売上客数</td>
+				<td class="cell_header cell_center" nowrap>売上客数</td>
 				<td class="cell_header cell_center" nowrap>売上金額</td>
 				<td class="cell_header cell_center" nowrap>日報</td>
 				<td class="cell_header cell_center" nowrap>ﾒﾆｭｰ</td>
@@ -1049,7 +1051,7 @@ Dim xDay
 		</table>
 	
 	<%	else	%>
-		<table id="tblMain" class="tbl_radius tbl_shadow tbl_border">
+		<table id="tblMain" class="tbl_radius tbl_shadow tbl_border tbl_smartphone">
 			<colgroup>
 				<col width="20%">
 				<col width= "13%">
