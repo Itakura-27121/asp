@@ -6,6 +6,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 11.9.8 新規作成 by 神田
 '*				  : Rev 12.11.7 新iOS対応 by 高木
+'*                : Rev 20.1.22  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 
@@ -19,6 +20,7 @@ Sub asKensakuJavaScript()
 '*  更新履歴　　: Rev 11.9.8 新規作成 by 神田
 '*				: Rev 11.12.8 単価洗替え対応 by 酒匂
 '*				: Rev 12.11.7 新iOS対応(ﾊﾞｸﾞ修正) by 高木
+'*              : Rev 20.1.22  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -77,13 +79,6 @@ $(function(){
 		asSetLayerScroll('idTenpoSearchArea');
     })
 
-    // カレンダーボタン押下時処理
-    $("#idCalender").click(function(){	
-		//-- 表示位置を調整（Android 4.0 対応）
-		$("#divCalender").css("top", 140);
-		$("#divCalender").css("left", 50);
-    })
-	
 })
 
 //終了確認
@@ -308,7 +303,7 @@ var jheight
 	jheight = $(window).scrollTop();
 	jwidth = $(window).scrollLeft()
 	$('html,body').animate({ scrollTop: jheight }, 'slow');
-	$("#" + vObjectId).css("top", jheight + 30);
+	$("#" + vObjectId).css("top", jheight);
 }
 
 
