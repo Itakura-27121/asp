@@ -38,11 +38,12 @@
 '*              : Rev 19.1.4  y•ÛŽç‘Î‰žzWEB¿‹‚¨’m‚ç‚¹ƒ[ƒ‹‚Ì•¶Œ¾•ÏX by tamura
 '*              : Rev 19.4.5  y•ÛŽç‘Î‰žz¿‹ˆ—Ï³í‰»‘Î‰ž by tamura
 '*              : Rev 19.10.3  No.18_015 ŒyŒ¸Å—¦‘Î‰ž(s-57)  by ‹g‘º
+'*              : Rev 20.1.10  No.76y•ÛŽçz¿‹ˆ—‘€ìƒƒO’Ç‰Á by ¼–ì
 '************************************************************************
 %>
 
 <html>
-<!-- Revision 19.10.3 -->
+<!-- Revision 20.1.10 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
