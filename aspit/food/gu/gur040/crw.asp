@@ -8,6 +8,7 @@
 '*  ”õl@@@@@:
 '*  XV—š—ð@@@: 2002/12/04 Ver 001 ”Å”‚ð001‚Æ‚·‚é     by •s˜V
 '*  @@@@@@@: 2010/04/21 Ver 10.4.21 SVF’ •[‰»‘Î‰ž   by ”ó–ì
+'*  @@@@@@@: 2020/01/23 Ver 20.1.23 No.34 “X•Ü‰¿ŠiA–{•”‰¿Ši‚Ì•\Ž¦‚Ì‰üCis-1014)      by “c’†()
 '************************************************************************
 %>
 <%
@@ -92,6 +93,7 @@ function afOpenRpt()
 '*  ”õl@@@:
 '*  XV—š—ð@: 2002/12/09 Ver 001 ”Å”‚ð001‚Æ‚·‚é     by •s˜V
 '*  @@@@@: 2010/04/21 Ver 10.4.21 SVF’ •[‰»‘Î‰ž   by ”ó–ì
+'*  @@@@@: 2020/01/23 Ver 20.1.23 No.34 “X•Ü‰¿ŠiA–{•”‰¿Ši‚Ì•\Ž¦‚Ì‰üCis-1014)      by “c’†()
 '************************************************************************
 Dim xSQL			'SQL 
 Dim xobjSvf			'’ •[ƒGƒ“ƒWƒ“
@@ -240,9 +242,9 @@ On Error Resume Next
 		xSQL = xSQL & "'0000/00/00'," 
 		xSQL = xSQL & "'0',"
 		xSQL = xSQL & "'0',"
-		xSQL = xSQL & "SUM(“X•Ü“`•[‡Œv‹àŠz),"
+		xSQL = xSQL & "CASE WHEN M_Šé‹ÆŽd“üæ. “X•ÜŽd“ü’P‰¿Ý’è‹æ•ª =1 THEN NULL  ELSE SUM(“X•Ü“`•[‡Œv‹àŠz) END,"
 		xSQL = xSQL & "SUM(“`•[‡Œv‹àŠz),"
-		xSQL = xSQL & "SUM(“X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz),"
+		xSQL = xSQL & "CASE WHEN M_Šé‹ÆŽd“üæ. “X•ÜŽd“ü’P‰¿Ý’è‹æ•ª =1 THEN NULL  ELSE SUM(“X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz)  END,"
 		xSQL = xSQL & "SUM(“`•[ŠOÅÁ”ïÅ‹àŠz) ,'" 
 		xSQL = xSQL & xFromToDate & "' " 
         xSQL = xSQL & "FROM "
@@ -255,6 +257,7 @@ On Error Resume Next
         xSQL = xSQL & " INNER  JOIN  M_Šé‹Æ   ON  M_Šé‹Æ.Šé‹ÆCD = S_Žd“ü“`•[HF.Šé‹ÆCD " 
         xSQL = xSQL & " INNER  JOIN  M_Šé‹Æ   AS  M_FCµ°Å°Šé‹Æ  ON  M_FCµ°Å°Šé‹Æ.Šé‹ÆCD  =  M_“X•Ü.FCµ°Å°Šé‹ÆCD "
         xSQL = xSQL & " INNER  JOIN  M_Žd“üæ ON  M_Žd“üæ.Žd“üæCD = S_Žd“ü“`•[HF.Žd“üæCD "	
+        xSQL = xSQL & " LEFT  JOIN  M_Šé‹ÆŽd“üæ ON  S_Žd“ü“`•[HF.Šé‹ÆCD = M_Šé‹ÆŽd“üæ.Šé‹ÆCD AND S_Žd“ü“`•[HF.Žd“üæCD = M_Šé‹ÆŽd“üæ.Žd“üæCD "
         xSQL = xSQL & " WHERE "
 		IF (xKigyoData="0") THEN			'Šé‹Æ‘I‘ð‚È‚µ
 		ELSE								'Šé‹Æ‘I‘ð‚ ‚è
@@ -271,7 +274,10 @@ On Error Resume Next
         xSQL = xSQL & " M_“X•Ü.FCƒI[ƒi[Šé‹ÆCD, "
         xSQL = xSQL & " M_FCƒI[ƒi[Šé‹Æ.Šé‹Æ—ªÌ, "
         xSQL = xSQL & " S_Žd“ü“`•[HF.“X•ÜCD, "
-        xSQL = xSQL & " M_“X•Ü.“X•Ü–¼Ì " 
+        xSQL = xSQL & " M_“X•Ü.“X•Ü–¼Ì , " 
+        xSQL = xSQL & " M_Šé‹ÆŽd“üæ.“X•ÜŽd“ü’P‰¿Ý’è‹æ•ª"
+
+
 
     '-- –¾×‚ ‚è‚Ìê‡A“`•[’PˆÊ“o˜^
 	ELSE
@@ -311,9 +317,9 @@ On Error Resume Next
 		xSQL = xSQL & "isNull(Žd“ü“ú,'')," 
 		xSQL = xSQL & "Žd“üæ“`•[”Ô†," 
 		xSQL = xSQL & "Šé‹Æ“`•[”Ô†," 
-        xSQL = xSQL & "“X•Ü“`•[‡Œv‹àŠz,"
+		xSQL = xSQL & "CASE WHEN M_Šé‹ÆŽd“üæ. “X•ÜŽd“ü’P‰¿Ý’è‹æ•ª =1 THEN NULL  ELSE “X•Ü“`•[‡Œv‹àŠz END,"
         xSQL = xSQL & "“`•[‡Œv‹àŠz,"
-        xSQL = xSQL & "“X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz,"
+		xSQL = xSQL & "CASE WHEN M_Šé‹ÆŽd“üæ. “X•ÜŽd“ü’P‰¿Ý’è‹æ•ª =1 THEN NULL  ELSE “X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz  END,"
         xSQL = xSQL & "“`•[ŠOÅÁ”ïÅ‹àŠz, '"
         xSQL = xSQL & xFromToDate & "' " 
         xSQL = xSQL & "FROM "
@@ -329,6 +335,7 @@ On Error Resume Next
         xSQL = xSQL & " INNER  JOIN  M_Šé‹Æ  ON  M_Šé‹Æ.Šé‹ÆCD = S_Žd“ü“`•[HF.Šé‹ÆCD "
         xSQL = xSQL & " INNER  JOIN  M_Šé‹Æ  AS  M_FCµ°Å°Šé‹Æ  ON  	M_FCµ°Å°Šé‹Æ.Šé‹ÆCD  =  M_“X•Ü.FCµ°Å°Šé‹ÆCD "
 		xSQL = xSQL & " INNER  JOIN  M_Žd“üæ ON  M_Žd“üæ.Žd“üæCD = S_Žd“ü“`•[HF.Žd“üæCD "	    
+        xSQL = xSQL & " LEFT  JOIN  M_Šé‹ÆŽd“üæ ON  S_Žd“ü“`•[HF.Šé‹ÆCD = M_Šé‹ÆŽd“üæ.Šé‹ÆCD AND S_Žd“ü“`•[HF.Žd“üæCD = M_Šé‹ÆŽd“üæ.Žd“üæCD "
         xSQL = xSQL & " WHERE "
 		IF (xKigyoData="0") THEN			'Šé‹Æ‘I‘ð‚È‚µ
 		ELSE								'Šé‹Æ‘I‘ð‚ ‚è
