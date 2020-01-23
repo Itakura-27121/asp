@@ -1,4 +1,4 @@
-<!-- kensaku.asp Rev 19.10.29 -->
+<!-- kensaku.asp Rev 20.1.20 -->
 
 <%
 '************************************************************************
@@ -12,6 +12,7 @@
 '*                : Rer 11.6.16 asEditError(vErrCd) を呼び出す際の引数を修正 by 松尾
 '*                : Rev 19.08.29 No.18_015 軽減税率対応(s-57)  by 白水
 '*                : Rev 19.10.29 No.19_035  ios12,android9対応(s-978)  by 川浪
+'*                : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 
@@ -738,7 +739,8 @@ Sub asMakeHtml_Kensaku_mobile()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: Rer 11.6.16 新規作成 by T.Yamamura
-'*            : Rev 15.05.29 No.15_060 取消項目追加及びレシート取消情報内訳機能 by 力久
+'*            : Rev 15.05.29 No.15_060 取消項目追加及びレシート取消情報内訳機能 by 力久    
+'*            : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 	Dim xIdx		'カウンタ
 	Dim xStartY		'月度開始日(年)
@@ -898,14 +900,14 @@ Sub asMakeHtml_Kensaku_mobile()
 			<td class="common_search_cell_header">表示条件</td>
         	<td class="sub_cell_field">
 				<input type="radio" value="1" name="rdoUriage" id="rdoUriage_1"  <%= cfCompareToChecked(apstrRdoUriage, "1")%>>
-				  <label for="rdoUriage_1">純売上（税込）</label>
+				  <label for="rdoUriage_1">純売上(税込)</label>
 				<input type="radio" value="2" name="rdoUriage" id="rdoUriage_2"  <%= cfCompareToChecked(apstrRdoUriage, "2")%>>
-				  <label for="rdoUriage_2">純売上（税抜）</label>
+				  <label for="rdoUriage_2">純売上(税抜)</label>
 				<br>
 				<input type="radio" value="3" name="rdoUriage" id="rdoUriage_3"  <%= cfCompareToChecked(apstrRdoUriage, "3")%>>
-				  <label for="rdoUriage_3">総売上（税込）</label>
+				  <label for="rdoUriage_3">総売上(税込)</label>
 				<input type="radio" value="4" name="rdoUriage" id="rdoUriage_4"  <%= cfCompareToChecked(apstrRdoUriage, "4")%>>
-				  <label for="rdoUriage_4">総売上（税抜）</label>
+				  <label for="rdoUriage_4">総売上(税抜)</label>
         	</td>
 	</tr>
     <tr>

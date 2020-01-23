@@ -1,4 +1,4 @@
-<!-- meisai.asp Rev 19.10.29 -->
+<!-- meisai.asp Rev 20.1.20 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -1659,6 +1659,7 @@ Function asMakeHtml_List_mobile(apMeisai,apMeisaiCnt)
 '*  更新履歴　: 2011/06/16 Ver 001 版数を001とする  by T.Yamamura
 '*  更新履歴　: 2015/05/29 販促券の単位を「組」⇒「枚」に修正  by 佐藤
 '*  更新履歴　: 2019/10/30 No.19_035  ios12,android9対応(s-978)  by 川浪
+'*            : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************	
 Dim xRowSpan
 
@@ -1682,7 +1683,7 @@ End If
 		    </td>
 		</tr>
 	</table>
-	<table>
+	<table class="tbl_smartphone">
 		<tr>
 		<td align="left" class="cell_left">
 			<table align="left">
@@ -1861,7 +1862,7 @@ End If
 		    					<td class="cell_field" align="right"><%=agstrRuikeiTsuboKaiten%>円</td> <!-- 累計 -->
 							</tr>
 							<tr>
-		    					<td class="cell_header" colspan="2" rowspan="2">&nbsp;労働時間／人時売上高 ※</td>
+		    					<td class="cell_header" colspan="2" rowspan="2">&nbsp;労働時間／<br>&nbsp;&nbsp;&nbsp;&nbsp;人時売上高 ※</td>
 		    					<td class="cell_field" align="right"><%=apstrBetuJinjiUriageSu%>Ｈ</td> <!-- 日計 -->
 		    					<td class="cell_field" align="right"><%=agstrRuikeiJinjiUriageSu%>Ｈ</td> <!-- 累計 -->
 							</tr>
@@ -1870,7 +1871,7 @@ End If
 		    					<td class="cell_field" align="right"><%=agstrRuikeiJinjiUriage%>円</td> <!-- 累計 -->
 							</tr>
 							<tr>
-		    					<td class="cell_header" colspan="2">　　　　　 人時接客数</td>
+		    					<td class="cell_header" colspan="2">&nbsp;&nbsp;&nbsp;&nbsp;人時接客数</td>
 		    					<td class="cell_field" align="right"><%=apstrBetuJinjiSekyaku%></td> <!-- 日計 -->
 		    					<td class="cell_field" align="right"><%=agstrRuikeiJinjiSekyaku%></td> <!-- 累計 -->
 							</tr>
@@ -1921,7 +1922,7 @@ End If
 		    					<td class="cell_field" align="right"><%=agstrRuikeiKinKen%>円</td> <!-- 累計 -->
 							</tr>
 							<tr>
-		    					<td class="cell_header" rowspan="2">&nbsp;クーポン（釣銭あり）</td>
+		    					<td class="cell_header" rowspan="2">&nbsp;クーポン<br>（釣銭あり）</td>
 		    					<td class="cell_field" align="right"><%=apstrBetuCooponAriSu%>件</td> <!-- 日計 -->
 		    					<td class="cell_field" align="right"><%=agstrRuikeiCooponAriSu%>件</td> <!-- 累計 -->
 							</tr>
@@ -1930,7 +1931,7 @@ End If
 		    					<td class="cell_field" align="right"><%=agstrRuikeiCooponAri%>円</td> <!-- 累計 -->
 							</tr>
 							<tr>
-		    					<td class="cell_header" rowspan="2">&nbsp;クーポン（釣銭なし）</td>
+		    					<td class="cell_header" rowspan="2">&nbsp;クーポン<br>（釣銭なし）</td>
 		    					<td class="cell_field" align="right"><%=apstrBetuCooponNasiSu%>件</td> <!-- 日計 -->
 		    					<td class="cell_field" align="right"><%=agstrRuikeiCooponNasiSu%>件</td> <!-- 累計 -->
 							</tr>
