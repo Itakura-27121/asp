@@ -1,9 +1,22 @@
+/************************************************************************
+'*  ファイル名  : default_smartphone.css
+'*  機能概要    : 店休日マスタ（スマートフォン用）の固有スタイルシート
+'*  備考        :
+'*  更新履歴    : 新規作成 by XXXX（不明）
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'************************************************************************/
+
 html {
     height: 100%;
 }
 body {
     height: 100%;
     background: url(null) fixed;
+    /*
+    このファイルはスマートフォン用でPC版では読まないため「-webkit-text-size-adjust: none」による副作用の問題は生じない。
+    また、「-webkit-text-size-adjust: 100%」では要件を満たさなかった。
+    */
+    -webkit-text-size-adjust: none;
 }
 
 div.divCommandLock {

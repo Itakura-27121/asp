@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 定数および、実質的に定数であるモジュールグローバル変数の宣言
 '*  備考        : 
 '*  更新履歴    : Rev 16.11.1 新規作成 by 力久
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 
 '【画面別固有情報のSpecificInfoオブジェクト】
@@ -18,7 +19,7 @@ Dim apSpec
     If Not cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then 'スマートフォンのサブタイトル文字サイズ変更用
         apSpec.strProgramCss     = "../tmff60/default.css?20141211s"               'プログラム固有CSS'
     Else
-        apSpec.strProgramCss     = "../tmff60/default_smartphone.css?20141211s"    'プログラム固有CSS'
+        apSpec.strProgramCss     = "../tmff60/default_smartphone.css?Rev=20.1.20"    'プログラム固有CSS'
     End If
     apSpec.strProgramJs      = "../tmff60/default.js?20141211a"     'プログラム固有JS'
     
