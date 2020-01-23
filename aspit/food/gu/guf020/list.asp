@@ -12,6 +12,7 @@
 '*                  : 2006/10/24 Ver 6.10.24 違算消込機能追加 by T.Yoshimura
 '*  　　　　　　    : 2011/09/20 Rev 11.9.20 金額非表示対応 by y.ikematsu
 '*  　　　　　　　  : 2019/05/27 Rev 19.5.27 No.18_015 軽減税率対応(s-57) by 石川
+'*  　　　　: 2020/01/23 Rev 20.1.23 No.34 店舗価格、本部価格の表示の改修（s-1014) by 田中
 '************************************************************************
 %>
 <%
@@ -208,6 +209,7 @@ Sub asCreate_HTML()
 				<% =agstrUriagebi %>
 			</td>
 		</tr>
+
 		<!--伝票番号-->
 		<tr HEIGHT="20px">
 			<td WIDTH="<% = COL1_WIDTH %>" ALIGN="left" BGCOLOR="<% = SELLING_TABLE_TITLE %>">
@@ -217,6 +219,7 @@ Sub asCreate_HTML()
 				<% =CLng(agstrDenpyoNo) %>
 			</td>
 		</tr>
+            <!-- 内税未対応モードの表示制御-->
         <% If cint(Request("hdnOldFlg")) = 1 then %>
 		    <!--差異金額-->
 		    <tr HEIGHT="20px">
@@ -235,13 +238,20 @@ Sub asCreate_HTML()
 			    </td>
 		    </tr>
         <% Else %>
+            <!-- 内税対応済モードの表示制御-->
 		    <!--差異税抜金額-->
 		    <tr HEIGHT="20px">
 			    <td WIDTH="<% = COL1_WIDTH %>" ALIGN="left" BGCOLOR="<% = SELLING_TABLE_TITLE %>">
 				    <font color="white">差異税抜金額（円）</font>
 			    </td>
 			    <td WIDTH="<% = COL2_WIDTH %>" ALIGN="left" BGCOLOR="<% = SELLING_TABLE_FIELD %>" NOWRAP>
-				    <% =FormatNumber(Clng(agstrSaiZeinuki),0) %>
+                    <%
+                        If apstrKingakuHyojiFlg = "1" Then
+                                Response.Write "&nbsp;"
+                        Else
+                                Response.Write FormatNumber(CLng(agstrSaiZeinuki),0)
+                        End If
+                     %>
 			    </td>
 		    </tr>
 		    <!--差異消費税-->
@@ -250,7 +260,13 @@ Sub asCreate_HTML()
 				    <font color="white">差異消費税（円）</font>
 			    </td>
 			    <td WIDTH="<% = COL2_WIDTH %>" ALIGN="left" BGCOLOR="<% = SELLING_TABLE_FIELD %>" NOWRAP>
-				    <% =FormatNumber(Clng(agstrSaiTax),0) %>
+                     <%
+                        If apstrKingakuHyojiFlg = "1" Then
+                                Response.Write "&nbsp;"
+                        Else
+                                Response.Write FormatNumber(CLng(agstrSaiTax),0)
+                        End If
+                     %>
 			    </td>
 		    </tr>
         <% End If %>

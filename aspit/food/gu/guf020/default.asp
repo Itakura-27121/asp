@@ -15,6 +15,7 @@
 '*				    : Rev 14.4.22 出荷訂正(新OR旧)画面起動判断処理追加 by 西野
 '*				    : Rev 14.10.16 違算消込制御の買掛締ﾁｪｯｸTBL変更 by 西野
 '*  　　　　　　　  : 2019/05/27 Rev 19.5.27 No.18_015 軽減税率対応(s-57) by 石川
+ '*  　　　　: 2020/01/23 Rev 20.1.23 No.34 店舗価格、本部価格の表示の改修（s-1014) by 田中
 '************************************************************************
 %>
 <%
@@ -25,7 +26,7 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 
 <html>
-<!-- Revision 19.5.27 -->
+<!-- Revision 20.1.23 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
