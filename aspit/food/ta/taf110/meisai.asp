@@ -11,6 +11,7 @@
 '*              : Rev 19.5.27 No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 松尾み
 '*              : Rev 19.8.27 NEC連携での金券反映に関して（s-964）　の対応追記 by 白水
 '*              : Rev 19.10.29 No.19_035  ios12,android9対応(s-978)  by 川浪
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 
@@ -1424,6 +1425,7 @@ Sub asMakeMeisaiHtml()
 '*              : Rev 19.5.27 No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 松尾み
 '*              : Rev 19.8.27 NEC連携での金券反映に関して（s-964）　の対応追記 by 白水
 '*              : Rev 19.10.29 No.19_035  ios12,android9対応(s-978)  by 川浪
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 Dim xWeatherArray
 Dim xIdx
@@ -1470,7 +1472,7 @@ Dim xIdx
 <table align="center" border="0" cellspacing="0" cellpadding="0" width="100%">
 <tr valign="top"><td>
 
-	<table width="100%" class="tbl_radius tbl_border">
+	<table width="100%" class="tbl_radius tbl_border<% If cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then %> tbl_smartphone<% End If %>">
 
 	<%'* 天候 *%>
 	<tr height="24px">
@@ -1484,7 +1486,7 @@ Dim xIdx
         <% Else 'SmartPhone%>
 		    <td nowrap class="cell_header cell_left">  ★ 天候 ★</td>
 		    <td nowrap class="cell_field cell_right" width="30%">&nbsp;</td>
-		    <td nowrap class="cell_field cell_left" width="40%">&nbsp;&nbsp;
+		    <td nowrap class="cell_field cell_left" width="39%">&nbsp;&nbsp;
         <%
         End If%>
 
@@ -2624,7 +2626,7 @@ Dim xIdx
 <%End If%>
 	<br>
 
-	<table width="100%" class="tbl_radius tbl_border">
+	<table width="100%" class="tbl_radius tbl_border<% If cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then %> tbl_smartphone<% End If %>">
 	<%'* 銀行入金内訳 *%>
 	<tr height="24px">
         <%If Not cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then
@@ -2636,7 +2638,7 @@ Dim xIdx
         Else 'SmartPhone%>
             <td nowrap class="cell_header cell_left">銀行入金内訳</td>
 		    <td nowrap class="cell_header cell_center" width="30%">数量</td>
-		    <td nowrap class="cell_header cell_center" width="40%">金額</td>
+		    <td nowrap class="cell_header cell_center" width="39%">金額</td>
         <%End If%>
 	</tr>
 	<%'* 金種10000 *%>
@@ -2851,7 +2853,7 @@ Dim xIdx
 
 <%
 If apintTicketMstFlg = 0 Then%>
-	<table width="100%" class="tbl_radius tbl_border">
+	<table width="100%" class="tbl_radius tbl_border<% If cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then %> tbl_smartphone<% End If %>">
 
 	<%'* ﾁｹｯﾄ名称 *%>
 	<tr height="24px">
@@ -2863,9 +2865,9 @@ If apintTicketMstFlg = 0 Then%>
 		<td nowrap class="cell_header cell_center" width="130px">金額</td>
     <%
     Else 'SmartPhone%>
-        <td nowrap class="cell_header cell_left" width="30%">チケット名称</td>
+        <td nowrap class="cell_header cell_left">チケット名称</td>
 		<td nowrap class="cell_header cell_center" width="30%">回数</td>
-		<td nowrap class="cell_header cell_center" width="40%">金額</td>
+		<td nowrap class="cell_header cell_center" width="39%">金額</td>
     <%End If%>
 	</tr>
 <%
@@ -2924,7 +2926,7 @@ End If%>
 
 	<br>
 
-	<table width="100%" class="tbl_radius tbl_border">
+	<table width="100%" class="tbl_radius tbl_border<% If cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then %> tbl_smartphone<% End If %>">
 	<%'* 販促対象売上 *%>
 	<tr height="24px">
 
@@ -2937,7 +2939,7 @@ End If%>
     Else 'SmartPhone%>
         <td nowrap class="cell_header cell_left">販促対象売上</td>
 		<td nowrap class="cell_field" width="30%">&nbsp;</td>
-		<td nowrap class="cell_field cell_right" width="40%">
+		<td nowrap class="cell_field cell_right" width="39%">
     <%End If%>
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtHansokuTaishoUriage" maxlength="11" class="txtNum11" value="<%=apstrTbl2Data(3,0)%>"

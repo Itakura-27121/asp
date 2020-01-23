@@ -107,7 +107,7 @@ On Error Resume Next
 			xSql = xSql & "  FROM MT_店舗選択表示_Svr"
 			xTableName = "MT_店舗選択表示_Svr"
 	End Select
-	If Request("selBunsekiGroup") <> "undefined" Then
+	If Request("selBunsekiGroup") <> "undefined" And Request("selBunsekiGroup") <> "" Then
 		If Request("selBunsekiGroup") <> "NOSELECT" Then
 			xSql = xSql & "     INNER JOIN ( "
 			xSql = xSql & "         MT_分析ｸﾞﾙｰﾌﾟ B"
@@ -151,7 +151,7 @@ On Error Resume Next
 	If xstrName <> "" Then
 		xSql = xSql & "   AND 表示名称 Like '%" & xstrName & "%'"
 	End If
-	If Request("selBunsekiGroup") <> "undefined" Then
+	If Request("selBunsekiGroup") <> "undefined" And Request("selBunsekiGroup") <> "" Then
 		If Request("selBunsekiGroup") <> "NOSELECT" Then
 			xSql = xSql & "     AND 表示企業CD = " & Left(Request("selBunsekiGroup"),8)
 			xSql = xSql & "     AND B.分析ｸﾞﾙｰﾌﾟCD = " & Right(Request("selBunsekiGroup"),4)

@@ -1,4 +1,4 @@
-<!-- common.asp Rev 11.6.16 -->
+<!-- common.asp Rev 20.1.20 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -17,6 +17,7 @@
 '*  機能概要　　　: 初期画面を表示
 '*  備考　　　　　:
 '*  更新履歴　	  : Rev 11.6.16 新規作成 by T.Yamamura
+'*                : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 Dim xTitleStyle
 Dim xKensakuStyle
@@ -53,7 +54,7 @@ Sub asMain()
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <%End If%>
 <link rel="StyleSheet" type="text/css" href="<% = TA_CSS %>">
-<link rel="StyleSheet" type="text/css" href="../tar010/tar010.css">
+<link rel="StyleSheet" type="text/css" href="../tar010/tar010.css?Rev=20.1.20">
 <%
 '*** 共通JavaScript/CSS の読込 ***
 Call csIncludeCommonCssHtmlHeader()

@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!--Rev 18.6.13 default.asp -->
+<!--Rev 20.1.20 default.asp -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -47,6 +47,7 @@
 '*              :     既存バグ修正:検索開く/閉じるボタン表示制御不具合修正(遷移先画面からの戻り時)
 '*              : Rev 15.4.3 Cokkie超過対応 呼び出し共通関数を変更 by 田中
 '*              : Rev 18.6.13 予算が表示されない不具合を修正(help-2681) by 末永
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 
 	Response.Charset = "Shift_JIS"
@@ -54,6 +55,7 @@
 
 '定数宣言
 Const P_CON_TITLE = "売上入力"
+Const P_CON_CSS_TAF100 = "../taf100/taf100.css?Rev=20.1.20"
 
 '■変数宣言
 Dim apintErrCd			'--- エラーコード
@@ -201,6 +203,7 @@ Sub asCreateDefaultHtml()
 '*  引数		: 無し
 '*  備考		:
 '*  更新履歴　　: Rev 11.6.2 新規作成　by takaki
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 <html>
@@ -243,6 +246,7 @@ Dim xTitleStyle		'ﾀｲﾄﾙ部のstyle
 
 %>
 <link rel="StyleSheet" type="text/css" href="<%= TA_CSS%>">
+<link rel="StyleSheet" type="text/css" href="<%= P_CON_CSS_TAF100 %>">
 <title><%= P_CON_TITLE %></title>
 </head>
 <body>
@@ -327,6 +331,7 @@ Sub asCreateDefaultHtml_ForSmartPhone()
 '*  引数		: 無し
 '*  備考		:
 '*  更新履歴　　: Rev 11.6.2 新規作成　by takaki
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 <html>
@@ -356,6 +361,7 @@ Call asCreate_TitleJavascript()
 call asCreateJavascriptForMeisai()
 %>
 <link rel="StyleSheet" type="text/css" href="<%= TA_CSS%>">
+<link rel="StyleSheet" type="text/css" href="<%= P_CON_CSS_TAF100 %>">
 <title><%= P_CON_TITLE %></title>
 </head>
 <body>

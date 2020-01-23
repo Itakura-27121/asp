@@ -1,4 +1,4 @@
-<!-- Rev 18.8.21 TenpoSelect_js.asp -->
+<!-- Rev 20.1.20 TenpoSelect_js.asp -->
 
 <%
 '************************************************************************
@@ -6,6 +6,7 @@
 '*  機能概要		: 店舗セレクト共通Javascript処理
 '*  備考			: 
 '*  更新履歴		: Rev 11.6.20 新規作成 By 鈴木
+'*                  : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 
@@ -19,6 +20,7 @@ Sub csIncludeTenpoSelectHeader()
 '*  更新履歴	: Rev 11.6.20 新規作成 By 鈴木
 '*				: Rev 11.10.14 FC区分(店舗単価適用)の判断を追加 by 高木
 '*              : Rev 18.8.21 選択無し項目のラベル区分の判断を追加 by 川村
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 <script type="text/javascript">
@@ -97,8 +99,8 @@ function cfLoadTenpoSelect() {
 	agTenpoSelect_LoadFlag = true;
 	
 	// 店舗セレクト無効化
-	agTenpoSelect_DisabledFlag = $("#idTenpoSelector").attr("disabled");
-	$("#idTenpoSelector").attr("disabled", "disabled");
+	agTenpoSelect_DisabledFlag = $("#idTenpoSelector").prop("disabled");
+	$("#idTenpoSelector").prop("disabled", true);
 	
 	// 選択企業CD取得
 	var xSelKigyoCd = "0";
@@ -134,7 +136,7 @@ function cfLoadTenpoSelect_CallBack(text, status) {
 	if (status == "success") {
 		// 店舗セレクト無効化解除
 		if (agTenpoSelect_DisabledFlag == false) {
-			$("#idTenpoSelector").removeAttr("disabled");
+		    $("#idTenpoSelector").prop("disabled", false);
 		}
 		// 店舗セレクト変更イベント
 		$("#idTenpoSelector").trigger("change");

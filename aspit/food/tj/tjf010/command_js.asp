@@ -10,6 +10,7 @@
 '*	 　　　　 : Rev 13.12.5  複数便、ﾋﾟｯｷﾝｸﾞ日検索対応 by 内田
 '*	 　　　　 : Rev 14.8.12  DLフォーマット(配送パターン項目)選択機能追加 by 福岡
 '*            : Rev 18.10.31 全営業所の受注予定照会DL機能(s-895) by 石川
+'*            : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 <script type="text/javascript">
@@ -50,6 +51,8 @@ $(function () {
 				Phase               : <%= P_CON_PHASE_COMMAND2 %>
 			}
 			, function (text, status, request) {
+			    //戻るボタン非表示
+			    $("#divBackBtn").hide();
 				//Ajax処理
 				$("#divMeisai").load("../tjf010/ajax.asp"
 				, {
@@ -74,6 +77,8 @@ $(function () {
 					,hidHacchuKbn			 : $('#hidHacchuKbn').val()								//発注区分対象
 				  }
 				, function (text, status, request) {
+				    //戻るボタン表示
+				    $("#divBackBtn").show();
 					if (asjExecute_CallBack(text, status)){
 					}
 				});
