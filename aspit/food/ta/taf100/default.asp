@@ -55,7 +55,7 @@
 
 '定数宣言
 Const P_CON_TITLE = "売上入力"
-Const P_CON_CSS_TAF100 = "../taf100/taf100.css?Rev20.1.20"
+Const P_CON_CSS_TAF100 = "../taf100/taf100.css?Rev=20.1.20"
 
 '■変数宣言
 Dim apintErrCd			'--- エラーコード
