@@ -6,6 +6,7 @@
 '*  備考        :
 '*  更新履歴    : Rev 11.7.5   新規作成 by 橋本
 '*              : Rev 16.3.25  No.16_006 InputNumber追加対応 by 吉村
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 
 Sub asCreateMeisaiJavascript()
@@ -16,6 +17,7 @@ Sub asCreateMeisaiJavascript()
 '*  備考        :
 '*  更新履歴    : Rev 11.7.5   新規作成 by 橋本
 '*              : Rev 16.3.25  No.16_006 InputNumber追加対応 by 吉村
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
   Call cfChgStrToNum
   Call cfChgNumToStr
@@ -29,13 +31,9 @@ Sub asCreateMeisaiJavascript()
         if (!cfEqDeviceType(G_CON_DEVICE_PC)) {
             <%'数値入力用オブジェクトに表示ラベルdivを紐付'%>
             var xMaxIdx = $("#hidMeisaiCnt").val() - 0;
-            var xMaxTop = ($("body").height() - $("#divInputNumber").height() - 20);
             apInputNumber.clearInput();
             for (var xIdx = 0; xIdx <= xMaxIdx; xIdx++) {
-                var xTop = 415 + (340 * Math.floor(xIdx / 10));
-                if (xTop > xMaxTop) {
-                    xTop = xMaxTop;
-                }
+
                 <%'数量に紐づけ'%>
                 var xFuncChangeSuryo = (function(vIdx) {
                     return function() {
@@ -44,7 +42,7 @@ Sub asCreateMeisaiJavascript()
                         return true;
                     };
                 })(xIdx);
-                apInputNumber.addInput("lblSuryo" + xIdx, {"fieldId": "txtSuryo" + xIdx, "intlength":6, "formatComma":true, "name":"数量1", validate:xFuncChangeSuryo, "top":xTop, "AllowNegative":"false"});
+                apInputNumber.addInput("lblSuryo" + xIdx, {"fieldId": "txtSuryo" + xIdx, "intlength":6, "formatComma":true, "name":"数量1", validate:xFuncChangeSuryo, "AllowNegative":"false"});
             
                 <%'売価金額に紐づけ'%>
                 var xFuncChangeBaika = (function(vIdx) {
@@ -54,7 +52,7 @@ Sub asCreateMeisaiJavascript()
                         return true;
                     };
                 })(xIdx);
-                apInputNumber.addInput("lblBaikagaku" + xIdx, {"fieldId": "txtBaikagaku" + xIdx, "intlength":9, "formatComma":true, "name":"売価金額", validate:xFuncChangeBaika, "top":xTop, "AllowNegative":"false"});
+                apInputNumber.addInput("lblBaikagaku" + xIdx, {"fieldId": "txtBaikagaku" + xIdx, "intlength":9, "formatComma":true, "name":"売価金額", validate:xFuncChangeBaika, "AllowNegative":"false"});
             }
         }
     });
