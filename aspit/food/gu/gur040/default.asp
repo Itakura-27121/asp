@@ -7,6 +7,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: 2002/12/04 Ver 001 版数を001とする        by 不老
 '*  　　　　　　　: 2010/04/21 Ver 10.4.21 SVF帳票化対応      by 樋野
+'*  　　　　　　　: 2020/01/23 Ver 20.1.23 No.34 店舗価格、本部価格の表示の改修（s-1014)      by 田中(瑞)
 '************************************************************************
 %>
 <%
@@ -17,7 +18,7 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 
 <html>
-<!-- Revision 10.4.21 -->
+<!-- Revision 20.1.24 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
