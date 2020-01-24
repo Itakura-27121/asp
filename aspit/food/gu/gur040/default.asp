@@ -18,7 +18,7 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 
 <html>
-<!-- Revision 10.4.21 -->
+<!-- Revision 20.1.24 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
