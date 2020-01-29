@@ -1323,6 +1323,7 @@ Sub asCreateHtml_Meisai()
 '*  備考        :
 '*  更新履歴　  : Rev 14.2.17 新規作成 by 森川
 '*              : Rev 17.4.3  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) by 力久
+'*              : Rev 20.1.29  No.34 店舗価格、本部価格の表示の改修（s-1014）
 '************************************************************************
     Dim xIdx
 %>
@@ -1405,8 +1406,7 @@ Sub asCreateHtml_Meisai()
         <%End If %>
         <!--出荷金額-->
         <td class = "cell_field cell_right" nowrap>
-            <%=cfIIf(cfTryCInt(aparrMeisaiData(P_CON_COL_TENPO_SHIIRE_TANAKA_KUBUN,xIdx),0) = 1,aparrMeisaiData(P_CON_COL_DENPYO_SUM,xIdx),"") %>
-            
+            <%=cfIIf(cfTryCInt(aparrMeisaiData(P_CON_COL_TENPO_SHIIRE_TANAKA_KUBUN,xIdx),0) = 1,aparrMeisaiData(P_CON_COL_DENPYO_SUM,xIdx),"") %>           
         </td>
         <!--配送ﾊﾟﾀｰﾝ-->
         <td class="cell_field cell_left" nowrap>
