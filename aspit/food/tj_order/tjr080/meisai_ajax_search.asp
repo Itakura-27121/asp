@@ -48,6 +48,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.7.10  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 19.9.11  No.19_024  納品明細書の検索項目追加2(s-1003) by 藤本
 '*              : Rev 19.10.2  No.19_024  納品明細書の検索項目追加2(s-1003) (2次フェーズ) by 藤本
+'*              : Rev 20.1.29  No.34 店舗価格、本部価格の表示の改修（s-1014）
 '************************************************************************
 	'■定数宣言
 	'伝票名
@@ -1404,7 +1405,8 @@ Sub asCreateHtml_Meisai()
         <%End If %>
         <!--出荷金額-->
         <td class = "cell_field cell_right" nowrap>
-            <%=afFormatKingaku(aparrMeisaiData(P_CON_COL_DENPYO_SUM,xIdx)) %>
+            <%=cfIIf(cfTryCInt(aparrMeisaiData(P_CON_COL_TENPO_SHIIRE_TANAKA_KUBUN,xIdx),0) = 1,aparrMeisaiData(P_CON_COL_DENPYO_SUM,xIdx),"") %>
+            
         </td>
         <!--配送ﾊﾟﾀｰﾝ-->
         <td class="cell_field cell_left" nowrap>
