@@ -14,11 +14,12 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: 2010/08/17 Ver 001 新規作成  by 土井
 '*                : Rev 19.7.30  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 松尾み
+'*                : Rev 20.1.29  No.34 店舗価格、本部価格の表示の改修（s-1014）
 '************************************************************************
 %>
 
 <html>
-<!---Revision 19.7.30 -->
+<!---Revision 20.1.29 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
