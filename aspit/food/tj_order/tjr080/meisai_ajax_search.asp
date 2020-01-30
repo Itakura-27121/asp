@@ -48,6 +48,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.7.10  No.18_015 ŒyŒ¸Å—¦‘Î‰ž(s-57) - ‡BŽó”­’Fo—Í‹@”\ by —Í‹v
 '*              : Rev 19.9.11  No.19_024  ”[•i–¾×‘‚ÌŒŸõ€–Ú’Ç‰Á2(s-1003) by “¡–{
 '*              : Rev 19.10.2  No.19_024  ”[•i–¾×‘‚ÌŒŸõ€–Ú’Ç‰Á2(s-1003) (2ŽŸƒtƒF[ƒY) by “¡–{
+'*              : Rev 20.1.29  No.34 “X•Ü‰¿ŠiA–{•”‰¿Ši‚Ì•\Ž¦‚Ì‰üCis-1014j
 '************************************************************************
 	'¡’è”éŒ¾
 	'“`•[–¼
@@ -808,7 +809,7 @@ Function afCreateSQL_Meisai_Normal()
             P_CON_COL_FC_OWNER_KIGYO_NAME         = 13
             P_CON_COL_SELECT_FLG                  = 14
             P_CON_COL_SHIIRESAKI_NAME             = 15
-            P_CON_COL_TENPO_SHIIRE_TANAKA_KUBUN   = 16
+            P_CON_COL_TENPO_SHIIRE_TANKA_KUBUN   = 16
             P_CON_COL_NOHINSAKI_NAME              = 17
             P_CON_COL_DENPYO_PUBLISH_KUBUN        = 18
             P_CON_COL_KOUSHIN_FLG                 = 19
@@ -976,7 +977,7 @@ Function afCreateSQL_Meisai_FourDenpyo()
             P_CON_COL_FC_OWNER_KIGYO_CD           = 13
             P_CON_COL_FC_OWNER_KIGYO_NAME         = 14
             P_CON_COL_SELECT_FLG                  = 15
-            P_CON_COL_TENPO_SHIIRE_TANAKA_KUBUN   = 16
+            P_CON_COL_TENPO_SHIIRE_TANKA_KUBUN   = 16
             P_CON_COL_DENPYO_PUBLISH_KUBUN        = 17
             P_CON_COL_KOUSHIN_FLG                 = 18
             P_CON_COL_HAISOUPATTERN_CD            = 19
@@ -1322,6 +1323,7 @@ Sub asCreateHtml_Meisai()
 '*  ”õl        :
 '*  XV—š—ð@  : Rev 14.2.17 V‹Kì¬ by Xì
 '*              : Rev 17.4.3  No.16_074 ŽæˆøÝ’èƒ}ƒXƒ^‚Ì‰üC‚¨‚æ‚ÑŽd“üæƒ‚ƒWƒ…[ƒ‹‚Ö‚Ì•W€•\Ž¦(s-554) by —Í‹v
+'*              : Rev 20.1.29  No.34 “X•Ü‰¿ŠiA–{•”‰¿Ši‚Ì•\Ž¦‚Ì‰üCis-1014j
 '************************************************************************
     Dim xIdx
 %>
@@ -1404,7 +1406,7 @@ Sub asCreateHtml_Meisai()
         <%End If %>
         <!--o‰×‹àŠz-->
         <td class = "cell_field cell_right" nowrap>
-            <%=afFormatKingaku(aparrMeisaiData(P_CON_COL_DENPYO_SUM,xIdx)) %>
+            <%=cfIIf(cfTryCInt(aparrMeisaiData(P_CON_COL_TENPO_SHIIRE_TANKA_KUBUN,xIdx),0) = 1,aparrMeisaiData(P_CON_COL_DENPYO_SUM,xIdx),"") %>           
         </td>
         <!--”z‘—ÊßÀ°Ý-->
         <td class="cell_field cell_left" nowrap>
