@@ -66,6 +66,8 @@ Response.Charset = "Shift_JIS"
 	'--▽出力方法が【店舗別・食材毎】のときに使用
 	Const P_CON_IDX_MEISAI_TANNI_KIGYOTENPO_KEY             = 13
 	Const P_CON_IDX_MEISAI_TANNI_TENPO_SUM_EACH_SHOKUZAI    = 14
+    '--▽出力時、受注予定金額制御のときに使用
+	Const P_CON_IDX_MEISAI_TENPO_SHIIRE_TANKA_KUBUN         = 18
 	
 	Dim xintOutputTanni         '出力単位
 	Dim xintOutputOrder         '出力順(検索条件表示部で使用)
@@ -356,6 +358,7 @@ Function afGetWorkDataList_KigyoTenpo_Tanni()
 	End If
 	xSql = xSql & ",COUNT(TMP.[企業CD]) AS 受注件数"		                                    '4
     xSql = xSql & ",IsNull(SUM([SVJ_受注予定照会2014].[受注予定金額]),0) AS 受注予定金額"	    '5
+    xSql = xSql & ",[SVJ_受注予定照会2014].[店舗仕入単価設定区分]"                '18
     If apintKaiPageHaisouPattern = 1 Then
 	    xSql = xSql & ",[SVJ_受注予定照会2014].[配送ﾊﾟﾀｰﾝCD]"			                        '6
 	    xSql = xSql & ",[SVJ_受注予定照会2014].[配送ﾊﾟﾀｰﾝ名称]"			                        '7
@@ -379,6 +382,7 @@ Function afGetWorkDataList_KigyoTenpo_Tanni()
 	        xSql = xSql & ",[店舗CD]"
 	        Call csMonitorLog("meisai_ajax_search.asp", "afGetWorkDataList_KigyoTenpo_Tanni6")
 	    End If
+        xSql = xSql & " ,ISNULL([M_企業仕入先].[店舗仕入単価設定区分],0) AS 店舗仕入単価設定区分"
 	    xSql = xSql & "   FROM [SVJ_受注予定照会2014] WITH(NOLOCK)"
 	    xSql = xSql & "   WHERE [SESSIONID] = ?"
 	    xSql = xSql & "   AND [作成日時] = ?"
@@ -414,7 +418,7 @@ Function afGetWorkDataList_KigyoTenpo_Tanni()
     xSql = xSql & "    SELECT "
     xSql = xSql & "      SESSIONID "
     xSql = xSql & "      , [作成日時] "
-    xSql = xSql & "      , [企業CD] "
+    xSql = xSql & "      , [SVJ_受注予定照会2014].[企業CD] "
     xSql = xSql & "      , [企業名称] "
     xSql = xSql & "      , [店舗CD] "
     xSql = xSql & "      , [店舗名称] "
@@ -425,6 +429,7 @@ Function afGetWorkDataList_KigyoTenpo_Tanni()
     xSql = xSql & "      , SUM([受注予定金額]) AS 受注予定金額 "
     xSql = xSql & "      , [部門CD] "
     xSql = xSql & "      , [配送ﾊﾟﾀｰﾝCD] "
+    xSql = xSql & "      , [店舗仕入単価設定区分] "
 	If apintKaiPageHaisouPattern = 1 Then
         xSql = xSql & "  , [配送ﾊﾟﾀｰﾝ名称] "
     End If
@@ -432,6 +437,9 @@ Function afGetWorkDataList_KigyoTenpo_Tanni()
     xSql = xSql & "      , [選択ﾌﾗｸﾞ] "
     xSql = xSql & "    FROM "
     xSql = xSql & "      [SVJ_受注予定照会2014] WITH (NOLOCK) "
+    xSql = xSql & "      LEFT JOIN [M_企業仕入先] "
+    xSql = xSql & "      ON [SVJ_受注予定照会2014].[企業CD]=[M_企業仕入先].[企業CD] "
+    xSql = xSql & "      AND [SVJ_受注予定照会2014].[仕入先CD]=[M_企業仕入先].[仕入先CD] "
 	xSql = xSql & "    WHERE [SESSIONID] = ?"
 	xSql = xSql & "      AND [作成日時] = ?"
 	Call xParameterList.AddVarchar(Session.SessionID, 20)	'SESSIONID, varchar(20)
@@ -439,7 +447,7 @@ Function afGetWorkDataList_KigyoTenpo_Tanni()
     xSql = xSql & "    GROUP BY "
     xSql = xSql & "      SESSIONID "
     xSql = xSql & "      , [作成日時] "
-    xSql = xSql & "      , [企業CD] "
+    xSql = xSql & "      , [SVJ_受注予定照会2014].[企業CD] "
     xSql = xSql & "      , [企業名称] "
     xSql = xSql & "      , [店舗CD] "
     xSql = xSql & "      , [店舗名称] "
@@ -449,6 +457,7 @@ Function afGetWorkDataList_KigyoTenpo_Tanni()
     xSql = xSql & "      , [発注単位] "
     xSql = xSql & "      , [部門CD] "
     xSql = xSql & "      , [配送ﾊﾟﾀｰﾝCD] "
+    xSql = xSql & "      , [店舗仕入単価設定区分] "
 	If apintKaiPageHaisouPattern = 1 Then
         xSql = xSql & "  , [配送ﾊﾟﾀｰﾝ名称] "
     End If
@@ -506,6 +515,7 @@ Function afGetWorkDataList_KigyoTenpo_Tanni()
 	xSql = xSql & " GROUP BY"
 	xSql = xSql & " [SVJ_受注予定照会2014].[企業CD]"
 	xSql = xSql & ",[SVJ_受注予定照会2014].[企業名称]"
+    xSql = xSql & ",[SVJ_受注予定照会2014].[店舗仕入単価設定区分]"
 	If xintOutputTanni = P_CON_OUTPUT_TANNI_TENPO Then
 	    xSql = xSql & ",[SVJ_受注予定照会2014].[店舗CD]"
 	    xSql = xSql & ",[SVJ_受注予定照会2014].[店舗名称]"
