@@ -10,6 +10,7 @@ Sub asCreateHtml_Default()
 '*  引数		: 無し
 '*  備考		: 
 '*  更新履歴    : Rev 15.2.6 新在庫棚卸管理システム対応 新規作成 by 森川
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 Dim xDivCommandClass
     If cfEqDeviceType(G_CON_DEVICE_PC) Then
@@ -115,22 +116,6 @@ Call csCommonDivHtml()
 </div>
 <img id="imgAjaxWait" src="<%= G_CON_IMG_ICON_AJAX_WAIT%>">
 <div id="idAjaxWaitBlock">&nbsp;</div>
-
-
-<%If Not cfEqDeviceType(G_CON_DEVICE_PC) Then%>
-	<SCRIPT LANGUAGE="JavaScript">
-	<!--
-	var jScreenWidth = document.body.clientWidth;//画面サイズ
-
-	var jTableWidth = 1170  // 明細のTABLE幅
-
-	var jScreenZoom = jScreenWidth / jTableWidth * 98.5
-
-	document.body.style.zoom=jScreenZoom+'%'
-	//-->
-	</SCRIPT>	
-	
-<%End If%>
 	
 <%
 '--------------------------------------------------
