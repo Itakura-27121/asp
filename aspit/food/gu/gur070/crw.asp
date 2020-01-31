@@ -18,7 +18,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: 2010/08/18 Ver 001 新規作成  by 土井
 '*                : Rev 19.7.30  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 松尾み
-'*                : Rev 20.1.29  No.34 店舗価格、本部価格の表示の改修（s-1014）
+'*                : Rev 20.1.29  No.34 店舗価格、本部価格の表示の改修（s-1014）by 川浪
 '************************************************************************
 
 Response.Buffer = TRUE 
@@ -353,7 +353,8 @@ Dim i
 			xSql = xSql & ",	外税消費税金額"
 			xSql = xSql & ",	税込売掛金額"
 			xSql = xSql & ",	締状態"
-			xSql = xSql & ",	承認ﾌﾗｸﾞ) "
+			xSql = xSql & ",	承認ﾌﾗｸﾞ"
+            xSql = xSql & ",	金額表示ﾌﾗｸﾞ) "
 		Else
 			xSql = xSql & " UNION ALL " 
 		End If
@@ -385,6 +386,7 @@ Dim i
 		xSql = xSql & ",	CASE WHEN S_買掛締.締年月日 IS NOT NULL THEN '' ELSE "
 		xSql = xSql & "			(CASE WHEN S_買掛仮締.締年月日 IS NOT NULL THEN '仮' ELSE '未' END) END 締状態"
 		xSql = xSql & ",	IsNull(S_買掛仮締.仮締承認ﾌﾗｸﾞ, 9) "
+       	xSql = xSql & ",	CASE WHEN M_企業仕入先.店舗仕入単価設定区分=1 THEN 1 ELSE 0 END"
 
 		xSql = xSql & "	FROM (SELECT S_仕入伝票HF.企業CD"
 		xSql = xSql & "             , S_仕入伝票HF.仕入先CD"
@@ -494,6 +496,7 @@ Dim i
     xSql = xSql & ",	消費税金額_新軽減税率対象"
     xSql = xSql & ",	消費税金額_旧標準税率対象"
     xSql = xSql & ",	消費税金額_新標準税率対象"
+    xSql = xSql & ",	金額表示ﾌﾗｸﾞ"
     xSql = xSql & " )"
 
 	For i = 0 to ubound(agstrKigyoDataTbl, 2)
@@ -554,6 +557,7 @@ Dim i
             xSql = xSql & ",	CASE WHEN M_企業仕入先.店舗仕入単価設定区分=1 THEN NULL ELSE SUM(ISNULL(WK.店舗伝票金額_旧標準税率_消費税,0)) END 消費税金額_旧標準税率対象"
             xSql = xSql & ",	CASE WHEN M_企業仕入先.店舗仕入単価設定区分=1 THEN NULL ELSE SUM(ISNULL(WK.店舗伝票金額_新標準税率_消費税,0)) END 消費税金額_新標準税率対象"
         End If
+            xSql = xSql & ",	CASE WHEN M_企業仕入先.店舗仕入単価設定区分=1 THEN 1 ELSE 0 END"
 
 		xSql = xSql & "	FROM (SELECT VS_仕入伝票HF.企業CD"
 		xSql = xSql & "             , VS_仕入伝票HF.仕入先CD"
@@ -733,6 +737,7 @@ Const X_CON_SUM = 7                    '合計
     xSql = xSql & ",	承認ﾌﾗｸﾞ"
     xSql = xSql & ",	税率別合計区分"
 	xSql = xSql & ",	合計対象表示ラベル"
+    xSql = xSql & ",	金額表示ﾌﾗｸﾞ"
     xSql = xSql & " )"
 
     Dim InsertFlg
@@ -824,6 +829,7 @@ Const X_CON_SUM = 7                    '合計
             Case Else
                 xSql = xSql & ",	'合計' " 
 	        End Select
+                xSql = xSql & ",	COUNT (CASE WHEN SVU_売掛一覧K.金額表示ﾌﾗｸﾞ=0 THEN 1 ELSE NULL END) "
 
 	        xSql = xSql & "	FROM SVU_売掛一覧K WITH(NOLOCK)"
             xSql = xSql & "	WHERE SVU_売掛一覧K.SESSIONID = '" & agstrSessionID &"'"
@@ -1041,7 +1047,8 @@ Dim xOrderby
 	    	xSelect = xSelect & ", SUM(外税消費税金額)+ISNULL(調整伝票外税消費税金額,0) AS 外税消費税金額"
 	    	xSelect = xSelect & ", SUM(税込売掛金額)+ISNULL(調整伝票外税消費税金額,0) AS 税込売掛金額"
 	    	xSelect = xSelect & ", 締状態 "
-	    	xGroupby = "GROUP BY 締年月, 締対象年月日, 企業CD, 企業名, 締状態, 調整伝票外税消費税金額 "
+            xSelect = xSelect & ", 金額表示ﾌﾗｸﾞ "
+	    	xGroupby = "GROUP BY 締年月, 締対象年月日, 企業CD, 企業名, 締状態, 調整伝票外税消費税金額, 金額表示ﾌﾗｸﾞ "
 	    	xOrderby = "ORDER BY 締対象年月日, 企業CD, 締状態 "
 	    Else
 	    	'店舗単位
@@ -1050,7 +1057,8 @@ Dim xOrderby
 	    	xSelect = xSelect & ", SUM(外税消費税金額) AS 外税消費税金額, SUM(税込売掛金額) AS 税込売掛金額"
 	    	xSelect = xSelect & ", 調整伝票外税消費税金額"
 	    	xSelect = xSelect & ", 締状態 "
-	    	xGroupby = "GROUP BY 締年月, 締対象年月日, 企業CD, 企業名, 店舗CD, 店舗名, 調整伝票外税消費税金額, 締状態 "
+            xSelect = xSelect & ", 金額表示ﾌﾗｸﾞ "
+	    	xGroupby = "GROUP BY 締年月, 締対象年月日, 企業CD, 企業名, 店舗CD, 店舗名, 調整伝票外税消費税金額, 締状態, 金額表示ﾌﾗｸﾞ "
 	    	xOrderby = "ORDER BY 締対象年月日, 企業CD, 店舗CD, 締状態 "
 	    End If
 	
@@ -1063,8 +1071,8 @@ Dim xOrderby
 	    	xSelect = xSelect & ", SUM(売掛税抜金額) AS 売掛税抜金額"
 	    	xSelect = xSelect & ", SUM(消費税金額)+ISNULL(調整伝票外税消費税金額,0) AS 消費税金額"
 	    	xSelect = xSelect & ", SUM(売掛税込金額)+ISNULL(調整伝票外税消費税金額,0) AS 売掛税込金額"
-	    	xSelect = xSelect & ", 締状態, 税率別合計区分, 合計対象表示ラベル, 合計行罫線表示フラグ "
-	    	xGroupby = "GROUP BY 締年月, 締対象年月日, 企業CD, 企業名, 締状態, 調整伝票外税消費税金額, 税率別合計区分, 合計対象表示ラベル, 合計行罫線表示フラグ "
+	    	xSelect = xSelect & ", 締状態, 税率別合計区分, 合計対象表示ラベル, 合計行罫線表示フラグ , 金額表示ﾌﾗｸﾞ"
+	    	xGroupby = "GROUP BY 締年月, 締対象年月日, 企業CD, 企業名, 締状態, 調整伝票外税消費税金額, 税率別合計区分, 合計対象表示ラベル, 合計行罫線表示フラグ, 金額表示ﾌﾗｸﾞ "
 	    	xOrderby = "ORDER BY 税率別合計区分, 締対象年月日, 企業CD, 締状態 "
 	    Else
 	    	'店舗単位
@@ -1072,8 +1080,8 @@ Dim xOrderby
 	    	xSelect = xSelect & ", SUM(売掛税抜金額) AS 売掛税抜金額"
 	    	xSelect = xSelect & ", SUM(消費税金額) AS 消費税金額, SUM(ISNULL(消費税金額,0)) AS 消費税金額_計算用, SUM(売掛税込金額) AS 売掛税込金額"
 	    	xSelect = xSelect & ", 調整伝票外税消費税金額"
-	    	xSelect = xSelect & ", 締状態, 税率別合計区分, 合計対象表示ラベル, 合計行罫線表示フラグ "
-	    	xGroupby = "GROUP BY 締年月, 締対象年月日, 企業CD, 企業名, 店舗CD, 店舗名, 調整伝票外税消費税金額, 締状態, 税率別合計区分, 合計対象表示ラベル, 合計行罫線表示フラグ "
+	    	xSelect = xSelect & ", 締状態, 税率別合計区分, 合計対象表示ラベル, 合計行罫線表示フラグ, 金額表示ﾌﾗｸﾞ "
+	    	xGroupby = "GROUP BY 締年月, 締対象年月日, 企業CD, 企業名, 店舗CD, 店舗名, 調整伝票外税消費税金額, 締状態, 税率別合計区分, 合計対象表示ラベル, 合計行罫線表示フラグ, 金額表示ﾌﾗｸﾞ "
 	    	xOrderby = "ORDER BY 税率別合計区分, 締対象年月日, 企業CD, 店舗CD, 締状態 "
 	    End If
 	
