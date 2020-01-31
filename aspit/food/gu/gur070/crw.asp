@@ -224,6 +224,7 @@ On error Resume Next
 	'帳票データの存在チェック
 	Select Case csIsReportDataExist(xSQL, false)
 		Case SQL_NG			'SQLエラー
+            Call csOutputLogtxt(Err.Number, Err.Description & "：" & xSQL, "Error", Session("PROCID"))
 			asErrorHTML(99)
 			Exit Function
 		Case SQL_DATA_NONE	'データ無し
@@ -329,7 +330,7 @@ Function afInsertSVUSql()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2010/08/17 Ver 001 新規作成  by 土井
-'*            : Rev 20.1.29  No.34 店舗価格、本部価格の表示の改修（s-1014）
+'*            : Rev 20.1.29  No.34 店舗価格、本部価格の表示の改修（s-1014）by 川浪
 '************************************************************************
 Dim xSql	'SQL文
 Dim i
@@ -460,7 +461,7 @@ Function afInsertSVUSqlK()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: Rev 19.7.30  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 松尾み
-'*            : Rev 20.1.29  No.34 店舗価格、本部価格の表示の改修（s-1014）
+'*            : Rev 20.1.29  No.34 店舗価格、本部価格の表示の改修（s-1014）by 川浪
 '************************************************************************
 Dim xSql	'SQL文
 Dim i
@@ -706,6 +707,7 @@ Function afInsertSVUSqlKSum()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: Rev 19.7.30  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 松尾み
+'*            : Rev 20.1.29  No.34 店舗価格、本部価格の表示の改修（s-1014）by 川浪
 '************************************************************************
 Dim xSql	'SQL文
 Dim xTaxRateSumKubun    '税率別合計区分
@@ -1032,6 +1034,7 @@ Function afSelectSVUSql()
 '*  備考　　　:
 '*  更新履歴　: 2010/08/17 Ver 001 新規作成  by 土井
 '*            : Rev 19.7.30  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 松尾み
+'*            : Rev 20.1.29  No.34 店舗価格、本部価格の表示の改修（s-1014）by 川浪
 '************************************************************************
 Dim xSql	'SQL文
 Dim xSelect
@@ -1071,7 +1074,7 @@ Dim xOrderby
 	    	xSelect = xSelect & ", SUM(売掛税抜金額) AS 売掛税抜金額"
 	    	xSelect = xSelect & ", SUM(消費税金額)+ISNULL(調整伝票外税消費税金額,0) AS 消費税金額"
 	    	xSelect = xSelect & ", SUM(売掛税込金額)+ISNULL(調整伝票外税消費税金額,0) AS 売掛税込金額"
-	    	xSelect = xSelect & ", 締状態, 税率別合計区分, 合計対象表示ラベル, 合計行罫線表示フラグ , 金額表示ﾌﾗｸﾞ"
+	    	xSelect = xSelect & ", 締状態, 税率別合計区分, 合計対象表示ラベル, 合計行罫線表示フラグ , 金額表示ﾌﾗｸﾞ "
 	    	xGroupby = "GROUP BY 締年月, 締対象年月日, 企業CD, 企業名, 締状態, 調整伝票外税消費税金額, 税率別合計区分, 合計対象表示ラベル, 合計行罫線表示フラグ, 金額表示ﾌﾗｸﾞ "
 	    	xOrderby = "ORDER BY 税率別合計区分, 締対象年月日, 企業CD, 締状態 "
 	    Else
