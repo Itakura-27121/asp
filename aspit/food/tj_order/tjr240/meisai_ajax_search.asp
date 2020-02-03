@@ -384,7 +384,6 @@ Function afGetWorkDataList_KigyoTenpo_Tanni()
 	        xSql = xSql & ",[店舗CD]"
 	        Call csMonitorLog("meisai_ajax_search.asp", "afGetWorkDataList_KigyoTenpo_Tanni6")
 	    End If
-        xSql = xSql & " ,ISNULL([M_企業仕入先].[店舗仕入単価設定区分],0) AS 店舗仕入単価設定区分"
 	    xSql = xSql & "   FROM [SVJ_受注予定照会2014] WITH(NOLOCK)"
 	    xSql = xSql & "   WHERE [SESSIONID] = ?"
 	    xSql = xSql & "   AND [作成日時] = ?"
@@ -415,7 +414,7 @@ Function afGetWorkDataList_KigyoTenpo_Tanni()
 	    xSql = xSql & ",1 AS 行数"			                                                    '10
 	    Call csMonitorLog("meisai_ajax_search.asp", "afGetWorkDataList_KigyoTenpo_Tanni10")
 	End If	
-        xSql = xSql & ",[SVJ_受注予定照会2014].[店舗仕入単価設定区分]"                          '11
+    xSql = xSql & ",[SVJ_受注予定照会2014].[店舗仕入単価設定区分]"                          '11
 	
     xSql = xSql & "  FROM ( "
     xSql = xSql & "    SELECT "
