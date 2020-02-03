@@ -355,7 +355,7 @@ Dim i
 			xSql = xSql & ",	税込売掛金額"
 			xSql = xSql & ",	締状態"
 			xSql = xSql & ",	承認ﾌﾗｸﾞ"
-            xSql = xSql & ",	金額表示ﾌﾗｸﾞ) "
+            xSql = xSql & ",	非表示ﾌﾗｸﾞ) "
 		Else
 			xSql = xSql & " UNION ALL " 
 		End If
@@ -497,7 +497,7 @@ Dim i
     xSql = xSql & ",	消費税金額_新軽減税率対象"
     xSql = xSql & ",	消費税金額_旧標準税率対象"
     xSql = xSql & ",	消費税金額_新標準税率対象"
-    xSql = xSql & ",	金額表示ﾌﾗｸﾞ"
+    xSql = xSql & ",	非表示ﾌﾗｸﾞ"
     xSql = xSql & " )"
 
 	For i = 0 to ubound(agstrKigyoDataTbl, 2)
@@ -739,7 +739,7 @@ Const X_CON_SUM = 7                    '合計
     xSql = xSql & ",	承認ﾌﾗｸﾞ"
     xSql = xSql & ",	税率別合計区分"
 	xSql = xSql & ",	合計対象表示ラベル"
-    xSql = xSql & ",	金額表示ﾌﾗｸﾞ"
+    xSql = xSql & ",	非表示ﾌﾗｸﾞ"
     xSql = xSql & " )"
 
     Dim InsertFlg
@@ -831,7 +831,7 @@ Const X_CON_SUM = 7                    '合計
             Case Else
                 xSql = xSql & ",	'合計' " 
 	        End Select
-                xSql = xSql & ",	COUNT (CASE WHEN SVU_売掛一覧K.金額表示ﾌﾗｸﾞ=0 THEN 1 ELSE NULL END) "
+                xSql = xSql & ",	COUNT (CASE WHEN SVU_売掛一覧K.非表示ﾌﾗｸﾞ=0 THEN 1 ELSE NULL END) "
 
 	        xSql = xSql & "	FROM SVU_売掛一覧K WITH(NOLOCK)"
             xSql = xSql & "	WHERE SVU_売掛一覧K.SESSIONID = '" & agstrSessionID &"'"
@@ -1050,8 +1050,8 @@ Dim xOrderby
 	    	xSelect = xSelect & ", SUM(外税消費税金額)+ISNULL(調整伝票外税消費税金額,0) AS 外税消費税金額"
 	    	xSelect = xSelect & ", SUM(税込売掛金額)+ISNULL(調整伝票外税消費税金額,0) AS 税込売掛金額"
 	    	xSelect = xSelect & ", 締状態 "
-            xSelect = xSelect & ", 金額表示ﾌﾗｸﾞ "
-	    	xGroupby = "GROUP BY 締年月, 締対象年月日, 企業CD, 企業名, 締状態, 調整伝票外税消費税金額, 金額表示ﾌﾗｸﾞ "
+            xSelect = xSelect & ", 非表示ﾌﾗｸﾞ "
+	    	xGroupby = "GROUP BY 締年月, 締対象年月日, 企業CD, 企業名, 締状態, 調整伝票外税消費税金額, 非表示ﾌﾗｸﾞ "
 	    	xOrderby = "ORDER BY 締対象年月日, 企業CD, 締状態 "
 	    Else
 	    	'店舗単位
@@ -1060,8 +1060,8 @@ Dim xOrderby
 	    	xSelect = xSelect & ", SUM(外税消費税金額) AS 外税消費税金額, SUM(税込売掛金額) AS 税込売掛金額"
 	    	xSelect = xSelect & ", 調整伝票外税消費税金額"
 	    	xSelect = xSelect & ", 締状態 "
-            xSelect = xSelect & ", 金額表示ﾌﾗｸﾞ "
-	    	xGroupby = "GROUP BY 締年月, 締対象年月日, 企業CD, 企業名, 店舗CD, 店舗名, 調整伝票外税消費税金額, 締状態, 金額表示ﾌﾗｸﾞ "
+            xSelect = xSelect & ", 非表示ﾌﾗｸﾞ "
+	    	xGroupby = "GROUP BY 締年月, 締対象年月日, 企業CD, 企業名, 店舗CD, 店舗名, 調整伝票外税消費税金額, 締状態, 非表示ﾌﾗｸﾞ "
 	    	xOrderby = "ORDER BY 締対象年月日, 企業CD, 店舗CD, 締状態 "
 	    End If
 	
@@ -1074,8 +1074,8 @@ Dim xOrderby
 	    	xSelect = xSelect & ", SUM(売掛税抜金額) AS 売掛税抜金額"
 	    	xSelect = xSelect & ", SUM(消費税金額)+ISNULL(調整伝票外税消費税金額,0) AS 消費税金額"
 	    	xSelect = xSelect & ", SUM(売掛税込金額)+ISNULL(調整伝票外税消費税金額,0) AS 売掛税込金額"
-	    	xSelect = xSelect & ", 締状態, 税率別合計区分, 合計対象表示ラベル, 合計行罫線表示フラグ , 金額表示ﾌﾗｸﾞ "
-	    	xGroupby = "GROUP BY 締年月, 締対象年月日, 企業CD, 企業名, 締状態, 調整伝票外税消費税金額, 税率別合計区分, 合計対象表示ラベル, 合計行罫線表示フラグ, 金額表示ﾌﾗｸﾞ "
+	    	xSelect = xSelect & ", 締状態, 税率別合計区分, 合計対象表示ラベル, 合計行罫線表示フラグ , 非表示ﾌﾗｸﾞ "
+	    	xGroupby = "GROUP BY 締年月, 締対象年月日, 企業CD, 企業名, 締状態, 調整伝票外税消費税金額, 税率別合計区分, 合計対象表示ラベル, 合計行罫線表示フラグ, 非表示ﾌﾗｸﾞ "
 	    	xOrderby = "ORDER BY 税率別合計区分, 締対象年月日, 企業CD, 締状態 "
 	    Else
 	    	'店舗単位
@@ -1083,8 +1083,8 @@ Dim xOrderby
 	    	xSelect = xSelect & ", SUM(売掛税抜金額) AS 売掛税抜金額"
 	    	xSelect = xSelect & ", SUM(消費税金額) AS 消費税金額, SUM(ISNULL(消費税金額,0)) AS 消費税金額_計算用, SUM(売掛税込金額) AS 売掛税込金額"
 	    	xSelect = xSelect & ", 調整伝票外税消費税金額"
-	    	xSelect = xSelect & ", 締状態, 税率別合計区分, 合計対象表示ラベル, 合計行罫線表示フラグ, 金額表示ﾌﾗｸﾞ "
-	    	xGroupby = "GROUP BY 締年月, 締対象年月日, 企業CD, 企業名, 店舗CD, 店舗名, 調整伝票外税消費税金額, 締状態, 税率別合計区分, 合計対象表示ラベル, 合計行罫線表示フラグ, 金額表示ﾌﾗｸﾞ "
+	    	xSelect = xSelect & ", 締状態, 税率別合計区分, 合計対象表示ラベル, 合計行罫線表示フラグ, 非表示ﾌﾗｸﾞ "
+	    	xGroupby = "GROUP BY 締年月, 締対象年月日, 企業CD, 企業名, 店舗CD, 店舗名, 調整伝票外税消費税金額, 締状態, 税率別合計区分, 合計対象表示ラベル, 合計行罫線表示フラグ, 非表示ﾌﾗｸﾞ "
 	    	xOrderby = "ORDER BY 税率別合計区分, 締対象年月日, 企業CD, 店舗CD, 締状態 "
 	    End If
 	
