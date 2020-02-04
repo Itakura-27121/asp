@@ -51,8 +51,8 @@ $(function () {
 				Phase               : <%= P_CON_PHASE_COMMAND2 %>
 			}
 			, function (text, status, request) {
-			    //戻るボタン非表示
-			    $("#divBackBtn").hide();
+			    //トップ・メニュー・戻る 非表示
+			    $("#idMenuButtonTable").hide();
 				//Ajax処理
 				$("#divMeisai").load("../tjf010/ajax.asp"
 				, {
@@ -77,8 +77,8 @@ $(function () {
 					,hidHacchuKbn			 : $('#hidHacchuKbn').val()								//発注区分対象
 				  }
 				, function (text, status, request) {
-				    //戻るボタン表示
-				    $("#divBackBtn").show();
+				    //トップ・メニュー・戻る 表示
+				    $("#idMenuButtonTable").show();
 					if (asjExecute_CallBack(text, status)){
 					}
 				});
