@@ -8,6 +8,7 @@
 '*  　　　　　　:   に値を入れること！！
 '*  　　　　　　:   【0:店舗 1:店舗・本部 2:店舗・配送 3:本部・配送 無：全て】
 '*  更新履歴	: 2012/10/22 新規作成 by tamura
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 
@@ -24,6 +25,7 @@ Sub asSearchTenpo_JavaScript(xKigyoCode, xSelectId, xDivIdReturnPage, xMeisaiPag
 '*              : xKijunbi         : 基準日（この日から非表示）
 '*  備考		:
 '*  更新履歴	: 2012/10/22 新規作成 by tamura
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 Dim xFile
 	'ﾀﾌﾞﾚｯﾄ
@@ -131,7 +133,7 @@ function cfSearchTenpo_Select(xCode) {
 	//if (document.getElementById("<%=xSelectId%>").onchange != null) {
 	//	document.getElementById("<%=xSelectId%>").onchange();
 	//}
-	cfLoadBumonSelect();
+	afLoadBumonSelect();
 	cfLoadShiiresakiSelect();
 	//afLoadHacchuBunruiSelect();
 	cfSearchTenpo_Clear();
