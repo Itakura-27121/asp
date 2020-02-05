@@ -14,6 +14,7 @@ Sub asCreateHtml_Default()
 '*              : Rev 16.2.17  IE9のレイアウト異常対応 by 森川
 '*  　　　　    : Rev 16.9.7   No.16_028 スマホ一発発注　他（Tab部門、発注ﾚｽﾎﾟﾝｽ)by 力久
 '*              : Rev 16.11.2  共通関数の引数変更対応 by 吉村
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 Dim xDivHeaderWidth
 Dim xDivCommandClass
@@ -46,6 +47,9 @@ Call csIncludeCommonCssHtmlHeader()
 %>
 <link rel="StyleSheet" type="text/css" href="<%cwStr(apSpec.strSystemCss)%>">
 <link rel="StyleSheet" type="text/css" href="<%cwStr(apSpec.strProgramCss)%>">
+<% If cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then %>
+<link rel="StyleSheet" type="text/css" href="../thf110/program_smartphone.css?Rev=20.1.20">
+<% End If %>
 <title><%= apSpec.strTitleBrowser%></title>
 
 <%If Not cfEqDeviceType(G_CON_DEVICE_PC) Then
