@@ -8,6 +8,7 @@
 '*  更新履歴　　: Rev 11.7.4 新規作成 by 池松
 '*      　      : Rev 15.6.4 <colgroup>廃止 by 田中
 '*              : Rev 16.5.23  [No.16_011] 検索条件制御(売上一部機能) by 江崎
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 
 '変数宣言
@@ -704,6 +705,7 @@ Sub asMakeSearchJyokenHTML()
 '*  備考　　　:
 '*  更新履歴　: Rev 11.7.4 新規作成  by 池松
 '*         　 : Rev 15.6.4 <colgroup>廃止 by 田中
+'*            : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 Dim xColTitle
 Dim xMultipleSize
@@ -751,7 +753,7 @@ Dim xColHeight
   <div id="areaChiku" style="display:none;"> 
     <table width="100%" height="<%=xTblHeight%>">
 	    <tr>
-	      <td width="102px" class="common_search_cell_header">地区名</td>
+	      <td width="100px" class="common_search_cell_header" style="border-left: 0;">地区名</td>
 	      <td class="cell_field">
 	        <input type="hidden" id="idSelect_Chiku_InitValue" name="idSelect_Chiku_InitValue" value="<%=apstrChikuInit%>">
 	        <select id="idChikuSelector" name='selChikuList' class='sel_100per' 
@@ -759,7 +761,7 @@ Dim xColHeight
 	      </td>
 	    </tr>
 	    <tr>
-	      <td class="common_search_cell_header" height="<%=xColHeight%>">出力内容</td>
+	      <td class="common_search_cell_header" height="<%=xColHeight%>" style="border-left: 0;">出力内容</td>
 	      <td class='cell_field' height="<%=xTblHeight%>">
 		    <input type='radio' value='1' name='rdoListChiku' id='rdoListChiku_1' 
 			       <% if apstrSortChiku = 1 then %> checked <% end if %>>
@@ -775,7 +777,7 @@ Dim xColHeight
   <div id="areaGyotai" style="display:none;"> 
     <table width="100%" height="<%=xTblHeight%>">
 	    <tr>
-	      <td width="102px" class="common_search_cell_header">業態名</td>
+	      <td width="100px" class="common_search_cell_header" style="border-left: 0;">業態名</td>
 	      <td class="cell_field">
 	        <input type="hidden" id="idSelect_Gyotai_InitValue" name="idSelect_Gyotai_InitValue" value="<%=apstrGyotaiInit%>">
 	        <select id="idGyotaiSelector" name='selGyotaiList' class='sel_100per' 
@@ -783,7 +785,7 @@ Dim xColHeight
 	      </td>
 	    </tr>
 	    <tr>
-	      <td class="common_search_cell_header" height="<%=xColHeight%>">出力内容</td>
+	      <td class="common_search_cell_header" height="<%=xColHeight%>" style="border-left: 0;">出力内容</td>
 	      <td class='cell_field' height="<%=xTblHeight%>">
 		    <input type='radio' value='1' name='rdoListGyotai' id='rdoListGyotai_1' 
 			       <% if apstrSortChiku = 1 then %> checked <% end if %>>
@@ -799,7 +801,7 @@ Dim xColHeight
   <div id="areaTenpo" style="display:none;"> 
     <table width="100%" height="<%=xTblHeight%>">
 	    <tr>
-	      <td width="102px" class="cell_header_search">店舗名
+	      <td width="100px" class="cell_header_search" style="border-left: 0;">店舗名
 		      <img src="<%=G_CON_IMG_ICON_SEARCH_GLASS%>" id="imgTenpoSearch" 
 			       class="img_button TenpoSearchAreaOpener" width="20px" height="20px">
 		  </td>
@@ -810,7 +812,7 @@ Dim xColHeight
 	      </td>
 	    </tr>
 	    <tr>
-		  <td class="common_search_cell_header" height="<%=xColHeight%>">出力内容</td>
+		  <td class="common_search_cell_header" height="<%=xColHeight%>" style="border-left: 0;">出力内容</td>
 		  <td class="cell_field">
 		    <input type="radio" value="0" name="rdoShuturyoku" id="rdoShuturyoku_0" <% if apintShuturyoku = 0 then %> checked <% end if %>>
 			  <label for="rdoShuturyoku_0">店舗明細</label>
