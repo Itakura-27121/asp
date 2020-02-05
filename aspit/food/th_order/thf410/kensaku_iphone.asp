@@ -25,6 +25,7 @@
 '*              : Rev 14.2.14  棚卸未実施、未検品/使用数ﾏｲﾅｽチェック機能追加 by tamura
 '*              : Rev 14.7.2   確認処理の追加対応 by 吉村
 '*              : Rev 15.1.5   No.14_040 新受発注対応 by 安田
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 	
 	call asKensakuMain_iPhone()
@@ -77,6 +78,7 @@ sub asMakeHTML
 '*              : Rev 14.2.14  棚卸未実施、未検品/使用数ﾏｲﾅｽチェック機能追加 by tamura
 '*              : Rev 14.7.2   確認処理の追加対応 by 吉村
 '*              : Rev 15.1.5   No.14_040 新受発注対応 by 安田
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 Dim xIdx
 '日付
@@ -223,7 +225,7 @@ Dim xDayReferenceTo
     <div class="global-main">
     
     <form action="meisai_ctrl.asp" method="post" name="frmSearch" target="_self" onsubmit="return false;">
-        <table width="100%" cellpadding="0" cellspacing="0">
+        <table width="100%" cellpadding="0" cellspacing="0" style="cursor:pointer;">
         <tr>
             <td colspan="2">
                 <table class="tbl_radius tbl_shadow tbl_border" width="100%" cellpadding="0" cellspacing="0">
