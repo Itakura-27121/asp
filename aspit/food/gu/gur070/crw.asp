@@ -838,11 +838,11 @@ Const X_CON_SUM = 7                    '合計
             Case Else
                 xSql = xSql & ",	'合計' " 
 	        End Select
-            If CStr(Request("rdoDispMoneyKbn")) = "1" Then	'金額表示区分
-       	        xSql = xSql & ",	CASE WHEN M_企業仕入先.店舗仕入単価設定区分=1 THEN 1 ELSE 0 END"
-            Else
+             If CStr(Request("rdoDispMoneyKbn")) = "1" Then	'金額表示区分
+                xSql = xSql & ",	COUNT (CASE WHEN SVU_売掛一覧K.金額非表示ﾌﾗｸﾞ=0 THEN 1 ELSE NULL END) "
+             Else
                 xSql = xSql & ",	0 "
-            End If
+             End If
 
 	        xSql = xSql & "	FROM SVU_売掛一覧K WITH(NOLOCK)"
             xSql = xSql & "	WHERE SVU_売掛一覧K.SESSIONID = '" & agstrSessionID &"'"
