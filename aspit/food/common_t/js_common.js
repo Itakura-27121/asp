@@ -635,13 +635,13 @@ function csSetPopupSize() {
         var xWidth  = $(document).width();
         var xBackgroundHeight;
         var xBackgroundWidth;
-        if ($(".PopupBackgroundWrapper").size != 0 && $(".PopupBackgroundWrapper").css("display") === "block") {
+        if ($(".PopupBackgroundWrapper").size != 0 && cfIsDisplayBlock($(".PopupBackgroundWrapper").css("display"))) {
             xBackgroundHeight = $(".PopupBackgroundWrapper").css("height");
             xBackgroundWidth  = $(".PopupBackgroundWrapper").css("width");
-        } else if ($(".PopupBackgroundWrapperSecond").size != 0 && $(".PopupBackgroundWrapperSecond").css("display") === "block") {
+        } else if ($(".PopupBackgroundWrapperSecond").size != 0 && cfIsDisplayBlock($(".PopupBackgroundWrapperSecond").css("display"))) {
             xBackgroundHeight = $(".PopupBackgroundWrapperSecond").css("height");
             xBackgroundWidth  = $(".PopupBackgroundWrapperSecond").css("width");
-        } else if ($(".PopupBackgroundWrapperThird").size != 0 && $(".PopupBackgroundWrapperThird").css("display") === "block") {
+        } else if ($(".PopupBackgroundWrapperThird").size != 0 && cfIsDisplayBlock($(".PopupBackgroundWrapperThird").css("display"))) {
             xBackgroundHeight = $(".PopupBackgroundWrapperThird").css("height");
             xBackgroundWidth  = $(".PopupBackgroundWrapperThird").css("width");
         } else {
@@ -652,23 +652,45 @@ function csSetPopupSize() {
         var xOrientationNotChanged = (((xHeight >= xWidth) && (xBackgroundHeight >= xBackgroundWidth)) || ((xHeight <= xWidth) && (xBackgroundHeight <= xBackgroundWidth)));
         if (!xOrientationNotChanged) {
             //縦持ちの場合はそのまま、横持ちの場合は入れ替える
-            if (xHeight > xWidth) {
+            if (xHeight < xWidth) {
                 xHeight = $(document).width();
                 xWidth = $(document).height();
             }
         }
-        if ($(".PopupBackgroundWrapper").size != 0 && $(".PopupBackgroundWrapper").css("display") === "block") {
+        if ($(".PopupBackgroundWrapper").size != 0 && cfIsDisplayBlock($(".PopupBackgroundWrapper").css("display"))) {
             $(".PopupBackgroundWrapper").css({"height":xHeight, "width":xWidth});
         }
-        if ($(".PopupBackgroundWrapperSecond").size != 0 && $(".PopupBackgroundWrapperSecond").css("display") === "block") {
+        if ($(".PopupBackgroundWrapperSecond").size != 0 && cfIsDisplayBlock($(".PopupBackgroundWrapperSecond").css("display"))) {
             $(".PopupBackgroundWrapperSecond").css({"height":xHeight, "width":xWidth});
         }
-        if ($(".PopupBackgroundWrapperThird").size != 0 && $(".PopupBackgroundWrapperThird").css("display") === "block") {
+        if ($(".PopupBackgroundWrapperThird").size != 0 && cfIsDisplayBlock($(".PopupBackgroundWrapperThird").css("display"))) {
             $(".PopupBackgroundWrapperThird").css({"height":xHeight, "width":xWidth});
         }
     }
     if (cfEqDeviceType(G_CON_DEVICE_ANDROID_PHONE)) {
         //Android SmartPhoneだと一度画面ｻｲｽﾞを伸ばすと伸びたままになってしまうので、処理なしとのこと（Rev 11.9.16）
+    }
+}
+
+/************************************************************************
+ *  JS関数名    : cfIsDisplayBlock
+ *  機能概要    : 指定文字列が表示中を表しているかどうかを判定
+ *  引数        : vString : 指定文字列
+ *  戻り値      : 以下の場合、true。それ以外は、false。
+ *              :  1."block"
+ *              :  2."table"
+ ************************************************************************/
+function cfIsDisplayBlock(vString){
+    switch(vString){
+        case "block":
+            return true;
+            break;
+        case "table":
+            return true;
+            break;
+        default:
+            return false;
+            break;
     }
 }
 

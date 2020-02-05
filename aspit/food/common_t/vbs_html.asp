@@ -1,4 +1,4 @@
-<!-- Rev 18.7.23 vbs_html.asp -->
+<!-- Rev 20.2.5 vbs_html.asp -->
 <%
 '************************************************************************
 '*  モジュール名    : vbs_html.asp
@@ -40,6 +40,7 @@
 '*                  : Rev 18.1.16  【保守対応】JavaScript関数「cfValidateIsHankaku_ById」の引数渡しミスを修正 by 末永
 '*                  : Rev 18.7.5   【ASPIT要望】『ヘルプ』ボタンの画像変更（『ヘルプ』→『マニュアル』）対応（help-2713） by 末永
 '*                  : Rev 18.7.23  No.18_014 ポータル機能強化 ポータルURLを定数に置換 by 鈴木
+'*                  : Rev 20.2.5   No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 
 'jQueryのバージョン指定用定数(vbs_const.aspから移動)
@@ -156,6 +157,7 @@ Sub csIncludeCommonJavascriptHtmlHeader()
 '*              : Rev 16.11.18 typoバグ修正 by 吉村
 '*              : Rev 17.10.5  No.17_050 商品データ照会専用エラー画面対応 by 松尾
 '*              : Rev 18.1.16  【保守対応】JavaScript関数「cfValidateIsHankaku_ById」の引数渡しミスを修正 by 末永
+'*              : Rev 20.2.5   No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 
 	Call csIncludeCommonJavascriptHtmlHeaderMain(True)
@@ -234,7 +236,7 @@ Sub csIncludeCommonJavaScriptHtml_MainByProcId(ByVal vCommonT, ByVal vVersionFor
 <%      End If %>
 <%  End If %>
 <script type="text/javascript" src="../../../food/common_t/js_check.js?20180116a"></script>
-<script type="text/javascript" src="../../../food/common_t/js_common.js?20171005a"></script>
+<script type="text/javascript" src="../../../food/common_t/js_common.js?20200205a"></script>
 <%  If agCookieType = G_CON_COOKIE_FIXKEY Then %>
 <script type="text/javascript" src="../../../food/common_t/js_common_Cookie.js"></script>
 <%  End If %>
