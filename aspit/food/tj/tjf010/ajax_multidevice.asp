@@ -251,7 +251,7 @@ Sub asCreateCommand2_SmartPhone()
 			<table height="100%" width="100%" valign="middle" id="idTblSmartPhoneCommand">
 			<tr>
 				<td align="left" valign="top">
-					<table>
+					<table id="idMenuButtonTable">
 					<tr>
 						<td>
 							<div id="divCloseBtn" style="; width:58px; height:36px; position:relative; top:0px; left:0px;">
