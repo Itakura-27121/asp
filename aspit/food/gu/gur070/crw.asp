@@ -387,8 +387,11 @@ Dim i
 		xSql = xSql & ",	CASE WHEN S_買掛締.締年月日 IS NOT NULL THEN '' ELSE "
 		xSql = xSql & "			(CASE WHEN S_買掛仮締.締年月日 IS NOT NULL THEN '仮' ELSE '未' END) END 締状態"
 		xSql = xSql & ",	IsNull(S_買掛仮締.仮締承認ﾌﾗｸﾞ, 9) "
+        If CStr(Request("rdoDispMoneyKbn")) = "1" Then	'金額表示区分
        	xSql = xSql & ",	CASE WHEN M_企業仕入先.店舗仕入単価設定区分=1 THEN 1 ELSE 0 END"
-
+        Else
+        xSql = xSql & ",	0 "
+        End If
 		xSql = xSql & "	FROM (SELECT S_仕入伝票HF.企業CD"
 		xSql = xSql & "             , S_仕入伝票HF.仕入先CD"
 		xSql = xSql & "             , S_仕入伝票HF.店舗CD"
@@ -558,7 +561,11 @@ Dim i
             xSql = xSql & ",	SUM(ISNULL(WK.店舗伝票金額_旧標準税率_消費税,0))"
             xSql = xSql & ",	SUM(ISNULL(WK.店舗伝票金額_新標準税率_消費税,0))"
         End If
+        If CStr(Request("rdoDispMoneyKbn")) = "1" Then	'金額表示区分
             xSql = xSql & ",	CASE WHEN M_企業仕入先.店舗仕入単価設定区分=1 THEN 1 ELSE 0 END"
+        Else
+            xSql = xSql & ",	0 "
+        End If
 
 		xSql = xSql & "	FROM (SELECT VS_仕入伝票HF.企業CD"
 		xSql = xSql & "             , VS_仕入伝票HF.仕入先CD"
@@ -831,7 +838,11 @@ Const X_CON_SUM = 7                    '合計
             Case Else
                 xSql = xSql & ",	'合計' " 
 	        End Select
-                xSql = xSql & ",	COUNT (CASE WHEN SVU_売掛一覧K.金額非表示ﾌﾗｸﾞ=0 THEN 1 ELSE NULL END) "
+             If CStr(Request("rdoDispMoneyKbn")) = "1" Then	'金額表示区分
+                xSql = xSql & ",	MAX (SVU_売掛一覧K.金額非表示ﾌﾗｸﾞ) "
+             Else
+                xSql = xSql & ",	0 "
+             End If
 
 	        xSql = xSql & "	FROM SVU_売掛一覧K WITH(NOLOCK)"
             xSql = xSql & "	WHERE SVU_売掛一覧K.SESSIONID = '" & agstrSessionID &"'"
