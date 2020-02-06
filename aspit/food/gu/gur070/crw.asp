@@ -839,7 +839,7 @@ Const X_CON_SUM = 7                    '合計
                 xSql = xSql & ",	'合計' " 
 	        End Select
              If CStr(Request("rdoDispMoneyKbn")) = "1" Then	'金額表示区分
-                xSql = xSql & ",	COUNT (CASE WHEN SVU_売掛一覧K.金額非表示ﾌﾗｸﾞ=0 THEN 1 ELSE NULL END) "
+                xSql = xSql & ",	MAX (CASE WHEN SVU_売掛一覧K.金額非表示ﾌﾗｸﾞ=0 THEN NULL ELSE 1 END) "
              Else
                 xSql = xSql & ",	0 "
              End If
