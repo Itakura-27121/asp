@@ -466,6 +466,7 @@ function asjSubmit(jFlag){
 '*  更新履歴    : Rev 13.11.13 新規作成 by安田
 '*              : Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 16.11.25 発注分類セレクトの初期値取得方法を修正 by 吉村
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 function afMeisaiChange() {
@@ -549,7 +550,8 @@ function afMeisaiChange() {
                     <%If Not cfEqDeviceType(G_CON_DEVICE_PC) Then%>
                     //■ﾀﾌﾞﾚｯﾄ・ｽﾏｰﾄﾌｫﾝ端末   
                     // コマンドボタンを表示
-                        $("#TabSmaCommand").css("display", "block");
+                    // css("display", "block");だと、スマホ起動時に中身が{width:100%}で表示されない。
+                    $("#TabSmaCommand").show();
                     $("#DummyTabSmaCommand").css("display", "none");
                     $("img[name=imgCommonOrderTouroku]").css("display", "block");
                     $("img[name=imgDummyCommonOrderTouroku]").css("display", "none");

@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 15.2.4   No.14_045 新在庫棚卸管理システム 新規作成 by 吉村
 '*              : Rev 18.11.14 No.18_006 同一食材の棚卸入力同時更新(s-784) by 石川
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 
 '【ポータルシステムID】
@@ -29,7 +30,7 @@ Const P_CON_MOBILE_HEADER_WIDTH = "800px"   'PC以外でのヘッダ部の幅(100%にすると
     End If
     If cfEqDeviceType(G_CON_DEVICE_TABLET) Then
         'タブレットの場合
-        apstrProgramCss = "../tgf200/default.css_tablet.css?20150204c"
+        apstrProgramCss = "../tgf200/default.css_tablet.css?Rev=20.1.20"
     End If
     apstrProgramJs  = "../tgf200/default.js?20150204b"
 

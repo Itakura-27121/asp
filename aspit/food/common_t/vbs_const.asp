@@ -30,6 +30,7 @@
 '*              : Rev 19.10.25 タブレットでの説明レイヤの赤枠がはみ出ていたレイアウトバグの修正 by 小川
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） ss_common_tablet.css更新対応  by 川村
 '*              : Rev 20.1.22  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） ss_common_smartphone.css更新対応  by 川村
+'*              : Rev 20.2.5   No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） ss_common_smartphone.css更新対応  by 川村
 '************************************************************************
 
 'ポータルのシステムID
@@ -297,7 +298,7 @@ Dim INPUT_NUMBER_CSS	'数値入力用
 		COMMON_CSS		  = "../../../food/common_t/ss_common_tablet.css?Rev=20.1.20"
     ElseIf cfEqDeviceType(G_CON_DEVICE_IPHONE) Then
 		'iPhone
-		COMMON_CSS		  = "../../../food/common_t/ss_common_smartphone.css?Rev=20.1.22"
+		COMMON_CSS		  = "../../../food/common_t/ss_common_smartphone.css?Rev=20.2.5"
 		COMMON_SEARCH_CSS = "../../../food/common_t/ss_common_search_smartphone.css"
     ElseIf cfEqDeviceType(G_CON_DEVICE_ANDROID) Then
         'Android
@@ -306,7 +307,7 @@ Dim INPUT_NUMBER_CSS	'数値入力用
 			COMMON_CSS		  = "../../../food/common_t/ss_common_tablet.css?Rev=20.1.20"
         Else
 			'スマートフォン
-			COMMON_CSS		  = "../../../food/common_t/ss_common_smartphone.css?Rev=20.1.22"
+			COMMON_CSS		  = "../../../food/common_t/ss_common_smartphone.css?Rev=20.2.5"
 			COMMON_SEARCH_CSS = "../../../food/common_t/ss_common_search_smartphone.css"
         End If
 	End If

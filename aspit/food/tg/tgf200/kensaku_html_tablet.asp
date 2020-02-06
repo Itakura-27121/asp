@@ -11,6 +11,7 @@ Sub asCreateHtml_Kensaku_tablet()
 '*  備考        : 
 '*  更新履歴    : Rev 15.2.4   No.14_045 新在庫棚卸管理システム 新規作成 by 吉村
 '*              : Rev 18.9.19 No.18_048  【ウオクニ様対応含】棚卸入力画面の発注分類表示制御(s-880) 新規作成 by 藤本
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
     Dim xIdx
 %>
@@ -25,7 +26,7 @@ Sub asCreateHtml_Kensaku_tablet()
     <table width="100%" class="tbl_radius tbl_shadow">
     <colgroup>
         <col width="140px">
-        <col width="320px">
+        <col width="240px">
         <col width="120px">
         <col width="*">
     </colgroup>
@@ -234,8 +235,8 @@ Sub asCreateHtml_Kensaku_tablet()
             食材大分類
             <img src="<% cwStr(G_CON_IMG_ICON_SEARCH_GLASS) %>" width="20px" height="20px" style="vertical-align: middle;">
             <input type="hidden" class="Id_SelectBox" value="intDaiBunrui" />
-            <input type="hidden" class="LayerTop"  value="" />
-            <input type="hidden" class="LayerLeft" value="350" />
+            <input type="hidden" class="LayerTop"  value="100" />
+            <input type="hidden" class="LayerLeft" value="100" />
         </td>
         <td class="cell_field" style="padding: 3px;" colspan="1">
             <select id="intDaiBunrui" class="sel_100per">
@@ -250,8 +251,8 @@ Sub asCreateHtml_Kensaku_tablet()
             食材中分類
             <img src="<% cwStr(G_CON_IMG_ICON_SEARCH_GLASS) %>" width="20px" height="20px" style="vertical-align: middle;">
             <input type="hidden" class="Id_SelectBox" value="intChuBunrui" />
-            <input type="hidden" class="LayerTop"  value="" />
-            <input type="hidden" class="LayerLeft" value="350" />
+            <input type="hidden" class="LayerTop"  value="100" />
+            <input type="hidden" class="LayerLeft" value="100" />
         </td>
         <td class="cell_field" style="padding: 3px;" colspan="1">
             <select id="intChuBunrui" class="sel_100per">
@@ -330,46 +331,50 @@ Sub asCreateHtml_Kensaku_tablet()
             半製品区分
         </td>
         <td class="cell_field" colspan="1">
-            <label for="intHanseihinKubun_<% cwStr(P_CON_HANSEIHIN_KUBUN_ALL) %>">
-                <input type="radio" name="intHanseihinKubun"
-                 id="intHanseihinKubun_<% cwStr(P_CON_HANSEIHIN_KUBUN_ALL) %>"
-                 value="<% cwStr(P_CON_HANSEIHIN_KUBUN_ALL) %>"
-                 <% cwStr(cfCompareToChecked(apintHanseihinKubun, P_CON_HANSEIHIN_KUBUN_ALL)) %>
-                 />全て
-            </label>
-            <label for="intHanseihinKubun_<% cwStr(P_CON_HANSEIHIN_KUBUN_SHOKUZAI_ONLY) %>">
-                <input type="radio" name="intHanseihinKubun"
-                 id="intHanseihinKubun_<% cwStr(P_CON_HANSEIHIN_KUBUN_SHOKUZAI_ONLY) %>"
-                 value="<% cwStr(P_CON_HANSEIHIN_KUBUN_SHOKUZAI_ONLY) %>"
-                 <% cwStr(cfCompareToChecked(apintHanseihinKubun, P_CON_HANSEIHIN_KUBUN_SHOKUZAI_ONLY)) %>
-                 />食材のみ
-            </label>
-            <label for="intHanseihinKubun_<% cwStr(P_CON_HANSEIHIN_KUBUN_HANSEIHIN_ONLY) %>">
-                <input type="radio" name="intHanseihinKubun"
-                 id="intHanseihinKubun_<% cwStr(P_CON_HANSEIHIN_KUBUN_HANSEIHIN_ONLY) %>"
-                 value="<% cwStr(P_CON_HANSEIHIN_KUBUN_HANSEIHIN_ONLY) %>"
-                 <% cwStr(cfCompareToChecked(apintHanseihinKubun, P_CON_HANSEIHIN_KUBUN_HANSEIHIN_ONLY)) %>
-                 />半製品(店内生産品)のみ
-            </label>
+            <div id="hanseihinKubunMethodArea">
+                <label for="intHanseihinKubun_<% cwStr(P_CON_HANSEIHIN_KUBUN_ALL) %>">
+                    <input type="radio" name="intHanseihinKubun"
+                     id="intHanseihinKubun_<% cwStr(P_CON_HANSEIHIN_KUBUN_ALL) %>"
+                     value="<% cwStr(P_CON_HANSEIHIN_KUBUN_ALL) %>"
+                     <% cwStr(cfCompareToChecked(apintHanseihinKubun, P_CON_HANSEIHIN_KUBUN_ALL)) %>
+                     />全て
+                </label>
+                <label for="intHanseihinKubun_<% cwStr(P_CON_HANSEIHIN_KUBUN_SHOKUZAI_ONLY) %>">
+                    <input type="radio" name="intHanseihinKubun"
+                     id="intHanseihinKubun_<% cwStr(P_CON_HANSEIHIN_KUBUN_SHOKUZAI_ONLY) %>"
+                     value="<% cwStr(P_CON_HANSEIHIN_KUBUN_SHOKUZAI_ONLY) %>"
+                     <% cwStr(cfCompareToChecked(apintHanseihinKubun, P_CON_HANSEIHIN_KUBUN_SHOKUZAI_ONLY)) %>
+                     />食材のみ
+                </label>
+                <label for="intHanseihinKubun_<% cwStr(P_CON_HANSEIHIN_KUBUN_HANSEIHIN_ONLY) %>">
+                    <input type="radio" name="intHanseihinKubun"
+                     id="intHanseihinKubun_<% cwStr(P_CON_HANSEIHIN_KUBUN_HANSEIHIN_ONLY) %>"
+                     value="<% cwStr(P_CON_HANSEIHIN_KUBUN_HANSEIHIN_ONLY) %>"
+                     <% cwStr(cfCompareToChecked(apintHanseihinKubun, P_CON_HANSEIHIN_KUBUN_HANSEIHIN_ONLY)) %>
+                     />半製品(店内生産品)のみ
+                </label>
+            </div>
         </td>
         <td class="cell_header">
             経費科目食材
         </td>
         <td class="cell_field" colspan="1">
-            <label for="intIncludeKeihiKamokuShokuzai_<% cwStr(P_CON_INCLUDE_KEIHI_KAMOKU_SHOKUZAI_INCLUDE) %>">
-                <input type="radio" name="intIncludeKeihiKamokuShokuzai"
-                 id="intIncludeKeihiKamokuShokuzai_<% cwStr(P_CON_INCLUDE_KEIHI_KAMOKU_SHOKUZAI_INCLUDE) %>"
-                 value="<% cwStr(P_CON_INCLUDE_KEIHI_KAMOKU_SHOKUZAI_INCLUDE) %>"
-                 <% cwStr(cfCompareToChecked(apintIncludeKeihiKamokuShokuzai, P_CON_INCLUDE_KEIHI_KAMOKU_SHOKUZAI_INCLUDE)) %>
-                 />含む
-            </label>
-            <label for="intIncludeKeihiKamokuShokuzai_<% cwStr(P_CON_INCLUDE_KEIHI_KAMOKU_SHOKUZAI_EXCLUDE) %>">
-                <input type="radio" name="intIncludeKeihiKamokuShokuzai"
-                 id="intIncludeKeihiKamokuShokuzai_<% cwStr(P_CON_INCLUDE_KEIHI_KAMOKU_SHOKUZAI_EXCLUDE) %>"
-                 value="<% cwStr(P_CON_INCLUDE_KEIHI_KAMOKU_SHOKUZAI_EXCLUDE) %>"
-                 <% cwStr(cfCompareToChecked(apintIncludeKeihiKamokuShokuzai, P_CON_INCLUDE_KEIHI_KAMOKU_SHOKUZAI_EXCLUDE)) %>
-                 />含まない
-            </label>
+            <div id="includeKeihiKamokuShokuzaiMethodArea">
+                <label for="intIncludeKeihiKamokuShokuzai_<% cwStr(P_CON_INCLUDE_KEIHI_KAMOKU_SHOKUZAI_INCLUDE) %>">
+                    <input type="radio" name="intIncludeKeihiKamokuShokuzai"
+                     id="intIncludeKeihiKamokuShokuzai_<% cwStr(P_CON_INCLUDE_KEIHI_KAMOKU_SHOKUZAI_INCLUDE) %>"
+                     value="<% cwStr(P_CON_INCLUDE_KEIHI_KAMOKU_SHOKUZAI_INCLUDE) %>"
+                     <% cwStr(cfCompareToChecked(apintIncludeKeihiKamokuShokuzai, P_CON_INCLUDE_KEIHI_KAMOKU_SHOKUZAI_INCLUDE)) %>
+                     />含む
+                </label>
+                <label for="intIncludeKeihiKamokuShokuzai_<% cwStr(P_CON_INCLUDE_KEIHI_KAMOKU_SHOKUZAI_EXCLUDE) %>">
+                    <input type="radio" name="intIncludeKeihiKamokuShokuzai"
+                     id="intIncludeKeihiKamokuShokuzai_<% cwStr(P_CON_INCLUDE_KEIHI_KAMOKU_SHOKUZAI_EXCLUDE) %>"
+                     value="<% cwStr(P_CON_INCLUDE_KEIHI_KAMOKU_SHOKUZAI_EXCLUDE) %>"
+                     <% cwStr(cfCompareToChecked(apintIncludeKeihiKamokuShokuzai, P_CON_INCLUDE_KEIHI_KAMOKU_SHOKUZAI_EXCLUDE)) %>
+                     />含まない
+                </label>
+            </div>
         </td>
     </tr>
     <tr>
