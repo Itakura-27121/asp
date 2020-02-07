@@ -51,6 +51,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 18.11.27 No.18_049 タイムアウト・内部エラー改善(s-894) by 鈴木
 '*              : Rev 19.6.18  No.19_007 イートアンド新受発注対応 by 松尾
 '*              : Rev 19.10.29 No.19_035 更新後メッセージ調整 by 小川
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 	'■変数宣言
 	Dim apProcessingResult	                                    '処理結果(P_CON_AJAX_RESULT_～～が格納される)
@@ -1031,6 +1032,7 @@ End Function
 '*              : Rev 14. 3.27 発注量制限数追加 by 田坂
 '*              : Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 17.4.24  No.17_010 【タイムアウト・内部エラー改善①、③】ワークテーブル事前削除処理を追加・一括INSERTの導入 by 吉村
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 Function afInsertWH_HatchuNyuryokuKoshin2014(ByVal vArrShokuzaiData,ByVal vHaisoPatternList_HaisoOK)
     Const DIFF_COUNT = 36   'パラメータの個数
@@ -1089,6 +1091,12 @@ Function afInsertWH_HatchuNyuryokuKoshin2014(ByVal vArrShokuzaiData,ByVal vHaiso
             '配送情報が一致するかチェック
             '仕入先  (配送パターン配列.配送区分 = 0)の場合、仕入先CD、  配送パターンCD    が一致すること、食材データに配送部門が指定されていないこと
             '配送部門(配送パターン配列.配送区分 = 1)の場合、配送部門CD、本部配送パターンCDが一致すること
+
+            '配送ﾊﾟﾀｰﾝCDがNULLの場合、0に置き換え
+            If IsNull(vArrShokuzaiData(22,xIdx_Shokuzai)) Then
+                vArrShokuzaiData(22,xIdx_Shokuzai) = 0
+            End If  
+
             If    (vHaisoPatternList_HaisoOK(9,xIdx_HaisoPattern) = 0 _
                    And CLng(vHaisoPatternList_HaisoOK(0,xIdx_HaisoPattern)) = CLng(vArrShokuzaiData(11,xIdx_Shokuzai)) _
                    And CLng(vHaisoPatternList_HaisoOK(3,xIdx_HaisoPattern)) = CLng(vArrShokuzaiData(22,xIdx_Shokuzai))) _
@@ -1359,7 +1367,11 @@ Function afInsertWH_HatchuNyuryokuKoshin2014(ByVal vArrShokuzaiData,ByVal vHaiso
             xSql = xSql & "    , ?" '納品日
             xSql = xSql & "    , ?" '指定科目CD
             xSql = xSql & "    , ?" '食材CD
-            xSql = xSql & "    , ?" '業者食材CD
+            If Not ISNULL(xParamTbl(8, xParamIdx)) Then
+                xSql = xSql & "  , ?"  '業者食材CD
+            Else
+                xSql = xSql & "  , ''" '業者食材CD（NULLの場合、空文字を登録）
+            End If
             xSql = xSql & "    , ?" '食材名
             xSql = xSql & "    , ?" '食材ｶﾅ名
             xSql = xSql & "    , ?" '規格
@@ -1396,7 +1408,9 @@ Function afInsertWH_HatchuNyuryokuKoshin2014(ByVal vArrShokuzaiData,ByVal vHaiso
             Call xParameterList.AddVarchar( xParamTbl( 5, xParamIdx), 10)   '納品日
             Call xParameterList.AddNumeric( xParamTbl( 6, xParamIdx), 4, 0) '指定科目CD
             Call xParameterList.AddVarchar( xParamTbl( 7, xParamIdx), 13)   '食材CD
-            Call xParameterList.AddVarchar( xParamTbl( 8, xParamIdx), 13)   '業者食材CD
+            If Not ISNULL(xParamTbl( 8, xParamIdx)) Then
+                Call xParameterList.AddVarchar(xParamTbl( 8, xParamIdx), 13)   '業者食材CD
+            End If
             Call xParameterList.AddVarchar( xParamTbl( 9, xParamIdx), 50)   '食材名
             Call xParameterList.AddVarchar( xParamTbl(10, xParamIdx), 50)   '食材ｶﾅ名
             Call xParameterList.AddVarchar( xParamTbl(11, xParamIdx), 20)   '規格
