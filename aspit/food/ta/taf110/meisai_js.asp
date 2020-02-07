@@ -9,6 +9,7 @@
 '*              : Rev 16.3.25  No.16_006 InputNumber’Ç‰Á‘Î‰ž by ‹g‘º
 '*              : Rev 19.5.27 No.18_015 ŒyŒ¸Å—¦‘Î‰ž(s-57) - ‡E”„ãŠÇ— by ¼”ö‚Ý
 '*              : Rev 19.8.27 NEC˜AŒg‚Å‚Ì‹àŒ””½‰f‚ÉŠÖ‚µ‚Äis-964j@‚Ì‘Î‰ž’Ç‹L by ”’…
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9‘Î‰ž‚Ì‚½‚ß‚Ì‰üCis-1031j by ì‘º
 '************************************************************************
 
 %>
@@ -24,6 +25,7 @@ Sub asMeisaiJavaScript()
 '*              : Rev 16.3.25  No.16_006 InputNumber’Ç‰Á‘Î‰ž by ‹g‘º
 '*              : Rev 19.5.27 No.18_015 ŒyŒ¸Å—¦‘Î‰ž(s-57) - ‡E”„ãŠÇ— by ¼”ö‚Ý
 '*              : Rev 19.8.27 NEC˜AŒg‚Å‚Ì‹àŒ””½‰f‚ÉŠÖ‚µ‚Äis-964j@‚Ì‘Î‰ž’Ç‹L by ”’…
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9‘Î‰ž‚Ì‚½‚ß‚Ì‰üCis-1031j by ì‘º
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -61,7 +63,7 @@ Sub asMeisaiJavaScript()
                 return;
             }
             var xOption;
-            var xMaxTop = window.innerHeight - 350;
+            var xMaxTop = $("body").innerHeight() - 700;
             var xCreateOption = function(vKey, vLength, vName) {
                 var xOption = {"fieldId": "txt" + vKey, "intlength":vLength, "formatComma":true, "name":vName, "validate":afFuncValidate(vKey), "AllowNegative":"false" };
                 if (cfEqDeviceType(G_CON_DEVICE_TABLET)) {

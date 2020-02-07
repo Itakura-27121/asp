@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
- <!-- Rev 19.10.25 default.asp -->
+ <!-- Rev 20.1.20 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -25,6 +25,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev.17.12.4  No.17_078 食材検索クエリの参照先テーブル変更(店舗単位のみ) by 矢俣
 '*              : Rev 19.5.31  【保守対応】誤記訂正 by tamura
 '*              : Rev 19.10.25 No.19_035  ios12,android9対応(s-978) by ogawa
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../../../food/common_t/include_core.asp"-->

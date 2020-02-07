@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 帳票出力用のJavaScript
 '*  備考        : 他機能でのINCLUDE用
 '*  更新履歴    : Rev 17.1.12  No.16_059 レシピPJ(調理工程表) 新規作成 by 吉村
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 
@@ -30,8 +31,12 @@ Response.Charset = "Shift_JIS"
 '*              : ・afAjaxWaitHide
 '*              : ・asDebugShowMap
 '*              : ・asConsoleLog
+'*              : 画面ごとに以下の関数の定義が必須
+'*              : tcf080：
+'*              : ・asAdjustMaskLeft
 '*              : 通常はテンプレートのdefault.jsに定義
 '*  更新履歴    : Rev 17.1.12  No.16_059 レシピPJ(調理工程表) 新規作成 by 吉村
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 function asTCR120_Preview(vParameter) {
@@ -183,6 +188,15 @@ function asTCR120_Preview(vParameter) {
                     asShowMessage(json.strResultMessage);
                     <%' ajaxWait画面非表示化 '%>
                     afAjaxWaitHide();
+                    <%' 画面ごとのエラー時処理 '%>
+                    switch(vParameter.procid) {
+                        case "tcf080":
+                            <%'明細固定列の位置調整'%>
+                            asAdjustMaskLeft();
+                            break;
+                        default:
+                            break;
+                    }
                 }
             }
             ,error      : function(jqXHR, textStatus, errorThrown) { // Ajaxエラー時処理

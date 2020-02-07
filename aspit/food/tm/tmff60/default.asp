@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 16.11.1 default.asp -->
+<!-- Rev 20.1.20 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 「機能名」・初期アクセスファイル(通常ログイン)
 '*  備考        : 
 '*  更新履歴    : Rev 16.11.1 新規作成 by 力久
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tmff60/include_default.asp"-->

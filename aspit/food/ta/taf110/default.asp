@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!--Rev 19.10.29-->
+<!--Rev 20.1.20-->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -45,6 +45,7 @@
 '*              : Rev 19.5.27 No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 松尾み
 '*              : Rev 19.8.27 NEC連携での金券反映に関して（s-964）　の対応追記 by 白水
 '*              : Rev 19.10.29 No.19_035  ios12,android9対応(s-978)  by 川浪
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 
@@ -57,7 +58,7 @@ Const P_CON_TITLE = "売上日報入力"
 Const P_CON_URL   = "../TAF110/default.asp"
 Const P_CON_SET_FOR_GINKOU  = "images/ginkou.gif"
 Const P_CON_SET_FOR_REJIZAN = "images/rejizan.gif"
-Const P_CON_CSS_TAF110 = "../taf110/taf110.css?Rev16.3.25"
+Const P_CON_CSS_TAF110 = "../taf110/taf110.css?Rev=20.1.20"
 
 '◆◆変数宣言◆◆
 Dim apintErrCd			'エラーコード

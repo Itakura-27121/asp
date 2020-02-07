@@ -21,7 +21,7 @@ lastrowno  = document.frmShousai.hidLastRowNo.value;
 var jHtml = "";
 	jHtml = jHtml + "<form name=frmDetailAnalyze>"
 	jHtml = jHtml + "        </td>"
-	jHtml = jHtml + "  <div class='divKensakuFrame' style='width:800px;margin:5px; padding:2px;'>"
+	jHtml = jHtml + "  <div class='divKensakuFrame' style='width:auto;margin:5px; padding:2px;'>"
 	jHtml = jHtml + "    <table width=100% border=0 >"
 	jHtml = jHtml + "      <tr>"	
 	jHtml = jHtml + "        <td>"	

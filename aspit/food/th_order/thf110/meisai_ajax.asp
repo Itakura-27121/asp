@@ -49,6 +49,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 18.11.26 No.18_049 タイムアウト・内部エラー改善(s-894) by 鈴木
 '*              : Rev 19.8.28  【保守対応】 明細部のレイアウト不具合対応(help-4258) by 末永
 '*              : Rev 19.10.29 No.19_035  ios12,android9対応(s-978) by 小川・川浪
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
     '■変数宣言
     Dim apProcessingResult                                      '処理結果(P_CON_AJAX_RESULT_～～が格納される)
@@ -747,6 +748,7 @@ End Sub
 '*              : Rev 15.10.2  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 16.2.2   検索処理時のレスポンス対応_2 by 森川
 '*              : Rev 16.2.8   検索処理時のレスポンス対応_3 by 森川
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 Function afInsertWH_HatchuNyuryokuKoshin2014(ByVal vArrShokuzaiData,ByVal vHaisoPatternList_HaisoOK)
     Dim xIdx_Shokuzai
@@ -789,6 +791,12 @@ Function afInsertWH_HatchuNyuryokuKoshin2014(ByVal vArrShokuzaiData,ByVal vHaiso
             '配送情報が一致するかチェック
             '仕入先  (配送パターン配列.配送区分 = 0)の場合、仕入先CD、  配送パターンCD    が一致すること、食材データに配送部門が指定されていないこと
             '配送部門(配送パターン配列.配送区分 = 1)の場合、配送部門CD、本部配送パターンCDが一致すること
+            
+            '配送ﾊﾟﾀｰﾝCDがNULLの場合、0に置き換え
+            If IsNull(vArrShokuzaiData(22,xIdx_Shokuzai)) Then
+                vArrShokuzaiData(22,xIdx_Shokuzai) = 0
+            End If        
+            
             If    (vHaisoPatternList_HaisoOK(0,xIdx_HaisoPattern) = 0 _
                    And CLng(vHaisoPatternList_HaisoOK(1,xIdx_HaisoPattern)) = CLng(vArrShokuzaiData(11,xIdx_Shokuzai)) _
                    And CLng(vHaisoPatternList_HaisoOK(3,xIdx_HaisoPattern)) = CLng(vArrShokuzaiData(22,xIdx_Shokuzai))) _
@@ -927,7 +935,12 @@ Function afInsertWH_HatchuNyuryokuKoshin2014(ByVal vArrShokuzaiData,ByVal vHaiso
                     Call xParameterList.AddVarchar(Request("strKitembi"), 10)                            '基点日
                     Call xParameterList.AddNumeric(Request("intShiteiKamokuCD"), 4, 0)                   '指定科目CD
                     Call xParameterList.AddVarchar(vArrShokuzaiData(0,xIdx_Shokuzai), 13)                '食材CD
-                    Call xParameterList.AddVarchar(vArrShokuzaiData(1,xIdx_Shokuzai), 13)                '業者食材CD
+                    If ISNULL(vArrShokuzaiData(1,xIdx_Shokuzai)) Then
+                        '業者食材CDがNULLの場合、空文字で登録
+                        Call xParameterList.AddVarchar("", 13)                                           '業者食材CD
+                    Else
+                        Call xParameterList.AddVarchar(vArrShokuzaiData(1,xIdx_Shokuzai), 13)            '業者食材CD
+                    End If
                     Call xParameterList.AddVarchar(vArrShokuzaiData(2,xIdx_Shokuzai), 50)                '食材名
                     Call xParameterList.AddVarchar(vArrShokuzaiData(3,xIdx_Shokuzai), 50)                '食材ｶﾅ名
                     Call xParameterList.AddVarchar(vArrShokuzaiData(4,xIdx_Shokuzai), 20)                '規格

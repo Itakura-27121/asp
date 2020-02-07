@@ -6,6 +6,7 @@
 '*  備考　　　:
 '*  更新履歴　: Rev.11.7.7 新規作成 by 田坂
 '*  　　　　　: Rev.13.2.27 IN/OUT別時間別売上一覧追加(虎Corp) by 福岡
+'*            : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 <script type="text/javascript">
@@ -97,9 +98,12 @@ function asjload(jTarget,jPhase){
 
 	}	
 	
-	 //ボタン非表示
-	 asjDisplayProcessing(true,true,true);
-	 
+	//ボタン非表示
+	asjDisplayProcessing(true,true,true);
+
+	//検索条件非表示
+	$("#divKensaku").hide();
+
 	//出力条件ボタン制御
 	$("#idSearchLayer").attr("src","<%= G_CON_IMG_BTN_OPEN_SEARCH_LAYER_TA %>");
 	$("#idSearchLayer").attr("alt","出力条件を表示します");

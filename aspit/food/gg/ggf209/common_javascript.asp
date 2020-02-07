@@ -8,6 +8,7 @@
 '*				  : Rev 12.11.7 新iOS対応 by 高木
 '*            　　: Rev 13.11.6 棚卸日の制御対応、ポップアップ対応 by 原田
 '*				　: Rev 14.2.20 入力状況検索機能追加 by 福岡
+'*                : Rev 20.1.22  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 
@@ -24,6 +25,7 @@ Sub asKensakuJavaScript()
 '*            　: Rev 13.11.6 棚卸日が使用不可の場合に対応 by 原田
 '*			　  : Rev 14.1.20 入力状況チェック機能追加 by 酒匂
 '*			  　: Rev 14.2.20 入力状況検索機能追加 by 福岡
+'*              : Rev 20.1.22  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -82,13 +84,6 @@ $(function(){
 		asSetLayerScroll('idTenpoSearchArea');
     })
 
-    // カレンダーボタン押下時処理
-    $("#idCalender").click(function(){	
-		//-- 表示位置を調整（Android 4.0 対応）
-		$("#divCalender").css("top", 140);
-		$("#divCalender").css("left", 50);
-    })
-	
 })
 
 //終了確認
@@ -338,7 +333,7 @@ var jheight
 	jheight = $(window).scrollTop();
 	jwidth = $(window).scrollLeft()
 	$('html,body').animate({ scrollTop: jheight }, 'slow');
-	$("#" + vObjectId).css("top", jheight + 30);
+	$("#" + vObjectId).css("top", jheight);
 }
 
 

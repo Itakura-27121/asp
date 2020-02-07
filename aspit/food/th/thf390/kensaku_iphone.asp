@@ -24,6 +24,7 @@
 '*  更新履歴    : Rev 12.10.22 新規作成 by tamura
 '*              : Rev 14.2.14  棚卸未実施、未検品/使用数ﾏｲﾅｽチェック機能追加 by tamura
 '*              : Rev 14.7.2   確認処理の追加対応 by 吉村
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 	
 	call asKensakuMain_iPhone()
@@ -75,6 +76,7 @@ sub asMakeHTML
 '*  更新履歴    : Rev 12.10.22 新規作成 by tamura
 '*              : Rev 14.2.14  棚卸未実施、未検品/使用数ﾏｲﾅｽチェック機能追加 by tamura
 '*              : Rev 14.7.2   確認処理の追加対応 by 吉村
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 Dim xIdx
 '日付
@@ -235,10 +237,10 @@ Dim xDayReferenceTo
 			<%If Cstr(apintComType) <> CON_TENPO Then%>
 				<%'店舗選択(selTenpo) - NOSELECT:選択無し、その他:選択店舗CD%>
 				<tr>
-					<td class="cell_header_searchable" width="15%" onclick="cfSlidePage('divInitPage', 'divSearchPage_Tenpo2', 'left');">店舗名
-						<img src="<%=G_CON_IMG_ICON_SEARCH_GLASS%>" id="imgTenpoSearch" class="img_button" width="20px" height="20px">
+					<td class="cell_header_searchable" onclick="cfSlidePage('divInitPage', 'divSearchPage_Tenpo2', 'left');">店舗名
+						<img src="<%=G_CON_IMG_ICON_SEARCH_GLASS%>" id="imgTenpoSearch" class="img_button" width="20" height="20">
 					</td>
-					<td class="cell_field" width="35%">
+					<td class="cell_field">
 						<input type="hidden" id="idSelect_Tenpo_InitValue" name="Select_Tenpo_InitValue" value="<%= aplngTenpoCd %>">
 						<input type="hidden" id="idSelect_Tenpo_FlagNoSelect" name="Select_Tenpo_FlagNoSelect" value="0">
 						<select id="idTenpoSelector" name="selTenpo" style="width:100%;"></select>
@@ -246,10 +248,10 @@ Dim xDayReferenceTo
                 </tr>
                 <tr <%if apintBumonExistsFlag = 0 then%>style="display:none;"<%end if%>>
 				<%'部門選択(selBumon) - NOSELECT:選択無し、その他:選択部門CD%>
-                    <td class="cell_header" width="15%">
+                    <td class="cell_header">
                         部門名
                     </td>
-					<td class="cell_field" width="35%" <%if apintBumonExistsFlag = 0 then%>colspan="3"<%end if%>>
+					<td class="cell_field" <%if apintBumonExistsFlag = 0 then%>colspan="3"<%end if%>>
 						<input type="hidden" id="idSelect_Bumon_InitValue" name="Select_Bumon_InitValue" value="<%=aplngBumonCd%>">
 						<input type="hidden" id="idSelect_Bumon_FlagNoSelect" name="Select_Bumon_FlagNoSelect" value="1">
 						<select id="idBumonSelector" name="selBumon" style="width:100%;"></select>
@@ -259,18 +261,18 @@ Dim xDayReferenceTo
 				<input type="hidden" id="idTenpoSelector" name="selTenpo" value="<%= aplngTenpoCd%>">
 				<%'部門選択(selBumon) - NOSELECT:選択無し、その他:選択部門CD%>
                 <tr>
-                    <td class="cell_header" width="15%">
+                    <td class="cell_header">
                         店舗名
                     </td>
-                    <td class="cell_field" width="35%">
+                    <td class="cell_field">
 						<%=Session("wk_BrcName")%>
                     </td>
                 </tr>
                 <tr <%if apintBumonExistsFlag = 0 then%>style="display:none;"<%end if%>>
-                    <td class="cell_header" width="15%">
+                    <td class="cell_header">
                         部門名
                     </td>
-					<td class="cell_field" width="35%" <%if apintBumonExistsFlag = 0 then%>colspan="3"<%end if%>>
+					<td class="cell_field" <%if apintBumonExistsFlag = 0 then%>colspan="3"<%end if%>>
 						<input type="hidden" id="idSelect_Bumon_InitValue" name="Select_Bumon_InitValue" value="<%=aplngBumonCd%>">
 						<input type="hidden" id="idSelect_Bumon_FlagNoSelect" name="Select_Bumon_FlagNoSelect" value="1">
 						<select id="idBumonSelector" name="selBumon" style="width:100%;"></select>
@@ -281,10 +283,10 @@ Dim xDayReferenceTo
 				<%'参照期間(selYear, selMonth, selDay, nmCalender[yyyy/mm/dd])、表示期間(selKikan)%>
 				<input type="hidden" name="nmCalender">
                 <tr>
-                    <td class="cell_header_searchable" width="15%" onclick="afCalSel(0,0,1);">
+                    <td class="cell_header_searchable" onclick="afCalSel(0,0,1);">
                         実績参照期間<img src="../images/tablet/megane.png">
                     </td>
-                    <td class="cell_field" width="*" colspan="3">
+                    <td class="cell_field" colspan="3">
 	 					<select id="idSelYearReferenceFrom" name="selYearReferenceFrom" style="width:75px;" onChange="afGetYoubiReferenceFrom();">
 							<%For xIdx = (xNowYear - 1) To (xNowYear)%>
 							<option value="<%=xIdx%>" <%If xIdx = xYearReferenceFrom Then Response.Write("selected") End If%>><%=xIdx%></option>
@@ -327,10 +329,10 @@ Dim xDayReferenceTo
 				<%'予測期間(selYear, selMonth, selDay, nmCalender[yyyy/mm/dd])、表示期間(selKikan)%>
 				<input type="hidden" name="nmCalender">
                 <tr>
-                    <td class="cell_header_searchable" width="15%" onclick="afCalSel(1,0,1);">
+                    <td class="cell_header_searchable" onclick="afCalSel(1,0,1);">
                         発注量計算期間<img src="../images/tablet/megane.png">
                     </td>
-                    <td class="cell_field" width="*" colspan="3">
+                    <td class="cell_field" colspan="3">
 	 					<select id="idSelYearCalculationFrom" name="selYearCalculationFrom" style="width:75px;" onChange="afGetYoubiCalculationFrom();">
 							<%For xIdx = (xYearFrom) To (xYearFrom + 1)%>
 							<option value="<%=xIdx%>" <%If xIdx = xYearFrom Then Response.Write("selected") End If%>><%=xIdx%></option>
@@ -371,7 +373,7 @@ Dim xDayReferenceTo
                 </tr>
 				<%'科目選択(selKamoku) - NOSELECT:選択無し、その他:選択科目CD%>
                 <tr>
-                    <td class="cell_header" width="15%">
+                    <td class="cell_header">
                         発注分類
                     </td>
 					<td class="cell_field">
@@ -383,7 +385,7 @@ Dim xDayReferenceTo
                 </tr>
                 <tr>
                 <%'仕入先選択(selShiire) - NOSELECT:選択無し、その他:選択仕入先CD%>
-                    <td class="cell_header_searchable" width="15%" onclick="cfSlidePage('divInitPage', 'divSearchPage_Shiiresaki', 'left');">
+                    <td class="cell_header_searchable" style="min-width:88px" onclick="cfSlidePage('divInitPage', 'divSearchPage_Shiiresaki', 'left');">
                         仕入先名<img src="../images/tablet/megane.png">
                     </td>
 					<td class="cell_field">
@@ -415,7 +417,7 @@ Dim xDayReferenceTo
 					</td>
                 </tr>
                 <tr class="cell_searchtitle">
-                    <td width="100%" colspan="4" align="right" style="padding:5 5 5 5;">
+                    <td width="100%" colspan="4" align="right" style="padding:5px 5px 5px 5px;">
                         <table>
                         <tr>
                             <td>

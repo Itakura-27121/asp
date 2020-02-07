@@ -1,4 +1,4 @@
-<!-- Rev 19.10.25 vbs_const.asp -->
+<!-- Rev 20.1.20 vbs_const.asp -->
 <%
 '************************************************************************
 '*  ファイル名  : vbs_const.asp
@@ -28,6 +28,9 @@
 '*              : Rev 18.4.17  選択無し表示ラベルの区分追加(発注分類) by 吉村
 '*        　　　: Rev 19.3.27  No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 19.10.25 タブレットでの説明レイヤの赤枠がはみ出ていたレイアウトバグの修正 by 小川
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） ss_common_tablet.css更新対応  by 川村
+'*              : Rev 20.1.22  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） ss_common_smartphone.css更新対応  by 川村
+'*              : Rev 20.2.5   No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） ss_common_smartphone.css更新対応  by 川村
 '************************************************************************
 
 'ポータルのシステムID
@@ -292,19 +295,19 @@ Dim INPUT_NUMBER_CSS	'数値入力用
 	'必要に応じて上書き
     If cfEqDeviceType(G_CON_DEVICE_IPAD) Then
 		'iPad
-		COMMON_CSS		  = "../../../food/common_t/ss_common_tablet.css?Rev=19.10.25"
+		COMMON_CSS		  = "../../../food/common_t/ss_common_tablet.css?Rev=20.1.20"
     ElseIf cfEqDeviceType(G_CON_DEVICE_IPHONE) Then
 		'iPhone
-		COMMON_CSS		  = "../../../food/common_t/ss_common_smartphone.css?Rev=17.8.22"
+		COMMON_CSS		  = "../../../food/common_t/ss_common_smartphone.css?Rev=20.2.5"
 		COMMON_SEARCH_CSS = "../../../food/common_t/ss_common_search_smartphone.css"
     ElseIf cfEqDeviceType(G_CON_DEVICE_ANDROID) Then
         'Android
         if cfEqDeviceType(G_CON_DEVICE_TABLET) Then
 			'タブレット
-			COMMON_CSS		  = "../../../food/common_t/ss_common_tablet.css?Rev=19.10.25"
+			COMMON_CSS		  = "../../../food/common_t/ss_common_tablet.css?Rev=20.1.20"
         Else
 			'スマートフォン
-			COMMON_CSS		  = "../../../food/common_t/ss_common_smartphone.css?Rev=17.8.22"
+			COMMON_CSS		  = "../../../food/common_t/ss_common_smartphone.css?Rev=20.2.5"
 			COMMON_SEARCH_CSS = "../../../food/common_t/ss_common_search_smartphone.css"
         End If
 	End If

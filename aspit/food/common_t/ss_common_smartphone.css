@@ -13,6 +13,8 @@
 '*                  : Rev 17.8.22  No.17_039 【タイムアウト・内部エラー改善】仕入実績DL 検索レイヤ(deferred版)用<div>を追加 by 吉村
 '*                  : Rev 17.9.5   障害対応・ss_common.cssのRev 17.3.29の検索レイヤ用CSSを追加 by 吉村
 '*                  : Rev 17.10.31 No.19_035  ios12,android9対応(s-978) by 川浪
+'*                  : Rev 20.1.22  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*                  : Rev 20.2.5   No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************/
 /*
  基本タグ関連
@@ -66,7 +68,7 @@ ul, ol, li {
 /* ポップアップ時背景のラッパー */
 .PopupBackgroundWrapper {
 	z-index:11;
-	position:fixed;　
+	position:fixed;
 	top:0px;
 	left:0px;
 	width:100%;
@@ -97,7 +99,7 @@ ul, ol, li {
 /* 二重目のポップアップ時背景のラッパー */
 .PopupBackgroundWrapperSecond {
 	z-index:21;
-	position:absolute;
+	position:fixed;
 	top:0px; left:0px;
 	width:100%;
 	height:100%;

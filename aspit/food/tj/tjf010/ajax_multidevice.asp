@@ -22,6 +22,7 @@ Response.Charset = "Shift_JIS"
 '*  備考　　　:
 '*  更新履歴　: Rev.11.12.2 新規作成 by 田坂
 '*  　　　　　: Rev.12.6.15  出力パターンの追加、受注内容の画面表示 by 神田
+'*            : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 <div id="header">
@@ -241,6 +242,7 @@ End Sub
 '*  引数		: 無し
 '*  備考		: 
 '*  更新履歴	: Rev 11.12.2 新規作成 by 田坂
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 Sub asCreateCommand2_SmartPhone()
 %>		<%'☆☆☆コマンド部☆☆☆☆%>
@@ -249,7 +251,7 @@ Sub asCreateCommand2_SmartPhone()
 			<table height="100%" width="100%" valign="middle" id="idTblSmartPhoneCommand">
 			<tr>
 				<td align="left" valign="top">
-					<table>
+					<table id="idMenuButtonTable">
 					<tr>
 						<td>
 							<div id="divCloseBtn" style="; width:58px; height:36px; position:relative; top:0px; left:0px;">
@@ -269,8 +271,8 @@ Sub asCreateCommand2_SmartPhone()
 								<font class="arrowBtn" onclick="if(afAskEnd()==true){document.frmMenu.submit();}">メニュー</font>
 								<script>
 								<!--
-									cfArrowBoxFill("cvsMenuBtn", 90, 36, 9, 4, "left");
-									cfArrowBoxStroke("cvsMenuBtn", 90, 36, 9, 4, "left", "black");
+									cfArrowBoxFill("cvsMenuBtn", 85, 36, 9, 4, "left");
+									cfArrowBoxStroke("cvsMenuBtn", 85, 36, 9, 4, "left", "black");
 								-->
 								</script>
 							</div>

@@ -49,6 +49,7 @@
 '*  　　　　　　: Rev 14.9.22 勤怠シフト改修三次 by 内田
 '*  　　　　　  : Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*              : Rev 15.10.6  部署管理単位が１つ以上店舗単位管理の場合、従業員検索の部署セレクトが店舗連動するように修正 by 西野
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 
@@ -157,7 +158,7 @@ End If
 <!-- 共通CSS -->
 <link rel="StyleSheet" type="text/css" href="<%= TB_CSS %>">
 <!--個別CSS-->
-<link rel="StyleSheet" type="text/css" href="../tef060/tef060.css">
+<link rel="StyleSheet" type="text/css" href="../tef060/tef060.css?Rev=20.1.20">
 <title><%= P_CON_TITLE %></title>
 </head>
 

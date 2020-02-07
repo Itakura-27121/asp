@@ -6,6 +6,7 @@
 '*  備考            :
 '*  更新履歴　　　  : Rev 12.4.10 新規作成 by 佐藤
 '*  　　　　　　    : Rev 15.8.21 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*                  : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 <%
@@ -81,6 +82,7 @@ Sub asKensakuMakeHTML()
 '*  戻り値      : 無し
 '*  備考        :
 '*  更新履歴    : Rev 12.4.10 新規作成 by 佐藤
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 Dim xKigyoNm
 Dim aplngIdx
@@ -96,7 +98,7 @@ dim apintMonth
 <!--検索条件ヘッダ-->
 <table width="100%">
 <tr><td>
-  <table width="600px" align="left" class="tbl_radius tbl_border">
+  <table width="100%" align="left" class="tbl_radius tbl_border">
 	<!-- 年月 -->
 	<tr>
 		<td width="100px" class="cell_header">年月</td>

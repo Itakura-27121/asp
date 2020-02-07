@@ -11,6 +11,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 13.4.25 新規作成 by 佐藤
 '*          　	  : Rev 15.4.21 対象期間項目・ｻﾌﾞﾀｲﾄﾙ追加 by 末永
+'*                : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 
 '************************************************************************
@@ -110,6 +111,7 @@ Sub asCreateHTML()
 '*  機能概要	: HTML画面表示
 '*  備考		:
 '*  更新履歴　　: Rev 13.4.25 新規作成 by 佐藤
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 %>
 <!-- HTML作成 -->
@@ -177,23 +179,6 @@ Sub asCreateHTML()
 
 	<%'【POPUP】店舗検索画面%>
 	<%Call csCreateTenpoSearchHtml()%>
-	
-	
-	<%If Not cfEqDeviceType(G_CON_DEVICE_PC) Then%>
-		<SCRIPT LANGUAGE="JavaScript">
-		<!--
-		var jScreenWidth = document.body.clientWidth;//画面サイズ
-
-		var jTableWidth = 1170  // 明細のTABLE幅
-
-		var jScreenZoom = jScreenWidth / jTableWidth * 98.5
-
-		document.body.style.zoom=jScreenZoom+'%'
-		//-->
-		</SCRIPT>	
-	
-	<%End If%>
-	
 
 </body>
 </html>
