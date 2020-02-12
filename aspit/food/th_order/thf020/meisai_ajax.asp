@@ -3563,6 +3563,7 @@ Sub asCreateHtml_Meisai_Search()
 '*              : Rev 15.05.21 No.15_014 全部門発注タブレット対応（Edge対応） by 安田
 '*  　　　　    : Rev 16.9.9   No.16_028 スマホ一発発注　他（Tab部門、発注ﾚｽﾎﾟﾝｽ)by 力久
 '*              : Rev 19.6.18  No.19_007 イートアンド新受発注対応 by 松尾
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
     'MNT_発注表示項目.項目IDの値
     Const CON_OBSETTEI              = 1
@@ -4262,7 +4263,7 @@ If apblnAllBumon_Tab Then%>
                         xDisplayDetailAreaFlag = True
                     Case CON_KINGAKU                            '金額
                         xClassMeisai = "KINGAKU_Meisai KINGAKU_Width"
-                        xControl = "<span id=""idcalcKingaku_Y" & XIdx_Y & """ class=""calcKingaku"">" & FormatNumber(aparrMeisaiData(12,XIdx_Y), 0, -1, 0, -1) & "</span>"
+                        xControl = "<span id=""idcalcKingaku_Y" & XIdx_Y & """ class=""calcKingaku"">" & FormatNumber(cfIIf(cfTryCStr(aparrMeisaiData(12,XIdx_Y))="",0,aparrMeisaiData(12,XIdx_Y)), 0, -1, 0, -1) & "</span>"
                         xDisplayDetailAreaFlag = True
                     Case CON_ZENSHUJISSEKI                      '前週実績
                         xClassMeisai = "ZENSHUJISSEKI_Meisai ZENSHUJISSEKI_Width"
@@ -4522,7 +4523,7 @@ If apblnAllBumon_Tab Then%>
                             <td rowspan=2 >
                                 <span class='clsShokuzaiMeisho'><%=aparrMeisaiData(1,XIdx_Y)%></span>
                                 <%
-                                If CLng(aparrMeisaiData(9,XIdx_Y)) <> 1 Then%>
+                                If cfTryCLng(aparrMeisaiData(9,XIdx_Y),1) <> 1 Then%>
                                     <span class='IRISU_Meisai_Smartphone'>(入数:<%=aparrMeisaiData(9,XIdx_Y)%>)</span>
                                 <%End If%>
                             </td>
