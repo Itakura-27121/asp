@@ -2990,6 +2990,7 @@ End Function
 '*              : Rev 16.11.25 数値入力用InputNumber導入（タブレット・スマートフォン） by 吉村
 '*              : Rev 19.8.28  【保守対応】 明細部のレイアウト不具合対応(help-4258) by 末永
 '*              : Rev 19.11.7  No.19_035  ios12,android9対応(s-978) by 川浪
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 Sub asCreateHtml_Meisai_Search()
     'MNT_発注表示項目.項目IDの値
@@ -3749,10 +3750,15 @@ Sub asCreateHtml_Meisai_Search()
                         xDetailAreaHtml = xDetailAreaHtml & "</tr>"
                         xDetailAreaHtml = xDetailAreaHtml & "<tr>"
                         For xIdx = -1 To 6
-                            If CLng(aparrMeisaiData(4 + xIdx,XIdx_Y)) = -1 Then
-                                xDetailAreaHtml = xDetailAreaHtml & "<td class=""cell_right FoodNotAvailableCellBackground"" style=""font-size:10pt;height:25px;"">" & afDispHatchuryo("",aparrMeisaiData(19 + xIdx,XIdx_Y),aparrMeisaiData(39 + xIdx,XIdx_Y))
+                            If xIdx = -1 Then
+                                '基点日前日
+                                xDetailAreaHtml = xDetailAreaHtml & "<td id=""idDispHatchuryo_X" & xIdx & "_Y" & XIdx_Y & """ class=""cell_right cell_field"" style=""font-size:10pt;height:25px;"">" & afDispHatchuryo("",aparrMeisaiData(19 + xIdx,XIdx_Y),aparrMeisaiData(39 + xIdx,XIdx_Y))
                             Else
-                                xDetailAreaHtml = xDetailAreaHtml & "<td id=""idDispHatchuryo_X" & xIdx & "_Y" & XIdx_Y & """ class=""cell_right cell_field""                     style=""font-size:10pt;height:25px;"">" & afDispHatchuryo("",aparrMeisaiData(19 + xIdx,XIdx_Y),aparrMeisaiData(39 + xIdx,XIdx_Y))
+                                If CLng(aparrMeisaiData(4 + xIdx,XIdx_Y)) = -1 Then
+                                    xDetailAreaHtml = xDetailAreaHtml & "<td class=""cell_right FoodNotAvailableCellBackground"" style=""font-size:10pt;height:25px;"">" & afDispHatchuryo("",aparrMeisaiData(19 + xIdx,XIdx_Y),aparrMeisaiData(39 + xIdx,XIdx_Y))
+                                Else
+                                    xDetailAreaHtml = xDetailAreaHtml & "<td id=""idDispHatchuryo_X" & xIdx & "_Y" & XIdx_Y & """ class=""cell_right cell_field"" style=""font-size:10pt;height:25px;"">" & afDispHatchuryo("",aparrMeisaiData(19 + xIdx,XIdx_Y),aparrMeisaiData(39 + xIdx,XIdx_Y))
+                                End If
                             End If
                             xDetailAreaHtml = xDetailAreaHtml & "</td>"
                         Next
@@ -3762,10 +3768,15 @@ Sub asCreateHtml_Meisai_Search()
                             '発注データをプールしない場合
                             xDetailAreaHtml = xDetailAreaHtml & "<tr>"
                             For xIdx = -1 To 6
-                                If CLng(aparrMeisaiData(4 + xIdx,XIdx_Y)) = -1 Then
-                                    xDetailAreaHtml = xDetailAreaHtml & "<td class=""cell_right FoodNotAvailableCellBackground"" style=""font-size:10pt;height:25px;"">" & afDispHatchuryo("",aparrMeisaiData(39 + xIdx,XIdx_Y),0)
-                                Else
+                                If xIdx = -1 Then
+                                    '基点日前日
                                     xDetailAreaHtml = xDetailAreaHtml & "<td class=""cell_field cell_right"" style=""font-size:10pt;height:25px;"">" & afDispHatchuryo("",aparrMeisaiData(39 + xIdx,XIdx_Y),0)
+                                Else
+                                    If CLng(aparrMeisaiData(4 + xIdx,XIdx_Y)) = -1 Then
+                                        xDetailAreaHtml = xDetailAreaHtml & "<td class=""cell_right FoodNotAvailableCellBackground"" style=""font-size:10pt;height:25px;"">" & afDispHatchuryo("",aparrMeisaiData(39 + xIdx,XIdx_Y),0)
+                                    Else
+                                        xDetailAreaHtml = xDetailAreaHtml & "<td class=""cell_field cell_right"" style=""font-size:10pt;height:25px;"">" & afDispHatchuryo("",aparrMeisaiData(39 + xIdx,XIdx_Y),0)
+                                    End If
                                 End If
                                 xDetailAreaHtml = xDetailAreaHtml & "</td>"
                             Next
@@ -3801,7 +3812,7 @@ Sub asCreateHtml_Meisai_Search()
                                 </td>
                                 <td>
                                     <span class='clsShokuzaiMeisho'><%=aparrMeisaiData(1,XIdx_Y)%></span>
-                                    <%If CLng(aparrMeisaiData(3,XIdx_Y)) <> 1 Then%>
+                                    <%If cfTryCLng(aparrMeisaiData(3,XIdx_Y),1) <> 1 Then%>
                                         <span class='IRISU_Meisai_Smartphone'>(入数:<%=aparrMeisaiData(3,XIdx_Y)%>)</span>
                                     <%End If%>
                                 </td>
