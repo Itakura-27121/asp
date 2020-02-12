@@ -4263,7 +4263,7 @@ If apblnAllBumon_Tab Then%>
                         xDisplayDetailAreaFlag = True
                     Case CON_KINGAKU                            'ã‡äz
                         xClassMeisai = "KINGAKU_Meisai KINGAKU_Width"
-                        xControl = "<span id=""idcalcKingaku_Y" & XIdx_Y & """ class=""calcKingaku"">" & FormatNumber(cfIIf(cfTryCStr(aparrMeisaiData(12,XIdx_Y))="",0,aparrMeisaiData(12,XIdx_Y)), 0, -1, 0, -1) & "</span>"
+                        xControl = "<span id=""idcalcKingaku_Y" & XIdx_Y & """ class=""calcKingaku"">" & FormatNumber(cfTryCLng(aparrMeisaiData(12,XIdx_Y),0), 0, -1, 0, -1) & "</span>"
                         xDisplayDetailAreaFlag = True
                     Case CON_ZENSHUJISSEKI                      'ëOèTé¿ê—
                         xClassMeisai = "ZENSHUJISSEKI_Meisai ZENSHUJISSEKI_Width"
