@@ -1,4 +1,4 @@
-<!-- vbs_order_cpt.asp Rev 19.9.30 -->
+<!-- vbs_order_cpt.asp Rev 20.2.12 -->
 <%
 '************************************************************************
 '*  ファイル名  : vbs_order_cpt.asp
@@ -17,6 +17,7 @@
 '*              : Rev 18.2.2   Rev 17.10.4のバグ対応 by 吉村
 '*              : Rev 18.9.18 【保守対応】タイムアウト対応(loop joinパラメーター追加 help-3135) by tamura
 '*              : Rev 19.9.30 【保守対応】 タイムアウト時間延長対応（30s→150s）(help-4615) by 末永
+'*              : Rev 20.2.12  No.87 小数発注制御の改修（s-1043） By 川浪
 '************************************************************************
 
 '************************************************************************
@@ -527,6 +528,7 @@ Class vbs_order_cpt
     '*              : Rev 18.2.2   「xObjArgument.Select_HacchuAmountLimit = True」を追加（バグ対応） by 吉村
     '*              : Rev 18.9.18 【保守対応】タイムアウト対応(loop joinパラメーター追加 help-3135) by tamura
     '*              : Rev 19.9.30 【保守対応】 タイムアウト時間延長対応（30s→150s）(help-4615) by 末永
+    '*              : Rev 20.2.12  No.87 小数発注制御の改修（s-1043） By 川浪
     '************************************************************************
     Public Function cfGetShokuzaiData(ByVal vTenpoCD _
                                      ,ByVal vBumonCD _
@@ -645,14 +647,10 @@ Class vbs_order_cpt
         xSql = xSql & "         WHEN 0 THEN TEMP_食材.発注入数"
         xSql = xSql & "         ELSE        TEMP_食材.本部入数"
         xSql = xSql & "      END AS 入数"                                                               ' 5
-        If CStr(xHacchuIsRestricted) = "1" Then
-            xSql = xSql & "    , CASE TEMP_食材.半製品区分 "
-            xSql = xSql & "      WHEN 0 THEN TEMP_食材.小数発注 "
-            xSql = xSql & "      WHEN 1 THEN 1 "
-            xSql = xSql & "      END AS 小数発注 "                                                      ' 6
-        Else
-            xSql = xSql & "    , 1 AS 小数発注 "                                                        ' 6
-        End If
+        xSql = xSql & "    , CASE TEMP_食材.半製品区分 "
+        xSql = xSql & "         WHEN 0 THEN TEMP_食材.小数発注 "
+        xSql = xSql & "         WHEN 1 THEN 1 "
+        xSql = xSql & "      END AS 小数発注 "                                                      ' 6
 
         '発注単位JOIN判断
         If afIsJoin(vMeisaiHyojiKomoku,CON_JOIN_HATCHUTANI_ID) Then

@@ -1,4 +1,4 @@
-<!-- vbs_order.asp Rev 15.1.28 -->
+<!-- vbs_order.asp Rev 20.2.12 -->
 <%
 '************************************************************************
 '*  ファイル名  : vbs_order.asp
@@ -17,6 +17,7 @@
 '*              : Rev 15.1.22  バグ修正 by 森川
 '*              : Rev 15.1.27  [M_食材別発注制限設定]の取得方法の変更 By 森川
 '*              : Rev 15.1.28  [M_大分類]が削除された食材は取得しないように変更 By 森川
+'*              : Rev 20.2.12  No.87 小数発注制御の改修（s-1043） By 川浪
 '************************************************************************
 
 '************************************************************************
@@ -512,6 +513,7 @@ Class vbs_order
     '*                           （取扱開始日と新単価開始日が同じ場合、同一食材で開始日も同じデータが2レコード取得される不具合を修正）
     '*              : Rev 15.1.27  [M_食材別発注制限設定]の取得方法の変更 By 森川
     '*              : Rev 15.1.28  [M_大分類]が削除された食材は取得しないように変更 By 森川
+    '*              : Rev 20.2.12  No.87 小数発注制御の改修（s-1043） By 川浪
     '************************************************************************
     Public Function cfGetShokuzaiData(ByVal vTenpoCD _
                                      ,ByVal vBumonCD _
@@ -570,13 +572,9 @@ Class vbs_order
         xSql = xSql & "         WHEN 0 THEN TEMP_食材.発注入数"
         xSql = xSql & "         ELSE        TEMP_食材.本部入数"
         xSql = xSql & "      END AS 入数"                                                               ' 5
-        xSql = xSql & "    , CASE  "
-        xSql = xSql & "          WHEN M_発注ｺﾝﾄﾛｰﾙ.発注入力制限機能 = 1  "
-        xSql = xSql & "          THEN CASE TEMP_食材.半製品区分 "
-        xSql = xSql & "                   WHEN 0 THEN TEMP_食材.小数発注 "
-        xSql = xSql & "                   WHEN 1 THEN 1 "
-        xSql = xSql & "               END "
-        xSql = xSql & "          ELSE 1 "
+        xSql = xSql & "    , CASE TEMP_食材.半製品区分 "
+        xSql = xSql & "         WHEN 0 THEN TEMP_食材.小数発注 "
+        xSql = xSql & "         WHEN 1 THEN 1 "
         xSql = xSql & "      END AS 小数発注 "                                                          ' 6
 
         '発注単位JOIN判断
