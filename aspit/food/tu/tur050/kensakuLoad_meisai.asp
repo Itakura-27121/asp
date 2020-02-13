@@ -16,6 +16,7 @@ Response.Clear()
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 19.10.29 No.19_035  ios12,android9対応(s-978) by 小川
+'*              : Rev 20.2.12 No.86 「請求書」「買掛承認」の画面仕様変更の件（s-1044） by 田中(瑞)
 '************************************************************************
 Dim xWorkCreateDate
 Dim apblnTaxCalcGetsudoChangedShiiresakiExistFlg
@@ -353,6 +354,7 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
 '*  備考        :
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 20.2.12 No.86 「請求書」「買掛承認」の画面仕様変更の件（s-1044） by 田中(瑞)
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -377,6 +379,7 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
     Dim xLoop_KaikakeTaishoDate_Min
 
     Dim xItem_DenpyoKingaku
+    Dim xItem_TyouseiTaxKingaku
 
     Const IDX_KIGYO_CODE                                = 0 '企業CD
     Const IDX_SIMEBI                                    = 1 'M_企業仕入先.締日
@@ -465,6 +468,7 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
         xSql = xSql & ",[売掛消費税]"
         xSql = xSql & ",[買掛消費税]"
         xSql = xSql & ",[差異消費税]"
+        xSql = xSql & ",[調整消費税額]"
         xSql = xSql & ",[出力区分]"
         xSql = xSql & ") "
         xSql = xSql & "SELECT"
@@ -535,6 +539,7 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
             xSql = xSql & ",Null "
             xSql = xSql & ",Null "
             xSql = xSql & ",Null "
+            xSql = xSql & ",Null "
 
             xSql = xSql & ",Null "
             xSql = xSql & ",Null "
@@ -555,6 +560,7 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
             xSql = xSql & ", ISNULL([売掛消費税], 0)"
             xSql = xSql & ", ISNULL([買掛消費税], 0)"
             xSql = xSql & ", ISNULL([売掛消費税], 0) - ISNULL([買掛消費税], 0) AS [差異消費税]"
+            xSql = xSql & ", ISNULL([調整消費税額],0) "           
         End If
     
         xSql = xSql & ",CASE WHEN ? <= 買掛締年月日 THEN "
@@ -863,6 +869,55 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
         xSql = xSql & "    AND  M_企業仕入先.仕入先CD = S_仕入伝票HF.仕入先CD "
 
 
+        '*---------------------*
+        '   S_仕入伝票HF(調整伝票のみ)
+        '*---------------------*
+        xSql = xSql & "    LEFT JOIN ( "
+        xSql = xSql & "         SELECT "
+        xSql = xSql & "             企業CD,仕入先CD, "
+        xSql = xSql & "             SUM(ISNULL(" & xTaxColumnName & " , 0)) AS 調整消費税額 "
+        xSql = xSql & "         FROM VS_仕入伝票HF WITH(NOLOCK) "
+        xSql = xSql & "         WHERE 企業CD = ? "
+        xSql = xSql & "         AND 仕入先CD = ? "
+        xSql = xSql & "         AND 精算仕入日 BETWEEN ? AND ? "
+        xSql = xSql & "         AND 支払区分 = 0 "
+        xSql = xSql & "         AND 伝票区分 = 2 "
+        Call xParameterList.AddNumeric(xLoop_KigyoCd, 8, 0)             '企業CD
+        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)    '仕入先CD
+        Call xParameterList.AddVarchar(xLoop_DateF, 19)                 '対象日FROM
+        Call xParameterList.AddVarchar(xLoop_DateT, 19)                 '対象日TO
+       
+        If (aplngSelEigyoshoCd <> "0") Then
+            If (aplngSelEigyoshoCd = "-1") Then
+            '営業所設定なし
+                xSql = xSql & "         AND 仕入先営業所CD = 0 "
+            Else
+            '選択営業所
+                xSql = xSql & "         AND 仕入先営業所CD = ? "
+                Call xParameterList.AddNumeric(aplngSelEigyoshoCd, 8,0)         '営業所CD
+            End If
+        End If
+        
+        If (aplngSelTenpoCd <> "0" AND Left(aplngSelTenpoCd,2) <> "0,") Then
+            xArray = Split(aplngSelTenpoCd, ",")
+            xSql = xSql & " AND RIGHT('00000000' + CAST(企業CD AS VARCHAR), 8) + RIGHT('0000' + CAST(店舗CD AS VARCHAR), 4)  IN ("
+            For xIdx = 0 To UBound(xArray)
+                If xIdx > 0 Then
+                    xSql = xSql & ", ?"
+                Else
+                    xSql = xSql & "?"
+                End If
+                Call xParameterList.AddVarchar(Trim(xArray(xIdx)), 12)        '企業CD + 店舗CD
+            Next
+            xSql = xSql & ")"
+        End If
+
+        xSql = xSql & "         GROUP BY 企業CD,仕入先CD "
+        xSql = xSql & "    ) S_仕入伝票HF_2  "
+        xSql = xSql & "    ON   M_企業仕入先.企業CD = S_仕入伝票HF_2.企業CD "
+        xSql = xSql & "    AND  M_企業仕入先.仕入先CD = S_仕入伝票HF_2.仕入先CD "
+
+
         xSql = xSql & "WHERE "
         xSql = xSql & "    M_企業仕入先.企業CD = ? "
         xSql = xSql & "AND M_企業仕入先.仕入先CD = ? "
@@ -883,6 +938,8 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
 
         Call xParameterList.AddNumeric(xLoop_KigyoCd, 8, 0)             '企業CD, numeric(8, 0)
         Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)    '仕入先CD, numeric(8, 0)
+
+
 
         '月度指定で、買掛締済み企業のみ出力の場合は条件追加
         If (aplngTaishoDateMethod = P_CON_TAISHO_GETSUDO) And (apblnIsKaikakezumi = P_CON_CHECK_ON) Then
@@ -1297,6 +1354,7 @@ Function afGetWorkDataList()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
+'*              : Rev 20.2.12 No.86 「請求書」「買掛承認」の画面仕様変更の件（s-1044） by 田中(瑞)
 '************************************************************************
     Dim xlngRecordFrom              '検索行番号開始
     Dim xlngRecordTo                '検索行番号開始
@@ -1359,6 +1417,7 @@ Function afGetWorkDataList()
     xSql = xSql & ",[売掛消費税]"       '13
     xSql = xSql & ",[買掛消費税]"       '14
     xSql = xSql & ",[差異消費税]"       '15
+    xSql = xSql & ",[調整消費税額]"     '16
     xSql = xSql & " FROM [WU_売掛請求一覧] WITH(NOLOCK)"
     xSql = xSql & " WHERE [SESSIONID] = ?"
     xSql = xSql & " AND [作成日時] = ?"
@@ -1762,6 +1821,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader()
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 20.2.12 No.86 「請求書」「買掛承認」の画面仕様変更の件（s-1044） by 田中(瑞)
 '************************************************************************
 %>
 <tr>
@@ -1789,6 +1849,11 @@ Sub asCreateHtml_MeisaiSearch_TableHeader()
             </span>
         </td>
         <td class="cell_header cell_center" width="*" nowrap>
+            <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TUR050_TyouseiShouhizei')">
+                調整消費税額
+            </span>
+        </td>
+        <td class="cell_header cell_center" width="*" nowrap>
             <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TUR050_Sai')">
                 差異金額
             </span>
@@ -1812,6 +1877,11 @@ Sub asCreateHtml_MeisaiSearch_TableHeader()
         <td class="cell_header cell_center" width="*" nowrap>
             <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TUR050_KaikakeTax')">
                 買掛消費税
+            </span>
+        </td>
+        <td class="cell_header cell_center" width="*" nowrap>
+            <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TUR050_TyouseiShouhizei')">
+                調整消費税額
             </span>
         </td>
         <td class="cell_header cell_center" width="*" nowrap>
@@ -1853,6 +1923,7 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 20.2.12 No.86 「請求書」「買掛承認」の画面仕様変更の件（s-1044） by 田中(瑞)
 '************************************************************************
     Const IDX_KIGYO_CODE            = 0
     Const IDX_KIGYO_NAME            = 1
@@ -1870,6 +1941,7 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
     Const IDX_URIKAKE_TAX           = 13'売掛消費税
     Const IDX_KAIKAKE_TAX           = 14'買掛消費税
     Const IDX_SAI_TAX               = 15'差異消費税
+    Const IDX_TYOUSEI_TAX           = 16'調整消費税額
     Dim xKubunNm
     Dim xKaikakejime
     Dim xDivName
@@ -1936,8 +2008,12 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
         <!--買掛金額-->
         <td class="cell_field cell_right" nowrap>
             <% cwStr(cfFormatCommaNumber(apMeisaiDBResult.RecordTbl(IDX_KAIKAKE_KINGAKU, vIdx), 0))%>
-
         </td>
+        <!--調整消費税額-->
+        <td class="cell_field cell_right" nowrap>
+            <% cwStr(cfFormatCommaNumber(apMeisaiDBResult.RecordTbl(IDX_TYOUSEI_TAX, vIdx), 0))%>
+        </td>
+        
         <!--差異金額-->
         <td class="cell_field cell_right" nowrap>
             <%If Not IsNull(apMeisaiDBResult.RecordTbl(IDX_SAI_KINGAKU, vIdx)) Then%>
@@ -1968,6 +2044,10 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
         <td class="cell_field cell_right" nowrap>
             <% cwStr(cfFormatCommaNumber(apMeisaiDBResult.RecordTbl(IDX_KAIKAKE_TAX, vIdx), 0))%>
 
+        </td>
+        <!--調整消費税額-->
+        <td class="cell_field cell_right" nowrap>
+            <% cwStr(cfFormatCommaNumber(apMeisaiDBResult.RecordTbl(IDX_TYOUSEI_TAX, vIdx), 0))%>
         </td>
         <!--差異税抜金額-->
         <td class="cell_field cell_right" nowrap>
