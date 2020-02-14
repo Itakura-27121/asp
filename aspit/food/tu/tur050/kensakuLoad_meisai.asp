@@ -824,15 +824,15 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
         xSql = xSql & "    LEFT JOIN ( "
         xSql = xSql & "         SELECT "
         xSql = xSql & "             Šé‹ÆCD,d“üæCD, "
-        xSql = xSql & "             SUM(" & xItem_DenpyoKingaku & ") AS ”ƒŠ|‹àŠz "
-        xSql = xSql & "             , SUM(ISNULL(" & xKingakuExcludeTaxColumnName & ", 0)) AS ”ƒŠ|Å”²‹àŠz "
-        xSql = xSql & "             , SUM(ISNULL(" & xTaxColumnName & ", 0)) AS ”ƒŠ|Á”ïÅ "
+        xSql = xSql & "             CASE WHEN “`•[‹æ•ª <> 2 THEN SUM(" & xItem_DenpyoKingaku & ") ELSE 0 END AS ”ƒŠ|‹àŠz "
+        xSql = xSql & "             ,CASE WHEN “`•[‹æ•ª <> 2 THEN SUM(ISNULL(" & xKingakuExcludeTaxColumnName & ", 0)) ELSE 0 END AS ”ƒŠ|Å”²‹àŠz "
+        xSql = xSql & "             ,CASE WHEN “`•[‹æ•ª <> 2 THEN SUM(ISNULL(" & xTaxColumnName & ", 0)) ELSE 0 END AS ”ƒŠ|Á”ïÅ "
+        xSql = xSql & "             ,CASE WHEN “`•[‹æ•ª = 2 THEN SUM(ISNULL(" & xTaxColumnName & ", 0)) ELSE 0 END AS ’²®Á”ïÅŠz "
         xSql = xSql & "         FROM VS_d“ü“`•[HF WITH(NOLOCK) "
         xSql = xSql & "         WHERE Šé‹ÆCD = ? "
         xSql = xSql & "         AND d“üæCD = ? "
         xSql = xSql & "         AND ¸Zd“ü“ú BETWEEN ? AND ? "
         xSql = xSql & "         AND x•¥‹æ•ª = 0 "
-        xSql = xSql & "         AND “`•[‹æ•ª <> 2 "
         Call xParameterList.AddNumeric(xLoop_KigyoCd, 8, 0)             'Šé‹ÆCD
         Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)    'd“üæCD
         Call xParameterList.AddVarchar(xLoop_DateF, 19)                 '‘ÎÛ“úFROM
@@ -863,60 +863,10 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
             xSql = xSql & ")"
         End If
 
-        xSql = xSql & "         GROUP BY Šé‹ÆCD,d“üæCD "
+        xSql = xSql & "         GROUP BY Šé‹ÆCD,d“üæCD,“`•[‹æ•ª"
         xSql = xSql & "    ) S_d“ü“`•[HF  "
         xSql = xSql & "    ON   M_Šé‹Æd“üæ.Šé‹ÆCD = S_d“ü“`•[HF.Šé‹ÆCD "
         xSql = xSql & "    AND  M_Šé‹Æd“üæ.d“üæCD = S_d“ü“`•[HF.d“üæCD "
-
-
-        '*---------------------*
-        '   S_d“ü“`•[HF(’²®“`•[‚Ì‚İ)
-        '*---------------------*
-        xSql = xSql & "    LEFT JOIN ( "
-        xSql = xSql & "         SELECT "
-        xSql = xSql & "             Šé‹ÆCD,d“üæCD, "
-        xSql = xSql & "             SUM(ISNULL(" & xTaxColumnName & " , 0)) AS ’²®Á”ïÅŠz "
-        xSql = xSql & "         FROM VS_d“ü“`•[HF WITH(NOLOCK) "
-        xSql = xSql & "         WHERE Šé‹ÆCD = ? "
-        xSql = xSql & "         AND d“üæCD = ? "
-        xSql = xSql & "         AND ¸Zd“ü“ú BETWEEN ? AND ? "
-        xSql = xSql & "         AND x•¥‹æ•ª = 0 "
-        xSql = xSql & "         AND “`•[‹æ•ª = 2 "
-        Call xParameterList.AddNumeric(xLoop_KigyoCd, 8, 0)             'Šé‹ÆCD
-        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)    'd“üæCD
-        Call xParameterList.AddVarchar(xLoop_DateF, 19)                 '‘ÎÛ“úFROM
-        Call xParameterList.AddVarchar(xLoop_DateT, 19)                 '‘ÎÛ“úTO
-       
-        If (aplngSelEigyoshoCd <> "0") Then
-            If (aplngSelEigyoshoCd = "-1") Then
-            '‰c‹ÆŠİ’è‚È‚µ
-                xSql = xSql & "         AND d“üæ‰c‹ÆŠCD = 0 "
-            Else
-            '‘I‘ğ‰c‹ÆŠ
-                xSql = xSql & "         AND d“üæ‰c‹ÆŠCD = ? "
-                Call xParameterList.AddNumeric(aplngSelEigyoshoCd, 8,0)         '‰c‹ÆŠCD
-            End If
-        End If
-        
-        If (aplngSelTenpoCd <> "0" AND Left(aplngSelTenpoCd,2) <> "0,") Then
-            xArray = Split(aplngSelTenpoCd, ",")
-            xSql = xSql & " AND RIGHT('00000000' + CAST(Šé‹ÆCD AS VARCHAR), 8) + RIGHT('0000' + CAST(“X•ÜCD AS VARCHAR), 4)  IN ("
-            For xIdx = 0 To UBound(xArray)
-                If xIdx > 0 Then
-                    xSql = xSql & ", ?"
-                Else
-                    xSql = xSql & "?"
-                End If
-                Call xParameterList.AddVarchar(Trim(xArray(xIdx)), 12)        'Šé‹ÆCD + “X•ÜCD
-            Next
-            xSql = xSql & ")"
-        End If
-
-        xSql = xSql & "         GROUP BY Šé‹ÆCD,d“üæCD "
-        xSql = xSql & "    ) S_d“ü“`•[HF_2  "
-        xSql = xSql & "    ON   M_Šé‹Æd“üæ.Šé‹ÆCD = S_d“ü“`•[HF_2.Šé‹ÆCD "
-        xSql = xSql & "    AND  M_Šé‹Æd“üæ.d“üæCD = S_d“ü“`•[HF_2.d“üæCD "
-
 
         xSql = xSql & "WHERE "
         xSql = xSql & "    M_Šé‹Æd“üæ.Šé‹ÆCD = ? "
