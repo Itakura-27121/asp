@@ -824,10 +824,10 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
         xSql = xSql & "    LEFT JOIN ( "
         xSql = xSql & "         SELECT "
         xSql = xSql & "             Šé‹ÆCD,Žd“üæCD, "
-        xSql = xSql & "             CASE WHEN “`•[‹æ•ª <> 2 THEN SUM(" & xItem_DenpyoKingaku & ") ELSE 0 END AS ”ƒŠ|‹àŠz "
-        xSql = xSql & "             ,CASE WHEN “`•[‹æ•ª <> 2 THEN SUM(ISNULL(" & xKingakuExcludeTaxColumnName & ", 0)) ELSE 0 END AS ”ƒŠ|Å”²‹àŠz "
-        xSql = xSql & "             ,CASE WHEN “`•[‹æ•ª <> 2 THEN SUM(ISNULL(" & xTaxColumnName & ", 0)) ELSE 0 END AS ”ƒŠ|Á”ïÅ "
-        xSql = xSql & "             ,CASE WHEN “`•[‹æ•ª = 2 THEN SUM(ISNULL(" & xTaxColumnName & ", 0)) ELSE 0 END AS ’²®Á”ïÅŠz "
+        xSql = xSql & "             SUM(CASE WHEN “`•[‹æ•ª <> 2 THEN ("& xItem_DenpyoKingaku &") ELSE 0 END ) AS ”ƒŠ|‹àŠz "
+        xSql = xSql & "             ,SUM(CASE WHEN “`•[‹æ•ª <> 2 THEN ISNULL(" & xKingakuExcludeTaxColumnName & ", 0) ELSE 0 END ) AS ”ƒŠ|Å”²‹àŠz "
+        xSql = xSql & "             ,SUM(CASE WHEN “`•[‹æ•ª <> 2 THEN ISNULL(" & xTaxColumnName & ", 0) ELSE 0 END ) AS ”ƒŠ|Á”ïÅ "
+        xSql = xSql & "             ,SUM(CASE WHEN “`•[‹æ•ª = 2 THEN ISNULL(" & xTaxColumnName & ", 0) ELSE 0 END ) AS ’²®Á”ïÅŠz "
         xSql = xSql & "         FROM VS_Žd“ü“`•[HF WITH(NOLOCK) "
         xSql = xSql & "         WHERE Šé‹ÆCD = ? "
         xSql = xSql & "         AND Žd“üæCD = ? "
@@ -863,7 +863,7 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
             xSql = xSql & ")"
         End If
 
-        xSql = xSql & "         GROUP BY Šé‹ÆCD,Žd“üæCD,“`•[‹æ•ª"
+        xSql = xSql & "         GROUP BY Šé‹ÆCD,Žd“üæCD"
         xSql = xSql & "    ) S_Žd“ü“`•[HF  "
         xSql = xSql & "    ON   M_Šé‹ÆŽd“üæ.Šé‹ÆCD = S_Žd“ü“`•[HF.Šé‹ÆCD "
         xSql = xSql & "    AND  M_Šé‹ÆŽd“üæ.Žd“üæCD = S_Žd“ü“`•[HF.Žd“üæCD "
