@@ -809,7 +809,7 @@ Function afCreateSQL_Meisai_Normal()
             P_CON_COL_FC_OWNER_KIGYO_NAME         = 13
             P_CON_COL_SELECT_FLG                  = 14
             P_CON_COL_SHIIRESAKI_NAME             = 15
-            P_CON_COL_TENPO_SHIIRE_TANKA_KUBUN   = 16
+            P_CON_COL_TENPO_SHIIRE_TANKA_KUBUN    = 16
             P_CON_COL_NOHINSAKI_NAME              = 17
             P_CON_COL_DENPYO_PUBLISH_KUBUN        = 18
             P_CON_COL_KOUSHIN_FLG                 = 19
@@ -977,7 +977,7 @@ Function afCreateSQL_Meisai_FourDenpyo()
             P_CON_COL_FC_OWNER_KIGYO_CD           = 13
             P_CON_COL_FC_OWNER_KIGYO_NAME         = 14
             P_CON_COL_SELECT_FLG                  = 15
-            P_CON_COL_TENPO_SHIIRE_TANKA_KUBUN   = 16
+            P_CON_COL_TENPO_SHIIRE_TANKA_KUBUN    = 16
             P_CON_COL_DENPYO_PUBLISH_KUBUN        = 17
             P_CON_COL_KOUSHIN_FLG                 = 18
             P_CON_COL_HAISOUPATTERN_CD            = 19
@@ -1406,7 +1406,7 @@ Sub asCreateHtml_Meisai()
         <%End If %>
         <!--o‰×‹àŠz-->
         <td class = "cell_field cell_right" nowrap>
-            <%=cfIIf(cfTryCInt(aparrMeisaiData(P_CON_COL_TENPO_SHIIRE_TANKA_KUBUN,xIdx),0) = 1,aparrMeisaiData(P_CON_COL_DENPYO_SUM,xIdx),"") %>           
+            <%=cfIIf(cfTryCInt(aparrMeisaiData(P_CON_COL_TENPO_SHIIRE_TANKA_KUBUN,xIdx),0) <> 1,aparrMeisaiData(P_CON_COL_DENPYO_SUM,xIdx),"") %>           
         </td>
         <!--”z‘—ÊßÀ°Ý-->
         <td class="cell_field cell_left" nowrap>
