@@ -844,10 +844,10 @@ Dim xSql
 	xSql = xSql & " FULL OUTER JOIN"
 	xSql = xSql & "     ("
 	xSql = xSql & "         SELECT"
-	xSql = xSql & "             ISNULL( TMP_Œxó‘Ô_‹Î‘Ó.Šé‹ÆCD , E_Œxó‘Ô_¼ÌÄ.Šé‹ÆCD ) Šé‹ÆCD"
-	xSql = xSql & "             ,ISNULL( TMP_Œxó‘Ô_‹Î‘Ó.”NŒŽ“ú , E_Œxó‘Ô_¼ÌÄ.”NŒŽ“ú ) ”NŒŽ“ú"
-	xSql = xSql & "             ,ISNULL( TMP_Œxó‘Ô_‹Î‘Ó.“X•ÜCD , E_Œxó‘Ô_¼ÌÄ.“X•ÜCD ) “X•ÜCD"
-	xSql = xSql & "             ,COUNT( TMP_Œxó‘Ô_‹Î‘Ó.ŒxCD ) + COUNT( E_Œxó‘Ô_¼ÌÄ.ŒxCD ) ŒxŒ”"
+	xSql = xSql & "             ISNULL( TMP_Œxó‘Ô_‹Î‘Ó.Šé‹ÆCD , TMP_Œxó‘Ô_¼ÌÄ.Šé‹ÆCD ) Šé‹ÆCD"
+	xSql = xSql & "             ,ISNULL( TMP_Œxó‘Ô_‹Î‘Ó.”NŒŽ“ú , TMP_Œxó‘Ô_¼ÌÄ.”NŒŽ“ú ) ”NŒŽ“ú"
+	xSql = xSql & "             ,ISNULL( TMP_Œxó‘Ô_‹Î‘Ó.“X•ÜCD , TMP_Œxó‘Ô_¼ÌÄ.“X•ÜCD ) “X•ÜCD"
+	xSql = xSql & "             ,COUNT( TMP_Œxó‘Ô_‹Î‘Ó.ŒxCD ) + COUNT( TMP_Œxó‘Ô_¼ÌÄ.ŒxCD ) ŒxŒ”"
 
 	If CStr(vlngKintaiUseKubun) = P_CON_KINTAI_USE_KUBUN_AFTER_2018 Then
 	'‹Î‘ÓŽg—p‹æ•ªF‹Î‘Ó2018ˆÚsÏ‚Ý‚Ìê‡
@@ -858,25 +858,25 @@ Dim xSql
 	
 	xSql = xSql & "         FULL OUTER JOIN"
 	xSql = xSql & "				("
-	xSql = xSql & "					SELECT * FROM "
+	xSql = xSql & "					SELECT * "
 
 	If CStr(vlngKintaiUseKubun) = P_CON_KINTAI_USE_KUBUN_AFTER_2018 Then
 	'‹Î‘ÓŽg—p‹æ•ªF‹Î‘Ó2018ˆÚsÏ‚Ý‚Ìê‡
-	xSql = xSql & "         E_Œxó‘Ô_ƒVƒtƒgŽÀÑ WITH(NOLOCK)"
+	xSql = xSql & "          FROM E_Œxó‘Ô_ƒVƒtƒgŽÀÑ WITH(NOLOCK)"
     Else
-	xSql = xSql & "         E_Œxó‘Ô_ƒVƒtƒg WITH(NOLOCK)"
+	xSql = xSql & "          FROM E_Œxó‘Ô_ƒVƒtƒg WITH(NOLOCK)"
 	End If
 
 	xSql = xSql & "				WHERE ”NŒŽ“ú >= '" & Left(cfSetDatetime(), 10) & "'"
-	xSql = xSql & "             ) E_Œxó‘Ô_¼ÌÄ"
+	xSql = xSql & "             ) TMP_Œxó‘Ô_¼ÌÄ"
 	xSql = xSql & "         ON"
-	xSql = xSql & "             TMP_Œxó‘Ô_‹Î‘Ó.Šé‹ÆCD = E_Œxó‘Ô_¼ÌÄ.Šé‹ÆCD"
-	xSql = xSql & "         AND TMP_Œxó‘Ô_‹Î‘Ó.”NŒŽ“ú = E_Œxó‘Ô_¼ÌÄ.”NŒŽ“ú"
-	xSql = xSql & "         AND TMP_Œxó‘Ô_‹Î‘Ó.“X•ÜCD = E_Œxó‘Ô_¼ÌÄ.“X•ÜCD"
+	xSql = xSql & "             TMP_Œxó‘Ô_‹Î‘Ó.Šé‹ÆCD = TMP_Œxó‘Ô_¼ÌÄ.Šé‹ÆCD"
+	xSql = xSql & "         AND TMP_Œxó‘Ô_‹Î‘Ó.”NŒŽ“ú = TMP_Œxó‘Ô_¼ÌÄ.”NŒŽ“ú"
+	xSql = xSql & "         AND TMP_Œxó‘Ô_‹Î‘Ó.“X•ÜCD = TMP_Œxó‘Ô_¼ÌÄ.“X•ÜCD"
 	xSql = xSql & "         GROUP BY"
-	xSql = xSql & "             ISNULL( TMP_Œxó‘Ô_‹Î‘Ó.Šé‹ÆCD , E_Œxó‘Ô_¼ÌÄ.Šé‹ÆCD )"
-	xSql = xSql & "             ,ISNULL( TMP_Œxó‘Ô_‹Î‘Ó.”NŒŽ“ú , E_Œxó‘Ô_¼ÌÄ.”NŒŽ“ú )"
-	xSql = xSql & "             ,ISNULL( TMP_Œxó‘Ô_‹Î‘Ó.“X•ÜCD , E_Œxó‘Ô_¼ÌÄ.“X•ÜCD )"
+	xSql = xSql & "             ISNULL( TMP_Œxó‘Ô_‹Î‘Ó.Šé‹ÆCD , TMP_Œxó‘Ô_¼ÌÄ.Šé‹ÆCD )"
+	xSql = xSql & "             ,ISNULL( TMP_Œxó‘Ô_‹Î‘Ó.”NŒŽ“ú , TMP_Œxó‘Ô_¼ÌÄ.”NŒŽ“ú )"
+	xSql = xSql & "             ,ISNULL( TMP_Œxó‘Ô_‹Î‘Ó.“X•ÜCD , TMP_Œxó‘Ô_¼ÌÄ.“X•ÜCD )"
 	xSql = xSql & "     ) ŒxTBL"
 	xSql = xSql & " ON"
 	xSql = xSql & "     ´×°TBL.Šé‹ÆCD = ŒxTBL.Šé‹ÆCD"
