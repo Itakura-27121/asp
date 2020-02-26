@@ -25,6 +25,7 @@
 '*              : Rev 15.8.10  No15-035 店舗ごとに部署作成・時間表記対応 by 藤本
 '*				: Rev 15.8.28 コメント入力改修 by 末永
 '*              : Rev 18.7.5  No.17_001 勤怠大改修PJ_1次（s-682） by 吉村み
+'*              : Rev 20.2.21 No.19_017  警告機能追加(s-939、s-1006) by 田中(瑞)
 '************************************************************************
 %>
 <!-- Rev 18.7.5 meisai_Ajax_Calendar.asp -->
@@ -437,7 +438,7 @@
 		End Select
 
 		'-- 画像表示データ取得
-		xSql = afGetSql_SelectErrorWarningData()
+		xSql = afGetSql_SelectErrorWarningData(aplngKintaiUseKubun)
 		Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, false)
 		Case SQL_NG
 			Call csOutputLogTxt(err.number, "(meisai_Ajax_Calendar.asp):" & err.Description & "【SQL】" & xSql, "Error", apstrPortal_SessionID)	
@@ -806,15 +807,16 @@ End Function
 %>
 	
 <%
-Function afGetSql_SelectErrorWarningData()
+Function afGetSql_SelectErrorWarningData(vlngKintaiUseKubun)
 '************************************************************************
 '*  関数名		: Function afGetSql_SelectErrorWarningData() 
 '*  機能概要	: 勤怠・応援エラーデータ、警告データ取得用のSQLを生成する
-'*  引数		: 無し
+'*  引数		: vlngKintaiUseKubun : 勤怠使用区分
 '*  戻り値		: SQL文字列
 '*  備考		: 
 '*  更新履歴	: Rev 12.9.4 新規作成　by 高木
 '*              : Rev 18.7.5 No.17_001 勤怠大改修PJ_1次（s-682） by 吉村み
+'*              : Rev 20.2.21 No.19_017  警告機能追加(s-939、s-1006) by 田中(瑞)
 '************************************************************************
 Dim xSql
 
@@ -842,23 +844,39 @@ Dim xSql
 	xSql = xSql & " FULL OUTER JOIN"
 	xSql = xSql & "     ("
 	xSql = xSql & "         SELECT"
-	xSql = xSql & "             ISNULL( B_警告状態_勤怠.企業CD , E_警告状態_ｼﾌﾄ.企業CD ) 企業CD"
-	xSql = xSql & "             ,ISNULL( B_警告状態_勤怠.年月日 , E_警告状態_ｼﾌﾄ.年月日 ) 年月日"
-	xSql = xSql & "             ,ISNULL( B_警告状態_勤怠.店舗CD , E_警告状態_ｼﾌﾄ.店舗CD ) 店舗CD"
-	xSql = xSql & "             ,COUNT( B_警告状態_勤怠.警告CD ) + COUNT( E_警告状態_ｼﾌﾄ.警告CD ) 警告件数"
-    xSql = xSql & "         FROM B_警告状態_勤怠 WITH(NOLOCK)"
+	xSql = xSql & "             ISNULL( TMP_警告状態_勤怠.企業CD , TMP_警告状態_ｼﾌﾄ.企業CD ) 企業CD"
+	xSql = xSql & "             ,ISNULL( TMP_警告状態_勤怠.年月日 , TMP_警告状態_ｼﾌﾄ.年月日 ) 年月日"
+	xSql = xSql & "             ,ISNULL( TMP_警告状態_勤怠.店舗CD , TMP_警告状態_ｼﾌﾄ.店舗CD ) 店舗CD"
+	xSql = xSql & "             ,COUNT( TMP_警告状態_勤怠.警告CD ) + COUNT( TMP_警告状態_ｼﾌﾄ.警告CD ) 警告件数"
+
+	If CStr(vlngKintaiUseKubun) = P_CON_KINTAI_USE_KUBUN_AFTER_2018 Then
+	'勤怠使用区分：勤怠2018移行済みの場合
+	xSql = xSql & "         FROM B_警告状態_勤怠実績 AS TMP_警告状態_勤怠 WITH(NOLOCK)" 
+    Else
+	xSql = xSql & "         FROM B_警告状態_勤怠 AS TMP_警告状態_勤怠 WITH(NOLOCK)"
+	End If
+	
 	xSql = xSql & "         FULL OUTER JOIN"
 	xSql = xSql & "				("
-	xSql = xSql & "					SELECT * FROM E_警告状態_ｼﾌﾄ WITH(NOLOCK) WHERE 年月日 >= '" & Left(cfSetDatetime(), 10) & "'"
-	xSql = xSql & "             ) E_警告状態_ｼﾌﾄ"
+	xSql = xSql & "					SELECT * "
+
+	If CStr(vlngKintaiUseKubun) = P_CON_KINTAI_USE_KUBUN_AFTER_2018 Then
+	'勤怠使用区分：勤怠2018移行済みの場合
+	xSql = xSql & "          FROM E_警告状態_シフト実績 WITH(NOLOCK)"
+    Else
+	xSql = xSql & "          FROM E_警告状態_シフト WITH(NOLOCK)"
+	End If
+
+	xSql = xSql & "				WHERE 年月日 >= '" & Left(cfSetDatetime(), 10) & "'"
+	xSql = xSql & "             ) TMP_警告状態_ｼﾌﾄ"
 	xSql = xSql & "         ON"
-	xSql = xSql & "             B_警告状態_勤怠.企業CD = E_警告状態_ｼﾌﾄ.企業CD"
-	xSql = xSql & "         AND B_警告状態_勤怠.年月日 = E_警告状態_ｼﾌﾄ.年月日"
-	xSql = xSql & "         AND B_警告状態_勤怠.店舗CD = E_警告状態_ｼﾌﾄ.店舗CD"
+	xSql = xSql & "             TMP_警告状態_勤怠.企業CD = TMP_警告状態_ｼﾌﾄ.企業CD"
+	xSql = xSql & "         AND TMP_警告状態_勤怠.年月日 = TMP_警告状態_ｼﾌﾄ.年月日"
+	xSql = xSql & "         AND TMP_警告状態_勤怠.店舗CD = TMP_警告状態_ｼﾌﾄ.店舗CD"
 	xSql = xSql & "         GROUP BY"
-	xSql = xSql & "             ISNULL( B_警告状態_勤怠.企業CD , E_警告状態_ｼﾌﾄ.企業CD )"
-	xSql = xSql & "             ,ISNULL( B_警告状態_勤怠.年月日 , E_警告状態_ｼﾌﾄ.年月日 )"
-	xSql = xSql & "             ,ISNULL( B_警告状態_勤怠.店舗CD , E_警告状態_ｼﾌﾄ.店舗CD )"
+	xSql = xSql & "             ISNULL( TMP_警告状態_勤怠.企業CD , TMP_警告状態_ｼﾌﾄ.企業CD )"
+	xSql = xSql & "             ,ISNULL( TMP_警告状態_勤怠.年月日 , TMP_警告状態_ｼﾌﾄ.年月日 )"
+	xSql = xSql & "             ,ISNULL( TMP_警告状態_勤怠.店舗CD , TMP_警告状態_ｼﾌﾄ.店舗CD )"
 	xSql = xSql & "     ) 警告TBL"
 	xSql = xSql & " ON"
 	xSql = xSql & "     ｴﾗｰTBL.企業CD = 警告TBL.企業CD"
@@ -870,7 +888,7 @@ Dim xSql
 	xSql = xSql & "     AND ISNULL(ｴﾗｰTBL.年月日, 警告TBL.年月日) BETWEEN '" & apstrStartDate &"' AND '" & apstrEndDate & "'"
 	xSql = xSql & "     AND ISNULL(ｴﾗｰTBL.店舗CD, 警告TBL.店舗CD) = " & apstrSelTenpoCd_0
 	'-- ORDER BY
-	xSql = xSql & " ORDER BY 年月日"
+	xSql = xSql & " ORDER BY 年月日 "
 
 	'SQLを返却
 	afGetSql_SelectErrorWarningData = xSql
