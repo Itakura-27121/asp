@@ -48,7 +48,7 @@
 '*              : Rev 15.4.3 Cokkie超過対応 呼び出し共通関数を変更 by 田中
 '*              : Rev 18.6.13 予算が表示されない不具合を修正(help-2681) by 末永
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
-'*              : Rev 20.2.28  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031）営業コメント行を削除 by 川村
+'*              : Rev 20.2.28  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031）営業ｺﾒﾝﾄ列を削除 by 川村
 '************************************************************************
 
 	Response.Charset = "Shift_JIS"
