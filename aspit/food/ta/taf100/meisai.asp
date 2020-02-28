@@ -1,4 +1,4 @@
-<!-- Rev 20.1.20 meisai.asp -->
+<!-- Rev 20.2.28 meisai.asp -->
 <%
 Response.Charset = "Shift_JIS"
 
@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*  		    :             営業コメント用明細列追加apstrOX(7)→apstrOX(8)
 '*              : Rev 18.6.13 予算が表示されない不具合を修正(help-2681) by 末永    
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*              : Rev 20.2.28  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031）営業コメント行を削除 by 川村
 '************************************************************************
 '■定数宣言
 const P_CON_MENU_NIPPOU_COMMENT   	= "営業日報入力"
@@ -21,7 +22,6 @@ const P_CON_MENU_KYAKUSOUBETU		= "売上客層別入力"
 const P_CON_MENU_NEWARIBIKIMEISAI	= "売上値割引明細入力"
 const P_CON_MENU_SHIHARAIMEISAI		= "売上支払明細入力"
 
-const P_CON_URL_NIPPOU_COMMENT   	= "../../ta/tafb30/default.asp"	'--- 営業コメント入力
 const P_CON_URL_NIPPOU				= "../../ta/taf110/default.asp"	'--- 売上日報入力
 const P_CON_URL_ZIKANBETSU			= "../../ta/taf120/default.asp"	'--- 売上時間別入力
 const P_CON_URL_MENUBETU			= "../../ta/taf130/default.asp"	'--- 売上メニュー別入力
@@ -60,7 +60,6 @@ Dim apstrSelTenpoTxt		'--- 選択店舗CD(ｶﾝﾏ区切り)
 Dim apstrSelTenpoArr()		'--- 選択店舗CD(配列)
 Dim apstrSelKigyoTenpoTxt	'--- 選択店舗CD(企業CD + 店舗CD  ver ｶﾝﾏ区切り)
 
-Dim apstrNippouComment		'営業コメント遷移判断
 Dim apstrNippou				'日報遷移判断
 Dim apstrJikanbetu			'時間別遷移判断
 Dim apstrMenubetu			'メニュー別遷移判断
@@ -77,21 +76,12 @@ sub csMain_Meisai()
 '*  更新履歴　　: Rev 11.6.2 新規作成　by takaki
 '*  		    : Rev 15.2.17 売上入力改修 営業コメント入力機能追加 by 田中
 '*  		    :             営業コメント画面遷移機能追加(TAFB30)
+'*              : Rev 20.2.28  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031）営業コメント行を削除 by 川村
 '************************************************************************
 Dim apintIdx
-Dim apblnAuthority
 
-    'ユーザ権限チェック
-    apblnAuthority = afCheckAuthority()
 
-	'使用ユーザ判断チェック（2011/09/03 add by doi）
-	If Not cfCheckUseFunction_t("TAFB30", False) Then	'営業コメント
-		    apstrNippouComment = "1"
-    Else
-	        If Not apblnAuthority Then
-		        apstrNippouComment = "1"    '権限なし
-	        End If
-	End if
+	'使用ユーザ判断チェック
 	If Not cfCheckUseFunction_t("TAF110", False) Then	'日報
 			apstrNippou = "1"
 	End if
@@ -671,6 +661,7 @@ sub csMeisaiHTML
 '*  		  :             (バグ修正)予算比が0で表示される不具合
 '*  		  :             売上日検索同様、店舗検索時も売上金額が0ならば
 '*  		  :             0.00をセット
+'*            : Rev 20.2.28  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031）営業コメント行を削除 by 川村
 '************************************************************************
 	dim apintIdx
 	dim dateF
@@ -720,7 +711,6 @@ sub csMeisaiHTML
 				<col width= "45px">
 				<col width= "45px">
 				<col width= "45px">
-				<col width= "45px">
 				<col width= "50px">
 				<col width= "45px">
 			</colgroup>
@@ -730,14 +720,13 @@ sub csMeisaiHTML
 				<td class="cell_header cell_center" colspan="2" nowrap>予　算</td>
 				<td class="cell_header cell_center" colspan="2" nowrap>実　績</td>
 				<td class="cell_header cell_center" rowspan="2" nowrap>予算比(%)</td>
-				<td class="cell_header cell_center" colspan="7" nowrap>実　績</td>
+				<td class="cell_header cell_center" colspan="6" nowrap>実　績</td>
 			</tr>
 			<tr>
 				<td class="cell_header cell_center" nowrap>売上客数</td>
 				<td class="cell_header cell_center" nowrap>売上金額</td>
 				<td class="cell_header cell_center" nowrap>売上客数</td>
 				<td class="cell_header cell_center" nowrap>売上金額</td>
-				<td class="cell_header cell_center" nowrap>営業<br>ｺﾒﾝﾄ</td>
 				<td class="cell_header cell_center" nowrap>売上<br>日報</td>
 				<td class="cell_header cell_center" nowrap>時間</td>
 				<td class="cell_header cell_center" nowrap>ﾒﾆｭｰ</td>
@@ -752,7 +741,6 @@ sub csMeisaiHTML
 				<td class="cell_field cell_right" id="idjissekiKyaku"><%=cfKanmaformat(Jissekikyaku)%></td>
 				<td class="cell_field cell_right" id="idjissekiKin"><%=cfKanmaformat(Jissekikin)%></td>
 				<td class="cell_field cell_right" id="idYosanhi"><%=Hiritu%></td>
-				<td class="cell_field cell_right" id="idnull">　</td>
 				<td class="cell_field cell_right" id="idnull">　</td>
 				<td class="cell_field cell_right" id="idnull">　</td>
 				<td class="cell_field cell_right" id="idnull">　</td>
@@ -784,11 +772,6 @@ sub csMeisaiHTML
 				xDay   = Day(agstrDate)
 				%>
 				<!-- ユーザ使用チェック結果に基づきリンク表示を行う -->
-				<% if apstrNippou = "1" then '営業ｺﾒﾝﾄ%>
-				<td class="cell_field cell_center"><%=apstrOX(0)%></td>
-				<% else %>
-				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NIPPOU_COMMENT%>"	onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NIPPOU_COMMENT%>'	,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(0)%></A></td>
-				<% end if %>
 				<% if apstrNippou = "1" then '日報%>
 				<td class="cell_field cell_center"><%=apstrOX(1)%></td>
 				<% else %>
@@ -833,7 +816,6 @@ sub csMeisaiHTML
 				<col width= "45px">
 				<col width= "45px">
 				<col width= "45px">
-				<col width= "45px">
 				<col width= "50px">
 				<col width= "45px">
 			</colgroup>
@@ -842,14 +824,13 @@ sub csMeisaiHTML
 				<td class="cell_header cell_center" colspan="2" nowrap>予　算</td>
 				<td class="cell_header cell_center" colspan="2" nowrap>実　績</td>
 				<td class="cell_header cell_center" rowspan="2" nowrap>予算比(%)</td>
-				<td class="cell_header cell_center" colspan="7" nowrap>実　績</td>
+				<td class="cell_header cell_center" colspan="6" nowrap>実　績</td>
 			</tr>
 			<tr>
 				<td class="cell_header cell_center" nowrap>売上客数</td>
 				<td class="cell_header cell_center" nowrap>売上金額</td>
 				<td class="cell_header cell_center" nowrap>売上客数</td>
 				<td class="cell_header cell_center" nowrap>売上金額</td>
-				<td class="cell_header cell_center" nowrap>営業<br>ｺﾒﾝﾄ</td>
 				<td class="cell_header cell_center" nowrap>売上<br>日報</td>
 				<td class="cell_header cell_center" nowrap>時間</td>
 				<td class="cell_header cell_center" nowrap>ﾒﾆｭｰ</td>
@@ -864,7 +845,6 @@ sub csMeisaiHTML
 				<td class="cell_field cell_right" id="idjissekiKyaku"><%=cfKanmaformat(Jissekikyaku)%></td>
 				<td class="cell_field cell_right" id="idjissekiKin"><%=cfKanmaformat(Jissekikin)%></td>
 				<td class="cell_field cell_right" id="idYosanhi"><%=Hiritu%></td>
-				<td class="cell_field cell_right" id="idnull">　</td>
 				<td class="cell_field cell_right" id="idnull">　</td>
 				<td class="cell_field cell_right" id="idnull">　</td>
 				<td class="cell_field cell_right" id="idnull">　</td>
@@ -916,11 +896,6 @@ sub csMeisaiHTML
 
 				'■ハイパーリンク	%>
 					<!-- ユーザ使用チェック結果に基づきリンク表示を行う -->
-					<% if apstrNippouComment = "1" then '営業ｺﾒﾝﾄ%>
-					<td class="cell_field cell_center"><%=apstrOX(0)%></td>
-					<% else %>
-					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NIPPOU_COMMENT%>"	onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NIPPOU_COMMENT%>'	,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(0)%></A></td>
-					<% end if %>
 					<% if apstrNippou = "1" then '日報%>
 					<td class="cell_field cell_center"><%=apstrOX(1)%></td>
 					<% else %>
@@ -1242,142 +1217,4 @@ Dim apResultInt
 	cfRoundNumber = ccur(apResult) * ccur(aplngRate)
 end function
 
-Function afCheckAuthority()
-'************************************************************************
-'*  関数名　　: Function afCheckAuthority()
-'*  機能概要　: 権限のチェック
-'*  引数　　　: 無し
-'*  戻り値　　: True：権限あり、False：権限なし
-'*  備考　　　:
-'*  更新履歴　: Rev 15.4.14 新規作成　by 江崎
-'************************************************************************
-Dim xParameterList
-Dim xSql
-Dim xTempCnt
-Dim xTempTbl()
-Dim xIdx
-
-    afCheckAuthority = False
-    
-    'チェックするのは店舗起動のときのみ
-    If apintLogonTenpoKbn = 1 Then
-        afCheckAuthority = True
-        Exit Function
-    End If
-
-	Set xParameterList = New ParameterList
-	xSql = "SELECT"
-	xSql = xSql & " WK_店舗.店舗CD "
-	xSql = xSql & " FROM [M_店舗]"
-	xSql = xSql & " INNER JOIN "
-	xSql = xSql & "("
-	xSql = xSql & cfGetSelectedTenpoSubQuery(apintFcMode, aplngKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, "0", "0")
-	xSql = xSql & ") AS WK_店舗"
-	xSql = xSql & " ON WK_店舗.企業CD = [M_店舗].[企業CD]"
-	xSql = xSql & " AND WK_店舗.店舗CD = [M_店舗].[店舗CD]"
-
-	xSql = xSql & " WHERE EXISTS( "
-	xSql = xSql & "     SELECT 参照店舗区分 "
-	xSql = xSql & "     FROM ( "
-	xSql = xSql & "         SELECT"
-	xSql = xSql & "           M_ﾌﾟﾛｸﾞﾗﾑ権限.参照店舗区分"
-	xSql = xSql & "           , M_ﾕｰｻﾞ.企業CD 自企業CD"
-	xSql = xSql & "           , M_ﾕｰｻﾞ.店舗CD 自店舗CD"
-	xSql = xSql & "           , M_閲覧可能店舗.権限対象企業CD 他店舗企業CD"
-	xSql = xSql & "           , M_閲覧可能店舗.権限対象店舗CD 他店舗店舗CD"
-	xSql = xSql & "           , M_店舗.企業CD 全店舗企業CD"
-	xSql = xSql & "           , M_店舗.店舗CD 全店舗店舗CD"
-	xSql = xSql & "           , M_ﾌﾟﾛｸﾞﾗﾑ権限.権限対象企業CD"
-	xSql = xSql & "           , M_ﾌﾟﾛｸﾞﾗﾑ権限.権限対象店舗CD "
-	xSql = xSql & "         FROM M_ﾌﾟﾛｸﾞﾗﾑ権限 WITH (NOLOCK) "
-	xSql = xSql & "           LEFT JOIN M_閲覧可能店舗 WITH (NOLOCK) "
-	xSql = xSql & "             ON M_ﾌﾟﾛｸﾞﾗﾑ権限.企業CD = M_閲覧可能店舗.企業CD "
-	xSql = xSql & "             AND M_ﾌﾟﾛｸﾞﾗﾑ権限.ﾕｰｻﾞID = M_閲覧可能店舗.ﾕｰｻﾞID "
-	xSql = xSql & "           INNER JOIN M_ﾕｰｻﾞ "
-	xSql = xSql & "             ON M_ﾕｰｻﾞ.企業CD = M_ﾌﾟﾛｸﾞﾗﾑ権限.企業CD "
-	xSql = xSql & "             AND M_ﾕｰｻﾞ.ﾕｰｻﾞID = M_ﾌﾟﾛｸﾞﾗﾑ権限.ﾕｰｻﾞID "
-	xSql = xSql & "           INNER JOIN M_店舗 "
-	xSql = xSql & "             ON M_店舗.企業CD = M_ﾌﾟﾛｸﾞﾗﾑ権限.企業CD "
-	xSql = xSql & "         WHERE M_ﾌﾟﾛｸﾞﾗﾑ権限.ﾌﾟﾛｸﾞﾗﾑID = 'tafb30' "
-	xSql = xSql & "           AND M_ﾌﾟﾛｸﾞﾗﾑ権限.企業CD = " & aplngKigyoCd
-	xSql = xSql & "           AND M_ﾌﾟﾛｸﾞﾗﾑ権限.ﾕｰｻﾞID = '" & apstrLogonUserId & "'"
-	xSql = xSql & "         UNION ALL "
-	xSql = xSql & "         SELECT M_ﾌﾟﾛｸﾞﾗﾑ権限.参照店舗区分"
-	xSql = xSql & "           , M_ﾕｰｻﾞ.企業CD 自企業CD"
-	xSql = xSql & "           , M_ﾕｰｻﾞ.店舗CD 自店舗CD"
-	xSql = xSql & "           , M_閲覧可能店舗.権限対象企業CD 他店舗企業CD"
-	xSql = xSql & "           , M_閲覧可能店舗.権限対象店舗CD 他店舗店舗CD"
-	xSql = xSql & "           , M_店舗.企業CD 全店舗企業CD"
-	xSql = xSql & "           , M_店舗.店舗CD 全店舗店舗CD"
-	xSql = xSql & "           , M_ﾌﾟﾛｸﾞﾗﾑ権限.権限対象企業CD"
-	xSql = xSql & "           , M_ﾌﾟﾛｸﾞﾗﾑ権限.権限対象店舗CD "
-	xSql = xSql & "         FROM M_ﾌﾟﾛｸﾞﾗﾑ権限 WITH (NOLOCK) "
-	xSql = xSql & "           INNER JOIN M_権限ｸﾞﾙｰﾌﾟ関連付け "
-	xSql = xSql & "             ON M_ﾌﾟﾛｸﾞﾗﾑ権限.権限対象企業CD = M_権限ｸﾞﾙｰﾌﾟ関連付け.企業CD "
-	xSql = xSql & "             AND M_ﾌﾟﾛｸﾞﾗﾑ権限.権限ｸﾞﾙｰﾌﾟCD = M_権限ｸﾞﾙｰﾌﾟ関連付け.権限ｸﾞﾙｰﾌﾟCD_ﾌﾟﾛｸﾞﾗﾑ制御 "
-	xSql = xSql & "           LEFT JOIN M_閲覧可能店舗 WITH (NOLOCK) "
-	xSql = xSql & "             ON M_権限ｸﾞﾙｰﾌﾟ関連付け.企業CD = M_閲覧可能店舗.企業CD "
-	xSql = xSql & "             AND M_権限ｸﾞﾙｰﾌﾟ関連付け.権限ｸﾞﾙｰﾌﾟCD_ﾌﾟﾛｸﾞﾗﾑ制御 = M_閲覧可能店舗.権限ｸﾞﾙｰﾌﾟCD "
-	xSql = xSql & "           INNER JOIN M_ﾕｰｻﾞ "
-	xSql = xSql & "             ON M_ﾕｰｻﾞ.企業CD = M_権限ｸﾞﾙｰﾌﾟ関連付け.企業CD "
-	xSql = xSql & "             AND M_ﾕｰｻﾞ.ﾕｰｻﾞID = M_権限ｸﾞﾙｰﾌﾟ関連付け.設定ﾕｰｻﾞID "
-	xSql = xSql & "           INNER JOIN M_店舗 "
-	xSql = xSql & "             ON M_店舗.企業CD = M_権限ｸﾞﾙｰﾌﾟ関連付け.企業CD "
-	xSql = xSql & "         WHERE M_ﾌﾟﾛｸﾞﾗﾑ権限.ﾌﾟﾛｸﾞﾗﾑID = 'tafb30' "
-	xSql = xSql & "           AND M_権限ｸﾞﾙｰﾌﾟ関連付け.企業CD = " & aplngKigyoCd
-	xSql = xSql & "           AND M_権限ｸﾞﾙｰﾌﾟ関連付け.設定ﾕｰｻﾞID = '" & apstrLogonUserId & "'"
-	xSql = xSql & "           AND NOT EXISTS( "
-	xSql = xSql & "             SELECT"
-	xSql = xSql & "               M_ﾌﾟﾛｸﾞﾗﾑ権限.参照店舗区分"
-	xSql = xSql & "               , M_ﾕｰｻﾞ.企業CD"
-	xSql = xSql & "               , M_閲覧可能店舗.権限対象企業CD"
-	xSql = xSql & "               , M_店舗.企業CD"
-	xSql = xSql & "               , M_ﾌﾟﾛｸﾞﾗﾑ権限.権限対象企業CD "
-	xSql = xSql & "             FROM M_ﾌﾟﾛｸﾞﾗﾑ権限 WITH (NOLOCK) "
-	xSql = xSql & "               LEFT JOIN M_閲覧可能店舗 WITH (NOLOCK) "
-	xSql = xSql & "                 ON M_ﾌﾟﾛｸﾞﾗﾑ権限.企業CD = M_閲覧可能店舗.企業CD "
-	xSql = xSql & "                 AND M_ﾌﾟﾛｸﾞﾗﾑ権限.ﾕｰｻﾞID = M_閲覧可能店舗.ﾕｰｻﾞID "
-	xSql = xSql & "               INNER JOIN M_ﾕｰｻﾞ "
-	xSql = xSql & "                 ON M_ﾕｰｻﾞ.企業CD = M_ﾌﾟﾛｸﾞﾗﾑ権限.企業CD "
-	xSql = xSql & "                 AND M_ﾕｰｻﾞ.ﾕｰｻﾞID = M_ﾌﾟﾛｸﾞﾗﾑ権限.ﾕｰｻﾞID "
-	xSql = xSql & "               INNER JOIN M_店舗 "
-	xSql = xSql & "                 ON M_店舗.企業CD = M_ﾌﾟﾛｸﾞﾗﾑ権限.企業CD "
-	xSql = xSql & "             WHERE M_ﾌﾟﾛｸﾞﾗﾑ権限.ﾌﾟﾛｸﾞﾗﾑID = 'tafb30' "
-	xSql = xSql & "               AND M_ﾌﾟﾛｸﾞﾗﾑ権限.企業CD = " & aplngKigyoCd
-	xSql = xSql & "               AND M_ﾌﾟﾛｸﾞﾗﾑ権限.ﾕｰｻﾞID = '" & apstrLogonUserId & "'"
-	xSql = xSql & "           )"
-	xSql = xSql & "       ) WK権限 "
-	xSql = xSql & "     WHERE WK_店舗.企業CD = CASE WHEN 参照店舗区分 = 0 THEN 自企業CD "
-	xSql = xSql & "         WHEN 参照店舗区分 = 1 THEN 他店舗企業CD "
-	xSql = xSql & "         WHEN 参照店舗区分 = 2 THEN 全店舗企業CD "
-	xSql = xSql & "         WHEN 参照店舗区分 = 9 THEN 権限対象企業CD "
-	xSql = xSql & "         END "
-	xSql = xSql & "       AND WK_店舗.店舗CD = CASE WHEN 参照店舗区分 = 0 THEN 自店舗CD "
-	xSql = xSql & "         WHEN 参照店舗区分 = 1 THEN 他店舗店舗CD "
-	xSql = xSql & "         WHEN 参照店舗区分 = 2 THEN 全店舗店舗CD "
-	xSql = xSql & "         WHEN 参照店舗区分 = 9 THEN 権限対象店舗CD "
-	xSql = xSql & "         END"
-	xSql = xSql & "   ) "
-
-	Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, false)
-    Case SQL_SUCCESS
-        '権限設定あり
-        For xIdx = 0 To Ubound(xTempTbl, 2)
-            If CInt(xTempTbl(0, xIdx)) = CInt(aplngTenpoCd) Then
-                afCheckAuthority = True
-                Exit For
-            End If
-        Next
-    Case SQL_DATA_NONE
-        '権限設定なし
-        afCheckAuthority = True
-    Case SQL_NG
-        'エラー
-		Call csOutputLogTxt(err.number, "afCheckAuthority(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
-        afCheckAuthority = False
-    End Select
-
-    Set xParameterList = Nothing
-
-End Function
 %>
