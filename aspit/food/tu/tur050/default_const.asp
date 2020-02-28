@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 19.10.8  取引していない企業を買掛締状況一覧から除外する対応(help-4424)  by 白水
+'*              : Rev 20.2.28  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031）help-4424修正分を元に戻す by 川村
 '************************************************************************
 
 '【ポータルシステムID】
@@ -48,9 +49,8 @@ apblnIsAspit    = (apstrComType = CON_ASPIT)
 '2:G_CON_MASTER_REFER_TYPE_SHIIRE_EIGYOSHO							                （[M_仕入先営業所設定]を参照）
 '3:G_CON_MASTER_REFER_TYPE_TENPO_SHIIRE_SELECTION					                （[M_店舗仕入先選択]を参照）
 '4:G_CON_MASTER_REFER_TYPE_TENPO_SHIIRE_SELECTION_SHIIRE_EIGYOSHO	                （[M_店舗仕入先選択]と[M_仕入先営業所設定]を参照）
-'5:G_CON_MASTER_REFER_TYPE_KIGYO_SHIIRESAKI_TENPO_SHIIRE_SELECTION_SHIIRE_EIGYOSHO	（[M_企業仕入先]と[M_店舗仕入先選択]と[M_仕入先営業所設定]を参照）
 Dim aplngMstReferType
-aplngMstReferType = G_CON_MASTER_REFER_TYPE_KIGYO_SHIIRESAKI_TENPO_SHIIRE_SELECTION_SHIIRE_EIGYOSHO
+aplngMstReferType = G_CON_MASTER_REFER_TYPE_TENPO_SHIIRE_SELECTION
 
 '【メンテナンス企業限定フラグ】
 Dim apblnFlagMaintenanceOnly
