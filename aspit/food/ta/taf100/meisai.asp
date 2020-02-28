@@ -1,4 +1,4 @@
-<!-- Rev 20.1.20 meisai.asp -->
+<!-- Rev 20.2.28 meisai.asp -->
 <%
 Response.Charset = "Shift_JIS"
 
@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*  		    :             âcã∆ÉRÉÅÉìÉgópñæç◊óÒí«â¡apstrOX(7)Å®apstrOX(8)
 '*              : Rev 18.6.13 ó\éZÇ™ï\é¶Ç≥ÇÍÇ»Ç¢ïsãÔçáÇèCê≥(help-2681) by ññâi    
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9ëŒâûÇÃÇΩÇﬂÇÃâ¸èCÅis-1031Åj by êÏë∫
+'*              : Rev 20.2.28  No.73 iOS12,iOS13,iPadOS,Android9ëŒâûÇÃÇΩÇﬂÇÃâ¸èCÅis-1031Åjâcã∆∫“›ƒóÒÇçÌèú by êÏë∫
 '************************************************************************
 'Å°íËêîêÈåæ
 const P_CON_MENU_NIPPOU_COMMENT   	= "âcã∆ì˙ïÒì¸óÕ"
@@ -21,7 +22,6 @@ const P_CON_MENU_KYAKUSOUBETU		= "îÑè„ãqëwï ì¸óÕ"
 const P_CON_MENU_NEWARIBIKIMEISAI	= "îÑè„íläÑà¯ñæç◊ì¸óÕ"
 const P_CON_MENU_SHIHARAIMEISAI		= "îÑè„éxï•ñæç◊ì¸óÕ"
 
-const P_CON_URL_NIPPOU_COMMENT   	= "../../ta/tafb30/default.asp"	'--- âcã∆ÉRÉÅÉìÉgì¸óÕ
 const P_CON_URL_NIPPOU				= "../../ta/taf110/default.asp"	'--- îÑè„ì˙ïÒì¸óÕ
 const P_CON_URL_ZIKANBETSU			= "../../ta/taf120/default.asp"	'--- îÑè„éûä‘ï ì¸óÕ
 const P_CON_URL_MENUBETU			= "../../ta/taf130/default.asp"	'--- îÑè„ÉÅÉjÉÖÅ[ï ì¸óÕ
@@ -42,7 +42,7 @@ Dim apvalNotCnt					'åüçıåãâ ÉfÅ[É^
 
 Dim apintTenpoCnt
 
-Dim apstrOX(8)
+Dim apstrOX(7)
 Dim apstrYYYYMM                  'à¯åpÇ¨îNåé
 Dim YosanKyaku
 Dim JissekiKyaku
@@ -60,7 +60,6 @@ Dim apstrSelTenpoTxt		'--- ëIëìXï‹CD(∂›œãÊêÿÇË)
 Dim apstrSelTenpoArr()		'--- ëIëìXï‹CD(îzóÒ)
 Dim apstrSelKigyoTenpoTxt	'--- ëIëìXï‹CD(äÈã∆CD + ìXï‹CD  ver ∂›œãÊêÿÇË)
 
-Dim apstrNippouComment		'âcã∆ÉRÉÅÉìÉgëJà⁄îªíf
 Dim apstrNippou				'ì˙ïÒëJà⁄îªíf
 Dim apstrJikanbetu			'éûä‘ï ëJà⁄îªíf
 Dim apstrMenubetu			'ÉÅÉjÉÖÅ[ï ëJà⁄îªíf
@@ -77,21 +76,12 @@ sub csMain_Meisai()
 '*  çXêVóöóÅ@Å@: Rev 11.6.2 êVãKçÏê¨Å@by takaki
 '*  		    : Rev 15.2.17 îÑè„ì¸óÕâ¸èC âcã∆ÉRÉÅÉìÉgì¸óÕã@î\í«â¡ by ìcíÜ
 '*  		    :             âcã∆ÉRÉÅÉìÉgâÊñ ëJà⁄ã@î\í«â¡(TAFB30)
+'*              : Rev 20.2.28  No.73 iOS12,iOS13,iPadOS,Android9ëŒâûÇÃÇΩÇﬂÇÃâ¸èCÅis-1031Åjâcã∆∫“›ƒóÒÇçÌèú by êÏë∫
 '************************************************************************
 Dim apintIdx
-Dim apblnAuthority
 
-    'ÉÜÅ[ÉUå†å¿É`ÉFÉbÉN
-    apblnAuthority = afCheckAuthority()
 
-	'égópÉÜÅ[ÉUîªífÉ`ÉFÉbÉNÅi2011/09/03 add by doiÅj
-	If Not cfCheckUseFunction_t("TAFB30", False) Then	'âcã∆ÉRÉÅÉìÉg
-		    apstrNippouComment = "1"
-    Else
-	        If Not apblnAuthority Then
-		        apstrNippouComment = "1"    'å†å¿Ç»Çµ
-	        End If
-	End if
+	'égópÉÜÅ[ÉUîªífÉ`ÉFÉbÉN
 	If Not cfCheckUseFunction_t("TAF110", False) Then	'ì˙ïÒ
 			apstrNippou = "1"
 	End if
@@ -581,11 +571,12 @@ Function afGetExist(tenpocd,hiduke,rSelTenpoIdx)
 '*  ä÷êîñºÅ@Å@: Function afGetExist() 
 '*  ã@î\äTóvÅ@: ë∂ç›¡™Ø∏
 '*  à¯êîÅ@Å@Å@: ìXï‹CD,îÑè„ì˙,ëIëìXï‹ÇÃIndex
-'*  ñﬂÇËílÅ@Å@: apstrOX(0 to 8) ÅõÇ©Å~
+'*  ñﬂÇËílÅ@Å@: apstrOX(0 to 7) ÅõÇ©Å~
 '*  îıçlÅ@Å@Å@:
 '*  çXêVóöóÅ@: Rev 11.6.2 êVãKçÏê¨Å@by takaki
 '*  		  : Rev 15.2.17 îÑè„ì¸óÕâ¸èC âcã∆ÉRÉÅÉìÉgì¸óÕã@î\í«â¡ by ìcíÜ
 '*  		  :             âcã∆ÉRÉÅÉìÉgópåüçıTBLí«â¡(A_âcã∆ì˙ïÒ_ÕØ¿ﬁ∞F)
+'*            : Rev 20.2.28  No.73 iOS12,iOS13,iPadOS,Android9ëŒâûÇÃÇΩÇﬂÇÃâ¸èCÅis-1031Åjâcã∆∫“›ƒóÒÇçÌèú by êÏë∫
 '************************************************************************
 Dim apintIdx			'Ÿ∞Ãﬂ∂≥›¿
 Dim xSql				'√ﬁ∞¿¡™Ø∏ópSQL
@@ -598,25 +589,23 @@ Dim xWhere
 Dim xDate
 	
 	'åüçıèåèÇ…ÇÊÇ¡ÇƒégópÃß≤ŸÇïœçXÇ∑ÇÈ
-	for apintIdx = 0 to 8
+	for apintIdx = 0 to 7
 		select case apintIdx
 		case 0
-			xFileNM = "A_âcã∆ì˙ïÒ_ÕØ¿ﬁ∞F"
-		case 1
 			xFileNM = "A_ì˙ï îÑè„F"
-		case 2
+		case 1
 			xFileNM = "A_ì˙ï éûä‘îÑè„F"
-		case 3
+		case 2
 			xFileNM = "A_ì˙ï “∆≠∞F"
-		case 4
+		case 3
 			xFileNM = "A_ì˙ï ãqëwF"		
-		case 5
+		case 4
 			xFileNM = "A_ì˙ï ílà¯ñæç◊F"
-		case 6
+		case 5
 			xFileNM = "A_ì˙ï îÑè„éxï•ñæç◊F"
-		case 7
+		case 6
 			xFileNM = "A_ì˙ï ílà¯ñæç◊F2"
-		case 8
+		case 7
 			xFileNM = "A_ì˙ï îÑè„éxï•ñæç◊F2"
 		end select
 		'****ëŒè€√ﬁ∞¿ë∂ç›¡™Ø∏****
@@ -649,7 +638,7 @@ Dim xDate
 
 			'--- A_ì˙ï ílà¯ñæç◊F2ÅAA_ì˙ï îÑè„éxï•ñæç◊F2ÇÃèÍçáÇÕÅAA_ì˙ï ílà¯ñæç◊FÅAA_ì˙ï îÑè„éxï•ñæç◊FÇÃåãâ Çè„èëÇ´
 			select case apintIdx
-			case 7,8
+			case 6,7
 				apstrOX(apintIdx - 2) = "Åõ"
 			end select			
 		end select
@@ -671,6 +660,7 @@ sub csMeisaiHTML
 '*  		  :             (ÉoÉOèCê≥)ó\éZî‰Ç™0Ç≈ï\é¶Ç≥ÇÍÇÈïsãÔçá
 '*  		  :             îÑè„ì˙åüçıìØólÅAìXï‹åüçıéûÇ‡îÑè„ã‡äzÇ™0Ç»ÇÁÇŒ
 '*  		  :             0.00ÇÉZÉbÉg
+'*            : Rev 20.2.28  No.73 iOS12,iOS13,iPadOS,Android9ëŒâûÇÃÇΩÇﬂÇÃâ¸èCÅis-1031Åjâcã∆∫“›ƒóÒÇçÌèú by êÏë∫
 '************************************************************************
 	dim apintIdx
 	dim dateF
@@ -720,7 +710,6 @@ sub csMeisaiHTML
 				<col width= "45px">
 				<col width= "45px">
 				<col width= "45px">
-				<col width= "45px">
 				<col width= "50px">
 				<col width= "45px">
 			</colgroup>
@@ -730,14 +719,13 @@ sub csMeisaiHTML
 				<td class="cell_header cell_center" colspan="2" nowrap>ó\Å@éZ</td>
 				<td class="cell_header cell_center" colspan="2" nowrap>é¿Å@ê—</td>
 				<td class="cell_header cell_center" rowspan="2" nowrap>ó\éZî‰(%)</td>
-				<td class="cell_header cell_center" colspan="7" nowrap>é¿Å@ê—</td>
+				<td class="cell_header cell_center" colspan="6" nowrap>é¿Å@ê—</td>
 			</tr>
 			<tr>
 				<td class="cell_header cell_center" nowrap>îÑè„ãqêî</td>
 				<td class="cell_header cell_center" nowrap>îÑè„ã‡äz</td>
 				<td class="cell_header cell_center" nowrap>îÑè„ãqêî</td>
 				<td class="cell_header cell_center" nowrap>îÑè„ã‡äz</td>
-				<td class="cell_header cell_center" nowrap>âcã∆<br>∫“›ƒ</td>
 				<td class="cell_header cell_center" nowrap>îÑè„<br>ì˙ïÒ</td>
 				<td class="cell_header cell_center" nowrap>éûä‘</td>
 				<td class="cell_header cell_center" nowrap>“∆≠∞</td>
@@ -752,7 +740,6 @@ sub csMeisaiHTML
 				<td class="cell_field cell_right" id="idjissekiKyaku"><%=cfKanmaformat(Jissekikyaku)%></td>
 				<td class="cell_field cell_right" id="idjissekiKin"><%=cfKanmaformat(Jissekikin)%></td>
 				<td class="cell_field cell_right" id="idYosanhi"><%=Hiritu%></td>
-				<td class="cell_field cell_right" id="idnull">Å@</td>
 				<td class="cell_field cell_right" id="idnull">Å@</td>
 				<td class="cell_field cell_right" id="idnull">Å@</td>
 				<td class="cell_field cell_right" id="idnull">Å@</td>
@@ -784,37 +771,32 @@ sub csMeisaiHTML
 				xDay   = Day(agstrDate)
 				%>
 				<!-- ÉÜÅ[ÉUégópÉ`ÉFÉbÉNåãâ Ç…äÓÇ√Ç´ÉäÉìÉNï\é¶ÇçsÇ§ -->
-				<% if apstrNippou = "1" then 'âcã∆∫“›ƒ%>
+				<% if apstrNippou = "1" then 'ì˙ïÒ%>
 				<td class="cell_field cell_center"><%=apstrOX(0)%></td>
 				<% else %>
-				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NIPPOU_COMMENT%>"	onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NIPPOU_COMMENT%>'	,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(0)%></A></td>
-				<% end if %>
-				<% if apstrNippou = "1" then 'ì˙ïÒ%>
-				<td class="cell_field cell_center"><%=apstrOX(1)%></td>
-				<% else %>
-				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NIPPOU%>"			onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NIPPOU%>'			,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(1)%></A></td>
+				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NIPPOU%>"			onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NIPPOU%>'			,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(0)%></A></td>
 				<% end if %>
 				<% if apstrJikanbetu = "1" then 'éûä‘ï %>
-				<td class="cell_field cell_center"><%=apstrOX(2)%></td>
+				<td class="cell_field cell_center"><%=apstrOX(1)%></td>
 				<% else %>
-				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_ZIKANBETSU%>"		onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_ZIKANBETSU%>'		,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(2)%></A></td>
+				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_ZIKANBETSU%>"		onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_ZIKANBETSU%>'		,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(1)%></A></td>
 				<% end if %>
 				<% if apstrMenubetu = "1" then 'ÉÅÉjÉÖÅ[ï %>
-				<td class="cell_field cell_center"><%=apstrOX(3)%></td>
+				<td class="cell_field cell_center"><%=apstrOX(2)%></td>
 				<% else %>
-				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_MENUBETU%>"			onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_MENUBETU%>'			,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(3)%></A></td>
+				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_MENUBETU%>"			onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_MENUBETU%>'			,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(2)%></A></td>
 				<% end if %>
 				<% if apstrKyakusoubetu = "1" then 'ãqëwï %>
-				<td class="cell_field cell_center"><%=apstrOX(4)%></td>
+				<td class="cell_field cell_center"><%=apstrOX(3)%></td>
 				<% else %>
-				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_KYAKUSOUBETU%>"		onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_KYAKUSOUBETU%>'		,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(4)%></A></td>
+				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_KYAKUSOUBETU%>"		onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_KYAKUSOUBETU%>'		,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(3)%></A></td>
 				<% end if %>
 				<% if apstrNewaribikimeisai = "1" then 'íläÑà¯éxï•%>
+				<td class="cell_field cell_center"><%=apstrOX(4)%></td>
 				<td class="cell_field cell_center"><%=apstrOX(5)%></td>
-				<td class="cell_field cell_center"><%=apstrOX(6)%></td>
 				<% else %>
-				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NEWARIBIKIMEISAI%>"	onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NEWARIBIKIMEISAI%>'	,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','1')"><%=apstrOX(5)%></A></td>
-				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_SHIHARAIMEISAI%>"	onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_SHIHARAIMEISAI%>'	,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','2')"><%=apstrOX(6)%></A></td>
+				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NEWARIBIKIMEISAI%>"	onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NEWARIBIKIMEISAI%>'	,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','1')"><%=apstrOX(4)%></A></td>
+				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_SHIHARAIMEISAI%>"	onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_SHIHARAIMEISAI%>'	,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','2')"><%=apstrOX(5)%></A></td>
 				<% end if %>
 			</tr>
 		<%	next	%>
@@ -833,7 +815,6 @@ sub csMeisaiHTML
 				<col width= "45px">
 				<col width= "45px">
 				<col width= "45px">
-				<col width= "45px">
 				<col width= "50px">
 				<col width= "45px">
 			</colgroup>
@@ -842,14 +823,13 @@ sub csMeisaiHTML
 				<td class="cell_header cell_center" colspan="2" nowrap>ó\Å@éZ</td>
 				<td class="cell_header cell_center" colspan="2" nowrap>é¿Å@ê—</td>
 				<td class="cell_header cell_center" rowspan="2" nowrap>ó\éZî‰(%)</td>
-				<td class="cell_header cell_center" colspan="7" nowrap>é¿Å@ê—</td>
+				<td class="cell_header cell_center" colspan="6" nowrap>é¿Å@ê—</td>
 			</tr>
 			<tr>
 				<td class="cell_header cell_center" nowrap>îÑè„ãqêî</td>
 				<td class="cell_header cell_center" nowrap>îÑè„ã‡äz</td>
 				<td class="cell_header cell_center" nowrap>îÑè„ãqêî</td>
 				<td class="cell_header cell_center" nowrap>îÑè„ã‡äz</td>
-				<td class="cell_header cell_center" nowrap>âcã∆<br>∫“›ƒ</td>
 				<td class="cell_header cell_center" nowrap>îÑè„<br>ì˙ïÒ</td>
 				<td class="cell_header cell_center" nowrap>éûä‘</td>
 				<td class="cell_header cell_center" nowrap>“∆≠∞</td>
@@ -864,7 +844,6 @@ sub csMeisaiHTML
 				<td class="cell_field cell_right" id="idjissekiKyaku"><%=cfKanmaformat(Jissekikyaku)%></td>
 				<td class="cell_field cell_right" id="idjissekiKin"><%=cfKanmaformat(Jissekikin)%></td>
 				<td class="cell_field cell_right" id="idYosanhi"><%=Hiritu%></td>
-				<td class="cell_field cell_right" id="idnull">Å@</td>
 				<td class="cell_field cell_right" id="idnull">Å@</td>
 				<td class="cell_field cell_right" id="idnull">Å@</td>
 				<td class="cell_field cell_right" id="idnull">Å@</td>
@@ -916,37 +895,32 @@ sub csMeisaiHTML
 
 				'Å°ÉnÉCÉpÅ[ÉäÉìÉN	%>
 					<!-- ÉÜÅ[ÉUégópÉ`ÉFÉbÉNåãâ Ç…äÓÇ√Ç´ÉäÉìÉNï\é¶ÇçsÇ§ -->
-					<% if apstrNippouComment = "1" then 'âcã∆∫“›ƒ%>
+					<% if apstrNippou = "1" then 'ì˙ïÒ%>
 					<td class="cell_field cell_center"><%=apstrOX(0)%></td>
 					<% else %>
-					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NIPPOU_COMMENT%>"	onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NIPPOU_COMMENT%>'	,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(0)%></A></td>
-					<% end if %>
-					<% if apstrNippou = "1" then 'ì˙ïÒ%>
-					<td class="cell_field cell_center"><%=apstrOX(1)%></td>
-					<% else %>
-					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NIPPOU%>"			onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NIPPOU%>'			,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(1)%></A></td>
+					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NIPPOU%>"			onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NIPPOU%>'			,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(0)%></A></td>
 					<% end if %>
 					<% if apstrJikanbetu = "1" then 'éûä‘ï %>
-					<td class="cell_field cell_center"><%=apstrOX(2)%></td>
+					<td class="cell_field cell_center"><%=apstrOX(1)%></td>
 					<% else %>
-					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_ZIKANBETSU%>"		onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_ZIKANBETSU%>'		,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(2)%></A></td>
+					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_ZIKANBETSU%>"		onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_ZIKANBETSU%>'		,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(1)%></A></td>
 					<% end if %>
 					<% if apstrMenubetu = "1" then 'ÉÅÉjÉÖÅ[ï %>
-					<td class="cell_field cell_center"><%=apstrOX(3)%></td>
+					<td class="cell_field cell_center"><%=apstrOX(2)%></td>
 					<% else %>
-					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_MENUBETU%>"			onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_MENUBETU%>'			,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(3)%></A></td>
+					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_MENUBETU%>"			onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_MENUBETU%>'			,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(2)%></A></td>
 					<% end if %>
 					<% if apstrKyakusoubetu = "1" then 'ãqëwï %>
-					<td class="cell_field cell_center"><%=apstrOX(4)%></td>
+					<td class="cell_field cell_center"><%=apstrOX(3)%></td>
 					<% else %>
-					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_KYAKUSOUBETU%>"		onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_KYAKUSOUBETU%>'		,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(4)%></A></td>
+					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_KYAKUSOUBETU%>"		onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_KYAKUSOUBETU%>'		,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(3)%></A></td>
 					<% end if %>
 					<% if apstrNewaribikimeisai = "1" then 'íläÑà¯éxï•%>
+					<td class="cell_field cell_center"><%=apstrOX(4)%></td>
 					<td class="cell_field cell_center"><%=apstrOX(5)%></td>
-					<td class="cell_field cell_center"><%=apstrOX(6)%></td>
 					<% else %>
-					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NEWARIBIKIMEISAI%>"	onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NEWARIBIKIMEISAI%>'	,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','1')"><%=apstrOX(5)%></A></td>
-					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_SHIHARAIMEISAI%>"	onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_SHIHARAIMEISAI%>'	,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','2')"><%=apstrOX(6)%></A></td>
+					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NEWARIBIKIMEISAI%>"	onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NEWARIBIKIMEISAI%>'	,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','1')"><%=apstrOX(4)%></A></td>
+					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_SHIHARAIMEISAI%>"	onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_SHIHARAIMEISAI%>'	,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','2')"><%=apstrOX(5)%></A></td>
 					<% end if %>
 				</tr>
 			<%	DateF = format(dateadd("d",1,DateF),"yyyy/mm/dd")
@@ -978,6 +952,7 @@ sub csMeisaiHTML_ForSmartPhone()
 '*  îıçlÅ@Å@Å@:
 '*  çXêVóöóÅ@: Rev 11.6.2 êVãKçÏê¨Å@by takaki
 '*            : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9ëŒâûÇÃÇΩÇﬂÇÃâ¸èCÅis-1031Åj by êÏë∫
+'*            : Rev 20.2.28  No.73 iOS12,iOS13,iPadOS,Android9ëŒâûÇÃÇΩÇﬂÇÃâ¸èCÅis-1031Åjâcã∆∫“›ƒóÒÇçÌèú by êÏë∫
 '************************************************************************
 dim apintIdx
 dim dateF
@@ -1037,14 +1012,14 @@ Dim xDay
 				%>
 				<!-- ÉÜÅ[ÉUégópÉ`ÉFÉbÉNåãâ Ç…äÓÇ√Ç´ÉäÉìÉNï\é¶ÇçsÇ§ -->
 				<% if apstrNippou = "1" then 'ì˙ïÒ%>
-				<td class="cell_field cell_center"><%=apstrOX(1)%></td>
+				<td class="cell_field cell_center"><%=apstrOX(0)%></td>
 				<% else %>
-				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NIPPOU%>"   onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NIPPOU%>'  ,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>')"><font size="4"><%=apstrOX(1)%></font></A></td>
+				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NIPPOU%>"   onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NIPPOU%>'  ,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>')"><font size="4"><%=apstrOX(0)%></font></A></td>
 				<% end if %>
 				<% if apstrMenubetu = "1" then '“∆≠∞ï %>
-				<td class="cell_field cell_center"><%=apstrOX(3)%></td>
+				<td class="cell_field cell_center"><%=apstrOX(2)%></td>
 				<% else %>
-				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_MENUBETU%>" onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_MENUBETU%>','<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>')"><font size="4"><%=apstrOX(3)%></font></A></td>
+				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_MENUBETU%>" onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_MENUBETU%>','<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>')"><font size="4"><%=apstrOX(2)%></font></A></td>
 				<% end if %>
 			</tr>
 		<%	next	%>
@@ -1112,14 +1087,14 @@ Dim xDay
 				'Å°ÉnÉCÉpÅ[ÉäÉìÉN	%>
 					<!-- ÉÜÅ[ÉUégópÉ`ÉFÉbÉNåãâ Ç…äÓÇ√Ç´ÉäÉìÉNï\é¶ÇçsÇ§ -->
 					<% if apstrNippou = "1" then 'ì˙ïÒ%>
-					<td class="cell_field cell_center"><%=apstrOX(1)%></td>
+					<td class="cell_field cell_center"><%=apstrOX(0)%></td>
 					<% else %>
-					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NIPPOU%>"   onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NIPPOU%>'  ,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>')"><font size="4"><%=apstrOX(1)%></font></A></td>
+					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NIPPOU%>"   onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NIPPOU%>'  ,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>')"><font size="4"><%=apstrOX(0)%></font></A></td>
 					<% end if %>
 					<% if apstrMenubetu = "1" then '“∆≠∞ï %>
-					<td class="cell_field cell_center"><%=apstrOX(3)%></td>
+					<td class="cell_field cell_center"><%=apstrOX(2)%></td>
 					<% else %>
-					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_MENUBETU%>" onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_MENUBETU%>','<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>')"><font size="4"><%=apstrOX(3)%></font></A></td>
+					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_MENUBETU%>" onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_MENUBETU%>','<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>')"><font size="4"><%=apstrOX(2)%></font></A></td>
 					<% end if %>
 				</tr>
 			<%	DateF = format(dateadd("d",1,DateF),"yyyy/mm/dd")
@@ -1242,142 +1217,4 @@ Dim apResultInt
 	cfRoundNumber = ccur(apResult) * ccur(aplngRate)
 end function
 
-Function afCheckAuthority()
-'************************************************************************
-'*  ä÷êîñºÅ@Å@: Function afCheckAuthority()
-'*  ã@î\äTóvÅ@: å†å¿ÇÃÉ`ÉFÉbÉN
-'*  à¯êîÅ@Å@Å@: ñ≥Çµ
-'*  ñﬂÇËílÅ@Å@: TrueÅFå†å¿Ç†ÇËÅAFalseÅFå†å¿Ç»Çµ
-'*  îıçlÅ@Å@Å@:
-'*  çXêVóöóÅ@: Rev 15.4.14 êVãKçÏê¨Å@by ç]çË
-'************************************************************************
-Dim xParameterList
-Dim xSql
-Dim xTempCnt
-Dim xTempTbl()
-Dim xIdx
-
-    afCheckAuthority = False
-    
-    'É`ÉFÉbÉNÇ∑ÇÈÇÃÇÕìXï‹ãNìÆÇÃÇ∆Ç´ÇÃÇ›
-    If apintLogonTenpoKbn = 1 Then
-        afCheckAuthority = True
-        Exit Function
-    End If
-
-	Set xParameterList = New ParameterList
-	xSql = "SELECT"
-	xSql = xSql & " WK_ìXï‹.ìXï‹CD "
-	xSql = xSql & " FROM [M_ìXï‹]"
-	xSql = xSql & " INNER JOIN "
-	xSql = xSql & "("
-	xSql = xSql & cfGetSelectedTenpoSubQuery(apintFcMode, aplngKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, "0", "0")
-	xSql = xSql & ") AS WK_ìXï‹"
-	xSql = xSql & " ON WK_ìXï‹.äÈã∆CD = [M_ìXï‹].[äÈã∆CD]"
-	xSql = xSql & " AND WK_ìXï‹.ìXï‹CD = [M_ìXï‹].[ìXï‹CD]"
-
-	xSql = xSql & " WHERE EXISTS( "
-	xSql = xSql & "     SELECT éQè∆ìXï‹ãÊï™ "
-	xSql = xSql & "     FROM ( "
-	xSql = xSql & "         SELECT"
-	xSql = xSql & "           M_Ãﬂ€∏ﬁ◊—å†å¿.éQè∆ìXï‹ãÊï™"
-	xSql = xSql & "           , M_’∞ªﬁ.äÈã∆CD é©äÈã∆CD"
-	xSql = xSql & "           , M_’∞ªﬁ.ìXï‹CD é©ìXï‹CD"
-	xSql = xSql & "           , M_â{óóâ¬î\ìXï‹.å†å¿ëŒè€äÈã∆CD ëºìXï‹äÈã∆CD"
-	xSql = xSql & "           , M_â{óóâ¬î\ìXï‹.å†å¿ëŒè€ìXï‹CD ëºìXï‹ìXï‹CD"
-	xSql = xSql & "           , M_ìXï‹.äÈã∆CD ëSìXï‹äÈã∆CD"
-	xSql = xSql & "           , M_ìXï‹.ìXï‹CD ëSìXï‹ìXï‹CD"
-	xSql = xSql & "           , M_Ãﬂ€∏ﬁ◊—å†å¿.å†å¿ëŒè€äÈã∆CD"
-	xSql = xSql & "           , M_Ãﬂ€∏ﬁ◊—å†å¿.å†å¿ëŒè€ìXï‹CD "
-	xSql = xSql & "         FROM M_Ãﬂ€∏ﬁ◊—å†å¿ WITH (NOLOCK) "
-	xSql = xSql & "           LEFT JOIN M_â{óóâ¬î\ìXï‹ WITH (NOLOCK) "
-	xSql = xSql & "             ON M_Ãﬂ€∏ﬁ◊—å†å¿.äÈã∆CD = M_â{óóâ¬î\ìXï‹.äÈã∆CD "
-	xSql = xSql & "             AND M_Ãﬂ€∏ﬁ◊—å†å¿.’∞ªﬁID = M_â{óóâ¬î\ìXï‹.’∞ªﬁID "
-	xSql = xSql & "           INNER JOIN M_’∞ªﬁ "
-	xSql = xSql & "             ON M_’∞ªﬁ.äÈã∆CD = M_Ãﬂ€∏ﬁ◊—å†å¿.äÈã∆CD "
-	xSql = xSql & "             AND M_’∞ªﬁ.’∞ªﬁID = M_Ãﬂ€∏ﬁ◊—å†å¿.’∞ªﬁID "
-	xSql = xSql & "           INNER JOIN M_ìXï‹ "
-	xSql = xSql & "             ON M_ìXï‹.äÈã∆CD = M_Ãﬂ€∏ﬁ◊—å†å¿.äÈã∆CD "
-	xSql = xSql & "         WHERE M_Ãﬂ€∏ﬁ◊—å†å¿.Ãﬂ€∏ﬁ◊—ID = 'tafb30' "
-	xSql = xSql & "           AND M_Ãﬂ€∏ﬁ◊—å†å¿.äÈã∆CD = " & aplngKigyoCd
-	xSql = xSql & "           AND M_Ãﬂ€∏ﬁ◊—å†å¿.’∞ªﬁID = '" & apstrLogonUserId & "'"
-	xSql = xSql & "         UNION ALL "
-	xSql = xSql & "         SELECT M_Ãﬂ€∏ﬁ◊—å†å¿.éQè∆ìXï‹ãÊï™"
-	xSql = xSql & "           , M_’∞ªﬁ.äÈã∆CD é©äÈã∆CD"
-	xSql = xSql & "           , M_’∞ªﬁ.ìXï‹CD é©ìXï‹CD"
-	xSql = xSql & "           , M_â{óóâ¬î\ìXï‹.å†å¿ëŒè€äÈã∆CD ëºìXï‹äÈã∆CD"
-	xSql = xSql & "           , M_â{óóâ¬î\ìXï‹.å†å¿ëŒè€ìXï‹CD ëºìXï‹ìXï‹CD"
-	xSql = xSql & "           , M_ìXï‹.äÈã∆CD ëSìXï‹äÈã∆CD"
-	xSql = xSql & "           , M_ìXï‹.ìXï‹CD ëSìXï‹ìXï‹CD"
-	xSql = xSql & "           , M_Ãﬂ€∏ﬁ◊—å†å¿.å†å¿ëŒè€äÈã∆CD"
-	xSql = xSql & "           , M_Ãﬂ€∏ﬁ◊—å†å¿.å†å¿ëŒè€ìXï‹CD "
-	xSql = xSql & "         FROM M_Ãﬂ€∏ﬁ◊—å†å¿ WITH (NOLOCK) "
-	xSql = xSql & "           INNER JOIN M_å†å¿∏ﬁŸ∞Ãﬂä÷òAïtÇØ "
-	xSql = xSql & "             ON M_Ãﬂ€∏ﬁ◊—å†å¿.å†å¿ëŒè€äÈã∆CD = M_å†å¿∏ﬁŸ∞Ãﬂä÷òAïtÇØ.äÈã∆CD "
-	xSql = xSql & "             AND M_Ãﬂ€∏ﬁ◊—å†å¿.å†å¿∏ﬁŸ∞ÃﬂCD = M_å†å¿∏ﬁŸ∞Ãﬂä÷òAïtÇØ.å†å¿∏ﬁŸ∞ÃﬂCD_Ãﬂ€∏ﬁ◊—êßå‰ "
-	xSql = xSql & "           LEFT JOIN M_â{óóâ¬î\ìXï‹ WITH (NOLOCK) "
-	xSql = xSql & "             ON M_å†å¿∏ﬁŸ∞Ãﬂä÷òAïtÇØ.äÈã∆CD = M_â{óóâ¬î\ìXï‹.äÈã∆CD "
-	xSql = xSql & "             AND M_å†å¿∏ﬁŸ∞Ãﬂä÷òAïtÇØ.å†å¿∏ﬁŸ∞ÃﬂCD_Ãﬂ€∏ﬁ◊—êßå‰ = M_â{óóâ¬î\ìXï‹.å†å¿∏ﬁŸ∞ÃﬂCD "
-	xSql = xSql & "           INNER JOIN M_’∞ªﬁ "
-	xSql = xSql & "             ON M_’∞ªﬁ.äÈã∆CD = M_å†å¿∏ﬁŸ∞Ãﬂä÷òAïtÇØ.äÈã∆CD "
-	xSql = xSql & "             AND M_’∞ªﬁ.’∞ªﬁID = M_å†å¿∏ﬁŸ∞Ãﬂä÷òAïtÇØ.ê›íË’∞ªﬁID "
-	xSql = xSql & "           INNER JOIN M_ìXï‹ "
-	xSql = xSql & "             ON M_ìXï‹.äÈã∆CD = M_å†å¿∏ﬁŸ∞Ãﬂä÷òAïtÇØ.äÈã∆CD "
-	xSql = xSql & "         WHERE M_Ãﬂ€∏ﬁ◊—å†å¿.Ãﬂ€∏ﬁ◊—ID = 'tafb30' "
-	xSql = xSql & "           AND M_å†å¿∏ﬁŸ∞Ãﬂä÷òAïtÇØ.äÈã∆CD = " & aplngKigyoCd
-	xSql = xSql & "           AND M_å†å¿∏ﬁŸ∞Ãﬂä÷òAïtÇØ.ê›íË’∞ªﬁID = '" & apstrLogonUserId & "'"
-	xSql = xSql & "           AND NOT EXISTS( "
-	xSql = xSql & "             SELECT"
-	xSql = xSql & "               M_Ãﬂ€∏ﬁ◊—å†å¿.éQè∆ìXï‹ãÊï™"
-	xSql = xSql & "               , M_’∞ªﬁ.äÈã∆CD"
-	xSql = xSql & "               , M_â{óóâ¬î\ìXï‹.å†å¿ëŒè€äÈã∆CD"
-	xSql = xSql & "               , M_ìXï‹.äÈã∆CD"
-	xSql = xSql & "               , M_Ãﬂ€∏ﬁ◊—å†å¿.å†å¿ëŒè€äÈã∆CD "
-	xSql = xSql & "             FROM M_Ãﬂ€∏ﬁ◊—å†å¿ WITH (NOLOCK) "
-	xSql = xSql & "               LEFT JOIN M_â{óóâ¬î\ìXï‹ WITH (NOLOCK) "
-	xSql = xSql & "                 ON M_Ãﬂ€∏ﬁ◊—å†å¿.äÈã∆CD = M_â{óóâ¬î\ìXï‹.äÈã∆CD "
-	xSql = xSql & "                 AND M_Ãﬂ€∏ﬁ◊—å†å¿.’∞ªﬁID = M_â{óóâ¬î\ìXï‹.’∞ªﬁID "
-	xSql = xSql & "               INNER JOIN M_’∞ªﬁ "
-	xSql = xSql & "                 ON M_’∞ªﬁ.äÈã∆CD = M_Ãﬂ€∏ﬁ◊—å†å¿.äÈã∆CD "
-	xSql = xSql & "                 AND M_’∞ªﬁ.’∞ªﬁID = M_Ãﬂ€∏ﬁ◊—å†å¿.’∞ªﬁID "
-	xSql = xSql & "               INNER JOIN M_ìXï‹ "
-	xSql = xSql & "                 ON M_ìXï‹.äÈã∆CD = M_Ãﬂ€∏ﬁ◊—å†å¿.äÈã∆CD "
-	xSql = xSql & "             WHERE M_Ãﬂ€∏ﬁ◊—å†å¿.Ãﬂ€∏ﬁ◊—ID = 'tafb30' "
-	xSql = xSql & "               AND M_Ãﬂ€∏ﬁ◊—å†å¿.äÈã∆CD = " & aplngKigyoCd
-	xSql = xSql & "               AND M_Ãﬂ€∏ﬁ◊—å†å¿.’∞ªﬁID = '" & apstrLogonUserId & "'"
-	xSql = xSql & "           )"
-	xSql = xSql & "       ) WKå†å¿ "
-	xSql = xSql & "     WHERE WK_ìXï‹.äÈã∆CD = CASE WHEN éQè∆ìXï‹ãÊï™ = 0 THEN é©äÈã∆CD "
-	xSql = xSql & "         WHEN éQè∆ìXï‹ãÊï™ = 1 THEN ëºìXï‹äÈã∆CD "
-	xSql = xSql & "         WHEN éQè∆ìXï‹ãÊï™ = 2 THEN ëSìXï‹äÈã∆CD "
-	xSql = xSql & "         WHEN éQè∆ìXï‹ãÊï™ = 9 THEN å†å¿ëŒè€äÈã∆CD "
-	xSql = xSql & "         END "
-	xSql = xSql & "       AND WK_ìXï‹.ìXï‹CD = CASE WHEN éQè∆ìXï‹ãÊï™ = 0 THEN é©ìXï‹CD "
-	xSql = xSql & "         WHEN éQè∆ìXï‹ãÊï™ = 1 THEN ëºìXï‹ìXï‹CD "
-	xSql = xSql & "         WHEN éQè∆ìXï‹ãÊï™ = 2 THEN ëSìXï‹ìXï‹CD "
-	xSql = xSql & "         WHEN éQè∆ìXï‹ãÊï™ = 9 THEN å†å¿ëŒè€ìXï‹CD "
-	xSql = xSql & "         END"
-	xSql = xSql & "   ) "
-
-	Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, false)
-    Case SQL_SUCCESS
-        'å†å¿ê›íËÇ†ÇË
-        For xIdx = 0 To Ubound(xTempTbl, 2)
-            If CInt(xTempTbl(0, xIdx)) = CInt(aplngTenpoCd) Then
-                afCheckAuthority = True
-                Exit For
-            End If
-        Next
-    Case SQL_DATA_NONE
-        'å†å¿ê›íËÇ»Çµ
-        afCheckAuthority = True
-    Case SQL_NG
-        'ÉGÉâÅ[
-		Call csOutputLogTxt(err.number, "afCheckAuthority(meisai.asp):" & err.Description & "ÅySQLÅz" & xSql, "Error",SESSION("PROCID"))
-        afCheckAuthority = False
-    End Select
-
-    Set xParameterList = Nothing
-
-End Function
 %>
