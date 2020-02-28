@@ -42,7 +42,7 @@ Dim apvalNotCnt					'検索結果データ
 
 Dim apintTenpoCnt
 
-Dim apstrOX(8)
+Dim apstrOX(7)
 Dim apstrYYYYMM                  '引継ぎ年月
 Dim YosanKyaku
 Dim JissekiKyaku
@@ -571,11 +571,12 @@ Function afGetExist(tenpocd,hiduke,rSelTenpoIdx)
 '*  関数名　　: Function afGetExist() 
 '*  機能概要　: 存在ﾁｪｯｸ
 '*  引数　　　: 店舗CD,売上日,選択店舗のIndex
-'*  戻り値　　: apstrOX(0 to 8) ○か×
+'*  戻り値　　: apstrOX(0 to 7) ○か×
 '*  備考　　　:
 '*  更新履歴　: Rev 11.6.2 新規作成　by takaki
 '*  		  : Rev 15.2.17 売上入力改修 営業コメント入力機能追加 by 田中
 '*  		  :             営業コメント用検索TBL追加(A_営業日報_ﾍｯﾀﾞｰF)
+'*            : Rev 20.2.28  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031）営業ｺﾒﾝﾄ列を削除 by 川村
 '************************************************************************
 Dim apintIdx			'ﾙｰﾌﾟｶｳﾝﾀ
 Dim xSql				'ﾃﾞｰﾀﾁｪｯｸ用SQL
@@ -588,25 +589,23 @@ Dim xWhere
 Dim xDate
 	
 	'検索条件によって使用ﾌｧｲﾙを変更する
-	for apintIdx = 0 to 8
+	for apintIdx = 0 to 7
 		select case apintIdx
 		case 0
-			xFileNM = "A_営業日報_ﾍｯﾀﾞｰF"
-		case 1
 			xFileNM = "A_日別売上F"
-		case 2
+		case 1
 			xFileNM = "A_日別時間売上F"
-		case 3
+		case 2
 			xFileNM = "A_日別ﾒﾆｭｰF"
-		case 4
+		case 3
 			xFileNM = "A_日別客層F"		
-		case 5
+		case 4
 			xFileNM = "A_日別値引明細F"
-		case 6
+		case 5
 			xFileNM = "A_日別売上支払明細F"
-		case 7
+		case 6
 			xFileNM = "A_日別値引明細F2"
-		case 8
+		case 7
 			xFileNM = "A_日別売上支払明細F2"
 		end select
 		'****対象ﾃﾞｰﾀ存在ﾁｪｯｸ****
@@ -639,7 +638,7 @@ Dim xDate
 
 			'--- A_日別値引明細F2、A_日別売上支払明細F2の場合は、A_日別値引明細F、A_日別売上支払明細Fの結果を上書き
 			select case apintIdx
-			case 7,8
+			case 6,7
 				apstrOX(apintIdx - 2) = "○"
 			end select			
 		end select
@@ -773,31 +772,31 @@ sub csMeisaiHTML
 				%>
 				<!-- ユーザ使用チェック結果に基づきリンク表示を行う -->
 				<% if apstrNippou = "1" then '日報%>
-				<td class="cell_field cell_center"><%=apstrOX(1)%></td>
+				<td class="cell_field cell_center"><%=apstrOX(0)%></td>
 				<% else %>
-				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NIPPOU%>"			onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NIPPOU%>'			,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(1)%></A></td>
+				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NIPPOU%>"			onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NIPPOU%>'			,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(0)%></A></td>
 				<% end if %>
 				<% if apstrJikanbetu = "1" then '時間別%>
-				<td class="cell_field cell_center"><%=apstrOX(2)%></td>
+				<td class="cell_field cell_center"><%=apstrOX(1)%></td>
 				<% else %>
-				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_ZIKANBETSU%>"		onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_ZIKANBETSU%>'		,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(2)%></A></td>
+				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_ZIKANBETSU%>"		onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_ZIKANBETSU%>'		,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(1)%></A></td>
 				<% end if %>
 				<% if apstrMenubetu = "1" then 'メニュー別%>
-				<td class="cell_field cell_center"><%=apstrOX(3)%></td>
+				<td class="cell_field cell_center"><%=apstrOX(2)%></td>
 				<% else %>
-				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_MENUBETU%>"			onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_MENUBETU%>'			,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(3)%></A></td>
+				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_MENUBETU%>"			onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_MENUBETU%>'			,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(2)%></A></td>
 				<% end if %>
 				<% if apstrKyakusoubetu = "1" then '客層別%>
-				<td class="cell_field cell_center"><%=apstrOX(4)%></td>
+				<td class="cell_field cell_center"><%=apstrOX(3)%></td>
 				<% else %>
-				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_KYAKUSOUBETU%>"		onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_KYAKUSOUBETU%>'		,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(4)%></A></td>
+				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_KYAKUSOUBETU%>"		onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_KYAKUSOUBETU%>'		,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(3)%></A></td>
 				<% end if %>
 				<% if apstrNewaribikimeisai = "1" then '値割引支払%>
+				<td class="cell_field cell_center"><%=apstrOX(4)%></td>
 				<td class="cell_field cell_center"><%=apstrOX(5)%></td>
-				<td class="cell_field cell_center"><%=apstrOX(6)%></td>
 				<% else %>
-				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NEWARIBIKIMEISAI%>"	onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NEWARIBIKIMEISAI%>'	,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','1')"><%=apstrOX(5)%></A></td>
-				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_SHIHARAIMEISAI%>"	onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_SHIHARAIMEISAI%>'	,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','2')"><%=apstrOX(6)%></A></td>
+				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NEWARIBIKIMEISAI%>"	onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NEWARIBIKIMEISAI%>'	,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','1')"><%=apstrOX(4)%></A></td>
+				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_SHIHARAIMEISAI%>"	onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_SHIHARAIMEISAI%>'	,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','2')"><%=apstrOX(5)%></A></td>
 				<% end if %>
 			</tr>
 		<%	next	%>
@@ -897,31 +896,31 @@ sub csMeisaiHTML
 				'■ハイパーリンク	%>
 					<!-- ユーザ使用チェック結果に基づきリンク表示を行う -->
 					<% if apstrNippou = "1" then '日報%>
-					<td class="cell_field cell_center"><%=apstrOX(1)%></td>
+					<td class="cell_field cell_center"><%=apstrOX(0)%></td>
 					<% else %>
-					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NIPPOU%>"			onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NIPPOU%>'			,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(1)%></A></td>
+					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NIPPOU%>"			onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NIPPOU%>'			,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(0)%></A></td>
 					<% end if %>
 					<% if apstrJikanbetu = "1" then '時間別%>
-					<td class="cell_field cell_center"><%=apstrOX(2)%></td>
+					<td class="cell_field cell_center"><%=apstrOX(1)%></td>
 					<% else %>
-					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_ZIKANBETSU%>"		onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_ZIKANBETSU%>'		,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(2)%></A></td>
+					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_ZIKANBETSU%>"		onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_ZIKANBETSU%>'		,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(1)%></A></td>
 					<% end if %>
 					<% if apstrMenubetu = "1" then 'メニュー別%>
-					<td class="cell_field cell_center"><%=apstrOX(3)%></td>
+					<td class="cell_field cell_center"><%=apstrOX(2)%></td>
 					<% else %>
-					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_MENUBETU%>"			onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_MENUBETU%>'			,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(3)%></A></td>
+					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_MENUBETU%>"			onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_MENUBETU%>'			,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(2)%></A></td>
 					<% end if %>
 					<% if apstrKyakusoubetu = "1" then '客層別%>
-					<td class="cell_field cell_center"><%=apstrOX(4)%></td>
+					<td class="cell_field cell_center"><%=apstrOX(3)%></td>
 					<% else %>
-					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_KYAKUSOUBETU%>"		onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_KYAKUSOUBETU%>'		,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(4)%></A></td>
+					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_KYAKUSOUBETU%>"		onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_KYAKUSOUBETU%>'		,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','0')"><%=apstrOX(3)%></A></td>
 					<% end if %>
 					<% if apstrNewaribikimeisai = "1" then '値割引支払%>
+					<td class="cell_field cell_center"><%=apstrOX(4)%></td>
 					<td class="cell_field cell_center"><%=apstrOX(5)%></td>
-					<td class="cell_field cell_center"><%=apstrOX(6)%></td>
 					<% else %>
-					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NEWARIBIKIMEISAI%>"	onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NEWARIBIKIMEISAI%>'	,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','1')"><%=apstrOX(5)%></A></td>
-					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_SHIHARAIMEISAI%>"	onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_SHIHARAIMEISAI%>'	,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','2')"><%=apstrOX(6)%></A></td>
+					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NEWARIBIKIMEISAI%>"	onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NEWARIBIKIMEISAI%>'	,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','1')"><%=apstrOX(4)%></A></td>
+					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_SHIHARAIMEISAI%>"	onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_SHIHARAIMEISAI%>'	,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>','2')"><%=apstrOX(5)%></A></td>
 					<% end if %>
 				</tr>
 			<%	DateF = format(dateadd("d",1,DateF),"yyyy/mm/dd")
@@ -953,6 +952,7 @@ sub csMeisaiHTML_ForSmartPhone()
 '*  備考　　　:
 '*  更新履歴　: Rev 11.6.2 新規作成　by takaki
 '*            : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*            : Rev 20.2.28  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031）営業ｺﾒﾝﾄ列を削除 by 川村
 '************************************************************************
 dim apintIdx
 dim dateF
@@ -1012,14 +1012,14 @@ Dim xDay
 				%>
 				<!-- ユーザ使用チェック結果に基づきリンク表示を行う -->
 				<% if apstrNippou = "1" then '日報%>
-				<td class="cell_field cell_center"><%=apstrOX(1)%></td>
+				<td class="cell_field cell_center"><%=apstrOX(0)%></td>
 				<% else %>
-				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NIPPOU%>"   onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NIPPOU%>'  ,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>')"><font size="4"><%=apstrOX(1)%></font></A></td>
+				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NIPPOU%>"   onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NIPPOU%>'  ,'<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>')"><font size="4"><%=apstrOX(0)%></font></A></td>
 				<% end if %>
 				<% if apstrMenubetu = "1" then 'ﾒﾆｭｰ別%>
-				<td class="cell_field cell_center"><%=apstrOX(3)%></td>
+				<td class="cell_field cell_center"><%=apstrOX(2)%></td>
 				<% else %>
-				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_MENUBETU%>" onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_MENUBETU%>','<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>')"><font size="4"><%=apstrOX(3)%></font></A></td>
+				<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_MENUBETU%>" onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_MENUBETU%>','<%= aplngKigyoCd%>','<%= apvalTblData(1,apintIdx)%>','<%= apvalTblData(8,apintIdx)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>')"><font size="4"><%=apstrOX(2)%></font></A></td>
 				<% end if %>
 			</tr>
 		<%	next	%>
@@ -1087,14 +1087,14 @@ Dim xDay
 				'■ハイパーリンク	%>
 					<!-- ユーザ使用チェック結果に基づきリンク表示を行う -->
 					<% if apstrNippou = "1" then '日報%>
-					<td class="cell_field cell_center"><%=apstrOX(1)%></td>
+					<td class="cell_field cell_center"><%=apstrOX(0)%></td>
 					<% else %>
-					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NIPPOU%>"   onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NIPPOU%>'  ,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>')"><font size="4"><%=apstrOX(1)%></font></A></td>
+					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_NIPPOU%>"   onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_NIPPOU%>'  ,'<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>')"><font size="4"><%=apstrOX(0)%></font></A></td>
 					<% end if %>
 					<% if apstrMenubetu = "1" then 'ﾒﾆｭｰ別%>
-					<td class="cell_field cell_center"><%=apstrOX(3)%></td>
+					<td class="cell_field cell_center"><%=apstrOX(2)%></td>
 					<% else %>
-					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_MENUBETU%>" onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_MENUBETU%>','<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>')"><font size="4"><%=apstrOX(3)%></font></A></td>
+					<td class="cell_field cell_center"><A HREF="#" alt="<%= P_CON_MENU_MENUBETU%>" onsubmit="return false;" onclick="asjLinkOnClick('<%= P_CON_URL_MENUBETU%>','<%= aplngKigyoCd%>','<%= apvalTblData(1,0)%>','<%= apvalTblData(8,0)%>','<%= xYear%>','<%= xMonth%>','<%= xDay%>','<%= apintJyoken%>')"><font size="4"><%=apstrOX(2)%></font></A></td>
 					<% end if %>
 				</tr>
 			<%	DateF = format(dateadd("d",1,DateF),"yyyy/mm/dd")
