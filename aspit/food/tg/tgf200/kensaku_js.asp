@@ -15,6 +15,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 18.11.14 No.18_006 同一食材の棚卸入力同時更新(s-784) by 石川
 '*              : Rev 19.4.17  【保守対応】他ユーザ検索実行時のアラート非表示対応(help-3927) by 末永
 '*              : Rev 19.9.10 No.19_018  月末棚卸を行う際の未来日チェックに関する改修の件(s-958) by 田中(瑞)
+'*              : Rev 19.11.19 No.19_035  ios12,android9対応(s-978) by 川浪
 '************************************************************************
 
 
@@ -1754,6 +1755,7 @@ function asUpdate_Meisai() {
 '*   引数        : vObj   : 起動元の<span>オブジェクト
 '*               : vKeyId : 項目説明識別用の文字列
 '*   備考        : スマホ版対応用
+'*   更新履歴    : Rev 19.11.19 No.19_035  ios12,android9対応(s-978) by 川浪
 '* ***********************************************************************/
 %>
 function asShowDescription(vObj, vKeyId) {
@@ -1767,13 +1769,14 @@ function asShowDescription(vObj, vKeyId) {
 '*              : vKeyId    : 項目説明識別用の文字列
 '*              : vIsSecond : 二段目のレイヤの場合true
 '*  備考        : スマホ版対応用
+'*  更新履歴    : Rev 19.11.19 No.19_035  ios12,android9対応(s-978) by 川浪
 '************************************************************************/
 %>
 function asShowDescriptionSub(vObj, vKeyId, vIsSecond) {
     var xId = "divDescription_" + vKeyId + "_" + (vIsSecond ? 2 : 1);
     var $divDescription = $("#" + xId);
     if ($divDescription.length === 1) {
-        saShowDescriptionSub_Show(vObj, xId, vIsSecond);
+        asShowDescriptionSub_Show(vObj, xId, vIsSecond);
         return;
     } else if ($divDescription.length > 1) {
         $divDescription.remove();
