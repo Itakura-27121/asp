@@ -123,6 +123,7 @@ Function afGetDLPatternList(ByRef rListTbl(), ByRef rListCnt)
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'*                  : Rev 20.3.2   No.34 店舗価格、本部価格の表示の改修（s-1014） by 藤本
 '************************************************************************
 	
 	afGetDLPatternList = False
@@ -137,6 +138,15 @@ Function afGetDLPatternList(ByRef rListTbl(), ByRef rListCnt)
 	xStr = xStr & " OR (企業CD = " & apstrLogonKigyoCd
 	If apstrComType <> CON_ASPIT Then
 		xStr = xStr & " AND (DL対象 = 0 OR (DL対象 = 1 AND 店舗CD =  " & apstrLogonTenpoCd & ") OR (DL対象 = 2 AND ﾕｰｻﾞID = '" & apstrLogonUserId & "'))"
+	End If
+	If apstrLogonComType = CON_TENPO Then
+		'店舗ログインの場合は本部単価項目を含むパターンを表示しない
+		xStr = xStr & " AND NOT EXISTS ( "
+		xStr = xStr & "        SELECT * "
+		xStr = xStr & "        FROM M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ詳細 AS ﾊﾟﾀｰﾝ詳細 "
+		xStr = xStr & "        WHERE ﾊﾟﾀｰﾝ詳細.ﾊﾟﾀｰﾝCD = M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ.ﾊﾟﾀｰﾝCD "
+		xStr = xStr & "          AND ﾊﾟﾀｰﾝ詳細.本部単価項目ﾌﾗｸﾞ = 1 "
+		xStr = xStr & "     ) "
 	End If
 	xStr = xStr & ")"
 	xStr = xStr & ")"
