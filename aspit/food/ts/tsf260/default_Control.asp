@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*	備考			: 
 '*  更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
 '*                  : Rev 14.2.13 複数便対応 by 森川
+'*                  : Rev 20.3.2   No.34 店舗価格、本部価格の表示の改修（s-1014） by 藤本
 '************************************************************************
 
 
@@ -1739,6 +1740,7 @@ Function afMakeWorkPatternDetailList()
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'*                  : Rev 20.3.2   No.34 店舗価格、本部価格の表示の改修（s-1014） by 藤本
 '************************************************************************
 Dim xPatternKbn
 Dim xPatternKbnName
@@ -1766,7 +1768,8 @@ On Error Resume Next
 	xStr = xStr & ",[出力小数点桁数]"
 	xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ]"
 	xStr = xStr & ",[集計対象]"
-	xStr = xStr & ",[ﾌｫｰﾏｯﾄ対象])"
+	xStr = xStr & ",[ﾌｫｰﾏｯﾄ対象]"
+	xStr = xStr & ",[本部単価項目ﾌﾗｸﾞ])"
 	xStr = xStr & "SELECT"
 	xStr = xStr & " '" & apstrSessionId & "'"
 	xStr = xStr & ",'" & apstrCreateDate & "'"
@@ -1783,6 +1786,7 @@ On Error Resume Next
 	xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ]"
 	xStr = xStr & ",[集計対象]"
 	xStr = xStr & ",[M_DL項目設定].[項目型] AS [ﾌｫｰﾏｯﾄ対象]"
+	xStr = xStr & ",[本部単価項目ﾌﾗｸﾞ]"
 	xStr = xStr & " FROM [M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ詳細]"
 	xStr = xStr & " LEFT JOIN [M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ]"
 	xStr = xStr & " ON [M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ].[ﾊﾟﾀｰﾝCD] = [M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ詳細].[ﾊﾟﾀｰﾝCD]"
@@ -1816,6 +1820,7 @@ Function afGetWorkPatternDetailList(ByRef rListTbl(), ByRef rListCnt)
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'*                  : Rev 20.3.2   No.34 店舗価格、本部価格の表示の改修（s-1014） by 藤本
 '************************************************************************
 	
 	afGetWorkPatternDetailList = False
@@ -1834,6 +1839,7 @@ Function afGetWorkPatternDetailList(ByRef rListTbl(), ByRef rListCnt)
 	xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ]"
 	xStr = xStr & ",[集計対象]"
 	xStr = xStr & ",[ﾌｫｰﾏｯﾄ対象]"
+	xStr = xStr & ",[本部単価項目ﾌﾗｸﾞ]"
 	xStr = xStr & " FROM"
 	xStr = xStr & " [WM_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ詳細]"
 	xStr = xStr & " WHERE [SESSIONID] = '" & apstrSessionId & "'"
@@ -1965,6 +1971,7 @@ Function afUpdateWorkPatternDetailList()
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'*                  : Rev 20.3.2   No.34 店舗価格、本部価格の表示の改修（s-1014） by 藤本
 '************************************************************************
 Dim xSortOrder
 Dim xHeadColName
@@ -2077,7 +2084,8 @@ On Error Resume Next
 				xStr = xStr & ",[出力小数点桁数]"
 				xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ]"
 				xStr = xStr & ",[集計対象]"
-				xStr = xStr & ",[ﾌｫｰﾏｯﾄ対象])"
+				xStr = xStr & ",[ﾌｫｰﾏｯﾄ対象]"
+				xStr = xStr & ",[本部単価項目ﾌﾗｸﾞ])"
 				xStr = xStr & "VALUES"
 				xStr = xStr & "('" & apstrSessionId & "'"	'<SESSIONID, varchar(20),>
 				xStr = xStr & ",'" & apstrCreateDate & "'"	'<作成日時, varchar(19),>
@@ -2093,7 +2101,8 @@ On Error Resume Next
 				xStr = xStr & ",0"							'<出力小数点桁数, numeric(1,0),>
 				xStr = xStr & ",0"							'<出力ﾌｫｰﾏｯﾄ, numeric(2,0),>
 				xStr = xStr & ",0"							'<集計対象, numeric(1,0),>
-				xStr = xStr & "," & xColFormatTarget & ")"	'<ﾌｫｰﾏｯﾄ対象, numeric(1,0),>
+				xStr = xStr & "," & xColFormatTarget		'<ﾌｫｰﾏｯﾄ対象, numeric(1,0),>
+				xStr = xStr & ",0)"	'<本部単価項目ﾌﾗｸﾞ, numeric(1,0),>   'TODO : 渡ってきたhidden値をセットする
 				Call asOutputDebugModeSqlLogTxt("afUpdateWorkPatternDetailList(default_Control.asp)", xStr)
 				
 				'INSERT実行
@@ -2224,6 +2233,7 @@ Function afInsertPatternDetailList(ByVal vPatternCd)
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			: ワークを元に追加
 '*	更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'*                  : Rev 20.3.2   No.34 店舗価格、本部価格の表示の改修（s-1014） by 藤本
 '************************************************************************
 Dim xSortOrder
 Dim xHeadColName
@@ -2248,6 +2258,7 @@ On Error Resume Next
 	xStr = xStr & ",[出力小数点桁数]"
 	xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ]"
 	xStr = xStr & ",[集計対象]"
+	xStr = xStr & ",[本部単価項目ﾌﾗｸﾞ]"
 	xStr = xStr & ",[ﾕｰｻﾞID]"
 	xStr = xStr & ",[更新日付]"
 	xStr = xStr & ")"
@@ -2264,6 +2275,7 @@ On Error Resume Next
 	xStr = xStr & ",[出力小数点桁数]"
 	xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ]"
 	xStr = xStr & ",[集計対象]"
+	xStr = xStr & ",[本部単価項目ﾌﾗｸﾞ]"
 	xStr = xStr & ",'" & apstrLogonUserId & "'"
 	xStr = xStr & ",'" & cfSetDateTime() & "'"
 	xStr = xStr & " FROM"
