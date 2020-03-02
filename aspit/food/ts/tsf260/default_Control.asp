@@ -1668,8 +1668,10 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName)
 '*					: ByRef rListCnt：検索結果レコード数(OUT)
 '*					: ByVal vViewName：ビュー名(IN)
 '*	戻り値			: True:正常時、False:異常時
-'*	備考			:
+'*	備考			: '仕入単価','仕入金額','仕入税抜単価','仕入単価消費税'に関しては本部項目とみなす
+'*                  :  ([M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ詳細].[本部単価項目ﾌﾗｸﾞ] 参照)
 '*	更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'*                  : Rev 20.3.2   No.34 店舗価格、本部価格の表示の改修（s-1014） by 藤本
 '************************************************************************
 	
 	afGetColumnMotoList = False
@@ -1681,6 +1683,7 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName)
 	xStr = xStr & ",TMP.項目型"
 	xStr = xStr & ",TMP.column_id"
 	xStr = xStr & ",TMP.ﾌｫｰﾏｯﾄ対象"
+	xStr = xStr & ",TMP.本部単価項目ﾌﾗｸﾞ"
 	xStr = xStr & " FROM"
 	xStr = xStr & " (SELECT"
 	xStr = xStr & " 4 AS 固定値区分"
@@ -1688,6 +1691,7 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName)
 	xStr = xStr & ",1 AS 項目型"
 	xStr = xStr & ",0 AS column_id"
 	xStr = xStr & ",1 AS ﾌｫｰﾏｯﾄ対象"
+	xStr = xStr & ",0 AS 本部単価項目ﾌﾗｸﾞ"
 	xStr = xStr & " ) AS TMP"
 	xStr = xStr & " UNION"
 	xStr = xStr & " SELECT"
@@ -1696,6 +1700,7 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName)
 	xStr = xStr & ",(CASE sys.columns.system_type_id WHEN 60 THEN 0 WHEN 108 THEN 0 ELSE 1 END) AS 項目型" '型情報詳細はsys.types参照
 	xStr = xStr & ",sys.columns.column_id"
 	xStr = xStr & ",M_DL項目設定.項目型 AS ﾌｫｰﾏｯﾄ対象"
+	xStr = xStr & ",CASE WHEN sys.columns.name IN ('仕入単価','仕入金額','仕入税抜単価','仕入単価消費税') THEN 1 ELSE 0 END AS 本部単価項目ﾌﾗｸﾞ "
 	xStr = xStr & " FROM sys.columns"
 	xStr = xStr & " LEFT JOIN sys.objects"
 	xStr = xStr & " ON sys.objects.object_id = sys.columns.object_id"
@@ -1980,6 +1985,7 @@ Dim xColType
 Dim xColFixType
 Dim xColFixValue
 Dim xColFormatTarget
+Dim xColHonbuTankaFlg
 Dim xRecCnt
 Dim xIdx
 	
@@ -2062,6 +2068,7 @@ On Error Resume Next
 				xColFixType = cfNullToZero(Request("hidAddColFixType_" & xIdx))
 				xColFixValue = cfIIf(xColFixType = 0, "NULL", "''")
 				xColFormatTarget = cfNullToZero(Request("hidAddFormatTarget_" & xIdx))
+				xColHonbuTankaFlg = cfNullToZero(Request("hidAddHonbuTankaFlg_" & xIdx))
 				If IsNumeric(Request("txtAddOrder_" & xIdx)) Then
 					xSortOrder = Request("txtAddOrder_" & xIdx)
 				Else
@@ -2102,7 +2109,7 @@ On Error Resume Next
 				xStr = xStr & ",0"							'<出力ﾌｫｰﾏｯﾄ, numeric(2,0),>
 				xStr = xStr & ",0"							'<集計対象, numeric(1,0),>
 				xStr = xStr & "," & xColFormatTarget		'<ﾌｫｰﾏｯﾄ対象, numeric(1,0),>
-				xStr = xStr & ",0)"	'<本部単価項目ﾌﾗｸﾞ, numeric(1,0),>   'TODO : 渡ってきたhidden値をセットする
+				xStr = xStr & "," & xColHonbuTankaFlg & ")"	'<本部単価項目ﾌﾗｸﾞ, numeric(1,0),>
 				Call asOutputDebugModeSqlLogTxt("afUpdateWorkPatternDetailList(default_Control.asp)", xStr)
 				
 				'INSERT実行

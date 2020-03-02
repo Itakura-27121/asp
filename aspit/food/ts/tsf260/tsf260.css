@@ -3,6 +3,7 @@
 '*	機能概要		: 入荷予定・実績ダウンロード固有スタイルシート
 '*	備考			:
 '*  更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'*                  : Rev 20.3.2   No.34 店舗価格、本部価格の表示の改修（s-1014） by 藤本
 '************************************************************************/
 div.div_sub_title {
 	height: 35px;
@@ -24,4 +25,11 @@ td.cell_button {
 	background:-moz-linear-gradient(#48D1CC, #1E90FF);
 	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#48D1CC,EndColorStr=#1E90FF)";
 	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#48D1CC,EndColorStr=#1E90FF);
+}
+td.cell_field_yellow {
+	background:linear-gradient(to bottom, #ffffcc, #ffff5f);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ffffcc), to(#ffff5f));
+	background:-moz-linear-gradient(#ffffcc, #ffff5f);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffcc,EndColorStr=#ffff5f)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffcc,EndColorStr=#ffff5f);
 }

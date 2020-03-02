@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*	機能概要		: 入荷予定・実績ダウンロード：入荷予定・実績パターン設定JavaScript
 '*	備考			: 
 '*  更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'*                  : Rev 20.3.2   No.34 店舗価格、本部価格の表示の改修（s-1014） by 藤本
 '************************************************************************
 
 '************************************************************************
@@ -136,6 +137,7 @@ Sub asCreatePatternJavascript_Sub_2()
 '*	引数			: vIdx：選択元項目INDEX
 '*	備考			:
 '*	更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'*                  : Rev 20.3.2   No.34 店舗価格、本部価格の表示の改修（s-1014） by 藤本
 '************************************************************************
 %>
 function asjChoiceColumn(vIdx) {
@@ -143,6 +145,7 @@ function asjChoiceColumn(vIdx) {
 	var xColName		 = $("#hidColName_" + vIdx).val();
 	var xColType		 = $("#hidColType_" + vIdx).val();
 	var xColFormatTarget = $("#hidFormatTarget_" + vIdx).val();
+	var xColHonbuTankaFlg = $("#hidHonbuTankaFlg_" + vIdx).val();
 	var xAddCount = $("#hidAddCount").val() - 0;
 	
 	var xClone = $("#tbodyAddBase > *").clone();
@@ -168,6 +171,14 @@ function asjChoiceColumn(vIdx) {
 	xClone.find(".hidFormatTarget").attr("name","hidAddFormatTarget_"+xAddCount);
 	xClone.find(".hidFormatTarget").attr("id","hidAddFormatTarget_"+xAddCount);
 	xClone.find(".hidFormatTarget").val(xColFormatTarget);
+	<%'本部単価項目ﾌﾗｸﾞ%>
+	xClone.find(".hidHonbuTankaFlg").attr("name","hidAddHonbuTankaFlg_"+xAddCount);
+	xClone.find(".hidHonbuTankaFlg").attr("id","hidAddHonbuTankaFlg_"+xAddCount);
+	xClone.find(".hidHonbuTankaFlg").val(xColHonbuTankaFlg);
+	<%'本部単価項目ﾌﾗｸﾞが1だった場合にセル色を黄色にする%>
+	if(xColHonbuTankaFlg == "1"){
+		xClone.find("td").addClass("cell_field_yellow");
+	}
 	<%'追加する%>
 	$("#tbodyChoiceList").append(xClone);
 	$("#hidAddCount").val($("#hidAddCount").val() - 0 + 1);
