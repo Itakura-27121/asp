@@ -1,11 +1,4 @@
 <!-- meisai.asp -->
-<head>
-    <style type="text/css">
-        .auto-style1 {
-            height: 44px;
-        }
-    </style>
-</head>
 <%
 '************************************************************************
 '*  ファイル名　  : meisai.asp
@@ -13,7 +6,6 @@
 '*  備考　　　　　:
 '*  更新履歴　    : Rev 12.6.27 新勤怠管理4次フェーズ対応 by 江崎
 '*				　: Rev 12.6.27 検索条件を明細に表示 by 高木
-'*          　　　: Rev 19.11.11 No.19_035  ios12,android9対応(s-978) by 川浪
 '************************************************************************
 
 '************************************************************************
@@ -592,7 +584,6 @@ Sub asMakeMainHTML()
 '*  備考　　　:
 '*  更新履歴　: Rev 12.6.27 新勤怠管理4次フェーズ対応 by 江崎
 '*			　: Rev 12.6.27 検索条件を明細に表示 by 高木
-'*          　: Rev 19.11.11 No.19_035  ios12,android9対応(s-978) by 川浪
 '************************************************************************
 Dim xMaxLength			'入力値最大桁数
 Dim xPoint				'小数点桁数
@@ -634,12 +625,12 @@ Dim xWeekDay
         <col width="100px" />
       </colgroup>
       <tr>
-        <td class="auto-style1">時間</td>
-        <td class="auto-style1">平均売上金額</td>
-        <td class="auto-style1">金額構成比(%)</td>
-        <td class="auto-style1">平均客数</td>
-        <td class="auto-style1">客数構成比(%)</td>
-        <td class="auto-style1">客単価</td>
+        <td class="cell_header cell_center">時間</td>
+        <td class="cell_header cell_center">平均売上金額</td>
+        <td class="cell_header cell_center">金額構成比(%)</td>
+        <td class="cell_header cell_center">平均客数</td>
+        <td class="cell_header cell_center">客数構成比(%)</td>
+        <td class="cell_header cell_center">客単価</td>
       </tr>
          
 <%	  '明細総行数設定
