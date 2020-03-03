@@ -14,6 +14,9 @@ div.div_sub_title_item {
 	float: left;
 	margin: 1px 2px;
 }
+div.message-for-honbu-tanka-item {
+	color: red;
+}
 td.cell_button {
 	padding-top: 3px;
 }

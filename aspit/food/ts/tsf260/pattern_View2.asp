@@ -91,6 +91,11 @@ Dim xIdx
 		
 		<img src="<% = G_CON_IMG_BTN_SUB_GO_DETAIL %>" alt="詳細設定" class="img_button right" style="margin:5px;" onclick="asjGoDetail();" />
 	</div>
+	<% If True Then 'TODO: 条件句には「本部項目が１つ以上含まれている場合」が入る %>
+		<div class="message-for-honbu-tanka-item">
+			※背景色が黄色の項目は本部のみ閲覧可能な項目です。当項目を含むパターンは店舗には表示されません。
+		</div>
+	<% End If %>
 	<div class="clearfix">
 		<div id="divColmnList" class="left">
 			<table id="tblColmnList" class="tbl_radius tbl_shadow tbl_border">
