@@ -490,6 +490,7 @@ img.imgCalender {
 }
 input[type="button"].btnPlus,input[type="button"].btnMinus /*Å{Å[É{É^Éì*/
 {
+    -webkit-appearance: none;
     height: 33px;
     font-size: 12pt;
     font-weight: bold;
@@ -705,7 +706,7 @@ td.LeftOfDateWidth
 }
 td.RightOfDateWidth
 {
-    width:100px;
+    width:85px;
 }
 td.sub_cell_header
 {

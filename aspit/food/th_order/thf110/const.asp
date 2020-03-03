@@ -14,7 +14,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 16.11.25 発注分類セレクトの初期値指定処理を修正 by 吉村
 '*              :              数値入力用InputNumber導入（タブレット・スマートフォン） by 吉村
 '*              : Rev 17.4.24  No.17_010 【タイムアウト・内部エラー改善①、③】エラー改善を実施 by 吉村
-'*              : Rev 20.3.3   No.19_035 ios12,android9対応(s-978) by 川村
+'*              : Rev 20.1.20  No.19_035 ios12,android9対応(s-978) by 川村
 '************************************************************************
 
 '【画面別固有情報のSpecificInfoオブジェクト】
@@ -24,7 +24,7 @@ Dim apSpec
     apSpec.lngSystemPortalId = SYS_PORTAL_ID_ORDER                  'ポータルシステムID
     apSpec.strTitleBrowser   = "週間発注入力"                       'ブラウザのタイトルバーに表示されるタイトル
     apSpec.strSystemCss      = TH_CSS '画面に合わせて'              '機能別スタイルCSS'
-    apSpec.strProgramCss     = "../thf110/program.css?Rev=20.3.3-1"   'プログラム固有CSS'
+    apSpec.strProgramCss     = "../thf110/program.css?Rev=20.1.20"  'プログラム固有CSS'
     apSpec.strProgramJs      = ""                                   'プログラム固有JS'
 
 
