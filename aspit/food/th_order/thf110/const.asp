@@ -24,7 +24,7 @@ Dim apSpec
     apSpec.lngSystemPortalId = SYS_PORTAL_ID_ORDER                  'ポータルシステムID
     apSpec.strTitleBrowser   = "週間発注入力"                       'ブラウザのタイトルバーに表示されるタイトル
     apSpec.strSystemCss      = TH_CSS '画面に合わせて'              '機能別スタイルCSS'
-    apSpec.strProgramCss     = "../thf110/program.css?Rev=20.3.3"   'プログラム固有CSS'
+    apSpec.strProgramCss     = "../thf110/program.css?Rev=20.3.3-1"   'プログラム固有CSS'
     apSpec.strProgramJs      = ""                                   'プログラム固有JS'
 
 
