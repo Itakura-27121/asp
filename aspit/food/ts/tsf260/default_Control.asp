@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*	備考			: 
 '*  更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
 '*                  : Rev 14.2.13 複数便対応 by 森川
+'*                  : Rev 20.3.2   No.34 店舗価格、本部価格の表示の改修（s-1014） by 藤本
 '************************************************************************
 
 
@@ -122,6 +123,7 @@ Function afGetDLPatternList(ByRef rListTbl(), ByRef rListCnt)
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'*                  : Rev 20.3.2   No.34 店舗価格、本部価格の表示の改修（s-1014） by 藤本
 '************************************************************************
 	
 	afGetDLPatternList = False
@@ -136,6 +138,15 @@ Function afGetDLPatternList(ByRef rListTbl(), ByRef rListCnt)
 	xStr = xStr & " OR (企業CD = " & apstrLogonKigyoCd
 	If apstrComType <> CON_ASPIT Then
 		xStr = xStr & " AND (DL対象 = 0 OR (DL対象 = 1 AND 店舗CD =  " & apstrLogonTenpoCd & ") OR (DL対象 = 2 AND ﾕｰｻﾞID = '" & apstrLogonUserId & "'))"
+	End If
+	If apstrLogonComType = CON_TENPO Then
+		'店舗ログインの場合は本部単価項目を含むパターンを表示しない
+		xStr = xStr & " AND NOT EXISTS ( "
+		xStr = xStr & "        SELECT * "
+		xStr = xStr & "        FROM M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ詳細 AS ﾊﾟﾀｰﾝ詳細 "
+		xStr = xStr & "        WHERE ﾊﾟﾀｰﾝ詳細.ﾊﾟﾀｰﾝCD = M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ.ﾊﾟﾀｰﾝCD "
+		xStr = xStr & "          AND ﾊﾟﾀｰﾝ詳細.本部単価項目ﾌﾗｸﾞ = 1 "
+		xStr = xStr & "     ) "
 	End If
 	xStr = xStr & ")"
 	xStr = xStr & ")"
@@ -1034,6 +1045,7 @@ Function afInsertWTShoriJyokyo2()
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'*                  : Rev 20.3.2   No.34 店舗価格、本部価格の表示の改修（s-1014） by 藤本
 '************************************************************************
 Dim xRecCnt
 	
@@ -1049,6 +1061,7 @@ On Error Resume Next
 	xStr = xStr & ",[処理率]"
 	xStr = xStr & ",[ﾌｧｲﾙ名]"
 	xStr = xStr & ",[保存先ﾊﾟｽ]"
+	xStr = xStr & ",[作業ユーザ利用者区分]"
 	xStr = xStr & ")"
 	xStr = xStr & " VALUES "
 	xStr = xStr & "('" & apstrSessionId & "'"
@@ -1056,6 +1069,7 @@ On Error Resume Next
 	xStr = xStr & ",0"
 	xStr = xStr & ",NULL"
 	xStr = xStr & ",NULL"
+	xStr = xStr & "," & apstrLogonComType
 	xStr = xStr & ")"
 	Call asOutputDebugModeSqlLogTxt("afInsertWTShoriJyokyo2(default_Control.asp)", xStr)
 	
@@ -1565,6 +1579,7 @@ Function afGetPatternList(ByRef rListTbl(), ByRef rListCnt)
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'*                  : Rev 20.3.2   No.34 店舗価格、本部価格の表示の改修（s-1014） by 藤本
 '************************************************************************
 	
 	afGetPatternList = False
@@ -1580,6 +1595,15 @@ Function afGetPatternList(ByRef rListTbl(), ByRef rListCnt)
 	xStr = xStr & " WHERE"
 	xStr = xStr & "    (M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ.企業CD = 0)"
 	xStr = xStr & " OR (M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ.企業CD = " & apstrLogonKigyoCd
+	If apstrLogonComType = CON_TENPO Then
+		'店舗ログインの場合は本部単価項目を含むパターンを表示しない
+		xStr = xStr & " AND NOT EXISTS ( "
+		xStr = xStr & "        SELECT * "
+		xStr = xStr & "        FROM M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ詳細 AS ﾊﾟﾀｰﾝ詳細 "
+		xStr = xStr & "        WHERE ﾊﾟﾀｰﾝ詳細.ﾊﾟﾀｰﾝCD = M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ.ﾊﾟﾀｰﾝCD "
+		xStr = xStr & "          AND ﾊﾟﾀｰﾝ詳細.本部単価項目ﾌﾗｸﾞ = 1 "
+		xStr = xStr & "     ) "
+	End If	
 	If apstrComType <> CON_ASPIT Then
 		xStr = xStr & " AND ("
 		xStr = xStr &    " (M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ.DL対象 = 0)"
@@ -1667,8 +1691,10 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName)
 '*					: ByRef rListCnt：検索結果レコード数(OUT)
 '*					: ByVal vViewName：ビュー名(IN)
 '*	戻り値			: True:正常時、False:異常時
-'*	備考			:
+'*	備考			: ※本部単価項目リスト：[M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ詳細]の全データを対象として「本部単価項目ﾌﾗｸﾞ = 1」の項目リストを取得する
+'*                  :  ([M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ詳細].[本部単価項目ﾌﾗｸﾞ] 参照)
 '*	更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'*                  : Rev 20.3.2   No.34 店舗価格、本部価格の表示の改修（s-1014） by 藤本
 '************************************************************************
 	
 	afGetColumnMotoList = False
@@ -1680,6 +1706,7 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName)
 	xStr = xStr & ",TMP.項目型"
 	xStr = xStr & ",TMP.column_id"
 	xStr = xStr & ",TMP.ﾌｫｰﾏｯﾄ対象"
+	xStr = xStr & ",TMP.本部単価項目ﾌﾗｸﾞ"
 	xStr = xStr & " FROM"
 	xStr = xStr & " (SELECT"
 	xStr = xStr & " 4 AS 固定値区分"
@@ -1687,6 +1714,7 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName)
 	xStr = xStr & ",1 AS 項目型"
 	xStr = xStr & ",0 AS column_id"
 	xStr = xStr & ",1 AS ﾌｫｰﾏｯﾄ対象"
+	xStr = xStr & ",0 AS 本部単価項目ﾌﾗｸﾞ"
 	xStr = xStr & " ) AS TMP"
 	xStr = xStr & " UNION"
 	xStr = xStr & " SELECT"
@@ -1695,12 +1723,20 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName)
 	xStr = xStr & ",(CASE sys.columns.system_type_id WHEN 60 THEN 0 WHEN 108 THEN 0 ELSE 1 END) AS 項目型" '型情報詳細はsys.types参照
 	xStr = xStr & ",sys.columns.column_id"
 	xStr = xStr & ",M_DL項目設定.項目型 AS ﾌｫｰﾏｯﾄ対象"
+	xStr = xStr & ",CASE WHEN ISNULL(本部単価項目リスト.対象View項目名,'') <> '' THEN 1 ELSE 0 END AS 本部単価項目ﾌﾗｸﾞ "
 	xStr = xStr & " FROM sys.columns"
 	xStr = xStr & " LEFT JOIN sys.objects"
 	xStr = xStr & " ON sys.objects.object_id = sys.columns.object_id"
 	xStr = xStr & " LEFT JOIN M_DL項目設定"
 	xStr = xStr & " ON M_DL項目設定.ﾃｰﾌﾞﾙ名 = sys.objects.name"
 	xStr = xStr & " AND M_DL項目設定.項目名 = sys.columns.name"
+	xStr = xStr & " LEFT JOIN ( "
+	xStr = xStr & "   SELECT DISTINCT "
+	xStr = xStr & "     対象View項目名 "
+	xStr = xStr & "   FROM M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ詳細 WITH (NOLOCK) "
+	xStr = xStr & "   WHERE 本部単価項目ﾌﾗｸﾞ = 1 "
+	xStr = xStr & " ) 本部単価項目リスト "
+	xStr = xStr & " ON 本部単価項目リスト.対象View項目名 = sys.columns.name "
 	xStr = xStr & " WHERE sys.objects.name = '" & vViewName & "'"
 	xStr = xStr & " AND sys.columns.name <> 'SESSIONID'"
 	xStr = xStr & " AND sys.columns.name <> '作成日時'"
@@ -1709,6 +1745,10 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName)
 	If vViewName = "VTB_給与連携DL_従業員情報" Then
 		xStr = xStr & " AND sys.columns.name <> 'ID'"
 		xStr = xStr & " AND sys.columns.name <> '変更日付'"
+	End If
+	If apstrLogonComType = CON_TENPO Then	
+		'店舗ログインの場合は本部単価項目を表示しない
+		xStr = xStr & " AND ISNULL(本部単価項目リスト.対象View項目名,'') = '' "
 	End If
 	xStr = xStr & " ORDER BY 固定値区分 DESC, column_id"
 	Call asOutputDebugModeSqlLogTxt("afGetColumnMotoList(default_Control.asp)", xStr)
@@ -1739,6 +1779,7 @@ Function afMakeWorkPatternDetailList()
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'*                  : Rev 20.3.2   No.34 店舗価格、本部価格の表示の改修（s-1014） by 藤本
 '************************************************************************
 Dim xPatternKbn
 Dim xPatternKbnName
@@ -1766,7 +1807,8 @@ On Error Resume Next
 	xStr = xStr & ",[出力小数点桁数]"
 	xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ]"
 	xStr = xStr & ",[集計対象]"
-	xStr = xStr & ",[ﾌｫｰﾏｯﾄ対象])"
+	xStr = xStr & ",[ﾌｫｰﾏｯﾄ対象]"
+	xStr = xStr & ",[本部単価項目ﾌﾗｸﾞ])"
 	xStr = xStr & "SELECT"
 	xStr = xStr & " '" & apstrSessionId & "'"
 	xStr = xStr & ",'" & apstrCreateDate & "'"
@@ -1783,6 +1825,7 @@ On Error Resume Next
 	xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ]"
 	xStr = xStr & ",[集計対象]"
 	xStr = xStr & ",[M_DL項目設定].[項目型] AS [ﾌｫｰﾏｯﾄ対象]"
+	xStr = xStr & ",[本部単価項目ﾌﾗｸﾞ]"
 	xStr = xStr & " FROM [M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ詳細]"
 	xStr = xStr & " LEFT JOIN [M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ]"
 	xStr = xStr & " ON [M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ].[ﾊﾟﾀｰﾝCD] = [M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ詳細].[ﾊﾟﾀｰﾝCD]"
@@ -1790,6 +1833,9 @@ On Error Resume Next
 	xStr = xStr & " ON [M_DL項目設定].[ﾃｰﾌﾞﾙ名] = [M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ].[対象Viewﾃｰﾌﾞﾙ名]"
 	xStr = xStr & " AND [M_DL項目設定].[項目名] = [M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ詳細].[対象View項目名]"
 	xStr = xStr & " WHERE [M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ詳細].[ﾊﾟﾀｰﾝCD] = " & Request("hidPatternCd")
+	If apstrLogonComType = CON_TENPO Then
+		xStr = xStr & " AND [M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ詳細].[本部単価項目ﾌﾗｸﾞ] = 0 "
+	End If
 	Call asOutputDebugModeSqlLogTxt("afMakeWorkPatternDetailList(default_Control.asp)", xStr)
 	
 	'INSERT実行
@@ -1816,6 +1862,7 @@ Function afGetWorkPatternDetailList(ByRef rListTbl(), ByRef rListCnt)
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'*                  : Rev 20.3.2   No.34 店舗価格、本部価格の表示の改修（s-1014） by 藤本
 '************************************************************************
 	
 	afGetWorkPatternDetailList = False
@@ -1834,6 +1881,7 @@ Function afGetWorkPatternDetailList(ByRef rListTbl(), ByRef rListCnt)
 	xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ]"
 	xStr = xStr & ",[集計対象]"
 	xStr = xStr & ",[ﾌｫｰﾏｯﾄ対象]"
+	xStr = xStr & ",[本部単価項目ﾌﾗｸﾞ]"
 	xStr = xStr & " FROM"
 	xStr = xStr & " [WM_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ詳細]"
 	xStr = xStr & " WHERE [SESSIONID] = '" & apstrSessionId & "'"
@@ -1965,6 +2013,7 @@ Function afUpdateWorkPatternDetailList()
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'*                  : Rev 20.3.2   No.34 店舗価格、本部価格の表示の改修（s-1014） by 藤本
 '************************************************************************
 Dim xSortOrder
 Dim xHeadColName
@@ -1973,6 +2022,7 @@ Dim xColType
 Dim xColFixType
 Dim xColFixValue
 Dim xColFormatTarget
+Dim xColHonbuTankaFlg
 Dim xRecCnt
 Dim xIdx
 	
@@ -2055,6 +2105,7 @@ On Error Resume Next
 				xColFixType = cfNullToZero(Request("hidAddColFixType_" & xIdx))
 				xColFixValue = cfIIf(xColFixType = 0, "NULL", "''")
 				xColFormatTarget = cfNullToZero(Request("hidAddFormatTarget_" & xIdx))
+				xColHonbuTankaFlg = cfNullToZero(Request("hidAddHonbuTankaFlg_" & xIdx))
 				If IsNumeric(Request("txtAddOrder_" & xIdx)) Then
 					xSortOrder = Request("txtAddOrder_" & xIdx)
 				Else
@@ -2077,7 +2128,8 @@ On Error Resume Next
 				xStr = xStr & ",[出力小数点桁数]"
 				xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ]"
 				xStr = xStr & ",[集計対象]"
-				xStr = xStr & ",[ﾌｫｰﾏｯﾄ対象])"
+				xStr = xStr & ",[ﾌｫｰﾏｯﾄ対象]"
+				xStr = xStr & ",[本部単価項目ﾌﾗｸﾞ])"
 				xStr = xStr & "VALUES"
 				xStr = xStr & "('" & apstrSessionId & "'"	'<SESSIONID, varchar(20),>
 				xStr = xStr & ",'" & apstrCreateDate & "'"	'<作成日時, varchar(19),>
@@ -2093,7 +2145,8 @@ On Error Resume Next
 				xStr = xStr & ",0"							'<出力小数点桁数, numeric(1,0),>
 				xStr = xStr & ",0"							'<出力ﾌｫｰﾏｯﾄ, numeric(2,0),>
 				xStr = xStr & ",0"							'<集計対象, numeric(1,0),>
-				xStr = xStr & "," & xColFormatTarget & ")"	'<ﾌｫｰﾏｯﾄ対象, numeric(1,0),>
+				xStr = xStr & "," & xColFormatTarget		'<ﾌｫｰﾏｯﾄ対象, numeric(1,0),>
+				xStr = xStr & "," & xColHonbuTankaFlg & ")"	'<本部単価項目ﾌﾗｸﾞ, numeric(1,0),>
 				Call asOutputDebugModeSqlLogTxt("afUpdateWorkPatternDetailList(default_Control.asp)", xStr)
 				
 				'INSERT実行
@@ -2224,6 +2277,7 @@ Function afInsertPatternDetailList(ByVal vPatternCd)
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			: ワークを元に追加
 '*	更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'*                  : Rev 20.3.2   No.34 店舗価格、本部価格の表示の改修（s-1014） by 藤本
 '************************************************************************
 Dim xSortOrder
 Dim xHeadColName
@@ -2248,6 +2302,7 @@ On Error Resume Next
 	xStr = xStr & ",[出力小数点桁数]"
 	xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ]"
 	xStr = xStr & ",[集計対象]"
+	xStr = xStr & ",[本部単価項目ﾌﾗｸﾞ]"
 	xStr = xStr & ",[ﾕｰｻﾞID]"
 	xStr = xStr & ",[更新日付]"
 	xStr = xStr & ")"
@@ -2264,6 +2319,7 @@ On Error Resume Next
 	xStr = xStr & ",[出力小数点桁数]"
 	xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ]"
 	xStr = xStr & ",[集計対象]"
+	xStr = xStr & ",[本部単価項目ﾌﾗｸﾞ]"
 	xStr = xStr & ",'" & apstrLogonUserId & "'"
 	xStr = xStr & ",'" & cfSetDateTime() & "'"
 	xStr = xStr & " FROM"
