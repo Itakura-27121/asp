@@ -145,7 +145,7 @@ Call csIncludeCommonCssHtmlHeader()
             <td id="idHeaderDatePart" width="*">
             </td>
             <td align="right" class='RightOfDateWidth'>
-                <table width="80px" class="tblSubmitBtn" align="right" id="idUpdate" style="display:none">
+                <table width="100px" class="tblSubmitBtn" align="right" id="idUpdate" style="display:none">
                     <tr><td nowrap align="center">çXÅ@êV</td></tr>
                 </table>
             </td>
