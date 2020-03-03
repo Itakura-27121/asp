@@ -4638,7 +4638,6 @@ End Sub
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 14. 1.27 新規作成 by 田坂
-'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 Sub asCreateHtml_HeaderDatePart()
 Dim xIdx
@@ -4650,7 +4649,7 @@ Dim xClassDisp
     Select Case cfGetDeviceTypeWithoutOS()
     Case G_CON_DEVICE_TABLET
     %>
-        <table class="tbl_radius tbl_border" width="98.5%">
+        <table class="tbl_radius tbl_border" width="100%">
         <tr>
             <%
             For xIdx = -1 To 6
