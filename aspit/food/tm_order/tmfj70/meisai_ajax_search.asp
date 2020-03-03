@@ -1756,7 +1756,7 @@ Response.Charset = "Shift_JIS"
 			</select>
 			<span style="vertical-align:middle;">/<% = xMaxPage %>ページ</span>
 		</td>
-		<td width="60px" class="cell_left" nowrap>
+		<td width="75px" class="cell_left" nowrap>
 			（<% = aplngDataCount %>件）
 		</td>
 		<td width="25px">
