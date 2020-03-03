@@ -14,6 +14,7 @@ Sub asCreateHtml_Meisai()
 '*              : Rev 14.8.25  店舗別食材取扱終了設定の追加 by 吉村
 '*              : Rev 14.10.2  表示順に「優先順位」を追加 by 森川
 '*              : Rev 19.10.25 No.19_035  ios12,android9対応(s-978) 最終更新日と基準日の「年」セレクトについて幅指定を削除 by 小川
+'*              : Rev 20.1.20  No.19_035 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
     Dim xIdx
     Dim apstrYear
@@ -477,9 +478,9 @@ Sub asCreateHtml_Meisai()
             <textarea name="FoodCode" id="idFoodCode_Multi" rows="3" style="display:none; width:140px; ime-mode:disabled;"></textarea>
             <input type="hidden" id="hidFoodCode_Multi" value="">
             
-            <input type="text" id="idFoodCode_From" name="FoodCode_From" style="ime-mode:disabled;" Maxlength=13>
-            <label>&nbsp～&nbsp</label>
-            <input type="text" id="idFoodCode_To" name="FoodCode_To" style="ime-mode:disabled;" Maxlength=13>
+            <input type="text" id="idFoodCode_From" name="FoodCode_From" style="width:171px; ime-mode:disabled;" Maxlength=13>
+            <label>～</label>
+            <input type="text" id="idFoodCode_To" name="FoodCode_To" style="width:171px; ime-mode:disabled;" Maxlength=13>
             
             <input type="radio" name="rdoFoodRange" id="rdoFoodRange_<%=P_CON_FOODRANGE_VALUE %>" value="<%=P_CON_FOODRANGE_VALUE %>" checked>
                 <label for="rdoFoodRange_<%=P_CON_FOODRANGE_VALUE %>">値指定</label>
