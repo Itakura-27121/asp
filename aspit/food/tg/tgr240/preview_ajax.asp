@@ -163,13 +163,8 @@ Sub asMain_Preview()
 	xSql = xSql & " [SVG_棚卸集計表2014].*"
 	xSql = xSql & ",CASE WHEN [SVG_棚卸集計表2014].[前回棚卸金額] IS NULL THEN 1 ELSE 0 END AS 前回棚卸未入力"
 	xSql = xSql & ",CASE WHEN [SVG_棚卸集計表2014].[今回棚卸金額] IS NULL THEN 1 ELSE 0 END AS 今回棚卸未入力"
-	If apdatePrev_PrevTanaoroshidate <> "" Then
-	    xSql = xSql & ",CASE WHEN [SVG_棚卸集計表2014].[前々回棚卸金額] IS NULL THEN 1 ELSE 0 END AS 前々回棚卸未入力"
-	    Call csMonitorLog("preview_ajax.asp", "asMain_Preview2")
-	Else
-	    xSql = xSql & ",1 AS 前々回棚卸未入力"
-	    Call csMonitorLog("preview_ajax.asp", "asMain_Preview3")
-	End If
+	xSql = xSql & ",CASE WHEN [SVG_棚卸集計表2014].[前々回棚卸金額] IS NULL THEN 1 ELSE 0 END AS 前々回棚卸未入力"
+	Call csMonitorLog("preview_ajax.asp", "asMain_Preview2")
 
 	
 	xSql = xSql & " FROM [SVG_棚卸集計表2014] WITH(NOLOCK)"
