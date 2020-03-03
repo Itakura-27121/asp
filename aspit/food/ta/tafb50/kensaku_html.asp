@@ -55,12 +55,14 @@ Sub asCreateHtml_Kensaku()
                     <textarea id="strTantoushaCode" class="txtCode"><% cwStr(apstrTantoushaCode) %></textarea>
                     <input type="hidden" id="strTantoushaCodeTemp" />
                 </div>
-                <div id="idTantoushaCodeTextTo" class="left wrapTxtCodeTo">
-                Å@    Å`Å@
+                <div class="left tantousha-code-div-margin">
+                Å`
+                </div>
+                <div id="idTantoushaCodeTextTo" class="left wrapTxtCodeTo tantousha-code-div-margin">
                     <input type="text" id="strTantoushaCodeTo" class="txtAlphabet" size="8" maxlength="4"
                      value="<% cwStr(apstrTantoushaCodeTo) %>" disabled />
                 </div>
-                <div id="idTantoushaCodeShiteiMethod" class="left">
+                <div id="idTantoushaCodeShiteiMethod" class="left tantousha-code-div-margin">
                     <label for="lngTantoushaCodeShiteiMethod_<% cwStr(G_CON_SHITEI_METHOD_VALUE) %>">
                         <input type="radio" name="lngTantoushaCodeShiteiMethod"
                          id="lngTantoushaCodeShiteiMethod_<% cwStr(G_CON_SHITEI_METHOD_VALUE) %>"

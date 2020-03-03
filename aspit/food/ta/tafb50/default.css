@@ -91,18 +91,19 @@ select {
 img.imgCalender {
     vertical-align: middle;
 }
-div.wrapTxtCodeFrom {
-    width: 70px;
+div.tantousha-code-div-margin {
+    margin-left: 10px;
 }
-div.wrapTxtCodeTo {
-    width: 120px;
+#strTantoushaCodeFrom , #strTantoushaCodeTo{
+    width: 60px;
 }
+
 
 input.txtCode {
     width: 160px;
 }
 textarea.txtCode {
-    width: 62px;
+    width: 60px;
     height: 75px;
 }
 input.txtName {
