@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 定数および、実質的に定数であるモジュールグローバル変数の宣言
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.4 新規作成 by 力久
+'*              : Rev 20.3.3   No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031）by 藤本
 '************************************************************************
 
 '【ポータルシステムID】
@@ -18,7 +19,7 @@ Dim apstrProgramCss                         'プログラム固有CSS'
 Dim apstrProgramJs                          'プログラム固有JS'
 Const P_CON_MOBILE_HEADER_WIDTH = "800px"   'PC以外でのヘッダ部の幅(100%にすると不具合が出るため)'
     apstrSystemCss = TA_CSS '画面に合わせて'
-    apstrProgramCss = "../tafb50/default.css?20141211g"
+    apstrProgramCss = "../tafb50/default.css?20200303a"
     apstrProgramJs  = "../tafb50/default.js?20141211a"
 
 
