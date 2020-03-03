@@ -1691,15 +1691,13 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName)
 '*					: ByRef rListCnt：検索結果レコード数(OUT)
 '*					: ByVal vViewName：ビュー名(IN)
 '*	戻り値			: True:正常時、False:異常時
-'*	備考			: '仕入単価','仕入金額','仕入税抜単価','仕入単価消費税'に関しては本部項目とみなす
+'*	備考			: ※本部単価項目リスト：[M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ詳細]の全データを対象として「本部単価項目ﾌﾗｸﾞ = 1」の項目リストを取得する
 '*                  :  ([M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ詳細].[本部単価項目ﾌﾗｸﾞ] 参照)
 '*	更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
 '*                  : Rev 20.3.2   No.34 店舗価格、本部価格の表示の改修（s-1014） by 藤本
 '************************************************************************
 	
 	afGetColumnMotoList = False
-	
-	Dim xHonbuTankaItemList: xHonbuTankaItemList = "'仕入単価','仕入金額','仕入税抜単価','仕入単価消費税'"
 	
 	'SQL文
 	xStr = "SELECT"
@@ -1725,13 +1723,20 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName)
 	xStr = xStr & ",(CASE sys.columns.system_type_id WHEN 60 THEN 0 WHEN 108 THEN 0 ELSE 1 END) AS 項目型" '型情報詳細はsys.types参照
 	xStr = xStr & ",sys.columns.column_id"
 	xStr = xStr & ",M_DL項目設定.項目型 AS ﾌｫｰﾏｯﾄ対象"
-	xStr = xStr & ",CASE WHEN sys.columns.name IN (" & xHonbuTankaItemList & ") THEN 1 ELSE 0 END AS 本部単価項目ﾌﾗｸﾞ "
+	xStr = xStr & ",CASE WHEN ISNULL(本部単価項目リスト.対象View項目名,'') <> '' THEN 1 ELSE 0 END AS 本部単価項目ﾌﾗｸﾞ "
 	xStr = xStr & " FROM sys.columns"
 	xStr = xStr & " LEFT JOIN sys.objects"
 	xStr = xStr & " ON sys.objects.object_id = sys.columns.object_id"
 	xStr = xStr & " LEFT JOIN M_DL項目設定"
 	xStr = xStr & " ON M_DL項目設定.ﾃｰﾌﾞﾙ名 = sys.objects.name"
 	xStr = xStr & " AND M_DL項目設定.項目名 = sys.columns.name"
+	xStr = xStr & " LEFT JOIN ( "
+	xStr = xStr & "   SELECT DISTINCT "
+	xStr = xStr & "     対象View項目名 "
+	xStr = xStr & "   FROM M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ詳細 WITH (NOLOCK) "
+	xStr = xStr & "   WHERE 本部単価項目ﾌﾗｸﾞ = 1 "
+	xStr = xStr & " ) 本部単価項目リスト "
+	xStr = xStr & " ON 本部単価項目リスト.対象View項目名 = sys.columns.name "
 	xStr = xStr & " WHERE sys.objects.name = '" & vViewName & "'"
 	xStr = xStr & " AND sys.columns.name <> 'SESSIONID'"
 	xStr = xStr & " AND sys.columns.name <> '作成日時'"
@@ -1743,7 +1748,7 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName)
 	End If
 	If apstrLogonComType = CON_TENPO Then	
 		'店舗ログインの場合は本部単価項目を表示しない
-		xStr = xStr & " AND sys.columns.name NOT IN (" & xHonbuTankaItemList & ") "
+		xStr = xStr & " AND ISNULL(本部単価項目リスト.対象View項目名,'') = '' "
 	End If
 	xStr = xStr & " ORDER BY 固定値区分 DESC, column_id"
 	Call asOutputDebugModeSqlLogTxt("afGetColumnMotoList(default_Control.asp)", xStr)

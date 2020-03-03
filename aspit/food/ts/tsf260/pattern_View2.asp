@@ -38,6 +38,7 @@ Dim xDetailIsSummary	'[WM_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ詳細].[集計対象]
 Dim xDetailFormatTarget	'[WM_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ詳細].[ﾌｫｰﾏｯﾄ対象]
 Dim xDetailHonbuTankaFlg '[WM_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ詳細].[本部単価項目ﾌﾗｸﾞ]
 Dim xCellBackColorClass  '[本部単価項目ﾌﾗｸﾞ]="1"の場合に適用される背景色黄色のcssクラス
+Dim xFlgHonbuTankaItemExist '[本部単価項目ﾌﾗｸﾞ]="1"の項目の存在有無を示すフラグ
 Dim xIdx
 	If Request("hidBackFlg") = "1" Then
 		xDLPatternName		 = Request("txtDLPatternName")
@@ -62,6 +63,14 @@ Dim xIdx
 		Call asMake_MessageHtml(apstrMessage)
 		Exit Sub
 	End If
+
+	'[本部単価項目ﾌﾗｸﾞ]="1"の項目が存在する場合は指定メッセージを表示したいため、予めフラグを準備しておく。
+	xFlgHonbuTankaItemExist = False
+	For xIdx = 0 to UBound(apColumnMotoListTbl, 2)
+		If apColumnMotoListTbl(5, xIdx) = "1" Then
+			xFlgHonbuTankaItemExist = True
+		End If
+	Next
 %>
 <form action="default.asp" method="post" name="frmMain" onsubmit="return false">
 	<div class="div_sub_title clearfix">
@@ -91,7 +100,7 @@ Dim xIdx
 		
 		<img src="<% = G_CON_IMG_BTN_SUB_GO_DETAIL %>" alt="詳細設定" class="img_button right" style="margin:5px;" onclick="asjGoDetail();" />
 	</div>
-	<% If True Then 'TODO: 条件句には「本部項目が１つ以上含まれている場合」が入る %>
+	<% If xFlgHonbuTankaItemExist Then %>
 		<div class="message-for-honbu-tanka-item">
 			※背景色が黄色の項目は本部のみ閲覧可能な項目です。当項目を含むパターンは店舗には表示されません。
 		</div>
