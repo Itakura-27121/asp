@@ -4283,7 +4283,8 @@ $(function () {
         $(".numberArea").show();
         //$(".txtHatchuryoSelected").removeClass("txtHatchuryoSelected");
         // “ú•t‚ğ‰Šú‘I‘ğ
-        if ($("#idSelectedDayIndex").val() != undefined) {
+        var xSelectValue = $("#idSelectedDayIndex").val()
+        if (xSelectValue != undefined && xSelectValue != '') {
             $(".clsDatePart").eq($("#idSelectedDayIndex").val()).click();
         }
         
