@@ -959,6 +959,7 @@ Function afDeleteInsertWorkData_Jyoken(vstrDLPattern, vstrDLFileName, vintArchiv
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'*                  : Rev 20.3.2   No.34 店舗価格、本部価格の表示の改修（s-1014） by 藤本
 '************************************************************************
 Dim xRecCnt
 	
@@ -1000,6 +1001,7 @@ On Error Resume Next
 	xStr = xStr & ",[DLﾊﾟﾀｰﾝCD]"
 	xStr = xStr & ",[DLﾌｧｲﾙ名]"
 	xStr = xStr & ",[圧縮形式]"
+	xStr = xStr & ",[WkComType]"
 	xStr = xStr & ")"
 	xStr = xStr & " VALUES "
 	xStr = xStr & "('" & apstrSessionId & "'"
@@ -1018,6 +1020,7 @@ On Error Resume Next
 	xStr = xStr & "," & vstrDLPattern
 	xStr = xStr & ",'" & vstrDLFileName & "'"
 	xStr = xStr & "," & vintArchiveType
+	xStr = xStr & "," & apstrLogonComType
 	xStr = xStr & ")"
 	Call asOutputDebugModeSqlLogTxt("afDeleteInsertWorkData_Jyoken(default_Control.asp)", xStr)
 	
@@ -1061,7 +1064,6 @@ On Error Resume Next
 	xStr = xStr & ",[処理率]"
 	xStr = xStr & ",[ﾌｧｲﾙ名]"
 	xStr = xStr & ",[保存先ﾊﾟｽ]"
-	xStr = xStr & ",[作業ユーザ利用者区分]"
 	xStr = xStr & ")"
 	xStr = xStr & " VALUES "
 	xStr = xStr & "('" & apstrSessionId & "'"
@@ -1069,7 +1071,6 @@ On Error Resume Next
 	xStr = xStr & ",0"
 	xStr = xStr & ",NULL"
 	xStr = xStr & ",NULL"
-	xStr = xStr & "," & apstrLogonComType
 	xStr = xStr & ")"
 	Call asOutputDebugModeSqlLogTxt("afInsertWTShoriJyokyo2(default_Control.asp)", xStr)
 	
