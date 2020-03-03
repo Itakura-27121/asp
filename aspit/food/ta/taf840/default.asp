@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!--Revision 19.10.29 default.asp -->
+<!--Revision 20.1.20 default.asp -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -48,6 +48,7 @@
 '*                  : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
 '*                  : Rev 14.10.21 includeファイルの変更  by 末永
 '*                  : Rev 19.10.29 No.19_035  ios12,android9対応(s-978)  by 川浪
+'*                  : Rev 20.1.20  No.19_035 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 
 	Response.Charset = "Shift_JIS"
