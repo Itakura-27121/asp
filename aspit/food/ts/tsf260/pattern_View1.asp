@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*	機能概要		: 入荷予定・実績ダウンロード：入荷予定・実績パターン設定HTML(パターン選択画面)
 '*	備考			: 
 '*	更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'*                  : Rev 20.3.2   No.34 店舗価格、本部価格の表示の改修（s-1014） by 藤本
 '************************************************************************
 
 Sub asCreatePatternHtml_1()
@@ -15,6 +16,7 @@ Sub asCreatePatternHtml_1()
 '*	引数			: なし
 '*	備考			:
 '*	更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'*                  : Rev 20.3.2   No.34 店舗価格、本部価格の表示の改修（s-1014） by 藤本
 '************************************************************************
 Dim xEditClasses
 Dim xCopyClasses
@@ -54,6 +56,8 @@ Dim xIdx2
 		</tr>
 <%
 	If apPatternListCnt > 0 Then
+		Dim xFlg_BasePatternLabelDisplay: xFlg_BasePatternLabelDisplay = False
+
 		For xIdx = 0 To UBound(apPatternListTbl, 2)
 			If CInt(apPatternListTbl(0, xIdx)) = 1 Then
 				xEditClasses = "img_button"
@@ -61,6 +65,16 @@ Dim xIdx2
 			Else
 				xEditClasses = "img_button img_hidden"
 				xCopyClasses = "img_button"
+			End If
+
+			'企業CDが"0"のデータの上に指定ラベル行を出す
+			If apPatternListTbl(2, xIdx) = "0" And xFlg_BasePatternLabelDisplay = False Then
+				xFlg_BasePatternLabelDisplay = True
+				%>
+				<tr>
+					<td colspan="2" class="cell_field2">ASPIT基本パターン</td>
+				</tr>
+				<%
 			End If
 %>
 		<tr>
