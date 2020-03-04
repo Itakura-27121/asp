@@ -825,7 +825,7 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
         xSql = xSql & "         SELECT "
         xSql = xSql & "             Šé‹ÆCD,d“üæCD, "
         xSql = xSql & "             SUM(CASE WHEN “`•[‹æ•ª <> 2 THEN ("& xItem_DenpyoKingaku &") ELSE 0 END ) AS ”ƒŠ|‹àŠz "
-        xSql = xSql & "             ,SUM(CASE WHEN “`•[‹æ•ª <> 2 THEN ISNULL(" & xKingakuExcludeTaxColumnName & ", 0) ELSE 0 END ) AS ”ƒŠ|Å”²‹àŠz "
+        xSql = xSql & "             ,SUM(ISNULL(" & xKingakuExcludeTaxColumnName & ", 0) AS ”ƒŠ|Å”²‹àŠz "
         xSql = xSql & "             ,SUM(CASE WHEN “`•[‹æ•ª <> 2 THEN ISNULL(" & xTaxColumnName & ", 0) ELSE 0 END ) AS ”ƒŠ|Á”ïÅ "
         xSql = xSql & "             ,SUM(CASE WHEN “`•[‹æ•ª = 2 THEN ISNULL(" & xTaxColumnName & ", 0) ELSE 0 END ) AS ’²®Á”ïÅŠz "
         xSql = xSql & "         FROM VS_d“ü“`•[HF WITH(NOLOCK) "
