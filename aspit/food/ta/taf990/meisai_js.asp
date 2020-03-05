@@ -329,10 +329,9 @@ function afStrCheck(vObject,vKeta){
 function afTourokuChk(){
 	
     //記入者名チェック
-    var $idselKinyushamei = $("#idselKinyushamei")
-    if ($idselKinyushamei.val() == 0){
+    if (document.frmMeisai.selKinyushamei.value == 0){
         alert('記入者名を選択してください');
-        $idselKinyushamei.focus();
+        document.frmMeisai.selKinyushamei.focus();
         return false;
     }
 
