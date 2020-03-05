@@ -2601,6 +2601,7 @@ Function afInsertWorkFromInterWork()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : 発注日≠""であるレコードのみを登録する
 '*  更新履歴    : Rev 16.4.6   No.16_013 本部発注入力 新受発注対応 新規作成 by 吉村
+'*              : Rev 20.3.5   No.87 小数発注制御の改修（s-1043） By 西野
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -2679,7 +2680,7 @@ Function afInsertWorkFromInterWork()
         xSql = xSql & ",0 AS [検索時発注量]"
         xSql = xSql & ",0 AS [発注量]"
         xSql = xSql & ",店舗使用食材.発注量制限数"
-        xSql = xSql & ",CASE WHEN [M_発注ｺﾝﾄﾛｰﾙ].[発注入力制限機能] = 1 AND 店舗使用食材.半製品区分 = 0"
+        xSql = xSql & ",CASE WHEN 店舗使用食材.半製品区分 = 0"
         xSql = xSql & " THEN 店舗使用食材.小数発注"
         xSql = xSql & " ELSE 1"
         xSql = xSql & " END AS [小数発注]"
