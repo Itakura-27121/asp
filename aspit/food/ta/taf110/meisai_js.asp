@@ -62,16 +62,8 @@ Sub asMeisaiJavaScript()
             if (!(document.frmMeisai && document.frmMeisai.txtSouuri)) {
                 return;
             }
-            var xOption;
-            var xMaxTop = $("body").innerHeight() - 700;
             var xCreateOption = function(vKey, vLength, vName) {
-                var xOption = {"fieldId": "txt" + vKey, "intlength":vLength, "formatComma":true, "name":vName, "validate":afFuncValidate(vKey), "AllowNegative":"false" };
-                if (cfEqDeviceType(G_CON_DEVICE_TABLET)) {
-                    <%'タブレットの場合、中央に来ないのでTopを指定する'%>
-                    var xTop = document.getElementById("lbl" + vKey).getBoundingClientRect().top;
-                    xOption["top"] = (xTop < xMaxTop) ? xTop : xMaxTop;
-                }
-                return xOption
+                return {"fieldId": "txt" + vKey, "intlength":vLength, "formatComma":true, "name":vName, "validate":afFuncValidate(vKey), "AllowNegative":"false" };
             };
             <%'数値入力用オブジェクト取得'%>
             apInputNumber = new InputNumber();
