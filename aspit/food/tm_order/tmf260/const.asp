@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 13.09.11 新規作成 by 原田
 '*              : Rev 16.2.22 No.15_015 食材ステータス管理 画面遷移制御追加 by 末永
 '*              : Rev 16.11.24 No.16_062 オーダーブックマスタ画面での店舗別取扱終了食材の確認 by 力久
+'*              : Rev 20.3.4   【保守対応】No.111 オーダーブックで複数指定をするとエラーになる(help-5316) by 吉村み
 '************************************************************************
 
 '【コマンド表示フラグ】
@@ -197,7 +198,7 @@ Const P_CON_START_MODE_SENNI_TMFK20     = 3     '画面遷移(tmfk20からの遷移時)
 
 '【数値設定】
 'Ajaxタイムアウト(msec)
-Const P_CON_AJAX_TIMEOUT = 150000
+Const P_CON_AJAX_TIMEOUT = 300000
 '表示件数初期値
 Const P_CON_MAX_COUNT_DEFAULT = 15
 '表示順初期値

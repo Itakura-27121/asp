@@ -77,6 +77,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 15.2.23  取扱食材の絞込み条件に取扱終了日（在庫）を追加 by 酒匂
 '*              : Rev 16.11.24 No.16_062 オーダーブックマスタ画面での店舗別取扱終了食材の確認 by 力久
 '*              : Rev.17.12.4  No.17_078 食材検索クエリの参照先テーブル変更 by 矢俣
+'*              : Rev 20.3.4   【保守対応】No.111 オーダーブックで複数指定をするとエラーになる(help-5316) by 吉村み
 '************************************************************************
 
     '■変数宣言
@@ -615,6 +616,7 @@ Function afCreateWkData()
 '*              : Rev 15.2.23  取扱食材の絞込み条件に取扱終了日（在庫）を追加 by 酒匂
 '*              : Rev 16.11.24 No.16_062 オーダーブックマスタ画面での店舗別取扱終了食材の確認 by 力久
 '*              : Rev.17.12.4  No.17_078 食材検索クエリの参照先テーブル変更 by 矢俣
+'*              : Rev 20.3.4   【保守対応】No.111 オーダーブックで複数指定をするとエラーになる(help-5316) by 吉村み
 '************************************************************************
 Dim xSql
 Dim xParameterList
@@ -1555,6 +1557,9 @@ Dim xIdx
         xSql = xSql & " ) "
     End If
     
+    'タイムアウト時間を180に変更
+    xParameterList.CommandTimeout = 180
+
     'INSERT実行
     If Not (cfExecSql_Param(xSql, xParameterList, xRecCnt, "afCreateWkData(meisai_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)) Then
         Set xParameterList = Nothing

@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
- <!-- Rev 20.1.20 default.asp -->
+ <!-- Rev 20.3.4 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -26,6 +26,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.5.31  y•ÛŽç‘Î‰žzŒë‹L’ù³ by tamura
 '*              : Rev 19.10.25 No.19_035  ios12,android9‘Î‰ž(s-978) by ogawa
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9‘Î‰ž‚Ì‚½‚ß‚Ì‰üCis-1031j by ì‘º
+'*              : Rev 20.3.4   y•ÛŽç‘Î‰žzNo.111 ƒI[ƒ_[ƒuƒbƒN‚Å•¡”Žw’è‚ð‚·‚é‚ÆƒGƒ‰[‚É‚È‚é(help-5316) by ‹g‘º‚Ý
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../../../food/common_t/include_core.asp"-->
