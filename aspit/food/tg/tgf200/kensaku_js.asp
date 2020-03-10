@@ -16,6 +16,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.4.17  【保守対応】他ユーザ検索実行時のアラート非表示対応(help-3927) by 末永
 '*              : Rev 19.9.10 No.19_018  月末棚卸を行う際の未来日チェックに関する改修の件(s-958) by 田中(瑞)
 '*              : Rev 19.11.19 No.19_035  ios12,android9対応(s-978) by 川浪
+'*              : Rev 20.3.10  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************
 
 
@@ -1770,6 +1771,7 @@ function asShowDescription(vObj, vKeyId) {
 '*              : vIsSecond : 二段目のレイヤの場合true
 '*  備考        : スマホ版対応用
 '*  更新履歴    : Rev 19.11.19 No.19_035  ios12,android9対応(s-978) by 川浪
+'*              : Rev 20.3.10  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '************************************************************************/
 %>
 function asShowDescriptionSub(vObj, vKeyId, vIsSecond) {
@@ -1855,10 +1857,8 @@ function asShowDescriptionSub_Show(vObj, vId, vIsSecond) {
     var xWidth = $divDescription.width();
     var xHeight = $divDescription.height();
     if (isFinite(xWidth) && isFinite(xHeight)) {
-        $divDescription.css("top", "100%");
-        $divDescription.css("left", "50%");
-        $divDescription.css("margin-left", ($(jPosition).scrollLeft() - (xWidth / 2)) + "px");
-        $divDescription.css("margin-top", ($(jPosition).scrollTop() - (xHeight / 2)) + "px");
+        $divDescription.css("top", "160px");
+        $divDescription.css("left", "0");
     } else {
         var xLeftMinLimit = ($(window).scrollLeft() + 20);
         var xLeftMaxLimit = ($(window).scrollLeft() + $(window).width() - 20 - $divDescription.attr("offsetWidth"));
