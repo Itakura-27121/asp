@@ -3,10 +3,10 @@
     <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="•Â‚¶‚é" title="•Â‚¶‚é" class="img_button img_right PopupCloser">
     <div class="divTitleBox1">
         <div class="divTitleBox2">
-            <div class="divTitleBox3">u’²®Á”ïÅŠzv‚Ìà–¾</div>
+            <div class="divTitleBox3">u’²®Á”ïÅ‹àŠzv‚Ìà–¾</div>
         </div>
     </div>
     <div class="divDescriptionFrame" style="width:400px;margin-top: 10px;">
-    	”ƒŠ|’÷‚É‚æ‚èì¬‚³‚ê‚½’²®“`•[‚ÌÁ”ïÅŠz‚Å‚·B<br>
+    	”ƒŠ|’÷‚É‚æ‚èì¬‚³‚ê‚½’²®“`•[‚ÌÁ”ïÅ‹àŠz‚Å‚·B<br>
     </div>
 </div>
