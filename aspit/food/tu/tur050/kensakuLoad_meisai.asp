@@ -468,7 +468,7 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
         xSql = xSql & ",[”„Š|Á”ïÅ]"
         xSql = xSql & ",[”ƒŠ|Á”ïÅ]"
         xSql = xSql & ",[·ˆÙÁ”ïÅ]"
-        xSql = xSql & ",[’²®Á”ïÅŠz]"
+        xSql = xSql & ",[’²®Á”ïÅ‹àŠz]"
         xSql = xSql & ",[o—Í‹æ•ª]"
         xSql = xSql & ") "
         xSql = xSql & "SELECT"
@@ -560,7 +560,7 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
             xSql = xSql & ", ISNULL([”„Š|Á”ïÅ], 0)"
             xSql = xSql & ", ISNULL([”ƒŠ|Á”ïÅ], 0)"
             xSql = xSql & ", ISNULL([”„Š|Á”ïÅ], 0) - ISNULL([”ƒŠ|Á”ïÅ], 0) AS [·ˆÙÁ”ïÅ]"
-            xSql = xSql & ", ISNULL([’²®Á”ïÅŠz],0) "           
+            xSql = xSql & ", ISNULL([’²®Á”ïÅ‹àŠz],0) "           
         End If
     
         xSql = xSql & ",CASE WHEN ? <= ”ƒŠ|’÷”NŒ“ú THEN "
@@ -827,7 +827,7 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
         xSql = xSql & "             SUM(CASE WHEN “`•[‹æ•ª <> 2 THEN ("& xItem_DenpyoKingaku &") ELSE 0 END ) AS ”ƒŠ|‹àŠz "
         xSql = xSql & "             ,SUM(ISNULL(" & xKingakuExcludeTaxColumnName & ", 0)) AS ”ƒŠ|Å”²‹àŠz "
         xSql = xSql & "             ,SUM(CASE WHEN “`•[‹æ•ª <> 2 THEN ISNULL(" & xTaxColumnName & ", 0) ELSE 0 END ) AS ”ƒŠ|Á”ïÅ "
-        xSql = xSql & "             ,SUM(CASE WHEN “`•[‹æ•ª = 2 THEN ISNULL(" & xTaxColumnName & ", 0) ELSE 0 END ) AS ’²®Á”ïÅŠz "
+        xSql = xSql & "             ,SUM(CASE WHEN “`•[‹æ•ª = 2 THEN ISNULL(" & xTaxColumnName & ", 0) ELSE 0 END ) AS ’²®Á”ïÅ‹àŠz "
         xSql = xSql & "         FROM VS_d“ü“`•[HF WITH(NOLOCK) "
         xSql = xSql & "         WHERE Šé‹ÆCD = ? "
         xSql = xSql & "         AND d“üæCD = ? "
@@ -1367,7 +1367,7 @@ Function afGetWorkDataList()
     xSql = xSql & ",[”„Š|Á”ïÅ]"       '13
     xSql = xSql & ",[”ƒŠ|Á”ïÅ]"       '14
     xSql = xSql & ",[·ˆÙÁ”ïÅ]"       '15
-    xSql = xSql & ",[’²®Á”ïÅŠz]"     '16
+    xSql = xSql & ",[’²®Á”ïÅ‹àŠz]"     '16
     xSql = xSql & " FROM [WU_”„Š|¿‹ˆê——] WITH(NOLOCK)"
     xSql = xSql & " WHERE [SESSIONID] = ?"
     xSql = xSql & " AND [ì¬“ú] = ?"
@@ -1800,7 +1800,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader()
         </td>
         <td class="cell_header cell_center" width="*" nowrap>
             <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TUR050_TyouseiShouhizei')">
-                ’²®Á”ïÅŠz
+                ’²®Á”ïÅ‹àŠz
             </span>
         </td>
         <td class="cell_header cell_center" width="*" nowrap>
@@ -1831,7 +1831,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader()
         </td>
         <td class="cell_header cell_center" width="*" nowrap>
             <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TUR050_TyouseiShouhizei')">
-                ’²®Á”ïÅŠz
+                ’²®Á”ïÅ‹àŠz
             </span>
         </td>
         <td class="cell_header cell_center" width="*" nowrap>
@@ -1891,7 +1891,7 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
     Const IDX_URIKAKE_TAX           = 13'”„Š|Á”ïÅ
     Const IDX_KAIKAKE_TAX           = 14'”ƒŠ|Á”ïÅ
     Const IDX_SAI_TAX               = 15'·ˆÙÁ”ïÅ
-    Const IDX_TYOUSEI_TAX           = 16'’²®Á”ïÅŠz
+    Const IDX_TYOUSEI_TAX           = 16'’²®Á”ïÅ‹àŠz
     Dim xKubunNm
     Dim xKaikakejime
     Dim xDivName
@@ -1959,7 +1959,7 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
         <td class="cell_field cell_right" nowrap>
             <% cwStr(cfFormatCommaNumber(apMeisaiDBResult.RecordTbl(IDX_KAIKAKE_KINGAKU, vIdx), 0))%>
         </td>
-        <!--’²®Á”ïÅŠz-->
+        <!--’²®Á”ïÅ‹àŠz-->
         <td class="cell_field cell_right" nowrap>
             <% cwStr(cfFormatCommaNumber(apMeisaiDBResult.RecordTbl(IDX_TYOUSEI_TAX, vIdx), 0))%>
         </td>
@@ -1995,7 +1995,7 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
             <% cwStr(cfFormatCommaNumber(apMeisaiDBResult.RecordTbl(IDX_KAIKAKE_TAX, vIdx), 0))%>
 
         </td>
-        <!--’²®Á”ïÅŠz-->
+        <!--’²®Á”ïÅ‹àŠz-->
         <td class="cell_field cell_right" nowrap>
             <% cwStr(cfFormatCommaNumber(apMeisaiDBResult.RecordTbl(IDX_TYOUSEI_TAX, vIdx), 0))%>
         </td>
