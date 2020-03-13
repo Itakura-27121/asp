@@ -1,4 +1,4 @@
-<!-- Rev 12.10.22 noframe.asp-->
+<!-- Rev 20.3.13 noframe.asp-->
 
 <%
 '************************************************************************
@@ -51,13 +51,14 @@ Sub asCreateHTML()
 '*  更新履歴	: 2011/04/26 Ver 001 版数を001とする by 鈴木
 '*  更新履歴	: Rev 12.10.22 Android4対応 by 田坂
 '*				: Rev 12.11.06 新iOS対応 by 高木
+'*              : Rev 20.3.13  No.118 縦に長いスマホ画面で各ポータル画面で余白が出来てしまう(help-5385) by 川村
 '************************************************************************
 Dim xHeight
 	
 	'-- メニュー別ポータル画面表示部のheight制御
 	If cfEqDeviceType(G_CON_DEVICE_IPHONE) Then
 		'-- iPhone
-		xHeight = "auto"
+		xHeight = "calc(100% - 340px)" //残りのdivの高さ分上に
 	Else
 		'-- Android携帯
 		xHeight = "100%"
@@ -114,7 +115,7 @@ Call asHeaderJavascript_ForSmartPhone()
 	</iframe>
 	
 	<%'下部メニューボタン表示部%>
-	<div id="idMenuButton2Wrapper" class="MenuButtonArea">
+	<div id="idMenuButton2Wrapper" class="MenuButtonArea" style="position: fixed; bottom: 0">
 		<%Call asHeaderHtml_ForSmartPhone()%>
 	</div>
 	
