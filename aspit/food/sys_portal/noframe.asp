@@ -115,7 +115,7 @@ Call asHeaderJavascript_ForSmartPhone()
 	</iframe>
 	
 	<%'下部メニューボタン表示部%>
-	<div id="idMenuButton2Wrapper" class="MenuButtonArea" style="position: fixed; bottom: 0">
+	<div id="idMenuButton2Wrapper" class="MenuButtonArea">
 		<%Call asHeaderHtml_ForSmartPhone()%>
 	</div>
 	
