@@ -18,6 +18,7 @@
 '*	            : Rev 15.11.13   No15-053 勤怠強制更新 by 力久
 '*	            : Rev 17.8.17   No17-043 エラーデータ検索時の対象期間項目修正 by 松尾
 '*	            : Rev 18.6.25   No.18_036  勤怠入力検索条件に従業員区分追加(s-861) by 石川
+'*	            : Rev 20.3.23  【保守対応】No.120 勤怠の確認処理をしているが勤怠入力ができてしまう(help-5398) by 吉村み
 '************************************************************************
 %>
 
@@ -1782,6 +1783,7 @@ Function afInsertErrorData(ByVal vKihonM(), ByVal vIndex, ByVal vFcflg, ByRef rC
 '*              : Rev 17.4.24  No.17_011 【タイムアウト・内部エラー改善②】エラー改善を実施 by 吉村
 '*              : Rev 17.8.17  No.17_043 エラーデータの絞り込み条件に日付Fromを追加 by 松尾
 '*	            : Rev 18.6.25   No.18_036  勤怠入力検索条件に従業員区分追加(s-861) by 石川
+'*	            : Rev 20.3.23  【保守対応】No.120 勤怠の確認処理をしているが勤怠入力ができてしまう(help-5398) by 吉村み
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -2285,7 +2287,7 @@ Function afInsertErrorData(ByVal vKihonM(), ByVal vIndex, ByVal vFcflg, ByRef rC
     xSql = xSql & "       )店舗確認済 "
     xSql = xSql & "    ON 店舗確認済.企業CD = [WB_勤怠ﾃﾞｰﾀ更新F].[企業CD]"
     xSql = xSql & "   AND 店舗確認済.店舗CD = [WB_勤怠ﾃﾞｰﾀ更新F].[店舗CD]"
-    xSql = xSql & "   AND (CASE WHEN [WB_勤怠ﾃﾞｰﾀ更新F].[社員区分] = 0 THEN 店舗確認済.確認用年月日 ELSE 店舗確認済.確認用年月日PA END) > [WB_勤怠ﾃﾞｰﾀ更新F].[年月日] "
+    xSql = xSql & "   AND (CASE WHEN [WB_勤怠ﾃﾞｰﾀ更新F].[社員区分] = 0 THEN 店舗確認済.確認用年月日 ELSE 店舗確認済.確認用年月日PA END) >= [WB_勤怠ﾃﾞｰﾀ更新F].[年月日] "
     xSql = xSql & "   AND (CASE WHEN [WB_勤怠ﾃﾞｰﾀ更新F].[社員区分] = 0 THEN 店舗確認済.確認日時 ELSE 店舗確認済.確認日時PA END) IS NOT NULL  "
     '==WHERE句================================================================
     xSql = xSql & " WHERE [WB_勤怠ﾃﾞｰﾀ更新F].[SESSIONID] = ?"
