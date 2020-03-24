@@ -949,7 +949,7 @@ Function afInsertWork_MeisaiSearch()
 	    xSql = xSql & "      * CASE WHEN [S_⌠Э▐o┴в≈\▓Х⌠`∙[MF].[■╜▓█░■≈й] <> 0 "
 	    xSql = xSql & "             THEN [S_⌠Э▐o┴в≈\▓Х⌠`∙[MF].[■╜▓█░■≈й] "
 	    xSql = xSql & "             ELSE [S_⌠Э▐o┴в≈\▓Х⌠`∙[MF].[▐o┴в░■≈й] END ) AS ▌С▓█≈\▓Х░■≈й"
-	    xSql = xSql & " ,SUM(CASE [S_⌠Э▐o┴в≈\▓Х⌠`∙[HF].[⌠`∙[▀Ф∙╙] WHEN 1 THEN -1 ELSE 1 END * [S_⌠Э▐o┴в≈\▓Х⌠`∙[MF].[▌d⌠Э▀Ю┼z]) AS ▌С▓█≈\▓Х▀Ю┼z"
+	    xSql = xSql & " ,SUM(CASE [S_⌠Э▐o┴в≈\▓Х⌠`∙[HF].[⌠`∙[▀Ф∙╙] WHEN 1 THEN -1 ELSE 1 END * [S_⌠Э▐o┴в≈\▓Х⌠`∙[MF].[⌠X∙э▌d⌠Э▀Ю┼z]) AS ▌С▓█≈\▓Х▀Ю┼z"
         If apblnDownloadFlg Then
 		    xSql = xSql & " ,[S_⌠Э▐o┴в≈\▓Х⌠`∙[╩лчMF].[■╜▓█▐▒▄⌠■[∙i▐▒■т█├] "
 		    xSql = xSql & " ,[S_⌠Э▐o┴в≈\▓Х⌠`∙[╩лчMF].[▌ю▌{⌠З] "
