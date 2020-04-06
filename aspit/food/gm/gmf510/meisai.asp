@@ -1052,7 +1052,7 @@ Dim aplngCnt
 
 	afChkFile = false
 	
-	xstr = "select ˆ—Ì×¸Ş from WM_CSVÀŞ³İÛ°ÄŞ where SESSIONID = '" & agstrSessionID & "' and ì¬“ú = '" & left(agstrKoushin,10) & " " & right(agstrKoushin,8) & "'
+	xstr = "select ˆ—Ì×¸Ş from WM_CSVÀŞ³İÛ°ÄŞ where SESSIONID = '" & agstrSessionID & "' and ì¬“ú = '" & left(agstrKoushin,10) & " " & right(agstrKoushin,8) & "'"
 	'ŒŸõƒf[ƒ^‚Ìæ“¾
 	select case cfMkArraySearchData(xStr,aplngCnt,apstrTemp,true)
 	case SQL_NG
