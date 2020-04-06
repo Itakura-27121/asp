@@ -645,12 +645,11 @@ Dim xDBResult
 	xstr = "insert into WM_CSVﾀﾞｳﾝﾛｰﾄﾞ " & _
 		   "(SESSIONID" & _
 		   ",作成日時" & _
-		   ",サーバー名" & _
 		   ",SQL文" & _
 		   ",企業CD" & _
 		   ",処理ﾌﾗｸﾞ" & _
 		   ",ﾃｰﾌﾞﾙ名称" & _
-		   ",選択項目) values ('" & agstrSessionID & "','" & agstrKoushin & "','" & cfGetServerName() & "','" & apstrSQL & "'," & aglngKigyoCd & ",0,'" & agstrFileNm & "','" & apstrKoumoku & "')"
+		   ",選択項目) values ('" & agstrSessionID & "','" & agstrKoushin & "','" & apstrSQL & "'," & aglngKigyoCd & ",0,'" & agstrFileNm & "','" & apstrKoumoku & "')"
     
     'SQL実行
     If Not cfExecSql(xstr) Then
@@ -929,7 +928,6 @@ Dim apstrCommand
 	
 	apstrCommand = right("00000000000000000000" & session.SessionID,20)                 'セッションID
 	apstrCommand = apstrCommand & agstrKoushin                                          '更新日付
-	apstrCommand = apstrCommand & right("                    " & cfGetServerName(),20)  'サーバー名
 	
 	Set wshShell = Server.CreateObject("WScript.Shell")
 	wshShell.Run SERVER_EXEPATH & "gmf510.exe " & apstrCommand & ASPIT_TYPE		
@@ -1054,7 +1052,7 @@ Dim aplngCnt
 
 	afChkFile = false
 	
-	xstr = "select 処理ﾌﾗｸﾞ from WM_CSVﾀﾞｳﾝﾛｰﾄﾞ where SESSIONID = '" & agstrSessionID & "' and 作成日時 = '" & left(agstrKoushin,10) & " " & right(agstrKoushin,8) & "' and サーバー名 = '" & cfGetServerName() & "'"
+	xstr = "select 処理ﾌﾗｸﾞ from WM_CSVﾀﾞｳﾝﾛｰﾄﾞ where SESSIONID = '" & agstrSessionID & "' and 作成日時 = '" & left(agstrKoushin,10) & " " & right(agstrKoushin,8) & "'
 	'検索データの取得
 	select case cfMkArraySearchData(xStr,aplngCnt,apstrTemp,true)
 	case SQL_NG
