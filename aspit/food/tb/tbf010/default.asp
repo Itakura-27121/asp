@@ -22,6 +22,7 @@ Response.Charset = "Shift_JIS"
 '*  		    : Rev 15.11.10 №15_053 勤怠強制更新対応 by 佐藤
 '*              : Rev 16.4.5  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
 '*  		    : Rev 18.9.26  No.18_049 タイムアウト・内部エラー改善(s-894) by 松尾み
+'*              : Rev 20.3.19  No.113  【保守】店舗部署設定マスタで登録した部署が勤怠入力の応援時画面にて表示されない不具合の改修の件 by 力久
 '************************************************************************
 %>
 <%'共通系INCLUDE'%>
@@ -41,8 +42,8 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../../../food/common_t/selectbox/tenpo/TenpoSearch_js.asp"-->				<%' 店舗検索レイヤー(JavaScript)%>
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/common.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/common_js.asp"-->
-<!--#INCLUDE FILE="../../../food/common_t/selectbox_param/busho/BushoSelect.asp"-->
-<!--#INCLUDE FILE="../../../food/common_t/selectbox_param/busho/BushoSelect_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_special/busho_tbf010/Busho_Tbf010_Select.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_special/busho_tbf010/Busho_Tbf010_Select_js.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/jugyoin/JugyoinSearch.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/jugyoin/JugyoinSearch_js.asp"-->
 

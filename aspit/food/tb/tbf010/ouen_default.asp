@@ -23,7 +23,8 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 15.9.8   №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*              : Rev 15.10.5  部署管理単位が１つ以上店舗単位管理の場合、従業員検索の部署セレクトが店舗連動するように修正 by 吉村
 '*  		    : Rev 15.11.10 №15_053 勤怠強制更新対応 by 佐藤
-'*              : Rev 16.4.5  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
+'*              : Rev 16.4.5   No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
+'*              : Rev 20.3.19  No.113  【保守】店舗部署設定マスタで登録した部署が勤怠入力の応援時画面にて表示されない不具合の改修の件 by 力久
 '************************************************************************
 Dim apintFcMode			'FCモード(0:通常、1:ｼﾞｰ企業本部、2:ｻﾞｰ企業本部、3:SVR)
 Dim apintTenpoKbn		'表示店舗区分(0:店舗、1:店舗+本部、2:店舗+配送、3:本部+配送、4:配送、9:全て)
@@ -226,14 +227,14 @@ Dim xDefaultDay
 	End If
 	
 	'部署リストの存在チェック
-	If Not cfIsExistBushoList_Param(apintFcMode, Session("wk_ComCd"), Session("LogonId"), apintTenpoKbn, apstrKitenDay, False) Then
+	If Not cfIsExistBushoList_Tbf010_Param(apintFcMode, Session("wk_ComCd"), Session("LogonId"), apintTenpoKbn, apstrKitenDay, False) Then
 		apstrMessage = Replace(MSG_INF005, "{0}", "部署")
 		Call cfCloseDatabase
 		Exit sub
 	End If
     
     '全ての店舗で部署管理単位が企業単位で管理か否かを求める
-    If Not cfIsOnlyKigyoBusho(apintFcMode, Session("wk_ComCd"), Session("LogonId"), apintTenpoKbn, apstrKitenDay, apblnDegugMode, apblnOnlyKigyoBusho) Then
+    If Not cfIsOnlyKigyoBusho_Tbf010(apintFcMode, Session("wk_ComCd"), Session("LogonId"), apintTenpoKbn, apstrKitenDay, apblnDegugMode, apblnOnlyKigyoBusho) Then
         apstrMessage = MSG_ERR001
         Call cfCloseDatabase
         Exit Sub
