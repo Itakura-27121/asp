@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 18.9.26 -->
+<!-- Rev 20.3.19 -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -22,6 +22,7 @@ Response.Charset = "Shift_JIS"
 '*  		    : Rev 15.11.10 №15_053 勤怠強制更新対応 by 佐藤
 '*              : Rev 16.4.5  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
 '*  		    : Rev 18.9.26  No.18_049 タイムアウト・内部エラー改善(s-894) by 松尾み
+'*              : Rev 20.3.19  No.113  店舗ログオン時応援先店舗に紐付く部署が表示されるようにする改修 by 力久
 '************************************************************************
 %>
 <%'共通系INCLUDE'%>
@@ -41,8 +42,8 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../../../food/common_t/selectbox/tenpo/TenpoSearch_js.asp"-->				<%' 店舗検索レイヤー(JavaScript)%>
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/common.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/common_js.asp"-->
-<!--#INCLUDE FILE="../../../food/common_t/selectbox_param/busho/BushoSelect.asp"-->
-<!--#INCLUDE FILE="../../../food/common_t/selectbox_param/busho/BushoSelect_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_special/busho_tbf010/Busho_Tbf010_Select.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_special/busho_tbf010/Busho_Tbf010_Select_js.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/jugyoin/JugyoinSearch.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/jugyoin/JugyoinSearch_js.asp"-->
 

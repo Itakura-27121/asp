@@ -15,8 +15,8 @@
 
 <!--#INCLUDE FILE="../../common_t/selectbox_param/common.asp"-->
 <!--#INCLUDE FILE="../../common_t/selectbox_param/common_js.asp"-->
-<!--#INCLUDE FILE="../../common_t/selectbox_param/busho/BushoSelect.asp"-->
-<!--#INCLUDE FILE="../../common_t/selectbox_param/busho/BushoSelect_js.asp"-->
+<!--#INCLUDE FILE="../../common_t/selectbox_special/busho_tbf010/Busho_Tbf010_Select.asp"-->
+<!--#INCLUDE FILE="../../common_t/selectbox_special/busho_tbf010/Busho_Tbf010_Select_js.asp"-->
 
 <%
 '************************************************************************
@@ -30,6 +30,7 @@
 '*                  : Rev 15.9.08  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*                  : Rev 15.10.7  №15_035 店舗ごとに部署作成・時間表記対応 部署セレクト連動対応 by 佐藤
 '*  		        : Rev 15.11.10 №15_053 勤怠強制更新対応 by 佐藤
+'*                  : Rev 20.3.19  No.113  店舗ログオン時応援先店舗に紐付く部署が表示されるようにする改修 by 力久
 '************************************************************************
 Dim apintFcMode			'FCモード(0:通常、1:ｼﾞｰ企業本部、2:ｻﾞｰ企業本部、3:SVR)
 Dim apintMode			'モード(0:新規作成,1:詳細表示)
