@@ -5330,7 +5330,7 @@ Function afInsertWorkTaxTypeCopyWith()
     xSql = xSql & "   企業CD = ?"
     Call xParameterList.AddNumeric(aplngKigyoCdCopyWith, 8, 0)      '企業CD（コピー元）, numeric(8, 0)
     xSql = xSql & "   AND POS種別 = ?"
-    Call xParameterList.AddNumeric(vPosType, 2, 0)      'POS種別, numeric(2, 0)
+    Call xParameterList.AddNumeric(aplngPosTypeCopyWith, 2, 0)      'POS種別, numeric(2, 0)
     xSql = xSql & "   AND ("
     xSql = xSql & "     店舗CD = ?"
     Call xParameterList.AddNumeric(aplngTenpoCdCopyWith, 4, 0)      '店舗CD（コピー元）, numeric(4, 0)
@@ -5344,7 +5344,7 @@ Function afInsertWorkTaxTypeCopyWith()
     xSql = xSql & "         AND 店舗CD = ?"
     Call xParameterList.AddNumeric(aplngTenpoCdCopyWith, 4, 0)      '店舗CD（コピー元）, numeric(4, 0)
     xSql = xSql & "         AND POS種別 = ?"
-    Call xParameterList.AddNumeric(vPosType, 2, 0)      'POS種別, numeric(2, 0)
+    Call xParameterList.AddNumeric(aplngPosTypeCopyWith, 2, 0)      'POS種別, numeric(2, 0)
     xSql = xSql & "       )"
     xSql = xSql & "     )"
     xSql = xSql & "   )"
