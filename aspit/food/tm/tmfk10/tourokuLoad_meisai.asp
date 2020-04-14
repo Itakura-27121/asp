@@ -21,6 +21,7 @@ Response.Clear()
 '*              : Rev 17.11.21 No.17_067 TEC_POS サーバ優先時の仕様変更(s-721) by 吉村み
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
 '*              : Rev 19.10.31 No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加 by 吉村み
+'*              : Rev 20.4.13  【保守】No.136 売上データ取込設定画面にてエラーが発生する件について by 松尾
 '************************************************************************
 
     Dim apstrMkdirPath      'mkdir を行った対象パス（実際に作ったときのみ設定）
@@ -5280,6 +5281,7 @@ Function afInsertWorkTaxTypeCopyWith()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 20.4.13  【保守】No.136 売上データ取込設定画面にてエラーが発生する件について by 松尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -5330,7 +5332,7 @@ Function afInsertWorkTaxTypeCopyWith()
     xSql = xSql & "   企業CD = ?"
     Call xParameterList.AddNumeric(aplngKigyoCdCopyWith, 8, 0)      '企業CD（コピー元）, numeric(8, 0)
     xSql = xSql & "   AND POS種別 = ?"
-    Call xParameterList.AddNumeric(vPosType, 2, 0)      'POS種別, numeric(2, 0)
+    Call xParameterList.AddNumeric(aplngPosTypeCopyWith, 2, 0)      'POS種別, numeric(2, 0)
     xSql = xSql & "   AND ("
     xSql = xSql & "     店舗CD = ?"
     Call xParameterList.AddNumeric(aplngTenpoCdCopyWith, 4, 0)      '店舗CD（コピー元）, numeric(4, 0)
@@ -5344,7 +5346,7 @@ Function afInsertWorkTaxTypeCopyWith()
     xSql = xSql & "         AND 店舗CD = ?"
     Call xParameterList.AddNumeric(aplngTenpoCdCopyWith, 4, 0)      '店舗CD（コピー元）, numeric(4, 0)
     xSql = xSql & "         AND POS種別 = ?"
-    Call xParameterList.AddNumeric(vPosType, 2, 0)      'POS種別, numeric(2, 0)
+    Call xParameterList.AddNumeric(aplngPosTypeCopyWith, 2, 0)      'POS種別, numeric(2, 0)
     xSql = xSql & "       )"
     xSql = xSql & "     )"
     xSql = xSql & "   )"
