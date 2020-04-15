@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*  XV—š—ğ@@: Rev 11.7.13 V‹Kì¬@by takaki
 '*              : Rev 19.9.4   No.18_051 ”„ãƒf[ƒ^æİ’èi”„ã‹æ•ªİ’èj‚É”„ã‹æ•ªuŒ»‹àv‚ğ€–Ú’Ç‰Á(s-893) by œA£
 '*              : Rev 19.10.29 No.19_035  ios12,android9‘Î‰(s-978)  by ì˜Q
+'*              : Rev 20.4.13  No.121 x•¥–¾×“ü—Í‚Ìx•¥“à–ó–¼Ì‚ªÁ‚¦‚é•s‹ï‡‚Ì‰üC‚ÌŒis-1056j by œA£
 '************************************************************************
 '¡’è”éŒ¾
 const P_CON_INDEX_START		= 3		'--- ÀÑÃŞ°Àæ“¾ŠJn²İÃŞ¯¸½
@@ -18,6 +19,7 @@ const P_CON_INDEX_END_S		= 21	'--- ÀÑÃŞ°Àæ“¾I—¹²İÃŞ¯¸½iA_“ú•Ê”„ãx•¥–¾×F
 const P_CON_INDEX_END_S1	= 42	'--- ÀÑÃŞ°Àæ“¾I—¹²İÃŞ¯¸½iA_“ú•Ê”„ãx•¥–¾×F2j
 
 const P_CON_INDEX_START_MST	= 2		'--- Ï½ÀÃŞ°Àæ“¾ŠJn²İÃŞ¯¸½
+const P_CON_INDEX_END_MST	= 20	'--- Ï½ÀÃŞ°Àæ“¾I—¹²İÃŞ¯¸½
 const P_CON_INDEX_CODE		= 0		'--- º°ÄŞ
 const P_CON_INDEX_KUBUN		= 1		'--- ‹æ•ª
 const P_CON_INDEX_FIELDNM	= 2		'--- €–Ú–¼
@@ -407,6 +409,7 @@ Function afGetDataMeisai()
 '*  ”õl@@@:
 '*  XV—š—ğ@: Rev 11.7.13 V‹Kì¬@by takaki
 '*            : Rev 19.9.4   No.18_051 ”„ãƒf[ƒ^æİ’èi”„ã‹æ•ªİ’èj‚É”„ã‹æ•ªuŒ»‹àv‚ğ€–Ú’Ç‰Á(s-893) by œA£
+'*            : Rev 20.4.13  No.121 x•¥–¾×“ü—Í‚Ìx•¥“à–ó–¼Ì‚ªÁ‚¦‚é•s‹ï‡‚Ì‰üC‚ÌŒis-1056j by œA£
 '************************************************************************
 Dim xSql
 Dim xIdx
@@ -649,7 +652,8 @@ Dim xvalTblCntMst2
 			apvalTblDataMeisaiMst(P_CON_INDEX_FIELDNM,xIdx2) = ""
 		end if
 			
-		if xIdx <= xEnd then
+        'Ï½À1QÆ
+		if xIdx <= P_CON_INDEX_END_MST then
 			'--- Ï½ÀÃŞ°À‚ª‘¶İ‚·‚éê‡
 			if xvalTblCntMst > 0 and xvalTblCntMst > xMstDataCnt then
 
@@ -683,9 +687,9 @@ Dim xvalTblCntMst2
 			elseif apintMst = 1 then
 				xMstDataFlg = 1	'--- Ï½ÀÃŞ°À‚È‚µ
 			end if
-		end if
-		
-		if xIdx >= xStart then
+
+        'Ï½À2QÆ
+        else
 			'--- Ï½ÀÃŞ°À‚ª‘¶İ‚·‚éê‡
 			if xvalTblCntMst2 > 0 and xvalTblCntMst2 > xMstDataCnt2 then
 
