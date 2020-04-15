@@ -18,6 +18,7 @@ const P_CON_INDEX_END_S		= 21	'--- ŽÀÑÃÞ°ÀŽæ“¾I—¹²ÝÃÞ¯¸½iA_“ú•Ê”„ãŽx•¥–¾×F
 const P_CON_INDEX_END_S1	= 42	'--- ŽÀÑÃÞ°ÀŽæ“¾I—¹²ÝÃÞ¯¸½iA_“ú•Ê”„ãŽx•¥–¾×F2j
 
 const P_CON_INDEX_START_MST	= 2		'--- Ï½ÀÃÞ°ÀŽæ“¾ŠJŽn²ÝÃÞ¯¸½
+const P_CON_INDEX_END_MST	= 20	'--- Ï½ÀÃÞ°ÀŽæ“¾I—¹²ÝÃÞ¯¸½
 const P_CON_INDEX_CODE		= 0		'--- º°ÄÞ
 const P_CON_INDEX_KUBUN		= 1		'--- ‹æ•ª
 const P_CON_INDEX_FIELDNM	= 2		'--- €–Ú–¼
@@ -649,7 +650,8 @@ Dim xvalTblCntMst2
 			apvalTblDataMeisaiMst(P_CON_INDEX_FIELDNM,xIdx2) = ""
 		end if
 			
-		if xIdx <= xEnd then
+        'Ï½À1ŽQÆŽž
+		if xIdx <= P_CON_INDEX_END_MST then
 			'--- Ï½ÀÃÞ°À‚ª‘¶Ý‚·‚éê‡
 			if xvalTblCntMst > 0 and xvalTblCntMst > xMstDataCnt then
 
@@ -683,9 +685,9 @@ Dim xvalTblCntMst2
 			elseif apintMst = 1 then
 				xMstDataFlg = 1	'--- Ï½ÀÃÞ°À‚È‚µ
 			end if
-		end if
-		
-		if xIdx >= xStart then
+
+        'Ï½À2ŽQÆŽž
+        else
 			'--- Ï½ÀÃÞ°À‚ª‘¶Ý‚·‚éê‡
 			if xvalTblCntMst2 > 0 and xvalTblCntMst2 > xMstDataCnt2 then
 
