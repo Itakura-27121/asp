@@ -10,6 +10,7 @@ Sub asCreateHtml_Kensaku()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
+'*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '************************************************************************
     Dim xIdx
 
@@ -34,6 +35,27 @@ Sub asCreateHtml_Kensaku()
             <% Next %>
             </select>
             件
+        </td>
+    </tr>
+    <tr>
+        <td class="cell_header" width="120px">
+            出力形式
+        </td>
+        <td class="cell_field" colspan="3">
+            <div class="left">
+                <label for="OutputMethod_<% cwStr(P_CON_OUTPUT_METHOD_TANPYO) %>">
+                    <input type="radio" name="OutputMethod"
+                     id="OutputMethod_<% cwStr(P_CON_OUTPUT_METHOD_TANPYO) %>"
+                     value="<% cwStr(P_CON_OUTPUT_METHOD_TANPYO) %>" checked
+                     />単票(6行明細)
+                </label>
+                <label for="OutputMethod_<% cwStr(P_CON_OUTPUT_METHOD_ICHIRAN) %>">
+                    <input type="radio" name="OutputMethod"
+                     id="OutputMethod_<% cwStr(P_CON_OUTPUT_METHOD_ICHIRAN) %>"
+                     value="<% cwStr(P_CON_OUTPUT_METHOD_ICHIRAN) %>"
+                     />一覧(6行明細×4伝票)
+                </label>
+            </div>
         </td>
     </tr>
     <tr>
@@ -173,6 +195,61 @@ Sub asCreateHtml_Kensaku()
 
 
             </div>
+        </td>
+    </tr>
+    <tr>
+        <td class="cell_header" width="120px">
+            表示条件
+        </td>
+        <td class="cell_field" colspan="3">
+            <label for="OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_SUBJECTS) %>">
+                <input type="checkbox" id="OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_SUBJECTS) %>" name="OutputCondition"
+                    value="<% cwStr(P_CON_OUTPUT_CONDITION_SUBJECTS) %>" />
+                科目計出力
+            </label>
+            <label for="OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_TOTAL) %>">
+                <input type="checkbox" id="OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_TOTAL) %>" name="OutputCondition"
+                    value="<% cwStr(P_CON_OUTPUT_CONDITION_TOTAL) %>" />
+                総計出力
+            </label>
+        </td>
+    </tr>
+    <tr>
+        <td class="cell_header" width="120px">
+            控え出力方法
+        </td>
+        <td class="cell_field" colspan="3">
+            <div class="left">
+                <label for="Ahead_<% cwStr(P_CON_AHEAD_EVERY) %>">
+                    <input type="radio" name="Ahead"
+                     id="Ahead_<% cwStr(P_CON_AHEAD_EVERY) %>"
+                     value="<% cwStr(P_CON_AHEAD_EVERY) %>" checked
+                     />伝票毎
+                </label>
+                <label for="Ahead_<% cwStr(P_CON_AHEAD_END) %>">
+                    <input type="radio" name="Ahead"
+                     id="Ahead_<% cwStr(P_CON_AHEAD_END) %>"
+                     value="<% cwStr(P_CON_AHEAD_END) %>"
+                     />最後にまとめる
+                </label>
+            </div>
+        </td>
+    </tr>
+    <tr>
+        <td class="cell_header" width="120px">
+            出力対象
+        </td>
+        <td class="cell_field" colspan="3">
+            <label for="OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_REPORT) %>">
+                <input type="checkbox" id="OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_REPORT) %>" name="OutputTarget"
+                    value="<% cwStr(P_CON_OUTPUT_TARGET_REPORT) %>" checked />
+                納品明細書
+            </label>
+            <label for="OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>">
+                <input type="checkbox" id="OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>" name="OutputTarget"
+                    value="<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>" checked />
+                納品明細書(控え)
+            </label>
         </td>
     </tr>
     <tr>
