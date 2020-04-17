@@ -96,7 +96,7 @@ Const P_CON_AHEAD_END   = 1     '“`•[–ˆ
 
 'yo—Í‘ÎÛz
 Const P_CON_OUTPUT_TARGET_REPORT = 0    '”[•i–¾×‘
-Const P_CON_OUTPUT_TARGET_AHEAD  = 1    '”[•i–¾×‘(T‚¦)
+Const P_CON_OUTPUT_TARGET_AHEAD  = 1    '”[•i–¾×‘(T)
 
 'y“`•[”Ô†z
 Const P_CON_DENPYO_VALUE  = 0	'’lŽw’è

@@ -89,6 +89,12 @@ Dim aphid1DenpyoHyoji           '1伝票表示するボタンのﾌﾗｸﾞ
 Dim apstrReducedTaxStartDate    '軽減税率開始日
 Dim apPdfOutputLoopFrom         '帳票発行時ループ回数From
 Dim apPdfOutputLoopTo           '帳票発行時ループ回数To
+Dim aplngOutputMethod               '出力形式
+Dim aplngOutputCondition_Subjects   '表示条件:科目計
+Dim aplngOutputCondition_Total      '表示条件:総計
+Dim aplngAhead                      '控え出力方法
+Dim aplngOutputTarget_Report        '出力対象:納品明細書
+Dim aplngOutputTarget_Ahead         '出力対象:納品明細書(控)
 
 '【帳票出力用】
 Dim bHeaderAdded                   'SendHTMLHeader内で使用するグローバル変数（※変数名固定）

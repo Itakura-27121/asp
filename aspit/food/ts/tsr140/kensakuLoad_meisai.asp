@@ -15,6 +15,7 @@ Response.Clear()
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '************************************************************************
     Const IDX_HAKKOU_KUBUN           = 0
     Const IDX_DENPYO_BANGOU          = 1
@@ -67,6 +68,12 @@ Response.Clear()
     apstrReducedTaxStartDate         = apRequestDataMap.GetStr("strReducedTaxStartDate")
     apstrPdfType                     = ""
     aplngResultCode                  = G_CON_RESULT_CODE_SUCCESSFUL
+    aplngOutputMethod                = apRequestDataMap.GetLng("OutputMethod", P_CON_OUTPUT_METHOD_TANPYO)
+    aplngOutputCondition_Subjects    = apRequestDataMap.GetLng("OutputCondition_" & P_CON_OUTPUT_CONDITION_SUBJECTS, False)
+    aplngOutputCondition_Total       = apRequestDataMap.GetLng("OutputCondition_" & P_CON_OUTPUT_CONDITION_TOTAL, False)
+    aplngAhead                       = apRequestDataMap.GetLng("Ahead", P_CON_AHEAD_EVERY)
+    aplngOutputTarget_Report         = apRequestDataMap.GetLng("OutputTarget_" & P_CON_OUTPUT_TARGET_REPORT, True)
+    aplngOutputTarget_Ahead          = apRequestDataMap.GetLng("OutputTarget_" & P_CON_OUTPUT_TARGET_AHEAD, True)
     
     '仕入日設定
     If apstrSourceId = "" Then
@@ -328,6 +335,7 @@ Sub asCreateHtml_MeisaiSearch()
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '************************************************************************
     If apstrSourceId = "" Then
         '検索ボタン押下時
@@ -335,6 +343,17 @@ Sub asCreateHtml_MeisaiSearch()
 <div class="clearfix">
     <div class="divKensakuFrame" style=" width:700px;">
         <table>
+        <tr>
+            <td>出力形式</td>
+            <td>：</td>
+            <td colspan="4">
+                <% If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then %>
+                    単票(6行明細)
+                <% Else %>
+                    一覧(6行明細×4伝票)
+                <% End If %>
+            </td>
+        </tr>
         <tr>
             <td>精算仕入日</td>
             <td>：</td>
@@ -379,6 +398,47 @@ Sub asCreateHtml_MeisaiSearch()
             <td colspan="4" nowrap><% cwStr(apstrShiiresakiName) %></td>
         <% End If %>
         </tr>
+        <% If aplngOutputMethod = P_CON_OUTPUT_METHOD_ICHIRAN Then %>
+            <tr>
+                <td>表示条件</td>
+                <td>：</td>
+                <td>
+                    <% If aplngOutputCondition_Subjects Then %>
+                        科目計出力
+                        <% If aplngOutputCondition_Total Then %>
+                            、総計出力
+                        <% End If %>
+                    <% ElseIf aplngOutputCondition_Total Then %>
+                        総計出力
+                    <% Else %>
+                        無し
+                    <% End If %>
+                </td>
+                <td>控え出力方法</td>
+                <td>：</td>
+                <td>
+                    <% If aplngAhead = P_CON_AHEAD_EVERY Then %>
+                        伝票毎
+                    <% Else %>
+                        最後にまとめる
+                    <% End If %>
+                </td>
+            </tr>
+            <tr>
+                <td>出力対象</td>
+                <td>：</td>
+                <td colspan="4">
+                    <% If aplngOutputTarget_Report Then %>
+                        納品明細書
+                        <% If aplngOutputTarget_Ahead Then %>
+                            、納品明細書(控)
+                        <% End If %>
+                    <% ElseIf aplngOutputTarget_Ahead Then %>
+                        納品明細書(控)
+                    <% End If %>
+                </td>
+            </tr>
+        <% End If %>
         </table>
     </div>
 </div>

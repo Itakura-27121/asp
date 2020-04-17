@@ -253,7 +253,7 @@ Sub asCreateHtml_Kensaku()
                     <input type="checkbox" id="OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>" name="OutputTarget"
                         value="<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>"
                         checked="checked" />
-                    ”[•i–¾×‘(T‚¦)
+                    ”[•i–¾×‘(T)
                 </label>
             </div>
         </td>
