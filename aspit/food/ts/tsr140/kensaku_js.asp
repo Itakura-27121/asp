@@ -253,6 +253,7 @@ function asInitialize(vResetFlg) {
 '*  戻り値      : true:チェックOK、false:チェックNG
 '*  備考        : 無し
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
+'*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '************************************************************************
 %>
 function afValidateInput(){
@@ -350,6 +351,15 @@ function afValidateInput(){
             }
         }
     }
+
+    <%'精算仕入日：軽減税率開始日以降チェック（出力形式：一覧を選択時） '%>
+    var xOutputMethod = $("#DivOutputMethod input[name=OutputMethod]:checked").val();
+    var xFromDate = $xFromY.val() + "/" + $xFromM.val() + "/" + $xFromD.val();
+    if (xOutputMethod == "<% cwStr(P_CON_OUTPUT_METHOD_ICHIRAN) %>" && xFromDate < $("#hidReducedTaxStartDate").val()) {
+        alert("「出力形式：一覧」選択時は、2019年10月度以降の精算仕入日を指定してください");
+        return false;
+    }
+
     return true;
 }
 
