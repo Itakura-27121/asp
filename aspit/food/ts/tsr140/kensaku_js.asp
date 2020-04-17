@@ -360,6 +360,13 @@ function afValidateInput(){
         return false;
     }
 
+    <%'出力対象：未選択チェック '%>
+    var xOutputTarget = $("#DivOutputTarget input[name=OutputTarget]:checked").val();
+    if (xOutputTarget == null) {
+        alert("出力対象を一つ以上選択してください");
+        return false;
+    }
+
     return true;
 }
 

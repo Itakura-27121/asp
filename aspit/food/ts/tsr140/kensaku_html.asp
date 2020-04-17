@@ -242,18 +242,20 @@ Sub asCreateHtml_Kensaku()
             o—Í‘ÎÛ
         </td>
         <td class="cell_field" colspan="3">
-            <label for="OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_REPORT) %>">
-                <input type="checkbox" id="OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_REPORT) %>" name="OutputTarget"
-                    value="<% cwStr(P_CON_OUTPUT_TARGET_REPORT) %>"
-                    checked="checked" />
-                ”[•i–¾×‘
-            </label>
-            <label for="OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>">
-                <input type="checkbox" id="OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>" name="OutputTarget"
-                    value="<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>"
-                    checked="checked" />
-                ”[•i–¾×‘(T‚¦)
-            </label>
+            <div id="DivOutputTarget">
+                <label for="OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_REPORT) %>">
+                    <input type="checkbox" id="OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_REPORT) %>" name="OutputTarget"
+                        value="<% cwStr(P_CON_OUTPUT_TARGET_REPORT) %>"
+                        checked="checked" />
+                    ”[•i–¾×‘
+                </label>
+                <label for="OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>">
+                    <input type="checkbox" id="OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>" name="OutputTarget"
+                        value="<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>"
+                        checked="checked" />
+                    ”[•i–¾×‘(T‚¦)
+                </label>
+            </div>
         </td>
     </tr>
     <tr>
