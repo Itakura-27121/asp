@@ -46,7 +46,8 @@ Sub asCreateHtml_Kensaku()
                 <label for="OutputMethod_<% cwStr(P_CON_OUTPUT_METHOD_TANPYO) %>">
                     <input type="radio" name="OutputMethod"
                      id="OutputMethod_<% cwStr(P_CON_OUTPUT_METHOD_TANPYO) %>"
-                     value="<% cwStr(P_CON_OUTPUT_METHOD_TANPYO) %>" checked
+                     value="<% cwStr(P_CON_OUTPUT_METHOD_TANPYO) %>"
+                     checked="checked"
                      />íPï[(6çsñæç◊)
                 </label>
                 <label for="OutputMethod_<% cwStr(P_CON_OUTPUT_METHOD_ICHIRAN) %>">
@@ -223,7 +224,8 @@ Sub asCreateHtml_Kensaku()
                 <label for="Ahead_<% cwStr(P_CON_AHEAD_EVERY) %>">
                     <input type="radio" name="Ahead"
                      id="Ahead_<% cwStr(P_CON_AHEAD_EVERY) %>"
-                     value="<% cwStr(P_CON_AHEAD_EVERY) %>" checked
+                     value="<% cwStr(P_CON_AHEAD_EVERY) %>"
+                     checked="checked"
                      />ì`ï[ñà
                 </label>
                 <label for="Ahead_<% cwStr(P_CON_AHEAD_END) %>">
@@ -242,12 +244,14 @@ Sub asCreateHtml_Kensaku()
         <td class="cell_field" colspan="3">
             <label for="OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_REPORT) %>">
                 <input type="checkbox" id="OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_REPORT) %>" name="OutputTarget"
-                    value="<% cwStr(P_CON_OUTPUT_TARGET_REPORT) %>" checked />
+                    value="<% cwStr(P_CON_OUTPUT_TARGET_REPORT) %>"
+                    checked="checked" />
                 î[ïiñæç◊èë
             </label>
             <label for="OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>">
                 <input type="checkbox" id="OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>" name="OutputTarget"
-                    value="<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>" checked />
+                    value="<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>"
+                    checked="checked" />
                 î[ïiñæç◊èë(çTÇ¶)
             </label>
         </td>

@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  ”õl        : 
 '*  XV—š—ğ    : Rev 16.8.25 V‹Kì¬ by ‹g‘º‚İ
 '*              : Rev 19.7.18  No.18_015 ŒyŒ¸Å—¦‘Î‰(s-57) - ‡Bó”­’Fo—Í‹@”\ by —Í‹v
+'*              : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
 '************************************************************************
 
 
@@ -18,6 +19,7 @@ Sub asCreateJavascriptHtml_Kensaku()
 '*  ”õl        : 
 '*  XV—š—ğ    : Rev 16.8.25 V‹Kì¬ by ‹g‘º‚İ
 '*              : Rev 19.7.18  No.18_015 ŒyŒ¸Å—¦‘Î‰(s-57) - ‡Bó”­’Fo—Í‹@”\ by —Í‹v
+'*              : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
 '************************************************************************
     
     '-----------------------------------------------------------------------------------
@@ -73,6 +75,8 @@ $(function(){
     apKensakuParameter.addCookieDef("lngDenpyoBangou");
     apKensakuParameter.addCookieDef("MeishoShubetu");
     apKensakuParameter.addCookieDef("DenpyoHakkou");
+    apKensakuParameter.addCookieDef("OutputMethod");
+    apKensakuParameter.addCookieDef("Ahead");
     apMeisaiParameter = cfCreateParameterObj();
     <%'DateObjæ“¾'%>
     apUpdateDateFrom = cfCreateDateObj("dateSeisanShiireFrom", "¸Zd“ü“ú(From)");
@@ -199,6 +203,7 @@ $(function(){
 '*  ˆø”        : vResetFlg : ƒŠƒZƒbƒgƒtƒ‰ƒO
 '*  ”õl        : 
 '*  XV—š—ğ    : Rev 16.8.25 V‹Kì¬ by ‹g‘º‚İ
+'*              : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
 '************************************************************************
 %>
 function asInitialize(vResetFlg) {
@@ -212,6 +217,8 @@ function asInitialize(vResetFlg) {
     $("#lngDenpyoBangou_" + csLoadCookie("lngDenpyoBangou", <% cwStr(1) %>)).prop("checked",true);
     $("#MeishoShubetu_" + csLoadCookie("MeishoShubetu", <% cwStr(1) %>)).prop("checked",true);
     $("#DenpyoHakkou_" + csLoadCookie("DenpyoHakkou", <% cwStr(1) %>)).prop("checked",true);
+    $("#OutputMethod_" + csLoadCookie("OutputMethod", <% cwStr(P_CON_OUTPUT_METHOD_TANPYO) %>)).prop("checked",true);
+    $("#Ahead_" + csLoadCookie("Ahead", <% cwStr(P_CON_AHEAD_EVERY) %>)).prop("checked",true);
     <%'•\¦§Œä '%>
     asChangeCodeShiteiMethod();
     apUpdateDateFrom.setWeekName();
