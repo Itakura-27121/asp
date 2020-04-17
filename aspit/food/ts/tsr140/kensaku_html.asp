@@ -42,7 +42,7 @@ Sub asCreateHtml_Kensaku()
             出力形式
         </td>
         <td class="cell_field" colspan="3">
-            <div class="left">
+            <div id="DivOutputMethod" class="left">
                 <label for="OutputMethod_<% cwStr(P_CON_OUTPUT_METHOD_TANPYO) %>">
                     <input type="radio" name="OutputMethod"
                      id="OutputMethod_<% cwStr(P_CON_OUTPUT_METHOD_TANPYO) %>"
@@ -198,7 +198,7 @@ Sub asCreateHtml_Kensaku()
             </div>
         </td>
     </tr>
-    <tr>
+    <tr class="row_ichiran_setting">
         <td class="cell_header" width="120px">
             表示条件
         </td>
@@ -215,7 +215,7 @@ Sub asCreateHtml_Kensaku()
             </label>
         </td>
     </tr>
-    <tr>
+    <tr class="row_ichiran_setting">
         <td class="cell_header" width="120px">
             控え出力方法
         </td>
@@ -237,7 +237,7 @@ Sub asCreateHtml_Kensaku()
             </div>
         </td>
     </tr>
-    <tr>
+    <tr class="row_ichiran_setting">
         <td class="cell_header" width="120px">
             出力対象
         </td>

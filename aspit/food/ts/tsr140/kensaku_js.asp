@@ -180,6 +180,8 @@ $(function(){
         
     });
     
+    <%'出力形式 '%>
+    $(document).on("click", "#DivOutputMethod input[name=OutputMethod]", asChangeOutputMethod);
     <%'伝票番号・指定方法 '%>
     $(document).on("click", "#idDenpyoBangouShiteiMethod input[name=lngDenpyoBangou]", asChangeCodeShiteiMethod);
     <%'カレンダーの設定 '%>
@@ -220,6 +222,7 @@ function asInitialize(vResetFlg) {
     $("#OutputMethod_" + csLoadCookie("OutputMethod", <% cwStr(P_CON_OUTPUT_METHOD_TANPYO) %>)).prop("checked",true);
     $("#Ahead_" + csLoadCookie("Ahead", <% cwStr(P_CON_AHEAD_EVERY) %>)).prop("checked",true);
     <%'表示制御 '%>
+    asChangeOutputMethod();
     asChangeCodeShiteiMethod();
     apUpdateDateFrom.setWeekName();
     apUpdateDateTo.setWeekName();
@@ -378,6 +381,28 @@ function asToggleDivKensaku(vFlg) {
     $("#imgBtnSearchLayer").attr("title",(vFlg ? "検索条件を閉じる" : "検索条件を開く"))
                            .attr("alt",  (vFlg ? "検索条件を閉じる" : "検索条件を開く"))
                            .attr("src",  (vFlg ? P_CON_IMG_BTN_CLOSE_SEARCH_LAYER : P_CON_IMG_BTN_OPEN_SEARCH_LAYER));
+}
+<%'
+'************************************************************************
+'*  JS関数名    : asChangeOutputMethod
+'*  機能概要    : 出力形式の変更時処理
+'*  引数        : 無し
+'*  備考        : 無し
+'*  更新履歴    : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
+'************************************************************************
+%>
+function asChangeOutputMethod() {
+    var xOutputMethod = $("#DivOutputMethod input[name=OutputMethod]:checked").val();
+    switch (xOutputMethod) {
+        case "<% cwStr(P_CON_OUTPUT_METHOD_TANPYO) %>":
+            //単票
+            $(".row_ichiran_setting").hide();
+            break;
+        case "<% cwStr(P_CON_OUTPUT_METHOD_ICHIRAN) %>":
+            //一覧
+            $(".row_ichiran_setting").show();
+            break;
+    }
 }
 <%'
 '************************************************************************
