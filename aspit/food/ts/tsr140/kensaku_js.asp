@@ -351,20 +351,22 @@ function afValidateInput(){
             }
         }
     }
-
-    <%'精算仕入日：軽減税率開始日以降チェック（出力形式：一覧を選択時） '%>
+    
+    <%'出力形式：一覧を選択時のチェック '%>
     var xOutputMethod = $("#DivOutputMethod input[name=OutputMethod]:checked").val();
-    var xFromDate = $xFromY.val() + "/" + $xFromM.val() + "/" + $xFromD.val();
-    if (xOutputMethod == "<% cwStr(P_CON_OUTPUT_METHOD_ICHIRAN) %>" && xFromDate < $("#hidReducedTaxStartDate").val()) {
-        alert("「出力形式：一覧」選択時は、2019年10月度以降の精算仕入日を指定してください");
-        return false;
-    }
-
-    <%'出力対象：未選択チェック '%>
-    var xOutputTarget = $("#DivOutputTarget input[name=OutputTarget]:checked").val();
-    if (xOutputTarget == null) {
-        alert("出力対象を一つ以上選択してください");
-        return false;
+    if (xOutputMethod == "<% cwStr(P_CON_OUTPUT_METHOD_ICHIRAN) %>") {
+        <%'精算仕入日：軽減税率開始日以降チェック '%>
+        var xFromDate = $xFromY.val() + "/" + $xFromM.val() + "/" + $xFromD.val();
+        if (xFromDate < $("#hidReducedTaxStartDate").val()) {
+            alert("「出力形式：一覧」選択時は、2019年10月度以降の精算仕入日を指定してください");
+            return false;
+        }
+        <%'出力対象：未選択チェック '%>
+        var xOutputTarget = $("#DivOutputTarget input[name=OutputTarget]:checked").val();
+        if (xOutputTarget == null) {
+            alert("出力対象を一つ以上選択してください");
+            return false;
+        }
     }
 
     return true;
