@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 定数はdefault_const.asp
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '************************************************************************
 
 '【デバッグモードフラグ】※food/common/const.aspで定義
@@ -95,6 +96,8 @@ Dim aplngOutputCondition_Total      '表示条件:総計
 Dim aplngAhead                      '控え出力方法
 Dim aplngOutputTarget_Report        '出力対象:納品明細書
 Dim aplngOutputTarget_Ahead         '出力対象:納品明細書(控)
+Dim aplngPushSelectAll              '全選択ボタン押下ﾌﾗｸﾞ
+Dim aplngIsSelectAll                '1:全選択, 0:全選択解除
 
 '【帳票出力用】
 Dim bHeaderAdded                   'SendHTMLHeader内で使用するグローバル変数（※変数名固定）

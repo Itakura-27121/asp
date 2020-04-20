@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 17.10.4 企業食材名称を M_企業食材 から取得するように修正 by 松尾
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '************************************************************************
 
 Function afGetMessage(ByVal vErrorCode)
@@ -1030,6 +1031,61 @@ Function afUpdateWork_Input(ByVal flg, ByVal vstrSelectFlgList, ByVal vstrTableK
     End If
 
     afUpdateWork_Input = True
+    
+End Function
+
+Function afUpdateWork_SelectAll(ByVal flg)
+'************************************************************************
+'*  関数名      : Function afUpdateWork_SelectAll
+'*  機能概要    : 選択ﾌﾗｸﾞをまとめて処理する
+'*  引数        : flg
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
+'************************************************************************
+    afUpdateWork_SelectAll = False
+    
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+
+    Dim xTargetTable
+    For xTargetTable = P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE To P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE
+        Dim xTable
+        xTable = afGetShoriTargetTableName(xTargetTable)
+        
+        Set xParameterList = New ParameterList
+        'SQL文
+        xSql = ""
+        xSql = xSql & "UPDATE [" & xTable & "] "
+        xSql = xSql & " SET 選択ﾌﾗｸﾞ = ? "
+        xSql = xSql & " WHERE [SESSIONID] = ?"
+        xSql = xSql & " AND [作成日時] = ?"
+        xSql = xSql & " AND [サーバー名] = ?"
+        Call xParameterList.AddNumeric(flg, 1, 0)                   '選択ﾌﾗｸﾞ, Numeric(1,0)
+        Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
+        Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
+        Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
+ 
+        'UPDATE実行
+        Set xDBResult = cfExecuteSql(xSql, xParameterList, "afUpdateWork_SelectAll(kensakuLoad_meisai.asp)")
+        Select Case xDBResult.Code
+        Case SQL_SUCCESS
+        
+        Case Else
+            'SQL_NG
+            If xDBResult.IsSystemRetryPossible() Then
+                aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+            Else
+                aplngResultCode = G_CON_RESULT_CODE_NG
+            End If
+            Set xParameterList = Nothing
+            Exit Function
+        End Select
+        Set xParameterList = Nothing
+    Next
+
+    afUpdateWork_SelectAll = True
     
 End Function
 

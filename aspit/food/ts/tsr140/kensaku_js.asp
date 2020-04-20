@@ -610,6 +610,9 @@ function afValidateInput_MeisaiSearch() {
 %>
 function asReDisplay_MeisaiSearch(vObj) {
 
+    var xPushSelectAll = 0;
+    var xIsSelectAll = 0;
+
     if (vObj != undefined) {
         $("#strSourceId").val(vObj.id);
         switch (vObj.id) {
@@ -640,8 +643,12 @@ function asReDisplay_MeisaiSearch(vObj) {
             $("#lngPageHoukou").val(0);
             break;
         case "imgSelectAll_MeisaiSearch":   <%'全選択'%>
+            xPushSelectAll = 1;
+            xIsSelectAll = 1;
             break;
         case "imgSelectAllCancel_MeisaiSearch":     <%'全選択解除'%>
+            xPushSelectAll = 1;
+            xIsSelectAll = 0;
             break;
         }
 
@@ -675,6 +682,9 @@ function asReDisplay_MeisaiSearch(vObj) {
     xDataMap["strNotSelectFlgList"] = xNotChkDenpyoNo.join(",");
     xDataMap["strSelectTableKubunList"] = xChkTableKubun.join(",");
     xDataMap["strNotSelectTableKubunList"] = xNotChkTableKubun.join(",");
+
+    xDataMap["lngPushSelectAll"] = xPushSelectAll;
+    xDataMap["lngIsSelectAll"] = xIsSelectAll;
 
     asDebugShowMap(xDataMap, "asReDisplay_MeisaiSearch");
     <%' 明細の検索条件部以外をクリア '%>

@@ -74,6 +74,8 @@ Response.Clear()
     aplngAhead                       = apRequestDataMap.GetLng("Ahead", P_CON_AHEAD_EVERY)
     aplngOutputTarget_Report         = apRequestDataMap.GetLng("OutputTarget_" & P_CON_OUTPUT_TARGET_REPORT, True)
     aplngOutputTarget_Ahead          = apRequestDataMap.GetLng("OutputTarget_" & P_CON_OUTPUT_TARGET_AHEAD, True)
+    aplngPushSelectAll               = apRequestDataMap.GetLng("lngPushSelectAll", 0)
+    aplngIsSelectAll                 = apRequestDataMap.GetLng("lngIsSelectAll", 0)
     
     '仕入日設定
     If apstrSourceId = "" Then
@@ -132,6 +134,7 @@ Sub asAjaxMain()
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '************************************************************************
     
     If apblnIsError Then
@@ -178,13 +181,21 @@ Sub asAjaxMain()
 
     Else
         '--------------------------------------------------------
-        ' 画面の内容をワークテーブルに反映
+        ' 画面再表示時の処理
         '--------------------------------------------------------
-        If Not afUpdateWork_Input(0,apstrNotSelectFlgList, apstrNotSelectTableKubunList) Then
-            Exit Sub
-        End If
-        If Not afUpdateWork_Input(1,apstrSelectFlgList, apstrSelectTableKubunList) Then
-            Exit Sub
+        If aplngPushSelectAll Then
+            '全選択・全選択解除押下時の処理
+            If Not afUpdateWork_SelectAll(aplngIsSelectAll) Then
+                Exit Sub
+            End If
+        Else
+            'ページ遷移、表示件数変更時の処理
+            If Not afUpdateWork_Input(0,apstrNotSelectFlgList, apstrNotSelectTableKubunList) Then
+                Exit Sub
+            End If
+            If Not afUpdateWork_Input(1,apstrSelectFlgList, apstrSelectTableKubunList) Then
+                Exit Sub
+            End If
         End If
     End If
     
