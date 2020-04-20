@@ -379,9 +379,11 @@ function afValidateInput(){
     <%'出力形式：一覧を選択時のチェック '%>
     var xOutputMethod = $("#DivOutputMethod input[name=OutputMethod]:checked").val();
     if (xOutputMethod == "<% cwStr(P_CON_OUTPUT_METHOD_ICHIRAN) %>") {
-        <%'精算仕入日：軽減税率開始日以降チェック '%>
-        var xFromDate = $xFromY.val() + "/" + $xFromM.val() + "/" + $xFromD.val();
-        if (xFromDate < $("#hidReducedTaxStartDate").val()) {
+        <%'精算仕入日：軽減税率開始日の1ヶ月前以降チェック '%>
+        var xOneMonthAgo = new Date($("#hidReducedTaxStartDate").val());
+        xOneMonthAgo.setMonth(xOneMonthAgo.getMonth() - 1);
+        var xFromDate = new Date($xFromY.val() + "/" + $xFromM.val() + "/" + $xFromD.val());
+        if (xFromDate < xOneMonthAgo) {
             alert("「出力形式：一覧」選択時は、2019年10月度以降の精算仕入日を指定してください");
             return false;
         }
