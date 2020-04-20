@@ -489,10 +489,18 @@ Sub asCreateHtml_MeisaiSearch_Result()
 <tr>
     <td width="90px">
         <img src="<% cwStr(G_CON_IMG_BTN_SUB_SELECT_ALL) %>" id="imgSelectAll_MeisaiSearch" class="img_button" alt="全選択" title="全選択"
-         onclick="$('#divResult_MeisaiSearch input.blnSelectFlg').prop('checked', true);" />
+         onclick="asReDisplay_MeisaiSearch(this);" />
     </td>
     <td width="90px">
         <img src="<% cwStr(G_CON_IMG_BTN_SUB_SELECT_ALL_CANCEL) %>" id="imgSelectAllCancel_MeisaiSearch" class="img_button" alt="全選択解除" title="全選択解除"
+         onclick="asReDisplay_MeisaiSearch(this);" />
+    </td>
+    <td width="90px">
+        <img src="<% cwStr(G_CON_IMG_BTN_SUB_SELECT_ALL_INPAGE) %>" id="imgSelectAllInPage_MeisaiSearch" class="img_button" alt="ページ内全選択" title="ページ内全選択"
+         onclick="$('#divResult_MeisaiSearch input.blnSelectFlg').prop('checked', true);" />
+    </td>
+    <td width="90px">
+        <img src="<% cwStr(G_CON_IMG_BTN_SUB_SELECT_ALL_CANCEL_INPAGE) %>" id="imgSelectAllCancelInPage_MeisaiSearch" class="img_button" alt="ページ内全選択解除" title="ページ内全選択解除"
          onclick="$('#divResult_MeisaiSearch input.blnSelectFlg').prop('checked', false);" />
     </td>
     <td width="45px">

@@ -605,6 +605,7 @@ function afValidateInput_MeisaiSearch() {
 '*  ”õl        : –³‚µ
 '*  XV—š—ð    : Rev 16.8.25 V‹Kì¬ by ‹g‘º‚Ý
 '*              : Rev 19.7.18  No.18_015 ŒyŒ¸Å—¦‘Î‰ž(s-57) - ‡BŽó”­’Fo—Í‹@”\ by —Í‹v
+'*              : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
 '************************************************************************
 %>
 function asReDisplay_MeisaiSearch(vObj) {
@@ -637,6 +638,10 @@ function asReDisplay_MeisaiSearch(vObj) {
         case "lngMeisaiDisplayCount":       <%'•\Ž¦Œ”•ÏX'%>
             $("#hidCurrentPage").val(1);
             $("#lngPageHoukou").val(0);
+            break;
+        case "imgSelectAll_MeisaiSearch":   <%'‘S‘I‘ð'%>
+            break;
+        case "imgSelectAllCancel_MeisaiSearch":     <%'‘S‘I‘ð‰ðœ'%>
             break;
         }
 
