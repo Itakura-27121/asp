@@ -13,6 +13,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 15.10.07 №15_035 店舗ごとに部署作成・時間表記対応 部署セレクトの部署管理単位対応 by 佐藤
 '*  		    : Rev 15.11.10 №15_053 勤怠強制更新対応 by 佐藤
 '*  		    : Rev 18.9.26  No.18_049 タイムアウト・内部エラー改善(s-894) by 松尾み
+'*              : Rev 20.3.19  No.113  店舗ログオン時応援先店舗に紐付く部署が表示されるようにする改修 by 力久
 '************************************************************************
 
 Sub asCreateOuenJavascript(ByVal vShoriMode)
@@ -839,6 +840,7 @@ function asjLoadOuenSakiTenpoIndex() {
 '*	                : Rev 15.6.8   応援交通費対応 by 田中
 '*                  : Rev 15.9.08  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*  		        : Rev 15.11.10 №15_053 勤怠強制更新対応 by 佐藤
+'*                  : Rev 20.3.19  No.113  店舗ログオン時応援先店舗に紐付く部署が表示されるようにする改修 by 力久
 '************************************************************************
 %>
 var apOuenSakiTenpoSelect_LoadFlag  = false;	<%'ロード中フラグ %>
@@ -855,7 +857,7 @@ function asjLoadOuenSakiTenpo() {
 
 	if (xShainCd == 0) {
 		$("#selSubOuenSakiTenpoCd").attr("disabled", "disabled");
-		$("#selSubOuenSakiTenpoCd").html("<option value=0></option>")
+		$("#selSubOuenSakiTenpoCd").html("<option value=" + xSakiTenpoCd + "></option>")
 		$("#selSubOuenSakiTenpoCd").removeAttr("disabled");
 		return;
 	}
