@@ -76,7 +76,11 @@ $(function(){
     apKensakuParameter.addCookieDef("MeishoShubetu");
     apKensakuParameter.addCookieDef("DenpyoHakkou");
     apKensakuParameter.addCookieDef("OutputMethod");
+    apKensakuParameter.addCookieDef("OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_SUBJECTS) %>");
+    apKensakuParameter.addCookieDef("OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_TOTAL) %>");
     apKensakuParameter.addCookieDef("Ahead");
+    apKensakuParameter.addCookieDef("OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_REPORT) %>");
+    apKensakuParameter.addCookieDef("OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>");
     apMeisaiParameter = cfCreateParameterObj();
     <%'DateObjéÊìæ'%>
     apUpdateDateFrom = cfCreateDateObj("dateSeisanShiireFrom", "ê∏éZédì¸ì˙(From)");
@@ -221,6 +225,26 @@ function asInitialize(vResetFlg) {
     $("#DenpyoHakkou_" + csLoadCookie("DenpyoHakkou", <% cwStr(1) %>)).prop("checked",true);
     $("#OutputMethod_" + csLoadCookie("OutputMethod", <% cwStr(P_CON_OUTPUT_METHOD_TANPYO) %>)).prop("checked",true);
     $("#Ahead_" + csLoadCookie("Ahead", <% cwStr(P_CON_AHEAD_EVERY) %>)).prop("checked",true);
+    if (csLoadCookie("OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_SUBJECTS) %>",0) > 0 ) {
+        $("#OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_SUBJECTS) %>").prop("checked","checked");
+    } else {
+        $("#OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_SUBJECTS) %>").prop("checked","");
+    }
+    if (csLoadCookie("OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_TOTAL) %>",0) > 0 ) {
+        $("#OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_TOTAL) %>").prop("checked","checked");
+    } else {
+        $("#OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_TOTAL) %>").prop("checked","");
+    }
+    if (csLoadCookie("OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_REPORT) %>",1) > 0 ) {
+        $("#OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_REPORT) %>").prop("checked","checked");
+    } else {
+        $("#OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_REPORT) %>").prop("checked","");
+    }
+    if (csLoadCookie("OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>",1) > 0 ) {
+        $("#OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>").prop("checked","checked");
+    } else {
+        $("#OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>").prop("checked","");
+    }
     <%'ï\é¶êßå‰ '%>
     asChangeOutputMethod();
     asChangeCodeShiteiMethod();
