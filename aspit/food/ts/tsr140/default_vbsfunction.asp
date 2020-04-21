@@ -143,6 +143,7 @@ Function afDeleteWork_MeisaiSearch()
 '*  備考        :
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -150,9 +151,19 @@ Function afDeleteWork_MeisaiSearch()
     
     afDeleteWork_MeisaiSearch = False
 
+    Dim xLoopFrom
+    Dim xLoopTo
+    If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
+        xLoopFrom = P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE
+        xLoopTo = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE
+    Else
+        xLoopFrom = P_CON_SHORI_TARGET_TABLE_4DENPYO
+        xLoopTo = P_CON_SHORI_TARGET_TABLE_4DENPYO
+    End If
+    
     'ワーク削除は対象に限らず全て行う
     Dim xTargetTable
-    For xTargetTable = P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE To P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE
+    For xTargetTable = xLoopFrom To xLoopTo
         Dim xTable
         xTable = afGetShoriTargetTableName(xTargetTable)
     
@@ -1150,18 +1161,21 @@ Function afGetShoriTargetTableName(ByVal vTargetTable)
 '*  関数名　　  : Function afGetShoriTargetTableName()
 '*  機能概要　  : 対象テーブル名取得処理
 '*  引数　　　  : vTargetTable       :対象テーブル区分
-'*      　　　  : vintOutputForm     :出力形式(通常伝票がつくかどうか)
 '*  戻り値      : 対象テーブル名
 '*  備考　　　  :
 '*  更新履歴    : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '************************************************************************
     Dim xReturn
 
-    If vTargetTable = P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE Then
+    Select Case vTargetTable
+    Case P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE
         xReturn = "SVS_納品明細書"
-    Else
+    Case P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE
         xReturn = "SVS_納品明細書k"
-    End If
+    Case P_CON_SHORI_TARGET_TABLE_4DENPYO
+        xReturn = "SVS_納品明細書4伝票k"
+    End Select
 
     afGetShoriTargetTableName = xReturn
 End Function

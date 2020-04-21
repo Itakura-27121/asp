@@ -127,6 +127,7 @@ aparrMaxCount(6) = 100
 '処理対象テーブル区分
 Const P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE = 1 '[SVS_納品明細書]など
 Const P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE  = 2 '[SVS_納品明細書k]など
+Const P_CON_SHORI_TARGET_TABLE_4DENPYO       = 3 '[SVS_納品明細書4伝票k]など
 
 '仕入日検索モード(aplngShiirebiSearchMode)
 Const P_CON_SHIIREBI_SEARCH_MODE_NONE          = 0 '対象なし
