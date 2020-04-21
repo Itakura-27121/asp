@@ -157,10 +157,16 @@ Sub asAjaxMain()
         '--------------------------------------------------------
         ' 検索結果を全てワークテーブルに登録
         '--------------------------------------------------------
-        If Not afInsertWork_MeisaiSearch() Then
-            Exit Sub
+        If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
+            If Not afInsertWork_MeisaiSearch() Then
+                Exit Sub
+            End If
+        Else
+            If Not afInsertWork4Denpyo_MeisaiSearch() Then
+                Exit Sub
+            End If
         End If
-    
+
         '情報のセット(ループ数など)
         Call asSetShiireSearchInfo()
 
