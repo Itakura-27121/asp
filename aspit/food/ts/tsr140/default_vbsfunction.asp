@@ -1449,8 +1449,18 @@ Function afUpdateWork_SelectAll(ByVal flg)
     Dim xParameterList
     Dim xDBResult
 
+    Dim xLoopFrom
+    Dim xLoopTo
+    If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
+        xLoopFrom = P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE
+        xLoopTo = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE
+    Else
+        xLoopFrom = P_CON_SHORI_TARGET_TABLE_4DENPYO
+        xLoopTo = P_CON_SHORI_TARGET_TABLE_4DENPYO
+    End If
+
     Dim xTargetTable
-    For xTargetTable = P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE To P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE
+    For xTargetTable = xLoopFrom To xLoopTo
         Dim xTable
         xTable = afGetShoriTargetTableName(xTargetTable)
         
