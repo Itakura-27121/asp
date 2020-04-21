@@ -227,6 +227,7 @@ Function afGetWorkDataList()
 '*  備考        :
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*          　  : Rev 19.7.10  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '************************************************************************
     Dim xlngRecordFrom              '検索行番号開始
     Dim xlngRecordTo                '検索行番号開始
@@ -242,11 +243,21 @@ Function afGetWorkDataList()
     Set xParameterList = New ParameterList
     xSql = ""
     
+    Dim xLoopFrom
+    Dim xLoopTo
+    If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
+        xLoopFrom = P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE
+        xLoopTo = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE
+    Else
+        xLoopFrom = P_CON_SHORI_TARGET_TABLE_4DENPYO
+        xLoopTo = P_CON_SHORI_TARGET_TABLE_4DENPYO
+    End If
+
     Dim xTargetTable
     Dim xTable
     Dim xTempCount
     xTempCount = 0
-    For xTargetTable = apPdfOutputLoopFrom To apPdfOutputLoopTo
+    For xTargetTable = xLoopFrom To xLoopTo
     
         xTable = afGetShoriTargetTableName(xTargetTable)
         xSql = ""
@@ -281,11 +292,19 @@ Function afGetWorkDataList()
     Next 
     aplngSelectFlgCount = xTempCount
 
+    If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
+        xLoopFrom = apPdfOutputLoopFrom
+        xLoopTo = apPdfOutputLoopTo
+    Else
+        xLoopFrom = P_CON_SHORI_TARGET_TABLE_4DENPYO
+        xLoopTo = P_CON_SHORI_TARGET_TABLE_4DENPYO
+    End If
+
     'SQL文(表示用リスト取得)
     xSql = ""    
     
     xSql = xSql & "SELECT * FROM ( "
-    For xTargetTable = apPdfOutputLoopFrom To apPdfOutputLoopTo
+    For xTargetTable = xLoopFrom To xLoopTo
     
         xTable = afGetShoriTargetTableName(xTargetTable)
         xSql = xSql & "SELECT"
@@ -296,7 +315,11 @@ Function afGetWorkDataList()
         xSql = xSql & ",[店舗名]"
         xSql = xSql & ",[部門名]"
         xSql = xSql & ",[仕入先名]"
-        xSql = xSql & ",[店舗伝票合計金額]"
+        If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
+            xSql = xSql & ",[店舗伝票合計金額]"
+        Else
+            xSql = xSql & ",[合計金額]"
+        End If
         xSql = xSql & ",[選択ﾌﾗｸﾞ]"
 	    xSql = xSql & ",? AS テーブル区分"
 	    Call xParameterList.AddNumeric(xTargetTable, 1, 0)		'テーブル区分… numeric(1,0)
@@ -308,7 +331,7 @@ Function afGetWorkDataList()
         Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
         Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
-        If apPdfOutputLoopTo - xTargetTable = 1 Then
+        If apPdfOutputLoopTo - xTargetTable = 1 And aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
             xSql = xSql & " UNION "
         End If
     Next 
