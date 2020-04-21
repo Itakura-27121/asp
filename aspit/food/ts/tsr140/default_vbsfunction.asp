@@ -1343,6 +1343,7 @@ Function afUpdateWork_Input(ByVal flg, ByVal vstrSelectFlgList, ByVal vstrTableK
 '*  備考        :
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '************************************************************************
     Dim xlngRecordCnt
     Dim xIdx
@@ -1362,8 +1363,18 @@ Function afUpdateWork_Input(ByVal flg, ByVal vstrSelectFlgList, ByVal vstrTableK
         '伝票番号を","で区切ったCSV形式の変数を配列に格納
         xTempArr = Split(vstrSelectFlgList, ",")
 
+        Dim xLoopFrom
+        Dim xLoopTo
+        If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
+            xLoopFrom = P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE
+            xLoopTo = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE
+        Else
+            xLoopFrom = P_CON_SHORI_TARGET_TABLE_4DENPYO
+            xLoopTo = P_CON_SHORI_TARGET_TABLE_4DENPYO
+        End If
+
         Dim xTargetTable
-        For xTargetTable = P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE To P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE
+        For xTargetTable = xLoopFrom To xLoopTo
             If InStr(vstrTableKubunList, CStr(xTargetTable)) <> 0 Then
                 xTempArrTableKubun = Split(vstrTableKubunList, ",")
                 Dim xTable

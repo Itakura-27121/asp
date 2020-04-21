@@ -711,6 +711,7 @@ function asReDisplay_MeisaiSearch(vObj) {
 
     xDataMap["lngPushSelectAll"] = xPushSelectAll;
     xDataMap["lngIsSelectAll"] = xIsSelectAll;
+    xDataMap["OutputMethod"] = $("#DivOutputMethod input[name=OutputMethod]:checked").val();
 
     asDebugShowMap(xDataMap, "asReDisplay_MeisaiSearch");
     <%' –¾×‚ÌŒŸõðŒ•”ˆÈŠO‚ðƒNƒŠƒA '%>
