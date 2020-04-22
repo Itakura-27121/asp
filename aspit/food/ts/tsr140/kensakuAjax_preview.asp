@@ -59,6 +59,12 @@ Response.Clear()
     apstrSelectTableKubunList        = apRequestDataMap.GetStr("strSelectTableKubunList")
     apstrNotSelectTableKubunList     = apRequestDataMap.GetStr("strNotSelectTableKubunList")
     apstrReducedTaxStartDate         = apRequestDataMap.GetStr("strReducedTaxStartDate")
+    aplngOutputMethod                = apRequestDataMap.GetLng("OutputMethod", P_CON_OUTPUT_METHOD_TANPYO)
+    aplngOutputCondition_Subjects    = apRequestDataMap.GetLng("OutputCondition_" & P_CON_OUTPUT_CONDITION_SUBJECTS, False)
+    aplngOutputCondition_Total       = apRequestDataMap.GetLng("OutputCondition_" & P_CON_OUTPUT_CONDITION_TOTAL, False)
+    aplngAhead                       = apRequestDataMap.GetLng("Ahead", P_CON_AHEAD_EVERY)
+    aplngOutputTarget_Report         = apRequestDataMap.GetLng("OutputTarget_" & P_CON_OUTPUT_TARGET_REPORT, True)
+    aplngOutputTarget_Ahead          = apRequestDataMap.GetLng("OutputTarget_" & P_CON_OUTPUT_TARGET_AHEAD, True)
     Call csCollectOperationLog("帳票出力")
     Call csWriteDebugLog("(kensakuAjax_preview.asp)", "apstrPdfType＝【" & apstrPdfType & "】")
     
@@ -142,8 +148,14 @@ Sub asAjaxMain()
         '--------------------------------------------------------
         ' 検索結果を全てワークテーブルに登録
         '--------------------------------------------------------
-        If Not afInsertWork_MeisaiSearch() Then
-            Exit Sub
+        If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
+            If Not afInsertWork_MeisaiSearch() Then
+                Exit Sub
+            End If
+        Else
+            If Not afInsertWork4Denpyo_MeisaiSearch() Then
+                Exit Sub
+            End If
         End If
         
         '情報のセット(ループ数など)
@@ -172,6 +184,13 @@ Sub asAjaxMain()
         End If
     End If    
     
+    '★一覧出力時、ワークテーブルに各種合計データを登録
+    If aplngOutputMethod = P_CON_OUTPUT_METHOD_ICHIRAN Then
+        If Not afInsertWork4Denpyo_Preview() Then
+            Exit Sub
+        End If
+    End If
+
     Dim xTargetTable
     Dim xTable
     For xTargetTable = apPdfOutputLoopFrom To apPdfOutputLoopTo

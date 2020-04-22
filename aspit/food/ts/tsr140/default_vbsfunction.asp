@@ -981,6 +981,38 @@ Function afInsertWork4Denpyo_MeisaiSearch()
 
 End Function
 
+Function afInsertWork4Denpyo_Preview()
+'************************************************************************
+'*  関数名      : Function afInsertWork4Denpyo_Preview
+'*  機能概要    : 4伝票ワークテーブル登録処理（帳票出力用）
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
+'************************************************************************
+    afInsertWork4Denpyo_Preview = False
+
+    '初回登録データ以外を削除
+    '控ﾌﾗｸﾞを初期化
+
+    '伝票計データ登録
+
+    '科目計前の空行データ登録
+    '科目計データ登録
+
+    '総計前の空行データ登録
+    '税率別計データ登録
+    '総計データ登録
+
+    '改ページキー取得
+    'ページ数をセット
+
+    '控えデータ作成
+
+    afInsertWork4Denpyo_Preview = True
+
+End Function
+
 Function afSelectDenpyoSumInfo(ByRef rSumInfo)
 '************************************************************************
 '*	関数名		: Function afSelectDenpyoSumInfo
