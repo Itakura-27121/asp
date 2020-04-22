@@ -32,8 +32,8 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../../../food/common_t/selectbox/tenpo/TenpoSearch_js.asp"-->				<%' “X•ÜŒŸõƒŒƒCƒ„[(JavaScript)%>
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/common.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/common_js.asp"-->
-<!--#INCLUDE FILE="../../../food/common_t/selectbox_param/busho/BushoSelect.asp"-->
-<!--#INCLUDE FILE="../../../food/common_t/selectbox_param/busho/BushoSelect_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_special/busho_tbf010/Busho_Tbf010_Select.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_special/busho_tbf010/Busho_Tbf010_Select_js.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/jugyoin/JugyoinSearch.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/jugyoin/JugyoinSearch_js.asp"-->
 
