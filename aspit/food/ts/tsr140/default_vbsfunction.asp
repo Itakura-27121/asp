@@ -992,7 +992,7 @@ Function afInsertWork4Denpyo_Preview()
 '************************************************************************
     afInsertWork4Denpyo_Preview = False
 
-    '初回登録データ以外を削除
+    afDeleteWork_FirstInsertData()
     '控ﾌﾗｸﾞを初期化
 
     '伝票計データ登録
@@ -1010,6 +1010,54 @@ Function afInsertWork4Denpyo_Preview()
     '控えデータ作成
 
     afInsertWork4Denpyo_Preview = True
+
+End Function
+
+Function afDeleteWork_FirstInsertData()
+'************************************************************************
+'*  関数名      : Function afDeleteWork_FirstInsertData
+'*  機能概要    : 初回登録データ以外削除
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+
+    afDeleteWork_FirstInsertData = False
+
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "DELETE FROM [SVS_納品明細書4伝票k] "
+    xSql = xSql & " WHERE [SESSIONID] = ?"
+    xSql = xSql & " AND [作成日時] = ?"
+    xSql = xSql & " AND [サーバー名] = ?"
+    xSql = xSql & " AND [初回登録ﾌﾗｸﾞ] = 0"
+
+    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
+
+    'DELETE実行
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afDeleteWork_FirstInsertData(kensakuLoad_meisai.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        afDeleteWork_FirstInsertData = True
+    Case Else
+        'SQL_NG
+        afDeleteWork_FirstInsertData = False
+        If xDBResult.IsSystemRetryPossible() Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
 
 End Function
 

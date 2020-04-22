@@ -184,7 +184,7 @@ Sub asAjaxMain()
         End If
     End If    
     
-    '★一覧出力時、ワークテーブルに各種合計データを登録
+    '一覧出力時、ワークテーブルに各種合計データを登録
     If aplngOutputMethod = P_CON_OUTPUT_METHOD_ICHIRAN Then
         If Not afInsertWork4Denpyo_Preview() Then
             Exit Sub
