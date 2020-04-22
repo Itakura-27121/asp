@@ -992,8 +992,13 @@ Function afInsertWork4Denpyo_Preview()
 '************************************************************************
     afInsertWork4Denpyo_Preview = False
 
-    afDeleteWork_FirstInsertData()
-    '控ﾌﾗｸﾞを初期化
+    '初期化処理
+    If afDeleteWork_FirstInsertData() Then
+        Exit Function
+    End If
+    If afUpdateWork_InitializeAheadFlag() Then
+        Exit Function
+    End If
 
     '伝票計データ登録
 
@@ -1042,7 +1047,7 @@ Function afDeleteWork_FirstInsertData()
     Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
 
     'DELETE実行
-    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afDeleteWork_FirstInsertData(kensakuLoad_meisai.asp)")
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afDeleteWork_FirstInsertData(default_vbsfunction.asp)")
     Select Case xDBResult.Code
     Case SQL_SUCCESS
         afDeleteWork_FirstInsertData = True
@@ -1058,6 +1063,54 @@ Function afDeleteWork_FirstInsertData()
         Exit Function
     End Select
     Set xParameterList = Nothing
+
+End Function
+
+Function afUpdateWork_InitializeAheadFlag()
+'************************************************************************
+'*  関数名      : Function afUpdateWork_InitializeAheadFlag
+'*  機能概要    : 控ﾌﾗｸﾞを初期化
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
+'************************************************************************
+    afUpdateWork_InitializeAheadFlag = False
+
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "UPDATE [" & xTable & "] "
+    xSql = xSql & " SET 控ﾌﾗｸﾞ = 0 "
+    xSql = xSql & " WHERE [SESSIONID] = ?"
+    xSql = xSql & " AND [作成日時] = ?"
+    xSql = xSql & " AND [サーバー名] = ?"
+    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
+
+    'UPDATE実行
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afUpdateWork_InitializeAheadFlag(default_vbsfunction.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+
+    Case Else
+        'SQL_NG
+        If xDBResult.IsSystemRetryPossible() Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
+
+    afUpdateWork_InitializeAheadFlag = True
 
 End Function
 
