@@ -102,6 +102,6 @@ Dim aplngIsSelectAll                '1:全選択, 0:全選択解除
 '【帳票出力用】
 Dim bHeaderAdded                   'SendHTMLHeader内で使用するグローバル変数（※変数名固定）
 Dim apstrPdfType                   '"sample_1":縦の帳票、"sample_2":横の帳票
-Dim apstrPdfName(1)                'PDFファイル名
+Dim apstrPdfName(2)                'PDFファイル名
 
 %>

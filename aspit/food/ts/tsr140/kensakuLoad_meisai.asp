@@ -292,19 +292,11 @@ Function afGetWorkDataList()
     Next 
     aplngSelectFlgCount = xTempCount
 
-    If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
-        xLoopFrom = apPdfOutputLoopFrom
-        xLoopTo = apPdfOutputLoopTo
-    Else
-        xLoopFrom = P_CON_SHORI_TARGET_TABLE_4DENPYO
-        xLoopTo = P_CON_SHORI_TARGET_TABLE_4DENPYO
-    End If
-
     'SQL文(表示用リスト取得)
     xSql = ""    
     
     xSql = xSql & "SELECT * FROM ( "
-    For xTargetTable = xLoopFrom To xLoopTo
+    For xTargetTable = apPdfOutputLoopFrom To apPdfOutputLoopTo
     
         xTable = afGetShoriTargetTableName(xTargetTable)
         xSql = xSql & "SELECT"

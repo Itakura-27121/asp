@@ -1537,22 +1537,28 @@ Sub asSetShiireSearchInfo()
 '*  引数　　　  : 
 '*  備考　　　  :
 '*  更新履歴    : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '************************************************************************
     
         '帳票取得対象テーブルのループ回数設定
-        If aplngShiirebiSearchMode = P_CON_SHIIREBI_SEARCH_MODE_BEFORE_REDUCE Then
-            '軽減税率開始日より前の場合
-            apPdfOutputLoopFrom = P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE
-            apPdfOutputLoopTo = P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE
-        ElseIf aplngShiirebiSearchMode = P_CON_SHIIREBI_SEARCH_MODE_AFTER_REDUCE Then
-            '軽減税率開始日以降の場合
-            apPdfOutputLoopFrom = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE
-            apPdfOutputLoopTo = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE
+        If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
+            If aplngShiirebiSearchMode = P_CON_SHIIREBI_SEARCH_MODE_BEFORE_REDUCE Then
+                '軽減税率開始日より前の場合
+                apPdfOutputLoopFrom = P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE
+                apPdfOutputLoopTo = P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE
+            ElseIf aplngShiirebiSearchMode = P_CON_SHIIREBI_SEARCH_MODE_AFTER_REDUCE Then
+                '軽減税率開始日以降の場合
+                apPdfOutputLoopFrom = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE
+                apPdfOutputLoopTo = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE
+            Else
+                '軽減税率開始日を跨ぐ場合
+                apPdfOutputLoopFrom = P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE
+                apPdfOutputLoopTo = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE     
+            End If
         Else
-            '軽減税率開始日を跨ぐ場合
-            apPdfOutputLoopFrom = P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE
-            apPdfOutputLoopTo = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE     
-        End If
+            apPdfOutputLoopFrom = P_CON_SHORI_TARGET_TABLE_4DENPYO
+            apPdfOutputLoopTo = P_CON_SHORI_TARGET_TABLE_4DENPYO  
+        EndIf
 End Sub
 
 Function afGetShoriTargetTableName(ByVal vTargetTable)

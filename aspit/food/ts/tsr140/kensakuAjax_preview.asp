@@ -49,6 +49,7 @@ Response.Clear()
     apDenpyoHakkou                   = apRequestDataMap.GetStr("DenpyoHakkou")
     apstrPdfName(0)                  = ""
     apstrPdfName(1)                  = ""
+    apstrPdfName(2)                  = ""
     apstrWorkCreateDate              = apRequestDataMap.GetStrNullToDefault("strWorkCreateDate", cfSetDatetime())
     aplngResultCode                  = G_CON_RESULT_CODE_SUCCESSFUL
     apstrSourceId                    = apRequestDataMap.GetStrNullToDefault("strSourceId","")
@@ -117,8 +118,9 @@ Sub asAjaxMain()
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '************************************************************************
-    Dim xSql(1)
+    Dim xSql(2)
     Dim xDBResult
     Dim xWhichRpt
     Dim xobjSvfAccessor
@@ -212,11 +214,14 @@ Sub asAjaxMain()
     
     For xTargetTable = apPdfOutputLoopFrom To apPdfOutputLoopTo
         Dim xSvfAddName
-        If xTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Then
-            xSvfAddName = "k"
-        Else
+        Select Case xTargetTable
+        Case P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE
             xSvfAddName = ""
-        End If
+        Case P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE
+            xSvfAddName = "k"
+        Case P_CON_SHORI_TARGET_TABLE_4DENPYO
+            xSvfAddName = "k_1"
+        End Select
 
         '--------------------------------------------------------
         ' 帳票出力処理実行
@@ -232,7 +237,7 @@ Sub asAjaxMain()
         Set xobjSvfAccessor = Nothing
     Next
     
-    If apstrPdfName(0) = "" And apstrPdfName(1) = "" Then
+    If apstrPdfName(0) = "" And apstrPdfName(1) = "" And apstrPdfName(2) = "" Then
         '出力エラー
         aplngResultCode = G_CON_RESULT_CODE_REPORT_SERVER_ERROR
         Call csInsErrRepLog(err.Description,err.number)
