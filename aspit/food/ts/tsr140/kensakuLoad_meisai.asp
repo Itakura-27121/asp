@@ -331,8 +331,12 @@ Function afGetWorkDataList()
         Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
         Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
-        If apPdfOutputLoopTo - xTargetTable = 1 And aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
-            xSql = xSql & " UNION "
+        If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
+            If apPdfOutputLoopTo - xTargetTable = 1 Then
+                xSql = xSql & " UNION "
+            End If
+        Else
+            xSql = xSql & " AND [初回登録ﾌﾗｸﾞ] = 1"
         End If
     Next 
     xSql = xSql & " ) AS TMP_納品明細書 "
