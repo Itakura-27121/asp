@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 15.10.5 -->
+<!-- Rev 20.3.19 -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 15.9.8   ‡‚15_035 “X•Ü‚²‚Æ‚É•”ì¬EŽžŠÔ•\‹L‘Î‰ž by ²“¡
 '*              : Rev 15.10.5  •”ŠÇ—’PˆÊ‚ª‚P‚ÂˆÈã“X•Ü’PˆÊŠÇ—‚Ìê‡A]‹ÆˆõŒŸõ‚Ì•”ƒZƒŒƒNƒg‚ª“X•Ü˜A“®‚·‚é‚æ‚¤‚ÉC³
 '*              :              ]‹ÆˆõŒŸõƒŒƒCƒ„Ž©‘Ì‚ð·‚µ‘Ö‚¦E‚Â‚¢‚Å‚ÉINCLUDE‡®— by ‹g‘º
+'*              : Rev 20.3.19  No.113  “X•ÜƒƒOƒIƒ“Žž‰ž‰‡æ“X•Ü‚É•R•t‚­•”‚ª•\Ž¦‚³‚ê‚é‚æ‚¤‚É‚·‚é‰üC by —Í‹v
 '************************************************************************
 %>
 <%'‹¤’ÊŒnINCLUDE'%>
@@ -32,8 +33,8 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../../../food/common_t/selectbox/tenpo/TenpoSearch_js.asp"-->				<%' “X•ÜŒŸõƒŒƒCƒ„[(JavaScript)%>
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/common.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/common_js.asp"-->
-<!--#INCLUDE FILE="../../../food/common_t/selectbox_param/busho/BushoSelect.asp"-->
-<!--#INCLUDE FILE="../../../food/common_t/selectbox_param/busho/BushoSelect_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_special/busho_tbf010/Busho_Tbf010_Select.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_special/busho_tbf010/Busho_Tbf010_Select_js.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/jugyoin/JugyoinSearch.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/jugyoin/JugyoinSearch_js.asp"-->
 
