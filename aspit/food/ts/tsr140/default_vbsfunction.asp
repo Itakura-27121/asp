@@ -1005,12 +1005,14 @@ Function afInsertWork4Denpyo_Preview()
         Exit Function
     End If
 
-    '科目計データ登録
-    If afInsertWork_EmptyData() Then
-        Exit Function
-    End If
-    If afInsertWork_KamokuData() Then
-        Exit Function
+    '科目計出力がONの場合、科目計データ登録
+    If aplngOutputCondition_Subjects = 1 Then
+        If afInsertWork_EmptyData() Then
+            Exit Function
+        End If
+        If afInsertWork_KamokuData() Then
+            Exit Function
+        End If
     End If
 
     '総計前の空行データ登録
