@@ -1543,7 +1543,7 @@ Function afInsertWork_ZeiritsubetsuData()
 
     afInsertWork_ZeiritsubetsuData = False
 
-    For xIdx = X_CON_HYOJI_FLAG_ZEIRITSUBETSU1 To X_CON_HYOJI_FLAG_ZEIRITSUBETSU2 Then
+    For xIdx = X_CON_HYOJI_FLAG_ZEIRITSUBETSU1 To X_CON_HYOJI_FLAG_ZEIRITSUBETSU2
 
         Set xParameterList = New ParameterList
         'SQL•¶
