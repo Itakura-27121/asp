@@ -1006,6 +1006,9 @@ Function afInsertWork4Denpyo_Preview()
     End If
 
     '科目計前の空行データ登録
+    If afInsertWork_EmptyData() Then
+        Exit Function
+    End If
     '科目計データ登録
 
     '総計前の空行データ登録
@@ -1305,6 +1308,107 @@ Function afInsertWork_DenpyoData()
     Case Else
         'SQL_NG
         afInsertWork_DenpyoData = False
+        If xDBResult.IsSystemRetryPossible() Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
+
+End Function
+
+Function afInsertWork_EmptyData()
+'************************************************************************
+'*  関数名      : Function afInsertWork_EmptyData
+'*  機能概要    : 空行データを登録
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+
+    afInsertWork_EmptyData = False
+
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "INSERT INTO [SVS_納品明細書4伝票k] "
+    xSql = xSql & "([SESSIONID]"
+    xSql = xSql & ",[作成日時]"
+    xSql = xSql & ",[サーバー名]"
+    xSql = xSql & ",[企業CD]"
+    xSql = xSql & ",[企業名]"
+    xSql = xSql & ",[店舗CD]"
+    xSql = xSql & ",[店舗名]"
+    xSql = xSql & ",[部門CD]"
+    xSql = xSql & ",[部門名]"
+    xSql = xSql & ",[表示ﾌﾗｸﾞ]"
+    xSql = xSql & ",[控ﾌﾗｸﾞ]"
+    xSql = xSql & ",[ﾍﾟｰｼﾞ数]"
+    xSql = xSql & ",[伝票番号]"
+    xSql = xSql & ",[仕入先CD]"
+    xSql = xSql & ",[仕入先名]"
+    xSql = xSql & ",[営業所CD]"
+    xSql = xSql & ",[営業所名]"
+    xSql = xSql & ",[科目CD]"
+    xSql = xSql & ",[精算仕入日]"
+    xSql = xSql & ",[発注日]"
+    xSql = xSql & ",[仕入日]"
+    xSql = xSql & ",[行番号]"
+    xSql = xSql & ",[選択ﾌﾗｸﾞ]"
+    xSql = xSql & ",[初回登録ﾌﾗｸﾞ]"
+    xSql = xSql & ") "
+    xSql = xSql & "SELECT"
+    xSql = xSql & " [SESSIONID]"
+    xSql = xSql & ",[作成日時]"
+    xSql = xSql & ",[サーバー名]"
+    xSql = xSql & ",[企業CD]"
+    xSql = xSql & ",[企業名]"
+    xSql = xSql & ",[店舗CD]"
+    xSql = xSql & ",[店舗名]"
+    xSql = xSql & ",[部門CD]"
+    xSql = xSql & ",[部門名]"
+    xSql = xSql & ",2"  '表示ﾌﾗｸﾞ(科目計前の空行)
+    xSql = xSql & ",0"  '控ﾌﾗｸﾞ(提出用)
+    xSql = xSql & ",0"  'ﾍﾟｰｼﾞ数
+    xSql = xSql & ",99999999"   '伝票番号
+    xSql = xSql & ",[仕入先CD]"
+    xSql = xSql & ",[仕入先名]"
+    xSql = xSql & ",[営業所CD]"
+    xSql = xSql & ",[営業所名]"
+    xSql = xSql & ",0"  '科目CD
+    xSql = xSql & ",[精算仕入日]"
+    xSql = xSql & ",[発注日]"
+    xSql = xSql & ",[仕入日]"
+    xSql = xSql & ",0"  '行番号
+    xSql = xSql & ",1"  '選択ﾌﾗｸﾞ
+    xSql = xSql & ",0"  '初回登録ﾌﾗｸﾞ
+    xSql = xSql & "WHERE [SESSIONID] = ?"
+    xSql = xSql & "AND [作成日時] = ?"
+    xSql = xSql & "AND [サーバー名] = ?"
+    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1"
+    xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 0"
+    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
+
+    'INSERT実行
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_EmptyData(default_vbsfunction.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        If xDBResult.RecordCnt = 0 Then
+            Call asSetShiirebiSearchMode(P_CON_SHORI_TARGET_TABLE_4DENPYO)
+        End If
+        afInsertWork_EmptyData = True
+    Case Else
+        'SQL_NG
+        afInsertWork_EmptyData = False
         If xDBResult.IsSystemRetryPossible() Then
             aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
         Else
