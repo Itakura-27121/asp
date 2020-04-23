@@ -2089,7 +2089,7 @@ Sub asSetShiireSearchInfo()
         Else
             apPdfOutputLoopFrom = P_CON_SHORI_TARGET_TABLE_4DENPYO
             apPdfOutputLoopTo = P_CON_SHORI_TARGET_TABLE_4DENPYO  
-        EndIf
+        End If
 End Sub
 
 Function afGetShoriTargetTableName(ByVal vTargetTable)
