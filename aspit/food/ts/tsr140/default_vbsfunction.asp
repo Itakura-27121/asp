@@ -1046,6 +1046,9 @@ Function afInsertWork4Denpyo_Preview()
             End If
         Else
             '控えのみ出力する場合
+            If afUpdateWork_AheadData() Then
+                Exit Function
+            End If
         End If
     End If
 
@@ -2227,6 +2230,54 @@ Function afInsertWork_AheadData()
         Exit Function
     End Select
     Set xParameterList = Nothing
+
+End Function
+
+Function afUpdateWork_AheadData()
+'************************************************************************
+'*  関数名      : Function afUpdateWork_AheadData
+'*  機能概要    : 控ﾌﾗｸﾞを1(控え)で更新
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
+'************************************************************************
+    afUpdateWork_AheadData = False
+
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "UPDATE [SVS_納品明細書4伝票k] "
+    xSql = xSql & " SET 控ﾌﾗｸﾞ = 1 "
+    xSql = xSql & " WHERE [SESSIONID] = ?"
+    xSql = xSql & " AND [作成日時] = ?"
+    xSql = xSql & " AND [サーバー名] = ?"
+    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
+
+    'UPDATE実行
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afUpdateWork_AheadData(default_vbsfunction.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+
+    Case Else
+        'SQL_NG
+        If xDBResult.IsSystemRetryPossible() Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
+
+    afUpdateWork_AheadData = True
 
 End Function
 
