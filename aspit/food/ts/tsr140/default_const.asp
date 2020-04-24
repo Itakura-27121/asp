@@ -1,120 +1,120 @@
-<!-- const.asp -->
+ï»¿<!-- const.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
-'*  ƒtƒ@ƒCƒ‹–¼  : const.asp
-'*  ‹@”\ŠT—v    : ’è”‚¨‚æ‚ÑAŽÀŽ¿“I‚É’è”‚Å‚ ‚éƒ‚ƒWƒ…[ƒ‹ƒOƒ[ƒoƒ‹•Ï”‚ÌéŒ¾
-'*  ”õl        : 
-'*  XV—š—ð    : Rev 16.8.25 V‹Kì¬ by ‹g‘º‚Ý
-'*              : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
+'*  ãƒ•ã‚¡ã‚¤ãƒ«å  : const.asp
+'*  æ©Ÿèƒ½æ¦‚è¦    : å®šæ•°ãŠã‚ˆã³ã€å®Ÿè³ªçš„ã«å®šæ•°ã§ã‚ã‚‹ãƒ¢ã‚¸ãƒ¥ãƒ¼ãƒ«ã‚°ãƒ­ãƒ¼ãƒãƒ«å¤‰æ•°ã®å®£è¨€
+'*  å‚™è€ƒ        : 
+'*  æ›´æ–°å±¥æ­´    : Rev 16.8.25 æ–°è¦ä½œæˆ by å‰æ‘ã¿
+'*              : Rev 20.4.16  No.90 ã€å¤–é£Ÿä¼æ¥­å´ã€‘ç´å“æ˜Žç´°æ›¸ã®4ä¼ç¥¨å‡ºåŠ›ï¼ˆs-1036ï¼‰ by å»£ç€¬
 '************************************************************************
 
-'yƒ|[ƒ^ƒ‹ƒVƒXƒeƒ€IDz
+'ã€ãƒãƒ¼ã‚¿ãƒ«ã‚·ã‚¹ãƒ†ãƒ IDã€‘
 Dim aplngConst_SystemPortalId
 aplngConst_SystemPortalId = SYS_PORTAL_ID_URIAGE
 
-'yCSSƒtƒ@ƒCƒ‹EJSƒtƒ@ƒCƒ‹E‹¤’ÊƒXƒ^ƒCƒ‹z
-Dim apstrSystemCss                          '‹@”\•ÊƒXƒ^ƒCƒ‹CSS'
-Dim apstrProgramCss                         'ƒvƒƒOƒ‰ƒ€ŒÅ—LCSS'
-Dim apstrProgramJs                          'ƒvƒƒOƒ‰ƒ€ŒÅ—LJS'
-Const P_CON_MOBILE_HEADER_WIDTH = "800px"   'PCˆÈŠO‚Å‚Ìƒwƒbƒ_•”‚Ì•(100%‚É‚·‚é‚Æ•s‹ï‡‚ªo‚é‚½‚ß)'
-    apstrSystemCss = TS_CSS '‰æ–Ê‚É‡‚í‚¹‚Ä'
+'ã€CSSãƒ•ã‚¡ã‚¤ãƒ«ãƒ»JSãƒ•ã‚¡ã‚¤ãƒ«ãƒ»å…±é€šã‚¹ã‚¿ã‚¤ãƒ«ã€‘
+Dim apstrSystemCss                          'æ©Ÿèƒ½åˆ¥ã‚¹ã‚¿ã‚¤ãƒ«CSS'
+Dim apstrProgramCss                         'ãƒ—ãƒ­ã‚°ãƒ©ãƒ å›ºæœ‰CSS'
+Dim apstrProgramJs                          'ãƒ—ãƒ­ã‚°ãƒ©ãƒ å›ºæœ‰JS'
+Const P_CON_MOBILE_HEADER_WIDTH = "800px"   'PCä»¥å¤–ã§ã®ãƒ˜ãƒƒãƒ€éƒ¨ã®å¹…(100%ã«ã™ã‚‹ã¨ä¸å…·åˆãŒå‡ºã‚‹ãŸã‚)'
+    apstrSystemCss = TS_CSS 'ç”»é¢ã«åˆã‚ã›ã¦'
     apstrProgramCss = "../tsr140/default.css?20141211a"
     apstrProgramJs  = "../tsr140/default.js?20141211a"
 
 
-'yƒ^ƒCƒgƒ‹z
-Const P_CON_TITLE_BROWSER = "”[•i/•Ô•i–¾×‘"  'ƒuƒ‰ƒEƒU‚Ìƒ^ƒCƒgƒ‹ƒo[‚É•\Ž¦‚³‚ê‚éƒ^ƒCƒgƒ‹
+'ã€ã‚¿ã‚¤ãƒˆãƒ«ã€‘
+Const P_CON_TITLE_BROWSER = "ç´å“/è¿”å“æ˜Žç´°æ›¸"  'ãƒ–ãƒ©ã‚¦ã‚¶ã®ã‚¿ã‚¤ãƒˆãƒ«ãƒãƒ¼ã«è¡¨ç¤ºã•ã‚Œã‚‹ã‚¿ã‚¤ãƒˆãƒ«
 
-'yƒTƒuƒ^ƒCƒgƒ‹z
+'ã€ã‚µãƒ–ã‚¿ã‚¤ãƒˆãƒ«ã€‘
 Const P_CON_SUB_TITLE_ID = 18010
 Const P_CON_SUB_TITLE_NO = 0
 
-'y—˜—pŽÒ‹æ•ªz
-'1:CON_ASPITA2:CON_SIIREA3:CON_HONBUA4:CON_TENPOA5:CON_SVA6:CON_MAKERKBN
+'ã€åˆ©ç”¨è€…åŒºåˆ†ã€‘
+'1:CON_ASPITã€2:CON_SIIREã€3:CON_HONBUã€4:CON_TENPOã€5:CON_SVã€6:CON_MAKERKBN
 Dim apstrComType
 Dim apstrWkComType
-Dim apblnIsAspit    'AspitŠÇ—ŽÒ‚Ìê‡Truei”N‚ÌƒeƒLƒXƒg•\Ž¦”»’è‚È‚Çj
-Dim apblnIsTenpo    '“X•Üƒ†[ƒUƒƒOƒCƒ“‚Ìê‡True
+Dim apblnIsAspit    'Aspitç®¡ç†è€…ã®å ´åˆTrueï¼ˆå¹´ã®ãƒ†ã‚­ã‚¹ãƒˆè¡¨ç¤ºåˆ¤å®šãªã©ï¼‰
+Dim apblnIsTenpo    'åº—èˆ—ãƒ¦ãƒ¼ã‚¶ãƒ­ã‚°ã‚¤ãƒ³ã®å ´åˆTrue
 apstrComType    = Trim(Session("ComType"))
 apstrWkComType  = Trim(Session("wk_ComType"))
 apblnIsAspit    = (apstrComType = CON_ASPIT)
 apblnIsTenpo    = (apstrWkComType = CON_TENPO)
 
-'yƒƒOƒIƒ“Šé‹ÆCDz
+'ã€ãƒ­ã‚°ã‚ªãƒ³ä¼æ¥­CDã€‘
 Dim aplngLogonKigyoCd
 aplngLogonKigyoCd   = cfTryCLng(Trim(Session("wk_ComCd")), 0)
 
-'yƒƒOƒIƒ““X•ÜCDz
+'ã€ãƒ­ã‚°ã‚ªãƒ³åº—èˆ—CDã€‘
 Dim aplngLogonTenpoCd
 aplngLogonTenpoCd   = cfTryCLng(Trim(Session("wk_BrcCd")), 0)
 
-'yƒƒOƒIƒ“ƒ†[ƒUz
+'ã€ãƒ­ã‚°ã‚ªãƒ³ãƒ¦ãƒ¼ã‚¶ã€‘
 Dim apstrLogonUserId
 apstrLogonUserId    = Trim(Session("LogonId"))
 
-'yƒT[ƒo[–¼z
+'ã€ã‚µãƒ¼ãƒãƒ¼åã€‘
 Dim apstrServerName
 apstrServerName     = cfGetServerName()
 
-'y“X•Ü‹æ•ªz
-'0:G_CON_TENPO_KBN_TENPOi“X•Üj
-'1:G_CON_TENPO_KBN_TENPO_HONBUi“X•Ü+–{•”j
-'2:G_CON_TENPO_KBN_TENPO_HAISOUi“X•Ü+”z‘—j
-'3:G_CON_TENPO_KBN_HONBU_HAISOUi–{•”+”z‘—j
-'4:G_CON_TENPO_KBN_HAISOUi”z‘—j
-'9:G_CON_TENPO_KBN_ALLi‘S‚Äj
-'¦“X•ÜŠÖ˜A‹¤’Ê•”•i‚Ì–¢Žg—pŽž‚Í•s—v
+'ã€åº—èˆ—åŒºåˆ†ã€‘
+'0:G_CON_TENPO_KBN_TENPOï¼ˆåº—èˆ—ï¼‰
+'1:G_CON_TENPO_KBN_TENPO_HONBUï¼ˆåº—èˆ—+æœ¬éƒ¨ï¼‰
+'2:G_CON_TENPO_KBN_TENPO_HAISOUï¼ˆåº—èˆ—+é…é€ï¼‰
+'3:G_CON_TENPO_KBN_HONBU_HAISOUï¼ˆæœ¬éƒ¨+é…é€ï¼‰
+'4:G_CON_TENPO_KBN_HAISOUï¼ˆé…é€ï¼‰
+'9:G_CON_TENPO_KBN_ALLï¼ˆå…¨ã¦ï¼‰
+'â€»åº—èˆ—é–¢é€£å…±é€šéƒ¨å“ã®æœªä½¿ç”¨æ™‚ã¯ä¸è¦
 Dim aplngTenpoKbn
 aplngTenpoKbn = G_CON_TENPO_KBN_ALL
 
-'yˆ—ƒ‚[ƒhz
-Const P_CON_SHORI_MODE_KENSAKU    = 1    'ŒŸõ‰æ–Ê
-Const P_CON_COL_KIGYO_DENPYO_NO   = 2    '-- Šé‹Æ“`•[”Ô†
+'ã€å‡¦ç†ãƒ¢ãƒ¼ãƒ‰ã€‘
+Const P_CON_SHORI_MODE_KENSAKU    = 1    'æ¤œç´¢ç”»é¢
+Const P_CON_COL_KIGYO_DENPYO_NO   = 2    '-- ä¼æ¥­ä¼ç¥¨ç•ªå·
 
-'yŒ‹‰ÊƒR[ƒhz
-Const P_CON_RESULT_CODE_KIGYO_MASTER_NONE           = 101       'Šé‹Æƒ}ƒXƒ^‚ª“o˜^‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB
-Const P_CON_RESULT_CODE_TENPO_MASTER_NONE           = 102       '“X•Üƒ}ƒXƒ^‚ª“o˜^‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB
-Const P_CON_RESULT_CODE_SHIIRESAKI_MASTER_NONE      = 103       'Žd“üæƒ}ƒXƒ^‚ª“o˜^‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB
+'ã€çµæžœã‚³ãƒ¼ãƒ‰ã€‘
+Const P_CON_RESULT_CODE_KIGYO_MASTER_NONE           = 101       'ä¼æ¥­ãƒžã‚¹ã‚¿ãŒç™»éŒ²ã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚
+Const P_CON_RESULT_CODE_TENPO_MASTER_NONE           = 102       'åº—èˆ—ãƒžã‚¹ã‚¿ãŒç™»éŒ²ã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚
+Const P_CON_RESULT_CODE_SHIIRESAKI_MASTER_NONE      = 103       'ä»•å…¥å…ˆãƒžã‚¹ã‚¿ãŒç™»éŒ²ã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚
 
 
-'y‹æ•ª’lz
-Const P_CON_SEISIKI_MEISHO     = 1  '³Ž®–¼Ì 
-Const P_CON_RYAKUSHO           = 2  '—ªÌ
+'ã€åŒºåˆ†å€¤ã€‘
+Const P_CON_SEISIKI_MEISHO     = 1  'æ­£å¼åç§° 
+Const P_CON_RYAKUSHO           = 2  'ç•¥ç§°
 
-'yo—ÍŒ`Ž®z
-Const P_CON_OUTPUT_METHOD_TANPYO  = 0   '’P•[
-Const P_CON_OUTPUT_METHOD_ICHIRAN = 1   'ˆê——
+'ã€å‡ºåŠ›å½¢å¼ã€‘
+Const P_CON_OUTPUT_METHOD_TANPYO  = 0   'å˜ç¥¨
+Const P_CON_OUTPUT_METHOD_ICHIRAN = 1   'ä¸€è¦§
 
-'y•\Ž¦ðŒz
-Const P_CON_OUTPUT_CONDITION_SUBJECTS = 0   '‰È–ÚŒvo—Í
-Const P_CON_OUTPUT_CONDITION_TOTAL    = 1   '‘Œvo—Í
+'ã€è¡¨ç¤ºæ¡ä»¶ã€‘
+Const P_CON_OUTPUT_CONDITION_SUBJECTS = 0   'ç§‘ç›®è¨ˆå‡ºåŠ›
+Const P_CON_OUTPUT_CONDITION_TOTAL    = 1   'ç·è¨ˆå‡ºåŠ›
 
-'yT‚¦o—Í•û–@z
-Const P_CON_AHEAD_EVERY = 0     '“`•[–ˆ
-Const P_CON_AHEAD_END   = 1     '“`•[–ˆ
+'ã€æŽ§ãˆå‡ºåŠ›æ–¹æ³•ã€‘
+Const P_CON_AHEAD_EVERY = 0     'ä¼ç¥¨æ¯Ž
+Const P_CON_AHEAD_END   = 1     'ä¼ç¥¨æ¯Ž
 
-'yo—Í‘ÎÛz
-Const P_CON_OUTPUT_TARGET_REPORT = 0    '”[•i–¾×‘
-Const P_CON_OUTPUT_TARGET_AHEAD  = 1    '”[•i–¾×‘(T)
+'ã€å‡ºåŠ›å¯¾è±¡ã€‘
+Const P_CON_OUTPUT_TARGET_REPORT = 0    'ç´å“æ˜Žç´°æ›¸
+Const P_CON_OUTPUT_TARGET_AHEAD  = 1    'ç´å“æ˜Žç´°æ›¸(æŽ§)
 
-'y“`•[”Ô†z
-Const P_CON_DENPYO_VALUE  = 0	'’lŽw’è
-Const P_CON_DENPYO_VALUES = 1	'•¡”Žw’è
-Const P_CON_DENPYO_RANGE  = 2	'”ÍˆÍŽw’è
+'ã€ä¼ç¥¨ç•ªå·ã€‘
+Const P_CON_DENPYO_VALUE  = 0	'å€¤æŒ‡å®š
+Const P_CON_DENPYO_VALUES = 1	'è¤‡æ•°æŒ‡å®š
+Const P_CON_DENPYO_RANGE  = 2	'ç¯„å›²æŒ‡å®š
 
-'y”’lÝ’èz
-'ƒR[ƒh“ü—ÍÅ‘å’l
+'ã€æ•°å€¤è¨­å®šã€‘
+'ã‚³ãƒ¼ãƒ‰å…¥åŠ›æœ€å¤§å€¤
 Const P_CON_MAX_CODE_MULTIPLE = 200
-'•\Ž¦Œ”‰Šú’l
+'è¡¨ç¤ºä»¶æ•°åˆæœŸå€¤
 Const P_CON_MAX_COUNT_DEFAULT = 10
-'”NÅ¬’lEÅ‘å’l
+'å¹´æœ€å°å€¤ãƒ»æœ€å¤§å€¤
 Dim P_CON_MIN_YEAR
 Dim P_CON_MAX_YEAR
 P_CON_MIN_YEAR = (Year(Now)-1)
 P_CON_MAX_YEAR = (Year(Now)+1)
 
-'y•\Ž¦Œ”ƒŠƒXƒgz
+'ã€è¡¨ç¤ºä»¶æ•°ãƒªã‚¹ãƒˆã€‘
 Dim aparrMaxCount(6)
 aparrMaxCount(0) = 5
 aparrMaxCount(1) = 10
@@ -124,19 +124,19 @@ aparrMaxCount(4) = 25
 aparrMaxCount(5) = 50
 aparrMaxCount(6) = 100
         
-'ˆ—‘ÎÛƒe[ƒuƒ‹‹æ•ª
-Const P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE = 1 '[SVS_”[•i–¾×‘]‚È‚Ç
-Const P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE  = 2 '[SVS_”[•i–¾×‘k]‚È‚Ç
-Const P_CON_SHORI_TARGET_TABLE_4DENPYO       = 3 '[SVS_”[•i–¾×‘4“`•[k]‚È‚Ç
+'å‡¦ç†å¯¾è±¡ãƒ†ãƒ¼ãƒ–ãƒ«åŒºåˆ†
+Const P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE = 1 '[SVS_ç´å“æ˜Žç´°æ›¸]ãªã©
+Const P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE  = 2 '[SVS_ç´å“æ˜Žç´°æ›¸k]ãªã©
+Const P_CON_SHORI_TARGET_TABLE_4DENPYO       = 3 '[SVS_ç´å“æ˜Žç´°æ›¸4ä¼ç¥¨k]ãªã©
 
-'Žd“ü“úŒŸõƒ‚[ƒh(aplngShiirebiSearchMode)
-Const P_CON_SHIIREBI_SEARCH_MODE_NONE          = 0 '‘ÎÛ‚È‚µ
-Const P_CON_SHIIREBI_SEARCH_MODE_BEFORE_REDUCE = 1 'ŒyŒ¸Å—¦‚æ‚è‘O
-Const P_CON_SHIIREBI_SEARCH_MODE_AFTER_REDUCE  = 2 'ŒyŒ¸Å—¦ˆÈ~
-Const P_CON_SHIIREBI_SEARCH_MODE_BOTH          = 3 'ŒyŒ¸Å—¦‚ðŒ×‚®
+'ä»•å…¥æ—¥æ¤œç´¢ãƒ¢ãƒ¼ãƒ‰(aplngShiirebiSearchMode)
+Const P_CON_SHIIREBI_SEARCH_MODE_NONE          = 0 'å¯¾è±¡ãªã—
+Const P_CON_SHIIREBI_SEARCH_MODE_BEFORE_REDUCE = 1 'è»½æ¸›ç¨ŽçŽ‡ã‚ˆã‚Šå‰
+Const P_CON_SHIIREBI_SEARCH_MODE_AFTER_REDUCE  = 2 'è»½æ¸›ç¨ŽçŽ‡ä»¥é™
+Const P_CON_SHIIREBI_SEARCH_MODE_BOTH          = 3 'è»½æ¸›ç¨ŽçŽ‡ã‚’è·¨ã
 
-'y‰æ‘œƒpƒXz
-'ŒŸõðŒŠJ•Âƒ{ƒ^ƒ“
+'ã€ç”»åƒãƒ‘ã‚¹ã€‘
+'æ¤œç´¢æ¡ä»¶é–‹é–‰ãƒœã‚¿ãƒ³
 Dim P_CON_IMG_BTN_CLOSE_SEARCH_LAYER
 Dim P_CON_IMG_BTN_OPEN_SEARCH_LAYER
     P_CON_IMG_BTN_CLOSE_SEARCH_LAYER = G_CON_IMG_BTN_CLOSE_SEARCH_LAYER_TH

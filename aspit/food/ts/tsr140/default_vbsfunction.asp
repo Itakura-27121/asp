@@ -1,24 +1,24 @@
-<!-- default_vbsfunction.asp -->
+ï»¿<!-- default_vbsfunction.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
-'*  ƒtƒ@ƒCƒ‹–¼  : default_vbsfunction.asp
-'*  ‹@”\ŠT—v    : ƒvƒƒOƒ‰ƒ€ŒÅ—L‚Ì‰æ–Ê‹¤’ÊŠÖ”VBScript
-'*  ”õl        : 
-'*  XV—š—ð    : Rev 16.8.25 V‹Kì¬ by ‹g‘º‚Ý
-'*              : Rev 17.10.4 Šé‹ÆHÞ–¼Ì‚ð M_Šé‹ÆHÞ ‚©‚çŽæ“¾‚·‚é‚æ‚¤‚ÉC³ by ¼”ö
-'*              : Rev 19.7.18  No.18_015 ŒyŒ¸Å—¦‘Î‰ž(s-57) - ‡BŽó”­’Fo—Í‹@”\ by —Í‹v
-'*              : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
+'*  ãƒ•ã‚¡ã‚¤ãƒ«å  : default_vbsfunction.asp
+'*  æ©Ÿèƒ½æ¦‚è¦    : ãƒ—ãƒ­ã‚°ãƒ©ãƒ å›ºæœ‰ã®ç”»é¢å…±é€šé–¢æ•°VBScript
+'*  å‚™è€ƒ        : 
+'*  æ›´æ–°å±¥æ­´    : Rev 16.8.25 æ–°è¦ä½œæˆ by å‰æ‘ã¿
+'*              : Rev 17.10.4 ä¼æ¥­é£Ÿæåç§°ã‚’ M_ä¼æ¥­é£Ÿæ ã‹ã‚‰å–å¾—ã™ã‚‹ã‚ˆã†ã«ä¿®æ­£ by æ¾å°¾
+'*              : Rev 19.7.18  No.18_015 è»½æ¸›ç¨ŽçŽ‡å¯¾å¿œ(s-57) - â‘¢å—ç™ºæ³¨ï¼šå‡ºåŠ›æ©Ÿèƒ½ by åŠ›ä¹…
+'*              : Rev 20.4.16  No.90 ã€å¤–é£Ÿä¼æ¥­å´ã€‘ç´å“æ˜Žç´°æ›¸ã®4ä¼ç¥¨å‡ºåŠ›ï¼ˆs-1036ï¼‰ by å»£ç€¬
 '************************************************************************
 
 Function afGetMessage(ByVal vErrorCode)
 '************************************************************************
-'*  ŠÖ”–¼      : Function afGetMessage
-'*  ‹@”\ŠT—v    : ƒGƒ‰[ƒƒbƒZ[ƒW‚ðŽæ“¾
-'*  ˆø”        : ByVal vErrorCode : ƒGƒ‰[ƒR[ƒh(IN)
-'*  –ß‚è’l      : ƒGƒ‰[ƒƒbƒZ[ƒW
-'*  ”õl        :
-'*  XV—š—ð    : Rev 16.8.25 V‹Kì¬ by ‹g‘º‚Ý
+'*  é–¢æ•°å      : Function afGetMessage
+'*  æ©Ÿèƒ½æ¦‚è¦    : ã‚¨ãƒ©ãƒ¼ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’å–å¾—
+'*  å¼•æ•°        : ByVal vErrorCode : ã‚¨ãƒ©ãƒ¼ã‚³ãƒ¼ãƒ‰(IN)
+'*  æˆ»ã‚Šå€¤      : ã‚¨ãƒ©ãƒ¼ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸
+'*  å‚™è€ƒ        :
+'*  æ›´æ–°å±¥æ­´    : Rev 16.8.25 æ–°è¦ä½œæˆ by å‰æ‘ã¿
 '************************************************************************
     Dim xMessage
     
@@ -26,19 +26,19 @@ Function afGetMessage(ByVal vErrorCode)
     Case G_CON_RESULT_CODE_SUCCESSFUL
         xMessage = ""
     Case P_CON_RESULT_CODE_KIGYO_MASTER_NONE
-        '"Šé‹Æƒ}ƒXƒ^‚ª“o˜^‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB"
-        xMessage = Replace(MSG_INF005, "{0}", "Šé‹Æ")
+        '"ä¼æ¥­ãƒžã‚¹ã‚¿ãŒç™»éŒ²ã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚"
+        xMessage = Replace(MSG_INF005, "{0}", "ä¼æ¥­")
     Case P_CON_RESULT_CODE_TENPO_MASTER_NONE
-        '"“X•Üƒ}ƒXƒ^‚ª“o˜^‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB"
-        xMessage = Replace(MSG_INF005, "{0}", "“X•Ü")
+        '"åº—èˆ—ãƒžã‚¹ã‚¿ãŒç™»éŒ²ã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚"
+        xMessage = Replace(MSG_INF005, "{0}", "åº—èˆ—")
     Case P_CON_RESULT_CODE_SHIIRESAKI_MASTER_NONE
-        '"Žd“üæƒ}ƒXƒ^‚ª“o˜^‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB"
-        xMessage = Replace(MSG_INF005, "{0}", "Žd“üæ")
+        '"ä»•å…¥å…ˆãƒžã‚¹ã‚¿ãŒç™»éŒ²ã•ã‚Œã¦ã„ã¾ã›ã‚“ã€‚"
+        xMessage = Replace(MSG_INF005, "{0}", "ä»•å…¥å…ˆ")
     Case G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-        '"Œ»ÝƒAƒNƒZƒX‚ªW’†‚µ‚Ä‚¢‚é‚©Aˆ—‚ÉŽžŠÔ‚ª‚©‚©‚Á‚Ä‚¢‚é‰Â”\«‚ª‚ ‚è‚Ü‚·B<br>‘å•Ï\‚µ–ó‚ ‚è‚Ü‚¹‚ñ‚ªA ‚µ‚Î‚ç‚­ŽžŠÔ‚ð‚ ‚¯‚Ä‚©‚çÄ“xŽÀs‚µ‚Ä‚­‚¾‚³‚¢B<br>¦ŒŸõðŒ‚ª‚ ‚éê‡‚Í€–Ú‚ði‚èž‚ñ‚Å‚©‚çÄ“xŽÀs‚µ‚Ä‚­‚¾‚³‚¢B"
+        '"ç¾åœ¨ã‚¢ã‚¯ã‚»ã‚¹ãŒé›†ä¸­ã—ã¦ã„ã‚‹ã‹ã€å‡¦ç†ã«æ™‚é–“ãŒã‹ã‹ã£ã¦ã„ã‚‹å¯èƒ½æ€§ãŒã‚ã‚Šã¾ã™ã€‚<br>å¤§å¤‰ç”³ã—è¨³ã‚ã‚Šã¾ã›ã‚“ãŒã€ ã—ã°ã‚‰ãæ™‚é–“ã‚’ã‚ã‘ã¦ã‹ã‚‰å†åº¦å®Ÿè¡Œã—ã¦ãã ã•ã„ã€‚<br>â€»æ¤œç´¢æ¡ä»¶ãŒã‚ã‚‹å ´åˆã¯é …ç›®ã‚’çµžã‚Šè¾¼ã‚“ã§ã‹ã‚‰å†åº¦å®Ÿè¡Œã—ã¦ãã ã•ã„ã€‚"
         xMessage = MSG_ERR001
     Case Else
-        '"“à•”“I‚ÈƒGƒ‰[‚ª”­¶‚µ‚Ä‚¢‚é‚½‚ß<br>ƒf[ƒ^ƒx[ƒXƒT[ƒo[‚ÉÚ‘±‚Å‚«‚Ü‚¹‚ñB<br>‘å•Ï\‚µ–ó‚ ‚è‚Ü‚¹‚ñ‚ªA‚µ‚Î‚ç‚­ŽžŠÔ‚ð‚ ‚¯‚Ä’¸‚­‚©<br>ƒwƒ‹ƒvƒfƒXƒNi0120-453-016j‚Ü‚Å‚²˜A—‚­‚¾‚³‚¢B"
+        '"å†…éƒ¨çš„ãªã‚¨ãƒ©ãƒ¼ãŒç™ºç”Ÿã—ã¦ã„ã‚‹ãŸã‚<br>ãƒ‡ãƒ¼ã‚¿ãƒ™ãƒ¼ã‚¹ã‚µãƒ¼ãƒãƒ¼ã«æŽ¥ç¶šã§ãã¾ã›ã‚“ã€‚<br>å¤§å¤‰ç”³ã—è¨³ã‚ã‚Šã¾ã›ã‚“ãŒã€ã—ã°ã‚‰ãæ™‚é–“ã‚’ã‚ã‘ã¦é ‚ãã‹<br>ãƒ˜ãƒ«ãƒ—ãƒ‡ã‚¹ã‚¯ï¼ˆ0120-453-016ï¼‰ã¾ã§ã”é€£çµ¡ãã ã•ã„ã€‚"
         xMessage = MSG_ERR057
     End Select
     
@@ -48,11 +48,11 @@ End Function
 
 Sub asCreateHtml_Common_Message()
 '************************************************************************
-'*  ŠÖ”–¼      : Sub asCreateHtml_Common_Message() 
-'*  ‹@”\ŠT—v    : ƒƒbƒZ[ƒW•\Ž¦—p‚ÌHTML‚ð¶¬‚·‚é
-'*  ˆø”        : –³‚µ
-'*  ”õl        :
-'*  XV—š—ð    : Rev 16.8.25 V‹Kì¬ by ‹g‘º‚Ý
+'*  é–¢æ•°å      : Sub asCreateHtml_Common_Message() 
+'*  æ©Ÿèƒ½æ¦‚è¦    : ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸è¡¨ç¤ºç”¨ã®HTMLã‚’ç”Ÿæˆã™ã‚‹
+'*  å¼•æ•°        : ç„¡ã—
+'*  å‚™è€ƒ        :
+'*  æ›´æ–°å±¥æ­´    : Rev 16.8.25 æ–°è¦ä½œæˆ by å‰æ‘ã¿
 '************************************************************************
 %>
 <div id="idCommonMessageBlock" class="nodisp messageBlock" style="margin-top:20px; margin-bottom:20px;">
@@ -63,14 +63,14 @@ End Sub
 
 Function afGetKessanDayGatsudoFlg(ByVal vlngKigyoCd, ByRef rlngKessanDay, ByRef rlngGatsudoFlg)
 '************************************************************************
-'*  ŠÖ”–¼      : Function afGetKessanDayGatsudoFlg
-'*  ‹@”\ŠT—v    : ŒˆŽZ“ú‚ÆŒŽ“xÌ×¸Þ‚ðŽæ“¾
-'*  ˆø”        : ByVal vlngKigyoCd    : Šé‹ÆCD(OUT)
-'*              : ByRef rlngKessanDay  : ŒˆŽZ“ú(OUT)
-'*              : ByRef rlngGatsudoFlg : ŒŽ“xÌ×¸Þ(OUT)
-'*  –ß‚è’l      : True:³íŽžAFalse:ˆÙíŽž
-'*  ”õl        :
-'*  XV—š—ð    : Rev 16.8.25 V‹Kì¬ by ‹g‘º‚Ý
+'*  é–¢æ•°å      : Function afGetKessanDayGatsudoFlg
+'*  æ©Ÿèƒ½æ¦‚è¦    : æ±ºç®—æ—¥ã¨æœˆåº¦ï¾Œï¾—ï½¸ï¾žã‚’å–å¾—
+'*  å¼•æ•°        : ByVal vlngKigyoCd    : ä¼æ¥­CD(OUT)
+'*              : ByRef rlngKessanDay  : æ±ºç®—æ—¥(OUT)
+'*              : ByRef rlngGatsudoFlg : æœˆåº¦ï¾Œï¾—ï½¸ï¾ž(OUT)
+'*  æˆ»ã‚Šå€¤      : True:æ­£å¸¸æ™‚ã€False:ç•°å¸¸æ™‚
+'*  å‚™è€ƒ        :
+'*  æ›´æ–°å±¥æ­´    : Rev 16.8.25 æ–°è¦ä½œæˆ by å‰æ‘ã¿
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -79,23 +79,23 @@ Function afGetKessanDayGatsudoFlg(ByVal vlngKigyoCd, ByRef rlngKessanDay, ByRef 
     afGetKessanDayGatsudoFlg = False
     
     Set xParameterList = New ParameterList
-    'SQL•¶
+    'SQLæ–‡
     xSql = ""
     xSql = xSql & "SELECT"
-    xSql = xSql & " [M_Šé‹Æ].[ŒˆŽZ“ú]"
-    xSql = xSql & ",[M_Šé‹Æ].[ŒŽ“xÌ×¸Þ]"
-    xSql = xSql & " FROM [M_Šé‹Æ] WITH(NOLOCK)"
+    xSql = xSql & " [M_ä¼æ¥­].[æ±ºç®—æ—¥]"
+    xSql = xSql & ",[M_ä¼æ¥­].[æœˆåº¦ï¾Œï¾—ï½¸ï¾ž]"
+    xSql = xSql & " FROM [M_ä¼æ¥­] WITH(NOLOCK)"
     If vlngKigyoCd > 0 Then
-        xSql = xSql & " WHERE [Šé‹ÆCD] = ?"
-        Call xParameterList.AddNumeric(vlngKigyoCd, 8, 0)   'Šé‹ÆCD:Numeric(8, 0)
+        xSql = xSql & " WHERE [ä¼æ¥­CD] = ?"
+        Call xParameterList.AddNumeric(vlngKigyoCd, 8, 0)   'ä¼æ¥­CD:Numeric(8, 0)
     Else
         xSql = xSql & " WHERE EXISTS "
         xSql = xSql & "(SELECT * FROM ("
         xSql = xSql & cfGetSelectedTenpoSubQuery_Param(aplngFcMode, aplngLogonKigyoCd, apstrLogonUserId, aplngTenpoKbn, apstrKitenDay, 0, "0", xParameterList)
-        xSql = xSql & ") AS WK_“X•Ü"
-        xSql = xSql & " WHERE WK_“X•Ü.Šé‹ÆCD = [M_Šé‹Æ].[Šé‹ÆCD]"
+        xSql = xSql & ") AS WK_åº—èˆ—"
+        xSql = xSql & " WHERE WK_åº—èˆ—.ä¼æ¥­CD = [M_ä¼æ¥­].[ä¼æ¥­CD]"
         xSql = xSql & ")"
-        xSql = xSql & " ORDER BY [M_Šé‹Æ].[Šé‹ÆCD]"
+        xSql = xSql & " ORDER BY [M_ä¼æ¥­].[ä¼æ¥­CD]"
     End If
     
     Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afGetKessanDayGatsudoFlg(default_vbsfunction.asp)")
@@ -115,19 +115,19 @@ End Function
 
 Function afFormatShiteiKikan(ByVal vstrDateFrom, ByVal vstrDateTo)
 '************************************************************************
-'*  ŠÖ”–¼      : Function afFormatShiteiKikan
-'*  ‹@”\ŠT—v    : •\Ž¦Žw’èŠúŠÔƒtƒH[ƒ}ƒbƒg
-'*  ˆø”        : vstrDateFrom  : ‘ÎÛŠúŠÔFrom
-'*              : vstrDateTo    : ‘ÎÛŠúŠÔTo
-'*  –ß‚è’l      : Žw’èŠúŠÔ
-'*  ”õl        :
-'*  XV—š—ð    : Rev 16.8.25 V‹Kì¬ by ‹g‘º‚Ý
+'*  é–¢æ•°å      : Function afFormatShiteiKikan
+'*  æ©Ÿèƒ½æ¦‚è¦    : è¡¨ç¤ºæŒ‡å®šæœŸé–“ãƒ•ã‚©ãƒ¼ãƒžãƒƒãƒˆ
+'*  å¼•æ•°        : vstrDateFrom  : å¯¾è±¡æœŸé–“From
+'*              : vstrDateTo    : å¯¾è±¡æœŸé–“To
+'*  æˆ»ã‚Šå€¤      : æŒ‡å®šæœŸé–“
+'*  å‚™è€ƒ        :
+'*  æ›´æ–°å±¥æ­´    : Rev 16.8.25 æ–°è¦ä½œæˆ by å‰æ‘ã¿
 '************************************************************************
     Dim xstrShiteiKikan
 
 
-    xstrShiteiKikan = cfYear(vstrDateFrom) & "”N" & cfMonth(vstrDateFrom) & "ŒŽ" & cfDay(vstrDateFrom) & "“úi" & WeekDayName(Weekday(vstrDateFrom), True) & "j"
-    xstrShiteiKikan = xstrShiteiKikan & "` " & cfYear(vstrDateTo) & "”N" & cfMonth(vstrDateTo) & "ŒŽ" & cfDay(vstrDateTo) & "“úi" & WeekDayName(Weekday(vstrDateTo), True) & "j"
+    xstrShiteiKikan = cfYear(vstrDateFrom) & "å¹´" & cfMonth(vstrDateFrom) & "æœˆ" & cfDay(vstrDateFrom) & "æ—¥ï¼ˆ" & WeekDayName(Weekday(vstrDateFrom), True) & "ï¼‰"
+    xstrShiteiKikan = xstrShiteiKikan & "ï½ž " & cfYear(vstrDateTo) & "å¹´" & cfMonth(vstrDateTo) & "æœˆ" & cfDay(vstrDateTo) & "æ—¥ï¼ˆ" & WeekDayName(Weekday(vstrDateTo), True) & "ï¼‰"
 
 
     afFormatShiteiKikan = xstrShiteiKikan
@@ -136,14 +136,14 @@ End Function
 
 Function afDeleteWork_MeisaiSearch()
 '************************************************************************
-'*  ŠÖ”–¼      : Function afDeleteWork_MeisaiSearch
-'*  ‹@”\ŠT—v    : ƒ[ƒNƒe[ƒuƒ‹“à‚Ìƒf[ƒ^Ž–‘Oíœ
-'*  ˆø”        : –³‚µ
-'*  –ß‚è’l      : True:³íŽžAFalse:ˆÙíŽž
-'*  ”õl        :
-'*  XV—š—ð    : Rev 16.8.25 V‹Kì¬ by ‹g‘º‚Ý
-'*              : Rev 19.7.18  No.18_015 ŒyŒ¸Å—¦‘Î‰ž(s-57) - ‡BŽó”­’Fo—Í‹@”\ by —Í‹v
-'*              : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
+'*  é–¢æ•°å      : Function afDeleteWork_MeisaiSearch
+'*  æ©Ÿèƒ½æ¦‚è¦    : ãƒ¯ãƒ¼ã‚¯ãƒ†ãƒ¼ãƒ–ãƒ«å†…ã®ãƒ‡ãƒ¼ã‚¿äº‹å‰å‰Šé™¤
+'*  å¼•æ•°        : ç„¡ã—
+'*  æˆ»ã‚Šå€¤      : True:æ­£å¸¸æ™‚ã€False:ç•°å¸¸æ™‚
+'*  å‚™è€ƒ        :
+'*  æ›´æ–°å±¥æ­´    : Rev 16.8.25 æ–°è¦ä½œæˆ by å‰æ‘ã¿
+'*              : Rev 19.7.18  No.18_015 è»½æ¸›ç¨ŽçŽ‡å¯¾å¿œ(s-57) - â‘¢å—ç™ºæ³¨ï¼šå‡ºåŠ›æ©Ÿèƒ½ by åŠ›ä¹…
+'*              : Rev 20.4.16  No.90 ã€å¤–é£Ÿä¼æ¥­å´ã€‘ç´å“æ˜Žç´°æ›¸ã®4ä¼ç¥¨å‡ºåŠ›ï¼ˆs-1036ï¼‰ by å»£ç€¬
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -161,25 +161,25 @@ Function afDeleteWork_MeisaiSearch()
         xLoopTo = P_CON_SHORI_TARGET_TABLE_4DENPYO
     End If
     
-    'ƒ[ƒNíœ‚Í‘ÎÛ‚ÉŒÀ‚ç‚¸‘S‚Äs‚¤
+    'ãƒ¯ãƒ¼ã‚¯å‰Šé™¤ã¯å¯¾è±¡ã«é™ã‚‰ãšå…¨ã¦è¡Œã†
     Dim xTargetTable
     For xTargetTable = xLoopFrom To xLoopTo
         Dim xTable
         xTable = afGetShoriTargetTableName(xTargetTable)
     
         Set xParameterList = New ParameterList
-        'SQL•¶
+        'SQLæ–‡
         xSql = ""
         xSql = xSql & "DELETE FROM [" & xTable & "] "
         xSql = xSql & " WHERE [SESSIONID] = ?"
-        xSql = xSql & " AND [ì¬“úŽž] = ?"
-        xSql = xSql & " AND [ƒT[ƒo[–¼] = ?"
+        xSql = xSql & " AND [ä½œæˆæ—¥æ™‚] = ?"
+        xSql = xSql & " AND [ã‚µãƒ¼ãƒãƒ¼å] = ?"
 
         Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
-        Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ì¬“úŽž, varchar(19)
-        Call xParameterList.AddVarchar(apstrServerName, 20)         'ƒT[ƒo[–¼, varchar(20)
+        Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ä½œæˆæ—¥æ™‚, varchar(19)
+        Call xParameterList.AddVarchar(apstrServerName, 20)         'ã‚µãƒ¼ãƒãƒ¼å, varchar(20)
    
-        'DELETEŽÀs
+        'DELETEå®Ÿè¡Œ
         Set xDBResult = cfExecuteSql(xSql, xParameterList, "afDeleteWork_MeisaiSearch(kensakuLoad_meisai.asp)")
         Select Case xDBResult.Code
         Case SQL_SUCCESS
@@ -203,14 +203,14 @@ End Function
 
 Function afInsertWork_MeisaiSearch()
 '************************************************************************
-'*  ŠÖ”–¼      : Function afInsertWork_MeisaiSearch
-'*  ‹@”\ŠT—v    : ŒŸõŒ‹‰Ê‚ðƒ[ƒNƒe[ƒuƒ‹‚É“o˜^
-'*  ˆø”        : –³‚µ
-'*  –ß‚è’l      : True:³íŽžAFalse:ˆÙíŽž
-'*  ”õl        :
-'*  XV—š—ð    : Rev 16.8.25 V‹Kì¬ by ‹g‘º‚Ý
-'*              : Rev 17.10.4 Šé‹ÆHÞ–¼Ì‚ð M_Šé‹ÆHÞ ‚©‚çŽæ“¾‚·‚é‚æ‚¤‚ÉC³ by ¼”ö
-'*              : Rev 19.7.18  No.18_015 ŒyŒ¸Å—¦‘Î‰ž(s-57) - ‡BŽó”­’Fo—Í‹@”\ by —Í‹v
+'*  é–¢æ•°å      : Function afInsertWork_MeisaiSearch
+'*  æ©Ÿèƒ½æ¦‚è¦    : æ¤œç´¢çµæžœã‚’ãƒ¯ãƒ¼ã‚¯ãƒ†ãƒ¼ãƒ–ãƒ«ã«ç™»éŒ²
+'*  å¼•æ•°        : ç„¡ã—
+'*  æˆ»ã‚Šå€¤      : True:æ­£å¸¸æ™‚ã€False:ç•°å¸¸æ™‚
+'*  å‚™è€ƒ        :
+'*  æ›´æ–°å±¥æ­´    : Rev 16.8.25 æ–°è¦ä½œæˆ by å‰æ‘ã¿
+'*              : Rev 17.10.4 ä¼æ¥­é£Ÿæåç§°ã‚’ M_ä¼æ¥­é£Ÿæ ã‹ã‚‰å–å¾—ã™ã‚‹ã‚ˆã†ã«ä¿®æ­£ by æ¾å°¾
+'*              : Rev 19.7.18  No.18_015 è»½æ¸›ç¨ŽçŽ‡å¯¾å¿œ(s-57) - â‘¢å—ç™ºæ³¨ï¼šå‡ºåŠ›æ©Ÿèƒ½ by åŠ›ä¹…
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -227,359 +227,359 @@ Function afInsertWork_MeisaiSearch()
         xTable = afGetShoriTargetTableName(xTargetTable)
     
         Set xParameterList = New ParameterList
-        'SQL•¶
+        'SQLæ–‡
         xSql = ""
         xSql = xSql & "INSERT INTO [" & xTable & "] "
         xSql = xSql & "([SESSIONID]"
-        xSql = xSql & ",[ì¬“úŽž]"
-        xSql = xSql & ",[ƒT[ƒo[–¼]"
-        xSql = xSql & ",[Šé‹ÆCD]"
-        xSql = xSql & ",[Šé‹Æ–¼]"
-        xSql = xSql & ",[“X•ÜCD]"
-        xSql = xSql & ",[“X•Ü–¼]"
-        xSql = xSql & ",[•”–åCD]"
-        xSql = xSql & ",[•”–å–¼]"
-        xSql = xSql & ",[“`•[”Ô†]"
-        xSql = xSql & ",[“`•[‹æ•ª]"
-        xSql = xSql & ",[Žd“üæCD]"
-        xSql = xSql & ",[Žd“üæ–¼]"
-        xSql = xSql & ",[‰c‹ÆŠCD]"
-        xSql = xSql & ",[‰c‹ÆŠ–¼]"
-        xSql = xSql & ",[¸ŽZŽd“ü“ú]"
-        xSql = xSql & ",[”­’“ú]"
-        xSql = xSql & ",[Žd“ü“ú]"
-        xSql = xSql & ",[s”Ô†]"
-        xSql = xSql & ",[Šé‹ÆHÞCD]"
-        xSql = xSql & ",[Šé‹ÆHÞ–¼]"
-        xSql = xSql & ",[‹ÆŽÒHÞCD]"
-        xSql = xSql & ",[‹ÆŽÒHÞ–¼]"
-        xSql = xSql & ",[‹KŠi]"
-        xSql = xSql & ",[“ü”]"
-        xSql = xSql & ",[”­’”—Ê]"
-        xSql = xSql & ",[”­’’PˆÊ]"
-        xSql = xSql & ",[’PˆÊ]"
-        xSql = xSql & ",[o‰×”]"
-        xSql = xSql & ",[“X•Ü’P‰¿]"
-        xSql = xSql & ",[“X•Ü‹àŠz]"
-        xSql = xSql & ",[Åo—Í‹æ•ª]"
-        xSql = xSql & ",[ŠOÅ‘ÎÛ‹àŠz]"
-        xSql = xSql & ",[“`•[Á”ïÅ]"
-        xSql = xSql & ",[“X•Ü“`•[‡Œv‹àŠz]"
-        xSql = xSql & ",[“`•[‡Œv‹àŠz]"
-        xSql = xSql & ",[‘I‘ðÌ×¸Þ]"
-        xSql = xSql & ",[“`•[”­s‹æ•ª]"
+        xSql = xSql & ",[ä½œæˆæ—¥æ™‚]"
+        xSql = xSql & ",[ã‚µãƒ¼ãƒãƒ¼å]"
+        xSql = xSql & ",[ä¼æ¥­CD]"
+        xSql = xSql & ",[ä¼æ¥­å]"
+        xSql = xSql & ",[åº—èˆ—CD]"
+        xSql = xSql & ",[åº—èˆ—å]"
+        xSql = xSql & ",[éƒ¨é–€CD]"
+        xSql = xSql & ",[éƒ¨é–€å]"
+        xSql = xSql & ",[ä¼ç¥¨ç•ªå·]"
+        xSql = xSql & ",[ä¼ç¥¨åŒºåˆ†]"
+        xSql = xSql & ",[ä»•å…¥å…ˆCD]"
+        xSql = xSql & ",[ä»•å…¥å…ˆå]"
+        xSql = xSql & ",[å–¶æ¥­æ‰€CD]"
+        xSql = xSql & ",[å–¶æ¥­æ‰€å]"
+        xSql = xSql & ",[ç²¾ç®—ä»•å…¥æ—¥]"
+        xSql = xSql & ",[ç™ºæ³¨æ—¥]"
+        xSql = xSql & ",[ä»•å…¥æ—¥]"
+        xSql = xSql & ",[è¡Œç•ªå·]"
+        xSql = xSql & ",[ä¼æ¥­é£ŸæCD]"
+        xSql = xSql & ",[ä¼æ¥­é£Ÿæå]"
+        xSql = xSql & ",[æ¥­è€…é£ŸæCD]"
+        xSql = xSql & ",[æ¥­è€…é£Ÿæå]"
+        xSql = xSql & ",[è¦æ ¼]"
+        xSql = xSql & ",[å…¥æ•°]"
+        xSql = xSql & ",[ç™ºæ³¨æ•°é‡]"
+        xSql = xSql & ",[ç™ºæ³¨å˜ä½]"
+        xSql = xSql & ",[å˜ä½]"
+        xSql = xSql & ",[å‡ºè·æ•°]"
+        xSql = xSql & ",[åº—èˆ—å˜ä¾¡]"
+        xSql = xSql & ",[åº—èˆ—é‡‘é¡]"
+        xSql = xSql & ",[ç¨Žå‡ºåŠ›åŒºåˆ†]"
+        xSql = xSql & ",[å¤–ç¨Žå¯¾è±¡é‡‘é¡]"
+        xSql = xSql & ",[ä¼ç¥¨æ¶ˆè²»ç¨Ž]"
+        xSql = xSql & ",[åº—èˆ—ä¼ç¥¨åˆè¨ˆé‡‘é¡]"
+        xSql = xSql & ",[ä¼ç¥¨åˆè¨ˆé‡‘é¡]"
+        xSql = xSql & ",[é¸æŠžï¾Œï¾—ï½¸ï¾ž]"
+        xSql = xSql & ",[ä¼ç¥¨ç™ºè¡ŒåŒºåˆ†]"
         If xTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Then
-            xSql = xSql & "   , [Å—¦] "
-            xSql = xSql & "   , [o‰×–¾×”õl] "
-            xSql = xSql & "   , [’P‰¿ƒ‰ƒxƒ‹] "
-            xSql = xSql & "   , [“KŠi¿‹‘”­sŽ–‹ÆŽÒ”Ô†] "
-            xSql = xSql & "   , [•Ô•iŒ³”NŒŽ] "
-            xSql = xSql & "   , [“KŠi¿‹‘_Šm”FƒƒbƒZ[ƒW] "
-            xSql = xSql & "   , [‹ŒÅ—¦Ì×¸Þ] "
-            xSql = xSql & "   , [‡Œv—“_Å”²‡Œv] "
-            xSql = xSql & "   , [‡Œv—“_Á”ïÅ] "
-            xSql = xSql & "   , [‡Œv—“_Åž‡Œv] "
-            xSql = xSql & "   , [‡Œv—“_‹ŒÅ—¦_Å”²‡Œv] "
-            xSql = xSql & "   , [‡Œv—“_‹ŒÅ—¦_Á”ïÅ] "
-            xSql = xSql & "   , [‡Œv—“_‹ŒÅ—¦_Åž‡Œv] "
-            xSql = xSql & "   , [‡Œv—“_‹ŒÅ—¦_“àÅž‡Œv] "
-            xSql = xSql & "   , [‡Œv—“_ŒyŒ¸Å—¦_Å—¦’l] "
-            xSql = xSql & "   , [‡Œv—“_ŒyŒ¸Å—¦_Å”²‡Œv] "
-            xSql = xSql & "   , [‡Œv—“_ŒyŒ¸Å—¦_Á”ïÅ] "
-            xSql = xSql & "   , [‡Œv—“_ŒyŒ¸Å—¦_Åž‡Œv] "
-            xSql = xSql & "   , [‡Œv—“_ŒyŒ¸Å—¦_“àÅž‡Œv] "
-            xSql = xSql & "   , [‡Œv—“_•W€Å—¦_Å—¦’l] "
-            xSql = xSql & "   , [‡Œv—“_•W€Å—¦_Å”²‡Œv] "
-            xSql = xSql & "   , [‡Œv—“_•W€Å—¦_Á”ïÅ] "
-            xSql = xSql & "   , [‡Œv—“_•W€Å—¦_Åž‡Œv] "
-            xSql = xSql & "   , [‡Œv—“_•W€Å—¦_“àÅž‡Œv] "
-            xSql = xSql & "   , [‡Œv—“_”ñ‰ÛÅ‡Œv] "
-            xSql = xSql & "   , [Á”ïÅŒvŽZ•û–@‹æ•ª] "
-            xSql = xSql & "   , [Á”ïÅŒvŽZ•û–@Ø‘Ö“ú] "
+            xSql = xSql & "   , [ç¨ŽçŽ‡] "
+            xSql = xSql & "   , [å‡ºè·æ˜Žç´°å‚™è€ƒ] "
+            xSql = xSql & "   , [å˜ä¾¡ãƒ©ãƒ™ãƒ«] "
+            xSql = xSql & "   , [é©æ ¼è«‹æ±‚æ›¸ç™ºè¡Œäº‹æ¥­è€…ç•ªå·] "
+            xSql = xSql & "   , [è¿”å“å…ƒå¹´æœˆ] "
+            xSql = xSql & "   , [é©æ ¼è«‹æ±‚æ›¸_ç¢ºèªãƒ¡ãƒƒã‚»ãƒ¼ã‚¸] "
+            xSql = xSql & "   , [æ—§ç¨ŽçŽ‡ï¾Œï¾—ï½¸ï¾ž] "
+            xSql = xSql & "   , [åˆè¨ˆæ¬„_ç¨ŽæŠœåˆè¨ˆ] "
+            xSql = xSql & "   , [åˆè¨ˆæ¬„_æ¶ˆè²»ç¨Ž] "
+            xSql = xSql & "   , [åˆè¨ˆæ¬„_ç¨Žè¾¼åˆè¨ˆ] "
+            xSql = xSql & "   , [åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ] "
+            xSql = xSql & "   , [åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] "
+            xSql = xSql & "   , [åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ] "
+            xSql = xSql & "   , [åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ] "
+            xSql = xSql & "   , [åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤] "
+            xSql = xSql & "   , [åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ] "
+            xSql = xSql & "   , [åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] "
+            xSql = xSql & "   , [åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ] "
+            xSql = xSql & "   , [åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ] "
+            xSql = xSql & "   , [åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤] "
+            xSql = xSql & "   , [åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ] "
+            xSql = xSql & "   , [åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] "
+            xSql = xSql & "   , [åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ] "
+            xSql = xSql & "   , [åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ] "
+            xSql = xSql & "   , [åˆè¨ˆæ¬„_éžèª²ç¨Žåˆè¨ˆ] "
+            xSql = xSql & "   , [æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åŒºåˆ†] "
+            xSql = xSql & "   , [æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åˆ‡æ›¿æ—¥] "
         End If
         xSql = xSql & ") "
         xSql = xSql & "SELECT"
         xSql = xSql & " ? AS [SESSIONID]"
-        xSql = xSql & ",? AS [ì¬“úŽž]"
-        xSql = xSql & ",? AS [ƒT[ƒo[–¼]"
+        xSql = xSql & ",? AS [ä½œæˆæ—¥æ™‚]"
+        xSql = xSql & ",? AS [ã‚µãƒ¼ãƒãƒ¼å]"
         Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
-        Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         'ì¬“úŽž, varchar(19)
-        Call xParameterList.AddVarchar(apstrServerName, 20)             'ƒT[ƒo[–¼, varchar(20)
-        xSql = xSql & ",[Žd“ü“`•[].[Šé‹ÆCD]"
-        xSql = xSql & ",[M_Šé‹Æ].[Šé‹Æ–¼Ì]"
-        xSql = xSql & ",[Žd“ü“`•[].[“X•ÜCD]"
-        xSql = xSql & ",[M_“X•Ü].[“X•Ü–¼Ì]"
-        xSql = xSql & ",[Žd“ü“`•[].[•”–åCD]"
-        xSql = xSql & ",ISNULL([•”–å–¼Ì],'') AS •”–å–¼Ì"
-        xSql = xSql & ",[Žd“ü“`•[].[Šé‹Æ“`•[”Ô†]"
-        xSql = xSql & ",[“`•[‹æ•ª]"
-        xSql = xSql & ",[Žd“ü“`•[].[Žd“üæCD]"
+        Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         'ä½œæˆæ—¥æ™‚, varchar(19)
+        Call xParameterList.AddVarchar(apstrServerName, 20)             'ã‚µãƒ¼ãƒãƒ¼å, varchar(20)
+        xSql = xSql & ",[ä»•å…¥ä¼ç¥¨].[ä¼æ¥­CD]"
+        xSql = xSql & ",[M_ä¼æ¥­].[ä¼æ¥­åç§°]"
+        xSql = xSql & ",[ä»•å…¥ä¼ç¥¨].[åº—èˆ—CD]"
+        xSql = xSql & ",[M_åº—èˆ—].[åº—èˆ—åç§°]"
+        xSql = xSql & ",[ä»•å…¥ä¼ç¥¨].[éƒ¨é–€CD]"
+        xSql = xSql & ",ISNULL([éƒ¨é–€åç§°],'') AS éƒ¨é–€åç§°"
+        xSql = xSql & ",[ä»•å…¥ä¼ç¥¨].[ä¼æ¥­ä¼ç¥¨ç•ªå·]"
+        xSql = xSql & ",[ä¼ç¥¨åŒºåˆ†]"
+        xSql = xSql & ",[ä»•å…¥ä¼ç¥¨].[ä»•å…¥å…ˆCD]"
         If apMeishoShubetu = P_CON_SEISIKI_MEISHO Then
-            xSql = xSql & ",[Žd“üæ–¼Ì]"
+            xSql = xSql & ",[ä»•å…¥å…ˆåç§°]"
         Else
-            xSql = xSql & ",[M_Šé‹ÆŽd“üæ].[Žd“üæ—ªÌ]"
+            xSql = xSql & ",[M_ä¼æ¥­ä»•å…¥å…ˆ].[ä»•å…¥å…ˆç•¥ç§°]"
         End If
-        xSql = xSql & ",[Žd“ü“`•[].[Žd“üæ‰c‹ÆŠCD]"
-        xSql = xSql & ",ISNULL([‰c‹ÆŠ–¼Ì],'') AS ‰c‹ÆŠ–¼Ì"
-        xSql = xSql & ",[¸ŽZŽd“ü“ú]"
-        xSql = xSql & ",ISNULL([”­’“ú],'') AS ”­’“ú"
-        xSql = xSql & ",ISNULL([Žd“ü“ú],'') AS Žd“ü“ú"
-        xSql = xSql & ",[S_Žd“ü“`•[MF].[s”Ô†]"
-        xSql = xSql & ",ISNULL([S_Žd“ü“`•[MF].[Šé‹ÆHÞCD],'') AS Šé‹ÆHÞCD"
-        xSql = xSql & ",ISNULL([M_Šé‹ÆHÞ].[Šé‹ÆHÞ–¼Ì],'') AS Šé‹ÆHÞ–¼Ì"
-        xSql = xSql & ",[M_‹ÆŽÒŠé‹ÆHÞ].[‹ÆŽÒHÞCD]"
-        xSql = xSql & ",[M_‹ÆŽÒŠé‹ÆHÞ].[‹ÆŽÒHÞ–¼Ì]"
-        xSql = xSql & ",[M_‹ÆŽÒŠé‹ÆHÞ].[‹KŠi]"
-        xSql = xSql & ",[M_‹ÆŽÒŠé‹ÆHÞ].[”­’“ü”]"
-        xSql = xSql & ",ISNULL([”­’”—Ê],0) AS ”­’”—Ê"
-        xSql = xSql & ",ISNULL([”­’’PˆÊ].[’PˆÊ–¼Ì],'') AS ”­’’PˆÊ"
-        xSql = xSql & ",ISNULL([’P‰¿’PˆÊ].[’PˆÊ–¼Ì],'') AS ’P‰¿’PˆÊ"
-        xSql = xSql & ",CASE WHEN [Žd“ü“`•[].[“`•[‹æ•ª] = 1 THEN [S_Žd“ü“`•[MF].[Žd“ü”—Ê] * -1"
-        xSql = xSql & "      ELSE [S_Žd“ü“`•[MF].[Žd“ü”—Ê] END AS o‰×”"
+        xSql = xSql & ",[ä»•å…¥ä¼ç¥¨].[ä»•å…¥å…ˆå–¶æ¥­æ‰€CD]"
+        xSql = xSql & ",ISNULL([å–¶æ¥­æ‰€åç§°],'') AS å–¶æ¥­æ‰€åç§°"
+        xSql = xSql & ",[ç²¾ç®—ä»•å…¥æ—¥]"
+        xSql = xSql & ",ISNULL([ç™ºæ³¨æ—¥],'') AS ç™ºæ³¨æ—¥"
+        xSql = xSql & ",ISNULL([ä»•å…¥æ—¥],'') AS ä»•å…¥æ—¥"
+        xSql = xSql & ",[S_ä»•å…¥ä¼ç¥¨MF].[è¡Œç•ªå·]"
+        xSql = xSql & ",ISNULL([S_ä»•å…¥ä¼ç¥¨MF].[ä¼æ¥­é£ŸæCD],'') AS ä¼æ¥­é£ŸæCD"
+        xSql = xSql & ",ISNULL([M_ä¼æ¥­é£Ÿæ].[ä¼æ¥­é£Ÿæåç§°],'') AS ä¼æ¥­é£Ÿæåç§°"
+        xSql = xSql & ",[M_æ¥­è€…ä¼æ¥­é£Ÿæ].[æ¥­è€…é£ŸæCD]"
+        xSql = xSql & ",[M_æ¥­è€…ä¼æ¥­é£Ÿæ].[æ¥­è€…é£Ÿæåç§°]"
+        xSql = xSql & ",[M_æ¥­è€…ä¼æ¥­é£Ÿæ].[è¦æ ¼]"
+        xSql = xSql & ",[M_æ¥­è€…ä¼æ¥­é£Ÿæ].[ç™ºæ³¨å…¥æ•°]"
+        xSql = xSql & ",ISNULL([ç™ºæ³¨æ•°é‡],0) AS ç™ºæ³¨æ•°é‡"
+        xSql = xSql & ",ISNULL([ç™ºæ³¨å˜ä½].[å˜ä½åç§°],'') AS ç™ºæ³¨å˜ä½"
+        xSql = xSql & ",ISNULL([å˜ä¾¡å˜ä½].[å˜ä½åç§°],'') AS å˜ä¾¡å˜ä½"
+        xSql = xSql & ",CASE WHEN [ä»•å…¥ä¼ç¥¨].[ä¼ç¥¨åŒºåˆ†] = 1 THEN [S_ä»•å…¥ä¼ç¥¨MF].[ä»•å…¥æ•°é‡] * -1"
+        xSql = xSql & "      ELSE [S_ä»•å…¥ä¼ç¥¨MF].[ä»•å…¥æ•°é‡] END AS å‡ºè·æ•°"
         If xTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Then    
-            xSql = xSql & "   , CASE WHEN dbo.fn_GetGetsudo([Žd“ü“`•[].[¸ŽZŽd“ü“ú],[M_Šé‹ÆŽd“üæ].[’÷“ú],1) < [M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ•û–@Ø‘ÖŒŽ“x] "
-            xSql = xSql & "          THEN [S_Žd“ü“`•[MF].[“X•ÜŽd“ü’P‰¿] "
-            xSql = xSql & "          ELSE CASE WHEN [M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ•û–@‹æ•ª] = 1 THEN [S_Žd“ü“`•[MF].[“X•ÜÅ”²’P‰¿] "
-            xSql = xSql & "                    WHEN [M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ•û–@‹æ•ª] = 2 THEN [S_Žd“ü“`•[MF].[“X•ÜÅ”²’P‰¿] + [S_Žd“ü“`•[MF].[“X•Ü’P‰¿Á”ïÅ] "
+            xSql = xSql & "   , CASE WHEN dbo.fn_GetGetsudo([ä»•å…¥ä¼ç¥¨].[ç²¾ç®—ä»•å…¥æ—¥],[M_ä¼æ¥­ä»•å…¥å…ˆ].[ç· æ—¥],1) < [M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åˆ‡æ›¿æœˆåº¦] "
+            xSql = xSql & "          THEN [S_ä»•å…¥ä¼ç¥¨MF].[åº—èˆ—ä»•å…¥å˜ä¾¡] "
+            xSql = xSql & "          ELSE CASE WHEN [M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åŒºåˆ†] = 1 THEN [S_ä»•å…¥ä¼ç¥¨MF].[åº—èˆ—ç¨ŽæŠœå˜ä¾¡] "
+            xSql = xSql & "                    WHEN [M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åŒºåˆ†] = 2 THEN [S_ä»•å…¥ä¼ç¥¨MF].[åº—èˆ—ç¨ŽæŠœå˜ä¾¡] + [S_ä»•å…¥ä¼ç¥¨MF].[åº—èˆ—å˜ä¾¡æ¶ˆè²»ç¨Ž] "
             xSql = xSql & "                    ELSE 0 "
             xSql = xSql & "               END "
-            xSql = xSql & "     END AS [“X•Ü’P‰¿] "
-            xSql = xSql & "   , CASE WHEN [Žd“ü“`•[].[“`•[‹æ•ª] = 1 THEN -1 ELSE 1 END * "
+            xSql = xSql & "     END AS [åº—èˆ—å˜ä¾¡] "
+            xSql = xSql & "   , CASE WHEN [ä»•å…¥ä¼ç¥¨].[ä¼ç¥¨åŒºåˆ†] = 1 THEN -1 ELSE 1 END * "
             xSql = xSql & "     CASE "
-            '                        ƒCƒ“ƒ{ƒCƒX”ñ‘Î‰žŒvŽZ‚Ìê‡
-            '                        @Ë–¾×‹àŠz‚»‚Ì‚Ü‚Üi“àÅžj
-            xSql = xSql & "          WHEN dbo.fn_GetGetsudo([Žd“ü“`•[].[¸ŽZŽd“ü“ú],[M_Šé‹ÆŽd“üæ].[’÷“ú],1) < [M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ•û–@Ø‘ÖŒŽ“x] "
-            xSql = xSql & "          THEN [S_Žd“ü“`•[MF].[“X•ÜŽd“ü‹àŠz] "
-            '                        ƒCƒ“ƒ{ƒCƒX‘Î‰žŒvŽZiÅ”²Ïãj‚Å“àÅHÞ‚Ìê‡
-            '                        @ËÅ”²‹àŠz‚ðŒvŽZ 
-            xSql = xSql & "          WHEN [M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ•û–@‹æ•ª] = 1 AND [S_Žd“ü“`•[MF].[Á”ïÅ‹æ•ª] = 1"
-            xSql = xSql & "          THEN dbo.fn_‹àŠzŒvŽZ_®”’[”ˆ—([S_Žd“ü“`•[MF].[“X•ÜÅ”²’P‰¿] * [S_Žd“ü“`•[MF].[Žd“ü”—Ê], [M_Šé‹ÆŽd“üæ].[‡Œv’[”Œ…”], [M_Šé‹ÆŽd“üæ].[‡Œv’[”ˆ—‹æ•ª]) "
-            '                        ƒCƒ“ƒ{ƒCƒX‘Î‰žŒvŽZiÅžÏãj‚ÅŠOÅHÞ‚Ìê‡
-            '                        @Ë“àÅ‹àŠz‚ðŒvŽZ 
-            xSql = xSql & "          WHEN [M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ•û–@‹æ•ª] = 2 AND [S_Žd“ü“`•[MF].[Á”ïÅ‹æ•ª] = 0"
-            xSql = xSql & "          THEN dbo.fn_‹àŠzŒvŽZ_®”’[”ˆ—(([S_Žd“ü“`•[MF].[“X•ÜÅ”²’P‰¿] + [S_Žd“ü“`•[MF].[“X•Ü’P‰¿Á”ïÅ]) * [S_Žd“ü“`•[MF].[Žd“ü”—Ê], [M_Šé‹ÆŽd“üæ].[‡Œv’[”Œ…”], [M_Šé‹ÆŽd“üæ].[‡Œv’[”ˆ—‹æ•ª]) "
-            '                        ã‹LˆÈŠO
-            '                        @Ë–¾×‹àŠz‚»‚Ì‚Ü‚ÜiŒvŽZ•û–@‚Æ–¾×‹àŠz‚ªˆê’vj
-            xSql = xSql & "          ELSE [S_Žd“ü“`•[MF].[“X•ÜŽd“ü‹àŠz] "
-            xSql = xSql & "      END AS [“X•Ü‹àŠz] "
+            '                        ã‚¤ãƒ³ãƒœã‚¤ã‚¹éžå¯¾å¿œè¨ˆç®—ã®å ´åˆ
+            '                        ã€€â‡’æ˜Žç´°é‡‘é¡ãã®ã¾ã¾ï¼ˆå†…ç¨Žè¾¼ï¼‰
+            xSql = xSql & "          WHEN dbo.fn_GetGetsudo([ä»•å…¥ä¼ç¥¨].[ç²¾ç®—ä»•å…¥æ—¥],[M_ä¼æ¥­ä»•å…¥å…ˆ].[ç· æ—¥],1) < [M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åˆ‡æ›¿æœˆåº¦] "
+            xSql = xSql & "          THEN [S_ä»•å…¥ä¼ç¥¨MF].[åº—èˆ—ä»•å…¥é‡‘é¡] "
+            '                        ã‚¤ãƒ³ãƒœã‚¤ã‚¹å¯¾å¿œè¨ˆç®—ï¼ˆç¨ŽæŠœç©ä¸Šï¼‰ã§å†…ç¨Žé£Ÿæã®å ´åˆ
+            '                        ã€€â‡’ç¨ŽæŠœé‡‘é¡ã‚’è¨ˆç®— 
+            xSql = xSql & "          WHEN [M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åŒºåˆ†] = 1 AND [S_ä»•å…¥ä¼ç¥¨MF].[æ¶ˆè²»ç¨ŽåŒºåˆ†] = 1"
+            xSql = xSql & "          THEN dbo.fn_é‡‘é¡è¨ˆç®—_æ•´æ•°ç«¯æ•°å‡¦ç†([S_ä»•å…¥ä¼ç¥¨MF].[åº—èˆ—ç¨ŽæŠœå˜ä¾¡] * [S_ä»•å…¥ä¼ç¥¨MF].[ä»•å…¥æ•°é‡], [M_ä¼æ¥­ä»•å…¥å…ˆ].[åˆè¨ˆç«¯æ•°æ¡æ•°], [M_ä¼æ¥­ä»•å…¥å…ˆ].[åˆè¨ˆç«¯æ•°å‡¦ç†åŒºåˆ†]) "
+            '                        ã‚¤ãƒ³ãƒœã‚¤ã‚¹å¯¾å¿œè¨ˆç®—ï¼ˆç¨Žè¾¼ç©ä¸Šï¼‰ã§å¤–ç¨Žé£Ÿæã®å ´åˆ
+            '                        ã€€â‡’å†…ç¨Žé‡‘é¡ã‚’è¨ˆç®— 
+            xSql = xSql & "          WHEN [M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åŒºåˆ†] = 2 AND [S_ä»•å…¥ä¼ç¥¨MF].[æ¶ˆè²»ç¨ŽåŒºåˆ†] = 0"
+            xSql = xSql & "          THEN dbo.fn_é‡‘é¡è¨ˆç®—_æ•´æ•°ç«¯æ•°å‡¦ç†(([S_ä»•å…¥ä¼ç¥¨MF].[åº—èˆ—ç¨ŽæŠœå˜ä¾¡] + [S_ä»•å…¥ä¼ç¥¨MF].[åº—èˆ—å˜ä¾¡æ¶ˆè²»ç¨Ž]) * [S_ä»•å…¥ä¼ç¥¨MF].[ä»•å…¥æ•°é‡], [M_ä¼æ¥­ä»•å…¥å…ˆ].[åˆè¨ˆç«¯æ•°æ¡æ•°], [M_ä¼æ¥­ä»•å…¥å…ˆ].[åˆè¨ˆç«¯æ•°å‡¦ç†åŒºåˆ†]) "
+            '                        ä¸Šè¨˜ä»¥å¤–
+            '                        ã€€â‡’æ˜Žç´°é‡‘é¡ãã®ã¾ã¾ï¼ˆè¨ˆç®—æ–¹æ³•ã¨æ˜Žç´°é‡‘é¡ãŒä¸€è‡´ï¼‰
+            xSql = xSql & "          ELSE [S_ä»•å…¥ä¼ç¥¨MF].[åº—èˆ—ä»•å…¥é‡‘é¡] "
+            xSql = xSql & "      END AS [åº—èˆ—é‡‘é¡] "
         Else
-            xSql = xSql & ",[“X•ÜŽd“ü’P‰¿]"
-	        xSql = xSql & ", CASE WHEN [Žd“ü“`•[].[“`•[‹æ•ª] = 1 THEN -1 ELSE 1 END * [S_Žd“ü“`•[MF].[“X•ÜŽd“ü‹àŠz] AS “X•Ü‹àŠz" 
+            xSql = xSql & ",[åº—èˆ—ä»•å…¥å˜ä¾¡]"
+	        xSql = xSql & ", CASE WHEN [ä»•å…¥ä¼ç¥¨].[ä¼ç¥¨åŒºåˆ†] = 1 THEN -1 ELSE 1 END * [S_ä»•å…¥ä¼ç¥¨MF].[åº—èˆ—ä»•å…¥é‡‘é¡] AS åº—èˆ—é‡‘é¡" 
         End If
 
-        xSql = xSql & ",[M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ‹æ•ª]"
-        xSql = xSql & ",[Žd“ü“`•[].[“X•Ü“`•[‹àŠz_ŠOÅ‘ÎÛ]   AS ŠOÅ‘ÎÛ‹àŠz "
+        xSql = xSql & ",[M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—åŒºåˆ†]"
+        xSql = xSql & ",[ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_å¤–ç¨Žå¯¾è±¡]   AS å¤–ç¨Žå¯¾è±¡é‡‘é¡ "
 
-        '[M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ•û–@Ø‘ÖŒŽ“x]ˆÈ~‚ÍA[Žd“ü“`•[].[“X•Ü“`•[‹àŠz_“àÅž]‚Ì’l‚ªuÅ”²vuÅžv‚É•Ï‚í‚é‚½‚ßA
-        'u“àÅÁ”ïÅž‚Ýv‚ðo‚·‚Ì‚ÉA[Žd“ü“`•[].[“X•Ü“`•[‹àŠz_“àÅž]‚ÍŽg—p‚Å‚«‚È‚¢B
-        If xTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Then '[SVJ_”[•i–¾×‘k_’Êí“`•[][SVJ_”[•i–¾×‘k]‚Ìê‡‚É“o˜^
-            xSql = xSql & ", CASE WHEN dbo.fn_GetGetsudo([Žd“ü“`•[].[¸ŽZŽd“ü“ú],[M_Šé‹ÆŽd“üæ].[’÷“ú], 1) < [M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ•û–@Ø‘ÖŒŽ“x] "
-            xSql = xSql & "       THEN [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_ŠOÅÁ”ïÅ]"
-            xSql = xSql & "       ELSE [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_ŠOÅÁ”ïÅ] + [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_“àÅÁ”ïÅ]"
-            xSql = xSql & "   END AS “`•[Á”ïÅ"
-            xSql = xSql & ",[Žd“ü“`•[].[“X•Ü“`•[‹àŠz_“àÅž] AS “X•Ü“`•[‡Œv‹àŠz"
-            xSql = xSql & ",[Žd“ü“`•[].[“`•[‹àŠz_“àÅž] AS “`•[‡Œv‹àŠz"
+        '[M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åˆ‡æ›¿æœˆåº¦]ä»¥é™ã¯ã€[ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_å†…ç¨Žè¾¼]ã®å€¤ãŒã€Œç¨ŽæŠœã€ã€Œç¨Žè¾¼ã€ã«å¤‰ã‚ã‚‹ãŸã‚ã€
+        'ã€Œå†…ç¨Žæ¶ˆè²»ç¨Žè¾¼ã¿ã€ã‚’å‡ºã™ã®ã«ã€[ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_å†…ç¨Žè¾¼]ã¯ä½¿ç”¨ã§ããªã„ã€‚
+        If xTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Then '[SVJ_ç´å“æ˜Žç´°æ›¸k_é€šå¸¸ä¼ç¥¨][SVJ_ç´å“æ˜Žç´°æ›¸k]ã®å ´åˆã«ç™»éŒ²
+            xSql = xSql & ", CASE WHEN dbo.fn_GetGetsudo([ä»•å…¥ä¼ç¥¨].[ç²¾ç®—ä»•å…¥æ—¥],[M_ä¼æ¥­ä»•å…¥å…ˆ].[ç· æ—¥], 1) < [M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åˆ‡æ›¿æœˆåº¦] "
+            xSql = xSql & "       THEN [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_å¤–ç¨Žæ¶ˆè²»ç¨Ž]"
+            xSql = xSql & "       ELSE [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_å¤–ç¨Žæ¶ˆè²»ç¨Ž] + [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_å†…ç¨Žæ¶ˆè²»ç¨Ž]"
+            xSql = xSql & "   END AS ä¼ç¥¨æ¶ˆè²»ç¨Ž"
+            xSql = xSql & ",[ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_å†…ç¨Žè¾¼] AS åº—èˆ—ä¼ç¥¨åˆè¨ˆé‡‘é¡"
+            xSql = xSql & ",[ä»•å…¥ä¼ç¥¨].[ä¼ç¥¨é‡‘é¡_å†…ç¨Žè¾¼] AS ä¼ç¥¨åˆè¨ˆé‡‘é¡"
         Else
-            xSql = xSql & ", [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_ŠOÅÁ”ïÅ] AS “`•[Á”ïÅ"
-            xSql = xSql & ", [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_“àÅž]     AS “X•Ü“`•[‡Œv‹àŠz"
-            xSql = xSql & ", [Žd“ü“`•[].[“`•[‹àŠz_“àÅž]         AS “`•[‡Œv‹àŠz"
+            xSql = xSql & ", [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_å¤–ç¨Žæ¶ˆè²»ç¨Ž] AS ä¼ç¥¨æ¶ˆè²»ç¨Ž"
+            xSql = xSql & ", [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_å†…ç¨Žè¾¼]     AS åº—èˆ—ä¼ç¥¨åˆè¨ˆé‡‘é¡"
+            xSql = xSql & ", [ä»•å…¥ä¼ç¥¨].[ä¼ç¥¨é‡‘é¡_å†…ç¨Žè¾¼]         AS ä¼ç¥¨åˆè¨ˆé‡‘é¡"
         End If
 
         xSql = xSql & ",0"
-        xSql = xSql & ",[“`•[”­s‹æ•ª]"        
+        xSql = xSql & ",[ä¼ç¥¨ç™ºè¡ŒåŒºåˆ†]"        
         If xTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Then
-            xSql = xSql & "   , CASE WHEN [S_Žd“ü“`•[MF].[Á”ïÅ‹æ•ª] = 2 THEN 0 " '”ñ‰ÛÅ
-            xSql = xSql & "          ELSE CASE WHEN [S_Žd“ü“`•[MF].[Á”ïÅ—¦‹æ•ª] = 1 OR [Žd“ü“`•[].[‹ŒÅ—¦Ì×¸Þ] = 1  "
-            xSql = xSql & "                    THEN ISNULL([Žd“ü“`•[].[Á”ïÅ—¦], 0) "
-            xSql = xSql & "                    ELSE ISNULL([Žd“ü“`•[].[Á”ïÅ—¦_ŒyŒ¸], 0) "
+            xSql = xSql & "   , CASE WHEN [S_ä»•å…¥ä¼ç¥¨MF].[æ¶ˆè²»ç¨ŽåŒºåˆ†] = 2 THEN 0 " 'éžèª²ç¨Ž
+            xSql = xSql & "          ELSE CASE WHEN [S_ä»•å…¥ä¼ç¥¨MF].[æ¶ˆè²»ç¨ŽçŽ‡åŒºåˆ†] = 1 OR [ä»•å…¥ä¼ç¥¨].[æ—§ç¨ŽçŽ‡ï¾Œï¾—ï½¸ï¾ž] = 1  "
+            xSql = xSql & "                    THEN ISNULL([ä»•å…¥ä¼ç¥¨].[æ¶ˆè²»ç¨ŽçŽ‡], 0) "
+            xSql = xSql & "                    ELSE ISNULL([ä»•å…¥ä¼ç¥¨].[æ¶ˆè²»ç¨ŽçŽ‡_è»½æ¸›], 0) "
             xSql = xSql & "               END "
-            xSql = xSql & "     END AS [Å—¦] "
-            xSql = xSql & "   , ISNULL([S_“`•[–¾×”õl].[–¾×”õl], '') AS [o‰×–¾×”õl] "
-            xSql = xSql & "   , CASE WHEN dbo.fn_GetGetsudo([Žd“ü“`•[].[¸ŽZŽd“ü“ú],[M_Šé‹ÆŽd“üæ].[’÷“ú],1) < [M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ•û–@Ø‘ÖŒŽ“x] "
-            xSql = xSql & "          THEN '’P‰¿' "
-            xSql = xSql & "          ELSE CASE WHEN [M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ•û–@‹æ•ª] = 1 THEN 'Å”²’P‰¿' "
-            xSql = xSql & "                    WHEN [M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ•û–@‹æ•ª] = 2 THEN 'Åž’P‰¿' "
+            xSql = xSql & "     END AS [ç¨ŽçŽ‡] "
+            xSql = xSql & "   , ISNULL([S_ä¼ç¥¨æ˜Žç´°å‚™è€ƒ].[æ˜Žç´°å‚™è€ƒ], '') AS [å‡ºè·æ˜Žç´°å‚™è€ƒ] "
+            xSql = xSql & "   , CASE WHEN dbo.fn_GetGetsudo([ä»•å…¥ä¼ç¥¨].[ç²¾ç®—ä»•å…¥æ—¥],[M_ä¼æ¥­ä»•å…¥å…ˆ].[ç· æ—¥],1) < [M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åˆ‡æ›¿æœˆåº¦] "
+            xSql = xSql & "          THEN 'å˜ä¾¡' "
+            xSql = xSql & "          ELSE CASE WHEN [M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åŒºåˆ†] = 1 THEN 'ç¨ŽæŠœå˜ä¾¡' "
+            xSql = xSql & "                    WHEN [M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åŒºåˆ†] = 2 THEN 'ç¨Žè¾¼å˜ä¾¡' "
             xSql = xSql & "                    ELSE '' "
             xSql = xSql & "               END "
-            xSql = xSql & "     END AS [’P‰¿ƒ‰ƒxƒ‹] "
-            xSql = xSql & "   , CASE WHEN [Žd“ü“`•[].[¸ŽZŽd“ü“ú] >= [M_ºÝÄÛ°Ù].[“KŠi¿‹‘ŠJŽn“ú] "
-            xSql = xSql & "                 AND [M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ‹æ•ª] = 1 "
-            xSql = xSql & "                 AND [M_Šé‹ÆŽd“üæ].[“KŠi¿‹‘”­sŽ–‹ÆŽÒ“o˜^”Ô†o—Í‹æ•ª] = 3 "
-            xSql = xSql & "          THEN [M_Šé‹ÆŽd“üæ].[Šé‹Æ”­s“KŠi¿‹‘_Žd“üæ“o˜^”Ô†] "
+            xSql = xSql & "     END AS [å˜ä¾¡ãƒ©ãƒ™ãƒ«] "
+            xSql = xSql & "   , CASE WHEN [ä»•å…¥ä¼ç¥¨].[ç²¾ç®—ä»•å…¥æ—¥] >= [M_ï½ºï¾ï¾„ï¾›ï½°ï¾™].[é©æ ¼è«‹æ±‚æ›¸é–‹å§‹æ—¥] "
+            xSql = xSql & "                 AND [M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—åŒºåˆ†] = 1 "
+            xSql = xSql & "                 AND [M_ä¼æ¥­ä»•å…¥å…ˆ].[é©æ ¼è«‹æ±‚æ›¸ç™ºè¡Œäº‹æ¥­è€…ç™»éŒ²ç•ªå·å‡ºåŠ›åŒºåˆ†] = 3 "
+            xSql = xSql & "          THEN [M_ä¼æ¥­ä»•å…¥å…ˆ].[ä¼æ¥­ç™ºè¡Œé©æ ¼è«‹æ±‚æ›¸_ä»•å…¥å…ˆç™»éŒ²ç•ªå·] "
             xSql = xSql & "          ELSE '' "
-            xSql = xSql & "     END AS [“KŠi¿‹‘”­sŽ–‹ÆŽÒ”Ô†] "
-            xSql = xSql & "   , ISNULL([Žd“ü“`•[].[•Ô•iŒ³”NŒŽ], '') AS [•Ô•iŒ³”NŒŽ] "
-            xSql = xSql & "   , [M_Šé‹ÆŽd“üæ].[Šé‹Æ”­s“KŠi¿‹‘_Šm”FƒƒbƒZ[ƒW] AS [“KŠi¿‹‘_Šm”FƒƒbƒZ[ƒW] "
-            xSql = xSql & "   , [Žd“ü“`•[].[‹ŒÅ—¦Ì×¸Þ] AS [‹ŒÅ—¦Ì×¸Þ] "
-            '‡Œv‹àŠz
-            xSql = xSql & "   , [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_Å”²]              AS [‡Œv—“_Å”²‡Œv] "
-            xSql = xSql & "   , [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_Á”ïÅ]            AS [‡Œv—“_Á”ïÅ] "
-            xSql = xSql & "   , [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_Åž]              AS [‡Œv—“_Åž‡Œv] "
-            '‹ŒÅ—¦
-            xSql = xSql & "   , CASE WHEN [Žd“ü“`•[].[¸ŽZŽd“ü“ú] < [M_ºÝÄÛ°Ù].[ŒyŒ¸Å—¦ŠJŽn“ú] THEN 0 ELSE [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_‹ŒÅ—¦_Å”²]      END AS [‡Œv—“_‹ŒÅ—¦_Å”²‡Œv] "
-            xSql = xSql & "   , CASE WHEN [Žd“ü“`•[].[¸ŽZŽd“ü“ú] < [M_ºÝÄÛ°Ù].[ŒyŒ¸Å—¦ŠJŽn“ú] THEN 0 ELSE [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_‹ŒÅ—¦_Á”ïÅ]    END AS [‡Œv—“_‹ŒÅ—¦_Á”ïÅ] "
-            xSql = xSql & "   , CASE WHEN [Žd“ü“`•[].[¸ŽZŽd“ü“ú] < [M_ºÝÄÛ°Ù].[ŒyŒ¸Å—¦ŠJŽn“ú] THEN 0 ELSE [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_‹ŒÅ—¦_Åž]      END AS [‡Œv—“_‹ŒÅ—¦_Åž‡Œv] "
-            xSql = xSql & "   , CASE WHEN [Žd“ü“`•[].[¸ŽZŽd“ü“ú] < [M_ºÝÄÛ°Ù].[ŒyŒ¸Å—¦ŠJŽn“ú] THEN 0 ELSE [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_‹ŒÅ—¦_“àÅ‘ÎÛ] + [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_‹ŒÅ—¦_ŠOÅ‘ÎÛ] END AS [‡Œv—“_‹ŒÅ—¦_“àÅž‡Œv] "
-            'ŒyŒ¸Å—¦
-            xSql = xSql & "   , [Žd“ü“`•[].[Á”ïÅ—¦_ŒyŒ¸]                  AS [‡Œv—“_ŒyŒ¸Å—¦_Å—¦’l] "    
-            xSql = xSql & "   , [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_ŒyŒ¸Å—¦_Å”²]     AS [‡Œv—“_ŒyŒ¸Å—¦_Å”²‡Œv] "
-            xSql = xSql & "   , [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_ŒyŒ¸Å—¦_Á”ïÅ]   AS [‡Œv—“_ŒyŒ¸Å—¦_Á”ïÅ] "
-            xSql = xSql & "   , [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_ŒyŒ¸Å—¦_Åž]     AS [‡Œv—“_ŒyŒ¸Å—¦_Åž‡Œv] "
-            xSql = xSql & "   , [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_ŒyŒ¸Å—¦_“àÅ‘ÎÛ] + [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_ŒyŒ¸Å—¦_ŠOÅ‘ÎÛ] AS [‡Œv—“_ŒyŒ¸Å—¦_“àÅž‡Œv] "
-            '•W€Å—¦
-            'ŒyŒ¸Å—¦ŠJŽn“ú‚æ‚è‘O‚Ì¸ŽZŽd“ü“ú‚Å‚ÍA‹ŒÅ—¦‚Í8%•W€Å—¦‚Æ‚µ‚Ä“o˜^
-            xSql = xSql & "   , CASE WHEN [Žd“ü“`•[].[¸ŽZŽd“ü“ú] < [M_ºÝÄÛ°Ù].[ŒyŒ¸Å—¦ŠJŽn“ú] THEN 8 ELSE [Žd“ü“`•[].[Á”ïÅ—¦]                      END AS [‡Œv—“_•W€Å—¦_Å—¦’l] "    
-            xSql = xSql & "   , CASE WHEN [Žd“ü“`•[].[¸ŽZŽd“ü“ú] < [M_ºÝÄÛ°Ù].[ŒyŒ¸Å—¦ŠJŽn“ú] THEN [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_‹ŒÅ—¦_Å”²]   ELSE [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_•W€Å—¦_Å”²]    END AS [‡Œv—“_•W€Å—¦_Å”²‡Œv] "
-            xSql = xSql & "   , CASE WHEN [Žd“ü“`•[].[¸ŽZŽd“ü“ú] < [M_ºÝÄÛ°Ù].[ŒyŒ¸Å—¦ŠJŽn“ú] THEN [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_‹ŒÅ—¦_Á”ïÅ] ELSE [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_•W€Å—¦_Á”ïÅ]  END AS [‡Œv—“_•W€Å—¦_Á”ïÅ] "
-            xSql = xSql & "   , CASE WHEN [Žd“ü“`•[].[¸ŽZŽd“ü“ú] < [M_ºÝÄÛ°Ù].[ŒyŒ¸Å—¦ŠJŽn“ú] THEN [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_‹ŒÅ—¦_Åž]   ELSE [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_•W€Å—¦_Åž]    END AS [‡Œv—“_•W€Å—¦_Åž‡Œv] "
-            xSql = xSql & "   , CASE WHEN [Žd“ü“`•[].[¸ŽZŽd“ü“ú] < [M_ºÝÄÛ°Ù].[ŒyŒ¸Å—¦ŠJŽn“ú] THEN [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_‹ŒÅ—¦_“àÅ‘ÎÛ] + [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_‹ŒÅ—¦_ŠOÅ‘ÎÛ] ELSE [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_•W€Å—¦_“àÅ‘ÎÛ] + [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_•W€Å—¦_ŠOÅ‘ÎÛ] END AS [‡Œv—“_•W€Å—¦_“àÅž‡Œv] "
-            '”ñ‰ÛÅ    
-            xSql = xSql & "   , [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_”ñ‰ÛÅ‘ÎÛ]      AS [‡Œv—“_”ñ‰ÛÅ‡Œv] "
+            xSql = xSql & "     END AS [é©æ ¼è«‹æ±‚æ›¸ç™ºè¡Œäº‹æ¥­è€…ç•ªå·] "
+            xSql = xSql & "   , ISNULL([ä»•å…¥ä¼ç¥¨].[è¿”å“å…ƒå¹´æœˆ], '') AS [è¿”å“å…ƒå¹´æœˆ] "
+            xSql = xSql & "   , [M_ä¼æ¥­ä»•å…¥å…ˆ].[ä¼æ¥­ç™ºè¡Œé©æ ¼è«‹æ±‚æ›¸_ç¢ºèªãƒ¡ãƒƒã‚»ãƒ¼ã‚¸] AS [é©æ ¼è«‹æ±‚æ›¸_ç¢ºèªãƒ¡ãƒƒã‚»ãƒ¼ã‚¸] "
+            xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[æ—§ç¨ŽçŽ‡ï¾Œï¾—ï½¸ï¾ž] AS [æ—§ç¨ŽçŽ‡ï¾Œï¾—ï½¸ï¾ž] "
+            'åˆè¨ˆé‡‘é¡
+            xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_ç¨ŽæŠœ]              AS [åˆè¨ˆæ¬„_ç¨ŽæŠœåˆè¨ˆ] "
+            xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_æ¶ˆè²»ç¨Ž]            AS [åˆè¨ˆæ¬„_æ¶ˆè²»ç¨Ž] "
+            xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_ç¨Žè¾¼]              AS [åˆè¨ˆæ¬„_ç¨Žè¾¼åˆè¨ˆ] "
+            'æ—§ç¨ŽçŽ‡
+            xSql = xSql & "   , CASE WHEN [ä»•å…¥ä¼ç¥¨].[ç²¾ç®—ä»•å…¥æ—¥] < [M_ï½ºï¾ï¾„ï¾›ï½°ï¾™].[è»½æ¸›ç¨ŽçŽ‡é–‹å§‹æ—¥] THEN 0 ELSE [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_æ—§ç¨ŽçŽ‡_ç¨ŽæŠœ]      END AS [åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ] "
+            xSql = xSql & "   , CASE WHEN [ä»•å…¥ä¼ç¥¨].[ç²¾ç®—ä»•å…¥æ—¥] < [M_ï½ºï¾ï¾„ï¾›ï½°ï¾™].[è»½æ¸›ç¨ŽçŽ‡é–‹å§‹æ—¥] THEN 0 ELSE [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_æ—§ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž]    END AS [åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] "
+            xSql = xSql & "   , CASE WHEN [ä»•å…¥ä¼ç¥¨].[ç²¾ç®—ä»•å…¥æ—¥] < [M_ï½ºï¾ï¾„ï¾›ï½°ï¾™].[è»½æ¸›ç¨ŽçŽ‡é–‹å§‹æ—¥] THEN 0 ELSE [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_æ—§ç¨ŽçŽ‡_ç¨Žè¾¼]      END AS [åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ] "
+            xSql = xSql & "   , CASE WHEN [ä»•å…¥ä¼ç¥¨].[ç²¾ç®—ä»•å…¥æ—¥] < [M_ï½ºï¾ï¾„ï¾›ï½°ï¾™].[è»½æ¸›ç¨ŽçŽ‡é–‹å§‹æ—¥] THEN 0 ELSE [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_æ—§ç¨ŽçŽ‡_å†…ç¨Žå¯¾è±¡] + [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_æ—§ç¨ŽçŽ‡_å¤–ç¨Žå¯¾è±¡] END AS [åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ] "
+            'è»½æ¸›ç¨ŽçŽ‡
+            xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[æ¶ˆè²»ç¨ŽçŽ‡_è»½æ¸›]                  AS [åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤] "    
+            xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽæŠœ]     AS [åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ] "
+            xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_è»½æ¸›ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž]   AS [åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] "
+            xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_è»½æ¸›ç¨ŽçŽ‡_ç¨Žè¾¼]     AS [åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ] "
+            xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_è»½æ¸›ç¨ŽçŽ‡_å†…ç¨Žå¯¾è±¡] + [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_è»½æ¸›ç¨ŽçŽ‡_å¤–ç¨Žå¯¾è±¡] AS [åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ] "
+            'æ¨™æº–ç¨ŽçŽ‡
+            'è»½æ¸›ç¨ŽçŽ‡é–‹å§‹æ—¥ã‚ˆã‚Šå‰ã®ç²¾ç®—ä»•å…¥æ—¥ã§ã¯ã€æ—§ç¨ŽçŽ‡ã¯8%æ¨™æº–ç¨ŽçŽ‡ã¨ã—ã¦ç™»éŒ²
+            xSql = xSql & "   , CASE WHEN [ä»•å…¥ä¼ç¥¨].[ç²¾ç®—ä»•å…¥æ—¥] < [M_ï½ºï¾ï¾„ï¾›ï½°ï¾™].[è»½æ¸›ç¨ŽçŽ‡é–‹å§‹æ—¥] THEN 8 ELSE [ä»•å…¥ä¼ç¥¨].[æ¶ˆè²»ç¨ŽçŽ‡]                      END AS [åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤] "    
+            xSql = xSql & "   , CASE WHEN [ä»•å…¥ä¼ç¥¨].[ç²¾ç®—ä»•å…¥æ—¥] < [M_ï½ºï¾ï¾„ï¾›ï½°ï¾™].[è»½æ¸›ç¨ŽçŽ‡é–‹å§‹æ—¥] THEN [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_æ—§ç¨ŽçŽ‡_ç¨ŽæŠœ]   ELSE [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽæŠœ]    END AS [åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ] "
+            xSql = xSql & "   , CASE WHEN [ä»•å…¥ä¼ç¥¨].[ç²¾ç®—ä»•å…¥æ—¥] < [M_ï½ºï¾ï¾„ï¾›ï½°ï¾™].[è»½æ¸›ç¨ŽçŽ‡é–‹å§‹æ—¥] THEN [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_æ—§ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] ELSE [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_æ¨™æº–ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž]  END AS [åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] "
+            xSql = xSql & "   , CASE WHEN [ä»•å…¥ä¼ç¥¨].[ç²¾ç®—ä»•å…¥æ—¥] < [M_ï½ºï¾ï¾„ï¾›ï½°ï¾™].[è»½æ¸›ç¨ŽçŽ‡é–‹å§‹æ—¥] THEN [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_æ—§ç¨ŽçŽ‡_ç¨Žè¾¼]   ELSE [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_æ¨™æº–ç¨ŽçŽ‡_ç¨Žè¾¼]    END AS [åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ] "
+            xSql = xSql & "   , CASE WHEN [ä»•å…¥ä¼ç¥¨].[ç²¾ç®—ä»•å…¥æ—¥] < [M_ï½ºï¾ï¾„ï¾›ï½°ï¾™].[è»½æ¸›ç¨ŽçŽ‡é–‹å§‹æ—¥] THEN [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_æ—§ç¨ŽçŽ‡_å†…ç¨Žå¯¾è±¡] + [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_æ—§ç¨ŽçŽ‡_å¤–ç¨Žå¯¾è±¡] ELSE [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_æ¨™æº–ç¨ŽçŽ‡_å†…ç¨Žå¯¾è±¡] + [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_æ¨™æº–ç¨ŽçŽ‡_å¤–ç¨Žå¯¾è±¡] END AS [åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ] "
+            'éžèª²ç¨Ž    
+            xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_éžèª²ç¨Žå¯¾è±¡]      AS [åˆè¨ˆæ¬„_éžèª²ç¨Žåˆè¨ˆ] "
 
-            xSql = xSql & "   , [M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ•û–@‹æ•ª] AS [Á”ïÅŒvŽZ•û–@‹æ•ª] "
-            xSql = xSql & "   , LEFT(dbo.fn_GetGetsudoHanni2([M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ•û–@Ø‘ÖŒŽ“x],[M_Šé‹ÆŽd“üæ].[’÷“ú],1), 10) AS [Á”ïÅŒvŽZ•û–@Ø‘Ö“ú] "
+            xSql = xSql & "   , [M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åŒºåˆ†] AS [æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åŒºåˆ†] "
+            xSql = xSql & "   , LEFT(dbo.fn_GetGetsudoHanni2([M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åˆ‡æ›¿æœˆåº¦],[M_ä¼æ¥­ä»•å…¥å…ˆ].[ç· æ—¥],1), 10) AS [æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åˆ‡æ›¿æ—¥] "
         End If
     
-        xSql = xSql & " FROM [VS_Žd“ü“`•[HF] AS Žd“ü“`•[ WITH(NOLOCK)"
-        xSql = xSql & " LEFT JOIN [S_Žd“ü“`•[MF] WITH(NOLOCK)"
-        xSql = xSql & " ON [Žd“ü“`•[].[Šé‹ÆCD] = [S_Žd“ü“`•[MF].[Šé‹ÆCD]"
-        xSql = xSql & " AND [Žd“ü“`•[].[Šé‹Æ“`•[”Ô†] = [S_Žd“ü“`•[MF].[Šé‹Æ“`•[”Ô†]"
-        xSql = xSql & " LEFT JOIN [M_ºÝÄÛ°Ù] WITH(NOLOCK)"
-        xSql = xSql & " ON  [M_ºÝÄÛ°Ù].[ID] = 1 "
+        xSql = xSql & " FROM [VS_ä»•å…¥ä¼ç¥¨HF] AS ä»•å…¥ä¼ç¥¨ WITH(NOLOCK)"
+        xSql = xSql & " LEFT JOIN [S_ä»•å…¥ä¼ç¥¨MF] WITH(NOLOCK)"
+        xSql = xSql & " ON [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­CD] = [S_ä»•å…¥ä¼ç¥¨MF].[ä¼æ¥­CD]"
+        xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­ä¼ç¥¨ç•ªå·] = [S_ä»•å…¥ä¼ç¥¨MF].[ä¼æ¥­ä¼ç¥¨ç•ªå·]"
+        xSql = xSql & " LEFT JOIN [M_ï½ºï¾ï¾„ï¾›ï½°ï¾™] WITH(NOLOCK)"
+        xSql = xSql & " ON  [M_ï½ºï¾ï¾„ï¾›ï½°ï¾™].[ID] = 1 "
         If xTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Then
-            xSql = xSql & " LEFT JOIN [S_“`•[–¾×”õl] WITH(NOLOCK)"
-            xSql = xSql & " ON  [S_“`•[–¾×”õl].[Šé‹ÆCD]       = [S_Žd“ü“`•[MF].[Šé‹ÆCD] "
-            xSql = xSql & " AND [S_“`•[–¾×”õl].[Šé‹Æ“`•[”Ô†] = [S_Žd“ü“`•[MF].[Šé‹Æ“`•[”Ô†] "
-            xSql = xSql & " AND [S_“`•[–¾×”õl].[s”Ô†]       = [S_Žd“ü“`•[MF].[s”Ô†] "
+            xSql = xSql & " LEFT JOIN [S_ä¼ç¥¨æ˜Žç´°å‚™è€ƒ] WITH(NOLOCK)"
+            xSql = xSql & " ON  [S_ä¼ç¥¨æ˜Žç´°å‚™è€ƒ].[ä¼æ¥­CD]       = [S_ä»•å…¥ä¼ç¥¨MF].[ä¼æ¥­CD] "
+            xSql = xSql & " AND [S_ä¼ç¥¨æ˜Žç´°å‚™è€ƒ].[ä¼æ¥­ä¼ç¥¨ç•ªå·] = [S_ä»•å…¥ä¼ç¥¨MF].[ä¼æ¥­ä¼ç¥¨ç•ªå·] "
+            xSql = xSql & " AND [S_ä¼ç¥¨æ˜Žç´°å‚™è€ƒ].[è¡Œç•ªå·]       = [S_ä»•å…¥ä¼ç¥¨MF].[è¡Œç•ªå·] "
         End If
-        xSql = xSql & " INNER JOIN [M_Šé‹Æ] WITH(NOLOCK)"
-        xSql = xSql & " ON [M_Šé‹Æ].[Šé‹ÆCD] = [Žd“ü“`•[].[Šé‹ÆCD]"
+        xSql = xSql & " INNER JOIN [M_ä¼æ¥­] WITH(NOLOCK)"
+        xSql = xSql & " ON [M_ä¼æ¥­].[ä¼æ¥­CD] = [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­CD]"
         If Request("hidDenpyoNum") = "" AND Request("hid1DenpyoHyoji") = "" AND Not apblnIsTenpo Then
             xSql = xSql & " INNER JOIN (" & cfGetSelectedTenpoSubQuery_Param(Right(SESSION("PROCID"),1), aplngLogonKigyoCd, apstrLogonUserId, aplngTenpoKbn, "", _
                                                 aplngLogonKigyoCd, aplngTenpo, xParameterList)
-            xSql = xSql & "       ) AS WK_“X•Ü"
-            xSql = xSql & " ON WK_“X•Ü.[Šé‹ÆCD] = [Žd“ü“`•[].[Šé‹ÆCD]" 
-            xSql = xSql & " AND WK_“X•Ü.[“X•ÜCD] = [Žd“ü“`•[].[“X•ÜCD]"
+            xSql = xSql & "       ) AS WK_åº—èˆ—"
+            xSql = xSql & " ON WK_åº—èˆ—.[ä¼æ¥­CD] = [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­CD]" 
+            xSql = xSql & " AND WK_åº—èˆ—.[åº—èˆ—CD] = [ä»•å…¥ä¼ç¥¨].[åº—èˆ—CD]"
         End If
-        xSql = xSql & " INNER JOIN [M_“X•Ü] WITH(NOLOCK)"
-        xSql = xSql & " ON [M_“X•Ü].[Šé‹ÆCD] = [Žd“ü“`•[].[Šé‹ÆCD]"
-        xSql = xSql & " AND [M_“X•Ü].[“X•ÜCD] = [Žd“ü“`•[].[“X•ÜCD]"
-        xSql = xSql & " LEFT JOIN [M_•”–å] WITH(NOLOCK)"
-        xSql = xSql & " ON [M_•”–å].[Šé‹ÆCD] = [Žd“ü“`•[].[Šé‹ÆCD]"
-        xSql = xSql & " AND [M_•”–å].[“X•ÜCD] = [Žd“ü“`•[].[“X•ÜCD]"
-        xSql = xSql & " AND [M_•”–å].[•”–åCD] = [Žd“ü“`•[].[•”–åCD]"
-        xSql = xSql & " INNER JOIN [M_Šé‹ÆŽd“üæ] WITH(NOLOCK)"
-        xSql = xSql & " ON [M_Šé‹ÆŽd“üæ].[Šé‹ÆCD] = [Žd“ü“`•[].[Šé‹ÆCD]"
-        xSql = xSql & " AND [M_Šé‹ÆŽd“üæ].[Žd“üæCD] = [Žd“ü“`•[].[Žd“üæCD]"
-        xSql = xSql & " INNER JOIN [M_Žd“üæ] WITH(NOLOCK)"
-        xSql = xSql & " ON [M_Žd“üæ].[Žd“üæCD] = [Žd“ü“`•[].[Žd“üæCD]"
-        xSql = xSql & " LEFT JOIN [M_Žd“üæ‰c‹ÆŠ] WITH(NOLOCK)"
-        xSql = xSql & " ON [M_Žd“üæ‰c‹ÆŠ].[Žd“üæCD] = [Žd“ü“`•[].[Žd“üæCD]"
-        xSql = xSql & " AND [M_Žd“üæ‰c‹ÆŠ].[‰c‹ÆŠCD] = [Žd“ü“`•[].[Žd“üæ‰c‹ÆŠCD]"
-        xSql = xSql & " LEFT JOIN [M_‹ÆŽÒŠé‹ÆHÞ] WITH(NOLOCK)" 
-        xSql = xSql & " ON [M_‹ÆŽÒŠé‹ÆHÞ].[Šé‹ÆCD] = [Žd“ü“`•[].[Šé‹ÆCD]"
-        xSql = xSql & " AND [M_‹ÆŽÒŠé‹ÆHÞ].[‹ÆŽÒCD] = [Žd“ü“`•[].[Žd“üæCD]"
-        xSql = xSql & " AND [M_‹ÆŽÒŠé‹ÆHÞ].[‹ÆŽÒHÞCD] = [S_Žd“ü“`•[MF].[‹ÆŽÒHÞCD]"
-        xSql = xSql & " AND [M_‹ÆŽÒŠé‹ÆHÞ].[Šé‹ÆHÞCD] = [S_Žd“ü“`•[MF].[Šé‹ÆHÞCD]"
-        xSql = xSql & " LEFT JOIN [M_’PˆÊ] AS ”­’’PˆÊ WITH(NOLOCK)"
-        xSql = xSql & " ON [”­’’PˆÊ].[’PˆÊCD] = [M_‹ÆŽÒŠé‹ÆHÞ].[”­’’PˆÊ]"
-        xSql = xSql & " LEFT JOIN [M_’PˆÊ] AS ’P‰¿’PˆÊ WITH(NOLOCK)"
-        xSql = xSql & " ON [’P‰¿’PˆÊ].[’PˆÊCD] = [M_‹ÆŽÒŠé‹ÆHÞ].[’P‰¿’PˆÊ]"
-        xSql = xSql & " LEFT JOIN [M_Šé‹ÆHÞ] WITH(NOLOCK)"
-        xSql = xSql & " ON  [M_Šé‹ÆHÞ].[Šé‹ÆCD] = [S_Žd“ü“`•[MF].[Šé‹ÆCD]"
-        xSql = xSql & " AND [M_Šé‹ÆHÞ].[Šé‹ÆHÞCD] = [S_Žd“ü“`•[MF].[Šé‹ÆHÞCD]"
+        xSql = xSql & " INNER JOIN [M_åº—èˆ—] WITH(NOLOCK)"
+        xSql = xSql & " ON [M_åº—èˆ—].[ä¼æ¥­CD] = [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­CD]"
+        xSql = xSql & " AND [M_åº—èˆ—].[åº—èˆ—CD] = [ä»•å…¥ä¼ç¥¨].[åº—èˆ—CD]"
+        xSql = xSql & " LEFT JOIN [M_éƒ¨é–€] WITH(NOLOCK)"
+        xSql = xSql & " ON [M_éƒ¨é–€].[ä¼æ¥­CD] = [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­CD]"
+        xSql = xSql & " AND [M_éƒ¨é–€].[åº—èˆ—CD] = [ä»•å…¥ä¼ç¥¨].[åº—èˆ—CD]"
+        xSql = xSql & " AND [M_éƒ¨é–€].[éƒ¨é–€CD] = [ä»•å…¥ä¼ç¥¨].[éƒ¨é–€CD]"
+        xSql = xSql & " INNER JOIN [M_ä¼æ¥­ä»•å…¥å…ˆ] WITH(NOLOCK)"
+        xSql = xSql & " ON [M_ä¼æ¥­ä»•å…¥å…ˆ].[ä¼æ¥­CD] = [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­CD]"
+        xSql = xSql & " AND [M_ä¼æ¥­ä»•å…¥å…ˆ].[ä»•å…¥å…ˆCD] = [ä»•å…¥ä¼ç¥¨].[ä»•å…¥å…ˆCD]"
+        xSql = xSql & " INNER JOIN [M_ä»•å…¥å…ˆ] WITH(NOLOCK)"
+        xSql = xSql & " ON [M_ä»•å…¥å…ˆ].[ä»•å…¥å…ˆCD] = [ä»•å…¥ä¼ç¥¨].[ä»•å…¥å…ˆCD]"
+        xSql = xSql & " LEFT JOIN [M_ä»•å…¥å…ˆå–¶æ¥­æ‰€] WITH(NOLOCK)"
+        xSql = xSql & " ON [M_ä»•å…¥å…ˆå–¶æ¥­æ‰€].[ä»•å…¥å…ˆCD] = [ä»•å…¥ä¼ç¥¨].[ä»•å…¥å…ˆCD]"
+        xSql = xSql & " AND [M_ä»•å…¥å…ˆå–¶æ¥­æ‰€].[å–¶æ¥­æ‰€CD] = [ä»•å…¥ä¼ç¥¨].[ä»•å…¥å…ˆå–¶æ¥­æ‰€CD]"
+        xSql = xSql & " LEFT JOIN [M_æ¥­è€…ä¼æ¥­é£Ÿæ] WITH(NOLOCK)" 
+        xSql = xSql & " ON [M_æ¥­è€…ä¼æ¥­é£Ÿæ].[ä¼æ¥­CD] = [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­CD]"
+        xSql = xSql & " AND [M_æ¥­è€…ä¼æ¥­é£Ÿæ].[æ¥­è€…CD] = [ä»•å…¥ä¼ç¥¨].[ä»•å…¥å…ˆCD]"
+        xSql = xSql & " AND [M_æ¥­è€…ä¼æ¥­é£Ÿæ].[æ¥­è€…é£ŸæCD] = [S_ä»•å…¥ä¼ç¥¨MF].[æ¥­è€…é£ŸæCD]"
+        xSql = xSql & " AND [M_æ¥­è€…ä¼æ¥­é£Ÿæ].[ä¼æ¥­é£ŸæCD] = [S_ä»•å…¥ä¼ç¥¨MF].[ä¼æ¥­é£ŸæCD]"
+        xSql = xSql & " LEFT JOIN [M_å˜ä½] AS ç™ºæ³¨å˜ä½ WITH(NOLOCK)"
+        xSql = xSql & " ON [ç™ºæ³¨å˜ä½].[å˜ä½CD] = [M_æ¥­è€…ä¼æ¥­é£Ÿæ].[ç™ºæ³¨å˜ä½]"
+        xSql = xSql & " LEFT JOIN [M_å˜ä½] AS å˜ä¾¡å˜ä½ WITH(NOLOCK)"
+        xSql = xSql & " ON [å˜ä¾¡å˜ä½].[å˜ä½CD] = [M_æ¥­è€…ä¼æ¥­é£Ÿæ].[å˜ä¾¡å˜ä½]"
+        xSql = xSql & " LEFT JOIN [M_ä¼æ¥­é£Ÿæ] WITH(NOLOCK)"
+        xSql = xSql & " ON  [M_ä¼æ¥­é£Ÿæ].[ä¼æ¥­CD] = [S_ä»•å…¥ä¼ç¥¨MF].[ä¼æ¥­CD]"
+        xSql = xSql & " AND [M_ä¼æ¥­é£Ÿæ].[ä¼æ¥­é£ŸæCD] = [S_ä»•å…¥ä¼ç¥¨MF].[ä¼æ¥­é£ŸæCD]"
 
-        xSql = xSql & " WHERE [Žd“ü“`•[].[Šé‹ÆCD] = ?"
-        Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)              'Šé‹ÆCD, numeric(8, 0)
+        xSql = xSql & " WHERE [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­CD] = ?"
+        Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)              'ä¼æ¥­CD, numeric(8, 0)
 
-        '“X•ÜCDiž
+        'åº—èˆ—CDçµžè¾¼
         If apblnIsTenpo Then
-            xSql = xSql & " AND [Žd“ü“`•[].[“X•ÜCD] = ?"
-            Call xParameterList.AddNumeric(aplngLogonTenpoCd, 4, 0)          'ƒƒOƒIƒ““X•ÜCD, numeric(4, 0)
+            xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[åº—èˆ—CD] = ?"
+            Call xParameterList.AddNumeric(aplngLogonTenpoCd, 4, 0)          'ãƒ­ã‚°ã‚ªãƒ³åº—èˆ—CD, numeric(4, 0)
         End If
 
-        '“`•[“o˜^itsf050j‚Ìo—Íƒ{ƒ^ƒ“‚È‚ç‚ÎA“`•[”Ô†‚ÌðŒ‚Ì‚ÝŽg‚¤
+        'ä¼ç¥¨ç™»éŒ²ï¼ˆtsf050ï¼‰ã®å‡ºåŠ›ãƒœã‚¿ãƒ³ãªã‚‰ã°ã€ä¼ç¥¨ç•ªå·ã®æ¡ä»¶ã®ã¿ä½¿ã†
         If apRequestDataMap.GetStr("hidDenpyoNum") <> "" Then
-            xSql = xSql & " AND [Žd“ü“`•[].[Šé‹Æ“`•[”Ô†] = ?"
-            Call xParameterList.AddNumeric(Request("hidDenpyoNum"), 8, 0)    '“`•[”Ô†From, numeric(8, 0)
+            xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­ä¼ç¥¨ç•ªå·] = ?"
+            Call xParameterList.AddNumeric(Request("hidDenpyoNum"), 8, 0)    'ä¼ç¥¨ç•ªå·From, numeric(8, 0)
     
-        '1“`•[•\Ž¦‚·‚éƒ{ƒ^ƒ“‚È‚ç‚ÎA“`•[”Ô†‚ÌðŒ‚Ì‚ÝŽg‚¤
+        '1ä¼ç¥¨è¡¨ç¤ºã™ã‚‹ãƒœã‚¿ãƒ³ãªã‚‰ã°ã€ä¼ç¥¨ç•ªå·ã®æ¡ä»¶ã®ã¿ä½¿ã†
         ElseIf apRequestDataMap.GetStr("hid1DenpyoHyoji") <> "" Then
-            xSql = xSql & " AND [Žd“ü“`•[].[Šé‹Æ“`•[”Ô†] = ?"
-            xSql = xSql & " AND [Žd“ü“`•[].[“`•[‹æ•ª] <> 2"
-            Call xParameterList.AddNumeric(apstrDenpyoBangouFrom, 8, 0)      '“`•[”Ô†From, numeric(8, 0)
+            xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­ä¼ç¥¨ç•ªå·] = ?"
+            xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä¼ç¥¨åŒºåˆ†] <> 2"
+            Call xParameterList.AddNumeric(apstrDenpyoBangouFrom, 8, 0)      'ä¼ç¥¨ç•ªå·From, numeric(8, 0)
     
-        '‚»‚¤‚Å‚È‚¯‚ê‚ÎAˆÈ‰º‚ÌðŒŽg‚¤
+        'ãã†ã§ãªã‘ã‚Œã°ã€ä»¥ä¸‹ã®æ¡ä»¶ä½¿ã†
         Else 
-            'Žd“üæCDiž
+            'ä»•å…¥å…ˆCDçµžè¾¼
             if aplngShiiresaki <> 0 Then
-                xSql = xSql & " AND [Žd“ü“`•[].[Žd“üæCD] = ?"
-                Call xParameterList.AddNumeric(aplngShiiresaki, 8, 0)        'Žd“üæCD, numeric(8, 0)
+                xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä»•å…¥å…ˆCD] = ?"
+                Call xParameterList.AddNumeric(aplngShiiresaki, 8, 0)        'ä»•å…¥å…ˆCD, numeric(8, 0)
             End If
 
-            '“`•[‹æ•ªiž
+            'ä¼ç¥¨åŒºåˆ†çµžè¾¼
             If apDenpyoKubun = 1 Then
-                xSql = xSql & " AND [Žd“ü“`•[].“`•[‹æ•ª = 0 AND [Žd“ü“`•[].[”­’“ú] = ''"
+                xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].ä¼ç¥¨åŒºåˆ† = 0 AND [ä»•å…¥ä¼ç¥¨].[ç™ºæ³¨æ—¥] = ''"
             ElseIf apDenpyoKubun = 2 Then
-                xSql = xSql & " AND [Žd“ü“`•[].[“`•[‹æ•ª] = 1"
+                xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä¼ç¥¨åŒºåˆ†] = 1"
             ElseIf apDenpyoKubun = 3 Then
-                xSql = xSql & " AND [Žd“ü“`•[].[“`•[‹æ•ª] = 0 AND [Žd“ü“`•[].[”­’“ú] <> ''"
+                xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä¼ç¥¨åŒºåˆ†] = 0 AND [ä»•å…¥ä¼ç¥¨].[ç™ºæ³¨æ—¥] <> ''"
             ElseIf apDenpyoKubun = 4 Then
-                xSql = xSql & " AND [Žd“ü“`•[].[“`•[‹æ•ª] <> 2"
+                xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä¼ç¥¨åŒºåˆ†] <> 2"
             End If
 
-            '“`•[”Ô†iž
+            'ä¼ç¥¨ç•ªå·çµžè¾¼
             Select Case aplngDenpyoBangou
-            Case G_CON_SHITEI_METHOD_VALUE '’lŽw’è
+            Case G_CON_SHITEI_METHOD_VALUE 'å€¤æŒ‡å®š
                 If apstrDenpyoBangouFrom <> "" Then
-                    xSql = xSql & " AND [Žd“ü“`•[].[Šé‹Æ“`•[”Ô†] = ?"
-                    Call xParameterList.AddNumeric(apstrDenpyoBangouFrom, 8, 0)    '“`•[”Ô†From, numeric(8, 0)
+                    xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­ä¼ç¥¨ç•ªå·] = ?"
+                    Call xParameterList.AddNumeric(apstrDenpyoBangouFrom, 8, 0)    'ä¼ç¥¨ç•ªå·From, numeric(8, 0)
                 End If
-            Case G_CON_SHITEI_METHOD_RANGE '”ÍˆÍ
+            Case G_CON_SHITEI_METHOD_RANGE 'ç¯„å›²
                 If apstrDenpyoBangouFrom <> "" Then
-                    xSql = xSql & " AND [Žd“ü“`•[].[Šé‹Æ“`•[”Ô†] >= ?"
-                    Call xParameterList.AddNumeric(apstrDenpyoBangouFrom, 8, 0)    '“`•[”Ô†From, numeric(8, 0)
+                    xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­ä¼ç¥¨ç•ªå·] >= ?"
+                    Call xParameterList.AddNumeric(apstrDenpyoBangouFrom, 8, 0)    'ä¼ç¥¨ç•ªå·From, numeric(8, 0)
                 End If
                 If apstrDenpyoBangouTo <> "" Then
-                    xSql = xSql & " AND [Žd“ü“`•[].[Šé‹Æ“`•[”Ô†] <= ?"
-                    Call xParameterList.AddNumeric(apstrDenpyoBangouTo, 8, 0)      '“`•[”Ô†To, numeric(8, 0)
+                    xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­ä¼ç¥¨ç•ªå·] <= ?"
+                    Call xParameterList.AddNumeric(apstrDenpyoBangouTo, 8, 0)      'ä¼ç¥¨ç•ªå·To, numeric(8, 0)
                 End If
-            Case G_CON_SHITEI_METHOD_MULTIPLE '•¡”
+            Case G_CON_SHITEI_METHOD_MULTIPLE 'è¤‡æ•°
                 If apstrDenpyoBangou <> "" Then
                     xArray = Split(apstrDenpyoBangou, vbLf)
-                    xSql = xSql & " AND [Žd“ü“`•[].[Šé‹Æ“`•[”Ô†] IN ("
+                    xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­ä¼ç¥¨ç•ªå·] IN ("
                     For xIdx = 0 To UBound(xArray)
                         If xIdx > 0 Then
                             xSql = xSql & ", ?"
                         Else
                             xSql = xSql & "?"
                         End If
-                        Call xParameterList.AddNumeric(Trim(xArray(xIdx)), 8, 0)   '“`•[”Ô†, numeric(8, 0)
+                        Call xParameterList.AddNumeric(Trim(xArray(xIdx)), 8, 0)   'ä¼ç¥¨ç•ªå·, numeric(8, 0)
                     Next
                     xSql = xSql & ")"
                 End If
             End Select
 
-            xSql = xSql & "   AND [Žd“ü“`•[].¸ŽZŽd“ü“ú BETWEEN ? AND ? "
-            Call xParameterList.AddVarchar(apdateSeisanShiireFrom, 19)  '¸ŽZŽd“ü“ú, varchar(19)
-            Call xParameterList.AddVarchar(apdateSeisanShiireTo, 19)    '¸ŽZŽd“ü“ú, varchar(19)
+            xSql = xSql & "   AND [ä»•å…¥ä¼ç¥¨].ç²¾ç®—ä»•å…¥æ—¥ BETWEEN ? AND ? "
+            Call xParameterList.AddVarchar(apdateSeisanShiireFrom, 19)  'ç²¾ç®—ä»•å…¥æ—¥, varchar(19)
+            Call xParameterList.AddVarchar(apdateSeisanShiireTo, 19)    'ç²¾ç®—ä»•å…¥æ—¥, varchar(19)
 
-            '“`•[”­siž
+            'ä¼ç¥¨ç™ºè¡Œçµžè¾¼
             If apDenpyoHakkou = 2 Or apstrPdfType <> "" Then
-                xSql = xSql & " AND [Žd“ü“`•[].[“`•[”­s‹æ•ª] = 0"
+                xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä¼ç¥¨ç™ºè¡ŒåŒºåˆ†] = 0"
             ElseIf apDenpyoHakkou = 3 Then
-                xSql = xSql & " AND [Žd“ü“`•[].[“`•[”­s‹æ•ª] = 1"
+                xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä¼ç¥¨ç™ºè¡ŒåŒºåˆ†] = 1"
             End If
 
         End If
 
         If xTargetTable = P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE Then
-            xSql = xSql & "   AND [Žd“ü“`•[].¸ŽZŽd“ü“ú < LEFT(dbo.fn_GetGetsudoHanni2(LEFT(M_ºÝÄÛ°Ù.ŒyŒ¸Å—¦ŠJŽn“ú, 7),[M_Šé‹ÆŽd“üæ].[’÷“ú],1), 10) "
+            xSql = xSql & "   AND [ä»•å…¥ä¼ç¥¨].ç²¾ç®—ä»•å…¥æ—¥ < LEFT(dbo.fn_GetGetsudoHanni2(LEFT(M_ï½ºï¾ï¾„ï¾›ï½°ï¾™.è»½æ¸›ç¨ŽçŽ‡é–‹å§‹æ—¥, 7),[M_ä¼æ¥­ä»•å…¥å…ˆ].[ç· æ—¥],1), 10) "
         Else
-            xSql = xSql & "   AND [Žd“ü“`•[].¸ŽZŽd“ü“ú >= LEFT(dbo.fn_GetGetsudoHanni2(LEFT(M_ºÝÄÛ°Ù.ŒyŒ¸Å—¦ŠJŽn“ú, 7),[M_Šé‹ÆŽd“üæ].[’÷“ú],1), 10) "
+            xSql = xSql & "   AND [ä»•å…¥ä¼ç¥¨].ç²¾ç®—ä»•å…¥æ—¥ >= LEFT(dbo.fn_GetGetsudoHanni2(LEFT(M_ï½ºï¾ï¾„ï¾›ï½°ï¾™.è»½æ¸›ç¨ŽçŽ‡é–‹å§‹æ—¥, 7),[M_ä¼æ¥­ä»•å…¥å…ˆ].[ç· æ—¥],1), 10) "
         End If
 
-        'INSERTŽÀs
+        'INSERTå®Ÿè¡Œ
         Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_MeisaiSearch(kensakuLoad_meisai.asp)")
         Select Case xDBResult.Code
         Case SQL_SUCCESS
@@ -605,12 +605,12 @@ End Function
 
 Function afInsertWork4Denpyo_MeisaiSearch()
 '************************************************************************
-'*  ŠÖ”–¼      : Function afInsertWork4Denpyo_MeisaiSearch
-'*  ‹@”\ŠT—v    : ŒŸõŒ‹‰Ê‚ð4“`•[ƒ[ƒNƒe[ƒuƒ‹‚É“o˜^iafInsertWork_MeisaiSearch()‚ðŽQlj
-'*  ˆø”        : –³‚µ
-'*  –ß‚è’l      : True:³íŽžAFalse:ˆÙíŽž
-'*  ”õl        :
-'*  XV—š—ð    : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
+'*  é–¢æ•°å      : Function afInsertWork4Denpyo_MeisaiSearch
+'*  æ©Ÿèƒ½æ¦‚è¦    : æ¤œç´¢çµæžœã‚’4ä¼ç¥¨ãƒ¯ãƒ¼ã‚¯ãƒ†ãƒ¼ãƒ–ãƒ«ã«ç™»éŒ²ï¼ˆafInsertWork_MeisaiSearch()ã‚’å‚è€ƒï¼‰
+'*  å¼•æ•°        : ç„¡ã—
+'*  æˆ»ã‚Šå€¤      : True:æ­£å¸¸æ™‚ã€False:ç•°å¸¸æ™‚
+'*  å‚™è€ƒ        :
+'*  æ›´æ–°å±¥æ­´    : Rev 20.4.16  No.90 ã€å¤–é£Ÿä¼æ¥­å´ã€‘ç´å“æ˜Žç´°æ›¸ã®4ä¼ç¥¨å‡ºåŠ›ï¼ˆs-1036ï¼‰ by å»£ç€¬
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -624,341 +624,341 @@ Function afInsertWork4Denpyo_MeisaiSearch()
     xTable = afGetShoriTargetTableName(P_CON_SHORI_TARGET_TABLE_4DENPYO)
 
     Set xParameterList = New ParameterList
-    'SQL•¶
+    'SQLæ–‡
     xSql = ""
     xSql = xSql & "INSERT INTO [" & xTable & "] "
     xSql = xSql & "([SESSIONID]"
-    xSql = xSql & ",[ì¬“úŽž]"
-    xSql = xSql & ",[ƒT[ƒo[–¼]"
-    xSql = xSql & ",[Šé‹ÆCD]"
-    xSql = xSql & ",[Šé‹Æ–¼]"
-    xSql = xSql & ",[“X•ÜCD]"
-    xSql = xSql & ",[“X•Ü–¼]"
-    xSql = xSql & ",[•”–åCD]"
-    xSql = xSql & ",[•”–å–¼]"
-    xSql = xSql & ",[•\Ž¦Ì×¸Þ]"
-    xSql = xSql & ",[TÌ×¸Þ]"
-    xSql = xSql & ",[Íß°¼Þ”]"
-    xSql = xSql & ",[“`•[”Ô†]"
-    xSql = xSql & ",[“`•[‹æ•ª]"
-    xSql = xSql & ",[“`•[•â‘«]"
-    xSql = xSql & ",[Žd“üæCD]"
-    xSql = xSql & ",[Žd“üæ–¼]"
-    xSql = xSql & ",[‰c‹ÆŠCD]"
-    xSql = xSql & ",[‰c‹ÆŠ–¼]"
-    xSql = xSql & ",[‰È–ÚCD]"
-    xSql = xSql & ",[‰È–Ú–¼Ì]"
-    xSql = xSql & ",[¸ŽZŽd“ü“ú]"
-    xSql = xSql & ",[”­’“ú]"
-    xSql = xSql & ",[Žd“ü“ú]"
-    xSql = xSql & ",[s”Ô†]"
-    xSql = xSql & ",[Šé‹ÆHÞCD]"
-    xSql = xSql & ",[Šé‹ÆHÞ–¼]"
-    xSql = xSql & ",[‹ÆŽÒHÞCD]"
-    xSql = xSql & ",[‹ÆŽÒHÞ–¼]"
-    xSql = xSql & ",[‹KŠi]"
-    xSql = xSql & ",[“ü”]"
-    xSql = xSql & ",[”­’”—Ê]"
-    xSql = xSql & ",[”­’’PˆÊ]"
-    xSql = xSql & ",[’PˆÊ]"
-    xSql = xSql & ",[o‰×”]"
-    xSql = xSql & ",[“X•Ü’P‰¿]"
-    xSql = xSql & ",[“X•Ü‹àŠz]"
-    xSql = xSql & ",[“`•[”­s‹æ•ª]"
-    xSql = xSql & ",[Åo—Í‹æ•ª]"
-    xSql = xSql & ",[‡Œv‹àŠz]"
-    xSql = xSql & ",[‘I‘ðÌ×¸Þ]"
-    xSql = xSql & ",[‰‰ñ“o˜^Ì×¸Þ]"
-    xSql = xSql & ",[Å—¦] "
-    xSql = xSql & ",[o‰×–¾×”õl] "
-    xSql = xSql & ",[’P‰¿ƒ‰ƒxƒ‹] "
-    xSql = xSql & ",[“KŠi¿‹‘”­sŽ–‹ÆŽÒ”Ô†] "
-    xSql = xSql & ",[•Ô•iŒ³”NŒŽ] "
-    xSql = xSql & ",[“KŠi¿‹‘_Šm”FƒƒbƒZ[ƒW] "
-    xSql = xSql & ",[‹ŒÅ—¦Ì×¸Þ] "
-    xSql = xSql & ",[‡Œv—“_Å”²‡Œv] "
-    xSql = xSql & ",[‡Œv—“_Á”ïÅ] "
-    xSql = xSql & ",[‡Œv—“_Åž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_‹ŒÅ—¦_Å”²‡Œv] "
-    xSql = xSql & ",[‡Œv—“_‹ŒÅ—¦_Á”ïÅ] "
-    xSql = xSql & ",[‡Œv—“_‹ŒÅ—¦_Åž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_‹ŒÅ—¦_“àÅž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_Å—¦’l] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_Å”²‡Œv] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_Á”ïÅ] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_Åž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_“àÅž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_Å—¦’l] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_Å”²‡Œv] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_Á”ïÅ] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_Åž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_“àÅž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_”ñ‰ÛÅ‡Œv] "
-    xSql = xSql & ",[Á”ïÅŒvŽZ•û–@‹æ•ª] "
-    xSql = xSql & ",[Á”ïÅŒvŽZ•û–@Ø‘Ö“ú] "
+    xSql = xSql & ",[ä½œæˆæ—¥æ™‚]"
+    xSql = xSql & ",[ã‚µãƒ¼ãƒãƒ¼å]"
+    xSql = xSql & ",[ä¼æ¥­CD]"
+    xSql = xSql & ",[ä¼æ¥­å]"
+    xSql = xSql & ",[åº—èˆ—CD]"
+    xSql = xSql & ",[åº—èˆ—å]"
+    xSql = xSql & ",[éƒ¨é–€CD]"
+    xSql = xSql & ",[éƒ¨é–€å]"
+    xSql = xSql & ",[è¡¨ç¤ºï¾Œï¾—ï½¸ï¾ž]"
+    xSql = xSql & ",[æŽ§ï¾Œï¾—ï½¸ï¾ž]"
+    xSql = xSql & ",[ï¾ï¾Ÿï½°ï½¼ï¾žæ•°]"
+    xSql = xSql & ",[ä¼ç¥¨ç•ªå·]"
+    xSql = xSql & ",[ä¼ç¥¨åŒºåˆ†]"
+    xSql = xSql & ",[ä¼ç¥¨è£œè¶³]"
+    xSql = xSql & ",[ä»•å…¥å…ˆCD]"
+    xSql = xSql & ",[ä»•å…¥å…ˆå]"
+    xSql = xSql & ",[å–¶æ¥­æ‰€CD]"
+    xSql = xSql & ",[å–¶æ¥­æ‰€å]"
+    xSql = xSql & ",[ç§‘ç›®CD]"
+    xSql = xSql & ",[ç§‘ç›®åç§°]"
+    xSql = xSql & ",[ç²¾ç®—ä»•å…¥æ—¥]"
+    xSql = xSql & ",[ç™ºæ³¨æ—¥]"
+    xSql = xSql & ",[ä»•å…¥æ—¥]"
+    xSql = xSql & ",[è¡Œç•ªå·]"
+    xSql = xSql & ",[ä¼æ¥­é£ŸæCD]"
+    xSql = xSql & ",[ä¼æ¥­é£Ÿæå]"
+    xSql = xSql & ",[æ¥­è€…é£ŸæCD]"
+    xSql = xSql & ",[æ¥­è€…é£Ÿæå]"
+    xSql = xSql & ",[è¦æ ¼]"
+    xSql = xSql & ",[å…¥æ•°]"
+    xSql = xSql & ",[ç™ºæ³¨æ•°é‡]"
+    xSql = xSql & ",[ç™ºæ³¨å˜ä½]"
+    xSql = xSql & ",[å˜ä½]"
+    xSql = xSql & ",[å‡ºè·æ•°]"
+    xSql = xSql & ",[åº—èˆ—å˜ä¾¡]"
+    xSql = xSql & ",[åº—èˆ—é‡‘é¡]"
+    xSql = xSql & ",[ä¼ç¥¨ç™ºè¡ŒåŒºåˆ†]"
+    xSql = xSql & ",[ç¨Žå‡ºåŠ›åŒºåˆ†]"
+    xSql = xSql & ",[åˆè¨ˆé‡‘é¡]"
+    xSql = xSql & ",[é¸æŠžï¾Œï¾—ï½¸ï¾ž]"
+    xSql = xSql & ",[åˆå›žç™»éŒ²ï¾Œï¾—ï½¸ï¾ž]"
+    xSql = xSql & ",[ç¨ŽçŽ‡] "
+    xSql = xSql & ",[å‡ºè·æ˜Žç´°å‚™è€ƒ] "
+    xSql = xSql & ",[å˜ä¾¡ãƒ©ãƒ™ãƒ«] "
+    xSql = xSql & ",[é©æ ¼è«‹æ±‚æ›¸ç™ºè¡Œäº‹æ¥­è€…ç•ªå·] "
+    xSql = xSql & ",[è¿”å“å…ƒå¹´æœˆ] "
+    xSql = xSql & ",[é©æ ¼è«‹æ±‚æ›¸_ç¢ºèªãƒ¡ãƒƒã‚»ãƒ¼ã‚¸] "
+    xSql = xSql & ",[æ—§ç¨ŽçŽ‡ï¾Œï¾—ï½¸ï¾ž] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_éžèª²ç¨Žåˆè¨ˆ] "
+    xSql = xSql & ",[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åŒºåˆ†] "
+    xSql = xSql & ",[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åˆ‡æ›¿æ—¥] "
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
     xSql = xSql & " ? AS [SESSIONID]"
-    xSql = xSql & ",? AS [ì¬“úŽž]"
-    xSql = xSql & ",? AS [ƒT[ƒo[–¼]"
+    xSql = xSql & ",? AS [ä½œæˆæ—¥æ™‚]"
+    xSql = xSql & ",? AS [ã‚µãƒ¼ãƒãƒ¼å]"
     Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
-    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         'ì¬“úŽž, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'ƒT[ƒo[–¼, varchar(20)
-    xSql = xSql & ",[Žd“ü“`•[].[Šé‹ÆCD]"
-    xSql = xSql & ",[M_Šé‹Æ].[Šé‹Æ–¼Ì]"
-    xSql = xSql & ",[Žd“ü“`•[].[“X•ÜCD]"
-    xSql = xSql & ",[M_“X•Ü].[“X•Ü–¼Ì]"
-    xSql = xSql & ",[Žd“ü“`•[].[•”–åCD]"
-    xSql = xSql & ",ISNULL([•”–å–¼Ì],'') AS •”–å–¼Ì"
-    xSql = xSql & ",1"      '•\Ž¦Ì×¸Þ
-    xSql = xSql & ",0"      'TÌ×¸Þ
-    xSql = xSql & ",0"      'Íß°¼Þ”
-    xSql = xSql & ",[Žd“ü“`•[].[Šé‹Æ“`•[”Ô†]"
-    xSql = xSql & ",[Žd“ü“`•[].[“`•[‹æ•ª]"
-    xSql = xSql & ",CASE WHEN [Žd“ü“`•[].[•Ô•iŒ³”NŒŽ] <> '' THEN 'i•Ô•iŒ³”NŒŽ@' + [Žd“ü“`•[].[•Ô•iŒ³”NŒŽ] + 'j'"
-    xSql = xSql & "      ELSE CASE WHEN [Žd“ü“`•[].[‹ŒÅ—¦Ì×¸Þ] = 1 AND [Žd“ü“`•[].[¸ŽZŽd“ü“ú] >= [M_ºÝÄÛ°Ù].[ŒyŒ¸Å—¦ŠJŽn“ú] THEN 'i‹ŒÅ—¦@' + [Žd“ü“`•[].[Žd“ü“ú] + '”[•ij'"
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         'ä½œæˆæ—¥æ™‚, varchar(19)
+    Call xParameterList.AddVarchar(apstrServerName, 20)             'ã‚µãƒ¼ãƒãƒ¼å, varchar(20)
+    xSql = xSql & ",[ä»•å…¥ä¼ç¥¨].[ä¼æ¥­CD]"
+    xSql = xSql & ",[M_ä¼æ¥­].[ä¼æ¥­åç§°]"
+    xSql = xSql & ",[ä»•å…¥ä¼ç¥¨].[åº—èˆ—CD]"
+    xSql = xSql & ",[M_åº—èˆ—].[åº—èˆ—åç§°]"
+    xSql = xSql & ",[ä»•å…¥ä¼ç¥¨].[éƒ¨é–€CD]"
+    xSql = xSql & ",ISNULL([éƒ¨é–€åç§°],'') AS éƒ¨é–€åç§°"
+    xSql = xSql & ",1"      'è¡¨ç¤ºï¾Œï¾—ï½¸ï¾ž
+    xSql = xSql & ",0"      'æŽ§ï¾Œï¾—ï½¸ï¾ž
+    xSql = xSql & ",0"      'ï¾ï¾Ÿï½°ï½¼ï¾žæ•°
+    xSql = xSql & ",[ä»•å…¥ä¼ç¥¨].[ä¼æ¥­ä¼ç¥¨ç•ªå·]"
+    xSql = xSql & ",[ä»•å…¥ä¼ç¥¨].[ä¼ç¥¨åŒºåˆ†]"
+    xSql = xSql & ",CASE WHEN [ä»•å…¥ä¼ç¥¨].[è¿”å“å…ƒå¹´æœˆ] <> '' THEN 'ï¼ˆè¿”å“å…ƒå¹´æœˆã€€' + [ä»•å…¥ä¼ç¥¨].[è¿”å“å…ƒå¹´æœˆ] + 'ï¼‰'"
+    xSql = xSql & "      ELSE CASE WHEN [ä»•å…¥ä¼ç¥¨].[æ—§ç¨ŽçŽ‡ï¾Œï¾—ï½¸ï¾ž] = 1 AND [ä»•å…¥ä¼ç¥¨].[ç²¾ç®—ä»•å…¥æ—¥] >= [M_ï½ºï¾ï¾„ï¾›ï½°ï¾™].[è»½æ¸›ç¨ŽçŽ‡é–‹å§‹æ—¥] THEN 'ï¼ˆæ—§ç¨ŽçŽ‡ã€€' + [ä»•å…¥ä¼ç¥¨].[ä»•å…¥æ—¥] + 'ç´å“ï¼‰'"
     xSql = xSql & "                ELSE '' END"
-    xSql = xSql & "      END AS “`•[•â‘«"
-    xSql = xSql & ",[Žd“ü“`•[].[Žd“üæCD]"
+    xSql = xSql & "      END AS ä¼ç¥¨è£œè¶³"
+    xSql = xSql & ",[ä»•å…¥ä¼ç¥¨].[ä»•å…¥å…ˆCD]"
     If apMeishoShubetu = P_CON_SEISIKI_MEISHO Then
-        xSql = xSql & ",[Žd“üæ–¼Ì]"
+        xSql = xSql & ",[ä»•å…¥å…ˆåç§°]"
     Else
-        xSql = xSql & ",[M_Šé‹ÆŽd“üæ].[Žd“üæ—ªÌ]"
+        xSql = xSql & ",[M_ä¼æ¥­ä»•å…¥å…ˆ].[ä»•å…¥å…ˆç•¥ç§°]"
     End If
-    xSql = xSql & ",[Žd“ü“`•[].[Žd“üæ‰c‹ÆŠCD]"
-    xSql = xSql & ",ISNULL([‰c‹ÆŠ–¼Ì],'') AS ‰c‹ÆŠ–¼Ì"
-    xSql = xSql & ",[Žd“ü“`•[].[‰È–ÚCD]"
-    xSql = xSql & ",ISNULL([M_‰È–Ú].[‰È–Ú–¼Ì],'') AS ‰È–Ú–¼Ì"
-    xSql = xSql & ",[Žd“ü“`•[].[¸ŽZŽd“ü“ú]"
-    xSql = xSql & ",ISNULL([Žd“ü“`•[].[”­’“ú],'') AS ”­’“ú"
-    xSql = xSql & ",ISNULL([Žd“ü“`•[].[Žd“ü“ú],'') AS Žd“ü“ú"
-    xSql = xSql & ",[S_Žd“ü“`•[MF].[s”Ô†]"
-    xSql = xSql & ",ISNULL([S_Žd“ü“`•[MF].[Šé‹ÆHÞCD],'') AS Šé‹ÆHÞCD"
-    xSql = xSql & ",ISNULL([M_Šé‹ÆHÞ].[Šé‹ÆHÞ–¼Ì],'') AS Šé‹ÆHÞ–¼Ì"
-    xSql = xSql & ",[M_‹ÆŽÒŠé‹ÆHÞ].[‹ÆŽÒHÞCD]"
-    xSql = xSql & ",[M_‹ÆŽÒŠé‹ÆHÞ].[‹ÆŽÒHÞ–¼Ì]"
-    xSql = xSql & ",[M_‹ÆŽÒŠé‹ÆHÞ].[‹KŠi]"
-    xSql = xSql & ",[M_‹ÆŽÒŠé‹ÆHÞ].[”­’“ü”]"
-    xSql = xSql & ",ISNULL([”­’”—Ê],0) AS ”­’”—Ê"
-    xSql = xSql & ",ISNULL([”­’’PˆÊ].[’PˆÊ–¼Ì],'') AS ”­’’PˆÊ"
-    xSql = xSql & ",ISNULL([’P‰¿’PˆÊ].[’PˆÊ–¼Ì],'') AS ’P‰¿’PˆÊ"
-    xSql = xSql & ",CASE WHEN [Žd“ü“`•[].[“`•[‹æ•ª] = 1 THEN [S_Žd“ü“`•[MF].[Žd“ü”—Ê] * -1"
-    xSql = xSql & "      ELSE [S_Žd“ü“`•[MF].[Žd“ü”—Ê] END AS o‰×”"
-    xSql = xSql & ",CASE WHEN dbo.fn_GetGetsudo([Žd“ü“`•[].[¸ŽZŽd“ü“ú],[M_Šé‹ÆŽd“üæ].[’÷“ú],1) < [M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ•û–@Ø‘ÖŒŽ“x] THEN [S_Žd“ü“`•[MF].[“X•ÜŽd“ü’P‰¿] "
-    xSql = xSql & "      ELSE CASE WHEN [M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ•û–@‹æ•ª] = 1 THEN [S_Žd“ü“`•[MF].[“X•ÜÅ”²’P‰¿] "
-    xSql = xSql & "                WHEN [M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ•û–@‹æ•ª] = 2 THEN [S_Žd“ü“`•[MF].[“X•ÜÅ”²’P‰¿] + [S_Žd“ü“`•[MF].[“X•Ü’P‰¿Á”ïÅ] "
+    xSql = xSql & ",[ä»•å…¥ä¼ç¥¨].[ä»•å…¥å…ˆå–¶æ¥­æ‰€CD]"
+    xSql = xSql & ",ISNULL([å–¶æ¥­æ‰€åç§°],'') AS å–¶æ¥­æ‰€åç§°"
+    xSql = xSql & ",[ä»•å…¥ä¼ç¥¨].[ç§‘ç›®CD]"
+    xSql = xSql & ",ISNULL([M_ç§‘ç›®].[ç§‘ç›®åç§°],'') AS ç§‘ç›®åç§°"
+    xSql = xSql & ",[ä»•å…¥ä¼ç¥¨].[ç²¾ç®—ä»•å…¥æ—¥]"
+    xSql = xSql & ",ISNULL([ä»•å…¥ä¼ç¥¨].[ç™ºæ³¨æ—¥],'') AS ç™ºæ³¨æ—¥"
+    xSql = xSql & ",ISNULL([ä»•å…¥ä¼ç¥¨].[ä»•å…¥æ—¥],'') AS ä»•å…¥æ—¥"
+    xSql = xSql & ",[S_ä»•å…¥ä¼ç¥¨MF].[è¡Œç•ªå·]"
+    xSql = xSql & ",ISNULL([S_ä»•å…¥ä¼ç¥¨MF].[ä¼æ¥­é£ŸæCD],'') AS ä¼æ¥­é£ŸæCD"
+    xSql = xSql & ",ISNULL([M_ä¼æ¥­é£Ÿæ].[ä¼æ¥­é£Ÿæåç§°],'') AS ä¼æ¥­é£Ÿæåç§°"
+    xSql = xSql & ",[M_æ¥­è€…ä¼æ¥­é£Ÿæ].[æ¥­è€…é£ŸæCD]"
+    xSql = xSql & ",[M_æ¥­è€…ä¼æ¥­é£Ÿæ].[æ¥­è€…é£Ÿæåç§°]"
+    xSql = xSql & ",[M_æ¥­è€…ä¼æ¥­é£Ÿæ].[è¦æ ¼]"
+    xSql = xSql & ",[M_æ¥­è€…ä¼æ¥­é£Ÿæ].[ç™ºæ³¨å…¥æ•°]"
+    xSql = xSql & ",ISNULL([ç™ºæ³¨æ•°é‡],0) AS ç™ºæ³¨æ•°é‡"
+    xSql = xSql & ",ISNULL([ç™ºæ³¨å˜ä½].[å˜ä½åç§°],'') AS ç™ºæ³¨å˜ä½"
+    xSql = xSql & ",ISNULL([å˜ä¾¡å˜ä½].[å˜ä½åç§°],'') AS å˜ä¾¡å˜ä½"
+    xSql = xSql & ",CASE WHEN [ä»•å…¥ä¼ç¥¨].[ä¼ç¥¨åŒºåˆ†] = 1 THEN [S_ä»•å…¥ä¼ç¥¨MF].[ä»•å…¥æ•°é‡] * -1"
+    xSql = xSql & "      ELSE [S_ä»•å…¥ä¼ç¥¨MF].[ä»•å…¥æ•°é‡] END AS å‡ºè·æ•°"
+    xSql = xSql & ",CASE WHEN dbo.fn_GetGetsudo([ä»•å…¥ä¼ç¥¨].[ç²¾ç®—ä»•å…¥æ—¥],[M_ä¼æ¥­ä»•å…¥å…ˆ].[ç· æ—¥],1) < [M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åˆ‡æ›¿æœˆåº¦] THEN [S_ä»•å…¥ä¼ç¥¨MF].[åº—èˆ—ä»•å…¥å˜ä¾¡] "
+    xSql = xSql & "      ELSE CASE WHEN [M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åŒºåˆ†] = 1 THEN [S_ä»•å…¥ä¼ç¥¨MF].[åº—èˆ—ç¨ŽæŠœå˜ä¾¡] "
+    xSql = xSql & "                WHEN [M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åŒºåˆ†] = 2 THEN [S_ä»•å…¥ä¼ç¥¨MF].[åº—èˆ—ç¨ŽæŠœå˜ä¾¡] + [S_ä»•å…¥ä¼ç¥¨MF].[åº—èˆ—å˜ä¾¡æ¶ˆè²»ç¨Ž] "
     xSql = xSql & "           ELSE 0 END "
-    xSql = xSql & "      END AS [“X•Ü’P‰¿] "
-    xSql = xSql & ",CASE WHEN [Žd“ü“`•[].[“`•[‹æ•ª] = 1 THEN -1 ELSE 1 END * "
+    xSql = xSql & "      END AS [åº—èˆ—å˜ä¾¡] "
+    xSql = xSql & ",CASE WHEN [ä»•å…¥ä¼ç¥¨].[ä¼ç¥¨åŒºåˆ†] = 1 THEN -1 ELSE 1 END * "
     xSql = xSql & "      CASE "
-    '                        ƒCƒ“ƒ{ƒCƒX”ñ‘Î‰žŒvŽZ‚Ìê‡
-    '                        @Ë–¾×‹àŠz‚»‚Ì‚Ü‚Üi“àÅžj
-    xSql = xSql & "          WHEN dbo.fn_GetGetsudo([Žd“ü“`•[].[¸ŽZŽd“ü“ú],[M_Šé‹ÆŽd“üæ].[’÷“ú],1) < [M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ•û–@Ø‘ÖŒŽ“x] "
-    xSql = xSql & "          THEN [S_Žd“ü“`•[MF].[“X•ÜŽd“ü‹àŠz] "
-    '                        ƒCƒ“ƒ{ƒCƒX‘Î‰žŒvŽZiÅ”²Ïãj‚Å“àÅHÞ‚Ìê‡
-    '                        @ËÅ”²‹àŠz‚ðŒvŽZ 
-    xSql = xSql & "          WHEN [M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ•û–@‹æ•ª] = 1 AND [S_Žd“ü“`•[MF].[Á”ïÅ‹æ•ª] = 1"
-    xSql = xSql & "          THEN dbo.fn_‹àŠzŒvŽZ_®”’[”ˆ—([S_Žd“ü“`•[MF].[“X•ÜÅ”²’P‰¿] * [S_Žd“ü“`•[MF].[Žd“ü”—Ê], [M_Šé‹ÆŽd“üæ].[‡Œv’[”Œ…”], [M_Šé‹ÆŽd“üæ].[‡Œv’[”ˆ—‹æ•ª]) "
-    '                        ƒCƒ“ƒ{ƒCƒX‘Î‰žŒvŽZiÅžÏãj‚ÅŠOÅHÞ‚Ìê‡
-    '                        @Ë“àÅ‹àŠz‚ðŒvŽZ 
-    xSql = xSql & "          WHEN [M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ•û–@‹æ•ª] = 2 AND [S_Žd“ü“`•[MF].[Á”ïÅ‹æ•ª] = 0"
-    xSql = xSql & "          THEN dbo.fn_‹àŠzŒvŽZ_®”’[”ˆ—(([S_Žd“ü“`•[MF].[“X•ÜÅ”²’P‰¿] + [S_Žd“ü“`•[MF].[“X•Ü’P‰¿Á”ïÅ]) * [S_Žd“ü“`•[MF].[Žd“ü”—Ê], [M_Šé‹ÆŽd“üæ].[‡Œv’[”Œ…”], [M_Šé‹ÆŽd“üæ].[‡Œv’[”ˆ—‹æ•ª]) "
-    '                        ã‹LˆÈŠO
-    '                        @Ë–¾×‹àŠz‚»‚Ì‚Ü‚ÜiŒvŽZ•û–@‚Æ–¾×‹àŠz‚ªˆê’vj
-    xSql = xSql & "          ELSE [S_Žd“ü“`•[MF].[“X•ÜŽd“ü‹àŠz] "
-    xSql = xSql & "      END AS [“X•Ü‹àŠz] "
-    xSql = xSql & ",[S_Žd“ü“`•[HF].[“`•[”­s‹æ•ª]"
-    xSql = xSql & ",[M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ‹æ•ª] AS Åo—Í‹æ•ª"
-    xSql = xSql & ",[Žd“ü“`•[].[“X•Ü“`•[‹àŠz_“àÅž] AS ‡Œv‹àŠz"
-    xSql = xSql & ",0"      '‘I‘ðÌ×¸Þ
-    xSql = xSql & ",1"      '‰‰ñ“o˜^Ì×¸Þ
-    xSql = xSql & ",CASE WHEN [S_Žd“ü“`•[MF].[Á”ïÅ‹æ•ª] = 2 THEN 0 " '”ñ‰ÛÅ
-    xSql = xSql & "      ELSE CASE WHEN [S_Žd“ü“`•[MF].[Á”ïÅ—¦‹æ•ª] = 1 OR [Žd“ü“`•[].[‹ŒÅ—¦Ì×¸Þ] = 1 THEN ISNULL([Žd“ü“`•[].[Á”ïÅ—¦], 0) "
-    xSql = xSql & "           ELSE ISNULL([Žd“ü“`•[].[Á”ïÅ—¦_ŒyŒ¸], 0) END "
-    xSql = xSql & "      END AS [Å—¦] "
-    xSql = xSql & ",ISNULL([S_“`•[–¾×”õl].[–¾×”õl], '') AS [o‰×–¾×”õl] " 
-    xSql = xSql & ",CASE WHEN dbo.fn_GetGetsudo([Žd“ü“`•[].[¸ŽZŽd“ü“ú],[M_Šé‹ÆŽd“üæ].[’÷“ú],1) < [M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ•û–@Ø‘ÖŒŽ“x] THEN '’P‰¿' "
-    xSql = xSql & "      ELSE CASE WHEN [M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ•û–@‹æ•ª] = 1 THEN 'Å”²’P‰¿' "
-    xSql = xSql & "                WHEN [M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ•û–@‹æ•ª] = 2 THEN 'Åž’P‰¿' "
+    '                        ã‚¤ãƒ³ãƒœã‚¤ã‚¹éžå¯¾å¿œè¨ˆç®—ã®å ´åˆ
+    '                        ã€€â‡’æ˜Žç´°é‡‘é¡ãã®ã¾ã¾ï¼ˆå†…ç¨Žè¾¼ï¼‰
+    xSql = xSql & "          WHEN dbo.fn_GetGetsudo([ä»•å…¥ä¼ç¥¨].[ç²¾ç®—ä»•å…¥æ—¥],[M_ä¼æ¥­ä»•å…¥å…ˆ].[ç· æ—¥],1) < [M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åˆ‡æ›¿æœˆåº¦] "
+    xSql = xSql & "          THEN [S_ä»•å…¥ä¼ç¥¨MF].[åº—èˆ—ä»•å…¥é‡‘é¡] "
+    '                        ã‚¤ãƒ³ãƒœã‚¤ã‚¹å¯¾å¿œè¨ˆç®—ï¼ˆç¨ŽæŠœç©ä¸Šï¼‰ã§å†…ç¨Žé£Ÿæã®å ´åˆ
+    '                        ã€€â‡’ç¨ŽæŠœé‡‘é¡ã‚’è¨ˆç®— 
+    xSql = xSql & "          WHEN [M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åŒºåˆ†] = 1 AND [S_ä»•å…¥ä¼ç¥¨MF].[æ¶ˆè²»ç¨ŽåŒºåˆ†] = 1"
+    xSql = xSql & "          THEN dbo.fn_é‡‘é¡è¨ˆç®—_æ•´æ•°ç«¯æ•°å‡¦ç†([S_ä»•å…¥ä¼ç¥¨MF].[åº—èˆ—ç¨ŽæŠœå˜ä¾¡] * [S_ä»•å…¥ä¼ç¥¨MF].[ä»•å…¥æ•°é‡], [M_ä¼æ¥­ä»•å…¥å…ˆ].[åˆè¨ˆç«¯æ•°æ¡æ•°], [M_ä¼æ¥­ä»•å…¥å…ˆ].[åˆè¨ˆç«¯æ•°å‡¦ç†åŒºåˆ†]) "
+    '                        ã‚¤ãƒ³ãƒœã‚¤ã‚¹å¯¾å¿œè¨ˆç®—ï¼ˆç¨Žè¾¼ç©ä¸Šï¼‰ã§å¤–ç¨Žé£Ÿæã®å ´åˆ
+    '                        ã€€â‡’å†…ç¨Žé‡‘é¡ã‚’è¨ˆç®— 
+    xSql = xSql & "          WHEN [M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åŒºåˆ†] = 2 AND [S_ä»•å…¥ä¼ç¥¨MF].[æ¶ˆè²»ç¨ŽåŒºåˆ†] = 0"
+    xSql = xSql & "          THEN dbo.fn_é‡‘é¡è¨ˆç®—_æ•´æ•°ç«¯æ•°å‡¦ç†(([S_ä»•å…¥ä¼ç¥¨MF].[åº—èˆ—ç¨ŽæŠœå˜ä¾¡] + [S_ä»•å…¥ä¼ç¥¨MF].[åº—èˆ—å˜ä¾¡æ¶ˆè²»ç¨Ž]) * [S_ä»•å…¥ä¼ç¥¨MF].[ä»•å…¥æ•°é‡], [M_ä¼æ¥­ä»•å…¥å…ˆ].[åˆè¨ˆç«¯æ•°æ¡æ•°], [M_ä¼æ¥­ä»•å…¥å…ˆ].[åˆè¨ˆç«¯æ•°å‡¦ç†åŒºåˆ†]) "
+    '                        ä¸Šè¨˜ä»¥å¤–
+    '                        ã€€â‡’æ˜Žç´°é‡‘é¡ãã®ã¾ã¾ï¼ˆè¨ˆç®—æ–¹æ³•ã¨æ˜Žç´°é‡‘é¡ãŒä¸€è‡´ï¼‰
+    xSql = xSql & "          ELSE [S_ä»•å…¥ä¼ç¥¨MF].[åº—èˆ—ä»•å…¥é‡‘é¡] "
+    xSql = xSql & "      END AS [åº—èˆ—é‡‘é¡] "
+    xSql = xSql & ",[S_ä»•å…¥ä¼ç¥¨HF].[ä¼ç¥¨ç™ºè¡ŒåŒºåˆ†]"
+    xSql = xSql & ",[M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—åŒºåˆ†] AS ç¨Žå‡ºåŠ›åŒºåˆ†"
+    xSql = xSql & ",[ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_å†…ç¨Žè¾¼] AS åˆè¨ˆé‡‘é¡"
+    xSql = xSql & ",0"      'é¸æŠžï¾Œï¾—ï½¸ï¾ž
+    xSql = xSql & ",1"      'åˆå›žç™»éŒ²ï¾Œï¾—ï½¸ï¾ž
+    xSql = xSql & ",CASE WHEN [S_ä»•å…¥ä¼ç¥¨MF].[æ¶ˆè²»ç¨ŽåŒºåˆ†] = 2 THEN 0 " 'éžèª²ç¨Ž
+    xSql = xSql & "      ELSE CASE WHEN [S_ä»•å…¥ä¼ç¥¨MF].[æ¶ˆè²»ç¨ŽçŽ‡åŒºåˆ†] = 1 OR [ä»•å…¥ä¼ç¥¨].[æ—§ç¨ŽçŽ‡ï¾Œï¾—ï½¸ï¾ž] = 1 THEN ISNULL([ä»•å…¥ä¼ç¥¨].[æ¶ˆè²»ç¨ŽçŽ‡], 0) "
+    xSql = xSql & "           ELSE ISNULL([ä»•å…¥ä¼ç¥¨].[æ¶ˆè²»ç¨ŽçŽ‡_è»½æ¸›], 0) END "
+    xSql = xSql & "      END AS [ç¨ŽçŽ‡] "
+    xSql = xSql & ",ISNULL([S_ä¼ç¥¨æ˜Žç´°å‚™è€ƒ].[æ˜Žç´°å‚™è€ƒ], '') AS [å‡ºè·æ˜Žç´°å‚™è€ƒ] " 
+    xSql = xSql & ",CASE WHEN dbo.fn_GetGetsudo([ä»•å…¥ä¼ç¥¨].[ç²¾ç®—ä»•å…¥æ—¥],[M_ä¼æ¥­ä»•å…¥å…ˆ].[ç· æ—¥],1) < [M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åˆ‡æ›¿æœˆåº¦] THEN 'å˜ä¾¡' "
+    xSql = xSql & "      ELSE CASE WHEN [M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åŒºåˆ†] = 1 THEN 'ç¨ŽæŠœå˜ä¾¡' "
+    xSql = xSql & "                WHEN [M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åŒºåˆ†] = 2 THEN 'ç¨Žè¾¼å˜ä¾¡' "
     xSql = xSql & "           ELSE '' END "
-    xSql = xSql & "      END AS [’P‰¿ƒ‰ƒxƒ‹] "
-    xSql = xSql & ",CASE WHEN [Žd“ü“`•[].[¸ŽZŽd“ü“ú] >= [M_ºÝÄÛ°Ù].[“KŠi¿‹‘ŠJŽn“ú] "
-    xSql = xSql & "      AND [M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ‹æ•ª] = 1 "
-    xSql = xSql & "      AND [M_Šé‹ÆŽd“üæ].[“KŠi¿‹‘”­sŽ–‹ÆŽÒ“o˜^”Ô†o—Í‹æ•ª] = 3 "
-    xSql = xSql & "      THEN [M_Šé‹ÆŽd“üæ].[Šé‹Æ”­s“KŠi¿‹‘_Žd“üæ“o˜^”Ô†] "
+    xSql = xSql & "      END AS [å˜ä¾¡ãƒ©ãƒ™ãƒ«] "
+    xSql = xSql & ",CASE WHEN [ä»•å…¥ä¼ç¥¨].[ç²¾ç®—ä»•å…¥æ—¥] >= [M_ï½ºï¾ï¾„ï¾›ï½°ï¾™].[é©æ ¼è«‹æ±‚æ›¸é–‹å§‹æ—¥] "
+    xSql = xSql & "      AND [M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—åŒºåˆ†] = 1 "
+    xSql = xSql & "      AND [M_ä¼æ¥­ä»•å…¥å…ˆ].[é©æ ¼è«‹æ±‚æ›¸ç™ºè¡Œäº‹æ¥­è€…ç™»éŒ²ç•ªå·å‡ºåŠ›åŒºåˆ†] = 3 "
+    xSql = xSql & "      THEN [M_ä¼æ¥­ä»•å…¥å…ˆ].[ä¼æ¥­ç™ºè¡Œé©æ ¼è«‹æ±‚æ›¸_ä»•å…¥å…ˆç™»éŒ²ç•ªå·] "
     xSql = xSql & "      ELSE '' "
-    xSql = xSql & "      END AS [“KŠi¿‹‘”­sŽ–‹ÆŽÒ”Ô†] "
-    xSql = xSql & ",ISNULL([Žd“ü“`•[].[•Ô•iŒ³”NŒŽ], '') AS [•Ô•iŒ³”NŒŽ] "
-    xSql = xSql & ",[M_Šé‹ÆŽd“üæ].[Šé‹Æ”­s“KŠi¿‹‘_Šm”FƒƒbƒZ[ƒW] AS [“KŠi¿‹‘_Šm”FƒƒbƒZ[ƒW] "
-    xSql = xSql & ",[Žd“ü“`•[].[‹ŒÅ—¦Ì×¸Þ] AS [‹ŒÅ—¦Ì×¸Þ] "
-    '‡Œv‹àŠz
-    xSql = xSql & "   , [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_Å”²]              AS [‡Œv—“_Å”²‡Œv] "
-    xSql = xSql & "   , [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_Á”ïÅ]            AS [‡Œv—“_Á”ïÅ] "
-    xSql = xSql & "   , [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_Åž]              AS [‡Œv—“_Åž‡Œv] "
-    '‹ŒÅ—¦
-    xSql = xSql & "   , [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_‹ŒÅ—¦_Å”²]       AS [‡Œv—“_‹ŒÅ—¦_Å”²‡Œv] "
-    xSql = xSql & "   , [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_‹ŒÅ—¦_Á”ïÅ]     AS [‡Œv—“_‹ŒÅ—¦_Á”ïÅ] "
-    xSql = xSql & "   , [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_‹ŒÅ—¦_Åž]       AS [‡Œv—“_‹ŒÅ—¦_Åž‡Œv] "
-    xSql = xSql & "   , [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_‹ŒÅ—¦_“àÅ‘ÎÛ] + [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_‹ŒÅ—¦_ŠOÅ‘ÎÛ]  AS [‡Œv—“_‹ŒÅ—¦_“àÅž‡Œv] "
-    'ŒyŒ¸Å—¦
-    xSql = xSql & "   , [Žd“ü“`•[].[Á”ïÅ—¦_ŒyŒ¸]                  AS [‡Œv—“_ŒyŒ¸Å—¦_Å—¦’l] "    
-    xSql = xSql & "   , [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_ŒyŒ¸Å—¦_Å”²]     AS [‡Œv—“_ŒyŒ¸Å—¦_Å”²‡Œv] "
-    xSql = xSql & "   , [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_ŒyŒ¸Å—¦_Á”ïÅ]   AS [‡Œv—“_ŒyŒ¸Å—¦_Á”ïÅ] "
-    xSql = xSql & "   , [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_ŒyŒ¸Å—¦_Åž]     AS [‡Œv—“_ŒyŒ¸Å—¦_Åž‡Œv] "
-    xSql = xSql & "   , [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_ŒyŒ¸Å—¦_“àÅ‘ÎÛ] + [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_ŒyŒ¸Å—¦_ŠOÅ‘ÎÛ] AS [‡Œv—“_ŒyŒ¸Å—¦_“àÅž‡Œv] "
-    '•W€Å—¦
-    xSql = xSql & "   , [Žd“ü“`•[].[Á”ïÅ—¦]                       AS [‡Œv—“_•W€Å—¦_Å—¦’l] "    
-    xSql = xSql & "   , [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_•W€Å—¦_Å”²]     AS [‡Œv—“_•W€Å—¦_Å”²‡Œv] "
-    xSql = xSql & "   , [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_•W€Å—¦_Á”ïÅ]   AS [‡Œv—“_•W€Å—¦_Á”ïÅ] "
-    xSql = xSql & "   , [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_•W€Å—¦_Åž]     AS [‡Œv—“_•W€Å—¦_Åž‡Œv] "
-    xSql = xSql & "   , [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_•W€Å—¦_“àÅ‘ÎÛ] + [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_•W€Å—¦_ŠOÅ‘ÎÛ]  AS [‡Œv—“_•W€Å—¦_“àÅž‡Œv] "
-    '”ñ‰ÛÅ    
-    xSql = xSql & "   , [Žd“ü“`•[].[“X•Ü“`•[‹àŠz_”ñ‰ÛÅ‘ÎÛ]        AS [‡Œv—“_”ñ‰ÛÅ‡Œv] "
+    xSql = xSql & "      END AS [é©æ ¼è«‹æ±‚æ›¸ç™ºè¡Œäº‹æ¥­è€…ç•ªå·] "
+    xSql = xSql & ",ISNULL([ä»•å…¥ä¼ç¥¨].[è¿”å“å…ƒå¹´æœˆ], '') AS [è¿”å“å…ƒå¹´æœˆ] "
+    xSql = xSql & ",[M_ä¼æ¥­ä»•å…¥å…ˆ].[ä¼æ¥­ç™ºè¡Œé©æ ¼è«‹æ±‚æ›¸_ç¢ºèªãƒ¡ãƒƒã‚»ãƒ¼ã‚¸] AS [é©æ ¼è«‹æ±‚æ›¸_ç¢ºèªãƒ¡ãƒƒã‚»ãƒ¼ã‚¸] "
+    xSql = xSql & ",[ä»•å…¥ä¼ç¥¨].[æ—§ç¨ŽçŽ‡ï¾Œï¾—ï½¸ï¾ž] AS [æ—§ç¨ŽçŽ‡ï¾Œï¾—ï½¸ï¾ž] "
+    'åˆè¨ˆé‡‘é¡
+    xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_ç¨ŽæŠœ]              AS [åˆè¨ˆæ¬„_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_æ¶ˆè²»ç¨Ž]            AS [åˆè¨ˆæ¬„_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_ç¨Žè¾¼]              AS [åˆè¨ˆæ¬„_ç¨Žè¾¼åˆè¨ˆ] "
+    'æ—§ç¨ŽçŽ‡
+    xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_æ—§ç¨ŽçŽ‡_ç¨ŽæŠœ]       AS [åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_æ—§ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž]     AS [åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_æ—§ç¨ŽçŽ‡_ç¨Žè¾¼]       AS [åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_æ—§ç¨ŽçŽ‡_å†…ç¨Žå¯¾è±¡] + [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_æ—§ç¨ŽçŽ‡_å¤–ç¨Žå¯¾è±¡]  AS [åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ] "
+    'è»½æ¸›ç¨ŽçŽ‡
+    xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[æ¶ˆè²»ç¨ŽçŽ‡_è»½æ¸›]                  AS [åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤] "    
+    xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽæŠœ]     AS [åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_è»½æ¸›ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž]   AS [åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_è»½æ¸›ç¨ŽçŽ‡_ç¨Žè¾¼]     AS [åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_è»½æ¸›ç¨ŽçŽ‡_å†…ç¨Žå¯¾è±¡] + [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_è»½æ¸›ç¨ŽçŽ‡_å¤–ç¨Žå¯¾è±¡] AS [åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ] "
+    'æ¨™æº–ç¨ŽçŽ‡
+    xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[æ¶ˆè²»ç¨ŽçŽ‡]                       AS [åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤] "    
+    xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽæŠœ]     AS [åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_æ¨™æº–ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž]   AS [åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_æ¨™æº–ç¨ŽçŽ‡_ç¨Žè¾¼]     AS [åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_æ¨™æº–ç¨ŽçŽ‡_å†…ç¨Žå¯¾è±¡] + [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_æ¨™æº–ç¨ŽçŽ‡_å¤–ç¨Žå¯¾è±¡]  AS [åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ] "
+    'éžèª²ç¨Ž    
+    xSql = xSql & "   , [ä»•å…¥ä¼ç¥¨].[åº—èˆ—ä¼ç¥¨é‡‘é¡_éžèª²ç¨Žå¯¾è±¡]        AS [åˆè¨ˆæ¬„_éžèª²ç¨Žåˆè¨ˆ] "
 
-    xSql = xSql & "   , [M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ•û–@‹æ•ª] AS [Á”ïÅŒvŽZ•û–@‹æ•ª] "
-    xSql = xSql & "   , LEFT(dbo.fn_GetGetsudoHanni2([M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ•û–@Ø‘ÖŒŽ“x],[M_Šé‹ÆŽd“üæ].[’÷“ú],1), 10) AS [Á”ïÅŒvŽZ•û–@Ø‘Ö“ú] "
+    xSql = xSql & "   , [M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åŒºåˆ†] AS [æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åŒºåˆ†] "
+    xSql = xSql & "   , LEFT(dbo.fn_GetGetsudoHanni2([M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åˆ‡æ›¿æœˆåº¦],[M_ä¼æ¥­ä»•å…¥å…ˆ].[ç· æ—¥],1), 10) AS [æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åˆ‡æ›¿æ—¥] "
 
-    xSql = xSql & "FROM [VS_Žd“ü“`•[HF] AS Žd“ü“`•[ WITH(NOLOCK)"
-    xSql = xSql & "LEFT JOIN [S_Žd“ü“`•[MF] WITH(NOLOCK)"
-    xSql = xSql & " ON [Žd“ü“`•[].[Šé‹ÆCD] = [S_Žd“ü“`•[MF].[Šé‹ÆCD]"
-    xSql = xSql & " AND [Žd“ü“`•[].[Šé‹Æ“`•[”Ô†] = [S_Žd“ü“`•[MF].[Šé‹Æ“`•[”Ô†]"
-    xSql = xSql & "LEFT JOIN [S_Žd“ü“`•[HF] WITH(NOLOCK)"
-    xSql = xSql & " ON [Žd“ü“`•[].[Šé‹ÆCD] = [S_Žd“ü“`•[HF].[Šé‹ÆCD]"
-    xSql = xSql & " AND [Žd“ü“`•[].[Šé‹Æ“`•[”Ô†] = [S_Žd“ü“`•[HF].[Šé‹Æ“`•[”Ô†]"
-    xSql = xSql & "LEFT JOIN [M_ºÝÄÛ°Ù] WITH(NOLOCK)"
-    xSql = xSql & " ON  [M_ºÝÄÛ°Ù].[ID] = 1 "
-    xSql = xSql & "LEFT JOIN [S_“`•[–¾×”õl] WITH(NOLOCK)"
-    xSql = xSql & " ON  [S_“`•[–¾×”õl].[Šé‹ÆCD]       = [S_Žd“ü“`•[MF].[Šé‹ÆCD] "
-    xSql = xSql & " AND [S_“`•[–¾×”õl].[Šé‹Æ“`•[”Ô†] = [S_Žd“ü“`•[MF].[Šé‹Æ“`•[”Ô†] "
-    xSql = xSql & " AND [S_“`•[–¾×”õl].[s”Ô†]       = [S_Žd“ü“`•[MF].[s”Ô†] "
-    xSql = xSql & "INNER JOIN [M_Šé‹Æ] WITH(NOLOCK)"
-    xSql = xSql & " ON [M_Šé‹Æ].[Šé‹ÆCD] = [Žd“ü“`•[].[Šé‹ÆCD]"
+    xSql = xSql & "FROM [VS_ä»•å…¥ä¼ç¥¨HF] AS ä»•å…¥ä¼ç¥¨ WITH(NOLOCK)"
+    xSql = xSql & "LEFT JOIN [S_ä»•å…¥ä¼ç¥¨MF] WITH(NOLOCK)"
+    xSql = xSql & " ON [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­CD] = [S_ä»•å…¥ä¼ç¥¨MF].[ä¼æ¥­CD]"
+    xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­ä¼ç¥¨ç•ªå·] = [S_ä»•å…¥ä¼ç¥¨MF].[ä¼æ¥­ä¼ç¥¨ç•ªå·]"
+    xSql = xSql & "LEFT JOIN [S_ä»•å…¥ä¼ç¥¨HF] WITH(NOLOCK)"
+    xSql = xSql & " ON [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­CD] = [S_ä»•å…¥ä¼ç¥¨HF].[ä¼æ¥­CD]"
+    xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­ä¼ç¥¨ç•ªå·] = [S_ä»•å…¥ä¼ç¥¨HF].[ä¼æ¥­ä¼ç¥¨ç•ªå·]"
+    xSql = xSql & "LEFT JOIN [M_ï½ºï¾ï¾„ï¾›ï½°ï¾™] WITH(NOLOCK)"
+    xSql = xSql & " ON  [M_ï½ºï¾ï¾„ï¾›ï½°ï¾™].[ID] = 1 "
+    xSql = xSql & "LEFT JOIN [S_ä¼ç¥¨æ˜Žç´°å‚™è€ƒ] WITH(NOLOCK)"
+    xSql = xSql & " ON  [S_ä¼ç¥¨æ˜Žç´°å‚™è€ƒ].[ä¼æ¥­CD]       = [S_ä»•å…¥ä¼ç¥¨MF].[ä¼æ¥­CD] "
+    xSql = xSql & " AND [S_ä¼ç¥¨æ˜Žç´°å‚™è€ƒ].[ä¼æ¥­ä¼ç¥¨ç•ªå·] = [S_ä»•å…¥ä¼ç¥¨MF].[ä¼æ¥­ä¼ç¥¨ç•ªå·] "
+    xSql = xSql & " AND [S_ä¼ç¥¨æ˜Žç´°å‚™è€ƒ].[è¡Œç•ªå·]       = [S_ä»•å…¥ä¼ç¥¨MF].[è¡Œç•ªå·] "
+    xSql = xSql & "INNER JOIN [M_ä¼æ¥­] WITH(NOLOCK)"
+    xSql = xSql & " ON [M_ä¼æ¥­].[ä¼æ¥­CD] = [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­CD]"
     If Request("hidDenpyoNum") = "" AND Request("hid1DenpyoHyoji") = "" AND Not apblnIsTenpo Then
         xSql = xSql & " INNER JOIN (" & cfGetSelectedTenpoSubQuery_Param(Right(SESSION("PROCID"),1), aplngLogonKigyoCd, apstrLogonUserId, aplngTenpoKbn, "", _
                                             aplngLogonKigyoCd, aplngTenpo, xParameterList)
-        xSql = xSql & "       ) AS WK_“X•Ü"
-        xSql = xSql & " ON WK_“X•Ü.[Šé‹ÆCD] = [Žd“ü“`•[].[Šé‹ÆCD]" 
-        xSql = xSql & " AND WK_“X•Ü.[“X•ÜCD] = [Žd“ü“`•[].[“X•ÜCD]"
+        xSql = xSql & "       ) AS WK_åº—èˆ—"
+        xSql = xSql & " ON WK_åº—èˆ—.[ä¼æ¥­CD] = [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­CD]" 
+        xSql = xSql & " AND WK_åº—èˆ—.[åº—èˆ—CD] = [ä»•å…¥ä¼ç¥¨].[åº—èˆ—CD]"
     End If
-    xSql = xSql & "INNER JOIN [M_“X•Ü] WITH(NOLOCK)"
-    xSql = xSql & " ON [M_“X•Ü].[Šé‹ÆCD] = [Žd“ü“`•[].[Šé‹ÆCD]"
-    xSql = xSql & " AND [M_“X•Ü].[“X•ÜCD] = [Žd“ü“`•[].[“X•ÜCD]"
-    xSql = xSql & "LEFT JOIN [M_•”–å] WITH(NOLOCK)"
-    xSql = xSql & " ON [M_•”–å].[Šé‹ÆCD] = [Žd“ü“`•[].[Šé‹ÆCD]"
-    xSql = xSql & " AND [M_•”–å].[“X•ÜCD] = [Žd“ü“`•[].[“X•ÜCD]"
-    xSql = xSql & " AND [M_•”–å].[•”–åCD] = [Žd“ü“`•[].[•”–åCD]"
-    xSql = xSql & "INNER JOIN [M_Šé‹ÆŽd“üæ] WITH(NOLOCK)"
-    xSql = xSql & " ON [M_Šé‹ÆŽd“üæ].[Šé‹ÆCD] = [Žd“ü“`•[].[Šé‹ÆCD]"
-    xSql = xSql & " AND [M_Šé‹ÆŽd“üæ].[Žd“üæCD] = [Žd“ü“`•[].[Žd“üæCD]"
-    xSql = xSql & "INNER JOIN [M_Žd“üæ] WITH(NOLOCK)"
-    xSql = xSql & " ON [M_Žd“üæ].[Žd“üæCD] = [Žd“ü“`•[].[Žd“üæCD]"
-    xSql = xSql & "LEFT JOIN [M_Žd“üæ‰c‹ÆŠ] WITH(NOLOCK)"
-    xSql = xSql & " ON [M_Žd“üæ‰c‹ÆŠ].[Žd“üæCD] = [Žd“ü“`•[].[Žd“üæCD]"
-    xSql = xSql & " AND [M_Žd“üæ‰c‹ÆŠ].[‰c‹ÆŠCD] = [Žd“ü“`•[].[Žd“üæ‰c‹ÆŠCD]"
-    xSql = xSql & "LEFT JOIN [M_‰È–Ú] WITH(NOLOCK)"
-    xSql = xSql & " ON [M_‰È–Ú].[‰È–ÚCD] = [Žd“ü“`•[].[‰È–ÚCD]"
-    xSql = xSql & " AND [M_‰È–Ú].[Šé‹ÆCD] = [Žd“ü“`•[].[Šé‹ÆCD]"
-    xSql = xSql & "LEFT JOIN [M_‹ÆŽÒŠé‹ÆHÞ] WITH(NOLOCK)" 
-    xSql = xSql & " ON [M_‹ÆŽÒŠé‹ÆHÞ].[Šé‹ÆCD] = [Žd“ü“`•[].[Šé‹ÆCD]"
-    xSql = xSql & " AND [M_‹ÆŽÒŠé‹ÆHÞ].[‹ÆŽÒCD] = [Žd“ü“`•[].[Žd“üæCD]"
-    xSql = xSql & " AND [M_‹ÆŽÒŠé‹ÆHÞ].[‹ÆŽÒHÞCD] = [S_Žd“ü“`•[MF].[‹ÆŽÒHÞCD]"
-    xSql = xSql & " AND [M_‹ÆŽÒŠé‹ÆHÞ].[Šé‹ÆHÞCD] = [S_Žd“ü“`•[MF].[Šé‹ÆHÞCD]"
-    xSql = xSql & "LEFT JOIN [M_’PˆÊ] AS ”­’’PˆÊ WITH(NOLOCK)"
-    xSql = xSql & " ON [”­’’PˆÊ].[’PˆÊCD] = [M_‹ÆŽÒŠé‹ÆHÞ].[”­’’PˆÊ]"
-    xSql = xSql & "LEFT JOIN [M_’PˆÊ] AS ’P‰¿’PˆÊ WITH(NOLOCK)"
-    xSql = xSql & " ON [’P‰¿’PˆÊ].[’PˆÊCD] = [M_‹ÆŽÒŠé‹ÆHÞ].[’P‰¿’PˆÊ]"
-    xSql = xSql & "LEFT JOIN [M_Šé‹ÆHÞ] WITH(NOLOCK)"
-    xSql = xSql & " ON  [M_Šé‹ÆHÞ].[Šé‹ÆCD] = [S_Žd“ü“`•[MF].[Šé‹ÆCD]"
-    xSql = xSql & " AND [M_Šé‹ÆHÞ].[Šé‹ÆHÞCD] = [S_Žd“ü“`•[MF].[Šé‹ÆHÞCD]"
+    xSql = xSql & "INNER JOIN [M_åº—èˆ—] WITH(NOLOCK)"
+    xSql = xSql & " ON [M_åº—èˆ—].[ä¼æ¥­CD] = [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­CD]"
+    xSql = xSql & " AND [M_åº—èˆ—].[åº—èˆ—CD] = [ä»•å…¥ä¼ç¥¨].[åº—èˆ—CD]"
+    xSql = xSql & "LEFT JOIN [M_éƒ¨é–€] WITH(NOLOCK)"
+    xSql = xSql & " ON [M_éƒ¨é–€].[ä¼æ¥­CD] = [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­CD]"
+    xSql = xSql & " AND [M_éƒ¨é–€].[åº—èˆ—CD] = [ä»•å…¥ä¼ç¥¨].[åº—èˆ—CD]"
+    xSql = xSql & " AND [M_éƒ¨é–€].[éƒ¨é–€CD] = [ä»•å…¥ä¼ç¥¨].[éƒ¨é–€CD]"
+    xSql = xSql & "INNER JOIN [M_ä¼æ¥­ä»•å…¥å…ˆ] WITH(NOLOCK)"
+    xSql = xSql & " ON [M_ä¼æ¥­ä»•å…¥å…ˆ].[ä¼æ¥­CD] = [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­CD]"
+    xSql = xSql & " AND [M_ä¼æ¥­ä»•å…¥å…ˆ].[ä»•å…¥å…ˆCD] = [ä»•å…¥ä¼ç¥¨].[ä»•å…¥å…ˆCD]"
+    xSql = xSql & "INNER JOIN [M_ä»•å…¥å…ˆ] WITH(NOLOCK)"
+    xSql = xSql & " ON [M_ä»•å…¥å…ˆ].[ä»•å…¥å…ˆCD] = [ä»•å…¥ä¼ç¥¨].[ä»•å…¥å…ˆCD]"
+    xSql = xSql & "LEFT JOIN [M_ä»•å…¥å…ˆå–¶æ¥­æ‰€] WITH(NOLOCK)"
+    xSql = xSql & " ON [M_ä»•å…¥å…ˆå–¶æ¥­æ‰€].[ä»•å…¥å…ˆCD] = [ä»•å…¥ä¼ç¥¨].[ä»•å…¥å…ˆCD]"
+    xSql = xSql & " AND [M_ä»•å…¥å…ˆå–¶æ¥­æ‰€].[å–¶æ¥­æ‰€CD] = [ä»•å…¥ä¼ç¥¨].[ä»•å…¥å…ˆå–¶æ¥­æ‰€CD]"
+    xSql = xSql & "LEFT JOIN [M_ç§‘ç›®] WITH(NOLOCK)"
+    xSql = xSql & " ON [M_ç§‘ç›®].[ç§‘ç›®CD] = [ä»•å…¥ä¼ç¥¨].[ç§‘ç›®CD]"
+    xSql = xSql & " AND [M_ç§‘ç›®].[ä¼æ¥­CD] = [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­CD]"
+    xSql = xSql & "LEFT JOIN [M_æ¥­è€…ä¼æ¥­é£Ÿæ] WITH(NOLOCK)" 
+    xSql = xSql & " ON [M_æ¥­è€…ä¼æ¥­é£Ÿæ].[ä¼æ¥­CD] = [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­CD]"
+    xSql = xSql & " AND [M_æ¥­è€…ä¼æ¥­é£Ÿæ].[æ¥­è€…CD] = [ä»•å…¥ä¼ç¥¨].[ä»•å…¥å…ˆCD]"
+    xSql = xSql & " AND [M_æ¥­è€…ä¼æ¥­é£Ÿæ].[æ¥­è€…é£ŸæCD] = [S_ä»•å…¥ä¼ç¥¨MF].[æ¥­è€…é£ŸæCD]"
+    xSql = xSql & " AND [M_æ¥­è€…ä¼æ¥­é£Ÿæ].[ä¼æ¥­é£ŸæCD] = [S_ä»•å…¥ä¼ç¥¨MF].[ä¼æ¥­é£ŸæCD]"
+    xSql = xSql & "LEFT JOIN [M_å˜ä½] AS ç™ºæ³¨å˜ä½ WITH(NOLOCK)"
+    xSql = xSql & " ON [ç™ºæ³¨å˜ä½].[å˜ä½CD] = [M_æ¥­è€…ä¼æ¥­é£Ÿæ].[ç™ºæ³¨å˜ä½]"
+    xSql = xSql & "LEFT JOIN [M_å˜ä½] AS å˜ä¾¡å˜ä½ WITH(NOLOCK)"
+    xSql = xSql & " ON [å˜ä¾¡å˜ä½].[å˜ä½CD] = [M_æ¥­è€…ä¼æ¥­é£Ÿæ].[å˜ä¾¡å˜ä½]"
+    xSql = xSql & "LEFT JOIN [M_ä¼æ¥­é£Ÿæ] WITH(NOLOCK)"
+    xSql = xSql & " ON  [M_ä¼æ¥­é£Ÿæ].[ä¼æ¥­CD] = [S_ä»•å…¥ä¼ç¥¨MF].[ä¼æ¥­CD]"
+    xSql = xSql & " AND [M_ä¼æ¥­é£Ÿæ].[ä¼æ¥­é£ŸæCD] = [S_ä»•å…¥ä¼ç¥¨MF].[ä¼æ¥­é£ŸæCD]"
 
-    xSql = xSql & " WHERE [Žd“ü“`•[].[Šé‹ÆCD] = ?"
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)              'Šé‹ÆCD, numeric(8, 0)
+    xSql = xSql & " WHERE [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­CD] = ?"
+    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)              'ä¼æ¥­CD, numeric(8, 0)
 
-    '“X•ÜCDiž
+    'åº—èˆ—CDçµžè¾¼
     If apblnIsTenpo Then
-        xSql = xSql & " AND [Žd“ü“`•[].[“X•ÜCD] = ?"
-        Call xParameterList.AddNumeric(aplngLogonTenpoCd, 4, 0)          'ƒƒOƒIƒ““X•ÜCD, numeric(4, 0)
+        xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[åº—èˆ—CD] = ?"
+        Call xParameterList.AddNumeric(aplngLogonTenpoCd, 4, 0)          'ãƒ­ã‚°ã‚ªãƒ³åº—èˆ—CD, numeric(4, 0)
     End If
 
-    '“`•[“o˜^itsf050j‚Ìo—Íƒ{ƒ^ƒ“‚È‚ç‚ÎA“`•[”Ô†‚ÌðŒ‚Ì‚ÝŽg‚¤
+    'ä¼ç¥¨ç™»éŒ²ï¼ˆtsf050ï¼‰ã®å‡ºåŠ›ãƒœã‚¿ãƒ³ãªã‚‰ã°ã€ä¼ç¥¨ç•ªå·ã®æ¡ä»¶ã®ã¿ä½¿ã†
     If apRequestDataMap.GetStr("hidDenpyoNum") <> "" Then
-        xSql = xSql & " AND [Žd“ü“`•[].[Šé‹Æ“`•[”Ô†] = ?"
-        Call xParameterList.AddNumeric(Request("hidDenpyoNum"), 8, 0)    '“`•[”Ô†From, numeric(8, 0)
+        xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­ä¼ç¥¨ç•ªå·] = ?"
+        Call xParameterList.AddNumeric(Request("hidDenpyoNum"), 8, 0)    'ä¼ç¥¨ç•ªå·From, numeric(8, 0)
 
-    '1“`•[•\Ž¦‚·‚éƒ{ƒ^ƒ“‚È‚ç‚ÎA“`•[”Ô†‚ÌðŒ‚Ì‚ÝŽg‚¤
+    '1ä¼ç¥¨è¡¨ç¤ºã™ã‚‹ãƒœã‚¿ãƒ³ãªã‚‰ã°ã€ä¼ç¥¨ç•ªå·ã®æ¡ä»¶ã®ã¿ä½¿ã†
     ElseIf apRequestDataMap.GetStr("hid1DenpyoHyoji") <> "" Then
-        xSql = xSql & " AND [Žd“ü“`•[].[Šé‹Æ“`•[”Ô†] = ?"
-        xSql = xSql & " AND [Žd“ü“`•[].[“`•[‹æ•ª] <> 2"
-        Call xParameterList.AddNumeric(apstrDenpyoBangouFrom, 8, 0)      '“`•[”Ô†From, numeric(8, 0)
+        xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­ä¼ç¥¨ç•ªå·] = ?"
+        xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä¼ç¥¨åŒºåˆ†] <> 2"
+        Call xParameterList.AddNumeric(apstrDenpyoBangouFrom, 8, 0)      'ä¼ç¥¨ç•ªå·From, numeric(8, 0)
 
-    '‚»‚¤‚Å‚È‚¯‚ê‚ÎAˆÈ‰º‚ÌðŒŽg‚¤
+    'ãã†ã§ãªã‘ã‚Œã°ã€ä»¥ä¸‹ã®æ¡ä»¶ä½¿ã†
     Else 
-        'Žd“üæCDiž
+        'ä»•å…¥å…ˆCDçµžè¾¼
         if aplngShiiresaki <> 0 Then
-            xSql = xSql & " AND [Žd“ü“`•[].[Žd“üæCD] = ?"
-            Call xParameterList.AddNumeric(aplngShiiresaki, 8, 0)        'Žd“üæCD, numeric(8, 0)
+            xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä»•å…¥å…ˆCD] = ?"
+            Call xParameterList.AddNumeric(aplngShiiresaki, 8, 0)        'ä»•å…¥å…ˆCD, numeric(8, 0)
         End If
 
-        '“`•[‹æ•ªiž
+        'ä¼ç¥¨åŒºåˆ†çµžè¾¼
         If apDenpyoKubun = 1 Then
-            xSql = xSql & " AND [Žd“ü“`•[].“`•[‹æ•ª = 0 AND [Žd“ü“`•[].[”­’“ú] = ''"
+            xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].ä¼ç¥¨åŒºåˆ† = 0 AND [ä»•å…¥ä¼ç¥¨].[ç™ºæ³¨æ—¥] = ''"
         ElseIf apDenpyoKubun = 2 Then
-            xSql = xSql & " AND [Žd“ü“`•[].[“`•[‹æ•ª] = 1"
+            xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä¼ç¥¨åŒºåˆ†] = 1"
         ElseIf apDenpyoKubun = 3 Then
-            xSql = xSql & " AND [Žd“ü“`•[].[“`•[‹æ•ª] = 0 AND [Žd“ü“`•[].[”­’“ú] <> ''"
+            xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä¼ç¥¨åŒºåˆ†] = 0 AND [ä»•å…¥ä¼ç¥¨].[ç™ºæ³¨æ—¥] <> ''"
         ElseIf apDenpyoKubun = 4 Then
-            xSql = xSql & " AND [Žd“ü“`•[].[“`•[‹æ•ª] <> 2"
+            xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä¼ç¥¨åŒºåˆ†] <> 2"
         End If
 
-        '“`•[”Ô†iž
+        'ä¼ç¥¨ç•ªå·çµžè¾¼
         Select Case aplngDenpyoBangou
-        Case G_CON_SHITEI_METHOD_VALUE '’lŽw’è
+        Case G_CON_SHITEI_METHOD_VALUE 'å€¤æŒ‡å®š
             If apstrDenpyoBangouFrom <> "" Then
-                xSql = xSql & " AND [Žd“ü“`•[].[Šé‹Æ“`•[”Ô†] = ?"
-                Call xParameterList.AddNumeric(apstrDenpyoBangouFrom, 8, 0)    '“`•[”Ô†From, numeric(8, 0)
+                xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­ä¼ç¥¨ç•ªå·] = ?"
+                Call xParameterList.AddNumeric(apstrDenpyoBangouFrom, 8, 0)    'ä¼ç¥¨ç•ªå·From, numeric(8, 0)
             End If
-        Case G_CON_SHITEI_METHOD_RANGE '”ÍˆÍ
+        Case G_CON_SHITEI_METHOD_RANGE 'ç¯„å›²
             If apstrDenpyoBangouFrom <> "" Then
-                xSql = xSql & " AND [Žd“ü“`•[].[Šé‹Æ“`•[”Ô†] >= ?"
-                Call xParameterList.AddNumeric(apstrDenpyoBangouFrom, 8, 0)    '“`•[”Ô†From, numeric(8, 0)
+                xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­ä¼ç¥¨ç•ªå·] >= ?"
+                Call xParameterList.AddNumeric(apstrDenpyoBangouFrom, 8, 0)    'ä¼ç¥¨ç•ªå·From, numeric(8, 0)
             End If
             If apstrDenpyoBangouTo <> "" Then
-                xSql = xSql & " AND [Žd“ü“`•[].[Šé‹Æ“`•[”Ô†] <= ?"
-                Call xParameterList.AddNumeric(apstrDenpyoBangouTo, 8, 0)      '“`•[”Ô†To, numeric(8, 0)
+                xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­ä¼ç¥¨ç•ªå·] <= ?"
+                Call xParameterList.AddNumeric(apstrDenpyoBangouTo, 8, 0)      'ä¼ç¥¨ç•ªå·To, numeric(8, 0)
             End If
-        Case G_CON_SHITEI_METHOD_MULTIPLE '•¡”
+        Case G_CON_SHITEI_METHOD_MULTIPLE 'è¤‡æ•°
             If apstrDenpyoBangou <> "" Then
                 xArray = Split(apstrDenpyoBangou, vbLf)
-                xSql = xSql & " AND [Žd“ü“`•[].[Šé‹Æ“`•[”Ô†] IN ("
+                xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä¼æ¥­ä¼ç¥¨ç•ªå·] IN ("
                 For xIdx = 0 To UBound(xArray)
                     If xIdx > 0 Then
                         xSql = xSql & ", ?"
                     Else
                         xSql = xSql & "?"
                     End If
-                    Call xParameterList.AddNumeric(Trim(xArray(xIdx)), 8, 0)   '“`•[”Ô†, numeric(8, 0)
+                    Call xParameterList.AddNumeric(Trim(xArray(xIdx)), 8, 0)   'ä¼ç¥¨ç•ªå·, numeric(8, 0)
                 Next
                 xSql = xSql & ")"
             End If
         End Select
 
-        xSql = xSql & "   AND [Žd“ü“`•[].¸ŽZŽd“ü“ú BETWEEN ? AND ? "
-        Call xParameterList.AddVarchar(apdateSeisanShiireFrom, 19)  '¸ŽZŽd“ü“ú, varchar(19)
-        Call xParameterList.AddVarchar(apdateSeisanShiireTo, 19)    '¸ŽZŽd“ü“ú, varchar(19)
+        xSql = xSql & "   AND [ä»•å…¥ä¼ç¥¨].ç²¾ç®—ä»•å…¥æ—¥ BETWEEN ? AND ? "
+        Call xParameterList.AddVarchar(apdateSeisanShiireFrom, 19)  'ç²¾ç®—ä»•å…¥æ—¥, varchar(19)
+        Call xParameterList.AddVarchar(apdateSeisanShiireTo, 19)    'ç²¾ç®—ä»•å…¥æ—¥, varchar(19)
 
-        '“`•[”­siž
+        'ä¼ç¥¨ç™ºè¡Œçµžè¾¼
         If apDenpyoHakkou = 2 Or apstrPdfType <> "" Then
-            xSql = xSql & " AND [Žd“ü“`•[].[“`•[”­s‹æ•ª] = 0"
+            xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä¼ç¥¨ç™ºè¡ŒåŒºåˆ†] = 0"
         ElseIf apDenpyoHakkou = 3 Then
-            xSql = xSql & " AND [Žd“ü“`•[].[“`•[”­s‹æ•ª] = 1"
+            xSql = xSql & " AND [ä»•å…¥ä¼ç¥¨].[ä¼ç¥¨ç™ºè¡ŒåŒºåˆ†] = 1"
         End If
 
     End If
 
-    xSql = xSql & "   AND [Žd“ü“`•[].[¸ŽZŽd“ü“ú] >= LEFT(dbo.fn_GetGetsudoHanni2(LEFT(M_ºÝÄÛ°Ù.ŒyŒ¸Å—¦ŠJŽn“ú, 7),[M_Šé‹ÆŽd“üæ].[’÷“ú],1), 10) "
+    xSql = xSql & "   AND [ä»•å…¥ä¼ç¥¨].[ç²¾ç®—ä»•å…¥æ—¥] >= LEFT(dbo.fn_GetGetsudoHanni2(LEFT(M_ï½ºï¾ï¾„ï¾›ï½°ï¾™.è»½æ¸›ç¨ŽçŽ‡é–‹å§‹æ—¥, 7),[M_ä¼æ¥­ä»•å…¥å…ˆ].[ç· æ—¥],1), 10) "
 
 
-    'INSERTŽÀs
+    'INSERTå®Ÿè¡Œ
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork4Denpyo_MeisaiSearch(kensakuLoad_meisai.asp)")
     Select Case xDBResult.Code
     Case SQL_SUCCESS
@@ -983,16 +983,16 @@ End Function
 
 Function afInsertWork4Denpyo_Preview()
 '************************************************************************
-'*  ŠÖ”–¼      : Function afInsertWork4Denpyo_Preview
-'*  ‹@”\ŠT—v    : 4“`•[ƒ[ƒNƒe[ƒuƒ‹“o˜^ˆ—i’ •[o—Í—pj
-'*  ˆø”        : –³‚µ
-'*  –ß‚è’l      : True:³íŽžAFalse:ˆÙíŽž
-'*  ”õl        :
-'*  XV—š—ð    : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
+'*  é–¢æ•°å      : Function afInsertWork4Denpyo_Preview
+'*  æ©Ÿèƒ½æ¦‚è¦    : 4ä¼ç¥¨ãƒ¯ãƒ¼ã‚¯ãƒ†ãƒ¼ãƒ–ãƒ«ç™»éŒ²å‡¦ç†ï¼ˆå¸³ç¥¨å‡ºåŠ›ç”¨ï¼‰
+'*  å¼•æ•°        : ç„¡ã—
+'*  æˆ»ã‚Šå€¤      : True:æ­£å¸¸æ™‚ã€False:ç•°å¸¸æ™‚
+'*  å‚™è€ƒ        :
+'*  æ›´æ–°å±¥æ­´    : Rev 20.4.16  No.90 ã€å¤–é£Ÿä¼æ¥­å´ã€‘ç´å“æ˜Žç´°æ›¸ã®4ä¼ç¥¨å‡ºåŠ›ï¼ˆs-1036ï¼‰ by å»£ç€¬
 '************************************************************************
     afInsertWork4Denpyo_Preview = False
 
-    '‰Šú‰»ˆ—
+    'åˆæœŸåŒ–å‡¦ç†
     If afDeleteWork_FirstInsertData() Then
         Exit Function
     End If
@@ -1000,12 +1000,12 @@ Function afInsertWork4Denpyo_Preview()
         Exit Function
     End If
 
-    '“`•[Œvƒf[ƒ^“o˜^
+    'ä¼ç¥¨è¨ˆãƒ‡ãƒ¼ã‚¿ç™»éŒ²
     If afInsertWork_DenpyoData() Then
         Exit Function
     End If
 
-    '‰È–ÚŒvo—Í‚ªON‚Ìê‡A‰È–ÚŒvƒf[ƒ^“o˜^
+    'ç§‘ç›®è¨ˆå‡ºåŠ›ãŒONã®å ´åˆã€ç§‘ç›®è¨ˆãƒ‡ãƒ¼ã‚¿ç™»éŒ²
     If aplngOutputCondition_Subjects = 1 Then
         If afInsertWork_EmptyData() Then
             Exit Function
@@ -1015,7 +1015,7 @@ Function afInsertWork4Denpyo_Preview()
         End If
     End If
 
-    '‘Œvo—Í‚ªON‚Ìê‡A‘Œvƒf[ƒ^“o˜^
+    'ç·è¨ˆå‡ºåŠ›ãŒONã®å ´åˆã€ç·è¨ˆãƒ‡ãƒ¼ã‚¿ç™»éŒ²
     If aplngOutputCondition_Total = 1 Then
         If afInsertWork_EmptyData() Then
             Exit Function
@@ -1028,7 +1028,7 @@ Function afInsertWork4Denpyo_Preview()
         End If
     End If
 
-    '‰üƒy[ƒWƒL[‚ðŽæ“¾‚µAƒy[ƒW”‚ðƒZƒbƒg
+    'æ”¹ãƒšãƒ¼ã‚¸ã‚­ãƒ¼ã‚’å–å¾—ã—ã€ãƒšãƒ¼ã‚¸æ•°ã‚’ã‚»ãƒƒãƒˆ
     Dim xPageKeyInfo
     If afSelectWork_PageKey(xPageKeyInfo) Then
         Exit Function
@@ -1037,15 +1037,15 @@ Function afInsertWork4Denpyo_Preview()
         Exit Function
     End If
 
-    'T‚¦ƒf[ƒ^ì¬
+    'æŽ§ãˆãƒ‡ãƒ¼ã‚¿ä½œæˆ
     If aplngOutputTarget_Ahead = 1 Then
         If aplngOutputTarget_Report = 1 Then
-            '’ño—p‚ÆT‚¦‚Ì—¼•û‚ðo—Í‚·‚éê‡
+            'æå‡ºç”¨ã¨æŽ§ãˆã®ä¸¡æ–¹ã‚’å‡ºåŠ›ã™ã‚‹å ´åˆ
             If afInsertWork_AheadData() Then
                 Exit Function
             End If
         Else
-            'T‚¦‚Ì‚Ýo—Í‚·‚éê‡
+            'æŽ§ãˆã®ã¿å‡ºåŠ›ã™ã‚‹å ´åˆ
             If afUpdateWork_AheadData() Then
                 Exit Function
             End If
@@ -1058,12 +1058,12 @@ End Function
 
 Function afDeleteWork_FirstInsertData()
 '************************************************************************
-'*  ŠÖ”–¼      : Function afDeleteWork_FirstInsertData
-'*  ‹@”\ŠT—v    : ‰‰ñ“o˜^ƒf[ƒ^ˆÈŠOíœ
-'*  ˆø”        : –³‚µ
-'*  –ß‚è’l      : True:³íŽžAFalse:ˆÙíŽž
-'*  ”õl        :
-'*  XV—š—ð    : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
+'*  é–¢æ•°å      : Function afDeleteWork_FirstInsertData
+'*  æ©Ÿèƒ½æ¦‚è¦    : åˆå›žç™»éŒ²ãƒ‡ãƒ¼ã‚¿ä»¥å¤–å‰Šé™¤
+'*  å¼•æ•°        : ç„¡ã—
+'*  æˆ»ã‚Šå€¤      : True:æ­£å¸¸æ™‚ã€False:ç•°å¸¸æ™‚
+'*  å‚™è€ƒ        :
+'*  æ›´æ–°å±¥æ­´    : Rev 20.4.16  No.90 ã€å¤–é£Ÿä¼æ¥­å´ã€‘ç´å“æ˜Žç´°æ›¸ã®4ä¼ç¥¨å‡ºåŠ›ï¼ˆs-1036ï¼‰ by å»£ç€¬
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -1072,19 +1072,19 @@ Function afDeleteWork_FirstInsertData()
     afDeleteWork_FirstInsertData = False
 
     Set xParameterList = New ParameterList
-    'SQL•¶
+    'SQLæ–‡
     xSql = ""
-    xSql = xSql & "DELETE FROM [SVS_”[•i–¾×‘4“`•[k] "
+    xSql = xSql & "DELETE FROM [SVS_ç´å“æ˜Žç´°æ›¸4ä¼ç¥¨k] "
     xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [ì¬“úŽž] = ?"
-    xSql = xSql & " AND [ƒT[ƒo[–¼] = ?"
-    xSql = xSql & " AND [‰‰ñ“o˜^Ì×¸Þ] = 0"
+    xSql = xSql & " AND [ä½œæˆæ—¥æ™‚] = ?"
+    xSql = xSql & " AND [ã‚µãƒ¼ãƒãƒ¼å] = ?"
+    xSql = xSql & " AND [åˆå›žç™»éŒ²ï¾Œï¾—ï½¸ï¾ž] = 0"
 
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
-    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ì¬“úŽž, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)         'ƒT[ƒo[–¼, varchar(20)
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ä½œæˆæ—¥æ™‚, varchar(19)
+    Call xParameterList.AddVarchar(apstrServerName, 20)         'ã‚µãƒ¼ãƒãƒ¼å, varchar(20)
 
-    'DELETEŽÀs
+    'DELETEå®Ÿè¡Œ
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afDeleteWork_FirstInsertData(default_vbsfunction.asp)")
     Select Case xDBResult.Code
     Case SQL_SUCCESS
@@ -1106,12 +1106,12 @@ End Function
 
 Function afUpdateWork_InitializeAheadFlag()
 '************************************************************************
-'*  ŠÖ”–¼      : Function afUpdateWork_InitializeAheadFlag
-'*  ‹@”\ŠT—v    : TÌ×¸Þ‚ð‰Šú‰»
-'*  ˆø”        : –³‚µ
-'*  –ß‚è’l      : True:³íŽžAFalse:ˆÙíŽž
-'*  ”õl        :
-'*  XV—š—ð    : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
+'*  é–¢æ•°å      : Function afUpdateWork_InitializeAheadFlag
+'*  æ©Ÿèƒ½æ¦‚è¦    : æŽ§ï¾Œï¾—ï½¸ï¾žã‚’åˆæœŸåŒ–
+'*  å¼•æ•°        : ç„¡ã—
+'*  æˆ»ã‚Šå€¤      : True:æ­£å¸¸æ™‚ã€False:ç•°å¸¸æ™‚
+'*  å‚™è€ƒ        :
+'*  æ›´æ–°å±¥æ­´    : Rev 20.4.16  No.90 ã€å¤–é£Ÿä¼æ¥­å´ã€‘ç´å“æ˜Žç´°æ›¸ã®4ä¼ç¥¨å‡ºåŠ›ï¼ˆs-1036ï¼‰ by å»£ç€¬
 '************************************************************************
     afUpdateWork_InitializeAheadFlag = False
 
@@ -1120,18 +1120,18 @@ Function afUpdateWork_InitializeAheadFlag()
     Dim xDBResult
 
     Set xParameterList = New ParameterList
-    'SQL•¶
+    'SQLæ–‡
     xSql = ""
-    xSql = xSql & "UPDATE [SVS_”[•i–¾×‘4“`•[k] "
-    xSql = xSql & " SET TÌ×¸Þ = 0 "
+    xSql = xSql & "UPDATE [SVS_ç´å“æ˜Žç´°æ›¸4ä¼ç¥¨k] "
+    xSql = xSql & " SET æŽ§ï¾Œï¾—ï½¸ï¾ž = 0 "
     xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [ì¬“úŽž] = ?"
-    xSql = xSql & " AND [ƒT[ƒo[–¼] = ?"
+    xSql = xSql & " AND [ä½œæˆæ—¥æ™‚] = ?"
+    xSql = xSql & " AND [ã‚µãƒ¼ãƒãƒ¼å] = ?"
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
-    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ì¬“úŽž, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)         'ƒT[ƒo[–¼, varchar(20)
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ä½œæˆæ—¥æ™‚, varchar(19)
+    Call xParameterList.AddVarchar(apstrServerName, 20)         'ã‚µãƒ¼ãƒãƒ¼å, varchar(20)
 
-    'UPDATEŽÀs
+    'UPDATEå®Ÿè¡Œ
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afUpdateWork_InitializeAheadFlag(default_vbsfunction.asp)")
     Select Case xDBResult.Code
     Case SQL_SUCCESS
@@ -1154,12 +1154,12 @@ End Function
 
 Function afInsertWork_DenpyoData()
 '************************************************************************
-'*  ŠÖ”–¼      : Function afInsertWork_DenpyoData
-'*  ‹@”\ŠT—v    : “`•[Œvƒf[ƒ^‚ð“o˜^
-'*  ˆø”        : –³‚µ
-'*  –ß‚è’l      : True:³íŽžAFalse:ˆÙíŽž
-'*  ”õl        :
-'*  XV—š—ð    : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
+'*  é–¢æ•°å      : Function afInsertWork_DenpyoData
+'*  æ©Ÿèƒ½æ¦‚è¦    : ä¼ç¥¨è¨ˆãƒ‡ãƒ¼ã‚¿ã‚’ç™»éŒ²
+'*  å¼•æ•°        : ç„¡ã—
+'*  æˆ»ã‚Šå€¤      : True:æ­£å¸¸æ™‚ã€False:ç•°å¸¸æ™‚
+'*  å‚™è€ƒ        :
+'*  æ›´æ–°å±¥æ­´    : Rev 20.4.16  No.90 ã€å¤–é£Ÿä¼æ¥­å´ã€‘ç´å“æ˜Žç´°æ›¸ã®4ä¼ç¥¨å‡ºåŠ›ï¼ˆs-1036ï¼‰ by å»£ç€¬
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -1170,137 +1170,137 @@ Function afInsertWork_DenpyoData()
     afInsertWork_DenpyoData = False
 
     Set xParameterList = New ParameterList
-    'SQL•¶
+    'SQLæ–‡
     xSql = ""
-    xSql = xSql & "INSERT INTO [SVS_”[•i–¾×‘4“`•[k] "
+    xSql = xSql & "INSERT INTO [SVS_ç´å“æ˜Žç´°æ›¸4ä¼ç¥¨k] "
     xSql = xSql & "([SESSIONID]"
-    xSql = xSql & ",[ì¬“úŽž]"
-    xSql = xSql & ",[ƒT[ƒo[–¼]"
-    xSql = xSql & ",[Šé‹ÆCD]"
-    xSql = xSql & ",[Šé‹Æ–¼]"
-    xSql = xSql & ",[“X•ÜCD]"
-    xSql = xSql & ",[“X•Ü–¼]"
-    xSql = xSql & ",[•”–åCD]"
-    xSql = xSql & ",[•”–å–¼]"
-    xSql = xSql & ",[•\Ž¦Ì×¸Þ]"
-    xSql = xSql & ",[TÌ×¸Þ]"
-    xSql = xSql & ",[Íß°¼Þ”]"
-    xSql = xSql & ",[“`•[”Ô†]"
-    xSql = xSql & ",[“`•[‹æ•ª]"
-    xSql = xSql & ",[“`•[•â‘«]"
-    xSql = xSql & ",[Žd“üæCD]"
-    xSql = xSql & ",[Žd“üæ–¼]"
-    xSql = xSql & ",[‰c‹ÆŠCD]"
-    xSql = xSql & ",[‰c‹ÆŠ–¼]"
-    xSql = xSql & ",[‰È–ÚCD]"
-    xSql = xSql & ",[‰È–Ú–¼Ì]"
-    xSql = xSql & ",[¸ŽZŽd“ü“ú]"
-    xSql = xSql & ",[”­’“ú]"
-    xSql = xSql & ",[Žd“ü“ú]"
-    xSql = xSql & ",[s”Ô†]"
-    xSql = xSql & ",[“`•[”­s‹æ•ª]"
-    xSql = xSql & ",[Åo—Í‹æ•ª]"
-    xSql = xSql & ",[‡Œv‹àŠz]"
-    xSql = xSql & ",[‘I‘ðÌ×¸Þ]"
-    xSql = xSql & ",[‰‰ñ“o˜^Ì×¸Þ]"
-    xSql = xSql & ",[’P‰¿ƒ‰ƒxƒ‹] "
-    xSql = xSql & ",[“KŠi¿‹‘”­sŽ–‹ÆŽÒ”Ô†] "
-    xSql = xSql & ",[•Ô•iŒ³”NŒŽ] "
-    xSql = xSql & ",[“KŠi¿‹‘_Šm”FƒƒbƒZ[ƒW] "
-    xSql = xSql & ",[‹ŒÅ—¦Ì×¸Þ] "
-    xSql = xSql & ",[‡Œv—“_Å”²‡Œv] "
-    xSql = xSql & ",[‡Œv—“_Á”ïÅ] "
-    xSql = xSql & ",[‡Œv—“_Åž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_‹ŒÅ—¦_Å”²‡Œv] "
-    xSql = xSql & ",[‡Œv—“_‹ŒÅ—¦_Á”ïÅ] "
-    xSql = xSql & ",[‡Œv—“_‹ŒÅ—¦_Åž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_‹ŒÅ—¦_“àÅž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_Å—¦’l] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_Å”²‡Œv] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_Á”ïÅ] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_Åž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_“àÅž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_Å—¦’l] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_Å”²‡Œv] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_Á”ïÅ] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_Åž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_“àÅž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_”ñ‰ÛÅ‡Œv] "
-    xSql = xSql & ",[Á”ïÅŒvŽZ•û–@‹æ•ª] "
-    xSql = xSql & ",[Á”ïÅŒvŽZ•û–@Ø‘Ö“ú] "
+    xSql = xSql & ",[ä½œæˆæ—¥æ™‚]"
+    xSql = xSql & ",[ã‚µãƒ¼ãƒãƒ¼å]"
+    xSql = xSql & ",[ä¼æ¥­CD]"
+    xSql = xSql & ",[ä¼æ¥­å]"
+    xSql = xSql & ",[åº—èˆ—CD]"
+    xSql = xSql & ",[åº—èˆ—å]"
+    xSql = xSql & ",[éƒ¨é–€CD]"
+    xSql = xSql & ",[éƒ¨é–€å]"
+    xSql = xSql & ",[è¡¨ç¤ºï¾Œï¾—ï½¸ï¾ž]"
+    xSql = xSql & ",[æŽ§ï¾Œï¾—ï½¸ï¾ž]"
+    xSql = xSql & ",[ï¾ï¾Ÿï½°ï½¼ï¾žæ•°]"
+    xSql = xSql & ",[ä¼ç¥¨ç•ªå·]"
+    xSql = xSql & ",[ä¼ç¥¨åŒºåˆ†]"
+    xSql = xSql & ",[ä¼ç¥¨è£œè¶³]"
+    xSql = xSql & ",[ä»•å…¥å…ˆCD]"
+    xSql = xSql & ",[ä»•å…¥å…ˆå]"
+    xSql = xSql & ",[å–¶æ¥­æ‰€CD]"
+    xSql = xSql & ",[å–¶æ¥­æ‰€å]"
+    xSql = xSql & ",[ç§‘ç›®CD]"
+    xSql = xSql & ",[ç§‘ç›®åç§°]"
+    xSql = xSql & ",[ç²¾ç®—ä»•å…¥æ—¥]"
+    xSql = xSql & ",[ç™ºæ³¨æ—¥]"
+    xSql = xSql & ",[ä»•å…¥æ—¥]"
+    xSql = xSql & ",[è¡Œç•ªå·]"
+    xSql = xSql & ",[ä¼ç¥¨ç™ºè¡ŒåŒºåˆ†]"
+    xSql = xSql & ",[ç¨Žå‡ºåŠ›åŒºåˆ†]"
+    xSql = xSql & ",[åˆè¨ˆé‡‘é¡]"
+    xSql = xSql & ",[é¸æŠžï¾Œï¾—ï½¸ï¾ž]"
+    xSql = xSql & ",[åˆå›žç™»éŒ²ï¾Œï¾—ï½¸ï¾ž]"
+    xSql = xSql & ",[å˜ä¾¡ãƒ©ãƒ™ãƒ«] "
+    xSql = xSql & ",[é©æ ¼è«‹æ±‚æ›¸ç™ºè¡Œäº‹æ¥­è€…ç•ªå·] "
+    xSql = xSql & ",[è¿”å“å…ƒå¹´æœˆ] "
+    xSql = xSql & ",[é©æ ¼è«‹æ±‚æ›¸_ç¢ºèªãƒ¡ãƒƒã‚»ãƒ¼ã‚¸] "
+    xSql = xSql & ",[æ—§ç¨ŽçŽ‡ï¾Œï¾—ï½¸ï¾ž] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_éžèª²ç¨Žåˆè¨ˆ] "
+    xSql = xSql & ",[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åŒºåˆ†] "
+    xSql = xSql & ",[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åˆ‡æ›¿æ—¥] "
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
     xSql = xSql & " [SESSIONID]"
-    xSql = xSql & ",[ì¬“úŽž]"
-    xSql = xSql & ",[ƒT[ƒo[–¼]"
-    xSql = xSql & ",[Šé‹ÆCD]"
-    xSql = xSql & ",[Šé‹Æ–¼]"
-    xSql = xSql & ",[“X•ÜCD]"
-    xSql = xSql & ",[“X•Ü–¼]"
-    xSql = xSql & ",[•”–åCD]"
-    xSql = xSql & ",[•”–å–¼]"
-    xSql = xSql & ",0"  '•\Ž¦Ì×¸Þ(“`•[Œv)
-    xSql = xSql & ",0"  'TÌ×¸Þ(’ño—p)
-    xSql = xSql & ",0"  'Íß°¼Þ”
-    xSql = xSql & ",[“`•[”Ô†]"
-    xSql = xSql & ",[“`•[‹æ•ª]"
-    xSql = xSql & ",[“`•[•â‘«]"
-    xSql = xSql & ",[Žd“üæCD]"
-    xSql = xSql & ",[Žd“üæ–¼]"
-    xSql = xSql & ",[‰c‹ÆŠCD]"
-    xSql = xSql & ",[‰c‹ÆŠ–¼]"
-    xSql = xSql & ",[‰È–ÚCD]"
-    xSql = xSql & ",[‰È–Ú–¼Ì]"
-    xSql = xSql & ",[¸ŽZŽd“ü“ú]"
-    xSql = xSql & ",[”­’“ú]"
-    xSql = xSql & ",[Žd“ü“ú]"
-    xSql = xSql & ",0"  's”Ô†
-    xSql = xSql & ",[“`•[”­s‹æ•ª]"
-    xSql = xSql & ",[Åo—Í‹æ•ª]"
-    xSql = xSql & ",[‡Œv‹àŠz]"
-    xSql = xSql & ",1"  '‘I‘ðÌ×¸Þ
-    xSql = xSql & ",0"  '‰‰ñ“o˜^Ì×¸Þ
-    xSql = xSql & ",[’P‰¿ƒ‰ƒxƒ‹] "
-    xSql = xSql & ",[“KŠi¿‹‘”­sŽ–‹ÆŽÒ”Ô†] "
-    xSql = xSql & ",[•Ô•iŒ³”NŒŽ] "
-    xSql = xSql & ",[“KŠi¿‹‘_Šm”FƒƒbƒZ[ƒW] "
-    xSql = xSql & ",[‹ŒÅ—¦Ì×¸Þ] "
-    xSql = xSql & ",[‡Œv—“_Å”²‡Œv] "
-    xSql = xSql & ",[‡Œv—“_Á”ïÅ] "
-    xSql = xSql & ",[‡Œv—“_Åž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_‹ŒÅ—¦_Å”²‡Œv] "
-    xSql = xSql & ",[‡Œv—“_‹ŒÅ—¦_Á”ïÅ] "
-    xSql = xSql & ",[‡Œv—“_‹ŒÅ—¦_Åž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_‹ŒÅ—¦_“àÅž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_Å—¦’l] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_Å”²‡Œv] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_Á”ïÅ] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_Åž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_“àÅž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_Å—¦’l] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_Å”²‡Œv] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_Á”ïÅ] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_Åž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_“àÅž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_”ñ‰ÛÅ‡Œv] "
-    xSql = xSql & ",[Á”ïÅŒvŽZ•û–@‹æ•ª] "
-    xSql = xSql & ",[Á”ïÅŒvŽZ•û–@Ø‘Ö“ú] "
-    xSql = xSql & "FROM [SVS_”[•i–¾×‘4“`•[k] WITH(NOLOCK)"
+    xSql = xSql & ",[ä½œæˆæ—¥æ™‚]"
+    xSql = xSql & ",[ã‚µãƒ¼ãƒãƒ¼å]"
+    xSql = xSql & ",[ä¼æ¥­CD]"
+    xSql = xSql & ",[ä¼æ¥­å]"
+    xSql = xSql & ",[åº—èˆ—CD]"
+    xSql = xSql & ",[åº—èˆ—å]"
+    xSql = xSql & ",[éƒ¨é–€CD]"
+    xSql = xSql & ",[éƒ¨é–€å]"
+    xSql = xSql & ",0"  'è¡¨ç¤ºï¾Œï¾—ï½¸ï¾ž(ä¼ç¥¨è¨ˆ)
+    xSql = xSql & ",0"  'æŽ§ï¾Œï¾—ï½¸ï¾ž(æå‡ºç”¨)
+    xSql = xSql & ",0"  'ï¾ï¾Ÿï½°ï½¼ï¾žæ•°
+    xSql = xSql & ",[ä¼ç¥¨ç•ªå·]"
+    xSql = xSql & ",[ä¼ç¥¨åŒºåˆ†]"
+    xSql = xSql & ",[ä¼ç¥¨è£œè¶³]"
+    xSql = xSql & ",[ä»•å…¥å…ˆCD]"
+    xSql = xSql & ",[ä»•å…¥å…ˆå]"
+    xSql = xSql & ",[å–¶æ¥­æ‰€CD]"
+    xSql = xSql & ",[å–¶æ¥­æ‰€å]"
+    xSql = xSql & ",[ç§‘ç›®CD]"
+    xSql = xSql & ",[ç§‘ç›®åç§°]"
+    xSql = xSql & ",[ç²¾ç®—ä»•å…¥æ—¥]"
+    xSql = xSql & ",[ç™ºæ³¨æ—¥]"
+    xSql = xSql & ",[ä»•å…¥æ—¥]"
+    xSql = xSql & ",0"  'è¡Œç•ªå·
+    xSql = xSql & ",[ä¼ç¥¨ç™ºè¡ŒåŒºåˆ†]"
+    xSql = xSql & ",[ç¨Žå‡ºåŠ›åŒºåˆ†]"
+    xSql = xSql & ",[åˆè¨ˆé‡‘é¡]"
+    xSql = xSql & ",1"  'é¸æŠžï¾Œï¾—ï½¸ï¾ž
+    xSql = xSql & ",0"  'åˆå›žç™»éŒ²ï¾Œï¾—ï½¸ï¾ž
+    xSql = xSql & ",[å˜ä¾¡ãƒ©ãƒ™ãƒ«] "
+    xSql = xSql & ",[é©æ ¼è«‹æ±‚æ›¸ç™ºè¡Œäº‹æ¥­è€…ç•ªå·] "
+    xSql = xSql & ",[è¿”å“å…ƒå¹´æœˆ] "
+    xSql = xSql & ",[é©æ ¼è«‹æ±‚æ›¸_ç¢ºèªãƒ¡ãƒƒã‚»ãƒ¼ã‚¸] "
+    xSql = xSql & ",[æ—§ç¨ŽçŽ‡ï¾Œï¾—ï½¸ï¾ž] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_éžèª²ç¨Žåˆè¨ˆ] "
+    xSql = xSql & ",[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åŒºåˆ†] "
+    xSql = xSql & ",[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åˆ‡æ›¿æ—¥] "
+    xSql = xSql & "FROM [SVS_ç´å“æ˜Žç´°æ›¸4ä¼ç¥¨k] WITH(NOLOCK)"
     xSql = xSql & "WHERE [SESSIONID] = ?"
-    xSql = xSql & "AND [ì¬“úŽž] = ?"
-    xSql = xSql & "AND [ƒT[ƒo[–¼] = ?"
-    xSql = xSql & "AND [s”Ô†] = 1"
-    xSql = xSql & "AND [‘I‘ðÌ×¸Þ] = 1"
-    xSql = xSql & "AND [•\Ž¦Ì×¸Þ] = 1"
+    xSql = xSql & "AND [ä½œæˆæ—¥æ™‚] = ?"
+    xSql = xSql & "AND [ã‚µãƒ¼ãƒãƒ¼å] = ?"
+    xSql = xSql & "AND [è¡Œç•ªå·] = 1"
+    xSql = xSql & "AND [é¸æŠžï¾Œï¾—ï½¸ï¾ž] = 1"
+    xSql = xSql & "AND [è¡¨ç¤ºï¾Œï¾—ï½¸ï¾ž] = 1"
 
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
-    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ì¬“úŽž, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)         'ƒT[ƒo[–¼, varchar(20)
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ä½œæˆæ—¥æ™‚, varchar(19)
+    Call xParameterList.AddVarchar(apstrServerName, 20)         'ã‚µãƒ¼ãƒãƒ¼å, varchar(20)
 
-    xSql = xSql & "ORDER BY [Šé‹ÆCD]"
-    xSql = xSql & ",[“`•[”Ô†]"
+    xSql = xSql & "ORDER BY [ä¼æ¥­CD]"
+    xSql = xSql & ",[ä¼ç¥¨ç•ªå·]"
 
-    'INSERTŽÀs
+    'INSERTå®Ÿè¡Œ
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_DenpyoData(default_vbsfunction.asp)")
     Select Case xDBResult.Code
     Case SQL_SUCCESS
@@ -1325,12 +1325,12 @@ End Function
 
 Function afInsertWork_EmptyData()
 '************************************************************************
-'*  ŠÖ”–¼      : Function afInsertWork_EmptyData
-'*  ‹@”\ŠT—v    : ‹ósƒf[ƒ^‚ð“o˜^
-'*  ˆø”        : –³‚µ
-'*  –ß‚è’l      : True:³íŽžAFalse:ˆÙíŽž
-'*  ”õl        :
-'*  XV—š—ð    : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
+'*  é–¢æ•°å      : Function afInsertWork_EmptyData
+'*  æ©Ÿèƒ½æ¦‚è¦    : ç©ºè¡Œãƒ‡ãƒ¼ã‚¿ã‚’ç™»éŒ²
+'*  å¼•æ•°        : ç„¡ã—
+'*  æˆ»ã‚Šå€¤      : True:æ­£å¸¸æ™‚ã€False:ç•°å¸¸æ™‚
+'*  å‚™è€ƒ        :
+'*  æ›´æ–°å±¥æ­´    : Rev 20.4.16  No.90 ã€å¤–é£Ÿä¼æ¥­å´ã€‘ç´å“æ˜Žç´°æ›¸ã®4ä¼ç¥¨å‡ºåŠ›ï¼ˆs-1036ï¼‰ by å»£ç€¬
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -1339,70 +1339,70 @@ Function afInsertWork_EmptyData()
     afInsertWork_EmptyData = False
 
     Set xParameterList = New ParameterList
-    'SQL•¶
+    'SQLæ–‡
     xSql = ""
-    xSql = xSql & "INSERT INTO [SVS_”[•i–¾×‘4“`•[k] "
+    xSql = xSql & "INSERT INTO [SVS_ç´å“æ˜Žç´°æ›¸4ä¼ç¥¨k] "
     xSql = xSql & "([SESSIONID]"
-    xSql = xSql & ",[ì¬“úŽž]"
-    xSql = xSql & ",[ƒT[ƒo[–¼]"
-    xSql = xSql & ",[Šé‹ÆCD]"
-    xSql = xSql & ",[Šé‹Æ–¼]"
-    xSql = xSql & ",[“X•ÜCD]"
-    xSql = xSql & ",[“X•Ü–¼]"
-    xSql = xSql & ",[•”–åCD]"
-    xSql = xSql & ",[•”–å–¼]"
-    xSql = xSql & ",[•\Ž¦Ì×¸Þ]"
-    xSql = xSql & ",[TÌ×¸Þ]"
-    xSql = xSql & ",[Íß°¼Þ”]"
-    xSql = xSql & ",[“`•[”Ô†]"
-    xSql = xSql & ",[Žd“üæCD]"
-    xSql = xSql & ",[Žd“üæ–¼]"
-    xSql = xSql & ",[‰c‹ÆŠCD]"
-    xSql = xSql & ",[‰c‹ÆŠ–¼]"
-    xSql = xSql & ",[‰È–ÚCD]"
-    xSql = xSql & ",[¸ŽZŽd“ü“ú]"
-    xSql = xSql & ",[”­’“ú]"
-    xSql = xSql & ",[Žd“ü“ú]"
-    xSql = xSql & ",[s”Ô†]"
-    xSql = xSql & ",[‘I‘ðÌ×¸Þ]"
-    xSql = xSql & ",[‰‰ñ“o˜^Ì×¸Þ]"
+    xSql = xSql & ",[ä½œæˆæ—¥æ™‚]"
+    xSql = xSql & ",[ã‚µãƒ¼ãƒãƒ¼å]"
+    xSql = xSql & ",[ä¼æ¥­CD]"
+    xSql = xSql & ",[ä¼æ¥­å]"
+    xSql = xSql & ",[åº—èˆ—CD]"
+    xSql = xSql & ",[åº—èˆ—å]"
+    xSql = xSql & ",[éƒ¨é–€CD]"
+    xSql = xSql & ",[éƒ¨é–€å]"
+    xSql = xSql & ",[è¡¨ç¤ºï¾Œï¾—ï½¸ï¾ž]"
+    xSql = xSql & ",[æŽ§ï¾Œï¾—ï½¸ï¾ž]"
+    xSql = xSql & ",[ï¾ï¾Ÿï½°ï½¼ï¾žæ•°]"
+    xSql = xSql & ",[ä¼ç¥¨ç•ªå·]"
+    xSql = xSql & ",[ä»•å…¥å…ˆCD]"
+    xSql = xSql & ",[ä»•å…¥å…ˆå]"
+    xSql = xSql & ",[å–¶æ¥­æ‰€CD]"
+    xSql = xSql & ",[å–¶æ¥­æ‰€å]"
+    xSql = xSql & ",[ç§‘ç›®CD]"
+    xSql = xSql & ",[ç²¾ç®—ä»•å…¥æ—¥]"
+    xSql = xSql & ",[ç™ºæ³¨æ—¥]"
+    xSql = xSql & ",[ä»•å…¥æ—¥]"
+    xSql = xSql & ",[è¡Œç•ªå·]"
+    xSql = xSql & ",[é¸æŠžï¾Œï¾—ï½¸ï¾ž]"
+    xSql = xSql & ",[åˆå›žç™»éŒ²ï¾Œï¾—ï½¸ï¾ž]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
     xSql = xSql & " [SESSIONID]"
-    xSql = xSql & ",[ì¬“úŽž]"
-    xSql = xSql & ",[ƒT[ƒo[–¼]"
-    xSql = xSql & ",[Šé‹ÆCD]"
-    xSql = xSql & ",[Šé‹Æ–¼]"
-    xSql = xSql & ",[“X•ÜCD]"
-    xSql = xSql & ",[“X•Ü–¼]"
-    xSql = xSql & ",[•”–åCD]"
-    xSql = xSql & ",[•”–å–¼]"
-    xSql = xSql & ",2"  '•\Ž¦Ì×¸Þ(‰È–ÚŒv‘O‚Ì‹ós)
-    xSql = xSql & ",0"  'TÌ×¸Þ(’ño—p)
-    xSql = xSql & ",0"  'Íß°¼Þ”
-    xSql = xSql & ",99999999"   '“`•[”Ô†
-    xSql = xSql & ",[Žd“üæCD]"
-    xSql = xSql & ",[Žd“üæ–¼]"
-    xSql = xSql & ",[‰c‹ÆŠCD]"
-    xSql = xSql & ",[‰c‹ÆŠ–¼]"
-    xSql = xSql & ",0"  '‰È–ÚCD
-    xSql = xSql & ",[¸ŽZŽd“ü“ú]"
-    xSql = xSql & ",[”­’“ú]"
-    xSql = xSql & ",[Žd“ü“ú]"
-    xSql = xSql & ",0"  's”Ô†
-    xSql = xSql & ",1"  '‘I‘ðÌ×¸Þ
-    xSql = xSql & ",0"  '‰‰ñ“o˜^Ì×¸Þ
-    xSql = xSql & "FROM [SVS_”[•i–¾×‘4“`•[k] WITH(NOLOCK)"
+    xSql = xSql & ",[ä½œæˆæ—¥æ™‚]"
+    xSql = xSql & ",[ã‚µãƒ¼ãƒãƒ¼å]"
+    xSql = xSql & ",[ä¼æ¥­CD]"
+    xSql = xSql & ",[ä¼æ¥­å]"
+    xSql = xSql & ",[åº—èˆ—CD]"
+    xSql = xSql & ",[åº—èˆ—å]"
+    xSql = xSql & ",[éƒ¨é–€CD]"
+    xSql = xSql & ",[éƒ¨é–€å]"
+    xSql = xSql & ",2"  'è¡¨ç¤ºï¾Œï¾—ï½¸ï¾ž(ç§‘ç›®è¨ˆå‰ã®ç©ºè¡Œ)
+    xSql = xSql & ",0"  'æŽ§ï¾Œï¾—ï½¸ï¾ž(æå‡ºç”¨)
+    xSql = xSql & ",0"  'ï¾ï¾Ÿï½°ï½¼ï¾žæ•°
+    xSql = xSql & ",99999999"   'ä¼ç¥¨ç•ªå·
+    xSql = xSql & ",[ä»•å…¥å…ˆCD]"
+    xSql = xSql & ",[ä»•å…¥å…ˆå]"
+    xSql = xSql & ",[å–¶æ¥­æ‰€CD]"
+    xSql = xSql & ",[å–¶æ¥­æ‰€å]"
+    xSql = xSql & ",0"  'ç§‘ç›®CD
+    xSql = xSql & ",[ç²¾ç®—ä»•å…¥æ—¥]"
+    xSql = xSql & ",[ç™ºæ³¨æ—¥]"
+    xSql = xSql & ",[ä»•å…¥æ—¥]"
+    xSql = xSql & ",0"  'è¡Œç•ªå·
+    xSql = xSql & ",1"  'é¸æŠžï¾Œï¾—ï½¸ï¾ž
+    xSql = xSql & ",0"  'åˆå›žç™»éŒ²ï¾Œï¾—ï½¸ï¾ž
+    xSql = xSql & "FROM [SVS_ç´å“æ˜Žç´°æ›¸4ä¼ç¥¨k] WITH(NOLOCK)"
     xSql = xSql & "WHERE [SESSIONID] = ?"
-    xSql = xSql & "AND [ì¬“úŽž] = ?"
-    xSql = xSql & "AND [ƒT[ƒo[–¼] = ?"
-    xSql = xSql & "AND [‘I‘ðÌ×¸Þ] = 1"
-    xSql = xSql & "AND [•\Ž¦Ì×¸Þ] = 0"
+    xSql = xSql & "AND [ä½œæˆæ—¥æ™‚] = ?"
+    xSql = xSql & "AND [ã‚µãƒ¼ãƒãƒ¼å] = ?"
+    xSql = xSql & "AND [é¸æŠžï¾Œï¾—ï½¸ï¾ž] = 1"
+    xSql = xSql & "AND [è¡¨ç¤ºï¾Œï¾—ï½¸ï¾ž] = 0"
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
-    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ì¬“úŽž, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)         'ƒT[ƒo[–¼, varchar(20)
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ä½œæˆæ—¥æ™‚, varchar(19)
+    Call xParameterList.AddVarchar(apstrServerName, 20)         'ã‚µãƒ¼ãƒãƒ¼å, varchar(20)
 
-    'INSERTŽÀs
+    'INSERTå®Ÿè¡Œ
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_EmptyData(default_vbsfunction.asp)")
     Select Case xDBResult.Code
     Case SQL_SUCCESS
@@ -1427,12 +1427,12 @@ End Function
 
 Function afInsertWork_KamokuData()
 '************************************************************************
-'*  ŠÖ”–¼      : Function afInsertWork_KamokuData
-'*  ‹@”\ŠT—v    : ‰È–ÚŒvƒf[ƒ^‚ð“o˜^
-'*  ˆø”        : –³‚µ
-'*  –ß‚è’l      : True:³íŽžAFalse:ˆÙíŽž
-'*  ”õl        :
-'*  XV—š—ð    : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
+'*  é–¢æ•°å      : Function afInsertWork_KamokuData
+'*  æ©Ÿèƒ½æ¦‚è¦    : ç§‘ç›®è¨ˆãƒ‡ãƒ¼ã‚¿ã‚’ç™»éŒ²
+'*  å¼•æ•°        : ç„¡ã—
+'*  æˆ»ã‚Šå€¤      : True:æ­£å¸¸æ™‚ã€False:ç•°å¸¸æ™‚
+'*  å‚™è€ƒ        :
+'*  æ›´æ–°å±¥æ­´    : Rev 20.4.16  No.90 ã€å¤–é£Ÿä¼æ¥­å´ã€‘ç´å“æ˜Žç´°æ›¸ã®4ä¼ç¥¨å‡ºåŠ›ï¼ˆs-1036ï¼‰ by å»£ç€¬
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -1441,85 +1441,85 @@ Function afInsertWork_KamokuData()
     afInsertWork_KamokuData = False
 
     Set xParameterList = New ParameterList
-    'SQL•¶
+    'SQLæ–‡
     xSql = ""
-    xSql = xSql & "INSERT INTO [SVS_”[•i–¾×‘4“`•[k] "
+    xSql = xSql & "INSERT INTO [SVS_ç´å“æ˜Žç´°æ›¸4ä¼ç¥¨k] "
     xSql = xSql & "([SESSIONID]"
-    xSql = xSql & ",[ì¬“úŽž]"
-    xSql = xSql & ",[ƒT[ƒo[–¼]"
-    xSql = xSql & ",[Šé‹ÆCD]"
-    xSql = xSql & ",[Šé‹Æ–¼]"
-    xSql = xSql & ",[“X•ÜCD]"
-    xSql = xSql & ",[“X•Ü–¼]"
-    xSql = xSql & ",[•”–åCD]"
-    xSql = xSql & ",[•”–å–¼]"
-    xSql = xSql & ",[•\Ž¦Ì×¸Þ]"
-    xSql = xSql & ",[TÌ×¸Þ]"
-    xSql = xSql & ",[Íß°¼Þ”]"
-    xSql = xSql & ",[“`•[”Ô†]"
-    xSql = xSql & ",[Žd“üæCD]"
-    xSql = xSql & ",[Žd“üæ–¼]"
-    xSql = xSql & ",[‰c‹ÆŠCD]"
-    xSql = xSql & ",[‰c‹ÆŠ–¼]"
-    xSql = xSql & ",[‰È–ÚCD]"
-    xSql = xSql & ",[‰È–Ú–¼Ì]"
-    xSql = xSql & ",[¸ŽZŽd“ü“ú]"
-    xSql = xSql & ",[”­’“ú]"
-    xSql = xSql & ",[Žd“ü“ú]"
-    xSql = xSql & ",[s”Ô†]"
-    xSql = xSql & ",[‡Œv‹àŠz]"
-    xSql = xSql & ",[‘I‘ðÌ×¸Þ]"
-    xSql = xSql & ",[‰‰ñ“o˜^Ì×¸Þ]"
+    xSql = xSql & ",[ä½œæˆæ—¥æ™‚]"
+    xSql = xSql & ",[ã‚µãƒ¼ãƒãƒ¼å]"
+    xSql = xSql & ",[ä¼æ¥­CD]"
+    xSql = xSql & ",[ä¼æ¥­å]"
+    xSql = xSql & ",[åº—èˆ—CD]"
+    xSql = xSql & ",[åº—èˆ—å]"
+    xSql = xSql & ",[éƒ¨é–€CD]"
+    xSql = xSql & ",[éƒ¨é–€å]"
+    xSql = xSql & ",[è¡¨ç¤ºï¾Œï¾—ï½¸ï¾ž]"
+    xSql = xSql & ",[æŽ§ï¾Œï¾—ï½¸ï¾ž]"
+    xSql = xSql & ",[ï¾ï¾Ÿï½°ï½¼ï¾žæ•°]"
+    xSql = xSql & ",[ä¼ç¥¨ç•ªå·]"
+    xSql = xSql & ",[ä»•å…¥å…ˆCD]"
+    xSql = xSql & ",[ä»•å…¥å…ˆå]"
+    xSql = xSql & ",[å–¶æ¥­æ‰€CD]"
+    xSql = xSql & ",[å–¶æ¥­æ‰€å]"
+    xSql = xSql & ",[ç§‘ç›®CD]"
+    xSql = xSql & ",[ç§‘ç›®åç§°]"
+    xSql = xSql & ",[ç²¾ç®—ä»•å…¥æ—¥]"
+    xSql = xSql & ",[ç™ºæ³¨æ—¥]"
+    xSql = xSql & ",[ä»•å…¥æ—¥]"
+    xSql = xSql & ",[è¡Œç•ªå·]"
+    xSql = xSql & ",[åˆè¨ˆé‡‘é¡]"
+    xSql = xSql & ",[é¸æŠžï¾Œï¾—ï½¸ï¾ž]"
+    xSql = xSql & ",[åˆå›žç™»éŒ²ï¾Œï¾—ï½¸ï¾ž]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
     xSql = xSql & " [SESSIONID]"
-    xSql = xSql & ",[ì¬“úŽž]"
-    xSql = xSql & ",[ƒT[ƒo[–¼]"
-    xSql = xSql & ",[Šé‹ÆCD]"
-    xSql = xSql & ",[Šé‹Æ–¼]"
-    xSql = xSql & ",[“X•ÜCD]"
-    xSql = xSql & ",[“X•Ü–¼]"
-    xSql = xSql & ",[•”–åCD]"
-    xSql = xSql & ",[•”–å–¼]"
-    xSql = xSql & ",3"  '•\Ž¦Ì×¸Þ(‰È–ÚŒv)
-    xSql = xSql & ",0"  'TÌ×¸Þ(’ño—p)
-    xSql = xSql & ",0"  'Íß°¼Þ”
+    xSql = xSql & ",[ä½œæˆæ—¥æ™‚]"
+    xSql = xSql & ",[ã‚µãƒ¼ãƒãƒ¼å]"
+    xSql = xSql & ",[ä¼æ¥­CD]"
+    xSql = xSql & ",[ä¼æ¥­å]"
+    xSql = xSql & ",[åº—èˆ—CD]"
+    xSql = xSql & ",[åº—èˆ—å]"
+    xSql = xSql & ",[éƒ¨é–€CD]"
+    xSql = xSql & ",[éƒ¨é–€å]"
+    xSql = xSql & ",3"  'è¡¨ç¤ºï¾Œï¾—ï½¸ï¾ž(ç§‘ç›®è¨ˆ)
+    xSql = xSql & ",0"  'æŽ§ï¾Œï¾—ï½¸ï¾ž(æå‡ºç”¨)
+    xSql = xSql & ",0"  'ï¾ï¾Ÿï½°ï½¼ï¾žæ•°
     xSql = xSql & ",99999999"
-    xSql = xSql & ",[Žd“üæCD]"
-    xSql = xSql & ",[Žd“üæ–¼]"
-    xSql = xSql & ",[‰c‹ÆŠCD]"
-    xSql = xSql & ",[‰c‹ÆŠ–¼]"
-    xSql = xSql & ",[‰È–ÚCD]"
-    xSql = xSql & ",[‰È–Ú–¼Ì]"
-    xSql = xSql & ",[¸ŽZŽd“ü“ú]"
-    xSql = xSql & ",[”­’“ú]"
-    xSql = xSql & ",[Žd“ü“ú]"
-    xSql = xSql & ",0"  's”Ô†
-    xSql = xSql & ",SUM([‡Œv‹àŠz])"
-    xSql = xSql & ",1"  '‘I‘ðÌ×¸Þ
-    xSql = xSql & ",0"  '‰‰ñ“o˜^Ì×¸Þ
-    xSql = xSql & "FROM [SVS_”[•i–¾×‘4“`•[k] WITH(NOLOCK)"
+    xSql = xSql & ",[ä»•å…¥å…ˆCD]"
+    xSql = xSql & ",[ä»•å…¥å…ˆå]"
+    xSql = xSql & ",[å–¶æ¥­æ‰€CD]"
+    xSql = xSql & ",[å–¶æ¥­æ‰€å]"
+    xSql = xSql & ",[ç§‘ç›®CD]"
+    xSql = xSql & ",[ç§‘ç›®åç§°]"
+    xSql = xSql & ",[ç²¾ç®—ä»•å…¥æ—¥]"
+    xSql = xSql & ",[ç™ºæ³¨æ—¥]"
+    xSql = xSql & ",[ä»•å…¥æ—¥]"
+    xSql = xSql & ",0"  'è¡Œç•ªå·
+    xSql = xSql & ",SUM([åˆè¨ˆé‡‘é¡])"
+    xSql = xSql & ",1"  'é¸æŠžï¾Œï¾—ï½¸ï¾ž
+    xSql = xSql & ",0"  'åˆå›žç™»éŒ²ï¾Œï¾—ï½¸ï¾ž
+    xSql = xSql & "FROM [SVS_ç´å“æ˜Žç´°æ›¸4ä¼ç¥¨k] WITH(NOLOCK)"
     xSql = xSql & "WHERE [SESSIONID] = ?"
-    xSql = xSql & "AND [ì¬“úŽž] = ?"
-    xSql = xSql & "AND [ƒT[ƒo[–¼] = ?"
-    xSql = xSql & "AND [‘I‘ðÌ×¸Þ] = 1"
-    xSql = xSql & "AND [•\Ž¦Ì×¸Þ] = 0"
+    xSql = xSql & "AND [ä½œæˆæ—¥æ™‚] = ?"
+    xSql = xSql & "AND [ã‚µãƒ¼ãƒãƒ¼å] = ?"
+    xSql = xSql & "AND [é¸æŠžï¾Œï¾—ï½¸ï¾ž] = 1"
+    xSql = xSql & "AND [è¡¨ç¤ºï¾Œï¾—ï½¸ï¾ž] = 0"
 
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
-    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ì¬“úŽž, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)         'ƒT[ƒo[–¼, varchar(20)
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ä½œæˆæ—¥æ™‚, varchar(19)
+    Call xParameterList.AddVarchar(apstrServerName, 20)         'ã‚µãƒ¼ãƒãƒ¼å, varchar(20)
 
-    xSql = xSql & "GROUP BY [Šé‹ÆCD]"
-    xSql = xSql & ",[“X•ÜCD]"
-    xSql = xSql & ",[•”–åCD]"
-    xSql = xSql & ",[Žd“üæCD]"
-    xSql = xSql & ",[‰c‹ÆŠCD]"
-    xSql = xSql & ",[Žd“ü“ú]"
-    xSql = xSql & ",[¸ŽZŽd“ü“ú]"
-    xSql = xSql & ",[”­’“ú]"
-    xSql = xSql & ",[‰È–ÚCD]"
+    xSql = xSql & "GROUP BY [ä¼æ¥­CD]"
+    xSql = xSql & ",[åº—èˆ—CD]"
+    xSql = xSql & ",[éƒ¨é–€CD]"
+    xSql = xSql & ",[ä»•å…¥å…ˆCD]"
+    xSql = xSql & ",[å–¶æ¥­æ‰€CD]"
+    xSql = xSql & ",[ä»•å…¥æ—¥]"
+    xSql = xSql & ",[ç²¾ç®—ä»•å…¥æ—¥]"
+    xSql = xSql & ",[ç™ºæ³¨æ—¥]"
+    xSql = xSql & ",[ç§‘ç›®CD]"
 
-    'INSERTŽÀs
+    'INSERTå®Ÿè¡Œ
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_KamokuData(default_vbsfunction.asp)")
     Select Case xDBResult.Code
     Case SQL_SUCCESS
@@ -1544,15 +1544,15 @@ End Function
 
 Function afInsertWork_ZeiritsubetsuData()
 '************************************************************************
-'*  ŠÖ”–¼      : Function afInsertWork_ZeiritsubetsuData
-'*  ‹@”\ŠT—v    : Å—¦•ÊŒvƒf[ƒ^‚ð“o˜^
-'*  ˆø”        : –³‚µ
-'*  –ß‚è’l      : True:³íŽžAFalse:ˆÙíŽž
-'*  ”õl        :
-'*  XV—š—ð    : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
+'*  é–¢æ•°å      : Function afInsertWork_ZeiritsubetsuData
+'*  æ©Ÿèƒ½æ¦‚è¦    : ç¨ŽçŽ‡åˆ¥è¨ˆãƒ‡ãƒ¼ã‚¿ã‚’ç™»éŒ²
+'*  å¼•æ•°        : ç„¡ã—
+'*  æˆ»ã‚Šå€¤      : True:æ­£å¸¸æ™‚ã€False:ç•°å¸¸æ™‚
+'*  å‚™è€ƒ        :
+'*  æ›´æ–°å±¥æ­´    : Rev 20.4.16  No.90 ã€å¤–é£Ÿä¼æ¥­å´ã€‘ç´å“æ˜Žç´°æ›¸ã®4ä¼ç¥¨å‡ºåŠ›ï¼ˆs-1036ï¼‰ by å»£ç€¬
 '************************************************************************
-    Const X_CON_HYOJI_FLAG_ZEIRITSUBETSU1 = 5   '•\Ž¦Ì×¸Þ:Å—¦•ÊŒv1
-    Const X_CON_HYOJI_FLAG_ZEIRITSUBETSU2 = 6   '•\Ž¦Ì×¸Þ:Å—¦•ÊŒv2
+    Const X_CON_HYOJI_FLAG_ZEIRITSUBETSU1 = 5   'è¡¨ç¤ºï¾Œï¾—ï½¸ï¾ž:ç¨ŽçŽ‡åˆ¥è¨ˆ1
+    Const X_CON_HYOJI_FLAG_ZEIRITSUBETSU2 = 6   'è¡¨ç¤ºï¾Œï¾—ï½¸ï¾ž:ç¨ŽçŽ‡åˆ¥è¨ˆ2
 
     Dim xSql
     Dim xParameterList
@@ -1564,121 +1564,121 @@ Function afInsertWork_ZeiritsubetsuData()
     For xIdx = X_CON_HYOJI_FLAG_ZEIRITSUBETSU1 To X_CON_HYOJI_FLAG_ZEIRITSUBETSU2
 
         Set xParameterList = New ParameterList
-        'SQL•¶
+        'SQLæ–‡
         xSql = ""
-        xSql = xSql & "INSERT INTO [SVS_”[•i–¾×‘4“`•[k] "
+        xSql = xSql & "INSERT INTO [SVS_ç´å“æ˜Žç´°æ›¸4ä¼ç¥¨k] "
         xSql = xSql & "([SESSIONID]"
-        xSql = xSql & ",[ì¬“úŽž]"
-        xSql = xSql & ",[ƒT[ƒo[–¼]"
-        xSql = xSql & ",[Šé‹ÆCD]"
-        xSql = xSql & ",[Šé‹Æ–¼]"
-        xSql = xSql & ",[“X•ÜCD]"
-        xSql = xSql & ",[“X•Ü–¼]"
-        xSql = xSql & ",[•”–åCD]"
-        xSql = xSql & ",[•”–å–¼]"
-        xSql = xSql & ",[•\Ž¦Ì×¸Þ]"
-        xSql = xSql & ",[TÌ×¸Þ]"
-        xSql = xSql & ",[Íß°¼Þ”]"
-        xSql = xSql & ",[“`•[”Ô†]"
-        xSql = xSql & ",[Žd“üæCD]"
-        xSql = xSql & ",[Žd“üæ–¼]"
-        xSql = xSql & ",[‰c‹ÆŠCD]"
-        xSql = xSql & ",[‰c‹ÆŠ–¼]"
-        xSql = xSql & ",[‰È–ÚCD]"
-        xSql = xSql & ",[¸ŽZŽd“ü“ú]"
-        xSql = xSql & ",[”­’“ú]"
-        xSql = xSql & ",[Žd“ü“ú]"
-        xSql = xSql & ",[s”Ô†]"
-        xSql = xSql & ",[‘I‘ðÌ×¸Þ]"
-        xSql = xSql & ",[‰‰ñ“o˜^Ì×¸Þ]"
-        xSql = xSql & ",[ƒ‰ƒxƒ‹—p_Å—¦1]"
-        xSql = xSql & ",[Á”ïÅ_Å—¦1]"
-        xSql = xSql & ",[‡Œv‹àŠz_Å—¦1]"
-        xSql = xSql & ",[ƒ‰ƒxƒ‹—p_Å—¦2]"
-        xSql = xSql & ",[Á”ïÅ—¦_Å—¦2]"
-        xSql = xSql & ",[‡Œv‹àŠz_Å—¦2]"
+        xSql = xSql & ",[ä½œæˆæ—¥æ™‚]"
+        xSql = xSql & ",[ã‚µãƒ¼ãƒãƒ¼å]"
+        xSql = xSql & ",[ä¼æ¥­CD]"
+        xSql = xSql & ",[ä¼æ¥­å]"
+        xSql = xSql & ",[åº—èˆ—CD]"
+        xSql = xSql & ",[åº—èˆ—å]"
+        xSql = xSql & ",[éƒ¨é–€CD]"
+        xSql = xSql & ",[éƒ¨é–€å]"
+        xSql = xSql & ",[è¡¨ç¤ºï¾Œï¾—ï½¸ï¾ž]"
+        xSql = xSql & ",[æŽ§ï¾Œï¾—ï½¸ï¾ž]"
+        xSql = xSql & ",[ï¾ï¾Ÿï½°ï½¼ï¾žæ•°]"
+        xSql = xSql & ",[ä¼ç¥¨ç•ªå·]"
+        xSql = xSql & ",[ä»•å…¥å…ˆCD]"
+        xSql = xSql & ",[ä»•å…¥å…ˆå]"
+        xSql = xSql & ",[å–¶æ¥­æ‰€CD]"
+        xSql = xSql & ",[å–¶æ¥­æ‰€å]"
+        xSql = xSql & ",[ç§‘ç›®CD]"
+        xSql = xSql & ",[ç²¾ç®—ä»•å…¥æ—¥]"
+        xSql = xSql & ",[ç™ºæ³¨æ—¥]"
+        xSql = xSql & ",[ä»•å…¥æ—¥]"
+        xSql = xSql & ",[è¡Œç•ªå·]"
+        xSql = xSql & ",[é¸æŠžï¾Œï¾—ï½¸ï¾ž]"
+        xSql = xSql & ",[åˆå›žç™»éŒ²ï¾Œï¾—ï½¸ï¾ž]"
+        xSql = xSql & ",[ãƒ©ãƒ™ãƒ«ç”¨_ç¨ŽçŽ‡1]"
+        xSql = xSql & ",[æ¶ˆè²»ç¨Ž_ç¨ŽçŽ‡1]"
+        xSql = xSql & ",[åˆè¨ˆé‡‘é¡_ç¨ŽçŽ‡1]"
+        xSql = xSql & ",[ãƒ©ãƒ™ãƒ«ç”¨_ç¨ŽçŽ‡2]"
+        xSql = xSql & ",[æ¶ˆè²»ç¨ŽçŽ‡_ç¨ŽçŽ‡2]"
+        xSql = xSql & ",[åˆè¨ˆé‡‘é¡_ç¨ŽçŽ‡2]"
         xSql = xSql & ") "
         xSql = xSql & "SELECT"
         xSql = xSql & " [SESSIONID]"
-        xSql = xSql & ",[ì¬“úŽž]"
-        xSql = xSql & ",[ƒT[ƒo[–¼]"
-        xSql = xSql & ",[Šé‹ÆCD]"
-        xSql = xSql & ",[Šé‹Æ–¼]"
-        xSql = xSql & ",[“X•ÜCD]"
-        xSql = xSql & ",[“X•Ü–¼]"
-        xSql = xSql & ",[•”–åCD]"
-        xSql = xSql & ",[•”–å–¼]"
-        xSql = xSql & ",?"  '•\Ž¦Ì×¸Þ(5:Å—¦•ÊŒv1, 6:Å—¦•ÊŒv2)
-        xSql = xSql & ",0"  'TÌ×¸Þ(’ño—p)
-        xSql = xSql & ",0"  'Íß°¼Þ”
+        xSql = xSql & ",[ä½œæˆæ—¥æ™‚]"
+        xSql = xSql & ",[ã‚µãƒ¼ãƒãƒ¼å]"
+        xSql = xSql & ",[ä¼æ¥­CD]"
+        xSql = xSql & ",[ä¼æ¥­å]"
+        xSql = xSql & ",[åº—èˆ—CD]"
+        xSql = xSql & ",[åº—èˆ—å]"
+        xSql = xSql & ",[éƒ¨é–€CD]"
+        xSql = xSql & ",[éƒ¨é–€å]"
+        xSql = xSql & ",?"  'è¡¨ç¤ºï¾Œï¾—ï½¸ï¾ž(5:ç¨ŽçŽ‡åˆ¥è¨ˆ1, 6:ç¨ŽçŽ‡åˆ¥è¨ˆ2)
+        xSql = xSql & ",0"  'æŽ§ï¾Œï¾—ï½¸ï¾ž(æå‡ºç”¨)
+        xSql = xSql & ",0"  'ï¾ï¾Ÿï½°ï½¼ï¾žæ•°
         xSql = xSql & ",99999999"
-        xSql = xSql & ",[Žd“üæCD]"
-        xSql = xSql & ",[Žd“üæ–¼]"
-        xSql = xSql & ",[‰c‹ÆŠCD]"
-        xSql = xSql & ",[‰c‹ÆŠ–¼]"
-        xSql = xSql & ",[‰È–ÚCD]"
-        xSql = xSql & ",[¸ŽZŽd“ü“ú]"
-        xSql = xSql & ",[”­’“ú]"
-        xSql = xSql & ",[Žd“ü“ú]"
-        xSql = xSql & ",0"  's”Ô†
-        xSql = xSql & ",1"  '‘I‘ðÌ×¸Þ
-        xSql = xSql & ",0"  '‰‰ñ“o˜^Ì×¸Þ
+        xSql = xSql & ",[ä»•å…¥å…ˆCD]"
+        xSql = xSql & ",[ä»•å…¥å…ˆå]"
+        xSql = xSql & ",[å–¶æ¥­æ‰€CD]"
+        xSql = xSql & ",[å–¶æ¥­æ‰€å]"
+        xSql = xSql & ",[ç§‘ç›®CD]"
+        xSql = xSql & ",[ç²¾ç®—ä»•å…¥æ—¥]"
+        xSql = xSql & ",[ç™ºæ³¨æ—¥]"
+        xSql = xSql & ",[ä»•å…¥æ—¥]"
+        xSql = xSql & ",0"  'è¡Œç•ªå·
+        xSql = xSql & ",1"  'é¸æŠžï¾Œï¾—ï½¸ï¾ž
+        xSql = xSql & ",0"  'åˆå›žç™»éŒ²ï¾Œï¾—ï½¸ï¾ž
 
         If xIdx = X_CON_HYOJI_FLAG_ZEIRITSUBETSU1 Then
-            xSql = xSql & ",CASE WHEN SUM([‡Œv—“_‹ŒÅ—¦_Å”²‡Œv]) = 0 THEN ''"
-            xSql = xSql & "     ELSE '‹ŒÅ—¦‘ÎÛ'"
-            xSql = xSql & "     END"                          'ƒ‰ƒxƒ‹—p_Å—¦1(‹ŒÅ—¦)
-            xSql = xSql & ",CASE WHEN SUM([‡Œv—“_‹ŒÅ—¦_Å”²‡Œv]) = 0 THEN 0"
-            xSql = xSql & "     ELSE SUM([‡Œv—“_‹ŒÅ—¦_Á”ïÅ]"
-            xSql = xSql & "     END"                          'Á”ïÅ_Å—¦1(‹ŒÅ—¦)
-            xSql = xSql & ",SUM([‡Œv—“_‹ŒÅ—¦_Å”²‡Œv])"    '‡Œv‹àŠz_Å—¦1(‹ŒÅ—¦)
+            xSql = xSql & ",CASE WHEN SUM([åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ]) = 0 THEN ''"
+            xSql = xSql & "     ELSE 'æ—§ç¨ŽçŽ‡å¯¾è±¡'"
+            xSql = xSql & "     END"                          'ãƒ©ãƒ™ãƒ«ç”¨_ç¨ŽçŽ‡1(æ—§ç¨ŽçŽ‡)
+            xSql = xSql & ",CASE WHEN SUM([åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ]) = 0 THEN 0"
+            xSql = xSql & "     ELSE SUM([åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž]"
+            xSql = xSql & "     END"                          'æ¶ˆè²»ç¨Ž_ç¨ŽçŽ‡1(æ—§ç¨ŽçŽ‡)
+            xSql = xSql & ",SUM([åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ])"    'åˆè¨ˆé‡‘é¡_ç¨ŽçŽ‡1(æ—§ç¨ŽçŽ‡)
 
-            xSql = xSql & ",CASE WHEN SUM([‡Œv—“_ŒyŒ¸Å—¦_Å”²‡Œv]) = 0 THEN ''"
-            xSql = xSql & "     ELSE [‡Œv—“_ŒyŒ¸Å—¦_Å—¦’l] + '%‘ÎÛ'"
-            xSql = xSql & "     END"                            'ƒ‰ƒxƒ‹—p_Å—¦2(ŒyŒ¸Å—¦)
-            xSql = xSql & ",CASE WHEN SUM([‡Œv—“_ŒyŒ¸Å—¦_Å”²‡Œv]) = 0 THEN 0"
-            xSql = xSql & "     ELSE SUM([‡Œv—“_ŒyŒ¸Å—¦_Á”ïÅ]"
-            xSql = xSql & "     END"                            'Á”ïÅ_Å—¦2(ŒyŒ¸Å—¦)
-            xSql = xSql & ",SUM([‡Œv—“_ŒyŒ¸Å—¦_Å”²‡Œv])"    '‡Œv‹àŠz_Å—¦2(ŒyŒ¸Å—¦)
+            xSql = xSql & ",CASE WHEN SUM([åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ]) = 0 THEN ''"
+            xSql = xSql & "     ELSE [åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤] + '%å¯¾è±¡'"
+            xSql = xSql & "     END"                            'ãƒ©ãƒ™ãƒ«ç”¨_ç¨ŽçŽ‡2(è»½æ¸›ç¨ŽçŽ‡)
+            xSql = xSql & ",CASE WHEN SUM([åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ]) = 0 THEN 0"
+            xSql = xSql & "     ELSE SUM([åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž]"
+            xSql = xSql & "     END"                            'æ¶ˆè²»ç¨Ž_ç¨ŽçŽ‡2(è»½æ¸›ç¨ŽçŽ‡)
+            xSql = xSql & ",SUM([åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ])"    'åˆè¨ˆé‡‘é¡_ç¨ŽçŽ‡2(è»½æ¸›ç¨ŽçŽ‡)
         Else
-            xSql = xSql & ",CASE WHEN SUM([‡Œv—“_•W€Å—¦_Å”²‡Œv]) = 0 THEN ''"
-            xSql = xSql & "     ELSE [‡Œv—“_•W€Å—¦_Å—¦’l] + '%‘ÎÛ'"
-            xSql = xSql & "     END"                            'ƒ‰ƒxƒ‹—p_Å—¦1(•W€Å—¦)
-            xSql = xSql & ",CASE WHEN SUM([‡Œv—“_•W€Å—¦_Å”²‡Œv]) = 0 THEN 0"
-            xSql = xSql & "     ELSE SUM([‡Œv—“_•W€Å—¦_Á”ïÅ]"
-            xSql = xSql & "     END"                            'Á”ïÅ_Å—¦1(•W€Å—¦)
-            xSql = xSql & ",SUM([‡Œv—“_•W€Å—¦_Å”²‡Œv])"    '‡Œv‹àŠz_Å—¦1(•W€Å—¦)
+            xSql = xSql & ",CASE WHEN SUM([åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ]) = 0 THEN ''"
+            xSql = xSql & "     ELSE [åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤] + '%å¯¾è±¡'"
+            xSql = xSql & "     END"                            'ãƒ©ãƒ™ãƒ«ç”¨_ç¨ŽçŽ‡1(æ¨™æº–ç¨ŽçŽ‡)
+            xSql = xSql & ",CASE WHEN SUM([åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ]) = 0 THEN 0"
+            xSql = xSql & "     ELSE SUM([åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž]"
+            xSql = xSql & "     END"                            'æ¶ˆè²»ç¨Ž_ç¨ŽçŽ‡1(æ¨™æº–ç¨ŽçŽ‡)
+            xSql = xSql & ",SUM([åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ])"    'åˆè¨ˆé‡‘é¡_ç¨ŽçŽ‡1(æ¨™æº–ç¨ŽçŽ‡)
 
-            xSql = xSql & ",CASE WHEN SUM([‡Œv—“_”ñ‰ÛÅ‡Œv]) = 0 THEN ''"
-            xSql = xSql & "     '”ñ‰ÛÅ‘ÎÛ'"
-            xSql = xSql & "     END"                     'ƒ‰ƒxƒ‹—p_Å—¦2(”ñ‰ÛÅ)
-            xSql = xSql & ",0"                           'Á”ïÅ_Å—¦2(”ñ‰ÛÅ)
-            xSql = xSql & ",SUM([‡Œv—“_”ñ‰ÛÅ‡Œv])"    '‡Œv‹àŠz_Å—¦2(”ñ‰ÛÅ)
+            xSql = xSql & ",CASE WHEN SUM([åˆè¨ˆæ¬„_éžèª²ç¨Žåˆè¨ˆ]) = 0 THEN ''"
+            xSql = xSql & "     'éžèª²ç¨Žå¯¾è±¡'"
+            xSql = xSql & "     END"                     'ãƒ©ãƒ™ãƒ«ç”¨_ç¨ŽçŽ‡2(éžèª²ç¨Ž)
+            xSql = xSql & ",0"                           'æ¶ˆè²»ç¨Ž_ç¨ŽçŽ‡2(éžèª²ç¨Ž)
+            xSql = xSql & ",SUM([åˆè¨ˆæ¬„_éžèª²ç¨Žåˆè¨ˆ])"    'åˆè¨ˆé‡‘é¡_ç¨ŽçŽ‡2(éžèª²ç¨Ž)
         End If
 
-        xSql = xSql & "FROM [SVS_”[•i–¾×‘4“`•[k] WITH(NOLOCK)"
+        xSql = xSql & "FROM [SVS_ç´å“æ˜Žç´°æ›¸4ä¼ç¥¨k] WITH(NOLOCK)"
         xSql = xSql & "WHERE [SESSIONID] = ?"
-        xSql = xSql & "AND [ì¬“úŽž] = ?"
-        xSql = xSql & "AND [ƒT[ƒo[–¼] = ?"
-        xSql = xSql & "AND [‘I‘ðÌ×¸Þ] = 1"
-        xSql = xSql & "AND [•\Ž¦Ì×¸Þ] = 1"
-        xSql = xSql & "AND [s”Ô†] = 1"
+        xSql = xSql & "AND [ä½œæˆæ—¥æ™‚] = ?"
+        xSql = xSql & "AND [ã‚µãƒ¼ãƒãƒ¼å] = ?"
+        xSql = xSql & "AND [é¸æŠžï¾Œï¾—ï½¸ï¾ž] = 1"
+        xSql = xSql & "AND [è¡¨ç¤ºï¾Œï¾—ï½¸ï¾ž] = 1"
+        xSql = xSql & "AND [è¡Œç•ªå·] = 1"
 
-        Call xParameterList.AddNumeric(xidx, 1, 0)    '•\Ž¦Ì×¸Þ, varNumeric(1, 0)
+        Call xParameterList.AddNumeric(xidx, 1, 0)    'è¡¨ç¤ºï¾Œï¾—ï½¸ï¾ž, varNumeric(1, 0)
         Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
-        Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ì¬“úŽž, varchar(19)
-        Call xParameterList.AddVarchar(apstrServerName, 20)         'ƒT[ƒo[–¼, varchar(20)
+        Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ä½œæˆæ—¥æ™‚, varchar(19)
+        Call xParameterList.AddVarchar(apstrServerName, 20)         'ã‚µãƒ¼ãƒãƒ¼å, varchar(20)
 
-        xSql = xSql & "GROUP BY [Šé‹ÆCD]"
-        xSql = xSql & ",[“X•ÜCD]"
-        xSql = xSql & ",[•”–åCD]"
-        xSql = xSql & ",[Žd“üæCD]"
-        xSql = xSql & ",[‰c‹ÆŠCD]"
-        xSql = xSql & ",[Žd“ü“ú]"
-        xSql = xSql & ",[¸ŽZŽd“ü“ú]"
-        xSql = xSql & ",[”­’“ú]"
+        xSql = xSql & "GROUP BY [ä¼æ¥­CD]"
+        xSql = xSql & ",[åº—èˆ—CD]"
+        xSql = xSql & ",[éƒ¨é–€CD]"
+        xSql = xSql & ",[ä»•å…¥å…ˆCD]"
+        xSql = xSql & ",[å–¶æ¥­æ‰€CD]"
+        xSql = xSql & ",[ä»•å…¥æ—¥]"
+        xSql = xSql & ",[ç²¾ç®—ä»•å…¥æ—¥]"
+        xSql = xSql & ",[ç™ºæ³¨æ—¥]"
 
-        'INSERTŽÀs
+        'INSERTå®Ÿè¡Œ
         Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_ZeiritsubetsuData(default_vbsfunction.asp)")
         Select Case xDBResult.Code
         Case SQL_SUCCESS
@@ -1705,12 +1705,12 @@ End Function
 
 Function afInsertWork_TotalData()
 '************************************************************************
-'*  ŠÖ”–¼      : Function afInsertWork_TotalData
-'*  ‹@”\ŠT—v    : ‘ŒvŒvƒf[ƒ^‚ð“o˜^
-'*  ˆø”        : –³‚µ
-'*  –ß‚è’l      : True:³íŽžAFalse:ˆÙíŽž
-'*  ”õl        :
-'*  XV—š—ð    : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
+'*  é–¢æ•°å      : Function afInsertWork_TotalData
+'*  æ©Ÿèƒ½æ¦‚è¦    : ç·è¨ˆè¨ˆãƒ‡ãƒ¼ã‚¿ã‚’ç™»éŒ²
+'*  å¼•æ•°        : ç„¡ã—
+'*  æˆ»ã‚Šå€¤      : True:æ­£å¸¸æ™‚ã€False:ç•°å¸¸æ™‚
+'*  å‚™è€ƒ        :
+'*  æ›´æ–°å±¥æ­´    : Rev 20.4.16  No.90 ã€å¤–é£Ÿä¼æ¥­å´ã€‘ç´å“æ˜Žç´°æ›¸ã®4ä¼ç¥¨å‡ºåŠ›ï¼ˆs-1036ï¼‰ by å»£ç€¬
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -1719,118 +1719,118 @@ Function afInsertWork_TotalData()
     afInsertWork_TotalData = False
 
     Set xParameterList = New ParameterList
-    'SQL•¶
+    'SQLæ–‡
     xSql = ""
-    xSql = xSql & "INSERT INTO [SVS_”[•i–¾×‘4“`•[k] "
+    xSql = xSql & "INSERT INTO [SVS_ç´å“æ˜Žç´°æ›¸4ä¼ç¥¨k] "
     xSql = xSql & "([SESSIONID]"
-    xSql = xSql & ",[ì¬“úŽž]"
-    xSql = xSql & ",[ƒT[ƒo[–¼]"
-    xSql = xSql & ",[Šé‹ÆCD]"
-    xSql = xSql & ",[Šé‹Æ–¼]"
-    xSql = xSql & ",[“X•ÜCD]"
-    xSql = xSql & ",[“X•Ü–¼]"
-    xSql = xSql & ",[•”–åCD]"
-    xSql = xSql & ",[•”–å–¼]"
-    xSql = xSql & ",[•\Ž¦Ì×¸Þ]"
-    xSql = xSql & ",[TÌ×¸Þ]"
-    xSql = xSql & ",[Íß°¼Þ”]"
-    xSql = xSql & ",[“`•[”Ô†]"
-    xSql = xSql & ",[Žd“üæCD]"
-    xSql = xSql & ",[Žd“üæ–¼]"
-    xSql = xSql & ",[‰c‹ÆŠCD]"
-    xSql = xSql & ",[‰c‹ÆŠ–¼]"
-    xSql = xSql & ",[‰È–ÚCD]"
-    xSql = xSql & ",[¸ŽZŽd“ü“ú]"
-    xSql = xSql & ",[”­’“ú]"
-    xSql = xSql & ",[Žd“ü“ú]"
-    xSql = xSql & ",[s”Ô†]"
-    xSql = xSql & ",[Åo—Í‹æ•ª]"
-    xSql = xSql & ",[‘I‘ðÌ×¸Þ]"
-    xSql = xSql & ",[‰‰ñ“o˜^Ì×¸Þ]"
-    xSql = xSql & ",[‡Œv—“_Å”²‡Œv] "
-    xSql = xSql & ",[‡Œv—“_Á”ïÅ] "
-    xSql = xSql & ",[‡Œv—“_Åž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_‹ŒÅ—¦_Å”²‡Œv] "
-    xSql = xSql & ",[‡Œv—“_‹ŒÅ—¦_Á”ïÅ] "
-    xSql = xSql & ",[‡Œv—“_‹ŒÅ—¦_Åž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_‹ŒÅ—¦_“àÅž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_Å—¦’l] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_Å”²‡Œv] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_Á”ïÅ] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_Åž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_“àÅž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_Å—¦’l] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_Å”²‡Œv] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_Á”ïÅ] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_Åž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_“àÅž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_”ñ‰ÛÅ‡Œv] "
+    xSql = xSql & ",[ä½œæˆæ—¥æ™‚]"
+    xSql = xSql & ",[ã‚µãƒ¼ãƒãƒ¼å]"
+    xSql = xSql & ",[ä¼æ¥­CD]"
+    xSql = xSql & ",[ä¼æ¥­å]"
+    xSql = xSql & ",[åº—èˆ—CD]"
+    xSql = xSql & ",[åº—èˆ—å]"
+    xSql = xSql & ",[éƒ¨é–€CD]"
+    xSql = xSql & ",[éƒ¨é–€å]"
+    xSql = xSql & ",[è¡¨ç¤ºï¾Œï¾—ï½¸ï¾ž]"
+    xSql = xSql & ",[æŽ§ï¾Œï¾—ï½¸ï¾ž]"
+    xSql = xSql & ",[ï¾ï¾Ÿï½°ï½¼ï¾žæ•°]"
+    xSql = xSql & ",[ä¼ç¥¨ç•ªå·]"
+    xSql = xSql & ",[ä»•å…¥å…ˆCD]"
+    xSql = xSql & ",[ä»•å…¥å…ˆå]"
+    xSql = xSql & ",[å–¶æ¥­æ‰€CD]"
+    xSql = xSql & ",[å–¶æ¥­æ‰€å]"
+    xSql = xSql & ",[ç§‘ç›®CD]"
+    xSql = xSql & ",[ç²¾ç®—ä»•å…¥æ—¥]"
+    xSql = xSql & ",[ç™ºæ³¨æ—¥]"
+    xSql = xSql & ",[ä»•å…¥æ—¥]"
+    xSql = xSql & ",[è¡Œç•ªå·]"
+    xSql = xSql & ",[ç¨Žå‡ºåŠ›åŒºåˆ†]"
+    xSql = xSql & ",[é¸æŠžï¾Œï¾—ï½¸ï¾ž]"
+    xSql = xSql & ",[åˆå›žç™»éŒ²ï¾Œï¾—ï½¸ï¾ž]"
+    xSql = xSql & ",[åˆè¨ˆæ¬„_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_éžèª²ç¨Žåˆè¨ˆ] "
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
     xSql = xSql & " [SESSIONID]"
-    xSql = xSql & ",[ì¬“úŽž]"
-    xSql = xSql & ",[ƒT[ƒo[–¼]"
-    xSql = xSql & ",[Šé‹ÆCD]"
-    xSql = xSql & ",[Šé‹Æ–¼]"
-    xSql = xSql & ",[“X•ÜCD]"
-    xSql = xSql & ",[“X•Ü–¼]"
-    xSql = xSql & ",[•”–åCD]"
-    xSql = xSql & ",[•”–å–¼]"
-    xSql = xSql & ",7"  '•\Ž¦Ì×¸Þ(‘Œv)
-    xSql = xSql & ",0"  'TÌ×¸Þ(’ño—p)
-    xSql = xSql & ",0"  'Íß°¼Þ”
+    xSql = xSql & ",[ä½œæˆæ—¥æ™‚]"
+    xSql = xSql & ",[ã‚µãƒ¼ãƒãƒ¼å]"
+    xSql = xSql & ",[ä¼æ¥­CD]"
+    xSql = xSql & ",[ä¼æ¥­å]"
+    xSql = xSql & ",[åº—èˆ—CD]"
+    xSql = xSql & ",[åº—èˆ—å]"
+    xSql = xSql & ",[éƒ¨é–€CD]"
+    xSql = xSql & ",[éƒ¨é–€å]"
+    xSql = xSql & ",7"  'è¡¨ç¤ºï¾Œï¾—ï½¸ï¾ž(ç·è¨ˆ)
+    xSql = xSql & ",0"  'æŽ§ï¾Œï¾—ï½¸ï¾ž(æå‡ºç”¨)
+    xSql = xSql & ",0"  'ï¾ï¾Ÿï½°ï½¼ï¾žæ•°
     xSql = xSql & ",99999999"
-    xSql = xSql & ",[Žd“üæCD]"
-    xSql = xSql & ",[Žd“üæ–¼]"
-    xSql = xSql & ",[‰c‹ÆŠCD]"
-    xSql = xSql & ",[‰c‹ÆŠ–¼]"
+    xSql = xSql & ",[ä»•å…¥å…ˆCD]"
+    xSql = xSql & ",[ä»•å…¥å…ˆå]"
+    xSql = xSql & ",[å–¶æ¥­æ‰€CD]"
+    xSql = xSql & ",[å–¶æ¥­æ‰€å]"
     xSql = xSql & ",0"
-    xSql = xSql & ",[¸ŽZŽd“ü“ú]"
-    xSql = xSql & ",[”­’“ú]"
-    xSql = xSql & ",[Žd“ü“ú]"
-    xSql = xSql & ",0"  's”Ô†
-    xSql = xSql & ",[Åo—Í‹æ•ª]"
-    xSql = xSql & ",1"  '‘I‘ðÌ×¸Þ
-    xSql = xSql & ",0"  '‰‰ñ“o˜^Ì×¸Þ
-    xSql = xSql & ",SUM([‡Œv—“_Å”²‡Œv]) "
-    xSql = xSql & ",SUM([‡Œv—“_Á”ïÅ]) "
-    xSql = xSql & ",SUM([‡Œv—“_Åž‡Œv]) "
-    xSql = xSql & ",SUM([‡Œv—“_‹ŒÅ—¦_Å”²‡Œv]) "
-    xSql = xSql & ",SUM([‡Œv—“_‹ŒÅ—¦_Á”ïÅ]) "
-    xSql = xSql & ",SUM([‡Œv—“_‹ŒÅ—¦_Åž‡Œv]) "
-    xSql = xSql & ",SUM([‡Œv—“_‹ŒÅ—¦_“àÅž‡Œv]) "
-    xSql = xSql & ",MAX([‡Œv—“_ŒyŒ¸Å—¦_Å—¦’l]) "
-    xSql = xSql & ",SUM([‡Œv—“_ŒyŒ¸Å—¦_Å”²‡Œv]) "
-    xSql = xSql & ",SUM([‡Œv—“_ŒyŒ¸Å—¦_Á”ïÅ]) "
-    xSql = xSql & ",SUM([‡Œv—“_ŒyŒ¸Å—¦_Åž‡Œv]) "
-    xSql = xSql & ",SUM([‡Œv—“_ŒyŒ¸Å—¦_“àÅž‡Œv]) "
-    xSql = xSql & ",MAX([‡Œv—“_•W€Å—¦_Å—¦’l]) "
-    xSql = xSql & ",SUM([‡Œv—“_•W€Å—¦_Å”²‡Œv]) "
-    xSql = xSql & ",SUM([‡Œv—“_•W€Å—¦_Á”ïÅ]) "
-    xSql = xSql & ",SUM([‡Œv—“_•W€Å—¦_Åž‡Œv]) "
-    xSql = xSql & ",SUM([‡Œv—“_•W€Å—¦_“àÅž‡Œv]) "
-    xSql = xSql & ",SUM([‡Œv—“_”ñ‰ÛÅ‡Œv]) "
-    xSql = xSql & "FROM [SVS_”[•i–¾×‘4“`•[k] WITH(NOLOCK)"
+    xSql = xSql & ",[ç²¾ç®—ä»•å…¥æ—¥]"
+    xSql = xSql & ",[ç™ºæ³¨æ—¥]"
+    xSql = xSql & ",[ä»•å…¥æ—¥]"
+    xSql = xSql & ",0"  'è¡Œç•ªå·
+    xSql = xSql & ",[ç¨Žå‡ºåŠ›åŒºåˆ†]"
+    xSql = xSql & ",1"  'é¸æŠžï¾Œï¾—ï½¸ï¾ž
+    xSql = xSql & ",0"  'åˆå›žç™»éŒ²ï¾Œï¾—ï½¸ï¾ž
+    xSql = xSql & ",SUM([åˆè¨ˆæ¬„_ç¨ŽæŠœåˆè¨ˆ]) "
+    xSql = xSql & ",SUM([åˆè¨ˆæ¬„_æ¶ˆè²»ç¨Ž]) "
+    xSql = xSql & ",SUM([åˆè¨ˆæ¬„_ç¨Žè¾¼åˆè¨ˆ]) "
+    xSql = xSql & ",SUM([åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ]) "
+    xSql = xSql & ",SUM([åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž]) "
+    xSql = xSql & ",SUM([åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ]) "
+    xSql = xSql & ",SUM([åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ]) "
+    xSql = xSql & ",MAX([åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤]) "
+    xSql = xSql & ",SUM([åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ]) "
+    xSql = xSql & ",SUM([åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž]) "
+    xSql = xSql & ",SUM([åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ]) "
+    xSql = xSql & ",SUM([åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ]) "
+    xSql = xSql & ",MAX([åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤]) "
+    xSql = xSql & ",SUM([åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ]) "
+    xSql = xSql & ",SUM([åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž]) "
+    xSql = xSql & ",SUM([åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ]) "
+    xSql = xSql & ",SUM([åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ]) "
+    xSql = xSql & ",SUM([åˆè¨ˆæ¬„_éžèª²ç¨Žåˆè¨ˆ]) "
+    xSql = xSql & "FROM [SVS_ç´å“æ˜Žç´°æ›¸4ä¼ç¥¨k] WITH(NOLOCK)"
     xSql = xSql & "WHERE [SESSIONID] = ?"
-    xSql = xSql & "AND [ì¬“úŽž] = ?"
-    xSql = xSql & "AND [ƒT[ƒo[–¼] = ?"
-    xSql = xSql & "AND [‘I‘ðÌ×¸Þ] = 1"
-    xSql = xSql & "AND [•\Ž¦Ì×¸Þ] = 0"
+    xSql = xSql & "AND [ä½œæˆæ—¥æ™‚] = ?"
+    xSql = xSql & "AND [ã‚µãƒ¼ãƒãƒ¼å] = ?"
+    xSql = xSql & "AND [é¸æŠžï¾Œï¾—ï½¸ï¾ž] = 1"
+    xSql = xSql & "AND [è¡¨ç¤ºï¾Œï¾—ï½¸ï¾ž] = 0"
 
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
-    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ì¬“úŽž, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)         'ƒT[ƒo[–¼, varchar(20)
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ä½œæˆæ—¥æ™‚, varchar(19)
+    Call xParameterList.AddVarchar(apstrServerName, 20)         'ã‚µãƒ¼ãƒãƒ¼å, varchar(20)
 
-    xSql = xSql & "GROUP BY [Šé‹ÆCD]"
-    xSql = xSql & ",[“X•ÜCD]"
-    xSql = xSql & ",[•”–åCD]"
-    xSql = xSql & ",[Žd“üæCD]"
-    xSql = xSql & ",[‰c‹ÆŠCD]"
-    xSql = xSql & ",[Žd“ü“ú]"
-    xSql = xSql & ",[¸ŽZŽd“ü“ú]"
-    xSql = xSql & ",[”­’“ú]"
+    xSql = xSql & "GROUP BY [ä¼æ¥­CD]"
+    xSql = xSql & ",[åº—èˆ—CD]"
+    xSql = xSql & ",[éƒ¨é–€CD]"
+    xSql = xSql & ",[ä»•å…¥å…ˆCD]"
+    xSql = xSql & ",[å–¶æ¥­æ‰€CD]"
+    xSql = xSql & ",[ä»•å…¥æ—¥]"
+    xSql = xSql & ",[ç²¾ç®—ä»•å…¥æ—¥]"
+    xSql = xSql & ",[ç™ºæ³¨æ—¥]"
 
-    'INSERTŽÀs
+    'INSERTå®Ÿè¡Œ
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_TotalData(default_vbsfunction.asp)")
     Select Case xDBResult.Code
     Case SQL_SUCCESS
@@ -1855,12 +1855,12 @@ End Function
 
 Function afSelectWork_PageKey(ByRef rPageKeyInfo)
 '************************************************************************
-'*	ŠÖ”–¼		: Function afSelectWork_PageKey
-'*	‹@”\ŠT—v	: ‰üƒy[ƒWƒL[‚ðŽæ“¾
-'*  ˆø”        : ByRef rPageKeyInfo ‰üƒy[ƒWƒL[î•ñ
-'*	–ß‚è’l		: True:¬Œ÷AFalse:Ž¸”s
-'*	”õl		: 
-'*  XV—š—ð@  : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
+'*	é–¢æ•°å		: Function afSelectWork_PageKey
+'*	æ©Ÿèƒ½æ¦‚è¦	: æ”¹ãƒšãƒ¼ã‚¸ã‚­ãƒ¼ã‚’å–å¾—
+'*  å¼•æ•°        : ByRef rPageKeyInfo æ”¹ãƒšãƒ¼ã‚¸ã‚­ãƒ¼æƒ…å ±
+'*	æˆ»ã‚Šå€¤		: True:æˆåŠŸã€False:å¤±æ•—
+'*	å‚™è€ƒ		: 
+'*  æ›´æ–°å±¥æ­´ã€€  : Rev 20.4.16  No.90 ã€å¤–é£Ÿä¼æ¥­å´ã€‘ç´å“æ˜Žç´°æ›¸ã®4ä¼ç¥¨å‡ºåŠ›ï¼ˆs-1036ï¼‰ by å»£ç€¬
 '************************************************************************
     Dim xSql
     Dim xParameterList    
@@ -1870,44 +1870,44 @@ Function afSelectWork_PageKey(ByRef rPageKeyInfo)
 
     Set xParameterList = New ParameterList
 
-    xSql = xSql & "SELECT [Šé‹ÆCD] "
-    xSql = xSql & " ,[“X•ÜCD] "
-    xSql = xSql & " ,[•”–åCD] "
-    xSql = xSql & " ,[Žd“üæCD] "
-    xSql = xSql & " ,[‰c‹ÆŠCD] "
-    xSql = xSql & " ,[¸ŽZŽd“ü“ú] "
-    xSql = xSql & " ,[”­’“ú] "
-    xSql = xSql & " ,[Žd“ü“ú] "
-    xSql = xSql & " ,[“`•[”Ô†] "
-    xSql = xSql & "FROM [SVS_”[•i–¾×‘4“`•[k] WITH (NOLOCK) "
+    xSql = xSql & "SELECT [ä¼æ¥­CD] "
+    xSql = xSql & " ,[åº—èˆ—CD] "
+    xSql = xSql & " ,[éƒ¨é–€CD] "
+    xSql = xSql & " ,[ä»•å…¥å…ˆCD] "
+    xSql = xSql & " ,[å–¶æ¥­æ‰€CD] "
+    xSql = xSql & " ,[ç²¾ç®—ä»•å…¥æ—¥] "
+    xSql = xSql & " ,[ç™ºæ³¨æ—¥] "
+    xSql = xSql & " ,[ä»•å…¥æ—¥] "
+    xSql = xSql & " ,[ä¼ç¥¨ç•ªå·] "
+    xSql = xSql & "FROM [SVS_ç´å“æ˜Žç´°æ›¸4ä¼ç¥¨k] WITH (NOLOCK) "
     xSql = xSql & "WHERE [SESSIONID] = ? "
-    xSql = xSql & " AND [ì¬“úŽž] = ? "
-    xSql = xSql & " AND [ƒT[ƒo[–¼] = ? "
-    xSql = xSql & " AND [‘I‘ðÌ×¸Þ] = 1 "
-    xSql = xSql & " AND [•\Ž¦Ì×¸Þ] = 0 "
+    xSql = xSql & " AND [ä½œæˆæ—¥æ™‚] = ? "
+    xSql = xSql & " AND [ã‚µãƒ¼ãƒãƒ¼å] = ? "
+    xSql = xSql & " AND [é¸æŠžï¾Œï¾—ï½¸ï¾ž] = 1 "
+    xSql = xSql & " AND [è¡¨ç¤ºï¾Œï¾—ï½¸ï¾ž] = 0 "
 
-    Call xParameterList.AddVarchar(Session.SessionID,20)	 'SESSIONIDcVarchar(20)
-    Call xParameterList.AddVarchar(apstrWorkCreateDate,19)	 'ì¬“ú•tcVarchar(19)
-    Call xParameterList.AddVarchar(apstrServerName,20)	     'ƒT[ƒo[–¼cVarchar(20)
+    Call xParameterList.AddVarchar(Session.SessionID,20)	 'SESSIONIDâ€¦Varchar(20)
+    Call xParameterList.AddVarchar(apstrWorkCreateDate,19)	 'ä½œæˆæ—¥ä»˜â€¦Varchar(19)
+    Call xParameterList.AddVarchar(apstrServerName,20)	     'ã‚µãƒ¼ãƒãƒ¼åâ€¦Varchar(20)
 
-    xSql = xSql & " GROUP BY [Šé‹ÆCD] "
-    xSql = xSql & " ,[“X•ÜCD] "
-    xSql = xSql & " ,[•”–åCD] "
-    xSql = xSql & " ,[Žd“üæCD] "
-    xSql = xSql & " ,[‰c‹ÆŠCD] "
-    xSql = xSql & " ,[¸ŽZŽd“ü“ú] "
-    xSql = xSql & " ,[”­’“ú] "
-    xSql = xSql & " ,[Žd“ü“ú] "
-    xSql = xSql & " ,[“`•[”Ô†] "
-    xSql = xSql & " ORDER BY [Šé‹ÆCD] "
-    xSql = xSql & " ,[“X•ÜCD] "
-    xSql = xSql & " ,[•”–åCD] "
-    xSql = xSql & " ,[Žd“üæCD] "
-    xSql = xSql & " ,[‰c‹ÆŠCD] "
-    xSql = xSql & " ,[¸ŽZŽd“ü“ú] "
-    xSql = xSql & " ,[”­’“ú] "
-    xSql = xSql & " ,[Žd“ü“ú] "
-    xSql = xSql & " ,[“`•[”Ô†] "
+    xSql = xSql & " GROUP BY [ä¼æ¥­CD] "
+    xSql = xSql & " ,[åº—èˆ—CD] "
+    xSql = xSql & " ,[éƒ¨é–€CD] "
+    xSql = xSql & " ,[ä»•å…¥å…ˆCD] "
+    xSql = xSql & " ,[å–¶æ¥­æ‰€CD] "
+    xSql = xSql & " ,[ç²¾ç®—ä»•å…¥æ—¥] "
+    xSql = xSql & " ,[ç™ºæ³¨æ—¥] "
+    xSql = xSql & " ,[ä»•å…¥æ—¥] "
+    xSql = xSql & " ,[ä¼ç¥¨ç•ªå·] "
+    xSql = xSql & " ORDER BY [ä¼æ¥­CD] "
+    xSql = xSql & " ,[åº—èˆ—CD] "
+    xSql = xSql & " ,[éƒ¨é–€CD] "
+    xSql = xSql & " ,[ä»•å…¥å…ˆCD] "
+    xSql = xSql & " ,[å–¶æ¥­æ‰€CD] "
+    xSql = xSql & " ,[ç²¾ç®—ä»•å…¥æ—¥] "
+    xSql = xSql & " ,[ç™ºæ³¨æ—¥] "
+    xSql = xSql & " ,[ä»•å…¥æ—¥] "
+    xSql = xSql & " ,[ä¼ç¥¨ç•ªå·] "
 
     Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afSelectWork_PageKey(default_vbsfunction.asp)")
     Select Case xDBResult.Code
@@ -1927,40 +1927,40 @@ End Function
 
 Function afUpdateWork_SetPageNum(ByVal vPageKeyInfo)
 '************************************************************************
-'*  ŠÖ”–¼      : Function afUpdateWork_SetPageNum
-'*  ‹@”\ŠT—v    : ƒy[ƒW”‚ðƒZƒbƒg
-'*  ˆø”        : ByVal vPageKeyInfo ‰üƒy[ƒWƒL[î•ñ
-'*  –ß‚è’l      : True:³íŽžAFalse:ˆÙíŽž
-'*  ”õl        :
-'*  XV—š—ð    : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
+'*  é–¢æ•°å      : Function afUpdateWork_SetPageNum
+'*  æ©Ÿèƒ½æ¦‚è¦    : ãƒšãƒ¼ã‚¸æ•°ã‚’ã‚»ãƒƒãƒˆ
+'*  å¼•æ•°        : ByVal vPageKeyInfo æ”¹ãƒšãƒ¼ã‚¸ã‚­ãƒ¼æƒ…å ±
+'*  æˆ»ã‚Šå€¤      : True:æ­£å¸¸æ™‚ã€False:ç•°å¸¸æ™‚
+'*  å‚™è€ƒ        :
+'*  æ›´æ–°å±¥æ­´    : Rev 20.4.16  No.90 ã€å¤–é£Ÿä¼æ¥­å´ã€‘ç´å“æ˜Žç´°æ›¸ã®4ä¼ç¥¨å‡ºåŠ›ï¼ˆs-1036ï¼‰ by å»£ç€¬
 '************************************************************************
     afUpdateWork_SetPageNum = False
 
-    Const X_CON_KIGYO_CD          = 0     'Šé‹ÆCD
-    Const X_CON_TENPO_CD          = 1     '“X•ÜCD
-    Const X_CON_BUMON_CD          = 2     '•”–åCD
-    Const X_CON_SHIIRESAKI_CD     = 3     'Žd“üæCD
-    Const X_CON_EIGYOSYO_CD       = 4     '‰c‹ÆŠCD
-    Const X_CON_SEISAN            = 5     '¸ŽZŽd“ü“ú
-    Const X_CON_HACCHUBI          = 6     '”­’“ú
-    Const X_CON_SHIIREBI          = 7     'Žd“ü“ú
-    Const X_CON_DENPYO_NUM        = 8     '“`•[”Ô†
+    Const X_CON_KIGYO_CD          = 0     'ä¼æ¥­CD
+    Const X_CON_TENPO_CD          = 1     'åº—èˆ—CD
+    Const X_CON_BUMON_CD          = 2     'éƒ¨é–€CD
+    Const X_CON_SHIIRESAKI_CD     = 3     'ä»•å…¥å…ˆCD
+    Const X_CON_EIGYOSYO_CD       = 4     'å–¶æ¥­æ‰€CD
+    Const X_CON_SEISAN            = 5     'ç²¾ç®—ä»•å…¥æ—¥
+    Const X_CON_HACCHUBI          = 6     'ç™ºæ³¨æ—¥
+    Const X_CON_SHIIREBI          = 7     'ä»•å…¥æ—¥
+    Const X_CON_DENPYO_NUM        = 8     'ä¼ç¥¨ç•ªå·
 
     Dim xSql
     Dim xParameterList
     Dim xDBResult
     Dim xIdx
     Dim xPage
-    Dim xTmpKey         '‘O‰ñ‰üƒy[ƒWƒL[
-    Dim xDenpyoCnt      '1ƒy[ƒW‚Ì“`•[”(4‚Ü‚Å)
-    Dim xIdx_KeyArr     '‰üƒy[ƒWƒL[ƒ`ƒFƒbƒN—p
+    Dim xTmpKey         'å‰å›žæ”¹ãƒšãƒ¼ã‚¸ã‚­ãƒ¼
+    Dim xDenpyoCnt      '1ãƒšãƒ¼ã‚¸ã®ä¼ç¥¨æ•°(4ã¾ã§)
+    Dim xIdx_KeyArr     'æ”¹ãƒšãƒ¼ã‚¸ã‚­ãƒ¼ãƒã‚§ãƒƒã‚¯ç”¨
 
     xPage = 1
     xTmpKey = vPageKeyInfo(0)
     xDenpyoCnt = 0
 
     For xIdx = 0 To Ubound(vPageKeyInfo)
-        '‰üƒy[ƒWƒL[‚ª•Ï‚í‚Á‚½ê‡A‰üƒy[ƒW
+        'æ”¹ãƒšãƒ¼ã‚¸ã‚­ãƒ¼ãŒå¤‰ã‚ã£ãŸå ´åˆã€æ”¹ãƒšãƒ¼ã‚¸
         For xIdx_KeyArr = X_CON_KIGYO_CD To X_CON_SHIIREBI
             If xTmpKey(xIdx_KeyArr) <> vPageKeyInfo(xIdx,xIdx_KeyArr) Then
                 xPage = xPage + 1
@@ -1969,7 +1969,7 @@ Function afUpdateWork_SetPageNum(ByVal vPageKeyInfo)
             End If
         Next
 
-        '“`•[”‚ª4‚ð’´‚¦‚Ä‚¢‚éê‡‰üƒy[ƒW
+        'ä¼ç¥¨æ•°ãŒ4ã‚’è¶…ãˆã¦ã„ã‚‹å ´åˆæ”¹ãƒšãƒ¼ã‚¸
         xDenpyoCnt = xDenpyoCnt + 1
         If xDenpyoCnt > 4 Then
                 xPage = xPage + 1
@@ -1977,37 +1977,37 @@ Function afUpdateWork_SetPageNum(ByVal vPageKeyInfo)
         End If
 
         Set xParameterList = New ParameterList
-        'SQL•¶
+        'SQLæ–‡
         xSql = ""
-        xSql = xSql & "UPDATE [SVS_”[•i–¾×‘4“`•[k] "
-        xSql = xSql & " SET Íß°¼Þ” = ? "
+        xSql = xSql & "UPDATE [SVS_ç´å“æ˜Žç´°æ›¸4ä¼ç¥¨k] "
+        xSql = xSql & " SET ï¾ï¾Ÿï½°ï½¼ï¾žæ•° = ? "
         xSql = xSql & " WHERE [SESSIONID] = ?"
-        xSql = xSql & " AND [ì¬“úŽž] = ?"
-        xSql = xSql & " AND [ƒT[ƒo[–¼] = ?"
-        xSql = xSql & " AND [Šé‹ÆCD] = ? "
-        xSql = xSql & " AND [“X•ÜCD] = ? "
-        xSql = xSql & " AND [•”–åCD] = ? "
-        xSql = xSql & " AND [Žd“üæCD] = ? "
-        xSql = xSql & " AND [‰c‹ÆŠCD] = ? "
-        xSql = xSql & " AND [¸ŽZŽd“ü“ú] = ? "
-        xSql = xSql & " AND [”­’“ú] = ? "
-        xSql = xSql & " AND [Žd“ü“ú] = ? "
-        xSql = xSql & " AND [“`•[”Ô†] = ? "
-        Call xParameterList.AddNumeric(xPage, 4, 0)                 'Íß°¼Þ”, numeric(4, 0)
+        xSql = xSql & " AND [ä½œæˆæ—¥æ™‚] = ?"
+        xSql = xSql & " AND [ã‚µãƒ¼ãƒãƒ¼å] = ?"
+        xSql = xSql & " AND [ä¼æ¥­CD] = ? "
+        xSql = xSql & " AND [åº—èˆ—CD] = ? "
+        xSql = xSql & " AND [éƒ¨é–€CD] = ? "
+        xSql = xSql & " AND [ä»•å…¥å…ˆCD] = ? "
+        xSql = xSql & " AND [å–¶æ¥­æ‰€CD] = ? "
+        xSql = xSql & " AND [ç²¾ç®—ä»•å…¥æ—¥] = ? "
+        xSql = xSql & " AND [ç™ºæ³¨æ—¥] = ? "
+        xSql = xSql & " AND [ä»•å…¥æ—¥] = ? "
+        xSql = xSql & " AND [ä¼ç¥¨ç•ªå·] = ? "
+        Call xParameterList.AddNumeric(xPage, 4, 0)                 'ï¾ï¾Ÿï½°ï½¼ï¾žæ•°, numeric(4, 0)
         Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
-        Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ì¬“úŽž, varchar(19)
-        Call xParameterList.AddVarchar(apstrServerName, 20)         'ƒT[ƒo[–¼, varchar(20)
-        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_KIGYO_CD), 8, 0)        'Šé‹ÆCD, numeric(8, 0)
-        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_TENPO_CD), 4, 0)        '“X•ÜCD, numeric(4, 0)
-        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_BUMON_CD), 4, 0)        '•”–åCD, numeric(4, 0)
-        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_SHIIRESAKI_CD), 8, 0)   'Žd“üæCD, numeric(8, 0)
-        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_EIGYOSYO_CD), 3, 0)     '‰c‹ÆŠCD, numeric(3, 0)
-        Call xParameterList.AddVarchar(vPageKeyInfo(xIdx, X_CON_SEISAN), 10)            '¸ŽZŽd“ü“ú, varchar(10)
-        Call xParameterList.AddVarchar(vPageKeyInfo(xIdx, X_CON_HACCHUBI), 10)          '”­’“ú, varchar(10)
-        Call xParameterList.AddVarchar(vPageKeyInfo(xIdx, X_CON_SHIIREBI), 10)          'Žd“ü“ú, varchar(10)
-        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_DENPYO_NUM), 8, 0)      '“`•[”Ô†, numeric(8, 0)
+        Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ä½œæˆæ—¥æ™‚, varchar(19)
+        Call xParameterList.AddVarchar(apstrServerName, 20)         'ã‚µãƒ¼ãƒãƒ¼å, varchar(20)
+        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_KIGYO_CD), 8, 0)        'ä¼æ¥­CD, numeric(8, 0)
+        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_TENPO_CD), 4, 0)        'åº—èˆ—CD, numeric(4, 0)
+        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_BUMON_CD), 4, 0)        'éƒ¨é–€CD, numeric(4, 0)
+        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_SHIIRESAKI_CD), 8, 0)   'ä»•å…¥å…ˆCD, numeric(8, 0)
+        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_EIGYOSYO_CD), 3, 0)     'å–¶æ¥­æ‰€CD, numeric(3, 0)
+        Call xParameterList.AddVarchar(vPageKeyInfo(xIdx, X_CON_SEISAN), 10)            'ç²¾ç®—ä»•å…¥æ—¥, varchar(10)
+        Call xParameterList.AddVarchar(vPageKeyInfo(xIdx, X_CON_HACCHUBI), 10)          'ç™ºæ³¨æ—¥, varchar(10)
+        Call xParameterList.AddVarchar(vPageKeyInfo(xIdx, X_CON_SHIIREBI), 10)          'ä»•å…¥æ—¥, varchar(10)
+        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_DENPYO_NUM), 8, 0)      'ä¼ç¥¨ç•ªå·, numeric(8, 0)
 
-        'UPDATEŽÀs
+        'UPDATEå®Ÿè¡Œ
         Set xDBResult = cfExecuteSql(xSql, xParameterList, "afUpdateWork_SetPageNum(default_vbsfunction.asp)")
         Select Case xDBResult.Code
         Case SQL_SUCCESS
@@ -2031,12 +2031,12 @@ End Function
 
 Function afInsertWork_AheadData()
 '************************************************************************
-'*  ŠÖ”–¼      : Function afInsertWork_AheadData
-'*  ‹@”\ŠT—v    : T‚¦—pƒf[ƒ^‚ð“o˜^
-'*  ˆø”        : –³‚µ
-'*  –ß‚è’l      : True:³íŽžAFalse:ˆÙíŽž
-'*  ”õl        :
-'*  XV—š—ð    : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
+'*  é–¢æ•°å      : Function afInsertWork_AheadData
+'*  æ©Ÿèƒ½æ¦‚è¦    : æŽ§ãˆç”¨ãƒ‡ãƒ¼ã‚¿ã‚’ç™»éŒ²
+'*  å¼•æ•°        : ç„¡ã—
+'*  æˆ»ã‚Šå€¤      : True:æ­£å¸¸æ™‚ã€False:ç•°å¸¸æ™‚
+'*  å‚™è€ƒ        :
+'*  æ›´æ–°å±¥æ­´    : Rev 20.4.16  No.90 ã€å¤–é£Ÿä¼æ¥­å´ã€‘ç´å“æ˜Žç´°æ›¸ã®4ä¼ç¥¨å‡ºåŠ›ï¼ˆs-1036ï¼‰ by å»£ç€¬
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -2045,172 +2045,172 @@ Function afInsertWork_AheadData()
     afInsertWork_AheadData = False
 
     Set xParameterList = New ParameterList
-    'SQL•¶
+    'SQLæ–‡
     xSql = ""
-    xSql = xSql & "INSERT INTO [SVS_”[•i–¾×‘4“`•[k] "
+    xSql = xSql & "INSERT INTO [SVS_ç´å“æ˜Žç´°æ›¸4ä¼ç¥¨k] "
     xSql = xSql & "([SESSIONID]"
-    xSql = xSql & ",[ì¬“úŽž]"
-    xSql = xSql & ",[ƒT[ƒo[–¼]"
-    xSql = xSql & ",[Šé‹ÆCD]"
-    xSql = xSql & ",[Šé‹Æ–¼]"
-    xSql = xSql & ",[“X•ÜCD]"
-    xSql = xSql & ",[“X•Ü–¼]"
-    xSql = xSql & ",[•”–åCD]"
-    xSql = xSql & ",[•”–å–¼]"
-    xSql = xSql & ",[•\Ž¦Ì×¸Þ]"
-    xSql = xSql & ",[TÌ×¸Þ]"
-    xSql = xSql & ",[Íß°¼Þ”]"
-    xSql = xSql & ",[“`•[”Ô†]"
-    xSql = xSql & ",[“`•[‹æ•ª]"
-    xSql = xSql & ",[“`•[•â‘«]"
-    xSql = xSql & ",[Žd“üæCD]"
-    xSql = xSql & ",[Žd“üæ–¼]"
-    xSql = xSql & ",[‰c‹ÆŠCD]"
-    xSql = xSql & ",[‰c‹ÆŠ–¼]"
-    xSql = xSql & ",[‰È–ÚCD]"
-    xSql = xSql & ",[‰È–Ú–¼Ì]"
-    xSql = xSql & ",[¸ŽZŽd“ü“ú]"
-    xSql = xSql & ",[”­’“ú]"
-    xSql = xSql & ",[Žd“ü“ú]"
-    xSql = xSql & ",[s”Ô†]"
-    xSql = xSql & ",[Šé‹ÆHÞCD]"
-    xSql = xSql & ",[Šé‹ÆHÞ–¼]"
-    xSql = xSql & ",[‹ÆŽÒHÞCD]"
-    xSql = xSql & ",[‹ÆŽÒHÞ–¼]"
-    xSql = xSql & ",[‹KŠi]"
-    xSql = xSql & ",[“ü”]"
-    xSql = xSql & ",[”­’”—Ê]"
-    xSql = xSql & ",[”­’’PˆÊ]"
-    xSql = xSql & ",[’PˆÊ]"
-    xSql = xSql & ",[o‰×”]"
-    xSql = xSql & ",[“X•Ü’P‰¿]"
-    xSql = xSql & ",[“X•Ü‹àŠz]"
-    xSql = xSql & ",[“`•[”­s‹æ•ª]"
-    xSql = xSql & ",[Åo—Í‹æ•ª]"
-    xSql = xSql & ",[‡Œv‹àŠz]"
-    xSql = xSql & ",[‘I‘ðÌ×¸Þ]"
-    xSql = xSql & ",[‰‰ñ“o˜^Ì×¸Þ]"
-    xSql = xSql & ",[Å—¦]"
-    xSql = xSql & ",[o‰×–¾×”õl]"
-    xSql = xSql & ",[’P‰¿ƒ‰ƒxƒ‹] "
-    xSql = xSql & ",[“KŠi¿‹‘”­sŽ–‹ÆŽÒ”Ô†] "
-    xSql = xSql & ",[•Ô•iŒ³”NŒŽ] "
-    xSql = xSql & ",[“KŠi¿‹‘_Šm”FƒƒbƒZ[ƒW] "
-    xSql = xSql & ",[‹ŒÅ—¦Ì×¸Þ] "
-    xSql = xSql & ",[ƒ‰ƒxƒ‹—p_Å—¦1]"
-    xSql = xSql & ",[Á”ïÅ_Å—¦1]"
-    xSql = xSql & ",[‡Œv‹àŠz_Å—¦1]"
-    xSql = xSql & ",[ƒ‰ƒxƒ‹—p_Å—¦2]"
-    xSql = xSql & ",[Á”ïÅ_Å—¦2]"
-    xSql = xSql & ",[‡Œv‹àŠz_Å—¦2]"
-    xSql = xSql & ",[‡Œv—“_Å”²‡Œv] "
-    xSql = xSql & ",[‡Œv—“_Á”ïÅ] "
-    xSql = xSql & ",[‡Œv—“_Åž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_‹ŒÅ—¦_Å”²‡Œv] "
-    xSql = xSql & ",[‡Œv—“_‹ŒÅ—¦_Á”ïÅ] "
-    xSql = xSql & ",[‡Œv—“_‹ŒÅ—¦_Åž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_‹ŒÅ—¦_“àÅž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_Å—¦’l] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_Å”²‡Œv] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_Á”ïÅ] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_Åž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_“àÅž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_Å—¦’l] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_Å”²‡Œv] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_Á”ïÅ] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_Åž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_“àÅž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_”ñ‰ÛÅ‡Œv] "
-    xSql = xSql & ",[Á”ïÅŒvŽZ•û–@‹æ•ª] "
-    xSql = xSql & ",[Á”ïÅŒvŽZ•û–@Ø‘Ö“ú] "
+    xSql = xSql & ",[ä½œæˆæ—¥æ™‚]"
+    xSql = xSql & ",[ã‚µãƒ¼ãƒãƒ¼å]"
+    xSql = xSql & ",[ä¼æ¥­CD]"
+    xSql = xSql & ",[ä¼æ¥­å]"
+    xSql = xSql & ",[åº—èˆ—CD]"
+    xSql = xSql & ",[åº—èˆ—å]"
+    xSql = xSql & ",[éƒ¨é–€CD]"
+    xSql = xSql & ",[éƒ¨é–€å]"
+    xSql = xSql & ",[è¡¨ç¤ºï¾Œï¾—ï½¸ï¾ž]"
+    xSql = xSql & ",[æŽ§ï¾Œï¾—ï½¸ï¾ž]"
+    xSql = xSql & ",[ï¾ï¾Ÿï½°ï½¼ï¾žæ•°]"
+    xSql = xSql & ",[ä¼ç¥¨ç•ªå·]"
+    xSql = xSql & ",[ä¼ç¥¨åŒºåˆ†]"
+    xSql = xSql & ",[ä¼ç¥¨è£œè¶³]"
+    xSql = xSql & ",[ä»•å…¥å…ˆCD]"
+    xSql = xSql & ",[ä»•å…¥å…ˆå]"
+    xSql = xSql & ",[å–¶æ¥­æ‰€CD]"
+    xSql = xSql & ",[å–¶æ¥­æ‰€å]"
+    xSql = xSql & ",[ç§‘ç›®CD]"
+    xSql = xSql & ",[ç§‘ç›®åç§°]"
+    xSql = xSql & ",[ç²¾ç®—ä»•å…¥æ—¥]"
+    xSql = xSql & ",[ç™ºæ³¨æ—¥]"
+    xSql = xSql & ",[ä»•å…¥æ—¥]"
+    xSql = xSql & ",[è¡Œç•ªå·]"
+    xSql = xSql & ",[ä¼æ¥­é£ŸæCD]"
+    xSql = xSql & ",[ä¼æ¥­é£Ÿæå]"
+    xSql = xSql & ",[æ¥­è€…é£ŸæCD]"
+    xSql = xSql & ",[æ¥­è€…é£Ÿæå]"
+    xSql = xSql & ",[è¦æ ¼]"
+    xSql = xSql & ",[å…¥æ•°]"
+    xSql = xSql & ",[ç™ºæ³¨æ•°é‡]"
+    xSql = xSql & ",[ç™ºæ³¨å˜ä½]"
+    xSql = xSql & ",[å˜ä½]"
+    xSql = xSql & ",[å‡ºè·æ•°]"
+    xSql = xSql & ",[åº—èˆ—å˜ä¾¡]"
+    xSql = xSql & ",[åº—èˆ—é‡‘é¡]"
+    xSql = xSql & ",[ä¼ç¥¨ç™ºè¡ŒåŒºåˆ†]"
+    xSql = xSql & ",[ç¨Žå‡ºåŠ›åŒºåˆ†]"
+    xSql = xSql & ",[åˆè¨ˆé‡‘é¡]"
+    xSql = xSql & ",[é¸æŠžï¾Œï¾—ï½¸ï¾ž]"
+    xSql = xSql & ",[åˆå›žç™»éŒ²ï¾Œï¾—ï½¸ï¾ž]"
+    xSql = xSql & ",[ç¨ŽçŽ‡]"
+    xSql = xSql & ",[å‡ºè·æ˜Žç´°å‚™è€ƒ]"
+    xSql = xSql & ",[å˜ä¾¡ãƒ©ãƒ™ãƒ«] "
+    xSql = xSql & ",[é©æ ¼è«‹æ±‚æ›¸ç™ºè¡Œäº‹æ¥­è€…ç•ªå·] "
+    xSql = xSql & ",[è¿”å“å…ƒå¹´æœˆ] "
+    xSql = xSql & ",[é©æ ¼è«‹æ±‚æ›¸_ç¢ºèªãƒ¡ãƒƒã‚»ãƒ¼ã‚¸] "
+    xSql = xSql & ",[æ—§ç¨ŽçŽ‡ï¾Œï¾—ï½¸ï¾ž] "
+    xSql = xSql & ",[ãƒ©ãƒ™ãƒ«ç”¨_ç¨ŽçŽ‡1]"
+    xSql = xSql & ",[æ¶ˆè²»ç¨Ž_ç¨ŽçŽ‡1]"
+    xSql = xSql & ",[åˆè¨ˆé‡‘é¡_ç¨ŽçŽ‡1]"
+    xSql = xSql & ",[ãƒ©ãƒ™ãƒ«ç”¨_ç¨ŽçŽ‡2]"
+    xSql = xSql & ",[æ¶ˆè²»ç¨Ž_ç¨ŽçŽ‡2]"
+    xSql = xSql & ",[åˆè¨ˆé‡‘é¡_ç¨ŽçŽ‡2]"
+    xSql = xSql & ",[åˆè¨ˆæ¬„_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_éžèª²ç¨Žåˆè¨ˆ] "
+    xSql = xSql & ",[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åŒºåˆ†] "
+    xSql = xSql & ",[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åˆ‡æ›¿æ—¥] "
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
     xSql = xSql & " [SESSIONID]"
-    xSql = xSql & ",[ì¬“úŽž]"
-    xSql = xSql & ",[ƒT[ƒo[–¼]"
-    xSql = xSql & ",[Šé‹ÆCD]"
-    xSql = xSql & ",[Šé‹Æ–¼]"
-    xSql = xSql & ",[“X•ÜCD]"
-    xSql = xSql & ",[“X•Ü–¼]"
-    xSql = xSql & ",[•”–åCD]"
-    xSql = xSql & ",[•”–å–¼]"
-    xSql = xSql & ",[•\Ž¦Ì×¸Þ]"
-    xSql = xSql & ",1"  'TÌ×¸Þ
-    xSql = xSql & ",[Íß°¼Þ”] + 1"
-    xSql = xSql & ",[“`•[”Ô†]"
-    xSql = xSql & ",[“`•[‹æ•ª]"
-    xSql = xSql & ",[“`•[•â‘«]"
-    xSql = xSql & ",[Žd“üæCD]"
-    xSql = xSql & ",[Žd“üæ–¼]"
-    xSql = xSql & ",[‰c‹ÆŠCD]"
-    xSql = xSql & ",[‰c‹ÆŠ–¼]"
-    xSql = xSql & ",[‰È–ÚCD]"
-    xSql = xSql & ",[‰È–Ú–¼Ì]"
-    xSql = xSql & ",[¸ŽZŽd“ü“ú]"
-    xSql = xSql & ",[”­’“ú]"
-    xSql = xSql & ",[Žd“ü“ú]"
-    xSql = xSql & ",[s”Ô†]"
-    xSql = xSql & ",[Šé‹ÆHÞCD]"
-    xSql = xSql & ",[Šé‹ÆHÞ–¼]"
-    xSql = xSql & ",[‹ÆŽÒHÞCD]"
-    xSql = xSql & ",[‹ÆŽÒHÞ–¼]"
-    xSql = xSql & ",[‹KŠi]"
-    xSql = xSql & ",[“ü”]"
-    xSql = xSql & ",[”­’”—Ê]"
-    xSql = xSql & ",[”­’’PˆÊ]"
-    xSql = xSql & ",[’PˆÊ]"
-    xSql = xSql & ",[o‰×”]"
-    xSql = xSql & ",[“X•Ü’P‰¿]"
-    xSql = xSql & ",[“X•Ü‹àŠz]"
-    xSql = xSql & ",[“`•[”­s‹æ•ª]"
-    xSql = xSql & ",[Åo—Í‹æ•ª]"
-    xSql = xSql & ",[‡Œv‹àŠz]"
-    xSql = xSql & ",1"      '‘I‘ðÌ×¸Þ
-    xSql = xSql & ",0"      '‰‰ñ“o˜^Ì×¸Þ
-    xSql = xSql & ",[Å—¦]"
-    xSql = xSql & ",[o‰×–¾×”õl]"
-    xSql = xSql & ",[’P‰¿ƒ‰ƒxƒ‹] "
-    xSql = xSql & ",[“KŠi¿‹‘”­sŽ–‹ÆŽÒ”Ô†] "
-    xSql = xSql & ",[•Ô•iŒ³”NŒŽ] "
-    xSql = xSql & ",[“KŠi¿‹‘_Šm”FƒƒbƒZ[ƒW] "
-    xSql = xSql & ",[‹ŒÅ—¦Ì×¸Þ] "
-    xSql = xSql & ",[ƒ‰ƒxƒ‹—p_Å—¦1]"
-    xSql = xSql & ",[Á”ïÅ_Å—¦1]"
-    xSql = xSql & ",[‡Œv‹àŠz_Å—¦1]"
-    xSql = xSql & ",[ƒ‰ƒxƒ‹—p_Å—¦2]"
-    xSql = xSql & ",[Á”ïÅ_Å—¦2]"
-    xSql = xSql & ",[‡Œv‹àŠz_Å—¦2]"
-    xSql = xSql & ",[‡Œv—“_Å”²‡Œv] "
-    xSql = xSql & ",[‡Œv—“_Á”ïÅ] "
-    xSql = xSql & ",[‡Œv—“_Åž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_‹ŒÅ—¦_Å”²‡Œv] "
-    xSql = xSql & ",[‡Œv—“_‹ŒÅ—¦_Á”ïÅ] "
-    xSql = xSql & ",[‡Œv—“_‹ŒÅ—¦_Åž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_‹ŒÅ—¦_“àÅž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_Å—¦’l] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_Å”²‡Œv] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_Á”ïÅ] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_Åž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_ŒyŒ¸Å—¦_“àÅž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_Å—¦’l] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_Å”²‡Œv] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_Á”ïÅ] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_Åž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_•W€Å—¦_“àÅž‡Œv] "
-    xSql = xSql & ",[‡Œv—“_”ñ‰ÛÅ‡Œv] "
-    xSql = xSql & ",[Á”ïÅŒvŽZ•û–@‹æ•ª] "
-    xSql = xSql & ",[Á”ïÅŒvŽZ•û–@Ø‘Ö“ú] "
-    xSql = xSql & "FROM [SVS_”[•i–¾×‘4“`•[k] WITH(NOLOCK)"
+    xSql = xSql & ",[ä½œæˆæ—¥æ™‚]"
+    xSql = xSql & ",[ã‚µãƒ¼ãƒãƒ¼å]"
+    xSql = xSql & ",[ä¼æ¥­CD]"
+    xSql = xSql & ",[ä¼æ¥­å]"
+    xSql = xSql & ",[åº—èˆ—CD]"
+    xSql = xSql & ",[åº—èˆ—å]"
+    xSql = xSql & ",[éƒ¨é–€CD]"
+    xSql = xSql & ",[éƒ¨é–€å]"
+    xSql = xSql & ",[è¡¨ç¤ºï¾Œï¾—ï½¸ï¾ž]"
+    xSql = xSql & ",1"  'æŽ§ï¾Œï¾—ï½¸ï¾ž
+    xSql = xSql & ",[ï¾ï¾Ÿï½°ï½¼ï¾žæ•°] + 1"
+    xSql = xSql & ",[ä¼ç¥¨ç•ªå·]"
+    xSql = xSql & ",[ä¼ç¥¨åŒºåˆ†]"
+    xSql = xSql & ",[ä¼ç¥¨è£œè¶³]"
+    xSql = xSql & ",[ä»•å…¥å…ˆCD]"
+    xSql = xSql & ",[ä»•å…¥å…ˆå]"
+    xSql = xSql & ",[å–¶æ¥­æ‰€CD]"
+    xSql = xSql & ",[å–¶æ¥­æ‰€å]"
+    xSql = xSql & ",[ç§‘ç›®CD]"
+    xSql = xSql & ",[ç§‘ç›®åç§°]"
+    xSql = xSql & ",[ç²¾ç®—ä»•å…¥æ—¥]"
+    xSql = xSql & ",[ç™ºæ³¨æ—¥]"
+    xSql = xSql & ",[ä»•å…¥æ—¥]"
+    xSql = xSql & ",[è¡Œç•ªå·]"
+    xSql = xSql & ",[ä¼æ¥­é£ŸæCD]"
+    xSql = xSql & ",[ä¼æ¥­é£Ÿæå]"
+    xSql = xSql & ",[æ¥­è€…é£ŸæCD]"
+    xSql = xSql & ",[æ¥­è€…é£Ÿæå]"
+    xSql = xSql & ",[è¦æ ¼]"
+    xSql = xSql & ",[å…¥æ•°]"
+    xSql = xSql & ",[ç™ºæ³¨æ•°é‡]"
+    xSql = xSql & ",[ç™ºæ³¨å˜ä½]"
+    xSql = xSql & ",[å˜ä½]"
+    xSql = xSql & ",[å‡ºè·æ•°]"
+    xSql = xSql & ",[åº—èˆ—å˜ä¾¡]"
+    xSql = xSql & ",[åº—èˆ—é‡‘é¡]"
+    xSql = xSql & ",[ä¼ç¥¨ç™ºè¡ŒåŒºåˆ†]"
+    xSql = xSql & ",[ç¨Žå‡ºåŠ›åŒºåˆ†]"
+    xSql = xSql & ",[åˆè¨ˆé‡‘é¡]"
+    xSql = xSql & ",1"      'é¸æŠžï¾Œï¾—ï½¸ï¾ž
+    xSql = xSql & ",0"      'åˆå›žç™»éŒ²ï¾Œï¾—ï½¸ï¾ž
+    xSql = xSql & ",[ç¨ŽçŽ‡]"
+    xSql = xSql & ",[å‡ºè·æ˜Žç´°å‚™è€ƒ]"
+    xSql = xSql & ",[å˜ä¾¡ãƒ©ãƒ™ãƒ«] "
+    xSql = xSql & ",[é©æ ¼è«‹æ±‚æ›¸ç™ºè¡Œäº‹æ¥­è€…ç•ªå·] "
+    xSql = xSql & ",[è¿”å“å…ƒå¹´æœˆ] "
+    xSql = xSql & ",[é©æ ¼è«‹æ±‚æ›¸_ç¢ºèªãƒ¡ãƒƒã‚»ãƒ¼ã‚¸] "
+    xSql = xSql & ",[æ—§ç¨ŽçŽ‡ï¾Œï¾—ï½¸ï¾ž] "
+    xSql = xSql & ",[ãƒ©ãƒ™ãƒ«ç”¨_ç¨ŽçŽ‡1]"
+    xSql = xSql & ",[æ¶ˆè²»ç¨Ž_ç¨ŽçŽ‡1]"
+    xSql = xSql & ",[åˆè¨ˆé‡‘é¡_ç¨ŽçŽ‡1]"
+    xSql = xSql & ",[ãƒ©ãƒ™ãƒ«ç”¨_ç¨ŽçŽ‡2]"
+    xSql = xSql & ",[æ¶ˆè²»ç¨Ž_ç¨ŽçŽ‡2]"
+    xSql = xSql & ",[åˆè¨ˆé‡‘é¡_ç¨ŽçŽ‡2]"
+    xSql = xSql & ",[åˆè¨ˆæ¬„_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ] "
+    xSql = xSql & ",[åˆè¨ˆæ¬„_éžèª²ç¨Žåˆè¨ˆ] "
+    xSql = xSql & ",[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åŒºåˆ†] "
+    xSql = xSql & ",[æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åˆ‡æ›¿æ—¥] "
+    xSql = xSql & "FROM [SVS_ç´å“æ˜Žç´°æ›¸4ä¼ç¥¨k] WITH(NOLOCK)"
     xSql = xSql & "WHERE [SESSIONID] = ?"
-    xSql = xSql & "AND [ì¬“úŽž] = ?"
-    xSql = xSql & "AND [ƒT[ƒo[–¼] = ?"
-    xSql = xSql & "AND [‘I‘ðÌ×¸Þ] = 1"
+    xSql = xSql & "AND [ä½œæˆæ—¥æ™‚] = ?"
+    xSql = xSql & "AND [ã‚µãƒ¼ãƒãƒ¼å] = ?"
+    xSql = xSql & "AND [é¸æŠžï¾Œï¾—ï½¸ï¾ž] = 1"
 
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
-    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ì¬“úŽž, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)         'ƒT[ƒo[–¼, varchar(20)
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ä½œæˆæ—¥æ™‚, varchar(19)
+    Call xParameterList.AddVarchar(apstrServerName, 20)         'ã‚µãƒ¼ãƒãƒ¼å, varchar(20)
 
-    'INSERTŽÀs
+    'INSERTå®Ÿè¡Œ
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_AheadData(default_vbsfunction.asp)")
     Select Case xDBResult.Code
     Case SQL_SUCCESS
@@ -2235,12 +2235,12 @@ End Function
 
 Function afUpdateWork_AheadData()
 '************************************************************************
-'*  ŠÖ”–¼      : Function afUpdateWork_AheadData
-'*  ‹@”\ŠT—v    : TÌ×¸Þ‚ð1(T‚¦)‚ÅXV
-'*  ˆø”        : –³‚µ
-'*  –ß‚è’l      : True:³íŽžAFalse:ˆÙíŽž
-'*  ”õl        :
-'*  XV—š—ð    : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
+'*  é–¢æ•°å      : Function afUpdateWork_AheadData
+'*  æ©Ÿèƒ½æ¦‚è¦    : æŽ§ï¾Œï¾—ï½¸ï¾žã‚’1(æŽ§ãˆ)ã§æ›´æ–°
+'*  å¼•æ•°        : ç„¡ã—
+'*  æˆ»ã‚Šå€¤      : True:æ­£å¸¸æ™‚ã€False:ç•°å¸¸æ™‚
+'*  å‚™è€ƒ        :
+'*  æ›´æ–°å±¥æ­´    : Rev 20.4.16  No.90 ã€å¤–é£Ÿä¼æ¥­å´ã€‘ç´å“æ˜Žç´°æ›¸ã®4ä¼ç¥¨å‡ºåŠ›ï¼ˆs-1036ï¼‰ by å»£ç€¬
 '************************************************************************
     afUpdateWork_AheadData = False
 
@@ -2249,18 +2249,18 @@ Function afUpdateWork_AheadData()
     Dim xDBResult
 
     Set xParameterList = New ParameterList
-    'SQL•¶
+    'SQLæ–‡
     xSql = ""
-    xSql = xSql & "UPDATE [SVS_”[•i–¾×‘4“`•[k] "
-    xSql = xSql & " SET TÌ×¸Þ = 1 "
+    xSql = xSql & "UPDATE [SVS_ç´å“æ˜Žç´°æ›¸4ä¼ç¥¨k] "
+    xSql = xSql & " SET æŽ§ï¾Œï¾—ï½¸ï¾ž = 1 "
     xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [ì¬“úŽž] = ?"
-    xSql = xSql & " AND [ƒT[ƒo[–¼] = ?"
+    xSql = xSql & " AND [ä½œæˆæ—¥æ™‚] = ?"
+    xSql = xSql & " AND [ã‚µãƒ¼ãƒãƒ¼å] = ?"
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
-    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ì¬“úŽž, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)         'ƒT[ƒo[–¼, varchar(20)
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ä½œæˆæ—¥æ™‚, varchar(19)
+    Call xParameterList.AddVarchar(apstrServerName, 20)         'ã‚µãƒ¼ãƒãƒ¼å, varchar(20)
 
-    'UPDATEŽÀs
+    'UPDATEå®Ÿè¡Œ
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afUpdateWork_AheadData(default_vbsfunction.asp)")
     Select Case xDBResult.Code
     Case SQL_SUCCESS
@@ -2283,12 +2283,12 @@ End Function
 
 Function afSelectDenpyoSumInfo(ByRef rSumInfo)
 '************************************************************************
-'*	ŠÖ”–¼		: Function afSelectDenpyoSumInfo
-'*	‹@”\ŠT—v	: “`•[•ÊÅŽí•Ê‡Œvî•ñ‚ÌŽæ“¾
-'*  ˆø”        : ByRef rSumInfo                   : “`•[•ÊÅŽí•Ê‡Œvî•ñ
-'*	–ß‚è’l		: True:¬Œ÷AFalse:Ž¸”s
-'*	”õl		: 
-'*  XV—š—ð@  : Rev 19.7.18  No.18_015 ŒyŒ¸Å—¦‘Î‰ž(s-57) - ‡BŽó”­’Fo—Í‹@”\ by —Í‹v
+'*	é–¢æ•°å		: Function afSelectDenpyoSumInfo
+'*	æ©Ÿèƒ½æ¦‚è¦	: ä¼ç¥¨åˆ¥ç¨Žç¨®åˆ¥åˆè¨ˆæƒ…å ±ã®å–å¾—
+'*  å¼•æ•°        : ByRef rSumInfo                   : ä¼ç¥¨åˆ¥ç¨Žç¨®åˆ¥åˆè¨ˆæƒ…å ±
+'*	æˆ»ã‚Šå€¤		: True:æˆåŠŸã€False:å¤±æ•—
+'*	å‚™è€ƒ		: 
+'*  æ›´æ–°å±¥æ­´ã€€  : Rev 19.7.18  No.18_015 è»½æ¸›ç¨ŽçŽ‡å¯¾å¿œ(s-57) - â‘¢å—ç™ºæ³¨ï¼šå‡ºåŠ›æ©Ÿèƒ½ by åŠ›ä¹…
 '************************************************************************
     Dim xSql
     Dim xParameterList    
@@ -2299,47 +2299,47 @@ Function afSelectDenpyoSumInfo(ByRef rSumInfo)
     Set xParameterList = New ParameterList
     
     xSql = xSql & " SELECT "
-    xSql = xSql & "   Šé‹ÆCD "
-    xSql = xSql & "   , “`•[”Ô† "
-    xSql = xSql & "   , Åo—Í‹æ•ª "
-    xSql = xSql & "   , SUM(“X•Ü“`•[‡Œv‹àŠz) AS ‡Œv‹àŠz "
-    xSql = xSql & "   , SUM(‡Œv—“_Å”²‡Œv) AS ‡Œv—“_Å”²‡Œv "
-    xSql = xSql & "   , SUM(‡Œv—“_Á”ïÅ) AS ‡Œv—“_Á”ïÅ "
-    xSql = xSql & "   , SUM(‡Œv—“_Åž‡Œv) AS ‡Œv—“_Åž‡Œv "
-    xSql = xSql & "   , SUM(‡Œv—“_‹ŒÅ—¦_Å”²‡Œv) AS ‡Œv—“_‹ŒÅ—¦_Å”²‡Œv "
-    xSql = xSql & "   , SUM(‡Œv—“_‹ŒÅ—¦_Á”ïÅ) AS ‡Œv—“_‹ŒÅ—¦_Á”ïÅ "
-    xSql = xSql & "   , SUM(‡Œv—“_‹ŒÅ—¦_Åž‡Œv) AS ‡Œv—“_‹ŒÅ—¦_Åž‡Œv "
-    xSql = xSql & "   , SUM(‡Œv—“_‹ŒÅ—¦_“àÅž‡Œv) AS ‡Œv—“_‹ŒÅ—¦_“àÅž‡Œv "
-    xSql = xSql & "   , SUM(‡Œv—“_ŒyŒ¸Å—¦_Å—¦’l) AS ‡Œv—“_ŒyŒ¸Å—¦_Å—¦’l "
-    xSql = xSql & "   , SUM(‡Œv—“_ŒyŒ¸Å—¦_Å”²‡Œv) AS ‡Œv—“_ŒyŒ¸Å—¦_Å”²‡Œv "
-    xSql = xSql & "   , SUM(‡Œv—“_ŒyŒ¸Å—¦_Á”ïÅ) AS ‡Œv—“_ŒyŒ¸Å—¦_Á”ïÅ "
-    xSql = xSql & "   , SUM(‡Œv—“_ŒyŒ¸Å—¦_Åž‡Œv) AS ‡Œv—“_ŒyŒ¸Å—¦_Åž‡Œv "
-    xSql = xSql & "   , SUM(‡Œv—“_ŒyŒ¸Å—¦_“àÅž‡Œv) AS ‡Œv—“_ŒyŒ¸—¦_“àÅž‡Œv "
-    xSql = xSql & "   , SUM(‡Œv—“_•W€Å—¦_Å—¦’l) AS ‡Œv—“_•W€Å—¦_Å—¦’l "
-    xSql = xSql & "   , SUM(‡Œv—“_•W€Å—¦_Å”²‡Œv) AS ‡Œv—“_•W€Å—¦_Å”²‡Œv "
-    xSql = xSql & "   , SUM(‡Œv—“_•W€Å—¦_Á”ïÅ) AS ‡Œv—“_•W€Å—¦_Á”ïÅ "
-    xSql = xSql & "   , SUM(‡Œv—“_•W€Å—¦_Åž‡Œv) AS ‡Œv—“_•W€Å—¦_Åž‡Œv "
-    xSql = xSql & "   , SUM(‡Œv—“_•W€Å—¦_“àÅž‡Œv) AS ‡Œv—“_•W€—¦_“àÅž‡Œv "
-    xSql = xSql & "   , SUM(‡Œv—“_”ñ‰ÛÅ‡Œv) AS ‡Œv—“_”ñ‰ÛÅ‡Œv "
-    xSql = xSql & "   , Á”ïÅŒvŽZ•û–@‹æ•ª "
-    xSql = xSql & "   , Á”ïÅŒvŽZ•û–@Ø‘Ö“ú "
-    xSql = xSql & "   , ‹ŒÅ—¦Ì×¸Þ "
-    xSql = xSql & "   , ¸ŽZŽd“ü“ú "
-    xSql = xSql & " FROM SVS_”[•i–¾×‘k WITH (NOLOCK) "
-    xSql = xSql & " WHERE ì¬“úŽž = ? "
+    xSql = xSql & "   ä¼æ¥­CD "
+    xSql = xSql & "   , ä¼ç¥¨ç•ªå· "
+    xSql = xSql & "   , ç¨Žå‡ºåŠ›åŒºåˆ† "
+    xSql = xSql & "   , SUM(åº—èˆ—ä¼ç¥¨åˆè¨ˆé‡‘é¡) AS åˆè¨ˆé‡‘é¡ "
+    xSql = xSql & "   , SUM(åˆè¨ˆæ¬„_ç¨ŽæŠœåˆè¨ˆ) AS åˆè¨ˆæ¬„_ç¨ŽæŠœåˆè¨ˆ "
+    xSql = xSql & "   , SUM(åˆè¨ˆæ¬„_æ¶ˆè²»ç¨Ž) AS åˆè¨ˆæ¬„_æ¶ˆè²»ç¨Ž "
+    xSql = xSql & "   , SUM(åˆè¨ˆæ¬„_ç¨Žè¾¼åˆè¨ˆ) AS åˆè¨ˆæ¬„_ç¨Žè¾¼åˆè¨ˆ "
+    xSql = xSql & "   , SUM(åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ) AS åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ "
+    xSql = xSql & "   , SUM(åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž) AS åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž "
+    xSql = xSql & "   , SUM(åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ) AS åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ "
+    xSql = xSql & "   , SUM(åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ) AS åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ "
+    xSql = xSql & "   , SUM(åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤) AS åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤ "
+    xSql = xSql & "   , SUM(åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ) AS åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ "
+    xSql = xSql & "   , SUM(åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž) AS åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž "
+    xSql = xSql & "   , SUM(åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ) AS åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ "
+    xSql = xSql & "   , SUM(åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ) AS åˆè¨ˆæ¬„_è»½æ¸›çŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ "
+    xSql = xSql & "   , SUM(åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤) AS åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤ "
+    xSql = xSql & "   , SUM(åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ) AS åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ "
+    xSql = xSql & "   , SUM(åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž) AS åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž "
+    xSql = xSql & "   , SUM(åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ) AS åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ "
+    xSql = xSql & "   , SUM(åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ) AS åˆè¨ˆæ¬„_æ¨™æº–çŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ "
+    xSql = xSql & "   , SUM(åˆè¨ˆæ¬„_éžèª²ç¨Žåˆè¨ˆ) AS åˆè¨ˆæ¬„_éžèª²ç¨Žåˆè¨ˆ "
+    xSql = xSql & "   , æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åŒºåˆ† "
+    xSql = xSql & "   , æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åˆ‡æ›¿æ—¥ "
+    xSql = xSql & "   , æ—§ç¨ŽçŽ‡ï¾Œï¾—ï½¸ï¾ž "
+    xSql = xSql & "   , ç²¾ç®—ä»•å…¥æ—¥ "
+    xSql = xSql & " FROM SVS_ç´å“æ˜Žç´°æ›¸k WITH (NOLOCK) "
+    xSql = xSql & " WHERE ä½œæˆæ—¥æ™‚ = ? "
     xSql = xSql & "   AND SESSIONID = ? "
-    xSql = xSql & "   AND ƒT[ƒo[–¼ = ? "    
-    Call xParameterList.AddVarchar(apstrWorkCreateDate,19)	            'ì¬“ú•tcVarchar(19)
-    Call xParameterList.AddVarchar(Session.SessionID,20)	            'SESSIONIDcVarchar(20)
-    Call xParameterList.AddVarchar(apstrServerName,20)	                'ƒT[ƒo[–¼cVarchar(20)
-    xSql = xSql & "   AND s”Ô† = 1 "    
-    xSql = xSql & " GROUP BY Šé‹ÆCD "
-    xSql = xSql & " , “`•[”Ô† "
-    xSql = xSql & " , Åo—Í‹æ•ª "
-    xSql = xSql & " , Á”ïÅŒvŽZ•û–@‹æ•ª "
-    xSql = xSql & " , Á”ïÅŒvŽZ•û–@Ø‘Ö“ú "
-    xSql = xSql & " , ‹ŒÅ—¦Ì×¸Þ "
-    xSql = xSql & " , ¸ŽZŽd“ü“ú "
+    xSql = xSql & "   AND ã‚µãƒ¼ãƒãƒ¼å = ? "    
+    Call xParameterList.AddVarchar(apstrWorkCreateDate,19)	            'ä½œæˆæ—¥ä»˜â€¦Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID,20)	            'SESSIONIDâ€¦Varchar(20)
+    Call xParameterList.AddVarchar(apstrServerName,20)	                'ã‚µãƒ¼ãƒãƒ¼åâ€¦Varchar(20)
+    xSql = xSql & "   AND è¡Œç•ªå· = 1 "    
+    xSql = xSql & " GROUP BY ä¼æ¥­CD "
+    xSql = xSql & " , ä¼ç¥¨ç•ªå· "
+    xSql = xSql & " , ç¨Žå‡ºåŠ›åŒºåˆ† "
+    xSql = xSql & " , æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åŒºåˆ† "
+    xSql = xSql & " , æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åˆ‡æ›¿æ—¥ "
+    xSql = xSql & " , æ—§ç¨ŽçŽ‡ï¾Œï¾—ï½¸ï¾ž "
+    xSql = xSql & " , ç²¾ç®—ä»•å…¥æ—¥ "
 
         
     Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afSelectDenpyoSumInfo(default_vbsfunction.asp)")
@@ -2360,13 +2360,13 @@ End Function
 
 Function afUpdateDenpyoSumData(ByVal vSumInfo)
 '************************************************************************
-'*	ŠÖ”–¼		: Function afSelectDenpyoSumInfo
-'*	‹@”\ŠT—v	: “`•[•ÊÅŽí•Ê‡Œvî•ñ‚ÌŽæ“¾
-'*  ˆø”        : ByVal vDenpyoType : “`•[(1:“üo‰×—\’è“`•[ 2:”„ã“`•[)(IN)
-'*	    		: ByVal vSumInfo    : “`•[•ÊÅŽí•Ê‡Œvî•ñ
-'*	–ß‚è’l		: True:¬Œ÷AFalse:Ž¸”s
-'*	”õl		: 
-'*  XV—š—ð@  : Rev 19.7.18  No.18_015 ŒyŒ¸Å—¦‘Î‰ž(s-57) - ‡BŽó”­’Fo—Í‹@”\ by —Í‹v
+'*	é–¢æ•°å		: Function afSelectDenpyoSumInfo
+'*	æ©Ÿèƒ½æ¦‚è¦	: ä¼ç¥¨åˆ¥ç¨Žç¨®åˆ¥åˆè¨ˆæƒ…å ±ã®å–å¾—
+'*  å¼•æ•°        : ByVal vDenpyoType : ä¼ç¥¨(1:å…¥å‡ºè·äºˆå®šä¼ç¥¨ 2:å£²ä¸Šä¼ç¥¨)(IN)
+'*	    		: ByVal vSumInfo    : ä¼ç¥¨åˆ¥ç¨Žç¨®åˆ¥åˆè¨ˆæƒ…å ±
+'*	æˆ»ã‚Šå€¤		: True:æˆåŠŸã€False:å¤±æ•—
+'*	å‚™è€ƒ		: 
+'*  æ›´æ–°å±¥æ­´ã€€  : Rev 19.7.18  No.18_015 è»½æ¸›ç¨ŽçŽ‡å¯¾å¿œ(s-57) - â‘¢å—ç™ºæ³¨ï¼šå‡ºåŠ›æ©Ÿèƒ½ by åŠ›ä¹…
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -2374,32 +2374,32 @@ Function afUpdateDenpyoSumData(ByVal vSumInfo)
     Dim xIdx
     Dim xIdx2
     
-    Const X_CON_KIGYO_CODE                              = 0  'Šé‹ÆCD
-    Const X_CON_DENPYO_NUMBER                           = 1  '“`•[”Ô†
-    Const X_CON_TAX_OUTPUT_KUBUN                        = 2  'Åo—Í‹æ•ª
-    Const X_CON_SUM_MONEY                               = 3  '‡Œv‹àŠz
-    Const X_CON_SUM_COLUMN_EXCLUDETAX_SUM               = 4  '‡Œv—“_Å”²‡Œv
-    Const X_CON_SUM_COLUMN_TAX_MONEY                    = 5  '‡Œv—“_Á”ïÅ
-    Const X_CON_SUM_COLUMN_INCLUDETAX_SUM               = 6  '‡Œv—“_Åž‡Œv
-    Const X_CON_SUM_COLUMN_EXCLUDETAX_SUM_OLD           = 7  '‡Œv—“_‹ŒÅ—¦_Å”²‡Œv
-    Const X_CON_SUM_COLUMN_TAX_MONEY_OLD                = 8  '‡Œv—“_‹ŒÅ—¦_Á”ïÅ
-    Const X_CON_SUM_COLUMN_INCLUDETAX_SUM_OLD           = 9  '‡Œv—“_‹ŒÅ—¦_Åž‡Œv
-    Const X_CON_SUM_COLUMN_UCHIZEI_SUM_OLD              = 10 '‡Œv—“_‹ŒÅ—¦_“àÅž‡Œv
-    Const X_CON_SUM_COLUMN_REDUCED_TAX_RATE             = 11 '‡Œv—“_ŒyŒ¸Å—¦_Å—¦’l
-    Const X_CON_SUM_COLUMN_EXCLUDETAX_REDUCED           = 12 '‡Œv—“_ŒyŒ¸Å—¦_Å”²‡Œv"
-    Const X_CON_SUM_COLUMN_TAX_MONEY_REDUCED            = 13 '‡Œv—“_ŒyŒ¸Å—¦_Á”ïÅ
-    Const X_CON_SUM_COLUMN_INCLUDETAX_REDUCED           = 14 '‡Œv—“_ŒyŒ¸Å—¦_Åž‡Œv"
-    Const X_CON_SUM_COLUMN_UCHIZEI_REDUCED              = 15 '‡Œv—“_ŒyŒ¸Å—¦_“àÅž‡Œv"
-    Const X_CON_SUM_COLUMN_STANDARD_TAX_RATE            = 16 '‡Œv—“_•W€Å—¦_Å—¦’l
-    Const X_CON_SUM_COLUMN_EXCLUDETAX_STANDARD          = 17 '‡Œv—“_•W€Å—¦_Å”²‡Œv"
-    Const X_CON_SUM_COLUMN_TAX_MONEY_STANDARD           = 18 '‡Œv—“_•W€Å—¦_Á”ïÅ
-    Const X_CON_SUM_COLUMN_INCLUDETAX_STANDARD          = 19 '‡Œv—“_•W€Å—¦_Åž‡Œv"
-    Const X_CON_SUM_COLUMN_UCHIZEI_STANDARD             = 20 '‡Œv—“_•W€Å—¦_“àÅž‡Œv"
-    Const X_CON_SUM_COLUMN_HIKAZEI                      = 21 '‡Œv—“_”ñ‰ÛÅ‡Œv
-    Const X_CON_TAX_RATE_CALCULATE_METHOD_KUBUN         = 22 'Á”ïÅŒvŽZ•û–@‹æ•ª
-    Const X_CON_TAX_RATE_CALCULATE_METHOD_CHANGE_DATE   = 23 'Á”ïÅŒvŽZ•û–@Ø‘Ö“ú
-    Const X_CON_OLD_TAX_RATE_FLAG                       = 24 '‹ŒÅ—¦Ì×¸Þ
-    Const X_CON_SHIIREBI                                = 25 '¸ŽZŽd“ü“ú
+    Const X_CON_KIGYO_CODE                              = 0  'ä¼æ¥­CD
+    Const X_CON_DENPYO_NUMBER                           = 1  'ä¼ç¥¨ç•ªå·
+    Const X_CON_TAX_OUTPUT_KUBUN                        = 2  'ç¨Žå‡ºåŠ›åŒºåˆ†
+    Const X_CON_SUM_MONEY                               = 3  'åˆè¨ˆé‡‘é¡
+    Const X_CON_SUM_COLUMN_EXCLUDETAX_SUM               = 4  'åˆè¨ˆæ¬„_ç¨ŽæŠœåˆè¨ˆ
+    Const X_CON_SUM_COLUMN_TAX_MONEY                    = 5  'åˆè¨ˆæ¬„_æ¶ˆè²»ç¨Ž
+    Const X_CON_SUM_COLUMN_INCLUDETAX_SUM               = 6  'åˆè¨ˆæ¬„_ç¨Žè¾¼åˆè¨ˆ
+    Const X_CON_SUM_COLUMN_EXCLUDETAX_SUM_OLD           = 7  'åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ
+    Const X_CON_SUM_COLUMN_TAX_MONEY_OLD                = 8  'åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž
+    Const X_CON_SUM_COLUMN_INCLUDETAX_SUM_OLD           = 9  'åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ
+    Const X_CON_SUM_COLUMN_UCHIZEI_SUM_OLD              = 10 'åˆè¨ˆæ¬„_æ—§ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ
+    Const X_CON_SUM_COLUMN_REDUCED_TAX_RATE             = 11 'åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤
+    Const X_CON_SUM_COLUMN_EXCLUDETAX_REDUCED           = 12 'åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ"
+    Const X_CON_SUM_COLUMN_TAX_MONEY_REDUCED            = 13 'åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž
+    Const X_CON_SUM_COLUMN_INCLUDETAX_REDUCED           = 14 'åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ"
+    Const X_CON_SUM_COLUMN_UCHIZEI_REDUCED              = 15 'åˆè¨ˆæ¬„_è»½æ¸›ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ"
+    Const X_CON_SUM_COLUMN_STANDARD_TAX_RATE            = 16 'åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽçŽ‡å€¤
+    Const X_CON_SUM_COLUMN_EXCLUDETAX_STANDARD          = 17 'åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨ŽæŠœåˆè¨ˆ"
+    Const X_CON_SUM_COLUMN_TAX_MONEY_STANDARD           = 18 'åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_æ¶ˆè²»ç¨Ž
+    Const X_CON_SUM_COLUMN_INCLUDETAX_STANDARD          = 19 'åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_ç¨Žè¾¼åˆè¨ˆ"
+    Const X_CON_SUM_COLUMN_UCHIZEI_STANDARD             = 20 'åˆè¨ˆæ¬„_æ¨™æº–ç¨ŽçŽ‡_å†…ç¨Žè¾¼åˆè¨ˆ"
+    Const X_CON_SUM_COLUMN_HIKAZEI                      = 21 'åˆè¨ˆæ¬„_éžèª²ç¨Žåˆè¨ˆ
+    Const X_CON_TAX_RATE_CALCULATE_METHOD_KUBUN         = 22 'æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åŒºåˆ†
+    Const X_CON_TAX_RATE_CALCULATE_METHOD_CHANGE_DATE   = 23 'æ¶ˆè²»ç¨Žè¨ˆç®—æ–¹æ³•åˆ‡æ›¿æ—¥
+    Const X_CON_OLD_TAX_RATE_FLAG                       = 24 'æ—§ç¨ŽçŽ‡ï¾Œï¾—ï½¸ï¾ž
+    Const X_CON_SHIIREBI                                = 25 'ç²¾ç®—ä»•å…¥æ—¥
 
     afUpdateDenpyoSumData = False
         
@@ -2412,7 +2412,7 @@ Function afUpdateDenpyoSumData(ByVal vSumInfo)
     Dim xCount
     For xIdx = 0 To UBound(vSumInfo, 2)
     
-        '‰Šú‰»ˆ—
+        'åˆæœŸåŒ–å‡¦ç†
         For xIdx2 = 0 To 3 
             xLeftLabel(xIdx2) = ""
             xLeftMoney(xIdx2) = 0
@@ -2424,53 +2424,53 @@ Function afUpdateDenpyoSumData(ByVal vSumInfo)
         xCount = 0     
 
         If CStr(vSumInfo(X_CON_TAX_OUTPUT_KUBUN, xIdx)) = "1" Then
-            '[M_Šé‹ÆŽd“üæ].[Á”ïÅŒvŽZ‹æ•ª]‚ª“`•[’PˆÊ
+            '[M_ä¼æ¥­ä»•å…¥å…ˆ].[æ¶ˆè²»ç¨Žè¨ˆç®—åŒºåˆ†]ãŒä¼ç¥¨å˜ä½
 
-            '‡Œvs
-            xLeftLabel(xCount) = "Å”²‡Œv"
+            'åˆè¨ˆè¡Œ
+            xLeftLabel(xCount) = "ç¨ŽæŠœåˆè¨ˆ"
             xLeftMoney(xCount) = vSumInfo(X_CON_SUM_COLUMN_EXCLUDETAX_SUM, xIdx)
-            xCenterLabel(xCount) = "Á”ïÅ"
+            xCenterLabel(xCount) = "æ¶ˆè²»ç¨Ž"
             xCenterMoney(xCount) = vSumInfo(X_CON_SUM_COLUMN_TAX_MONEY, xIdx)
-            xRightLabel(xCount) = "Åž‡Œv"
+            xRightLabel(xCount) = "ç¨Žè¾¼åˆè¨ˆ"
             xRightMoney(xCount) = vSumInfo(X_CON_SUM_COLUMN_INCLUDETAX_SUM, xIdx)
             xCount = xCount + 1
 
-            '‹ŒÅ
+            'æ—§ç¨Ž
             If CStr(vSumInfo(X_CON_SUM_COLUMN_INCLUDETAX_SUM_OLD, xIdx)) <> "0" Then
-                xLeftLabel(xCount) = "‹ŒÅ—¦‘ÎÛ‡Œv"
+                xLeftLabel(xCount) = "æ—§ç¨ŽçŽ‡å¯¾è±¡åˆè¨ˆ"
                 xLeftMoney(xCount) = vSumInfo(X_CON_SUM_COLUMN_EXCLUDETAX_SUM_OLD, xIdx)
-                xCenterLabel(xCount) = "‹ŒÅ—¦Á”ïÅ"
+                xCenterLabel(xCount) = "æ—§ç¨ŽçŽ‡æ¶ˆè²»ç¨Ž"
                 xCenterMoney(xCount) = vSumInfo(X_CON_SUM_COLUMN_TAX_MONEY_OLD, xIdx)
-                xRightLabel(xCount) = "‹ŒÅ—¦Åž‡Œv"
+                xRightLabel(xCount) = "æ—§ç¨ŽçŽ‡ç¨Žè¾¼åˆè¨ˆ"
                 xRightMoney(xCount) = vSumInfo(X_CON_SUM_COLUMN_INCLUDETAX_SUM_OLD, xIdx)
                 xCount = xCount + 1
             End If
 
-            'ŒyŒ¸
+            'è»½æ¸›
             If CStr(vSumInfo(X_CON_SUM_COLUMN_INCLUDETAX_REDUCED, xIdx)) <> "0" Then
-                xLeftLabel(xCount) = vSumInfo(X_CON_SUM_COLUMN_REDUCED_TAX_RATE, xIdx) & "%‘ÎÛ‡Œv"
+                xLeftLabel(xCount) = vSumInfo(X_CON_SUM_COLUMN_REDUCED_TAX_RATE, xIdx) & "%å¯¾è±¡åˆè¨ˆ"
                 xLeftMoney(xCount) = vSumInfo(X_CON_SUM_COLUMN_EXCLUDETAX_REDUCED, xIdx)
-                xCenterLabel(xCount) = vSumInfo(X_CON_SUM_COLUMN_REDUCED_TAX_RATE, xIdx) & "%‘ÎÛÁ”ïÅ"
+                xCenterLabel(xCount) = vSumInfo(X_CON_SUM_COLUMN_REDUCED_TAX_RATE, xIdx) & "%å¯¾è±¡æ¶ˆè²»ç¨Ž"
                 xCenterMoney(xCount) = vSumInfo(X_CON_SUM_COLUMN_TAX_MONEY_REDUCED, xIdx)
-                xRightLabel(xCount) = vSumInfo(X_CON_SUM_COLUMN_REDUCED_TAX_RATE, xIdx) & "%Åž‡Œv"
+                xRightLabel(xCount) = vSumInfo(X_CON_SUM_COLUMN_REDUCED_TAX_RATE, xIdx) & "%ç¨Žè¾¼åˆè¨ˆ"
                 xRightMoney(xCount) = vSumInfo(X_CON_SUM_COLUMN_INCLUDETAX_REDUCED, xIdx)
                 xCount = xCount + 1
             End If
 
-            '•W€
+            'æ¨™æº–
             If CStr(vSumInfo(X_CON_SUM_COLUMN_INCLUDETAX_STANDARD, xIdx)) <> "0" Then
-                xLeftLabel(xCount) = vSumInfo(X_CON_SUM_COLUMN_STANDARD_TAX_RATE, xIdx) & "%‘ÎÛ‡Œv"
+                xLeftLabel(xCount) = vSumInfo(X_CON_SUM_COLUMN_STANDARD_TAX_RATE, xIdx) & "%å¯¾è±¡åˆè¨ˆ"
                 xLeftMoney(xCount) = vSumInfo(X_CON_SUM_COLUMN_EXCLUDETAX_STANDARD, xIdx)
-                xCenterLabel(xCount) = vSumInfo(X_CON_SUM_COLUMN_STANDARD_TAX_RATE, xIdx) & "%‘ÎÛÁ”ïÅ"
+                xCenterLabel(xCount) = vSumInfo(X_CON_SUM_COLUMN_STANDARD_TAX_RATE, xIdx) & "%å¯¾è±¡æ¶ˆè²»ç¨Ž"
                 xCenterMoney(xCount) = vSumInfo(X_CON_SUM_COLUMN_TAX_MONEY_STANDARD, xIdx)
-                xRightLabel(xCount) = vSumInfo(X_CON_SUM_COLUMN_STANDARD_TAX_RATE, xIdx) & "%Åž‡Œv"
+                xRightLabel(xCount) = vSumInfo(X_CON_SUM_COLUMN_STANDARD_TAX_RATE, xIdx) & "%ç¨Žè¾¼åˆè¨ˆ"
                 xRightMoney(xCount) = vSumInfo(X_CON_SUM_COLUMN_INCLUDETAX_STANDARD, xIdx)
                 xCount = xCount + 1
             End If
 
-            '”ñ‰ÛÅ
+            'éžèª²ç¨Ž
             If CStr(vSumInfo(X_CON_SUM_COLUMN_HIKAZEI, xIdx)) <> "0" Then
-                xLeftLabel(xCount) = "”ñ‰ÛÅ"
+                xLeftLabel(xCount) = "éžèª²ç¨Ž"
                 xLeftMoney(xCount) = vSumInfo(X_CON_SUM_COLUMN_HIKAZEI, xIdx)
                 xCenterLabel(xCount) = ""
                 xCenterMoney(xCount) = 0
@@ -2481,106 +2481,106 @@ Function afUpdateDenpyoSumData(ByVal vSumInfo)
             
 
         ElseIf CStr(vSumInfo(X_CON_TAX_RATE_CALCULATE_METHOD_CHANGE_DATE, xIdx)) > CStr(vSumInfo(X_CON_SHIIREBI, xIdx)) Then
-            'ƒCƒ“ƒ{ƒCƒX”ñ‘Î‰ž
-            xRightLabel(xCount) = "‡Œv‹àŠz"
+            'ã‚¤ãƒ³ãƒœã‚¤ã‚¹éžå¯¾å¿œ
+            xRightLabel(xCount) = "åˆè¨ˆé‡‘é¡"
             xRightMoney(xCount) = vSumInfo(X_CON_SUM_MONEY, xIdx)
             xCount = xCount + 1
 
-            '‹ŒÅ
+            'æ—§ç¨Ž
             If CStr(vSumInfo(X_CON_SUM_COLUMN_UCHIZEI_SUM_OLD, xIdx)) <> "0" Then
-                xRightLabel(xCount) = "‹ŒÅ—¦‡Œv‹àŠz"
+                xRightLabel(xCount) = "æ—§ç¨ŽçŽ‡åˆè¨ˆé‡‘é¡"
                 xRightMoney(xCount) = vSumInfo(X_CON_SUM_COLUMN_UCHIZEI_SUM_OLD, xIdx)
                 xCount = xCount + 1
             End If
 
-            'ŒyŒ¸
+            'è»½æ¸›
             If CStr(vSumInfo(X_CON_SUM_COLUMN_UCHIZEI_REDUCED, xIdx)) <> "0" Then
-                xRightLabel(xCount) = vSumInfo(X_CON_SUM_COLUMN_REDUCED_TAX_RATE, xIdx) & "%‡Œv‹àŠz"
+                xRightLabel(xCount) = vSumInfo(X_CON_SUM_COLUMN_REDUCED_TAX_RATE, xIdx) & "%åˆè¨ˆé‡‘é¡"
                 xRightMoney(xCount) = vSumInfo(X_CON_SUM_COLUMN_UCHIZEI_REDUCED, xIdx)
                 xCount = xCount + 1
             End If
 
-            '•W€
+            'æ¨™æº–
             If CStr(vSumInfo(X_CON_SUM_COLUMN_UCHIZEI_STANDARD, xIdx)) <> "0" Then
-                xRightLabel(xCount) = vSumInfo(X_CON_SUM_COLUMN_STANDARD_TAX_RATE, xIdx) & "%‡Œv‹àŠz"
+                xRightLabel(xCount) = vSumInfo(X_CON_SUM_COLUMN_STANDARD_TAX_RATE, xIdx) & "%åˆè¨ˆé‡‘é¡"
                 xRightMoney(xCount) = vSumInfo(X_CON_SUM_COLUMN_UCHIZEI_STANDARD, xIdx)
                 xCount = xCount + 1
             End If
 
-            '”ñ‰ÛÅ
+            'éžèª²ç¨Ž
             If CStr(vSumInfo(X_CON_SUM_COLUMN_HIKAZEI, xIdx)) <> "0" Then
-                xRightLabel(xCount) = "”ñ‰ÛÅ"
+                xRightLabel(xCount) = "éžèª²ç¨Ž"
                 xRightMoney(xCount) = vSumInfo(X_CON_SUM_COLUMN_HIKAZEI, xIdx)
                 xCount = xCount + 1
             End If
             
         ElseIf CStr(vSumInfo(X_CON_TAX_RATE_CALCULATE_METHOD_KUBUN, xIdx)) = "1" Then
-            'ƒCƒ“ƒ{ƒCƒX‘Î‰žŒãAÅ”²ŒvŽZ
+            'ã‚¤ãƒ³ãƒœã‚¤ã‚¹å¯¾å¿œå¾Œã€ç¨ŽæŠœè¨ˆç®—
             
-            '‡Œvs
-            xRightLabel(xCount) = "Å”²‡Œv"
+            'åˆè¨ˆè¡Œ
+            xRightLabel(xCount) = "ç¨ŽæŠœåˆè¨ˆ"
             xRightMoney(xCount) = vSumInfo(X_CON_SUM_COLUMN_EXCLUDETAX_SUM, xIdx)
             xCount = xCount + 1
 
-            '‹ŒÅ
+            'æ—§ç¨Ž
             If CStr(vSumInfo(X_CON_SUM_COLUMN_EXCLUDETAX_SUM_OLD, xIdx)) <> "0" Then
-                xRightLabel(xCount) = "‹ŒÅ—¦Å”²‡Œv"
+                xRightLabel(xCount) = "æ—§ç¨ŽçŽ‡ç¨ŽæŠœåˆè¨ˆ"
                 xRightMoney(xCount) = vSumInfo(X_CON_SUM_COLUMN_EXCLUDETAX_SUM_OLD, xIdx)
                 xCount = xCount + 1
             End If
 
-            'ŒyŒ¸
+            'è»½æ¸›
             If CStr(vSumInfo(X_CON_SUM_COLUMN_EXCLUDETAX_REDUCED, xIdx)) <> "0" Then
-                xRightLabel(xCount) = vSumInfo(X_CON_SUM_COLUMN_REDUCED_TAX_RATE, xIdx) & "%Å”²‡Œv"
+                xRightLabel(xCount) = vSumInfo(X_CON_SUM_COLUMN_REDUCED_TAX_RATE, xIdx) & "%ç¨ŽæŠœåˆè¨ˆ"
                 xRightMoney(xCount) = vSumInfo(X_CON_SUM_COLUMN_EXCLUDETAX_REDUCED, xIdx)
                 xCount = xCount + 1
             End If
 
-            '•W€
+            'æ¨™æº–
             If CStr(vSumInfo(X_CON_SUM_COLUMN_EXCLUDETAX_STANDARD, xIdx)) <> "0" Then
-                xRightLabel(xCount) = vSumInfo(X_CON_SUM_COLUMN_STANDARD_TAX_RATE, xIdx) & "%Å”²‡Œv"
+                xRightLabel(xCount) = vSumInfo(X_CON_SUM_COLUMN_STANDARD_TAX_RATE, xIdx) & "%ç¨ŽæŠœåˆè¨ˆ"
                 xRightMoney(xCount) = vSumInfo(X_CON_SUM_COLUMN_EXCLUDETAX_STANDARD, xIdx)
                 xCount = xCount + 1
             End If
 
-            '”ñ‰ÛÅ
+            'éžèª²ç¨Ž
             If CStr(vSumInfo(X_CON_SUM_COLUMN_HIKAZEI, xIdx)) <> "0" Then
-                xRightLabel(xCount) = "”ñ‰ÛÅ"
+                xRightLabel(xCount) = "éžèª²ç¨Ž"
                 xRightMoney(xCount) = vSumInfo(X_CON_SUM_COLUMN_HIKAZEI, xIdx)
                 xCount = xCount + 1
             End If
         Else
-            'ƒCƒ“ƒ{ƒCƒX‘Î‰žŒãAÅžŒvŽZ
+            'ã‚¤ãƒ³ãƒœã‚¤ã‚¹å¯¾å¿œå¾Œã€ç¨Žè¾¼è¨ˆç®—
             
-            '‡Œvs
-            xRightLabel(xCount) = "Åž‡Œv"
+            'åˆè¨ˆè¡Œ
+            xRightLabel(xCount) = "ç¨Žè¾¼åˆè¨ˆ"
             xRightMoney(xCount) = vSumInfo(X_CON_SUM_COLUMN_INCLUDETAX_SUM, xIdx)
             xCount = xCount + 1
 
-            '‹ŒÅ
+            'æ—§ç¨Ž
             If CStr(vSumInfo(X_CON_SUM_COLUMN_INCLUDETAX_SUM_OLD, xIdx)) <> "0" Then
-                xRightLabel(xCount) = "‹ŒÅ—¦Åž‡Œv"
+                xRightLabel(xCount) = "æ—§ç¨ŽçŽ‡ç¨Žè¾¼åˆè¨ˆ"
                 xRightMoney(xCount) = vSumInfo(X_CON_SUM_COLUMN_INCLUDETAX_SUM_OLD, xIdx)
                 xCount = xCount + 1
             End If
 
-            'ŒyŒ¸
+            'è»½æ¸›
             If CStr(vSumInfo(X_CON_SUM_COLUMN_INCLUDETAX_REDUCED, xIdx)) <> "0" Then
-                xRightLabel(xCount) = vSumInfo(X_CON_SUM_COLUMN_REDUCED_TAX_RATE, xIdx) & "%Åž‡Œv"
+                xRightLabel(xCount) = vSumInfo(X_CON_SUM_COLUMN_REDUCED_TAX_RATE, xIdx) & "%ç¨Žè¾¼åˆè¨ˆ"
                 xRightMoney(xCount) = vSumInfo(X_CON_SUM_COLUMN_INCLUDETAX_REDUCED, xIdx)
                 xCount = xCount + 1
             End If
 
-            '•W€
+            'æ¨™æº–
             If CStr(vSumInfo(X_CON_SUM_COLUMN_INCLUDETAX_STANDARD, xIdx)) <> "0" Then
-                xRightLabel(xCount) = vSumInfo(X_CON_SUM_COLUMN_STANDARD_TAX_RATE, xIdx) & "%Åž‡Œv"
+                xRightLabel(xCount) = vSumInfo(X_CON_SUM_COLUMN_STANDARD_TAX_RATE, xIdx) & "%ç¨Žè¾¼åˆè¨ˆ"
                 xRightMoney(xCount) = vSumInfo(X_CON_SUM_COLUMN_INCLUDETAX_STANDARD, xIdx)
                 xCount = xCount + 1
             End If
 
-            '”ñ‰ÛÅ
+            'éžèª²ç¨Ž
             If CStr(vSumInfo(X_CON_SUM_COLUMN_HIKAZEI, xIdx)) <> "0" Then
-                xRightLabel(xCount) = "”ñ‰ÛÅ"
+                xRightLabel(xCount) = "éžèª²ç¨Ž"
                 xRightMoney(xCount) = vSumInfo(X_CON_SUM_COLUMN_HIKAZEI, xIdx)
                 xCount = xCount + 1
             End If
@@ -2590,15 +2590,15 @@ Function afUpdateDenpyoSumData(ByVal vSumInfo)
         Set xParameterList = New ParameterList
     
         xSql = ""
-        xSql = xSql & " UPDATE SVS_”[•i–¾×‘k "
-        xSql = xSql & " SET Šé‹ÆCD = Šé‹ÆCD "
+        xSql = xSql & " UPDATE SVS_ç´å“æ˜Žç´°æ›¸k "
+        xSql = xSql & " SET ä¼æ¥­CD = ä¼æ¥­CD "
         For xIdx2 = 0 To 3
-            xSql = xSql & "   , ‡Œv—“_¶_ƒ‰ƒxƒ‹_" & xIdx2 + 1 & " = ? "
-            xSql = xSql & "   , ‡Œv—“_¶_‹àŠz_" & xIdx2 + 1 & " = ? "
-            xSql = xSql & "   , ‡Œv—“_’†_ƒ‰ƒxƒ‹_" & xIdx2 + 1 & " = ? "
-            xSql = xSql & "   , ‡Œv—“_’†_‹àŠz_" & xIdx2 + 1 & " = ? "
-            xSql = xSql & "   , ‡Œv—“_‰E_ƒ‰ƒxƒ‹_" & xIdx2 + 1 & " = ? "
-            xSql = xSql & "   , ‡Œv—“_‰E_‹àŠz_" & xIdx2 + 1 & " = ? "
+            xSql = xSql & "   , åˆè¨ˆæ¬„_å·¦_ãƒ©ãƒ™ãƒ«_" & xIdx2 + 1 & " = ? "
+            xSql = xSql & "   , åˆè¨ˆæ¬„_å·¦_é‡‘é¡_" & xIdx2 + 1 & " = ? "
+            xSql = xSql & "   , åˆè¨ˆæ¬„_ä¸­_ãƒ©ãƒ™ãƒ«_" & xIdx2 + 1 & " = ? "
+            xSql = xSql & "   , åˆè¨ˆæ¬„_ä¸­_é‡‘é¡_" & xIdx2 + 1 & " = ? "
+            xSql = xSql & "   , åˆè¨ˆæ¬„_å³_ãƒ©ãƒ™ãƒ«_" & xIdx2 + 1 & " = ? "
+            xSql = xSql & "   , åˆè¨ˆæ¬„_å³_é‡‘é¡_" & xIdx2 + 1 & " = ? "
             Call xParameterList.AddVarchar(xLeftLabel(xIdx2), 14)
             Call xParameterList.AddNumeric(xLeftMoney(xIdx2), 16, 4)
             Call xParameterList.AddVarchar(xCenterLabel(xIdx2), 14)
@@ -2606,17 +2606,17 @@ Function afUpdateDenpyoSumData(ByVal vSumInfo)
             Call xParameterList.AddVarchar(xRightLabel(xIdx2), 14)
             Call xParameterList.AddNumeric(xRightMoney(xIdx2), 16, 4)
         Next
-        xSql = xSql & " WHERE ì¬“úŽž = ? "
+        xSql = xSql & " WHERE ä½œæˆæ—¥æ™‚ = ? "
         xSql = xSql & "   AND SESSIONID = ? "
-        xSql = xSql & "   AND ƒT[ƒo[–¼ = ? "
-        xSql = xSql & "   AND Šé‹ÆCD = ? "
-        xSql = xSql & "   AND “`•[”Ô† = ? "
+        xSql = xSql & "   AND ã‚µãƒ¼ãƒãƒ¼å = ? "
+        xSql = xSql & "   AND ä¼æ¥­CD = ? "
+        xSql = xSql & "   AND ä¼ç¥¨ç•ªå· = ? "
     
-        Call xParameterList.AddVarchar(apstrWorkCreateDate,19)	            'ì¬“ú•tcVarchar(19)
-        Call xParameterList.AddVarchar(Session.SessionID,20)	            'SESSIONIDcVarchar(20)
-        Call xParameterList.AddVarchar(apstrServerName,20)	                'ƒT[ƒo[–¼cVarchar(20)
-        Call xParameterList.AddNumeric(vSumInfo(X_CON_KIGYO_CODE, 0), 8, 0)         'Šé‹ÆCD
-        Call xParameterList.AddNumeric(vSumInfo(X_CON_DENPYO_NUMBER, xIdx), 8, 0)   'Šé‹Æ“`•[”Ô†
+        Call xParameterList.AddVarchar(apstrWorkCreateDate,19)	            'ä½œæˆæ—¥ä»˜â€¦Varchar(19)
+        Call xParameterList.AddVarchar(Session.SessionID,20)	            'SESSIONIDâ€¦Varchar(20)
+        Call xParameterList.AddVarchar(apstrServerName,20)	                'ã‚µãƒ¼ãƒãƒ¼åâ€¦Varchar(20)
+        Call xParameterList.AddNumeric(vSumInfo(X_CON_KIGYO_CODE, 0), 8, 0)         'ä¼æ¥­CD
+        Call xParameterList.AddNumeric(vSumInfo(X_CON_DENPYO_NUMBER, xIdx), 8, 0)   'ä¼æ¥­ä¼ç¥¨ç•ªå·
         
         Set xDBResult = cfExecuteSql(xSql, xParameterList, "afUpdateDenpyoSumData(default_vbsfunction.asp)")
         Select Case xDBResult.Code
@@ -2634,16 +2634,16 @@ End Function
 
 Function afUpdateWork_Input(ByVal flg, ByVal vstrSelectFlgList, ByVal vstrTableKubunList)
 '************************************************************************
-'*  ŠÖ”–¼      : Function afUpdateWork_Input
-'*  ‹@”\ŠT—v    : ‰æ–Ê‚Ì“à—e‚ðƒ[ƒNƒe[ƒuƒ‹‚É”½‰f
-'*  ˆø”        : flg
+'*  é–¢æ•°å      : Function afUpdateWork_Input
+'*  æ©Ÿèƒ½æ¦‚è¦    : ç”»é¢ã®å†…å®¹ã‚’ãƒ¯ãƒ¼ã‚¯ãƒ†ãƒ¼ãƒ–ãƒ«ã«åæ˜ 
+'*  å¼•æ•°        : flg
 '*              : vstrSelectFlgList
-'*              : vstrTableKubunList : ƒe[ƒuƒ‹‹æ•ª
-'*  –ß‚è’l      : True:³íŽžAFalse:ˆÙíŽž
-'*  ”õl        :
-'*  XV—š—ð    : Rev 16.8.25 V‹Kì¬ by ‹g‘º‚Ý
-'*              : Rev 19.7.18  No.18_015 ŒyŒ¸Å—¦‘Î‰ž(s-57) - ‡BŽó”­’Fo—Í‹@”\ by —Í‹v
-'*              : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
+'*              : vstrTableKubunList : ãƒ†ãƒ¼ãƒ–ãƒ«åŒºåˆ†
+'*  æˆ»ã‚Šå€¤      : True:æ­£å¸¸æ™‚ã€False:ç•°å¸¸æ™‚
+'*  å‚™è€ƒ        :
+'*  æ›´æ–°å±¥æ­´    : Rev 16.8.25 æ–°è¦ä½œæˆ by å‰æ‘ã¿
+'*              : Rev 19.7.18  No.18_015 è»½æ¸›ç¨ŽçŽ‡å¯¾å¿œ(s-57) - â‘¢å—ç™ºæ³¨ï¼šå‡ºåŠ›æ©Ÿèƒ½ by åŠ›ä¹…
+'*              : Rev 20.4.16  No.90 ã€å¤–é£Ÿä¼æ¥­å´ã€‘ç´å“æ˜Žç´°æ›¸ã®4ä¼ç¥¨å‡ºåŠ›ï¼ˆs-1036ï¼‰ by å»£ç€¬
 '************************************************************************
     Dim xlngRecordCnt
     Dim xIdx
@@ -2657,10 +2657,10 @@ Function afUpdateWork_Input(ByVal flg, ByVal vstrSelectFlgList, ByVal vstrTableK
     Dim xTempArr
     Dim xTempArrTableKubun
 
-    'vstrSelectFlgList‚É•¶Žš‚ª“ü‚Á‚Ä‚½‚çAupdate‚·‚é
+    'vstrSelectFlgListã«æ–‡å­—ãŒå…¥ã£ã¦ãŸã‚‰ã€updateã™ã‚‹
     if vstrSelectFlgList <> "" Then
 
-        '“`•[”Ô†‚ð","‚Å‹æØ‚Á‚½CSVŒ`Ž®‚Ì•Ï”‚ð”z—ñ‚ÉŠi”[
+        'ä¼ç¥¨ç•ªå·ã‚’","ã§åŒºåˆ‡ã£ãŸCSVå½¢å¼ã®å¤‰æ•°ã‚’é…åˆ—ã«æ ¼ç´
         xTempArr = Split(vstrSelectFlgList, ",")
 
         Dim xLoopFrom
@@ -2681,19 +2681,19 @@ Function afUpdateWork_Input(ByVal flg, ByVal vstrSelectFlgList, ByVal vstrTableK
                 xTable = afGetShoriTargetTableName(xTargetTable)
         
                 Set xParameterList = New ParameterList
-                'SQL•¶
+                'SQLæ–‡
                 xSql = ""
                 xSql = xSql & "UPDATE [" & xTable & "] "
-                xSql = xSql & " SET ‘I‘ðÌ×¸Þ = ? "
+                xSql = xSql & " SET é¸æŠžï¾Œï¾—ï½¸ï¾ž = ? "
                 xSql = xSql & " WHERE [SESSIONID] = ?"
-                xSql = xSql & " AND [ì¬“úŽž] = ?"
-                xSql = xSql & " AND [ƒT[ƒo[–¼] = ?"
-                Call xParameterList.AddNumeric(flg, 1, 0)                   '‘I‘ðÌ×¸Þ, Numeric(1,0)
+                xSql = xSql & " AND [ä½œæˆæ—¥æ™‚] = ?"
+                xSql = xSql & " AND [ã‚µãƒ¼ãƒãƒ¼å] = ?"
+                Call xParameterList.AddNumeric(flg, 1, 0)                   'é¸æŠžï¾Œï¾—ï½¸ï¾ž, Numeric(1,0)
                 Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
-                Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ì¬“úŽž, varchar(19)
-                Call xParameterList.AddVarchar(apstrServerName, 20)         'ƒT[ƒo[–¼, varchar(20)
+                Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ä½œæˆæ—¥æ™‚, varchar(19)
+                Call xParameterList.AddVarchar(apstrServerName, 20)         'ã‚µãƒ¼ãƒãƒ¼å, varchar(20)
  
-                xSql = xSql & " AND “`•[”Ô† IN ("
+                xSql = xSql & " AND ä¼ç¥¨ç•ªå· IN ("
     
                 Dim xFlag
                 xFlag = 0
@@ -2705,12 +2705,12 @@ Function afUpdateWork_Input(ByVal flg, ByVal vstrSelectFlgList, ByVal vstrTableK
                         Else
                             xSql = xSql & ", ?"
                         End If
-                        Call xParameterList.AddNumeric(Trim(xTempArr(xIdx)), 8, 0)      '“`•[”Ô†, Numeric(8, 0)
+                        Call xParameterList.AddNumeric(Trim(xTempArr(xIdx)), 8, 0)      'ä¼ç¥¨ç•ªå·, Numeric(8, 0)
                     End If
                 Next
                 xSql = xSql & ") "
 
-                'UPDATEŽÀs
+                'UPDATEå®Ÿè¡Œ
                 Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_MeisaiSearch(kensakuLoad_meisai.asp)")
                 Select Case xDBResult.Code
                 Case SQL_SUCCESS
@@ -2736,12 +2736,12 @@ End Function
 
 Function afUpdateWork_SelectAll(ByVal flg)
 '************************************************************************
-'*  ŠÖ”–¼      : Function afUpdateWork_SelectAll
-'*  ‹@”\ŠT—v    : ‘I‘ðÌ×¸Þ‚ð‚Ü‚Æ‚ß‚Äˆ—‚·‚é
-'*  ˆø”        : flg
-'*  –ß‚è’l      : True:³íŽžAFalse:ˆÙíŽž
-'*  ”õl        :
-'*  XV—š—ð    : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
+'*  é–¢æ•°å      : Function afUpdateWork_SelectAll
+'*  æ©Ÿèƒ½æ¦‚è¦    : é¸æŠžï¾Œï¾—ï½¸ï¾žã‚’ã¾ã¨ã‚ã¦å‡¦ç†ã™ã‚‹
+'*  å¼•æ•°        : flg
+'*  æˆ»ã‚Šå€¤      : True:æ­£å¸¸æ™‚ã€False:ç•°å¸¸æ™‚
+'*  å‚™è€ƒ        :
+'*  æ›´æ–°å±¥æ­´    : Rev 20.4.16  No.90 ã€å¤–é£Ÿä¼æ¥­å´ã€‘ç´å“æ˜Žç´°æ›¸ã®4ä¼ç¥¨å‡ºåŠ›ï¼ˆs-1036ï¼‰ by å»£ç€¬
 '************************************************************************
     afUpdateWork_SelectAll = False
     
@@ -2765,19 +2765,19 @@ Function afUpdateWork_SelectAll(ByVal flg)
         xTable = afGetShoriTargetTableName(xTargetTable)
         
         Set xParameterList = New ParameterList
-        'SQL•¶
+        'SQLæ–‡
         xSql = ""
         xSql = xSql & "UPDATE [" & xTable & "] "
-        xSql = xSql & " SET ‘I‘ðÌ×¸Þ = ? "
+        xSql = xSql & " SET é¸æŠžï¾Œï¾—ï½¸ï¾ž = ? "
         xSql = xSql & " WHERE [SESSIONID] = ?"
-        xSql = xSql & " AND [ì¬“úŽž] = ?"
-        xSql = xSql & " AND [ƒT[ƒo[–¼] = ?"
-        Call xParameterList.AddNumeric(flg, 1, 0)                   '‘I‘ðÌ×¸Þ, Numeric(1,0)
+        xSql = xSql & " AND [ä½œæˆæ—¥æ™‚] = ?"
+        xSql = xSql & " AND [ã‚µãƒ¼ãƒãƒ¼å] = ?"
+        Call xParameterList.AddNumeric(flg, 1, 0)                   'é¸æŠžï¾Œï¾—ï½¸ï¾ž, Numeric(1,0)
         Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
-        Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ì¬“úŽž, varchar(19)
-        Call xParameterList.AddVarchar(apstrServerName, 20)         'ƒT[ƒo[–¼, varchar(20)
+        Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ä½œæˆæ—¥æ™‚, varchar(19)
+        Call xParameterList.AddVarchar(apstrServerName, 20)         'ã‚µãƒ¼ãƒãƒ¼å, varchar(20)
  
-        'UPDATEŽÀs
+        'UPDATEå®Ÿè¡Œ
         Set xDBResult = cfExecuteSql(xSql, xParameterList, "afUpdateWork_SelectAll(kensakuLoad_meisai.asp)")
         Select Case xDBResult.Code
         Case SQL_SUCCESS
@@ -2801,11 +2801,11 @@ End Function
 
 Function afSelectMControl()
 '************************************************************************
-'*  ŠÖ”–¼      : Function afSelectMControl()
-'*  ‹@”\ŠT—v    : [M_ºÝÄÛ°Ù]Žæ“¾ˆ—
-'*  ˆø”        : 
-'*  ”õl        :
-'*  XV—š—ð    : Rev 19.7.18  No.18_015 ŒyŒ¸Å—¦‘Î‰ž(s-57) - ‡BŽó”­’Fo—Í‹@”\ by —Í‹v
+'*  é–¢æ•°å      : Function afSelectMControl()
+'*  æ©Ÿèƒ½æ¦‚è¦    : [M_ï½ºï¾ï¾„ï¾›ï½°ï¾™]å–å¾—å‡¦ç†
+'*  å¼•æ•°        : 
+'*  å‚™è€ƒ        :
+'*  æ›´æ–°å±¥æ­´    : Rev 19.7.18  No.18_015 è»½æ¸›ç¨ŽçŽ‡å¯¾å¿œ(s-57) - â‘¢å—ç™ºæ³¨ï¼šå‡ºåŠ›æ©Ÿèƒ½ by åŠ›ä¹…
 '************************************************************************
 	Dim xSql
     Dim xDBResult
@@ -2813,8 +2813,8 @@ Function afSelectMControl()
 	afSelectMControl = False
 	
 	xSql = ""
-    xSql = xSql & " SELECT ŒyŒ¸Å—¦ŠJŽn“ú "
-    xSql = xSql & " FROM M_ºÝÄÛ°Ù WITH(NOLOCK) "
+    xSql = xSql & " SELECT è»½æ¸›ç¨ŽçŽ‡é–‹å§‹æ—¥ "
+    xSql = xSql & " FROM M_ï½ºï¾ï¾„ï¾›ï½°ï¾™ WITH(NOLOCK) "
     xSql = xSql & " WHERE ID = 1 "
 
     Set xDBResult = cfSelectFirstData(xSql, Nothing, "afSelectMControl(meisai_vbs.asp)")
@@ -2832,26 +2832,26 @@ End Function
 
 Sub asSetShiireSearchInfo()
 '************************************************************************
-'*  ŠÖ”–¼@@  : Function asSetShiireSearchInfo()
-'*  ‹@”\ŠT—v@  : ŒŸõðŒF”„ã“ú‚É‚æ‚éî•ñ‚ðƒZƒbƒg
-'*  ˆø”@@@  : 
-'*  ”õl@@@  :
-'*  XV—š—ð    : Rev 19.7.18  No.18_015 ŒyŒ¸Å—¦‘Î‰ž(s-57) - ‡BŽó”­’Fo—Í‹@”\ by —Í‹v
-'*              : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
+'*  é–¢æ•°åã€€ã€€  : Function asSetShiireSearchInfo()
+'*  æ©Ÿèƒ½æ¦‚è¦ã€€  : æ¤œç´¢æ¡ä»¶ï¼šå£²ä¸Šæ—¥ã«ã‚ˆã‚‹æƒ…å ±ã‚’ã‚»ãƒƒãƒˆ
+'*  å¼•æ•°ã€€ã€€ã€€  : 
+'*  å‚™è€ƒã€€ã€€ã€€  :
+'*  æ›´æ–°å±¥æ­´    : Rev 19.7.18  No.18_015 è»½æ¸›ç¨ŽçŽ‡å¯¾å¿œ(s-57) - â‘¢å—ç™ºæ³¨ï¼šå‡ºåŠ›æ©Ÿèƒ½ by åŠ›ä¹…
+'*              : Rev 20.4.16  No.90 ã€å¤–é£Ÿä¼æ¥­å´ã€‘ç´å“æ˜Žç´°æ›¸ã®4ä¼ç¥¨å‡ºåŠ›ï¼ˆs-1036ï¼‰ by å»£ç€¬
 '************************************************************************
     
-        '’ •[Žæ“¾‘ÎÛƒe[ƒuƒ‹‚Ìƒ‹[ƒv‰ñ”Ý’è
+        'å¸³ç¥¨å–å¾—å¯¾è±¡ãƒ†ãƒ¼ãƒ–ãƒ«ã®ãƒ«ãƒ¼ãƒ—å›žæ•°è¨­å®š
         If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
             If aplngShiirebiSearchMode = P_CON_SHIIREBI_SEARCH_MODE_BEFORE_REDUCE Then
-                'ŒyŒ¸Å—¦ŠJŽn“ú‚æ‚è‘O‚Ìê‡
+                'è»½æ¸›ç¨ŽçŽ‡é–‹å§‹æ—¥ã‚ˆã‚Šå‰ã®å ´åˆ
                 apPdfOutputLoopFrom = P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE
                 apPdfOutputLoopTo = P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE
             ElseIf aplngShiirebiSearchMode = P_CON_SHIIREBI_SEARCH_MODE_AFTER_REDUCE Then
-                'ŒyŒ¸Å—¦ŠJŽn“úˆÈ~‚Ìê‡
+                'è»½æ¸›ç¨ŽçŽ‡é–‹å§‹æ—¥ä»¥é™ã®å ´åˆ
                 apPdfOutputLoopFrom = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE
                 apPdfOutputLoopTo = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE
             Else
-                'ŒyŒ¸Å—¦ŠJŽn“ú‚ðŒ×‚®ê‡
+                'è»½æ¸›ç¨ŽçŽ‡é–‹å§‹æ—¥ã‚’è·¨ãå ´åˆ
                 apPdfOutputLoopFrom = P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE
                 apPdfOutputLoopTo = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE     
             End If
@@ -2863,23 +2863,23 @@ End Sub
 
 Function afGetShoriTargetTableName(ByVal vTargetTable)
 '************************************************************************
-'*  ŠÖ”–¼@@  : Function afGetShoriTargetTableName()
-'*  ‹@”\ŠT—v@  : ‘ÎÛƒe[ƒuƒ‹–¼Žæ“¾ˆ—
-'*  ˆø”@@@  : vTargetTable       :‘ÎÛƒe[ƒuƒ‹‹æ•ª
-'*  –ß‚è’l      : ‘ÎÛƒe[ƒuƒ‹–¼
-'*  ”õl@@@  :
-'*  XV—š—ð    : Rev 19.7.18  No.18_015 ŒyŒ¸Å—¦‘Î‰ž(s-57) - ‡BŽó”­’Fo—Í‹@”\ by —Í‹v
-'*              : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
+'*  é–¢æ•°åã€€ã€€  : Function afGetShoriTargetTableName()
+'*  æ©Ÿèƒ½æ¦‚è¦ã€€  : å¯¾è±¡ãƒ†ãƒ¼ãƒ–ãƒ«åå–å¾—å‡¦ç†
+'*  å¼•æ•°ã€€ã€€ã€€  : vTargetTable       :å¯¾è±¡ãƒ†ãƒ¼ãƒ–ãƒ«åŒºåˆ†
+'*  æˆ»ã‚Šå€¤      : å¯¾è±¡ãƒ†ãƒ¼ãƒ–ãƒ«å
+'*  å‚™è€ƒã€€ã€€ã€€  :
+'*  æ›´æ–°å±¥æ­´    : Rev 19.7.18  No.18_015 è»½æ¸›ç¨ŽçŽ‡å¯¾å¿œ(s-57) - â‘¢å—ç™ºæ³¨ï¼šå‡ºåŠ›æ©Ÿèƒ½ by åŠ›ä¹…
+'*              : Rev 20.4.16  No.90 ã€å¤–é£Ÿä¼æ¥­å´ã€‘ç´å“æ˜Žç´°æ›¸ã®4ä¼ç¥¨å‡ºåŠ›ï¼ˆs-1036ï¼‰ by å»£ç€¬
 '************************************************************************
     Dim xReturn
 
     Select Case vTargetTable
     Case P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE
-        xReturn = "SVS_”[•i–¾×‘"
+        xReturn = "SVS_ç´å“æ˜Žç´°æ›¸"
     Case P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE
-        xReturn = "SVS_”[•i–¾×‘k"
+        xReturn = "SVS_ç´å“æ˜Žç´°æ›¸k"
     Case P_CON_SHORI_TARGET_TABLE_4DENPYO
-        xReturn = "SVS_”[•i–¾×‘4“`•[k"
+        xReturn = "SVS_ç´å“æ˜Žç´°æ›¸4ä¼ç¥¨k"
     End Select
 
     afGetShoriTargetTableName = xReturn
@@ -2887,21 +2887,21 @@ End Function
 
 Sub asSetShiirebiSearchMode(ByVal vTargetTable)
 '************************************************************************
-'*  ŠÖ”–¼      : Function asSetShiirebiSearchMode() 
-'*  ‹@”\ŠT—v    : Žd“ü“úŒŸõƒ‚[ƒh‚ÌÄƒZƒbƒg‚ðs‚¤
-'*  ˆø”        : ByVal vRecordCount        : ƒŒƒR[ƒh”(IN)
-'*              : ByVal vTargetTable        : ‘ÎÛƒe[ƒuƒ‹(IN)
-'*  ”õl        :
-'*  XV—š—ð@  : Rev 19.7.18  No.18_015 ŒyŒ¸Å—¦‘Î‰ž(s-57) - ‡BŽó”­’Fo—Í‹@”\ by —Í‹v
+'*  é–¢æ•°å      : Function asSetShiirebiSearchMode() 
+'*  æ©Ÿèƒ½æ¦‚è¦    : ä»•å…¥æ—¥æ¤œç´¢ãƒ¢ãƒ¼ãƒ‰ã®å†ã‚»ãƒƒãƒˆã‚’è¡Œã†
+'*  å¼•æ•°        : ByVal vRecordCount        : ãƒ¬ã‚³ãƒ¼ãƒ‰æ•°(IN)
+'*              : ByVal vTargetTable        : å¯¾è±¡ãƒ†ãƒ¼ãƒ–ãƒ«(IN)
+'*  å‚™è€ƒ        :
+'*  æ›´æ–°å±¥æ­´ã€€  : Rev 19.7.18  No.18_015 è»½æ¸›ç¨ŽçŽ‡å¯¾å¿œ(s-57) - â‘¢å—ç™ºæ³¨ï¼šå‡ºåŠ›æ©Ÿèƒ½ by åŠ›ä¹…
 '************************************************************************
-    '“o˜^Œ”‚ª0‚Ìê‡A”„ã“ú‚É‚æ‚éŒŸõƒ‚[ƒh‚ÌØ‘Ö‚ðs‚¤(‚±‚êˆÈ~ˆ—‚ð‚µ‚È‚¢‚½‚ß)
+    'ç™»éŒ²ä»¶æ•°ãŒ0ã®å ´åˆã€å£²ä¸Šæ—¥ã«ã‚ˆã‚‹æ¤œç´¢ãƒ¢ãƒ¼ãƒ‰ã®åˆ‡æ›¿ã‚’è¡Œã†(ã“ã‚Œä»¥é™å‡¦ç†ã‚’ã—ãªã„ãŸã‚)
     If aplngShiirebiSearchMode = P_CON_SHIIREBI_SEARCH_MODE_BEFORE_REDUCE OR aplngShiirebiSearchMode = P_CON_SHIIREBI_SEARCH_MODE_BEFORE_REDUCE Then
-        'ŒyŒ¸Å—¦ŠJŽn“ú‚æ‚è‘OAˆÈ~‚Ç‚¿‚ç‚©•Ð•û‚Ìê‡AŒŸõƒf[ƒ^‚È‚µ
+        'è»½æ¸›ç¨ŽçŽ‡é–‹å§‹æ—¥ã‚ˆã‚Šå‰ã€ä»¥é™ã©ã¡ã‚‰ã‹ç‰‡æ–¹ã®å ´åˆã€æ¤œç´¢ãƒ‡ãƒ¼ã‚¿ãªã—
         aplngShiirebiSearchMode = P_CON_SHIIREBI_SEARCH_MODE_NONE
     Else
-        'ŒyŒ¸Å—¦ŠJŽn“ú‚ðŒ×‚®ê‡Aˆ—‘ÎÛ‚ÌŠúŠÔ‚ÉŠÖ‚µ‚Ä‚ÍA–³‘Ê‚È‚Ì‚ÅA‚±‚êˆÈãˆ—‚ðs‚í‚È‚¢‚æ‚¤ƒ‚[ƒhØ‘Ö
-        '—áFŒŸõðŒFŽd“ü“ú@u2019/09/01@` 2019/10/31v@
-        '    u2019/09/01@`@2019/09/30v‚É“`•[‚ª‚È‚©‚Á‚½ê‡AˆÈ~u2019/10/01@` 2019/10/31v‚Ì‚Ý‚ð‘ÎÛ‚Æ‚·‚é‚æ‚¤ƒ‚[ƒhØ‘Ö
+        'è»½æ¸›ç¨ŽçŽ‡é–‹å§‹æ—¥ã‚’è·¨ãå ´åˆã€å‡¦ç†å¯¾è±¡ã®æœŸé–“ã«é–¢ã—ã¦ã¯ã€ç„¡é§„ãªã®ã§ã€ã“ã‚Œä»¥ä¸Šå‡¦ç†ã‚’è¡Œã‚ãªã„ã‚ˆã†ãƒ¢ãƒ¼ãƒ‰åˆ‡æ›¿
+        'ä¾‹ï¼šæ¤œç´¢æ¡ä»¶ï¼šä»•å…¥æ—¥ã€€ã€Œ2019/09/01ã€€ï½ž 2019/10/31ã€ã€€
+        '    ã€Œ2019/09/01ã€€ï½žã€€2019/09/30ã€ã«ä¼ç¥¨ãŒãªã‹ã£ãŸå ´åˆã€ä»¥é™ã€Œ2019/10/01ã€€ï½ž 2019/10/31ã€ã®ã¿ã‚’å¯¾è±¡ã¨ã™ã‚‹ã‚ˆã†ãƒ¢ãƒ¼ãƒ‰åˆ‡æ›¿
         If vTargetTable = P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE Then
             aplngShiirebiSearchMode = P_CON_SHIIREBI_SEARCH_MODE_AFTER_REDUCE
         Else

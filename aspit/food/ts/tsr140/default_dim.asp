@@ -1,107 +1,107 @@
-<!-- common_dim.asp -->
+ï»¿<!-- common_dim.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
-'*  ƒtƒ@ƒCƒ‹–¼  : common_dim.asp
-'*  ‹@”\ŠT—v    : ƒ‚ƒWƒ…[ƒ‹ƒOƒ[ƒoƒ‹•Ï”‚ÌéŒ¾
-'*  ”õl        : ’è”‚Ídefault_const.asp
-'*  XV—š—ð    : Rev 16.8.25 V‹Kì¬ by ‹g‘º‚Ý
-'*              : Rev 19.7.18  No.18_015 ŒyŒ¸Å—¦‘Î‰ž(s-57) - ‡BŽó”­’Fo—Í‹@”\ by —Í‹v
-'*              : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
+'*  ãƒ•ã‚¡ã‚¤ãƒ«å  : common_dim.asp
+'*  æ©Ÿèƒ½æ¦‚è¦    : ãƒ¢ã‚¸ãƒ¥ãƒ¼ãƒ«ã‚°ãƒ­ãƒ¼ãƒãƒ«å¤‰æ•°ã®å®£è¨€
+'*  å‚™è€ƒ        : å®šæ•°ã¯default_const.asp
+'*  æ›´æ–°å±¥æ­´    : Rev 16.8.25 æ–°è¦ä½œæˆ by å‰æ‘ã¿
+'*              : Rev 19.7.18  No.18_015 è»½æ¸›ç¨ŽçŽ‡å¯¾å¿œ(s-57) - â‘¢å—ç™ºæ³¨ï¼šå‡ºåŠ›æ©Ÿèƒ½ by åŠ›ä¹…
+'*              : Rev 20.4.16  No.90 ã€å¤–é£Ÿä¼æ¥­å´ã€‘ç´å“æ˜Žç´°æ›¸ã®4ä¼ç¥¨å‡ºåŠ›ï¼ˆs-1036ï¼‰ by å»£ç€¬
 '************************************************************************
 
-'yƒfƒoƒbƒOƒ‚[ƒhƒtƒ‰ƒOz¦food/common/const.asp‚Å’è‹`
-'  ƒtƒ‰ƒO‚ªTrue‚Ìê‡A•K—v‚É‰ž‚¶‚ÄƒfƒoƒbƒOƒƒO‚Ìo—Í‚ðs‚Á‚Ä‰º‚³‚¢B
-'  iˆøŒp‚¬•Ï”’lASQL•¶Aajax‚ÌƒGƒ‰[HTMLA“™j
+'ã€ãƒ‡ãƒãƒƒã‚°ãƒ¢ãƒ¼ãƒ‰ãƒ•ãƒ©ã‚°ã€‘â€»food/common/const.aspã§å®šç¾©
+'  ãƒ•ãƒ©ã‚°ãŒTrueã®å ´åˆã€å¿…è¦ã«å¿œã˜ã¦ãƒ‡ãƒãƒƒã‚°ãƒ­ã‚°ã®å‡ºåŠ›ã‚’è¡Œã£ã¦ä¸‹ã•ã„ã€‚
+'  ï¼ˆå¼•ç¶™ãŽå¤‰æ•°å€¤ã€SQLæ–‡ã€ajaxã®ã‚¨ãƒ©ãƒ¼HTMLã€ç­‰ï¼‰
 agblnDebugMode = False
 'agblnDebugMode = True
-'  ƒfƒoƒbƒOî•ñƒRƒŒƒNƒVƒ‡ƒ“
+'  ãƒ‡ãƒãƒƒã‚°æƒ…å ±ã‚³ãƒ¬ã‚¯ã‚·ãƒ§ãƒ³
 Dim apDebugInformation
 
-'yƒƒOo—Í—p–¼Ìz¦food/common/const.asp‚Å’è‹`
-'AjaxŒÄoŽž‚Í“KØ‚ÉŽó‚¯“n‚·‚±‚Æ
+'ã€ãƒ­ã‚°å‡ºåŠ›ç”¨åç§°ã€‘â€»food/common/const.aspã§å®šç¾©
+'Ajaxå‘¼å‡ºæ™‚ã¯é©åˆ‡ã«å—ã‘æ¸¡ã™ã“ã¨
 'Dim agstrLogName
 
-'yFC‹æ•ªz
-'0:G_CON_FC_MODE_NORMALA1:G_CON_FC_MODE_SEEA2:G_CON_FC_MODE_SERA3:G_CON_FC_MODE_SVR
+'ã€FCåŒºåˆ†ã€‘
+'0:G_CON_FC_MODE_NORMALã€1:G_CON_FC_MODE_SEEã€2:G_CON_FC_MODE_SERã€3:G_CON_FC_MODE_SVR
 Dim aplngFcMode
 
-'yƒ^ƒCƒgƒ‹z
+'ã€ã‚¿ã‚¤ãƒˆãƒ«ã€‘
 Dim apstrTitle
 
-'yƒTƒuƒ^ƒCƒgƒ‹z
+'ã€ã‚µãƒ–ã‚¿ã‚¤ãƒˆãƒ«ã€‘
 Dim apstrSubTitle
 
-'yƒGƒ‰[ƒR[ƒhz
+'ã€ã‚¨ãƒ©ãƒ¼ã‚³ãƒ¼ãƒ‰ã€‘
 Dim aplngErrorCode
     aplngErrorCode = G_CON_RESULT_CODE_SUCCESSFUL
 
-'yˆ—ƒ‚[ƒhz
+'ã€å‡¦ç†ãƒ¢ãƒ¼ãƒ‰ã€‘
 Dim aplngDefault_ShoriMode
     aplngDefault_ShoriMode = P_CON_SHORI_MODE_KENSAKU
 
-'yƒZƒŒƒNƒgEƒŒƒCƒ„Œü‚¯z
-Dim apstrKitenDay               'Šî“_“ú
-Dim aplngKessanDay              'ŒˆŽZ“ú
-Dim aplngGatsudoFlg             'ŒŽ“xÌ×¸Þ
-Dim apstrGatsudo                'ŒŽ“x
-Dim apstrEndDay                 'ŒŽ“xI—¹“ú
+'ã€ã‚»ãƒ¬ã‚¯ãƒˆãƒ»ãƒ¬ã‚¤ãƒ¤å‘ã‘ã€‘
+Dim apstrKitenDay               'åŸºç‚¹æ—¥
+Dim aplngKessanDay              'æ±ºç®—æ—¥
+Dim aplngGatsudoFlg             'æœˆåº¦ï¾Œï¾—ï½¸ï¾ž
+Dim apstrGatsudo                'æœˆåº¦
+Dim apstrEndDay                 'æœˆåº¦çµ‚äº†æ—¥
 
 
-'yŒŸõ‰æ–Ê—pz
-Dim apstrDenpyoBangouFrom           '“`•[”Ô†(From)
-Dim apstrDenpyoBangouTo             '“`•[”Ô†(To)
-Dim apstrDenpyoBangou               '“`•[”Ô†(•¡”)
-Dim aplngCodeMethod                 '“`•[”Ô†(Žw’èðŒ)
-Dim aplngShiirebiSearchMode         'Žd“ü“úŒŸõƒ‚[ƒhy1F”„ã“ú‚ªŒyŒ¸Å—¦ŠJŽn‚æ‚è‘O 2F”„ã“ú‚ªŒyŒ¸Å—¦ŠJŽnˆÈ~ 3F”„ã“ú‚ªŒyŒ¸Å—¦ŠJŽn“ú‚ðŒ×‚®z
-Dim apdateSeisanShiireFrom          '¸ŽZŽd“ü“ú(From)
-Dim apdateSeisanShiireTo            '¸ŽZŽd“ü“ú(To)
-Dim aplngDisplayCount               '•\Ž¦Œ”
-Dim apDenpyoKubun                   '“`•[‹æ•ª
-Dim aplngTenpo                      '“X•ÜƒCƒ“ƒfƒbƒNƒX
-Dim apstrTenpoName                  '“X•Ü–¼
-Dim aplngShiiresaki                 'Žd“üæ
-Dim apstrShiiresakiName             'Žd“üæ–¼
-Dim apMeishoShubetu                 'Žd“üæ–¼ÌŽí•Ê
-Dim aplngDenpyoBangou               '“`•[”Ô†
-Dim apDenpyoHakkou                  '“`•[”­s
-Dim apblnIsError                    'ƒGƒ‰[‹æ•ª
-Dim aplngResultCode                 'Œ‹‰ÊƒR[ƒh
-Dim apstrWorkCreateDate             'ƒ[ƒNì¬“úŽž
-Dim aplngDataCount                  'ƒf[ƒ^Œ”
-Dim aplngTmpCount                   '“X•ÜƒJƒEƒ“ƒg
-Dim apMeisaiDBResult                '–¾×•\Ž¦—p‚ÌDBResult
-Dim aplngCurrentPage                'Œ»Ýƒy[ƒW
-Dim aplngPageHoukou                 'ƒy[ƒW•ûŒü
-Dim xstrDispDenpyoNo                '‰æ–Ê‚É•\Ž¦‚³‚ê‚Ä‚¢‚é“`•[”Ô†(ƒJƒ“ƒ}‹æØ‚è)
-Dim aplngRcdNumber                  's”Ô†
-Dim apstrSelectFlgList              '‘I‘ðÌ×¸Þ=1‚ÌƒŠƒXƒg
-Dim apstrNotSelectFlgList           '‘I‘ðÌ×¸Þ=0‚ÌƒŠƒXƒg
-Dim apstrSelectTableKubunList       '‘I‘ðÌ×¸Þ=1‚Ìƒe[ƒuƒ‹‹æ•ªƒŠƒXƒg
-Dim apstrNotSelectTableKubunList    '‘I‘ðÌ×¸Þ=0‚Ìƒe[ƒuƒ‹‹æ•ªƒŠƒXƒg
-Dim apstrSourceId                   'ƒCƒxƒ“ƒg‹N“®Œ³ID
-Dim apRequestDataMap                'ƒf[ƒ^ƒ}ƒbƒv
+'ã€æ¤œç´¢ç”»é¢ç”¨ã€‘
+Dim apstrDenpyoBangouFrom           'ä¼ç¥¨ç•ªå·(From)
+Dim apstrDenpyoBangouTo             'ä¼ç¥¨ç•ªå·(To)
+Dim apstrDenpyoBangou               'ä¼ç¥¨ç•ªå·(è¤‡æ•°)
+Dim aplngCodeMethod                 'ä¼ç¥¨ç•ªå·(æŒ‡å®šæ¡ä»¶)
+Dim aplngShiirebiSearchMode         'ä»•å…¥æ—¥æ¤œç´¢ãƒ¢ãƒ¼ãƒ‰ã€1ï¼šå£²ä¸Šæ—¥ãŒè»½æ¸›ç¨ŽçŽ‡é–‹å§‹ã‚ˆã‚Šå‰ 2ï¼šå£²ä¸Šæ—¥ãŒè»½æ¸›ç¨ŽçŽ‡é–‹å§‹ä»¥é™ 3ï¼šå£²ä¸Šæ—¥ãŒè»½æ¸›ç¨ŽçŽ‡é–‹å§‹æ—¥ã‚’è·¨ãã€‘
+Dim apdateSeisanShiireFrom          'ç²¾ç®—ä»•å…¥æ—¥(From)
+Dim apdateSeisanShiireTo            'ç²¾ç®—ä»•å…¥æ—¥(To)
+Dim aplngDisplayCount               'è¡¨ç¤ºä»¶æ•°
+Dim apDenpyoKubun                   'ä¼ç¥¨åŒºåˆ†
+Dim aplngTenpo                      'åº—èˆ—ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
+Dim apstrTenpoName                  'åº—èˆ—å
+Dim aplngShiiresaki                 'ä»•å…¥å…ˆ
+Dim apstrShiiresakiName             'ä»•å…¥å…ˆå
+Dim apMeishoShubetu                 'ä»•å…¥å…ˆåç§°ç¨®åˆ¥
+Dim aplngDenpyoBangou               'ä¼ç¥¨ç•ªå·
+Dim apDenpyoHakkou                  'ä¼ç¥¨ç™ºè¡Œ
+Dim apblnIsError                    'ã‚¨ãƒ©ãƒ¼åŒºåˆ†
+Dim aplngResultCode                 'çµæžœã‚³ãƒ¼ãƒ‰
+Dim apstrWorkCreateDate             'ãƒ¯ãƒ¼ã‚¯ä½œæˆæ—¥æ™‚
+Dim aplngDataCount                  'ãƒ‡ãƒ¼ã‚¿ä»¶æ•°
+Dim aplngTmpCount                   'åº—èˆ—ã‚«ã‚¦ãƒ³ãƒˆ
+Dim apMeisaiDBResult                'æ˜Žç´°è¡¨ç¤ºç”¨ã®DBResult
+Dim aplngCurrentPage                'ç¾åœ¨ãƒšãƒ¼ã‚¸
+Dim aplngPageHoukou                 'ãƒšãƒ¼ã‚¸æ–¹å‘
+Dim xstrDispDenpyoNo                'ç”»é¢ã«è¡¨ç¤ºã•ã‚Œã¦ã„ã‚‹ä¼ç¥¨ç•ªå·(ã‚«ãƒ³ãƒžåŒºåˆ‡ã‚Š)
+Dim aplngRcdNumber                  'è¡Œç•ªå·
+Dim apstrSelectFlgList              'é¸æŠžï¾Œï¾—ï½¸ï¾ž=1ã®ãƒªã‚¹ãƒˆ
+Dim apstrNotSelectFlgList           'é¸æŠžï¾Œï¾—ï½¸ï¾ž=0ã®ãƒªã‚¹ãƒˆ
+Dim apstrSelectTableKubunList       'é¸æŠžï¾Œï¾—ï½¸ï¾ž=1ã®ãƒ†ãƒ¼ãƒ–ãƒ«åŒºåˆ†ãƒªã‚¹ãƒˆ
+Dim apstrNotSelectTableKubunList    'é¸æŠžï¾Œï¾—ï½¸ï¾ž=0ã®ãƒ†ãƒ¼ãƒ–ãƒ«åŒºåˆ†ãƒªã‚¹ãƒˆ
+Dim apstrSourceId                   'ã‚¤ãƒ™ãƒ³ãƒˆèµ·å‹•å…ƒID
+Dim apRequestDataMap                'ãƒ‡ãƒ¼ã‚¿ãƒžãƒƒãƒ—
 Dim apPageMoveUtil
 Dim aplngPageMove
-Dim aplngSelectFlgCount         '‚·‚×‚Ä‚Ì‘I‘ðÌ×¸Þ‚ÌƒJƒEƒ“ƒg
-Dim aplngCurrentCount           'Œ»Ý‚Ìƒy[ƒW‚Ì‘I‘ðÌ×¸Þ‚ÌƒJƒEƒ“ƒg
-Dim apSelectDataCount           '‘I‘ðƒf[ƒ^o—Í‰Ÿ‰ºŽž‚Ì‘I‘ðÌ×¸Þ‚ÌƒJƒEƒ“ƒg
-Dim aphid1DenpyoHyoji           '1“`•[•\Ž¦‚·‚éƒ{ƒ^ƒ“‚ÌÌ×¸Þ
-Dim apstrReducedTaxStartDate    'ŒyŒ¸Å—¦ŠJŽn“ú
-Dim apPdfOutputLoopFrom         '’ •[”­sŽžƒ‹[ƒv‰ñ”From
-Dim apPdfOutputLoopTo           '’ •[”­sŽžƒ‹[ƒv‰ñ”To
-Dim aplngOutputMethod               'o—ÍŒ`Ž®
-Dim aplngOutputCondition_Subjects   '•\Ž¦ðŒ:‰È–ÚŒv
-Dim aplngOutputCondition_Total      '•\Ž¦ðŒ:‘Œv
-Dim aplngAhead                      'T‚¦o—Í•û–@
-Dim aplngOutputTarget_Report        'o—Í‘ÎÛ:”[•i–¾×‘
-Dim aplngOutputTarget_Ahead         'o—Í‘ÎÛ:”[•i–¾×‘(T)
-Dim aplngPushSelectAll              '‘S‘I‘ðƒ{ƒ^ƒ“‰Ÿ‰ºÌ×¸Þ
-Dim aplngIsSelectAll                '1:‘S‘I‘ð, 0:‘S‘I‘ð‰ðœ
+Dim aplngSelectFlgCount         'ã™ã¹ã¦ã®é¸æŠžï¾Œï¾—ï½¸ï¾žã®ã‚«ã‚¦ãƒ³ãƒˆ
+Dim aplngCurrentCount           'ç¾åœ¨ã®ãƒšãƒ¼ã‚¸ã®é¸æŠžï¾Œï¾—ï½¸ï¾žã®ã‚«ã‚¦ãƒ³ãƒˆ
+Dim apSelectDataCount           'é¸æŠžãƒ‡ãƒ¼ã‚¿å‡ºåŠ›æŠ¼ä¸‹æ™‚ã®é¸æŠžï¾Œï¾—ï½¸ï¾žã®ã‚«ã‚¦ãƒ³ãƒˆ
+Dim aphid1DenpyoHyoji           '1ä¼ç¥¨è¡¨ç¤ºã™ã‚‹ãƒœã‚¿ãƒ³ã®ï¾Œï¾—ï½¸ï¾ž
+Dim apstrReducedTaxStartDate    'è»½æ¸›ç¨ŽçŽ‡é–‹å§‹æ—¥
+Dim apPdfOutputLoopFrom         'å¸³ç¥¨ç™ºè¡Œæ™‚ãƒ«ãƒ¼ãƒ—å›žæ•°From
+Dim apPdfOutputLoopTo           'å¸³ç¥¨ç™ºè¡Œæ™‚ãƒ«ãƒ¼ãƒ—å›žæ•°To
+Dim aplngOutputMethod               'å‡ºåŠ›å½¢å¼
+Dim aplngOutputCondition_Subjects   'è¡¨ç¤ºæ¡ä»¶:ç§‘ç›®è¨ˆ
+Dim aplngOutputCondition_Total      'è¡¨ç¤ºæ¡ä»¶:ç·è¨ˆ
+Dim aplngAhead                      'æŽ§ãˆå‡ºåŠ›æ–¹æ³•
+Dim aplngOutputTarget_Report        'å‡ºåŠ›å¯¾è±¡:ç´å“æ˜Žç´°æ›¸
+Dim aplngOutputTarget_Ahead         'å‡ºåŠ›å¯¾è±¡:ç´å“æ˜Žç´°æ›¸(æŽ§)
+Dim aplngPushSelectAll              'å…¨é¸æŠžãƒœã‚¿ãƒ³æŠ¼ä¸‹ï¾Œï¾—ï½¸ï¾ž
+Dim aplngIsSelectAll                '1:å…¨é¸æŠž, 0:å…¨é¸æŠžè§£é™¤
 
-'y’ •[o—Í—pz
-Dim bHeaderAdded                   'SendHTMLHeader“à‚ÅŽg—p‚·‚éƒOƒ[ƒoƒ‹•Ï”i¦•Ï”–¼ŒÅ’èj
-Dim apstrPdfType                   '"sample_1":c‚Ì’ •[A"sample_2":‰¡‚Ì’ •[
-Dim apstrPdfName(2)                'PDFƒtƒ@ƒCƒ‹–¼
+'ã€å¸³ç¥¨å‡ºåŠ›ç”¨ã€‘
+Dim bHeaderAdded                   'SendHTMLHeaderå†…ã§ä½¿ç”¨ã™ã‚‹ã‚°ãƒ­ãƒ¼ãƒãƒ«å¤‰æ•°ï¼ˆâ€»å¤‰æ•°åå›ºå®šï¼‰
+Dim apstrPdfType                   '"sample_1":ç¸¦ã®å¸³ç¥¨ã€"sample_2":æ¨ªã®å¸³ç¥¨
+Dim apstrPdfName(2)                'PDFãƒ•ã‚¡ã‚¤ãƒ«å
 
 %>

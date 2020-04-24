@@ -1,16 +1,16 @@
-<!-- kensaku_html.asp -->
+ï»¿<!-- kensaku_html.asp -->
 <%
 Response.Charset = "Shift_JIS"
 
 
 Sub asCreateHtml_Kensaku()
 '************************************************************************
-'*  ŠÖ”–¼      : Sub asCreateHtml_Kensaku()
-'*  ‹@”\ŠT—v    : –¾×ŒŸõE•\¦‰æ–Ê‚ÌHTML‚ğo—Í‚·‚é
-'*  ˆø”        : –³‚µ
-'*  ”õl        : 
-'*  XV—š—ğ    : Rev 16.8.25 V‹Kì¬ by ‹g‘º‚İ
-'*              : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
+'*  é–¢æ•°å      : Sub asCreateHtml_Kensaku()
+'*  æ©Ÿèƒ½æ¦‚è¦    : æ˜ç´°æ¤œç´¢ãƒ»è¡¨ç¤ºç”»é¢ã®HTMLã‚’å‡ºåŠ›ã™ã‚‹
+'*  å¼•æ•°        : ç„¡ã—
+'*  å‚™è€ƒ        : 
+'*  æ›´æ–°å±¥æ­´    : Rev 16.8.25 æ–°è¦ä½œæˆ by å‰æ‘ã¿
+'*              : Rev 20.4.16  No.90 ã€å¤–é£Ÿä¼æ¥­å´ã€‘ç´å“æ˜ç´°æ›¸ã®4ä¼ç¥¨å‡ºåŠ›ï¼ˆs-1036ï¼‰ by å»£ç€¬
 '************************************************************************
     Dim xIdx
 
@@ -18,7 +18,7 @@ Sub asCreateHtml_Kensaku()
 
 <%
 '--------------------------------------------------
-' ŒŸõğŒ“ü—Í•”
+' æ¤œç´¢æ¡ä»¶å…¥åŠ›éƒ¨
 '--------------------------------------------------
 %>
 <div id="divKensaku" class="divKensakuFrame" style="height:auto; width:700px; display:none">
@@ -26,7 +26,7 @@ Sub asCreateHtml_Kensaku()
     <table width="100%" class="tbl_radius tbl_shadow tbl_border">
     <tr>
         <td class="cell_header" width="120px">
-            •\¦Œ”
+            è¡¨ç¤ºä»¶æ•°
         </td>
         <td class="cell_field" >
             <select id="lngDisplayCount" class="selNum3">
@@ -34,12 +34,12 @@ Sub asCreateHtml_Kensaku()
                 <option value="<% cwStr(aparrMaxCount(xIdx)) %>" <% cwStr(cfCompareToSelected(aplngDisplayCount, aparrMaxCount(xIdx))) %>><% cwStr(aparrMaxCount(xIdx)) %></option>
             <% Next %>
             </select>
-            Œ
+            ä»¶
         </td>
     </tr>
     <tr>
         <td class="cell_header" width="120px">
-            o—ÍŒ`®
+            å‡ºåŠ›å½¢å¼
         </td>
         <td class="cell_field" colspan="3">
             <div id="DivOutputMethod" class="left">
@@ -48,60 +48,60 @@ Sub asCreateHtml_Kensaku()
                      id="OutputMethod_<% cwStr(P_CON_OUTPUT_METHOD_TANPYO) %>"
                      value="<% cwStr(P_CON_OUTPUT_METHOD_TANPYO) %>"
                      checked="checked"
-                     />’P•[(6s–¾×)
+                     />å˜ç¥¨(6è¡Œæ˜ç´°)
                 </label>
                 <label for="OutputMethod_<% cwStr(P_CON_OUTPUT_METHOD_ICHIRAN) %>">
                     <input type="radio" name="OutputMethod"
                      id="OutputMethod_<% cwStr(P_CON_OUTPUT_METHOD_ICHIRAN) %>"
                      value="<% cwStr(P_CON_OUTPUT_METHOD_ICHIRAN) %>"
-                     />ˆê——(6s–¾×~4“`•[)
+                     />ä¸€è¦§(6è¡Œæ˜ç´°Ã—4ä¼ç¥¨)
                 </label>
             </div>
         </td>
     </tr>
     <tr>
         <td class="cell_header" width="120px">
-            ¸Zd“ü“ú
+            ç²¾ç®—ä»•å…¥æ—¥
         </td>
         <td class="cell_field" colspan="3">
-            <% '--- ”N %>
+            <% '--- å¹´ %>
 			<% if Trim(CStr(Session("ComType"))) = CON_ASPIT then %>
                 <input type="text" id="dateSeisanShiireFrom_Y" name="selYear" class="txtNum4" value="<%=cfYear(apdateSeisanShiireFrom)%>" maxlength="4" onchange="afGetYoubi();" style="vertical-align: middle;">
 			<%Else %>
                 <select id="dateSeisanShiireFrom_Y" aspitdate="true">
                     <% Call csMakeNumberList(P_CON_MIN_YEAR, P_CON_MAX_YEAR, 4, cfYear(apdateSeisanShiireFrom), NULL) %>
-                </select>”N
+                </select>å¹´
 			<%End If %>
             <select id="dateSeisanShiireFrom_M" aspitdate="true">
                 <% Call csMakeNumberList(1, 12, 2, cfMonth(apdateSeisanShiireFrom), NULL) %>
-            </select>Œ
+            </select>æœˆ
             <select id="dateSeisanShiireFrom_D" aspitdate="true">
                 <% Call csMakeNumberList(1, 31, 2, cfDay(apdateSeisanShiireFrom), NULL) %>
-            </select>“ú
+            </select>æ—¥
             <span id="dateSeisanShiireFrom_W"></span>
-            <img name="imgSeisanShiireFrom_Calender" src="<% cwStr(G_CON_IMG_CALENDER) %>" class="point imgCalender img_button" alt="ƒJƒŒƒ“ƒ_[" title="ƒJƒŒƒ“ƒ_[‚ğ•\¦‚µ‚Ü‚·" />
-            @`@
-            <% '--- ”N %>
+            <img name="imgSeisanShiireFrom_Calender" src="<% cwStr(G_CON_IMG_CALENDER) %>" class="point imgCalender img_button" alt="ã‚«ãƒ¬ãƒ³ãƒ€ãƒ¼" title="ã‚«ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚’è¡¨ç¤ºã—ã¾ã™" />
+            ã€€ï½ã€€
+            <% '--- å¹´ %>
 			<% if Trim(CStr(Session("ComType"))) = CON_ASPIT then %>
                 <input type="text" id="dateSeisanShiireTo_Y" name="selYear" class="txtNum4" value="<%=cfYear(apdateSeisanShiireTo)%>" maxlength="4" onchange="afGetYoubi();" style="vertical-align: middle;">
 			<%Else %>
             <select id="dateSeisanShiireTo_Y" aspitdate="true">
                 <% Call csMakeNumberList(P_CON_MIN_YEAR, P_CON_MAX_YEAR, 4, cfYear(apdateSeisanShiireTo), NULL) %>
-            </select>”N
+            </select>å¹´
 			<%End If %>
             <select id="dateSeisanShiireTo_M" aspitdate="true">
                 <% Call csMakeNumberList(1, 12, 2, cfMonth(apdateSeisanShiireTo), NULL) %>
-            </select>Œ
+            </select>æœˆ
             <select id="dateSeisanShiireTo_D" aspitdate="true">
                 <% Call csMakeNumberList(1, 31, 2, cfDay(apdateSeisanShiireTo), NULL) %>
-            </select>“ú
+            </select>æ—¥
             <span id="dateSeisanShiireTo_W"></span>
-            <img name="imgSeisanShiireTo_Calender" src="<% cwStr(G_CON_IMG_CALENDER) %>" class="point imgCalender img_button" alt="ƒJƒŒƒ“ƒ_[" title="ƒJƒŒƒ“ƒ_[‚ğ•\¦‚µ‚Ü‚·" />
+            <img name="imgSeisanShiireTo_Calender" src="<% cwStr(G_CON_IMG_CALENDER) %>" class="point imgCalender img_button" alt="ã‚«ãƒ¬ãƒ³ãƒ€ãƒ¼" title="ã‚«ãƒ¬ãƒ³ãƒ€ãƒ¼ã‚’è¡¨ç¤ºã—ã¾ã™" />
         </td>
     </tr>
     <tr>
         <td class="cell_header" width="120px">
-                “`•[‹æ•ª
+                ä¼ç¥¨åŒºåˆ†
         </td>
         <td class="cell_field" colspan="3">
 
@@ -111,28 +111,28 @@ Sub asCreateHtml_Kensaku()
                      id="DenpyoKubun_<% cwStr(G_CON_SHITEI_METHOD_VALUE) %>"
                      value="<% cwStr(G_CON_SHITEI_METHOD_VALUE) %>" checked
                      <% cwStr(cfCompareToChecked(aplngCodeMethod, G_CON_SHITEI_METHOD_VALUE)) %>
-                     />V‹K
+                     />æ–°è¦
                 </label>
                 <label for="DenpyoKubun_<% cwStr(G_CON_SHITEI_METHOD_MULTIPLE) %>">
                     <input type="radio" name="DenpyoKubun"
                      id="DenpyoKubun_<% cwStr(G_CON_SHITEI_METHOD_MULTIPLE) %>"
                      value="<% cwStr(G_CON_SHITEI_METHOD_MULTIPLE) %>"
                      <% cwStr(cfCompareToChecked(aplngCodeMethod, G_CON_SHITEI_METHOD_MULTIPLE)) %>
-                     />•Ô•i
+                     />è¿”å“
                 </label>
                 <label for="DenpyoKubun_<% cwStr(G_CON_SHITEI_METHOD_PREFIX_SEARCH) %>">
                     <input type="radio" name="DenpyoKubun"
                      id="DenpyoKubun_<% cwStr(G_CON_SHITEI_METHOD_PREFIX_SEARCH) %>"
                      value="<% cwStr(G_CON_SHITEI_METHOD_PREFIX_SEARCH) %>"
                      <% cwStr(cfCompareToChecked(aplngCodeMethod, G_CON_SHITEI_METHOD_PREFIX_SEARCH)) %>
-                     />”­’•ª
+                     />ç™ºæ³¨åˆ†
                 </label>
                 <label for="DenpyoKubun_<% cwStr(G_CON_SHITEI_METHOD_RANGE) %>">
                     <input type="radio" name="DenpyoKubun"
                      id="DenpyoKubun_<% cwStr(G_CON_SHITEI_METHOD_RANGE) %>"
                      value="<% cwStr(G_CON_SHITEI_METHOD_RANGE) %>"
                      <% cwStr(cfCompareToChecked(aplngCodeMethod, G_CON_SHITEI_METHOD_RANGE)) %>
-                     />‘S‚Ä
+                     />å…¨ã¦
                 </label>
             </div>
         </td>
@@ -140,7 +140,7 @@ Sub asCreateHtml_Kensaku()
     <% If Not apblnIsTenpo Then %>
         <tr>
             <td class="cell_header_search TenpoSearchAreaOpenerSecond" width="120px">
-                “X•Ü–¼
+                åº—èˆ—å
             <img src="<% cwStr(G_CON_IMG_ICON_SEARCH_ICON) %>" width="40px" height="20px" style="vertical-align: middle;">            
                 <input type="hidden" class="Id_SelectBox" value="lngTenpo" />
                 <input type="hidden" class="LayerTop"  value="" />
@@ -158,7 +158,7 @@ Sub asCreateHtml_Kensaku()
     <% End If %>
     <tr>
 		<td class="cell_header_search ShiiresakiSearchAreaOpener" width="120px">
-			d“üæ
+			ä»•å…¥å…ˆ
 			<img src="<% cwStr(G_CON_IMG_ICON_SEARCH_ICON) %>" width="40px" height="20px" style="vertical-align: middle;">
 			<input type="hidden" class="Id_SelectBox" value="lngShiiresaki" />
 			<input type="hidden" class="LayerTop" value="" />
@@ -174,7 +174,7 @@ Sub asCreateHtml_Kensaku()
     </tr>
     <tr>
         <td class="cell_header" width="120px">
-            d“üæ–¼Ìí•Ê
+            ä»•å…¥å…ˆåç§°ç¨®åˆ¥
         </td>
         <td class="cell_field" colspan="3">
 
@@ -184,14 +184,14 @@ Sub asCreateHtml_Kensaku()
                      id="MeishoShubetu_<% cwStr(G_CON_SHITEI_METHOD_VALUE) %>"
                      value="<% cwStr(G_CON_SHITEI_METHOD_VALUE) %>" checked
                      <% cwStr(cfCompareToChecked(aplngCodeMethod, G_CON_SHITEI_METHOD_VALUE)) %>
-                     />³®–¼Ì
+                     />æ­£å¼åç§°
                 </label>
                 <label for="MeishoShubetu_<% cwStr(G_CON_SHITEI_METHOD_MULTIPLE) %>">
                     <input type="radio" name="MeishoShubetu"
                      id="MeishoShubetu_<% cwStr(G_CON_SHITEI_METHOD_MULTIPLE) %>"
                      value="<% cwStr(G_CON_SHITEI_METHOD_MULTIPLE) %>"
                      <% cwStr(cfCompareToChecked(aplngCodeMethod, G_CON_SHITEI_METHOD_MULTIPLE)) %>
-                     />—ªÌ
+                     />ç•¥ç§°
                 </label>
 
 
@@ -200,24 +200,24 @@ Sub asCreateHtml_Kensaku()
     </tr>
     <tr class="row_ichiran_setting">
         <td class="cell_header" width="120px">
-            •\¦ğŒ
+            è¡¨ç¤ºæ¡ä»¶
         </td>
         <td class="cell_field" colspan="3">
             <label for="OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_SUBJECTS) %>">
                 <input type="checkbox" id="OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_SUBJECTS) %>" name="OutputCondition"
                     value="<% cwStr(P_CON_OUTPUT_CONDITION_SUBJECTS) %>" />
-                ‰È–ÚŒvo—Í
+                ç§‘ç›®è¨ˆå‡ºåŠ›
             </label>
             <label for="OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_TOTAL) %>">
                 <input type="checkbox" id="OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_TOTAL) %>" name="OutputCondition"
                     value="<% cwStr(P_CON_OUTPUT_CONDITION_TOTAL) %>" />
-                ‘Œvo—Í
+                ç·è¨ˆå‡ºåŠ›
             </label>
         </td>
     </tr>
     <tr class="row_ichiran_setting">
         <td class="cell_header" width="120px">
-            T‚¦o—Í•û–@
+            æ§ãˆå‡ºåŠ›æ–¹æ³•
         </td>
         <td class="cell_field" colspan="3">
             <div class="left">
@@ -226,20 +226,20 @@ Sub asCreateHtml_Kensaku()
                      id="Ahead_<% cwStr(P_CON_AHEAD_EVERY) %>"
                      value="<% cwStr(P_CON_AHEAD_EVERY) %>"
                      checked="checked"
-                     />“`•[–ˆ
+                     />ä¼ç¥¨æ¯
                 </label>
                 <label for="Ahead_<% cwStr(P_CON_AHEAD_END) %>">
                     <input type="radio" name="Ahead"
                      id="Ahead_<% cwStr(P_CON_AHEAD_END) %>"
                      value="<% cwStr(P_CON_AHEAD_END) %>"
-                     />ÅŒã‚É‚Ü‚Æ‚ß‚é
+                     />æœ€å¾Œã«ã¾ã¨ã‚ã‚‹
                 </label>
             </div>
         </td>
     </tr>
     <tr class="row_ichiran_setting">
         <td class="cell_header" width="120px">
-            o—Í‘ÎÛ
+            å‡ºåŠ›å¯¾è±¡
         </td>
         <td class="cell_field" colspan="3">
             <div id="DivOutputTarget">
@@ -247,20 +247,20 @@ Sub asCreateHtml_Kensaku()
                     <input type="checkbox" id="OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_REPORT) %>" name="OutputTarget"
                         value="<% cwStr(P_CON_OUTPUT_TARGET_REPORT) %>"
                         checked="checked" />
-                    ”[•i–¾×‘
+                    ç´å“æ˜ç´°æ›¸
                 </label>
                 <label for="OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>">
                     <input type="checkbox" id="OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>" name="OutputTarget"
                         value="<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>"
                         checked="checked" />
-                    ”[•i–¾×‘(T)
+                    ç´å“æ˜ç´°æ›¸(æ§)
                 </label>
             </div>
         </td>
     </tr>
     <tr>
         <td class="cell_header" width="120px">
-                “`•[”Ô†
+                ä¼ç¥¨ç•ªå·
         </td>
         <td class="cell_field" colspan="3">
 
@@ -273,7 +273,7 @@ Sub asCreateHtml_Kensaku()
                 <input type="hidden" id="strDenpyoBangouTemp" class="txtAlphabet txtNum8" />
             </div>
             <div id="idDenpyoBangouTextTo" class="left wrapTxtCodeTo">
-                @&nbsp;`&nbsp;@
+                ã€€&nbsp;ï½&nbsp;ã€€
                 <input type="text" id="strDenpyoBangouTo" class="txtAlphabet txtNum8" maxlength="8" 
                  value="<% cwStr(apstrDenpyoBangouTo) %>" disabled />
             </div>
@@ -284,29 +284,29 @@ Sub asCreateHtml_Kensaku()
                      id="lngDenpyoBangou_<% cwStr(G_CON_SHITEI_METHOD_VALUE) %>"
                      value="<% cwStr(G_CON_SHITEI_METHOD_VALUE) %>"
                      <% cwStr(cfCompareToChecked(aplngCodeMethod, G_CON_SHITEI_METHOD_VALUE)) %>
-                     />’lw’è
+                     />å€¤æŒ‡å®š
                 </label>
                 <label for="lngDenpyoBangou_<% cwStr(G_CON_SHITEI_METHOD_MULTIPLE) %>">
                     <input type="radio" name="lngDenpyoBangou"
                      id="lngDenpyoBangou_<% cwStr(G_CON_SHITEI_METHOD_MULTIPLE) %>"
                      value="<% cwStr(G_CON_SHITEI_METHOD_MULTIPLE) %>"
                      <% cwStr(cfCompareToChecked(aplngCodeMethod, G_CON_SHITEI_METHOD_MULTIPLE)) %>
-                     />•¡”w’è
+                     />è¤‡æ•°æŒ‡å®š
                 </label>
                 <label for="lngDenpyoBangou_<% cwStr(G_CON_SHITEI_METHOD_RANGE) %>">
                     <input type="radio" name="lngDenpyoBangou"
                      id="lngDenpyoBangou_<% cwStr(G_CON_SHITEI_METHOD_RANGE) %>"
                      value="<% cwStr(G_CON_SHITEI_METHOD_RANGE) %>"
                      <% cwStr(cfCompareToChecked(aplngCodeMethod, G_CON_SHITEI_METHOD_RANGE)) %>
-                     />”ÍˆÍw’è
+                     />ç¯„å›²æŒ‡å®š
                 </label>
             </div>
-			<img src="<%= G_CON_IMG_BTN_DENPYO_DISP %>" alt="“`•[•\¦" class="img_button img_left" style="vertical-align: top;margin-left:15px;height:23px;" name="imgCmdDenpyo" id="imgCmdDenpyo"/>
+			<img src="<%= G_CON_IMG_BTN_DENPYO_DISP %>" alt="ä¼ç¥¨è¡¨ç¤º" class="img_button img_left" style="vertical-align: top;margin-left:15px;height:23px;" name="imgCmdDenpyo" id="imgCmdDenpyo"/>
         </td>
     </tr>
     <tr>
         <td class="cell_header" width="120px">
-                “`•[”­s
+                ä¼ç¥¨ç™ºè¡Œ
         </td>
         <td class="cell_field" colspan="3">
 
@@ -316,21 +316,21 @@ Sub asCreateHtml_Kensaku()
                      id="DenpyoHakkou_<% cwStr(G_CON_SHITEI_METHOD_VALUE) %>"
                      value="<% cwStr(G_CON_SHITEI_METHOD_VALUE) %>" checked
                      <% cwStr(cfCompareToChecked(aplngCodeMethod, G_CON_SHITEI_METHOD_VALUE)) %>
-                     />‘S‚Ä
+                     />å…¨ã¦
                 </label>
                 <label for="DenpyoHakkou_<% cwStr(G_CON_SHITEI_METHOD_MULTIPLE) %>">
                     <input type="radio" name="DenpyoHakkou"
                      id="DenpyoHakkou_<% cwStr(G_CON_SHITEI_METHOD_MULTIPLE) %>"
                      value="<% cwStr(G_CON_SHITEI_METHOD_MULTIPLE) %>"
                      <% cwStr(cfCompareToChecked(aplngCodeMethod, G_CON_SHITEI_METHOD_MULTIPLE)) %>
-                     />–¢”­s
+                     />æœªç™ºè¡Œ
                 </label>
                 <label for="DenpyoHakkou_<% cwStr(G_CON_SHITEI_METHOD_PREFIX_SEARCH) %>">
                     <input type="radio" name="DenpyoHakkou"
                      id="DenpyoHakkou_<% cwStr(G_CON_SHITEI_METHOD_PREFIX_SEARCH) %>"
                      value="<% cwStr(G_CON_SHITEI_METHOD_PREFIX_SEARCH) %>"
                      <% cwStr(cfCompareToChecked(aplngCodeMethod, G_CON_SHITEI_METHOD_PREFIX_SEARCH)) %>
-                     />”­sÏ
+                     />ç™ºè¡Œæ¸ˆ
                 </label>
             </div>
         </td>
@@ -339,14 +339,14 @@ Sub asCreateHtml_Kensaku()
 	<table width="100%">
 	<tr>
 		<td>
-            <img src="<% cwStr(G_CON_IMG_BTN_SUB_RESET) %>" name="imgReset" class="img_button right" style="margin-top: 10px;" alt="“ü—ÍƒŠƒZƒbƒg" title="“ü—ÍƒŠƒZƒbƒg" />
+            <img src="<% cwStr(G_CON_IMG_BTN_SUB_RESET) %>" name="imgReset" class="img_button right" style="margin-top: 10px;" alt="å…¥åŠ›ãƒªã‚»ãƒƒãƒˆ" title="å…¥åŠ›ãƒªã‚»ãƒƒãƒˆ" />
 		</td>
 	</tr>
 	</table>
 
-        <%'ƒZƒbƒVƒ‡ƒ“ƒ`ƒFƒbƒN—phidden€–Ú%>
+        <%'ã‚»ãƒƒã‚·ãƒ§ãƒ³ãƒã‚§ãƒƒã‚¯ç”¨hiddené …ç›®%>
         <%Call csSessionCheck_hiddenHtml()%>
-        <%'‹¤’ÊƒZƒŒƒNƒgƒ{ƒbƒNƒXEƒŒƒCƒ„[—phidden€–Ú %>
+        <%'å…±é€šã‚»ãƒ¬ã‚¯ãƒˆãƒœãƒƒã‚¯ã‚¹ãƒ»ãƒ¬ã‚¤ãƒ¤ãƒ¼ç”¨hiddené …ç›® %>
         <input type="hidden" id="idSelect_Common_Mode"              value="<% cwStr(aplngFcMode) %>" />
         <input type="hidden" id="idSelect_Common_LogonKigyoCd"      value="<% cwStr(aplngLogonKigyoCd) %>" />
         <input type="hidden" id="idSelect_Common_LogonUserId"       value="<% cwStr(apstrLogonUserId) %>" />
@@ -358,8 +358,8 @@ Sub asCreateHtml_Kensaku()
         <input type="hidden" id="idSelect_Common_Func_EscapeSJIS"   aspitignore="true" value="afAjaxSearch_EscapeSJIS" />
         <input type="hidden" id="hidSenniProgramID" value="<% cwStr(Request("hidSenniProgramID"))%>"   />
         <input type="hidden" id="hid1DenpyoHyoji" value=""   />
-	    <%'‰æ–Ê•\¦æ“¾’l—phidden€–Ú %>
-	    <input type="hidden" id="hidReducedTaxStartDate"		        name="hidReducedTaxStartDate"			value="<%cwStr(apstrReducedTaxStartDate) %>"> <%'[M_ºİÄÛ°Ù].[ŒyŒ¸Å—¦ŠJn“ú] %>
+	    <%'ç”»é¢è¡¨ç¤ºæ™‚å–å¾—å€¤ç”¨hiddené …ç›® %>
+	    <input type="hidden" id="hidReducedTaxStartDate"		        name="hidReducedTaxStartDate"			value="<%cwStr(apstrReducedTaxStartDate) %>"> <%'[M_ï½ºï¾ï¾„ï¾›ï½°ï¾™].[è»½æ¸›ç¨ç‡é–‹å§‹æ—¥] %>
 </form>
 </div>
 
@@ -367,7 +367,7 @@ Sub asCreateHtml_Kensaku()
 
 <%
 '--------------------------------------------------
-' ƒƒbƒZ[ƒW•\¦•”
+' ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸è¡¨ç¤ºéƒ¨
 '--------------------------------------------------
 Call asCreateHtml_Common_Message
 %>
@@ -375,7 +375,7 @@ Call asCreateHtml_Common_Message
 
 <%
 '--------------------------------------------------
-' –¾×•\¦•”
+' æ˜ç´°è¡¨ç¤ºéƒ¨
 '--------------------------------------------------
 %>
 <div id="divMeisai" style="height:auto;">
@@ -384,13 +384,13 @@ Call asCreateHtml_Common_Message
 
 <%
 '--------------------------------------------------
-' ‹¤’Ê•”•i—pƒŒƒCƒ„
+' å…±é€šéƒ¨å“ç”¨ãƒ¬ã‚¤ãƒ¤
 '--------------------------------------------------
 If Not(apblnIsTenpo) Then
-    '“X•ÜŒŸõƒŒƒCƒ„[—p
+    'åº—èˆ—æ¤œç´¢ãƒ¬ã‚¤ãƒ¤ãƒ¼ç”¨
     Call csCreateTenpoSearchLayerHtml_Param(True)
 End If
-'d“üæŒŸõƒŒƒCƒ„[
+'ä»•å…¥å…ˆæ¤œç´¢ãƒ¬ã‚¤ãƒ¤ãƒ¼
 Call csCreateShiiresakiSearchLayerHtml_Param(False)
 
 End Sub
