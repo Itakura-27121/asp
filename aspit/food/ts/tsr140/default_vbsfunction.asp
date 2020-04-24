@@ -767,7 +767,7 @@ Function afInsertWork4Denpyo_MeisaiSearch()
     '                        　⇒明細金額そのまま（計算方法と明細金額が一致）
     xSql = xSql & "          ELSE [S_仕入伝票MF].[店舗仕入金額] "
     xSql = xSql & "      END AS [店舗金額] "
-    xSql = xSql & ",[S_仕入伝票HF].[伝票発行区分]"
+    xSql = xSql & ",[VS_仕入伝票HF].[伝票発行区分]"
     xSql = xSql & ",[M_企業仕入先].[消費税計算区分] AS 税出力区分"
     xSql = xSql & ",[仕入伝票].[店舗伝票金額_内税込] AS 合計金額"
     xSql = xSql & ",0"      '選択ﾌﾗｸﾞ
@@ -822,9 +822,6 @@ Function afInsertWork4Denpyo_MeisaiSearch()
     xSql = xSql & "LEFT JOIN [S_仕入伝票MF] WITH(NOLOCK)"
     xSql = xSql & " ON [仕入伝票].[企業CD] = [S_仕入伝票MF].[企業CD]"
     xSql = xSql & " AND [仕入伝票].[企業伝票番号] = [S_仕入伝票MF].[企業伝票番号]"
-    xSql = xSql & "LEFT JOIN [S_仕入伝票HF] WITH(NOLOCK)"
-    xSql = xSql & " ON [仕入伝票].[企業CD] = [S_仕入伝票HF].[企業CD]"
-    xSql = xSql & " AND [仕入伝票].[企業伝票番号] = [S_仕入伝票HF].[企業伝票番号]"
     xSql = xSql & "LEFT JOIN [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
     xSql = xSql & " ON  [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
     xSql = xSql & "LEFT JOIN [S_伝票明細備考] WITH(NOLOCK)"
