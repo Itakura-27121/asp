@@ -1028,12 +1028,14 @@ Function afInsertWork4Denpyo_Preview()
         End If
     End If
 
-    '改ページキー取得
+    '改ページキーを取得し、ページ数をセット
     Dim xPageKeyInfo
     If afSelectWork_PageKey(xPageKeyInfo) Then
         Exit Function
     End If
-    'ページ数をセット
+    If afUpdateWork_SetPageNum(xPageKeyInfo) Then
+        Exit Function
+    End If
 
     '控えデータ作成
 
@@ -1107,7 +1109,7 @@ Function afUpdateWork_InitializeAheadFlag()
     Set xParameterList = New ParameterList
     'SQL文
     xSql = ""
-    xSql = xSql & "UPDATE [" & xTable & "] "
+    xSql = xSql & "UPDATE [SVS_納品明細書4伝票k] "
     xSql = xSql & " SET 控ﾌﾗｸﾞ = 0 "
     xSql = xSql & " WHERE [SESSIONID] = ?"
     xSql = xSql & " AND [作成日時] = ?"
@@ -1270,6 +1272,7 @@ Function afInsertWork_DenpyoData()
     xSql = xSql & ",[合計欄_非課税合計] "
     xSql = xSql & ",[消費税計算方法区分] "
     xSql = xSql & ",[消費税計算方法切替日] "
+    xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
     xSql = xSql & "WHERE [SESSIONID] = ?"
     xSql = xSql & "AND [作成日時] = ?"
     xSql = xSql & "AND [サーバー名] = ?"
@@ -1376,6 +1379,7 @@ Function afInsertWork_EmptyData()
     xSql = xSql & ",0"  '行番号
     xSql = xSql & ",1"  '選択ﾌﾗｸﾞ
     xSql = xSql & ",0"  '初回登録ﾌﾗｸﾞ
+    xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
     xSql = xSql & "WHERE [SESSIONID] = ?"
     xSql = xSql & "AND [作成日時] = ?"
     xSql = xSql & "AND [サーバー名] = ?"
@@ -1481,6 +1485,7 @@ Function afInsertWork_KamokuData()
     xSql = xSql & ",SUM([合計金額])"
     xSql = xSql & ",1"  '選択ﾌﾗｸﾞ
     xSql = xSql & ",0"  '初回登録ﾌﾗｸﾞ
+    xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
     xSql = xSql & "WHERE [SESSIONID] = ?"
     xSql = xSql & "AND [作成日時] = ?"
     xSql = xSql & "AND [サーバー名] = ?"
@@ -1491,7 +1496,7 @@ Function afInsertWork_KamokuData()
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
     Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
 
-    xSql = xSql & "ORDER BY [企業CD]"
+    xSql = xSql & "GROUP BY [企業CD]"
     xSql = xSql & ",[店舗CD]"
     xSql = xSql & ",[部門CD]"
     xSql = xSql & ",[仕入先CD]"
@@ -1638,6 +1643,7 @@ Function afInsertWork_ZeiritsubetsuData()
             xSql = xSql & ",SUM([合計欄_非課税合計])"    '合計金額_税率2(非課税)
         End If
 
+        xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
         xSql = xSql & "WHERE [SESSIONID] = ?"
         xSql = xSql & "AND [作成日時] = ?"
         xSql = xSql & "AND [サーバー名] = ?"
@@ -1650,7 +1656,7 @@ Function afInsertWork_ZeiritsubetsuData()
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
         Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
 
-        xSql = xSql & "ORDER BY [企業CD]"
+        xSql = xSql & "GROUP BY [企業CD]"
         xSql = xSql & ",[店舗CD]"
         xSql = xSql & ",[部門CD]"
         xSql = xSql & ",[仕入先CD]"
@@ -1791,6 +1797,7 @@ Function afInsertWork_TotalData()
     xSql = xSql & ",SUM([合計欄_標準税率_税込合計]) "
     xSql = xSql & ",SUM([合計欄_標準税率_内税込合計]) "
     xSql = xSql & ",SUM([合計欄_非課税合計]) "
+    xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
     xSql = xSql & "WHERE [SESSIONID] = ?"
     xSql = xSql & "AND [作成日時] = ?"
     xSql = xSql & "AND [サーバー名] = ?"
@@ -1801,7 +1808,7 @@ Function afInsertWork_TotalData()
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
     Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
 
-    xSql = xSql & "ORDER BY [企業CD]"
+    xSql = xSql & "GROUP BY [企業CD]"
     xSql = xSql & ",[店舗CD]"
     xSql = xSql & ",[部門CD]"
     xSql = xSql & ",[仕入先CD]"
@@ -1836,8 +1843,8 @@ End Function
 Function afSelectWork_PageKey(ByRef rPageKeyInfo)
 '************************************************************************
 '*	関数名		: Function afSelectWork_PageKey
-'*	機能概要	: 伝票別税種別合計情報の取得
-'*  引数        : ByRef rPageKeyInfo ページキー情報
+'*	機能概要	: 改ページキーを取得
+'*  引数        : ByRef rPageKeyInfo 改ページキー情報
 '*	戻り値		: True:成功、False:失敗
 '*	備考		: 
 '*  更新履歴　  : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
@@ -1870,6 +1877,15 @@ Function afSelectWork_PageKey(ByRef rPageKeyInfo)
     Call xParameterList.AddVarchar(apstrWorkCreateDate,19)	 '作成日付…Varchar(19)
     Call xParameterList.AddVarchar(apstrServerName,20)	     'サーバー名…Varchar(20)
 
+    xSql = xSql & " GROUP BY [企業CD] "
+    xSql = xSql & " ,[店舗CD] "
+    xSql = xSql & " ,[部門CD] "
+    xSql = xSql & " ,[仕入先CD] "
+    xSql = xSql & " ,[営業所CD] "
+    xSql = xSql & " ,[精算仕入日] "
+    xSql = xSql & " ,[発注日] "
+    xSql = xSql & " ,[仕入日] "
+    xSql = xSql & " ,[伝票番号] "
     xSql = xSql & " ORDER BY [企業CD] "
     xSql = xSql & " ,[店舗CD] "
     xSql = xSql & " ,[部門CD] "
@@ -1879,14 +1895,6 @@ Function afSelectWork_PageKey(ByRef rPageKeyInfo)
     xSql = xSql & " ,[発注日] "
     xSql = xSql & " ,[仕入日] "
     xSql = xSql & " ,[伝票番号] "
-    xSql = xSql & " GROUP BY [企業CD] "
-    xSql = xSql & " ,[店舗CD] "
-    xSql = xSql & " ,[部門CD] "
-    xSql = xSql & " ,[仕入先CD] "
-    xSql = xSql & " ,[営業所CD] "
-    xSql = xSql & " ,[精算仕入日] "
-    xSql = xSql & " ,[発注日] "
-    xSql = xSql & " ,[仕入日] "
 
     Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afSelectWork_PageKey(default_vbsfunction.asp)")
     Select Case xDBResult.Code
@@ -1901,6 +1909,110 @@ Function afSelectWork_PageKey(ByRef rPageKeyInfo)
     Set xParameterList = Nothing
 
     afSelectWork_PageKey = True
+
+End Function
+
+Function afUpdateWork_SetPageNum(ByVal vPageKeyInfo)
+'************************************************************************
+'*  関数名      : Function afUpdateWork_SetPageNum
+'*  機能概要    : ページ数をセット
+'*  引数        : ByVal vPageKeyInfo 改ページキー情報
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
+'************************************************************************
+    afUpdateWork_SetPageNum = False
+
+    Const X_CON_KIGYO_CD          = 0     '企業CD
+    Const X_CON_TENPO_CD          = 1     '店舗CD
+    Const X_CON_BUMON_CD          = 2     '部門CD
+    Const X_CON_SHIIRESAKI_CD     = 3     '仕入先CD
+    Const X_CON_EIGYOSYO_CD       = 4     '営業所CD
+    Const X_CON_SEISAN            = 5     '精算仕入日
+    Const X_CON_HACCHUBI          = 6     '発注日
+    Const X_CON_SHIIREBI          = 7     '仕入日
+    Const X_CON_DENPYO_NUM        = 8     '伝票番号
+
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+    Dim xIdx
+    Dim xPage
+    Dim xTmpKey         '前回改ページキー
+    Dim xDenpyoCnt      '1ページの伝票数(4まで)
+    Dim xIdx_KeyArr     '改ページキーチェック用
+
+    xPage = 1
+    xTmpKey = vPageKeyInfo(0)
+    xDenpyoCnt = 0
+
+    For xIdx = 0 To Ubound(vPageKeyInfo)
+        '改ページキーが変わった場合、改ページ
+        For xIdx_KeyArr = X_CON_KIGYO_CD To X_CON_SHIIREBI
+            If xTmpKey(xIdx_KeyArr) <> vPageKeyInfo(xIdx,xIdx_KeyArr) Then
+                xPage = xPage + 1
+                xDenpyoCnt = 0
+                xTmpKey = vPageKeyInfo(xIdx)
+            End If
+        Next
+
+        '伝票数が4を超えている場合改ページ
+        xDenpyoCnt = xDenpyoCnt + 1
+        If xDenpyoCnt > 4 Then
+                xPage = xPage + 1
+                xDenpyoCnt = 1
+        End If
+
+        Set xParameterList = New ParameterList
+        'SQL文
+        xSql = ""
+        xSql = xSql & "UPDATE [SVS_納品明細書4伝票k] "
+        xSql = xSql & " SET ﾍﾟｰｼﾞ数 = ? "
+        xSql = xSql & " WHERE [SESSIONID] = ?"
+        xSql = xSql & " AND [作成日時] = ?"
+        xSql = xSql & " AND [サーバー名] = ?"
+        xSql = xSql & " AND [企業CD] = ? "
+        xSql = xSql & " AND [店舗CD] = ? "
+        xSql = xSql & " AND [部門CD] = ? "
+        xSql = xSql & " AND [仕入先CD] = ? "
+        xSql = xSql & " AND [営業所CD] = ? "
+        xSql = xSql & " AND [精算仕入日] = ? "
+        xSql = xSql & " AND [発注日] = ? "
+        xSql = xSql & " AND [仕入日] = ? "
+        xSql = xSql & " AND [伝票番号] = ? "
+        Call xParameterList.AddNumeric(xPage, 4, 0)                 'ﾍﾟｰｼﾞ数, numeric(4, 0)
+        Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
+        Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
+        Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
+        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_KIGYO_CD), 8, 0)        '企業CD, numeric(8, 0)
+        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_TENPO_CD), 4, 0)        '店舗CD, numeric(4, 0)
+        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_BUMON_CD), 4, 0)        '部門CD, numeric(4, 0)
+        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_SHIIRESAKI_CD), 8, 0)   '仕入先CD, numeric(8, 0)
+        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_EIGYOSYO_CD), 3, 0)     '営業所CD, numeric(3, 0)
+        Call xParameterList.AddVarchar(vPageKeyInfo(xIdx, X_CON_SEISAN), 10)            '精算仕入日, varchar(10)
+        Call xParameterList.AddVarchar(vPageKeyInfo(xIdx, X_CON_HACCHUBI), 10)          '発注日, varchar(10)
+        Call xParameterList.AddVarchar(vPageKeyInfo(xIdx, X_CON_SHIIREBI), 10)          '仕入日, varchar(10)
+        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_DENPYO_NUM), 8, 0)      '伝票番号, numeric(8, 0)
+
+        'UPDATE実行
+        Set xDBResult = cfExecuteSql(xSql, xParameterList, "afUpdateWork_SetPageNum(default_vbsfunction.asp)")
+        Select Case xDBResult.Code
+        Case SQL_SUCCESS
+
+        Case Else
+            'SQL_NG
+            If xDBResult.IsSystemRetryPossible() Then
+                aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+            Else
+                aplngResultCode = G_CON_RESULT_CODE_NG
+            End If
+            Set xParameterList = Nothing
+            Exit Function
+        End Select
+        Set xParameterList = Nothing
+    Next
+
+    afUpdateWork_SetPageNum = True
 
 End Function
 
