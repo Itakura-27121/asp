@@ -767,7 +767,7 @@ Function afInsertWork4Denpyo_MeisaiSearch()
     '                        　⇒明細金額そのまま（計算方法と明細金額が一致）
     xSql = xSql & "          ELSE [S_仕入伝票MF].[店舗仕入金額] "
     xSql = xSql & "      END AS [店舗金額] "
-    xSql = xSql & ",[VS_仕入伝票HF].[伝票発行区分]"
+    xSql = xSql & ",[仕入伝票].[伝票発行区分]"
     xSql = xSql & ",[M_企業仕入先].[消費税計算区分] AS 税出力区分"
     xSql = xSql & ",[仕入伝票].[店舗伝票金額_内税込] AS 合計金額"
     xSql = xSql & ",0"      '選択ﾌﾗｸﾞ
