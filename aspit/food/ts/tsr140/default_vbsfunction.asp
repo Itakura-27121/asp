@@ -2609,6 +2609,7 @@ Function afUpdateWork_AheadData()
     xSql = xSql & " WHERE [SESSIONID] = ?"
     xSql = xSql & " AND [作成日時] = ?"
     xSql = xSql & " AND [サーバー名] = ?"
+    xSql = xSql & " AND [選択ﾌﾗｸﾞ] = 1"
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
     Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
