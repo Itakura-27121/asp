@@ -990,56 +990,56 @@ Function afInsertWork4Denpyo_Preview()
     afInsertWork4Denpyo_Preview = False
 
     '初期化処理
-    If afDeleteWork_FirstInsertData() Then
+    If Not afDeleteWork_FirstInsertData() Then
         Exit Function
     End If
-    If afUpdateWork_InitializeAheadFlag() Then
+    If Not afUpdateWork_InitializeAheadFlag() Then
         Exit Function
     End If
 
     '足りない明細行を追加
     Dim xMeisaiData
-    If afSelectWork_MaxLineNumber(xMeisaiData) Then
+    If Not afSelectWork_MaxLineNumber(xMeisaiData) Then
         Exit Function
     End If
-    If afInsertWork_MeisaiData(xMeisaiData) Then
+    If Not afInsertWork_MeisaiData(xMeisaiData) Then
         Exit Function
     End If
 
     '伝票計データ登録
-    If afInsertWork_DenpyoData() Then
+    If Not afInsertWork_DenpyoData() Then
         Exit Function
     End If
 
     '科目計出力がONの場合、科目計データ登録
     If aplngOutputCondition_Subjects = 1 Then
-        If afInsertWork_EmptyData(2) Then
+        If Not afInsertWork_EmptyData(2) Then
             Exit Function
         End If
-        If afInsertWork_KamokuData() Then
+        If Not afInsertWork_KamokuData() Then
             Exit Function
         End If
     End If
 
     '総計出力がONの場合、総計データ登録
     If aplngOutputCondition_Total = 1 Then
-        If afInsertWork_EmptyData(4) Then
+        If Not afInsertWork_EmptyData(4) Then
             Exit Function
         End If
-        If afInsertWork_ZeiritsubetsuData() Then
+        If Not afInsertWork_ZeiritsubetsuData() Then
             Exit Function
         End If
-        If afInsertWork_TotalData() Then
+        If Not afInsertWork_TotalData() Then
             Exit Function
         End If
     End If
 
     '改ページキーを取得し、ページ数をセット
     Dim xPageKeyInfo
-    If afSelectWork_PageKey(xPageKeyInfo) Then
+    If Not afSelectWork_PageKey(xPageKeyInfo) Then
         Exit Function
     End If
-    If afUpdateWork_SetPageNum(xPageKeyInfo) Then
+    If Not afUpdateWork_SetPageNum(xPageKeyInfo) Then
         Exit Function
     End If
 
@@ -1047,12 +1047,12 @@ Function afInsertWork4Denpyo_Preview()
     If aplngOutputTarget_Ahead = 1 Then
         If aplngOutputTarget_Report = 1 Then
             '提出用と控えの両方を出力する場合
-            If afInsertWork_AheadData() Then
+            If Not afInsertWork_AheadData() Then
                 Exit Function
             End If
         Else
             '控えのみ出力する場合
-            If afUpdateWork_AheadData() Then
+            If Not afUpdateWork_AheadData() Then
                 Exit Function
             End If
         End If
@@ -1818,7 +1818,7 @@ Function afInsertWork_ZeiritsubetsuData()
     afInsertWork_ZeiritsubetsuData = False
 
     '税種別合計情報を取得
-    If afSelectWork_SumInfo(xSumInfo) Then
+    If Not afSelectWork_SumInfo(xSumInfo) Then
         Exit Function
     End If
 
