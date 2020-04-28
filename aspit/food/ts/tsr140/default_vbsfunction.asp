@@ -1793,12 +1793,68 @@ Function afInsertWork_ZeiritsubetsuData()
     Const X_CON_HYOJI_FLAG_ZEIRITSUBETSU1 = 5   '表示ﾌﾗｸﾞ:税率別計1
     Const X_CON_HYOJI_FLAG_ZEIRITSUBETSU2 = 6   '表示ﾌﾗｸﾞ:税率別計2
 
+    '税種別合計情報xSumInfoのインデックス
+    Const X_CON_SUM_INFO_LABEL_KYUZEIRITSU  = 0
+    Const X_CON_SUM_INFO_TAX_KYUZEIRITSU    = 1
+    Const X_CON_SUM_INFO_SUM_KYUZEIRITSU    = 2
+    Const X_CON_SUM_INFO_LABEL_KEIGEN       = 3
+    Const X_CON_SUM_INFO_TAX_KEIGEN         = 4
+    Const X_CON_SUM_INFO_SUM_KEIGEN         = 5
+    Const X_CON_SUM_INFO_LABEL_HYOJUN       = 6
+    Const X_CON_SUM_INFO_TAX_HYOJUN         = 7
+    Const X_CON_SUM_INFO_SUM_HYOJUN         = 8
+    Const X_CON_SUM_INFO_LABEL_HIKAZEI      = 9
+    Const X_CON_SUM_INFO_TAX_HIKAZEI        = 10
+    Const X_CON_SUM_INFO_SUM_HIKAZEI        = 11
+
     Dim xSql
     Dim xParameterList
     Dim xDBResult
     Dim xIdx
+    Dim xSumInfo
+    Dim InsertDataCnt
+    Dim xInsertData(4, 3)   '登録するラベル・消費税・合計金額の情報
 
     afInsertWork_ZeiritsubetsuData = False
+
+    '税種別合計情報を取得
+    If afSelectWork_SumInfo(xSumInfo) Then
+        Exit Function
+    End If
+
+    '登録用データ作成
+    InsertDataCnt = 0
+    If xSumInfo(X_CON_SUM_INFO_SUM_KYUZEIRITSU) <> 0 Then
+        xInsertData(InsertDataCnt, 0) = xSumInfo(X_CON_SUM_INFO_LABEL_KYUZEIRITSU)
+        xInsertData(InsertDataCnt, 1) = xSumInfo(X_CON_SUM_INFO_TAX_KYUZEIRITSU)
+        xInsertData(InsertDataCnt, 2) = xSumInfo(X_CON_SUM_INFO_SUM_KYUZEIRITSU)
+        InsertDataCnt = InsertDataCnt + 1
+    End If
+    If xSumInfo(X_CON_SUM_INFO_SUM_KEIGEN) <> 0 Then
+        xInsertData(InsertDataCnt, 0) = xSumInfo(X_CON_SUM_INFO_LABEL_KEIGEN)
+        xInsertData(InsertDataCnt, 1) = xSumInfo(X_CON_SUM_INFO_TAX_KEIGEN)
+        xInsertData(InsertDataCnt, 2) = xSumInfo(X_CON_SUM_INFO_SUM_KEIGEN)
+        InsertDataCnt = InsertDataCnt + 1
+    End If
+    If xSumInfo(X_CON_SUM_INFO_SUM_HYOJUN) <> 0 Then
+        xInsertData(InsertDataCnt, 0) = xSumInfo(X_CON_SUM_INFO_LABEL_HYOJUN)
+        xInsertData(InsertDataCnt, 1) = xSumInfo(X_CON_SUM_INFO_TAX_HYOJUN)
+        xInsertData(InsertDataCnt, 2) = xSumInfo(X_CON_SUM_INFO_SUM_HYOJUN)
+        InsertDataCnt = InsertDataCnt + 1
+    End If
+    If xSumInfo(X_CON_SUM_INFO_SUM_HIKAZEI) <> 0 Then
+        xInsertData(InsertDataCnt, 0) = xSumInfo(X_CON_SUM_INFO_LABEL_HIKAZEI)
+        xInsertData(InsertDataCnt, 1) = xSumInfo(X_CON_SUM_INFO_TAX_HIKAZEI)
+        xInsertData(InsertDataCnt, 2) = xSumInfo(X_CON_SUM_INFO_SUM_HIKAZEI)
+        InsertDataCnt = InsertDataCnt + 1
+    End If
+    If InsertDataCnt < 4 Then
+        For xIdx = InsertDataCnt To 4
+            xInsertData(xIdx, 0) = ""
+            xInsertData(xIdx, 1) = 0
+            xInsertData(xIdx, 2) = 0
+        Next
+    End If
 
     For xIdx = X_CON_HYOJI_FLAG_ZEIRITSUBETSU1 To X_CON_HYOJI_FLAG_ZEIRITSUBETSU2
 
@@ -1834,7 +1890,7 @@ Function afInsertWork_ZeiritsubetsuData()
         xSql = xSql & ",[消費税_税率1]"
         xSql = xSql & ",[合計金額_税率1]"
         xSql = xSql & ",[ラベル用_税率2]"
-        xSql = xSql & ",[消費税率_税率2]"
+        xSql = xSql & ",[消費税_税率2]"
         xSql = xSql & ",[合計金額_税率2]"
         xSql = xSql & ") "
         xSql = xSql & "SELECT"
@@ -1862,39 +1918,12 @@ Function afInsertWork_ZeiritsubetsuData()
         xSql = xSql & ",0"  '行番号
         xSql = xSql & ",1"  '選択ﾌﾗｸﾞ
         xSql = xSql & ",0"  '初回登録ﾌﾗｸﾞ
-
-        If xIdx = X_CON_HYOJI_FLAG_ZEIRITSUBETSU1 Then
-            xSql = xSql & ",CASE WHEN SUM([合計欄_旧税率_税抜合計]) = 0 THEN ''"
-            xSql = xSql & "     ELSE '旧税率対象'"
-            xSql = xSql & "     END"                          'ラベル用_税率1(旧税率)
-            xSql = xSql & ",CASE WHEN SUM([合計欄_旧税率_税抜合計]) = 0 THEN 0"
-            xSql = xSql & "     ELSE SUM([合計欄_旧税率_消費税]"
-            xSql = xSql & "     END"                          '消費税_税率1(旧税率)
-            xSql = xSql & ",SUM([合計欄_旧税率_税抜合計])"    '合計金額_税率1(旧税率)
-
-            xSql = xSql & ",CASE WHEN SUM([合計欄_軽減税率_税抜合計]) = 0 THEN ''"
-            xSql = xSql & "     ELSE [合計欄_軽減税率_税率値] + '%対象'"
-            xSql = xSql & "     END"                            'ラベル用_税率2(軽減税率)
-            xSql = xSql & ",CASE WHEN SUM([合計欄_軽減税率_税抜合計]) = 0 THEN 0"
-            xSql = xSql & "     ELSE SUM([合計欄_軽減税率_消費税]"
-            xSql = xSql & "     END"                            '消費税_税率2(軽減税率)
-            xSql = xSql & ",SUM([合計欄_軽減税率_税抜合計])"    '合計金額_税率2(軽減税率)
-        Else
-            xSql = xSql & ",CASE WHEN SUM([合計欄_標準税率_税抜合計]) = 0 THEN ''"
-            xSql = xSql & "     ELSE [合計欄_標準税率_税率値] + '%対象'"
-            xSql = xSql & "     END"                            'ラベル用_税率1(標準税率)
-            xSql = xSql & ",CASE WHEN SUM([合計欄_標準税率_税抜合計]) = 0 THEN 0"
-            xSql = xSql & "     ELSE SUM([合計欄_標準税率_消費税]"
-            xSql = xSql & "     END"                            '消費税_税率1(標準税率)
-            xSql = xSql & ",SUM([合計欄_標準税率_税抜合計])"    '合計金額_税率1(標準税率)
-
-            xSql = xSql & ",CASE WHEN SUM([合計欄_非課税合計]) = 0 THEN ''"
-            xSql = xSql & "     '非課税対象'"
-            xSql = xSql & "     END"                     'ラベル用_税率2(非課税)
-            xSql = xSql & ",0"                           '消費税_税率2(非課税)
-            xSql = xSql & ",SUM([合計欄_非課税合計])"    '合計金額_税率2(非課税)
-        End If
-
+        xSql = xSql & ",?"  'ラベル用_税率1
+        xSql = xSql & ",?"  '消費税_税率1
+        xSql = xSql & ",?"  '合計金額_税率1
+        xSql = xSql & ",?"  'ラベル用_税率2
+        xSql = xSql & ",?"  '消費税_税率2
+        xSql = xSql & ",?"  '合計金額_税率2
         xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
         xSql = xSql & "WHERE [SESSIONID] = ?"
         xSql = xSql & "AND [作成日時] = ?"
@@ -1904,6 +1933,23 @@ Function afInsertWork_ZeiritsubetsuData()
         xSql = xSql & "AND [行番号] = 1"
 
         Call xParameterList.AddNumeric(xidx, 1, 0)    '表示ﾌﾗｸﾞ, varNumeric(1, 0)
+
+        If xIdx = X_CON_HYOJI_FLAG_ZEIRITSUBETSU1 Then
+            Call xParameterList.AddVarchar(xInsertData(0 ,0), 20)       'ラベル用_税率1, varchar(20)
+            Call xParameterList.AddNumeric(xInsertData(0 ,1), 8, 0)     '消費税_税率1, numeric(8, 0)
+            Call xParameterList.AddNumeric(xInsertData(0 ,2), 8, 0)     '合計金額_税率1, numeric(8, 0)
+            Call xParameterList.AddVarchar(xInsertData(1 ,0), 20)       'ラベル用_税率2, varchar(20)
+            Call xParameterList.AddNumeric(xInsertData(1 ,1), 8, 0)     '消費税_税率2, numeric(8, 0)
+            Call xParameterList.AddNumeric(xInsertData(1 ,2), 8, 0)     '合計金額_税率2, numeric(8, 0)
+        Else
+            Call xParameterList.AddVarchar(xInsertData(2 ,0), 20)       'ラベル用_税率1, varchar(20)
+            Call xParameterList.AddNumeric(xInsertData(2 ,1), 8, 0)     '消費税_税率1, numeric(8, 0)
+            Call xParameterList.AddNumeric(xInsertData(2 ,2), 8, 0)     '合計金額_税率1, numeric(8, 0)
+            Call xParameterList.AddVarchar(xInsertData(3 ,0), 20)       'ラベル用_税率2, varchar(20)
+            Call xParameterList.AddNumeric(xInsertData(3 ,1), 8, 0)     '消費税_税率2, numeric(8, 0)
+            Call xParameterList.AddNumeric(xInsertData(3 ,2), 8, 0)     '合計金額_税率2, numeric(8, 0)
+        End If
+
         Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
         Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
@@ -1939,6 +1985,74 @@ Function afInsertWork_ZeiritsubetsuData()
         Set xParameterList = Nothing
 
     Next
+
+End Function
+
+Function afSelectWork_SumInfo(ByRef rSumInfo)
+'************************************************************************
+'*	関数名		: Function afSelectWork_SumInfo
+'*	機能概要	: 税種別合計情報を取得
+'*  引数        : ByRef rSumInfo 税種別合計データ
+'*	戻り値		: True:成功、False:失敗
+'*	備考		: 
+'*  更新履歴　  : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
+'************************************************************************
+    Dim xSql
+    Dim xParameterLis
+    Dim xDBResult
+
+    afSelectWork_SumInfo = False
+
+    Set xParameterList = New ParameterList
+
+    xSql = xSql & "SELECT "
+    xSql = xSql & "  '旧税率対象' "
+    xSql = xSql & " ,SUM([合計欄_旧税率_消費税]) "
+    xSql = xSql & " ,SUM([合計欄_旧税率_税抜合計]) "
+    xSql = xSql & " ,[合計欄_軽減税率_税率値] + '%対象' "
+    xSql = xSql & " ,SUM([合計欄_軽減税率_消費税]) "
+    xSql = xSql & " ,SUM([合計欄_軽減税率_税抜合計]) "
+    xSql = xSql & " ,[合計欄_標準税率_税率値] + '%対象' "
+    xSql = xSql & " ,SUM([合計欄_標準税率_消費税]) "
+    xSql = xSql & " ,SUM([合計欄_標準税率_税抜合計]) "
+    xSql = xSql & " ,'非課税対象' "
+    xSql = xSql & " ,0 "
+    xSql = xSql & " ,SUM([合計欄_非課税合計]) "
+
+    xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
+    xSql = xSql & "WHERE [SESSIONID] = ?"
+    xSql = xSql & "AND [作成日時] = ?"
+    xSql = xSql & "AND [サーバー名] = ?"
+    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1"
+    xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 1"
+    xSql = xSql & "AND [行番号] = 1"
+
+    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
+
+    xSql = xSql & "GROUP BY [企業CD]"
+    xSql = xSql & ",[店舗CD]"
+    xSql = xSql & ",[部門CD]"
+    xSql = xSql & ",[仕入先CD]"
+    xSql = xSql & ",[営業所CD]"
+    xSql = xSql & ",[仕入日]"
+    xSql = xSql & ",[精算仕入日]"
+    xSql = xSql & ",[発注日]"
+
+    Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afSelectWork_SumInfo(default_vbsfunction.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        rSumInfo = xDBResult.RecordTbl
+    Case SQL_DATA_NONE
+    Case Else
+        'SQL_NG
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
+
+    afSelectWork_SumInfo = True
 
 End Function
 
