@@ -1538,9 +1538,6 @@ Function afInsertWork_DenpyoData()
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
     Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
 
-    xSql = xSql & "ORDER BY [企業CD]"
-    xSql = xSql & ",[伝票番号]"
-
     'INSERT実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_DenpyoData(default_vbsfunction.asp)")
     Select Case xDBResult.Code
