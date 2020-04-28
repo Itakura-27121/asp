@@ -15,6 +15,7 @@ Response.Clear()
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '************************************************************************
     Const IDX_HAKKOU_KUBUN           = 0
     Const IDX_DENPYO_BANGOU          = 1
@@ -67,6 +68,14 @@ Response.Clear()
     apstrReducedTaxStartDate         = apRequestDataMap.GetStr("strReducedTaxStartDate")
     apstrPdfType                     = ""
     aplngResultCode                  = G_CON_RESULT_CODE_SUCCESSFUL
+    aplngOutputMethod                = apRequestDataMap.GetLng("OutputMethod", P_CON_OUTPUT_METHOD_TANPYO)
+    aplngOutputCondition_Subjects    = apRequestDataMap.GetLng("OutputCondition_" & P_CON_OUTPUT_CONDITION_SUBJECTS, False)
+    aplngOutputCondition_Total       = apRequestDataMap.GetLng("OutputCondition_" & P_CON_OUTPUT_CONDITION_TOTAL, False)
+    aplngAhead                       = apRequestDataMap.GetLng("Ahead", P_CON_AHEAD_EVERY)
+    aplngOutputTarget_Report         = apRequestDataMap.GetLng("OutputTarget_" & P_CON_OUTPUT_TARGET_REPORT, True)
+    aplngOutputTarget_Ahead          = apRequestDataMap.GetLng("OutputTarget_" & P_CON_OUTPUT_TARGET_AHEAD, True)
+    aplngPushSelectAll               = apRequestDataMap.GetLng("lngPushSelectAll", 0)
+    aplngIsSelectAll                 = apRequestDataMap.GetLng("lngIsSelectAll", 0)
     
     '仕入日設定
     If apstrSourceId = "" Then
@@ -125,6 +134,7 @@ Sub asAjaxMain()
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '************************************************************************
     
     If apblnIsError Then
@@ -147,10 +157,16 @@ Sub asAjaxMain()
         '--------------------------------------------------------
         ' 検索結果を全てワークテーブルに登録
         '--------------------------------------------------------
-        If Not afInsertWork_MeisaiSearch() Then
-            Exit Sub
+        If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
+            If Not afInsertWork_MeisaiSearch() Then
+                Exit Sub
+            End If
+        Else
+            If Not afInsertWork4Denpyo_MeisaiSearch() Then
+                Exit Sub
+            End If
         End If
-    
+
         '情報のセット(ループ数など)
         Call asSetShiireSearchInfo()
 
@@ -171,13 +187,21 @@ Sub asAjaxMain()
 
     Else
         '--------------------------------------------------------
-        ' 画面の内容をワークテーブルに反映
+        ' 画面再表示時の処理
         '--------------------------------------------------------
-        If Not afUpdateWork_Input(0,apstrNotSelectFlgList, apstrNotSelectTableKubunList) Then
-            Exit Sub
-        End If
-        If Not afUpdateWork_Input(1,apstrSelectFlgList, apstrSelectTableKubunList) Then
-            Exit Sub
+        If aplngPushSelectAll Then
+            '全選択・全選択解除押下時の処理
+            If Not afUpdateWork_SelectAll(aplngIsSelectAll) Then
+                Exit Sub
+            End If
+        Else
+            'ページ遷移、表示件数変更時の処理
+            If Not afUpdateWork_Input(0,apstrNotSelectFlgList, apstrNotSelectTableKubunList) Then
+                Exit Sub
+            End If
+            If Not afUpdateWork_Input(1,apstrSelectFlgList, apstrSelectTableKubunList) Then
+                Exit Sub
+            End If
         End If
     End If
     
@@ -203,6 +227,7 @@ Function afGetWorkDataList()
 '*  備考        :
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*          　  : Rev 19.7.10  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '************************************************************************
     Dim xlngRecordFrom              '検索行番号開始
     Dim xlngRecordTo                '検索行番号開始
@@ -218,11 +243,21 @@ Function afGetWorkDataList()
     Set xParameterList = New ParameterList
     xSql = ""
     
+    Dim xLoopFrom
+    Dim xLoopTo
+    If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
+        xLoopFrom = P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE
+        xLoopTo = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE
+    Else
+        xLoopFrom = P_CON_SHORI_TARGET_TABLE_4DENPYO
+        xLoopTo = P_CON_SHORI_TARGET_TABLE_4DENPYO
+    End If
+
     Dim xTargetTable
     Dim xTable
     Dim xTempCount
     xTempCount = 0
-    For xTargetTable = apPdfOutputLoopFrom To apPdfOutputLoopTo
+    For xTargetTable = xLoopFrom To xLoopTo
     
         xTable = afGetShoriTargetTableName(xTargetTable)
         xSql = ""
@@ -272,7 +307,11 @@ Function afGetWorkDataList()
         xSql = xSql & ",[店舗名]"
         xSql = xSql & ",[部門名]"
         xSql = xSql & ",[仕入先名]"
-        xSql = xSql & ",[店舗伝票合計金額]"
+        If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
+            xSql = xSql & ",[店舗伝票合計金額]"
+        Else
+            xSql = xSql & ",[合計金額]"
+        End If
         xSql = xSql & ",[選択ﾌﾗｸﾞ]"
 	    xSql = xSql & ",? AS テーブル区分"
 	    Call xParameterList.AddNumeric(xTargetTable, 1, 0)		'テーブル区分… numeric(1,0)
@@ -284,8 +323,12 @@ Function afGetWorkDataList()
         Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
         Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
-        If apPdfOutputLoopTo - xTargetTable = 1 Then
-            xSql = xSql & " UNION "
+        If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
+            If apPdfOutputLoopTo - xTargetTable = 1 Then
+                xSql = xSql & " UNION "
+            End If
+        Else
+            xSql = xSql & " AND [初回登録ﾌﾗｸﾞ] = 1"
         End If
     Next 
     xSql = xSql & " ) AS TMP_納品明細書 "
@@ -328,6 +371,7 @@ Sub asCreateHtml_MeisaiSearch()
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '************************************************************************
     If apstrSourceId = "" Then
         '検索ボタン押下時
@@ -335,6 +379,17 @@ Sub asCreateHtml_MeisaiSearch()
 <div class="clearfix">
     <div class="divKensakuFrame" style=" width:700px;">
         <table>
+        <tr>
+            <td>出力形式</td>
+            <td>：</td>
+            <td colspan="4">
+                <% If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then %>
+                    単票(6行明細)
+                <% Else %>
+                    一覧(6行明細×4伝票)
+                <% End If %>
+            </td>
+        </tr>
         <tr>
             <td>精算仕入日</td>
             <td>：</td>
@@ -379,6 +434,47 @@ Sub asCreateHtml_MeisaiSearch()
             <td colspan="4" nowrap><% cwStr(apstrShiiresakiName) %></td>
         <% End If %>
         </tr>
+        <% If aplngOutputMethod = P_CON_OUTPUT_METHOD_ICHIRAN Then %>
+            <tr>
+                <td>表示条件</td>
+                <td>：</td>
+                <td>
+                    <% If aplngOutputCondition_Subjects Then %>
+                        科目計出力
+                        <% If aplngOutputCondition_Total Then %>
+                            、総計出力
+                        <% End If %>
+                    <% ElseIf aplngOutputCondition_Total Then %>
+                        総計出力
+                    <% Else %>
+                        無し
+                    <% End If %>
+                </td>
+                <td>控え出力方法</td>
+                <td>：</td>
+                <td>
+                    <% If aplngAhead = P_CON_AHEAD_EVERY Then %>
+                        伝票毎
+                    <% Else %>
+                        最後にまとめる
+                    <% End If %>
+                </td>
+            </tr>
+            <tr>
+                <td>出力対象</td>
+                <td>：</td>
+                <td colspan="4">
+                    <% If aplngOutputTarget_Report Then %>
+                        納品明細書
+                        <% If aplngOutputTarget_Ahead Then %>
+                            、納品明細書(控)
+                        <% End If %>
+                    <% ElseIf aplngOutputTarget_Ahead Then %>
+                        納品明細書(控)
+                    <% End If %>
+                </td>
+            </tr>
+        <% End If %>
         </table>
     </div>
 </div>
@@ -429,10 +525,18 @@ Sub asCreateHtml_MeisaiSearch_Result()
 <tr>
     <td width="90px">
         <img src="<% cwStr(G_CON_IMG_BTN_SUB_SELECT_ALL) %>" id="imgSelectAll_MeisaiSearch" class="img_button" alt="全選択" title="全選択"
-         onclick="$('#divResult_MeisaiSearch input.blnSelectFlg').prop('checked', true);" />
+         onclick="asReDisplay_MeisaiSearch(this);" />
     </td>
     <td width="90px">
         <img src="<% cwStr(G_CON_IMG_BTN_SUB_SELECT_ALL_CANCEL) %>" id="imgSelectAllCancel_MeisaiSearch" class="img_button" alt="全選択解除" title="全選択解除"
+         onclick="asReDisplay_MeisaiSearch(this);" />
+    </td>
+    <td width="90px">
+        <img src="<% cwStr(G_CON_IMG_BTN_SUB_SELECT_ALL_INPAGE) %>" id="imgSelectAllInPage_MeisaiSearch" class="img_button" alt="ページ内全選択" title="ページ内全選択"
+         onclick="$('#divResult_MeisaiSearch input.blnSelectFlg').prop('checked', true);" />
+    </td>
+    <td width="90px">
+        <img src="<% cwStr(G_CON_IMG_BTN_SUB_SELECT_ALL_CANCEL_INPAGE) %>" id="imgSelectAllCancelInPage_MeisaiSearch" class="img_button" alt="ページ内全選択解除" title="ページ内全選択解除"
          onclick="$('#divResult_MeisaiSearch input.blnSelectFlg').prop('checked', false);" />
     </td>
     <td width="45px">

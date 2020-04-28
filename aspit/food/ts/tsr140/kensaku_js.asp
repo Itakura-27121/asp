@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '************************************************************************
 
 
@@ -18,6 +19,7 @@ Sub asCreateJavascriptHtml_Kensaku()
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '************************************************************************
     
     '-----------------------------------------------------------------------------------
@@ -73,6 +75,12 @@ $(function(){
     apKensakuParameter.addCookieDef("lngDenpyoBangou");
     apKensakuParameter.addCookieDef("MeishoShubetu");
     apKensakuParameter.addCookieDef("DenpyoHakkou");
+    apKensakuParameter.addCookieDef("OutputMethod");
+    apKensakuParameter.addCookieDef("OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_SUBJECTS) %>");
+    apKensakuParameter.addCookieDef("OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_TOTAL) %>");
+    apKensakuParameter.addCookieDef("Ahead");
+    apKensakuParameter.addCookieDef("OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_REPORT) %>");
+    apKensakuParameter.addCookieDef("OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>");
     apMeisaiParameter = cfCreateParameterObj();
     <%'DateObj取得'%>
     apUpdateDateFrom = cfCreateDateObj("dateSeisanShiireFrom", "精算仕入日(From)");
@@ -176,6 +184,8 @@ $(function(){
         
     });
     
+    <%'出力形式 '%>
+    $(document).on("click", "#DivOutputMethod input[name=OutputMethod]", asChangeOutputMethod);
     <%'伝票番号・指定方法 '%>
     $(document).on("click", "#idDenpyoBangouShiteiMethod input[name=lngDenpyoBangou]", asChangeCodeShiteiMethod);
     <%'カレンダーの設定 '%>
@@ -199,6 +209,7 @@ $(function(){
 '*  引数        : vResetFlg : リセットフラグ
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
+'*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '************************************************************************
 %>
 function asInitialize(vResetFlg) {
@@ -212,7 +223,30 @@ function asInitialize(vResetFlg) {
     $("#lngDenpyoBangou_" + csLoadCookie("lngDenpyoBangou", <% cwStr(1) %>)).prop("checked",true);
     $("#MeishoShubetu_" + csLoadCookie("MeishoShubetu", <% cwStr(1) %>)).prop("checked",true);
     $("#DenpyoHakkou_" + csLoadCookie("DenpyoHakkou", <% cwStr(1) %>)).prop("checked",true);
+    $("#OutputMethod_" + csLoadCookie("OutputMethod", <% cwStr(P_CON_OUTPUT_METHOD_TANPYO) %>)).prop("checked",true);
+    $("#Ahead_" + csLoadCookie("Ahead", <% cwStr(P_CON_AHEAD_EVERY) %>)).prop("checked",true);
+    if (csLoadCookie("OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_SUBJECTS) %>",0) > 0 ) {
+        $("#OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_SUBJECTS) %>").prop("checked","checked");
+    } else {
+        $("#OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_SUBJECTS) %>").prop("checked","");
+    }
+    if (csLoadCookie("OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_TOTAL) %>",0) > 0 ) {
+        $("#OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_TOTAL) %>").prop("checked","checked");
+    } else {
+        $("#OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_TOTAL) %>").prop("checked","");
+    }
+    if (csLoadCookie("OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_REPORT) %>",1) > 0 ) {
+        $("#OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_REPORT) %>").prop("checked","checked");
+    } else {
+        $("#OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_REPORT) %>").prop("checked","");
+    }
+    if (csLoadCookie("OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>",1) > 0 ) {
+        $("#OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>").prop("checked","checked");
+    } else {
+        $("#OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>").prop("checked","");
+    }
     <%'表示制御 '%>
+    asChangeOutputMethod();
     asChangeCodeShiteiMethod();
     apUpdateDateFrom.setWeekName();
     apUpdateDateTo.setWeekName();
@@ -243,6 +277,7 @@ function asInitialize(vResetFlg) {
 '*  戻り値      : true:チェックOK、false:チェックNG
 '*  備考        : 無し
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
+'*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '************************************************************************
 %>
 function afValidateInput(){
@@ -340,6 +375,26 @@ function afValidateInput(){
             }
         }
     }
+    
+    <%'出力形式：一覧を選択時のチェック '%>
+    var xOutputMethod = $("#DivOutputMethod input[name=OutputMethod]:checked").val();
+    if (xOutputMethod == "<% cwStr(P_CON_OUTPUT_METHOD_ICHIRAN) %>") {
+        <%'精算仕入日：軽減税率開始日の1ヶ月前以降チェック '%>
+        var xOneMonthAgo = new Date($("#hidReducedTaxStartDate").val());
+        xOneMonthAgo.setMonth(xOneMonthAgo.getMonth() - 1);
+        var xFromDate = new Date($xFromY.val() + "/" + $xFromM.val() + "/" + $xFromD.val());
+        if (xFromDate < xOneMonthAgo) {
+            alert("「出力形式：一覧」選択時は、2019年10月度以降の精算仕入日を指定してください");
+            return false;
+        }
+        <%'出力対象：未選択チェック '%>
+        var xOutputTarget = $("#DivOutputTarget input[name=OutputTarget]:checked").val();
+        if (xOutputTarget == null) {
+            alert("出力対象を一つ以上選択してください");
+            return false;
+        }
+    }
+
     return true;
 }
 
@@ -371,6 +426,28 @@ function asToggleDivKensaku(vFlg) {
     $("#imgBtnSearchLayer").attr("title",(vFlg ? "検索条件を閉じる" : "検索条件を開く"))
                            .attr("alt",  (vFlg ? "検索条件を閉じる" : "検索条件を開く"))
                            .attr("src",  (vFlg ? P_CON_IMG_BTN_CLOSE_SEARCH_LAYER : P_CON_IMG_BTN_OPEN_SEARCH_LAYER));
+}
+<%'
+'************************************************************************
+'*  JS関数名    : asChangeOutputMethod
+'*  機能概要    : 出力形式の変更時処理
+'*  引数        : 無し
+'*  備考        : 無し
+'*  更新履歴    : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
+'************************************************************************
+%>
+function asChangeOutputMethod() {
+    var xOutputMethod = $("#DivOutputMethod input[name=OutputMethod]:checked").val();
+    switch (xOutputMethod) {
+        case "<% cwStr(P_CON_OUTPUT_METHOD_TANPYO) %>":
+            //単票
+            $(".row_ichiran_setting").hide();
+            break;
+        case "<% cwStr(P_CON_OUTPUT_METHOD_ICHIRAN) %>":
+            //一覧
+            $(".row_ichiran_setting").show();
+            break;
+    }
 }
 <%'
 '************************************************************************
@@ -554,9 +631,13 @@ function afValidateInput_MeisaiSearch() {
 '*  備考        : 無し
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '************************************************************************
 %>
 function asReDisplay_MeisaiSearch(vObj) {
+
+    var xPushSelectAll = 0;
+    var xIsSelectAll = 0;
 
     if (vObj != undefined) {
         $("#strSourceId").val(vObj.id);
@@ -586,6 +667,14 @@ function asReDisplay_MeisaiSearch(vObj) {
         case "lngMeisaiDisplayCount":       <%'表示件数変更'%>
             $("#hidCurrentPage").val(1);
             $("#lngPageHoukou").val(0);
+            break;
+        case "imgSelectAll_MeisaiSearch":   <%'全選択'%>
+            xPushSelectAll = 1;
+            xIsSelectAll = 1;
+            break;
+        case "imgSelectAllCancel_MeisaiSearch":     <%'全選択解除'%>
+            xPushSelectAll = 1;
+            xIsSelectAll = 0;
             break;
         }
 
@@ -619,6 +708,10 @@ function asReDisplay_MeisaiSearch(vObj) {
     xDataMap["strNotSelectFlgList"] = xNotChkDenpyoNo.join(",");
     xDataMap["strSelectTableKubunList"] = xChkTableKubun.join(",");
     xDataMap["strNotSelectTableKubunList"] = xNotChkTableKubun.join(",");
+
+    xDataMap["lngPushSelectAll"] = xPushSelectAll;
+    xDataMap["lngIsSelectAll"] = xIsSelectAll;
+    xDataMap["OutputMethod"] = $("#DivOutputMethod input[name=OutputMethod]:checked").val();
 
     asDebugShowMap(xDataMap, "asReDisplay_MeisaiSearch");
     <%' 明細の検索条件部以外をクリア '%>

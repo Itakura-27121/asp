@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  ‹@”\ŠT—v    : ’è”‚¨‚æ‚ÑAŽÀŽ¿“I‚É’è”‚Å‚ ‚éƒ‚ƒWƒ…[ƒ‹ƒOƒ[ƒoƒ‹•Ï”‚ÌéŒ¾
 '*  ”õl        : 
 '*  XV—š—ð    : Rev 16.8.25 V‹Kì¬ by ‹g‘º‚Ý
+'*              : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
 '************************************************************************
 
 'yƒ|[ƒ^ƒ‹ƒVƒXƒeƒ€IDz
@@ -81,6 +82,22 @@ Const P_CON_RESULT_CODE_SHIIRESAKI_MASTER_NONE      = 103       'Žd“üæƒ}ƒXƒ^‚ª“
 Const P_CON_SEISIKI_MEISHO     = 1  '³Ž®–¼Ì 
 Const P_CON_RYAKUSHO           = 2  '—ªÌ
 
+'yo—ÍŒ`Ž®z
+Const P_CON_OUTPUT_METHOD_TANPYO  = 0   '’P•[
+Const P_CON_OUTPUT_METHOD_ICHIRAN = 1   'ˆê——
+
+'y•\Ž¦ðŒz
+Const P_CON_OUTPUT_CONDITION_SUBJECTS = 0   '‰È–ÚŒvo—Í
+Const P_CON_OUTPUT_CONDITION_TOTAL    = 1   '‘Œvo—Í
+
+'yT‚¦o—Í•û–@z
+Const P_CON_AHEAD_EVERY = 0     '“`•[–ˆ
+Const P_CON_AHEAD_END   = 1     '“`•[–ˆ
+
+'yo—Í‘ÎÛz
+Const P_CON_OUTPUT_TARGET_REPORT = 0    '”[•i–¾×‘
+Const P_CON_OUTPUT_TARGET_AHEAD  = 1    '”[•i–¾×‘(T)
+
 'y“`•[”Ô†z
 Const P_CON_DENPYO_VALUE  = 0	'’lŽw’è
 Const P_CON_DENPYO_VALUES = 1	'•¡”Žw’è
@@ -110,6 +127,7 @@ aparrMaxCount(6) = 100
 'ˆ—‘ÎÛƒe[ƒuƒ‹‹æ•ª
 Const P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE = 1 '[SVS_”[•i–¾×‘]‚È‚Ç
 Const P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE  = 2 '[SVS_”[•i–¾×‘k]‚È‚Ç
+Const P_CON_SHORI_TARGET_TABLE_4DENPYO       = 3 '[SVS_”[•i–¾×‘4“`•[k]‚È‚Ç
 
 'Žd“ü“úŒŸõƒ‚[ƒh(aplngShiirebiSearchMode)
 Const P_CON_SHIIREBI_SEARCH_MODE_NONE          = 0 '‘ÎÛ‚È‚µ
@@ -124,5 +142,14 @@ Dim P_CON_IMG_BTN_OPEN_SEARCH_LAYER
     P_CON_IMG_BTN_CLOSE_SEARCH_LAYER = G_CON_IMG_BTN_CLOSE_SEARCH_LAYER_TH
     P_CON_IMG_BTN_OPEN_SEARCH_LAYER  = G_CON_IMG_BTN_OPEN_SEARCH_LAYER_TH
 
+'ySVS_”[•i–¾×‘4“`•[k.•\Ž¦Ì×¸Þz
+Const P_CON_WK_NOHINMEISAI_DISPFLG_DENPYOSUM                    = 0     '“`•[Œv
+Const P_CON_WK_NOHINMEISAI_DISPFLG_MEISAI                       = 1     '–¾×
+Const P_CON_WK_NOHINMEISAI_DISPFLG_EMPTYLINE_KAMOKUSUM          = 2     '‰È–ÚŒv‘O‚Ì‹ós
+Const P_CON_WK_NOHINMEISAI_DISPFLG_KAMOKUSUM                    = 3     '‰È–ÚŒv
+Const P_CON_WK_NOHINMEISAI_DISPFLG_EMPTYLINE_ALLSUM             = 4     '‘‡Œv‘O‚Ì‹ós
+Const P_CON_WK_NOHINMEISAI_DISPFLG_SUM_1                        = 5     '‡Œvs1
+Const P_CON_WK_NOHINMEISAI_DISPFLG_SUM_2                        = 6     '‡Œvs2
+Const P_CON_WK_NOHINMEISAI_DISPFLG_ALLSUM                       = 7     '‘‡Œv
 
 %>
