@@ -1013,7 +1013,7 @@ Function afInsertWork4Denpyo_Preview()
 
     '科目計出力がONの場合、科目計データ登録
     If aplngOutputCondition_Subjects = 1 Then
-        If Not afInsertWork_EmptyData(2) Then
+        If Not afInsertWork_EmptyData(P_CON_WK_NOHINMEISAI_DISPFLG_EMPTYLINE_KAMOKUSUM) Then
             Exit Function
         End If
         If Not afInsertWork_KamokuData() Then
@@ -1023,7 +1023,7 @@ Function afInsertWork4Denpyo_Preview()
 
     '総計出力がONの場合、総計データ登録
     If aplngOutputCondition_Total = 1 Then
-        If Not afInsertWork_EmptyData(4) Then
+        If Not afInsertWork_EmptyData(P_CON_WK_NOHINMEISAI_DISPFLG_EMPTYLINE_ALLSUM) Then
             Exit Function
         End If
         If Not afInsertWork_ZeiritsubetsuData() Then

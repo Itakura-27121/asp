@@ -142,5 +142,14 @@ Dim P_CON_IMG_BTN_OPEN_SEARCH_LAYER
     P_CON_IMG_BTN_CLOSE_SEARCH_LAYER = G_CON_IMG_BTN_CLOSE_SEARCH_LAYER_TH
     P_CON_IMG_BTN_OPEN_SEARCH_LAYER  = G_CON_IMG_BTN_OPEN_SEARCH_LAYER_TH
 
+'ySVS_”[•i–¾×‘4“`•[k.•\Ž¦Ì×¸Þz
+Const P_CON_WK_NOHINMEISAI_DISPFLG_DENPYOSUM                    = 0     '“`•[Œv
+Const P_CON_WK_NOHINMEISAI_DISPFLG_MEISAI                       = 1     '–¾×
+Const P_CON_WK_NOHINMEISAI_DISPFLG_EMPTYLINE_KAMOKUSUM          = 2     '‰È–ÚŒv‘O‚Ì‹ós
+Const P_CON_WK_NOHINMEISAI_DISPFLG_KAMOKUSUM                    = 3     '‰È–ÚŒv
+Const P_CON_WK_NOHINMEISAI_DISPFLG_EMPTYLINE_ALLSUM             = 4     '‘‡Œv‘O‚Ì‹ós
+Const P_CON_WK_NOHINMEISAI_DISPFLG_SUM_1                        = 5     '‡Œvs1
+Const P_CON_WK_NOHINMEISAI_DISPFLG_SUM_2                        = 6     '‡Œvs2
+Const P_CON_WK_NOHINMEISAI_DISPFLG_ALLSUM                       = 7     '‘‡Œv
 
 %>
