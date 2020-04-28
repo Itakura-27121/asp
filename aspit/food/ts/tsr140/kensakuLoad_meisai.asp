@@ -1,21 +1,21 @@
-ï»¿<%@ Language=VBScript %>
+<%@ Language=VBScript %>
 <% Option Explicit %>
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
-' INCLUDE (include_ajax.aspã¨å€‹åˆ¥INCLUDEã‚’è¨˜è¼‰ã™ã‚‹ã“ã¨)
+' INCLUDE (include_ajax.asp‚ÆŒÂ•ÊINCLUDE‚ğ‹LÚ‚·‚é‚±‚Æ)
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tsr140/include_ajax.asp"-->
 <%
 Response.Clear()
 '************************************************************************
-'*  ãƒ•ã‚¡ã‚¤ãƒ«å  : kensakuLoad_meisai.asp
-'*  æ©Ÿèƒ½æ¦‚è¦    : æ¤œç´¢å‡¦ç†æ™‚ã®ajaxå‡¦ç†
-'*  å‚™è€ƒ        : 
-'*  æ›´æ–°å±¥æ­´    : Rev 16.8.25 æ–°è¦ä½œæˆ by å‰æ‘ã¿
-'*              : Rev 19.7.18  No.18_015 è»½æ¸›ç¨ç‡å¯¾å¿œ(s-57) - â‘¢å—ç™ºæ³¨ï¼šå‡ºåŠ›æ©Ÿèƒ½ by åŠ›ä¹…
-'*              : Rev 20.4.16  No.90 ã€å¤–é£Ÿä¼æ¥­å´ã€‘ç´å“æ˜ç´°æ›¸ã®4ä¼ç¥¨å‡ºåŠ›ï¼ˆs-1036ï¼‰ by å»£ç€¬
+'*  ƒtƒ@ƒCƒ‹–¼  : kensakuLoad_meisai.asp
+'*  ‹@”\ŠT—v    : ŒŸõˆ—‚Ìajaxˆ—
+'*  ”õl        : 
+'*  XV—š—ğ    : Rev 16.8.25 V‹Kì¬ by ‹g‘º‚İ
+'*              : Rev 19.7.18  No.18_015 ŒyŒ¸Å—¦‘Î‰(s-57) - ‡Bó”­’Fo—Í‹@”\ by —Í‹v
+'*              : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
 '************************************************************************
     Const IDX_HAKKOU_KUBUN           = 0
     Const IDX_DENPYO_BANGOU          = 1
@@ -29,14 +29,14 @@ Response.Clear()
     Const IDX_TABLE_KUBUN            = 9
 
     '--------------------------------------------------------
-    ' ã‚»ãƒƒã‚·ãƒ§ãƒ³ãƒã‚§ãƒƒã‚¯
+    ' ƒZƒbƒVƒ‡ƒ“ƒ`ƒFƒbƒN
     '--------------------------------------------------------
     If Not cfValidateSessionConnection() Then
         Err.Raise 9999, , "Session Timeout"
     End If
     
     '--------------------------------------------------------
-    ' POSTã•ã‚ŒãŸå€¤ã‚’å–å¾—
+    ' POST‚³‚ê‚½’l‚ğæ“¾
     '--------------------------------------------------------
     Set apRequestDataMap = New RequestDataMap
     agstrLogName                     = apRequestDataMap.GetStr("strLogName")
@@ -77,16 +77,16 @@ Response.Clear()
     aplngPushSelectAll               = apRequestDataMap.GetLng("lngPushSelectAll", 0)
     aplngIsSelectAll                 = apRequestDataMap.GetLng("lngIsSelectAll", 0)
     
-    'ä»•å…¥æ—¥è¨­å®š
+    'd“ü“úİ’è
     If apstrSourceId = "" Then
 	    If apdateSeisanShiireTo <= cfFormatDateYMD(DateAdd("m", -1, apstrReducedTaxStartDate)) Then
-            'æ¤œç´¢æ¡ä»¶ï¼šæ—¥ä»˜ToãŒã€Œè»½æ¸›ç¨ç‡é–‹å§‹æ—¥ã®ä¸€æœˆå‰ã€ã‚ˆã‚Šå‰ã®å ´åˆã€æ–°ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã‚’ä½¿ç”¨ã™ã‚‹å¯èƒ½æ€§ã¯ãªã„ã®ã§ã€‚æ—§ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã®ã¿å¯¾è±¡
+            'ŒŸõğŒF“ú•tTo‚ªuŒyŒ¸Å—¦ŠJn“ú‚ÌˆêŒ‘Ov‚æ‚è‘O‚Ìê‡AVƒtƒH[ƒ}ƒbƒg‚ğg—p‚·‚é‰Â”\«‚Í‚È‚¢‚Ì‚ÅB‹ŒƒtƒH[ƒ}ƒbƒg‚Ì‚İ‘ÎÛ
             aplngShiirebiSearchMode = P_CON_SHIIREBI_SEARCH_MODE_BEFORE_REDUCE
         ElseIf apdateSeisanShiireFrom >= cfFormatDateYMD(DateAdd("m", +1, apstrReducedTaxStartDate)) Then
-            'æ¤œç´¢æ¡ä»¶ï¼šæ—¥ä»˜FromãŒã€Œè»½æ¸›ç¨ç‡é–‹å§‹æ—¥ã®ä¸€æœˆå¾Œã€ã‚ˆã‚Šå¾Œã®å ´åˆã€æ—§ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã‚’ä½¿ç”¨ã™ã‚‹å¯èƒ½æ€§ã¯ãªã„ã®ã§ã€‚æ–°ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆã®ã¿å¯¾è±¡
+            'ŒŸõğŒF“ú•tFrom‚ªuŒyŒ¸Å—¦ŠJn“ú‚ÌˆêŒŒãv‚æ‚èŒã‚Ìê‡A‹ŒƒtƒH[ƒ}ƒbƒg‚ğg—p‚·‚é‰Â”\«‚Í‚È‚¢‚Ì‚ÅBVƒtƒH[ƒ}ƒbƒg‚Ì‚İ‘ÎÛ
             aplngShiirebiSearchMode = P_CON_SHIIREBI_SEARCH_MODE_AFTER_REDUCE
         Else
-            'ãã‚Œä»¥å¤–ã®å ´åˆã€[M_ä¼æ¥­ä»•å…¥å…ˆ]ã®è¨­å®šã«ã‚ˆã£ã¦ã¯ã€è»½æ¸›ç¨ç‡é–‹å§‹æ—¥æœˆåº¦é–‹å§‹æ—¥ã‚’è·¨ã„ã§ã„ã‚‹å¯èƒ½æ€§ãŒã‚ã‚‹ã®ã§ã€‚æ–°æ—§ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆå¯¾è±¡
+            '‚»‚êˆÈŠO‚Ìê‡A[M_Šé‹Æd“üæ]‚Ìİ’è‚É‚æ‚Á‚Ä‚ÍAŒyŒ¸Å—¦ŠJn“úŒ“xŠJn“ú‚ğŒ×‚¢‚Å‚¢‚é‰Â”\«‚ª‚ ‚é‚Ì‚ÅBV‹ŒƒtƒH[ƒ}ƒbƒg‘ÎÛ
             aplngShiirebiSearchMode = P_CON_SHIIREBI_SEARCH_MODE_BOTH
         End If
     Else
@@ -94,27 +94,27 @@ Response.Clear()
     End If
 
     If apstrSourceId = "" Then
-        Call csCollectOperationLog("æ¤œç´¢å®Ÿè¡Œ")
+        Call csCollectOperationLog("ŒŸõÀs")
     End If
     
     '--------------------------------------------------
-    ' ãƒ¡ã‚¤ãƒ³å‡¦ç†
+    ' ƒƒCƒ“ˆ—
     '--------------------------------------------------
-    'DBæ¥ç¶š
+    'DBÚ‘±
     If cfConnectDatabase Then
 
-        'ãƒ¡ã‚¤ãƒ³å‡¦ç†å‘¼ã³å‡ºã—
+        'ƒƒCƒ“ˆ—ŒÄ‚Ño‚µ
         Call asAjaxMain()
 
-        'DBæ¥ç¶šè§£é™¤
+        'DBÚ‘±‰ğœ
         Call cfCloseDatabase
     Else
-        'DBæ¥ç¶šã‚¨ãƒ©ãƒ¼
+        'DBÚ‘±ƒGƒ‰[
         aplngResultCode = G_CON_RESULT_CODE_NG
     End If
     
     '--------------------------------------------------------
-    ' è¿”å´ãƒ‡ãƒ¼ã‚¿ä½œæˆ
+    ' •Ô‹pƒf[ƒ^ì¬
     '--------------------------------------------------------
     Response.Clear()
     Response.ContentType = "text/html"
@@ -128,34 +128,34 @@ Response.Clear()
     
 Sub asAjaxMain()
 '************************************************************************
-'*  é–¢æ•°å      : Sub asAjaxMain()
-'*  æ©Ÿèƒ½æ¦‚è¦    : ãƒ¡ã‚¤ãƒ³å‡¦ç†
-'*  å¼•æ•°        : ç„¡ã—
-'*  å‚™è€ƒ        : 
-'*  æ›´æ–°å±¥æ­´    : Rev 16.8.25 æ–°è¦ä½œæˆ by å‰æ‘ã¿
-'*              : Rev 19.7.18  No.18_015 è»½æ¸›ç¨ç‡å¯¾å¿œ(s-57) - â‘¢å—ç™ºæ³¨ï¼šå‡ºåŠ›æ©Ÿèƒ½ by åŠ›ä¹…
-'*              : Rev 20.4.16  No.90 ã€å¤–é£Ÿä¼æ¥­å´ã€‘ç´å“æ˜ç´°æ›¸ã®4ä¼ç¥¨å‡ºåŠ›ï¼ˆs-1036ï¼‰ by å»£ç€¬
+'*  ŠÖ”–¼      : Sub asAjaxMain()
+'*  ‹@”\ŠT—v    : ƒƒCƒ“ˆ—
+'*  ˆø”        : –³‚µ
+'*  ”õl        : 
+'*  XV—š—ğ    : Rev 16.8.25 V‹Kì¬ by ‹g‘º‚İ
+'*              : Rev 19.7.18  No.18_015 ŒyŒ¸Å—¦‘Î‰(s-57) - ‡Bó”­’Fo—Í‹@”\ by —Í‹v
+'*              : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
 '************************************************************************
     
     If apblnIsError Then
-        'ã‚¨ãƒ©ãƒ¼å‹•ä½œã®ç¢ºèª
+        'ƒGƒ‰[“®ì‚ÌŠm”F
         aplngResultCode = G_CON_RESULT_CODE_NG
         Exit Sub
     End If
 
-    'æƒ…å ±ã®ã‚»ãƒƒãƒˆ(ãƒ«ãƒ¼ãƒ—æ•°ãªã©)
+    'î•ñ‚ÌƒZƒbƒg(ƒ‹[ƒv”‚È‚Ç)
     Call asSetShiireSearchInfo()
     
     If apstrSourceId = "" Then
         '--------------------------------------------------------
-        ' ãƒ¯ãƒ¼ã‚¯ãƒ†ãƒ¼ãƒ–ãƒ«å†…ã®ãƒ‡ãƒ¼ã‚¿äº‹å‰å‰Šé™¤
+        ' ƒ[ƒNƒe[ƒuƒ‹“à‚Ìƒf[ƒ^–‘Oíœ
         '--------------------------------------------------------
         If Not afDeleteWork_MeisaiSearch() Then
             Exit Sub
         End If
         
         '--------------------------------------------------------
-        ' æ¤œç´¢çµæœã‚’å…¨ã¦ãƒ¯ãƒ¼ã‚¯ãƒ†ãƒ¼ãƒ–ãƒ«ã«ç™»éŒ²
+        ' ŒŸõŒ‹‰Ê‚ğ‘S‚Äƒ[ƒNƒe[ƒuƒ‹‚É“o˜^
         '--------------------------------------------------------
         If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
             If Not afInsertWork_MeisaiSearch() Then
@@ -167,17 +167,17 @@ Sub asAjaxMain()
             End If
         End If
 
-        'æƒ…å ±ã®ã‚»ãƒƒãƒˆ(ãƒ«ãƒ¼ãƒ—æ•°ãªã©)
+        'î•ñ‚ÌƒZƒbƒg(ƒ‹[ƒv”‚È‚Ç)
         Call asSetShiireSearchInfo()
 
         If aplngShiirebiSearchMode <> P_CON_SHIIREBI_SEARCH_MODE_BEFORE_REDUCE Then
-            'ä¼ç¥¨åˆ¥ç¨ç¨®åˆ¥åˆè¨ˆæƒ…å ±ã®å–å¾—
+            '“`•[•ÊÅí•Ê‡Œvî•ñ‚Ìæ“¾
             Dim xSumInfo
             If Not afSelectDenpyoSumInfo(xSumInfo) Then
                 Exit Sub
             End If
     
-            'ä¼ç¥¨åˆ¥ç¨ç¨®åˆ¥åˆè¨ˆæƒ…å ±ã”ã¨ã«ãƒ¯ãƒ¼ã‚¯ã‚’æ›´æ–°
+            '“`•[•ÊÅí•Ê‡Œvî•ñ‚²‚Æ‚Éƒ[ƒN‚ğXV
             If  Not IsEmpty(xSumInfo) Then
                 If Not afUpdateDenpyoSumData(xSumInfo) Then
                     Exit Sub
@@ -187,15 +187,15 @@ Sub asAjaxMain()
 
     Else
         '--------------------------------------------------------
-        ' ç”»é¢å†è¡¨ç¤ºæ™‚ã®å‡¦ç†
+        ' ‰æ–ÊÄ•\¦‚Ìˆ—
         '--------------------------------------------------------
         If aplngPushSelectAll Then
-            'å…¨é¸æŠãƒ»å…¨é¸æŠè§£é™¤æŠ¼ä¸‹æ™‚ã®å‡¦ç†
+            '‘S‘I‘ğE‘S‘I‘ğ‰ğœ‰Ÿ‰º‚Ìˆ—
             If Not afUpdateWork_SelectAll(aplngIsSelectAll) Then
                 Exit Sub
             End If
         Else
-            'ãƒšãƒ¼ã‚¸é·ç§»ã€è¡¨ç¤ºä»¶æ•°å¤‰æ›´æ™‚ã®å‡¦ç†
+            'ƒy[ƒW‘JˆÚA•\¦Œ”•ÏX‚Ìˆ—
             If Not afUpdateWork_Input(0,apstrNotSelectFlgList, apstrNotSelectTableKubunList) Then
                 Exit Sub
             End If
@@ -206,7 +206,7 @@ Sub asAjaxMain()
     End If
     
     '--------------------------------------------------------
-    ' æ˜ç´°è¡¨ç¤ºç”¨ãƒ‡ãƒ¼ã‚¿ã‚’å–å¾—
+    ' –¾×•\¦—pƒf[ƒ^‚ğæ“¾
     '--------------------------------------------------------
     If Not afGetWorkDataList() Then
         Exit Sub
@@ -220,17 +220,17 @@ End Sub
 
 Function afGetWorkDataList()
 '************************************************************************
-'*  é–¢æ•°å      : Function afGetWorkDataList
-'*  æ©Ÿèƒ½æ¦‚è¦    : æ˜ç´°è¡¨ç¤ºç”¨ãƒ‡ãƒ¼ã‚¿ã‚’å–å¾—
-'*  å¼•æ•°        : ç„¡ã—
-'*  æˆ»ã‚Šå€¤      : True:æ­£å¸¸æ™‚ã€False:ç•°å¸¸æ™‚
-'*  å‚™è€ƒ        :
-'*  æ›´æ–°å±¥æ­´    : Rev 16.8.25 æ–°è¦ä½œæˆ by å‰æ‘ã¿
-'*          ã€€  : Rev 19.7.10  No.18_015 è»½æ¸›ç¨ç‡å¯¾å¿œ(s-57) - â‘¢å—ç™ºæ³¨ï¼šå‡ºåŠ›æ©Ÿèƒ½ by åŠ›ä¹…
-'*              : Rev 20.4.16  No.90 ã€å¤–é£Ÿä¼æ¥­å´ã€‘ç´å“æ˜ç´°æ›¸ã®4ä¼ç¥¨å‡ºåŠ›ï¼ˆs-1036ï¼‰ by å»£ç€¬
+'*  ŠÖ”–¼      : Function afGetWorkDataList
+'*  ‹@”\ŠT—v    : –¾×•\¦—pƒf[ƒ^‚ğæ“¾
+'*  ˆø”        : –³‚µ
+'*  –ß‚è’l      : True:³íAFalse:ˆÙí
+'*  ”õl        :
+'*  XV—š—ğ    : Rev 16.8.25 V‹Kì¬ by ‹g‘º‚İ
+'*          @  : Rev 19.7.10  No.18_015 ŒyŒ¸Å—¦‘Î‰(s-57) - ‡Bó”­’Fo—Í‹@”\ by —Í‹v
+'*              : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
 '************************************************************************
-    Dim xlngRecordFrom              'æ¤œç´¢è¡Œç•ªå·é–‹å§‹
-    Dim xlngRecordTo                'æ¤œç´¢è¡Œç•ªå·é–‹å§‹
+    Dim xlngRecordFrom              'ŒŸõs”Ô†ŠJn
+    Dim xlngRecordTo                'ŒŸõs”Ô†ŠJn
     Dim xSql
     Dim xParameterList
     Dim xDBResult
@@ -262,15 +262,15 @@ Function afGetWorkDataList()
         xTable = afGetShoriTargetTableName(xTargetTable)
         xSql = ""
         xSql = xSql & "SELECT"
-        xSql = xSql & " COUNT(*) AS ä»¶æ•°"
+        xSql = xSql & " COUNT(*) AS Œ”"
         xSql = xSql & " FROM [" & xTable & "] WITH(NOLOCK)"
         xSql = xSql & " WHERE [SESSIONID] = ?"
-        xSql = xSql & " AND [ä½œæˆæ—¥æ™‚] = ?"
-        xSql = xSql & " AND [ã‚µãƒ¼ãƒãƒ¼å] = ?"
-        xSql = xSql & " AND [é¸æŠï¾Œï¾—ï½¸ï¾] = 1"
+        xSql = xSql & " AND [ì¬“ú] = ?"
+        xSql = xSql & " AND [ƒT[ƒo[–¼] = ?"
+        xSql = xSql & " AND [‘I‘ğÌ×¸Ş] = 1"
         Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
-        Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ä½œæˆæ—¥æ™‚, varchar(19)
-        Call xParameterList.AddVarchar(apstrServerName, 20)         'ã‚µãƒ¼ãƒãƒ¼å, varchar(20)    
+        Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ì¬“ú, varchar(19)
+        Call xParameterList.AddVarchar(apstrServerName, 20)         'ƒT[ƒo[–¼, varchar(20)    
 
         Set xDBResult = cfSelectFirstData(xSql, xParameterList, "afGetWorkDataList(kensakuLoad_meisai.asp)")
 
@@ -292,7 +292,7 @@ Function afGetWorkDataList()
     Next 
     aplngSelectFlgCount = xTempCount
 
-    'SQLæ–‡(è¡¨ç¤ºç”¨ãƒªã‚¹ãƒˆå–å¾—)
+    'SQL•¶(•\¦—pƒŠƒXƒgæ“¾)
     xSql = ""    
     
     xSql = xSql & "SELECT * FROM ( "
@@ -300,39 +300,39 @@ Function afGetWorkDataList()
     
         xTable = afGetShoriTargetTableName(xTargetTable)
         xSql = xSql & "SELECT"
-        xSql = xSql & " [ä¼ç¥¨ç™ºè¡ŒåŒºåˆ†]"
-        xSql = xSql & ",[ä¼ç¥¨ç•ªå·]"
-        xSql = xSql & ",[ä¼ç¥¨åŒºåˆ†]"
-        xSql = xSql & ",[ç²¾ç®—ä»•å…¥æ—¥]"
-        xSql = xSql & ",[åº—èˆ—å]"
-        xSql = xSql & ",[éƒ¨é–€å]"
-        xSql = xSql & ",[ä»•å…¥å…ˆå]"
+        xSql = xSql & " [“`•[”­s‹æ•ª]"
+        xSql = xSql & ",[“`•[”Ô†]"
+        xSql = xSql & ",[“`•[‹æ•ª]"
+        xSql = xSql & ",[¸Zd“ü“ú]"
+        xSql = xSql & ",[“X•Ü–¼]"
+        xSql = xSql & ",[•”–å–¼]"
+        xSql = xSql & ",[d“üæ–¼]"
         If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
-            xSql = xSql & ",[åº—èˆ—ä¼ç¥¨åˆè¨ˆé‡‘é¡]"
+            xSql = xSql & ",[“X•Ü“`•[‡Œv‹àŠz]"
         Else
-            xSql = xSql & ",[åˆè¨ˆé‡‘é¡]"
+            xSql = xSql & ",[‡Œv‹àŠz]"
         End If
-        xSql = xSql & ",[é¸æŠï¾Œï¾—ï½¸ï¾]"
-	    xSql = xSql & ",? AS ãƒ†ãƒ¼ãƒ–ãƒ«åŒºåˆ†"
-	    Call xParameterList.AddNumeric(xTargetTable, 1, 0)		'ãƒ†ãƒ¼ãƒ–ãƒ«åŒºåˆ†â€¦ numeric(1,0)
+        xSql = xSql & ",[‘I‘ğÌ×¸Ş]"
+	    xSql = xSql & ",? AS ƒe[ƒuƒ‹‹æ•ª"
+	    Call xParameterList.AddNumeric(xTargetTable, 1, 0)		'ƒe[ƒuƒ‹‹æ•ªc numeric(1,0)
         xSql = xSql & " FROM [" & xTable & "] WITH(NOLOCK)"
         xSql = xSql & " WHERE [SESSIONID] = ?"
-        xSql = xSql & " AND [ä½œæˆæ—¥æ™‚] = ?"
-        xSql = xSql & " AND [ã‚µãƒ¼ãƒãƒ¼å] = ?"
-        xSql = xSql & " AND [è¡Œç•ªå·] = 1"
+        xSql = xSql & " AND [ì¬“ú] = ?"
+        xSql = xSql & " AND [ƒT[ƒo[–¼] = ?"
+        xSql = xSql & " AND [s”Ô†] = 1"
         Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
-        Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ä½œæˆæ—¥æ™‚, varchar(19)
-        Call xParameterList.AddVarchar(apstrServerName, 20)         'ã‚µãƒ¼ãƒãƒ¼å, varchar(20)
+        Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ì¬“ú, varchar(19)
+        Call xParameterList.AddVarchar(apstrServerName, 20)         'ƒT[ƒo[–¼, varchar(20)
         If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
             If apPdfOutputLoopTo - xTargetTable = 1 Then
                 xSql = xSql & " UNION "
             End If
         Else
-            xSql = xSql & " AND [åˆå›ç™»éŒ²ï¾Œï¾—ï½¸ï¾] = 1"
+            xSql = xSql & " AND [‰‰ñ“o˜^Ì×¸Ş] = 1"
         End If
     Next 
-    xSql = xSql & " ) AS TMP_ç´å“æ˜ç´°æ›¸ "
-    xSql = xSql & " ORDER BY [ç²¾ç®—ä»•å…¥æ—¥],[ä¼ç¥¨ç•ªå·]"
+    xSql = xSql & " ) AS TMP_”[•i–¾×‘ "
+    xSql = xSql & " ORDER BY [¸Zd“ü“ú],[“`•[”Ô†]"
     
     Set apMeisaiDBResult = cfSelectPageData(xSql, xParameterList, "afGetWorkDataList(kensakuLoad_meisai.asp)",aplngPageHoukou,aplngDisplayCount,aplngRcdNumber)
     Select Case apMeisaiDBResult.Code
@@ -365,112 +365,112 @@ End Function
 
 Sub asCreateHtml_MeisaiSearch()
 '************************************************************************
-'*  é–¢æ•°å      : Sub asCreateHtml_MeisaiSearch()
-'*  æ©Ÿèƒ½æ¦‚è¦    : æ¤œç´¢å‡¦ç†çµæœHTMLã‚’å‡ºåŠ›ã™ã‚‹
-'*  å¼•æ•°        : ç„¡ã—
-'*  å‚™è€ƒ        : 
-'*  æ›´æ–°å±¥æ­´    : Rev 16.8.25 æ–°è¦ä½œæˆ by å‰æ‘ã¿
-'*              : Rev 19.7.18  No.18_015 è»½æ¸›ç¨ç‡å¯¾å¿œ(s-57) - â‘¢å—ç™ºæ³¨ï¼šå‡ºåŠ›æ©Ÿèƒ½ by åŠ›ä¹…
-'*              : Rev 20.4.16  No.90 ã€å¤–é£Ÿä¼æ¥­å´ã€‘ç´å“æ˜ç´°æ›¸ã®4ä¼ç¥¨å‡ºåŠ›ï¼ˆs-1036ï¼‰ by å»£ç€¬
+'*  ŠÖ”–¼      : Sub asCreateHtml_MeisaiSearch()
+'*  ‹@”\ŠT—v    : ŒŸõˆ—Œ‹‰ÊHTML‚ğo—Í‚·‚é
+'*  ˆø”        : –³‚µ
+'*  ”õl        : 
+'*  XV—š—ğ    : Rev 16.8.25 V‹Kì¬ by ‹g‘º‚İ
+'*              : Rev 19.7.18  No.18_015 ŒyŒ¸Å—¦‘Î‰(s-57) - ‡Bó”­’Fo—Í‹@”\ by —Í‹v
+'*              : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
 '************************************************************************
     If apstrSourceId = "" Then
-        'æ¤œç´¢ãƒœã‚¿ãƒ³æŠ¼ä¸‹æ™‚
+        'ŒŸõƒ{ƒ^ƒ“‰Ÿ‰º
 %>
 <div class="clearfix">
     <div class="divKensakuFrame" style=" width:700px;">
         <table>
         <tr>
-            <td>å‡ºåŠ›å½¢å¼</td>
-            <td>ï¼š</td>
+            <td>o—ÍŒ`®</td>
+            <td>F</td>
             <td colspan="4">
                 <% If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then %>
-                    å˜ç¥¨(6è¡Œæ˜ç´°)
+                    ’P•[(6s–¾×)
                 <% Else %>
-                    ä¸€è¦§(6è¡Œæ˜ç´°Ã—4ä¼ç¥¨)
+                    ˆê——(6s–¾×~4“`•[)
                 <% End If %>
             </td>
         </tr>
         <tr>
-            <td>ç²¾ç®—ä»•å…¥æ—¥</td>
-            <td>ï¼š</td>
+            <td>¸Zd“ü“ú</td>
+            <td>F</td>
             <td colspan="4"><%cwStr(afFormatShiteiKikan(apdateSeisanShiireFrom,apdateSeisanShiireTo)) %></td>
         </tr>
         <tr>
-            <td width="70px">ä¼ç¥¨åŒºåˆ†</td>
-            <td>ï¼š</td>
+            <td width="70px">“`•[‹æ•ª</td>
+            <td>F</td>
             <td width="300px">
                 <% If apDenpyoKubun = 1 Then %>
-                    æ–°è¦
+                    V‹K
                 <% ElseIf apDenpyoKubun = 2 Then %>
-                    è¿”å“
+                    •Ô•i
                 <% ElseIf apDenpyoKubun = 3 Then %>
-                    ç™ºæ³¨åˆ†
+                    ”­’•ª
                 <% Else %>
-                    å…¨ã¦
+                    ‘S‚Ä
                 <% End If %>
             </td>
             
-            <td width="100px">ä»•å…¥å…ˆåç§°ç¨®åˆ¥</td>
-            <td>ï¼š</td>
+            <td width="100px">d“üæ–¼Ìí•Ê</td>
+            <td>F</td>
             <td>
                 <% If apMeishoShubetu = 1 Then %>
-                    æ­£å¼åç§°
+                    ³®–¼Ì
                 <% Else %>
-                    ç•¥ç§°
+                    —ªÌ
                 <% End If %>
             </td>
         </tr>
         <tr>
         <% If Not apblnIsTenpo Then %>
-            <td>åº—èˆ—å</td>
-            <td>ï¼š</td>
+            <td>“X•Ü–¼</td>
+            <td>F</td>
             <td nowrap><% cwStr(apstrTenpoName) %></td>  
-            <td>ä»•å…¥å…ˆå</td>
-            <td>ï¼š</td>
+            <td>d“üæ–¼</td>
+            <td>F</td>
             <td nowrap><% cwStr(apstrShiiresakiName) %></td>
         <% Else %>
-            <td>ä»•å…¥å…ˆå</td>
-            <td>ï¼š</td>
+            <td>d“üæ–¼</td>
+            <td>F</td>
             <td colspan="4" nowrap><% cwStr(apstrShiiresakiName) %></td>
         <% End If %>
         </tr>
         <% If aplngOutputMethod = P_CON_OUTPUT_METHOD_ICHIRAN Then %>
             <tr>
-                <td>è¡¨ç¤ºæ¡ä»¶</td>
-                <td>ï¼š</td>
+                <td>•\¦ğŒ</td>
+                <td>F</td>
                 <td>
                     <% If aplngOutputCondition_Subjects Then %>
-                        ç§‘ç›®è¨ˆå‡ºåŠ›
+                        ‰È–ÚŒvo—Í
                         <% If aplngOutputCondition_Total Then %>
-                            ã€ç·è¨ˆå‡ºåŠ›
+                            A‘Œvo—Í
                         <% End If %>
                     <% ElseIf aplngOutputCondition_Total Then %>
-                        ç·è¨ˆå‡ºåŠ›
+                        ‘Œvo—Í
                     <% Else %>
-                        ç„¡ã—
+                        –³‚µ
                     <% End If %>
                 </td>
-                <td>æ§ãˆå‡ºåŠ›æ–¹æ³•</td>
-                <td>ï¼š</td>
+                <td>T‚¦o—Í•û–@</td>
+                <td>F</td>
                 <td>
                     <% If aplngAhead = P_CON_AHEAD_EVERY Then %>
-                        ä¼ç¥¨æ¯
+                        “`•[–ˆ
                     <% Else %>
-                        æœ€å¾Œã«ã¾ã¨ã‚ã‚‹
+                        ÅŒã‚É‚Ü‚Æ‚ß‚é
                     <% End If %>
                 </td>
             </tr>
             <tr>
-                <td>å‡ºåŠ›å¯¾è±¡</td>
-                <td>ï¼š</td>
+                <td>o—Í‘ÎÛ</td>
+                <td>F</td>
                 <td colspan="4">
                     <% If aplngOutputTarget_Report Then %>
-                        ç´å“æ˜ç´°æ›¸
+                        ”[•i–¾×‘
                         <% If aplngOutputTarget_Ahead Then %>
-                            ã€ç´å“æ˜ç´°æ›¸(æ§)
+                            A”[•i–¾×‘(T)
                         <% End If %>
                     <% ElseIf aplngOutputTarget_Ahead Then %>
-                        ç´å“æ˜ç´°æ›¸(æ§)
+                        ”[•i–¾×‘(T)
                     <% End If %>
                 </td>
             </tr>
@@ -480,7 +480,7 @@ Sub asCreateHtml_MeisaiSearch()
 </div>
 <%If aplngShiirebiSearchMode = P_CON_SHIIREBI_SEARCH_MODE_BOTH Then%>
     <br />
-    <span class="forMessage">â€»è»½æ¸›ç¨ç‡é–‹å§‹æ—¥ã‚’å«ã‚€æœˆåº¦ä»¥é™ã¨ã€ãã‚Œã‚ˆã‚Šã‚‚å‰ã®æœˆåº¦ã¯åˆ¥ã®å¸³ç¥¨ã¨ã—ã¦å‡ºåŠ›ã—ã¾ã™ã€‚</span>
+    <span class="forMessage">¦ŒyŒ¸Å—¦ŠJn“ú‚ğŠÜ‚ŞŒ“xˆÈ~‚ÆA‚»‚ê‚æ‚è‚à‘O‚ÌŒ“x‚Í•Ê‚Ì’ •[‚Æ‚µ‚Äo—Í‚µ‚Ü‚·B</span>
     <div><br /></div>
 <%End If%>
 <div id="divResult_MeisaiSearch">
@@ -488,29 +488,29 @@ Sub asCreateHtml_MeisaiSearch()
 </div>
 <%
     Else
-        'ãƒšãƒ¼ã‚¸é·ç§»æ™‚
+        'ƒy[ƒW‘JˆÚ
         Call asCreateHtml_MeisaiSearch_Result()
     End If
 End Sub
 
 Sub asCreateHtml_MeisaiSearch_Result()
 '************************************************************************
-'*  é–¢æ•°å      : Sub asCreateHtml_MeisaiSearch_Result()
-'*  æ©Ÿèƒ½æ¦‚è¦    : æ¤œç´¢å‡¦ç†çµæœHTMLã‚’å‡ºåŠ›ã™ã‚‹(æ¤œç´¢æ¡ä»¶éƒ¨ä»¥å¤–)
-'*  å¼•æ•°        : ç„¡ã—
-'*  å‚™è€ƒ        : 
-'*  æ›´æ–°å±¥æ­´    : Rev 16.8.25 æ–°è¦ä½œæˆ by å‰æ‘ã¿
-'*              : Rev 19.7.18  No.18_015 è»½æ¸›ç¨ç‡å¯¾å¿œ(s-57) - â‘¢å—ç™ºæ³¨ï¼šå‡ºåŠ›æ©Ÿèƒ½ by åŠ›ä¹…
+'*  ŠÖ”–¼      : Sub asCreateHtml_MeisaiSearch_Result()
+'*  ‹@”\ŠT—v    : ŒŸõˆ—Œ‹‰ÊHTML‚ğo—Í‚·‚é(ŒŸõğŒ•”ˆÈŠO)
+'*  ˆø”        : –³‚µ
+'*  ”õl        : 
+'*  XV—š—ğ    : Rev 16.8.25 V‹Kì¬ by ‹g‘º‚İ
+'*              : Rev 19.7.18  No.18_015 ŒyŒ¸Å—¦‘Î‰(s-57) - ‡Bó”­’Fo—Í‹@”\ by —Í‹v
 '************************************************************************
-    Dim xMaxPage            'ç·ãƒšãƒ¼ã‚¸æ•°
-    Dim xVisibleBtnPrev     'å‰ãƒšãƒ¼ã‚¸ãƒœã‚¿ãƒ³è¡¨ç¤ºã‚¹ã‚¿ã‚¤ãƒ«
-    Dim xVisibleBtnNext     'æ¬¡ãƒšãƒ¼ã‚¸ãƒœã‚¿ãƒ³è¡¨ç¤ºã‚¹ã‚¿ã‚¤ãƒ«
+    Dim xMaxPage            '‘ƒy[ƒW”
+    Dim xVisibleBtnPrev     '‘Oƒy[ƒWƒ{ƒ^ƒ“•\¦ƒXƒ^ƒCƒ‹
+    Dim xVisibleBtnNext     'Ÿƒy[ƒWƒ{ƒ^ƒ“•\¦ƒXƒ^ƒCƒ‹
     Dim xIdx
     
     aplngCurrentCount = 0
 
 
-    ' ç·ãƒšãƒ¼ã‚¸æ•°
+    ' ‘ƒy[ƒW”
     xMaxPage = (aplngDataCount + aplngDisplayCount - 1) \ aplngDisplayCount
     xVisibleBtnPrev = "hidden"
     xVisibleBtnNext = "hidden"
@@ -524,31 +524,31 @@ Sub asCreateHtml_MeisaiSearch_Result()
 <table id="tblPageButtons">
 <tr>
     <td width="90px">
-        <img src="<% cwStr(G_CON_IMG_BTN_SUB_SELECT_ALL) %>" id="imgSelectAll_MeisaiSearch" class="img_button" alt="å…¨é¸æŠ" title="å…¨é¸æŠ"
+        <img src="<% cwStr(G_CON_IMG_BTN_SUB_SELECT_ALL) %>" id="imgSelectAll_MeisaiSearch" class="img_button" alt="‘S‘I‘ğ" title="‘S‘I‘ğ"
          onclick="asReDisplay_MeisaiSearch(this);" />
     </td>
     <td width="90px">
-        <img src="<% cwStr(G_CON_IMG_BTN_SUB_SELECT_ALL_CANCEL) %>" id="imgSelectAllCancel_MeisaiSearch" class="img_button" alt="å…¨é¸æŠè§£é™¤" title="å…¨é¸æŠè§£é™¤"
+        <img src="<% cwStr(G_CON_IMG_BTN_SUB_SELECT_ALL_CANCEL) %>" id="imgSelectAllCancel_MeisaiSearch" class="img_button" alt="‘S‘I‘ğ‰ğœ" title="‘S‘I‘ğ‰ğœ"
          onclick="asReDisplay_MeisaiSearch(this);" />
     </td>
     <td width="90px">
-        <img src="<% cwStr(G_CON_IMG_BTN_SUB_SELECT_ALL_INPAGE) %>" id="imgSelectAllInPage_MeisaiSearch" class="img_button" alt="ãƒšãƒ¼ã‚¸å†…å…¨é¸æŠ" title="ãƒšãƒ¼ã‚¸å†…å…¨é¸æŠ"
+        <img src="<% cwStr(G_CON_IMG_BTN_SUB_SELECT_ALL_INPAGE) %>" id="imgSelectAllInPage_MeisaiSearch" class="img_button" alt="ƒy[ƒW“à‘S‘I‘ğ" title="ƒy[ƒW“à‘S‘I‘ğ"
          onclick="$('#divResult_MeisaiSearch input.blnSelectFlg').prop('checked', true);" />
     </td>
     <td width="90px">
-        <img src="<% cwStr(G_CON_IMG_BTN_SUB_SELECT_ALL_CANCEL_INPAGE) %>" id="imgSelectAllCancelInPage_MeisaiSearch" class="img_button" alt="ãƒšãƒ¼ã‚¸å†…å…¨é¸æŠè§£é™¤" title="ãƒšãƒ¼ã‚¸å†…å…¨é¸æŠè§£é™¤"
+        <img src="<% cwStr(G_CON_IMG_BTN_SUB_SELECT_ALL_CANCEL_INPAGE) %>" id="imgSelectAllCancelInPage_MeisaiSearch" class="img_button" alt="ƒy[ƒW“à‘S‘I‘ğ‰ğœ" title="ƒy[ƒW“à‘S‘I‘ğ‰ğœ"
          onclick="$('#divResult_MeisaiSearch input.blnSelectFlg').prop('checked', false);" />
     </td>
     <td width="45px">
-        <img src="<% cwStr(G_CON_IMG_BTN_SELECTDATA_PDF) %>" id="imgSelectData_PDF_MeisaiSearch" name="imgSelectData_PDF_MeisaiSearch" style="padding:5px;" class="img_button" alt="é¸æŠãƒ‡ãƒ¼ã‚¿å‡ºåŠ›" title="é¸æŠãƒ‡ãƒ¼ã‚¿å‡ºåŠ›"
+        <img src="<% cwStr(G_CON_IMG_BTN_SELECTDATA_PDF) %>" id="imgSelectData_PDF_MeisaiSearch" name="imgSelectData_PDF_MeisaiSearch" style="padding:5px;" class="img_button" alt="‘I‘ğƒf[ƒ^o—Í" title="‘I‘ğƒf[ƒ^o—Í"
          onclick="asPreview('imgSelectData_PDF_MeisaiSearch');" />
     </td>
     <td width="45px">
-        <img src="<% cwStr(G_CON_IMG_BTN_PAGE_PREV2) %>" id="imgPagePrev2_MeisaiSearch" class="img_button" style="visibility:<% cwStr(xVisibleBtnPrev) %>;" alt="å…ˆé ­ãƒšãƒ¼ã‚¸ã«æˆ»ã‚‹" title="å…ˆé ­ãƒšãƒ¼ã‚¸ã«æˆ»ã‚‹"
+        <img src="<% cwStr(G_CON_IMG_BTN_PAGE_PREV2) %>" id="imgPagePrev2_MeisaiSearch" class="img_button" style="visibility:<% cwStr(xVisibleBtnPrev) %>;" alt="æ“ªƒy[ƒW‚É–ß‚é" title="æ“ªƒy[ƒW‚É–ß‚é"
          onclick="asReDisplay_MeisaiSearch(this);" />
     </td>
     <td width="45px">
-        <img src="<% cwStr(G_CON_IMG_BTN_PAGE_PREV) %>" id="imgPagePrev_MeisaiSearch" class="img_button" style="visibility:<% cwStr(xVisibleBtnPrev) %>;" alt="å‰ãƒšãƒ¼ã‚¸ã«æˆ»ã‚‹" title="å‰ãƒšãƒ¼ã‚¸ã«æˆ»ã‚‹"
+        <img src="<% cwStr(G_CON_IMG_BTN_PAGE_PREV) %>" id="imgPagePrev_MeisaiSearch" class="img_button" style="visibility:<% cwStr(xVisibleBtnPrev) %>;" alt="‘Oƒy[ƒW‚É–ß‚é" title="‘Oƒy[ƒW‚É–ß‚é"
          onclick="asReDisplay_MeisaiSearch(this);" />
     </td>
     <td width="150px" class="cell_right">
@@ -561,27 +561,27 @@ Sub asCreateHtml_MeisaiSearch_Result()
             <option value="0" selected>0</option>
         <% End If %>
         </select>
-        /<% cwStr(xMaxPage) %>ãƒšãƒ¼ã‚¸
+        /<% cwStr(xMaxPage) %>ƒy[ƒW
     </td>
     <td width="80px" class="cell_left">
-        ï¼ˆ<% cwStr(aplngDataCount) %>ä»¶ï¼‰
+        i<% cwStr(aplngDataCount) %>Œj
     </td>
     <td width="45px"class="cell_left">
-        <img src="<% cwStr(G_CON_IMG_BTN_PAGE_NEXT) %>" id="imgPageNext_MeisaiSearch" class="img_button" style="visibility:<% cwStr(xVisibleBtnNext) %>;" alt="æ¬¡ãƒšãƒ¼ã‚¸ã«é€²ã‚€" title="æ¬¡ãƒšãƒ¼ã‚¸ã«é€²ã‚€"
+        <img src="<% cwStr(G_CON_IMG_BTN_PAGE_NEXT) %>" id="imgPageNext_MeisaiSearch" class="img_button" style="visibility:<% cwStr(xVisibleBtnNext) %>;" alt="Ÿƒy[ƒW‚Éi‚Ş" title="Ÿƒy[ƒW‚Éi‚Ş"
          onclick="asReDisplay_MeisaiSearch(this);" />
     </td>
     <td width="70px"class="cell_left">
-        <img src="<% cwStr(G_CON_IMG_BTN_PAGE_NEXT2) %>" id="imgPageNext2_MeisaiSearch" class="img_button" style="visibility:<% cwStr(xVisibleBtnNext) %>;" alt="æœ€çµ‚ãƒšãƒ¼ã‚¸ã«é€²ã‚€" title="æœ€çµ‚ãƒšãƒ¼ã‚¸ã«é€²ã‚€"
+        <img src="<% cwStr(G_CON_IMG_BTN_PAGE_NEXT2) %>" id="imgPageNext2_MeisaiSearch" class="img_button" style="visibility:<% cwStr(xVisibleBtnNext) %>;" alt="ÅIƒy[ƒW‚Éi‚Ş" title="ÅIƒy[ƒW‚Éi‚Ş"
          onclick="asReDisplay_MeisaiSearch(this);" />
     </td>
     <td width="200px"  style="padding-right: 10px">
-        è¡¨ç¤ºä»¶æ•°
+        •\¦Œ”
         <select id="lngMeisaiDisplayCount" onfocus="this.prevValue=this.value;" onchange="asReDisplay_MeisaiSearch(this);">
         <% For xIdx = 0 To UBound(aparrMaxCount) %>
             <option value="<% cwStr(aparrMaxCount(xIdx)) %>" <% cwStr(cfCompareToSelected(aplngDisplayCount, aparrMaxCount(xIdx))) %>><% cwStr(aparrMaxCount(xIdx)) %></option>
         <% Next %>
         </select>
-        ä»¶
+        Œ
     </td>
 </tr>
 </table>
@@ -615,23 +615,23 @@ End Sub
 
 Sub asCreateHtml_MeisaiSearch_TableHeader()
 '************************************************************************
-'*  é–¢æ•°å      : Sub asCreateHtml_MeisaiSearch_TableHeader()
-'*  æ©Ÿèƒ½æ¦‚è¦    : æ¤œç´¢å‡¦ç†çµæœã®ãƒ†ãƒ¼ãƒ–ãƒ«ãƒ˜ãƒƒãƒ€HTMLã‚’å‡ºåŠ›ã™ã‚‹
-'*  å¼•æ•°        : ç„¡ã—
-'*  å‚™è€ƒ        : 
-'*  æ›´æ–°å±¥æ­´    : Rev 16.8.25 æ–°è¦ä½œæˆ by å‰æ‘ã¿
+'*  ŠÖ”–¼      : Sub asCreateHtml_MeisaiSearch_TableHeader()
+'*  ‹@”\ŠT—v    : ŒŸõˆ—Œ‹‰Ê‚Ìƒe[ƒuƒ‹ƒwƒbƒ_HTML‚ğo—Í‚·‚é
+'*  ˆø”        : –³‚µ
+'*  ”õl        : 
+'*  XV—š—ğ    : Rev 16.8.25 V‹Kì¬ by ‹g‘º‚İ
 '************************************************************************
 %>
 <tr>
-    <td class="cell_header cell_center" width="40px" nowrap>å‡ºåŠ›</td>
-    <td class="cell_header cell_center" width="70px" nowrap>ä¼ç¥¨ç™ºè¡Œ</td>
-    <td class="cell_header cell_center" width="70px" nowrap>ä¼ç¥¨ç•ªå·</td>
-    <td class="cell_header cell_center" width="70px" nowrap>åŒºåˆ†</td>
-    <td class="cell_header cell_center" width="120" nowrap>ç²¾ç®—ä»•å…¥æ—¥</td>
-    <td class="cell_header cell_center" width="100" nowrap>åº—èˆ—å</td>
-    <td class="cell_header cell_center" width="100px" nowrap>éƒ¨é–€å</td>
-    <td class="cell_header cell_center" width="130px" nowrap>ä»•å…¥å…ˆå</td>
-    <td class="cell_header cell_center" width="100px" nowrap>ä»•å…¥é‡‘é¡</td>
+    <td class="cell_header cell_center" width="40px" nowrap>o—Í</td>
+    <td class="cell_header cell_center" width="70px" nowrap>“`•[”­s</td>
+    <td class="cell_header cell_center" width="70px" nowrap>“`•[”Ô†</td>
+    <td class="cell_header cell_center" width="70px" nowrap>‹æ•ª</td>
+    <td class="cell_header cell_center" width="120" nowrap>¸Zd“ü“ú</td>
+    <td class="cell_header cell_center" width="100" nowrap>“X•Ü–¼</td>
+    <td class="cell_header cell_center" width="100px" nowrap>•”–å–¼</td>
+    <td class="cell_header cell_center" width="130px" nowrap>d“üæ–¼</td>
+    <td class="cell_header cell_center" width="100px" nowrap>d“ü‹àŠz</td>
 </tr>
 <%
 End Sub
@@ -639,57 +639,57 @@ End Sub
 
 Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
 '************************************************************************
-'*  é–¢æ•°å      : Sub asCreateHtml_MeisaiSearch_TableField()
-'*  æ©Ÿèƒ½æ¦‚è¦    : æ¤œç´¢å‡¦ç†çµæœã®ãƒ†ãƒ¼ãƒ–ãƒ«æ˜ç´°HTMLã‚’å‡ºåŠ›ã™ã‚‹
-'*  å¼•æ•°        : ByVal vIdx : ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
-'*  å‚™è€ƒ        : 
-'*  æ›´æ–°å±¥æ­´    : Rev 16.8.25 æ–°è¦ä½œæˆ by å‰æ‘ã¿
-'*          ã€€  : Rev 19.7.10  No.18_015 è»½æ¸›ç¨ç‡å¯¾å¿œ(s-57) - â‘¢å—ç™ºæ³¨ï¼šå‡ºåŠ›æ©Ÿèƒ½ by åŠ›ä¹…
+'*  ŠÖ”–¼      : Sub asCreateHtml_MeisaiSearch_TableField()
+'*  ‹@”\ŠT—v    : ŒŸõˆ—Œ‹‰Ê‚Ìƒe[ƒuƒ‹–¾×HTML‚ğo—Í‚·‚é
+'*  ˆø”        : ByVal vIdx : ƒCƒ“ƒfƒbƒNƒX
+'*  ”õl        : 
+'*  XV—š—ğ    : Rev 16.8.25 V‹Kì¬ by ‹g‘º‚İ
+'*          @  : Rev 19.7.10  No.18_015 ŒyŒ¸Å—¦‘Î‰(s-57) - ‡Bó”­’Fo—Í‹@”\ by —Í‹v
 '************************************************************************
 
 %>
 <tr>
-    <%'å‡ºåŠ›%>
+    <%'o—Í%>
     <td class="cell_field cell_center" nowrap>
         <input type="checkbox" id="blnSelectFlg_<% cwStr(vIdx) %>" name="blnSelectFlg_<% cwStr(vIdx) %>" value="1" class="blnSelectFlg"
          <% cwStr(cfCompareToChecked(CLng(apMeisaiDBResult.RecordTbl(IDX_SELECT_FLG, vIdx)), 1)) %> />
             <input type ="hidden"  id ="hidTargetTableKubun_<%cwStr(vIdx) %>" class ="MeisaiTargetTableKubun"
              value= "<%cwStr(apMeisaiDBResult.RecordTbl(IDX_TABLE_KUBUN, vIdx)) %>" />
     </td>
-    <%'ä¼ç¥¨ç™ºè¡Œ%>
+    <%'“`•[”­s%>
     <td class="cell_field cell_center" nowrap id="lngDenpyoHakkoCode_<% cwStr(vIdx) %>">
         <% If CLng(apMeisaiDBResult.RecordTbl(IDX_HAKKOU_KUBUN, vIdx)) = 1 Then %>
-            æ¸ˆ
+            Ï
         <% End If %>
     </td>
-    <%'ä¼ç¥¨ç•ªå·%>
+    <%'“`•[”Ô†%>
     <td class="cell_field cell_right" nowrap >
        <%cwStr(apMeisaiDBResult.RecordTbl(IDX_DENPYO_BANGOU, vIdx)) %>
        <input type="hidden" id="strDenpyoBangou_<% cwStr(vIdx) %>" value="<%cwStr(apMeisaiDBResult.RecordTbl(IDX_DENPYO_BANGOU, vIdx)) %>" />
     </td>
-    <%'åŒºåˆ†%>
+    <%'‹æ•ª%>
     <td class="cell_field cell_center" nowrap name="lngKubun_<% cwStr(vIdx) %>" id="lngKubun_<% cwStr(vIdx) %>_0">
         <% If  CLng(apMeisaiDBResult.RecordTbl(IDX_DENPYO_KUBUN, vIdx)) = 1 Then %>
-            è¿”å“
+            •Ô•i
         <% End If %>
     </td>
-    <%'ç²¾ç®—ä»•å…¥æ—¥%>
+    <%'¸Zd“ü“ú%>
     <td class="cell_field cell_center" nowrap id="lngSeisanShiirebi_<% cwStr(vIdx) %>">
         <%cwStr(apMeisaiDBResult.RecordTbl(IDX_SEISAN_SHIIREBI, vIdx)) %>
     </td>
-    <%'åº—èˆ—å%>
+    <%'“X•Ü–¼%>
     <td class="cell_field cell_left" nowrap id="strTenpoMei_<% cwStr(vIdx) %>">
         <%cwStr(apMeisaiDBResult.RecordTbl(IDX_TENPO_MEI, vIdx)) %>
     </td>
-    <%'éƒ¨é–€å%>
+    <%'•”–å–¼%>
     <td class="cell_field cell_left" nowrap id="strBumonMei_<% cwStr(vIdx) %>">
         <%cwStr(apMeisaiDBResult.RecordTbl(IDX_BUMON_MEI, vIdx)) %>
     </td>
-    <%'ä»•å…¥å…ˆå%>
+    <%'d“üæ–¼%>
     <td class="cell_field cell_left" nowrap>
         <%cwStr(apMeisaiDBResult.RecordTbl(IDX_SHIIRESAKI_MEI, vIdx)) %>
     </td>
-    <%'ä»•å…¥é‡‘é¡%>
+    <%'d“ü‹àŠz%>
     <td class="cell_field cell_right" nowrap>
         <%cwStr(FormatNumber(apMeisaiDBResult.RecordTbl(IDX_DENPYO_GOUKEI_KINGAKU, vIdx),0)) %>
     </td>
@@ -701,11 +701,11 @@ End Sub
 
 Sub asCreateHtml_MeisaiSearch_Error()
 '************************************************************************
-'*  é–¢æ•°å      : Sub asCreateHtml_MeisaiSearch_Error()
-'*  æ©Ÿèƒ½æ¦‚è¦    : ã‚¨ãƒ©ãƒ¼æ™‚ã®æ¤œç´¢å‡¦ç†çµæœHTMLã‚’å‡ºåŠ›ã™ã‚‹
-'*  å¼•æ•°        : ç„¡ã—
-'*  å‚™è€ƒ        : 
-'*  æ›´æ–°å±¥æ­´    : Rev 16.8.25 æ–°è¦ä½œæˆ by å‰æ‘ã¿
+'*  ŠÖ”–¼      : Sub asCreateHtml_MeisaiSearch_Error()
+'*  ‹@”\ŠT—v    : ƒGƒ‰[‚ÌŒŸõˆ—Œ‹‰ÊHTML‚ğo—Í‚·‚é
+'*  ˆø”        : –³‚µ
+'*  ”õl        : 
+'*  XV—š—ğ    : Rev 16.8.25 V‹Kì¬ by ‹g‘º‚İ
 '************************************************************************
     
     Response.Clear()
