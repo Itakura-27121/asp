@@ -997,6 +997,12 @@ Function afInsertWork4Denpyo_Preview()
         Exit Function
     End If
 
+    '足りない明細行を追加
+    Dim xMeisaiData
+    If afSelectWork_MaxLineNumber(xMeisaiData) Then
+        Exit Function
+    End If
+
     '伝票計データ登録
     If afInsertWork_DenpyoData() Then
         Exit Function
@@ -1146,6 +1152,56 @@ Function afUpdateWork_InitializeAheadFlag()
     Set xParameterList = Nothing
 
     afUpdateWork_InitializeAheadFlag = True
+
+End Function
+
+Function afSelectWork_MaxLineNumber(ByRef rMeisaiData)
+'************************************************************************
+'*	関数名		: Function afSelectWork_MaxLineNumber
+'*	機能概要	: 伝票ごとの最終行を取得
+'*  引数        : ByRef rMeisaiData 明細データ
+'*	戻り値		: True:成功、False:失敗
+'*	備考		: 
+'*  更新履歴　  : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
+'************************************************************************
+    Dim xSql
+    Dim xParameterLis
+    Dim xDBResult
+
+    afSelectWork_MaxLineNumber = False
+
+    Set xParameterList = New ParameterList
+
+    xSql = xSql & "SELECT [企業CD] "
+    xSql = xSql & " ,[伝票番号] "
+    xSql = xSql & " ,MAX([行番号]) AS 最終行 "
+    xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH (NOLOCK) "
+    xSql = xSql & "WHERE [SESSIONID] = ? "
+    xSql = xSql & " AND [作成日時] = ? "
+    xSql = xSql & " AND [サーバー名] = ? "
+    xSql = xSql & " AND [選択ﾌﾗｸﾞ] = 1 "
+    xSql = xSql & " AND [表示ﾌﾗｸﾞ] = 1 "
+
+    Call xParameterList.AddVarchar(Session.SessionID,20)	 'SESSIONID…Varchar(20)
+    Call xParameterList.AddVarchar(apstrWorkCreateDate,19)	 '作成日付…Varchar(19)
+    Call xParameterList.AddVarchar(apstrServerName,20)	     'サーバー名…Varchar(20)
+
+    xSql = xSql & " GROUP BY [企業CD] "
+    xSql = xSql & " ,[伝票番号] "
+
+    Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afSelectWork_MaxLineNumber(default_vbsfunction.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        rMeisaiData = xDBResult.RecordTbl
+    Case SQL_DATA_NONE
+    Case Else
+        'SQL_NG
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
+
+    afSelectWork_MaxLineNumber = True
 
 End Function
 
