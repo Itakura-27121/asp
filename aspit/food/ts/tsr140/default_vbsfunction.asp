@@ -1197,6 +1197,8 @@ Function afSelectWork_MaxLineNumber(ByRef rMeisaiData)
     Case SQL_SUCCESS
         rMeisaiData = xDBResult.RecordTbl
     Case SQL_DATA_NONE
+        aplngResultCode = G_CON_RESULT_CODE_NO_DATA
+        Exit Function
     Case Else
         'SQL_NG
         Set xParameterList = Nothing
