@@ -1168,7 +1168,7 @@ Function afSelectWork_MaxLineNumber(ByRef rMeisaiData)
 '*  更新履歴　  : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '************************************************************************
     Dim xSql
-    Dim xParameterLis
+    Dim xParameterList
     Dim xDBResult
 
     afSelectWork_MaxLineNumber = False
@@ -1998,7 +1998,7 @@ Function afSelectWork_SumInfo(ByRef rSumInfo)
 '*  更新履歴　  : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '************************************************************************
     Dim xSql
-    Dim xParameterLis
+    Dim xParameterList
     Dim xDBResult
 
     afSelectWork_SumInfo = False
