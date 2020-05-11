@@ -1351,15 +1351,15 @@ Function afInsertWork_MeisaiData(ByVal vMeisaiData)
                 xSql = xSql & ",[合計欄_非課税合計] "
                 xSql = xSql & ",[消費税計算方法区分] "
                 xSql = xSql & ",[消費税計算方法切替日] "
-                xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
-                xSql = xSql & "WHERE [SESSIONID] = ?"
-                xSql = xSql & "AND [作成日時] = ?"
-                xSql = xSql & "AND [サーバー名] = ?"
-                xSql = xSql & "AND [企業CD] = ?"
-                xSql = xSql & "AND [伝票番号] = ?"
-                xSql = xSql & "AND [行番号] = 1"
-                xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1"
-                xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 1"
+                xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK) "
+                xSql = xSql & "WHERE [SESSIONID] = ? "
+                xSql = xSql & "AND [作成日時] = ? "
+                xSql = xSql & "AND [サーバー名] = ? "
+                xSql = xSql & "AND [企業CD] = ? "
+                xSql = xSql & "AND [伝票番号] = ? "
+                xSql = xSql & "AND [行番号] = 1 "
+                xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+                xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 1 "
 
                 Call xParameterList.AddNumeric(xLineNum, 2, 0)              '行番号, numeric(2, 0)
                 Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
@@ -1528,13 +1528,13 @@ Function afInsertWork_DenpyoData()
     xSql = xSql & ",[合計欄_非課税合計] "
     xSql = xSql & ",[消費税計算方法区分] "
     xSql = xSql & ",[消費税計算方法切替日] "
-    xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
-    xSql = xSql & "WHERE [SESSIONID] = ?"
-    xSql = xSql & "AND [作成日時] = ?"
-    xSql = xSql & "AND [サーバー名] = ?"
-    xSql = xSql & "AND [行番号] = 1"
-    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1"
-    xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 1"
+    xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK) "
+    xSql = xSql & "WHERE [SESSIONID] = ? "
+    xSql = xSql & "AND [作成日時] = ? "
+    xSql = xSql & "AND [サーバー名] = ? "
+    xSql = xSql & "AND [行番号] = 1 "
+    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+    xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 1 "
 
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
@@ -1633,11 +1633,11 @@ Function afInsertWork_EmptyData(ByVal vDisplayFlg)
     xSql = xSql & ",1"  '選択ﾌﾗｸﾞ
     xSql = xSql & ",0"  '初回登録ﾌﾗｸﾞ
     xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
-    xSql = xSql & "WHERE [SESSIONID] = ?"
-    xSql = xSql & "AND [作成日時] = ?"
-    xSql = xSql & "AND [サーバー名] = ?"
-    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1"
-    xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 0"
+    xSql = xSql & "WHERE [SESSIONID] = ? "
+    xSql = xSql & "AND [作成日時] = ? "
+    xSql = xSql & "AND [サーバー名] = ? "
+    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+    xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 0 "
     Call xParameterList.AddNumeric(vDisplayFlg, 1, 0)           '表示ﾌﾗｸﾞ, varNumeric(1, 0)
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
@@ -1740,11 +1740,11 @@ Function afInsertWork_KamokuData()
     xSql = xSql & ",1"  '選択ﾌﾗｸﾞ
     xSql = xSql & ",0"  '初回登録ﾌﾗｸﾞ
     xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
-    xSql = xSql & "WHERE [SESSIONID] = ?"
-    xSql = xSql & "AND [作成日時] = ?"
-    xSql = xSql & "AND [サーバー名] = ?"
-    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1"
-    xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 0"
+    xSql = xSql & "WHERE [SESSIONID] = ? "
+    xSql = xSql & "AND [作成日時] = ? "
+    xSql = xSql & "AND [サーバー名] = ? "
+    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+    xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 0 "
 
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
@@ -1927,12 +1927,12 @@ Function afInsertWork_ZeiritsubetsuData()
         xSql = xSql & ",?"  '消費税_税率2
         xSql = xSql & ",?"  '合計金額_税率2
         xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
-        xSql = xSql & "WHERE [SESSIONID] = ?"
-        xSql = xSql & "AND [作成日時] = ?"
-        xSql = xSql & "AND [サーバー名] = ?"
-        xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1"
-        xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 1"
-        xSql = xSql & "AND [行番号] = 1"
+        xSql = xSql & "WHERE [SESSIONID] = ? "
+        xSql = xSql & "AND [作成日時] = ? "
+        xSql = xSql & "AND [サーバー名] = ? "
+        xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+        xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 1 "
+        xSql = xSql & "AND [行番号] = 1 "
 
         Call xParameterList.AddNumeric(xidx, 1, 0)    '表示ﾌﾗｸﾞ, varNumeric(1, 0)
 
@@ -2022,12 +2022,12 @@ Function afSelectWork_SumInfo(ByRef rSumInfo)
     xSql = xSql & " ,SUM([合計欄_非課税合計]) "
 
     xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
-    xSql = xSql & "WHERE [SESSIONID] = ?"
-    xSql = xSql & "AND [作成日時] = ?"
-    xSql = xSql & "AND [サーバー名] = ?"
-    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1"
-    xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 1"
-    xSql = xSql & "AND [行番号] = 1"
+    xSql = xSql & "WHERE [SESSIONID] = ? "
+    xSql = xSql & "AND [作成日時] = ? "
+    xSql = xSql & "AND [サーバー名] = ? "
+    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+    xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 1 "
+    xSql = xSql & "AND [行番号] = 1 "
 
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
@@ -2166,11 +2166,11 @@ Function afInsertWork_TotalData()
     xSql = xSql & ",SUM([合計欄_標準税率_内税込合計]) "
     xSql = xSql & ",SUM([合計欄_非課税合計]) "
     xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
-    xSql = xSql & "WHERE [SESSIONID] = ?"
-    xSql = xSql & "AND [作成日時] = ?"
-    xSql = xSql & "AND [サーバー名] = ?"
-    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1"
-    xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 0"
+    xSql = xSql & "WHERE [SESSIONID] = ? "
+    xSql = xSql & "AND [作成日時] = ? "
+    xSql = xSql & "AND [サーバー名] = ? "
+    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+    xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 0 "
 
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
@@ -2556,10 +2556,10 @@ Function afInsertWork_AheadData()
     xSql = xSql & ",[消費税計算方法区分] "
     xSql = xSql & ",[消費税計算方法切替日] "
     xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
-    xSql = xSql & "WHERE [SESSIONID] = ?"
-    xSql = xSql & "AND [作成日時] = ?"
-    xSql = xSql & "AND [サーバー名] = ?"
-    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1"
+    xSql = xSql & "WHERE [SESSIONID] = ? "
+    xSql = xSql & "AND [作成日時] = ? "
+    xSql = xSql & "AND [サーバー名] = ? "
+    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
 
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
