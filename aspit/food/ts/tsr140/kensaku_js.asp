@@ -711,7 +711,13 @@ function asReDisplay_MeisaiSearch(vObj) {
 
     xDataMap["lngPushSelectAll"] = xPushSelectAll;
     xDataMap["lngIsSelectAll"] = xIsSelectAll;
+
     xDataMap["OutputMethod"] = $("#DivOutputMethod input[name=OutputMethod]:checked").val();
+    xDataMap["OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_SUBJECTS) %>"] = $("#OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_SUBJECTS) %>").prop("checked");
+    xDataMap["OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_TOTAL) %>"] = $("#OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_TOTAL) %>").prop("checked");
+    xDataMap["Ahead"] = $("#DivAhead input[name=ahead]:checked").val();
+    xDataMap["OutputTarget_Report<% cwStr(P_CON_OUTPUT_TARGET_REPORT) %>"] = $("#OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_REPORT) %>").prop("checked");
+    xDataMap["OutputTarget_Report<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>"] = $("#OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>").prop("checked");
 
     asDebugShowMap(xDataMap, "asReDisplay_MeisaiSearch");
     <%' 明細の検索条件部以外をクリア '%>
@@ -776,6 +782,14 @@ function asPreview(vObjId) {
         xDataMap["strNotSelectFlgList"] = xNotChkDenpyoNo.join(",");
         xDataMap["strSelectTableKubunList"] = xChkTableKubun.join(",");
         xDataMap["strNotSelectTableKubunList"] = xNotChkTableKubun.join(",");
+
+        xDataMap["OutputMethod"] = $("#DivOutputMethod input[name=OutputMethod]:checked").val();
+        xDataMap["OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_SUBJECTS) %>"] = $("#OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_SUBJECTS) %>").prop("checked");
+        xDataMap["OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_TOTAL) %>"] = $("#OutputCondition_<% cwStr(P_CON_OUTPUT_CONDITION_TOTAL) %>").prop("checked");
+        xDataMap["Ahead"] = $("#DivAhead input[name=ahead]:checked").val();
+        xDataMap["OutputTarget_Report<% cwStr(P_CON_OUTPUT_TARGET_REPORT) %>"] = $("#OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_REPORT) %>").prop("checked");
+        xDataMap["OutputTarget_Report<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>"] = $("#OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>").prop("checked");
+
     }else{
         <%'パラメータ取得 '%>
         var xDataMap = apKensakuParameter.getDataMap();
