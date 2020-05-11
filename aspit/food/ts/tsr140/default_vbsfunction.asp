@@ -2306,29 +2306,40 @@ Function afUpdateWork_SetPageNum(ByVal vPageKeyInfo)
     Dim xDBResult
     Dim xIdx
     Dim xPage
-    Dim xTmpKey         '前回改ページキー
+    Dim xTmpKey(9)      '前回改ページキー
     Dim xDenpyoCnt      '1ページの伝票数(4まで)
     Dim xIdx_KeyArr     '改ページキーチェック用
+    Dim xIdx_KeyArr2
 
     xPage = 1
-    xTmpKey = vPageKeyInfo(0)
     xDenpyoCnt = 0
 
-    For xIdx = 0 To Ubound(vPageKeyInfo)
-        '改ページキーが変わった場合、改ページ
-        For xIdx_KeyArr = X_CON_KIGYO_CD To X_CON_SHIIREBI
-            If xTmpKey(xIdx_KeyArr) <> vPageKeyInfo(xIdx,xIdx_KeyArr) Then
+    For xIdx_KeyArr = 0 To Ubound(vPageKeyInfo, 1)
+        xTmpKey(xIdx_KeyArr) = Cstr(vPageKeyInfo(xIdx_KeyArr, 0))
+    Next
+    
+    '伝票ごとのループ
+    For xIdx = 0 To Ubound(vPageKeyInfo, 2)
+        '改ページキー項目のループ
+        For xIdx_KeyArr = 0 To Ubound(vPageKeyInfo, 1)
+            '改ページキーが変わった場合、改ページ
+            If xTmpKey(xIdx_KeyArr) <> Cstr(vPageKeyInfo(xIdx_KeyArr, xIdx)) Then
                 xPage = xPage + 1
                 xDenpyoCnt = 0
-                xTmpKey = vPageKeyInfo(xIdx)
+                For xIdx_KeyArr2 = xIdx_KeyArr To Ubound(vPageKeyInfo, 1)
+                    xTmpKey(xIdx_KeyArr2) = Cstr(vPageKeyInfo(xIdx_KeyArr2, xIdx))
+                Next
             End If
         Next
 
         '伝票数が4を超えている場合改ページ
         xDenpyoCnt = xDenpyoCnt + 1
         If xDenpyoCnt > 4 Then
-                xPage = xPage + 1
-                xDenpyoCnt = 1
+            xPage = xPage + 1
+            xDenpyoCnt = 1
+            For xIdx_KeyArr = 0 To Ubound(vPageKeyInfo, 1)
+                xTmpKey(xIdx_KeyArr) = Cstr(vPageKeyInfo(xIdx_KeyArr, 0))
+            Next
         End If
 
         Set xParameterList = New ParameterList
@@ -2352,15 +2363,15 @@ Function afUpdateWork_SetPageNum(ByVal vPageKeyInfo)
         Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
         Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
-        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_KIGYO_CD), 8, 0)        '企業CD, numeric(8, 0)
-        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_TENPO_CD), 4, 0)        '店舗CD, numeric(4, 0)
-        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_BUMON_CD), 4, 0)        '部門CD, numeric(4, 0)
-        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_SHIIRESAKI_CD), 8, 0)   '仕入先CD, numeric(8, 0)
-        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_EIGYOSYO_CD), 3, 0)     '営業所CD, numeric(3, 0)
-        Call xParameterList.AddVarchar(vPageKeyInfo(xIdx, X_CON_SEISAN), 10)            '精算仕入日, varchar(10)
-        Call xParameterList.AddVarchar(vPageKeyInfo(xIdx, X_CON_HACCHUBI), 10)          '発注日, varchar(10)
-        Call xParameterList.AddVarchar(vPageKeyInfo(xIdx, X_CON_SHIIREBI), 10)          '仕入日, varchar(10)
-        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_DENPYO_NUM), 8, 0)      '伝票番号, numeric(8, 0)
+        Call xParameterList.AddNumeric(vPageKeyInfo(X_CON_KIGYO_CD, xIdx), 8, 0)        '企業CD, numeric(8, 0)
+        Call xParameterList.AddNumeric(vPageKeyInfo(X_CON_TENPO_CD, xIdx), 4, 0)        '店舗CD, numeric(4, 0)
+        Call xParameterList.AddNumeric(vPageKeyInfo(X_CON_BUMON_CD, xIdx), 4, 0)        '部門CD, numeric(4, 0)
+        Call xParameterList.AddNumeric(vPageKeyInfo(X_CON_SHIIRESAKI_CD, xIdx), 8, 0)   '仕入先CD, numeric(8, 0)
+        Call xParameterList.AddNumeric(vPageKeyInfo(X_CON_EIGYOSYO_CD, xIdx), 3, 0)     '営業所CD, numeric(3, 0)
+        Call xParameterList.AddVarchar(vPageKeyInfo(X_CON_SEISAN, xIdx), 10)            '精算仕入日, varchar(10)
+        Call xParameterList.AddVarchar(vPageKeyInfo(X_CON_HACCHUBI, xIdx), 10)          '発注日, varchar(10)
+        Call xParameterList.AddVarchar(vPageKeyInfo(X_CON_SHIIREBI, xIdx), 10)          '仕入日, varchar(10)
+        Call xParameterList.AddNumeric(vPageKeyInfo(X_CON_DENPYO_NUM, xIdx), 8, 0)      '伝票番号, numeric(8, 0)
 
         'UPDATE実行
         Set xDBResult = cfExecuteSql(xSql, xParameterList, "afUpdateWork_SetPageNum(default_vbsfunction.asp)")
