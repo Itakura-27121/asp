@@ -1232,9 +1232,9 @@ Function afInsertWork_MeisaiData(ByVal vMeisaiData)
     afInsertWork_MeisaiData = False
 
     '6行未満の伝票は、不足分に1行目のデータを登録する
-    For xIdx = 0 To UBound(vMeisaiData)
-        If vMeisaiData(xIdx, X_CON_MAX_LINE_NUM) < 6 Then
-            For xLineNum = vMeisaiData(xIdx, X_CON_MAX_LINE_NUM) + 1 To 6
+    For xIdx = 0 To UBound(vMeisaiData, 2)
+        If Clng(vMeisaiData(X_CON_MAX_LINE_NUM, xIdx)) < 6 Then
+            For xLineNum = Clng(vMeisaiData(X_CON_MAX_LINE_NUM, xIdx)) + 1 To 6
                 Set xParameterList = New ParameterList
                 'SQL文
                 xSql = ""
@@ -1365,8 +1365,8 @@ Function afInsertWork_MeisaiData(ByVal vMeisaiData)
                 Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
                 Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
                 Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
-                Call xParameterList.AddNumeric(vMeisaiData(xIdx, X_CON_KIGYO_CD), 8, 0)     '企業CD, numeric(8, 0)
-                Call xParameterList.AddNumeric(vMeisaiData(xIdx, X_CON_DENPYO_NUM), 8, 0)   '伝票番号, numeric(8, 0)
+                Call xParameterList.AddNumeric(vMeisaiData(X_CON_KIGYO_CD, xIdx), 8, 0)     '企業CD, numeric(8, 0)
+                Call xParameterList.AddNumeric(vMeisaiData(X_CON_DENPYO_NUM, xIdx), 8, 0)   '伝票番号, numeric(8, 0)
 
                 'INSERT実行
                 Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_MeisaiData(default_vbsfunction.asp)")
