@@ -220,7 +220,7 @@ Sub asCreateHtml_Kensaku()
             T‚¦o—Í•û–@
         </td>
         <td class="cell_field" colspan="3">
-            <div class="left">
+            <div id="DivAhead" class="left">
                 <label for="Ahead_<% cwStr(P_CON_AHEAD_EVERY) %>">
                     <input type="radio" name="Ahead"
                      id="Ahead_<% cwStr(P_CON_AHEAD_EVERY) %>"

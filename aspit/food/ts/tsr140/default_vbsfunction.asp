@@ -1232,9 +1232,9 @@ Function afInsertWork_MeisaiData(ByVal vMeisaiData)
     afInsertWork_MeisaiData = False
 
     '6行未満の伝票は、不足分に1行目のデータを登録する
-    For xIdx = 0 To UBound(vMeisaiData)
-        If vMeisaiData(xIdx, X_CON_MAX_LINE_NUM) < 6 Then
-            For xLineNum = vMeisaiData(xIdx, X_CON_MAX_LINE_NUM) + 1 To 6
+    For xIdx = 0 To UBound(vMeisaiData, 2)
+        If Clng(vMeisaiData(X_CON_MAX_LINE_NUM, xIdx)) < 6 Then
+            For xLineNum = Clng(vMeisaiData(X_CON_MAX_LINE_NUM, xIdx)) + 1 To 6
                 Set xParameterList = New ParameterList
                 'SQL文
                 xSql = ""
@@ -1351,22 +1351,22 @@ Function afInsertWork_MeisaiData(ByVal vMeisaiData)
                 xSql = xSql & ",[合計欄_非課税合計] "
                 xSql = xSql & ",[消費税計算方法区分] "
                 xSql = xSql & ",[消費税計算方法切替日] "
-                xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
-                xSql = xSql & "WHERE [SESSIONID] = ?"
-                xSql = xSql & "AND [作成日時] = ?"
-                xSql = xSql & "AND [サーバー名] = ?"
-                xSql = xSql & "AND [企業CD] = ?"
-                xSql = xSql & "AND [伝票番号] = ?"
-                xSql = xSql & "AND [行番号] = 1"
-                xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1"
-                xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 1"
+                xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK) "
+                xSql = xSql & "WHERE [SESSIONID] = ? "
+                xSql = xSql & "AND [作成日時] = ? "
+                xSql = xSql & "AND [サーバー名] = ? "
+                xSql = xSql & "AND [企業CD] = ? "
+                xSql = xSql & "AND [伝票番号] = ? "
+                xSql = xSql & "AND [行番号] = 1 "
+                xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+                xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 1 "
 
                 Call xParameterList.AddNumeric(xLineNum, 2, 0)              '行番号, numeric(2, 0)
                 Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
                 Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
                 Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
-                Call xParameterList.AddNumeric(vMeisaiData(xIdx, X_CON_KIGYO_CD), 8, 0)     '企業CD, numeric(8, 0)
-                Call xParameterList.AddNumeric(vMeisaiData(xIdx, X_CON_DENPYO_NUM), 8, 0)   '伝票番号, numeric(8, 0)
+                Call xParameterList.AddNumeric(vMeisaiData(X_CON_KIGYO_CD, xIdx), 8, 0)     '企業CD, numeric(8, 0)
+                Call xParameterList.AddNumeric(vMeisaiData(X_CON_DENPYO_NUM, xIdx), 8, 0)   '伝票番号, numeric(8, 0)
 
                 'INSERT実行
                 Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_MeisaiData(default_vbsfunction.asp)")
@@ -1528,13 +1528,13 @@ Function afInsertWork_DenpyoData()
     xSql = xSql & ",[合計欄_非課税合計] "
     xSql = xSql & ",[消費税計算方法区分] "
     xSql = xSql & ",[消費税計算方法切替日] "
-    xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
-    xSql = xSql & "WHERE [SESSIONID] = ?"
-    xSql = xSql & "AND [作成日時] = ?"
-    xSql = xSql & "AND [サーバー名] = ?"
-    xSql = xSql & "AND [行番号] = 1"
-    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1"
-    xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 1"
+    xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK) "
+    xSql = xSql & "WHERE [SESSIONID] = ? "
+    xSql = xSql & "AND [作成日時] = ? "
+    xSql = xSql & "AND [サーバー名] = ? "
+    xSql = xSql & "AND [行番号] = 1 "
+    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+    xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 1 "
 
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
@@ -1633,11 +1633,11 @@ Function afInsertWork_EmptyData(ByVal vDisplayFlg)
     xSql = xSql & ",1"  '選択ﾌﾗｸﾞ
     xSql = xSql & ",0"  '初回登録ﾌﾗｸﾞ
     xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
-    xSql = xSql & "WHERE [SESSIONID] = ?"
-    xSql = xSql & "AND [作成日時] = ?"
-    xSql = xSql & "AND [サーバー名] = ?"
-    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1"
-    xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 0"
+    xSql = xSql & "WHERE [SESSIONID] = ? "
+    xSql = xSql & "AND [作成日時] = ? "
+    xSql = xSql & "AND [サーバー名] = ? "
+    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+    xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 0 "
     Call xParameterList.AddNumeric(vDisplayFlg, 1, 0)           '表示ﾌﾗｸﾞ, varNumeric(1, 0)
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
@@ -1740,11 +1740,11 @@ Function afInsertWork_KamokuData()
     xSql = xSql & ",1"  '選択ﾌﾗｸﾞ
     xSql = xSql & ",0"  '初回登録ﾌﾗｸﾞ
     xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
-    xSql = xSql & "WHERE [SESSIONID] = ?"
-    xSql = xSql & "AND [作成日時] = ?"
-    xSql = xSql & "AND [サーバー名] = ?"
-    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1"
-    xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 0"
+    xSql = xSql & "WHERE [SESSIONID] = ? "
+    xSql = xSql & "AND [作成日時] = ? "
+    xSql = xSql & "AND [サーバー名] = ? "
+    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+    xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 0 "
 
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
@@ -1927,12 +1927,12 @@ Function afInsertWork_ZeiritsubetsuData()
         xSql = xSql & ",?"  '消費税_税率2
         xSql = xSql & ",?"  '合計金額_税率2
         xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
-        xSql = xSql & "WHERE [SESSIONID] = ?"
-        xSql = xSql & "AND [作成日時] = ?"
-        xSql = xSql & "AND [サーバー名] = ?"
-        xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1"
-        xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 1"
-        xSql = xSql & "AND [行番号] = 1"
+        xSql = xSql & "WHERE [SESSIONID] = ? "
+        xSql = xSql & "AND [作成日時] = ? "
+        xSql = xSql & "AND [サーバー名] = ? "
+        xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+        xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 1 "
+        xSql = xSql & "AND [行番号] = 1 "
 
         Call xParameterList.AddNumeric(xidx, 1, 0)    '表示ﾌﾗｸﾞ, varNumeric(1, 0)
 
@@ -2022,12 +2022,12 @@ Function afSelectWork_SumInfo(ByRef rSumInfo)
     xSql = xSql & " ,SUM([合計欄_非課税合計]) "
 
     xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
-    xSql = xSql & "WHERE [SESSIONID] = ?"
-    xSql = xSql & "AND [作成日時] = ?"
-    xSql = xSql & "AND [サーバー名] = ?"
-    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1"
-    xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 1"
-    xSql = xSql & "AND [行番号] = 1"
+    xSql = xSql & "WHERE [SESSIONID] = ? "
+    xSql = xSql & "AND [作成日時] = ? "
+    xSql = xSql & "AND [サーバー名] = ? "
+    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+    xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 1 "
+    xSql = xSql & "AND [行番号] = 1 "
 
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
@@ -2166,11 +2166,11 @@ Function afInsertWork_TotalData()
     xSql = xSql & ",SUM([合計欄_標準税率_内税込合計]) "
     xSql = xSql & ",SUM([合計欄_非課税合計]) "
     xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
-    xSql = xSql & "WHERE [SESSIONID] = ?"
-    xSql = xSql & "AND [作成日時] = ?"
-    xSql = xSql & "AND [サーバー名] = ?"
-    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1"
-    xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 0"
+    xSql = xSql & "WHERE [SESSIONID] = ? "
+    xSql = xSql & "AND [作成日時] = ? "
+    xSql = xSql & "AND [サーバー名] = ? "
+    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+    xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 0 "
 
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
@@ -2306,29 +2306,40 @@ Function afUpdateWork_SetPageNum(ByVal vPageKeyInfo)
     Dim xDBResult
     Dim xIdx
     Dim xPage
-    Dim xTmpKey         '前回改ページキー
+    Dim xTmpKey(9)      '前回改ページキー
     Dim xDenpyoCnt      '1ページの伝票数(4まで)
     Dim xIdx_KeyArr     '改ページキーチェック用
+    Dim xIdx_KeyArr2
 
     xPage = 1
-    xTmpKey = vPageKeyInfo(0)
     xDenpyoCnt = 0
 
-    For xIdx = 0 To Ubound(vPageKeyInfo)
-        '改ページキーが変わった場合、改ページ
-        For xIdx_KeyArr = X_CON_KIGYO_CD To X_CON_SHIIREBI
-            If xTmpKey(xIdx_KeyArr) <> vPageKeyInfo(xIdx,xIdx_KeyArr) Then
+    For xIdx_KeyArr = 0 To Ubound(vPageKeyInfo, 1)
+        xTmpKey(xIdx_KeyArr) = Cstr(vPageKeyInfo(xIdx_KeyArr, 0))
+    Next
+    
+    '伝票ごとのループ
+    For xIdx = 0 To Ubound(vPageKeyInfo, 2)
+        '改ページキー項目のループ
+        For xIdx_KeyArr = 0 To Ubound(vPageKeyInfo, 1)
+            '改ページキーが変わった場合、改ページ
+            If xTmpKey(xIdx_KeyArr) <> Cstr(vPageKeyInfo(xIdx_KeyArr, xIdx)) Then
                 xPage = xPage + 1
                 xDenpyoCnt = 0
-                xTmpKey = vPageKeyInfo(xIdx)
+                For xIdx_KeyArr2 = xIdx_KeyArr To Ubound(vPageKeyInfo, 1)
+                    xTmpKey(xIdx_KeyArr2) = Cstr(vPageKeyInfo(xIdx_KeyArr2, xIdx))
+                Next
             End If
         Next
 
         '伝票数が4を超えている場合改ページ
         xDenpyoCnt = xDenpyoCnt + 1
         If xDenpyoCnt > 4 Then
-                xPage = xPage + 1
-                xDenpyoCnt = 1
+            xPage = xPage + 1
+            xDenpyoCnt = 1
+            For xIdx_KeyArr = 0 To Ubound(vPageKeyInfo, 1)
+                xTmpKey(xIdx_KeyArr) = Cstr(vPageKeyInfo(xIdx_KeyArr, 0))
+            Next
         End If
 
         Set xParameterList = New ParameterList
@@ -2352,15 +2363,15 @@ Function afUpdateWork_SetPageNum(ByVal vPageKeyInfo)
         Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
         Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
-        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_KIGYO_CD), 8, 0)        '企業CD, numeric(8, 0)
-        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_TENPO_CD), 4, 0)        '店舗CD, numeric(4, 0)
-        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_BUMON_CD), 4, 0)        '部門CD, numeric(4, 0)
-        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_SHIIRESAKI_CD), 8, 0)   '仕入先CD, numeric(8, 0)
-        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_EIGYOSYO_CD), 3, 0)     '営業所CD, numeric(3, 0)
-        Call xParameterList.AddVarchar(vPageKeyInfo(xIdx, X_CON_SEISAN), 10)            '精算仕入日, varchar(10)
-        Call xParameterList.AddVarchar(vPageKeyInfo(xIdx, X_CON_HACCHUBI), 10)          '発注日, varchar(10)
-        Call xParameterList.AddVarchar(vPageKeyInfo(xIdx, X_CON_SHIIREBI), 10)          '仕入日, varchar(10)
-        Call xParameterList.AddNumeric(vPageKeyInfo(xIdx, X_CON_DENPYO_NUM), 8, 0)      '伝票番号, numeric(8, 0)
+        Call xParameterList.AddNumeric(vPageKeyInfo(X_CON_KIGYO_CD, xIdx), 8, 0)        '企業CD, numeric(8, 0)
+        Call xParameterList.AddNumeric(vPageKeyInfo(X_CON_TENPO_CD, xIdx), 4, 0)        '店舗CD, numeric(4, 0)
+        Call xParameterList.AddNumeric(vPageKeyInfo(X_CON_BUMON_CD, xIdx), 4, 0)        '部門CD, numeric(4, 0)
+        Call xParameterList.AddNumeric(vPageKeyInfo(X_CON_SHIIRESAKI_CD, xIdx), 8, 0)   '仕入先CD, numeric(8, 0)
+        Call xParameterList.AddNumeric(vPageKeyInfo(X_CON_EIGYOSYO_CD, xIdx), 3, 0)     '営業所CD, numeric(3, 0)
+        Call xParameterList.AddVarchar(vPageKeyInfo(X_CON_SEISAN, xIdx), 10)            '精算仕入日, varchar(10)
+        Call xParameterList.AddVarchar(vPageKeyInfo(X_CON_HACCHUBI, xIdx), 10)          '発注日, varchar(10)
+        Call xParameterList.AddVarchar(vPageKeyInfo(X_CON_SHIIREBI, xIdx), 10)          '仕入日, varchar(10)
+        Call xParameterList.AddNumeric(vPageKeyInfo(X_CON_DENPYO_NUM, xIdx), 8, 0)      '伝票番号, numeric(8, 0)
 
         'UPDATE実行
         Set xDBResult = cfExecuteSql(xSql, xParameterList, "afUpdateWork_SetPageNum(default_vbsfunction.asp)")
@@ -2556,10 +2567,10 @@ Function afInsertWork_AheadData()
     xSql = xSql & ",[消費税計算方法区分] "
     xSql = xSql & ",[消費税計算方法切替日] "
     xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
-    xSql = xSql & "WHERE [SESSIONID] = ?"
-    xSql = xSql & "AND [作成日時] = ?"
-    xSql = xSql & "AND [サーバー名] = ?"
-    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1"
+    xSql = xSql & "WHERE [SESSIONID] = ? "
+    xSql = xSql & "AND [作成日時] = ? "
+    xSql = xSql & "AND [サーバー名] = ? "
+    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
 
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
