@@ -203,12 +203,12 @@ Sub asAjaxMain()
         '   ワーク抽出SQLはSVFに渡すため、パラメータ化クエリを使わない。
         '   また、SQLが長すぎるとエラーとなるため"*"を活用すること。
         '--------------------------------------------------------
-        If xTable = P_CON_SHORI_TARGET_TABLE_4DENPYO Then
+        If xTargetTable = P_CON_SHORI_TARGET_TABLE_4DENPYO Then
             xSql(xTargetTable - 1) = afGetSQL_ForPDF_4Denpyo()
         Else
             xSql(xTargetTable - 1) = afGetSQL_ForPDF(xTable)
         End If
-    
+
         '--------------------------------------------------------
         ' データ存在チェック
         '--------------------------------------------------------
@@ -323,11 +323,12 @@ Function afGetSQL_ForPDF_4Denpyo()
     xSql = xSql & "SELECT"
     xSql = xSql & " [SVS_納品明細書4伝票k].*"
     xSql = xSql & " ,CASE WHEN [表示ﾌﾗｸﾞ] IN (7, 0) THEN"
-    xSql = xSql & "   CASE WHEN [税出力区分] = 1 THEN '【税抜合計金額:' + [合計欄_税抜合計] + ' 消費税:' + [合計欄_消費税] + ' 税抜合計金額:' + [合計欄_税抜合計] + '】'"
-    xSql = xSql & "   ELSE WHEN [表示ﾌﾗｸﾞ] = 0 THEN '【' + [総計欄_総計] + '】'"
-    xSql = xSql & "   ELSE '【' + [総計欄_旧税率] + [総計欄_軽減税率] + [総計欄_標準税率] + [総計欄_非課税] + [総計欄_総計] + '】'"
+    xSql = xSql & "   CASE WHEN [税出力区分] = 1 THEN '【税抜合計金額:' + CONVERT(varchar, [合計欄_税抜合計]) + ' 消費税:' + CONVERT(varchar, [合計欄_消費税]) + ' 税抜合計金額:' + CONVERT(varchar, [合計欄_税抜合計]) + '】'"
+    xSql = xSql & "    ELSE CASE WHEN [表示ﾌﾗｸﾞ] = 0 THEN '【' + [総計欄_総計] + '】'"
+    xSql = xSql & "     ELSE '【' + [総計欄_旧税率] + [総計欄_軽減税率] + [総計欄_標準税率] + [総計欄_非課税] + [総計欄_総計] + '】'"
+    xSql = xSql & "    END"
     xSql = xSql & "   END"
-    xSql = xSql & "  ELSE ''"
+    xSql = xSql & "   ELSE ''"
     xSql = xSql & "  END AS [総計]"
     xSql = xSql & " FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
     xSql = xSql & " WHERE [SESSIONID] = '" & Session.SessionID & "'"
@@ -352,8 +353,8 @@ Function afGetSQL_ForPDF_4Denpyo()
         xSql = xSql & ",[表示ﾌﾗｸﾞ]"
         xSql = xSql & ",[科目CD]"
     Else
-        xSql = xSql & ",[控ﾌﾗｸﾞ]"
-        xSql = xSql & " [企業CD]"
+        xSql = xSql & " [控ﾌﾗｸﾞ]"
+        xSql = xSql & ",[企業CD]"
         xSql = xSql & ",[店舗CD]"
         xSql = xSql & ",[部門CD]"
         xSql = xSql & ",[仕入先CD]"
