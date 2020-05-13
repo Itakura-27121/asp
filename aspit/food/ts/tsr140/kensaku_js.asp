@@ -824,7 +824,7 @@ function asPreview(vObjId) {
                     xUrl2 = xUrl2 + "&hidPdfType=" + json.strPdfType + "k";
                 }
                 var xUrl3 = "";
-                if(json.strPdfName2 !== ""){
+                if(json.strPdfName3 !== ""){
                     xUrl3 = xUrl3 + "../tsr140/pop_pdf.asp";
                     xUrl3 = xUrl3 + "?hidPdfFileName=" + json.strPdfName3;
                     xUrl3 = xUrl3 + "&hidPdfType=" + json.strPdfType + "k_1";
