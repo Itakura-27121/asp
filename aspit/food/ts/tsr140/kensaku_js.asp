@@ -843,7 +843,7 @@ function asPreview(vObjId) {
                     window.open(xUrl2, "2", xOption + ",left=100,top=100")
                 }
                 if(xUrl3 !== ""){
-                    window.open(xUrl3, "2", xOption + ",left=100,top=100")
+                    window.open(xUrl3, "3", xOption + ",left=100,top=100")
                 }
                 break;
                 default:
