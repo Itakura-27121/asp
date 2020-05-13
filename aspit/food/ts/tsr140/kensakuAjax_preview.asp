@@ -471,6 +471,7 @@ Sub asCreateJSON_Preview()
 ,"strPdfType"       : "<% cwStr(apstrPdfType) %>"
 ,"strPdfName1"      : "<% cwStr(apstrPdfName(0)) %>"
 ,"strPdfName2"      : "<% cwStr(apstrPdfName(1)) %>"
+,"strPdfName3"      : "<% cwStr(apstrPdfName(2)) %>"
 }
 <%
 End Sub

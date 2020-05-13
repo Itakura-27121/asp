@@ -823,6 +823,12 @@ function asPreview(vObjId) {
                     xUrl2 = xUrl2 + "?hidPdfFileName=" + json.strPdfName2;
                     xUrl2 = xUrl2 + "&hidPdfType=" + json.strPdfType + "k";
                 }
+                var xUrl3 = "";
+                if(json.strPdfName3 !== ""){
+                    xUrl3 = xUrl3 + "../tsr140/pop_pdf.asp";
+                    xUrl3 = xUrl3 + "?hidPdfFileName=" + json.strPdfName3;
+                    xUrl3 = xUrl3 + "&hidPdfType=" + json.strPdfType + "k_1";
+                }
                 var xOption = ""
                 xOption = xOption + "width=900,height=600";
                 xOption = xOption + ",menubar=no,toolbar=no,location=no,status=no,resizable=yes,scrollbars=no";
@@ -835,6 +841,9 @@ function asPreview(vObjId) {
                 }
                 if(xUrl2 !== ""){
                     window.open(xUrl2, "2", xOption + ",left=100,top=100")
+                }
+                if(xUrl3 !== ""){
+                    window.open(xUrl3, "3", xOption + ",left=100,top=100")
                 }
                 break;
                 default:
