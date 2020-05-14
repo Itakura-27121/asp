@@ -2306,7 +2306,7 @@ Function afUpdateWork_SetPageNum(ByVal vPageKeyInfo)
     Dim xDBResult
     Dim xIdx
     Dim xPage
-    Dim xTmpKey(9)      '前回改ページキー
+    Dim xTmpKey(8)      '前回改ページキー
     Dim xDenpyoCnt      '1ページの伝票数(4まで)
     Dim xIdx_KeyArr     '改ページキーチェック用
     Dim xIdx_KeyArr2
@@ -2314,14 +2314,14 @@ Function afUpdateWork_SetPageNum(ByVal vPageKeyInfo)
     xPage = 1
     xDenpyoCnt = 0
 
-    For xIdx_KeyArr = 0 To Ubound(vPageKeyInfo, 1)
+    For xIdx_KeyArr = X_CON_KIGYO_CD To X_CON_SHIIREBI
         xTmpKey(xIdx_KeyArr) = Cstr(vPageKeyInfo(xIdx_KeyArr, 0))
     Next
     
     '伝票ごとのループ
     For xIdx = 0 To Ubound(vPageKeyInfo, 2)
         '改ページキー項目のループ
-        For xIdx_KeyArr = 0 To Ubound(vPageKeyInfo, 1)
+        For xIdx_KeyArr = X_CON_KIGYO_CD To X_CON_SHIIREBI
             '改ページキーが変わった場合、改ページ
             If xTmpKey(xIdx_KeyArr) <> Cstr(vPageKeyInfo(xIdx_KeyArr, xIdx)) Then
                 xPage = xPage + 1
@@ -2337,8 +2337,8 @@ Function afUpdateWork_SetPageNum(ByVal vPageKeyInfo)
         If xDenpyoCnt > 4 Then
             xPage = xPage + 1
             xDenpyoCnt = 1
-            For xIdx_KeyArr = 0 To Ubound(vPageKeyInfo, 1)
-                xTmpKey(xIdx_KeyArr) = Cstr(vPageKeyInfo(xIdx_KeyArr, 0))
+            For xIdx_KeyArr = X_CON_KIGYO_CD To X_CON_SHIIREBI
+                xTmpKey(xIdx_KeyArr) = Cstr(vPageKeyInfo(xIdx_KeyArr, xIdx))
             Next
         End If
 
