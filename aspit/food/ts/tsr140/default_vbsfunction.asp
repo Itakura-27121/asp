@@ -1755,7 +1755,7 @@ Function afInsertWork_KamokuData()
     xSql = xSql & ",0"  '行番号
     xSql = xSql & ",SUM([合計金額])"
     xSql = xSql & ",1"  '選択ﾌﾗｸﾞ
-    xSql = xSql & ",0"  '初回登録ﾌﾗｸﾞ
+    xSql = xSql & ",0 "  '初回登録ﾌﾗｸﾞ
     xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
     xSql = xSql & "WHERE [SESSIONID] = ? "
     xSql = xSql & "AND [作成日時] = ? "
@@ -1767,15 +1767,26 @@ Function afInsertWork_KamokuData()
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
     Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
 
-    xSql = xSql & "GROUP BY [企業CD]"
+    xSql = xSql & "GROUP BY "
+    xSql = xSql & " [SESSIONID]"
+    xSql = xSql & ",[作成日時]"
+    xSql = xSql & ",[サーバー名]"
+    xSql = xSql & ",[企業CD]"
+    xSql = xSql & ",[企業名]"
     xSql = xSql & ",[店舗CD]"
+    xSql = xSql & ",[店舗名]"
     xSql = xSql & ",[部門CD]"
+    xSql = xSql & ",[部門名]"
     xSql = xSql & ",[仕入先CD]"
+    xSql = xSql & ",[仕入先名]"
     xSql = xSql & ",[営業所CD]"
-    xSql = xSql & ",[仕入日]"
+    xSql = xSql & ",[営業所名]"
+    xSql = xSql & ",[科目CD]"
+    xSql = xSql & ",[科目名称]"
     xSql = xSql & ",[精算仕入日]"
     xSql = xSql & ",[発注日]"
-    xSql = xSql & ",[科目CD]"
+    xSql = xSql & ",[仕入日]"
+    xSql = xSql & ",[合計金額]"
 
     'INSERT実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_KamokuData(default_vbsfunction.asp)")
