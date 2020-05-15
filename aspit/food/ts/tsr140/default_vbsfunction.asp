@@ -1786,7 +1786,6 @@ Function afInsertWork_KamokuData()
     xSql = xSql & ",[精算仕入日]"
     xSql = xSql & ",[発注日]"
     xSql = xSql & ",[仕入日]"
-    xSql = xSql & ",[合計金額]"
 
     'INSERT実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_KamokuData(default_vbsfunction.asp)")
