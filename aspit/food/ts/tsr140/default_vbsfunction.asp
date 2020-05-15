@@ -1836,10 +1836,19 @@ Function afInsertWork_ZeiritsubetsuData()
     Const X_CON_SUM_INFO_LABEL_HIKAZEI      = 9
     Const X_CON_SUM_INFO_TAX_HIKAZEI        = 10
     Const X_CON_SUM_INFO_SUM_HIKAZEI        = 11
+    Const X_CON_SUM_INFO_KIGYO_CD           = 12
+    Const X_CON_SUM_INFO_TENPO_CD           = 13
+    Const X_CON_SUM_INFO_BUMON_CD           = 14
+    Const X_CON_SUM_INFO_SHIIRESAKI_CD      = 15
+    Const X_CON_SUM_INFO_EIGYOSHO_CD        = 16
+    Const X_CON_SUM_INFO_SHIIREBI           = 17
+    Const X_CON_SUM_INFO_SEISAN_SHIIREBI    = 18
+    Const X_CON_SUM_INFO_HACCHUBI           = 19
 
     Dim xSql
     Dim xParameterList
     Dim xDBResult
+    Dim xPage
     Dim xIdx
     Dim xSumInfo
     Dim InsertDataCnt
@@ -1852,168 +1861,197 @@ Function afInsertWork_ZeiritsubetsuData()
         Exit Function
     End If
 
-    'ìoò^ópÉfÅ[É^çÏê¨
-    InsertDataCnt = 0
-    If xSumInfo(X_CON_SUM_INFO_SUM_KYUZEIRITSU) <> 0 Then
-        xInsertData(InsertDataCnt, 0) = xSumInfo(X_CON_SUM_INFO_LABEL_KYUZEIRITSU)
-        xInsertData(InsertDataCnt, 1) = xSumInfo(X_CON_SUM_INFO_TAX_KYUZEIRITSU)
-        xInsertData(InsertDataCnt, 2) = xSumInfo(X_CON_SUM_INFO_SUM_KYUZEIRITSU)
-        InsertDataCnt = InsertDataCnt + 1
-    End If
-    If xSumInfo(X_CON_SUM_INFO_SUM_KEIGEN) <> 0 Then
-        xInsertData(InsertDataCnt, 0) = xSumInfo(X_CON_SUM_INFO_LABEL_KEIGEN)
-        xInsertData(InsertDataCnt, 1) = xSumInfo(X_CON_SUM_INFO_TAX_KEIGEN)
-        xInsertData(InsertDataCnt, 2) = xSumInfo(X_CON_SUM_INFO_SUM_KEIGEN)
-        InsertDataCnt = InsertDataCnt + 1
-    End If
-    If xSumInfo(X_CON_SUM_INFO_SUM_HYOJUN) <> 0 Then
-        xInsertData(InsertDataCnt, 0) = xSumInfo(X_CON_SUM_INFO_LABEL_HYOJUN)
-        xInsertData(InsertDataCnt, 1) = xSumInfo(X_CON_SUM_INFO_TAX_HYOJUN)
-        xInsertData(InsertDataCnt, 2) = xSumInfo(X_CON_SUM_INFO_SUM_HYOJUN)
-        InsertDataCnt = InsertDataCnt + 1
-    End If
-    If xSumInfo(X_CON_SUM_INFO_SUM_HIKAZEI) <> 0 Then
-        xInsertData(InsertDataCnt, 0) = xSumInfo(X_CON_SUM_INFO_LABEL_HIKAZEI)
-        xInsertData(InsertDataCnt, 1) = xSumInfo(X_CON_SUM_INFO_TAX_HIKAZEI)
-        xInsertData(InsertDataCnt, 2) = xSumInfo(X_CON_SUM_INFO_SUM_HIKAZEI)
-        InsertDataCnt = InsertDataCnt + 1
-    End If
-    If InsertDataCnt < 4 Then
-        For xIdx = InsertDataCnt To 4
-            xInsertData(xIdx, 0) = ""
-            xInsertData(xIdx, 1) = 0
-            xInsertData(xIdx, 2) = 0
-        Next
-    End If
-
-    For xIdx = X_CON_HYOJI_FLAG_ZEIRITSUBETSU1 To X_CON_HYOJI_FLAG_ZEIRITSUBETSU2
-
-        Set xParameterList = New ParameterList
-        'SQLï∂
-        xSql = ""
-        xSql = xSql & "INSERT INTO [SVS_î[ïiñæç◊èë4ì`ï[k] "
-        xSql = xSql & "([SESSIONID]"
-        xSql = xSql & ",[çÏê¨ì˙éû]"
-        xSql = xSql & ",[ÉTÅ[ÉoÅ[ñº]"
-        xSql = xSql & ",[äÈã∆CD]"
-        xSql = xSql & ",[äÈã∆ñº]"
-        xSql = xSql & ",[ìXï‹CD]"
-        xSql = xSql & ",[ìXï‹ñº]"
-        xSql = xSql & ",[ïîñÂCD]"
-        xSql = xSql & ",[ïîñÂñº]"
-        xSql = xSql & ",[ï\é¶Ã◊∏ﬁ]"
-        xSql = xSql & ",[çTÃ◊∏ﬁ]"
-        xSql = xSql & ",[Õﬂ∞ºﬁêî]"
-        xSql = xSql & ",[ì`ï[î‘çÜ]"
-        xSql = xSql & ",[édì¸êÊCD]"
-        xSql = xSql & ",[édì¸êÊñº]"
-        xSql = xSql & ",[âcã∆èäCD]"
-        xSql = xSql & ",[âcã∆èäñº]"
-        xSql = xSql & ",[â»ñ⁄CD]"
-        xSql = xSql & ",[ê∏éZédì¸ì˙]"
-        xSql = xSql & ",[î≠íçì˙]"
-        xSql = xSql & ",[édì¸ì˙]"
-        xSql = xSql & ",[çsî‘çÜ]"
-        xSql = xSql & ",[ëIëÃ◊∏ﬁ]"
-        xSql = xSql & ",[èââÒìoò^Ã◊∏ﬁ]"
-        xSql = xSql & ",[ÉâÉxÉãóp_ê≈ó¶1]"
-        xSql = xSql & ",[è¡îÔê≈_ê≈ó¶1]"
-        xSql = xSql & ",[çáåvã‡äz_ê≈ó¶1]"
-        xSql = xSql & ",[ÉâÉxÉãóp_ê≈ó¶2]"
-        xSql = xSql & ",[è¡îÔê≈_ê≈ó¶2]"
-        xSql = xSql & ",[çáåvã‡äz_ê≈ó¶2]"
-        xSql = xSql & ") "
-        xSql = xSql & "SELECT"
-        xSql = xSql & " [SESSIONID]"
-        xSql = xSql & ",[çÏê¨ì˙éû]"
-        xSql = xSql & ",[ÉTÅ[ÉoÅ[ñº]"
-        xSql = xSql & ",[äÈã∆CD]"
-        xSql = xSql & ",[äÈã∆ñº]"
-        xSql = xSql & ",[ìXï‹CD]"
-        xSql = xSql & ",[ìXï‹ñº]"
-        xSql = xSql & ",[ïîñÂCD]"
-        xSql = xSql & ",[ïîñÂñº]"
-        xSql = xSql & ",?"  'ï\é¶Ã◊∏ﬁ(5:ê≈ó¶ï åv1, 6:ê≈ó¶ï åv2)
-        xSql = xSql & ",0"  'çTÃ◊∏ﬁ(íÒèoóp)
-        xSql = xSql & ",0"  'Õﬂ∞ºﬁêî
-        xSql = xSql & ",99999999"
-        xSql = xSql & ",[édì¸êÊCD]"
-        xSql = xSql & ",[édì¸êÊñº]"
-        xSql = xSql & ",[âcã∆èäCD]"
-        xSql = xSql & ",[âcã∆èäñº]"
-        xSql = xSql & ",[â»ñ⁄CD]"
-        xSql = xSql & ",[ê∏éZédì¸ì˙]"
-        xSql = xSql & ",[î≠íçì˙]"
-        xSql = xSql & ",[édì¸ì˙]"
-        xSql = xSql & ",0"  'çsî‘çÜ
-        xSql = xSql & ",1"  'ëIëÃ◊∏ﬁ
-        xSql = xSql & ",0"  'èââÒìoò^Ã◊∏ﬁ
-        xSql = xSql & ",?"  'ÉâÉxÉãóp_ê≈ó¶1
-        xSql = xSql & ",?"  'è¡îÔê≈_ê≈ó¶1
-        xSql = xSql & ",?"  'çáåvã‡äz_ê≈ó¶1
-        xSql = xSql & ",?"  'ÉâÉxÉãóp_ê≈ó¶2
-        xSql = xSql & ",?"  'è¡îÔê≈_ê≈ó¶2
-        xSql = xSql & ",?"  'çáåvã‡äz_ê≈ó¶2
-        xSql = xSql & "FROM [SVS_î[ïiñæç◊èë4ì`ï[k] WITH(NOLOCK)"
-        xSql = xSql & "WHERE [SESSIONID] = ? "
-        xSql = xSql & "AND [çÏê¨ì˙éû] = ? "
-        xSql = xSql & "AND [ÉTÅ[ÉoÅ[ñº] = ? "
-        xSql = xSql & "AND [ëIëÃ◊∏ﬁ] = 1 "
-        xSql = xSql & "AND [ï\é¶Ã◊∏ﬁ] = 1 "
-        xSql = xSql & "AND [çsî‘çÜ] = 1 "
-
-        Call xParameterList.AddNumeric(xidx, 1, 0)    'ï\é¶Ã◊∏ﬁ, varNumeric(1, 0)
-
-        If xIdx = X_CON_HYOJI_FLAG_ZEIRITSUBETSU1 Then
-            Call xParameterList.AddVarchar(xInsertData(0 ,0), 20)       'ÉâÉxÉãóp_ê≈ó¶1, varchar(20)
-            Call xParameterList.AddNumeric(xInsertData(0 ,1), 8, 0)     'è¡îÔê≈_ê≈ó¶1, numeric(8, 0)
-            Call xParameterList.AddNumeric(xInsertData(0 ,2), 8, 0)     'çáåvã‡äz_ê≈ó¶1, numeric(8, 0)
-            Call xParameterList.AddVarchar(xInsertData(1 ,0), 20)       'ÉâÉxÉãóp_ê≈ó¶2, varchar(20)
-            Call xParameterList.AddNumeric(xInsertData(1 ,1), 8, 0)     'è¡îÔê≈_ê≈ó¶2, numeric(8, 0)
-            Call xParameterList.AddNumeric(xInsertData(1 ,2), 8, 0)     'çáåvã‡äz_ê≈ó¶2, numeric(8, 0)
-        Else
-            Call xParameterList.AddVarchar(xInsertData(2 ,0), 20)       'ÉâÉxÉãóp_ê≈ó¶1, varchar(20)
-            Call xParameterList.AddNumeric(xInsertData(2 ,1), 8, 0)     'è¡îÔê≈_ê≈ó¶1, numeric(8, 0)
-            Call xParameterList.AddNumeric(xInsertData(2 ,2), 8, 0)     'çáåvã‡äz_ê≈ó¶1, numeric(8, 0)
-            Call xParameterList.AddVarchar(xInsertData(3 ,0), 20)       'ÉâÉxÉãóp_ê≈ó¶2, varchar(20)
-            Call xParameterList.AddNumeric(xInsertData(3 ,1), 8, 0)     'è¡îÔê≈_ê≈ó¶2, numeric(8, 0)
-            Call xParameterList.AddNumeric(xInsertData(3 ,2), 8, 0)     'çáåvã‡äz_ê≈ó¶2, numeric(8, 0)
+    'çáåvèÓïÒñàÇÃÉãÅ[Év
+    For xPage = 0 To UBound(xSumInfo, 2)
+        'ìoò^ópÉfÅ[É^çÏê¨
+        InsertDataCnt = 0
+        If Clng(xSumInfo(X_CON_SUM_INFO_SUM_KYUZEIRITSU, xPage)) <> 0 Then
+            xInsertData(InsertDataCnt, 0) = xSumInfo(X_CON_SUM_INFO_LABEL_KYUZEIRITSU, xPage)
+            xInsertData(InsertDataCnt, 1) = xSumInfo(X_CON_SUM_INFO_TAX_KYUZEIRITSU, xPage)
+            xInsertData(InsertDataCnt, 2) = xSumInfo(X_CON_SUM_INFO_SUM_KYUZEIRITSU, xPage)
+            InsertDataCnt = InsertDataCnt + 1
+        End If
+        If Clng(xSumInfo(X_CON_SUM_INFO_SUM_KEIGEN, xPage)) <> 0 Then
+            xInsertData(InsertDataCnt, 0) = xSumInfo(X_CON_SUM_INFO_LABEL_KEIGEN, xPage)
+            xInsertData(InsertDataCnt, 1) = xSumInfo(X_CON_SUM_INFO_TAX_KEIGEN, xPage)
+            xInsertData(InsertDataCnt, 2) = xSumInfo(X_CON_SUM_INFO_SUM_KEIGEN, xPage)
+            InsertDataCnt = InsertDataCnt + 1
+        End If
+        If Clng(xSumInfo(X_CON_SUM_INFO_SUM_HYOJUN, xPage)) <> 0 Then
+            xInsertData(InsertDataCnt, 0) = xSumInfo(X_CON_SUM_INFO_LABEL_HYOJUN, xPage)
+            xInsertData(InsertDataCnt, 1) = xSumInfo(X_CON_SUM_INFO_TAX_HYOJUN, xPage)
+            xInsertData(InsertDataCnt, 2) = xSumInfo(X_CON_SUM_INFO_SUM_HYOJUN, xPage)
+            InsertDataCnt = InsertDataCnt + 1
+        End If
+        If Clng(xSumInfo(X_CON_SUM_INFO_SUM_HIKAZEI, xPage)) <> 0 Then
+            xInsertData(InsertDataCnt, 0) = xSumInfo(X_CON_SUM_INFO_LABEL_HIKAZEI, xPage)
+            xInsertData(InsertDataCnt, 1) = xSumInfo(X_CON_SUM_INFO_TAX_HIKAZEI, xPage)
+            xInsertData(InsertDataCnt, 2) = xSumInfo(X_CON_SUM_INFO_SUM_HIKAZEI, xPage)
+            InsertDataCnt = InsertDataCnt + 1
+        End If
+        If InsertDataCnt < 4 Then
+            For xIdx = InsertDataCnt To 4
+                xInsertData(xIdx, 0) = ""
+                xInsertData(xIdx, 1) = 0
+                xInsertData(xIdx, 2) = 0
+            Next
         End If
 
-        Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
-        Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'çÏê¨ì˙éû, varchar(19)
-        Call xParameterList.AddVarchar(apstrServerName, 20)         'ÉTÅ[ÉoÅ[ñº, varchar(20)
+        For xIdx = X_CON_HYOJI_FLAG_ZEIRITSUBETSU1 To X_CON_HYOJI_FLAG_ZEIRITSUBETSU2
 
-        xSql = xSql & "GROUP BY [äÈã∆CD]"
-        xSql = xSql & ",[ìXï‹CD]"
-        xSql = xSql & ",[ïîñÂCD]"
-        xSql = xSql & ",[édì¸êÊCD]"
-        xSql = xSql & ",[âcã∆èäCD]"
-        xSql = xSql & ",[édì¸ì˙]"
-        xSql = xSql & ",[ê∏éZédì¸ì˙]"
-        xSql = xSql & ",[î≠íçì˙]"
+            Set xParameterList = New ParameterList
+            'SQLï∂
+            xSql = ""
+            xSql = xSql & "INSERT INTO [SVS_î[ïiñæç◊èë4ì`ï[k] "
+            xSql = xSql & "([SESSIONID]"
+            xSql = xSql & ",[çÏê¨ì˙éû]"
+            xSql = xSql & ",[ÉTÅ[ÉoÅ[ñº]"
+            xSql = xSql & ",[äÈã∆CD]"
+            xSql = xSql & ",[äÈã∆ñº]"
+            xSql = xSql & ",[ìXï‹CD]"
+            xSql = xSql & ",[ìXï‹ñº]"
+            xSql = xSql & ",[ïîñÂCD]"
+            xSql = xSql & ",[ïîñÂñº]"
+            xSql = xSql & ",[ï\é¶Ã◊∏ﬁ]"
+            xSql = xSql & ",[çTÃ◊∏ﬁ]"
+            xSql = xSql & ",[Õﬂ∞ºﬁêî]"
+            xSql = xSql & ",[ì`ï[î‘çÜ]"
+            xSql = xSql & ",[édì¸êÊCD]"
+            xSql = xSql & ",[édì¸êÊñº]"
+            xSql = xSql & ",[âcã∆èäCD]"
+            xSql = xSql & ",[âcã∆èäñº]"
+            xSql = xSql & ",[â»ñ⁄CD]"
+            xSql = xSql & ",[ê∏éZédì¸ì˙]"
+            xSql = xSql & ",[î≠íçì˙]"
+            xSql = xSql & ",[édì¸ì˙]"
+            xSql = xSql & ",[çsî‘çÜ]"
+            xSql = xSql & ",[ëIëÃ◊∏ﬁ]"
+            xSql = xSql & ",[èââÒìoò^Ã◊∏ﬁ]"
+            xSql = xSql & ",[ÉâÉxÉãóp_ê≈ó¶1]"
+            xSql = xSql & ",[è¡îÔê≈_ê≈ó¶1]"
+            xSql = xSql & ",[çáåvã‡äz_ê≈ó¶1]"
+            xSql = xSql & ",[ÉâÉxÉãóp_ê≈ó¶2]"
+            xSql = xSql & ",[è¡îÔê≈_ê≈ó¶2]"
+            xSql = xSql & ",[çáåvã‡äz_ê≈ó¶2]"
+            xSql = xSql & ") "
+            xSql = xSql & "SELECT"
+            xSql = xSql & " [SESSIONID]"
+            xSql = xSql & ",[çÏê¨ì˙éû]"
+            xSql = xSql & ",[ÉTÅ[ÉoÅ[ñº]"
+            xSql = xSql & ",[äÈã∆CD]"
+            xSql = xSql & ",[äÈã∆ñº]"
+            xSql = xSql & ",[ìXï‹CD]"
+            xSql = xSql & ",[ìXï‹ñº]"
+            xSql = xSql & ",[ïîñÂCD]"
+            xSql = xSql & ",[ïîñÂñº]"
+            xSql = xSql & ",?"  'ï\é¶Ã◊∏ﬁ(5:ê≈ó¶ï åv1, 6:ê≈ó¶ï åv2)
+            xSql = xSql & ",0"  'çTÃ◊∏ﬁ(íÒèoóp)
+            xSql = xSql & ",0"  'Õﬂ∞ºﬁêî
+            xSql = xSql & ",99999999"
+            xSql = xSql & ",[édì¸êÊCD]"
+            xSql = xSql & ",[édì¸êÊñº]"
+            xSql = xSql & ",[âcã∆èäCD]"
+            xSql = xSql & ",[âcã∆èäñº]"
+            xSql = xSql & ",[â»ñ⁄CD]"
+            xSql = xSql & ",[ê∏éZédì¸ì˙]"
+            xSql = xSql & ",[î≠íçì˙]"
+            xSql = xSql & ",[édì¸ì˙]"
+            xSql = xSql & ",0"  'çsî‘çÜ
+            xSql = xSql & ",1"  'ëIëÃ◊∏ﬁ
+            xSql = xSql & ",0"  'èââÒìoò^Ã◊∏ﬁ
+            xSql = xSql & ",?"  'ÉâÉxÉãóp_ê≈ó¶1
+            xSql = xSql & ",?"  'è¡îÔê≈_ê≈ó¶1
+            xSql = xSql & ",?"  'çáåvã‡äz_ê≈ó¶1
+            xSql = xSql & ",?"  'ÉâÉxÉãóp_ê≈ó¶2
+            xSql = xSql & ",?"  'è¡îÔê≈_ê≈ó¶2
+            xSql = xSql & ",? "  'çáåvã‡äz_ê≈ó¶2
+            xSql = xSql & "FROM [SVS_î[ïiñæç◊èë4ì`ï[k] WITH(NOLOCK)"
+            xSql = xSql & "WHERE [SESSIONID] = ? "
+            xSql = xSql & "AND [çÏê¨ì˙éû] = ? "
+            xSql = xSql & "AND [ÉTÅ[ÉoÅ[ñº] = ? "
+            xSql = xSql & "AND [ëIëÃ◊∏ﬁ] = 1 "
+            xSql = xSql & "AND [ï\é¶Ã◊∏ﬁ] = 1 "
+            xSql = xSql & "AND [çsî‘çÜ] = 1 "
+            xSql = xSql & "AND [äÈã∆CD] = ? "
+            xSql = xSql & "AND [ìXï‹CD] = ? "
+            xSql = xSql & "AND [ïîñÂCD] = ? "
+            xSql = xSql & "AND [édì¸êÊCD] = ? "
+            xSql = xSql & "AND [âcã∆èäCD] = ? "
+            xSql = xSql & "AND [ê∏éZédì¸ì˙] = ? "
+            xSql = xSql & "AND [î≠íçì˙] = ? "
+            xSql = xSql & "AND [édì¸ì˙] = ? "
 
-        'INSERTé¿çs
-        Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_ZeiritsubetsuData(default_vbsfunction.asp)")
-        Select Case xDBResult.Code
-        Case SQL_SUCCESS
-            If xDBResult.RecordCnt = 0 Then
-                Call asSetShiirebiSearchMode(P_CON_SHORI_TARGET_TABLE_4DENPYO)
-            End If
-            afInsertWork_ZeiritsubetsuData = True
-        Case Else
-            'SQL_NG
-            afInsertWork_ZeiritsubetsuData = False
-            If xDBResult.IsSystemRetryPossible() Then
-                aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+            Call xParameterList.AddNumeric(xidx, 1, 0)    'ï\é¶Ã◊∏ﬁ, varNumeric(1, 0)
+
+            If xIdx = X_CON_HYOJI_FLAG_ZEIRITSUBETSU1 Then
+                Call xParameterList.AddVarchar(xInsertData(0 ,0), 20)       'ÉâÉxÉãóp_ê≈ó¶1, varchar(20)
+                Call xParameterList.AddNumeric(xInsertData(0 ,1), 8, 0)     'è¡îÔê≈_ê≈ó¶1, numeric(8, 0)
+                Call xParameterList.AddNumeric(xInsertData(0 ,2), 8, 0)     'çáåvã‡äz_ê≈ó¶1, numeric(8, 0)
+                Call xParameterList.AddVarchar(xInsertData(1 ,0), 20)       'ÉâÉxÉãóp_ê≈ó¶2, varchar(20)
+                Call xParameterList.AddNumeric(xInsertData(1 ,1), 8, 0)     'è¡îÔê≈_ê≈ó¶2, numeric(8, 0)
+                Call xParameterList.AddNumeric(xInsertData(1 ,2), 8, 0)     'çáåvã‡äz_ê≈ó¶2, numeric(8, 0)
             Else
-                aplngResultCode = G_CON_RESULT_CODE_NG
+                Call xParameterList.AddVarchar(xInsertData(2 ,0), 20)       'ÉâÉxÉãóp_ê≈ó¶1, varchar(20)
+                Call xParameterList.AddNumeric(xInsertData(2 ,1), 8, 0)     'è¡îÔê≈_ê≈ó¶1, numeric(8, 0)
+                Call xParameterList.AddNumeric(xInsertData(2 ,2), 8, 0)     'çáåvã‡äz_ê≈ó¶1, numeric(8, 0)
+                Call xParameterList.AddVarchar(xInsertData(3 ,0), 20)       'ÉâÉxÉãóp_ê≈ó¶2, varchar(20)
+                Call xParameterList.AddNumeric(xInsertData(3 ,1), 8, 0)     'è¡îÔê≈_ê≈ó¶2, numeric(8, 0)
+                Call xParameterList.AddNumeric(xInsertData(3 ,2), 8, 0)     'çáåvã‡äz_ê≈ó¶2, numeric(8, 0)
             End If
-            Set xParameterList = Nothing
-            Exit Function
-        End Select
-        Set xParameterList = Nothing
 
+            Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
+            Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'çÏê¨ì˙éû, varchar(19)
+            Call xParameterList.AddVarchar(apstrServerName, 20)         'ÉTÅ[ÉoÅ[ñº, varchar(20)
+            Call xParameterList.AddNumeric(xSumInfo(X_CON_SUM_INFO_KIGYO_CD, xPage), 8, 0)        'äÈã∆CD, numeric(8, 0)
+            Call xParameterList.AddNumeric(xSumInfo(X_CON_SUM_INFO_TENPO_CD, xPage), 4, 0)        'ìXï‹CD, numeric(4, 0)
+            Call xParameterList.AddNumeric(xSumInfo(X_CON_SUM_INFO_BUMON_CD, xPage), 4, 0)        'ïîñÂCD, numeric(4, 0)
+            Call xParameterList.AddNumeric(xSumInfo(X_CON_SUM_INFO_SHIIRESAKI_CD, xPage), 8, 0)   'édì¸êÊCD, numeric(8, 0)
+            Call xParameterList.AddNumeric(xSumInfo(X_CON_SUM_INFO_EIGYOSHO_CD, xPage), 3, 0)     'âcã∆èäCD, numeric(3, 0)
+            Call xParameterList.AddVarchar(xSumInfo(X_CON_SUM_INFO_SEISAN_SHIIREBI, xPage), 10)   'ê∏éZédì¸ì˙, varchar(10)
+            Call xParameterList.AddVarchar(xSumInfo(X_CON_SUM_INFO_HACCHUBI, xPage), 10)          'î≠íçì˙, varchar(10)
+            Call xParameterList.AddVarchar(xSumInfo(X_CON_SUM_INFO_SHIIREBI, xPage), 10)          'édì¸ì˙, varchar(10)
+
+            xSql = xSql & "GROUP BY "
+            xSql = xSql & " [SESSIONID]"
+            xSql = xSql & ",[çÏê¨ì˙éû]"
+            xSql = xSql & ",[ÉTÅ[ÉoÅ[ñº]"
+            xSql = xSql & ",[äÈã∆CD]"
+            xSql = xSql & ",[äÈã∆ñº]"
+            xSql = xSql & ",[ìXï‹CD]"
+            xSql = xSql & ",[ìXï‹ñº]"
+            xSql = xSql & ",[ïîñÂCD]"
+            xSql = xSql & ",[ïîñÂñº]"
+            xSql = xSql & ",[édì¸êÊCD]"
+            xSql = xSql & ",[édì¸êÊñº]"
+            xSql = xSql & ",[âcã∆èäCD]"
+            xSql = xSql & ",[âcã∆èäñº]"
+            xSql = xSql & ",[â»ñ⁄CD]"
+            xSql = xSql & ",[ê∏éZédì¸ì˙]"
+            xSql = xSql & ",[î≠íçì˙]"
+            xSql = xSql & ",[édì¸ì˙]"
+
+            'INSERTé¿çs
+            Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_ZeiritsubetsuData(default_vbsfunction.asp)")
+            Select Case xDBResult.Code
+            Case SQL_SUCCESS
+                If xDBResult.RecordCnt = 0 Then
+                    Call asSetShiirebiSearchMode(P_CON_SHORI_TARGET_TABLE_4DENPYO)
+                End If
+                afInsertWork_ZeiritsubetsuData = True
+            Case Else
+                'SQL_NG
+                afInsertWork_ZeiritsubetsuData = False
+                If xDBResult.IsSystemRetryPossible() Then
+                    aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+                Else
+                    aplngResultCode = G_CON_RESULT_CODE_NG
+                End If
+                Set xParameterList = Nothing
+                Exit Function
+            End Select
+            Set xParameterList = Nothing
+
+        Next
     Next
 
 End Function
@@ -2039,15 +2077,23 @@ Function afSelectWork_SumInfo(ByRef rSumInfo)
     xSql = xSql & "  'ãåê≈ó¶ëŒè€' "
     xSql = xSql & " ,SUM([çáåvóì_ãåê≈ó¶_è¡îÔê≈]) "
     xSql = xSql & " ,SUM([çáåvóì_ãåê≈ó¶_ê≈î≤çáåv]) "
-    xSql = xSql & " ,[çáåvóì_åyå∏ê≈ó¶_ê≈ó¶íl] + '%ëŒè€' "
+    xSql = xSql & " ,CONVERT(varchar,[çáåvóì_åyå∏ê≈ó¶_ê≈ó¶íl]) + '%ëŒè€' "
     xSql = xSql & " ,SUM([çáåvóì_åyå∏ê≈ó¶_è¡îÔê≈]) "
     xSql = xSql & " ,SUM([çáåvóì_åyå∏ê≈ó¶_ê≈î≤çáåv]) "
-    xSql = xSql & " ,[çáåvóì_ïWèÄê≈ó¶_ê≈ó¶íl] + '%ëŒè€' "
+    xSql = xSql & " ,CONVERT(varchar,[çáåvóì_ïWèÄê≈ó¶_ê≈ó¶íl]) + '%ëŒè€' "
     xSql = xSql & " ,SUM([çáåvóì_ïWèÄê≈ó¶_è¡îÔê≈]) "
     xSql = xSql & " ,SUM([çáåvóì_ïWèÄê≈ó¶_ê≈î≤çáåv]) "
     xSql = xSql & " ,'îÒâ€ê≈ëŒè€' "
     xSql = xSql & " ,0 "
     xSql = xSql & " ,SUM([çáåvóì_îÒâ€ê≈çáåv]) "
+    xSql = xSql & " ,[äÈã∆CD]"
+    xSql = xSql & " ,[ìXï‹CD]"
+    xSql = xSql & " ,[ïîñÂCD]"
+    xSql = xSql & " ,[édì¸êÊCD]"
+    xSql = xSql & " ,[âcã∆èäCD]"
+    xSql = xSql & " ,[édì¸ì˙]"
+    xSql = xSql & " ,[ê∏éZédì¸ì˙]"
+    xSql = xSql & " ,[î≠íçì˙]"
 
     xSql = xSql & "FROM [SVS_î[ïiñæç◊èë4ì`ï[k] WITH(NOLOCK)"
     xSql = xSql & "WHERE [SESSIONID] = ? "
@@ -2069,6 +2115,8 @@ Function afSelectWork_SumInfo(ByRef rSumInfo)
     xSql = xSql & ",[édì¸ì˙]"
     xSql = xSql & ",[ê∏éZédì¸ì˙]"
     xSql = xSql & ",[î≠íçì˙]"
+    xSql = xSql & ",[çáåvóì_åyå∏ê≈ó¶_ê≈ó¶íl]"
+    xSql = xSql & ",[çáåvóì_ïWèÄê≈ó¶_ê≈ó¶íl]"
 
     Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afSelectWork_SumInfo(default_vbsfunction.asp)")
     Select Case xDBResult.Code
@@ -2204,14 +2252,24 @@ Function afInsertWork_TotalData()
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'çÏê¨ì˙éû, varchar(19)
     Call xParameterList.AddVarchar(apstrServerName, 20)         'ÉTÅ[ÉoÅ[ñº, varchar(20)
 
-    xSql = xSql & "GROUP BY [äÈã∆CD]"
+    xSql = xSql & "GROUP BY"
+    xSql = xSql & " [SESSIONID]"
+    xSql = xSql & ",[çÏê¨ì˙éû]"
+    xSql = xSql & ",[ÉTÅ[ÉoÅ[ñº]"
+    xSql = xSql & ",[äÈã∆CD]"
+    xSql = xSql & ",[äÈã∆ñº]"
     xSql = xSql & ",[ìXï‹CD]"
+    xSql = xSql & ",[ìXï‹ñº]"
     xSql = xSql & ",[ïîñÂCD]"
+    xSql = xSql & ",[ïîñÂñº]"
     xSql = xSql & ",[édì¸êÊCD]"
+    xSql = xSql & ",[édì¸êÊñº]"
     xSql = xSql & ",[âcã∆èäCD]"
-    xSql = xSql & ",[édì¸ì˙]"
+    xSql = xSql & ",[âcã∆èäñº]"
     xSql = xSql & ",[ê∏éZédì¸ì˙]"
     xSql = xSql & ",[î≠íçì˙]"
+    xSql = xSql & ",[édì¸ì˙]"
+    xSql = xSql & ",[ê≈èoóÕãÊï™]"
 
     'INSERTé¿çs
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_TotalData(default_vbsfunction.asp)")
