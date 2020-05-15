@@ -1642,6 +1642,23 @@ Function afInsertWork_EmptyData(ByVal vDisplayFlg)
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
     Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
+    xSql = xSql & " GROUP BY "
+    xSql = xSql & " [SESSIONID]"
+    xSql = xSql & ",[作成日時]"
+    xSql = xSql & ",[サーバー名]"
+    xSql = xSql & ",[企業CD]"
+    xSql = xSql & ",[企業名]"
+    xSql = xSql & ",[店舗CD]"
+    xSql = xSql & ",[店舗名]"
+    xSql = xSql & ",[部門CD]"
+    xSql = xSql & ",[部門名]"
+    xSql = xSql & ",[仕入先CD]"
+    xSql = xSql & ",[仕入先名]"
+    xSql = xSql & ",[営業所CD]"
+    xSql = xSql & ",[営業所名]"
+    xSql = xSql & ",[精算仕入日]"
+    xSql = xSql & ",[発注日]"
+    xSql = xSql & ",[仕入日]"
 
     'INSERT実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_EmptyData(default_vbsfunction.asp)")
