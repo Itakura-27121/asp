@@ -2443,7 +2443,7 @@ Function afUpdateWork_SetPageNum(ByVal vPageKeyInfo)
         xSql = xSql & " AND [¸Zd“ü“ú] = ? "
         xSql = xSql & " AND [”­’“ú] = ? "
         xSql = xSql & " AND [d“ü“ú] = ? "
-        xSql = xSql & " AND [“`•[”Ô†] = ? "
+        xSql = xSql & " AND [“`•[”Ô†] IN (?, 99999999) "
         Call xParameterList.AddNumeric(xPage, 4, 0)                 'Íß°¼Ş”, numeric(4, 0)
         Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ì¬“ú, varchar(19)
