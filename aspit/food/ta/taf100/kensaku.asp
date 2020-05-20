@@ -1,4 +1,4 @@
-<!-- Rev 11.6.2 kesaku.asp -->
+<!-- Rev 20.5.20 kesaku.asp -->
 <%
 Response.Charset = "Shift_JIS"
 
@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*			　　: Rev 12.11.9 新iOS対応（ﾊﾞｸﾞ修正） by 高木
 '*              : Rev 15.2.17 売上入力改修 日報コメント入力機能追加 by 田中
 '*              :             既存バグ修正:検索開く/閉じるボタン表示制御不具合修正
+'*              : Rev 20.5.20  No.147 店舗ログイン時の売上入力画面で売上データ存在チェックが機能しない不具合(help-5518 ) by 川村
 '************************************************************************
 
 '■定数宣言
@@ -384,6 +385,7 @@ sub asKensakuHTML()
 '*  更新履歴　　: Rev 11.6.2 新規作成　by takaki
 '*  		    : Rev 15.2.17 売上入力改修 日報コメント入力機能追加 by 田中
 '*  		    :             売上日選択範囲を当年-1年から当年+1年に変更
+'*  		    : Rev 20.5.20  No.147 店舗ログイン時の売上入力画面で売上データ存在チェックが機能しない不具合(help-5518 ) by 川村
 '************************************************************************
 dim apintIdx
 dim xradJyoken
@@ -421,7 +423,7 @@ Dim xYearMax
 			<label><input type="radio" name="rdoJyoken" value="3" onclick="afInnerHTML(2);" <%= cfCompareToChecked(xradJyoken, 3)%>>店舗</label>
 		</td></tr>
 <%	else	%>
-		<input type="hidden" name="hidJyoken" value="3">
+		<input type="hidden" name="rdoJyoken" value="3">
 <%	end if	%>		
     
     <tr>
