@@ -411,7 +411,6 @@ Function afGetDataMeisai()
 '*            : Rev 20.4.13  No.121 支払明細入力の支払内訳名称が消える不具合の改修の件（s-1056） by 廣瀬
 '************************************************************************
 Dim xSql
-Dim xSql2
 Dim xIdx
 Dim xIdx2
 Dim xCount
@@ -441,6 +440,7 @@ Dim xvalTblCnt
 Dim xvalTblCnt2
 Dim xvalTblCntMst
 
+Dim xStrKoumokuName(4)
 
 	afGetDataMeisai = false
 	
@@ -462,6 +462,11 @@ Dim xvalTblCntMst
 		xRow   = P_CON_INDEX_END_NW1	'--- 項目数の最大
 		xStart = P_CON_INDEX_END_NW + 1	'--- 実績ﾃｰﾌﾞﾙ2の項目の始まり
 		xEnd   = P_CON_INDEX_END_NW		'--- 実績ﾃｰﾌﾞﾙの項目数の終わり
+
+        xStrKoumokuName(0) = "値引区分CD"
+        xStrKoumokuName(1) = "値引区分"
+        xStrKoumokuName(2) = "項目名"
+        xStrKoumokuName(3) = "POS区分"
 	case 2
 		xStr  = "支払内訳"
 		xDataTableNm  = "A_日別売上支払明細F"
@@ -475,6 +480,11 @@ Dim xvalTblCntMst
 		xRow   = P_CON_INDEX_END_S1		'--- 項目数の最大
 		xStart = P_CON_INDEX_END_S + 1	'--- 実績ﾃｰﾌﾞﾙ2の項目の始まり
 		xEnd   = P_CON_INDEX_END_S		'--- 実績ﾃｰﾌﾞﾙの項目数の終わり
+
+        xStrKoumokuName(0) = "売上区分CD"
+        xStrKoumokuName(1) = "売上区分"
+        xStrKoumokuName(2) = "支払項目名"
+        xStrKoumokuName(3) = "POS区分"
 	end select
 
 	'--- 各種別合計値の初期値ｾｯﾄ
@@ -484,84 +494,49 @@ Dim xvalTblCntMst
 		apvalTblDataHeaderMeiSum(1, xIdx) = 0
 	next		
 	
-'■マスタデータ取得(テーブル1)
+'■マスタデータ取得
 	xSql =""
-	xSql = xSql & " select " & afMakeMstKoumoku()
-	xSql = xSql & " from " & xMstTableNm & ", MT_店舗選択表示"
-	xSql = xSql &  " where " & xMstTableNm & ".企業CD = " & aplngKigyoCd
-	xSql = xSql &	 " and " & xMstTableNm & ".店舗CD = " & apstrSelTenpoTxt
-	xSql = xSql &	 " and MT_店舗選択表示.表示企業CD  = " & xMstTableNm & ".企業CD"
-	xSql = xSql &	 " and MT_店舗選択表示.表示店舗CD  = " & xMstTableNm & ".店舗CD"
-	xSql = xSql &	 " and MT_店舗選択表示.表示店舗区分 = 0"
+    xSql = xSql & " select "
+    xSql = xSql & " case when ﾏｽﾀ1." & xStrKoumokuName(0) & " is null then 全設定." & xStrKoumokuName(0) & " else ﾏｽﾀ1." & xStrKoumokuName(0) & " end as 区分CD "
+    xSql = xSql & " ,case when ﾏｽﾀ1." & xStrKoumokuName(0) & " is null then 全設定." & xStrKoumokuName(1) & " else ﾏｽﾀ1." & xStrKoumokuName(1) & " end as 区分 "
+    xSql = xSql & " ,case when ﾏｽﾀ1." & xStrKoumokuName(0) & " is null then 全設定." & xStrKoumokuName(2) & " else ﾏｽﾀ1." & xStrKoumokuName(2) & " end as 項目名 "
+    xSql = xSql & " ,case when ﾏｽﾀ1." & xStrKoumokuName(0) & " is null then 全設定." & xStrKoumokuName(3) & " else ﾏｽﾀ1." & xStrKoumokuName(3) & " end as POS区分 "
+    xSql = xSql & " from "
+    xSql = xSql & " (select " & afMakeMstKoumoku()
+    xSql = xSql & "  from " & xMstTableNm & ", MT_店舗選択表示 "
+    xSql = xSql & "  where " & xMstTableNm & ".企業CD = 8243 "
+    xSql = xSql & "  and " & xMstTableNm & ".店舗CD = 2 "
+    xSql = xSql & "  and MT_店舗選択表示.表示企業CD  = 8243) as ﾏｽﾀ1 "
+    xSql = xSql & " right join "
+    xSql = xSql & " (select " & afMakeMstKoumoku()
+    xSql = xSql & "  from " & xMstTableNm & " "
+    xSql = xSql & "  where " & xMstTableNm & ".企業CD = 8243 "
+    xSql = xSql & "  and " & xMstTableNm & ".店舗CD = 0) as 全設定 "
+    xSql = xSql & " on ﾏｽﾀ1." & xStrKoumokuName(0) & " = 全設定." & xStrKoumokuName(0)
+    xSql = xSql & " union "
+    xSql = xSql & " select "
+    xSql = xSql & " case when ﾏｽﾀ2." & xStrKoumokuName(0) & " is null then 全設定." & xStrKoumokuName(0) & " else ﾏｽﾀ2." & xStrKoumokuName(0) & " end as 区分CD "
+    xSql = xSql & " ,case when ﾏｽﾀ2." & xStrKoumokuName(0) & " is null then 全設定." & xStrKoumokuName(1) & " else ﾏｽﾀ2." & xStrKoumokuName(1) & " end as 区分 "
+    xSql = xSql & " ,case when ﾏｽﾀ2." & xStrKoumokuName(0) & " is null then 全設定." & xStrKoumokuName(2) & " else ﾏｽﾀ2." & xStrKoumokuName(2) & " end as 項目名 "
+    xSql = xSql & " ,case when ﾏｽﾀ2." & xStrKoumokuName(0) & " is null then 全設定." & xStrKoumokuName(3) & " else ﾏｽﾀ2." & xStrKoumokuName(3) & " end as POS区分 "
+    xSql = xSql & " from "
+    xSql = xSql & " (select " & afMakeMstKoumoku()
+    xSql = xSql & "  from " & xMstTableNm2 & ", MT_店舗選択表示 "
+    xSql = xSql & "  where " & xMstTableNm2 & ".企業CD = 8243 "
+    xSql = xSql & "  and " & xMstTableNm2 & ".店舗CD = 2 "
+    xSql = xSql & "  and MT_店舗選択表示.表示企業CD  = 8243) as ﾏｽﾀ2 "
+    xSql = xSql & " right join "
+    xSql = xSql & " (select " & afMakeMstKoumoku()
+    xSql = xSql & "  from " & xMstTableNm2 & " "
+    xSql = xSql & "  where " & xMstTableNm2 & ".企業CD = 8243 "
+    xSql = xSql & "  and " & xMstTableNm2 & ".店舗CD = 0) as 全設定 "
+    xSql = xSql & " on ﾏｽﾀ2." & xStrKoumokuName(0) & " = 全設定." & xStrKoumokuName(0)
 
 	select case cfMkArraySearchData(xSql,xvalTblCntMst,xvalTblDataMeisaiMst,false)
 	case SQL_NG
 	'エラー
 		apintError = SQL_NG
 		call csOutputLogTxt(err.number, "afGetDataMeisai(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
-		exit function
-
-	case SQL_DATA_NONE
-	'--- データなしの場合、企業基本設定（店舗CD = 0）の設定をみる
-		xSql =""
-		xSql = xSql & " select " & afMakeMstKoumoku()
-		xSql = xSql & " from " & xMstTableNm ''& ", MT_店舗選択表示"
-		xSql = xSql &  " where " & xMstTableNm & ".企業CD = " & aplngKigyoCd
-		xSql = xSql &	 " and " & xMstTableNm & ".店舗CD = 0"	
-
-		select case cfMkArraySearchData(xSql,xvalTblCntMst,xvalTblDataMeisaiMst,false)
-		case SQL_NG
-		'エラー
-			apintError = SQL_NG
-			call csOutputLogTxt(err.number, "afGetDataMeisai(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
-			exit function
-		end select
-	end select
-
-    xSql2 = xSql
-
-'■マスタデータ取得(テーブル2)
-	xSql =""
-	xSql = xSql & " select " & afMakeMstKoumoku()
-	xSql = xSql & " from " & xMstTableNm2 & ", MT_店舗選択表示"
-	xSql = xSql &  " where " & xMstTableNm2 & ".企業CD = " & aplngKigyoCd
-	xSql = xSql &	 " and " & xMstTableNm2 & ".店舗CD = " & apstrSelTenpoTxt
-	xSql = xSql &	 " and MT_店舗選択表示.表示企業CD  = " & xMstTableNm2 & ".企業CD"
-	xSql = xSql &	 " and MT_店舗選択表示.表示店舗CD  = " & xMstTableNm2 & ".店舗CD"
-	xSql = xSql &	 " and MT_店舗選択表示.表示店舗区分 = 0"
-
-	select case cfMkArraySearchData(xSql,xvalTblCntMst,xvalTblDataMeisaiMst,false)
-	case SQL_NG
-	'エラー
-		apintError = SQL_NG
-		call csOutputLogTxt(err.number, "afGetDataMeisai(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
-		exit function
-	
-	case SQL_DATA_NONE
-	'--- データなしの場合、企業基本設定（店舗CD = 0）の設定をみる
-		xSql =""
-		xSql = xSql & " select " & afMakeMstKoumoku()
-		xSql = xSql & " from " & xMstTableNm2 ''& ", MT_店舗選択表示"
-		xSql = xSql &  " where " & xMstTableNm2 & ".企業CD = " & aplngKigyoCd
-		xSql = xSql &	 " and " & xMstTableNm2 & ".店舗CD = 0"
-
-		select case cfMkArraySearchData(xSql,xvalTblCntMst,xvalTblDataMeisaiMst,false)
-		case SQL_NG
-		'エラー
-			apintError = SQL_NG
-			call csOutputLogTxt(err.number, "afGetDataMeisai(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
-			exit function
-		end select			
-	end select		
-
-    'ﾏｽﾀ1とﾏｽﾀ2をまとめて取得
-    xSql2 = xSql2 & " union " & xSql
-    Call csCollectOperationLog(xSql2)
-    select case cfMkArraySearchData(xSql2,xvalTblCntMst,xvalTblDataMeisaiMst,false)
-	case SQL_NG
-	'エラー
-		apintError = SQL_NG
-		call csOutputLogTxt(err.number, "afGetDataMeisai(meisai.asp):" & err.Description & "【SQL】" & xSql2, "Error",SESSION("PROCID"))
 		exit function
 	end select
 
