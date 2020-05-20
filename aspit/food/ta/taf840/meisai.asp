@@ -19,7 +19,6 @@ const P_CON_INDEX_END_S		= 21	'--- ÀÑÃŞ°Àæ“¾I—¹²İÃŞ¯¸½iA_“ú•Ê”„ãx•¥–¾×F
 const P_CON_INDEX_END_S1	= 42	'--- ÀÑÃŞ°Àæ“¾I—¹²İÃŞ¯¸½iA_“ú•Ê”„ãx•¥–¾×F2j
 
 const P_CON_INDEX_START_MST	= 2		'--- Ï½ÀÃŞ°Àæ“¾ŠJn²İÃŞ¯¸½
-const P_CON_INDEX_END_MST	= 20	'--- Ï½ÀÃŞ°Àæ“¾I—¹²İÃŞ¯¸½
 const P_CON_INDEX_CODE		= 0		'--- º°ÄŞ
 const P_CON_INDEX_KUBUN		= 1		'--- ‹æ•ª
 const P_CON_INDEX_FIELDNM	= 2		'--- €–Ú–¼
@@ -412,6 +411,7 @@ Function afGetDataMeisai()
 '*            : Rev 20.4.13  No.121 x•¥–¾×“ü—Í‚Ìx•¥“à–ó–¼Ì‚ªÁ‚¦‚é•s‹ï‡‚Ì‰üC‚ÌŒis-1056j by œA£
 '************************************************************************
 Dim xSql
+Dim xSql2
 Dim xIdx
 Dim xIdx2
 Dim xCount
@@ -421,7 +421,6 @@ Dim xRowSum
 Dim xStart
 Dim xEnd
 Dim xMstDataCnt
-Dim xMstDataCnt2
 Dim xMstDataFlg		'--- Ï½ÀÃŞ°À‚Ì—L–³Ì×¸Şi0:ÃŞ°À‚ ‚èA1:ÃŞ°À‚È‚µj
 Dim xIdxMst			'--- Ï½Àİ’è‚ ‚èƒf[ƒ^‚Ìê‡‚Ì²İÃŞ¯¸½
 Dim xKaisuSum
@@ -438,20 +437,16 @@ Dim xWhere2
 Dim xvalTblDataMeisai()
 Dim xvalTblDataMeisai2()
 Dim xvalTblDataMeisaiMst()
-Dim xvalTblDataMeisaiMst2()
 Dim xvalTblCnt
 Dim xvalTblCnt2
 Dim xvalTblCntMst
-Dim xvalTblCntMst2
 
 
 	afGetDataMeisai = false
 	
 	xRow = 0
 	erase xvalTblDataMeisai
-	erase xvalTblDataMeisai2
 	erase xvalTblDataMeisaiMst
-	erase xvalTblDataMeisaiMst2
 	
 	'--- “ü—Í‹æ•ª
 	select case apintInputKbn
@@ -513,9 +508,6 @@ Dim xvalTblCntMst2
 		xSql = xSql & " from " & xMstTableNm ''& ", MT_“X•Ü‘I‘ğ•\¦"
 		xSql = xSql &  " where " & xMstTableNm & ".Šé‹ÆCD = " & aplngKigyoCd
 		xSql = xSql &	 " and " & xMstTableNm & ".“X•ÜCD = 0"	
-''		xSql = xSql &	 " and MT_“X•Ü‘I‘ğ•\¦.•\¦Šé‹ÆCD  = " & xMstTableNm & ".Šé‹ÆCD"
-''		xSql = xSql &	 " and MT_“X•Ü‘I‘ğ•\¦.•\¦“X•ÜCD  = " & xMstTableNm & ".“X•ÜCD"
-''		xSql = xSql &	 " and MT_“X•Ü‘I‘ğ•\¦.•\¦“X•Ü‹æ•ª = 0"
 
 		select case cfMkArraySearchData(xSql,xvalTblCntMst,xvalTblDataMeisaiMst,false)
 		case SQL_NG
@@ -523,8 +515,10 @@ Dim xvalTblCntMst2
 			apintError = SQL_NG
 			call csOutputLogTxt(err.number, "afGetDataMeisai(meisai.asp):" & err.Description & "ySQLz" & xSql, "Error",SESSION("PROCID"))
 			exit function
-		end select		
-	end select		
+		end select
+	end select
+
+    xSql2 = xSql
 
 '¡ƒ}ƒXƒ^ƒf[ƒ^æ“¾(ƒe[ƒuƒ‹2)
 	xSql =""
@@ -536,7 +530,7 @@ Dim xvalTblCntMst2
 	xSql = xSql &	 " and MT_“X•Ü‘I‘ğ•\¦.•\¦“X•ÜCD  = " & xMstTableNm2 & ".“X•ÜCD"
 	xSql = xSql &	 " and MT_“X•Ü‘I‘ğ•\¦.•\¦“X•Ü‹æ•ª = 0"
 
-	select case cfMkArraySearchData(xSql,xvalTblCntMst2,xvalTblDataMeisaiMst2,false)
+	select case cfMkArraySearchData(xSql,xvalTblCntMst,xvalTblDataMeisaiMst,false)
 	case SQL_NG
 	'ƒGƒ‰[
 		apintError = SQL_NG
@@ -550,11 +544,8 @@ Dim xvalTblCntMst2
 		xSql = xSql & " from " & xMstTableNm2 ''& ", MT_“X•Ü‘I‘ğ•\¦"
 		xSql = xSql &  " where " & xMstTableNm2 & ".Šé‹ÆCD = " & aplngKigyoCd
 		xSql = xSql &	 " and " & xMstTableNm2 & ".“X•ÜCD = 0"
-''		xSql = xSql &	 " and MT_“X•Ü‘I‘ğ•\¦.•\¦Šé‹ÆCD  = " & xMstTableNm2 & ".Šé‹ÆCD"
-''		xSql = xSql &	 " and MT_“X•Ü‘I‘ğ•\¦.•\¦“X•ÜCD  = " & xMstTableNm2 & ".“X•ÜCD"
-''		xSql = xSql &	 " and MT_“X•Ü‘I‘ğ•\¦.•\¦“X•Ü‹æ•ª = 0"
 
-		select case cfMkArraySearchData(xSql,xvalTblCntMst2,xvalTblDataMeisaiMst2,false)
+		select case cfMkArraySearchData(xSql,xvalTblCntMst,xvalTblDataMeisaiMst,false)
 		case SQL_NG
 		'ƒGƒ‰[
 			apintError = SQL_NG
@@ -562,7 +553,18 @@ Dim xvalTblCntMst2
 			exit function
 		end select			
 	end select		
-		
+
+    'Ï½À1‚ÆÏ½À2‚ğ‚Ü‚Æ‚ß‚Äæ“¾
+    xSql2 = xSql2 & " union " & xSql
+    Call csCollectOperationLog(xSql2)
+    select case cfMkArraySearchData(xSql2,xvalTblCntMst,xvalTblDataMeisaiMst,false)
+	case SQL_NG
+	'ƒGƒ‰[
+		apintError = SQL_NG
+		call csOutputLogTxt(err.number, "afGetDataMeisai(meisai.asp):" & err.Description & "ySQLz" & xSql2, "Error",SESSION("PROCID"))
+		exit function
+	end select
+
 '¡ÀÑƒf[ƒ^æ“¾(ƒe[ƒuƒ‹1)
 	xSql =""
 	xSql = xSql & " select " & afMakeDataKoumoku(0,0)
@@ -602,14 +604,13 @@ Dim xvalTblCntMst2
 	end select		
 	
 	'--- Ï½Àİ’èh‚ ‚èh‚ÅÏ½ÀÃŞ°À‚ª‘¶İ‚µ‚È‚¢ê‡
-	if apintMst = 1 and not(xvalTblCntMst > 0 or xvalTblCntMst2> 0) then
+	if apintMst = 1 and not(xvalTblCntMst > 0) then
 		apintError = SQL_DATA_NONE
 		exit function
 	end if
 	
 '¡æ“¾ƒf[ƒ^‚æ‚è•\¦—p‚Éƒf[ƒ^Œ`¬
 	xMstDataCnt	 = 0
-	xMstDataCnt2 = 0
 	xIdxMst = 0
 	
 	'--- ’lŠ„ˆø–¾×‚ÅAÏ½ÀÃŞ°À‚È‚µ‚©POS‹æ•ª=1(POS:NEC)ˆÈŠO‚Í’P•i’lˆøî•ñ‚Ì•\¦‚È‚µ
@@ -652,76 +653,35 @@ Dim xvalTblCntMst2
 			apvalTblDataMeisaiMst(P_CON_INDEX_FIELDNM,xIdx2) = ""
 		end if
 			
-        'Ï½À1QÆ
-		if xIdx <= P_CON_INDEX_END_MST then
-			'--- Ï½ÀÃŞ°À‚ª‘¶İ‚·‚éê‡
-			if xvalTblCntMst > 0 and xvalTblCntMst > xMstDataCnt then
+		'--- Ï½ÀÃŞ°À‚ª‘¶İ‚·‚éê‡
+		if xvalTblCntMst > 0 and xvalTblCntMst > xMstDataCnt then
 
-				'--- ‹æ•ªCD‚ªˆê’v‚·‚éê‡ÃŞ°À¾¯Ä(Ï½ÀÃ°ÌŞÙ)
-				if xIdx = cint(xvalTblDataMeisaiMst(P_CON_INDEX_CODE,xMstDataCnt)) then
+			'--- ‹æ•ªCD‚ªˆê’v‚·‚éê‡ÃŞ°À¾¯Ä(Ï½ÀÃ°ÌŞÙ)
+			if xIdx = cint(xvalTblDataMeisaiMst(P_CON_INDEX_CODE,xMstDataCnt)) then
 				
-					'--- Ï½Àİ’è‚ªh‚ ‚èh‚Ìê‡
-					if apintMst = 1 then
-						redim preserve apvalTblDataMeisaiMst(2,xIdx2)
-					end if
-				
-					apvalTblDataMeisaiMst(P_CON_INDEX_CODE,xIdx2) = xvalTblDataMeisaiMst(P_CON_INDEX_CODE, xMstDataCnt)
-''					'--- ’P•i’lˆøî•ñ‚Ìê‡
-''					if xIdx = 0 and apintInputKbn = 1 and apintTanpinFlg = 0 then
-''						apvalTblDataMeisaiMst(P_CON_INDEX_KUBUN,xIdx2) = 0
-''					else
-						apvalTblDataMeisaiMst(P_CON_INDEX_KUBUN,xIdx2) = xvalTblDataMeisaiMst(P_CON_INDEX_KUBUN, xMstDataCnt)
-''					end if
-					apvalTblDataMeisaiMst(P_CON_INDEX_FIELDNM,xIdx2) = xvalTblDataMeisaiMst(P_CON_INDEX_FIELDNM, xMstDataCnt)
-					
-					'--- ²İÃŞ¯¸½‚Ì¶³İÄUP
-					xMstDataCnt = xMstDataCnt + 1	
-					xIdxMst = xIdxMst + 1
-					
-				else
-					'--- Ï½Àİ’è‚ªh‚ ‚èh‚Ìê‡
-					if apintMst = 1 then
-						xMstDataFlg = 1	'--- Ï½ÀÃŞ°À‚È‚µ
-					end if
+				'--- Ï½Àİ’è‚ªh‚ ‚èh‚Ìê‡
+				if apintMst = 1 then
+					redim preserve apvalTblDataMeisaiMst(2,xIdx2)
 				end if
-			elseif apintMst = 1 then
-				xMstDataFlg = 1	'--- Ï½ÀÃŞ°À‚È‚µ
-			end if
-
-        'Ï½À2QÆ
-        else
-			'--- Ï½ÀÃŞ°À‚ª‘¶İ‚·‚éê‡
-			if xvalTblCntMst2 > 0 and xvalTblCntMst2 > xMstDataCnt2 then
-
-				'--- ‹æ•ªCD‚ªˆê’v‚·‚éê‡ÃŞ°À¾¯Ä(Ï½ÀÃ°ÌŞÙ2)
-				if xIdx = cint(xvalTblDataMeisaiMst2(P_CON_INDEX_CODE,xMstDataCnt2)) then
 				
-					'--- Ï½Àİ’è‚ªh‚ ‚èh‚Ìê‡
-					if apintMst = 1 then
-						redim preserve apvalTblDataMeisaiMst(2,xIdx2)
-					end if
-
-					apvalTblDataMeisaiMst(P_CON_INDEX_CODE,xIdx2) = xvalTblDataMeisaiMst2(P_CON_INDEX_CODE, xMstDataCnt2)
-					apvalTblDataMeisaiMst(P_CON_INDEX_KUBUN,xIdx2) = xvalTblDataMeisaiMst2(P_CON_INDEX_KUBUN, xMstDataCnt2)
-					apvalTblDataMeisaiMst(P_CON_INDEX_FIELDNM,xIdx2) = xvalTblDataMeisaiMst2(P_CON_INDEX_FIELDNM, xMstDataCnt2)
+				apvalTblDataMeisaiMst(P_CON_INDEX_CODE,xIdx2) = xvalTblDataMeisaiMst(P_CON_INDEX_CODE, xMstDataCnt)
+				apvalTblDataMeisaiMst(P_CON_INDEX_KUBUN,xIdx2) = xvalTblDataMeisaiMst(P_CON_INDEX_KUBUN, xMstDataCnt)
+				apvalTblDataMeisaiMst(P_CON_INDEX_FIELDNM,xIdx2) = xvalTblDataMeisaiMst(P_CON_INDEX_FIELDNM, xMstDataCnt)
 					
-					'--- ²İÃŞ¯¸½‚Ì¶³İÄUP
-					xMstDataCnt2 = xMstDataCnt2 + 1
-					xIdxMst = xIdxMst + 1
-					xMstDataFlg = 0
+				'--- ²İÃŞ¯¸½‚Ì¶³İÄUP
+				xMstDataCnt = xMstDataCnt + 1	
+				xIdxMst = xIdxMst + 1
 					
-				elseif apintMst = 1 then
-					'--- Ï½Àİ’è‚ªh‚ ‚èh‚Ìê‡
-					if apintMst = 1 then
-						xMstDataFlg = 1	'--- Ï½ÀÃŞ°À‚È‚µ
-					end if
+			else
+				'--- Ï½Àİ’è‚ªh‚ ‚èh‚Ìê‡
+				if apintMst = 1 then
+					xMstDataFlg = 1	'--- Ï½ÀÃŞ°À‚È‚µ
 				end if
-			elseif apintMst = 1 then
-				xMstDataFlg = 1	'--- Ï½ÀÃŞ°À‚È‚µ
 			end if
+		elseif apintMst = 1 then
+			xMstDataFlg = 1	'--- Ï½ÀÃŞ°À‚È‚µ
 		end if
 
-		
 	'¡ÀÑÃŞ°À•”		
 		'--- Ï½ÀÃŞ°À‚È‚µ‚Ìê‡AÀÑÃŞ°À‚Ì¾¯Ä‚È‚µ
 		if xMstDataFlg = 0 then
