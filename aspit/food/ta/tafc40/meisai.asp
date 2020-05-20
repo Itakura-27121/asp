@@ -4,9 +4,10 @@
 '*  ファイル名  : meisai.asp
 '*  機能概要    : 明細画面を表示
 '*  備考        :
-'*  更新履歴    : Rev 18.1.23 No.17_084 売上日報、金種入力対応(s-812) 新規作成 by 吉村み
-'*              : Rev 19.8.9  No.18_015 軽減税率対応⑥売上管理 by 廣瀬
+'*  更新履歴    : Rev 18.1.23  No.17_084 売上日報、金種入力対応(s-812) 新規作成 by 吉村み
+'*              : Rev 19.8.9   No.18_015 軽減税率対応⑥売上管理 by 廣瀬
 '*              : Rev 19.10.30 No.19_035  ios12,android9対応(s-978)  by 川浪
+'*              : Rev 20.5.20  No.151 日報事前入力の計算項目の登録値を修正(help-5574) by 吉村み
 '************************************************************************
 
 Function afMeisaiMain()
@@ -670,8 +671,9 @@ Sub asSetRequest()
 '*  機能概要　　: 登録用項目を取得
 '*  引数　　　　: 無し
 '*  備考　　　　: 
-'*  更新履歴　　: Rev 18.1.23 No.17_084 売上日報、金種入力対応(s-812) 新規作成 by 吉村み
-'*              : Rev 19.8.9  No.18_015 軽減税率対応⑥売上管理 by 廣瀬
+'*  更新履歴　　: Rev 18.1.23  No.17_084 売上日報、金種入力対応(s-812) 新規作成 by 吉村み
+'*              : Rev 19.8.9   No.18_015 軽減税率対応⑥売上管理 by 廣瀬
+'*              : Rev 20.5.20  No.151 日報事前入力の計算項目の登録値を修正(help-5574) by 吉村み
 '************************************************************************
     Dim xIdx
 
@@ -762,6 +764,24 @@ Sub asSetRequest()
 	apstrKoushinArray2(P_CON_HANDY_KINGAKU_2     ) = cfTryCLng(Request("txtHandy"),NULL)                 'ﾊﾝﾃﾞｨﾒﾆｭｰ取消金額
 	apstrKoushinArray2(P_CON_TORIKESI_KENSU_2    ) = cfTryCLng(Request("txtBeforeKaikeiken"),NULL)    	 '会計前一括取消件数
 	apstrKoushinArray2(P_CON_TORIKESI_KINGAKU_2  ) = cfTryCLng(Request("txtBeforeKaikei"),NULL)          '会計前一括取消金額
+
+    '計算に用いる項目が未入力の場合、計算結果も未入力とする
+    '外税対象売上
+    If ISNULL(apstrKoushinArray(P_CON_SOTO_ZEI_TAISHO_STANDARD)) And ISNULL(apstrKoushinArray(P_CON_SOTO_ZEI_TAISHO_REDUCED)) Then
+        apstrKoushinArray(P_CON_SOTO_ZEI_TAISHO) = NULL
+    End If
+    '内税対象売上
+        If ISNULL(apstrKoushinArray(P_CON_UCHI_ZEI_TAISHO_STANDARD)) And ISNULL(apstrKoushinArray(P_CON_UCHI_ZEI_TAISHO_REDUCED)) Then
+        apstrKoushinArray(P_CON_UCHI_ZEI_TAISHO) = NULL
+    End If
+    '消費税
+        If ISNULL(apstrKoushinArray(P_CON_SHOHIZEI_STANDARD)) And ISNULL(apstrKoushinArray(P_CON_SHOHIZEI_REDUCED)) Then
+        apstrKoushinArray(P_CON_SHOHIZEI) = NULL
+    End If
+    '内税消費税
+    If ISNULL(apstrKoushinArray(P_CON_UCHI_ZEI_SHOHIZEI_STANDARD)) And ISNULL(apstrKoushinArray(P_CON_UCHI_ZEI_SHOHIZEI_REDUCED)) Then
+        apstrKoushinArray(P_CON_UCHI_ZEI_SHOHIZEI) = NULL
+    End If
 
     '画面上の全項目が未入力か否かを変数に保持しておく（登録要否判断用）    
     apblnInputNoneFlg = True
