@@ -171,6 +171,7 @@ Function afGetTenpoCd()
 '*  戻り値　　: SQL_SUCCESS:正常/SQL_NG:異常
 '*  備考　　　:
 '*  更新履歴　: Rev 11.7.13 新規作成　by takaki
+'*            : Rev 20.4.13  No.121 支払明細入力の支払内訳名称が消える不具合の改修の件（s-1056） by 廣瀬
 '************************************************************************
 Dim xSql
 Dim xCnt
@@ -215,7 +216,7 @@ Dim xIdx
 	
 	'--- 店舗名称取得
 	xSql = ""
-	xSql = xSql & " SELECT 表示名称 FROM MT_店舗選択表示"
+	xSql = xSql & " SELECT 表示名称 FROM MT_店舗選択表示 WITH(NOLOCK)"
 	xSql = xSql & " WHERE ﾛｸﾞｵﾝ企業CD=" & aplngKigyoCd				   
 	xSql = xSql &   " AND 表示店舗CD=" & xTenpoCd
 	
@@ -358,7 +359,7 @@ Dim xvalTblDataHeader()
 	end select
 
 	xSql = xSql & " from " & cfGetJissekiDataSubQuery("A_日別売上F", agstrDate, agstrDate, apintFcMode, aplngKigyoCd, apstrLogonUserId, apintTenpoKbn, aplngKigyoCd, apstrSelTenpo, "", false)
-	xSql = xSql & " ,MT_店舗選択表示"
+	xSql = xSql & " ,MT_店舗選択表示 WITH(NOLOCK)"
 	xSql = xSql &  " where A_日別売上F.企業CD = " & aplngKigyoCd
 	xSql = xSql &	 " and A_日別売上F.店舗CD = " & apstrSelTenpoTxt
 	xSql = xSql &	 " and A_日別売上F.売上日 = '" & agstrDate & "'"
@@ -503,13 +504,13 @@ Dim xStrKoumokuName(4)
     xSql = xSql & " ,case when ﾏｽﾀ1." & xStrKoumokuName(0) & " is null then 全設定." & xStrKoumokuName(3) & " else ﾏｽﾀ1." & xStrKoumokuName(3) & " end as POS区分 "
     xSql = xSql & " from "
     xSql = xSql & " (select " & afMakeMstKoumoku()
-    xSql = xSql & "  from " & xMstTableNm & ", MT_店舗選択表示 "
+    xSql = xSql & "  from " & xMstTableNm & " WITH(NOLOCK), MT_店舗選択表示 WITH(NOLOCK) "
     xSql = xSql & "  where " & xMstTableNm & ".企業CD = 8243 "
     xSql = xSql & "  and " & xMstTableNm & ".店舗CD = 2 "
     xSql = xSql & "  and MT_店舗選択表示.表示企業CD  = 8243) as ﾏｽﾀ1 "
     xSql = xSql & " right join "
     xSql = xSql & " (select " & afMakeMstKoumoku()
-    xSql = xSql & "  from " & xMstTableNm & " "
+    xSql = xSql & "  from " & xMstTableNm & " WITH(NOLOCK) "
     xSql = xSql & "  where " & xMstTableNm & ".企業CD = 8243 "
     xSql = xSql & "  and " & xMstTableNm & ".店舗CD = 0) as 全設定 "
     xSql = xSql & " on ﾏｽﾀ1." & xStrKoumokuName(0) & " = 全設定." & xStrKoumokuName(0)
@@ -521,13 +522,13 @@ Dim xStrKoumokuName(4)
     xSql = xSql & " ,case when ﾏｽﾀ2." & xStrKoumokuName(0) & " is null then 全設定." & xStrKoumokuName(3) & " else ﾏｽﾀ2." & xStrKoumokuName(3) & " end as POS区分 "
     xSql = xSql & " from "
     xSql = xSql & " (select " & afMakeMstKoumoku()
-    xSql = xSql & "  from " & xMstTableNm2 & ", MT_店舗選択表示 "
+    xSql = xSql & "  from " & xMstTableNm2 & " WITH(NOLOCK), MT_店舗選択表示 WITH(NOLOCK) "
     xSql = xSql & "  where " & xMstTableNm2 & ".企業CD = 8243 "
     xSql = xSql & "  and " & xMstTableNm2 & ".店舗CD = 2 "
     xSql = xSql & "  and MT_店舗選択表示.表示企業CD  = 8243) as ﾏｽﾀ2 "
     xSql = xSql & " right join "
     xSql = xSql & " (select " & afMakeMstKoumoku()
-    xSql = xSql & "  from " & xMstTableNm2 & " "
+    xSql = xSql & "  from " & xMstTableNm2 & " WITH(NOLOCK) "
     xSql = xSql & "  where " & xMstTableNm2 & ".企業CD = 8243 "
     xSql = xSql & "  and " & xMstTableNm2 & ".店舗CD = 0) as 全設定 "
     xSql = xSql & " on ﾏｽﾀ2." & xStrKoumokuName(0) & " = 全設定." & xStrKoumokuName(0)
@@ -543,7 +544,7 @@ Dim xStrKoumokuName(4)
 '■実績データ取得(テーブル1)
 	xSql =""
 	xSql = xSql & " select " & afMakeDataKoumoku(0,0)
-	xSql = xSql & " from " & xDataTableNm & ", MT_店舗選択表示"
+	xSql = xSql & " from " & xDataTableNm & " WITH(NOLOCK), MT_店舗選択表示 WITH(NOLOCK)"
 	xSql = xSql & " where " & xDataTableNm & ".企業CD = " & aplngKigyoCd
 	xSql = xSql &	" and " & xDataTableNm & ".店舗CD = " & apstrSelTenpoTxt
 	xSql = xSql &	" and " & xDataTableNm & ".売上日 = '" & agstrDate & "'"
@@ -562,7 +563,7 @@ Dim xStrKoumokuName(4)
 '■実績データ取得(テーブル2)
 	xSql =""
 	xSql = xSql & " select " & afMakeDataKoumoku(1,0)
-	xSql = xSql & " from " & xDataTableNm2 & ", MT_店舗選択表示"
+	xSql = xSql & " from " & xDataTableNm2 & " WITH(NOLOCK), MT_店舗選択表示 WITH(NOLOCK)"
 	xSql = xSql & " where " & xDataTableNm2 & ".企業CD = " & aplngKigyoCd
 	xSql = xSql &	" and " & xDataTableNm2 & ".店舗CD = " & apstrSelTenpoTxt
 	xSql = xSql &	" and " & xDataTableNm2 & ".売上日 = '" & agstrDate & "'"
@@ -822,6 +823,7 @@ Function afSearchExist(pDataTableNm)
 '*  戻り値　　　: SQL_SUCCESS:ﾃﾞｰﾀ有 / SQL_DATA_NONE:ﾃﾞｰﾀ無 / SQL_NG:ｴﾗｰ
 '*  備考　　　　: 
 '*  更新履歴　  : Rev 11.7.13 新規作成　by takaki
+'*              : Rev 20.4.13  No.121 支払明細入力の支払内訳名称が消える不具合の改修の件（s-1056） by 廣瀬
 '************************************************************************
 Dim xSql
 Dim xData
@@ -829,7 +831,7 @@ Dim xResult
 
 	xSql = ""
 	xSql = xSql & " SELECT 企業CD"
-	xSql = xSql & "   FROM " & pDataTableNm
+	xSql = xSql & "   FROM " & pDataTableNm & " WITH(NOLOCK)"
 	xSql = xSql & "  WHERE 企業CD = " & aplngKigyoCd
 	xSql = xSql & "    AND 店舗CD = " & apstrSelTenpoCd
 	xSql = xSql & "    AND 売上日 = '" & apstrSelDate & "'"
