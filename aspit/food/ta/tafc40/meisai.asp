@@ -765,22 +765,51 @@ Sub asSetRequest()
 	apstrKoushinArray2(P_CON_TORIKESI_KENSU_2    ) = cfTryCLng(Request("txtBeforeKaikeiken"),NULL)    	 '会計前一括取消件数
 	apstrKoushinArray2(P_CON_TORIKESI_KINGAKU_2  ) = cfTryCLng(Request("txtBeforeKaikei"),NULL)          '会計前一括取消金額
 
-    '計算に用いる項目が未入力の場合、計算結果も未入力とする
+    '計算に用いる項目が全て未入力の場合、計算結果も未入力とする
+    '計算に用いる項目のいずれかに入力がある場合、未入力の項目は0とする
     '外税対象売上
     If ISNULL(apstrKoushinArray(P_CON_SOTO_ZEI_TAISHO_STANDARD)) And ISNULL(apstrKoushinArray(P_CON_SOTO_ZEI_TAISHO_REDUCED)) Then
         apstrKoushinArray(P_CON_SOTO_ZEI_TAISHO) = NULL
+    Else
+        If ISNULL(apstrKoushinArray(P_CON_SOTO_ZEI_TAISHO_STANDARD)) Then
+            apstrKoushinArray(P_CON_SOTO_ZEI_TAISHO_STANDARD) = 0
+        End If
+        If ISNULL(apstrKoushinArray(P_CON_SOTO_ZEI_TAISHO_REDUCED)) Then
+            apstrKoushinArray(P_CON_SOTO_ZEI_TAISHO_REDUCED) = 0
+        End If
     End If
     '内税対象売上
-        If ISNULL(apstrKoushinArray(P_CON_UCHI_ZEI_TAISHO_STANDARD)) And ISNULL(apstrKoushinArray(P_CON_UCHI_ZEI_TAISHO_REDUCED)) Then
+    If ISNULL(apstrKoushinArray(P_CON_UCHI_ZEI_TAISHO_STANDARD)) And ISNULL(apstrKoushinArray(P_CON_UCHI_ZEI_TAISHO_REDUCED)) Then
         apstrKoushinArray(P_CON_UCHI_ZEI_TAISHO) = NULL
+    Else
+        If ISNULL(apstrKoushinArray(P_CON_UCHI_ZEI_TAISHO_STANDARD)) Then
+            apstrKoushinArray(P_CON_UCHI_ZEI_TAISHO_STANDARD) = 0
+        End If
+        If ISNULL(apstrKoushinArray(P_CON_UCHI_ZEI_TAISHO_REDUCED)) Then
+            apstrKoushinArray(P_CON_UCHI_ZEI_TAISHO_REDUCED) = 0
+        End If
     End If
     '消費税
-        If ISNULL(apstrKoushinArray(P_CON_SHOHIZEI_STANDARD)) And ISNULL(apstrKoushinArray(P_CON_SHOHIZEI_REDUCED)) Then
+    If ISNULL(apstrKoushinArray(P_CON_SHOHIZEI_STANDARD)) And ISNULL(apstrKoushinArray(P_CON_SHOHIZEI_REDUCED)) Then
         apstrKoushinArray(P_CON_SHOHIZEI) = NULL
+    Else
+        If ISNULL(apstrKoushinArray(P_CON_SHOHIZEI_STANDARD)) Then
+            apstrKoushinArray(P_CON_SHOHIZEI_STANDARD) = 0
+        End If
+        If ISNULL(apstrKoushinArray(P_CON_SHOHIZEI_REDUCED)) Then
+            apstrKoushinArray(P_CON_SHOHIZEI_REDUCED) = 0
+        End If
     End If
     '内税消費税
     If ISNULL(apstrKoushinArray(P_CON_UCHI_ZEI_SHOHIZEI_STANDARD)) And ISNULL(apstrKoushinArray(P_CON_UCHI_ZEI_SHOHIZEI_REDUCED)) Then
         apstrKoushinArray(P_CON_UCHI_ZEI_SHOHIZEI) = NULL
+    Else
+        If ISNULL(apstrKoushinArray(P_CON_UCHI_ZEI_SHOHIZEI_STANDARD)) Then
+            apstrKoushinArray(P_CON_UCHI_ZEI_SHOHIZEI_STANDARD) = 0
+        End If
+        If ISNULL(apstrKoushinArray(P_CON_UCHI_ZEI_SHOHIZEI_REDUCED)) Then
+            apstrKoushinArray(P_CON_UCHI_ZEI_SHOHIZEI_REDUCED) = 0
+        End If
     End If
 
     '画面上の全項目が未入力か否かを変数に保持しておく（登録要否判断用）    
