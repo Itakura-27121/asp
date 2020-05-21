@@ -498,40 +498,52 @@ Dim xStrKoumokuName(4)
 '■マスタデータ取得
 	xSql =""
     xSql = xSql & " select "
-    xSql = xSql & " case when ﾏｽﾀ1." & xStrKoumokuName(0) & " is null then 全設定." & xStrKoumokuName(0) & " else ﾏｽﾀ1." & xStrKoumokuName(0) & " end as 区分CD "
-    xSql = xSql & " ,case when ﾏｽﾀ1." & xStrKoumokuName(0) & " is null then 全設定." & xStrKoumokuName(1) & " else ﾏｽﾀ1." & xStrKoumokuName(1) & " end as 区分 "
-    xSql = xSql & " ,case when ﾏｽﾀ1." & xStrKoumokuName(0) & " is null then 全設定." & xStrKoumokuName(2) & " else ﾏｽﾀ1." & xStrKoumokuName(2) & " end as 項目名 "
-    xSql = xSql & " ,case when ﾏｽﾀ1." & xStrKoumokuName(0) & " is null then 全設定." & xStrKoumokuName(3) & " else ﾏｽﾀ1." & xStrKoumokuName(3) & " end as POS区分 "
+	xSql = xSql & "   isnull(店舗データ." & xStrKoumokuName(0) & ", 全設定データ." & xStrKoumokuName(0) & ") as " & xStrKoumokuName(0)
+	xSql = xSql & "  ,isnull(店舗データ." & xStrKoumokuName(1) & ", 全設定データ." & xStrKoumokuName(1) & ") as " & xStrKoumokuName(1)
+	xSql = xSql & "  ,isnull(店舗データ." & xStrKoumokuName(2) & ", 全設定データ." & xStrKoumokuName(2) & ") as " & xStrKoumokuName(2)
+	xSql = xSql & "  ,isnull(店舗データ." & xStrKoumokuName(3) & ", 全設定データ." & xStrKoumokuName(3) & ") as " & xStrKoumokuName(3)
     xSql = xSql & " from "
-    xSql = xSql & " (select " & afMakeMstKoumoku()
-    xSql = xSql & "  from " & xMstTableNm & " WITH(NOLOCK), MT_店舗選択表示 WITH(NOLOCK) "
-    xSql = xSql & "  where " & xMstTableNm & ".企業CD = 8243 "
-    xSql = xSql & "  and " & xMstTableNm & ".店舗CD = 2 "
-    xSql = xSql & "  and MT_店舗選択表示.表示企業CD  = 8243) as ﾏｽﾀ1 "
-    xSql = xSql & " right join "
-    xSql = xSql & " (select " & afMakeMstKoumoku()
-    xSql = xSql & "  from " & xMstTableNm & " WITH(NOLOCK) "
-    xSql = xSql & "  where " & xMstTableNm & ".企業CD = 8243 "
-    xSql = xSql & "  and " & xMstTableNm & ".店舗CD = 0) as 全設定 "
-    xSql = xSql & " on ﾏｽﾀ1." & xStrKoumokuName(0) & " = 全設定." & xStrKoumokuName(0)
-    xSql = xSql & " union "
+    xSql = xSql & " ( "
+	xSql = xSql & "  select " & afMakeMstKoumoku()
+	xSql = xSql & "  from " & xMstTableNm & " (NOLOCK), MT_店舗選択表示 (NOLOCK) "
+	xSql = xSql & "  where " & xMstTableNm & ".企業CD = " & aplngKigyoCd
+	xSql = xSql & "  and " & xMstTableNm & ".店舗CD = " & apstrSelTenpoTxt
+	xSql = xSql & "  and MT_店舗選択表示.表示企業CD  = " & xMstTableNm & ".企業CD "
+	xSql = xSql & "  and MT_店舗選択表示.表示店舗CD  = " & xMstTableNm & ".店舗CD "
+	xSql = xSql & "  and MT_店舗選択表示.表示店舗区分 = 0 "
+    xSql = xSql & " ) as 店舗データ "
+    xSql = xSql & " full outer join "
+    xSql = xSql & " ( "
+	xSql = xSql & "  select " & afMakeMstKoumoku()
+	xSql = xSql & "  from " & xMstTableNm & " (NOLOCK) "
+	xSql = xSql & "  where " & xMstTableNm & ".企業CD = " & aplngKigyoCd
+	xSql = xSql & "  and " & xMstTableNm & ".店舗CD = 0 "
+    xSql = xSql & " ) as 全設定データ "
+    xSql = xSql & " on 店舗データ." & xStrKoumokuName(0) & " = 全設定データ." & xStrKoumokuName(0)
+	xSql = xSql & " union "
     xSql = xSql & " select "
-    xSql = xSql & " case when ﾏｽﾀ2." & xStrKoumokuName(0) & " is null then 全設定." & xStrKoumokuName(0) & " else ﾏｽﾀ2." & xStrKoumokuName(0) & " end as 区分CD "
-    xSql = xSql & " ,case when ﾏｽﾀ2." & xStrKoumokuName(0) & " is null then 全設定." & xStrKoumokuName(1) & " else ﾏｽﾀ2." & xStrKoumokuName(1) & " end as 区分 "
-    xSql = xSql & " ,case when ﾏｽﾀ2." & xStrKoumokuName(0) & " is null then 全設定." & xStrKoumokuName(2) & " else ﾏｽﾀ2." & xStrKoumokuName(2) & " end as 項目名 "
-    xSql = xSql & " ,case when ﾏｽﾀ2." & xStrKoumokuName(0) & " is null then 全設定." & xStrKoumokuName(3) & " else ﾏｽﾀ2." & xStrKoumokuName(3) & " end as POS区分 "
+	xSql = xSql & "   isnull(店舗データ." & xStrKoumokuName(0) & ", 全設定データ." & xStrKoumokuName(0) & ") as " & xStrKoumokuName(0)
+	xSql = xSql & "  ,isnull(店舗データ." & xStrKoumokuName(1) & ", 全設定データ." & xStrKoumokuName(1) & ") as " & xStrKoumokuName(1)
+	xSql = xSql & "  ,isnull(店舗データ." & xStrKoumokuName(2) & ", 全設定データ." & xStrKoumokuName(2) & ") as " & xStrKoumokuName(2)
+	xSql = xSql & "  ,isnull(店舗データ." & xStrKoumokuName(3) & ", 全設定データ." & xStrKoumokuName(3) & ") as " & xStrKoumokuName(3)
     xSql = xSql & " from "
-    xSql = xSql & " (select " & afMakeMstKoumoku()
-    xSql = xSql & "  from " & xMstTableNm2 & " WITH(NOLOCK), MT_店舗選択表示 WITH(NOLOCK) "
-    xSql = xSql & "  where " & xMstTableNm2 & ".企業CD = 8243 "
-    xSql = xSql & "  and " & xMstTableNm2 & ".店舗CD = 2 "
-    xSql = xSql & "  and MT_店舗選択表示.表示企業CD  = 8243) as ﾏｽﾀ2 "
-    xSql = xSql & " right join "
-    xSql = xSql & " (select " & afMakeMstKoumoku()
-    xSql = xSql & "  from " & xMstTableNm2 & " WITH(NOLOCK) "
-    xSql = xSql & "  where " & xMstTableNm2 & ".企業CD = 8243 "
-    xSql = xSql & "  and " & xMstTableNm2 & ".店舗CD = 0) as 全設定 "
-    xSql = xSql & " on ﾏｽﾀ2." & xStrKoumokuName(0) & " = 全設定." & xStrKoumokuName(0)
+    xSql = xSql & " ( "
+	xSql = xSql & "  select " & afMakeMstKoumoku()
+	xSql = xSql & "  from " & xMstTableNm2 & " (NOLOCK), MT_店舗選択表示 (NOLOCK) "
+	xSql = xSql & "  where " & xMstTableNm2 & ".企業CD = " & aplngKigyoCd
+	xSql = xSql & "  and " & xMstTableNm2 & ".店舗CD = " & apstrSelTenpoTxt
+	xSql = xSql & "  and MT_店舗選択表示.表示企業CD  = " & xMstTableNm2 & ".企業CD "
+	xSql = xSql & "  and MT_店舗選択表示.表示店舗CD  = " & xMstTableNm2 & ".店舗CD "
+	xSql = xSql & "  and MT_店舗選択表示.表示店舗区分 = 0 "
+    xSql = xSql & " ) as 店舗データ "
+    xSql = xSql & " full outer join "
+    xSql = xSql & " ( "
+	xSql = xSql & "  select " & afMakeMstKoumoku()
+	xSql = xSql & "  from " & xMstTableNm2 & " (NOLOCK) "
+	xSql = xSql & "  where " & xMstTableNm2 & ".企業CD = " & aplngKigyoCd
+	xSql = xSql & "  and " & xMstTableNm2 & ".店舗CD = 0 "
+    xSql = xSql & " ) as 全設定データ "
+    xSql = xSql & " on 店舗データ." & xStrKoumokuName(0) & " = 全設定データ." & xStrKoumokuName(0)
 
 	select case cfMkArraySearchData(xSql,xvalTblCntMst,xvalTblDataMeisaiMst,false)
 	case SQL_NG
