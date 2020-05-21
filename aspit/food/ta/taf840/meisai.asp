@@ -464,10 +464,6 @@ Dim xStrKoumokuName(4)
 		xStart = P_CON_INDEX_END_NW + 1	'--- 実績ﾃｰﾌﾞﾙ2の項目の始まり
 		xEnd   = P_CON_INDEX_END_NW		'--- 実績ﾃｰﾌﾞﾙの項目数の終わり
 
-        xStrKoumokuName(0) = "値引区分CD"
-        xStrKoumokuName(1) = "値引区分"
-        xStrKoumokuName(2) = "項目名"
-        xStrKoumokuName(3) = "POS区分"
 	case 2
 		xStr  = "支払内訳"
 		xDataTableNm  = "A_日別売上支払明細F"
@@ -482,10 +478,6 @@ Dim xStrKoumokuName(4)
 		xStart = P_CON_INDEX_END_S + 1	'--- 実績ﾃｰﾌﾞﾙ2の項目の始まり
 		xEnd   = P_CON_INDEX_END_S		'--- 実績ﾃｰﾌﾞﾙの項目数の終わり
 
-        xStrKoumokuName(0) = "売上区分CD"
-        xStrKoumokuName(1) = "売上区分"
-        xStrKoumokuName(2) = "支払項目名"
-        xStrKoumokuName(3) = "POS区分"
 	end select
 
 	'--- 各種別合計値の初期値ｾｯﾄ
@@ -497,53 +489,9 @@ Dim xStrKoumokuName(4)
 	
 '■マスタデータ取得
 	xSql =""
-    xSql = xSql & " select "
-	xSql = xSql & "   isnull(店舗データ." & xStrKoumokuName(0) & ", 全設定データ." & xStrKoumokuName(0) & ") as " & xStrKoumokuName(0)
-	xSql = xSql & "  ,isnull(店舗データ." & xStrKoumokuName(1) & ", 全設定データ." & xStrKoumokuName(1) & ") as " & xStrKoumokuName(1)
-	xSql = xSql & "  ,isnull(店舗データ." & xStrKoumokuName(2) & ", 全設定データ." & xStrKoumokuName(2) & ") as " & xStrKoumokuName(2)
-	xSql = xSql & "  ,isnull(店舗データ." & xStrKoumokuName(3) & ", 全設定データ." & xStrKoumokuName(3) & ") as " & xStrKoumokuName(3)
-    xSql = xSql & " from "
-    xSql = xSql & " ( "
-	xSql = xSql & "  select " & afMakeMstKoumoku()
-	xSql = xSql & "  from " & xMstTableNm & " (NOLOCK), MT_店舗選択表示 (NOLOCK) "
-	xSql = xSql & "  where " & xMstTableNm & ".企業CD = " & aplngKigyoCd
-	xSql = xSql & "  and " & xMstTableNm & ".店舗CD = " & apstrSelTenpoTxt
-	xSql = xSql & "  and MT_店舗選択表示.表示企業CD  = " & xMstTableNm & ".企業CD "
-	xSql = xSql & "  and MT_店舗選択表示.表示店舗CD  = " & xMstTableNm & ".店舗CD "
-	xSql = xSql & "  and MT_店舗選択表示.表示店舗区分 = 0 "
-    xSql = xSql & " ) as 店舗データ "
-    xSql = xSql & " full outer join "
-    xSql = xSql & " ( "
-	xSql = xSql & "  select " & afMakeMstKoumoku()
-	xSql = xSql & "  from " & xMstTableNm & " (NOLOCK) "
-	xSql = xSql & "  where " & xMstTableNm & ".企業CD = " & aplngKigyoCd
-	xSql = xSql & "  and " & xMstTableNm & ".店舗CD = 0 "
-    xSql = xSql & " ) as 全設定データ "
-    xSql = xSql & " on 店舗データ." & xStrKoumokuName(0) & " = 全設定データ." & xStrKoumokuName(0)
+    xSql = xSql & afGetMstSelectSql(xMstTableNm)
 	xSql = xSql & " union "
-    xSql = xSql & " select "
-	xSql = xSql & "   isnull(店舗データ." & xStrKoumokuName(0) & ", 全設定データ." & xStrKoumokuName(0) & ") as " & xStrKoumokuName(0)
-	xSql = xSql & "  ,isnull(店舗データ." & xStrKoumokuName(1) & ", 全設定データ." & xStrKoumokuName(1) & ") as " & xStrKoumokuName(1)
-	xSql = xSql & "  ,isnull(店舗データ." & xStrKoumokuName(2) & ", 全設定データ." & xStrKoumokuName(2) & ") as " & xStrKoumokuName(2)
-	xSql = xSql & "  ,isnull(店舗データ." & xStrKoumokuName(3) & ", 全設定データ." & xStrKoumokuName(3) & ") as " & xStrKoumokuName(3)
-    xSql = xSql & " from "
-    xSql = xSql & " ( "
-	xSql = xSql & "  select " & afMakeMstKoumoku()
-	xSql = xSql & "  from " & xMstTableNm2 & " (NOLOCK), MT_店舗選択表示 (NOLOCK) "
-	xSql = xSql & "  where " & xMstTableNm2 & ".企業CD = " & aplngKigyoCd
-	xSql = xSql & "  and " & xMstTableNm2 & ".店舗CD = " & apstrSelTenpoTxt
-	xSql = xSql & "  and MT_店舗選択表示.表示企業CD  = " & xMstTableNm2 & ".企業CD "
-	xSql = xSql & "  and MT_店舗選択表示.表示店舗CD  = " & xMstTableNm2 & ".店舗CD "
-	xSql = xSql & "  and MT_店舗選択表示.表示店舗区分 = 0 "
-    xSql = xSql & " ) as 店舗データ "
-    xSql = xSql & " full outer join "
-    xSql = xSql & " ( "
-	xSql = xSql & "  select " & afMakeMstKoumoku()
-	xSql = xSql & "  from " & xMstTableNm2 & " (NOLOCK) "
-	xSql = xSql & "  where " & xMstTableNm2 & ".企業CD = " & aplngKigyoCd
-	xSql = xSql & "  and " & xMstTableNm2 & ".店舗CD = 0 "
-    xSql = xSql & " ) as 全設定データ "
-    xSql = xSql & " on 店舗データ." & xStrKoumokuName(0) & " = 全設定データ." & xStrKoumokuName(0)
+    xSql = xSql & afGetMstSelectSql(xMstTableNm2)
 
 	select case cfMkArraySearchData(xSql,xvalTblCntMst,xvalTblDataMeisaiMst,false)
 	case SQL_NG
@@ -1053,6 +1001,62 @@ On Error Resume Next
 	afInsertData = True
 
 End Function
+
+Function afGetMstSelectSql(pMstTableNm)
+'************************************************************************
+'*  関数名　　　: Function afGetMstSelectSql()
+'*  機能概要　　: ﾏｽﾀﾃﾞｰﾀ取得SQLを作成
+'*  引数　　　　: ﾏｽﾀﾃｰﾌﾞﾙ名
+'*  戻り値　　　: ﾏｽﾀﾃﾞｰﾀ取得SQL
+'*  備考　　　　: 
+'*  更新履歴　　: Rev 20.4.13  No.121 支払明細入力の支払内訳名称が消える不具合の改修の件（s-1056） by 廣瀬
+'************************************************************************
+Dim xsql
+Dim xStrKoumokuName(4)
+
+	afGetMstSelectSql = ""
+
+	select case apintInputKbn
+	case 1		'--- M_値引区分、M_値引区分2
+        xStrKoumokuName(0) = "値引区分CD"
+        xStrKoumokuName(1) = "値引区分"
+        xStrKoumokuName(2) = "項目名"
+        xStrKoumokuName(3) = "POS区分"
+	case 2		'--- M_売上区分、M_売上区分2
+        xStrKoumokuName(0) = "売上区分CD"
+        xStrKoumokuName(1) = "売上区分"
+        xStrKoumokuName(2) = "支払項目名"
+        xStrKoumokuName(3) = "POS区分"
+	end select
+
+	xSql =""
+    xSql = xSql & " select "
+	xSql = xSql & "   isnull(店舗データ." & xStrKoumokuName(0) & ", 全設定データ." & xStrKoumokuName(0) & ") as " & xStrKoumokuName(0)
+	xSql = xSql & "  ,isnull(店舗データ." & xStrKoumokuName(1) & ", 全設定データ." & xStrKoumokuName(1) & ") as " & xStrKoumokuName(1)
+	xSql = xSql & "  ,isnull(店舗データ." & xStrKoumokuName(2) & ", 全設定データ." & xStrKoumokuName(2) & ") as " & xStrKoumokuName(2)
+	xSql = xSql & "  ,isnull(店舗データ." & xStrKoumokuName(3) & ", 全設定データ." & xStrKoumokuName(3) & ") as " & xStrKoumokuName(3)
+    xSql = xSql & " from "
+    xSql = xSql & " ( "
+	xSql = xSql & "  select " & afMakeMstKoumoku()
+	xSql = xSql & "  from " & pMstTableNm & " (NOLOCK), MT_店舗選択表示 (NOLOCK) "
+	xSql = xSql & "  where " & pMstTableNm & ".企業CD = " & aplngKigyoCd
+	xSql = xSql & "  and " & pMstTableNm & ".店舗CD = " & apstrSelTenpoTxt
+	xSql = xSql & "  and MT_店舗選択表示.表示企業CD  = " & pMstTableNm & ".企業CD "
+	xSql = xSql & "  and MT_店舗選択表示.表示店舗CD  = " & pMstTableNm & ".店舗CD "
+	xSql = xSql & "  and MT_店舗選択表示.表示店舗区分 = 0 "
+    xSql = xSql & " ) as 店舗データ "
+    xSql = xSql & " full outer join "
+    xSql = xSql & " ( "
+	xSql = xSql & "  select " & afMakeMstKoumoku()
+	xSql = xSql & "  from " & pMstTableNm & " (NOLOCK) "
+	xSql = xSql & "  where " & pMstTableNm & ".企業CD = " & aplngKigyoCd
+	xSql = xSql & "  and " & pMstTableNm & ".店舗CD = 0 "
+    xSql = xSql & " ) as 全設定データ "
+    xSql = xSql & " on 店舗データ." & xStrKoumokuName(0) & " = 全設定データ." & xStrKoumokuName(0)
+
+	afGetMstSelectSql = xsql
+
+end function
 
 Function afMakeMstKoumoku()
 '************************************************************************
