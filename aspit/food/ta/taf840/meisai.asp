@@ -411,7 +411,6 @@ Function afGetDataMeisai()
 '*            : Rev 20.4.13  No.121 支払明細入力の支払内訳名称が消える不具合の改修の件（s-1056） by 廣瀬
 '************************************************************************
 Dim xSql
-Dim xSql2
 Dim xIdx
 Dim xIdx2
 Dim xCount
@@ -484,7 +483,7 @@ Dim xvalTblCntMst
 		apvalTblDataHeaderMeiSum(1, xIdx) = 0
 	next		
 	
-'■マスタデータ取得(テーブル1)
+'■マスタデータ取得
 	xSql =""
 	xSql = xSql & " select " & afMakeMstKoumoku()
 	xSql = xSql & " from " & xMstTableNm & ", MT_店舗選択表示"
@@ -493,35 +492,7 @@ Dim xvalTblCntMst
 	xSql = xSql &	 " and MT_店舗選択表示.表示企業CD  = " & xMstTableNm & ".企業CD"
 	xSql = xSql &	 " and MT_店舗選択表示.表示店舗CD  = " & xMstTableNm & ".店舗CD"
 	xSql = xSql &	 " and MT_店舗選択表示.表示店舗区分 = 0"
-
-	select case cfMkArraySearchData(xSql,xvalTblCntMst,xvalTblDataMeisaiMst,false)
-	case SQL_NG
-	'エラー
-		apintError = SQL_NG
-		call csOutputLogTxt(err.number, "afGetDataMeisai(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
-		exit function
-
-	case SQL_DATA_NONE
-	'--- データなしの場合、企業基本設定（店舗CD = 0）の設定をみる
-		xSql =""
-		xSql = xSql & " select " & afMakeMstKoumoku()
-		xSql = xSql & " from " & xMstTableNm ''& ", MT_店舗選択表示"
-		xSql = xSql &  " where " & xMstTableNm & ".企業CD = " & aplngKigyoCd
-		xSql = xSql &	 " and " & xMstTableNm & ".店舗CD = 0"	
-
-		select case cfMkArraySearchData(xSql,xvalTblCntMst,xvalTblDataMeisaiMst,false)
-		case SQL_NG
-		'エラー
-			apintError = SQL_NG
-			call csOutputLogTxt(err.number, "afGetDataMeisai(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
-			exit function
-		end select
-	end select
-
-    xSql2 = xSql
-
-'■マスタデータ取得(テーブル2)
-	xSql =""
+	xSql = xSql & " union"
 	xSql = xSql & " select " & afMakeMstKoumoku()
 	xSql = xSql & " from " & xMstTableNm2 & ", MT_店舗選択表示"
 	xSql = xSql &  " where " & xMstTableNm2 & ".企業CD = " & aplngKigyoCd
@@ -536,12 +507,17 @@ Dim xvalTblCntMst
 		apintError = SQL_NG
 		call csOutputLogTxt(err.number, "afGetDataMeisai(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
 		exit function
-	
+
 	case SQL_DATA_NONE
 	'--- データなしの場合、企業基本設定（店舗CD = 0）の設定をみる
 		xSql =""
 		xSql = xSql & " select " & afMakeMstKoumoku()
-		xSql = xSql & " from " & xMstTableNm2 ''& ", MT_店舗選択表示"
+		xSql = xSql & " from " & xMstTableNm
+		xSql = xSql &  " where " & xMstTableNm & ".企業CD = " & aplngKigyoCd
+		xSql = xSql &	 " and " & xMstTableNm & ".店舗CD = 0"	
+		xSql = xSql & " union"
+		xSql = xSql & " select " & afMakeMstKoumoku()
+		xSql = xSql & " from " & xMstTableNm2
 		xSql = xSql &  " where " & xMstTableNm2 & ".企業CD = " & aplngKigyoCd
 		xSql = xSql &	 " and " & xMstTableNm2 & ".店舗CD = 0"
 
@@ -551,18 +527,7 @@ Dim xvalTblCntMst
 			apintError = SQL_NG
 			call csOutputLogTxt(err.number, "afGetDataMeisai(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
 			exit function
-		end select			
-	end select		
-
-    'ﾏｽﾀ1とﾏｽﾀ2をまとめて取得
-    xSql2 = xSql2 & " union " & xSql
-    Call csCollectOperationLog(xSql2)
-    select case cfMkArraySearchData(xSql2,xvalTblCntMst,xvalTblDataMeisaiMst,false)
-	case SQL_NG
-	'エラー
-		apintError = SQL_NG
-		call csOutputLogTxt(err.number, "afGetDataMeisai(meisai.asp):" & err.Description & "【SQL】" & xSql2, "Error",SESSION("PROCID"))
-		exit function
+		end select
 	end select
 
 '■実績データ取得(テーブル1)
