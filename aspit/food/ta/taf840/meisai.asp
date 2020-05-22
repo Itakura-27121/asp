@@ -486,7 +486,7 @@ Dim xvalTblCntMst
 '■マスタデータ取得
 	xSql =""
 	xSql = xSql & " select " & afMakeMstKoumoku()
-	xSql = xSql & " from " & xMstTableNm & ", MT_店舗選択表示"
+	xSql = xSql & " from " & xMstTableNm & " WITH(NOLOCK), MT_店舗選択表示 WITH(NOLOCK)"
 	xSql = xSql &  " where " & xMstTableNm & ".企業CD = " & aplngKigyoCd
 	xSql = xSql &	 " and " & xMstTableNm & ".店舗CD = " & apstrSelTenpoTxt
 	xSql = xSql &	 " and MT_店舗選択表示.表示企業CD  = " & xMstTableNm & ".企業CD"
@@ -494,7 +494,7 @@ Dim xvalTblCntMst
 	xSql = xSql &	 " and MT_店舗選択表示.表示店舗区分 = 0"
 	xSql = xSql & " union"
 	xSql = xSql & " select " & afMakeMstKoumoku()
-	xSql = xSql & " from " & xMstTableNm2 & ", MT_店舗選択表示"
+	xSql = xSql & " from " & xMstTableNm2 & " WITH(NOLOCK), MT_店舗選択表示 WITH(NOLOCK)"
 	xSql = xSql &  " where " & xMstTableNm2 & ".企業CD = " & aplngKigyoCd
 	xSql = xSql &	 " and " & xMstTableNm2 & ".店舗CD = " & apstrSelTenpoTxt
 	xSql = xSql &	 " and MT_店舗選択表示.表示企業CD  = " & xMstTableNm2 & ".企業CD"
@@ -512,12 +512,12 @@ Dim xvalTblCntMst
 	'--- データなしの場合、企業基本設定（店舗CD = 0）の設定をみる
 		xSql =""
 		xSql = xSql & " select " & afMakeMstKoumoku()
-		xSql = xSql & " from " & xMstTableNm
+		xSql = xSql & " from " & xMstTableNm & " WITH(NOLOCK)"
 		xSql = xSql &  " where " & xMstTableNm & ".企業CD = " & aplngKigyoCd
 		xSql = xSql &	 " and " & xMstTableNm & ".店舗CD = 0"	
 		xSql = xSql & " union"
 		xSql = xSql & " select " & afMakeMstKoumoku()
-		xSql = xSql & " from " & xMstTableNm2
+		xSql = xSql & " from " & xMstTableNm2 & " WITH(NOLOCK)"
 		xSql = xSql &  " where " & xMstTableNm2 & ".企業CD = " & aplngKigyoCd
 		xSql = xSql &	 " and " & xMstTableNm2 & ".店舗CD = 0"
 
@@ -533,7 +533,7 @@ Dim xvalTblCntMst
 '■実績データ取得(テーブル1)
 	xSql =""
 	xSql = xSql & " select " & afMakeDataKoumoku(0,0)
-	xSql = xSql & " from " & xDataTableNm & ", MT_店舗選択表示"
+	xSql = xSql & " from " & xDataTableNm & " WITH(NOLOCK), MT_店舗選択表示 WITH(NOLOCK)"
 	xSql = xSql & " where " & xDataTableNm & ".企業CD = " & aplngKigyoCd
 	xSql = xSql &	" and " & xDataTableNm & ".店舗CD = " & apstrSelTenpoTxt
 	xSql = xSql &	" and " & xDataTableNm & ".売上日 = '" & agstrDate & "'"
@@ -552,7 +552,7 @@ Dim xvalTblCntMst
 '■実績データ取得(テーブル2)
 	xSql =""
 	xSql = xSql & " select " & afMakeDataKoumoku(1,0)
-	xSql = xSql & " from " & xDataTableNm2 & ", MT_店舗選択表示"
+	xSql = xSql & " from " & xDataTableNm2 & " WITH(NOLOCK), MT_店舗選択表示 WITH(NOLOCK)"
 	xSql = xSql & " where " & xDataTableNm2 & ".企業CD = " & aplngKigyoCd
 	xSql = xSql &	" and " & xDataTableNm2 & ".店舗CD = " & apstrSelTenpoTxt
 	xSql = xSql &	" and " & xDataTableNm2 & ".売上日 = '" & agstrDate & "'"
