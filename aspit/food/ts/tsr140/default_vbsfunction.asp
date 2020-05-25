@@ -1182,7 +1182,9 @@ Function afSelectWork_MaxLineNumber(ByRef rMeisaiData)
     xSql = xSql & "WHERE [SESSIONID] = ? "
     xSql = xSql & " AND [作成日時] = ? "
     xSql = xSql & " AND [サーバー名] = ? "
-    xSql = xSql & " AND [選択ﾌﾗｸﾞ] = 1 "
+    If apstrSourceId <> "" Then
+        xSql = xSql & " AND [選択ﾌﾗｸﾞ] = 1 "
+    End If
     xSql = xSql & " AND [表示ﾌﾗｸﾞ] = 1 "
 
     Call xParameterList.AddVarchar(Session.SessionID,20)	 'SESSIONID…Varchar(20)
@@ -1358,7 +1360,9 @@ Function afInsertWork_MeisaiData(ByVal vMeisaiData)
                 xSql = xSql & "AND [企業CD] = ? "
                 xSql = xSql & "AND [伝票番号] = ? "
                 xSql = xSql & "AND [行番号] = 1 "
-                xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+                If apstrSourceId <> "" Then
+                    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+                End If
                 xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 1 "
 
                 Call xParameterList.AddNumeric(xLineNum, 2, 0)              '行番号, numeric(2, 0)
@@ -1533,7 +1537,9 @@ Function afInsertWork_DenpyoData()
     xSql = xSql & "AND [作成日時] = ? "
     xSql = xSql & "AND [サーバー名] = ? "
     xSql = xSql & "AND [行番号] = 1 "
-    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+    If apstrSourceId <> "" Then
+        xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+    End If
     xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 1 "
 
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
@@ -1636,7 +1642,9 @@ Function afInsertWork_EmptyData(ByVal vDisplayFlg)
     xSql = xSql & "WHERE [SESSIONID] = ? "
     xSql = xSql & "AND [作成日時] = ? "
     xSql = xSql & "AND [サーバー名] = ? "
-    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+    If apstrSourceId <> "" Then
+        xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+    End If
     xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 0 "
     Call xParameterList.AddNumeric(vDisplayFlg, 1, 0)           '表示ﾌﾗｸﾞ, varNumeric(1, 0)
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
@@ -1760,7 +1768,9 @@ Function afInsertWork_KamokuData()
     xSql = xSql & "WHERE [SESSIONID] = ? "
     xSql = xSql & "AND [作成日時] = ? "
     xSql = xSql & "AND [サーバー名] = ? "
-    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+    If apstrSourceId <> "" Then
+        xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+    End If
     xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 0 "
 
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
@@ -1968,7 +1978,9 @@ Function afInsertWork_ZeiritsubetsuData()
             xSql = xSql & "WHERE [SESSIONID] = ? "
             xSql = xSql & "AND [作成日時] = ? "
             xSql = xSql & "AND [サーバー名] = ? "
-            xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+            If apstrSourceId <> "" Then
+                xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+            End If
             xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 1 "
             xSql = xSql & "AND [行番号] = 1 "
             xSql = xSql & "AND [企業CD] = ? "
@@ -2098,7 +2110,9 @@ Function afSelectWork_SumInfo(ByRef rSumInfo)
     xSql = xSql & "WHERE [SESSIONID] = ? "
     xSql = xSql & "AND [作成日時] = ? "
     xSql = xSql & "AND [サーバー名] = ? "
-    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+    If apstrSourceId <> "" Then
+        xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+    End If
     xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 1 "
     xSql = xSql & "AND [行番号] = 1 "
 
@@ -2136,7 +2150,7 @@ End Function
 Function afInsertWork_TotalData()
 '************************************************************************
 '*  関数名      : Function afInsertWork_TotalData
-'*  機能概要    : 総計計データを登録
+'*  機能概要    : 総計データを登録
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
@@ -2244,7 +2258,9 @@ Function afInsertWork_TotalData()
     xSql = xSql & "WHERE [SESSIONID] = ? "
     xSql = xSql & "AND [作成日時] = ? "
     xSql = xSql & "AND [サーバー名] = ? "
-    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+    If apstrSourceId <> "" Then
+        xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+    End If
     xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 0 "
 
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
@@ -2323,7 +2339,9 @@ Function afSelectWork_PageKey(ByRef rPageKeyInfo)
     xSql = xSql & "WHERE [SESSIONID] = ? "
     xSql = xSql & " AND [作成日時] = ? "
     xSql = xSql & " AND [サーバー名] = ? "
-    xSql = xSql & " AND [選択ﾌﾗｸﾞ] = 1 "
+    If apstrSourceId <> "" Then
+        xSql = xSql & " AND [選択ﾌﾗｸﾞ] = 1 "
+    End If
     xSql = xSql & " AND [表示ﾌﾗｸﾞ] = 0 "
 
     Call xParameterList.AddVarchar(Session.SessionID,20)	 'SESSIONID…Varchar(20)
@@ -2655,7 +2673,9 @@ Function afInsertWork_AheadData()
     xSql = xSql & "WHERE [SESSIONID] = ? "
     xSql = xSql & "AND [作成日時] = ? "
     xSql = xSql & "AND [サーバー名] = ? "
-    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+    If apstrSourceId <> "" Then
+        xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+    End If
 
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
@@ -2707,7 +2727,9 @@ Function afUpdateWork_AheadData()
     xSql = xSql & " WHERE [SESSIONID] = ?"
     xSql = xSql & " AND [作成日時] = ?"
     xSql = xSql & " AND [サーバー名] = ?"
-    xSql = xSql & " AND [選択ﾌﾗｸﾞ] = 1"
+    If apstrSourceId <> "" Then
+        xSql = xSql & " AND [選択ﾌﾗｸﾞ] = 1"
+    End If
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
     Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
