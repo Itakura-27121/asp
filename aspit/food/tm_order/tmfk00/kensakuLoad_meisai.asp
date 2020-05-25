@@ -2271,7 +2271,7 @@ Function afUpdateWork_UseDataExistsFlag()
         ElseIf apstrWkComType = CON_SIIRE Then
             xSql = xSql & " SELECT [Šé‹ÆCD], [“X•ÜCD] FROM [M_“X•Ü] WITH (NOLOCK) WHERE [Šé‹ÆCD] = ? AND [“X•ÜCD] = ? "
             Call xParameterList.AddNumeric(xlngParameterKigyoCd, 8, 0)  'Šé‹ÆCD, numeric(8, 0)
-		    Call xParameterList.AddNumeric(aplngTenpoCd, 4, 0)          '“X•ÜCDcNumeric(4, 0)
+            Call xParameterList.AddNumeric(aplngTenpoCd, 4, 0)          '“X•ÜCDcNumeric(4, 0)
         End If
         xSql = xSql & "  ) AS WK_‘I‘ğ“X•Ü "
         xSql = xSql & "    ON WK_‘I‘ğ“X•Ü.[Šé‹ÆCD] = ÀÑ—L.[Šé‹ÆCD] "
