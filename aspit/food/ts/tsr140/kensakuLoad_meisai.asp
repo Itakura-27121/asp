@@ -478,7 +478,7 @@ Sub asCreateHtml_MeisaiSearch()
         </table>
     </div>
 </div>
-<%If aplngShiirebiSearchMode = P_CON_SHIIREBI_SEARCH_MODE_BOTH Then%>
+<%If aplngShiirebiSearchMode = P_CON_SHIIREBI_SEARCH_MODE_BOTH And aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then%>
     <br />
     <span class="forMessage">※軽減税率開始日を含む月度以降と、それよりも前の月度は別の帳票として出力します。</span>
     <div><br /></div>
