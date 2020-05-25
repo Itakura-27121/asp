@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 20.2.7 default.asp -->
+<!-- Rev 20.5.25 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -15,6 +15,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.8.7  レスポンス対応（暫定版） by 土井
 '*              : Rev 19.9.24  No.19_026 レスポンス対応 by 川村
 '*              : Rev 20.2.7   No.96 【保守】食材使用可否・取扱終了設定から食材承認一覧へ遷移時に旧画面(asp)が表示される対応 by tamura
+'*              : Rev 20.5.25  No.154 店舗を基準に設定する場合の「使用選択設定」の表示制御(help-5587) by 川村
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tmfk00/include_default.asp"-->
