@@ -671,10 +671,16 @@ function asReDisplay_MeisaiSearch(vObj) {
         case "imgSelectAll_MeisaiSearch":   <%'全選択'%>
             xPushSelectAll = 1;
             xIsSelectAll = 1;
+            $("#hidCurrentPage").val($("#lngCurrentPage").val());
+            $("#lngPageHoukou").val(1);
+            $("#lngRcdNumber").val(($("#lngMeisaiDisplayCount").val() - 0) * ($("#lngCurrentPage").val()-2));
             break;
         case "imgSelectAllCancel_MeisaiSearch":     <%'全選択解除'%>
             xPushSelectAll = 1;
             xIsSelectAll = 0;
+            $("#hidCurrentPage").val($("#lngCurrentPage").val());
+            $("#lngPageHoukou").val(1);
+            $("#lngRcdNumber").val(($("#lngMeisaiDisplayCount").val() - 0) * ($("#lngCurrentPage").val()-2));
             break;
         }
 
