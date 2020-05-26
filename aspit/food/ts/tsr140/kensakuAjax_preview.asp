@@ -323,7 +323,7 @@ Function afGetSQL_ForPDF_4Denpyo()
     xSql = xSql & "SELECT"
     xSql = xSql & " [SVS_納品明細書4伝票k].*"
     xSql = xSql & " ,CASE WHEN [表示ﾌﾗｸﾞ] IN (7, 0) THEN"
-    xSql = xSql & "   CASE WHEN [税出力区分] = 1 THEN '【税抜合計金額:' + CONVERT(varchar, [合計欄_税抜合計]) + ' 消費税:' + CONVERT(varchar, [合計欄_消費税]) + ' 税抜合計金額:' + CONVERT(varchar, [合計欄_税抜合計]) + '】'"
+    xSql = xSql & "   CASE WHEN [税出力区分] = 1 THEN '【税抜合計金額:' + REPLACE(CONVERT(VARCHAR, CAST(合計欄_税抜合計 AS MONEY), 1),'.00','') + ' 消費税:' + REPLACE(CONVERT(VARCHAR, CAST(合計欄_消費税 AS MONEY), 1),'.00','') + ' 税込合計金額:' + REPLACE(CONVERT(VARCHAR, CAST(合計欄_税込合計 AS MONEY), 1),'.00','') + '】'"
     xSql = xSql & "    ELSE CASE WHEN [表示ﾌﾗｸﾞ] = 0 THEN '【' + [総計欄_総計] + '】'"
     xSql = xSql & "     ELSE '【' + [総計欄_旧税率] + [総計欄_軽減税率] + [総計欄_標準税率] + [総計欄_非課税] + [総計欄_総計] + '】'"
     xSql = xSql & "    END"
