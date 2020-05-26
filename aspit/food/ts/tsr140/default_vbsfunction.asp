@@ -2229,6 +2229,7 @@ Function afInsertWork_TotalData()
     xSql = xSql & ",[合計欄_非課税合計] "
     xSql = xSql & ",[単価ラベル]"
     xSql = xSql & ",[適格請求書発行事業者番号]"
+    xSql = xSql & ",[合計金額]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
     xSql = xSql & " [SESSIONID]"
@@ -2276,6 +2277,7 @@ Function afInsertWork_TotalData()
     xSql = xSql & ",SUM([合計欄_非課税合計]) "
     xSql = xSql & ",[単価ラベル]"
     xSql = xSql & ",[適格請求書発行事業者番号]"
+    xSql = xSql & ",[合計金額]"
     xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
     xSql = xSql & "WHERE [SESSIONID] = ? "
     xSql = xSql & "AND [作成日時] = ? "
@@ -2309,6 +2311,7 @@ Function afInsertWork_TotalData()
     xSql = xSql & ",[税出力区分]"
     xSql = xSql & ",[単価ラベル]"
     xSql = xSql & ",[適格請求書発行事業者番号]"
+    xSql = xSql & ",[合計金額]"
 
     'INSERT実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_TotalData(default_vbsfunction.asp)")
