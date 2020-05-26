@@ -18,6 +18,7 @@ Response.Clear()
 '*              : Rev 18.9.26  No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
 '*              : Rev 19.8.7  レスポンス対応（暫定版） by 土井
 '*              : Rev 19.9.24  No.19_026 レスポンス対応 by 川村
+'*              : Rev 20.5.25  No.154 店舗を基準に設定する場合の「使用選択設定」の表示制御(help-5587) by 川村
 '************************************************************************
     
     '--------------------------------------------------------
@@ -2119,7 +2120,7 @@ Function afUpdateWork_UseDataExistsFlag()
     ' 
     ' ・「食材を基準に設定する」の場合、選択食材の企業食材CDで抽出。
     ' ・「業態を基準に設定する」の場合、M_店舗をJOINし、選択業態の業態CDで抽出。
-    ' ・「店舗を基準に設定する」の場合、実績データを抽出した後、選択店舗サブクエリをJOINして絞り込み。
+    ' ・「店舗を基準に設定する」の場合、選択店舗サブクエリをJOINして絞り込み。
     '--------------------------------------------------------------------------------
     Dim xAddYear 
     Dim xlngParameterKigyoCd
@@ -2136,34 +2137,39 @@ Function afUpdateWork_UseDataExistsFlag()
     xSql = ""
     xSql = xSql & " SELECT DISTINCT * INTO #shokuzaiList "
     xSql = xSql & " FROM ( "
-    If aplngKensakuKijunKubun = P_CON_DISPLAY_TENPO_BASE Then
-        xSql = xSql & " SELECT "
-        xSql = xSql & "   実績有.[企業CD] "
-        xSql = xSql & "  ,実績有.[店舗CD] "
-        xSql = xSql & "  ,実績有.[企業食材CD] "
-        xSql = xSql & " FROM ( "
-    End If
-
     xSql = xSql & "       SELECT "
     xSql = xSql & "         [G_在庫F].[企業CD] "
     xSql = xSql & "       , [G_在庫F].[店舗CD] "
     xSql = xSql & "       , [G_在庫F].[企業食材CD] "
     xSql = xSql & "       FROM [G_在庫F] WITH (NOLOCK) "
+    '指定基準によってテーブルを結合
     If aplngKensakuKijunKubun = P_CON_DISPLAY_GYOTAI_BASE Then
         xSql = xSql & "   INNER JOIN [M_店舗] WITH (NOLOCK) "
         xSql = xSql & "     ON [M_店舗].[企業CD] = [G_在庫F].[企業CD] "
         xSql = xSql & "     AND [M_店舗].[店舗CD] = [G_在庫F].[店舗CD] "
+    ElseIf aplngKensakuKijunKubun = P_CON_DISPLAY_TENPO_BASE Then
+        xSql = xSql & "   INNER JOIN ( "
+        If apstrWkComType = CON_HONBU Then
+            xSql = xSql & cfGetSelectedTenpoSubQuery_Param(SYS_PORTAL_ID_LOGIN_KBN_NORMAL, xlngParameterKigyoCd, apstrLogonUserId, G_CON_TENPO_KBN_ALL, apstrKitenDay, 0, aplngTenpoCd, xParameterList)
+        ElseIf apstrWkComType = CON_SIIRE Then
+            xSql = xSql & " SELECT [企業CD], [店舗CD] FROM [M_店舗] WITH (NOLOCK) WHERE [企業CD] = ? AND [店舗CD] = ? "
+            Call xParameterList.AddNumeric(xlngParameterKigyoCd, 8, 0)  '企業CD, numeric(8, 0)
+            Call xParameterList.AddNumeric(aplngTenpoCd, 4, 0)          '店舗CD…Numeric(4, 0)
+        End If
+        xSql = xSql & "   ) AS WK_選択店舗 "
+        xSql = xSql & "     ON WK_選択店舗.[企業CD] = [G_在庫F].[企業CD] "
+        xSql = xSql & "     AND WK_選択店舗.[店舗CD] = [G_在庫F].[店舗CD] "
     End If
     xSql = xSql & "       WHERE [G_在庫F].[企業CD] = ? "
     Call xParameterList.AddNumeric(xlngParameterKigyoCd, 8, 0)			'企業CD, numeric(8, 0)
-    Select Case aplngKensakuKijunKubun  '指定基準によって抽出条件を追加
-        Case P_CON_DISPLAY_SHOKUZAI_BASE
-            xSql = xSql & " AND [G_在庫F].[企業食材CD] = ? "
-    	    Call xParameterList.AddVarchar(apstrKigyoShokuzaiCd, 13)	'企業食材CD…Varchar(13)
-        Case P_CON_DISPLAY_GYOTAI_BASE
-            xSql = xSql & " AND [M_店舗].[業態CD] = ? "
-    		Call xParameterList.AddNumeric(aplngGyotaiCd, 4, 0)			'業態CD, numeric(4, 0)
-    End Select
+    '指定基準によって抽出条件を追加
+    If aplngKensakuKijunKubun = P_CON_DISPLAY_SHOKUZAI_BASE Then
+        xSql = xSql & "     AND [G_在庫F].[企業食材CD] = ? "
+        Call xParameterList.AddVarchar(apstrKigyoShokuzaiCd, 13)		'企業食材CD…Varchar(13)
+    ElseIf aplngKensakuKijunKubun = P_CON_DISPLAY_GYOTAI_BASE Then
+        xSql = xSql & "     AND [M_店舗].[業態CD] = ? "
+        Call xParameterList.AddNumeric(aplngGyotaiCd, 4, 0)				'業態CD, numeric(4, 0)
+    End If
 
     xSql = xSql & "     UNION ALL "
     '締済みであれば入出荷予定に存在するため除外
@@ -2172,10 +2178,23 @@ Function afUpdateWork_UseDataExistsFlag()
     xSql = xSql & "       , [H_発注F].[店舗CD] "
     xSql = xSql & "       , [H_発注F].[企業食材CD] "
     xSql = xSql & "       FROM [H_発注F] WITH(NOLOCK) "
+    '指定基準によってテーブルを結合
     If aplngKensakuKijunKubun = P_CON_DISPLAY_GYOTAI_BASE Then
         xSql = xSql & "   INNER JOIN [M_店舗] WITH (NOLOCK) "
         xSql = xSql & "     ON [M_店舗].[企業CD] = [H_発注F].[企業CD] "
         xSql = xSql & "     AND [M_店舗].[店舗CD] = [H_発注F].[店舗CD] "
+    ElseIf aplngKensakuKijunKubun = P_CON_DISPLAY_TENPO_BASE Then
+        xSql = xSql & "   INNER JOIN ( "
+        If apstrWkComType = CON_HONBU Then
+            xSql = xSql & cfGetSelectedTenpoSubQuery_Param(SYS_PORTAL_ID_LOGIN_KBN_NORMAL, xlngParameterKigyoCd, apstrLogonUserId, G_CON_TENPO_KBN_ALL, apstrKitenDay, 0, aplngTenpoCd, xParameterList)
+        ElseIf apstrWkComType = CON_SIIRE Then
+            xSql = xSql & " SELECT [企業CD], [店舗CD] FROM [M_店舗] WITH (NOLOCK) WHERE [企業CD] = ? AND [店舗CD] = ? "
+            Call xParameterList.AddNumeric(xlngParameterKigyoCd, 8, 0)  '企業CD, numeric(8, 0)
+            Call xParameterList.AddNumeric(aplngTenpoCd, 4, 0)          '店舗CD…Numeric(4, 0)
+        End If
+        xSql = xSql & "   ) AS WK_選択店舗 "
+        xSql = xSql & "     ON WK_選択店舗.[企業CD] = [H_発注F].[企業CD] "
+        xSql = xSql & "     AND WK_選択店舗.[店舗CD] = [H_発注F].[店舗CD] "
     End If
     xSql = xSql & "       WHERE [H_発注F].[企業CD] = ? "
     Call xParameterList.AddNumeric(xlngParameterKigyoCd, 8, 0)			'企業CD, numeric(8, 0)
@@ -2184,14 +2203,14 @@ Function afUpdateWork_UseDataExistsFlag()
         xSql = xSql & "     AND [H_発注F].[仕入先CD] = ? "
 	    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD, numeric(8, 0)
     End If
-    Select Case aplngKensakuKijunKubun  '指定基準によって抽出条件を追加
-        Case P_CON_DISPLAY_SHOKUZAI_BASE
-            xSql = xSql & " AND [H_発注F].[企業食材CD] = ? "
-    	    Call xParameterList.AddVarchar(apstrKigyoShokuzaiCd, 13)	'企業食材CD…Varchar(13)
-        Case P_CON_DISPLAY_GYOTAI_BASE
-            xSql = xSql & " AND [M_店舗].[業態CD] = ? "
-    		Call xParameterList.AddNumeric(aplngGyotaiCd, 4, 0)			'業態CD, numeric(4, 0)
-    End Select
+    '指定基準によって抽出条件を追加
+    If aplngKensakuKijunKubun = P_CON_DISPLAY_SHOKUZAI_BASE Then
+        xSql = xSql & "     AND [H_発注F].[企業食材CD] = ? "
+        Call xParameterList.AddVarchar(apstrKigyoShokuzaiCd, 13)		'企業食材CD…Varchar(13)
+    ElseIf aplngKensakuKijunKubun = P_CON_DISPLAY_GYOTAI_BASE Then
+        xSql = xSql & "     AND [M_店舗].[業態CD] = ? "
+        Call xParameterList.AddNumeric(aplngGyotaiCd, 4, 0)				'業態CD, numeric(4, 0)
+    End If
     xSql = xSql & "         AND [H_発注F].[発注締ﾌﾗｸﾞ] = 0 "
     xSql = xSql & "         AND [H_発注F].[発注数量] > 0 "
     xSql = xSql & "         AND [H_発注F].[発注日] >= CONVERT(VARCHAR, DATEADD(YEAR, ?, GETDATE()), 111) "
@@ -2206,10 +2225,23 @@ Function afUpdateWork_UseDataExistsFlag()
     xSql = xSql & "       INNER JOIN [S_仕入伝票MF] WITH (NOLOCK) "
     xSql = xSql & "         ON [S_仕入伝票HF].[企業CD] = [S_仕入伝票MF].[企業CD] "
     xSql = xSql & "         AND [S_仕入伝票HF].[企業伝票番号] = [S_仕入伝票MF].[企業伝票番号] "
+    '指定基準によってテーブルを結合
     If aplngKensakuKijunKubun = P_CON_DISPLAY_GYOTAI_BASE Then
         xSql = xSql & "   INNER JOIN [M_店舗] WITH (NOLOCK) "
         xSql = xSql & "     ON [M_店舗].[企業CD] = [S_仕入伝票HF].[企業CD] "
         xSql = xSql & "     AND [M_店舗].[店舗CD] = [S_仕入伝票HF].[店舗CD] "
+    ElseIf aplngKensakuKijunKubun = P_CON_DISPLAY_TENPO_BASE Then
+        xSql = xSql & "   INNER JOIN ( "
+        If apstrWkComType = CON_HONBU Then
+            xSql = xSql & cfGetSelectedTenpoSubQuery_Param(SYS_PORTAL_ID_LOGIN_KBN_NORMAL, xlngParameterKigyoCd, apstrLogonUserId, G_CON_TENPO_KBN_ALL, apstrKitenDay, 0, aplngTenpoCd, xParameterList)
+        ElseIf apstrWkComType = CON_SIIRE Then
+            xSql = xSql & " SELECT [企業CD], [店舗CD] FROM [M_店舗] WITH (NOLOCK) WHERE [企業CD] = ? AND [店舗CD] = ? "
+            Call xParameterList.AddNumeric(xlngParameterKigyoCd, 8, 0)  '企業CD, numeric(8, 0)
+            Call xParameterList.AddNumeric(aplngTenpoCd, 4, 0)          '店舗CD…Numeric(4, 0)
+        End If
+        xSql = xSql & "   ) AS WK_選択店舗 "
+        xSql = xSql & "     ON WK_選択店舗.[企業CD] = [S_仕入伝票HF].[企業CD] "
+        xSql = xSql & "     AND WK_選択店舗.[店舗CD] = [S_仕入伝票HF].[店舗CD] "
     End If
     xSql = xSql & "       WHERE [S_仕入伝票HF].[企業CD] = ? "
     Call xParameterList.AddNumeric(xlngParameterKigyoCd, 8, 0)			'企業CD, numeric(8, 0)
@@ -2218,14 +2250,14 @@ Function afUpdateWork_UseDataExistsFlag()
         xSql = xSql & "     AND [S_仕入伝票HF].[仕入先CD] = ? "
 	    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD, numeric(8, 0)
     End If
-    Select Case aplngKensakuKijunKubun  '指定基準によって抽出条件を追加
-        Case P_CON_DISPLAY_SHOKUZAI_BASE
-            xSql = xSql & " AND [S_仕入伝票MF].[企業食材CD] = ? "
-    	    Call xParameterList.AddVarchar(apstrKigyoShokuzaiCd, 13)	'企業食材CD…Varchar(13)
-        Case P_CON_DISPLAY_GYOTAI_BASE
-            xSql = xSql & " AND [M_店舗].[業態CD] = ? "
-    		Call xParameterList.AddNumeric(aplngGyotaiCd, 4, 0)			'業態CD, numeric(4, 0)
-    End Select
+    '指定基準によって抽出条件を追加
+    If aplngKensakuKijunKubun = P_CON_DISPLAY_SHOKUZAI_BASE Then
+        xSql = xSql & "     AND [S_仕入伝票MF].[企業食材CD] = ? "
+    	Call xParameterList.AddVarchar(apstrKigyoShokuzaiCd, 13)		'企業食材CD…Varchar(13)
+    ElseIf aplngKensakuKijunKubun = P_CON_DISPLAY_GYOTAI_BASE Then
+        xSql = xSql & "     AND [M_店舗].[業態CD] = ? "
+    	Call xParameterList.AddNumeric(aplngGyotaiCd, 4, 0)				'業態CD, numeric(4, 0)
+    End If
     xSql = xSql & "         AND [S_仕入伝票HF].[精算仕入日] >= CONVERT(VARCHAR, DATEADD(YEAR, ?, GETDATE()), 111) "
 	Call xParameterList.AddNumeric(xAddYear, 2, 0)		                '抽出対象年間…Numeric(2, 0)
 
@@ -2239,10 +2271,23 @@ Function afUpdateWork_UseDataExistsFlag()
     xSql = xSql & "       INNER JOIN [S_入出荷予定伝票MF] WITH (NOLOCK) "
     xSql = xSql & "         ON [S_入出荷予定伝票HF].[企業CD] = [S_入出荷予定伝票MF].[企業CD] "
     xSql = xSql & "         AND [S_入出荷予定伝票HF].[企業伝票番号] = [S_入出荷予定伝票MF].[企業伝票番号] "
+    '指定基準によってテーブルを結合
     If aplngKensakuKijunKubun = P_CON_DISPLAY_GYOTAI_BASE Then
         xSql = xSql & "   INNER JOIN [M_店舗] WITH (NOLOCK) "
         xSql = xSql & "     ON [M_店舗].[企業CD] = [S_入出荷予定伝票HF].[企業CD] "
         xSql = xSql & "     AND [M_店舗].[店舗CD] = [S_入出荷予定伝票HF].[店舗CD] "
+    ElseIf aplngKensakuKijunKubun = P_CON_DISPLAY_TENPO_BASE Then
+        xSql = xSql & "   INNER JOIN ( "
+        If apstrWkComType = CON_HONBU Then
+            xSql = xSql & cfGetSelectedTenpoSubQuery_Param(SYS_PORTAL_ID_LOGIN_KBN_NORMAL, xlngParameterKigyoCd, apstrLogonUserId, G_CON_TENPO_KBN_ALL, apstrKitenDay, 0, aplngTenpoCd, xParameterList)
+        ElseIf apstrWkComType = CON_SIIRE Then
+            xSql = xSql & " SELECT [企業CD], [店舗CD] FROM [M_店舗] WITH (NOLOCK) WHERE [企業CD] = ? AND [店舗CD] = ? "
+            Call xParameterList.AddNumeric(xlngParameterKigyoCd, 8, 0)  '企業CD, numeric(8, 0)
+            Call xParameterList.AddNumeric(aplngTenpoCd, 4, 0)          '店舗CD…Numeric(4, 0)
+        End If
+        xSql = xSql & "   ) AS WK_選択店舗 "
+        xSql = xSql & "     ON WK_選択店舗.[企業CD] = [S_入出荷予定伝票HF].[企業CD] "
+        xSql = xSql & "     AND WK_選択店舗.[店舗CD] = [S_入出荷予定伝票HF].[店舗CD] "
     End If
     xSql = xSql & "       WHERE [S_入出荷予定伝票HF].[企業CD] = ? "
     Call xParameterList.AddNumeric(xlngParameterKigyoCd, 8, 0)			'企業CD, numeric(8, 0)
@@ -2251,33 +2296,19 @@ Function afUpdateWork_UseDataExistsFlag()
         xSql = xSql & "     AND [S_入出荷予定伝票HF].[仕入先CD] = ? "
 	    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD, numeric(8, 0)
     End If
-    Select Case aplngKensakuKijunKubun  '指定基準によって抽出条件を追加
-        Case P_CON_DISPLAY_SHOKUZAI_BASE
-            xSql = xSql & " AND [S_入出荷予定伝票MF].[企業食材CD] = ? "
-    	    Call xParameterList.AddVarchar(apstrKigyoShokuzaiCd, 13)	'企業食材CD…Varchar(13)
-        Case P_CON_DISPLAY_GYOTAI_BASE
-            xSql = xSql & " AND [M_店舗].[業態CD] = ? "
-    		Call xParameterList.AddNumeric(aplngGyotaiCd, 4, 0)			'業態CD, numeric(4, 0)
-    End Select
+    '指定基準によって抽出条件を追加
+    If aplngKensakuKijunKubun = P_CON_DISPLAY_SHOKUZAI_BASE Then
+        xSql = xSql & "     AND [S_入出荷予定伝票MF].[企業食材CD] = ? "
+    	Call xParameterList.AddVarchar(apstrKigyoShokuzaiCd, 13)		'企業食材CD…Varchar(13)
+    ElseIf aplngKensakuKijunKubun = P_CON_DISPLAY_GYOTAI_BASE Then
+        xSql = xSql & "     AND [M_店舗].[業態CD] = ? "
+    	Call xParameterList.AddNumeric(aplngGyotaiCd, 4, 0)				'業態CD, numeric(4, 0)
+    End If
     xSql = xSql & "         AND [S_入出荷予定伝票HF].[検品ﾌﾗｸﾞ] = 0 "
     xSql = xSql & "         AND [S_入出荷予定伝票HF].[精算仕入日] >= CONVERT(VARCHAR, DATEADD(YEAR, ?, GETDATE()), 111) "
 	Call xParameterList.AddNumeric(xAddYear, 2, 0)		                '抽出対象年間…Numeric(2, 0)
 
-    xSql = xSql & " ) AS 実績有 "
-    If aplngKensakuKijunKubun = P_CON_DISPLAY_TENPO_BASE Then
-        xSql = xSql & " INNER JOIN ( "
-        If apstrWkComType = CON_HONBU Then
-            xSql = xSql & cfGetSelectedTenpoSubQuery_Param(SYS_PORTAL_ID_LOGIN_KBN_NORMAL, xlngParameterKigyoCd, apstrLogonUserId, G_CON_TENPO_KBN_ALL, apstrKitenDay, 0, aplngTenpoCd, xParameterList)
-        ElseIf apstrWkComType = CON_SIIRE Then
-            xSql = xSql & " SELECT [企業CD], [店舗CD] FROM [M_店舗] WITH (NOLOCK) WHERE [企業CD] = ? AND [店舗CD] = ? "
-            Call xParameterList.AddNumeric(xlngParameterKigyoCd, 8, 0)  '企業CD, numeric(8, 0)
-            Call xParameterList.AddNumeric(aplngTenpoCd, 4, 0)          '店舗CD…Numeric(4, 0)
-        End If
-        xSql = xSql & "  ) AS WK_選択店舗 "
-        xSql = xSql & "    ON WK_選択店舗.[企業CD] = 実績有.[企業CD] "
-        xSql = xSql & "   AND WK_選択店舗.[店舗CD] = 実績有.[店舗CD] "
-        xSql = xSql & " ) AS TMP "
-    End If
+    xSql = xSql & " ) AS TMP "
     xSql = xSql & " OPTION (RECOMPILE);"    '更新SQLと同時実行のため明記
 
     '使用食材一時テーブルに存在する食材の使用実績有無ﾌﾗｸﾞを1にする
