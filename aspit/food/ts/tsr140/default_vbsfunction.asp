@@ -715,8 +715,8 @@ Function afInsertWork4Denpyo_MeisaiSearch()
     xSql = xSql & ",0"      'ﾍﾟｰｼﾞ数
     xSql = xSql & ",[仕入伝票].[企業伝票番号]"
     xSql = xSql & ",[仕入伝票].[伝票区分]"
-    xSql = xSql & ",CASE WHEN [仕入伝票].[返品元年月] <> '' THEN '（返品元年月　' + [仕入伝票].[返品元年月] + '）'"
-    xSql = xSql & "      ELSE CASE WHEN [仕入伝票].[旧税率ﾌﾗｸﾞ] = 1 AND [仕入伝票].[精算仕入日] >= [M_ｺﾝﾄﾛｰﾙ].[軽減税率開始日] THEN '（旧税率　' + [仕入伝票].[仕入日] + '納品）'"
+    xSql = xSql & ",CASE WHEN [仕入伝票].[返品元年月] <> '' THEN '（返品元年月　' + LEFT([仕入伝票].[返品元年月], 4) + '年' + RIGHT([仕入伝票].[返品元年月], 2) + '月）'"
+    xSql = xSql & "      ELSE CASE WHEN [仕入伝票].[旧税率ﾌﾗｸﾞ] = 1 AND [仕入伝票].[精算仕入日] >= [M_ｺﾝﾄﾛｰﾙ].[軽減税率開始日] THEN '（旧税率　' + FORMAT(CONVERT(datetime, [仕入伝票].[仕入日]), 'yyyy年MM月dd日') + '納品）'"
     xSql = xSql & "                ELSE '' END"
     xSql = xSql & "      END AS 伝票補足"
     xSql = xSql & ",[仕入伝票].[仕入先CD]"
