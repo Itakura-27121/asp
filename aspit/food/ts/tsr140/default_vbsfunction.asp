@@ -1614,6 +1614,7 @@ Function afInsertWork_EmptyData(ByVal vDisplayFlg)
     xSql = xSql & ",[初回登録ﾌﾗｸﾞ]"
     xSql = xSql & ",[単価ラベル]"
     xSql = xSql & ",[適格請求書発行事業者番号]"
+    xSql = xSql & ",[適格請求書_確認メッセージ]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
     xSql = xSql & " [SESSIONID]"
@@ -1642,6 +1643,7 @@ Function afInsertWork_EmptyData(ByVal vDisplayFlg)
     xSql = xSql & ",0"  '初回登録ﾌﾗｸﾞ
     xSql = xSql & ",[単価ラベル]"
     xSql = xSql & ",[適格請求書発行事業者番号]"
+    xSql = xSql & ",[適格請求書_確認メッセージ]"
     xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
     xSql = xSql & "WHERE [SESSIONID] = ? "
     xSql = xSql & "AND [作成日時] = ? "
@@ -1673,6 +1675,7 @@ Function afInsertWork_EmptyData(ByVal vDisplayFlg)
     xSql = xSql & ",[仕入日]"
     xSql = xSql & ",[単価ラベル]"
     xSql = xSql & ",[適格請求書発行事業者番号]"
+    xSql = xSql & ",[適格請求書_確認メッセージ]"
 
     'INSERT実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_EmptyData(default_vbsfunction.asp)")
@@ -1744,6 +1747,7 @@ Function afInsertWork_KamokuData()
     xSql = xSql & ",[初回登録ﾌﾗｸﾞ]"
     xSql = xSql & ",[単価ラベル]"
     xSql = xSql & ",[適格請求書発行事業者番号]"
+    xSql = xSql & ",[適格請求書_確認メッセージ]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
     xSql = xSql & " [SESSIONID]"
@@ -1774,6 +1778,7 @@ Function afInsertWork_KamokuData()
     xSql = xSql & ",0 "  '初回登録ﾌﾗｸﾞ
     xSql = xSql & ",[単価ラベル]"
     xSql = xSql & ",[適格請求書発行事業者番号]"
+    xSql = xSql & ",[適格請求書_確認メッセージ]"
     xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
     xSql = xSql & "WHERE [SESSIONID] = ? "
     xSql = xSql & "AND [作成日時] = ? "
@@ -1808,6 +1813,7 @@ Function afInsertWork_KamokuData()
     xSql = xSql & ",[仕入日]"
     xSql = xSql & ",[単価ラベル]"
     xSql = xSql & ",[適格請求書発行事業者番号]"
+    xSql = xSql & ",[適格請求書_確認メッセージ]"
 
     'INSERT実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_KamokuData(default_vbsfunction.asp)")
@@ -1956,6 +1962,7 @@ Function afInsertWork_ZeiritsubetsuData()
             xSql = xSql & ",[合計金額_税率2]"
             xSql = xSql & ",[単価ラベル]"
             xSql = xSql & ",[適格請求書発行事業者番号]"
+            xSql = xSql & ",[適格請求書_確認メッセージ]"
             xSql = xSql & ") "
             xSql = xSql & "SELECT"
             xSql = xSql & " [SESSIONID]"
@@ -1990,6 +1997,7 @@ Function afInsertWork_ZeiritsubetsuData()
             xSql = xSql & ",? "  '合計金額_税率2
             xSql = xSql & ",[単価ラベル]"
             xSql = xSql & ",[適格請求書発行事業者番号]"
+            xSql = xSql & ",[適格請求書_確認メッセージ]"
             xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
             xSql = xSql & "WHERE [SESSIONID] = ? "
             xSql = xSql & "AND [作成日時] = ? "
@@ -2058,6 +2066,7 @@ Function afInsertWork_ZeiritsubetsuData()
             xSql = xSql & ",[仕入日]"
             xSql = xSql & ",[単価ラベル]"
             xSql = xSql & ",[適格請求書発行事業者番号]"
+            xSql = xSql & ",[適格請求書_確認メッセージ]"
 
             'INSERT実行
             Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_ZeiritsubetsuData(default_vbsfunction.asp)")
@@ -2229,6 +2238,7 @@ Function afInsertWork_TotalData()
     xSql = xSql & ",[合計欄_非課税合計] "
     xSql = xSql & ",[単価ラベル]"
     xSql = xSql & ",[適格請求書発行事業者番号]"
+    xSql = xSql & ",[適格請求書_確認メッセージ]"
     xSql = xSql & ",[合計金額]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
@@ -2277,6 +2287,7 @@ Function afInsertWork_TotalData()
     xSql = xSql & ",SUM([合計欄_非課税合計]) "
     xSql = xSql & ",[単価ラベル]"
     xSql = xSql & ",[適格請求書発行事業者番号]"
+    xSql = xSql & ",[適格請求書_確認メッセージ]"
     xSql = xSql & ",[合計金額]"
     xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
     xSql = xSql & "WHERE [SESSIONID] = ? "
@@ -2311,6 +2322,7 @@ Function afInsertWork_TotalData()
     xSql = xSql & ",[税出力区分]"
     xSql = xSql & ",[単価ラベル]"
     xSql = xSql & ",[適格請求書発行事業者番号]"
+    xSql = xSql & ",[適格請求書_確認メッセージ]"
     xSql = xSql & ",[合計金額]"
 
     'INSERT実行
