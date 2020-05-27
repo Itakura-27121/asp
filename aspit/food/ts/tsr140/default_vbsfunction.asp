@@ -2381,7 +2381,6 @@ Function afSelectWork_PageKey(ByRef rPageKeyInfo)
     If apstrSourceId <> "" Then
         xSql = xSql & " AND [選択ﾌﾗｸﾞ] = 1 "
     End If
-    xSql = xSql & " AND [表示ﾌﾗｸﾞ] = 0 "
 
     Call xParameterList.AddVarchar(Session.SessionID,20)	 'SESSIONID…Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate,19)	 '作成日付…Varchar(19)
@@ -2500,7 +2499,7 @@ Function afUpdateWork_SetPageNum(ByVal vPageKeyInfo)
         xSql = xSql & " AND [精算仕入日] = ? "
         xSql = xSql & " AND [発注日] = ? "
         xSql = xSql & " AND [仕入日] = ? "
-        xSql = xSql & " AND [伝票番号] IN (?, 99999999) "
+        xSql = xSql & " AND [伝票番号] = ? "
         Call xParameterList.AddNumeric(xPage, 4, 0)                 'ﾍﾟｰｼﾞ数, numeric(4, 0)
         Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
