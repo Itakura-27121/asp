@@ -1880,6 +1880,7 @@ Function afInsertWork_ZeiritsubetsuData()
     Dim xSumInfo
     Dim InsertDataCnt
     Dim xInsertData(4, 3)   '“o˜^‚·‚éƒ‰ƒxƒ‹EÁ”ïÅE‡Œv‹àŠz‚Ìî•ñ
+    Dim xLoopTo
 
     afInsertWork_ZeiritsubetsuData = False
 
@@ -1916,6 +1917,7 @@ Function afInsertWork_ZeiritsubetsuData()
             xInsertData(InsertDataCnt, 2) = xSumInfo(X_CON_SUM_INFO_SUM_HIKAZEI, xPage)
             InsertDataCnt = InsertDataCnt + 1
         End If
+
         If InsertDataCnt < 4 Then
             For xIdx = InsertDataCnt To 4
                 xInsertData(xIdx, 0) = ""
@@ -1924,7 +1926,14 @@ Function afInsertWork_ZeiritsubetsuData()
             Next
         End If
 
-        For xIdx = X_CON_HYOJI_FLAG_ZEIRITSUBETSU1 To X_CON_HYOJI_FLAG_ZEIRITSUBETSU2
+        'Åí•Ê‡Œvî•ñ‚ª3Œ–¢–‚Ìê‡‚ÍÅ—¦•ÊŒv1‚Ì‚İ“o˜^
+        If InsertDataCnt < 3 Then
+            xLoopTo = X_CON_HYOJI_FLAG_ZEIRITSUBETSU1
+        Else
+            xLoopTo = X_CON_HYOJI_FLAG_ZEIRITSUBETSU2
+        End If
+
+        For xIdx = X_CON_HYOJI_FLAG_ZEIRITSUBETSU1 To xLoopTo
 
             Set xParameterList = New ParameterList
             'SQL•¶
