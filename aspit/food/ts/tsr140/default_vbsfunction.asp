@@ -2465,7 +2465,7 @@ Function afUpdateWork_SetPageNum(ByVal vPageKeyInfo)
         For xIdx_KeyArr = X_CON_KIGYO_CD To X_CON_SHIIREBI
             '改ページキーが変わった場合、改ページ
             If xTmpKey(xIdx_KeyArr) <> Cstr(vPageKeyInfo(xIdx_KeyArr, xIdx)) Then
-                xPage = xPage + 1
+                xPage = xPage + 2
                 xDenpyoCnt = 0
                 For xIdx_KeyArr2 = xIdx_KeyArr To Ubound(vPageKeyInfo, 1)
                     xTmpKey(xIdx_KeyArr2) = Cstr(vPageKeyInfo(xIdx_KeyArr2, xIdx))
@@ -2476,7 +2476,7 @@ Function afUpdateWork_SetPageNum(ByVal vPageKeyInfo)
         '伝票数が4を超えている場合改ページ
         xDenpyoCnt = xDenpyoCnt + 1
         If xDenpyoCnt > 4 Then
-            xPage = xPage + 1
+            xPage = xPage + 2
             xDenpyoCnt = 1
             For xIdx_KeyArr = X_CON_KIGYO_CD To X_CON_SHIIREBI
                 xTmpKey(xIdx_KeyArr) = Cstr(vPageKeyInfo(xIdx_KeyArr, xIdx))
