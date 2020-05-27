@@ -2151,6 +2151,7 @@ Function afSelectWork_SumInfo(ByRef rSumInfo)
     End If
     xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 1 "
     xSql = xSql & "AND [行番号] = 1 "
+    xSql = xSql & "AND [消費税計算方法区分] = 1"             '伝票単位
 
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
