@@ -1614,6 +1614,7 @@ Function afInsertWork_EmptyData(ByVal vDisplayFlg)
     xSql = xSql & ",[初回登録ﾌﾗｸﾞ]"
     xSql = xSql & ",[単価ラベル]"
     xSql = xSql & ",[適格請求書発行事業者番号]"
+    xSql = xSql & ",[適格請求書_確認メッセージ]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
     xSql = xSql & " [SESSIONID]"
@@ -1642,6 +1643,7 @@ Function afInsertWork_EmptyData(ByVal vDisplayFlg)
     xSql = xSql & ",0"  '初回登録ﾌﾗｸﾞ
     xSql = xSql & ",[単価ラベル]"
     xSql = xSql & ",[適格請求書発行事業者番号]"
+    xSql = xSql & ",[適格請求書_確認メッセージ]"
     xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
     xSql = xSql & "WHERE [SESSIONID] = ? "
     xSql = xSql & "AND [作成日時] = ? "
@@ -1673,6 +1675,7 @@ Function afInsertWork_EmptyData(ByVal vDisplayFlg)
     xSql = xSql & ",[仕入日]"
     xSql = xSql & ",[単価ラベル]"
     xSql = xSql & ",[適格請求書発行事業者番号]"
+    xSql = xSql & ",[適格請求書_確認メッセージ]"
 
     'INSERT実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_EmptyData(default_vbsfunction.asp)")
@@ -1744,6 +1747,7 @@ Function afInsertWork_KamokuData()
     xSql = xSql & ",[初回登録ﾌﾗｸﾞ]"
     xSql = xSql & ",[単価ラベル]"
     xSql = xSql & ",[適格請求書発行事業者番号]"
+    xSql = xSql & ",[適格請求書_確認メッセージ]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
     xSql = xSql & " [SESSIONID]"
@@ -1774,6 +1778,7 @@ Function afInsertWork_KamokuData()
     xSql = xSql & ",0 "  '初回登録ﾌﾗｸﾞ
     xSql = xSql & ",[単価ラベル]"
     xSql = xSql & ",[適格請求書発行事業者番号]"
+    xSql = xSql & ",[適格請求書_確認メッセージ]"
     xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
     xSql = xSql & "WHERE [SESSIONID] = ? "
     xSql = xSql & "AND [作成日時] = ? "
@@ -1808,6 +1813,7 @@ Function afInsertWork_KamokuData()
     xSql = xSql & ",[仕入日]"
     xSql = xSql & ",[単価ラベル]"
     xSql = xSql & ",[適格請求書発行事業者番号]"
+    xSql = xSql & ",[適格請求書_確認メッセージ]"
 
     'INSERT実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_KamokuData(default_vbsfunction.asp)")
@@ -1874,6 +1880,7 @@ Function afInsertWork_ZeiritsubetsuData()
     Dim xSumInfo
     Dim InsertDataCnt
     Dim xInsertData(4, 3)   '登録するラベル・消費税・合計金額の情報
+    Dim xLoopTo
 
     afInsertWork_ZeiritsubetsuData = False
 
@@ -1910,6 +1917,7 @@ Function afInsertWork_ZeiritsubetsuData()
             xInsertData(InsertDataCnt, 2) = xSumInfo(X_CON_SUM_INFO_SUM_HIKAZEI, xPage)
             InsertDataCnt = InsertDataCnt + 1
         End If
+
         If InsertDataCnt < 4 Then
             For xIdx = InsertDataCnt To 4
                 xInsertData(xIdx, 0) = ""
@@ -1918,7 +1926,14 @@ Function afInsertWork_ZeiritsubetsuData()
             Next
         End If
 
-        For xIdx = X_CON_HYOJI_FLAG_ZEIRITSUBETSU1 To X_CON_HYOJI_FLAG_ZEIRITSUBETSU2
+        '税種別合計情報が3件未満の場合は税率別計1のみ登録
+        If InsertDataCnt < 3 Then
+            xLoopTo = X_CON_HYOJI_FLAG_ZEIRITSUBETSU1
+        Else
+            xLoopTo = X_CON_HYOJI_FLAG_ZEIRITSUBETSU2
+        End If
+
+        For xIdx = X_CON_HYOJI_FLAG_ZEIRITSUBETSU1 To xLoopTo
 
             Set xParameterList = New ParameterList
             'SQL文
@@ -1956,6 +1971,7 @@ Function afInsertWork_ZeiritsubetsuData()
             xSql = xSql & ",[合計金額_税率2]"
             xSql = xSql & ",[単価ラベル]"
             xSql = xSql & ",[適格請求書発行事業者番号]"
+            xSql = xSql & ",[適格請求書_確認メッセージ]"
             xSql = xSql & ") "
             xSql = xSql & "SELECT"
             xSql = xSql & " [SESSIONID]"
@@ -1990,6 +2006,7 @@ Function afInsertWork_ZeiritsubetsuData()
             xSql = xSql & ",? "  '合計金額_税率2
             xSql = xSql & ",[単価ラベル]"
             xSql = xSql & ",[適格請求書発行事業者番号]"
+            xSql = xSql & ",[適格請求書_確認メッセージ]"
             xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
             xSql = xSql & "WHERE [SESSIONID] = ? "
             xSql = xSql & "AND [作成日時] = ? "
@@ -2058,6 +2075,7 @@ Function afInsertWork_ZeiritsubetsuData()
             xSql = xSql & ",[仕入日]"
             xSql = xSql & ",[単価ラベル]"
             xSql = xSql & ",[適格請求書発行事業者番号]"
+            xSql = xSql & ",[適格請求書_確認メッセージ]"
 
             'INSERT実行
             Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_ZeiritsubetsuData(default_vbsfunction.asp)")
@@ -2229,6 +2247,8 @@ Function afInsertWork_TotalData()
     xSql = xSql & ",[合計欄_非課税合計] "
     xSql = xSql & ",[単価ラベル]"
     xSql = xSql & ",[適格請求書発行事業者番号]"
+    xSql = xSql & ",[適格請求書_確認メッセージ]"
+    xSql = xSql & ",[合計金額]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
     xSql = xSql & " [SESSIONID]"
@@ -2276,6 +2296,8 @@ Function afInsertWork_TotalData()
     xSql = xSql & ",SUM([合計欄_非課税合計]) "
     xSql = xSql & ",[単価ラベル]"
     xSql = xSql & ",[適格請求書発行事業者番号]"
+    xSql = xSql & ",[適格請求書_確認メッセージ]"
+    xSql = xSql & ",[合計金額]"
     xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
     xSql = xSql & "WHERE [SESSIONID] = ? "
     xSql = xSql & "AND [作成日時] = ? "
@@ -2309,6 +2331,8 @@ Function afInsertWork_TotalData()
     xSql = xSql & ",[税出力区分]"
     xSql = xSql & ",[単価ラベル]"
     xSql = xSql & ",[適格請求書発行事業者番号]"
+    xSql = xSql & ",[適格請求書_確認メッセージ]"
+    xSql = xSql & ",[合計金額]"
 
     'INSERT実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_TotalData(default_vbsfunction.asp)")
@@ -2366,7 +2390,6 @@ Function afSelectWork_PageKey(ByRef rPageKeyInfo)
     If apstrSourceId <> "" Then
         xSql = xSql & " AND [選択ﾌﾗｸﾞ] = 1 "
     End If
-    xSql = xSql & " AND [表示ﾌﾗｸﾞ] = 0 "
 
     Call xParameterList.AddVarchar(Session.SessionID,20)	 'SESSIONID…Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate,19)	 '作成日付…Varchar(19)
@@ -2451,7 +2474,7 @@ Function afUpdateWork_SetPageNum(ByVal vPageKeyInfo)
         For xIdx_KeyArr = X_CON_KIGYO_CD To X_CON_SHIIREBI
             '改ページキーが変わった場合、改ページ
             If xTmpKey(xIdx_KeyArr) <> Cstr(vPageKeyInfo(xIdx_KeyArr, xIdx)) Then
-                xPage = xPage + 1
+                xPage = xPage + 2
                 xDenpyoCnt = 0
                 For xIdx_KeyArr2 = xIdx_KeyArr To Ubound(vPageKeyInfo, 1)
                     xTmpKey(xIdx_KeyArr2) = Cstr(vPageKeyInfo(xIdx_KeyArr2, xIdx))
@@ -2462,7 +2485,7 @@ Function afUpdateWork_SetPageNum(ByVal vPageKeyInfo)
         '伝票数が4を超えている場合改ページ
         xDenpyoCnt = xDenpyoCnt + 1
         If xDenpyoCnt > 4 Then
-            xPage = xPage + 1
+            xPage = xPage + 2
             xDenpyoCnt = 1
             For xIdx_KeyArr = X_CON_KIGYO_CD To X_CON_SHIIREBI
                 xTmpKey(xIdx_KeyArr) = Cstr(vPageKeyInfo(xIdx_KeyArr, xIdx))
@@ -2485,7 +2508,7 @@ Function afUpdateWork_SetPageNum(ByVal vPageKeyInfo)
         xSql = xSql & " AND [精算仕入日] = ? "
         xSql = xSql & " AND [発注日] = ? "
         xSql = xSql & " AND [仕入日] = ? "
-        xSql = xSql & " AND [伝票番号] IN (?, 99999999) "
+        xSql = xSql & " AND [伝票番号] = ? "
         Call xParameterList.AddNumeric(xPage, 4, 0)                 'ﾍﾟｰｼﾞ数, numeric(4, 0)
         Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
