@@ -2124,12 +2124,39 @@ Function afUpdateWork_UseDataExistsFlag()
     '--------------------------------------------------------------------------------
     Dim xAddYear 
     Dim xlngParameterKigyoCd
+    Dim xlngParameterTenpoCd
 
     'Šé‹ÆCD‚Íu–{•”ƒƒOƒCƒ“v‚È‚çƒƒOƒCƒ“Šé‹ÆCDAuŽd“üæƒƒOƒCƒ“v‚È‚çƒpƒ‰ƒƒ^Žw’èŠé‹ÆCDi‚»‚Ì‘¼‚Í–³‚µj
     xlngParameterKigyoCd = aplngLogonKigyoCd
     If apstrWkComType = CON_SIIRE Then
         xlngParameterKigyoCd = aplngKigyoCd
     End If
+
+    '“X•ÜCD‚Íu–{•”ƒƒOƒCƒ“v‚È‚ç•\Ž¦‡‚Å—ˆ‚é‚Ì‚ÅA‘I‘ð“X•ÜƒTƒuƒNƒGƒŠ‚©‚çŽæ“¾B
+    xlngParameterTenpoCd = aplngTenpoCd
+    If apstrWkComType = CON_HONBU Then
+        xSql = ""
+        xSql = xSql & " SELECT [“X•ÜCD] FROM ( "
+        xSql = xSql & cfGetSelectedTenpoSubQuery_Param(SYS_PORTAL_ID_LOGIN_KBN_NORMAL, xlngParameterKigyoCd, apstrLogonUserId, G_CON_TENPO_KBN_ALL, apstrKitenDay, 0, aplngTenpoCd, xParameterList)
+        xSql = xSql & " ) AS WK_‘I‘ð“X•Ü"
+        Set xDBResult = cfSelectFirstData(xSql, xParameterList, "afGetWorkDataList(kensakuLoad_meisai.asp)")
+        Select Case xDBResult.Code
+        Case SQL_SUCCESS
+            xlngParameterTenpoCd = xDBResult.FirstData
+        Case Else
+           'SQL_NG
+            If xDBResult.IsSystemRetryPossible() Then
+                aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+            Else
+                aplngResultCode = G_CON_RESULT_CODE_NG
+            End If
+            Set xParameterList = Nothing
+            Exit Function
+        End Select
+    End If
+
+    Set xParameterList = Nothing
+    Set xParameterList = New ParameterList
 
     xAddYear = -5  '‰ß‹Ž5”N
 
@@ -2147,18 +2174,6 @@ Function afUpdateWork_UseDataExistsFlag()
         xSql = xSql & "   INNER JOIN [M_“X•Ü] WITH (NOLOCK) "
         xSql = xSql & "     ON [M_“X•Ü].[Šé‹ÆCD] = [G_ÝŒÉF].[Šé‹ÆCD] "
         xSql = xSql & "     AND [M_“X•Ü].[“X•ÜCD] = [G_ÝŒÉF].[“X•ÜCD] "
-    ElseIf aplngKensakuKijunKubun = P_CON_DISPLAY_TENPO_BASE Then
-        xSql = xSql & "   INNER JOIN ( "
-        If apstrWkComType = CON_HONBU Then
-            xSql = xSql & cfGetSelectedTenpoSubQuery_Param(SYS_PORTAL_ID_LOGIN_KBN_NORMAL, xlngParameterKigyoCd, apstrLogonUserId, G_CON_TENPO_KBN_ALL, apstrKitenDay, 0, aplngTenpoCd, xParameterList)
-        ElseIf apstrWkComType = CON_SIIRE Then
-            xSql = xSql & " SELECT [Šé‹ÆCD], [“X•ÜCD] FROM [M_“X•Ü] WITH (NOLOCK) WHERE [Šé‹ÆCD] = ? AND [“X•ÜCD] = ? "
-            Call xParameterList.AddNumeric(xlngParameterKigyoCd, 8, 0)  'Šé‹ÆCD, numeric(8, 0)
-            Call xParameterList.AddNumeric(aplngTenpoCd, 4, 0)          '“X•ÜCDcNumeric(4, 0)
-        End If
-        xSql = xSql & "   ) AS WK_‘I‘ð“X•Ü "
-        xSql = xSql & "     ON WK_‘I‘ð“X•Ü.[Šé‹ÆCD] = [G_ÝŒÉF].[Šé‹ÆCD] "
-        xSql = xSql & "     AND WK_‘I‘ð“X•Ü.[“X•ÜCD] = [G_ÝŒÉF].[“X•ÜCD] "
     End If
     xSql = xSql & "       WHERE [G_ÝŒÉF].[Šé‹ÆCD] = ? "
     Call xParameterList.AddNumeric(xlngParameterKigyoCd, 8, 0)			'Šé‹ÆCD, numeric(8, 0)
@@ -2169,6 +2184,9 @@ Function afUpdateWork_UseDataExistsFlag()
         Case P_CON_DISPLAY_GYOTAI_BASE
             xSql = xSql & " AND [M_“X•Ü].[‹Æ‘ÔCD] = ? "
             Call xParameterList.AddNumeric(aplngGyotaiCd, 4, 0)			'‹Æ‘ÔCD, numeric(4, 0)
+        Case P_CON_DISPLAY_TENPO_BASE
+            xSql = xSql & " AND [G_ÝŒÉF].[“X•ÜCD] = ? "
+            Call xParameterList.AddNumeric(xlngParameterTenpoCd, 4, 0)	'“X•ÜCD, numeric(4, 0)
     End Select
 
     xSql = xSql & "     UNION ALL "
@@ -2183,18 +2201,6 @@ Function afUpdateWork_UseDataExistsFlag()
         xSql = xSql & "   INNER JOIN [M_“X•Ü] WITH (NOLOCK) "
         xSql = xSql & "     ON [M_“X•Ü].[Šé‹ÆCD] = [H_”­’F].[Šé‹ÆCD] "
         xSql = xSql & "     AND [M_“X•Ü].[“X•ÜCD] = [H_”­’F].[“X•ÜCD] "
-    ElseIf aplngKensakuKijunKubun = P_CON_DISPLAY_TENPO_BASE Then
-        xSql = xSql & "   INNER JOIN ( "
-        If apstrWkComType = CON_HONBU Then
-            xSql = xSql & cfGetSelectedTenpoSubQuery_Param(SYS_PORTAL_ID_LOGIN_KBN_NORMAL, xlngParameterKigyoCd, apstrLogonUserId, G_CON_TENPO_KBN_ALL, apstrKitenDay, 0, aplngTenpoCd, xParameterList)
-        ElseIf apstrWkComType = CON_SIIRE Then
-            xSql = xSql & " SELECT [Šé‹ÆCD], [“X•ÜCD] FROM [M_“X•Ü] WITH (NOLOCK) WHERE [Šé‹ÆCD] = ? AND [“X•ÜCD] = ? "
-            Call xParameterList.AddNumeric(xlngParameterKigyoCd, 8, 0)  'Šé‹ÆCD, numeric(8, 0)
-            Call xParameterList.AddNumeric(aplngTenpoCd, 4, 0)          '“X•ÜCDcNumeric(4, 0)
-        End If
-        xSql = xSql & "   ) AS WK_‘I‘ð“X•Ü "
-        xSql = xSql & "     ON WK_‘I‘ð“X•Ü.[Šé‹ÆCD] = [H_”­’F].[Šé‹ÆCD] "
-        xSql = xSql & "     AND WK_‘I‘ð“X•Ü.[“X•ÜCD] = [H_”­’F].[“X•ÜCD] "
     End If
     xSql = xSql & "       WHERE [H_”­’F].[Šé‹ÆCD] = ? "
     Call xParameterList.AddNumeric(xlngParameterKigyoCd, 8, 0)			'Šé‹ÆCD, numeric(8, 0)
@@ -2210,6 +2216,9 @@ Function afUpdateWork_UseDataExistsFlag()
         Case P_CON_DISPLAY_GYOTAI_BASE
             xSql = xSql & " AND [M_“X•Ü].[‹Æ‘ÔCD] = ? "
             Call xParameterList.AddNumeric(aplngGyotaiCd, 4, 0)			'‹Æ‘ÔCD, numeric(4, 0)
+        Case P_CON_DISPLAY_TENPO_BASE
+            xSql = xSql & " AND [H_”­’F].[“X•ÜCD] = ? "
+            Call xParameterList.AddNumeric(xlngParameterTenpoCd, 4, 0)	'“X•ÜCD, numeric(4, 0)
     End Select
     xSql = xSql & "         AND [H_”­’F].[”­’’÷Ì×¸Þ] = 0 "
     xSql = xSql & "         AND [H_”­’F].[”­’”—Ê] > 0 "
@@ -2230,18 +2239,6 @@ Function afUpdateWork_UseDataExistsFlag()
         xSql = xSql & "   INNER JOIN [M_“X•Ü] WITH (NOLOCK) "
         xSql = xSql & "     ON [M_“X•Ü].[Šé‹ÆCD] = [S_Žd“ü“`•[HF].[Šé‹ÆCD] "
         xSql = xSql & "     AND [M_“X•Ü].[“X•ÜCD] = [S_Žd“ü“`•[HF].[“X•ÜCD] "
-    ElseIf aplngKensakuKijunKubun = P_CON_DISPLAY_TENPO_BASE Then
-        xSql = xSql & "   INNER JOIN ( "
-        If apstrWkComType = CON_HONBU Then
-            xSql = xSql & cfGetSelectedTenpoSubQuery_Param(SYS_PORTAL_ID_LOGIN_KBN_NORMAL, xlngParameterKigyoCd, apstrLogonUserId, G_CON_TENPO_KBN_ALL, apstrKitenDay, 0, aplngTenpoCd, xParameterList)
-        ElseIf apstrWkComType = CON_SIIRE Then
-            xSql = xSql & " SELECT [Šé‹ÆCD], [“X•ÜCD] FROM [M_“X•Ü] WITH (NOLOCK) WHERE [Šé‹ÆCD] = ? AND [“X•ÜCD] = ? "
-            Call xParameterList.AddNumeric(xlngParameterKigyoCd, 8, 0)  'Šé‹ÆCD, numeric(8, 0)
-            Call xParameterList.AddNumeric(aplngTenpoCd, 4, 0)          '“X•ÜCDcNumeric(4, 0)
-        End If
-        xSql = xSql & "   ) AS WK_‘I‘ð“X•Ü "
-        xSql = xSql & "     ON WK_‘I‘ð“X•Ü.[Šé‹ÆCD] = [S_Žd“ü“`•[HF].[Šé‹ÆCD] "
-        xSql = xSql & "     AND WK_‘I‘ð“X•Ü.[“X•ÜCD] = [S_Žd“ü“`•[HF].[“X•ÜCD] "
     End If
     xSql = xSql & "       WHERE [S_Žd“ü“`•[HF].[Šé‹ÆCD] = ? "
     Call xParameterList.AddNumeric(xlngParameterKigyoCd, 8, 0)			'Šé‹ÆCD, numeric(8, 0)
@@ -2257,6 +2254,9 @@ Function afUpdateWork_UseDataExistsFlag()
         Case P_CON_DISPLAY_GYOTAI_BASE
             xSql = xSql & " AND [M_“X•Ü].[‹Æ‘ÔCD] = ? "
             Call xParameterList.AddNumeric(aplngGyotaiCd, 4, 0)			'‹Æ‘ÔCD, numeric(4, 0)
+        Case P_CON_DISPLAY_TENPO_BASE
+            xSql = xSql & " AND [S_Žd“ü“`•[HF].[“X•ÜCD] = ? "
+            Call xParameterList.AddNumeric(xlngParameterTenpoCd, 4, 0)	'“X•ÜCD, numeric(4, 0)
     End Select
     xSql = xSql & "         AND [S_Žd“ü“`•[HF].[¸ŽZŽd“ü“ú] >= CONVERT(VARCHAR, DATEADD(YEAR, ?, GETDATE()), 111) "
 	Call xParameterList.AddNumeric(xAddYear, 2, 0)		                '’Šo‘ÎÛ”NŠÔcNumeric(2, 0)
@@ -2276,18 +2276,6 @@ Function afUpdateWork_UseDataExistsFlag()
         xSql = xSql & "   INNER JOIN [M_“X•Ü] WITH (NOLOCK) "
         xSql = xSql & "     ON [M_“X•Ü].[Šé‹ÆCD] = [S_“üo‰×—\’è“`•[HF].[Šé‹ÆCD] "
         xSql = xSql & "     AND [M_“X•Ü].[“X•ÜCD] = [S_“üo‰×—\’è“`•[HF].[“X•ÜCD] "
-    ElseIf aplngKensakuKijunKubun = P_CON_DISPLAY_TENPO_BASE Then
-        xSql = xSql & "   INNER JOIN ( "
-        If apstrWkComType = CON_HONBU Then
-            xSql = xSql & cfGetSelectedTenpoSubQuery_Param(SYS_PORTAL_ID_LOGIN_KBN_NORMAL, xlngParameterKigyoCd, apstrLogonUserId, G_CON_TENPO_KBN_ALL, apstrKitenDay, 0, aplngTenpoCd, xParameterList)
-        ElseIf apstrWkComType = CON_SIIRE Then
-            xSql = xSql & " SELECT [Šé‹ÆCD], [“X•ÜCD] FROM [M_“X•Ü] WITH (NOLOCK) WHERE [Šé‹ÆCD] = ? AND [“X•ÜCD] = ? "
-            Call xParameterList.AddNumeric(xlngParameterKigyoCd, 8, 0)  'Šé‹ÆCD, numeric(8, 0)
-            Call xParameterList.AddNumeric(aplngTenpoCd, 4, 0)          '“X•ÜCDcNumeric(4, 0)
-        End If
-        xSql = xSql & "   ) AS WK_‘I‘ð“X•Ü "
-        xSql = xSql & "     ON WK_‘I‘ð“X•Ü.[Šé‹ÆCD] = [S_“üo‰×—\’è“`•[HF].[Šé‹ÆCD] "
-        xSql = xSql & "     AND WK_‘I‘ð“X•Ü.[“X•ÜCD] = [S_“üo‰×—\’è“`•[HF].[“X•ÜCD] "
     End If
     xSql = xSql & "       WHERE [S_“üo‰×—\’è“`•[HF].[Šé‹ÆCD] = ? "
     Call xParameterList.AddNumeric(xlngParameterKigyoCd, 8, 0)			'Šé‹ÆCD, numeric(8, 0)
@@ -2303,6 +2291,9 @@ Function afUpdateWork_UseDataExistsFlag()
         Case P_CON_DISPLAY_GYOTAI_BASE
             xSql = xSql & " AND [M_“X•Ü].[‹Æ‘ÔCD] = ? "
             Call xParameterList.AddNumeric(aplngGyotaiCd, 4, 0)			'‹Æ‘ÔCD, numeric(4, 0)
+        Case P_CON_DISPLAY_TENPO_BASE
+            xSql = xSql & " AND [S_“üo‰×—\’è“`•[HF].[“X•ÜCD] = ? "
+            Call xParameterList.AddNumeric(xlngParameterTenpoCd, 4, 0)	'“X•ÜCD, numeric(4, 0)
     End Select
     xSql = xSql & "         AND [S_“üo‰×—\’è“`•[HF].[ŒŸ•iÌ×¸Þ] = 0 "
     xSql = xSql & "         AND [S_“üo‰×—\’è“`•[HF].[¸ŽZŽd“ü“ú] >= CONVERT(VARCHAR, DATEADD(YEAR, ?, GETDATE()), 111) "
