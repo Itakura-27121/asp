@@ -501,6 +501,7 @@ Sub asCreateHtml_MeisaiSearch_Result()
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '************************************************************************
     Dim xMaxPage            '総ページ数
     Dim xVisibleBtnPrev     '前ページボタン表示スタイル
@@ -531,11 +532,11 @@ Sub asCreateHtml_MeisaiSearch_Result()
         <img src="<% cwStr(G_CON_IMG_BTN_SUB_SELECT_ALL_CANCEL) %>" id="imgSelectAllCancel_MeisaiSearch" class="img_button" alt="全選択解除" title="全選択解除"
          onclick="asReDisplay_MeisaiSearch(this);" />
     </td>
-    <td width="90px">
+    <td width="132px">
         <img src="<% cwStr(G_CON_IMG_BTN_SUB_SELECT_ALL_INPAGE) %>" id="imgSelectAllInPage_MeisaiSearch" class="img_button" alt="ページ内全選択" title="ページ内全選択"
          onclick="$('#divResult_MeisaiSearch input.blnSelectFlg').prop('checked', true);" />
     </td>
-    <td width="90px">
+    <td width="132px">
         <img src="<% cwStr(G_CON_IMG_BTN_SUB_SELECT_ALL_CANCEL_INPAGE) %>" id="imgSelectAllCancelInPage_MeisaiSearch" class="img_button" alt="ページ内全選択解除" title="ページ内全選択解除"
          onclick="$('#divResult_MeisaiSearch input.blnSelectFlg').prop('checked', false);" />
     </td>
