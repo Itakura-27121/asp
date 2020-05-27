@@ -522,7 +522,7 @@ Sub asCreateHtml_MeisaiSearch_Result()
         xVisibleBtnNext = "visible"
     End If
 %>
-<table id="tblPageButtons">
+<table id="tblPageButtons" style="min-width:1120px">
 <tr>
     <td width="90px">
         <img src="<% cwStr(G_CON_IMG_BTN_SUB_SELECT_ALL) %>" id="imgSelectAll_MeisaiSearch" class="img_button" alt="全選択" title="全選択"
