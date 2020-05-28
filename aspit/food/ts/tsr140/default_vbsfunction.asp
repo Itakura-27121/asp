@@ -1871,7 +1871,7 @@ Function afInsertWork_ZeiritsubetsuData()
     Const X_CON_SUM_INFO_SHIIREBI           = 17
     Const X_CON_SUM_INFO_SEISAN_SHIIREBI    = 18
     Const X_CON_SUM_INFO_HACCHUBI           = 19
-    Const X_CON_SUM_INFO_KEISANKUBUN        = 20
+    Const X_CON_SUM_INFO_TAX_OUTPUT_KUBUN   = 20
 
     Dim xSql
     Dim xParameterList
@@ -1892,8 +1892,8 @@ Function afInsertWork_ZeiritsubetsuData()
 
     '合計情報毎のループ
     For xPage = 0 To UBound(xSumInfo, 2)
-        '消費税計算方法区分=1(伝票単位)の場合
-        If xSumInfo(X_CON_SUM_INFO_KEISANKUBUN, xPage) = "1" Then
+        '税出力区分=1(伝票単位)の場合
+        If xSumInfo(X_CON_SUM_INFO_TAX_OUTPUT_KUBUN, xPage) = "1" Then
 
             '登録用データ作成
             InsertDataCnt = 0
@@ -2147,7 +2147,7 @@ Function afSelectWork_SumInfo(ByRef rSumInfo)
     xSql = xSql & " ,[仕入日]"
     xSql = xSql & " ,[精算仕入日]"
     xSql = xSql & " ,[発注日]"
-    xSql = xSql & " ,[消費税計算方法区分]"
+    xSql = xSql & " ,[税出力区分]"
 
     xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
     xSql = xSql & "WHERE [SESSIONID] = ? "
@@ -2173,7 +2173,7 @@ Function afSelectWork_SumInfo(ByRef rSumInfo)
     xSql = xSql & ",[発注日]"
     xSql = xSql & ",[合計欄_軽減税率_税率値]"
     xSql = xSql & ",[合計欄_標準税率_税率値]"
-    xSql = xSql & ",[消費税計算方法区分]"
+    xSql = xSql & ",[税出力区分]"
 
     Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afSelectWork_SumInfo(default_vbsfunction.asp)")
     Select Case xDBResult.Code
