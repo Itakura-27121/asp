@@ -1043,6 +1043,11 @@ Function afInsertWork4Denpyo_Preview()
         Exit Function
     End If
 
+    '科目計レコードの行番号をセット
+    If Not afUpdateWork_KamokuLineNumber() Then
+        Exit Function
+    End If
+
     '控えデータ作成
     If aplngOutputTarget_Ahead = 1 Then
         If aplngOutputTarget_Report = 1 Then
@@ -2548,6 +2553,97 @@ Function afUpdateWork_SetPageNum(ByVal vPageKeyInfo)
     Next
 
     afUpdateWork_SetPageNum = True
+
+End Function
+
+Function afUpdateWork_KamokuLineNumber()
+'************************************************************************
+'*  関数名      : Function afUpdateWork_KamokuLineNumber
+'*  機能概要    : 科目計レコードの行番号をセット
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
+'************************************************************************
+    afUpdateWork_KamokuLineNumber = False
+
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+    Dim xKamokuCodeInfo
+    Dim xIdx
+
+    Set xParameterList = New ParameterList
+
+    'ページごとの先頭科目CDを取得
+    xSql = xSql & "SELECT ﾍﾟｰｼﾞ数, MIN(科目CD) "
+    xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH (NOLOCK) "
+    xSql = xSql & "WHERE [SESSIONID] = ? "
+    xSql = xSql & " AND [作成日時] = ? "
+    xSql = xSql & " AND [サーバー名] = ? "
+    xSql = xSql & " AND [表示ﾌﾗｸﾞ] = 3 "
+
+    Call xParameterList.AddVarchar(Session.SessionID,20)	 'SESSIONID…Varchar(20)
+    Call xParameterList.AddVarchar(apstrWorkCreateDate,19)	 '作成日付…Varchar(19)
+    Call xParameterList.AddVarchar(apstrServerName,20)	     'サーバー名…Varchar(20)
+
+    xSql = xSql & " GROUP BY [ﾍﾟｰｼﾞ数] "
+    xSql = xSql & " ORDER BY [ﾍﾟｰｼﾞ数] "
+
+    Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afSelectWork_PageKey(default_vbsfunction.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        xKamokuCodeInfo = xDBResult.RecordTbl
+    Case SQL_DATA_NONE
+    Case Else
+        'SQL_NG
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+
+    'ﾍﾟｰｼﾞ数のループ
+    For xIdx = 0 To UBound(xKamokuCodeInfo, 2)
+
+    Set xParameterList = New ParameterList
+
+        'SQL文
+        xSql = ""
+        xSql = xSql & "UPDATE [SVS_納品明細書4伝票k] "
+        xSql = xSql & " SET 行番号 = 1 "
+        xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK) "
+        xSql = xSql & "WHERE [SESSIONID] = ? "
+        xSql = xSql & " AND [作成日時] = ? "
+        xSql = xSql & " AND [サーバー名] = ? "
+        xSql = xSql & " AND [表示ﾌﾗｸﾞ] = 3 "  '科目計
+        xSql = xSql & " AND [ﾍﾟｰｼﾞ数] = ? "
+        xSql = xSql & " AND [科目CD] <> ? "
+
+        Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
+        Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
+        Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
+        Call xParameterList.AddNumeric(xKamokuCodeInfo(0, xIdx), 4, 0)        'ﾍﾟｰｼﾞ数, numeric(4, 0)
+        Call xParameterList.AddNumeric(xKamokuCodeInfo(1, xIdx), 4, 0)        '科目CD, numeric(4, 0)
+
+        'UPDATE実行
+        Set xDBResult = cfExecuteSql(xSql, xParameterList, "afUpdateWork_KamokuLineNumber(default_vbsfunction.asp)")
+        Select Case xDBResult.Code
+        Case SQL_SUCCESS
+
+        Case Else
+            'SQL_NG
+            If xDBResult.IsSystemRetryPossible() Then
+                aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+            Else
+                aplngResultCode = G_CON_RESULT_CODE_NG
+            End If
+            Set xParameterList = Nothing
+            Exit Function
+        End Select
+        Set xParameterList = Nothing
+
+    Next
+
+    afUpdateWork_KamokuLineNumber = True
 
 End Function
 
