@@ -1871,6 +1871,7 @@ Function afInsertWork_ZeiritsubetsuData()
     Const X_CON_SUM_INFO_SHIIREBI           = 17
     Const X_CON_SUM_INFO_SEISAN_SHIIREBI    = 18
     Const X_CON_SUM_INFO_HACCHUBI           = 19
+    Const X_CON_SUM_INFO_KEISANKUBUN        = 20
 
     Dim xSql
     Dim xParameterList
@@ -1891,215 +1892,220 @@ Function afInsertWork_ZeiritsubetsuData()
 
     '合計情報毎のループ
     For xPage = 0 To UBound(xSumInfo, 2)
-        '登録用データ作成
-        InsertDataCnt = 0
-        If Clng(xSumInfo(X_CON_SUM_INFO_SUM_KYUZEIRITSU, xPage)) <> 0 Then
-            xInsertData(InsertDataCnt, 0) = xSumInfo(X_CON_SUM_INFO_LABEL_KYUZEIRITSU, xPage)
-            xInsertData(InsertDataCnt, 1) = xSumInfo(X_CON_SUM_INFO_TAX_KYUZEIRITSU, xPage)
-            xInsertData(InsertDataCnt, 2) = xSumInfo(X_CON_SUM_INFO_SUM_KYUZEIRITSU, xPage)
-            InsertDataCnt = InsertDataCnt + 1
-        End If
-        If Clng(xSumInfo(X_CON_SUM_INFO_SUM_KEIGEN, xPage)) <> 0 Then
-            xInsertData(InsertDataCnt, 0) = xSumInfo(X_CON_SUM_INFO_LABEL_KEIGEN, xPage)
-            xInsertData(InsertDataCnt, 1) = xSumInfo(X_CON_SUM_INFO_TAX_KEIGEN, xPage)
-            xInsertData(InsertDataCnt, 2) = xSumInfo(X_CON_SUM_INFO_SUM_KEIGEN, xPage)
-            InsertDataCnt = InsertDataCnt + 1
-        End If
-        If Clng(xSumInfo(X_CON_SUM_INFO_SUM_HYOJUN, xPage)) <> 0 Then
-            xInsertData(InsertDataCnt, 0) = xSumInfo(X_CON_SUM_INFO_LABEL_HYOJUN, xPage)
-            xInsertData(InsertDataCnt, 1) = xSumInfo(X_CON_SUM_INFO_TAX_HYOJUN, xPage)
-            xInsertData(InsertDataCnt, 2) = xSumInfo(X_CON_SUM_INFO_SUM_HYOJUN, xPage)
-            InsertDataCnt = InsertDataCnt + 1
-        End If
-        If Clng(xSumInfo(X_CON_SUM_INFO_SUM_HIKAZEI, xPage)) <> 0 Then
-            xInsertData(InsertDataCnt, 0) = xSumInfo(X_CON_SUM_INFO_LABEL_HIKAZEI, xPage)
-            xInsertData(InsertDataCnt, 1) = xSumInfo(X_CON_SUM_INFO_TAX_HIKAZEI, xPage)
-            xInsertData(InsertDataCnt, 2) = xSumInfo(X_CON_SUM_INFO_SUM_HIKAZEI, xPage)
-            InsertDataCnt = InsertDataCnt + 1
-        End If
+        '消費税計算方法区分=1(伝票単位)の場合
+        If xSumInfo(X_CON_SUM_INFO_KEISANKUBUN, xPage) = "1" Then
 
-        If InsertDataCnt < 4 Then
-            For xIdx = InsertDataCnt To 4
-                xInsertData(xIdx, 0) = ""
-                xInsertData(xIdx, 1) = 0
-                xInsertData(xIdx, 2) = 0
+            '登録用データ作成
+            InsertDataCnt = 0
+            If Clng(xSumInfo(X_CON_SUM_INFO_SUM_KYUZEIRITSU, xPage)) <> 0 Then
+                xInsertData(InsertDataCnt, 0) = xSumInfo(X_CON_SUM_INFO_LABEL_KYUZEIRITSU, xPage)
+                xInsertData(InsertDataCnt, 1) = xSumInfo(X_CON_SUM_INFO_TAX_KYUZEIRITSU, xPage)
+                xInsertData(InsertDataCnt, 2) = xSumInfo(X_CON_SUM_INFO_SUM_KYUZEIRITSU, xPage)
+                InsertDataCnt = InsertDataCnt + 1
+            End If
+            If Clng(xSumInfo(X_CON_SUM_INFO_SUM_KEIGEN, xPage)) <> 0 Then
+                xInsertData(InsertDataCnt, 0) = xSumInfo(X_CON_SUM_INFO_LABEL_KEIGEN, xPage)
+                xInsertData(InsertDataCnt, 1) = xSumInfo(X_CON_SUM_INFO_TAX_KEIGEN, xPage)
+                xInsertData(InsertDataCnt, 2) = xSumInfo(X_CON_SUM_INFO_SUM_KEIGEN, xPage)
+                InsertDataCnt = InsertDataCnt + 1
+            End If
+            If Clng(xSumInfo(X_CON_SUM_INFO_SUM_HYOJUN, xPage)) <> 0 Then
+                xInsertData(InsertDataCnt, 0) = xSumInfo(X_CON_SUM_INFO_LABEL_HYOJUN, xPage)
+                xInsertData(InsertDataCnt, 1) = xSumInfo(X_CON_SUM_INFO_TAX_HYOJUN, xPage)
+                xInsertData(InsertDataCnt, 2) = xSumInfo(X_CON_SUM_INFO_SUM_HYOJUN, xPage)
+                InsertDataCnt = InsertDataCnt + 1
+            End If
+            If Clng(xSumInfo(X_CON_SUM_INFO_SUM_HIKAZEI, xPage)) <> 0 Then
+                xInsertData(InsertDataCnt, 0) = xSumInfo(X_CON_SUM_INFO_LABEL_HIKAZEI, xPage)
+                xInsertData(InsertDataCnt, 1) = xSumInfo(X_CON_SUM_INFO_TAX_HIKAZEI, xPage)
+                xInsertData(InsertDataCnt, 2) = xSumInfo(X_CON_SUM_INFO_SUM_HIKAZEI, xPage)
+                InsertDataCnt = InsertDataCnt + 1
+            End If
+
+            If InsertDataCnt < 4 Then
+                For xIdx = InsertDataCnt To 4
+                    xInsertData(xIdx, 0) = ""
+                    xInsertData(xIdx, 1) = 0
+                    xInsertData(xIdx, 2) = 0
+                Next
+            End If
+
+            '税種別合計情報が3件未満の場合は税率別計1のみ登録
+            If InsertDataCnt < 3 Then
+                xLoopTo = X_CON_HYOJI_FLAG_ZEIRITSUBETSU1
+            Else
+                xLoopTo = X_CON_HYOJI_FLAG_ZEIRITSUBETSU2
+            End If
+
+            For xIdx = X_CON_HYOJI_FLAG_ZEIRITSUBETSU1 To xLoopTo
+
+                Set xParameterList = New ParameterList
+                'SQL文
+                xSql = ""
+                xSql = xSql & "INSERT INTO [SVS_納品明細書4伝票k] "
+                xSql = xSql & "([SESSIONID]"
+                xSql = xSql & ",[作成日時]"
+                xSql = xSql & ",[サーバー名]"
+                xSql = xSql & ",[企業CD]"
+                xSql = xSql & ",[企業名]"
+                xSql = xSql & ",[店舗CD]"
+                xSql = xSql & ",[店舗名]"
+                xSql = xSql & ",[部門CD]"
+                xSql = xSql & ",[部門名]"
+                xSql = xSql & ",[表示ﾌﾗｸﾞ]"
+                xSql = xSql & ",[控ﾌﾗｸﾞ]"
+                xSql = xSql & ",[ﾍﾟｰｼﾞ数]"
+                xSql = xSql & ",[伝票番号]"
+                xSql = xSql & ",[仕入先CD]"
+                xSql = xSql & ",[仕入先名]"
+                xSql = xSql & ",[営業所CD]"
+                xSql = xSql & ",[営業所名]"
+                xSql = xSql & ",[科目CD]"
+                xSql = xSql & ",[精算仕入日]"
+                xSql = xSql & ",[発注日]"
+                xSql = xSql & ",[仕入日]"
+                xSql = xSql & ",[行番号]"
+                xSql = xSql & ",[選択ﾌﾗｸﾞ]"
+                xSql = xSql & ",[初回登録ﾌﾗｸﾞ]"
+                xSql = xSql & ",[ラベル用_税率1]"
+                xSql = xSql & ",[消費税_税率1]"
+                xSql = xSql & ",[合計金額_税率1]"
+                xSql = xSql & ",[ラベル用_税率2]"
+                xSql = xSql & ",[消費税_税率2]"
+                xSql = xSql & ",[合計金額_税率2]"
+                xSql = xSql & ",[単価ラベル]"
+                xSql = xSql & ",[適格請求書発行事業者番号]"
+                xSql = xSql & ",[適格請求書_確認メッセージ]"
+                xSql = xSql & ") "
+                xSql = xSql & "SELECT"
+                xSql = xSql & " [SESSIONID]"
+                xSql = xSql & ",[作成日時]"
+                xSql = xSql & ",[サーバー名]"
+                xSql = xSql & ",[企業CD]"
+                xSql = xSql & ",[企業名]"
+                xSql = xSql & ",[店舗CD]"
+                xSql = xSql & ",[店舗名]"
+                xSql = xSql & ",[部門CD]"
+                xSql = xSql & ",[部門名]"
+                xSql = xSql & ",?"  '表示ﾌﾗｸﾞ(5:税率別計1, 6:税率別計2)
+                xSql = xSql & ",0"  '控ﾌﾗｸﾞ(提出用)
+                xSql = xSql & ",0"  'ﾍﾟｰｼﾞ数
+                xSql = xSql & ",99999999"
+                xSql = xSql & ",[仕入先CD]"
+                xSql = xSql & ",[仕入先名]"
+                xSql = xSql & ",[営業所CD]"
+                xSql = xSql & ",[営業所名]"
+                xSql = xSql & ",[科目CD]"
+                xSql = xSql & ",[精算仕入日]"
+                xSql = xSql & ",[発注日]"
+                xSql = xSql & ",[仕入日]"
+                xSql = xSql & ",0"  '行番号
+                xSql = xSql & ",1"  '選択ﾌﾗｸﾞ
+                xSql = xSql & ",0"  '初回登録ﾌﾗｸﾞ
+                xSql = xSql & ",?"  'ラベル用_税率1
+                xSql = xSql & ",?"  '消費税_税率1
+                xSql = xSql & ",?"  '合計金額_税率1
+                xSql = xSql & ",?"  'ラベル用_税率2
+                xSql = xSql & ",?"  '消費税_税率2
+                xSql = xSql & ",? "  '合計金額_税率2
+                xSql = xSql & ",[単価ラベル]"
+                xSql = xSql & ",[適格請求書発行事業者番号]"
+                xSql = xSql & ",[適格請求書_確認メッセージ]"
+                xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
+                xSql = xSql & "WHERE [SESSIONID] = ? "
+                xSql = xSql & "AND [作成日時] = ? "
+                xSql = xSql & "AND [サーバー名] = ? "
+                If apstrSourceId <> "" Then
+                    xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
+                End If
+                xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 1 "
+                xSql = xSql & "AND [行番号] = 1 "
+                xSql = xSql & "AND [企業CD] = ? "
+                xSql = xSql & "AND [店舗CD] = ? "
+                xSql = xSql & "AND [部門CD] = ? "
+                xSql = xSql & "AND [仕入先CD] = ? "
+                xSql = xSql & "AND [営業所CD] = ? "
+                xSql = xSql & "AND [精算仕入日] = ? "
+                xSql = xSql & "AND [発注日] = ? "
+                xSql = xSql & "AND [仕入日] = ? "
+
+                Call xParameterList.AddNumeric(xidx, 1, 0)    '表示ﾌﾗｸﾞ, varNumeric(1, 0)
+
+                If xIdx = X_CON_HYOJI_FLAG_ZEIRITSUBETSU1 Then
+                    Call xParameterList.AddVarchar(xInsertData(0 ,0), 20)       'ラベル用_税率1, varchar(20)
+                    Call xParameterList.AddNumeric(xInsertData(0 ,1), 8, 0)     '消費税_税率1, numeric(8, 0)
+                    Call xParameterList.AddNumeric(xInsertData(0 ,2), 8, 0)     '合計金額_税率1, numeric(8, 0)
+                    Call xParameterList.AddVarchar(xInsertData(1 ,0), 20)       'ラベル用_税率2, varchar(20)
+                    Call xParameterList.AddNumeric(xInsertData(1 ,1), 8, 0)     '消費税_税率2, numeric(8, 0)
+                    Call xParameterList.AddNumeric(xInsertData(1 ,2), 8, 0)     '合計金額_税率2, numeric(8, 0)
+                Else
+                    Call xParameterList.AddVarchar(xInsertData(2 ,0), 20)       'ラベル用_税率1, varchar(20)
+                    Call xParameterList.AddNumeric(xInsertData(2 ,1), 8, 0)     '消費税_税率1, numeric(8, 0)
+                    Call xParameterList.AddNumeric(xInsertData(2 ,2), 8, 0)     '合計金額_税率1, numeric(8, 0)
+                    Call xParameterList.AddVarchar(xInsertData(3 ,0), 20)       'ラベル用_税率2, varchar(20)
+                    Call xParameterList.AddNumeric(xInsertData(3 ,1), 8, 0)     '消費税_税率2, numeric(8, 0)
+                    Call xParameterList.AddNumeric(xInsertData(3 ,2), 8, 0)     '合計金額_税率2, numeric(8, 0)
+                End If
+
+                Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
+                Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
+                Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
+                Call xParameterList.AddNumeric(xSumInfo(X_CON_SUM_INFO_KIGYO_CD, xPage), 8, 0)        '企業CD, numeric(8, 0)
+                Call xParameterList.AddNumeric(xSumInfo(X_CON_SUM_INFO_TENPO_CD, xPage), 4, 0)        '店舗CD, numeric(4, 0)
+                Call xParameterList.AddNumeric(xSumInfo(X_CON_SUM_INFO_BUMON_CD, xPage), 4, 0)        '部門CD, numeric(4, 0)
+                Call xParameterList.AddNumeric(xSumInfo(X_CON_SUM_INFO_SHIIRESAKI_CD, xPage), 8, 0)   '仕入先CD, numeric(8, 0)
+                Call xParameterList.AddNumeric(xSumInfo(X_CON_SUM_INFO_EIGYOSHO_CD, xPage), 3, 0)     '営業所CD, numeric(3, 0)
+                Call xParameterList.AddVarchar(xSumInfo(X_CON_SUM_INFO_SEISAN_SHIIREBI, xPage), 10)   '精算仕入日, varchar(10)
+                Call xParameterList.AddVarchar(xSumInfo(X_CON_SUM_INFO_HACCHUBI, xPage), 10)          '発注日, varchar(10)
+                Call xParameterList.AddVarchar(xSumInfo(X_CON_SUM_INFO_SHIIREBI, xPage), 10)          '仕入日, varchar(10)
+
+                xSql = xSql & "GROUP BY "
+                xSql = xSql & " [SESSIONID]"
+                xSql = xSql & ",[作成日時]"
+                xSql = xSql & ",[サーバー名]"
+                xSql = xSql & ",[企業CD]"
+                xSql = xSql & ",[企業名]"
+                xSql = xSql & ",[店舗CD]"
+                xSql = xSql & ",[店舗名]"
+                xSql = xSql & ",[部門CD]"
+                xSql = xSql & ",[部門名]"
+                xSql = xSql & ",[仕入先CD]"
+                xSql = xSql & ",[仕入先名]"
+                xSql = xSql & ",[営業所CD]"
+                xSql = xSql & ",[営業所名]"
+                xSql = xSql & ",[科目CD]"
+                xSql = xSql & ",[精算仕入日]"
+                xSql = xSql & ",[発注日]"
+                xSql = xSql & ",[仕入日]"
+                xSql = xSql & ",[単価ラベル]"
+                xSql = xSql & ",[適格請求書発行事業者番号]"
+                xSql = xSql & ",[適格請求書_確認メッセージ]"
+
+                'INSERT実行
+                Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_ZeiritsubetsuData(default_vbsfunction.asp)")
+                Select Case xDBResult.Code
+                Case SQL_SUCCESS
+                    If xDBResult.RecordCnt = 0 Then
+                        Call asSetShiirebiSearchMode(P_CON_SHORI_TARGET_TABLE_4DENPYO)
+                    End If
+                Case Else
+                    'SQL_NG
+                    afInsertWork_ZeiritsubetsuData = False
+                    If xDBResult.IsSystemRetryPossible() Then
+                        aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+                    Else
+                        aplngResultCode = G_CON_RESULT_CODE_NG
+                    End If
+                    Set xParameterList = Nothing
+                    Exit Function
+                End Select
+                Set xParameterList = Nothing
+
             Next
         End If
-
-        '税種別合計情報が3件未満の場合は税率別計1のみ登録
-        If InsertDataCnt < 3 Then
-            xLoopTo = X_CON_HYOJI_FLAG_ZEIRITSUBETSU1
-        Else
-            xLoopTo = X_CON_HYOJI_FLAG_ZEIRITSUBETSU2
-        End If
-
-        For xIdx = X_CON_HYOJI_FLAG_ZEIRITSUBETSU1 To xLoopTo
-
-            Set xParameterList = New ParameterList
-            'SQL文
-            xSql = ""
-            xSql = xSql & "INSERT INTO [SVS_納品明細書4伝票k] "
-            xSql = xSql & "([SESSIONID]"
-            xSql = xSql & ",[作成日時]"
-            xSql = xSql & ",[サーバー名]"
-            xSql = xSql & ",[企業CD]"
-            xSql = xSql & ",[企業名]"
-            xSql = xSql & ",[店舗CD]"
-            xSql = xSql & ",[店舗名]"
-            xSql = xSql & ",[部門CD]"
-            xSql = xSql & ",[部門名]"
-            xSql = xSql & ",[表示ﾌﾗｸﾞ]"
-            xSql = xSql & ",[控ﾌﾗｸﾞ]"
-            xSql = xSql & ",[ﾍﾟｰｼﾞ数]"
-            xSql = xSql & ",[伝票番号]"
-            xSql = xSql & ",[仕入先CD]"
-            xSql = xSql & ",[仕入先名]"
-            xSql = xSql & ",[営業所CD]"
-            xSql = xSql & ",[営業所名]"
-            xSql = xSql & ",[科目CD]"
-            xSql = xSql & ",[精算仕入日]"
-            xSql = xSql & ",[発注日]"
-            xSql = xSql & ",[仕入日]"
-            xSql = xSql & ",[行番号]"
-            xSql = xSql & ",[選択ﾌﾗｸﾞ]"
-            xSql = xSql & ",[初回登録ﾌﾗｸﾞ]"
-            xSql = xSql & ",[ラベル用_税率1]"
-            xSql = xSql & ",[消費税_税率1]"
-            xSql = xSql & ",[合計金額_税率1]"
-            xSql = xSql & ",[ラベル用_税率2]"
-            xSql = xSql & ",[消費税_税率2]"
-            xSql = xSql & ",[合計金額_税率2]"
-            xSql = xSql & ",[単価ラベル]"
-            xSql = xSql & ",[適格請求書発行事業者番号]"
-            xSql = xSql & ",[適格請求書_確認メッセージ]"
-            xSql = xSql & ") "
-            xSql = xSql & "SELECT"
-            xSql = xSql & " [SESSIONID]"
-            xSql = xSql & ",[作成日時]"
-            xSql = xSql & ",[サーバー名]"
-            xSql = xSql & ",[企業CD]"
-            xSql = xSql & ",[企業名]"
-            xSql = xSql & ",[店舗CD]"
-            xSql = xSql & ",[店舗名]"
-            xSql = xSql & ",[部門CD]"
-            xSql = xSql & ",[部門名]"
-            xSql = xSql & ",?"  '表示ﾌﾗｸﾞ(5:税率別計1, 6:税率別計2)
-            xSql = xSql & ",0"  '控ﾌﾗｸﾞ(提出用)
-            xSql = xSql & ",0"  'ﾍﾟｰｼﾞ数
-            xSql = xSql & ",99999999"
-            xSql = xSql & ",[仕入先CD]"
-            xSql = xSql & ",[仕入先名]"
-            xSql = xSql & ",[営業所CD]"
-            xSql = xSql & ",[営業所名]"
-            xSql = xSql & ",[科目CD]"
-            xSql = xSql & ",[精算仕入日]"
-            xSql = xSql & ",[発注日]"
-            xSql = xSql & ",[仕入日]"
-            xSql = xSql & ",0"  '行番号
-            xSql = xSql & ",1"  '選択ﾌﾗｸﾞ
-            xSql = xSql & ",0"  '初回登録ﾌﾗｸﾞ
-            xSql = xSql & ",?"  'ラベル用_税率1
-            xSql = xSql & ",?"  '消費税_税率1
-            xSql = xSql & ",?"  '合計金額_税率1
-            xSql = xSql & ",?"  'ラベル用_税率2
-            xSql = xSql & ",?"  '消費税_税率2
-            xSql = xSql & ",? "  '合計金額_税率2
-            xSql = xSql & ",[単価ラベル]"
-            xSql = xSql & ",[適格請求書発行事業者番号]"
-            xSql = xSql & ",[適格請求書_確認メッセージ]"
-            xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
-            xSql = xSql & "WHERE [SESSIONID] = ? "
-            xSql = xSql & "AND [作成日時] = ? "
-            xSql = xSql & "AND [サーバー名] = ? "
-            If apstrSourceId <> "" Then
-                xSql = xSql & "AND [選択ﾌﾗｸﾞ] = 1 "
-            End If
-            xSql = xSql & "AND [表示ﾌﾗｸﾞ] = 1 "
-            xSql = xSql & "AND [行番号] = 1 "
-            xSql = xSql & "AND [企業CD] = ? "
-            xSql = xSql & "AND [店舗CD] = ? "
-            xSql = xSql & "AND [部門CD] = ? "
-            xSql = xSql & "AND [仕入先CD] = ? "
-            xSql = xSql & "AND [営業所CD] = ? "
-            xSql = xSql & "AND [精算仕入日] = ? "
-            xSql = xSql & "AND [発注日] = ? "
-            xSql = xSql & "AND [仕入日] = ? "
-
-            Call xParameterList.AddNumeric(xidx, 1, 0)    '表示ﾌﾗｸﾞ, varNumeric(1, 0)
-
-            If xIdx = X_CON_HYOJI_FLAG_ZEIRITSUBETSU1 Then
-                Call xParameterList.AddVarchar(xInsertData(0 ,0), 20)       'ラベル用_税率1, varchar(20)
-                Call xParameterList.AddNumeric(xInsertData(0 ,1), 8, 0)     '消費税_税率1, numeric(8, 0)
-                Call xParameterList.AddNumeric(xInsertData(0 ,2), 8, 0)     '合計金額_税率1, numeric(8, 0)
-                Call xParameterList.AddVarchar(xInsertData(1 ,0), 20)       'ラベル用_税率2, varchar(20)
-                Call xParameterList.AddNumeric(xInsertData(1 ,1), 8, 0)     '消費税_税率2, numeric(8, 0)
-                Call xParameterList.AddNumeric(xInsertData(1 ,2), 8, 0)     '合計金額_税率2, numeric(8, 0)
-            Else
-                Call xParameterList.AddVarchar(xInsertData(2 ,0), 20)       'ラベル用_税率1, varchar(20)
-                Call xParameterList.AddNumeric(xInsertData(2 ,1), 8, 0)     '消費税_税率1, numeric(8, 0)
-                Call xParameterList.AddNumeric(xInsertData(2 ,2), 8, 0)     '合計金額_税率1, numeric(8, 0)
-                Call xParameterList.AddVarchar(xInsertData(3 ,0), 20)       'ラベル用_税率2, varchar(20)
-                Call xParameterList.AddNumeric(xInsertData(3 ,1), 8, 0)     '消費税_税率2, numeric(8, 0)
-                Call xParameterList.AddNumeric(xInsertData(3 ,2), 8, 0)     '合計金額_税率2, numeric(8, 0)
-            End If
-
-            Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
-            Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
-            Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
-            Call xParameterList.AddNumeric(xSumInfo(X_CON_SUM_INFO_KIGYO_CD, xPage), 8, 0)        '企業CD, numeric(8, 0)
-            Call xParameterList.AddNumeric(xSumInfo(X_CON_SUM_INFO_TENPO_CD, xPage), 4, 0)        '店舗CD, numeric(4, 0)
-            Call xParameterList.AddNumeric(xSumInfo(X_CON_SUM_INFO_BUMON_CD, xPage), 4, 0)        '部門CD, numeric(4, 0)
-            Call xParameterList.AddNumeric(xSumInfo(X_CON_SUM_INFO_SHIIRESAKI_CD, xPage), 8, 0)   '仕入先CD, numeric(8, 0)
-            Call xParameterList.AddNumeric(xSumInfo(X_CON_SUM_INFO_EIGYOSHO_CD, xPage), 3, 0)     '営業所CD, numeric(3, 0)
-            Call xParameterList.AddVarchar(xSumInfo(X_CON_SUM_INFO_SEISAN_SHIIREBI, xPage), 10)   '精算仕入日, varchar(10)
-            Call xParameterList.AddVarchar(xSumInfo(X_CON_SUM_INFO_HACCHUBI, xPage), 10)          '発注日, varchar(10)
-            Call xParameterList.AddVarchar(xSumInfo(X_CON_SUM_INFO_SHIIREBI, xPage), 10)          '仕入日, varchar(10)
-
-            xSql = xSql & "GROUP BY "
-            xSql = xSql & " [SESSIONID]"
-            xSql = xSql & ",[作成日時]"
-            xSql = xSql & ",[サーバー名]"
-            xSql = xSql & ",[企業CD]"
-            xSql = xSql & ",[企業名]"
-            xSql = xSql & ",[店舗CD]"
-            xSql = xSql & ",[店舗名]"
-            xSql = xSql & ",[部門CD]"
-            xSql = xSql & ",[部門名]"
-            xSql = xSql & ",[仕入先CD]"
-            xSql = xSql & ",[仕入先名]"
-            xSql = xSql & ",[営業所CD]"
-            xSql = xSql & ",[営業所名]"
-            xSql = xSql & ",[科目CD]"
-            xSql = xSql & ",[精算仕入日]"
-            xSql = xSql & ",[発注日]"
-            xSql = xSql & ",[仕入日]"
-            xSql = xSql & ",[単価ラベル]"
-            xSql = xSql & ",[適格請求書発行事業者番号]"
-            xSql = xSql & ",[適格請求書_確認メッセージ]"
-
-            'INSERT実行
-            Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_ZeiritsubetsuData(default_vbsfunction.asp)")
-            Select Case xDBResult.Code
-            Case SQL_SUCCESS
-                If xDBResult.RecordCnt = 0 Then
-                    Call asSetShiirebiSearchMode(P_CON_SHORI_TARGET_TABLE_4DENPYO)
-                End If
-                afInsertWork_ZeiritsubetsuData = True
-            Case Else
-                'SQL_NG
-                afInsertWork_ZeiritsubetsuData = False
-                If xDBResult.IsSystemRetryPossible() Then
-                    aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-                Else
-                    aplngResultCode = G_CON_RESULT_CODE_NG
-                End If
-                Set xParameterList = Nothing
-                Exit Function
-            End Select
-            Set xParameterList = Nothing
-
-        Next
     Next
+
+    afInsertWork_ZeiritsubetsuData = True
 
 End Function
 
@@ -2124,10 +2130,10 @@ Function afSelectWork_SumInfo(ByRef rSumInfo)
     xSql = xSql & "  '旧税率対象' "
     xSql = xSql & " ,SUM([合計欄_旧税率_消費税]) "
     xSql = xSql & " ,SUM([合計欄_旧税率_税抜合計]) "
-    xSql = xSql & " ,CONVERT(varchar,[合計欄_軽減税率_税率値]) + '%対象' "
+    xSql = xSql & " ,REPLACE(CONVERT(varchar,[合計欄_軽減税率_税率値]) + '%対象', '.00', '') "
     xSql = xSql & " ,SUM([合計欄_軽減税率_消費税]) "
     xSql = xSql & " ,SUM([合計欄_軽減税率_税抜合計]) "
-    xSql = xSql & " ,CONVERT(varchar,[合計欄_標準税率_税率値]) + '%対象' "
+    xSql = xSql & " ,REPLACE(CONVERT(varchar,[合計欄_標準税率_税率値]) + '%対象', '.00', '') "
     xSql = xSql & " ,SUM([合計欄_標準税率_消費税]) "
     xSql = xSql & " ,SUM([合計欄_標準税率_税抜合計]) "
     xSql = xSql & " ,'非課税対象' "
@@ -2141,6 +2147,7 @@ Function afSelectWork_SumInfo(ByRef rSumInfo)
     xSql = xSql & " ,[仕入日]"
     xSql = xSql & " ,[精算仕入日]"
     xSql = xSql & " ,[発注日]"
+    xSql = xSql & " ,[消費税計算方法区分]"
 
     xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
     xSql = xSql & "WHERE [SESSIONID] = ? "
@@ -2166,6 +2173,7 @@ Function afSelectWork_SumInfo(ByRef rSumInfo)
     xSql = xSql & ",[発注日]"
     xSql = xSql & ",[合計欄_軽減税率_税率値]"
     xSql = xSql & ",[合計欄_標準税率_税率値]"
+    xSql = xSql & ",[消費税計算方法区分]"
 
     Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afSelectWork_SumInfo(default_vbsfunction.asp)")
     Select Case xDBResult.Code
@@ -2297,7 +2305,7 @@ Function afInsertWork_TotalData()
     xSql = xSql & ",[単価ラベル]"
     xSql = xSql & ",[適格請求書発行事業者番号]"
     xSql = xSql & ",[適格請求書_確認メッセージ]"
-    xSql = xSql & ",[合計金額]"
+    xSql = xSql & ",SUM([合計金額])"
     xSql = xSql & "FROM [SVS_納品明細書4伝票k] WITH(NOLOCK)"
     xSql = xSql & "WHERE [SESSIONID] = ? "
     xSql = xSql & "AND [作成日時] = ? "
@@ -2332,7 +2340,6 @@ Function afInsertWork_TotalData()
     xSql = xSql & ",[単価ラベル]"
     xSql = xSql & ",[適格請求書発行事業者番号]"
     xSql = xSql & ",[適格請求書_確認メッセージ]"
-    xSql = xSql & ",[合計金額]"
 
     'INSERT実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_TotalData(default_vbsfunction.asp)")
