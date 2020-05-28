@@ -1043,9 +1043,11 @@ Function afInsertWork4Denpyo_Preview()
         Exit Function
     End If
 
-    '科目計レコードの行番号をセット
-    If Not afUpdateWork_KamokuLineNumber() Then
-        Exit Function
+    '科目計出力がONの場合、科目計レコードの行番号をセット
+    If aplngOutputCondition_Subjects = 1 Then
+        If Not afUpdateWork_KamokuLineNumber() Then
+            Exit Function
+        End If
     End If
 
     '控えデータ作成
