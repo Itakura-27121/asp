@@ -1995,7 +1995,7 @@ Function afInsertWork_ZeiritsubetsuData()
                 xSql = xSql & ",[仕入先名]"
                 xSql = xSql & ",[営業所CD]"
                 xSql = xSql & ",[営業所名]"
-                xSql = xSql & ",[科目CD]"
+                xSql = xSql & ",0"  '科目CD
                 xSql = xSql & ",[精算仕入日]"
                 xSql = xSql & ",[発注日]"
                 xSql = xSql & ",[仕入日]"
@@ -2073,7 +2073,6 @@ Function afInsertWork_ZeiritsubetsuData()
                 xSql = xSql & ",[仕入先名]"
                 xSql = xSql & ",[営業所CD]"
                 xSql = xSql & ",[営業所名]"
-                xSql = xSql & ",[科目CD]"
                 xSql = xSql & ",[精算仕入日]"
                 xSql = xSql & ",[発注日]"
                 xSql = xSql & ",[仕入日]"
