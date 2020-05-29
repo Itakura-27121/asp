@@ -57,9 +57,9 @@ End Function
 Function afSelectKintaiMaster(ByVal vlngKigyoCd, ByVal vlngTenpoCd, ByRef rKintaiMaster())
 '************************************************************************
 '*  関数名      : Function afSelectKintaiMaster
-'*  機能概要    : 勤怠使用区分を取得
+'*  機能概要    : 勤怠マスタ情報取得処理
 '*  引数        : ByVal vlngKigyoCd         : 企業CD(IN)
-'*              : ByRef vlngTenpoCd         : 店舗CD(IN)
+'*              : ByVal vlngTenpoCd         : 店舗CD(IN)
 '*              : ByRef rKintaiMaster       : 勤怠情報(OUT)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
