@@ -769,7 +769,7 @@ Function afInsertWork4Denpyo_MeisaiSearch()
     xSql = xSql & "      END AS [店舗金額] "
     xSql = xSql & ",[仕入伝票].[伝票発行区分]"
     xSql = xSql & ",[M_企業仕入先].[消費税計算区分] AS 税出力区分"
-    xSql = xSql & ",CASE WHEN dbo.fn_GetGetsudo([仕入伝票].[精算仕入日],[M_企業仕入先].[締日],1) > [M_企業仕入先].[消費税計算方法切替月度] AND [M_企業仕入先].[消費税計算方法区分] = 1 THEN [仕入伝票].[店舗伝票金額_税抜] "
+    xSql = xSql & ",CASE WHEN dbo.fn_GetGetsudo([仕入伝票].[精算仕入日],[M_企業仕入先].[締日],1) >= [M_企業仕入先].[消費税計算方法切替月度] AND [M_企業仕入先].[消費税計算方法区分] = 1 THEN [仕入伝票].[店舗伝票金額_税抜] "
     xSql = xSql & "      ELSE [仕入伝票].[店舗伝票金額_内税込] END AS 合計金額 "
     xSql = xSql & ",0"      '選択ﾌﾗｸﾞ
     xSql = xSql & ",1"      '初回登録ﾌﾗｸﾞ
