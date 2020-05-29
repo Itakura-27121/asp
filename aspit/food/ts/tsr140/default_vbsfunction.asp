@@ -769,7 +769,8 @@ Function afInsertWork4Denpyo_MeisaiSearch()
     xSql = xSql & "      END AS [“X•Ü‹àŠz] "
     xSql = xSql & ",[d“ü“`•[].[“`•[”­s‹æ•ª]"
     xSql = xSql & ",[M_Šé‹Æd“üæ].[Á”ïÅŒvZ‹æ•ª] AS Åo—Í‹æ•ª"
-    xSql = xSql & ",[d“ü“`•[].[“X•Ü“`•[‹àŠz_“àÅ] AS ‡Œv‹àŠz"
+    xSql = xSql & ",CASE WHEN dbo.fn_GetGetsudo([d“ü“`•[].[¸Zd“ü“ú],[M_Šé‹Æd“üæ].[’÷“ú],1) < [M_Šé‹Æd“üæ].[Á”ïÅŒvZ•û–@Ø‘ÖŒ“x] AND [M_Šé‹Æd“üæ].[Á”ïÅŒvZ•û–@‹æ•ª] = 1 THEN [d“ü“`•[].[“X•Ü“`•[‹àŠz_Å”²] "
+    xSql = xSql & "      ELSE [d“ü“`•[].[“X•Ü“`•[‹àŠz_“àÅ] END AS ‡Œv‹àŠz "
     xSql = xSql & ",0"      '‘I‘ğÌ×¸Ş
     xSql = xSql & ",1"      '‰‰ñ“o˜^Ì×¸Ş
     xSql = xSql & ",CASE WHEN [S_d“ü“`•[MF].[Á”ïÅ‹æ•ª] = 2 THEN 0 " '”ñ‰ÛÅ
