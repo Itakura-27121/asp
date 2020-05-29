@@ -26,9 +26,10 @@
 '*				: Rev 15.8.28 コメント入力改修 by 末永
 '*              : Rev 18.7.5  No.17_001 勤怠大改修PJ_1次（s-682） by 吉村み
 '*              : Rev 20.2.21 No.19_017  警告機能追加(s-939、s-1006) by 田中(瑞)
+'*              : Rev 20.5.28  No.112  テストデータ作成自動化 by 力久
 '************************************************************************
 %>
-<!-- Rev 18.7.5 meisai_Ajax_Calendar.asp -->
+<!-- Rev 20.5.28 meisai_Ajax_Calendar.asp -->
 <%
     Const P_CON_JIKAN_HYOJI_10SHIN = 1      '時間表示方法(10進(99.99)表示)
     Const P_CON_JIKAN_HYOJI_60SHIN = 2      '時間表示方法(60進(00:00)表示)
@@ -119,6 +120,7 @@
 	Dim apstrWarningFlg			'-- 労働時間警告使用ﾌﾗｸﾞ
 
     Dim aplngKintaiUseKubun     '勤怠使用区分
+    Dim aplngKintaiMasterInfo() '勤怠基本マスタ
 	
 	'--------------------------------------------------------
 	' セッションチェック
@@ -159,15 +161,15 @@
 		apstrKigyoCd = apstrLogonKigyoCd
 	end if
 	
+	'DB接続
+	If cfConnectDatabase = False Then Response.End()
+	
 	'-- 店舗選択時、企業CD・店舗CDを取得
 	apstrSelKigyoCd_0 = 0
 	apstrSelTenpoCd_0 = 0
 	If (InStr(apstrTenpoIndexCsv, ",") = 0) Then
 		if Not afGetKigyoCdFromTenpoIndex(apstrSelKigyoCd_0, apstrSelTenpoCd_0) then Response.End()
 	end if
-	
-	'DB接続
-	If cfConnectDatabase = False Then Response.End()
 	
 	'--------------------------------------------------------
 	' カレンダー配列、エラー・警告データ配列作成
@@ -411,6 +413,12 @@
         If Not afGetKintaiUseKubun(CLng(apstrSelKigyoCd_0), aplngKintaiUseKubun) Then
             Response.End()
         End If
+    
+        '勤怠マスタ情報取得
+        If Not afSelectKintaiMaster(CLng(apstrSelKigyoCd_0), CLng(apstrSelTenpoCd_0), aplngKintaiMasterInfo) Then
+            Response.End()
+        End If        
+        apintJikanHyojiHouhou = CLng(aplngKintaiMasterInfo(P_CON_COL_KINTAI_MASTER_TIME_DISPLAY_METHOD, 0))
     End If
 
 	'--------------------------------------------------------
@@ -765,46 +773,6 @@ Dim xClass
 
 	%>
 
-<%
-Function afGetKigyoCdFromTenpoIndex(rKigyoCD, rTenpoCD)
-'************************************************************************
-'*  関数名　　: Function afGetKigyoCdFromTenpoIndex()
-'*  機能概要　: 店舗INDEXから企業CDの取得
-'*  引数　　　: rKigyoCD	: 取得の企業CD
-'*		　　　: rTenpoCD	: 取得の店舗CD
-'*  戻り値　　: True:成功 / False:失敗
-'*  備考　　　: 
-'*  更新履歴	: Rev 12.9.4 新規作成 by 高木
-'************************************************************************
-Dim xSql
-Dim xCnt
-Dim xData()
-Dim xIdx
-
-	afGetKigyoCdFromTenpoIndex = False
-	
-	xSql = ""
-	xSql = xSql & "SELECT 企業CD"
-	xSql = xSql & "      ,店舗CD"
-	xSql = xSql & "  FROM (" & cfGetSelectedTenpoSubQuery(apstrFcMode, apstrLogonKigyoCd, apstrLogonUserId, 9, "", apstrSelKigyoCd, apstrTenpoIndexCsv)
-	xSql = xSql & "       ) WK_選択店舗"
-	'店舗CDﾃﾞｰﾀ取得
-	Select Case cfMkArraySearchData(xSql, xCnt, xData, True)
-	Case SQL_NG
-	'ｴﾗｰ
-		Call csOutputLogTxt(err.number, "afGetKigyoCdFromTenpoIndex(meisai_Ajax_Calendar.asp):" & err.Description & "【SQL】" & xSql, "Error", SESSION("PROCID"))	
-		Exit Function
-	Case SQL_DATA_NONE
-		Exit Function
-	End Select
-		
-	rKigyoCD = xData(0,0)
-	rTenpoCD = xData(1,0)
-	
-	afGetKigyoCdFromTenpoIndex = True
-
-End Function
-%>
 	
 <%
 Function afGetSql_SelectErrorWarningData(vlngKintaiUseKubun)

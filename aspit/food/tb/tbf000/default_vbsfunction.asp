@@ -4,9 +4,14 @@ Response.Charset = "Shift_JIS"
 '************************************************************************
 '*  ƒtƒ@ƒCƒ‹–¼  : default_vbsfunction.asp
 '*  ‹@”\ŠT—v    : ƒvƒƒOƒ‰ƒ€ŒÅ—L‚Ì‰æ–Ê‹¤’ÊŠÖ”VBScript
-'*  ”õl        : ¦meisai_Ajax_WorkerList.asp‚Æmeisai_Ajax_Calendar.asp‚Ì‚ÝŽg—p‰Â”\‚Å‚·(Rev 18.7.5Žž“_)
-'*              : •K—v‚Å‚ ‚ê‚Î’Ç‰Á‚µ‚Ä‚­‚¾‚³‚¢
+'*  ”õl        : ¦‰º‹L‚Ì‚ÝŽg—p‰Â”\‚Å‚·(Rev 20.5.28Žž“_)¦
+'*              : meisai_Ajax_WorkerList.asp
+'*              : meisai_Ajax_Calendar.asp
+'*              : meisai_Ajax_Nippou.asp
+'*              : 
+'*              : ¦•K—v‚Å‚ ‚ê‚Î’Ç‰Á‚µ‚Ä‚­‚¾‚³‚¢¦
 '*  XV—š—ð    : Rev 18.7.5 No.17_001 ‹Î‘Ó‘å‰üCPJ_1ŽŸis-682j by ‹g‘º‚Ý
+'*              : Rev 20.5.28  No.112  ƒeƒXƒgƒf[ƒ^ì¬Ž©“®‰» by —Í‹v
 '************************************************************************
 
 Function afGetKintaiUseKubun(ByVal vlngKigyoCd, ByRef rlngKintaiUseKubun)
@@ -46,6 +51,91 @@ Function afGetKintaiUseKubun(ByVal vlngKigyoCd, ByRef rlngKintaiUseKubun)
         Call csOutputLogTxt(err.number, "afGetTenpoCdFromIndex(meisai_Ajax_WorkerList.asp):" & err.Description & "ySQLz" & xSql, "Error", SESSION("PROCID"))
     End Select
     Set xParameterList = Nothing
+
+End Function
+
+Function afSelectKintaiMaster(ByVal vlngKigyoCd, ByVal vlngTenpoCd, ByRef rKintaiMaster())
+'************************************************************************
+'*  ŠÖ”–¼      : Function afSelectKintaiMaster
+'*  ‹@”\ŠT—v    : ‹Î‘ÓŽg—p‹æ•ª‚ðŽæ“¾
+'*  ˆø”        : ByVal vlngKigyoCd         : Šé‹ÆCD(IN)
+'*              : ByRef vlngTenpoCd         : “X•ÜCD(IN)
+'*              : ByRef rKintaiMaster       : ‹Î‘Óî•ñ(OUT)
+'*  –ß‚è’l      : True:³íŽžAFalse:ˆÙíŽž
+'*  ”õl        :
+'*  XV—š—ð    : Rev 20.5.28  No.112  ƒeƒXƒgƒf[ƒ^ì¬Ž©“®‰» by —Í‹v
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xResultCode
+    Dim xTempCnt
+    
+    afSelectKintaiMaster = False
+    
+    Set xParameterList = New ParameterList
+    'SQL•¶
+    xSql = ""
+    xSql = xSql & " SELECT ‹Î‘Ó.Šé‹ÆCD "
+    xSql = xSql & "      , ‹Î‘Ó.ŽžŠÔ•\Ž¦•û–@ "
+    xSql = xSql & " FROM M_“X•Ü AS “X•Ü WITH (NOLOCK) "
+    xSql = xSql & "   LEFT JOIN M_Šé‹ÆC³ AS Šé‹ÆC³ WITH (NOLOCK) "
+    xSql = xSql & "     ON Šé‹ÆC³.Šé‹ÆCD = “X•Ü.FCµ°Å°Šé‹ÆCD "
+    xSql = xSql & "    AND Šé‹ÆC³.FC“X•ÜÝ’è = 1 "
+    xSql = xSql & "  INNER JOIN M_‹Î‘ÓŠî–{ AS ‹Î‘Ó WITH (NOLOCK) "
+    xSql = xSql & "     ON ‹Î‘Ó.Šé‹ÆCD = ISNULL(Šé‹ÆC³.Šé‹ÆCD, “X•Ü.Šé‹ÆCD)  "
+    xSql = xSql & "  WHERE “X•Ü.Šé‹ÆCD = ?  "
+    xSql = xSql & "    AND “X•Ü.“X•ÜCD = ?  "
+    Call xParameterList.AddNumeric(vlngKigyoCd, 8, 0)   'Šé‹ÆCD, Numeric(8, 0)
+    Call xParameterList.AddNumeric(vlngTenpoCd, 4, 0)   '“X•ÜCD, Numeric(4, 0)
+
+    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, rKintaiMaster, "afSelectKintaiMaster(default_vbsfunction.asp)", SESSION("PROCID"), False)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+        afSelectKintaiMaster = True
+    Case Else
+        'SQL_NG
+        Call csOutputLogTxt(err.number, "afSelectKintaiMaster(default_vbsfunction.asp):" & err.Description & "ySQLz" & xSql, "Error", SESSION("PROCID"))
+    End Select
+    Set xParameterList = Nothing
+
+End Function
+    
+Function afGetKigyoCdFromTenpoIndex(rKigyoCD, rTenpoCD)
+'************************************************************************
+'*  ŠÖ”–¼@@: Function afGetKigyoCdFromTenpoIndex()
+'*  ‹@”\ŠT—v@: “X•ÜINDEX‚©‚çŠé‹ÆCD‚ÌŽæ“¾
+'*  ˆø”@@@: rKigyoCD	: Žæ“¾‚ÌŠé‹ÆCD
+'*		@@@: rTenpoCD	: Žæ“¾‚Ì“X•ÜCD
+'*  –ß‚è’l@@: True:¬Œ÷ / False:Ž¸”s
+'*  ”õl@@@: umeisai_Ajax_Calendar.aspv‚©‚çˆÚA
+'*  XV—š—ð  : Rev 12.9.4 V‹Kì¬ by ‚–Ø
+'************************************************************************
+Dim xSql
+Dim xCnt
+Dim xData()
+Dim xIdx
+
+	afGetKigyoCdFromTenpoIndex = False
+	
+	xSql = ""
+	xSql = xSql & "SELECT Šé‹ÆCD"
+	xSql = xSql & "      ,“X•ÜCD"
+	xSql = xSql & "  FROM (" & cfGetSelectedTenpoSubQuery(apstrFcMode, apstrLogonKigyoCd, apstrLogonUserId, 9, "", apstrSelKigyoCd, apstrTenpoIndexCsv)
+	xSql = xSql & "       ) WK_‘I‘ð“X•Ü"
+	'“X•ÜCDÃÞ°ÀŽæ“¾
+	Select Case cfMkArraySearchData(xSql, xCnt, xData, False)
+	Case SQL_NG
+	'´×°
+		Call csOutputLogTxt(err.number, "afGetKigyoCdFromTenpoIndex(default_vbsfunction.asp):" & err.Description & "ySQLz" & xSql, "Error", SESSION("PROCID"))	
+		Exit Function
+	Case SQL_DATA_NONE
+		Exit Function
+	End Select
+		
+	rKigyoCD = xData(0,0)
+	rTenpoCD = xData(1,0)
+	
+	afGetKigyoCdFromTenpoIndex = True
 
 End Function
 %>

@@ -13,6 +13,8 @@
 <!--#INCLUDE FILE="../../common_t/selectbox/common.asp"-->
 <!--#INCLUDE FILE="../../common/multidevice.asp"-->
 <!--#INCLUDE FILE="../../common/ckintai.asp"-->
+<!--#INCLUDE FILE="../tbf000/default_vbsfunction.asp"-->
+<!--#INCLUDE FILE="../tbf000/default_const.asp"-->
 <%
 '************************************************************************
 '*  ファイル名	: meisai_Ajax_Nippou.asp
@@ -20,9 +22,10 @@
 '*  備考		:
 '*  更新履歴	: Rev 12.9.4 新規作成　by 高木
 '*				: Rev 14.10.14 includeの見直し　by 江崎
+'*              : Rev 20.5.28  No.112  テストデータ作成自動化 by 力久
 '************************************************************************
 %>
-<!-- Rev 14.10.14 meisai_Ajax_Nippou.asp -->
+<!-- Rev 20.5.28 meisai_Ajax_Nippou.asp -->
 <%
     
     Const P_CON_JIKAN_HYOJI_10SHIN = 1      '時間表示方法(10進(99.99)表示)
@@ -64,6 +67,9 @@
 	Dim apintBunsekiKingaku		'分析金額
 	Dim apstrFcMode				'FCモード
 	Dim apintJikanHyojiHouhou   '時間表示方法
+    Dim aplngKintaiMasterInfo() '勤怠基本マスタ
+	Dim apstrSelKigyoCd_0       '選択企業CD
+	Dim apstrSelTenpoCd_0       '選択店舗CD
 	
 	'『M_環境設定_勤怠_日報設定』のデータ保持用配列
 	' 列0 : 項目ID
@@ -117,6 +123,25 @@
 	If apstrDay <> "99" Then
 		apstrDay = Right(apstrUriageDate, 2)
 	End If
+
+	'DB接続
+	If cfConnectDatabase = False Then Response.End()    
+	
+	'-- 店舗選択時、企業CD・店舗CDを取得
+	apstrSelKigyoCd_0 = 0
+	apstrSelTenpoCd_0 = 0
+	If (InStr(apstrTenpoIndexCsv, ",") = 0) Then
+
+		if Not afGetKigyoCdFromTenpoIndex(apstrSelKigyoCd_0, apstrSelTenpoCd_0) then Response.End()   
+    
+        '勤怠マスタ情報取得
+        If Not afSelectKintaiMaster(CLng(apstrSelKigyoCd_0), CLng(apstrSelTenpoCd_0), aplngKintaiMasterInfo) Then
+            Response.End()
+        End If        
+        apintJikanHyojiHouhou = CLng(aplngKintaiMasterInfo(P_CON_COL_KINTAI_MASTER_TIME_DISPLAY_METHOD, 0))
+
+	end if
+    
 	
 	'--------------------------------------------------------
 	' 『M_環境設定_勤怠_日報設定』からデータ取得
@@ -136,7 +161,7 @@
 	xSql = xSql & " ORDER BY"
 	xSql = xSql & "       M_環境設定_勤怠_日報設定.表示順"
 	xSql = xSql & "     , M_環境設定_勤怠_日報設定.項目ID"
-	Select Case cfMkArraySearchData(xSql, apSettingCnt, apSettingTbl, True)
+	Select Case cfMkArraySearchData(xSql, apSettingCnt, apSettingTbl, False)
 		Case SQL_NG
 			Call csOutputLogTxt(err.number, "(meisai_Ajax_Nippou.asp):" & err.Description & "【SQL】" & xSql, "Error", "taf000")	
 			Response.End()
@@ -197,7 +222,7 @@
 				xSql = Replace(xSql, ".売上日",".年月日")
 			end select
 			
-			Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, True)
+			Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, False)
 			Case SQL_NG
 				Call csOutputLogTxt(err.number, "(meisai_Ajax_Nippou.asp):" & err.Description & "【SQL】" & xSql, "Error", SESSION("PROCID"))	
 				Response.End()
@@ -245,6 +270,9 @@
 			End Select
 		Next
 	End If
+            
+	'DB接続解除
+	Call cfCloseDatabase
 	
 	'--------------------------------------------------------
 	' 日付移動により月度が変わるか判断
