@@ -16,6 +16,7 @@ Response.Clear()
 '*  機能概要    : 明細更新処理時のajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 16.5.11  No.16_007 ホンダ開発 新規作成 by 田坂
+'*              : Rev 20.6.5   No.139 ホンダ開発様の発注入力における仕様改修の件（s-1063） by 川村
 '************************************************************************
     Dim apListOfShimeTimeOver   '締時間またぎエラーによる未処理リスト
     Dim apListOfExistShimeZumi  '締済みデータありによる未処理リスト
@@ -276,6 +277,7 @@ Function afGetUpdateTargetData(ByRef rDBResult)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 16.5.11  No.16_007 ホンダ開発 新規作成 by 田坂＆吉村
+'*              : Rev 20.6.5   No.139 ホンダ開発様の発注入力における仕様改修の件（s-1063） by 川村
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -304,7 +306,7 @@ Function afGetUpdateTargetData(ByRef rDBResult)
     xSql = xSql & "      ("
     xSql = xSql & "        WH_発注入力更新ソフメリ対応.更新ﾌﾗｸﾞ = 1"
     xSql = xSql & "        OR"
-    xSql = xSql & "        (WH_発注入力更新ソフメリ対応.摘要更新ﾌﾗｸﾞ = 1 AND WH_発注入力更新ソフメリ対応.発注量 > 0)"
+    xSql = xSql & "        WH_発注入力更新ソフメリ対応.摘要更新ﾌﾗｸﾞ = 1"
     xSql = xSql & "      )"
     xSql = xSql & "      AND"
     xSql = xSql & "      ("
@@ -815,6 +817,7 @@ Function afUpdate_H_HacchuF(ByVal vlngShiiresakiCd _
 '*              : False：異常
 '*  備考        : 
 '*  更新履歴    : Rev 16.5.11  No.16_007 ホンダ開発 新規作成 by 田坂＆吉村
+'*              : Rev 20.6.5   No.139 ホンダ開発様の発注入力における仕様改修の件（s-1063） by 川村
 '************************************************************************
     Const X_CON_IDX_KIGYO_CD        = 0     '企業CD
     Const X_CON_IDX_TENPO_CD        = 1     '店舗CD
@@ -870,7 +873,7 @@ Function afUpdate_H_HacchuF(ByVal vlngShiiresakiCd _
     xSql = xSql & "      ("
     xSql = xSql & "        WH_発注入力更新ソフメリ対応.更新ﾌﾗｸﾞ = 1"
     xSql = xSql & "        OR"
-    xSql = xSql & "        (WH_発注入力更新ソフメリ対応.摘要更新ﾌﾗｸﾞ = 1 AND WH_発注入力更新ソフメリ対応.発注量 > 0)"
+    xSql = xSql & "        WH_発注入力更新ソフメリ対応.摘要更新ﾌﾗｸﾞ = 1"
     xSql = xSql & "      )"
     xSql = xSql & "      AND"
     xSql = xSql & "      ("
