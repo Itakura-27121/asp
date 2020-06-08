@@ -1732,12 +1732,12 @@ Dim xObjArgument
         xSql = xSql & "    AND [G_’†ŠÔ’I‰µF].•”–åCD     = G_’I‰µF.[•”–åCD]  "
         xSql = xSql & "    AND [G_’†ŠÔ’I‰µF].”NŒ“ú     = G_’I‰µF.[”NŒ“ú] "
         xSql = xSql & "    AND [G_’†ŠÔ’I‰µF].Šé‹ÆHŞCD = G_’I‰µF.[Šé‹ÆHŞCD] "
-	    xSql = xSql & " WHERE [G_’I‰µF].”NŒ“ú = ? "	'‘O‰ñ’I‰µ“ú
-	    Call xParameterList.AddVarchar(apstrZenTanaDate, 10)
-	    xSql = xSql & " GROUP BY"
-	    xSql = xSql & "  [G_’I‰µF].Šé‹ÆCD"
-	    xSql = xSql & " ,[G_’I‰µF].“X•ÜCD"
-	    xSql = xSql & " ,[G_’I‰µF].Šé‹ÆHŞCD"
+        xSql = xSql & " WHERE [G_’I‰µF].”NŒ“ú = ? "	'‘O‰ñ’I‰µ“ú
+        Call xParameterList.AddVarchar(apstrZenTanaDate, 10)
+        xSql = xSql & " GROUP BY"
+        xSql = xSql & "  [G_’I‰µF].Šé‹ÆCD"
+        xSql = xSql & " ,[G_’I‰µF].“X•ÜCD"
+        xSql = xSql & " ,[G_’I‰µF].Šé‹ÆHŞCD"
         xSql = xSql & " ,[G_’I‰µF].•”–åCD"
         xSql = xSql & " ,ISNULL([G_’I‰µF].’I‰µ’P‰¿, 0)"
         xSql = xSql & " ,ISNULL([G_’I‰µF].’I‰µ‹àŠz, 0)"
