@@ -29,6 +29,7 @@
 '*              : Rev 19.10.30 No.19_037 ’I‰µ•ÏŠ·”{—¦‚ÌŒvŽZŽ®•ÏX(s-957) by —Í‹v 
 '*              : Rev 19.11.19 No.19_035  ios12,android9‘Î‰ž(s-978) by ì˜Q
 '*              : Rev 19.12.23 No.66  y•ÛŽçz’I‰µ•ªÍ”äŠr•\’I‰µ”•\Ž¦•s‹ï‡ by —Í‹v 
+'*              : Rev 20.6.8   No.155 ’I‰µ•ªÍ”äŠr•\‚Ì”—Ê•\Ž¦(help-5603) by ì‘º
 '************************************************************************
 
 
@@ -930,6 +931,7 @@ Function afMakeWk_Meisai(ByVal pKigyoCd, ByVal pTenpoCd, ByVal vstrKessanD, ByVa
 '*              : Rev 17.4.18  ‰ñ“]”‚ÌŒ…”ˆ—C³ by ––‰i 
 '*              : Rev 19.10.30 No.19_037 ’I‰µ•ÏŠ·”{—¦‚ÌŒvŽZŽ®•ÏX(s-957) by —Í‹v 
 '*              : Rev 19.12.23 No.66  y•ÛŽçz’I‰µ•ªÍ”äŠr•\’I‰µ”•\Ž¦•s‹ï‡ by —Í‹v 
+'*              : Rev 20.6.8   No.155 ’I‰µ•ªÍ”äŠr•\‚Ì”—Ê•\Ž¦(help-5603) by ì‘º
 '************************************************************************
 Dim xZenTanaYM		'‘O‰ñ’I‰µ“ú‚Ì”NŒŽ
 Dim xKonTanaYM		'¡‰ñ’I‰µ“ú‚Ì”NŒŽ
@@ -1705,7 +1707,6 @@ Dim xObjArgument
 	
 	
 	'yG_’I‰µF(TMP_‘O‰ñ’I‰µ)z
-	'yG_’I‰µF(TMP_‘O‰ñ’I‰µ)z
 	xSql = xSql & " LEFT JOIN ("
 	xSql = xSql & " SELECT"
 	xSql = xSql & " [G_’I‰µF].Šé‹ÆCD"
@@ -1718,10 +1719,12 @@ Dim xObjArgument
 	    xSql = xSql & ",ISNULL([G_’I‰µF].’I‰µ”,0)     AS ’I‰µ”"
 	    xSql = xSql & ",ISNULL([G_’I‰µF].’I‰µ‹àŠz,0)   AS ’I‰µ‹àŠz"
 	    xSql = xSql & " FROM [G_’I‰µF] WITH(NOLOCK)"
+	    xSql = xSql & " WHERE [G_’I‰µF].”NŒŽ“ú = ? "	'‘O‰ñ’I‰µ“ú
+	    Call xParameterList.AddVarchar(apstrZenTanaDate, 10)
     Else
 		'’P‰¿’PˆÊŽg—p‹æ•ª2:(’I‰µ’PˆÊ—Dæ)
-	    xSql = xSql & ",ISNULL([G_’†ŠÔ’I‰µF].’I‰µ”,0) AS ’I‰µ”"
-	    xSql = xSql & ",ISNULL([G_’I‰µF].’I‰µ‹àŠz,0)   AS ’I‰µ‹àŠz"
+	    xSql = xSql & ",ISNULL(SUM([G_’†ŠÔ’I‰µF].’I‰µ”),0) AS ’I‰µ”"
+	    xSql = xSql & ",ISNULL([G_’I‰µF].’I‰µ‹àŠz,0) AS ’I‰µ‹àŠz"
 	    xSql = xSql & " FROM [G_’I‰µF] WITH(NOLOCK)"
 	    xSql = xSql & " INNER JOIN [G_’†ŠÔ’I‰µF] WITH(NOLOCK)"
         xSql = xSql & "    ON  [G_’†ŠÔ’I‰µF].Šé‹ÆCD     = G_’I‰µF.[Šé‹ÆCD] "
@@ -1729,9 +1732,16 @@ Dim xObjArgument
         xSql = xSql & "    AND [G_’†ŠÔ’I‰µF].•”–åCD     = G_’I‰µF.[•”–åCD]  "
         xSql = xSql & "    AND [G_’†ŠÔ’I‰µF].”NŒŽ“ú     = G_’I‰µF.[”NŒŽ“ú] "
         xSql = xSql & "    AND [G_’†ŠÔ’I‰µF].Šé‹ÆHÞCD = G_’I‰µF.[Šé‹ÆHÞCD] "
+	    xSql = xSql & " WHERE [G_’I‰µF].”NŒŽ“ú = ? "	'‘O‰ñ’I‰µ“ú
+	    Call xParameterList.AddVarchar(apstrZenTanaDate, 10)
+	    xSql = xSql & " GROUP BY"
+	    xSql = xSql & "  [G_’I‰µF].Šé‹ÆCD"
+	    xSql = xSql & " ,[G_’I‰µF].“X•ÜCD"
+	    xSql = xSql & " ,[G_’I‰µF].Šé‹ÆHÞCD"
+        xSql = xSql & " ,[G_’I‰µF].•”–åCD"
+        xSql = xSql & " ,ISNULL([G_’I‰µF].’I‰µ’P‰¿, 0)"
+        xSql = xSql & " ,ISNULL([G_’I‰µF].’I‰µ‹àŠz, 0)"
     End If
-	xSql = xSql & " WHERE [G_’I‰µF].”NŒŽ“ú = ? "	'‘O‰ñ’I‰µ“ú
-	Call xParameterList.AddVarchar(apstrZenTanaDate, 10)
 	xSql = xSql & ") AS TMP_‘O‰ñ’I‰µ"
 	xSql = xSql & "  ON TBL_HÞî•ñ.Šé‹ÆCD = TMP_‘O‰ñ’I‰µ.Šé‹ÆCD"
 	xSql = xSql & " AND TBL_HÞî•ñ.“X•ÜCD = TMP_‘O‰ñ’I‰µ.“X•ÜCD"
