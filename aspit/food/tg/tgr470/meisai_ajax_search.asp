@@ -1719,15 +1719,18 @@ Dim xObjArgument
 	    xSql = xSql & ",ISNULL([G_’I‰µF].’I‰µ”,0)     AS ’I‰µ”"
 	    xSql = xSql & ",ISNULL([G_’I‰µF].’I‰µ‹àŠz,0)   AS ’I‰µ‹àŠz"
 	    xSql = xSql & " FROM [G_’I‰µF] WITH(NOLOCK)"
+	    xSql = xSql & " WHERE [G_’I‰µF].”NŒŽ“ú = ? "     '‘O‰ñ’I‰µ“ú
+	    Call xParameterList.AddVarchar(apstrZenTanaDate, 10)
     Else
         '’P‰¿’PˆÊŽg—p‹æ•ª2:(’I‰µ’PˆÊ—Dæ)
         '’I‰µ”F[G_’†ŠÔ’I‰µF]‚ÉƒŒƒR[ƒh‚ª2ŒˆÈã‚ ‚éê‡‚Í[G_’I‰µF]A1Œ‚Ìê‡‚Í[G_’†ŠÔ’I‰µF]‚ðŽQÆ‚·‚éB
-        xSql = xSql & ",ISNULL(CASE WHEN [G_’†ŠÔ’I‰µF].’I‰µ” IS NULL THEN [G_’I‰µF].’I‰µ” ELSE [G_’†ŠÔ’I‰µF].’I‰µ” END,0) AS ’I‰µ”"
+        xSql = xSql & ",ISNULL(CASE WHEN TMP_’†ŠÔ’I‰µ.Œ” > 1 THEN [G_’I‰µF].’I‰µ” ELSE TMP_’†ŠÔ’I‰µ.’I‰µ” END,0) AS ’I‰µ”"
         xSql = xSql & ",ISNULL([G_’I‰µF].’I‰µ‹àŠz,0) AS ’I‰µ‹àŠz"
         xSql = xSql & " FROM [G_’I‰µF] WITH(NOLOCK)"
         xSql = xSql & " LEFT JOIN ( " 
         xSql = xSql & "     SELECT " 
         xSql = xSql & "     COUNT(*) AS Œ” " 
+        xSql = xSql & "    ,MAX(ISNULL([’I‰µ”],0)) AS ’I‰µ” " 
         xSql = xSql & "    ,[Šé‹ÆCD] " 
         xSql = xSql & "    ,[“X•ÜCD] " 
         xSql = xSql & "    ,[•”–åCD] " 
@@ -1746,17 +1749,10 @@ Dim xObjArgument
         xSql = xSql & "    AND TMP_’†ŠÔ’I‰µ.•”–åCD     = G_’I‰µF.[•”–åCD] "
         xSql = xSql & "    AND TMP_’†ŠÔ’I‰µ.”NŒŽ“ú     = G_’I‰µF.[”NŒŽ“ú] "
         xSql = xSql & "    AND TMP_’†ŠÔ’I‰µ.Šé‹ÆHÞCD = G_’I‰µF.[Šé‹ÆHÞCD] "
-        xSql = xSql & "    AND TMP_’†ŠÔ’I‰µ.Œ” > 0 "    'INNER JOIN‚Æ“¯‚¶“®‚«‚ð‚µ‚½‚¢‚½‚ßA[G_’†ŠÔ’I‰µF]‚ª–³‚¢‚à‚Ì‚ÍœŠOB
-        xSql = xSql & " LEFT JOIN [G_’†ŠÔ’I‰µF] WITH(NOLOCK)"
-        xSql = xSql & "    ON  [G_’†ŠÔ’I‰µF].Šé‹ÆCD     = G_’I‰µF.[Šé‹ÆCD] "
-        xSql = xSql & "    AND [G_’†ŠÔ’I‰µF].“X•ÜCD     = G_’I‰µF.[“X•ÜCD]  "
-        xSql = xSql & "    AND [G_’†ŠÔ’I‰µF].•”–åCD     = G_’I‰µF.[•”–åCD]  "
-        xSql = xSql & "    AND [G_’†ŠÔ’I‰µF].”NŒŽ“ú     = G_’I‰µF.[”NŒŽ“ú] "
-        xSql = xSql & "    AND [G_’†ŠÔ’I‰µF].Šé‹ÆHÞCD = G_’I‰µF.[Šé‹ÆHÞCD] "
-        xSql = xSql & "    AND TMP_’†ŠÔ’I‰µ.Œ” = 1 "    '1Œ‚ÌƒŒƒR[ƒh‚É‘Î‚µ‚ÄJOIN‚µA[G_’†ŠÔ’I‰µF].[’I‰µ”]‚ðŽæ“¾B
+        xSql = xSql & " WHERE [G_’I‰µF].”NŒŽ“ú = ? "     '‘O‰ñ’I‰µ“ú
+        Call xParameterList.AddVarchar(apstrZenTanaDate, 10)
+        xSql = xSql & "   AND TMP_’†ŠÔ’I‰µ.Œ” > 0 "    'INNER JOIN‚Æ“¯‚¶“®‚«‚ð‚µ‚½‚¢‚½‚ßA[G_’†ŠÔ’I‰µF]‚ª–³‚¢‚à‚Ì‚ÍœŠOB
     End If
-	xSql = xSql & " WHERE [G_’I‰µF].”NŒŽ“ú = ? "	'‘O‰ñ’I‰µ“ú
-	Call xParameterList.AddVarchar(apstrZenTanaDate, 10)
 	xSql = xSql & ") AS TMP_‘O‰ñ’I‰µ"
 	xSql = xSql & "  ON TBL_HÞî•ñ.Šé‹ÆCD = TMP_‘O‰ñ’I‰µ.Šé‹ÆCD"
 	xSql = xSql & " AND TBL_HÞî•ñ.“X•ÜCD = TMP_‘O‰ñ’I‰µ.“X•ÜCD"
@@ -1777,15 +1773,18 @@ Dim xObjArgument
 	    xSql = xSql & ",ISNULL([G_’I‰µF].’I‰µ”,0)     AS ’I‰µ”"
 	    xSql = xSql & ",ISNULL([G_’I‰µF].’I‰µ‹àŠz,0)   AS ’I‰µ‹àŠz"
 	    xSql = xSql & " FROM G_’I‰µF WITH(NOLOCK)"
+	    xSql = xSql & " WHERE [G_’I‰µF].”NŒŽ“ú = ? "     '¡‰ñ’I‰µ“ú
+	    Call xParameterList.AddVarchar(apstrKonTanaDate, 10)
     Else
         '’P‰¿’PˆÊŽg—p‹æ•ª2:(’I‰µ’PˆÊ—Dæ)
         '’I‰µ”F[G_’†ŠÔ’I‰µF]‚ÉƒŒƒR[ƒh‚ª2ŒˆÈã‚ ‚éê‡‚Í[G_’I‰µF]A1Œ‚Ìê‡‚Í[G_’†ŠÔ’I‰µF]‚ðŽQÆ‚·‚éB
-        xSql = xSql & ",ISNULL(CASE WHEN [G_’†ŠÔ’I‰µF].’I‰µ” IS NULL THEN [G_’I‰µF].’I‰µ” ELSE [G_’†ŠÔ’I‰µF].’I‰µ” END,0) AS ’I‰µ”"
+        xSql = xSql & ",ISNULL(CASE WHEN TMP_’†ŠÔ’I‰µ.Œ” > 1 THEN [G_’I‰µF].’I‰µ” ELSE TMP_’†ŠÔ’I‰µ.’I‰µ” END,0) AS ’I‰µ”"
         xSql = xSql & ",ISNULL([G_’I‰µF].’I‰µ‹àŠz,0) AS ’I‰µ‹àŠz"
         xSql = xSql & " FROM [G_’I‰µF] WITH(NOLOCK)"
         xSql = xSql & " LEFT JOIN ( " 
         xSql = xSql & "     SELECT " 
         xSql = xSql & "     COUNT(*) AS Œ” " 
+        xSql = xSql & "    ,MAX(ISNULL([’I‰µ”],0)) AS ’I‰µ” " 
         xSql = xSql & "    ,[Šé‹ÆCD] " 
         xSql = xSql & "    ,[“X•ÜCD] " 
         xSql = xSql & "    ,[•”–åCD] " 
@@ -1804,17 +1803,10 @@ Dim xObjArgument
         xSql = xSql & "    AND TMP_’†ŠÔ’I‰µ.•”–åCD     = G_’I‰µF.[•”–åCD] "
         xSql = xSql & "    AND TMP_’†ŠÔ’I‰µ.”NŒŽ“ú     = G_’I‰µF.[”NŒŽ“ú] "
         xSql = xSql & "    AND TMP_’†ŠÔ’I‰µ.Šé‹ÆHÞCD = G_’I‰µF.[Šé‹ÆHÞCD] "
-        xSql = xSql & "    AND TMP_’†ŠÔ’I‰µ.Œ” > 0 "    'INNER JOIN‚Æ“¯‚¶“®‚«‚ð‚µ‚½‚¢‚½‚ßA[G_’†ŠÔ’I‰µF]‚ª–³‚¢‚à‚Ì‚ÍœŠOB
-        xSql = xSql & " LEFT JOIN [G_’†ŠÔ’I‰µF] WITH(NOLOCK)"
-        xSql = xSql & "    ON  [G_’†ŠÔ’I‰µF].Šé‹ÆCD     = G_’I‰µF.[Šé‹ÆCD] "
-        xSql = xSql & "    AND [G_’†ŠÔ’I‰µF].“X•ÜCD     = G_’I‰µF.[“X•ÜCD]  "
-        xSql = xSql & "    AND [G_’†ŠÔ’I‰µF].•”–åCD     = G_’I‰µF.[•”–åCD]  "
-        xSql = xSql & "    AND [G_’†ŠÔ’I‰µF].”NŒŽ“ú     = G_’I‰µF.[”NŒŽ“ú] "
-        xSql = xSql & "    AND [G_’†ŠÔ’I‰µF].Šé‹ÆHÞCD = G_’I‰µF.[Šé‹ÆHÞCD] "
-        xSql = xSql & "    AND TMP_’†ŠÔ’I‰µ.Œ” = 1 "    '1Œ‚ÌƒŒƒR[ƒh‚É‘Î‚µ‚ÄJOIN‚µA[G_’†ŠÔ’I‰µF].[’I‰µ”]‚ðŽæ“¾B
+        xSql = xSql & " WHERE [G_’I‰µF].”NŒŽ“ú = ? "     '¡‰ñ’I‰µ“ú
+        Call xParameterList.AddVarchar(apstrKonTanaDate, 10)
+        xSql = xSql & "   AND TMP_’†ŠÔ’I‰µ.Œ” > 0 "    'INNER JOIN‚Æ“¯‚¶“®‚«‚ð‚µ‚½‚¢‚½‚ßA[G_’†ŠÔ’I‰µF]‚ª–³‚¢‚à‚Ì‚ÍœŠOB
     End If
-	xSql = xSql & " WHERE [G_’I‰µF].”NŒŽ“ú = ? "	'¡‰ñ’I‰µ“ú
-	Call xParameterList.AddVarchar(apstrKonTanaDate, 10)
 	xSql = xSql & ") AS TMP_¡‰ñ’I‰µ"
 	xSql = xSql & "  ON TBL_HÞî•ñ.Šé‹ÆCD = TMP_¡‰ñ’I‰µ.Šé‹ÆCD"
 	xSql = xSql & " AND TBL_HÞî•ñ.“X•ÜCD = TMP_¡‰ñ’I‰µ.“X•ÜCD"
