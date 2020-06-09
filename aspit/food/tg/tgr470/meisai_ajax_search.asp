@@ -1778,7 +1778,7 @@ Dim xObjArgument
 	    xSql = xSql & ",ISNULL([G_棚卸F].棚卸金額,0)   AS 棚卸金額"
 	    xSql = xSql & " FROM G_棚卸F WITH(NOLOCK)"
     Else
-		 '単価単位使用区分＝2:(棚卸単位優先)
+        '単価単位使用区分＝2:(棚卸単位優先)
         '棚卸数：[G_中間棚卸F]にレコードが2件以上ある場合は[G_棚卸F]、1件の場合は[G_中間棚卸F]を参照する。
         xSql = xSql & ",ISNULL(CASE WHEN [G_中間棚卸F].棚卸数 IS NULL THEN [G_棚卸F].棚卸数 ELSE [G_中間棚卸F].棚卸数 END,0) AS 棚卸数"
         xSql = xSql & ",ISNULL([G_棚卸F].棚卸金額,0) AS 棚卸金額"
