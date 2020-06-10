@@ -1520,12 +1520,24 @@ Dim xObjArgument
 		        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai30")
 		    End If
         Else
+            '※[G_棚卸F]から棚卸数を参照する場合（件数 > 1）があるので、真のほうの分岐と同じように計算する必要がある
 		    If apintNotInputDisplay = P_CON_DISPLAY_THEORETICAL_VALUE Then
 		        '<未入力食材を理論値で表示する場合>
-		        xSql = xSql & "," & afCreateSQL_TheoreticalValue(0, xShimeNextYM, xZenTanaYM, xParameterList) & " AS 前回棚卸数"
+		        xSql = xSql & ",CASE WHEN TMP_前回棚卸.中間棚卸件数 > 1 THEN"
+		        xSql = xSql & "  ROUND("
+		        xSql = xSql & afCreateSQL_TheoreticalValue(0, xShimeNextYM, xZenTanaYM, xParameterList)
+		        xSql = xSql & " * ISNULL(MTTH.変換倍率,1)"
+		        xSql = xSql & " ,3)"
+		        xSql = xSql & " ELSE "
+		        xSql = xSql & afCreateSQL_TheoreticalValue(0, xShimeNextYM, xZenTanaYM, xParameterList)
+		        xSql = xSql & " END AS 前回棚卸数"
 		        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai29")
 		    Else
-		        xSql = xSql & ",ROUND(ISNULL(TMP_前回棚卸.棚卸数,0),3) AS 前回棚卸数"
+		        xSql = xSql & ",CASE WHEN TMP_前回棚卸.中間棚卸件数 > 1 THEN"
+		        xSql = xSql & "  ROUND(ISNULL(ISNULL(TMP_前回棚卸.棚卸数 * MTTH.変換倍率, TMP_前回棚卸.棚卸数), 0), 3) "
+		        xSql = xSql & " ELSE "
+		        xSql = xSql & "  ROUND(ISNULL(TMP_前回棚卸.棚卸数,0),3)"
+		        xSql = xSql & " END AS 前回棚卸数"
 		        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai30")
 		    End If
         End If
@@ -1567,12 +1579,24 @@ Dim xObjArgument
 		        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai35")
 		    End If
         Else
+            '※[G_棚卸F]から棚卸数を参照する場合（件数 > 1）があるので、真のほうの分岐と同じように計算する必要がある
 		    If apintNotInputDisplay = P_CON_DISPLAY_THEORETICAL_VALUE Then
 		        '<未入力食材を理論値で表示する場合>
-		        xSql = xSql & "," & afCreateSQL_TheoreticalValue(1, xShimeNextYM, xKonTanaYM, xParameterList) & " AS 今回棚卸数"
+		        xSql = xSql & ",CASE WHEN TMP_今回棚卸.中間棚卸件数 > 1 THEN"
+		        xSql = xSql & "  ROUND("
+		        xSql = xSql & afCreateSQL_TheoreticalValue(1, xShimeNextYM, xKonTanaYM, xParameterList)
+		        xSql = xSql & " * ISNULL(MTTH.変換倍率,1)"
+		        xSql = xSql & " ,3)"
+		        xSql = xSql & " ELSE "
+		        xSql = xSql & afCreateSQL_TheoreticalValue(1, xShimeNextYM, xKonTanaYM, xParameterList)
+		        xSql = xSql & " END AS 今回棚卸数"
 		        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai34")
 		    Else
-		        xSql = xSql & ",ROUND(ISNULL(TMP_今回棚卸.棚卸数,0),3) AS 今回棚卸数"
+		        xSql = xSql & ",CASE WHEN TMP_今回棚卸.中間棚卸件数 > 1 THEN"
+		        xSql = xSql & "  ROUND(ISNULL(ISNULL(TMP_今回棚卸.棚卸数 * MTTH.変換倍率, TMP_今回棚卸.棚卸数),0),3)"
+		        xSql = xSql & " ELSE "
+		        xSql = xSql & "  ROUND(ISNULL(TMP_今回棚卸.棚卸数,0),3)"
+		        xSql = xSql & " END AS 今回棚卸数"
 		        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai35")
 		    End If
         End If
@@ -1726,6 +1750,7 @@ Dim xObjArgument
         '棚卸数：[G_中間棚卸F]にレコードが2件以上ある場合は[G_棚卸F]、1件の場合は[G_中間棚卸F]を参照する。
         xSql = xSql & ",ISNULL(CASE WHEN TMP_中間棚卸.件数 > 1 THEN [G_棚卸F].棚卸数 ELSE TMP_中間棚卸.棚卸数 END,0) AS 棚卸数"
         xSql = xSql & ",ISNULL([G_棚卸F].棚卸金額,0) AS 棚卸金額"
+        xSql = xSql & ",件数 AS 中間棚卸件数"
         xSql = xSql & " FROM [G_棚卸F] WITH(NOLOCK)"
         xSql = xSql & " LEFT JOIN ( " 
         xSql = xSql & "     SELECT " 
@@ -1780,6 +1805,7 @@ Dim xObjArgument
         '棚卸数：[G_中間棚卸F]にレコードが2件以上ある場合は[G_棚卸F]、1件の場合は[G_中間棚卸F]を参照する。
         xSql = xSql & ",ISNULL(CASE WHEN TMP_中間棚卸.件数 > 1 THEN [G_棚卸F].棚卸数 ELSE TMP_中間棚卸.棚卸数 END,0) AS 棚卸数"
         xSql = xSql & ",ISNULL([G_棚卸F].棚卸金額,0) AS 棚卸金額"
+        xSql = xSql & ",件数 AS 中間棚卸件数"
         xSql = xSql & " FROM [G_棚卸F] WITH(NOLOCK)"
         xSql = xSql & " LEFT JOIN ( " 
         xSql = xSql & "     SELECT " 
