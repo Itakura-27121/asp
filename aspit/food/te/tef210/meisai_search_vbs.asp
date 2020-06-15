@@ -18,6 +18,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 15.9.3   №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*              : Rev 16.4.11  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
 '*              : Rev 17.9.27  No.17_055 シフト休憩対応（s-759） 休憩時間入力対応 by 吉村
+'*              : Rev 20.6.15  No.159 シフト入力で2桁の勤務区分を対応（s-1068） by 吉村み
 '************************************************************************
 
 
@@ -2303,7 +2304,8 @@ Function afInsert_WE_KintaiF(ByVal vKigyoCd, ByVal vShainCd, ByVal vDate_F, ByVa
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : 
 '*  更新履歴    : Rev 14.9.17  No.14_003 勤怠シフト改修 新規作成 by 吉村
-'*              : Rev 15.8.31 自動チェックツールの判定箇所を修正 by 力久
+'*              : Rev 15.8.31  自動チェックツールの判定箇所を修正 by 力久
+'*              : Rev 20.6.15  No.159 シフト入力で2桁の勤務区分を対応（s-1068） by 吉村み
 '************************************************************************
     '[WE_ｼﾌﾄﾃﾞｰﾀ更新F]の検索結果項目INDEX
     Const CON_KIGYO   = 0   '企業CD
@@ -2688,7 +2690,7 @@ Function afInsert_WE_KintaiF(ByVal vKigyoCd, ByVal vShainCd, ByVal vDate_F, ByVa
             xSql = xSql & ",?"
             Call xParameterList.AddNumeric(xKintaiData(CON_K_BUSHO,xIdx), 4, 0) '部署CD:Numeric(4, 0)
             xSql = xSql & ",?"
-            Call xParameterList.AddNumeric(xKintaiData(CON_K_KINMU,xIdx), 1, 0) '勤務区分:Numeric(1, 0)
+            Call xParameterList.AddNumeric(xKintaiData(CON_K_KINMU,xIdx), 2, 0) '勤務区分:Numeric(2, 0)
             xSql = xSql & ",?"
             Call xParameterList.AddVarchar(xKintaiData(CON_K_SHUKKIN,xIdx), 5)  '出勤時間:Varchar(5)
             xSql = xSql & ",?"

@@ -30,6 +30,7 @@ Response.Clear()
 '*              : ・[WE_人員配置F]
 '*              : ・[WE_勤怠F]
 '*  更新履歴    : Rev 14.9.17  No.14_003 勤怠シフト改修 新規作成 by 吉村
+'*              : Rev 20.6.15  No.159 シフト入力で2桁の勤務区分を対応（s-1068） by 吉村み
 '************************************************************************
     Dim apShainCd
     Dim apintSyncType
@@ -435,6 +436,7 @@ Function afInsertWork_ShiftPatternDayData_IsMaster(ByVal vShiftOrder, ByVal vJug
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : 
 '*  更新履歴    : Rev 14.9.17  No.14_003 勤怠シフト改修 新規作成 by 吉村
+'*              : Rev 20.6.15  No.159 シフト入力で2桁の勤務区分を対応（s-1068） by 吉村み
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -526,7 +528,7 @@ Function afInsertWork_ShiftPatternDayData_IsMaster(ByVal vShiftOrder, ByVal vJug
     xSql = xSql & " ELSE ?"
     xSql = xSql & " END AS 勤務区分"
     For xIdx = 0 To 7
-        Call xParameterList.AddNumeric(vJugyoinData(xIdx * 10, 0), 1, 0)    '勤務区分:Numeric(1, 0)
+        Call xParameterList.AddNumeric(vJugyoinData(xIdx * 10, 0), 2, 0)    '勤務区分:Numeric(2, 0)
     Next
     xSql = xSql & ",CASE WHEN [M_祝祭日].[年月日] IS NULL"
     xSql = xSql & " THEN"
@@ -751,6 +753,7 @@ Function afInsertWork_ShiftPatternDayData_ByWorkTime(ByVal vShiftOrder, ByVal vW
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : 
 '*  更新履歴    : Rev 14.9.17  No.14_003 勤怠シフト改修 新規作成 by 吉村
+'*              : Rev 20.6.15  No.159 シフト入力で2桁の勤務区分を対応（s-1068） by 吉村み
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -834,7 +837,7 @@ Function afInsertWork_ShiftPatternDayData_ByWorkTime(ByVal vShiftOrder, ByVal vW
         xSql = xSql & ",CASE WHEN [M_社員].[新店舗開始日] <= [Z_年月日].[年月日] THEN [M_社員].[新部署CD] ELSE [M_社員].[部署CD] END AS 部署CD"
     End If
     xSql = xSql & ",? AS 勤務区分"
-    Call xParameterList.AddNumeric(apWorkKubun, 1, 0)       '勤務区分:Numeric(1, 0)
+    Call xParameterList.AddNumeric(apWorkKubun, 2, 0)       '勤務区分:Numeric(2, 0)
     xSql = xSql & ",? AS 出勤時間"
     Call xParameterList.AddVarchar(vWorkTime_F, 5)          '出勤時間:Varchar(5)
     xSql = xSql & ",? AS 退勤時間"
