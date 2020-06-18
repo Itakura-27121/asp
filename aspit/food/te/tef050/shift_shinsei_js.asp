@@ -7,6 +7,7 @@
 '*  更新履歴　　　: Rev 12.8.17 新規作成 by 神田
 '*				  : Rev 14.10.29 勤怠シフト改善３次対応：期間シフト入力帳票出力機能を追加 by森川
 '*                : Rev 15.9.17  №15_035 店舗ごとに部署作成・時間表記対応 by 藤本
+'*                : Rev 20.6.15  No.159 シフト入力で2桁の勤務区分を対応（s-1068） by 吉村み
 '************************************************************************
 %>
 
@@ -355,9 +356,9 @@ function asShinseiLoadExecute(vTarget, vPhase){
 
 
 	//各種値
-	var jKinmuKbn = $('#idSelShinseiKinmu').val();
+    var jKinmuKbn = $('#idSelShinseiKinmu').val();
 	var jShubetu  = jKinmuKbn.substr(0,1);
-	jKinmuKbn = jKinmuKbn.substr(1,1);
+	jKinmuKbn = jKinmuKbn.substr(1,2);
 	var jShukkin = '';
 	var jTaikin = '';
 	if ( $('#idSelShinseiShukkinHour').val()!='' ){

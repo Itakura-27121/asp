@@ -15,6 +15,7 @@
 '*  更新履歴    : Rev 12.8.17 新規作成 by 神田
 '*              : Rev 15.10.5 №15_035 店舗ごとに部署作成・時間表記対応 INCLUDE修正 by 藤本
 '*              : Rev 15.10.5  include_ajax.aspに修正 by 吉村
+'*              : Rev 20.6.15  No.159 シフト入力で2桁の勤務区分を対応（s-1068） by 吉村み
 '************************************************************************
 %>
 
@@ -91,6 +92,7 @@ Function afGetSelectList_KinmuKubun(vKigyoCode, vShainCode, vSelDate)
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*              : Rev 20.6.15  No.159 シフト入力で2桁の勤務区分を対応（s-1068） by 吉村み
 '************************************************************************
 Dim xSql
 
@@ -99,7 +101,7 @@ Dim xSql
 
 	'データ取得
 	xSql = ""
-	xSql = xSql & " SELECT CONVERT(VARCHAR,VM_勤怠基本勤務区分設定.種別) + CONVERT(VARCHAR,VM_勤怠基本勤務区分設定.区分) AS 区分 "
+	xSql = xSql & " SELECT CONVERT(VARCHAR,VM_勤怠基本勤務区分設定.種別) + RIGHT('00' + CONVERT(VARCHAR,VM_勤怠基本勤務区分設定.区分), 2) AS 区分 "
 	xSql = xSql & "      , VM_勤怠基本勤務区分設定.名称 "
 	xSql = xSql & "      , VM_勤怠基本勤務区分設定.区分 AS 初期値設定用区分 "
 	xSql = xSql & "   FROM VM_勤怠基本勤務区分設定 "
