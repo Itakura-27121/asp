@@ -36,6 +36,7 @@
 '*              : Rev 16.1.13 tb/common → tb/common_old に変更（エラー検知ログ未対応のため）  by 土井
 '*              : Rev 16.4.1  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
 '*              : Rev 18.4.12 【保守対応】必要合計人数・合計シフト人数の色付けがされない不具合を修正（help-2401） by 末永
+'*              : Rev 20.6.15  No.159 シフト入力で2桁の勤務区分を対応（s-1068） by 吉村み
 '************************************************************************
 %>
 
@@ -2499,8 +2500,9 @@ Function afInsertWorkTable_Copy_Jugyoin(vDate, vDate2, vRow)
 '*      　　　: vRow     : 行番号
 '*  戻り値　　: True:処理成功 / False:処理失敗
 '*  備考　　　: 
-'*  更新履歴　: Rev 14.9.22 新規作成 by 内田
-'*  　　　　　: Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*  更新履歴　: Rev 14.9.22  新規作成 by 内田
+'*  　　　　　: Rev 15.8.24  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*            : Rev 20.6.15  No.159 シフト入力で2桁の勤務区分を対応（s-1068） by 吉村み
 '************************************************************************
 Dim xSql
 Dim xCount
@@ -2762,7 +2764,15 @@ On Error Resume Next
                 xSql = xSql & ",'" & vDate & "' AS 年月日 "
                 xSql = xSql & ",店舗CD "
                 xSql = xSql & ",部署CD "
-                xSql = xSql & "," & Right(apstrShiftDataCopyTo(P_CON_IDX_SHINSEIKBN, vRow*2), 1) & " AS 勤務区分 "
+                xSql = xSql & "," 
+                If Len(apstrShiftDataCopyTo(P_CON_IDX_SHINSEIKBN, vRow*2)) < 3 Then
+                    '勤務区分が1桁の場合、IN/OUTの頭文字＋勤務区分（勤務区分がNULLの場合は'0'のみ）となる（例：'(OUTの頭文字→)O2'）
+                    xSql = xSql & Right(apstrShiftDataCopyTo(P_CON_IDX_SHINSEIKBN, vRow*2), 1)
+                Else
+                    '勤務区分が2桁の場合、IN/OUTの頭文字＋勤務区分（例：'(OUTの頭文字→)O10'）
+                    xSql = xSql & Right(apstrShiftDataCopyTo(P_CON_IDX_SHINSEIKBN, vRow*2), 2)
+                End If
+                xSql = xSql & " AS 勤務区分 "
                 xSql = xSql & ",'' AS 出勤時間 "
                 xSql = xSql & ",'' AS 退勤時間 "
                 xSql = xSql & ",0 AS 労働時間 "
@@ -5462,8 +5472,9 @@ Function afInsertWorkTable_Copy(vDate, vDate2)
 '*      　　　: vDate2   : 複写元年月日
 '*  戻り値　　: True:処理成功 / False:処理失敗
 '*  備考　　　: 
-'*  更新履歴　: Rev 14.9.22 新規作成 by 内田
-'*  　　　　　: Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*  更新履歴　: Rev 14.9.22  新規作成 by 内田
+'*  　　　　　: Rev 15.8.24  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*            : Rev 20.6.15  No.159 シフト入力で2桁の勤務区分を対応（s-1068） by 吉村み
 '************************************************************************
 Dim xSql
 Dim xCount
@@ -5754,7 +5765,15 @@ On Error Resume Next
 	                xSql = xSql & ",'" & vDate & "' AS 年月日 "
 	                xSql = xSql & ",店舗CD "
 	                xSql = xSql & ",部署CD "
-	                xSql = xSql & "," & Right(apstrShiftDataCopyTo(P_CON_IDX_SHINSEIKBN, xRow*2), 1) & " AS 勤務区分 "
+                    xSql = xSql & "," 
+                    If Len(apstrShiftDataCopyTo(P_CON_IDX_SHINSEIKBN, xRow*2)) < 3 Then
+                        '勤務区分が1桁の場合、IN/OUTの頭文字＋勤務区分（勤務区分がNULLの場合は'0'のみ）となる（例：'(OUTの頭文字→)O2'）
+                        xSql = xSql & Right(apstrShiftDataCopyTo(P_CON_IDX_SHINSEIKBN, xRow*2), 1)
+                    Else
+                        '勤務区分が2桁の場合、IN/OUTの頭文字＋勤務区分（例：'(OUTの頭文字→)O10'）
+                        xSql = xSql & Right(apstrShiftDataCopyTo(P_CON_IDX_SHINSEIKBN, xRow*2), 2)
+                    End If
+                    xSql = xSql & " AS 勤務区分 "
 	                xSql = xSql & ",'' AS 出勤時間 "
 	                xSql = xSql & ",'' AS 退勤時間 "
 	                xSql = xSql & ",0 AS 労働時間 "
