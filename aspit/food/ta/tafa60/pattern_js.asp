@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴		: Rev 13.7.22  新規作成 by 佐藤
 '*                  : Rev 18.6.20  No.18_019  売上データダウンロード項目追加の件(s-843) by 藤本
 '*	         		: Rev 18.8.1   No.18_034  売上データダウンロード項目追加の件②(s-853) by 松尾み 
+'*                  : Rev 20.6.18  No.119 【売上データダウンロード】FL管理用データの計算式に応援時間と人件費追加させる（s-1051）by 力久
 '************************************************************************
 
 '************************************************************************
@@ -329,20 +330,24 @@ function asjRemoveColumn(vObj) {
 '*	Javascript関数名: asjDeletePatternMeisai
 '*	機能概要		: 解除ボタン押下時の処理
 '*	引数			: vIdx：削除行INDEX
+'*	     			: vMessageFlag：confirm出力ﾌﾗｸﾞ True:出力する False 出力しない
 '*	備考			:
 '*	更新履歴		: Rev 13.7.22  新規作成 by 佐藤
 '************************************************************************
 %>
-function asjDeletePatternMeisai(vIdx) {
-	if (!confirm(MSG_COMF011)) {
-		return;
-	}
+function asjDeletePatternMeisai(vIdx, vMessageFlag) {
+    if (vMessageFlag){
+	    if (!confirm(MSG_COMF011)) {
+		    return;
+	    }
+    }
 	<%'削除フラグを立てる %>
 	$("#hidMeisaiDeleted_" + vIdx).val(1);
 	<%'隠す %>
 	$("#trPatternMeisai_" + vIdx + " select").hide();
 	$("#trPatternMeisai_" + vIdx).hide();
 	$("#hidRemoveCount").val($("#hidRemoveCount").val() - 0 + 1);
+    $("#hidViewColName_" + vIdx).removeClass("ChoicedViewColName");
 }
 <%
 '************************************************************************
@@ -368,13 +373,8 @@ function asjRemoveAllColumn() {
     <%'設定済み項目を除去 %>
     for(i=0; i<=$("#hidPatternDetailListCnt").val()-0-1; i++){
         if($("#hidMeisaiDeleted_" + i).val() == 0){
-            <%'削除フラグを立てる %>
-	        $("#hidMeisaiDeleted_" + i).val(1);
-             <%'隠す %>
-	        $("#trPatternMeisai_" + i + " select").hide();
-	        $("#trPatternMeisai_" + i).hide();
-	        $("#hidRemoveCount").val($("#hidRemoveCount").val() - 0 + 1);
-            $("#hidViewColName_" + i).removeClass("ChoicedViewColName");
+            <%'解除ボタン押下時の処理 %>
+            asjDeletePatternMeisai(i, false);
         }
     }
 
