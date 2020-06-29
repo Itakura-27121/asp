@@ -465,7 +465,7 @@ Dim xIdx2
 			<!-- ‘I‘ğ -->
 			<td class="cell_field cell_button">
 				<img src="<% = G_CON_IMG_BTN_SUB_REMOVE %>" alt="‰ğœ" title="‰ğœ" class="img_button"
-				 onclick="asjDeletePatternMeisai(<% = xIdx %>, true);" />
+				 onclick="asjDeletePatternMeisai_View3(<% = xIdx %>);" />
 				<input type="hidden" name="hidMeisaiDeleted_<% = xIdx %>" id="hidMeisaiDeleted_<% = xIdx %>" value="0" />
 			</td>
 		</tr>

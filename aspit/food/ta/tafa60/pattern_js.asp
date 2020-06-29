@@ -327,15 +327,15 @@ function asjRemoveColumn(vObj) {
 }
 <%
 '************************************************************************
-'*	Javascript関数名: asjDeletePatternMeisai
+'*	Javascript関数名: asjDeletePatternMeisai_View2
 '*	機能概要		: 解除ボタン押下時の処理
 '*	引数			: vIdx：削除行INDEX
 '*	     			: vMessageFlag：confirm出力ﾌﾗｸﾞ True:出力する False 出力しない
-'*	備考			:
+'*	備考			: View3用に同じような関数あり。「asjDeletePatternMeisai_View3」参照
 '*	更新履歴		: Rev 13.7.22  新規作成 by 佐藤
 '************************************************************************
 %>
-function asjDeletePatternMeisai(vIdx, vMessageFlag) {
+function asjDeletePatternMeisai_View2(vIdx, vMessageFlag) {
     if (vMessageFlag){
 	    if (!confirm(MSG_COMF011)) {
 		    return;
@@ -374,7 +374,7 @@ function asjRemoveAllColumn() {
     for(i=0; i<=$("#hidPatternDetailListCnt").val()-0-1; i++){
         if($("#hidMeisaiDeleted_" + i).val() == 0){
             <%'解除ボタン押下時の処理 %>
-            asjDeletePatternMeisai(i, false);
+            asjDeletePatternMeisai_View2(i, false);
         }
     }
 
@@ -454,14 +454,14 @@ function asjUpdate() {
 }
 <%
 '************************************************************************
-'*	Javascript関数名: asjDeletePatternMeisai
+'*	Javascript関数名: asjDeletePatternMeisai_View3
 '*	機能概要		: 解除ボタン押下時の処理
 '*	引数			: vIdx：削除行INDEX
-'*	備考			:
+'*	備考			: View2用に同じような関数あり。「asjDeletePatternMeisai_View2」参照
 '*	更新履歴		: Rev 13.7.22  新規作成 by 佐藤
 '************************************************************************
 %>
-function asjDeletePatternMeisai(vIdx) {
+function asjDeletePatternMeisai_View3(vIdx) {
 	if (!confirm(MSG_COMF011)) {
 		return;
 	}
