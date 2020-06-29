@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴		: Rev 13.7.22  新規作成 by 佐藤
 '*                  : Rev 18.6.20  No.18_019  売上データダウンロード項目追加の件(s-843) by 藤本
 '*                  : Rev 18.8.2   No.18_034 売上データダウンロード項目追加の件②(s-853) by 松尾み
+'*                  : Rev 20.6.18  No.119 【売上データダウンロード】FL管理用データの計算式に応援時間と人件費追加させる（s-1051）by 力久
 '************************************************************************
 
 Sub asCreatePatternHtml_3()
@@ -464,7 +465,7 @@ Dim xIdx2
 			<!-- 選択 -->
 			<td class="cell_field cell_button">
 				<img src="<% = G_CON_IMG_BTN_SUB_REMOVE %>" alt="解除" title="解除" class="img_button"
-				 onclick="asjDeletePatternMeisai(<% = xIdx %>);" />
+				 onclick="asjDeletePatternMeisai_View3(<% = xIdx %>);" />
 				<input type="hidden" name="hidMeisaiDeleted_<% = xIdx %>" id="hidMeisaiDeleted_<% = xIdx %>" value="0" />
 			</td>
 		</tr>

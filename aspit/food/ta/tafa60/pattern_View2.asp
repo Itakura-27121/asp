@@ -182,7 +182,7 @@ Dim xIdx
 					<% = xDetailViewColName %>
 				</td>
 				<td class="cell_field cell_button">
-					<img src="<% = G_CON_IMG_BTN_SUB_REMOVE %>" alt="‰ğœ" title="‰ğœ" class="img_button" onclick="asjDeletePatternMeisai(<% = xIdx %>, true);" />
+					<img src="<% = G_CON_IMG_BTN_SUB_REMOVE %>" alt="‰ğœ" title="‰ğœ" class="img_button" onclick="asjDeletePatternMeisai_View2(<% = xIdx %>, true);" />
 					<input type="hidden" name="hidColCd_<% = xIdx %>" id="hidColCd_<% = xIdx %>" value="<% = xDetailColCd %>" />
 					<input type="hidden" name="txtHeadColName_<% = xIdx %>" id="txtHeadColName_<% = xIdx %>" value="<% = xDetailHeadColName %>" />
 					<input type="hidden" class="ChoicedViewColName" name="hidViewColName_<% = xIdx %>" id="hidViewColName_<% = xIdx %>" value="<% = xDetailViewColName %>" />
