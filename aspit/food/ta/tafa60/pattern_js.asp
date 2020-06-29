@@ -454,6 +454,26 @@ function asjUpdate() {
 }
 <%
 '************************************************************************
+'*	Javascript関数名: asjDeletePatternMeisai
+'*	機能概要		: 解除ボタン押下時の処理
+'*	引数			: vIdx：削除行INDEX
+'*	備考			:
+'*	更新履歴		: Rev 13.7.22  新規作成 by 佐藤
+'************************************************************************
+%>
+function asjDeletePatternMeisai(vIdx) {
+	if (!confirm(MSG_COMF011)) {
+		return;
+	}
+	<%'削除フラグを立てる %>
+	$("#hidMeisaiDeleted_" + vIdx).val(1);
+	<%'隠す %>
+	$("#trPatternMeisai_" + vIdx + " select").hide();
+	$("#trPatternMeisai_" + vIdx).hide();
+	$("#hidRemoveCount").val($("#hidRemoveCount").val() - 0 + 1);
+}
+<%
+'************************************************************************
 '*	Javascript関数名: asjBackToChoice
 '*	機能概要		: 戻るボタン押下時の処理
 '*	引数			: なし
