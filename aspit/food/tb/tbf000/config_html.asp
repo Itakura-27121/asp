@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴	: Rev 12.9.4 新規作成　by 高木
 '*              : Rev 18.7.20  No.18_014 勤怠応援エラー表示フラグ削除 by 松尾み
 '*              : Rev 18.07.05 No.17_001 勤怠大改修PJ_1次（s-682） by 吉村み
+'*              : Rev 20.7.8   No.171 労働時間警告使用フラグ新勤怠2018時正常化対応 (help-5756) by tamura
 '************************************************************************
 %>
 
@@ -22,6 +23,7 @@ Sub asConfigHtml()
 '*  更新履歴	: Rev 12.9.4 新規作成 by 高木
 '*              : Rev 18.7.20  No.18_014 勤怠応援エラー表示フラグ削除 by 松尾み
 '*              : Rev 18.07.05 No.17_001 勤怠大改修PJ_1次（s-682） by 吉村み
+'*              : Rev 20.7.8   No.171 労働時間警告使用フラグ新勤怠2018時正常化対応 (help-5756) by tamura
 '************************************************************************
 Dim xIdx
 Dim xIdx2
@@ -184,8 +186,8 @@ Dim xIdx2
 	<input type="hidden" name="hidImageName1"			value="<%= Split(apstrConfig_ImgKOError, ".")(0) %>">
 	<input type="hidden" name="hidImageName2"			value="<%= Split(apstrConfig_ImgWarning, ".")(0) %>">
 	<%If CStr(aplngKintaiUseKubun) = P_CON_KINTAI_USE_KUBUN_AFTER_2018 Then%>
-        <%'勤怠使用区分：勤怠2018移行済みの場合、[M_環境設定_勤怠_基本設定].[労働時間警告使用ﾌﾗｸﾞ]は0(使用しない)で固定とする%>
-        <input type="hidden" name="rdoUsedWarning" value ="0">
+        <%'勤怠使用区分：勤怠2018移行済みの場合、[M_環境設定_勤怠_基本設定].[労働時間警告使用ﾌﾗｸﾞ]は取得したものをそのままとする%>
+        <input type="hidden" name="rdoUsedWarning" value ="<%=apstrConfig_WarningFlg%>">
     <%End If%>
 </form>
 <%
