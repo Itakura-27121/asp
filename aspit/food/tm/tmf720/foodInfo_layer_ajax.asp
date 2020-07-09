@@ -32,6 +32,7 @@
 '*  備考        : 
 '*  更新履歴    : Rev 14.2.17  No.12_012 国分(受発注) 新規作成 by 吉村
 '*              : Rev 17.1.10  No.16_073 国分直送システム利用部署追加対応 by 江崎
+'*              : Rev 20.7.9   No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '************************************************************************
 	'■変数宣言
 	Dim apintSearchMode				'検索モード
@@ -272,6 +273,7 @@ Function afGetMasterData()
 '*  備考        : 
 '*  更新履歴    : Rev 14.2.17  No.12_012 国分(受発注) 新規作成 by 吉村
 '*              : Rev 17.1.10  No.16_073 国分直送システム利用部署追加対応 by 江崎
+'*              : Rev 20.7.9   No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -341,8 +343,11 @@ Function afGetMasterData()
     End If
 
 	xSql = xSql & " WHERE [UM_K商品マスタ基本属性部].[仕入先CD] = ?"
-	xSql = xSql & " AND [UM_K商品マスタ基本属性部].[国分商品コード] = ?"
 	Call xParameterList.AddNumeric(aplngShiiresakiCode, 8, 0)		'仕入先CD, numeric(8, 0)
+	xSql = xSql & " AND [UM_K商品マスタ基本属性部].[グループコード] = (SELECT グループコード FROM [UM_K会計単位マスタ] WITH(NOLOCK) WHERE [仕入先CD] = ? AND [会計単位] = ?)"
+	Call xParameterList.AddNumeric(aplngShiiresakiCode, 8, 0)		'仕入先CD, numeric(8, 0)
+	Call xParameterList.AddVarchar(apstrKaikeiTani, 2)			    '会計単位, varchar(2)
+	xSql = xSql & " AND [UM_K商品マスタ基本属性部].[国分商品コード] = ?"
 	Call xParameterList.AddVarchar(apstrShokuzaiCode, 7)			'国分商品コード, varchar(7)
 
     '2017/01/27 [注意]
