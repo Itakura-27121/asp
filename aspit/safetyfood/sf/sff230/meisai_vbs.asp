@@ -1,4 +1,4 @@
-<!-- Rev13.10.31 meisai_vbs.asp -->
+<!-- Rev20.7.10 meisai_vbs.asp -->
 <%
 Response.Charset = "Shift_JIS"
 	
@@ -75,6 +75,7 @@ Function afInitialize_Meisai()
 '*  戻り値　　: True:成功 False:失敗
 '*  備考　　　:
 '*  更新履歴　: Rev12.11.6 新規作成 by 神田
+'*            : Rev 20.7.10  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '************************************************************************
 	Dim xSql
 	Dim xKeySql
@@ -123,15 +124,29 @@ On Error Resume Next
 		xSql = xSql & "     , 0 AS 選択フラグ"
 		xSql = xSql & "     , MIN(WUR_K_見積検索結果.表示順) AS 表示順"
 		xSql = xSql & "  FROM WUR_K_見積検索結果 WITH(NOLOCK) "
+		
+		xSql = xSql & "  LEFT JOIN"
+		xSql = xSql & "       UR_K見積書HF WITH(NOLOCK) "
+		xSql = xSql & "    ON UR_K見積書HF.仕入先CD   = " & Session("wk_ComCD")
+		xSql = xSql & "   AND UR_K見積書HF.見積書番号 = WUR_K_見積検索結果.見積書番号"
+		
 		xSql = xSql & " INNER JOIN"
 		xSql = xSql & "       UR_K見積書MF WITH(NOLOCK) "
-		xSql = xSql & "    ON UR_K見積書MF.仕入先CD         = " & Session("wk_ComCd")
-		xSql = xSql & "   AND WUR_K_見積検索結果.見積書番号 = UR_K見積書MF.見積書番号"
-		xSql = xSql & "   AND WUR_K_見積検索結果.行番号     = UR_K見積書MF.行番号"
+		xSql = xSql & "    ON UR_K見積書MF.仕入先CD   = " & Session("wk_ComCd")
+		xSql = xSql & "   AND UR_K見積書MF.見積書番号 = WUR_K_見積検索結果.見積書番号"
+		xSql = xSql & "   AND UR_K見積書MF.行番号     = WUR_K_見積検索結果.行番号"
+		
+		xSql = xSql & "  LEFT JOIN"
+		xSql = xSql & "       UM_K会計単位マスタ WITH(NOLOCK) "
+		xSql = xSql & "    ON UM_K会計単位マスタ.仕入先CD = " & Session("wk_ComCD")
+		xSql = xSql & "   AND UM_K会計単位マスタ.会計単位 = UR_K見積書HF.会計単位"
+		
 		xSql = xSql & " INNER JOIN "
 		xSql = xSql & "       M_DFS_U商品情報_検索 WITH(NOLOCK) "
-		xSql = xSql & "    ON UR_K見積書MF.国分商品コード = M_DFS_U商品情報_検索.自社商品コード"
+		xSql = xSql & "    ON M_DFS_U商品情報_検索.グループコード = UM_K会計単位マスタ.グループコード"
+		xSql = xSql & "   AND M_DFS_U商品情報_検索.自社商品コード = UR_K見積書MF.国分商品コード"
 		xSql = xSql & "   AND ISNULL(UR_K見積書MF.国分商品コード,'') <> ''"
+		
 		xSql = xSql & " WHERE WUR_K_見積検索結果.SESSIONID = '" & Session.SessionID & "'"
 		xSql = xSql & "   AND WUR_K_見積検索結果.作成日時  = '" & agstrDefault_WorkDateTime & "'"
 		xSql = xSql & "   AND WUR_K_見積検索結果.行番号    <> 0"
@@ -363,43 +378,59 @@ On Error Resume Next
 			xSql = xSql &         xKeySql
 			xSql = xSql & "     , ISNULL(M_DFS_U商品情報_検索.JIコード, '') AS JIコード"
 			xSql = xSql & "  FROM WUR_K_見積検索結果 WITH(NOLOCK) "
+			
 			xSql = xSql & "  LEFT JOIN"
 			xSql = xSql & "       UR_K見積書HF WITH(NOLOCK) "
 			xSql = xSql & "    ON UR_K見積書HF.仕入先CD         = " & Session("wk_ComCd")
 			xSql = xSql & "   AND WUR_K_見積検索結果.見積書番号 = UR_K見積書HF.見積書番号"
+			
 			xSql = xSql & "  LEFT JOIN"
 			xSql = xSql & "       UR_K見積書MF WITH(NOLOCK) "
 			xSql = xSql & "    ON UR_K見積書HF.仕入先CD   = UR_K見積書MF.仕入先CD"
 			xSql = xSql & "   AND UR_K見積書HF.見積書番号 = UR_K見積書MF.見積書番号"
 			xSql = xSql & "   AND WUR_K_見積検索結果.行番号 = UR_K見積書MF.行番号"
-			xSql = xSql & "   LEFT JOIN"
-			xSql = xSql & "        UM_Kユーザーマスタ WITH(NOLOCK) "
-			xSql = xSql & "     ON UR_K見積書HF.仕入先CD     = UM_Kユーザーマスタ.仕入先CD"
-			xSql = xSql & "    AND UR_K見積書HF.見積ユーザID = UM_Kユーザーマスタ.ユーザーID"
+			
+			xSql = xSql & "  LEFT JOIN"
+			xSql = xSql & "       UM_Kユーザーマスタ WITH(NOLOCK) "
+			xSql = xSql & "    ON UR_K見積書HF.仕入先CD     = UM_Kユーザーマスタ.仕入先CD"
+			xSql = xSql & "   AND UR_K見積書HF.見積ユーザID = UM_Kユーザーマスタ.ユーザーID"
+			
+			xSql = xSql & "  LEFT JOIN"
+			xSql = xSql & "       UM_K会計単位マスタ WITH(NOLOCK) "
+			xSql = xSql & "    ON UM_K会計単位マスタ.仕入先CD = " & Session("wk_ComCD")
+			xSql = xSql & "   AND UM_K会計単位マスタ.会計単位 = UR_K見積書HF.会計単位"
+			
 			xSql = xSql & "  LEFT JOIN "
 			xSql = xSql & "       M_DFS_U商品情報_検索 WITH(NOLOCK) "
-			xSql = xSql & "    ON UR_K見積書MF.国分商品コード = M_DFS_U商品情報_検索.自社商品コード"
+			xSql = xSql & "    ON M_DFS_U商品情報_検索.グループコード = UM_K会計単位マスタ.グループコード"
+			xSql = xSql & "   AND M_DFS_U商品情報_検索.自社商品コード = UR_K見積書MF.国分商品コード"
 			xSql = xSql & "   AND ISNULL(UR_K見積書MF.国分商品コード,'') <> ''"
+			
 			xSql = xSql & "  LEFT JOIN "
 			xSql = xSql & "       UM_K商品マスタ基本属性部 WITH(NOLOCK) "
-			xSql = xSql & "    ON UR_K見積書MF.仕入先CD       = UM_K商品マスタ基本属性部.仕入先CD"
-			xSql = xSql & "   AND UR_K見積書MF.国分商品コード = UM_K商品マスタ基本属性部.国分商品コード"
+			xSql = xSql & "    ON UM_K商品マスタ基本属性部.仕入先CD       = UR_K見積書MF.仕入先CD"
+			xSql = xSql & "   AND UM_K商品マスタ基本属性部.グループコード = UM_K会計単位マスタ.グループコード"
+			xSql = xSql & "   AND UM_K商品マスタ基本属性部.国分商品コード = UR_K見積書MF.国分商品コード"
 			xSql = xSql & "   AND ISNULL(UR_K見積書MF.国分商品コード,'') <> ''"
+			
 			xSql = xSql & "  LEFT JOIN "
 			xSql = xSql & "       UM_Kメーカーマスタ WITH(NOLOCK) "
 			xSql = xSql & "    ON UM_K商品マスタ基本属性部.仕入先CD       = UM_Kメーカーマスタ.仕入先CD"
 			xSql = xSql & "   AND UM_K商品マスタ基本属性部.メーカーコード = UM_Kメーカーマスタ.メーカーコード"
 			xSql = xSql & "   AND ISNULL(UR_K見積書MF.国分商品コード,'') <> ''"
+			
 			xSql = xSql & "  LEFT JOIN"
 			xSql = xSql & "       UM_K得意先マスタ WITH(NOLOCK) "
 			xSql = xSql & "    ON UR_K見積書HF.仕入先CD     = UM_K得意先マスタ.仕入先CD"
 			xSql = xSql & "   AND UR_K見積書HF.会計単位     = UM_K得意先マスタ.会計単位"
 			xSql = xSql & "   AND UR_K見積書HF.得意先コード = UM_K得意先マスタ.得意先コード"
+			
 			xSql = xSql & "  LEFT JOIN"
 			xSql = xSql & "       UM_K量販店マスタ WITH(NOLOCK) "
 			xSql = xSql & "    ON UR_K見積書HF.仕入先CD     = UM_K量販店マスタ.仕入先CD"
 			xSql = xSql & "   AND UR_K見積書HF.会計単位     = UM_K量販店マスタ.会計単位"
 			xSql = xSql & "   AND UR_K見積書HF.得意先コード = UM_K量販店マスタ.量販店コード"
+			
 			xSql = xSql & "  LEFT JOIN"
 			xSql = xSql & "       UM_K業態マスタ WITH(NOLOCK) "
 			xSql = xSql & "    ON UM_K得意先マスタ.仕入先CD        = UM_K業態マスタ.仕入先CD"
@@ -408,12 +439,14 @@ On Error Resume Next
 			xSql = xSql & "            AND"
 			xSql = xSql & "            REPLACE(UR_K見積書HF.単価基準日,'/','') < UM_K得意先マスタ.[新 適用開始日] THEN UM_K得意先マスタ.[旧 業態コード]"
 			xSql = xSql & "       END = UM_K業態マスタ.業態コード"
+			
 			xSql = xSql & "  LEFT JOIN"
 			xSql = xSql & "       MNT_DFS画像PATH WITH(NOLOCK) "
 			xSql = xSql & "    ON MNT_DFS画像PATH.仕入先CD = " & Session("wk_ComCd")
 			xSql = xSql & "   AND CASE WHEN UM_K商品マスタ基本属性部.仕入先CD IS NULL THEN ISNULL(M_DFS_U商品情報_検索.JIコード, '')"
 			xSql = xSql & "            ELSE ISNULL(UM_K商品マスタ基本属性部.JIコード,'') "
 			xSql = xSql & "        END = MNT_DFS画像PATH.JIコード "
+			
 			xSql = xSql & "  LEFT JOIN"
 			xSql = xSql & "       ( SELECT SESSIONID"
 			xSql = xSql & "              , 作成日時"
@@ -428,6 +461,7 @@ On Error Resume Next
 			xSql = xSql & "    ON WUR_K_見積検索結果.SESSIONID = WK_件数.SESSIONID"
 			xSql = xSql & "   AND WUR_K_見積検索結果.作成日時  = WK_件数.作成日時"
 			xSql = xSql & "   AND WUR_K_見積検索結果.表示番号  = WK_件数.表示番号"
+			
 			xSql = xSql & " WHERE WUR_K_見積検索結果.SESSIONID = '" & Session.SessionID & "'"
 			xSql = xSql & "   AND WUR_K_見積検索結果.作成日時  = '" & agstrDefault_WorkDateTime & "'"
 			xSql = xSql & "   AND WUR_K_見積検索結果.行番号    <> 0 "
@@ -463,6 +497,7 @@ On Error Resume Next
 			xSql = xSql & "            ELSE ISNULL(UM_K商品マスタ基本属性部.商品名漢字,'')"
 			xSql = xSql & "       END AS 商品名称"
 			xSql = xSql & "  FROM WUR_K_見積検索結果 WITH(NOLOCK) "
+			
 			xSql = xSql & " INNER JOIN"
 			xSql = xSql & "       (SELECT SESSIONID"
 			xSql = xSql & "             , 作成日時"
@@ -477,15 +512,30 @@ On Error Resume Next
 			xSql = xSql & "    ON WUR_K_見積検索結果.SESSIONID = WK_検索結果.SESSIONID"
 			xSql = xSql & "   AND WUR_K_見積検索結果.作成日時  = WK_検索結果.作成日時"
 			xSql = xSql & "   AND WUR_K_見積検索結果.表示順    = WK_検索結果.表示順"
+			
+			xSql = xSql & "  LEFT JOIN"
+			xSql = xSql & "       UR_K見積書HF WITH(NOLOCK) "
+			xSql = xSql & "    ON UR_K見積書HF.仕入先CD   = " & Session("wk_ComCD")
+			xSql = xSql & "   AND UR_K見積書HF.見積書番号 = WUR_K_見積検索結果.見積書番号"
+			
 			xSql = xSql & "  LEFT JOIN"
 			xSql = xSql & "       UR_K見積書MF WITH(NOLOCK) "
-			xSql = xSql & "    ON WUR_K_見積検索結果.見積書番号 = UR_K見積書MF.見積書番号"
-			xSql = xSql & "   AND WUR_K_見積検索結果.行番号     = UR_K見積書MF.行番号"
+			xSql = xSql & "    ON UR_K見積書MF.仕入先CD   = " & Session("wk_ComCD")
+			xSql = xSql & "   AND UR_K見積書MF.見積書番号 = WUR_K_見積検索結果.見積書番号"
+			xSql = xSql & "   AND UR_K見積書MF.行番号     = WUR_K_見積検索結果.行番号"
+			
+			xSql = xSql & "  LEFT JOIN"
+			xSql = xSql & "       UM_K会計単位マスタ WITH(NOLOCK) "
+			xSql = xSql & "    ON UM_K会計単位マスタ.仕入先CD = " & Session("wk_ComCD")
+			xSql = xSql & "   AND UM_K会計単位マスタ.会計単位 = UR_K見積書HF.会計単位"
+			
 			xSql = xSql & "  LEFT JOIN "
 			xSql = xSql & "       UM_K商品マスタ基本属性部 WITH(NOLOCK) "
-			xSql = xSql & "    ON UR_K見積書MF.仕入先CD       = UM_K商品マスタ基本属性部.仕入先CD"
-			xSql = xSql & "   AND UR_K見積書MF.国分商品コード = UM_K商品マスタ基本属性部.国分商品コード"
+			xSql = xSql & "    ON UM_K商品マスタ基本属性部.仕入先CD       = UR_K見積書MF.仕入先CD"
+			xSql = xSql & "   AND UM_K商品マスタ基本属性部.グループコード = UM_K会計単位マスタ.グループコード"
+			xSql = xSql & "   AND UM_K商品マスタ基本属性部.国分商品コード = UR_K見積書MF.国分商品コード"
 			xSql = xSql & "   AND ISNULL(UR_K見積書MF.国分商品コード,'') <> ''"
+			
 			xSql = xSql & " WHERE WUR_K_見積検索結果.行番号 <> 0"
 	End Select
 	xSql = xSql & "   AND WUR_K_見積検索結果.SESSIONID = '" & Session.SessionID & "'"
