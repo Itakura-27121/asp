@@ -20,6 +20,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 14.7.24  商品情報データ存在チェック時に会計単位による絞り込みを実施 by 鈴木
 '*              : Rev 17.1.10  No.16_073 国分直送システム利用部署追加対応 by 江崎
 '*              : Rev 17.3.8   No.16_073 国分直送システム利用部署追加対応 検索条件「仕入先名」入力後検索実行するとエラーとなる障害対応 by 江崎
+'*              : Rev 20.7.9   No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '************************************************************************
 	'■変数宣言
 	Dim apintSearchMode				'検索モード
@@ -530,6 +531,7 @@ Function afUpdateWork_ExistShohin()
 '*  更新履歴    : Rev 14.2.17  No.12_012 国分(受発注) 新規作成 by 吉村
 '*              : Rev 14.7.24  商品情報データ存在チェック時に会計単位による絞り込みを実施 by 鈴木
 '*              : Rev 17.1.10  No.16_073 国分直送システム利用部署追加対応 by 江崎
+'*              : Rev 20.7.9   No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -587,15 +589,22 @@ Function afUpdateWork_ExistShohin()
     End If
 
 	xSql = xSql & "          FROM [WTM_業者食材]"
+	
 	xSql = xSql & "         INNER JOIN" & LINK_SERVER_PREFIX_2ND & "[UM_K商品マスタ会計単位別属性部] AS 商品マスタ会計単位別属性部"
 	xSql = xSql & "            ON 商品マスタ会計単位別属性部.[国分商品コード] = [WTM_業者食材].[仕入先食材CD]"
 	xSql = xSql & "           AND 商品マスタ会計単位別属性部.[仕入先CD]       = ?"
 	Call xParameterList.AddNumeric(aplngShiiresakiCode, 8, 0)	'仕入先CD, Numeric(8, 0)
 	xSql = xSql & "           AND 商品マスタ会計単位別属性部.[会計単位]       = ?"
 	Call xParameterList.AddVarchar(apstrKaikeiTani, 2)	        '会計単位, varchar(2)
+	
+	xSql = xSql & "         INNER JOIN" & LINK_SERVER_PREFIX_2ND & "[UM_K会計単位マスタ] AS 会計単位マスタ"
+	xSql = xSql & "            ON 会計単位マスタ.[仕入先CD] = 商品マスタ会計単位別属性部.[仕入先CD]"
+	xSql = xSql & "           AND 会計単位マスタ.[会計単位] = 商品マスタ会計単位別属性部.[会計単位]"
+	
 	xSql = xSql & "         INNER JOIN" & LINK_SERVER_PREFIX_2ND & "[UM_K商品マスタ基本属性部] AS 商品マスタ基本属性部"
-	xSql = xSql & "            ON 商品マスタ会計単位別属性部.[仕入先CD] = 商品マスタ基本属性部.[仕入先CD]"
-	xSql = xSql & "           AND 商品マスタ会計単位別属性部.[国分商品コード] = 商品マスタ基本属性部.[国分商品コード]"
+	xSql = xSql & "            ON 商品マスタ基本属性部.[仕入先CD]       = 商品マスタ会計単位別属性部.[仕入先CD]"
+	xSql = xSql & "           AND 商品マスタ基本属性部.[グループコード] = 会計単位マスタ.[グループコード]"
+	xSql = xSql & "           AND 商品マスタ基本属性部.[国分商品コード] = 商品マスタ会計単位別属性部.[国分商品コード]"
 
     If aplngHacchuShiireStringKbn = P_CON_HACCHU_SIIRE_KUBUN_SIIRESAKI Then
 	    xSql = xSql & "         INNER JOIN" & LINK_SERVER_PREFIX_2ND & "[UM_K商品マスタ仕入先別属性部] AS 商品マスタ仕入先属性部"
