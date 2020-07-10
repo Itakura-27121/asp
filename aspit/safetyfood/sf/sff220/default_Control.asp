@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 12.10.26 No.12_008 国分(見積作成支援) 新規作成 by 吉村
 '*              : Rev 13.9.17  No.13_017 国分(商品検索改修) 国分グループ外ユーザ対応 by 吉村
+'*              : Rev 20.7.10  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '************************************************************************
 
 Function afCheckEditable(ByVal vstrEstimateNo, ByRef rValue)
@@ -463,6 +464,7 @@ Function afGetShohinInfoData(ByVal vstrShiiresakiCd, ByVal vstrKaikeiTani, ByVal
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 12.10.26 No.12_008 国分(見積作成支援) 新規作成 by 吉村
+'*              : Rev 20.7.10  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '************************************************************************
 	
 	afGetShohinInfoData = False
@@ -518,6 +520,7 @@ Function afGetShohinInfoData(ByVal vstrShiiresakiCd, ByVal vstrKaikeiTani, ByVal
 	xStr = xStr & " AND  旧仕入先.[会計単位] = [UM_K商品マスタ仕入先別属性部].[会計単位]"
 	xStr = xStr & " AND 旧仕入先.[仕入先コード] = [UM_K商品マスタ仕入先別属性部].[旧_仕入先コード]"
 	xStr = xStr & " WHERE [UM_K商品マスタ基本属性部].[仕入先CD] = " & vstrShiiresakiCd
+	xStr = xStr & " AND [UM_K商品マスタ基本属性部].[グループコード] = (SELECT グループコード FROM UM_K会計単位マスタ WHERE 仕入先CD = " & vstrShiiresakiCd & " AND 会計単位 = '" & vstrKaikeiTani & "')"
 	xStr = xStr & " AND [UM_K商品マスタ基本属性部].[国分商品コード] = '" & vstrKKShohinCd & "'"
 	xStr = xStr & " AND EXISTS"
 	xStr = xStr & "(SELECT * FROM [UM_K商品マスタ会計単位別属性部]"
@@ -544,15 +547,17 @@ Function afGetShohinInfoData(ByVal vstrShiiresakiCd, ByVal vstrKaikeiTani, ByVal
 	
 End Function
 
-Function afIsExistsShohinKihon(ByVal vstrShiiresakiCd, ByVal vstrKKShohinCd)
+Function afIsExistsShohinKihon(ByVal vstrShiiresakiCd, ByVal vstrKaikeiTani, ByVal vstrKKShohinCd)
 '************************************************************************
 '*  関数名      : Function afIsExistsShohinKihon
 '*  機能概要    : UM_K商品マスタ基本属性部のKK商品コード存在チェック
 '*  引数        : ByVal vstrShiiresakiCd    :仕入先CD(IN)
+'*              : ByVal vstrKaikeiTani      :会計単位(IN)
 '*              : ByVal vstrKKShohinCd      :KK商品コード(IN)
 '*  戻り値      : True:存在する、False:存在しない
 '*  備考        :
 '*  更新履歴    : Rev 12.10.26 No.12_008 国分(見積作成支援) 新規作成 by 吉村
+'*              : Rev 20.7.10  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '************************************************************************
 Dim xValue
 	
@@ -563,6 +568,7 @@ Dim xValue
 	xStr = xStr & " CASE WHEN EXISTS"
 	xStr = xStr & "(SELECT * FROM [UM_K商品マスタ基本属性部]"
 	xStr = xStr & " WHERE [UM_K商品マスタ基本属性部].[仕入先CD] = " & vstrShiiresakiCd
+	xStr = xStr & " AND [UM_K商品マスタ基本属性部].[グループコード] = (SELECT グループコード FROM UM_K会計単位マスタ WHERE 仕入先CD = " & vstrShiiresakiCd & " AND 会計単位 = '" & vstrKaikeiTani & "')"
 	xStr = xStr & " AND [UM_K商品マスタ基本属性部].[国分商品コード] = '" & vstrKKShohinCd & "'"
 	xStr = xStr & ")"
 	xStr = xStr & " THEN 1"
@@ -919,6 +925,7 @@ Function afInsertWorkMeisai_ByShohinWork(ByVal vstrWkCreateDate)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 12.10.26 No.12_008 国分(見積作成支援) 新規作成 by 吉村
+'*              : Rev 20.7.10  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '************************************************************************
 Dim xDateYYYYMMDD
 Dim xRecCnt
@@ -938,7 +945,6 @@ On Error Resume Next
 	xStr = xStr & ",[見積書番号]"
 	xStr = xStr & ",[行番号]"
 	xStr = xStr & ",[国分商品コード]"
-	'xStr = xStr & ",[見積先商品コード]"
 	xStr = xStr & ",[ＪＡＮコード]"
 	xStr = xStr & ",[商品名称]"
 	xStr = xStr & ",[規格]"
@@ -947,7 +953,6 @@ On Error Resume Next
 	xStr = xStr & ",[温度帯]"
 	xStr = xStr & ",[賞味期間]"
 	xStr = xStr & ",[賞味期間単位]"
-	'xStr = xStr & ",[配送ロット数]"
 	xStr = xStr & ",[配送ロット数単位]"
 	xStr = xStr & ",[PBNBサイン]"
 	xStr = xStr & ",[配送形態]"
@@ -956,36 +961,17 @@ On Error Resume Next
 	xStr = xStr & ",[仕入先コード]"
 	xStr = xStr & ",[仕入先表示名称]"
 	xStr = xStr & ",[生販単価]"
-	'xStr = xStr & ",[納価]"
 	xStr = xStr & ",[仕入割戻区分]"
-	'xStr = xStr & ",[仕入割戻]"
 	xStr = xStr & ",[売上割戻区分]"
-	'xStr = xStr & ",[売上割戻]"
 	xStr = xStr & ",[仕入条件１区分]"
-	'xStr = xStr & ",[仕入条件１]"
 	xStr = xStr & ",[約定条件１区分]"
-	'xStr = xStr & ",[約定条件１]"
 	xStr = xStr & ",[仕入条件２区分]"
-	'xStr = xStr & ",[仕入条件２]"
 	xStr = xStr & ",[約定条件２区分]"
-	'xStr = xStr & ",[約定条件２]"
 	xStr = xStr & ",[役務収益区分]"
-	'xStr = xStr & ",[役務収益]"
 	xStr = xStr & ",[物流費区分]"
-	'xStr = xStr & ",[物流費]"
-	'xStr = xStr & ",[備考]"
-	'xStr = xStr & ",[キーワード]"
-	'xStr = xStr & ",[初回入庫日]"
-	'xStr = xStr & ",[初回在庫数]"
-	'xStr = xStr & ",[在庫先]"
-	'xStr = xStr & ",[出庫単位]"
 	xStr = xStr & ",[返品可否]"
-	'xStr = xStr & ",[返品可否コメント]"
 	xStr = xStr & ",[規格書取得有無]"
-	'xStr = xStr & ",[規格書取得有無コメント]"
 	xStr = xStr & ",[採用情報]"
-	'xStr = xStr & ",[採用情報コメント]"
-	'xStr = xStr & ",[採用日付]"
 	xStr = xStr & ",[表示行番号]"
 	xStr = xStr & ")"
 	xStr = xStr & " "
@@ -996,7 +982,6 @@ On Error Resume Next
 	xStr = xStr & ",'" & P_CON_NEW & "' AS [見積書番号]"
 	xStr = xStr & ",商品検索結果情報.通番 AS [行番号]"
 	xStr = xStr & ",商品検索結果情報.[国分商品コード]"
-	'xStr = xStr & ",[見積先商品コード]"
 	xStr = xStr & ",商品検索結果情報.ＪＡＮコード AS [ＪＡＮコード]"
 	xStr = xStr & ",商品検索結果情報.商品名称 AS [商品名称]"
 	xStr = xStr & ",商品検索結果情報.規格 AS [規格]"
@@ -1005,7 +990,6 @@ On Error Resume Next
 	xStr = xStr & ",0 AS [温度帯]"
 	xStr = xStr & ",CASE WHEN ISNULL(商品検索結果情報.賞味期間, 0) = 0 AND ISNULL(商品検索結果情報.賞味期間単位, 0) = 0 THEN NULL ELSE 商品検索結果情報.賞味期間 END AS [賞味期間]"
 	xStr = xStr & ",ISNULL(商品検索結果情報.賞味期間単位, 0) AS [賞味期間単位]"
-	'xStr = xStr & ",[配送ロット数]"
 	xStr = xStr & ",0 AS [配送ロット数単位]"
 	xStr = xStr & ",0 AS [PBNBサイン]"
 	xStr = xStr & ",0 AS [配送形態]"
@@ -1014,36 +998,17 @@ On Error Resume Next
 	xStr = xStr & ",商品検索結果情報.仕入先コード AS [仕入先コード]"
 	xStr = xStr & ",商品検索結果情報.仕入先表示名称 AS [仕入先表示名称]"
 	xStr = xStr & ",商品検索結果情報.生販単価 AS [生販単価]"
-	'xStr = xStr & ",[納価]"
 	xStr = xStr & ",1 AS [仕入割戻区分]"
-	'xStr = xStr & ",[仕入割戻]"
 	xStr = xStr & ",1 AS [売上割戻区分]"
-	'xStr = xStr & ",[売上割戻]"
 	xStr = xStr & ",1 AS [仕入条件１区分]"
-	'xStr = xStr & ",[仕入条件１]"
 	xStr = xStr & ",1 AS [約定条件１区分]"
-	'xStr = xStr & ",[約定条件１]"
 	xStr = xStr & ",1 AS [仕入条件２区分]"
-	'xStr = xStr & ",[仕入条件２]"
 	xStr = xStr & ",1 AS [約定条件２区分]"
-	'xStr = xStr & ",[約定条件２]"
 	xStr = xStr & ",1 AS [役務収益区分]"
-	'xStr = xStr & ",[役務収益]"
 	xStr = xStr & ",1 AS [物流費区分]"
-	'xStr = xStr & ",[物流費]"
-	'xStr = xStr & ",[備考]"
-	'xStr = xStr & ",[キーワード]"
-	'xStr = xStr & ",[初回入庫日]"
-	'xStr = xStr & ",[初回在庫数]"
-	'xStr = xStr & ",[在庫先]"
-	'xStr = xStr & ",[出庫単位]"
 	xStr = xStr & ",0 AS [返品可否]"
-	'xStr = xStr & ",[返品可否コメント]"
 	xStr = xStr & ",0 AS [規格書取得有無]"
-	'xStr = xStr & ",[規格書取得有無コメント]"
 	xStr = xStr & ",0 AS [採用情報]"
-	'xStr = xStr & ",[採用情報コメント]"
-	'xStr = xStr & ",[採用日付]"
 	xStr = xStr & ",商品検索結果情報.通番 AS [表示行番号]"
 	xStr = xStr & " FROM"
 	xStr = xStr & "(SELECT"
@@ -1125,13 +1090,17 @@ On Error Resume Next
 	xStr = xStr & " LEFT JOIN [UM_Kユーザーマスタ]"
 	xStr = xStr & " ON [UM_Kユーザーマスタ].[仕入先CD] = " & apstrShiiresakiCd
 	xStr = xStr & " AND [UM_Kユーザーマスタ].[ユーザーID] = '" & apstrSSOLogonID & "'"
+	xStr = xStr & " LEFT JOIN [UM_K会計単位マスタ]"
+	xStr = xStr & " ON [UM_K会計単位マスタ].[仕入先CD] = " & apstrShiiresakiCd
+	xStr = xStr & " AND [UM_K会計単位マスタ].[会計単位] = ISNULL([WM_DFS検索結果].[会計単位],[UM_Kユーザーマスタ].[会計単位])"
 	xStr = xStr & " LEFT JOIN [UM_K商品マスタ基本属性部]"
 	xStr = xStr & " ON [UM_K商品マスタ基本属性部].[仕入先CD] = " & apstrShiiresakiCd
+	xStr = xStr & " AND [UM_K商品マスタ基本属性部].[グループコード] = [UM_K会計単位マスタ].[グループコード]"
 	xStr = xStr & " AND [UM_K商品マスタ基本属性部].[JIコード] = [WM_DFS検索結果].[JIコード]"
 	xStr = xStr & " LEFT JOIN [UM_K商品マスタ仕入先別属性部]"
 	xStr = xStr & " ON [UM_K商品マスタ仕入先別属性部].[仕入先CD] = " & apstrShiiresakiCd
 	xStr = xStr & " AND [UM_K商品マスタ仕入先別属性部].[JIコード] = [WM_DFS検索結果].[JIコード]"
-	xStr = xStr & " AND [UM_K商品マスタ仕入先別属性部].[会計単位] = ISNULL([WM_DFS検索結果].[会計単位],[UM_Kユーザーマスタ].[会計単位])"
+	xStr = xStr & " AND [UM_K商品マスタ仕入先別属性部].[会計単位] = [UM_K会計単位マスタ].[会計単位]"
 	xStr = xStr & " LEFT JOIN [UM_Kメーカーマスタ]"
 	xStr = xStr & " ON [UM_Kメーカーマスタ].[仕入先CD] = " & apstrShiiresakiCd
 	xStr = xStr & " AND [UM_Kメーカーマスタ].[メーカーコード] = [UM_K商品マスタ基本属性部].[メーカーコード]"
@@ -1724,6 +1693,7 @@ Function afGetWorkMeisaiData(ByVal vstrSessionId, ByVal vstrCreateDate, ByVal vs
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 12.10.26 No.12_008 国分(見積作成支援) 新規作成 by 吉村
+'*              : Rev 20.7.10  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '************************************************************************
 Dim xCol
 	
@@ -1812,8 +1782,12 @@ Dim xCol
 	xStr = xStr & " AND [WUR_K見積書HF].[作成日時] = [WUR_K見積書MF].[作成日時]"
 	xStr = xStr & " AND [WUR_K見積書HF].[仕入先CD] = [WUR_K見積書MF].[仕入先CD]"
 	xStr = xStr & " AND [WUR_K見積書HF].[見積書番号] = [WUR_K見積書MF].[見積書番号]"
+	xStr = xStr & " LEFT JOIN [UM_K会計単位マスタ]"
+	xStr = xStr & " ON [UM_K会計単位マスタ].[仕入先CD] = [WUR_K見積書MF].[仕入先CD]"
+	xStr = xStr & " AND [UM_K会計単位マスタ].[会計単位] = [WUR_K見積書HF].[会計単位]"
 	xStr = xStr & " LEFT JOIN [UM_K商品マスタ基本属性部]"
 	xStr = xStr & " ON [UM_K商品マスタ基本属性部].[仕入先CD] = [WUR_K見積書MF].[仕入先CD]"
+	xStr = xStr & " AND [UM_K商品マスタ基本属性部].[グループコード] = [UM_K会計単位マスタ].[グループコード]"
 	xStr = xStr & " AND [UM_K商品マスタ基本属性部].[国分商品コード] = [WUR_K見積書MF].[国分商品コード]"
 	xStr = xStr & " LEFT JOIN [UM_Kメーカーマスタ]"
 	xStr = xStr & " ON [UM_Kメーカーマスタ].[仕入先CD] = [WUR_K見積書MF].[仕入先CD]"

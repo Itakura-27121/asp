@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 共通SQLを作成
 '*  備考        : 
 '*  更新履歴    : Rev 12.11.6 新規作成 by 神田
+'*              : Rev 20.7.10  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '************************************************************************
 %>
 
@@ -31,6 +32,7 @@ Function afCreateSql_InsertWorkTable(ByVal vSessionID, ByVal vWorkDateTime, ByVa
 '*  備考　　　　: 検索実行時とダウンロード出力時に使用する
 '*  　　　　　　:※sff230/jyoken/include.asp をIncludeしていること！
 '*  更新履歴　　: Rev12.11.6 新規作成 by 神田
+'*              : Rev 20.7.10  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '************************************************************************
 Dim xSql
 Dim xSqlFrom
@@ -70,13 +72,21 @@ Dim xSqlCommon
 	'********** FROM 句 **********
 	xSqlFrom = ""
 	xSqlFrom = xSqlFrom & "  FROM UR_K見積書HF AS TBL_検索対象_H WITH(NOLOCK) "
+	
 	xSqlFrom = xSqlFrom & "  LEFT JOIN "
 	xSqlFrom = xSqlFrom & "       UR_K見積書MF AS TBL_検索対象_M WITH(NOLOCK) "
 	xSqlFrom = xSqlFrom & "    ON TBL_検索対象_H.仕入先CD   = TBL_検索対象_M.仕入先CD"
 	xSqlFrom = xSqlFrom & "   AND TBL_検索対象_H.見積書番号 = TBL_検索対象_M.見積書番号"
+	
+	xSqlFrom = xSqlFrom & "  LEFT JOIN"
+	xSqlFrom = xSqlFrom & "       UM_K会計単位マスタ WITH(NOLOCK) "
+	xSqlFrom = xSqlFrom & "    ON UM_K会計単位マスタ.仕入先CD = TBL_検索対象_H.仕入先CD"
+	xSqlFrom = xSqlFrom & "   AND UM_K会計単位マスタ.会計単位 = TBL_検索対象_H.会計単位"
+	
 	xSqlFrom = xSqlFrom & "  LEFT JOIN "
 	xSqlFrom = xSqlFrom & "       M_DFS_U商品情報_検索 AS TBL_検索対象_S WITH(NOLOCK) "
-	xSqlFrom = xSqlFrom & "    ON TBL_検索対象_M.国分商品コード = TBL_検索対象_S.自社商品コード"
+	xSqlFrom = xSqlFrom & "    ON TBL_検索対象_S.グループコード = UM_K会計単位マスタ.グループコード"
+	xSqlFrom = xSqlFrom & "   AND TBL_検索対象_S.自社商品コード = TBL_検索対象_M.国分商品コード"
 	xSqlFrom = xSqlFrom & "   AND ISNULL(TBL_検索対象_M.国分商品コード,'') <> ''"
 	'SQLを結合
 	xSql = xSql & xSqlFrom
