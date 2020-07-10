@@ -19,6 +19,7 @@
 '*	備考			:
 '*  更新履歴		: Rev 12.10.26 No.12_008 国分(見積作成支援) 新規作成 by 吉村
 '*              : Rev 17.10.5  No.17_050 セッションチェックを cfSessionCheck_sf() に置き換え by 松尾
+'*              : Rev 20.7.10  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '************************************************************************
 '■変数宣言
 Dim apstrKKShohinCd			'KK商品コード
@@ -67,6 +68,7 @@ Function afLoadShohinInfoData()
 '*	備考			:
 '*  更新履歴		: Rev 12.10.26 No.12_008 国分(見積作成支援) 新規作成 by 吉村
 '*              : Rev 17.10.5  No.17_050 セッションチェックを cfSessionCheck_sf() に置き換え by 松尾
+'*              : Rev 20.7.10  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '************************************************************************
 Dim objBASP
 Dim xstrShiiresakiCd		'仕入先CD
@@ -120,7 +122,7 @@ Dim xstrKijunDate
 		Exit Function
 	End If
 	If apShohinInfoDataCnt = 0 Then
-		If afIsExistsShohinKihon(xstrShiiresakiCd, apstrKKShohinCd) Then
+		If afIsExistsShohinKihon(xstrShiiresakiCd, xstrKaikeiTani, apstrKKShohinCd) Then
 			apstrDetail = "入力されたＫＫ商品コードは当該会計単位での取り扱いがありません"
 		Else
 			apstrDetail = "入力されたＫＫ商品コードのマスタ情報は存在しません"
