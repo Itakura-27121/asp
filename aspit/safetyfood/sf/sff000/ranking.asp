@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*	機能概要		: ランキング表示画面
 '*	備考			: 
 '*	更新履歴		: Rev 11.6.17  新規作成 by 吉村
+'*                  : Rev 20.7.10  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '************************************************************************
 
 
@@ -89,36 +90,47 @@ Function afGetKikanData(ByRef rListTbl(), ByRef rListCnt)
 	
 End Function
 
-Function afGetKaikeiTani(ByRef rValue)
+Function afGetKaikeiTani()
 '************************************************************************
 '*	関数名			: Function afGetKaikeiTani
 '*	機能概要		: ログインユーザの会計単位取得処理
-'*	引数			: ByRef rValue：会計単位(OUT)
+'*	引数			: 無し
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 11.6.17  新規作成 by 吉村
+'*                  : Rev 20.7.10  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '************************************************************************
+	Dim xListCnt
+	Dim xListTbl()
 	
 	afGetKaikeiTani = False
 	
 	'SQL文
-	xStr = "SELECT"
-	xStr = xStr & " 会計単位"
-	xStr = xStr & " FROM UM_Kユーザーマスタ"
-	xStr = xStr & " WHERE 仕入先CD = " & Session("wk_ComCD")
-	xStr = xStr & " AND ユーザーID = '" & Session("SSOLogonID") & "'"
+	xStr = ""
+	xStr = xStr & "SELECT UM_Kユーザーマスタ.会計単位"
+	xStr = xStr & "     , UM_K会計単位マスタ.グループコード"
+	xStr = xStr & "  FROM UM_Kユーザーマスタ WITH(NOLOCK)"
+	xStr = xStr & "  LEFT JOIN"
+	xStr = xStr & "       UM_K会計単位マスタ WITH(NOLOCK)"
+	xStr = xStr & "    ON UM_K会計単位マスタ.仕入先CD = UM_Kユーザーマスタ.仕入先CD"
+	xStr = xStr & "   AND UM_K会計単位マスタ.会計単位 = UM_Kユーザーマスタ.会計単位"
+	xStr = xStr & " WHERE UM_Kユーザーマスタ.仕入先CD = " & Session("wk_ComCD")
+	xStr = xStr & "   AND UM_Kユーザーマスタ.ユーザーID = '" & Session("SSOLogonID") & "'"
 	asOutputDebugModeSqlLogTxt("afGetKaikeiTani(ranking.asp)")
 	
-	Select Case cfGetSearchData(xStr, rValue, False)
+	Select Case cfMkArraySearchData(xStr, xListCnt, xListTbl, False)
 	Case SQL_NG
 		apstrMessage = MSG_ERR001
 		apstrDetail = "afGetKaikeiTani(ranking.asp):" & err.Description & "【SQL】" & xStr
 		Call csOutputLogTxt(err.number, apstrDetail, "Error", P_CON_LOG_NAME)
 		Exit Function
 	Case SQL_DATA_NONE
-		rValue = ""
+		apKaikeiTani = ""
+		apGroupCode = ""
 	Case Else
 		'SQL_SUCCESS
+		apKaikeiTani = CStr(xListTbl(0, 0))
+		apGroupCode = CStr(xListTbl(1, 0))
 	End Select
 	
 	afGetKaikeiTani = True
@@ -132,6 +144,7 @@ Sub asMake_RankingHtml()
 '*	引数			: なし
 '*	備考			:
 '*	更新履歴		: Rev 11.6.17  新規作成 by 吉村
+'*                  : Rev 20.7.10  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '************************************************************************
 Const CON_IMG_CROWN = "images/Crown.gif"
 Const CON_IMG_BINOCLE = "images/Binocle.gif"
@@ -173,9 +186,9 @@ Dim xIdx2
 			For xIdx = LBound(apKikanTbl, 2) To UBound(apKikanTbl, 2)
 				For xIdx2 = 0 To 1
 					If xIdx2 = 0 Then
-						xFile = apKikanTbl(0, xIdx) & "_" + xKey & "_AccessRank_" & xIdx2 & ".html"
+						xFile = apKikanTbl(0, xIdx) & "_" + xKey & "_AccessRank_" & xIdx2 & "_" & apGroupCode & ".html"
 					Else
-						xFile = apKikanTbl(0, xIdx) & "_000000000_AccessRank_" & xIdx2 & ".html"
+						xFile = apKikanTbl(0, xIdx) & "_000000000_AccessRank_" & xIdx2 & "_" & apGroupCode & ".html"
 					End If
 					xDivId = "AccessRank_" & apKikanTbl(0, xIdx) & "_" & xIdx2
 					%>

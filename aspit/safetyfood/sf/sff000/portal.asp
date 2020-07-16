@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 17.10.5 -->
+<!-- Rev 20.7.10 -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -23,7 +23,8 @@ Response.Charset = "Shift_JIS"
 '*	機能概要		: 食の安心情報ポータル：開始画面
 '*	備考			:
 '*	更新履歴		: Rev 11.6.17  新規作成 by 吉村
-'*              : Rev 17.10.5  No.17_050 セッションチェックを cfSessionCheck_sf() に置き換え by 松尾
+'*                  : Rev 17.10.5  No.17_050 セッションチェックを cfSessionCheck_sf() に置き換え by 松尾
+'*                  : Rev 20.7.10  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '************************************************************************
 'モジュール定数
 Const P_CON_PROCID				= "SFF000"
@@ -57,6 +58,7 @@ Dim apRankingFlg			'ｱｸｾｽﾗﾝｷﾝｸﾞ選択ﾌﾗｸﾞ
 Dim apKikanTbl()			'集計期間データ
 Dim apKikanCnt				'集計期間データ件数
 Dim apKaikeiTani			'会計単位
+Dim apGroupCode				'グループコード
 
 Dim apConfigTbl()			'環境設定データ
 Dim apTargetTbl()			'遷移先リストデータ
@@ -116,7 +118,8 @@ Sub asMain()
 '*	引数			: 無し
 '*	備考			:
 '*	更新履歴		: Rev 11.6.17  新規作成 by 吉村
-'*              : Rev 17.10.5  No.17_050 セッションチェックを cfSessionCheck_sf() に置き換え by 松尾
+'*                  : Rev 17.10.5  No.17_050 セッションチェックを cfSessionCheck_sf() に置き換え by 松尾
+'*                  : Rev 20.7.10  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '************************************************************************
 	
 	'セッションの値設定
@@ -253,7 +256,7 @@ Sub asMain()
 			Call csOutputLogTxt(err.number, "asMain(portal.asp):cfConnectDatabaseSecond" & err.Description, "Error", P_CON_LOG_NAME)
 			Exit Sub
 		End If
-		If Not(afGetKaikeiTani(apKaikeiTani)) Then
+		If Not(afGetKaikeiTani()) Then
 			Call cfCloseDatabase
 			Exit Sub
 		End If
