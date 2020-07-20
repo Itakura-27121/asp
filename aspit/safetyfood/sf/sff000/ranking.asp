@@ -188,7 +188,8 @@ Dim xIdx2
 					If xIdx2 = 0 Then
 						xFile = apKikanTbl(0, xIdx) & "_" + xKey & "_AccessRank_" & xIdx2 & "_" & apGroupCode & ".html"
 					Else
-						xFile = apKikanTbl(0, xIdx) & "_000000000_AccessRank_" & xIdx2 & "_" & apGroupCode & ".html"
+						'全卸はグループコード毎に分割されない
+						xFile = apKikanTbl(0, xIdx) & "_000000000_AccessRank_" & xIdx2 & ".html"
 					End If
 					xDivId = "AccessRank_" & apKikanTbl(0, xIdx) & "_" & xIdx2
 					%>
