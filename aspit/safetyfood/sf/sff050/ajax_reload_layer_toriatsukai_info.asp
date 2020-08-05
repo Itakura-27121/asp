@@ -15,9 +15,10 @@
 '*  機能概要	: 取扱情報の再読込み
 '*  備考		:
 '*  更新履歴	: Rev 11.7.24 新規作成 by 鈴木
-'*          : Rev 13.8.8  国分ｸﾞﾙｰﾌﾟ外表示対応 by tamura
-'*          : Rev 17.10.5  No.17_050 セッションチェックを cfSessionCheck_sf() に置き換え by 松尾
-'*          : Rev 19.1.7  No.18_050 国分様商品情報検索機能改修(s-892) by 松尾み
+'*              : Rev 13.8.8  国分ｸﾞﾙｰﾌﾟ外表示対応 by tamura
+'*              : Rev 17.10.5  No.17_050 セッションチェックを cfSessionCheck_sf() に置き換え by 松尾
+'*              : Rev 19.1.7  No.18_050 国分様商品情報検索機能改修(s-892) by 松尾み
+'*              : Rev 20.7.31  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '************************************************************************
 	Dim xIdx
 	Dim xSql
@@ -79,8 +80,9 @@ On Error Resume Next
 	xSql = xSql & "  FROM WM_DFS検索結果"
 	xSql = xSql & " INNER JOIN"
 	xSql = xSql & "       UM_K商品マスタ基本属性部"
-	xSql = xSql & "    ON WM_DFS検索結果.JIコード = UM_K商品マスタ基本属性部.JIコード"
-	xSql = xSql & "   AND UM_K商品マスタ基本属性部.仕入先CD = " & xstrShiiresakiCode
+	xSql = xSql & "    ON UM_K商品マスタ基本属性部.仕入先CD = " & xstrShiiresakiCode
+	xSql = xSql & "   AND UM_K商品マスタ基本属性部.グループコード = WM_DFS検索結果.グループコード"
+	xSql = xSql & "   AND UM_K商品マスタ基本属性部.JIコード = WM_DFS検索結果.JIコード"
 	xSql = xSql & " WHERE WM_DFS検索結果.SESSIONID = '" & xstrSessionId & "'"
 	xSql = xSql & "   AND WM_DFS検索結果.作成日時  = '" & xstrWorkDateTime & "'"
 	xSql = xSql & "   AND WM_DFS検索結果.表示順    =  " & xstrSeqNo

@@ -1,4 +1,4 @@
-<!-- Rev 17.8.31 sql_controler.asp -->
+<!-- Rev 20.7.31 sql_controler.asp -->
 <%
 '************************************************************************
 '*  ファイル名  : sql_controler.asp
@@ -8,6 +8,7 @@
 '*              : Rev 16.9.26  No.16_037 国分商品検索画面改修 表示順に「指定コード順(該当無し表示)」追加 by 末永
 '*              : Rev 17.6.8   【保守対応】アクセスランキング順でのDL時に発生するエラーを修正 by 末永
 '*              : Rev 17.8.31  【保守対応】ランキングの表示順を修正 by 鈴木
+'*              : Rev 20.7.31  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '************************************************************************
 Response.Charset = "Shift_JIS"
 
@@ -48,11 +49,22 @@ Class SqlControler
 	'*              : ByVal vstrWorkDateTime : 作成日時(IN)
 	'*              : ByVal vlngShiiresakiCd : 仕入先CD(IN)
 	'*              : ByVal vstrKaikeiTanni  : 会計単位(IN)
-    '*              : ByVal vIdx             : Insert回数Index値(IN)
+	'*              : ByVal vstrGroupCd      : グループコード(IN)
+	'*              : ByVal vIdx             : Insert回数Index値(IN)
 	'*  備考        : ajax_execute_search_display.aspのSQLを組み換え移植
 	'************************************************************************
-	Public Sub MakeSql(ByVal vintMeisaiKubun, ByVal vstrOrderTarget, ByVal vstrOrderKubun, ByVal vstrSearchTarget, _
-					   ByVal vstrSessionId, ByVal vstrWorkDateTime, ByVal vlngShiiresakiCd, ByVal vstrKaikeiTanni, ByVal vIdx)
+	Public Sub MakeSql( _
+				  ByVal vintMeisaiKubun _
+				, ByVal vstrOrderTarget _
+				, ByVal vstrOrderKubun _
+				, ByVal vstrSearchTarget _
+				, ByVal vstrSessionId _
+				, ByVal vstrWorkDateTime _
+				, ByVal vlngShiiresakiCd _
+				, ByVal vstrKaikeiTanni _
+				, ByVal vstrGroupCd _
+				, ByVal vIdx _
+				)
 		Dim xAscDesc
 		If vstrOrderKubun = "1" Then
 			xAscDesc = "ASC"
@@ -60,13 +72,13 @@ Class SqlControler
 			xAscDesc = "DESC"
 		End If
 		If m_SqlControlInfo.Enable_ForDisplay() Then
-			Call MakeSql_Insert_ForDisplay(vintMeisaiKubun, vstrSearchTarget, vstrSessionId, vstrWorkDateTime, vlngShiiresakiCd, vstrKaikeiTanni, vIdx)
-			Call MakeSql_SelectCount_ForDisplay(vintMeisaiKubun, vstrSearchTarget, vstrSessionId, vstrWorkDateTime, vlngShiiresakiCd, vstrKaikeiTanni)
-			Call MakeSql_Common_ForDisplay1(vintMeisaiKubun, vstrSearchTarget, vstrSessionId, vstrWorkDateTime, vlngShiiresakiCd, vstrKaikeiTanni)
+			Call MakeSql_Insert_ForDisplay(vintMeisaiKubun, vstrSearchTarget, vstrSessionId, vstrWorkDateTime, vlngShiiresakiCd, vstrKaikeiTanni, vstrGroupCd, vIdx)
+			Call MakeSql_SelectCount_ForDisplay(vintMeisaiKubun, vstrSearchTarget, vstrSessionId, vstrWorkDateTime, vlngShiiresakiCd, vstrKaikeiTanni, vstrGroupCd)
+			Call MakeSql_Common_ForDisplay1(vintMeisaiKubun, vstrSearchTarget, vstrSessionId, vstrWorkDateTime, vlngShiiresakiCd, vstrKaikeiTanni, vstrGroupCd)
 		End If
 		
 		If m_SqlControlInfo.Enable_ForDownload() Then
-			Call MakeSql_Insert_ForDownload(vintMeisaiKubun, vstrSearchTarget, vstrSessionId, vstrWorkDateTime, vlngShiiresakiCd, vstrKaikeiTanni, vIdx)
+			Call MakeSql_Insert_ForDownload(vintMeisaiKubun, vstrSearchTarget, vstrSessionId, vstrWorkDateTime, vlngShiiresakiCd, vstrKaikeiTanni, vstrGroupCd, vIdx)
 		End If
 		
 		'（共通部）画面入力された検索条件を元にWHERE句を作成する
@@ -77,12 +89,12 @@ Class SqlControler
 		End If
 		
 		If m_SqlControlInfo.Enable_ForDisplay() Then
-			Call MakeSql_Common_ForDisplay2(vintMeisaiKubun, vstrSearchTarget, vstrSessionId, vstrWorkDateTime, vlngShiiresakiCd, vstrKaikeiTanni)
-			Call MakeSql_UpdateOrder_ForDisplay(vintMeisaiKubun, vstrOrderTarget, xAscDesc, vstrSessionId, vstrWorkDateTime, vlngShiiresakiCd, vstrKaikeiTanni)
+			Call MakeSql_Common_ForDisplay2(vintMeisaiKubun, vstrSearchTarget, vstrSessionId, vstrWorkDateTime, vlngShiiresakiCd, vstrKaikeiTanni, vstrGroupCd)
+			Call MakeSql_UpdateOrder_ForDisplay(vintMeisaiKubun, vstrOrderTarget, xAscDesc, vstrSessionId, vstrWorkDateTime, vlngShiiresakiCd, vstrKaikeiTanni, vstrGroupCd)
 		End If
 		
 		If m_SqlControlInfo.Enable_ForDownload() Then
-			Call MakeSql_UpdateOrder_ForDownload(vintMeisaiKubun, vstrOrderTarget, xAscDesc, vstrSessionId, vstrWorkDateTime, vlngShiiresakiCd, vstrKaikeiTanni)
+			Call MakeSql_UpdateOrder_ForDownload(vintMeisaiKubun, vstrOrderTarget, xAscDesc, vstrSessionId, vstrWorkDateTime, vlngShiiresakiCd, vstrKaikeiTanni, vstrGroupCd)
 		End If
 	End Sub
 	
@@ -95,11 +107,20 @@ Class SqlControler
 	'*              : ByVal vstrWorkDateTime : 作成日時(IN)
 	'*              : ByVal vlngShiiresakiCd : 仕入先CD(IN)
 	'*              : ByVal vstrKaikeiTanni  : 会計単位(IN)
-    '*              : ByVal vIdx             : Insert回数Index値(IN)
+	'*              : ByVal vstrGroupCd      : グループコード(IN)
+	'*              : ByVal vIdx             : Insert回数Index値(IN)
 	'*  備考        : ajax_execute_search_display.aspのSQLを組み換え移植
 	'************************************************************************
 	Private Sub MakeSql_Insert_ForDisplay( _
-				ByVal vintMeisaiKubun, ByVal vstrSearchTarget, ByVal vstrSessionId, ByVal vstrWorkDateTime, ByVal vlngShiiresakiCd, ByVal vstrKaikeiTanni, ByVal vIdx)
+				  ByVal vintMeisaiKubun _
+				, ByVal vstrSearchTarget _
+				, ByVal vstrSessionId _
+				, ByVal vstrWorkDateTime _
+				, ByVal vlngShiiresakiCd _
+				, ByVal vstrKaikeiTanni _
+				, ByVal vstrGroupCd _
+				, ByVal vIdx _
+				)
 		Dim xSql
 		On Error Resume Next
 		
@@ -109,16 +130,18 @@ Class SqlControler
 		xSql = xSql & "( SESSIONID"
 		xSql = xSql & ", 作成日時"
 		xSql = xSql & ", JIコード"
-        xSql = xSql & ", 自社商品コード"
-        xSql = xSql & ", JANコード"
-        xSql = xSql & ", メーカー商品コード"
+		xSql = xSql & ", 自社商品コード"
+		xSql = xSql & ", JANコード"
+		xSql = xSql & ", メーカー商品コード"
 		xSql = xSql & ", JANメーカーコード"
 		xSql = xSql & ", メーカーコード"
 		xSql = xSql & ", カテゴリーコード_大"
 		xSql = xSql & ", カテゴリーコード_中"
 		xSql = xSql & ", カテゴリーコード_小"
+		xSql = xSql & ", 会計単位"
+		xSql = xSql & ", グループコード"
 		xSql = xSql & ", 件数"
-        xSql = xSql & ", 検索条件_コード指定"
+		xSql = xSql & ", 検索条件_コード指定"
 		xSql = xSql & ") "
 		xSql = xSql & "SELECT TOP " & (P_CON_MAX_MEISAI_COUNT + 1) '← 表示可能最大件数+1のみ登録処理を行う(件数が多い場合の高速化のため)
 		Select Case vintMeisaiKubun
@@ -126,35 +149,43 @@ Class SqlControler
 				xSql = xSql & "  ?"
 				xSql = xSql & ", ?"
 				xSql = xSql & ", TBL_検索対象.JIコード"
-                xSql = xSql & ", IsNull(UM_K商品マスタ基本属性部.国分商品コード, '') AS 自社商品コード"
-                xSql = xSql & ", IsNull(UM_K商品マスタ基本属性部.JANコード, M_DFS商品情報_基本.共通商品コード) AS 共通商品コード"
-                xSql = xSql & ", TBL_検索対象.メーカープライベートコード"
+				xSql = xSql & ", IsNull(UM_K商品マスタ基本属性部.国分商品コード, '') AS 自社商品コード"
+				xSql = xSql & ", IsNull(UM_K商品マスタ基本属性部.JANコード, M_DFS商品情報_基本.共通商品コード) AS 共通商品コード"
+				xSql = xSql & ", TBL_検索対象.メーカープライベートコード"
 				xSql = xSql & ", TBL_検索対象.JANメーカーコード"
 				xSql = xSql & ", TBL_検索対象.メーカーコード"
 				xSql = xSql & ", TBL_検索対象.[カテゴリーコード_大]"
 				xSql = xSql & ", TBL_検索対象.[カテゴリーコード_中]"
 				xSql = xSql & ", TBL_検索対象.[カテゴリーコード_小]"
+				xSql = xSql & ", ?"
+				xSql = xSql & ", ?"
 				xSql = xSql & ", 0"
-                xSql = xSql & ", ?"
+				xSql = xSql & ", ?"
 				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrSessionId, 20)		'SESSIONID:Varchar(20)
 				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrWorkDateTime, 19)	'作成日時:Varchar(19)
-                Call m_SqlControlInfo.AddNumeric(True, False, False, False, False, vIdx, 1, 0)	'検索条件_コード指定:Numeric(1,0)
+				Call m_SqlControlInfo.AddVarchar(True, True, False, False, False, vstrKaikeiTanni, 2)		'会計単位:Varchar(2)
+				Call m_SqlControlInfo.AddVarchar(True, True, False, False, False, vstrGroupCd, 3)			'グループコード:Varchar(3)
+				Call m_SqlControlInfo.AddNumeric(True, False, False, False, False, vIdx, 1, 0)				'検索条件_コード指定:Numeric(1,0)
 			Case P_CON_MEISAI_KUBUN_MAKER
 				xSql = xSql & "  ?"
 				xSql = xSql & ", ?"
 				xSql = xSql & ", ''"
-                xSql = xSql & ", ''"
-                xSql = xSql & ", ''"
-                xSql = xSql & ", ''"
+				xSql = xSql & ", ''"
+				xSql = xSql & ", ''"
+				xSql = xSql & ", ''"
 				xSql = xSql & ", TBL_検索対象.JANメーカーコード"
 				xSql = xSql & ", ''"
 				xSql = xSql & ", ''"
 				xSql = xSql & ", ''"
 				xSql = xSql & ", ''"
+				xSql = xSql & ", ?"
+				xSql = xSql & ", ?"
 				xSql = xSql & ", COUNT(JIコード)"
-                xSql = xSql & ", 0"
+				xSql = xSql & ", 0"
 				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrSessionId, 20)		'SESSIONID:Varchar(20)
 				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrWorkDateTime, 19)	'作成日時:Varchar(19)
+				Call m_SqlControlInfo.AddVarchar(True, True, False, False, False, vstrKaikeiTanni, 2)		'会計単位:Varchar(2)
+				Call m_SqlControlInfo.AddVarchar(True, True, False, False, False, vstrGroupCd, 3)			'グループコード:Varchar(3)
 			Case P_CON_MEISAI_KUBUN_MAKER_KOKUBU
 				xSql = xSql & "  ?"
 				xSql = xSql & ", ?"
@@ -167,15 +198,19 @@ Class SqlControler
 				xSql = xSql & ", ''"
 				xSql = xSql & ", ''"
 				xSql = xSql & ", ''"
+				xSql = xSql & ", ?"
+				xSql = xSql & ", ?"
 				xSql = xSql & ", COUNT(JIコード)"
-                xSql = xSql & ", 0"
+				xSql = xSql & ", 0"
 				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrSessionId, 20)		'SESSIONID:Varchar(20)
 				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrWorkDateTime, 19)	'作成日時:Varchar(19)
+				Call m_SqlControlInfo.AddVarchar(True, True, False, False, False, vstrKaikeiTanni, 2)		'会計単位:Varchar(2)
+				Call m_SqlControlInfo.AddVarchar(True, True, False, False, False, vstrGroupCd, 3)			'グループコード:Varchar(3)
 			Case P_CON_MEISAI_KUBUN_CATEGORY
 				xSql = xSql & "  ?"
 				xSql = xSql & ", ?"
-                xSql = xSql & ", ''"
-                xSql = xSql & ", ''"
+				xSql = xSql & ", ''"
+				xSql = xSql & ", ''"
 				xSql = xSql & ", ''"
 				xSql = xSql & ", ''"
 				xSql = xSql & ", ''"
@@ -183,31 +218,46 @@ Class SqlControler
 				xSql = xSql & ", TBL_検索対象.[カテゴリーコード_大]"
 				xSql = xSql & ", TBL_検索対象.[カテゴリーコード_中]"
 				xSql = xSql & ", TBL_検索対象.[カテゴリーコード_小]"
+				xSql = xSql & ", ?"
+				xSql = xSql & ", ?"
 				xSql = xSql & ", COUNT(JIコード)"
-                xSql = xSql & ", 0"
+				xSql = xSql & ", 0"
 				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrSessionId, 20)		'SESSIONID:Varchar(20)
 				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrWorkDateTime, 19)	'作成日時:Varchar(19)
+				Call m_SqlControlInfo.AddVarchar(True, True, False, False, False, vstrKaikeiTanni, 2)		'会計単位:Varchar(2)
+				Call m_SqlControlInfo.AddVarchar(True, True, False, False, False, vstrGroupCd, 3)			'グループコード:Varchar(3)
 		End Select
+		
 		If SESSION("PROCID") = P_CON_PGID Then
 			xSql = xSql & " FROM M_DFS商品情報_検索 TBL_検索対象 WITH(NOLOCK)"
 		Else
 			xSql = xSql & " FROM M_DFS_U商品情報_検索 TBL_検索対象 WITH(NOLOCK)"
 		End If
-        If vintMeisaiKubun = P_CON_MEISAI_KUBUN_SHOHIN Then
-            '国分情報のJOIN(優先度-高)
-		    xSql = xSql & "  LEFT JOIN"
-		    xSql = xSql & "       UM_K商品マスタ基本属性部 WITH(NOLOCK)"
-		    xSql = xSql & "    ON TBL_検索対象.JIコード = UM_K商品マスタ基本属性部.JIコード"
-		    xSql = xSql & "   AND UM_K商品マスタ基本属性部.仕入先CD = ?"
-            Call m_SqlControlInfo.AddNumeric(True, False, False, False, False, Session("wk_ComCd"), 8, 0)	'仕入先CD:Numeric(8, 0)
-		    'JII情報のJOIN(優先度-低)
-		    xSql = xSql & "  LEFT JOIN"
-		    xSql = xSql & "       M_DFS商品情報_基本 WITH(NOLOCK)"
-		    xSql = xSql & "    ON TBL_検索対象.JIコード = M_DFS商品情報_基本.JIコード"
-        End If
+		If vintMeisaiKubun = P_CON_MEISAI_KUBUN_SHOHIN Then
+			'国分情報のJOIN(優先度-高)
+			xSql = xSql & "  LEFT JOIN"
+			xSql = xSql & "       UM_K商品マスタ基本属性部 WITH(NOLOCK)"
+			xSql = xSql & "    ON UM_K商品マスタ基本属性部.仕入先CD = ?"
+			xSql = xSql & "   AND UM_K商品マスタ基本属性部.グループコード = ?"
+			xSql = xSql & "   AND UM_K商品マスタ基本属性部.JIコード = TBL_検索対象.JIコード"
+			Call m_SqlControlInfo.AddNumeric(True, False, False, False, False, Session("wk_ComCd"), 8, 0)	'仕入先CD:Numeric(8, 0)
+			Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrGroupCd, 3)				'グループコード:Varchar(3)
+			'JII情報のJOIN(優先度-低)
+			xSql = xSql & "  LEFT JOIN"
+			xSql = xSql & "       M_DFS商品情報_基本 WITH(NOLOCK)"
+			xSql = xSql & "    ON TBL_検索対象.JIコード = M_DFS商品情報_基本.JIコード"
+		End If
+		
+		If SESSION("PROCID") = P_CON_PGID Then
+			xSql = xSql & " WHERE "
+		Else
+			xSql = xSql & " WHERE TBL_検索対象.グループコード = ?"
+			Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrGroupCd, 3)		'グループコード:Varchar(3)
+			xSql = xSql & "   AND "
+		End If
 		Select Case vintMeisaiKubun
 			Case P_CON_MEISAI_KUBUN_SHOHIN
-				xSql = xSql & " WHERE NOT EXISTS "
+				xSql = xSql & " NOT EXISTS "
 				xSql = xSql & "(SELECT *"
 				xSql = xSql & "   FROM WM_DFS検索結果"
 				xSql = xSql & "  WHERE WM_DFS検索結果.SESSIONID = ?"
@@ -218,9 +268,9 @@ Class SqlControler
 				xSql = xSql & ")"
 				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrSessionId, 20)		'SESSIONID:Varchar(20)
 				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrWorkDateTime, 19)	'作成日時:Varchar(19)
-                Call m_SqlControlInfo.AddNumeric(True, False, False, False, False, vIdx, 1, 0)	'検索条件_コード指定:Numeric(1, 0)
+                Call m_SqlControlInfo.AddNumeric(True, False, False, False, False, vIdx, 1, 0)				'検索条件_コード指定:Numeric(1, 0)
 			Case P_CON_MEISAI_KUBUN_MAKER
-				xSql = xSql & " WHERE NOT EXISTS "
+				xSql = xSql & " NOT EXISTS "
 				xSql = xSql & "(SELECT *"
 				xSql = xSql & "   FROM WM_DFS検索結果"
 				xSql = xSql & "  WHERE WM_DFS検索結果.SESSIONID = ?"
@@ -232,7 +282,7 @@ Class SqlControler
 				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrSessionId, 20)		'SESSIONID:Varchar(20)
 				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrWorkDateTime, 19)	'作成日時:Varchar(19)
 			Case P_CON_MEISAI_KUBUN_MAKER_KOKUBU
-				xSql = xSql & " WHERE NOT EXISTS "
+				xSql = xSql & " NOT EXISTS "
 				xSql = xSql & "(SELECT *"
 				xSql = xSql & "   FROM WM_DFS検索結果"
 				xSql = xSql & "  WHERE WM_DFS検索結果.SESSIONID = ?"
@@ -244,7 +294,7 @@ Class SqlControler
 				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrSessionId, 20)		'SESSIONID:Varchar(20)
 				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrWorkDateTime, 19)	'作成日時:Varchar(19)
 			Case P_CON_MEISAI_KUBUN_CATEGORY
-				xSql = xSql & " WHERE NOT EXISTS "
+				xSql = xSql & " NOT EXISTS "
 				xSql = xSql & "(SELECT *"
 				xSql = xSql & "   FROM WM_DFS検索結果"
 				xSql = xSql & "  WHERE WM_DFS検索結果.SESSIONID = ?"
@@ -275,10 +325,18 @@ Class SqlControler
 	'*              : ByVal vstrWorkDateTime : 作成日時(IN)
 	'*              : ByVal vlngShiiresakiCd : 仕入先CD(IN)
 	'*              : ByVal vstrKaikeiTanni  : 会計単位(IN)
+	'*              : ByVal vstrGroupCd      : グループコード(IN)
 	'*  備考        : ajax_execute_search_display.aspのSQLを組み換え移植
 	'************************************************************************
 	Private Sub MakeSql_SelectCount_ForDisplay( _
-				ByVal vintMeisaiKubun, ByVal vstrSearchTarget, ByVal vstrSessionId, ByVal vstrWorkDateTime, ByVal vlngShiiresakiCd, ByVal vstrKaikeiTanni)
+				  ByVal vintMeisaiKubun _
+				, ByVal vstrSearchTarget _
+				, ByVal vstrSessionId _
+				, ByVal vstrWorkDateTime _
+				, ByVal vlngShiiresakiCd _
+				, ByVal vstrKaikeiTanni _
+				, ByVal vstrGroupCd _
+				)
 		Dim xSql
 		On Error Resume Next
 		
@@ -291,10 +349,12 @@ Class SqlControler
 		End If
 		If SESSION("PROCID") = P_CON_PGID Then
 			xSql = xSql & " FROM M_DFS商品情報_検索 TBL_検索対象 WITH(NOLOCK)"
+			xSql = xSql & " WHERE 1 = 1"
 		Else
 			xSql = xSql & " FROM M_DFS_U商品情報_検索 TBL_検索対象 WITH(NOLOCK)"
+			xSql = xSql & " WHERE TBL_検索対象.グループコード = ?"
+			Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrGroupCd, 3)		'グループコード:Varchar(3)
 		End If
-		xSql = xSql & " WHERE 1 = 1"
 		Call m_SqlControlInfo.AddSql(False, True, False, False, False, xSql)
 		If err <> 0 Then
 			Call csOutputLogTxt(err.number, "MakeSql_SelectCount_ForDisplay(sql_controler.asp):2(" & err.Description & ")", "Error", SESSION("PROCID"))
@@ -312,10 +372,18 @@ Class SqlControler
 	'*              : ByVal vstrWorkDateTime : 作成日時(IN)
 	'*              : ByVal vlngShiiresakiCd : 仕入先CD(IN)
 	'*              : ByVal vstrKaikeiTanni  : 会計単位(IN)
+	'*              : ByVal vstrGroupCd      : グループコード(IN)
 	'*  備考        : ajax_execute_search_display.aspのSQLを組み換え移植
 	'************************************************************************
 	Private Sub MakeSql_Common_ForDisplay1( _
-				ByVal vintMeisaiKubun, ByVal vstrSearchTarget, ByVal vstrSessionId, ByVal vstrWorkDateTime, ByVal vlngShiiresakiCd, ByVal vstrKaikeiTanni)
+				  ByVal vintMeisaiKubun _
+				, ByVal vstrSearchTarget _
+				, ByVal vstrSessionId _
+				, ByVal vstrWorkDateTime _
+				, ByVal vlngShiiresakiCd _
+				, ByVal vstrKaikeiTanni _
+				, ByVal vstrGroupCd _
+				)
 		Dim xSql
 		On Error Resume Next
 		'条件句共通部分のSQL作成
@@ -363,11 +431,20 @@ Class SqlControler
 	'*              : ByVal vstrWorkDateTime : 作成日時(IN)
 	'*              : ByVal vlngShiiresakiCd : 仕入先CD(IN)
 	'*              : ByVal vstrKaikeiTanni  : 会計単位(IN)
-    '*              : ByVal vIdx             : Insert回数Index値(IN)
+	'*              : ByVal vstrGroupCd      : グループコード(IN)
+	'*              : ByVal vIdx             : Insert回数Index値(IN)
 	'*  備考        : ajax_execute_search_display.aspのSQLを組み換え移植
 	'************************************************************************
 	Private Sub MakeSql_Insert_ForDownload( _
-				ByVal vintMeisaiKubun, ByVal vstrSearchTarget, ByVal vstrSessionId, ByVal vstrWorkDateTime, ByVal vlngShiiresakiCd, ByVal vstrKaikeiTanni, ByVal vIdx)
+				  ByVal vintMeisaiKubun _
+				, ByVal vstrSearchTarget _
+				, ByVal vstrSessionId _
+				, ByVal vstrWorkDateTime _
+				, ByVal vlngShiiresakiCd _
+				, ByVal vstrKaikeiTanni _
+				, ByVal vstrGroupCd _
+				, ByVal vIdx _
+				)
 		Dim xSql
 		On Error Resume Next
 		
@@ -377,42 +454,52 @@ Class SqlControler
 		xSql = xSql & "( SESSIONID"
 		xSql = xSql & ", 作成日時"
 		xSql = xSql & ", JIコード"
-    	xSql = xSql & ", 自社商品コード"
-        xSql = xSql & ", JANコード"
-        xSql = xSql & ", メーカー商品コード"
+		xSql = xSql & ", 自社商品コード"
+		xSql = xSql & ", JANコード"
+		xSql = xSql & ", メーカー商品コード"
 		xSql = xSql & ", JANメーカーコード"
 		xSql = xSql & ", メーカーコード"
 		xSql = xSql & ", カテゴリーコード_大"
 		xSql = xSql & ", カテゴリーコード_中"
 		xSql = xSql & ", カテゴリーコード_小"
+		xSql = xSql & ", 会計単位"
+		xSql = xSql & ", グループコード"
 		xSql = xSql & ", 件数"
 		xSql = xSql & ", 選択ﾌﾗｸﾞ"
-        xSql = xSql & ", 検索条件_コード指定"
+		xSql = xSql & ", 検索条件_コード指定"
 		xSql = xSql & ") "
 		xSql = xSql & "SELECT TOP " & (P_CON_MAX_DOWNLOAD_COUNT + 1) & ""
 		xSql = xSql & "  ?"
 		xSql = xSql & ", ?"
 		xSql = xSql & ", TBL_検索対象.JIコード"
-        xSql = xSql & ", ISNULL(TBL_検索対象.自社商品コード,'')"
-        xSql = xSql & ", ISNULL(TBL_検索対象.共通商品コード,'')"
-        xSql = xSql & ", ISNULL(TBL_検索対象.メーカープライベートコード,'')"
+		xSql = xSql & ", ISNULL(TBL_検索対象.自社商品コード,'')"
+		xSql = xSql & ", ISNULL(TBL_検索対象.共通商品コード,'')"
+		xSql = xSql & ", ISNULL(TBL_検索対象.メーカープライベートコード,'')"
 		xSql = xSql & ", TBL_検索対象.JANメーカーコード"
 		xSql = xSql & ", TBL_検索対象.メーカーコード"
 		xSql = xSql & ", TBL_検索対象.[カテゴリーコード_大]"
 		xSql = xSql & ", TBL_検索対象.[カテゴリーコード_中]"
 		xSql = xSql & ", TBL_検索対象.[カテゴリーコード_小]"
+		xSql = xSql & ", ?"
+		xSql = xSql & ", ?"
 		xSql = xSql & ", 0"
 		xSql = xSql & ", 1"
-        xSql = xSql & ", ?"
+		xSql = xSql & ", ?"
 		Call m_SqlControlInfo.AddVarchar(False, False, False, True, False, vstrSessionId, 20)		'SESSIONID:Varchar(20)
 		Call m_SqlControlInfo.AddVarchar(False, False, False, True, False, vstrWorkDateTime, 19)	'作成日時:Varchar(19)
-        Call m_SqlControlInfo.AddNumeric(False, False, False, True, False, vIdx, 1, 0)	'検索条件_コード指定:Numeric(1,0)
+		Call m_SqlControlInfo.AddVarchar(True, True, False, False, False, vstrKaikeiTanni, 2)		'会計単位:Varchar(2)
+		Call m_SqlControlInfo.AddVarchar(True, True, False, False, False, vstrGroupCd, 3)			'グループコード:Varchar(3)
+		Call m_SqlControlInfo.AddNumeric(False, False, False, True, False, vIdx, 1, 0)				'検索条件_コード指定:Numeric(1,0)
 		If SESSION("PROCID") = P_CON_PGID Then
 			xSql = xSql & " FROM M_DFS商品情報_検索 TBL_検索対象 WITH(NOLOCK)"
+			xSql = xSql & " WHERE "
 		Else
 			xSql = xSql & " FROM M_DFS_U商品情報_検索 TBL_検索対象 WITH(NOLOCK)"
+			xSql = xSql & " WHERE TBL_検索対象.グループコード = ?"
+			Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrGroupCd, 3)		'グループコード:Varchar(3)
+			xSql = xSql & " AND "
 		End If
-		xSql = xSql & " WHERE NOT EXISTS "
+		xSql = xSql & " NOT EXISTS "
 		xSql = xSql & "(SELECT *"	'← ワークテーブルに存在しないデータのみ登録
 		xSql = xSql & "   FROM WM_DFS検索結果"
 		xSql = xSql & "  WHERE WM_DFS検索結果.SESSIONID = ?"
@@ -500,10 +587,18 @@ Class SqlControler
 	'*              : ByVal vstrWorkDateTime : 作成日時(IN)
 	'*              : ByVal vlngShiiresakiCd : 仕入先CD(IN)
 	'*              : ByVal vstrKaikeiTanni  : 会計単位(IN)
+	'*              : ByVal vstrGroupCd      : グループコード(IN)
 	'*  備考        : ajax_execute_search_display.aspのSQLを組み換え移植
 	'************************************************************************
 	Private Sub MakeSql_Common_ForDisplay2( _
-				ByVal vintMeisaiKubun, ByVal vstrSearchTarget, ByVal vstrSessionId, ByVal vstrWorkDateTime, ByVal vlngShiiresakiCd, ByVal vstrKaikeiTanni)
+				  ByVal vintMeisaiKubun _
+				, ByVal vstrSearchTarget _
+				, ByVal vstrSessionId _
+				, ByVal vstrWorkDateTime _
+				, ByVal vlngShiiresakiCd _
+				, ByVal vstrKaikeiTanni _
+				, ByVal vstrGroupCd _
+				)
 		Dim xSql
 		On Error Resume Next
 		
@@ -554,10 +649,19 @@ Class SqlControler
 	'*              : ByVal vstrWorkDateTime : 作成日時(IN)
 	'*              : ByVal vlngShiiresakiCd : 仕入先CD(IN)
 	'*              : ByVal vstrKaikeiTanni  : 会計単位(IN)
+	'*              : ByVal vstrGroupCd      : グループコード(IN)
 	'*  備考        : ajax_execute_search_display.aspのSQLを組み換え移植
 	'************************************************************************
 	Private Sub MakeSql_UpdateOrder_ForDisplay( _
-				ByVal vintMeisaiKubun, ByVal vstrOrderTarget, ByVal vAscDesc, ByVal vstrSessionId, ByVal vstrWorkDateTime, ByVal vlngShiiresakiCd, ByVal vstrKaikeiTanni)
+				ByVal vintMeisaiKubun _
+				, ByVal vstrOrderTarget _
+				, ByVal vAscDesc _
+				, ByVal vstrSessionId _
+				, ByVal vstrWorkDateTime _
+				, ByVal vlngShiiresakiCd _
+				, ByVal vstrKaikeiTanni _
+				, ByVal vstrGroupCd _
+				)
 		Dim xSql
 		
 		'UPDATE(ForDisplay)のSQL作成
@@ -598,77 +702,85 @@ Class SqlControler
 						xSql = xSql & ", TBL_検索対象.自社商品コード " & vAscDesc
 						xSql = xSql & ", IsNull(UM_Kメーカーマスタ.メーカー名カナ, MNT_DFSﾒｰｶｰ.ﾒｰｶｰ正式ｶﾅ名称) " & vAscDesc
 						xSql = xSql & ", TBL_検索対象.ブランド名_カナ " & vAscDesc
-                    Case "6" '指定コード順
-                        xSql = xSql & "  WM_DFS検索結果.検索条件_コード指定"
-                        xSql = xSql & ", ISNULL(WM_DFS検索条件_JANコード.指定順,0)"
-                        xSql = xSql & ", ISNULL(WM_DFS検索条件_自社商品コード.指定順,0)"
-                        xSql = xSql & ", ISNULL(WM_DFS検索条件_JIコード.指定順,0)"
-                        xSql = xSql & ", ISNULL(WM_DFS検索条件_メーカープライベートコード.指定順,0)"
-                        xSql = xSql & ", WM_DFS検索結果.JANコード"
-                        xSql = xSql & ", WM_DFS検索条件.統計部門"
-                        xSql = xSql & ", WM_DFS検索結果.カテゴリーコード_大"
-                        xSql = xSql & ", WM_DFS検索結果.カテゴリーコード_中"
-                        xSql = xSql & ", UM_Kメーカーマスタ.メーカー名カナ"
-                        xSql = xSql & ", UM_K商品マスタ基本属性部.正式商品名カナ"
-                        xSql = xSql & ", WM_DFS検索結果.自社商品コード"
+					Case "6" '指定コード順
+						xSql = xSql & "  WM_DFS検索結果.検索条件_コード指定"
+						xSql = xSql & ", ISNULL(WM_DFS検索条件_JANコード.指定順,0)"
+						xSql = xSql & ", ISNULL(WM_DFS検索条件_自社商品コード.指定順,0)"
+						xSql = xSql & ", ISNULL(WM_DFS検索条件_JIコード.指定順,0)"
+						xSql = xSql & ", ISNULL(WM_DFS検索条件_メーカープライベートコード.指定順,0)"
+						xSql = xSql & ", WM_DFS検索結果.JANコード"
+						xSql = xSql & ", WM_DFS検索条件.統計部門"
+						xSql = xSql & ", WM_DFS検索結果.カテゴリーコード_大"
+						xSql = xSql & ", WM_DFS検索結果.カテゴリーコード_中"
+						xSql = xSql & ", UM_Kメーカーマスタ.メーカー名カナ"
+						xSql = xSql & ", UM_K商品マスタ基本属性部.正式商品名カナ"
+						xSql = xSql & ", WM_DFS検索結果.自社商品コード"
 				End Select
 				xSql = xSql & ") AS 表示順"
-				xSql = xSql & " FROM WM_DFS検索結果 WITH(NOLOCK)"
-				xSql = xSql & " LEFT JOIN"
+				
+				xSql = xSql & "  FROM WM_DFS検索結果 WITH(NOLOCK)"
+				
+				xSql = xSql & "  LEFT JOIN"
 				If SESSION("PROCID") = P_CON_PGID Then
-					xSql = xSql & " M_DFS商品情報_検索 TBL_検索対象 WITH(NOLOCK)"
+					xSql = xSql & "       M_DFS商品情報_検索 TBL_検索対象 WITH(NOLOCK)"
+					xSql = xSql & "    ON TBL_検索対象.JIコード = WM_DFS検索結果.JIコード"
 				Else
-					xSql = xSql & " M_DFS_U商品情報_検索 TBL_検索対象 WITH(NOLOCK)"
+					xSql = xSql & "       M_DFS_U商品情報_検索 TBL_検索対象 WITH(NOLOCK)"
+					xSql = xSql & "    ON TBL_検索対象.グループコード = ?"
+					xSql = xSql & "   AND TBL_検索対象.JIコード = WM_DFS検索結果.JIコード"
+					Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrGroupCd, 3)		'グループコード:Varchar(3)
 				End If
-				xSql = xSql & " ON WM_DFS検索結果.JIコード = TBL_検索対象.JIコード"
+
 				'並べ替えに必要な情報をJOINする
 				Select Case vstrOrderTarget
 					Case "1", "2", "5", "6"
 						'カナメーカー名を取得する
-						xSql = xSql & " LEFT JOIN"
-						xSql = xSql & "      UM_K商品マスタ基本属性部 WITH(NOLOCK)"
-						xSql = xSql & "   ON WM_DFS検索結果.JIコード = UM_K商品マスタ基本属性部.JIコード"
-						xSql = xSql & "  AND UM_K商品マスタ基本属性部.仕入先CD = ?"
-						xSql = xSql & " LEFT JOIN"
-						xSql = xSql & "      UM_Kメーカーマスタ WITH(NOLOCK)"
-						xSql = xSql & "   ON UM_K商品マスタ基本属性部.仕入先CD = UM_Kメーカーマスタ.仕入先CD"
-						xSql = xSql & "  AND UM_K商品マスタ基本属性部.メーカーコード = UM_Kメーカーマスタ.メーカーコード"
-						xSql = xSql & " LEFT JOIN"
-						xSql = xSql & "      M_DFS商品情報_基本 WITH(NOLOCK)"
-						xSql = xSql & "   ON WM_DFS検索結果.JIコード = M_DFS商品情報_基本.JIコード"
-						xSql = xSql & " LEFT JOIN"
-						xSql = xSql & "      MNT_DFSﾒｰｶｰ WITH(NOLOCK)"
-						xSql = xSql & "   ON M_DFS商品情報_基本.メーカーコード = MNT_DFSﾒｰｶｰ.JANメーカーコード"
+						xSql = xSql & "  LEFT JOIN"
+						xSql = xSql & "       UM_K商品マスタ基本属性部 WITH(NOLOCK)"
+						xSql = xSql & "    ON UM_K商品マスタ基本属性部.仕入先CD = ?"
+						xSql = xSql & "    ON UM_K商品マスタ基本属性部.グループコード = ?"
+						xSql = xSql & "   AND WM_DFS検索結果.JIコード = UM_K商品マスタ基本属性部.JIコード"
 						Call m_SqlControlInfo.AddNumeric(False, False, True, False, False, vlngShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
-
-                        If vstrOrderTarget = "6" Then
-                            xSql = xSql & " LEFT JOIN "
-                            xSql = xSql & "     WM_DFS検索条件_JANコード WITH(NOLOCK)"
-                            xSql = xSql & " ON WM_DFS検索結果.SESSIONID = WM_DFS検索条件_JANコード.SESSIONID"
-                            xSql = xSql & " AND WM_DFS検索結果.作成日時 = WM_DFS検索条件_JANコード.作成日時"
-                            xSql = xSql & " AND WM_DFS検索結果.JANコード = WM_DFS検索条件_JANコード.JANコード"
-                            xSql = xSql & " LEFT JOIN "
-                            xSql = xSql & "     WM_DFS検索条件_自社商品コード WITH(NOLOCK)"
-                            xSql = xSql & " ON WM_DFS検索結果.SESSIONID = WM_DFS検索条件_自社商品コード.SESSIONID"
-                            xSql = xSql & " AND WM_DFS検索結果.作成日時 = WM_DFS検索条件_自社商品コード.作成日時"
-                            xSql = xSql & " AND WM_DFS検索結果.自社商品コード = WM_DFS検索条件_自社商品コード.自社商品コード"
-                            xSql = xSql & " LEFT JOIN "
-                            xSql = xSql & "     WM_DFS検索条件_JIコード WITH(NOLOCK)"
-                            xSql = xSql & " ON WM_DFS検索結果.SESSIONID = WM_DFS検索条件_JIコード.SESSIONID"
-                            xSql = xSql & " AND WM_DFS検索結果.作成日時 = WM_DFS検索条件_JIコード.作成日時"
-                            xSql = xSql & " AND WM_DFS検索結果.JIコード = WM_DFS検索条件_JIコード.JIコード"
-                            xSql = xSql & " LEFT JOIN "
-                            xSql = xSql & "     WM_DFS検索条件_メーカープライベートコード WITH(NOLOCK)"
-                            xSql = xSql & " ON WM_DFS検索結果.SESSIONID = WM_DFS検索条件_メーカープライベートコード.SESSIONID"
-                            xSql = xSql & " AND WM_DFS検索結果.作成日時 = WM_DFS検索条件_メーカープライベートコード.作成日時"
-                            xSql = xSql & " AND WM_DFS検索結果.メーカー商品コード = WM_DFS検索条件_メーカープライベートコード.メーカープライベートコード"
-                            xSql = xSql & " LEFT JOIN "
-                            xSql = xSql & "     WM_DFS検索条件 WITH(NOLOCK)"
-                            xSql = xSql & " ON WM_DFS検索結果.SESSIONID = WM_DFS検索条件.SESSIONID"
-                            xSql = xSql & " AND WM_DFS検索結果.作成日時 = WM_DFS検索条件.作成日時"
-                            xSql = xSql & " AND WM_DFS検索条件.検索ID = ?"
-    					    Call m_SqlControlInfo.AddNumeric(False, False, True, False, False, xintJyokenId, 3, 0)	'仕入先CD:Numeric(8, 0)
-                        End If
+						Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrGroupCd, 3)			'グループコード:Varchar(3)
+						xSql = xSql & "  LEFT JOIN"
+						xSql = xSql & "       UM_Kメーカーマスタ WITH(NOLOCK)"
+						xSql = xSql & "    ON UM_Kメーカーマスタ.仕入先CD = UM_K商品マスタ基本属性部.仕入先CD"
+						xSql = xSql & "   AND UM_Kメーカーマスタ.メーカーコード = UM_K商品マスタ基本属性部.メーカーコード"
+						xSql = xSql & "  LEFT JOIN"
+						xSql = xSql & "       M_DFS商品情報_基本 WITH(NOLOCK)"
+						xSql = xSql & "    ON WM_DFS検索結果.JIコード = M_DFS商品情報_基本.JIコード"
+						xSql = xSql & "  LEFT JOIN"
+						xSql = xSql & "       MNT_DFSﾒｰｶｰ WITH(NOLOCK)"
+						xSql = xSql & "    ON M_DFS商品情報_基本.メーカーコード = MNT_DFSﾒｰｶｰ.JANメーカーコード"
+						
+						If vstrOrderTarget = "6" Then
+							xSql = xSql & "  LEFT JOIN "
+							xSql = xSql & "       WM_DFS検索条件_JANコード WITH(NOLOCK)"
+							xSql = xSql & "    ON WM_DFS検索結果.SESSIONID = WM_DFS検索条件_JANコード.SESSIONID"
+							xSql = xSql & "   AND WM_DFS検索結果.作成日時 = WM_DFS検索条件_JANコード.作成日時"
+							xSql = xSql & "   AND WM_DFS検索結果.JANコード = WM_DFS検索条件_JANコード.JANコード"
+							xSql = xSql & "  LEFT JOIN "
+							xSql = xSql & "       WM_DFS検索条件_自社商品コード WITH(NOLOCK)"
+							xSql = xSql & "    ON WM_DFS検索結果.SESSIONID = WM_DFS検索条件_自社商品コード.SESSIONID"
+							xSql = xSql & "   AND WM_DFS検索結果.作成日時 = WM_DFS検索条件_自社商品コード.作成日時"
+							xSql = xSql & "   AND WM_DFS検索結果.自社商品コード = WM_DFS検索条件_自社商品コード.自社商品コード"
+							xSql = xSql & "  LEFT JOIN "
+							xSql = xSql & "       WM_DFS検索条件_JIコード WITH(NOLOCK)"
+							xSql = xSql & "    ON WM_DFS検索結果.SESSIONID = WM_DFS検索条件_JIコード.SESSIONID"
+							xSql = xSql & "   AND WM_DFS検索結果.作成日時 = WM_DFS検索条件_JIコード.作成日時"
+							xSql = xSql & "   AND WM_DFS検索結果.JIコード = WM_DFS検索条件_JIコード.JIコード"
+							xSql = xSql & "  LEFT JOIN "
+							xSql = xSql & "       WM_DFS検索条件_メーカープライベートコード WITH(NOLOCK)"
+							xSql = xSql & "    ON WM_DFS検索結果.SESSIONID = WM_DFS検索条件_メーカープライベートコード.SESSIONID"
+							xSql = xSql & "   AND WM_DFS検索結果.作成日時 = WM_DFS検索条件_メーカープライベートコード.作成日時"
+							xSql = xSql & "   AND WM_DFS検索結果.メーカー商品コード = WM_DFS検索条件_メーカープライベートコード.メーカープライベートコード"
+							xSql = xSql & "  LEFT JOIN "
+							xSql = xSql & "       WM_DFS検索条件 WITH(NOLOCK)"
+							xSql = xSql & "    ON WM_DFS検索結果.SESSIONID = WM_DFS検索条件.SESSIONID"
+							xSql = xSql & "   AND WM_DFS検索結果.作成日時 = WM_DFS検索条件.作成日時"
+							xSql = xSql & "   AND WM_DFS検索条件.検索ID = ?"
+							Call m_SqlControlInfo.AddNumeric(False, False, True, False, False, xintJyokenId, 3, 0)	'仕入先CD:Numeric(8, 0)
+						End If
 					Case "3"
 						'アクセス件数を取得する
 						xSql = xSql & " LEFT JOIN "
@@ -684,7 +796,8 @@ Class SqlControler
 						xSql = xSql & ", ﾕｰｻﾞID"
 						xSql = xSql & ", POSTﾕｰｻﾞID"
 						xSql = xSql & "  FROM L_検索履歴_商品ｱｸｾｽ WITH(NOLOCK)"
-						xSql = xSql & " WHERE 検索日付 >= ?"
+						xSql = xSql & " WHERE グループコード = ?"
+						xSql = xSql & " AND 検索日付 >= ?"
 						xSql = xSql & " GROUP BY"
 						xSql = xSql & "  検索日付"
 						xSql = xSql & ", 利用者区分"
@@ -697,6 +810,7 @@ Class SqlControler
 						xSql = xSql & "  JICD"
 						xSql = xSql & ") WK_ｱｸｾｽ件数"
 						xSql = xSql & "    ON WM_DFS検索結果.JIコード = WK_ｱｸｾｽ件数.JICD"
+						Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrGroupCd, 3)			'グループコード:Varchar(3)
 						Call m_SqlControlInfo.AddVarchar(False, False, True, False, False, FormatDateTime(DateAdd("d", -1 * P_CON_ACCESS_RANKING_SPAN, Now()), 2), 10)	'検索日付:Varchar(10)
 
 				End Select
@@ -828,10 +942,19 @@ Class SqlControler
 	'*              : ByVal vstrWorkDateTime : 作成日時(IN)
 	'*              : ByVal vlngShiiresakiCd : 仕入先CD(IN)
 	'*              : ByVal vstrKaikeiTanni  : 会計単位(IN)
+	'*              : ByVal vstrGroupCd      : グループコード(IN)
 	'*  備考        : ajax_execute_search_display.aspのSQLを組み換え移植
 	'************************************************************************
 	Private Sub MakeSql_UpdateOrder_ForDownload( _
-				ByVal vintMeisaiKubun, ByVal vstrOrderTarget, ByVal vAscDesc, ByVal vstrSessionId, ByVal vstrWorkDateTime, ByVal vlngShiiresakiCd, ByVal vstrKaikeiTanni)
+				  ByVal vintMeisaiKubun _
+				, ByVal vstrOrderTarget _
+				, ByVal vAscDesc _
+				, ByVal vstrSessionId _
+				, ByVal vstrWorkDateTime _
+				, ByVal vlngShiiresakiCd _
+				, ByVal vstrKaikeiTanni _
+				, ByVal vstrGroupCd _
+				)
 		Dim xSql
 		On Error Resume Next
 		
@@ -876,37 +999,44 @@ Class SqlControler
 				xSql = xSql & ", TBL_検索対象.自社商品コード " & vAscDesc
 				xSql = xSql & ", IsNull(UM_Kメーカーマスタ.メーカー名カナ, MNT_DFSﾒｰｶｰ.ﾒｰｶｰ正式ｶﾅ名称) " & vAscDesc
 				xSql = xSql & ", TBL_検索対象.ブランド名_カナ " & vAscDesc
-            Case "6" '指定コード順
-                xSql = xSql & "  WM_DFS検索結果.検索条件_コード指定"
-                xSql = xSql & ", ISNULL(WM_DFS検索条件_JANコード.指定順,0)"
-                xSql = xSql & ", ISNULL(WM_DFS検索条件_自社商品コード.指定順,0)"
-                xSql = xSql & ", ISNULL(WM_DFS検索条件_JIコード.指定順,0)"
-                xSql = xSql & ", ISNULL(WM_DFS検索条件_メーカープライベートコード.指定順,0)"
-                xSql = xSql & ", WM_DFS検索結果.JANコード"
-                xSql = xSql & ", WM_DFS検索条件.統計部門"
-                xSql = xSql & ", WM_DFS検索結果.カテゴリーコード_大"
-                xSql = xSql & ", WM_DFS検索結果.カテゴリーコード_中"
-                xSql = xSql & ", UM_Kメーカーマスタ.メーカー名カナ"
-                xSql = xSql & ", UM_K商品マスタ基本属性部.正式商品名カナ"
-                xSql = xSql & ", WM_DFS検索結果.自社商品コード"
+			Case "6" '指定コード順
+				xSql = xSql & "  WM_DFS検索結果.検索条件_コード指定"
+				xSql = xSql & ", ISNULL(WM_DFS検索条件_JANコード.指定順,0)"
+				xSql = xSql & ", ISNULL(WM_DFS検索条件_自社商品コード.指定順,0)"
+				xSql = xSql & ", ISNULL(WM_DFS検索条件_JIコード.指定順,0)"
+				xSql = xSql & ", ISNULL(WM_DFS検索条件_メーカープライベートコード.指定順,0)"
+				xSql = xSql & ", WM_DFS検索結果.JANコード"
+				xSql = xSql & ", WM_DFS検索条件.統計部門"
+				xSql = xSql & ", WM_DFS検索結果.カテゴリーコード_大"
+				xSql = xSql & ", WM_DFS検索結果.カテゴリーコード_中"
+				xSql = xSql & ", UM_Kメーカーマスタ.メーカー名カナ"
+				xSql = xSql & ", UM_K商品マスタ基本属性部.正式商品名カナ"
+				xSql = xSql & ", WM_DFS検索結果.自社商品コード"
 		End Select
 		xSql = xSql & "               ) AS 出力順"
 		xSql = xSql & "          FROM WM_DFS検索結果 WITH(NOLOCK)"
 		xSql = xSql & "          LEFT JOIN"
 		If SESSION("PROCID") = P_CON_PGID Then
 			xSql = xSql & "               M_DFS商品情報_検索 TBL_検索対象 WITH(NOLOCK)"
+			xSql = xSql & "            ON WM_DFS検索結果.JIコード = TBL_検索対象.JIコード"
 		Else
 			xSql = xSql & "               M_DFS_U商品情報_検索 TBL_検索対象 WITH(NOLOCK)"
+			xSql = xSql & "            ON TBL_検索対象.グループコード = ?"
+			xSql = xSql & "           AND TBL_検索対象.JIコード = WM_DFS検索結果.JIコード"
+			Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrGroupCd, 3)		'グループコード:Varchar(3)
 		End If
-		xSql = xSql & "            ON WM_DFS検索結果.JIコード = TBL_検索対象.JIコード"
+		
 		'並べ替えに必要な情報をJOINする
 		Select Case vstrOrderTarget
 			Case "1", "2", "5", "6"
 				'カナメーカー名を取得する
 				xSql = xSql & "  LEFT JOIN"
 				xSql = xSql & "       UM_K商品マスタ基本属性部 WITH(NOLOCK)"
-				xSql = xSql & "    ON WM_DFS検索結果.JIコード = UM_K商品マスタ基本属性部.JIコード"
-				xSql = xSql & "   AND UM_K商品マスタ基本属性部.仕入先CD = ?"
+				xSql = xSql & "    ON UM_K商品マスタ基本属性部.仕入先CD = ?"
+				xSql = xSql & "   AND UM_K商品マスタ基本属性部.グループコード = ?"
+				xSql = xSql & "   AND UM_K商品マスタ基本属性部.JIコード = WM_DFS検索結果.JIコード"
+				Call m_SqlControlInfo.AddNumeric(False, False, False, False, True, vlngShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
+				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrGroupCd, 3)			'グループコード:Varchar(3)
 				xSql = xSql & "  LEFT JOIN"
 				xSql = xSql & "       UM_Kメーカーマスタ WITH(NOLOCK)"
 				xSql = xSql & "    ON UM_K商品マスタ基本属性部.仕入先CD = UM_Kメーカーマスタ.仕入先CD"
@@ -917,34 +1047,33 @@ Class SqlControler
 				xSql = xSql & "  LEFT JOIN"
 				xSql = xSql & "       MNT_DFSﾒｰｶｰ WITH(NOLOCK)"
 				xSql = xSql & "    ON M_DFS商品情報_基本.メーカーコード = MNT_DFSﾒｰｶｰ.JANメーカーコード"
-				Call m_SqlControlInfo.AddNumeric(False, False, False, False, True, vlngShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
-
-                If vstrOrderTarget = "6" Then
-                    xSql = xSql & " LEFT JOIN "
-                    xSql = xSql & "     WM_DFS検索条件_JANコード WITH(NOLOCK)"
-                    xSql = xSql & " ON WM_DFS検索結果.SESSIONID = WM_DFS検索条件_JANコード.SESSIONID"
-                    xSql = xSql & " AND WM_DFS検索結果.作成日時 = WM_DFS検索条件_JANコード.作成日時"
-                    xSql = xSql & " AND WM_DFS検索結果.JANコード = WM_DFS検索条件_JANコード.JANコード"
-                    xSql = xSql & " LEFT JOIN "
-                    xSql = xSql & "     WM_DFS検索条件_自社商品コード WITH(NOLOCK)"
-                    xSql = xSql & " ON WM_DFS検索結果.SESSIONID = WM_DFS検索条件_自社商品コード.SESSIONID"
-                    xSql = xSql & " AND WM_DFS検索結果.作成日時 = WM_DFS検索条件_自社商品コード.作成日時"
-                    xSql = xSql & " AND WM_DFS検索結果.自社商品コード = WM_DFS検索条件_自社商品コード.自社商品コード"
-                    xSql = xSql & " LEFT JOIN "
-                    xSql = xSql & "     WM_DFS検索条件_JIコード WITH(NOLOCK)"
-                    xSql = xSql & " ON WM_DFS検索結果.SESSIONID = WM_DFS検索条件_JIコード.SESSIONID"
-                    xSql = xSql & " AND WM_DFS検索結果.作成日時 = WM_DFS検索条件_JIコード.作成日時"
-                    xSql = xSql & " AND WM_DFS検索結果.JIコード = WM_DFS検索条件_JIコード.JIコード"
-                    xSql = xSql & " LEFT JOIN "
-                    xSql = xSql & "     WM_DFS検索条件_メーカープライベートコード WITH(NOLOCK)"
-                    xSql = xSql & " ON WM_DFS検索結果.SESSIONID = WM_DFS検索条件_メーカープライベートコード.SESSIONID"
-                    xSql = xSql & " AND WM_DFS検索結果.作成日時 = WM_DFS検索条件_メーカープライベートコード.作成日時"
-                    xSql = xSql & " AND WM_DFS検索結果.メーカー商品コード = WM_DFS検索条件_メーカープライベートコード.メーカープライベートコード"
-                    xSql = xSql & " LEFT JOIN "
-                    xSql = xSql & "     WM_DFS検索条件 WITH(NOLOCK)"
-                    xSql = xSql & " ON WM_DFS検索結果.SESSIONID = WM_DFS検索条件.SESSIONID"
-                    xSql = xSql & " AND WM_DFS検索結果.作成日時 = WM_DFS検索条件.作成日時"
-                End If
+				
+				If vstrOrderTarget = "6" Then
+					xSql = xSql & " LEFT JOIN "
+					xSql = xSql & "     WM_DFS検索条件_JANコード WITH(NOLOCK)"
+					xSql = xSql & " ON WM_DFS検索結果.SESSIONID = WM_DFS検索条件_JANコード.SESSIONID"
+					xSql = xSql & " AND WM_DFS検索結果.作成日時 = WM_DFS検索条件_JANコード.作成日時"
+					xSql = xSql & " AND WM_DFS検索結果.JANコード = WM_DFS検索条件_JANコード.JANコード"
+					xSql = xSql & " LEFT JOIN "
+					xSql = xSql & "     WM_DFS検索条件_自社商品コード WITH(NOLOCK)"
+					xSql = xSql & " ON WM_DFS検索結果.SESSIONID = WM_DFS検索条件_自社商品コード.SESSIONID"
+					xSql = xSql & " AND WM_DFS検索結果.作成日時 = WM_DFS検索条件_自社商品コード.作成日時"
+					xSql = xSql & " AND WM_DFS検索結果.自社商品コード = WM_DFS検索条件_自社商品コード.自社商品コード"
+					xSql = xSql & " LEFT JOIN "
+					xSql = xSql & "     WM_DFS検索条件_JIコード WITH(NOLOCK)"
+					xSql = xSql & " ON WM_DFS検索結果.SESSIONID = WM_DFS検索条件_JIコード.SESSIONID"
+					xSql = xSql & " AND WM_DFS検索結果.作成日時 = WM_DFS検索条件_JIコード.作成日時"
+					xSql = xSql & " AND WM_DFS検索結果.JIコード = WM_DFS検索条件_JIコード.JIコード"
+					xSql = xSql & " LEFT JOIN "
+					xSql = xSql & "     WM_DFS検索条件_メーカープライベートコード WITH(NOLOCK)"
+					xSql = xSql & " ON WM_DFS検索結果.SESSIONID = WM_DFS検索条件_メーカープライベートコード.SESSIONID"
+					xSql = xSql & " AND WM_DFS検索結果.作成日時 = WM_DFS検索条件_メーカープライベートコード.作成日時"
+					xSql = xSql & " AND WM_DFS検索結果.メーカー商品コード = WM_DFS検索条件_メーカープライベートコード.メーカープライベートコード"
+					xSql = xSql & " LEFT JOIN "
+					xSql = xSql & "     WM_DFS検索条件 WITH(NOLOCK)"
+					xSql = xSql & " ON WM_DFS検索結果.SESSIONID = WM_DFS検索条件.SESSIONID"
+					xSql = xSql & " AND WM_DFS検索結果.作成日時 = WM_DFS検索条件.作成日時"
+				End If
 			Case "3"
 				'アクセス件数を取得する
 				xSql = xSql & "  LEFT JOIN"
@@ -957,7 +1086,8 @@ Class SqlControler
 				xSql = xSql & "                     , ﾕｰｻﾞID"
 				xSql = xSql & "                     , POSTﾕｰｻﾞID"
 				xSql = xSql & "                  FROM L_検索履歴_商品ｱｸｾｽ WITH(NOLOCK)"
-				xSql = xSql & "                 WHERE 検索日付 >= ?"
+				xSql = xSql & "                 WHERE グループコード = ?"
+				xSql = xSql & "                   AND 検索日付 >= ?"
 				xSql = xSql & "                 GROUP BY"
 				xSql = xSql & "                       検索日付"
 				xSql = xSql & "                     , 利用者区分"
@@ -970,6 +1100,7 @@ Class SqlControler
 				xSql = xSql & "               JIｺｰﾄﾞ"
 				xSql = xSql & "       ) WK_ｱｸｾｽ件数"
 				xSql = xSql & "    ON WM_DFS検索結果.JIコード = WK_ｱｸｾｽ件数.JIコード"
+				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrGroupCd, 3)			'グループコード:Varchar(3)
 				Call m_SqlControlInfo.AddVarchar(False, False, False, False, True, FormatDateTime(DateAdd("d", -1 * P_CON_ACCESS_RANKING_SPAN, Now()), 2), 10)	'検索日付:Varchar(10)
 		End Select
 		xSql = xSql & "         WHERE WM_DFS検索結果.SESSIONID = ?"

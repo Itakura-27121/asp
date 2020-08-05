@@ -286,31 +286,29 @@ Function afInitialize_Meisai()
 			xSql = xSql & "  FROM WM_DFS検索結果 WITH(NOLOCK)"
 			'国分情報のJOIN(優先度-高)
 			xSql = xSql & "  LEFT JOIN"
+			xSql = xSql & "       UM_K会計単位マスタ WITH(NOLOCK)"
+			xSql = xSql & "    ON UM_K会計単位マスタ.仕入先CD = ?"
+			xSql = xSql & "   AND UM_K会計単位マスタ.会計単位 = WM_DFS検索結果.会計単位"
+			Call xParameterList.AddNumeric(Session("wk_ComCd"), 8, 0)		'仕入先CD:Numeric(8, 0)
+			xSql = xSql & "  LEFT JOIN"
 			xSql = xSql & "       UM_K商品マスタ基本属性部 WITH(NOLOCK)"
-			xSql = xSql & "    ON WM_DFS検索結果.JIコード = UM_K商品マスタ基本属性部.JIコード"
-			xSql = xSql & "   AND UM_K商品マスタ基本属性部.仕入先CD = ?"
-			Call xParameterList.AddNumeric(Session("wk_ComCd"), 8, 0)	'仕入先CD:Numeric(8, 0)
+			xSql = xSql & "    ON UM_K商品マスタ基本属性部.仕入先CD = UM_K会計単位マスタ.仕入先CD"
+			xSql = xSql & "   AND UM_K商品マスタ基本属性部.グループコード = UM_K会計単位マスタ.グループコード"
+			xSql = xSql & "   AND UM_K商品マスタ基本属性部.JIコード = WM_DFS検索結果.JIコード"
 			xSql = xSql & "  LEFT JOIN"
 			xSql = xSql & "       UM_Kメーカーマスタ WITH(NOLOCK)"
-			xSql = xSql & "    ON UM_K商品マスタ基本属性部.仕入先CD = UM_Kメーカーマスタ.仕入先CD"
-			xSql = xSql & "   AND UM_K商品マスタ基本属性部.メーカーコード = UM_Kメーカーマスタ.メーカーコード"
+			xSql = xSql & "    ON UM_Kメーカーマスタ.仕入先CD = UM_K商品マスタ基本属性部.仕入先CD"
+			xSql = xSql & "   AND UM_Kメーカーマスタ.メーカーコード = UM_K商品マスタ基本属性部.メーカーコード"
 			xSql = xSql & "  LEFT JOIN"
 			xSql = xSql & "       UM_K商品マスタ会計単位別属性部 WITH(NOLOCK)"
-			xSql = xSql & "    ON WM_DFS検索結果.JIコード = UM_K商品マスタ会計単位別属性部.JIコード"
-			xSql = xSql & "   AND UM_K商品マスタ会計単位別属性部.仕入先CD = ?"
-			xSql = xSql & "   AND UM_K商品マスタ会計単位別属性部.会計単位 = ?"
-			Call xParameterList.AddNumeric(Session("wk_ComCd"), 8, 0)		'仕入先CD:Numeric(8, 0)
-			Call xParameterList.AddVarchar(Request("hidKaikeiTanni"), 2)	'会計単位:Varchar(2)
+			xSql = xSql & "    ON UM_K商品マスタ会計単位別属性部.仕入先CD = UM_K商品マスタ基本属性部.仕入先CD"
+			xSql = xSql & "   AND UM_K商品マスタ会計単位別属性部.JIコード = WM_DFS検索結果.JIコード"
+			xSql = xSql & "   AND UM_K商品マスタ会計単位別属性部.会計単位 = UM_K会計単位マスタ.会計単位"
 			xSql = xSql & "  LEFT JOIN"
 			xSql = xSql & "       UM_K商品マスタ仕入先別属性部 WITH(NOLOCK)"
-			xSql = xSql & "    ON WM_DFS検索結果.JIコード = UM_K商品マスタ仕入先別属性部.JIコード"
-			xSql = xSql & "   AND UM_K商品マスタ仕入先別属性部.仕入先CD = ?"
-			xSql = xSql & "   AND UM_K商品マスタ仕入先別属性部.会計単位 = ?"
-			Call xParameterList.AddNumeric(Session("wk_ComCd"), 8, 0)		'仕入先CD:Numeric(8, 0)
-			Call xParameterList.AddVarchar(Request("hidKaikeiTanni"), 2)	'会計単位:Varchar(2)
-			xSql = xSql & "  LEFT JOIN"
-			xSql = xSql & "       UM_K会計単位マスタ WITH(NOLOCK)"
-			xSql = xSql & "    ON UM_K商品マスタ会計単位別属性部.会計単位 = UM_K会計単位マスタ.会計単位"
+			xSql = xSql & "    ON UM_K商品マスタ仕入先別属性部.仕入先CD = UM_K商品マスタ基本属性部.仕入先CD"
+			xSql = xSql & "   AND UM_K商品マスタ仕入先別属性部.JIコード = WM_DFS検索結果.JIコード"
+			xSql = xSql & "   AND UM_K商品マスタ仕入先別属性部.会計単位 = UM_K会計単位マスタ.会計単位"
 			xSql = xSql & "  LEFT JOIN"
 			xSql = xSql & "       UM_K要注意仕入先商品 WITH(NOLOCK)"
 			xSql = xSql & "    ON UM_K商品マスタ基本属性部.仕入先CD = UM_K要注意仕入先商品.仕入先CD"
@@ -357,11 +355,11 @@ Function afInitialize_Meisai()
 			xSql = xSql & "   AND WM_DFS検索結果.JIコード = MNT_DFS画像PATH.JIコード" 
 			xSql = xSql & " WHERE WM_DFS検索結果.SESSIONID = ?"
 			xSql = xSql & "   AND WM_DFS検索結果.作成日時  = ?"
-            If CLng(Request("hidOrderTarget")) <> P_CON_HYOJIJUN_SHITEI_CODE Then 
-    			xSql = xSql & "   AND WM_DFS検索結果.JIコード <> ''"
-            Else
-                xSql = xSql & "   AND WM_DFS検索結果.検索条件_コード指定 <> 0"
-            End If
+			If CLng(Request("hidOrderTarget")) <> P_CON_HYOJIJUN_SHITEI_CODE Then 
+				xSql = xSql & "   AND WM_DFS検索結果.JIコード <> ''"
+			Else
+				xSql = xSql & "   AND WM_DFS検索結果.検索条件_コード指定 <> 0"
+			End If
 			Call xParameterList.AddVarchar(Session.SessionID, 20)			'SESSIONID:Varchar(20)
 			Call xParameterList.AddVarchar(agstrDefault_WorkDateTime, 19)	'作成日時:Varchar(19)
 		Case P_CON_MEISAI_KUBUN_MAKER
@@ -459,28 +457,29 @@ Function afInitialize_Meisai()
 		Case P_CON_MEISAI_KUBUN_SHOHIN
 			xSql = xSql & "SELECT WM_DFS検索結果.JIコード"
 			xSql = xSql & "     , CASE WHEN 空行ﾌﾗｸﾞ = 1 "
-            xSql = xSql & "            THEN '該当無し'"
-            xSql = xSql & "       ELSE "
-            xSql = xSql & "            CASE WHEN IsNull(UM_K商品マスタ基本属性部.国分商品コード, '') = ''"
+			xSql = xSql & "            THEN '該当無し'"
+			xSql = xSql & "       ELSE "
+			xSql = xSql & "            CASE WHEN IsNull(UM_K商品マスタ基本属性部.国分商品コード, '') = ''"
 			xSql = xSql & "            THEN IsNull(UM_K商品マスタ基本属性部.JANコード, M_DFS商品情報_基本.共通商品コード)"
 			xSql = xSql & "            ELSE IsNull(UM_K商品マスタ基本属性部.国分商品コード, '')"
 			xSql = xSql & "        END + ' ' + IsNull(UM_K商品マスタ基本属性部.商品名漢字, M_DFS商品情報_基本.商品名_長) END AS 表示名称"
 			xSql = xSql & "  FROM WM_DFS検索結果 WITH(NOLOCK)"
 			xSql = xSql & "  LEFT JOIN"
 			xSql = xSql & "       UM_K商品マスタ基本属性部 WITH(NOLOCK)"
-			xSql = xSql & "    ON WM_DFS検索結果.JIコード = UM_K商品マスタ基本属性部.JIコード"
-			xSql = xSql & "   AND UM_K商品マスタ基本属性部.仕入先CD = ?"
+			xSql = xSql & "    ON UM_K商品マスタ基本属性部.仕入先CD = ?"
+			xSql = xSql & "   AND UM_K商品マスタ基本属性部.グループコード = WM_DFS検索結果.グループコード"
+			xSql = xSql & "   AND UM_K商品マスタ基本属性部.JIコード = WM_DFS検索結果.JIコード"
 			Call xParameterList.AddNumeric(Session("wk_ComCd"), 8, 0)		'仕入先CD:Numeric(8, 0)
 			xSql = xSql & "  LEFT JOIN"
 			xSql = xSql & "       M_DFS商品情報_基本 WITH(NOLOCK)"
 			xSql = xSql & "    ON WM_DFS検索結果.JIコード = M_DFS商品情報_基本.JIコード"
 			xSql = xSql & " WHERE WM_DFS検索結果.SESSIONID = ?"
 			xSql = xSql & "   AND WM_DFS検索結果.作成日時  = ?"
-            If CLng(Request("hidOrderTarget")) <> P_CON_HYOJIJUN_SHITEI_CODE Then 
-    			xSql = xSql & "   AND WM_DFS検索結果.JIコード <> ''"
-            Else
-                xSql = xSql & "   AND WM_DFS検索結果.検索条件_コード指定 <> 0"
-            End If
+			If CLng(Request("hidOrderTarget")) <> P_CON_HYOJIJUN_SHITEI_CODE Then 
+				xSql = xSql & "   AND WM_DFS検索結果.JIコード <> ''"
+			Else
+				xSql = xSql & "   AND WM_DFS検索結果.検索条件_コード指定 <> 0"
+			End If
 			Call xParameterList.AddVarchar(Session.SessionID, 20)			'SESSIONID:Varchar(20)
 			Call xParameterList.AddVarchar(agstrDefault_WorkDateTime, 19)	'作成日時:Varchar(19)
 		Case P_CON_MEISAI_KUBUN_MAKER

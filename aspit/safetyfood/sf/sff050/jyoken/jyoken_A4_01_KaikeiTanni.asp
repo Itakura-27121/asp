@@ -1,5 +1,12 @@
-<!-- Rev 13.9.26 jyoken_KaikeiTanni.asp -->
+<!-- Rev 20.7.31 jyoken_A4_01_KaikeiTanni.asp -->
 <%
+'************************************************************************
+'*  ファイル名  : jyoken_A4_01_KaikeiTanni.asp
+'*  機能概要    : 
+'*  備考        : 更新履歴コメント部追記（Rev 20.7.31）
+'*  更新履歴    : Rev 20.7.31  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
+'************************************************************************
+
 Response.Charset = "Shift_JIS"
 
 Dim xstrInitJyoken_KaikeiTanni
@@ -118,6 +125,24 @@ Sub asCreateHtml_JyokenJavascript_KaikeiTanni()
 %>
 <script type="text/javascript">
 <!--
+
+$(function(){
+	// セレクト変更時処理
+	$("#selKaikeiTanni").change(function(){
+		afLoadYosanGroupSelect($("#selKaikeiTanni").val());
+		afLoadYosanKanriSelect($("#selKaikeiTanni").val());
+	})
+	// キーアップ時処理
+	$("#selKaikeiTanni").keyup(function(e){
+		switch (e.keyCode) {
+			case 38: // 『↑』押下時
+			case 40: // 『↓』押下時
+				$(this).trigger("click");
+				break;
+		}
+	});
+})
+
 // 初期表示処理
 function asInitDispJyoken_KaikeiTanni() {
 	$("#selKaikeiTanni").val("<%= xstrInitJyoken_KaikeiTanni%>");

@@ -1,5 +1,12 @@
-<!-- Rev 18.1.12 jyoken_A3_13_DelicaSign.asp -->
+<!-- Rev 20.7.31 jyoken_A3_13_DelicaSign.asp -->
 <%
+'************************************************************************
+'*  ファイル名  : jyoken_A3_13_DelicaSign.asp
+'*  機能概要    : 
+'*  備考        : 更新履歴コメント部追記（Rev 20.7.31）
+'*  更新履歴    : Rev 20.7.31  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
+'************************************************************************
+
 Response.Charset = "Shift_JIS"
 
 Dim xintInitJyoken_DelicaSign
@@ -111,21 +118,20 @@ Sub asCreateSQL_Where_DelicaSign(ByVal vstrSessionId, ByVal vstrWorkDateTime, By
 Dim xSql
         xSql = ""
         xSql = xSql & " AND EXISTS "
-	    xSql = xSql & "( "
-	    xSql = xSql & " SELECT [UM_K商品マスタ基本属性部].[予備エリア（２）]"
-	    xSql = xSql & " FROM [UM_K商品マスタ基本属性部] WITH(NOLOCK) "
-	    xSql = xSql & " WHERE "
-	    xSql = xSql & "  [UM_K商品マスタ基本属性部].[JIコード] = [TBL_検索対象].[JIコード]"
-        xSql = xSql & " AND [UM_K商品マスタ基本属性部].[仕入先CD] = " & Session("wk_ComCd")
+	    xSql = xSql & "     (SELECT [UM_K商品マスタ基本属性部].[予備エリア（２）]"
+	    xSql = xSql & "        FROM [UM_K商品マスタ基本属性部] WITH(NOLOCK) "
+	    xSql = xSql & "       WHERE [UM_K商品マスタ基本属性部].[仕入先CD] = " & Session("wk_ComCd")
+	    xSql = xSql & "         AND [UM_K商品マスタ基本属性部].[グループコード] = '" & aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_GROUP_CD, vintWorkIndex) & "'"
+	    xSql = xSql & "         AND [UM_K商品マスタ基本属性部].[JIコード] = [TBL_検索対象].[JIコード]"
         If Cint(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_DELICA_SIGN_FLAG, vintWorkIndex)) <> 1 Then
-	        xSql = xSql & " AND [UM_K商品マスタ基本属性部].[予備エリア（２）] = ? "
+	        xSql = xSql & "         AND [UM_K商品マスタ基本属性部].[予備エリア（２）] = ? "
 	        Call rSqlControlInfo.AddCommonVarchar(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_DELICA_SIGN , vintWorkIndex),2)
         Else
-	        xSql = xSql & " AND [UM_K商品マスタ基本属性部].[予備エリア（２）] <> ? "
+	        xSql = xSql & "         AND [UM_K商品マスタ基本属性部].[予備エリア（２）] <> ? "
 	        Call rSqlControlInfo.AddCommonVarchar(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_DELICA_SIGN , vintWorkIndex),2) 
         End If  
-        xSql = xSql & ") " 
-    	Call rSqlControlInfo.AddCommonSql(xSql)	        
+        xSql = xSql & "     ) " 
+    	Call rSqlControlInfo.AddCommonSql(xSql)
     END If
 End Sub
 %>

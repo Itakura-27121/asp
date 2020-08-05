@@ -20,6 +20,7 @@
 '*              : Rev 13.9.26  パラメータ化クエリ導入 by 吉村
 '*              : Rev 16.9.26  No.16_037 国分商品検索画面改修 表示順に「指定コード順(該当無し表示)」追加 by 末永
 '*              : Rev 17.10.5  No.17_050 セッションチェックを cfSessionCheck_sf() に置き換え by 松尾
+'*              : Rev 20.7.31  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '************************************************************************
 	Dim xIdx
 	Dim xSqlControler
@@ -29,10 +30,11 @@
 	Dim xTempCnt
 	Dim xTempTbl()
 	Dim xCount
-    Dim xNoDataCount
+	Dim xNoDataCount
 	Dim xOrder
-    Dim xShiteiCodeKbn
-    Dim xMakeSqlFlg
+	Dim xShiteiCodeKbn
+	Dim xMakeSqlFlg
+	Dim xGroupCd
 	'POST値保持用変数
 	Dim xstrSessionId
 	Dim xstrWorkDateTime
@@ -61,6 +63,7 @@ On Error Resume Next
 	xblnWorkDeleteFlag = (Trim(CStr(Request("hidWorkDeleteFlag"))) = "1")
 	xblnWorkInitFlag   = (Trim(CStr(Request("hidWorkInitFlag"))) = "1")
 	
+	
 	'--------------------------------------------------------
 	' セッションチェック
 	'--------------------------------------------------------
@@ -82,13 +85,16 @@ On Error Resume Next
 	'   ※検索IDが0以上の場合のみ登録処理を行う
 	'----------------------------------------------
 	If xintJyokenId > 0 Then
-		xTimer = Timer()
+		'登録時に取得したグループコードを変数に保持
+		xGroupCd = ""
 		If Not afRegistWorkJyoken(xstrSessionId, xstrWorkDateTime, xintJyokenId)  Then
 			Call csOutputLogTxt(err.number, "(ajax_execute_search_display.asp):検索条件登録失敗", "Error", SESSION("PROCID"))	
 			Call asReturn(-99)
+		Else
+			xGroupCd = aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_GROUP_CD, xintJyokenId)
 		End If
-		Call csPutActionLog("debug_action_asp", "時間計測", "[" & Session.SessionID & "]検索条件登録 - " & ((Timer() - xTimer) * 1000) & "[ミリ秒]", SESSION("PROCID"), "S", Session("wk_ComCD"))
 	End If
+	
 	
 	'----------------------------------------------
 	' ワークデータ初期化
@@ -246,7 +252,7 @@ Function afInsertWorkData()
     afInsertWorkData = False
 
 	Call xSqlControler.SetEnable_ForDisplay()
-	Call xSqlControler.MakeSql(xintMeisaiKubun, xstrOrderTarget, xstrOrderKubun, xstrSearchTarget, xstrSessionId, xstrWorkDateTime, Session("wk_ComCd"), xstrKaikeiTanni, xShiteiCodeKbn)
+	Call xSqlControler.MakeSql(xintMeisaiKubun, xstrOrderTarget, xstrOrderKubun, xstrSearchTarget, xstrSessionId, xstrWorkDateTime, Session("wk_ComCd"), xstrKaikeiTanni, xGroupCd, xShiteiCodeKbn)
 	If err <> 0 Then
 		Call csOutputLogTxt(err.number, "(ajax_execute_search_display.asp):MakeSqlエラー：" & err.Description, "Error", SESSION("PROCID"))	
 		Set xSqlControler = Nothing
