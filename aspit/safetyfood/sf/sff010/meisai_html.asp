@@ -59,6 +59,7 @@ Sub asCreateHtml_Meisai()
 	<input type="hidden" name="hidBaseDate" value="<%= agstrBaseDate %>">
 	<input type="hidden" name="hidJICode" value="<%= agstrJICode %>">
 	<input type="hidden" name="hidKaikeiUnit" value="<%= agstrKaikeiUnit %>">
+	<input type="hidden" name="hidGroupCd" value="<%= agstrGroupCd %>">
 	<input type="hidden" name="hidStartMode" value="2">
 	<input type="hidden" name="hidDataCategory">
 	<input type="hidden" name="hidKomokuCategory">
