@@ -1,4 +1,4 @@
-<!-- Rev 17.10.5 default_vbs.asp -->
+<!-- Rev 20.7.23 default_vbs.asp -->
 <%
 Response.Charset = "Shift_JIS"
 %>
@@ -13,7 +13,8 @@ Response.Charset = "Shift_JIS"
 '*  			: Rev13.10.31 画像ファイル名 取得方法変更 by tamura
 '*  更新履歴    : Rev 16.11.16 No.16_037 国分商品検索画面改修(ﾀｲﾄﾙ取得部分の修正) by 藤本 
 '*              : Rev 17.10.5  No.17_050 セッションチェックを cfSessionCheck_sf() に置き換え by 松尾
-'*              : Rev 17.11.27 アクセスログ登録処理を追加のため、変数(xstrGamenmei)追加 by 矢俣 
+'*              : Rev 17.11.27 アクセスログ登録処理を追加のため、変数(xstrGamenmei)追加 by 矢俣
+'*              : Rev 20.7.23  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '************************************************************************
 	'■変数宣言
 	Dim agintDefault_ErrCd			'エラーコード
@@ -21,6 +22,7 @@ Response.Charset = "Shift_JIS"
 	Dim agstrDefault_WorkDateTime	'ワーク日時
 	Dim agstrBaseDate				'基準日
 	Dim agstrJICode					'JIコード
+	Dim agstrGroupCd				'グループコード
 	Dim agstrKaikeiUnit				'会計単位
 	Dim agintPatternID				'パターンID
 	Dim agintDataCategory			'データカテゴリ（商品情報orITF情報or・・・）
@@ -59,7 +61,8 @@ Sub asInitialize()
 '*  更新履歴	: Rev11.10.11 新規作成 by 土井
 '*              : Rev 13.8.8  国分ｸﾞﾙｰﾌﾟ外表示対応 by tamura
 '*  更新履歴    : Rev 16.11.16 No.16_037 国分商品検索画面改修(ﾀｲﾄﾙ取得部分の修正) by 藤本 
-'*              : Rev 17.11.27 アクセスログ登録処理を追加 by 矢俣 
+'*              : Rev 17.11.27 アクセスログ登録処理を追加 by 矢俣
+'*              : Rev 20.7.23  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '************************************************************************
 	Dim xIndex
     Dim xstrCategoryName
@@ -94,6 +97,11 @@ Sub asInitialize()
 	If Trim(CStr(Request("hidKaikeiUnit"))) <> "" Then
 		agstrKaikeiUnit = Trim(CStr(Request("hidKaikeiUnit")))
 	End If
+	'グループコード
+	agstrGroupCd = ""
+	If Trim(CStr(Request("hidGroupCd"))) <> "" Then
+		agstrGroupCd = Trim(CStr(Request("hidGroupCd")))
+	End If
 	'プログラム
 	agstrProgramGroupOutFlg = ""
 	If Trim(CStr(Request("hidProgramGroupOutFlg"))) <> "" Then
@@ -107,6 +115,20 @@ Sub asInitialize()
 		agintDefault_ErrCd = 99
 		Exit Sub
 	End If
+
+
+	'--------------------------------------------------
+	' グループコードを取得
+	'--------------------------------------------------
+	If agstrKaikeiUnit = "" Then
+		'引継ぎ会計単位が無い場合はユーザの所属会計単位を取得しておく
+		agstrKaikeiUnit = afGetUserKaikeiUnit()
+	End If
+	If agstrGroupCd = "" Then
+		'引継ぎグループコードがない場合、取得済みの会計単位からグループコードを取得
+		agstrGroupCd = afGetGroupCd()
+	End If
+
 
 	'--------------------------------------------------
 	' 初期表示時

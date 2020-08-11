@@ -1,7 +1,13 @@
-<!-- Rev18.8.22 common_vbs.asp -->
+<!-- Rev 20.7.23 common_vbs.asp -->
 <%
 Response.Charset = "Shift_JIS"
 
+'************************************************************************
+'*  ファイル名  : common_vbs.asp
+'*  機能概要    : 
+'*  備考        : 更新履歴コメント部追記（Rev 20.7.23）
+'*  更新履歴    : Rev 20.7.23  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
+'************************************************************************
 '■定数宣言
 'プログラムID
 Const P_CON_PGID = "SFF010"
@@ -94,6 +100,7 @@ Function afGetPBNBKubun(xJICode)
 '*  備考		: 
 '*  更新履歴	: Rev11.10.11 新規作成 by 土井
 '*              : Rev18.8.22  PBサインの区分値変更への対応漏れ修正 by 鈴木
+'*              : Rev20.7.23  グループコードを条件に追加 by 鈴木
 '************************************************************************
 	Dim xSql
 	Dim xTempCnt
@@ -106,9 +113,11 @@ Function afGetPBNBKubun(xJICode)
 	' 国分用テーブルから優先して検索
 	'-------------------------------------------------------------------
 	xSql = ""
-	xSql = xSql & " SELECT IsNull(PBサイン,'') FROM UM_K商品マスタ基本属性部"
+	xSql = xSql & "SELECT IsNull(PBサイン,'')"
+	xSql = xSql & "  FROM UM_K商品マスタ基本属性部"
 	xSql = xSql & " WHERE 仕入先CD = " & CLng(Session("Wk_ComCd"))
-	xSql = xSql & "		AND JIコード = '" & xJICode & "'"
+	xSql = xSql & "   AND グループコード = '" & agstrGroupCd & "'"
+	xSql = xSql & "   AND JIコード = '" & xJICode & "'"
 	'SQL実行
 	Select Case cfMkArraySearchDataSecond(xSql, xTempCnt, xTempTbl, False)
 		Case SQL_NG
@@ -164,12 +173,14 @@ Function afDelToInsertAccessShohin(xSearchDate, xWorkDateTime, xJICode, xPBNB)
 '*  戻り値		: なし
 '*  備考		: 
 '*  更新履歴	: Rev11.10.11 新規作成 by 土井
+'*              : Rev20.7.23  グループコードを条件に追加 by 鈴木
 '************************************************************************
 	Dim xSql
 
 On Error Resume Next
 	
 	afDelToInsertAccessShohin = False
+	
 	
 	'--------------------------------------------------------------------
 	' トランザクション処理（Delete→Insert）
@@ -182,6 +193,7 @@ On Error Resume Next
 	xSql = xSql & "  WHERE 検索日付   = '" & xSearchDate & "'"
 	xSql = xSql & "	   AND 利用者区分 = " & CInt(Session("Wk_ComType"))
 	xSql = xSql & "	   AND 企業CD     = " & CLng(Session("Wk_ComCd"))
+	xSql = xSql & "	   AND グループコード   = '" & agstrGroupCd & "'"
 	xSql = xSql & "	   AND 商品区分   = '" & xPBNB & "'"
 	xSql = xSql & "	   AND JICD       = '" & xJICode & "'"
 	xSql = xSql & "	   AND ﾕｰｻﾞID     = '" & CStr(Session("LogonID")) & "'"
@@ -203,6 +215,7 @@ On Error Resume Next
 	xSql = xSql & "     ( 検索日付"
 	xSql = xSql & "     , 利用者区分"
 	xSql = xSql & "     , 企業CD"
+	xSql = xSql & "     , グループコード"
 	xSql = xSql & "     , 商品区分"
 	xSql = xSql & "     , JICD"
 	xSql = xSql & "     , ﾕｰｻﾞID"
@@ -214,6 +227,7 @@ On Error Resume Next
 	xSql = xSql & "		'" & xSearchDate & "'"
 	xSql = xSql & ",	" & CInt(Session("Wk_ComType"))
 	xSql = xSql & ",	" & CLng(Session("Wk_ComCd"))
+	xSql = xSql & ",	'" & agstrGroupCd & "'"
 	xSql = xSql & ",	'" & xPBNB & "'"
 	xSql = xSql & ",	'" & xJICode & "'"
 	xSql = xSql & ",	'" & CStr(Session("LogonID")) & "'"
@@ -248,6 +262,7 @@ Sub asCreateWorkData()
 '*  戻り値		: なし
 '*  備考		: 
 '*  更新履歴	: Rev11.10.11 新規作成 by 土井
+'*              : Rev20.7.23  会計単位、グループコードをセット by 鈴木
 '************************************************************************
 	Dim xSql
 	
@@ -255,24 +270,37 @@ Sub asCreateWorkData()
 	agstrSessionID = Session.SessionID
 
 	xSql = ""
-	xSql = xSql & " INSERT INTO WM_DFS検索結果 ("
-	xSql = xSql & " SESSIONID, 作成日時, JIコード, JANメーカーコード, メーカーコード"
-	xSql = xSql & ", カテゴリーコード_大, カテゴリーコード_中, カテゴリーコード_小"
-	xSql = xSql & ", 会計単位, 選択ﾌﾗｸﾞ, 件数, 表示順, 出力順) "
-	xSql = xSql & " VALUES ("
-	xSql = xSql & " '" & agstrSessionID & "'"
-	xSql = xSql & ", '" & agstrDefault_WorkDateTime & "'"
-	xSql = xSql & ", '" & agstrJICode & "'"
-	xSql = xSql & ", '0'"
-	xSql = xSql & ", '0'"
-	xSql = xSql & ", '0'"
-	xSql = xSql & ", '0'"
-	xSql = xSql & ", '0'"
-	xSql = xSql & ", '0'"
-	xSql = xSql & ", 1"
-	xSql = xSql & ", 1"
-	xSql = xSql & ", 1"
-	xSql = xSql & ", 1)"
+	xSql = xSql & "INSERT INTO WM_DFS検索結果"
+	xSql = xSql & "     ( SESSIONID"
+	xSql = xSql & "     , 作成日時"
+	xSql = xSql & "     , JIコード"
+	xSql = xSql & "     , JANメーカーコード"
+	xSql = xSql & "     , メーカーコード"
+	xSql = xSql & "     , カテゴリーコード_大"
+	xSql = xSql & "     , カテゴリーコード_中"
+	xSql = xSql & "     , カテゴリーコード_小"
+	xSql = xSql & "     , 会計単位"
+	xSql = xSql & "     , グループコード"
+	xSql = xSql & "     , 選択ﾌﾗｸﾞ"
+	xSql = xSql & "     , 件数"
+	xSql = xSql & "     , 表示順"
+	xSql = xSql & "     , 出力順"
+	xSql = xSql & ") VALUES ("
+	xSql = xSql & "       '" & agstrSessionID & "'"
+	xSql = xSql & "     , '" & agstrDefault_WorkDateTime & "'"
+	xSql = xSql & "     , '" & agstrJICode & "'"
+	xSql = xSql & "     , '0'"
+	xSql = xSql & "     , '0'"
+	xSql = xSql & "     , '0'"
+	xSql = xSql & "     , '0'"
+	xSql = xSql & "     , '0'"
+	xSql = xSql & "     , '" & agstrKaikeiUnit & "'"
+	xSql = xSql & "     , '" & agstrGroupCd & "'"
+	xSql = xSql & "     , 1"
+	xSql = xSql & "     , 1"
+	xSql = xSql & "     , 1"
+	xSql = xSql & "     , 1"
+	xSql = xSql & ")"
 	
 	'SQL実行
 	objConn.execute xSql
@@ -307,7 +335,7 @@ Sub asUpdateWorkData()
 	'SQL実行
 	objConn.execute xSql, xCount
 	If err <> 0 Then
-		Call csOutputLogTxt(err.number, "asCreateWorkData(common_vbs.asp):" & err.Description & "【SQL】" & xSql, "Error", SESSION("PROCID"))	
+		Call csOutputLogTxt(err.number, "asUpdateWorkData(common_vbs.asp):" & err.Description & "【SQL】" & xSql, "Error", SESSION("PROCID"))	
 		Exit Sub
 	End If
 	
@@ -341,7 +369,7 @@ Sub asUpdateWorkData2()
 	'SQL実行
 	objConn.execute xSql, xCount
 	If err <> 0 Then
-		Call csOutputLogTxt(err.number, "asCreateWorkData(common_vbs.asp):" & err.Description & "【SQL】" & xSql, "Error", SESSION("PROCID"))	
+		Call csOutputLogTxt(err.number, "asUpdateWorkData2(common_vbs.asp):" & err.Description & "【SQL】" & xSql, "Error", SESSION("PROCID"))	
 		Exit Sub
 	End If
 	
@@ -359,7 +387,7 @@ Sub asUpdateWorkData2()
 	'SQL実行
 	objConn.execute xSql, xCount
 	If err <> 0 Then
-		Call csOutputLogTxt(err.number, "asCreateWorkData(common_vbs.asp):" & err.Description & "【SQL】" & xSql, "Error", SESSION("PROCID"))	
+		Call csOutputLogTxt(err.number, "asUpdateWorkData2(common_vbs.asp):" & err.Description & "【SQL】" & xSql, "Error", SESSION("PROCID"))	
 		Exit Sub
 	End If
 	
@@ -369,3 +397,79 @@ Sub asUpdateWorkData2()
 	
 End Sub
 %>
+
+
+<%
+Function afGetUserKaikeiUnit()
+'************************************************************************
+'*  関数名		: Function afGetUserKaikeiUnit() 
+'*  機能概要	: ユーザの所属会計単位を取得
+'*  引数		: 無し
+'*  戻り値		: 会計単位
+'*  備考		: 
+'*  更新履歴	: Rev 20.7.23  新規作成 by 鈴木
+'************************************************************************
+	Dim xSql
+	Dim xTempCnt
+	Dim xTempTbl()
+	
+	'初期値セット
+	afGetUserKaikeiUnit = ""
+	
+	'-------------------------------------------------------------------
+	' 国分用テーブルから優先して検索
+	'-------------------------------------------------------------------
+	xSql = ""
+	xSql = xSql & "SELECT IsNull(会計単位, '')"
+	xSql = xSql & "  FROM UM_Kユーザーマスタ WITH(NOLOCK)"
+	xSql = xSql & " WHERE 仕入先CD = " & CLng(Session("Wk_ComCd"))
+	xSql = xSql & "   AND ユーザーID = '" & CStr(Session("SSOLogonID")) & "'"
+	'SQL実行
+	Select Case cfMkArraySearchDataSecond(xSql, xTempCnt, xTempTbl, False)
+		Case SQL_NG
+			Call csOutputLogTxt(err.number, "afGetUserKaikeiUnit(common_vbs.asp):" & err.Description & "【SQL】" & xSql, "Error", SESSION("PROCID"))	
+		Case SQL_DATA_NONE
+			'管理者ログオンの場合など、SSOしていない場合は取得できない
+		Case Else
+			afGetUserKaikeiUnit = Trim(CStr(xTempTbl(0, 0)))
+	End Select
+
+End Function
+%>
+
+
+<%
+Function afGetGroupCd()
+'************************************************************************
+'*  関数名		: Function afGetGroupCd() 
+'*  機能概要	: 会計単位のグループコードを取得
+'*  引数		: 無し
+'*  戻り値		: 会計単位
+'*  備考		: 
+'*  更新履歴	: Rev 20.7.23  新規作成 by 鈴木
+'************************************************************************
+	Dim xSql
+	Dim xTempCnt
+	Dim xTempTbl()
+	
+	'初期値セット
+	afGetGroupCd = ""
+	
+	xSql = ""
+	xSql = xSql & "SELECT グループコード"
+	xSql = xSql & "  FROM UM_K会計単位マスタ "
+	xSql = xSql & " WHERE 仕入先CD = " & CLng(Session("Wk_ComCd"))
+	xSql = xSql & "   AND 会計単位 = '" & agstrKaikeiUnit & "'"
+	'SQL実行
+	Select Case cfMkArraySearchDataSecond(xSql, xTempCnt, xTempTbl, False)
+		Case SQL_NG
+			Call csOutputLogTxt(err.number, "afGetGroupCd(common_vbs.asp):" & err.Description & "【SQL】" & xSql, "Error", SESSION("PROCID"))	
+		Case SQL_DATA_NONE
+		Case Else
+			afGetGroupCd = Trim(CStr(xTempTbl(0, 0)))
+	End Select
+
+End Function
+%>
+
+

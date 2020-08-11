@@ -1,5 +1,12 @@
-<!-- Rev 13.9.26 jyoken_A5_02_ShubetsuDosu.asp -->
+<!-- Rev 20.7.31 jyoken_A5_02_ShubetsuDosu.asp -->
 <%
+'************************************************************************
+'*  ファイル名  : jyoken_A5_02_ShubetsuDosu.asp
+'*  機能概要    : 
+'*  備考        : 更新履歴コメント部追記（Rev 20.7.31）
+'*  更新履歴    : Rev 20.7.31  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
+'************************************************************************
+
 Response.Charset = "Shift_JIS"
 
 Dim xstrInitJyoken_ShubetsuDosu
@@ -150,25 +157,7 @@ End Sub
 
 
 <%
-'SQLの条件文を作成する(Rev 13.9.26：使用終了、asCreateSQL_Where_ShubetsuDosuに差し替え)
-Function afCreateSQL_Where_ShubetsuDosu(xSessionId, xWorkDateTime, xWorkIndex)
-	Dim xSql
-	xSql = ""
-	
-	If (aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_SHUBETSU_DOSU, xWorkIndex) <> "") Then
-		xSql = xSql & " AND EXISTS "
-		xSql = xSql & "(SELECT 'X'"
-		xSql = xSql & " FROM UM_K商品マスタ基本属性部"
-		xSql = xSql & " WHERE UM_K商品マスタ基本属性部.仕入先CD = " & Session("wk_ComCd")
-		xSql = xSql & " AND UM_K商品マスタ基本属性部.酒類種別コード = '" & Left(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_SHUBETSU_DOSU, xWorkIndex),2) & "'"
-		xSql = xSql & " AND UM_K商品マスタ基本属性部.酒類度数コード = '" & Right(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_SHUBETSU_DOSU, xWorkIndex),1) & "'"
-		xSql = xSql & " AND TBL_検索対象.JIコード = UM_K商品マスタ基本属性部.JIコード"
-		xSql = xSql & ")"
-	End If
-	
-	afCreateSQL_Where_ShubetsuDosu = xSql
-End Function
-
+'SQLの条件文を作成する
 Sub asCreateSQL_Where_ShubetsuDosu(ByVal vstrSessionId, ByVal vstrWorkDateTime, ByVal vintWorkIndex, ByRef rSqlControlInfo)
 	Dim xSql
 	xSql = ""
@@ -178,11 +167,13 @@ Sub asCreateSQL_Where_ShubetsuDosu(ByVal vstrSessionId, ByVal vstrWorkDateTime, 
 		xSql = xSql & "(SELECT *"
 		xSql = xSql & "   FROM UM_K商品マスタ基本属性部 WITH(NOWAIT)"
 		xSql = xSql & "  WHERE UM_K商品マスタ基本属性部.仕入先CD = ?"
+		xSql = xSql & "    AND UM_K商品マスタ基本属性部.グループコード = ?"
+		xSql = xSql & "    AND UM_K商品マスタ基本属性部.JIコード = TBL_検索対象.JIコード"
 		xSql = xSql & "    AND UM_K商品マスタ基本属性部.酒類種別コード = ?"
 		xSql = xSql & "    AND UM_K商品マスタ基本属性部.酒類度数コード = ?"
-		xSql = xSql & "    AND UM_K商品マスタ基本属性部.JIコード = TBL_検索対象.JIコード"
 		xSql = xSql & ")"
 		Call rSqlControlInfo.AddCommonNumeric(Session("wk_ComCD"), 8, 0)														'仕入先CD:Numeric(8, 0)
+		Call rSqlControlInfo.AddCommonVarchar(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_GROUP_CD, vintWorkIndex), 3)				'グループコード:Varchar(3)
 		Call rSqlControlInfo.AddCommonVarchar(Left(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_SHUBETSU_DOSU, vintWorkIndex), 2), 2)	'酒類種別コード:Varchar(2)
 		Call rSqlControlInfo.AddCommonVarchar(Right(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_SHUBETSU_DOSU, vintWorkIndex),1), 1)	'酒類度数コード:Varchar(1)
 		Call rSqlControlInfo.AddCommonSql(xSql)

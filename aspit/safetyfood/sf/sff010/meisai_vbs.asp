@@ -1,7 +1,14 @@
-<!-- Rev18.7.23 meisai_vbs.asp -->
+<!-- Rev20.7.23 meisai_vbs.asp -->
 <%
 Response.Charset = "Shift_JIS"
-	
+
+'************************************************************************
+'*  ファイル名  : meisai_vbs.asp
+'*  機能概要    : 
+'*  備考        : 更新履歴コメント部追記（Rev 20.7.23）
+'*  更新履歴    : Rev 20.7.23  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
+'************************************************************************
+
 	'■変数宣言
 	'ワーク検索結果情報の保持配列
 	Dim apWork_RecordCnt
@@ -297,27 +304,35 @@ Function afInitialize_Meisai()
 	apMeisai_SiireWarimodosiCnt = 1
 	If agintKomokuCategory = P_CON_KAIKEIZOKUSEI or CInt(Trim(CStr(apCommand_CategoryTbl(P_SPECIAL_LAYOUT, agintKomokuCategoryIndex)))) = 1 Then
 		xSql = ""
-		xSql = xSql & " SELECT WM_DFS検索結果.JIコード"
-		xSql = xSql & ", (SELECT 名称 FROM MNT_DFSマスタコードリスト WHERE システム識別='K' AND 識別CD=5 AND 項目番号=5 AND コード = UM_K仕入割戻マスタ.リベート対象チャネル)"
-		xSql = xSql & ", UM_K仕入割戻マスタ.[リベート基準値（％）]"
-		xSql = xSql & ", UM_K仕入割戻マスタ.[リベート基準値（バラ）]"
-		xSql = xSql & " FROM (SELECT * FROM WM_DFS検索結果 WHERE WM_DFS検索結果.SESSIONID = '" & agstrSessionID & "'" 
-		xSql = xSql & "	AND WM_DFS検索結果.作成日時 = '" & agstrDefault_WorkDateTime & "'" 
-		xSql = xSql & "	AND WM_DFS検索結果.JIコード  <> ''"
-		xSql = xSql & "	AND WM_DFS検索結果.表示順 <> 0 "
+		xSql = xSql & "SELECT WM_DFS検索結果.JIコード"
+		xSql = xSql & "     , (SELECT 名称 FROM MNT_DFSマスタコードリスト WHERE システム識別='K' AND 識別CD=5 AND 項目番号=5 AND コード = UM_K仕入割戻マスタ.リベート対象チャネル)"
+		xSql = xSql & "     , UM_K仕入割戻マスタ.[リベート基準値（％）]"
+		xSql = xSql & "     , UM_K仕入割戻マスタ.[リベート基準値（バラ）]"
+		xSql = xSql & "  FROM (SELECT *"
+		xSql = xSql & "          FROM WM_DFS検索結果"
+		xSql = xSql & "         WHERE WM_DFS検索結果.SESSIONID = '" & agstrSessionID & "'" 
+		xSql = xSql & "           AND WM_DFS検索結果.作成日時 = '" & agstrDefault_WorkDateTime & "'" 
+		xSql = xSql & "           AND WM_DFS検索結果.JIコード  <> ''"
+		xSql = xSql & "           AND WM_DFS検索結果.表示順 <> 0 "
 		If xstrJICode = "" Then
-			xSql = xSql & "	AND WM_DFS検索結果.選択ﾌﾗｸﾞ = 1) WM_DFS検索結果"
+			xSql = xSql & "           AND WM_DFS検索結果.選択ﾌﾗｸﾞ = 1"
 		Else
-			xSql = xSql & "	AND WM_DFS検索結果.JIコード = '" & xstrJICode & "') WM_DFS検索結果"
-		End IF
-		xSql = xSql & " LEFT JOIN M_DFS商品情報_基本 ON"
-		xSql = xSql & "	(M_DFS商品情報_基本.JIコード = WM_DFS検索結果.JIコード)"
-		xSql = xSql & " LEFT JOIN (select * from UM_K商品マスタ基本属性部 WHERE 仕入先CD = " & CLng(Session("Wk_ComCd")) & ") UM_K商品マスタ基本属性部 ON"
-		xSql = xSql & "	(UM_K商品マスタ基本属性部.JIコード = WM_DFS検索結果.JIコード)"
-		xSql = xSql & " LEFT JOIN UM_K仕入割戻マスタ ON"
-		xSql = xSql & " (UM_K仕入割戻マスタ.会計単位 = '" & agstrKaikeiUnit &"'"
-		xSql = xSql & " AND UM_K仕入割戻マスタ.商品コード = UM_K商品マスタ基本属性部.国分商品コード)"
-		xSql = xSql & " ORDER BY WM_DFS検索結果.表示順, WM_DFS検索結果.JIコード, UM_K仕入割戻マスタ.リベート対象チャネル"
+			xSql = xSql & "           AND WM_DFS検索結果.JIコード = '" & xstrJICode & "'"
+		End If
+		xSql = xSql & "       ) WM_DFS検索結果"
+		xSql = xSql & "  LEFT JOIN"
+		xSql = xSql & "       UM_K商品マスタ基本属性部"
+		xSql = xSql & "    ON UM_K商品マスタ基本属性部.仕入先CD = " & CLng(Session("Wk_ComCd"))
+		xSql = xSql & "   AND UM_K商品マスタ基本属性部.グループコード = WM_DFS検索結果.グループコード"
+		xSql = xSql & "   AND UM_K商品マスタ基本属性部.JIコード = WM_DFS検索結果.JIコード"
+		xSql = xSql & "  LEFT JOIN"
+		xSql = xSql & "       UM_K仕入割戻マスタ"
+		xSql = xSql & "    ON UM_K仕入割戻マスタ.会計単位 = '" & agstrKaikeiUnit & "'"
+		xSql = xSql & "   AND UM_K仕入割戻マスタ.商品コード = UM_K商品マスタ基本属性部.国分商品コード"
+		xSql = xSql & " ORDER BY"
+		xSql = xSql & "       WM_DFS検索結果.表示順"
+		xSql = xSql & "     , WM_DFS検索結果.JIコード"
+		xSql = xSql & "     , UM_K仕入割戻マスタ.リベート対象チャネル"
 
 		Select Case cfMkArraySearchDataSecond(xSql, apMeisai_SiireWarimodosiCnt, apMeisai_SiireWarimodosiTbl, False)
 			Case SQL_NG

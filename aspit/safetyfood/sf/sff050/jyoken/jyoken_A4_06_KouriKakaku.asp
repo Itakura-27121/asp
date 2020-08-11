@@ -1,5 +1,12 @@
-<!-- Rev 17.10.5 jyoken_A4_06_KouriKakaku.asp -->
+<!-- Rev 20.7.31 jyoken_A4_06_KouriKakaku.asp -->
 <%
+'************************************************************************
+'*  ファイル名  : jyoken_A4_06_KouriKakaku.asp
+'*  機能概要    : 
+'*  備考        : 更新履歴コメント部追記（Rev 20.7.31）
+'*  更新履歴    : Rev 20.7.31  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
+'************************************************************************
+
 Response.Charset = "Shift_JIS"
 
 Dim xstrInitJyoken_KouriKakaku_From
@@ -140,65 +147,6 @@ End Sub
 
 
 <%
-'SQLの条件文を作成する(Rev 13.9.26：使用終了、asCreateSQL_Where_KouriKakakuに差し替え)
-Function afCreateSQL_Where_KouriKakaku(xSessionId, xWorkDateTime, xWorkIndex)
-	Dim xSql
-	afCreateSQL_Where_KouriKakaku = ""
-	
-	'検索対象が"自会計"以外の場合は検索条件としない ←2012/11/01 コメントアウト
-	'If Trim(CStr(Request("hidSearchTarget"))) <> "1" Then Exit Function
-	
-	xSql = ""
-	Select Case CInt(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KOURITANKA_KUBUN, xWorkIndex))
-		Case P_CON_SEARCH_KUBUN_CODE_SINGLE
-			If (aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KOURITANKA_FROM, xWorkIndex) <> "") Then
-				xSql = xSql & " AND EXISTS (SELECT 'X'"
-				xSql = xSql & "               FROM UM_K商品マスタ仕入先別属性部"
-				xSql = xSql & "              WHERE UM_K商品マスタ仕入先別属性部.仕入先CD = " & Session("wk_ComCd")
-				xSql = xSql & "                AND (   (    UM_K商品マスタ仕入先別属性部.旧_適用開始日  <= '" & Replace(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIJYUNDATE, xWorkIndex), "/", "") & "'"
-				xSql = xSql & "                         AND UM_K商品マスタ仕入先別属性部.新_適用開始日   > '" & Replace(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIJYUNDATE, xWorkIndex), "/", "") & "'"
-				xSql = xSql & "                         AND UM_K商品マスタ仕入先別属性部.旧_バラ小売単価 = '" & aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KOURITANKA_FROM, xWorkIndex) & "'"
-				xSql = xSql & "                        )"
-				xSql = xSql & "                     OR (    UM_K商品マスタ仕入先別属性部.新_適用開始日  <= '" & Replace(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIJYUNDATE, xWorkIndex), "/", "") & "'"
-				xSql = xSql & "                         AND UM_K商品マスタ仕入先別属性部.新_バラ小売単価 = '" & aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KOURITANKA_FROM, xWorkIndex) & "'"
-				xSql = xSql & "                        )"
-				xSql = xSql & "                    )"
-				xSql = xSql & "                AND UM_K商品マスタ仕入先別属性部.会計単位 = '" & aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KAIKEITANNI, xWorkIndex) & "'"
-				xSql = xSql & "                AND TBL_検索対象.JIコード = UM_K商品マスタ仕入先別属性部.JIコード"
-				xSql = xSql & "            )"
-			End If
-		Case P_CON_SEARCH_KUBUN_CODE_RANGE
-			If (aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KOURITANKA_FROM, xWorkIndex) <> "") Or (aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KOURITANKA_TO, xWorkIndex) <> "") Then
-				xSql = xSql & " AND EXISTS (SELECT 'X'"
-				xSql = xSql & "               FROM UM_K商品マスタ仕入先別属性部"
-				xSql = xSql & "              WHERE UM_K商品マスタ仕入先別属性部.仕入先CD = " & Session("wk_ComCd")
-				xSql = xSql & "                AND (   (    UM_K商品マスタ仕入先別属性部.旧_適用開始日  <= '" & Replace(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIJYUNDATE, xWorkIndex), "/", "") & "'"
-				xSql = xSql & "                         AND UM_K商品マスタ仕入先別属性部.新_適用開始日   > '" & Replace(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIJYUNDATE, xWorkIndex), "/", "") & "'"
-				If aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KOURITANKA_FROM, xWorkIndex) <> "" Then
-					xSql = xSql & "                         AND UM_K商品マスタ仕入先別属性部.旧_バラ小売単価 >= '" & aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KOURITANKA_FROM, xWorkIndex) & "'"
-				End If
-				If aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KOURITANKA_TO, xWorkIndex) <> "" Then
-					xSql = xSql & "                         AND UM_K商品マスタ仕入先別属性部.旧_バラ小売単価 <= '" & aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KOURITANKA_TO, xWorkIndex) & "'"
-				End If
-				xSql = xSql & "                        )"
-				xSql = xSql & "                     OR (    UM_K商品マスタ仕入先別属性部.新_適用開始日  <= '" & Replace(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIJYUNDATE, xWorkIndex), "/", "") & "'"
-				If aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KOURITANKA_FROM, xWorkIndex) <> "" Then
-					xSql = xSql & "                         AND UM_K商品マスタ仕入先別属性部.新_バラ小売単価 >= '" & aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KOURITANKA_FROM, xWorkIndex) & "'"
-				End If
-				If aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KOURITANKA_TO, xWorkIndex) <> "" Then
-					xSql = xSql & "                         AND UM_K商品マスタ仕入先別属性部.新_バラ小売単価 <= '" & aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KOURITANKA_TO, xWorkIndex) & "'"
-				End If
-				xSql = xSql & "                        )"
-				xSql = xSql & "                    )"
-				xSql = xSql & "                AND UM_K商品マスタ仕入先別属性部.会計単位 = '" & aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KAIKEITANNI, xWorkIndex) & "'"
-				xSql = xSql & "                AND TBL_検索対象.JIコード = UM_K商品マスタ仕入先別属性部.JIコード"
-				xSql = xSql & "            )"
-			End If
-	End Select
-	
-	afCreateSQL_Where_KouriKakaku = xSql
-End Function
-
 Sub asCreateSQL_Where_KouriKakaku(ByVal vstrSessionId, ByVal vstrWorkDateTime, ByVal vintWorkIndex, ByRef rSqlControlInfo)
 	Dim xSql
 	xSql = ""
@@ -206,67 +154,97 @@ Sub asCreateSQL_Where_KouriKakaku(ByVal vstrSessionId, ByVal vstrWorkDateTime, B
 	Select Case CInt(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KOURITANKA_KUBUN, vintWorkIndex))
 		Case P_CON_SEARCH_KUBUN_CODE_SINGLE
 			If (aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KOURITANKA_FROM, vintWorkIndex) <> "") Then
-                xSql = xSql & " AND EXISTS "
-	            xSql = xSql & "(SELECT *"
-	            If SESSION("PROCID") = P_CON_PGID Then
-			        xSql = xSql & " FROM M_DFS商品情報_検索 TBL_検索対象_SUB WITH(NOLOCK)"
-		        Else
-			        xSql = xSql & " FROM M_DFS_U商品情報_検索 TBL_検索対象_SUB WITH(NOLOCK)"
-		        End If
-                xSql = xSql & "   LEFT JOIN UM_K商品マスタ基本属性部 WITH(NOLOCK)"
-                xSql = xSql & "     ON TBL_検索対象_SUB.JIコード = UM_K商品マスタ基本属性部.JIコード"
-                xSql = xSql & "   LEFT JOIN UM_K商品マスタ仕入先別属性部 WITH(NOLOCK)"
-                xSql = xSql & "     ON TBL_検索対象_SUB.JIコード = UM_K商品マスタ仕入先別属性部.JIコード"
-    			xSql = xSql & "    AND UM_K商品マスタ仕入先別属性部.会計単位 = ?"
-                xSql = xSql & "    AND UM_K商品マスタ仕入先別属性部.仕入先CD = ? "
+				xSql = xSql & " AND EXISTS "
+				xSql = xSql & "(SELECT *"
+				If SESSION("PROCID") = P_CON_PGID Then
+					xSql = xSql & " FROM M_DFS商品情報_検索 TBL_検索対象_SUB WITH(NOLOCK)"
+				Else
+					xSql = xSql & " FROM M_DFS_U商品情報_検索 TBL_検索対象_SUB WITH(NOLOCK)"
+				End If
+				
+				xSql = xSql & "   LEFT JOIN"
+				xSql = xSql & "        UM_K商品マスタ基本属性部 WITH(NOLOCK)"
+				xSql = xSql & "     ON UM_K商品マスタ基本属性部.仕入先CD = ?"
+				xSql = xSql & "    AND UM_K商品マスタ基本属性部.グループコード = ?"
+				xSql = xSql & "    AND UM_K商品マスタ基本属性部.JIコード = TBL_検索対象_SUB.JIコード"
+				Call rSqlControlInfo.AddCommonNumeric(Session("wk_ComCD"), 8, 0)											'仕入先CD:Numeric(8, 0)
+				Call rSqlControlInfo.AddCommonVarchar(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_GROUP_CD, vintWorkIndex), 3)	'グループコード:Varchar(3)
+				
+				xSql = xSql & "   LEFT JOIN"
+				xSql = xSql & "        UM_K商品マスタ仕入先別属性部 WITH(NOLOCK)"
+				xSql = xSql & "     ON UM_K商品マスタ仕入先別属性部.仕入先CD = ? "
+				xSql = xSql & "    AND UM_K商品マスタ仕入先別属性部.JIコード = TBL_検索対象_SUB.JIコード"
+				xSql = xSql & "    AND UM_K商品マスタ仕入先別属性部.会計単位 = ?"
+				Call rSqlControlInfo.AddCommonNumeric(Session("wk_ComCD"), 8, 0)												'仕入先CD:Numeric(8, 0)
 				Call rSqlControlInfo.AddCommonVarchar(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KAIKEITANNI, vintWorkIndex), 2)	'会計単位:Varchar(2)
-                Call rSqlControlInfo.AddCommonNumeric(Session("wk_ComCD"), 8, 0)			'仕入先CD:Numeric(8, 0)
-                xSql = xSql & "   LEFT JOIN M_DFS商品情報_酒類_調理_価格 WITH(NOLOCK)"
-                xSql = xSql & "     ON TBL_検索対象_SUB.JIコード = M_DFS商品情報_酒類_調理_価格.JIコード"
- 	            xSql = xSql & "  WHERE "
-				xSql = xSql & " ("
-				xSql = xSql & afCreateSQL_KouriKakaku(vintWorkIndex, rSqlControlInfo)   '単価の取得
-                xSql = xSql & " = ? "
-                Call rSqlControlInfo.AddCommonNumeric(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KOURITANKA_FROM, vintWorkIndex), 9, 2)		'バラ小売単価:Numeric(9, 2)
-				xSql = xSql & " )"
+				
+				xSql = xSql & "   LEFT JOIN"
+				xSql = xSql & "        M_DFS商品情報_酒類_調理_価格 WITH(NOLOCK)"
+				xSql = xSql & "     ON M_DFS商品情報_酒類_調理_価格.JIコード = TBL_検索対象_SUB.JIコード"
+				
+				If SESSION("PROCID") = P_CON_PGID Then
+					xSql = xSql & "  WHERE "
+				Else
+					xSql = xSql & "  WHERE TBL_検索対象_SUB.グループコード = ?"
+					Call rSqlControlInfo.AddCommonVarchar(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_GROUP_CD, vintWorkIndex), 3)	'グループコード:Varchar(3)
+					xSql = xSql & "    AND "
+				End If
+				xSql = xSql & "        (" & afCreateSQL_KouriKakaku(vintWorkIndex, rSqlControlInfo) & " = ? )"
+				Call rSqlControlInfo.AddCommonNumeric(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KOURITANKA_FROM, vintWorkIndex), 9, 2)		'バラ小売単価:Numeric(9, 2)
 				xSql = xSql & "    AND TBL_検索対象.JIコード = TBL_検索対象_SUB.JIコード"
+				
 				xSql = xSql & ")"
+				
 				Call rSqlControlInfo.AddCommonSql(xSql)
+			
 			End If
 		Case P_CON_SEARCH_KUBUN_CODE_RANGE
 			If (aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KOURITANKA_FROM, vintWorkIndex) <> "") Or (aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KOURITANKA_TO, vintWorkIndex) <> "") Then
-                xSql = xSql & " AND EXISTS "
-	            xSql = xSql & "(SELECT *"
-	            If SESSION("PROCID") = P_CON_PGID Then
-			        xSql = xSql & " FROM M_DFS商品情報_検索 TBL_検索対象_SUB WITH(NOLOCK)"
-		        Else
-			        xSql = xSql & " FROM M_DFS_U商品情報_検索 TBL_検索対象_SUB WITH(NOLOCK)"
-		        End If
-                xSql = xSql & "   LEFT JOIN UM_K商品マスタ基本属性部 WITH(NOLOCK)"
-                xSql = xSql & "     ON TBL_検索対象_SUB.JIコード = UM_K商品マスタ基本属性部.JIコード"
-                xSql = xSql & "   LEFT JOIN UM_K商品マスタ仕入先別属性部 WITH(NOLOCK)"
-                xSql = xSql & "     ON TBL_検索対象_SUB.JIコード = UM_K商品マスタ仕入先別属性部.JIコード"
-    			xSql = xSql & "    AND UM_K商品マスタ仕入先別属性部.会計単位 = ?"
-                xSql = xSql & "    AND UM_K商品マスタ仕入先別属性部.仕入先CD = ?"
+				xSql = xSql & " AND EXISTS "
+				xSql = xSql & "(SELECT *"
+				If SESSION("PROCID") = P_CON_PGID Then
+					xSql = xSql & " FROM M_DFS商品情報_検索 TBL_検索対象_SUB WITH(NOLOCK)"
+				Else
+					xSql = xSql & " FROM M_DFS_U商品情報_検索 TBL_検索対象_SUB WITH(NOLOCK)"
+				End If
+				xSql = xSql & "   LEFT JOIN"
+				xSql = xSql & "        UM_K商品マスタ基本属性部 WITH(NOLOCK)"
+				xSql = xSql & "     ON UM_K商品マスタ基本属性部.仕入先CD = ?"
+				xSql = xSql & "    AND UM_K商品マスタ基本属性部.グループコード = ?"
+				xSql = xSql & "    AND UM_K商品マスタ基本属性部.JIコード = TBL_検索対象_SUB.JIコード"
+				Call rSqlControlInfo.AddCommonNumeric(Session("wk_ComCD"), 8, 0)											'仕入先CD:Numeric(8, 0)
+				Call rSqlControlInfo.AddCommonVarchar(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_GROUP_CD, vintWorkIndex), 3)	'グループコード:Varchar(3)
+				
+				xSql = xSql & "   LEFT JOIN"
+				xSql = xSql & "        UM_K商品マスタ仕入先別属性部 WITH(NOLOCK)"
+				xSql = xSql & "     ON UM_K商品マスタ仕入先別属性部.仕入先CD = ? "
+				xSql = xSql & "    AND UM_K商品マスタ仕入先別属性部.JIコード = TBL_検索対象_SUB.JIコード"
+				xSql = xSql & "    AND UM_K商品マスタ仕入先別属性部.会計単位 = ?"
+				Call rSqlControlInfo.AddCommonNumeric(Session("wk_ComCD"), 8, 0)												'仕入先CD:Numeric(8, 0)
 				Call rSqlControlInfo.AddCommonVarchar(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KAIKEITANNI, vintWorkIndex), 2)	'会計単位:Varchar(2)
-                Call rSqlControlInfo.AddCommonNumeric(Session("wk_ComCD"), 8, 0)			'仕入先CD:Numeric(8, 0)
-                xSql = xSql & "   LEFT JOIN M_DFS商品情報_酒類_調理_価格 WITH(NOLOCK)"
-                xSql = xSql & "     ON TBL_検索対象_SUB.JIコード = M_DFS商品情報_酒類_調理_価格.JIコード"
-                xSql = xSql & " WHERE TBL_検索対象.JIコード = TBL_検索対象_SUB.JIコード "
+				
+				xSql = xSql & "   LEFT JOIN"
+				xSql = xSql & "        M_DFS商品情報_酒類_調理_価格 WITH(NOLOCK)"
+				xSql = xSql & "     ON M_DFS商品情報_酒類_調理_価格.JIコード = TBL_検索対象_SUB.JIコード"
+				
+				xSql = xSql & " WHERE TBL_検索対象.JIコード = TBL_検索対象_SUB.JIコード "
+				If SESSION("PROCID") <> P_CON_PGID Then
+					xSql = xSql & "   AND TBL_検索対象_SUB.グループコード = ?"
+					Call rSqlControlInfo.AddCommonVarchar(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_GROUP_CD, vintWorkIndex), 3)	'グループコード:Varchar(3)
+				End If
 				If aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KOURITANKA_FROM, vintWorkIndex) <> "" Then
-                    xSql = xSql & " AND "
-					xSql = xSql & afCreateSQL_KouriKakaku(vintWorkIndex, rSqlControlInfo)   '単価の取得
-                    xSql = xSql & " >= ? "
-					Call rSqlControlInfo.AddCommonNumeric(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KOURITANKA_FROM, vintWorkIndex), 9, 2)			'旧_バラ小売単価:Numeric(9, 2)
+					xSql = xSql & "   AND " & afCreateSQL_KouriKakaku(vintWorkIndex, rSqlControlInfo) & " >= ? "
+					Call rSqlControlInfo.AddCommonNumeric(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KOURITANKA_FROM, vintWorkIndex), 9, 2)		'旧_バラ小売単価:Numeric(9, 2)
 				End If
 				If aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KOURITANKA_TO, vintWorkIndex) <> "" Then
-                    xSql = xSql & " AND "
-					xSql = xSql & afCreateSQL_KouriKakaku(vintWorkIndex, rSqlControlInfo)   '単価の取得
-                    xSql = xSql & " <= ? "
-					Call rSqlControlInfo.AddCommonNumeric(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KOURITANKA_TO, vintWorkIndex), 9, 2)			'旧_バラ小売単価:Numeric(9, 2)
+					xSql = xSql & "   AND " & afCreateSQL_KouriKakaku(vintWorkIndex, rSqlControlInfo) & " <= ? "
+					Call rSqlControlInfo.AddCommonNumeric(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KOURITANKA_TO, vintWorkIndex), 9, 2)		'旧_バラ小売単価:Numeric(9, 2)
 				End If
+				
 				xSql = xSql & ")"
+				
 				Call rSqlControlInfo.AddCommonSql(xSql)
+				
 			End If
 	End Select
 	

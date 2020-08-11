@@ -15,7 +15,8 @@
 '*  機能概要	: 明細選択時のajax処理
 '*  備考		:
 '*  更新履歴	: Rev 11.7.24 新規作成 by 鈴木
-'*          : Rev 17.10.5  No.17_050 セッションチェックを cfSessionCheck_sf() に置き換え by 松尾
+'*              : Rev 17.10.5  No.17_050 セッションチェックを cfSessionCheck_sf() に置き換え by 松尾
+'*              : Rev 20.7.31  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '************************************************************************
 	Dim xIdx
 	Dim xSql
@@ -117,9 +118,10 @@ On Error Resume Next
 			xSql = xSql & "        END + ' ' + IsNull(UM_K商品マスタ基本属性部.商品名漢字, M_DFS商品情報_基本.商品名_長) AS 表示名称"
 			xSql = xSql & "  FROM WM_DFS検索結果"
 			xSql = xSql & "  LEFT JOIN"
-			xSql = xSql & "       UM_K商品マスタ基本属性部"
-			xSql = xSql & "    ON WM_DFS検索結果.JIコード = UM_K商品マスタ基本属性部.JIコード"
-			xSql = xSql & "   AND UM_K商品マスタ基本属性部.仕入先CD = " & Session("wk_ComCd")
+			xSql = xSql & "       UM_K商品マスタ基本属性部 WITH(NOLOCK)"
+			xSql = xSql & "    ON UM_K商品マスタ基本属性部.仕入先CD = " & Session("wk_ComCd")
+			xSql = xSql & "   AND UM_K商品マスタ基本属性部.グループコード = WM_DFS検索結果.グループコード"
+			xSql = xSql & "   AND UM_K商品マスタ基本属性部.JIコード = WM_DFS検索結果.JIコード"
 			xSql = xSql & "  LEFT JOIN"
 			xSql = xSql & "       M_DFS商品情報_基本"
 			xSql = xSql & "    ON WM_DFS検索結果.JIコード = M_DFS商品情報_基本.JIコード"

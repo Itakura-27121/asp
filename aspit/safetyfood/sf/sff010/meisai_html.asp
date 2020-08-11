@@ -1,10 +1,14 @@
-<!-- Rev18.7.23 meisai_html.asp -->
+<!-- Rev20.7.23 meisai_html.asp -->
 <%
 Response.Charset = "Shift_JIS"
-%>
 
+'************************************************************************
+'*  ファイル名  : meisai_html.asp
+'*  機能概要    : 
+'*  備考        : 更新履歴コメント部追記（Rev 20.7.23）
+'*  更新履歴    : Rev 20.7.23  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
+'************************************************************************
 
-<%
 Dim apPopTenkaiName
 Dim apPopTenkaiData0
 Dim apPopTenkaiData1
@@ -59,6 +63,7 @@ Sub asCreateHtml_Meisai()
 	<input type="hidden" name="hidBaseDate" value="<%= agstrBaseDate %>">
 	<input type="hidden" name="hidJICode" value="<%= agstrJICode %>">
 	<input type="hidden" name="hidKaikeiUnit" value="<%= agstrKaikeiUnit %>">
+	<input type="hidden" name="hidGroupCd" value="<%= agstrGroupCd %>">
 	<input type="hidden" name="hidStartMode" value="2">
 	<input type="hidden" name="hidDataCategory">
 	<input type="hidden" name="hidKomokuCategory">

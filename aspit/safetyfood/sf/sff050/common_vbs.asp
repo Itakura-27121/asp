@@ -1,4 +1,4 @@
-<!-- Rev 19.1.7 common_vbs.asp -->
+<!-- Rev 20.7.31 common_vbs.asp -->
 <%
 '************************************************************************
 '*  ファイル名  : common_vbs.asp
@@ -14,6 +14,7 @@
 '*              : Rev 17.6.8   No.17_032  国分商品情報検索改修（営業問合先）要注意仕入先画像変更 by 西野
 '*              : Rev18.8.22  PBサインの区分値変更への対応漏れ修正、空白をキーワード登録しない by 鈴木
 '*              : Rev 19.1.7  No.18_050 国分様商品情報検索機能改修(s-892) by 松尾み
+'*              : Rev 20.7.31  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '************************************************************************
 Response.Charset = "Shift_JIS"
 
@@ -214,18 +215,20 @@ Function afRegistAccessShohin(xSessionId, xWorkDateTime)
 '*  戻り値		: True:成功 False:失敗
 '*  備考		: 
 '*  更新履歴	: Rev11.7.24 新規作成 by 鈴木
+'*              : Rev 20.7.31  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '************************************************************************
 	Dim xSql
 	
 On Error Resume Next
 	
 	afRegistAccessShohin = False
-		
+	
 	xSql = ""
 	xSql = xSql & "INSERT INTO L_検索履歴_商品ｱｸｾｽ"
 	xSql = xSql & "     ( 検索日付"
 	xSql = xSql & "     , 利用者区分"
 	xSql = xSql & "     , 企業CD"
+	xSql = xSql & "     , グループコード"
 	xSql = xSql & "     , 商品区分"
 	xSql = xSql & "     , JICD"
 	xSql = xSql & "     , ﾕｰｻﾞID"
@@ -236,13 +239,14 @@ On Error Resume Next
 	xSql = xSql & "SELECT '" & Left(cfSetDatetime(), 10) & "'"
 	xSql = xSql & "     , " & Session("wk_ComType")
 	xSql = xSql & "     , " & Session("wk_ComCd")
-    '                   ↓2：PB、9:企業PB はアクセスランキングの集計対象外(2)
+	xSql = xSql & "     , IsNull(UM_K商品マスタ基本属性部.グループコード, '')"
+	'                   ↓2：PB、9:企業PB はアクセスランキングの集計対象外(2)
 	xSql = xSql & "     , CASE WHEN IsNull(UM_K商品マスタ基本属性部.PBサイン, '') = '2' THEN '2'"
 	xSql = xSql & "            WHEN IsNull(UM_K商品マスタ基本属性部.PBサイン, '') = '9' THEN '2'"
-    xSql = xSql & "            WHEN IsNull(UM_K商品マスタ基本属性部.PBサイン, '') <> '' THEN '1'"
+	xSql = xSql & "            WHEN IsNull(UM_K商品マスタ基本属性部.PBサイン, '') <> '' THEN '1'"
 	xSql = xSql & "            ELSE CASE WHEN IsNull(M_DFS商品情報_基本.[ＰＢ／ＮＢ分類コード], '') = '2' THEN '2'"
 	xSql = xSql & "                      WHEN IsNull(M_DFS商品情報_基本.[ＰＢ／ＮＢ分類コード], '') = '9' THEN '2'"
-    xSql = xSql & "                      ELSE '1'"
+	xSql = xSql & "                      ELSE '1'"
 	xSql = xSql & "                  END "
 	xSql = xSql & "        END "
 	xSql = xSql & "     , WM_DFS検索結果.JIｺｰﾄﾞ"
@@ -250,11 +254,12 @@ On Error Resume Next
 	xSql = xSql & "     , '" & Session("SSOLogonID") & "'"
 	xSql = xSql & "     , '" & xSessionId & "'"
 	xSql = xSql & "     , '" & xWorkDateTime & "'"
-	xSql = xSql & "  FROM WM_DFS検索結果"
+	xSql = xSql & "  FROM WM_DFS検索結果 WITH(NOLOCK)"
 	xSql = xSql & "  LEFT JOIN"
-	xSql = xSql & "       UM_K商品マスタ基本属性部"
-	xSql = xSql & "    ON WM_DFS検索結果.JIｺｰﾄﾞ = UM_K商品マスタ基本属性部.JIコード"
-	xSql = xSql & "   AND UM_K商品マスタ基本属性部.仕入先CD = " & Session("wk_ComCd")
+	xSql = xSql & "       UM_K商品マスタ基本属性部 WITH(NOLOCK)"
+	xSql = xSql & "    ON UM_K商品マスタ基本属性部.仕入先CD = " & Session("wk_ComCd")
+	xSql = xSql & "   AND UM_K商品マスタ基本属性部.グループコード = WM_DFS検索結果.グループコード"
+	xSql = xSql & "   AND UM_K商品マスタ基本属性部.JIコード = WM_DFS検索結果.JIｺｰﾄﾞ"
 	xSql = xSql & "  LEFT JOIN"
 	xSql = xSql & "       M_DFS商品情報_基本"
 	xSql = xSql & "    ON WM_DFS検索結果.JIｺｰﾄﾞ = M_DFS商品情報_基本.JIコード"
@@ -268,7 +273,8 @@ On Error Resume Next
 	xSql = xSql & "            WHERE 検索日付 = '" & Left(cfSetDatetime(), 10) & "'"
 	xSql = xSql & "              AND 利用者区分 = " & Session("wk_ComType")
 	xSql = xSql & "              AND 企業CD = " & Session("wk_ComCd")
-	xSql = xSql & "              AND WM_DFS検索結果.JIｺｰﾄﾞ = L_検索履歴_商品ｱｸｾｽ.JICD"
+	xSql = xSql & "              AND L_検索履歴_商品ｱｸｾｽ.グループコード = IsNull(WM_DFS検索結果.グループコード, '')"
+	xSql = xSql & "              AND L_検索履歴_商品ｱｸｾｽ.JICD = WM_DFS検索結果.JIｺｰﾄﾞ"
 	xSql = xSql & "              AND ﾕｰｻﾞID = '" & Session("LogonID") & "'"
 	xSql = xSql & "              AND POSTﾕｰｻﾞID = '" & Session("SSOLogonID") & "'"
 	xSql = xSql & "              AND SESSIONID = '" & xSessionId & "'"

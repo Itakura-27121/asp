@@ -1,5 +1,11 @@
-<!-- Rev 18.1.12 include.asp -->
+<!-- Rev 20.7.31 include.asp -->
 <%
+'************************************************************************
+'*  ファイル名  : include.asp
+'*  機能概要    : 
+'*  備考        : 更新履歴コメント部追記（Rev 20.7.31）
+'*  更新履歴    : Rev 20.7.31  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
+'************************************************************************
 Response.Charset = "Shift_JIS"
 	
 	'■定数宣言
@@ -97,14 +103,15 @@ Response.Charset = "Shift_JIS"
 	Const P_CON_JYOKEN_KIKAN_KUBUN_RENEWAL_DATE       = 90	'期間区分_ﾘﾆｭｰｱﾙ日
 	Const P_CON_JYOKEN_KIKAN_KUBUN_SYUBAI_DATE        = 91	'期間区分_終売日
 	Const P_CON_JYOKEN_KIKAN_KUBUN_KAKAKU_KAITEI_DATE = 92	'期間区分_価格改定日
-	Const P_CON_JYOKEN_ALCOHOL_DOSU_FROM        = 93	'アルコール度数From
-	Const P_CON_JYOKEN_ALCOHOL_DOSU_TO          = 94	'アルコール度数To
-	Const P_CON_JYOKEN_DELICA_SIGN              = 95	'デリカサイン
-	Const P_CON_JYOKEN_NET_TSUHAN_SIGN          = 96	'ネット通販サイン
-	Const P_CON_JYOKEN_FROTIL_SIGN              = 97	'フロチルサイン
-    Const P_CON_JYOKEN_DELICA_SIGN_FLAG         = 98	'デリカサインフラグ
-    Const P_CON_JYOKEN_NET_TSUHAN_SIGN_FLAG     = 99	'ネット通販サインフラグ
-    Const P_CON_JYOKEN_FROTIL_SIGN_FLAG         = 100	'フロチルサインフラグ
+	Const P_CON_JYOKEN_ALCOHOL_DOSU_FROM              = 93	'アルコール度数From
+	Const P_CON_JYOKEN_ALCOHOL_DOSU_TO                = 94	'アルコール度数To
+	Const P_CON_JYOKEN_DELICA_SIGN                    = 95	'デリカサイン
+	Const P_CON_JYOKEN_NET_TSUHAN_SIGN                = 96	'ネット通販サイン
+	Const P_CON_JYOKEN_FROTIL_SIGN                    = 97	'フロチルサイン
+	Const P_CON_JYOKEN_DELICA_SIGN_FLAG               = 98	'デリカサインフラグ
+	Const P_CON_JYOKEN_NET_TSUHAN_SIGN_FLAG           = 99	'ネット通販サインフラグ
+	Const P_CON_JYOKEN_FROTIL_SIGN_FLAG               = 100	'フロチルサインフラグ
+	Const P_CON_JYOKEN_GROUP_CD                       = 101	'グループコード
 	
 	'■変数宣言
 	'ワークの検索条件保持配列
@@ -309,7 +316,8 @@ Function afRegistWorkJyoken(xSessionId, xWorkDateTime, xJyokenId)
 	Dim xSql
 	Dim xintTemp
 	Dim xarrTemp()
-    Dim xIdx
+	Dim xIdx
+	Dim xGroupCd
 	
 On Error Resume Next
 	
@@ -327,6 +335,27 @@ On Error Resume Next
 	afRegistKensakuWord(objBASP.Base64(Trim(CStr(Request("hidRiceDenGimu"))), 5))	'伝達義務対象原材料
 	afRegistKensakuWord(objBASP.Base64(Trim(CStr(Request("hidRiceSanchi" ))), 5))	'米原材料産地情報
 	err.Clear()
+	
+	
+	'--------------------------------------------------------
+	' ① グループコードの取得
+	'--------------------------------------------------------
+	xGroupCd = ""
+	xSql = ""
+	xSql = xSql & "SELECT グループコード"
+	xSql = xSql & "  FROM UM_K会計単位マスタ WITH(NOLOCK)"
+	xSql = xSql & " WHERE 仕入先CD = " & Session("wk_ComCd")
+	xSql = xSql & "   AND 会計単位 = '" & Trim(CStr(Request("hidKaikeiTanni"))) & "'"
+	'SQL実行
+	Select Case cfMkArraySearchDataSecond(xSql, xintTemp, xarrTemp, False)
+		Case SQL_SUCCESS
+			xGroupCd = xarrTemp(0, 0)
+		Case SQL_DATA_NONE
+			Call csOutputLogTxt(err.number, "afRegistWorkJyoken(include.asp):会計単位マスタ無し", "Error", SESSION("PROCID"))
+		Case SQL_NG
+			Call csOutputLogTxt(err.number, "afRegistWorkJyoken(include.asp):" & err.Description & "【SQL】" & xSql, "Error", SESSION("PROCID"))	
+			Exit Function
+	End Select
 	
 	
 	'--------------------------------------------------------
@@ -450,6 +479,7 @@ On Error Resume Next
 	xSql = xSql & "     , 期間区分_ﾘﾆｭｰｱﾙ日"
 	xSql = xSql & "     , 期間区分_終売日"
 	xSql = xSql & "     , 期間区分_価格改定日"
+	xSql = xSql & "     , グループコード"
 	xSql = xSql & ") VALUES ("
 	xSql = xSql & "       '" & xSessionId & "'"
 	xSql = xSql & "     , '" & xWorkDateTime & "'"
@@ -554,6 +584,7 @@ On Error Resume Next
 	xSql = xSql & "     , '" & Trim(CStr(Request("chkKikanKubun_RenewalDate"))) & "'"
 	xSql = xSql & "     , '" & Trim(CStr(Request("chkKikanKubun_SyubaiDate"))) & "'"
 	xSql = xSql & "     , '" & Trim(CStr(Request("chkKikanKubun_KakakuKaiteiDate"))) & "'"
+	xSql = xSql & "     , '" & xGroupCd & "'"
 	xSql = xSql & ")"
 	'SQL実行
 	objConn.execute(xSql)
@@ -982,6 +1013,7 @@ Function afGetWorkJyoken(xSessionId, xWorkDateTime, xWhereSql)
 	xSql = xSql & "     , デリカサインフラグ"
 	xSql = xSql & "     , ネット通販サインフラグ"
 	xSql = xSql & "     , フロチルサインフラグ"
+	xSql = xSql & "     , グループコード"
 	xSql = xSql & "  FROM WM_DFS検索条件"
 	xSql = xSql & " WHERE SESSIONID = '" & xSessionId & "'"
 	xSql = xSql & "   AND 作成日時  = '" & xWorkDateTime & "'"

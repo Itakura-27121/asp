@@ -1,5 +1,12 @@
-<!-- Rev 17.11.13 jyoken_A5_06_AlcoholDosu.asp -->
+<!-- Rev 20.7.31 jyoken_A5_06_AlcoholDosu.asp -->
 <%
+'************************************************************************
+'*  ファイル名  : jyoken_A5_06_AlcoholDosu.asp
+'*  機能概要    : 
+'*  備考        : 更新履歴コメント部追記（Rev 20.7.31）
+'*  更新履歴    : Rev 20.7.31  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
+'************************************************************************
+
 Response.Charset = "Shift_JIS"
 
 'アルコール度数情報保持配列
@@ -125,10 +132,9 @@ Sub asCreateSQL_Where_AlcoholDosu(ByVal vstrSessionId, ByVal vstrWorkDateTime, B
 	    xSql = xSql & "     FROM [UM_K商品マスタ基本属性部] WITH(NOLOCK) "     
 	    xSql = xSql & "     FULL OUTER JOIN [M_DFS商品情報_酒類_調理_価格]WITH(NOLOCK) "
 	    xSql = xSql & "       ON [UM_K商品マスタ基本属性部].[JIコード] = [M_DFS商品情報_酒類_調理_価格].[JIコード] "
-	    xSql = xSql & "      WHERE "
-        xSql = xSql & "        ISNULL([UM_K商品マスタ基本属性部].[JIコード]"
-        xSql = xSql & "         ,[M_DFS商品情報_酒類_調理_価格].[JIコード]) = [TBL_検索対象].[JIコード] "
-        xSql = xSql & "      AND [UM_K商品マスタ基本属性部].[仕入先CD] = " & Session("wk_ComCd")
+	    xSql = xSql & "    WHERE [UM_K商品マスタ基本属性部].[仕入先CD] = " & Session("wk_ComCd")
+	    xSql = xSql & "      AND [UM_K商品マスタ基本属性部].[グループコードD] = '" & aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_GROUP_CD, vintWorkIndex) & "'"
+        xSql = xSql & "      AND ISNULL([UM_K商品マスタ基本属性部].[JIコード], [M_DFS商品情報_酒類_調理_価格].[JIコード]) = [TBL_検索対象].[JIコード] "
         If aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_ALCOHOL_DOSU_FROM, vintWorkIndex) <> "" Then
         'From指定時のみ
 	        xSql = xSql & " AND ISNULL([UM_K商品マスタ基本属性部].[アルコール度数]"

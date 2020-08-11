@@ -1,47 +1,31 @@
-<!-- Rev 13.9.26 jyoken_A2_14_YosanKanri.asp -->
+<!-- Rev 20.7.31 jyoken_A2_14_YosanKanri.asp -->
 <%
+'************************************************************************
+'*  ファイル名  : jyoken_A2_14_YosanKanri.asp
+'*  機能概要    : 
+'*  備考        : 更新履歴コメント部追記（Rev 20.7.31）
+'*  更新履歴    : Rev 20.7.31  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
+'************************************************************************
+
 Response.Charset = "Shift_JIS"
 
 Dim xstrInitJyoken_YosanKanri
 
-'予算管理情報保持配列
-' 列0 : 予算管理コード
-' 列1 : 予算管理名
-Dim apintYosanKanriCnt
-Dim aparrYosanKanriTbl()
 %>
 
 <%
 '画面表示用の初期処理
 Function afInitialize_Jyoken_YosanKanri()
-Dim xSql
-Dim xParameterList
 	
 	afInitialize_Jyoken_YosanKanri = False
 	'初期値をセット
 	xstrInitJyoken_YosanKanri  = ""
+	
 	'初期条件が存在する場合セット
 	If apintJyoken_WorkJyokenCnt > 0 Then
 		xstrInitJyoken_YosanKanri = aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_YOSAN_KANRI, 0)
 	End If
-	'予算管理情報取得
-	Set xParameterList = New ParameterList
-	xSql = ""
-	xSql = xSql & "SELECT 予算管理コード"
-	xSql = xSql & "     , 予算管理名"
-	xSql = xSql & "  FROM UM_K予算管理マスタ WITH(NOLOCK)"
-	xSql = xSql & " WHERE 仕入先CD = ?"
-	xSql = xSql & " ORDER BY"
-	xSql = xSql & "       予算管理コード"
-	Call xParameterList.AddNumeric(Session("wk_ComCd"), 8, 0)	'仕入先CD:Numeric(8, 0)
-	'SQL実行
-	Select Case cfMkArraySearchData_Param(xSql, xParameterList, apintYosanKanriCnt, aparrYosanKanriTbl, "afInitialize_Jyoken_YosanKanri(include.asp)", SESSION("PROCID"), apblnConst_DebugMode)
-		Case SQL_NG
-			agintDefault_ErrCd = 99
-			Set xParameterList = Nothing
-			Exit Function
-	End Select
-	Set xParameterList = Nothing
+	
 	'正常終了
 	afInitialize_Jyoken_YosanKanri = True
 End Function
@@ -51,18 +35,8 @@ End Function
 <%
 '条件入力用のHTMLを生成する
 Sub asCreateHtml_JyokenInput_YosanKanri()
-	Dim xIdx
 %>
-<select size="4" name="selYosanKanri" id="selYosanKanri" class="MultipleSelectBox" style="margin: 2px 0px;" onchange="afOnClickSelYosanKanri(this.value);" multiple>
-	<%
-	If apintYosanKanriCnt > 0 Then
-		For xIdx = 0 To UBound(aparrYosanKanriTbl, 2)
-	%>
-	<option value="<%= aparrYosanKanriTbl(0, xIdx)%>"><%= aparrYosanKanriTbl(1, xIdx)%></option>
-	<%
-		Next
-	End If
-	%>
+<select size="4" name="selYosanKanri" id="selYosanKanri" class="MultipleSelectBox" style="margin: 2px 0px;" multiple>
 </select>
 <%
 End Sub
@@ -75,21 +49,41 @@ Sub asCreateHtml_JyokenJavascript_YosanKanri()
 %>
 <script type="text/javascript">
 <!--
-// 初期表示処理
-function asInitDispJyoken_YosanKanri() {
-	<%
-	If apintJyoken_WorkJyokenCnt = 0 Then
-		If xstrInitJyoken_YosanKanri <> "" Then
-			Dim xArrayYosanKanri
-			xArrayYosanKanri = Split(xstrInitJyoken_YosanKanri, ",")
-			For xIdx = UBound(xArrayYosanKanri) To 0 Step -1
-	%>
-	$("#selYosanKanri option[value=\"<%= xArrayYosanKanri(xIdx)%>\"]").attr("selected", true);
-	<%
-			Next
-		End If
-	End If
-	%>
+// 予算管理セレクトの再読込み処理（会計単位変更時）
+var xJyoken_YosanKanri_InitFlag = true;
+function afLoadYosanKanriSelect(xKaikeiTanni) {
+	// 現在の表示をクリア
+	$("#selYosanKanri").html("");
+	$("#selYosanKanri").attr("disabled", "disabled");
+	// Ajax処理実施
+	$.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
+	$("#selYosanKanri").load
+		(  "../sff050/ajax_reload_select_yosan_kanri.asp"
+		 , {  hidKaikeiTanni : xKaikeiTanni
+           }
+         , function(text, status) {afLoadYosanKanriSelect_CallBack(text, status);}
+        );
+}
+// 予算管理セレクトの再読込み(コールバック)
+function afLoadYosanKanriSelect_CallBack(text, status) {
+	if (status == "success") {
+		$("#selYosanKanri").removeAttr("disabled");
+		//初期選択処理（初回のみ）
+		if (xJyoken_YosanKanri_InitFlag === true) {
+			<%
+			If xstrInitJyoken_YosanKanri <> "" Then
+				Dim xArrayYosanKanri
+				xArrayYosanKanri = Split(xstrInitJyoken_YosanKanri, ",")
+				For xIdx = UBound(xArrayYosanKanri) To 0 Step -1
+			%>
+			$("#selYosanKanri option[value=\"<%= xArrayYosanKanri(xIdx)%>\"]").attr("selected", true);
+			<%
+				Next
+			End If
+			%>
+			xJyoken_YosanKanri_InitFlag = false;
+		}
+	}
 }
 // 入力チェック、値セット処理
 function afCheckAndSetJyoken_YosanKanri() {
@@ -97,30 +91,6 @@ function afCheckAndSetJyoken_YosanKanri() {
 		$("#hidYosanKanri").val( $("#selYosanKanri").val() );
 		apInputJyokenCount += (($("#hidYosanKanri").val()=="") ? 0 : 1);
 	}
-}
-// クリックで選択、未選択を切替(現在コメントアウト)
-var apArraySelectedYosanKanri = new Array()
-function afOnClickSelYosanKanri(xValue) {
-	/*
-	if (xValue == "") {
-		// リセット押下時
-		apArraySelectedYosanKanri.length = 0;
-	} else {
-		// 要素クリック時
-		for (var val in $("#selYosanKanri").val()) {
-			var i = $.inArray($("#selYosanKanri").val()[val], apArraySelectedYosanKanri);
-			if (i == -1) {
-				// 未選択なので選択値配列に追加
-				apArraySelectedYosanKanri.push($("#selYosanKanri").val()[val]);
-			} else {
-				// 選択済みなので選択解除
-				apArraySelectedYosanKanri.splice(i, 1);
-			}
-		}
-		// セレクトボックスの選択状態を変更
-		$("#selYosanKanri").val(apArraySelectedYosanKanri);
-	}
-	*/
 }
 -->
 </script>
@@ -170,7 +140,9 @@ Sub asCreateHtml_JyokenDisplay_YosanKanri()
 			xSql = xSql & "SELECT UM_K予算管理マスタ.予算管理名"
 			xSql = xSql & "  FROM UM_K予算管理マスタ WITH(NOLOCK)"
 			xSql = xSql & " WHERE 仕入先CD = ?"
+			xSql = xSql & "   AND グループコード = "
 			Call xParameterList.AddNumeric(Session("wk_ComCd"), 8, 0)	'仕入先CD:Numeric(8, 0)
+			Call xParameterList.AddVarchar(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_GROUP_CD, xIdx), 3)	'グループコード:Varchar(3)
 			xSql = xSql & "   AND 予算管理コード IN ("
 			For xIdx2 = 0 To UBound(xarrTemp)
 				If xIdx2 <> 0 Then
@@ -209,27 +181,7 @@ End Sub
 
 
 <%
-'SQLの条件文を作成する(Rev 13.9.26：使用終了、asCreateSQL_Where_YosanKanriに差し替え)
-Function afCreateSQL_Where_YosanKanri(xSessionId, xWorkDateTime, xWorkIndex)
-	Dim xSql
-	afCreateSQL_Where_YosanKanri = ""
-	
-	If aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_YOSAN_KANRI, xWorkIndex) <> "" Then
-		xSql = ""
-		xSql = xSql & " AND EXISTS"
-		xSql = xSql & "(SELECT * FROM UM_K予算マスタ"
-		xSql = xSql & " INNER JOIN UM_K統計マスタ"
-		xSql = xSql & " ON UM_K統計マスタ.仕入先CD = UM_K予算マスタ.仕入先CD"
-		xSql = xSql & " AND UM_K統計マスタ.予算コード = UM_K予算マスタ.予算コード"
-		xSql = xSql & " WHERE UM_K統計マスタ.仕入先CD = " & Session("wk_ComCd")
-		xSql = xSql & " AND UM_K統計マスタ.統計コード = TBL_検索対象.統計コード"
-		xSql = xSql & " AND UM_K予算マスタ.予算管理コード IN (" & aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_YOSAN_KANRI, xWorkIndex) & ")"
-		xSql = xSql & ")"
-	End If
-	
-	afCreateSQL_Where_YosanKanri = xSql
-End Function
-
+'SQLの条件文を作成する
 Sub asCreateSQL_Where_YosanKanri(ByVal vstrSessionId, ByVal vstrWorkDateTime, ByVal vintWorkIndex, ByRef rSqlControlInfo)
 	Dim xIdx
 	Dim xarrTemp
@@ -242,13 +194,15 @@ Sub asCreateSQL_Where_YosanKanri(ByVal vstrSessionId, ByVal vstrWorkDateTime, By
 		xSql = xSql & " AND EXISTS "
 		xSql = xSql & "(SELECT *"
 		xSql = xSql & "   FROM UM_K予算マスタ"
-		xSql = xSql & "  INNER"
-		xSql = xSql & "   JOIN UM_K統計マスタ"
+		xSql = xSql & "  INNER JOIN"
+		xSql = xSql & "        UM_K統計マスタ"
 		xSql = xSql & "     ON UM_K統計マスタ.仕入先CD = UM_K予算マスタ.仕入先CD"
+		xSql = xSql & "    AND UM_K統計マスタ.グループコード = UM_K予算マスタ.グループコード"
 		xSql = xSql & "    AND UM_K統計マスタ.予算コード = UM_K予算マスタ.予算コード"
-		xSql = xSql & "  WHERE UM_K統計マスタ.仕入先CD = ?"
+		xSql = xSql & "  WHERE UM_K予算マスタ.仕入先CD = ?"
+		xSql = xSql & "  WHERE UM_K予算マスタ.グループコード = ?"
 		Call rSqlControlInfo.AddCommonNumeric(Session("wk_ComCD"), 8, 0)	'仕入先CD:Numeric(8, 0)
-		xSql = xSql & "    AND UM_K統計マスタ.統計コード = TBL_検索対象.統計コード"
+		Call rSqlControlInfo.AddCommonVarchar(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_GROUP_CD, vintWorkIndex), 3)	'グループコード:Varchar(3)
 		xSql = xSql & "    AND UM_K予算マスタ.予算管理コード IN ("
 		For xIdx = 0 To UBound(xarrTemp)
 			If xIdx <> 0 Then
@@ -257,7 +211,8 @@ Sub asCreateSQL_Where_YosanKanri(ByVal vstrSessionId, ByVal vstrWorkDateTime, By
 			xSql = xSql & "?"
 			Call rSqlControlInfo.AddCommonVarchar(xarrTemp(xIdx), 2)		'予算管理コード:Varchar(2)
 		Next
-		xSql = xSql & ")"
+		xSql = xSql & "        )"
+		xSql = xSql & "    AND UM_K統計マスタ.統計コード = TBL_検索対象.統計コード"
 		xSql = xSql & ")"
 		Call rSqlControlInfo.AddCommonSql(xSql)
 	End If

@@ -1,5 +1,12 @@
-<!-- Rev 13.9.26 jyoken_A3_11_KibouKouriKakaku.asp -->
+<!-- Rev 20.7.31 jyoken_A3_11_KibouKouriKakaku.asp -->
 <%
+'************************************************************************
+'*  ファイル名  : jyoken_A3_11_KibouKouriKakaku.asp
+'*  機能概要    : 
+'*  備考        : 更新履歴コメント部追記（Rev 20.7.31）
+'*  更新履歴    : Rev 20.7.31  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
+'************************************************************************
+
 Response.Charset = "Shift_JIS"
 
 Dim xstrInitJyoken_KibouKouriKakaku_From
@@ -153,46 +160,46 @@ Function afCreateSQL_Where_KibouKouriKakaku(xSessionId, xWorkDateTime, xWorkInde
 		Case P_CON_SEARCH_KUBUN_CODE_SINGLE
 			If (aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIBOUKOURIKAKAKU_FROM, xWorkIndex) <> "") Then
 				xSql = xSql & " AND EXISTS "
-				xSql = xSql & "(SELECT 'X'"
-				xSql = xSql & " FROM UM_K商品マスタ基本属性部"
-				xSql = xSql & " WHERE UM_K商品マスタ基本属性部.仕入先CD = " & Session("wk_ComCd")
-				xSql = xSql & " AND ("
-				xSql = xSql & "     ( UM_K商品マスタ基本属性部.新メーカー希望小売価格適用開始日 <= '" & Replace(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIJYUNDATE, xWorkIndex), "/", "") & "'"
-				xSql = xSql & "   AND UM_K商品マスタ基本属性部.新メーカー希望小売バラ価格 = '" & aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIBOUKOURIKAKAKU_FROM, xWorkIndex) & "'"
+				xSql = xSql & "     (SELECT 'X'"
+				xSql = xSql & "        FROM UM_K商品マスタ基本属性部"
+				xSql = xSql & "       WHERE UM_K商品マスタ基本属性部.仕入先CD = " & Session("wk_ComCd")
+				xSql = xSql & "         AND UM_K商品マスタ基本属性部.グループコード = '" & aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_GROUP_CD, xWorkIndex) & "'"
+				xSql = xSql & "         AND UM_K商品マスタ基本属性部.JIコード = TBL_検索対象.JIコード"
+				xSql = xSql & "         AND (   (    UM_K商品マスタ基本属性部.新メーカー希望小売価格適用開始日 <= '" & Replace(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIJYUNDATE, xWorkIndex), "/", "") & "'"
+				xSql = xSql & "                  AND UM_K商品マスタ基本属性部.新メーカー希望小売バラ価格 = '" & aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIBOUKOURIKAKAKU_FROM, xWorkIndex) & "'"
+				xSql = xSql & "                 )"
+				xSql = xSql & "              OR (    UM_K商品マスタ基本属性部.新メーカー希望小売価格適用開始日 > '" & Replace(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIJYUNDATE, xWorkIndex), "/", "") & "'"
+				xSql = xSql & "                  AND UM_K商品マスタ基本属性部.旧メーカー希望小売バラ価格 = '" & aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIBOUKOURIKAKAKU_FROM, xWorkIndex) & "'"
+				xSql = xSql & "                 )"
+				xSql = xSql & "             )"
 				xSql = xSql & "     )"
-				xSql = xSql & "  OR ( UM_K商品マスタ基本属性部.新メーカー希望小売価格適用開始日 > '" & Replace(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIJYUNDATE, xWorkIndex), "/", "") & "'"
-				xSql = xSql & "   AND UM_K商品マスタ基本属性部.旧メーカー希望小売バラ価格 = '" & aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIBOUKOURIKAKAKU_FROM, xWorkIndex) & "'"
-				xSql = xSql & "     )"
-				xSql = xSql & " )"
-				xSql = xSql & " AND TBL_検索対象.JIコード = UM_K商品マスタ基本属性部.JIコード"
-				xSql = xSql & ")"
 			End If
 		Case P_CON_SEARCH_KUBUN_CODE_RANGE
 			If (aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIBOUKOURIKAKAKU_FROM, xWorkIndex) <> "") Or (aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIBOUKOURIKAKAKU_TO, xWorkIndex) <> "") Then
 				xSql = xSql & " AND EXISTS "
-				xSql = xSql & "(SELECT 'X'"
-				xSql = xSql & " FROM UM_K商品マスタ基本属性部"
-				xSql = xSql & " WHERE UM_K商品マスタ基本属性部.仕入先CD = " & Session("wk_ComCd")
-				xSql = xSql & " AND ("
-				xSql = xSql & "     ( UM_K商品マスタ基本属性部.新メーカー希望小売価格適用開始日 <= '" & Replace(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIJYUNDATE, xWorkIndex), "/", "") & "'"
+				xSql = xSql & "     (SELECT 'X'"
+				xSql = xSql & "        FROM UM_K商品マスタ基本属性部"
+				xSql = xSql & "       WHERE UM_K商品マスタ基本属性部.仕入先CD = " & Session("wk_ComCd")
+				xSql = xSql & "         AND UM_K商品マスタ基本属性部.グループコード = '" & aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_GROUP_CD, xWorkIndex) & "'"
+				xSql = xSql & "         AND UM_K商品マスタ基本属性部.JIコード = TBL_検索対象.JIコード"
+				xSql = xSql & "         AND (   (    UM_K商品マスタ基本属性部.新メーカー希望小売価格適用開始日 <= '" & Replace(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIJYUNDATE, xWorkIndex), "/", "") & "'"
 				If aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIBOUKOURIKAKAKU_FROM, xWorkIndex) <> "" Then
-					xSql = xSql & "   AND UM_K商品マスタ基本属性部.新メーカー希望小売バラ価格 >= '" & aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIBOUKOURIKAKAKU_FROM, xWorkIndex) & "'"
+					xSql = xSql & "              AND UM_K商品マスタ基本属性部.新メーカー希望小売バラ価格 >= '" & aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIBOUKOURIKAKAKU_FROM, xWorkIndex) & "'"
 				End If
 				If aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIBOUKOURIKAKAKU_TO, xWorkIndex) <> "" Then
-					xSql = xSql & "   AND UM_K商品マスタ基本属性部.新メーカー希望小売バラ価格 <= '" & aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIBOUKOURIKAKAKU_TO, xWorkIndex) & "'"
+					xSql = xSql & "              AND UM_K商品マスタ基本属性部.新メーカー希望小売バラ価格 <= '" & aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIBOUKOURIKAKAKU_TO, xWorkIndex) & "'"
 				End If
-				xSql = xSql & "     )"
-				xSql = xSql & "  OR ( UM_K商品マスタ基本属性部.新メーカー希望小売価格適用開始日 > '" & Replace(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIJYUNDATE, xWorkIndex), "/", "") & "'"
+				xSql = xSql & "                 )"
+				xSql = xSql & "              OR (    UM_K商品マスタ基本属性部.新メーカー希望小売価格適用開始日 > '" & Replace(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIJYUNDATE, xWorkIndex), "/", "") & "'"
 				If aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIBOUKOURIKAKAKU_FROM, xWorkIndex) <> "" Then
-					xSql = xSql & "   AND UM_K商品マスタ基本属性部.旧メーカー希望小売バラ価格 >= '" & aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIBOUKOURIKAKAKU_FROM, xWorkIndex) & "'"
+					xSql = xSql & "              AND UM_K商品マスタ基本属性部.旧メーカー希望小売バラ価格 >= '" & aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIBOUKOURIKAKAKU_FROM, xWorkIndex) & "'"
 				End If
 				If aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIBOUKOURIKAKAKU_TO, xWorkIndex) <> "" Then
-					xSql = xSql & "   AND UM_K商品マスタ基本属性部.旧メーカー希望小売バラ価格 <= '" & aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIBOUKOURIKAKAKU_TO, xWorkIndex) & "'"
+					xSql = xSql & "              AND UM_K商品マスタ基本属性部.旧メーカー希望小売バラ価格 <= '" & aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_KIBOUKOURIKAKAKU_TO, xWorkIndex) & "'"
 				End If
+				xSql = xSql & "                 )"
+				xSql = xSql & "             )"
 				xSql = xSql & "     )"
-				xSql = xSql & " )"
-				xSql = xSql & " AND TBL_検索対象.JIコード = UM_K商品マスタ基本属性部.JIコード"
-				xSql = xSql & ")"
 			End If
 	End Select
 	
