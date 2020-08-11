@@ -738,7 +738,7 @@ Class SqlControler
 						xSql = xSql & "  LEFT JOIN"
 						xSql = xSql & "       UM_K商品マスタ基本属性部 WITH(NOLOCK)"
 						xSql = xSql & "    ON UM_K商品マスタ基本属性部.仕入先CD = ?"
-						xSql = xSql & "    ON UM_K商品マスタ基本属性部.グループコード = ?"
+						xSql = xSql & "   AND UM_K商品マスタ基本属性部.グループコード = ?"
 						xSql = xSql & "   AND WM_DFS検索結果.JIコード = UM_K商品マスタ基本属性部.JIコード"
 						Call m_SqlControlInfo.AddNumeric(False, False, True, False, False, vlngShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
 						Call m_SqlControlInfo.AddVarchar(False, False, True, False, False, vstrGroupCd, 3)			'グループコード:Varchar(3)
