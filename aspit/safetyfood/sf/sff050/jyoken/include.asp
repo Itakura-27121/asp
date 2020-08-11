@@ -118,6 +118,7 @@ Response.Charset = "Shift_JIS"
 	' —ñ0 : “ü—ÍðŒ
 	Dim apintJyoken_WorkJyokenCnt
 	Dim aparrJyoken_WorkJyokenTbl()
+	apintJyoken_WorkJyokenCnt = 0
 	
 %>
 

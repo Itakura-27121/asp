@@ -103,7 +103,9 @@ On Error Resume Next
 	' グループコードを取得する
 	'----------------------------------------------
 	xGroupCd = ""
-	xGroupCd = aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_GROUP_CD, 0)
+	If apintJyoken_WorkJyokenCnt > 0 Then
+		xGroupCd = aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_GROUP_CD, 0)
+	End If
 	If xGroupCd = "" Then
 		xGroupCd = afGetGroupCd(xstrKaikeiTanni)
 	End If
