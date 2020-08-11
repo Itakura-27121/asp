@@ -163,8 +163,8 @@ Class SqlControler
 				xSql = xSql & ", ?"
 				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrSessionId, 20)		'SESSIONID:Varchar(20)
 				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrWorkDateTime, 19)	'作成日時:Varchar(19)
-				Call m_SqlControlInfo.AddVarchar(True, True, False, False, False, vstrKaikeiTanni, 2)		'会計単位:Varchar(2)
-				Call m_SqlControlInfo.AddVarchar(True, True, False, False, False, vstrGroupCd, 3)			'グループコード:Varchar(3)
+				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrKaikeiTanni, 2)		'会計単位:Varchar(2)
+				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrGroupCd, 3)			'グループコード:Varchar(3)
 				Call m_SqlControlInfo.AddNumeric(True, False, False, False, False, vIdx, 1, 0)				'検索条件_コード指定:Numeric(1,0)
 			Case P_CON_MEISAI_KUBUN_MAKER
 				xSql = xSql & "  ?"
@@ -184,8 +184,8 @@ Class SqlControler
 				xSql = xSql & ", 0"
 				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrSessionId, 20)		'SESSIONID:Varchar(20)
 				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrWorkDateTime, 19)	'作成日時:Varchar(19)
-				Call m_SqlControlInfo.AddVarchar(True, True, False, False, False, vstrKaikeiTanni, 2)		'会計単位:Varchar(2)
-				Call m_SqlControlInfo.AddVarchar(True, True, False, False, False, vstrGroupCd, 3)			'グループコード:Varchar(3)
+				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrKaikeiTanni, 2)		'会計単位:Varchar(2)
+				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrGroupCd, 3)			'グループコード:Varchar(3)
 			Case P_CON_MEISAI_KUBUN_MAKER_KOKUBU
 				xSql = xSql & "  ?"
 				xSql = xSql & ", ?"
@@ -204,8 +204,8 @@ Class SqlControler
 				xSql = xSql & ", 0"
 				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrSessionId, 20)		'SESSIONID:Varchar(20)
 				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrWorkDateTime, 19)	'作成日時:Varchar(19)
-				Call m_SqlControlInfo.AddVarchar(True, True, False, False, False, vstrKaikeiTanni, 2)		'会計単位:Varchar(2)
-				Call m_SqlControlInfo.AddVarchar(True, True, False, False, False, vstrGroupCd, 3)			'グループコード:Varchar(3)
+				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrKaikeiTanni, 2)		'会計単位:Varchar(2)
+				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrGroupCd, 3)			'グループコード:Varchar(3)
 			Case P_CON_MEISAI_KUBUN_CATEGORY
 				xSql = xSql & "  ?"
 				xSql = xSql & ", ?"
@@ -224,8 +224,8 @@ Class SqlControler
 				xSql = xSql & ", 0"
 				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrSessionId, 20)		'SESSIONID:Varchar(20)
 				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrWorkDateTime, 19)	'作成日時:Varchar(19)
-				Call m_SqlControlInfo.AddVarchar(True, True, False, False, False, vstrKaikeiTanni, 2)		'会計単位:Varchar(2)
-				Call m_SqlControlInfo.AddVarchar(True, True, False, False, False, vstrGroupCd, 3)			'グループコード:Varchar(3)
+				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrKaikeiTanni, 2)		'会計単位:Varchar(2)
+				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrGroupCd, 3)			'グループコード:Varchar(3)
 		End Select
 		
 		If SESSION("PROCID") = P_CON_PGID Then
@@ -353,7 +353,7 @@ Class SqlControler
 		Else
 			xSql = xSql & " FROM M_DFS_U商品情報_検索 TBL_検索対象 WITH(NOLOCK)"
 			xSql = xSql & " WHERE TBL_検索対象.グループコード = ?"
-			Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrGroupCd, 3)		'グループコード:Varchar(3)
+			Call m_SqlControlInfo.AddVarchar(False, True, False, False, False, vstrGroupCd, 3)		'グループコード:Varchar(3)
 		End If
 		Call m_SqlControlInfo.AddSql(False, True, False, False, False, xSql)
 		If err <> 0 Then
@@ -487,8 +487,8 @@ Class SqlControler
 		xSql = xSql & ", ?"
 		Call m_SqlControlInfo.AddVarchar(False, False, False, True, False, vstrSessionId, 20)		'SESSIONID:Varchar(20)
 		Call m_SqlControlInfo.AddVarchar(False, False, False, True, False, vstrWorkDateTime, 19)	'作成日時:Varchar(19)
-		Call m_SqlControlInfo.AddVarchar(True, True, False, False, False, vstrKaikeiTanni, 2)		'会計単位:Varchar(2)
-		Call m_SqlControlInfo.AddVarchar(True, True, False, False, False, vstrGroupCd, 3)			'グループコード:Varchar(3)
+		Call m_SqlControlInfo.AddVarchar(False, False, False, True, False, vstrKaikeiTanni, 2)		'会計単位:Varchar(2)
+		Call m_SqlControlInfo.AddVarchar(False, False, False, True, False, vstrGroupCd, 3)			'グループコード:Varchar(3)
 		Call m_SqlControlInfo.AddNumeric(False, False, False, True, False, vIdx, 1, 0)				'検索条件_コード指定:Numeric(1,0)
 		If SESSION("PROCID") = P_CON_PGID Then
 			xSql = xSql & " FROM M_DFS商品情報_検索 TBL_検索対象 WITH(NOLOCK)"
@@ -496,7 +496,7 @@ Class SqlControler
 		Else
 			xSql = xSql & " FROM M_DFS_U商品情報_検索 TBL_検索対象 WITH(NOLOCK)"
 			xSql = xSql & " WHERE TBL_検索対象.グループコード = ?"
-			Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrGroupCd, 3)		'グループコード:Varchar(3)
+			Call m_SqlControlInfo.AddVarchar(False, False, False, True, False, vstrGroupCd, 3)		'グループコード:Varchar(3)
 			xSql = xSql & " AND "
 		End If
 		xSql = xSql & " NOT EXISTS "
@@ -728,7 +728,7 @@ Class SqlControler
 					xSql = xSql & "       M_DFS_U商品情報_検索 TBL_検索対象 WITH(NOLOCK)"
 					xSql = xSql & "    ON TBL_検索対象.グループコード = ?"
 					xSql = xSql & "   AND TBL_検索対象.JIコード = WM_DFS検索結果.JIコード"
-					Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrGroupCd, 3)		'グループコード:Varchar(3)
+					Call m_SqlControlInfo.AddVarchar(False, False, True, False, False, vstrGroupCd, 3)		'グループコード:Varchar(3)
 				End If
 
 				'並べ替えに必要な情報をJOINする
@@ -741,7 +741,7 @@ Class SqlControler
 						xSql = xSql & "    ON UM_K商品マスタ基本属性部.グループコード = ?"
 						xSql = xSql & "   AND WM_DFS検索結果.JIコード = UM_K商品マスタ基本属性部.JIコード"
 						Call m_SqlControlInfo.AddNumeric(False, False, True, False, False, vlngShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
-						Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrGroupCd, 3)			'グループコード:Varchar(3)
+						Call m_SqlControlInfo.AddVarchar(False, False, True, False, False, vstrGroupCd, 3)			'グループコード:Varchar(3)
 						xSql = xSql & "  LEFT JOIN"
 						xSql = xSql & "       UM_Kメーカーマスタ WITH(NOLOCK)"
 						xSql = xSql & "    ON UM_Kメーカーマスタ.仕入先CD = UM_K商品マスタ基本属性部.仕入先CD"
@@ -810,7 +810,7 @@ Class SqlControler
 						xSql = xSql & "  JICD"
 						xSql = xSql & ") WK_ｱｸｾｽ件数"
 						xSql = xSql & "    ON WM_DFS検索結果.JIコード = WK_ｱｸｾｽ件数.JICD"
-						Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrGroupCd, 3)			'グループコード:Varchar(3)
+						Call m_SqlControlInfo.AddVarchar(False, False, True, False, False, vstrGroupCd, 3)			'グループコード:Varchar(3)
 						Call m_SqlControlInfo.AddVarchar(False, False, True, False, False, FormatDateTime(DateAdd("d", -1 * P_CON_ACCESS_RANKING_SPAN, Now()), 2), 10)	'検索日付:Varchar(10)
 
 				End Select
@@ -1023,7 +1023,7 @@ Class SqlControler
 			xSql = xSql & "               M_DFS_U商品情報_検索 TBL_検索対象 WITH(NOLOCK)"
 			xSql = xSql & "            ON TBL_検索対象.グループコード = ?"
 			xSql = xSql & "           AND TBL_検索対象.JIコード = WM_DFS検索結果.JIコード"
-			Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrGroupCd, 3)		'グループコード:Varchar(3)
+			Call m_SqlControlInfo.AddVarchar(False, False, False, False, True, vstrGroupCd, 3)		'グループコード:Varchar(3)
 		End If
 		
 		'並べ替えに必要な情報をJOINする
@@ -1036,7 +1036,7 @@ Class SqlControler
 				xSql = xSql & "   AND UM_K商品マスタ基本属性部.グループコード = ?"
 				xSql = xSql & "   AND UM_K商品マスタ基本属性部.JIコード = WM_DFS検索結果.JIコード"
 				Call m_SqlControlInfo.AddNumeric(False, False, False, False, True, vlngShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
-				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrGroupCd, 3)			'グループコード:Varchar(3)
+				Call m_SqlControlInfo.AddVarchar(False, False, False, False, True, vstrGroupCd, 3)			'グループコード:Varchar(3)
 				xSql = xSql & "  LEFT JOIN"
 				xSql = xSql & "       UM_Kメーカーマスタ WITH(NOLOCK)"
 				xSql = xSql & "    ON UM_K商品マスタ基本属性部.仕入先CD = UM_Kメーカーマスタ.仕入先CD"
@@ -1100,7 +1100,7 @@ Class SqlControler
 				xSql = xSql & "               JIｺｰﾄﾞ"
 				xSql = xSql & "       ) WK_ｱｸｾｽ件数"
 				xSql = xSql & "    ON WM_DFS検索結果.JIコード = WK_ｱｸｾｽ件数.JIコード"
-				Call m_SqlControlInfo.AddVarchar(True, False, False, False, False, vstrGroupCd, 3)			'グループコード:Varchar(3)
+				Call m_SqlControlInfo.AddVarchar(False, False, False, False, True, vstrGroupCd, 3)			'グループコード:Varchar(3)
 				Call m_SqlControlInfo.AddVarchar(False, False, False, False, True, FormatDateTime(DateAdd("d", -1 * P_CON_ACCESS_RANKING_SPAN, Now()), 2), 10)	'検索日付:Varchar(10)
 		End Select
 		xSql = xSql & "         WHERE WM_DFS検索結果.SESSIONID = ?"

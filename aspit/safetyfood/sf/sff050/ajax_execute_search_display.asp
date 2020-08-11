@@ -96,11 +96,10 @@ On Error Resume Next
 	' グループコードを取得する
 	'----------------------------------------------
 	xGroupCd = ""
-	If xintJyokenId > 0 Then
-		'ワーク登録時に取得したグループコードを変数に保持
+	If apintJyoken_WorkJyokenCnt > 0 Then
 		xGroupCd = aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_GROUP_CD, 0)
-	Else
-		'ワーク未登録時はマスタから直接取得
+	End If
+	If xGroupCd = "" Then
 		xGroupCd = afGetGroupCd(xstrKaikeiTanni)
 	End If
 	
