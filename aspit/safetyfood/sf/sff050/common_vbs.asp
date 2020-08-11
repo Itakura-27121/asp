@@ -324,7 +324,7 @@ Function afChkMakeSqlFlg(vShiteiCodeKbn)
 	Call xParameterList.AddVarchar(xstrWorkDateTime, 19)	'作成日時:Varchar(19)
 
 	xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
-	Select Case cfMkArraySearchData_Param(xSql, xParameterList, xTempCnt, xTempTbl, "コード指定存在チェック(ajax_execute_search_display.asp)", SESSION("PROCID"), apblnConst_DebugMode)
+	Select Case cfMkArraySearchData_Param(xSql, xParameterList, xTempCnt, xTempTbl, "afChkMakeSqlFlg(common_vbs.asp)", SESSION("PROCID"), apblnConst_DebugMode)
         Case SQL_SUCCESS
             xMakeSqlFlg = True
         Case SQL_DATA_NONE
@@ -335,6 +335,31 @@ Function afChkMakeSqlFlg(vShiteiCodeKbn)
 	End Select
 	Set xParameterList = Nothing
     afChkMakeSqlFlg = True
+End Function
+
+Function afGetGroupCd(vKaikeiTanni)
+'************************************************************************
+'*  関数名      : Function afGetGroupCd()
+'*  機能概要    : 指定会計単位のグループコードを取得
+'*  引数        : vKaikeiTanni：会計単位
+'*  戻り値      : True:成功 False:失敗
+'*  備考        : 
+'*              : Rev 20.7.31  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
+'************************************************************************
+	afGetGroupCd = ""
+	
+	Set xParameterList = New ParameterList
+	xSql = ""
+	xSql = xSql & "SELECT グループコード"
+	xSql = xSql & "  FROM UM_K会計単位マスタ WITH(NOLOCK)"
+	xSql = xSql & " WHERE 仕入先CD = " & Session("wk_ComCd")
+	xSql = xSql & "   AND 会計単位 = '" & vKaikeiTanni & "'"
+	xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
+	Select Case cfMkArraySearchData_Param(xSql, xParameterList, xTempCnt, xTempTbl, "afGetGroupCd(common_vbs.asp)", SESSION("PROCID"), apblnConst_DebugMode)
+		Case SQL_SUCCESS
+			afGetGroupCd = xTempTbl(0, 0)
+	End Select
+	Set xParameterList = Nothing
 End Function
 
 %>
