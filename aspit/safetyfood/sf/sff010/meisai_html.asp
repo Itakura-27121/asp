@@ -1,4 +1,4 @@
-<!-- Rev18.7.23 meisai_html.asp -->
+<!-- Rev20.7.23 meisai_html.asp -->
 <%
 Response.Charset = "Shift_JIS"
 
