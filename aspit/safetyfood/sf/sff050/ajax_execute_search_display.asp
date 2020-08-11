@@ -85,14 +85,23 @@ On Error Resume Next
 	'   ※検索IDが0以上の場合のみ登録処理を行う
 	'----------------------------------------------
 	If xintJyokenId > 0 Then
-		'登録時に取得したグループコードを変数に保持
-		xGroupCd = ""
 		If Not afRegistWorkJyoken(xstrSessionId, xstrWorkDateTime, xintJyokenId)  Then
 			Call csOutputLogTxt(err.number, "(ajax_execute_search_display.asp):検索条件登録失敗", "Error", SESSION("PROCID"))	
 			Call asReturn(-99)
-		Else
-			xGroupCd = aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_GROUP_CD, 0)
 		End If
+	End If
+	
+	
+	'----------------------------------------------
+	' グループコードを取得する
+	'----------------------------------------------
+	xGroupCd = ""
+	If xintJyokenId > 0 Then
+		'ワーク登録時に取得したグループコードを変数に保持
+		xGroupCd = aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_GROUP_CD, 0)
+	Else
+		'ワーク未登録時はマスタから直接取得
+		xGroupCd = afGetGroupCd(xstrKaikeiTanni)
 	End If
 	
 	
