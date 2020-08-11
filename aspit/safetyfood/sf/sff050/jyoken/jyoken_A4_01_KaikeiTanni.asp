@@ -146,6 +146,9 @@ $(function(){
 // 初期表示処理
 function asInitDispJyoken_KaikeiTanni() {
 	$("#selKaikeiTanni").val("<%= xstrInitJyoken_KaikeiTanni%>");
+	// 連動セレクトボックスを生成
+	afLoadYosanGroupSelect('<%= xstrInitJyoken_KaikeiTanni%>');
+	afLoadYosanKanriSelect('<%= xstrInitJyoken_KaikeiTanni%>');
 }
 // 入力チェック、値セット処理
 function afCheckAndSetJyoken_KaikeiTanni() {
