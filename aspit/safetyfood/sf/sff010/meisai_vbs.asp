@@ -278,6 +278,7 @@ Function afInitialize_Meisai()
 	xSql = xSql & " EXECUTE " & apCommand_CategoryTbl(P_PROCEDURE, agintKomokuCategoryIndex)
 	xSql = xSql & " '" & agstrBaseDate & "'"		'基準日
 	xSql = xSql & ", " & CLng(Session("Wk_ComCd"))	'仕入先コード
+	xSql = xSql & ", '" & agstrGroupCd & "'"		'グループコード
 	xSql = xSql & ", '" & xstrJICode & "'"			'JIコード
 	xSql = xSql & ", '" & agstrSessionID & "'"		'セッションID
 	xSql = xSql & ", '" & agstrDefault_WorkDateTime & "'"	'作成日時
