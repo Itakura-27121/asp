@@ -311,8 +311,6 @@ function afInitDispJyoken() {
 	asInitDispJyoken_GyoumuyoKubun();
 	//asInitDispJyoken_Category(); Å©å„Ç≈
 	asInitDispJyoken_CategoryShohin();
-	asInitDispJyoken_YosanGroup();
-	asInitDispJyoken_YosanKanri();
 	// A3
 	asInitDispJyoken_KikanDate();
 	asInitDispJyoken_Youryo();
