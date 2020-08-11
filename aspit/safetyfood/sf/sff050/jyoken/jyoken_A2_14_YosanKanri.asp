@@ -1,4 +1,4 @@
-<!-- Rev 13.9.26 jyoken_A2_14_YosanKanri.asp -->
+<!-- Rev 20.7.31 jyoken_A2_14_YosanKanri.asp -->
 <%
 '************************************************************************
 '*  ƒtƒ@ƒCƒ‹–¼  : jyoken_A2_14_YosanKanri.asp
