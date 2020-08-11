@@ -91,7 +91,7 @@ On Error Resume Next
 			Call csOutputLogTxt(err.number, "(ajax_execute_search_display.asp):åüçıèåèìoò^é∏îs", "Error", SESSION("PROCID"))	
 			Call asReturn(-99)
 		Else
-			xGroupCd = aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_GROUP_CD, xintJyokenId)
+			xGroupCd = aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_GROUP_CD, 0)
 		End If
 	End If
 	
