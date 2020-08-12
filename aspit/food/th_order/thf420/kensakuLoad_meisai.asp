@@ -477,7 +477,6 @@ Function afSelectNewAndOldKigyoCd()
         aplngOldKigyoCd = CLng(xDBResult.FirstData)
     Case SQL_DATA_NONE
         aplngOldKigyoCd = 0
-        Exit Function
     Case Else
         'SQL_NG
         If xDBResult.IsSystemRetryPossible() Then
