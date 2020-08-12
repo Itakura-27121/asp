@@ -17,6 +17,7 @@ Response.Clear()
 '*  更新履歴    : Rev 15.12.17 新規作成 by 田坂
 '*              :              更新対象が複数の発注店舗の食材の場合の更新処理不備を修正 by 高木
 '*              : Rev 19.05.31 No.19_007  イートアンド新受発注対応 by 白水
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 Class clsUpdateError   '更新エラー保持クラス
     Public SupplierName         '仕入先名
@@ -385,6 +386,7 @@ Function afValidate_Exist_UpdateOtherUser(ByVal vSupplierCode _
 '*  更新履歴    : Rev 15.12.17 新規作成 by 田坂
 '*              :              更新対象が複数の発注店舗の食材の場合の更新処理不備を修正 by 高木
 '*              : Rev 19.05.31 No.19_007  イートアンド新受発注対応 by 白水
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
     Call csMonitorLog("kensakuAjax_update.asp", "afValidate_Exist_UpdateOtherUser")
     Dim xSql
@@ -420,16 +422,18 @@ Function afValidate_Exist_UpdateOtherUser(ByVal vSupplierCode _
     Call xParameterList.AddNumeric(vDeliveryPatternCode, 4, 0)  '配送ﾊﾟﾀｰﾝCD
     Call xParameterList.AddNumeric(vStoreCode, 4, 0)            '店舗CD
     xSql = xSql & "    ) AS WH_物流センター用発注入力  "
-    xSql = xSql & "        ON WH_物流センター用発注入力.企業CD = H_発注F.企業CD  "
+    xSql = xSql & "        ON WH_物流センター用発注入力.企業CD = ?  "
+    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)                                         '企業CD
     xSql = xSql & "        AND WH_物流センター用発注入力.店舗CD = H_発注F.店舗CD  "
     xSql = xSql & "        AND WH_物流センター用発注入力.部門CD = H_発注F.部門CD  "
     xSql = xSql & "        AND WH_物流センター用発注入力.仕入先CD = H_発注F.仕入先CD  "
     xSql = xSql & "        AND WH_物流センター用発注入力.配送ﾊﾟﾀｰﾝCD = H_発注F.配送ﾊﾟﾀｰﾝCD  "
     xSql = xSql & "WHERE "
-    xSql = xSql & "    H_発注F.企業CD = ? "
+    xSql = xSql & "    H_発注F.企業CD IN (?, ?) "
     xSql = xSql & "    AND H_発注F.納品日 BETWEEN ? AND ? "
     xSql = xSql & "    AND H_発注F.更新日付 > ? "
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)                                         '企業CD
+    Call xParameterList.AddNumeric(aplngOldKigyoCd, 8, 0)                                           '旧企業CD
     Call xParameterList.AddVarchar(cfFormatDateYMD(DateAdd("d",1,apdateOrderingAssumedDate)),10)    '発注想定日+1日
     Call xParameterList.AddVarchar(apdateDisplayPeriodCoveredTo,10)                                 '表示対象期間To
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)                                         '更新日付
@@ -508,6 +512,7 @@ Function afUpdateTable(ByVal vSupplierCode _
 '*  更新履歴    : Rev 15.12.17 新規作成 by 田坂
 '*              :              更新対象が複数の発注店舗の食材の場合の更新処理不備を修正 by 高木
 '*              : Rev 19.05.31 No.19_007  イートアンド新受発注対応 by 白水
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
     Call csMonitorLog("kensakuAjax_update.asp", "afUpdateTable")
     Const CON_IDX_STORECODE          = 0   '店舗コード
@@ -680,6 +685,7 @@ Function afUpdateTable(ByVal vSupplierCode _
                 xSql = xSql & "    USING "
                 xSql = xSql & "    (SELECT "
                 xSql = xSql & "        ?   AS 企業CD "
+                xSql = xSql & "        , ? AS 旧企業CD "
                 xSql = xSql & "        , ? AS 店舗CD "
                 xSql = xSql & "        , ? AS 部門CD "
                 xSql = xSql & "        , ? AS 仕入先CD "
@@ -696,7 +702,7 @@ Function afUpdateTable(ByVal vSupplierCode _
                 xSql = xSql & "    ) AS B "
                 xSql = xSql & "    ON "
                 xSql = xSql & "    ( "
-                xSql = xSql & "       A.企業CD = B.企業CD "
+                xSql = xSql & "       A.企業CD IN (B.企業CD, B.旧企業CD) "
                 xSql = xSql & "       AND A.店舗CD = B.店舗CD "
                 xSql = xSql & "       AND A.部門CD = B.部門CD "
                 xSql = xSql & "       AND A.科目CD = B.科目CD "
@@ -753,6 +759,7 @@ Function afUpdateTable(ByVal vSupplierCode _
                 xSql = xSql & ";"
 
                 Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)                                                     '企業CD
+                Call xParameterList.AddNumeric(aplngOldKigyoCd, 8, 0)                                                       '旧企業CD
                 Call xParameterList.AddNumeric(vStoreCode, 4, 0)                                                            '店舗CD
                 Call xParameterList.AddNumeric(xDBResult_Select.RecordTbl(CON_IDX_DEPARTMENTCODE, xIdx), 4, 0)              '部門CD
                 Call xParameterList.AddNumeric(vSupplierCode, 8, 0)                                                         '仕入先CD
