@@ -1,4 +1,4 @@
-<!-- Rev 20.2.5 vbs_html.asp -->
+<!-- Rev 20.8.17 vbs_html.asp -->
 <%
 '************************************************************************
 '*  モジュール名    : vbs_html.asp
@@ -41,6 +41,7 @@
 '*                  : Rev 18.7.5   【ASPIT要望】『ヘルプ』ボタンの画像変更（『ヘルプ』→『マニュアル』）対応（help-2713） by 末永
 '*                  : Rev 18.7.23  No.18_014 ポータル機能強化 ポータルURLを定数に置換 by 鈴木
 '*                  : Rev 20.2.5   No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*                  : Rev 20.8.17  No.33 【インテック様案件】メニュー刷新に伴うリダイレクト処理追加（s-982） by 鈴木
 '************************************************************************
 
 'jQueryのバージョン指定用定数(vbs_const.aspから移動)
@@ -598,6 +599,7 @@ Sub csCommonCommandButtonBySpecificInfo(ByVal vStartMode, ByVal vSpecificInfo)
 '*  更新履歴    : Rev 16.12.27 No.16_059 レシピPJ(調理工程表) 新規作成 by 吉村
 '*              : Rev 17.2.1   ヘルプ画像ファイルの存在チェックによる表示制御追加 by 力久
 '*              : Rev 18.7.5   【ASPIT要望】『ヘルプ』ボタンの画像変更（『ヘルプ』→『マニュアル』）対応（help-2713） by 末永
+'*              : Rev 20.8.17  No.33 【インテック様案件】メニュー刷新に伴うリダイレクト処理追加（s-982） by 鈴木
 '************************************************************************
     Const X_CON_PROCID_OF_SMARTLOGON = "tmfk70" '簡単ログオン設定画面のID
     Dim xImageBackToMenu    'メニューに戻るボタン画像URL
@@ -611,6 +613,8 @@ Sub csCommonCommandButtonBySpecificInfo(ByVal vStartMode, ByVal vSpecificInfo)
     xImageBackToMenu = G_CON_IMG_CMD_BACK_TO_MENU
     xTitleBackToMenu = "メニューに戻る"
     xUrlBackToMenu = "../../../food/menu/default.asp?hidMenuType=" & Session("WK_ComType")
+    '【TODO】PHPメニュー画面の準備完了後、こちらに変更
+    'xUrlBackToMenu = LOAD_MAPPATH_2 & "/portal/menu/index?hidMenuType=" & Session("WK_ComType")
     xShowBackToMenu = False
     xShowClose = False
     xShowHelp = False
