@@ -200,7 +200,7 @@ Sub asCreateSQL_Where_YosanKanri(ByVal vstrSessionId, ByVal vstrWorkDateTime, By
 		xSql = xSql & "    AND UM_K統計マスタ.グループコード = UM_K予算マスタ.グループコード"
 		xSql = xSql & "    AND UM_K統計マスタ.予算コード = UM_K予算マスタ.予算コード"
 		xSql = xSql & "  WHERE UM_K予算マスタ.仕入先CD = ?"
-		xSql = xSql & "  WHERE UM_K予算マスタ.グループコード = ?"
+		xSql = xSql & "    AND UM_K予算マスタ.グループコード = ?"
 		Call rSqlControlInfo.AddCommonNumeric(Session("wk_ComCD"), 8, 0)	'仕入先CD:Numeric(8, 0)
 		Call rSqlControlInfo.AddCommonVarchar(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_GROUP_CD, vintWorkIndex), 3)	'グループコード:Varchar(3)
 		xSql = xSql & "    AND UM_K予算マスタ.予算管理コード IN ("
