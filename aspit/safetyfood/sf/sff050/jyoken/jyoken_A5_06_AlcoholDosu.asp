@@ -133,7 +133,7 @@ Sub asCreateSQL_Where_AlcoholDosu(ByVal vstrSessionId, ByVal vstrWorkDateTime, B
 	    xSql = xSql & "     FULL OUTER JOIN [M_DFS商品情報_酒類_調理_価格]WITH(NOLOCK) "
 	    xSql = xSql & "       ON [UM_K商品マスタ基本属性部].[JIコード] = [M_DFS商品情報_酒類_調理_価格].[JIコード] "
 	    xSql = xSql & "    WHERE [UM_K商品マスタ基本属性部].[仕入先CD] = " & Session("wk_ComCd")
-	    xSql = xSql & "      AND [UM_K商品マスタ基本属性部].[グループコードD] = '" & aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_GROUP_CD, vintWorkIndex) & "'"
+	    xSql = xSql & "      AND [UM_K商品マスタ基本属性部].[グループコード] = '" & aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_GROUP_CD, vintWorkIndex) & "'"
         xSql = xSql & "      AND ISNULL([UM_K商品マスタ基本属性部].[JIコード], [M_DFS商品情報_酒類_調理_価格].[JIコード]) = [TBL_検索対象].[JIコード] "
         If aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_ALCOHOL_DOSU_FROM, vintWorkIndex) <> "" Then
         'From指定時のみ
