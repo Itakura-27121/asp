@@ -658,7 +658,10 @@ Sub asCreateHtml_MeisaiDefault()
         <td class="cell_field cell_border_sp" colspan=3><% If Not IsNull(apMeisai_InfoTbl(P_CON_HAKODAI, 0)) Then %><% = FormatNumber(apMeisai_InfoTbl(P_CON_HAKODAI, 0), 2, -1) %><% End If %></td>
         <td class="cell_header cell_border_sp" colspan=3 align="center" nowrap><% = afKomoku_Reference(36) %></td>
         <td class="cell_field cell_border_sp" colspan=5><% If Not IsNull(apMeisai_InfoTbl(P_CON_BINTARUDAI, 0)) Then %><% = FormatNumber(apMeisai_InfoTbl(P_CON_BINTARUDAI, 0), 2, -1) %><% End If %></td>
-        <td class="cell_field cell_border_sp" colspan=11>&nbsp;</td>
+        <td class="cell_header cell_border_sp" colspan=3 align="center" nowrap><% = afKomoku_Reference(106) %></td>
+        <td class="cell_field cell_border_sp " colspan=3><% = apMeisai_InfoTbl(P_CON_KK_SHOHIZEI_KBN, 0) %></td>
+        <td class="cell_header cell_border_sp" colspan=2 align="center" nowrap><% = afKomoku_Reference(107) %></td>
+        <td class="cell_field cell_border_sp " colspan=3><% = apMeisai_InfoTbl(P_CON_SHOUHIZEI_RATE, 0) %></td>
     </tr>
     <tr>    <!-- ケースサイズ縦～ -->
         <td class="cell_header cell_border_sp" colspan=3 align="center" nowrap><% = afKomoku_Reference(37) %></td>

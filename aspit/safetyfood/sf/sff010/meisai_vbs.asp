@@ -162,6 +162,8 @@ Response.Charset = "Shift_JIS"
 	Const P_CON_CASESIZE_WEIGHT             = 117	'ケースサイズ重量
 	Const P_CON_BARASIZE_WEIGHT             = 118	'バラサイズ重量
 	Const P_CON_BALLSIZE_WEIGHT             = 119	'ボールサイズ重量
+	Const P_CON_KK_SHOHIZEI_KBN             = 120	'KK消費税区分
+	Const P_CON_SHOUHIZEI_RATE              = 121	'消費税率
 
 %>
 
