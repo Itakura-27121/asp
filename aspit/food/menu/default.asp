@@ -1,5 +1,5 @@
 <%@ Language=VBScript %>
-<!-- Rev 18.9.20 -->
+<!-- Rev 20.8.17 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -34,6 +34,7 @@
 '*              : Rev 17.11.27 No.17_034 PHPログオン対応 by 吉村
 '*              : Rev 17.12.20 No.17_075 発注締状況表示機能の改修(s-796) by 吉村み
 '*              : Rev 18.9.20  No.18_014 ポータル改善対応 by 鈴木
+'*              : Rev 20.8.17  No.33 【インテック様案件】メニュー刷新に伴うリダイレクト処理追加（s-982） by 鈴木
 '************************************************************************
 %>
 <html>
@@ -143,6 +144,8 @@ Sub Main()
 	if agKobetsuMenuFlg = 1 then
 		Call asKobetsuHtml
 	else
+		'【TODO】PHPメニュー画面の準備完了後、こちらに変更
+		'Response.Redirect(LOAD_MAPPATH_2 & "/portal/menu/index?hidMenuType=" & Session("WK_ComType"))
 		call asEditHtml
 	end if
 	'9.9.9 edit end
