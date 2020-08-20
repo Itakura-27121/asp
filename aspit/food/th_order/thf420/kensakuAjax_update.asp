@@ -49,6 +49,7 @@ End Class
     apdateDisplayPeriodCoveredFrom  = apRequestDataMap.GetStr("dateDisplayPeriodCoveredFrom")   '表示対象期間(From)
     apdateDisplayPeriodCoveredTo    = apRequestDataMap.GetStr("hidDisplayPeriodCoveredTo")      '表示対象期間(To)
     apdateOrderingAssumedDate       = apRequestDataMap.GetStr("dateOrderingAssumedDate")        '発注想定日
+    aplngOldKigyoCd                 = apRequestDataMap.GetStr("lngOldKigyoCd")                  '旧企業CD
 
     aplngResultCode = G_CON_RESULT_CODE_NG
     
@@ -411,6 +412,7 @@ Function afValidate_Exist_UpdateOtherUser(ByVal vSupplierCode _
     xSql = xSql & "            WH_物流センター用発注入力.SESSIONID = ? "
     xSql = xSql & "            AND WH_物流センター用発注入力.作成日時 = ? "
     xSql = xSql & "            AND WH_物流センター用発注入力.サーバー名 = ? "
+    xSql = xSql & "            AND WH_物流センター用発注入力.企業CD = ?  "
     xSql = xSql & "            AND WH_物流センター用発注入力.仕入先CD = ? "
     xSql = xSql & "            AND WH_物流センター用発注入力.配送ﾊﾟﾀｰﾝCD = ? "
     xSql = xSql & "            AND WH_物流センター用発注入力.店舗CD = ? "
@@ -418,13 +420,12 @@ Function afValidate_Exist_UpdateOtherUser(ByVal vSupplierCode _
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時
     Call xParameterList.AddVarchar(apServerName, 20)            'サーバー名
+    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '企業CD
     Call xParameterList.AddNumeric(vSupplierCode, 8, 0)         '仕入先CD
     Call xParameterList.AddNumeric(vDeliveryPatternCode, 4, 0)  '配送ﾊﾟﾀｰﾝCD
     Call xParameterList.AddNumeric(vStoreCode, 4, 0)            '店舗CD
     xSql = xSql & "    ) AS WH_物流センター用発注入力  "
-    xSql = xSql & "        ON WH_物流センター用発注入力.企業CD = ?  "
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)                                         '企業CD
-    xSql = xSql & "        AND WH_物流センター用発注入力.店舗CD = H_発注F.店舗CD  "
+    xSql = xSql & "        ON WH_物流センター用発注入力.店舗CD = H_発注F.店舗CD  "
     xSql = xSql & "        AND WH_物流センター用発注入力.部門CD = H_発注F.部門CD  "
     xSql = xSql & "        AND WH_物流センター用発注入力.仕入先CD = H_発注F.仕入先CD  "
     xSql = xSql & "        AND WH_物流センター用発注入力.配送ﾊﾟﾀｰﾝCD = H_発注F.配送ﾊﾟﾀｰﾝCD  "

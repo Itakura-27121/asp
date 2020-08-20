@@ -537,6 +537,7 @@ function asMeisaiSearch_success(responseText, textStatus, jqXHR) {
             apMeisaiParameter.addFormDefById("hidMaxPage");
             apMeisaiParameter.addFormDefById("strSourceId");
 
+            apMeisaiParameter.addFormDefById("lngOldKigyoCd");                  //‹ŒŠé‹ÆCD
             apMeisaiParameter.addFormDefById("dateOrderingAssumedDate");        //”­’‘z’è“ú
             apMeisaiParameter.addFormDefById("dateDisplayPeriodCoveredFrom");   //•\¦‘ÎÛŠúŠÔ(From)
             apMeisaiParameter.addFormDefById("hidDisplayPeriodCoveredTo");      //•\¦‘ÎÛŠúŠÔ(To)

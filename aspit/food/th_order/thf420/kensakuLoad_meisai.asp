@@ -3275,6 +3275,7 @@ Sub asCreateHtml_MeisaiSearch_Result()
 <input type="hidden" id="hidMaxPage"                                    value="<% cwStr(xMaxPage) %>" />
 <input type="hidden" id="strSourceId" />
 
+<input type="hidden" id="lngOldKigyoCd"                                 value="<% cwStr(aplngOldKigyoCd) %>"/>                                                  <% '発注想定日 %>
 <input type="hidden" id="dateOrderingAssumedDate"                       value="<% cwStr(apdateOrderingAssumedDate) %>"/>                                        <% '発注想定日 %>
 <input type="hidden" id="dateDisplayPeriodCoveredFrom"                  value="<% cwStr(apdateDisplayPeriodCoveredFrom) %>"/>                                   <% '表示対象期間From %>
 <input type="hidden" id="hidDisplayPeriodCoveredTo"                     value="<% cwStr(apdateDisplayPeriodCoveredTo) %>"/>                                     <% '表示対象期間To %>
