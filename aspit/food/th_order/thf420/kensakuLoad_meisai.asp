@@ -23,6 +23,7 @@ Response.Clear()
 '*              : Rev 16.8.8   臨時の追加配送設定で締時間を過ぎても入力できる不具合を修正 by 高木
 '*              : Rev 16.8.25  締済みの発注データが表示されてしまうバグ修正 by 高木
 '*              : Rev 19.05.31 No.19_007  イートアンド新受発注対応 by 白水、土井
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 Class clsDeliverySetting    '配送設定情報クラス
     Public SupplierCode                 '仕入先CD
@@ -200,6 +201,7 @@ Sub asAjaxMain()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 15.12.17 新規作成 by 田坂
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
     Call csMonitorLog("kensakuLoad_meisai.asp", "asAjaxMain")
     
@@ -217,6 +219,13 @@ Sub asAjaxMain()
         '--------------------------------------------------------
         '表示対象となる店舗データで、部門の登録が複数となる店舗が存在する場合、入力不可（エラーメッセージ表示）
         If Not afCheckDepartmentCountNotMultiple() Then
+            Exit Sub
+        End If
+
+        '--------------------------------------------------------
+        ' 企業CD切替情報を取得
+        '--------------------------------------------------------
+        If Not afSelectNewAndOldKigyoCd() Then
             Exit Sub
         End If
 
@@ -437,6 +446,53 @@ Function afDeleteWork_MeisaiSearch()
     
 End Function
 
+Function afSelectNewAndOldKigyoCd()
+'************************************************************************
+'*  関数名      : Function afSelectNewAndOldKigyoCd
+'*  機能概要    : ワークテーブル内のデータ事前削除
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
+'************************************************************************
+    Call csMonitorLog("kensakuLoad_meisai.asp", "afSelectNewAndOldKigyoCd")
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+    afSelectNewAndOldKigyoCd = False
+    
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "SELECT [旧企業CD] "
+    xSql = xSql & "  FROM [MNT_物流ｾﾝﾀｰ利用企業CD切替] WITH(NOLOCK) "
+    xSql = xSql & " WHERE [新企業CD] = ?"
+    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)        'ログオン企業CD
+    
+    'SQL実行
+    Call csSQLMonitorLog("kensakuAjax_update.asp", "  afSelectNewAndOldKigyoCd",xSql,xParameterList)
+    Set xDBResult = cfSelectFirstData(xSql, xParameterList, "afSelectNewAndOldKigyoCd(kensakuAjax_update.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        aplngOldKigyoCd = CLng(xDBResult.FirstData)
+    Case SQL_DATA_NONE
+        aplngOldKigyoCd = 0
+    Case Else
+        'SQL_NG
+        If xDBResult.IsSystemRetryPossible() Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
+    
+    afSelectNewAndOldKigyoCd = True
+    
+End Function
+
 '************************************************************************
 '*  関数名      : afCreateWorkData
 '*  機能概要    : ワークデータ作成
@@ -514,6 +570,7 @@ End Function
 '*  更新履歴    : Rev 15.12.17 新規作成 by 田坂
 '*              : Rev 16.8.25  締済みの発注データが表示されてしまうバグ修正 by 高木
 '*              : Rev 19.05.31 No.19_007  イートアンド新受発注対応 by 白水
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 Function afGetShokuzaiData()
     Call csMonitorLog("kensakuLoad_meisai.asp", "afGetShokuzaiData")
@@ -960,11 +1017,12 @@ Function afGetShokuzaiData()
         xSql = xSql & "        FROM "
         xSql = xSql & "            H_発注F WITH(NOLOCK) "
         xSql = xSql & "        WHERE "
-        xSql = xSql & "            H_発注F.企業CD = M_物流ｾﾝﾀｰ取扱商品.企業CD  "
+        xSql = xSql & "            H_発注F.企業CD IN (M_物流ｾﾝﾀｰ取扱商品.企業CD, ?)  "
         xSql = xSql & "            AND H_発注F.店舗CD = M_物流ｾﾝﾀｰ営業所店舗関連.店舗CD  "
         xSql = xSql & "            AND H_発注F.企業食材CD = M_物流ｾﾝﾀｰ取扱商品.企業食材CD "
         xSql = xSql & "            AND H_発注F.納品日 BETWEEN ? AND ? "
         xSql = xSql & "    ) "
+        Call xParameterList.AddNumeric(aplngOldKigyoCd, 8, 0)                                           '旧企業CD
         Call xParameterList.AddVarchar(cfFormatDateYMD(DateAdd("d",1,apdateOrderingAssumedDate)),10)    '発注想定日+1日
         Call xParameterList.AddVarchar(apdateDisplayPeriodCoveredTo,10)                                 '表示対象期間To
     End If
@@ -1726,6 +1784,7 @@ Function afUpdateWork_OrderData()
 '*  更新履歴    : Rev 15.12.17 新規作成 by 田坂
 '*              : Rev 16.8.25  不要なJOIN条件を削除 by 高木
 '*              : Rev 19.05.31 No.19_007  イートアンド新受発注対応 by 白水
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
     Call csMonitorLog("kensakuLoad_meisai.asp", "afUpdateWork_OrderData")
     Dim xSql
@@ -1770,8 +1829,9 @@ Function afUpdateWork_OrderData()
     xSql = xSql & "        FROM "
     xSql = xSql & "            H_発注F "
     xSql = xSql & "        WHERE "
-    xSql = xSql & "            H_発注F.企業CD = ? "
+    xSql = xSql & "            H_発注F.企業CD IN (?, ?) "
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)             '企業CD
+    Call xParameterList.AddNumeric(aplngOldKigyoCd, 8, 0)               '旧企業CD
     If apblnIsTenpo Then
         xSql = xSql & "            AND H_発注F.店舗CD = ? "
         Call xParameterList.AddNumeric(aplngLogonTenpoCd, 4, 0)         '店舗CD
@@ -3215,6 +3275,7 @@ Sub asCreateHtml_MeisaiSearch_Result()
 <input type="hidden" id="hidMaxPage"                                    value="<% cwStr(xMaxPage) %>" />
 <input type="hidden" id="strSourceId" />
 
+<input type="hidden" id="lngOldKigyoCd"                                 value="<% cwStr(aplngOldKigyoCd) %>"/>                                                  <% '発注想定日 %>
 <input type="hidden" id="dateOrderingAssumedDate"                       value="<% cwStr(apdateOrderingAssumedDate) %>"/>                                        <% '発注想定日 %>
 <input type="hidden" id="dateDisplayPeriodCoveredFrom"                  value="<% cwStr(apdateDisplayPeriodCoveredFrom) %>"/>                                   <% '表示対象期間From %>
 <input type="hidden" id="hidDisplayPeriodCoveredTo"                     value="<% cwStr(apdateDisplayPeriodCoveredTo) %>"/>                                     <% '表示対象期間To %>

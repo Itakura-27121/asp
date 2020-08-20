@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : モジュールグローバル変数の宣言
 '*  備考        : 定数はdefault_const.asp
 '*  更新履歴    : Rev 15.12.17 新規作成 by 田坂
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 
 '【デバッグモードフラグ】※food/common/const.aspで定義
@@ -74,6 +75,7 @@ Dim aplngDisplayOrder                       '表示順
 Dim aplngOrderEnteredSearchFlg              '発注入力済検索フラグ(0：検索実行、1：発注入力済検索)
 
 '【検索処理用】
+Dim aplngOldKigyoCd             '旧企業CD
 Dim aplngResultCode             '結果コード
 Dim apIngredientsDBResult       '食材データ用のDBResult
 Dim apDeliveryDBResult          '配送データ用のDBResult
