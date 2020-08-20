@@ -25,9 +25,10 @@ Response.Charset = "Shift_JIS"
 '*  ファイル名  : meisai_ajax_redisplay.asp
 '*  機能概要    : 検索処理時のajax処理
 '*  備考        : 
-'*  更新履歴    : Rev 14.12.3 新規作成 by 末永
-'*              : Rev 16.6.15   No.16_007 ホンダ開発(#208) 検索条件追加対応 by 吉村
-'*              : Rev 17.8.22   No.17_039 セレクトボックス＆検索レイヤをselectbox_deferred版に差し替え by 吉村
+'*  更新履歴    : Rev 14.12.3  新規作成 by 末永
+'*              : Rev 16.6.15  No.16_007 ホンダ開発(#208) 検索条件追加対応 by 吉村
+'*              : Rev 17.8.22  No.17_039 セレクトボックス＆検索レイヤをselectbox_deferred版に差し替え by 吉村
+'*              : Rev 20.8.19  No.130 仕入実績ダウンロード検索条件への「使用日」項目追加（s-1058） by 吉村み
 '************************************************************************
 	Dim apRequestDataMap
 	'--------------------------------------------------------
@@ -70,6 +71,10 @@ Response.Charset = "Shift_JIS"
 		End If
         '[ｿﾌﾒﾘ使用ﾌﾗｸﾞ]の取得
         If Not afGetUseSoftMerit(apblnUseSoftMerit) Then
+            apintDefault_ErrCd = 99
+        End If
+        '[使用日表示ﾌﾗｸﾞ]の取得
+        If Not afGetDisplayUseDate(apintPatternCd, apblnDisplayUseDate) Then
             apintDefault_ErrCd = 99
         End If
         If apblnUseSoftMerit Then

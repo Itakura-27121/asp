@@ -84,10 +84,11 @@ Sub asCreateChushutsuConfigHtml(ByVal vDisplayMode)
 '*  引数        : ByVal vDisplayMode 
 '*  備考        : 
 '*  更新履歴    : Rev 14.12.3  新規作成 by 末永
-'*              : Rev 16.6.15   No.16_007 ホンダ開発(#208) 検索条件追加対応 by 吉村
-'*              : Rev 17.2.16   IIS規定のバッファ以上の容量をDLできるよう修正、その他細かな部分を修正 by 末永
-'*              : Rev 17.8.22   No.17_039 セレクトボックス＆検索レイヤをselectbox_deferred版に差し替え by 吉村
-'*              : Rev 17.8.22   No.17_039 セレクトボックスの横幅を可変から固定に変更 by 松尾
+'*              : Rev 16.6.15  No.16_007 ホンダ開発(#208) 検索条件追加対応 by 吉村
+'*              : Rev 17.2.16  IIS規定のバッファ以上の容量をDLできるよう修正、その他細かな部分を修正 by 末永
+'*              : Rev 17.8.22  No.17_039 セレクトボックス＆検索レイヤをselectbox_deferred版に差し替え by 吉村
+'*              : Rev 17.8.22  No.17_039 セレクトボックスの横幅を可変から固定に変更 by 松尾
+'*              : Rev 20.8.19  No.130 仕入実績ダウンロード検索条件への「使用日」項目追加（s-1058） by 吉村み
 '************************************************************************
 
 	Dim xDLFileName
@@ -258,7 +259,11 @@ Sub asCreateChushutsuConfigHtml(ByVal vDisplayMode)
 				<input type="radio" value="2" name="rdoDateType" id="rdoDateType_2"  <% =cfCompareToChecked(2,xDateType)%>/>
 				<label for="rdoDateType_2" id="lblDateType_2"><%=apstrRabel %></label>
 				<input type="radio" value="3" name="rdoDateType" id="rdoDateType_3"  <% =cfCompareToChecked(3,xDateType)%>/>
-				<label for="rdoDateType_3" id="lblDateType_3">精算仕入日</label>				
+				<label for="rdoDateType_3" id="lblDateType_3">精算仕入日</label>	
+                <% If Not apblnUseSoftMerit And apblnDisplayUseDate Then %>
+				    <input type="radio" value="4" name="rdoDateType" id="rdoDateType_4"  <% =cfCompareToChecked(4,xDateType)%>/>
+				    <label for="rdoDateType_4" id="lblDateType_4">使用日</label>   
+                <% End If %>             		
 			</td>
 		</tr>
 		<tr>

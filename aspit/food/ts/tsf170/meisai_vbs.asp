@@ -31,7 +31,8 @@ Sub asInitialize_Meisai()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 14.12.3  新規作成 by 末永
-'*              : Rev 16.6.15   No.16_007 ホンダ開発(#208) 検索条件追加対応 by 吉村
+'*              : Rev 16.6.15  No.16_007 ホンダ開発(#208) 検索条件追加対応 by 吉村
+'*              : Rev 20.8.19  No.130 仕入実績ダウンロード検索条件への「使用日」項目追加（s-1058） by 吉村み
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -117,6 +118,13 @@ Sub asInitialize_Meisai()
         apintDefault_ErrCd = 99
         Exit Sub
     End If
+
+    '[使用日表示ﾌﾗｸﾞ]の取得
+    If Not afGetDisplayUseDate(aparrDownloadPatternTbl(0,0), apblnDisplayUseDate) Then
+        apintDefault_ErrCd = 99
+        Exit Sub
+    End If
+
     If apblnUseSoftMerit Then
         '提供時間リストの取得
         If Not afGetTeikyoTimeList(apTeikyoTimeDBResult) Then
