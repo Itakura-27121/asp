@@ -449,7 +449,7 @@ End Function
 Function afSelectNewAndOldKigyoCd()
 '************************************************************************
 '*  関数名      : Function afSelectNewAndOldKigyoCd
-'*  機能概要    : ワークテーブル内のデータ事前削除
+'*  機能概要    : 旧企業CDの取得
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
@@ -470,8 +470,8 @@ Function afSelectNewAndOldKigyoCd()
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)        'ログオン企業CD
     
     'SQL実行
-    Call csSQLMonitorLog("kensakuAjax_update.asp", "  afSelectNewAndOldKigyoCd",xSql,xParameterList)
-    Set xDBResult = cfSelectFirstData(xSql, xParameterList, "afSelectNewAndOldKigyoCd(kensakuAjax_update.asp)")
+    Call csSQLMonitorLog("kensakuLoad_meisai.asp", "  afSelectNewAndOldKigyoCd",xSql,xParameterList)
+    Set xDBResult = cfSelectFirstData(xSql, xParameterList, "afSelectNewAndOldKigyoCd(kensakuLoad_meisai.asp)")
     Select Case xDBResult.Code
     Case SQL_SUCCESS
         aplngOldKigyoCd = CLng(xDBResult.FirstData)
