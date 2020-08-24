@@ -22,9 +22,10 @@
 '*  ファイル名  : downloadExecute_ajax.asp
 '*  機能概要    : ダウンロード実行処理
 '*  備考        : koumokuSelect_regist_ajax.asp のロジックを多数流用
-'*  更新履歴    : Rev 16.6.15   No.16_007 ホンダ開発(#208) 新規作成 by 吉村
-'*              : Rev 17.2.16   IIS規定のバッファ以上の容量をDLできるよう修正、その他細かな部分を修正 by 末永
-'*              : Rev 17.8.22   No.17_039 include するファイルに selectbox_param/common.asp 追加 by 松尾
+'*  更新履歴    : Rev 16.6.15  No.16_007 ホンダ開発(#208) 新規作成 by 吉村
+'*              : Rev 17.2.16  IIS規定のバッファ以上の容量をDLできるよう修正、その他細かな部分を修正 by 末永
+'*              : Rev 17.8.22  No.17_039 include するファイルに selectbox_param/common.asp 追加 by 松尾
+'*              : Rev 20.8.19  No.130 仕入実績ダウンロード検索条件への「使用日」項目追加（s-1058） by 吉村み
 '************************************************************************
 Dim apintKoumokuSelectCnt       '全出力項目リスト件数
 Dim apstrShoriId                '処理ID
@@ -341,8 +342,9 @@ Function afInsertLogTable(ByRef rstrShoriId)
 '*  引数        : ByRef rstrShoriId  : 処理ID(OUT)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
-'*  更新履歴    : Rev 16.6.15   No.16_007 ホンダ開発(#208) 新規作成 by 吉村
-'*              : Rev 17.2.16   IIS規定のバッファ以上の容量をDLできるよう修正、その他細かな部分を修正 by 末永
+'*  更新履歴    : Rev 16.6.15  No.16_007 ホンダ開発(#208) 新規作成 by 吉村
+'*              : Rev 17.2.16  IIS規定のバッファ以上の容量をDLできるよう修正、その他細かな部分を修正 by 末永
+'*              : Rev 20.8.19  No.130 仕入実績ダウンロード検索条件への「使用日」項目追加（s-1058） by 吉村み
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -478,6 +480,8 @@ Function afInsertLogTable(ByRef rstrShoriId)
                 xTemp = "仕入日"
             Case 3
                 xTemp = "精算仕入日"
+            Case 4
+                xTemp = "使用日"
             End Select
             Call xParameterList.AddVarchar(xTemp, 100)
         Case 5
