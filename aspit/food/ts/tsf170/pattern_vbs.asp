@@ -543,6 +543,7 @@ Function afInsertPatternData(ByVal vPatternCd)
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			: ワークを元に追加
 '*	更新履歴		: Rev 14.12.3  新規作成 by 末永
+'*                  : Rev 20.8.19  No.130 仕入実績ダウンロード検索条件への「使用日」項目追加（s-1058） by 吉村み
 '************************************************************************
 Dim xParameterList
 Dim xRcdCount
@@ -570,6 +571,7 @@ Dim xIdx
 	xStr = xStr & ",[説明]"
 	xStr = xStr & ",[画面表示ﾌﾗｸﾞ]"
 	xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ有無区分]"
+    xStr = xStr & ",[使用日表示ﾌﾗｸﾞ]"
 	xStr = xStr & ",[ﾕｰｻﾞID]"
 	xStr = xStr & ",[更新日付])"
 	xStr = xStr & " SELECT "
@@ -590,6 +592,7 @@ Dim xIdx
 	xStr = xStr & ",[説明]"
 	xStr = xStr & ",[画面表示ﾌﾗｸﾞ]"
 	xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ有無区分]"
+    xStr = xStr & ",[使用日表示ﾌﾗｸﾞ]"
 	xStr = xStr & ",?"
 	xStr = xStr & ",?"
 	xStr = xStr & " FROM WS_仕入実績DLﾊﾟﾀｰﾝ "
@@ -2538,6 +2541,7 @@ Function afInsertPatternWork(ByVal vPatternCd)
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*  更新履歴		: Rev 15.8.7  出力項目選択レイヤ追加 by 末永
+'*                  : Rev 20.8.19  No.130 仕入実績ダウンロード検索条件への「使用日」項目追加（s-1058） by 吉村み
 '************************************************************************  
 
 	Dim xParameterList
@@ -2582,6 +2586,7 @@ Function afInsertPatternWork(ByVal vPatternCd)
 	xStr = xStr & ",[説明]"
 	xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ有無区分]"
 	xStr = xStr & ",[DL使用設定ﾌﾗｸﾞ]"
+    xStr = xStr & ",[使用日表示ﾌﾗｸﾞ]"
 	xStr = xStr & ")"
     xStr = xStr & " SELECT "
  	xStr = xStr & " ?"
@@ -2609,6 +2614,7 @@ Function afInsertPatternWork(ByVal vPatternCd)
 	xStr = xStr & ",[M_仕入実績DLﾊﾟﾀｰﾝ].[説明]"
 	xStr = xStr & ",[M_仕入実績DLﾊﾟﾀｰﾝ].[ﾍｯﾀﾞﾃﾞｰﾀ有無区分]"
 	xStr = xStr & ",CASE WHEN ISNULL([M_仕入実績DL_未使用ﾊﾟﾀｰﾝ].[ﾊﾟﾀｰﾝCD],0) = 0 THEN 1 ELSE 0 END"
+    xStr = xStr & ",[M_仕入実績DLﾊﾟﾀｰﾝ].[使用日表示ﾌﾗｸﾞ]"
 	xStr = xStr & " FROM [M_仕入実績DLﾊﾟﾀｰﾝ] WITH(NOLOCK)"
 	xStr = xStr & " LEFT JOIN [M_仕入実績DL_未使用ﾊﾟﾀｰﾝ] WITH(NOLOCK)"
 	xStr = xStr & " ON [M_仕入実績DL_未使用ﾊﾟﾀｰﾝ].[ﾊﾟﾀｰﾝCD] = [M_仕入実績DLﾊﾟﾀｰﾝ].[ﾊﾟﾀｰﾝCD]"
