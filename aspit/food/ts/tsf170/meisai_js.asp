@@ -9,11 +9,12 @@ Sub asCreateJavascriptHtml_Meisai()
 '*  機能概要    : 明細検索・表示画面のJavascriptを出力する
 '*  引数        : 無し
 '*  備考        : 
-'*  更新履歴    : Rev 14.12.3   新規作成 by 末永
-'*              : Rev 15.8.7    出力項目選択レイヤ追加 by 末永
-'*              : Rev 16.6.15   No.16_007 ホンダ開発(#208) ダウンロード実行履歴追加・検索条件追加対応 by 吉村
-'*              : Rev 17.8.22   No.17_039 セレクトボックス＆検索レイヤをselectbox_deferred版に差し替え by 吉村
-'*              : Rev 19.7.24   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by by 藤本 
+'*  更新履歴    : Rev 14.12.3  新規作成 by 末永
+'*              : Rev 15.8.7   出力項目選択レイヤ追加 by 末永
+'*              : Rev 16.6.15  No.16_007 ホンダ開発(#208) ダウンロード実行履歴追加・検索条件追加対応 by 吉村
+'*              : Rev 17.8.22  No.17_039 セレクトボックス＆検索レイヤをselectbox_deferred版に差し替え by 吉村
+'*              : Rev 19.7.24  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by by 藤本
+'*              : Rev 20.8.19  No.130 仕入実績ダウンロード検索条件への「使用日」項目追加（s-1058） by 吉村み 
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -603,10 +604,16 @@ function asSetSelectNameList(vSelList,vSelValue, vSelName) {
 '*  引数        : vPatternCd : ﾊﾟﾀｰﾝCD
 '*  備考        : 無し
 '*  更新履歴    : Rev 14.12.3  新規作成 by 末永
+'*              : Rev 20.8.19  No.130 仕入実績ダウンロード検索条件への「使用日」項目追加（s-1058） by 吉村み
 '************************************************************************
 %>
 function asChangeDownloadPattern(vPatternCd) {
 	
+    if($("*[name=rdoDateType]:checked").val() - 0 === 4){
+        //対象日付で「使用日」を選択していた場合、選択値は「仕入日」に戻す
+        $('input:radio[name="rdoDateType"]').val([2]);
+    }
+
 	var xDataMap = {
 			intPatternCd	: vPatternCd	
 		,	intPatternCd_Idx: $("#selDownLoadPattern").prop("selectedIndex")
@@ -615,7 +622,7 @@ function asChangeDownloadPattern(vPatternCd) {
         ,   hidDateKbn      : $("*[name=rdoDateMode]:checked").val()
         ,   hidDLTargetDateFrom : $("#dateTargetDateFrom_Y").val() + "/" + $("#dateTargetDateFrom_M").val() + "/" + $("#dateTargetDateFrom_D").val()
         ,   hidDLTargetDateTo   : $("#dateTargetDateTo_Y").val() + "/" + $("#dateTargetDateTo_M").val() + "/" + $("#dateTargetDateTo_D").val()
-		}
+	}
 	asDebugShowMap(xDataMap, "asMeisaiSearch");
 	<%' 明細Divをクリア '%>
 	$("#divMeisai").html("");

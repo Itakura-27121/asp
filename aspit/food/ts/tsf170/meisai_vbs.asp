@@ -31,7 +31,8 @@ Sub asInitialize_Meisai()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 14.12.3  新規作成 by 末永
-'*              : Rev 16.6.15   No.16_007 ホンダ開発(#208) 検索条件追加対応 by 吉村
+'*              : Rev 16.6.15  No.16_007 ホンダ開発(#208) 検索条件追加対応 by 吉村
+'*              : Rev 20.8.19  No.130 仕入実績ダウンロード検索条件への「使用日」項目追加（s-1058） by 吉村み
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -117,6 +118,13 @@ Sub asInitialize_Meisai()
         apintDefault_ErrCd = 99
         Exit Sub
     End If
+
+    '[使用日表示ﾌﾗｸﾞ]の取得
+    If Not afGetDisplayUseDate(aparrDownloadPatternTbl(0,0), apblnDisplayUseDate) Then
+        apintDefault_ErrCd = 99
+        Exit Sub
+    End If
+
     If apblnUseSoftMerit Then
         '提供時間リストの取得
         If Not afGetTeikyoTimeList(apTeikyoTimeDBResult) Then
@@ -254,7 +262,8 @@ Function afInsertWorkPatternSearchData()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 14.12.3  新規作成 by 末永
-'*              : Rev 16.6.15   No.16_007 ホンダ開発(#208) 検索条件追加対応・ファイル出力先フォルダパスを追加 by 吉村
+'*              : Rev 16.6.15  No.16_007 ホンダ開発(#208) 検索条件追加対応・ファイル出力先フォルダパスを追加 by 吉村
+'*              : Rev 20.8.19  No.130 仕入実績ダウンロード検索条件への「使用日」項目追加（s-1058） by 吉村み
 '************************************************************************
     Dim xParameterList
     Dim xRcdCount
@@ -341,10 +350,16 @@ Function afInsertWorkPatternSearchData()
             Call xParameterList.AddNumeric(cfNullToZero(Request("rdoDateMode")), 1, 0)									'<対象期間区分, numeric(1,0),>"
         End If
     End If
-    xStr = xStr & ",?"
-    Call xParameterList.AddVarchar(cfNullToDefault(Request("hidDLTargetDateFrom"),""), 10)								'<対象期間From, varchar(10),>"
-    xStr = xStr & ",?"
-    Call xParameterList.AddVarchar(cfNullToDefault(Request("hidDLTargetDateTo"),cfNullToDefault(Request("hidDLTargetDateFrom"),"")), 10)	'<対象期間To, varchar(10),>"
+    If cfNullToZero(Request("rdoDatetype")) = 4 Then
+        xStr = xStr & ",''"
+        xStr = xStr & ",''"
+    Else
+        '対象日付区分が「使用日」以外の場合のみセット
+        xStr = xStr & ",?"
+        Call xParameterList.AddVarchar(cfNullToDefault(Request("hidDLTargetDateFrom"),""), 10)								'<対象期間From, varchar(10),>"
+        xStr = xStr & ",?"
+        Call xParameterList.AddVarchar(cfNullToDefault(Request("hidDLTargetDateTo"),cfNullToDefault(Request("hidDLTargetDateFrom"),"")), 10)	'<対象期間To, varchar(10),>"
+    End If
     xStr = xStr & ",?"
     If ((apintFcMode = G_CON_FC_MODE_SEE Or apintFcMode = G_CON_FC_MODE_SER) And Trim(Session("wk_ComType")) = CON_HONBU) Or apintFcMode = G_CON_FC_MODE_SVR Then
         Call xParameterList.AddNumeric(cfNullToZero(Request("selKigyo")), 8, 0)											'<対象企業CD, numeric(8,0),>"
@@ -385,9 +400,16 @@ Function afInsertWorkPatternSearchData()
     xStr = xStr & ",?"
     Call xParameterList.AddVarchar(apstrJishaKanriKoumoku, 50)															'<自社管理項目, varchar(50),>"
     xStr = xStr & ",?"
-    Call xParameterList.AddVarchar(cfNullToDefault(Request("dateJisshiDateFrom"),""), 10)								'<実施日From, varchar(10),>"
     xStr = xStr & ",?"
-    Call xParameterList.AddVarchar(cfNullToDefault(Request("dateJisshiDateTo"),""), 10)									'<実施日To, varchar(10),>"
+    If cfNullToZero(Request("rdoDatetype")) = 4 Then
+        '対象日付区分が「使用日」の場合、対象期間の入力値からセット
+        Call xParameterList.AddVarchar(cfNullToDefault(Request("hidDLTargetDateFrom"),""), 10)								'<対象期間From, varchar(10),>"
+        Call xParameterList.AddVarchar(cfNullToDefault(Request("hidDLTargetDateTo"),cfNullToDefault(Request("hidDLTargetDateFrom"),"")), 10)	'<対象期間To, varchar(10),>"
+    Else
+        'それ以外の場合、実施日の入力値からセット
+        Call xParameterList.AddVarchar(cfNullToDefault(Request("dateJisshiDateFrom"),""), 10)								'<実施日From, varchar(10),>"
+        Call xParameterList.AddVarchar(cfNullToDefault(Request("dateJisshiDateTo"),""), 10)									'<実施日To, varchar(10),>"
+    End If
     xStr = xStr & ",?"
     Call xParameterList.AddNumeric(cfTryCLng(Request("lngTeikyoTime"), 0), 8, 0)										'<提供時間CD, numeric(8,0),>"
     xStr = xStr & ",?"

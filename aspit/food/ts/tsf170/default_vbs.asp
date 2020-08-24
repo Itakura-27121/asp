@@ -24,6 +24,7 @@ Response.Charset = "Shift_JIS"
 	Dim apstrEndDay					'月度終了日
 	
 	Dim apblnUseSoftMerit           '[ｿﾌﾒﾘ使用ﾌﾗｸﾞ]
+    Dim apblnDisplayUseDate         '[使用日表示ﾌﾗｸﾞ]
 	Dim apTeikyoTimeDBResult        '提供時間リスト用のDBResult
 	
 	
@@ -204,6 +205,51 @@ Function afGetUseSoftMerit(ByRef rblnUseSoftMerit)
     Case SQL_DATA_NONE
         rblnUseSoftMerit = False
         afGetUseSoftMerit = True
+    Case Else
+        'SQL_NG
+    End Select
+    Set xParameterList = Nothing
+    
+End Function
+
+
+Function afGetDisplayUseDate(ByVal vintPatternCd, ByRef rblnDisplayUseDate)
+'************************************************************************
+'*  関数名      : Function afGetDisplayUseDate
+'*  機能概要    : [使用日表示ﾌﾗｸﾞ]の取得
+'*  引数        : ByVal vintPatternCd : [ﾊﾟﾀｰﾝCD](IN)
+'*              : ByRef rblnDisplayUseDate : [使用日表示ﾌﾗｸﾞ](OUT)
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 20.8.19  No.130 仕入実績ダウンロード検索条件への「使用日」項目追加（s-1058） by 吉村み
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+    
+    afGetDisplayUseDate = False
+    
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "SELECT"
+    xSql = xSql & " [使用日表示ﾌﾗｸﾞ]"
+    xSql = xSql & " FROM [M_仕入実績DLﾊﾟﾀｰﾝ] WITH(NOLOCK)"
+    xSql = xSql & " WHERE [ﾊﾟﾀｰﾝCD] = ?"
+    Call xParameterList.AddNumeric(vintPatternCd, 5, 0) 'ﾊﾟﾀｰﾝCD
+    
+    Set xDBResult = cfSelectFirstData(xSql, xParameterList, "afGetDisplayUseDate(default_vbs.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        If CLng(xDBResult.FirstData) = 1 Then
+            rblnDisplayUseDate = True
+        Else
+            rblnDisplayUseDate = False
+        End If
+        afGetDisplayUseDate = True
+    Case SQL_DATA_NONE
+        rblnDisplayUseDate = False
+        afGetDisplayUseDate = True
     Case Else
         'SQL_NG
     End Select
