@@ -132,9 +132,6 @@ Sub Main()
 				xRedirectUrl = xRedirectUrl & "/MenuId:" & Request("MenuId")
 			End If
 			Response.Redirect (xRedirectUrl)
-				Response.Redirect("../menu_tablet/default.asp?MenuId=" & Request("MenuId"))
-				
-				
 			Exit Sub
 		End If
 	End If
@@ -160,6 +157,7 @@ Sub Main()
 		'	xRedirectUrl = xRedirectUrl & "&MenuId=" & Request("MenuId")
 		'End If
 		'Response.Redirect(xRedirectUrl)
+		'Exit Sub
 	end if
 	'9.9.9 edit end
 end sub
