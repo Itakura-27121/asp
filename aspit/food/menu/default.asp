@@ -125,8 +125,16 @@ Sub Main()
 	If cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Or cfEqDeviceType(G_CON_DEVICE_TABLET) Then
 		'ﾕｰｻﾞﾛｸﾞｵﾝ or (管理者ﾛｸﾞｵﾝ and 企業を選択) 時にﾀﾌﾞﾚｯﾄ用ﾒﾆｭｰへ遷移
 		If Cstr(Session("ComType")) <> CON_ASPIT Or _
-			(Cstr(Session("ComType")) = CON_ASPIT And Request("hidMenuType") <> "" And Request("hidMenuType") <> CON_ASPIT) Then
+				(Cstr(Session("ComType")) = CON_ASPIT And Request("hidMenuType") <> "" And Request("hidMenuType") <> CON_ASPIT) Then
+			Dim xRedirectUrl
+			xRedirectUrl = "/" & PORTAL_TOP_URL & "/index"
+			If Request("MenuId") <> "" Then
+				xRedirectUrl = xRedirectUrl & "/MenuId:" & Request("MenuId")
+			End If
+			Response.Redirect (xRedirectUrl)
 				Response.Redirect("../menu_tablet/default.asp?MenuId=" & Request("MenuId"))
+				
+				
 			Exit Sub
 		End If
 	End If
@@ -145,8 +153,13 @@ Sub Main()
 		Call asKobetsuHtml
 	else
 		'【TODO】PHPメニュー画面の準備完了後、こちらに変更
-		'Response.Redirect(LOAD_MAPPATH_2 & "/portal/menu/index?hidMenuType=" & Session("WK_ComType"))
 		call asEditHtml
+		'Dim xRedirectUrl
+		'xRedirectUrl = LOAD_MAPPATH_2 & "/portal/menu/index?hidMenuType=" & Session("WK_ComType")
+		'If Request("MenuId") <> "" Then
+		'	xRedirectUrl = xRedirectUrl & "&MenuId=" & Request("MenuId")
+		'End If
+		'Response.Redirect(xRedirectUrl)
 	end if
 	'9.9.9 edit end
 end sub
