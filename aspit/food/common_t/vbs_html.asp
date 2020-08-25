@@ -614,7 +614,9 @@ Sub csCommonCommandButtonBySpecificInfo(ByVal vStartMode, ByVal vSpecificInfo)
     xTitleBackToMenu = "メニューに戻る"
     xUrlBackToMenu = "../../../food/menu/default.asp?hidMenuType=" & Session("WK_ComType")
     '【TODO】PHPメニュー画面の準備完了後、こちらに変更
-    'xUrlBackToMenu = LOAD_MAPPATH_2 & "/portal/menu/index?hidMenuType=" & Session("WK_ComType")
+    'xUrlBackToMenu = LOAD_MAPPATH_2 & "/portal/menu/index"
+    'xUrlBackToMenu = xUrlBackToMenu & "?hidMenuType=" & Session("WK_ComType")
+    'xUrlBackToMenu = xUrlBackToMenu & "&MenuId=" & Session("MenuId")
     xShowBackToMenu = False
     xShowClose = False
     xShowHelp = False

@@ -152,10 +152,9 @@ Sub Main()
 		'【TODO】PHPメニュー画面の準備完了後、こちらに変更
 		call asEditHtml
 		'Dim xRedirectUrl
-		'xRedirectUrl = LOAD_MAPPATH_2 & "/portal/menu/index?hidMenuType=" & Session("WK_ComType")
-		'If Request("MenuId") <> "" Then
-		'	xRedirectUrl = xRedirectUrl & "&MenuId=" & Request("MenuId")
-		'End If
+		'xRedirectUrl = LOAD_MAPPATH_2 & "/portal/menu/index"
+		'xRedirectUrl = xRedirectUrl & "?hidMenuType=" & Session("WK_ComType")
+		'xRedirectUrl = xRedirectUrl & "&MenuId=" & Request("MenuId")
 		'Response.Redirect(xRedirectUrl)
 		'Exit Sub
 	end if
