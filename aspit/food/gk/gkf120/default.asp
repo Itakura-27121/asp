@@ -24,10 +24,11 @@
 '*         　　　: 2008/01/10 Rev 8.1.10 SQLServer2005互換性モードでの不具合に対応 by 安倍
 '*			     : Rev 14.4.22 仕入訂正(新OR旧)画面起動判断処理追加 by 西野
 '*			     : Rev 19.5.08 軽減税率対応(s-57)のため処理を追加 by 小川
+'*               : Rev 20.8.26  No.152 PHPバージョンアップ（s-1065） POPUP起動対応 by 鈴木
 '************************************************************************
 %>
 <html>
-<!-- Revision 19.5.08 -->
+<!-- Revision 20.8.26 -->
 <head>
 	<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 	<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
@@ -72,7 +73,7 @@ Sub asMain()
 			<!--検索部分のファイル指定(上中)-->
 			<frame name="fraList" scrolling="no" src="list.asp" marginheight="5px" marginwidth="5px">
 			<!--コマンド部分のファイル指定(上右)-->
-			<frame name="fraCommand" scrolling="no" src="command.asp" marginheight="15px" marginwidth="5px">
+			<frame name="fraCommand" scrolling="no" src="command.asp?hdnParFlg=<%=Request("hdnParFlg")" marginheight="15px" marginwidth="5px">
 		</frameset>
 		
 		<!--明細部分のファイル指定(下)-->
