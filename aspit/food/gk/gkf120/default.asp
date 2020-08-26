@@ -73,7 +73,7 @@ Sub asMain()
 			<!--検索部分のファイル指定(上中)-->
 			<frame name="fraList" scrolling="no" src="list.asp" marginheight="5px" marginwidth="5px">
 			<!--コマンド部分のファイル指定(上右)-->
-			<frame name="fraCommand" scrolling="no" src="command.asp?hdnParFlg=<%=Request("hdnParFlg")" marginheight="15px" marginwidth="5px">
+			<frame name="fraCommand" scrolling="no" src="command.asp?hdnParFlg=<%=Request("hdnParFlg")%>" marginheight="15px" marginwidth="5px">
 		</frameset>
 		
 		<!--明細部分のファイル指定(下)-->
