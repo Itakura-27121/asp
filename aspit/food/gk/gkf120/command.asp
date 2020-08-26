@@ -8,6 +8,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/04/13 Ver 001 版数を001とする  by 林田
 '*         　　　 : 2007/01/23 Rev 7.1.19 FCザー対応 by 香山
+'*                : Rev 20.8.26  No.152 PHPバージョンアップ（s-1065） POPUP起動対応 by 鈴木
 '************************************************************************
 %>
 <%
@@ -62,6 +63,17 @@ function afTopimg2()
 {
 document.imgTop.src="../images/top.gif";
 }
+
+//閉じる
+function ajOnClose()
+{
+document.imgReturn.src="../images/tojiru_on.gif";
+}
+function ajOutClose()
+{
+document.imgReturn.src="../images/tojiru.gif";
+}
+
 
 //エラーチェック
 //対象日チェック(検索ボタン押下時)
@@ -123,6 +135,7 @@ function askEnd()
 														onclick="if(afErrChk()){afKensakuSubmit();}" 
 														border="0" WIDTH="90" HEIGHT="18"></td></a>
 			</tr>
+			<% If Request("hdnParFlg") <> "1" Then %>
 			<tr>
 			    <!--ﾒﾆｭｰに戻るボタン(使用可)-->
 				<td NOWRAP ALIGN="center"><a href="#" target="_self" onMouseOver="afMenuimg1()" onMouseOut="afMenuimg2()">
@@ -135,6 +148,14 @@ function askEnd()
 				<img SRC="../images/top.gif" name="imgTop" alt="topに戻る"  
 				onclick="if(askEnd()){frmLogin.submit();}" border="0" WIDTH="90" HEIGHT="18"></td></a>
 			</tr>
+			<% Else %>
+			<tr>
+				<!--閉じるボタン(使用可)-->
+				<td NOWRAP ALIGN="center"><a href="#" target="_self" onMouseOver="ajOnClose()" onMouseOut="ajOutClose()">
+				<img SRC="../images/tojiru.gif" name="imgReturn" alt="閉じる" 
+				onclick="if(askEnd()){top.window.close();}" border="0" WIDTH="90" HEIGHT="18"></a></td>
+			</tr>
+			<% End If %>
 		</table>
 		</TD></TR>
 
