@@ -121,12 +121,15 @@ Sub Main()
     End If
     
     
-	'iPad/iPhone使用時は、ﾀﾌﾞﾚｯﾄ用ﾒﾆｭｰへ遷移
+    '-----------------------------------------------
+    ' 画面表示 or リダイレクト
+    '-----------------------------------------------
+	Dim xRedirectUrl
+	'iPad/iPhone使用時はTOP画面へ遷移
 	If cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Or cfEqDeviceType(G_CON_DEVICE_TABLET) Then
 		'ﾕｰｻﾞﾛｸﾞｵﾝ or (管理者ﾛｸﾞｵﾝ and 企業を選択) 時にﾀﾌﾞﾚｯﾄ用ﾒﾆｭｰへ遷移
 		If Cstr(Session("ComType")) <> CON_ASPIT Or _
 				(Cstr(Session("ComType")) = CON_ASPIT And Request("hidMenuType") <> "" And Request("hidMenuType") <> CON_ASPIT) Then
-			Dim xRedirectUrl
 			xRedirectUrl = "/" & PORTAL_TOP_URL & "/index"
 			If Request("MenuId") <> "" Then
 				xRedirectUrl = xRedirectUrl & "/MenuId:" & Request("MenuId")
@@ -151,7 +154,6 @@ Sub Main()
 	else
 		'【TODO】PHPメニュー画面の準備完了後、こちらに変更
 		call asEditHtml
-		'Dim xRedirectUrl
 		'xRedirectUrl = LOAD_MAPPATH_2 & "/portal/menu/index"
 		'xRedirectUrl = xRedirectUrl & "?hidMenuType=" & Session("WK_ComType")
 		'xRedirectUrl = xRedirectUrl & "&MenuId=" & Request("MenuId")
