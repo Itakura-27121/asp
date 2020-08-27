@@ -77,6 +77,10 @@ Response.Charset = "Shift_JIS"
         If Not afGetDisplayUseDate(apintPatternCd, apblnDisplayUseDate) Then
             apintDefault_ErrCd = 99
         End If
+        '[ソフメリ項目有無]の取得
+        If Not afGetItemSoftMerit(apintPatternCd, apblnItemSoftMerit) Then
+            apintDefault_ErrCd = 99
+        End If
         If apblnUseSoftMerit Then
             '提供時間リストの取得
             If Not afGetTeikyoTimeList(apTeikyoTimeDBResult) Then

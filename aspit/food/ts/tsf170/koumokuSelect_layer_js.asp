@@ -9,9 +9,10 @@ Sub asCreateJavascriptHtml_KoumokuSelectLayer()
 '*  機能概要    : 明細検索・表示画面のJavascriptを出力する
 '*  引数        : 無し
 '*  備考        : 
-'*  更新履歴    : Rev 15.8.7  出力項目選択レイヤ追加 by 末永
-'*              : Rev 16.6.15   No.16_007 ホンダ開発(#208) ダウンロード実行履歴追加 by 吉村
-'*              : Rev 17.1.12 部門選択時、文字化けにより内部エラーが発生する不具合修正 by 末永
+'*  更新履歴    : Rev 15.8.7   出力項目選択レイヤ追加 by 末永
+'*              : Rev 16.6.15  No.16_007 ホンダ開発(#208) ダウンロード実行履歴追加 by 吉村
+'*              : Rev 17.1.12  部門選択時、文字化けにより内部エラーが発生する不具合修正 by 末永
+'*              : Rev 20.8.19  No.130 仕入実績ダウンロード検索条件への「使用日」項目追加（s-1058） by 吉村み
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -84,9 +85,10 @@ function asChkOutputTarget() {
 '*	機能概要    : ダウンロード開始ボタン押下時処理
 '*	引数        : 無し
 '*	備考        : 無し
-'*  更新履歴    : Rev 15.8.7  出力項目選択レイヤ追加 by 末永
-'*              : Rev 16.6.15   No.16_007 ホンダ開発(#208) ダウンロード実行履歴追加・検索条件追加対応 by 吉村
-'*              : Rev 17.1.12 部門選択時、文字化けにより内部エラーが発生する不具合修正 by 末永
+'*  更新履歴    : Rev 15.8.7   出力項目選択レイヤ追加 by 末永
+'*              : Rev 16.6.15  No.16_007 ホンダ開発(#208) ダウンロード実行履歴追加・検索条件追加対応 by 吉村
+'*              : Rev 17.1.12  部門選択時、文字化けにより内部エラーが発生する不具合修正 by 末永
+'*              : Rev 20.8.19  No.130 仕入実績ダウンロード検索条件への「使用日」項目追加（s-1058） by 吉村み
 '************************************************************************
 %>
 function asStartDownload() {
@@ -126,6 +128,7 @@ function asStartDownload() {
     xDataMap["txtShokuzaiCodeTo"]       = $("#txtShokuzaiCodeTo").val();
     xDataMap["txtShokuzaiCodeMulti"]    = $("#txtShokuzaiCodeMulti").val().replace(/\n/g, "\r\n");
     xDataMap["txtShokuzaiName"]         = afAjaxSearch_EscapeSJIS($("#txtShokuzaiName").val());
+    xDataMap["hidBlnItemSoftMerit"]     = $("#hidBlnItemSoftMerit").val();
     if ($("#strJishaKanriKoumoku").length > 0)
         xDataMap["strJishaKanriKoumoku"]    = afAjaxSearch_EscapeSJIS($("#strJishaKanriKoumoku").val());
     if ($("#dateJisshiDateFrom_Y").length > 0)
