@@ -73,8 +73,8 @@ Response.Charset = "Shift_JIS"
         If Not afGetUseSoftMerit(apblnUseSoftMerit) Then
             apintDefault_ErrCd = 99
         End If
-        '[使用日表示ﾌﾗｸﾞ]の取得
-        If Not afGetDisplayUseDate(apintPatternCd, apblnDisplayUseDate) Then
+        '[M_仕入実績DLﾊﾟﾀｰﾝ]のﾌﾗｸﾞ取得
+        If Not afGetPatternFlag(apintPatternCd, apblnDisplayUseDate, apblnItemSoftMerit) Then
             apintDefault_ErrCd = 99
         End If
         If apblnUseSoftMerit Then

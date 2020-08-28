@@ -119,8 +119,8 @@ Sub asInitialize_Meisai()
         Exit Sub
     End If
 
-    '[使用日表示ﾌﾗｸﾞ]の取得
-    If Not afGetDisplayUseDate(aparrDownloadPatternTbl(0,0), apblnDisplayUseDate) Then
+    '[M_仕入実績DLﾊﾟﾀｰﾝ]のﾌﾗｸﾞ取得
+    If Not afGetPatternFlag(aparrDownloadPatternTbl(0,0), apblnDisplayUseDate, apblnItemSoftMerit) Then
         apintDefault_ErrCd = 99
         Exit Sub
     End If
@@ -397,21 +397,39 @@ Function afInsertWorkPatternSearchData()
     Else
         Call xParameterList.AddNumeric(1, 1, 0)																			'<本部単価項目出力ﾌﾗｸﾞ, numeric(1,0),>"
     End If
-    xStr = xStr & ",?"
-    Call xParameterList.AddVarchar(apstrJishaKanriKoumoku, 50)															'<自社管理項目, varchar(50),>"
-    xStr = xStr & ",?"
-    xStr = xStr & ",?"
+    If cfNullToZero(Request("hidBlnItemSoftMerit")) = 1 Then
+        'ソフメリ項目有の場合のみセット
+        xStr = xStr & ",?"
+        Call xParameterList.AddVarchar(apstrJishaKanriKoumoku, 50)															'<自社管理項目, varchar(50),>"
+    Else
+        xStr = xStr & ",''"
+    End If
     If cfNullToZero(Request("rdoDatetype")) = 4 Then
         '対象日付区分が「使用日」の場合、対象期間の入力値からセット
+        xStr = xStr & ",?"
+        xStr = xStr & ",?"
         Call xParameterList.AddVarchar(cfNullToDefault(Request("hidDLTargetDateFrom"),""), 10)								'<対象期間From, varchar(10),>"
         Call xParameterList.AddVarchar(cfNullToDefault(Request("hidDLTargetDateTo"),cfNullToDefault(Request("hidDLTargetDateFrom"),"")), 10)	'<対象期間To, varchar(10),>"
     Else
-        'それ以外の場合、実施日の入力値からセット
-        Call xParameterList.AddVarchar(cfNullToDefault(Request("dateJisshiDateFrom"),""), 10)								'<実施日From, varchar(10),>"
-        Call xParameterList.AddVarchar(cfNullToDefault(Request("dateJisshiDateTo"),""), 10)									'<実施日To, varchar(10),>"
+        'それ以外の場合、実施日の入力値からセット  
+        If cfNullToZero(Request("hidBlnItemSoftMerit")) = 1 Then  
+            'ソフメリ項目有の場合のみセット
+            xStr = xStr & ",?"
+            xStr = xStr & ",?"
+            Call xParameterList.AddVarchar(cfNullToDefault(Request("dateJisshiDateFrom"),""), 10)								'<実施日From, varchar(10),>"
+            Call xParameterList.AddVarchar(cfNullToDefault(Request("dateJisshiDateTo"),""), 10)									'<実施日To, varchar(10),>"
+        Else
+            xStr = xStr & ",''"
+            xStr = xStr & ",''"
+        End If
     End If
-    xStr = xStr & ",?"
-    Call xParameterList.AddNumeric(cfTryCLng(Request("lngTeikyoTime"), 0), 8, 0)										'<提供時間CD, numeric(8,0),>"
+    If cfNullToZero(Request("hidBlnItemSoftMerit")) = 1 Then
+        'ソフメリ項目有の場合のみセット
+        xStr = xStr & ",?"
+        Call xParameterList.AddNumeric(cfTryCLng(Request("lngTeikyoTime"), 0), 8, 0)										'<提供時間CD, numeric(8,0),>"
+    Else
+        xStr = xStr & ",0"
+    End If
     xStr = xStr & ",?"
     Call xParameterList.AddVarchar(Server.MapPath(G_CON_ALIAS_FILE_BACKUP) & "\tsf170\ASP", 100)						'<ファイル出力先フォルダパス, varchar(100),>"
     xStr = xStr & ")"

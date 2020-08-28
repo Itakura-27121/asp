@@ -572,6 +572,7 @@ Dim xIdx
 	xStr = xStr & ",[画面表示ﾌﾗｸﾞ]"
 	xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ有無区分]"
     xStr = xStr & ",[使用日表示ﾌﾗｸﾞ]"
+    xStr = xStr & ",[ソフメリ項目有無]"
 	xStr = xStr & ",[ﾕｰｻﾞID]"
 	xStr = xStr & ",[更新日付])"
 	xStr = xStr & " SELECT "
@@ -593,6 +594,7 @@ Dim xIdx
 	xStr = xStr & ",[画面表示ﾌﾗｸﾞ]"
 	xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ有無区分]"
     xStr = xStr & ",[使用日表示ﾌﾗｸﾞ]"
+    xStr = xStr & ",[ソフメリ項目有無]"
 	xStr = xStr & ",?"
 	xStr = xStr & ",?"
 	xStr = xStr & " FROM WS_仕入実績DLﾊﾟﾀｰﾝ "
@@ -1568,7 +1570,7 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName)
 		
 	xStr = xStr & " ORDER BY ソート用区分, column_id"
 	
-	Select Case cfMkArraySearchData_Param(xStr, xParameterList, rListCnt, rListTbl, "afGetColumnMotoList(pattern_vbs.asp)", Session("PROCID"), apblnConst_DebugMode)
+	Select Case cfMkArraySearchData_Param(xStr, xParameterList, rListCnt, rListTbl, "afGetColumnMotoList(pattern_vbs.asp)", Session("PROCID"), true)
 	Case SQL_NG
 		apstrMessage = MSG_ERR001
 		Set xParameterList = Nothing	
@@ -2587,6 +2589,7 @@ Function afInsertPatternWork(ByVal vPatternCd)
 	xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ有無区分]"
 	xStr = xStr & ",[DL使用設定ﾌﾗｸﾞ]"
     xStr = xStr & ",[使用日表示ﾌﾗｸﾞ]"
+    xStr = xStr & ",[ソフメリ項目有無]"
 	xStr = xStr & ")"
     xStr = xStr & " SELECT "
  	xStr = xStr & " ?"
@@ -2615,6 +2618,7 @@ Function afInsertPatternWork(ByVal vPatternCd)
 	xStr = xStr & ",[M_仕入実績DLﾊﾟﾀｰﾝ].[ﾍｯﾀﾞﾃﾞｰﾀ有無区分]"
 	xStr = xStr & ",CASE WHEN ISNULL([M_仕入実績DL_未使用ﾊﾟﾀｰﾝ].[ﾊﾟﾀｰﾝCD],0) = 0 THEN 1 ELSE 0 END"
     xStr = xStr & ",[M_仕入実績DLﾊﾟﾀｰﾝ].[使用日表示ﾌﾗｸﾞ]"
+    xStr = xStr & ",[M_仕入実績DLﾊﾟﾀｰﾝ].[ソフメリ項目有無]"
 	xStr = xStr & " FROM [M_仕入実績DLﾊﾟﾀｰﾝ] WITH(NOLOCK)"
 	xStr = xStr & " LEFT JOIN [M_仕入実績DL_未使用ﾊﾟﾀｰﾝ] WITH(NOLOCK)"
 	xStr = xStr & " ON [M_仕入実績DL_未使用ﾊﾟﾀｰﾝ].[ﾊﾟﾀｰﾝCD] = [M_仕入実績DLﾊﾟﾀｰﾝ].[ﾊﾟﾀｰﾝCD]"

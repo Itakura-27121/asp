@@ -25,6 +25,7 @@ Response.Charset = "Shift_JIS"
 	
 	Dim apblnUseSoftMerit           '[ｿﾌﾒﾘ使用ﾌﾗｸﾞ]
     Dim apblnDisplayUseDate         '[使用日表示ﾌﾗｸﾞ]
+    Dim apblnItemSoftMerit          '[ソフメリ項目有無]
 	Dim apTeikyoTimeDBResult        '提供時間リスト用のDBResult
 	
 	
@@ -213,48 +214,46 @@ Function afGetUseSoftMerit(ByRef rblnUseSoftMerit)
 End Function
 
 
-Function afGetDisplayUseDate(ByVal vintPatternCd, ByRef rblnDisplayUseDate)
+Function afGetPatternFlag(ByVal vintPatternCd, ByRef rblnDisplayUseDate, ByRef rblnItemSoftMerit)
 '************************************************************************
-'*  関数名      : Function afGetDisplayUseDate
-'*  機能概要    : [使用日表示ﾌﾗｸﾞ]の取得
+'*  関数名      : Function afGetPatternFlag
+'*  機能概要    : [M_仕入実績DLﾊﾟﾀｰﾝ]のﾌﾗｸﾞ取得
 '*  引数        : ByVal vintPatternCd : [ﾊﾟﾀｰﾝCD](IN)
 '*              : ByRef rblnDisplayUseDate : [使用日表示ﾌﾗｸﾞ](OUT)
+'*              : ByRef rblnItemSoftMerit  : [ソフメリ項目有無](OUT)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 20.8.19  No.130 仕入実績ダウンロード検索条件への「使用日」項目追加（s-1058） by 吉村み
 '************************************************************************
     Dim xSql
     Dim xParameterList
-    Dim xDBResult
-    
-    afGetDisplayUseDate = False
+	Dim xTempCnt
+	Dim xTempTbl()
+
+    afGetPatternFlag = False
     
     Set xParameterList = New ParameterList
     'SQL文
     xSql = ""
-    xSql = xSql & "SELECT"
+    xSql = xSql & " SELECT"
     xSql = xSql & " [使用日表示ﾌﾗｸﾞ]"
+    xSql = xSql & " , [ソフメリ項目有無]"
     xSql = xSql & " FROM [M_仕入実績DLﾊﾟﾀｰﾝ] WITH(NOLOCK)"
     xSql = xSql & " WHERE [ﾊﾟﾀｰﾝCD] = ?"
     Call xParameterList.AddNumeric(vintPatternCd, 5, 0) 'ﾊﾟﾀｰﾝCD
-    
-    Set xDBResult = cfSelectFirstData(xSql, xParameterList, "afGetDisplayUseDate(default_vbs.asp)")
-    Select Case xDBResult.Code
-    Case SQL_SUCCESS
-        If CLng(xDBResult.FirstData) = 1 Then
-            rblnDisplayUseDate = True
-        Else
-            rblnDisplayUseDate = False
-        End If
-        afGetDisplayUseDate = True
-    Case SQL_DATA_NONE
-        rblnDisplayUseDate = False
-        afGetDisplayUseDate = True
-    Case Else
-        'SQL_NG
-    End Select
-    Set xParameterList = Nothing
-    
+
+	Select Case cfMkArraySearchData_Param(xSql, xParameterList, xTempCnt, xTempTbl, "afGetPatternFlag(default_vbs.asp)", apstrLogName, apblnConst_DebugMode)
+	Case SQL_NG
+	Case SQL_DATA_NONE
+		Call csOutputSqlLogError_Param("afGetPatternFlag(default_vbs.asp):SQL_DATA_NONE", xSql, xParameterList)
+	Case Else
+		'SQL_SUCCESS
+		rblnDisplayUseDate = (CLng(xTempTbl(0,0)) = 1)
+		rblnItemSoftMerit  = (CLng(xTempTbl(1,0)) = 1)
+		afGetPatternFlag = True
+	End Select
+	Set xParameterList = Nothing
+
 End Function
 
 
