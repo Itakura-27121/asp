@@ -119,14 +119,8 @@ Sub asInitialize_Meisai()
         Exit Sub
     End If
 
-    '[使用日表示ﾌﾗｸﾞ]の取得
-    If Not afGetDisplayUseDate(aparrDownloadPatternTbl(0,0), apblnDisplayUseDate) Then
-        apintDefault_ErrCd = 99
-        Exit Sub
-    End If
-
-    '[ソフメリ項目有無]の取得
-    If Not afGetItemSoftMerit(aparrDownloadPatternTbl(0,0), apblnItemSoftMerit) Then
+    '[M_仕入実績DLﾊﾟﾀｰﾝ]のﾌﾗｸﾞ取得
+    If Not afGetPatternFlag(aparrDownloadPatternTbl(0,0), apblnDisplayUseDate, apblnItemSoftMerit) Then
         apintDefault_ErrCd = 99
         Exit Sub
     End If

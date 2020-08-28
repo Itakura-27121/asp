@@ -621,7 +621,7 @@ Sub asCreateChushutsuConfigHtml(ByVal vDisplayMode)
     <input type="hidden" name="dateJisshiDateFrom" id="dateJisshiDateFrom"/>
 	<input type="hidden" name="dateJisshiDateTo" id="dateJisshiDateTo"/>
 	<input type="hidden" name="hidCreateDate" id="hidCreateDate"/>
-    <input type="hidden" name="hidBlnItemSoftMerit" id="hidBlnItemSoftMerit" value="<%=apblnItemSoftMerit%>"/>
+    <input type="hidden" name="hidBlnItemSoftMerit" id="hidBlnItemSoftMerit" value="<%=cfIIf(apblnItemSoftMerit,1,0)%>"/>
     <%End If %>
     </div>
 </div>
