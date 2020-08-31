@@ -14,6 +14,7 @@ Response.Clear()
 '*  機能概要    : 在庫移動入力レイヤ表示時のajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 15.12.17 新規作成 by 田坂
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
     Dim apDBResult_DestinationLogisticsCenter
 
@@ -94,6 +95,7 @@ Function afGetDataList()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 15.12.17 新規作成 by 田坂
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
     Call csMonitorLog("stockMoveInputLayer_ajaxDisplay.asp", "afGetDataList")
     Dim xSql
@@ -192,8 +194,12 @@ Function afGetDataList()
 	    xSql = xSql & "        AND WK_店舗.店舗CD = [M_物流ｾﾝﾀｰ営業所店舗関連].[店舗CD]"
     End If
     xSql = xSql & "        WHERE "
-    xSql = xSql & "            M_物流ｾﾝﾀｰ営業所店舗関連.企業CD = ? "
-	Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)       '企業CD
+    xSql = xSql & "            M_物流ｾﾝﾀｰ営業所店舗関連.企業CD IN (SELECT DISTINCT 旧企業CD "
+    xSql = xSql & "                                                  FROM MNT_イートアンド新旧企業店舗情報 WITH(NOLOCK) "
+    xSql = xSql & "                                                 UNION "
+    xSql = xSql & "                                                SELECT DISTINCT 新企業CD "
+    xSql = xSql & "                                                  FROM MNT_イートアンド新旧企業店舗情報 WITH(NOLOCK) "
+    xSql = xSql & "                                               ) "
 	If apblnIsTenpo Then
         '店舗ログインの場合
         xSql = xSql & "        AND M_物流ｾﾝﾀｰ営業所店舗関連.店舗CD = ? "

@@ -430,11 +430,14 @@ Function afValidate_Exist_UpdateOtherUser(ByVal vSupplierCode _
     xSql = xSql & "        AND WH_物流センター用発注入力.仕入先CD = H_発注F.仕入先CD  "
     xSql = xSql & "        AND WH_物流センター用発注入力.配送ﾊﾟﾀｰﾝCD = H_発注F.配送ﾊﾟﾀｰﾝCD  "
     xSql = xSql & "WHERE "
-    xSql = xSql & "    H_発注F.企業CD IN (?, ?) "
+    xSql = xSql & "    H_発注F.企業CD IN (SELECT DISTINCT 旧企業CD "
+    xSql = xSql & "                         FROM MNT_イートアンド新旧企業店舗情報 WITH(NOLOCK) "
+    xSql = xSql & "                        UNION "
+    xSql = xSql & "                       SELECT DISTINCT 新企業CD "
+    xSql = xSql & "                         FROM MNT_イートアンド新旧企業店舗情報 WITH(NOLOCK) "
+    xSql = xSql & "                      ) "
     xSql = xSql & "    AND H_発注F.納品日 BETWEEN ? AND ? "
     xSql = xSql & "    AND H_発注F.更新日付 > ? "
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)                                         '企業CD
-    Call xParameterList.AddNumeric(aplngOldKigyoCd, 8, 0)                                           '旧企業CD
     Call xParameterList.AddVarchar(cfFormatDateYMD(DateAdd("d",1,apdateOrderingAssumedDate)),10)    '発注想定日+1日
     Call xParameterList.AddVarchar(apdateDisplayPeriodCoveredTo,10)                                 '表示対象期間To
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)                                         '更新日付

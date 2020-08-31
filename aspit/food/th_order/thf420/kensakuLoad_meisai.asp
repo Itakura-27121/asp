@@ -307,6 +307,7 @@ Function afCheckDepartmentCountNotMultiple()
 '*  戻り値      : True：チェックOK、False：チェックNG
 '*  備考        : 
 '*  更新履歴    : Rev 15.12.17 新規作成 by 田坂
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
     Call csMonitorLog("kensakuLoad_meisai.asp", "afCheckDepartmentCountNotMultiple")
     Dim xSql
@@ -326,8 +327,12 @@ Function afCheckDepartmentCountNotMultiple()
     xSql = xSql & "FROM "
     xSql = xSql & "    M_部門 WITH (NOLOCK)  "
     xSql = xSql & "WHERE "
-    xSql = xSql & "    M_部門.企業CD = ? "
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '企業CD
+    xSql = xSql & "    M_部門.企業CD IN (SELECT DISTINCT 旧企業CD "
+    xSql = xSql & "                        FROM MNT_イートアンド新旧企業店舗情報 WITH(NOLOCK) "
+    xSql = xSql & "                       UNION "
+    xSql = xSql & "                      SELECT DISTINCT 新企業CD "
+    xSql = xSql & "                        FROM MNT_イートアンド新旧企業店舗情報 WITH(NOLOCK) "
+    xSql = xSql & "                     ) "
     If apblnIsTenpo Then
         '店舗ログインの場合
         xSql = xSql & "    AND M_部門.店舗CD = ? "
@@ -796,12 +801,17 @@ Function afGetShokuzaiData()
     xSql = xSql & "    LEFT JOIN M_物流ｾﾝﾀｰ営業所店舗関連 WITH(NOLOCK) "
     xSql = xSql & "        ON M_物流ｾﾝﾀｰ営業所店舗関連.物流ｾﾝﾀｰCD = M_物流ｾﾝﾀｰ取扱商品.物流ｾﾝﾀｰCD  "
     xSql = xSql & "        AND M_物流ｾﾝﾀｰ営業所店舗関連.仕入先CD = M_物流ｾﾝﾀｰ取扱商品.物流ｾﾝﾀｰ仕入先CD  "
-    xSql = xSql & "        AND M_物流ｾﾝﾀｰ営業所店舗関連.企業CD = M_物流ｾﾝﾀｰ取扱商品.企業CD  "
+    xSql = xSql & "        AND M_物流ｾﾝﾀｰ営業所店舗関連.企業CD = (SELECT DISTINCT 旧企業CD "
+    xSql = xSql & "                                                 FROM MNT_イートアンド新旧企業店舗情報 WITH(NOLOCK) "
+    xSql = xSql & "                                                UNION "
+    xSql = xSql & "                                               SELECT DISTINCT 新企業CD "
+    xSql = xSql & "                                                 FROM MNT_イートアンド新旧企業店舗情報 WITH(NOLOCK) "
+    xSql = xSql & "                                              ) "
     xSql = xSql & "    LEFT JOIN M_物流ｾﾝﾀｰ WITH(NOLOCK) "
     xSql = xSql & "        ON M_物流ｾﾝﾀｰ.仕入先CD = M_物流ｾﾝﾀｰ取扱商品.物流ｾﾝﾀｰ仕入先CD  "
     xSql = xSql & "        AND M_物流ｾﾝﾀｰ.物流ｾﾝﾀｰCD = M_物流ｾﾝﾀｰ取扱商品.物流ｾﾝﾀｰCD  "
     xSql = xSql & "    LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS TEMP_食材 "
-    xSql = xSql & "        ON TEMP_食材.企業CD = M_物流ｾﾝﾀｰ取扱商品.企業CD  "
+    xSql = xSql & "        ON TEMP_食材.企業CD = M_物流ｾﾝﾀｰ営業所店舗関連.企業CD  "
     xSql = xSql & "        AND TEMP_食材.店舗CD = M_物流ｾﾝﾀｰ営業所店舗関連.店舗CD  "
     xSql = xSql & "        AND TEMP_食材.仕入先CD = M_物流ｾﾝﾀｰ取扱商品.仕入先CD  "
     xSql = xSql & "        AND TEMP_食材.企業食材CD = M_物流ｾﾝﾀｰ取扱商品.企業食材CD  "
@@ -1017,12 +1027,16 @@ Function afGetShokuzaiData()
         xSql = xSql & "        FROM "
         xSql = xSql & "            H_発注F WITH(NOLOCK) "
         xSql = xSql & "        WHERE "
-        xSql = xSql & "            H_発注F.企業CD IN (M_物流ｾﾝﾀｰ取扱商品.企業CD, ?)  "
+        xSql = xSql & "            H_発注F.企業CD IN (SELECT DISTINCT 旧企業CD "
+    xSql = xSql & "                                     FROM MNT_イートアンド新旧企業店舗情報 WITH(NOLOCK) "
+    xSql = xSql & "                                    UNION "
+    xSql = xSql & "                                   SELECT DISTINCT 新企業CD "
+    xSql = xSql & "                                     FROM MNT_イートアンド新旧企業店舗情報 WITH(NOLOCK) "
+    xSql = xSql & "                                  ) "
         xSql = xSql & "            AND H_発注F.店舗CD = M_物流ｾﾝﾀｰ営業所店舗関連.店舗CD  "
         xSql = xSql & "            AND H_発注F.企業食材CD = M_物流ｾﾝﾀｰ取扱商品.企業食材CD "
         xSql = xSql & "            AND H_発注F.納品日 BETWEEN ? AND ? "
         xSql = xSql & "    ) "
-        Call xParameterList.AddNumeric(aplngOldKigyoCd, 8, 0)                                           '旧企業CD
         Call xParameterList.AddVarchar(cfFormatDateYMD(DateAdd("d",1,apdateOrderingAssumedDate)),10)    '発注想定日+1日
         Call xParameterList.AddVarchar(apdateDisplayPeriodCoveredTo,10)                                 '表示対象期間To
     End If
@@ -1084,6 +1098,7 @@ End Function
 '*              : Rev 16.7.20  配送設定(臨時)の設定が効かない場合がある不具合を修正 by 田坂
 '*              : Rev 16.8.8   臨時の追加配送設定で締時間を過ぎても入力できる不具合を修正 by 高木
 '*              : Rev 19.05.31 No.19_007  イートアンド新受発注対応 by 土井
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 Function afGetDeliveryData()
     Call csMonitorLog("kensakuLoad_meisai.asp", "afGetDeliveryData")
@@ -1157,8 +1172,12 @@ Function afGetDeliveryData()
     xSql = xSql & "        FROM "
     xSql = xSql & "            M_配送基本2014  "
     xSql = xSql & "        WHERE "
-    xSql = xSql & "            企業CD = ? "
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0) '企業CD
+    xSql = xSql & "            企業CD IN (SELECT DISTINCT 旧企業CD "
+    xSql = xSql & "                         FROM MNT_イートアンド新旧企業店舗情報 WITH(NOLOCK) "
+    xSql = xSql & "                        UNION "
+    xSql = xSql & "                       SELECT DISTINCT 新企業CD "
+    xSql = xSql & "                         FROM MNT_イートアンド新旧企業店舗情報 WITH(NOLOCK) "
+    xSql = xSql & "                      ) "
     xSql = xSql & "            AND 営業所CD = 0  "
     xSql = xSql & "            AND 店舗CD = 0  "
     xSql = xSql & "        UNION  "
@@ -1173,8 +1192,12 @@ Function afGetDeliveryData()
     xSql = xSql & "                AND M_配送基本2014.仕入先CD = M_仕入先営業所設定.仕入先CD  "
     xSql = xSql & "                AND M_配送基本2014.営業所CD = M_仕入先営業所設定.営業所CD  "
     xSql = xSql & "        WHERE "
-    xSql = xSql & "            M_配送基本2014.企業CD = ? "
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0) '企業CD
+    xSql = xSql & "            M_配送基本2014.企業CD IN (SELECT DISTINCT 旧企業CD "
+    xSql = xSql & "                                        FROM MNT_イートアンド新旧企業店舗情報 WITH(NOLOCK) "
+    xSql = xSql & "                                       UNION "
+    xSql = xSql & "                                      SELECT DISTINCT 新企業CD "
+    xSql = xSql & "                                        FROM MNT_イートアンド新旧企業店舗情報 WITH(NOLOCK) "
+    xSql = xSql & "                                     ) "
     xSql = xSql & "            AND M_配送基本2014.店舗CD = 0  "
     xSql = xSql & "        UNION  "
     xSql = xSql & "        SELECT "
@@ -1184,8 +1207,12 @@ Function afGetDeliveryData()
     xSql = xSql & "        FROM "
     xSql = xSql & "            M_配送基本2014  "
     xSql = xSql & "        WHERE "
-    xSql = xSql & "            M_配送基本2014.企業CD = ? "
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0) '企業CD
+    xSql = xSql & "            M_配送基本2014.企業CD IN (SELECT DISTINCT 旧企業CD "
+    xSql = xSql & "                                        FROM MNT_イートアンド新旧企業店舗情報 WITH(NOLOCK) "
+    xSql = xSql & "                                       UNION "
+    xSql = xSql & "                                      SELECT DISTINCT 新企業CD "
+    xSql = xSql & "                                        FROM MNT_イートアンド新旧企業店舗情報 WITH(NOLOCK) "
+    xSql = xSql & "                                     ) "
     xSql = xSql & "            AND M_配送基本2014.営業所CD = 0  "
     xSql = xSql & "            AND EXISTS (  "
     xSql = xSql & "                SELECT "
@@ -1274,8 +1301,12 @@ Function afGetDeliveryData()
     xSql = xSql & "        AND TBL_配送.配送ﾊﾟﾀｰﾝCD = M_仕入先配送ﾊﾟﾀｰﾝ.配送ﾊﾟﾀｰﾝCD "
 
     xSql = xSql & "WHERE "
-    xSql = xSql & "    M_店舗仕入先選択.企業CD = ? "
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '企業CD
+    xSql = xSql & "    M_店舗仕入先選択.企業CD IN (SELECT DISTINCT 旧企業CD "
+    xSql = xSql & "                                  FROM MNT_イートアンド新旧企業店舗情報 WITH(NOLOCK) "
+    xSql = xSql & "                                 UNION "
+    xSql = xSql & "                                SELECT DISTINCT 新企業CD "
+    xSql = xSql & "                                  FROM MNT_イートアンド新旧企業店舗情報 WITH(NOLOCK) "
+    xSql = xSql & "                               ) "
     If apblnIsTenpo Then
         '店舗ログインの場合
         xSql = xSql & "    AND M_店舗仕入先選択.店舗CD = ? "
@@ -1829,9 +1860,12 @@ Function afUpdateWork_OrderData()
     xSql = xSql & "        FROM "
     xSql = xSql & "            H_発注F "
     xSql = xSql & "        WHERE "
-    xSql = xSql & "            H_発注F.企業CD IN (?, ?) "
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)             '企業CD
-    Call xParameterList.AddNumeric(aplngOldKigyoCd, 8, 0)               '旧企業CD
+    xSql = xSql & "            H_発注F.企業CD IN (SELECT DISTINCT 旧企業CD "
+    xSql = xSql & "                                 FROM MNT_イートアンド新旧企業店舗情報 WITH(NOLOCK) "
+    xSql = xSql & "                                UNION "
+    xSql = xSql & "                               SELECT DISTINCT 新企業CD "
+    xSql = xSql & "                                 FROM MNT_イートアンド新旧企業店舗情報 WITH(NOLOCK) "
+    xSql = xSql & "                              ) "
     If apblnIsTenpo Then
         xSql = xSql & "            AND H_発注F.店舗CD = ? "
         Call xParameterList.AddNumeric(aplngLogonTenpoCd, 4, 0)         '店舗CD
@@ -1870,8 +1904,12 @@ Function afUpdateWork_OrderData()
     xSql = xSql & "        FROM "
     xSql = xSql & "            M_店休日  "
     xSql = xSql & "        WHERE "
-    xSql = xSql & "            M_店休日.企業CD = ? "
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)             '企業CD
+    xSql = xSql & "            M_店休日.企業CD IN (SELECT DISTINCT 旧企業CD "
+    xSql = xSql & "                                  FROM MNT_イートアンド新旧企業店舗情報 WITH(NOLOCK) "
+    xSql = xSql & "                                 UNION "
+    xSql = xSql & "                                SELECT DISTINCT 新企業CD "
+    xSql = xSql & "                                  FROM MNT_イートアンド新旧企業店舗情報 WITH(NOLOCK) "
+    xSql = xSql & "                               ) "
     If apblnIsTenpo Then
         xSql = xSql & "            AND M_店休日.店舗CD = ? "
         Call xParameterList.AddNumeric(aplngLogonTenpoCd, 4, 0)         '店舗CD
