@@ -537,7 +537,6 @@ function asMeisaiSearch_success(responseText, textStatus, jqXHR) {
             apMeisaiParameter.addFormDefById("hidMaxPage");
             apMeisaiParameter.addFormDefById("strSourceId");
 
-            apMeisaiParameter.addFormDefById("lngOldKigyoCd");                  //旧企業CD
             apMeisaiParameter.addFormDefById("dateOrderingAssumedDate");        //発注想定日
             apMeisaiParameter.addFormDefById("dateDisplayPeriodCoveredFrom");   //表示対象期間(From)
             apMeisaiParameter.addFormDefById("hidDisplayPeriodCoveredTo");      //表示対象期間(To)
@@ -836,6 +835,7 @@ function asProcessingInputMethodClick(vValue) {
 '*	引数        : xObj：在庫移動入力レイヤ表示リンクオブジェクト
 '*	備考        : 
 '*  更新履歴    : Rev 15.12.17 新規作成 by 田坂
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 %>
 function asDisplayStockMoveInputLayer_click(xObj) {
@@ -876,6 +876,7 @@ function asDisplayStockMoveInputLayer_click(xObj) {
     var xDataMap = apMeisaiParameter.getDataMap();
 
     <%'パラメータ追加 '%>
+    xDataMap.KigyoCode                   = $('#idKigyoCode_Y'+xIdx_Y).val();                        <%'物流センターCD'%>
     xDataMap.LogisticsCenterCode         = $('#idLogisticsCenter_Y'+xIdx_Y).val();                  <%'物流センターCD'%>
     xDataMap.IngredientsCode             = $('#idIngredientsCode_Y'+xIdx_Y).val();                  <%'食材コード'%>
     xDataMap.SupplierCode                = $('#idSupplierCode_Y'+xIdx_Y).val();                     <%'仕入先CD'%>
@@ -1044,6 +1045,7 @@ function asMemo_blur(xObj) {
 '*	引数        : 無し
 '*	備考        : 
 '*  更新履歴    : Rev 15.12.17 新規作成 by 田坂
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 %>
 function asStockMoveInputUpdateButton_click() {
@@ -1065,6 +1067,7 @@ function asStockMoveInputUpdateButton_click() {
     <%'パラメータ追加 '%>
     xDataMap.SourceQuantity             = SourceQuantity;               <%'移動元数量'%>
     xDataMap.TheoryStockCountDifference = xTheoryStockCountDifference;  <%'理論在庫数(入力前後の差)'%>
+    xDataMap.KigyoCode                  = $("#idLayerKigyoCode").val(); <%'企業CD'%>
     
     asDebugShowMap(xDataMap, "asStockMoveInputUpdateButton_click")
 
@@ -1305,6 +1308,7 @@ function asReflectStockMoveInput_Sub_complete(responseText, textStatus, jqXHR) {
     '*  引数        : xID：発注数テキストのID
     '*  備考        : 無し
     '*  更新履歴    : Rev 15.12.17 新規作成 by 田坂
+    '*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
     '************************************************************************
     %>
     function asUpdateWork_OrderCount(vID,vIdx_X,vIdx_Y) {
@@ -1315,6 +1319,7 @@ function asReflectStockMoveInput_Sub_complete(responseText, textStatus, jqXHR) {
         var xDataMap = apMeisaiParameter.getDataMap();
 
         <%'パラメータ追加 '%>
+        xDataMap.KigyoCode              = $("#idKigyoCode_Y" + vIdx_Y).val();       <%'企業CD'%>
         xDataMap.OrderCount             = xOrderCount;                              <%'発注数'%>
         xDataMap.OrderCountIndex        = Number(vIdx_X);                           <%'発注数インデックス'%>
         xDataMap.StoreCode              = $('#idStoreCode_Y' + vIdx_Y).val();       <%'店舗CD'%>

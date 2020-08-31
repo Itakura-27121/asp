@@ -188,18 +188,28 @@ Function afGetDataList()
 	If Not apblnIsTenpo Then
         '企業本部ログインの場合
         xSql = xSql & "    INNER JOIN ("
-	    xSql = xSql &                   cfGetSelectedTenpoSubQuery_Param(0, aplngLogonKigyoCd, "", 9, xMovingDay, "0", "0", xParameterList)
-	    xSql = xSql & "                ) AS WK_店舗"
+	    '新旧企業考慮のため共通SQLをもとに個別実装（cfGetSelectedTenpoSubQuery_Param()）
+	    xSql = xSql & "                SELECT 表示企業CD AS 企業CD"
+	    xSql = xSql & "                      ,表示店舗CD AS 店舗CD"
+	    xSql = xSql & "                      ,表示順"
+	    xSql = xSql & "                      ,表示名称 AS 店舗名称"
+	    xSql = xSql & "                      ,表示店舗区分 AS 店舗区分"
+	    xSql = xSql & "                  FROM MT_店舗選択表示 "
+	    xSql = xSql & "                 WHERE ﾛｸﾞｵﾝ企業CD IN (SELECT DISTINCT 新企業CD "
+        xSql = xSql & "                                         FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+        xSql = xSql & "                                      ) "
+	    If CStr(xMovingDay) <> "" Then
+		    xSql = xSql & "               AND 表示切替日 >= ?"
+		    Call xParameterList.AddVarchar(xMovingDay, 10)		'表示切替日…Varchar(10)
+	    End If
+	    xSql = xSql & "               ) AS WK_店舗"
 	    xSql = xSql & "        ON WK_店舗.企業CD = [M_物流ｾﾝﾀｰ営業所店舗関連].[企業CD]"
 	    xSql = xSql & "        AND WK_店舗.店舗CD = [M_物流ｾﾝﾀｰ営業所店舗関連].[店舗CD]"
     End If
     xSql = xSql & "        WHERE "
-    xSql = xSql & "            M_物流ｾﾝﾀｰ営業所店舗関連.企業CD IN (SELECT DISTINCT 旧企業CD "
-    xSql = xSql & "                                                  FROM MNT_イートアンド新旧企業店舗情報 WITH(NOLOCK) "
-    xSql = xSql & "                                                 UNION "
-    xSql = xSql & "                                                SELECT DISTINCT 新企業CD "
-    xSql = xSql & "                                                  FROM MNT_イートアンド新旧企業店舗情報 WITH(NOLOCK) "
-    xSql = xSql & "                                               ) "
+    xSql = xSql & "            M_物流ｾﾝﾀｰ営業所店舗関連.企業CD IN (SELECT DISTINCT 新企業CD "
+        xSql = xSql & "                                              FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+        xSql = xSql & "                                           ) "
 	If apblnIsTenpo Then
         '店舗ログインの場合
         xSql = xSql & "        AND M_物流ｾﾝﾀｰ営業所店舗関連.店舗CD = ? "
@@ -243,6 +253,7 @@ Sub asCreateHtml_DestinationLogisticsCenter()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 15.12.17 新規作成 by 田坂
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
     Call csMonitorLog("stockMoveInputLayer_ajaxDisplay.asp", "asCreateHtml_DestinationLogisticsCenter")
     Const CON_IDX_DESTINATIONCD   = 5    '移動先物流ｾﾝﾀｰCD
@@ -335,6 +346,7 @@ Sub asCreateHtml_DestinationLogisticsCenter()
         </tr>
     </table>
 
+    <input type="hidden" id="idLayerKigyoCode"   value="<% cwStr(apRequestDataMap.GetStr("KigyoCode")) %>" />                                   <!--企業CD-->
     <input type="hidden" id="idDestinationLogisticsCenterRecordCount"   value="<% cwStr(apDBResult_DestinationLogisticsCenter.RecordCnt) %>" /> <!--移動先物流センターの行数-->
     <input type="hidden" id="strWorkCreateDate"                         value="<% cwStr(apstrWorkCreateDate) %>" />                             <!--ワーク作成日時-->
     <input type="hidden" id="idLayerUpdateDateTimeForOtherUserCheck"    value="<% cwStr(xSourceDateTime) %>" />                                 <!--他ユーザ更新チェック用日時-->

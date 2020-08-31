@@ -49,7 +49,6 @@ End Class
     apdateDisplayPeriodCoveredFrom  = apRequestDataMap.GetStr("dateDisplayPeriodCoveredFrom")   '表示対象期間(From)
     apdateDisplayPeriodCoveredTo    = apRequestDataMap.GetStr("hidDisplayPeriodCoveredTo")      '表示対象期間(To)
     apdateOrderingAssumedDate       = apRequestDataMap.GetStr("dateOrderingAssumedDate")        '発注想定日
-    aplngOldKigyoCd                 = apRequestDataMap.GetStr("lngOldKigyoCd")                  '旧企業CD
 
     aplngResultCode = G_CON_RESULT_CODE_NG
     
@@ -412,7 +411,6 @@ Function afValidate_Exist_UpdateOtherUser(ByVal vSupplierCode _
     xSql = xSql & "            WH_物流センター用発注入力.SESSIONID = ? "
     xSql = xSql & "            AND WH_物流センター用発注入力.作成日時 = ? "
     xSql = xSql & "            AND WH_物流センター用発注入力.サーバー名 = ? "
-    xSql = xSql & "            AND WH_物流センター用発注入力.企業CD = ?  "
     xSql = xSql & "            AND WH_物流センター用発注入力.仕入先CD = ? "
     xSql = xSql & "            AND WH_物流センター用発注入力.配送ﾊﾟﾀｰﾝCD = ? "
     xSql = xSql & "            AND WH_物流センター用発注入力.店舗CD = ? "
@@ -420,21 +418,18 @@ Function afValidate_Exist_UpdateOtherUser(ByVal vSupplierCode _
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時
     Call xParameterList.AddVarchar(apServerName, 20)            'サーバー名
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '企業CD
     Call xParameterList.AddNumeric(vSupplierCode, 8, 0)         '仕入先CD
     Call xParameterList.AddNumeric(vDeliveryPatternCode, 4, 0)  '配送ﾊﾟﾀｰﾝCD
     Call xParameterList.AddNumeric(vStoreCode, 4, 0)            '店舗CD
     xSql = xSql & "    ) AS WH_物流センター用発注入力  "
-    xSql = xSql & "        ON WH_物流センター用発注入力.店舗CD = H_発注F.店舗CD  "
+    xSql = xSql & "         ON WH_物流センター用発注入力.企業CD = H_発注F.企業CD  "
+    xSql = xSql & "        AND WH_物流センター用発注入力.店舗CD = H_発注F.店舗CD  "
     xSql = xSql & "        AND WH_物流センター用発注入力.部門CD = H_発注F.部門CD  "
     xSql = xSql & "        AND WH_物流センター用発注入力.仕入先CD = H_発注F.仕入先CD  "
     xSql = xSql & "        AND WH_物流センター用発注入力.配送ﾊﾟﾀｰﾝCD = H_発注F.配送ﾊﾟﾀｰﾝCD  "
     xSql = xSql & "WHERE "
-    xSql = xSql & "    H_発注F.企業CD IN (SELECT DISTINCT 旧企業CD "
-    xSql = xSql & "                         FROM MNT_イートアンド新旧企業店舗情報 WITH(NOLOCK) "
-    xSql = xSql & "                        UNION "
-    xSql = xSql & "                       SELECT DISTINCT 新企業CD "
-    xSql = xSql & "                         FROM MNT_イートアンド新旧企業店舗情報 WITH(NOLOCK) "
+    xSql = xSql & "    H_発注F.企業CD IN (SELECT DISTINCT 新企業CD "
+    xSql = xSql & "                         FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
     xSql = xSql & "                      ) "
     xSql = xSql & "    AND H_発注F.納品日 BETWEEN ? AND ? "
     xSql = xSql & "    AND H_発注F.更新日付 > ? "
@@ -525,6 +520,7 @@ Function afUpdateTable(ByVal vSupplierCode _
     Const CON_IDX_DELIVERYDATE_START = 3   '納品日0
     Const CON_IDX_ORDERCOUNT_START   = 31  '発注予定数量0
     Const CON_IDX_ORDERMONEY_START   = 59  '発注予定金額0
+    Const CON_IDX_KIGYOCODE   = 87  '企業CD
 
     Dim xSql
     Dim xParameterList
@@ -630,6 +626,7 @@ Function afUpdateTable(ByVal vSupplierCode _
     xSql = xSql & "    , [発注量25] * [単価] "
     xSql = xSql & "    , [発注量26] * [単価] "  '85
     xSql = xSql & "    , [発注量27] * [単価] "
+    xSql = xSql & "    , [企業CD] "             '87
     xSql = xSql & "FROM "
     xSql = xSql & "    WH_物流センター用発注入力  "
     xSql = xSql & "WHERE "
@@ -689,7 +686,6 @@ Function afUpdateTable(ByVal vSupplierCode _
                 xSql = xSql & "    USING "
                 xSql = xSql & "    (SELECT "
                 xSql = xSql & "        ?   AS 企業CD "
-                xSql = xSql & "        , ? AS 旧企業CD "
                 xSql = xSql & "        , ? AS 店舗CD "
                 xSql = xSql & "        , ? AS 部門CD "
                 xSql = xSql & "        , ? AS 仕入先CD "
@@ -706,7 +702,7 @@ Function afUpdateTable(ByVal vSupplierCode _
                 xSql = xSql & "    ) AS B "
                 xSql = xSql & "    ON "
                 xSql = xSql & "    ( "
-                xSql = xSql & "       A.企業CD IN (B.企業CD, B.旧企業CD) "
+                xSql = xSql & "       A.企業CD = B.企業CD "
                 xSql = xSql & "       AND A.店舗CD = B.店舗CD "
                 xSql = xSql & "       AND A.部門CD = B.部門CD "
                 xSql = xSql & "       AND A.科目CD = B.科目CD "
@@ -762,8 +758,7 @@ Function afUpdateTable(ByVal vSupplierCode _
                 End If
                 xSql = xSql & ";"
 
-                Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)                                                     '企業CD
-                Call xParameterList.AddNumeric(aplngOldKigyoCd, 8, 0)                                                       '旧企業CD
+                Call xParameterList.AddNumeric(xDBResult_Select.RecordTbl(CON_IDX_KIGYOCODE, xIdx), 8, 0)                   '企業CD
                 Call xParameterList.AddNumeric(vStoreCode, 4, 0)                                                            '店舗CD
                 Call xParameterList.AddNumeric(xDBResult_Select.RecordTbl(CON_IDX_DEPARTMENTCODE, xIdx), 4, 0)              '部門CD
                 Call xParameterList.AddNumeric(vSupplierCode, 8, 0)                                                         '仕入先CD
