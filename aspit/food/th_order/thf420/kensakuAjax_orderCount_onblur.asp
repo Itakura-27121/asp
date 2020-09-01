@@ -14,6 +14,7 @@ Response.Clear()
 '*  機能概要    : 発注数onblur時のajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 15.12.17 新規作成 by 田坂
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
     Call csMonitorLog("kensakuAjax_orderCount_onblur.asp", "START")
     
@@ -113,6 +114,7 @@ Function afUpdateWorkTable()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 15.12.17 新規作成 by 田坂
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
     Call csMonitorLog("kensakuAjax_orderCount_onblur.asp", "afUpdateWorkTable")
     Dim xSql
@@ -162,7 +164,7 @@ Function afUpdateWorkTable()
     Call xParameterList.AddVarchar(Session.SessionID, 20)                           'SESSIONID
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)                         '作成日時
     Call xParameterList.AddVarchar(cfGetServerName(), 20)                           'サーバー名
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)                         '企業CD
+    Call xParameterList.AddNumeric(apRequestDataMap.GetLng("KigyoCode", 0), 8, 0)   '企業CD
     Call xParameterList.AddNumeric(xStoreCode, 4, 0)                                '店舗CD
     Call xParameterList.AddNumeric(xDepartmentCode, 4, 0)                           '部門CD
     Call xParameterList.AddVarchar(xIngredientsCode, 13)                            '食材CD
@@ -210,13 +212,13 @@ Function afUpdateWorkTable()
     xSql = xSql & "    AND [食材CD] = ? "
     xSql = xSql & "    AND [表示区分] = 6 "
 
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID
-    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時
-    Call xParameterList.AddVarchar(cfGetServerName(), 20)   'サーバー名
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0) '企業CD
-    Call xParameterList.AddNumeric(xStoreCode, 4, 0)        '店舗CD
-    Call xParameterList.AddNumeric(xDepartmentCode, 4, 0)   '部門CD
-    Call xParameterList.AddVarchar(xIngredientsCode, 13)    '食材CD
+    Call xParameterList.AddVarchar(Session.SessionID, 20)                           'SESSIONID
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)                         '作成日時
+    Call xParameterList.AddVarchar(cfGetServerName(), 20)                           'サーバー名
+    Call xParameterList.AddNumeric(apRequestDataMap.GetLng("KigyoCode", 0), 8, 0)   '企業CD
+    Call xParameterList.AddNumeric(xStoreCode, 4, 0)                                '店舗CD
+    Call xParameterList.AddNumeric(xDepartmentCode, 4, 0)                           '部門CD
+    Call xParameterList.AddVarchar(xIngredientsCode, 13)                            '食材CD
 
 	Call csSQLMonitorLog("kensakuAjax_orderCount_onblur.asp", "  afUpdateWorkTable:2",xSql,xParameterList)
     'UPDATE実行

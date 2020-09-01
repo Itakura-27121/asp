@@ -201,7 +201,6 @@ Sub asAjaxMain()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 15.12.17 新規作成 by 田坂
-'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
     Call csMonitorLog("kensakuLoad_meisai.asp", "asAjaxMain")
     
@@ -219,13 +218,6 @@ Sub asAjaxMain()
         '--------------------------------------------------------
         '表示対象となる店舗データで、部門の登録が複数となる店舗が存在する場合、入力不可（エラーメッセージ表示）
         If Not afCheckDepartmentCountNotMultiple() Then
-            Exit Sub
-        End If
-
-        '--------------------------------------------------------
-        ' 企業CD切替情報を取得
-        '--------------------------------------------------------
-        If Not afSelectNewAndOldKigyoCd() Then
             Exit Sub
         End If
 
@@ -307,6 +299,7 @@ Function afCheckDepartmentCountNotMultiple()
 '*  戻り値      : True：チェックOK、False：チェックNG
 '*  備考        : 
 '*  更新履歴    : Rev 15.12.17 新規作成 by 田坂
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
     Call csMonitorLog("kensakuLoad_meisai.asp", "afCheckDepartmentCountNotMultiple")
     Dim xSql
@@ -325,9 +318,11 @@ Function afCheckDepartmentCountNotMultiple()
     xSql = xSql & "    TOP 1 COUNT(*) AS 部門件数  "
     xSql = xSql & "FROM "
     xSql = xSql & "    M_部門 WITH (NOLOCK)  "
-    xSql = xSql & "WHERE "
-    xSql = xSql & "    M_部門.企業CD = ? "
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '企業CD
+    xSql = xSql & "WHERE M_部門.終了日付 >= ? "
+    Call xParameterList.AddVarchar(apdateOrderingAssumedDate,10)            '発注想定日
+    xSql = xSql & "  AND M_部門.企業CD IN (SELECT DISTINCT 新企業CD "
+    xSql = xSql & "                          FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+    xSql = xSql & "                       ) "
     If apblnIsTenpo Then
         '店舗ログインの場合
         xSql = xSql & "    AND M_部門.店舗CD = ? "
@@ -367,8 +362,6 @@ Function afCheckDepartmentCountNotMultiple()
         End If
         xSql = xSql & "    )  "
     End If
-    xSql = xSql & "    AND M_部門.終了日付 >= ? "
-    Call xParameterList.AddVarchar(apdateOrderingAssumedDate,10)            '発注想定日
     xSql = xSql & "GROUP BY "
     xSql = xSql & "    M_部門.企業CD "
     xSql = xSql & "    , M_部門.店舗CD  "
@@ -443,53 +436,6 @@ Function afDeleteWork_MeisaiSearch()
         End If
     End Select
     Set xParameterList = Nothing
-    
-End Function
-
-Function afSelectNewAndOldKigyoCd()
-'************************************************************************
-'*  関数名      : Function afSelectNewAndOldKigyoCd
-'*  機能概要    : 旧企業CDの取得
-'*  引数        : 無し
-'*  戻り値      : True:正常時、False:異常時
-'*  備考        :
-'*  更新履歴    : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
-'************************************************************************
-    Call csMonitorLog("kensakuLoad_meisai.asp", "afSelectNewAndOldKigyoCd")
-    Dim xSql
-    Dim xParameterList
-    Dim xDBResult
-    afSelectNewAndOldKigyoCd = False
-    
-    Set xParameterList = New ParameterList
-    'SQL文
-    xSql = ""
-    xSql = xSql & "SELECT [旧企業CD] "
-    xSql = xSql & "  FROM [MNT_物流ｾﾝﾀｰ利用企業CD切替] WITH(NOLOCK) "
-    xSql = xSql & " WHERE [新企業CD] = ?"
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)        'ログオン企業CD
-    
-    'SQL実行
-    Call csSQLMonitorLog("kensakuLoad_meisai.asp", "  afSelectNewAndOldKigyoCd",xSql,xParameterList)
-    Set xDBResult = cfSelectFirstData(xSql, xParameterList, "afSelectNewAndOldKigyoCd(kensakuLoad_meisai.asp)")
-    Select Case xDBResult.Code
-    Case SQL_SUCCESS
-        aplngOldKigyoCd = CLng(xDBResult.FirstData)
-    Case SQL_DATA_NONE
-        aplngOldKigyoCd = 0
-    Case Else
-        'SQL_NG
-        If xDBResult.IsSystemRetryPossible() Then
-            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-        Else
-            aplngResultCode = G_CON_RESULT_CODE_NG
-        End If
-        Set xParameterList = Nothing
-        Exit Function
-    End Select
-    Set xParameterList = Nothing
-    
-    afSelectNewAndOldKigyoCd = True
     
 End Function
 
@@ -791,17 +737,20 @@ Function afGetShokuzaiData()
     xSql = xSql & "    , " & xAverageShipmentCountSql & " AS 平均出荷数 "           '23
     xSql = xSql & "    , M_企業仕入先.仕入先略称 "                                  '24
     xSql = xSql & "    , TEMP_食材.配送パターン名称 "                               '25
+    xSql = xSql & "    , TEMP_食材.企業CD "                                         '26
     xSql = xSql & "FROM "
     xSql = xSql & "    #TEMP_THF420_SHOKUZAIDATA AS M_物流ｾﾝﾀｰ取扱商品 WITH(NOLOCK) "
     xSql = xSql & "    LEFT JOIN M_物流ｾﾝﾀｰ営業所店舗関連 WITH(NOLOCK) "
     xSql = xSql & "        ON M_物流ｾﾝﾀｰ営業所店舗関連.物流ｾﾝﾀｰCD = M_物流ｾﾝﾀｰ取扱商品.物流ｾﾝﾀｰCD  "
     xSql = xSql & "        AND M_物流ｾﾝﾀｰ営業所店舗関連.仕入先CD = M_物流ｾﾝﾀｰ取扱商品.物流ｾﾝﾀｰ仕入先CD  "
-    xSql = xSql & "        AND M_物流ｾﾝﾀｰ営業所店舗関連.企業CD = M_物流ｾﾝﾀｰ取扱商品.企業CD  "
+    xSql = xSql & "        AND M_物流ｾﾝﾀｰ営業所店舗関連.企業CD IN (SELECT DISTINCT 新企業CD "
+        xSql = xSql & "                                               FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+        xSql = xSql & "                                            ) "
     xSql = xSql & "    LEFT JOIN M_物流ｾﾝﾀｰ WITH(NOLOCK) "
     xSql = xSql & "        ON M_物流ｾﾝﾀｰ.仕入先CD = M_物流ｾﾝﾀｰ取扱商品.物流ｾﾝﾀｰ仕入先CD  "
     xSql = xSql & "        AND M_物流ｾﾝﾀｰ.物流ｾﾝﾀｰCD = M_物流ｾﾝﾀｰ取扱商品.物流ｾﾝﾀｰCD  "
     xSql = xSql & "    LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS TEMP_食材 "
-    xSql = xSql & "        ON TEMP_食材.企業CD = M_物流ｾﾝﾀｰ取扱商品.企業CD  "
+    xSql = xSql & "        ON TEMP_食材.企業CD = M_物流ｾﾝﾀｰ営業所店舗関連.企業CD  "
     xSql = xSql & "        AND TEMP_食材.店舗CD = M_物流ｾﾝﾀｰ営業所店舗関連.店舗CD  "
     xSql = xSql & "        AND TEMP_食材.仕入先CD = M_物流ｾﾝﾀｰ取扱商品.仕入先CD  "
     xSql = xSql & "        AND TEMP_食材.企業食材CD = M_物流ｾﾝﾀｰ取扱商品.企業食材CD  "
@@ -1017,12 +966,11 @@ Function afGetShokuzaiData()
         xSql = xSql & "        FROM "
         xSql = xSql & "            H_発注F WITH(NOLOCK) "
         xSql = xSql & "        WHERE "
-        xSql = xSql & "            H_発注F.企業CD IN (M_物流ｾﾝﾀｰ取扱商品.企業CD, ?)  "
+        xSql = xSql & "            H_発注F.企業CD = M_物流ｾﾝﾀｰ営業所店舗関連.企業CD "
         xSql = xSql & "            AND H_発注F.店舗CD = M_物流ｾﾝﾀｰ営業所店舗関連.店舗CD  "
         xSql = xSql & "            AND H_発注F.企業食材CD = M_物流ｾﾝﾀｰ取扱商品.企業食材CD "
         xSql = xSql & "            AND H_発注F.納品日 BETWEEN ? AND ? "
         xSql = xSql & "    ) "
-        Call xParameterList.AddNumeric(aplngOldKigyoCd, 8, 0)                                           '旧企業CD
         Call xParameterList.AddVarchar(cfFormatDateYMD(DateAdd("d",1,apdateOrderingAssumedDate)),10)    '発注想定日+1日
         Call xParameterList.AddVarchar(apdateDisplayPeriodCoveredTo,10)                                 '表示対象期間To
     End If
@@ -1084,6 +1032,7 @@ End Function
 '*              : Rev 16.7.20  配送設定(臨時)の設定が効かない場合がある不具合を修正 by 田坂
 '*              : Rev 16.8.8   臨時の追加配送設定で締時間を過ぎても入力できる不具合を修正 by 高木
 '*              : Rev 19.05.31 No.19_007  イートアンド新受発注対応 by 土井
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 Function afGetDeliveryData()
     Call csMonitorLog("kensakuLoad_meisai.asp", "afGetDeliveryData")
@@ -1157,8 +1106,9 @@ Function afGetDeliveryData()
     xSql = xSql & "        FROM "
     xSql = xSql & "            M_配送基本2014  "
     xSql = xSql & "        WHERE "
-    xSql = xSql & "            企業CD = ? "
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0) '企業CD
+    xSql = xSql & "            企業CD IN (SELECT DISTINCT 新企業CD "
+    xSql = xSql & "                         FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+    xSql = xSql & "                      ) "
     xSql = xSql & "            AND 営業所CD = 0  "
     xSql = xSql & "            AND 店舗CD = 0  "
     xSql = xSql & "        UNION  "
@@ -1173,8 +1123,9 @@ Function afGetDeliveryData()
     xSql = xSql & "                AND M_配送基本2014.仕入先CD = M_仕入先営業所設定.仕入先CD  "
     xSql = xSql & "                AND M_配送基本2014.営業所CD = M_仕入先営業所設定.営業所CD  "
     xSql = xSql & "        WHERE "
-    xSql = xSql & "            M_配送基本2014.企業CD = ? "
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0) '企業CD
+    xSql = xSql & "            M_配送基本2014.企業CD IN (SELECT DISTINCT 新企業CD "
+    xSql = xSql & "                                        FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+    xSql = xSql & "                                     ) "
     xSql = xSql & "            AND M_配送基本2014.店舗CD = 0  "
     xSql = xSql & "        UNION  "
     xSql = xSql & "        SELECT "
@@ -1184,8 +1135,9 @@ Function afGetDeliveryData()
     xSql = xSql & "        FROM "
     xSql = xSql & "            M_配送基本2014  "
     xSql = xSql & "        WHERE "
-    xSql = xSql & "            M_配送基本2014.企業CD = ? "
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0) '企業CD
+    xSql = xSql & "            M_配送基本2014.企業CD IN (SELECT DISTINCT 新企業CD "
+    xSql = xSql & "                                        FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+    xSql = xSql & "                                     ) "
     xSql = xSql & "            AND M_配送基本2014.営業所CD = 0  "
     xSql = xSql & "            AND EXISTS (  "
     xSql = xSql & "                SELECT "
@@ -1274,8 +1226,9 @@ Function afGetDeliveryData()
     xSql = xSql & "        AND TBL_配送.配送ﾊﾟﾀｰﾝCD = M_仕入先配送ﾊﾟﾀｰﾝ.配送ﾊﾟﾀｰﾝCD "
 
     xSql = xSql & "WHERE "
-    xSql = xSql & "    M_店舗仕入先選択.企業CD = ? "
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '企業CD
+    xSql = xSql & "    M_店舗仕入先選択.企業CD IN (SELECT DISTINCT 新企業CD "
+    xSql = xSql & "                                  FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+    xSql = xSql & "                               ) "
     If apblnIsTenpo Then
         '店舗ログインの場合
         xSql = xSql & "    AND M_店舗仕入先選択.店舗CD = ? "
@@ -1441,6 +1394,7 @@ Function afInsertWork_MeisaiSearch()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 15.12.17 新規作成 by 田坂
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
     Call csMonitorLog("kensakuLoad_meisai.asp", "afInsertWork_MeisaiSearch")
     '食材データのインデックス
@@ -1470,6 +1424,7 @@ Function afInsertWork_MeisaiSearch()
     Const CON_INGREDIENTS_IDX_AVERAGESHIPMENTCOUNT          = 23'平均出荷数
     Const CON_INGREDIENTS_IDX_SUPPLIERNAME                  = 24'仕入先名
     Const CON_INGREDIENTS_IDX_DELIVERYPATTERNNAME           = 25'配送パターン名
+    Const CON_INGREDIENTS_IDX_KIGYOCODE                     = 26'企業CD
 
     Dim xSql
     Dim xParameterList
@@ -1651,7 +1606,7 @@ Function afInsertWork_MeisaiSearch()
                 Call xParameterList.AddVarchar(Session.SessionID, 20)                                                                                   'SESSIONID
                 Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)                                                                                 '作成日時
                 Call xParameterList.AddVarchar(apServerName, 20)                                                                                        'サーバー名
-                Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)                                                                                 '企業CD
+                Call xParameterList.AddNumeric(apIngredientsDBResult.RecordTbl(CON_INGREDIENTS_IDX_KIGYOCODE, xIdx_Shokuzai), 8, 0)                                                                                 '企業CD
                 Call xParameterList.AddNumeric(apIngredientsDBResult.RecordTbl(CON_INGREDIENTS_IDX_STORECODE, xIdx_Shokuzai), 4, 0)                     '店舗CD
                 Call xParameterList.AddNumeric(apIngredientsDBResult.RecordTbl(CON_INGREDIENTS_IDX_DEPARTMENTCODE, xIdx_Shokuzai), 4, 0)                '部門CD
                 Call xParameterList.AddVarchar(apIngredientsDBResult.RecordTbl(CON_INGREDIENTS_IDX_INGREDIENTSCODE, xIdx_Shokuzai), 13)                 '食材CD
@@ -1829,9 +1784,9 @@ Function afUpdateWork_OrderData()
     xSql = xSql & "        FROM "
     xSql = xSql & "            H_発注F "
     xSql = xSql & "        WHERE "
-    xSql = xSql & "            H_発注F.企業CD IN (?, ?) "
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)             '企業CD
-    Call xParameterList.AddNumeric(aplngOldKigyoCd, 8, 0)               '旧企業CD
+    xSql = xSql & "            H_発注F.企業CD IN (SELECT DISTINCT 新企業CD "
+    xSql = xSql & "                                 FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+    xSql = xSql & "                              ) "
     If apblnIsTenpo Then
         xSql = xSql & "            AND H_発注F.店舗CD = ? "
         Call xParameterList.AddNumeric(aplngLogonTenpoCd, 4, 0)         '店舗CD
@@ -1870,8 +1825,9 @@ Function afUpdateWork_OrderData()
     xSql = xSql & "        FROM "
     xSql = xSql & "            M_店休日  "
     xSql = xSql & "        WHERE "
-    xSql = xSql & "            M_店休日.企業CD = ? "
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)             '企業CD
+    xSql = xSql & "            M_店休日.企業CD IN (SELECT DISTINCT 新企業CD "
+    xSql = xSql & "                                  FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+    xSql = xSql & "                               ) "
     If apblnIsTenpo Then
         xSql = xSql & "            AND M_店休日.店舗CD = ? "
         Call xParameterList.AddNumeric(aplngLogonTenpoCd, 4, 0)         '店舗CD
@@ -2219,7 +2175,8 @@ Function afUpdateWork_InventoryData()
                 End If
                 xSql = xSql & "        ON TMP_在庫当月.物流ｾﾝﾀｰ仕入先CD = WH_物流センター用発注入力.物流ｾﾝﾀｰ仕入先CD  "
                 xSql = xSql & "        AND TMP_在庫当月.物流ｾﾝﾀｰCD= WH_物流センター用発注入力.物流ｾﾝﾀｰCD  "
-                xSql = xSql & "        AND TMP_在庫当月.企業CD= WH_物流センター用発注入力.企業CD "
+                xSql = xSql & "        AND TMP_在庫当月.企業CD= ? "
+                Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)                     '企業CD
                 xSql = xSql & "        AND TMP_在庫当月.企業食材CD = WH_物流センター用発注入力.食材CD "
                 xSql = xSql & "        AND TMP_在庫当月.在庫年月 = ? "
                 Call xParameterList.AddVarchar(Left(apdateDisplayPeriodCoveredFrom,7), 7)   '在庫年月
@@ -2345,7 +2302,8 @@ Function afUpdateWork_InventoryData()
                     End If
                     xSql = xSql & "        ON TMP_在庫翌月.物流ｾﾝﾀｰ仕入先CD = WH_物流センター用発注入力.物流ｾﾝﾀｰ仕入先CD  "
                     xSql = xSql & "        AND TMP_在庫翌月.物流ｾﾝﾀｰCD= WH_物流センター用発注入力.物流ｾﾝﾀｰCD  "
-                    xSql = xSql & "        AND TMP_在庫翌月.企業CD= WH_物流センター用発注入力.企業CD "
+                    xSql = xSql & "        AND TMP_在庫翌月.企業CD= ? "
+                    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)                 '企業CD
                     xSql = xSql & "        AND TMP_在庫翌月.企業食材CD = WH_物流センター用発注入力.食材CD "
                     xSql = xSql & "        AND TMP_在庫翌月.在庫年月 = ? "
                     Call xParameterList.AddVarchar(Left(xTempDate,7), 7)                    '在庫年月
@@ -2376,9 +2334,12 @@ Function afUpdateWork_InventoryData()
                 xSql = xSql & "            G_物流ｾﾝﾀｰ在庫入力F "
                 xSql = xSql & "        WHERE "
                 xSql = xSql & "            G_物流ｾﾝﾀｰ在庫入力F.企業CD = ? "
+                Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)             '企業CD
                 xSql = xSql & "            AND G_物流ｾﾝﾀｰ在庫入力F.入力区分 = 4 "
                 xSql = xSql & "            AND G_物流ｾﾝﾀｰ在庫入力F.入出庫区分 = 1 "
                 xSql = xSql & "            AND G_物流ｾﾝﾀｰ在庫入力F.対象年月日 BETWEEN ? AND ? "
+                Call xParameterList.AddVarchar(apdateDisplayPeriodCoveredFrom,10)   '対象年月日From
+                Call xParameterList.AddVarchar(apdateDisplayPeriodCoveredTo,10)     '対象年月日To
                 xSql = xSql & "        GROUP BY "
                 xSql = xSql & "            G_物流ｾﾝﾀｰ在庫入力F.物流ｾﾝﾀｰ仕入先CD "
                 xSql = xSql & "            , G_物流ｾﾝﾀｰ在庫入力F.物流ｾﾝﾀｰCD "
@@ -2387,11 +2348,9 @@ Function afUpdateWork_InventoryData()
                 xSql = xSql & "    ) AS TMP_伝なし移動数 "
                 xSql = xSql & "        ON TMP_伝なし移動数.物流ｾﾝﾀｰ仕入先CD = WH_物流センター用発注入力.物流ｾﾝﾀｰ仕入先CD "
                 xSql = xSql & "        AND TMP_伝なし移動数.物流ｾﾝﾀｰCD= WH_物流センター用発注入力.物流ｾﾝﾀｰCD  "
-                xSql = xSql & "        AND TMP_伝なし移動数.企業CD= WH_物流センター用発注入力.企業CD "
-                xSql = xSql & "        AND TMP_伝なし移動数.企業食材CD = WH_物流センター用発注入力.食材CD "
+                xSql = xSql & "        AND TMP_伝なし移動数.企業CD= ? "
                 Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)             '企業CD
-                Call xParameterList.AddVarchar(apdateDisplayPeriodCoveredFrom,10)   '対象年月日From
-                Call xParameterList.AddVarchar(apdateDisplayPeriodCoveredTo,10)     '対象年月日To
+                xSql = xSql & "        AND TMP_伝なし移動数.企業食材CD = WH_物流センター用発注入力.食材CD "
             End If
 
             xSql = xSql & "WHERE "
@@ -2444,7 +2403,8 @@ Function afUpdateWork_InventoryData()
         xSql = xSql & "        ON TMP_伝なし移動数.SESSIONID = WH_物流センター用発注入力.SESSIONID  "
         xSql = xSql & "        AND TMP_伝なし移動数.作成日時 = WH_物流センター用発注入力.作成日時  "
         xSql = xSql & "        AND TMP_伝なし移動数.サーバー名 = WH_物流センター用発注入力.サーバー名  "
-        xSql = xSql & "        AND TMP_伝なし移動数.企業CD = WH_物流センター用発注入力.企業CD  "
+        xSql = xSql & "        AND TMP_伝なし移動数.企業CD= ? "
+        Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)                     '企業CD
         xSql = xSql & "        AND TMP_伝なし移動数.店舗CD = WH_物流センター用発注入力.店舗CD  "
         xSql = xSql & "        AND TMP_伝なし移動数.部門CD = WH_物流センター用発注入力.部門CD  "
         xSql = xSql & "        AND TMP_伝なし移動数.食材CD = WH_物流センター用発注入力.食材CD  "
@@ -2698,7 +2658,8 @@ Function afUpdateWork_InventoryData()
         xSql = xSql & "    ) AS TMP_出庫数当月 "
         xSql = xSql & "        ON TMP_出庫数当月.物流ｾﾝﾀｰ仕入先CD = WH_物流センター用発注入力.物流ｾﾝﾀｰ仕入先CD  "
         xSql = xSql & "        AND TMP_出庫数当月.物流ｾﾝﾀｰCD= WH_物流センター用発注入力.物流ｾﾝﾀｰCD  "
-        xSql = xSql & "        AND TMP_出庫数当月.企業CD= WH_物流センター用発注入力.企業CD "
+        xSql = xSql & "        AND TMP_出庫数当月.企業CD= ? "
+        Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)                     '企業CD
         xSql = xSql & "        AND TMP_出庫数当月.企業食材CD = WH_物流センター用発注入力.食材CD "
         xSql = xSql & "        AND TMP_出庫数当月.在庫年月 = ? "
         xSql = xSql & "        AND TMP_出庫数当月.表示内容CD = 3 "
@@ -2756,7 +2717,8 @@ Function afUpdateWork_InventoryData()
             xSql = xSql & "    ) AS TMP_出庫数翌月 "
             xSql = xSql & "        ON TMP_出庫数翌月.物流ｾﾝﾀｰ仕入先CD = WH_物流センター用発注入力.物流ｾﾝﾀｰ仕入先CD  "
             xSql = xSql & "        AND TMP_出庫数翌月.物流ｾﾝﾀｰCD= WH_物流センター用発注入力.物流ｾﾝﾀｰCD  "
-            xSql = xSql & "        AND TMP_出庫数翌月.企業CD= WH_物流センター用発注入力.企業CD "
+            xSql = xSql & "        AND TMP_出庫数翌月.企業CD= ? "
+            Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)                 '企業CD
             xSql = xSql & "        AND TMP_出庫数翌月.企業食材CD = WH_物流センター用発注入力.食材CD "
             xSql = xSql & "        AND TMP_出庫数翌月.在庫年月 = ? "
             xSql = xSql & "        AND TMP_出庫数翌月.表示内容CD = 3 "
@@ -2766,7 +2728,9 @@ Function afUpdateWork_InventoryData()
         xSql = xSql & "    WH_物流センター用発注入力.SESSIONID = ? "
         xSql = xSql & "    AND WH_物流センター用発注入力.作成日時 = ? "
         xSql = xSql & "    AND WH_物流センター用発注入力.サーバー名 = ? "
-        xSql = xSql & "    AND WH_物流センター用発注入力.企業CD = ? "
+        xSql = xSql & "    AND WH_物流センター用発注入力.企業CD IN (SELECT DISTINCT 新企業CD "
+        xSql = xSql & "                                               FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+        xSql = xSql & "                                            ) "
         xSql = xSql & "    AND WH_物流センター用発注入力.店舗CD = ? "
         xSql = xSql & "    AND WH_物流センター用発注入力.部門CD = ? "
         xSql = xSql & "    AND WH_物流センター用発注入力.食材CD = ? "
@@ -2776,7 +2740,6 @@ Function afUpdateWork_InventoryData()
         Call xParameterList.AddVarchar(Session.SessionID, 20)                           'SESSIONID
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)                         '作成日時
         Call xParameterList.AddVarchar(apServerName, 20)                                'サーバー名
-        Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)                         '企業CD
         Call xParameterList.AddNumeric(xDBResult_SearchResult.RecordTbl(0, xIdx), 4, 0) '店舗CD
         Call xParameterList.AddNumeric(xDBResult_SearchResult.RecordTbl(1, xIdx), 4, 0) '部門CD
         Call xParameterList.AddVarchar(xDBResult_SearchResult.RecordTbl(2, xIdx), 13)   '食材CD
@@ -2813,6 +2776,7 @@ Function afGetWorkDataList()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 15.12.17 新規作成 by 田坂
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
     Call csMonitorLog("kensakuLoad_meisai.asp", "afGetWorkDataList")
     Dim xlngRecordFrom              '検索行番号開始
@@ -2981,6 +2945,7 @@ Function afGetWorkDataList()
             xSql = xSql & "    , [物流ｾﾝﾀｰCD] "
         End If
         xSql = xSql & "             ) AS 行番号 "       '72
+    xSql = xSql & "             , [企業CD] "            '73
 
         xSql = xSql & "        FROM "
         xSql = xSql & "            WH_物流センター用発注入力 "
@@ -3183,6 +3148,7 @@ Sub asCreateHtml_MeisaiSearch_Result()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 15.12.17 新規作成 by 田坂
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
     Call csMonitorLog("kensakuLoad_meisai.asp", "asCreateHtml_MeisaiSearch_Result")
     Dim xMaxPage            '総ページ数
@@ -3275,7 +3241,6 @@ Sub asCreateHtml_MeisaiSearch_Result()
 <input type="hidden" id="hidMaxPage"                                    value="<% cwStr(xMaxPage) %>" />
 <input type="hidden" id="strSourceId" />
 
-<input type="hidden" id="lngOldKigyoCd"                                 value="<% cwStr(aplngOldKigyoCd) %>"/>                                                  <% '発注想定日 %>
 <input type="hidden" id="dateOrderingAssumedDate"                       value="<% cwStr(apdateOrderingAssumedDate) %>"/>                                        <% '発注想定日 %>
 <input type="hidden" id="dateDisplayPeriodCoveredFrom"                  value="<% cwStr(apdateDisplayPeriodCoveredFrom) %>"/>                                   <% '表示対象期間From %>
 <input type="hidden" id="hidDisplayPeriodCoveredTo"                     value="<% cwStr(apdateDisplayPeriodCoveredTo) %>"/>                                     <% '表示対象期間To %>
@@ -3815,6 +3780,7 @@ End Sub
 '*  引数        : vIdx_Y：縦(行)のインデックス
 '*  備考        : 
 '*  更新履歴    : Rev 15.12.17 新規作成 by 田坂
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 Sub asCreateHtmlInformationForUpdateWork(ByVal vIdx_Y)
     Const CON_IDX_ORDERRECOMMENDATIONCOUNT      = 4 '発注勧告数
@@ -3829,6 +3795,7 @@ Sub asCreateHtmlInformationForUpdateWork(ByVal vIdx_Y)
     Const CON_IDX_LOGISTICSCENTERCODE           = 69 '物流ｾﾝﾀｰCD
     Const CON_IDX_SUPPLIERCODE                  = 70 '仕入先CD
     Const CON_IDX_LOGISTICSCENTERSUPPLIERCODE   = 71 '物流ｾﾝﾀｰ仕入先CD
+    Const CON_IDX_KIGYOCODE                     = 73 '企業CD
 %>
     <input type="hidden" id="idOrderRecommendationCount_Y<%cwStr(cfZeroFmt(vIdx_Y,2))%>"    value="<%cwStr(apMeisaiDBResult.RecordTbl(CON_IDX_ORDERRECOMMENDATIONCOUNT, vIdx_Y))%>"/>
     <input type="hidden" id="idStoreCode_Y<%cwStr(cfZeroFmt(vIdx_Y,2))%>"                   value="<%cwStr(apMeisaiDBResult.RecordTbl(CON_IDX_STORECODE, vIdx_Y))%>"/>
@@ -3842,6 +3809,7 @@ Sub asCreateHtmlInformationForUpdateWork(ByVal vIdx_Y)
     <input type="hidden" id="idLogisticsCenter_Y<%cwStr(cfZeroFmt(vIdx_Y,2))%>"             value="<%cwStr(apMeisaiDBResult.RecordTbl(CON_IDX_LOGISTICSCENTERCODE, vIdx_Y))%>"/>
     <input type="hidden" id="idSupplierCode_Y<%cwStr(cfZeroFmt(vIdx_Y,2))%>"                value="<%cwStr(apMeisaiDBResult.RecordTbl(CON_IDX_SUPPLIERCODE, vIdx_Y))%>"/>
     <input type="hidden" id="idLogisticsCenterSupplierCode_Y<%cwStr(cfZeroFmt(vIdx_Y,2))%>" value="<%cwStr(apMeisaiDBResult.RecordTbl(CON_IDX_LOGISTICSCENTERSUPPLIERCODE, vIdx_Y))%>"/>
+    <input type="hidden" id="idKigyoCode_Y<%cwStr(cfZeroFmt(vIdx_Y,2))%>"                   value="<%cwStr(apMeisaiDBResult.RecordTbl(CON_IDX_KIGYOCODE, vIdx_Y))%>"/>
 <%
 End Sub
 
