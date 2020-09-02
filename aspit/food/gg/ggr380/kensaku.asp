@@ -16,6 +16,8 @@
 '*  更新履歴      : 2011/04/07 Ver 001 版数を001とする  by oisi
 '*                : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
+    '■物流センター利用企業CD
+    Const P_CON_BUTSURYU_KIGYO_CODE = "92005000"
 
 	'■変数宣言
 	Dim agintButsuCenCd				'物流ｾﾝﾀｰCD
@@ -416,11 +418,13 @@ function afGetButsuryuCenter()
 	 	'end if
  	Else
 		'企業ログイン時
-        apstrSql = apstrSql & " AND 企業CD IN (SELECT DISTINCT 新企業CD "
-        apstrSql = apstrSql & "                  FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
-        apstrSql = apstrSql & "                 UNION "
-        apstrSql = apstrSql & "                SELECT " & CStr(Session("wk_ComCD"))
-        apstrSql = apstrSql & "               ) "
+        If CStr(Session("wk_ComCD")) = P_CON_BUTSURYU_KIGYO_CODE Then
+            apstrSql = apstrSql & " AND 企業CD IN (SELECT DISTINCT 新企業CD "
+            apstrSql = apstrSql & "                  FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+            apstrSql = apstrSql & "               ) "
+        Else
+            apstrSql = apstrSql & " AND 企業CD = " & CStr(Session("wk_ComCD"))
+        End If
 	End If
 	apstrSql = apstrSql & " GROUP BY M_物流ｾﾝﾀｰ.物流ｾﾝﾀｰCD,M_物流ｾﾝﾀｰ.仕入先CD,M_物流ｾﾝﾀｰ.物流ｾﾝﾀｰ名称 "
 	apstrSql = apstrSql & " ORDER BY M_物流ｾﾝﾀｰ.物流ｾﾝﾀｰCD,M_物流ｾﾝﾀｰ.仕入先CD "

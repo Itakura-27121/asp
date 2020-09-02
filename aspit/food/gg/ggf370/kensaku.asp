@@ -16,6 +16,8 @@
 '*				: Rev 11.6.23 取扱商品グループ、出力順を条件に追加 by 鈴木
 '*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
+    '■ 物流センター利用企業CD
+    Const P_CON_BUTSURYU_KIGYO_CODE = "92005000"
 
 	'■ 変数宣言
 	Dim apintErrorCd			'エラー処理コード
@@ -473,11 +475,13 @@ Function afGetButsuryuCenter()
 		xSql = xSql & "       (SELECT DISTINCT 物流ｾﾝﾀｰCD"
 		xSql = xSql & "             , 仕入先CD"
 		xSql = xSql & "          FROM M_物流ｾﾝﾀｰ営業所店舗関連"
-		xSql = xSql & "         WHERE 企業CD IN (SELECT DISTINCT 新企業CD "
-        xSql = xSql & "                            FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
-        xSql = xSql & "                           UNION "
-        xSql = xSql & "                          SELECT " & Trim(CStr(Session("wk_ComCD")))
-        xSql = xSql & "                         ) "
+		If Trim(CStr(Session("wk_ComCD"))) = P_CON_BUTSURYU_KIGYO_CODE Then
+            xSql = xSql & " WHERE 企業CD IN (SELECT DISTINCT 新企業CD "
+            xSql = xSql & "                    FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+            xSql = xSql & "                 ) "
+        Else
+            xSql = xSql & " WHERE 企業CD = " & CStr(Session("wk_ComCD"))
+        End If
 		xSql = xSql & "       ) WK_物流ｾﾝﾀｰ関連"
 	End If
 	xSql = xSql & "    ON M_物流ｾﾝﾀｰ.物流ｾﾝﾀｰCD = WK_物流ｾﾝﾀｰ関連.物流ｾﾝﾀｰCD"

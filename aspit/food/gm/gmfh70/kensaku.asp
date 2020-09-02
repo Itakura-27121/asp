@@ -310,6 +310,8 @@ function asLoadCalender(){
 	Call csSetCookie
 	Call csGetCookie
 
+'物流センター利用企業CD
+Const P_CON_BUTSURYU_KIGYO_CODE = "92005000"
 '変数宣言
 Dim agstrDaibunruiDataTbl()		'大分類名保存配列
 Dim agintDaibunruiDataCnt		'大分類名保存配列・件数
@@ -410,11 +412,13 @@ Dim xSql
 	xSql = xSql & "          M_物流ｾﾝﾀｰ営業所店舗関連.物流ｾﾝﾀｰCD = M_物流ｾﾝﾀｰ.物流ｾﾝﾀｰCD " 
 	select case Session("wk_ComType")
 	case   "3"	'企業本部ﾛｸﾞｲﾝ  
-        xSql = xSql & " WHERE 企業CD IN (SELECT DISTINCT 新企業CD "
-        xSql = xSql & "                    FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
-        xSql = xSql & "                   UNION "
-        xSql = xSql & "                  SELECT " & Session("wk_ComCD") 
-        xSql = xSql & "                 ) "
+        If Session("wk_ComCD") = P_CON_BUTSURYU_KIGYO_CODE Then
+            xSql = xSql & " WHERE 企業CD IN (SELECT DISTINCT 新企業CD "
+            xSql = xSql & "                    FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+            xSql = xSql & "                 ) "
+        Else
+            xSql = xSql & " WHERE 企業CD = " & Session("wk_ComCD") 
+        End If
 	case   "2"	'仕入先ﾛｸﾞｲﾝ
 		if Session("wk_BrcCD") = "0" then	'営業所選択無
 			xSql = xSql & " WHERE M_物流ｾﾝﾀｰ営業所店舗関連.仕入先CD = " & Session("wk_ComCD")

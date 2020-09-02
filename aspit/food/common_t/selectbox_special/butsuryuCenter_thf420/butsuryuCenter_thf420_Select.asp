@@ -8,7 +8,8 @@
 '*  更新履歴        : Rev 15.12.25 新規作成 by 田坂
 '*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
-
+    '■物流センター利用企業CD
+    Const P_CON_BUTSURYU_KIGYO_CODE = "92005000"
 
 '************************************************************************
 '*  関数名      : Function cfIsExistButsuryuCenter_thf420_List_Param
@@ -111,12 +112,14 @@ Sub afCreateSqlButsuryuCenter_thf420(ByRef rSql _
 	    rSql = rSql & "                      ,表示名称 AS 店舗名称"
 	    rSql = rSql & "                      ,表示店舗区分 AS 店舗区分"
 	    rSql = rSql & "                  FROM MT_店舗選択表示 "
-	    rSql = rSql & "                 WHERE ﾛｸﾞｵﾝ企業CD IN (SELECT DISTINCT 新企業CD "
-        rSql = rSql & "                                         FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
-    rSql = rSql & "                                            UNION "
-    rSql = rSql & "                                           SELECT ? "
-    Call rParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)     '企業CD
-        rSql = rSql & "                                      ) "
+        If Session("wk_ComCd") = P_CON_BUTSURYU_KIGYO_CODE Then
+            rSql = rSql & "                 WHERE ﾛｸﾞｵﾝ企業CD IN (SELECT DISTINCT 新企業CD "
+            rSql = rSql & "                                         FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+            rSql = rSql & "                                      ) "
+        Else
+            rSql = rSql & "                 WHERE ﾛｸﾞｵﾝ企業CD = ? "
+            Call rParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)     '企業CD
+        End If
 	    If CStr(vstrKitenDay) <> "" Then
 		    rSql = rSql & "               AND 表示切替日 >= ?"
 		    Call rParameterList.AddVarchar(vstrKitenDay, 10)		'表示切替日…Varchar(10)
@@ -126,12 +129,14 @@ Sub afCreateSqlButsuryuCenter_thf420(ByRef rSql _
 	    rSql = rSql & "        AND WK_店舗.店舗CD = [M_物流ｾﾝﾀｰ営業所店舗関連].[店舗CD]"
     End If
     rSql = rSql & "        WHERE "
-    rSql = rSql & "            M_物流ｾﾝﾀｰ営業所店舗関連.企業CD IN (SELECT 新企業CD "
-    rSql = rSql & "                                                  FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
-    rSql = rSql & "                                                 UNION "
-    rSql = rSql & "                                                SELECT ? "
-    Call rParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)     '企業CD
-    rSql = rSql & "                                               ) "
+    If Session("wk_ComCd") = P_CON_BUTSURYU_KIGYO_CODE Then
+        rSql = rSql & "   M_物流ｾﾝﾀｰ営業所店舗関連.企業CD IN (SELECT DISTINCT 新企業CD "
+        rSql = rSql & "                                         FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+        rSql = rSql & "                                      ) "
+    Else
+        rSql = rSql & "   M_物流ｾﾝﾀｰ営業所店舗関連.企業CD = ? "
+        Call rParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)     '企業CD
+    End If
 	If CStr(Session("wk_ComType")) = CON_TENPO Then
         '企業店舗ログインの場合
         rSql = rSql & "        AND M_物流ｾﾝﾀｰ営業所店舗関連.店舗CD = ? "

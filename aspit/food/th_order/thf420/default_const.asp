@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 15.12.17 新規作成 by 田坂
 '*              : Rev 19.05.31 No.19_007  イートアンド新受発注対応 by 土井
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 
 '【ポータルシステムID】
@@ -44,6 +45,10 @@ apblnIsTenpo    = (apstrWkComType = CON_TENPO)
 '【ログオン企業CD】
 Dim aplngLogonKigyoCd
 aplngLogonKigyoCd   = cfTryCLng(Trim(Session("wk_ComCd")), 0)
+
+'【物流センター利用企業CDかどうか】
+Dim apblnIsButsuryuKigyo
+apblnIsButsuryuKigyo = (aplngLogonKigyoCd = 92005000)
 
 '【ログオン店舗CD】
 Dim aplngLogonTenpoCd
