@@ -430,6 +430,9 @@ Function afValidate_Exist_UpdateOtherUser(ByVal vSupplierCode _
     xSql = xSql & "WHERE "
     xSql = xSql & "    H_発注F.企業CD IN (SELECT DISTINCT 新企業CD "
     xSql = xSql & "                         FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+    xSql = xSql & "                        UNION "
+    xSql = xSql & "                       SELECT ? "
+    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '企業CD
     xSql = xSql & "                      ) "
     xSql = xSql & "    AND H_発注F.納品日 BETWEEN ? AND ? "
     xSql = xSql & "    AND H_発注F.更新日付 > ? "

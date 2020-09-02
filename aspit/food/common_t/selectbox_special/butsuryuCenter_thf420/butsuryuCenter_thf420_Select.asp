@@ -113,6 +113,9 @@ Sub afCreateSqlButsuryuCenter_thf420(ByRef rSql _
 	    rSql = rSql & "                  FROM MT_店舗選択表示 "
 	    rSql = rSql & "                 WHERE ﾛｸﾞｵﾝ企業CD IN (SELECT DISTINCT 新企業CD "
         rSql = rSql & "                                         FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+    rSql = rSql & "                                            UNION "
+    rSql = rSql & "                                           SELECT ? "
+    Call rParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)     '企業CD
         rSql = rSql & "                                      ) "
 	    If CStr(vstrKitenDay) <> "" Then
 		    rSql = rSql & "               AND 表示切替日 >= ?"
@@ -125,6 +128,9 @@ Sub afCreateSqlButsuryuCenter_thf420(ByRef rSql _
     rSql = rSql & "        WHERE "
     rSql = rSql & "            M_物流ｾﾝﾀｰ営業所店舗関連.企業CD IN (SELECT 新企業CD "
     rSql = rSql & "                                                  FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+    rSql = rSql & "                                                 UNION "
+    rSql = rSql & "                                                SELECT ? "
+    Call rParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)     '企業CD
     rSql = rSql & "                                               ) "
 	If CStr(Session("wk_ComType")) = CON_TENPO Then
         '企業店舗ログインの場合

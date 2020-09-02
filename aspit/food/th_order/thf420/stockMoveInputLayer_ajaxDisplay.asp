@@ -197,6 +197,9 @@ Function afGetDataList()
 	    xSql = xSql & "                  FROM MT_店舗選択表示 "
 	    xSql = xSql & "                 WHERE ﾛｸﾞｵﾝ企業CD IN (SELECT DISTINCT 新企業CD "
         xSql = xSql & "                                         FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+    xSql = xSql & "                                            UNION "
+    xSql = xSql & "                                           SELECT ? "
+    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '企業CD
         xSql = xSql & "                                      ) "
 	    If CStr(xMovingDay) <> "" Then
 		    xSql = xSql & "               AND 表示切替日 >= ?"
@@ -209,6 +212,9 @@ Function afGetDataList()
     xSql = xSql & "        WHERE "
     xSql = xSql & "            M_物流ｾﾝﾀｰ営業所店舗関連.企業CD IN (SELECT DISTINCT 新企業CD "
         xSql = xSql & "                                              FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+    xSql = xSql & "                                                 UNION "
+    xSql = xSql & "                                                SELECT ? "
+    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '企業CD
         xSql = xSql & "                                           ) "
 	If apblnIsTenpo Then
         '店舗ログインの場合
