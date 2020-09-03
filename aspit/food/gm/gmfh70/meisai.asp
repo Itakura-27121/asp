@@ -331,7 +331,16 @@ Dim xSql	'SQL
 	xSql = xSql & "             ON M_物流ｾﾝﾀｰ営業所店舗関連.物流ｾﾝﾀｰCD = M_物流ｾﾝﾀｰ取扱商品.物流ｾﾝﾀｰCD       AND "
 	xSql = xSql & "                M_物流ｾﾝﾀｰ営業所店舗関連.仕入先CD   = M_物流ｾﾝﾀｰ取扱商品.物流ｾﾝﾀｰ仕入先CD AND "
 	xSql = xSql & "                M_業者企業食材.企業食材CD           = M_物流ｾﾝﾀｰ取扱商品.企業食材CD       AND "
-	xSql = xSql & "                M_物流ｾﾝﾀｰ取扱商品.企業CD           = " & P_CON_BUTSURYU_KIGYO_CODE
+	select case Session("wk_ComType")
+	case "3"	'企業本部ﾛｸﾞｲﾝ
+		xSql = xSql & "                M_物流ｾﾝﾀｰ取扱商品.企業CD       = " & Session("wk_ComCD")
+	case "2"	'仕入先ﾛｸﾞｲﾝ
+		xSql = xSql & "                M_物流ｾﾝﾀｰ取扱商品.企業CD       IN (SELECT M_物流ｾﾝﾀｰ営業所店舗関連.企業CD "
+		xSql = xSql & "                                                      FROM   M_物流ｾﾝﾀｰ営業所店舗関連 "
+		xSql = xSql & "                                                     WHERE  M_物流ｾﾝﾀｰ営業所店舗関連.仕入先CD = " & Session("wk_ComCD") 
+		xSql = xSql & "                                                     GROUP BY  M_物流ｾﾝﾀｰ営業所店舗関連.企業CD "
+		xSql = xSql & "                                                   ) "
+	end select
 	xSql = xSql & "     LEFT  JOIN M_単位 "
 	xSql = xSql & "             ON M_単位.単位CD = M_業者企業食材.単価単位 "
 	xSql = xSql & "     LEFT  JOIN M_物流ｾﾝﾀｰ "

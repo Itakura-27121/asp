@@ -460,7 +460,6 @@ function afGetDaibunrui()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2011/04/01 Ver 001 版数を001とする  by 樋野
-'*            : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 Dim xSql
 
@@ -471,7 +470,16 @@ Dim xSql
 	xSql = xSql & "大分類CD,"
 	xSql = xSql & "大分類名称 "
 	xSql = xSql & " FROM M_大分類 "
-	xSql = xSql & "WHERE M_大分類.企業CD = " & P_CON_BUTSURYU_KIGYO_CODE
+	select case Session("wk_ComType")
+	case   "3"	'企業本部ﾛｸﾞｲﾝ 	
+		xSql = xSql & "WHERE M_大分類.企業CD = " & Session("wk_ComCD") 
+	case   "2"	'仕入先ﾛｸﾞｲﾝ  	
+		xSql = xSql & "WHERE M_大分類.企業CD IN "
+		xSql = xSql & " (SELECT M_物流ｾﾝﾀｰ営業所店舗関連.企業CD "
+		xSql = xSql & "  FROM   M_物流ｾﾝﾀｰ営業所店舗関連 "
+		xSql = xSql & "  WHERE  M_物流ｾﾝﾀｰ営業所店舗関連.仕入先CD = " & Session("wk_ComCD") 
+		xSql = xSql & "  GROUP BY  M_物流ｾﾝﾀｰ営業所店舗関連.企業CD )"	
+	end select
 	xSql = xSql & " ORDER BY M_大分類.企業CD,M_大分類.大分類CD "	 
 	select case cfMkArraySearchData(xSql,agintDaibunruiDataCnt,agstrDaibunruiDataTbl,false)
 	case SQL_NG
