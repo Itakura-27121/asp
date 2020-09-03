@@ -10,7 +10,8 @@
 '*			 	  : 2001/05/01 Ver 002 入力ﾘｾｯﾄの位置変更　by 田中
 '*          　　　: 2007/01/23 Rev 7.1.19 FCザー対応 by 香山
 '*          　　　: 2008/01/10 Rev 8.1.10 SQLServer2005互換性モードでの不具合に対応 by 安倍
-'*			      : Rev 19.5.08 軽減税率対応(s-57)のため処理を追加 by 小川
+'*			      : Rev 19.5.08  軽減税率対応(s-57)のため処理を追加 by 小川
+'*                : Rev 20.9.3   No.152 PHPバージョンアップ（s-1065） POPUP起動対応 by 吉村み
 '************************************************************************
 
 '************************************************************************
@@ -31,6 +32,8 @@
 	Dim aglngKigyoCnt			'企業M検索データ総数
 	Dim agFCKubnFlg				'FC区分フラグ
     Dim agstrSysDate			'システム日付
+    Dim hdnParFlg               'POPUPﾌﾗｸﾞ
+    hdnParFlg = Request("hdnParFlg")
 
 %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
@@ -50,9 +53,9 @@
 history.forward();
 
 //検索画面初期時のコマンド画面、明細画面の変更処理
-function afCommandRedraw()
+function afCommandRedraw(hdnParFlg)
 {
-	parent.fraCommand.location.href="command.asp";
+    parent.fraCommand.location.href="command.asp?hdnParFlg=" + hdnParFlg;
 	parent.fraMeisai.location.href="../null.asp";
 }
 
@@ -347,7 +350,7 @@ Sub asMain()
 %>
 	<center>
 	<% if agstrProcID = "GKF122" then %> 
-	<body onload="document.frmSearch.selHyoujiKensuList.focus();afCommandRedraw();afGetYoubiFrom();afGetYoubiTo();
+	<body onload="document.frmSearch.selHyoujiKensuList.focus();afCommandRedraw(<%=hdnParFlg%>);afGetYoubiFrom();afGetYoubiTo();
 		asSetKensu();
 		<%if agFCKubnFlg = 1 then%>
 			asSetRadio();
@@ -358,7 +361,7 @@ Sub asMain()
         afInnerHTML(frmSearch.selKigyo.selectedIndex);"
 		onunload="asCloseSubwin();">
 	<% elseif aglngTenpoKbn = 3 then %>
-	<body onload="document.frmSearch.selHyoujiKensuList.focus();afCommandRedraw();afGetYoubiFrom();afGetYoubiTo();
+	<body onload="document.frmSearch.selHyoujiKensuList.focus();afCommandRedraw(<%=hdnParFlg%>);afGetYoubiFrom();afGetYoubiTo();
 		asSetKensu();
 		<%if agFCKubnFlg = 1 then%>
 			asSetRadio();
@@ -366,7 +369,7 @@ Sub asMain()
 		csChgSecondListValue(frmSearch.selTenpo, frmSearch.selShiiresaki.selectedIndex, null, false, true, valTenpo, txtTenpo, cntTenpo);"
 		onunload="asCloseSubwin();">
 	<% else %>
-	<body onload="document.frmSearch.selHyoujiKensuList.focus();afCommandRedraw();afGetYoubiFrom();afGetYoubiTo();
+	<body onload="document.frmSearch.selHyoujiKensuList.focus();afCommandRedraw(<%=hdnParFlg%>);afGetYoubiFrom();afGetYoubiTo();
 		asSetKensu();"
 		onunload="asCloseSubwin();">
 	<% end if %>
