@@ -428,9 +428,14 @@ Function afValidate_Exist_UpdateOtherUser(ByVal vSupplierCode _
     xSql = xSql & "        AND WH_物流センター用発注入力.仕入先CD = H_発注F.仕入先CD  "
     xSql = xSql & "        AND WH_物流センター用発注入力.配送ﾊﾟﾀｰﾝCD = H_発注F.配送ﾊﾟﾀｰﾝCD  "
     xSql = xSql & "WHERE "
-    xSql = xSql & "    H_発注F.企業CD IN (SELECT DISTINCT 新企業CD "
-    xSql = xSql & "                         FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
-    xSql = xSql & "                      ) "
+    If apblnIsButsuryuKigyo Then
+        xSql = xSql & "    H_発注F.企業CD IN (SELECT DISTINCT 新企業CD "
+        xSql = xSql & "                         FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+        xSql = xSql & "                      ) "
+    Else
+        xSql = xSql & "    H_発注F.企業CD = ? "
+        Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '企業CD
+    End If
     xSql = xSql & "    AND H_発注F.納品日 BETWEEN ? AND ? "
     xSql = xSql & "    AND H_発注F.更新日付 > ? "
     Call xParameterList.AddVarchar(cfFormatDateYMD(DateAdd("d",1,apdateOrderingAssumedDate)),10)    '発注想定日+1日

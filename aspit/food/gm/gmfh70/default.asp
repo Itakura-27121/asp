@@ -15,10 +15,11 @@
 '*  更新履歴　　　: 2011/04/01 Ver 001 版数を001とする  by 樋野
 '*          　　　: 2011/07/18 Rev 11.7.18 仕入先CDのUpdate処理追加  by 土井
 '*          　　　: Rev 11.8.24 入荷なし商品対応 by oisi
+'*                : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 %>
 <html>
-<!-- Revision 11.8.24 -->
+<!-- Revision 20.8.12 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

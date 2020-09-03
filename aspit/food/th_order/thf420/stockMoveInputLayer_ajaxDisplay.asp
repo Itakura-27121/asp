@@ -195,9 +195,14 @@ Function afGetDataList()
 	    xSql = xSql & "                      ,昞帵柤徧 AS 揦曑柤徧"
 	    xSql = xSql & "                      ,昞帵揦曑嬫暘 AS 揦曑嬫暘"
 	    xSql = xSql & "                  FROM MT_揦曑慖戰昞帵 "
-	    xSql = xSql & "                 WHERE 鄹薜輮閶艭D IN (SELECT DISTINCT 怴婇嬈CD "
-        xSql = xSql & "                                         FROM MNT_暔棳据腊棙梡婇嬈CD愗懼 WITH(NOLOCK) "
-        xSql = xSql & "                                      ) "
+        If apblnIsButsuryuKigyo Then
+            xSql = xSql & "                 WHERE 鄹薜輮閶艭D IN (SELECT DISTINCT 怴婇嬈CD "
+            xSql = xSql & "                                         FROM MNT_暔棳据腊棙梡婇嬈CD愗懼 WITH(NOLOCK) "
+            xSql = xSql & "                                      ) "
+        Else
+            xSql = xSql & "                 WHERE 鄹薜輮閶艭D = ? "
+            Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '婇嬈CD
+        End If
 	    If CStr(xMovingDay) <> "" Then
 		    xSql = xSql & "               AND 昞帵愗懼擔 >= ?"
 		    Call xParameterList.AddVarchar(xMovingDay, 10)		'昞帵愗懼擔乧Varchar(10)
@@ -207,9 +212,14 @@ Function afGetDataList()
 	    xSql = xSql & "        AND WK_揦曑.揦曑CD = [M_暔棳据腊塩嬈強揦曑娭楢].[揦曑CD]"
     End If
     xSql = xSql & "        WHERE "
-    xSql = xSql & "            M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD IN (SELECT DISTINCT 怴婇嬈CD "
+    If apblnIsButsuryuKigyo Then
+        xSql = xSql & "        M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD IN (SELECT DISTINCT 怴婇嬈CD "
         xSql = xSql & "                                              FROM MNT_暔棳据腊棙梡婇嬈CD愗懼 WITH(NOLOCK) "
         xSql = xSql & "                                           ) "
+    Else
+        xSql = xSql & "        M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD = ? "
+        Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '婇嬈CD
+    End If
 	If apblnIsTenpo Then
         '揦曑儘僌僀儞偺応崌
         xSql = xSql & "        AND M_暔棳据腊塩嬈強揦曑娭楢.揦曑CD = ? "

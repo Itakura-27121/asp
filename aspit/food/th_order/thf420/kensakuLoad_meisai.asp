@@ -320,9 +320,14 @@ Function afCheckDepartmentCountNotMultiple()
     xSql = xSql & "    M_部門 WITH (NOLOCK)  "
     xSql = xSql & "WHERE M_部門.終了日付 >= ? "
     Call xParameterList.AddVarchar(apdateOrderingAssumedDate,10)            '発注想定日
-    xSql = xSql & "  AND M_部門.企業CD IN (SELECT DISTINCT 新企業CD "
-    xSql = xSql & "                          FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
-    xSql = xSql & "                       ) "
+    If apblnIsButsuryuKigyo Then
+        xSql = xSql & "  AND M_部門.企業CD IN (SELECT DISTINCT 新企業CD "
+        xSql = xSql & "                          FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+        xSql = xSql & "                       ) "
+    Else
+        xSql = xSql & "  AND M_部門.企業CD = ? "
+        Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '企業CD
+    End If
     If apblnIsTenpo Then
         '店舗ログインの場合
         xSql = xSql & "    AND M_部門.店舗CD = ? "
@@ -743,9 +748,14 @@ Function afGetShokuzaiData()
     xSql = xSql & "    LEFT JOIN M_物流ｾﾝﾀｰ営業所店舗関連 WITH(NOLOCK) "
     xSql = xSql & "        ON M_物流ｾﾝﾀｰ営業所店舗関連.物流ｾﾝﾀｰCD = M_物流ｾﾝﾀｰ取扱商品.物流ｾﾝﾀｰCD  "
     xSql = xSql & "        AND M_物流ｾﾝﾀｰ営業所店舗関連.仕入先CD = M_物流ｾﾝﾀｰ取扱商品.物流ｾﾝﾀｰ仕入先CD  "
-    xSql = xSql & "        AND M_物流ｾﾝﾀｰ営業所店舗関連.企業CD IN (SELECT DISTINCT 新企業CD "
-        xSql = xSql & "                                               FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
-        xSql = xSql & "                                            ) "
+    If apblnIsButsuryuKigyo Then
+        xSql = xSql & "        AND M_物流ｾﾝﾀｰ営業所店舗関連.企業CD IN (SELECT DISTINCT 新企業CD "
+        xSql = xSql & "                                                  FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+        xSql = xSql & "                                               ) "
+    Else
+        xSql = xSql & "        AND M_物流ｾﾝﾀｰ営業所店舗関連.企業CD = ? "
+        Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '企業CD
+    End If
     xSql = xSql & "    LEFT JOIN M_物流ｾﾝﾀｰ WITH(NOLOCK) "
     xSql = xSql & "        ON M_物流ｾﾝﾀｰ.仕入先CD = M_物流ｾﾝﾀｰ取扱商品.物流ｾﾝﾀｰ仕入先CD  "
     xSql = xSql & "        AND M_物流ｾﾝﾀｰ.物流ｾﾝﾀｰCD = M_物流ｾﾝﾀｰ取扱商品.物流ｾﾝﾀｰCD  "
@@ -1106,9 +1116,14 @@ Function afGetDeliveryData()
     xSql = xSql & "        FROM "
     xSql = xSql & "            M_配送基本2014  "
     xSql = xSql & "        WHERE "
-    xSql = xSql & "            企業CD IN (SELECT DISTINCT 新企業CD "
-    xSql = xSql & "                         FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
-    xSql = xSql & "                      ) "
+    If apblnIsButsuryuKigyo Then
+        xSql = xSql & "            企業CD IN (SELECT DISTINCT 新企業CD "
+        xSql = xSql & "                         FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+        xSql = xSql & "                      ) "
+    Else
+        xSql = xSql & "            企業CD = ? "
+        Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '企業CD
+    End If
     xSql = xSql & "            AND 営業所CD = 0  "
     xSql = xSql & "            AND 店舗CD = 0  "
     xSql = xSql & "        UNION  "
@@ -1123,9 +1138,14 @@ Function afGetDeliveryData()
     xSql = xSql & "                AND M_配送基本2014.仕入先CD = M_仕入先営業所設定.仕入先CD  "
     xSql = xSql & "                AND M_配送基本2014.営業所CD = M_仕入先営業所設定.営業所CD  "
     xSql = xSql & "        WHERE "
-    xSql = xSql & "            M_配送基本2014.企業CD IN (SELECT DISTINCT 新企業CD "
-    xSql = xSql & "                                        FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
-    xSql = xSql & "                                     ) "
+    If apblnIsButsuryuKigyo Then
+        xSql = xSql & "            M_配送基本2014.企業CD IN (SELECT DISTINCT 新企業CD "
+        xSql = xSql & "                                        FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+        xSql = xSql & "                                     ) "
+    Else
+        xSql = xSql & "            M_配送基本2014.企業CD = ? "
+        Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '企業CD
+    End If
     xSql = xSql & "            AND M_配送基本2014.店舗CD = 0  "
     xSql = xSql & "        UNION  "
     xSql = xSql & "        SELECT "
@@ -1135,9 +1155,14 @@ Function afGetDeliveryData()
     xSql = xSql & "        FROM "
     xSql = xSql & "            M_配送基本2014  "
     xSql = xSql & "        WHERE "
-    xSql = xSql & "            M_配送基本2014.企業CD IN (SELECT DISTINCT 新企業CD "
-    xSql = xSql & "                                        FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
-    xSql = xSql & "                                     ) "
+    If apblnIsButsuryuKigyo Then
+        xSql = xSql & "            M_配送基本2014.企業CD IN (SELECT DISTINCT 新企業CD "
+        xSql = xSql & "                                        FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+        xSql = xSql & "                                     ) "
+    Else
+        xSql = xSql & "            M_配送基本2014.企業CD = ? "
+        Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '企業CD
+    End If
     xSql = xSql & "            AND M_配送基本2014.営業所CD = 0  "
     xSql = xSql & "            AND EXISTS (  "
     xSql = xSql & "                SELECT "
@@ -1226,9 +1251,14 @@ Function afGetDeliveryData()
     xSql = xSql & "        AND TBL_配送.配送ﾊﾟﾀｰﾝCD = M_仕入先配送ﾊﾟﾀｰﾝ.配送ﾊﾟﾀｰﾝCD "
 
     xSql = xSql & "WHERE "
-    xSql = xSql & "    M_店舗仕入先選択.企業CD IN (SELECT DISTINCT 新企業CD "
-    xSql = xSql & "                                  FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
-    xSql = xSql & "                               ) "
+    If apblnIsButsuryuKigyo Then
+        xSql = xSql & "    M_店舗仕入先選択.企業CD IN (SELECT DISTINCT 新企業CD "
+        xSql = xSql & "                                  FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+        xSql = xSql & "                               ) "
+    Else
+        xSql = xSql & "    M_店舗仕入先選択.企業CD = ? "
+        Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '企業CD
+    End If
     If apblnIsTenpo Then
         '店舗ログインの場合
         xSql = xSql & "    AND M_店舗仕入先選択.店舗CD = ? "
@@ -1784,9 +1814,14 @@ Function afUpdateWork_OrderData()
     xSql = xSql & "        FROM "
     xSql = xSql & "            H_発注F "
     xSql = xSql & "        WHERE "
-    xSql = xSql & "            H_発注F.企業CD IN (SELECT DISTINCT 新企業CD "
-    xSql = xSql & "                                 FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
-    xSql = xSql & "                              ) "
+    If apblnIsButsuryuKigyo Then
+        xSql = xSql & "            H_発注F.企業CD IN (SELECT DISTINCT 新企業CD "
+        xSql = xSql & "                                 FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+        xSql = xSql & "                              ) "
+    Else
+        xSql = xSql & "            H_発注F.企業CD = ? "
+        Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '企業CD
+    End If
     If apblnIsTenpo Then
         xSql = xSql & "            AND H_発注F.店舗CD = ? "
         Call xParameterList.AddNumeric(aplngLogonTenpoCd, 4, 0)         '店舗CD
@@ -1825,9 +1860,14 @@ Function afUpdateWork_OrderData()
     xSql = xSql & "        FROM "
     xSql = xSql & "            M_店休日  "
     xSql = xSql & "        WHERE "
-    xSql = xSql & "            M_店休日.企業CD IN (SELECT DISTINCT 新企業CD "
-    xSql = xSql & "                                  FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
-    xSql = xSql & "                               ) "
+    If apblnIsButsuryuKigyo Then
+        xSql = xSql & "            M_店休日.企業CD IN (SELECT DISTINCT 新企業CD "
+        xSql = xSql & "                                  FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+        xSql = xSql & "                               ) "
+    Else
+        xSql = xSql & "            M_店休日.企業CD = ? "
+        Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '企業CD
+    End If
     If apblnIsTenpo Then
         xSql = xSql & "            AND M_店休日.店舗CD = ? "
         Call xParameterList.AddNumeric(aplngLogonTenpoCd, 4, 0)         '店舗CD
@@ -2728,18 +2768,23 @@ Function afUpdateWork_InventoryData()
         xSql = xSql & "    WH_物流センター用発注入力.SESSIONID = ? "
         xSql = xSql & "    AND WH_物流センター用発注入力.作成日時 = ? "
         xSql = xSql & "    AND WH_物流センター用発注入力.サーバー名 = ? "
-        xSql = xSql & "    AND WH_物流センター用発注入力.企業CD IN (SELECT DISTINCT 新企業CD "
-        xSql = xSql & "                                               FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
-        xSql = xSql & "                                            ) "
+        Call xParameterList.AddVarchar(Session.SessionID, 20)                           'SESSIONID
+        Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)                         '作成日時
+        Call xParameterList.AddVarchar(apServerName, 20)                                'サーバー名
+        If apblnIsButsuryuKigyo Then
+            xSql = xSql & "    AND WH_物流センター用発注入力.企業CD IN (SELECT DISTINCT 新企業CD "
+            xSql = xSql & "                                               FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+            xSql = xSql & "                                            ) "
+        Else
+            xSql = xSql & "    AND WH_物流センター用発注入力.企業CD = ? "
+            Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '企業CD
+        End If
         xSql = xSql & "    AND WH_物流センター用発注入力.店舗CD = ? "
         xSql = xSql & "    AND WH_物流センター用発注入力.部門CD = ? "
         xSql = xSql & "    AND WH_物流センター用発注入力.食材CD = ? "
         xSql = xSql & "    AND WH_物流センター用発注入力.表示区分 = 6 "
         xSql = xSql & ";"
 
-        Call xParameterList.AddVarchar(Session.SessionID, 20)                           'SESSIONID
-        Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)                         '作成日時
-        Call xParameterList.AddVarchar(apServerName, 20)                                'サーバー名
         Call xParameterList.AddNumeric(xDBResult_SearchResult.RecordTbl(0, xIdx), 4, 0) '店舗CD
         Call xParameterList.AddNumeric(xDBResult_SearchResult.RecordTbl(1, xIdx), 4, 0) '部門CD
         Call xParameterList.AddVarchar(xDBResult_SearchResult.RecordTbl(2, xIdx), 13)   '食材CD

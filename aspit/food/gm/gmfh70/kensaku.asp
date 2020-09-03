@@ -14,6 +14,7 @@
 '*  機能概要　　　: 検索画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2011/04/01 Ver 001 版数を001とする  by 樋野
+'*                : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 %>
 <html>
@@ -309,6 +310,8 @@ function asLoadCalender(){
 	Call csSetCookie
 	Call csGetCookie
 
+'物流センター利用企業CD
+Const P_CON_BUTSURYU_KIGYO_CODE = "92005000"
 '変数宣言
 Dim agstrDaibunruiDataTbl()		'大分類名保存配列
 Dim agintDaibunruiDataCnt		'大分類名保存配列・件数
@@ -390,6 +393,7 @@ function afGetButu()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2011/04/01 Ver 001 版数を001とする  by 樋野
+'*            : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 Dim xSql 
 
@@ -408,7 +412,13 @@ Dim xSql
 	xSql = xSql & "          M_物流ｾﾝﾀｰ営業所店舗関連.物流ｾﾝﾀｰCD = M_物流ｾﾝﾀｰ.物流ｾﾝﾀｰCD " 
 	select case Session("wk_ComType")
 	case   "3"	'企業本部ﾛｸﾞｲﾝ  
-		xSql = xSql & " WHERE 企業CD = " & Session("wk_ComCD") 
+        If Session("wk_ComCD") = P_CON_BUTSURYU_KIGYO_CODE Then
+            xSql = xSql & " WHERE 企業CD IN (SELECT DISTINCT 新企業CD "
+            xSql = xSql & "                    FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+            xSql = xSql & "                 ) "
+        Else
+            xSql = xSql & " WHERE 企業CD = " & Session("wk_ComCD") 
+        End If
 	case   "2"	'仕入先ﾛｸﾞｲﾝ
 		if Session("wk_BrcCD") = "0" then	'営業所選択無
 			xSql = xSql & " WHERE M_物流ｾﾝﾀｰ営業所店舗関連.仕入先CD = " & Session("wk_ComCD")
