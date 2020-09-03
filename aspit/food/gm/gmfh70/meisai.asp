@@ -108,7 +108,9 @@ function setChanged() {
 </head>
 
 <%
-
+'•¨—¬ƒZƒ“ƒ^[—˜—pŠé‹ÆCD
+Const P_CON_BUTSURYU_KIGYO_CODE = "92005000"
+'•Ï”éŒ¾
 Dim agvalTblData()		'ŒŸõŒ‹‰Êƒf[ƒ^
 Dim agintRcdNum			'ƒŒƒR[ƒhƒiƒ“ƒo[
 Dim agintRcdCnt			'ŒŸõƒf[ƒ^‘”
@@ -338,10 +340,10 @@ Dim xSql	'SQL
 		xSql = xSql & "         ON M_‘å•ª—Þ.Šé‹ÆCD = M_•¨—¬¾ÝÀ°‰c‹ÆŠ“X•ÜŠÖ˜A.Šé‹ÆCD " 
 	case "2"		'Žd“üæÛ¸Þ²Ý
 		xSql = xSql & " LEFT  JOIN M_‘å•ª—Þ "
-		xSql = xSql & "         ON M_‘å•ª—Þ.Šé‹ÆCD = (SELECT M_•¨—¬¾ÝÀ°‰c‹ÆŠ“X•ÜŠÖ˜A.Šé‹ÆCD "
-		xSql = xSql & "                               FROM   M_•¨—¬¾ÝÀ°‰c‹ÆŠ“X•ÜŠÖ˜A "
-		xSql = xSql & "                               WHERE  M_•¨—¬¾ÝÀ°‰c‹ÆŠ“X•ÜŠÖ˜A.Žd“üæCD = " & Session("wk_ComCD") 
-		xSql = xSql & "                               GROUP BY M_•¨—¬¾ÝÀ°‰c‹ÆŠ“X•ÜŠÖ˜A.Šé‹ÆCD )"
+		xSql = xSql & "         ON M_‘å•ª—Þ.Šé‹ÆCD IN (SELECT DISTINCT M_•¨—¬¾ÝÀ°‰c‹ÆŠ“X•ÜŠÖ˜A.Šé‹ÆCD "
+		xSql = xSql & "                                FROM   M_•¨—¬¾ÝÀ°‰c‹ÆŠ“X•ÜŠÖ˜A "
+		xSql = xSql & "                                WHERE  M_•¨—¬¾ÝÀ°‰c‹ÆŠ“X•ÜŠÖ˜A.Žd“üæCD = " & Session("wk_ComCD") 
+		xSql = xSql & "                                GROUP BY M_•¨—¬¾ÝÀ°‰c‹ÆŠ“X•ÜŠÖ˜A.Šé‹ÆCD )"
 	end select
 	xSql = xSql & " WHERE "
 	xSql = xSql & "     M_•¨—¬¾ÝÀ°‰c‹ÆŠ“X•ÜŠÖ˜A.•¨—¬¾ÝÀ°CD = " & aglngButuCd  & " AND "
@@ -349,7 +351,13 @@ Dim xSql	'SQL
 	  
 	select case Session("wk_ComType")
 	case "3"	'Šé‹Æ–{•”Û¸Þ²Ý
-		xSql = xSql & " AND M_•¨—¬¾ÝÀ°‰c‹ÆŠ“X•ÜŠÖ˜A.Šé‹ÆCD = " & Session("wk_ComCD")   	'‘I‘ð•¨—¬¾ÝÀ°‚É•R•t‚­Šé‹ÆCD	
+		If Session("wk_ComCD") = P_CON_BUTSURYU_KIGYO_CODE Then
+			xSql = xSql & " AND M_•¨—¬¾ÝÀ°‰c‹ÆŠ“X•ÜŠÖ˜A.Šé‹ÆCD IN (SELECT DISTINCT VŠé‹ÆCD "
+			xSql = xSql & "                                           FROM MNT_•¨—¬¾ÝÀ°—˜—pŠé‹ÆCDØ‘Ö "
+			xSql = xSql & "                                        ) "
+		Else
+			xSql = xSql & " AND M_•¨—¬¾ÝÀ°‰c‹ÆŠ“X•ÜŠÖ˜A.Šé‹ÆCD = " & Session("wk_ComCD")   	'‘I‘ð•¨—¬¾ÝÀ°‚É•R•t‚­Šé‹ÆCD	
+		End If
 	case "2"	'Žd“üæÛ¸Þ²Ý
 		xSql = xSql & " AND M_•¨—¬¾ÝÀ°‰c‹ÆŠ“X•ÜŠÖ˜A.Šé‹ÆCD = M_‘å•ª—Þ.Šé‹ÆCD "			 	'‘I‘ð•¨—¬¾ÝÀ°‚É•R•t‚­Šé‹ÆCD	
 	end select

@@ -470,16 +470,7 @@ Dim xSql
 	xSql = xSql & "大分類CD,"
 	xSql = xSql & "大分類名称 "
 	xSql = xSql & " FROM M_大分類 "
-	select case Session("wk_ComType")
-	case   "3"	'企業本部ﾛｸﾞｲﾝ 	
-		xSql = xSql & "WHERE M_大分類.企業CD = " & Session("wk_ComCD") 
-	case   "2"	'仕入先ﾛｸﾞｲﾝ  	
-		xSql = xSql & "WHERE M_大分類.企業CD IN "
-		xSql = xSql & " (SELECT M_物流ｾﾝﾀｰ営業所店舗関連.企業CD "
-		xSql = xSql & "  FROM   M_物流ｾﾝﾀｰ営業所店舗関連 "
-		xSql = xSql & "  WHERE  M_物流ｾﾝﾀｰ営業所店舗関連.仕入先CD = " & Session("wk_ComCD") 
-		xSql = xSql & "  GROUP BY  M_物流ｾﾝﾀｰ営業所店舗関連.企業CD )"		
-	end select
+	xSql = xSql & "WHERE M_大分類.企業CD = " & P_CON_BUTSURYU_KIGYO_CODE
 	xSql = xSql & " ORDER BY M_大分類.企業CD,M_大分類.大分類CD "	 
 	select case cfMkArraySearchData(xSql,agintDaibunruiDataCnt,agstrDaibunruiDataTbl,false)
 	case SQL_NG

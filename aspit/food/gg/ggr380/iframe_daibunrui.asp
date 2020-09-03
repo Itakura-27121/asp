@@ -15,6 +15,9 @@
 </head>
 
 <%
+	'物流センター利用企業CD
+	Const P_CON_BUTSURYU_KIGYO_CODE = "92005000"
+	'変数宣言
 	Dim agintComType			'利用区分
 	Dim aglngKigyoCd			'企業CD/仕入先CD
 	Dim aglngTenpoCd			'店舗CD/営業所CD
@@ -77,15 +80,7 @@ Function afGetDaibunrui()
 	xSql = Empty
 	'大分類ﾏｽﾀからﾃﾞｰﾀ取得
 	xSql = xSql & " SELECT 企業CD,大分類CD,大分類名称 FROM M_大分類 WHERE "
- 	if cint(agintComType)=cint(CON_SIIRE) then
-		'仕入先ログイン時
-		xSql = xSql & " 企業CD IN ( " 
-		xSql = xSql & " SELECT 企業CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 "
-		xSql = xSql & " WHERE 仕入先CD =" & aglngKigyoCd & "GROUP BY 企業CD) "
- 	else
-		'企業ログイン時
-		xSql = xSql & " 企業CD = " & aglngKigyoCd
-	end if
+	xSql = xSql & " 企業CD = " & P_CON_BUTSURYU_KIGYO_CODE
 	xSql = xSql & " ORDER BY 大分類CD "
 	'SQL実行
 	Select Case cfMkArraySearchData(xSql, aplngGinkouShitenCnt, apstrDaibunruiTbl, false)

@@ -472,7 +472,14 @@ function afGetShiiresaki()
  	else
 		'婇嬈儘僌僀儞帪
 		xSql = xSql & " WHERE 婇嬈CD = " & CStr(Session("wk_ComCD"))
-		xSql = xSql & "   AND 巇擖愭CD NOT IN ( SELECT 巇擖愭CD FROM M_暔棳据腊塩嬈強揦曑娭楢 WHERE 婇嬈CD = " & CStr(Session("wk_ComCD")) & ") "
+		If CStr(Session("wk_ComCD")) = P_CON_BUTSURYU_KIGYO_CODE Then
+			xSql = xSql & "   AND 巇擖愭CD NOT IN ( SELECT 巇擖愭CD FROM M_暔棳据腊塩嬈強揦曑娭楢 WHERE 婇嬈CD IN (SELECT DISTINCT 怴婇嬈CD "
+			xSql = xSql & "                                                                                          FROM MNT_暔棳据腊棙梡婇嬈CD愗懼 WITH(NOLOCK) "
+			xSql = xSql & "                                                                                       ) "
+			xSql = xSql & "                       ) "
+		Else
+			xSql = xSql & "   AND 巇擖愭CD NOT IN ( SELECT 巇擖愭CD FROM M_暔棳据腊塩嬈強揦曑娭楢 WHERE 婇嬈CD = " & CStr(Session("wk_ComCD")) & ") "
+		End If
 	end if
 	xSql = xSql & " UNION "
 	xSql = xSql & "SELECT '1' + Right('00000000' + Convert(varchar,彫岥巇擖愭CD),8) AS 巇擖愭CD"
@@ -485,7 +492,14 @@ function afGetShiiresaki()
  	else
 		'婇嬈儘僌僀儞帪
 		xSql = xSql & " WHERE 婇嬈CD = " & CStr(Session("wk_ComCD"))
-		xSql = xSql & "   AND 彫岥巇擖愭CD NOT IN ( SELECT 巇擖愭CD FROM M_暔棳据腊塩嬈強揦曑娭楢 WHERE 婇嬈CD = " & CStr(Session("wk_ComCD")) & ") "
+		If CStr(Session("wk_ComCD")) = P_CON_BUTSURYU_KIGYO_CODE Then
+			xSql = xSql & "   AND 彫岥巇擖愭CD NOT IN ( SELECT 巇擖愭CD FROM M_暔棳据腊塩嬈強揦曑娭楢 WHERE 婇嬈CD IN (SELECT DISTINCT 怴婇嬈CD "
+			xSql = xSql & "                                                                                              FROM MNT_暔棳据腊棙梡婇嬈CD愗懼 WITH(NOLOCK) "
+			xSql = xSql & "                                                                                           ) "
+			xSql = xSql & "                           ) "
+		Else
+			xSql = xSql & "   AND 彫岥巇擖愭CD NOT IN ( SELECT 巇擖愭CD FROM M_暔棳据腊塩嬈強揦曑娭楢 WHERE 婇嬈CD = " & CStr(Session("wk_ComCD")) & ") "
+		End If
 	end if
 	xSql = xSql & " ORDER BY 1 "
 	'SQL幚峴
@@ -551,7 +565,13 @@ function afGetGroup()
 		'婇嬈儘僌僀儞帪
 		xSql = xSql & "	      (SELECT *"
 		xSql = xSql & "	         FROM M_暔棳据腊塩嬈強揦曑娭楢"
-		xSql = xSql & " WHERE M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD = " & CStr(Session("wk_ComCD"))
+		If CStr(Session("wk_ComCD")) = P_CON_BUTSURYU_KIGYO_CODE Then
+			xSql = xSql & " WHERE M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD IN (SELECT DISTINCT 怴婇嬈CD "
+			xSql = xSql & "                                             FROM MNT_暔棳据腊棙梡婇嬈CD愗懼 WITH(NOLOCK) "
+			xSql = xSql & "                                          ) "
+		Else
+			xSql = xSql & " WHERE M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD = " & CStr(Session("wk_ComCD"))
+		End If
 	End If
 	xSql = xSql & "       ) M_暔棳据腊塩嬈強揦曑娭楢 "
 	xSql = xSql & "	   ON ( M_巇暘皋侔踢_暔棳据腊嵼屔.暔棳据腊CD = 0"

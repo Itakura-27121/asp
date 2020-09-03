@@ -17,6 +17,7 @@
 '************************************************************************
 	'仭掕悢愰尵
 	Const P_CON_INTERVAL = 5
+	Const P_CON_BUTSURYU_KIGYO_CODE = "92005000"
 	
 	'仭曄悢愰尵
 	Dim apintTemp
@@ -504,7 +505,13 @@ Function afGetButsuryuCenter()
 	If CStr(Session("wk_ComType")) = CStr(CON_SIIRE) Then
 		xSql = xSql & " WHERE M_暔棳据腊塩嬈強揦曑娭楢.巇擖愭CD = " & CStr(Session("wk_ComCd"))
  	Else
-		xSql = xSql & " WHERE M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD = " & CStr(Session("wk_ComCd"))
+ 		If CStr(Session("wk_ComCD")) = P_CON_BUTSURYU_KIGYO_CODE Then
+ 			xSql = xSql & " WHERE M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD IN (SELECT DISTINCT 怴婇嬈CD "
+ 			xSql = xSql & "                                             FROM MNT_暔棳据腊棙梡婇嬈CD愗懼 WITH(NOLOCK) "
+ 			xSql = xSql & "                                          ) "
+ 		Else
+ 			xSql = xSql & " WHERE M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD = " & CStr(Session("wk_ComCd"))
+ 		End If
 	End If
 	xSql = xSql & " GROUP BY"
 	xSql = xSql & "       M_暔棳据腊.暔棳据腊CD"

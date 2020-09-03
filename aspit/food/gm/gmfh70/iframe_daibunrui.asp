@@ -15,6 +15,9 @@
 </head>
 
 <%
+	'•¨—¬ƒZƒ“ƒ^[—˜—pŠé‹ÆCD
+	Const P_CON_BUTSURYU_KIGYO_CODE = "92005000"
+	'•Ï”éŒ¾
 	Dim aglngKigyoCd			'Šé‹ÆCD/Žd“üæCD
 	Dim aglngTenpoCd			'“X•ÜCD/‰c‹ÆŠCD
 	Dim aglngButuCd				'•¨—¬¾ÝÀ°CD
@@ -74,16 +77,7 @@ Function afGetDaibunrui()
 	xSql = xSql & "‘å•ª—ÞCD,"
 	xSql = xSql & "‘å•ª—Þ–¼Ì "
 	xSql = xSql & " FROM M_‘å•ª—Þ "
-	select case Session("wk_ComType")
-	case   "3"	'Šé‹Æ–{•”Û¸Þ²Ý 	
-		xSql = xSql & "WHERE M_‘å•ª—Þ.Šé‹ÆCD = " & Session("wk_ComCD") 
-	case   "2"	'Žd“üæÛ¸Þ²Ý  	
-		xSql = xSql & "WHERE M_‘å•ª—Þ.Šé‹ÆCD IN "
-		xSql = xSql & " (SELECT M_•¨—¬¾ÝÀ°‰c‹ÆŠ“X•ÜŠÖ˜A.Šé‹ÆCD "
-		xSql = xSql & "  FROM   M_•¨—¬¾ÝÀ°‰c‹ÆŠ“X•ÜŠÖ˜A "
-		xSql = xSql & "  WHERE  M_•¨—¬¾ÝÀ°‰c‹ÆŠ“X•ÜŠÖ˜A.Žd“üæCD = " & Session("wk_ComCD") 
-		xSql = xSql & "  GROUP BY  M_•¨—¬¾ÝÀ°‰c‹ÆŠ“X•ÜŠÖ˜A.Šé‹ÆCD )"		
-	end select		
+	xSql = xSql & "WHERE M_‘å•ª—Þ.Šé‹ÆCD = " & P_CON_BUTSURYU_KIGYO_CODE
 	aplngDaibunruiResult = cfMkArraySearchData(xSql, aplngGinkouShitenCnt, apstrDaibunruiTbl, false)
 	Select Case aplngDaibunruiResult
 	Case SQL_SUCCESS

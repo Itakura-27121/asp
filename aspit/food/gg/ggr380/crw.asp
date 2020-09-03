@@ -25,6 +25,8 @@
 <%
 Response.Buffer = true
 
+'暔棳僙儞僞乕棙梡婇嬈CD
+Const P_CON_BUTSURYU_KIGYO_CODE = "92005000"
 '儗億乕僩梡曄悢
 Dim rptServer
 Dim fName
@@ -592,7 +594,13 @@ Dim xKijunIdx
 	 	'end if
  	else
 		'婇嬈儘僌僀儞帪
-		xSel = xSel & " AND M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD = " & Session("WK_ComCD")
+		If Session("WK_ComCD") = P_CON_BUTSURYU_KIGYO_CODE Then
+			xSel = xSel & " AND M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD IN (SELECT DISTINCT 怴婇嬈CD "
+			xSel = xSel & "                                           FROM MNT_暔棳据腊棙梡婇嬈CD愗懼 WITH(NOLOCK) "
+			xSel = xSel & "                                        ) "
+		Else
+			xSel = xSel & " AND M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD = " & Session("WK_ComCD")
+		End If
 	end if
 	xSel = xSel & "			GROUP BY "
 	xSel = xSel & "				M_暔棳据腊.暔棳据腊CD, "

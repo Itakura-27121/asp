@@ -21,6 +21,8 @@
 <link rel="StyleSheet" type="text/css" href="<% = Master_StyleSheet %>">
 </head>
 <%
+'物流センター利用企業CD
+Const P_CON_BUTSURYU_KIGYO_CODE = "92005000"
 '変数宣言
 Dim agstrDataTbl()		'保存配列
 Dim agintDataCnt		'保存配列・件数
@@ -75,7 +77,7 @@ Sub asMain
 '*  更新履歴　: 2011/04/01 Ver 001 版数を001とする  by 樋野
 '************************************************************************
 	
-	aglngKigyoCd        = Session("wk_ComCD")
+	aglngKigyoCd		= Session("wk_ComCD")
 	agstrUserId         = Session("LogonID")
 	agstrSysDate        = Request("hidSysDate")			'作成日付
 	agstrSessionID	    = Session.SessionID				'セッションID
@@ -162,7 +164,13 @@ function afGetButu()
 		xSql = xSql & "          M_物流ｾﾝﾀｰ営業所店舗関連.物流ｾﾝﾀｰCD = M_物流ｾﾝﾀｰ.物流ｾﾝﾀｰCD " 
 		select case Session("wk_ComType")
 		case   "3"	'企業本部ﾛｸﾞｲﾝ  
-			xSql = xSql & "WHERE 企業CD = " & Session("wk_ComCD") 
+			If Session("wk_ComCD") = P_CON_BUTSURYU_KIGYO_CODE Then
+				xSql = xSql & "WHERE 企業CD IN (SELECT DISTINCT 新企業CD "
+				xSql = xSql & "                   FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+				xSql = xSql & "                ) "
+			Else
+				xSql = xSql & "WHERE 企業CD = " & Session("wk_ComCD") 
+			End If
 '		case   "2"	'仕入先ﾛｸﾞｲﾝ
 '			if Session("wk_BrcCD") = "0" then	'営業所選択無
 '				xSql = xSql & "WHERE 仕入先CD = " & Session("wk_ComCD")

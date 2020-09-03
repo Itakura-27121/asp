@@ -28,6 +28,8 @@
 </SCRIPT>
 </head>
 <%
+	'暔棳僙儞僞乕棙梡婇嬈CD
+	Const P_CON_BUTSURYU_KIGYO_CODE = "92005000"
 	'曄悢愰尵
 	Dim apstrTenpoTbl()			'揦曑奿擺攝楍
 	Dim aplngTenpoCnt			'巇擖愭僨乕僞悢
@@ -142,13 +144,20 @@ Dim xWhere
 	xSQL = xSQL & " LEFT JOIN M_暔棳据腊 "
 	xSQL = xSQL & "        ON M_暔棳据腊塩嬈強揦曑娭楢.巇擖愭CD = M_暔棳据腊.巇擖愭CD AND "
 	xSQL = xSQL & "	          M_暔棳据腊塩嬈強揦曑娭楢.暔棳据腊CD = M_暔棳据腊.暔棳据腊CD "
-	xSQL = xSQL & " WHERE M_揦曑.婇嬈CD = " & Session("wk_ComCD") & ") AS TBL "
+	If Session("wk_ComCD") = P_CON_BUTSURYU_KIGYO_CODE Then
+		xSQL =- xSQL & " WHERE M_揦曑.婇嬈CD IN (SELECT DISTINCT 怴婇嬈CD "
+		xSQL =- xSQL & "                           FROM MNT_暔棳据腊棙梡婇嬈CD愗懼 WITH(NOLOCK) "
+		xSQL =- xSQL & "                        ) "
+	Else
+		xSQL =- xSQL & " WHERE M_揦曑.婇嬈CD = " & Session("wk_ComCD")
+	End If
+	xSQL =- xSQL & " ) AS TBL "
 	xSQL = xSQL & " WHERE  ( " 
 	xSQL = xSQL & "	      TBL.揦曑CD NOT IN (SELECT 揦曑CD FROM M_揦曑巇擖愭慖戰"
-	xSQL = xSQL & "                             WHERE  婇嬈CD   = " & Session("wk_ComCD") & "  AND"
+	xSQL = xSQL & "                             WHERE  婇嬈CD   = TBL.婇嬈CD AND"
 	xSQL = xSQL & "                                    巇擖愭CD = " & aplngShireCd        & ") AND"
 	xSQL = xSQL & "       TBL.揦曑CD NOT IN (SELECT 揦曑CD FROM M_暔棳据腊塩嬈強揦曑娭楢 "
-	xSQL = xSQL & "                             WHERE  婇嬈CD     = " & Session("wk_ComCD") & " AND"
+	xSQL = xSQL & "                             WHERE  婇嬈CD     = TBL.婇嬈CD AND"
     xSQL = xSQL & "                                    巇擖愭CD   = " & aplngShireCd        & ") ) OR "
     xSQL = xSQL & " (TBL.巇擖愭CD IS NOT NULL AND " 
     xSQL = xSQL & "  TBL.僠僃僢僋棑 <> 'NOCHECK') "
@@ -398,7 +407,13 @@ Dim xTenpo
 	xSQL = xSQL & " WHERE 暔棳据腊CD = '" & aplngButuCd  & "' AND "
 	xSQL = xSQL & "       巇擖愭CD   = '" & aplngShireCd & "' AND "
 	xSQL = xSQL & "       塩嬈強CD   = '" & aplngEigyoCd & "' AND "
-	xSQL = xSQL & "       婇嬈CD     = '" & Session("wk_ComCD") & "'"
+	If Session("wk_ComCD") = P_CON_BUTSURYU_KIGYO_CODE Then
+		xSQL = xSQL & "       婇嬈CD IN (SELECT DISTINCT 怴婇嬈CD "
+		xSQL = xSQL & "                    FROM MNT_暔棳据腊棙梡婇嬈CD愗懼 WITH(NOLOCK) "
+		xSQL = xSQL & "                 ) "
+	Else
+		xSQL = xSQL & "       婇嬈CD = '" & Session("wk_ComCD") & "'"
+	End If
 	objConn.execute xSQL
 	If ERR.NUMBER = 0 Then
 		'醋佰皋
@@ -416,6 +431,7 @@ Dim xTenpo
 	'M_暔棳据腊塩嬈強揦曑娭楢偵僨乕僞搊榐
 	for xIdx=0 to Ubound(apstrChkNm)
 		xNumber = trim(apstrChkNm(xIdx))
+		xKigyo = Request("hidSKigyo" & xNumber)
 		xTenpo = Request("hidSTenpo" & xNumber)
 		'搊榐
 		xSQL = "INSERT INTO M_暔棳据腊塩嬈強揦曑娭楢 ("
@@ -431,7 +447,7 @@ Dim xTenpo
 		xSQL = xSQL & aplngButuCd & "',"				'暔棳据腊CD
 		xSQL = xSQL & aplngShireCd & ","				'巇擖愭CD
 		xSQL = xSQL & aplngEigyoCd & ","				'塩嬈強CD
-		xSQL = xSQL & Session("wk_ComCD") & ","			'婇嬈ID
+		xSQL = xSQL & xKigyo & ","			'婇嬈ID
 		xSQL = xSQL & xTenpo & ",'"						'揦曑CD
 		xSQL = xSQL & Session("LogonID") & "','"		'峏怴儐乕僓ID
 		xSQL = xSQL & cfSetDatetime & "')"				'峏怴擔晅
