@@ -10,9 +10,6 @@
 </head>
 
 <%
-	'物流センター利用企業CD
-	Const P_CON_BUTSURYU_KIGYO_CODE = "92005000"
-	'変数宣言
 	Dim xDaibunruiTblData()	'大分類情報格納配列
 	Dim xDaibunriCnt		'大分類情報取得件数
 
@@ -105,14 +102,21 @@ SUB asGetDaibunrui()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/02/17 Ver 001 版数を001とする  by Yama。
-'*            : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 Dim xSql
 
 	'SQL文
 	xSql = Empty
 	xSql = xSql & " SELECT 大分類CD,大分類名称 FROM M_大分類 WHERE "
-	xSql = xSql & " 企業CD = " & P_CON_BUTSURYU_KIGYO_CODE
+	'企業ログイン時
+ 	if CStr(Session("wk_ComType"))=CStr(CON_HONBU) then
+		xSql = xSql & " 企業CD = " & Session("wk_ComCd")
+	'仕入先ログイン時
+ 	elseif CStr(Session("wk_ComType"))=CStr(CON_SIIRE) then
+		xSql = xSql & " 企業CD = ( " 
+		xSql = xSql & " SELECT 企業CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 "
+		xSql = xSql & " WHERE 仕入先CD = " & Session("wk_ComCd") & " GROUP BY 企業CD) "
+	end if
 	xSql = xSql & " ORDER BY 大分類CD "
 	
 	'検索データの取得
