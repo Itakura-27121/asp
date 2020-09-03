@@ -13,6 +13,7 @@
 '*  機能概要　　　: 初期画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2011/03/23 Ver 001 版数を001とする  by 樋野
+'*                : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 
 	SESSION("PROCID") = "GMFH60"
@@ -31,7 +32,7 @@ Sub asMain()
 	Call csCheckUseFunction(SESSION("PROCID"))
 	
 	%>
-<!-- Revision 11.3.23 -->	
+<!-- Revision 20.8.12 -->	
 <html>
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
