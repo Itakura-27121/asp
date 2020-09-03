@@ -455,6 +455,7 @@ function afGetShiiresaki()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2011/04/07 Rev 11.4.7 新規作成  by oisi
+'*            : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 	Dim xSql
 
@@ -472,7 +473,14 @@ function afGetShiiresaki()
  	else
 		'企業ログイン時
 		xSql = xSql & " WHERE 企業CD = " & CStr(Session("wk_ComCD"))
-		xSql = xSql & "   AND 仕入先CD NOT IN ( SELECT 仕入先CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 企業CD = " & CStr(Session("wk_ComCD")) & ") "
+		If CStr(Session("wk_ComCD")) = P_CON_BUTSURYU_KIGYO_CODE Then
+			xSql = xSql & "   AND 仕入先CD NOT IN ( SELECT 仕入先CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 企業CD IN (SELECT DISTINCT 新企業CD "
+			xSql = xSql & "                                                                                          FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+			xSql = xSql & "                                                                                       ) "
+			xSql = xSql & "                       ) "
+		Else
+			xSql = xSql & "   AND 仕入先CD NOT IN ( SELECT 仕入先CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 企業CD = " & CStr(Session("wk_ComCD")) & ") "
+		End If
 	end if
 	xSql = xSql & " UNION "
 	xSql = xSql & "SELECT '1' + Right('00000000' + Convert(varchar,小口仕入先CD),8) AS 仕入先CD"
@@ -485,7 +493,14 @@ function afGetShiiresaki()
  	else
 		'企業ログイン時
 		xSql = xSql & " WHERE 企業CD = " & CStr(Session("wk_ComCD"))
-		xSql = xSql & "   AND 小口仕入先CD NOT IN ( SELECT 仕入先CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 企業CD = " & CStr(Session("wk_ComCD")) & ") "
+		If CStr(Session("wk_ComCD")) = P_CON_BUTSURYU_KIGYO_CODE Then
+			xSql = xSql & "   AND 小口仕入先CD NOT IN ( SELECT 仕入先CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 企業CD IN (SELECT DISTINCT 新企業CD "
+			xSql = xSql & "                                                                                              FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+			xSql = xSql & "                                                                                           ) "
+			xSql = xSql & "                           ) "
+		Else
+			xSql = xSql & "   AND 小口仕入先CD NOT IN ( SELECT 仕入先CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 企業CD = " & CStr(Session("wk_ComCD")) & ") "
+		End If
 	end if
 	xSql = xSql & " ORDER BY 1 "
 	'SQL実行
@@ -516,6 +531,7 @@ function afGetGroup()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2011/06/30 Rev 11.6.30 新規作成  by oisi
+'*            : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 	Dim xSql
 
@@ -551,7 +567,13 @@ function afGetGroup()
 		'企業ログイン時
 		xSql = xSql & "	      (SELECT *"
 		xSql = xSql & "	         FROM M_物流ｾﾝﾀｰ営業所店舗関連"
-		xSql = xSql & " WHERE M_物流ｾﾝﾀｰ営業所店舗関連.企業CD = " & CStr(Session("wk_ComCD"))
+		If CStr(Session("wk_ComCD")) = P_CON_BUTSURYU_KIGYO_CODE Then
+			xSql = xSql & " WHERE M_物流ｾﾝﾀｰ営業所店舗関連.企業CD IN (SELECT DISTINCT 新企業CD "
+			xSql = xSql & "                                             FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+			xSql = xSql & "                                          ) "
+		Else
+			xSql = xSql & " WHERE M_物流ｾﾝﾀｰ営業所店舗関連.企業CD = " & CStr(Session("wk_ComCD"))
+		End If
 	End If
 	xSql = xSql & "       ) M_物流ｾﾝﾀｰ営業所店舗関連 "
 	xSql = xSql & "	   ON ( M_仕分ｸﾞﾙｰﾌﾟ_物流ｾﾝﾀｰ在庫.物流ｾﾝﾀｰCD = 0"

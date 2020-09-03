@@ -12,6 +12,7 @@
 '*              :               - 未来日の伝なし出荷数が考慮できていない不具合対応（理論在庫洗い替え処理のタイミングを変更）
 '*              :               - 入荷予定数を理論在庫数に加味する改修の不備対応
 '*              : Rev 16.7.13  No.16_029 検品後の入庫予定数反映制御（#587） 理論在庫の算出方法修正 by 吉村
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 %>
 <%
@@ -25,6 +26,8 @@
 <%
 Response.Buffer = true
 
+'物流センター利用企業CD
+Const P_CON_BUTSURYU_KIGYO_CODE = "92005000"
 'レポート用変数
 Dim rptServer
 Dim fName
@@ -383,7 +386,8 @@ function afMkWkRironZaiko(pHyojiCd)
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2011/04/07 Rev 11.4.7 新規作成  by oisi
-'*  更新履歴　: Rev 15.12.4 発注勧告数の絞込み条件を削除（不具合対応）  by 高木
+'*          　: Rev 15.12.4 発注勧告数の絞込み条件を削除（不具合対応）  by 高木
+'*            : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 Dim xSql
 Dim xSel
@@ -592,7 +596,13 @@ Dim xKijunIdx
 	 	'end if
  	else
 		'企業ログイン時
-		xSel = xSel & " AND M_物流ｾﾝﾀｰ営業所店舗関連.企業CD = " & Session("WK_ComCD")
+		If Session("WK_ComCD") = P_CON_BUTSURYU_KIGYO_CODE Then
+			xSel = xSel & " AND M_物流ｾﾝﾀｰ営業所店舗関連.企業CD IN (SELECT DISTINCT 新企業CD "
+			xSel = xSel & "                                           FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+			xSel = xSel & "                                        ) "
+		Else
+			xSel = xSel & " AND M_物流ｾﾝﾀｰ営業所店舗関連.企業CD = " & Session("WK_ComCD")
+		End If
 	end if
 	xSel = xSel & "			GROUP BY "
 	xSel = xSel & "				M_物流ｾﾝﾀｰ.物流ｾﾝﾀｰCD, "

@@ -15,6 +15,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: 2011/04/01 Ver 001 版数を001とする  by 樋野
 '*          　　　: 2011/07/18 Rev 11.7.18 仕入先CDのUpdate処理追加  by 土井
+'*                : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 %>
 <html>
@@ -108,7 +109,9 @@ function setChanged() {
 </head>
 
 <%
-
+'物流センター利用企業CD
+Const P_CON_BUTSURYU_KIGYO_CODE = "92005000"
+'変数宣言
 Dim agvalTblData()		'検索結果データ
 Dim agintRcdNum			'レコードナンバー
 Dim agintRcdCnt			'検索データ総数
@@ -276,6 +279,7 @@ function afCreateWkData()
 '*  戻り値　　: 
 '*  備考　　　:
 '*  更新履歴　: 2011/04/01 Ver 001 版数を001とする  by 樋野
+'*            : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 Dim xSql	'SQL	
 
@@ -326,30 +330,36 @@ Dim xSql	'SQL
 	xSql = xSql & "     LEFT  JOIN M_物流ｾﾝﾀｰ取扱商品 "
 	xSql = xSql & "             ON M_物流ｾﾝﾀｰ営業所店舗関連.物流ｾﾝﾀｰCD = M_物流ｾﾝﾀｰ取扱商品.物流ｾﾝﾀｰCD       AND "
 	xSql = xSql & "                M_物流ｾﾝﾀｰ営業所店舗関連.仕入先CD   = M_物流ｾﾝﾀｰ取扱商品.物流ｾﾝﾀｰ仕入先CD AND "
-	xSql = xSql & "                M_物流ｾﾝﾀｰ営業所店舗関連.企業CD     = M_物流ｾﾝﾀｰ取扱商品.企業CD           AND "
-	xSql = xSql & "                M_業者企業食材.企業食材CD           = M_物流ｾﾝﾀｰ取扱商品.企業食材CD "
+	xSql = xSql & "                M_業者企業食材.企業食材CD           = M_物流ｾﾝﾀｰ取扱商品.企業食材CD       AND "
+	select case Session("wk_ComType")
+	case "3"	'企業本部ﾛｸﾞｲﾝ
+		xSql = xSql & "                M_物流ｾﾝﾀｰ取扱商品.企業CD       = " & Session("wk_ComCD")
+	case "2"	'仕入先ﾛｸﾞｲﾝ
+		xSql = xSql & "                M_物流ｾﾝﾀｰ取扱商品.企業CD       IN (SELECT M_物流ｾﾝﾀｰ営業所店舗関連.企業CD "
+		xSql = xSql & "                                                      FROM   M_物流ｾﾝﾀｰ営業所店舗関連 "
+		xSql = xSql & "                                                     WHERE  M_物流ｾﾝﾀｰ営業所店舗関連.仕入先CD = " & Session("wk_ComCD") 
+		xSql = xSql & "                                                     GROUP BY  M_物流ｾﾝﾀｰ営業所店舗関連.企業CD "
+		xSql = xSql & "                                                   ) "
+	end select
 	xSql = xSql & "     LEFT  JOIN M_単位 "
 	xSql = xSql & "             ON M_単位.単位CD = M_業者企業食材.単価単位 "
 	xSql = xSql & "     LEFT  JOIN M_物流ｾﾝﾀｰ "
 	xSql = xSql & "             ON M_物流ｾﾝﾀｰ.物流ｾﾝﾀｰCD = M_物流ｾﾝﾀｰ営業所店舗関連.物流ｾﾝﾀｰCD "
-	select case Session("wk_ComType")
-	case "3"		'企業本部ﾛｸﾞｲﾝ
-		xSql = xSql & " LEFT  JOIN M_大分類 "
-		xSql = xSql & "         ON M_大分類.企業CD = M_物流ｾﾝﾀｰ営業所店舗関連.企業CD " 
-	case "2"		'仕入先ﾛｸﾞｲﾝ
-		xSql = xSql & " LEFT  JOIN M_大分類 "
-		xSql = xSql & "         ON M_大分類.企業CD = (SELECT M_物流ｾﾝﾀｰ営業所店舗関連.企業CD "
-		xSql = xSql & "                               FROM   M_物流ｾﾝﾀｰ営業所店舗関連 "
-		xSql = xSql & "                               WHERE  M_物流ｾﾝﾀｰ営業所店舗関連.仕入先CD = " & Session("wk_ComCD") 
-		xSql = xSql & "                               GROUP BY M_物流ｾﾝﾀｰ営業所店舗関連.企業CD )"
-	end select
+	xSql = xSql & "     LEFT  JOIN M_大分類 "
+	xSql = xSql & "             ON M_大分類.企業CD = M_物流ｾﾝﾀｰ営業所店舗関連.企業CD " 
 	xSql = xSql & " WHERE "
 	xSql = xSql & "     M_物流ｾﾝﾀｰ営業所店舗関連.物流ｾﾝﾀｰCD = " & aglngButuCd  & " AND "
 	xSql = xSql & "     M_物流ｾﾝﾀｰ営業所店舗関連.仕入先CD   = " & aglngShireCd				'選択物流ｾﾝﾀｰに紐付く仕入先CD
 	  
 	select case Session("wk_ComType")
 	case "3"	'企業本部ﾛｸﾞｲﾝ
-		xSql = xSql & " AND M_物流ｾﾝﾀｰ営業所店舗関連.企業CD = " & Session("wk_ComCD")   	'選択物流ｾﾝﾀｰに紐付く企業CD	
+		If Session("wk_ComCD") = P_CON_BUTSURYU_KIGYO_CODE Then
+			xSql = xSql & " AND M_物流ｾﾝﾀｰ営業所店舗関連.企業CD IN (SELECT DISTINCT 新企業CD "
+			xSql = xSql & "                                           FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 "
+			xSql = xSql & "                                        ) "
+		Else
+			xSql = xSql & " AND M_物流ｾﾝﾀｰ営業所店舗関連.企業CD = " & Session("wk_ComCD")   	'選択物流ｾﾝﾀｰに紐付く企業CD	
+		End If
 	case "2"	'仕入先ﾛｸﾞｲﾝ
 		xSql = xSql & " AND M_物流ｾﾝﾀｰ営業所店舗関連.企業CD = M_大分類.企業CD "			 	'選択物流ｾﾝﾀｰに紐付く企業CD	
 	end select

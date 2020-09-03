@@ -7,6 +7,7 @@
 '*  機能概要　　　: 明細画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2011/03/23 Ver 001 版数を001とする  by 樋野
+'*                : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 %>
 <%
@@ -28,6 +29,8 @@
 </SCRIPT>
 </head>
 <%
+	'物流センター利用企業CD
+	Const P_CON_BUTSURYU_KIGYO_CODE = "92005000"
 	'変数宣言
 	Dim apstrTenpoTbl()			'店舗格納配列
 	Dim aplngTenpoCnt			'仕入先データ数
@@ -103,6 +106,7 @@ Sub asMeisaiHTML()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2011/03/23 Ver 001 版数を001とする  by 樋野
+'*            : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 Dim xWhere
 	'表示ページ情報(aplngRecNumページから表示)
@@ -142,13 +146,20 @@ Dim xWhere
 	xSQL = xSQL & " LEFT JOIN M_物流ｾﾝﾀｰ "
 	xSQL = xSQL & "        ON M_物流ｾﾝﾀｰ営業所店舗関連.仕入先CD = M_物流ｾﾝﾀｰ.仕入先CD AND "
 	xSQL = xSQL & "	          M_物流ｾﾝﾀｰ営業所店舗関連.物流ｾﾝﾀｰCD = M_物流ｾﾝﾀｰ.物流ｾﾝﾀｰCD "
-	xSQL = xSQL & " WHERE M_店舗.企業CD = " & Session("wk_ComCD") & ") AS TBL "
+	If Session("wk_ComCD") = P_CON_BUTSURYU_KIGYO_CODE Then
+		xSQL =- xSQL & " WHERE M_店舗.企業CD IN (SELECT DISTINCT 新企業CD "
+		xSQL =- xSQL & "                           FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+		xSQL =- xSQL & "                        ) "
+	Else
+		xSQL =- xSQL & " WHERE M_店舗.企業CD = " & Session("wk_ComCD")
+	End If
+	xSQL =- xSQL & " ) AS TBL "
 	xSQL = xSQL & " WHERE  ( " 
 	xSQL = xSQL & "	      TBL.店舗CD NOT IN (SELECT 店舗CD FROM M_店舗仕入先選択"
-	xSQL = xSQL & "                             WHERE  企業CD   = " & Session("wk_ComCD") & "  AND"
+	xSQL = xSQL & "                             WHERE  企業CD   = TBL.企業CD AND"
 	xSQL = xSQL & "                                    仕入先CD = " & aplngShireCd        & ") AND"
 	xSQL = xSQL & "       TBL.店舗CD NOT IN (SELECT 店舗CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 "
-	xSQL = xSQL & "                             WHERE  企業CD     = " & Session("wk_ComCD") & " AND"
+	xSQL = xSQL & "                             WHERE  企業CD     = TBL.企業CD AND"
     xSQL = xSQL & "                                    仕入先CD   = " & aplngShireCd        & ") ) OR "
     xSQL = xSQL & " (TBL.仕入先CD IS NOT NULL AND " 
     xSQL = xSQL & "  TBL.チェック欄 <> 'NOCHECK') "
@@ -369,6 +380,7 @@ function asKoushin()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2011/03/23 Ver 001 版数を001とする  by 樋野
+'*            : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 dim apstrTemp
 dim apstrChkNm
@@ -398,7 +410,13 @@ Dim xTenpo
 	xSQL = xSQL & " WHERE 物流ｾﾝﾀｰCD = '" & aplngButuCd  & "' AND "
 	xSQL = xSQL & "       仕入先CD   = '" & aplngShireCd & "' AND "
 	xSQL = xSQL & "       営業所CD   = '" & aplngEigyoCd & "' AND "
-	xSQL = xSQL & "       企業CD     = '" & Session("wk_ComCD") & "'"
+	If Session("wk_ComCD") = P_CON_BUTSURYU_KIGYO_CODE Then
+		xSQL = xSQL & "       企業CD IN (SELECT DISTINCT 新企業CD "
+		xSQL = xSQL & "                    FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+		xSQL = xSQL & "                 ) "
+	Else
+		xSQL = xSQL & "       企業CD = '" & Session("wk_ComCD") & "'"
+	End If
 	objConn.execute xSQL
 	If ERR.NUMBER = 0 Then
 		'ｴﾗｰﾛｸﾞ
@@ -416,6 +434,7 @@ Dim xTenpo
 	'M_物流ｾﾝﾀｰ営業所店舗関連にデータ登録
 	for xIdx=0 to Ubound(apstrChkNm)
 		xNumber = trim(apstrChkNm(xIdx))
+		xKigyo = Request("hidSKigyo" & xNumber)
 		xTenpo = Request("hidSTenpo" & xNumber)
 		'登録
 		xSQL = "INSERT INTO M_物流ｾﾝﾀｰ営業所店舗関連 ("
@@ -431,7 +450,7 @@ Dim xTenpo
 		xSQL = xSQL & aplngButuCd & "',"				'物流ｾﾝﾀｰCD
 		xSQL = xSQL & aplngShireCd & ","				'仕入先CD
 		xSQL = xSQL & aplngEigyoCd & ","				'営業所CD
-		xSQL = xSQL & Session("wk_ComCD") & ","			'企業ID
+		xSQL = xSQL & xKigyo & ","			'企業ID
 		xSQL = xSQL & xTenpo & ",'"						'店舗CD
 		xSQL = xSQL & Session("LogonID") & "','"		'更新ユーザID
 		xSQL = xSQL & cfSetDatetime & "')"				'更新日付

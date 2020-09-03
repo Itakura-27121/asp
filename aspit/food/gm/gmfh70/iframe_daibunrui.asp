@@ -82,7 +82,7 @@ Function afGetDaibunrui()
 		xSql = xSql & " (SELECT M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD "
 		xSql = xSql & "  FROM   M_暔棳据腊塩嬈強揦曑娭楢 "
 		xSql = xSql & "  WHERE  M_暔棳据腊塩嬈強揦曑娭楢.巇擖愭CD = " & Session("wk_ComCD") 
-		xSql = xSql & "  GROUP BY  M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD )"		
+		xSql = xSql & "  GROUP BY  M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD )"			
 	end select		
 	aplngDaibunruiResult = cfMkArraySearchData(xSql, aplngGinkouShitenCnt, apstrDaibunruiTbl, false)
 	Select Case aplngDaibunruiResult

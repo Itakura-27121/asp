@@ -24,6 +24,7 @@ Dim iWhichRpt
 '*  備考		:
 '*  更新履歴	: Rev 11.3.31 新規作成  by 宮本
 '*          　  : Rev 16.2.22 ﾘｰﾄﾞﾀｲﾑ変更時の更新にてﾘｰﾄﾞﾀｲﾑ違いのデータが存在するとエラーになる不具合対応（ﾘｰﾄﾞﾀｲﾑをｷｰ項目に追加） by 高木
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 %>
 
@@ -80,6 +81,8 @@ function CommandRedrawNone()
 </head>
 
 <%
+	'物流センター利用企業CD
+	Const P_CON_BUTSURYU_KIGYO_CODE = "92005000"
 	'■変数宣言
 	Dim apintError			'ｴﾗｰ処理ｺｰﾄﾞ
 	Dim agstrWKTblData()	'WKデータ
@@ -368,7 +371,8 @@ Function afWkZaikoData()
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
-'*  更新履歴　　  : 2011/03/31 Rev 11.3.31 新規作成  by 宮本
+'*  更新履歴  : 2011/03/31 Rev 11.3.31 新規作成  by 宮本
+'*            : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 	Dim xSql			'SQL文字列
 	        
@@ -536,7 +540,14 @@ On Error Resume Next
 		xSql = xSql & "   AND M_物流ｾﾝﾀｰ取扱商品.企業CD IN(SELECT DISTINCT 企業CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 仕入先CD =" & aglngKigyoCd & ")"
 	ELSE
 		'企業ログイン時
-		xSql = xSql & "   AND M_物流ｾﾝﾀｰ取扱商品.物流ｾﾝﾀｰ仕入先CD IN (SELECT DISTINCT 仕入先CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 企業CD =" & aglngKigyoCd & ")"
+		If aglngKigyoCd = P_CON_BUTSURYU_KIGYO_CODE Then
+			xSql = xSql & "   AND M_物流ｾﾝﾀｰ取扱商品.物流ｾﾝﾀｰ仕入先CD IN (SELECT DISTINCT 仕入先CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 企業CD IN (SELECT DISTINCT 新企業CD "
+			xSql = xSql & "                                                                                                                         FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+			xSql = xSql & "                                                                                                                      ) "
+			xSql = xSql & "                                              ) "
+		Else
+			xSql = xSql & "   AND M_物流ｾﾝﾀｰ取扱商品.物流ｾﾝﾀｰ仕入先CD IN (SELECT DISTINCT 仕入先CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 企業CD =" & aglngKigyoCd & ")"
+		End If
 		xSql = xSql & "   AND M_物流ｾﾝﾀｰ取扱商品.企業CD =" & aglngKigyoCd
 	End If
 	If (agstrFoodCdFrom <> "") Then
@@ -1590,6 +1601,7 @@ Function afWkSVFZaikoData()
 '*  戻り値　　: True:成功 False:失敗
 '*  備考　　　:
 '*  更新履歴　: Rev 11.3.31 新規作成  by 宮本
+'*            : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 	Dim xSql			'SQL文字列
 	        
@@ -1715,7 +1727,14 @@ On Error Resume Next
 		xSql = xSql & "           AND G_物流ｾﾝﾀｰ在庫入力F.企業CD IN(SELECT DISTINCT 企業CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 仕入先CD =" & aglngKigyoCd & ") "
 	Else
 		'企業ログイン時
-		xSql = xSql & "         WHERE G_物流ｾﾝﾀｰ在庫入力F.物流ｾﾝﾀｰ仕入先CD IN(SELECT DISTINCT 仕入先CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 企業CD =" & aglngKigyoCd & ")"
+		If aglngKigyoCd = P_CON_BUTSURYU_KIGYO_CODE Then
+			xSql = xSql & "         WHERE G_物流ｾﾝﾀｰ在庫入力F.物流ｾﾝﾀｰ仕入先CD IN(SELECT DISTINCT 仕入先CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 企業CD IN (SELECT DISTINCT 新企業CD "
+			xSql = xSql & "                                                                                                                                 FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+			xSql = xSql & "                                                                                                                              ) "
+			xSql = xSql & "                                                      ) "
+		Else
+			xSql = xSql & "         WHERE G_物流ｾﾝﾀｰ在庫入力F.物流ｾﾝﾀｰ仕入先CD IN(SELECT DISTINCT 仕入先CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 企業CD =" & aglngKigyoCd & ")"
+		End If
 		xSql = xSql & "           AND G_物流ｾﾝﾀｰ在庫入力F.企業CD =" & aglngKigyoCd
 	End If	
 	xSql = xSql & "           AND G_物流ｾﾝﾀｰ在庫入力F.入力区分 = '4'"
@@ -1740,7 +1759,14 @@ On Error Resume Next
 		xSql = xSql & "           AND G_物流ｾﾝﾀｰ在庫入力F.企業CD IN(SELECT DISTINCT 企業CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 仕入先CD =" & aglngKigyoCd & ") "
 	Else
 		'企業ログイン時
-		xSql = xSql & "         WHERE G_物流ｾﾝﾀｰ在庫入力F.物流ｾﾝﾀｰ仕入先CD IN(SELECT DISTINCT 仕入先CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 企業CD =" & aglngKigyoCd & ")"
+		If aglngKigyoCd = P_CON_BUTSURYU_KIGYO_CODE Then
+			xSql = xSql & "         WHERE G_物流ｾﾝﾀｰ在庫入力F.物流ｾﾝﾀｰ仕入先CD IN(SELECT DISTINCT 仕入先CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 企業CD IN (SELECT DISTINCT 新企業CD "
+			xSql = xSql & "                                                                                                                                 FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+			xSql = xSql & "                                                                                                                              ) "
+			xSql = xSql & "                                                      ) "
+		Else
+			xSql = xSql & "         WHERE G_物流ｾﾝﾀｰ在庫入力F.物流ｾﾝﾀｰ仕入先CD IN(SELECT DISTINCT 仕入先CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 企業CD =" & aglngKigyoCd & ")"
+		End If
 		xSql = xSql & "           AND G_物流ｾﾝﾀｰ在庫入力F.企業CD =" & aglngKigyoCd
 	End If
 	xSql = xSql & "           AND G_物流ｾﾝﾀｰ在庫入力F.入力区分 = '4'"
@@ -1782,7 +1808,14 @@ On Error Resume Next
 		End If
 	Else
 		'企業ログイン時
-		xSql = xSql & "   AND G_物流ｾﾝﾀｰ在庫入力F.物流ｾﾝﾀｰ仕入先CD IN(SELECT DISTINCT 仕入先CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 企業CD =" & aglngKigyoCd & ")"
+		If aglngKigyoCd = P_CON_BUTSURYU_KIGYO_CODE Then
+			xSql = xSql & "   AND G_物流ｾﾝﾀｰ在庫入力F.物流ｾﾝﾀｰ仕入先CD IN(SELECT DISTINCT 仕入先CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 企業CD IN (SELECT DISTINCT 新企業CD "
+			xSql = xSql & "                                                                                                                         FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+			xSql = xSql & "                                                                                                                      ) "
+			xSql = xSql & "                                              ) "
+		Else
+			xSql = xSql & "   AND G_物流ｾﾝﾀｰ在庫入力F.物流ｾﾝﾀｰ仕入先CD IN(SELECT DISTINCT 仕入先CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 企業CD =" & aglngKigyoCd & ")"
+		End If
 		xSql = xSql & "   AND G_物流ｾﾝﾀｰ在庫入力F.企業CD =" & aglngKigyoCd
 		If (agstrFoodCdFrom <> "") Then
 			'食材CD_FROM入力時
@@ -2051,6 +2084,7 @@ Function asSet_DownLoadFile
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2011/03/31 Rev 11.3.31 新規作成  by 宮本
+'*            : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 Dim xHed
 Dim xCsv
@@ -2156,7 +2190,14 @@ On Error Resume Next
 		xSql = xSql & "	          AND G_物流ｾﾝﾀｰ在庫入力F.企業CD IN(SELECT DISTINCT 企業CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 仕入先CD =" & aglngKigyoCd & ")"
 	Else
 		'企業ログイン時
-		xSql = xSql & "         WHERE G_物流ｾﾝﾀｰ在庫入力F.物流ｾﾝﾀｰ仕入先CD IN(SELECT DISTINCT 仕入先CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 企業CD =" & aglngKigyoCd & ")"
+		If aglngKigyoCd = P_CON_BUTSURYU_KIGYO_CODE Then
+			xSql = xSql & "         WHERE G_物流ｾﾝﾀｰ在庫入力F.物流ｾﾝﾀｰ仕入先CD IN(SELECT DISTINCT 仕入先CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 企業CD IN (SELECT DISTINCT 新企業CD "
+			xSql = xSql & "                                                                                                                                 FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+			xSql = xSql & "                                                                                                                              ) "
+			xSql = xSql & "                                                      ) "
+		Else
+			xSql = xSql & "         WHERE G_物流ｾﾝﾀｰ在庫入力F.物流ｾﾝﾀｰ仕入先CD IN(SELECT DISTINCT 仕入先CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 企業CD =" & aglngKigyoCd & ")"
+		End If
 		xSql = xSql & "           AND G_物流ｾﾝﾀｰ在庫入力F.企業CD =" & aglngKigyoCd
 	End If
 	xSql = xSql & "           AND G_物流ｾﾝﾀｰ在庫入力F.入力区分 = '4'"
@@ -2181,7 +2222,14 @@ On Error Resume Next
 		xSql = xSql & "	          AND G_物流ｾﾝﾀｰ在庫入力F.企業CD IN(SELECT DISTINCT 企業CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 仕入先CD =" & aglngKigyoCd & ") "
 	Else
 		'企業ログイン時
-		xSql = xSql & "         WHERE G_物流ｾﾝﾀｰ在庫入力F.物流ｾﾝﾀｰ仕入先CD IN(SELECT DISTINCT 仕入先CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 企業CD =" & aglngKigyoCd & ")"
+		If aglngKigyoCd = P_CON_BUTSURYU_KIGYO_CODE Then
+			xSql = xSql & "         WHERE G_物流ｾﾝﾀｰ在庫入力F.物流ｾﾝﾀｰ仕入先CD IN(SELECT DISTINCT 仕入先CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 企業CD IN (SELECT DISTINCT 新企業CD "
+			xSql = xSql & "                                                                                                                                 FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+			xSql = xSql & "                                                                                                                              ) "
+			xSql = xSql & "                                                      ) "
+		Else
+			xSql = xSql & "         WHERE G_物流ｾﾝﾀｰ在庫入力F.物流ｾﾝﾀｰ仕入先CD IN(SELECT DISTINCT 仕入先CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 企業CD =" & aglngKigyoCd & ")"
+		End If
 		xSql = xSql & "	          AND G_物流ｾﾝﾀｰ在庫入力F.企業CD =" & aglngKigyoCd
 	End If
 	xSql = xSql & "	          AND G_物流ｾﾝﾀｰ在庫入力F.入力区分 = '4'"
@@ -2223,7 +2271,14 @@ On Error Resume Next
 		End If
 	Else
 		'企業ログイン時
-		xSql = xSql & "   AND G_物流ｾﾝﾀｰ在庫入力F.物流ｾﾝﾀｰ仕入先CD IN(SELECT DISTINCT 仕入先CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 企業CD =" & aglngKigyoCd & ")"
+		If aglngKigyoCd = P_CON_BUTSURYU_KIGYO_CODE Then
+			xSql = xSql & "   AND G_物流ｾﾝﾀｰ在庫入力F.物流ｾﾝﾀｰ仕入先CD IN(SELECT DISTINCT 仕入先CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 企業CD IN (SELECT DISTINCT 新企業CD "
+			xSql = xSql & "                                                                                                                         FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+			xSql = xSql & "                                                                                                                      ) "
+			xSql = xSql & "                                              ) "
+		Else
+			xSql = xSql & "   AND G_物流ｾﾝﾀｰ在庫入力F.物流ｾﾝﾀｰ仕入先CD IN(SELECT DISTINCT 仕入先CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 WHERE 企業CD =" & aglngKigyoCd & ")"
+		End If
 		xSql = xSql & "   AND G_物流ｾﾝﾀｰ在庫入力F.企業CD =" & aglngKigyoCd
 		If (agstrFoodCdFrom <> "") Then
 			'食材CD_FROM入力時

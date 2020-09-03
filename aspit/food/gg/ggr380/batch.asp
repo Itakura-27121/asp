@@ -14,9 +14,11 @@
 '*  機能概要		: 処理状況を表示
 '*  備考			:
 '*  更新履歴		: Rev 11.6.30 新規作成 by oisi
+'*                  : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 	'■定数宣言
 	Const P_CON_INTERVAL = 5
+	Const P_CON_BUTSURYU_KIGYO_CODE = "92005000"
 	
 	'■変数宣言
 	Dim apintTemp
@@ -485,6 +487,7 @@ Function afGetButsuryuCenter()
 '*  戻り値　　　: 無し
 '*  備考　　　　:
 '*  更新履歴	: Rev 11.6.30 新規作成 by oisi
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 	Dim xSql
 
@@ -504,7 +507,13 @@ Function afGetButsuryuCenter()
 	If CStr(Session("wk_ComType")) = CStr(CON_SIIRE) Then
 		xSql = xSql & " WHERE M_物流ｾﾝﾀｰ営業所店舗関連.仕入先CD = " & CStr(Session("wk_ComCd"))
  	Else
-		xSql = xSql & " WHERE M_物流ｾﾝﾀｰ営業所店舗関連.企業CD = " & CStr(Session("wk_ComCd"))
+ 		If CStr(Session("wk_ComCD")) = P_CON_BUTSURYU_KIGYO_CODE Then
+ 			xSql = xSql & " WHERE M_物流ｾﾝﾀｰ営業所店舗関連.企業CD IN (SELECT DISTINCT 新企業CD "
+ 			xSql = xSql & "                                             FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
+ 			xSql = xSql & "                                          ) "
+ 		Else
+ 			xSql = xSql & " WHERE M_物流ｾﾝﾀｰ営業所店舗関連.企業CD = " & CStr(Session("wk_ComCd"))
+ 		End If
 	End If
 	xSql = xSql & " GROUP BY"
 	xSql = xSql & "       M_物流ｾﾝﾀｰ.物流ｾﾝﾀｰCD"

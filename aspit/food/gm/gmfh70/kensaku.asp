@@ -478,7 +478,7 @@ Dim xSql
 		xSql = xSql & " (SELECT M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD "
 		xSql = xSql & "  FROM   M_暔棳据腊塩嬈強揦曑娭楢 "
 		xSql = xSql & "  WHERE  M_暔棳据腊塩嬈強揦曑娭楢.巇擖愭CD = " & Session("wk_ComCD") 
-		xSql = xSql & "  GROUP BY  M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD )"		
+		xSql = xSql & "  GROUP BY  M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD )"	
 	end select
 	xSql = xSql & " ORDER BY M_戝暘椶.婇嬈CD,M_戝暘椶.戝暘椶CD "	 
 	select case cfMkArraySearchData(xSql,agintDaibunruiDataCnt,agstrDaibunruiDataTbl,false)
