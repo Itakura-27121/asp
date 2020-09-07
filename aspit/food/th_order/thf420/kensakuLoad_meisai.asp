@@ -2553,6 +2553,7 @@ Function afUpdateWork_InventoryData()
     xSql = xSql & "    , TEMP_実在庫数.発注量25 "
     xSql = xSql & "    , TEMP_実在庫数.発注量26 "
     xSql = xSql & "    , TEMP_実在庫数.発注量27  "
+    xSql = xSql & "    , TEMP_発注数.企業CD "
     xSql = xSql & "FROM "
     xSql = xSql & "    WH_物流センター用発注入力 AS TEMP_発注数  "
     xSql = xSql & "    LEFT JOIN WH_物流センター用発注入力 AS TEMP_実在庫数  "
@@ -2771,20 +2772,14 @@ Function afUpdateWork_InventoryData()
         Call xParameterList.AddVarchar(Session.SessionID, 20)                           'SESSIONID
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)                         '作成日時
         Call xParameterList.AddVarchar(apServerName, 20)                                'サーバー名
-        If apblnIsButsuryuKigyo Then
-            xSql = xSql & "    AND WH_物流センター用発注入力.企業CD IN (SELECT DISTINCT 新企業CD "
-            xSql = xSql & "                                               FROM MNT_物流ｾﾝﾀｰ利用企業CD切替 WITH(NOLOCK) "
-            xSql = xSql & "                                            ) "
-        Else
-            xSql = xSql & "    AND WH_物流センター用発注入力.企業CD = ? "
-            Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '企業CD
-        End If
+        xSql = xSql & "    AND WH_物流センター用発注入力.企業CD = ? "
         xSql = xSql & "    AND WH_物流センター用発注入力.店舗CD = ? "
         xSql = xSql & "    AND WH_物流センター用発注入力.部門CD = ? "
         xSql = xSql & "    AND WH_物流センター用発注入力.食材CD = ? "
         xSql = xSql & "    AND WH_物流センター用発注入力.表示区分 = 6 "
         xSql = xSql & ";"
 
+        Call xParameterList.AddNumeric(xDBResult_SearchResult.RecordTbl(59, xIdx), 8, 0) '企業CD
         Call xParameterList.AddNumeric(xDBResult_SearchResult.RecordTbl(0, xIdx), 4, 0) '店舗CD
         Call xParameterList.AddNumeric(xDBResult_SearchResult.RecordTbl(1, xIdx), 4, 0) '部門CD
         Call xParameterList.AddVarchar(xDBResult_SearchResult.RecordTbl(2, xIdx), 13)   '食材CD

@@ -401,7 +401,6 @@ Dim xSql
 	
 	'暔棳僙儞僞乕儅僗僞偐傜僨乕僞庢摼
 	xSql = "SELECT "
-	xSql = xSql & "M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD,"
 	xSql = xSql & "M_暔棳据腊塩嬈強揦曑娭楢.暔棳据腊CD,"
 	xSql = xSql & "M_暔棳据腊.暔棳据腊柤徧,"
 	xSql = xSql & "M_暔棳据腊塩嬈強揦曑娭楢.巇擖愭CD,"	
@@ -427,8 +426,7 @@ Dim xSql
 			xSql = xSql & " AND   M_暔棳据腊塩嬈強揦曑娭楢.塩嬈強CD = " & Session("wk_BrcCD")
 		end if
 	end select
-	xSql = xSql & " GROUP BY M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD,"
-	xSql = xSql & "          M_暔棳据腊塩嬈強揦曑娭楢.暔棳据腊CD,"
+	xSql = xSql & " GROUP BY M_暔棳据腊塩嬈強揦曑娭楢.暔棳据腊CD,"
 	xSql = xSql & "          M_暔棳据腊.暔棳据腊柤徧,"
 	xSql = xSql & "          M_暔棳据腊塩嬈強揦曑娭楢.巇擖愭CD "
 	xSql = xSql & " ORDER BY 巇擖愭CD,暔棳据腊CD "
@@ -615,7 +613,7 @@ Dim xIdx
 			<td bgcolor="<% = MASTER_TABLE_FIELD %>" height="10px" nowrap colspan="3">
 				<select name="selButu" style="WIDTH: 320px" id="ButuCdList"	onchange="asReloadDaibunrui(0);">
 					<%
-						call csMakeList(agstrButuDataTbl,4,2,null,false,agintButuDataCnt) 
+						call csMakeList(agstrButuDataTbl,3,1,null,false,agintButuDataCnt) 
 					%>
 				</select>
 			</td>
