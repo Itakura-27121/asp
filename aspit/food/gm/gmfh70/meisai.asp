@@ -329,6 +329,7 @@ Dim xSql	'SQL
 		xSql = xSql & "            M_嬈幰婇嬈怘嵽.婇嬈CD       IN (SELECT M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD "
 		xSql = xSql & "                                              FROM M_暔棳据腊塩嬈強揦曑娭楢 "
 		xSql = xSql & "                                             WHERE M_暔棳据腊塩嬈強揦曑娭楢.巇擖愭CD = " & Session("wk_ComCD") 
+		xSql = xSql & "                                               AND M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD   = " & P_CON_BUTSURYU_KIGYO_CODE
 		xSql = xSql & "                                             GROUP BY M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD "
 		xSql = xSql & "                                           ) "
 	end select

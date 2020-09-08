@@ -156,7 +156,6 @@ function afGetButu()
 	
 		'暔棳僙儞僞乕儅僗僞庢摼
 		xSql = "SELECT "
-		xSql = xSql & "M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD,"
 		xSql = xSql & "M_暔棳据腊塩嬈強揦曑娭楢.暔棳据腊CD,"
 		xSql = xSql & "M_暔棳据腊.暔棳据腊柤徧,"
 		xSql = xSql & "M_暔棳据腊塩嬈強揦曑娭楢.巇擖愭CD,"	
@@ -182,8 +181,7 @@ function afGetButu()
 '				xSql = xSql & "AND   塩嬈強CD = " & Session("wk_BrcCD")
 '			end if
 		end select
-		xSql = xSql & " GROUP BY M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD,"
-		xSql = xSql & "          M_暔棳据腊塩嬈強揦曑娭楢.暔棳据腊CD,"
+		xSql = xSql & " GROUP BY M_暔棳据腊塩嬈強揦曑娭楢.暔棳据腊CD,"
 		xSql = xSql & "          M_暔棳据腊.暔棳据腊柤徧,"
 		xSql = xSql & "          M_暔棳据腊塩嬈強揦曑娭楢.巇擖愭CD "
 		xSql = xSql & " ORDER BY 巇擖愭CD,暔棳据腊CD "
@@ -532,7 +530,7 @@ function ajChkCopy()
 			</td>
 			<td NOWRAP bgcolor="<% = MASTER_TABLE_FIELD %>" height="10px" nowrap colspan="2">
 				<select name="selFromCd" style="WIDTH: 220px">
-					<%call csMakeList(agstrDataTbl,4,2,null,false,agintDataCnt)%>
+					<%call csMakeList(agstrDataTbl,3,1,null,false,agintDataCnt)%>
 				</select></td>
 			<td NOWRAP bgcolor="<% = MASTER_TABLE_FIELD %>" height="10px" nowrap colspan="3">				
 			</td>
@@ -543,7 +541,7 @@ function ajChkCopy()
 			</td>
 			<td NOWRAP bgcolor="<% = MASTER_TABLE_FIELD %>" height="10px" nowrap colspan="2">
 				<select name="selToCd" style="WIDTH: 220px">
-					<%call csMakeList(agstrDataTbl,4,2,null,false,agintDataCnt)%>
+					<%call csMakeList(agstrDataTbl,3,1,null,false,agintDataCnt)%>
 				</select>
 			</td>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>" width="60px" height="10px" nowrap>
