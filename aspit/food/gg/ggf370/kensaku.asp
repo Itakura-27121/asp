@@ -18,6 +18,7 @@
 '************************************************************************
     '■ 物流センター利用企業CD
     Const P_CON_BUTSURYU_KIGYO_CODE = "92005000"
+    Const P_CON_BUTSURYU_SHIIRESAKI_CODE = "11101692"
 
 	'■ 変数宣言
 	Dim apintErrorCd			'エラー処理コード
@@ -772,6 +773,7 @@ Function afGetDaibunrui()
 '*  戻り値　　: True:成功 False:失敗
 '*  備考　　　:
 '*  更新履歴　: Rev 11.3.31 新規作成  by 宮本
+'*            : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 	Dim xSql
 
@@ -783,11 +785,15 @@ Function afGetDaibunrui()
 	xSql = xSql & "     , 大分類名称"
 	xSql = xSql & "  FROM M_大分類"
  	If apblnShiiresakiFlag = True Then
-		xSql = xSql & " WHERE 企業CD IN (SELECT 企業CD"
-		xSql = xSql & "                    FROM M_物流ｾﾝﾀｰ営業所店舗関連"
-		xSql = xSql & "                   WHERE 仕入先CD = " & aplngSelShiireCd
-		xSql = xSql & "                   GROUP BY 企業CD"
-		xSql = xSql & "                 )"
+		xSql = xSql & " WHERE 企業CD = (SELECT DISTINCT "
+        xSql = xSql & "                        企業CD"
+		xSql = xSql & "                   FROM M_物流ｾﾝﾀｰ営業所店舗関連"
+		xSql = xSql & "                  WHERE 仕入先CD = " & aplngSelShiireCd
+        If Session("wk_ComCD") = P_CON_BUTSURYU_SHIIRESAKI_CODE Then
+            'Ｅ＆仕入先の場合、物流センター利用企業以外の企業CDは見ない
+		    xSql = xSql & "                AND M_物流ｾﾝﾀｰ営業所店舗関連.企業CD   = " & P_CON_BUTSURYU_KIGYO_CODE
+        End If
+		xSql = xSql & "                )"
 	Else
 		xSql = xSql & " WHERE 企業CD = " & Trim(CStr(Session("wk_ComCD")))
 	End If

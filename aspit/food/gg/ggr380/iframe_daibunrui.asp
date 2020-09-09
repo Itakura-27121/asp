@@ -15,6 +15,10 @@
 </head>
 
 <%
+    '物流センター利用企業CD
+    Const P_CON_BUTSURYU_KIGYO_CODE      = "92005000"
+    Const P_CON_BUTSURYU_SHIIRESAKI_CODE = "11101692"
+    '変数宣言
 	Dim agintComType			'利用区分
 	Dim aglngKigyoCd			'企業CD/仕入先CD
 	Dim aglngTenpoCd			'店舗CD/営業所CD
@@ -69,6 +73,7 @@ Function afGetDaibunrui()
 '*  戻り値　　: True: 正常 False: 異常
 '*  備考　　　:
 '*  更新履歴　: 2011/04/01 Rev 11.4.1 新規作成 by 樋野
+'*            : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 	Dim xSql
 	
@@ -79,9 +84,16 @@ Function afGetDaibunrui()
 	xSql = xSql & " SELECT 企業CD,大分類CD,大分類名称 FROM M_大分類 WHERE "
  	if cint(agintComType)=cint(CON_SIIRE) then
 		'仕入先ログイン時
-		xSql = xSql & " 企業CD IN ( " 
-		xSql = xSql & " SELECT 企業CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 "
-		xSql = xSql & " WHERE 仕入先CD =" & aglngKigyoCd & "GROUP BY 企業CD) "
+		xSql = xSql & " 企業CD = " 
+		xSql = xSql & " (SELECT DISTINCT "
+        xSql = xSql & "         M_物流ｾﾝﾀｰ営業所店舗関連.企業CD "
+		xSql = xSql & "  FROM   M_物流ｾﾝﾀｰ営業所店舗関連 "
+		xSql = xSql & "  WHERE  M_物流ｾﾝﾀｰ営業所店舗関連.仕入先CD = " & Session("wk_ComCD") 
+        If Session("wk_ComCD") = P_CON_BUTSURYU_SHIIRESAKI_CODE Then
+            'Ｅ＆仕入先の場合、物流センター利用企業以外の企業CDは見ない
+		    xSql = xSql & " AND M_物流ｾﾝﾀｰ営業所店舗関連.企業CD   = " & P_CON_BUTSURYU_KIGYO_CODE
+        End If
+		xSql = xSql & " )"	
  	else
 		'企業ログイン時
 		xSql = xSql & " 企業CD = " & aglngKigyoCd

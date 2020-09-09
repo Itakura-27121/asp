@@ -110,7 +110,8 @@ function setChanged() {
 
 <%
 '暔棳僙儞僞乕棙梡婇嬈CD
-Const P_CON_BUTSURYU_KIGYO_CODE = "92005000"
+Const P_CON_BUTSURYU_KIGYO_CODE      = "92005000"
+Const P_CON_BUTSURYU_SHIIRESAKI_CODE = "11101692"
 '曄悢愰尵
 Dim agvalTblData()		'専嶕寢壥僨乕僞
 Dim agintRcdNum			'儗僐乕僪僫儞僶乕
@@ -330,8 +331,10 @@ Dim xSql	'SQL
         xSql = xSql & "                                                  M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD "
 		xSql = xSql & "                                             FROM M_暔棳据腊塩嬈強揦曑娭楢 "
 		xSql = xSql & "                                            WHERE M_暔棳据腊塩嬈強揦曑娭楢.巇擖愭CD = " & Session("wk_ComCD") 
-		xSql = xSql & "                                              AND M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD   = " & P_CON_BUTSURYU_KIGYO_CODE
-		xSql = xSql & "                                            GROUP BY M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD "
+        If Session("wk_ComCD") = P_CON_BUTSURYU_SHIIRESAKI_CODE Then
+            '俤仌巇擖愭偺応崌丄暔棳僙儞僞乕棙梡婇嬈埲奜偺婇嬈CD偼尒側偄
+		    xSql = xSql & "                                              AND M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD   = " & P_CON_BUTSURYU_KIGYO_CODE
+        End If
 		xSql = xSql & "                                          ) "
 	end select
 	xSql = xSql & "     INNER JOIN M_婇嬈怘嵽 "
