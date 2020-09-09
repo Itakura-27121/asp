@@ -311,7 +311,8 @@ function asLoadCalender(){
 	Call csGetCookie
 
 '物流センター利用企業CD
-Const P_CON_BUTSURYU_KIGYO_CODE = "92005000"
+Const P_CON_BUTSURYU_KIGYO_CODE      = "92005000"
+Const P_CON_BUTSURYU_SHIIRESAKI_CODE = "11101692"
 '変数宣言
 Dim agstrDaibunruiDataTbl()		'大分類名保存配列
 Dim agintDaibunruiDataCnt		'大分類名保存配列・件数
@@ -401,7 +402,6 @@ Dim xSql
 	
 	'物流センターマスタからデータ取得
 	xSql = "SELECT "
-	xSql = xSql & "M_物流ｾﾝﾀｰ営業所店舗関連.企業CD,"
 	xSql = xSql & "M_物流ｾﾝﾀｰ営業所店舗関連.物流ｾﾝﾀｰCD,"
 	xSql = xSql & "M_物流ｾﾝﾀｰ.物流ｾﾝﾀｰ名称,"
 	xSql = xSql & "M_物流ｾﾝﾀｰ営業所店舗関連.仕入先CD,"	
@@ -427,8 +427,7 @@ Dim xSql
 			xSql = xSql & " AND   M_物流ｾﾝﾀｰ営業所店舗関連.営業所CD = " & Session("wk_BrcCD")
 		end if
 	end select
-	xSql = xSql & " GROUP BY M_物流ｾﾝﾀｰ営業所店舗関連.企業CD,"
-	xSql = xSql & "          M_物流ｾﾝﾀｰ営業所店舗関連.物流ｾﾝﾀｰCD,"
+	xSql = xSql & " GROUP BY M_物流ｾﾝﾀｰ営業所店舗関連.物流ｾﾝﾀｰCD,"
 	xSql = xSql & "          M_物流ｾﾝﾀｰ.物流ｾﾝﾀｰ名称,"
 	xSql = xSql & "          M_物流ｾﾝﾀｰ営業所店舗関連.仕入先CD "
 	xSql = xSql & " ORDER BY 仕入先CD,物流ｾﾝﾀｰCD "
@@ -460,6 +459,7 @@ function afGetDaibunrui()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2011/04/01 Ver 001 版数を001とする  by 樋野
+'*            : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 Dim xSql
 
@@ -474,11 +474,15 @@ Dim xSql
 	case   "3"	'企業本部ﾛｸﾞｲﾝ 	
 		xSql = xSql & "WHERE M_大分類.企業CD = " & Session("wk_ComCD") 
 	case   "2"	'仕入先ﾛｸﾞｲﾝ  	
-		xSql = xSql & "WHERE M_大分類.企業CD IN "
-		xSql = xSql & " (SELECT M_物流ｾﾝﾀｰ営業所店舗関連.企業CD "
-		xSql = xSql & "  FROM   M_物流ｾﾝﾀｰ営業所店舗関連 "
-		xSql = xSql & "  WHERE  M_物流ｾﾝﾀｰ営業所店舗関連.仕入先CD = " & Session("wk_ComCD") 
-		xSql = xSql & "  GROUP BY  M_物流ｾﾝﾀｰ営業所店舗関連.企業CD )"	
+		If Session("wk_ComCd") = P_CON_BUTSURYU_SHIIRESAKI_CODE Then
+            'Ｅ＆仕入先の場合、物流センター利用企業以外の企業CDは見ない
+		    xSql = xSql & " WHERE M_大分類.企業CD = " & P_CON_BUTSURYU_KIGYO_CODE
+        Else
+            xSql = xSql & " WHERE M_大分類.企業CD IN (SELECT DISTINCT 企業CD"
+		    xSql = xSql & "                             FROM M_物流ｾﾝﾀｰ営業所店舗関連"
+		    xSql = xSql & "                            WHERE 仕入先CD = " & Session("wk_ComCd")
+            xSql = xSql & "                          )"
+        End If	
 	end select
 	xSql = xSql & " ORDER BY M_大分類.企業CD,M_大分類.大分類CD "	 
 	select case cfMkArraySearchData(xSql,agintDaibunruiDataCnt,agstrDaibunruiDataTbl,false)
@@ -615,7 +619,7 @@ Dim xIdx
 			<td bgcolor="<% = MASTER_TABLE_FIELD %>" height="10px" nowrap colspan="3">
 				<select name="selButu" style="WIDTH: 320px" id="ButuCdList"	onchange="asReloadDaibunrui(0);">
 					<%
-						call csMakeList(agstrButuDataTbl,4,2,null,false,agintButuDataCnt) 
+						call csMakeList(agstrButuDataTbl,3,1,null,false,agintButuDataCnt) 
 					%>
 				</select>
 			</td>

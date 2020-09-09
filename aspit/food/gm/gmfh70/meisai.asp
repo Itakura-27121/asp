@@ -110,7 +110,8 @@ function setChanged() {
 
 <%
 '物流センター利用企業CD
-Const P_CON_BUTSURYU_KIGYO_CODE = "92005000"
+Const P_CON_BUTSURYU_KIGYO_CODE      = "92005000"
+Const P_CON_BUTSURYU_SHIIRESAKI_CODE = "11101692"
 '変数宣言
 Dim agvalTblData()		'検索結果データ
 Dim agintRcdNum			'レコードナンバー
@@ -322,7 +323,20 @@ Dim xSql	'SQL
 	xSql = xSql & " FROM M_物流ｾﾝﾀｰ営業所店舗関連 "
 	xSql = xSql & "     INNER JOIN M_業者企業食材 "
 	xSql = xSql & "             ON M_物流ｾﾝﾀｰ営業所店舗関連.仕入先CD   = M_業者企業食材.業者CD AND "
-	xSql = xSql & "                M_物流ｾﾝﾀｰ営業所店舗関連.企業CD     = M_業者企業食材.企業CD "
+	select case Session("wk_ComType")
+	case "3"	'企業本部ﾛｸﾞｲﾝ
+		xSql = xSql & "            M_業者企業食材.企業CD       = " & Session("wk_ComCD")
+	case "2"	'仕入先ﾛｸﾞｲﾝ
+        If Session("wk_ComCD") = P_CON_BUTSURYU_SHIIRESAKI_CODE Then
+            'Ｅ＆仕入先の場合、物流センター利用企業以外の企業CDは見ない
+		    xSql = xSql & "        M_業者企業食材.企業CD       = " & P_CON_BUTSURYU_KIGYO_CODE
+        Else
+            xSql = xSql & "        M_業者企業食材.企業CD       IN (SELECT DISTINCT M_物流ｾﾝﾀｰ営業所店舗関連.企業CD "
+		    xSql = xSql & "                                          FROM M_物流ｾﾝﾀｰ営業所店舗関連 "
+		    xSql = xSql & "                                         WHERE M_物流ｾﾝﾀｰ営業所店舗関連.仕入先CD = " & Session("wk_ComCD") 
+		    xSql = xSql & "                                       ) "
+        End If
+	end select
 	xSql = xSql & "     INNER JOIN M_企業食材 "
 	xSql = xSql & "             ON M_業者企業食材.企業CD               = M_企業食材.企業CD     AND "
 	xSql = xSql & "                M_業者企業食材.企業食材CD           = M_企業食材.企業食材CD AND "
@@ -330,17 +344,8 @@ Dim xSql	'SQL
 	xSql = xSql & "     LEFT  JOIN M_物流ｾﾝﾀｰ取扱商品 "
 	xSql = xSql & "             ON M_物流ｾﾝﾀｰ営業所店舗関連.物流ｾﾝﾀｰCD = M_物流ｾﾝﾀｰ取扱商品.物流ｾﾝﾀｰCD       AND "
 	xSql = xSql & "                M_物流ｾﾝﾀｰ営業所店舗関連.仕入先CD   = M_物流ｾﾝﾀｰ取扱商品.物流ｾﾝﾀｰ仕入先CD AND "
-	xSql = xSql & "                M_業者企業食材.企業食材CD           = M_物流ｾﾝﾀｰ取扱商品.企業食材CD       AND "
-	select case Session("wk_ComType")
-	case "3"	'企業本部ﾛｸﾞｲﾝ
-		xSql = xSql & "                M_物流ｾﾝﾀｰ取扱商品.企業CD       = " & Session("wk_ComCD")
-	case "2"	'仕入先ﾛｸﾞｲﾝ
-		xSql = xSql & "                M_物流ｾﾝﾀｰ取扱商品.企業CD       IN (SELECT M_物流ｾﾝﾀｰ営業所店舗関連.企業CD "
-		xSql = xSql & "                                                      FROM   M_物流ｾﾝﾀｰ営業所店舗関連 "
-		xSql = xSql & "                                                     WHERE  M_物流ｾﾝﾀｰ営業所店舗関連.仕入先CD = " & Session("wk_ComCD") 
-		xSql = xSql & "                                                     GROUP BY  M_物流ｾﾝﾀｰ営業所店舗関連.企業CD "
-		xSql = xSql & "                                                   ) "
-	end select
+	xSql = xSql & "                M_業者企業食材.企業CD               = M_物流ｾﾝﾀｰ取扱商品.企業CD           AND "
+	xSql = xSql & "                M_業者企業食材.企業食材CD           = M_物流ｾﾝﾀｰ取扱商品.企業食材CD "
 	xSql = xSql & "     LEFT  JOIN M_単位 "
 	xSql = xSql & "             ON M_単位.単位CD = M_業者企業食材.単価単位 "
 	xSql = xSql & "     LEFT  JOIN M_物流ｾﾝﾀｰ "

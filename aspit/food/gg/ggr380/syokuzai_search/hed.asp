@@ -10,6 +10,10 @@
 </head>
 
 <%
+    '物流センター利用企業CD
+    Const P_CON_BUTSURYU_KIGYO_CODE      = "92005000"
+    Const P_CON_BUTSURYU_SHIIRESAKI_CODE = "11101692"
+    '変数宣言
 	Dim xDaibunruiTblData()	'大分類情報格納配列
 	Dim xDaibunriCnt		'大分類情報取得件数
 
@@ -102,6 +106,7 @@ SUB asGetDaibunrui()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/02/17 Ver 001 版数を001とする  by Yama。
+'*            : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
 Dim xSql
 
@@ -113,9 +118,15 @@ Dim xSql
 		xSql = xSql & " 企業CD = " & Session("wk_ComCd")
 	'仕入先ログイン時
  	elseif CStr(Session("wk_ComType"))=CStr(CON_SIIRE) then
-		xSql = xSql & " 企業CD = ( " 
-		xSql = xSql & " SELECT 企業CD FROM M_物流ｾﾝﾀｰ営業所店舗関連 "
-		xSql = xSql & " WHERE 仕入先CD = " & Session("wk_ComCd") & " GROUP BY 企業CD) "
+		If Session("wk_ComCd") = P_CON_BUTSURYU_SHIIRESAKI_CODE Then
+            'Ｅ＆仕入先の場合、物流センター利用企業以外の企業CDは見ない
+		    xSql = xSql & " 企業CD = " & P_CON_BUTSURYU_KIGYO_CODE
+        Else
+            xSql = xSql & " 企業CD IN (SELECT DISTINCT 企業CD"
+		    xSql = xSql & "              FROM M_物流ｾﾝﾀｰ営業所店舗関連"
+		    xSql = xSql & "             WHERE 仕入先CD = " & Session("wk_ComCd")
+            xSql = xSql & "           )"
+        End If
 	end if
 	xSql = xSql & " ORDER BY 大分類CD "
 	
