@@ -18,7 +18,8 @@
 '************************************************************************
 	'■定数宣言
 	Const P_CON_INTERVAL = 5
-	Const P_CON_BUTSURYU_KIGYO_CODE = "92005000"
+	Const P_CON_BUTSURYU_KIGYO_CODE      = "92005000"
+    Const P_CON_BUTSURYU_SHIIRESAKI_CODE = "11101692"
 	
 	'■変数宣言
 	Dim apintTemp
@@ -495,7 +496,15 @@ Function afGetButsuryuCenter()
 	
 	'物流センターﾏｽﾀからﾃﾞｰﾀ取得
 	xSql = ""
-	xSql = xSql & "SELECT Right('00000000' + Convert(varchar,MIN(M_物流ｾﾝﾀｰ営業所店舗関連.企業CD)),8) "
+    If CStr(Session("wk_ComType")) = CStr(CON_SIIRE) Then
+        If Cstr(Session("wk_ComCd")) = P_CON_BUTSURYU_SHIIRESAKI_CODE Then
+            xSql = xSql & "SELECT Right('00000000' + Convert(varchar," & P_CON_BUTSURYU_KIGYO_CODE & "),8) "
+        Else
+            xSql = xSql & "SELECT Right('00000000' + Convert(varchar,MIN(M_物流ｾﾝﾀｰ営業所店舗関連.企業CD)),8) "
+        End If
+ 	Else
+ 		xSql = xSql & "SELECT Right('00000000' + Convert(varchar," & CStr(Session("wk_ComCd")) & "),8) "
+	End If
 	xSql = xSql & "	      + Right('00000000' + Convert(varchar,M_物流ｾﾝﾀｰ.仕入先CD),8) "
 	xSql = xSql & "	      + Right('0000' + Convert(varchar,M_物流ｾﾝﾀｰ.物流ｾﾝﾀｰCD),4) AS 物流ｾﾝﾀｰCD "
 	xSql = xSql & "		, M_物流ｾﾝﾀｰ.物流ｾﾝﾀｰ名称 "
