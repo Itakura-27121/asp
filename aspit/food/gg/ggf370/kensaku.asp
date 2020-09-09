@@ -789,10 +789,10 @@ Function afGetDaibunrui()
             'Ｅ＆仕入先の場合、物流センター利用企業以外の企業CDは見ない
 		    xSql = xSql & " WHERE 企業CD = " & P_CON_BUTSURYU_KIGYO_CODE
         Else
-            xSql = xSql & " WHERE 企業CD = (SELECT DISTINCT 企業CD"
-		    xSql = xSql & "                   FROM M_物流ｾﾝﾀｰ営業所店舗関連"
-		    xSql = xSql & "                  WHERE 仕入先CD = " & aplngSelShiireCd
-            xSql = xSql & "                )"
+            xSql = xSql & " WHERE 企業CD IN (SELECT DISTINCT 企業CD"
+		    xSql = xSql & "                    FROM M_物流ｾﾝﾀｰ営業所店舗関連"
+		    xSql = xSql & "                   WHERE 仕入先CD = " & aplngSelShiireCd
+            xSql = xSql & "                 )"
         End If
 	Else
 		xSql = xSql & " WHERE 企業CD = " & Trim(CStr(Session("wk_ComCD")))

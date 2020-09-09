@@ -331,10 +331,10 @@ Dim xSql	'SQL
             '俤仌巇擖愭偺応崌丄暔棳僙儞僞乕棙梡婇嬈埲奜偺婇嬈CD偼尒側偄
 		    xSql = xSql & "        M_嬈幰婇嬈怘嵽.婇嬈CD       = " & P_CON_BUTSURYU_KIGYO_CODE
         Else
-            xSql = xSql & "        M_嬈幰婇嬈怘嵽.婇嬈CD       = (SELECT DISTINCT M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD "
-		    xSql = xSql & "                                         FROM M_暔棳据腊塩嬈強揦曑娭楢 "
-		    xSql = xSql & "                                        WHERE M_暔棳据腊塩嬈強揦曑娭楢.巇擖愭CD = " & Session("wk_ComCD") 
-		    xSql = xSql & "                                      ) "
+            xSql = xSql & "        M_嬈幰婇嬈怘嵽.婇嬈CD       IN (SELECT DISTINCT M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD "
+		    xSql = xSql & "                                          FROM M_暔棳据腊塩嬈強揦曑娭楢 "
+		    xSql = xSql & "                                         WHERE M_暔棳据腊塩嬈強揦曑娭楢.巇擖愭CD = " & Session("wk_ComCD") 
+		    xSql = xSql & "                                       ) "
         End If
 	end select
 	xSql = xSql & "     INNER JOIN M_婇嬈怘嵽 "
