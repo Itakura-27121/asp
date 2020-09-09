@@ -785,15 +785,15 @@ Function afGetDaibunrui()
 	xSql = xSql & "     , 大分類名称"
 	xSql = xSql & "  FROM M_大分類"
  	If apblnShiiresakiFlag = True Then
-		xSql = xSql & " WHERE 企業CD = (SELECT DISTINCT "
-        xSql = xSql & "                        企業CD"
-		xSql = xSql & "                   FROM M_物流ｾﾝﾀｰ営業所店舗関連"
-		xSql = xSql & "                  WHERE 仕入先CD = " & aplngSelShiireCd
-        If Session("wk_ComCD") = P_CON_BUTSURYU_SHIIRESAKI_CODE Then
+        If Trim(CStr(Session("wk_ComCD"))) = P_CON_BUTSURYU_SHIIRESAKI_CODE Then
             'Ｅ＆仕入先の場合、物流センター利用企業以外の企業CDは見ない
-		    xSql = xSql & "                AND M_物流ｾﾝﾀｰ営業所店舗関連.企業CD   = " & P_CON_BUTSURYU_KIGYO_CODE
+		    xSql = xSql & " WHERE 企業CD = " & P_CON_BUTSURYU_KIGYO_CODE
+        Else
+            xSql = xSql & " WHERE 企業CD = (SELECT DISTINCT 企業CD"
+		    xSql = xSql & "                   FROM M_物流ｾﾝﾀｰ営業所店舗関連"
+		    xSql = xSql & "                  WHERE 仕入先CD = " & aplngSelShiireCd
+            xSql = xSql & "                )"
         End If
-		xSql = xSql & "                )"
 	Else
 		xSql = xSql & " WHERE 企業CD = " & Trim(CStr(Session("wk_ComCD")))
 	End If

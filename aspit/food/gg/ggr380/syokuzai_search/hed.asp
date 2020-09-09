@@ -118,16 +118,15 @@ Dim xSql
 		xSql = xSql & " 婇嬈CD = " & Session("wk_ComCd")
 	'巇擖愭儘僌僀儞帪
  	elseif CStr(Session("wk_ComType"))=CStr(CON_SIIRE) then
-		xSql = xSql & " 婇嬈CD = " 
-		xSql = xSql & " (SELECT DISTINCT "
-        xSql = xSql & "         M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD "
-		xSql = xSql & "  FROM   M_暔棳据腊塩嬈強揦曑娭楢 "
-		xSql = xSql & "  WHERE  M_暔棳据腊塩嬈強揦曑娭楢.巇擖愭CD = " & CStr(Session("wk_ComCD"))
-        If CStr(Session("wk_ComCD")) = P_CON_BUTSURYU_SHIIRESAKI_CODE Then
+		If Session("wk_ComCd") = P_CON_BUTSURYU_SHIIRESAKI_CODE Then
             '俤仌巇擖愭偺応崌丄暔棳僙儞僞乕棙梡婇嬈埲奜偺婇嬈CD偼尒側偄
-		    xSql = xSql & " AND M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD   = " & P_CON_BUTSURYU_KIGYO_CODE
+		    xSql = xSql & " 婇嬈CD = " & P_CON_BUTSURYU_KIGYO_CODE
+        Else
+            xSql = xSql & " 婇嬈CD = (SELECT DISTINCT 婇嬈CD"
+		    xSql = xSql & "             FROM M_暔棳据腊塩嬈強揦曑娭楢"
+		    xSql = xSql & "            WHERE 巇擖愭CD = " & Session("wk_ComCd")
+            xSql = xSql & "          )"
         End If
-		xSql = xSql & " )"	
 	end if
 	xSql = xSql & " ORDER BY 戝暘椶CD "
 	

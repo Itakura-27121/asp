@@ -327,15 +327,15 @@ Dim xSql	'SQL
 	case "3"	'企業本部ﾛｸﾞｲﾝ
 		xSql = xSql & "            M_業者企業食材.企業CD       = " & Session("wk_ComCD")
 	case "2"	'仕入先ﾛｸﾞｲﾝ
-		xSql = xSql & "            M_業者企業食材.企業CD       = (SELECT DISTINCT "
-        xSql = xSql & "                                                  M_物流ｾﾝﾀｰ営業所店舗関連.企業CD "
-		xSql = xSql & "                                             FROM M_物流ｾﾝﾀｰ営業所店舗関連 "
-		xSql = xSql & "                                            WHERE M_物流ｾﾝﾀｰ営業所店舗関連.仕入先CD = " & Session("wk_ComCD") 
         If Session("wk_ComCD") = P_CON_BUTSURYU_SHIIRESAKI_CODE Then
             'Ｅ＆仕入先の場合、物流センター利用企業以外の企業CDは見ない
-		    xSql = xSql & "                                              AND M_物流ｾﾝﾀｰ営業所店舗関連.企業CD   = " & P_CON_BUTSURYU_KIGYO_CODE
+		    xSql = xSql & "        M_業者企業食材.企業CD       = " & P_CON_BUTSURYU_KIGYO_CODE
+        Else
+            xSql = xSql & "        M_業者企業食材.企業CD       = (SELECT DISTINCT M_物流ｾﾝﾀｰ営業所店舗関連.企業CD "
+		    xSql = xSql & "                                         FROM M_物流ｾﾝﾀｰ営業所店舗関連 "
+		    xSql = xSql & "                                        WHERE M_物流ｾﾝﾀｰ営業所店舗関連.仕入先CD = " & Session("wk_ComCD") 
+		    xSql = xSql & "                                      ) "
         End If
-		xSql = xSql & "                                          ) "
 	end select
 	xSql = xSql & "     INNER JOIN M_企業食材 "
 	xSql = xSql & "             ON M_業者企業食材.企業CD               = M_企業食材.企業CD     AND "

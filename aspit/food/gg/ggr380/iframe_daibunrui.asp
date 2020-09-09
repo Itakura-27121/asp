@@ -84,16 +84,15 @@ Function afGetDaibunrui()
 	xSql = xSql & " SELECT 婇嬈CD,戝暘椶CD,戝暘椶柤徧 FROM M_戝暘椶 WHERE "
  	if cint(agintComType)=cint(CON_SIIRE) then
 		'巇擖愭儘僌僀儞帪
-		xSql = xSql & " 婇嬈CD = " 
-		xSql = xSql & " (SELECT DISTINCT "
-        xSql = xSql & "         M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD "
-		xSql = xSql & "  FROM   M_暔棳据腊塩嬈強揦曑娭楢 "
-		xSql = xSql & "  WHERE  M_暔棳据腊塩嬈強揦曑娭楢.巇擖愭CD = " & Session("wk_ComCD") 
-        If Session("wk_ComCD") = P_CON_BUTSURYU_SHIIRESAKI_CODE Then
+		If aglngKigyoCd = P_CON_BUTSURYU_SHIIRESAKI_CODE Then
             '俤仌巇擖愭偺応崌丄暔棳僙儞僞乕棙梡婇嬈埲奜偺婇嬈CD偼尒側偄
-		    xSql = xSql & " AND M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD   = " & P_CON_BUTSURYU_KIGYO_CODE
+		    xSql = xSql & " 婇嬈CD = " & P_CON_BUTSURYU_KIGYO_CODE
+        Else
+            xSql = xSql & " 婇嬈CD = (SELECT DISTINCT 婇嬈CD"
+		    xSql = xSql & "             FROM M_暔棳据腊塩嬈強揦曑娭楢"
+		    xSql = xSql & "            WHERE 巇擖愭CD = " & aglngKigyoCd
+            xSql = xSql & "          )"
         End If
-		xSql = xSql & " )"	
  	else
 		'婇嬈儘僌僀儞帪
 		xSql = xSql & " 婇嬈CD = " & aglngKigyoCd
