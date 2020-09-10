@@ -98,6 +98,7 @@ Sub asAjaxMain()
     Const CON_IDX_STORECODE             = 4  '店舗CD
     Const CON_IDX_SUPPLIERNAME          = 5  '仕入先名
     Const CON_IDX_DELIVERYPATTERNNAME   = 6  '配送パターン名
+    Const CON_IDX_KIGYOCODE             = 7  '企業CD
 
     Dim xIdx
     Dim xUpdateDateTime             'H_発注Fの更新日付
@@ -161,7 +162,7 @@ Sub asAjaxMain()
         '--------------------------------------------------------
         ' 発注締時間の取得
         '--------------------------------------------------------
-        If Not cfGetShiireShime(aplngLogonKigyoCd _
+        If Not cfGetShiireShime(xUpdateTargetDBResult.RecordTbl(CON_IDX_KIGYOCODE,xIdx) _
                                ,xUpdateTargetDBResult.RecordTbl(CON_IDX_STORECODE,xIdx) _
                                ,xUpdateTargetDBResult.RecordTbl(CON_IDX_SUPPLIERCODE,xIdx) _
                                ,xUpdateTargetDBResult.RecordTbl(CON_IDX_SALESOFFICECODE,xIdx) _
@@ -306,6 +307,7 @@ Function afGetUpdateTargetData(ByRef rUpdateTargetDBResult)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 15.12.17 新規作成 by 田坂
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
     Call csMonitorLog("kensakuAjax_update.asp", "afGetUpdateTargetData")
     Dim xSql
@@ -324,6 +326,7 @@ Function afGetUpdateTargetData(ByRef rUpdateTargetDBResult)
     xSql = xSql & "    , 店舗CD "
     xSql = xSql & "    , 仕入先名 "
     xSql = xSql & "    , 配送ﾊﾟﾀｰﾝ名 "
+    xSql = xSql & "    , 企業CD "
     xSql = xSql & "FROM "
     xSql = xSql & "    WH_物流センター用発注入力  "
     xSql = xSql & "WHERE "
@@ -339,6 +342,7 @@ Function afGetUpdateTargetData(ByRef rUpdateTargetDBResult)
     xSql = xSql & "    , 店舗CD "
     xSql = xSql & "    , 仕入先名 "
     xSql = xSql & "    , 配送ﾊﾟﾀｰﾝ名 "
+    xSql = xSql & "    , 企業CD "
     xSql = xSql & "ORDER BY "
     xSql = xSql & "    仕入先CD "
     xSql = xSql & "    , 配送ﾊﾟﾀｰﾝCD "

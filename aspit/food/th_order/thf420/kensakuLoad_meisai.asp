@@ -1047,6 +1047,7 @@ End Function
 Function afGetDeliveryData()
     Call csMonitorLog("kensakuLoad_meisai.asp", "afGetDeliveryData")
     'îzëóê›íË
+    Const CON_IDX_KIGYOCODE                 = 0  'äÈã∆CD
     Const CON_IDX_STORECODE                 = 1  'ìXï‹CD
     Const CON_IDX_SUPPLIERCODE              = 2  'édì¸êÊCD
     Const CON_IDX_SALESOFFICECODE           = 3  'âcã∆èäCD
@@ -1389,7 +1390,7 @@ Function afGetDeliveryData()
             xHatchuDateTime = ""
             xResult = apObjVbs_Order.cfCheckShiiresakiHaisoPossible_HacchuDateTime(apstrWorkCreateDate _
                                                                                   ,"" _
-                                                                                  ,aplngLogonKigyoCd _
+                                                                                  ,apDeliveryDBResult.RecordTbl(CON_IDX_KIGYOCODE, xIdx) _
                                                                                   ,apDeliveryDBResult.RecordTbl(CON_IDX_STORECODE, xIdx) _
                                                                                   ,0 _
                                                                                   ,apDeliveryDBResult.RecordTbl(CON_IDX_SUPPLIERCODE, xIdx) _
