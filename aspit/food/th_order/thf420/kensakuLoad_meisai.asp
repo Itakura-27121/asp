@@ -1095,7 +1095,7 @@ Function afGetDeliveryData()
     xSql = xSql & "    , ISNULL(ISNULL(TBL_店舗配送.納品日7,TBL_営業所配送.納品日7),TBL_企業配送.納品日7) 納品日7 "   '10 土
     xSql = xSql & "    , M_企業仕入先.発注締時間 "                                                                                    '11
     xSql = xSql & "    , ISNULL(TBL_配送.配送ﾊﾟﾀｰﾝCD, 0) 配送ﾊﾟﾀｰﾝCD "                                                                '12
-    xSql = xSql & "    , ISNULL(ISNULL(TBL_店舗配送.祝祭日休業設定,TBL_営業所配送.祝祭日休業設定),TBL_企業配送.祝祭日休業設定) 祝祭日休業設定 "    '13
+    xSql = xSql & "    , ISNULL(ISNULL(TBL_店舗配送.祝祭日休業設定,TBL_営業所配送.祝祭日休業設定),ISNULL(TBL_企業配送.祝祭日休業設定, 0)) 祝祭日休業設定 "    '13
     xSql = xSql & "    , (SELECT 発注日切替時間 FROM M_ｺﾝﾄﾛｰﾙ WHERE ID = 1) 発注日切替時間 "                                          '14
     xSql = xSql & "    , ISNULL(ISNULL(TBL_店舗配送.営業所CD,TBL_営業所配送.営業所CD),TBL_企業配送.営業所CD) 配送パターン営業所CD "   '15
     xSql = xSql & "    , ISNULL(ISNULL(TBL_店舗配送.店舗CD,TBL_営業所配送.店舗CD),TBL_企業配送.店舗CD) 配送パターン店舗CD "           '16
@@ -1339,7 +1339,7 @@ Function afGetDeliveryData()
     xSql = xSql & "    , ISNULL(ISNULL(TBL_店舗配送.納品日7,TBL_営業所配送.納品日7),TBL_企業配送.納品日7) "
     xSql = xSql & "    , M_企業仕入先.発注締時間 "
     xSql = xSql & "    , ISNULL(TBL_配送.配送ﾊﾟﾀｰﾝCD, 0) "
-    xSql = xSql & "    , ISNULL(ISNULL(TBL_店舗配送.祝祭日休業設定,TBL_営業所配送.祝祭日休業設定),TBL_企業配送.祝祭日休業設定) "
+    xSql = xSql & "    , ISNULL(ISNULL(TBL_店舗配送.祝祭日休業設定,TBL_営業所配送.祝祭日休業設定),ISNULL(TBL_企業配送.祝祭日休業設定, 0)) "
     xSql = xSql & "    , ISNULL(ISNULL(TBL_店舗配送.営業所CD,TBL_営業所配送.営業所CD),TBL_企業配送.営業所CD) "
     xSql = xSql & "    , ISNULL(ISNULL(TBL_店舗配送.店舗CD,TBL_営業所配送.店舗CD),TBL_企業配送.店舗CD) "
 
