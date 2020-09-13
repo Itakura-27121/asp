@@ -350,8 +350,6 @@ Dim xSql	'SQL
 	xSql = xSql & "             ON M_単位.単位CD = M_業者企業食材.単価単位 "
 	xSql = xSql & "     LEFT  JOIN M_物流ｾﾝﾀｰ "
 	xSql = xSql & "             ON M_物流ｾﾝﾀｰ.物流ｾﾝﾀｰCD = M_物流ｾﾝﾀｰ営業所店舗関連.物流ｾﾝﾀｰCD "
-	xSql = xSql & "     LEFT  JOIN M_大分類 "
-	xSql = xSql & "             ON M_大分類.企業CD = M_物流ｾﾝﾀｰ営業所店舗関連.企業CD " 
 	xSql = xSql & " WHERE "
 	xSql = xSql & "     M_物流ｾﾝﾀｰ営業所店舗関連.物流ｾﾝﾀｰCD = " & aglngButuCd  & " AND "
 	xSql = xSql & "     M_物流ｾﾝﾀｰ営業所店舗関連.仕入先CD   = " & aglngShireCd				'選択物流ｾﾝﾀｰに紐付く仕入先CD
@@ -365,8 +363,6 @@ Dim xSql	'SQL
 		Else
 			xSql = xSql & " AND M_物流ｾﾝﾀｰ営業所店舗関連.企業CD = " & Session("wk_ComCD")   	'選択物流ｾﾝﾀｰに紐付く企業CD	
 		End If
-	case "2"	'仕入先ﾛｸﾞｲﾝ
-		xSql = xSql & " AND M_物流ｾﾝﾀｰ営業所店舗関連.企業CD = M_大分類.企業CD "			 	'選択物流ｾﾝﾀｰに紐付く企業CD	
 	end select
 	
 	if 	agintDaibunrui = "0" then
@@ -374,9 +370,7 @@ Dim xSql	'SQL
 	end if
 	'大分類選択有
 	if agintDaibunrui <> "NOSELECT" then
-'	if (agintDaibunrui = "") or (agintDaibunrui <> 0) then	
-		xSql = xSql & " AND M_業者企業食材.企業CD     = M_大分類.企業CD "     				'選択大分類に紐付く企業CD
-		xSql = xSql & " AND M_業者企業食材.大分類CD   = " & agintDaibunrui  
+		xSql = xSql & " AND M_業者企業食材.大分類CD   = " & agintDaibunrui
 	end if
 
 	'食材更新登録日指定有		
