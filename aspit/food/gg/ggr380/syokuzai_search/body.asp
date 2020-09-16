@@ -51,7 +51,7 @@ Dim xBCSCD			'物流センター仕入先CD
 	xKikaku = Request("txtKikaku")
 	xHandling = Request("rdoHandling")
 	
-    xSql = "SELECT"
+    xSql = "SELECT DISTINCT"
 	xSql = xSql & " M_業者企業食材.企業食材CD"
 	xSql = xSql & ",M_業者企業食材.企業食材名称"
 	xSql = xSql & ",M_業者企業食材.業者食材CD"
