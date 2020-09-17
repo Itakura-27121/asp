@@ -51,13 +51,13 @@ Sub asCreateHtml_JyokenJavascript_PbShnFlag()
 // 初期表示処理
 function asInitDispJyoken_PbShnFlag() {
 	<% If xstrInitJyoken_PbShnFlag <> "" Then %>
-	$("#selIncPbShn option[value='1']").attr("selected", <% = cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",1,") > 0, "true", "false") %>);
 	$("#selIncPbShn option[value='2']").attr("selected", <% = cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",2,") > 0, "true", "false") %>);
 	$("#selIncPbShn option[value='3']").attr("selected", <% = cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",3,") > 0, "true", "false") %>);
 	$("#selIncPbShn option[value='4']").attr("selected", <% = cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",4,") > 0, "true", "false") %>);
 	$("#selIncPbShn option[value='7']").attr("selected", <% = cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",7,") > 0, "true", "false") %>);
 	$("#selIncPbShn option[value='8']").attr("selected", <% = cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",8,") > 0, "true", "false") %>);
 	$("#selIncPbShn option[value='9']").attr("selected", <% = cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",9,") > 0, "true", "false") %>);
+	$("#selIncPbShn option[value='1']").attr("selected", <% = cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",1,") > 0, "true", "false") %>);
 	<% End If %>
 }
 // 入力チェック、値セット処理
