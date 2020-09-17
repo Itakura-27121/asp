@@ -1,4 +1,4 @@
-<!-- Rev 16.11.16 jyoken_A1_11_PbShnFlag.asp -->
+<!-- Rev 20.7.31 jyoken_A1_11_PbShnFlag.asp -->
 <%
 Response.Charset = "Shift_JIS"
 
@@ -16,7 +16,7 @@ Function afInitialize_Jyoken_PbShnFlag(xIndex)
 		xstrInitJyoken_PbShnFlag = "," & CStr(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_PBSHN_FLAG, 0)) & ","
 	Else
 		If xIndex = 1 Then
-			xstrInitJyoken_PbShnFlag = ",1,3,"
+			xstrInitJyoken_PbShnFlag = ",1,2,3,4,"
 		End If
 	End If
 	'正常終了
@@ -31,9 +31,12 @@ Sub asCreateHtml_JyokenInput_PbShnFlag()
 %>
 <select size="4" name="selIncPbShn" id="selIncPbShn" class="MultipleSelectBox" multiple>
 	<option value="1" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",1,") > 0, "selected", "")%>>ＮＢ</option>
-	<option value="2" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",2,") > 0, "selected", "")%>>ＰＢ</option>
-	<option value="3" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",3,") > 0, "selected", "")%>>留型手印</option>
-	<option value="9" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",9,") > 0, "selected", "")%>>企業ＰＢ</option>
+	<option value="2" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",2,") > 0, "selected", "")%>>国分オリジナル商品</option>
+	<option value="3" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",3,") > 0, "selected", "")%>>留型</option>
+	<option value="4" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",4,") > 0, "selected", "")%>>手印</option>
+	<option value="7" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",7,") > 0, "selected", "")%>>FS用商品</option>
+	<option value="8" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",8,") > 0, "selected", "")%>>物流受託用PB</option>
+	<option value="9" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",9,") > 0, "selected", "")%>>PB（企業PB）</option>
 </select>
 <%
 End Sub
@@ -51,6 +54,9 @@ function asInitDispJyoken_PbShnFlag() {
 	$("#selIncPbShn option[value='1']").attr("selected", <% = cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",1,") > 0, "true", "false") %>);
 	$("#selIncPbShn option[value='2']").attr("selected", <% = cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",2,") > 0, "true", "false") %>);
 	$("#selIncPbShn option[value='3']").attr("selected", <% = cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",3,") > 0, "true", "false") %>);
+	$("#selIncPbShn option[value='4']").attr("selected", <% = cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",4,") > 0, "true", "false") %>);
+	$("#selIncPbShn option[value='7']").attr("selected", <% = cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",7,") > 0, "true", "false") %>);
+	$("#selIncPbShn option[value='8']").attr("selected", <% = cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",8,") > 0, "true", "false") %>);
 	$("#selIncPbShn option[value='9']").attr("selected", <% = cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",9,") > 0, "true", "false") %>);
 	<% End If %>
 }
@@ -97,25 +103,43 @@ Sub asCreateHtml_JyokenDisplay_PbShnFlag()
 			xTmp = "," & CStr(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_PBSHN_FLAG, xIdx)) & ","
 			xStr = ""
 			If InStr(xTmp, ",1,") > 0 Then
-				xStr = xStr & "NB"
+				xStr = xStr & "ＮＢ"
 			End If
 			If InStr(xTmp, ",2,") > 0 Then
 				If xStr <> "" Then
 					xStr = xStr & ", "
 				End If
-				xStr = xStr & "PB"
+				xStr = xStr & "国分オリジナル商品"
 			End If
 			If InStr(xTmp, ",3,") > 0 Then
 				If xStr <> "" Then
 					xStr = xStr & ", "
 				End If
-				xStr = xStr & "留型手印"
+				xStr = xStr & "留型"
+			End If
+			If InStr(xTmp, ",4,") > 0 Then
+				If xStr <> "" Then
+					xStr = xStr & ", "
+				End If
+				xStr = xStr & "手印"
+			End If
+			If InStr(xTmp, ",7,") > 0 Then
+				If xStr <> "" Then
+					xStr = xStr & ", "
+				End If
+				xStr = xStr & "FS用商品"
+			End If
+			If InStr(xTmp, ",8,") > 0 Then
+				If xStr <> "" Then
+					xStr = xStr & ", "
+				End If
+				xStr = xStr & "物流受託用PB"
 			End If
 			If InStr(xTmp, ",9,") > 0 Then
 				If xStr <> "" Then
 					xStr = xStr & ", "
 				End If
-				xStr = xStr & "その他"
+				xStr = xStr & "PB（企業PB）"
 			End If
 		Call asCreateHtml_JyokenDisplay_Common("PB商品", xStr)
 		End If
@@ -125,42 +149,6 @@ End Sub
 
 
 <%
-'SQLの条件文を作成する(Rev 13.9.26：使用終了、asCreateSQL_Where_PbShnFlagに差し替え)
-Function afCreateSQL_Where_PbShnFlag(xSessionId, xWorkDateTime, xWorkIndex)
-	Dim xTmp
-	Dim xSql
-	afCreateSQL_Where_PbShnFlag = ""
-	
-	If aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_PBSHN_FLAG, xWorkIndex) <> "" Then
-		xTmp = "," & CStr(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_PBSHN_FLAG, xWorkIndex)) & ","
-		xSql = " AND TBL_検索対象.PB商品 IN ("
-		If InStr(xTmp, ",1,") > 0 Then
-			xSql = xSql & "1"
-		End If
-		If InStr(xTmp, ",2,") > 0 Then
-			If xSql <> "" Then
-				xSql = xSql & ","
-			End If
-			xSql = xSql & "2"
-		End If
-		If InStr(xTmp, ",3,") > 0 Then
-			If xSql <> "" Then
-				xSql = xSql & ","
-			End If
-			xSql = xSql & "3"
-		End If
-		If InStr(xTmp, ",9,") > 0 Then
-			If xSql <> "" Then
-				xSql = xSql & ","
-			End If
-			xSql = xSql & "9"
-		End If
-		xSql = xSql & ")"
-	End If
-	
-	afCreateSQL_Where_PbShnFlag = xSql
-End Function
-
 Sub asCreateSQL_Where_PbShnFlag(ByVal vstrSessionId, ByVal vstrWorkDateTime, ByVal vintWorkIndex, ByRef rSqlControlInfo)
 	Dim xIdx
 	Dim xstrTemp
