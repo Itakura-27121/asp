@@ -122,9 +122,9 @@ Dim xWhere
 	xSQL = xSQL & " ROW_NUMBER() OVER(ORDER BY TBL.婇嬈CD,TBL.揦曑CD) AS 斣崋"
 	xSQL = xSQL & " FROM ("
 	xSQL = xSQL & " SELECT "
-	xSQL = xSQL & " MAIN_揦曑.婇嬈CD,"
-	xSQL = xSQL & " MAIN_揦曑.揦曑CD,"
-	xSQL = xSQL & " MAIN_揦曑.揦曑柤徧,"	
+	xSQL = xSQL & " M_揦曑.婇嬈CD,"
+	xSQL = xSQL & " M_揦曑.揦曑CD,"
+	xSQL = xSQL & " M_揦曑.揦曑柤徧,"	
 	xSQL = xSQL & " M_暔棳据腊塩嬈強揦曑娭楢.巇擖愭CD,"
 	xSQL = xSQL & " CASE WHEN M_暔棳据腊塩嬈強揦曑娭楢.巇擖愭CD IS NOT NULL"
 	xSQL = xSQL & "      THEN "
@@ -134,11 +134,11 @@ Dim xWhere
 	xSQL = xSQL & "               END"
 	xSQL = xSQL & "      ELSE 'NOCHECK'"
 	xSQL = xSQL & "      END AS 联棑, "	
-	xSQL = xSQL & " ROW_NUMBER() OVER(ORDER BY MAIN_揦曑.婇嬈CD,MAIN_揦曑.揦曑CD) AS 弴斣 "
-	xSQL = xSQL & " FROM M_揦曑 AS MAIN_揦曑"
+	xSQL = xSQL & " ROW_NUMBER() OVER(ORDER BY M_揦曑.婇嬈CD,M_揦曑.揦曑CD) AS 弴斣 "
+	xSQL = xSQL & " FROM M_揦曑"
 	xSQL = xSQL & " LEFT JOIN M_暔棳据腊塩嬈強揦曑娭楢"
-	xSQL = xSQL & "      ON   M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD   = MAIN_揦曑.婇嬈CD AND "
-	xSQL = xSQL & "           M_暔棳据腊塩嬈強揦曑娭楢.揦曑CD   = MAIN_揦曑.揦曑CD AND " 
+	xSQL = xSQL & "      ON   M_暔棳据腊塩嬈強揦曑娭楢.婇嬈CD   = M_揦曑.婇嬈CD AND "
+	xSQL = xSQL & "           M_暔棳据腊塩嬈強揦曑娭楢.揦曑CD   = M_揦曑.揦曑CD AND " 
 	xSQL = xSQL & "           M_暔棳据腊塩嬈強揦曑娭楢.暔棳据腊CD = " & aplngButuCd  & " AND " 
 	xSQL = xSQL & "           M_暔棳据腊塩嬈強揦曑娭楢.塩嬈強CD   = " & aplngEigyoCd & " AND "  
 	xSQL = xSQL & "           M_暔棳据腊塩嬈強揦曑娭楢.巇擖愭CD   = " & aplngShireCd 
@@ -146,22 +146,11 @@ Dim xWhere
 	xSQL = xSQL & "        ON M_暔棳据腊塩嬈強揦曑娭楢.巇擖愭CD = M_暔棳据腊.巇擖愭CD AND "
 	xSQL = xSQL & "	          M_暔棳据腊塩嬈強揦曑娭楢.暔棳据腊CD = M_暔棳据腊.暔棳据腊CD "
 	If Session("wk_ComCD") = P_CON_BUTSURYU_KIGYO_CODE Then
-		xSQL = xSQL & " WHERE MAIN_揦曑.婇嬈CD IN (SELECT DISTINCT 怴婇嬈CD "
+		xSQL = xSQL & " WHERE M_揦曑.婇嬈CD IN (SELECT DISTINCT 怴婇嬈CD "
 		xSQL = xSQL & "                           FROM MNT_暔棳据腊棙梡婇嬈CD愗懼 WITH(NOLOCK) "
-        '堏峴揦曑偼堏峴愭偲堏峴尦偲偱俀儗僐乕僪拪弌偝傟偰偟傑偆偺偱丄俀審埲忋偁傞応崌偼堏峴愭婇嬈偺傒偱峣傝崬傓丅
-        xSQL = xSQL & "                          WHERE 怴婇嬈CD <> CASE WHEN ( "
-        xSQL = xSQL & "                                                       SELECT COUNT(*) "
-        xSQL = xSQL & "                                                         FROM M_揦曑 WITH(NOLOCK) "
-        xSQL = xSQL & "                                                        INNER JOIN MNT_暔棳据腊棙梡婇嬈CD愗懼 WITH(NOLOCK) "
-        xSQL = xSQL & "                                                           ON MNT_暔棳据腊棙梡婇嬈CD愗懼.怴婇嬈CD = M_揦曑.婇嬈CD "
-        xSQL = xSQL & "                                                        WHERE M_揦曑.揦曑CD = MAIN_揦曑.揦曑CD "
-        xSQL = xSQL & "                                                      ) > 1 "
-        xSQL = xSQL & "                                                 THEN 媽婇嬈CD "
-        xSQL = xSQL & "                                                 ELSE 999999999 "
-        xSQL = xSQL & "                                            END "
 		xSQL = xSQL & "                        ) "
 	Else
-		xSQL = xSQL & " WHERE MAIN_揦曑.婇嬈CD = " & Session("wk_ComCD")
+		xSQL = xSQL & " WHERE M_揦曑.婇嬈CD = " & Session("wk_ComCD")
 	End If
 	xSQL = xSQL & " ) AS TBL "
 	xSQL = xSQL & " WHERE  ( " 
