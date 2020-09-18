@@ -141,15 +141,19 @@ Dim xWhere
 	xSQL = xSQL & "           M_暔棳据腊塩嬈強揦曑娭楢.揦曑CD   = M_揦曑.揦曑CD AND " 
 	xSQL = xSQL & "           M_暔棳据腊塩嬈強揦曑娭楢.暔棳据腊CD = " & aplngButuCd  & " AND " 
 	xSQL = xSQL & "           M_暔棳据腊塩嬈強揦曑娭楢.塩嬈強CD   = " & aplngEigyoCd & " AND "  
-	xSQL = xSQL & "           M_暔棳据腊塩嬈強揦曑娭楢.塩嬈強CD   = " & aplngEigyoCd & " AND "   
 	xSQL = xSQL & "           M_暔棳据腊塩嬈強揦曑娭楢.巇擖愭CD   = " & aplngShireCd 
 	xSQL = xSQL & " LEFT JOIN M_暔棳据腊 "
 	xSQL = xSQL & "        ON M_暔棳据腊塩嬈強揦曑娭楢.巇擖愭CD = M_暔棳据腊.巇擖愭CD AND "
 	xSQL = xSQL & "	          M_暔棳据腊塩嬈強揦曑娭楢.暔棳据腊CD = M_暔棳据腊.暔棳据腊CD "
 	If Session("wk_ComCD") = P_CON_BUTSURYU_KIGYO_CODE Then
+        '堏峴揦曑偼怴婇嬈偺揦曑偺傒傪拪弌懳徾偲偡傞丅
 		xSQL = xSQL & " WHERE M_揦曑.婇嬈CD IN (SELECT DISTINCT 怴婇嬈CD "
 		xSQL = xSQL & "                           FROM MNT_暔棳据腊棙梡婇嬈CD愗懼 WITH(NOLOCK) "
-		xSQL = xSQL & "                        ) "
+        xSQL = xSQL & "                        ) "
+        xSQL = xSQL & "   AND NOT EXISTS (SELECT * FROM MNT_僀乕僩傾儞僪堏峴揦曑忣曬 WITH(NOLOCK) "
+        xSQL = xSQL & "                    WHERE MNT_僀乕僩傾儞僪堏峴揦曑忣曬.媽婇嬈CD = M_揦曑.婇嬈CD "
+        xSQL = xSQL & "                      AND MNT_僀乕僩傾儞僪堏峴揦曑忣曬.媽揦曑CD = M_揦曑.揦曑CD "
+        xSQL = xSQL & "                  ) "
 	Else
 		xSQL = xSQL & " WHERE M_揦曑.婇嬈CD = " & Session("wk_ComCD")
 	End If
