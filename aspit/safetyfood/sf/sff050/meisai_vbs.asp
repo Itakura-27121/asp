@@ -199,8 +199,8 @@ Function afInitialize_Meisai()
 			xSql = xSql & "        END AS 終売フラグ"
 			Call xParameterList.AddVarchar(Replace(Trim(CStr(Request("hidKijyunDate"))), "/", ""), 8)	'メーカー終売日:Varchar(8)
 			xSql = xSql & "     , CASE WHEN [UM_K商品マスタ基本属性部].[JIコード] IS NULL"
-			xSql = xSql & "       THEN (CASE [M_DFS商品情報_基本].[PB／NB分類コード] WHEN 2 THEN 'PB' WHEN 3 THEN '留型<br>手印' WHEN 9 THEN '企業PB' ELSE '' END)"
-			xSql = xSql & "       ELSE (CASE [UM_K商品マスタ基本属性部].[ＰＢサイン] WHEN 2 THEN 'PB' WHEN 3 THEN '留型<br>手印' WHEN 9 THEN '企業PB' ELSE '' END)"
+			xSql = xSql & "       THEN (CASE [M_DFS商品情報_基本].[PB／NB分類コード] WHEN 2 THEN '国分オリジナル商品' WHEN 3 THEN '留型' WHEN 4 THEN '手印' WHEN 7 THEN 'FS用商品' WHEN 8 THEN '物流受託用PB' WHEN 9 THEN 'PB（企業PB）' ELSE '' END)"
+			xSql = xSql & "       ELSE (CASE [UM_K商品マスタ基本属性部].[ＰＢサイン] WHEN 2 THEN '国分オリジナル商品' WHEN 3 THEN '留型' WHEN 4 THEN '手印' WHEN 7 THEN 'FS用商品' WHEN 8 THEN '物流受託用PB' WHEN 9 THEN 'PB（企業PB）' ELSE '' END)"
 			xSql = xSql & "       END AS ＰＢサイン"
 			xSql = xSql & "     , [dbo].[fn_FormatMoney2](CASE WHEN UM_K商品マスタ仕入先別属性部.新_適用開始日 <= ?"
 			xSql = xSql & "       THEN CASE WHEN UM_K商品マスタ仕入先別属性部.新_ケース単価優先サイン = '1' THEN UM_K商品マスタ仕入先別属性部.新_ケース仕入単価 ELSE UM_K商品マスタ仕入先別属性部.新_バラ仕入単価 END"
