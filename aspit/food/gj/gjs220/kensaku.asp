@@ -19,6 +19,7 @@
 '*                                          ユーザID単位での店舗情報保持機能追加 by 樋野
 '*  更新履歴      : Rev 12.10.2 ログ埋め込み（ボタン制御処理/店舗選択件数表示追加） by 土井  
 '*                : Rev 17.8.30 No.17_049  受注データダウンロード画面の抽出条件機能追加(イートアンド専用)(s-747) by 藤本
+'*                : Rev 20.10.1  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 鈴木
 '************************************************************************
 %>
 <html>
@@ -219,13 +220,13 @@ function afInputChk(vButtonKubun)
 			return false;
 		}
 	}
-	//特別ボタン押下時のみ
-	if (vButtonKubun == 3){
-		if (frmKensaku.selKigyo.value=='NOSELECT'){
-			alert("企業を選択してください");
-			return false;
-		}	
-	}
+	//特別ボタン押下時のみ ※Rev 20.10.1 コメント化
+	//if (vButtonKubun == 3){
+	//	if (frmKensaku.selKigyo.value=='NOSELECT'){
+	//		alert("企業を選択してください");
+	//		return false;
+	//	}	
+	//}
 	if (frmKensaku.selTenpo.value==''){
 		alert("店舗を選択してください");
 		return false;
