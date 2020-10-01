@@ -486,7 +486,7 @@ function asCheckInput(){
                 return false;
             }
 
-            //数量のマイナスチェック　これ
+            //数量のマイナスチェック
             if( $(this).val() < 0 ){
                 alert("振替数量がマイナスで入力されています");
                 $(this).focus();
@@ -534,7 +534,7 @@ function asCheckInput(){
                 return false;
             }
 
-            //数量のマイナスチェック　これ
+            //数量のマイナスチェック
             if( $(this).val() < 0 ){
                 alert("振替数量がマイナスで入力されています");
                 $(this).focus();
