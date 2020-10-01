@@ -6,10 +6,8 @@
 '*  機能概要        : 物流センターセレクト共通処理
 '*  備考            : 
 '*  更新履歴        : Rev 15.12.25 新規作成 by 田坂
-'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
+'*                  : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '************************************************************************
-    '■物流センター利用企業CD
-    Const P_CON_BUTSURYU_KIGYO_CODE = "92005000"
 
 '************************************************************************
 '*  関数名      : Function cfIsExistButsuryuCenter_thf420_List_Param
@@ -64,6 +62,10 @@ Sub afCreateSqlButsuryuCenter_thf420(ByRef rSql _
                                     ,ByVal vDisplayNoSelect _
                                     ,ByVal vValueType _
                                     )
+    '■物流センター利用企業CD
+    Dim P_CON_BUTSURYU_KIGYO_CODE
+    P_CON_BUTSURYU_KIGYO_CODE = "92005000"
+
     rSql = ""
     If vDisplayNoSelect Then
         '選択無しを表示する場合
