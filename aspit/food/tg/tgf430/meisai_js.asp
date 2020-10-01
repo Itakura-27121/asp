@@ -14,6 +14,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*				: Rev 15.2.11  在庫照会からの遷移機能追加 by  末永
 '*              : Rev 15.8.6   新規登録時、振替数量が全て０の場合の振替データの不整合対応 by 高木
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 20.10.1  No.191 help-5956 振替伝票のマイナス数量入力を不可とする対応 by 西野
 '************************************************************************
 Dim xShime
 	
@@ -445,6 +446,7 @@ function afShowUpdateResult(vMessage) {
 '*	備考        : true:チェックOK、false:チェックNG
 '*  更新履歴	: Rev 13.11.19 新規作成 by 成尾
 '*              : Rev 15.8.6   新規登録時、振替数量が全て０の場合の振替データの不整合対応 by 高木
+'*              : Rev 20.10.1  No.191 help-5956 振替伝票のマイナス数量入力を不可とする対応 by 西野
 '************************************************************************
 %>
 function asCheckInput(){
@@ -479,6 +481,14 @@ function asCheckInput(){
         $("[id^='idMeisaiSyokuzaiFurikaeSuryou']").each(function() {
             if( $(this).val().replace(/(^\s+)|(\s+$)/g, "") == "" ){
                 alert("明細をキャンセルしたい場合は数量０で入力してください");
+                $(this).focus();
+                xflag = 1;
+                return false;
+            }
+
+            //数量のマイナスチェック　これ
+            if( $(this).val() < 0 ){
+                alert("振替数量がマイナスで入力されています");
                 $(this).focus();
                 xflag = 1;
                 return false;
@@ -519,6 +529,14 @@ function asCheckInput(){
         $("[id^='idMeisaiMenuFurikaeSuryou']").each(function() {
             if( $(this).val().replace(/(^\s+)|(\s+$)/g, "") == "" ){
                 alert("明細をキャンセルしたい場合は数量０で入力してください");
+                $(this).focus();
+                xflag = 1;
+                return false;
+            }
+
+            //数量のマイナスチェック　これ
+            if( $(this).val() < 0 ){
+                alert("振替数量がマイナスで入力されています");
                 $(this).focus();
                 xflag = 1;
                 return false;
