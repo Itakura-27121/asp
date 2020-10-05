@@ -1,4 +1,4 @@
-<!-- Rev 15.8.5 layer_js.asp -->
+<!-- Rev 20.10.1 layer_js.asp -->
 <%
 Response.Charset = "Shift_JIS"
 %>
@@ -20,6 +20,7 @@ Sub csCreateJavascriptHtml_ShokuzaiSearchLayer(ByVal vMotoTenpo, ByVal vSakiTenp
 '*  峏怴棜楌	: Rev 15.2.11 怴婯嶌惉 by 枛塱
 '*              : Rev 15.8.5   儁乕僕慗堏帪丄専嶕忦審偱巜掕偺抣偑柍岠偵側傞晄嬶崌懳墳 by 崅栘
 '*				: Rev 16.3.2   No.15_068 攝憲晹栧偺怳懼揱昜惂屼 by 峕嶈
+'*              : Rev 20.10.1  No.191 help-5956 怳懼揱昜偺儅僀僫僗悢検擖椡傪晄壜偲偡傞懳墳 by 惣栰
 '************************************************************************
 %>
 
@@ -190,6 +191,14 @@ function afShokuzaiSentakuMethod(vObj){
                         $("#idExistFubi").val(1);
                         return false;
                     }
+
+                    //怳懼悢検-喜沤联 
+                    if ( Number($("#idMeisaiSyokuzaiFurikaeSuryou_" + xSyokuzaiIdx).val()) < 0 ){
+                        alert("怳懼悢検偑儅僀僫僗偺抣偵側偭偰偄傑偡丅")
+                        $('#idMeisaiSyokuzaiFurikaeSuryou_' + xSyokuzaiIdx).focus();
+                        $("#idExistFubi").val(1);
+                        return false;
+                    }
 					
                     if(Number(xSyokuzaiSuryou) > 9999999.999 || (Number(xSyokuzaiSuryou)+'.').match(/\.\d*/)[0].length - 1 > 3){
                         alert("悢検寘悢偑惂尷傪挻偊偰偄傑偡丅");
@@ -256,6 +265,14 @@ function afShokuzaiSentakuMethod(vObj){
 					
                     // 怳懼悢検-悢抣联
                     if (!cfValidateIsNumeric_ById('idMeisaiSyokuzaiFurikaeSuryou_' + xSyokuzaiIdx)){
+                        $('#idMeisaiSyokuzaiFurikaeSuryou_' + xSyokuzaiIdx).focus();
+                        $("#idExistFubi").val(1);
+                        return false;
+                    }
+
+                    //怳懼悢検-喜沤联
+                    if ( Number($("#idMeisaiSyokuzaiFurikaeSuryou_" + xSyokuzaiIdx).val()) < 0 ){
+                        alert("怳懼悢検偑儅僀僫僗偺抣偵側偭偰偄傑偡丅")
                         $('#idMeisaiSyokuzaiFurikaeSuryou_' + xSyokuzaiIdx).focus();
                         $("#idExistFubi").val(1);
                         return false;
@@ -328,6 +345,14 @@ function afShokuzaiSentakuMethod(vObj){
 					
                     // 怳懼悢検-悢抣联
                     if (!cfValidateIsNumeric_ById('idMeisaiSyokuzaiFurikaeSuryou_' + xSyokuzaiIdx)){
+                        $('#idMeisaiSyokuzaiFurikaeSuryou_' + xSyokuzaiIdx).focus();
+                        $("#idExistFubi").val(1);
+                        return false;
+                    }
+
+                    //怳懼悢検-喜沤联
+                    if ( Number($("#idMeisaiSyokuzaiFurikaeSuryou_" + xSyokuzaiIdx).val()) < 0 ){
+                        alert("怳懼悢検偑儅僀僫僗偺抣偵側偭偰偄傑偡丅")
                         $('#idMeisaiSyokuzaiFurikaeSuryou_' + xSyokuzaiIdx).focus();
                         $("#idExistFubi").val(1);
                         return false;
