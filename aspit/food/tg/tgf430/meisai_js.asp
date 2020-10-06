@@ -241,9 +241,9 @@ $(function(){
     });
     
     // 振替数量-数値変更時（入力方法：メニュー）
-    $(".MeisaiMenuShokuzaiInput").change(function(event){
-        afMenuFurikaeSuryoChange($(this));
-    });
+    // $(".MeisaiMenuShokuzaiInput").change(function(event){
+    //     afMenuFurikaeSuryoChange($(this));
+    // });
     
     $(".MeisaiMenuSyokuzaibetuHyouji").click(function(event){
         afAjax_ReloadSyokuzaibetuHyoujiSearchLayer();
