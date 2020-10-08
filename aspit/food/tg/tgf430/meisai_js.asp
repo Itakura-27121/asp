@@ -511,7 +511,7 @@ function asCheckInput(){
 
             //単価のﾏｲﾅｽﾁｪｯｸ
 		    if( $(this).val() < 0 ){
-		        alert("振替単価がマイナスで入力されています。");
+		        alert("振替単価がマイナスの値になっています。");
 		        $(this).focus();
 		        xflag = 1;
 		        return false;
@@ -567,7 +567,7 @@ function asCheckInput(){
 
 	        //単価のﾏｲﾅｽﾁｪｯｸ
 		    if( $(this).val() < 0 ){
-		        alert("振替単価がマイナスで入力されています。");
+		        alert("振替単価がマイナスの値になっています。");
 		        $(this).focus();
 		        xflag = 1;
 		        return false;
