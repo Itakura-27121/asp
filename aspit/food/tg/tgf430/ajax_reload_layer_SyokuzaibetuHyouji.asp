@@ -27,7 +27,6 @@ call SyokuzaibetuHyouji()
 '*  更新履歴	: Rev 13.11.19 新規作成 by 成尾
 '*              : Rev 15.1.14  データ修正不可時食材表示機能追加(不具合対応) by tamura
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
-'*              : Rev 20.10.1  No.191 help-5956 振替伝票のマイナス数量・単価入力を不可とする対応 by 西野
 '************************************************************************
 function SyokuzaibetuHyouji()
 	Dim objBASP
@@ -243,7 +242,7 @@ function SyokuzaibetuHyouji()
 			<%if xintReadOnlyFlag = 1 then%>
 				<td class="cell_field cell_left" id="idShokuzaibetsu_Tekiyou_<% = xIdx %>" name="<%= xIdx %>"><% = xMenuShokuzaiTbl(12, xIdx) %></td>
 			<%else%>
-            	<td class="cell_field" id="idShokuzaibetsu_Tekiyou_<% = xIdx %>" name="<%= xIdx %>"><input type="text" class="" name="<% = xIdx %>" id="idInputSyokuzaibetsuTekiyou_<% = xIdx %>" value="<% = xMenuShokuzaiTbl(12, xIdx) %>" maxlength="25" size="26" style="width:100%;" onchange="asSyokuzaiHyoujiCheckInput(1,'idInputSyokuzaibetsuTekiyou_',<% = xIdx %>);"></td>
+            	<td class="cell_field" id="idShokuzaibetsu_Tekiyou_<% = xIdx %>" name="<%= xIdx %>"><input type="text" class="" name="<% = xIdx %>" id="idInputSyokuzaibetsuTekiyou_<% = xIdx %>" value="<% = xMenuShokuzaiTbl(12, xIdx) %>" maxlength="25" size="26" style="width:100%;" onchange="asSyokuzaiHyoujiCheckInput(3,'idInputSyokuzaibetsuTekiyou_',<% = xIdx %>);"></td>
             <%end if%>
         </tr>
         <% Next %>
