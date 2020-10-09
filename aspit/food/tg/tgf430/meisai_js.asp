@@ -1856,7 +1856,7 @@ function afTargetShokuzaiSentakuMethod(vShokuzaiCd,vShokuzaiNm,vShokuzaiTani, vI
                     }
 						
                     if(Number(xintTanka) > 9999999.99 || (Number(xintTanka)+'.').match(/\.\d*/)[0].length - 1 > 2){
-                        alert("振替単価桁数が制限を超えています。");
+                        alert("単価桁数が制限を超えています。");
                         $("#idExistFubi").val(1);
                         $('#idMeisaiSyokuzaiTanka_' + xSyokuzaiIdx).focus();
                         return false;
@@ -1934,7 +1934,7 @@ function afTargetShokuzaiSentakuMethod(vShokuzaiCd,vShokuzaiNm,vShokuzaiTani, vI
                     }
 						
                     if(Number(xintTanka) > 9999999.99 || (Number(xintTanka)+'.').match(/\.\d*/)[0].length - 1 > 2){
-                        alert("振替単価桁数が制限を超えています。");
+                        alert("単価桁数が制限を超えています。");
                         $("#idExistFubi").val(1);
                         $('#idMeisaiSyokuzaiTanka_' + xSyokuzaiIdx).focus();
                         return false;
