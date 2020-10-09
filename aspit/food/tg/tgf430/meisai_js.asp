@@ -1842,7 +1842,7 @@ function afTargetShokuzaiSentakuMethod(vShokuzaiCd,vShokuzaiNm,vShokuzaiTani, vI
 						
                     //単価-ﾏｲﾅｽﾁｪｯｸ
                     if ( Number($("#idMeisaiSyokuzaiTanka_" + xSyokuzaiIdx).val()) < 0 ){
-                        alert("単価がマイナスの値になっています。")
+                        alert("振替単価がマイナスの値になっています。")
                         $('#idMeisaiSyokuzaiTanka_' + xSyokuzaiIdx).focus();
                         $("#idExistFubi").val(1);
                         return false;
@@ -1920,7 +1920,7 @@ function afTargetShokuzaiSentakuMethod(vShokuzaiCd,vShokuzaiNm,vShokuzaiTani, vI
 						
                     //単価-ﾏｲﾅｽﾁｪｯｸ
                     if ( Number($("#idMeisaiSyokuzaiTanka_" + xSyokuzaiIdx).val()) < 0 ){
-                        alert("単価がマイナスの値になっています。")
+                        alert("振替単価がマイナスの値になっています。")
                         $('#idMeisaiSyokuzaiTanka_' + xSyokuzaiIdx).focus();
                         $("#idExistFubi").val(1);
                         return false;
@@ -2000,7 +2000,7 @@ function afTargetShokuzaiSentakuMethod(vShokuzaiCd,vShokuzaiNm,vShokuzaiTani, vI
 						
                     //単価-ﾏｲﾅｽﾁｪｯｸ
                     if ( Number($("#idMeisaiSyokuzaiTanka_" + xSyokuzaiIdx).val()) < 0 ){
-                        alert("単価がマイナスの値になっています。")
+                        alert("振替単価がマイナスの値になっています。")
                         $('#idMeisaiSyokuzaiTanka_' + xSyokuzaiIdx).focus();
                         $("#idExistFubi").val(1);
                         return false;
