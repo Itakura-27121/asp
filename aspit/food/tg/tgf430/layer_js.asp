@@ -1,4 +1,4 @@
-<!-- Rev 15.9.3 layer_js.asp -->
+<!-- Rev 20.10.1 layer_js.asp -->
 <%
 Response.Charset = "Shift_JIS"
 %>
@@ -12,6 +12,7 @@ Sub asCreateJavascriptHtml_SearchLayer()
 '*  更新履歴	: Rev 13.11.19 新規作成 by 成尾
 '*            　: Rev 14.5.21 レシピ展開DLLオブジェクト作成処理変更 by 福岡
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 20.10.1  No.191 help-5956 振替伝票のマイナス数量・単価入力を不可とする対応 by 西野
 '************************************************************************
 %>
 
@@ -70,10 +71,17 @@ $(function(){
         <%' 単価の必須ﾁｪｯｸ %>
 	    $("[id^='idInputShokuzaibetsu']").each(function() {
 		    if( $(this).val().replace(/(^\s+)|(\s+$)/g, "") == "" ){
-			    alert("振替単価を入力してください");
+		        alert("振替単価を入力してください。");
                 $(this).focus();
                 xflag = 1;
                 return false;
+		    }
+
+		    if( $(this).val() < 0 ){
+		        alert("振替単価がマイナスの値になっています。");
+		        $(this).focus();
+		        xflag = 1;
+		        return false;
 		    }
 	    });
 	    
