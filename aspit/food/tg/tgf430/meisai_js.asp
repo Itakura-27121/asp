@@ -762,7 +762,7 @@ function afShokuzaiFurikaeSuryoChange(vObj){
 	
 	//単価-ﾏｲﾅｽﾁｪｯｸ
     if ( Number($("#idMeisaiSyokuzaiTanka_" + xSyokuzaiIdx).val()) < 0 ){
-        alert("単価がマイナスの値になっています。")
+        alert("振替単価がマイナスの値になっています。")
         $('#idMeisaiSyokuzaiTanka_' + xSyokuzaiIdx).focus();
         $("#idExistFubi").val(1);
         return false;
@@ -1221,7 +1221,7 @@ function asSyokuzaiHyoujiCheckInput(vCheckKbn,vObjNm,vIdx){
 	        
 	        <%' ﾏｲﾅｽﾁｪｯｸ(単価) %>
 	        if ( Number($("#"+vObjNm + vIdx).val()) < 0 ){
-	            alert("単価がマイナスの値になっています。");
+	            alert("振替単価がマイナスの値になっています。");
 		        $("#"+ vObjNm + vIdx).focus();
 	            $("#idExistFubi").val(1);
 	            return false;
