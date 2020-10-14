@@ -15,6 +15,7 @@ Response.Clear()
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.8 新規作成 by 八太
 '*              : Rev 18.10.16 No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
+'*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
 '************************************************************************
     
     '--------------------------------------------------------
@@ -3474,6 +3475,7 @@ Sub asCreateHtmlKensakuJyoken_Shokuzai()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.8 新規作成 by　八太
+'*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
 '************************************************************************
     Dim xstrOutputShokuzaiName
     Dim xstrShokuzaiCd
@@ -3502,7 +3504,7 @@ Sub asCreateHtmlKensakuJyoken_Shokuzai()
         <tr>
             <td>食材名</td>
             <td>：</td>
-            <td><span id="idKigyoShokuzaiLabel_Jyoken"><% cwStr(cfHtmlEncode(xstrOutputShokuzaiName)) %></span><span id="idGyoshaShokuzaiLabel_Jyoken"></span></td>
+            <td><span id="idKigyoShokuzaiLabel_Jyoken"><% cwStr(xstrOutputShokuzaiName) %></span><span id="idGyoshaShokuzaiLabel_Jyoken"></span></td>
         </tr>
     </table>
 <%
@@ -3517,6 +3519,7 @@ Sub asCreateHtmlKensakuJyoken_KigyoAndShokuzai()
 '*  備考        : 食材はステータスも同時表示
 '*  更新履歴    : Rev 16.2.8 新規作成 by　八太
 '*              : Rev 18.10.16 No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
+'*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
 '************************************************************************
     Dim xstrOutputKigyoName
     Dim xstrOutputShokuzaiName
@@ -3565,17 +3568,17 @@ Sub asCreateHtmlKensakuJyoken_KigyoAndShokuzai()
         <tr>
             <td>企業名</td>
             <td>：</td>
-            <td><% cwStr(cfHtmlEncode(xstrOutputKigyoName)) %></td>
+            <td><% cwStr(xstrOutputKigyoName) %></td>
         </tr>
         <tr>
             <td>食材名[企業]</td>
             <td>：</td>
-            <td><span id="idKigyoShokuzaiLabel_Jyoken"><% cwStr(cfHtmlEncode(xstrOutputShokuzaiName)) %></span></td>
+            <td><span id="idKigyoShokuzaiLabel_Jyoken"><% cwStr(xstrOutputShokuzaiName) %></span></td>
         </tr>
         <tr>
             <td><span style="visibility:hidden;">食材名</span>[仕入先]</td>
             <td>：</td>
-            <td><span id="idGyoshaShokuzaiLabel_Jyoken"><% cwStr(cfHtmlEncode(xstrOutputGyoshaShokuzaiName)) %></span><span id="idShokuzaiStatus_Jyoken"><% cwStr(xstrOutputShokuzaiStatus) %></span></td>
+            <td><span id="idGyoshaShokuzaiLabel_Jyoken"><% cwStr(xstrOutputGyoshaShokuzaiName) %></span><span id="idShokuzaiStatus_Jyoken"><% cwStr(xstrOutputShokuzaiStatus) %></span></td>
         </tr>
     </table>
 <%
@@ -3589,6 +3592,7 @@ Sub asCreateHtmlKensakuJyoken_Kigyo()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.8 新規作成 by　八太
+'*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
 '************************************************************************
     Dim xstrOutputKigyoName
 
@@ -3599,7 +3603,7 @@ Sub asCreateHtmlKensakuJyoken_Kigyo()
         <tr>
             <td>企業名</td>
             <td>：</td>
-            <td><% cwStr(cfHtmlEncode(xstrOutputKigyoName)) %></td>
+            <td><% cwStr(xstrOutputKigyoName) %></td>
         </tr>
     </table>
 <%
@@ -3695,6 +3699,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Shokuzai_Shokuzai(byVal vIdx)
 '*  引数        : ByVal vIdx : インデックス
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.8 新規作成 by　八太
+'*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
 '************************************************************************
 
 	Dim xFieldClass
@@ -3862,7 +3867,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Shokuzai_Shokuzai(byVal vIdx)
     <% If apstrWkComType = CON_HONBU Then %>
 	<td class="<% cwStr(xFieldClass) %> cell_left" id="tdTenpoCd_<% cwStr(vIdx) %>" nowrap>
         <a href="#" onclick="asOpenPopupDetailLayer(<% cwStr(vIdx) %>);">
-    		<% cwStr(cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_TENPO_CD, vIdx))) %>
+    		<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_TENPO_CD, vIdx)) %>
         </a>
 	</td>
     <% End If %>
@@ -3870,11 +3875,11 @@ Sub asCreateHtml_MeisaiSearch_TableField_Shokuzai_Shokuzai(byVal vIdx)
     <% '１．店舗名' %>
     <td class="<% cwStr(xFieldClass & xarrBackgroundRed(1)) %> cell_left" id="tdTenpoName_<% cwStr(vIdx) %>" nowrap>
         <a href="#" onclick="asOpenPopupDetailLayer(<% cwStr(vIdx) %>);">
-            <% cwStr(cfHtmlEncode(xstrTenpoName)) %>
+            <% cwStr(xstrTenpoName) %>
             <% If xstrTenpoName <> "" And xstrTenpoNameAdd <> "" Then %>
                 <br />
             <% End If %>
-            <% cwStr(cfHtmlEncode(xstrTenpoNameAdd)) %>    
+            <% cwStr(xstrTenpoNameAdd) %>    
         </a>
 		<input type="hidden" id="lngRowIndex_<% cwStr(vIdx) %>" value="<% cwStr(vIdx) %>" />
 		<input type="hidden" id="lngKigyoCode_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_KIGYO_CD, vIdx)) %>" />
@@ -3891,28 +3896,28 @@ Sub asCreateHtml_MeisaiSearch_TableField_Shokuzai_Shokuzai(byVal vIdx)
     <% '営業所名' %>
 	<% If apstrWkComType = CON_SIIRE Then %>
     <td class="<% cwStr(xFieldClass) %> cell_left" id="tdEigyoshoName_<% cwStr(vIdx) %>" nowrap>
-		<% cwStr(cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_EIGYOSHO_NAME, vIdx))) %>
+		<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_EIGYOSHO_NAME, vIdx)) %>
     </td>
 	<% End If %>
 
     <% '単価' %>
     <td class="<% cwStr(xFieldClass) %> cell_right" id="tdUnitPrice_<% cwStr(vIdx) %>" nowrap>
-        <% cwStr(cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_UNIT_PRICE, vIdx))) %>
+        <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_UNIT_PRICE, vIdx)) %>
     </td>
 
     <% '単価単位' %>
     <td class="<% cwStr(xFieldClass) %> cell_center" id="tdCost_<% cwStr(vIdx) %>" nowrap>
-        <% cwStr(cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_COST, vIdx))) %>
+        <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_COST, vIdx)) %>
     </td>
 
     <% '２．仕入先' %>
 	<% If apstrWkComType = CON_HONBU Then %>
     <td class="<% cwStr(xFieldClass & xarrBackgroundRed(2)) %> cell_left" id="tdShiiresakiName_<% cwStr(vIdx) %>" nowrap>
-        <% cwStr(cfHtmlEncode(xstrShiiresakiName)) %>
+        <% cwStr(xstrShiiresakiName) %>
         <% If xstrShiiresakiName <> "" And xstrShiiresakiNameAdd <> "" Then %>
             <br />
         <% End If %>
-        <% cwStr(cfHtmlEncode(xstrShiiresakiNameAdd)) %>    
+        <% cwStr(xstrShiiresakiNameAdd) %>    
     </td>
     <% End If %>
 
@@ -4026,6 +4031,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Gyotai_GyotaiLabel(byVal vIdx)
 '*  引数        : byVal vIdx :該当レコードのIdx（１ページ内行番号）
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.8 新規作成 by　八太
+'*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
 '************************************************************************
     Dim xlngColSpanSize
     Dim xlngGyotaiCd
@@ -4047,7 +4053,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Gyotai_GyotaiLabel(byVal vIdx)
 %>
 <tr style="height:26px">
 	<td class="cell_header cell_left" nowrap colspan="<% cwStr(xlngColSpanSize) %>" ">
-		<% cwStr(cfHtmlEncode(cStr(xlngGyotaiCd) & "：" & xstrGyotaiName)) %>
+		<% cwStr(cStr(xlngGyotaiCd) & "：" & xstrGyotaiName) %>
 	</td>
 </tr>
 <%
@@ -4060,6 +4066,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Gyotai_OBLabelWithGyotai(ByVal vIdx)
 '*  引数        : ByVal vIdx : インデックス
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.8 新規作成 by　八太
+'*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
 '************************************************************************
 
     Dim xlngColSpanSize
@@ -4082,7 +4089,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Gyotai_OBLabelWithGyotai(ByVal vIdx)
 %>
 <tr style="height:26px">
 	<td class="cell_break_level1 cell_left" nowrap colspan="<% cwStr(xlngColSpanSize) %>" id="tdOneLineAll_<% cwStr(vIdx) %>">
-		<% cwStr(cfHtmlEncode(cStr(xlngOBCd) & "：" & xstrOBName)) %>
+		<% cwStr(cStr(xlngOBCd) & "：" & xstrOBName) %>
 	</td>
 </tr>
 <%
@@ -4097,6 +4104,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Gyotai_Gyotai(ByVal vIdx)
 '*  引数        : ByVal vIdx : インデックス
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.8 新規作成 by　八太
+'*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
 '************************************************************************
 
 	Dim xFieldClass
@@ -4229,30 +4237,30 @@ Sub asCreateHtml_MeisaiSearch_TableField_Gyotai_Gyotai(ByVal vIdx)
 	<td class="<% cwStr(xFieldClass) %> cell_left" id="tdKigyoShokuzaiCd_<% cwStr(vIdx) %>" nowrap>
         <a href="#" onclick="asOpenPopupDetailLayer(<% cwStr(vIdx) %>);">
             <% If apstrWkComType = CON_HONBU Then %>
-    		    <% cwStr(cfHtmlEncode(cfIIf(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_KIGYO_SHOKUZAI_CD, vIdx) = "", "（未設定）", apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_KIGYO_SHOKUZAI_CD, vIdx)))) %>
+    		    <% cwStr(cfIIf(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_KIGYO_SHOKUZAI_CD, vIdx) = "", "（未設定）", apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_KIGYO_SHOKUZAI_CD, vIdx))) %>
             <% Else %>
-    		    <% cwStr(cfHtmlEncode(cfIIf(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOSHA_SHOKUZAI_CD, vIdx) = "", "（未設定）", apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOSHA_SHOKUZAI_CD, vIdx)))) %>
+    		    <% cwStr(cfIIf(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOSHA_SHOKUZAI_CD, vIdx) = "", "（未設定）", apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOSHA_SHOKUZAI_CD, vIdx))) %>
             <% End If %>
         </a>
 	</td>
 
     <td class="<% cwStr(xFieldClass) %> cell_left" id="tdKigyoShokuzaiName_<% cwStr(vIdx) %>" nowrap>
         <a href="#" onclick="asOpenPopupDetailLayer(<% cwStr(vIdx) %>);">
-            <% cwStr(cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_SYOKUZAI_NAME, vIdx))) %>
+            <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_SYOKUZAI_NAME, vIdx)) %>
         </a>
     </td>
 
     <td class="<% cwStr(xFieldClass) %> cell_right" id="tdUnitPrice_<% cwStr(vIdx) %>" nowrap>
-        <% cwStr(cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_UNIT_PRICE, vIdx))) %>
+        <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_UNIT_PRICE, vIdx)) %>
     </td>
 
     <td class="<% cwStr(xFieldClass) %> cell_center" id="tdCost_<% cwStr(vIdx) %>" nowrap>
-        <% cwStr(cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_COST, vIdx))) %>
+        <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_COST, vIdx)) %>
     </td>
 
 	<% If apstrWkComType = CON_HONBU Then %>
     <td class="<% cwStr(xFieldClass) %> cell_left" id="tdShiiresakiName_<% cwStr(vIdx) %>" nowrap>
-        <% cwStr(cfHtmlEncode(xstrShiiresakiName)) %>
+        <% cwStr(xstrShiiresakiName) %>
     </td>
     <% End If %>
 
@@ -4407,6 +4415,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Tenpo_TenpoLabel(byVal vIdx)
 '*  引数        : byVal vIdx :該当レコードのIdx（１ページ内行番号）
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.8 新規作成 by　八太
+'*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
 '************************************************************************
     Dim xlngColSpanSize
     Dim xlngTenpoCd
@@ -4428,7 +4437,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Tenpo_TenpoLabel(byVal vIdx)
 %>
 <tr style="height:26px">
 	<td class="cell_header cell_left" nowrap colspan="<% cwStr(xlngColSpanSize) %>" ">
-		<% cwStr(cfHtmlEncode(cStr(xlngTenpoCd) & "：" & xstrTenpoName)) %>
+		<% cwStr(cStr(xlngTenpoCd) & "：" & xstrTenpoName) %>
 	</td>
 </tr>
 <%
@@ -4443,6 +4452,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Tenpo_OBLabelWithTenpo(ByVal vIdx)
 '*  引数        : ByVal vIdx : インデックス
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.8 新規作成 by　八太
+'*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
 '************************************************************************
 
     Dim xlngColSpanSize
@@ -4465,7 +4475,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Tenpo_OBLabelWithTenpo(ByVal vIdx)
 %>
 <tr style="height:26px">
 	<td class="cell_break_level1 cell_left" nowrap colspan="<% cwStr(xlngColSpanSize) %>" id="tdOneLineAll_<% cwStr(vIdx) %>">
-		<% cwStr(cfHtmlEncode(cStr(xlngOBCd) & "：" & xstrOBName)) %>
+		<% cwStr(cStr(xlngOBCd) & "：" & xstrOBName) %>
 	</td>
 </tr>
 <%
@@ -4479,6 +4489,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Tenpo_Tenpo(ByVal vIdx)
 '*  引数        : ByVal vIdx : インデックス
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.8 新規作成 by　八太
+'*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
 '************************************************************************
 
 	Dim xFieldClass
@@ -4622,33 +4633,33 @@ Sub asCreateHtml_MeisaiSearch_TableField_Tenpo_Tenpo(ByVal vIdx)
 	<td class="<% cwStr(xFieldClass) %> cell_left" id="tdKigyoShokuzaiCd_<% cwStr(vIdx) %>" nowrap>
         <a href="#" onclick="asOpenPopupDetailLayer(<% cwStr(vIdx) %>);">
             <% If apstrWkComType = CON_HONBU Then %>
-        		<% cwStr(cfHtmlEncode(cfIIf(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_KIGYO_SHOKUZAI_CD, vIdx) = "", "（未設定）", apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_KIGYO_SHOKUZAI_CD, vIdx)))) %>
+        		<% cwStr(cfIIf(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_KIGYO_SHOKUZAI_CD, vIdx) = "", "（未設定）", apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_KIGYO_SHOKUZAI_CD, vIdx))) %>
             <% Else %>
-    		    <% cwStr(cfHtmlEncode(cfIIf(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOSHA_SHOKUZAI_CD, vIdx) = "", "（未設定）", apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOSHA_SHOKUZAI_CD, vIdx)))) %>
+    		    <% cwStr(cfIIf(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOSHA_SHOKUZAI_CD, vIdx) = "", "（未設定）", apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOSHA_SHOKUZAI_CD, vIdx))) %>
             <% End If %>
         </a>
 	</td>
 
     <td class="<% cwStr(xFieldClass) %> cell_left" id="tdKigyoShokuzaiName_<% cwStr(vIdx) %>" nowrap>
         <a href="#" onclick="asOpenPopupDetailLayer(<% cwStr(vIdx) %>);">
-            <% cwStr(cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_SYOKUZAI_NAME, vIdx))) %>
+            <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_SYOKUZAI_NAME, vIdx)) %>
         </a>
     </td>
 
     <td class="<% cwStr(xFieldClass) %> cell_right" id="tdUnitPrice_<% cwStr(vIdx) %>" nowrap>
-        <% cwStr(cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_UNIT_PRICE, vIdx))) %>
+        <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_UNIT_PRICE, vIdx)) %>
     </td>
 
     <td class="<% cwStr(xFieldClass) %> cell_center" id="tdCost_<% cwStr(vIdx) %>" nowrap>
-        <% cwStr(cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_COST, vIdx))) %>
+        <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_COST, vIdx)) %>
     </td>
 
     <% '１．仕入先' %>
 	<% If apstrWkComType = CON_HONBU Then %>
     <td class="<% cwStr(xFieldClass & xarrBackgroundRed(1)) %> cell_left" id="tdShiiresakiName_<% cwStr(vIdx) %>" nowrap>
-        <% cwStr(cfHtmlEncode(xstrShiiresakiName)) %>
+        <% cwStr(xstrShiiresakiName) %>
         <% If xstrShiiresakiNameAdd <> "" Then %>
-            <br /><% cwStr(cfHtmlEncode(xstrShiiresakiNameAdd)) %>
+            <br /><% cwStr(xstrShiiresakiNameAdd) %>
         <% End If %>
     </td>
     <% End If %>

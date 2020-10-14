@@ -19,6 +19,7 @@ Response.Clear()
 '*              : Rev 19.8.7  レスポンス対応（暫定版） by 土井
 '*              : Rev 19.9.24  No.19_026 レスポンス対応 by 川村
 '*              : Rev 20.5.25  No.154 店舗を基準に設定する場合の「使用選択設定」の表示制御(help-5587) by 川村
+'*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
 '************************************************************************
     
     '--------------------------------------------------------
@@ -4104,6 +4105,7 @@ Sub asCreateHtml_MeisaiSearch_TableFieldGyotaiWithTenpo(ByVal vIdx)
 '*  備考        : TMF430より流用
 '*  更新履歴    : Rev 16.1.6 新規作成 by　八太
 '*              : Rev 18.9.26  No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
+'*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
 '************************************************************************
 
 	Dim xdateEndDate_Hacchu
@@ -4179,7 +4181,7 @@ Sub asCreateHtml_MeisaiSearch_TableFieldGyotaiWithTenpo(ByVal vIdx)
     <td><label class="lbl_highlight_red"><% cwStr(cfIIf(xblnGyotaiNoEdit, "※", "")) %></label></td>
     <% End If %>
 	<td class="<% cwStr(xFieldClass) %> cell_left" nowrap colspan="2" id="tdGyotaiCdName_<% cwStr(vIdx) %>">
-		<% cwStr(cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOTAI_CD, vIdx)) & "：" & cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOTAI_NAME, vIdx))) %>
+		<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOTAI_CD, vIdx) & "：" & cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOTAI_NAME, vIdx))) %>
 		<input type="hidden" id="lngKigyoCode_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_KIGYO_CD, vIdx)) %>" />
 		<input type="hidden" id="lngGyotaiCode_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOTAI_CD, vIdx)) %>" />
 		<input type="hidden" id="lngTenpoCode_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_TENPO_CD, vIdx)) %>" />
@@ -4320,6 +4322,7 @@ Sub asCreateHtml_MeisaiSearch_TableFieldGyotaiLabelWithTenpo(ByVal vIdx)
 '*  引数        : ByVal vIdx : インデックス
 '*  備考        : TMF430よりロジック流用
 '*  更新履歴    : Rev 16.1.6 新規作成 by　八太
+'*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
 '************************************************************************
     Dim xlngColspanSize
 	Dim xFieldClass
@@ -4343,7 +4346,7 @@ Sub asCreateHtml_MeisaiSearch_TableFieldGyotaiLabelWithTenpo(ByVal vIdx)
     <td></td>
     <% End If %>
 	<td class="<% cwStr(xFieldClass) %> cell_left" nowrap colspan="<% cwStr(xlngColspanSize) %>" id="tdOneLineAll_<% cwStr(vIdx) %>">
-		<% cwStr(cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOTAI_CD, vIdx)) & "：" & cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOTAI_NAME, vIdx))) %>
+		<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOTAI_CD, vIdx) & "：" & cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOTAI_NAME, vIdx))) %>
 		<input type="hidden" id="lngKigyoCode_Gyotai_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_KIGYO_CD, vIdx)) %>" />
 		<input type="hidden" id="lngTenpoCode_Gyotai_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_TENPO_CD, vIdx)) %>" />
 		<input type="hidden" id="dateEndDate_Shokuzai_Gyotai_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_TREAT_END_DATE_SHOKUZAI, vIdx)) %>" />
@@ -4363,6 +4366,7 @@ Sub asCreateHtml_MeisaiSearch_TableFieldTenpoWithGyotai(ByVal vIdx)
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.6 新規作成 by　八太
 '*              : Rev 18.9.26  No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
+'*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
 '************************************************************************
 
 	Dim xdateEndDate_Hacchu
@@ -4454,7 +4458,7 @@ Sub asCreateHtml_MeisaiSearch_TableFieldTenpoWithGyotai(ByVal vIdx)
     <td></td>
     <% End If %>
 	<td class="<% cwStr(xFieldClass) %> cell_right" nowrap id="tdTenpoCd_<% cwStr(vIdx) %>">
-		<% cwStr(cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_TENPO_CD, vIdx))) %>
+		<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_TENPO_CD, vIdx)) %>
 		<input type="hidden" id="lngKigyoCode_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_KIGYO_CD, vIdx)) %>" />
 		<input type="hidden" id="lngGyotaiCode_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOTAI_CD, vIdx)) %>" />
 		<input type="hidden" id="lngTenpoCode_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_TENPO_CD, vIdx)) %>" />
@@ -4479,7 +4483,7 @@ Sub asCreateHtml_MeisaiSearch_TableFieldTenpoWithGyotai(ByVal vIdx)
         <input type="hidden" id="blnCanUseFlag_DateCheck_<% cwStr(vIdx) %>" value="<% cwStr(xblnCanUseFlag_DateCheck) %>">
 	</td>
 	<td class="<% cwStr(xFieldClass) %> cell_left" id="tdTenpoName_<% cwStr(vIdx) %>" nowrap>
-		<% cwStr(cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_TENPO_NAME, vIdx))) %>
+		<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_TENPO_NAME, vIdx)) %>
 	</td>
 	<td class="<% cwStr(xFieldClass) %> cell_center cell_nopadding use_on_off_cell" nowrap id="tdUseOnOff_<% cwStr(vIdx) %>">
     <% If aplngSiyoShokuzaiKubunValue <> P_CON_SIYO_SHOKUZAI_KUBUN_GYOTAI And _
@@ -4631,6 +4635,7 @@ Sub asCreateHtml_MeisaiSearch_TableFieldGyotaiOnly(ByVal vIdx)
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.6 新規作成 by　八太
 '*              : Rev 18.9.26  No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
+'*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
 '************************************************************************
 
 	Dim xdateEndDate_Hacchu
@@ -4711,7 +4716,7 @@ Sub asCreateHtml_MeisaiSearch_TableFieldGyotaiOnly(ByVal vIdx)
     <td><label class="lbl_highlight_red"><% cwStr(cfIIf(xblnGyotaiNoEdit, "※", "")) %></label></td>
     <% End If %>
 	<td class="<% cwStr(xFieldClass) %> cell_right" id="tdGyotaiCd_<% cwStr(vIdx) %>" nowrap>
-		<% cwStr(cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOTAI_CD, vIdx))) %>
+		<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOTAI_CD, vIdx)) %>
 		<input type="hidden" id="lngKigyoCode_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_KIGYO_CD, vIdx)) %>" />
 		<input type="hidden" id="lngGyotaiCode_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOTAI_CD, vIdx)) %>" />
 		<input type="hidden" id="lngTenpoCode_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_TENPO_CD, vIdx)) %>" />
@@ -4737,7 +4742,7 @@ Sub asCreateHtml_MeisaiSearch_TableFieldGyotaiOnly(ByVal vIdx)
         <input type="hidden" id="blnCanUseFlag_DateCheck_<% cwStr(vIdx) %>" value="<% cwStr(xblnCanUseFlag_DateCheck) %>">
 	</td>
 	<td class="<% cwStr(xFieldClass) %> cell_left" id="tdGyotaiName_<% cwStr(vIdx) %>" nowrap>
-		<% cwStr(cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOTAI_NAME, vIdx))) %>
+		<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOTAI_NAME, vIdx)) %>
 	</td>
     <% If aplngSiyoShokuzaiKubunValue <> P_CON_SIYO_SHOKUZAI_KUBUN_TENPO Then %>
 	    <td class="<% cwStr(xFieldClass) %> cell_center cell_nopadding use_on_off_cell" id="tdUseOnOff_<% cwStr(vIdx) %>" nowrap>
@@ -4851,6 +4856,7 @@ Sub asCreateHtml_MeisaiSearch_TableFieldTenpoOnly(ByVal vIdx)
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.6 新規作成 by　八太
 '*              : Rev 18.9.26  No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
+'*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
 '************************************************************************
 
 	Dim xdateEndDate_Hacchu
@@ -4945,7 +4951,7 @@ Sub asCreateHtml_MeisaiSearch_TableFieldTenpoOnly(ByVal vIdx)
 %>
 <tr style="height:26px">
 	<td class="<% cwStr(xFieldClass) %> cell_right" id="tdTenpoCd_<% cwStr(vIdx) %>" nowrap>
-		<% cwStr(cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_TENPO_CD, vIdx))) %>
+		<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_TENPO_CD, vIdx)) %>
 		<input type="hidden" id="lngKigyoCode_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_KIGYO_CD, vIdx)) %>" />
 		<input type="hidden" id="lngGyotaiCode_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOTAI_CD, vIdx)) %>" />
 		<input type="hidden" id="lngTenpoCode_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_TENPO_CD, vIdx)) %>" />
@@ -4973,7 +4979,7 @@ Sub asCreateHtml_MeisaiSearch_TableFieldTenpoOnly(ByVal vIdx)
         <input type="hidden" id="blnCanUseFlag_DateCheck_<% cwStr(vIdx) %>" value="<% cwStr(xblnCanUseFlag_DateCheck) %>">
 	</td>
 	<td class="<% cwStr(xFieldClass) %> cell_left" id="tdTenpoName_<% cwStr(vIdx) %>" nowrap>
-		<% cwStr(cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_TENPO_NAME, vIdx))) %>
+		<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_TENPO_NAME, vIdx)) %>
 	</td>
 
     <% If aplngSiyoShokuzaiKubunValue <> P_CON_SIYO_SHOKUZAI_KUBUN_TENPO Then %>
@@ -5275,6 +5281,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Gyotai_OBLabelWithGyotai(ByVal vIdx)
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.6 新規作成 by　八太
 '*              : Rev 18.9.26  No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
+'*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
 '************************************************************************
 
     Dim xlngColSpanSize
@@ -5309,7 +5316,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Gyotai_OBLabelWithGyotai(ByVal vIdx)
     <td></td>
     <% End If %>
 	<td class="cell_break_level1 cell_left" nowrap colspan="<% cwStr(xlngColSpanSize) %>" id="tdOneLineAll_<% cwStr(vIdx) %>">
-		<% cwStr(cfHtmlEncode(cStr(xlngOBCd) & "：" & xstrOBName)) %>
+		<% cwStr((cStr(xlngOBCd) & "：" & xstrOBName) %>
 	</td>
 </tr>
 <%
@@ -5324,6 +5331,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Gyotai_Gyotai(ByVal vIdx)
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.6 新規作成 by　八太
 '*              : Rev 18.9.26  No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
+'*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
 '************************************************************************
 
 	Dim xdateEndDate_Hacchu
@@ -5406,7 +5414,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Gyotai_Gyotai(ByVal vIdx)
     <% End If %>
 	<td class="<% cwStr(xFieldClass) %> cell_left" id="tdKigyoShokuzaiCd_<% cwStr(vIdx) %>">
 		<a href="#" onclick="<% cwStr(xstrFunctionName) %>(<% cwStr(vIdx) %>);">
-		<% cwStr(cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_KIGYO_SHOKUZAI_CD, vIdx))) %>
+		<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_KIGYO_SHOKUZAI_CD, vIdx)) %>
         </a>
 		<input type="hidden" id="lngKigyoCode_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_KIGYO_CD, vIdx)) %>" />
 		<input type="hidden" id="lngGyotaiCode_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOTAI_CD, vIdx)) %>" />
@@ -5436,7 +5444,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Gyotai_Gyotai(ByVal vIdx)
 	</td>
 	<td class="<% cwStr(xFieldClass) %> cell_left" id="tdKigyoShokuzaiName_<% cwStr(vIdx) %>">
 		<a href="#" onclick="<% cwStr(xstrFunctionName) %>(<% cwStr(vIdx) %>);">
-        <% cwStr(cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_SYOKUZAI_NAME, vIdx))) %>
+        <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_SYOKUZAI_NAME, vIdx)) %>
         </a>
 	</td>
 
@@ -5781,6 +5789,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Tenpo_OBLabelWithTenpo(ByVal vIdx)
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.6 新規作成 by　八太
 '*              : Rev 18.9.26  No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
+'*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
 '************************************************************************
 
     Dim xlngColSpanSize
@@ -5825,7 +5834,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Tenpo_OBLabelWithTenpo(ByVal vIdx)
 %>
 <tr style="height:26px">
 	<td class="cell_break_level1 cell_left" nowrap colspan="<% cwStr(xlngColSpanSize) %>" id="tdOneLineAll_<% cwStr(vIdx) %>">
-		<% cwStr(cfHtmlEncode(cStr(xlngOBCd) & "：" & xstrOBName)) %>
+		<% cwStr(cStr(xlngOBCd) & "：" & xstrOBName) %>
 	</td>
 </tr>
 <%
@@ -5840,6 +5849,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Tenpo_Tenpo(ByVal vIdx)
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.6 新規作成 by　八太
 '*              : Rev 18.9.26  No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
+'*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
 '************************************************************************
 
 	Dim xdateEndDate_Hacchu
@@ -5930,7 +5940,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Tenpo_Tenpo(ByVal vIdx)
 <tr style="height:26px">
 	<td class="<% cwStr(xFieldClass) %> cell_left" id="tdKigyoShokuzaiCd_<% cwStr(vIdx) %>">
 		<a href="#" onclick="<% cwStr(xstrFunctionName) %>(<% cwStr(vIdx) %>);">
-		<% cwStr(cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_KIGYO_SHOKUZAI_CD, vIdx))) %>
+		<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_KIGYO_SHOKUZAI_CD, vIdx)) %>
         </a>
 		<input type="hidden" id="lngKigyoCode_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_KIGYO_CD, vIdx)) %>" />
 		<input type="hidden" id="lngGyotaiCode_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOTAI_CD, vIdx)) %>" />
@@ -5961,7 +5971,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Tenpo_Tenpo(ByVal vIdx)
 
     <td class="<% cwStr(xFieldClass) %> cell_left" id="tdKigyoShokuzaiName_<% cwStr(vIdx) %>" nowrap>
 		<a href="#" onclick="<% cwStr(xstrFunctionName) %>(<% cwStr(vIdx) %>);">
-        <% cwStr(cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_SYOKUZAI_NAME, vIdx))) %>
+        <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_SYOKUZAI_NAME, vIdx)) %>
         </a>
     </td>
 
