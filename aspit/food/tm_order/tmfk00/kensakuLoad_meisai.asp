@@ -5316,7 +5316,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Gyotai_OBLabelWithGyotai(ByVal vIdx)
     <td></td>
     <% End If %>
 	<td class="cell_break_level1 cell_left" nowrap colspan="<% cwStr(xlngColSpanSize) %>" id="tdOneLineAll_<% cwStr(vIdx) %>">
-		<% cwStr((cStr(xlngOBCd) & "F" & xstrOBName) %>
+		<% cwStr(cStr(xlngOBCd) & "F" & xstrOBName) %>
 	</td>
 </tr>
 <%
