@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 17.6.26  No.16_077 売上取込エラー改善（POSCUBE) by 吉村み
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
 
 '【デバッグモードフラグ】※food/common/const.aspで定義
@@ -87,7 +88,7 @@ Dim aplngCSVDownloadResultCode  'CSVダウンロードの終了値
     Dim apWorkNebikiRenkei          '値引区分連携ワーク
     Dim apWorkTaxType               'WM_売上ﾃﾞｰﾀ取込_税種類設定
 
-    Dim apstrSetKanri(66)           'WM_売上ﾃﾞｰﾀ取込管理の「更新（DEL-INS）」用配列【修正POINT：実績項目追加】【修正POINT：詳細項目追加】
+    Dim apstrSetKanri(67)           'WM_売上ﾃﾞｰﾀ取込管理の「更新（DEL-INS）」用配列【修正POINT：実績項目追加】【修正POINT：詳細項目追加】
     Dim apstrSetFuka(20)            'WM_売上ﾃﾞｰﾀ取込管理_付加情報の「更新（DEL-INS）」用配列
     Dim apstrSetUriageKubun()       'WM_売上区分の更新用配列
     Dim apstrSetUriageRenkei()      'WM_売上区分連携の更新用配列

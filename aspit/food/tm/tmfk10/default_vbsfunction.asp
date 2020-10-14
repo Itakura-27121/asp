@@ -13,6 +13,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 17.6.26  No.16_077 売上取込エラー改善（POSCUBE) by 吉村み
 '*              : Rev 17.11.21 No.17_067 TEC_POS サーバ優先時の仕様変更(s-721) by 吉村み
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
 
 Function afGetMessage(ByVal vErrorCode)
@@ -1583,6 +1584,7 @@ Function afGetSqlKanriByPosType(byval vPosType)
 '*              : Rev 17.6.26  No.16_077 売上取込エラー改善（POSCUBE) by 吉村み
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
     Dim xSql
     xSql = ""
@@ -1658,6 +1660,7 @@ Function afGetSqlKanriByPosType(byval vPosType)
             xSql = xSql & "  , 0 AS ﾏｽﾀﾃﾞｰﾀ連携済ﾌﾗｸﾞ"
             xSql = xSql & "  , '' AS ﾕｰｻﾞID "
             xSql = xSql & "  , '' AS 更新日付  "
+            xSql = xSql & "  , 0 AS 売上日判断基準日時 "
             xSql = xSql & "FROM M_ｼｽﾃﾑ連携企業変換 WITH(NOLOCK) "
 
         'M_端末番号企業店舗変換
@@ -1729,6 +1732,7 @@ Function afGetSqlKanriByPosType(byval vPosType)
             xSql = xSql & "  , 0 AS ﾏｽﾀﾃﾞｰﾀ連携済ﾌﾗｸﾞ"
             xSql = xSql & "  , ﾕｰｻﾞID "
             xSql = xSql & "  , 更新日付  "
+            xSql = xSql & "  , 0 AS 売上日判断基準日時 "
             xSql = xSql & "FROM M_端末番号企業店舗変換 WITH(NOLOCK) "
 
         'M_NECIﾃﾞｰﾀ取込管理
@@ -1800,6 +1804,7 @@ Function afGetSqlKanriByPosType(byval vPosType)
             xSql = xSql & "   , 0 AS ﾏｽﾀﾃﾞｰﾀ連携済ﾌﾗｸﾞ"
             xSql = xSql & "   , ﾕｰｻﾞID"
             xSql = xSql & "   , 更新日付 "
+            xSql = xSql & "   , 0 AS 売上日判断基準日時"
             xSql = xSql & " FROM M_NECIﾃﾞｰﾀ取込管理 WITH(NOLOCK) "
         
         'M_売上ﾃﾞｰﾀ取込管理
@@ -1871,6 +1876,7 @@ Function afGetSqlKanriByPosType(byval vPosType)
             xSql = xSql & "   , ﾏｽﾀﾃﾞｰﾀ連携済ﾌﾗｸﾞ"
             xSql = xSql & "   , ﾕｰｻﾞID"
             xSql = xSql & "   , 更新日付 "
+            xSql = xSql & "   , 売上日判断基準日時"
             xSql = xSql & " FROM M_売上ﾃﾞｰﾀ取込管理 WITH(NOLOCK) "
 
     End Select
@@ -3757,6 +3763,7 @@ Function afGetWorkKanri()
 '*              : Rev 17.6.26  No.16_077 売上取込エラー改善（POSCUBE) by 吉村み
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -3838,6 +3845,7 @@ Function afGetWorkKanri()
     xSql = xSql & "      ,[項目説明] "
     xSql = xSql & "      ,[消費税端数処理] "
     xSql = xSql & "      ,[ﾏｽﾀﾃﾞｰﾀ連携済ﾌﾗｸﾞ] "
+    xSql = xSql & "      ,[売上日判断基準日時] "
     xSql = xSql & "  FROM [WM_売上ﾃﾞｰﾀ取込管理] WITH(NOLOCK) "
     xSql = xSql & "  WHERE"
     xSql = xSql & "       [SessionID] = ? "
