@@ -12,6 +12,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 17.11.21 No.17_067 TEC_POS サーバ優先時の仕様変更(s-721) by 吉村み
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
 
 '【ポータルシステムID】
@@ -377,6 +378,7 @@ Const P_CON_GAMEN_NO_MAX = 9
     Const P_CON_IDX_FUKA_SERVERPRIORITY_GENKA            = 81  'ｻｰﾊﾞ優先ﾌﾗｸﾞ_原価
     Const P_CON_IDX_FUKA_TAX_TYPE_SET_FLAG               = 82  '税種類設定ﾌﾗｸﾞ
     Const P_CON_IDX_FUKA_NEW_TAX_TYPE_START_DATE         = 83  '新税種類開始日
+    Const P_CON_IDX_FUKA_URIAGE_BASE_DATETIME            = 84  '売上日判断基準日時
 
     '売上ﾃﾞｰﾀ取込管理のIDX【修正POINT：実績項目追加】【修正POINT：詳細項目追加】
     Const P_CON_IDX_WORKKANRI_SESSIONID                      = 0   'SessionID
@@ -446,6 +448,7 @@ Const P_CON_GAMEN_NO_MAX = 9
     Const P_CON_IDX_WORKKANRI_EXPLANATION                    = 64  '項目説明
     Const P_CON_IDX_WORKKANRI_TAX_HASUSYORI                  = 65  '消費税端数処理
     Const P_CON_IDX_WORKKANRI_MASTER_DATA_RENKEIZUMI         = 66  'ﾏｽﾀﾃﾞｰﾀ連携済ﾌﾗｸﾞ
+    Const P_CON_IDX_WORKKANRI_URIAGE_BASE_DATETIME           = 67  '売上日判断基準日時
 
     'WM_売上ﾃﾞｰﾀ取込管理_付加情報のIDX
     Const P_CON_IDX_WORKFUKA_SESSIONID               = 0   'SessionID
@@ -757,6 +760,7 @@ Const P_CON_GAMEN_NO_MAX = 9
     Const P_CON_IDX_DETAIL_TEC_URIAGE_TAX_CALC            = 39  'TEC売上税抜計算
     Const P_CON_IDX_DETAIL_TEC_URIAGE_TAX_CALC_HASU_KUBUN = 40  'TEC売上税抜計算端数処理区分
     Const P_CON_IDX_DETAIL_POSCUBE_REDUCED_TAX_RATE_FLAG  = 41  'poscube軽減税率対応ﾌﾗｸﾞ
+    Const P_CON_IDX_DETAIL_URIAGE_BASE_DATETIME           = 42  '売上日判断基準日時
 
     '詳細設定のIDX(配列用)【修正POINT：詳細項目追加】
     '※上記の詳細設定のIDXは「P_CON_IDX_DETAIL_POSTYPE」と「P_CON_IDX_DETAIL_KIGYOCD」の分が配列のインデックスとずれているため
@@ -801,6 +805,7 @@ Const P_CON_GAMEN_NO_MAX = 9
     Const P_CON_ARR_IDX_DETAIL_TEC_URIAGE_TAX_CALC            = 38  'TEC売上税抜計算
     Const P_CON_ARR_IDX_DETAIL_TEC_URIAGE_TAX_CALC_HASU_KUBUN = 39  'TEC売上税抜計算端数処理区分
     Const P_CON_ARR_IDX_DETAIL_POSCUBE_REDUCED_TAX_RATE_FLAG  = 40  'poscube軽減税率対応ﾌﾗｸﾞ
+    Const P_CON_ARR_IDX_DETAIL_URIAGE_BASE_DATETIME           = 41  '売上日判断基準日時
 
     '各詳細フラグのデータ数とその名称
     Const P_CON_DETAIL_TYPE_RADIO  = 0
@@ -811,7 +816,7 @@ Const P_CON_GAMEN_NO_MAX = 9
 
     Const P_CON_IDX_DETAIL_SU  = 41
     '固定値を配列として定義するため、名称を「ap…」として使用【修正POINT：詳細項目追加】
-    Dim aparrDetailName(40)
+    Dim aparrDetailName(41)
     aparrDetailName(P_CON_ARR_IDX_DETAIL_JIKANBETSUZEINUKI             ) = "【時間別】時間別税抜ﾌﾗｸﾞ"
     aparrDetailName(P_CON_ARR_IDX_DETAIL_JIKANBETSUTANNEBIKI           ) = "【時間別】時間別単品値引ﾌﾗｸﾞ"
     aparrDetailName(P_CON_ARR_IDX_DETAIL_JIKANBETSUKAINEBIKI           ) = "【時間別】時間別値引ﾌﾗｸﾞ"
@@ -853,9 +858,10 @@ Const P_CON_GAMEN_NO_MAX = 9
     aparrDetailName(P_CON_ARR_IDX_DETAIL_TEC_URIAGE_TAX_CALC           ) = "【ﾒﾆｭｰ別】内税商品の税抜計算"
     aparrDetailName(P_CON_ARR_IDX_DETAIL_TEC_URIAGE_TAX_CALC_HASU_KUBUN) = "【ﾒﾆｭｰ別】内税商品の税抜計算端数処理区分"
     aparrDetailName(P_CON_ARR_IDX_DETAIL_POSCUBE_REDUCED_TAX_RATE_FLAG ) = "poscube軽減税率対応ﾌﾗｸﾞ"
+    aparrDetailName(P_CON_ARR_IDX_DETAIL_URIAGE_BASE_DATETIME          ) = "売上日判断基準日時"
 
 	'【修正POINT：詳細項目追加】
-    Dim aparrDetailMemo(40)
+    Dim aparrDetailMemo(41)
     aparrDetailMemo(P_CON_ARR_IDX_DETAIL_JIKANBETSUZEINUKI             ) = ""    '"【時間別】時間別税抜ﾌﾗｸﾞの説明"
     aparrDetailMemo(P_CON_ARR_IDX_DETAIL_JIKANBETSUTANNEBIKI           ) = ""    '"【時間別】時間別単品値引ﾌﾗｸﾞの説明"
     aparrDetailMemo(P_CON_ARR_IDX_DETAIL_JIKANBETSUKAINEBIKI           ) = ""    '"【時間別】時間別値引ﾌﾗｸﾞの説明"
@@ -897,10 +903,11 @@ Const P_CON_GAMEN_NO_MAX = 9
     aparrDetailMemo(P_CON_ARR_IDX_DETAIL_TEC_URIAGE_TAX_CALC           ) = "「税抜で計算」を選択した場合、各メニューごとの売上額を税抜き金額で計算します" & vbCrLf & "ASPIT上のマスタが存在する場合のみ、「税抜で計算」が有効となります"   '"TEC売上税抜計算端数処理区分の説明"
     aparrDetailMemo(P_CON_ARR_IDX_DETAIL_TEC_URIAGE_TAX_CALC_HASU_KUBUN) = "売上を税抜計算する場合の、端数処理方法を選択します" & vbCrLf & "指定の方法で小数点第一位を端数処理し、結果を整数で表示します"   '"TEC売上税抜計算の説明"
     aparrDetailMemo(P_CON_ARR_IDX_DETAIL_POSCUBE_REDUCED_TAX_RATE_FLAG ) = "poscubeから送られてくるデータ内容が軽減税率に対応しているか否かを選択します"   '"poscube軽減税率対応ﾌﾗｸﾞの説明"
+    aparrDetailMemo(P_CON_ARR_IDX_DETAIL_URIAGE_BASE_DATETIME          ) = ""   '"売上日判断基準日時の説明"
 
     '詳細の各設定（0：ラジオボタン、1：テキストボックス、2：テキストボックス全角可、3：時分セレクトボックス）
     '固定値を配列として定義するため、名称を「ap…」として使用【修正POINT：詳細項目追加】
-    Dim aparrDetailStyle(40)
+    Dim aparrDetailStyle(41)
     aparrDetailStyle(P_CON_ARR_IDX_DETAIL_JIKANBETSUZEINUKI             ) = 0
     aparrDetailStyle(P_CON_ARR_IDX_DETAIL_JIKANBETSUTANNEBIKI           ) = 0
     aparrDetailStyle(P_CON_ARR_IDX_DETAIL_JIKANBETSUKAINEBIKI           ) = 0
@@ -942,10 +949,11 @@ Const P_CON_GAMEN_NO_MAX = 9
     aparrDetailStyle(P_CON_ARR_IDX_DETAIL_TEC_URIAGE_TAX_CALC           ) = 0    'TEC売上税抜計算
     aparrDetailStyle(P_CON_ARR_IDX_DETAIL_TEC_URIAGE_TAX_CALC_HASU_KUBUN) = 0    'TEC売上税抜計算端数処理区分
     aparrDetailStyle(P_CON_ARR_IDX_DETAIL_POSCUBE_REDUCED_TAX_RATE_FLAG ) = 0    'poscube軽減税率対応ﾌﾗｸﾞ
+    aparrDetailStyle(P_CON_ARR_IDX_DETAIL_URIAGE_BASE_DATETIME          ) = 0    '売上日判断基準日時
 
     '詳細の各設定サイズ（ラジオボタンはボタンの個数、他は「テキストボックスのサイズ」）
     '固定値を配列として定義するため、名称を「ap…」として使用【修正POINT：詳細項目追加】
-    Dim aparrDetailSize(40)
+    Dim aparrDetailSize(41)
     aparrDetailSize(P_CON_ARR_IDX_DETAIL_JIKANBETSUZEINUKI             ) = 2
     aparrDetailSize(P_CON_ARR_IDX_DETAIL_JIKANBETSUTANNEBIKI           ) = 2
     aparrDetailSize(P_CON_ARR_IDX_DETAIL_JIKANBETSUKAINEBIKI           ) = 2
@@ -987,10 +995,11 @@ Const P_CON_GAMEN_NO_MAX = 9
     aparrDetailSize(P_CON_ARR_IDX_DETAIL_TEC_URIAGE_TAX_CALC           ) = 2    'TEC売上税抜計算
     aparrDetailSize(P_CON_ARR_IDX_DETAIL_TEC_URIAGE_TAX_CALC_HASU_KUBUN) = 3    'TEC売上税抜計算端数処理区分
     aparrDetailSize(P_CON_ARR_IDX_DETAIL_POSCUBE_REDUCED_TAX_RATE_FLAG ) = 2    'poscube軽減税率対応ﾌﾗｸﾞ
+    aparrDetailSize(P_CON_ARR_IDX_DETAIL_URIAGE_BASE_DATETIME          ) = 2    '売上日判断基準日時
 
     '詳細設定のラジオボタン用表示名
     '固定値を配列として定義するため、名称を「ap…」として使用【修正POINT：詳細項目追加】
-    Dim aparrDetailContents(40)
+    Dim aparrDetailContents(41)
     aparrDetailContents(P_CON_ARR_IDX_DETAIL_JIKANBETSUZEINUKI             ) = Array("税込", "税抜")                          '【時間別】時間別税抜ﾌﾗｸﾞ
     aparrDetailContents(P_CON_ARR_IDX_DETAIL_JIKANBETSUTANNEBIKI           ) = Array("値引後", "値引前")                      '【時間別】時間別単品値引ﾌﾗｸﾞ
     aparrDetailContents(P_CON_ARR_IDX_DETAIL_JIKANBETSUKAINEBIKI           ) = Array("値引後", "値引前")                      '【時間別】時間別値引ﾌﾗｸﾞ
@@ -1032,6 +1041,7 @@ Const P_CON_GAMEN_NO_MAX = 9
     aparrDetailContents(P_CON_ARR_IDX_DETAIL_TEC_URIAGE_TAX_CALC           ) = Array("レジの情報のまま取込", "税抜で計算")    'TEC売上税抜計算
     aparrDetailContents(P_CON_ARR_IDX_DETAIL_TEC_URIAGE_TAX_CALC_HASU_KUBUN) = Array("切り捨て", "四捨五入", "切り上げ")      'TEC売上税抜計算端数処理区分
     aparrDetailContents(P_CON_ARR_IDX_DETAIL_POSCUBE_REDUCED_TAX_RATE_FLAG ) = Array("軽減税率未対応", "軽減税率対応")        'poscube軽減税率対応ﾌﾗｸﾞ
+    aparrDetailContents(P_CON_ARR_IDX_DETAIL_URIAGE_BASE_DATETIME          ) = Array("注文日時", "会計日時")                  '売上日判断基準日時
 
     '売上区分(MASTER)のIDX
     Const P_CON_IDX_URIAGEKUBUN_KIGYOCD          = 0
@@ -1255,17 +1265,18 @@ Const P_CON_GAMEN_NO_MAX = 9
     Const P_CON_IDX_WORKKENSAKU_NEBIKIMASTER_RCV                     = 51  'ﾏｽﾀ_値引区分
     Const P_CON_IDX_WORKKENSAKU_CREDITMASTER_RCV                     = 52  'ﾏｽﾀ_ｸﾚｼﾞｯﾄ会社
     Const P_CON_IDX_WORKKENSAKU_POSCUBE_REDUCED_TAX_RATE_FLAG        = 53  'poscube軽減税率対応ﾌﾗｸﾞ
-    Const P_CON_IDX_WORKKENSAKU_LASTRCV_MAKERCD                      = 54  '最終集信ﾒｰｶｰCD
-    Const P_CON_IDX_WORKKENSAKU_LASTRCV_MAKERNAME                    = 55  '最終集信ﾒｰｶｰ名称
-    Const P_CON_IDX_WORKKENSAKU_LASTRCV_POSTYPE                      = 56  '最終集信POS種別
-    Const P_CON_IDX_WORKKENSAKU_LASTRCV_FORMATNAME                   = 57  '最終集信ﾌｫｰﾏｯﾄ名称
-    Const P_CON_IDX_WORKKENSAKU_LASTRCV_TIME                         = 58  '最終集信日時
-    Const P_CON_IDX_WORKKENSAKU_SHUSHIN_END_DAY                      = 59  '集信終了日
-    Const P_CON_IDX_WORKKENSAKU_ROWNUMBER                            = 60  '行番号
-    Const P_CON_IDX_WORKKENSAKU_RIREKI_TAIOU_FLAG                    = 61  '集信履歴対応フラグ
+    Const P_CON_IDX_WORKKENSAKU_URIAGE_BASE_DATETIME                 = 54  '売上日判断基準日時
+    Const P_CON_IDX_WORKKENSAKU_LASTRCV_MAKERCD                      = 55  '最終集信ﾒｰｶｰCD
+    Const P_CON_IDX_WORKKENSAKU_LASTRCV_MAKERNAME                    = 56  '最終集信ﾒｰｶｰ名称
+    Const P_CON_IDX_WORKKENSAKU_LASTRCV_POSTYPE                      = 57  '最終集信POS種別
+    Const P_CON_IDX_WORKKENSAKU_LASTRCV_FORMATNAME                   = 58  '最終集信ﾌｫｰﾏｯﾄ名称
+    Const P_CON_IDX_WORKKENSAKU_LASTRCV_TIME                         = 59  '最終集信日時
+    Const P_CON_IDX_WORKKENSAKU_SHUSHIN_END_DAY                      = 60  '集信終了日
+    Const P_CON_IDX_WORKKENSAKU_ROWNUMBER                            = 61  '行番号
+    Const P_CON_IDX_WORKKENSAKU_RIREKI_TAIOU_FLAG                    = 62  '集信履歴対応フラグ
 
     '検索WORKテーブルタイトル（配列定義のためConstではなくDim使用）【修正POINT：実績項目追加】【修正POINT：詳細項目追加】
-    Dim aparrCsvTitle(60)
+    Dim aparrCsvTitle(61)
     aparrCsvTitle( 0) = "SESSIONID"
     aparrCsvTitle( 1) = "作成日時"
     aparrCsvTitle( 2) = "サーバー名"
@@ -1320,13 +1331,14 @@ Const P_CON_GAMEN_NO_MAX = 9
     aparrCsvTitle(51) = "ﾏｽﾀ_値引区分"
     aparrCsvTitle(52) = "ﾏｽﾀ_ｸﾚｼﾞｯﾄ会社"
     aparrCsvTitle(53) = "poscube軽減税率対応ﾌﾗｸﾞ"
-    aparrCsvTitle(54) = "最終集信ﾒｰｶｰCD"
-    aparrCsvTitle(55) = "最終集信ﾒｰｶｰ名称"
-    aparrCsvTitle(56) = "最終集信ﾌｫｰﾏｯﾄ番号"  '※POS種別
-    aparrCsvTitle(57) = "最終集信ﾌｫｰﾏｯﾄ名称"
-    aparrCsvTitle(58) = "最終集信日時"
-    aparrCsvTitle(59) = "集信終了日"
-    aparrCsvTitle(60) = "行番号"
+    aparrCsvTitle(54) = "売上日判断基準日時"
+    aparrCsvTitle(55) = "最終集信ﾒｰｶｰCD"
+    aparrCsvTitle(56) = "最終集信ﾒｰｶｰ名称"
+    aparrCsvTitle(57) = "最終集信ﾌｫｰﾏｯﾄ番号"  '※POS種別
+    aparrCsvTitle(58) = "最終集信ﾌｫｰﾏｯﾄ名称"
+    aparrCsvTitle(59) = "最終集信日時"
+    aparrCsvTitle(60) = "集信終了日"
+    aparrCsvTitle(61) = "行番号"
 
 
     'CSVダウンロード時のファイル名

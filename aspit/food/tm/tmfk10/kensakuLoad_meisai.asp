@@ -328,6 +328,7 @@ Function afInsertWorkData()
     xSqlInsert = xSqlInsert & "  , 集信終了日 "
     xSqlInsert = xSqlInsert & "  , 行番号 "
     xSqlInsert = xSqlInsert & "  , 集信履歴対応ﾌﾗｸﾞ "
+    xSqlInsert = xSqlInsert & "  , 売上日判断基準日時 "
     xSqlInsert = xSqlInsert & ") "
 
     'INSERT-SELECTのSELECT～FROM作成
@@ -402,6 +403,7 @@ Function afInsertWorkData()
     xSql = xSql & "  , 集信終了日 "
     xSql = xSql & "  , 行番号 "
     xSql = xSql & "  , 集信履歴対応ﾌﾗｸﾞ "
+    xSql = xSql & "  , 0 "  'TODO：仮置き
 
     xSql = xSql & " FROM ( "
 
