@@ -378,7 +378,7 @@ Const P_CON_GAMEN_NO_MAX = 9
     Const P_CON_IDX_FUKA_SERVERPRIORITY_GENKA            = 81  'ｻｰﾊﾞ優先ﾌﾗｸﾞ_原価
     Const P_CON_IDX_FUKA_TAX_TYPE_SET_FLAG               = 82  '税種類設定ﾌﾗｸﾞ
     Const P_CON_IDX_FUKA_NEW_TAX_TYPE_START_DATE         = 83  '新税種類開始日
-    Const P_CON_IDX_FUKA_URIAGE_BASE_DATETIME            = 84  '売上日判断基準日時
+    Const P_CON_IDX_KANRI_URIAGE_BASE_DATETIME           = 84  '売上日判断基準日時
 
     '売上ﾃﾞｰﾀ取込管理のIDX【修正POINT：実績項目追加】【修正POINT：詳細項目追加】
     Const P_CON_IDX_WORKKANRI_SESSIONID                      = 0   'SessionID
@@ -814,7 +814,7 @@ Const P_CON_GAMEN_NO_MAX = 9
     Const P_CON_DETAIL_TYPE_SELECT = 3
 
 
-    Const P_CON_IDX_DETAIL_SU  = 41
+    Const P_CON_IDX_DETAIL_SU  = 42
     '固定値を配列として定義するため、名称を「ap…」として使用【修正POINT：詳細項目追加】
     Dim aparrDetailName(41)
     aparrDetailName(P_CON_ARR_IDX_DETAIL_JIKANBETSUZEINUKI             ) = "【時間別】時間別税抜ﾌﾗｸﾞ"

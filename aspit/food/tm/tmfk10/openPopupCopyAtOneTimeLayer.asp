@@ -20,6 +20,7 @@ Response.Clear()
 '*              : Rev 17.7.12  [M_売上データ取込管理]に登録しないPOS種別のデータを複写した際の不具合対応 by 吉村み
 '*              : Rev 17.11.21 No.17_067 TEC_POS サーバ優先時の仕様変更(s-721) by 吉村み
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
     
     '基本パラメタ
@@ -927,6 +928,7 @@ Function afInsertMasterKanri_Copy(byVal vIdx)
 '*              : Rev 17.3.15  16_083 TECPOS客層別売上集信対応 by 八太
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -1020,6 +1022,7 @@ Function afInsertMasterKanri_Copy(byVal vIdx)
     xSql = xSql & "  , 項目説明 "
     xSql = xSql & "  , ﾕｰｻﾞID "
     xSql = xSql & "  , 更新日付 "
+    xSql = xSql & "  , 売上日判断基準日時 "
     xSql = xSql & ") "
     xSql = xSql & "SELECT "
     xSql = xSql & "    ? AS 企業CD "
@@ -1099,6 +1102,7 @@ Function afInsertMasterKanri_Copy(byVal vIdx)
     xSql = xSql & "  , ? AS 更新日付 "
     Call xParameterList.AddVarchar(Session("LogonID"), 8)   'ﾕｰｻﾞID
     Call xParameterList.AddVarchar(cfSetDatetime(), 19)     '更新日付
+    xSql = xSql & "  , 売上日判断基準日時 "
     xSql = xSql & "FROM M_売上ﾃﾞｰﾀ取込管理 WITH(NOLOCK) "
     xSql = xSql & "WHERE "
     xSql = xSql & "      企業CD = ? "
