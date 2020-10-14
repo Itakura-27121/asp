@@ -529,6 +529,7 @@ Function afInsertMasterJounalize_Copy()
 '*  戻り値      : true：正常時、false：エラー時
 '*  備考        : 
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
     Dim xIdx
     
@@ -553,10 +554,12 @@ Function afInsertMasterJounalize_Copy()
 
     '企業単位の場合、「１回だけ」実施（企業が異なる場合のみ）
     'すでに定義があるかどうかは、関数内でチェックする
-    If cLng(apSelectedKeiro.RecordTbl(P_CON_IDX_KEIRO_CONFIG, 0)) = P_CON_CONFIG_BY_KIGYO Then
-        If Not(afInsertMasterFtpKanri_ByKigyo_Copy()) Then
-            Exit Function
-        End If    
+    If aplngKeiroCd <> 0 Then
+        If cLng(apSelectedKeiro.RecordTbl(P_CON_IDX_KEIRO_CONFIG, 0)) = P_CON_CONFIG_BY_KIGYO Then
+            If Not(afInsertMasterFtpKanri_ByKigyo_Copy()) Then
+                Exit Function
+            End If
+        End If
     End If
 
     Call csOutputLogDebug("afInsertMasterJounalize_Copy(openPopupCopyAtOneTimeLayer.asp)", "INSERT処理正常終了", agblnDebugMode)
@@ -573,6 +576,7 @@ Function afInsertMasterJounalize_CopyOne(byVal vIdx)
 '*  備考        : 
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
 
     afInsertMasterJounalize_CopyOne = false 
@@ -630,15 +634,17 @@ Function afInsertMasterJounalize_CopyOne(byVal vIdx)
     End If
 
     '通信系はコピーはしないが店舗単位の場合は「同じ設定があるか」は見る（複写終了時のメッセージ制御）
-    If cLng(apSelectedKeiro.RecordTbl(P_CON_IDX_KEIRO_PUTGET, 0)) = P_CON_PUTGETTYPE_GET And _
-       cLng(apSelectedKeiro.RecordTbl(P_CON_IDX_KEIRO_CONFIG, 0)) = P_CON_CONFIG_BY_TENPO Then
-        If cLng(apSelectedKeiro.RecordTbl(P_CON_IDX_KEIRO_TSUSHIN, 0)) = P_CON_TSUSHIN_FTP Then
-            If Not afCheckMasterFtpKanri_CopyTo(vIdx) Then
-                Exit Function
-            End If
-        Else
-            If Not afCheckMasterAirTriq_CopyTo(vIdx) Then
-                Exit Function
+    If aplngKeiroCd <> 0 Then
+        If cLng(apSelectedKeiro.RecordTbl(P_CON_IDX_KEIRO_PUTGET, 0)) = P_CON_PUTGETTYPE_GET And _
+           cLng(apSelectedKeiro.RecordTbl(P_CON_IDX_KEIRO_CONFIG, 0)) = P_CON_CONFIG_BY_TENPO Then
+            If cLng(apSelectedKeiro.RecordTbl(P_CON_IDX_KEIRO_TSUSHIN, 0)) = P_CON_TSUSHIN_FTP Then
+                If Not afCheckMasterFtpKanri_CopyTo(vIdx) Then
+                    Exit Function
+                End If
+            Else
+                If Not afCheckMasterAirTriq_CopyTo(vIdx) Then
+                    Exit Function
+                End If
             End If
         End If
     End If

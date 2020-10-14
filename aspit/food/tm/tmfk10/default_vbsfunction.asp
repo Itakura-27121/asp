@@ -2415,6 +2415,7 @@ Function afCheckExistConnectedData_WithCopy()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : AirTriqは考慮外（一括複写ではAirTriqのデータは作り直さない）
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
 
     afCheckExistConnectedData_WithCopy = False
@@ -2422,14 +2423,16 @@ Function afCheckExistConnectedData_WithCopy()
     '一括複写ではコピー時に「経路」が一致していれば作り直さない
     '企業、店舗、経路単位で「すでにある設定内容」は優先する
 
-    If cLng(apSelectedKeiro.RecordTbl(P_CON_IDX_KEIRO_TSUSHIN, 0)) = P_CON_TSUSHIN_FTP Then
-        If cLng(apSelectedKeiro.RecordTbl(P_CON_IDX_KEIRO_CONFIG, 0)) = P_CON_CONFIG_BY_TENPO Then
-            If Not(afCheckExistConnectedData_FTP_ByTenpo_WithCopy()) Then
-                Exit Function
-            End If
-        ElseIf cLng(apSelectedKeiro.RecordTbl(P_CON_IDX_KEIRO_CONFIG, 0)) = P_CON_CONFIG_BY_KIGYO Then
-            If Not(afCheckExistConnectedData_FTP_ByKigyo_WithCopy()) Then
-                Exit Function
+    If aplngKeiroCd <> 0 Then
+        If cLng(apSelectedKeiro.RecordTbl(P_CON_IDX_KEIRO_TSUSHIN, 0)) = P_CON_TSUSHIN_FTP Then
+            If cLng(apSelectedKeiro.RecordTbl(P_CON_IDX_KEIRO_CONFIG, 0)) = P_CON_CONFIG_BY_TENPO Then
+                If Not(afCheckExistConnectedData_FTP_ByTenpo_WithCopy()) Then
+                    Exit Function
+                End If
+            ElseIf cLng(apSelectedKeiro.RecordTbl(P_CON_IDX_KEIRO_CONFIG, 0)) = P_CON_CONFIG_BY_KIGYO Then
+                If Not(afCheckExistConnectedData_FTP_ByKigyo_WithCopy()) Then
+                    Exit Function
+                End If
             End If
         End If
     End If
