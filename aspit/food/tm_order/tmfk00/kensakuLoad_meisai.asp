@@ -4181,7 +4181,7 @@ Sub asCreateHtml_MeisaiSearch_TableFieldGyotaiWithTenpo(ByVal vIdx)
     <td><label class="lbl_highlight_red"><% cwStr(cfIIf(xblnGyotaiNoEdit, "※", "")) %></label></td>
     <% End If %>
 	<td class="<% cwStr(xFieldClass) %> cell_left" nowrap colspan="2" id="tdGyotaiCdName_<% cwStr(vIdx) %>">
-		<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOTAI_CD, vIdx) & "：" & cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOTAI_NAME, vIdx))) %>
+		<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOTAI_CD, vIdx) & "：" & apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOTAI_NAME, vIdx)) %>
 		<input type="hidden" id="lngKigyoCode_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_KIGYO_CD, vIdx)) %>" />
 		<input type="hidden" id="lngGyotaiCode_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOTAI_CD, vIdx)) %>" />
 		<input type="hidden" id="lngTenpoCode_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_TENPO_CD, vIdx)) %>" />
@@ -4346,7 +4346,7 @@ Sub asCreateHtml_MeisaiSearch_TableFieldGyotaiLabelWithTenpo(ByVal vIdx)
     <td></td>
     <% End If %>
 	<td class="<% cwStr(xFieldClass) %> cell_left" nowrap colspan="<% cwStr(xlngColspanSize) %>" id="tdOneLineAll_<% cwStr(vIdx) %>">
-		<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOTAI_CD, vIdx) & "：" & cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOTAI_NAME, vIdx))) %>
+		<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOTAI_CD, vIdx) & "：" & apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOTAI_NAME, vIdx)) %>
 		<input type="hidden" id="lngKigyoCode_Gyotai_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_KIGYO_CD, vIdx)) %>" />
 		<input type="hidden" id="lngTenpoCode_Gyotai_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_TENPO_CD, vIdx)) %>" />
 		<input type="hidden" id="dateEndDate_Shokuzai_Gyotai_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_TREAT_END_DATE_SHOKUZAI, vIdx)) %>" />
@@ -4599,6 +4599,7 @@ Function afGetShiiresakiDisplayName(byVal vIdx)
 '*  引数        : ByVal vIdx : インデックス
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.6 新規作成 by　八太
+'*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
 '************************************************************************
     Dim xstrDisplayName
     Dim xstrListHaisouName
@@ -4610,8 +4611,8 @@ Function afGetShiiresakiDisplayName(byVal vIdx)
 
     xlngListHaisouCd       = cLng(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_HAISO_BUMON_CD  , vIdx))
     xlngListShiiresakiCd   = cLng(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_SHIIRESAKI_CD  , vIdx))
-    xstrListHaisouName     = cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_HAISO_BUMON_NAME, vIdx))
-    xstrListShiiresakiName = cfHtmlEncode(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_SHIIRESAKI_NAME , vIdx))
+    xstrListHaisouName     = apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_HAISO_BUMON_NAME, vIdx)
+    xstrListShiiresakiName = apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_SHIIRESAKI_NAME , vIdx)
 
     If xlngListHaisouCd <> 0 And trim(xstrListHaisouName) <> "" Then
         xstrDisplayName = "(配送)" & trim(xstrListHaisouName)
