@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
- <!-- Rev 20.3.4 default.asp -->
+ <!-- Rev 20.10.14 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -27,6 +27,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.10.25 No.19_035  ios12,android9対応(s-978) by ogawa
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '*              : Rev 20.3.4   【保守対応】No.111 オーダーブックで複数指定をするとエラーになる(help-5316) by 吉村み
+'*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../../../food/common_t/include_core.asp"-->

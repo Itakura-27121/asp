@@ -20,6 +20,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 15.10.5  No.15_058 iOS9対応 レイヤーのレイアウト調整 by 吉村
 '*              : Rev 16.11.24 No.16_062 オーダーブックマスタ画面での店舗別取扱終了食材の確認 by 力久
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
 '************************************************************************
     Dim apRequestDataMap
     Dim aplngRecordCnt              '表示レコード件数
@@ -346,6 +347,7 @@ Sub asCreateHtml_Confirm_EndDate_ShowLayer()
 '*  備考        : 
 '*  更新履歴    : Rev 16.11.24 No.16_062 オーダーブックマスタ画面での店舗別取扱終了食材の確認 by 力久
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
 '************************************************************************
     Dim xToday
     Dim xdateEndDate_Hacchu_Edit
@@ -382,12 +384,12 @@ Sub asCreateHtml_Confirm_EndDate_ShowLayer()
     <tr>
         <!--店舗コード-->
         <td class="cell_field cell_right" nowrap>
-            <%cwStr(cfHtmlEncode(aparrRecordTbl(0, xIdx))) %>
+            <%cwStr(aparrRecordTbl(0, xIdx)) %>
             <input type="hidden" id="intLayerTenpoCd_<%cwStr(xIdx) %>" value="<%cwStr(aparrRecordTbl(0, xIdx)) %>" />
         </td>
         <!--店舗名称-->
         <td class="cell_field cell_left" nowrap>
-            <%cwStr(cfHtmlEncode(aparrRecordTbl(1, xIdx))) %>
+            <%cwStr(aparrRecordTbl(1, xIdx)) %>
         </td>
         <!--取扱終了日-->
         <td class="cell_field cell_center" nowrap>
