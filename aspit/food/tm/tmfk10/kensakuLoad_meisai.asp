@@ -17,6 +17,7 @@ Response.Clear()
 '*              : Rev 17.3.15  16_083 TECPOS客層別売上集信対応 by 八太
 '*              : Rev 17.11.21 No.17_067 TEC_POS サーバ優先時の仕様変更(s-721) by 吉村み
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
     
     Dim apstrTenpoMulti
@@ -245,6 +246,7 @@ Function afInsertWorkData()
 '*              : Rev 17.3.15  16_083 TECPOS客層別売上集信対応 by 八太
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
     Dim xSql
     Dim xSqlInsert
@@ -328,6 +330,7 @@ Function afInsertWorkData()
     xSqlInsert = xSqlInsert & "  , 集信終了日 "
     xSqlInsert = xSqlInsert & "  , 行番号 "
     xSqlInsert = xSqlInsert & "  , 集信履歴対応ﾌﾗｸﾞ "
+    xSqlInsert = xSqlInsert & "  , 売上日判断基準日時 "
     xSqlInsert = xSqlInsert & ") "
 
     'INSERT-SELECTのSELECT～FROM作成
@@ -402,6 +405,7 @@ Function afInsertWorkData()
     xSql = xSql & "  , 集信終了日 "
     xSql = xSql & "  , 行番号 "
     xSql = xSql & "  , 集信履歴対応ﾌﾗｸﾞ "
+    xSql = xSql & "  , 売上日判断基準日時 "
 
     xSql = xSql & " FROM ( "
 
@@ -539,6 +543,7 @@ Function afCreateSqlSelectConfiguredData(byRef rParameterList)
 '*              : Rev 17.3.15  16_083 TECPOS客層別売上集信対応 by 八太
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
 
     afCreateSqlSelectConfiguredData = ""
@@ -657,6 +662,7 @@ Function afCreateSqlSelectConfiguredData(byRef rParameterList)
     xSqlSelect = xSqlSelect & "  , 0                                     AS 行番号 "
     xSqlSelect = xSqlSelect & "  , ISNULL(TBL_ﾌｫｰﾏｯﾄ.集信履歴対応ﾌﾗｸﾞ, 0) AS 集信履歴対応ﾌﾗｸﾞ "
     xSqlSelect = xSqlSelect & "  , ISNULL(M_店舗詳細.ASPITﾃﾞｰﾀ終了日付, '9999/99/99') AS ASPITﾃﾞｰﾀ終了日付 "
+    xSqlSelect = xSqlSelect & "  , " & afCreateCaseDetail(xstrTorikomiAliasUnique_Detail, xstrTorikomiAliasCommon_Detail, "売上日判断基準日時", "売上日判断基準日時") & " AS 売上日判断基準日時 "
 
     '【SQL文作成（FROM）】
     xSqlFrom = ""
@@ -743,6 +749,7 @@ Function afCreateSqlSelectConfiguredData_Zenten(byRef rParameterList)
 '*              : Rev 17.3.15  16_083 TECPOS客層別売上集信対応 by 八太
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
     afCreateSqlSelectConfiguredData_Zenten = ""
 
@@ -845,6 +852,8 @@ Function afCreateSqlSelectConfiguredData_Zenten(byRef rParameterList)
     xSqlSelect = xSqlSelect & "  , 0                                     AS 行番号 "
     xSqlSelect = xSqlSelect & "  , ISNULL(TBL_ﾌｫｰﾏｯﾄ.集信履歴対応ﾌﾗｸﾞ, 0) AS 集信履歴対応ﾌﾗｸﾞ "
     xSqlSelect = xSqlSelect & "  , ISNULL(M_店舗詳細.ASPITﾃﾞｰﾀ終了日付, '9999/99/99') AS ASPITﾃﾞｰﾀ終了日付 "
+    
+    xSqlSelect = xSqlSelect & "  , NULL AS 売上日判断基準日時 "
 
     '【SQL文作成（FROM）】
     xSqlFrom = ""
@@ -916,6 +925,7 @@ Function afCreateSqlSelectNotSet(byRef rParameterList)
 '*              : Rev 17.3.15  16_083 TECPOS客層別売上集信対応 by 八太
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
     afCreateSqlSelectNotSet= ""
 
@@ -1007,6 +1017,8 @@ Function afCreateSqlSelectNotSet(byRef rParameterList)
     xSqlSelect = xSqlSelect & "  , 0                                     AS 行番号 "
     xSqlSelect = xSqlSelect & "  , 0                                     AS 集信履歴対応ﾌﾗｸﾞ "
     xSqlSelect = xSqlSelect & "  , ISNULL(M_店舗詳細.ASPITﾃﾞｰﾀ終了日付, '9999/99/99') AS ASPITﾃﾞｰﾀ終了日付 "
+
+    xSqlSelect = xSqlSelect & "  , 0 AS 売上日判断基準日時 "
 
     '【SQL文作成（FROM）】
     xSqlFrom = ""
@@ -1123,6 +1135,7 @@ Function afCreateSqlKigyoOnly(byVal vstrSql)
 '*              : Rev 17.3.15  16_083 TECPOS客層別売上集信対応 by 八太
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
     afCreateSqlKigyoOnly = ""
     Dim xSql
@@ -1194,6 +1207,7 @@ Function afCreateSqlKigyoOnly(byVal vstrSql)
     xSql = xSql & "  , '' AS 集信終了日 "
     xSql = xSql & "  , 0 AS 行番号  "
     xSql = xSql & "  , 0 AS 集信履歴対応ﾌﾗｸﾞ  "
+    xSql = xSql & "  , 0 AS 売上日判断基準日時 "
     xSql = xSql & "FROM ( " & vstrSql & ") AS TBL_GROUP "
     xSql = xSql & "GROUP BY "
     xSql = xSql & "  SESSIONID "

@@ -22,6 +22,7 @@ Response.Clear()
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
 '*              : Rev 19.10.31 No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加 by 吉村み
 '*              : Rev 20.4.13  【保守】No.136 売上データ取込設定画面にてエラーが発生する件について by 松尾
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
 
     Dim apstrMkdirPath      'mkdir を行った対象パス（実際に作ったときのみ設定）
@@ -894,6 +895,7 @@ Function afGetMasterDataList(byval vKigyoCd, byval vTenpoCd, byval vPosType)
 '*              : Rev 17.11.21 No.17_067 TEC_POS サーバ優先時の仕様変更(s-721) by 吉村み
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -988,6 +990,7 @@ Function afGetMasterDataList(byval vKigyoCd, byval vTenpoCd, byval vPosType)
     xSql = xSql & "  , ISNULL(TBL_付加.[ｻｰﾊﾞ優先ﾌﾗｸﾞ_原価], 0)           AS 付加_ｻｰﾊﾞ優先ﾌﾗｸﾞ_原価 "
     xSql = xSql & "  , ISNULL(TBL_付加.[税種類設定ﾌﾗｸﾞ], 0)              AS 付加_税種類設定ﾌﾗｸﾞ "
     xSql = xSql & "  , ISNULL(TBL_付加.[新税種類開始日], '9999/99/99')   AS 付加_新税種類開始日 "
+    xSql = xSql & "  , ISNULL(TBL_管理.[売上日判断基準日時], 0)          AS 管理_売上日判断基準日時 "
 
     xSql = xSql & " FROM [M_売上ﾃﾞｰﾀ取込管理_付加情報] TBL_付加 WITH(NOLOCK) "
     xSql = xSql & "   LEFT JOIN " & afGetSqlKanriByPosType(vPosType) & " TBL_管理 "
@@ -1009,7 +1012,7 @@ Function afGetMasterDataList(byval vKigyoCd, byval vTenpoCd, byval vPosType)
     xSql = xSql & "   AND TBL_付加.[POS種別] = ? "
     xSql = xSql & "   AND TBL_管理.[店舗CD] IN (0, ?) "
     xSql = xSql & " ORDER BY"
-    xSql = xSql & "   TBL_管理.店舗CD DESC"                                 '自企業がある場合は、自企業をとってくるため、DESC
+    xSql = xSql & "   TBL_管理.店舗CD DESC"             '自企業がある場合は、自企業をとってくるため、DESC
 
     Call xParameterList.AddNumeric(vKigyoCd, 8, 0)      '企業CD, numeric(8, 0)
     Call xParameterList.AddNumeric(vTenpoCd, 4, 0)      '店舗CD, numeric(4, 0)
@@ -1051,6 +1054,7 @@ Function afGetMasterDataListOnlyKanri(byval vKigyoCd, byval vTenpoCd, byval vPos
 '*              : Rev 17.3.15  16_083 TECPOS客層別売上集信対応 by 八太
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -1140,6 +1144,7 @@ Function afGetMasterDataListOnlyKanri(byval vKigyoCd, byval vTenpoCd, byval vPos
     xSql = xSql & "  , ISNULL(TBL_管理.[項目説明], '')                   AS 管理_項目説明 "
     xSql = xSql & "  , ''                                                AS 付加_集信終了日 "
     xSql = xSql & "  , ''                                                AS 付加_店舗説明 "
+    xSql = xSql & "  , ISNULL(TBL_管理.[売上日判断基準日時], 0)          AS 管理_売上日判断基準日時 "
     xSql = xSql & " FROM " & afGetSqlKanriByPosType(vPosType) & " TBL_管理 "
     xSql = xSql & "   LEFT JOIN M_企業 WITH(NOLOCK) "
     xSql = xSql & "     ON TBL_管理.企業CD = M_企業.企業CD "
@@ -1194,6 +1199,7 @@ Function afUpdateWorkKanri_CopyWith()
 '*              : Rev 17.3.15  16_083 TECPOS客層別売上集信対応 by 八太
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -1271,6 +1277,7 @@ Function afUpdateWorkKanri_CopyWith()
     xSql = xSql & "     , TEC売上税抜計算端数処理区分 = TBL_COPY.TEC売上税抜計算端数処理区分        "
     xSql = xSql & "     , poscube軽減税率対応ﾌﾗｸﾞ     = TBL_COPY.poscube軽減税率対応ﾌﾗｸﾞ        "
     xSql = xSql & "     , 項目説明                    = TBL_COPY.項目説明               "
+    xSql = xSql & "     , 売上日判断基準日時          = TBL_COPY.売上日判断基準日時 "
     xSql = xSql & " FROM WM_売上ﾃﾞｰﾀ取込管理 TBL_対象 "
     xSql = xSql & "  INNER JOIN ("
     xSql = xSql & "    SELECT [SessionID] "
@@ -1338,6 +1345,7 @@ Function afUpdateWorkKanri_CopyWith()
     xSql = xSql & "          ,[TEC売上税抜計算端数処理区分] "
     xSql = xSql & "          ,[poscube軽減税率対応ﾌﾗｸﾞ] "
     xSql = xSql & "          ,[項目説明] "
+    xSql = xSql & "          ,[売上日判断基準日時] "
     xSql = xSql & "    FROM [WM_売上ﾃﾞｰﾀ取込管理] WITH(NOLOCK) "
     xSql = xSql & "    WHERE "
     xSql = xSql & "      SessionID = ? "
@@ -1543,6 +1551,7 @@ Sub asSetWorkKanriAndFuka_Base()
 '*              : Rev 17.11.21 No.17_067 TEC_POS サーバ優先時の仕様変更(s-721) by 吉村み
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
     '基本の値をSELECT結果から更新用配列にセット
     apstrSetKanri(P_CON_IDX_WORKKANRI_SESSIONID                     ) = apWorkKanri.RecordTbl(P_CON_IDX_WORKKANRI_SESSIONID                     , 0)
@@ -1612,6 +1621,7 @@ Sub asSetWorkKanriAndFuka_Base()
     apstrSetKanri(P_CON_IDX_WORKKANRI_EXPLANATION                   ) = apWorkKanri.RecordTbl(P_CON_IDX_WORKKANRI_EXPLANATION                   , 0)
     apstrSetKanri(P_CON_IDX_WORKKANRI_TAX_HASUSYORI                 ) = apWorkKanri.RecordTbl(P_CON_IDX_WORKKANRI_TAX_HASUSYORI                 , 0)
     apstrSetKanri(P_CON_IDX_WORKKANRI_MASTER_DATA_RENKEIZUMI        ) = apWorkKanri.RecordTbl(P_CON_IDX_WORKKANRI_MASTER_DATA_RENKEIZUMI        , 0)
+    apstrSetKanri(P_CON_IDX_WORKKANRI_URIAGE_BASE_DATETIME          ) = apWorkKanri.RecordTbl(P_CON_IDX_WORKKANRI_URIAGE_BASE_DATETIME          , 0)
         
     apstrSetFuka(P_CON_IDX_WORKFUKA_SESSIONID              ) = apWorkFuka.RecordTbl(P_CON_IDX_WORKFUKA_SESSIONID               , 0)
     apstrSetFuka(P_CON_IDX_WORKFUKA_SERVERNAME             ) = apWorkFuka.RecordTbl(P_CON_IDX_WORKFUKA_SERVERNAME              , 0)
@@ -2038,6 +2048,7 @@ Sub asSetWorkKanriAndFuka_Detail()
 '*              : Rev 17.11.21 No.17_067 TEC_POS サーバ優先時の仕様変更(s-721) by 吉村み
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
     Dim xIdxCU      '共通、個別の判断
     Dim xIdx        '画面表示上の「何行目」か
@@ -2207,6 +2218,9 @@ Sub asSetWorkKanriAndFuka_Detail()
                 Case P_CON_ARR_IDX_DETAIL_POSCUBE_REDUCED_TAX_RATE_FLAG:    
                     'poscube軽減税率対応ﾌﾗｸﾞ
                     apstrSetKanri(P_CON_IDX_WORKKANRI_POSCUBE_REDUCED_TAX_RATE_FLAG) = xValue
+                Case P_CON_ARR_IDX_DETAIL_URIAGE_BASE_DATETIME:
+                    '売上日判断基準日時
+                    apstrSetKanri(P_CON_IDX_WORKKANRI_URIAGE_BASE_DATETIME) = xValue
             End Select
         Next
     Next
@@ -3131,6 +3145,7 @@ Function afInsertWorkKanri_FromMaster(byval vKigyoCd, byval vTenpoCd, byval vPos
 '*              : Rev 17.6.26  No.16_077 売上取込エラー改善（POSCUBE) by 吉村み
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -3211,6 +3226,7 @@ Function afInsertWorkKanri_FromMaster(byval vKigyoCd, byval vTenpoCd, byval vPos
     xSql = xSql & "  , 項目説明 "
     xSql = xSql & "  , 消費税端数処理 "
     xSql = xSql & "  , ﾏｽﾀﾃﾞｰﾀ連携済ﾌﾗｸﾞ "
+    xSql = xSql & "  , 売上日判断基準日時 "
     xSql = xSql & ") "
     xSql = xSql & "SELECT TOP 1 "
     xSql = xSql & "  ? AS SessionID "
@@ -3284,6 +3300,7 @@ Function afInsertWorkKanri_FromMaster(byval vKigyoCd, byval vTenpoCd, byval vPos
     xSql = xSql & "  , ISNULL(項目説明, '') AS 項目説明 "
     xSql = xSql & "  , 消費税端数処理 "
     xSql = xSql & "  , ﾏｽﾀﾃﾞｰﾀ連携済ﾌﾗｸﾞ "
+    xSql = xSql & "  , 売上日判断基準日時 "
     xSql = xSql & "FROM " & afGetSqlKanriByPosType(vPosType) & " TBL_管理 "
     xSql = xSql & "WHERE "
     xSql = xSql & "  企業CD = ? "
@@ -3325,6 +3342,7 @@ Function afInsertWorkKanri_FromWork()
 '*              : Rev 17.11.21 No.17_067 TEC_POS サーバ優先時の仕様変更(s-721) by 吉村み
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -3405,6 +3423,7 @@ Function afInsertWorkKanri_FromWork()
     xSql = xSql & "  , 項目説明 "
     xSql = xSql & "  , 消費税端数処理 "
     xSql = xSql & "  , ﾏｽﾀﾃﾞｰﾀ連携済ﾌﾗｸﾞ "
+    xSql = xSql & "  , 売上日判断基準日時 "
     xSql = xSql & ") "
     xSql = xSql & "VALUES ( "
     xSql = xSql & "   ? " 'SessionID
@@ -3546,6 +3565,8 @@ Function afInsertWorkKanri_FromWork()
     Call xParameterList.AddNumeric(apstrSetKanri(P_CON_IDX_WORKKANRI_TAX_HASUSYORI                 ), 1, 0)
     xSql = xSql & " , ? " 'ﾏｽﾀﾃﾞｰﾀ連携済ﾌﾗｸﾞ
     Call xParameterList.AddNumeric(apstrSetKanri(P_CON_IDX_WORKKANRI_MASTER_DATA_RENKEIZUMI        ), 1, 0)
+    xSql = xSql & " , ? " '売上日判断基準日時
+    Call xParameterList.AddNumeric(apstrSetKanri(P_CON_IDX_WORKKANRI_URIAGE_BASE_DATETIME ), 1, 0)
     xSql = xSql & " ) "
     
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWorkKanri_FromWork(tourokuLoad_meisai.asp)")
@@ -5381,6 +5402,7 @@ Function afGetWorkDataList()
 '*              : Rev 17.11.21 No.17_067 TEC_POS サーバ優先時の仕様変更(s-721) by 吉村み
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -5524,6 +5546,7 @@ Function afGetWorkDataList()
     xSql = xSql & "  , ISNULL(TBL_付加.[ｻｰﾊﾞ優先ﾌﾗｸﾞ_原価], 0)           AS 付加_ｻｰﾊﾞ優先ﾌﾗｸﾞ_原価 "
     xSql = xSql & "  , ISNULL(TBL_付加.[税種類設定ﾌﾗｸﾞ], 0)              AS 付加_税種類設定ﾌﾗｸﾞ "
     xSql = xSql & "  , ISNULL(TBL_付加.[新税種類開始日], '9999/99/99')   AS 付加_新税種類開始日 "
+    xSql = xSql & "  , ISNULL(TBL_管理.[売上日判断基準日時], 0)          AS 管理_売上日判断基準日時 "
 
     xSql = xSql & " FROM [WM_売上ﾃﾞｰﾀ取込管理_付加情報] TBL_付加 WITH(NOLOCK) "
     xSql = xSql & "   LEFT JOIN [WM_売上ﾃﾞｰﾀ取込管理] TBL_管理 WITH(NOLOCK) "
@@ -6239,6 +6262,7 @@ Function afInsertMasterKanri()
 '*              : Rev 17.6.26  No.16_077 売上取込エラー改善（POSCUBE) by 吉村み
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -6316,6 +6340,7 @@ Function afInsertMasterKanri()
     xSql = xSql & "  , ﾏｽﾀﾃﾞｰﾀ連携済ﾌﾗｸﾞ "
     xSql = xSql & "  , ﾕｰｻﾞID "
     xSql = xSql & "  , 更新日付 "
+    xSql = xSql & "  , 売上日判断基準日時 "
     xSql = xSql & ") "
     xSql = xSql & "SELECT "
     xSql = xSql & "    企業CD "
@@ -6382,6 +6407,7 @@ Function afInsertMasterKanri()
     xSql = xSql & "  , ﾏｽﾀﾃﾞｰﾀ連携済ﾌﾗｸﾞ "
     xSql = xSql & "  , ? AS ﾕｰｻﾞID "
     xSql = xSql & "  , ? AS 更新日付 "
+    xSql = xSql & "  , 売上日判断基準日時 "
     Call xParameterList.AddVarchar(Session("LogonID"), 8)   'ﾕｰｻﾞID
     Call xParameterList.AddVarchar(cfSetDatetime(), 19)     '更新日付
     xSql = xSql & "FROM WM_売上ﾃﾞｰﾀ取込管理 WITH(NOLOCK) "
@@ -7445,6 +7471,7 @@ Function afGetTorikomiInfoDetail()
 '*              : Rev 17.11.21 No.17_067 TEC_POS サーバ優先時の仕様変更(s-721) by 吉村み
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -7500,6 +7527,7 @@ Function afGetTorikomiInfoDetail()
     xSql = xSql & "       ,[TEC売上税抜計算]"
     xSql = xSql & "       ,[TEC売上税抜計算端数処理区分]"
     xSql = xSql & "       ,[poscube軽減税率対応ﾌﾗｸﾞ]"
+    xSql = xSql & "       ,[売上日判断基準日時]"
     xSql = xSql & "       ,[ﾕｰｻﾞID]"
     xSql = xSql & "       ,[更新日付]"
     xSql = xSql & "   FROM [MNT_売上ﾃﾞｰﾀ取込_詳細ﾌﾗｸﾞ] WITH(NOLOCK) "
@@ -11105,6 +11133,7 @@ Function afGetDetailValue(byval vIdx)
 '*              : Rev 17.11.21 No.17_067 TEC_POS サーバ優先時の仕様変更(s-721) by 吉村み
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
     Dim xstrDetailValue
 
@@ -11236,6 +11265,9 @@ Function afGetDetailValue(byval vIdx)
         Case P_CON_ARR_IDX_DETAIL_POSCUBE_REDUCED_TAX_RATE_FLAG       
             'poscube軽減税率対応ﾌﾗｸﾞ
             xstrDetailValue = cStr(apMeisaiDBResult.RecordTbl(P_CON_IDX_KANRI_POSCUBE_REDUCED_TAX_RATE_FLAG, 0))
+        Case P_CON_ARR_IDX_DETAIL_URIAGE_BASE_DATETIME
+            '売上日判断基準日時
+            xstrDetailValue = cStr(apMeisaiDBResult.RecordTbl(P_CON_IDX_KANRI_URIAGE_BASE_DATETIME, 0))
 
     End Select
     afGetDetailValue = xstrDetailValue

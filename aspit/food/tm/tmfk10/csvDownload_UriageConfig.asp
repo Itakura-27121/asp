@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 17.11.21 No.17_067 TEC_POS サーバ優先時の仕様変更(s-721) by 吉村み
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '************************************************************************
 
 Sub asExecute_DownloadData()
@@ -99,6 +100,7 @@ Sub asExecute_DownloadData()
     xSql = xSql & "      ,[ﾏｽﾀ_値引区分] "
     xSql = xSql & "      ,[ﾏｽﾀ_ｸﾚｼﾞｯﾄ会社] "
     xSql = xSql & "      ,[poscube軽減税率対応ﾌﾗｸﾞ] "
+    xSql = xSql & "      ,[売上日判断基準日時] "
     xSql = xSql & "      ,[最終集信ﾒｰｶｰCD] "
     xSql = xSql & "      ,[最終集信ﾒｰｶｰ名称] "
     xSql = xSql & "      ,[最終集信POS種別] "
