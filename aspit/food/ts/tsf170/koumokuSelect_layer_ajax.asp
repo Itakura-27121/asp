@@ -21,8 +21,9 @@
 '*  ファイル名  : koumokuSelect_layer_ajax.asp
 '*  機能概要    : 出力項目選択レイヤのajax処理
 '*  備考        : 
-'*  更新履歴    : Rev 15.8.7  出力項目選択レイヤ追加 by 末永
-'*              : Rev 17.8.22 No.17_039 変換区分が指定されている項目の集計チェックボックスが非表示となるよう修正 by 松尾
+'*  更新履歴    : Rev 15.8.7   出力項目選択レイヤ追加 by 末永
+'*              : Rev 17.8.22  No.17_039 変換区分が指定されている項目の集計チェックボックスが非表示となるよう修正 by 松尾
+'*              : Rev 20.10.22 【保守対応】No.198 FCジー企業本部の仕入実績ダウンロード by 松尾
 '************************************************************************
 	'■変数宣言
 	Dim aparrKoumokuSelectTbl()	'履歴リスト配列
@@ -61,9 +62,10 @@ Function afGetKoumokuSelect(ByRef rListTbl(), ByRef rListCnt)
 '*              : ByRef rListCnt：検索結果レコード数(OUT)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
-'*  更新履歴    : Rev 15.8.7  出力項目選択レイヤ追加 by 末永
+'*  更新履歴    : Rev 15.8.7    出力項目選択レイヤ追加 by 末永
 '*              : Rev 15.12.10  ﾊﾟﾀｰﾝ設定・出力項目レイアウト修正 by 末永
-'*              : Rev 17.8.22  No.17_039 取得項目に変換区分ﾌﾗｸﾞ( Null のとき 0 ,それ以外のとき 1 )を追加 by 松尾
+'*              : Rev 17.8.22   No.17_039 取得項目に変換区分ﾌﾗｸﾞ( Null のとき 0 ,それ以外のとき 1 )を追加 by 松尾
+'*              : Rev 20.10.22 【保守対応】No.198 FCジー企業本部の仕入実績ダウンロード by 松尾
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -97,7 +99,7 @@ Function afGetKoumokuSelect(ByRef rListTbl(), ByRef rListCnt)
 	xSql = xSql & " WHERE M_仕入実績DLﾊﾟﾀｰﾝ詳細.ﾊﾟﾀｰﾝCD = ?"
 	Call xParameterList.AddNumeric(apintPatternCd,5,0)   'ﾊﾟﾀｰﾝCD	
 	xSql = xSql & " AND M_仕入実績DLﾊﾟﾀｰﾝ詳細.ﾍｯﾀﾞﾃﾞｰﾀ区分 = 0"
-	If Trim(Session("wk_ComType")) = CON_TENPO Or Right(SESSION("PROCID"),1) = G_CON_FC_MODE_SEE Then
+	If Trim(Session("wk_ComType")) = CON_TENPO Or Right(SESSION("PROCID"),1) = CStr(G_CON_FC_MODE_SEE) Then
 		xSql = xSql & " AND M_仕入実績DLﾊﾟﾀｰﾝ詳細.本部単価項目ﾌﾗｸﾞ = 0"
 	End If
 	If apShokuzaiFormatShiyouFlg = 0 Then
