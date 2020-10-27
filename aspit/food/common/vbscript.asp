@@ -1,4 +1,4 @@
-<!-- Rev 18.4.12 vbscript.asp -->
+<!-- Rev 20.10.27 vbscript.asp -->
 <%
 '************************************************************************
 '*  モジュール名    : vbScript汎用関数
@@ -64,6 +64,7 @@
 '*                  : Rev 17.11.27 No.17_034 PHPログオン対応 by 吉村
 '*                  : Rev 18.3.20  SESSION("OutPdfKbn")の設定漏れ対応 by 吉村
 '*                  : Rev 18.4.12  No.17_081 新サーバー移行作業 (s-823) [Z_ログオン情報].[Session_UserName]のデータ型をnvarchar(255)に修正対応 by 吉村
+'*                  : Rev 20.10.27 No.33 【インテック様案件】メニュー刷新に伴うリダイレクト処理追加（s-982） by 鈴木
 '************************************************************************
 
 function cfSessionChk()
@@ -255,6 +256,7 @@ Function cfValidateLogon(ByVal vobjConn)
 '*              : PHPのAspitAuthComponentの「validateLogon()」と同様の処理を実施
 '*              : vbscript.asp向けに簡単ログオン機能を削除
 '*  更新履歴    : Rev 17.11.27 No.17_034 PHPログオン対応 by 吉村
+'*              : Rev 20.10.27 No.33 【インテック様案件】メニュー刷新に伴うリダイレクト処理追加（s-982） by 鈴木
 '************************************************************************
     Dim xstrAspitId
     Dim xstrSessionUpdate
@@ -298,7 +300,7 @@ Function cfValidateLogon(ByVal vobjConn)
     End If
     
     '・メニューIDセッション値 の更新
-    If IsNumeric(xstrMenuId) Then
+    If IsNumeric(xstrMenuId) Or (CStr(xstrMenuId) = "MyMenu") Then
         SESSION("MenuId") = xstrMenuId
     End If
     
