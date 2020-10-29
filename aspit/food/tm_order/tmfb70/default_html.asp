@@ -121,10 +121,8 @@ Call csWriteHtmlDebugInformation(apblnConst_DebugMode, apDebugInformation)
 </form>
 
 <!--配送確認ｶﾚﾝﾀﾞ -->
-<form name="frmCheckCalendar" action="<%= LOAD_MAPPATH_2 %>/food/master/tmrc00" method="POST" target="_self" onsubmit="return false">
-	<%'セッションチェック用hidden項目%>
-	<%Call csSessionCheck_hiddenHtml()%>
-	<input type="hidden" id="hidBackUrl"     name="hidBackUrl" value="tmfb70">
+<form name="frmCheckCalendar" action="<%= LOAD_MAPPATH_2 %>/food/master/tmrc00" method="GET" target="_self" onsubmit="return false">
+	<input type="hidden" id="hidBackUrl" name="hidBackUrl" value="tmfb70">
 </form>
 
 <%
