@@ -12,6 +12,7 @@ Sub asCreateHtml_Default()
 '*  更新履歴    : Rev 13.10.23 新規作成 by 内田
 '*              : Rev 14.6.4   追加配送設定機能追加 by 内田
 '*              : Rev 15.3.26 文言変更・追加対応 by 内田
+'*              : Rev 20.10.29 No.134 配送確認カレンダー画面のタブレット対応（s-1057） by 鈴木
 '************************************************************************
 Dim xDivHeaderWidth
 Dim xDivCommandClass
@@ -120,10 +121,8 @@ Call csWriteHtmlDebugInformation(apblnConst_DebugMode, apDebugInformation)
 </form>
 
 <!--配送確認ｶﾚﾝﾀﾞ -->
-<form name="frmCheckCalendar" action="../tmrc00/default.asp" method="POST" target="_self" onsubmit="return false">
-	<%'セッションチェック用hidden項目%>
-	<%Call csSessionCheck_hiddenHtml()%>
-	<input type="hidden" id="hidBackUrl"     name="hidBackUrl" value="tmfb70">
+<form name="frmCheckCalendar" action="<%= LOAD_MAPPATH_2 %>/food/master/tmrc00" method="GET" target="_self" onsubmit="return false">
+	<input type="hidden" id="hidBackUrl" name="hidBackUrl" value="tmfb70">
 </form>
 
 <%
