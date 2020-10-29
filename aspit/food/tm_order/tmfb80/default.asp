@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 14.12.25 default.asp -->
+<!-- Rev 20.10.29 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 14.05.09 新規作成 by 内田
 '*              : Rev 14.12.25 include変更、レイヤーの上部に更新ボタンを追加 by 森川
+'*              : Rev 20.10.29 No.134 配送確認カレンダー画面のタブレット対応（s-1057） by 鈴木
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../../../food/common_t/include_core.asp"-->
