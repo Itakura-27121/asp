@@ -2,13 +2,13 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : title.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: タイトル画面を表示
-'*  備考　　　　　:
-'*  更新履歴　	  : 2009/11/4 Rev 9.11.4 新規作成  by Seike
-'*				  : 2010/07/12 Rev 10.7.12 項目名出力・食材情報を追加　by 神田
-'*				  : 2014/07/02 Rev 14.7.02 食の安心２次対応　by 樋野
+'*  ファイル名    : title.asp
+'*  機能概要      : タイトル画面を表示
+'*  備考          :
+'*  更新履歴      : 2009/11/4 Rev 9.11.4 新規作成 by Seike
+'*                : 2010/07/12 Rev 10.7.12 項目名出力・食材情報を追加 by 神田
+'*                : 2014/07/02 Rev 14.7.02 食の安心２次対応 by 樋野
+'*                : Rev 20.11.13 No.165 食の安心情報サービスへのアレルゲン一覧表の機能追加（s-1037） by 鈴木
 '************************************************************************
 
 '************************************************************************
@@ -174,6 +174,14 @@
         
         return true;
     }
+    
+    //アレルギー情報出力パターン区分変更時処理
+    function afChgAllerPattern(xValue) {
+        document.frmPatternTouroku.txtAllerPatterWord_Include.disabled     = (xValue === 1);
+        document.frmPatternTouroku.txtAllerPatterWord_NotInclude.disabled  = (xValue === 1);
+        document.frmPatternTouroku.txtAllerPatterWord_NotEntered.disabled  = (xValue === 1);
+        document.frmPatternTouroku.txtAllerPatterWord_RegistLater.disabled = (xValue === 1);
+    }
 
 
 -->
@@ -224,15 +232,15 @@ end sub
 
 function makeHTML()
 '************************************************************************
-'*  関数名　　: function makeHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 入力用HTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2009/11/4 Rev 9.11.4 新規作成  by Seike
-'*			  : 2010/07/12 Rev 10.7.12 項目名出力・食材情報を追加　by 神田
-'*			  : 2014/07/02 Rev 14.7.02 食の安心２次対応　by 樋野
+'*  関数名    : function makeHTML() 
+'*  機能概要  : 入力用HTML文作成
+'*  引数      : 無し
+'*  戻り値    : 無し
+'*  備考      :
+'*  更新履歴  : 2009/11/4 Rev 9.11.4 新規作成  by Seike
+'*            : 2010/07/12 Rev 10.7.12 項目名出力・食材情報を追加　by 神田
+'*            : 2014/07/02 Rev 14.7.02 食の安心２次対応　by 樋野
+'*            : Rev 20.11.13 No.165 食の安心情報サービスへのアレルゲン一覧表の機能追加（s-1037） by 鈴木
 '************************************************************************
 	makeHTML = false
 	
@@ -251,7 +259,12 @@ function makeHTML()
 		xSql = xSql & " 画像添付ファイル情報ファイル名,"
 		xSql = xSql & " 画像ファイル名出力パターン,"
 		xSql = xSql & " 項目名出力フラグ,"
-		xSql = xSql & " 食材情報ファイル名"
+		xSql = xSql & " 食材情報ファイル名,"
+		xSql = xSql & " ｱﾚﾙｷﾞｰ情報出力ﾊﾟﾀｰﾝ区分,"
+		xSql = xSql & " ｱﾚﾙｷﾞｰ情報出力文言_含む,"
+		xSql = xSql & " ｱﾚﾙｷﾞｰ情報出力文言_含まない,"
+		xSql = xSql & " ｱﾚﾙｷﾞｰ情報出力文言_未入力,"
+		xSql = xSql & " ｱﾚﾙｷﾞｰ情報出力文言_後日登録"
 		xSql = xSql & " FROM M_FDB商品情報条件設定_ﾊﾟﾀｰﾝ "
 		xSql = xSql	& " WHERE パターンID = '" & Request("hidPatternID") & "'"
 		apstrResult = cfMkArraySearchData(xSQL,agstrItemNumber,agstrItemInfo,false)
@@ -272,6 +285,11 @@ function makeHTML()
 		Dim xImgfilePattern
 		Dim xKoumokumeiflg
 		Dim xShokuzaifilename
+		Dim xAllerPatternKbn
+		Dim xAllerPatternWord_Include
+		Dim xAllerPatternWord_NotInclude
+		Dim xAllerPatternWord_NotEntered
+		Dim xAllerPatternWord_RegistLater
 		
 		Dim xChk0
 		Dim xChk1
@@ -298,6 +316,11 @@ function makeHTML()
 			xImgfilePattern   = agstrItemInfo(8,0)
 			xKoumokumeiflg	  = agstrItemInfo(9,0)
 			xShokuzaifilename = left(agstrItemInfo(10,0),len(agstrItemInfo(10,0))-4)
+			xAllerPatternKbn              = Trim(CStr(agstrItemInfo(11,0)))
+			xAllerPatternWord_Include     = Trim(CStr(agstrItemInfo(12,0)))
+			xAllerPatternWord_NotInclude  = Trim(CStr(agstrItemInfo(13,0)))
+			xAllerPatternWord_NotEntered  = Trim(CStr(agstrItemInfo(14,0)))
+			xAllerPatternWord_RegistLater = Trim(CStr(agstrItemInfo(15,0)))
 		end if
 	else
 	'■新規作成時■
@@ -307,6 +330,11 @@ function makeHTML()
 		xOutputHour		= "00"
 		xOutputMin		= "00"
 		xKoumokumeiflg  = "1"
+		xAllerPatternKbn              = "1"
+		xAllerPatternWord_Include     = ""
+		xAllerPatternWord_NotInclude  = ""
+		xAllerPatternWord_NotEntered  = ""
+		xAllerPatternWord_RegistLater = ""
 	end if
 
     '企業ログイン時のみ
@@ -411,8 +439,8 @@ function makeHTML()
 		end select
 		%>
 		<td class="tdData" width="*">
-		<input type="radio" value="0" <%=xChk0%> name="rdofileKeisiki" onclick="ajChangeDataflg(),idOutput1.innerText='.CSV',idOutput2.innerText='.CSV',idOutput3.innerText='.CSV',idOutput4.innerText='.CSV',idOutput5.innerText='.CSV'"/>可変長(CSV)
-		<input type="radio" value="1" <%=xChk1%> name="rdofileKeisiki" onclick="ajChangeDataflg(),idOutput1.innerText='.DAT',idOutput2.innerText='.DAT',idOutput3.innerText='.DAT',idOutput4.innerText='.DAT',idOutput5.innerText='.DAT'"/>固定長(DAT)
+		<input type="radio" value="0" <%=xChk0%> name="rdofileKeisiki" id="rdofileKeisiki_0" onclick="ajChangeDataflg(),idOutput1.innerText='.CSV',idOutput2.innerText='.CSV',idOutput3.innerText='.CSV',idOutput4.innerText='.CSV',idOutput5.innerText='.CSV'"/><label for="rdofileKeisiki_0">可変長(CSV)</label>
+		<input type="radio" value="1" <%=xChk1%> name="rdofileKeisiki" id="rdofileKeisiki_1" onclick="ajChangeDataflg(),idOutput1.innerText='.DAT',idOutput2.innerText='.DAT',idOutput3.innerText='.DAT',idOutput4.innerText='.DAT',idOutput5.innerText='.DAT'"/><label for="rdofileKeisiki_1">固定長(DAT)</label>
 		</td>		
 	</tr>
 	<tr height="22px">
@@ -441,13 +469,13 @@ function makeHTML()
 		<td class="tdData" width="*">
 		
 		<% if CStr(Session("wk_ComType")) = 3 then  %>
-		    <input type="radio" value="0" <%=xChk0%> name="rdoOutputKeisiki" onclick="ajChangeDataflg(),afTimedisabled(),afGyosyaSel(0,<%=xMakerGyosyaCnt%>)"/>手動
-		    <input type="radio" value="1" <%=xChk1%> name="rdoOutputKeisiki" onclick="ajChangeDataflg(),afTimeabled(),afGyosyaSel(1,<%=xMakerGyosyaCnt%>)"/>自動(パッチ)
-		    <input type="radio" value="2" <%=xChk2%> name="rdoOutputKeisiki" onclick="ajChangeDataflg(),afTimeabled(),afGyosyaSel(2,<%=xMakerGyosyaCnt%>)"/>定期(パッチ)
+		    <input type="radio" value="0" <%=xChk0%> name="rdoOutputKeisiki" id="rdoOutputKeisiki_0" onclick="ajChangeDataflg(),afTimedisabled(),afGyosyaSel(0,<%=xMakerGyosyaCnt%>)"/><label for="rdoOutputKeisiki_0">手動</label>
+		    <input type="radio" value="1" <%=xChk1%> name="rdoOutputKeisiki" id="rdoOutputKeisiki_1" onclick="ajChangeDataflg(),afTimeabled()   ,afGyosyaSel(1,<%=xMakerGyosyaCnt%>)"/><label for="rdoOutputKeisiki_1">自動(パッチ)</label>
+		    <input type="radio" value="2" <%=xChk2%> name="rdoOutputKeisiki" id="rdoOutputKeisiki_2" onclick="ajChangeDataflg(),afTimeabled()   ,afGyosyaSel(2,<%=xMakerGyosyaCnt%>)"/><label for="rdoOutputKeisiki_2">定期(パッチ)</label>
         <%else%>
-		    <input type="radio" value="0" <%=xChk0%> name="rdoOutputKeisiki" onclick="ajChangeDataflg(),afTimedisabled()"/>手動
-		    <input type="radio" value="1" <%=xChk1%> name="rdoOutputKeisiki" onclick="ajChangeDataflg(),afTimeabled()"/>自動(パッチ)
-		    <input type="radio" value="2" <%=xChk2%> name="rdoOutputKeisiki" onclick="ajChangeDataflg(),afTimeabled()"/>定期(パッチ)        
+		    <input type="radio" value="0" <%=xChk0%> name="rdoOutputKeisiki" id="rdoOutputKeisiki_0" onclick="ajChangeDataflg(),afTimedisabled()"/><label for="rdoOutputKeisiki_0">手動</label>
+		    <input type="radio" value="1" <%=xChk1%> name="rdoOutputKeisiki" id="rdoOutputKeisiki_1" onclick="ajChangeDataflg(),afTimeabled()"   /><label for="rdoOutputKeisiki_1">自動(パッチ)</label>
+		    <input type="radio" value="2" <%=xChk2%> name="rdoOutputKeisiki" id="rdoOutputKeisiki_2" onclick="ajChangeDataflg(),afTimeabled()"   /><label for="rdoOutputKeisiki_2">定期(パッチ)</label>
         <%end if%>
 		</td>
 	</tr>
@@ -555,9 +583,9 @@ function makeHTML()
 		end select
 		%>
 		<td class="tdData" width="*">
-			<input type="radio" value="0" <%=xChk0%> name="rdoTemppattern" onclick="ajChangeDataflg()"/>コード
-			<input type="radio" value="1" <%=xChk1%> name="rdoTemppattern" onclick="ajChangeDataflg()"/>コード+商品名
-			<input type="radio" value="9" <%=xChk2%> name="rdoTemppattern" onclick="ajChangeDataflg()"/>出力しない			
+			<input type="radio" value="0" <%=xChk0%> name="rdoTemppattern" id="rdoTemppattern_0" onclick="ajChangeDataflg()"/><label for="rdoTemppattern_0">コード</label>
+			<input type="radio" value="1" <%=xChk1%> name="rdoTemppattern" id="rdoTemppattern_1" onclick="ajChangeDataflg()"/><label for="rdoTemppattern_1">コード+商品名</label>
+			<input type="radio" value="9" <%=xChk2%> name="rdoTemppattern" id="rdoTemppattern_9" onclick="ajChangeDataflg()"/><label for="rdoTemppattern_9">出力しない</label>
 		</td>			
 	</tr>
 	
@@ -568,7 +596,71 @@ function makeHTML()
 		<%xTxt=xShokuzaifilename%>
 		<td class="tdData" width="*" style="font-size:13">
 		<input type="text" name="txtShokuzaifilename" value="<%=xTxt%>" maxlength="46" size="63" onchange="ajChangeDataflg()"/><font id ="idOutput5"><%=xOutName%></font>
-		</td>		
+		</td>
+	</tr>
+	
+	<tr>
+		<td class="tdHead font01" align="left">
+			アレルギー情報出力パターン
+		</td>
+		
+		<td class="tdData" width="*" style="font-size:13">
+			<%
+			Select Case xAllerPatternKbn
+				Case "1"
+					xChk1="Checked"
+					xChk2=""
+					xdisabled="disabled"
+					'区分がコードで文言が空欄（設定無し）の場合、初期値をセット（区分が文言の場合はあえて空白に設定が可能）
+					If xAllerPatternWord_Include = "" Then
+						xAllerPatternWord_Include = "含む"
+					End If
+					If xAllerPatternWord_NotInclude = "" Then
+						xAllerPatternWord_NotInclude = "含まない"
+					End If
+					If xAllerPatternWord_NotEntered = "" Then
+						xAllerPatternWord_NotEntered = "未入力"
+					End If
+					If xAllerPatternWord_RegistLater = "" Then
+						xAllerPatternWord_RegistLater = "後日登録"
+					End If
+				Case "2"
+					xChk1=""
+					xChk2="Checked"
+					xdisabled=""
+			End Select
+			%>
+			<input type="radio" value="1" <%=xChk1%> name="rdoAllerPattern" id="rdoAllerPattern_1" onclick="ajChangeDataflg();afChgAllerPattern(1)"/><label for="rdoAllerPattern_1">コード</label>
+			<input type="radio" value="2" <%=xChk2%> name="rdoAllerPattern" id="rdoAllerPattern_2" onclick="ajChangeDataflg();afChgAllerPattern(2)"/><label for="rdoAllerPattern_2">指定文言</label>
+			<br>
+			<table border="1" bordercolor="black" align="center">
+			<tr>
+				<td width="50px"  align="center" style="BACKGROUND-COLOR:#CCEEAA">コード</td>
+				<td width="110px" align="center" style="BACKGROUND-COLOR:#CCEEAA">文言</td>
+				<td width="110px" align="center" style="BACKGROUND-COLOR:#CCEEAA">備考</td>
+			</tr>
+			<tr>
+				<td width="50px"  align="center">1</td>
+				<td width="110px" align="center"><input type="text" name="txtAllerPatterWord_Include"     value="<%= xAllerPatternWord_Include%>"     maxlength="10" style="width:110px" onchange="ajChangeDataflg()" <%= xdisabled%>></td>
+				<td width="110px" align="left"  >含む</td>
+			</tr>
+			<tr>
+				<td width="50px"  align="center">2</td>
+				<td width="110px" align="center"><input type="text" name="txtAllerPatterWord_NotInclude"  value="<%= xAllerPatternWord_NotInclude%>"  maxlength="10" style="width:110px" onchange="ajChangeDataflg()" <%= xdisabled%>></td>
+				<td width="110px" align="left"  >含まない</td>
+			</tr>
+			<tr>
+				<td width="50px"  align="center">0</td>
+				<td width="110px" align="center"><input type="text" name="txtAllerPatterWord_NotEntered"  value="<%= xAllerPatternWord_NotEntered%>"  maxlength="10" style="width:110px" onchange="ajChangeDataflg()" <%= xdisabled%>></td>
+				<td width="110px" align="left"  >未入力</td>
+			</tr>
+			<tr>
+				<td width="50px"  align="center">*</td>
+				<td width="110px" align="center"><input type="text" name="txtAllerPatterWord_RegistLater" value="<%= xAllerPatternWord_RegistLater%>" maxlength="10" style="width:110px" onchange="ajChangeDataflg()" <%= xdisabled%>></td>
+				<td width="110px" align="left"  >後日登録</td>
+			</tr>
+			</table>
+		</td>
 	</tr>
 	
 </table>
@@ -674,15 +766,15 @@ end function
 
 <%function InsertMaster
 '************************************************************************
-'*  関数名　　: function InsertMaster() 
-'*  版数　　　: 001
-'*  機能概要　: データ登録・修正
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2009/11/4 Rev 9.11.4 新規作成  by Seike
-'*			  : 2010/07/12 Rev 10.7.12 項目名出力・食材情報を追加　by 神田
-'*			  : 2014/07/02 Rev 14.7.02 食の安心２次対応　by 樋野
+'*  関数名    : function InsertMaster() 
+'*  機能概要  : データ登録・修正
+'*  引数      : 無し
+'*  戻り値    : 無し
+'*  備考      :
+'*  更新履歴  : 2009/11/4 Rev 9.11.4 新規作成  by Seike
+'*            : 2010/07/12 Rev 10.7.12 項目名出力・食材情報を追加　by 神田
+'*            : 2014/07/02 Rev 14.7.02 食の安心２次対応　by 樋野
+'*            : Rev 20.11.13 No.165 食の安心情報サービスへのアレルゲン一覧表の機能追加（s-1037） by 鈴木
 '************************************************************************
 Dim xDate
 Dim xfileType
@@ -692,6 +784,10 @@ Dim xGyosyaCd
 Dim xGyosyaCnt
 Dim xPatternId
 Dim xIdx		'ｶｳﾝﾀ
+Dim xAllerPatternWord_Include
+Dim xAllerPatternWord_NotInclude
+Dim xAllerPatternWord_NotEntered
+Dim xAllerPatternWord_RegistLater
 
 On Error Resume Next
 
@@ -703,7 +799,19 @@ On Error Resume Next
 	else
 		xDate = Request("selHour") & ":" & Request("selMin")
 	end if
-
+	
+	'アレルゲン情報出力パターン区分が指定文言の場合のみ入力文言を登録
+	xAllerPatternWord_Include     = ""
+	xAllerPatternWord_NotInclude  = ""
+	xAllerPatternWord_NotEntered  = ""
+	xAllerPatternWord_RegistLater = ""
+	If Trim(CStr(Request("rdoAllerPattern"))) = "2" Then
+		xAllerPatternWord_Include     = Trim(CStr(Request("txtAllerPatterWord_Include")))
+		xAllerPatternWord_NotInclude  = Trim(CStr(Request("txtAllerPatterWord_NotInclude")))
+		xAllerPatternWord_NotEntered  = Trim(CStr(Request("txtAllerPatterWord_NotEntered")))
+		xAllerPatternWord_RegistLater = Trim(CStr(Request("txtAllerPatterWord_RegistLater")))
+	End If
+	
 	'▼トランザクション開始▼
 	objConn.BeginTrans
 	'□■　パターンID有(更新)　■□
@@ -763,6 +871,11 @@ On Error Resume Next
 		xSql = xSql	&	" ,			画像ファイル名出力パターン		=	"	& Request("rdoTemppattern")
 		xSql = xSql &   " ,			項目名出力フラグ				=	"	& Request("hidChkKoumoku")
 		xSql = xSql	&	" ,			食材情報ファイル名				=	'"	& xShokuzaiFileName & "'"
+		xSql = xSql	&	" ,			ｱﾚﾙｷﾞｰ情報出力ﾊﾟﾀｰﾝ区分				=	"	& Trim(CStr(Request("rdoAllerPattern")))
+		xSql = xSql	&	" ,			ｱﾚﾙｷﾞｰ情報出力文言_含む				=	'"	& xAllerPatternWord_Include & "'"
+		xSql = xSql	&	" ,			ｱﾚﾙｷﾞｰ情報出力文言_含まない			=	'"	& xAllerPatternWord_NotInclude & "'"
+		xSql = xSql	&	" ,			ｱﾚﾙｷﾞｰ情報出力文言_未入力			=	'"	& xAllerPatternWord_NotEntered & "'"
+		xSql = xSql	&	" ,			ｱﾚﾙｷﾞｰ情報出力文言_後日登録			=	'"	& xAllerPatternWord_RegistLater & "'"
 		xSql = xSql	&	" ,			ユーザID						=	'"	& Session("LogonID") & "'"
 		xSql = xSql	&	" ,			更新日時						=	'"	& cfSetDatetime() & "'"
 		xSql = xSql &	" WHERE		パターンID						=	" & Request("hidPatternID")
@@ -860,7 +973,13 @@ On Error Resume Next
 		end if
 		
 		xSql =			" INSERT INTO M_FDB商品情報条件設定_ﾊﾟﾀｰﾝ "
-		xSql = xSql &	" (企業区分,企業CD,パターン名,ファイル形式,出力形式,出力時刻,商品情報ファイル名,ITF情報ファイル名,内訳情報ファイル名,画像添付ファイル情報ファイル名,画像ファイル名出力パターン,項目名出力フラグ,食材情報ファイル名,ユーザID,更新日時)"
+		xSql = xSql &	" (企業区分,企業CD,パターン名,ファイル形式,出力形式,出力時刻,商品情報ファイル名,ITF情報ファイル名,内訳情報ファイル名,画像添付ファイル情報ファイル名,画像ファイル名出力パターン,項目名出力フラグ,食材情報ファイル名"
+		xSql = xSql &	",ｱﾚﾙｷﾞｰ情報出力ﾊﾟﾀｰﾝ区分"
+		xSql = xSql &	",ｱﾚﾙｷﾞｰ情報出力文言_含む"
+		xSql = xSql &	",ｱﾚﾙｷﾞｰ情報出力文言_含まない"
+		xSql = xSql &	",ｱﾚﾙｷﾞｰ情報出力文言_未入力"
+		xSql = xSql &	",ｱﾚﾙｷﾞｰ情報出力文言_後日登録"
+		xSql = xSql &	",ユーザID,更新日時)"
 		xSql = xSql	&	" SELECT "
 		if Session("wk_ComType") = 4 then
 			xSql = xSql	& " 3 AS 企業区分"
@@ -879,6 +998,11 @@ On Error Resume Next
 		xSql = xSql	&	" , "	& Request("rdoTemppattern") & " AS 画像ファイル名出力パターン "
 		xSql = xSql &   " , "	& Request("hidChkKoumoku") & " AS 項目名出力フラグ "
 		xSql = xSql &   " ,'"	& xShokuzaiFileName & "' AS 食材情報ファイル名 "
+		xSql = xSql &	" , "	& Trim(CStr(Request("rdoAllerPattern"))) & " AS ｱﾚﾙｷﾞｰ情報出力ﾊﾟﾀｰﾝ区分"
+		xSql = xSql &	" ,'"	& xAllerPatternWord_Include & "' AS ｱﾚﾙｷﾞｰ情報出力文言_含む"
+		xSql = xSql &	" ,'"	& xAllerPatternWord_NotInclude & "' AS ｱﾚﾙｷﾞｰ情報出力文言_含まない"
+		xSql = xSql &	" ,'"	& xAllerPatternWord_NotEntered & "' AS ｱﾚﾙｷﾞｰ情報出力文言_未入力"
+		xSql = xSql &	" ,'"	& xAllerPatternWord_RegistLater & "' AS ｱﾚﾙｷﾞｰ情報出力文言_後日登録"
 		xSql = xSql	&	" ,'"	& Session("LogonID") & "' AS ユーザID"
 		xSql = xSql	&	" ,'"	& cfSetDatetime() & "' AS 更新日時 "
 		objConn.execute xSql
