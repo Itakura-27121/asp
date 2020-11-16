@@ -13,6 +13,10 @@
 <!--#INCLUDE FILE="../../../food/common/putlog.asp"-->
 <!--#INCLUDE FILE="vbscript.asp"-->
 <!--#INCLUDE FILE="meisai_js.asp"-->
+<!--#INCLUDE FILE="subwin/chiku/ChikuSelect.asp"-->
+<!--#INCLUDE FILE="subwin/gyotai/GyotaiSelect.asp"-->
+<!--#INCLUDE FILE="subwin/tenpo/TenpoSelect.asp"-->
+<!--#INCLUDE FILE="subwin/bumon/BumonSelect.asp"-->
 <%
 '************************************************************************
 '*  ファイル名	: meisai.asp
@@ -33,7 +37,8 @@
 '*				: 2010/10/18 Rev 10.10.18 商品情報検索にAND,OR,含まないの選択を追加
 '*				:						  規格名検索を追加 by 鈴木
 '*				: 2012/02/10 Rev 12.2.10  検索条件にASPIT使用期間を追加 by 酒匂
-'*              : Rev19.1.25 No.18_058 食の安心の改善要件(s-902)ｱﾚﾙｹﾞﾝ情報に*:後日登録を追加 by 酒匂
+'*              : Rev 19.1.25  No.18_058 食の安心の改善要件(s-902)ｱﾚﾙｹﾞﾝ情報に*:後日登録を追加 by 酒匂
+'*              : Rev 20.11.16 No.165 食の安心情報サービスへのアレルゲン一覧表の機能追加（s-1037） by 鈴木
 '************************************************************************
 %>
 <html>
@@ -100,6 +105,14 @@ function csFuncChkDate(xYear,xMonth,xDay)
 	Dim apstrSiireTbl()			'仕入先名称格納配列
     Dim apintMacroTaxCnt        '大分類件数
 	Dim apstrMacroTaxTbl()		'大分類名称格納配列
+	Dim apintGyotaiCnt			'業態名件数
+	Dim apstrGyotaiTbl()		'業態名配列
+	Dim apintChikuCnt			'地区名件数
+	Dim apstrChikuTbl()			'地区名配列
+	Dim apintTenpoCnt			'店舗名件数
+	Dim apstrTenpoTbl()			'店舗名配列
+	Dim apintBumonCnt			'部門名件数
+	Dim apstrBumonTbl()			'部門名配列
     Dim apintOrignCntryCnt      '原産国件数
 	Dim apstrOrignCntryTbl()    '原産国名称格納配列
     Dim apintAllergenCnt        'アレルゲン件数
@@ -206,7 +219,30 @@ Sub Main()
 		Call asErr_HTML()
 		Exit Sub
 	End If
-	
+	'仕入実績セレクトの存在チェック
+	If apblnFlgKFoodSearch Then
+		'地区存在チェック
+		If Not cfIsExistChikuList_Param(0, apstrKigyoCd, Trim(Session("LogonId")), G_CON_TENPO_KBN_ALL, '', false) Then
+			apintErrCd = 81
+			Call cfCloseDatabase
+			Call asErr_HTML()
+			Exit Sub
+		End If
+		'業態存在チェック
+		If Not cfIsExistGyotaiList_Param(0, apstrKigyoCd, Trim(Session("LogonId")), G_CON_TENPO_KBN_ALL, '', false) Then
+			apintErrCd = 82
+			Call cfCloseDatabase
+			Call asErr_HTML()
+			Exit Sub
+		End If
+		'店舗存在チェック
+		If Not cfIsExistTenpoList_Param(0, apstrKigyoCd, Trim(Session("LogonId")), G_CON_TENPO_KBN_ALL, '', false) Then
+			apintErrCd = 80
+			Call cfCloseDatabase
+			Call asErr_HTML()
+			Exit Sub
+		End If
+	End If
 	
 	'----------------------------------------------
 	'　検索結果をワークテーブルに挿入(検索実行ﾌﾗｸﾞが立っている場合のみ)
@@ -346,6 +382,42 @@ Function afGetMacroTaxName()
 '*  関数名　　: function afGetMacroTaxName() 
 '*  版数　　　: 001
 '*  機能概要　: 大分類名称取得
+'*  引数　　　: 無し
+'*  戻り値　　: true 成功 / false 失敗
+'*  備考　　　:
+'*  更新履歴　: 2008/12/02 Ver 001 新規作成 by 山村
+'************************************************************************
+	Dim xSql	'SQL文
+
+On Error Resume Next
+	
+	afGetMacroTaxName = False
+
+	'大分類マスタからデータ取得	
+	xSql = ""
+	xSql = xSql & "SELECT 大分類CD"
+	xSql = xSql & "     , 大分類名称"
+	xSql = xSql & "  FROM M_大分類"
+	xSql = xSql & " WHERE 企業CD = " & apstrKigyoCd
+	xSql = xSql & " ORDER BY 大分類CD"
+	'SQL実行
+	Select Case cfMkArraySearchData(xSql,apintMacroTaxCnt,apstrMacroTaxTbl,False)
+		Case SQL_NG
+			'エラー
+			apintErrCd = 99
+			Call csOutputLogTxt(err.number, "afGetMacroTaxName(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error","fmf050")
+			Exit Function
+	End Select
+	
+	afGetMacroTaxName = True
+End Function
+%>
+
+<%
+Function afGetGyotaiList()
+'************************************************************************
+'*  関数名    : function afGetGyotaiList() 
+'*  機能概要  : 業態セレクトボックス要素取得
 '*  引数　　　: 無し
 '*  戻り値　　: true 成功 / false 失敗
 '*  備考　　　:
@@ -805,6 +877,169 @@ Sub asCreate_HTML()
 		<input type="hidden" name="selSiire">
 		<input type="hidden" name="selMacroTax">
 	<%End If%>
+	<%'********** 仕入実績入力部 **********%>
+	<%If apblnFlgKFoodSearch Then%>
+		<%'-----企業食材情報タイトル-----%>
+		<tr>
+			<td colspan="4" width="100%" align="center" class="tdHead">
+				<font class="font01">仕入実績</font>
+			</td>
+		</tr>
+		<%'-----期間-----%>
+		<tr>
+			<td nowrap width="<%= xintHeaderWidth%>%" align="left" class="tdHead">
+				<font color="white">期間</font>
+			</td>
+			<td width="*" align="left" colspan="3">
+				<span>
+				<select size="1" id="KikanFrom_Year" name="KikanFrom_Year" class="selNum4" style="HEIGHT: 20px; WIDTH: 55px" >
+					<% Call csMakeNumberListStep(xYear_First, cfZeroFmt(apstrYear,4), 1, 4, null, 99, false) %>
+				</select>年
+				<select size="1" id="KikanFrom_Month" name="KikanFrom_Month" class="selNum2" style="width:40px">
+					<% Call csMakeNumberListStep(1, 12, 1, 2, null, 99, false) %>
+				</select>月
+				<select size="1" id="KikanFrom_Day" name="KikanFrom_Day" class="selNum2" style="width:40px">
+					<% Call csMakeNumberListStep(1, 31, 1, 2, null, 99, false) %>
+				</select>日
+				<!-- カレンダー -->
+				<img id="KikanFrom_Calendar" src="../../../food/common_t/images/calender/calender.gif" class="point imgCalender" alt="カレンダーを表示します" onclick="asShowKikanFromCalendar()" />
+				～
+				<select size="1" id="KikanTo_Year" name="KikanTo_Year" class="selNum4" style="HEIGHT: 20px; WIDTH: 55px" >
+					<% Call csMakeNumberListStep(xYear_First, cfZeroFmt(apstrYear,4), 1, 4, null, 99, false) %>
+				</select>年
+				<select size="1" id="KikanTo_Month" name="KikanTo_Month" class="selNum2" style="width:40px">
+					<% Call csMakeNumberListStep(1, 12, 1, 2, null, 99, false) %>
+				</select>月
+				<select size="1" id="KikanTo_Day" name="KikanTo_Day" class="selNum2" style="width:40px">
+					<% Call csMakeNumberListStep(1, 31, 1, 2, null, 99, false) %>
+				</select>日
+				<!-- カレンダー -->
+				<img id="KikanTo_Calendar" src="../../../food/common_t/images/calender/calender.gif" class="point imgCalender" alt="カレンダーを表示します" onclick="asShowKikanToCalendar()" />
+				</span>
+			</td>
+		</tr>
+		<%'-----業態／地区-----%>
+		<%If CStr(Session("WK_ComType")) = "3" Then%>
+		<tr>
+			<td nowrap width="<%= xintHeaderWidth%>%" height="100%" align="left" class="tdHead" id="idGyotaiSearch">
+				<table style="width:100%; height:100%; vertical-align:middle;" border="0" cellspacing="0" cellpadding="0">
+					<tr style="height:100%;vertical-align:middle;">
+						<td nowrap>
+							<font color="white">業態名</font>
+						</td>
+						<td width="60px" style="text-align:right;">
+							<table width="100%" height="100%" align="center" border="0" cellspacing="0" cellpadding="0">
+								<tr>
+									<td>
+										<input type="button" value="検索" style="Width:100%;background-color:tomato;color:white" onclick="asjMultiSelectSubWinOpen(1);">
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</table>
+			</td>
+			<td nowrap width="<%= (50 - xintHeaderWidth)%>%">
+				<select id="idGyotaiSelector" name="selGyotai" size="4" multiple="multiple" style="width:100%;">
+				</select>
+				<input type="hidden" id="idGyotaiSelector_InitValue"     value="0">
+				<input type="hidden" id="idGyotaiSelector_FlagNoSelect"  value="1">
+				<input type="hidden" id="idGyotaiSelector_ValueType"     value="<% = G_CON_GYOTAI_SELECT_VALUE_TYPE_KIGYO_GYOTAI %>">
+			</td>
+			<td nowrap width="<%= xintHeaderWidth%>%" height="100%" align="left" class="tdHead">
+				<table style="width:100%; height:100%; vertical-align:middle;" border="0" cellspacing="0" cellpadding="0">
+					<tr style="height:100%;vertical-align:middle;">
+						<td nowrap>
+							<font color="white">地区名</font>
+						</td>
+						<td width="60px" style="text-align:right;">
+							<table width="100%" height="100%" align="center" border="0" cellspacing="0" cellpadding="0">
+								<tr>
+									<td>
+										<input type="button" value="検索" style="Width:100%;background-color:tomato;color:white" onclick="asjMultiSelectSubWinOpen(2);">
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</table>
+			</td>
+			<td nowrap width="<%= (50 - xintHeaderWidth)%>%">
+				<select size="4" style="width:100%;" id="selChikuName" name="selChikuName" multiple>
+					<option value="1">TEST1</option>
+					<option value="2">TEST2</option>
+					<option value="3">TEST3</option>
+					<option value="4">TEST4</option>
+					<option value="5">TEST5</option>
+				</select>
+			</td>
+		</tr>
+		<%End If%>
+		
+		
+		<%'-----店舗、部門-----%>
+		<tr>
+			<%If CStr(Session("WK_ComType")) = "3" Then%>
+			<td nowrap width="<%= xintHeaderWidth%>%" height="100%" align="left" class="tdHead">
+				<table style="width:100%; height:100%; vertical-align:middle;" border="0" cellspacing="0" cellpadding="0">
+					<tr style="height:100%;vertical-align:middle;">
+						<td nowrap>
+							<font color="white">店舗名</font>
+						</td>
+						<td width="60px" style="text-align:right;">
+							<table width="100%" height="100%" align="center" border="0" cellspacing="0" cellpadding="0">
+								<tr>
+									<td>
+										<input type="button" value="検索" style="Width:100%;background-color:tomato;color:white" onclick="asjMultiSelectSubWinOpen(3);">
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</table>
+			</td>
+			<td>
+				<select size="4" style="width:100%;" id="selTenpoName" name="selTenpoName" multiple>
+					<option value="1">TEST1</option>
+					<option value="2">TEST2</option>
+					<option value="3">TEST3</option>
+					<option value="4">TEST4</option>
+					<option value="5">TEST5</option>
+				</select>
+			</td>
+			<%End If%>
+			<td nowrap width="<%= xintHeaderWidth%>%" height="100%" align="left" class="tdHead">
+				<table style="width:100%; height:100%; vertical-align:middle;" border="0" cellspacing="0" cellpadding="0">
+					<tr style="height:100%;vertical-align:middle;">
+						<td nowrap>
+							<font color="white">部門名</font>
+						</td>
+						<td width="60px" style="text-align:right;">
+							<table width="100%" height="100%" align="center" border="0" cellspacing="0" cellpadding="0">
+								<tr>
+									<td>
+										<input type="button" value="検索" style="Width:100%;background-color:tomato;color:white" onclick="asjMultiSelectSubWinOpen(4);">
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+				</table>
+			</td>
+			<td <%If CStr(Session("WK_ComType")) <> "3" Then%>colspan="3"<%End If%>>
+				<select size="4" style="width:100%;" id="selBumonName" name="selBumonName" multiple>
+					<option value="1">TEST1</option>
+					<option value="2">TEST2</option>
+					<option value="3">TEST3</option>
+					<option value="4">TEST4</option>
+					<option value="5">TEST5</option>
+				</select>
+			</td>
+		</tr>
+		
+	<%End If%>
+
+
 	<%'********** FDB商品情報入力部 **********%>
 	<%'-----FDB商品情報タイトル-----%>
 	<tr>
@@ -1288,6 +1523,12 @@ function asShowCalendar() {
 	csSetCalender('K_KijunDay_Year', 'K_KijunDay_Month', 'K_KijunDay_Day', '取扱食材基準日', null, null, '<%= xYear_First %>', '<%= xYear_Last %>', 10, 10);
 	<%End If%>
 }
+function asShowKikanFromCalendar() {
+	csSetCalender('KikanFrom_Year', 'KikanFrom_Month', 'KikanFrom_Day', '期間From', null, null, '<%= xYear_First %>', '<%= xYear_Last %>', 10, 10);
+}
+function asShowKikanToCalendar() {
+	csSetCalender('KikanTo_Year', 'KikanTo_Month', 'KikanTo_Day', '期間To', null, null, '<%= xYear_First %>', '<%= xYear_Last %>', 10, 10);
+}
 //-->
 </script>
 
@@ -1512,6 +1753,36 @@ function asjMakerSubWinOpen(Btn_flg)
 
     if (window.subWin) 
     {
+		subWin.close();
+	}
+	subWin = window.open(url,'subWindow',option)
+}
+
+// マルチセレクト検索ポップアップ表示
+function asjMultiSelectSubWinOpen(vKbn)
+{
+	var url
+	switch (vKbn) {
+		case 1: //業態
+			url = "../../subwin/gyotaimulti/default.asp"
+			break;
+		case 2: //地区
+			url = "../../subwin/gyotaimulti/default.asp"
+			break;
+		case 3: //店舗
+			url = "../../subwin/gyotaimulti/default.asp"
+			break;
+		case 4: //部門
+			url = "../../subwin/gyotaimulti/default.asp"
+			break;
+	}
+	
+	var xLeft  = window.screenLeft + 450
+	var xTop   = window.screenTop;
+	var option = 'width=360,height=550,toolbar=no,menubar=no,scrollbars=no,';
+	option = option + 'status=no,location=no,resizable=yes,left='+ xLeft + ',top=' + xTop
+	
+	if (window.subWin) {
 		subWin.close();
 	}
 	subWin = window.open(url,'subWindow',option)
@@ -1810,6 +2081,40 @@ function afjNyuryokuChk(){
 	//企業食材名称
     csFuncChkSQL(frmMeisai.txtKFoodName);
     if (csFuncChkLength(frmMeisai.txtKFoodName,50)==false){return false};
+    
+	//********** 仕入実績 **********
+<%If apblnFlgKFoodSearch Then%>
+	if (frmMeisai.KikanFrom_Year.value != '99' || frmMeisai.KikanFrom_Month.value != '99' || frmMeisai.KikanFrom_Day.value != '99') {
+		if (csFuncChkDate(frmMeisai.KikanFrom_Year, frmMeisai.KikanFrom_Month, frmMeisai.KikanFrom_Day) == false) {
+			alert("期間開始日の設定が誤っています");
+			return false;
+		}
+	}
+	if (frmMeisai.KikanTo_Year.value != '99' || frmMeisai.KikanTo_Month.value != '99' || frmMeisai.KikanTo_Day.value != '99') {
+		if (csFuncChkDate(frmMeisai.KikanTo_Year, frmMeisai.KikanTo_Month, frmMeisai.KikanTo_Day) == false) {
+			alert("期間終了日の設定が誤っています");
+			return false;
+		}
+	}
+	<%If CStr(Session("WK_ComType")) = "3"%>
+	if ($("#idChikuSelector").val() == null) { 
+		alert(cfReplaceMessage(MSG_ERR001, "地区"));
+		return false;
+	}
+	if ($("#idGyotaiSelector").val() == null) { 
+		alert(cfReplaceMessage(MSG_ERR001, "業態"));
+		return false;
+	}
+	if ($("#idTenpoSelector").val() == null) { 
+		alert(cfReplaceMessage(MSG_ERR001, "店舗"));
+		return false;
+	}
+	<%End If%>
+	if ($("#idBumonSelector").val() == null) { 
+		alert(cfReplaceMessage(MSG_ERR001, "部門"));
+		return false;
+	}
+<%End If%>
     
     //********** 商品情報 **********
     //メーカープライベートコード_From
@@ -2158,6 +2463,205 @@ function btnFDBSearchSet(flg){
     
 }
 
+
+$(function(){
+
+    <%'セレクトボックス用のchangeイベントに紐づいた処理をクリア'%>
+    $("#idChikuSelector, #idGyotaiSelector, #idTenpoSelector").off("change");
+    $("#idChikuSearch, #idGyotaiSearch, #idTenpoSearch, #idBumonSearch").off("click");
+    
+    <%'セレクトボックス用のdeferred'%>
+    var apDeferred_Chiku;
+    var apDeferred_Gyotai;
+    var apDeferred_Tenpo;
+    var apDeferred_Bumon;
+    <%'セレクトボックス'%>
+    var $apselChiku  = $("#idChikuSelector");
+    var $apselGyotai = $("#idGyotaiSelector");
+    var $apselTenpo  = $("#idTenpoSelector");
+    
+    <%'【TODO】この辺まだ修正たりない%>
+    
+    <%'セレクトボックス用パラメータ'%>
+    var aplngFcMode = $("#idSelect_Common_Mode").val();
+    var aplngTenpoKubun = $("#idSelect_Common_TenpoKubun").val();
+    var apstrBaseDate = $("#idSelect_Common_KitenDay").val();
+    
+    <%'セレクトボックス用の抽出条件関数'%>
+    <%'・企業セレクトボックス用の抽出条件関数'%>
+    var xCriteriaFactory_base = function() {
+        return {"lngFcMode":aplngFcMode,"lngTenpoKubun":aplngTenpoKubun,"strBaseDate":apstrBaseDate};
+    };
+    <%'・地区＆業態＆科目＆食材大中分類セレクトボックス用の抽出条件関数'%>
+    var xCriteriaFactory_with_kigyo = function() {
+        var xData = xCriteriaFactory_base();
+        if ($apselKigyo.length) {
+            xData["lngKigyoCode"] = $apselKigyo.val();
+        }
+        return xData;
+    };
+    <%'・店舗セレクトボックス用の抽出条件関数'%>
+    var xCriteriaFactory_for_tenpo = function() {
+        var xData = xCriteriaFactory_base();
+        var xKigyoValue = "0";
+        if ($apselKigyo.length) {
+            xKigyoValue = $apselKigyo.val();
+        }
+        var xChikuValue = $apselChiku.val();
+        if (xChikuValue) {
+            xChikuValue = xChikuValue.join(",");
+        } else {
+            xChikuValue = "0";
+        }
+        var xGyotaiValue = $apselGyotai.val();
+        if (xGyotaiValue) {
+            xGyotaiValue = xGyotaiValue.join(",");
+        } else {
+            xGyotaiValue = "0";
+        }
+        xData["lngKigyoCode"] = xKigyoValue;
+        xData["strChikuPkey"] = xChikuValue;
+        xData["strGyotaiPkey"] = xGyotaiValue;
+        return xData;
+    };
+    <%'・部門セレクトボックス用の抽出条件関数'%>
+    var xCriteriaFactory_for_bumon = function() {
+        var xData = xCriteriaFactory_base();
+        if ($apselKigyo.length) {
+            xData["lngKigyoCode"] = $apselKigyo.val();
+        }
+        xData["strTenpoIndex"] = cfGetSelectValueForCriteria($apselTenpo);
+        xData["blnDistinct"] = 1;
+        return xData;
+    };
+    <%'・仕入先セレクトボックス用の抽出条件関数'%>
+    var xCriteriaFactory_for_shiiresaki = function() {
+        var xData = xCriteriaFactory_base();
+        if ($apselKigyo.length) {
+            xData["lngKigyoCode"] = $apselKigyo.val();
+        }
+        xData["strTenpoIndex"] = cfGetSelectValueForCriteria($apselTenpo);
+        return xData;
+    };
+    
+    <%'セレクトボックス用のdeferredを初期化'%>
+    var xPreData = [{"value" : "0", "text" : "選択無し"}];
+    
+    <% If Trim(Session("wk_ComType")) <> CON_TENPO Then %>
+    apDeferred_Chiku        = cfCreateSelectboxDeferred("chiku", "#idChikuSelector", "pkey", "name", xCriteriaFactory_with_kigyo, $("#idChikuSelector_InitValue").val().split(","), false, xPreData);
+    apDeferred_Gyotai       = cfCreateSelectboxDeferred("gyotai", "#idGyotaiSelector", "pkey", "name", xCriteriaFactory_with_kigyo, $("#idGyotaiSelector_InitValue").val().split(","), false, xPreData);
+    apDeferred_Tenpo        = cfCreateSelectboxDeferred("tenpo", "#idTenpoSelector", "index", "name", xCriteriaFactory_for_tenpo, $("#idTenpoSelector_InitValue").val().split(","), false, xPreData);
+    <% End If %>
+    apDeferred_Bumon        = cfCreateSelectboxDeferred("bumon", "#idBumonSelector", "codename", "name", xCriteriaFactory_for_bumon, $("#idBumonSelector_InitValue").val().split(","), false, xPreData);
+    
+    <%'セレクトボックス用のchangeイベントに紐づけ'%>
+    <% If Trim(Session("wk_ComType")) <> CON_TENPO Then %>
+    <%'
+    '・店舗セレクトボックスの変更時
+    '  ↓
+    '・部門＆仕入先セレクトボックスを初期化
+    '  ↓部門＆仕入先セレクトボックス初期化完了後
+    '・ajaxWait画面非表示化
+    '%>
+    $("#idTenpoSelector").on("change", function() {
+        <%'afAjaxWaitShow(); ※チカチカするので封印'%>
+        csConsoleLog("#idTenpoSelector : onchange");
+        $.when(apDeferred_Bumon())
+        .done(afAjaxWaitHide);
+    });
+    <%'
+    '・地区セレクトボックス or 業態セレクトボックスの変更時
+    '  ↓
+    '・店舗セレクトボックスを初期化
+    '  ↓店舗セレクトボックス初期化完了後
+    '・店舗セレクト変更時処理を起動
+    '%>
+    $("#idChikuSelector, #idGyotaiSelector").on("change", function() {
+        <%'afAjaxWaitShow(); ※チカチカするので封印'%>
+        csConsoleLog("#idChikuSelector, #idGyotaiSelector : onchange");
+        apDeferred_Tenpo()
+        .then(function(){$apselTenpo.change()});
+    });
+    <% End If %>
+    
+    
+    
+    <%'
+    '--------------------------------------------------------
+    ' 検索レイヤ(deferred版)の表示用
+    '--------------------------------------------------------
+    %>
+    <% If Trim(Session("wk_ComType")) <> CON_TENPO Then %>
+    <%'・地区'%>
+    $("#idChikuSearch").on("click", function () {
+        csOpenSearchLayer(1, "chiku", "#idChikuSelector", "pkey", "name", xCriteriaFactory_with_kigyo, null, 350);
+    });
+    <%'・業態'%>
+    $("#idGyotaiSearch").on("click", function () {
+        csOpenSearchLayer(1, "gyotai", "#idGyotaiSelector", "pkey", "name", xCriteriaFactory_with_kigyo, null, 350);
+    });
+    <%'・店舗'%>
+    $("#idTenpoSearch").on("click", function () {
+        csOpenSearchLayer(1, "tenpo", "#idTenpoSelector", "index", "name", xCriteriaFactory_for_tenpo, null, 350);
+    });
+    <% End If %>
+    <%'・部門'%>
+    $("#idBumonSearch").on("click", function () {
+        csOpenSearchLayer(1, "bumon", "#idBumonSelector", "codename", "name", xCriteriaFactory_for_bumon, null, 350);
+    });
+    
+    
+    
+    
+    
+    <%'
+    '--------------------------------------------------------
+    ' セレクトボックスの初期化
+    '--------------------------------------------------------
+    %>
+    <%'
+    '・企業セレクトボックスがない場合
+    '  →・地区＆業態＆科目＆食材大中分類セレクトボックスを初期化
+    '      ↓地区＆業態セレクトボックス初期化完了後
+    '    ・店舗セレクトボックスを初期化
+    '      ↓店舗セレクトボックス初期化完了後
+    '    ・部門＆仕入先セレクトボックスボックスを初期化
+    '      ↓部門＆仕入先セレクトボックス初期化完了後
+    '    ・初期化処理完了フラグを立てる
+    '      ↓
+    '    ・ajaxWait画面非表示化
+    '
+    '・企業＆地区＆業態＆店舗セレクトボックスがない場合
+    '  →・部門＆仕入先＆科目＆食材大中分類セレクトボックスを初期化
+    '      ↓一通りセレクトボックス初期化完了後
+    '    ・初期化処理完了フラグを立てる
+    '      ↓
+    '    ・ajaxWait画面非表示化
+    '%>
+    agSelectboxDeferred_Initialized = false;
+    <% If Trim(Session("wk_ComType")) <> CON_TENPO Then %>
+    $.when(apDeferred_Chiku(), apDeferred_Gyotai())
+     .then(apDeferred_Tenpo)
+     .then(function() {
+            return $.when(apDeferred_Bumon());
+          })
+     .then(function() {
+            agSelectboxDeferred_Initialized = true;
+            csConsoleLog("selectbox : Initialized");
+            afAjaxWaitHide();
+          });
+    <% Else %>
+    $.when(apDeferred_Bumon())
+     .then(function() {
+               agSelectboxDeferred_Initialized = true;
+               csConsoleLog("selectbox : Initialized");
+               afAjaxWaitHide();
+           });
+    <% End If%>
+	
+})
+
+
 //-->
 </script>
 <%
@@ -2188,6 +2692,12 @@ Sub asErr_HTML()
 			xBtnFlg = True
 		Case 80
 			xErrMsg = "店舗マスタに必要なデータが存在しません。"
+			xBtnFlg = False
+		Case 81
+			xErrMsg = "地区マスタに必要なデータが存在しません。"
+			xBtnFlg = False
+		Case 82
+			xErrMsg = "業態マスタに必要なデータが存在しません。"
 			xBtnFlg = False
 		Case Else
 			xErrMsg = "データベースエラー(管理者に問い合わせてください)"
