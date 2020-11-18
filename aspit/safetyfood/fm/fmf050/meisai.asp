@@ -13,6 +13,10 @@
 <!--#INCLUDE FILE="../../../food/common/putlog.asp"-->
 <!--#INCLUDE FILE="vbscript.asp"-->
 <!--#INCLUDE FILE="meisai_js.asp"-->
+<!--#INCLUDE FILE="../../subwin/fmf050_gyotai/sql.asp"-->
+<!--#INCLUDE FILE="../../subwin/fmf050_chiku/sql.asp"-->
+<!--#INCLUDE FILE="../../subwin/fmf050_tenpo/sql.asp"-->
+<!--#INCLUDE FILE="../../subwin/fmf050_bumon/sql.asp"-->
 <%
 '************************************************************************
 '*  ファイル名	: meisai.asp
@@ -90,6 +94,11 @@ function csFuncChkDate(xYear,xMonth,xDay)
     Dim apstrSysDate            'システム日付
     Dim apintErrCd				'エラーコード
     Dim apblnFlgSearch			'検索ﾌﾗｸﾞ(検索実行時True)
+    Dim apintKessanDay			'(企業)決算日
+    Dim apintGatsudoFlg			'(企業)月度ﾌﾗｸﾞ
+    Dim apstrGatsudo			'(企業)月度
+    Dim apstrKitenDay			'(企業)基点日
+    Dim apstrEndDay				'(企業)終了日
     '検索条件フラグ
     Dim apblnFlgGFoodSearch		'業者食材検索フラグ
     Dim apblnFlgKFoodSearch		'企業食材検索フラグ
@@ -172,6 +181,19 @@ Sub Main()
 		Exit Sub
 	End If
 	
+	'----------------------------------------------
+	'　決算日＆月度ﾌﾗｸﾞを取得
+	'----------------------------------------------
+	If apblnFlgKFoodSearch Then
+		If Not(afGetKessanDayGatsudoFlg(apintKessanDay, apintGatsudoFlg)) Then
+			Call cfCloseDatabase
+			Call asErr_HTML()
+			Exit Sub
+		End If
+		'月度開始日を取得
+		Call csGetGetudo(cfSetDatetime, apintKessanDay, apintGatsudoFlg, apstrGatsudo)
+		Call csGetGetudoDate(apstrGatsudo, apintKessanDay, apintGatsudoFlg, apstrKitenDay, apstrEndDay)
+	End If
 	
 	'----------------------------------------------
 	'　セレクトボックス用のデータを取得
@@ -185,6 +207,8 @@ Sub Main()
 			Exit Sub
 		End If
 	End If
+	
+	
 	'仕入先名称取得
 	If apblnFlgKFoodSearch Then
 		If Not (afGetSiireName()) Then
@@ -283,9 +307,50 @@ Sub Main()
 	Call cfCloseDatabase
 	
 End Sub
-%>
 
-<%
+
+Function afGetKessanDayGatsudoFlg(ByRef rintKessanDay, ByRef rintGatsudoFlg)
+'************************************************************************
+'*  関数名      : Function afGetKessanDayGatsudoFlg
+'*  機能概要    : 決算日と月度ﾌﾗｸﾞを取得
+'*  引数        : ByRef rintKessanDay  : 決算日(OUT)
+'*              : ByRef rintGatsudoFlg : 月度ﾌﾗｸﾞ(OUT)
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        : 
+'*  更新履歴    : Rev 20.11.16 新規作成 by 鈴木
+'************************************************************************
+	Dim xSql
+	Dim xParameterList
+	Dim xTempCnt
+	Dim xTempTbl()
+	
+	afGetKessanDayGatsudoFlg = False
+	
+	Set xParameterList = New ParameterList
+	'SQL文
+	xSql = "SELECT"
+	xSql = xSql & " [M_企業].[決算日]"
+	xSql = xSql & ",[M_企業].[月度ﾌﾗｸﾞ]"
+	xSql = xSql & " FROM [M_企業]"
+	xSql = xSql & " WHERE [M_企業].[企業CD] = " & apstrKigyoCd
+	'SQL実行
+	Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, False)
+		Case SQL_NG
+		Case SQL_DATA_NONE
+			Call csOutputLogTxt(err.number, "afGetKessanDayGatsudoFlg(meisai.asp):企業マスタ無し【SQL】" & xSql, "Error","fmf050")
+			Exit Function
+		Case Else
+			rintKessanDay     = CLng(xTempTbl(0,0))
+			rintGatsudoFlg    = CLng(xTempTbl(1,0))
+	End Select
+	
+	Set xParameterList = Nothing
+	
+	afGetKessanDayGatsudoFlg = True
+	
+End Function
+
+
 Function afGetKigyoName()
 '************************************************************************
 '*  関数名　　: function afGetKigyoName() 
@@ -327,9 +392,8 @@ On Error Resume Next
 	
 	afGetKigyoName = True
 End Function
-%>
 
-<%
+
 Function afGetSiireName()
 '************************************************************************
 '*  関数名　　: function afGetSiireName() 
@@ -425,22 +489,10 @@ Function afGetGyotaiList()
 	Dim xSql
 	
 	afGetGyotaiList = False
-
-	xSql = xSql & "SELECT 業態CD"
-	xSql = xSql & "     , 業態名称"
-	xSql = xSql & "  FROM M_業態"
-	xSql = xSql & " WHERE EXISTS"
-	xSql = xSql & "       (SELECT *"
-	xSql = xSql & "          FROM MT_店舗選択表示"
-	xSql = xSql & "          LEFT JOIN"
-	xSql = xSql & "               M_店舗"
-	xSql = xSql & "            ON M_店舗.企業CD = MT_店舗選択表示.表示企業CD"
-	xSql = xSql & "           AND M_店舗.店舗CD = MT_店舗選択表示.表示店舗CD"
-	xSql = xSql & "         WHERE MT_店舗選択表示.ﾛｸﾞｵﾝ企業CD = " & apstrKigyoCd
-	xSql = xSql & "           AND M_店舗.企業CD = M_業態.企業CD"
-	xSql = xSql & "           AND M_店舗.業態CD = M_業態.業態CD"
-	xSql = xSql & "       )"
-	xSql = xSql & " ORDER BY 1"
+	
+	'抽出SQL取得
+	xSql = afGetGyotaiSelectSql(apstrKigyoCd, "", "", "", apstrKitenDay)
+	
 	'SQL実行
 	Select Case cfMkArraySearchData(xSql, apintGyotaiCnt, apstrGyotaiTbl, False)
 		Case SQL_DATA_NONE
@@ -472,22 +524,10 @@ Function afGetChikuList()
 	Dim xSql
 	
 	afGetChikuList = False
-
-	xSql = xSql & "SELECT 地区CD"
-	xSql = xSql & "     , 地区名称"
-	xSql = xSql & "  FROM M_地区"
-	xSql = xSql & " WHERE EXISTS"
-	xSql = xSql & "       (SELECT *"
-	xSql = xSql & "          FROM MT_店舗選択表示"
-	xSql = xSql & "          LEFT JOIN"
-	xSql = xSql & "               M_店舗"
-	xSql = xSql & "            ON M_店舗.企業CD = MT_店舗選択表示.表示企業CD"
-	xSql = xSql & "           AND M_店舗.店舗CD = MT_店舗選択表示.表示店舗CD"
-	xSql = xSql & "         WHERE MT_店舗選択表示.ﾛｸﾞｵﾝ企業CD = " & apstrKigyoCd
-	xSql = xSql & "           AND M_店舗.企業CD = M_地区.企業CD"
-	xSql = xSql & "           AND M_店舗.地区CD = M_地区.地区CD"
-	xSql = xSql & "       )"
-	xSql = xSql & " ORDER BY 1"
+	
+	'抽出SQL取得
+	xSql = afGetChikuSelectSql(apstrKigyoCd, "", "", "", apstrKitenDay)
+	
 	'SQL実行
 	Select Case cfMkArraySearchData(xSql, apintChikuCnt, apstrChikuTbl, False)
 		Case SQL_DATA_NONE
@@ -519,16 +559,10 @@ Function afGetTenpoList()
 	Dim xSql
 	
 	afGetTenpoList = False
-
-	xSql = xSql & "SELECT M_店舗.店舗CD"
-	xSql = xSql & "     , M_店舗.店舗名称"
-	xSql = xSql & "  FROM MT_店舗選択表示"
-	xSql = xSql & " INNER JOIN"
-	xSql = xSql & "       M_店舗"
-	xSql = xSql & "    ON M_店舗.企業CD = MT_店舗選択表示.表示企業CD"
-	xSql = xSql & "   AND M_店舗.店舗CD = MT_店舗選択表示.表示店舗CD"
-	xSql = xSql & " WHERE MT_店舗選択表示.ﾛｸﾞｵﾝ企業CD = " & apstrKigyoCd
-	xSql = xSql & " ORDER BY 1"
+	
+	'抽出SQL取得
+	xSql = afGetTenpoSelectSql(apstrKigyoCd, "", "", "", apstrKitenDay)
+	
 	'SQL実行
 	Select Case cfMkArraySearchData(xSql, apintTenpoCnt, apstrTenpoTbl, False)
 		Case SQL_DATA_NONE
@@ -560,16 +594,10 @@ Function afGetBumonList()
 	Dim xSql
 	
 	afGetBumonList = False
-
-	xSql = xSql & "SELECT M_部門.部門名称"
-	xSql = xSql & "  FROM MT_店舗選択表示"
-	xSql = xSql & " INNER JOIN"
-	xSql = xSql & "       M_部門"
-	xSql = xSql & "    ON M_部門.企業CD = MT_店舗選択表示.表示企業CD"
-	xSql = xSql & "   AND M_部門.店舗CD = MT_店舗選択表示.表示店舗CD"
-	xSql = xSql & " WHERE MT_店舗選択表示.ﾛｸﾞｵﾝ企業CD = " & apstrKigyoCd
-	xSql = xSql & " GROUP BY M_部門.部門名称"
-	xSql = xSql & " ORDER BY MIN(M_部門.部門CD)"
+	
+	'抽出SQL取得
+	xSql = afGetBumonSelectSql(apstrKigyoCd, "", "", "", apstrKitenDay)
+	
 	'SQL実行
 	Select Case cfMkArraySearchData(xSql, apintBumonCnt, apstrBumonTbl, False)
 		Case SQL_DATA_NONE
@@ -1032,25 +1060,25 @@ Sub asCreate_HTML()
 			<td width="*" align="left" colspan="3">
 				<span>
 				<select size="1" id="KikanFrom_Year" name="KikanFrom_Year" class="selNum4" style="HEIGHT: 20px; WIDTH: 55px" >
-					<% Call csMakeNumberListStep(xYear_First, cfZeroFmt(apstrYear,4), 1, 4, null, 99, false) %>
+					<% Call csMakeNumberListStep(xYear_First, cfZeroFmt(apstrYear,4), 1, 4, cfZeroFmt(Request("hidKikanFrom_Year"), 4), 99, false) %>
 				</select>年
 				<select size="1" id="KikanFrom_Month" name="KikanFrom_Month" class="selNum2" style="width:40px">
-					<% Call csMakeNumberListStep(1, 12, 1, 2, null, 99, false) %>
+					<% Call csMakeNumberListStep(1, 12, 1, 2, cfZeroFmt(Request("hidKikanFrom_Month"), 2), 99, false) %>
 				</select>月
 				<select size="1" id="KikanFrom_Day" name="KikanFrom_Day" class="selNum2" style="width:40px">
-					<% Call csMakeNumberListStep(1, 31, 1, 2, null, 99, false) %>
+					<% Call csMakeNumberListStep(1, 31, 1, 2, cfZeroFmt(Request("hidKikanFrom_Day"), 2), 99, false) %>
 				</select>日
 				<!-- カレンダー -->
 				<img id="KikanFrom_Calendar" src="../../../food/common_t/images/calender/calender.gif" class="point imgCalender" alt="カレンダーを表示します" onclick="asShowKikanFromCalendar()" />
 				～
 				<select size="1" id="KikanTo_Year" name="KikanTo_Year" class="selNum4" style="HEIGHT: 20px; WIDTH: 55px" >
-					<% Call csMakeNumberListStep(xYear_First, cfZeroFmt(apstrYear,4), 1, 4, null, 99, false) %>
+					<% Call csMakeNumberListStep(xYear_First, cfZeroFmt(apstrYear,4), 1, 4, cfZeroFmt(Request("hidKikanTo_Year"), 4), 99, false) %>
 				</select>年
 				<select size="1" id="KikanTo_Month" name="KikanTo_Month" class="selNum2" style="width:40px">
-					<% Call csMakeNumberListStep(1, 12, 1, 2, null, 99, false) %>
+					<% Call csMakeNumberListStep(1, 12, 1, 2, cfZeroFmt(Request("hidKikanTo_Month"), 2), 99, false) %>
 				</select>月
 				<select size="1" id="KikanTo_Day" name="KikanTo_Day" class="selNum2" style="width:40px">
-					<% Call csMakeNumberListStep(1, 31, 1, 2, null, 99, false) %>
+					<% Call csMakeNumberListStep(1, 31, 1, 2, cfZeroFmt(Request("hidKikanTo_Day"), 2), 99, false) %>
 				</select>日
 				<!-- カレンダー -->
 				<img id="KikanTo_Calendar" src="../../../food/common_t/images/calender/calender.gif" class="point imgCalender" alt="カレンダーを表示します" onclick="asShowKikanToCalendar()" />
@@ -1080,6 +1108,7 @@ Sub asCreate_HTML()
 			</td>
 			<td nowrap width="<%= (50 - xintHeaderWidth)%>%">
 				<select id="selGyotai" name="selGyotai" size="4" multiple="multiple" style="width:100%;">
+					<%'【TODO】初期選択%>
 					<option id="selGyotai_noselect" selected value="NOSELECT">全ての業態</option>
 					<%For xIdx=0 To apintGyotaiCnt-1%>
 					<option id="selGyotai_<%= apstrGyotaiTbl(0,xIdx)%>" value="<%= apstrGyotaiTbl(0,xIdx)%>"><%= apstrGyotaiTbl(1,xIdx)%></option>
@@ -1106,6 +1135,7 @@ Sub asCreate_HTML()
 			</td>
 			<td nowrap width="<%= (50 - xintHeaderWidth)%>%">
 				<select id="selChiku" name="selChiku" size="4" multiple="multiple" style="width:100%;">
+					<%'【TODO】初期選択%>
 					<option id="selChiku_noselect" selected value="NOSELECT">全ての地区</option>
 					<%For xIdx=0 To apintChikuCnt-1%>
 					<option id="selChiku_<%= apstrChikuTbl(0,xIdx)%>" value="<%= apstrChikuTbl(0,xIdx)%>"><%= apstrChikuTbl(1,xIdx)%></option>
@@ -1137,6 +1167,7 @@ Sub asCreate_HTML()
 			</td>
 			<td>
 				<select id="selTenpo" name="selTenpo" size="4" multiple="multiple" style="width:100%;">
+					<%'【TODO】初期選択%>
 					<option id="selTenpo_noselect" selected value="NOSELECT">全ての店舗</option>
 					<%For xIdx=0 To apintTenpoCnt-1%>
 					<option id="selTenpo_<%= apstrTenpoTbl(0,xIdx)%>" value="<%= apstrTenpoTbl(0,xIdx)%>"><%= apstrTenpoTbl(1,xIdx)%></option>
@@ -1164,10 +1195,11 @@ Sub asCreate_HTML()
 			</td>
 			<td <%If CStr(Session("WK_ComType")) <> "3" Then%>colspan="3"<%End If%>>
 				<select id="selBumon" name="selBumon" size="4" multiple="multiple" style="width:<%If CStr(Session("WK_ComType")) = "3" Then Response.Write("100%") Else Response.Write("210px") End If%>;">
+					<%'【TODO】初期選択%>
 					<option id="selBumon_noselect" selected value="NOSELECT">全ての部門</option>
 					<%If apintBumonCnt > 0 Then%>
 					<%For xIdx=0 To apintBumonCnt-1%>
-					<option id="selBumon_<%= apstrBumonTbl(0,xIdx)%>" value="<%= apstrBumonTbl(0,xIdx)%>"><%= apstrBumonTbl(0,xIdx)%></option>
+					<option id="selBumon_<%= apstrBumonTbl(2,xIdx)%>" value="<%= apstrBumonTbl(2,xIdx)%>"><%= apstrBumonTbl(1,xIdx)%></option>
 					<%Next%>
 					<%End If%>
 				</select>
@@ -1634,14 +1666,25 @@ Sub asCreate_HTML()
 		</tr>
 	</table>
 	<input type="hidden" name="hidSysDate" value="<%= apstrSysDate%>">
-	<input type="hidden" name="hidPhase"  value="0">
-	<input type="hidden" name="hidHyoujiKensu">	
-    <input type="hidden" name="hidUpdFlg" value="0">
-    <input type="hidden" name="hidSearchFlg">
-    <input type="hidden" name="hidJICFS">
-    <input type="hidden" name="hidJICFSName">
-    <input type="hidden" name="hidMakerName">
+	<input type="hidden" name="hidPhase" value="0">
+	<input type="hidden" name="hidHyoujiKensu">
+	<input type="hidden" name="hidUpdFlg" value="0">
+	<input type="hidden" name="hidSearchFlg">
+	<input type="hidden" name="hidKikanFrom_Year">
+	<input type="hidden" name="hidKikanFrom_Month">
+	<input type="hidden" name="hidKikanFrom_Day">
+	<input type="hidden" name="hidKikanTo_Year">
+	<input type="hidden" name="hidKikanTo_Month">
+	<input type="hidden" name="hidKikanTo_Day">
+	<input type="hidden" name="hidChiku">
+	<input type="hidden" name="hidGyotai">
+	<input type="hidden" name="hidTenpo">
+	<input type="hidden" name="hidBumon">
+	<input type="hidden" name="hidJICFS">
+	<input type="hidden" name="hidJICFSName">
+	<input type="hidden" name="hidMakerName">
 	<input type="hidden" name="hidKbn" value="<%=request("hidKbn")%>">
+	<input type="hidden" name="hidKitenDay" value="<%=apstrKitenDay%>">
 </form>
 <%' 2014/07/10 Add Start %>
 	<div id="divCalenderBack" onclick="csCloseCalender();">&nbsp;</div>
@@ -1898,25 +1941,27 @@ function asjMakerSubWinOpen(Btn_flg)
 // マルチセレクト検索ポップアップ表示
 function asjMultiSelectSubWinOpen(vKbn)
 {
+	var xKitenDay = document.getElementsByName('hidKitenDay')[0].value;
+	
 	var url
 	switch (vKbn) {
 		case 1: //業態
-			url = "../../subwin/fmf050_gyotai/default.asp"
+			url = "../../subwin/fmf050_gyotai/default.asp?hidKitenDay=" + xKitenDay
 			break;
 		case 2: //地区
-			url = "../../subwin/fmf050_chiku/default.asp"
+			url = "../../subwin/fmf050_chiku/default.asp?hidKitenDay=" + xKitenDay
 			break;
 		case 3: //店舗
-			url = "../../subwin/fmf050_tenpo/default.asp"
+			url = "../../subwin/fmf050_tenpo/default.asp?hidKitenDay=" + xKitenDay
 			break;
 		case 4: //部門
-			url = "../../subwin/fmf050_bumon/default.asp"
+			url = "../../subwin/fmf050_bumon/default.asp?hidKitenDay=" + xKitenDay
 			break;
 	}
 	
 	var xLeft  = window.screenLeft + 450
 	var xTop   = window.screenTop;
-	var option = 'width=360,height=550,toolbar=no,menubar=no,scrollbars=no,';
+	var option = 'width=360,height=590,toolbar=no,menubar=no,scrollbars=no,';
 	option = option + 'status=no,location=no,resizable=yes,left='+ xLeft + ',top=' + xTop
 	
 	if (window.subWin) {
@@ -1993,7 +2038,12 @@ function asjSubWinOpen()
 		//JICFSのリストボックス内容をすべて配列に格納
  		asMakeArrayJICFSName();
     }
-    
+	
+	<%If apblnFlgKFoodSearch Then%>
+	//仕入実績関連の検索条件の整理
+	asMakeShiireJissekiJyoken();
+	<%End If%>
+
     //入力チェック関数呼出
     if (afjNyuryokuChk()==false)
     {
@@ -2010,6 +2060,17 @@ function asjSubWinOpen()
 	url = url + '&selMacroTax='       + selMacroTax;
 	url = url + '&rdoShohinExist='    + rdoShohinExist;
 	url = url + '&chkAddNotHandling=' + chkAddNotHandling;
+	//クエリ引数(仕入実績)
+	url = url + '&hidKikanFrom_Year='  + frmMeisai.KikanFrom_Year.value;
+	url = url + '&hidKikanFrom_Month=' + frmMeisai.KikanFrom_Month.value;
+	url = url + '&hidKikanFrom_Day='   + frmMeisai.KikanFrom_Day.value;
+	url = url + '&hidKikanTo_Year='    + frmMeisai.KikanTo_Year.value;
+	url = url + '&hidKikanTo_Month='   + frmMeisai.KikanTo_Month.value;
+	url = url + '&hidKikanTo_Day='     + frmMeisai.KikanTo_Day.value;
+	url = url + '&hidChiku='           + frmMeisai.hidChiku.value;
+	url = url + '&hidGyotai='          + frmMeisai.hidGyotai.value;
+	url = url + '&hidTenpo='           + frmMeisai.hidTenpo.value;
+	url = url + '&hidBumon='           + frmMeisai.hidBumon.value;
 	//クエリ引数(FDB商品情報)
 	url = url + '&chkOnlySelfRegist=' + chkOnlySelfRegist;
 	url = url + '&txtShohinName='     + frmMeisai.txtShohinName.value;
@@ -2075,7 +2136,12 @@ function asDownloadWinOpen()
     
     //JICFSのリストボックス内容をすべて配列に格納
  	asMakeArrayJICFSName();
- 	
+
+	<%If apblnFlgKFoodSearch Then%>
+	//仕入実績関連の検索条件の整理
+	asMakeShiireJissekiJyoken();
+	<%End If%>
+	
 	var url
 	var option
 	url = "../null.asp";
@@ -2142,12 +2208,17 @@ function asOnClickSearch()
 	//データ検索フラグを1に設定
 	frmMeisai.hidSearchFlg.value="1";
 	
-  	//メーカー名のリストボックス内容をすべて配列に格納
- 	asMakeArrayMakerName();
+	//メーカー名のリストボックス内容をすべて配列に格納
+	asMakeArrayMakerName();
     
     //JICFSのリストボックス内容をすべて配列に格納
- 	asMakeArrayJICFSName();
-       
+	asMakeArrayJICFSName();
+
+	<%If apblnFlgKFoodSearch Then%>
+	//仕入実績関連の検索条件の整理
+	asMakeShiireJissekiJyoken();
+	<%End If%>
+    
     //サブウィンドウが開いていたら閉じる
     if(window.subWin)subWin.close;
 	//クッキーの保存
@@ -2186,6 +2257,68 @@ function asMakeArrayJICFSName()
     frmMeisai.hidJICFSName.value = arrayname;
 }
 
+// 仕入実績の条件を整形
+function asMakeShiireJissekiJyoken()
+{
+	frmMeisai.hidKikanFrom_Year.value  = frmMeisai.KikanFrom_Year.value;
+	frmMeisai.hidKikanFrom_Month.value = frmMeisai.KikanFrom_Month.value;
+	frmMeisai.hidKikanFrom_Day.value   = frmMeisai.KikanFrom_Day.value;
+	frmMeisai.hidKikanTo_Year.value    = frmMeisai.KikanTo_Year.value;
+	frmMeisai.hidKikanTo_Month.value   = frmMeisai.KikanTo_Month.value;
+	frmMeisai.hidKikanTo_Day.value     = frmMeisai.KikanTo_Day.value;
+	
+	<%If CStr(Session("WK_ComType")) = "3" Then%>
+	// 地区セレクトの選択内容を配列に格納
+	var arrChiku = new Array();
+	$('#selChiku :selected').each(function(){
+		//全ての、、が選択されていた時点で配列化終了
+		if ($(this).val() === "NOSELECT") {
+			arrChiku.splice(0);
+			return false;
+		}
+		arrChiku.push($(this).val())
+	});
+	frmMeisai.hidChiku.value = arrChiku;
+	
+	// 業態セレクトの選択内容を配列に格納
+	var arrGyotai = new Array();
+	$('#selGyotai :selected').each(function(){
+		//全ての、、が選択されていた時点で配列化終了
+		if ($(this).val() === "NOSELECT") {
+			arrGyotai.splice(0);
+			return false;
+		}
+		arrGyotai.push($(this).val())
+	});
+	frmMeisai.hidGyotai.value = arrGyotai;
+	
+	// 店舗セレクトの選択内容を配列に格納
+	var arrTenpo = new Array();
+	$('#selTenpo :selected').each(function(){
+		//全ての、、が選択されていた時点で配列化終了
+		if ($(this).val() === "NOSELECT") {
+			arrTenpo.splice(0);
+			return false;
+		}
+		arrTenpo.push($(this).val())
+	});
+	frmMeisai.hidTenpo.value = arrTenpo;
+	<%End If%>
+	
+	// 部門セレクトの選択内容を配列に格納
+	var arrBumon = new Array();
+	$('#selBumon :selected').each(function(){
+		//全ての、、が選択されていた時点で配列化終了
+		if ($(this).val() === "NOSELECT") {
+			arrBumon.splice(0);
+			return false;
+		}
+		arrBumon.push($(this).val())
+	});
+	frmMeisai.hidBumon.value = arrBumon;
+	
+}
+
 // 更新前の入力チェック
 function afjNyuryokuChk(){
 	
@@ -2193,32 +2326,32 @@ function afjNyuryokuChk(){
 	//業者食材CD_From
 	csFuncChkSQL(frmMeisai.txtGFoodCDFr);
 	csFuncToHankaku(frmMeisai.txtGFoodCDFr);
-    if (csFuncChkLength(frmMeisai.txtGFoodCDFr,13)==false){return false};
-    //業者食材CD_To
-    csFuncChkSQL(frmMeisai.txtGFoodCDTo);
-    csFuncToHankaku(frmMeisai.txtGFoodCDTo);
-    if (csFuncChkLength(frmMeisai.txtGFoodCDTo,13)==false){return false};
-    //業者食材CD大小チェック
+	if (csFuncChkLength(frmMeisai.txtGFoodCDFr,13)==false){return false};
+	//業者食材CD_To
+	csFuncChkSQL(frmMeisai.txtGFoodCDTo);
+	csFuncToHankaku(frmMeisai.txtGFoodCDTo);
+	if (csFuncChkLength(frmMeisai.txtGFoodCDTo,13)==false){return false};
+	//業者食材CD大小チェック
 	if(csFuncNumcompare(frmMeisai.txtGFoodCDFr,frmMeisai.txtGFoodCDTo)==false){return false};
 	//業者食材名称
-    csFuncChkSQL(frmMeisai.txtGFoodName);
-    if (csFuncChkLength(frmMeisai.txtGFoodName,50)==false){return false};
+	csFuncChkSQL(frmMeisai.txtGFoodName);
+	if (csFuncChkLength(frmMeisai.txtGFoodName,50)==false){return false};
     
-    //********** 企業食材情報 **********
-    //企業食材CD_From
-    csFuncChkSQL(frmMeisai.txtKFoodCDFr);
-    csFuncToHankaku(frmMeisai.txtKFoodCDFr);
-    if (csFuncChkLength(frmMeisai.txtKFoodCDFr,13)==false){return false};
-    //企業食材CD_To
-    csFuncChkSQL(frmMeisai.txtKFoodCDTo);
-    csFuncToHankaku(frmMeisai.txtKFoodCDTo);
-    if (csFuncChkLength(frmMeisai.txtKFoodCDTo,13)==false){return false};
-    //企業食材CD大小チェック	
+	//********** 企業食材情報 **********
+	//企業食材CD_From
+	csFuncChkSQL(frmMeisai.txtKFoodCDFr);
+	csFuncToHankaku(frmMeisai.txtKFoodCDFr);
+	if (csFuncChkLength(frmMeisai.txtKFoodCDFr,13)==false){return false};
+	//企業食材CD_To
+	csFuncChkSQL(frmMeisai.txtKFoodCDTo);
+	csFuncToHankaku(frmMeisai.txtKFoodCDTo);
+	if (csFuncChkLength(frmMeisai.txtKFoodCDTo,13)==false){return false};
+	//企業食材CD大小チェック	
 	if(csFuncNumcompare(frmMeisai.txtKFoodCDFr,frmMeisai.txtKFoodCDTo)==false){return false};
 	//企業食材名称
-    csFuncChkSQL(frmMeisai.txtKFoodName);
-    if (csFuncChkLength(frmMeisai.txtKFoodName,50)==false){return false};
-    
+	csFuncChkSQL(frmMeisai.txtKFoodName);
+	if (csFuncChkLength(frmMeisai.txtKFoodName,50)==false){return false};
+
 	//********** 仕入実績 **********
 <%If apblnFlgKFoodSearch Then%>
 	if (frmMeisai.KikanFrom_Year.value != '99' || frmMeisai.KikanFrom_Month.value != '99' || frmMeisai.KikanFrom_Day.value != '99') {
@@ -2235,55 +2368,55 @@ function afjNyuryokuChk(){
 	}
 	<%If CStr(Session("WK_ComType")) = "3" Then%>
 	if ($("#selChiku").val() == null) { 
-		alert(cfReplaceMessage(MSG_ERR001, "地区"));
+		alert("地区名を選択してください。");
 		return false;
 	}
 	if ($("#selGyotai").val() == null) { 
-		alert(cfReplaceMessage(MSG_ERR001, "業態"));
+		alert("業態名を選択してください。");
 		return false;
 	}
 	if ($("#selTenpo").val() == null) { 
-		alert(cfReplaceMessage(MSG_ERR001, "店舗"));
+		alert("店舗名を選択してください。");
 		return false;
 	}
 	<%End If%>
 	if ($("#selBumon").val() == null) { 
-		alert(cfReplaceMessage(MSG_ERR001, "部門"));
+		alert("部門名を選択してください。");
 		return false;
 	}
 <%End If%>
-    
-    //********** 商品情報 **********
-    //メーカープライベートコード_From
+
+	//********** 商品情報 **********
+	//メーカープライベートコード_From
 	csFuncChkSQL(frmMeisai.txtMakerPrivateCDFr);
 	csFuncToHankaku(frmMeisai.txtMakerPrivateCDFr);
-    if (csFuncChkLength(frmMeisai.txtMakerPrivateCDFr,13)==false){return false};
-    //メーカープライベートコード_To
-    csFuncChkSQL(frmMeisai.txtMakerPrivateCDTo);
-    csFuncToHankaku(frmMeisai.txtMakerPrivateCDTo);
-    if (csFuncChkLength(frmMeisai.txtMakerPrivateCDTo,13)==false){return false};
-    //メーカープライベートコード大小チェック
+	if (csFuncChkLength(frmMeisai.txtMakerPrivateCDFr,13)==false){return false};
+	//メーカープライベートコード_To
+	csFuncChkSQL(frmMeisai.txtMakerPrivateCDTo);
+	csFuncToHankaku(frmMeisai.txtMakerPrivateCDTo);
+	if (csFuncChkLength(frmMeisai.txtMakerPrivateCDTo,13)==false){return false};
+	//メーカープライベートコード大小チェック
 	if(csFuncNumcompare(frmMeisai.txtMakerPrivateCDFr,frmMeisai.txtMakerPrivateCDTo)==false){return false};
 	//共通商品コード_From
 	csFuncChkSQL(frmMeisai.txtCommonGoodsCDFr);
 	csFuncToHankaku(frmMeisai.txtCommonGoodsCDFr);
-    if (csFuncChkLength(frmMeisai.txtCommonGoodsCDFr,13)==false){return false};
-    //共通商品コード_To
-    csFuncChkSQL(frmMeisai.txtCommonGoodsCDTo);
-    csFuncToHankaku(frmMeisai.txtCommonGoodsCDTo);
-    if (csFuncChkLength(frmMeisai.txtCommonGoodsCDTo,13)==false){return false};
-    //共通商品コード大小チェック
+	if (csFuncChkLength(frmMeisai.txtCommonGoodsCDFr,13)==false){return false};
+	//共通商品コード_To
+	csFuncChkSQL(frmMeisai.txtCommonGoodsCDTo);
+	csFuncToHankaku(frmMeisai.txtCommonGoodsCDTo);
+	if (csFuncChkLength(frmMeisai.txtCommonGoodsCDTo,13)==false){return false};
+	//共通商品コード大小チェック
 	if(csFuncNumcompare(frmMeisai.txtCommonGoodsCDFr,frmMeisai.txtCommonGoodsCDTo)==false){return false};
 	//商品名称
-    csFuncChkSQL(frmMeisai.txtShohinName);
-    //規格
-    csFuncChkSQL(frmMeisai.txtKikaku);
+	csFuncChkSQL(frmMeisai.txtShohinName);
+	//規格
+	csFuncChkSQL(frmMeisai.txtKikaku);
 	//原産国
-    csFuncChkSQL(frmMeisai.txtGensanCu);
+	csFuncChkSQL(frmMeisai.txtGensanCu);
 	//原材料
-    csFuncChkSQL(frmMeisai.txtGenzairyo);
+	csFuncChkSQL(frmMeisai.txtGenzairyo);
 	//原材料原産地
-    csFuncChkSQL(frmMeisai.txtGenzairyoGensanCu);
+	csFuncChkSQL(frmMeisai.txtGenzairyoGensanCu);
 
 	//取扱い食材基準日
 	<%If apblnFlgGFoodSearch Then%>
@@ -2671,6 +2804,16 @@ Sub asErr_HTML()
 	<input type="hidden" name="txtKFoodCDTo"		 value="<%=request("txtKFoodCDTo")%>">
 	<input type="hidden" name="txtKFoodName"         value="<%=request("txtKFoodName")%>">
 	<input type="hidden" name="rdoShohinExist"       value="<%=request("rdoShohinExist")%>">
+	<input type="hidden" name="hidKikanFrom_Year"    value="<%=request("hidKikanFrom_Year")%>">
+	<input type="hidden" name="hidKikanFrom_Month"   value="<%=request("hidKikanFrom_Month")%>">
+	<input type="hidden" name="hidKikanFrom_Day"     value="<%=request("hidKikanFrom_Day")%>">
+	<input type="hidden" name="hidKikanTo_Year"      value="<%=request("hidKikanTo_Year")%>">
+	<input type="hidden" name="hidKikanTo_Month"     value="<%=request("hidKikanTo_Month")%>">
+	<input type="hidden" name="hidKikanTo_Day"       value="<%=request("hidKikanTo_Day")%>">
+	<input type="hidden" name="hidChiku"             value="<%=request("hidChiku")%>">
+	<input type="hidden" name="hidGyotai"            value="<%=request("hidGyotai")%>">
+	<input type="hidden" name="hidTenpo"             value="<%=request("hidTenpo")%>">
+	<input type="hidden" name="hidBumon"             value="<%=request("hidBumon")%>">
 	<input type="hidden" name="chkOnlySelfRegist"    value="<%=request("chkOnlySelfRegist")%>">
 	<input type="hidden" name="chkAddNotHandling"    value="<%=request("chkAddNotHandling")%>">
 	<input type="hidden" name="selMacroTax"          value="<%=request("selMacroTax")%>">

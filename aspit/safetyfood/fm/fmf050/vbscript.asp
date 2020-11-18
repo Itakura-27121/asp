@@ -1,7 +1,6 @@
 <%
 '************************************************************************
 '*  ファイル名	: vbscript.asp
-'*  版数		: 004
 '*  機能概要	: 商品データ照会での使用関数をモジュール化
 '*  備考		:★★★　注意！！ ★★★
 '*      		:このファイルはfmf050以外からも使用されています。(fmf030、fmf100、gmfd60 など)
@@ -14,6 +13,7 @@
 '*              : Rev 14.7.10 食の安心情報２次対応 by 鶴田（土井）
 '*              : Rev 14.9.12 企業公開商品の抽出条件修正 by 末永
 '*              : Rev 15.5.19  商品関連有無が画面で選択した企業/仕入先以外で関連付けされたものも対象となるバグ修正 by tamura
+'*              : Rev 20.11.16 No.165 食の安心情報サービスへのアレルゲン一覧表の機能追加（s-1037） by 鈴木
 '************************************************************************
 	
 	'■ 定数宣言
@@ -2040,13 +2040,13 @@ End Function
 Function afGetSearchSql_ShohinInfo(vintMode, vstrSysDate)
 '************************************************************************
 '*  関数名　　: afGetSearchSql_ShohinInfo() 
-'*  版数　　　: 001
 '*  機能概要　: 商品情報検索条件のSQLを返却する
 '*  引数　　　: vintMode       : 処理モード
 '*      　　　: vstrSysDate    : ワーク作成システム日付
 '*  戻り値　　: Sql文字列
 '*  備考　　　:
 '*  更新履歴　: 2010/10/21 Ver 001 新規作成  by 鈴木
+'*            : Rev 20.11.16 No.165 食の安心情報サービスへのアレルゲン一覧表の機能追加（s-1037） by 鈴木
 '************************************************************************
 	Dim xSql
 	
@@ -2064,6 +2064,27 @@ Function afGetSearchSql_ShohinInfo(vintMode, vstrSysDate)
 		Dim xstrTxtKFoodName	'あいまい検索テキスト入力
 		xstrTxtKFoodName = Trim(CStr(Request("txtKFoodName")))
 		xSql = xSql & afGetSearchSql_ShokuzaiName(xstrTxtKFoodName)
+	End If
+	'▽ 仕入実績
+	If (vintMode = P_CON_MODE_KIGYO) Then
+		Dim xstrKikanFrom   '期間From
+		Dim xstrKikanTo     '期間To
+		Dim xstrChiku       '地区マルチセレクト選択リスト
+		Dim xstrGyotai      '業態マルチセレクト選択リスト
+		Dim xstrTenpo       '店舗マルチセレクト選択リスト
+		Dim xstrBumon       '部門マルチセレクト選択リスト
+		If Trim(CStr(Request("hidKikanFrom_Year"))) <> "" Then
+			xstrKikanFrom = Trim(CStr(Request("hidKikanFrom_Year"))) & "/" & Trim(CStr(Request("hidKikanFrom_Month"))) & "/" & Trim(CStr(Request("hidKikanFrom_Day")))
+		End If
+		If Trim(CStr(Request("hidKikanTo_Year"))) <> "" Then
+			xstrKikanTo = Trim(CStr(Request("hidKikanTo_Year"))) & "/" & Trim(CStr(Request("hidKikanTo_Month"))) & "/" & Trim(CStr(Request("hidKikanTo_Day")))
+		End If
+		xstrKikanTo   = Trim(CStr(Request("hidKikanTo")))
+		xstrChiku     = Trim(CStr(Request("hidChiku")))
+		xstrGyotai    = Trim(CStr(Request("hidGyotai")))
+		xstrTenpo     = Trim(CStr(Request("hidTenpo")))
+		xstrBumon     = Trim(CStr(Request("hidBumon")))
+		xSql = xSql & afGetSearchSql_ShiireJisseki(xstrKikanFrom, xstrKikanTo, xstrChiku, xstrGyotai, xstrTenpo, xstrBumon)
 	End If
 	'▽ 商品名称
 	Dim xstrTxtShohinName	'あいまい検索テキスト入力
@@ -2207,6 +2228,39 @@ Function afGetSearchSql_ShokuzaiName(vstrInputText)
 	
 End Function
 %>
+
+<%
+Function afGetSearchSql_ShiireJisseki(vKikanFrom, vKikanTo, vChiku, vGyotai, vTenpo, vBumon)
+'************************************************************************
+'*  関数名    : afGetSearchSql_ShiireJisseki() 
+'*  機能概要  : 企業食材名称の検索条件SQLを取得する
+'*  引数      : vKikanFrom : 
+'*            : vKikanTo   : 
+'*            : vChiku     : 
+'*            : vGyotai    : 
+'*            : vTenpo     : 
+'*            : vBumon     : 
+'*  戻り値    : " AND (条件) "という型式のSQL文
+'*  備考      :
+'*  更新履歴  : Rev 20.11.16 新規作成 by 鈴木
+'************************************************************************
+	Dim xSql
+	'【TODO】SQLの生成
+	'SQL文を生成
+	xSql = ""
+	If vKikanFrom <> "" Or vKikanTo <> "" Then
+		xSql = xSql & " AND (   M_企業食材.企業食材名称2   Like '%" & vKikanTo & "%'"
+		xSql = xSql & "      OR M_企業食材.企業食材ｶﾅ名称2 Like '%" & vKikanTo & "%'"
+		xSql = xSql & "     )"
+	End If
+	
+	'SQL文を返却
+	afGetSearchSql_ShiireJisseki = xSql
+	
+End Function
+%>
+
+
 
 <%
 Function afGetSearchSql_ShohinName(vstrInputText, vstrSearchKubun)
