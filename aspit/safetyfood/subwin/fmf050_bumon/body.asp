@@ -9,7 +9,7 @@
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../../../food/common/include.asp"-->
-
+<!--#INCLUDE FILE="sql.asp"-->
 <html>
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
@@ -24,7 +24,7 @@
 Dim apvalTblData()		'検索結果データ
 Dim apintRcdNum			'レコードナンバー
 Dim apintTotalData		'検索データ総数
-Dim apintResultFlg      '検索結果フラグ
+Dim apintResultFlg		'検索結果フラグ
 
 If Request("hidKensakuHoukou") <> "" Then
 	'検索ﾃﾞｰﾀ取得
@@ -49,52 +49,16 @@ Function afGetData()
 '*  備考      : 
 '*  更新履歴  : Rev 20.11.16 新規作成 by 鈴木
 '************************************************************************
-Dim xFrom	'検索条件(コードFROM)
-Dim xTo		'検索条件(コードTO)
-Dim xNm		'検索条件(名称)
-Dim xSql	'SQL文
-
+	Dim xSql
+	
 	afGetData = False
-
-	'*** 検索条件のｾｯﾄ ***
-	If Request("txtFrom")="" Then
-		xFrom = 0
-	Else
-		xFrom = Ccur(Request("txtFrom"))
-	End If
-
-	If Request("txtTo")="" Then
-		xTo = 99999999
-	Else
-		xTo = Ccur(Request("txtTo"))
-	End If
 	
-	If Request("txtKana")="" Then
-		xNm = ""
-	Else
-		xNm = Request("txtKana")
-	End If
-	
-		
-	'*** SQL文 ***
-	xSql = xSql & "SELECT DISTINCT M_部門.部門CD"
-	xSql = xSql & "     , M_部門.部門名称"
-	xSql = xSql & "  FROM MT_店舗選択表示"
-	xSql = xSql & " INNER JOIN"
-	xSql = xSql & "       M_部門"
-	xSql = xSql & "    ON M_部門.企業CD = MT_店舗選択表示.表示企業CD"
-	xSql = xSql & "   AND M_部門.店舗CD = MT_店舗選択表示.表示店舗CD"
-	xSql = xSql & " WHERE MT_店舗選択表示.ﾛｸﾞｵﾝ企業CD = " & apstrKigyoCd
-	xSql = xSql & "   AND M_部門.部門CD >= " & xFrom
-	xSql = xSql & "   AND M_部門.部門CD <= " & xTo
-	If xNm <> "" Then
-		xSql = xSql & "   AND M_部門.部門名称 LIKE '%" & xNm & "%'"
-	End If
-	xSql = xSql & " ORDER BY 1"
+	'抽出SQL取得
+	xSql = afGetBumonSelectSql(Trim(CStr(Session("wk_ComCD"))), Trim(CStr(Request("txtFrom"))), Trim(CStr(Request("txtTo"))), Trim(CStr(Request("txtKana"))), Trim(CStr(Request("hidKitenDay"))))
 	
 	'検索開始レコード位置設定
 	apintRcdNum = Request("hidRcdNumber")
-
+	
 	'検索データの取得
 	apintResultFlg = cfMkSearchTbl(xSql, Request("hidKensakuHoukou"), CInt(Request("selHyoujiKensuList")), apintRcdNum, apintTotalData, apvalTblData, true)
 	Select Case apintResultFlg
@@ -123,7 +87,6 @@ Sub asEditHTML()
 '*  関数名    : Sub asEditHTML() 
 '*  機能概要  : HTML表示
 '*  引数      : 無し
-'*  戻り値    : True:取得成功 / False:取得失敗
 '*  備考      : 
 '*  更新履歴  : Rev 20.11.16 新規作成 by 鈴木
 '************************************************************************
@@ -167,6 +130,12 @@ Dim xIndex
 			<%=xButtonNext%>
 		</td>
 	</tr>
+	<tr>
+		<td nowrap align=left height=27px valign=top colspan="2">
+			<input type="button" style="width:80px;height:23px;background-color:tomato;color:white;" value="全選択"     onclick="fncChkAll(true);">
+			<input type="button" style="width:80px;height:23px;background-color:tomato;color:white;" value="全選択解除" onclick="fncChkAll(false);">
+		</td>
+	</tr>
 </table>
 
 <!-- 明細表示 -->
@@ -192,7 +161,7 @@ Dim xIndex
 	<%For xIndex = 0 To UBound(apvalTblData,2)%>
 	<tr>
 		<td class="tdData" width="30px" height="15px" align="center">
-			 <input type="checkbox" id="chkBumon_<%= apvalTblData(0,xIndex) %>" onclick="fncSetValue(<%= apvalTblData(0,xIndex) %>, this)">
+			 <input type="checkbox" class="clsCheckbox" value="<%= apvalTblData(2,xIndex) %>" id="chkBumon_<%= apvalTblData(2,xIndex) %>" onclick="fncSetValue('<%= apvalTblData(2,xIndex) %>', this)">
 		</td>
 		<td class="tdData" width="45px" align="right">
 			<% = apvalTblData(0, xIndex) %>&nbsp;
@@ -213,6 +182,7 @@ Dim xIndex
 	<input type="hidden" name="txtFrom"				value=<%=Request("txtFrom")%>>
 	<input type="hidden" name="txtTo"				value=<%=Request("txtTo")%>>
 	<input type="hidden" name="txtKana"				value=<%=Request("txtKana")%>>
+	<input type="hidden" name="hidKitenDay"			value=<%=Request("hidKitenDay")%>>
 </form>
 <%End If%>
 
@@ -224,6 +194,7 @@ Dim xIndex
 	<input type="hidden" name="txtFrom"				value=<%=Request("txtFrom")%>>
 	<input type="hidden" name="txtTo"				value=<%=Request("txtTo")%>>
 	<input type="hidden" name="txtKana"				value=<%=Request("txtKana")%>>
+	<input type="hidden" name="hidKitenDay"			value=<%=Request("hidKitenDay")%>>
 </form>
 <%End If%>
 
@@ -232,25 +203,45 @@ Dim xIndex
 $(function(){
 	//チェックボックスの初期状態取得
 	<%For xIndex = 0 To UBound(apvalTblData,2)%>
-	$("#chkBumon_<%= apvalTblData(0,xIndex) %>")[0].checked = parent.opener.$("#selBumon_<%= apvalTblData(0,xIndex) %>")[0].selected;
+	$("#chkBumon_<%= apvalTblData(2,xIndex) %>")[0].checked = parent.opener.$("#selBumon_<%= apvalTblData(2,xIndex) %>")[0].selected;
 	<%Next%>
 });
 
-function fncSetValue(intCd, objChkBox)
-{
-	//チェックボックス変更を親画面のセレクトに連動
-	parent.opener.$("#selBumon_" + intCd)[0].selected = objChkBox.checked;
+function fncSetValue(vId, vChkBox) {
+	//親画面セレクト状態変更
+	fncChangeParentSelected(vId, vChkBox.checked);
+	//親画面セレクトのChangeトリガ
+	fncParentTrigger();
+}
+
+function fncChkAll(vFlag) {
+	//全チェックボックスの状態変更
+	$(".clsCheckbox").each(function(){
+		//チェック状態変更
+		$(this).attr('checked', vFlag);
+		//親画面セレクト状態変更
+		fncChangeParentSelected($(this).val(), vFlag);
+	});
+	//親画面セレクトのChangeトリガ
+	fncParentTrigger();
+}
+
+function fncChangeParentSelected(vId, vSelected) {
+	parent.opener.$("#selBumon_" + vId)[0].selected = vSelected;
 	//ONにした場合、"全ての、、"要素の選択はキャンセル
-	if (objChkBox.checked) {
+	if (vSelected) {
 		parent.opener.$("#selBumon_noselect")[0].selected = false;
 	}
 	//selectedの要素がなくなった場合、"全ての、、"を選択
 	if (parent.opener.$("#selBumon :selected").length == 0) {
 		parent.opener.$("#selBumon_noselect")[0].selected = true;
 	}
-	//cheangeトリガ発火
-	parent.opener.$("#selBumon").trigger('change');
 }
+
+function fncParentTrigger() {
+	parent.opener.$("#selTenpo").trigger('change');
+}
+
 //-->
 </script>
 
@@ -261,13 +252,11 @@ End Sub
 <%
 Sub asErrorHTML(xMode)
 '************************************************************************
-'*  関数名　　: Sub asErrorHTML() 
-'*  版数　　　: 001
-'*  機能概要　: ｴﾗｰ時のHTML文作成
-'*  引数　　　: xMode:ｴﾗｰﾓｰﾄﾞ
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2010/10/14 Ver 001 版数を001とする  by 神田
+'*  関数名    : Sub asErrorHTML() 
+'*  機能概要  : ｴﾗｰ時のHTML文作成
+'*  引数      : xMode:ｴﾗｰﾓｰﾄﾞ
+'*  備考      : 
+'*  更新履歴  : Rev 20.11.16 新規作成 by 鈴木
 '************************************************************************
 Dim xMsg
 
@@ -290,3 +279,4 @@ Dim xMsg
 <%
 End Sub
 %>
+

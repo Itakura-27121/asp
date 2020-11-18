@@ -27,8 +27,8 @@ If Not cfSessionChk Then Response.End
 <title>ìXï‹åüçı</title>
 </head>
 	<frameset frameborder="YES" border="0" rows="150,*,70"> 
-		<frame name="fraHed"    scrolling="auto" src="head.asp?selSiire=<%=Request.QueryString("selSiire")%>&cgintTenpoCd=<%=Request.QueryString("cgintTenpoCd")%>">
-		<frame name="fraBody"   scrolling="auto" src="body.asp?selSiire=<%=Request.QueryString("selSiire")%>&cgintTenpoCd=<%=Request.QueryString("cgintTenpoCd")%>">
-		<frame name="fraBottom" scrolling="auto" src="bottom.asp?selSiire=<%=Request.QueryString("selSiire")%>&cgintTenpoCd=<%=Request.QueryString("cgintTenpoCd")%>">
+		<frame name="fraHed"    scrolling="auto" src="head.asp?hidKitenDay=<%=Request.QueryString("hidKitenDay")%>">
+		<frame name="fraBody"   scrolling="auto" src="body.asp?hidKitenDay=<%=Request.QueryString("hidKitenDay")%>">
+		<frame name="fraBottom" scrolling="auto" src="bottom.asp">
 	</frameset>
 </html>

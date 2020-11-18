@@ -69,9 +69,9 @@ function asjGetCookie(){
 			ÉRÅ[Éh
 		</td>
 		<td class="tdData" nowrap>
-			<input type="text" name="txtFrom" maxlength="8" style="height:22px; width:63px; text-align:right;">
+			<input type="text" name="txtFrom" maxlength="4" style="height:22px; width:43px; text-align:right;">
 			Å`
-			<input type="text" name="txtTo" maxlength="8" style="height:22px; width:63px; text-align:right;">
+			<input type="text" name="txtTo" maxlength="4" style="height:22px; width:43px; text-align:right;">
 		</td>
 	</tr>
 	<tr>
@@ -79,10 +79,11 @@ function asjGetCookie(){
 			ó™èÃ
 		</td>
 		<td class="tdData" nowrap>
-			Åñ<input type="text" name="txtKana" style="height:22px; width:135px;">Åñ
+			Åñ<input type="text" name="txtKana" maxlength="30" style="height:22px; width:180px;">Åñ
 		</td>
 	</tr>
 	</table>
+	<input type="hidden" name="hidKitenDay" value=<%=Request("hidKitenDay")%>>
 </form>
 </body>
 </html>
