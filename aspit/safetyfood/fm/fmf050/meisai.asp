@@ -1060,7 +1060,7 @@ Sub asCreate_HTML()
 			<td width="*" align="left" colspan="3">
 				<span>
 				<select size="1" id="KikanFrom_Year" name="KikanFrom_Year" class="selNum4" style="HEIGHT: 20px; WIDTH: 55px" >
-					<% Call csMakeNumberListStep(xYear_First, cfZeroFmt(apstrYear,4), 1, 4, cfZeroFmt(Request("hidKikanFrom_Year"), 4), 99, false) %>
+					<% Call csMakeNumberListStep(xYear_First, cfZeroFmt(apstrYear,4), 1, 4, cfZeroFmt(Request("hidKikanFrom_Year"), 4), 9999, false) %>
 				</select>年
 				<select size="1" id="KikanFrom_Month" name="KikanFrom_Month" class="selNum2" style="width:40px">
 					<% Call csMakeNumberListStep(1, 12, 1, 2, cfZeroFmt(Request("hidKikanFrom_Month"), 2), 99, false) %>
@@ -1072,7 +1072,7 @@ Sub asCreate_HTML()
 				<img id="KikanFrom_Calendar" src="../../../food/common_t/images/calender/calender.gif" class="point imgCalender" alt="カレンダーを表示します" onclick="asShowKikanFromCalendar()" />
 				～
 				<select size="1" id="KikanTo_Year" name="KikanTo_Year" class="selNum4" style="HEIGHT: 20px; WIDTH: 55px" >
-					<% Call csMakeNumberListStep(xYear_First, cfZeroFmt(apstrYear,4), 1, 4, cfZeroFmt(Request("hidKikanTo_Year"), 4), 99, false) %>
+					<% Call csMakeNumberListStep(xYear_First, cfZeroFmt(apstrYear,4), 1, 4, cfZeroFmt(Request("hidKikanTo_Year"), 4), 9999, false) %>
 				</select>年
 				<select size="1" id="KikanTo_Month" name="KikanTo_Month" class="selNum2" style="width:40px">
 					<% Call csMakeNumberListStep(1, 12, 1, 2, cfZeroFmt(Request("hidKikanTo_Month"), 2), 99, false) %>
@@ -1108,10 +1108,9 @@ Sub asCreate_HTML()
 			</td>
 			<td nowrap width="<%= (50 - xintHeaderWidth)%>%">
 				<select id="selGyotai" name="selGyotai" size="4" multiple="multiple" style="width:100%;">
-					<%'【TODO】初期選択%>
-					<option id="selGyotai_noselect" selected value="NOSELECT">全ての業態</option>
+					<option id="selGyotai_noselect" value="NOSELECT" <%If Trim(CStr(Request("hidGyotai"))) = "" Then Response.Write("selected") End If%>>全ての業態</option>
 					<%For xIdx=0 To apintGyotaiCnt-1%>
-					<option id="selGyotai_<%= apstrGyotaiTbl(0,xIdx)%>" value="<%= apstrGyotaiTbl(0,xIdx)%>"><%= apstrGyotaiTbl(1,xIdx)%></option>
+					<option id="selGyotai_<%= apstrGyotaiTbl(0,xIdx)%>" value="<%= apstrGyotaiTbl(0,xIdx)%>" <%If InStr(("," & Trim(CStr(Request("hidGyotai"))) & ","), ("," & apstrGyotaiTbl(0,xIdx) & ",")) > 0 Then Response.Write("selected") End If%>><%= apstrGyotaiTbl(1,xIdx)%></option>
 					<%Next%>
 				</select>
 			</td>
@@ -1135,10 +1134,9 @@ Sub asCreate_HTML()
 			</td>
 			<td nowrap width="<%= (50 - xintHeaderWidth)%>%">
 				<select id="selChiku" name="selChiku" size="4" multiple="multiple" style="width:100%;">
-					<%'【TODO】初期選択%>
-					<option id="selChiku_noselect" selected value="NOSELECT">全ての地区</option>
+					<option id="selChiku_noselect" value="NOSELECT"<%If Trim(CStr(Request("hidChiku"))) = "" Then Response.Write("selected") End If%>>全ての地区</option>
 					<%For xIdx=0 To apintChikuCnt-1%>
-					<option id="selChiku_<%= apstrChikuTbl(0,xIdx)%>" value="<%= apstrChikuTbl(0,xIdx)%>"><%= apstrChikuTbl(1,xIdx)%></option>
+					<option id="selChiku_<%= apstrChikuTbl(0,xIdx)%>" value="<%= apstrChikuTbl(0,xIdx)%>" <%If InStr(("," & Trim(CStr(Request("hidChiku"))) & ","), ("," & apstrChikuTbl(0,xIdx) & ",")) > 0 Then Response.Write("selected") End If%>><%= apstrChikuTbl(1,xIdx)%></option>
 					<%Next%>
 				</select>
 			</td>
@@ -1167,10 +1165,9 @@ Sub asCreate_HTML()
 			</td>
 			<td>
 				<select id="selTenpo" name="selTenpo" size="4" multiple="multiple" style="width:100%;">
-					<%'【TODO】初期選択%>
-					<option id="selTenpo_noselect" selected value="NOSELECT">全ての店舗</option>
+					<option id="selTenpo_noselect" value="NOSELECT" <%If Trim(CStr(Request("hidTenpo"))) = "" Then Response.Write("selected") End If%>>全ての店舗</option>
 					<%For xIdx=0 To apintTenpoCnt-1%>
-					<option id="selTenpo_<%= apstrTenpoTbl(0,xIdx)%>" value="<%= apstrTenpoTbl(0,xIdx)%>"><%= apstrTenpoTbl(1,xIdx)%></option>
+					<option id="selTenpo_<%= apstrTenpoTbl(0,xIdx)%>" value="<%= apstrTenpoTbl(0,xIdx)%>" <%If InStr(("," & Trim(CStr(Request("hidTenpo"))) & ","), ("," & apstrTenpoTbl(0,xIdx) & ",")) > 0 Then Response.Write("selected") End If%>><%= apstrTenpoTbl(1,xIdx)%></option>
 					<%Next%>
 				</select>
 			</td>
@@ -1195,11 +1192,10 @@ Sub asCreate_HTML()
 			</td>
 			<td <%If CStr(Session("WK_ComType")) <> "3" Then%>colspan="3"<%End If%>>
 				<select id="selBumon" name="selBumon" size="4" multiple="multiple" style="width:<%If CStr(Session("WK_ComType")) = "3" Then Response.Write("100%") Else Response.Write("210px") End If%>;">
-					<%'【TODO】初期選択%>
-					<option id="selBumon_noselect" selected value="NOSELECT">全ての部門</option>
+					<option id="selBumon_noselect" value="NOSELECT" <%If Trim(CStr(Request("hidBumon"))) = "" Then Response.Write("selected") End If%>>全ての部門</option>
 					<%If apintBumonCnt > 0 Then%>
 					<%For xIdx=0 To apintBumonCnt-1%>
-					<option id="selBumon_<%= apstrBumonTbl(2,xIdx)%>" value="<%= apstrBumonTbl(2,xIdx)%>"><%= apstrBumonTbl(1,xIdx)%></option>
+					<option id="selBumon_<%= apstrBumonTbl(2,xIdx)%>" value="<%= apstrBumonTbl(2,xIdx)%>" <%If InStr(("," & Trim(CStr(Request("hidBumon"))) & ","), ("," & apstrBumonTbl(2,xIdx) & ",")) > 0 Then Response.Write("selected") End If%>><%= apstrBumonTbl(1,xIdx)%></option>
 					<%Next%>
 					<%End If%>
 				</select>
@@ -2354,13 +2350,13 @@ function afjNyuryokuChk(){
 
 	//********** 仕入実績 **********
 <%If apblnFlgKFoodSearch Then%>
-	if (frmMeisai.KikanFrom_Year.value != '99' || frmMeisai.KikanFrom_Month.value != '99' || frmMeisai.KikanFrom_Day.value != '99') {
+	if (frmMeisai.KikanFrom_Year.value != '9999' || frmMeisai.KikanFrom_Month.value != '99' || frmMeisai.KikanFrom_Day.value != '99') {
 		if (csFuncChkDate(frmMeisai.KikanFrom_Year, frmMeisai.KikanFrom_Month, frmMeisai.KikanFrom_Day) == false) {
 			alert("期間開始日の設定が誤っています");
 			return false;
 		}
 	}
-	if (frmMeisai.KikanTo_Year.value != '99' || frmMeisai.KikanTo_Month.value != '99' || frmMeisai.KikanTo_Day.value != '99') {
+	if (frmMeisai.KikanTo_Year.value != '9999' || frmMeisai.KikanTo_Month.value != '99' || frmMeisai.KikanTo_Day.value != '99') {
 		if (csFuncChkDate(frmMeisai.KikanTo_Year, frmMeisai.KikanTo_Month, frmMeisai.KikanTo_Day) == false) {
 			alert("期間終了日の設定が誤っています");
 			return false;

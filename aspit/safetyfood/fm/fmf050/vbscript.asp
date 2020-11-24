@@ -2073,17 +2073,19 @@ Function afGetSearchSql_ShohinInfo(vintMode, vstrSysDate)
 		Dim xstrGyotai      '‹Æ‘Ôƒ}ƒ‹ƒ`ƒZƒŒƒNƒg‘I‘ğƒŠƒXƒg
 		Dim xstrTenpo       '“X•Üƒ}ƒ‹ƒ`ƒZƒŒƒNƒg‘I‘ğƒŠƒXƒg
 		Dim xstrBumon       '•”–åƒ}ƒ‹ƒ`ƒZƒŒƒNƒg‘I‘ğƒŠƒXƒg
-		If Trim(CStr(Request("hidKikanFrom_Year"))) <> "" Then
-			xstrKikanFrom = Trim(CStr(Request("hidKikanFrom_Year"))) & "/" & Trim(CStr(Request("hidKikanFrom_Month"))) & "/" & Trim(CStr(Request("hidKikanFrom_Day")))
-		End If
-		If Trim(CStr(Request("hidKikanTo_Year"))) <> "" Then
-			xstrKikanTo = Trim(CStr(Request("hidKikanTo_Year"))) & "/" & Trim(CStr(Request("hidKikanTo_Month"))) & "/" & Trim(CStr(Request("hidKikanTo_Day")))
-		End If
+		xstrKikanFrom = ""
+		xstrKikanTo   = ""
 		xstrKikanTo   = Trim(CStr(Request("hidKikanTo")))
 		xstrChiku     = Trim(CStr(Request("hidChiku")))
 		xstrGyotai    = Trim(CStr(Request("hidGyotai")))
 		xstrTenpo     = Trim(CStr(Request("hidTenpo")))
 		xstrBumon     = Trim(CStr(Request("hidBumon")))
+		If Trim(CStr(Request("hidKikanFrom_Year"))) <> "9999" Then
+			xstrKikanFrom = Trim(CStr(Request("hidKikanFrom_Year"))) & "/" & Trim(CStr(Request("hidKikanFrom_Month"))) & "/" & Trim(CStr(Request("hidKikanFrom_Day")))
+		End If
+		If Trim(CStr(Request("hidKikanTo_Year"))) <> "9999" Then
+			xstrKikanTo = Trim(CStr(Request("hidKikanTo_Year"))) & "/" & Trim(CStr(Request("hidKikanTo_Month"))) & "/" & Trim(CStr(Request("hidKikanTo_Day")))
+		End If
 		xSql = xSql & afGetSearchSql_ShiireJisseki(xstrKikanFrom, xstrKikanTo, xstrChiku, xstrGyotai, xstrTenpo, xstrBumon)
 	End If
 	'¤ ¤•i–¼Ì
@@ -2245,14 +2247,57 @@ Function afGetSearchSql_ShiireJisseki(vKikanFrom, vKikanTo, vChiku, vGyotai, vTe
 '*  XV—š—ğ  : Rev 20.11.16 V‹Kì¬ by —é–Ø
 '************************************************************************
 	Dim xSql
-	'yTODOzSQL‚Ì¶¬
+	
+	afGetSearchSql_ShiireJisseki = ""
+	
+	'’ŠoÀ{”»’è
+	If (vKikanFrom & vKikanTo) = "" Then
+		Exit Function
+	End If
+	If (vChiku & vGyotai & vTenpo & vBumon) = "" Then
+		Exit Function
+	End If
+	
 	'SQL•¶‚ğ¶¬
 	xSql = ""
-	If vKikanFrom <> "" Or vKikanTo <> "" Then
-		xSql = xSql & " AND (   M_Šé‹ÆHŞ.Šé‹ÆHŞ–¼Ì2   Like '%" & vKikanTo & "%'"
-		xSql = xSql & "      OR M_Šé‹ÆHŞ.Šé‹ÆHŞ¶Å–¼Ì2 Like '%" & vKikanTo & "%'"
-		xSql = xSql & "     )"
+	xSql = xSql & " AND EXISTS"
+	xSql = xSql & "     (SELECT *"
+	xSql = xSql & "        FROM S_d“ü“`•[HF2 WITH(NOLOCK)"
+	xSql = xSql & "        LEFT JOIN"
+	xSql = xSql & "             S_d“ü“`•[MF WITH(NOLOCK)"
+	xSql = xSql & "          ON S_d“ü“`•[MF.Šé‹ÆCD = S_d“ü“`•[HF.Šé‹ÆCD"
+	xSql = xSql & "         AND S_d“ü“`•[MF.Šé‹Æ“`•[”Ô† = S_d“ü“`•[HF.Šé‹Æ“`•[”Ô†"
+	xSql = xSql & "       INNER JOIN"
+	xSql = xSql & "             M_“X•Ü WITH(NOLOCK)"
+	xSql = xSql & "          ON M_“X•Ü.Šé‹ÆCD = S_d“ü“`•[HF.Šé‹ÆCD"
+	xSql = xSql & "         AND M_“X•Ü.“X•ÜCD = S_d“ü“`•[HF.“X•ÜCD"
+	xSql = xSql & "        LEFT JOIN"
+	xSql = xSql & "             M_•”–å WITH(NOLOCK)"
+	xSql = xSql & "          ON M_•”–å.Šé‹ÆCD = S_d“ü“`•[HF.Šé‹ÆCD"
+	xSql = xSql & "         AND M_•”–å.“X•ÜCD = S_d“ü“`•[HF.“X•ÜCD"
+	xSql = xSql & "         AND M_•”–å.•”–åCD = S_d“ü“`•[HF.•”–åCD"
+	
+	xSql = xSql & "       WHERE S_d“ü“`•[HF.Šé‹ÆCD = M_Šé‹ÆHŞ.Šé‹ÆCD"
+	If vKikanFrom <> "" Then
+		xSql = xSql & "         AND S_d“ü“`•[HF.¸Zd“ü“ú >= '" & vKikanFrom & "'"
 	End If
+	If vKikanTo <> "" Then
+		xSql = xSql & "         AND S_d“ü“`•[HF.¸Zd“ü“ú <= '" & vKikanTo & "'"
+	End If
+	If vChiku <> "" Then
+		xSql = xSql & "         AND M_“X•Ü.’n‹æCD IN (" & vChiku & ")"
+	End If
+	If vGyotai <> "" Then
+		xSql = xSql & "         AND M_“X•Ü.‹Æ‘ÔCD IN (" & vGyotai & ")"
+	End If
+	If vTenpo <> "" Then
+		xSql = xSql & "         AND M_“X•Ü.“X•ÜCD IN (" & vTenpo & ")"
+	End If
+	If vBumon <> "" Then
+		xSql = xSql & "         AND Right(('0000' + Convert(Varchar, M_•”–å.•”–åCD)), 4) + M_•”–å.•”–å–¼Ì IN ('" & Replace(vBumon, ",", "','") & "')"
+	End If
+	xSql = xSql & "         AND S_d“ü“`•[MF.Šé‹ÆHŞCD = M_Šé‹ÆHŞ.Šé‹ÆHŞCD"
+	xSql = xSql & "     ) "
 	
 	'SQL•¶‚ğ•Ô‹p
 	afGetSearchSql_ShiireJisseki = xSql
