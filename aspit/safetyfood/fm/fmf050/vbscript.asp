@@ -2066,28 +2066,21 @@ Function afGetSearchSql_ShohinInfo(vintMode, vstrSysDate)
 		xSql = xSql & afGetSearchSql_ShokuzaiName(xstrTxtKFoodName)
 	End If
 	'▽ 仕入実績
-	If (vintMode = P_CON_MODE_KIGYO) Then
-		Dim xstrKikanFrom   '期間From
-		Dim xstrKikanTo     '期間To
-		Dim xstrChiku       '地区マルチセレクト選択リスト
-		Dim xstrGyotai      '業態マルチセレクト選択リスト
-		Dim xstrTenpo       '店舗マルチセレクト選択リスト
-		Dim xstrBumon       '部門マルチセレクト選択リスト
-		xstrKikanFrom = ""
-		xstrKikanTo   = ""
-		xstrKikanTo   = Trim(CStr(Request("hidKikanTo")))
-		xstrChiku     = Trim(CStr(Request("hidChiku")))
-		xstrGyotai    = Trim(CStr(Request("hidGyotai")))
-		xstrTenpo     = Trim(CStr(Request("hidTenpo")))
-		xstrBumon     = Trim(CStr(Request("hidBumon")))
-		If Trim(CStr(Request("hidKikanFrom_Year"))) <> "9999" Then
-			xstrKikanFrom = Trim(CStr(Request("hidKikanFrom_Year"))) & "/" & Trim(CStr(Request("hidKikanFrom_Month"))) & "/" & Trim(CStr(Request("hidKikanFrom_Day")))
-		End If
-		If Trim(CStr(Request("hidKikanTo_Year"))) <> "9999" Then
-			xstrKikanTo = Trim(CStr(Request("hidKikanTo_Year"))) & "/" & Trim(CStr(Request("hidKikanTo_Month"))) & "/" & Trim(CStr(Request("hidKikanTo_Day")))
-		End If
-		xSql = xSql & afGetSearchSql_ShiireJisseki(xstrKikanFrom, xstrKikanTo, xstrChiku, xstrGyotai, xstrTenpo, xstrBumon)
-	End If
+	Dim xstrKikanKbn    '期間区分
+	Dim xstrKikanFrom   '期間From
+	Dim xstrKikanTo     '期間To
+	Dim xstrChiku       '地区マルチセレクト選択リスト
+	Dim xstrGyotai      '業態マルチセレクト選択リスト
+	Dim xstrTenpo       '店舗マルチセレクト選択リスト
+	Dim xstrBumon       '部門マルチセレクト選択リスト
+	xstrKikanKbn   = Trim(CStr(Request("hidKikanKbn")))
+	xstrKikanFrom  = Trim(CStr(Request("hidKikanFrom_Year"))) & "/" & Trim(CStr(Request("hidKikanFrom_Month"))) & "/" & Trim(CStr(Request("hidKikanFrom_Day")))
+	xstrKikanTo    = Trim(CStr(Request("hidKikanTo_Year"))) & "/" & Trim(CStr(Request("hidKikanTo_Month"))) & "/" & Trim(CStr(Request("hidKikanTo_Day")))
+	xstrChiku      = Trim(CStr(Request("hidChiku")))
+	xstrGyotai     = Trim(CStr(Request("hidGyotai")))
+	xstrTenpo      = Trim(CStr(Request("hidTenpo")))
+	xstrBumon      = Trim(CStr(Request("hidBumon")))
+	xSql = xSql & afGetSearchSql_ShiireJisseki(xstrKikanKbn, xstrKikanFrom, xstrKikanTo, xstrChiku, xstrGyotai, xstrTenpo, xstrBumon)
 	'▽ 商品名称
 	Dim xstrTxtShohinName	'あいまい検索テキスト入力
 	Dim xstrRdoShohinName	'検索区分
@@ -2232,11 +2225,12 @@ End Function
 %>
 
 <%
-Function afGetSearchSql_ShiireJisseki(vKikanFrom, vKikanTo, vChiku, vGyotai, vTenpo, vBumon)
+Function afGetSearchSql_ShiireJisseki(vKikanKbn, vKikanFrom, vKikanTo, vChiku, vGyotai, vTenpo, vBumon)
 '************************************************************************
 '*  関数名    : afGetSearchSql_ShiireJisseki() 
 '*  機能概要  : 企業食材名称の検索条件SQLを取得する
-'*  引数      : vKikanFrom : 
+'*  引数      : vKikanKbn  : 
+'*            : vKikanFrom : 
 '*            : vKikanTo   : 
 '*            : vChiku     : 
 '*            : vGyotai    : 
@@ -2250,10 +2244,19 @@ Function afGetSearchSql_ShiireJisseki(vKikanFrom, vKikanTo, vChiku, vGyotai, vTe
 	
 	afGetSearchSql_ShiireJisseki = ""
 	
-	'抽出実施判定
-	If (vKikanFrom & vKikanTo) = "" Then
+	'期間区分指定無しの場合は絞込みしない
+	If (vKikanKbn = "") Then
 		Exit Function
 	End If
+	'値指定かつ期間Fromが指定無しの場合は絞込みしない
+	If (vKikanKbn = P_CON_SEARCH_KUBUN_ATAI) And (vKikanFrom = "9999/99/99") Then
+		Exit Function
+	End If
+	'範囲指定かつ期間From、期間Toが指定無しの場合は絞込みしない
+	If (vKikanKbn = P_CON_SEARCH_KUBUN_HANI) And (vKikanFrom = "9999/99/99") And (vKikanTo = "9999/99/99") Then
+		Exit Function
+	End If
+	'セレクトボックスの指定がない場合は絞込みしない
 	If (vChiku & vGyotai & vTenpo & vBumon) = "" Then
 		Exit Function
 	End If
@@ -2262,7 +2265,7 @@ Function afGetSearchSql_ShiireJisseki(vKikanFrom, vKikanTo, vChiku, vGyotai, vTe
 	xSql = ""
 	xSql = xSql & " AND EXISTS"
 	xSql = xSql & "     (SELECT *"
-	xSql = xSql & "        FROM S_仕入伝票HF2 WITH(NOLOCK)"
+	xSql = xSql & "        FROM S_仕入伝票HF WITH(NOLOCK)"
 	xSql = xSql & "        LEFT JOIN"
 	xSql = xSql & "             S_仕入伝票MF WITH(NOLOCK)"
 	xSql = xSql & "          ON S_仕入伝票MF.企業CD = S_仕入伝票HF.企業CD"
@@ -2276,13 +2279,16 @@ Function afGetSearchSql_ShiireJisseki(vKikanFrom, vKikanTo, vChiku, vGyotai, vTe
 	xSql = xSql & "          ON M_部門.企業CD = S_仕入伝票HF.企業CD"
 	xSql = xSql & "         AND M_部門.店舗CD = S_仕入伝票HF.店舗CD"
 	xSql = xSql & "         AND M_部門.部門CD = S_仕入伝票HF.部門CD"
-	
 	xSql = xSql & "       WHERE S_仕入伝票HF.企業CD = M_企業食材.企業CD"
-	If vKikanFrom <> "" Then
-		xSql = xSql & "         AND S_仕入伝票HF.精算仕入日 >= '" & vKikanFrom & "'"
-	End If
-	If vKikanTo <> "" Then
-		xSql = xSql & "         AND S_仕入伝票HF.精算仕入日 <= '" & vKikanTo & "'"
+	If (vKikanKbn = P_CON_SEARCH_KUBUN_ATAI) Then
+		xSql = xSql & "         AND S_仕入伝票HF.精算仕入日 = '" & vKikanFrom & "'"
+	Else
+		If vKikanFrom <> "" Then
+			xSql = xSql & "         AND S_仕入伝票HF.精算仕入日 >= '" & vKikanFrom & "'"
+		End If
+		If vKikanTo <> "" Then
+			xSql = xSql & "         AND S_仕入伝票HF.精算仕入日 <= '" & vKikanTo & "'"
+		End If
 	End If
 	If vChiku <> "" Then
 		xSql = xSql & "         AND M_店舗.地区CD IN (" & vChiku & ")"

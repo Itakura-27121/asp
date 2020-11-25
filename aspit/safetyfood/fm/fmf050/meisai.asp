@@ -1071,17 +1071,22 @@ Sub asCreate_HTML()
 				<!-- カレンダー -->
 				<img id="KikanFrom_Calendar" src="../../../food/common_t/images/calender/calender.gif" class="point imgCalender" alt="カレンダーを表示します" onclick="asShowKikanFromCalendar()" />
 				～
-				<select size="1" id="KikanTo_Year" name="KikanTo_Year" class="selNum4" style="HEIGHT: 20px; WIDTH: 55px" >
+				<select size="1" id="KikanTo_Year" name="KikanTo_Year" class="selNum4" style="HEIGHT: 20px; WIDTH: 55px" <%If (Trim(CStr(Request("hidKikanKbn"))) = P_CON_SEARCH_KUBUN_ATAI) Then Response.Write("disabled") End If%>>
 					<% Call csMakeNumberListStep(xYear_First, cfZeroFmt(apstrYear,4), 1, 4, cfZeroFmt(Request("hidKikanTo_Year"), 4), 9999, false) %>
 				</select>年
-				<select size="1" id="KikanTo_Month" name="KikanTo_Month" class="selNum2" style="width:40px">
+				<select size="1" id="KikanTo_Month" name="KikanTo_Month" class="selNum2" style="width:40px" <%If (Trim(CStr(Request("hidKikanKbn"))) = P_CON_SEARCH_KUBUN_ATAI) Then Response.Write("disabled") End If%>>
 					<% Call csMakeNumberListStep(1, 12, 1, 2, cfZeroFmt(Request("hidKikanTo_Month"), 2), 99, false) %>
 				</select>月
-				<select size="1" id="KikanTo_Day" name="KikanTo_Day" class="selNum2" style="width:40px">
+				<select size="1" id="KikanTo_Day" name="KikanTo_Day" class="selNum2" style="width:40px" <%If (Trim(CStr(Request("hidKikanKbn"))) = P_CON_SEARCH_KUBUN_ATAI) Then Response.Write("disabled") End If%>>
 					<% Call csMakeNumberListStep(1, 31, 1, 2, cfZeroFmt(Request("hidKikanTo_Day"), 2), 99, false) %>
 				</select>日
 				<!-- カレンダー -->
 				<img id="KikanTo_Calendar" src="../../../food/common_t/images/calender/calender.gif" class="point imgCalender" alt="カレンダーを表示します" onclick="asShowKikanToCalendar()" />
+				<!-- 指定方法 -->
+				<input type="radio" name="rdoKikanKbn" ID="rdoKikanKbn1" onfocus="this.focus();" value="<%= P_CON_SEARCH_KUBUN_ATAI %>" onclick="rdoKikanKbnClick(this)" <%If (Trim(CStr(Request("hidKikanKbn"))) = P_CON_SEARCH_KUBUN_ATAI) Then Response.Write("checked") End If%> >
+				<label for="rdoKikanKbn1" >値指定</label>
+				<input type="radio" name="rdoKikanKbn" ID="rdoKikanKbn2" onfocus="this.focus();" value="<%= P_CON_SEARCH_KUBUN_HANI %>" onclick="rdoKikanKbnClick(this)" <%If (Trim(CStr(Request("hidKikanKbn"))) = P_CON_SEARCH_KUBUN_HANI or Trim(CStr(Request("hidKikanKbn")))="" ) Then Response.Write("checked") End If%> >
+				<label for="rdoKikanKbn2" >範囲指定</label>
 				</span>
 			</td>
 		</tr>
@@ -1666,6 +1671,7 @@ Sub asCreate_HTML()
 	<input type="hidden" name="hidHyoujiKensu">
 	<input type="hidden" name="hidUpdFlg" value="0">
 	<input type="hidden" name="hidSearchFlg">
+	<input type="hidden" name="hidKikanKbn">
 	<input type="hidden" name="hidKikanFrom_Year">
 	<input type="hidden" name="hidKikanFrom_Month">
 	<input type="hidden" name="hidKikanFrom_Day">
@@ -1703,7 +1709,10 @@ function asShowKikanFromCalendar() {
 	csSetCalender('KikanFrom_Year', 'KikanFrom_Month', 'KikanFrom_Day', '期間From', null, null, '<%= xYear_First %>', '<%= xYear_Last %>', 10, 10);
 }
 function asShowKikanToCalendar() {
-	csSetCalender('KikanTo_Year', 'KikanTo_Month', 'KikanTo_Day', '期間To', null, null, '<%= xYear_First %>', '<%= xYear_Last %>', 10, 10);
+	//範囲指定時のみ表示可
+	if (frmMeisai.rdoKikanKbn[1].checked) {
+		csSetCalender('KikanTo_Year', 'KikanTo_Month', 'KikanTo_Day', '期間To', null, null, '<%= xYear_First %>', '<%= xYear_Last %>', 10, 10);
+	}
 }
 //-->
 </script>
@@ -1720,6 +1729,7 @@ Call csFuncChkLength
 Call csFuncChkSQL
 Call csFuncToHankaku
 Call csFuncNumcompare
+Call csFuncDatecompare
 Call csFuncChkSyokuzaiCd
 %>
 
@@ -2057,6 +2067,7 @@ function asjSubWinOpen()
 	url = url + '&rdoShohinExist='    + rdoShohinExist;
 	url = url + '&chkAddNotHandling=' + chkAddNotHandling;
 	//クエリ引数(仕入実績)
+	url = url + '&hidKikanKbn='        + (frmMeisai.rdoKikanKbn[0].checked ? "<%=P_CON_SEARCH_KUBUN_ATAI%>" : "<%=P_CON_SEARCH_KUBUN_HANI%>");
 	url = url + '&hidKikanFrom_Year='  + frmMeisai.KikanFrom_Year.value;
 	url = url + '&hidKikanFrom_Month=' + frmMeisai.KikanFrom_Month.value;
 	url = url + '&hidKikanFrom_Day='   + frmMeisai.KikanFrom_Day.value;
@@ -2070,9 +2081,21 @@ function asjSubWinOpen()
 	//クエリ引数(FDB商品情報)
 	url = url + '&chkOnlySelfRegist=' + chkOnlySelfRegist;
 	url = url + '&txtShohinName='     + frmMeisai.txtShohinName.value;
-	url = url + '&rdoShohinName='     + frmMeisai.rdoShohinName.value;
+	if (frmMeisai.rdoShohinName[0].checked) {
+		url = url + '&rdoShohinName='     + '<%= P_CON_SEARCH_KUBUN_AND%>';
+	} else if (frmMeisai.rdoShohinName[1].checked) {
+		url = url + '&rdoShohinName='     + '<%= P_CON_SEARCH_KUBUN_OR%>';
+	} else {
+		url = url + '&rdoShohinName='     + '<%= P_CON_SEARCH_KUBUN_NONE%>';
+	}
 	url = url + '&txtKikaku='         + frmMeisai.txtKikaku.value;
-	url = url + '&rdoKikaku='         + frmMeisai.rdoKikaku.value;
+	if (frmMeisai.rdoKikaku[0].checked) {
+		url = url + '&rdoKikaku='         + '<%= P_CON_SEARCH_KUBUN_AND%>';
+	} else if (frmMeisai.rdoKikaku[1].checked) {
+		url = url + '&rdoKikaku='         + '<%= P_CON_SEARCH_KUBUN_OR%>';
+	} else {
+		url = url + '&rdoKikaku='         + '<%= P_CON_SEARCH_KUBUN_NONE%>';
+	}
 	url = url + '&hidMakerName='      + frmMeisai.hidMakerName.value;
 	url = url + '&hidJICFS='          + frmMeisai.hidJICFS.value;
 	url = url + '&hidJICFSName='      + frmMeisai.hidJICFSName.value;
@@ -2099,9 +2122,21 @@ function asjSubWinOpen()
 	}
 	url = url + '&txtGensanCu='          + frmMeisai.txtGensanCu.value;
 	url = url + '&txtGenzairyo='         + frmMeisai.txtGenzairyo.value;
-	url = url + '&rdoGenzairyo='         + frmMeisai.rdoGenzairyo.value;
+	if (frmMeisai.rdoGenzairyo[0].checked) {
+		url = url + '&rdoGenzairyo='         + '<%= P_CON_SEARCH_KUBUN_AND%>';
+	} else if (frmMeisai.rdoGenzairyo[1].checked) {
+		url = url + '&rdoGenzairyo='         + '<%= P_CON_SEARCH_KUBUN_OR%>';
+	} else {
+		url = url + '&rdoGenzairyo='         + '<%= P_CON_SEARCH_KUBUN_NONE%>';
+	}
 	url = url + '&txtGenzairyoGensanCu=' + frmMeisai.txtGenzairyoGensanCu.value;
-	url = url + '&rdoGenzairyoGensanCu=' + frmMeisai.rdoGenzairyoGensanCu.value;
+	if (frmMeisai.rdoGenzairyoGensanCu[0].checked) {
+		url = url + '&rdoGenzairyoGensanCu=' + '<%= P_CON_SEARCH_KUBUN_AND%>';
+	} else if (frmMeisai.rdoGenzairyoGensanCu[1].checked) {
+		url = url + '&rdoGenzairyoGensanCu=' + '<%= P_CON_SEARCH_KUBUN_OR%>';
+	} else {
+		url = url + '&rdoGenzairyoGensanCu=' + '<%= P_CON_SEARCH_KUBUN_NONE%>';
+	}
 	url = url + '&selShgenryo='          + frmMeisai.selShgenryo.value;
 	url = url + '&txtLastUpdateYear='    + frmMeisai.txtLastUpdateYear.value;
 	url = url + '&selLastUpdateMonth='   + frmMeisai.selLastUpdateMonth.value;
@@ -2256,6 +2291,7 @@ function asMakeArrayJICFSName()
 // 仕入実績の条件を整形
 function asMakeShiireJissekiJyoken()
 {
+	frmMeisai.hidKikanKbn.value        = (frmMeisai.rdoKikanKbn[0].checked ? "<%=P_CON_SEARCH_KUBUN_ATAI%>" : "<%=P_CON_SEARCH_KUBUN_HANI%>");
 	frmMeisai.hidKikanFrom_Year.value  = frmMeisai.KikanFrom_Year.value;
 	frmMeisai.hidKikanFrom_Month.value = frmMeisai.KikanFrom_Month.value;
 	frmMeisai.hidKikanFrom_Day.value   = frmMeisai.KikanFrom_Day.value;
@@ -2356,11 +2392,14 @@ function afjNyuryokuChk(){
 			return false;
 		}
 	}
-	if (frmMeisai.KikanTo_Year.value != '9999' || frmMeisai.KikanTo_Month.value != '99' || frmMeisai.KikanTo_Day.value != '99') {
+	if ((frmMeisai.KikanTo_Year.value != '9999' || frmMeisai.KikanTo_Month.value != '99' || frmMeisai.KikanTo_Day.value != '99') && (frmMeisai.rdoKikanKbn[1].checked)) {
 		if (csFuncChkDate(frmMeisai.KikanTo_Year, frmMeisai.KikanTo_Month, frmMeisai.KikanTo_Day) == false) {
 			alert("期間終了日の設定が誤っています");
 			return false;
 		}
+	}
+	if ((frmMeisai.rdoKikanKbn[1].checked) && (frmMeisai.KikanFrom_Year.value != '9999') && (frmMeisai.KikanTo_Year.value != '9999')) {
+		if(csFuncDatecompare(frmMeisai.KikanFrom_Year, frmMeisai.KikanFrom_Month, frmMeisai.KikanFrom_Day, frmMeisai.KikanTo_Year, frmMeisai.KikanTo_Month, frmMeisai.KikanTo_Day)==false){return false};
 	}
 	<%If CStr(Session("WK_ComType")) = "3" Then%>
 	if ($("#selChiku").val() == null) { 
@@ -2686,6 +2725,18 @@ function lblSansyouClick(lblbtn){
 <% End If%>
 }
 
+function rdoKikanKbnClick(rdobtn){
+	if(rdobtn.value == "<%= P_CON_SEARCH_KUBUN_ATAI %>"){
+		frmMeisai.KikanTo_Year.disabled  = true;
+		frmMeisai.KikanTo_Month.disabled = true;
+		frmMeisai.KikanTo_Day.disabled   = true;
+	} else {
+		frmMeisai.KikanTo_Year.disabled  = false;
+		frmMeisai.KikanTo_Month.disabled = false;
+		frmMeisai.KikanTo_Day.disabled   = false;
+	}
+}
+
 function rdoMakerPrivateCDclick(rdobtn){
 	if(rdobtn.value == "<%= P_CON_SEARCH_KUBUN_ATAI %>"){
 		frmMeisai.txtMakerPrivateCDTo.disabled = true;
@@ -2800,6 +2851,7 @@ Sub asErr_HTML()
 	<input type="hidden" name="txtKFoodCDTo"		 value="<%=request("txtKFoodCDTo")%>">
 	<input type="hidden" name="txtKFoodName"         value="<%=request("txtKFoodName")%>">
 	<input type="hidden" name="rdoShohinExist"       value="<%=request("rdoShohinExist")%>">
+	<input type="hidden" name="hidKikanKbn"          value="<%=request("hidKikanKbn")%>">
 	<input type="hidden" name="hidKikanFrom_Year"    value="<%=request("hidKikanFrom_Year")%>">
 	<input type="hidden" name="hidKikanFrom_Month"   value="<%=request("hidKikanFrom_Month")%>">
 	<input type="hidden" name="hidKikanFrom_Day"     value="<%=request("hidKikanFrom_Day")%>">
