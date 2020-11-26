@@ -1,14 +1,14 @@
 <%
 '************************************************************************
-'*  ファイル名　  : javascript.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: Javascript
-'*  備考　　　　　:
-'*  更新履歴	  : 2009/11/4 Ver 001 新規作成  by Seike
-'*				  : 2010/07/12 Rev 10.7.12 食材情報を追加
-'*				  :						   全角→半角チェックの修正
-'*				  :						   PB/NB分類・非公開/公開項目追加　by 神田
-'*				  : 2014/07/02 Rev 14.7.02 食の安心２次対応　by 樋野
+'*  ファイル名    : javascript.asp
+'*  機能概要      : Javascript
+'*  備考          :
+'*  更新履歴      : 2009/11/4 Ver 001 新規作成  by Seike
+'*                : 2010/07/12 Rev 10.7.12 食材情報を追加
+'*                :						   全角→半角チェックの修正
+'*                :						   PB/NB分類・非公開/公開項目追加　by 神田
+'*                : 2014/07/02 Rev 14.7.02 食の安心２次対応　by 樋野
+'*                : Rev 20.11.13 No.165 食の安心情報サービスへのアレルゲン一覧表の機能追加（s-1037） by 鈴木
 '************************************************************************
 %>
 
@@ -611,9 +611,9 @@ var option
 	xPrm ="hidCreateData=" + xCreateData + "&hidShoriTblflg=" + xShoriTblflg + "&hidPatternID=" + xPatternID + "&hidFoodCnt=" + xFoodCnt
 	url = 'update_pattern.asp?' + xPrm
 	if (xComType == 3){	
-		option = 'top=0,left=0,width=610,height=610,'
+		option = 'top=0,left=0,width=610,height=670,'
 	}else{	
-		option = 'top=0,left=0,width=610,height=440,'
+		option = 'top=0,left=0,width=610,height=500,'
 	}
 	option = option + 'status=yes, toolbar=no, location=no, menubar=no, scrollbars=yes, resizable=yes'
 	apPatSubWin = window.open(url,'PatWin',option)
@@ -730,24 +730,18 @@ function afNyoryokuchk(pFoodCnt)
 	}else{	
 		<%call csIsBlank("document.frmPatternTouroku.txtShokuzaifilename","食材情報ファイル名")%>
 	}
-	
 	<%call csChkLength("document.frmPatternTouroku.txtShokuzaifilename",46)%>
-	//▼業者選択▼
-//	var apFlg = 0;
-//	var apIdx = 0;
-//    while (apIdx <= pCnt - 1) {
-//        if (document.frmPatternTouroku.elements["chkSentaku" + apIdx].checked == true) {
-//            apFlg = 1;
-//        }
-//       apIdx++;
-//    }
-//    if (pCType == 3{
-//        if (apFlg == 0){
-//            alert("業者を選択して下さい。");
-//            return false;
-//        }
-//    }
-    
+	
+	//▼アレルギー情報出力パターン▼
+	asjDelSpace(document.frmPatternTouroku.txtAllerPatterWord_Include);
+	asjDelSpace(document.frmPatternTouroku.txtAllerPatterWord_NotInclude);
+	asjDelSpace(document.frmPatternTouroku.txtAllerPatterWord_NotEntered);
+	asjDelSpace(document.frmPatternTouroku.txtAllerPatterWord_RegistLater);
+	<%call csChkLength("document.frmPatternTouroku.txtAllerPatterWord_Include",10)%>
+	<%call csChkLength("document.frmPatternTouroku.txtAllerPatterWord_NotInclude",10)%>
+	<%call csChkLength("document.frmPatternTouroku.txtAllerPatterWord_NotEntered",10)%>
+	<%call csChkLength("document.frmPatternTouroku.txtAllerPatterWord_RegistLater",10)%>
+	
 	return true;
 }
 //■ファイル名の全角→半角チェック■

@@ -17,6 +17,7 @@
 '*  更新履歴	: Rev 12.3.21 DL可能最大商品数の設定に対応 by 鈴木 
 '*              : Rev 14.7.10 食の安心２次対応 by 土井
 '*              : Rev 19.1.25 No.18_058 食の安心の改善要件(s-902)ｱﾚﾙｹﾞﾝ情報に*:後日登録を追加 by 酒匂
+'*              : Rev 20.11.16 No.165 食の安心情報サービスへのアレルゲン一覧表の機能追加（s-1037） by 鈴木
 '************************************************************************
 %>
 <html>
@@ -297,15 +298,15 @@ End Function
 Function afInsertSearchInfo()
 '************************************************************************
 '*  関数名　　: afInsertSearchInfo() 
-'*  版数　　　: 002
 '*  機能概要　: 検索情報をワークに登録する
 '*  引数　　　: 無し
-'*  戻り値　　: 無し
+'*  戻り値　　: True:処理成功、False:処理失敗
 '*  備考　　　:
 '*  更新履歴　: 2009/11/09 Ver 001 新規作成  by 鈴木
 '*　　　　　  : 2010/09/09 Ver 002 原材料条件追加、商品関連有無リンク生成 by樋野
 '*            : Rev 14.7.10  食の安心２次対応 by 土井
 '*            : Rev 19.1.25 No.18_058 食の安心の改善要件(s-902)ｱﾚﾙｹﾞﾝ情報に*:後日登録を追加 by 酒匂
+'*            : Rev 20.11.16 No.165 食の安心情報サービスへのアレルゲン一覧表の機能追加（s-1037） by 鈴木
 '************************************************************************
 	Dim xSql
 	Dim xIdx
@@ -321,7 +322,7 @@ On Error Resume Next
 	'----------------------------------------------
 	'　準備① 登録先ワークのデータを削除
 	'----------------------------------------------
-	For xIdx = 0 To 5
+	For xIdx = 0 To 9
 		xSql = ""
 		xSql = xSql & "DELETE "
 		Select Case xIdx
@@ -337,6 +338,14 @@ On Error Resume Next
 				xSql = xSql & "  FROM WM_FDB商品情報条件設定_項目設定_DL用"
 			Case 5
 				xSql = xSql & "  FROM WM_商品情報出力処理対象"
+			Case 6
+				xSql = xSql & "  FROM WM_FDB商品情報出力条件_地区"
+			Case 7
+				xSql = xSql & "  FROM WM_FDB商品情報出力条件_業態"
+			Case 8
+				xSql = xSql & "  FROM WM_FDB商品情報出力条件_店舗"
+			Case 9
+				xSql = xSql & "  FROM WM_FDB商品情報出力条件_部門"
 		End Select
 		xSql = xSql & " WHERE SESSIONID ='" & Session.SessionID & "'"
 		xSql = xSql & "   AND 作成日時  ='" & apstrNewSysDate & "'"
@@ -490,13 +499,14 @@ On Error Resume Next
 	xSql = xSql & "     , 必須項目_一部"
 	xSql = xSql & "     , 必須項目_取引先"
 	xSql = xSql & "     , 店舗区分"
-	'Rev 14.7.10 add start
 	xSql = xSql & "     , 参照対象"
 	xSql = xSql & "     , 取扱食材基準日"
 	xSql = xSql & "     , 商品情報登録元_企業"
 	xSql = xSql & "     , 商品情報登録元_仕入先"
 	xSql = xSql & "     , 商品情報登録元_ﾒｰｶｰ"
-	'Rev 14.7.10 add end
+	xSql = xSql & "     , 仕入実績期間区分"
+	xSql = xSql & "     , 仕入実績期間From"
+	xSql = xSql & "     , 仕入実績期間To"
 	xSql = xSql & ") VALUES ("
 	xSql = xSql & "       '" & Session.SessionID & "'"
 	xSql = xSql & "     , '" & apstrNewSysDate & "'"
@@ -653,7 +663,6 @@ On Error Resume Next
 	End If
 	'店舗区分
 	xSql = xSql & "     , " & Session("wk_ComType")
-	'Rev 14.7.10 add start
 	'参照対象(0：商品情報、1：食材）
 	If Trim(CStr(Request("rdoSansyou"))) = "" Then
 		xSql = xSql & "     , 0"
@@ -663,74 +672,83 @@ On Error Resume Next
 	'取扱食材基準日
 	'商品登録元（店舗区分に応じて処理分岐）
 	Select Case CStr(Session("wk_ComType"))
-	Case CON_HONBU, CON_TENPO
-		If IsDate(Trim(CStr(Request("K_KijunDay_Year"))) & "/" & Trim(CStr(Request("K_KijunDay_Month"))) & "/" & Trim(CStr(Request("K_KijunDay_Day")))) Then
-			xSql = xSql & "     , '" & Trim(CStr(Request("K_KijunDay_Year"))) & "/" _
-								& Right("0" & Trim(CStr(Request("K_KijunDay_Month"))), 2) & "/" _
-								& Right("0" & Trim(CStr(Request("K_KijunDay_Day"))), 2) _
-								& "'"
-		Else
-			xSql = xSql & "     , ''"
-		End If
-	Case Else
-		If IsDate(Trim(CStr(Request("G_Kijyun_Year"))) & "/" & Trim(CStr(Request("G_Kijyun_Month"))) & "/" & Trim(CStr(Request("G_Kijyun_Day")))) Then
-			xSql = xSql & "     , '" & Trim(CStr(Request("G_Kijyun_Year"))) & "/" _
-								& Right("0" & Trim(CStr(Request("G_Kijyun_Month"))), 2) & "/" _
-								& Right("0" & Trim(CStr(Request("G_Kijyun_Day"))), 2) _
-								& "'"
-		Else
-			xSql = xSql & "     , ''"
-		End If
+		Case CON_HONBU, CON_TENPO
+			If IsDate(Trim(CStr(Request("K_KijunDay_Year"))) & "/" & Trim(CStr(Request("K_KijunDay_Month"))) & "/" & Trim(CStr(Request("K_KijunDay_Day")))) Then
+				xSql = xSql & "     , '" & Trim(CStr(Request("K_KijunDay_Year"))) & "/" _
+									& Right("0" & Trim(CStr(Request("K_KijunDay_Month"))), 2) & "/" _
+									& Right("0" & Trim(CStr(Request("K_KijunDay_Day"))), 2) _
+									& "'"
+			Else
+				xSql = xSql & "     , ''"
+			End If
+		Case Else
+			If IsDate(Trim(CStr(Request("G_Kijyun_Year"))) & "/" & Trim(CStr(Request("G_Kijyun_Month"))) & "/" & Trim(CStr(Request("G_Kijyun_Day")))) Then
+				xSql = xSql & "     , '" & Trim(CStr(Request("G_Kijyun_Year"))) & "/" _
+									& Right("0" & Trim(CStr(Request("G_Kijyun_Month"))), 2) & "/" _
+									& Right("0" & Trim(CStr(Request("G_Kijyun_Day"))), 2) _
+									& "'"
+			Else
+				xSql = xSql & "     , ''"
+			End If
 	End Select
 	
 	'商品登録元（店舗区分に応じて処理分岐）
 	Select Case CStr(Session("wk_ComType"))
-	Case CON_HONBU, CON_TENPO
-	    If Trim(CStr(Request("chkOnlySelfRegist1"))) <> "on" AND Trim(CStr(Request("chkOnlySelfRegist2"))) <> "on" AND Trim(CStr(Request("chkOnlySelfRegist3"))) <> "on" THEN
-		xSql = xSql & "     , 1"
-		xSql = xSql & "     , 1"
-		xSql = xSql & "     , 1"
-	    Else
-		If Trim(CStr(Request("chkOnlySelfRegist1"))) = "on" Then
-		    xSql = xSql & "     , 1"
-		Else
-		    xSql = xSql & "     , 0"
-		End If
-		If Trim(CStr(Request("chkOnlySelfRegist2"))) = "on" Then
-		    xSql = xSql & "     , 1"
-		Else
-		    xSql = xSql & "     , 0"
-		End If
-		If Trim(CStr(Request("chkOnlySelfRegist3"))) = "on" Then
-		    xSql = xSql & "     , 1"
-		Else
-		    xSql = xSql & "     , 0"
-		End If
-	    End If
-	Case CON_SIIRE
-		xSql = xSql & "     , 0"
-	    If Trim(CStr(Request("chkOnlySelfRegist1"))) <> "on" AND Trim(CStr(Request("chkOnlySelfRegist3"))) <> "on" THEN
-		xSql = xSql & "     , 1"
-		xSql = xSql & "     , 1"
-	    Else
-		If Trim(CStr(Request("chkOnlySelfRegist1"))) = "on" Then
-		    xSql = xSql & "     , 1"
-		Else
-		    xSql = xSql & "     , 0"
-		End If
-		If Trim(CStr(Request("chkOnlySelfRegist3"))) = "on" Then
-		    xSql = xSql & "     , 1"
-		Else
-		    xSql = xSql & "     , 0"
-		End If
-	    End If
-	Case CON_MAKERKBN
-		xSql = xSql & "     , 0"
-		xSql = xSql & "     , 0"
-		xSql = xSql & "     , 1"
-	Case Else
+		Case CON_HONBU, CON_TENPO
+		    If Trim(CStr(Request("chkOnlySelfRegist1"))) <> "on" AND Trim(CStr(Request("chkOnlySelfRegist2"))) <> "on" AND Trim(CStr(Request("chkOnlySelfRegist3"))) <> "on" THEN
+			xSql = xSql & "     , 1"
+			xSql = xSql & "     , 1"
+			xSql = xSql & "     , 1"
+		    Else
+			If Trim(CStr(Request("chkOnlySelfRegist1"))) = "on" Then
+			    xSql = xSql & "     , 1"
+			Else
+			    xSql = xSql & "     , 0"
+			End If
+			If Trim(CStr(Request("chkOnlySelfRegist2"))) = "on" Then
+			    xSql = xSql & "     , 1"
+			Else
+			    xSql = xSql & "     , 0"
+			End If
+			If Trim(CStr(Request("chkOnlySelfRegist3"))) = "on" Then
+			    xSql = xSql & "     , 1"
+			Else
+			    xSql = xSql & "     , 0"
+			End If
+		    End If
+		Case CON_SIIRE
+			xSql = xSql & "     , 0"
+		    If Trim(CStr(Request("chkOnlySelfRegist1"))) <> "on" AND Trim(CStr(Request("chkOnlySelfRegist3"))) <> "on" THEN
+			xSql = xSql & "     , 1"
+			xSql = xSql & "     , 1"
+		    Else
+			If Trim(CStr(Request("chkOnlySelfRegist1"))) = "on" Then
+			    xSql = xSql & "     , 1"
+			Else
+			    xSql = xSql & "     , 0"
+			End If
+			If Trim(CStr(Request("chkOnlySelfRegist3"))) = "on" Then
+			    xSql = xSql & "     , 1"
+			Else
+			    xSql = xSql & "     , 0"
+			End If
+		    End If
+		Case CON_MAKERKBN
+			xSql = xSql & "     , 0"
+			xSql = xSql & "     , 0"
+			xSql = xSql & "     , 1"
+		Case Else
 	End Select
-	'Rev 14.7.10 add end
+	If Trim(CStr(Request("hidKikanKbn"))) = "" Then
+		'仕入実績での絞り込み無し
+		xSql = xSql & "     , null"
+		xSql = xSql & "     , null"
+		xSql = xSql & "     , null"
+	Else
+		xSql = xSql & "     , " & Trim(CStr(Request("hidKikanKbn")))
+		xSql = xSql & "     , '" & Trim(CStr(Request("hidKikanFrom_Year"))) & "/" & Trim(CStr(Request("hidKikanFrom_Month"))) & "/" & Trim(CStr(Request("hidKikanFrom_Day"))) & "'"
+		xSql = xSql & "     , '" & Trim(CStr(Request("hidKikanTo_Year"))) & "/" & Trim(CStr(Request("hidKikanTo_Month"))) & "/" & Trim(CStr(Request("hidKikanTo_Day"))) & "'"
+	End If
 	xSql = xSql & ")"
 	'SQL実行	
 	objConn.EXECUTE xSql
@@ -894,6 +912,124 @@ On Error Resume Next
 			Next
 		End If
 	
+	End If
+	
+	'----------------------------------------------
+	'　処理⑦ WM_FDB商品情報出力条件_地区 へ登録
+	'----------------------------------------------
+	If Trim(CStr(Request("hidChiku"))) <> "" Then
+		'地区選択がある場合のみ実行
+		Dim xarrChiku
+		xarrChiku = Split(Trim(CStr(Request("hidChiku"))), ",")
+		For xIdx = 0 To UBound(xarrChiku)
+			xSql = ""
+			xSql = xSql & "INSERT INTO WM_FDB商品情報出力条件_地区 ("
+			xSql = xSql & "       作成日時"
+			xSql = xSql & "     , SESSIONID"
+			xSql = xSql & "     , 地区CD"
+			xSql = xSql & ") VALUES ("
+			xSql = xSql & "       '" & apstrNewSysDate & "'"
+			xSql = xSql & "     , '" & Session.SessionID & "'"
+			xSql = xSql & "     , '" & xarrChiku(xIdx) & "'"
+			xSql = xSql & ")"
+			'SQL実行
+			objConn.EXECUTE xSql
+			If err <> 0 Then
+				'エラー
+			    apintErrCd = 99
+				Call csOutputLogTxt(err.number, "afInsertSearchInfo(popDownload.asp):" & err.Description & "【SQL】" & xSql, "Error","fmf050")
+				Exit Function
+			End If
+		Next
+	End If
+	
+	'----------------------------------------------
+	'　処理⑧ WM_FDB商品情報出力条件_業態 へ登録
+	'----------------------------------------------
+	If Trim(CStr(Request("hidGyotai"))) <> "" Then
+		'業態選択がある場合のみ実行
+		Dim xarrGyotai
+		xarrGyotai = Split(Trim(CStr(Request("hidGyotai"))), ",")
+		For xIdx = 0 To UBound(xarrGyotai)
+			xSql = ""
+			xSql = xSql & "INSERT INTO WM_FDB商品情報出力条件_業態 ("
+			xSql = xSql & "       作成日時"
+			xSql = xSql & "     , SESSIONID"
+			xSql = xSql & "     , 業態CD"
+			xSql = xSql & ") VALUES ("
+			xSql = xSql & "       '" & apstrNewSysDate & "'"
+			xSql = xSql & "     , '" & Session.SessionID & "'"
+			xSql = xSql & "     , '" & xarrGyotai(xIdx) & "'"
+			xSql = xSql & ")"
+			'SQL実行
+			objConn.EXECUTE xSql
+			If err <> 0 Then
+				'エラー
+			    apintErrCd = 99
+				Call csOutputLogTxt(err.number, "afInsertSearchInfo(popDownload.asp):" & err.Description & "【SQL】" & xSql, "Error","fmf050")
+				Exit Function
+			End If
+		Next
+	End If
+	
+	'----------------------------------------------
+	'　処理⑨ WM_FDB商品情報出力条件_店舗 へ登録
+	'----------------------------------------------
+	If Trim(CStr(Request("hidTenpo"))) <> "" Then
+		'店舗選択がある場合のみ実行
+		Dim xarrTenpo
+		xarrTenpo = Split(Trim(CStr(Request("hidTenpo"))), ",")
+		For xIdx = 0 To UBound(xarrTenpo)
+			xSql = ""
+			xSql = xSql & "INSERT INTO WM_FDB商品情報出力条件_店舗 ("
+			xSql = xSql & "       作成日時"
+			xSql = xSql & "     , SESSIONID"
+			xSql = xSql & "     , 店舗CD"
+			xSql = xSql & ") VALUES ("
+			xSql = xSql & "       '" & apstrNewSysDate & "'"
+			xSql = xSql & "     , '" & Session.SessionID & "'"
+			xSql = xSql & "     , '" & xarrTenpo(xIdx) & "'"
+			xSql = xSql & ")"
+			'SQL実行
+			objConn.EXECUTE xSql
+			If err <> 0 Then
+				'エラー
+			    apintErrCd = 99
+				Call csOutputLogTxt(err.number, "afInsertSearchInfo(popDownload.asp):" & err.Description & "【SQL】" & xSql, "Error","fmf050")
+				Exit Function
+			End If
+		Next
+	End If
+	
+	'----------------------------------------------
+	'　処理⑩ WM_FDB商品情報出力条件_部門 へ登録
+	'----------------------------------------------
+	If Trim(CStr(Request("hidBumon"))) <> "" Then
+		'部門選択がある場合のみ実行
+		Dim xarrBumon
+		xarrBumon = Split(Trim(CStr(Request("hidBumon"))), ",")
+		For xIdx = 0 To UBound(xarrBumon)
+			xSql = ""
+			xSql = xSql & "INSERT INTO WM_FDB商品情報出力条件_部門 ("
+			xSql = xSql & "       作成日時"
+			xSql = xSql & "     , SESSIONID"
+			xSql = xSql & "     , 部門CD"
+			xSql = xSql & "     , 部門名称"
+			xSql = xSql & ") VALUES ("
+			xSql = xSql & "       '" & apstrNewSysDate & "'"
+			xSql = xSql & "     , '" & Session.SessionID & "'"
+			xSql = xSql & "     ,  " & CInt(Left(xarrBumon(xIdx), 4))
+			xSql = xSql & "     , '" & Mid(xarrBumon(xIdx), 5) & "'"
+			xSql = xSql & ")"
+			'SQL実行
+			objConn.EXECUTE xSql
+			If err <> 0 Then
+				'エラー
+			    apintErrCd = 99
+				Call csOutputLogTxt(err.number, "afInsertSearchInfo(popDownload.asp):" & err.Description & "【SQL】" & xSql, "Error","fmf050")
+				Exit Function
+			End If
+		Next
 	End If
 	
 	'正常終了
@@ -1135,7 +1271,6 @@ Sub asCreate_HTML()
 	<input type="hidden" name="chkMustItemInputed"   value="<%= Trim(CStr(Request("chkMustItemInputed")))%>">
 	<input type="hidden" name="chkMustItemUnInputed" value="<%= Trim(CStr(Request("chkMustItemUnInputed")))%>">
 	<input type="hidden" name="chkMustItemAnother"   value="<%= Trim(CStr(Request("chkMustItemAnother")))%>">
-<%'2014/07/10 Add Start %>
 	<input type="hidden" name="rdoDlPattern"         value="<%= Trim(CStr(Request("rdoDlPattern")))%>">
 	<input type="hidden" name="rdoSansyou"         	 value="<%= Trim(CStr(Request("rdoSansyou")))%>">
 	<input type="hidden" name="K_KijunDay_Year"      value="<%= Trim(CStr(Request("K_KijunDay_Year")))%>">
@@ -1149,7 +1284,17 @@ Sub asCreate_HTML()
 	<input type="hidden" name="G_Kijyun_Day"         value="<%= Trim(CStr(Request("G_Kijyun_Day")))%>">
 	<input type="hidden" name="rdoMakerPrivateCD"    value="<%= Trim(CStr(Request("rdoMakerPrivateCD")))%>">
 	<input type="hidden" name="rdoCommonGoodsCD"     value="<%= Trim(CStr(Request("rdoCommonGoodsCD")))%>">
-<%'2014/07/10 Add End %>
+	<input type="hidden" name="hidKikanKbn"          value="<%= Trim(CStr(Request("hidKikanKbn")))%>">
+	<input type="hidden" name="hidKikanFrom_Year"    value="<%= Trim(CStr(Request("hidKikanFrom_Year")))%>">
+	<input type="hidden" name="hidKikanFrom_Month"   value="<%= Trim(CStr(Request("hidKikanFrom_Month")))%>">
+	<input type="hidden" name="hidKikanFrom_Day"     value="<%= Trim(CStr(Request("hidKikanFrom_Day")))%>">
+	<input type="hidden" name="hidKikanTo_Year"      value="<%= Trim(CStr(Request("hidKikanTo_Year")))%>">
+	<input type="hidden" name="hidKikanTo_Month"     value="<%= Trim(CStr(Request("hidKikanTo_Month")))%>">
+	<input type="hidden" name="hidKikanTo_Day"       value="<%= Trim(CStr(Request("hidKikanTo_Day")))%>">
+	<input type="hidden" name="hidChiku"             value="<%= Trim(CStr(Request("hidChiku")))%>">
+	<input type="hidden" name="hidGyotai"            value="<%= Trim(CStr(Request("hidGyotai")))%>">
+	<input type="hidden" name="hidTenpo"             value="<%= Trim(CStr(Request("hidTenpo")))%>">
+	<input type="hidden" name="hidBumon"             value="<%= Trim(CStr(Request("hidBumon")))%>">
 </form>
 </table>
 </body>
