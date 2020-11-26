@@ -567,7 +567,7 @@ Function afGetTenpoList()
 	Select Case cfMkArraySearchData(xSql, apintTenpoCnt, apstrTenpoTbl, False)
 		Case SQL_DATA_NONE
 			'店舗マスタ無し
-			apintErrCd = 81
+			apintErrCd = 80
 			Call csOutputLogTxt(err.number, "afGetTenpoList(meisai.asp):店舗マスタ無し【SQL】" & xSql, "Error","fmf050")
 			Exit Function
 		Case SQL_NG
@@ -600,11 +600,6 @@ Function afGetBumonList()
 	
 	'SQL実行
 	Select Case cfMkArraySearchData(xSql, apintBumonCnt, apstrBumonTbl, False)
-		Case SQL_DATA_NONE
-			'店舗マスタ無し
-			apintErrCd = 81
-			Call csOutputLogTxt(err.number, "afGetBumonList(meisai.asp):店舗マスタ無し【SQL】" & xSql, "Error","fmf050")
-			Exit Function
 		Case SQL_NG
 			'エラー
 			apintErrCd = 99
@@ -1149,7 +1144,7 @@ Sub asCreate_HTML()
 		<%End If%>
 		<%'-----店舗、部門-----%>
 		<tr>
-			<%If CStr(Session("WK_ComType")) = "3" Then%>
+			<%If Trim(CStr(Session("WK_ComType"))) = "3" Then%>
 			<td nowrap width="<%= xintHeaderWidth%>%" height="100%" align="left" class="tdHead">
 				<table style="width:100%; height:100%; vertical-align:middle;" border="0" cellspacing="0" cellpadding="0">
 					<tr style="height:100%;vertical-align:middle;">
@@ -2335,6 +2330,9 @@ function asMakeShiireJissekiJyoken()
 		arrTenpo.push($(this).val())
 	});
 	frmMeisai.hidTenpo.value = arrTenpo;
+	<%ElseIf Trim(CStr(Session("WK_ComType"))) = "4" Then%>
+	//店舗ログオン時は自店舗分のみ抽出
+	frmMeisai.hidTenpo.value = <%Trim(CStr(Session("WK_BrcCd")))%>;
 	<%End If%>
 	
 	// 部門セレクトの選択内容を配列に格納
