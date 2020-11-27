@@ -2283,10 +2283,10 @@ Function afGetSearchSql_ShiireJisseki(vKikanKbn, vKikanFrom, vKikanTo, vChiku, v
 	If (vKikanKbn = P_CON_SEARCH_KUBUN_ATAI) Then
 		xSql = xSql & "         AND S_d“ü“`•[HF.¸Zd“ü“ú = '" & vKikanFrom & "'"
 	Else
-		If vKikanFrom <> "" Then
+		If vKikanFrom <> "9999/99/99" Then
 			xSql = xSql & "         AND S_d“ü“`•[HF.¸Zd“ü“ú >= '" & vKikanFrom & "'"
 		End If
-		If vKikanTo <> "" Then
+		If vKikanTo <> "9999/99/99" Then
 			xSql = xSql & "         AND S_d“ü“`•[HF.¸Zd“ü“ú <= '" & vKikanTo & "'"
 		End If
 	End If
@@ -2302,6 +2302,7 @@ Function afGetSearchSql_ShiireJisseki(vKikanKbn, vKikanFrom, vKikanTo, vChiku, v
 	If vBumon <> "" Then
 		xSql = xSql & "         AND Right(('0000' + Convert(Varchar, M_•”–å.•”–åCD)), 4) + M_•”–å.•”–å–¼Ì IN ('" & Replace(vBumon, ",", "','") & "')"
 	End If
+	xSql = xSql & "         AND S_d“ü“`•[MF.d“ü”—Ê <> 0"
 	xSql = xSql & "         AND S_d“ü“`•[MF.Šé‹ÆHŞCD = M_Šé‹ÆHŞ.Šé‹ÆHŞCD"
 	xSql = xSql & "     ) "
 	
