@@ -31,6 +31,9 @@ Function afGetBumonSelectSql(vKigyoCd, vCodeFrom, vCodeTo, vName, vKitenDay)
 	xSql = xSql & "    ON M_•”–å.Šé‹ÆCD = MT_“X•Ü‘I‘ð•\Ž¦.•\Ž¦Šé‹ÆCD"
 	xSql = xSql & "   AND M_•”–å.“X•ÜCD = MT_“X•Ü‘I‘ð•\Ž¦.•\Ž¦“X•ÜCD"
 	xSql = xSql & " WHERE MT_“X•Ü‘I‘ð•\Ž¦.Û¸ÞµÝŠé‹ÆCD = " & vKigyoCd
+	If Trim(CStr(Session("WK_ComType"))) = "4" Then
+		xSql = xSql & "   AND MT_“X•Ü‘I‘ð•\Ž¦.•\Ž¦“X•ÜCD = " & Trim(CStr(Session("WK_BrcCd")))
+	End If
 	If vKitenDay <> "" Then
 		xSql = xSql & "   AND MT_“X•Ü‘I‘ð•\Ž¦.•\Ž¦Ø‘Ö“ú >= '" & vKitenDay & "'"
 	End If
