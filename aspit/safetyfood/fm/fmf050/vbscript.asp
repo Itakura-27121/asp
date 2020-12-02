@@ -2256,10 +2256,6 @@ Function afGetSearchSql_ShiireJisseki(vKikanKbn, vKikanFrom, vKikanTo, vChiku, v
 	If (vKikanKbn = P_CON_SEARCH_KUBUN_HANI) And (vKikanFrom = "9999/99/99") And (vKikanTo = "9999/99/99") Then
 		Exit Function
 	End If
-	'セレクトボックスの指定がない場合は絞込みしない
-	If (vChiku & vGyotai & vTenpo & vBumon) = "" Then
-		Exit Function
-	End If
 	
 	'SQL文を生成
 	xSql = ""
