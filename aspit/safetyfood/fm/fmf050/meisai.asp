@@ -2332,7 +2332,7 @@ function asMakeShiireJissekiJyoken()
 	frmMeisai.hidTenpo.value = arrTenpo;
 	<%ElseIf Trim(CStr(Session("WK_ComType"))) = "4" Then%>
 	//店舗ログオン時は自店舗分のみ抽出
-	frmMeisai.hidTenpo.value = <%Trim(CStr(Session("WK_BrcCd")))%>;
+	frmMeisai.hidTenpo.value = <%= Trim(CStr(Session("WK_BrcCd")))%>;
 	<%End If%>
 	
 	// 部門セレクトの選択内容を配列に格納
