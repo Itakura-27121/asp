@@ -2228,7 +2228,7 @@ End Function
 Function afGetSearchSql_ShiireJisseki(vKikanKbn, vKikanFrom, vKikanTo, vChiku, vGyotai, vTenpo, vBumon)
 '************************************************************************
 '*  関数名    : afGetSearchSql_ShiireJisseki() 
-'*  機能概要  : 企業食材名称の検索条件SQLを取得する
+'*  機能概要  : 仕入実績の検索条件SQLを取得する
 '*  引数      : vKikanKbn  : 
 '*            : vKikanFrom : 
 '*            : vKikanTo   : 
@@ -2275,7 +2275,8 @@ Function afGetSearchSql_ShiireJisseki(vKikanKbn, vKikanFrom, vKikanTo, vChiku, v
 	xSql = xSql & "          ON M_部門.企業CD = S_仕入伝票HF.企業CD"
 	xSql = xSql & "         AND M_部門.店舗CD = S_仕入伝票HF.店舗CD"
 	xSql = xSql & "         AND M_部門.部門CD = S_仕入伝票HF.部門CD"
-	xSql = xSql & "       WHERE S_仕入伝票HF.企業CD = M_企業食材.企業CD"
+	xSql = xSql & "       WHERE S_仕入伝票HF.企業CD = M_業者企業食材.企業CD"
+	xSql = xSql & "         AND S_仕入伝票HF.仕入先CD = M_業者企業食材.業者CD"
 	If (vKikanKbn = P_CON_SEARCH_KUBUN_ATAI) Then
 		xSql = xSql & "         AND S_仕入伝票HF.精算仕入日 = '" & vKikanFrom & "'"
 	Else
@@ -2298,8 +2299,8 @@ Function afGetSearchSql_ShiireJisseki(vKikanKbn, vKikanFrom, vKikanTo, vChiku, v
 	If vBumon <> "" Then
 		xSql = xSql & "         AND Right(('0000' + Convert(Varchar, M_部門.部門CD)), 4) + M_部門.部門名称 IN ('" & Replace(vBumon, ",", "','") & "')"
 	End If
+	xSql = xSql & "         AND S_仕入伝票MF.業者食材CD = M_業者企業食材.業者食材CD"
 	xSql = xSql & "         AND S_仕入伝票MF.仕入数量 <> 0"
-	xSql = xSql & "         AND S_仕入伝票MF.企業食材CD = M_企業食材.企業食材CD"
 	xSql = xSql & "     ) "
 	
 	'SQL文を返却
