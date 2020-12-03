@@ -1701,12 +1701,12 @@ function asShowCalendar() {
 	<%End If%>
 }
 function asShowKikanFromCalendar() {
-	csSetCalender('KikanFrom_Year', 'KikanFrom_Month', 'KikanFrom_Day', 'ŠúŠÔFrom', null, null, '<%= xYear_First %>', '<%= xYear_Last %>', 10, 10);
+	csSetCalender('KikanFrom_Year', 'KikanFrom_Month', 'KikanFrom_Day', 'ŠúŠÔFrom', null, null, '<%= xYear_First %>', '<%= cfZeroFmt(apstrYear,4) %>', 10, 10);
 }
 function asShowKikanToCalendar() {
 	//”ÍˆÍŽw’èŽž‚Ì‚Ý•\Ž¦‰Â
 	if (frmMeisai.rdoKikanKbn[1].checked) {
-		csSetCalender('KikanTo_Year', 'KikanTo_Month', 'KikanTo_Day', 'ŠúŠÔTo', null, null, '<%= xYear_First %>', '<%= xYear_Last %>', 10, 10);
+		csSetCalender('KikanTo_Year', 'KikanTo_Month', 'KikanTo_Day', 'ŠúŠÔTo', null, null, '<%= xYear_First %>', '<%=  cfZeroFmt(apstrYear,4) %>', 10, 10);
 	}
 }
 //-->
