@@ -45,7 +45,7 @@ Function afGetBumonSelectSql(vKigyoCd, vCodeFrom, vCodeTo, vName, vKitenDay)
 	End If
 	If vName <> "" Then
 		xSql = xSql & "   AND (   M_•”–å.•”–å–¼Ì LIKE '%" & vName & "%'"
-		xSql = xSql & "        OR M_“X•Ü.•”–å¶Å–¼Ì LIKE '%" & vName & "%'"
+		xSql = xSql & "        OR M_•”–å.•”–å¶Å–¼Ì LIKE '%" & vName & "%'"
 		xSql = xSql & "        )"
 	End If
 	If vKitenDay <> "" Then
