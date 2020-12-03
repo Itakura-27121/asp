@@ -2275,7 +2275,7 @@ Function afGetSearchSql_ShiireJisseki(vKikanKbn, vKikanFrom, vKikanTo, vChiku, v
 	xSql = xSql & "          ON M_•”–å.Šé‹ÆCD = S_d“ü“`•[HF.Šé‹ÆCD"
 	xSql = xSql & "         AND M_•”–å.“X•ÜCD = S_d“ü“`•[HF.“X•ÜCD"
 	xSql = xSql & "         AND M_•”–å.•”–åCD = S_d“ü“`•[HF.•”–åCD"
-	xSql = xSql & "       WHERE S_d“ü“`•[HF.Šé‹ÆCD = M_Šé‹ÆHŞ.Šé‹ÆCD"
+	xSql = xSql & "       WHERE S_d“ü“`•[HF.Šé‹ÆCD = M_‹ÆÒŠé‹ÆHŞ.Šé‹ÆCD"
 	xSql = xSql & "         AND S_d“ü“`•[HF.d“üæCD = M_‹ÆÒŠé‹ÆHŞ.‹ÆÒCD"
 	If (vKikanKbn = P_CON_SEARCH_KUBUN_ATAI) Then
 		xSql = xSql & "         AND S_d“ü“`•[HF.¸Zd“ü“ú = '" & vKikanFrom & "'"
