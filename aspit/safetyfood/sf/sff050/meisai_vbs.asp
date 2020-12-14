@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 
 '*  備考        : 更新履歴コメント部追記（Rev 20.7.31）
 '*  更新履歴    : Rev 20.7.31  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
+'*              : Rev 20.12.14 No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064）PB区分名称変更暫定対応 by 鈴木
 '************************************************************************
 	'■変数宣言
 	'明細件数
@@ -199,8 +200,8 @@ Function afInitialize_Meisai()
 			xSql = xSql & "        END AS 終売フラグ"
 			Call xParameterList.AddVarchar(Replace(Trim(CStr(Request("hidKijyunDate"))), "/", ""), 8)	'メーカー終売日:Varchar(8)
 			xSql = xSql & "     , CASE WHEN [UM_K商品マスタ基本属性部].[JIコード] IS NULL"
-			xSql = xSql & "       THEN (CASE [M_DFS商品情報_基本].[PB／NB分類コード] WHEN 2 THEN '国分オリジナル商品' WHEN 3 THEN '留型' WHEN 4 THEN '手印' WHEN 9 THEN 'PB（企業PB）' ELSE '' END)"
-			xSql = xSql & "       ELSE (CASE [UM_K商品マスタ基本属性部].[ＰＢサイン] WHEN 2 THEN '国分オリジナル商品' WHEN 3 THEN '留型' WHEN 4 THEN '手印' WHEN 9 THEN 'PB（企業PB）' ELSE '' END)"
+			xSql = xSql & "       THEN (CASE [M_DFS商品情報_基本].[PB／NB分類コード] WHEN 2 THEN '国分オリジナル商品' WHEN 3 THEN '留型' WHEN 4 THEN '手印' WHEN 8 THEN '物流受託用' WHEN 9 THEN 'PB（企業PB）' ELSE '' END)"
+			xSql = xSql & "       ELSE (CASE [UM_K商品マスタ基本属性部].[ＰＢサイン] WHEN 2 THEN '国分オリジナル商品' WHEN 3 THEN '留型' WHEN 4 THEN '手印' WHEN 8 THEN '物流受託用' WHEN 9 THEN 'PB（企業PB）' ELSE '' END)"
 			xSql = xSql & "       END AS ＰＢサイン"
 			xSql = xSql & "     , [dbo].[fn_FormatMoney2](CASE WHEN UM_K商品マスタ仕入先別属性部.新_適用開始日 <= ?"
 			xSql = xSql & "       THEN CASE WHEN UM_K商品マスタ仕入先別属性部.新_ケース単価優先サイン = '1' THEN UM_K商品マスタ仕入先別属性部.新_ケース仕入単価 ELSE UM_K商品マスタ仕入先別属性部.新_バラ仕入単価 END"
