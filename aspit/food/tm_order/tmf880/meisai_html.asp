@@ -9,6 +9,7 @@ Sub asCreateHtml_Meisai()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 13.12.18 新規作成 by minenaga
+'*              : Rev 20.12.17 【保守対応】No.217 臨時配送の設定文言追加対応 by tamura
 '************************************************************************
 	Dim xIdx
 	
@@ -289,6 +290,7 @@ Call asCreateHtml_Common_Message
         <img name="idKensakuJuchuDateSettingImg" id="idKensakuJuchuDateSettingImg" class="" alt="設定" src="<%=G_CON_IMG_BTN_SUB_SETTEI %>" onclick="" style="cursor:pointer;">
     </div>
     <div style="clear:both; float:left; width:400px; margin-top:-20px; margin-left:-5px;"><span class="Attention">※基本の締時間を使用する場合は、空白で設定してください。</span></div>
+    <div style="clear:both; float:left; width:400px; margin-top:-6px; margin-left:-5px;"><span class="Attention">　　※締の対象納品日の最大日数は、4週間(28日)となっております。</span></div>
 </div><!-- idSet1 -->
 <%' 締時間設定 ##########################################################################################%>
 <div id="idSet2" class="PopupWrapperSecond" style="width:400px;">
