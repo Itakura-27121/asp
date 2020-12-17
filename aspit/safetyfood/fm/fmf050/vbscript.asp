@@ -2066,21 +2066,7 @@ Function afGetSearchSql_ShohinInfo(vintMode, vstrSysDate)
 		xSql = xSql & afGetSearchSql_ShokuzaiName(xstrTxtKFoodName)
 	End If
 	'▽ 仕入実績
-	Dim xstrKikanKbn    '期間区分
-	Dim xstrKikanFrom   '期間From
-	Dim xstrKikanTo     '期間To
-	Dim xstrChiku       '地区マルチセレクト選択リスト
-	Dim xstrGyotai      '業態マルチセレクト選択リスト
-	Dim xstrTenpo       '店舗マルチセレクト選択リスト
-	Dim xstrBumon       '部門マルチセレクト選択リスト
-	xstrKikanKbn   = Trim(CStr(Request("hidKikanKbn")))
-	xstrKikanFrom  = Trim(CStr(Request("hidKikanFrom_Year"))) & "/" & Trim(CStr(Request("hidKikanFrom_Month"))) & "/" & Trim(CStr(Request("hidKikanFrom_Day")))
-	xstrKikanTo    = Trim(CStr(Request("hidKikanTo_Year"))) & "/" & Trim(CStr(Request("hidKikanTo_Month"))) & "/" & Trim(CStr(Request("hidKikanTo_Day")))
-	xstrChiku      = Trim(CStr(Request("hidChiku")))
-	xstrGyotai     = Trim(CStr(Request("hidGyotai")))
-	xstrTenpo      = Trim(CStr(Request("hidTenpo")))
-	xstrBumon      = Trim(CStr(Request("hidBumon")))
-	xSql = xSql & afGetSearchSql_ShiireJisseki(xstrKikanKbn, xstrKikanFrom, xstrKikanTo, xstrChiku, xstrGyotai, xstrTenpo, xstrBumon)
+	xSql = xSql & afGetSearchSql_ShiireJisseki("WM_FDB商品情報")
 	'▽ 商品名称
 	Dim xstrTxtShohinName	'あいまい検索テキスト入力
 	Dim xstrRdoShohinName	'検索区分
@@ -2225,35 +2211,45 @@ End Function
 %>
 
 <%
-Function afGetSearchSql_ShiireJisseki(vKikanKbn, vKikanFrom, vKikanTo, vChiku, vGyotai, vTenpo, vBumon)
+Function afGetSearchSql_ShiireJisseki(vTableName)
 '************************************************************************
 '*  関数名    : afGetSearchSql_ShiireJisseki() 
 '*  機能概要  : 仕入実績の検索条件SQLを取得する
-'*  引数      : vKikanKbn  : 
-'*            : vKikanFrom : 
-'*            : vKikanTo   : 
-'*            : vChiku     : 
-'*            : vGyotai    : 
-'*            : vTenpo     : 
-'*            : vBumon     : 
+'*  引数      : vTableName : 業者CD、業者食材CDのJOIN先テーブル名（WM_FDB商品情報 or M_業者企業食材）
 '*  戻り値    : " AND (条件) "という型式のSQL文
 '*  備考      :
 '*  更新履歴  : Rev 20.11.16 新規作成 by 鈴木
 '************************************************************************
 	Dim xSql
+	Dim xstrKikanKbn    '期間区分
+	Dim xstrKikanFrom   '期間From
+	Dim xstrKikanTo     '期間To
+	Dim xstrChiku       '地区マルチセレクト選択リスト
+	Dim xstrGyotai      '業態マルチセレクト選択リスト
+	Dim xstrTenpo       '店舗マルチセレクト選択リスト
+	Dim xstrBumon       '部門マルチセレクト選択リスト
 	
 	afGetSearchSql_ShiireJisseki = ""
 	
+	'引継値取得
+	xstrKikanKbn   = Trim(CStr(Request("hidKikanKbn")))
+	xstrKikanFrom  = Trim(CStr(Request("hidKikanFrom_Year"))) & "/" & Trim(CStr(Request("hidKikanFrom_Month"))) & "/" & Trim(CStr(Request("hidKikanFrom_Day")))
+	xstrKikanTo    = Trim(CStr(Request("hidKikanTo_Year"))) & "/" & Trim(CStr(Request("hidKikanTo_Month"))) & "/" & Trim(CStr(Request("hidKikanTo_Day")))
+	xstrChiku      = Trim(CStr(Request("hidChiku")))
+	xstrGyotai     = Trim(CStr(Request("hidGyotai")))
+	xstrTenpo      = Trim(CStr(Request("hidTenpo")))
+	xstrBumon      = Trim(CStr(Request("hidBumon")))
+	
 	'期間区分指定無しの場合は絞込みしない
-	If (vKikanKbn = "") Then
+	If (xstrKikanKbn = "") Then
 		Exit Function
 	End If
 	'値指定かつ期間Fromが指定無しの場合は絞込みしない
-	If (vKikanKbn = P_CON_SEARCH_KUBUN_ATAI) And (vKikanFrom = "9999/99/99") Then
+	If (xstrKikanKbn = P_CON_SEARCH_KUBUN_ATAI) And (xstrKikanFrom = "9999/99/99") Then
 		Exit Function
 	End If
 	'範囲指定かつ期間From、期間Toが指定無しの場合は絞込みしない
-	If (vKikanKbn = P_CON_SEARCH_KUBUN_HANI) And (vKikanFrom = "9999/99/99") And (vKikanTo = "9999/99/99") Then
+	If (xstrKikanKbn = P_CON_SEARCH_KUBUN_HANI) And (xstrKikanFrom = "9999/99/99") And (xstrKikanTo = "9999/99/99") Then
 		Exit Function
 	End If
 	
@@ -2276,30 +2272,30 @@ Function afGetSearchSql_ShiireJisseki(vKikanKbn, vKikanFrom, vKikanTo, vChiku, v
 	xSql = xSql & "         AND M_部門.店舗CD = S_仕入伝票HF.店舗CD"
 	xSql = xSql & "         AND M_部門.部門CD = S_仕入伝票HF.部門CD"
 	xSql = xSql & "       WHERE S_仕入伝票HF.企業CD = M_業者企業食材.企業CD"
-	If (vKikanKbn = P_CON_SEARCH_KUBUN_ATAI) Then
-		xSql = xSql & "         AND S_仕入伝票HF.精算仕入日 = '" & vKikanFrom & "'"
+	If (xstrKikanKbn = P_CON_SEARCH_KUBUN_ATAI) Then
+		xSql = xSql & "         AND S_仕入伝票HF.精算仕入日 = '" & xstrKikanFrom & "'"
 	Else
-		If vKikanFrom <> "9999/99/99" Then
-			xSql = xSql & "         AND S_仕入伝票HF.精算仕入日 >= '" & vKikanFrom & "'"
+		If xstrKikanFrom <> "9999/99/99" Then
+			xSql = xSql & "         AND S_仕入伝票HF.精算仕入日 >= '" & xstrKikanFrom & "'"
 		End If
-		If vKikanTo <> "9999/99/99" Then
-			xSql = xSql & "         AND S_仕入伝票HF.精算仕入日 <= '" & vKikanTo & "'"
+		If xstrKikanTo <> "9999/99/99" Then
+			xSql = xSql & "         AND S_仕入伝票HF.精算仕入日 <= '" & xstrKikanTo & "'"
 		End If
 	End If
-	If vChiku <> "" Then
-		xSql = xSql & "         AND M_店舗.地区CD IN (" & vChiku & ")"
+	If xstrChiku <> "" Then
+		xSql = xSql & "         AND M_店舗.地区CD IN (" & xstrChiku & ")"
 	End If
-	If vGyotai <> "" Then
-		xSql = xSql & "         AND M_店舗.業態CD IN (" & vGyotai & ")"
+	If xstrGyotai <> "" Then
+		xSql = xSql & "         AND M_店舗.業態CD IN (" & xstrGyotai & ")"
 	End If
-	If vTenpo <> "" Then
-		xSql = xSql & "         AND M_店舗.店舗CD IN (" & vTenpo & ")"
+	If xstrTenpo <> "" Then
+		xSql = xSql & "         AND M_店舗.店舗CD IN (" & xstrTenpo & ")"
 	End If
-	If vBumon <> "" Then
-		xSql = xSql & "         AND Right(('0000' + Convert(Varchar, M_部門.部門CD)), 4) + M_部門.部門名称 IN ('" & Replace(vBumon, ",", "','") & "')"
+	If xstrBumon <> "" Then
+		xSql = xSql & "         AND Right(('0000' + Convert(Varchar, M_部門.部門CD)), 4) + M_部門.部門名称 IN ('" & Replace(xstrBumon, ",", "','") & "')"
 	End If
-	xSql = xSql & "         AND S_仕入伝票HF.仕入先CD = WM_FDB商品情報.業者CD"
-	xSql = xSql & "         AND S_仕入伝票MF.業者食材CD = WM_FDB商品情報.業者食材CD"
+	xSql = xSql & "         AND S_仕入伝票HF.仕入先CD   = " & vTableName & ".業者CD"
+	xSql = xSql & "         AND S_仕入伝票MF.業者食材CD = " & vTableName & ".業者食材CD"
 	xSql = xSql & "         AND S_仕入伝票MF.仕入数量 <> 0"
 	xSql = xSql & "     ) "
 	
@@ -3114,15 +3110,15 @@ End Function
 <%
 Function afInsertSearchWkData_Food(vintMode, vstrKigyoCd, vstrSysDate)
 '************************************************************************
-'*  関数名		: afInsertSearchWkData_Food() 
-'*  版数		: 001
-'*  機能概要		: 商品情報と関連付いていない食材データを登録する
-'*  引数		: vintMode       : 処理モード
-'*			: vstrKigyoCd    : 企業CD
-'*			: vstrSysDate    : ワーク作成システム日付
-'*  戻り値		: True:処理成功 False:処理失敗
-'*  備考		:
-'*  更新履歴		: Reb 14.7.10 新規作成 by 土井
+'*  関数名      : afInsertSearchWkData_Food() 
+'*  機能概要    : 商品情報と関連付いていない食材データを登録する
+'*  引数        : vintMode       : 処理モード
+'*              : vstrKigyoCd    : 企業CD
+'*              : vstrSysDate    : ワーク作成システム日付
+'*  戻り値      : True:処理成功 False:処理失敗
+'*  備考        : 
+'*  更新履歴    : Reb 14.7.10 新規作成 by 土井
+'*              : Rev 20.11.16 仕入実績による抽出条件を追加 by 鈴木
 '************************************************************************
 	Dim xSql
 
@@ -3226,6 +3222,8 @@ Function afInsertSearchWkData_Food(vintMode, vstrKigyoCd, vstrSysDate)
 		xSql = xSql & "   AND IsNull(M_業者企業食材.取扱開始日, '0000/00/00') <= '" & Trim(Request("K_KijunDay_Year")) & "/" & Trim(Request("K_KijunDay_Month")) & "/" & Trim(Request("K_KijunDay_Day")) & "'"
         xSql = xSql & "   AND IsNull(M_業者企業食材.取扱終了日, '9999/99/99') >= '" & Trim(Request("K_KijunDay_Year")) & "/" & Trim(Request("K_KijunDay_Month")) & "/" & Trim(Request("K_KijunDay_Day")) & "'"
 	End If
+	'仕入実績
+	xSql = xSql & afGetSearchSql_ShiireJisseki("M_業者企業食材")
 	
 	'----------------------------------------------
 	'　SQL実行
