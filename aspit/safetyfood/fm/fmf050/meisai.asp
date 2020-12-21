@@ -2384,17 +2384,20 @@ function afjNyuryokuChk(){
 
 	//********** 仕入実績 **********
 <%If apblnFlgKFoodSearch Then%>
+	var blnKikanInputFlag = false;
 	if (frmMeisai.KikanFrom_Year.value != '9999' || frmMeisai.KikanFrom_Month.value != '99' || frmMeisai.KikanFrom_Day.value != '99') {
 		if (csFuncChkDate(frmMeisai.KikanFrom_Year, frmMeisai.KikanFrom_Month, frmMeisai.KikanFrom_Day) == false) {
 			alert("期間開始日の設定が誤っています");
 			return false;
 		}
+		blnKikanInputFlag = true;
 	}
 	if ((frmMeisai.KikanTo_Year.value != '9999' || frmMeisai.KikanTo_Month.value != '99' || frmMeisai.KikanTo_Day.value != '99') && (frmMeisai.rdoKikanKbn[1].checked)) {
 		if (csFuncChkDate(frmMeisai.KikanTo_Year, frmMeisai.KikanTo_Month, frmMeisai.KikanTo_Day) == false) {
 			alert("期間終了日の設定が誤っています");
 			return false;
 		}
+		blnKikanInputFlag = true;
 	}
 	if ((frmMeisai.rdoKikanKbn[1].checked) && (frmMeisai.KikanFrom_Year.value != '9999') && (frmMeisai.KikanTo_Year.value != '9999')) {
 		if(csFuncDatecompare(frmMeisai.KikanFrom_Year, frmMeisai.KikanFrom_Month, frmMeisai.KikanFrom_Day, frmMeisai.KikanTo_Year, frmMeisai.KikanTo_Month, frmMeisai.KikanTo_Day)==false){return false};
@@ -2403,19 +2406,39 @@ function afjNyuryokuChk(){
 	if ($("#selChiku").val() == null) { 
 		alert("地区名を選択してください。");
 		return false;
+	} else {
+		if (($.inArray("NOSELECT", $('#selChiku').val()) === -1) && (blnKikanInputFlag === false)) {
+			alert("仕入実績で絞込みをする場合、期間の入力が必須です。");
+			return false;
+		}
 	}
 	if ($("#selGyotai").val() == null) { 
 		alert("業態名を選択してください。");
 		return false;
+	} else {
+		if (($.inArray("NOSELECT", $('#selGyotai').val()) === -1) && (blnKikanInputFlag === false)) {
+			alert("仕入実績で絞込みをする場合、期間の入力が必須です。");
+			return false;
+		}
 	}
 	if ($("#selTenpo").val() == null) { 
 		alert("店舗名を選択してください。");
 		return false;
+	} else {
+		if (($.inArray("NOSELECT", $('#selTenpo').val()) === -1) && (blnKikanInputFlag === false)) {
+			alert("仕入実績で絞込みをする場合、期間の入力が必須です。");
+			return false;
+		}
 	}
 	<%End If%>
 	if ($("#selBumon").val() == null) { 
 		alert("部門名を選択してください。");
 		return false;
+	} else {
+		if (($.inArray("NOSELECT", $('#selBumon').val()) === -1) && (blnKikanInputFlag === false)) {
+			alert("仕入実績で絞込みをする場合、期間の入力が必須です。");
+			return false;
+		}
 	}
 <%End If%>
 
