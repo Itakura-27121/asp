@@ -380,21 +380,7 @@ Function afGetShokuzaiData()
 		xSql = xSql & " AND IsNull(M_業者企業食材.取扱終了日, '9999/99/99') >= '" & Format(Now(), "yyyy/mm/dd") & "'"
 	End If
 	'▽ 仕入実績
-	Dim xstrKikanKbn    '期間区分
-	Dim xstrKikanFrom   '期間From
-	Dim xstrKikanTo     '期間To
-	Dim xstrChiku       '地区マルチセレクト選択リスト
-	Dim xstrGyotai      '業態マルチセレクト選択リスト
-	Dim xstrTenpo       '店舗マルチセレクト選択リスト
-	Dim xstrBumon       '部門マルチセレクト選択リスト
-	xstrKikanKbn   = Trim(CStr(Request("hidKikanKbn")))
-	xstrKikanFrom  = Trim(CStr(Request("hidKikanFrom_Year"))) & "/" & Trim(CStr(Request("hidKikanFrom_Month"))) & "/" & Trim(CStr(Request("hidKikanFrom_Day")))
-	xstrKikanTo    = Trim(CStr(Request("hidKikanTo_Year"))) & "/" & Trim(CStr(Request("hidKikanTo_Month"))) & "/" & Trim(CStr(Request("hidKikanTo_Day")))
-	xstrChiku      = Trim(CStr(Request("hidChiku")))
-	xstrGyotai     = Trim(CStr(Request("hidGyotai")))
-	xstrTenpo      = Trim(CStr(Request("hidTenpo")))
-	xstrBumon      = Trim(CStr(Request("hidBumon")))
-	xSql = xSql & afGetSearchSql_ShiireJisseki(xstrKikanKbn, xstrKikanFrom, xstrKikanTo, xstrChiku, xstrGyotai, xstrTenpo, xstrBumon)
+	xSql = xSql & afGetSearchSql_ShiireJisseki("WM_FDB商品情報")
 	'◆◇◆◇◆◇◆ 商品情報検索 ◆◇◆◇◆◇◆
 	Dim xSqlTemp
 	Dim xselMakerName
