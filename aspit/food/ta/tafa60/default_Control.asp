@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*                  : Rev 18.6.20  No.18_019  売上データダウンロード項目追加の件(s-843) by 藤本
 '*                  : Rev 18.8.2   No.18_034 売上データダウンロード項目追加の件②(s-853) by 松尾み
 '*                  : Rev 19.9.12  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 白水
+'*                  : Rev 20.12.25 No.219 【保守】携帯の検品画面に本部単価合計が表示されている by 松尾
 '************************************************************************
 
 
@@ -30,6 +31,7 @@ Function afGetDLPatternList(ByRef rListTbl(), ByRef rListCnt)
 '*	更新履歴		: Rev 13.7.22  新規作成 by 佐藤
 '*  				: Rev 16.8.18  afGetPatternListと統合(No.16_021 売上データダウンロードの汎用項目追加（#218)) by 藤本
 '*                  : Rev 17.2.3   No.16_071 売上データダウンロード検索条件制御 by 江崎
+'*                  : Rev 20.12.25 No.219 【保守】携帯の検品画面に本部単価合計が表示されている by 松尾
 '************************************************************************
 Dim xParameterList
 Dim xStr
@@ -58,7 +60,7 @@ Dim xResultCode
     xStr = xStr & ",対象Viewﾃｰﾌﾞﾙ名"
     xStr = xStr & " FROM M_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ"
     xStr = xStr & " WHERE "
-    xStr = xStr & "  [企業CD] = 0 "
+    xStr = xStr & "  ([企業CD] = 0 "
     xStr = xStr & "  OR ( [企業CD] = ? AND FCMode = ? "
  	Call xParameterList.AddNumeric(apstrLogonKigyoCd, 8, 0)
  	Call xParameterList.AddNumeric(apintFcMode, 1, 0)
@@ -68,7 +70,11 @@ Dim xResultCode
     xStr = xStr & "            OR ([DL対象] = 2 AND [特定ﾕｰｻﾞID] = ? )"
 	Call xParameterList.AddVarchar(apstrLogonUserId, 8)
     xStr = xStr & "       ) "
-    xStr = xStr & "  ) "
+    xStr = xStr & "  )) "
+    '【保守】暫定対応：企業CD = 1517045 の店舗ユーザには FL管理用データ を表示しない
+    xStr = xStr & "  AND (対象Viewﾃｰﾌﾞﾙ名 <> 'VA_FL管理用データ' OR ? <> 1517045 OR ? = 9999) "
+    Call xParameterList.AddNumeric(apstrLogonKigyoCd, 8, 0)
+    Call xParameterList.AddNumeric(apstrLogonTenpoCd, 8, 0)
     xStr = xStr & " ORDER BY"
     xStr = xStr & " 企業CD DESC"
     xStr = xStr & " ,表示順"
