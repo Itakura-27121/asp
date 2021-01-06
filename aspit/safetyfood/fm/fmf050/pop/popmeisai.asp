@@ -380,7 +380,7 @@ Function afGetShokuzaiData()
 		xSql = xSql & " AND IsNull(M_業者企業食材.取扱終了日, '9999/99/99') >= '" & Format(Now(), "yyyy/mm/dd") & "'"
 	End If
 	'▽ 仕入実績
-	xSql = xSql & afGetSearchSql_ShiireJisseki("WM_FDB商品情報")
+	xSql = xSql & afGetSearchSql_ShiireJisseki("M_業者企業食材")
 	'◆◇◆◇◆◇◆ 商品情報検索 ◆◇◆◇◆◇◆
 	Dim xSqlTemp
 	Dim xselMakerName
