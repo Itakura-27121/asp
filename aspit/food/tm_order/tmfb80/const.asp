@@ -23,7 +23,7 @@ Dim apintConst_SystemPortalId
 apintConst_SystemPortalId = SYS_PORTAL_ID_URIAGE
 
 '【タイトル】
-Const P_CON_TITLE_BROWSER = "配送カレンダ"	'ブラウザのタイトルバーに表示されるタイトル
+Const P_CON_TITLE_BROWSER = "配送部門用配送・締時間設定(臨時)"	'ブラウザのタイトルバーに表示されるタイトル
 Dim apstrTitle
 
 '【サブタイトル】

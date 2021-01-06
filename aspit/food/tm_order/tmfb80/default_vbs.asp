@@ -75,7 +75,7 @@ Sub asInitialize_Default()
 		'表示タイトル設定
 		Select Case apintDefault_ShoriMode
 			Case P_CON_SHORI_MODE_MEISAI
-				apstrTitle = "配送カレンダ"
+				apstrTitle = "配送部門用配送・締時間設定(臨時)"
 			
 		End Select
 		apstrSubTitle = cfGetSubTitle(P_CON_SUB_TITLE_ID, P_CON_SUB_TITLE_NO, apstrLogName, apblnConst_DebugMode)
