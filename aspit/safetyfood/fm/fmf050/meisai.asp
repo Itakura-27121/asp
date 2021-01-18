@@ -2397,6 +2397,10 @@ function afjNyuryokuChk(){
 			alert("期間終了日の設定が誤っています");
 			return false;
 		}
+		if (blnKikanInputFlag === false) {
+			alert("期間終了日で絞込みをする場合、期間開始日の入力が必須です。");
+			return false;
+		}
 		blnKikanInputFlag = true;
 	}
 	if ((frmMeisai.rdoKikanKbn[1].checked) && (frmMeisai.KikanFrom_Year.value != '9999') && (frmMeisai.KikanTo_Year.value != '9999')) {
