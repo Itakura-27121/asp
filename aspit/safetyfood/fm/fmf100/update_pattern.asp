@@ -636,27 +636,27 @@ function makeHTML()
 			<table border="1" bordercolor="black" align="center">
 			<tr>
 				<td width="50px"  align="center" style="BACKGROUND-COLOR:#CCEEAA">コード</td>
-				<td width="110px" align="center" style="BACKGROUND-COLOR:#CCEEAA">文言</td>
+				<td width="150px" align="center" style="BACKGROUND-COLOR:#CCEEAA">文言</td>
 				<td width="110px" align="center" style="BACKGROUND-COLOR:#CCEEAA">備考</td>
 			</tr>
 			<tr>
 				<td width="50px"  align="center">1</td>
-				<td width="110px" align="center"><input type="text" name="txtAllerPatterWord_Include"     value="<%= xAllerPatternWord_Include%>"     maxlength="10" style="width:110px" onchange="ajChangeDataflg()" <%= xdisabled%>></td>
+				<td width="150px" align="center"><input type="text" name="txtAllerPatterWord_Include"     value="<%= xAllerPatternWord_Include%>"     maxlength="20" style="width:150px" onchange="ajChangeDataflg()" <%= xdisabled%>></td>
 				<td width="110px" align="left"  >含む</td>
 			</tr>
 			<tr>
 				<td width="50px"  align="center">2</td>
-				<td width="110px" align="center"><input type="text" name="txtAllerPatterWord_NotInclude"  value="<%= xAllerPatternWord_NotInclude%>"  maxlength="10" style="width:110px" onchange="ajChangeDataflg()" <%= xdisabled%>></td>
+				<td width="150px" align="center"><input type="text" name="txtAllerPatterWord_NotInclude"  value="<%= xAllerPatternWord_NotInclude%>"  maxlength="20" style="width:150px" onchange="ajChangeDataflg()" <%= xdisabled%>></td>
 				<td width="110px" align="left"  >含まない</td>
 			</tr>
 			<tr>
 				<td width="50px"  align="center">0</td>
-				<td width="110px" align="center"><input type="text" name="txtAllerPatterWord_NotEntered"  value="<%= xAllerPatternWord_NotEntered%>"  maxlength="10" style="width:110px" onchange="ajChangeDataflg()" <%= xdisabled%>></td>
+				<td width="150px" align="center"><input type="text" name="txtAllerPatterWord_NotEntered"  value="<%= xAllerPatternWord_NotEntered%>"  maxlength="20" style="width:150px" onchange="ajChangeDataflg()" <%= xdisabled%>></td>
 				<td width="110px" align="left"  >未入力</td>
 			</tr>
 			<tr>
 				<td width="50px"  align="center">*</td>
-				<td width="110px" align="center"><input type="text" name="txtAllerPatterWord_RegistLater" value="<%= xAllerPatternWord_RegistLater%>" maxlength="10" style="width:110px" onchange="ajChangeDataflg()" <%= xdisabled%>></td>
+				<td width="150px" align="center"><input type="text" name="txtAllerPatterWord_RegistLater" value="<%= xAllerPatternWord_RegistLater%>" maxlength="20" style="width:150px" onchange="ajChangeDataflg()" <%= xdisabled%>></td>
 				<td width="110px" align="left"  >後日登録</td>
 			</tr>
 			</table>
