@@ -737,10 +737,10 @@ function afNyoryokuchk(pFoodCnt)
 	asjDelSpace(document.frmPatternTouroku.txtAllerPatterWord_NotInclude);
 	asjDelSpace(document.frmPatternTouroku.txtAllerPatterWord_NotEntered);
 	asjDelSpace(document.frmPatternTouroku.txtAllerPatterWord_RegistLater);
-	<%call csChkLength("document.frmPatternTouroku.txtAllerPatterWord_Include",10)%>
-	<%call csChkLength("document.frmPatternTouroku.txtAllerPatterWord_NotInclude",10)%>
-	<%call csChkLength("document.frmPatternTouroku.txtAllerPatterWord_NotEntered",10)%>
-	<%call csChkLength("document.frmPatternTouroku.txtAllerPatterWord_RegistLater",10)%>
+	<%call csChkLength("document.frmPatternTouroku.txtAllerPatterWord_Include",20)%>
+	<%call csChkLength("document.frmPatternTouroku.txtAllerPatterWord_NotInclude",20)%>
+	<%call csChkLength("document.frmPatternTouroku.txtAllerPatterWord_NotEntered",20)%>
+	<%call csChkLength("document.frmPatternTouroku.txtAllerPatterWord_RegistLater",20)%>
 	
 	return true;
 }
