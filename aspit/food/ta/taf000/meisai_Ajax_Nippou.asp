@@ -18,6 +18,7 @@
 '*  備考		:
 '*  更新履歴	: Rev 11.5.6   新規作成 by 鈴木
 '*  			: Rev 12.3.27  年月日のプルダウン化 by 吉村
+'*              : Rev 21.1.18  No.223 売上モジュールにおける仕入価格表示の改修（s-1097） by 鈴木
 '************************************************************************
 	Dim xIdx
 	Dim xSql
@@ -113,7 +114,15 @@
 	xSql = xSql & "SELECT M_環境設定_売上_日報設定.項目ID"
 	xSql = xSql & "     , MNT_環境設定_出力可能項目.表示項目名"
 	xSql = xSql & "     , MNT_環境設定_出力可能項目.テーブル名"
-	xSql = xSql & "     , MNT_環境設定_出力可能項目.項目名"
+	'店舗ユーザまたはFCジー機能の場合、かつ「VS_仕入伝票_売上」からの参照の場合は項目名の先頭に「店舗」を付与
+	If (Trim(CStr(Session("wk_ComType"))) = "4") Or (CInt(Right(Session("PROCID"),1)) = 1) Then
+		xSql = xSql & "     , CASE WHEN MNT_環境設定_出力可能項目.テーブル名 = 'VS_仕入伝票_売上'"
+		xSql = xSql & "            THEN '店舗' + MNT_環境設定_出力可能項目.項目名"
+		xSql = xSql & "            ELSE MNT_環境設定_出力可能項目.項目名"
+		xSql = xSql & "        END AS 項目名"
+	Else
+		xSql = xSql & "     , MNT_環境設定_出力可能項目.項目名"
+	End If
 	xSql = xSql & "     , IsNull(MNT_環境設定_出力可能項目.比率比較項目_ﾃｰﾌﾞﾙ名, '')"
 	xSql = xSql & "     , IsNull(MNT_環境設定_出力可能項目.比率比較項目_項目名, '')"
 	xSql = xSql & "     , IsNull(MNT_環境設定_出力可能項目.比率比較項目_JOIN条件, '')"
