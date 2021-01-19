@@ -116,10 +116,7 @@
 	xSql = xSql & "     , MNT_環境設定_出力可能項目.テーブル名"
 	'店舗ユーザまたはFCジー機能の場合、かつ「VS_仕入伝票_売上」からの参照の場合は項目名の先頭に「店舗」を付与
 	If (Trim(CStr(Session("wk_ComType"))) = "4") Or (CInt(Right(Session("PROCID"),1)) = 1) Then
-		xSql = xSql & "     , CASE WHEN MNT_環境設定_出力可能項目.テーブル名 = 'VS_仕入伝票_売上'"
-		xSql = xSql & "            THEN '店舗' + MNT_環境設定_出力可能項目.項目名"
-		xSql = xSql & "            ELSE MNT_環境設定_出力可能項目.項目名"
-		xSql = xSql & "        END AS 項目名"
+		xSql = xSql & "     , IsNull(MNT_項目変換_本部項目_店舗項目.店舗項目名, MNT_環境設定_出力可能項目.項目名) AS 項目名"
 	Else
 		xSql = xSql & "     , MNT_環境設定_出力可能項目.項目名"
 	End If
@@ -153,6 +150,12 @@
 	xSql = xSql & "       MNT_環境設定_ﾎﾟｰﾀﾙ_遷移"
 	xSql = xSql & "    ON M_環境設定_売上_日報設定.機能ID = MNT_環境設定_ﾎﾟｰﾀﾙ_遷移.機能ID"
 	xSql = xSql & "   AND MNT_環境設定_ﾎﾟｰﾀﾙ_遷移.ｼｽﾃﾑID = " & SYS_PORTAL_ID_URIAGE
+	If (Trim(CStr(Session("wk_ComType"))) = "4") Or (CInt(Right(Session("PROCID"),1)) = 1) Then
+		xSql = xSql & "  LEFT JOIN"
+		xSql = xSql & "       MNT_項目変換_本部項目_店舗項目 WITH(NOLOCK)"
+		xSql = xSql & "    ON MNT_項目変換_本部項目_店舗項目.ﾃｰﾌﾞﾙ名 = MNT_環境設定_出力可能項目.テーブル名"
+		xSql = xSql & "   AND MNT_項目変換_本部項目_店舗項目.本部項目名 = MNT_環境設定_出力可能項目.項目名"
+	End If
 	xSql = xSql & " WHERE M_環境設定_売上_日報設定.企業CD = (SELECT MAX(企業CD) FROM M_環境設定_売上_日報設定 WHERE 企業CD IN (0, " & apstrLogonKigyoCd & "))"
 	xSql = xSql & " ORDER BY"
 	xSql = xSql & "       M_環境設定_売上_日報設定.表示順"
