@@ -8,6 +8,7 @@
 '*  　　　　　　: Rev 12.1.23 出力レイアウト追加 by 神田
 '*  　　　　　　: Rev 13.1.15 直営FC別売上表示機能追加 by 神田
 '*              : Rev 15.1.5  計出力内容の追加  by 内田
+'*              : Rev 21.1.19  No.223 売上モジュールにおける仕入価格表示の改修（s-1097） by 鈴木
 '************************************************************************
 %>
 <%
@@ -526,7 +527,7 @@ Dim xIdx
 	  </tr>
 <%	Else
 	'「金額表示区分」非表示
-		If CStr(Session("wk_ComType")) = CON_TENPO And CStr(apintFcKbn) = "1" Then
+		If CStr(Session("wk_ComType")) = CON_TENPO Or CStr(apintFcKbn) = "1" Then
 			'店舗・ジーログインは"店舗仕入金額"
 			apintKingakuKbn = 1
 		Else
