@@ -23,6 +23,7 @@
 '*  更新履歴	: Rev 16.8.18  新規作成 by 藤本
 '*              : Rev 17.2.3   No.16_071 売上データダウンロード検索条件制御 by 江崎
 '*              : Rev 18.7.25  No.18_034 売上データダウンロード項目追加の件②(s-853) by 松尾み
+'*              : Rev 21.1.19  No.223 売上モジュールにおける仕入価格表示の改修（s-1097） by 鈴木
 '************************************************************************
 Dim apintKoumokuSelectCnt       '全出力項目リスト件数
 Dim apstrShoriId                '処理ID
@@ -212,6 +213,7 @@ Function afInsertWorkPatternSearchData()
 '*  更新履歴	: Rev 16.8.18  新規作成 by 藤本
 '*              : Rev 17.2.3   No.16_071 売上データダウンロード検索条件制御 by 江崎
 '*              :              ﾒﾆｭｰ抽出条件が表示されていない場合にﾒﾆｭｰCD、ﾒﾆｭｰ名称が引き継がれてしまう不具合修正
+'*              : Rev 21.1.19  項目『本部項目DL可ﾌﾗｸﾞ』への値セット追加 by 鈴木
 '************************************************************************
     Dim xParameterList
     Dim xResultCode
@@ -258,6 +260,7 @@ Function afInsertWorkPatternSearchData()
     xStr = xStr & "  , [ﾒﾆｭｰCDTo] "
     xStr = xStr & "  , [ﾒﾆｭｰ名] "
     xStr = xStr & "  , [ファイル出力先フォルダパス] "
+    xStr = xStr & "  , [本部項目DL可ﾌﾗｸﾞ] "
     xStr = xStr & ") "
     xStr = xStr & "VALUES ( "
     xStr = xStr & " ?"
@@ -290,6 +293,12 @@ Function afInsertWorkPatternSearchData()
     Call xParameterList.AddVarchar(apstrMenuName, 50)	                '<ﾒﾆｭｰCD名称 , varchar(50)>"
     xStr = xStr & ",?"
     Call xParameterList.AddVarchar(Server.MapPath(G_CON_ALIAS_FILE_BACKUP) & "\tafa60\ASP", 100)						'<ファイル出力先フォルダパス, varchar(100),>"
+    xStr = xStr & ",?"
+    If (apintFcMode = SYS_PORTAL_ID_LOGIN_KBN_SEE) Or (apstrLogonComType = CON_TENPO) Then
+        Call xParameterList.AddNumeric(0, 1, 0)
+    Else
+        Call xParameterList.AddNumeric(1, 1, 0)
+    End If
     xStr = xStr & ") "
     
     'INSERT実行
