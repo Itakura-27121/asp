@@ -106,7 +106,7 @@ sub asMain()
 	end if
 	
 	'在庫締状況チェック
-	If afCheckZaikoShimeJyokyo(Trim(CStr(Request("hidPhase")))) Then
+	If afCheckZaikoShimeJyokyo(Trim(CStr(Request("hidPhase")))) = False Then
 		Exit Sub
 	End If
 	
@@ -484,12 +484,14 @@ Function afCheckZaikoShimeJyokyo(vPhase)
 			apstrZaikoShimeJyokyoStatus = xData(2, 0)
 			'初期表示時、締処理中の場合はNG
 			If apstrZaikoShimeJyokyoStatus = "1" Then
+				Call csOutputLogTxt(err.number, "afCheckZaikoShimeJyokyo(meisai.asp):在庫締処理中です。時間をおいて再度実行してください。", "Error", "ggf010")
 				Call asErrorHTML_DATA(5)
 				Exit Function
 			End If
 		Case Else
 			'確定処理前の場合、前回状況と異なる場合はNG
-			If (apstrZaikoShimeJyokyoYM <> xData(1, 0)) Or (apstrZaikoShimeJyokyoStatus <> xData(2, 0)) Then
+			If (apstrZaikoShimeJyokyoYM <> CStr(xData(1, 0))) Or (apstrZaikoShimeJyokyoStatus <> CStr(xData(2, 0))) Then
+				Call csOutputLogTxt(err.number, "afCheckZaikoShimeJyokyo(meisai.asp):在庫締処理中のため確定処理を行えませんでした。時間をおいて再度実行してください。", "Error", "ggf010")
 				Call asErrorHTML_DATA(6)
 				Exit Function
 			End If
@@ -1096,7 +1098,7 @@ on error resume next
         exit function
     case SQL_NG
     'エラー
-		Call csOutputLogTxt(err.number, "afExecUpdate(meisai.asp):" & err.Description & "【SQL】" & apstrSQL, "Error", "tgf310")
+		Call csOutputLogTxt(err.number, "afExecUpdate(meisai.asp):" & err.Description & "【SQL】" & apstrSQL, "Error", "ggf010")
         xStat = "SQL_NG"
         exit function
     end select
@@ -1147,7 +1149,7 @@ on error resume next
     		
             'ｴﾗｰﾁｪｯｸ
             if err <> 0 then
-	            Call csOutputLogTxt(err.number, "afWkKoushin(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error", "tgf310")
+	            Call csOutputLogTxt(err.number, "afWkKoushin(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error", "ggf010")
 	            call asErrorHTML(99)
 	            exit function
             end if
