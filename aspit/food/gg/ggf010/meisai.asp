@@ -105,15 +105,15 @@ sub asMain()
 		exit sub
 	end if
 	
-	'在庫ｺﾝﾄﾛｰﾙﾃﾞｰﾀ取得
-	if afGetZaikoControl=false then
-		exit sub
-	end if
-	
 	'在庫締状況チェック
 	If afCheckZaikoShimeJyokyo(Trim(CStr(Request("hidPhase")))) Then
 		Exit Sub
 	End If
+	
+	'在庫ｺﾝﾄﾛｰﾙﾃﾞｰﾀ取得
+	if afGetZaikoControl=false then
+		exit sub
+	end if
 	
 	'WKファイル登録・更新処理
 	if Request("hidPhase") <> "" then
@@ -473,16 +473,15 @@ Function afCheckZaikoShimeJyokyo(vPhase)
 			Call asErrorHTML_DATA(SQL_NG)
 			Exit Function
 		Case SQL_DATA_NONE '在庫ｺﾝﾄﾛｰﾙ無し
-			Call asErrorHTML_DATA(0)
+			call asErrorHTML(0)
 			Exit Function
-		Case Else '取得成功
-			apstrZaikoShimeJyokyoYM     = xData(1, 0)
-			apstrZaikoShimeJyokyoStatus = xData(2, 0)
 	End Select
 	
 	'処理タイミングに応じたチェック実施
 	Select Case vPhase
 		Case ""
+			apstrZaikoShimeJyokyoYM     = xData(1, 0)
+			apstrZaikoShimeJyokyoStatus = xData(2, 0)
 			'初期表示時、締処理中の場合はNG
 			If apstrZaikoShimeJyokyoStatus = "1" Then
 				Call asErrorHTML_DATA(5)
@@ -491,7 +490,7 @@ Function afCheckZaikoShimeJyokyo(vPhase)
 		Case Else
 			'確定処理前の場合、前回状況と異なる場合はNG
 			If (apstrZaikoShimeJyokyoYM <> xData(1, 0)) Or (apstrZaikoShimeJyokyoStatus <> xData(2, 0)) Then
-				Call asErrorHTML_DATA(5)
+				Call asErrorHTML_DATA(6)
 				Exit Function
 			End If
 	End Select
@@ -2807,6 +2806,8 @@ Sub asErrorHTML_DATA(apintErrorNumber)
                     <%case 4%>
                     <font color="red"><strong>既に確定処理が行われています</strong></font>
                     <%case 5%>
+                    <font color="red"><strong>在庫締処理中です。時間をおいて再度実行してください。</strong></font>
+                    <%case 6%>
                     <font color="red"><strong>在庫締処理中のため確定処理を行えませんでした。時間をおいて再度実行してください。</strong></font>
                     <%case else%>
                     <font color="red"><strong>処理がタイムアウトになりました。<br>
