@@ -12,15 +12,15 @@
 
 <%
 '************************************************************************
-'*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 明細画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2002/01/23 Ver 001 版数を001とする  by 高松
-'*  　　　　　　　: 2005/04/06 Ver 002 配送センター対応  by toho大森
-'*  　　　　		 : 2005/04/17 Ver 003 科目対応  by toho大森
-'*  　　　　		 : 2005/06/09 Ver 004 確定処理(振替数量・金額・単価)バグ対応  by toho大森
-'*                   : 2013/10/10 Ver 005 振替元科目対応、経費条件による場合分け対応 by minenaga
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 明細画面を表示
+'*  備考        : 
+'*  更新履歴    : 2002/01/23 Ver 001 版数を001とする  by 高松
+'*              : 2005/04/06 Ver 002 配送センター対応  by toho大森
+'*              : 2005/04/17 Ver 003 科目対応  by toho大森
+'*              : 2005/06/09 Ver 004 確定処理(振替数量・金額・単価)バグ対応  by toho大森
+'*              : 2013/10/10 Ver 005 振替元科目対応、経費条件による場合分け対応 by minenaga
+'*              : Rev 21.1.21  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
 '************************************************************************
 Dim agintError					'ｴﾗｰ処理ｺｰﾄﾞ
 Dim agintRcdNum					'レコードナンバー
@@ -67,7 +67,10 @@ Dim agResWKTime
 
 Dim agstrKeihiKubun             '経費科目計上区分
 Dim agstrTankaKubun             '単価計算区分2
-	
+
+Dim apstrZaikoShimeJyokyoYM     '在庫締状況年月
+Dim apstrZaikoShimeJyokyoStatus '在庫締状況ｽﾃｰﾀｽ
+
 %>
 <html>
 <head>
@@ -107,6 +110,11 @@ sub asMain()
 		exit sub
 	end if
 	
+	'在庫締状況チェック
+	If afCheckZaikoShimeJyokyo(Trim(CStr(Request("hidPhase")))) Then
+		Exit Sub
+	End If
+	
 	'WKファイル登録・更新処理
 	if Request("hidPhase") <> "" then
 		if afWkKosin = false then
@@ -141,12 +149,12 @@ End sub
 Sub asDataSet()
 '************************************************************************
 '*  関数名　　: Sub asDataSet() 
-'*  版数　　　: 001
 '*  機能概要　: 変数に項目の値をセットする
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2002/01/23 Ver 001 版数を001とする  by 高松
+'*            : Rev 21.1.21 在庫締状況変数追加 by 鈴木
 '************************************************************************
 	'変数にセット
 	
@@ -182,6 +190,10 @@ Sub asDataSet()
 	else
 		agintAllCnt = Request("hidAllCnt")
 	end if
+	
+	'在庫締状況
+	apstrZaikoShimeJyokyoYM     = Trim(CStr(Request("hidZaikoShimeJyokyoYM")))
+	apstrZaikoShimeJyokyoStatus = Trim(CStr(Request("hidZaikoShimeJyokyoStatus")))
 	
 	'ﾁｪｯｸ件数
 	agintPageCnt = 0
@@ -426,8 +438,69 @@ function afChkKakutei()
 	afChkKakutei = true
 
 End function
-%>
-<%
+
+Function afCheckZaikoShimeJyokyo(vPhase)
+'************************************************************************
+'*  関数名    : Function afCheckZaikoShimeJyokyo() 
+'*  機能概要  : 在庫締状況のチェック処理
+'*  引数      : vPhase チェックタイミング（空文字:初期画面表示時、1:ページ遷移時、2:確定押下直後、3:確定コミット前）
+'*  戻り値    : True:成功、False:失敗
+'*  備考      : 
+'*  更新履歴  : Rev 21.1.21 新規作成 by 鈴木
+'************************************************************************
+	Dim xSql
+	Dim xKensu
+	Dim xData()
+	
+	afCheckZaikoShimeJyokyo = False 
+	
+	'ページ遷移時、改めての取得は不要
+	If vPhase = "1" Then
+		afCheckZaikoShimeJyokyo = True
+		Exit Function
+	End If
+	
+	'在庫締状況取得
+	xSql = ""
+	xSql = xSql & "SELECT 企業CD"
+	xSql = xSql & "     , 締年月"
+	xSql = xSql & "     , 処理ｽﾃｰﾀｽ"
+	xSql = xSql & "  FROM VG_在庫締最新状況"
+	xSql = xSql & " WHERE 企業CD = " & aglngKigyoCd
+	'SQL実行
+	Select Case cfMkArraySearchData(xSql, xKensu, xData, False)
+		Case SQL_NG
+			Call asErrorHTML_DATA(SQL_NG)
+			Exit Function
+		Case SQL_DATA_NONE '在庫ｺﾝﾄﾛｰﾙ無し
+			Call asErrorHTML_DATA(0)
+			Exit Function
+		Case Else '取得成功
+			apstrZaikoShimeJyokyoYM     = xData(1, 0)
+			apstrZaikoShimeJyokyoStatus = xData(2, 0)
+	End Select
+	
+	'処理タイミングに応じたチェック実施
+	Select Case vPhase
+		Case ""
+			'初期表示時、締処理中の場合はNG
+			If apstrZaikoShimeJyokyoStatus = "1" Then
+				Call asErrorHTML_DATA(5)
+				Exit Function
+			End If
+		Case Else
+			'確定処理前の場合、前回状況と異なる場合はNG
+			If (apstrZaikoShimeJyokyoYM <> xData(1, 0)) Or (apstrZaikoShimeJyokyoStatus <> xData(2, 0)) Then
+				Call asErrorHTML_DATA(5)
+				Exit Function
+			End If
+	End Select
+	
+	'処理成功
+	afCheckZaikoShimeJyokyo = True
+
+End Function
+
 function asMeisaiHTML()
 '************************************************************************
 '*  関数名　　: function asMeisaiHTML() 
@@ -726,7 +799,6 @@ End function
 function afDataTouroku()
 '************************************************************************
 '*  関数名　　: afDataTouroku() 
-'*  版数　　　: 001
 '*  機能概要　: 明細データの取得
 '*  引数　　　: 無し
 '*  戻り値　　: true:真 false:偽
@@ -734,6 +806,7 @@ function afDataTouroku()
 '*  更新履歴　: 2002/01/23 Ver 001 版数を001とする  by 高松
 '*  　　　　　: 2005/04/06 Ver 002 配送センター対応  by toho大森
 '*            : 2013/10/10 Ver 005 振替元科目対応、経費条件による場合分け対応 by minenaga
+'*            : Rev 21.1.21  在庫締状況チェック追加 by 鈴木
 '************************************************************************
 	
 	afDataTouroku = false
@@ -748,9 +821,6 @@ function afDataTouroku()
 		exit function
 	end if
 	
-	'データベース接続
-'	call cfConnectDatabase
-	
 	Set agobjRS=server.CreateObject ("ADODB.Recordset")
 	
 	'ﾄﾗﾝｻﾞｸｼｮﾝ
@@ -763,43 +833,45 @@ function afDataTouroku()
 	
 	'--*---*---S_振替HF・MFへの登録処理---*---*---
 	if afExecUpdate = false then
-	    exit function
+		objConn.RollbackTrans
+		exit function
 	end if
 	
 	
 	'--*---*---G_振替Fへの登録処理---*---*---
 	if afFurikaeTouroku = false then
-'		call cfCloseDatabase
+		objConn.RollbackTrans
 		exit function
 	end if
 	
 	'--*---*---G_在庫Fへの登録更新処理---*---*---
 	if afZaikoTouroku = false then
-'		call cfCloseDatabase
+		objConn.RollbackTrans
 		exit function
 	end if
 	
 	'--*---*---G_入荷予定Fへの登録更新処理 ⇒ 追加---*---*---
 	if afNyukaTouroku = false then
-'		call cfCloseDatabase
+		objConn.RollbackTrans
 		exit function
 	end if
 	
 	'--*---*---自動生産処理---*---*---
 	if afJidoSeisan = false then
-		call cfCloseDatabase
+		objConn.RollbackTrans
 		exit function
 	end if
 	
-	
+	'在庫締状況のチェック（コミット直前）
+	If afCheckZaikoShimeJyokyo("3") Then
+		objConn.RollbackTrans
+		Exit Function
+	End If
 	
 	'ｺﾐｯﾄ
 	objConn.CommitTrans
 	
 	Set agobjRS = Nothing
-	
-	'データベース接続解除
-'	call cfCloseDatabase
 	
 	afDataTouroku = true
 	
@@ -889,9 +961,6 @@ function afKeihiKakunin()
 	Do until apobjRS.eof
 					
 		if err<>0 then
-			'ﾛｰﾙﾊﾞｯｸ
-			objConn.RollbackTrans	
-'			CALL csInsLog(1,apstrSQL,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 			'ﾒｯｾｰｼﾞ表示
 			call asErrorHTML_DATA(SQL_NG)
 			exit function
@@ -1024,15 +1093,11 @@ on error resume next
     select case cfMkArraySearchData(apstrSQL,apvalTblCnt,apvalTblData,false)
     case SQL_DATA_NONE
     '更新対象データ無し
-		'objConn.RollbackTrans		'ﾛｰﾙﾊﾞｯｸ
-        'call asErrorHTML(5)
         xStat = "SQL_DATA_NONE"
         exit function
     case SQL_NG
     'エラー
-		'objConn.RollbackTrans		'ﾛｰﾙﾊﾞｯｸ
 		Call csOutputLogTxt(err.number, "afExecUpdate(meisai.asp):" & err.Description & "【SQL】" & apstrSQL, "Error", "tgf310")
-        'call asErrorHTML(99)
         xStat = "SQL_NG"
         exit function
     end select
@@ -1054,7 +1119,6 @@ on error resume next
         end If
 	
 	    If Not asExecute_Furikae(apvalTblData(20,xIdx),apvalTblData(1,xIdx),apvalTblData(2,xIdx),apvalTblData(19,xIdx),apvalTblData(3,xIdx),apvalTblData(4,xIdx),agstrWKDate,apvalTblData(5,xIdx),1,"",xFurikaeDenpyo,3,xStat,xDenpyouNo) Then
-            objConn.RollbackTrans	'ﾛｰﾙﾊﾞｯｸ
             Select Case xStat
                 Case "SQL_NG"
                     call asErrorHTML(99)
@@ -1084,7 +1148,6 @@ on error resume next
     		
             'ｴﾗｰﾁｪｯｸ
             if err <> 0 then
-	            objConn.RollbackTrans	'ﾛｰﾙﾊﾞｯｸ
 	            Call csOutputLogTxt(err.number, "afWkKoushin(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error", "tgf310")
 	            call asErrorHTML(99)
 	            exit function
@@ -1189,7 +1252,6 @@ On error resume next
 	
 	Select Case cfMkArraySearchData_Param(apstrSQL, xParameterList, aglngTblJidoSeisanCount, agstrTblJidoSeisanData, "afJidoSeisan(meisai.asp)", "ggf010", false)
     Case SQL_NG, SQL_DATA_NONE
-	    objConn.RollbackTrans
         'クローズ
         objRS.close
         Set xParameterList = Nothing
@@ -1198,16 +1260,6 @@ On error resume next
 	Case Else
 		''SUCCESS
 	End Select
-    'objRS.Open apstrSQL,objConn,3
-		
-	'if err<>0 then
-	'	'ﾛｰﾙﾊﾞｯｸ
-	'	objConn.RollbackTrans	
-	''	'ﾒｯｾｰｼﾞ表示
-	'	agintError = 1
-	''	call asErrorHTML_DATA(SQL_NG)
-	'	exit function
-	'end if
 	
 	'Do until objRS.eof
 	For xIdx = 0 to UBOUND(agstrTblJidoSeisanData,2)
@@ -1217,7 +1269,6 @@ On error resume next
 						        CCur(agstrTblJidoSeisanData(14,xIdx)),agstrKessanD,agintGetudoFlg,      _
 						        xSendShime,true	) = False Then
 	       
-	       objConn.RollbackTrans
 	       'クローズ
 	       objRS.close
 	       Set xParameterList = Nothing
@@ -1395,8 +1446,6 @@ function afFurikaeTouroku()
     objConn.EXECUTE apstrSQL,apintRecCont
 			
     if err<>0 then
-	    'ﾛｰﾙﾊﾞｯｸ
-	    objConn.RollbackTrans	
 '		CALL csInsLog(1,apstrSQL,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 	    'ﾒｯｾｰｼﾞ表示
 	    call asErrorHTML_DATA(SQL_NG)
@@ -1518,8 +1567,6 @@ On error resume next
 	objRS.Open apstrSQL,objConn,3
 		
 	if err<>0 then
-		'ﾛｰﾙﾊﾞｯｸ
-		objConn.RollbackTrans	
 		'ﾒｯｾｰｼﾞ表示
 		agintError = 1
 		call asErrorHTML_DATA(SQL_NG)
@@ -1557,8 +1604,6 @@ On error resume next
 		agobjRS.Open apstrSQL,objConn,3
 		
 		if err<>0 then
-			'ﾛｰﾙﾊﾞｯｸ
-			objConn.RollbackTrans	
 			'ﾒｯｾｰｼﾞ表示
 			call asErrorHTML_DATA(SQL_NG)
 			exit function
@@ -1679,8 +1724,6 @@ On error resume next
 		    objConn.EXECUTE apstrSQL,apintRecCont
     				
 		    if err<>0 then
-			    'ﾛｰﾙﾊﾞｯｸ
-			    objConn.RollbackTrans	
 '				CALL csInsLog(1,apstrSQL,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 			    'ﾒｯｾｰｼﾞ表示
 			    call asErrorHTML_DATA(SQL_NG)
@@ -1766,8 +1809,6 @@ On error resume next
 			    objConn.EXECUTE apstrSQL,apintRecCont
     				
 			    if err<>0 then
-				    'ﾛｰﾙﾊﾞｯｸ
-				    objConn.RollbackTrans	
     '				CALL csInsLog(1,apstrSQL,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 				    'ﾒｯｾｰｼﾞ表示
 				    call asErrorHTML_DATA(SQL_NG)
@@ -1826,8 +1867,6 @@ On error resume next
 			    End if
     				
 			    if err<>0 then
-				    'ﾛｰﾙﾊﾞｯｸ
-				    objConn.RollbackTrans	
     '				CALL csInsLog(1,apstrSQL,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 				    'ﾒｯｾｰｼﾞ表示
 				    call asErrorHTML_DATA(SQL_NG)
@@ -1921,9 +1960,6 @@ On error resume next
 	            objConn.EXECUTE apstrSQL,apintRecCont
     				
 	            if err<>0 then
-		            'ﾛｰﾙﾊﾞｯｸ
-		            objConn.RollbackTrans	
-    '				CALL csInsLog(1,apstrSQL,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 		            'ﾒｯｾｰｼﾞ表示
 		            call asErrorHTML_DATA(SQL_NG)
 		            exit function
@@ -1968,8 +2004,6 @@ On error resume next
 		agobjRS.Open apstrSQL,objConn,3
 		
 		if err<>0 then
-			'ﾛｰﾙﾊﾞｯｸ
-			objConn.RollbackTrans	
 			'ﾒｯｾｰｼﾞ表示
 			call asErrorHTML_DATA(SQL_NG)
 			exit function
@@ -2090,14 +2124,9 @@ On error resume next
 		    objConn.EXECUTE apstrSQL,apintRecCont
 				
 			if err<>0 then
-				'ﾛｰﾙﾊﾞｯｸ
-				objConn.RollbackTrans	
-'				CALL csInsLog(1,apstrSQL,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 				'ﾒｯｾｰｼﾞ表示
 				call asErrorHTML_DATA(SQL_NG)
 				exit function
-			else
-'				CALL csInsLog(1,apstrSQL,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 			end if
 		else
 		    Do until agobjRS.eof: Do
@@ -2177,14 +2206,9 @@ On error resume next
 			    End if
     				
 			    if err<>0 then
-				    'ﾛｰﾙﾊﾞｯｸ
-				    objConn.RollbackTrans	
-    '				CALL csInsLog(1,apstrSQL,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 				    'ﾒｯｾｰｼﾞ表示
 				    call asErrorHTML_DATA(SQL_NG)
 				    exit function
-			    else
-    '				CALL csInsLog(1,apstrSQL,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 			    end if
 			    ''### Ver 005 常に部門単位で更新を行うものを分離 2013/10/15　by峰永 ---START
 			    
@@ -2244,8 +2268,6 @@ On error resume next
 	objRS.Open apstrSQL,objConn,3
 		
 	if err<>0 then
-		'ﾛｰﾙﾊﾞｯｸ
-		objConn.RollbackTrans	
 		'ﾒｯｾｰｼﾞ表示
 		agintError = 1
 		call asErrorHTML_DATA(SQL_NG)
@@ -2282,9 +2304,6 @@ On error resume next
 		objConn.EXECUTE apstrSQL
 				
 		if err<>0 then
-			'ﾛｰﾙﾊﾞｯｸ
-			objConn.RollbackTrans	
-'			CALL csInsLog(1,apstrSQL,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 			'ﾒｯｾｰｼﾞ表示
 			call asErrorHTML_DATA(SQL_NG)
 			exit function
@@ -2351,8 +2370,6 @@ On error resume next
 		apobjRS.Open apstrSQL,objConn,3
 	
 		if err<>0 then
-			'ﾛｰﾙﾊﾞｯｸ
-			objConn.RollbackTrans
 			'ﾒｯｾｰｼﾞ表示
 			call asErrorHTML_DATA(SQL_NG)
 			exit function
@@ -2738,16 +2755,18 @@ Sub asKekkaTbl()
             </td>
         </tr>
         <%next%>
-        <input type="hidden" name="hidKensakuHoukou" value="1">
-        <input type="hidden" name="hidRcdNumber" value="<% = agintRcdNum %>">
-        <input type="hidden" name="hidTotalData" value="<% = aglngTotalData %>">
-        <input type="hidden" name="hidHyoujiKensu" value="<% = agintHyoujiKensu %>">
-        <input type="hidden" name="hidPhase" value="1">
-        <input type="hidden" name="hidDispCnt" value="<%=Ubound(agstrTblData,2)%>">
-        <input type="hidden" name="hidWKDate" value="<%=agstrWKDate%>">
-        <input type="hidden" name="hidAllCnt" value="<% = agintAllCnt %>">
+        <input type="hidden" name="hidKensakuHoukou"          value="1">
+        <input type="hidden" name="hidRcdNumber"              value="<% = agintRcdNum %>">
+        <input type="hidden" name="hidTotalData"              value="<% = aglngTotalData %>">
+        <input type="hidden" name="hidHyoujiKensu"            value="<% = agintHyoujiKensu %>">
+        <input type="hidden" name="hidPhase"                  value="1">
+        <input type="hidden" name="hidDispCnt"                value="<% = Ubound(agstrTblData,2)%>">
+        <input type="hidden" name="hidWKDate"                 value="<% = agstrWKDate%>">
+        <input type="hidden" name="hidAllCnt"                 value="<% = agintAllCnt %>">
+        <input type="hidden" name="hidZaikoShimeJyokyoYM"     value="<% = apstrZaikoShimeJyokyoYM %>">
+        <input type="hidden" name="hidZaikoShimeJyokyoStatus" value="<% = apstrZaikoShimeJyokyoStatus %>">
         <!--ﾁｪｯｸ全件数-->
-        <input type="hidden" name="hidOutCnt" value="<% = agintAllCnt - agintPageCnt %>">
+        <input type="hidden" name="hidOutCnt"                 value="<% = agintAllCnt - agintPageCnt %>">
         <!--ﾁｪｯｸ件数-->
     </table>
 </center>
@@ -2786,6 +2805,8 @@ Sub asErrorHTML_DATA(apintErrorNumber)
                     <%case 3%>
                     <font color="red"><strong>在庫締処理を行ってから、確定処理を行ってください</strong></font>
                     <%case 4%>
+                    <font color="red"><strong>在庫締処理中のため確定処理を行えませんでした。時間をおいて再度実行してください。</strong></font>
+                    <%case 5%>
                     <font color="red"><strong>既に確定処理が行われています</strong></font>
                     <%case else%>
                     <font color="red"><strong>処理がタイムアウトになりました。<br>
