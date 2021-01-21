@@ -795,6 +795,9 @@ function afPageMove(vObj) {
 		, strDataList_SyokuzaiCd	: xstrDataList_SyokuzaiCd.join("\n")
 		, strDataList_Input_Recip	: xstrDataList_Input_Recip.join("\n")
 		, strDataList_Input_Zaiko	: xstrDataList_Input_Zaiko.join("\n")
+		
+		, hidZaikoShimeJyokyoYM		: $("#hidZaikoShimeJyokyoYM").val()
+		, hidZaikoShimeJyokyoStatus	: $("#hidZaikoShimeJyokyoStatus").val()
 	}
 //	asDebugShowMap(xDataMap);
 	asMeisaiDisplay(xDataMap, <%= P_CON_SHORI_MODE_PAGEMOVE %>);
@@ -853,6 +856,10 @@ function asMeisaiDisplay(vDataMap, vOutputPDFFlg) {
         		    $("img[name=imgUpdate]").css("display", "none");
         			afShowMessage(xstrReturnItems);
         			break;
+				case 'shime_processing':	// 在庫締処理中
+					$("img[name=imgUpdate]").css("display", "none");
+					afShowMessage("在庫締処理中のため検索結果を表示できません。時間をおいて再度実行してください。");
+					break;
         		default:	// 正常終了
         			// 明細Divを表示化
         			$("#divMeisai").show();
@@ -923,6 +930,9 @@ function asUpdate() {
 		, strDataList_SyokuzaiCd	: xstrDataList_SyokuzaiCd.join("\n")
 		, strDataList_Input_Recip	: xstrDataList_Input_Recip.join("\n")
 		, strDataList_Input_Zaiko	: xstrDataList_Input_Zaiko.join("\n")
+		
+		, hidZaikoShimeJyokyoYM		: $("#hidZaikoShimeJyokyoYM").val()
+		, hidZaikoShimeJyokyoStatus	: $("#hidZaikoShimeJyokyoStatus").val()
 	}
 //	asDebugShowMap(xDataMap);
 	asMeisaiDisplay_Update(xDataMap);

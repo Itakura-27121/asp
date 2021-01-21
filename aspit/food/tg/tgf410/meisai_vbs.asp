@@ -30,7 +30,9 @@ Response.Charset = "Shift_JIS"
 	Dim xstrDataList_Input_Recip	'-- レシピ登録単位（生産数）
 	Dim xstrDataList_Input_Zaiko	'-- 在庫単位（生産数）
 
-
+	'在庫締状況
+	Dim apstrZaikoShimeJyokyoYM     '-- 在庫締状況年月
+	Dim apstrZaikoShimeJyokyoStatus '-- 在庫締状況ｽﾃｰﾀｽ
 
 Sub asInitialize_Meisai()
 '************************************************************************
@@ -120,6 +122,55 @@ Sub asInitialize_Meisai()
 
 	
 End Sub
+
+
+Function afGetZaikoShimeJyokyo(ByRef vZaikoShimeJyokyoYM, ByRef vZaikoShimeJyokyoStatus)
+'************************************************************************
+'*  関数名      : Function afGetZaikoShimeJyokyo()
+'*  機能概要    : 在庫締処理状況の取得
+'*  引数        : vZaikoShimeJyokyoYM, vZaikoShimeJyokyoStatus
+'*  備考        : 
+'*  更新履歴    : Rev 21.1.21  新規作成 by 鈴木
+'************************************************************************
+	Dim xSql
+	Dim xParameterList
+	Dim xTempCnt
+	Dim xTempTbl()
+	
+	afGetZaikoShimeJyokyo = False
+	
+	'在庫ｺﾝﾄﾛｰﾙﾏｽﾀの値を取得
+	Set xParameterList = New ParameterList
+	'SQL文
+	xSql = ""
+	xSql = xSql & "SELECT 企業CD"
+	xSql = xSql & "     , 締年月"
+	xSql = xSql & "     , 処理ｽﾃｰﾀｽ"
+	xSql = xSql & "  FROM VG_在庫締最新状況"
+	xSql = xSql & " WHERE 企業CD = ?"
+	Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)    '企業CD:Numeric(8, 0)
+	'SQL実行
+	xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "afGetZaikoShimeJyokyo(meisai_vbs.asp)", apstrLogName, apblnConst_DebugMode)
+	Select Case xResultCode
+		Case SQL_DATA_NONE
+			Call csOutputSqlLogError_Param("afGetZaikoShimeJyokyo(meisai_vbs.asp):SQL_DATA_NONE", xSql, xParameterList)
+			apintResult = P_CON_MEISAI_RESULT_DATA_NONE
+			Set xParameterList = Nothing
+			Exit Sub
+		Case SQL_SUCCESS
+			vZaikoShimeJyokyoYM     = CStr(xTempTbl(1, 0))
+			vZaikoShimeJyokyoStatus = CStr(xTempTbl(2, 0))
+		Case Else 'SQL_NG
+			apintResult = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, P_CON_MEISAI_RESULT_ERROR)
+			Set xParameterList = Nothing
+			Exit Sub
+	End Select
+	
+	'正常終了
+	afGetZaikoShimeJyokyo = True
+	
+End Function
+
 
 Function afUpdateWK_Seisansu(ByVal vstrSessionID, _
 							 ByVal vstrStartUpDateTime, _
