@@ -500,8 +500,13 @@ On Error Resume Next
 			Call asDisplayMsg(91)
 			Exit Function
 		Case SQL_SUCCESS
-			apstrZaikoShimeJyokyoYM     = xTempTbl(1,0)
-			apstrZaikoShimeJyokyoStatus = xTempTbl(2,0)
+			apstrZaikoShimeJyokyoYM     = CStr(xTempTbl(1,0))
+			apstrZaikoShimeJyokyoStatus = CStr(xTempTbl(2,0))
+			If apstrZaikoShimeJyokyoStatus = "1" Then
+				Call csOutputLogTxt(err.number, "afExecIsanTorikeshi(meisai.asp):在庫締処理中のため違算消込できませんでした。時間をおいて再度実行してください。" , "Error", "GKF130")
+				Call asDisplayMsg(6)
+				Exit Function
+			End If
 	End Select
 	
 	
