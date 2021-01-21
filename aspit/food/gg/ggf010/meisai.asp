@@ -480,8 +480,8 @@ Function afCheckZaikoShimeJyokyo(vPhase)
 	'処理タイミングに応じたチェック実施
 	Select Case vPhase
 		Case ""
-			apstrZaikoShimeJyokyoYM     = xData(1, 0)
-			apstrZaikoShimeJyokyoStatus = xData(2, 0)
+			apstrZaikoShimeJyokyoYM     = CStr(xData(1, 0))
+			apstrZaikoShimeJyokyoStatus = CStr(xData(2, 0))
 			'初期表示時、締処理中の場合はNG
 			If apstrZaikoShimeJyokyoStatus = "1" Then
 				Call csOutputLogTxt(err.number, "afCheckZaikoShimeJyokyo(meisai.asp):在庫締処理中です。時間をおいて再度実行してください。", "Error", "ggf010")
