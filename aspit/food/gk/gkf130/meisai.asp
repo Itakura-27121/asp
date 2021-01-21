@@ -24,6 +24,7 @@
 '*              : Rev 16.10.12 違算消込で数量0に訂正した場合に、その月に他の仕入データが無いと最終仕入単価が0で更新される不具合修正 by 森川
 '*              : Rev 19.5.8 軽減税率対応(s-57)のため処理を追加 by 小川
 '*              : Rev 19.7.31  【保守対応】LOOP JOIN 追加によるレスポンス対応 by tamura
+'*              : Rev 21.1.21  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
 '************************************************************************
 	'グローバル定数定義
 	Const TABLE_WIDTH = "780px"
@@ -61,6 +62,10 @@
 	Dim apstrZaikoCtrlShimeYM
     Dim aplngKeihiKeijoKbn      '経費科目在庫計上区分(0:計上しない、1:計上する)
     Dim aplngTankaKbnS          '単価計算区分2(0:部門単位、1:店舗単位)
+	'在庫締状況
+	Dim apstrZaikoShimeJyokyoYM     '在庫締状況年月
+	Dim apstrZaikoShimeJyokyoStatus '在庫締状況ｽﾃｰﾀｽ
+
 %>
 <html>
 <head>
@@ -479,6 +484,28 @@ On Error Resume Next
 	
 	
 	'----------------------------------------------
+	' 在庫締状況チェック
+	'----------------------------------------------
+	apstrZaikoShimeJyokyoYM     = ""
+	apstrZaikoShimeJyokyoStatus = ""
+	xSql = ""
+	xSql = xSql & "SELECT 企業CD"
+	xSql = xSql & "     , 締年月"
+	xSql = xSql & "     , 処理ｽﾃｰﾀｽ"
+	xSql = xSql & "  FROM VG_在庫締最新状況"
+	xSql = xSql & " WHERE 企業CD = " & apintKigyoCd
+	Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, False)
+		Case SQL_NG
+			Call csOutputLogTxt(err.number, "afExecIsanTorikeshi(meisai.asp):" & err.Description & "【SQL】" & xSql , "Error", "GKF130")
+			Call asDisplayMsg(91)
+			Exit Function
+		Case SQL_SUCCESS
+			apstrZaikoShimeJyokyoYM     = xTempTbl(1,0)
+			apstrZaikoShimeJyokyoStatus = xTempTbl(2,0)
+	End Select
+	
+	
+	'----------------------------------------------
 	' 在庫ｺﾝﾄﾛｰﾙチェック
 	'----------------------------------------------
 	apblnZaikoCtrlExists = False
@@ -610,8 +637,34 @@ On Error Resume Next
 		objConn.RollbackTrans
 		Exit Function
 	End If
-	objConn.CommitTrans
 	
+	'----------------------------------------------
+	' 在庫締状況チェック（コミット前）
+	'----------------------------------------------
+	If apblnZaikoCtrlExists = True Then
+		xSql = ""
+		xSql = xSql & "SELECT 企業CD"
+		xSql = xSql & "     , 締年月"
+		xSql = xSql & "     , 処理ｽﾃｰﾀｽ"
+		xSql = xSql & "  FROM VG_在庫締最新状況"
+		xSql = xSql & " WHERE 企業CD    = " & apintKigyoCd
+		xSql = xSql & "   AND 締年月    = '" & apstrZaikoShimeJyokyoYM & "'"
+		xSql = xSql & "   AND 処理ｽﾃｰﾀｽ = " & apstrZaikoShimeJyokyoStatus
+		Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, False)
+			Case SQL_NG
+				Call csOutputLogTxt(err.number, "afExecIsanTorikeshi(meisai.asp):" & err.Description & "【SQL】" & xSql , "Error", "GKF130")
+				Call asDisplayMsg(91)
+				Exit Function
+			Case SQL_DATA_NONE '締状況に変化あり
+				Call csOutputLogTxt(err.number, "afExecIsanTorikeshi(meisai.asp):在庫締処理中のため違算消込できませんでした。時間をおいて再度実行してください。" , "Error", "GKF130")
+				Call asDisplayMsg(6)
+				objConn.RollbackTrans
+				Exit Function
+		End Select
+	End If
+	
+	'コミット
+	objConn.CommitTrans
 	
 	'正常終了
 	afExecIsanTorikeshi = True
@@ -1756,6 +1809,7 @@ Sub asDisplayMsg(apintMsgCd)
 '*  備考        :
 '*  更新履歴    : 2001/04/13 Ver 001 版数を001とする  by 林田
 '*              : 2006/10/13 Ver 6.10.13 違算消込機能追加 by T.Yoshimura
+'*              : Rev 21.1.21  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
 '************************************************************************
 Dim apstrMsg
 	Select Case apintMsgCd
@@ -1769,6 +1823,8 @@ Dim apstrMsg
 		apstrMsg = "未検品の伝票は違算消込できません"
 	Case 5
 		apstrMsg = apKaikakeShime
+	Case 6
+		apstrMsg = "在庫締処理中のため違算消込できませんでした。時間をおいて再度実行してください。"
 	Case Else
 		'apstrMsg = "データベースエラー<br>(管理者に問い合わせてください)"
 		apstrMsg = "処理がタイムアウトになりました<br>時間をおいて再度実行してください"
