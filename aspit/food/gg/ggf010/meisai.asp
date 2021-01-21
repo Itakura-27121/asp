@@ -2805,9 +2805,9 @@ Sub asErrorHTML_DATA(apintErrorNumber)
                     <%case 3%>
                     <font color="red"><strong>在庫締処理を行ってから、確定処理を行ってください</strong></font>
                     <%case 4%>
-                    <font color="red"><strong>在庫締処理中のため確定処理を行えませんでした。時間をおいて再度実行してください。</strong></font>
-                    <%case 5%>
                     <font color="red"><strong>既に確定処理が行われています</strong></font>
+                    <%case 5%>
+                    <font color="red"><strong>在庫締処理中のため確定処理を行えませんでした。時間をおいて再度実行してください。</strong></font>
                     <%case else%>
                     <font color="red"><strong>処理がタイムアウトになりました。<br>
                         時間をおいて再度実行してください</strong></font>
