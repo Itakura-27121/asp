@@ -156,7 +156,7 @@ Function afGetZaikoShimeJyokyo(ByRef vZaikoShimeJyokyoYM, ByRef vZaikoShimeJyoky
 			Call csOutputSqlLogError_Param("afGetZaikoShimeJyokyo(meisai_vbs.asp):SQL_DATA_NONE", xSql, xParameterList)
 			apintResult = P_CON_MEISAI_RESULT_DATA_NONE
 			Set xParameterList = Nothing
-			Exit SFunctionub
+			Exit Function
 		Case SQL_SUCCESS
 			vZaikoShimeJyokyoYM     = CStr(xTempTbl(1, 0))
 			vZaikoShimeJyokyoStatus = CStr(xTempTbl(2, 0))
