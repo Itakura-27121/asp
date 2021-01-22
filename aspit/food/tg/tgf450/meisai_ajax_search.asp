@@ -54,6 +54,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 15.11.30  共通セレクト項目（店舗・部門）が空の場合、エラーとなるように対応 by 森川
 '*              : Rev 16.01.29 No.15_021 生産管理(ベーカリー店舗内向け) by 佐藤
 '*              : Rev 16.5.24  No.15_021 生産管理(ベーカリー店舗内向け) 2次ﾌｪｰｽﾞ by 高木
+'*              : Rev 21.1.22  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
 '************************************************************************
 	'■変数宣言
 	Dim xintList				'選択データの値（企業CD）
@@ -195,6 +196,7 @@ Sub asRequestDataSet
 '*              : Rev 15.11.30  共通セレクト項目（店舗・部門）が空の場合、エラーとなるように対応 by 森川
 '*              : Rev 16.01.29 No.15_021 生産管理(ベーカリー店舗内向け) by 佐藤
 '*              : Rev 16.5.24  No.15_021 生産管理(ベーカリー店舗内向け) 2次ﾌｪｰｽﾞ by 高木
+'*              : Rev 21.1.22  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
 '************************************************************************
     Dim xstrText
 	
@@ -209,12 +211,14 @@ Sub asRequestDataSet
 	'----------------------------------------------
 	Set objBASP = Server.CreateObject("BASP21")
 
-	apstrLogName   	 = cfRequestToCStr("strLogName")
-	apintKessanDay   = cfRequestToCStr("hidKessanDay")
-	apintGatsudoFlg  = cfRequestToCStr("hidGatsudoFlg")
-	apstrKitenDay    = cfRequestToCStr("strKitenDay")
-    apintOutputFlg   = cfRequestToCLng("intOutputFlg", 0)
-
+	apstrLogName                = cfRequestToCStr("strLogName")
+	apintKessanDay              = cfRequestToCStr("hidKessanDay")
+	apintGatsudoFlg             = cfRequestToCStr("hidGatsudoFlg")
+	apstrKitenDay               = cfRequestToCStr("strKitenDay")
+    apintOutputFlg              = cfRequestToCLng("intOutputFlg", 0)
+	apstrZaikoShimeJyokyoYM     = cfRequestToCStr("hidZaikoShimeJyokyoYM")
+	apstrZaikoShimeJyokyoStatus = cfRequestToCStr("hidZaikoShimeJyokyoStatus")
+	
     If apstrwkComType <> CON_TENPO then
         If Not IsNumeric(cfRequestToCStr("intTenpo")) Then
             '共通セレクト項目の空白チェックエラー
@@ -326,7 +330,8 @@ Sub asRequestDataSet
         Else
 		    aplngHaikiRiyuInit   = cfRequestToCLng("lngHaikiRiyuInit", 0)
         End If
-	
+		
+		
 	Case P_CON_SHORI_MODE_ROWADD
 	'◆廃棄理由追加処理◆
 		apstrZaikoShimeYM	= cfRequestToCStr("hidZaikoShimeYM")
@@ -348,7 +353,7 @@ Sub asRequestDataSet
 		apstrDataList_Err_Warning   = cfRequestToCStr("strDataList_Err_Warning")
 		apstrDisp_Num	            = cfRequestToCStr("strDisp_Num")
 		aplngHaikiRiyuInit          = cfRequestToCLng("lngHaikiRiyuInit", 0)
-
+		
 	End Select
 
 	'-- ページ遷移による表示ページの制御用変数セット
@@ -369,20 +374,45 @@ Sub asMeisai_Search_ajaxMain()
 '*  備考        : 
 '*  更新履歴    : Rev 13.10.2 新規作成 by 内田
 '*			    : Rev 15.2.19 在庫締処理中チェックの追加 by 末永
+'*              : Rev 21.1.22  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
 '************************************************************************
     Dim xTemp
     Dim xRet
     Dim xstrZaikoShimeYM
     Dim xstrZaikoShimeYMNext2
+	Dim xstrZaikoShimeJyokyoYM
+	Dim xstrZaikoShimeJyokyoStatus
 
-	'在庫締処理中か否かのチェック
-	If Not cfGetZaikoShimeShoriChuGatsudo(aplngLogonKigyoCd, apZaikoShimeShoriGatsudo) Then
-        apintResult = cfIIf(apblnRetryPossible_tg,G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, P_CON_MEISAI_RESULT_ERROR)
-		Exit Sub
-	End If
-	If apZaikoShimeShoriGatsudo <> "" Then
-		apintResult = P_CON_MEISAI_RESULT_ZAIKOSHIME '在庫締処理中です
-		Exit Sub
+	'----------------------------------------------
+	' 在庫締状況チェック ※明細表示または更新時のみ
+	'----------------------------------------------
+	If (apintOutputFlg = P_CON_SHORI_MODE_MEISAI) Or (apintOutputFlg = P_CON_SHORI_MODE_SEARCH) OR (apintOutputFlg = P_CON_SHORI_MODE_UPDATE) Then
+		
+		'在庫締状況を取得
+		If Not(afGetZaikoShimeJyokyo(xstrZaikoShimeJyokyoYM, xstrZaikoShimeJyokyoStatus)) Then
+			Exit Sub
+		End If
+		
+		'明細表示時⇒変数に保持し、処理中の場合はエラーとする
+		If (apintOutputFlg = P_CON_SHORI_MODE_MEISAI) Or (apintOutputFlg = P_CON_SHORI_MODE_SEARCH) Then
+			apstrZaikoShimeJyokyoYM     = xstrZaikoShimeJyokyoYM
+			apstrZaikoShimeJyokyoStatus = xstrZaikoShimeJyokyoStatus
+			If (apstrZaikoShimeJyokyoStatus = "1") Then
+				Call csOutputLogTxt(err.number, "asMeisai_Search_ajaxMain(meisai_ajax_search.asp):在庫締処理中のため検索結果を表示できません。", "Error", "tgf450")
+				apintResult = P_CON_MEISAI_RESULT_ZAIKOSHIME
+				Exit Sub
+			End If
+		End If
+		
+		'更新時⇒明細表示時の取得値と変動がある場合はエラーとする
+		If (apintOutputFlg = P_CON_SHORI_MODE_UPDATE) Then
+			If (apstrZaikoShimeJyokyoYM <> xstrZaikoShimeJyokyoYM) Or (apstrZaikoShimeJyokyoStatus <> xstrZaikoShimeJyokyoStatus) Then
+				Call csOutputLogTxt(err.number, "asMeisai_Search_ajaxMain(meisai_ajax_search.asp):在庫締処理中のため検索結果を表示できません。", "Error", "tgf450")
+				apintResult = P_CON_MEISAI_RESULT_ZAIKOSHIME
+				Exit Sub
+			End If
+		End If
+		
 	End If
 
     '[M_発注ｺﾝﾄﾛｰﾙ].[発注分類表示制御使用ﾌﾗｸﾞ_部門]を取得

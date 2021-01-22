@@ -1005,6 +1005,7 @@ function afGetDispCnt(vVal){
 '*  更新履歴    : Rev 13.10.2 新規作成 by 内田
 '*              : Rev 14.3.18 検索条件『入力単位』追加対応 by 内田
 '*              : Rev 16.01.29 No.15_021 生産管理(ベーカリー店舗内向け) by 佐藤
+'*              : Rev 21.1.22  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
 '************************************************************************
 %>
 function afPageMove(vObj) {
@@ -1128,6 +1129,8 @@ function afPageMove(vObj) {
 		    , strDataList_Err_Warning   : xstrDataList_Err_Warning.join("\n")
             , strShiborikomi            : xShiborikomi
             , lngHaikiRiyuInit          : $("#hidHaikiRiyuInit").val()
+			, hidZaikoShimeJyokyoYM		: $("#hidZaikoShimeJyokyoYM").val()
+			, hidZaikoShimeJyokyoStatus	: $("#hidZaikoShimeJyokyoStatus").val()
         }
     }else{
         //追加ボタン
@@ -1161,7 +1164,8 @@ function afPageMove(vObj) {
 		    , strDisp_Num	            : xstrDisp_Num
             , strShiborikomi            : xShiborikomi
             , lngHaikiRiyuInit          : $("#hidHaikiRiyuInit").val()
-
+			, hidZaikoShimeJyokyoYM		: $("#hidZaikoShimeJyokyoYM").val()
+			, hidZaikoShimeJyokyoStatus	: $("#hidZaikoShimeJyokyoStatus").val()
         }
 	}
 
@@ -1255,6 +1259,7 @@ function asMeisaiDisplay(vDataMap) {
 '*              : Rev 14.3.18 検索条件『入力単位』追加対応 by 内田
 '*				: Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 16.1.29 No.15_021 生産管理(ベーカリー店舗内向け)廃棄理由の初期値設定対応 by 佐藤
+'*              : Rev 21.1.22  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
 '************************************************************************
 %>
 function asUpdate() {
@@ -1304,7 +1309,8 @@ function asUpdate() {
 	    , strDataList_Row_Num	    : xstrDataList_Row_Num.join("\n")
 	    , strDataList_Select_Riyu	: xstrDataList_Select_Riyu.join("\n")
 	    , strDataList_Input_Suryo	: xstrDataList_Input_Suryo.join("\n")
-
+		, hidZaikoShimeJyokyoYM		: $("#hidZaikoShimeJyokyoYM").val()
+		, hidZaikoShimeJyokyoStatus	: $("#hidZaikoShimeJyokyoStatus").val()
     }
 
 	asMeisaiDisplay_Update(xDataMap);

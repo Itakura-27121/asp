@@ -9,6 +9,7 @@
 '*                　: 2014/05/21   Rev 14.5.21 レシピ展開DLLオブジェクト作成処理外出し by 福岡
 '*					: Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*                  : Rev 16.5.24  NOLOCKヒント追加 by 高木
+'*                  : Rev 21.1.22  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
 '************************************************************************
 %>
 <%
@@ -126,7 +127,6 @@ Function afUpdateHaiki( ByVal vSessionId,   ByVal vCreateDate,  ByVal vHaikibi, 
                         ByVal vblnLogFlg)
 '************************************************************************
 '*  関数名　　: Function afUpdateHaiki() 
-'*  版数　　　: 001
 '*  機能概要　: 廃棄処理の実行
 '*  引数　　　: vSessionId  ： セッションID
 '*  引数　　　: vCreateDate ： 作成日時
@@ -144,6 +144,7 @@ Function afUpdateHaiki( ByVal vSessionId,   ByVal vCreateDate,  ByVal vHaikibi, 
 '*  更新履歴　: 2013/10/07 Rev 13.10.7 新規作成 by 福岡
 '*          　: 2014/05/21 Rev 14.5.21 レシピ展開DLLオブジェクト作成処理変更 by 福岡
 '*			  : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*            : Rev 21.1.22  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
 '************************************************************************
 	Dim xModuleNm
 	
@@ -158,7 +159,10 @@ Function afUpdateHaiki( ByVal vSessionId,   ByVal vCreateDate,  ByVal vHaikibi, 
 	
 	Dim xHonbuTanka
 	Dim xZaikoCnt
-
+	
+	Dim xblnZaikoShimeCheck '在庫締状況のチェックフラグ
+	xblnZaikoShimeCheck = True
+	
 	xModuleNm = "afUpdateHaiki(" & P_CON_PG_FILENM & ")"
 
     Call csCollectOperationLog("更新実行")
@@ -213,7 +217,29 @@ Function afUpdateHaiki( ByVal vSessionId,   ByVal vCreateDate,  ByVal vHaikibi, 
     ' ▼▼▼ 取得した≪更新対象≫毎にループ ここから ▼▼▼
     For xIdx = 0 To UBound(apstrUpdateList, 2)
 		Do	'-- ループ制御（ループ中の次ループへをexit Doにて実装）
-
+		
+		'----------------------------------------------
+		' 在庫締状況のチェック（トランザクション前） ※一度NGとなったら以降は全てNG
+		'----------------------------------------------
+		If xblnZaikoShimeCheck Then
+			Dim xstrZaikoShimeJyokyoYM
+			Dim xstrZaikoShimeJyokyoStatus
+			If afGetZaikoShimeJyokyo(xstrZaikoShimeJyokyoYM, xstrZaikoShimeJyokyoStatus) Then
+				If (apstrZaikoShimeJyokyoYM <> xstrZaikoShimeJyokyoYM) Or (apstrZaikoShimeJyokyoStatus <> xstrZaikoShimeJyokyoStatus) Then
+					Call csOutputLogTxt(err.number, "afUpdateHaiki(meisai_haiki_update.asp):在庫締状況変動のため以降の処理を全てNGとする", "Error", "tgf450")
+					xblnZaikoShimeCheck = False
+				End If
+			Else
+				Call csOutputLogTxt(err.number, "afUpdateHaiki(meisai_haiki_update.asp):在庫締状況取得エラー", "Error", "tgf450")
+				xblnZaikoShimeCheck = False
+			End If
+		End If
+		If Not xblnZaikoShimeCheck Then
+			xErrFlg = True
+			Exit Do
+		End If
+		
+		
 		'◆◆◆トランザクション開始
 		objConn.BeginTrans
 
@@ -472,7 +498,30 @@ Function afUpdateHaiki( ByVal vSessionId,   ByVal vCreateDate,  ByVal vHaikibi, 
                 End Select
             Next
         End Select
-
+		
+		'----------------------------------------------
+		' 在庫締状況のチェック（コミット前） ※一度NGとなったら以降は全てNG
+		'----------------------------------------------
+		If xblnZaikoShimeCheck Then
+			Dim xstrZaikoShimeJyokyoYM
+			Dim xstrZaikoShimeJyokyoStatus
+			If afGetZaikoShimeJyokyo(xstrZaikoShimeJyokyoYM, xstrZaikoShimeJyokyoStatus) Then
+				If (apstrZaikoShimeJyokyoYM <> xstrZaikoShimeJyokyoYM) Or (apstrZaikoShimeJyokyoStatus <> xstrZaikoShimeJyokyoStatus) Then
+					Call csOutputLogTxt(err.number, "afUpdateHaiki(meisai_haiki_update.asp):在庫締状況変動のため以降の処理を全てNGとする", "Error", "tgf450")
+					xblnZaikoShimeCheck = False
+				End If
+			Else
+				Call csOutputLogTxt(err.number, "afUpdateHaiki(meisai_haiki_update.asp):在庫締状況取得エラー", "Error", "tgf450")
+				xblnZaikoShimeCheck = False
+			End If
+		End If
+		If Not xblnZaikoShimeCheck Then
+			'-- ロールバックして次ループへ
+			objConn.RollbackTrans
+			xErrFlg = True
+			Exit Do
+		End If
+		
        '◆◆◆トランザクション終了（コミット）
     	'-- コミット
 	    objConn.CommitTrans
