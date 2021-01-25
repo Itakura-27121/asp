@@ -940,6 +940,9 @@ function asMeisaiSearch(vSearchFlg) {
         		case 'haiki_target_err':	// メニュー廃棄対象外
         			afShowMessage("本部・配送部門でﾒﾆｭｰ廃棄は行えません");
         			break;
+        		case 'shime_processing':	// 在庫締処理中
+        			afShowMessage("在庫締処理中のため検索結果を表示できません。時間をおいて再度実行してください。");
+        			break;
         		default:	// 正常終了
         			//再検索確認フラグOFF
         			$("#hidDispFlg").val(0);
