@@ -659,6 +659,7 @@ On Error Resume Next
 			Case SQL_NG
 				Call csOutputLogTxt(err.number, "afExecIsanTorikeshi(meisai.asp):" & err.Description & "【SQL】" & xSql , "Error", "GKF130")
 				Call asDisplayMsg(91)
+				objConn.RollbackTrans
 				Exit Function
 			Case SQL_DATA_NONE '締状況に変化あり
 				Call csOutputLogTxt(err.number, "afExecIsanTorikeshi(meisai.asp):在庫締処理中のため違算消込できませんでした。時間をおいて再度実行してください。" , "Error", "GKF130")
