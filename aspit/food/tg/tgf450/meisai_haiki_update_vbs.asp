@@ -162,6 +162,8 @@ Function afUpdateHaiki( ByVal vSessionId,   ByVal vCreateDate,  ByVal vHaikibi, 
 	
 	Dim xblnZaikoShimeCheck '在庫締状況のチェックフラグ
 	xblnZaikoShimeCheck = True
+	Dim xstrZaikoShimeJyokyoYM
+	Dim xstrZaikoShimeJyokyoStatus
 	
 	xModuleNm = "afUpdateHaiki(" & P_CON_PG_FILENM & ")"
 
@@ -222,8 +224,6 @@ Function afUpdateHaiki( ByVal vSessionId,   ByVal vCreateDate,  ByVal vHaikibi, 
 		' 在庫締状況のチェック（トランザクション前） ※一度NGとなったら以降は全てNG
 		'----------------------------------------------
 		If xblnZaikoShimeCheck Then
-			Dim xstrZaikoShimeJyokyoYM
-			Dim xstrZaikoShimeJyokyoStatus
 			If afGetZaikoShimeJyokyo(xstrZaikoShimeJyokyoYM, xstrZaikoShimeJyokyoStatus) Then
 				If (apstrZaikoShimeJyokyoYM <> xstrZaikoShimeJyokyoYM) Or (apstrZaikoShimeJyokyoStatus <> xstrZaikoShimeJyokyoStatus) Then
 					Call csOutputLogTxt(err.number, "afUpdateHaiki(meisai_haiki_update.asp):在庫締状況変動のため以降の処理を全てNGとする", "Error", "tgf450")
@@ -503,8 +503,6 @@ Function afUpdateHaiki( ByVal vSessionId,   ByVal vCreateDate,  ByVal vHaikibi, 
 		' 在庫締状況のチェック（コミット前） ※一度NGとなったら以降は全てNG
 		'----------------------------------------------
 		If xblnZaikoShimeCheck Then
-			Dim xstrZaikoShimeJyokyoYM
-			Dim xstrZaikoShimeJyokyoStatus
 			If afGetZaikoShimeJyokyo(xstrZaikoShimeJyokyoYM, xstrZaikoShimeJyokyoStatus) Then
 				If (apstrZaikoShimeJyokyoYM <> xstrZaikoShimeJyokyoYM) Or (apstrZaikoShimeJyokyoStatus <> xstrZaikoShimeJyokyoStatus) Then
 					Call csOutputLogTxt(err.number, "afUpdateHaiki(meisai_haiki_update.asp):在庫締状況変動のため以降の処理を全てNGとする", "Error", "tgf450")
