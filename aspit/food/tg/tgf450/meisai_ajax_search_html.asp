@@ -123,6 +123,7 @@ Sub asCreateHtml_Meisai_Search_Main()
 '*              : Rev 14.3.18 検索条件『入力単位』追加対応 by 内田
 '*				: Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 16.01.29 No.15_021 生産管理(ベーカリー店舗内向け) by 佐藤
+'*              : Rev 21.1.22  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
 '************************************************************************
 	Dim xIdx
 	Dim xIdx2
@@ -872,12 +873,14 @@ Sub asCreateHtml_Meisai_Search_Main()
     <%End If %>
     
 		<%'更新処理用hidden項目 %>
-		<input type="hidden" id="hidKessanDay"			value="<%= apintKessanDay %>" />
-		<input type="hidden" id="hidGatsudoFlg"			value="<%= apintGatsudoFlg %>" />
-		<input type="hidden" id="hidZaikoShimeYM"		value="<%= apstrZaikoShimeYM %>" />
-		<input type="hidden" id="hidZaikoKanri"  	    value="<%= apintZaikoKanriFlg %>" />
-		<input type="hidden" id="hidTotalTextCnt"  	    value="<%= xTotalTextCnt %>">
-		<input type="hidden" id="hidHaikiRiyuInit"  	value="<%= aplngHaikiRiyuInit %>">
+		<input type="hidden" id="hidKessanDay"				value="<%= apintKessanDay %>" />
+		<input type="hidden" id="hidGatsudoFlg"				value="<%= apintGatsudoFlg %>" />
+		<input type="hidden" id="hidZaikoShimeYM"			value="<%= apstrZaikoShimeYM %>" />
+		<input type="hidden" id="hidZaikoKanri"				value="<%= apintZaikoKanriFlg %>" />
+		<input type="hidden" id="hidTotalTextCnt"		    value="<%= xTotalTextCnt %>">
+		<input type="hidden" id="hidHaikiRiyuInit"			value="<%= aplngHaikiRiyuInit %>">
+		<input type="hidden" id="hidZaikoShimeJyokyoYM"  	value="<%= apstrZaikoShimeJyokyoYM  %>">
+		<input type="hidden" id="hidZaikoShimeJyokyoStatus"	value="<%= apstrZaikoShimeJyokyoStatus  %>">
 	</div>
 
 <%

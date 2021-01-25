@@ -23,8 +23,9 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 更新処理時のajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 13.7.24 新規作成 by 高木
-'*            　: 2014/05/21 Rev 14.5.21 レシピ展開DLLオブジェクト作成処理変更 by 福岡
+'*              : 2014/05/21 Rev 14.5.21 レシピ展開DLLオブジェクト作成処理変更 by 福岡
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 21.1.21  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
 '************************************************************************
 	'■変数宣言
 	Dim xintTenpo				'-- 店舗
@@ -49,9 +50,6 @@ Response.Charset = "Shift_JIS"
 	' POSTされた値を取得
 	'--------------------------------------------------
 	Call asRequestDataSet_Update()
-	
-
-	
 	
 	'--------------------------------------------------
 	' DB接続
@@ -100,6 +98,7 @@ Sub asRequestDataSet_Update
 '*  引数        : 無し
 '*  備考        : JavaScriptのAjax呼出時に「afAjaxSearch_EscapeSJIS」で変換した項目はobjBASPを使用する必要があります
 '*  更新履歴    : Rev 13.7.24 新規作成 by 高木
+'*              : Rev 21.1.21  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
 '************************************************************************
 	
 	'----------------------------------------------
@@ -134,7 +133,10 @@ Sub asRequestDataSet_Update
 	xstrDataList_SyokuzaiCd		= cfRequestToCStr("strDataList_SyokuzaiCd")
 	xstrDataList_Input_Recip	= cfRequestToCStr("strDataList_Input_Recip")
 	xstrDataList_Input_Zaiko	= cfRequestToCStr("strDataList_Input_Zaiko")
-
+	
+	apstrZaikoShimeJyokyoYM		= cfRequestToCStr("hidZaikoShimeJyokyoYM")
+	apstrZaikoShimeJyokyoStatus	= cfRequestToCStr("hidZaikoShimeJyokyoStatus")
+	
 	Set objBASP = Nothing
 	
 End Sub
@@ -304,6 +306,7 @@ Function afUpdateTran_Meisai_Update(ByVal vGetWKData())
 '*  更新履歴    : Rev 13.7.24 新規作成 by 高木
 '*            　: 2014/05/21 Rev 14.5.21 レシピ展開DLLオブジェクト作成処理変更 by 福岡
 '*              : Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 21.1.21  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -317,7 +320,10 @@ Function afUpdateTran_Meisai_Update(ByVal vGetWKData())
 	Dim xTarget
 	Dim xTenpoKbn
 	Dim xTanaDay
-
+	
+	Dim xblnZaikoShimeCheck '在庫締状況のチェックフラグ
+	xblnZaikoShimeCheck = True
+	
 	If cfConnectDatabase = False Then
 		Response.End
 	End If	
@@ -343,7 +349,31 @@ Function afUpdateTran_Meisai_Update(ByVal vGetWKData())
 	'▼▼▼ 取得した≪手動生産入庫食材≫毎にループ ここから ▼▼▼	
 	For xIdx = 0 To Ubound(vGetWKData, 2)
 		Do	'-- ループ制御（ループ中の次ループへをexit Doにて実装）
-	
+		
+		'----------------------------------------------
+		' 在庫締状況のチェック（トランザクション前） ※一度NGとなったら以降は全てNG
+		'----------------------------------------------
+		If xblnZaikoShimeCheck Then
+			Dim xstrZaikoShimeJyokyoYM
+			Dim xstrZaikoShimeJyokyoStatus
+			If afGetZaikoShimeJyokyo(xstrZaikoShimeJyokyoYM, xstrZaikoShimeJyokyoStatus) Then
+				If (apstrZaikoShimeJyokyoYM <> xstrZaikoShimeJyokyoYM) Or (apstrZaikoShimeJyokyoStatus <> xstrZaikoShimeJyokyoStatus) Then
+					Call csOutputLogTxt(err.number, "afUpdateTran_Meisai_Update(meisai_ajax_update.asp):在庫締状況変動のため以降の処理を全てNGとする", "Error", "tgf410")
+					xblnZaikoShimeCheck = False
+				End If
+			Else
+				Call csOutputLogTxt(err.number, "afUpdateTran_Meisai_Update(meisai_ajax_update.asp):在庫締状況取得エラー", "Error", "tgf410")
+				xblnZaikoShimeCheck = False
+			End If
+		End If
+		If Not xblnZaikoShimeCheck Then
+			Redim Preserve xstrUpdateErrList(1, xstrUpdateErrCnt)
+			xstrUpdateErrList(0, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx)
+			xstrUpdateErrList(1, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_NM, xIdx)
+			xstrUpdateErrCnt = xstrUpdateErrCnt + 1
+			Exit Do
+		End If
+		
 		'-- トランザクション開始
 		objConn.BeginTrans
 		
@@ -444,184 +474,208 @@ Function afUpdateTran_Meisai_Update(ByVal vGetWKData())
 	
 		
 		'----------------------------------------------
-		' ≪手動生産入庫食材≫生産数_在庫単位が 0 の場合、
-		' 処理をコミットして次ループへ
+		' ≪手動生産入庫食材≫生産数_在庫単位が 0 以外の場合のみ後続処理を実施
 		'----------------------------------------------
-		If vGetWKData(P_CON_COL_INPUT_ZAIKOTANI, xIdx) = 0 Then
-			'-- 処理をコミットして次ループへ
-			objConn.CommitTrans
-			Exit Do
-		End If
+		If vGetWKData(P_CON_COL_INPUT_ZAIKOTANI, xIdx) <> 0 Then
 			
-		'----------------------------------------------
-		' レシピ展開処理を実行、データロック
-		'----------------------------------------------
-		'-- レシピ展開処理
-		If Not (cfEsecExpandRecipe(G_CON_RECIPE_HANS, _
-									apstrSysDate, _
-									aplngLogonKigyoCd, _
-									xintTenpo, _
-									0, _
-									vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx))) Then
-			'-- ロールバックして次ループへ
-			objConn.RollbackTrans
+			'----------------------------------------------
+			' レシピ展開処理を実行、データロック
+			'----------------------------------------------
+			'-- レシピ展開処理
+			If Not (cfEsecExpandRecipe(G_CON_RECIPE_HANS, _
+										apstrSysDate, _
+										aplngLogonKigyoCd, _
+										xintTenpo, _
+										0, _
+										vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx))) Then
+				'-- ロールバックして次ループへ
+				objConn.RollbackTrans
+				
+				Redim Preserve xstrUpdateErrList(1, xstrUpdateErrCnt)
+				xstrUpdateErrList(0, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx)
+				xstrUpdateErrList(1, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_NM, xIdx)
+				xstrUpdateErrCnt = xstrUpdateErrCnt + 1
+				Exit Do
+			End If
 			
-			Redim Preserve xstrUpdateErrList(1, xstrUpdateErrCnt)
-			xstrUpdateErrList(0, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx)
-			xstrUpdateErrList(1, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_NM, xIdx)
-			xstrUpdateErrCnt = xstrUpdateErrCnt + 1
-			Exit Do
-		End If
-		
-		'-- レシピ展開データロック（取得データが存在しない場合（他ユーザにより削除）、ロールバックして次ループへ）
-		'-- 生成されたレシピ展開情報が他処理から削除されるのを防ぐためにロック取得
-		xRecCnt = 0
-		If Not (cfLockRecipe(G_CON_RECIPE_HANS, _
-						aplngLogonKigyoCd, _
-						xintTenpo, _
-						vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx), _
-						xstrProductionDate, _
-						xRecCnt)) Then 
-			'-- ロールバックして次ループへ
-			objConn.RollbackTrans
+			'-- レシピ展開データロック（取得データが存在しない場合（他ユーザにより削除）、ロールバックして次ループへ）
+			'-- 生成されたレシピ展開情報が他処理から削除されるのを防ぐためにロック取得
+			xRecCnt = 0
+			If Not (cfLockRecipe(G_CON_RECIPE_HANS, _
+							aplngLogonKigyoCd, _
+							xintTenpo, _
+							vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx), _
+							xstrProductionDate, _
+							xRecCnt)) Then 
+				'-- ロールバックして次ループへ
+				objConn.RollbackTrans
+				
+				Redim Preserve xstrUpdateErrList(1, xstrUpdateErrCnt)
+				xstrUpdateErrList(0, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx)
+				xstrUpdateErrList(1, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_NM, xIdx)
+				xstrUpdateErrCnt = xstrUpdateErrCnt + 1
+				Exit Do
+			End If
 			
-			Redim Preserve xstrUpdateErrList(1, xstrUpdateErrCnt)
-			xstrUpdateErrList(0, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx)
-			xstrUpdateErrList(1, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_NM, xIdx)
-			xstrUpdateErrCnt = xstrUpdateErrCnt + 1
-			Exit Do
-		End If
-		
-		If xRecCnt = 0 Then
-		'-- レシピ展開取得データがない場合
-			'-- ロールバックして次ループへ
-			objConn.RollbackTrans
-			
-			Redim Preserve xstrUpdateErrList(1, xstrUpdateErrCnt)
-			xstrUpdateErrList(0, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx)
-			xstrUpdateErrList(1, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_NM, xIdx)
-			xstrUpdateErrCnt = xstrUpdateErrCnt + 1
-			Exit Do
-		End If
-			
-			
-		'----------------------------------------------
-		' 今回の手動生産入庫・出庫データを登録する ※G_在庫F以外
-		'	- ①今回手動生産入庫データを 【G_生産入庫F】 に登録
-		'	- ②今回手動生産出庫データを 【G_出庫F】　　 に登録
-		'----------------------------------------------
-		'-- ①今回手動生産入庫データを 【G_生産入庫F】 に登録
-		If Not (afUpdateTran_SeisanNyukoDataToG_SeisanNyukoF(xTenpoKbn, _
-																xTarget, _
-																vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx), _
-																vGetWKData(P_CON_COL_INPUT_ZAIKOTANI, xIdx), _
-																vGetWKData(P_CON_COL_RECIPE_BASE, xIdx))) Then
-			'-- エラー時、ロールバックして次ループへ
-			objConn.RollbackTrans
-			
-			Redim Preserve xstrUpdateErrList(1, xstrUpdateErrCnt)
-			xstrUpdateErrList(0, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx)
-			xstrUpdateErrList(1, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_NM, xIdx)
-			xstrUpdateErrCnt = xstrUpdateErrCnt + 1
-			Exit Do
-		End If
-
-		'-- ②今回手動生産出庫データを 【G_出庫F】 に登録
-		If Not(afUpdateTran_SeisanSyukkoDataToTran(P_CON_SEISAN_MANUAL, _
-													G_CON_SYUKO, _
-													xTenpoKbn, _
-													xTarget, _
-													vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx), _
-													vGetWKData(P_CON_COL_INPUT_ZAIKOTANI, xIdx), _
-													vGetWKData(P_CON_COL_RECIPE_BASE, xIdx))) Then
-			'-- エラー時、ロールバックして次ループへ
-			objConn.RollbackTrans
-			
-			Redim Preserve xstrUpdateErrList(1, xstrUpdateErrCnt)
-			xstrUpdateErrList(0, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx)
-			xstrUpdateErrList(1, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_NM, xIdx)
-			xstrUpdateErrCnt = xstrUpdateErrCnt + 1
-			Exit Do
-		End If
-
-
-		'----------------------------------------------
-		' 今回の手動生産に伴う自動生産入庫・出庫データを登録 ※G_在庫F以外
-		'	- ①今回自動生産入庫データを 【G_自動生産F_生産】 に登録
-		'	- ②今回自動生産出庫データを 【G_自動生産F_生産】 に登録
-		'	- ③G_自動生産F_生産に登録された自動生産入庫データを元に 【G_生産入庫F】 を登録
-		'	- ④G_自動生産F_生産に登録された自動生産出庫データを元に 【G_出庫F】	 を登録
-		'----------------------------------------------
-		'-- ①今回自動生産入庫データを 【G_自動生産F_生産】 に登録
-		If Not(afUpdateTran_SeisanNyukoDataToG_JidoSeisanF_Seisan(xTenpoKbn, _
+			If xRecCnt = 0 Then
+			'-- レシピ展開取得データがない場合
+				'-- ロールバックして次ループへ
+				objConn.RollbackTrans
+				
+				Redim Preserve xstrUpdateErrList(1, xstrUpdateErrCnt)
+				xstrUpdateErrList(0, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx)
+				xstrUpdateErrList(1, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_NM, xIdx)
+				xstrUpdateErrCnt = xstrUpdateErrCnt + 1
+				Exit Do
+			End If
+				
+				
+			'----------------------------------------------
+			' 今回の手動生産入庫・出庫データを登録する ※G_在庫F以外
+			'	- ①今回手動生産入庫データを 【G_生産入庫F】 に登録
+			'	- ②今回手動生産出庫データを 【G_出庫F】　　 に登録
+			'----------------------------------------------
+			'-- ①今回手動生産入庫データを 【G_生産入庫F】 に登録
+			If Not (afUpdateTran_SeisanNyukoDataToG_SeisanNyukoF(xTenpoKbn, _
 																	xTarget, _
 																	vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx), _
 																	vGetWKData(P_CON_COL_INPUT_ZAIKOTANI, xIdx), _
 																	vGetWKData(P_CON_COL_RECIPE_BASE, xIdx))) Then
-			'-- エラー時、ロールバックして次ループへ
-			objConn.RollbackTrans
+				'-- エラー時、ロールバックして次ループへ
+				objConn.RollbackTrans
+				
+				Redim Preserve xstrUpdateErrList(1, xstrUpdateErrCnt)
+				xstrUpdateErrList(0, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx)
+				xstrUpdateErrList(1, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_NM, xIdx)
+				xstrUpdateErrCnt = xstrUpdateErrCnt + 1
+				Exit Do
+			End If
+
+			'-- ②今回手動生産出庫データを 【G_出庫F】 に登録
+			If Not(afUpdateTran_SeisanSyukkoDataToTran(P_CON_SEISAN_MANUAL, _
+														G_CON_SYUKO, _
+														xTenpoKbn, _
+														xTarget, _
+														vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx), _
+														vGetWKData(P_CON_COL_INPUT_ZAIKOTANI, xIdx), _
+														vGetWKData(P_CON_COL_RECIPE_BASE, xIdx))) Then
+				'-- エラー時、ロールバックして次ループへ
+				objConn.RollbackTrans
+				
+				Redim Preserve xstrUpdateErrList(1, xstrUpdateErrCnt)
+				xstrUpdateErrList(0, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx)
+				xstrUpdateErrList(1, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_NM, xIdx)
+				xstrUpdateErrCnt = xstrUpdateErrCnt + 1
+				Exit Do
+			End If
+
+
+			'----------------------------------------------
+			' 今回の手動生産に伴う自動生産入庫・出庫データを登録 ※G_在庫F以外
+			'	- ①今回自動生産入庫データを 【G_自動生産F_生産】 に登録
+			'	- ②今回自動生産出庫データを 【G_自動生産F_生産】 に登録
+			'	- ③G_自動生産F_生産に登録された自動生産入庫データを元に 【G_生産入庫F】 を登録
+			'	- ④G_自動生産F_生産に登録された自動生産出庫データを元に 【G_出庫F】	 を登録
+			'----------------------------------------------
+			'-- ①今回自動生産入庫データを 【G_自動生産F_生産】 に登録
+			If Not(afUpdateTran_SeisanNyukoDataToG_JidoSeisanF_Seisan(xTenpoKbn, _
+																		xTarget, _
+																		vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx), _
+																		vGetWKData(P_CON_COL_INPUT_ZAIKOTANI, xIdx), _
+																		vGetWKData(P_CON_COL_RECIPE_BASE, xIdx))) Then
+				'-- エラー時、ロールバックして次ループへ
+				objConn.RollbackTrans
+				
+				Redim Preserve xstrUpdateErrList(1, xstrUpdateErrCnt)
+				xstrUpdateErrList(0, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx)
+				xstrUpdateErrList(1, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_NM, xIdx)
+				xstrUpdateErrCnt = xstrUpdateErrCnt + 1
+				Exit Do
+			End If
+
+			'-- ②今回自動生産出庫データを 【G_自動生産F_生産】 に登録
+			If Not(afUpdateTran_SeisanSyukkoDataToTran(P_CON_SEISAN_AUTO, _
+														G_CON_INOUT_SYUK, _
+														xTenpoKbn, _
+														xTarget, _
+														vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx), _
+														vGetWKData(P_CON_COL_INPUT_ZAIKOTANI, xIdx), _
+														vGetWKData(P_CON_COL_RECIPE_BASE, xIdx))) Then
+				'-- エラー時、ロールバックして次ループへ
+				objConn.RollbackTrans
+				
+				Redim Preserve xstrUpdateErrList(1, xstrUpdateErrCnt)
+				xstrUpdateErrList(0, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx)
+				xstrUpdateErrList(1, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_NM, xIdx)
+				xstrUpdateErrCnt = xstrUpdateErrCnt + 1
+				Exit Do
+			End If
+
+
+			'-- ③G_自動生産F_生産に登録された自動生産入庫データを元に 【G_生産入庫F】 を登録
+			If Not(afUpdateTran_AutoSeisanDataToTran(P_CON_COL_SEISAN_IN, _
+														vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx), _
+														vGetWKData(P_CON_COL_INPUT_ZAIKOTANI, xIdx))) Then
+				'-- エラー時、ロールバックして次ループへ
+				objConn.RollbackTrans
+				
+				Redim Preserve xstrUpdateErrList(1, xstrUpdateErrCnt)
+				xstrUpdateErrList(0, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx)
+				xstrUpdateErrList(1, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_NM, xIdx)
+				xstrUpdateErrCnt = xstrUpdateErrCnt + 1
+				Exit Do
+			End If
+
+			'-- ④G_自動生産F_生産に登録された自動生産出庫データを元に 【G_出庫F】	 を登録
+			If Not(afUpdateTran_AutoSeisanDataToTran(P_CON_COL_SEISAN_OUT, _
+														vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx), _
+														vGetWKData(P_CON_COL_INPUT_ZAIKOTANI, xIdx))) Then
+				'-- エラー時、ロールバックして次ループへ
+				objConn.RollbackTrans
+				
+				Redim Preserve xstrUpdateErrList(1, xstrUpdateErrCnt)
+				xstrUpdateErrList(0, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx)
+				xstrUpdateErrList(1, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_NM, xIdx)
+				xstrUpdateErrCnt = xstrUpdateErrCnt + 1
+				Exit Do
+			End If
+
+
+			'----------------------------------------------
+			' 今回の手動生産に伴う全入庫・出庫データをG_在庫Fに登録する
+			'----------------------------------------------
+			If Not(afUpdateTran_SeisanInOutDataToZaikoF_Pram(xTarget, _
+																vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx), _
+																xTanaDay)) Then
+				'-- ロールバックして次ループへ
+				objConn.RollbackTrans
+				
+				Redim Preserve xstrUpdateErrList(1, xstrUpdateErrCnt)
+				xstrUpdateErrList(0, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx)
+				xstrUpdateErrList(1, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_NM, xIdx)
+				xstrUpdateErrCnt = xstrUpdateErrCnt + 1
+				Exit Do
+			End If
 			
-			Redim Preserve xstrUpdateErrList(1, xstrUpdateErrCnt)
-			xstrUpdateErrList(0, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx)
-			xstrUpdateErrList(1, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_NM, xIdx)
-			xstrUpdateErrCnt = xstrUpdateErrCnt + 1
-			Exit Do
 		End If
-
-		'-- ②今回自動生産出庫データを 【G_自動生産F_生産】 に登録
-		If Not(afUpdateTran_SeisanSyukkoDataToTran(P_CON_SEISAN_AUTO, _
-													G_CON_INOUT_SYUK, _
-													xTenpoKbn, _
-													xTarget, _
-													vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx), _
-													vGetWKData(P_CON_COL_INPUT_ZAIKOTANI, xIdx), _
-													vGetWKData(P_CON_COL_RECIPE_BASE, xIdx))) Then
-			'-- エラー時、ロールバックして次ループへ
-			objConn.RollbackTrans
-			
-			Redim Preserve xstrUpdateErrList(1, xstrUpdateErrCnt)
-			xstrUpdateErrList(0, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx)
-			xstrUpdateErrList(1, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_NM, xIdx)
-			xstrUpdateErrCnt = xstrUpdateErrCnt + 1
-			Exit Do
-		End If
-
-
-		'-- ③G_自動生産F_生産に登録された自動生産入庫データを元に 【G_生産入庫F】 を登録
-		If Not(afUpdateTran_AutoSeisanDataToTran(P_CON_COL_SEISAN_IN, _
-													vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx), _
-													vGetWKData(P_CON_COL_INPUT_ZAIKOTANI, xIdx))) Then
-			'-- エラー時、ロールバックして次ループへ
-			objConn.RollbackTrans
-			
-			Redim Preserve xstrUpdateErrList(1, xstrUpdateErrCnt)
-			xstrUpdateErrList(0, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx)
-			xstrUpdateErrList(1, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_NM, xIdx)
-			xstrUpdateErrCnt = xstrUpdateErrCnt + 1
-			Exit Do
-		End If
-
-		'-- ④G_自動生産F_生産に登録された自動生産出庫データを元に 【G_出庫F】	 を登録
-		If Not(afUpdateTran_AutoSeisanDataToTran(P_CON_COL_SEISAN_OUT, _
-													vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx), _
-													vGetWKData(P_CON_COL_INPUT_ZAIKOTANI, xIdx))) Then
-			'-- エラー時、ロールバックして次ループへ
-			objConn.RollbackTrans
-			
-			Redim Preserve xstrUpdateErrList(1, xstrUpdateErrCnt)
-			xstrUpdateErrList(0, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx)
-			xstrUpdateErrList(1, xstrUpdateErrCnt) = vGetWKData(P_CON_COL_SHOKUZAI_NM, xIdx)
-			xstrUpdateErrCnt = xstrUpdateErrCnt + 1
-			Exit Do
-		End If
-
-
+		
 		'----------------------------------------------
-		' 今回の手動生産に伴う全入庫・出庫データをG_在庫Fに登録する
+		' 在庫締状況のチェック（コミット前） ※一度NGとなったら以降は全てNG
 		'----------------------------------------------
-		If Not(afUpdateTran_SeisanInOutDataToZaikoF_Pram(xTarget, _
-															vGetWKData(P_CON_COL_SHOKUZAI_CD, xIdx), _
-															xTanaDay)) Then
+		If xblnZaikoShimeCheck Then
+			Dim xstrZaikoShimeJyokyoYM
+			Dim xstrZaikoShimeJyokyoStatus
+			If afGetZaikoShimeJyokyo(xstrZaikoShimeJyokyoYM, xstrZaikoShimeJyokyoStatus) Then
+				If (apstrZaikoShimeJyokyoYM <> xstrZaikoShimeJyokyoYM) Or (apstrZaikoShimeJyokyoStatus <> xstrZaikoShimeJyokyoStatus) Then
+					Call csOutputLogTxt(err.number, "afUpdateTran_Meisai_Update(meisai_ajax_update.asp):在庫締状況変動のため以降の処理を全てNGとする", "Error", "tgf410")
+					xblnZaikoShimeCheck = False
+				End If
+			Else
+				Call csOutputLogTxt(err.number, "afUpdateTran_Meisai_Update(meisai_ajax_update.asp):在庫締状況取得エラー", "Error", "tgf410")
+				xblnZaikoShimeCheck = False
+			End If
+		End If
+		If Not xblnZaikoShimeCheck Then
 			'-- ロールバックして次ループへ
 			objConn.RollbackTrans
 			

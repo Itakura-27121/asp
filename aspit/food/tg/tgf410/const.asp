@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 定数および、定数的に使用するモジュールグローバル変数の宣言
 '*  備考        : 
 '*  更新履歴    : Rev 13.7.24 新規作成 by 高木
+'*              : Rev 21.1.21  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
 '************************************************************************
 
 '【デバッグモードフラグ】
@@ -67,12 +68,12 @@ Const P_CON_SHORI_MODE_PAGEMOVE	= 3		'ページ遷移処理
 Const P_CON_SHORI_MODE_TRANSIT	= 4		'機能遷移処理
 
 '【処理結果】
-Const P_CON_MEISAI_RESULT_SUCCESS		= 1	'処理成功
-Const P_CON_MEISAI_RESULT_DATA_NONE		= 2	'データ無し
-Const P_CON_MEISAI_RESULT_ERROR			= 3	'処理エラー
-Const P_CON_MEISAI_RESULT_SHIME_ALREADY	= 4	'在庫締済み
-Const P_CON_MEISAI_RESULT_SHIME_NONE	= 5	'在庫締未処理
-
+Const P_CON_MEISAI_RESULT_SUCCESS			= 1	'処理成功
+Const P_CON_MEISAI_RESULT_DATA_NONE			= 2	'データ無し
+Const P_CON_MEISAI_RESULT_ERROR				= 3	'処理エラー
+Const P_CON_MEISAI_RESULT_SHIME_ALREADY		= 4	'在庫締済み
+Const P_CON_MEISAI_RESULT_SHIME_NONE		= 5	'在庫締未処理
+Const P_CON_MEISAI_RESULT_SHIME_PROCESSING	= 6	'在庫締処理中
 
 '【検索条件区分値】
 '-- 食材ｺｰﾄﾞ

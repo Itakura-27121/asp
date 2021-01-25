@@ -28,6 +28,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 13.7.24 新規作成 by 高木
 '*			    : Rev 15.2.5  在庫照会からの遷移機能追加 by 末永
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 21.1.21  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
 '************************************************************************
 	'■変数宣言
 	Dim objBASP
@@ -61,8 +62,6 @@ Response.Charset = "Shift_JIS"
 	'-- ページ制御
 	Dim aplngDispPage			'-- 表示のページ数
 	Dim aplngMeisaiDispCnt		'-- 表示件数（明細セレクト）
-''	Dim aplngRecNum
-''	Dim aplngMaxPage
 	Dim aparrDisplayCount(6)	'-- 表示件数セレクト
 	aparrDisplayCount(0) = 5
 	aparrDisplayCount(1) = 10
@@ -92,7 +91,6 @@ Response.Charset = "Shift_JIS"
 	' POSTされた値を取得
 	'--------------------------------------------------
 	Call asRequestDataSet()
-
 	
 	'--------------------------------------------------
 	' DB接続
@@ -122,6 +120,9 @@ Response.Charset = "Shift_JIS"
 		Call afReturnErrorHtml("mishime",xstrMsg)
 	Case P_CON_MEISAI_RESULT_SHIME_NONE					'-- 在庫締未処理
 		Call afReturnErrorHtml("mishime",xstrMsg)
+	Case P_CON_MEISAI_RESULT_SHIME_PROCESSING			'-- 在庫締処理中
+		Call afReturnErrorHtml("shime_processing","")
+	
 	Case P_CON_MEISAI_RESULT_SUCCESS					'-- 処理成功
 
 		Select Case apintOutputPDFFlg
@@ -239,6 +240,9 @@ Sub asRequestDataSet
 		xstrDataList_SyokuzaiCd		= cfRequestToCStr("strDataList_SyokuzaiCd")
 		xstrDataList_Input_Recip	= cfRequestToCStr("strDataList_Input_Recip")
 		xstrDataList_Input_Zaiko	= cfRequestToCStr("strDataList_Input_Zaiko")
+		
+		apstrZaikoShimeJyokyoYM		= cfRequestToCStr("hidZaikoShimeJyokyoYM")
+		apstrZaikoShimeJyokyoStatus	= cfRequestToCStr("hidZaikoShimeJyokyoStatus")
 
 	End Select
 	
@@ -260,6 +264,7 @@ Sub asMeisai_Search_Main
 '*  備考        : 
 '*  更新履歴    : Rev 13.7.24 新規作成 by 高木
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 21.1.21  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
 '************************************************************************
 
 	Select Case apintOutputPDFFlg
@@ -270,11 +275,25 @@ Sub asMeisai_Search_Main
         Else
     		Call csCollectOperationLog("検索実行")
         End If
+		
+		'----------------------------------------------
+ 		' 在庫締状況チェック ※プレビュー時は実施しない
+		'----------------------------------------------
+		If ((apintOutputPDFFlg = P_CON_SHORI_MODE_MEISAI) Or (apintOutputPDFFlg = P_CON_SHORI_MODE_TRANSIT)) Then
+			If Not(afGetZaikoShimeJyokyo(apstrZaikoShimeJyokyoYM, apstrZaikoShimeJyokyoStatus)) Then
+				Exit Sub
+			End If
+			If (apstrZaikoShimeJyokyoStatus = "1") Then
+				apintResult = P_CON_MEISAI_RESULT_SHIME_PROCESSING
+				Exit Sub
+			End If
+		End If
+		
 		'----------------------------------------------
 		'　データ取得
 		'	- 在庫締チェック
 		'	- 店舗名称、部門名称
-		'----------------------------------------------				
+		'----------------------------------------------
 		If Not(afGetData_Meisai_Search()) Then 
 			Exit Sub
 		End If
@@ -286,8 +305,8 @@ Sub asMeisai_Search_Main
 	
 		'----------------------------------------------
 		'　ワークテーブルのデータ作成
-		'----------------------------------------------				
-		If Not(afCreateWK_Meisai_Search(aplngLogonKigyoCd,aplngTenpoCd)) Then 
+		'----------------------------------------------
+		If Not(afCreateWK_Meisai_Search(aplngLogonKigyoCd,aplngTenpoCd)) Then
 			Exit Sub
 		End If
 	Case P_CON_SHORI_MODE_PAGEMOVE

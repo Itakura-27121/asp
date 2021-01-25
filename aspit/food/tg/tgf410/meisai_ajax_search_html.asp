@@ -96,6 +96,7 @@ Sub asCreateHtml_Meisai_Search_Main()
 '*  備考        : 
 '*  更新履歴    : Rev 13.7.24 新規作成 by 高木
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 21.1.21  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
 '************************************************************************
 	Dim xIdx
 	Dim xBGColor
@@ -302,18 +303,19 @@ Sub asCreateHtml_Meisai_Search_Main()
 		</table>		
 				
 		<%'更新処理用hidden項目 %>
-		<input type="hidden" id="hidKessanDay"			value="<%= apintKessanDay %>" />
-		<input type="hidden" id="hidGatsudoFlg"			value="<%= apintGatsudoFlg %>" />
-		<input type="hidden" id="hidZaikoShimeYM"		value="<%= apstrZaikoShimeYM %>" />
-		<input type="hidden" id="hidMZaikoCtrlFlg"		value="<%= apintMZaikoCtrlFlg %>" />
-		<input type="hidden" id="hidNextZaikoShimeDay"	value="<%= apstrNextZaikoShimeDay %>" />
+		<input type="hidden" id="hidKessanDay"				value="<%= apintKessanDay %>" />
+		<input type="hidden" id="hidGatsudoFlg"				value="<%= apintGatsudoFlg %>" />
+		<input type="hidden" id="hidZaikoShimeYM"			value="<%= apstrZaikoShimeYM %>" />
+		<input type="hidden" id="hidMZaikoCtrlFlg"			value="<%= apintMZaikoCtrlFlg %>" />
+		<input type="hidden" id="hidNextZaikoShimeDay"		value="<%= apstrNextZaikoShimeDay %>" />
 <!--		<input type="hidden" id="hidTenpoCd"			value="<%= aplngTenpoCd %>">
-		<input type="hidden" id="hidBumonCd"			value="<%= xintBumon %>">
-		<input type="hidden" id="hidProductionDate"		value="<%= xstrProductionDate %>" />
--->		<input type="hidden" id="hidTenpoID"			value="<%= xintTenpoID %>">
-		
-		<input type="hidden" id="hidInputType"			value="<%= xintInputType %>" />
-		<input type="hidden" id="hidSort"				value="<%= xintSort %>" />
+		<input type="hidden" id="hidBumonCd"				value="<%= xintBumon %>">
+		<input type="hidden" id="hidProductionDate"			value="<%= xstrProductionDate %>" />
+-->		<input type="hidden" id="hidTenpoID"				value="<%= xintTenpoID %>">
+		<input type="hidden" id="hidInputType"				value="<%= xintInputType %>" />
+		<input type="hidden" id="hidSort"					value="<%= xintSort %>" />
+		<input type="hidden" id="hidZaikoShimeJyokyoYM"		value="<%= apstrZaikoShimeJyokyoYM %>" />
+		<input type="hidden" id="hidZaikoShimeJyokyoStatus"	value="<%= apstrZaikoShimeJyokyoStatus %>" />
 
 	</div>
 
