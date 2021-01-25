@@ -934,9 +934,6 @@ function asMeisaiSearch(vSearchFlg) {
         		case 'err':	// エラー
         			afShowMessage("<%= MSG_ERR057%>");
         			break;
-        		case 'err_food':	// 食材ループ中エラー
-        			afShowMessage("<%= MSG_ERR057%>");
-        			break;
         		case 'data_none':	// 検索データ無し
         			afShowMessage("<%= MSG_INF007%>");
         			break;
