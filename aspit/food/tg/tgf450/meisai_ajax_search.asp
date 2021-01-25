@@ -171,7 +171,7 @@ Response.Charset = "Shift_JIS"
 	Case P_CON_MEISAI_RESULT_TARGET_ERROR	'ƒƒjƒ…[”pŠü‘ÎÛŠO
 		Response.Write("haiki_target_err")
 	Case P_CON_MEISAI_RESULT_ZAIKOSHIME		'İŒÉ’÷ˆ—’†
-		Response.Write(apZaikoShimeShoriGatsudo)
+		Response.Write("shime_processing")
 	Case P_CON_MEISAI_RESULT_SUCCESS	    'ŒŸõ¬Œ÷
 		Call asCreateHtml_Meisai_Search()
 	Case Else
