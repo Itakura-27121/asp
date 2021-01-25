@@ -472,7 +472,7 @@ Function afCheckZaikoShimeJyokyo(vPhase)
 		Case SQL_NG
 			Call asErrorHTML_DATA(SQL_NG)
 			Exit Function
-		Case SQL_DATA_NONE 'ç›å…∫›ƒ€∞Ÿñ≥Çµ
+		Case SQL_DATA_NONE 'äÈã∆É}ÉXÉ^ñ≥Çµ
 			call asErrorHTML(0)
 			Exit Function
 	End Select
