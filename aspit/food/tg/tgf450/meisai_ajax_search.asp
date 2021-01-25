@@ -404,15 +404,6 @@ Sub asMeisai_Search_ajaxMain()
 			End If
 		End If
 		
-		'更新時⇒明細表示時の取得値と変動がある場合はエラーとする
-		If (apintOutputFlg = P_CON_SHORI_MODE_UPDATE) Then
-			If (apstrZaikoShimeJyokyoYM <> xstrZaikoShimeJyokyoYM) Or (apstrZaikoShimeJyokyoStatus <> xstrZaikoShimeJyokyoStatus) Then
-				Call csOutputLogTxt(err.number, "asMeisai_Search_ajaxMain(meisai_ajax_search.asp):在庫締処理中のため検索結果を表示できません。", "Error", "tgf450")
-				apintResult = P_CON_MEISAI_RESULT_ZAIKOSHIME
-				Exit Sub
-			End If
-		End If
-		
 	End If
 
     '[M_発注ｺﾝﾄﾛｰﾙ].[発注分類表示制御使用ﾌﾗｸﾞ_部門]を取得
