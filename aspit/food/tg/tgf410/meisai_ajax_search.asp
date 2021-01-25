@@ -277,14 +277,16 @@ Sub asMeisai_Search_Main
         End If
 		
 		'----------------------------------------------
- 		' 在庫締状況チェック
+ 		' 在庫締状況チェック ※プレビュー時は実施しない
 		'----------------------------------------------
-		If Not(afGetZaikoShimeJyokyo(apstrZaikoShimeJyokyoYM, apstrZaikoShimeJyokyoStatus)) Then
-			Exit Sub
-		End If
-		If ((apintOutputPDFFlg = P_CON_SHORI_MODE_MEISAI) Or (apintOutputPDFFlg = P_CON_SHORI_MODE_TRANSIT)) And (apstrZaikoShimeJyokyoStatus = "1") Then
-			apintResult = P_CON_MEISAI_RESULT_SHIME_PROCESSING
-			Exit Sub
+		If ((apintOutputPDFFlg = P_CON_SHORI_MODE_MEISAI) Or (apintOutputPDFFlg = P_CON_SHORI_MODE_TRANSIT)) Then
+			If Not(afGetZaikoShimeJyokyo(apstrZaikoShimeJyokyoYM, apstrZaikoShimeJyokyoStatus)) Then
+				Exit Sub
+			End If
+			If (apstrZaikoShimeJyokyoStatus = "1") Then
+				apintResult = P_CON_MEISAI_RESULT_SHIME_PROCESSING
+				Exit Sub
+			End If
 		End If
 		
 		'----------------------------------------------
