@@ -525,6 +525,7 @@ Function afGetZaikoShimeJyokyo(ByRef vZaikoShimeJyokyoYM, ByRef vZaikoShimeJyoky
 	Dim xParameterList
 	Dim xTempCnt
 	Dim xTempTbl()
+	Dim xResultCode
 	
 	afGetZaikoShimeJyokyo = False
 	
