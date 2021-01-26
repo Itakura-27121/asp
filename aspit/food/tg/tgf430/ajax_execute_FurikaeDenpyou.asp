@@ -36,40 +36,62 @@
 <!--#INCLUDE FILE="../../common_t/vbs_sql_shokuzai.asp"-->
 <%
 
-Dim afFurikaeMotoTenpoCd    '-- 振替元店舗CD
-Dim aflngSakiTenpoCd        '-- 振替先店舗CD
-Dim aglngMotoTenpoCd
-Dim aglngMotoBumonCd
-Dim aglngKigyoCd
-Dim agstrFurikaebi
-Dim agstrShimeNengetsu
-Dim agstrSysDate
-Dim agstrErrMsg
+	Dim afFurikaeMotoTenpoCd    '-- 振替元店舗CD
+	Dim aflngSakiTenpoCd        '-- 振替先店舗CD
+	Dim aglngMotoTenpoCd
+	Dim aglngMotoBumonCd
+	Dim aglngKigyoCd
+	Dim agstrFurikaebi
+	Dim agstrShimeNengetsu
+	Dim agstrSysDate
+	Dim agstrErrMsg
 
-Dim agstrKonYM
-Dim agstrJikaiYM
-Dim agstrJikaiSimeYMD
-Dim agstrSimeYMD
-Dim agstrKessanbi
-Dim agintGetsudoFlg
-Dim agstrKonSimeYMD
-Dim agintKKZKKubun
-Dim agintTKKubun2
-Dim agstrKessanD
-Dim agintGetudoFlg
-Dim agstrDate_F
-Dim agstrDate_T
-Dim agstrGetudo
-Dim agstrZenYM
-Dim agstrZenSimeYMD
-
-Call asExecute_FurikaeDenpyou()
-
+	Dim agstrKonYM
+	Dim agstrJikaiYM
+	Dim agstrJikaiSimeYMD
+	Dim agstrSimeYMD
+	Dim agstrKessanbi
+	Dim agintGetsudoFlg
+	Dim agstrKonSimeYMD
+	Dim agintKKZKKubun
+	Dim agintTKKubun2
+	Dim agstrKessanD
+	Dim agintGetudoFlg
+	Dim agstrDate_F
+	Dim agstrDate_T
+	Dim agstrGetudo
+	Dim agstrZenYM
+	Dim agstrZenSimeYMD
+	
+	'--------------------------------------------------
+	' セッションチェック
+	'--------------------------------------------------
+	If Not cfValidateSessionConnection() Then
+		Response.End
+	End If
+	
+	'--------------------------------------------------
+	' DB接続
+	'--------------------------------------------------
+	If cfConnectDatabase = False Then
+		Response.End
+	End If
+	
+	'--------------------------------------------------
+	' 振替伝票登録
+	'--------------------------------------------------
+	Call asExecute_FurikaeDenpyou()
+	
+	'--------------------------------------------------
+	' DB切断
+	'--------------------------------------------------
+	cfCloseDatabase
+	
 
 '************************************************************************
-'* ファイル名  : ajax_execute_FurikaeDenpyou.asp
+'* 関数名      : asExecute_FurikaeDenpyou
 '* 機能概要    : 振替伝票登録処理
-'* 備考        :
+'* 備考        : 
 '* 更新履歴    : Rev 13.11.19 新規作成 by 成尾
 '*             : 2014/05/21 Rev 14.5.21 レシピ展開DLLオブジェクト作成処理変更 by 福岡
 '*             : Rev 14.6.13  引継パラメータ変更(店舗Idx→店舗CD) by 福岡
@@ -78,71 +100,52 @@ Call asExecute_FurikaeDenpyou()
 '*             : Rev 15.8.3   伝票番号のCIntでオーバーフローするバグ修正 by 鈴木
 '*             : Rev 15.8.6   新規登録時、振替数量が全て０の場合の振替データの不整合対応 by 高木
 '*             : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*             : Rev 21.1.25  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
 '************************************************************************
-Function asExecute_FurikaeDenpyou()
+Sub asExecute_FurikaeDenpyou()
 
 	Dim objBASP
 	Dim xIdx
 	Dim xSql
-	Dim xSecond
 	Dim xParameterList
-    Dim xResultCode
-    Dim xRecCnt
-    Dim rStat
-    
-    Dim xTempCnt
-    Dim xTempTbl()
-    Dim xFurikaeSakiKamokuCnt
-    Dim xFurikaeSakiKamokuTbl()
-    Dim xFurikaeIdCnt
-    Dim xFurikaeIdTbl()
-    Dim xStartDay
-    Dim xEndDay
-    
-    Dim xFurikaeKbn
-    Dim xPickingDay
-    Dim xFurikaePattern
-    Dim xlngFurikaeSakiTenpoCd
-    
-    Dim xlngRecordNumber
-    Dim xlngWTS_RecordNumber
-    Dim xlngWTS_RecordNumber_bak
+	Dim xResultCode
+	Dim xRecCnt
+	Dim rStat
+	Dim xTempCnt
+	Dim xTempTbl()
+	Dim xStartDay
+	Dim xEndDay
+	Dim xFurikaeKbn
+	Dim xFurikaePattern
+	Dim xlngRecordNumber
+	Dim xlngWTS_RecordNumber
+	Dim xlngWTS_RecordNumber_bak
 	
 	' 【パラメータ格納変数】
 	'-- 送り値
-	Dim xstrKitenDay
-	
 	Dim xintNyuryokuHouhou      '-- 処理区分　1.食材/半製品　2.ﾒﾆｭｰ
 	Dim xstrFurikaebi           '-- 振替日
-    Dim xstrBikou               '-- 備考
-    
-    Dim xintFurikaeMotoKamokuCd '-- 振替元科目CD
-    Dim xintFurikaeMotoBumonCd  '-- 振替元部門CD
-    
-    Dim xintFurikaeSakiKamokuCd '-- 振替先科目CD
-    Dim xintFurikaeSakiBumonCd  '-- 振替先部門CD
-    
-    Dim xintFurikaeKingaku      '-- 振替金額
-
-    Dim xintHaisoPtnCd     		'-- 本部配送ﾊﾟﾀｰﾝCD
+	Dim xstrBikou               '-- 備考
+	Dim xintFurikaeMotoKamokuCd '-- 振替元科目CD
+	Dim xintFurikaeMotoBumonCd  '-- 振替元部門CD
+	Dim xintFurikaeSakiKamokuCd '-- 振替先科目CD
+	Dim xintFurikaeSakiBumonCd  '-- 振替先部門CD
+	Dim xintHaisoPtnCd          '-- 本部配送ﾊﾟﾀｰﾝCD
 	
 	'-- 戻り値
 	Dim xStat                   '-- 実行ステータス
 	Dim xDenpyouNo              '-- 処理した伝票番号
-	
 	Dim xZaikoShimeShoriChuGatsudo '--在庫締処理中月度
 
+	'在庫締状況（締年月取得前）
+	Dim apstrZaikoShimeJyokyoYM_1     '在庫締状況年月
+	Dim apstrZaikoShimeJyokyoStatus_1 '在庫締状況ｽﾃｰﾀｽ
+	'在庫締状況（コミット前）
+	Dim apstrZaikoShimeJyokyoYM_2     '在庫締状況年月
+	Dim apstrZaikoShimeJyokyoStatus_2 '在庫締状況ｽﾃｰﾀｽ
 
-	'--------------------------------------------------
-	' セッションチェック
-	'--------------------------------------------------
-	If Not cfValidateSessionConnection() Then
-		Response.End
-	End If
-    	
 	Set objBASP = Server.CreateObject("BASP21")
     Set xParameterList = New ParameterList
-    xintFurikaeKingaku = 0
     
     '-- 起動時の現在日時をセット
 	agstrSysDate = cfSetDatetime()
@@ -153,66 +156,62 @@ Function asExecute_FurikaeDenpyou()
 	'------------------------------------------------------------------------------------------------------
 	
 	' SESSION
-	aflngLogonKigyoCd            = cfTryCLng(Trim(Session("wk_ComCd")), 0)
+	aflngLogonKigyoCd           = cfTryCLng(Trim(Session("wk_ComCd")), 0)
 	aglngKigyoCd                = cfTryCLng(Trim(Session("wk_ComCd")), 0)
 	apstrLogonUserId	        = Trim(Session("LogonId"))
 	
     
-    ' ﾊﾟﾗﾒｰﾀ
-    xstrKitenDay                = cfRequestToCStrWithBASP("xstrKitenDay", objBASP)
-    apstrStartUpDateTime        = cfRequestToCStrWithBASP("xstrStartUpDateTime", objBASP)
-    apintMeisai_DenpyouBangou   = Trim(CLng(Request("xintDenpyouBangou")))
-    xintNyuryokuHouhou          = Trim(CLng(Request("xintNyuryokuHouhou")))
-    xstrFurikaebi               = cfRequestToCStrWithBASP("xstrFurikaebi", objBASP)
-    agstrFurikaebi              = cfRequestToCStrWithBASP("xstrFurikaebi", objBASP)
-    xstrBikou                   = cfRequestToCStrWithBASP("xstrBikou", objBASP)
-    
-    xintFurikaeMotoKamokuCd     = Trim(CLng(Request("xintFurikaeMotoKamokuCd")))
-    aglngMotoTenpoCd            = Trim(CLng(Request("xintFurikaeMotoTenpoCd")))
-    
-
-    xintFurikaeMotoBumonCd      = Trim(CLng(Request("xintFurikaeMotoBumonCd")))
-    aglngMotoBumonCd            = Trim(CLng(Request("xintFurikaeMotoBumonCd")))
-    
-    xintFurikaeSakiKamokuCd     = Trim(CLng(Request("xintFurikaeSakiKamokuCd")))
-    xlngFurikaeSakiTenpoCd      = Trim(CLng(Request("xintFurikaeSakiTenpoCd")))
-    
-    xintFurikaeSakiBumonCd      = Trim(CLng(Request("xintFurikaeSakiBumonCd")))
-
-    xintHaisoPtnCd              = Trim(CLng(Request("xintHaisoPtnCd")))
-    apstrLogName                = cfRequestToCStr("strLogName")
-    '--------------------------------------------------
-	' DB接続
-	'--------------------------------------------------
-	If cfConnectDatabase = False Then
-		Response.End
-	End If
-	
+	' ﾊﾟﾗﾒｰﾀ
+	apstrStartUpDateTime        = cfRequestToCStrWithBASP("xstrStartUpDateTime", objBASP)
+	apintMeisai_DenpyouBangou   = Trim(CLng(Request("xintDenpyouBangou")))
+	xintNyuryokuHouhou          = Trim(CLng(Request("xintNyuryokuHouhou")))
+	xstrFurikaebi               = cfRequestToCStrWithBASP("xstrFurikaebi", objBASP)
+	agstrFurikaebi              = cfRequestToCStrWithBASP("xstrFurikaebi", objBASP)
+	xstrBikou                   = cfRequestToCStrWithBASP("xstrBikou", objBASP)
+	xintFurikaeMotoKamokuCd     = Trim(CLng(Request("xintFurikaeMotoKamokuCd")))
+	aglngMotoTenpoCd            = Trim(CLng(Request("xintFurikaeMotoTenpoCd")))
+	xintFurikaeMotoBumonCd      = Trim(CLng(Request("xintFurikaeMotoBumonCd")))
+	aglngMotoBumonCd            = Trim(CLng(Request("xintFurikaeMotoBumonCd")))
+	xintFurikaeSakiKamokuCd     = Trim(CLng(Request("xintFurikaeSakiKamokuCd")))
+	xintFurikaeSakiBumonCd      = Trim(CLng(Request("xintFurikaeSakiBumonCd")))
+	xintHaisoPtnCd              = Trim(CLng(Request("xintHaisoPtnCd")))
+	apstrLogName                = cfRequestToCStr("strLogName")
 	afFurikaeMotoTenpoCd        = aglngMotoTenpoCd
-	aflngSakiTenpoCd            = xlngFurikaeSakiTenpoCd
+	aflngSakiTenpoCd            = Trim(CLng(Request("xintFurikaeSakiTenpoCd")))
 
 	If Not cfGetZaikoShimeShoriChuGatsudo(aplngLogonKigyoCd, xZaikoShimeShoriChuGatsudo) Then
 		Response.Clear()
-	    Response.Write(cfIIf(apblnRetryPossible_tg,"TIMEOUT", "ERROR"))
-	    Response.End
+		Response.Write(cfIIf(apblnRetryPossible_tg,"TIMEOUT", "ERROR"))
+		Exit Sub
 	End If
 	If xZaikoShimeShoriChuGatsudo <> "" Then
 		Response.Clear()
-	    Response.Write(xZaikoShimeShoriChuGatsudo)
-	    Response.End	
+		Response.Write(xZaikoShimeShoriChuGatsudo)
+		Exit Sub
 	End If
 		
 	If Not afGetHiduke Then
-        Exit Function
+		Exit Sub
     end if
+	
+	'在庫締状況チェック（締年月取得前）
+	If Not afGetZaikoShimeJyokyo(apstrZaikoShimeJyokyoYM_1, apstrZaikoShimeJyokyoStatus_1) Then
+		Exit Sub
+	End If
+	If apstrZaikoShimeJyokyoYM_1 = "1" Then
+		Call csOutputLogTxt(err.number, "Main(meisai.asp):在庫締処理中のため更新処理を行えませんでした。時間をおいて再度実行してください。", "Error", "tgf430")
+		Response.Clear()
+		Response.Write("ZAIKO_SHIME")
+		Exit Sub
+	End If
 	
     '在庫ｺﾝﾄﾛｰﾙﾃﾞｰﾀ取得
     If Not afGetZaikoControl Then
-        Exit Function
+        Exit Sub
     end if
     
     If Not afGetKessanbi Then
-        Exit Function
+        Exit Sub
     end if
     
     agstrSysDate = cfSetDatetime()
@@ -226,13 +225,13 @@ Function asExecute_FurikaeDenpyou()
 	' --振替伝票登録処理--
 	'--------------------------------------------------
 	If Not asExecute_Furikae(xintFurikaeMotoKamokuCd, afFurikaeMotoTenpoCd, xintFurikaeMotoBumonCd, xintFurikaeSakiKamokuCd, aflngSakiTenpoCd, xintFurikaeSakiBumonCd, apstrStartUpDateTime, xstrFurikaebi , xintNyuryokuHouhou, xstrBikou, apintMeisai_DenpyouBangou, 1, xStat, xDenpyouNo) Then
-	    Response.Clear  
-	    Response.Write(xStat & "," & xDenpyouNo)
-	    ' ■■■■■■■■■■
-	    ' ロールバック
-	    ' ■■■■■■■■■■
-	    objConn.RollbackTrans
-	    Exit function
+		Response.Clear  
+		Response.Write(xStat & "," & xDenpyouNo)
+		' ■■■■■■■■■■
+		' ロールバック
+		' ■■■■■■■■■■
+		objConn.RollbackTrans
+		Exit Sub
 	End If
 	
 	'--------------------------------------------------
@@ -354,55 +353,56 @@ Function asExecute_FurikaeDenpyou()
     
     Call xParameterList.AddNumeric(aflngLogonKigyoCd, 8, 0) 'ログイン企業CD:Numeric(8, 0)
     Call xParameterList.AddNumeric(xDenpyouNo, 8, 0)        '振替伝票番号:Numeric(8, 0)
-    
-    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "asExecute_FurikaeDenpyou(ajax_execute_FurikaeDenpyou.asp)", apstrLogName, apblnConst_DebugMode)
-    Select Case xResultCode
-    Case SQL_SUCCESS
-    Case SQL_DATA_NONE
-		Set xParameterList = Nothing
-		Response.Clear  
-	    Response.Write("SQL_DATA_NONE" & "," & xDenpyouNo)
-	    ' ■■■■■■■■■■
-	    ' ロールバック
-	    ' ■■■■■■■■■■
-	    objConn.RollbackTrans
-	    Exit Function
-    Case Else
-		Set xParameterList = Nothing
-		Response.Clear
-        Response.Write(cfIIf(cfSystemRetryPossible(xResultCode),"TIMEOUT","ERROR") & "," & xDenpyouNo)
-	    ' ■■■■■■■■■■
-	    ' ロールバック
-	    ' ■■■■■■■■■■
-	    objConn.RollbackTrans
-	    Exit Function
+	
+	xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "asExecute_FurikaeDenpyou(ajax_execute_FurikaeDenpyou.asp)", apstrLogName, apblnConst_DebugMode)
+	Select Case xResultCode
+		Case SQL_SUCCESS
+		Case SQL_DATA_NONE
+			Set xParameterList = Nothing
+			Response.Clear  
+			Response.Write("SQL_DATA_NONE" & "," & xDenpyouNo)
+			' ■■■■■■■■■■
+			' ロールバック
+			' ■■■■■■■■■■
+			objConn.RollbackTrans
+			Exit Sub
+		Case Else
+			Set xParameterList = Nothing
+			Response.Clear
+			Response.Write(cfIIf(cfSystemRetryPossible(xResultCode),"TIMEOUT","ERROR") & "," & xDenpyouNo)
+			' ■■■■■■■■■■
+			' ロールバック
+			' ■■■■■■■■■■
+			objConn.RollbackTrans
+			Exit Sub
     End Select
 
 	Set xParameterList = Nothing
 	
-    '--振替区分
-    If IsNull(xTempTbl(23,0)) Then
-        Response.Clear  
-	    Response.Write("ERROR" & "," & xDenpyouNo)
-	    ' ■■■■■■■■■■
-	    ' ロールバック
-	    ' ■■■■■■■■■■
-	    objConn.RollbackTrans
+	'--振替区分
+	If IsNull(xTempTbl(23,0)) Then
+		Response.Clear  
+		Response.Write("ERROR" & "," & xDenpyouNo)
+		' ■■■■■■■■■■
+		' ロールバック
+		' ■■■■■■■■■■
+		objConn.RollbackTrans
+		Exit Sub
 	End If
 	
 	If IsNull(xTempTbl(24,0)) Then
-        Response.Clear  
-	    Response.Write("ERROR" & "," & xDenpyouNo)
-	    ' ■■■■■■■■■■
-	    ' ロールバック
-	    ' ■■■■■■■■■■
-	    objConn.RollbackTrans
+		Response.Clear  
+		Response.Write("ERROR" & "," & xDenpyouNo)
+		' ■■■■■■■■■■
+		' ロールバック
+		' ■■■■■■■■■■
+		objConn.RollbackTrans
+		Exit Sub
 	End If
 	
     xFurikaeKbn = 1
     If CLng(xTempTbl(23,0)) = 2 Then
         ' 振替元店舗が配送部門だった場合
-        xPickingDay = "0"
         xFurikaeKbn = 0
     Else 
         If CLng(xTempTbl(24,0)) = 2 Then
@@ -470,7 +470,7 @@ Function asExecute_FurikaeDenpyou()
             ''入荷予定F.ﾋﾟｯｷﾝｸﾞ日=NULLのとき
             If xTempTbl(16,xIdx) = "" then
                 If Not afGetPickingDate(xTempTbl(0,xIdx), xTempTbl(19,xIdx), xTempTbl(16,xIdx)) Then
-                    Exit Function
+                    Exit Sub
                 End If
             End If
             
@@ -502,13 +502,13 @@ Function asExecute_FurikaeDenpyou()
             xSql = xSql & xlngRecordNumber & ","            '-- (22)行番号
             xSql = xSql & xTempTbl(26,xIdx)                 '-- (23)枝番号
             If Not afUpdate(xSql,rStat) Then
-                Response.Clear  
-	            Response.Write(rStat & "," & xDenpyouNo)
-	            ' ■■■■■■■■■■
-	            ' ロールバック
-	            ' ■■■■■■■■■■
-	            objConn.RollbackTrans
-	            Exit Function
+				Response.Clear  
+				Response.Write(rStat & "," & xDenpyouNo)
+				' ■■■■■■■■■■
+				' ロールバック
+				' ■■■■■■■■■■
+				objConn.RollbackTrans
+				Exit Sub
             End If
         Next
 ' Add -S- Rev 14.5.21
@@ -516,25 +516,33 @@ Function asExecute_FurikaeDenpyou()
 ' Add -E- Rev 14.5.21
     End If
     
-    
-    ' ■■■■■■■■■■
-    ' コミット
-    ' ■■■■■■■■■■
-    objConn.CommitTrans
-    
-    '--------------------------------------------------
-	' DB切断
-	'--------------------------------------------------
-	cfCloseDatabase
+    '在庫締状況チェック（コミット直前）
+	If Not afGetZaikoShimeJyokyo(apstrZaikoShimeJyokyoYM_2, apstrZaikoShimeJyokyoStatus_2) Then
+		Exit Sub
+	End If
+	If (apstrZaikoShimeJyokyoYM_1 <> apstrZaikoShimeJyokyoYM_2) Or (apstrZaikoShimeJyokyoStatus_1 <> apstrZaikoShimeJyokyoStatus_2) Then
+		Call csOutputLogTxt(err.number, "Main(meisai.asp):在庫締処理中のため更新処理を行えませんでした。時間をおいて再度実行してください。", "Error", "tgf430")
+		' ■■■■■■■■■■
+		' ロールバック
+		' ■■■■■■■■■■
+		objConn.RollbackTrans
+		Response.Clear()
+		Response.Write("ZAIKO_SHIME")
+		Exit Sub
+	End If
+
+	' ■■■■■■■■■■
+	' コミット
+	' ■■■■■■■■■■
+	objConn.CommitTrans
 	
 	'--------------------------------------------------
 	' 返却ﾃﾞｰﾀ作成
 	'--------------------------------------------------
 	Response.Clear  
 	Response.Write(xStat & "," & xDenpyouNo)
-    Response.End
-
-End function
+	
+End Sub
 
 
 Function afGetPickingDate(ByVal apstrKigyoSyokuzaiCd, ByVal apstrNouhinbi, ByRef rPickingDay)
@@ -858,6 +866,58 @@ function afGetKessanbi()
 
     afGetKessanbi = True
 
+End Function
+
+
+Function afGetZaikoShimeJyokyo(ByRef vZaikoShimeJyokyoYM, ByRef vZaikoShimeJyokyoStatus)
+'************************************************************************
+'*  関数名    : Function afGetZaikoShimeJyokyo()
+'*  機能概要  : 在庫締処理状況の取得
+'*  引数      : vZaikoShimeJyokyoYM, vZaikoShimeJyokyoStatus
+'*  戻り値    : True:正常終了、False:異常終了
+'*  備考      : 
+'*  更新履歴  : Rev 21.1.25  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
+'************************************************************************
+	Dim xSql
+	Dim xTempCnt
+	Dim xTempTbl()
+	Dim xResultCode
+    Dim xParameterList
+    
+	afGetZaikoShimeJyokyo = False
+	
+	Set xParameterList = New ParameterList
+	xSql = ""
+	xSql = xSql & "SELECT 企業CD"
+	xSql = xSql & "     , 締年月"
+	xSql = xSql & "     , 処理ｽﾃｰﾀｽ"
+	xSql = xSql & "  FROM VG_在庫締最新状況"
+	xSql = xSql & " WHERE 企業CD = ?"
+	Call xParameterList.AddNumeric(aglngKigyoCd, 8, 0)
+	'SQL実行
+	xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl,"afGetZaikoShimeJyokyo(ajax_execute_FurikaeDenpyou.asp)", apstrLogName, apblnConst_DebugMode)
+	Select Case xResultCode
+	
+	Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, False)
+		Case SQL_SUCCESS
+		Case SQL_DATA_NONE
+			Set xParameterList = Nothing
+			Response.Clear
+			Response.Write("SQL_DATA_NONE")
+			Exit Function
+		Case Else 'SQL_NG
+			Set xParameterList = Nothing
+			Response.Clear
+			Response.Write(cfIIf(cfSystemRetryPossible(xResultCode),"TIMEOUT","ERROR"))
+			Exit Function
+	End Select
+	
+	vZaikoShimeJyokyoYM     = CStr(xTempTbl(1, 0))
+	vZaikoShimeJyokyoStatus = CStr(xTempTbl(2, 0))
+	
+	'正常終了
+	afGetZaikoShimeJyokyo = True
+	
 End Function
 
 %>
