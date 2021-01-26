@@ -33,6 +33,7 @@
 '*              : Rev 13.11.01 配送ﾊﾟﾀｰﾝ追加・在庫ファイル更新判定追加 by minenaga
 '*              : Rev 14.11.12 共通処理修正に対応 by 鈴木
 '*              : Rev 14.12.2  include漏れ対応 by 末永
+'*              : Rev 21.1.25  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
 '************************************************************************
 %>
 <html>
@@ -387,6 +388,9 @@ Dim aglngHaisoPattern       '配送ﾊﾟﾀｰﾝCD
 
 Dim agintStartxDenpyouNo    '今回開始伝票番号
 
+'在庫締状況
+Dim apstrZaikoShimeJyokyoYM     '在庫締状況年月
+Dim apstrZaikoShimeJyokyoStatus '在庫締状況ｽﾃｰﾀｽ
 
 	'メイン
 	call Main
@@ -513,15 +517,22 @@ Sub Main()
 	case "9"
         '決算日の取得
         if afGetKessanbi() = false then exit sub
+		
+		'在庫締状況チェック（締年月取得前）
+		If afGetZaikoShimeJyokyo(apstrZaikoShimeJyokyoYM, apstrZaikoShimeJyokyoStatus) = False Then Exit Sub
+		If apstrZaikoShimeJyokyoStatus = "1" Then
+			Call csOutputLogTxt(err.number, "Main(meisai.asp):在庫締処理中のため更新処理を行えませんでした。時間をおいて再度実行してください。", "Error", "tgf310")
+			Call asErrorHTML(21)
+			Exit Sub
+		End If
+		
         '締年月の取得
         if Not(afGetShimeNengatsu()) then exit sub
         '対象範囲の取得
         If afSetTaisyouHanni() = False Then Exit Sub
 
 		if afWkKoushin then
-		    'Rev 13.11.01 共通関数化 by minenaga
 		    if Not(afExecUpdate) then exit sub
-			'if Not(afUpdate) then exit sub
 			call asErrorHTML(2)
 		end if
 	case else
@@ -1818,7 +1829,7 @@ on error resume next
             case SQL_NG
             'エラー
 		        objConn.RollbackTrans		'ﾛｰﾙﾊﾞｯｸ
-		        Call csOutputLogTxt(err.number, "afExecUpdate(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error", "tgf310")
+		        Call csOutputLogTxt(err.number, "afWkKoushin(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error", "tgf310")
                 call asErrorHTML(99)
                 exit function
         end select
@@ -2002,12 +2013,12 @@ End function
 Function afExecUpdate()
 '************************************************************************
 '*  関数名　　: function afExecUpdate() 
-'*  版数　　　: 001
 '*  機能概要　: 更新処理
 '*  引数　　　: 無し
 '*  戻り値　　: True 成功, False 失敗
 '*  備考　　　:
 '*  更新履歴　: Rev 13.11.01 新規作成 by minenaga
+'*            : Rev 21.1.25  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
 '************************************************************************
 
     Dim apstrSQL    'SQL
@@ -2017,6 +2028,10 @@ Function afExecUpdate()
     Dim xFurikaeDenpyo  ''振替伝票番号
     Dim xIdx
 
+	'在庫締状況
+	Dim xstrZaikoShimeJyokyoYM     '在庫締状況年月
+	Dim xstrZaikoShimeJyokyoStatus '在庫締状況ｽﾃｰﾀｽ
+	
 on error resume next
 
 	afExecUpdate = False
@@ -2143,7 +2158,16 @@ on error resume next
                  
         End Select
     End If
-    
+	
+	'在庫締状況チェック（コミット直前）
+	If afGetZaikoShimeJyokyo(xstrZaikoShimeJyokyoYM, xstrZaikoShimeJyokyoStatus) = False Then Exit Sub
+	If (apstrZaikoShimeJyokyoYM <> xstrZaikoShimeJyokyoYM) Or (apstrZaikoShimeJyokyoStatus <> xstrZaikoShimeJyokyoStatus) Then
+		Call csOutputLogTxt(err.number, "Main(meisai.asp):在庫締処理中のため更新処理を行えませんでした。時間をおいて再度実行してください。", "Error", "tgf310")
+		objConn.RollbackTrans	'ﾛｰﾙﾊﾞｯｸ
+		Call asErrorHTML(21)
+		Exit Function
+	End If
+	
     objConn.CommitTrans	'ｺﾐｯﾄ
     
     afExecUpdate = True
@@ -2156,13 +2180,13 @@ End Function
 Sub asErrorHTML(pErr)
 '************************************************************************
 '*  関数名　　: Sub asErrorHTML() 
-'*  版数　　　: 001
 '*  機能概要　: DBエラー時のHTML文作成
 '*  引数　　　: apintError :エラーの種類
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2006/02/15 Ver 001 版数を001とする  toho大森
 '*            : Rev 13.11.01 配送ﾊﾟﾀｰﾝ追加・在庫ファイル更新判定追加 by minenaga
+'*            : Rev 21.1.25  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
 '************************************************************************
 Dim xMsg  'エラーメッセージ
 Dim xOnload
@@ -2195,10 +2219,12 @@ Dim xIdx
 	' Rev 13.11.01 M_伝票管理の区間エラー 追加 by minenaga   
     case 8
         xMsg = "振替伝票番号が最大値を超えるため登録できませんでした"
-	case 20
-		xMsg = agstrTaisyoubiFrom & " から " & agstrTaisyoubiTo & " の範囲で振替日を指定してください。"
     case 11
 		xMsg = "更新するデータが選択されていません"
+	case 20
+		xMsg = agstrTaisyoubiFrom & " から " & agstrTaisyoubiTo & " の範囲で振替日を指定してください。"
+	case 21
+		xMsg = "在庫締処理中のため更新処理を行えませんでした。時間をおいて再度実行してください。"
 	case 99
 		'xMsg = "データベースエラー(管理者に問い合わせてください)"
 		xMsg = "処理がタイムアウトになりました。時間をおいて再度実行してください。"
@@ -2371,6 +2397,48 @@ Function afSetUpdateSql(ByVal apintFlg)
 
     afSetUpdateSql = xSql
 
+End Function
+
+
+Function afGetZaikoShimeJyokyo(ByRef vZaikoShimeJyokyoYM, ByRef vZaikoShimeJyokyoStatus)
+'************************************************************************
+'*  関数名      : Function afGetZaikoShimeJyokyo()
+'*  機能概要    : 在庫締処理状況の取得
+'*  引数        : vZaikoShimeJyokyoYM, vZaikoShimeJyokyoStatus
+'*  備考        : 
+'*  更新履歴    : Rev 21.1.25  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
+'************************************************************************
+	Dim xSql
+	Dim xTempCnt
+	Dim xTempTbl()
+	
+	afGetZaikoShimeJyokyo = False
+	
+	xSql = ""
+	xSql = xSql & "SELECT 企業CD"
+	xSql = xSql & "     , 締年月"
+	xSql = xSql & "     , 処理ｽﾃｰﾀｽ"
+	xSql = xSql & "  FROM VG_在庫締最新状況"
+	xSql = xSql & " WHERE 企業CD = " & aglngKigyoCd
+	'SQL実行
+	Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, False)
+		Case SQL_DATA_NONE
+			'検索データ無し
+			call asErrorHTML(3)
+			exit function
+		Case SQL_NG
+			'エラー
+			Call csOutputLogTxt(err.number, "afGetZaikoShimeJyokyo(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error", "tgf310")
+			call asErrorHTML(99)
+			exit function
+	End Select
+	
+	vZaikoShimeJyokyoYM     = CStr(xTempTbl(1, 0))
+	vZaikoShimeJyokyoStatus = CStr(xTempTbl(2, 0))
+	
+	'正常終了
+	afGetZaikoShimeJyokyo = True
+	
 End Function
 
 %>

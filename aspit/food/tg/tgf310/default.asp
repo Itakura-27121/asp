@@ -19,10 +19,11 @@
 '*              : Rev 14.12.2  include漏れ対応 by 末永
 '*              : Rev 15.3.16  科目変換設定の不具合修正 by 鈴木
 '*              : Rev 15.11.6 仕入先切替された食材検索時の不具合修正 by 末永
+'*              : Rev 21.1.25  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
 '************************************************************************
 %>
 <html>
-<!-- Revision 15.11.6 -->
+<!-- Revision 21.1.25 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
