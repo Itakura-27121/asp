@@ -2160,7 +2160,7 @@ on error resume next
     End If
 	
 	'在庫締状況チェック（コミット直前）
-	If afGetZaikoShimeJyokyo(xstrZaikoShimeJyokyoYM, xstrZaikoShimeJyokyoStatus) = False Then Exit Sub
+	If afGetZaikoShimeJyokyo(xstrZaikoShimeJyokyoYM, xstrZaikoShimeJyokyoStatus) = False Then Exit Function
 	If (apstrZaikoShimeJyokyoYM <> xstrZaikoShimeJyokyoYM) Or (apstrZaikoShimeJyokyoStatus <> xstrZaikoShimeJyokyoStatus) Then
 		Call csOutputLogTxt(err.number, "Main(meisai.asp):在庫締処理中のため更新処理を行えませんでした。時間をおいて再度実行してください。", "Error", "tgf310")
 		objConn.RollbackTrans	'ﾛｰﾙﾊﾞｯｸ

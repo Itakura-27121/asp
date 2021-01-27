@@ -135,7 +135,6 @@ Sub asExecute_FurikaeDenpyou()
 	'-- 戻り値
 	Dim xStat                   '-- 実行ステータス
 	Dim xDenpyouNo              '-- 処理した伝票番号
-	Dim xZaikoShimeShoriChuGatsudo '--在庫締処理中月度
 
 	'在庫締状況（締年月取得前）
 	Dim apstrZaikoShimeJyokyoYM_1     '在庫締状況年月
@@ -178,18 +177,8 @@ Sub asExecute_FurikaeDenpyou()
 	apstrLogName                = cfRequestToCStr("strLogName")
 	afFurikaeMotoTenpoCd        = aglngMotoTenpoCd
 	aflngSakiTenpoCd            = Trim(CLng(Request("xintFurikaeSakiTenpoCd")))
-
-	If Not cfGetZaikoShimeShoriChuGatsudo(aplngLogonKigyoCd, xZaikoShimeShoriChuGatsudo) Then
-		Response.Clear()
-		Response.Write(cfIIf(apblnRetryPossible_tg,"TIMEOUT", "ERROR"))
-		Exit Sub
-	End If
-	If xZaikoShimeShoriChuGatsudo <> "" Then
-		Response.Clear()
-		Response.Write(xZaikoShimeShoriChuGatsudo)
-		Exit Sub
-	End If
-		
+	
+	
 	If Not afGetHiduke Then
 		Exit Sub
     end if
@@ -198,7 +187,7 @@ Sub asExecute_FurikaeDenpyou()
 	If Not afGetZaikoShimeJyokyo(apstrZaikoShimeJyokyoYM_1, apstrZaikoShimeJyokyoStatus_1) Then
 		Exit Sub
 	End If
-	If apstrZaikoShimeJyokyoYM_1 = "1" Then
+	If apstrZaikoShimeJyokyoStatus_1 = "1" Then
 		Call csOutputLogTxt(err.number, "Main(meisai.asp):在庫締処理中のため更新処理を行えませんでした。時間をおいて再度実行してください。", "Error", "tgf430")
 		Response.Clear()
 		Response.Write("ZAIKO_SHIME")
@@ -897,8 +886,6 @@ Function afGetZaikoShimeJyokyo(ByRef vZaikoShimeJyokyoYM, ByRef vZaikoShimeJyoky
 	'SQL実行
 	xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl,"afGetZaikoShimeJyokyo(ajax_execute_FurikaeDenpyou.asp)", apstrLogName, apblnConst_DebugMode)
 	Select Case xResultCode
-	
-	Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, False)
 		Case SQL_SUCCESS
 		Case SQL_DATA_NONE
 			Set xParameterList = Nothing
