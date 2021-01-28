@@ -507,6 +507,10 @@ Sub asExecute_FurikaeDenpyou()
     
     '在庫締状況チェック（コミット直前）
 	If Not afGetZaikoShimeJyokyo(apstrZaikoShimeJyokyoYM_2, apstrZaikoShimeJyokyoStatus_2) Then
+		' ■■■■■■■■■■
+		' ロールバック
+		' ■■■■■■■■■■
+		objConn.RollbackTrans
 		Exit Sub
 	End If
 	If (apstrZaikoShimeJyokyoYM_1 <> apstrZaikoShimeJyokyoYM_2) Or (apstrZaikoShimeJyokyoStatus_1 <> apstrZaikoShimeJyokyoStatus_2) Then
