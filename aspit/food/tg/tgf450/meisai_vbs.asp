@@ -536,7 +536,7 @@ Function afGetZaikoShimeJyokyo(ByRef vZaikoShimeJyokyoYM, ByRef vZaikoShimeJyoky
 	xSql = xSql & "SELECT 企業CD"
 	xSql = xSql & "     , 締年月"
 	xSql = xSql & "     , 処理ｽﾃｰﾀｽ"
-	xSql = xSql & "  FROM VG_在庫締最新状況"
+	xSql = xSql & "  FROM VG_在庫締最新状況 WITH(NOLOCK)"
 	xSql = xSql & " WHERE 企業CD = ?"
 	Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)    '企業CD:Numeric(8, 0)
 	'SQL実行
