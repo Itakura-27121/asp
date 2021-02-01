@@ -802,7 +802,7 @@ function afDataTouroku()
 	end if
 		
 	'在庫締状況のチェック（コミット直前）
-	If afCheckZaikoShimeJyokyo("3") Then
+	If afCheckZaikoShimeJyokyo("3") = False Then
 		objConn.RollbackTrans
 		Exit Function
 	End If
