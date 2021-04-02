@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 20.3.10 default.asp -->
+<!-- Rev 21.3.31 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -46,6 +46,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.11.19 No.19_035  ios12,android9対応(s-978) by 川浪
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '*              : Rev 20.3.10  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tgf200/include_default.asp"-->

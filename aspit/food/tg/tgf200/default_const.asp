@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 15.2.4   No.14_045 新在庫棚卸管理システム 新規作成 by 吉村
 '*              : Rev 18.11.14 No.18_006 同一食材の棚卸入力同時更新(s-784) by 石川
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '************************************************************************
 
 '【ポータルシステムID】
@@ -206,8 +207,8 @@ Const P_CON_DB_COMMAND_TIMEOUT = 180
 
 '【抽出上限数】
 Const P_CON_MAX_COUNT_OVER = 10001
-'【抽出時間範囲】
-Const P_CON_TIME_RANGE_MINUTES = -60    '60分前
+'【抽出時間範囲（何分前まで）】
+Const P_CON_TIME_RANGE_MINUTES = 60
 
 '【他ユーザ重複入力中メッセージ】
 Const P_CON_MSG_EDITCAUTION_01 = "他ユーザも入力中です。"
