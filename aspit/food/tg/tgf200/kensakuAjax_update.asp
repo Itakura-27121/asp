@@ -23,6 +23,7 @@ Response.Clear()
 '*              : Rev 16.8.9   No.16_017 棚卸入力ユーザレスポンス対応 by 末永
 '*              : Rev.17.12.4  No.17_078 食材検索クエリの参照先テーブル変更 by 矢俣
 '*              : Rev 18.11.14 No.18_006 同一食材の棚卸入力同時更新(s-784) by 石川
+'*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '************************************************************************
     
     '--------------------------------------------------------
@@ -272,6 +273,7 @@ Function afUpdateWork_ForUpdate()
 '*              : Rev 15.9.15  No.15_050 エラー検知、操作ログ取得 新API対応 by 吉村
 '*              : Rev 16.10.3 DBタイムアウト対応 by 末永
 '*              : Rev 18.11.14 No.18_006 同一食材の棚卸入力同時更新(s-784) by 石川
+'*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -290,8 +292,8 @@ Function afUpdateWork_ForUpdate()
     '棚卸入力された食材が対象
     xSql = xSql & " WHERE EXISTS "
     xSql = xSql & "(SELECT * FROM [WG_中間棚卸2015]"
-    xSql = xSql & " WHERE [WG_中間棚卸2015].[SESSIONID] = [WG_棚卸入力2015].[SESSIONID]"
-    xSql = xSql & " AND [WG_中間棚卸2015].[作成日時] = [WG_棚卸入力2015].[作成日時]"
+    xSql = xSql & " WHERE [WG_中間棚卸2015].[作成日時] = [WG_棚卸入力2015].[作成日時]"
+    xSql = xSql & " AND [WG_中間棚卸2015].[SESSIONID] = [WG_棚卸入力2015].[SESSIONID]"
     xSql = xSql & " AND [WG_中間棚卸2015].[サーバー名] = [WG_棚卸入力2015].[サーバー名]"
     xSql = xSql & " AND [WG_中間棚卸2015].[企業CD] = [WG_棚卸入力2015].[企業CD]"
     xSql = xSql & " AND [WG_中間棚卸2015].[企業食材CD] = [WG_棚卸入力2015].[企業食材CD]"
@@ -300,11 +302,11 @@ Function afUpdateWork_ForUpdate()
     xSql = xSql & " OR ([WG_中間棚卸2015].[検索時棚卸数] IS NOT NULL AND [WG_中間棚卸2015].[棚卸数] IS NOT NULL AND [WG_中間棚卸2015].[検索時棚卸数] <> [WG_中間棚卸2015].[棚卸数])"
     xSql = xSql & " OR [WG_中間棚卸2015].[棚卸単価] <> [WG_中間棚卸2015].[検索時棚卸単価])"
     xSql = xSql & ")"
-    xSql = xSql & "  AND [WG_棚卸入力2015].[SESSIONID] = ?"
     xSql = xSql & "  AND [WG_棚卸入力2015].[作成日時] = ?"
+    xSql = xSql & "  AND [WG_棚卸入力2015].[SESSIONID] = ?"
     xSql = xSql & "  AND [WG_棚卸入力2015].[サーバー名] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20) 
 
     xSql = xSql & ";"
@@ -327,22 +329,21 @@ Function afUpdateWork_ForUpdate()
 	xSql = xSql & " AND OTHER.棚卸入力更新可否フラグ = 0 "
 	xSql = xSql & " AND OTHER.更新要否フラグ = 1 "
     xSql = xSql & " INNER JOIN [WG_中間棚卸2015] OTHER2 " 
-    xSql = xSql & " ON OTHER2.[SESSIONID] = OTHER.[SESSIONID] " 
-    xSql = xSql & " AND OTHER2.[作成日時] = OTHER.[作成日時] "
+    xSql = xSql & " ON OTHER2.[作成日時] = OTHER.[作成日時] "
+    xSql = xSql & " AND OTHER2.[SESSIONID] = OTHER.[SESSIONID] " 
     xSql = xSql & " AND OTHER2.[サーバー名] = OTHER.[サーバー名] " 
     xSql = xSql & " AND OTHER2.[企業CD] = OTHER.[企業CD] "
     xSql = xSql & " AND OTHER2.[企業食材CD] = OTHER.[企業食材CD] " 
     xSql = xSql & " AND OTHER2.実績F更新日時 BETWEEN [WG_棚卸入力2015].作成日時 AND ? "
     Call xParameterList.AddVarchar(apstrUpdateDate, 19) 
-    xSql = xSql & " WHERE  "
-    xSql = xSql & " [WG_棚卸入力2015].[更新要否フラグ] = 1"
-    xSql = xSql & "  AND [WG_棚卸入力2015].[棚卸入力更新可否フラグ] = 1"
+    xSql = xSql & "WHERE [WG_棚卸入力2015].[作成日時] = ?"
     xSql = xSql & "  AND [WG_棚卸入力2015].[SESSIONID] = ?"
-    xSql = xSql & "  AND [WG_棚卸入力2015].[作成日時] = ?"
     xSql = xSql & "  AND [WG_棚卸入力2015].[サーバー名] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20) 
+    xSql = xSql & "  AND [WG_棚卸入力2015].[更新要否フラグ] = 1"
+    xSql = xSql & "  AND [WG_棚卸入力2015].[棚卸入力更新可否フラグ] = 1"
       
     xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
     'UPDATE実行
@@ -380,6 +381,7 @@ Function afValidate_ExistForUpdate()
 '*  更新履歴    : Rev 15.2.4   No.14_045 新在庫棚卸管理システム 新規作成 by 吉村
 '*              : Rev 15.9.15  No.15_050 エラー検知、操作ログ取得 新API対応 by 吉村
 '*              : Rev 16.10.3 DBタイムアウト対応 by 末永
+'*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -389,12 +391,12 @@ Function afValidate_ExistForUpdate()
     'SQL文
     xSql = ""
     xSql = xSql & "SELECT * FROM [WG_棚卸入力2015]"
-    xSql = xSql & " WHERE [WG_棚卸入力2015].[SESSIONID] = ?"
-    xSql = xSql & " AND [WG_棚卸入力2015].[作成日時] = ?"
+    xSql = xSql & " WHERE [WG_棚卸入力2015].[作成日時] = ?"
+    xSql = xSql & " AND [WG_棚卸入力2015].[SESSIONID] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[サーバー名] = ?"
     xSql = xSql & " AND ([WG_棚卸入力2015].[更新要否フラグ] = 1 OR 棚卸入力更新可否フラグ = 9)"        
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
     xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afValidate_ExistForUpdate(kensakuAjax_update.asp)", apstrLogName, apblnConst_DebugMode)
@@ -430,6 +432,7 @@ Function afUpdateGTanaoroshiF_FromWork()
 '*  更新履歴    : Rev 15.2.4   No.14_045 新在庫棚卸管理システム 新規作成 by 吉村
 '*              : Rev 15.9.15  No.15_050 エラー検知、操作ログ取得 新API対応＆棚卸金額計算方法の変更 by 吉村
 '*              : Rev 16.10.3 DBタイムアウト対応 by 末永
+'*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -444,19 +447,19 @@ Function afUpdateGTanaoroshiF_FromWork()
     xSql = xSql & "DELETE FROM [G_棚卸F]"
     xSql = xSql & " WHERE EXISTS "
     xSql = xSql & "(SELECT * FROM [WG_棚卸入力2015]"
-    xSql = xSql & " WHERE [WG_棚卸入力2015].[企業CD] = [G_棚卸F].[企業CD]"
+    xSql = xSql & " WHERE [WG_棚卸入力2015].[作成日時] = ?"
+    xSql = xSql & " AND [WG_棚卸入力2015].[SESSIONID] = ?"
+    xSql = xSql & " AND [WG_棚卸入力2015].[サーバー名] = ?"
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
+    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
+    xSql = xSql & " AND [WG_棚卸入力2015].[企業CD] = [G_棚卸F].[企業CD]"
     xSql = xSql & " AND [WG_棚卸入力2015].[店舗CD] = [G_棚卸F].[店舗CD]"
     xSql = xSql & " AND [WG_棚卸入力2015].[部門CD] = [G_棚卸F].[部門CD]"
     xSql = xSql & " AND [WG_棚卸入力2015].[年月日] = [G_棚卸F].[年月日]"
     xSql = xSql & " AND [WG_棚卸入力2015].[企業食材CD] = [G_棚卸F].[企業食材CD]"
-    xSql = xSql & " AND [WG_棚卸入力2015].[SESSIONID] = ?"
-    xSql = xSql & " AND [WG_棚卸入力2015].[作成日時] = ?"
-    xSql = xSql & " AND [WG_棚卸入力2015].[サーバー名] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[更新要否フラグ] = 1"
     xSql = xSql & ")"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
-    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
     'DELETE実行
     xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCount, "afUpdateGTanaoroshiF_FromWork(kensakuAjax_update.asp)", apstrLogName, apblnConst_DebugMode)
@@ -520,17 +523,17 @@ Function afUpdateGTanaoroshiF_FromWork()
     xSql = xSql & ",CASE WHEN [WG_中間棚卸2015].[棚卸数] IS NULL THEN 0 ELSE 1 END AS 入力有無フラグ"
     xSql = xSql & " FROM [WG_棚卸入力2015]"
     xSql = xSql & " LEFT JOIN [WG_中間棚卸2015]"
-    xSql = xSql & " ON [WG_中間棚卸2015].[SESSIONID] = [WG_棚卸入力2015].[SESSIONID]"
-    xSql = xSql & " AND [WG_中間棚卸2015].[作成日時] = [WG_棚卸入力2015].[作成日時]"
+    xSql = xSql & " ON [WG_中間棚卸2015].[作成日時] = [WG_棚卸入力2015].[作成日時]"
+    xSql = xSql & " AND [WG_中間棚卸2015].[SESSIONID] = [WG_棚卸入力2015].[SESSIONID]"
     xSql = xSql & " AND [WG_中間棚卸2015].[サーバー名] = [WG_棚卸入力2015].[サーバー名]"
     xSql = xSql & " AND [WG_中間棚卸2015].[企業CD] = [WG_棚卸入力2015].[企業CD]"
     xSql = xSql & " AND [WG_中間棚卸2015].[企業食材CD] = [WG_棚卸入力2015].[企業食材CD]"
-    xSql = xSql & " WHERE [WG_棚卸入力2015].[SESSIONID] = ?"
-    xSql = xSql & " AND [WG_棚卸入力2015].[作成日時] = ?"
+    xSql = xSql & " WHERE [WG_棚卸入力2015].[作成日時] = ?"
+    xSql = xSql & " AND [WG_棚卸入力2015].[SESSIONID] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[サーバー名] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[更新要否フラグ] = 1"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     If apobjZaikoCtl.intBunruiBetsuTanaKubun = P_CON_BUNRUI_BETSU_TANA_KUBUN_HACCHU_BUNRUI Then
         '発注分類別棚卸の場合
@@ -565,12 +568,12 @@ Function afUpdateGTanaoroshiF_FromWork()
             Call xParameterList.AddNumeric(0, 4, 0)                         '発注分類CD:Numeric(4, 0)
             Call xParameterList.AddInteger(0)                               '登録区分:Integer
         End If
-        xSql = xSql & " WHERE [WG_棚卸入力2015].[SESSIONID] = ?"
-        xSql = xSql & " AND [WG_棚卸入力2015].[作成日時] = ?"
+        xSql = xSql & " WHERE [WG_棚卸入力2015].[作成日時] = ?"
+        xSql = xSql & " AND [WG_棚卸入力2015].[SESSIONID] = ?"
         xSql = xSql & " AND [WG_棚卸入力2015].[サーバー名] = ?"
         xSql = xSql & " AND [WG_棚卸入力2015].[更新要否フラグ] = 1"
-        Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+        Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
         Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     End If
     xSql = xSql & ") AS 中間棚卸"
@@ -615,6 +618,7 @@ Function afUpdateGChukanTanaoroshi_FromWork()
 '*  更新履歴    : Rev 15.2.4   No.14_045 新在庫棚卸管理システム 新規作成 by 吉村
 '*              : Rev 15.9.15  No.15_050 エラー検知、操作ログ取得 新API対応＆棚卸金額計算方法の変更 by 吉村
 '*              : Rev 16.10.3 DBタイムアウト対応 by 末永
+'*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -629,19 +633,19 @@ Function afUpdateGChukanTanaoroshi_FromWork()
     xSql = xSql & "DELETE FROM [G_中間棚卸F]"
     xSql = xSql & " WHERE EXISTS "
     xSql = xSql & "(SELECT * FROM [WG_棚卸入力2015]"
-    xSql = xSql & " WHERE [WG_棚卸入力2015].[企業CD] = [G_中間棚卸F].[企業CD]"
+    xSql = xSql & " WHERE [WG_棚卸入力2015].[作成日時] = ?"
+    xSql = xSql & " AND [WG_棚卸入力2015].[SESSIONID] = ?"
+    xSql = xSql & " AND [WG_棚卸入力2015].[サーバー名] = ?"
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
+    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
+    xSql = xSql & " AND [WG_棚卸入力2015].[企業CD] = [G_中間棚卸F].[企業CD]"
     xSql = xSql & " AND [WG_棚卸入力2015].[店舗CD] = [G_中間棚卸F].[店舗CD]"
     xSql = xSql & " AND [WG_棚卸入力2015].[部門CD] = [G_中間棚卸F].[部門CD]"
     xSql = xSql & " AND [WG_棚卸入力2015].[年月日] = [G_中間棚卸F].[年月日]"
     xSql = xSql & " AND [WG_棚卸入力2015].[企業食材CD] = [G_中間棚卸F].[企業食材CD]"
-    xSql = xSql & " AND [WG_棚卸入力2015].[SESSIONID] = ?"
-    xSql = xSql & " AND [WG_棚卸入力2015].[作成日時] = ?"
-    xSql = xSql & " AND [WG_棚卸入力2015].[サーバー名] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[更新要否フラグ] = 1"
     xSql = xSql & ")"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
-    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
     'DELETE実行
     xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCount, "afUpdateGChukanTanaoroshi_FromWork(kensakuAjax_update.asp)", apstrLogName, apblnConst_DebugMode)
@@ -707,18 +711,18 @@ Function afUpdateGChukanTanaoroshi_FromWork()
     xSql = xSql & ",[WG_棚卸入力2015].[棚卸単価] AS 単価単位棚卸単価"
     xSql = xSql & " FROM [WG_棚卸入力2015]"
     xSql = xSql & " INNER JOIN [WG_中間棚卸2015]"
-    xSql = xSql & " ON [WG_中間棚卸2015].[SESSIONID] = [WG_棚卸入力2015].[SESSIONID]"
-    xSql = xSql & " AND [WG_中間棚卸2015].[作成日時] = [WG_棚卸入力2015].[作成日時]"
+    xSql = xSql & " ON [WG_中間棚卸2015].[作成日時] = [WG_棚卸入力2015].[作成日時]"
+    xSql = xSql & " AND [WG_中間棚卸2015].[SESSIONID] = [WG_棚卸入力2015].[SESSIONID]"
     xSql = xSql & " AND [WG_中間棚卸2015].[サーバー名] = [WG_棚卸入力2015].[サーバー名]"
     xSql = xSql & " AND [WG_中間棚卸2015].[企業CD] = [WG_棚卸入力2015].[企業CD]"
     xSql = xSql & " AND [WG_中間棚卸2015].[企業食材CD] = [WG_棚卸入力2015].[企業食材CD]"
     xSql = xSql & " AND [WG_中間棚卸2015].[棚卸数] IS NOT NULL"
-    xSql = xSql & " WHERE [WG_棚卸入力2015].[SESSIONID] = ?"
-    xSql = xSql & " AND [WG_棚卸入力2015].[作成日時] = ?"
+    xSql = xSql & " WHERE [WG_棚卸入力2015].[作成日時] = ?"
+    xSql = xSql & " AND [WG_棚卸入力2015].[SESSIONID] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[サーバー名] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[更新要否フラグ] = 1"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     If apobjZaikoCtl.intBunruiBetsuTanaKubun = P_CON_BUNRUI_BETSU_TANA_KUBUN_HACCHU_BUNRUI Then
         '発注分類別棚卸の場合
@@ -758,12 +762,12 @@ Function afUpdateGChukanTanaoroshi_FromWork()
             Call xParameterList.AddNumeric(0, 4, 0)                         '発注分類CD:Numeric(4, 0)
             Call xParameterList.AddInteger(0)                               '登録区分:Integer
         End If
-        xSql = xSql & " WHERE [WG_棚卸入力2015].[SESSIONID] = ?"
-        xSql = xSql & " AND [WG_棚卸入力2015].[作成日時] = ?"
+        xSql = xSql & " WHERE [WG_棚卸入力2015].[作成日時] = ?"
+        xSql = xSql & " AND [WG_棚卸入力2015].[SESSIONID] = ?"
         xSql = xSql & " AND [WG_棚卸入力2015].[サーバー名] = ?"
         xSql = xSql & " AND [WG_棚卸入力2015].[更新要否フラグ] = 1"
-        Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+        Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
         Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     End If
     xSql = xSql & ") AS 中間棚卸"
@@ -810,6 +814,7 @@ Function afUpdateGChukanBunruiTanaoroshi_FromWork()
 '*  更新履歴    : Rev 15.2.4   No.14_045 新在庫棚卸管理システム 新規作成 by 吉村
 '*              : Rev 15.9.15  No.15_050 エラー検知、操作ログ取得 新API対応＆棚卸金額計算方法の変更 by 吉村
 '*              : Rev 16.10.3 DBタイムアウト対応 by 末永
+'*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -824,21 +829,21 @@ Function afUpdateGChukanBunruiTanaoroshi_FromWork()
     xSql = xSql & "DELETE FROM [G_中間分類棚卸F]"
     xSql = xSql & " WHERE EXISTS "
     xSql = xSql & "(SELECT * FROM [WG_棚卸入力2015]"
-    xSql = xSql & " WHERE [WG_棚卸入力2015].[企業CD] = [G_中間分類棚卸F].[企業CD]"
+    xSql = xSql & " WHERE [WG_棚卸入力2015].[作成日時] = ?"
+    xSql = xSql & " AND [WG_棚卸入力2015].[SESSIONID] = ?"
+    xSql = xSql & " AND [WG_棚卸入力2015].[サーバー名] = ?"
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
+    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
+    xSql = xSql & " AND [WG_棚卸入力2015].[企業CD] = [G_中間分類棚卸F].[企業CD]"
     xSql = xSql & " AND [WG_棚卸入力2015].[店舗CD] = [G_中間分類棚卸F].[店舗CD]"
     xSql = xSql & " AND [WG_棚卸入力2015].[部門CD] = [G_中間分類棚卸F].[部門CD]"
     xSql = xSql & " AND [WG_棚卸入力2015].[年月日] = [G_中間分類棚卸F].[年月日]"
     xSql = xSql & " AND [WG_棚卸入力2015].[企業食材CD] = [G_中間分類棚卸F].[企業食材CD]"
-    xSql = xSql & " AND [WG_棚卸入力2015].[SESSIONID] = ?"
-    xSql = xSql & " AND [WG_棚卸入力2015].[作成日時] = ?"
-    xSql = xSql & " AND [WG_棚卸入力2015].[サーバー名] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[更新要否フラグ] = 1"
     xSql = xSql & ")"
     xSql = xSql & " AND [G_中間分類棚卸F].[発注分類CD] = ?"
     xSql = xSql & " AND [G_中間分類棚卸F].[登録区分] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
-    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     If aplngHacchuBunrui > 0 And aplngHacchuBunrui < 10000 Then
         Call xParameterList.AddNumeric(aplngHacchuBunrui, 4, 0)         '発注分類CD:Numeric(4, 0)
         Call xParameterList.AddInteger(0)                               '登録区分:Integer
@@ -930,18 +935,18 @@ Function afUpdateGChukanBunruiTanaoroshi_FromWork()
     xSql = xSql & ",[WG_棚卸入力2015].[棚卸単価] AS 単価単位棚卸単価"
     xSql = xSql & " FROM [WG_棚卸入力2015]"
     xSql = xSql & " INNER JOIN [WG_中間棚卸2015]"
-    xSql = xSql & " ON [WG_中間棚卸2015].[SESSIONID] = [WG_棚卸入力2015].[SESSIONID]"
-    xSql = xSql & " AND [WG_中間棚卸2015].[作成日時] = [WG_棚卸入力2015].[作成日時]"
+    xSql = xSql & " ON [WG_中間棚卸2015].[作成日時] = [WG_棚卸入力2015].[作成日時]"
+    xSql = xSql & " AND [WG_中間棚卸2015].[SESSIONID] = [WG_棚卸入力2015].[SESSIONID]"
     xSql = xSql & " AND [WG_中間棚卸2015].[サーバー名] = [WG_棚卸入力2015].[サーバー名]"
     xSql = xSql & " AND [WG_中間棚卸2015].[企業CD] = [WG_棚卸入力2015].[企業CD]"
     xSql = xSql & " AND [WG_中間棚卸2015].[企業食材CD] = [WG_棚卸入力2015].[企業食材CD]"
     xSql = xSql & " AND [WG_中間棚卸2015].[棚卸数] IS NOT NULL"
-    xSql = xSql & " WHERE [WG_棚卸入力2015].[SESSIONID] = ?"
-    xSql = xSql & " AND [WG_棚卸入力2015].[作成日時] = ?"
+    xSql = xSql & " WHERE [WG_棚卸入力2015].[作成日時] = ?"
+    xSql = xSql & " AND [WG_棚卸入力2015].[SESSIONID] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[サーバー名] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[更新要否フラグ] = 1"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     xSql = xSql & ") AS 中間棚卸"
     xSql = xSql & " GROUP BY"
@@ -985,6 +990,7 @@ Function afUpdateGTanaoroshiBikouF_FromWork()
 '*  備考        :
 '*  更新履歴    : Rev.16.6.3   No.16_007 ホンダ開発  by 末永
 '*              : Rev 16.10.3 DBタイムアウト対応 by 末永
+'*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -999,18 +1005,18 @@ Function afUpdateGTanaoroshiBikouF_FromWork()
     xSql = xSql & "DELETE FROM [G_棚卸備考F]"
     xSql = xSql & " WHERE EXISTS "
     xSql = xSql & "(SELECT * FROM [WG_棚卸入力2015]"
-    xSql = xSql & " WHERE [WG_棚卸入力2015].[企業CD] = [G_棚卸備考F].[企業CD]"
+    xSql = xSql & " WHERE [WG_棚卸入力2015].[作成日時] = ?"
+    xSql = xSql & " AND [WG_棚卸入力2015].[SESSIONID] = ?"
+    xSql = xSql & " AND [WG_棚卸入力2015].[サーバー名] = ?"
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
+    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
+    xSql = xSql & " AND [WG_棚卸入力2015].[企業CD] = [G_棚卸備考F].[企業CD]"
     xSql = xSql & " AND [WG_棚卸入力2015].[店舗CD] = [G_棚卸備考F].[店舗CD]"
     xSql = xSql & " AND [WG_棚卸入力2015].[部門CD] = [G_棚卸備考F].[部門CD]"
     xSql = xSql & " AND [WG_棚卸入力2015].[年月日] = [G_棚卸備考F].[年月日]"
     xSql = xSql & " AND [WG_棚卸入力2015].[企業食材CD] = [G_棚卸備考F].[企業食材CD]"
-    xSql = xSql & " AND [WG_棚卸入力2015].[SESSIONID] = ?"
-    xSql = xSql & " AND [WG_棚卸入力2015].[作成日時] = ?"
-    xSql = xSql & " AND [WG_棚卸入力2015].[サーバー名] = ?"
     xSql = xSql & ")"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
-    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
     'DELETE実行
     xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCount, "afUpdateGTanaoroshiBikouF_FromWork(kensakuAjax_update.asp)", apstrLogName, apblnConst_DebugMode)
@@ -1074,19 +1080,19 @@ Function afUpdateGTanaoroshiBikouF_FromWork()
     Call xParameterList.AddVarchar(apstrUpdateDate, 19) '更新日付:Varchar(19)
     xSql = xSql & " FROM [WG_棚卸入力2015] WITH(NOLOCK)"
     xSql = xSql & " INNER JOIN [WG_中間棚卸2015] 中間棚卸 WITH(NOLOCK)"
-    xSql = xSql & " ON 中間棚卸.[SESSIONID] = [WG_棚卸入力2015].[SESSIONID]"
-    xSql = xSql & " AND 中間棚卸.[作成日時] = [WG_棚卸入力2015].[作成日時]"
+    xSql = xSql & " ON 中間棚卸.[作成日時] = [WG_棚卸入力2015].[作成日時]"
+    xSql = xSql & " AND 中間棚卸.[SESSIONID] = [WG_棚卸入力2015].[SESSIONID]"
     xSql = xSql & " AND 中間棚卸.[サーバー名] = [WG_棚卸入力2015].[サーバー名]"
     xSql = xSql & " AND 中間棚卸.[企業CD] = [WG_棚卸入力2015].[企業CD]"
     xSql = xSql & " AND 中間棚卸.[企業食材CD] = [WG_棚卸入力2015].[企業食材CD]"
     xSql = xSql & " AND 中間棚卸.[棚卸数] IS NOT NULL"
     xSql = xSql & " AND (中間棚卸.[納品日] <> '' OR 中間棚卸.[賞味期限] <> '')"
 
-    xSql = xSql & " WHERE [WG_棚卸入力2015].[SESSIONID] = ?"
-    xSql = xSql & " AND [WG_棚卸入力2015].[作成日時] = ?"
+    xSql = xSql & " WHERE [WG_棚卸入力2015].[作成日時] = ?"
+    xSql = xSql & " AND [WG_棚卸入力2015].[SESSIONID] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[サーバー名] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
     'INSERT実行
@@ -1122,6 +1128,7 @@ Function afValidate_Exist_DifferenceOfTanka(ByRef apintResultCode)
 '*  更新履歴    : Rev 15.2.4   No.14_045 新在庫棚卸管理システム 新規作成 by 吉村
 '*              : Rev 15.9.15  No.15_050 エラー検知、操作ログ取得 新API対応 by 吉村
 '*              : Rev 16.10.3 DBタイムアウト対応 by 末永
+'*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -1165,8 +1172,8 @@ Function afValidate_Exist_DifferenceOfTanka(ByRef apintResultCode)
     xSql = xSql & " AND EXISTS "
     xSql = xSql & "(SELECT * FROM [WG_棚卸入力2015]"
     xSql = xSql & " INNER JOIN [WG_中間棚卸2015]"
-    xSql = xSql & " ON [WG_中間棚卸2015].[SESSIONID] = [WG_棚卸入力2015].[SESSIONID]"
-    xSql = xSql & " AND [WG_中間棚卸2015].[作成日時] = [WG_棚卸入力2015].[作成日時]"
+    xSql = xSql & " ON [WG_中間棚卸2015].[作成日時] = [WG_棚卸入力2015].[作成日時]"
+    xSql = xSql & " AND [WG_中間棚卸2015].[SESSIONID] = [WG_棚卸入力2015].[SESSIONID]"
     xSql = xSql & " AND [WG_中間棚卸2015].[サーバー名] = [WG_棚卸入力2015].[サーバー名]"
     xSql = xSql & " AND [WG_中間棚卸2015].[企業CD] = [WG_棚卸入力2015].[企業CD]"
     xSql = xSql & " AND [WG_中間棚卸2015].[企業食材CD] = [WG_棚卸入力2015].[企業食材CD]"
@@ -1177,14 +1184,14 @@ Function afValidate_Exist_DifferenceOfTanka(ByRef apintResultCode)
     xSql = xSql & " AND [WG_棚卸入力2015].[企業食材CD] = 今回更新対象.[企業食材CD]"
     xSql = xSql & " AND [WG_中間棚卸2015].[変換倍率] = 今回更新対象.[変換倍率]"
     xSql = xSql & " AND [WG_中間棚卸2015].[単位CD] = 今回更新対象.[単位CD]"
-    xSql = xSql & " AND [WG_棚卸入力2015].[SESSIONID] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[作成日時] = ?"
+    xSql = xSql & " AND [WG_棚卸入力2015].[SESSIONID] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[サーバー名] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[更新要否フラグ] = 1"
     xSql = xSql & ")"
     xSql = xSql & ")"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
     xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afValidate_Exist_DifferenceOfTanka(kensakuAjax_update.asp)", apstrLogName, apblnConst_DebugMode)
@@ -1221,6 +1228,7 @@ Function afInsertTmpGZaikoCalc_Work()
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.9   No.16_017 棚卸入力ユーザレスポンス対応 by 末永
 '*              : Rev 16.10.3 DBタイムアウト対応 by 末永
+'*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '************************************************************************
     
     Dim xSql
@@ -1236,8 +1244,8 @@ Function afInsertTmpGZaikoCalc_Work()
     xSql = xSql & "DELETE FROM [TMP_G_在庫計算対象]"
     xSql = xSql & " WHERE EXISTS "
     xSql = xSql & "(SELECT * FROM [WG_棚卸入力2015]"
-    xSql = xSql & " WHERE [WG_棚卸入力2015].[SESSIONID] = ?"
-    xSql = xSql & " AND [WG_棚卸入力2015].[作成日時] = ?"
+    xSql = xSql & " WHERE [WG_棚卸入力2015].[作成日時] = ?"
+    xSql = xSql & " AND [WG_棚卸入力2015].[SESSIONID] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[サーバー名] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[企業CD] = [TMP_G_在庫計算対象].[企業CD]"
     xSql = xSql & " AND [WG_棚卸入力2015].[店舗CD] = [TMP_G_在庫計算対象].[店舗CD]"
@@ -1251,8 +1259,8 @@ Function afInsertTmpGZaikoCalc_Work()
     xSql = xSql & " AND [TMP_G_在庫計算対象].[処理対象起動区分] = 2"
     xSql = xSql & " AND [TMP_G_在庫計算対象].[処理中ﾌﾗｸﾞ] = 0"
     xSql = xSql & ")"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)   '企業CD:Numeric(8, 0)
     Call xParameterList.AddNumeric(apintTenpoCd, 4, 0) '店舗CD:Numeric(4, 0)
@@ -1310,14 +1318,14 @@ Function afInsertTmpGZaikoCalc_Work()
     xSql = xSql & ",WG_棚卸入力2015.[本部単価]"
     xSql = xSql & ",WG_棚卸入力2015.[計算列_棚卸金額]"
     xSql = xSql & " FROM [WG_棚卸入力2015] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [WG_棚卸入力2015].[SESSIONID] = ?"
-    xSql = xSql & " AND [WG_棚卸入力2015].[作成日時] = ?"
+    xSql = xSql & " WHERE [WG_棚卸入力2015].[作成日時] = ?"
+    xSql = xSql & " AND [WG_棚卸入力2015].[SESSIONID] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[サーバー名] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[企業CD] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[店舗CD] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[更新要否フラグ] = 1"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)        '企業CD:Numeric(8, 0)
     Call xParameterList.AddNumeric(apintTenpoCd, 4, 0)      '店舗CD:Numeric(4, 0)
@@ -1395,6 +1403,7 @@ Function afGetNotUpdateRecords()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : 
 '*  更新履歴    : Rev 18.11.14 No.18_006 同一食材の棚卸入力同時更新(s-784) by 石川
+'*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -1413,19 +1422,19 @@ Function afGetNotUpdateRecords()
     xSql = xSql & " ,OTHER.棚卸数 他入力棚卸数 "
     xSql = xSql & " FROM WG_棚卸入力2015 MY "
     xSql = xSql & " INNER JOIN WG_中間棚卸2015 OTHER "
-    xSql = xSql & " ON OTHER.企業CD = MY.企業CD "
-    xSql = xSql & " AND OTHER.企業食材CD = MY.企業食材CD "
+    xSql = xSql & " ON  OTHER.作成日時 <> ? "
     xSql = xSql & " AND OTHER.SESSIONID <> ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
-    xSql = xSql & " AND OTHER.作成日時 <> ? "
-    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
     xSql = xSql & " AND OTHER.実績F更新日時 BETWEEN MY.作成日時 AND ? "   
-    Call xParameterList.AddVarchar(apstrUpdateDate, 19)  
-    xSql = xSql & " WHERE MY.[SESSIONID] = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
-    xSql = xSql & " AND MY.[作成日時] = ? "
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
+    Call xParameterList.AddVarchar(apstrUpdateDate, 19)  
+    xSql = xSql & " AND OTHER.企業CD = MY.企業CD "
+    xSql = xSql & " AND OTHER.企業食材CD = MY.企業食材CD "
+    xSql = xSql & " WHERE MY.[作成日時] = ? "
+    xSql = xSql & " AND MY.[SESSIONID] = ? "
     xSql = xSql & " AND MY.[サーバー名] = ? "
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     xSql = xSql & " AND MY.棚卸入力更新可否フラグ = 9 "
     xSql = xSql & " AND MY.更新要否フラグ = 0 "
@@ -1458,6 +1467,7 @@ Function afUpdateEditFlagOff()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 18.11.14 No.18_006 同一食材の棚卸入力同時更新(s-784) by 石川
+'*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -1470,12 +1480,12 @@ Function afUpdateEditFlagOff()
     xSql = ""
     xSql = xSql & "UPDATE [WG_棚卸入力2015] SET"
     xSql = xSql & " [棚卸入力更新可否フラグ] = 0"
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & "  AND [作成日時] = ?"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & "  AND [SESSIONID] = ?"
     xSql = xSql & "  AND [サーバー名] = ?"
     xSql = xSql & "  AND [棚卸入力更新可否フラグ] = 1"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
     'UPDATE実行

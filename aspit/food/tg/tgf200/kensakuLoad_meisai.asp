@@ -4075,8 +4075,8 @@ Function afInsertWGChukanTanaoroshiByWork_MeisaiSearch()
     'SQL文
     xSql = ""
     xSql = xSql & "INSERT INTO [WG_中間棚卸2015] "
-    xSql = xSql & "([SESSIONID]"
-    xSql = xSql & ",[作成日時]"
+    xSql = xSql & "([作成日時]"
+    xSql = xSql & ",[SESSIONID]"
     xSql = xSql & ",[サーバー名]"
     xSql = xSql & ",[企業CD]"
     xSql = xSql & ",[企業食材CD]"
@@ -4091,8 +4091,8 @@ Function afInsertWGChukanTanaoroshiByWork_MeisaiSearch()
     xSql = xSql & ",[賞味期限]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
-    xSql = xSql & " [WG_棚卸入力2015].[SESSIONID]"
-    xSql = xSql & ",[WG_棚卸入力2015].[作成日時]"
+    xSql = xSql & " [WG_棚卸入力2015].[作成日時]"
+    xSql = xSql & ",[WG_棚卸入力2015].[SESSIONID]"
     xSql = xSql & ",[WG_棚卸入力2015].[サーバー名]"
     xSql = xSql & ",[WG_棚卸入力2015].[企業CD]"
     xSql = xSql & ",[WG_棚卸入力2015].[企業食材CD]"
@@ -4342,8 +4342,8 @@ Function afInsertWGChukanTanaoroshiByJisseki_MeisaiSearch()
     'SQL文
     xSql = ""
     xSql = xSql & "INSERT INTO [WG_中間棚卸2015] "
-    xSql = xSql & "([SESSIONID]"
-    xSql = xSql & ",[作成日時]"
+    xSql = xSql & "([作成日時]"
+    xSql = xSql & ",[SESSIONID]"
     xSql = xSql & ",[サーバー名]"
     xSql = xSql & ",[企業CD]"
     xSql = xSql & ",[企業食材CD]"
@@ -4358,11 +4358,11 @@ Function afInsertWGChukanTanaoroshiByJisseki_MeisaiSearch()
     xSql = xSql & ",[賞味期限]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
-    xSql = xSql & " ? AS [SESSIONID]"
-    xSql = xSql & ",? AS [作成日時]"
+    xSql = xSql & " ? AS [作成日時]"
+    xSql = xSql & ",? AS [SESSIONID]"
     xSql = xSql & ",? AS [サーバー名]"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     xSql = xSql & ",[G_中間棚卸F].[企業CD]"
     xSql = xSql & ",[G_中間棚卸F].[企業食材CD]"
@@ -4407,15 +4407,15 @@ Function afInsertWGChukanTanaoroshiByJisseki_MeisaiSearch()
     xSql = xSql & ")"
     xSql = xSql & " AND NOT EXISTS "
     xSql = xSql & "(SELECT * FROM [WG_中間棚卸2015] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [WG_中間棚卸2015].[SESSIONID] = ?"
-    xSql = xSql & " AND [WG_中間棚卸2015].[作成日時] = ?"
+    xSql = xSql & " WHERE [WG_中間棚卸2015].[作成日時] = ?"
+    xSql = xSql & " AND [WG_中間棚卸2015].[SESSIONID] = ?"
     xSql = xSql & " AND [WG_中間棚卸2015].[サーバー名] = ?"
     xSql = xSql & " AND [WG_中間棚卸2015].[企業CD] = [G_中間棚卸F].[企業CD]"
     xSql = xSql & " AND [WG_中間棚卸2015].[企業食材CD] = [G_中間棚卸F].[企業食材CD]"
     xSql = xSql & " AND [WG_中間棚卸2015].[変換倍率] = [G_中間棚卸F].[変換倍率]"
     xSql = xSql & " AND [WG_中間棚卸2015].[単位CD] = [G_中間棚卸F].[単位CD]"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     xSql = xSql & ")"
     xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
@@ -4454,6 +4454,7 @@ Function afUpdateWGChukanTanaoroshiRowNumber2_MeisaiSearch()
 '*              : Rev 15.9.15  No.15_050 エラー検知、操作ログ取得 新API対応 by 吉村
 '*              : Rev 16.2.8   タイムアウトエラー対応でWITH(NOLOCK)追加対応 by tamura
 '*              : Rev 16.10.3  DBタイムアウト対応 by 末永
+'*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -4470,8 +4471,8 @@ Function afUpdateWGChukanTanaoroshiRowNumber2_MeisaiSearch()
     xSql = xSql & " [食材別行番号] = TMP.食材別行番号"
     xSql = xSql & " FROM"
     xSql = xSql & "(SELECT"
-    xSql = xSql & " [WG_中間棚卸2015].[SESSIONID]"
-    xSql = xSql & ",[WG_中間棚卸2015].[作成日時]"
+    xSql = xSql & " [WG_中間棚卸2015].[作成日時]"
+    xSql = xSql & ",[WG_中間棚卸2015].[SESSIONID]"
     xSql = xSql & ",[WG_中間棚卸2015].[サーバー名]"
     xSql = xSql & ",[WG_中間棚卸2015].[企業CD]"
     xSql = xSql & ",[WG_中間棚卸2015].[企業食材CD]"
@@ -4479,8 +4480,8 @@ Function afUpdateWGChukanTanaoroshiRowNumber2_MeisaiSearch()
     xSql = xSql & ",[WG_中間棚卸2015].[単位CD]"
     xSql = xSql & ",ROW_NUMBER() OVER "
     xSql = xSql & "(PARTITION BY"
-    xSql = xSql & " [WG_中間棚卸2015].[SESSIONID]"
-    xSql = xSql & ",[WG_中間棚卸2015].[作成日時]"
+    xSql = xSql & " [WG_中間棚卸2015].[作成日時]"
+    xSql = xSql & ",[WG_中間棚卸2015].[SESSIONID]"
     xSql = xSql & ",[WG_中間棚卸2015].[サーバー名]"
     xSql = xSql & ",[WG_中間棚卸2015].[企業CD]"
     xSql = xSql & ",[WG_中間棚卸2015].[企業食材CD]"
@@ -4489,15 +4490,15 @@ Function afUpdateWGChukanTanaoroshiRowNumber2_MeisaiSearch()
     xSql = xSql & ",[WG_中間棚卸2015].[単位CD]"
     xSql = xSql & ") AS 食材別行番号"
     xSql = xSql & " FROM [WG_中間棚卸2015] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [WG_中間棚卸2015].[SESSIONID] = ?"
-    xSql = xSql & " AND [WG_中間棚卸2015].[作成日時] = ?"
+    xSql = xSql & " WHERE [WG_中間棚卸2015].[作成日時] = ?"
+    xSql = xSql & " AND [WG_中間棚卸2015].[SESSIONID] = ?"
     xSql = xSql & " AND [WG_中間棚卸2015].[サーバー名] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     xSql = xSql & ") AS TMP"
-    xSql = xSql & " WHERE TMP.[SESSIONID] = [WG_中間棚卸2015].[SESSIONID]"
-    xSql = xSql & " AND TMP.[作成日時] = [WG_中間棚卸2015].[作成日時]"
+    xSql = xSql & " WHERE TMP.[作成日時] = [WG_中間棚卸2015].[作成日時]"
+    xSql = xSql & " AND TMP.[SESSIONID] = [WG_中間棚卸2015].[SESSIONID]"
     xSql = xSql & " AND TMP.[サーバー名] = [WG_中間棚卸2015].[サーバー名]"
     xSql = xSql & " AND TMP.[企業CD] = [WG_中間棚卸2015].[企業CD]"
     xSql = xSql & " AND TMP.[企業食材CD] = [WG_中間棚卸2015].[企業食材CD]"
