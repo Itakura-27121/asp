@@ -1751,12 +1751,12 @@ Function afInsertWork_InsertShokuzai_MeisaiSearch()
         Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
         Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
         Call xParameterList.AddNumeric(aplngKigyo, 8, 0)        '企業CD:Numeric(8, 0)
+        xSql = xSql & " AND [G_在庫履歴F].[年月] = ?"
+        Call xParameterList.AddVarchar(apstrTanaoroshiGatsudo, 7)   '年月:Numeric(4, 0)
         xSql = xSql & " AND [G_在庫履歴F].[企業CD] = [WG_棚卸入力2015].[企業CD]"
         xSql = xSql & " AND [G_在庫履歴F].[店舗CD] = [WG_棚卸入力2015].[店舗CD]"
         xSql = xSql & " AND [G_在庫履歴F].[部門CD] = [WG_棚卸入力2015].[部門CD]"
         xSql = xSql & " AND [G_在庫履歴F].[企業食材CD] = [WG_棚卸入力2015].[企業食材CD]"
-        xSql = xSql & " AND [G_在庫履歴F].[年月] = ?"
-        Call xParameterList.AddVarchar(apstrTanaoroshiGatsudo, 7)   '年月:Numeric(4, 0)
         xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
         'UPDATE実行
         Call csMonitorLog("kensakuLoad_meisai.asp", "afInsertWork_InsertShokuzai_MeisaiSearch:1f")
