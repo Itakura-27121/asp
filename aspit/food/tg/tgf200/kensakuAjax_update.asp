@@ -1422,8 +1422,7 @@ Function afGetNotUpdateRecords()
     xSql = xSql & " ,OTHER.棚卸数 他入力棚卸数 "
     xSql = xSql & " FROM WG_棚卸入力2015 MY "
     xSql = xSql & " INNER JOIN WG_中間棚卸2015 OTHER "
-    xSql = xSql & " ON  (   OTHER.作成日時 <> ? "
-    xSql = xSql & "      OR OTHER.SESSIONID <> ? "
+    xSql = xSql & " ON  (   OTHER.SESSIONID  <> ? "
     xSql = xSql & "      OR OTHER.サーバー名 <> ? "
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
     Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
