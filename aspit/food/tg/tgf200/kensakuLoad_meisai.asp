@@ -4731,7 +4731,7 @@ Function afGetWorkDataList()
     Case SQL_SUCCESS
         aplngDataCount = CLng(xTemp)
         '抽出上限オーバー
-        If aplngDataCount >= P_CON_MAX_COUNT_OVER Then
+        If aplngDataCount > P_CON_MAX_COUNT_OVER Then
             apintResultCode = P_CON_RESULT_CODE_COUNT_OVER
             Set xParameterList = Nothing
             Exit Function
