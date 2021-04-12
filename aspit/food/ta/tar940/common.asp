@@ -23,10 +23,11 @@
 '*  ファイル名　　: common.asp
 '*  機能概要　　　: 初期画面を表示
 '*  備考　　　　　:
-'*  更新履歴　　　: Rev 12.4.3 新勤怠管理3次フェーズ対応 by 池松
+'*  更新履歴　　　: Rev 12.4.3   新勤怠管理3次フェーズ対応 by 池松
 '*                : Rev 14.10.21 includeファイルの変更  by 末永
-'*                : Rev 16.12.15   No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
-'*                : Rev 18.8.21 売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*                : Rev 16.12.15 No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
+'*                : Rev 18.8.21  売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*                : Rev 21.4.12  No.209 売上管理　FL管理表の機能追加（s-1086） by 松尾
 '************************************************************************
 
 Dim aplngKigyoCd	  'ﾛｸﾞｲﾝ企業ｺｰﾄﾞ
@@ -40,6 +41,7 @@ Dim apstrBackURL      '遷移元URL
 Dim apintKbn          '本部 or 店舗
 Dim apstrGenkaDispFlg '原価表示区分設定ﾌﾗｸﾞ(1：原価表示区分を表示)
 Dim aplngOutputType   '出力形式
+Dim aplngPersonalCostRateCalculateMethod '出力形式
 
 'ページ遷移用各パラメータ
 Dim apBackFlg		  'シフトからの戻りフラグ
@@ -123,8 +125,9 @@ Sub asCreateHTML()
 '*  関数名		: Sub asCreateHTML()
 '*  機能概要	: HTML画面表示
 '*  備考		:
-'*  更新履歴　　: Rev 12.4.3 新勤怠管理3次フェーズ対応 by 池松
-'*              : Rev 16.12.15   No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
+'*  更新履歴　　: Rev 12.4.3   新勤怠管理3次フェーズ対応 by 池松
+'*              : Rev 16.12.15 No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
+'*              : Rev 21.4.12  No.209 売上管理　FL管理表の機能追加（s-1086） by 松尾
 '************************************************************************
 %>
 
@@ -211,6 +214,7 @@ Sub asCreateHTML()
 	      <input type="hidden" name="hidPhase">
 		  <input type="hidden" id="idHidStrMakeDateTime" name="hidStrMakeDateTime">
 		  <input type="hidden" id="hidOutputType" name="hidOutputType">
+		  <input type="hidden" id="hidPersonalCostRateCalculateMethod" name="hidPersonalCostRateCalculateMethod">
   	  <% 'セッションチェック用hidden項目
 	 	 Call csSessionCheck_hiddenHtml()%>
 	  </form>

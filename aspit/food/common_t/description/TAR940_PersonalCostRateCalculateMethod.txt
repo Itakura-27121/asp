@@ -1,0 +1,24 @@
+<div style="width:600px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1">
+		<div class="divTitleBox2">
+			<div class="divTitleBox3">
+				「総人件費率計算方法」の説明
+			</div>
+		</div>
+	</div>
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		選択した人件費率計算方法より表示する項目が変わります。</br>
+		</br>
+		■総人件費選択の場合</br>
+		&nbsp;&nbsp;&nbsp;総人件費率予算、総人件費率予測が表示されます。</br>
+		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;総人件費率予算 ＝ 総人件費実績 ÷ 売上予算</br>
+		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;総人件費率予測 ＝ 総人件費実績 ÷ 売上予測</br>
+		</br>
+		■人件費予算の場合</br>
+		&nbsp;&nbsp;&nbsp;予算人件費率予算、予算人件費率予測が表示されます。</br>
+		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;予算人件費率予算 ＝ 人件費予算 ÷ 売上予算</br>
+		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;予算人件費率予測 ＝ 人件費予算 ÷ 売上予測
+	</div>
+</div>

@@ -4,8 +4,9 @@
 '*  ファイル名　　: kensaku_js.asp
 '*  機能概要　　　: 検索部・コマンド部用JavaScript
 '*  備考　　　　　:
-'*  更新履歴　　　: Rev 12.4.3 新勤怠管理3次フェーズ対応 by 池松
-'*                : Rev 18.8.21 売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*  更新履歴　　　: Rev 12.4.3   新勤怠管理3次フェーズ対応 by 池松
+'*                : Rev 18.8.21  売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*                : Rev 21.4.12  No.209 売上管理　FL管理表の機能追加（s-1086） by 松尾
 '************************************************************************
 %>
 
@@ -15,8 +16,9 @@ Sub asCreateJavascriptForSearch()
 '*  関数名　　: Sub asCreateJavascriptForSearch() 
 '*  機能概要　: 検索部用JavaScript関数
 '*  備考　　　:
-'*  更新履歴　: Rev 12.4.3 新勤怠管理3次フェーズ対応 by 池松
-'*            : Rev 18.8.21 売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*  更新履歴　: Rev 12.4.3   新勤怠管理3次フェーズ対応 by 池松
+'*            : Rev 18.8.21  売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*            : Rev 21.4.12  No.209 売上管理　FL管理表の機能追加（s-1086） by 松尾
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -167,6 +169,9 @@ function asjSetCookie(){
     // 出力形式
 	csSetCookie("RdoOutputType", $("input[name=lngOutputType]:checked").val());
 
+	// 総人件費率計算方法
+	csSetCookie("RdoPersonalCostRateCalculateMethod", $("input[name=lngPersonalCostRateCalculateMethod]:checked").val());
+
 	// 検索条件用隠し項目設定
 	asjSethidItemsForSearch();
 }
@@ -254,6 +259,11 @@ function asjSethidItemsForSearch(){
 	if(frmKensaku.hidRdoOutputType){
 	    frmKensaku.hidRdoOutputType.value = $("input[name=lngOutputType]:checked").val();
 	}
+	
+	// 総人件費率計算方法
+	if(frmKensaku.hidRdoPersonalCostRateCalculateMethod){
+	    frmKensaku.hidRdoPersonalCostRateCalculateMEthod.value = $("input[name=lngPersonalCostRateCalculateMethod]:checked").val();
+	}
 		
 	// 選択企業CD
 	frmKensaku.hidSelKigyo.value = frmKensaku.selKigyoList.value;
@@ -303,6 +313,7 @@ function asjSetCookieForPageMove(){
     kensakudata['rdoAmount']         = frmKensaku.hidRdoAmount.value;		  // 原価金額表示区分
     kensakudata['rdoRptOutput']	     = frmKensaku.hidRdoRptOutput.value;	  // 帳票表示区分
     kensakudata['rdoOutputType']	 = frmKensaku.hidRdoOutputType.value;	  // 出力形式
+    kensakudata['rdoPersonalCostRateCalculateMethod'] = frmKensaku.hidRdoPersonalCostRateCalculateMethod.value; // 総人件費率計算方法
 	kensakudata['MeisaiselKigyo']  = frmKensaku.hidSelMeisaiKigyo.value;      // 抽出対象企業CD
 	kensakudata['MeisaiselTenpo']  = frmKensaku.hidSelMeisaiTenpo.value;      // 抽出対象店舗CD
 	kensakudata['KigyoCd']         = frmKensaku.hidSelKigyo.value;			  // 企業CD(検索条件選択値)
@@ -363,6 +374,13 @@ function asjLoadCookie(){
 		if (jRdoVal == ''){jRdoVal=<%cwStr(P_CON_OUTPUT_TYPE_WORK_TIME_NOT_DISPLAY)%>}
 		if (document.frmKensaku.lngOutputType){
 		    document.frmKensaku.lngOutputType[jRdoVal].checked = true;
+		}
+		
+		// 総人件費率計算方法
+		jRdoVal = csGetCookie("RdoPersonalCostRateCalculateMethod");
+		if (jRdoVal == ''){jRdoVal=<%cwStr(P_CON_TOTAL_PERSONAL_COST)%>}
+		if (document.frmKensaku.lngPersonalCostRateCalculateMethod){
+		    document.frmKensaku.lngPersonalCostRateCalculateMethod[jRdoVal].checked = true;
 		}
 		
 		// 予測期間の曜日設定(FROM/TO)
@@ -600,6 +618,7 @@ function asjExecute(jBtnMode, jWkCreateFlg, jTenpoSelFlg, jLogInsFlg){
         ,rdoAmount          : frmKensaku.hidRdoAmount.value
         ,rdoRptOutput       : frmKensaku.hidRdoRptOutput.value
         ,rdoOutputType      : frmKensaku.hidRdoOutputType.value
+        ,rdoPersonalCostRateCalculateMethod : frmKensaku.hidRdoPersonalCostRateCalculateMethod.value
         ,editFlg            : jBtnMode
         ,wkCreateFlg        : jWkCreateFlg
         ,wkCreateDate       : jWkCreateDate
@@ -631,6 +650,7 @@ function asjExecute(jBtnMode, jWkCreateFlg, jTenpoSelFlg, jLogInsFlg){
                if (textStatus == "success") {
                    // 通信成功                   
                    $("#hidOutputType").val(frmKensaku.hidRdoOutputType.value);   //ダウンロード用に出力形式保持
+                   $("#hidPersonalCostRateCalculateMethod").val(frmKensaku.hidRdoPersonalCostRateCalculateMethod.value);
                    // 明細の表示設定
                    asjMeisaiDispSet();
                } else if (textStatus == "timeout") {
