@@ -33,8 +33,9 @@
 '*              : Rev 12.10.15 休暇の日割り月給人件費対応 by 吉村
 '*              : Rev 14.10.21 includeファイルの変更  by 末永
 '*              : Rev 15.1.5   返品伝票の金額が原価実績で加算されているバグ修正 by 鈴木
-'*              : Rev 16.12.15   No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
-'*              : Rev 18.8.21 売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*              : Rev 16.12.15 No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
+'*              : Rev 18.8.21  売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*              : Rev 21.4.12  No.209 売上管理　FL管理表の機能追加（s-1086） by 松尾
 '************************************************************************
 
 '************************************************************************
@@ -81,6 +82,7 @@ Dim apintAddTenpo       '検索条件追加【0:店舗CDを追加しない/1:店舗CDを追加する】
 Dim apstrLaborCostThreshold	'人件費率閾値
 Dim apstrCostThreshold		'原価率閾値
 Dim aplngOutputType	    '出力形式
+Dim aplngPersonalCostRateCalculateMethod    '総人件費率計算方法
 
 Dim apMeisaiData()	'明細表示用ﾃﾞｰﾀ
 Dim apstrSelTenpoData() '明細ｾﾚｸﾄﾎﾞｯｸｽ用ﾃﾞｰﾀ
@@ -196,9 +198,10 @@ Sub asMain()
 '*	機能概要		: ﾒｲﾝ処理
 '*	引数			: 無し
 '*	備考			:
-'*	更新履歴		: Rev 11.4.5 新勤怠管理3次フェーズ対応 by 池松
-'*                  : Rev 16.12.15   No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
-'*                  : Rev 18.8.21 売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*	更新履歴		: Rev 11.4.5   新勤怠管理3次フェーズ対応 by 池松
+'*                  : Rev 16.12.15 No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
+'*                  : Rev 18.8.21  売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*                  : Rev 21.4.12  No.209 売上管理　FL管理表の機能追加（s-1086） by 松尾
 '************************************************************************
 Dim xIdx
 Dim xPageMove
@@ -263,6 +266,7 @@ Dim xPageMove
 	apintBackFlg = CStr(Request("backflg"))				  'ｼﾌﾄからの戻りﾌﾗｸﾞ
 
     aplngOutputType = cfTryCLng(Request("rdoOutputType"), P_CON_OUTPUT_TYPE_WORK_TIME_NOT_DISPLAY)
+    aplngPersonalCostRateCalculateMethod = cfTryCLng(Request("rdoPersonalCostRateCalculateMethod"), P_CON_TOTAL_PERSONAL_COST)
 	
 	'シフトからの戻り遷移時は、パラメータで渡ってきたSESSIDをセット
 	If apintBackFlg = "1" Then
@@ -3351,9 +3355,10 @@ Sub asMakeMeisaiHTML()
 '*	機能概要		: 明細HTML作成
 '*	引数			: なし
 '*	備考			:
-'*	更新履歴		: Rev 12.4.4 新勤怠管理3次フェーズ対応  by 池松
-'*                  : Rev 16.12.15   No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
-'*                  : Rev 18.8.21 売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*	更新履歴		: Rev 12.4.4   新勤怠管理3次フェーズ対応  by 池松
+'*                  : Rev 16.12.15 No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
+'*                  : Rev 18.8.21  売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*                  : Rev 21.4.12  No.209 売上管理　FL管理表の機能追加（s-1086） by 松尾
 '************************************************************************
 Dim xBGColor      '明細背景色
 Dim xArrColName	  '明細配列(名前)
@@ -3391,10 +3396,17 @@ Dim xNotDisplayColumnNo '非表示可能項目番号
 	xArrColName(5) = "売上達成率"
 	xArrColName(6) = "予測差異"
 	xArrColName(7) = "人件費予算"
-	xArrColName(8) = "総人件費実績"
-	xArrColName(9) = "総人件費率<br>予算"
-	xArrColName(10) = "総人件費率<br>実績"
-	xArrColName(11) = "総人件費率<br>予測"
+    If aplngPersonalCostRateCalculateMethod = P_CON_TOTAL_PERSONAL_COST Then
+        xArrColName(8) = "総人件費実績"
+	    xArrColName(9) = "総人件費率<br>予算"
+	    xArrColName(10) = "総人件費率<br>実績"
+	    xArrColName(11) = "総人件費率<br>予測"
+    Else
+        xArrColName(8) = "予算人件費率<br>予算"
+        xArrColName(9) = "予算人件費率<br>予測"
+        xArrColName(10) = "総人件費実績"
+	    xArrColName(11) = "総人件費率<br>実績"
+    End If
 	xArrColName(12) = "PA人件費実績"
 	xArrColName(13) = "PA人件費率<br>予算"
 	xArrColName(14) = "PA人件費率<br>実績"
@@ -3433,10 +3445,17 @@ Dim xNotDisplayColumnNo '非表示可能項目番号
 	xArrColClose(5) = "0"
 	xArrColClose(6) = "0"
 	xArrColClose(7) = "0"
-	xArrColClose(8) = "0"
-	xArrColClose(9) = "1"
-	xArrColClose(10) = "1"
-	xArrColClose(11) = "1"
+        If aplngPersonalCostRateCalculateMethod = P_CON_TOTAL_PERSONAL_COST Then
+        xArrColClose(8) = "0"
+	    xArrColClose(9) = "1"
+	    xArrColClose(10) = "1"
+	    xArrColClose(11) = "1"
+    Else
+        xArrColClose(8) = "1"
+	    xArrColClose(9) = "1"
+	    xArrColClose(10) = "0"
+	    xArrColClose(11) = "1"
+    End If
 	xArrColClose(12) = "0"
 	xArrColClose(13) = "1"
 	xArrColClose(14) = "1"
@@ -3752,13 +3771,6 @@ Dim xNotDisplayColumnNo '非表示可能項目番号
 			<td class="cell_right <%cwStr(xBG)%>">
 				<% '予測差異
 				   cwStr( FormatNumber(apMeisaiData(P_CON_COL_YOSOKU_SAI_URI, xIdx),0,-1,0,-1))%> </td>
-			<td class="cell_right <%cwStr(xBG)%>">
-				<% '人件費予算
-				   cwStr( FormatNumber(apMeisaiData(P_CON_COL_YOSAN_JIN, xIdx),0,-1,0,-1))%> </td>
-			<td class="cell_right <%cwStr(xBG)%>">
-				<% '総人件費実績
-				   cwStr( FormatNumber(apMeisaiData(P_CON_COL_JISSEKI_JIN, xIdx),0,-1,0,-1))%> </td>
-			
 			<% '総人件費率が総人件費閾値を超えている場合、赤文字表示
 			   xFontColor1 = "black"
 			   xFontColor2 = "black"
@@ -3785,7 +3797,15 @@ Dim xNotDisplayColumnNo '非表示可能項目番号
 				       xFontColor3 = "red"
 				   End If
 			   End if
-			%>			   
+			%>
+   		<%     '総人件費率計算方法
+		       If aplngPersonalCostRateCalculateMethod = P_CON_TOTAL_PERSONAL_COST Then %>
+			<td class="cell_right <%cwStr(xBG)%>">
+				<% '人件費予算
+				   cwStr( FormatNumber(apMeisaiData(P_CON_COL_YOSAN_JIN, xIdx),0,-1,0,-1))%> </td>
+			<td class="cell_right <%cwStr(xBG)%>">
+				<% '総人件費実績
+				   cwStr( FormatNumber(apMeisaiData(P_CON_COL_JISSEKI_JIN, xIdx),0,-1,0,-1))%> </td>		   
 			<td class="cell_right cell_ColClose9 <%cwStr(xBG)%>" style="color:<%cwStr(xFontColor1)%>;">
 				<% '総人件費率予算
 				   cwStr( xVal1)%> %</td>
@@ -3795,6 +3815,23 @@ Dim xNotDisplayColumnNo '非表示可能項目番号
 			<td class="cell_right cell_ColClose11 <%cwStr(xBG)%>" style="color:<%cwStr(xFontColor3)%>;">
 				<% '総人件費率予測
 				   cwStr( xVal3)%> %</td>
+		<%     Else %>
+			<td class="cell_right <%cwStr(xBG)%>">
+				<% '人件費予算
+				   cwStr( FormatNumber(apMeisaiData(P_CON_COL_YOSAN_JIN, xIdx),0,-1,0,-1))%> </td>
+            <td class="cell_right cell_ColClose9 <%cwStr(xBG)%>" style="color:<%cwStr(xFontColor1)%>;">
+				<% '予算人件費率予算
+				   cwStr( xVal1)%> %</td>
+			<td class="cell_right cell_ColClose11 <%cwStr(xBG)%>" style="color:<%cwStr(xFontColor3)%>;">
+				<% '予算人件費率予測
+				   cwStr( xVal3)%> %</td>
+			<td class="cell_right <%cwStr(xBG)%>">
+				<% '総人件費実績
+				   cwStr( FormatNumber(apMeisaiData(P_CON_COL_JISSEKI_JIN, xIdx),0,-1,0,-1))%> </td>
+			<td class="cell_right cell_ColClose10 <%cwStr(xBG)%>" style="color:<%cwStr(xFontColor2)%>;">
+				<% '総人件費率実績
+				   cwStr( xVal2)%> %</td>
+		<%     End If %>
 			<td class="cell_right <%cwStr(xBG)%>">
 				<% 'PA人件費実績
 				   cwStr( FormatNumber(apMeisaiData(P_CON_COL_JISSEKI_PA, xIdx),0,-1,0,-1))%> </td>

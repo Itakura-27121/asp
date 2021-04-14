@@ -716,7 +716,7 @@ Sub asMakeCommonHiddenHTML()
 	<input type="hidden" name="hidSelMeisaiKigyo"	value="<%cwStr(apstrSelKigyoCd)%>">
 	<input type="hidden" name="hidSelMeisaiTenpo"   value="<%cwStr(apstrSelTenpoCd)%>">
 	<input type="hidden" name="hidRdoOutputType"    value="<%cwStr(aplngOutputType)%>">
-    <input type="hidden" name="hidPersonalCostRateCalculateMethod" value="<%cwStr(aplngPersonalCostRateCalculateMethod)%>">
+    <input type="hidden" name="hidRdoPersonalCostRateCalculateMethod" value="<%cwStr(aplngPersonalCostRateCalculateMethod)%>">
 	
 <!--ÄŒvŽZˆ——p‰B‚µ€–Ú -->
 	<input type="hidden" name="hidUriageDate"       value="<%cwStr(apstrUriDate)%>">

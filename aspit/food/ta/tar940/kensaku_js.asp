@@ -262,7 +262,7 @@ function asjSethidItemsForSearch(){
 	
 	// 総人件費率計算方法
 	if(frmKensaku.hidRdoPersonalCostRateCalculateMethod){
-	    frmKensaku.hidRdoPersonalCostRateCalculateMEthod.value = $("input[name=lngPersonalCostRateCalculateMethod]:checked").val();
+	    frmKensaku.hidRdoPersonalCostRateCalculateMethod.value = $("input[name=lngPersonalCostRateCalculateMethod]:checked").val();
 	}
 		
 	// 選択企業CD
