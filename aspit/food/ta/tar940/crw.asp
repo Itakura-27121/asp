@@ -1154,8 +1154,9 @@ Sub asCreateUpdateSQL(ByVal xKigyoCd, ByVal xTenpoCd, ByVal xAnalyzeItem, ByVal 
 '*					: ByVal xArrWeekDayRate : 曜日毎の達成率
 '*					: ByRef xUpdSql         : SQL文格納変数
 '*	備考			:
-'*  更新履歴		: Rev 12.4.13 新勤怠管理3次フェーズ対応  by 池松
-'*                  : Rev 16.12.15   No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
+'*  更新履歴		: Rev 12.4.13  新勤怠管理3次フェーズ対応  by 池松
+'*                  : Rev 16.12.15 No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
+'*                  : Rev 21.4.12  No.209 売上管理　FL管理表の機能追加（s-1086） by 松尾
 '************************************************************************
 'サブクエリ用SQL変数
 Dim xSql_UriYos  	'売上予算取得用サブクエリ
@@ -1218,7 +1219,11 @@ Dim xSql_UriYosoku	'売上予測取得用サブクエリ
 	xUpdSql = xUpdSql & "   ,ROUND(ISNULL(100 * WK_売上F.売上実績 / NULLIF(WK_売上予算F.売上予算, 0) ,0), 1) AS 売上達成率 "
 	xUpdSql = xUpdSql & "   ,ISNULL(WK_人件費予算F.人件費予算, 0) AS 人件費予算 "
 	xUpdSql = xUpdSql & "   ,ISNULL(WK_日別実働時間F.人件費, 0) AS 総人件費実績 "
-	xUpdSql = xUpdSql & "   ,ROUND(ISNULL(100 * WK_日別実働時間F.人件費 / NULLIF(WK_売上予算F.売上予算, 0) ,0), 1) AS 総人件費率予算 "
+	If aplngPersonalCostRateCalculateMethod = P_CON_TOTAL_PERSONAL_COST Then
+		xUpdSql = xUpdSql & "   ,ROUND(ISNULL(100 * WK_日別実働時間F.人件費 / NULLIF(WK_売上予算F.売上予算, 0) ,0), 1) AS 総人件費率予算 "
+	Else
+		xUpdSql = xUpdSql & "   ,ROUND(ISNULL(100 * WK_人件費予算F.人件費予算 / NULLIF(WK_売上予算F.売上予算, 0) ,0), 1) AS 総人件費率予算 "
+	End If
 	xUpdSql = xUpdSql & "   ,ROUND(ISNULL(100 * WK_日別実働時間F.人件費 / NULLIF(WK_売上F.売上実績, 0) ,0), 1) AS 総人件費率実績 "
 	xUpdSql = xUpdSql & "   ,ISNULL(WK_日別実働時間F.PA人件費, 0) AS PA人件費実績 "
 	xUpdSql = xUpdSql & "   ,ROUND(ISNULL(100 * WK_日別実働時間F.PA人件費 / NULLIF(WK_売上予算F.売上予算, 0) ,0), 1) AS PA人件費率予算 "
@@ -1251,7 +1256,11 @@ Dim xSql_UriYosoku	'売上予測取得用サブクエリ
 	
 	xUpdSql = xUpdSql & " ,ISNULL(" & xYosokuTblNm & ".売上予測, 0) AS 売上予測 "
 	xUpdSql = xUpdSql & " ,ISNULL(WK_売上F.売上実績, 0) - ISNULL(" & xYosokuTblNm & ".売上予測, 0) AS 売上予測差異 "
-	xUpdSql = xUpdSql & " ,ROUND(ISNULL(100 * WK_日別実働時間F.人件費 / NULLIF(" & xYosokuTblNm & ".売上予測, 0) ,0), 1) AS 総人件費率予測 "
+	If aplngPersonalCostRateCalculateMethod = P_CON_TOTAL_PERSONAL_COST Then
+		xUpdSql = xUpdSql & " ,ROUND(ISNULL(100 * WK_日別実働時間F.人件費 / NULLIF(" & xYosokuTblNm & ".売上予測, 0) ,0), 1) AS 総人件費率予測 "
+	Else
+		xUpdSql = xUpdSql & " ,ROUND(ISNULL(100 * WK_人件費予算F.人件費予算 / NULLIF(" & xYosokuTblNm & ".売上予測, 0) ,0), 1) AS 総人件費率予測 "
+	End If
 	xUpdSql = xUpdSql & " ,ROUND(ISNULL(100 * WK_日別実働時間F.PA人件費 / NULLIF(" & xYosokuTblNm & ".売上予測, 0) ,0), 1) AS PA人件費率予測 "
 	xUpdSql = xUpdSql & " ,ROUND(ISNULL(100 * WK_総ｼﾌﾄ人件費.総ｼﾌﾄ人件費 / NULLIF(" & xYosokuTblNm & ".売上予測, 0) ,0), 1) AS 総ｼﾌﾄ人件費率予測 "
 	xUpdSql = xUpdSql & " ,ROUND(ISNULL(100 * WK_PAｼﾌﾄ人件費.PAｼﾌﾄ人件費 / NULLIF(" & xYosokuTblNm & ".売上予測, 0) ,0), 1) AS PAｼﾌﾄ人件費率予測 "
@@ -2173,8 +2182,9 @@ Function afInsFLReportDailySumData()
 '*	引数			: なし
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
-'*	更新履歴		: Rev 12.4.10 新勤怠管理3次フェーズ対応  by 池松
-'*                  : Rev 16.12.15   No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
+'*	更新履歴		: Rev 12.4.10  新勤怠管理3次フェーズ対応  by 池松
+'*                  : Rev 16.12.15 No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
+'*                  : Rev 21.4.12  No.209 売上管理　FL管理表の機能追加（s-1086） by 松尾
 '************************************************************************
 Dim xSql
 Dim xCnt
@@ -2237,9 +2247,15 @@ Dim xDateEnd	'集計期間終了日(システム日付前日)
 	xSql = xSql & ",SUM(売上予測差異) "
 	xSql = xSql & ",SUM(人件費予算) "
 	xSql = xSql & ",SUM(総人件費実績) "
-	xSql = xSql & ",Round(ISNULL(100 * SUM(総人件費実績) / NULLIF(SUM(売上予算), 0) ,0), 1) "  '総人件費率予算：0除算回避
-	xSql = xSql & ",Round(ISNULL(100 * SUM(総人件費実績) / NULLIF(SUM(売上実績), 0) ,0), 1) "  '総人件費率実績：0除算回避
-	xSql = xSql & ",Round(ISNULL(100 * SUM(総人件費実績) / NULLIF(SUM(売上予測), 0) ,0), 1) "  '総人件費率予測：0除算回避
+	If aplngPersonalCostRateCalculateMethod = P_CON_TOTAL_PERSONAL_COST Then
+		xSql = xSql & ",Round(ISNULL(100 * SUM(総人件費実績) / NULLIF(SUM(売上予算), 0) ,0), 1) "  '総人件費率予算：0除算回避
+		xSql = xSql & ",Round(ISNULL(100 * SUM(総人件費実績) / NULLIF(SUM(売上実績), 0) ,0), 1) "  '総人件費率実績：0除算回避
+		xSql = xSql & ",Round(ISNULL(100 * SUM(総人件費実績) / NULLIF(SUM(売上予測), 0) ,0), 1) "  '総人件費率予測：0除算回避
+	Else
+		xSql = xSql & ",Round(ISNULL(100 * SUM(人件費予算)   / NULLIF(SUM(売上予算), 0) ,0), 1) "  '総人件費率予算：0除算回避
+		xSql = xSql & ",Round(ISNULL(100 * SUM(総人件費実績) / NULLIF(SUM(売上実績), 0) ,0), 1) "  '総人件費率実績：0除算回避
+		xSql = xSql & ",Round(ISNULL(100 * SUM(人件費予算)   / NULLIF(SUM(売上予測), 0) ,0), 1) "  '総人件費率予測：0除算回避
+	End If
 	xSql = xSql & ",SUM(PA人件費実績) "
 	xSql = xSql & ",Round(ISNULL(100 * SUM(PA人件費実績) / NULLIF(SUM(売上予算), 0) ,0), 1) "  'PA人件費率予算：0除算回避
 	xSql = xSql & ",Round(ISNULL(100 * SUM(PA人件費実績) / NULLIF(SUM(売上実績), 0) ,0), 1) "  'PA人件費率実績：0除算回避
