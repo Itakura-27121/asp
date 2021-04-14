@@ -3835,16 +3835,16 @@ Dim xNotDisplayColumnNo '”ñ•\¦‰Â”\€–Ú”Ô†
 			<td class="cell_right <%cwStr(xBG)%>">
 				<% 'lŒ”ï—\Z
 				   cwStr( FormatNumber(apMeisaiData(P_CON_COL_YOSAN_JIN, xIdx),0,-1,0,-1))%> </td>
-            <td class="cell_right cell_ColClose9 <%cwStr(xBG)%>" style="color:<%cwStr(xFontColor1)%>;">
+            <td class="cell_right cell_ColClose8 <%cwStr(xBG)%>" style="color:<%cwStr(xFontColor1)%>;">
 				<% '—\ZlŒ”ï—¦—\Z
 				   cwStr( xVal1)%> %</td>
-			<td class="cell_right cell_ColClose11 <%cwStr(xBG)%>" style="color:<%cwStr(xFontColor3)%>;">
+			<td class="cell_right cell_ColClose9 <%cwStr(xBG)%>" style="color:<%cwStr(xFontColor3)%>;">
 				<% '—\ZlŒ”ï—¦—\‘ª
 				   cwStr( xVal3)%> %</td>
 			<td class="cell_right <%cwStr(xBG)%>">
 				<% '‘lŒ”ïÀÑ
 				   cwStr( FormatNumber(apMeisaiData(P_CON_COL_JISSEKI_JIN, xIdx),0,-1,0,-1))%> </td>
-			<td class="cell_right cell_ColClose10 <%cwStr(xBG)%>" style="color:<%cwStr(xFontColor2)%>;">
+			<td class="cell_right cell_ColClose11 <%cwStr(xBG)%>" style="color:<%cwStr(xFontColor2)%>;">
 				<% '‘lŒ”ï—¦ÀÑ
 				   cwStr( xVal2)%> %</td>
 		<%     End If %>
