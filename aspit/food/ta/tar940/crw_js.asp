@@ -4,9 +4,10 @@
 '*  ファイル名　  : crw_js.asp
 '*  機能概要　　　: 明細画面用JavaScript
 '*  備考　　　　　:
-'*  更新履歴　　  : Rev 12.4.9 新勤怠管理3次フェーズ対応  by 池松
-'*                : Rev 16.12.15   No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
-'*                : Rev 18.8.21 売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*  更新履歴　　  : Rev 12.4.9   新勤怠管理3次フェーズ対応  by 池松
+'*                : Rev 16.12.15 No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
+'*                : Rev 18.8.21  売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*                : Rev 21.4.12  No.209 売上管理　FL管理表の機能追加（s-1086） by 松尾
 '************************************************************************
 %>
 
@@ -16,9 +17,10 @@ Sub asCreateJavascriptForMeisai()
 '*  関数名　　: Sub asCreateJavascriptForMeisai() 
 '*  機能概要　: 明細画面用JavaScript関数
 '*  備考　　　:
-'*  更新履歴　: Rev 12.4.9 新勤怠管理3次フェーズ対応  by 池松
-'*            : Rev 16.12.15   No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
-'*            : Rev 18.8.21 売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*  更新履歴　: Rev 12.4.9   新勤怠管理3次フェーズ対応  by 池松
+'*            : Rev 16.12.15 No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
+'*            : Rev 18.8.21  売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*            : Rev 21.4.12  No.209 売上管理　FL管理表の機能追加（s-1086） by 松尾
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -30,6 +32,15 @@ Sub asCreateJavascriptForMeisai()
 function asjColDisplaySet(jIdx, jDisp){
 	
 	$(".cell_ColClose" + jIdx).toggle(jDisp);
+
+}
+
+// ==========================================
+// 機能概要: 表示制御用クッキーのキーを返す
+// ==========================================
+function asjGetHideDetailCookieKey(){
+	
+    return $("#hidPersonalCostRateCalculateMethod").val() === "0" ? "HideDetail_TAR940" : "HideDetail_Yosan_TAR940";
 
 }
 
@@ -51,7 +62,7 @@ function asjSaveColumnHideInfo(jIdx, jShow) {
 	// jShow ⇒ true:表示 / false:非表示
 
 	// Cookieより表示制御状態を取得
-	var jVal = csGetCookie("HideDetail_TAR940");
+    var jVal = csGetCookie(asjGetHideDetailCookieKey());
 	if (jVal == "") {
 		// 値が取れない場合、初期値をセット(フラグ=0=全て表示)
 		jVal = "0000000000000000000000000000"
@@ -70,7 +81,7 @@ function asjSaveColumnHideInfo(jIdx, jShow) {
 	}
 	
 	// 値をCookieに保存する
-	csSetCookie("HideDetail_TAR940", newVal);
+	csSetCookie(asjGetHideDetailCookieKey(), newVal);
 }
 
 // ==========================================
@@ -87,7 +98,7 @@ function asjMeisaiItemAllDisp(){
 
 	// Cookieの削除(全て「表示」で登録し直す)
 	var jInitVal = "0000000000000000000000000000"
-	csSetCookie("HideDetail_TAR940", jInitVal);
+	csSetCookie(asjGetHideDetailCookieKey(), jInitVal);
 }
 
 // ==========================================
@@ -112,7 +123,7 @@ function asjMeisaiDispSet(){
 function asjGetColumnHideInfo(jValIdx) {
 
 	// Cookieより表示項目を取得
-	var jVal = csGetCookie("HideDetail_TAR940");
+    var jVal = csGetCookie(asjGetHideDetailCookieKey());
 	
 	if (jVal == null) {
 		return true;

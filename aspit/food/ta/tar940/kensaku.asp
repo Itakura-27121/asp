@@ -4,9 +4,10 @@
 '*  ﾌｧｲﾙ名　　　: kesaku.asp
 '*  機能概要　　: 検索画面を表示
 '*  備考　　　　:
-'*  更新履歴　  : Rev 12.4.3 新勤怠管理3次フェーズ対応 by 池松
-'*              : Rev 16.12.15   No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
-'*              : Rev 18.8.21 売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*  更新履歴　  : Rev 12.4.3   新勤怠管理3次フェーズ対応 by 池松
+'*              : Rev 16.12.15 No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
+'*              : Rev 18.8.21  売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*              : Rev 21.4.12  No.209 売上管理　FL管理表の機能追加（s-1086） by 松尾
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../../../food/common_t\selectbox_param\common.asp"-->	
@@ -211,9 +212,10 @@ Sub asSetSearchItem()
 '*  機能概要　: 検索条件設定処理
 '*  引数　　　: 無し
 '*  備考　　　:
-'*  更新履歴　: Rev 12.4.3 新勤怠管理3次フェーズ対応 by 池松
-'*            : Rev 16.12.15   No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
-'*            : Rev 18.8.21 売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*  更新履歴　: Rev 12.4.3   新勤怠管理3次フェーズ対応 by 池松
+'*            : Rev 16.12.15 No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
+'*            : Rev 18.8.21  売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*            : Rev 21.4.12  No.209 売上管理　FL管理表の機能追加（s-1086） by 松尾
 '************************************************************************
 Dim xEstimateY	'予測期間(月度時・年)
 Dim xEstimateM	'予測期間(月度時・月)
@@ -242,6 +244,7 @@ Dim xEstimateM	'予測期間(月度時・月)
 		apintAmountFlg	   = xArr("rdoAmount")
 		apintRptOutFlg	   = xArr("rdoRptOutput")
 		aplngOutputType	   = xArr("rdoOutputType")
+        aplngPersonalCostRateCalculateMethod = xArr("rdoPersonalCostRateCalculateMethod")
 		
 		apstrKigyoInit     = xArr("KigyoCd")			'選択企業CD
 		apstrKigyoCd       = xArr("MeisaiselKigyo")		'抽出対象企業CD
@@ -281,10 +284,11 @@ Dim xEstimateM	'予測期間(月度時・月)
 	If apstrGetsudoY = ""	   Then apstrGetsudoY = xEstimateY       End If '予測期間(月度時・年)
 	If apstrGetsudoM = ""	   Then apstrGetsudoM = xEstimateM	     End If '予測期間(月度時・月)
 	If apstrPastRange = ""	   Then apstrPastRange = "3"			 End If '予測期間(過去xか月)
-	If aplngIncludeHolidaySale = "" Then aplngIncludeHolidaySale = 1    End if '(1:祝日の売上を予測期間に含める / 0:含めない)
+	If aplngIncludeHolidaySale = "" Then aplngIncludeHolidaySale = 1 End if '(1:祝日の売上を予測期間に含める / 0:含めない)
     If apintAmountFlg = ""	   Then apintAmountFlg = 0				 End If	'金額表示区分
 	If apintRptOutFlg = ""	   Then apintRptOutFlg = 0				 End If	'帳票出力区分
     If aplngOutputType = ""    Then aplngOutputType = 0              End If '出力形式
+    If aplngPersonalCostRateCalculateMethod = "" Then aplngPersonalCostRateCalculateMethod = 0 End If '総人件費率計算方法
 	
 	If apBackFlg = ""		   Then apBackFlg = 0		    		 End If 'シフトからの戻りフラグ
 	If apstrSelKigyoCd = ""    Then apstrSelKigyoCd = apstrKigyoCd   End If 'シフトからの戻り遷移時パラメータ(企業CD)
@@ -300,9 +304,10 @@ Sub asMakeSearchHTML()
 '*  機能概要　: HTML文作成
 '*  引数　　　: 無し
 '*  備考　　　:
-'*  更新履歴　: Rev 12.4.3 新勤怠管理3次フェーズ対応 by 池松
-'*            : Rev 16.12.15   No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
-'*            : Rev 18.8.21 売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*  更新履歴　: Rev 12.4.3   新勤怠管理3次フェーズ対応 by 池松
+'*            : Rev 16.12.15 No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
+'*            : Rev 18.8.21  売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*            : Rev 21.4.12  No.209 売上管理　FL管理表の機能追加（s-1086） by 松尾
 '************************************************************************
 Dim xIdx
 Dim xSelected			'ｾﾚｸﾄﾎﾞｯｸｽ表示時文言
@@ -597,7 +602,7 @@ Dim xDivKikanDisp		'予測期間(期間)表示スタイル
 	</tr>
 	<!-- 出力形式 -->
           <tr>
-            <td class="common_search_cell_header" rowspan="2">
+            <td class="common_search_cell_header">
                 <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TAR940_OutputType')" >出力形式</span>
             </td>
             <td class="cell_field" colspan="3">
@@ -620,7 +625,31 @@ Dim xDivKikanDisp		'予測期間(期間)表示スタイル
                 </div>
             </td>
           </tr>
-	    </tr>
+	<!-- 総人件費率計算方法 -->
+          <tr>
+            <td class="common_search_cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TAR940_PersonalCostRateCalculateMethod')" >総人件費率計算方法</span>
+            </td>
+            <td class="cell_field" colspan="3">
+                <div id="idPersonalCostRateCalculateMethod" class="left">
+
+                    <label for="lngPersonalCostRateCalculateMethod_<% cwStr(P_CON_TOTAL_PERSONAL_COST) %>">
+                        <input type="radio" name="lngPersonalCostRateCalculateMethod"
+                            id="lngPersonalCostRateCalculateMethod_<% cwStr(P_CON_TOTAL_PERSONAL_COST) %>"
+                            value="<% cwStr(P_CON_TOTAL_PERSONAL_COST) %>"
+                            <% cwStr(cfCompareToChecked(aplngPersonalCostRateCalculateMethod, P_CON_TOTAL_PERSONAL_COST)) %>
+                            />総人件費
+                    </label>
+                    <label for="lngPersonalCostRateCalculateMethod_<% cwStr(P_CON_PERSONAL_COST_YOSAN) %>">
+                        <input type="radio" name="lngPersonalCostRateCalculateMethod"
+                            id="lngPersonalCostRateCalculateMethod_<% cwStr(P_CON_PERSONAL_COST_YOSAN) %>"
+                            value="<% cwStr(P_CON_PERSONAL_COST_YOSAN) %>"
+                            <% cwStr(cfCompareToChecked(aplngPersonalCostRateCalculateMethod, P_CON_PERSONAL_COST_YOSAN)) %>
+                            />人件費予算
+                    </label>
+                </div>
+            </td>
+          </tr>
 	  </table>
     </td></tr>
   <tr><td>
@@ -660,8 +689,9 @@ Sub asMakeCommonHiddenHTML()
 '*  機能概要　: 隠し項目HTML作成
 '*  引数　　　: 無し
 '*  備考　　　:
-'*  更新履歴　: Rev 12.4.3 新勤怠管理3次フェーズ対応 by 池松
-'*            : Rev 18.8.21 売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*  更新履歴　: Rev 12.4.3   新勤怠管理3次フェーズ対応 by 池松
+'*            : Rev 18.8.21  売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*            : Rev 21.4.12  No.209 売上管理　FL管理表の機能追加（s-1086） by 松尾
 '************************************************************************
 %>
 	<input type="hidden" name="hidTenpoKbn" value="<%cwStr(apintKbn)%>">
@@ -679,13 +709,14 @@ Sub asMakeCommonHiddenHTML()
 	<input type="hidden" name="hidSelYT"			value="<%cwStr(apstrToYear)%>">
 	<input type="hidden" name="hidSelMT"			value="<%cwStr(apstrToMonth)%>">
 	<input type="hidden" name="hidSelDT"			value="<%cwStr(apstrToDay)%>">
-    <input type="hidden" name="hidRdoIncludeHolidaySale"    value="<%cwStr(aplngIncludeHolidaySale)%>">
+    <input type="hidden" name="hidRdoIncludeHolidaySale" value="<%cwStr(aplngIncludeHolidaySale)%>">
 	<input type="hidden" name="hidRdoAmount"	    value="<%cwStr(apintAmountFlg)%>">
 	<input type="hidden" name="hidRdoRptOutput"	    value="<%cwStr(apintRptOutFlg)%>">
 	<input type="hidden" name="hidSelKigyo"			value="<%cwStr(apstrSelKigyoCd)%>">
 	<input type="hidden" name="hidSelMeisaiKigyo"	value="<%cwStr(apstrSelKigyoCd)%>">
 	<input type="hidden" name="hidSelMeisaiTenpo"   value="<%cwStr(apstrSelTenpoCd)%>">
 	<input type="hidden" name="hidRdoOutputType"    value="<%cwStr(aplngOutputType)%>">
+    <input type="hidden" name="hidRdoPersonalCostRateCalculateMethod" value="<%cwStr(aplngPersonalCostRateCalculateMethod)%>">
 	
 <!--再計算処理用隠し項目 -->
 	<input type="hidden" name="hidUriageDate"       value="<%cwStr(apstrUriDate)%>">

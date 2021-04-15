@@ -10,9 +10,10 @@
 '*  ファイル名　　: download.asp
 '*  機能概要　　　: CSVﾀﾞｳﾝﾛｰﾄﾞ
 '*  備考　　　　　:
-'*  更新履歴　　　: Rev 12.4.11 新勤怠管理3次フェーズ対応 by 池松
-'*                : Rev 16.12.15   No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
-'*                : Rev 18.8.21 売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*  更新履歴　　　: Rev 12.4.11  新勤怠管理3次フェーズ対応 by 池松
+'*                : Rev 16.12.15 No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
+'*                : Rev 18.8.21  売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*                : Rev 21.4.12  No.209 売上管理　FL管理表の機能追加（s-1086） by 松尾
 '************************************************************************
 '************************************************************************
 ' ■変数宣言 
@@ -25,6 +26,7 @@ Dim apMeisaiData()
 Const CON_CSV_FILE_NAME = "flkanrihyo"
 
 aplngOutputType = cfTryCLng(Request("hidOutputType"), 0)
+aplngPersonalCostRateCalculateMethod = cfTryCLng(Request("hidPersonalCostRateCalculateMethod"), 0)
 %>
 
 <%
