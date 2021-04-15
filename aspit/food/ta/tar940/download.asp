@@ -37,8 +37,9 @@ Function afDownLoad()
 '*	引数			: なし
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
-'*  更新履歴		: Rev 12.4.11 新勤怠管理3次フェーズ対応 by 池松
-'*                  : Rev 18.8.21 売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*  更新履歴		: Rev 12.4.11  新勤怠管理3次フェーズ対応 by 池松
+'*                  : Rev 18.8.21  売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*                  : Rev 21.4.12  No.209 売上管理　FL管理表の機能追加（s-1086） by 松尾
 '************************************************************************
 Dim xHeaderData()
 
@@ -87,10 +88,17 @@ On Error Resume Next
         xHeaderData(0, 34)="売上達成率(%)"
         xHeaderData(0, 35)="売上予測差異"
         xHeaderData(0, 36)="人件費予算"
-        xHeaderData(0, 37)="総人件費実績"
-        xHeaderData(0, 38)="総人件費率予算(%)"
-        xHeaderData(0, 39)="総人件費率実績(%)"
-        xHeaderData(0, 40)="総人件費率予測(%)"
+        If aplngPersonalCostRateCalculateMethod = P_CON_TOTAL_PERSONAL_COST Then
+            xHeaderData(0, 37)="総人件費実績"
+            xHeaderData(0, 38)="総人件費率予算(%)"
+            xHeaderData(0, 39)="総人件費率実績(%)"
+            xHeaderData(0, 40)="総人件費率予測(%)"
+        Else
+            xHeaderData(0, 37)="予算人件費率予算(%)"
+            xHeaderData(0, 38)="予算人件費率予測(%)"
+            xHeaderData(0, 39)="総人件費実績"
+            xHeaderData(0, 40)="総人件費率実績(%)"
+        End If
         xHeaderData(0, 41)="PA人件費実績"
         xHeaderData(0, 42)="PA人件費率予算(%)"
         xHeaderData(0, 43)="PA人件費率実績(%)"
@@ -202,10 +210,17 @@ On Error Resume Next
         xHeaderData(0, 23)="売上達成率(%)"
         xHeaderData(0, 24)="売上予測差異"
         xHeaderData(0, 25)="人件費予算"
-        xHeaderData(0, 26)="総人件費実績"
-        xHeaderData(0, 27)="総人件費率予算(%)"
-        xHeaderData(0, 28)="総人件費率実績(%)"
-        xHeaderData(0, 29)="総人件費率予測(%)"
+        If aplngPersonalCostRateCalculateMethod = P_CON_TOTAL_PERSONAL_COST Then
+            xHeaderData(0, 26)="総人件費実績"
+            xHeaderData(0, 27)="総人件費率予算(%)"
+            xHeaderData(0, 28)="総人件費率実績(%)"
+            xHeaderData(0, 29)="総人件費率予測(%)"
+        Else
+            xHeaderData(0, 26)="予算人件費率予算(%)"
+            xHeaderData(0, 27)="予算人件費率予測(%)"
+            xHeaderData(0, 28)="総人件費実績"
+            xHeaderData(0, 29)="総人件費率実績(%)"
+        End If
         xHeaderData(0, 30)="PA人件費実績"
         xHeaderData(0, 31)="PA人件費率予算(%)"
         xHeaderData(0, 32)="PA人件費率実績(%)"
@@ -361,10 +376,17 @@ On Error Resume Next
         xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE 売上達成率 END AS 売上達成率 "                  '34
         xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE 売上予測差異 END AS 予測差異 "                  '35
         xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE 人件費予算 END AS 人件費予算 "                  '36
-        xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE ROUND(総人件費実績, 0) END AS 総人件費実績 "    '37
-        xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE 総人件費率予算 END AS 総人件費率予算 "          '38
-        xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE 総人件費率実績 END AS 総人件費率実績 "          '39
-        xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE 総人件費率予測 END AS 総人件費率予測 "          '40
+        If aplngPersonalCostRateCalculateMethod = P_CON_TOTAL_PERSONAL_COST Then
+            xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE ROUND(総人件費実績, 0) END AS 総人件費実績 "'37
+            xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE 総人件費率予算 END AS 総人件費率予算 "      '38
+            xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE 総人件費率実績 END AS 総人件費率実績 "      '39
+            xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE 総人件費率予測 END AS 総人件費率予測 "      '40
+        Else
+            xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE 総人件費率予算 END AS 予算人件費率予算 "    '37
+            xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE 総人件費率予測 END AS 予算人件費率予測 "    '38
+            xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE ROUND(総人件費実績, 0) END AS 総人件費実績 "'39
+            xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE 総人件費率実績 END AS 総人件費率実績 "      '40
+        End If
         xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE ROUND(PA人件費実績, 0) END AS PA人件費実績 "    '41
         xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE PA人件費率予算 END AS PA人件費率予算 "          '42
         xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE PA人件費率実績 END AS PA人件費率実績 "          '43
@@ -418,10 +440,17 @@ On Error Resume Next
         xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE 売上達成率 END AS 売上達成率 "                  '23
         xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE 売上予測差異 END AS 予測差異 "                  '24
         xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE 人件費予算 END AS 人件費予算 "                  '25
-        xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE ROUND(総人件費実績, 0) END AS 総人件費実績 "    '26
-        xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE 総人件費率予算 END AS 総人件費率予算 "          '27
-        xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE 総人件費率実績 END AS 総人件費率実績 "          '28
-        xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE 総人件費率予測 END AS 総人件費率予測 "          '29
+        If aplngPersonalCostRateCalculateMethod = P_CON_TOTAL_PERSONAL_COST Then
+            xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE ROUND(総人件費実績, 0) END AS 総人件費実績 "'26
+            xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE 総人件費率予算 END AS 総人件費率予算 "      '27
+            xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE 総人件費率実績 END AS 総人件費率実績 "      '28
+            xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE 総人件費率予測 END AS 総人件費率予測 "      '29
+        Else
+            xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE 総人件費率予算 END AS 予算人件費率予算 "    '26
+            xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE 総人件費率予測 END AS 予算人件費率予測 "    '27
+            xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE ROUND(総人件費実績, 0) END AS 総人件費実績 "'28
+            xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE 総人件費率実績 END AS 総人件費率実績 "      '29
+        End If
         xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE ROUND(PA人件費実績, 0) END AS PA人件費実績 "    '30
         xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE PA人件費率予算 END AS PA人件費率予算 "          '31
         xSql = xSql & ",CASE WHEN 月計ﾌﾗｸﾞ=0 THEN NULL ELSE PA人件費率実績 END AS PA人件費率実績 "          '32
