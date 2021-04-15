@@ -3020,8 +3020,9 @@ Function afMeisaiForPDF()
 '*	引数			: なし
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
-'*	更新履歴		: Rev 12.4.10 新勤怠管理3次フェーズ対応  by 池松
-'*                  : Rev 16.12.15   No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
+'*	更新履歴		: Rev 12.4.10  新勤怠管理3次フェーズ対応  by 池松
+'*                  : Rev 16.12.15 No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
+'*                  : Rev 21.4.12  No.209 売上管理　FL管理表の機能追加（s-1086） by 松尾
 '************************************************************************
 Dim xSql
 Dim xobjSvf		'帳票エンジン
@@ -3056,10 +3057,20 @@ Dim xRptOutputFlg '帳票出力区分
 	Set xobjSvf = New SvfAccessor
 	
 	'レイアウトファイル名
-    If aplngOutputType = P_CON_OUTPUT_TYPE_WORK_TIME_NOT_DISPLAY Then
-	    xobjSvf.pLayoutFileName = "tar940.xml"
+    If aplngPersonalCostRateCalculateMethod = P_CON_PERSONAL_COST_YOSAN And xRptOutputFlg = 0 Then
+        '総人件費率計算方法：人件費予算、かつ帳票出力区分：総人件費を表示の場合
+	    If aplngPersonalCostRateCalculateMethod = P_CON_TOTAL_PERSONAL_COST Then
+	        xobjSvf.pLayoutFileName = "tar940_3.xml"
+        Else
+            xobjSvf.pLayoutFileName = "tar940_4.xml"
+        End If
     Else
-	    xobjSvf.pLayoutFileName = "tar940_2.xml"
+        '上記以外
+        If aplngOutputType = P_CON_OUTPUT_TYPE_WORK_TIME_NOT_DISPLAY Then    
+	        xobjSvf.pLayoutFileName = "tar940.xml"
+        Else
+            xobjSvf.pLayoutFileName = "tar940_2.xml"
+        End If
     End If
 	'データ抽出SQL
 	xobjSvf.pSql = xSql
