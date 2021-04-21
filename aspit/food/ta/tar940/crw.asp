@@ -3059,14 +3059,14 @@ Dim xRptOutputFlg '帳票出力区分
 	'レイアウトファイル名
     If aplngPersonalCostRateCalculateMethod = P_CON_PERSONAL_COST_YOSAN And xRptOutputFlg = 0 Then
         '総人件費率計算方法：人件費予算、かつ帳票出力区分：総人件費を表示の場合
-	    If aplngPersonalCostRateCalculateMethod = P_CON_TOTAL_PERSONAL_COST Then
+	    If aplngOutputType = P_CON_OUTPUT_TYPE_WORK_TIME_NOT_DISPLAY Then
 	        xobjSvf.pLayoutFileName = "tar940_3.xml"
         Else
             xobjSvf.pLayoutFileName = "tar940_4.xml"
         End If
     Else
         '上記以外
-        If aplngOutputType = P_CON_OUTPUT_TYPE_WORK_TIME_NOT_DISPLAY Then    
+        If aplngOutputType = P_CON_OUTPUT_TYPE_WORK_TIME_NOT_DISPLAY Then
 	        xobjSvf.pLayoutFileName = "tar940.xml"
         Else
             xobjSvf.pLayoutFileName = "tar940_2.xml"
