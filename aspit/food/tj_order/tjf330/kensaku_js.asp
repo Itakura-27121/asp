@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 17.5.11 No.17_021 見積依頼データ連携改修（s-689） by 力久
 '*              : Rev 17.11.21 No.17_022 食材ステータスの確認機能（s-698） by 力久
 '*              : Rev 18.10.16 No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
+'*              : Rev 21.4.27  【保守対応】No.239 食材マスタで更新エラーとなる不具合(help-6614) by 松尾
 '************************************************************************
 
 
@@ -888,6 +889,7 @@ function asReDisplay_ShokuzaiSearch(vObj) {
 '*              : vMode :  1:食材登録依頼 2:見積依頼
 '*  備考        : 
 '*  更新履歴    : Rev 17.11.21 No.17_022 食材ステータスの確認機能（s-698） by 力久
+'*              : Rev 21.4.27  【保守対応】No.239 食材マスタで更新エラーとなる不具合(help-6614) by 松尾
 '************************************************************************
 %>
 function asOpenIraiTorikeshiLayer(vIdx, vMode, vBotton) {
@@ -923,12 +925,12 @@ function asOpenIraiTorikeshiLayer(vIdx, vMode, vBotton) {
         //仕入先
         $("#spanIraiTorikeshiShiiresakiCommentLabel").html("○コメント入力");
         $("#strIraiTorikeshiShiiresakiComment").val($("#hidShiiresakiComment_" + vIdx).val()); //仕入先コメント代入
-        $("#spanIraiTorikeshiKigyoComment").html($("#hidKigyoComment_" + vIdx).val().replace("\n", "<br>")); //企業コメント代入
+        $("#spanIraiTorikeshiKigyoComment").html($("#hidKigyoComment_" + vIdx).val().replace(/\n/g, "<br>")); //企業コメント代入
         $("#spanIraiTorikeshiKaitouKubun").html(""); //回答区分ラベル初期化
         $("#divIraiTorikeshiKigyoComment").hide(); //企業コメントテキストエリア非表示
         if ($("#hidStatusCode_" + vIdx).val() == <%cwStr(P_CON_STATUS_KUBUN_FINISH_SHORI)%> || $("#hidStatusCode_" + vIdx).val() == <%cwStr(P_CON_STATUS_KUBUN_IRAI_TORIKESHI_FINISH)%>){ //処理済み、依頼取消確定済
             $("#divIraiTorikeshi_Button_Shiiresaki").hide();
-            $("#spanIraiTorikeshiShiiresakiComment").html($("#hidShiiresakiComment_" + vIdx).val().replace("\n", "<br>"));
+            $("#spanIraiTorikeshiShiiresakiComment").html($("#hidShiiresakiComment_" + vIdx).val().replace(/\n/g, "<br>"));
             $("#divIraiTorikeshiShiiresakiComment").hide();
             $("#spanIraiTorikeshiKaitouKubun").html($("#hidKaitouKubunName_" + vIdx).val());
             $("#idIraiTorikeshiKaitouKubun").hide();
@@ -950,7 +952,7 @@ function asOpenIraiTorikeshiLayer(vIdx, vMode, vBotton) {
         //企業
         $("#spanIraiTorikeshiShiiresakiCommentLabel").html("○仕入先からのコメント");
         $("#idIraiTorikeshiKaitouKubun").val("");
-        $("#spanIraiTorikeshiShiiresakiComment").html($("#hidShiiresakiComment_" + vIdx).val().replace("\n", "<br>"));
+        $("#spanIraiTorikeshiShiiresakiComment").html($("#hidShiiresakiComment_" + vIdx).val().replace(/\n/g, "<br>"));
         $("#spanIraiTorikeshiKaitouKubun").html($("#hidKaitouKubunName_" + vIdx).val());
         $("#idIraiTorikeshiKaitouKubun").hide();
         $("#spanIraiTorikeshiKaitouKubun").show();
@@ -959,7 +961,7 @@ function asOpenIraiTorikeshiLayer(vIdx, vMode, vBotton) {
             || vMode == <% cwStr(P_CON_IRAI_TORIKESHI_MODE_TENPO_SHOKUZAI) %> || vMode == <% cwStr(P_CON_IRAI_TORIKESHI_MODE_TENPO_MITSUMORI) %>){
             //処理済、依頼取消確定、店舗ログイン時
             $("#divIraiTorikeshi_Button_Kigyo").hide();
-            $("#spanIraiTorikeshiKigyoComment").html($("#hidKigyoComment_" + vIdx).val().replace("\n", "<br>"));
+            $("#spanIraiTorikeshiKigyoComment").html($("#hidKigyoComment_" + vIdx).val().replace(/\n/g, "<br>"));
             $("#divIraiTorikeshiKigyoComment").hide();
             $("#spanIraiTorikeshiKigyoComment").show();
         }else{
