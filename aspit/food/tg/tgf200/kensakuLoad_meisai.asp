@@ -1387,7 +1387,7 @@ Function afInsertWork_InsertShokuzai_MeisaiSearch()
     xSql = xSql & "  END"
     xSql = xSql & " END, 0)"
     xSql = xSql & "FROM WG_’I‰µ“ü—Í2015 "
-    xSql = xSql & "LEFT JOIN "
+    xSql = xSql & "LEFT LOOP JOIN "
     Set xObjArgument = New Argument_TenpoShiyoShokuzai   
     xObjArgument.Select_KigyoItem = True
     xObjArgument.Select_ShiiresakiItem = True
