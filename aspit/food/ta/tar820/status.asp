@@ -28,6 +28,7 @@ Response.Charset = "Shift_JIS"
 '*				: Rev 13.2.4   No.12_035 SQLServer2008 検証 プロシージャ分割対応 by 吉村
 '*              : Rev 14.10.21 includeファイルの変更  by 末永
 '*              : Rev 19.9.6   No.19_010  営業日報売上と、メニューグループの差異解消(s-891) by 川村
+'*              : Rev 21.5.11  No.175 FC機能の強化（FCザーとFCジー間データの合算と閲覧権限設定を設ける）（s-1075） by 鈴木
 '************************************************************************
 	Const P_CON_BATCH_PATH = "BatchFdb\batchReport.bat"
 	Dim P_CON_LOG_NAME
@@ -375,12 +376,12 @@ Dim xRecCnt
 'エラー時も次のステップへ進む
 On Error Resume Next
 
-	’事前削除
+	'事前削除
 	xStr = ""
 	xStr = xStr & "DELETE "
 	xStr = xStr & "  FROM [W_バッチ連携抽出条件_選択店舗]"
 	xStr = xStr & " WHERE [作成日時] = '" & apstrParam_CreateDate & "'"
-	xStr = xStr & "   AND [AspitID]  = '" & CStr(Session("AspitId")) & "'"
+	xStr = xStr & "   AND [AspitID]  = '" & apstrSessionId & "'"
 	'クエリ実行
 	asOutputDebugModeSqlLogTxt("afInsertBatchTargetTenpo(status.asp)")
 	objConn.execute xStr, xRecCnt
@@ -403,13 +404,13 @@ On Error Resume Next
 	If CStr(SESSION("wk_ComType")) = CON_TENPO Then
 		xStr = xStr & " VALUES ("
 		xStr = xStr & "  '" & apstrParam_CreateDate & "'"
-		xStr = xStr & ", '" & CStr(Session("AspitId")) & "'"
+		xStr = xStr & ", '" & apstrSessionId & "'"
 		xStr = xStr & ", " & SESSION("wk_ComCD")
 		xStr = xStr & ", " & SESSION("wk_BrcCD")
 		xStr = xStr & " )"
 	Else
 		xStr = xStr & "SELECT '" & apstrParam_CreateDate & "'"
-		xStr = xStr & "     , '" & CStr(Session("AspitId")) & "'"
+		xStr = xStr & "     , '" & apstrSessionId & "'"
 		xStr = xStr & "     , 企業CD"
 		xStr = xStr & "     , 店舗CD"
 		xStr = xStr & "  FROM (" & cfGetTenpoSelectSqlSubQuery(apintParam_FcMode, apstrLogonKigyoCd, apstrLogonUserId)
@@ -450,7 +451,7 @@ On Error Resume Next
 	xStr = ""
 	xStr = xStr & "EXEC [dbo].[PS_仕入伝票_集約参照_合算データ作成] "
 	xStr = xStr & " @CreateDateTime='" & apstrParam_CreateDate & "'"
-	xStr = xStr & ",@AspitId='" & CStr(Session("AspitId")) & "'"
+	xStr = xStr & ",@AspitId='" & apstrSessionId & "'"
 	xStr = xStr & ",@JyokenDateKbn=1"
 	xStr = xStr & ",@JyokenDate='" & apstrParam_TargetDate & apstrParam_TargetDate & "'" '抽出開始日＝終了日
 	xStr = xStr & ",@JyokenGetsudo=''"
