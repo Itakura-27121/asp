@@ -2365,7 +2365,6 @@ On Error Resume Next
 	agstrSQL = agstrSQL & ",@AspitId='" & CStr(Session("AspitId")) & "'"
 	agstrSQL = agstrSQL & ",@JyokenDateKbn=1"
 	agstrSQL = agstrSQL & ",@JyokenDate='2019/10/012019/10/30'" '抽出開始日＝終了日
-	'agstrSQL = agstrSQL & ",@JyokenDate='" & agstrNengetu & agstrNengetuTo & "'" '抽出開始日＝終了日
 	agstrSQL = agstrSQL & ",@JyokenGetsudo=''"
 	agstrSQL = agstrSQL & ",@TargetKbn=3"
 	'クエリ実行
