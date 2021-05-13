@@ -295,6 +295,11 @@ Sub asMain()
 		Exit Sub
 	End If
 	
+	'仕入伝票データ集約プロシージャの事前実行
+	If Not(afExecutePreProcedure_ShiireShuuyaku()) Then
+		Exit Sub
+	End If
+
 	'----------------------------------------------
 	'画面出力準備
 	'----------------------------------------------
@@ -2318,7 +2323,7 @@ On Error Resume Next
 		agstrSQL = agstrSQL & "     , '" & CStr(Session("AspitId")) & "'"
 		agstrSQL = agstrSQL & "     , 企業CD"
 		agstrSQL = agstrSQL & "     , 店舗CD"
-		agstrSQL = agstrSQL & "  FROM (" & cfGetSelectedTenpoSubQuery(apintFcKbn, aplngLogonKigyoCd, apstrSvrUserId, 0, apstrKitenbi, apstrReqSelKigyoCd, apstrReqSelTenpoCd)
+		agstrSQL = agstrSQL & "  FROM (" & cfGetSelectedTenpoSubQuery(apintFcKbn, aplngLogonKigyoCd, apstrSvrUserId, 0, "", apstrReqSelKigyoCd, apstrReqSelTenpoCd)
 		agstrSQL = agstrSQL & "       ) TMP_店舗"
 	End If
 
@@ -2336,6 +2341,46 @@ On Error Resume Next
 	End If
 
 	afInsertSelectTenpo = True
+End Function
+
+Function afExecutePreProcedure_ShiireShuuyaku()
+'************************************************************************
+'* 関数名     : Function afExecutePreProcedure_ShiireShuuyaku
+'* 機能概要   : 事前プロシージャ実行（仕入伝票集約）
+'* 引数       : 無し
+'* 戻り値     : True:正常時、False:異常時
+'* 備考       : 
+'* 更新履歴   : Rev 21.5.13 新規作成 by 倉元
+'************************************************************************
+	Dim xCnt
+	
+	afExecutePreProcedure_ShiireShuuyaku = False
+	
+On Error Resume Next
+	
+	'プロシージャを実行
+	agstrSQL = ""
+	agstrSQL = agstrSQL & "EXEC [dbo].[PS_仕入伝票_集約参照_合算データ作成] "
+	agstrSQL = agstrSQL & " @CreateDateTime='" & apstrSysDate & "'"
+	agstrSQL = agstrSQL & ",@AspitId='" & CStr(Session("AspitId")) & "'"
+	agstrSQL = agstrSQL & ",@JyokenDateKbn=1"
+	agstrSQL = agstrSQL & ",@JyokenDate='2019/10/012019/10/30'" '抽出開始日＝終了日
+	'agstrSQL = agstrSQL & ",@JyokenDate='" & agstrNengetu & agstrNengetuTo & "'" '抽出開始日＝終了日
+	agstrSQL = agstrSQL & ",@JyokenGetsudo=''"
+	agstrSQL = agstrSQL & ",@TargetKbn=3"
+	'クエリ実行
+	asOutputDebugModeSqlLogTxt("afExecutePreProcedure_ShiireShuuyaku(crw.asp)")
+	objConn.execute agstrSQL, xCnt
+	'DBエラー発生時処理
+	If err<>0 Then
+		apstrMessage = MSG_ERR001
+		apstrDetail = "afExecutePreProcedure_ShiireShuuyaku(crw.asp):" & err.Description & "【SQL】" & agstrSQL
+		Call csOutputLogTxt(err.number, apstrDetail, "Error", P_CON_LOG_NAME)
+		Exit Function
+	End If
+	
+	afExecutePreProcedure_ShiireShuuyaku = True
+	
 End Function
 
 %>
