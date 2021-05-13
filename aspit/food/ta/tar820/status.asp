@@ -28,6 +28,7 @@ Response.Charset = "Shift_JIS"
 '*				: Rev 13.2.4   No.12_035 SQLServer2008 検証 プロシージャ分割対応 by 吉村
 '*              : Rev 14.10.21 includeファイルの変更  by 末永
 '*              : Rev 19.9.6   No.19_010  営業日報売上と、メニューグループの差異解消(s-891) by 川村
+'*              : Rev 21.5.11  No.175 FC機能の強化（FCザーとFCジー間データの合算と閲覧権限設定を設ける）（s-1075） by 鈴木
 '************************************************************************
 	Const P_CON_BATCH_PATH = "BatchFdb\batchReport.bat"
 	Dim P_CON_LOG_NAME
@@ -136,6 +137,15 @@ Sub asMain()
 			Call asResponseResult()
 			Exit Sub
 		End If
+		
+		'W_バッチ連携抽出条件_選択店舗
+		If Not(afInsertBatchTargetTenpo()) Then
+			apcurProgress = 500
+			Call cfCloseDatabase
+			Call asResponseResult()
+			Exit Sub
+		End If
+		
 	End If
 	
 	'帳票ﾌｧｲﾙﾃﾝﾌﾟﾚｰﾄ情報取得
@@ -341,6 +351,70 @@ On Error Resume Next
 	afInsertBatchParam = True
 	
 End Function
+
+Function afInsertBatchTargetTenpo()
+'************************************************************************
+'* 関数名     : Function afInsertBatchTargetTenpo
+'* 機能概要   : 初期処理：WZ_ﾊﾞｯﾁ処理ﾊﾟﾗﾒｰﾀ登録
+'* 引数       : なし
+'* 戻り値     : True:正常時、False:異常時
+'* 備考       : 
+'* 更新履歴   : Rev 21.5.11 新規作成 by 鈴木
+'************************************************************************
+Dim xRecCnt
+	
+	afInsertBatchTargetTenpo = False
+	
+'エラー時も次のステップへ進む
+On Error Resume Next
+
+	'事前削除
+	xStr = ""
+	xStr = xStr & "DELETE "
+	xStr = xStr & "  FROM [W_バッチ連携抽出条件_選択店舗]"
+	xStr = xStr & " WHERE [作成日時] = '" & apstrParam_CreateDate & "'"
+	xStr = xStr & "   AND [AspitID]  = '" & apstrSessionId & "'"
+	'クエリ実行
+	asOutputDebugModeSqlLogTxt("afInsertBatchTargetTenpo(status.asp)")
+	objConn.execute xStr, xRecCnt
+	'DBエラー発生時処理
+	If err<>0 Then
+		apstrMessage = MSG_ERR001
+		apstrDetail = "afInsertBatchTargetTenpo(status.asp):" & err.Description & "【SQL】" & xStr
+		Call csOutputLogTxt(err.number, apstrDetail, "Error", P_CON_LOG_NAME)
+		Exit Function
+	End If
+	
+	'登録実行
+	xStr = ""
+	xStr = xStr & "INSERT INTO [W_バッチ連携抽出条件_選択店舗]"
+	xStr = xStr & "     ( [作成日時]"
+	xStr = xStr & "     , [AspitID]"
+	xStr = xStr & "     , [企業CD]"
+	xStr = xStr & "     , [店舗CD]"
+	xStr = xStr & "     ) "
+	xStr = xStr & "SELECT DISTINCT 作成日時"
+	xStr = xStr & "     , SESSIONID"
+	xStr = xStr & "     , 企業CD"
+	xStr = xStr & "     , 店舗CD"
+	xStr = xStr & "  FROM WZ_ﾊﾞｯﾁ処理ﾊﾟﾗﾒｰﾀ WITH(NOLOCK)"
+	xStr = xStr & " WHERE SESSIONID = '" & apstrSessionId & "'"
+	xStr = xStr & "   AND 作成日時 = '" & apstrParam_CreateDate & "'"
+	'クエリ実行
+	asOutputDebugModeSqlLogTxt("afInsertBatchTargetTenpo(status.asp)")
+	objConn.execute xStr, xRecCnt
+	'DBエラー発生時処理
+	If err<>0 Then
+		apstrMessage = MSG_ERR001
+		apstrDetail = "afInsertBatchTargetTenpo(status.asp):" & err.Description & "【SQL】" & xStr
+		Call csOutputLogTxt(err.number, apstrDetail, "Error", P_CON_LOG_NAME)
+		Exit Function
+	End If
+	
+	afInsertBatchTargetTenpo = True
+	
+End Function
+
 
 Function afGetReportInfo(ByRef rintReportType, ByRef rstrPreProcedure, ByRef rstrSelectProcedure, ByRef rstrTemplateFile)
 '************************************************************************
