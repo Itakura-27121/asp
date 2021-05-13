@@ -146,14 +146,6 @@ Sub asMain()
 			Exit Sub
 		End If
 		
-		'仕入伝票データ集約プロシージャの事前実行
-		If Not(afExecutePreProcedure_ShiireShuuyaku()) Then
-			apcurProgress = 500
-			Call cfCloseDatabase
-			Call asResponseResult()
-			Exit Sub
-		End If
-		
 	End If
 	
 	'帳票ﾌｧｲﾙﾃﾝﾌﾟﾚｰﾄ情報取得
@@ -401,21 +393,13 @@ On Error Resume Next
 	xStr = xStr & "     , [企業CD]"
 	xStr = xStr & "     , [店舗CD]"
 	xStr = xStr & "     ) "
-	If CStr(SESSION("wk_ComType")) = CON_TENPO Then
-		xStr = xStr & " VALUES ("
-		xStr = xStr & "  '" & apstrParam_CreateDate & "'"
-		xStr = xStr & ", '" & apstrSessionId & "'"
-		xStr = xStr & ", " & SESSION("wk_ComCD")
-		xStr = xStr & ", " & SESSION("wk_BrcCD")
-		xStr = xStr & " )"
-	Else
-		xStr = xStr & "SELECT '" & apstrParam_CreateDate & "'"
-		xStr = xStr & "     , '" & apstrSessionId & "'"
-		xStr = xStr & "     , 企業CD"
-		xStr = xStr & "     , 店舗CD"
-		xStr = xStr & "  FROM (" & cfGetTenpoSelectSqlSubQuery(apintParam_FcMode, apstrLogonKigyoCd, apstrLogonUserId)
-		xStr = xStr & "       ) TMP_店舗"
-	End If
+	xStr = xStr & "SELECT DISTINCT 作成日時"
+	xStr = xStr & "     , SESSIONID"
+	xStr = xStr & "     , 企業CD"
+	xStr = xStr & "     , 店舗CD"
+	xStr = xStr & "  FROM WZ_ﾊﾞｯﾁ処理ﾊﾟﾗﾒｰﾀ WITH(NOLOCK)"
+	xStr = xStr & " WHERE SESSIONID = '" & apstrSessionId & "'"
+	xStr = xStr & "   AND 作成日時 = '" & apstrParam_CreateDate & "'"
 	'クエリ実行
 	asOutputDebugModeSqlLogTxt("afInsertBatchTargetTenpo(status.asp)")
 	objConn.execute xStr, xRecCnt
@@ -428,46 +412,6 @@ On Error Resume Next
 	End If
 	
 	afInsertBatchTargetTenpo = True
-	
-End Function
-
-
-Function afExecutePreProcedure_ShiireShuuyaku()
-'************************************************************************
-'* 関数名     : Function afExecutePreProcedure_ShiireShuuyaku
-'* 機能概要   : 事前プロシージャ実行（仕入伝票集約）
-'* 引数       : 無し
-'* 戻り値     : True:正常時、False:異常時
-'* 備考       : 
-'* 更新履歴   : Rev 21.5.11 新規作成 by 鈴木
-'************************************************************************
-	Dim xRecCnt
-	
-	afExecutePreProcedure_ShiireShuuyaku = False
-	
-On Error Resume Next
-	
-	'プロシージャを実行
-	xStr = ""
-	xStr = xStr & "EXEC [dbo].[PS_仕入伝票_集約参照_合算データ作成] "
-	xStr = xStr & " @CreateDateTime='" & apstrParam_CreateDate & "'"
-	xStr = xStr & ",@AspitId='" & apstrSessionId & "'"
-	xStr = xStr & ",@JyokenDateKbn=1"
-	xStr = xStr & ",@JyokenDate='" & apstrParam_TargetDate & apstrParam_TargetDate & "'" '抽出開始日＝終了日
-	xStr = xStr & ",@JyokenGetsudo=''"
-	xStr = xStr & ",@TargetKbn=3"
-	'クエリ実行
-	asOutputDebugModeSqlLogTxt("afExecutePreProcedure_ShiireShuuyaku(status.asp)")
-	objConn.execute xStr, xRecCnt
-	'DBエラー発生時処理
-	If err<>0 Then
-		apstrMessage = MSG_ERR001
-		apstrDetail = "afExecutePreProcedure_ShiireShuuyaku(status.asp):" & err.Description & "【SQL】" & xStr
-		Call csOutputLogTxt(err.number, apstrDetail, "Error", P_CON_LOG_NAME)
-		Exit Function
-	End If
-	
-	afExecutePreProcedure_ShiireShuuyaku = True
 	
 End Function
 
