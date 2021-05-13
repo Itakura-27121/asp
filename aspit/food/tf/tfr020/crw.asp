@@ -11,6 +11,7 @@
 '*          　      : Rev 17.8.9 日次損益表・店舗別日次損益表への振替原価反映(S-565) by 矢俣
 '*          　      : Rev 19.2.4 No.17_088 勤怠大改修PJ_2次（s-682） by 岩武
 '*                  : Rev 19.3.20 勤怠基本マスタ未登録時のバグ対応 by 岩武
+'*                  : Rev 21.5.12 No.175 FC機能の強化 by 倉元
 '************************************************************************
 %>
 Response.Charset = "Shift_JIS"
@@ -289,7 +290,16 @@ Sub asMain()
 	
 	apHeaderDispFlg = False							'明細ヘッダ非表示
 	
+	'W_バッチ連携抽出条件_選択店舗に選択店舗データを追加
+	If Not afInsertSelectTenpo() then
+		Exit Sub
+	End If
 	
+	'仕入伝票データ集約プロシージャの事前実行
+	If Not(afExecutePreProcedure_ShiireShuuyaku()) Then
+		Exit Sub
+	End If
+
 	'----------------------------------------------
 	'画面出力準備
 	'----------------------------------------------
@@ -2257,6 +2267,120 @@ Function afDeleteWKFrikaeData()
 
 	afDeleteWKFrikaeData = True
 
+End Function
+
+
+Function afInsertSelectTenpo()
+'************************************************************************
+'*  関数名　　: Function afInsertSelectTenpo()
+'*  版数　　　: 001
+'*  機能概要　: W_バッチ連携抽出条件_選択店舗に選択店舗データを追加
+'*  引数　　　: 無し
+'*  戻り値　　: True:成功 False:失敗
+'*  備考　　　:
+'*  更新履歴　: Rev 21.5.11 新規作成 by 倉元
+'************************************************************************
+	Dim xCnt
+	
+	afInsertSelectTenpo = False
+
+'エラー時も次のステップへ進む
+On Error Resume Next
+	
+    '事前削除
+    agstrSQL =""
+    agstrSQL = agstrSQL & "DELETE "
+    agstrSQL = agstrSQL & "FROM W_バッチ連携抽出条件_選択店舗 "
+	agstrSQL = agstrSQL & " WHERE 作成日時 = '" & apstrSysDate & "'"
+	agstrSQL = agstrSQL & "   AND AspitID  = '" & CStr(Session("AspitId")) & "'"
+
+    objConn.Execute agstrSQL, xCnt
+
+    If err <> 0 Then
+	    'エラー時、ログ出力
+	    Call csOutputLogTxt(err.number, "afInsertSelectTenpo(crw.asp):" & err.Description & "【SQL】" & agstrSQL, "Error",Session("AspitId"))
+	    Call asErrorHTML(SQL_NG)
+	    Exit Function
+    End If
+
+    '登録実行
+	agstrSQL =""
+	agstrSQL = agstrSQL & "INSERT INTO W_バッチ連携抽出条件_選択店舗 "
+	agstrSQL = agstrSQL & "     ( 作成日時"
+	agstrSQL = agstrSQL & "     , AspitID"
+	agstrSQL = agstrSQL & "     , 企業CD"
+	agstrSQL = agstrSQL & "     , 店舗CD"
+	agstrSQL = agstrSQL & "     ) "
+	If CStr(SESSION("wk_ComType")) = CON_TENPO Then
+		agstrSQL = agstrSQL & " VALUES ("
+		agstrSQL = agstrSQL & "  '" & apstrSysDate & "'"
+		agstrSQL = agstrSQL & ", '" & CStr(Session("AspitId")) & "'"
+		agstrSQL = agstrSQL & ", " & SESSION("wk_ComCD")
+		agstrSQL = agstrSQL & ", " & SESSION("wk_BrcCD")
+		agstrSQL = agstrSQL & " )"
+	Else
+		agstrSQL = agstrSQL & "SELECT '" & apstrSysDate & "'"
+		agstrSQL = agstrSQL & "     , '" & CStr(Session("AspitId")) & "'"
+		agstrSQL = agstrSQL & "     , 企業CD"
+		agstrSQL = agstrSQL & "     , 店舗CD"
+		agstrSQL = agstrSQL & "  FROM (" & cfGetSelectedTenpoSubQuery(apintFcKbn, aplngLogonKigyoCd, apstrSvrUserId, 0, "", apstrReqSelKigyoCd, apstrReqSelTenpoCd)
+		agstrSQL = agstrSQL & "       ) TMP_店舗"
+	End If
+
+	objConn.Execute agstrSQL, xCnt
+
+	If err <> 0 Then
+		'エラー時、ログ出力
+		Call csOutputLogTxt(err.number, "afInsertSelectTenpo(crw.asp):" & err.Description & "【SQL】" & agstrSQL, "Error",Session("AspitId"))
+		Call asErrorHTML(SQL_NG)
+		Exit Function
+	End If
+	If xCnt = 0 Then
+		Call asErrorHTML(SQL_DATA_NONE)
+		Exit Function
+	End If
+
+	afInsertSelectTenpo = True
+End Function
+
+Function afExecutePreProcedure_ShiireShuuyaku()
+'************************************************************************
+'* 関数名     : Function afExecutePreProcedure_ShiireShuuyaku
+'* 機能概要   : 事前プロシージャ実行（仕入伝票集約）
+'* 引数       : 無し
+'* 戻り値     : True:正常時、False:異常時
+'* 備考       : 
+'* 更新履歴   : Rev 21.5.13 新規作成 by 倉元
+'************************************************************************
+	Dim xCnt
+	
+	afExecutePreProcedure_ShiireShuuyaku = False
+	
+On Error Resume Next
+	
+	'プロシージャを実行
+	agstrSQL = ""
+	agstrSQL = agstrSQL & "EXEC [dbo].[PS_仕入伝票_集約参照_合算データ作成] "
+	agstrSQL = agstrSQL & " @CreateDateTime='" & apstrSysDate & "'"
+	agstrSQL = agstrSQL & ",@AspitId='" & CStr(Session("AspitId")) & "'"
+	agstrSQL = agstrSQL & ",@JyokenDateKbn=1"
+	agstrSQL = agstrSQL & ",@JyokenDate='2019/10/012019/10/30'" '抽出開始日＝終了日
+	'agstrSQL = agstrSQL & ",@JyokenDate='" & agstrNengetu & agstrNengetuTo & "'" '抽出開始日＝終了日
+	agstrSQL = agstrSQL & ",@JyokenGetsudo=''"
+	agstrSQL = agstrSQL & ",@TargetKbn=3"
+	'クエリ実行
+	asOutputDebugModeSqlLogTxt("afExecutePreProcedure_ShiireShuuyaku(crw.asp)")
+	objConn.execute agstrSQL, xCnt
+	'DBエラー発生時処理
+	If err<>0 Then
+		apstrMessage = MSG_ERR001
+		apstrDetail = "afExecutePreProcedure_ShiireShuuyaku(crw.asp):" & err.Description & "【SQL】" & agstrSQL
+		Call csOutputLogTxt(err.number, apstrDetail, "Error", P_CON_LOG_NAME)
+		Exit Function
+	End If
+	
+	afExecutePreProcedure_ShiireShuuyaku = True
+	
 End Function
 
 %>
