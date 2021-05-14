@@ -1132,38 +1132,41 @@ Dim xDateT
 	agstrSQL = agstrSQL & "   AND WK_TBL.”NŒ“ú = W_”„ã.”„ã“ú"
 	'                     d“üƒf[ƒ^JOIN
 	agstrSQL = agstrSQL & "  LEFT JOIN"
-	agstrSQL = agstrSQL & "       (SELECT S_d“ü“`•[HF.Šé‹ÆCD"
-	agstrSQL = agstrSQL & "             , S_d“ü“`•[HF.“X•ÜCD"
-	agstrSQL = agstrSQL & "             , S_d“ü“`•[HF.¸Zd“ü“ú"
-	agstrSQL = agstrSQL & " 		    , Sum(case when S_d“ü“`•[HF.“`•[‹æ•ª = 1 then -1 else 1 end * "
+	agstrSQL = agstrSQL & "       (SELECT TMP_d“ü“`•[HF.Šé‹ÆCD"
+	agstrSQL = agstrSQL & "             , TMP_d“ü“`•[HF.“X•ÜCD"
+	agstrSQL = agstrSQL & "             , TMP_d“ü“`•[HF.¸Zd“ü“ú"
+	agstrSQL = agstrSQL & " 		    , Sum(case when TMP_d“ü“`•[HF.“`•[‹æ•ª = 1 then -1 else 1 end * "
 	If agintKingakuKbn = 0	 Then	'–{•”‹àŠz
-		agstrSQL = agstrSQL & "				S_d“ü“`•[HF.“`•[‡Œv‹àŠz) as “`•[‡Œv‹àŠz "
+		agstrSQL = agstrSQL & "				TMP_d“ü“`•[HF.“`•[‡Œv‹àŠz) as “`•[‡Œv‹àŠz "
 	Else							'“X•Ü‹àŠz
-		agstrSQL = agstrSQL & "				S_d“ü“`•[HF.“X•Ü“`•[‡Œv‹àŠz) as “`•[‡Œv‹àŠz "
+		agstrSQL = agstrSQL & "				TMP_d“ü“`•[HF.“X•Ü“`•[‡Œv‹àŠz) as “`•[‡Œv‹àŠz "
 	End If
-	agstrSQL = agstrSQL & " 		    , Sum(case when S_d“ü“`•[HF.“`•[‹æ•ª = 1 then -1 else 1 end * "
+	agstrSQL = agstrSQL & " 		    , Sum(case when TMP_d“ü“`•[HF.“`•[‹æ•ª = 1 then -1 else 1 end * "
 	If agintKingakuKbn = 0	 Then	'–{•”‹àŠz
-		agstrSQL = agstrSQL & "				S_d“ü“`•[HF.“`•[ŠOÅÁ”ïÅ‹àŠz) as “`•[ŠOÅÁ”ïÅ‹àŠz "
+		agstrSQL = agstrSQL & "				TMP_d“ü“`•[HF.“`•[ŠOÅÁ”ïÅ‹àŠz) as “`•[ŠOÅÁ”ïÅ‹àŠz "
 	Else							'“X•Ü‹àŠz
-		agstrSQL = agstrSQL & "				S_d“ü“`•[HF.“X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz) as “`•[ŠOÅÁ”ïÅ‹àŠz "
+		agstrSQL = agstrSQL & "				TMP_d“ü“`•[HF.“X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz) as “`•[ŠOÅÁ”ïÅ‹àŠz "
 	End If
-	agstrSQL = agstrSQL & "          FROM S_d“ü“`•[HF WITH(NOLOCK) "
+	agstrSQL = agstrSQL & "          FROM W_S_d“ü“`•[HF_W–ñQÆ_‡Zƒf[ƒ^ AS TMP_d“ü“`•[HF WITH(NOLOCK) "
 	agstrSQL = agstrSQL & "         INNER JOIN"
 	agstrSQL = agstrSQL & "               (select * from M_‰È–Ú WITH(NOLOCK) where Šé‹ÆCD = " & agintKigyoCd & " and Œo”ï‹æ•ª <> 1 "
 	agstrSQL = agstrSQL & "               ) M_‰È–Ú"
-	agstrSQL = agstrSQL & "            ON S_d“ü“`•[HF.Šé‹ÆCD = M_‰È–Ú.Šé‹ÆCD"
-	agstrSQL = agstrSQL & "           AND S_d“ü“`•[HF.‰È–ÚCD = M_‰È–Ú.‰È–ÚCD "
+	agstrSQL = agstrSQL & "            ON TMP_d“ü“`•[HF.Šé‹ÆCD = M_‰È–Ú.Šé‹ÆCD"
+	agstrSQL = agstrSQL & "           AND TMP_d“ü“`•[HF.‰È–ÚCD = M_‰È–Ú.‰È–ÚCD "
 	agstrSQL = agstrSQL & "          LEFT JOIN"
 	agstrSQL = agstrSQL & "               M_“X•Ü WITH(NOLOCK)"
-	agstrSQL = agstrSQL & "            ON S_d“ü“`•[HF.Šé‹ÆCD = M_“X•Ü.Šé‹ÆCD"
-	agstrSQL = agstrSQL & "           AND S_d“ü“`•[HF.“X•ÜCD = M_“X•Ü.“X•ÜCD "
-	agstrSQL = agstrSQL & "         WHERE S_d“ü“`•[HF.Šé‹ÆCD = " & agintKigyoCd
-	agstrSQL = agstrSQL & "           AND S_d“ü“`•[HF.“X•ÜCD IN (" & agstrTenpoData & ") "
-	agstrSQL = agstrSQL & "           AND S_d“ü“`•[HF.¸Zd“ü“ú = '" & apstrDate & "' "
+	agstrSQL = agstrSQL & "            ON TMP_d“ü“`•[HF.Šé‹ÆCD = M_“X•Ü.Šé‹ÆCD"
+	agstrSQL = agstrSQL & "           AND TMP_d“ü“`•[HF.“X•ÜCD = M_“X•Ü.“X•ÜCD "
+	agstrSQL = agstrSQL & "         WHERE TMP_d“ü“`•[HF.ì¬“ú@= '" & apstrSysDate & "'"
+	agstrSQL = agstrSQL & "           AND TMP_d“ü“`•[HF.AspitID = '" & CStr(Session("AspitId")) & "'"
+	agstrSQL = agstrSQL & "           AND TMP_d“ü“`•[HF.Šé‹ÆCD = " & agintKigyoCd
+	agstrSQL = agstrSQL & "           AND TMP_d“ü“`•[HF.“X•ÜCD IN (" & agstrTenpoData & ") "
+	agstrSQL = agstrSQL & "           AND TMP_d“ü“`•[HF.¸Zd“ü“ú = '" & apstrDate & "' "
+	agstrSQL = agstrSQL & "           AND TMP_d“ü“`•[HF.Œo”ï‹æ•ª <>1  "
 	agstrSQL = agstrSQL & " 	    GROUP BY"
-	agstrSQL = agstrSQL & " 	          S_d“ü“`•[HF.Šé‹ÆCD"
-	agstrSQL = agstrSQL & " 	        , S_d“ü“`•[HF.“X•ÜCD"
-	agstrSQL = agstrSQL & " 	        , S_d“ü“`•[HF.¸Zd“ü“ú "
+	agstrSQL = agstrSQL & " 	          TMP_d“ü“`•[HF.Šé‹ÆCD"
+	agstrSQL = agstrSQL & " 	        , TMP_d“ü“`•[HF.“X•ÜCD"
+	agstrSQL = agstrSQL & " 	        , TMP_d“ü“`•[HF.¸Zd“ü“ú "
 	agstrSQL = agstrSQL & "       ) W_d“ü"
 	agstrSQL = agstrSQL & "    ON WK_TBL.Šé‹ÆCD = W_d“ü.Šé‹ÆCD"
 	agstrSQL = agstrSQL & "   AND WK_TBL.“X•ÜCD = W_d“ü.“X•ÜCD"
@@ -1470,23 +1473,23 @@ Dim xDateT
         ' Œo”ïÀÑ‚©‚çŒo”ï‚ğæ“¾
         agstrSQL = agstrSQL & "     SELECT  WK_Œo”ïÀÑ.Šé‹ÆCD, WK_Œo”ïÀÑ.“X•ÜCD, WK_Œo”ïÀÑ.”NŒ“ú, SUM(WK_Œo”ïÀÑ.ÀÑ‹àŠz) —\Z‹àŠz "
         agstrSQL = agstrSQL & "     FROM "
-        agstrSQL = agstrSQL & "         (SELECT S_d“ü“`•[HF.Šé‹ÆCD, S_d“ü“`•[HF.“X•ÜCD, S_d“ü“`•[HF.¸Zd“ü“ú ”NŒ“ú "
+        agstrSQL = agstrSQL & "         (SELECT TMP_d“ü“`•[HF.Šé‹ÆCD, TMP_d“ü“`•[HF.“X•ÜCD, TMP_d“ü“`•[HF.¸Zd“ü“ú ”NŒ“ú "
         agstrSQL = agstrSQL & "             , SUM(CASE WHEN (M_”„ãŠî–{.•ªÍ‹àŠz = 0 OR M_”„ãŠî–{.•ªÍ‹àŠz = 2) THEN "
-        agstrSQL = agstrSQL & "                         case when S_d“ü“`•[HF.“`•[‹æ•ª = 1 then -1 else 1 end * "
+        agstrSQL = agstrSQL & "                         case when TMP_d“ü“`•[HF.“`•[‹æ•ª = 1 then -1 else 1 end * "
         If agintKingakuKbn = 0 Then                         '–{•”‹àŠz
             agstrSQL = agstrSQL & "                         (“`•[‡Œv‹àŠz + “`•[ŠOÅÁ”ïÅ‹àŠz) "
         Else                                                '“X•Ü‹àŠz
             agstrSQL = agstrSQL & "                         (“X•Ü“`•[‡Œv‹àŠz + “X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz) "
         End If
         agstrSQL = agstrSQL & "                     ELSE "
-        agstrSQL = agstrSQL & "                         case when S_d“ü“`•[HF.“`•[‹æ•ª = 1 then -1 else 1 end * "
+        agstrSQL = agstrSQL & "                         case when TMP_d“ü“`•[HF.“`•[‹æ•ª = 1 then -1 else 1 end * "
         If agintKingakuKbn = 0 Then                         '–{•”‹àŠz
             agstrSQL = agstrSQL & "                         “`•[‡Œv‹àŠz "
         Else                                                '“X•Ü‹àŠz
             agstrSQL = agstrSQL & "                         “X•Ü“`•[‡Œv‹àŠz "
         End If
         agstrSQL = agstrSQL & "                 END) ÀÑ‹àŠz "
-        agstrSQL = agstrSQL & "             FROM S_d“ü“`•[HF WITH(NOLOCK) "
+        agstrSQL = agstrSQL & "             FROM W_S_d“ü“`•[HF_W–ñQÆ_‡Zƒf[ƒ^ WITH(NOLOCK) AS TMP_d“ü“`•[HF "
         agstrSQL = agstrSQL & "             INNER JOIN "
         agstrSQL = agstrSQL & "                 (SELECT * FROM M_‰È–Ú WITH(NOLOCK) "
         agstrSQL = agstrSQL & "                     WHERE   Šé‹ÆCD = " & agintKigyoCd
@@ -1494,18 +1497,21 @@ Dim xDateT
         agstrSQL = agstrSQL & "                         AND lŒ”ï‹æ•ª = 0 "
         agstrSQL = agstrSQL & "                         AND —\Z‹æ•ª <> 1 "
         agstrSQL = agstrSQL & "                 ) M_‰È–Ú "
-        agstrSQL = agstrSQL & "             ON  S_d“ü“`•[HF.Šé‹ÆCD = M_‰È–Ú.Šé‹ÆCD "
-        agstrSQL = agstrSQL & "             AND S_d“ü“`•[HF.‰È–ÚCD = M_‰È–Ú.‰È–ÚCD "
+        agstrSQL = agstrSQL & "             ON  TMP_d“ü“`•[HF.Šé‹ÆCD = M_‰È–Ú.Šé‹ÆCD "
+        agstrSQL = agstrSQL & "             AND TMP_d“ü“`•[HF.‰È–ÚCD = M_‰È–Ú.‰È–ÚCD "
         agstrSQL = agstrSQL & "             LEFT JOIN"
         agstrSQL = agstrSQL & "                 (SELECT Šé‹ÆCD, •ªÍ‹àŠz"
         agstrSQL = agstrSQL & "                  FROM M_”„ãŠî–{ WITH(NOLOCK) "
         agstrSQL = agstrSQL & "                  WHERE Šé‹ÆCD = " & agintKigyoCd
         agstrSQL = agstrSQL & "                 ) M_”„ãŠî–{"
-        agstrSQL = agstrSQL & "             ON S_d“ü“`•[HF.Šé‹ÆCD = M_”„ãŠî–{.Šé‹ÆCD"
-        agstrSQL = agstrSQL & "             WHERE   S_d“ü“`•[HF.Šé‹ÆCD = " & agintKigyoCd
-        agstrSQL = agstrSQL & "             AND “X•ÜCD IN (" & agstrTenpoData & ") "
-        agstrSQL = agstrSQL & "                 AND ¸Zd“ü“ú = '" & apstrDate & "' "
-        agstrSQL = agstrSQL & "             GROUP BY S_d“ü“`•[HF.Šé‹ÆCD, S_d“ü“`•[HF.“X•ÜCD, S_d“ü“`•[HF.¸Zd“ü“ú "
+        agstrSQL = agstrSQL & "             ON TMP_d“ü“`•[HF.Šé‹ÆCD = M_”„ãŠî–{.Šé‹ÆCD"
+		agstrSQL = agstrSQL & "             WHERE TMP_d“ü“`•[HF.ì¬“ú@= '" & apstrSysDate & "'"
+		agstrSQL = agstrSQL & "             AND   TMP_d“ü“`•[HF.AspitID = '" & CStr(Session("AspitId")) & "'"
+		agstrSQL = agstrSQL & "             AND   TMP_d“ü“`•[HF.Šé‹ÆCD = " & agintKigyoCd
+        agstrSQL = agstrSQL & "             AND   “X•ÜCD IN (" & agstrTenpoData & ") "
+        agstrSQL = agstrSQL & "             AND   ¸Zd“ü“ú = '" & apstrDate & "' "
+		agstrSQL = agstrSQL & "             AND   Œo”ï‹æ•ª = 1 AND  lŒ”ï‹æ•ª = 0 "
+        agstrSQL = agstrSQL & "             GROUP BY TMP_d“ü“`•[HF.Šé‹ÆCD, TMP_d“ü“`•[HF.“X•ÜCD, TMP_d“ü“`•[HF.¸Zd“ü“ú "
 
         agstrSQL = agstrSQL & "          UNION ALL "
         agstrSQL = agstrSQL & "          SELECT F_Œo”ïÀÑF.Šé‹ÆCD, F_Œo”ïÀÑF.“X•ÜCD, F_Œo”ïÀÑF.”NŒ“ú, SUM(F_Œo”ïÀÑF.ÀÑ‹àŠz) ÀÑ‹àŠz "
@@ -1639,23 +1645,23 @@ Dim xDateT
 		End If
 
         agstrSQL = agstrSQL & "     FROM "
-        agstrSQL = agstrSQL & "         (SELECT S_d“ü“`•[HF.Šé‹ÆCD, S_d“ü“`•[HF.“X•ÜCD "
+        agstrSQL = agstrSQL & "         (SELECT TMP_d“ü“`•[HF.Šé‹ÆCD, TMP_d“ü“`•[HF.“X•ÜCD "
         agstrSQL = agstrSQL & "             , SUM(CASE WHEN (M_”„ãŠî–{.•ªÍ‹àŠz = 0 OR M_”„ãŠî–{.•ªÍ‹àŠz = 2) THEN "
-        agstrSQL = agstrSQL & "                         case when S_d“ü“`•[HF.“`•[‹æ•ª = 1 then -1 else 1 end * "
+        agstrSQL = agstrSQL & "                         case when TMP_d“ü“`•[HF.“`•[‹æ•ª = 1 then -1 else 1 end * "
         If agintKingakuKbn = 0 Then                         '–{•”‹àŠz
             agstrSQL = agstrSQL & "                         (“`•[‡Œv‹àŠz + “`•[ŠOÅÁ”ïÅ‹àŠz) "
         Else                                                '“X•Ü‹àŠz
             agstrSQL = agstrSQL & "                         (“X•Ü“`•[‡Œv‹àŠz + “X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz) "
         End If
         agstrSQL = agstrSQL & "                     ELSE "
-        agstrSQL = agstrSQL & "                         case when S_d“ü“`•[HF.“`•[‹æ•ª = 1 then -1 else 1 end * "
+        agstrSQL = agstrSQL & "                         case when TMP_d“ü“`•[HF.“`•[‹æ•ª = 1 then -1 else 1 end * "
         If agintKingakuKbn = 0 Then                         '–{•”‹àŠz
             agstrSQL = agstrSQL & "                         “`•[‡Œv‹àŠz "
         Else                                                '“X•Ü‹àŠz
             agstrSQL = agstrSQL & "                         “X•Ü“`•[‡Œv‹àŠz "
         End If
         agstrSQL = agstrSQL & "                 END) ÀÑ‹àŠz "
-        agstrSQL = agstrSQL & "             FROM S_d“ü“`•[HF WITH(NOLOCK) "
+        agstrSQL = agstrSQL & "             FROM W_S_d“ü“`•[HF_W–ñQÆ_‡Zƒf[ƒ^ WITH(NOLOCK) AS TMP_d“ü“`•[HF "
         agstrSQL = agstrSQL & "             INNER JOIN "
         agstrSQL = agstrSQL & "                 (SELECT * FROM M_‰È–Ú WITH(NOLOCK) "
         agstrSQL = agstrSQL & "                     WHERE   Šé‹ÆCD = " & agintKigyoCd
@@ -1663,18 +1669,20 @@ Dim xDateT
         agstrSQL = agstrSQL & "                         AND lŒ”ï‹æ•ª = 0 "
         agstrSQL = agstrSQL & "                         AND —\Z‹æ•ª = 1 "
         agstrSQL = agstrSQL & "                 ) M_‰È–Ú "
-        agstrSQL = agstrSQL & "             ON  S_d“ü“`•[HF.Šé‹ÆCD = M_‰È–Ú.Šé‹ÆCD "
-        agstrSQL = agstrSQL & "             AND S_d“ü“`•[HF.‰È–ÚCD = M_‰È–Ú.‰È–ÚCD "
+        agstrSQL = agstrSQL & "             ON  TMP_d“ü“`•[HF.Šé‹ÆCD = M_‰È–Ú.Šé‹ÆCD "
+        agstrSQL = agstrSQL & "             AND TMP_d“ü“`•[HF.‰È–ÚCD = M_‰È–Ú.‰È–ÚCD "
         agstrSQL = agstrSQL & "             LEFT JOIN"
         agstrSQL = agstrSQL & "                 (SELECT Šé‹ÆCD, •ªÍ‹àŠz"
         agstrSQL = agstrSQL & "                  FROM M_”„ãŠî–{ WITH(NOLOCK)"
         agstrSQL = agstrSQL & "                  WHERE Šé‹ÆCD = " & agintKigyoCd
         agstrSQL = agstrSQL & "                 ) M_”„ãŠî–{"
-        agstrSQL = agstrSQL & "             ON S_d“ü“`•[HF.Šé‹ÆCD = M_”„ãŠî–{.Šé‹ÆCD"
-        agstrSQL = agstrSQL & "             WHERE   S_d“ü“`•[HF.Šé‹ÆCD = " & agintKigyoCd
-        agstrSQL = agstrSQL & "             AND “X•ÜCD IN (" & agstrTenpoData & ") "
-        agstrSQL = agstrSQL & "                 AND (¸Zd“ü“ú >= '" & xDateF & "' and  ¸Zd“ü“ú <= '" & xDateT & "') "
-        agstrSQL = agstrSQL & "             GROUP BY S_d“ü“`•[HF.Šé‹ÆCD, S_d“ü“`•[HF.“X•ÜCD, S_d“ü“`•[HF.¸Zd“ü“ú "
+        agstrSQL = agstrSQL & "             ON    TMP_d“ü“`•[HF.Šé‹ÆCD = M_”„ãŠî–{.Šé‹ÆCD"
+		agstrSQL = agstrSQL & "             WHERE TMP_d“ü“`•[HF.ì¬“ú@= '" & apstrSysDate & "'"
+		agstrSQL = agstrSQL & "             AND   TMP_d“ü“`•[HF.AspitID = '" & CStr(Session("AspitId")) & "'"
+		agstrSQL = agstrSQL & "             AND   TMP_d“ü“`•[HF.Šé‹ÆCD = " & agintKigyoCd
+        agstrSQL = agstrSQL & "             AND   “X•ÜCD IN (" & agstrTenpoData & ") "
+        agstrSQL = agstrSQL & "             AND   (¸Zd“ü“ú >= '" & xDateF & "' and  ¸Zd“ü“ú <= '" & xDateT & "') "
+        agstrSQL = agstrSQL & "             GROUP BY TMP_d“ü“`•[HF.Šé‹ÆCD, TMP_d“ü“`•[HF.“X•ÜCD, TMP_d“ü“`•[HF.¸Zd“ü“ú "
 
         agstrSQL = agstrSQL & "          UNION ALL "
         agstrSQL = agstrSQL & "          SELECT F_Œo”ïÀÑF.Šé‹ÆCD, F_Œo”ïÀÑF.“X•ÜCD, SUM(F_Œo”ïÀÑF.ÀÑ‹àŠz) ÀÑ‹àŠz "
@@ -2363,10 +2371,16 @@ On Error Resume Next
 	agstrSQL = agstrSQL & "EXEC [dbo].[PS_d“ü“`•[_W–ñQÆ_‡Zƒf[ƒ^ì¬] "
 	agstrSQL = agstrSQL & " @CreateDateTime='" & apstrSysDate & "'"
 	agstrSQL = agstrSQL & ",@AspitId='" & CStr(Session("AspitId")) & "'"
-	agstrSQL = agstrSQL & ",@JyokenDateKbn=1"
-	agstrSQL = agstrSQL & ",@JyokenDate='2019/10/012019/10/30'" '’ŠoŠJn“úI—¹“ú
-	agstrSQL = agstrSQL & ",@JyokenGetsudo=''"
-	agstrSQL = agstrSQL & ",@TargetKbn=3"
+	If apintDateMode = P_CON_KIKAN_SINGLE_MONTH Then
+	    agstrSQL = agstrSQL & ",@JyokenDateKbn=2"
+	    agstrSQL = agstrSQL & ",@JyokenDate=''" '’ŠoŠJn“úI—¹“ú
+		agstrSQL = agstrSQL & ",@JyokenGetsudo='" & agstrNengetu & "'"
+	Else
+	    agstrSQL = agstrSQL & ",@JyokenDateKbn=1"
+	    agstrSQL = agstrSQL & ",@JyokenDate='" & agstrNengetu & agstrNengetuTo & "'" '’ŠoŠJn“úI—¹“ú
+		agstrSQL = agstrSQL & ",@JyokenGetsudo=''"
+		End If
+	agstrSQL = agstrSQL & ",@TargetKbn=1"
 	'ƒNƒGƒŠÀs
 	asOutputDebugModeSqlLogTxt("afExecutePreProcedure_ShiireShuuyaku(crw.asp)")
 	objConn.execute agstrSQL, xCnt
