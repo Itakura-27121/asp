@@ -1498,6 +1498,7 @@ Dim xDateT
         agstrSQL = agstrSQL & "            AND ¸Zd“ü“ú = '" & apstrDate & "' "
         agstrSQL = agstrSQL & "            AND Œo”ï‹æ•ª = 1"
         agstrSQL = agstrSQL & "            AND lŒ”ï‹æ•ª = 0"
+		agstrSQL = agstrSQL & "            AND —\Z‹æ•ª <> 1 "
         agstrSQL = agstrSQL & "          GROUP BY S_d“ü“`•[HF.Šé‹ÆCD, S_d“ü“`•[HF.“X•ÜCD, S_d“ü“`•[HF.¸Zd“ü“ú "
 
         agstrSQL = agstrSQL & "          UNION ALL "
@@ -1662,6 +1663,7 @@ Dim xDateT
         agstrSQL = agstrSQL & "             AND   (¸Zd“ü“ú >= '" & xDateF & "' and  ¸Zd“ü“ú <= '" & xDateT & "') "
         agstrSQL = agstrSQL & "             AND   Œo”ï‹æ•ª = 1"
         agstrSQL = agstrSQL & "             AND   lŒ”ï‹æ•ª = 0"
+		agstrSQL = agstrSQL & "             AND   —\Z‹æ•ª = 1 "
         agstrSQL = agstrSQL & "             GROUP BY S_d“ü“`•[HF.Šé‹ÆCD, S_d“ü“`•[HF.“X•ÜCD, S_d“ü“`•[HF.¸Zd“ü“ú "
 
         agstrSQL = agstrSQL & "          UNION ALL "
