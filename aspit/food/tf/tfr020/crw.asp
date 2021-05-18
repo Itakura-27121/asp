@@ -1510,6 +1510,8 @@ Dim xDateT
 	    agstrSQL = agstrSQL & "            AND S_d“ü“`•[HF.Šé‹ÆCD = " & agintKigyoCd
         agstrSQL = agstrSQL & "            AND “X•ÜCD IN (" & agstrTenpoData & ") "
         agstrSQL = agstrSQL & "            AND ¸Zd“ü“ú = '" & apstrDate & "' "
+        agstrSQL = agstrSQL & "            AND M_‰È–Ú.Œo”ï‹æ•ª = 1"
+        agstrSQL = agstrSQL & "            AND M_‰È–Ú.lŒ”ï‹æ•ª = 0"
         agstrSQL = agstrSQL & "          GROUP BY S_d“ü“`•[HF.Šé‹ÆCD, S_d“ü“`•[HF.“X•ÜCD, S_d“ü“`•[HF.¸Zd“ü“ú "
 
         agstrSQL = agstrSQL & "          UNION ALL "
@@ -1660,7 +1662,7 @@ Dim xDateT
             agstrSQL = agstrSQL & "                         “X•Ü“`•[‡Œv‹àŠz "
         End If
         agstrSQL = agstrSQL & "                 END) ÀÑ‹àŠz "
-        agstrSQL = agstrSQL & "             FROM S_d“ü“`•[HF WITH(NOLOCK) "
+        agstrSQL = agstrSQL & "             FROM@W_S_d“ü“`•[HF_W–ñQÆ_‡Zƒf[ƒ^ AS S_d“ü“`•[HF WITH(NOLOCK) "
         agstrSQL = agstrSQL & "             INNER JOIN "
         agstrSQL = agstrSQL & "                 (SELECT * FROM M_‰È–Ú WITH(NOLOCK) "
         agstrSQL = agstrSQL & "                     WHERE   Šé‹ÆCD = " & agintKigyoCd
@@ -1676,9 +1678,13 @@ Dim xDateT
         agstrSQL = agstrSQL & "                  WHERE Šé‹ÆCD = " & agintKigyoCd
         agstrSQL = agstrSQL & "                 ) M_”„ãŠî–{"
         agstrSQL = agstrSQL & "             ON S_d“ü“`•[HF.Šé‹ÆCD = M_”„ãŠî–{.Šé‹ÆCD"
-        agstrSQL = agstrSQL & "             WHERE   S_d“ü“`•[HF.Šé‹ÆCD = " & agintKigyoCd
-        agstrSQL = agstrSQL & "             AND “X•ÜCD IN (" & agstrTenpoData & ") "
-        agstrSQL = agstrSQL & "                 AND (¸Zd“ü“ú >= '" & xDateF & "' and  ¸Zd“ü“ú <= '" & xDateT & "') "
+		agstrSQL = agstrSQL & "             WHERE S_d“ü“`•[HF.ì¬“ú@= '" & apstrSysDate & "'"
+		agstrSQL = agstrSQL & "             AND   S_d“ü“`•[HF.AspitID = '" & CStr(Session("AspitId")) & "'"
+		agstrSQL = agstrSQL & "             AND   S_d“ü“`•[HF.Šé‹ÆCD = " & agintKigyoCd
+        agstrSQL = agstrSQL & "             AND   “X•ÜCD IN (" & agstrTenpoData & ") "
+        agstrSQL = agstrSQL & "             AND   (¸Zd“ü“ú >= '" & xDateF & "' and  ¸Zd“ü“ú <= '" & xDateT & "') "
+        agstrSQL = agstrSQL & "             AND   M_‰È–Ú.Œo”ï‹æ•ª = 1"
+        agstrSQL = agstrSQL & "             AND   M_‰È–Ú.lŒ”ï‹æ•ª = 0"
         agstrSQL = agstrSQL & "             GROUP BY S_d“ü“`•[HF.Šé‹ÆCD, S_d“ü“`•[HF.“X•ÜCD, S_d“ü“`•[HF.¸Zd“ü“ú "
 
         agstrSQL = agstrSQL & "          UNION ALL "
