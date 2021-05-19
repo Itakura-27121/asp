@@ -358,6 +358,7 @@ Dim kingakuKbn
 					<input type="hidden" id="idSelect_Tenpo_FlagNoSelect" name="Select_Tenpo_FlagNoSelect" value="1">
 					<input type="hidden" id="idSearch_Tenpo_LayerTop"  name="Search_Tenpo_LayerTop"  value="100">
 					<input type="hidden" id="idSearch_Tenpo_LayerLeft" name="Search_Tenpo_LayerLeft" value="100">
+					<input type="hidden" id="idSelect_Tenpo_NoSelectLabelType"  name="Select_Tenpo_NoSelectLabelType" value ="<% cwStr(G_CON_NOSELECT_LABEL_TYPE_EVERY_TENPO) %>">
 					<% if (apintFcKbn = 0) then '本部・店舗ﾛｸﾞｲﾝ時はﾛｸﾞｲﾝ企業CD %>	
 						<input type="hidden" name="selKigyoList" value="<% = aplngKigyoCd %>">
 					<% Else 'SVRログイン時は企業CDは0 %>	
@@ -378,6 +379,7 @@ Dim kingakuKbn
 				<td class='cell_field' height="30px">
 					<select id="idKigyoSelector" name="selKigyoList" class="sel_100per" style="display:none;"></select>
 					<input type="hidden" id="idSelect_Kigyo_InitValue" name="Select_Kigyo_InitValue" value="<%=aplngKigyoCd%>">
+					<input type="hidden" id="idSelect_Kigyo_NoSelectLabelType"  name="Select_Kigyo_NoSelectLabelType" value ="<% cwStr(G_CON_NOSELECT_LABEL_TYPE_EVERY_KIGYO) %>">
 				</td>	
 			<% end if %>
 		<% end if %>
@@ -416,6 +418,7 @@ Dim kingakuKbn
 				<input type="hidden" id="idSelect_Tenpo_FlagNoSelect" name="Select_Tenpo_FlagNoSelect" value="1">
 				<input type="hidden" id="idSearch_Tenpo_LayerTop"  name="Search_Tenpo_LayerTop"  value="100">
 				<input type="hidden" id="idSearch_Tenpo_LayerLeft" name="Search_Tenpo_LayerLeft" value="100">
+				<input type="hidden" id="idSelect_Tenpo_NoSelectLabelType"  name="Select_Tenpo_NoSelectLabelType" value ="<% cwStr(G_CON_NOSELECT_LABEL_TYPE_EVERY_TENPO) %>">
 			</td>
 		<% end if %>
     </tr>	
