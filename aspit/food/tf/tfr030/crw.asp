@@ -277,6 +277,15 @@ Sub asMain()
 		apstrSysDate = cfSetDatetime()
 	End If
 
+	'W_バッチ連携抽出条件_選択店舗に選択店舗データを追加
+	If Not afInsertSelectTenpo() then
+		Exit Sub
+	End If
+	
+	'仕入伝票データ集約プロシージャの事前実行
+	If Not(afExecutePreProcedure_ShiireShuuyaku()) Then
+		Exit Sub
+	End If
 
 	'----------------------------------------------
 	'　画面出力準備
@@ -2093,6 +2102,118 @@ Dim xResultCode
 	afCreateSQL = True
 
 End Function
+
+Function afInsertSelectTenpo()
+'************************************************************************
+'*  関数名　　: Function afInsertSelectTenpo()
+'*  版数　　　: 001
+'*  機能概要　: W_バッチ連携抽出条件_選択店舗に選択店舗データを追加
+'*  引数　　　: 無し
+'*  戻り値　　: True:成功 False:失敗
+'*  備考　　　:
+'*  更新履歴　: Rev 21.5.18 新規作成 by 倉元
+'************************************************************************
+	Dim xCnt
+	
+	afInsertSelectTenpo = False
+
+'エラー時も次のステップへ進む
+On Error Resume Next
+	
+    '事前削除
+    agstrSQL =""
+    agstrSQL = agstrSQL & "DELETE "
+    agstrSQL = agstrSQL & "FROM W_バッチ連携抽出条件_選択店舗 "
+	agstrSQL = agstrSQL & " WHERE 作成日時 = '" & apstrSysDate & "'"
+	agstrSQL = agstrSQL & "   AND AspitID  = '" & CStr(Session("AspitId")) & "'"
+
+    objConn.Execute agstrSQL, xCnt
+
+    If err <> 0 Then
+	    'エラー時、ログ出力
+	    Call csOutputLogTxt(err.number, "afInsertSelectTenpo(crw.asp):" & err.Description & "【SQL】" & agstrSQL, "Error",Session("AspitId"))
+	    Call asErrorHTML(SQL_NG)
+	    Exit Function
+    End If
+
+    '登録実行
+	agstrSQL =""
+	agstrSQL = agstrSQL & "INSERT INTO W_バッチ連携抽出条件_選択店舗 "
+	agstrSQL = agstrSQL & "     ( 作成日時"
+	agstrSQL = agstrSQL & "     , AspitID"
+	agstrSQL = agstrSQL & "     , 企業CD"
+	agstrSQL = agstrSQL & "     , 店舗CD"
+	agstrSQL = agstrSQL & "     ) "
+	If CStr(SESSION("wk_ComType")) = CON_TENPO Then
+		agstrSQL = agstrSQL & " VALUES ("
+		agstrSQL = agstrSQL & "  '" & apstrSysDate & "'"
+		agstrSQL = agstrSQL & ", '" & CStr(Session("AspitId")) & "'"
+		agstrSQL = agstrSQL & ", " & SESSION("wk_ComCD")
+		agstrSQL = agstrSQL & ", " & SESSION("wk_BrcCD")
+		agstrSQL = agstrSQL & " )"
+	Else
+		agstrSQL = agstrSQL & "SELECT '" & apstrSysDate & "'"
+		agstrSQL = agstrSQL & "     , '" & CStr(Session("AspitId")) & "'"
+		agstrSQL = agstrSQL & "     , 企業CD"
+		agstrSQL = agstrSQL & "     , 店舗CD"
+		agstrSQL = agstrSQL & "  FROM (" & cfGetSelectedTenpoSubQuery(apintFcKbn, apstrLogonKigyoCd, apstrLogonUserId, 0, apstrTaisyoDate, apstrSelKigyo, 0)
+		agstrSQL = agstrSQL & "       ) TMP_店舗"
+	End If
+
+	objConn.Execute agstrSQL, xCnt
+
+	If err <> 0 Then
+		'エラー時、ログ出力
+		Call csOutputLogTxt(err.number, "afInsertSelectTenpo(crw.asp):" & err.Description & "【SQL】" & agstrSQL, "Error",Session("AspitId"))
+		Call asErrorHTML(SQL_NG)
+		Exit Function
+	End If
+	If xCnt = 0 Then
+		Call asErrorHTML(SQL_DATA_NONE)
+		Exit Function
+	End If
+
+	afInsertSelectTenpo = True
+End Function
+
+Function afExecutePreProcedure_ShiireShuuyaku()
+'************************************************************************
+'* 関数名     : Function afExecutePreProcedure_ShiireShuuyaku
+'* 機能概要   : 事前プロシージャ実行（仕入伝票集約）
+'* 引数       : 無し
+'* 戻り値     : True:正常時、False:異常時
+'* 備考       : 
+'* 更新履歴   : Rev 21.5.18 新規作成 by 倉元
+'************************************************************************
+	Dim xCnt
+	
+	afExecutePreProcedure_ShiireShuuyaku = False
+	
+On Error Resume Next
+
+	'プロシージャを実行
+	agstrSQL = ""
+	agstrSQL = agstrSQL & "EXEC [dbo].[PS_仕入伝票_集約参照_合算データ作成] "
+	agstrSQL = agstrSQL & " @CreateDateTime='" & apstrSysDate & "'"
+	agstrSQL = agstrSQL & ",@AspitId='" & CStr(Session("AspitId")) & "'"
+	agstrSQL = agstrSQL & ",@JyokenDateKbn=1"
+	agstrSQL = agstrSQL & ",@JyokenDate='" & apstrTaisyoDate & apstrTaisyoDate & "'"
+	agstrSQL = agstrSQL & ",@JyokenGetsudo=''"
+	agstrSQL = agstrSQL & ",@TargetKbn=1"
+	'クエリ実行
+	objConn.execute agstrSQL, xCnt
+	'DBエラー発生時処理
+	If err<>0 Then
+		apstrMessage = MSG_ERR001
+		apstrDetail = "afExecutePreProcedure_ShiireShuuyaku(crw.asp):" & err.Description & "【SQL】" & agstrSQL
+		Call csOutputLogTxt(err.number, apstrDetail, "Error", P_CON_LOG_NAME)
+		Exit Function
+	End If
+	
+	afExecutePreProcedure_ShiireShuuyaku = True
+	
+End Function
+
 %>
 
 <%
