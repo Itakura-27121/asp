@@ -1699,24 +1699,18 @@ Dim xResultCode
 			xSql = xSql & "                                        S_仕入伝票HF.店舗伝票合計金額 "
 		End If
 		xSql = xSql & "                       END) AS 実績金額 "
-		xSql = xSql & "            FROM S_仕入伝票HF WITH(NOLOCK) "
-
-		xSql = xSql & "           INNER JOIN ( "
-		xSql = xSql & "                        SELECT * "
-		xSql = xSql & "                          FROM M_科目 WITH(NOLOCK)"
-		xSql = xSql & "                         WHERE M_科目.企業CD =  " & xKigyoCd 
-		xSql = xSql & "                           AND 経費区分      = 1 "
-		xSql = xSql & "                           AND 人件費区分    = 0 "
-		xSql = xSql & "                           AND 予算区分      = 1 "
-		xSql = xSql & "                      ) AS M_科目 ON  "
-		xSql = xSql & "                  S_仕入伝票HF.企業CD = M_科目.企業CD  "
-		xSql = xSql & "              AND S_仕入伝票HF.科目CD = M_科目.科目CD  "
+		xSql = xSql & "            FROM W_S_仕入伝票HF_集約参照_合算データ AS S_仕入伝票HF "
 
 		xSql = xSql & "             LEFT JOIN M_売上基本 WITH(NOLOCK) ON "
 		xSql = xSql & "                  S_仕入伝票HF.企業CD = M_売上基本.企業CD  "
 
-		xSql = xSql & "           WHERE S_仕入伝票HF.企業CD     =  " & xKigyoCd
+		xSql = xSql & "           WHERE S_仕入伝票HF.作成日時　= '" & apstrSysDate & "'"
+		xSql = xSql & "             AND S_仕入伝票HF.AspitID = '" & CStr(Session("AspitId")) & "'"
+		xSql = xSql & "             AND S_仕入伝票HF.企業CD     =  " & xKigyoCd
 		xSql = xSql & " 	        AND S_仕入伝票HF.精算仕入日 BETWEEN '" & apstrTaisyoDateFrom & "' AND '" & apstrTaisyoDateTo & "' "
+		xSql = xSql & "           　AND S_仕入伝票HF.経費区分 = 1 "
+		xSql = xSql & "           　AND S_仕入伝票HF.人件費区分 = 0 "
+		xSql = xSql & "           　AND S_仕入伝票HF.予算区分 = 1 "
 		xSql = xSql & "        GROUP BY S_仕入伝票HF.企業CD "
 		xSql = xSql & "                ,S_仕入伝票HF.店舗CD "
 
@@ -1830,24 +1824,18 @@ Dim xResultCode
 			xSql = xSql & "                                        S_仕入伝票HF.店舗伝票合計金額 "
 		End If
 		xSql = xSql & "                       END) AS 実績金額 "
-		xSql = xSql & "            FROM S_仕入伝票HF WITH(NOLOCK) "
-
-		xSql = xSql & "           INNER JOIN ( "
-		xSql = xSql & "                        SELECT * "
-		xSql = xSql & "                          FROM M_科目 "
-		xSql = xSql & "                         WHERE M_科目.企業CD =  " & xKigyoCd 
-		xSql = xSql & "                           AND 経費区分      = 1 "
-		xSql = xSql & "                           AND 人件費区分    = 0 "
-		xSql = xSql & "                           AND 予算区分      = 1 "
-		xSql = xSql & "                      ) AS M_科目 ON  "
-		xSql = xSql & "                  S_仕入伝票HF.企業CD = M_科目.企業CD  "
-		xSql = xSql & "              AND S_仕入伝票HF.科目CD = M_科目.科目CD  "
+		xSql = xSql & "            FROM W_S_仕入伝票HF_集約参照_合算データ AS S_仕入伝票HF "
 
 		xSql = xSql & "             LEFT JOIN M_売上基本 ON "
 		xSql = xSql & "                  S_仕入伝票HF.企業CD = M_売上基本.企業CD  "
 
-		xSql = xSql & "           WHERE S_仕入伝票HF.企業CD     =  " & xKigyoCd
+		xSql = xSql & "           WHERE S_仕入伝票HF.作成日時　= '" & apstrSysDate & "'"
+		xSql = xSql & "             AND S_仕入伝票HF.AspitID = '" & CStr(Session("AspitId")) & "'"
+		xSql = xSql & "             AND S_仕入伝票HF.企業CD     =  " & xKigyoCd
 		xSql = xSql & " 	        AND S_仕入伝票HF.精算仕入日 BETWEEN '" & apstrTaisyoDateFrom & "' AND '" & apstrTaisyoDateTo & "' "
+		xSql = xSql & "           　AND S_仕入伝票HF.経費区分 = 1 "
+		xSql = xSql & "           　AND S_仕入伝票HF.人件費区分 = 0 "
+		xSql = xSql & "           　AND S_仕入伝票HF.予算区分 = 1 "
 		xSql = xSql & "        GROUP BY S_仕入伝票HF.企業CD "
 		xSql = xSql & "                ,S_仕入伝票HF.店舗CD "
 
