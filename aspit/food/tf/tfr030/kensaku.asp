@@ -369,6 +369,7 @@ Dim xKigyoCode
 		<td class="cell_header"><% = xKigyoTitle %></td>
 		<td class="cell_field">
 			<select id="idKigyoSelector" name="selKigyoList" class="sel_100per"></select>
+			<input type="hidden" id="idSelect_Kigyo_NoSelectLabelType"  name="Select_Kigyo_NoSelectLabelType" value ="<% cwStr(G_CON_NOSELECT_LABEL_TYPE_EVERY_KIGYO) %>">
 		</td>	
 	</tr>
 	<% ElseIf (apintFcKbn = 0) then %>
