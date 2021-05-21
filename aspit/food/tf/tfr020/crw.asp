@@ -289,16 +289,6 @@ Sub asMain()
 	End If
 	
 	apHeaderDispFlg = False							'明細ヘッダ非表示
-	
-	'W_バッチ連携抽出条件_選択店舗に選択店舗データを追加
-	If Not afInsertSelectTenpo() then
-		Exit Sub
-	End If
-	
-	'仕入伝票データ集約プロシージャの事前実行
-	If Not(afExecutePreProcedure_ShiireShuuyaku()) Then
-		Exit Sub
-	End If
 
 	'----------------------------------------------
 	'画面出力準備
@@ -311,6 +301,16 @@ Sub asMain()
 	'操作監視履歴(検索開始)
 	If PG_KANSHI="ON" Then
 		Call cfSrchWriteLog(False,apstrSysDate)
+	End If
+
+	'W_バッチ連携抽出条件_選択店舗に選択店舗データを追加
+	If Not afInsertSelectTenpo() then
+		Exit Sub
+	End If
+	
+	'仕入伝票データ集約プロシージャの事前実行
+	If Not(afExecutePreProcedure_ShiireShuuyaku()) Then
+		Exit Sub
 	End If
 
 	'----------------------------------------------
@@ -2369,7 +2369,8 @@ On Error Resume Next
 	If err<>0 Then
 		apstrMessage = MSG_ERR001
 		apstrDetail = "afExecutePreProcedure_ShiireShuuyaku(crw.asp):" & err.Description & "【SQL】" & agstrSQL
-		Call csOutputLogTxt(err.number, apstrDetail, "Error", P_CON_LOG_NAME)
+		Call csOutputLogTxt(err.number, apstrDetail, "Error", SESSION("PROCID"))
+		Call asErrorHTML(SQL_NG)
 		Exit Function
 	End If
 	
