@@ -2368,8 +2368,6 @@ On Error Resume Next
 		Call csGetGetudoDate(xGatsudo ,apstrKessanD ,apintGetudoFlg ,xGatsudoFrom ,xGatsudoTo)
 		
 		'仕入伝票データ集約プロシージャの事前実行
-		Call csOutputLogTxt(err.number, xGatsudoFrom, "Error", SESSION("PROCID"))
-		Call csOutputLogTxt(err.number, xGatsudoTo, "Error", SESSION("PROCID"))
 		If Not(afExecutePreProcedure_ShiireShuuyaku(xGatsudo)) Then
 			Exit function
 		End If
