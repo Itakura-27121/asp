@@ -311,7 +311,13 @@ Dim xBeforeDateF
 	If Not afInsertSelectTenpo() then
 		Exit Sub
 	End If
-	
+
+	'仕入伝票データ集約プロシージャの事前実行
+	If apintMonth <> 0 Then
+	    If Not(afExecutePreProcedure_ShiireShuuyaku()) Then
+		    Exit Sub
+	    End If
+	End If
 	
 	'----------------------------------------------
 	'　企業毎ループでワーク登録処理実行
@@ -335,7 +341,7 @@ Dim xBeforeDateF
 		'前年対象期間
 		Call asGetHiduke_LastYear()
 		
-		'ﾜｰｸ作成
+		'ﾜｰｸ作成		
 		apblnKigyoDataExistFlg = False
 		Select Case apintPrintType
 		Case 0
@@ -2360,6 +2366,14 @@ On Error Resume Next
 		'月度・月度開始日・月度終了日を取得
 		Call csGetGetudo(xGatsudoArray(0,xIdx), apstrKessanD, apintGetudoFlg, xGatsudo)
 		Call csGetGetudoDate(xGatsudo ,apstrKessanD ,apintGetudoFlg ,xGatsudoFrom ,xGatsudoTo)
+		
+		'仕入伝票データ集約プロシージャの事前実行
+		Call csOutputLogTxt(err.number, xGatsudoFrom, "Error", SESSION("PROCID"))
+		Call csOutputLogTxt(err.number, xGatsudoTo, "Error", SESSION("PROCID"))
+		If Not(afExecutePreProcedure_ShiireShuuyaku(xGatsudo)) Then
+			Exit function
+		End If
+
 		If apblnDebugMode Then
 			Call csOutputLogTxt(err.number, "afInsertGetsuji(crw.asp):" & err.Description _
 				& "【xGatsudo】" & xGatsudo & "【xGatsudoFrom】" & xGatsudoFrom & "【xGatsudoTo】" & xGatsudoTo, "Debug",SESSION("PROCID"))
@@ -4045,7 +4059,7 @@ Function afInsertSelectTenpo()
 '*  引数　　　: 無し
 '*  戻り値　　: True:成功 False:失敗
 '*  備考　　　:
-'*  更新履歴　: Rev 21.5.11 新規作成 by 倉元
+'*  更新履歴　: Rev 21.5.24 新規作成 by 倉元
 '************************************************************************
 	Dim xCnt
 	Dim xSql
@@ -4109,6 +4123,56 @@ On Error Resume Next
 	End If
 
 	afInsertSelectTenpo = True
+End Function
+
+Function afExecutePreProcedure_ShiireShuuyaku(xGatsudo)
+'************************************************************************
+'* 関数名     : Function afExecutePreProcedure_ShiireShuuyaku
+'* 機能概要   : 事前プロシージャ実行（仕入伝票集約）
+'* 引数       : 無し
+'* 戻り値     : True:正常時、False:異常時
+'* 備考       : 
+'* 更新履歴   : Rev 21.5.24 新規作成 by 倉元
+'************************************************************************
+	Dim xCnt
+	Dim xSql
+
+	afExecutePreProcedure_ShiireShuuyaku = False
+	
+'On Error Resume Next
+
+'プロシージャを実行
+	xSql = ""
+	xSql = xSql & "EXEC [dbo].[PS_仕入伝票_集約参照_合算データ作成] "
+	xSql = xSql & " @CreateDateTime='" & apstrCreateDate & "'"
+	xSql = xSql & ",@AspitId='" & CStr(Session("AspitId")) & "'"
+	If apintKikanShiteiKbn = P_CON_KIKANSHITEI_GATSUDO Then
+	    xSql = xSql & ",@JyokenDateKbn=3"
+	    xSql = xSql & ",@JyokenDate=''"
+		If apintMonth <> 0 Then
+		    xSql = xSql & ",@JyokenGetsudo='" & apintYear & "/" & apintMonth & "'"
+		Else
+		    xSql = xSql & ",@JyokenGetsudo='" & xGatsudo & "'"
+        End If
+	Else
+	    xSql = xSql & ",@JyokenDateKbn=1"
+	    xSql = xSql & ",@JyokenDate='" & apstrDateF & apstrDateT & "'"
+		xSql = xSql & ",@JyokenGetsudo=''"
+	End If
+	xSql = xSql & ",@TargetKbn=1"
+	'クエリ実行
+	Call csOutputLogTxt(err.number, "afInsertSelectTenpo(crw.asp):" & err.Description & "【SQL】" & xSql, "Error",Session("PROCID"))
+	objConn.execute xSql, xCnt
+	'DBエラー発生時処理
+	If err<>0 Then
+		apstrMessage = MSG_ERR001
+		apstrDetail = "afExecutePreProcedure_ShiireShuuyaku(crw.asp):" & err.Description & "【SQL】" & xSql
+		Call csOutputLogTxt(err.number, apstrDetail, "Error", P_CON_LOG_NAME)
+		Exit Function
+	End If
+	
+	afExecutePreProcedure_ShiireShuuyaku = True
+	
 End Function
 
 Function afGetMeisaiTenpoList()
