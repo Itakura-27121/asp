@@ -4064,7 +4064,6 @@ On Error Resume Next
     objConn.Execute agstrSQL, xCnt
 
     If err <> 0 Then
-	Call csOutputLogTxt(err.number, "kuramoto1", "Error",Session("PROCID"))
 	'エラー時、ログ出力
 	    Call csOutputLogTxt(err.number, "afInsertSelectTenpo(crw.asp):" & err.Description & "【SQL】" & agstrSQL, "Error",Session("PROCID"))
 	    Call asErrorHTML(SQL_NG)
@@ -4098,7 +4097,6 @@ On Error Resume Next
 	objConn.Execute agstrSQL, xCnt
 
 	If err <> 0 Then
-	Call csOutputLogTxt(err.number, "kuramoto2", "Error",Session("PROCID"))
 		'エラー時、ログ出力
 		Call csOutputLogTxt(err.number, "afInsertSelectTenpo(crw.asp):" & err.Description & "【SQL】" & agstrSQL, "Error",Session("PROCID"))
 		Call asErrorHTML(SQL_NG)
