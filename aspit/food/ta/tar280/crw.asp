@@ -314,7 +314,7 @@ Dim xBeforeDateF
 
 	'仕入伝票データ集約プロシージャの事前実行
 	If apintMonth <> 0 Then
-	    If Not(afExecutePreProcedure_ShiireShuuyaku()) Then
+	    If Not(afExecutePreProcedure_ShiireShuuyaku(0)) Then
 		    Exit Sub
 	    End If
 	End If
