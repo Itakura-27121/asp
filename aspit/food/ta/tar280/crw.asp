@@ -241,11 +241,6 @@ Dim xBeforeDateF
 	'----------------------------------------------
 	Call cfConnectDatabase
 	
-	'W_バッチ連携抽出条件_選択店舗に選択店舗データを追加
-	If Not afInsertSelectTenpo() then
-		Exit Sub
-	End If
-	
 	'----------------------------------------------
 	'　明細からの遷移
 	'----------------------------------------------
@@ -309,6 +304,11 @@ Dim xBeforeDateF
 	'----------------------------------------------
 	If Not afSetOutputKigyoTenpo() Then
 		Call asMakeErrorHtml()
+		Exit Sub
+	End If
+	
+	'W_バッチ連携抽出条件_選択店舗に選択店舗データを追加
+	If Not afInsertSelectTenpo() then
 		Exit Sub
 	End If
 	
@@ -4053,7 +4053,7 @@ Function afInsertSelectTenpo()
 	afInsertSelectTenpo = False
 
 'エラー時も次のステップへ進む
-'On Error Resume Next
+On Error Resume Next
 	
 '事前削除
     xSql =""
@@ -4063,12 +4063,11 @@ Function afInsertSelectTenpo()
 	xSql = xSql & "   AND AspitID  = '" & CStr(Session("AspitId")) & "'"
 
     objConn.Execute xSql
-	Call csOutputLogTxt(err.number, err, "Error",Session("PROCID"))
 
     If err <> 0 Then
 	'エラー時、ログ出力
 	    Call csOutputLogTxt(err.number, "afInsertSelectTenpo(crw.asp):" & err.Description & "【SQL】" & xSql, "Error",Session("PROCID"))
-	    Call asErrorHTML(SQL_NG)
+	    Call asMakeErrorHtml()
 	    Exit Function
     End If
 	
@@ -4096,19 +4095,18 @@ Function afInsertSelectTenpo()
 		xSql = xSql & "       ) TMP_店舗"
 	End If
 
-	Call csOutputLogTxt(err.number, xSql, "Error",Session("PROCID"))
-	objConn.Execute xSql
+	objConn.Execute xSql, xCnt
 
 	If err <> 0 Then
 	'エラー時、ログ出力
 		Call csOutputLogTxt(err.number, "afInsertSelectTenpo(crw.asp):" & err.Description & "【SQL】" & xSql, "Error",Session("PROCID"))
-		'Call asErrorHTML(SQL_NG)
+		Call asMakeErrorHtml()
 		Exit Function
 	End If
-	'If xCnt = 0 Then
-		'Call asErrorHTML(SQL_DATA_NONE)
-		'Exit Function
-	'End If
+	If xCnt = 0 Then
+		Call asMakeErrorHtml()
+		Exit Function
+	End If
 
 	afInsertSelectTenpo = True
 End Function
