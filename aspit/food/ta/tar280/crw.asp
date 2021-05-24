@@ -4048,64 +4048,67 @@ Function afInsertSelectTenpo()
 '*  更新履歴　: Rev 21.5.11 新規作成 by 倉元
 '************************************************************************
 	Dim xCnt
-	
+	Dim xSql
+
 	afInsertSelectTenpo = False
 
 'エラー時も次のステップへ進む
-On Error Resume Next
+'On Error Resume Next
 	
-    '事前削除
-    agstrSQL =""
-    agstrSQL = agstrSQL & "DELETE "
-    agstrSQL = agstrSQL & "FROM W_バッチ連携抽出条件_選択店舗 "
-	agstrSQL = agstrSQL & " WHERE 作成日時 = '" & apstrSysDate & "'"
-	agstrSQL = agstrSQL & "   AND AspitID  = '" & CStr(Session("PROCID")) & "'"
+'事前削除
+    xSql =""
+    xSql = xSql & "DELETE "
+    xSql = xSql & "FROM W_バッチ連携抽出条件_選択店舗 "
+	xSql = xSql & " WHERE 作成日時 = '" & apstrCreateDate & "'"
+	xSql = xSql & "   AND AspitID  = '" & CStr(Session("AspitId")) & "'"
 
-    objConn.Execute agstrSQL, xCnt
+    objConn.Execute xSql
+	Call csOutputLogTxt(err.number, err, "Error",Session("PROCID"))
 
     If err <> 0 Then
 	'エラー時、ログ出力
-	    Call csOutputLogTxt(err.number, "afInsertSelectTenpo(crw.asp):" & err.Description & "【SQL】" & agstrSQL, "Error",Session("PROCID"))
+	    Call csOutputLogTxt(err.number, "afInsertSelectTenpo(crw.asp):" & err.Description & "【SQL】" & xSql, "Error",Session("PROCID"))
 	    Call asErrorHTML(SQL_NG)
 	    Exit Function
     End If
-
+	
     '登録実行
-	agstrSQL =""
-	agstrSQL = agstrSQL & "INSERT INTO W_バッチ連携抽出条件_選択店舗 "
-	agstrSQL = agstrSQL & "     ( 作成日時"
-	agstrSQL = agstrSQL & "     , AspitID"
-	agstrSQL = agstrSQL & "     , 企業CD"
-	agstrSQL = agstrSQL & "     , 店舗CD"
-	agstrSQL = agstrSQL & "     ) "
+	xSql =""
+	xSql = xSql & "INSERT INTO W_バッチ連携抽出条件_選択店舗 "
+	xSql = xSql & "     ( 作成日時"
+	xSql = xSql & "     , AspitID"
+	xSql = xSql & "     , 企業CD"
+	xSql = xSql & "     , 店舗CD"
+	xSql = xSql & "     ) "
 	If CStr(SESSION("wk_ComType")) = CON_TENPO Then
-		agstrSQL = agstrSQL & " VALUES ("
-		agstrSQL = agstrSQL & "  '" & apstrSysDate & "'"
-		agstrSQL = agstrSQL & ", '" & CStr(Session("PROCID")) & "'"
-		agstrSQL = agstrSQL & ", " & SESSION("wk_ComCD")
-		agstrSQL = agstrSQL & ", " & SESSION("wk_BrcCD")
-		agstrSQL = agstrSQL & " )"
+		xSql = xSql & " VALUES ("
+		xSql = xSql & "  '" & apstrCreateDate & "'"
+		xSql = xSql & ", '" & CStr(Session("AspitId")) & "'"
+		xSql = xSql & ", " & SESSION("wk_ComCD")
+		xSql = xSql & ", " & SESSION("wk_BrcCD")
+		xSql = xSql & " )"
 	Else
-		agstrSQL = agstrSQL & "SELECT '" & apstrSysDate & "'"
-		agstrSQL = agstrSQL & "     , '" & CStr(Session("PROCID")) & "'"
-		agstrSQL = agstrSQL & "     , 企業CD"
-		agstrSQL = agstrSQL & "     , 店舗CD"
-		agstrSQL = agstrSQL & "  FROM (" & cfGetSelectedTenpoSubQuery(apintFcKbn, aplngLogonKigyoCd, apstrSvrUserId, 0, "", apstrReqSelKigyoCd, apstrReqSelTenpoCd)
-		agstrSQL = agstrSQL & "       ) TMP_店舗"
+		xSql = xSql & "SELECT '" & apstrCreateDate & "'"
+		xSql = xSql & "     , '" & CStr(Session("AspitId")) & "'"
+		xSql = xSql & "     , 企業CD"
+		xSql = xSql & "     , 店舗CD"
+		xSql = xSql & "  FROM (" & cfGetSelectedTenpoSubQuery(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, "", "0", apstrSelTenpoIdx)
+		xSql = xSql & "       ) TMP_店舗"
 	End If
 
-	objConn.Execute agstrSQL, xCnt
+	Call csOutputLogTxt(err.number, xSql, "Error",Session("PROCID"))
+	objConn.Execute xSql
 
 	If err <> 0 Then
-		'エラー時、ログ出力
-		Call csOutputLogTxt(err.number, "afInsertSelectTenpo(crw.asp):" & err.Description & "【SQL】" & agstrSQL, "Error",Session("PROCID"))
-		Call asErrorHTML(SQL_NG)
+	'エラー時、ログ出力
+		Call csOutputLogTxt(err.number, "afInsertSelectTenpo(crw.asp):" & err.Description & "【SQL】" & xSql, "Error",Session("PROCID"))
+		'Call asErrorHTML(SQL_NG)
 		Exit Function
 	End If
-	If xCnt = 0 Then
-		Call asErrorHTML(SQL_DATA_NONE)
-		Exit Function
-	End If
+	'If xCnt = 0 Then
+		'Call asErrorHTML(SQL_DATA_NONE)
+		'Exit Function
+	'End If
 
 	afInsertSelectTenpo = True
 End Function
