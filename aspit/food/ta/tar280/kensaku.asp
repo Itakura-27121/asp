@@ -487,6 +487,7 @@ Dim xTenpoListSize
 			<select id="idKigyoSelector" name="selKigyo" class="sel_100per" style="display:none;"></select>
 			<input type="hidden" id="idSelect_Kigyo_InitValue"    name="Select_Kigyo_InitValue"    value="<%= apintCookieSelKigyo %>">
 			<input type="hidden" id="idSelect_Kigyo_FlagNoSelect" name="Select_Kigyo_FlagNoSelect" value="1">
+			<input type="hidden" id="idSelect_Kigyo_NoSelectLabelType"  name="Select_Kigyo_NoSelectLabelType" value ="<% cwStr(G_CON_NOSELECT_LABEL_TYPE_EVERY_KIGYO) %>">
 		</td>
 	<%
 	End If
@@ -508,6 +509,7 @@ Dim xTenpoListSize
 			<select id="idTenpoSelector" name="selTenpo" class="sel_100per" size="<%= xTenpoListSize %>" multiple style="display:none;"></select>
 			<input type="hidden" id="idSelect_Tenpo_InitValue"    name="Select_Tenpo_InitValue"    value="<%= apintCookieSelTenpo %>">
 			<input type="hidden" id="idSelect_Tenpo_FlagNoSelect" name="Select_Tenpo_FlagNoSelect" value="1">
+			<input type="hidden" id="idSelect_Tenpo_NoSelectLabelType"  name="Select_Tenpo_NoSelectLabelType" value ="<% cwStr(G_CON_NOSELECT_LABEL_TYPE_EVERY_TENPO) %>">
 		</td>
 	<%
 	ElseIf Cstr(xKigyoTitle) = "" Then
@@ -543,6 +545,7 @@ Dim xTenpoListSize
 			<select id="idTenpoSelector" name="selTenpo" class="sel_100per" size="<%= xTenpoListSize %>" multiple style="display:none;"></select>
 			<input type="hidden" id="idSelect_Tenpo_InitValue"    name="Select_Tenpo_InitValue"    value="<%= apintCookieSelTenpo %>">
 			<input type="hidden" id="idSelect_Tenpo_FlagNoSelect" name="Select_Tenpo_FlagNoSelect" value="1">
+			<input type="hidden" id="idSelect_Tenpo_NoSelectLabelType"  name="Select_Tenpo_NoSelectLabelType" value ="<% cwStr(G_CON_NOSELECT_LABEL_TYPE_EVERY_TENPO) %>">
 		</td>
 	<%
 	End If

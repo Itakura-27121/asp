@@ -241,6 +241,10 @@ Dim xBeforeDateF
 	'----------------------------------------------
 	Call cfConnectDatabase
 	
+	'W_バッチ連携抽出条件_選択店舗に選択店舗データを追加
+	If Not afInsertSelectTenpo() then
+		Exit Sub
+	End If
 	
 	'----------------------------------------------
 	'　明細からの遷移
@@ -4033,6 +4037,80 @@ On Error Resume Next
 	
 End Function
 
+Function afInsertSelectTenpo()
+'************************************************************************
+'*  関数名　　: Function afInsertSelectTenpo()
+'*  版数　　　: 001
+'*  機能概要　: W_バッチ連携抽出条件_選択店舗に選択店舗データを追加
+'*  引数　　　: 無し
+'*  戻り値　　: True:成功 False:失敗
+'*  備考　　　:
+'*  更新履歴　: Rev 21.5.11 新規作成 by 倉元
+'************************************************************************
+	Dim xCnt
+	
+	afInsertSelectTenpo = False
+
+'エラー時も次のステップへ進む
+On Error Resume Next
+	
+    '事前削除
+    agstrSQL =""
+    agstrSQL = agstrSQL & "DELETE "
+    agstrSQL = agstrSQL & "FROM W_バッチ連携抽出条件_選択店舗 "
+	agstrSQL = agstrSQL & " WHERE 作成日時 = '" & apstrSysDate & "'"
+	agstrSQL = agstrSQL & "   AND AspitID  = '" & CStr(Session("PROCID")) & "'"
+
+    objConn.Execute agstrSQL, xCnt
+
+    If err <> 0 Then
+	Call csOutputLogTxt(err.number, "kuramoto1", "Error",Session("PROCID"))
+	'エラー時、ログ出力
+	    Call csOutputLogTxt(err.number, "afInsertSelectTenpo(crw.asp):" & err.Description & "【SQL】" & agstrSQL, "Error",Session("PROCID"))
+	    Call asErrorHTML(SQL_NG)
+	    Exit Function
+    End If
+
+    '登録実行
+	agstrSQL =""
+	agstrSQL = agstrSQL & "INSERT INTO W_バッチ連携抽出条件_選択店舗 "
+	agstrSQL = agstrSQL & "     ( 作成日時"
+	agstrSQL = agstrSQL & "     , AspitID"
+	agstrSQL = agstrSQL & "     , 企業CD"
+	agstrSQL = agstrSQL & "     , 店舗CD"
+	agstrSQL = agstrSQL & "     ) "
+	If CStr(SESSION("wk_ComType")) = CON_TENPO Then
+		agstrSQL = agstrSQL & " VALUES ("
+		agstrSQL = agstrSQL & "  '" & apstrSysDate & "'"
+		agstrSQL = agstrSQL & ", '" & CStr(Session("PROCID")) & "'"
+		agstrSQL = agstrSQL & ", " & SESSION("wk_ComCD")
+		agstrSQL = agstrSQL & ", " & SESSION("wk_BrcCD")
+		agstrSQL = agstrSQL & " )"
+	Else
+		agstrSQL = agstrSQL & "SELECT '" & apstrSysDate & "'"
+		agstrSQL = agstrSQL & "     , '" & CStr(Session("PROCID")) & "'"
+		agstrSQL = agstrSQL & "     , 企業CD"
+		agstrSQL = agstrSQL & "     , 店舗CD"
+		agstrSQL = agstrSQL & "  FROM (" & cfGetSelectedTenpoSubQuery(apintFcKbn, aplngLogonKigyoCd, apstrSvrUserId, 0, "", apstrReqSelKigyoCd, apstrReqSelTenpoCd)
+		agstrSQL = agstrSQL & "       ) TMP_店舗"
+	End If
+
+	objConn.Execute agstrSQL, xCnt
+
+	If err <> 0 Then
+	Call csOutputLogTxt(err.number, "kuramoto2", "Error",Session("PROCID"))
+		'エラー時、ログ出力
+		Call csOutputLogTxt(err.number, "afInsertSelectTenpo(crw.asp):" & err.Description & "【SQL】" & agstrSQL, "Error",Session("PROCID"))
+		Call asErrorHTML(SQL_NG)
+		Exit Function
+	End If
+	If xCnt = 0 Then
+		Call asErrorHTML(SQL_DATA_NONE)
+		Exit Function
+	End If
+
+	afInsertSelectTenpo = True
+End Function
 
 Function afGetMeisaiTenpoList()
 '************************************************************************
