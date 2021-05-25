@@ -777,17 +777,12 @@ Dim xResultCode
 		xSql = xSql & "          S_仕入伝票HF.店舗伝票外税消費税金額 "
 	End If
 	xSql = xSql & "             ) AS 伝票外税消費税金額累計 "
-	xSql = xSql & "     FROM S_仕入伝票HF WITH(NOLOCK) "
-	xSql = xSql & "    INNER JOIN ( "
-	xSql = xSql & "                 SELECT * "
-	xSql = xSql & "                   FROM M_科目 "
-	xSql = xSql & "                  WHERE M_科目.企業CD =  " & xKigyoCd 
-	xSql = xSql & "                    AND 経費区分      <> 1 "
-	xSql = xSql & "               ) AS M_科目 ON  "
-	xSql = xSql & "          S_仕入伝票HF.企業CD = M_科目.企業CD  "
-	xSql = xSql & "      AND S_仕入伝票HF.科目CD = M_科目.科目CD  "
-	xSql = xSql & "    WHERE S_仕入伝票HF.企業CD     =  " & xKigyoCd
+	xSql = xSql & "     FROM W_S_仕入伝票HF_集約参照_合算データ　AS S_仕入伝票HF WITH(NOLOCK) "
+	xSql = xSql & "    WHERE S_仕入伝票HF.作成日時　= '" & apstrSysDate & "'"
+	xSql = xSql & "      AND S_仕入伝票HF.AspitID = '" & CStr(Session("AspitId")) & "'"
+	xSql = xSql & "      AND S_仕入伝票HF.企業CD     =  " & xKigyoCd
 	xSql = xSql & " 	 AND S_仕入伝票HF.精算仕入日 BETWEEN '" & apstrTaisyoDateFrom & "' AND '" & apstrTaisyoDate & "' "
+	xSql = xSql & " 	 AND S_仕入伝票HF.経費区分 <> 1 "
 	xSql = xSql & " GROUP BY S_仕入伝票HF.企業CD "
 	xSql = xSql & "         ,S_仕入伝票HF.店舗CD "
 	xSql = xSql & " ) AS W_仕入累計 ON "
