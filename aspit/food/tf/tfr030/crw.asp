@@ -777,7 +777,7 @@ Dim xResultCode
 		xSql = xSql & "          S_仕入伝票HF.店舗伝票外税消費税金額 "
 	End If
 	xSql = xSql & "             ) AS 伝票外税消費税金額累計 "
-	xSql = xSql & "     FROM W_S_仕入伝票HF_集約データ　AS S_仕入伝票HF WITH(NOLOCK) "
+	xSql = xSql & "     FROM W_S_仕入伝票HF_集約参照_合算データ　AS S_仕入伝票HF WITH(NOLOCK) "
 	xSql = xSql & "    WHERE S_仕入伝票HF.作成日時　= '" & apstrSysDate & "'"
 	xSql = xSql & "      AND S_仕入伝票HF.AspitID = '" & CStr(Session("AspitId")) & "'"
 	xSql = xSql & "      AND S_仕入伝票HF.企業CD     =  " & xKigyoCd
