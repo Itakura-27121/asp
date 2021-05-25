@@ -335,13 +335,6 @@ Dim xBeforeDateF
 		'前年対象期間
 		Call asGetHiduke_LastYear()
 
-		'仕入伝票データ集約プロシージャの事前実行
-		If apintPrintType = 0 Or apintPrintType = 2 Then
-		    If Not(afExecutePreProcedure_ShiireShuuyaku(0)) Then
-			    Exit Sub
-		    End If
-		End If
-
 		'ﾜｰｸ作成		
 		apblnKigyoDataExistFlg = False
 		Select Case apintPrintType
@@ -977,6 +970,10 @@ On Error Resume Next
 
 	afInsertNichiji = False
 
+	'仕入伝票データ集約プロシージャの事前実行
+	If Not(afExecutePreProcedure_ShiireShuuyaku(0)) Then
+		Exit Function
+	End If
 
 	'------------------------------------------------------------------------
 	'WHERE句作成
@@ -1009,13 +1006,13 @@ On Error Resume Next
 		Call csMonitorLog("crw.asp", "afInsertNichiji3")
 	End If
 	xWhereSIR = ""
-	xWhereSIR = xWhereSIR & " WHERE W_S_仕入伝票HF_集約参照_合算データ.作成日時　= '" & apstrCreateDate & "'"
-	xWhereSIR = xWhereSIR & "   AND W_S_仕入伝票HF_集約参照_合算データ.AspitID = '" & CStr(Session("AspitId")) & "'"
-	xWhereSIR = xWhereSIR & "   AND W_S_仕入伝票HF_集約参照_合算データ.企業CD = " & aplngLoopKigyoCd
-	xWhereSIR = xWhereSIR & "   AND W_S_仕入伝票HF_集約参照_合算データ.精算仕入日 >= '" & apstrDateF & "'"
-	xWhereSIR = xWhereSIR & "   AND W_S_仕入伝票HF_集約参照_合算データ.精算仕入日 <= '" & apstrDateT & "'"
+	xWhereSIR = xWhereSIR & " WHERE S_仕入伝票HF.作成日時　= '" & apstrCreateDate & "'"
+	xWhereSIR = xWhereSIR & "   AND S_仕入伝票HF.AspitID = '" & CStr(Session("AspitId")) & "'"
+	xWhereSIR = xWhereSIR & "   AND S_仕入伝票HF.企業CD = " & aplngLoopKigyoCd
+	xWhereSIR = xWhereSIR & "   AND S_仕入伝票HF.精算仕入日 >= '" & apstrDateF & "'"
+	xWhereSIR = xWhereSIR & "   AND S_仕入伝票HF.精算仕入日 <= '" & apstrDateT & "'"
 	If Cint(agintKeihi) = 0 Then
-		xWhereSIR = xWhereSIR & "   AND W_S_仕入伝票HF_集約参照_合算データ.経費区分 <> 1"
+		xWhereSIR = xWhereSIR & "   AND S_仕入伝票HF.経費区分 <> 1"
 		Call csMonitorLog("crw.asp", "afInsertNichiji4")
 	End If
 	xWhereJIT = ""
@@ -1036,7 +1033,7 @@ On Error Resume Next
 		    xWhereJIN = xWhereJIN & "   AND CONVERT(NUMERIC,RIGHT('0000000' + CONVERT(VARCHAR, B_勤怠予定ﾃﾞｰﾀ.企業CD) ,8) + RIGHT('000' + CONVERT(VARCHAR, B_勤怠予定ﾃﾞｰﾀ.店舗CD), 4)) IN ("
 		    Call csMonitorLog("crw.asp", "afInsertNichiji6")
 		End If
-		xWhereSIR = xWhereSIR & "   AND CONVERT(NUMERIC,RIGHT('0000000' + CONVERT(VARCHAR, W_S_仕入伝票HF_集約参照_合算データ.企業CD) ,8) + RIGHT('000' + CONVERT(VARCHAR, W_S_仕入伝票HF_集約参照_合算データ.店舗CD), 4)) IN ("
+		xWhereSIR = xWhereSIR & "   AND CONVERT(NUMERIC,RIGHT('0000000' + CONVERT(VARCHAR, S_仕入伝票HF.企業CD) ,8) + RIGHT('000' + CONVERT(VARCHAR, S_仕入伝票HF.店舗CD), 4)) IN ("
 		xWhereJIT = xWhereJIT & "   AND CONVERT(NUMERIC,RIGHT('0000000' + CONVERT(VARCHAR, B_日別実働時間F.企業CD) ,8) + RIGHT('000' + CONVERT(VARCHAR, B_日別実働時間F.店舗CD), 4)) IN ("
 	Else
 	'本部・店舗
@@ -1050,7 +1047,7 @@ On Error Resume Next
 		    xWhereJIN = xWhereJIN & "   AND B_勤怠予定ﾃﾞｰﾀ.店舗CD IN ("
 		    Call csMonitorLog("crw.asp", "afInsertNichiji8")
 		End If
-		xWhereSIR = xWhereSIR & "   AND W_S_仕入伝票HF_集約参照_合算データ.店舗CD IN ("
+		xWhereSIR = xWhereSIR & "   AND S_仕入伝票HF.店舗CD IN ("
 		xWhereJIT = xWhereJIT & "   AND B_日別実働時間F.店舗CD IN ("
 	End If
 
@@ -1616,20 +1613,20 @@ On Error Resume Next
 	xSql = xSql & "   SET 仕入金額 = SIR.店舗伝票合計金額"
 	xSql = xSql & "  FROM SVA_店舗別日次予実表 AS WA"
 	xSql = xSql & " INNER JOIN ("
-	xSql = xSql & "             SELECT W_S_仕入伝票HF_集約参照_合算データ.企業CD , W_S_仕入伝票HF_集約参照_合算データ.店舗CD"
-	xSql = xSql & "                  , W_S_仕入伝票HF_集約参照_合算データ.精算仕入日"
+	xSql = xSql & "             SELECT S_仕入伝票HF.企業CD , S_仕入伝票HF.店舗CD"
+	xSql = xSql & "                  , S_仕入伝票HF.精算仕入日"
 	If Cstr(apintKingakuKbn) = "0" Then
 	'本部金額表示
 		If Cstr(apintUriageKbn) = "1" Or Cstr(apintUriageKbn) = "3" Then
 			'純売上(税込)・総売上(税込)を選択した場合【税込金額】
-			xSql = xSql & "                  , SUM(CASE WHEN W_S_仕入伝票HF_集約参照_合算データ.伝票区分 = 1 THEN -1*(W_S_仕入伝票HF_集約参照_合算データ.伝票合計金額 + W_S_仕入伝票HF_集約参照_合算データ.伝票外税消費税金額)"
-			xSql = xSql & "                                                            ELSE (W_S_仕入伝票HF_集約参照_合算データ.伝票合計金額 + W_S_仕入伝票HF_集約参照_合算データ.伝票外税消費税金額)"
+			xSql = xSql & "                  , SUM(CASE WHEN S_仕入伝票HF.伝票区分 = 1 THEN -1*(S_仕入伝票HF.伝票合計金額 + S_仕入伝票HF.伝票外税消費税金額)"
+			xSql = xSql & "                                                            ELSE (S_仕入伝票HF.伝票合計金額 + S_仕入伝票HF.伝票外税消費税金額)"
 			xSql = xSql & "                        END) AS 店舗伝票合計金額"
 			Call csMonitorLog("crw.asp", "afInsertNichiji18")
 		Else
 			'純売上(税抜)・総売上(税抜)を選択した場合【税抜金額】
-			xSql = xSql & "                  , SUM(CASE WHEN W_S_仕入伝票HF_集約参照_合算データ.伝票区分 = 1 THEN -1*W_S_仕入伝票HF_集約参照_合算データ.伝票合計金額"
-			xSql = xSql & "                                                            ELSE W_S_仕入伝票HF_集約参照_合算データ.伝票合計金額"
+			xSql = xSql & "                  , SUM(CASE WHEN S_仕入伝票HF.伝票区分 = 1 THEN -1*S_仕入伝票HF.伝票合計金額"
+			xSql = xSql & "                                                            ELSE S_仕入伝票HF.伝票合計金額"
 			xSql = xSql & "                        END) AS 店舗伝票合計金額"
 			Call csMonitorLog("crw.asp", "afInsertNichiji19")
 		End If
@@ -1637,26 +1634,24 @@ On Error Resume Next
 	'店舗金額表示
 		If Cstr(apintUriageKbn) = "1" Or Cstr(apintUriageKbn) = "3" Then
 			'純売上(税込)・総売上(税込)を選択した場合【税込金額】
-			xSql = xSql & "                  , SUM(CASE WHEN W_S_仕入伝票HF_集約参照_合算データ.伝票区分 = 1 THEN -1*(W_S_仕入伝票HF_集約参照_合算データ.店舗伝票合計金額 + W_S_仕入伝票HF_集約参照_合算データ.店舗伝票外税消費税金額)"
-			xSql = xSql & "                                                            ELSE (W_S_仕入伝票HF_集約参照_合算データ.店舗伝票合計金額 + W_S_仕入伝票HF_集約参照_合算データ.店舗伝票外税消費税金額)"
+			xSql = xSql & "                  , SUM(CASE WHEN S_仕入伝票HF.伝票区分 = 1 THEN -1*(S_仕入伝票HF.店舗伝票合計金額 + S_仕入伝票HF.店舗伝票外税消費税金額)"
+			xSql = xSql & "                                                            ELSE (S_仕入伝票HF.店舗伝票合計金額 + S_仕入伝票HF.店舗伝票外税消費税金額)"
 			xSql = xSql & "                        END) AS 店舗伝票合計金額"
 			Call csMonitorLog("crw.asp", "afInsertNichiji20")
 		Else
 			'純売上(税抜)・総売上(税抜)を選択した場合【税抜金額】
-			xSql = xSql & "                  , SUM(CASE WHEN W_S_仕入伝票HF_集約参照_合算データ.伝票区分 = 1 THEN -1*W_S_仕入伝票HF_集約参照_合算データ.店舗伝票合計金額"
-			xSql = xSql & "                                                            ELSE W_S_仕入伝票HF_集約参照_合算データ.店舗伝票合計金額"
+			xSql = xSql & "                  , SUM(CASE WHEN S_仕入伝票HF.伝票区分 = 1 THEN -1*S_仕入伝票HF.店舗伝票合計金額"
+			xSql = xSql & "                                                            ELSE S_仕入伝票HF.店舗伝票合計金額"
 			xSql = xSql & "                        END) AS 店舗伝票合計金額"
 			Call csMonitorLog("crw.asp", "afInsertNichiji21")
 		End If
 	End If
-	xSql = xSql & "               FROM " & cfGetJissekiDataSubQuery("W_S_仕入伝票HF_集約参照_合算データ",apstrDateF,apstrDateT, _
-	                                                      apintFcMode,aplngLogonKigyoCd,apstrLogonUserId, _
-	                                                      apintTenpoKbn,xJissekiKigyoCd,apstrSelTenpoIdx,"",False)
+	xSql = xSql & "               FROM W_S_仕入伝票HF_集約参照_合算データ　AS S_仕入伝票HF WITH(NOLOCK) "
 	xSql = xSql & "                  , M_店舗"
 	xSql = xSql &                xWhereSIR
-	xSql = xSql & "                AND M_店舗.企業CD = W_S_仕入伝票HF_集約参照_合算データ.企業CD"
-	xSql = xSql & "                AND M_店舗.店舗CD = W_S_仕入伝票HF_集約参照_合算データ.店舗CD"
-	xSql = xSql & "              GROUP BY W_S_仕入伝票HF_集約参照_合算データ.企業CD , W_S_仕入伝票HF_集約参照_合算データ.店舗CD,W_S_仕入伝票HF_集約参照_合算データ.精算仕入日"
+	xSql = xSql & "                AND M_店舗.企業CD = S_仕入伝票HF.企業CD"
+	xSql = xSql & "                AND M_店舗.店舗CD = S_仕入伝票HF.店舗CD"
+	xSql = xSql & "              GROUP BY S_仕入伝票HF.企業CD , S_仕入伝票HF.店舗CD,S_仕入伝票HF.精算仕入日"
 	xSql = xSql & "            ) AS SIR"
 	xSql = xSql & "    ON WA.企業CD = SIR.企業CD"
 	xSql = xSql & "   AND WA.店舗CD = SIR.店舗CD"
@@ -1874,11 +1869,11 @@ On Error Resume Next
 		Call csMonitorLog("crw.asp", "afInsertGetsuji3")
 	End If
 	xWhereSIR = ""
-	xWhereSIR = xWhereSIR & " WHERE W_S_仕入伝票HF_集約参照_合算データ.作成日時　= '" & apstrCreateDate & "'"
-	xWhereSIR = xWhereSIR & "   AND W_S_仕入伝票HF_集約参照_合算データ.AspitID = '" & CStr(Session("AspitId")) & "'"
-	xWhereSIR = xWhereSIR & "   AND W_S_仕入伝票HF_集約参照_合算データ.企業CD = " & aplngLoopKigyoCd
+	xWhereSIR = xWhereSIR & " WHERE S_仕入伝票HF.作成日時　= '" & apstrCreateDate & "'"
+	xWhereSIR = xWhereSIR & "   AND S_仕入伝票HF.AspitID = '" & CStr(Session("AspitId")) & "'"
+	xWhereSIR = xWhereSIR & "   AND S_仕入伝票HF.企業CD = " & aplngLoopKigyoCd
 	If Cint(agintKeihi) = 0 Then
-		xWhereSIR = xWhereSIR & "   AND W_S_仕入伝票HF_集約参照_合算データ.経費区分 <> 1"
+		xWhereSIR = xWhereSIR & "   AND S_仕入伝票HF.経費区分 <> 1"
 		Call csMonitorLog("crw.asp", "afInsertGetsuji4")
 	End If
 	xWhereJIT = ""
@@ -1896,7 +1891,7 @@ On Error Resume Next
 		    xWhereJIN = xWhereJIN & "   AND CONVERT(NUMERIC,RIGHT('0000000' + CONVERT(VARCHAR, B_勤怠予定ﾃﾞｰﾀ.企業CD) ,8) + RIGHT('000' + CONVERT(VARCHAR, B_勤怠予定ﾃﾞｰﾀ.店舗CD), 4)) IN ("
 		    Call csMonitorLog("crw.asp", "afInsertGetsuji6")
 		End If
-		xWhereSIR = xWhereSIR & "   AND CONVERT(NUMERIC,RIGHT('0000000' + CONVERT(VARCHAR, W_S_仕入伝票HF_集約参照_合算データ.企業CD) ,8) + RIGHT('000' + CONVERT(VARCHAR, W_S_仕入伝票HF_集約参照_合算データ.店舗CD), 4)) IN ("
+		xWhereSIR = xWhereSIR & "   AND CONVERT(NUMERIC,RIGHT('0000000' + CONVERT(VARCHAR, S_仕入伝票HF.企業CD) ,8) + RIGHT('000' + CONVERT(VARCHAR, S_仕入伝票HF.店舗CD), 4)) IN ("
 		xWhereJIT = xWhereJIT & "   AND CONVERT(NUMERIC,RIGHT('0000000' + CONVERT(VARCHAR, B_日別実働時間F.企業CD) ,8) + RIGHT('000' + CONVERT(VARCHAR, B_日別実働時間F.店舗CD), 4)) IN ("
 	Else
 	'本部・店舗
@@ -1910,7 +1905,7 @@ On Error Resume Next
 		    xWhereJIN = xWhereJIN & "   AND B_勤怠予定ﾃﾞｰﾀ.店舗CD IN ("
 		    Call csMonitorLog("crw.asp", "afInsertGetsuji8")
 		End If
-		xWhereSIR = xWhereSIR & "   AND W_S_仕入伝票HF_集約参照_合算データ.店舗CD IN ("
+		xWhereSIR = xWhereSIR & "   AND S_仕入伝票HF.店舗CD IN ("
 		xWhereJIT = xWhereJIT & "   AND B_日別実働時間F.店舗CD IN ("
 	End If
 	
@@ -2394,8 +2389,8 @@ On Error Resume Next
 		End If
 		
 		xSubWhereSIR = ""
-		xSubWhereSIR = xSubWhereSIR & "   AND W_S_仕入伝票HF_集約参照_合算データ.精算仕入日 >= '" & xGatsudoFrom  & "'"
-		xSubWhereSIR = xSubWhereSIR & "   AND W_S_仕入伝票HF_集約参照_合算データ.精算仕入日 <= '" & xGatsudoTo  & "'"
+		xSubWhereSIR = xSubWhereSIR & "   AND S_仕入伝票HF.精算仕入日 >= '" & xGatsudoFrom  & "'"
+		xSubWhereSIR = xSubWhereSIR & "   AND S_仕入伝票HF.精算仕入日 <= '" & xGatsudoTo  & "'"
 
 		xSubWhereJIT = ""
 		xSubWhereJIT = xSubWhereJIT & "   AND B_日別実働時間F.年月日 >= '" & xGatsudoFrom & "'"
@@ -2588,20 +2583,18 @@ On Error Resume Next
 			End If
 		End If
 		xSql = xSql & "         FROM (" 
-		xSql = xSql & "               SELECT W_S_仕入伝票HF_集約参照_合算データ.企業CD , W_S_仕入伝票HF_集約参照_合算データ.店舗CD"
-		xSql = xSql & "                    , W_S_仕入伝票HF_集約参照_合算データ.伝票区分"
-		xSql = xSql & "                    , W_S_仕入伝票HF_集約参照_合算データ.店舗伝票合計金額"
-		xSql = xSql & "                    , W_S_仕入伝票HF_集約参照_合算データ.伝票合計金額"
-		xSql = xSql & "                    , W_S_仕入伝票HF_集約参照_合算データ.伝票外税消費税金額"
-		xSql = xSql & "                    , W_S_仕入伝票HF_集約参照_合算データ.店舗伝票外税消費税金額"
-		xSql = xSql & "                 FROM " & cfGetJissekiDataSubQuery("W_S_仕入伝票HF_集約参照_合算データ",xGatsudoFrom,xGatsudoTo, _
-		                                                      apintFcMode,aplngLogonKigyoCd,apstrLogonUserId, _
-		                                                      apintTenpoKbn,xJissekiKigyoCd,apstrSelTenpoIdx,"",False)
+		xSql = xSql & "               SELECT S_仕入伝票HF.企業CD , S_仕入伝票HF.店舗CD"
+		xSql = xSql & "                    , S_仕入伝票HF.伝票区分"
+		xSql = xSql & "                    , S_仕入伝票HF.店舗伝票合計金額"
+		xSql = xSql & "                    , S_仕入伝票HF.伝票合計金額"
+		xSql = xSql & "                    , S_仕入伝票HF.伝票外税消費税金額"
+		xSql = xSql & "                    , S_仕入伝票HF.店舗伝票外税消費税金額"
+		xSql = xSql & "                 FROM W_S_仕入伝票HF_集約参照_合算データ　AS S_仕入伝票HF WITH(NOLOCK) "
 		xSql = xSql & "               , M_店舗"
 		xSql = xSql &                 xWhereSIR
 		xSql = xSql &                 xSubWhereSIR
-		xSql = xSql & "                  AND M_店舗.企業CD = W_S_仕入伝票HF_集約参照_合算データ.企業CD"
-		xSql = xSql & "                  AND M_店舗.店舗CD = W_S_仕入伝票HF_集約参照_合算データ.店舗CD"
+		xSql = xSql & "                  AND M_店舗.企業CD = S_仕入伝票HF.企業CD"
+		xSql = xSql & "                  AND M_店舗.店舗CD = S_仕入伝票HF.店舗CD"
 		xSql = xSql & "              ) AS SIR"
 		xSql = xSql & "        GROUP BY SIR.企業CD,SIR.店舗CD"
 		xSql = xSql & "            ) AS ABC "
@@ -4138,7 +4131,7 @@ Function afExecutePreProcedure_ShiireShuuyaku(Date)
 
 	afExecutePreProcedure_ShiireShuuyaku = False
 	
-'On Error Resume Next
+On Error Resume Next
 
 'プロシージャを実行
 	xSql = ""
@@ -4159,7 +4152,7 @@ Function afExecutePreProcedure_ShiireShuuyaku(Date)
 	If err<>0 Then
 		apstrMessage = MSG_ERR001
 		apstrDetail = "afExecutePreProcedure_ShiireShuuyaku(crw.asp):" & err.Description & "【SQL】" & xSql
-		Call csOutputLogTxt(err.number, apstrDetail, "Error", P_CON_LOG_NAME)
+		Call csOutputLogTxt(err.number, apstrDetail, "Error", Session("PROCID"))
 		Exit Function
 	End If
 	
