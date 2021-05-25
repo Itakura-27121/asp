@@ -312,12 +312,6 @@ Dim xBeforeDateF
 		Exit Sub
 	End If
 
-	'仕入伝票データ集約プロシージャの事前実行
-	If apintMonth <> 0 Then
-	    If Not(afExecutePreProcedure_ShiireShuuyaku(0)) Then
-		    Exit Sub
-	    End If
-	End If
 	
 	'----------------------------------------------
 	'　企業毎ループでワーク登録処理実行
@@ -340,7 +334,14 @@ Dim xBeforeDateF
 		
 		'前年対象期間
 		Call asGetHiduke_LastYear()
-		
+
+		'仕入伝票データ集約プロシージャの事前実行
+		If apintPrintType = 0 Or apintPrintType = 2 Then
+		    If Not(afExecutePreProcedure_ShiireShuuyaku(0)) Then
+			    Exit Sub
+		    End If
+		End If
+
 		'ﾜｰｸ作成		
 		apblnKigyoDataExistFlg = False
 		Select Case apintPrintType
@@ -2368,7 +2369,7 @@ On Error Resume Next
 		Call csGetGetudoDate(xGatsudo ,apstrKessanD ,apintGetudoFlg ,xGatsudoFrom ,xGatsudoTo)
 		
 		'仕入伝票データ集約プロシージャの事前実行
-		If Not(afExecutePreProcedure_ShiireShuuyaku(xGatsudo)) Then
+		If Not(afExecutePreProcedure_ShiireShuuyaku(xGatsudoFrom & xGatsudoTo)) Then
 			Exit function
 		End If
 
@@ -4103,7 +4104,7 @@ On Error Resume Next
 		xSql = xSql & "     , '" & CStr(Session("AspitId")) & "'"
 		xSql = xSql & "     , 企業CD"
 		xSql = xSql & "     , 店舗CD"
-		xSql = xSql & "  FROM (" & cfGetSelectedTenpoSubQuery(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, "", "0", apstrSelTenpoIdx)
+		xSql = xSql & "  FROM (" & cfGetSelectedTenpoSubQuery(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, "", aplngSelKigyoCd, apstrSelTenpoIdx)
 		xSql = xSql & "       ) TMP_店舗"
 	End If
 
@@ -4123,7 +4124,7 @@ On Error Resume Next
 	afInsertSelectTenpo = True
 End Function
 
-Function afExecutePreProcedure_ShiireShuuyaku(xGatsudo)
+Function afExecutePreProcedure_ShiireShuuyaku(Date)
 '************************************************************************
 '* 関数名     : Function afExecutePreProcedure_ShiireShuuyaku
 '* 機能概要   : 事前プロシージャ実行（仕入伝票集約）
@@ -4144,22 +4145,15 @@ Function afExecutePreProcedure_ShiireShuuyaku(xGatsudo)
 	xSql = xSql & "EXEC [dbo].[PS_仕入伝票_集約参照_合算データ作成] "
 	xSql = xSql & " @CreateDateTime='" & apstrCreateDate & "'"
 	xSql = xSql & ",@AspitId='" & CStr(Session("AspitId")) & "'"
-	If apintKikanShiteiKbn = P_CON_KIKANSHITEI_GATSUDO Then
-	    xSql = xSql & ",@JyokenDateKbn=3"
-	    xSql = xSql & ",@JyokenDate=''"
-		If apintMonth <> 0 Then
-		    xSql = xSql & ",@JyokenGetsudo='" & apintYear & "/" & apintMonth & "'"
-		Else
-		    xSql = xSql & ",@JyokenGetsudo='" & xGatsudo & "'"
-        End If
-	Else
-	    xSql = xSql & ",@JyokenDateKbn=1"
+    xSql = xSql & ",@JyokenDateKbn=1"
+    If Date = "0" Then
 	    xSql = xSql & ",@JyokenDate='" & apstrDateF & apstrDateT & "'"
-		xSql = xSql & ",@JyokenGetsudo=''"
+	Else
+	    xSql = xSql & ",@JyokenDate='" & Date & "'"
 	End If
+	xSql = xSql & ",@JyokenGetsudo=''"
 	xSql = xSql & ",@TargetKbn=1"
 	'クエリ実行
-	Call csOutputLogTxt(err.number, "afInsertSelectTenpo(crw.asp):" & err.Description & "【SQL】" & xSql, "Error",Session("PROCID"))
 	objConn.execute xSql, xCnt
 	'DBエラー発生時処理
 	If err<>0 Then
