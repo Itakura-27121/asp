@@ -22,7 +22,7 @@ Dim bHeaderAdded
 '*	更新履歴		: Rev 11.8.11 新規作成 by 神田
 '*  				: Rev 13.1.24  No.12_043 虎コーポレーション 出力種類のパターン追加 by 吉村
 '*                  : Rev 15.4.16  対象期間の日付範囲指定を追加  by 森川
-'*                  : Rev 21.5.20  No.175 FC機能の強化  by 倉元
+'*                  : Rev 21.5.24  No.175 FC機能の強化  by 倉元
 '************************************************************************
 %>
 
@@ -159,7 +159,7 @@ Sub asMain()
 '*	更新履歴		: Rev 11.8.11 新規作成 by 神田
 '*  				: Rev 13.1.24  No.12_043 虎コーポレーション 出力種類のパターン追加 by 吉村
 '*                  : Rev 15.4.16  対象期間の日付範囲指定を追加  by 森川
-'*                  : Rev 21.5.20  No.175 FC機能の強化  by 倉元
+'*                  : Rev 21.5.24  No.175 FC機能の強化  by 倉元
 '************************************************************************
 Dim xIdx			'ﾙｰﾌﾟｶｳﾝﾀ
 Dim xIndex
@@ -932,7 +932,7 @@ Function afInsertNichiji()
 '*	更新履歴		: Rev 11.8.11 新規作成 by 神田
 '*					: Rev 13.1.24  No.12_043 虎コーポレーション 出力種類のパターン追加 by 吉村
 '*                  : Rev 15.4.16  [SVA_店舗別日次予実表]に[ｻｰﾊﾞｰ名]の項目追加  by 森川
-'*                  : Rev 21.5.20  No.175 FC機能の強化  by 倉元
+'*                  : Rev 21.5.24  No.175 FC機能の強化  by 倉元
 '************************************************************************
 Dim xSql 			'SQL文
 Dim xWhere 			'WHERE句
@@ -1780,7 +1780,7 @@ Function afInsertGetsuji()
 '*	備考			:
 '*	更新履歴		: Rev 11.8.11 新規作成 by 神田
 '*                  : Rev 15.4.16  [SVA_店舗別日次予実表]に[ｻｰﾊﾞｰ名]の項目追加  by 森川
-'*                  : Rev 21.5.20  No.175 FC機能の強化  by 倉元
+'*                  : Rev 21.5.24  No.175 FC機能の強化  by 倉元
 '************************************************************************
 '* SQL用変数 *
 Dim xSql 		'SQL文
@@ -4077,6 +4077,7 @@ On Error Resume Next
     If err <> 0 Then
 	'エラー時、ログ出力
 	    Call csOutputLogTxt(err.number, "afInsertSelectTenpo(crw.asp):" & err.Description & "【SQL】" & xSql, "Error",Session("PROCID"))
+		apintErrCd = 99
 	    Call asMakeErrorHtml()
 	    Exit Function
     End If
@@ -4110,10 +4111,12 @@ On Error Resume Next
 	If err <> 0 Then
 	'エラー時、ログ出力
 		Call csOutputLogTxt(err.number, "afInsertSelectTenpo(crw.asp):" & err.Description & "【SQL】" & xSql, "Error",Session("PROCID"))
+		apintErrCd = 99
 		Call asMakeErrorHtml()
 		Exit Function
 	End If
 	If xCnt = 0 Then
+	    apintErrCd = 10
 		Call asMakeErrorHtml()
 		Exit Function
 	End If
@@ -4130,8 +4133,9 @@ Function afExecutePreProcedure_ShiireShuuyaku(Date)
 '* 備考       : 
 '* 更新履歴   : Rev 21.5.24 新規作成 by 倉元
 '************************************************************************
-	Dim xCnt
 	Dim xSql
+	Dim apstrDetail
+	Dim apstrMessage
 
 	afExecutePreProcedure_ShiireShuuyaku = False
 	
@@ -4151,12 +4155,13 @@ On Error Resume Next
 	xSql = xSql & ",@JyokenGetsudo=''"
 	xSql = xSql & ",@TargetKbn=1"
 	'クエリ実行
-	objConn.execute xSql, xCnt
+	objConn.execute xSql
 	'DBエラー発生時処理
 	If err<>0 Then
 		apstrMessage = MSG_ERR001
 		apstrDetail = "afExecutePreProcedure_ShiireShuuyaku(crw.asp):" & err.Description & "【SQL】" & xSql
 		Call csOutputLogTxt(err.number, apstrDetail, "Error", Session("PROCID"))
+		apintErrCd = 99
 		Exit Function
 	End If
 	

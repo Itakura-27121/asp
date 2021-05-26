@@ -2250,7 +2250,7 @@ Function afDeleteWKFrikaeData()
 
 	If err <> 0 Then
 		'ÉGÉâÅ[éûÅAÉçÉOèoóÕ
-		Call csOutputLogTxt(err.number, "afDeleteWKFrikaeData(crw.asp):" & err.Description & "ÅySQLÅz" & dSQL, "Error",SESSION("PROCID"))
+		Call csOutputLogTxt(err.number, "afDeleteWKFrikaeData(crw.asp):" & err.Description & "ÅySQLÅz" & dSQL, "Error", SESSION("PROCID"))
 		Call asErrorHTML(SQL_NG)
 		Exit Function
 	End If
@@ -2288,7 +2288,7 @@ On Error Resume Next
 
     If err <> 0 Then
 	    'ÉGÉâÅ[éûÅAÉçÉOèoóÕ
-	    Call csOutputLogTxt(err.number, "afInsertSelectTenpo(crw.asp):" & err.Description & "ÅySQLÅz" & agstrSQL, "Error",Session("AspitId"))
+	    Call csOutputLogTxt(err.number, "afInsertSelectTenpo(crw.asp):" & err.Description & "ÅySQLÅz" & agstrSQL, "Error", Session("PROCID"))
 	    Call asErrorHTML(SQL_NG)
 	    Exit Function
     End If
@@ -2321,7 +2321,7 @@ On Error Resume Next
 
 	If err <> 0 Then
 		'ÉGÉâÅ[éûÅAÉçÉOèoóÕ
-		Call csOutputLogTxt(err.number, "afInsertSelectTenpo(crw.asp):" & err.Description & "ÅySQLÅz" & agstrSQL, "Error",Session("AspitId"))
+		Call csOutputLogTxt(err.number, "afInsertSelectTenpo(crw.asp):" & err.Description & "ÅySQLÅz" & agstrSQL, "Error", Session("PROCID"))
 		Call asErrorHTML(SQL_NG)
 		Exit Function
 	End If
