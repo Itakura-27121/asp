@@ -4135,6 +4135,7 @@ Function afExecutePreProcedure_ShiireShuuyaku(Date)
 '************************************************************************
 	Dim xSql
 	Dim apstrDetail
+	Dim apstrMessage
 
 	afExecutePreProcedure_ShiireShuuyaku = False
 	
