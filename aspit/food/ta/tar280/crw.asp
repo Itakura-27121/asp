@@ -4133,8 +4133,8 @@ Function afExecutePreProcedure_ShiireShuuyaku(Date)
 '* 備考       : 
 '* 更新履歴   : Rev 21.5.24 新規作成 by 倉元
 '************************************************************************
-	Dim xCnt
 	Dim xSql
+	Dim apstrDetail
 
 	afExecutePreProcedure_ShiireShuuyaku = False
 	
@@ -4154,7 +4154,7 @@ On Error Resume Next
 	xSql = xSql & ",@JyokenGetsudo=''"
 	xSql = xSql & ",@TargetKbn=1"
 	'クエリ実行
-	objConn.execute xSql, xCnt
+	objConn.execute xSql
 	'DBエラー発生時処理
 	If err<>0 Then
 		apstrMessage = MSG_ERR001
