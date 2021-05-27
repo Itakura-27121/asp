@@ -36,6 +36,7 @@
 '*              : Rev 16.12.15 No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
 '*              : Rev 18.8.21  売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
 '*              : Rev 21.4.12  No.209 売上管理　FL管理表の機能追加（s-1086） by 松尾
+'*              : Rev 21.5.26  No.175 FC機能の強化  by 倉元
 '************************************************************************
 
 '************************************************************************
@@ -202,6 +203,7 @@ Sub asMain()
 '*                  : Rev 16.12.15 No.16_061 FL管理表改修とスーパーバイザー機能 by 力久
 '*                  : Rev 18.8.21  売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
 '*                  : Rev 21.4.12  No.209 売上管理　FL管理表の機能追加（s-1086） by 松尾
+'*                  : Rev 21.5.26  No.175 FC機能の強化  by 倉元
 '************************************************************************
 Dim xIdx
 Dim xPageMove
@@ -282,7 +284,12 @@ Dim xPageMove
 	If PG_KANSHI = "ON" Then
 		Call cfSrchWriteLog(False, apstrSysDate)
 	End If
-	
+		
+	'W_バッチ連携抽出条件_選択店舗に選択店舗データを追加
+	If Not afInsertSelectTenpo() then
+		Exit Sub
+	End If
+
 	'----------------------------------------------
 	'　企業毎ループでワーク登録処理実行
 	'----------------------------------------------
@@ -292,7 +299,7 @@ Dim xPageMove
 		If afGetKigyoMData = False Then
 			Exit Sub
 		End if
-	
+
         '処理対象のワークテーブルを削除
         If (afDelFLReportData=False) Then
             Exit Sub
@@ -308,6 +315,11 @@ Dim xPageMove
 			
 			'日付取得、ﾚﾎﾟｰﾄﾍｯﾀﾞ文言作成
 			If (afGetHiduke=False) Then
+				Exit Sub
+			End If
+
+			'仕入伝票データ集約プロシージャの事前実行
+			If Not(afExecutePreProcedure_ShiireShuuyaku()) Then
 				Exit Sub
 			End If
 			
@@ -409,7 +421,6 @@ Dim xPageMove
 	End Select
 	
 End Sub
-
 
 Function afDelFLReportData()
 '************************************************************************
@@ -1548,8 +1559,7 @@ Dim xJDateEnd	    '実績期間終了日
 	xSubQuery8 = xSubQuery8 & "( SELECT "
 	xSubQuery8 = xSubQuery8 & "    S_仕入伝票HF.企業CD, S_仕入伝票HF.店舗CD, S_仕入伝票HF.精算仕入日 "
 	xSubQuery8 = xSubQuery8 & "   ,SUM(CASE WHEN S_仕入伝票HF.伝票区分 = 1 THEN -1 ELSE 1 END * (" & xColNm_GenkaJ & ")) AS 原価実績_仕入 "
-	xSubQuery8 = xSubQuery8 & "  FROM S_仕入伝票HF "
-	xSubQuery8 = xSubQuery8 & "  LEFT JOIN M_科目 ON S_仕入伝票HF.企業CD = M_科目.企業CD AND  S_仕入伝票HF.科目CD = M_科目.科目CD "
+	xSubQuery8 = xSubQuery8 & "  FROM W_S_仕入伝票HF_集約参照_合算データ AS S_仕入伝票HF "
 	'店舗絞込み -- Sta
 	xSubQuery8 = xSubQuery8 & "  INNER JOIN M_店舗 ON S_仕入伝票HF.企業CD = M_店舗.企業CD "
 	xSubQuery8 = xSubQuery8 & "  INNER JOIN ( "
@@ -1558,11 +1568,13 @@ Dim xJDateEnd	    '実績期間終了日
 	xSubQuery8 = xSubQuery8 & "    M_店舗.企業CD = WK_選択店舗.企業CD AND M_店舗.店舗CD = WK_選択店舗.店舗CD "
 	'店舗絞込み -- End
 	xSubQuery8 = xSubQuery8 & "    WHERE "
-	xSubQuery8 = xSubQuery8 & "        S_仕入伝票HF.企業CD = " & xKigyoCd & " "
+	xSubQuery8 = xSubQuery8 & "        S_仕入伝票HF.作成日時　= '" & apstrCreateDate & "'"
+	xSubQuery8 = xSubQuery8 & "    AND S_仕入伝票HF.AspitID = '" & CStr(Session("AspitId")) & "'"
+	xSubQuery8 = xSubQuery8 & "    AND S_仕入伝票HF.企業CD = " & xKigyoCd & " "
 	xSubQuery8 = xSubQuery8 & "    AND M_店舗.店舗CD = " & xTenpoCd & " "
 	xSubQuery8 = xSubQuery8 & "    AND S_仕入伝票HF.精算仕入日 >= '" & xGetsudoSta & "' "
 	xSubQuery8 = xSubQuery8 & "    AND S_仕入伝票HF.精算仕入日 <= '" & xJDateEnd & "' "
-	xSubQuery8 = xSubQuery8 & "    AND M_科目.経費区分 = 0 "
+	xSubQuery8 = xSubQuery8 & "    AND S_仕入伝票HF.経費区分 = 0 "
 	xSubQuery8 = xSubQuery8 & "    GROUP BY S_仕入伝票HF.企業CD, S_仕入伝票HF.店舗CD, S_仕入伝票HF.精算仕入日 "
 	xSubQuery8 = xSubQuery8 & ") WK_仕入伝票 "
 	xSubQuery8 = xSubQuery8 & "ON FL.企業CD = WK_仕入伝票.企業CD AND FL.店舗CD = WK_仕入伝票.店舗CD AND FL.売上日 = WK_仕入伝票.精算仕入日 "
@@ -2960,6 +2972,118 @@ Dim xYosanCostRate
     afUpdFLReportMonthlyData = True
 End Function
 
+Function afInsertSelectTenpo()
+'************************************************************************
+'*  関数名　　: Function afInsertSelectTenpo()
+'*  版数　　　: 001
+'*  機能概要　: W_バッチ連携抽出条件_選択店舗に選択店舗データを追加
+'*  引数　　　: 無し
+'*  戻り値　　: True:成功 False:失敗
+'*  備考　　　:
+'*  更新履歴　: Rev 21.5.26 新規作成 by 倉元
+'************************************************************************
+    Dim xSql
+	Dim xCnt
+	
+	afInsertSelectTenpo = False
+
+'エラー時も次のステップへ進む
+On Error Resume Next
+	
+    '事前削除
+    xSql =""
+    xSql = xSql & "DELETE "
+    xSql = xSql & "FROM W_バッチ連携抽出条件_選択店舗 "
+	xSql = xSql & " WHERE 作成日時 = '" & apstrSysDate & "'"
+	xSql = xSql & "   AND AspitID  = '" & CStr(Session("AspitId")) & "'"
+
+    objConn.Execute xSql, xCnt
+    If err <> 0 Then
+	    'エラー時、ログ出力
+	    Call csOutputLogTxt(err.number, "afInsertSelectTenpo(crw.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
+	    Call asErrorHTML(SQL_NG)
+	    Exit Function
+    End If
+
+    '登録実行
+	xSql =""
+	xSql = xSql & "INSERT INTO W_バッチ連携抽出条件_選択店舗 "
+	xSql = xSql & "     ( 作成日時"
+	xSql = xSql & "     , AspitID"
+	xSql = xSql & "     , 企業CD"
+	xSql = xSql & "     , 店舗CD"
+	xSql = xSql & "     ) "
+	If CStr(SESSION("wk_ComType")) = CON_TENPO Then
+		xSql = xSql & " VALUES ("
+		xSql = xSql & "  '" & apstrSysDate & "'"
+		xSql = xSql & ", '" & CStr(Session("AspitId")) & "'"
+		xSql = xSql & ", " & SESSION("wk_ComCD")
+		xSql = xSql & ", " & SESSION("wk_BrcCD")
+		xSql = xSql & " )"
+		Else
+		xSql = xSql & "SELECT '" & apstrSysDate & "'"
+		xSql = xSql & "     , '" & CStr(Session("AspitId")) & "'"
+		xSql = xSql & "     , 企業CD"
+		xSql = xSql & "     , 店舗CD"
+		xSql = xSql & "  FROM (" & cfGetSelectedTenpoSubQuery(apintFcKbn, apstrKigyoCd, apstrSvrUserId, 0, apstrKiten, apstrSelKigyo, apstrSelTenpo)
+		xSql = xSql & "       ) TMP_店舗"
+		End If
+
+	objConn.Execute xSql, xCnt
+
+	If err <> 0 Then
+		'エラー時、ログ出力
+		Call csOutputLogTxt(err.number, "afInsertSelectTenpo(crw.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
+		Call asErrorHTML(SQL_NG)
+		Exit Function
+	End If
+	If xCnt = 0 Then
+		Call asErrorHTML(SQL_DATA_NONE)
+		Exit Function
+	End If
+
+	afInsertSelectTenpo = True
+End Function
+
+Function afExecutePreProcedure_ShiireShuuyaku()
+'************************************************************************
+'* 関数名     : Function afExecutePreProcedure_ShiireShuuyaku
+'* 機能概要   : 事前プロシージャ実行（仕入伝票集約）
+'* 引数       : 無し
+'* 戻り値     : True:正常時、False:異常時
+'* 備考       : 
+'* 更新履歴   : Rev 21.5.26 新規作成 by 倉元
+'************************************************************************
+    Dim xSql
+	Dim xCnt
+	
+	afExecutePreProcedure_ShiireShuuyaku = False
+	
+On Error Resume Next
+	
+	'プロシージャを実行
+	xSql = ""
+	xSql = xSql & "EXEC [dbo].[PS_仕入伝票_集約参照_合算データ作成] "
+	xSql = xSql & " @CreateDateTime='" & apstrSysDate & "'"
+	xSql = xSql & ",@AspitId='" & CStr(Session("AspitId")) & "'"
+    xSql = xSql & ",@JyokenDateKbn=1"
+    xSql = xSql & ",@JyokenDate='" & apstrTaisyoF & apstrTaisyoT & "'"
+	xSql = xSql & ",@JyokenGetsudo=''"
+	xSql = xSql & ",@TargetKbn=1"
+	'クエリ実行
+	objConn.execute xSql, xCnt
+	'DBエラー発生時処理
+	If err<>0 Then
+		apstrMessage = MSG_ERR001
+		apstrDetail = "afExecutePreProcedure_ShiireShuuyaku(crw.asp):" & err.Description & "【SQL】" & xSql
+		Call csOutputLogTxt(err.number, apstrDetail, "Error", SESSION("PROCID"))
+		Call asErrorHTML(SQL_NG)
+		Exit Function
+	End If
+	
+	afExecutePreProcedure_ShiireShuuyaku = True
+	
+End Function
 
 Function afMeisaiForDisplay()
 '************************************************************************
