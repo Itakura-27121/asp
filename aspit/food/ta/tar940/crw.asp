@@ -1568,7 +1568,7 @@ Dim xJDateEnd	    'ÀÑŠúŠÔI—¹“ú
 	xSubQuery8 = xSubQuery8 & "    M_“X•Ü.Šé‹ÆCD = WK_‘I‘ğ“X•Ü.Šé‹ÆCD AND M_“X•Ü.“X•ÜCD = WK_‘I‘ğ“X•Ü.“X•ÜCD "
 	'“X•Üi‚İ -- End
 	xSubQuery8 = xSubQuery8 & "    WHERE "
-	xSubQuery8 = xSubQuery8 & "        S_d“ü“`•[HF.ì¬“ú@= '" & apstrCreateDate & "'"
+	xSubQuery8 = xSubQuery8 & "        S_d“ü“`•[HF.ì¬“ú@= '" & apstrSysDate & "'"
 	xSubQuery8 = xSubQuery8 & "    AND S_d“ü“`•[HF.AspitID = '" & CStr(Session("AspitId")) & "'"
 	xSubQuery8 = xSubQuery8 & "    AND S_d“ü“`•[HF.Šé‹ÆCD = " & xKigyoCd & " "
 	xSubQuery8 = xSubQuery8 & "    AND M_“X•Ü.“X•ÜCD = " & xTenpoCd & " "
