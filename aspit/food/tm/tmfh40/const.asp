@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 定数および、定数的に使用するモジュールグローバル変数の宣言
 '*  備考        : 
 '*  更新履歴    : Rev 14.3.7   No.12_012 国分(受発注) 新規作成 by 江崎
+'*              : Rev 21.5.31  No.158 仕入先間発注の利用エリア拡大対応 by 倉元
 '************************************************************************
 
 '【デバッグモードフラグ】
@@ -57,6 +58,8 @@ Const P_CON_COL_SEARCH_STATUS = 1		'ステータス
 Const P_CON_COL_SEARCH_SINSEI_NM = 2	'申請名称
 Const P_CON_COL_SEARCH_HUYO_CD = 3		'付与CD
 Const P_CON_COL_SEARCH_KYAKKA = 4		'却下
+Const P_CON_COL_SEARCH_SIRE_CD = 5		'申請者企業CD
+Const P_CON_COL_SEARCH_SIRE_NM = 6		'仕入先名称
 
 '【確認画面の列INDEX】
 Const P_CON_COL_KAKUNIN_SINSEI_ID = 0	'申請ID
@@ -64,6 +67,8 @@ Const P_CON_COL_KAKUNIN_SINSEI_NM = 1	'申請企業名
 Const P_CON_COL_KAKUNIN_HUYO_CD = 2	    '付与CD
 Const P_CON_COL_KAKUNIN_KYAKKA = 3		'却下
 Const P_CON_COL_KAKUNIN_MESSAGE = 4		'メッセージ
+Const P_CON_COL_KAKUNIN_SIRE_CD = 5		'申請者企業CD
+Const P_CON_COL_KAKUNIN_SIRE_NM = 6		'仕入先名称
 
 '【最大表示ページ】
 Const P_CON_MAX_COUNT = 10
