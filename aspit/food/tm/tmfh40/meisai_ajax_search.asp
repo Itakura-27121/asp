@@ -159,6 +159,18 @@ Sub asMake_WkTable()
 	'--------------------------------------------------------
 	xSql = " INSERT INTO "
 	xSql = xSql & " WTM_登録申請一覧_仕入先マスタ"
+    xSql = xSql & "([作成日時]"
+    xSql = xSql & ",[SESSIONID]"
+    xSql = xSql & ",[申請ID]"
+    xSql = xSql & ",[ステータス]"
+    xSql = xSql & ",[申請者企業CD]"
+    xSql = xSql & ",[仕入先名称]"
+    xSql = xSql & ",[申請仕入先名]"
+    xSql = xSql & ",[申請仕入先カナ名]"
+    xSql = xSql & ",[付与仕入先CD]"
+    xSql = xSql & ",[却下フラグ]"
+    xSql = xSql & ",[確認結果区分]"
+    xSql = xSql & ") "
 
     'SELECT文
 	xSql = xSql & " SELECT "
@@ -239,6 +251,7 @@ Sub asSelectList_WkTable()
 	Call xParameterList.AddVarchar(apstrSakuseiDate, 19)
 	xSql = xSql & " ORDER BY "
 	xSql = xSql & "          申請者企業CD"
+	xSql = xSql & "         ,申請仕入先カナ名"
 	xSql = xSql & "         ,申請ID"
 
 	'SQL_NG:異常終了,SQL_DATA_NONE:ﾃﾞｰﾀ無し, SQL_SUCCESS:成功
@@ -285,6 +298,7 @@ Dim xSireName			'仕入先名称
 	xRcdNumber = aplngRcdNumber
 	xRcdCount = apintRcdCount
 	xSearchResult = apintSearchResult
+    xSireKigyoCd = 0
 
 	' 現在ページ
 	xPage = xRcdNumber/xMaxCount + 1

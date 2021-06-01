@@ -244,7 +244,8 @@ Sub asSelectList_WkTable()
 	xSql = xSql & "   AND 確認結果区分  <> ?"
 	Call xParameterList.AddNumeric(0, 1, 0)
 	xSql = xSql & " ORDER BY "
-	xSql = xSql & "          申請仕入先カナ名"
+	xSql = xSql & "          申請者企業CD"
+	xSql = xSql & "         ,申請仕入先カナ名"
 	xSql = xSql & "         ,申請ID"
 
 	'SQL_NG:異常終了,SQL_DATA_NONE:ﾃﾞｰﾀ無し, SQL_SUCCESS:成功
@@ -293,7 +294,8 @@ Dim xSireName			'仕入先名称
 	xRcdNumber = aplngRcdNumber
 	xRcdCount = apintRcdCount
 	xSearchResult = apintSearchResult
-
+    xSireKigyoCd = 0
+	
 	' 現在ページ
 	xPage = xRcdNumber/xMaxCount + 1
 	' 総ページ数
