@@ -18,6 +18,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 検索処理時のajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 14.3.7   No.12_012 国分(受発注) 新規作成 by 江崎
+'*              : Rev 21.6.2  No.158 仕入先間発注の利用エリア拡大対応 by 倉元
 '************************************************************************
 	'■変数宣言
 	Dim apintWkCreate                   'Wk作成ﾌﾗｸﾞ【0:作成しない 1:作成する】
@@ -148,6 +149,7 @@ Sub asMake_WkTable()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 14.3.7   No.12_012 国分(受発注) 新規作成 by 江崎
+'*              : Rev 21.6.2  No.158 仕入先間発注の利用エリア拡大対応 by 倉元
 '************************************************************************
 
     'セッションID
@@ -162,13 +164,29 @@ Sub asMake_WkTable()
 	'--------------------------------------------------------
 	xSql = " INSERT INTO "
 	xSql = xSql & " WTM_登録申請一覧_仕入先営業所マスタ"
+	xSql = xSql & "([作成日時]"
+    xSql = xSql & ",[SESSIONID]"
+    xSql = xSql & ",[申請ID]"
+    xSql = xSql & ",[ステータス]"
+    xSql = xSql & ",[申請者企業CD]"
+    xSql = xSql & ",[仕入先名称]"
+    xSql = xSql & ",[申請仕入先CD]"
+    xSql = xSql & ",[申請営業所名]"
+    xSql = xSql & ",[申請営業所カナ名]"
+	xSql = xSql & ",[付与営業所CD]"
+    xSql = xSql & ",[却下フラグ]"
+    xSql = xSql & ",[確認結果区分]"
+    xSql = xSql & ",[取引仕入先自社管理CD]"
+    xSql = xSql & ") "
 
     'SELECT文
 	xSql = xSql & " SELECT "
-	xSql = xSql & "        '" & apstrSessionId & "'"                'SESSIONID
-	xSql = xSql & "       ,'" & apstrSakuseiDate & "'"              '作成日時
+	xSql = xSql & "       '" & apstrSakuseiDate & "'"              '作成日時
+	xSql = xSql & "       ,'" & apstrSessionId & "'"                'SESSIONID
 	xSql = xSql & "       ,TS_KANRI.申請ID"                         '申請ID
 	xSql = xSql & "       ,TS_KANRI.ｽﾃｰﾀｽ"                          'ステータス
+	xSql = xSql & "       ,TS_KANRI.申請者企業CD"                   '申請者企業CD
+	xSql = xSql & "       ,M_SIRE.仕入先名称"                       '仕入先名称	
 	xSql = xSql & "       ,NULL"                                    '申請仕入先CD
 	xSql = xSql & "       ,TS_SIREUSER.取引営業所名称"              '申請営業所名
 	xSql = xSql & "       ,TS_MASTER.営業所ｶﾅ名称"                  '申請営業所カナ名
@@ -182,6 +200,8 @@ Sub asMake_WkTable()
 	xSql = xSql & "     ON TS_KANRI.申請ID = TS_SIREUSER.申請ID"
 	xSql = xSql & "  INNER JOIN M_登録申請_仕入先営業所マスタ TS_MASTER "
 	xSql = xSql & "     ON TS_KANRI.申請ID = TS_MASTER.申請ID"
+	xSql = xSql & "  LEFT JOIN M_仕入先 M_SIRE "
+	xSql = xSql & "     ON TS_KANRI.申請者企業CD =  M_SIRE.仕入先CD "
 
     'WHERE文
 	xSql = xSql & "  WHERE "
@@ -202,6 +222,7 @@ Sub asSelectList_WkTable()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 14.3.7   No.12_012 国分(受発注) 新規作成 by 江崎
+'*              : Rev 21.6.2  No.158 仕入先間発注の利用エリア拡大対応 by 倉元
 '************************************************************************
 
     Set xParameterList = New ParameterList
@@ -229,6 +250,9 @@ Sub asSelectList_WkTable()
 	xSql = xSql & "     ,付与営業所CD"
 	xSql = xSql & "     ,却下フラグ"
 	xSql = xSql & "     ,取引仕入先自社管理CD"
+	xSql = xSql & "     ,申請者企業CD"
+	xSql = xSql & "     ,仕入先名称"
+	
 	xSql = xSql & " FROM WTM_登録申請一覧_仕入先営業所マスタ"
 	xSql = xSql & " WHERE "
 	xSql = xSql & "       SESSIONID = ?"
@@ -236,7 +260,8 @@ Sub asSelectList_WkTable()
 	xSql = xSql & "   AND 作成日時  = ?"
 	Call xParameterList.AddVarchar(apstrSakuseiDate, 19)
 	xSql = xSql & " ORDER BY "
-	xSql = xSql & "          取引仕入先自社管理CD"
+	xSql = xSql & "          申請者企業CD"
+	xSql = xSql & "         ,取引仕入先自社管理CD"
 	xSql = xSql & "         ,申請営業所カナ名"
 	xSql = xSql & "         ,申請ID"
 
@@ -265,6 +290,7 @@ Sub asCreateHtml_Meisai_Search()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 14.3.7   No.12_012 国分(受発注) 新規作成 by 江崎
+'*              : Rev 21.6.2  No.158 仕入先間発注の利用エリア拡大対応 by 倉元
 '************************************************************************
 Dim xMaxCount			'データ表示件数
 Dim xRcdNumber			'データレコード位置
@@ -276,11 +302,14 @@ Dim xVisibleBtnPrev		'前ページボタン表示スタイル
 Dim xVisibleBtnNext		'次ページボタン表示スタイル
 
 Dim xCheckFlg           '却下チェックフラグ
+Dim xSireKigyoCd		'申請者企業CD
+Dim xSireName			'仕入先名称
 
 	xMaxCount = apintMaxCount
 	xRcdNumber = aplngRcdNumber
 	xRcdCount = apintRcdCount
 	xSearchResult = apintSearchResult
+	xSireKigyoCd = 0
 
 	' 現在ページ
 	xPage = xRcdNumber/xMaxCount + 1
@@ -382,6 +411,17 @@ Response.Charset = "Shift_JIS"
     </tr>
 <%
     For xIdx = 0 To Ubound(apstrListTbl, 2)
+	    If CLng(xSireKigyoCd) <> CLng(apstrListTbl(P_CON_COL_SEARCH_SIRE_CD, xIdx)) Then
+	        xSireKigyoCd = apstrListTbl(P_CON_COL_SEARCH_SIRE_CD, xIdx)
+	        xSireName = apstrListTbl(P_CON_COL_SEARCH_SIRE_NM, xIdx)
+%>
+		    <tr>
+			    <td colspan="5" bgcolor=#FF3300 height="25px">
+			    <% = "　申請元仕入先：（" & xSireKigyoCd & ")" & xSireName %>
+			    </td>
+		    </tr>
+<%
+        End If
 %>
         <tr>
 	        <td class="sub_cell_field cell_center">

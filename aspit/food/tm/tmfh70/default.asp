@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 14.6.25 default.asp -->
+<!-- Rev 21.6.3 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 14.3.7   No.12_012 国分(受発注) 新規作成 by 江崎
 '*  更新履歴    : Rev 14.6.25  include絞込対応 by tamura
+'*              : Rev 21.6.3  No.158 仕入先間発注の利用エリア拡大対応 by 倉元
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../../../food/common_t/include.asp"-->

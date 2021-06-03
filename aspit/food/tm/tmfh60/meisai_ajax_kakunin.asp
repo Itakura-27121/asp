@@ -18,6 +18,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 確認処理時のajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 14.3.7   No.12_012 国分(受発注) 新規作成 by 江崎
+'*              : Rev 21.6.2  No.158 仕入先間発注の利用エリア拡大対応 by 倉元
 '************************************************************************
 	'■変数宣言
 
@@ -209,6 +210,7 @@ Sub asSelectList_WkTable()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 14.3.7   No.12_012 国分(受発注) 新規作成 by 江崎
+'*              : Rev 21.6.2  No.158 仕入先間発注の利用エリア拡大対応 by 倉元
 '************************************************************************
 
     Set xParameterList = New ParameterList
@@ -230,6 +232,9 @@ Sub asSelectList_WkTable()
 	xSql = xSql & "           '' "
 	xSql = xSql & "      END AS メッセージ "
 
+	xSql = xSql & "     ,申請者企業CD"
+	xSql = xSql & "     ,仕入先名称"
+
 	xSql = xSql & " FROM WTM_登録申請一覧_企業マスタ"
 	xSql = xSql & " WHERE "
 	xSql = xSql & "       SESSIONID = ?"
@@ -239,7 +244,8 @@ Sub asSelectList_WkTable()
 	xSql = xSql & "   AND 確認結果区分  <> ?"
 	Call xParameterList.AddNumeric(0, 1, 0)
 	xSql = xSql & " ORDER BY "
-	xSql = xSql & "          申請企業カナ名"
+	xSql = xSql & "          申請者企業CD"
+	xSql = xSql & "         ,申請企業カナ名"
 	xSql = xSql & "         ,申請ID"
 
 	'SQL_NG:異常終了,SQL_DATA_NONE:ﾃﾞｰﾀ無し, SQL_SUCCESS:成功
@@ -267,6 +273,7 @@ Sub asCreateHtml_Meisai_Kakunin()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 14.3.7   No.12_012 国分(受発注) 新規作成 by 江崎
+'*              : Rev 21.6.2  No.158 仕入先間発注の利用エリア拡大対応 by 倉元
 '************************************************************************
 Dim xIdx
 Dim xMaxCount			'データ表示件数
@@ -280,11 +287,14 @@ Dim xVisibleBtnNext		'次ページボタン表示スタイル
 Dim xFieldColor         '背景色
 
 Dim xCheckFlg           '却下チェックフラグ
+Dim xSireKigyoCd		'申請者企業CD
+Dim xSireName			'仕入先名称
 
 	xMaxCount = apintMaxCount
 	xRcdNumber = aplngRcdNumber
 	xRcdCount = apintRcdCount
 	xSearchResult = apintSearchResult
+    xSireKigyoCd = 0
 
 	' 現在ページ
 	xPage = xRcdNumber/xMaxCount + 1
@@ -403,6 +413,18 @@ Response.Charset = "Shift_JIS"
         Else
             apintTaisyoDataCnt = apintTaisyoDataCnt + 1
         End If
+		
+		If CLng(xSireKigyoCd) <> CLng(apstrListTbl(P_CON_COL_KAKUNIN_SIRE_CD, xIdx)) Then
+		    xSireKigyoCd = apstrListTbl(P_CON_COL_KAKUNIN_SIRE_CD, xIdx)
+		    xSireName = apstrListTbl(P_CON_COL_KAKUNIN_SIRE_NM, xIdx)
+%>
+			<tr>
+				<td colspan="4" bgcolor=#FF3300 height="25px">
+				<% = "　申請元仕入先：（" & xSireKigyoCd & ")" & xSireName %>
+				</td>
+			</tr>
+<%
+	    End If
 %>
         <tr>
 	        <td class="cell_field <%=xFieldColor %> cell_left">
