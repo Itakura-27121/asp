@@ -1558,7 +1558,7 @@ Dim xResult
 
 	xSql = ""
 	xSql = xSql & " SELECT x•¥–¾×2•\¦Ì×¸Ş"
-	xSql = xSql & "   FROM M_”„ãŠî–{"
+	xSql = xSql & "   FROM M_”„ãŠî–{ WITH(NOLOCK)"
 	xSql = xSql & "  WHERE Šé‹ÆCD = " & aplngKigyoCd
 	'ÃŞ°Àæ“¾ˆ—
 	xResult = cfGetSearchData(xSql,xData,False)
@@ -1566,7 +1566,7 @@ Dim xResult
 		Case SQL_NG
 		'´×°
 			Call csOutputLogTxt(Err.number, "afGetMeisaiF2Flg(meisai.asp):" & Err.Description & "ySQLz" & xSql, "Error",Session("PROCID"))
-			apintErrCd = 99
+			afGetMeisaiF2Flg = 0
 		Case SQL_DATA_NONE
 		'ÃŞ°À–³‚µ
 		Case SQL_SUCCESS
