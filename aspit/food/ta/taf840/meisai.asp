@@ -17,7 +17,8 @@ const P_CON_INDEX_START		= 3		'--- 実績ﾃﾞｰﾀ取得開始ｲﾝﾃﾞｯｸｽ
 const P_CON_INDEX_END_NW	= 15	'--- 実績ﾃﾞｰﾀ取得終了ｲﾝﾃﾞｯｸｽ（A_日別値引明細F）
 const P_CON_INDEX_END_NW1	= 91	'--- 実績ﾃﾞｰﾀ取得終了ｲﾝﾃﾞｯｸｽ（A_日別値引明細F2）
 const P_CON_INDEX_END_S		= 21	'--- 実績ﾃﾞｰﾀ取得終了ｲﾝﾃﾞｯｸｽ（A_日別売上支払明細F）
-const P_CON_INDEX_END_S1	= 99	'--- 実績ﾃﾞｰﾀ取得終了ｲﾝﾃﾞｯｸｽ（A_日別売上支払明細F2）
+const P_CON_INDEX_END_S1	= 42	'--- 実績ﾃﾞｰﾀ取得終了ｲﾝﾃﾞｯｸｽ（A_日別売上支払明細F2）
+const P_CON_INDEX_END_S2	= 99	'--- 実績ﾃﾞｰﾀ取得終了ｲﾝﾃﾞｯｸｽ（A_日別売上支払明細F2）
 
 const P_CON_INDEX_START_MST	= 2		'--- ﾏｽﾀﾃﾞｰﾀ取得開始ｲﾝﾃﾞｯｸｽ
 const P_CON_INDEX_CODE		= 0		'--- ｺｰﾄﾞ
@@ -410,6 +411,7 @@ Function afGetDataMeisai()
 '*  更新履歴　: Rev 11.7.13 新規作成　by takaki
 '*            : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
 '*            : Rev 20.4.13  No.121 支払明細入力の支払内訳名称が消える不具合の改修の件（s-1056） by 廣瀬
+'*            : Rev 21.6.4   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 Dim xSql
 Dim xIdx
@@ -425,7 +427,8 @@ Dim xMstDataFlg		'--- ﾏｽﾀﾃﾞｰﾀの有無ﾌﾗｸﾞ（0:ﾃﾞｰﾀあり、1:ﾃﾞｰﾀなし）
 Dim xIdxMst			'--- ﾏｽﾀ設定ありデータの場合のｲﾝﾃﾞｯｸｽ
 Dim xKaisuSum
 Dim xKingakuSum
-			
+Dim xMeisaiF2Flg    '--- 0:明細42まで表示  1:43～99も表示
+
 Dim xDataTableNm
 Dim xDataTableNm2
 Dim xMstTableNm
@@ -471,8 +474,12 @@ Dim xvalTblCntMst
 
 		xIdx2 = P_CON_SHUBETU_S -1
 ''		redim apvalTblDataHeaderMeiSum(1, xIdx)
-
-		xRow   = P_CON_INDEX_END_S1		'--- 項目数の最大
+        xMeisaiF2Flg = afGetMeisaiF2Flg()
+        If xMeisaiF2Flg = 0 Then
+		    xRow   = P_CON_INDEX_END_S1		'--- 項目数の最大
+        Else
+            xRow   = P_CON_INDEX_END_S2		'--- 項目数の最大
+        End If
 		xStart = P_CON_INDEX_END_S + 1	'--- 実績ﾃｰﾌﾞﾙ2の項目の始まり
 		xEnd   = P_CON_INDEX_END_S		'--- 実績ﾃｰﾌﾞﾙの項目数の終わり
 	end select
@@ -533,7 +540,7 @@ Dim xvalTblCntMst
 
 '■実績データ取得(テーブル1)
 	xSql =""
-	xSql = xSql & " select " & afMakeDataKoumoku(0,0)
+	xSql = xSql & " select " & afMakeDataKoumoku(0,0,0)
 	xSql = xSql & " from " & xDataTableNm & " WITH(NOLOCK), MT_店舗選択表示 WITH(NOLOCK)"
 	xSql = xSql & " where " & xDataTableNm & ".企業CD = " & aplngKigyoCd
 	xSql = xSql &	" and " & xDataTableNm & ".店舗CD = " & apstrSelTenpoTxt
@@ -552,7 +559,7 @@ Dim xvalTblCntMst
 
 '■実績データ取得(テーブル2)
 	xSql =""
-	xSql = xSql & " select " & afMakeDataKoumoku(1,0)
+	xSql = xSql & " select " & afMakeDataKoumoku(1,0,xMeisaiF2Flg)
 	xSql = xSql & " from " & xDataTableNm2 & " WITH(NOLOCK), MT_店舗選択表示 WITH(NOLOCK)"
 	xSql = xSql & " where " & xDataTableNm2 & ".企業CD = " & aplngKigyoCd
 	xSql = xSql &	" and " & xDataTableNm2 & ".店舗CD = " & apstrSelTenpoTxt
@@ -929,6 +936,7 @@ Function afInsertData(pDataTableNm,pLvl)
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 11.7.13 新規作成 by takaki
+'*              : Rev 21.6.4   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 Dim xSql
 Dim xIdx
@@ -939,6 +947,7 @@ Dim xIdxCtrl
 
 Dim xDataTableNm
 Dim xDataTableNm2
+Dim xMeisaiF2Flg    '--- 0:明細42まで表示  1:43～99も表示
 
 On Error Resume Next
 
@@ -974,7 +983,12 @@ On Error Resume Next
 ''			case 1	'--- ﾏｽﾀあり
 ''				xEnd   = apintMeisaiCnt		
 ''			case 2	'--- 全て
-				xEnd   = P_CON_INDEX_END_S1		
+                xMeisaiF2Flg = afGetMeisaiF2Flg()
+		        If xMeisaiF2Flg = 0 Then
+				    xEnd   = P_CON_INDEX_END_S1		
+                Else
+                    xEnd   = P_CON_INDEX_END_S2
+                End If
 ''			end select
 		end select
 	end select
@@ -998,7 +1012,7 @@ On Error Resume Next
 	'■INSERT
 	xSql = ""
 	xSql = xSql & " INSERT INTO " & pDataTableNm & "("
-	xSql = xSql & afMakeDataKoumoku(pLvl,1)
+	xSql = xSql & afMakeDataKoumoku(pLvl,1,xMeisaiF2Flg)
 	xSql = xSql & " )VALUES("
 	xSql = xSql & aplngKigyoCd & ", " & apstrSelTenpoCd & ", '" & apstrSelDate & "'"
 
@@ -1057,7 +1071,7 @@ Dim xsql
 	
 end function
 
-Function afMakeDataKoumoku(pLvl,pMode)
+Function afMakeDataKoumoku(pLvl,pMode,xMeisaiF2Flg)
 '************************************************************************
 '*  関数名　　　: Function afMakeDataKoumoku()
 '*  機能概要　　: 対象ﾃｰﾌﾞﾙ項目名の取得(実績ﾃﾞｰﾀ)
@@ -1138,19 +1152,22 @@ Dim xsql
 			xsql = xsql & " 計32回数, 計32金額, 計33回数, 計33金額, 計34回数, 計34金額, 計35回数, 計35金額, 計36回数, 計36金額,"
 			xsql = xsql & " 計37回数, 計37金額, 計38回数, 計38金額, 計39回数, 計39金額, 計40回数, 計40金額, 計41回数, 計41金額,"
 			xsql = xsql & " 計42回数, 計42金額"
-			xsql = xsql & " ,"
-			xsql = xsql & " 計43回数, 計43金額, 計44回数, 計44金額, 計45回数, 計45金額, 計46回数, 計46金額, 計47回数, 計47金額,"
-			xsql = xsql & " 計48回数, 計48金額, 計49回数, 計49金額, 計50回数, 計50金額, 計51回数, 計51金額, 計52回数, 計52金額,"
-			xsql = xsql & " 計53回数, 計53金額, 計54回数, 計54金額, 計55回数, 計55金額, 計56回数, 計56金額, 計57回数, 計57金額,"
-			xsql = xsql & " 計58回数, 計58金額, 計59回数, 計59金額, 計60回数, 計60金額, 計61回数, 計61金額, 計62回数, 計62金額,"
-			xsql = xsql & " 計63回数, 計63金額, 計64回数, 計64金額, 計65回数, 計65金額, 計66回数, 計66金額, 計67回数, 計67金額,"
-			xsql = xsql & " 計68回数, 計68金額, 計69回数, 計69金額, 計70回数, 計70金額, 計71回数, 計71金額, 計72回数, 計72金額,"
-			xsql = xsql & " 計73回数, 計73金額, 計74回数, 計74金額, 計75回数, 計75金額, 計76回数, 計76金額, 計77回数, 計77金額,"
-			xsql = xsql & " 計78回数, 計78金額, 計79回数, 計79金額, 計80回数, 計80金額, 計81回数, 計81金額, 計82回数, 計82金額,"
-			xsql = xsql & " 計83回数, 計83金額, 計84回数, 計84金額, 計85回数, 計85金額, 計86回数, 計86金額, 計87回数, 計87金額,"
-			xsql = xsql & " 計88回数, 計88金額, 計89回数, 計89金額, 計90回数, 計90金額, 計91回数, 計91金額, 計92回数, 計92金額,"
-			xsql = xsql & " 計93回数, 計93金額, 計94回数, 計94金額, 計95回数, 計95金額, 計96回数, 計96金額, 計97回数, 計97金額,"
-			xsql = xsql & " 計98回数, 計98金額, 計99回数, 計99金額"
+
+            If xMeisaiF2Flg = 1 Then
+			    xsql = xsql & " ,"
+			    xsql = xsql & " 計43回数, 計43金額, 計44回数, 計44金額, 計45回数, 計45金額, 計46回数, 計46金額, 計47回数, 計47金額,"
+			    xsql = xsql & " 計48回数, 計48金額, 計49回数, 計49金額, 計50回数, 計50金額, 計51回数, 計51金額, 計52回数, 計52金額,"
+			    xsql = xsql & " 計53回数, 計53金額, 計54回数, 計54金額, 計55回数, 計55金額, 計56回数, 計56金額, 計57回数, 計57金額,"
+			    xsql = xsql & " 計58回数, 計58金額, 計59回数, 計59金額, 計60回数, 計60金額, 計61回数, 計61金額, 計62回数, 計62金額,"
+			    xsql = xsql & " 計63回数, 計63金額, 計64回数, 計64金額, 計65回数, 計65金額, 計66回数, 計66金額, 計67回数, 計67金額,"
+			    xsql = xsql & " 計68回数, 計68金額, 計69回数, 計69金額, 計70回数, 計70金額, 計71回数, 計71金額, 計72回数, 計72金額,"
+			    xsql = xsql & " 計73回数, 計73金額, 計74回数, 計74金額, 計75回数, 計75金額, 計76回数, 計76金額, 計77回数, 計77金額,"
+			    xsql = xsql & " 計78回数, 計78金額, 計79回数, 計79金額, 計80回数, 計80金額, 計81回数, 計81金額, 計82回数, 計82金額,"
+			    xsql = xsql & " 計83回数, 計83金額, 計84回数, 計84金額, 計85回数, 計85金額, 計86回数, 計86金額, 計87回数, 計87金額,"
+			    xsql = xsql & " 計88回数, 計88金額, 計89回数, 計89金額, 計90回数, 計90金額, 計91回数, 計91金額, 計92回数, 計92金額,"
+			    xsql = xsql & " 計93回数, 計93金額, 計94回数, 計94金額, 計95回数, 計95金額, 計96回数, 計96金額, 計97回数, 計97金額,"
+			    xsql = xsql & " 計98回数, 計98金額, 計99回数, 計99金額"
+            End If
 			if pMode = 1 then
 				xsql = xsql & ", ﾕｰｻﾞID, 更新日付"
 			end if
@@ -1525,4 +1542,39 @@ Dim apResultInt
 	'数値設定
 	cfRoundNumber = ccur(apResult) * ccur(aplngRate)
 end function
+
+Function afGetMeisaiF2Flg()
+'************************************************************************
+'*  関数名　　　: Function afGetMeisaiF2Flg()
+'*  機能概要　　: 支払明細2表示ﾌﾗｸﾞ取得
+'*  引数　　　　: なし
+'*  戻り値　　　: 支払明細2表示ﾌﾗｸﾞ(0(明細42まで) or 1(明細99まで))
+'*  備考　　　　: 
+'*  更新履歴　  : Rev 21.6.8 新規作成　by 倉元
+'************************************************************************
+Dim xSql
+Dim xData
+Dim xResult
+
+	xSql = ""
+	xSql = xSql & " SELECT 支払明細2表示ﾌﾗｸﾞ"
+	xSql = xSql & "   FROM M_売上基本"
+	xSql = xSql & "  WHERE 企業CD = " & aplngKigyoCd
+	'ﾃﾞｰﾀ取得処理
+	xResult = cfGetSearchData(xSql,xData,False)
+	Select Case xResult
+		Case SQL_NG
+		'ｴﾗｰ
+			Call csOutputLogTxt(Err.number, "afGetMeisaiF2Flg(meisai.asp):" & Err.Description & "【SQL】" & xSql, "Error",Session("PROCID"))
+			apintErrCd = 99
+		Case SQL_DATA_NONE
+		'ﾃﾞｰﾀ無し
+		Case SQL_SUCCESS
+		'ﾃﾞｰﾀ有り
+	End Select
+	
+	'戻り値ｾｯﾄ
+	afGetMeisaiF2Flg = xData
+
+End Function
 %>
