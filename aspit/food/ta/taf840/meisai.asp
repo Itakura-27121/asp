@@ -17,8 +17,8 @@ const P_CON_INDEX_START		= 3		'--- 実績ﾃﾞｰﾀ取得開始ｲﾝﾃﾞｯｸｽ
 const P_CON_INDEX_END_NW	= 15	'--- 実績ﾃﾞｰﾀ取得終了ｲﾝﾃﾞｯｸｽ（A_日別値引明細F）
 const P_CON_INDEX_END_NW1	= 91	'--- 実績ﾃﾞｰﾀ取得終了ｲﾝﾃﾞｯｸｽ（A_日別値引明細F2）
 const P_CON_INDEX_END_S		= 21	'--- 実績ﾃﾞｰﾀ取得終了ｲﾝﾃﾞｯｸｽ（A_日別売上支払明細F）
-const P_CON_INDEX_END_S1	= 42	'--- 実績ﾃﾞｰﾀ取得終了ｲﾝﾃﾞｯｸｽ（A_日別売上支払明細F2）
-const P_CON_INDEX_END_S2	= 99	'--- 実績ﾃﾞｰﾀ取得終了ｲﾝﾃﾞｯｸｽ（A_日別売上支払明細F2）
+const P_CON_INDEX_END_S1	= 42	'--- 実績ﾃﾞｰﾀ取得終了ｲﾝﾃﾞｯｸｽ（A_日別売上支払明細F2）_M_売上基本.支払明細2表示ﾌﾗｸﾞ=0の場合の取得範囲
+const P_CON_INDEX_END_S2	= 99	'--- 実績ﾃﾞｰﾀ取得終了ｲﾝﾃﾞｯｸｽ（A_日別売上支払明細F2）_M_売上基本.支払明細2表示ﾌﾗｸﾞ=1の場合の取得範囲
 
 const P_CON_INDEX_START_MST	= 2		'--- ﾏｽﾀﾃﾞｰﾀ取得開始ｲﾝﾃﾞｯｸｽ
 const P_CON_INDEX_CODE		= 0		'--- ｺｰﾄﾞ
@@ -1556,6 +1556,7 @@ Dim xSql
 Dim xData
 Dim xResult
 
+	afGetMeisaiF2Flg = 0
 	xSql = ""
 	xSql = xSql & " SELECT 支払明細2表示ﾌﾗｸﾞ"
 	xSql = xSql & "   FROM M_売上基本 WITH(NOLOCK)"
@@ -1566,7 +1567,7 @@ Dim xResult
 		Case SQL_NG
 		'ｴﾗｰ
 			Call csOutputLogTxt(Err.number, "afGetMeisaiF2Flg(meisai.asp):" & Err.Description & "【SQL】" & xSql, "Error",Session("PROCID"))
-			afGetMeisaiF2Flg = 0
+            Exit Function
 		Case SQL_DATA_NONE
 		'ﾃﾞｰﾀ無し
 		Case SQL_SUCCESS
