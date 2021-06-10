@@ -419,10 +419,8 @@ Response.Charset = "Shift_JIS"
             xSireName = apstrListTbl(P_CON_COL_KAKUNIN_SIRE_NM, xIdx)
 %>
                 <tr>
-    				<td colspan="4" bgcolor="#FF6600" height="25px">
-    					<font color="White"> 
-    						<% = "　申請元仕入先：（" & xSireKigyoCd & ")" & xSireName %>
-    					</font>
+    				<td colspan="4" bgcolor=#FF3300 height="25px">
+    				<% = "　申請元仕入先：（" & xSireKigyoCd & ")" & xSireName %>
     				</td>
     			</tr>
 <%
