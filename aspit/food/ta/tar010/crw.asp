@@ -140,6 +140,7 @@ Sub asMakeMain()
 '*            : Rev 15.05.29 No.15_060 取消項目追加及びレシート取消情報内訳機能 by 力久
 '*            : Rev 17.8.28  No.17_041 SVA_売上日報のINSERTにおけるタイムアウト改善 by 松尾
 '*            : Rev 19.08.29 No.18_015 軽減税率対応(s-57)  by 白水
+'*            : Rev 21.6.14   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 	Dim apintRecCont		'ｶｳﾝﾄ
 	Dim xSql				'SQL
@@ -242,6 +243,15 @@ Sub asMakeMain()
 	xDataFlg = false	
 	apstrDateF_F = ""
 	apstrDateT_T = ""
+
+    'ワークテーブルのデータ削除
+    If (afDelWork_UriageNipo = False) Then
+        Exit Sub
+    End If
+    If (afDelWork_UriageNipoTicket = False) Then
+        Exit Sub
+    End If
+
 	'◆ メイン処理 ◆
 		'表示対象企業取得(企業単位)
 		xSql = " SELECT M_企業.企業CD,決算日,決算月,月度ﾌﾗｸﾞ,年度ﾌﾗｸﾞ,企業略称,IsNull(端数値引区分,0),IsNull(分析金額,0)"
@@ -4460,6 +4470,78 @@ Dim xResult
     End Select
 	
 	afJudgeGoukeiOutput = xResult
+
+End Function
+
+Function  afDelWork_UriageNipo()
+'************************************************************************
+'*	関数名			: Function afDelWork_UriageNipo
+'*	機能概要		: SVA_売上日報データ削除
+'*	引数			: 無し
+'*	備考			:
+'*	更新履歴		: Rev.21.6.14 新規作成 by 倉元
+'************************************************************************
+    Dim xSql
+    Dim xCnt
+	Dim xParameterList
+    Dim xResult
+
+	afDelWork_UriageNipo = False
+	
+    Set xParameterList = New ParameterList
+
+	xSql = ""
+	xSql = xSql & "DELETE "
+	xSql = xSql & "FROM SVA_売上日報 "
+	xSql = xSql & "WHERE SESSIONID = '" & SESSION.SessionID & "'"
+	xSql = xSql & "  AND 作成日時 = '" & apstrNow & "'"
+
+	'SQL実行
+    xResult = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afDelWork_UriageNipo(crw.asp)", SESSION("PROCID"), False)
+	Select Case xResult
+		Case SQL_NG
+			Call asOutputLogTxt("afDelWork_UriageNipo(crw.asp)",xSql,"", SESSION("PROCID"))
+			apintErrCd = P_CON_ERR_DATABASE_ERROR
+			Exit Function
+	End Select
+	
+	afDelWork_UriageNipo = True
+
+End Function
+
+Function  afDelWork_UriageNipoTicket()
+'************************************************************************
+'*	関数名			: Function afDelWork_UriageNipoTicket
+'*	機能概要		: SVA_売上日報データ削除
+'*	引数			: 無し
+'*	備考			:
+'*	更新履歴		: Rev.21.6.14 新規作成 by 倉元
+'************************************************************************
+    Dim xSql
+    Dim xCnt
+	Dim xParameterList
+    Dim xResult
+
+	afDelWork_UriageNipoTicket = False
+	
+    Set xParameterList = New ParameterList
+
+	xSql = ""
+	xSql = xSql & "DELETE "
+	xSql = xSql & "FROM SVA_売上日報_ﾁｹｯﾄ "
+	xSql = xSql & "WHERE SESSIONID = '" & SESSION.SessionID & "'"
+	xSql = xSql & "  AND 作成日時 = '" & apstrNow & "'"
+
+	'SQL実行
+    xResult = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afDelWork_UriageNipoTicket(crw.asp)", SESSION("PROCID"), False)
+	Select Case xResult
+		Case SQL_NG
+			Call asOutputLogTxt("afDelWork_UriageNipoTicket(crw.asp)",xSql,"", SESSION("PROCID"))
+			apintErrCd = P_CON_ERR_DATABASE_ERROR
+			Exit Function
+	End Select
+	
+	afDelWork_UriageNipoTicket = True
 
 End Function
 %>

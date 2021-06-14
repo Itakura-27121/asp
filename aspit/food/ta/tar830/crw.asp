@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴　: Rev.11.7.13 新規作成 by 田坂
 '*            : Rev 14.10.21 includeファイルの変更  by 末永
 '*            : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
+'*            : Rev 21.6.10   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 Dim rptServer
 Dim fName
@@ -90,6 +91,7 @@ Dim iWhichRpt
 '*	更新履歴  : Rev.11.7.13 新規作成 by 田坂
 '*			  : Rev 12.1.26 NEC/日幸商事(No337)　対応　by　高木
 '*            : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
+'*            : Rev 21.6.10   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 Sub asMain()
 	Dim xIdx
@@ -250,6 +252,12 @@ On Error Resume Next
 	Dim xIdx_MeisaiTenpo
 	Dim xTempTenpoCode
 	xIdx_MeisaiTenpo = 0
+
+    'ワークテーブルのデータ削除
+    If (afDelWork_NewaribikiMeisai = False) Then
+        Exit Sub
+    End If
+
 	'▽▽▽▽▽ 企業分ループ - ここから ▽▽▽▽▽
 	For xIdx = 0 To UBound(aparrKigyoTbl, 2)
 
@@ -594,12 +602,15 @@ End Function
 '*	更新履歴  : Rev.11.7.13 新規作成 by 田坂
 '*			  : Rev 12.1.26 NEC/日幸商事(No337)　対応　by　高木
 '*            : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
+'*            : Rev 21.6.10   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 Function afInsertWorkData()
 	Const CON_NEBIKI_MAX1 = 15
 	Const CON_NEBIKI_MAX2 = 91
 	Const CON_SHIHARAI_MAX1 = 21
-	Const CON_SHIHARAI_MAX2 = 42
+	Const CON_SHIHARAI_MAX2 = 42 'M_売上基本.支払明細2表示ﾌﾗｸﾞ=0の場合の取得範囲
+	Const CON_SHIHARAI_MAX3 = 99 'M_売上基本.支払明細2表示ﾌﾗｸﾞ=1の場合の取得範囲
+
 	Dim xSql
 	Dim xIdx
 	Dim xTempTable
@@ -644,8 +655,8 @@ Function afInsertWorkData()
 		End Select
 
 		xSql = xSql & " SELECT"
-        xSql = xSql & "     '" & Session.SessionID & "' SESSIONID"
-        xSql = xSql & "     , '" & apstrSysDate & "' 作成日時"
+        xSql = xSql & "     '" & apstrSysDate & "' 作成日時"
+        xSql = xSql & "     , '" & CStr(Session("AspitId")) & "' AspitId"
 		xSql = xSql & "     , KAI.企業CD"
 		xSql = xSql & "     , 0 企業CDL"
 		xSql = xSql & "     , '' 企業名称L"
@@ -1311,7 +1322,64 @@ Function afInsertWorkData()
 		xWkSql = xWkSql & "                     , A2.計40回数"
 		xWkSql = xWkSql & "                     , A2.計41回数"
 		xWkSql = xWkSql & "                     , A2.計42回数"
-		xWkSql = xWkSql & "                 FROM"
+		xWkSql = xWkSql & "                     , A2.計43回数"
+		xWkSql = xWkSql & "                     , A2.計44回数"
+		xWkSql = xWkSql & "                     , A2.計45回数"
+		xWkSql = xWkSql & "                     , A2.計46回数"
+		xWkSql = xWkSql & "                     , A2.計47回数"
+		xWkSql = xWkSql & "                     , A2.計48回数"
+		xWkSql = xWkSql & "                     , A2.計49回数"
+		xWkSql = xWkSql & "                     , A2.計50回数"
+		xWkSql = xWkSql & "                     , A2.計51回数"
+		xWkSql = xWkSql & "                     , A2.計52回数"
+		xWkSql = xWkSql & "                     , A2.計53回数"
+		xWkSql = xWkSql & "                     , A2.計54回数"
+		xWkSql = xWkSql & "                     , A2.計55回数"
+		xWkSql = xWkSql & "                     , A2.計56回数"
+		xWkSql = xWkSql & "                     , A2.計57回数"
+		xWkSql = xWkSql & "                     , A2.計58回数"
+		xWkSql = xWkSql & "                     , A2.計59回数"
+		xWkSql = xWkSql & "                     , A2.計60回数"
+		xWkSql = xWkSql & "                     , A2.計61回数"
+		xWkSql = xWkSql & "                     , A2.計62回数"
+		xWkSql = xWkSql & "                     , A2.計63回数"
+		xWkSql = xWkSql & "                     , A2.計64回数"
+		xWkSql = xWkSql & "                     , A2.計65回数"
+		xWkSql = xWkSql & "                     , A2.計66回数"
+		xWkSql = xWkSql & "                     , A2.計67回数"
+		xWkSql = xWkSql & "                     , A2.計68回数"
+		xWkSql = xWkSql & "                     , A2.計69回数"
+		xWkSql = xWkSql & "                     , A2.計70回数"
+		xWkSql = xWkSql & "                     , A2.計71回数"
+		xWkSql = xWkSql & "                     , A2.計72回数"
+		xWkSql = xWkSql & "                     , A2.計73回数"
+		xWkSql = xWkSql & "                     , A2.計74回数"
+		xWkSql = xWkSql & "                     , A2.計75回数"
+		xWkSql = xWkSql & "                     , A2.計76回数"
+		xWkSql = xWkSql & "                     , A2.計77回数"
+		xWkSql = xWkSql & "                     , A2.計78回数"
+		xWkSql = xWkSql & "                     , A2.計79回数"
+		xWkSql = xWkSql & "                     , A2.計80回数"
+		xWkSql = xWkSql & "                     , A2.計81回数"
+		xWkSql = xWkSql & "                     , A2.計82回数"
+		xWkSql = xWkSql & "                     , A2.計83回数"
+		xWkSql = xWkSql & "                     , A2.計84回数"
+		xWkSql = xWkSql & "                     , A2.計85回数"
+		xWkSql = xWkSql & "                     , A2.計86回数"
+		xWkSql = xWkSql & "                     , A2.計87回数"
+		xWkSql = xWkSql & "                     , A2.計88回数"
+		xWkSql = xWkSql & "                     , A2.計89回数"
+		xWkSql = xWkSql & "                     , A2.計90回数"
+		xWkSql = xWkSql & "                     , A2.計91回数"
+		xWkSql = xWkSql & "                     , A2.計92回数"
+		xWkSql = xWkSql & "                     , A2.計93回数"
+		xWkSql = xWkSql & "                     , A2.計94回数"
+		xWkSql = xWkSql & "                     , A2.計95回数"
+		xWkSql = xWkSql & "                     , A2.計96回数"
+		xWkSql = xWkSql & "                     , A2.計97回数"
+		xWkSql = xWkSql & "                     , A2.計98回数"
+		xWkSql = xWkSql & "                     , A2.計99回数"
+    	xWkSql = xWkSql & "                 FROM"
 		xWkSql = xWkSql & "                     " & xTempTable
 		xWkSql = xWkSql & "                     LEFT JOIN "
 		xWkSql = xWkSql & "                     " & xTempTable2
@@ -1367,6 +1435,63 @@ Function afInsertWorkData()
 		xWkSql = xWkSql & "                     , 計40回数"
 		xWkSql = xWkSql & "                     , 計41回数"
 		xWkSql = xWkSql & "                     , 計42回数"
+		xWkSql = xWkSql & "                     , 計43回数"
+		xWkSql = xWkSql & "                     , 計44回数"
+		xWkSql = xWkSql & "                     , 計45回数"
+		xWkSql = xWkSql & "                     , 計46回数"
+		xWkSql = xWkSql & "                     , 計47回数"
+		xWkSql = xWkSql & "                     , 計48回数"
+		xWkSql = xWkSql & "                     , 計49回数"
+		xWkSql = xWkSql & "                     , 計50回数"
+		xWkSql = xWkSql & "                     , 計51回数"
+		xWkSql = xWkSql & "                     , 計52回数"
+		xWkSql = xWkSql & "                     , 計53回数"
+		xWkSql = xWkSql & "                     , 計54回数"
+		xWkSql = xWkSql & "                     , 計55回数"
+		xWkSql = xWkSql & "                     , 計56回数"
+		xWkSql = xWkSql & "                     , 計57回数"
+		xWkSql = xWkSql & "                     , 計58回数"
+		xWkSql = xWkSql & "                     , 計59回数"
+		xWkSql = xWkSql & "                     , 計60回数"
+		xWkSql = xWkSql & "                     , 計61回数"
+		xWkSql = xWkSql & "                     , 計62回数"
+		xWkSql = xWkSql & "                     , 計63回数"
+		xWkSql = xWkSql & "                     , 計64回数"
+		xWkSql = xWkSql & "                     , 計65回数"
+		xWkSql = xWkSql & "                     , 計66回数"
+		xWkSql = xWkSql & "                     , 計67回数"
+		xWkSql = xWkSql & "                     , 計68回数"
+		xWkSql = xWkSql & "                     , 計69回数"
+		xWkSql = xWkSql & "                     , 計70回数"
+		xWkSql = xWkSql & "                     , 計71回数"
+		xWkSql = xWkSql & "                     , 計72回数"
+		xWkSql = xWkSql & "                     , 計73回数"
+		xWkSql = xWkSql & "                     , 計74回数"
+		xWkSql = xWkSql & "                     , 計75回数"
+		xWkSql = xWkSql & "                     , 計76回数"
+		xWkSql = xWkSql & "                     , 計77回数"
+		xWkSql = xWkSql & "                     , 計78回数"
+		xWkSql = xWkSql & "                     , 計79回数"
+		xWkSql = xWkSql & "                     , 計80回数"
+		xWkSql = xWkSql & "                     , 計81回数"
+		xWkSql = xWkSql & "                     , 計82回数"
+		xWkSql = xWkSql & "                     , 計83回数"
+		xWkSql = xWkSql & "                     , 計84回数"
+		xWkSql = xWkSql & "                     , 計85回数"
+		xWkSql = xWkSql & "                     , 計86回数"
+		xWkSql = xWkSql & "                     , 計87回数"
+		xWkSql = xWkSql & "                     , 計88回数"
+		xWkSql = xWkSql & "                     , 計89回数"
+		xWkSql = xWkSql & "                     , 計90回数"
+		xWkSql = xWkSql & "                     , 計91回数"
+		xWkSql = xWkSql & "                     , 計92回数"
+		xWkSql = xWkSql & "                     , 計93回数"
+		xWkSql = xWkSql & "                     , 計94回数"
+		xWkSql = xWkSql & "                     , 計95回数"
+		xWkSql = xWkSql & "                     , 計96回数"
+		xWkSql = xWkSql & "                     , 計97回数"
+		xWkSql = xWkSql & "                     , 計98回数"
+		xWkSql = xWkSql & "                     , 計99回数"
 		xWkSql = xWkSql & "                 )"
 		xWkSql = xWkSql & "             ) AS KA"
 		xWkSql = xWkSql & "     ) KAI "
@@ -1433,6 +1558,63 @@ Function afInsertWorkData()
 		xWkSql = xWkSql & "                     , A2.計40金額"
 		xWkSql = xWkSql & "                     , A2.計41金額"
 		xWkSql = xWkSql & "                     , A2.計42金額"
+		xWkSql = xWkSql & "                     , A2.計43金額"
+		xWkSql = xWkSql & "                     , A2.計44金額"
+		xWkSql = xWkSql & "                     , A2.計45金額"
+		xWkSql = xWkSql & "                     , A2.計46金額"
+		xWkSql = xWkSql & "                     , A2.計47金額"
+		xWkSql = xWkSql & "                     , A2.計48金額"
+		xWkSql = xWkSql & "                     , A2.計49金額"
+		xWkSql = xWkSql & "                     , A2.計50金額"
+		xWkSql = xWkSql & "                     , A2.計51金額"
+		xWkSql = xWkSql & "                     , A2.計52金額"
+		xWkSql = xWkSql & "                     , A2.計53金額"
+		xWkSql = xWkSql & "                     , A2.計54金額"
+		xWkSql = xWkSql & "                     , A2.計55金額"
+		xWkSql = xWkSql & "                     , A2.計56金額"
+		xWkSql = xWkSql & "                     , A2.計57金額"
+		xWkSql = xWkSql & "                     , A2.計58金額"
+		xWkSql = xWkSql & "                     , A2.計59金額"
+		xWkSql = xWkSql & "                     , A2.計60金額"
+		xWkSql = xWkSql & "                     , A2.計61金額"
+		xWkSql = xWkSql & "                     , A2.計62金額"
+		xWkSql = xWkSql & "                     , A2.計63金額"
+		xWkSql = xWkSql & "                     , A2.計64金額"
+		xWkSql = xWkSql & "                     , A2.計65金額"
+		xWkSql = xWkSql & "                     , A2.計66金額"
+		xWkSql = xWkSql & "                     , A2.計67金額"
+		xWkSql = xWkSql & "                     , A2.計68金額"
+		xWkSql = xWkSql & "                     , A2.計69金額"
+		xWkSql = xWkSql & "                     , A2.計70金額"
+		xWkSql = xWkSql & "                     , A2.計71金額"
+		xWkSql = xWkSql & "                     , A2.計72金額"
+		xWkSql = xWkSql & "                     , A2.計73金額"
+		xWkSql = xWkSql & "                     , A2.計74金額"
+		xWkSql = xWkSql & "                     , A2.計75金額"
+		xWkSql = xWkSql & "                     , A2.計76金額"
+		xWkSql = xWkSql & "                     , A2.計77金額"
+		xWkSql = xWkSql & "                     , A2.計78金額"
+		xWkSql = xWkSql & "                     , A2.計79金額"
+		xWkSql = xWkSql & "                     , A2.計80金額"
+		xWkSql = xWkSql & "                     , A2.計81金額"
+		xWkSql = xWkSql & "                     , A2.計82金額"
+		xWkSql = xWkSql & "                     , A2.計83金額"
+		xWkSql = xWkSql & "                     , A2.計84金額"
+		xWkSql = xWkSql & "                     , A2.計85金額"
+		xWkSql = xWkSql & "                     , A2.計86金額"
+		xWkSql = xWkSql & "                     , A2.計87金額"
+		xWkSql = xWkSql & "                     , A2.計88金額"
+		xWkSql = xWkSql & "                     , A2.計89金額"
+		xWkSql = xWkSql & "                     , A2.計90金額"
+		xWkSql = xWkSql & "                     , A2.計91金額"
+		xWkSql = xWkSql & "                     , A2.計92金額"
+		xWkSql = xWkSql & "                     , A2.計93金額"
+		xWkSql = xWkSql & "                     , A2.計94金額"
+		xWkSql = xWkSql & "                     , A2.計95金額"
+		xWkSql = xWkSql & "                     , A2.計96金額"
+		xWkSql = xWkSql & "                     , A2.計97金額"
+		xWkSql = xWkSql & "                     , A2.計98金額"
+		xWkSql = xWkSql & "                     , A2.計99金額"
 		xWkSql = xWkSql & "                 FROM"
 		xWkSql = xWkSql & "                     " & xTempTable
 		xWkSql = xWkSql & "                     LEFT JOIN "
@@ -1489,6 +1671,63 @@ Function afInsertWorkData()
 		xWkSql = xWkSql & "                     , 計40金額"
 		xWkSql = xWkSql & "                     , 計41金額"
 		xWkSql = xWkSql & "                     , 計42金額"
+		xWkSql = xWkSql & "                     , 計43金額"
+		xWkSql = xWkSql & "                     , 計44金額"
+		xWkSql = xWkSql & "                     , 計45金額"
+		xWkSql = xWkSql & "                     , 計46金額"
+		xWkSql = xWkSql & "                     , 計47金額"
+		xWkSql = xWkSql & "                     , 計48金額"
+		xWkSql = xWkSql & "                     , 計49金額"
+		xWkSql = xWkSql & "                     , 計50金額"
+		xWkSql = xWkSql & "                     , 計51金額"
+		xWkSql = xWkSql & "                     , 計52金額"
+		xWkSql = xWkSql & "                     , 計53金額"
+		xWkSql = xWkSql & "                     , 計54金額"
+		xWkSql = xWkSql & "                     , 計55金額"
+		xWkSql = xWkSql & "                     , 計56金額"
+		xWkSql = xWkSql & "                     , 計57金額"
+		xWkSql = xWkSql & "                     , 計58金額"
+		xWkSql = xWkSql & "                     , 計59金額"
+		xWkSql = xWkSql & "                     , 計60金額"
+		xWkSql = xWkSql & "                     , 計61金額"
+		xWkSql = xWkSql & "                     , 計62金額"
+		xWkSql = xWkSql & "                     , 計63金額"
+		xWkSql = xWkSql & "                     , 計64金額"
+		xWkSql = xWkSql & "                     , 計65金額"
+		xWkSql = xWkSql & "                     , 計66金額"
+		xWkSql = xWkSql & "                     , 計67金額"
+		xWkSql = xWkSql & "                     , 計68金額"
+		xWkSql = xWkSql & "                     , 計69金額"
+		xWkSql = xWkSql & "                     , 計70金額"
+		xWkSql = xWkSql & "                     , 計71金額"
+		xWkSql = xWkSql & "                     , 計72金額"
+		xWkSql = xWkSql & "                     , 計73金額"
+		xWkSql = xWkSql & "                     , 計74金額"
+		xWkSql = xWkSql & "                     , 計75金額"
+		xWkSql = xWkSql & "                     , 計76金額"
+		xWkSql = xWkSql & "                     , 計77金額"
+		xWkSql = xWkSql & "                     , 計78金額"
+		xWkSql = xWkSql & "                     , 計79金額"
+		xWkSql = xWkSql & "                     , 計80金額"
+		xWkSql = xWkSql & "                     , 計81金額"
+		xWkSql = xWkSql & "                     , 計82金額"
+		xWkSql = xWkSql & "                     , 計83金額"
+		xWkSql = xWkSql & "                     , 計84金額"
+		xWkSql = xWkSql & "                     , 計85金額"
+		xWkSql = xWkSql & "                     , 計86金額"
+		xWkSql = xWkSql & "                     , 計87金額"
+		xWkSql = xWkSql & "                     , 計88金額"
+		xWkSql = xWkSql & "                     , 計89金額"
+		xWkSql = xWkSql & "                     , 計90金額"
+		xWkSql = xWkSql & "                     , 計91金額"
+		xWkSql = xWkSql & "                     , 計92金額"
+		xWkSql = xWkSql & "                     , 計93金額"
+		xWkSql = xWkSql & "                     , 計94金額"
+		xWkSql = xWkSql & "                     , 計95金額"
+		xWkSql = xWkSql & "                     , 計96金額"
+		xWkSql = xWkSql & "                     , 計97金額"
+		xWkSql = xWkSql & "                     , 計98金額"
+		xWkSql = xWkSql & "                     , 計99金額"
 		xWkSql = xWkSql & "                 )"
 		xWkSql = xWkSql & "             ) AS KI"
 		xWkSql = xWkSql & "     ) KIN "
@@ -1654,8 +1893,8 @@ Function afInsertWorkData()
 			
 		'--- ■ｸﾚｼﾞｯﾄ売上ﾃﾞｰﾀ取得
 			xSql = xSql & " SELECT"
-			xSql = xSql & "     '" & Session.SessionID & "' SESSIONID"
-			xSql = xSql & "     , '" & apstrSysDate & "' 作成日時"
+			xSql = xSql & "     '" & apstrSysDate & "' 作成日時"
+			xSql = xSql & "     , '" & CStr(Session("AspitId")) & "' AspitId"
 			xSql = xSql & "     , WK_ｸﾚｼﾞｯﾄF.企業CD"
 			xSql = xSql & "     , 0 企業CDL"
 			xSql = xSql & "     , '' 企業名称L"
@@ -1747,8 +1986,8 @@ Function afInsertWorkData()
 
 
 				xSql = xSql & " SELECT"
-				xSql = xSql & "     '" & Session.SessionID & "' SESSIONID"
-				xSql = xSql & "     , '" & apstrSysDate & "' 作成日時"
+				xSql = xSql & "     '" & apstrSysDate & "' 作成日時"
+				xSql = xSql & "     , '" & CStr(Session("AspitId")) & "' AspitId"
 				xSql = xSql & "     , WK_差分.企業CD"
 				xSql = xSql & "     , 0 企業CDL"
 				xSql = xSql & "     , '' 企業名称L"
@@ -1904,8 +2143,8 @@ Function afInsertWorkData()
 		end if
 		
 		xSql = xSql & " SELECT"
-        xSql = xSql & "     '" & Session.SessionID & "' SESSIONID"
-        xSql = xSql & "     , '" & apstrSysDate & "' 作成日時"
+        xSql = xSql & "     '" & apstrSysDate & "' 作成日時"
+        xSql = xSql & "     , '" & CStr(Session("AspitId")) & "' AspitId"
 		xSql = xSql & "     , KAI.企業CD"
 		xSql = xSql & "     , 0 企業CDL"
 		xSql = xSql & "     , '' 企業名称L"
@@ -2039,6 +2278,7 @@ End Function
 '*  戻り値　　: True:成功、False:失敗
 '*  備考　　　:
 '*  更新履歴　: Rev.11.7.13 新規作成 by 田坂
+'*            : Rev 21.6.10   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 Function afInsertWorkTotalData()
 	Dim xSql
@@ -2050,8 +2290,8 @@ on error resume next
 	xSql = ""
 	xSql = xSql & " INSERT INTO SVA_値割引明細支払内訳"
 	xSql = xSql & " SELECT"
-	xSql = xSql & "     SESSIONID"
-	xSql = xSql & "     , 作成日時"
+	xSql = xSql & "     作成日時"
+	xSql = xSql & "     , AspitId"
 	xSql = xSql & "     ,99999999 企業CD"
 	xSql = xSql & "     ,0 企業CDL"
 	xSql = xSql & "     , '' 企業名称L"
@@ -2078,11 +2318,11 @@ on error resume next
 	xSql = xSql & " FROM"
 	xSql = xSql & "     SVA_値割引明細支払内訳 "
 	xSql = xSql & " WHERE"
-	xSql = xSql & "     SESSIONID = '" & Session.SessionID & "'"
-	xSql = xSql & "     AND 作成日時 = '" & apstrSysDate & "'"
+	xSql = xSql & "     作成日時 = '" & apstrSysDate & "'"
+	xSql = xSql & "     AND AspitId = '" & CStr(Session("AspitId")) & "'"
 	xSql = xSql & " GROUP BY"
-	xSql = xSql & "     SESSIONID"
-	xSql = xSql & "     , 作成日時"
+	xSql = xSql & "     作成日時"
+	xSql = xSql & "     , AspitId"
 	xSql = xSql & "     , KEYCD"
 	xSql = xSql & "     , KEY名称"
 	Select Case Cint(Request("hidJyoken"))
@@ -2117,6 +2357,7 @@ End Function
 '*  備考　　　:
 '*  更新履歴　: Rev.11.7.13 新規作成 by 田坂
 '*            : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
+'*            : Rev 21.6.10   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 Function afUpdateWorkDataDisplayName()
 	Dim xSqlCommon
@@ -2149,8 +2390,8 @@ On Error Resume Next
 	xSql = xSql & "     , 企業名称R = " & xstrItemKigyoDisp_R
 	xSql = xSql & "  FROM SVA_値割引明細支払内訳"
 	xSql = xSql & xstrJoinSql
-	xSql = xSql & " WHERE SESSIONID = '" & Session.SessionID & "'"
-	xSql = xSql & "   AND 作成日時  = '" & apstrSysDate & "'"
+	xSql = xSql & " WHERE 作成日時 = '" & apstrSysDate & "'"
+	xSql = xSql & "   AND AspitId = '" & CStr(Session("AspitId")) & "'"
 	'SQL実行
 	objconn.execute xSql
 	If err <> 0 Then
@@ -2173,14 +2414,14 @@ On Error Resume Next
 	xSql = xSql & "         FROM"
 	xSql = xSql & "             SVA_値割引明細支払内訳 "
 	xSql = xSql & "         WHERE"
-	xSql = xSql & "             SESSIONID = '" & Session.SessionID & "'"
-	xSql = xSql & "             AND 作成日時 = '" & apstrSysDate & "'"
+	xSql = xSql & "             作成日時 = '" & apstrSysDate & "'"
+	xSql = xSql & "             AND AspitId = '" & CStr(Session("AspitId")) & "'"
 	xSql = xSql & "             AND 企業CD <> 99999999 "
 	xSql = xSql & "             AND 店舗CD <> 99999"
 	xSql = xSql & "     ) B "
 	xSql = xSql & " WHERE"
-	xSql = xSql & "     SESSIONID = '" & Session.SessionID & "'"
-	xSql = xSql & "     AND 作成日時 = '" & apstrSysDate & "'"
+	xSql = xSql & "     作成日時 = '" & apstrSysDate & "'"
+	xSql = xSql & "     AND AspitId = '" & CStr(Session("AspitId")) & "'"
 	xSql = xSql & "     AND 企業CD = 99999999 "
 	xSql = xSql & "     AND 店舗CD = 99999"
 	xSql = xSql & " "
@@ -2234,6 +2475,7 @@ End Function
 '*  備考　　　:
 '*  更新履歴　: Rev.11.7.13 新規作成 by 田坂
 '*            : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
+'*            : Rev 21.6.10   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 Function afOpenRpt()
 	Dim xSql
@@ -2248,7 +2490,7 @@ On Error Resume Next
 	xSql = xSql & "SELECT *"
 	xSql = xSql & "     , Right('0000000' + Convert(Varchar, 企業CD), 8) + Right('0000' + Convert(Varchar, 店舗CD), 5) AS 改ページキー"
 	xSql = xSql & "  FROM SVA_値割引明細支払内訳"
-	xSql = xSql & " WHERE SESSIONID = '" & Session.SessionID & "'"
+	xSql = xSql & " WHERE AspitId = '" & CStr(Session("AspitId")) & "'"
 	Select Case Cint(Request("processing"))
     Case P_CON_PHASE_PDFALL,P_CON_PHASE_PDFSELECT
 		xSql = xSql & "   AND 作成日時 = '" & Request("CreateDate") & "'"
@@ -2772,6 +3014,7 @@ End Function
 '*  備考　　:
 '*  更新履歴: Rev.11.7.13 新規作成 by 田坂
 '*          : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
+'*          : Rev 21.6.10   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 Function afGetTenpo(ByRef rTenpoDataTbl,ByRef rTenpoDataCnt)
 	Dim xSql
@@ -2808,8 +3051,8 @@ Function afGetTenpo(ByRef rTenpoDataTbl,ByRef rTenpoDataCnt)
 	xSql = xSql & "         FROM"
 	xSql = xSql & "             SVA_値割引明細支払内訳 E "
 	xSql = xSql & "         WHERE"
-	xSql = xSql & "             E.SESSIONID = '" & Session.SessionID & "'"
-	xSql = xSql & "             AND E.作成日時 = '" & apstrSysDate & "'"
+	xSql = xSql & "             E.作成日時 = '" & apstrSysDate & "'"
+	xSql = xSql & "             AND E.AspitId = '" & CStr(Session("AspitId")) & "'"
 	xSql = xSql & "     ) W "
 	xSql = xSql & "     LEFT JOIN " & xTblNm & " M"
 	xSql = xSql & "         ON W.企業CD = M.表示企業CD "
@@ -3078,6 +3321,7 @@ End Function
 '*  備考　　:
 '*  更新履歴: Rev.11.7.13 新規作成 by 田坂
 '*          : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
+'*          : Rev 21.6.10   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 Function afGetMeisaiData(ByRef rMeisaiDataTbl,ByRef rMeisaiDataCnt)
 	Dim xSql
@@ -3094,8 +3338,8 @@ Function afGetMeisaiData(ByRef rMeisaiDataTbl,ByRef rMeisaiDataCnt)
 	xSql = xSql & " FROM"
 	xSql = xSql & "     SVA_値割引明細支払内訳 A "
 	xSql = xSql & " WHERE"
-	xSql = xSql & "     A.SESSIONID = '" & Session.SessionID & "'"
-	xSql = xSql & "     AND A.作成日時 = '" & Request("CreateDate") & "'"
+	xSql = xSql & "     A.作成日時 = '" & Request("CreateDate") & "'"
+	xSql = xSql & "     AND A.AspitId = '" & CStr(Session("AspitId")) & "'"
 	xSql = xSql & "     AND RIGHT ('0000000' + CONVERT(VARCHAR, A.企業CD), 8) + RIGHT ('0000' + CONVERT(VARCHAR, A.店舗CD), 5) = '" & Request("TenpoCD") & "'"
 	xSql = xSql & "     AND A.KEYCD = " & Request("Naiyou")
 	xSql = xSql & " ORDER BY"
@@ -3208,6 +3452,7 @@ End Function
 '*  備考　　:
 '*  更新履歴: Rev.11.8.20 新規作成 by 田坂
 '*          : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
+'*          : Rev 21.6.10   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 Function afGetAllDataCount(ByRef rMeisaiDataCnt)
 	Dim xSql
@@ -3221,7 +3466,7 @@ Function afGetAllDataCount(ByRef rMeisaiDataCnt)
 	xSql = xSql & " FROM"
 	xSql = xSql & "     SVA_値割引明細支払内訳 S "
 	xSql = xSql & " WHERE"
-	xSql = xSql & "     S.SESSIONID = '" & Session.SessionID & "'"
+	xSql = xSql & "     S.AspitId = '" & CStr(Session("AspitId")) & "'"
 	Select Case Cint(Request("processing"))
     Case P_CON_PHASE_SEARCH
 		xSql = xSql & "     AND S.作成日時 = '" & apstrSysDate & "'"
@@ -3244,4 +3489,43 @@ Function afGetAllDataCount(ByRef rMeisaiDataCnt)
 	afGetAllDataCount = True
 
 End Function
+
+'************************************************************************
+'*	関数名			: Function afDelNewaribikiMeisaiData
+'*	機能概要		: SVA_値割引明細支払内訳データ削除
+'*	引数			: 無し
+'*	備考			:
+'*	更新履歴		: Rev.21.6.9 新規作成 by 倉元
+'************************************************************************
+Function  afDelWork_NewaribikiMeisai()
+    Dim xSql
+    Dim xCnt
+	Dim xParameterList
+    Dim xResult
+
+	afDelWork_NewaribikiMeisai = False
+	
+    Set xParameterList = New ParameterList
+
+	xSql = ""
+	xSql = xSql & "DELETE "
+	xSql = xSql & "FROM SVA_値割引明細支払内訳 "
+	xSql = xSql & "WHERE 作成日時 = '" & apstrSysDate & "'"
+	xSql = xSql & "  AND AspitId = '" & CStr(Session("AspitId")) & "'"
+
+	'SQL実行
+    xResult = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afDelWork_NewaribikiMeisai(crw.asp)", SESSION("PROCID"), False)
+	'xResult = cfExecuteSql(xSql,xParameterList,apstrProcId)
+	Select Case xResult
+		Case SQL_NG
+			Call asOutputLogTxt("afGetAllDataCount","crw.asp",xSql,"", apstrProcId)
+			apintErrCd = P_CON_ERR_DATABASE_ERROR
+			asErrorHTML()
+			Exit Function
+	End Select
+	
+	afDelWork_NewaribikiMeisai = True
+
+End Function
+
 %>
