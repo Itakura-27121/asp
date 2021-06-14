@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 18.9.26 copy_meisai.asp -->
+<!-- Rev 21.6.14 copy_meisai.asp -->
 
 <%
 '************************************************************************
@@ -17,6 +17,7 @@ Response.Charset = "Shift_JIS"
 '*  備考　　　:
 '*  更新履歴　: Rev 11.10.15 新規作成 by 吉村
 '*          　: Rev 18.9.26 【保守対応】タイムアウトエラー対応(help-3166) by tamura
+'*            : Rev 21.6.14  No.255 【保守対応】【相談】店舗価格マスタを複写しようとすると非同期通信エラーが出たり表示に時間がかかる（help-6782） by 鈴木
 '************************************************************************
 
 '************************************************************************
@@ -149,6 +150,7 @@ Function afGetSakiKensuFcSql()
 '*	備考			:
 '*	更新履歴		: Rev 11.10.25  新規作成 by 吉村
 '*                  : Rev 18.9.26 【保守対応】タイムアウトエラー対応(help-3166) by tamura
+'*                  : Rev 21.6.14  No.255 【保守対応】【相談】店舗価格マスタを複写しようとすると非同期通信エラーが出たり表示に時間がかかる（help-6782） by 鈴木
 '************************************************************************
 Dim xFcList
 Dim xFcListStr
@@ -219,7 +221,7 @@ Dim xIdx
 	xStr = xStr & "    AND 開始日 = '0000/00/00'"
 	If apSearchCopyDest_ChkToriatukai <> 1 Then
 		xStr = xStr & "    AND EXISTS ("
-		xStr = xStr & "     SELECT 'X' FROM VM_店舗使用食材一覧"
+		xStr = xStr & "     SELECT 'X' FROM VM_店舗使用食材一覧_2018 AS VM_店舗使用食材一覧"
 		xStr = xStr & "     WHERE VM_店舗使用食材一覧.企業CD = M_店舗仕入単価設定.企業CD"
 		xStr = xStr & "       AND VM_店舗使用食材一覧.仕入先CD = M_店舗仕入単価設定.仕入先CD"
 		xStr = xStr & "       AND VM_店舗使用食材一覧.FCｵｰﾅｰ企業CD = M_店舗仕入単価設定.FCｵｰﾅｰ企業CD"
@@ -251,7 +253,7 @@ Dim xIdx
 	xStr = xStr & "    AND 開始日 = '0000/00/00'"
 	If apSearchCopyDest_ChkToriatukai <> 1 Then
 		xStr = xStr & "    AND EXISTS ("
-		xStr = xStr & "     SELECT 'X' FROM VM_店舗使用食材一覧"
+		xStr = xStr & "     SELECT 'X' FROM VM_店舗使用食材一覧_2018 AS VM_店舗使用食材一覧"
 		xStr = xStr & "     WHERE VM_店舗使用食材一覧.企業CD = M_店舗仕入単価設定.企業CD"
 		'xStr = xStr & "       AND VM_店舗使用食材一覧.仕入先CD = M_店舗仕入単価設定.仕入先CD"
 		xStr = xStr & "       AND VM_店舗使用食材一覧.FCｵｰﾅｰ企業CD = M_店舗仕入単価設定.FCｵｰﾅｰ企業CD"
@@ -291,6 +293,7 @@ Function afGetSakiKensuTempoSql()
 '*	備考			:
 '*	更新履歴		: Rev 11.10.25  新規作成 by 吉村
 '*                  : Rev 18.9.26 【保守対応】タイムアウトエラー対応(help-3166) by tamura
+'*                  : Rev 21.6.14  No.255 【保守対応】【相談】店舗価格マスタを複写しようとすると非同期通信エラーが出たり表示に時間がかかる（help-6782） by 鈴木
 '************************************************************************
 	
 	'SQL文
@@ -348,7 +351,7 @@ Function afGetSakiKensuTempoSql()
 	xStr = xStr & "    AND 開始日 = '0000/00/00'"
 	If apSearchCopyDest_ChkToriatukai <> 1 Then
 		xStr = xStr & "    AND EXISTS ("
-		xStr = xStr & "     SELECT 'X' FROM VM_店舗使用食材一覧"
+		xStr = xStr & "     SELECT 'X' FROM VM_店舗使用食材一覧_2018 AS VM_店舗使用食材一覧"
 		xStr = xStr & "     WHERE VM_店舗使用食材一覧.企業CD = M_店舗仕入単価設定.企業CD"
 		xStr = xStr & "       AND VM_店舗使用食材一覧.仕入先CD = M_店舗仕入単価設定.仕入先CD"
 		xStr = xStr & "       AND VM_店舗使用食材一覧.店舗CD = M_店舗仕入単価設定.店舗CD"
@@ -380,7 +383,7 @@ Function afGetSakiKensuTempoSql()
 	xStr = xStr & "    AND 開始日 = '0000/00/00'"
 	If apSearchCopyDest_ChkToriatukai <> 1 Then
 		xStr = xStr & "    AND EXISTS ("
-		xStr = xStr & "     SELECT 'X' FROM VM_店舗使用食材一覧"
+		xStr = xStr & "     SELECT 'X' FROM VM_店舗使用食材一覧_2018 AS VM_店舗使用食材一覧"
 		xStr = xStr & "     WHERE VM_店舗使用食材一覧.企業CD = M_店舗仕入単価設定.企業CD"
 		'xStr = xStr & "       AND VM_店舗使用食材一覧.仕入先CD = M_店舗仕入単価設定.仕入先CD"
 		xStr = xStr & "       AND VM_店舗使用食材一覧.店舗CD = M_店舗仕入単価設定.店舗CD"
