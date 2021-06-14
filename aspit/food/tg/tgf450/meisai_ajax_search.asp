@@ -55,6 +55,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 16.01.29 No.15_021 生産管理(ベーカリー店舗内向け) by 佐藤
 '*              : Rev 16.5.24  No.15_021 生産管理(ベーカリー店舗内向け) 2次ﾌｪｰｽﾞ by 高木
 '*              : Rev 21.1.22  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
+'*              : Rev 21.6.14  No.254 【保守対応】廃棄入力の検索時間（help-6798） by 鈴木
 '************************************************************************
 	'■変数宣言
 	Dim xintList				'選択データの値（企業CD）
@@ -887,6 +888,7 @@ Function afCreateWK_Meisai_Search(vKigyoCd, vTenpoIndex)
 '*              : Rev 15.9.16  発注分類不具合対応および共通化対応 by 末永
 '*              : Rev 16.1.29  No.15_021 生産管理(ベーカリー店舗内向け)廃棄理由の初期値設定対応 by 佐藤
 '*              : Rev 16.5.24  NOLOCKヒント追加 by 高木
+'*              : Rev 21.6.14  No.254 【保守対応】廃棄入力の検索時間（help-6798） タイムアウト秒数延長 by 鈴木
 '************************************************************************
 Dim xSql
 Dim xParameterList
@@ -2026,7 +2028,9 @@ Dim xObjArgument
 
         Set xObjArgument = Nothing
     End If
-
+	
+	'タイムアウト秒数延長
+	xParameterList.CommandTimeout = 60
 	'INSERT実行
     xResultCode = cfExecuteSql_CPT(xSql, xParameterList, apintMeisaiAllCnt, "afCreateWK_Meisai_Search(meisai_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
     If xResultCode <> SQL_SUCCESS Then
