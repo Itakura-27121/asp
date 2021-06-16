@@ -254,7 +254,7 @@ On Error Resume Next
 	xIdx_MeisaiTenpo = 0
 
     'ワークテーブルのデータ削除
-    If (afDelWork_NewaribikiMeisai = False) Then
+    If Not (afDelWork_NewaribikiMeisai()) Then
         Exit Sub
     End If
 
@@ -608,8 +608,7 @@ Function afInsertWorkData()
 	Const CON_NEBIKI_MAX1 = 15
 	Const CON_NEBIKI_MAX2 = 91
 	Const CON_SHIHARAI_MAX1 = 21
-	Const CON_SHIHARAI_MAX2 = 42 'M_売上基本.支払明細2表示ﾌﾗｸﾞ=0の場合の取得範囲
-	Const CON_SHIHARAI_MAX3 = 99 'M_売上基本.支払明細2表示ﾌﾗｸﾞ=1の場合の取得範囲
+	Const CON_SHIHARAI_MAX2 = 42
 
 	Dim xSql
 	Dim xIdx
@@ -2490,16 +2489,17 @@ On Error Resume Next
 	xSql = xSql & "SELECT *"
 	xSql = xSql & "     , Right('0000000' + Convert(Varchar, 企業CD), 8) + Right('0000' + Convert(Varchar, 店舗CD), 5) AS 改ページキー"
 	xSql = xSql & "  FROM SVA_値割引明細支払内訳"
-	xSql = xSql & " WHERE AspitId = '" & CStr(Session("AspitId")) & "'"
 	Select Case Cint(Request("processing"))
     Case P_CON_PHASE_PDFALL,P_CON_PHASE_PDFSELECT
-		xSql = xSql & "   AND 作成日時 = '" & Request("CreateDate") & "'"
+		xSql = xSql & " WHERE 作成日時 = '" & Request("CreateDate") & "'"
+		xSql = xSql & "   AND AspitId = '" & CStr(Session("AspitId")) & "'"
 		Select Case Cint(Request("processing"))
 		Case P_CON_PHASE_PDFSELECT
 			xSql = xSql & "   AND Right('0000' + Convert(Varchar, 店舗CD), 5) = '" & Right(Request("TenpoCD"),5) & "'"
 		End Select
 	Case Else
-		xSql = xSql & "   AND 作成日時 = '" & apstrSysDate & "'"
+		xSql = xSql & " WHERE 作成日時 = '" & apstrSysDate & "'"
+		xSql = xSql & "   AND AspitId = '" & CStr(Session("AspitId")) & "'"
 		Select Case Cint(Request("Shuturyoku"))
 		Case P_CON_SHUTURYOKU_TENPO
 			xSql = xSql & "   AND 店舗CD <> '99999'"
@@ -3465,14 +3465,13 @@ Function afGetAllDataCount(ByRef rMeisaiDataCnt)
 	xSql = xSql & "     COUNT('X') "
 	xSql = xSql & " FROM"
 	xSql = xSql & "     SVA_値割引明細支払内訳 S "
-	xSql = xSql & " WHERE"
-	xSql = xSql & "     S.AspitId = '" & CStr(Session("AspitId")) & "'"
 	Select Case Cint(Request("processing"))
     Case P_CON_PHASE_SEARCH
-		xSql = xSql & "     AND S.作成日時 = '" & apstrSysDate & "'"
+		xSql = xSql & "     WHERE S.作成日時 = '" & apstrSysDate & "'"
     Case Else
-		xSql = xSql & "     AND S.作成日時 = '" & Request("CreateDate") & "'"
+		xSql = xSql & "     WHERE S.作成日時 = '" & Request("CreateDate") & "'"
 	End Select
+	xSql = xSql & "   AND S.AspitId = '" & CStr(Session("AspitId")) & "'"
 
 	'SQL実行
 	xResult = cfMkArraySearchData(xSql,xMeisaiDataCnt,xMeisaiDataTbl,false)
@@ -3511,11 +3510,11 @@ Function  afDelWork_NewaribikiMeisai()
 	xSql = xSql & "DELETE "
 	xSql = xSql & "FROM SVA_値割引明細支払内訳 "
 	xSql = xSql & "WHERE 作成日時 = '" & apstrSysDate & "'"
-	xSql = xSql & "  AND AspitId = '" & CStr(Session("AspitId")) & "'"
+	xSql = xSql & "  AND AspitId = ?"
+	Call xParameterList.AddVarchar(CStr(Session("AspitId")), 60)      'AspitId, varchar(60)
 
 	'SQL実行
     xResult = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afDelWork_NewaribikiMeisai(crw.asp)", SESSION("PROCID"), False)
-	'xResult = cfExecuteSql(xSql,xParameterList,apstrProcId)
 	Select Case xResult
 		Case SQL_NG
 			Call asOutputLogTxt("afGetAllDataCount","crw.asp",xSql,"", apstrProcId)
