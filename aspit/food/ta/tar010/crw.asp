@@ -797,11 +797,9 @@ Dim xTenpoMSQL			'絞込み店舗マスタSQL
 		apstrUriageF  = "A_月別売上F"
         apstrUriageF2 = "A_月別売上F2"
 		apstrUriageMF = "A_月別売上支払明細F"
-		apstrUriageMF2 = "A_月別売上支払明細F2"
 		apstrUriageF_Sub  = cfGetJissekiDataSubQuery("A_月別売上F", agstrDateF, agstrDateT, Right(Trim(CStr(SESSION("PROCID"))), 1), Session("Wk_ComCd"), SESSION("LOGONID"), 0, aplngSelKigyoCd, Request("selTenpo"), "", False)
         apstrUriageF2_Sub  = cfGetJissekiDataSubQuery("A_月別売上F2", agstrDateF, agstrDateT, Right(Trim(CStr(SESSION("PROCID"))), 1), Session("Wk_ComCd"), SESSION("LOGONID"), 0, aplngSelKigyoCd, Request("selTenpo"), "", False)
 		apstrUriageMF_Sub = cfGetJissekiDataSubQuery("A_月別売上支払明細F", agstrDateF, agstrDateT, Right(Trim(CStr(SESSION("PROCID"))), 1), Session("Wk_ComCd"), SESSION("LOGONID"), 0, aplngSelKigyoCd, Request("selTenpo"), "", False)
-		apstrUriageMF2_Sub = cfGetJissekiDataSubQuery("A_月別売上支払明細F2", agstrDateF, agstrDateT, Right(Trim(CStr(SESSION("PROCID"))), 1), Session("Wk_ComCd"), SESSION("LOGONID"), 0, aplngSelKigyoCd, Request("selTenpo"), "", False)
 		apstrUriNM     = "売上年度"
 		apstrUriagebiF = agstrDateF
 		apstrUriagebiT = agstrDateT
@@ -816,11 +814,9 @@ Dim xTenpoMSQL			'絞込み店舗マスタSQL
 		apstrUriageF  = "A_月別売上F"
         apstrUriageF2 = "A_月別売上F2"
 		apstrUriageMF = "A_月別売上支払明細F"
-		apstrUriageMF2 = "A_月別売上支払明細F2"
 		apstrUriageF_Sub  = cfGetJissekiDataSubQuery("A_月別売上F", agstrDateF, agstrDateT, Right(Trim(CStr(SESSION("PROCID"))), 1), Session("Wk_ComCd"), SESSION("LOGONID"), 0, aplngSelKigyoCd, Request("selTenpo"), "", False)
         apstrUriageF2_Sub  = cfGetJissekiDataSubQuery("A_月別売上F2", agstrDateF, agstrDateT, Right(Trim(CStr(SESSION("PROCID"))), 1), Session("Wk_ComCd"), SESSION("LOGONID"), 0, aplngSelKigyoCd, Request("selTenpo"), "", False)
 		apstrUriageMF_Sub = cfGetJissekiDataSubQuery("A_月別売上支払明細F", agstrDateF, agstrDateT, Right(Trim(CStr(SESSION("PROCID"))), 1), Session("Wk_ComCd"), SESSION("LOGONID"), 0, aplngSelKigyoCd, Request("selTenpo"), "", False)
-		apstrUriageMF2_Sub = cfGetJissekiDataSubQuery("A_月別売上支払明細F2", agstrDateF, agstrDateT, Right(Trim(CStr(SESSION("PROCID"))), 1), Session("Wk_ComCd"), SESSION("LOGONID"), 0, aplngSelKigyoCd, Request("selTenpo"), "", False)
 		apstrUriNM     = "売上年月"
 		apstrUriagebiF = agstrDateF
 		apstrUriagebiT = agstrDateT
@@ -835,11 +831,9 @@ Dim xTenpoMSQL			'絞込み店舗マスタSQL
 		apstrUriageF  = "A_日別売上F"
         apstrUriageF2 = "A_日別売上F2"
 		apstrUriageMF = "A_日別売上支払明細F"
-		apstrUriageMF2 = "A_日別売上支払明細F2"
 		apstrUriageF_Sub  = cfGetJissekiDataSubQuery("A_日別売上F", agstrDateF, agstrDateT, Right(Trim(CStr(SESSION("PROCID"))), 1), Session("Wk_ComCd"), SESSION("LOGONID"), 0, aplngSelKigyoCd, Request("selTenpo"),"", False)
         apstrUriageF2_Sub  = cfGetJissekiDataSubQuery("A_日別売上F2", agstrDateF, agstrDateT, Right(Trim(CStr(SESSION("PROCID"))), 1), Session("Wk_ComCd"), SESSION("LOGONID"), 0, aplngSelKigyoCd, Request("selTenpo"),"", False)
 		apstrUriageMF_Sub = cfGetJissekiDataSubQuery("A_日別売上支払明細F", agstrDateF, agstrDateT, Right(Trim(CStr(SESSION("PROCID"))), 1), Session("Wk_ComCd"), SESSION("LOGONID"), 0, aplngSelKigyoCd, Request("selTenpo"), "", False) 
-		apstrUriageMF2_Sub = cfGetJissekiDataSubQuery("A_日別売上支払明細F2", agstrDateF, agstrDateT, Right(Trim(CStr(SESSION("PROCID"))), 1), Session("Wk_ComCd"), SESSION("LOGONID"), 0, aplngSelKigyoCd, Request("selTenpo"), "", False) 
 		apstrUriNM     = "売上日"
 		apstrUriagebiF = agstrDateF
 		apstrUriagebiT = agstrDateT
@@ -1239,15 +1233,6 @@ Dim xTenpoMSQL			'絞込み店舗マスタSQL
 	End If
     '-----------------------------------------
 	agstrSql = agstrSql & "         LEFT JOIN " & apstrUriageMF_Sub
-	agstrSql = agstrSql & "           ON " & apstrUriageF & ".企業CD = " & apstrUriageMF & ".企業CD "
-	agstrSql = agstrSql & "          AND " & apstrUriageF & ".店舗CD = " & apstrUriageMF & ".店舗CD "
-	If CLng(agintJyoken) = 3 Then
-		agstrSql = agstrSql & "      AND " & apstrUriageF & ".売上日 = " & apstrUriageMF & ".売上日 "
-	Else
-		agstrSql = agstrSql & "      AND " & apstrUriageF & ".売上年月 = " & apstrUriageMF & ".売上年月 "
-	End If
-    '-----------------------------------------
-	agstrSql = agstrSql & "         LEFT JOIN " & apstrUriageMF2_Sub
 	agstrSql = agstrSql & "           ON " & apstrUriageF & ".企業CD = " & apstrUriageMF & ".企業CD "
 	agstrSql = agstrSql & "          AND " & apstrUriageF & ".店舗CD = " & apstrUriageMF & ".店舗CD "
 	If CLng(agintJyoken) = 3 Then
@@ -1686,15 +1671,6 @@ Dim xTenpoMSQL			'絞込み店舗マスタSQL
 	    End If
 	    '-----------------------------------------
 	    agstrSql2 = agstrSql2 & "         LEFT JOIN " & apstrUriageMF_Sub
-	    agstrSql2 = agstrSql2 & "           ON " & apstrUriageF & ".企業CD = " & apstrUriageMF & ".企業CD "
-	    agstrSql2 = agstrSql2 & "          AND " & apstrUriageF & ".店舗CD = " & apstrUriageMF & ".店舗CD "
-	    If CLng(agintJyoken) = 3 Then
-		    agstrSql2 = agstrSql2 & "      AND " & apstrUriageF & ".売上日 = " & apstrUriageMF & ".売上日 "
-	    Else
-		    agstrSql2 = agstrSql2 & "      AND " & apstrUriageF & ".売上年月 = " & apstrUriageMF & ".売上年月 "
-	    End If
-    	'-----------------------------------------
-	    agstrSql2 = agstrSql2 & "         LEFT JOIN " & apstrUriageMF2_Sub
 	    agstrSql2 = agstrSql2 & "           ON " & apstrUriageF & ".企業CD = " & apstrUriageMF & ".企業CD "
 	    agstrSql2 = agstrSql2 & "          AND " & apstrUriageF & ".店舗CD = " & apstrUriageMF & ".店舗CD "
 	    If CLng(agintJyoken) = 3 Then
@@ -2213,10 +2189,10 @@ Dim xResultCnt
 
 	'◆売上区分マスタデータの反映◆
 	'企業全体分設定があるか検索
-	xSql = "SELECT 売上区分CD,支払項目名,優先順位 FROM M_売上区分 "
-	xSql = xSql & "WHERE 企業CD = " & aplngSelKigyoCd & " AND 店舗CD = 0 AND 売上区分 = 6 "
+    xSql = "SELECT 売上区分CD,支払項目名,優先順位,企業CD,店舗CD,売上区分 FROM " 
+	xSql = xSql & "(SELECT 売上区分CD,支払項目名,優先順位,企業CD,店舗CD,売上区分 FROM M_売上区分 WITH(NOLOCK) "
     xSql = xSql & "UNION "
-    xSql = xSql & "SELECT 売上区分CD,支払項目名,優先順位 FROM M_売上区分2 "
+    xSql = xSql & "SELECT 売上区分CD,支払項目名,優先順位,企業CD,店舗CD,売上区分 FROM M_売上区分2 WITH(NOLOCK)) M "
 	xSql = xSql & "WHERE 企業CD = " & aplngSelKigyoCd & " AND 店舗CD = 0 AND 売上区分 = 6 "
 	xSql = xSql & "ORDER BY 優先順位,売上区分CD"
 
@@ -2235,10 +2211,10 @@ Dim xResultCnt
     End Select
 
 	'店舗分設定があるか検索
-	xSql = "SELECT 売上区分CD,支払項目名,優先順位 FROM M_売上区分 "
-	xSql = xSql & "WHERE 企業CD = " & aplngSelKigyoCd & " AND 店舗CD <> 0 AND 売上区分 = 6 "
+    xSql = "SELECT 売上区分CD,支払項目名,優先順位,企業CD,店舗CD,売上区分 FROM " 
+	xSql = xSql & "(SELECT 売上区分CD,支払項目名,優先順位,企業CD,店舗CD,売上区分 FROM M_売上区分 WITH(NOLOCK) "
 	xSql = xSql & "UNION "
-	xSql = xSql & "SELECT 売上区分CD,支払項目名,優先順位 FROM M_売上区分2 "
+	xSql = xSql & "SELECT 売上区分CD,支払項目名,優先順位,企業CD,店舗CD,売上区分 FROM M_売上区分2 WITH(NOLOCK)) M "
 	xSql = xSql & "WHERE 企業CD = " & aplngSelKigyoCd & " AND 店舗CD <> 0 AND 売上区分 = 6 "
 	xSql = xSql & "ORDER BY 優先順位,売上区分CD"
 
@@ -2259,9 +2235,9 @@ Dim xResultCnt
 			xRKin = ""
 			'更に選択店舗データとマッチするマスタデータを検索
 			xSql = "SELECT 売上区分CD,支払項目名,優先順位,企業CD,店舗CD,売上区分 FROM ( "
-			xSql = xSql & "SELECT 売上区分CD,支払項目名,優先順位,企業CD,店舗CD,売上区分 FROM M_売上区分 "
+			xSql = xSql & "SELECT 売上区分CD,支払項目名,優先順位,企業CD,店舗CD,売上区分 FROM M_売上区分 WITH(NOLOCK) "
 			xSql = xSql & "UNION "
-			xSql = xSql & "SELECT 売上区分CD,支払項目名,優先順位,企業CD,店舗CD,売上区分 FROM M_売上区分2) M "
+			xSql = xSql & "SELECT 売上区分CD,支払項目名,優先順位,企業CD,店舗CD,売上区分 FROM M_売上区分2 WITH(NOLOCK)) M "
 		If apstrTenpoID <> "0" Then
 			xSql = xSql & " INNER JOIN ("
 			xSql = xSql &   cfGetSelectedTenpoSubQuery(apintScreenId, Session("Wk_ComCD"), Session("LogonId"), 0, "", aplngSelKigyoCd, xarrSelTenpoCd(xIdx))
@@ -2746,7 +2722,6 @@ Function afUpdWK3(pNow, pKigyoCd, pTenpoCd, pArrData)
 '*  更新履歴　: 2011/06/16 Ver 001 版数を001とする  by T.Yamamura
 '*		　　　: Rev 12.1.31 NEC/日幸商事(No337)対応 by 高木
 '*            : Rev 15.05.29 No.15_060 取消項目追加及びレシート取消情報内訳機能 by 力久
-'*            : Rev 21.6.14   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 	Dim xSql
 	Dim xIdx
@@ -3110,6 +3085,7 @@ Function afCompareData(vKigyoCd, vTenpoCd, vDateColumn, vCreditDataSql, ByRef rS
 '*  備考　　　:
 '*  更新履歴　: Rev 12.1.31 新規作成 by 高木
 '*            : Rev 15.05.29 No.15_060 取消項目追加及びレシート取消情報内訳機能 by 力久
+'*            : Rev 21.6.14   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 Dim xSql
 	
@@ -4779,7 +4755,7 @@ End Function
 Function  afDelWork_UriageNipoTicket()
 '************************************************************************
 '*	関数名			: Function afDelWork_UriageNipoTicket
-'*	機能概要		: SVA_売上日報データ削除
+'*	機能概要		: SVA_売上日報_ﾁｹｯﾄデータ削除
 '*	引数			: 無し
 '*	備考			:
 '*	更新履歴		: Rev.21.6.14 新規作成 by 倉元
