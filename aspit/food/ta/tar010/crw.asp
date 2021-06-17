@@ -33,6 +33,7 @@
 '*              : Rev 17.10.20 【保守対応】店舗ログイン時の内部エラー対応（help-1402） by 力久
 '*              : Rev 19.8.2   No.19_019 売上日報支払内訳の名称の不具合の件 by tamura
 '*              : Rev 19.08.29 No.18_015 軽減税率対応(s-57)  by 白水
+'*　            : Rev 21.6.14   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 'hidPhase = 0：検索実行
 'hidPhase = 1：プレビュー
@@ -140,6 +141,7 @@ Sub asMakeMain()
 '*            : Rev 15.05.29 No.15_060 取消項目追加及びレシート取消情報内訳機能 by 力久
 '*            : Rev 17.8.28  No.17_041 SVA_売上日報のINSERTにおけるタイムアウト改善 by 松尾
 '*            : Rev 19.08.29 No.18_015 軽減税率対応(s-57)  by 白水
+'*            : Rev 21.6.14   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 	Dim apintRecCont		'ｶｳﾝﾄ
 	Dim xSql				'SQL
@@ -242,6 +244,15 @@ Sub asMakeMain()
 	xDataFlg = false	
 	apstrDateF_F = ""
 	apstrDateT_T = ""
+
+    'ワークテーブルのデータ削除
+    If Not (afDelWork_UriageNipo ())Then
+        Exit Sub
+    End If
+    If Not (afDelWork_UriageNipoTicket()) Then
+        Exit Sub
+    End If
+
 	'◆ メイン処理 ◆
 		'表示対象企業取得(企業単位)
 		xSql = " SELECT M_企業.企業CD,決算日,決算月,月度ﾌﾗｸﾞ,年度ﾌﾗｸﾞ,企業略称,IsNull(端数値引区分,0),IsNull(分析金額,0)"
@@ -761,6 +772,7 @@ Sub asMakeSQL(pNow)
 '*            : Rev 15.05.29 No.15_060 取消項目追加及びレシート取消情報内訳機能 by 力久
 '*            : Rev 17.8.28  No.17_041 SVA_売上日報のINSERTにおけるタイムアウト改善 by 松尾
 '*            : Rev 19.08.29 No.18_015 軽減税率対応(s-57)  by 白水
+'*            : Rev 21.6.14   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 '◆ 変数宣言 ◆
 Dim apstrUriageF		'売上ファイル
@@ -1228,7 +1240,7 @@ Dim xTenpoMSQL			'絞込み店舗マスタSQL
 	Else
 		agstrSql = agstrSql & "      AND " & apstrUriageF & ".売上年月 = " & apstrUriageMF & ".売上年月 "
 	End If
-	agstrSql = agstrSql & "        INNER JOIN " & xTenpoMSQL
+    agstrSql = agstrSql & "        INNER JOIN " & xTenpoMSQL
 	agstrSql = agstrSql & "           ON " & apstrUriageF & ".企業CD = M_店舗.企業CD "
 	agstrSql = agstrSql & "          AND " & apstrUriageF & ".店舗CD = M_店舗.店舗CD "
 	agstrSql = agstrSql & "        WHERE " & apstrUriageF & ".企業CD = " & aplngSelKigyoCd
@@ -2141,6 +2153,7 @@ function afUpdWK(pNow)
 '*  更新履歴　: 2011/06/16 Ver 001 版数を001とする  by T.Yamamura
 '*            : Rev 15.05.29 No.15_060 取消項目追加及びレシート取消情報内訳機能 by 力久
 '*            : Rev 19.8.2   No.19_019 売上日報支払内訳の名称の不具合の件 by tamura
+'*            : Rev 21.6.14   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 Dim xSql
 Dim xIdx
@@ -2176,7 +2189,10 @@ Dim xResultCnt
 
 	'◆売上区分マスタデータの反映◆
 	'企業全体分設定があるか検索
-	xSql = "SELECT 売上区分CD,支払項目名 FROM M_売上区分 "
+    xSql = "SELECT 売上区分CD,支払項目名,優先順位,企業CD,店舗CD,売上区分 FROM " 
+	xSql = xSql & "(SELECT 売上区分CD,支払項目名,優先順位,企業CD,店舗CD,売上区分 FROM M_売上区分 WITH(NOLOCK) "
+    xSql = xSql & "UNION "
+    xSql = xSql & "SELECT 売上区分CD,支払項目名,優先順位,企業CD,店舗CD,売上区分 FROM M_売上区分2 WITH(NOLOCK)) M "
 	xSql = xSql & "WHERE 企業CD = " & aplngSelKigyoCd & " AND 店舗CD = 0 AND 売上区分 = 6 "
 	xSql = xSql & "ORDER BY 優先順位,売上区分CD"
 
@@ -2195,7 +2211,10 @@ Dim xResultCnt
     End Select
 
 	'店舗分設定があるか検索
-	xSql = "SELECT 売上区分CD,支払項目名 FROM M_売上区分 "
+    xSql = "SELECT 売上区分CD,支払項目名,優先順位,企業CD,店舗CD,売上区分 FROM " 
+	xSql = xSql & "(SELECT 売上区分CD,支払項目名,優先順位,企業CD,店舗CD,売上区分 FROM M_売上区分 WITH(NOLOCK) "
+	xSql = xSql & "UNION "
+	xSql = xSql & "SELECT 売上区分CD,支払項目名,優先順位,企業CD,店舗CD,売上区分 FROM M_売上区分2 WITH(NOLOCK)) M "
 	xSql = xSql & "WHERE 企業CD = " & aplngSelKigyoCd & " AND 店舗CD <> 0 AND 売上区分 = 6 "
 	xSql = xSql & "ORDER BY 優先順位,売上区分CD"
 
@@ -2215,16 +2234,19 @@ Dim xResultCnt
 			xRKai = ""
 			xRKin = ""
 			'更に選択店舗データとマッチするマスタデータを検索
-			xSql = "SELECT 売上区分CD,支払項目名 FROM M_売上区分 "
+			xSql = "SELECT 売上区分CD,支払項目名,優先順位,企業CD,店舗CD,売上区分 FROM ( "
+			xSql = xSql & "SELECT 売上区分CD,支払項目名,優先順位,企業CD,店舗CD,売上区分 FROM M_売上区分 WITH(NOLOCK) "
+			xSql = xSql & "UNION "
+			xSql = xSql & "SELECT 売上区分CD,支払項目名,優先順位,企業CD,店舗CD,売上区分 FROM M_売上区分2 WITH(NOLOCK)) M "
 		If apstrTenpoID <> "0" Then
 			xSql = xSql & " INNER JOIN ("
 			xSql = xSql &   cfGetSelectedTenpoSubQuery(apintScreenId, Session("Wk_ComCD"), Session("LogonId"), 0, "", aplngSelKigyoCd, xarrSelTenpoCd(xIdx))
 			xSql = xSql & " ) WK_選択店舗 "
 			xSql = xSql & " ON "
-			xSql = xSql & "     M_売上区分.企業CD = WK_選択店舗.企業CD "
-			xSql = xSql & " AND M_売上区分.店舗CD = WK_選択店舗.店舗CD "
+			xSql = xSql & "     M.企業CD = WK_選択店舗.企業CD "
+			xSql = xSql & " AND M.店舗CD = WK_選択店舗.店舗CD "
 		End If
-			xSql = xSql & " WHERE M_売上区分.企業CD = " & aplngSelKigyoCd & " "
+			xSql = xSql & " WHERE 企業CD = " & aplngSelKigyoCd & " "
 		If apstrTenpoID = "0" Then
 			xSql = xSql & " AND 店舗CD = " & xarrSelTenpoCd(xIdx)
 		End If
@@ -3063,6 +3085,7 @@ Function afCompareData(vKigyoCd, vTenpoCd, vDateColumn, vCreditDataSql, ByRef rS
 '*  備考　　　:
 '*  更新履歴　: Rev 12.1.31 新規作成 by 高木
 '*            : Rev 15.05.29 No.15_060 取消項目追加及びレシート取消情報内訳機能 by 力久
+'*            : Rev 21.6.14   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 Dim xSql
 	
@@ -3175,6 +3198,63 @@ Dim xResultCode
 	xSql = xSql & " 		                    , A2.計40回数"
 	xSql = xSql & " 		                    , A2.計41回数"
 	xSql = xSql & " 		                    , A2.計42回数"
+	xSql = xSql & " 		                    , A2.計43回数"
+	xSql = xSql & " 		                    , A2.計44回数"
+	xSql = xSql & " 		                    , A2.計45回数"
+	xSql = xSql & " 		                    , A2.計46回数"
+	xSql = xSql & " 		                    , A2.計47回数"
+	xSql = xSql & " 		                    , A2.計48回数"
+	xSql = xSql & " 		                    , A2.計49回数"
+	xSql = xSql & " 		                    , A2.計50回数"
+	xSql = xSql & " 		                    , A2.計51回数"
+	xSql = xSql & " 		                    , A2.計52回数"
+	xSql = xSql & " 		                    , A2.計53回数"
+	xSql = xSql & " 		                    , A2.計54回数"
+	xSql = xSql & " 		                    , A2.計55回数"
+	xSql = xSql & " 		                    , A2.計56回数"
+	xSql = xSql & " 		                    , A2.計57回数"
+	xSql = xSql & " 		                    , A2.計58回数"
+	xSql = xSql & " 		                    , A2.計59回数"
+	xSql = xSql & " 		                    , A2.計60回数"
+	xSql = xSql & " 		                    , A2.計61回数"
+	xSql = xSql & " 		                    , A2.計62回数"
+	xSql = xSql & " 		                    , A2.計63回数"
+	xSql = xSql & " 		                    , A2.計64回数"
+	xSql = xSql & " 		                    , A2.計65回数"
+	xSql = xSql & " 		                    , A2.計66回数"
+	xSql = xSql & " 		                    , A2.計67回数"
+	xSql = xSql & " 		                    , A2.計68回数"
+	xSql = xSql & " 		                    , A2.計69回数"
+	xSql = xSql & " 		                    , A2.計70回数"
+	xSql = xSql & " 		                    , A2.計71回数"
+	xSql = xSql & " 		                    , A2.計72回数"
+	xSql = xSql & " 		                    , A2.計73回数"
+	xSql = xSql & " 		                    , A2.計74回数"
+	xSql = xSql & " 		                    , A2.計75回数"
+	xSql = xSql & " 		                    , A2.計76回数"
+	xSql = xSql & " 		                    , A2.計77回数"
+	xSql = xSql & " 		                    , A2.計78回数"
+	xSql = xSql & " 		                    , A2.計79回数"
+	xSql = xSql & " 		                    , A2.計80回数"
+	xSql = xSql & " 		                    , A2.計81回数"
+	xSql = xSql & " 		                    , A2.計82回数"
+	xSql = xSql & " 		                    , A2.計83回数"
+	xSql = xSql & " 		                    , A2.計84回数"
+	xSql = xSql & " 		                    , A2.計85回数"
+	xSql = xSql & " 		                    , A2.計86回数"
+	xSql = xSql & " 		                    , A2.計87回数"
+	xSql = xSql & " 		                    , A2.計88回数"
+	xSql = xSql & " 		                    , A2.計89回数"
+	xSql = xSql & " 		                    , A2.計90回数"
+	xSql = xSql & " 		                    , A2.計91回数"
+	xSql = xSql & " 		                    , A2.計92回数"
+	xSql = xSql & " 		                    , A2.計93回数"
+	xSql = xSql & " 		                    , A2.計94回数"
+	xSql = xSql & " 		                    , A2.計95回数"
+	xSql = xSql & " 		                    , A2.計96回数"
+	xSql = xSql & " 		                    , A2.計97回数"
+	xSql = xSql & " 		                    , A2.計98回数"
+	xSql = xSql & " 		                    , A2.計99回数"
 	xSql = xSql & " 		                FROM"
 	xSql = xSql & " 		                    " & xTempTable
 	xSql = xSql & " 		                    LEFT JOIN "
@@ -3231,6 +3311,63 @@ Dim xResultCode
 	xSql = xSql & " 		                    , 計40回数"
 	xSql = xSql & " 		                    , 計41回数"
 	xSql = xSql & " 		                    , 計42回数"
+	xSql = xSql & " 		                    , 計43回数"
+	xSql = xSql & " 		                    , 計44回数"
+	xSql = xSql & " 		                    , 計45回数"
+	xSql = xSql & " 		                    , 計46回数"
+	xSql = xSql & " 		                    , 計47回数"
+	xSql = xSql & " 		                    , 計48回数"
+	xSql = xSql & " 		                    , 計49回数"
+	xSql = xSql & " 		                    , 計50回数"
+	xSql = xSql & " 		                    , 計51回数"
+	xSql = xSql & " 		                    , 計52回数"
+	xSql = xSql & " 		                    , 計53回数"
+	xSql = xSql & " 		                    , 計54回数"
+	xSql = xSql & " 		                    , 計55回数"
+	xSql = xSql & " 		                    , 計56回数"
+	xSql = xSql & " 		                    , 計57回数"
+	xSql = xSql & " 		                    , 計58回数"
+	xSql = xSql & " 		                    , 計59回数"
+	xSql = xSql & " 		                    , 計60回数"
+	xSql = xSql & " 		                    , 計61回数"
+	xSql = xSql & " 		                    , 計62回数"
+	xSql = xSql & " 		                    , 計63回数"
+	xSql = xSql & " 		                    , 計64回数"
+	xSql = xSql & " 		                    , 計65回数"
+	xSql = xSql & " 		                    , 計66回数"
+	xSql = xSql & " 		                    , 計67回数"
+	xSql = xSql & " 		                    , 計68回数"
+	xSql = xSql & " 		                    , 計69回数"
+	xSql = xSql & " 		                    , 計70回数"
+	xSql = xSql & " 		                    , 計71回数"
+	xSql = xSql & " 		                    , 計72回数"
+	xSql = xSql & " 		                    , 計73回数"
+	xSql = xSql & " 		                    , 計74回数"
+	xSql = xSql & " 		                    , 計75回数"
+	xSql = xSql & " 		                    , 計76回数"
+	xSql = xSql & " 		                    , 計77回数"
+	xSql = xSql & " 		                    , 計78回数"
+	xSql = xSql & " 		                    , 計79回数"
+	xSql = xSql & " 		                    , 計80回数"
+	xSql = xSql & " 		                    , 計81回数"
+	xSql = xSql & " 		                    , 計82回数"
+	xSql = xSql & " 		                    , 計83回数"
+	xSql = xSql & " 		                    , 計84回数"
+	xSql = xSql & " 		                    , 計85回数"
+	xSql = xSql & " 		                    , 計86回数"
+	xSql = xSql & " 		                    , 計87回数"
+	xSql = xSql & " 		                    , 計88回数"
+	xSql = xSql & " 		                    , 計89回数"
+	xSql = xSql & " 		                    , 計90回数"
+	xSql = xSql & " 		                    , 計91回数"
+	xSql = xSql & " 		                    , 計92回数"
+	xSql = xSql & " 		                    , 計93回数"
+	xSql = xSql & " 		                    , 計94回数"
+	xSql = xSql & " 		                    , 計95回数"
+	xSql = xSql & " 		                    , 計96回数"
+	xSql = xSql & " 		                    , 計97回数"
+	xSql = xSql & " 		                    , 計98回数"
+	xSql = xSql & " 		                    , 計99回数"
 	xSql = xSql & " 		                )"
 	xSql = xSql & " 		            ) AS KA"
 	xSql = xSql & " 		    ) KAI "
@@ -3297,6 +3434,63 @@ Dim xResultCode
 	xSql = xSql & " 		                    , A2.計40金額"
 	xSql = xSql & " 		                    , A2.計41金額"
 	xSql = xSql & " 		                    , A2.計42金額"
+	xSql = xSql & " 		                    , A2.計43金額"
+	xSql = xSql & " 		                    , A2.計44金額"
+	xSql = xSql & " 		                    , A2.計45金額"
+	xSql = xSql & " 		                    , A2.計46金額"
+	xSql = xSql & " 		                    , A2.計47金額"
+	xSql = xSql & " 		                    , A2.計48金額"
+	xSql = xSql & " 		                    , A2.計49金額"
+	xSql = xSql & " 		                    , A2.計50金額"
+	xSql = xSql & " 		                    , A2.計51金額"
+	xSql = xSql & " 		                    , A2.計52金額"
+	xSql = xSql & " 		                    , A2.計53金額"
+	xSql = xSql & " 		                    , A2.計54金額"
+	xSql = xSql & " 		                    , A2.計55金額"
+	xSql = xSql & " 		                    , A2.計56金額"
+	xSql = xSql & " 		                    , A2.計57金額"
+	xSql = xSql & " 		                    , A2.計58金額"
+	xSql = xSql & " 		                    , A2.計59金額"
+	xSql = xSql & " 		                    , A2.計60金額"
+	xSql = xSql & " 		                    , A2.計61金額"
+	xSql = xSql & " 		                    , A2.計62金額"
+	xSql = xSql & " 		                    , A2.計63金額"
+	xSql = xSql & " 		                    , A2.計64金額"
+	xSql = xSql & " 		                    , A2.計65金額"
+	xSql = xSql & " 		                    , A2.計66金額"
+	xSql = xSql & " 		                    , A2.計67金額"
+	xSql = xSql & " 		                    , A2.計68金額"
+	xSql = xSql & " 		                    , A2.計69金額"
+	xSql = xSql & " 		                    , A2.計70金額"
+	xSql = xSql & " 		                    , A2.計71金額"
+	xSql = xSql & " 		                    , A2.計72金額"
+	xSql = xSql & " 		                    , A2.計73金額"
+	xSql = xSql & " 		                    , A2.計74金額"
+	xSql = xSql & " 		                    , A2.計75金額"
+	xSql = xSql & " 		                    , A2.計76金額"
+	xSql = xSql & " 		                    , A2.計77金額"
+	xSql = xSql & " 		                    , A2.計78金額"
+	xSql = xSql & " 		                    , A2.計79金額"
+	xSql = xSql & " 		                    , A2.計80金額"
+	xSql = xSql & " 		                    , A2.計81金額"
+	xSql = xSql & " 		                    , A2.計82金額"
+	xSql = xSql & " 		                    , A2.計83金額"
+	xSql = xSql & " 		                    , A2.計84金額"
+	xSql = xSql & " 		                    , A2.計85金額"
+	xSql = xSql & " 		                    , A2.計86金額"
+	xSql = xSql & " 		                    , A2.計87金額"
+	xSql = xSql & " 		                    , A2.計88金額"
+	xSql = xSql & " 		                    , A2.計89金額"
+	xSql = xSql & " 		                    , A2.計90金額"
+	xSql = xSql & " 		                    , A2.計91金額"
+	xSql = xSql & " 		                    , A2.計92金額"
+	xSql = xSql & " 		                    , A2.計93金額"
+	xSql = xSql & " 		                    , A2.計94金額"
+	xSql = xSql & " 		                    , A2.計95金額"
+	xSql = xSql & " 		                    , A2.計96金額"
+	xSql = xSql & " 		                    , A2.計97金額"
+	xSql = xSql & " 		                    , A2.計98金額"
+	xSql = xSql & " 		                    , A2.計99金額"
 	xSql = xSql & " 		                FROM"
 	xSql = xSql & " 		                    " & xTempTable
 	xSql = xSql & " 		                    LEFT JOIN "
@@ -3353,6 +3547,63 @@ Dim xResultCode
 	xSql = xSql & " 		                    , 計40金額"
 	xSql = xSql & " 		                    , 計41金額"
 	xSql = xSql & " 		                    , 計42金額"
+	xSql = xSql & " 		                    , 計43金額"
+	xSql = xSql & " 		                    , 計44金額"
+	xSql = xSql & " 		                    , 計45金額"
+	xSql = xSql & " 		                    , 計46金額"
+	xSql = xSql & " 		                    , 計47金額"
+	xSql = xSql & " 		                    , 計48金額"
+	xSql = xSql & " 		                    , 計49金額"
+	xSql = xSql & " 		                    , 計50金額"
+	xSql = xSql & " 		                    , 計51金額"
+	xSql = xSql & " 		                    , 計52金額"
+	xSql = xSql & " 		                    , 計53金額"
+	xSql = xSql & " 		                    , 計54金額"
+	xSql = xSql & " 		                    , 計55金額"
+	xSql = xSql & " 		                    , 計56金額"
+	xSql = xSql & " 		                    , 計57金額"
+	xSql = xSql & " 		                    , 計58金額"
+	xSql = xSql & " 		                    , 計59金額"
+	xSql = xSql & " 		                    , 計60金額"
+	xSql = xSql & " 		                    , 計61金額"
+	xSql = xSql & " 		                    , 計62金額"
+	xSql = xSql & " 		                    , 計63金額"
+	xSql = xSql & " 		                    , 計64金額"
+	xSql = xSql & " 		                    , 計65金額"
+	xSql = xSql & " 		                    , 計66金額"
+	xSql = xSql & " 		                    , 計67金額"
+	xSql = xSql & " 		                    , 計68金額"
+	xSql = xSql & " 		                    , 計69金額"
+	xSql = xSql & " 		                    , 計70金額"
+	xSql = xSql & " 		                    , 計71金額"
+	xSql = xSql & " 		                    , 計72金額"
+	xSql = xSql & " 		                    , 計73金額"
+	xSql = xSql & " 		                    , 計74金額"
+	xSql = xSql & " 		                    , 計75金額"
+	xSql = xSql & " 		                    , 計76金額"
+	xSql = xSql & " 		                    , 計77金額"
+	xSql = xSql & " 		                    , 計78金額"
+	xSql = xSql & " 		                    , 計79金額"
+	xSql = xSql & " 		                    , 計80金額"
+	xSql = xSql & " 		                    , 計81金額"
+	xSql = xSql & " 		                    , 計82金額"
+	xSql = xSql & " 		                    , 計83金額"
+	xSql = xSql & " 		                    , 計84金額"
+	xSql = xSql & " 		                    , 計85金額"
+	xSql = xSql & " 		                    , 計86金額"
+	xSql = xSql & " 		                    , 計87金額"
+	xSql = xSql & " 		                    , 計88金額"
+	xSql = xSql & " 		                    , 計89金額"
+	xSql = xSql & " 		                    , 計90金額"
+	xSql = xSql & " 		                    , 計91金額"
+	xSql = xSql & " 		                    , 計92金額"
+	xSql = xSql & " 		                    , 計93金額"
+	xSql = xSql & " 		                    , 計94金額"
+	xSql = xSql & " 		                    , 計95金額"
+	xSql = xSql & " 		                    , 計96金額"
+	xSql = xSql & " 		                    , 計97金額"
+	xSql = xSql & " 		                    , 計98金額"
+	xSql = xSql & " 		                    , 計99金額"
 	xSql = xSql & " 		                )"
 	xSql = xSql & " 		            ) AS KI"
 	xSql = xSql & " 		    ) KIN "
@@ -4460,6 +4711,82 @@ Dim xResult
     End Select
 	
 	afJudgeGoukeiOutput = xResult
+
+End Function
+
+Function  afDelWork_UriageNipo()
+'************************************************************************
+'*	関数名			: Function afDelWork_UriageNipo
+'*	機能概要		: SVA_売上日報データ削除
+'*	引数			: 無し
+'*	備考			:
+'*	更新履歴		: Rev.21.6.14 新規作成 by 倉元
+'************************************************************************
+    Dim xSql
+    Dim xCnt
+	Dim xParameterList
+    Dim xResult
+
+	afDelWork_UriageNipo = False
+	
+    Set xParameterList = New ParameterList
+
+	xSql = ""
+	xSql = xSql & "DELETE "
+	xSql = xSql & "FROM SVA_売上日報 "
+	xSql = xSql & "WHERE SESSIONID = ?"
+	xSql = xSql & "  AND 作成日時 = ?"
+    Call xParameterList.AddVarchar(SESSION.SessionID, 20)
+    Call xParameterList.AddVarchar(apstrNow, 19)
+
+	'SQL実行
+    xResult = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afDelWork_UriageNipo(crw.asp)", SESSION("PROCID"), False)
+	Select Case xResult
+		Case SQL_NG
+			Call asOutputLogTxt("afDelWork_UriageNipo(crw.asp)",xSql,"", SESSION("PROCID"))
+			apintErrCd = P_CON_ERR_DATABASE_ERROR
+			Exit Function
+	End Select
+	
+	afDelWork_UriageNipo = True
+
+End Function
+
+Function  afDelWork_UriageNipoTicket()
+'************************************************************************
+'*	関数名			: Function afDelWork_UriageNipoTicket
+'*	機能概要		: SVA_売上日報_ﾁｹｯﾄデータ削除
+'*	引数			: 無し
+'*	備考			:
+'*	更新履歴		: Rev.21.6.14 新規作成 by 倉元
+'************************************************************************
+    Dim xSql
+    Dim xCnt
+	Dim xParameterList
+    Dim xResult
+
+	afDelWork_UriageNipoTicket = False
+	
+    Set xParameterList = New ParameterList
+
+	xSql = ""
+	xSql = xSql & "DELETE "
+	xSql = xSql & "FROM SVA_売上日報_ﾁｹｯﾄ "
+	xSql = xSql & "WHERE SESSIONID = ?"
+	xSql = xSql & "  AND 作成日時 = ?"
+    Call xParameterList.AddVarchar(SESSION.SessionID, 20)
+    Call xParameterList.AddVarchar(apstrNow, 19)
+
+	'SQL実行
+    xResult = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afDelWork_UriageNipoTicket(crw.asp)", SESSION("PROCID"), False)
+	Select Case xResult
+		Case SQL_NG
+			Call asOutputLogTxt("afDelWork_UriageNipoTicket(crw.asp)",xSql,"", SESSION("PROCID"))
+			apintErrCd = P_CON_ERR_DATABASE_ERROR
+			Exit Function
+	End Select
+	
+	afDelWork_UriageNipoTicket = True
 
 End Function
 %>
