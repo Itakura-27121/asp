@@ -4,6 +4,7 @@
 '*  機能概要　　　: 検索画面JavaScript関数
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 11.6.13 新規作成 by 橋本
+'*                : Rev 21.6.22  No.256 月別売上予算入力(help-6774) by 鈴木
 '************************************************************************
 
 Sub asCreateKensakuJavascript()
@@ -48,7 +49,7 @@ Sub asCreateKensakuJavascript()
     csSetCookie("RdoJyokenName",$("label[for='"+$("input:radio[name='rdoJyoken']:checked").attr("id")+"']").text());
     //本部の場合 
     <% If Session("Wk_ComType") = "3" Then %>
-    csSetCookie("SelectTenpo","<%= apStrSelTenpo %>");
+    csSetCookie("SelectTenpoList","<%= apStrSelTenpo %>");
     csSetCookie("SelectTenpoName","<%= apStrSelTenpoName %>");
     asjGetGyotai();
     <% End If %>
@@ -93,7 +94,7 @@ Sub asCreateKensakuJavascript()
 
     //本部ログインの場合
     <% If Session("Wk_ComType") = "3" Then %>
-    xArrCondition['selTenpoList'] = csGetCookie("SelectTenpo");
+    xArrCondition['selTenpoList'] = csGetCookie("SelectTenpoList");
     xArrCondition['selTenpoName'] = csGetCookie("SelectTenpoName");
     <% End If %>
     
