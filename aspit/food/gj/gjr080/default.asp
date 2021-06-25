@@ -31,10 +31,11 @@
 '*				: 2011/05/23 Rev 11.5.23 CK在庫対応(企業機能追加) by 神田
 '*              : 2011/09/14 Rev 11.9.14 仕入先ログイン時の金額非表示対応 by y.ikematsu
 '*			　　: Rev 13.2.4 納品先情報の追加（広島駅弁対応）、WITH (NOLOCK)追加 by 高木
+'*			　　: Rev 21.6.25 【保守対応】No.257 企業側納品明細書タイムアウト対応(help-6834) by tamura
 '************************************************************************
 %>
 <html>
-<!-- Revision 13.2.4 -->
+<!-- Revision 21.6.25 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
