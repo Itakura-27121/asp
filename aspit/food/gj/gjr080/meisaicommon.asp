@@ -28,6 +28,7 @@ Function afWorkInsertSql(xOutputflg,xShutsuryokuKbn,xKbn,xPhase,xKidouFlg,xShiir
 '*  　　　　　: 2011/05/23 Rev 11.5.23 CK在庫対応(企業機能追加) by 神田
 '*            : 2011/09/14 Rev 11.9.14 仕入先ログイン時の金額非表示対応 by y.ikematsu
 '*		　　  : Rev 13.2.4 納品先名の追加（広島駅弁対応）、WITH (NOLOCK)追加 by 高木
+'*		　　  : Rev 21.6.25 【保守対応】No.257 企業側納品明細書タイムアウト対応(help-6834) by tamura
 '************************************************************************
 Dim xCommonSql_sub
 
@@ -162,7 +163,7 @@ Dim xCommonSql_sub
 			xCommonSql_sub = xCommonSql_sub & " INNER JOIN (SELECT S_入出荷予定伝票MF.企業CD"
 			xCommonSql_sub = xCommonSql_sub & "                   ,S_入出荷予定伝票MF.企業伝票番号"
 			xCommonSql_sub = xCommonSql_sub & "               FROM S_入出荷予定伝票MF WITH (NOLOCK)"
-			xCommonSql_sub = xCommonSql_sub & "              INNER JOIN M_食材在庫情報_卸 WITH (NOLOCK)"
+			xCommonSql_sub = xCommonSql_sub & "              INNER HASH JOIN M_食材在庫情報_卸 WITH (NOLOCK)"
 			xCommonSql_sub = xCommonSql_sub & "                 ON S_入出荷予定伝票MF.企業CD = M_食材在庫情報_卸.企業CD"
 			xCommonSql_sub = xCommonSql_sub & "                AND S_入出荷予定伝票MF.業者食材CD = M_食材在庫情報_卸.業者食材CD"
 			xCommonSql_sub = xCommonSql_sub & "                AND M_食材在庫情報_卸.在庫管理区分1 <> 0"
@@ -334,7 +335,7 @@ Dim xCommonSql_sub
 			xCommonSql = xCommonSql & " INNER JOIN (SELECT S_売上伝票MF.企業CD"
 			xCommonSql = xCommonSql & "                   ,S_売上伝票MF.企業伝票番号"
 			xCommonSql = xCommonSql & "               FROM S_売上伝票MF WITH (NOLOCK)"
-			xCommonSql = xCommonSql & "              INNER JOIN M_食材在庫情報_卸 WITH (NOLOCK)"
+			xCommonSql = xCommonSql & "              INNER HASH JOIN M_食材在庫情報_卸 WITH (NOLOCK)"
 			xCommonSql = xCommonSql & "                 ON S_売上伝票MF.企業CD = M_食材在庫情報_卸.企業CD"
 			xCommonSql = xCommonSql & "                AND S_売上伝票MF.業者食材CD = M_食材在庫情報_卸.業者食材CD"
 			xCommonSql = xCommonSql & "                AND M_食材在庫情報_卸.在庫管理区分1 <> 0"
