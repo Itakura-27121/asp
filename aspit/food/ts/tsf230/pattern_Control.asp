@@ -12,6 +12,7 @@ Response.Charset = "Shift_JIS"
 '*					: Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
 '*                  : Rev 19.9.18  No.18_015 軽減税率対応(s-57) パターン名拡張 by 岩武
 '*                  : Rev 19.11.28 No.26 会計連携ダウンロードタイムアウトエラーの改善（s-1011） by 松尾
+'*                  : Rev 21.6.25  No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 
 
@@ -155,6 +156,7 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName, 
 '*					: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
 '*					: Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
 '*                  : Rev 19.11.28 No.26 会計連携ダウンロードタイムアウトエラーの改善（s-1011） by 松尾
+'*                  : Rev 21.6.25  No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 	
 	afGetColumnMotoList = False
@@ -325,6 +327,7 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName, 
 		xStr = xStr & ",0 AS 出力小数点桁数"
 		xStr = xStr & ",0 AS 端数処理表示ﾌﾗｸﾞ"
 	End If
+    '支払明細2表示制御追加　倉元
 	xStr = xStr & ""
 	xStr = xStr & " ORDER BY ソート用区分, column_id"
 	Call asOutputDebugModeSqlLogTxt("afGetColumnMotoList(pattern_Control.asp)", xStr)
