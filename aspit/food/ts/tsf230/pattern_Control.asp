@@ -158,7 +158,8 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName, 
 '*                  : Rev 19.11.28 No.26 会計連携ダウンロードタイムアウトエラーの改善（s-1011） by 松尾
 '*                  : Rev 21.6.25  No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
-	
+Dim xKigyoCD
+
 	afGetColumnMotoList = False
 	
 	'SQL文
@@ -299,6 +300,18 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName, 
 	xStr = xStr & "   AND sys.columns.name <> '作成日時'"
 	xStr = xStr & "   AND sys.columns.name <> 'SESSIONID'"
 	xStr = xStr & "   AND sys.columns.name <> 'サーバー名'"
+    If vViewName = "VS_会計連携売上データ" Then
+        If SESSION("PROCID") = "TSF231" Then
+            xKigyoCD = afGetFCZaKigyo()
+        Else
+            xKigyoCD = Session("WK_ComCd")
+        End If
+
+        If afGetHihyojiFlg(xKigyoCD) = 0 Then
+            xStr = xStr & "   AND sys.columns.name  NOT IN (SELECT 項目名 FROM MNT_売上基本_支払明細2非表示項目 "
+            xStr = xStr & "                                   WHERE ﾃｰﾌﾞﾙ名='VS_会計連携売上データ') "
+        End If
+    End If
 	xStr = xStr & " UNION"
 	xStr = xStr & " "
 	xStr = xStr & "SELECT"
@@ -327,7 +340,6 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName, 
 		xStr = xStr & ",0 AS 出力小数点桁数"
 		xStr = xStr & ",0 AS 端数処理表示ﾌﾗｸﾞ"
 	End If
-    '支払明細2表示制御追加　倉元
 	xStr = xStr & ""
 	xStr = xStr & " ORDER BY ソート用区分, column_id"
 	Call asOutputDebugModeSqlLogTxt("afGetColumnMotoList(pattern_Control.asp)", xStr)
@@ -347,6 +359,87 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName, 
 	
 	afGetColumnMotoList = True
 	
+End Function
+
+Function afGetFCZaKigyo()
+'************************************************************************
+'*	関数名			: Function afGetFCZaKigyo
+'*	機能概要		: FCザー企業取得処理
+'*	引数			: なし
+'*	戻り値			: FCザー企業CD 
+'*	備考			:
+'*	更新履歴		: Rev 21.6.28  新規作成 by 倉元
+'************************************************************************
+    Dim xSql
+	Dim xParameterList
+	Dim xListCnt
+	Dim xListTbl()
+    Dim Cnt
+
+    Set xParameterList = New ParameterList
+    	
+    'SQL文
+	xSql = "SELECT"
+	xSql = xSql & " [M_店舗].[FCｻﾞｰ企業CD] "
+	xSql = xSql & " FROM [M_企業] WITH (NOLOCK) "
+	xSql = xSql & " INNER JOIN [M_店舗] WITH (NOLOCK) "
+	xSql = xSql & " ON [M_企業].[企業CD] = [M_店舗].[企業CD] "
+	xSql = xSql & " WHERE  [M_店舗].[FCｵｰﾅｰ企業CD] = " & Session("WK_ComCd")
+	xSql = xSql & " GROUP BY [M_店舗].[FCｻﾞｰ企業CD] "
+
+	Select Case cfMkArraySearchData_Param(xSql, xParameterList, xListCnt, xListTbl, "afGetFCZaKigyo(pattern_Control.asp)", P_CON_LOG_NAME, apblnDegugMode)
+	Case SQL_NG
+		apstrMessage = MSG_ERR001
+		Set xParameterList = Nothing
+		Exit Function
+	Case SQL_DATA_NONE
+		Set xParameterList = Nothing
+		Exit Function
+	Case Else
+		'SQL_SUCCESS
+        For Cnt = 0 to UBound(xListTbl,2)
+            afGetFCZaKigyo = afGetFCZaKigyo & xListTbl(0,Cnt)
+            If Cnt <> UBound(xListTbl,2) then
+                afGetFCZaKigyo = afGetFCZaKigyo & ","
+            End if
+        Next
+	End Select	
+	Set xParameterList = Nothing
+	
+		
+End Function
+
+Function afGetHihyojiFlg(ByVal xKigyoCD)
+'************************************************************************
+'*	関数名			: Function afGetHihyojiFlg
+'*	機能概要		: 支払明細2表示ﾌﾗｸﾞ取得処理
+'*	引数			: ByRef KigyoCD：対象企業CD
+'*	戻り値			: MAX(支払明細2表示ﾌﾗｸﾞ) 
+'*	備考			:
+'*	更新履歴		: Rev 21.6.28  新規作成 by 倉元
+'************************************************************************
+    Dim xSql
+    Dim rValue
+        	
+	'SQL文
+	xSql = "SELECT"
+	xSql = xSql & " MAX([支払明細2表示ﾌﾗｸﾞ]) "
+	xSql = xSql & " FROM [M_売上基本] WITH (NOLOCK) "
+	xSql = xSql & " WHERE [企業CD] IN ( " & xKigyoCD & " ) "
+    	
+	Select Case cfGetSearchData(xSql, rValue, False)
+	Case SQL_NG
+		apstrMessage = MSG_ERR001
+		apstrDetail = "afGetHihyojiFlg(pattern_Control.asp):" & err.Description & "【SQL】" & xSql
+		Call asErrorLogTxt(apstrDetail)
+		Exit Function
+	Case SQL_DATA_NONE
+		afGetHihyojiFlg = 0
+	Case Else
+		'SQL_SUCCESS
+	    afGetHihyojiFlg = rValue
+	End Select
+		
 End Function
 
 Function afGetWorkPatternDetailList(ByRef rListTbl(), ByRef rListCnt)
