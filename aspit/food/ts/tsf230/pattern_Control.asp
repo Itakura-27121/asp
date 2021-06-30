@@ -301,14 +301,14 @@ Dim xKigyoCD
 	xStr = xStr & "   AND sys.columns.name <> 'SESSIONID'"
 	xStr = xStr & "   AND sys.columns.name <> 'サーバー名'"
     If vViewName = "VS_会計連携売上データ" Then
-        If SESSION("PROCID") = "TSF231" Then
-            xKigyoCD = afGetFCZaKigyo()
+        If CLng(Right(SESSION("PROCID"),1)) = G_CON_FC_MODE_SEE Then
+            xKigyoCD = Session("WK_ComCd")  'FCｼﾞｰﾛｸﾞｵﾝ時にFCザー企業を取得（未実装）
         Else
             xKigyoCD = Session("WK_ComCd")
         End If
 
         If afGetHihyojiFlg(xKigyoCD) = 0 Then
-            xStr = xStr & "   AND sys.columns.name  NOT IN (SELECT 項目名 FROM MNT_売上基本_支払明細2非表示項目 "
+            xStr = xStr & "   AND sys.columns.name  NOT IN (SELECT 項目名 FROM MNT_売上基本_支払明細2非表示項目 WITH (NOLOCK) "
             xStr = xStr & "                                   WHERE ﾃｰﾌﾞﾙ名='VS_会計連携売上データ') "
         End If
     End If
@@ -361,54 +361,6 @@ Dim xKigyoCD
 	
 End Function
 
-Function afGetFCZaKigyo()
-'************************************************************************
-'*	関数名			: Function afGetFCZaKigyo
-'*	機能概要		: FCザー企業取得処理
-'*	引数			: なし
-'*	戻り値			: FCザー企業CD 
-'*	備考			:
-'*	更新履歴		: Rev 21.6.28  新規作成 by 倉元
-'************************************************************************
-    Dim xSql
-	Dim xParameterList
-	Dim xListCnt
-	Dim xListTbl()
-    Dim Cnt
-
-    Set xParameterList = New ParameterList
-    	
-    'SQL文
-	xSql = "SELECT"
-	xSql = xSql & " [M_店舗].[FCｻﾞｰ企業CD] "
-	xSql = xSql & " FROM [M_企業] WITH (NOLOCK) "
-	xSql = xSql & " INNER JOIN [M_店舗] WITH (NOLOCK) "
-	xSql = xSql & " ON [M_企業].[企業CD] = [M_店舗].[企業CD] "
-	xSql = xSql & " WHERE  [M_店舗].[FCｵｰﾅｰ企業CD] = " & Session("WK_ComCd")
-	xSql = xSql & " GROUP BY [M_店舗].[FCｻﾞｰ企業CD] "
-
-	Select Case cfMkArraySearchData_Param(xSql, xParameterList, xListCnt, xListTbl, "afGetFCZaKigyo(pattern_Control.asp)", P_CON_LOG_NAME, apblnDegugMode)
-	Case SQL_NG
-		apstrMessage = MSG_ERR001
-		Set xParameterList = Nothing
-		Exit Function
-	Case SQL_DATA_NONE
-		Set xParameterList = Nothing
-		Exit Function
-	Case Else
-		'SQL_SUCCESS
-        For Cnt = 0 to UBound(xListTbl,2)
-            afGetFCZaKigyo = afGetFCZaKigyo & xListTbl(0,Cnt)
-            If Cnt <> UBound(xListTbl,2) then
-                afGetFCZaKigyo = afGetFCZaKigyo & ","
-            End if
-        Next
-	End Select	
-	Set xParameterList = Nothing
-	
-		
-End Function
-
 Function afGetHihyojiFlg(ByVal xKigyoCD)
 '************************************************************************
 '*	関数名			: Function afGetHihyojiFlg
@@ -439,7 +391,7 @@ Function afGetHihyojiFlg(ByVal xKigyoCD)
 		'SQL_SUCCESS
 	    afGetHihyojiFlg = rValue
 	End Select
-		
+
 End Function
 
 Function afGetWorkPatternDetailList(ByRef rListTbl(), ByRef rListCnt)
