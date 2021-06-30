@@ -12,6 +12,7 @@ Response.Charset = "Shift_JIS"
 '*                  : Rev 18.8.2   No.18_034 売上データダウンロード項目追加の件②(s-853) by 松尾み
 '*                  : Rev 19.9.12  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 白水
 '*                  : Rev 20.12.25 No.219 【保守】携帯の検品画面に本部単価合計が表示されている by 松尾
+'*                  : Rev 21.6.25  No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 
 
@@ -125,7 +126,7 @@ Function afGetPatternInfoData(ByRef rListTbl(), ByRef rListCnt, ByRef rViewName)
 '************************************************************************
 Dim xParameterList
 Dim xResultCode
-	
+    	
 	afGetPatternInfoData = False
 
 	Set xParameterList = New ParameterList
@@ -178,9 +179,11 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName)
 '*	備考			:
 '*	更新履歴		: Rev 13.7.22  新規作成 by 佐藤
 '*  更新履歴		: Rev 16.8.18  計算式のSELECT文をUNION句に追加 by 藤本
+'*                  : Rev 21.6.25  No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 Dim xParameterList
 Dim xResultCode
+Dim xKigyoCD
 	
 	afGetColumnMotoList = False
 	
@@ -231,7 +234,18 @@ Dim xResultCode
     xStr = xStr & " AND sys.columns.name <> 'ｻｰﾊﾞｰ名'"
     xStr = xStr & " AND sys.columns.name <> 'ﾕｰｻﾞID'"
     xStr = xStr & " AND sys.columns.name <> '更新日付'"
-    
+        If vViewName = "VA_日報ﾃﾞｰﾀ" Then
+        If CLng(Right(SESSION("PROCID"),1)) = G_CON_FC_MODE_SEE Then
+            xKigyoCD = Session("WK_ComCd")  'FCｼﾞｰﾛｸﾞｵﾝ時にFCザー企業を取得（未実装）
+        Else
+            xKigyoCD = Session("WK_ComCd")
+        End If
+
+        If afGetHihyojiFlg(xKigyoCD) = 0 Then
+            xStr = xStr & "   AND sys.columns.name  NOT IN (SELECT 項目名 FROM MNT_売上基本_支払明細2非表示項目 WITH (NOLOCK) "
+            xStr = xStr & "                                   WHERE ﾃｰﾌﾞﾙ名='VA_日報ﾃﾞｰﾀ') "
+        End If
+    End If
     xStr = xStr & " ORDER BY ソート用, column_id"
 
     xResultCode = cfSelectArrayData_CPT(xStr, Nothing, rListCnt, rListTbl, "afGetColumnMotoList(default_Control.asp)" , apstrPGID, apblnDebugMode)
@@ -255,6 +269,38 @@ Dim xResultCode
 	
 End Function
 
+Function afGetHihyojiFlg(ByVal xKigyoCD)
+'************************************************************************
+'*	関数名			: Function afGetHihyojiFlg
+'*	機能概要		: 支払明細2表示ﾌﾗｸﾞ取得処理
+'*	引数			: ByRef KigyoCD：対象企業CD
+'*	戻り値			: MAX(支払明細2表示ﾌﾗｸﾞ) 
+'*	備考			:
+'*	更新履歴		: Rev 21.6.29  新規作成 by 倉元
+'************************************************************************
+    Dim xSql
+    Dim rValue
+        	
+	'SQL文
+	xSql = "SELECT"
+	xSql = xSql & " MAX([支払明細2表示ﾌﾗｸﾞ]) "
+	xSql = xSql & " FROM [M_売上基本] WITH (NOLOCK) "
+	xSql = xSql & " WHERE [企業CD] IN ( " & xKigyoCD & " ) "
+    	
+	Select Case cfGetSearchData(xSql, rValue, False)
+	Case SQL_NG
+		apstrMessage = MSG_ERR001
+		apstrDetail = "afGetHihyojiFlg(pattern_Control.asp):" & err.Description & "【SQL】" & xSql
+		Call asErrorLogTxt(apstrDetail)
+		Exit Function
+	Case SQL_DATA_NONE
+		afGetHihyojiFlg = 0
+	Case Else
+		'SQL_SUCCESS
+	    afGetHihyojiFlg = rValue
+	End Select
+
+End Function
 
 Function afMakeWorkPatternDetailList()
 '************************************************************************
