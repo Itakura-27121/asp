@@ -10,6 +10,7 @@
 '*					: Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*                  : Rev 16.5.24  NOLOCKヒント追加 by 高木
 '*                  : Rev 21.1.22  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
+'*                  : Rev 21.6.29 【保守対応】No.259 ロス管理対象外半製品の廃棄でレシピ展開されない不具合(help-6808) by 松尾
 '************************************************************************
 %>
 <%
@@ -2115,6 +2116,7 @@ Private Function afJidouSeisan(ByVal vMenuKbn)
 '* 更新履歴　: 2013/10/07 Rev 13.10.7 新規作成 by 福岡
 '*         　: 2014/05/08 Rev 14.5.8 半製品のG_食材廃棄F登録処理を修正 by 福岡
 '*           : 2015/03/30 Rev 15.3.30 レシピ分解実行ﾌﾗｸﾞONでかつレシピ内未登録の場合に起きるバグ修正 by 藤本
+'*           : Rev 21.6.29 【保守対応】No.259 ロス管理対象外半製品の廃棄でレシピ展開されない不具合(help-6808) by 松尾
 '************************************************************************
 	Dim xModuleNm
 
@@ -2187,7 +2189,7 @@ Private Function afJidouSeisan(ByVal vMenuKbn)
 		'実際にレシピに登録されていないものについては、分解不可能のため、ﾌﾗｸﾞを切る
 		If xFlgBunkai = True Then
 			'廃棄対象をレシピ分解したデータから≪レシピ分解廃棄対象食材≫の一覧を取得する
-			If cfP_GetTmpRecipe_Param(xRecipeKbn, G_CON_SYUKO, xRecipeCnt, xRecipeData) = False Then Exit Function
+			If cfP_GetTmpRecipe_Param(G_CON_RECIPE_HANS, G_CON_SYUKO, xRecipeCnt, xRecipeData) = False Then Exit Function
 			
 			If xRecipeCnt <= 0 Then
 				xFlgBunkai = False	'レシピ分解実行フラグOFF
