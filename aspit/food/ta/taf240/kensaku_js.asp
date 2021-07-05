@@ -45,7 +45,7 @@ Sub asCreateKensakuJavascript()
   function asjSetCondition()
   {
     csSetCookie("SelectNendo",$("#idFromYear").val());
-    csSetCookie("RdoJyoken",$("input[name='rdoJyoken']:checked").val());
+    csSetCookie("RdoJyokenCode",$("input[name='rdoJyoken']:checked").val());
     csSetCookie("RdoJyokenName",$("label[for='"+$("input:radio[name='rdoJyoken']:checked").attr("id")+"']").text());
     //ñ{ïîÇÃèÍçá 
     <% If Session("Wk_ComType") = "3" Then %>
@@ -87,7 +87,7 @@ Sub asCreateKensakuJavascript()
     }
 
     xArrCondition['selNendo']      = csGetCookie("SelectNendo");
-    xArrCondition['rdoJyoken']     = csGetCookie("RdoJyoken");
+    xArrCondition['rdoJyoken']     = csGetCookie("RdoJyokenCode");
     xArrCondition['rdoJyokenName'] = csGetCookie("RdoJyokenName");
     xArrCondition['selGyotaiList'] = $("#selGyotaiList").val();
     xArrCondition['selGyotaiName'] = "<%= apSTrGyotaiName %>";
