@@ -2185,16 +2185,6 @@ Private Function afJidouSeisan(ByVal vMenuKbn)
 				xFlgBunkai = True	'レシピ分解実行フラグON
 			End If		
 		End If
-		
-		'実際にレシピに登録されていないものについては、分解不可能のため、ﾌﾗｸﾞを切る
-		If xFlgBunkai = True Then
-			'廃棄対象をレシピ分解したデータから≪レシピ分解廃棄対象食材≫の一覧を取得する
-			If cfP_GetTmpRecipe_Param(G_CON_RECIPE_HANS, G_CON_SYUKO, xRecipeCnt, xRecipeData) = False Then Exit Function
-			
-			If xRecipeCnt <= 0 Then
-				xFlgBunkai = False	'レシピ分解実行フラグOFF
-			End If
-		End If
 
 		' 店舗区分が2(配送部門)の場合
 		If CLng(xTenpoKbn) = 2 Then
@@ -2234,6 +2224,16 @@ Private Function afJidouSeisan(ByVal vMenuKbn)
 		If cfLockRecipe(G_CON_RECIPE_HANS, apintKigyoCd, apintTenpoCd, apstrKeyCd, apstrHaikibi, xCntDummy) = False Then Exit Function
 	End If
 '!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	
+	'半製品 かつ 実際にレシピに登録されていないものについては、分解不可能のため、ﾌﾗｸﾞを切る
+	If CLng(vMenuKbn) = 1 And xFlgBunkai = True Then
+		'廃棄対象をレシピ分解したデータから≪レシピ分解廃棄対象食材≫の一覧を取得する
+		If cfP_GetTmpRecipe_Param(G_CON_RECIPE_HANS, G_CON_SYUKO, xRecipeCnt, xRecipeData) = False Then Exit Function
+			
+		If xRecipeCnt <= 0 Then
+			xFlgBunkai = False	'レシピ分解実行フラグOFF
+		End If
+	End If
 
 	'メニュー区分が0(メニュー廃棄)の場合
 	If CLng(vMenuKbn) = 0 Then
