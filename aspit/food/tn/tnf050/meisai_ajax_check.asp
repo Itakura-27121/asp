@@ -18,6 +18,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 確認処理時のajax処理
 '*  備考        : 
 '*  更新履歴    : Rev14.4.18 新規作成 by 森川
+'*              : Rev 21.7.7 No.158 仕入先間発注の利用エリア拡大対応（s-889） by 鈴木
 '************************************************************************
 	'■変数宣言
 	Dim apstrWorkCreateDate			'ワーク作成日時
@@ -159,20 +160,48 @@ Function afUpdateWork()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev14.4.18 新規作成 by 森川
+'*              : Rev 21.7.7 No.158 仕入先間発注の利用エリア拡大対応（s-889）元バグ修正 by 鈴木
 '************************************************************************
     Dim xSql
 	Dim xParameterList
 	Dim xRcdCount
 	
-    afUpdateWork = False
-    
-    Set xParameterList = New ParameterList
-    
-    'SQL文
-    xSql = ""
+	afUpdateWork = False
+
+	'更新対象フラグ、マスタ情報項目を初期化
+	Set xParameterList = New ParameterList
+	xSql = ""
+	xSql = xSql & "UPDATE [WTN_コード無し発注照会]"
+	xSql = xSql & "   SET [更新対象フラグ]          = 0"
+	xSql = xSql & "     , [表示順_確定]             = NULL"
+	xSql = xSql & "     , [企業食材CD_マスタ]       = NULL"
+	xSql = xSql & "     , [仕入先食材CD_マスタ]     = NULL"
+	xSql = xSql & "     , [食材名称_マスタ]         = NULL"
+	xSql = xSql & "     , [規格_マスタ]             = NULL"
+	xSql = xSql & "     , [入数_マスタ]             = NULL"
+	xSql = xSql & "     , [発注先仕入先CD_マスタ]   = NULL"
+	xSql = xSql & "     , [発注先仕入先名称_マスタ] = NULL"
+	xSql = xSql & "     , [単位CD_マスタ]           = NULL"
+	xSql = xSql & "  FROM [WTN_コード無し発注照会]"
+	xSql = xSql & " WHERE [WTN_コード無し発注照会].[SESSIONID] = ?"
+	xSql = xSql & "   AND [WTN_コード無し発注照会].[作成日時] = ?"
+	Call xParameterList.AddVarchar(Session.SessionID, 20)	'SESSIONID, varchar(20)
+	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)	'作成日時, varchar(19)
+	'UPDATE実行
+	If Not cfExecSql_Param(xSql, xParameterList, xRcdCount, "afUpdateWork(meisai_ajax_check.asp)", apstrLogName, apblnConst_DebugMode) Then
+		apintDefault_ErrCd = P_CON_ERROR_CODE_ERROR_ELSE
+		Set xParameterList = Nothing
+		Exit Function
+	End If
+	
+	Set xParameterList = Nothing
+	
+	
+	'マスタ情報項目をセット
+	Set xParameterList = New ParameterList
+	xSql = ""
 	xSql = xSql & "UPDATE [WTN_コード無し発注照会] SET"
-	xSql = xSql & " [更新対象フラグ] = 0"
-	xSql = xSql & ",[表示順_確定] = TMP.行番号"
+	xSql = xSql & " [表示順_確定] = TMP.行番号"
 	xSql = xSql & ",[企業食材CD_マスタ] = [M_仕入先発注_オーダーブック].[企業食材CD]"
 	xSql = xSql & ",[仕入先食材CD_マスタ] = [M_業者食材].[仕入先食材CD]"
 	xSql = xSql & ",[食材名称_マスタ] = [M_業者食材].[食材名]"
