@@ -2234,7 +2234,7 @@ Dim xResultCnt
 			xRKai = ""
 			xRKin = ""
 			'更に選択店舗データとマッチするマスタデータを検索
-			xSql = "SELECT 売上区分CD,支払項目名,優先順位,企業CD,店舗CD,売上区分 FROM ( "
+			xSql = "SELECT 売上区分CD,支払項目名,優先順位,M.企業CD,M.店舗CD,売上区分 FROM ( "
 			xSql = xSql & "SELECT 売上区分CD,支払項目名,優先順位,企業CD,店舗CD,売上区分 FROM M_売上区分 WITH(NOLOCK) "
 			xSql = xSql & "UNION "
 			xSql = xSql & "SELECT 売上区分CD,支払項目名,優先順位,企業CD,店舗CD,売上区分 FROM M_売上区分2 WITH(NOLOCK)) M "
@@ -2246,9 +2246,9 @@ Dim xResultCnt
 			xSql = xSql & "     M.企業CD = WK_選択店舗.企業CD "
 			xSql = xSql & " AND M.店舗CD = WK_選択店舗.店舗CD "
 		End If
-			xSql = xSql & " WHERE 企業CD = " & aplngSelKigyoCd & " "
+			xSql = xSql & " WHERE M.企業CD = " & aplngSelKigyoCd & " "
 		If apstrTenpoID = "0" Then
-			xSql = xSql & " AND 店舗CD = " & xarrSelTenpoCd(xIdx)
+			xSql = xSql & " AND M.店舗CD = " & xarrSelTenpoCd(xIdx)
 		End If
 			xSql = xSql & " AND 売上区分 = 6 "
 			'店舗絞込み
