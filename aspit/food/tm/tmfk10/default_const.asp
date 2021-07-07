@@ -13,6 +13,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
 '*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
+'*              : Rev 21.7.7 No.222 勤怠データ再計算における人件費処理の改修（s-1096） by 倉元
 '************************************************************************
 
 '【ポータルシステムID】
@@ -1128,7 +1129,7 @@ Const P_CON_GAMEN_NO_MAX = 9
 
     '売上区分CD、値引区分CD全体での下限上限（POS種別によらない最小値最大値）
     Const P_CON_URIAGEKUBUN_CD_MIN = 0
-    Const P_CON_URIAGEKUBUN_CD_MAX = 42
+    Const P_CON_URIAGEKUBUN_CD_MAX = 99
     Const P_CON_NEBIKIKUBUN_CD_MIN = 1
     Const P_CON_NEBIKIKUBUN_CD_MAX = 91
 
