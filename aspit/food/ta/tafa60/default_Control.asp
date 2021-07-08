@@ -183,7 +183,6 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName)
 '************************************************************************
 Dim xParameterList
 Dim xResultCode
-Dim xKigyoCD
 	
 	afGetColumnMotoList = False
 	
@@ -234,14 +233,8 @@ Dim xKigyoCD
     xStr = xStr & " AND sys.columns.name <> 'ｻｰﾊﾞｰ名'"
     xStr = xStr & " AND sys.columns.name <> 'ﾕｰｻﾞID'"
     xStr = xStr & " AND sys.columns.name <> '更新日付'"
-        If vViewName = "VA_日報ﾃﾞｰﾀ" Then
-        If CLng(Right(SESSION("PROCID"),1)) = G_CON_FC_MODE_SEE Then
-            xKigyoCD = Session("WK_ComCd")  'FCｼﾞｰﾛｸﾞｵﾝ時にFCザー企業を取得（未実装）
-        Else
-            xKigyoCD = Session("WK_ComCd")
-        End If
-
-        If afGetHihyojiFlg(xKigyoCD) = 0 Then
+    If vViewName = "VA_日報ﾃﾞｰﾀ" Then
+        If afGetHihyojiFlg(Session("WK_ComCd")) = 0 Then
             xStr = xStr & "   AND sys.columns.name  NOT IN (SELECT 項目名 FROM MNT_売上基本_支払明細2非表示項目 WITH (NOLOCK) "
             xStr = xStr & "                                   WHERE ﾃｰﾌﾞﾙ名='VA_日報ﾃﾞｰﾀ') "
         End If
@@ -283,9 +276,9 @@ Function afGetHihyojiFlg(ByVal xKigyoCD)
         	
 	'SQL文
 	xSql = "SELECT"
-	xSql = xSql & " MAX([支払明細2表示ﾌﾗｸﾞ]) "
+	xSql = xSql & " ISNULL([支払明細2表示ﾌﾗｸﾞ],0) "
 	xSql = xSql & " FROM [M_売上基本] WITH (NOLOCK) "
-	xSql = xSql & " WHERE [企業CD] IN ( " & xKigyoCD & " ) "
+	xSql = xSql & " WHERE [企業CD] = " & xKigyoCD
     	
 	Select Case cfGetSearchData(xSql, rValue, False)
 	Case SQL_NG
