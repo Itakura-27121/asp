@@ -158,7 +158,6 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName, 
 '*                  : Rev 19.11.28 No.26 会計連携ダウンロードタイムアウトエラーの改善（s-1011） by 松尾
 '*                  : Rev 21.6.25  No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
-Dim xKigyoCD
 
 	afGetColumnMotoList = False
 	
@@ -301,13 +300,7 @@ Dim xKigyoCD
 	xStr = xStr & "   AND sys.columns.name <> 'SESSIONID'"
 	xStr = xStr & "   AND sys.columns.name <> 'サーバー名'"
     If vViewName = "VS_会計連携売上データ" Then
-        If CLng(Right(SESSION("PROCID"),1)) = G_CON_FC_MODE_SEE Then
-            xKigyoCD = Session("WK_ComCd")  'FCｼﾞｰﾛｸﾞｵﾝ時にFCザー企業を取得（未実装）
-        Else
-            xKigyoCD = Session("WK_ComCd")
-        End If
-
-        If afGetHihyojiFlg(xKigyoCD) = 0 Then
+        If afGetHihyojiFlg(Session("WK_ComCd")) = 0 Then
             xStr = xStr & "   AND sys.columns.name  NOT IN (SELECT 項目名 FROM MNT_売上基本_支払明細2非表示項目 WITH (NOLOCK) "
             xStr = xStr & "                                   WHERE ﾃｰﾌﾞﾙ名='VS_会計連携売上データ') "
         End If
@@ -375,9 +368,9 @@ Function afGetHihyojiFlg(ByVal xKigyoCD)
         	
 	'SQL文
 	xSql = "SELECT"
-	xSql = xSql & " MAX([支払明細2表示ﾌﾗｸﾞ]) "
+	xSql = xSql & " ISNULL([支払明細2表示ﾌﾗｸﾞ],0) "
 	xSql = xSql & " FROM [M_売上基本] WITH (NOLOCK) "
-	xSql = xSql & " WHERE [企業CD] IN ( " & xKigyoCD & " ) "
+	xSql = xSql & " WHERE [企業CD] = " & xKigyoCD 
     	
 	Select Case cfGetSearchData(xSql, rValue, False)
 	Case SQL_NG
