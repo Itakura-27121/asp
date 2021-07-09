@@ -12,8 +12,8 @@ Response.Charset = "Shift_JIS"
 '  フラグがTrueの場合、必要に応じてデバッグログの出力を行って下さい。
 '  （引継ぎ変数値、SQL文、ajaxのエラーHTML、等）
 Dim apblnConst_DebugMode
-'apblnConst_DebugMode = False
-apblnConst_DebugMode = True
+apblnConst_DebugMode = False
+'apblnConst_DebugMode = True
 
 '  デバッグ情報コレクション
 Dim apDebugInformation
