@@ -166,6 +166,7 @@ Sub asMain_Preview()
         xSql = xSql & "        ON [M_店舗部署設定].[企業CD] = [SVE_ｼﾌﾄ表期間指定].[企業CD] "
         xSql = xSql & "       AND [M_店舗部署設定].[店舗CD] = [SVE_ｼﾌﾄ表期間指定].[店舗CD] "
         xSql = xSql & "       AND [M_店舗部署設定].[部署CD] = [SVE_ｼﾌﾄ表期間指定].[部署CD] "
+    　  'TODO SESSIONIDと作成日時を入れ替える
 		xSql = xSql & " WHERE [SESSIONID] = '" & Session.SessionID & "'"
 		xSql = xSql & " AND [作成日時] = '" & apstrWorkCreateDate & "'"
 		xSql = xSql & " AND [ｻｰﾊﾞｰ名] = '" & cfGetServerName() & "'"
@@ -586,6 +587,7 @@ Function afInsert_ShiftData(ByVal vstrKigyoCD)
 
 	xSql = xSql & ""
 	xSql = xSql & " INSERT INTO SVE_ｼﾌﾄ表期間指定(  "
+    'TODO SESSIONIDと作成日時を入れ替える
 	xSql = xSql & "     SESSIONID "
 	xSql = xSql & "   , 作成日時 "
 	xSql = xSql & "   , ｻｰﾊﾞｰ名 "
@@ -609,9 +611,11 @@ Function afInsert_ShiftData(ByVal vstrKigyoCD)
 	xSql = xSql & "   , 応援ﾌﾗｸﾞ"
 	xSql = xSql & " )  "
 	xSql = xSql & " SELECT DISTINCT "
+    'TODO SESSIONIDと作成日時を入れ替える
 	xSql = xSql & " ? SESSIONID"                                               'SESSIONID(0)
 	xSql = xSql & ",? 作成日時"                                                '作成日時
 	xSql = xSql & ",? ｻｰﾊﾞｰ名 "                                                'ｻｰﾊﾞｰ名
+    'TODO SESSIONIDと作成日時を入れ替える
 	Call xParameterList.AddVarchar(Session.SessionID, 20)                       'SESSIONID, varchar(20)
 	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)              	    '作成日時, varchar(19)
 	Call xParameterList.AddVarchar(cfGetServerName(), 20)                       'ｻｰﾊﾞｰ名, varchar(20)
@@ -896,9 +900,11 @@ Function afUpdate_ShiftCreateData()
     xSql = xSql & " 		AND SVE_シフト表期間指定.店舗CD = 人員配置.店舗CD"
     xSql = xSql & " 	    AND SVE_シフト表期間指定.部署CD = 人員配置.部署CD"
     xSql = xSql & " 		AND SVE_シフト表期間指定.社員CD = 人員配置.社員CD"
+    'TODO SESSIONIDと作成日時を入れ替える
     xSql = xSql & " 		AND	SESSIONID = ?"
     xSql = xSql & " 		AND 作成日時 = ?"
     xSql = xSql & " 		AND ｻｰﾊﾞｰ名 = ?"
+    'TODO SESSIONIDと作成日時を入れ替える
     Call xParameterList.AddVarchar(Session.SessionID, 20)                       'SESSIONID, varchar(20)
 	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)              	    '作成日時, varchar(19)
 	Call xParameterList.AddVarchar(cfGetServerName(), 20)                       'ｻｰﾊﾞｰ名, varchar(20)
@@ -919,9 +925,11 @@ Function afUpdate_ShiftCreateData()
     xSql = xSql & " ) W_シフト作成日付 "
     xSql = xSql & "    ON SVE_シフト表期間指定.企業CD =  W_シフト作成日付.企業CD"
     xSql = xSql & "   AND SVE_シフト表期間指定.店舗CD = W_シフト作成日付.店舗CD"
+    'TODO SESSIONIDと作成日時を入れ替える
     xSql = xSql & " WHERE SESSIONID = ?"
     xSql = xSql & "   AND 作成日時 = ?"
     xSql = xSql & "   AND ｻｰﾊﾞｰ名 = ?"
+    'TODO SESSIONIDと作成日時を入れ替える
 	Call xParameterList.AddVarchar(Session.SessionID, 20)                       'SESSIONID, varchar(20)
 	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)              	    '作成日時, varchar(19)
 	Call xParameterList.AddVarchar(cfGetServerName(), 20)                       'ｻｰﾊﾞｰ名, varchar(20)
@@ -1008,6 +1016,7 @@ Function afGetWkTableData(ByRef rSyainTbl)
 
 	xSql = ""
 	xSql = xSql & " SELECT "
+    'TODO SESSIONIDと作成日時を入れ替える
 	xSql = xSql & "   SESSIONID "
 	xSql = xSql & "   , 作成日時 "
 	xSql = xSql & "   , 企業CD "
@@ -1017,12 +1026,14 @@ Function afGetWkTableData(ByRef rSyainTbl)
 	xSql = xSql & "   , 年月日 "
 	xSql = xSql & " FROM SVE_ｼﾌﾄ表期間指定 "
 	xSql = xSql & " WHERE "
+    'TODO SESSIONIDと作成日時を入れ替える
 	xSql = xSql & "   SESSIONID = ? "
 	xSql = xSql & "   AND 作成日時 = ? "
 	xSql = xSql & " ORDER BY "
 	xSql = xSql & "   社員CD "
 	xSql = xSql & "   , 店舗CD "
 	xSql = xSql & "   , 部署CD "
+    'TODO SESSIONIDと作成日時を入れ替える
 	Call xParameterList.AddVarchar(Session.SessionID, 20)                       'SESSIONID, varchar(20)
 	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)              	    '作成日時, varchar(19)
 
@@ -1354,7 +1365,8 @@ Function afUpdateShift(ByVal vSyainTbl, ByVal vIdx, ByVal vShiftTbl ,ByRef rShif
 	Call xParameterList.AddMoney(rShiftTimeTotal)	    					    'シフト時間, Money
 	Call xParameterList.AddNumeric(rShiftDateTotal, 4, 0)			            'シフト日数, Numeric(8)
 
-	xSql = xSql & " WHERE SESSIONID = ? "
+	'TODO SESSIONIDと作成日時を入れ替える
+    xSql = xSql & " WHERE SESSIONID = ? "
 	xSql = xSql & " AND 作成日時 = ? "
 	xSql = xSql & " AND ｻｰﾊﾞｰ名 = ? "
 	xSql = xSql & " AND 企業CD = ? "
@@ -1362,7 +1374,8 @@ Function afUpdateShift(ByVal vSyainTbl, ByVal vIdx, ByVal vShiftTbl ,ByRef rShif
 	xSql = xSql & " AND 部署CD = ? "
 	xSql = xSql & " AND 社員CD = ? "
 
-	Call xParameterList.AddVarchar(Session.SessionID, 20)                       'SESSIONID, varchar(20)
+	'TODO SESSIONIDと作成日時を入れ替える
+    Call xParameterList.AddVarchar(Session.SessionID, 20)                       'SESSIONID, varchar(20)
 	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)              	    '作成日時, varchar(19)
 	Call xParameterList.AddVarchar(cfGetServerName(), 20)                       'ｻｰﾊﾞｰ名, varchar(20)
 	Call xParameterList.AddNumeric(vSyainTbl(P_CON_KIGYOCD, vIdx), 8, 0)        '企業CD, Numeric(8)
@@ -1467,9 +1480,11 @@ Function afGetNeedNum(ByRef rNinzuTbl, ByRef rNinzuCnt)
 	xSql = xSql & "     FROM"
 	xSql = xSql & "       SVE_ｼﾌﾄ表期間指定 "
 	xSql = xSql & "     WHERE"
+    'TODO SESSIONIDと作成日時を入れ替える
 	xSql = xSql & "       SESSIONID = ? "
 	xSql = xSql & "       AND 作成日時 = ? "
 	xSql = xSql & "       AND ｻｰﾊﾞｰ名 = ? "
+    'TODO SESSIONIDと作成日時を入れ替える
 	Call xParameterList.AddVarchar(Session.SessionID, 20)                       'SESSIONID, varchar(20)
 	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)              	    '作成日時, varchar(19)
 	Call xParameterList.AddVarchar(cfGetServerName(), 20)                       'ｻｰﾊﾞｰ名, varchar(20)
@@ -1600,12 +1615,14 @@ Function afUpdateNeedNum_Update(ByVal vNinzuTbl)
 		xSql = ""
 		xSql = " UPDATE SVE_ｼﾌﾄ表期間指定 SET "
 		xSql = xSql & xSubSql
+        'TODO SESSIONIDと作成日時を入れ替える
 		xSql = xSql & " WHERE SESSIONID = ? "
 		xSql = xSql & " AND 作成日時 = ?"
 		xSql = xSql & " AND ｻｰﾊﾞｰ名 = ?"
 		xSql = xSql & " AND 企業CD = ? "
 		xSql = xSql & " AND 店舗CD = ? "
 		xSql = xSql & " AND 部署CD = ? "
+        'TODO SESSIONIDと作成日時を入れ替える
 		Call xParameterList.AddVarchar(Session.SessionID, 20)                       'SESSIONID, varchar(20)
 		Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)              	    '作成日時, varchar(19)
 		Call xParameterList.AddVarchar(cfGetServerName(), 20)                       'ｻｰﾊﾞｰ名, varchar(20)
@@ -1826,9 +1843,11 @@ Function afGetJikantai_SyomiNinzu(ByRef rarrRecordTbl,ByRef rRcdCount )
 	xSql = xSql & "          AND 時間帯FCｵｰﾅｰ企業設定.店舗CD = 0 "
 	xSql = xSql & "          AND 時間帯FCｵｰﾅｰ企業設定.業態CD = 0 "
 	xSql = xSql & "      WHERE"
+    'TODO SESSIONIDと作成日時を入れ替える
 	xSql = xSql & "        SESSIONID = ? "
 	xSql = xSql & "        AND 作成日時 = ?"
 	xSql = xSql & "        AND ｻｰﾊﾞｰ名 = ?"
+    'TODO SESSIONIDと作成日時を入れ替える
 	Call xParameterList.AddVarchar(Session.SessionID, 20)                       'SESSIONID, varchar(20)
 	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)              	    '作成日時, varchar(19)
 	Call xParameterList.AddVarchar(cfGetServerName(), 20)                       'ｻｰﾊﾞｰ名, varchar(20)
@@ -1836,12 +1855,14 @@ Function afGetJikantai_SyomiNinzu(ByRef rarrRecordTbl,ByRef rRcdCount )
 	xSql = xSql & " ) M勤怠ｼﾌﾄ時間帯設定 "
 	xSql = xSql & "     ON SVE_ｼﾌﾄ表期間指定.企業CD = M勤怠ｼﾌﾄ時間帯設定.企業CD "
 	xSql = xSql & "     AND SVE_ｼﾌﾄ表期間指定.店舗CD = M勤怠ｼﾌﾄ時間帯設定.店舗CD "
+    'TODO SESSIONIDと作成日時を入れ替える
 	xSql = xSql & " WHERE SESSIONID = ? "
 	xSql = xSql & "     AND 作成日時 = ? "
 	xSql = xSql & "     AND ｻｰﾊﾞｰ名 = ? "
 	xSql = xSql & " ORDER BY"
 	xSql = xSql & "   SVE_ｼﾌﾄ表期間指定.企業CD"
 	xSql = xSql & "   , SVE_ｼﾌﾄ表期間指定.店舗CD"
+    'TODO SESSIONIDと作成日時を入れ替える
 	Call xParameterList.AddVarchar(Session.SessionID, 20)                       'SESSIONID, varchar(20)
 	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)              	    '作成日時, varchar(19)
 	Call xParameterList.AddVarchar(cfGetServerName(), 20)                       'ｻｰﾊﾞｰ名, varchar(20)
@@ -1884,6 +1905,7 @@ Function afInsertSyomiNinzu_Jikantai (ByVal vlngKigyoCD, ByVal vintTenpoCD, ByVa
 
 	xSql = ""
 	xSql = xSql & " INSERT INTO SVE_ｼﾌﾄ表期間指定( "
+    'TODO SESSIONIDと作成日時を入れ替える
 	xSql = xSql & "     SESSIONID"
 	xSql = xSql & "   , 作成日時"
 	xSql = xSql & "   , ｻｰﾊﾞｰ名"
@@ -1907,6 +1929,7 @@ Function afInsertSyomiNinzu_Jikantai (ByVal vlngKigyoCD, ByVal vintTenpoCD, ByVa
 	Next
 	xSql = xSql & " ) "
 	xSql = xSql & " SELECT DISTINCT "
+    'TODO SESSIONIDと作成日時を入れ替える
 	xSql = xSql & "   SESSIONID"
 	xSql = xSql & "   , 作成日時"
 	xSql = xSql & "   , ｻｰﾊﾞｰ名"
@@ -1963,12 +1986,14 @@ Function afInsertSyomiNinzu_Jikantai (ByVal vlngKigyoCD, ByVal vintTenpoCD, ByVa
 	xSql = xSql & " FROM"
 	xSql = xSql & "   SVE_ｼﾌﾄ表期間指定 "
 	xSql = xSql & " WHERE"
+    'TODO SESSIONIDと作成日時を入れ替える
 	xSql = xSql & "       SESSIONID = ? "
 	xSql = xSql & "   AND 作成日時 = ? "
 	xSql = xSql & "   AND ｻｰﾊﾞｰ名 = ? "
 	xSql = xSql & "   AND 企業CD = ? "
 	xSql = xSql & "   AND 店舗CD = ? "
 	xSql = xSql & "   AND データ区分 = 0 "
+    'TODO SESSIONIDと作成日時を入れ替える
 	Call xParameterList.AddVarchar(Session.SessionID, 20)               'SESSIONID, varchar(20)
 	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)             '作成日時, varchar(19)
 	Call xParameterList.AddVarchar(cfGetServerName(), 20)               'ｻｰﾊﾞｰ名, varchar(20)
@@ -1976,6 +2001,7 @@ Function afInsertSyomiNinzu_Jikantai (ByVal vlngKigyoCD, ByVal vintTenpoCD, ByVa
 	Call xParameterList.AddNumeric(vintTenpoCD, 4, 0)			        '店舗CD, Numeric(4)
 
 	xSql = xSql & " GROUP BY"
+    'TODO SESSIONIDと作成日時を入れ替える
 	xSql = xSql & "   SESSIONID"
 	xSql = xSql & "   , 作成日時"
 	xSql = xSql & "   , ｻｰﾊﾞｰ名"
@@ -2042,6 +2068,7 @@ Function afGetShiftPattern_SyomiNinzu(ByRef rarrRecordTbl,ByRef rRcdCount )
 	Next
 	xSql = xSql & " ) "
 	xSql = xSql & " WHERE"
+    'TODO SESSIONIDと作成日時を入れ替える
 	xSql = xSql & "   SESSIONID = ? "
 	xSql = xSql & "   AND 作成日時 = ? "
 	xSql = xSql & "   AND ｻｰﾊﾞｰ名 = ? "
@@ -2075,7 +2102,8 @@ Function afGetShiftPattern_SyomiNinzu(ByRef rarrRecordTbl,ByRef rRcdCount )
 	xSql = xSql & "   , 終了時刻"
 	xSql = xSql & "   , ﾊﾟﾀｰﾝCD"
 
-	Call xParameterList.AddVarchar(Session.SessionID, 20)                       'SESSIONID, varchar(20)
+	'TODO SESSIONIDと作成日時を入れ替える
+    Call xParameterList.AddVarchar(Session.SessionID, 20)                       'SESSIONID, varchar(20)
 	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)              	    '作成日時, varchar(19)
 	Call xParameterList.AddVarchar(cfGetServerName(), 20)                       'ｻｰﾊﾞｰ名, varchar(20)
 
@@ -2121,6 +2149,7 @@ Function afInsertSyomiNinzu_ShiftPattern(ByVal varrRecordTbl, ByVal vIdx)
 
 	xSql = xSql & ""
 	xSql = xSql & " INSERT INTO SVE_ｼﾌﾄ表期間指定( "
+    'TODO SESSIONIDと作成日時を入れ替える
 	xSql = xSql & "     SESSIONID"
 	xSql = xSql & "   , 作成日時"
 	xSql = xSql & "   , ｻｰﾊﾞｰ名"
@@ -2144,6 +2173,7 @@ Function afInsertSyomiNinzu_ShiftPattern(ByVal varrRecordTbl, ByVal vIdx)
 	Next
 	xSql = xSql & " ) "
 	xSql = xSql & " SELECT"
+    'TODO SESSIONIDと作成日時を入れ替える
 	xSql = xSql & "   SESSIONID"
 	xSql = xSql & "   , 作成日時"
 	xSql = xSql & "   , ｻｰﾊﾞｰ名"
@@ -2182,13 +2212,15 @@ Function afInsertSyomiNinzu_ShiftPattern(ByVal varrRecordTbl, ByVal vIdx)
 	xSql = xSql & "   SVE_ｼﾌﾄ表期間指定 "
 	xSql = xSql & " WHERE"
 
-	xSql = xSql & "   SESSIONID = ? "
+	'TODO SESSIONIDと作成日時を入れ替える
+    xSql = xSql & "   SESSIONID = ? "
 	xSql = xSql & "   AND 作成日時 = ? "
 	xSql = xSql & "   AND ｻｰﾊﾞｰ名 = ? "
 	xSql = xSql & "   AND 企業CD = ? "
 	xSql = xSql & "   AND 店舗CD = ? "
 	'xSql = xSql & "   AND ﾊﾟﾀｰﾝCD = ? "
 	xSql = xSql & " GROUP BY"
+    'TODO SESSIONIDと作成日時を入れ替える
 	xSql = xSql & "   SESSIONID"
 	xSql = xSql & "   , 作成日時"
 	xSql = xSql & "   , ｻｰﾊﾞｰ名"
@@ -2202,7 +2234,8 @@ Function afInsertSyomiNinzu_ShiftPattern(ByVal varrRecordTbl, ByVal vIdx)
 	xSql = xSql & "   , 店舗CD"
 	xSql = xSql & "   , 店舗名称"
 
-	Call xParameterList.AddVarchar(Session.SessionID, 20)                       	 'SESSIONID, varchar(20)
+	'TODO SESSIONIDと作成日時を入れ替える
+    Call xParameterList.AddVarchar(Session.SessionID, 20)                       	 'SESSIONID, varchar(20)
 	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)              	   		 '作成日時, varchar(19)
 	Call xParameterList.AddVarchar(cfGetServerName(), 20)                      		 'ｻｰﾊﾞｰ名, varchar(20)
 	Call xParameterList.AddNumeric(varrRecordTbl(P_CON_KIGYOCD,vIdx), 8, 0)			 '企業CD, Numeric(8)
@@ -2250,10 +2283,12 @@ Function afUpdate_Sum_SyomiNinzu ()
 		xSql = xSql & "    正味人数" & xIdx
 	Next
 	xSql = xSql & " ) "
+    'TODO SESSIONIDと作成日時を入れ替える
 	xSql = xSql & "  WHERE SESSIONID = ? "
 	xSql = xSql & "   AND 作成日時 = ? "
 	xSql = xSql & "   AND ｻｰﾊﾞｰ名 = ? "
 	xSql = xSql & "   AND データ区分 = 1 "
+    'TODO SESSIONIDと作成日時を入れ替える
 	Call xParameterList.AddVarchar(Session.SessionID, 20)               'SESSIONID, varchar(20)
 	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)             '作成日時, varchar(19)
 	Call xParameterList.AddVarchar(cfGetServerName(), 20)               'ｻｰﾊﾞｰ名, varchar(20)
@@ -2310,9 +2345,11 @@ Function afUpdateWeekKubun()
 	xSql = xSql & "  FROM SVE_ｼﾌﾄ表期間指定 "
     xSql = xSql & "  LEFT JOIN M_祝祭日 "
     xSql = xSql & "         ON M_祝祭日.年月日 = SVE_ｼﾌﾄ表期間指定.年月日 "
+    'TODO SESSIONIDと作成日時を入れ替える
 	xSql = xSql & "  WHERE SESSIONID = ? "
 	xSql = xSql & "   AND 作成日時 = ? "
 	xSql = xSql & "   AND ｻｰﾊﾞｰ名 = ? "
+    'TODO SESSIONIDと作成日時を入れ替える
 	Call xParameterList.AddVarchar(Session.SessionID, 20)               'SESSIONID, varchar(20)
 	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)             '作成日時, varchar(19)
 	Call xParameterList.AddVarchar(cfGetServerName(), 20)               'ｻｰﾊﾞｰ名, varchar(20)
@@ -2419,10 +2456,12 @@ Function asOuenCheck(ByRef rintOuenFlg )
 	xSql = xSql & " FROM"
 	xSql = xSql & "   SVE_ｼﾌﾄ表期間指定 "
 	xSql = xSql & "      WHERE"
+    'TODO SESSIONIDと作成日時を入れ替える
 	xSql = xSql & "        SESSIONID = ? "
 	xSql = xSql & "        AND 作成日時 = ?"
 	xSql = xSql & "        AND ｻｰﾊﾞｰ名 = ?"
 	xSql = xSql & "        AND 応援ﾌﾗｸﾞ = 1"
+    'TODO SESSIONIDと作成日時を入れ替える
 	Call xParameterList.AddVarchar(Session.SessionID, 20)                       'SESSIONID, varchar(20)
 	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)              	    '作成日時, varchar(19)
 	Call xParameterList.AddVarchar(cfGetServerName(), 20)                       'ｻｰﾊﾞｰ名, varchar(20)
