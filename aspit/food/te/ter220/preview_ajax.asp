@@ -610,6 +610,7 @@ Function afInsert_ShiftData(ByVal vstrKigyoCD)
 	xSql = xSql & "   , データ区分 "
 	xSql = xSql & "   , 表示順 "
 	xSql = xSql & "   , 応援ﾌﾗｸﾞ"
+    xSql = xSql & "   , 表示用社員CD " 
 	xSql = xSql & " )  "
 	xSql = xSql & " SELECT DISTINCT "
 	xSql = xSql & " ? 作成日時"                                                '作成日時
@@ -649,6 +650,7 @@ Function afInsert_ShiftData(ByVal vstrKigyoCD)
 	xSql = xSql & ",0 ﾃﾞｰﾀ区分"
 	xSql = xSql & ",0 表示順"
 	xSql = xSql & ",MAX(応援ﾌﾗｸﾞ)"
+    xSql = xSql & ",M_社員.表示用社員CD"
 	Call xParameterList.AddNumeric(xTenpoFlg, 1, 0)				              	'店舗ﾌﾗｸﾞ,Numeric(1, 0)
 	xSql = xSql & " FROM ( "
 	xSql = xSql & "    SELECT "
@@ -791,6 +793,7 @@ Function afInsert_ShiftData(ByVal vstrKigyoCD)
 	xSql = xSql & ",M_社員.氏名"
 	xSql = xSql & ",M_社員.入社年月日"
 	xSql = xSql & ",M_社員.退社年月日"
+    xSql = xSql & ",M_社員.表示用社員CD"
 	If apintKikanShiteiMethod = P_CON_GATUDO_SHITEI Then
 	'【月度】
 		xSql = xSql & ",M_社員.社員区分"
@@ -1609,13 +1612,13 @@ Function afUpdateNeedNum_Update(ByVal vNinzuTbl)
 		xSql = " UPDATE SVE_ｼﾌﾄ表期間指定 SET "
 		xSql = xSql & xSubSql
 		xSql = xSql & " WHERE 作成日時 = ?"
-    　　xSql = xSql & " AND SESSIONID = ? "
+     xSql = xSql & " AND SESSIONID = ? "
 		xSql = xSql & " AND ｻｰﾊﾞｰ名 = ?"
 		xSql = xSql & " AND 企業CD = ? "
 		xSql = xSql & " AND 店舗CD = ? "
 		xSql = xSql & " AND 部署CD = ? "
 		Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)              	    '作成日時, varchar(19)
-    　　Call xParameterList.AddVarchar(Session.SessionID, 20)                       'SESSIONID, varchar(20)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)                       'SESSIONID, varchar(20)
 		Call xParameterList.AddVarchar(cfGetServerName(), 20)                       'ｻｰﾊﾞｰ名, varchar(20)
 		Call xParameterList.AddNumeric(vNinzuTbl(P_CON_KIGYOCD, xIdx), 8, 0)        '企業CD, Numeric(8)
 		Call xParameterList.AddNumeric(vNinzuTbl(P_CON_TENPOCD, xIdx), 4, 0)        '店舗CD, Numeric(4)
@@ -2151,6 +2154,7 @@ Function afInsertSyomiNinzu_ShiftPattern(ByVal varrRecordTbl, ByVal vIdx)
 	xSql = xSql & "   , データ区分 "
 	xSql = xSql & "   , 表示順"
 	xSql = xSql & "   , 応援ﾌﾗｸﾞ"
+    xSql = xSql & "   , 表示用社員CD"
 	For xIdx = 1 To apstrKikanDateNissu
 		xSql = xSql & "   , 正味人数" & xIdx
 	Next
@@ -2175,6 +2179,7 @@ Function afInsertSyomiNinzu_ShiftPattern(ByVal varrRecordTbl, ByVal vIdx)
 	xSql = xSql & "     THEN 'ﾊﾟﾀｰﾝ外(時間入力)' "
 	xSql = xSql & "     ELSE ? + '(' + ? + '～' + ? + ')' "
 	xSql = xSql & "     END AS 氏名"
+    xSql = xSql & "   , 表示用社員CD"
 	Call xParameterList.AddNumeric(varrRecordTbl(P_CON_PATTERNCD,vIdx), 5, 0)			        'ﾊﾟﾀｰﾝCD, Numeric(5)
 	Call xParameterList.AddVarchar(varrRecordTbl(P_CON_PATTERNNAME,vIdx), 30)              	    'ﾊﾟﾀｰﾝ略称, varchar(30)
 	Call xParameterList.AddVarchar(varrRecordTbl(P_CON_STARTTIME,vIdx), 5)              	    '作成日時, varchar(5)
@@ -2213,6 +2218,7 @@ Function afInsertSyomiNinzu_ShiftPattern(ByVal varrRecordTbl, ByVal vIdx)
 	xSql = xSql & "   , 店舗ﾌﾗｸﾞ"
 	xSql = xSql & "   , 店舗CD"
 	xSql = xSql & "   , 店舗名称"
+    xSql = xSql & "   , 表示用社員CD"
 
 	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)              	   		 '作成日時, varchar(19)
     Call xParameterList.AddVarchar(Session.SessionID, 20)                       	 'SESSIONID, varchar(20)
