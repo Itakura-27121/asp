@@ -1,4 +1,4 @@
-<!-- Rev 20.1.20 vbs_const.asp -->
+<!-- Rev 21.7.14 vbs_const.asp -->
 <%
 '************************************************************************
 '*  ファイル名  : vbs_const.asp
@@ -31,6 +31,7 @@
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） ss_common_tablet.css更新対応  by 川村
 '*              : Rev 20.1.22  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） ss_common_smartphone.css更新対応  by 川村
 '*              : Rev 20.2.5   No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） ss_common_smartphone.css更新対応  by 川村
+'*              : Rev 21.7.14  【保守対応】2021年の特例措置祝日対応(help-6890) by tamura
 '************************************************************************
 
 'ポータルのシステムID
@@ -230,22 +231,22 @@
 '------------------------------------------------------
 Dim CALENDER_JS			'カレンダーJavaScript
 
-	CALENDER_JS = "../../../food/common_t/js_calender.js?Rev=15.3.16"	'カレンダーJavaScript
+	CALENDER_JS = "../../../food/common_t/js_calender.js?Rev=21.7.14"	'カレンダーJavaScript
 
     If cfEqDeviceType(G_CON_DEVICE_IPAD) Then
  		'iPadログオン時
-		CALENDER_JS = "../../../food/common_t/js_calender_smartphone.js?Rev=12.10.25"
+		CALENDER_JS = "../../../food/common_t/js_calender_smartphone.js?Rev=21.7.14"
     ElseIf cfEqDeviceType(G_CON_DEVICE_IPHONE) Then
 		'iPhoneログオン時
-		CALENDER_JS = "../../../food/common_t/js_calender_smartphone.js?Rev=12.10.25"
+		CALENDER_JS = "../../../food/common_t/js_calender_smartphone.js?Rev=21.7.14"
     ElseIf cfEqDeviceType(G_CON_DEVICE_ANDROID) Then
         'Androidログオン時
         if cfEqDeviceType(G_CON_DEVICE_TABLET) Then
  			'タブレット
-			CALENDER_JS = "../../../food/common_t/js_calender_smartphone.js?Rev=12.10.25"     
+			CALENDER_JS = "../../../food/common_t/js_calender_smartphone.js?Rev=21.7.14"     
         Else
  			'スマートフォン
-			CALENDER_JS = "../../../food/common_t/js_calender_smartphone.js?Rev=12.10.25"
+			CALENDER_JS = "../../../food/common_t/js_calender_smartphone.js?Rev=21.7.14"
         End If
     Else          
 		'その他ログオン時

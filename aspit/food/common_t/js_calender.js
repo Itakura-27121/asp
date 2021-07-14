@@ -1,4 +1,4 @@
-/* Rev 15.3.16 */
+/* Rev 21.7.14 */
 
 /****** css‚Ì“Çž *********************************************/
 var cs = document.createElement("link");
@@ -739,6 +739,7 @@ function asjHoliday(vYear,vMonth)
   –ß‚è’l    : –³‚µ
   ”õl      :
   XV—š—ð  : Rev 11.3.14  V‹Kì¬ by _“c
+            : Rev 21.7.14  y•ÛŽç‘Î‰žz2021”N‚Ì“Á—á‘[’uj“ú‘Î‰ž(help-6890) by tamura
 '************************************************************************/
 {
 var jIdx = 0
@@ -836,9 +837,17 @@ var jIdx = 0
 		case 7:
 			//‚¤‚Ý‚Ì“ú
 			if (vYear >= 2003){
-				//‘æŽOŒŽ—j
-				agholiday[jIdx] = csjWeekDay(vYear,vMonth,3,1);
-				jIdx = jIdx + 1;
+				if (vYear == 2021){
+					//2021”N‚Ì‚Ý22A23“úŒÅ’è‚Å‹x‚Ý
+					agholiday[jIdx] = 22;
+					jIdx = jIdx + 1;
+					agholiday[jIdx] = 23;
+					jIdx = jIdx + 1;
+				}else{
+					//‘æŽOŒŽ—j
+					agholiday[jIdx] = csjWeekDay(vYear,vMonth,3,1);
+					jIdx = jIdx + 1;
+				}
 			}else{
 				if (vYear >= 1996 && vYear <= 2002){
 					agholiday[jIdx] = 20;
@@ -852,6 +861,13 @@ var jIdx = 0
 			break;
 		
 		case 8:
+			if (vYear == 2021){
+				//2021”N‚Ì‚Ý8A9“úŒÅ’è‚Å‹x‚Ý
+				agholiday[jIdx] = 8;
+				jIdx = jIdx + 1;
+				agholiday[jIdx] = 9;
+				jIdx = jIdx + 1;
+			}
 			break;
 
 		case 9:
