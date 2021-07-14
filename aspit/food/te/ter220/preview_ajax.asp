@@ -730,7 +730,7 @@ Function afInsert_ShiftData(ByVal vstrKigyoCD)
 	Call xParameterList.AddNumeric(vstrKigyoCD, 8, 0)							'企業CD, Numeric(8)
 
 	If aplngJyugyoinCD <> "" Then
-		xSql = xSql & "   AND 人員配置.表示用社員CD = ? "
+		xSql = xSql & "   AND M_社員.表示用社員CD = ? "
 		Call xParameterList.AddNumeric(Clng(aplngJyugyoinCD), 8, 0)			    '社員CD, Numeric(8)
 	End If
 	If apintKikanShiteiMethod = P_CON_GATUDO_SHITEI Then
