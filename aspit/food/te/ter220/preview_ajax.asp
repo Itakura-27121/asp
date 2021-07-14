@@ -2353,6 +2353,7 @@ Function afGetJugyoinName(ByVal varrKigyoCD)
 '*  戻り値      : True:成功 False:失敗
 '*  備考        :
 '*  更新履歴    : Rev 14.10.3 新規作成 by 安田
+'*              : Rev 21.7.14 No.230 シフト管理表示用社員CD使用可能対応 by 川上
 '************************************************************************
 	Dim xSql
 	Dim xIdx
