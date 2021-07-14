@@ -1770,7 +1770,7 @@ Function afGetJikantai_SyomiNinzu(ByRef rarrRecordTbl,ByRef rRcdCount )
 	xSql = xSql & "   INNER JOIN ( "
 
 	xSql = xSql & "  	    SELECT"
-	xSql = xSql & "        SVE_ｼﾌﾄ表期間指定.企業CD"
+	xSql = xSql & "          SVE_ｼﾌﾄ表期間指定.企業CD"
 	xSql = xSql & "        , SVE_ｼﾌﾄ表期間指定.店舗CD"
 	For xIdx = 1 To 10
 		xSql = xSql & "        , CASE "
