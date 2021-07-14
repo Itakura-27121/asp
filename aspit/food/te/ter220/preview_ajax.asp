@@ -177,7 +177,7 @@ Sub asMain_Preview()
 		xSql = xSql & ", CASE WHEN [VM_店舗別勤怠設定].部署管理単位 = 1 THEN ISNULL(M_店舗部署設定.部署表示順,9999) ELSE 0 END "
 		xSql = xSql & ",[部署CD]"
 		xSql = xSql & ",[社員区分]"
-		xSql = xSql & ",[社員CD]"
+		xSql = xSql & ",[表示用社員CD]"
 
 
 	'--------------------------------------------------------
@@ -730,7 +730,7 @@ Function afInsert_ShiftData(ByVal vstrKigyoCD)
 	Call xParameterList.AddNumeric(vstrKigyoCD, 8, 0)							'企業CD, Numeric(8)
 
 	If aplngJyugyoinCD <> "" Then
-		xSql = xSql & "   AND 人員配置.社員CD = ? "
+		xSql = xSql & "   AND 人員配置.表示用社員CD = ? "
 		Call xParameterList.AddNumeric(Clng(aplngJyugyoinCD), 8, 0)			    '社員CD, Numeric(8)
 	End If
 	If apintKikanShiteiMethod = P_CON_GATUDO_SHITEI Then
@@ -2154,7 +2154,6 @@ Function afInsertSyomiNinzu_ShiftPattern(ByVal varrRecordTbl, ByVal vIdx)
 	xSql = xSql & "   , データ区分 "
 	xSql = xSql & "   , 表示順"
 	xSql = xSql & "   , 応援ﾌﾗｸﾞ"
-    xSql = xSql & "   , 表示用社員CD"
 	For xIdx = 1 To apstrKikanDateNissu
 		xSql = xSql & "   , 正味人数" & xIdx
 	Next
@@ -2179,7 +2178,6 @@ Function afInsertSyomiNinzu_ShiftPattern(ByVal varrRecordTbl, ByVal vIdx)
 	xSql = xSql & "     THEN 'ﾊﾟﾀｰﾝ外(時間入力)' "
 	xSql = xSql & "     ELSE ? + '(' + ? + '～' + ? + ')' "
 	xSql = xSql & "     END AS 氏名"
-    xSql = xSql & "   , 表示用社員CD"
 	Call xParameterList.AddNumeric(varrRecordTbl(P_CON_PATTERNCD,vIdx), 5, 0)			        'ﾊﾟﾀｰﾝCD, Numeric(5)
 	Call xParameterList.AddVarchar(varrRecordTbl(P_CON_PATTERNNAME,vIdx), 30)              	    'ﾊﾟﾀｰﾝ略称, varchar(30)
 	Call xParameterList.AddVarchar(varrRecordTbl(P_CON_STARTTIME,vIdx), 5)              	    '作成日時, varchar(5)
@@ -2217,7 +2215,6 @@ Function afInsertSyomiNinzu_ShiftPattern(ByVal varrRecordTbl, ByVal vIdx)
 	xSql = xSql & "   , 店舗ﾌﾗｸﾞ"
 	xSql = xSql & "   , 店舗CD"
 	xSql = xSql & "   , 店舗名称"
-    xSql = xSql & "   , 表示用社員CD"
 
 	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)              	   		 '作成日時, varchar(19)
     Call xParameterList.AddVarchar(Session.SessionID, 20)                       	 'SESSIONID, varchar(20)
@@ -2382,7 +2379,7 @@ Function afGetJugyoinName(ByVal varrKigyoCD)
 		Call xParameterList.AddNumeric(varrKigyoCD(0,xIdx), 8, 0)              	'企業CD, Numeric(8)
 	Next
 	xSql = xSql & "  ) "
-	xSql = xSql & " AND M_社員.社員CD = ? "
+	xSql = xSql & " AND M_社員.表示用社員CD = ? "
 	Call xParameterList.AddNumeric(aplngJyugyoinCD, 8, 0)                   	'従業員CD, Numeric(8)
 	If apintJugyoinKbnMethod = P_CON_SYAIN_SHITEI Then
 		xSql = xSql & "  AND M_社員.社員区分   = 0 "
