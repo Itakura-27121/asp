@@ -12,7 +12,6 @@
 <%
 '************************************************************************
 '*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: 明細画面を表示
 '*  備考　　　　　: FDB商品情報登録画面
 '*  更新履歴　　  : 2008/12/18  新規作成  by 土井
@@ -25,6 +24,7 @@
 '*				  : 2014/05/08 Rev 14.4.24 食の安心１次対応 (DB項目追加他) by 鶴田
 '*				  : 2014/06/18 Rev 14.4.24 食の安心１次不具合対応 by 鶴田
 '*                : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
+'*                : Rev 21.7.16  【保守対応】No.269 商品情報が登録できない(help-6895) by 鈴木
 '************************************************************************
 %>
 <html>
@@ -382,9 +382,12 @@ Dim xIdx
 		agstrHyojiFlg = 1
 		
 	case "copy"	    '◆複写登録
+		objConn.BeginTrans 'トランザクション開始
 		if Not(afInsertWorkTtoWorkT(0)) then
+			objConn.RollbackTrans 'ロールバック
 			exit sub
 		end if
+		objConn.CommitTrans 'コミット
 		agstrHyojiFlg = 0
 		
 	case "read"     '◆未完了ﾃﾞｰﾀ読込み
@@ -403,20 +406,20 @@ Dim xIdx
 		agstrHyojiFlg = 1
 			
 	case "hozon"    '◆一時保存
-'2014/05/08 Add Start
 		If Request("hidNoDataFlg") = "0" then
-'2014/05/08 Add End
-		'WK⇒WK
-		if Not(afUpdate(agstrCtgryID)) then
-			exit sub
-		end if
-		'WK⇒TMP
-		if Not(afInsertWorkTtoWorkT(1)) then
-			exit sub
-		end if
-'2014/05/08 Add Start
+			'WK⇒WK
+			if Not(afUpdate(agstrCtgryID)) then
+				exit sub
+			end if
+			'WK⇒TMP
+			objConn.BeginTrans 'トランザクション開始
+			if Not(afInsertWorkTtoWorkT(1)) then
+				objConn.RollbackTrans 'ロールバック
+				exit sub
+			end if
+			objConn.CommitTrans 'コミット
 		End If
-'2014/05/08 Add End
+
 		
 		select case CStr(Request("hidMenuMoveFlg"))
 		case "1"
@@ -1994,13 +1997,13 @@ End Function
 Function afInsertWorkTtoWorkT(xFlg)
 '************************************************************************
 '*  関数名　　: afInsertWorkTtoWorkT() 
-'*  版数　　　: 001
 '*  機能概要　: 複写元ﾜｰｸ⇒複写先ﾜｰｸにInsert（複写時処理）
 '*          　: 現ﾜｰｸ⇒一時保存ﾜｰｸにInsert（一時保存処理）
 '*  引数　　　: xFlg 0:複写時 1:一時保存時
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2010/07/03 Rev 10.6.29 新規作成  by M.Iiduka
+'*            : Rev 21.7.16  トランザクションを関数呼び出し側に移植 by 鈴木
 '************************************************************************
 Dim xSql
 Dim xTemp
@@ -2062,7 +2065,6 @@ Dim xNewCreateDate
 				call xDebugLog("meisai.asp","afInsertWorkTtoWorkT",3,agstrMakerCd,agstrMakerPrvCd,agstrCmGoodsCd,xSql) '★★★デバッグログ
 				objConn.execute xSql
 				if err<>0 then
-					objConn.RollbackTrans
 					call csOutputLogTxt(err.number, "afInsertWorkTtoWorkT(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error","fmf020")
 					call asDisplayMsg(99)
 					call xDebugLog("meisai.asp","afInsertWorkTtoWorkT",2,agstrMakerCd,agstrMakerPrvCd,agstrCmGoodsCd,xSql) '★★★デバッグログ
@@ -2126,7 +2128,6 @@ Dim xNewCreateDate
 		call xDebugLog("meisai.asp","afInsertWorkTtoWorkT",3,agstrMakerCd,agstrMakerPrvCd,agstrCmGoodsCd,xSql) '★★★デバッグログ
 		objConn.execute xSql
 		if err<>0 then
-			objConn.RollbackTrans
 			call csOutputLogTxt(err.number, "afInsertWorkTtoWorkT(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error","fmf020")
 			call asDisplayMsg(99)
 			call xDebugLog("meisai.asp","afInsertWorkTtoWorkT",2,agstrMakerCd,agstrMakerPrvCd,agstrCmGoodsCd,xSql) '★★★デバッグログ
@@ -2144,7 +2145,6 @@ Dim xNewCreateDate
 		call xDebugLog("meisai.asp","afInsertWorkTtoWorkT",3,agstrMakerCd,agstrMakerPrvCd,agstrCmGoodsCd,xSql) '★★★デバッグログ
 		objConn.execute xSql
 		if err<>0 then
-			objConn.RollbackTrans
 			call csOutputLogTxt(err.number, "afInsertWorkTtoWorkT(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error","fmf020")
 			call asDisplayMsg(99)
 			call xDebugLog("meisai.asp","afInsertWorkTtoWorkT",2,agstrMakerCd,agstrMakerPrvCd,agstrCmGoodsCd,xSql) '★★★デバッグログ
@@ -2178,8 +2178,6 @@ Dim xNewCreateDate
 		agHozonData(5) = xTmpDelete(5,0)
 		agHozonData(6) = xTmpDelete(6,0)
 	end if
-	
-	objConn.CommitTrans
 	
 	afInsertWorkTtoWorkT = true
 
