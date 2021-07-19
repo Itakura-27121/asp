@@ -2078,6 +2078,10 @@ Function afGetShiftPattern_SyomiNinzu(ByRef rarrRecordTbl,ByRef rRcdCount )
 	xSql = xSql & "   , 999999 AS 表示順 "
 	xSql = xSql & " FROM"
 	xSql = xSql & "   SVE_ｼﾌﾄ表期間指定 "
+	xSql = xSql & " WHERE"
+	xSql = xSql & "       作成日時 = ? "
+    xSql = xSql & "   AND SESSIONID = ? "
+	xSql = xSql & "   AND ｻｰﾊﾞｰ名 = ? "
 	xSql = xSql & " GROUP BY"
 	xSql = xSql & "     企業CD"
 	xSql = xSql & "   , 店舗CD "
@@ -2090,6 +2094,9 @@ Function afGetShiftPattern_SyomiNinzu(ByRef rarrRecordTbl,ByRef rRcdCount )
 	xSql = xSql & "   , ﾊﾟﾀｰﾝCD"
 
 	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)              	    '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)                       'SESSIONID, varchar(20)
+	Call xParameterList.AddVarchar(cfGetServerName(), 20)                       'ｻｰﾊﾞｰ名, varchar(20)
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)              	    '作成日時, varchar(19)
     Call xParameterList.AddVarchar(Session.SessionID, 20)                       'SESSIONID, varchar(20)
 	Call xParameterList.AddVarchar(cfGetServerName(), 20)                       'ｻｰﾊﾞｰ名, varchar(20)
 
@@ -2180,8 +2187,8 @@ Function afInsertSyomiNinzu_ShiftPattern(ByVal varrRecordTbl, ByVal vIdx)
 	xSql = xSql & "     END AS 氏名"
 	Call xParameterList.AddNumeric(varrRecordTbl(P_CON_PATTERNCD,vIdx), 5, 0)			        'ﾊﾟﾀｰﾝCD, Numeric(5)
 	Call xParameterList.AddVarchar(varrRecordTbl(P_CON_PATTERNNAME,vIdx), 30)              	    'ﾊﾟﾀｰﾝ略称, varchar(30)
-	Call xParameterList.AddVarchar(varrRecordTbl(P_CON_STARTTIME,vIdx), 5)              	    '作成日時, varchar(5)
-	Call xParameterList.AddVarchar(varrRecordTbl(P_CON_FINISHTIME,vIdx), 5)              	    '作成日時, varchar(5)
+	Call xParameterList.AddVarchar(varrRecordTbl(P_CON_STARTTIME,vIdx), 5)              	    '開始時刻, varchar(5)
+	Call xParameterList.AddVarchar(varrRecordTbl(P_CON_FINISHTIME,vIdx), 5)              	    '終了時刻, varchar(5)
 
 	xSql = xSql & "   ,1 ﾃﾞｰﾀ区分"
 	xSql = xSql & "   , ? "

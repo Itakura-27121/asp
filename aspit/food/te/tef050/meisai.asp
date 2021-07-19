@@ -19,6 +19,7 @@
 '*              : Rev 15.10.5 №15_035 店舗ごとに部署作成・時間表記対応 INCLUDE修正 by 藤本
 '*              : Rev 15.10.5  include_ajax.aspに修正 by 吉村
 '*              : Rev 16.4.11  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 %>
 
@@ -533,6 +534,7 @@ Function afGetShinseiKakuninData()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 
@@ -541,7 +543,7 @@ Dim xSql
 
 	xSql = ""
 	xSql = xSql & " SELECT M_社員.企業CD "
-	xSql = xSql & "      , M_社員.社員CD "
+	xSql = xSql & "      , M_社員.表示用社員CD "
 	xSql = xSql & "      , M_社員.氏名 "
 	xSql = xSql & "      , CASE WHEN E_ｼﾌﾄ申請F.企業CD IS NOT NULL "
 	xSql = xSql & "             THEN '○' ELSE '×' END AS 申請ﾃﾞｰﾀ "
@@ -583,8 +585,8 @@ Dim xSql
 	'**** WHERE ****
 	xSql = xSql & "  WHERE " & afMakeWhereSql_Common()
 	'**** GROUP BY ****
-	xSql = xSql & "  GROUP BY M_社員.企業CD "
-	xSql = xSql & "         , M_社員.社員CD "
+	xSql = xSql & "  GROUP BY M_社員.企業CD " 
+	xSql = xSql & "         , M_社員.表示用社員CD "
 	xSql = xSql & "         , M_社員.氏名 "
 	xSql = xSql & "         , CASE WHEN E_ｼﾌﾄ申請F.企業CD IS NOT NULL "
 	xSql = xSql & "                THEN '○' ELSE '×' END "
@@ -600,7 +602,7 @@ Dim xSql
 	End If
 	'**** ORDER BY ****
 	xSql = xSql & " ORDER BY M_社員.企業CD "
-	xSql = xSql & "        , M_社員.社員CD "
+	xSql = xSql & "        , M_社員.表示用社員CD "
 	'**** 実行 ****
 	Select Case cfMkArraySearchData(xSql, aplngMeisaiCnt, apstrMeisaiData, False)
 		Case SQL_NG
@@ -661,6 +663,7 @@ Dim xSql
 	xSql = xSql & "        END 差異 "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請入力.応援ﾌﾗｸﾞ "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請入力.出勤OKﾌﾗｸﾞ "
+    'TODO① 表示用社員CDを追加
 	'**** FROM ****
 	xSql = xSql & "   FROM SVE_ｼﾌﾄ変更申請入力 "
 	'**** JOIN ****
@@ -691,6 +694,7 @@ Dim xSql
 	If CStr(apstrSelMeisaiJouken) <> "" Then
 	'明細条件で選択
 		If apstrDisplayOrder = "1" Then
+            'TODO① 表示用社員CDに変更
 			xSql = xSql & " AND SVE_ｼﾌﾄ変更申請入力.社員CD = " & apstrSelMeisaiJouken
 		Else
 			xSql = xSql & " AND SVE_ｼﾌﾄ変更申請入力.年月日 = '" & apstrSelMeisaiJouken & "'"
@@ -700,6 +704,7 @@ Dim xSql
 	If apstrDisplayOrder = "1" Then
 		'従業員
 		xSql = xSql & " ORDER BY SVE_ｼﾌﾄ変更申請入力.企業CD "
+        'TODO① 表示用社員CDに変更
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.社員CD "
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.年月日 "
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.店舗CD "
@@ -710,6 +715,7 @@ Dim xSql
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.年月日 "
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.店舗CD "
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.部署CD "
+        'TODO① 表示用社員CDに変更
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.社員CD "
 	End If
 	'**** 実行 ****
@@ -879,6 +885,7 @@ Function afGetShainName()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCnt
@@ -892,7 +899,7 @@ Dim xData()
 		xSql = xSql & " SELECT 氏名 "
 		xSql = xSql & "   FROM M_社員 "
 		xSql = xSql & "  WHERE 企業CD = " & aplngLogonKigyoCd
-		xSql = xSql & "    AND 社員CD = " & apstrShainCode
+		xSql = xSql & "    AND 表示用社員CD = " & apstrShainCode
 		If CStr(apstrKensakuTenpoCD) <> "" Then
 			xSql = xSql & " AND CASE WHEN M_社員.新店舗開始日 <= '" & apstrDateTo & "' THEN M_社員.新店舗CD ELSE M_社員.店舗CD END = " & apstrKensakuTenpoCD
 		End If
