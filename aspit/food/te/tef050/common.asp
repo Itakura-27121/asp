@@ -6,6 +6,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 12.8.17 新規作成 by 神田
 '*				  : Rev 14.10.29 勤怠シフト改善３次対応：期間シフト入力帳票出力機能を追加 by森川
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 %>
 
@@ -298,6 +299,7 @@ On Error Resume Next
 	'----------------------------------------------
 	xSql = ""
 	xSql = xSql & " INSERT INTO SVE_ｼﾌﾄ変更申請入力 "
+    'TODO 入れ替える
 	xSql = xSql & "      ( SESSIONID "
 	xSql = xSql & "      , 作成日時 "
 	xSql = xSql & "      , 企業CD "
@@ -322,7 +324,9 @@ On Error Resume Next
 	xSql = xSql & "      , ｺﾒﾝﾄ "
 	xSql = xSql & "      , 応援ﾌﾗｸﾞ "
 	xSql = xSql & "      , 出勤OKﾌﾗｸﾞ "
+    'TODO 表示用社員CDを追加
 	xSql = xSql & "      ) "
+    'TODO 入れ替える
 	xSql = xSql & " SELECT DISTINCT SESSIONID "
 	xSql = xSql & "      , 作成日時 "
 	xSql = xSql & "      , 企業CD "
@@ -347,6 +351,7 @@ On Error Resume Next
 	xSql = xSql & "      , ｺﾒﾝﾄ "
 	xSql = xSql & "      , 応援ﾌﾗｸﾞ "
 	xSql = xSql & "      , 出勤OKﾌﾗｸﾞ "
+    'TODO 表示用社員CDを追加
 	xSql = xSql & "  FROM ( "
 	xSql = xSql & " SELECT '" & apstrSessionId & "' AS SESSIONID "
 	xSql = xSql & "      , '" & apstrCreateDate & "' AS 作成日時 "
@@ -367,6 +372,7 @@ On Error Resume Next
 		'月度
 		xSql = xSql & "      , '" & Left(apstrSelGatsudo,4) & "年" & Right(apstrSelGatsudo,2) & "月度" & "' AS 対象期間 "
 	End If
+    'TODO 表示用社員CDに変更？
 	xSql = xSql & "      , M_社員.社員CD "
 	xSql = xSql & "      , M_社員.氏名 "
 	xSql = xSql & "      , E_ｼﾌﾄ申請F.勤務区分 "
@@ -443,6 +449,7 @@ On Error Resume Next
 	xSql = xSql & "   LEFT JOIN ( " & afMakeJoinSql_ShinseiF()
 	xSql = xSql & "             ) AS E_ｼﾌﾄ申請F "
 	xSql = xSql & "     ON M_社員.企業CD = E_ｼﾌﾄ申請F.企業CD "
+    'TODO M_社員.表示用社員CDに変更(もしくは内部用社員CD)
 	xSql = xSql & "    AND M_社員.社員CD = E_ｼﾌﾄ申請F.社員CD "
 	xSql = xSql & "    AND Z_年月日.年月日 = E_ｼﾌﾄ申請F.年月日 "
 	If apstrShinseiType = "1" Then
@@ -451,6 +458,7 @@ On Error Resume Next
 		xSql = xSql & "   LEFT JOIN ( " & afMakeJoinSql_CommentF()
 		xSql = xSql & "             ) AS E_ｼﾌﾄ申請ｺﾒﾝﾄF "
 		xSql = xSql & "     ON M_社員.企業CD = E_ｼﾌﾄ申請ｺﾒﾝﾄF.企業CD "
+        'TODO M_社員.表示用社員CDに変更(もしくは内部用社員CD)
 		xSql = xSql & "    AND M_社員.社員CD = E_ｼﾌﾄ申請ｺﾒﾝﾄF.社員CD "
 		xSql = xSql & "    AND Z_年月日.年月日 >= E_ｼﾌﾄ申請ｺﾒﾝﾄF.指定範囲開始日 "
 		xSql = xSql & "    AND Z_年月日.年月日 <= E_ｼﾌﾄ申請ｺﾒﾝﾄF.指定範囲終了日 "
@@ -469,6 +477,7 @@ On Error Resume Next
 	xSql = xSql & "  WHERE Z_年月日.年月日 BETWEEN '" & apstrDateFrom & "' AND '" & apstrDateTo & "' "
 	xSql = xSql & "    AND " & afMakeWhereSql_Common()
 	If apstrPhase = P_CON_PHASE_TO_MEISAI Then
+        'TODO M_社員.表示用社員CDに変更
 		xSql = xSql & " AND M_社員.社員CD = " & apstrClickShainCD
 	End If
 	xSql = xSql & "  ) WK_TABLE "
@@ -590,6 +599,7 @@ Function afMakeWhereSql_Common()
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
 '*				: Rev 14.10.29 勤怠シフト改善３次対応：期間シフト入力帳票出力機能を追加 by森川
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 
@@ -610,6 +620,7 @@ Dim xSql
 		xSql = xSql & " AND ( CASE WHEN M_社員.新店舗開始日 <= '" & apstrDateTo & "' THEN M_社員.新部署CD ELSE M_社員.部署CD END ) = " & apstrSelBushoCode
 	End If
 	If CStr(apstrShainCode) <> "" Then
+        'TODO① 表示用社員CDに変更
 		xSql = xSql & " AND M_社員.社員CD = " & apstrShainCode
 	End If
 	Select Case apstrJugyouinKubun

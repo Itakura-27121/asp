@@ -19,6 +19,7 @@
 '*              : Rev 15.10.5 №15_035 店舗ごとに部署作成・時間表記対応 INCLUDE修正 by 藤本
 '*              : Rev 15.10.5  include_ajax.aspに修正 by 吉村
 '*              : Rev 16.4.11  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 %>
 
@@ -533,6 +534,7 @@ Function afGetShinseiKakuninData()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 
@@ -600,6 +602,7 @@ Dim xSql
 	End If
 	'**** ORDER BY ****
 	xSql = xSql & " ORDER BY M_社員.企業CD "
+    'TODO① 表示用社員CDに変更
 	xSql = xSql & "        , M_社員.社員CD "
 	'**** 実行 ****
 	Select Case cfMkArraySearchData(xSql, aplngMeisaiCnt, apstrMeisaiData, False)
@@ -879,6 +882,7 @@ Function afGetShainName()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCnt
@@ -892,6 +896,7 @@ Dim xData()
 		xSql = xSql & " SELECT 氏名 "
 		xSql = xSql & "   FROM M_社員 "
 		xSql = xSql & "  WHERE 企業CD = " & aplngLogonKigyoCd
+        'TODO① 表示用社員CDに変更
 		xSql = xSql & "    AND 社員CD = " & apstrShainCode
 		If CStr(apstrKensakuTenpoCD) <> "" Then
 			xSql = xSql & " AND CASE WHEN M_社員.新店舗開始日 <= '" & apstrDateTo & "' THEN M_社員.新店舗CD ELSE M_社員.店舗CD END = " & apstrKensakuTenpoCD
