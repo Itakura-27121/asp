@@ -136,7 +136,6 @@ Dim aplngMeisaiCnt		'表示データ総数
 Dim apstrSelTenpoName	'選択店舗名称
 Dim apstrSelBushoName	'選択部署名称
 Dim apstrSelShainName	'選択従業員名称
-'TODO① 内部用社員CDを入れる変数
 Dim apstrNaibuSyainCode()	'表示データ
 Dim aplngNaibuSyainCodeCnt  '表示データ総数
 %>

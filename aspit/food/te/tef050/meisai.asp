@@ -543,7 +543,6 @@ Dim xSql
 
 	xSql = ""
 	xSql = xSql & " SELECT M_社員.企業CD "
-    'TODO① 表示用社員CDに変更
 	xSql = xSql & "      , M_社員.表示用社員CD "
 	xSql = xSql & "      , M_社員.氏名 "
 	xSql = xSql & "      , CASE WHEN E_ｼﾌﾄ申請F.企業CD IS NOT NULL "
@@ -586,8 +585,7 @@ Dim xSql
 	'**** WHERE ****
 	xSql = xSql & "  WHERE " & afMakeWhereSql_Common()
 	'**** GROUP BY ****
-	xSql = xSql & "  GROUP BY M_社員.企業CD "
-    'TODO①　表示用社員CDに変更 
+	xSql = xSql & "  GROUP BY M_社員.企業CD " 
 	xSql = xSql & "         , M_社員.表示用社員CD "
 	xSql = xSql & "         , M_社員.氏名 "
 	xSql = xSql & "         , CASE WHEN E_ｼﾌﾄ申請F.企業CD IS NOT NULL "
@@ -604,7 +602,6 @@ Dim xSql
 	End If
 	'**** ORDER BY ****
 	xSql = xSql & " ORDER BY M_社員.企業CD "
-    'TODO① 表示用社員CDに変更
 	xSql = xSql & "        , M_社員.表示用社員CD "
 	'**** 実行 ****
 	Select Case cfMkArraySearchData(xSql, aplngMeisaiCnt, apstrMeisaiData, False)
@@ -898,7 +895,6 @@ Dim xData()
 		xSql = xSql & " SELECT 氏名 "
 		xSql = xSql & "   FROM M_社員 "
 		xSql = xSql & "  WHERE 企業CD = " & aplngLogonKigyoCd
-        'TODO① 表示用社員CDに変更
 		xSql = xSql & "    AND 表示用社員CD = " & apstrShainCode
 		If CStr(apstrKensakuTenpoCD) <> "" Then
 			xSql = xSql & " AND CASE WHEN M_社員.新店舗開始日 <= '" & apstrDateTo & "' THEN M_社員.新店舗CD ELSE M_社員.店舗CD END = " & apstrKensakuTenpoCD

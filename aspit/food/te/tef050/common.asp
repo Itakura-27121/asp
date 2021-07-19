@@ -606,10 +606,9 @@ Dim xSql
 Dim xSql1
 
     If CStr(apstrShainCode) <> "" Then
-        'TODO① 内部用社員CD取得
         xSql1 = ""
         xSql1 = xSql1 & "  SELECT    社員CD AS 内部用社員CD "
-        xSql1 = xSql1 & "    FROM    M_社員 "
+        xSql1 = xSql1 & "    FROM    M_社員 WITH(NOLOCK) "
         xSql1 = xSql1 & "   WHERE    企業CD =   " & aplngLogonKigyoCd 
         xSql1 = xSql1 & "     AND    表示用社員CD =  " & apstrShainCode
         Select Case cfMkArraySearchData(xSql1, aplngNaibuSyainCodeCnt, apstrNaibuSyainCode, False)
@@ -643,7 +642,6 @@ Dim xSql1
 		xSql = xSql & " AND ( CASE WHEN M_社員.新店舗開始日 <= '" & apstrDateTo & "' THEN M_社員.新部署CD ELSE M_社員.部署CD END ) = " & apstrSelBushoCode
 	End If
 	If CStr(apstrShainCode) <> "" Then
-        'TODO① 内部用社員CDに変更
 		xSql = xSql & " AND M_社員.社員CD = " & apstrNaibuSyainCode(0,0)
 	End If
 	Select Case apstrJugyouinKubun
