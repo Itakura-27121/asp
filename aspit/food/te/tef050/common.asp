@@ -437,6 +437,7 @@ On Error Resume Next
 	xSql = xSql & "                       ELSE 0 "
 	xSql = xSql & "                  END "
 	xSql = xSql & "        END AS 応援ﾌﾗｸﾞ "
+    'TODO 表示用社員CDを追加？
 	xSql = xSql & "      , ISNULL(E_ｼﾌﾄ申請F.出勤OKﾌﾗｸﾞ,0) AS 出勤OKﾌﾗｸﾞ "
 	'**** FROM ****
 	xSql = xSql & "   FROM Z_年月日 "
@@ -602,6 +603,28 @@ Function afMakeWhereSql_Common()
 '*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
+Dim xSql1
+
+    If CStr(apstrShainCode) <> "" Then
+        'TODO① 内部用社員CD取得
+        xSql1 = ""
+        xSql1 = xSql1 & "  SELECT    社員CD AS 内部用社員CD "
+        xSql1 = xSql1 & "    FROM    M_社員 "
+        xSql1 = xSql1 & "   WHERE    企業CD =   " & aplngLogonKigyoCd 
+        xSql1 = xSql1 & "     AND    表示用社員CD =  " & apstrShainCode
+        Select Case cfMkArraySearchData(xSql1, aplngNaibuSyainCodeCnt, apstrNaibuSyainCode, False)
+		    Case SQL_NG
+		    'ｴﾗｰ
+			    Call csOutputLogTxt(Err.Number, "afMakeWhereSql_Common(common.asp):" & err.Description & "【SQL】" & xSql1, "Error",SESSION("PROCID"))
+			    apintErrCd = P_CON_ERR_DB_ERROR
+			    Exit Function
+		    Case SQL_DATA_NONE
+		    '検索ﾃﾞｰﾀ無し
+			    apintErrCd = P_CON_ERR_DATA_NONE
+			    Exit Function
+		    Case SQL_SUCCESS
+	    End Select
+    End If
 
 	'** 基本条件 **
 	If apintFcMode = G_CON_FC_MODE_SEE Then
@@ -620,8 +643,8 @@ Dim xSql
 		xSql = xSql & " AND ( CASE WHEN M_社員.新店舗開始日 <= '" & apstrDateTo & "' THEN M_社員.新部署CD ELSE M_社員.部署CD END ) = " & apstrSelBushoCode
 	End If
 	If CStr(apstrShainCode) <> "" Then
-        'TODO① 表示用社員CDに変更
-		xSql = xSql & " AND M_社員.社員CD = " & apstrShainCode
+        'TODO① 内部用社員CDに変更
+		xSql = xSql & " AND M_社員.社員CD = " & apstrNaibuSyainCode(0,0)
 	End If
 	Select Case apstrJugyouinKubun
 		Case "1"
