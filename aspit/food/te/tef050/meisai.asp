@@ -663,6 +663,7 @@ Dim xSql
 	xSql = xSql & "        END 差異 "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請入力.応援ﾌﾗｸﾞ "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請入力.出勤OKﾌﾗｸﾞ "
+    'TODO① 表示用社員CDを追加
 	'**** FROM ****
 	xSql = xSql & "   FROM SVE_ｼﾌﾄ変更申請入力 "
 	'**** JOIN ****
@@ -693,6 +694,7 @@ Dim xSql
 	If CStr(apstrSelMeisaiJouken) <> "" Then
 	'明細条件で選択
 		If apstrDisplayOrder = "1" Then
+            'TODO① 表示用社員CDに変更
 			xSql = xSql & " AND SVE_ｼﾌﾄ変更申請入力.社員CD = " & apstrSelMeisaiJouken
 		Else
 			xSql = xSql & " AND SVE_ｼﾌﾄ変更申請入力.年月日 = '" & apstrSelMeisaiJouken & "'"
@@ -702,6 +704,7 @@ Dim xSql
 	If apstrDisplayOrder = "1" Then
 		'従業員
 		xSql = xSql & " ORDER BY SVE_ｼﾌﾄ変更申請入力.企業CD "
+        'TODO① 表示用社員CDに変更
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.社員CD "
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.年月日 "
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.店舗CD "
@@ -712,6 +715,7 @@ Dim xSql
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.年月日 "
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.店舗CD "
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.部署CD "
+        'TODO① 表示用社員CDに変更
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.社員CD "
 	End If
 	'**** 実行 ****
