@@ -642,6 +642,7 @@ Dim xSql
 	xSql = xSql & " SELECT SVE_ｼﾌﾄ変更申請入力.年月日 "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請入力.曜日 "
 	xSql = xSql & "      , CASE WHEN M_祝祭日.年月日 IS NOT NULL THEN 1 ELSE DATEPART(weekday, SVE_ｼﾌﾄ変更申請入力.年月日) END AS 曜日番号 "
+    'TODO① 表示用社員CDに変更
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請入力.社員CD "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請入力.氏名 "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請入力.勤務区分 "
@@ -663,7 +664,6 @@ Dim xSql
 	xSql = xSql & "        END 差異 "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請入力.応援ﾌﾗｸﾞ "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請入力.出勤OKﾌﾗｸﾞ "
-    'TODO① 表示用社員CDを追加
 	'**** FROM ****
 	xSql = xSql & "   FROM SVE_ｼﾌﾄ変更申請入力 "
 	'**** JOIN ****
