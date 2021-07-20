@@ -7,7 +7,7 @@
 '*  更新履歴　　　: Rev 12.8.17 新規作成 by 神田
 '*				  : Rev 14.10.29 勤怠シフト改善３次対応：期間シフト入力帳票出力機能を追加 by森川
 '*  　　　　      : Rev 15.8.20 No15-035 店舗ごとに部署作成・時間表記対応 by 力久
-'*  　　　　      : Rev 21.7.19  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
+'*  　　　　      : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 %>
 
@@ -136,7 +136,6 @@ Dim aplngMeisaiCnt		'表示データ総数
 Dim apstrSelTenpoName	'選択店舗名称
 Dim apstrSelBushoName	'選択部署名称
 Dim apstrSelShainName	'選択従業員名称
-'TODO① 内部用社員CDを入れる変数
-Dim apstrNaibuSyainCode()	'表示データ
-Dim aplngNaibuSyainCodeCnt  '表示データ総数
+Dim apstrNaibuSyainCD()	  '表示データ
+Dim aplngNaibuSyainCDCnt  '表示データ総数
 %>

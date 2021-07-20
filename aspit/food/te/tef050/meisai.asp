@@ -543,7 +543,6 @@ Dim xSql
 
 	xSql = ""
 	xSql = xSql & " SELECT M_社員.企業CD "
-    'TODO① 表示用社員CDに変更
 	xSql = xSql & "      , M_社員.表示用社員CD "
 	xSql = xSql & "      , M_社員.氏名 "
 	xSql = xSql & "      , CASE WHEN E_ｼﾌﾄ申請F.企業CD IS NOT NULL "
@@ -586,8 +585,7 @@ Dim xSql
 	'**** WHERE ****
 	xSql = xSql & "  WHERE " & afMakeWhereSql_Common()
 	'**** GROUP BY ****
-	xSql = xSql & "  GROUP BY M_社員.企業CD "
-    'TODO①　表示用社員CDに変更 
+	xSql = xSql & "  GROUP BY M_社員.企業CD " 
 	xSql = xSql & "         , M_社員.表示用社員CD "
 	xSql = xSql & "         , M_社員.氏名 "
 	xSql = xSql & "         , CASE WHEN E_ｼﾌﾄ申請F.企業CD IS NOT NULL "
@@ -604,7 +602,6 @@ Dim xSql
 	End If
 	'**** ORDER BY ****
 	xSql = xSql & " ORDER BY M_社員.企業CD "
-    'TODO① 表示用社員CDに変更
 	xSql = xSql & "        , M_社員.表示用社員CD "
 	'**** 実行 ****
 	Select Case cfMkArraySearchData(xSql, aplngMeisaiCnt, apstrMeisaiData, False)
@@ -628,14 +625,15 @@ End Function
 
 <%
 Function afGetShinseiMeisaiData()
-'************************************************************************
+'*******************************************************************************************
 '*  関数名　　　: Function afGetShinseiMeisaiData()
 '*  機能概要　　: 申請明細データの取得
 '*  引数　　　　: 無し
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
-'************************************************************************
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
+'*******************************************************************************************
 Dim xSql
 
 	afGetShinseiMeisaiData = False
@@ -645,7 +643,7 @@ Dim xSql
 	xSql = xSql & " SELECT SVE_ｼﾌﾄ変更申請入力.年月日 "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請入力.曜日 "
 	xSql = xSql & "      , CASE WHEN M_祝祭日.年月日 IS NOT NULL THEN 1 ELSE DATEPART(weekday, SVE_ｼﾌﾄ変更申請入力.年月日) END AS 曜日番号 "
-	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請入力.社員CD "
+	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請入力.表示用社員CD "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請入力.氏名 "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請入力.勤務区分 "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請入力.勤務区分名称 "
@@ -696,7 +694,7 @@ Dim xSql
 	If CStr(apstrSelMeisaiJouken) <> "" Then
 	'明細条件で選択
 		If apstrDisplayOrder = "1" Then
-			xSql = xSql & " AND SVE_ｼﾌﾄ変更申請入力.社員CD = " & apstrSelMeisaiJouken
+			xSql = xSql & " AND SVE_ｼﾌﾄ変更申請入力.表示用社員CD = " & apstrSelMeisaiJouken
 		Else
 			xSql = xSql & " AND SVE_ｼﾌﾄ変更申請入力.年月日 = '" & apstrSelMeisaiJouken & "'"
 		End If
@@ -705,7 +703,7 @@ Dim xSql
 	If apstrDisplayOrder = "1" Then
 		'従業員
 		xSql = xSql & " ORDER BY SVE_ｼﾌﾄ変更申請入力.企業CD "
-		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.社員CD "
+		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.表示用社員CD "
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.年月日 "
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.店舗CD "
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.部署CD "
@@ -715,7 +713,7 @@ Dim xSql
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.年月日 "
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.店舗CD "
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.部署CD "
-		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.社員CD "
+		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.表示用社員CD "
 	End If
 	'**** 実行 ****
 	Select Case cfMkArraySearchData(xSql, aplngMeisaiCnt, apstrMeisaiData, False)
@@ -898,7 +896,6 @@ Dim xData()
 		xSql = xSql & " SELECT 氏名 "
 		xSql = xSql & "   FROM M_社員 "
 		xSql = xSql & "  WHERE 企業CD = " & aplngLogonKigyoCd
-        'TODO① 表示用社員CDに変更
 		xSql = xSql & "    AND 表示用社員CD = " & apstrShainCode
 		If CStr(apstrKensakuTenpoCD) <> "" Then
 			xSql = xSql & " AND CASE WHEN M_社員.新店舗開始日 <= '" & apstrDateTo & "' THEN M_社員.新店舗CD ELSE M_社員.店舗CD END = " & apstrKensakuTenpoCD
@@ -961,7 +958,7 @@ Dim xSql
 			xSql = xSql & "    AND 作成日時 = '" & apstrCreateDate & "'"
 			xSql = xSql & "  GROUP BY 社員CD "
 			xSql = xSql & "         , 氏名 "
-			xSql = xSql & "  ORDER BY 社員CD "
+			xSql = xSql & "  ORDER BY 表示用社員CD "
 		Else
 		'年月日単位(※明細画面しかない)
 			xSql = ""

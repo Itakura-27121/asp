@@ -245,7 +245,7 @@ End function
 '************************************************************************
 
 Function afInsertShinseiMeisaiData()
-'************************************************************************
+'**********************************************************************************************
 '*  関数名　　　: Function afInsertShinseiMeisaiData()
 '*  機能概要　　: 申請明細データの作成
 '*  引数　　　　: 無し
@@ -253,7 +253,8 @@ Function afInsertShinseiMeisaiData()
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
 '*				: Rev 14.10.29 勤怠シフト改善３次対応：期間シフト入力帳票出力機能を追加 by森川
-'************************************************************************
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
+'**********************************************************************************************
 Dim xSql
 Dim xCount
 Dim xJoinSql
@@ -324,7 +325,7 @@ On Error Resume Next
 	xSql = xSql & "      , ｺﾒﾝﾄ "
 	xSql = xSql & "      , 応援ﾌﾗｸﾞ "
 	xSql = xSql & "      , 出勤OKﾌﾗｸﾞ "
-    'TODO 表示用社員CDを追加
+    xSql = xSql & "      , 表示用社員CD "
 	xSql = xSql & "      ) "
     'TODO 入れ替える
 	xSql = xSql & " SELECT DISTINCT SESSIONID "
@@ -351,8 +352,9 @@ On Error Resume Next
 	xSql = xSql & "      , ｺﾒﾝﾄ "
 	xSql = xSql & "      , 応援ﾌﾗｸﾞ "
 	xSql = xSql & "      , 出勤OKﾌﾗｸﾞ "
-    'TODO 表示用社員CDを追加
+    xSql = xSql & "      , 表示用社員CD "
 	xSql = xSql & "  FROM ( "
+    'TODO 入れ替える
 	xSql = xSql & " SELECT '" & apstrSessionId & "' AS SESSIONID "
 	xSql = xSql & "      , '" & apstrCreateDate & "' AS 作成日時 "
 	xSql = xSql & "      , M_社員.企業CD "
@@ -372,7 +374,6 @@ On Error Resume Next
 		'月度
 		xSql = xSql & "      , '" & Left(apstrSelGatsudo,4) & "年" & Right(apstrSelGatsudo,2) & "月度" & "' AS 対象期間 "
 	End If
-    'TODO 表示用社員CDに変更？
 	xSql = xSql & "      , M_社員.社員CD "
 	xSql = xSql & "      , M_社員.氏名 "
 	xSql = xSql & "      , E_ｼﾌﾄ申請F.勤務区分 "
@@ -437,7 +438,7 @@ On Error Resume Next
 	xSql = xSql & "                       ELSE 0 "
 	xSql = xSql & "                  END "
 	xSql = xSql & "        END AS 応援ﾌﾗｸﾞ "
-    'TODO 表示用社員CDを追加？
+    xSql = xSql & "      , 表示用社員CD "
 	xSql = xSql & "      , ISNULL(E_ｼﾌﾄ申請F.出勤OKﾌﾗｸﾞ,0) AS 出勤OKﾌﾗｸﾞ "
 	'**** FROM ****
 	xSql = xSql & "   FROM Z_年月日 "
@@ -450,7 +451,6 @@ On Error Resume Next
 	xSql = xSql & "   LEFT JOIN ( " & afMakeJoinSql_ShinseiF()
 	xSql = xSql & "             ) AS E_ｼﾌﾄ申請F "
 	xSql = xSql & "     ON M_社員.企業CD = E_ｼﾌﾄ申請F.企業CD "
-    'TODO M_社員.表示用社員CDに変更(もしくは内部用社員CD)
 	xSql = xSql & "    AND M_社員.社員CD = E_ｼﾌﾄ申請F.社員CD "
 	xSql = xSql & "    AND Z_年月日.年月日 = E_ｼﾌﾄ申請F.年月日 "
 	If apstrShinseiType = "1" Then
@@ -459,7 +459,6 @@ On Error Resume Next
 		xSql = xSql & "   LEFT JOIN ( " & afMakeJoinSql_CommentF()
 		xSql = xSql & "             ) AS E_ｼﾌﾄ申請ｺﾒﾝﾄF "
 		xSql = xSql & "     ON M_社員.企業CD = E_ｼﾌﾄ申請ｺﾒﾝﾄF.企業CD "
-        'TODO M_社員.表示用社員CDに変更(もしくは内部用社員CD)
 		xSql = xSql & "    AND M_社員.社員CD = E_ｼﾌﾄ申請ｺﾒﾝﾄF.社員CD "
 		xSql = xSql & "    AND Z_年月日.年月日 >= E_ｼﾌﾄ申請ｺﾒﾝﾄF.指定範囲開始日 "
 		xSql = xSql & "    AND Z_年月日.年月日 <= E_ｼﾌﾄ申請ｺﾒﾝﾄF.指定範囲終了日 "
@@ -478,8 +477,7 @@ On Error Resume Next
 	xSql = xSql & "  WHERE Z_年月日.年月日 BETWEEN '" & apstrDateFrom & "' AND '" & apstrDateTo & "' "
 	xSql = xSql & "    AND " & afMakeWhereSql_Common()
 	If apstrPhase = P_CON_PHASE_TO_MEISAI Then
-        'TODO M_社員.表示用社員CDに変更
-		xSql = xSql & " AND M_社員.社員CD = " & apstrClickShainCD
+		xSql = xSql & " AND M_社員.表示用社員CD = " & apstrClickShainCD
 	End If
 	xSql = xSql & "  ) WK_TABLE "
 	'**** 実行 ****
@@ -606,10 +604,9 @@ Dim xSql
 Dim xSql1
 
     If CStr(apstrShainCode) <> "" Then
-        'TODO① 内部用社員CD取得
         xSql1 = ""
         xSql1 = xSql1 & "  SELECT    社員CD AS 内部用社員CD "
-        xSql1 = xSql1 & "    FROM    M_社員 "
+        xSql1 = xSql1 & "    FROM    M_社員 WITH(NOLOCK) "
         xSql1 = xSql1 & "   WHERE    企業CD =   " & aplngLogonKigyoCd 
         xSql1 = xSql1 & "     AND    表示用社員CD =  " & apstrShainCode
         Select Case cfMkArraySearchData(xSql1, aplngNaibuSyainCodeCnt, apstrNaibuSyainCode, False)
@@ -643,7 +640,6 @@ Dim xSql1
 		xSql = xSql & " AND ( CASE WHEN M_社員.新店舗開始日 <= '" & apstrDateTo & "' THEN M_社員.新部署CD ELSE M_社員.部署CD END ) = " & apstrSelBushoCode
 	End If
 	If CStr(apstrShainCode) <> "" Then
-        'TODO① 内部用社員CDに変更
 		xSql = xSql & " AND M_社員.社員CD = " & apstrNaibuSyainCode(0,0)
 	End If
 	Select Case apstrJugyouinKubun
