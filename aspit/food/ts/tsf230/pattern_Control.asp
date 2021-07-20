@@ -1020,6 +1020,7 @@ Function afGetCaluculateItemNameList(ByRef rListTbl(), ByRef rListCnt, ByVal vVi
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*					: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*                  : Rev 21.6.25  No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -1039,7 +1040,17 @@ Function afGetCaluculateItemNameList(ByRef rListTbl(), ByRef rListCnt, ByVal vVi
 	xSql = xSql & " AND sys.columns.system_type_id IN (56, 60, 106, 108)"
 	xSql = xSql & " AND sys.columns.name IN ("
 	xSql = xSql & "     SELECT MNT_DLﾊﾟﾀｰﾝ計算項目.View項目名"
-	xSql = xSql & "     FROM MNT_DLﾊﾟﾀｰﾝ計算項目)"
+	xSql = xSql & "     FROM MNT_DLﾊﾟﾀｰﾝ計算項目"
+    If vViewName = "VS_会計連携売上データ" Then
+        If afGetHihyojiFlg(Session("WK_ComCd")) = 0 Then
+            xSql = xSql & "   WHERE MNT_DLﾊﾟﾀｰﾝ計算項目.View項目名  NOT IN (SELECT 項目名 FROM MNT_売上基本_支払明細2非表示項目 WITH (NOLOCK) "
+            xSql = xSql & "                                                 WHERE ﾃｰﾌﾞﾙ名='VS_会計連携売上データ') )"
+        ELSE
+            xSql = xSql & " ) "
+        End If
+    ELSE
+        xSql = xSql & " ) "
+    End If
 	Call xParameterList.AddVarchar(vViewName, 50)	'対象Viewﾃｰﾌﾞﾙ名:Varchar(50)
 	xSql = xSql & " UNION"
 	xSql = xSql & " SELECT '" & P_CON_LABEL_INPUT & "' AS 項目名"
@@ -1073,6 +1084,7 @@ Function afGetStringItemNameList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewNa
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*					: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*                  : Rev 21.6.25  No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -1098,6 +1110,12 @@ Function afGetStringItemNameList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewNa
 	xSql = xSql & "     SELECT *"
 	xSql = xSql & "     FROM MNT_DLﾊﾟﾀｰﾝ文字列結合外項目"
 	xSql = xSql & "		WHERE sys.columns.name = MNT_DLﾊﾟﾀｰﾝ文字列結合外項目.View項目名)"
+    If vViewName = "VS_会計連携売上データ" Then
+        If afGetHihyojiFlg(Session("WK_ComCd")) = 0 Then
+            xSql = xSql & "   AND sys.columns.name  NOT IN (SELECT 項目名 FROM MNT_売上基本_支払明細2非表示項目 WITH (NOLOCK) "
+            xSql = xSql & "                                               WHERE ﾃｰﾌﾞﾙ名='VS_会計連携売上データ') "
+        End If
+    End If
 	xSql = xSql & " UNION"
 	xSql = xSql & " SELECT '" & P_CON_LABEL_SPACE & "' AS 項目名"
 	xSql = xSql & ",0 AS ﾌｫｰﾏｯﾄ対象"
