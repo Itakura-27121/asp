@@ -706,6 +706,7 @@ Function afGetCaluculateItemNameList(ByRef rListTbl(), ByRef rListCnt, ByVal vVi
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			: tbf200(勤怠データダウンロード)より転用
 '*  更新履歴		: Rev 16.8.18  新規作成 by 藤本
+'*                  : Rev 21.6.25  No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
