@@ -325,7 +325,7 @@ On Error Resume Next
 	xSql = xSql & "      , ｺﾒﾝﾄ "
 	xSql = xSql & "      , 応援ﾌﾗｸﾞ "
 	xSql = xSql & "      , 出勤OKﾌﾗｸﾞ "
-    'TODO① 表示用社員CDを追加
+    xSql = xSql & "      , 表示用社員CD "
 	xSql = xSql & "      ) "
     'TODO 入れ替える
 	xSql = xSql & " SELECT DISTINCT SESSIONID "
@@ -352,7 +352,7 @@ On Error Resume Next
 	xSql = xSql & "      , ｺﾒﾝﾄ "
 	xSql = xSql & "      , 応援ﾌﾗｸﾞ "
 	xSql = xSql & "      , 出勤OKﾌﾗｸﾞ "
-    'TODO① 表示用社員CDを追加
+    xSql = xSql & "      , 表示用社員CD "
 	xSql = xSql & "  FROM ( "
     'TODO 入れ替える
 	xSql = xSql & " SELECT '" & apstrSessionId & "' AS SESSIONID "
@@ -438,7 +438,7 @@ On Error Resume Next
 	xSql = xSql & "                       ELSE 0 "
 	xSql = xSql & "                  END "
 	xSql = xSql & "        END AS 応援ﾌﾗｸﾞ "
-    'TODO① 表示用社員CDを追加
+    xSql = xSql & "      , 表示用社員CD "
 	xSql = xSql & "      , ISNULL(E_ｼﾌﾄ申請F.出勤OKﾌﾗｸﾞ,0) AS 出勤OKﾌﾗｸﾞ "
 	'**** FROM ****
 	xSql = xSql & "   FROM Z_年月日 "
@@ -451,7 +451,6 @@ On Error Resume Next
 	xSql = xSql & "   LEFT JOIN ( " & afMakeJoinSql_ShinseiF()
 	xSql = xSql & "             ) AS E_ｼﾌﾄ申請F "
 	xSql = xSql & "     ON M_社員.企業CD = E_ｼﾌﾄ申請F.企業CD "
-    'TODO M_社員.表示用社員CDに変更？
 	xSql = xSql & "    AND M_社員.社員CD = E_ｼﾌﾄ申請F.社員CD "
 	xSql = xSql & "    AND Z_年月日.年月日 = E_ｼﾌﾄ申請F.年月日 "
 	If apstrShinseiType = "1" Then
@@ -460,7 +459,6 @@ On Error Resume Next
 		xSql = xSql & "   LEFT JOIN ( " & afMakeJoinSql_CommentF()
 		xSql = xSql & "             ) AS E_ｼﾌﾄ申請ｺﾒﾝﾄF "
 		xSql = xSql & "     ON M_社員.企業CD = E_ｼﾌﾄ申請ｺﾒﾝﾄF.企業CD "
-        'TODO M_社員.表示用社員CDに変更(もしくは内部用社員CD)
 		xSql = xSql & "    AND M_社員.社員CD = E_ｼﾌﾄ申請ｺﾒﾝﾄF.社員CD "
 		xSql = xSql & "    AND Z_年月日.年月日 >= E_ｼﾌﾄ申請ｺﾒﾝﾄF.指定範囲開始日 "
 		xSql = xSql & "    AND Z_年月日.年月日 <= E_ｼﾌﾄ申請ｺﾒﾝﾄF.指定範囲終了日 "
@@ -479,8 +477,7 @@ On Error Resume Next
 	xSql = xSql & "  WHERE Z_年月日.年月日 BETWEEN '" & apstrDateFrom & "' AND '" & apstrDateTo & "' "
 	xSql = xSql & "    AND " & afMakeWhereSql_Common()
 	If apstrPhase = P_CON_PHASE_TO_MEISAI Then
-        'TODO① M_社員.表示用社員CDに変更
-		xSql = xSql & " AND M_社員.社員CD = " & apstrClickShainCD
+		xSql = xSql & " AND M_社員.表示用社員CD = " & apstrClickShainCD
 	End If
 	xSql = xSql & "  ) WK_TABLE "
 	'**** 実行 ****
