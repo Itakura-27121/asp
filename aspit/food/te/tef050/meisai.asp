@@ -148,7 +148,8 @@ Sub asMain()
 	End If
 
 
-	'◆◆データ取得・実行◆◆
+	'◆◆データ取得・実行◆◆  
+    If Not afGetNaibuSyainCD() Then Exit Sub
 	Select Case apstrPhase
 		Case P_CON_PHASE_SEARCH, P_CON_PHASE_TO_MEISAI
 		'検索実行
@@ -171,7 +172,7 @@ Sub asMain()
 					If Not afGetMeisaiJoukenSelect() Then Exit Sub
 
 			End Select
-
+        
 		Case P_CON_PHASE_MEISAI
 		'明細データ取得
 
@@ -196,7 +197,7 @@ Sub asMain()
 					If Not afGetShinseiCommentData() Then Exit Sub
 
 			End Select
-
+        
 		Case P_CON_PHASE_MAILSEND
 		'メール送信者設定
 
@@ -213,7 +214,7 @@ Sub asMain()
 		'シフト入力からの遷移
 			If Not afInsertCommentData_FromTEF06() Then Exit Sub
 	End Select
-
+   
 
 	'◆◆データ表示◆◆
 	Select Case apstrPhase
@@ -387,6 +388,7 @@ On Error Resume Next
 
 
 	afInsertShinseiCommentData = True
+
 
 End Function
 %>
@@ -935,6 +937,7 @@ Function afGetMeisaiJoukenSelect()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 
@@ -945,7 +948,7 @@ Dim xSql
 		If apstrDisplayOrder = "1" Then
 		'従業員単位
 			xSql = ""
-			xSql = xSql & " SELECT 社員CD "
+			xSql = xSql & " SELECT 表示用社員CD "
 			xSql = xSql & "      , 氏名 "
 			If apstrOutputType = "2" Then
 			'明細画面
@@ -956,7 +959,7 @@ Dim xSql
 			End If
 			xSql = xSql & "  WHERE SESSIONID = '" & apstrSessionId & "'"
 			xSql = xSql & "    AND 作成日時 = '" & apstrCreateDate & "'"
-			xSql = xSql & "  GROUP BY 社員CD "
+			xSql = xSql & "  GROUP BY 表示用社員CD "
 			xSql = xSql & "         , 氏名 "
 			xSql = xSql & "  ORDER BY 表示用社員CD "
 		Else
