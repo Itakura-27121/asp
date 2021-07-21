@@ -54,6 +54,7 @@ Dim xSql
 	afGetShinseiShainList = False
 
 	xSql = ""
+    'TODO 表示用社員CDに変更：表示用社員CDに変更すると画面の中でいうと”勤務区分”のところが上手くいかなくなる
 	xSql = xSql & "SELECT 社員CD "
 	xSql = xSql & "     , 氏名 "
 	xSql = xSql & "  FROM M_社員 "

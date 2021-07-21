@@ -286,6 +286,7 @@ Function afInsertShinseiCommentData()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 「コメント入力方法:範囲ｺﾒﾝﾄ」の場合のみ使用する
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCount
@@ -332,6 +333,7 @@ On Error Resume Next
 	'----------------------------------------------
 	xSql = ""
 	xSql = xSql & " INSERT INTO SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ "
+    'TODO 入れ替える
 	xSql = xSql & "      ( SESSIONID "
 	xSql = xSql & "      , 作成日時 "
 	xSql = xSql & "      , 企業CD "
@@ -344,7 +346,9 @@ On Error Resume Next
 	xSql = xSql & "      , 社員CD "
 	xSql = xSql & "      , 氏名 "
 	xSql = xSql & "      , ｺﾒﾝﾄ "
+    'TODO① 表示用社員CDを追加
 	xSql = xSql & "      ) "
+    'TODO 入れ替える
 	xSql = xSql & " SELECT '" & apstrSessionId & "' AS SESSIONID "
 	xSql = xSql & "      , '" & apstrCreateDate & "' AS 作成日時 "
 	xSql = xSql & "      , M_社員.企業CD "
@@ -365,6 +369,7 @@ On Error Resume Next
 	xSql = xSql & "      , M_社員.社員CD "
 	xSql = xSql & "      , M_社員.氏名 "
 	xSql = xSql & "      , ISNULL(E_ｼﾌﾄ申請ｺﾒﾝﾄF.ｺﾒﾝﾄ,'') AS ｺﾒﾝﾄ "
+    'TODO① 表示用社員CDを追加
 	'**** FROM ****
 	xSql = xSql & "   FROM M_社員 "
 	'**** JOIN ****
@@ -746,12 +751,14 @@ Function afGetShinseiCommentData()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 
 	afGetShinseiCommentData = False
 
 	xSql = ""
+    'TODO①　表示用社員CDに変更
 	xSql = xSql & " SELECT SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.社員CD "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.氏名 "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.開始日 "
@@ -765,6 +772,7 @@ Dim xSql
 	If CStr(apstrSelMeisaiJouken) <> "" Then
 	'明細条件で選択
 		If apstrDisplayOrder = "1" Then
+            'TODO①　表示用社員CDに変更
 			xSql = xSql & " AND SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.社員CD = " & apstrSelMeisaiJouken
 		Else
 			xSql = xSql & " AND SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.年月日 = '" & apstrSelMeisaiJouken & "'"
@@ -774,6 +782,7 @@ Dim xSql
 	If apstrDisplayOrder = "1" Then
 		'従業員
 		xSql = xSql & " ORDER BY SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.企業CD "
+        'TODO①　表示用社員CDに変更
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.社員CD "
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.開始日 "
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.終了日 "
@@ -782,6 +791,7 @@ Dim xSql
 		xSql = xSql & " ORDER BY SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.企業CD "
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.開始日 "
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.終了日 "
+        'TODO①　表示用社員CDに変更
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.社員CD "
 	End If
 	'**** 実行 ****
