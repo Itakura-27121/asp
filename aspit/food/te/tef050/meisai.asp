@@ -149,7 +149,7 @@ Sub asMain()
 
 
 	'◆◆データ取得・実行◆◆  
-    If Not afGetNaibuSyainCD() Then Exit Sub
+    If Not afGetNaibuShainCD() Then Exit Sub
 	Select Case apstrPhase
 		Case P_CON_PHASE_SEARCH, P_CON_PHASE_TO_MEISAI
 		'検索実行

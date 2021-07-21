@@ -6,7 +6,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 12.8.17 新規作成 by 神田
 '*				  : Rev 14.10.29 勤怠シフト改善３次対応：期間シフト入力帳票出力機能を追加 by森川
-'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
+'*              　: Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 %>
 
@@ -510,6 +510,7 @@ Function afMakeJoinSql_ShinseiF()
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
 '*				: Rev 14.10.29 勤怠シフト改善３次対応：期間シフト入力帳票出力機能を追加 by森川
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 
@@ -543,7 +544,7 @@ Dim xSql
 		xSql = xSql & "     ) "
 	End If
 	If CStr(apstrShainCode) <> "" Then
-		xSql = xSql & " AND E_ｼﾌﾄ申請F.社員CD = " & apstrShainCode
+		xSql = xSql & " AND E_ｼﾌﾄ申請F.社員CD = " & apstrNaibuShainCD
 	End If
 
 	afMakeJoinSql_ShinseiF = xSql
@@ -621,7 +622,7 @@ Dim xSql
 		xSql = xSql & " AND ( CASE WHEN M_社員.新店舗開始日 <= '" & apstrDateTo & "' THEN M_社員.新部署CD ELSE M_社員.部署CD END ) = " & apstrSelBushoCode
 	End If
 	If CStr(apstrShainCode) <> "" Then
-		xSql = xSql & " AND M_社員.社員CD = " & apstrNaibuSyainCD(0,0)
+		xSql = xSql & " AND M_社員.社員CD = " & apstrNaibuShainCD
 	End If
 	Select Case apstrJugyouinKubun
 		Case "1"
@@ -852,7 +853,7 @@ Function afMakePreviewSql()
 	
 End Function
 
-Function afGetNaibuSyainCD()
+Function afGetNaibuShainCD()
 '************************************************************************
 '*  関数名　　　: Function afGetNaibuSyainCD()
 '*  機能概要　　: 表示用社員CDを内部用社員CDに変換
@@ -863,8 +864,11 @@ Function afGetNaibuSyainCD()
 '************************************************************************
 
     Dim xSql
+    Dim apstrTempShainCD()	  '表示データ
+    Dim aplngTempShainCDCnt   '表示データ総数
 
-    afGetNaibuSyainCD = false
+
+    afGetNaibuShainCD = false
 
     If CStr(apstrShainCode) <> "" Then
         xSql = ""
@@ -873,10 +877,10 @@ Function afGetNaibuSyainCD()
         xSql = xSql & "   WHERE    企業CD =   " & aplngLogonKigyoCd 
         xSql = xSql & "     AND    表示用社員CD =  " & apstrShainCode
 
-        Select Case cfMkArraySearchData(xSql, aplngNaibuSyainCDCnt, apstrNaibuSyainCD, False)
+        Select Case cfMkArraySearchData(xSql, aplngTempShainCDCnt, apstrTempShainCD, False)
 		    Case SQL_NG
 		    'ｴﾗｰ
-			    Call csOutputLogTxt(Err.Number, "afMakeWhereSql_Common(common.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
+			    Call csOutputLogTxt(Err.Number, "afGetNaibuShainCD(common.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
 			    apintErrCd = P_CON_ERR_DB_ERROR
 			    Exit Function
 		    Case SQL_DATA_NONE
@@ -884,10 +888,11 @@ Function afGetNaibuSyainCD()
 			    apintErrCd = P_CON_ERR_DATA_NONE
 			    Exit Function
 		    Case SQL_SUCCESS
+                apstrNaibuShainCD = apstrTempShainCD(0,0)
 	    End Select
     End If
 
-    afGetNaibuSyainCD = true
+    afGetNaibuShainCD = true
 
 End Function
 %>
