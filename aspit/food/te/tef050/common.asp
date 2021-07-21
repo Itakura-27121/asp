@@ -601,27 +601,8 @@ Function afMakeWhereSql_Common()
 '*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
-Dim xSql1
 
-    If CStr(apstrShainCode) <> "" Then
-        xSql1 = ""
-        xSql1 = xSql1 & "  SELECT    社員CD AS 内部用社員CD "
-        xSql1 = xSql1 & "    FROM    M_社員 WITH(NOLOCK) "
-        xSql1 = xSql1 & "   WHERE    企業CD =   " & aplngLogonKigyoCd 
-        xSql1 = xSql1 & "     AND    表示用社員CD =  " & apstrShainCode
-        Select Case cfMkArraySearchData(xSql1, aplngNaibuSyainCodeCnt, apstrNaibuSyainCode, False)
-		    Case SQL_NG
-		    'ｴﾗｰ
-			    Call csOutputLogTxt(Err.Number, "afMakeWhereSql_Common(common.asp):" & err.Description & "【SQL】" & xSql1, "Error",SESSION("PROCID"))
-			    apintErrCd = P_CON_ERR_DB_ERROR
-			    Exit Function
-		    Case SQL_DATA_NONE
-		    '検索ﾃﾞｰﾀ無し
-			    apintErrCd = P_CON_ERR_DATA_NONE
-			    Exit Function
-		    Case SQL_SUCCESS
-	    End Select
-    End If
+    
 
 	'** 基本条件 **
 	If apintFcMode = G_CON_FC_MODE_SEE Then
@@ -640,7 +621,7 @@ Dim xSql1
 		xSql = xSql & " AND ( CASE WHEN M_社員.新店舗開始日 <= '" & apstrDateTo & "' THEN M_社員.新部署CD ELSE M_社員.部署CD END ) = " & apstrSelBushoCode
 	End If
 	If CStr(apstrShainCode) <> "" Then
-		xSql = xSql & " AND M_社員.社員CD = " & apstrNaibuSyainCode(0,0)
+		xSql = xSql & " AND M_社員.社員CD = " & apstrNaibuSyainCD(0,0)
 	End If
 	Select Case apstrJugyouinKubun
 		Case "1"
@@ -869,5 +850,44 @@ Function afMakePreviewSql()
 	
 	afMakePreviewSql = xSql
 	
+End Function
+
+Function afGetNaibuSyainCD()
+'************************************************************************
+'*  関数名　　　: Function afGetNaibuSyainCD()
+'*  機能概要　　: 表示用社員CDを内部用社員CDに変換
+'*  引数　　　　: 無し
+'*  戻り値　　　: True:成功 / False:失敗
+'*  備考　　　　: 
+'*  更新履歴　　: Rev 21.7.16  新規作成　 by 川上
+'************************************************************************
+
+    Dim xSql
+
+    afGetNaibuSyainCD = false
+
+    If CStr(apstrShainCode) <> "" Then
+        xSql = ""
+        xSql = xSql & "  SELECT    社員CD AS 内部用社員CD "
+        xSql = xSql & "    FROM    M_社員 WITH(NOLOCK) "
+        xSql = xSql & "   WHERE    企業CD =   " & aplngLogonKigyoCd 
+        xSql = xSql & "     AND    表示用社員CD =  " & apstrShainCode
+
+        Select Case cfMkArraySearchData(xSql, aplngNaibuSyainCDCnt, apstrNaibuSyainCD, False)
+		    Case SQL_NG
+		    'ｴﾗｰ
+			    Call csOutputLogTxt(Err.Number, "afMakeWhereSql_Common(common.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
+			    apintErrCd = P_CON_ERR_DB_ERROR
+			    Exit Function
+		    Case SQL_DATA_NONE
+		    '検索ﾃﾞｰﾀ無し
+			    apintErrCd = P_CON_ERR_DATA_NONE
+			    Exit Function
+		    Case SQL_SUCCESS
+	    End Select
+    End If
+
+    afGetNaibuSyainCD = true
+
 End Function
 %>
