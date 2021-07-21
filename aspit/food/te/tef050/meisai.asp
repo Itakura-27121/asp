@@ -148,7 +148,8 @@ Sub asMain()
 	End If
 
 
-	'◆◆データ取得・実行◆◆
+	'◆◆データ取得・実行◆◆  
+    If Not afGetNaibuShainCD() Then Exit Sub
 	Select Case apstrPhase
 		Case P_CON_PHASE_SEARCH, P_CON_PHASE_TO_MEISAI
 		'検索実行
@@ -171,7 +172,7 @@ Sub asMain()
 					If Not afGetMeisaiJoukenSelect() Then Exit Sub
 
 			End Select
-
+        
 		Case P_CON_PHASE_MEISAI
 		'明細データ取得
 
@@ -196,7 +197,7 @@ Sub asMain()
 					If Not afGetShinseiCommentData() Then Exit Sub
 
 			End Select
-
+        
 		Case P_CON_PHASE_MAILSEND
 		'メール送信者設定
 
@@ -213,7 +214,7 @@ Sub asMain()
 		'シフト入力からの遷移
 			If Not afInsertCommentData_FromTEF06() Then Exit Sub
 	End Select
-
+   
 
 	'◆◆データ表示◆◆
 	Select Case apstrPhase
@@ -387,6 +388,7 @@ On Error Resume Next
 
 
 	afInsertShinseiCommentData = True
+
 
 End Function
 %>
@@ -625,14 +627,15 @@ End Function
 
 <%
 Function afGetShinseiMeisaiData()
-'************************************************************************
+'*******************************************************************************************
 '*  関数名　　　: Function afGetShinseiMeisaiData()
 '*  機能概要　　: 申請明細データの取得
 '*  引数　　　　: 無し
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
-'************************************************************************
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
+'*******************************************************************************************
 Dim xSql
 
 	afGetShinseiMeisaiData = False
@@ -642,7 +645,7 @@ Dim xSql
 	xSql = xSql & " SELECT SVE_ｼﾌﾄ変更申請入力.年月日 "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請入力.曜日 "
 	xSql = xSql & "      , CASE WHEN M_祝祭日.年月日 IS NOT NULL THEN 1 ELSE DATEPART(weekday, SVE_ｼﾌﾄ変更申請入力.年月日) END AS 曜日番号 "
-	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請入力.社員CD "
+	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請入力.表示用社員CD "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請入力.氏名 "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請入力.勤務区分 "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請入力.勤務区分名称 "
@@ -663,7 +666,6 @@ Dim xSql
 	xSql = xSql & "        END 差異 "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請入力.応援ﾌﾗｸﾞ "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請入力.出勤OKﾌﾗｸﾞ "
-    'TODO① 表示用社員CDを追加
 	'**** FROM ****
 	xSql = xSql & "   FROM SVE_ｼﾌﾄ変更申請入力 "
 	'**** JOIN ****
@@ -694,8 +696,7 @@ Dim xSql
 	If CStr(apstrSelMeisaiJouken) <> "" Then
 	'明細条件で選択
 		If apstrDisplayOrder = "1" Then
-            'TODO① 表示用社員CDに変更
-			xSql = xSql & " AND SVE_ｼﾌﾄ変更申請入力.社員CD = " & apstrSelMeisaiJouken
+			xSql = xSql & " AND SVE_ｼﾌﾄ変更申請入力.表示用社員CD = " & apstrSelMeisaiJouken
 		Else
 			xSql = xSql & " AND SVE_ｼﾌﾄ変更申請入力.年月日 = '" & apstrSelMeisaiJouken & "'"
 		End If
@@ -704,8 +705,7 @@ Dim xSql
 	If apstrDisplayOrder = "1" Then
 		'従業員
 		xSql = xSql & " ORDER BY SVE_ｼﾌﾄ変更申請入力.企業CD "
-        'TODO① 表示用社員CDに変更
-		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.社員CD "
+		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.表示用社員CD "
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.年月日 "
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.店舗CD "
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.部署CD "
@@ -715,8 +715,7 @@ Dim xSql
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.年月日 "
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.店舗CD "
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.部署CD "
-        'TODO① 表示用社員CDに変更
-		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.社員CD "
+		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請入力.表示用社員CD "
 	End If
 	'**** 実行 ****
 	Select Case cfMkArraySearchData(xSql, aplngMeisaiCnt, apstrMeisaiData, False)
@@ -938,6 +937,7 @@ Function afGetMeisaiJoukenSelect()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 
@@ -948,7 +948,7 @@ Dim xSql
 		If apstrDisplayOrder = "1" Then
 		'従業員単位
 			xSql = ""
-			xSql = xSql & " SELECT 社員CD "
+			xSql = xSql & " SELECT 表示用社員CD "
 			xSql = xSql & "      , 氏名 "
 			If apstrOutputType = "2" Then
 			'明細画面
@@ -959,9 +959,9 @@ Dim xSql
 			End If
 			xSql = xSql & "  WHERE SESSIONID = '" & apstrSessionId & "'"
 			xSql = xSql & "    AND 作成日時 = '" & apstrCreateDate & "'"
-			xSql = xSql & "  GROUP BY 社員CD "
+			xSql = xSql & "  GROUP BY 表示用社員CD "
 			xSql = xSql & "         , 氏名 "
-			xSql = xSql & "  ORDER BY 社員CD "
+			xSql = xSql & "  ORDER BY 表示用社員CD "
 		Else
 		'年月日単位(※明細画面しかない)
 			xSql = ""
