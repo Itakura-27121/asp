@@ -54,7 +54,6 @@ Dim xSql
 	afGetShinseiShainList = False
 
 	xSql = ""
-    'TODO 表示用社員CDに変更
 	xSql = xSql & "SELECT 社員CD "
 	xSql = xSql & "     , 氏名 "
 	xSql = xSql & "  FROM M_社員 "
@@ -68,8 +67,7 @@ Dim xSql
 		xSql = xSql & " AND ( CASE WHEN 新店舗開始日 <= '" & apstrDateTo & "' THEN 新部署CD ELSE M_社員.部署CD END ) = " & apstrSelBushoCode
 	End If
 	If CStr(apstrShainCode) <> "" Then
-        'TODO 表示用社員CDに変更
-		xSql = xSql & " AND 社員CD = " & apstrShainCode
+		xSql = xSql & " AND 表示用社員CD = " & apstrShainCode
 	End If
 	Select Case apstrJugyouinKubun
 		Case "1"
@@ -80,8 +78,7 @@ Dim xSql
 			xSql = xSql & " AND 社員区分 <> 0 "
 	End Select
 	'** ORDER BY **
-    'TODO 表示用社員CDに変更
-	xSql = xSql & " ORDER BY M_社員.企業CD, M_社員.社員CD "
+	xSql = xSql & " ORDER BY M_社員.企業CD, M_社員.表示用社員CD "
 	'SQL実行
 	Select Case cfMkArraySearchData(xSql, aplngShinseiShainCnt, apstrShinseiShainData, False)
 		Case SQL_NG
