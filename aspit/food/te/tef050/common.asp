@@ -285,6 +285,7 @@ On Error Resume Next
 	'----------------------------------------------
 	xSql = ""
 	xSql = xSql & " DELETE FROM SVE_ｼﾌﾄ変更申請入力 "
+    'TODO 入れ替える
 	xSql = xSql & "  WHERE SESSIONID = '" & apstrSessionId & "'"
 	xSql = xSql & "    AND 作成日時 = '" & apstrCreateDate & "'"
 	objConn.EXECUTE xSql,xCount
@@ -754,16 +755,20 @@ Function afMakePreviewSql()
 			'**** FROM ****
 			xSql = xSql & " FROM SVE_ｼﾌﾄ変更申請入力 "
 			'**** JOIN ****
+                                              'TODO 入れ替える
 			xSql = xSql & " LEFT JOIN (SELECT SESSIONID, 作成日時, 企業CD, 年月日, 社員CD, COUNT(社員CD) AS 件数 "
 			xSql = xSql & "              FROM SVE_ｼﾌﾄ変更申請入力 "
+                                                 'TODO 入れ替える
 			xSql = xSql & "             GROUP BY SESSIONID, 作成日時, 企業CD, 年月日, 社員CD "
 			xSql = xSql & "           ) WK_TABLE "
+            'TODO 入れ替える
 			xSql = xSql & "   ON SVE_ｼﾌﾄ変更申請入力.SESSIONID = WK_TABLE.SESSIONID "
 			xSql = xSql & "  AND SVE_ｼﾌﾄ変更申請入力.作成日時 = WK_TABLE.作成日時 "
 			xSql = xSql & "  AND SVE_ｼﾌﾄ変更申請入力.企業CD = WK_TABLE.企業CD "
 			xSql = xSql & "  AND SVE_ｼﾌﾄ変更申請入力.年月日 = WK_TABLE.年月日 "
 			xSql = xSql & "  AND SVE_ｼﾌﾄ変更申請入力.社員CD = WK_TABLE.社員CD "
 			'**** WHERE ****
+            'TODO 入れ替える
 			xSql = xSql & " WHERE SVE_ｼﾌﾄ変更申請入力.SESSIONID = '" & apstrSessionId & "'"
 			xSql = xSql & "   AND SVE_ｼﾌﾄ変更申請入力.作成日時 = '" & apstrCreateDate & "'"
 			If CStr(apstrSelMeisaiJouken) <> "" And apstrPhase = P_CON_PHASE_PDFSELECT Then
@@ -820,6 +825,7 @@ Function afMakePreviewSql()
 			'**** FROM ****
 			xSql = xSql & " FROM SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ "
 			'**** WHERE ****
+            'TODO 入れ替える
 			xSql = xSql & " WHERE SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.SESSIONID = '" & apstrSessionId & "'"
 			xSql = xSql & "   AND SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.作成日時 = '" & apstrCreateDate & "'"
 			If CStr(apstrSelMeisaiJouken) <> "" And apstrPhase = P_CON_PHASE_PDFSELECT Then

@@ -16,6 +16,7 @@
 '*              : Rev 15.10.5 №15_035 店舗ごとに部署作成・時間表記対応 INCLUDE修正 by 藤本
 '*              : Rev 15.10.5  include_ajax.aspに修正 by 吉村
 '*              : Rev 20.6.15  No.159 シフト入力で2桁の勤務区分を対応（s-1068） by 吉村み
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 %>
 
@@ -93,6 +94,7 @@ Function afGetSelectList_KinmuKubun(vKigyoCode, vShainCode, vSelDate)
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
 '*              : Rev 20.6.15  No.159 シフト入力で2桁の勤務区分を対応（s-1068） by 吉村み
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 
@@ -109,7 +111,7 @@ Dim xSql
 	xSql = xSql & "     ON VM_勤怠基本勤務区分設定.企業CD = M_社員.企業CD "
 	xSql = xSql & "    AND VM_勤怠基本勤務区分設定.店舗CD = CASE WHEN M_社員.新店舗開始日 <= '" & vSelDate & "' THEN M_社員.新店舗CD ELSE M_社員.店舗CD END "
 	xSql = xSql & "  WHERE VM_勤怠基本勤務区分設定.企業CD = " & vKigyoCode
-	xSql = xSql & "    AND M_社員.社員CD = " & vShainCode
+	xSql = xSql & "    AND M_社員.表示用社員CD = " & vShainCode
 	xSql = xSql & "  UNION "
 	xSql = xSql & " SELECT '0a' AS 区分 "
 	xSql = xSql & "      , 'オマカセ' AS 名称 "
@@ -241,7 +243,7 @@ Dim xstrShinseiMotoBusho
 
 	afGetSelectList_Busho = False
 
-    If vTenpoCode = 0 Then
+    If vTenpoCode = "0" Then
 	    '応援元店舗・部署を取得
 	    If Not afGetShozokuTenpoCdBushoCd(vKigyoCode, vShainCode, vSelDate, vTenpoCode, xstrShinseiMotoBusho) Then Exit Function
     End If
