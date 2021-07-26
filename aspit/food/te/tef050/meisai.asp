@@ -149,6 +149,7 @@ Sub asMain()
 
 
 	'◆◆データ取得・実行◆◆  
+    '(検索条件の)表示用社員CDから社員CDを取得
     If Not afGetNaibuShainCD() Then Exit Sub
 	Select Case apstrPhase
 		Case P_CON_PHASE_SEARCH, P_CON_PHASE_TO_MEISAI
@@ -286,6 +287,7 @@ Function afInsertShinseiCommentData()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 「コメント入力方法:範囲ｺﾒﾝﾄ」の場合のみ使用する
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCount
@@ -332,6 +334,7 @@ On Error Resume Next
 	'----------------------------------------------
 	xSql = ""
 	xSql = xSql & " INSERT INTO SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ "
+    'TODO 入れ替える
 	xSql = xSql & "      ( SESSIONID "
 	xSql = xSql & "      , 作成日時 "
 	xSql = xSql & "      , 企業CD "
@@ -344,7 +347,9 @@ On Error Resume Next
 	xSql = xSql & "      , 社員CD "
 	xSql = xSql & "      , 氏名 "
 	xSql = xSql & "      , ｺﾒﾝﾄ "
+    xSql = xSql & "      , 表示用社員CD "
 	xSql = xSql & "      ) "
+    'TODO 入れ替える
 	xSql = xSql & " SELECT '" & apstrSessionId & "' AS SESSIONID "
 	xSql = xSql & "      , '" & apstrCreateDate & "' AS 作成日時 "
 	xSql = xSql & "      , M_社員.企業CD "
@@ -365,6 +370,7 @@ On Error Resume Next
 	xSql = xSql & "      , M_社員.社員CD "
 	xSql = xSql & "      , M_社員.氏名 "
 	xSql = xSql & "      , ISNULL(E_ｼﾌﾄ申請ｺﾒﾝﾄF.ｺﾒﾝﾄ,'') AS ｺﾒﾝﾄ "
+    xSql = xSql & "      , 表示用社員CD "
 	'**** FROM ****
 	xSql = xSql & "   FROM M_社員 "
 	'**** JOIN ****
@@ -746,13 +752,14 @@ Function afGetShinseiCommentData()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 
 	afGetShinseiCommentData = False
 
 	xSql = ""
-	xSql = xSql & " SELECT SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.社員CD "
+	xSql = xSql & " SELECT SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.表示用社員CD "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.氏名 "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.開始日 "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.終了日 "
@@ -760,12 +767,13 @@ Dim xSql
 	'**** FROM ****
 	xSql = xSql & "   FROM SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ "
 	'**** WHERE ****
+    'TODO 入れ替え
 	xSql = xSql & "  WHERE SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.SESSIONID = '" & apstrSessionId & "'"
 	xSql = xSql & "    AND SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.作成日時 = '" & apstrCreateDate & "'"
 	If CStr(apstrSelMeisaiJouken) <> "" Then
 	'明細条件で選択
 		If apstrDisplayOrder = "1" Then
-			xSql = xSql & " AND SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.社員CD = " & apstrSelMeisaiJouken
+			xSql = xSql & " AND SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.表示用社員CD = " & apstrSelMeisaiJouken
 		Else
 			xSql = xSql & " AND SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.年月日 = '" & apstrSelMeisaiJouken & "'"
 		End If
@@ -774,7 +782,7 @@ Dim xSql
 	If apstrDisplayOrder = "1" Then
 		'従業員
 		xSql = xSql & " ORDER BY SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.企業CD "
-		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.社員CD "
+		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.表示用社員CD "
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.開始日 "
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.終了日 "
 	Else
@@ -782,7 +790,7 @@ Dim xSql
 		xSql = xSql & " ORDER BY SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.企業CD "
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.開始日 "
 		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.終了日 "
-		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.社員CD "
+		xSql = xSql & "        , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.表示用社員CD "
 	End If
 	'**** 実行 ****
 	Select Case cfMkArraySearchData(xSql, aplngMeisaiCnt, apstrMeisaiData, False)
