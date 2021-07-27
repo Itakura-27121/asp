@@ -734,7 +734,6 @@ Dim xWidth
 				xShainCode = "&nbsp;"
 				xShainName = "&nbsp;"
 				If xIdx = 0 Then
-                    'TODO ‚±‚±‚É•\Ž¦—pŽÐˆõCD‚ª—ˆ‚é‚æ‚¤‚É‚·‚é?
 					xShainCode = apstrShinseiCommentData(CON_SHAIN_CD, xIdx)
 					xShainName = apstrShinseiCommentData(CON_SHAIN_NM, xIdx)
 				End If%>

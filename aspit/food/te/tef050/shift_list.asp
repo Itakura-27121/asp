@@ -244,7 +244,7 @@ Dim xstrShinseiMotoBusho
 
 	afGetSelectList_Busho = False
 
-    If vTenpoCode = "0" Then
+    If vTenpoCode = 0 Then
 	    '‰‰‡Œ³“X•ÜE•”‚ğæ“¾
 	    If Not afGetShozokuTenpoCdBushoCd(vKigyoCode, vShainCode, vSelDate, vTenpoCode, xstrShinseiMotoBusho) Then Exit Function
     End If
