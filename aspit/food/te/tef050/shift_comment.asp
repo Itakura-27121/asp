@@ -67,6 +67,7 @@ Dim apstrCommentJufukuDateTo
 
 Sub asMain()
 
+    Dim apstrTempShainCd
 
 	'ｾｯｼｮﾝﾁｪｯｸ
 	If Not(cfSessionCheck_t) Then
@@ -119,8 +120,20 @@ Sub asMain()
 			Call asSetInputDataMotoData()
 	End Select
 
+    Select Case apstrPhase
+        Case P_CON_SHINSEI_NEW, P_CON_SHINSEI_PHASE_DATA, P_CON_SHINSEI_PHASE_SHAIN, P_CON_SHINSEI_PHASE_DATE
+            apstrTempShainCd = apstrShinseiShainCd
+        Case P_CON_SHINSEI_CHECK, P_CON_SHINSEI_TOUROKU
+            apstrTempShainCd = apstrCommentShainCd(0)
+        Case P_CON_SHINSEI_KOUSHIN, P_CON_SHINSEI_SAKUJO
+            apstrTempShainCd = apstrCommentDelShainCd
 
-	'各処理
+    End Select
+
+    '(検索条件の)表示用社員CDから社員CDを取得
+    If Not afGetNaibuShainCD(aplngLogonKigyoCd, apstrTempShainCd) Then Exit Sub
+
+    '各処理
 	Select Case apstrPhase
 		Case P_CON_SHINSEI_NEW, P_CON_SHINSEI_PHASE_DATA, P_CON_SHINSEI_PHASE_SHAIN, P_CON_SHINSEI_PHASE_DATE
 			'データ取得
@@ -195,6 +208,7 @@ Dim objBASP
 	Set objBASP = Nothing
 	xMotoDateFrom = CStr(Trim(Request("ShinseiMotoDateFrom")))
 	xMotoDateTo   = CStr(Trim(Request("ShinseiMotoDateTo")))
+
 	'配列化
 	xShainCd      = Split(xShainCd,",")
 	xDateFromY    = Split(xDateFromY,",")
@@ -208,7 +222,7 @@ Dim objBASP
 		xMotoDateFrom = Split(xMotoDateFrom,",")
 		xMotoDateTo   = Split(xMotoDateTo,",")
 	End If
-
+     
 	For xIdx = 0 To Ubound(xShainCd)
 		ReDim Preserve apstrCommentShainCd(xIdx)
 		ReDim Preserve apstrCommentDateFrom(xIdx)
@@ -242,7 +256,6 @@ Function afMain_ShiftComment()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
-'*              　: Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 
 	afMain_ShiftComment = False
@@ -270,8 +283,6 @@ Function afMain_ShiftComment()
 
 		Case P_CON_SHINSEI_PHASE_DATA, P_CON_SHINSEI_PHASE_SHAIN, P_CON_SHINSEI_PHASE_DATE
 		'"有"リンク時, 社員リンク時, 日付リンク時
-            '(検索条件の)表示用社員CDから社員CDを取得
-            If Not afGetNaibuShainCD(aplngLogonKigyoCd, apstrShinseiShainCd) Then Exit Function
 			'シフトコメントデータを取得
 			If Not afGetShiftCommentData() Then Exit Function
 
@@ -382,6 +393,7 @@ Function afCommentTourokuCheck_Jufuku()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xTable
@@ -398,7 +410,7 @@ Dim xIdx
 	xTable = xTable & "SELECT * "
 	xTable = xTable & "  FROM E_ｼﾌﾄ申請ｺﾒﾝﾄF "
 	xTable = xTable & " WHERE E_ｼﾌﾄ申請ｺﾒﾝﾄF.企業CD = " & aplngLogonKigyoCd
-	xTable = xTable & "   AND E_ｼﾌﾄ申請ｺﾒﾝﾄF.社員CD = " & apstrCommentShainCd(0)
+	xTable = xTable & "   AND E_ｼﾌﾄ申請ｺﾒﾝﾄF.社員CD = " & apstrNaibuShainCD
 	xTable = xTable & "   AND NOT ( "
 	For xIdx = 0 To Ubound(apstrCommentMotoDateFrom)
 		If xIdx <> 0 Then
@@ -414,7 +426,7 @@ Dim xIdx
 		xSql = xSql & " SELECT * "
 		xSql = xSql & "   FROM ( " & xTable & " ) WK_TABLE "
 		xSql = xSql & "  WHERE 企業CD = " & aplngLogonKigyoCd
-		xSql = xSql & "    AND 社員CD = " & apstrCommentShainCd(xIdx)
+		xSql = xSql & "    AND 社員CD = " & apstrNaibuShainCD
 		xSql = xSql & "    AND 指定範囲開始日 = '" & apstrCommentDateFrom(xIdx) & "' "
 		xSql = xSql & "    AND 指定範囲終了日 = '" & apstrCommentDateTo(xIdx) & "' "
 		'SQL実行
@@ -450,6 +462,7 @@ Function afInsert_ShiftComment()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCount
@@ -476,7 +489,7 @@ On Error Resume Next
 		xSql = xSql & "      , 更新日付 "
 		xSql = xSql & "      ) VALUES ( "
 		xSql = xSql & "        "  & aplngLogonKigyoCd
-		xSql = xSql & "      , "  & apstrCommentShainCd(xIdx)
+		xSql = xSql & "      , "  & apstrNaibuShainCD
 		xSql = xSql & "      , '" & apstrCommentDateFrom(xIdx) & "' "
 		xSql = xSql & "      , '" & apstrCommentDateTo(xIdx) & "' "
 		xSql = xSql & "      , '" & apstrCommentText(xIdx) & "' "
@@ -513,6 +526,7 @@ Function afUpdate_ShiftComment()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCount
@@ -536,7 +550,7 @@ On Error Resume Next
 		xSql = xSql & "      , ﾕｰｻﾞID = '" & apstrLogonUserId & "' "
 		xSql = xSql & "      , 更新日付 = '" & cfSetDatetime() & "' "
 		xSql = xSql & "  WHERE 企業CD = " & aplngLogonKigyoCd
-		xSql = xSql & "    AND 社員CD = " & apstrCommentDelShainCd
+		xSql = xSql & "    AND 社員CD = " & apstrNaibuShainCD
 		xSql = xSql & "    AND 指定範囲開始日 = '" & apstrCommentMotoDateFrom(xIdx) & "' "
 		xSql = xSql & "    AND 指定範囲終了日 = '" & apstrCommentMotoDateTo(xIdx) & "' "
 		'**** 実行 ****
@@ -569,6 +583,7 @@ Function afDelete_ShiftComment()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCount
@@ -584,7 +599,7 @@ On Error Resume Next
 	xSql = ""
 	xSql = xSql & " DELETE FROM E_ｼﾌﾄ申請ｺﾒﾝﾄF "
 	xSql = xSql & "  WHERE 企業CD = " & aplngLogonKigyoCd
-	xSql = xSql & "    AND 社員CD = " & apstrCommentDelShainCd
+	xSql = xSql & "    AND 社員CD = " & apstrNaibuShainCD
 	xSql = xSql & "    AND 指定範囲開始日 = '" & apstrCommentDelDateFrom & "' "
 	xSql = xSql & "    AND 指定範囲終了日 = '" & apstrCommentDelDateTo & "' "
 	'**** 実行 ****
