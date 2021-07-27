@@ -271,7 +271,7 @@ Function afMain_ShiftComment()
 		Case P_CON_SHINSEI_PHASE_DATA, P_CON_SHINSEI_PHASE_SHAIN, P_CON_SHINSEI_PHASE_DATE
 		'"有"リンク時, 社員リンク時, 日付リンク時
             '(検索条件の)表示用社員CDから社員CDを取得
-            If Not afGetNaibuShainCD(apstrShinseiShainCd) Then Exit Function
+            If Not afGetNaibuShainCD(aplngLogonKigyoCd, apstrShinseiShainCd) Then Exit Function
 			'シフトコメントデータを取得
 			If Not afGetShiftCommentData() Then Exit Function
 
@@ -291,7 +291,7 @@ Function afGetShiftCommentData()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
-'*              　: Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xShimei

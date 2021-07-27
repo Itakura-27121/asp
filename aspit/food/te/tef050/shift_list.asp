@@ -62,17 +62,19 @@ Dim xTenpoCode
 	xSelDate   = CStr(Trim(Request("selDate")))			'日付
 	apblnFlag = 0
 
+    '(検索条件の)表示用社員CDから社員CDを取得
+    If Not afGetNaibuShainCD(xKigyoCode, xShainCode) Then Exit Sub
 	'データ取得
 	Select Case CStr(Trim(Request("phase")))
 		Case "kintai"
 			xDefaultValue = CStr(Trim(Request("DefaultValue")))	'初期値
-			If Not afGetSelectList_KinmuKubun(xKigyoCode, xShainCode, xSelDate) Then Exit Sub
+			If Not afGetSelectList_KinmuKubun(xKigyoCode, apstrNaibuShainCD, xSelDate) Then Exit Sub
 		Case "tenpo"
 			xDefaultValue = CStr(Trim(Request("DefaultTenpo")))	'初期値
-			If Not afGetSelectList_Tenpo(xKigyoCode, xShainCode, xSelDate) Then Exit Sub
+			If Not afGetSelectList_Tenpo(xKigyoCode, apstrNaibuShainCD, xSelDate) Then Exit Sub
 		Case Else
 			xDefaultValue = CStr(Trim(Request("DefaultBusho")))	'初期値
-			If Not afGetSelectList_Busho(xKigyoCode, xTenpoCode, xShainCode, xSelDate) Then Exit Sub
+			If Not afGetSelectList_Busho(xKigyoCode, xTenpoCode, apstrNaibuShainCD, xSelDate) Then Exit Sub
 	End Select
 
 	'HTML作成
@@ -94,7 +96,6 @@ Function afGetSelectList_KinmuKubun(vKigyoCode, vShainCode, vSelDate)
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
 '*              : Rev 20.6.15  No.159 シフト入力で2桁の勤務区分を対応（s-1068） by 吉村み
-'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 
@@ -111,7 +112,7 @@ Dim xSql
 	xSql = xSql & "     ON VM_勤怠基本勤務区分設定.企業CD = M_社員.企業CD "
 	xSql = xSql & "    AND VM_勤怠基本勤務区分設定.店舗CD = CASE WHEN M_社員.新店舗開始日 <= '" & vSelDate & "' THEN M_社員.新店舗CD ELSE M_社員.店舗CD END "
 	xSql = xSql & "  WHERE VM_勤怠基本勤務区分設定.企業CD = " & vKigyoCode
-	xSql = xSql & "    AND M_社員.表示用社員CD = " & vShainCode
+	xSql = xSql & "    AND M_社員.社員CD = " & vShainCode
 	xSql = xSql & "  UNION "
 	xSql = xSql & " SELECT '0a' AS 区分 "
 	xSql = xSql & "      , 'オマカセ' AS 名称 "
