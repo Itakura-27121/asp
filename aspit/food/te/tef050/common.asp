@@ -285,6 +285,7 @@ On Error Resume Next
 	'----------------------------------------------
 	xSql = ""
 	xSql = xSql & " DELETE FROM SVE_ｼﾌﾄ変更申請入力 "
+    'TODO 入れ替える
 	xSql = xSql & "  WHERE SESSIONID = '" & apstrSessionId & "'"
 	xSql = xSql & "    AND 作成日時 = '" & apstrCreateDate & "'"
 	objConn.EXECUTE xSql,xCount
@@ -754,16 +755,20 @@ Function afMakePreviewSql()
 			'**** FROM ****
 			xSql = xSql & " FROM SVE_ｼﾌﾄ変更申請入力 "
 			'**** JOIN ****
+                                              'TODO 入れ替える
 			xSql = xSql & " LEFT JOIN (SELECT SESSIONID, 作成日時, 企業CD, 年月日, 社員CD, COUNT(社員CD) AS 件数 "
 			xSql = xSql & "              FROM SVE_ｼﾌﾄ変更申請入力 "
+                                                 'TODO 入れ替える
 			xSql = xSql & "             GROUP BY SESSIONID, 作成日時, 企業CD, 年月日, 社員CD "
 			xSql = xSql & "           ) WK_TABLE "
+            'TODO 入れ替える
 			xSql = xSql & "   ON SVE_ｼﾌﾄ変更申請入力.SESSIONID = WK_TABLE.SESSIONID "
 			xSql = xSql & "  AND SVE_ｼﾌﾄ変更申請入力.作成日時 = WK_TABLE.作成日時 "
 			xSql = xSql & "  AND SVE_ｼﾌﾄ変更申請入力.企業CD = WK_TABLE.企業CD "
 			xSql = xSql & "  AND SVE_ｼﾌﾄ変更申請入力.年月日 = WK_TABLE.年月日 "
 			xSql = xSql & "  AND SVE_ｼﾌﾄ変更申請入力.社員CD = WK_TABLE.社員CD "
 			'**** WHERE ****
+            'TODO 入れ替える
 			xSql = xSql & " WHERE SVE_ｼﾌﾄ変更申請入力.SESSIONID = '" & apstrSessionId & "'"
 			xSql = xSql & "   AND SVE_ｼﾌﾄ変更申請入力.作成日時 = '" & apstrCreateDate & "'"
 			If CStr(apstrSelMeisaiJouken) <> "" And apstrPhase = P_CON_PHASE_PDFSELECT Then
@@ -820,6 +825,7 @@ Function afMakePreviewSql()
 			'**** FROM ****
 			xSql = xSql & " FROM SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ "
 			'**** WHERE ****
+            'TODO 入れ替える
 			xSql = xSql & " WHERE SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.SESSIONID = '" & apstrSessionId & "'"
 			xSql = xSql & "   AND SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.作成日時 = '" & apstrCreateDate & "'"
 			If CStr(apstrSelMeisaiJouken) <> "" And apstrPhase = P_CON_PHASE_PDFSELECT Then
@@ -853,7 +859,7 @@ Function afMakePreviewSql()
 	
 End Function
 
-Function afGetNaibuShainCD()
+Function afGetNaibuShainCD(ByVal vKigyoCd, ByVal vHyojiShainCd)
 '************************************************************************
 '*  関数名　　　: Function afGetNaibuSyainCD()
 '*  機能概要　　: 表示用社員CDを内部用社員CDに変換
@@ -864,33 +870,30 @@ Function afGetNaibuShainCD()
 '************************************************************************
 
     Dim xSql
-    Dim apstrTempShainCD()	  '表示データ
-    Dim aplngTempShainCDCnt   '表示データ総数
 
 
     afGetNaibuShainCD = false
 
-    If CStr(apstrShainCode) <> "" Then
-        xSql = ""
-        xSql = xSql & "  SELECT    社員CD AS 内部用社員CD "
-        xSql = xSql & "    FROM    M_社員 WITH(NOLOCK) "
-        xSql = xSql & "   WHERE    企業CD =   " & aplngLogonKigyoCd 
-        xSql = xSql & "     AND    表示用社員CD =  " & apstrShainCode
 
-        Select Case cfMkArraySearchData(xSql, aplngTempShainCDCnt, apstrTempShainCD, False)
-		    Case SQL_NG
-		    'ｴﾗｰ
-			    Call csOutputLogTxt(Err.Number, "afGetNaibuShainCD(common.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
-			    apintErrCd = P_CON_ERR_DB_ERROR
-			    Exit Function
-		    Case SQL_DATA_NONE
-		    '検索ﾃﾞｰﾀ無し
-			    apintErrCd = P_CON_ERR_DATA_NONE
-			    Exit Function
-		    Case SQL_SUCCESS
-                apstrNaibuShainCD = apstrTempShainCD(0,0)
-	    End Select
-    End If
+    xSql = ""
+    xSql = xSql & "  SELECT    社員CD AS 内部用社員CD "
+    xSql = xSql & "    FROM    M_社員 WITH(NOLOCK) "
+    xSql = xSql & "   WHERE    企業CD =   " & vKigyoCd 
+    xSql = xSql & "     AND    表示用社員CD =  " & vHyojiShainCd
+
+    Select Case cfGetSearchData(xSql, apstrNaibuShainCD, False)
+		Case SQL_NG
+		'ｴﾗｰ
+			Call csOutputLogTxt(Err.Number, "afGetNaibuShainCD(common.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
+			apintErrCd = P_CON_ERR_DB_ERROR
+			Exit Function
+		Case SQL_DATA_NONE
+		'検索ﾃﾞｰﾀ無し
+			apintErrCd = P_CON_ERR_DATA_NONE
+			Exit Function
+		Case SQL_SUCCESS
+	End Select
+
 
     afGetNaibuShainCD = true
 

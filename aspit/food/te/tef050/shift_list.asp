@@ -16,6 +16,7 @@
 '*              : Rev 15.10.5 №15_035 店舗ごとに部署作成・時間表記対応 INCLUDE修正 by 藤本
 '*              : Rev 15.10.5  include_ajax.aspに修正 by 吉村
 '*              : Rev 20.6.15  No.159 シフト入力で2桁の勤務区分を対応（s-1068） by 吉村み
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 %>
 
@@ -61,17 +62,19 @@ Dim xTenpoCode
 	xSelDate   = CStr(Trim(Request("selDate")))			'日付
 	apblnFlag = 0
 
+    '(検索条件の)表示用社員CDから社員CDを取得
+    If Not afGetNaibuShainCD(xKigyoCode, xShainCode) Then Exit Sub
 	'データ取得
 	Select Case CStr(Trim(Request("phase")))
 		Case "kintai"
 			xDefaultValue = CStr(Trim(Request("DefaultValue")))	'初期値
-			If Not afGetSelectList_KinmuKubun(xKigyoCode, xShainCode, xSelDate) Then Exit Sub
+			If Not afGetSelectList_KinmuKubun(xKigyoCode, apstrNaibuShainCD, xSelDate) Then Exit Sub
 		Case "tenpo"
 			xDefaultValue = CStr(Trim(Request("DefaultTenpo")))	'初期値
-			If Not afGetSelectList_Tenpo(xKigyoCode, xShainCode, xSelDate) Then Exit Sub
+			If Not afGetSelectList_Tenpo(xKigyoCode, apstrNaibuShainCD, xSelDate) Then Exit Sub
 		Case Else
 			xDefaultValue = CStr(Trim(Request("DefaultBusho")))	'初期値
-			If Not afGetSelectList_Busho(xKigyoCode, xTenpoCode, xShainCode, xSelDate) Then Exit Sub
+			If Not afGetSelectList_Busho(xKigyoCode, xTenpoCode, apstrNaibuShainCD, xSelDate) Then Exit Sub
 	End Select
 
 	'HTML作成
@@ -241,7 +244,7 @@ Dim xstrShinseiMotoBusho
 
 	afGetSelectList_Busho = False
 
-    If vTenpoCode = 0 Then
+    If vTenpoCode = "0" Then
 	    '応援元店舗・部署を取得
 	    If Not afGetShozokuTenpoCdBushoCd(vKigyoCode, vShainCode, vSelDate, vTenpoCode, xstrShinseiMotoBusho) Then Exit Function
     End If

@@ -17,6 +17,7 @@
 '*              : Rev 15.8.20 No15-035 店舗ごとに部署作成・時間表記対応 by 力久
 '*              : Rev 15.10.5 №15_035 店舗ごとに部署作成・時間表記対応 INCLUDE修正 by 藤本
 '*              : Rev 15.10.5  include_ajax.aspに修正 by 吉村
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 %>
 
@@ -241,6 +242,7 @@ Function afMain_ShiftComment()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*              　: Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 
 	afMain_ShiftComment = False
@@ -268,6 +270,8 @@ Function afMain_ShiftComment()
 
 		Case P_CON_SHINSEI_PHASE_DATA, P_CON_SHINSEI_PHASE_SHAIN, P_CON_SHINSEI_PHASE_DATE
 		'"有"リンク時, 社員リンク時, 日付リンク時
+            '(検索条件の)表示用社員CDから社員CDを取得
+            If Not afGetNaibuShainCD(aplngLogonKigyoCd, apstrShinseiShainCd) Then Exit Function
 			'シフトコメントデータを取得
 			If Not afGetShiftCommentData() Then Exit Function
 
@@ -287,6 +291,7 @@ Function afGetShiftCommentData()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xShimei
@@ -294,7 +299,7 @@ Dim xShimei
 	afGetShiftCommentData = False
 
 	xSql = ""
-	xSql = xSql & "SELECT E_ｼﾌﾄ申請ｺﾒﾝﾄF.社員CD "
+	xSql = xSql & "SELECT M_社員.表示用社員CD "
 	xSql = xSql & "     , M_社員.氏名 "
 	xSql = xSql & "     , E_ｼﾌﾄ申請ｺﾒﾝﾄF.指定範囲開始日 "
 	xSql = xSql & "     , E_ｼﾌﾄ申請ｺﾒﾝﾄF.指定範囲終了日 "
@@ -304,7 +309,7 @@ Dim xShimei
 	xSql = xSql & "    ON E_ｼﾌﾄ申請ｺﾒﾝﾄF.企業CD = M_社員.企業CD "
 	xSql = xSql & "   AND E_ｼﾌﾄ申請ｺﾒﾝﾄF.社員CD = M_社員.社員CD "
 	xSql = xSql & " WHERE E_ｼﾌﾄ申請ｺﾒﾝﾄF.企業CD = " & aplngLogonKigyoCd
-	xSql = xSql & "   AND E_ｼﾌﾄ申請ｺﾒﾝﾄF.社員CD = " & apstrShinseiShainCd
+	xSql = xSql & "   AND E_ｼﾌﾄ申請ｺﾒﾝﾄF.社員CD = " & apstrNaibuShainCD
 	Select Case apstrPhase
 		Case P_CON_SHINSEI_PHASE_DATA
 			'"有"リンク時
@@ -342,7 +347,7 @@ Dim xShimei
 			xSql = xSql & "SELECT M_社員.氏名 "
 			xSql = xSql & "  FROM M_社員 "
 			xSql = xSql & " WHERE 企業CD = " & aplngLogonKigyoCd
-			xSql = xSql & "   AND 社員CD = " & apstrShinseiShainCd
+			xSql = xSql & "   AND 社員CD = " & apstrNaibuShainCD
 			'SQL実行
 			Select Case cfGetSearchData(xSql, xShimei, False)
 				Case SQL_NG
@@ -729,6 +734,7 @@ Dim xWidth
 				xShainCode = "&nbsp;"
 				xShainName = "&nbsp;"
 				If xIdx = 0 Then
+                    'TODO ここに表示用社員CDが来るようにする?
 					xShainCode = apstrShinseiCommentData(CON_SHAIN_CD, xIdx)
 					xShainName = apstrShinseiCommentData(CON_SHAIN_NM, xIdx)
 				End If%>
