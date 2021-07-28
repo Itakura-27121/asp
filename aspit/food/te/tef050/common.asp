@@ -285,9 +285,8 @@ On Error Resume Next
 	'----------------------------------------------
 	xSql = ""
 	xSql = xSql & " DELETE FROM SVE_ｼﾌﾄ変更申請入力 "
-    'TODO 入れ替える
-	xSql = xSql & "  WHERE SESSIONID = '" & apstrSessionId & "'"
-	xSql = xSql & "    AND 作成日時 = '" & apstrCreateDate & "'"
+	xSql = xSql & "  WHERE 作成日時 = '" & apstrCreateDate & "'"
+	xSql = xSql & "    AND AspitID = '" & apstrSessionId & "'"
 	objConn.EXECUTE xSql,xCount
 	If err <> 0 Then
 		'ｴﾗｰ
@@ -301,9 +300,8 @@ On Error Resume Next
 	'----------------------------------------------
 	xSql = ""
 	xSql = xSql & " INSERT INTO SVE_ｼﾌﾄ変更申請入力 "
-    'TODO 入れ替える
-	xSql = xSql & "      ( SESSIONID "
-	xSql = xSql & "      , 作成日時 "
+	xSql = xSql & "      ( 作成日時 "
+	xSql = xSql & "      , AspitID "
 	xSql = xSql & "      , 企業CD "
 	xSql = xSql & "      , 企業CDL "
 	xSql = xSql & "      , 企業名称L "
@@ -328,9 +326,8 @@ On Error Resume Next
 	xSql = xSql & "      , 出勤OKﾌﾗｸﾞ "
     xSql = xSql & "      , 表示用社員CD "
 	xSql = xSql & "      ) "
-    'TODO 入れ替える
-	xSql = xSql & " SELECT DISTINCT SESSIONID "
-	xSql = xSql & "      , 作成日時 "
+	xSql = xSql & " SELECT DISTINCT 作成日時 "
+	xSql = xSql & "      , AspitID "
 	xSql = xSql & "      , 企業CD "
 	xSql = xSql & "      , 企業CDL "
 	xSql = xSql & "      , 企業名称L "
@@ -355,9 +352,8 @@ On Error Resume Next
 	xSql = xSql & "      , 出勤OKﾌﾗｸﾞ "
     xSql = xSql & "      , 表示用社員CD "
 	xSql = xSql & "  FROM ( "
-    'TODO 入れ替える
-	xSql = xSql & " SELECT '" & apstrSessionId & "' AS SESSIONID "
-	xSql = xSql & "      , '" & apstrCreateDate & "' AS 作成日時 "
+	xSql = xSql & " SELECT '" & apstrCreateDate & "' AS 作成日時 "
+	xSql = xSql & "      , '" & apstrSessionId & "' AS AspitID "
 	xSql = xSql & "      , M_社員.企業CD "
 	xSql = xSql & "      , " & xItemKigyoCd_L & " AS 企業CDL "
 	xSql = xSql & "      , " & xItemKigyoNm_L & " AS 企業名称L "
@@ -687,6 +683,7 @@ Function afMakePreviewSql()
 '*  戻り値　　　: SQL文
 '*  備考　　　　: meisai.aspのafReportHTMLからSQL部分を移動
 '*  更新履歴　　: Rev 14.10.29 新規作成 by森川
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
     Dim xSql
     Dim xDateText
@@ -755,22 +752,18 @@ Function afMakePreviewSql()
 			'**** FROM ****
 			xSql = xSql & " FROM SVE_ｼﾌﾄ変更申請入力 "
 			'**** JOIN ****
-                                              'TODO 入れ替える
-			xSql = xSql & " LEFT JOIN (SELECT SESSIONID, 作成日時, 企業CD, 年月日, 社員CD, COUNT(社員CD) AS 件数 "
+			xSql = xSql & " LEFT JOIN (SELECT 作成日時, AspitID, 企業CD, 年月日, 社員CD, COUNT(社員CD) AS 件数 "
 			xSql = xSql & "              FROM SVE_ｼﾌﾄ変更申請入力 "
-                                                 'TODO 入れ替える
-			xSql = xSql & "             GROUP BY SESSIONID, 作成日時, 企業CD, 年月日, 社員CD "
+			xSql = xSql & "             GROUP BY AspitID, 作成日時, 企業CD, 年月日, 社員CD "
 			xSql = xSql & "           ) WK_TABLE "
-            'TODO 入れ替える
-			xSql = xSql & "   ON SVE_ｼﾌﾄ変更申請入力.SESSIONID = WK_TABLE.SESSIONID "
-			xSql = xSql & "  AND SVE_ｼﾌﾄ変更申請入力.作成日時 = WK_TABLE.作成日時 "
+			xSql = xSql & "   ON SVE_ｼﾌﾄ変更申請入力.作成日時 = WK_TABLE.作成日時 "
+			xSql = xSql & "  AND SVE_ｼﾌﾄ変更申請入力.AspitID = WK_TABLE.AspitID "
 			xSql = xSql & "  AND SVE_ｼﾌﾄ変更申請入力.企業CD = WK_TABLE.企業CD "
 			xSql = xSql & "  AND SVE_ｼﾌﾄ変更申請入力.年月日 = WK_TABLE.年月日 "
 			xSql = xSql & "  AND SVE_ｼﾌﾄ変更申請入力.社員CD = WK_TABLE.社員CD "
 			'**** WHERE ****
-            'TODO 入れ替える
-			xSql = xSql & " WHERE SVE_ｼﾌﾄ変更申請入力.SESSIONID = '" & apstrSessionId & "'"
-			xSql = xSql & "   AND SVE_ｼﾌﾄ変更申請入力.作成日時 = '" & apstrCreateDate & "'"
+			xSql = xSql & " WHERE SVE_ｼﾌﾄ変更申請入力.作成日時 = '" & apstrCreateDate & "'"
+			xSql = xSql & "   AND SVE_ｼﾌﾄ変更申請入力.AspitID = '" & apstrSessionId & "'"
 			If CStr(apstrSelMeisaiJouken) <> "" And apstrPhase = P_CON_PHASE_PDFSELECT Then
 			'明細条件で選択
 				If apstrDisplayOrder = "1" Then
@@ -825,9 +818,8 @@ Function afMakePreviewSql()
 			'**** FROM ****
 			xSql = xSql & " FROM SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ "
 			'**** WHERE ****
-            'TODO 入れ替える
-			xSql = xSql & " WHERE SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.SESSIONID = '" & apstrSessionId & "'"
-			xSql = xSql & "   AND SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.作成日時 = '" & apstrCreateDate & "'"
+			xSql = xSql & " WHERE SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.作成日時 = '" & apstrCreateDate & "'"
+			xSql = xSql & "   AND SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.AspitID = '" & apstrSessionId & "'"
 			If CStr(apstrSelMeisaiJouken) <> "" And apstrPhase = P_CON_PHASE_PDFSELECT Then
 			'明細条件で選択
 				If apstrDisplayOrder = "1" Then
