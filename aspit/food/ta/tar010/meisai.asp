@@ -471,7 +471,7 @@ Response.Charset = "Shift_JIS"
 	agstrKinshu10	=	apMeisai(67,xIdxNow)								'“úŒv‹àí10
 	agstrKinshu5	=	apMeisai(68,xIdxNow)								'“úŒv‹àí5
 	agstrKinshu1	=	apMeisai(69,xIdxNow)								'“úŒv‹àí1
-    apstrNow        =   apMeisai(0,xIdxNow)                                 'Œ»İ“ú
+    apstrNow        =   apMeisai(1,xIdxNow)                                 'Œ»İ“ú
 	apstrKikanFrom	= apMeisai(246,xIdxNow)	'‘ÎÛŠúŠÔFROM
 	agstrKikanTO	= apMeisai(247,xIdxNow)	'‘ÎÛŠúŠÔTO
 
