@@ -104,16 +104,16 @@ Sub asMain()
 	apstrKensakuTenpoCD  = CStr(Trim(Request("hidKensakuTenpoCode")))'検索店舗CD
 	apstrDateFrom        = CStr(Trim(Request("hidDateSpanFrom")))	'対象年月日範囲(From)
 	apstrDateTo          = CStr(Trim(Request("hidDateSpanTo")))		'対象年月日範囲(To)
-	apstrSessionId       = CStr(Trim(Request("hidSessionId")))		'SESSIONID
-	apstrCreateDate      = CStr(Trim(Request("hidCreateDate")))		'作成日時
+    apstrCreateDate      = CStr(Trim(Request("hidCreateDate")))		'作成日時
+	apstrSessionId       = CStr(Trim(Request("hidSessionId")))		'AspitID
 	apstrSelMeisaiJouken = CStr(Trim(Request("hidSelMeisaiJouken")))'明細条件の情報(年月日 OR 従業員CD)
 	apstrClickShainCD    = CStr(Trim(Request("hidClickShainCode")))	'選択社員CD
 
-	If apstrSessionId = "" Then
-		apstrSessionId = Session.SessionID
-	End If
 	If apstrCreateDate = "" Then
 		apstrCreateDate = cfSetDatetime()
+	End If
+	If apstrSessionId = "" Then
+		apstrSessionId = Trim(CStr(Session("AspitId")))
 	End If
 
 	If apblnBackFlag_tef06 Then
@@ -321,8 +321,8 @@ On Error Resume Next
 	'----------------------------------------------
 	xSql = ""
 	xSql = xSql & " DELETE FROM SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ "
-	xSql = xSql & "  WHERE SESSIONID = '" & apstrSessionId & "'"
-	xSql = xSql & "    AND 作成日時 = '" & apstrCreateDate & "'"
+	xSql = xSql & "  WHERE 作成日時 = '" & apstrCreateDate & "'"
+	xSql = xSql & "    AND AspitID = '" & apstrSessionId & "'"
 	objConn.EXECUTE xSql,xCount
 	If err <> 0 Then
 		'ｴﾗｰ
@@ -336,9 +336,8 @@ On Error Resume Next
 	'----------------------------------------------
 	xSql = ""
 	xSql = xSql & " INSERT INTO SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ "
-    'TODO 入れ替える
-	xSql = xSql & "      ( SESSIONID "
-	xSql = xSql & "      , 作成日時 "
+	xSql = xSql & "      ( 作成日時 "
+	xSql = xSql & "      , AspitID "
 	xSql = xSql & "      , 企業CD "
 	xSql = xSql & "      , 企業CDL "
 	xSql = xSql & "      , 企業名称L "
@@ -351,9 +350,8 @@ On Error Resume Next
 	xSql = xSql & "      , ｺﾒﾝﾄ "
     xSql = xSql & "      , 表示用社員CD "
 	xSql = xSql & "      ) "
-    'TODO 入れ替える
-	xSql = xSql & " SELECT '" & apstrSessionId & "' AS SESSIONID "
-	xSql = xSql & "      , '" & apstrCreateDate & "' AS 作成日時 "
+	xSql = xSql & " SELECT '" & apstrCreateDate & "' AS 作成日時 "
+	xSql = xSql & "      , '" & apstrSessionId & "' AS AspitID "
 	xSql = xSql & "      , M_社員.企業CD "
 	xSql = xSql & "      , " & xItemKigyoCd_L & " AS 企業CDL "
 	xSql = xSql & "      , " & xItemKigyoNm_L & " AS 企業名称L "
@@ -410,6 +408,7 @@ Function afInsertCommentData_FromTEF06()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: シフト入力から遷移の場合のみ使用する
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCount
@@ -442,8 +441,8 @@ On Error Resume Next
 	'----------------------------------------------
 	xSql = ""
 	xSql = xSql & " DELETE FROM SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ "
-	xSql = xSql & "  WHERE SESSIONID = '" & apstrSessionId & "'"
-	xSql = xSql & "    AND 作成日時 = '" & apstrCreateDate & "'"
+	xSql = xSql & "  WHERE 作成日時 = '" & apstrCreateDate & "'"
+	xSql = xSql & "    AND AspitID = '" & apstrSessionId & "'"
 	objConn.EXECUTE xSql,xCount
 	If err <> 0 Then
 		'ｴﾗｰ
@@ -483,8 +482,8 @@ On Error Resume Next
 	'登録SQL
 	xSql = ""
 	xSql = xSql & " INSERT INTO SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ "
-	xSql = xSql & "      ( SESSIONID "
-	xSql = xSql & "      , 作成日時 "
+	xSql = xSql & "      ( 作成日時 "
+	xSql = xSql & "      , AspitID "
 	xSql = xSql & "      , 企業CD "
 	xSql = xSql & "      , 企業CDL "
 	xSql = xSql & "      , 企業名称L "
@@ -496,8 +495,8 @@ On Error Resume Next
 	xSql = xSql & "      , 氏名 "
 	xSql = xSql & "      , ｺﾒﾝﾄ "
 	xSql = xSql & "      ) "
-	xSql = xSql & " SELECT '" & apstrSessionId & "' AS SESSIONID "
-	xSql = xSql & "      , '" & apstrCreateDate & "' AS 作成日時 "
+	xSql = xSql & " SELECT '" & apstrCreateDate & "' AS 作成日時 "
+	xSql = xSql & "      , '" & apstrSessionId & "' AS AspitID "
 	xSql = xSql & "      , M_社員.企業CD "
 	xSql = xSql & "      , " & xItemKigyoCd_L & " AS 企業CDL "
 	xSql = xSql & "      , " & xItemKigyoNm_L & " AS 企業名称L "
@@ -680,27 +679,27 @@ Dim xSql
 	xSql = xSql & "   LEFT JOIN M_祝祭日 "
 	xSql = xSql & "     ON SVE_ｼﾌﾄ変更申請入力.年月日 = M_祝祭日.年月日 "
 	'**** JOIN ****
-	xSql = xSql & "   LEFT JOIN (SELECT SESSIONID "
-	xSql = xSql & "                   , 作成日時 "
+	xSql = xSql & "   LEFT JOIN (SELECT 作成日時 "
+	xSql = xSql & "                   , AspitID "
 	xSql = xSql & "                   , 企業CD "
 	xSql = xSql & "                   , 年月日 "
 	xSql = xSql & "                   , 社員CD "
 	xSql = xSql & "                   , COUNT(社員CD) AS 件数 "
 	xSql = xSql & "                FROM SVE_ｼﾌﾄ変更申請入力 "
-	xSql = xSql & "               GROUP BY SESSIONID "
-	xSql = xSql & "                      , 作成日時 "
+	xSql = xSql & "               GROUP BY 作成日時 "
+	xSql = xSql & "                      , AspitID "
 	xSql = xSql & "                      , 企業CD "
 	xSql = xSql & "                      , 年月日 "
 	xSql = xSql & "                      , 社員CD "
 	xSql = xSql & "             ) WK_TABLE "
-	xSql = xSql & "     ON SVE_ｼﾌﾄ変更申請入力.SESSIONID = WK_TABLE.SESSIONID "
-	xSql = xSql & "    AND SVE_ｼﾌﾄ変更申請入力.作成日時 = WK_TABLE.作成日時 "
+	xSql = xSql & "     ON SVE_ｼﾌﾄ変更申請入力.作成日時 = WK_TABLE.作成日時 "
+	xSql = xSql & "    AND SVE_ｼﾌﾄ変更申請入力.AspitID = WK_TABLE.AspitID "
 	xSql = xSql & "    AND SVE_ｼﾌﾄ変更申請入力.企業CD = WK_TABLE.企業CD "
 	xSql = xSql & "    AND SVE_ｼﾌﾄ変更申請入力.年月日 = WK_TABLE.年月日 "
 	xSql = xSql & "    AND SVE_ｼﾌﾄ変更申請入力.社員CD = WK_TABLE.社員CD "
 	'**** WHERE ****
-	xSql = xSql & "  WHERE SVE_ｼﾌﾄ変更申請入力.SESSIONID = '" & apstrSessionId & "'"
-	xSql = xSql & "    AND SVE_ｼﾌﾄ変更申請入力.作成日時 = '" & apstrCreateDate & "'"
+	xSql = xSql & "  WHERE SVE_ｼﾌﾄ変更申請入力.作成日時 = '" & apstrCreateDate & "'"
+	xSql = xSql & "    AND SVE_ｼﾌﾄ変更申請入力.AspitID = '" & apstrSessionId & "'"
 	If CStr(apstrSelMeisaiJouken) <> "" Then
 	'明細条件で選択
 		If apstrDisplayOrder = "1" Then
@@ -769,9 +768,8 @@ Dim xSql
 	'**** FROM ****
 	xSql = xSql & "   FROM SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ "
 	'**** WHERE ****
-    'TODO 入れ替え
-	xSql = xSql & "  WHERE SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.SESSIONID = '" & apstrSessionId & "'"
-	xSql = xSql & "    AND SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.作成日時 = '" & apstrCreateDate & "'"
+	xSql = xSql & "  WHERE SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.作成日時 = '" & apstrCreateDate & "'"
+	xSql = xSql & "    AND SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.AspitID = '" & apstrSessionId & "'"
 	If CStr(apstrSelMeisaiJouken) <> "" Then
 	'明細条件で選択
 		If apstrDisplayOrder = "1" Then
@@ -967,8 +965,8 @@ Dim xSql
 			'コメント画面
 				xSql = xSql & "   FROM SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ "
 			End If
-			xSql = xSql & "  WHERE SESSIONID = '" & apstrSessionId & "'"
-			xSql = xSql & "    AND 作成日時 = '" & apstrCreateDate & "'"
+			xSql = xSql & "  WHERE 作成日時 = '" & apstrCreateDate & "'"
+			xSql = xSql & "    AND AspitID = '" & apstrSessionId & "'"
 			xSql = xSql & "  GROUP BY 表示用社員CD "
 			xSql = xSql & "         , 氏名 "
 			xSql = xSql & "  ORDER BY 表示用社員CD "
@@ -978,8 +976,8 @@ Dim xSql
 			xSql = xSql & " SELECT 年月日 "
 			xSql = xSql & "      , LEFT(年月日,4) + '年' + SUBSTRING(年月日,6,2) + '月' + RIGHT(年月日,2) + '日' AS 年月日ラベル "
 			xSql = xSql & "   FROM SVE_ｼﾌﾄ変更申請入力 "
-			xSql = xSql & "  WHERE SESSIONID = '" & apstrSessionId & "'"
-			xSql = xSql & "    AND 作成日時 = '" & apstrCreateDate & "'"
+			xSql = xSql & "  WHERE 作成日時 = '" & apstrCreateDate & "'"
+			xSql = xSql & "    AND AspitID = '" & apstrSessionId & "'"
 			xSql = xSql & "  GROUP BY 年月日 "
 			xSql = xSql & "  ORDER BY 年月日 "
 		End If
@@ -1120,6 +1118,7 @@ Function afReport_FromTEF06()
 '*  備考　　　　: シフト入力からの遷移時のみ使用
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
 '*  　　　　    : Rev 15.8.20 No15-035 店舗ごとに部署作成・時間表記対応 by 力久
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCnt
@@ -1156,8 +1155,8 @@ Dim xDateText
 	xSql = xSql & "     ON SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.企業CD = M_社員.企業CD "
 	xSql = xSql & "    AND SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.社員CD = M_社員.社員CD "
 	'**** WHERE ****
-	xSql = xSql & "  WHERE SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.SESSIONID = '" & apstrSessionId & "'"
-	xSql = xSql & "    AND SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.作成日時 = '" & apstrCreateDate & "'"
+	xSql = xSql & "  WHERE SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.作成日時 = '" & apstrCreateDate & "'"
+	xSql = xSql & "    AND SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.AspitID = '" & apstrSessionId & "'"
 	'**** ORDER BY ****
 	'  所属の従業員⇒社員区分⇒従業員CD
 	xSql = xSql & " ORDER BY CASE WHEN "
@@ -1240,6 +1239,7 @@ Sub asCreateHtml_Jouken()
 '*  引数　　　　: 無し
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xOutputType
 Dim xJugyouinKubun
@@ -1532,8 +1532,8 @@ Const CON_MAX   = 2
 	<input type="hidden" id="idhidKensakuTenpoCode" value="<%= apstrKensakuTenpoCD %>">	<%'検索店舗CD%>
 	<input type="hidden" id="idhidDateSpanFrom"     value="<%= apstrDateFrom %>">		<%'対象年月日範囲(From)%>
 	<input type="hidden" id="idhidDateSpanTo"       value="<%= apstrDateTo %>">			<%'対象年月日範囲(To)%>
-	<input type="hidden" id="idhidSessionId"        value="<%= apstrSessionId %>">		<%'SESSIONID%>
 	<input type="hidden" id="idhidCreateDate"       value="<%= apstrCreateDate %>">		<%'作成日時%>
+	<input type="hidden" id="idhidSessionId"        value="<%= apstrSessionId %>">		<%'AspitID%>
 	</form>
 <%
 End Sub
