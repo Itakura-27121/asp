@@ -1,4 +1,4 @@
-<!-- meisai.asp Rev 20.1.20 -->
+<!-- meisai.asp Rev 21.6.14 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -242,6 +242,7 @@ Function asMakeHtml(apMeisai,apMeisaiCnt)
 '*            : Rev 17.8.28  No.17_041 SVA_”„ã“ú•ñ‚Ì SESSIONID ‚Æì¬“úŽž‚Ì€–Ú‡•ÏX‚É‘Î‰ž by ¼”ö
 '*            : Rev 19.08.29 No.18_015 ŒyŒ¸Å—¦‘Î‰ž(s-57)  by ”’…
 '*            : Rev 19.10.30 No.19_035  ios12,android9‘Î‰ž(s-978)  by ì˜Q
+'*            : Rev 21.6.14   No.208 NECWM”„ã‹æ•ªŽæžˆ—Šg’£‚ÌŒis-1087j by ‘qŒ³
 '************************************************************************    
 Response.ContentType = "text/html"
 Response.Charset = "Shift_JIS"
