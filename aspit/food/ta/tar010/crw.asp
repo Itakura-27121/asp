@@ -246,11 +246,13 @@ Sub asMakeMain()
 	apstrDateT_T = ""
 
     'ワークテーブルのデータ削除
-    If Not (afDelWork_UriageNipo ())Then
-        Exit Sub
-    End If
-    If Not (afDelWork_UriageNipoTicket()) Then
-        Exit Sub
+    If Request("hidPhase") = "0" Or Request("hidPhase") = "1" Then	
+        If Not (afDelWork_UriageNipo ())Then
+            Exit Sub
+        End If
+        If Not (afDelWork_UriageNipoTicket()) Then
+            Exit Sub
+        End If
     End If
 
 	'◆ メイン処理 ◆
