@@ -1,4 +1,4 @@
-<!-- meisai.asp Rev 20.1.20 -->
+<!-- meisai.asp Rev 21.6.14 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -242,6 +242,7 @@ Function asMakeHtml(apMeisai,apMeisaiCnt)
 '*            : Rev 17.8.28  No.17_041 SVA_売上日報の SESSIONID と作成日時の項目順変更に対応 by 松尾
 '*            : Rev 19.08.29 No.18_015 軽減税率対応(s-57)  by 白水
 '*            : Rev 19.10.30 No.19_035  ios12,android9対応(s-978)  by 川浪
+'*            : Rev 21.6.14   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************    
 Response.ContentType = "text/html"
 Response.Charset = "Shift_JIS"
@@ -471,7 +472,7 @@ Response.Charset = "Shift_JIS"
 	agstrKinshu10	=	apMeisai(67,xIdxNow)								'日計金種10
 	agstrKinshu5	=	apMeisai(68,xIdxNow)								'日計金種5
 	agstrKinshu1	=	apMeisai(69,xIdxNow)								'日計金種1
-    apstrNow        =   apMeisai(0,xIdxNow)                                 '現在日時
+    apstrNow        =   apMeisai(1,xIdxNow)                                 '現在日時
 	apstrKikanFrom	= apMeisai(246,xIdxNow)	'対象期間FROM
 	agstrKikanTO	= apMeisai(247,xIdxNow)	'対象期間TO
 
@@ -1255,39 +1256,39 @@ Function asMakeHtml_List(apMeisai,apMeisaiCnt)
 	xIdx = xIdxNow	
 	if xIdx = 0 then
 %>
-        <%If Not(IsNULL(apMeisai(300,xIdx))) Then %>
+        <%If Not(IsNULL(apMeisai(612,xIdx))) Then %>
 			<tr>
-				<td class="cell_field" align="left"><%=apMeisai(298,xIdx)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(299,xIdx),0)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(300,xIdx),0)%></td>
+				<td class="cell_field" align="left"><%=apMeisai(610,xIdx)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(611,xIdx),0)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(612,xIdx),0)%></td>
 			</tr>
         <%End If %>
-        <%If Not(IsNULL(apMeisai(305,xIdx))) Then %>
+        <%If Not(IsNULL(apMeisai(617,xIdx))) Then %>
 			<tr>
-				<td class="cell_field" align="left"><%=apMeisai(303,xIdx)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(304,xIdx),0)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(305,xIdx),0)%></td>
+				<td class="cell_field" align="left"><%=apMeisai(615,xIdx)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(616,xIdx),0)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(617,xIdx),0)%></td>
 			</tr>
         <%End If %>
-        <%If Not(IsNULL(apMeisai(310,xIdx))) Then %>
+        <%If Not(IsNULL(apMeisai(622,xIdx))) Then %>
 			<tr>
-				<td class="cell_field" align="left"><%=apMeisai(308,xIdx)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(309,xIdx),0)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(310,xIdx),0)%></td>
+				<td class="cell_field" align="left"><%=apMeisai(620,xIdx)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(621,xIdx),0)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(622,xIdx),0)%></td>
 			</tr>
         <%End If %>
-        <%If Not(IsNULL(apMeisai(315,xIdx))) Then %>
+        <%If Not(IsNULL(apMeisai(627,xIdx))) Then %>
 			<tr>
-				<td class="cell_field" align="left"><%=apMeisai(313,xIdx)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(314,xIdx),0)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(315,xIdx),0)%></td>
+				<td class="cell_field" align="left"><%=apMeisai(625,xIdx)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(626,xIdx),0)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(627,xIdx),0)%></td>
 			</tr>
         <%End If %>
-        <%If Not(IsNULL(apMeisai(320,xIdx))) Then %>
+        <%If Not(IsNULL(apMeisai(632,xIdx))) Then %>
 			<tr>
-				<td class="cell_field" align="left"><%=apMeisai(318,xIdx)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(319,xIdx),0)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(320,xIdx),0)%></td>
+				<td class="cell_field" align="left"><%=apMeisai(630,xIdx)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(631,xIdx),0)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(632,xIdx),0)%></td>
 			</tr>	
         <%End If %>
 
@@ -1299,39 +1300,39 @@ Function asMakeHtml_List(apMeisai,apMeisaiCnt)
             Exit Do
         End If
 %>
-        <%If Not(IsNULL(apMeisai(300,xIdx))) Then %>
+        <%If Not(IsNULL(apMeisai(612,xIdx))) Then %>
 			<tr>
-				<td class="cell_field" align="left"><%=apMeisai(298,xIdx)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(299,xIdx),0)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(300,xIdx),0)%></td>
+				<td class="cell_field" align="left"><%=apMeisai(610,xIdx)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(611,xIdx),0)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(612,xIdx),0)%></td>
 			</tr>
         <%End If %>
-        <%If Not(IsNULL(apMeisai(305,xIdx))) Then %>
+        <%If Not(IsNULL(apMeisai(617,xIdx))) Then %>
 			<tr>
-				<td class="cell_field" align="left"><%=apMeisai(303,xIdx)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(304,xIdx),0)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(305,xIdx),0)%></td>
+				<td class="cell_field" align="left"><%=apMeisai(615,xIdx)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(616,xIdx),0)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(617,xIdx),0)%></td>
 			</tr>
         <%End If %>
-        <%If Not(IsNULL(apMeisai(310,xIdx))) Then %>
+        <%If Not(IsNULL(apMeisai(622,xIdx))) Then %>
 			<tr>
-				<td class="cell_field" align="left"><%=apMeisai(308,xIdx)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(309,xIdx),0)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(310,xIdx),0)%></td>
+				<td class="cell_field" align="left"><%=apMeisai(620,xIdx)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(621,xIdx),0)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(622,xIdx),0)%></td>
 			</tr>
         <%End If %>
-        <%If Not(IsNULL(apMeisai(315,xIdx))) Then %>
+        <%If Not(IsNULL(apMeisai(627,xIdx))) Then %>
 			<tr>
-				<td class="cell_field" align="left"><%=apMeisai(313,xIdx)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(314,xIdx),0)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(315,xIdx),0)%></td>
+				<td class="cell_field" align="left"><%=apMeisai(625,xIdx)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(626,xIdx),0)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(627,xIdx),0)%></td>
 			</tr>
         <%End If %>
-        <%If Not(IsNULL(apMeisai(320,xIdx))) Then %>
+        <%If Not(IsNULL(apMeisai(632,xIdx))) Then %>
 			<tr>
-				<td class="cell_field" align="left"><%=apMeisai(318,xIdx)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(319,xIdx),0)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(320,xIdx),0)%></td>
+				<td class="cell_field" align="left"><%=apMeisai(630,xIdx)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(631,xIdx),0)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(632,xIdx),0)%></td>
 			</tr>	
         <%End If %>
 <%
@@ -2186,39 +2187,39 @@ End If
 	xIdx = xIdxNow	
 	if xIdx = 0 then
 %>	
-        <%If Not(IsNULL(apMeisai(300,xIdx))) Then %>
+        <%If Not(IsNULL(apMeisai(612,xIdx))) Then %>
 			<tr>
-				<td class="cell_field" align="left"><%=apMeisai(298,xIdx)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(299,xIdx),0)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(300,xIdx),0)%></td>
+				<td class="cell_field" align="left"><%=apMeisai(610,xIdx)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(611,xIdx),0)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(612,xIdx),0)%></td>
 			</tr>
         <%End If %>
-        <%If Not(IsNULL(apMeisai(305,xIdx))) Then %>
+        <%If Not(IsNULL(apMeisai(617,xIdx))) Then %>
 			<tr>
-				<td class="cell_field" align="left"><%=apMeisai(303,xIdx)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(304,xIdx),0)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(305,xIdx),0)%></td>
+				<td class="cell_field" align="left"><%=apMeisai(615,xIdx)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(616,xIdx),0)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(617,xIdx),0)%></td>
 			</tr>
         <%End If %>
-        <%If Not(IsNULL(apMeisai(310,xIdx))) Then %>
+        <%If Not(IsNULL(apMeisai(622,xIdx))) Then %>
 			<tr>
-				<td class="cell_field" align="left"><%=apMeisai(308,xIdx)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(309,xIdx),0)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(310,xIdx),0)%></td>
+				<td class="cell_field" align="left"><%=apMeisai(620,xIdx)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(621,xIdx),0)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(622,xIdx),0)%></td>
 			</tr>
         <%End If %>
-        <%If Not(IsNULL(apMeisai(286,xIdx))) Then %>
+        <%If Not(IsNULL(apMeisai(627,xIdx))) Then %>
 			<tr>
-				<td class="cell_field" align="left"><%=apMeisai(313,xIdx)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(314,xIdx),0)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(315,xIdx),0)%></td>
+				<td class="cell_field" align="left"><%=apMeisai(625,xIdx)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(626,xIdx),0)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(627,xIdx),0)%></td>
 			</tr>
         <%End If %>
-        <%If Not(IsNULL(apMeisai(291,xIdx))) Then %>
+        <%If Not(IsNULL(apMeisai(632,xIdx))) Then %>
 			<tr>
-				<td class="cell_field" align="left"><%=apMeisai(318,xIdx)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(319,xIdx),0)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(320,xIdx),0)%></td>
+				<td class="cell_field" align="left"><%=apMeisai(630,xIdx)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(631,xIdx),0)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(632,xIdx),0)%></td>
 			</tr>	
         <%End If %>
 
@@ -2230,39 +2231,39 @@ End If
             Exit Do
         End If
 %>
-		<%If Not(IsNULL(apMeisai(300,xIdx))) Then %>
+		<%If Not(IsNULL(apMeisai(612,xIdx))) Then %>
 			<tr>
-				<td class="cell_field" align="left"><%=apMeisai(298,xIdx)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(299,xIdx),0)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(300,xIdx),0)%></td>
+				<td class="cell_field" align="left"><%=apMeisai(610,xIdx)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(611,xIdx),0)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(612,xIdx),0)%></td>
 			</tr>
         <%End If %>
-        <%If Not(IsNULL(apMeisai(305,xIdx))) Then %>
+        <%If Not(IsNULL(apMeisai(617,xIdx))) Then %>
 			<tr>
-				<td class="cell_field" align="left"><%=apMeisai(303,xIdx)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(304,xIdx),0)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(305,xIdx),0)%></td>
+				<td class="cell_field" align="left"><%=apMeisai(615,xIdx)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(616,xIdx),0)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(617,xIdx),0)%></td>
 			</tr>
         <%End If %>
-        <%If Not(IsNULL(apMeisai(310,xIdx))) Then %>
+        <%If Not(IsNULL(apMeisai(622,xIdx))) Then %>
 			<tr>
-				<td class="cell_field" align="left"><%=apMeisai(308,xIdx)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(309,xIdx),0)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(310,xIdx),0)%></td>
+				<td class="cell_field" align="left"><%=apMeisai(620,xIdx)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(621,xIdx),0)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(622,xIdx),0)%></td>
 			</tr>
         <%End If %>
-        <%If Not(IsNULL(apMeisai(315,xIdx))) Then %>
+        <%If Not(IsNULL(apMeisai(627,xIdx))) Then %>
 			<tr>
-				<td class="cell_field" align="left"><%=apMeisai(313,xIdx)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(314,xIdx),0)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(315,xIdx),0)%></td>
+				<td class="cell_field" align="left"><%=apMeisai(625,xIdx)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(626,xIdx),0)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(627,xIdx),0)%></td>
 			</tr>
         <%End If %>
-        <%If Not(IsNULL(apMeisai(320,xIdx))) Then %>
+        <%If Not(IsNULL(apMeisai(632,xIdx))) Then %>
 			<tr>
-				<td class="cell_field" align="left"><%=apMeisai(318,xIdx)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(319,xIdx),0)%></td>
-				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(320,xIdx),0)%></td>
+				<td class="cell_field" align="left"><%=apMeisai(630,xIdx)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(631,xIdx),0)%></td>
+				<td class="cell_field" align="right"><%=cfFormatCommaNumber(apMeisai(632,xIdx),0)%></td>
 			</tr>	
         <%End If %>
 		
