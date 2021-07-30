@@ -54,7 +54,7 @@ Dim iWhichRpt
 	Dim apstrReqHeader			'対象期間ヘッダ
 	Dim apstrReqSelKigyo		'選択企業CD(未選択時"0")
 	Dim apstrReqSelTenpoCSV		'選択店舗CD(未選択時"NOSELECT"、gar021以降の場合"企業CD + 店舗CD")
-    dim apstrProcId             'PROCID保持用
+
 	'企業ループ処理用変数
 	Dim aparrKigyoTbl()			'表示企業情報配列
 	Dim apintKigyoCnt			'表示企業配列件数
@@ -90,7 +90,6 @@ Dim iWhichRpt
 '*	備考	  :
 '*	更新履歴  : Rev.11.7.13 新規作成 by 田坂
 '*			  : Rev 12.1.26 NEC/日幸商事(No337)　対応　by　高木
-'*            : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
 '*            : Rev 21.6.10   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 Sub asMain()
@@ -107,12 +106,11 @@ On Error Resume Next
 	'----------------------------------------------
 	'　セッション/システム値を取得、変数初期化
 	'----------------------------------------------
-    apstrProcId  = Request("hidProcId")         'PROCID保持用(前画面からの引継ぎ値)
 	aplngKigyoCd = CLng(Session("wk_ComCD"))	'ﾛｸﾞｵﾝ企業CD
 	apstrSysDate = cfSetDatetime()				'システム日付を取得
 	apblnFlgSummary = False
 	
-	apintFcKbn       = Right(Trim(CStr(apstrProcId)), 1)
+	apintFcKbn       = Right(Trim(CStr(SESSION("PROCID"))), 1)
 	
 	apstrSvrUserId   = Session("LogonId")			'ﾛｸﾞｲﾝﾕｰｻﾞｰID
 
@@ -156,7 +154,7 @@ On Error Resume Next
 	end if
 
 	apstrKiten       = Request("kitenbi")           '基点日
-	select case apstrProcId
+	select case Session("PROCID") 
 	case P_CON_PROGRAM_ID_SVR
 		apstrSelKigyoCd	 = "0"
 	case else
@@ -215,7 +213,7 @@ On Error Resume Next
 	'　DB接続
 	'----------------------------------------------
 	If Not(cfConnectDatabase) Then
-        Call asOutputLogTxt("asMain","crw.asp","","DB接続ｴﾗｰ", apstrProcId)
+        Call asOutputLogTxt("asMain","crw.asp","","DB接続ｴﾗｰ")
 		Call asErrorHTML(P_CON_ERR_DATABASE_ERROR)
 		Exit Sub
 	End If
@@ -397,7 +395,6 @@ End Sub
 '*  戻り値　　: True:成功、False:失敗
 '*  備考　　　:
 '*  更新履歴　: Rev.11.7.13 新規作成 by 田坂
-'*            : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
 '************************************************************************
 Function afGetDispKigyoInfo()
 	Dim xSql
@@ -435,7 +432,7 @@ On Error Resume Next
     'SQL実行
     Select Case cfMkArraySearchData(xSql, xintTempCnt, xarrTempTbl, False)
     Case SQL_NG
-        Call asOutputLogTxt("afGetDispKigyoInfo", "crw.asp", xSql, "", apstrProcId)
+        Call asOutputLogTxt("afGetDispKigyoInfo", "crw.asp", xSql, "")
         apintErrCd = P_CON_ERR_DATABASE_ERROR
         Exit Function
     Case SQL_DATA_NONE, SQL_DATA_DEL
@@ -519,7 +516,6 @@ End Function
 '*  戻り値　　: True:成功、False:失敗
 '*  備考　　　:
 '*  更新履歴　: Rev 12.1.26 新規作成 by 高木
-'*            : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
 '************************************************************************
 Function afGetCreditData()
 Dim xSql
@@ -579,7 +575,7 @@ On Error Resume Next
     'SQL実行
     Select Case cfMkArraySearchData(xSql, xintTempCnt, xarrTempTbl, False)
     Case SQL_NG
-        Call asOutputLogTxt("afGetCreditData", "crw.asp", xSql, "", apstrProcId)
+        Call asOutputLogTxt("afGetCreditData", "crw.asp", xSql, "")
         apintErrCd = P_CON_ERR_DATABASE_ERROR
         Exit Function
     Case SQL_DATA_NONE, SQL_DATA_DEL
@@ -1877,7 +1873,7 @@ Function afInsertWorkData()
 			'SQL実行
 			Select Case cfMkArraySearchData(xWkSql, xintTempCnt, xSubtractDat, False)
 			Case SQL_NG
-			    Call asOutputLogTxt("afGetCreditData", "crw.asp", xWkSql, "", apstrProcId)
+			    Call asOutputLogTxt("afGetCreditData", "crw.asp", xWkSql, "")
 			    apintErrCd = P_CON_ERR_DATABASE_ERROR
 			    Exit Function
 
@@ -2240,7 +2236,7 @@ Function afInsertWorkData()
 	
 	'SQL実行
 	If Not(cfExecSql(xSql)) Then
-        Call asOutputLogTxt("afInsertWorkData","crw.asp",xSql,"", apstrProcId)
+        Call asOutputLogTxt("afInsertWorkData","crw.asp",xSql,"")
 		apintErrCd = P_CON_ERR_DATABASE_ERROR
 		Exit Function
 	End If
@@ -2340,7 +2336,7 @@ on error resume next
 
 	objconn.execute xSql
 	If err <> 0 Then
-        Call asOutputLogTxt("afInsertWorkTotalData","crw.asp",xSql,"", apstrProcId)
+        Call asOutputLogTxt("afInsertWorkTotalData","crw.asp",xSql,"")
 		Exit Function
 	End If
 	
@@ -2355,7 +2351,6 @@ End Function
 '*  戻り値　　: True:成功、False:失敗
 '*  備考　　　:
 '*  更新履歴　: Rev.11.7.13 新規作成 by 田坂
-'*            : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
 '*            : Rev 21.6.10   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 Function afUpdateWorkDataDisplayName()
@@ -2376,7 +2371,7 @@ On Error Resume Next
 						, xstrJoinSql, xstrItemKigyoCD_L, xstrItemKigyoNM_L, xstrItemKigyoDisp_R _
 						, xstrItemTenpoNM, False) Then
 		'エラー
-        Call asOutputLogTxt("afUpdateWorkDataDisplayName","crw.asp","","帳票表示設定取得エラー", apstrProcId)
+        Call asOutputLogTxt("afUpdateWorkDataDisplayName","crw.asp","","帳票表示設定取得エラー")
 		apintErrCd = P_CON_ERR_DATABASE_ERROR
 		Exit Function
 	End If
@@ -2394,7 +2389,7 @@ On Error Resume Next
 	'SQL実行
 	objconn.execute xSql
 	If err <> 0 Then
-        Call asOutputLogTxt("afUpdateWorkDataDisplayName","crw.asp",xSql,"", apstrProcId)
+        Call asOutputLogTxt("afUpdateWorkDataDisplayName","crw.asp",xSql,"")
 		apintErrCd = P_CON_ERR_DATABASE_ERROR
 		Exit Function
 	End If
@@ -2428,7 +2423,7 @@ On Error Resume Next
 	'SQL実行
 	objconn.execute xSql
 	If err <> 0 Then
-        Call asOutputLogTxt("afUpdateWorkDataDisplayName","crw.asp",xSql,"", apstrProcId)
+        Call asOutputLogTxt("afUpdateWorkDataDisplayName","crw.asp",xSql,"")
 		apintErrCd = P_CON_ERR_DATABASE_ERROR
 		Exit Function
 	End If
@@ -2473,7 +2468,6 @@ End Function
 '*  戻り値　　: true : 成功  false : 失敗
 '*  備考　　　:
 '*  更新履歴　: Rev.11.7.13 新規作成 by 田坂
-'*            : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
 '*            : Rev 21.6.10   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 Function afOpenRpt()
@@ -2518,7 +2512,7 @@ On Error Resume Next
 		Case SQL_NG
 			'SQLエラー
 			apintError = P_CON_ERR_DATABASE_ERROR
-            Call asOutputLogTxt("afOpenRpt","crw.asp",xSql,"", apstrProcId)
+            Call asOutputLogTxt("afOpenRpt","crw.asp",xSql,"")
 			Exit Function
 		Case SQL_DATA_NONE
 			'データ無し
@@ -2638,7 +2632,7 @@ Dim xTenpoDataTbl()
 Dim xTenpoDataCnt
 Dim xAllDataCount
 
-	Select Case apstrProcId
+	Select Case SESSION("PROCID")
     Case P_CON_PROGRAM_ID_SEE,P_CON_PROGRAM_ID_SOR,P_CON_PROGRAM_ID_SVR
 		if not afGetAllDataCount(xAllDataCount) then
 			exit sub
@@ -2677,13 +2671,13 @@ Dim xAllDataCount
             <td>出力内容&nbsp;&nbsp;：&nbsp;&nbsp;<%=afGetShuturyokuNaiyou()%></td>
         </tr>
 <%
-		Select Case apstrProcId
+		Select Case SESSION("PROCID")
         Case P_CON_PROGRAM_ID_SEE,P_CON_PROGRAM_ID_SOR
 %>
         <tr id="trZeeZorKigyoumei">
             <td>
 <%
-			Select Case apstrProcId
+			Select Case SESSION("PROCID")
 			Case P_CON_PROGRAM_ID_SEE
 %>
 				企業名（R）
@@ -2753,7 +2747,7 @@ Dim xAllDataCount
 		</tr>
 	</table>
 <%
-		Select Case apstrProcId
+		Select Case SESSION("PROCID")
         Case P_CON_PROGRAM_ID_HONBU
 %>
 <!-- リンク表示 -->
@@ -3013,7 +3007,6 @@ End Function
 '*			: rTenpoDataCnt：検索結果レコード数 
 '*  備考　　:
 '*  更新履歴: Rev.11.7.13 新規作成 by 田坂
-'*          : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
 '*          : Rev 21.6.10   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 Function afGetTenpo(ByRef rTenpoDataTbl,ByRef rTenpoDataCnt)
@@ -3022,7 +3015,7 @@ Function afGetTenpo(ByRef rTenpoDataTbl,ByRef rTenpoDataCnt)
 	Dim xTblNm
 
 	'店舗名称の取得ﾃｰﾌﾞﾙを設定
-	Select Case apstrProcId
+	Select Case SESSION("PROCID")
     Case P_CON_PROGRAM_ID_HONBU
 		xTblNm = "MT_店舗選択表示"
 	Case P_CON_PROGRAM_ID_SEE
@@ -3059,7 +3052,7 @@ Function afGetTenpo(ByRef rTenpoDataTbl,ByRef rTenpoDataCnt)
 	xSql = xSql & "         AND W.店舗CD = M.表示店舗CD "
 	xSql = xSql & "         AND ﾛｸﾞｵﾝ企業CD = " & aplngKigyoCd
 	
-	Select Case apstrProcId
+	Select Case SESSION("PROCID")
 	Case P_CON_PROGRAM_ID_SVR
 		xSql = xSql & "         AND ﾛｸﾞｵﾝﾕｰｻﾞID = '" & apstrSvrUserId & "' "
 	end select
@@ -3082,7 +3075,7 @@ Function afGetTenpo(ByRef rTenpoDataTbl,ByRef rTenpoDataCnt)
 	xResult = cfMkArraySearchData(xSql,rTenpoDataCnt,rTenpoDataTbl,false)
 	Select Case xResult
 		Case SQL_NG
-			Call asOutputLogTxt("afGetTenpo","crw.asp",xSql,"", apstrProcId)
+			Call asOutputLogTxt("afGetTenpo","crw.asp",xSql,"")
 			asErrorHTML(P_CON_ERR_DATABASE_ERROR)
 			Exit Function
 		Case SQL_DATA_NONE
@@ -3100,7 +3093,6 @@ End Function
 '*  引数　　　: 無し
 '*  備考　　　:
 '*  更新履歴　: Rev.11.7.13 新規作成 by 田坂
-'*            : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
 '************************************************************************
 Sub asCreateHtml_Meisai()
 Dim xMeisaiDataTbl()
@@ -3116,7 +3108,7 @@ Dim xBackColorIdx
 Dim xTaishoubi
 Dim xAllDataCount	
 
-	Select Case apstrProcId
+	Select Case SESSION("PROCID")
     Case P_CON_PROGRAM_ID_SEE,P_CON_PROGRAM_ID_SOR
 		if Request("TenpoCD") = 9999999999999 then
 			xKigyoumei = afGetKigyouNM(request("selKigyoList"))
@@ -3320,7 +3312,6 @@ End Function
 '*  戻り値　: True:成功、False:失敗
 '*  備考　　:
 '*  更新履歴: Rev.11.7.13 新規作成 by 田坂
-'*          : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
 '*          : Rev 21.6.10   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 Function afGetMeisaiData(ByRef rMeisaiDataTbl,ByRef rMeisaiDataCnt)
@@ -3350,7 +3341,7 @@ Function afGetMeisaiData(ByRef rMeisaiDataTbl,ByRef rMeisaiDataCnt)
 	xResult = cfMkArraySearchData(xSql,rMeisaiDataCnt,rMeisaiDataTbl,false)
 	Select Case xResult
 		Case SQL_NG
-			Call asOutputLogTxt("afGetMeisaiData","crw.asp",xSql,"", apstrProcId)
+			Call asOutputLogTxt("afGetMeisaiData","crw.asp",xSql,"")
 			asErrorHTML(P_CON_ERR_DATABASE_ERROR)
 			Exit Function
 	End Select
@@ -3366,7 +3357,6 @@ End Function
 '*  戻り値		: 企業名称
 '*  備考		:
 '*  更新履歴	: Rev.11.7.13 新規作成 by 田坂
-'*              : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
 '************************************************************************
 Function afGetKigyouNM(ByVal vKigyouCD)
 	Dim xSql
@@ -3384,7 +3374,7 @@ Function afGetKigyouNM(ByVal vKigyouCD)
 	xResult = ""
 	Select Case cfGetSearchData(xSql,xResult,false)
 		Case SQL_NG
-			Call asOutputLogTxt("afGetKigyouNM","crw.asp",xSql,"", apstrProcId)
+			Call asOutputLogTxt("afGetKigyouNM","crw.asp",xSql,"")
 			Call asErrorHTML(P_CON_ERR_DATABASE_ERROR)
 			Exit Function
 	End Select
@@ -3417,7 +3407,6 @@ End Function
 '*  戻り値		: 企業名称
 '*  備考		:
 '*  更新履歴	: Rev.11.7.13 新規作成 by 田坂
-'*              : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
 '************************************************************************
 Function afGetHyoujijun()
 	Dim xSql
@@ -3436,7 +3425,7 @@ Function afGetHyoujijun()
 	xResult = ""
 	Select Case cfGetSearchData(xSql,xResult,true)
 		Case SQL_NG
-			Call asOutputLogTxt("afGetHyoujijun","crw.asp",xSql,"", apstrProcId)
+			Call asOutputLogTxt("afGetHyoujijun","crw.asp",xSql,"")
 			Call asErrorHTML(P_CON_ERR_DATABASE_ERROR)
 			Exit Function
 	End Select
@@ -3451,7 +3440,6 @@ End Function
 '*  引数　　: rMeisaiDataCnt：検索結果レコード数 
 '*  備考　　:
 '*  更新履歴: Rev.11.8.20 新規作成 by 田坂
-'*          : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
 '*          : Rev 21.6.10   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 Function afGetAllDataCount(ByRef rMeisaiDataCnt)
@@ -3477,7 +3465,7 @@ Function afGetAllDataCount(ByRef rMeisaiDataCnt)
 	xResult = cfMkArraySearchData(xSql,xMeisaiDataCnt,xMeisaiDataTbl,false)
 	Select Case xResult
 		Case SQL_NG
-			Call asOutputLogTxt("afGetAllDataCount","crw.asp",xSql,"", apstrProcId)
+			Call asOutputLogTxt("afGetAllDataCount","crw.asp",xSql,"")
 			apintErrCd = P_CON_ERR_DATABASE_ERROR
 			asErrorHTML()
 			Exit Function
@@ -3517,7 +3505,7 @@ Function  afDelWork_NewaribikiMeisai()
     xResult = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afDelWork_NewaribikiMeisai(crw.asp)", SESSION("PROCID"), False)
 	Select Case xResult
 		Case SQL_NG
-			Call asOutputLogTxt("afGetAllDataCount","crw.asp",xSql,"", apstrProcId)
+			Call asOutputLogTxt("afGetAllDataCount","crw.asp",xSql,"")
 			apintErrCd = P_CON_ERR_DATABASE_ERROR
 			asErrorHTML()
 			Exit Function

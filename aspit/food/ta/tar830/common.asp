@@ -6,7 +6,6 @@
 '*  機能概要　: 共通処理
 '*  備考　　　:
 '*  更新履歴　: Rev.11.7.13 新規作成 by 田坂
-'*            : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
 '************************************************************************
 '************************************************************************
 ' 定数定義
@@ -158,18 +157,16 @@ Call csIncludeCommonJavascriptHtmlHeader()
 End Sub
 
 '************************************************************************
-'*	関数名      : asOutputLogTxt 
-'*	機能概要    : エラーログ出力
+'*	関数名		: asOutputLogTxt 
+'*	機能概要	: エラーログ出力
 '*	引数		: vFunctionName	：ファンクション名
 '*              : vFileName		：ファイル名
 '*              : vSql			：SQL文
-'*              : vMessage      ：エラー内容
-'*              : vProcId        : PROCID
+'*              : vMessage		：エラー内容
 '*	備考		: 
 '*	更新履歴	: Rev.11.7.13 新規作成 by 田坂
-'*              : Rev.19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
 '************************************************************************
-Sub asOutputLogTxt(ByVal vFunctionName,ByVal vFileName,ByVal vSql,ByVal vMessage, ByVal vProcId)
+Sub asOutputLogTxt(ByVal vFunctionName,ByVal vFileName,ByVal vSql,ByVal vMessage)
 	Dim xMessage
 
 	xMessage = vFunctionName
@@ -183,6 +180,6 @@ Sub asOutputLogTxt(ByVal vFunctionName,ByVal vFileName,ByVal vSql,ByVal vMessage
 	End If
 
 	'エラーログ
-	Call csOutputLogTxt(Err.Number,xMessage,"Error",vProcId)
+	Call csOutputLogTxt(Err.Number,xMessage,"Error",SESSION("PROCID"))
 End Sub
 %>
