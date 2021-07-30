@@ -3550,6 +3550,7 @@ Function afUpdWK3(pNow, pKigyoCd, pTenpoCd, pArrData)
 '*  更新履歴　: 2011/06/16 Ver 001 版数を001とする  by T.Yamamura
 '*		　　　: Rev 12.1.31 NEC/日幸商事(No337)対応 by 高木
 '*            : Rev 15.05.29 No.15_060 取消項目追加及びレシート取消情報内訳機能 by 力久
+'*            : Rev 21.6.14   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '************************************************************************
 	Dim xSql
 	Dim xIdx
@@ -3559,7 +3560,6 @@ Function afUpdWK3(pNow, pKigyoCd, pTenpoCd, pArrData)
 
     Dim xResultCode
 
-'--- ▼ （Rev 12.1.31）
 	'--- 売上支払明細F
 	Dim xCreditShiharaiF
 	Dim xCreditShiharaiF2
@@ -3581,12 +3581,10 @@ Function afUpdWK3(pNow, pKigyoCd, pTenpoCd, pArrData)
 	Dim xTableNm
 	Dim xTableNm2
 	Dim xDateColumn
-'--- ▲ （Rev 12.1.31）
 
 
 	afUpdWK3 = False
 
-'--- ▼ （Rev 12.1.31）
 	Select Case agintJyoken
 	Case 1,2	'年度,月度
 		xDateColumn		= "売上年月"
@@ -3651,26 +3649,41 @@ Function afUpdWK3(pNow, pKigyoCd, pTenpoCd, pArrData)
 	else
 	'--- ｸﾚｼﾞｯﾄ売上ﾃﾞｰﾀなしの場合（既存の処理）
 		
-	'--- ▼ （Rev 12.1.31 修正）
 	'--- 条件「支払項目名 <> ''」を削除、M_売上区分2の取得を追加
 		' 処理対象の企業・店舗に対して売上区分の設定があるか調べる
 		xSql = "select 企業CD, 店舗CD, 売上区分CD, 支払項目名 from M_売上区分 "
 		xSql = xSql & " where 企業CD = " & pKigyoCd & " and 店舗CD = " & pTenpoCd
-		xSql = xSql & " and 売上区分 = 1"
 		xSql = xSql & " UNION"
 		xSql = xSql & " select 企業CD, 店舗CD, 売上区分CD, 支払項目名 from M_売上区分2 "
 		xSql = xSql & " where 企業CD = " & pKigyoCd & " and 店舗CD = " & pTenpoCd
-		xSql = xSql & " and 売上区分 = 1"
 		xSql = xSql & " order by 売上区分CD "
-	'--- ▲ （Rev 12.1.31 修正）
 
         xResultCode = cfSelectArrayData_CPT(xSql, Nothing, apUriKbnCnt, apUriKbn, "afUpdWK3(crw.asp)", SESSION("PROCID"), False)
         Select Case xResultCode
         Case SQL_SUCCESS
+			' 店舗単位での売上区分（クレジット）の設定があるか調べる
+			xSql = "select 企業CD, 店舗CD, 売上区分CD, 支払項目名 from M_売上区分 "
+			xSql = xSql & " where 企業CD = " & pKigyoCd & " and 店舗CD = " & pTenpoCd
+			xSql = xSql & " and 売上区分 = 1"
+			xSql = xSql & " UNION"
+			xSql = xSql & " select 企業CD, 店舗CD, 売上区分CD, 支払項目名 from M_売上区分2 "
+			xSql = xSql & " where 企業CD = " & pKigyoCd & " and 店舗CD = " & pTenpoCd
+			xSql = xSql & " and 売上区分 = 1"
+			xSql = xSql & " order by 売上区分CD "
+            xResultCode = cfSelectArrayData_CPT(xSql, Nothing, apUriKbnCnt, apUriKbn, "afUpdWK3(crw.asp)", SESSION("PROCID"), False)
+            Select Case xResultCode
+            Case SQL_SUCCESS
+            Case SQL_DATA_NONE
+				' クレジットの情報はないので処理終了
+				afUpdWK3 = True
+				Exit Function
+            Case Else
+                'SQL_NG
+				Exit Function
+            End Select
         Case SQL_DATA_NONE
-		    '--- ▼ （Rev 12.1.31 修正）
 		    '--- 条件「支払項目名 <> ''」を削除、M_売上区分2の取得を追加
-			' 企業単位での売上区分の設定があるか調べる
+			' 企業単位での売上区分（クレジット）の設定があるか調べる
 			xSql = "select 企業CD, 店舗CD, 売上区分CD, 支払項目名 from M_売上区分 "
 			xSql = xSql & " where 企業CD = " & pKigyoCd & " and 店舗CD = 0 "
 			xSql = xSql & " and 売上区分 = 1"
@@ -3679,7 +3692,6 @@ Function afUpdWK3(pNow, pKigyoCd, pTenpoCd, pArrData)
 			xSql = xSql & " where 企業CD = " & pKigyoCd & " and 店舗CD = 0 "
 			xSql = xSql & " and 売上区分 = 1"
 			xSql = xSql & " order by 売上区分CD "
-		    '--- ▲ （Rev 12.1.31 修正）
             xResultCode = cfSelectArrayData_CPT(xSql, Nothing, apUriKbnCnt, apUriKbn, "afUpdWK3(crw.asp)", SESSION("PROCID"), False)
             Select Case xResultCode
             Case SQL_SUCCESS
@@ -3696,7 +3708,6 @@ Function afUpdWK3(pNow, pKigyoCd, pTenpoCd, pArrData)
 			Exit Function
         End Select
 
-	'--- ▼ （Rev 12.1.31 修正）
 		' 使用するテーブル、対象日付を設定
 		Select Case agintJyoken
 		Case 1		' 年が選択されている場合
@@ -3721,11 +3732,9 @@ Function afUpdWK3(pNow, pKigyoCd, pTenpoCd, pArrData)
 				
 			xWhereDate = " AND " & xTableNm & ".売上日 BETWEEN '" & agstrDateF & "' AND '" & agstrDateT & "' "
 		End Select
-	'--- ▲ （Rev 12.1.31 修正）
 
 		For xIdx = 0 To apUriKbnCnt - 1
 
-		'--- ▼ （Rev 12.1.31 修正）
 			' 取得した売上区分(クレジット)分データを探して更新
 			xSql = ""
 			xSql = xSql & " SELECT"
@@ -3754,7 +3763,6 @@ Function afUpdWK3(pNow, pKigyoCd, pTenpoCd, pArrData)
 			xSql = xSql & " GROUP BY"
 			xSql = xSql & "		 " & xTableNm & ".企業CD"
 			xSql = xSql & "		," & xTableNm & ".店舗CD"
-		'--- ▲ （Rev 12.1.31 修正）
 
             xResultCode = cfSelectArrayData_CPT(xSql, Nothing, xCreditShiharaiCnt, xCreditShiharai, "afUpdWK3(crw.asp)", SESSION("PROCID"), False)
             Select Case xResultCode
@@ -3783,7 +3791,6 @@ Function afUpdWK3(pNow, pKigyoCd, pTenpoCd, pArrData)
 		Next
 		 
 	end if
-'--- ▲ （Rev 12.1.31）
 
 
 	'正常終了
