@@ -794,6 +794,17 @@ var jIdx = 0
 				agholiday[jIdx] = 12;
 				jIdx = jIdx + 1;
 			}
+			
+			//“Vc’a¶“ú
+			if (vYear >= 2020){
+				agholiday[jIdx] = 23;
+				jIdx = jIdx + 1;
+				
+				if (new Date(vYear,vMonth-1,23).getDay() == 0){
+					agholiday[jIdx] = 24;
+					jIdx = jIdx + 1;
+				}			
+			}
 			break;
 
 		case 3:
@@ -873,12 +884,28 @@ var jIdx = 0
 			break;
 		
 		case 8:
+			//ŽR‚Ì“ú
+			if (vYear == 2020){
+				//2020”N‚Ì‚Ý10“úŒÅ’è‚Å‹x‚Ý
+				agholiday[jIdx] = 10;
+				jIdx = jIdx + 1;
+			}
 			if (vYear == 2021){
 				//2021”N‚Ì‚Ý8A9“úŒÅ’è‚Å‹x‚Ý
 				agholiday[jIdx] = 8;
 				jIdx = jIdx + 1;
 				agholiday[jIdx] = 9;
 				jIdx = jIdx + 1;
+			}
+			if (vYear >= 2022){
+				agholiday[jIdx] = 11;
+				jIdx = jIdx + 1;
+				
+				if (new Date(vYear,vMonth-1,11).getDay() == 0){
+					agholiday[jIdx] = 12;
+					jIdx = jIdx + 1;
+				}
+				break;
 			}
 			break;
 
@@ -923,9 +950,11 @@ var jIdx = 0
 		case 10:
 			//‘Ìˆç‚Ì“ú
 			if (vYear >= 2000){
-				//‘æ“ñŒŽ—j
-				agholiday[jIdx] = csjWeekDay(vYear,vMonth,2,1);
-				jIdx = jIdx + 1;
+				if (vYear != 2021){
+					//‘æ“ñŒŽ—j
+					agholiday[jIdx] = csjWeekDay(vYear,vMonth,2,1);
+					jIdx = jIdx + 1;
+				}
 			}else{
 				if (vYear >= 1966 && vYear <= 1999){
 					agholiday[jIdx] = 10;
@@ -959,13 +988,15 @@ var jIdx = 0
 			break;
 
 		case 12:
-			//“Vc’a¶“ú
-			agholiday[jIdx] = 23;
-			jIdx = jIdx + 1;
-			
-			if (new Date(vYear,vMonth-1,23).getDay() == 0){
-				agholiday[jIdx] = 24;
+			if (vYear <= 2018){
+				//“Vc’a¶“ú
+				agholiday[jIdx] = 23;
 				jIdx = jIdx + 1;
+				
+				if (new Date(vYear,vMonth-1,23).getDay() == 0){
+					agholiday[jIdx] = 24;
+					jIdx = jIdx + 1;
+				}
 			}
 			break;
 	}

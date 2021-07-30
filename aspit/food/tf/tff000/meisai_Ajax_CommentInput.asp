@@ -16,6 +16,7 @@
 '*  更新履歴	: Rev 12.10.16 新規作成  by 井上
 '*				: Rev 15.8.28 コメント入力改修 by 末永
 '*				: Rev 16.10.6 No.16_050 売上カレンダーコメント入力数の拡大対応 by 力久
+'*				: Rev 21.7.30 【保守対応】 No.239 食材マスタで更新エラーとなる不具合(help-6614) by 松尾
 '************************************************************************
 %>
 <!-- Rev 16.10.6 meisai_Ajax_CommentInput.asp -->
@@ -232,7 +233,7 @@
 				<%If apblnTenpoFlag = True Then%>
 				<textarea id="idTenpoCommentTextarea" class="CommentLineBreak" onkeyup="asWordsCount(this.value)"  style="height:150px;"><%= apstrTenpoComment%></textarea>
 				<%Else%>
-				<%= apstrTenpoComment%>
+                <%= Replace(apstrTenpoComment, vbCrLf, "<br>")%>
 				<%End If%>
 			</td>
 		</tr>
@@ -279,7 +280,7 @@
 				<%If apblnHonbuFlag = True Then%>
 				<textarea id="idHonbuCommentTextarea" class="CommentLineBreak" onkeyup="asWordsCount(this.value)"  style="height:150px;"><%= apstrHonbuComment%></textarea>
 				<%Else%>
-				<%= apstrHonbuComment%>
+                <%= Replace(apstrHonbuComment, vbCrLf, "<br>")%>
 				<%End If%>
 			</td>
 		</tr>

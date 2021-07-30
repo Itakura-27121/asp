@@ -19,6 +19,7 @@ Function afGetMessage(ByVal vErrorCode)
 '*  備考        :
 '*  更新履歴    : Rev 16.4.22 新規作成 by 力久
 '*              : Rev 17.11.21 No.17_022 食材ステータスの確認機能（s-698） by 力久
+'*				: Rev 21.7.30 【保守対応】 No.239 食材マスタで更新エラーとなる不具合(help-6614) by 松尾
 '************************************************************************
     Dim xMessage
     
@@ -862,7 +863,7 @@ Sub asCreateHtml_IraiTorikeshiLayer()
                     <span id="spanIraiTorikeshiShiiresakiCommentLabel"style="text-align:left;vertical-align:bottom;font-weight:bold;">
                         
                     </span>
-                    <div class="cell_field" style="height:100px;width:98%;">
+                    <div class="cell_field" style="height:auto;min-height:100px;width:98%;">
                         <div id="divIraiTorikeshiShiiresakiComment" class="left" style="width:100%;padding-top:5px;">
                             <textarea id="strIraiTorikeshiShiiresakiComment" class="txtCode" style="width:100%;"></textarea>
                             <input type="hidden" id="strIraiTorikeshiCommentTemp" />
@@ -876,7 +877,7 @@ Sub asCreateHtml_IraiTorikeshiLayer()
                         ○企業からのコメント
                     </span>
 
-                    <div id="idIraiTorikeshiKigyoComment" class="cell_field" style="height:100px;width:98%;">
+                    <div id="idIraiTorikeshiKigyoComment" class="cell_field" style="height:auto;min-height:100px;width:98%;">
                         <div id="divIraiTorikeshiKigyoComment" class="left" style="width:100%;padding-top:5px;">
                             <textarea id="strIraiTorikeshiKigyoComment" class="txtCode" style="width:100%;"></textarea>
                             <input type="hidden" id="Hidden1" />

@@ -17,6 +17,7 @@
 '*              : Rev 15.8.20 No15-035 店舗ごとに部署作成・時間表記対応 by 力久
 '*              : Rev 15.9.17 №15_035 店舗ごとに部署作成・時間表記対応 追加修正分 by 藤本
 '*              : Rev 15.10.5  include_ajax.aspに修正 by 吉村
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 %>
 
@@ -147,6 +148,8 @@ Dim objBASP
 
 		Case P_CON_SHINSEI_TOUROKU, P_CON_SHINSEI_KOUSHIN, P_CON_SHINSEI_SAKUJO
 		'登録処理・更新処理・削除処理
+            '表示用社員CDから社員CDを取得
+            If Not afGetNaibuShainCD(aplngLogonKigyoCd, apstrSelShinseiShainCd) Then Exit Sub
 			'データ更新処理全般
 			If Not afDataMain_ShiftShinsei() Then Exit Sub
 
@@ -223,7 +226,7 @@ Function afDataMain_ShiftShinsei()
 
 
 	'応援元店舗・部署を取得
-	If Not afGetShozokuTenpoCdBushoCd(aplngLogonKigyoCd, apstrSelShinseiShainCd, apstrSelShinseiDate, apstrShinseiMotoTenpo, apstrShinseiMotoBusho) Then Exit Function
+	If Not afGetShozokuTenpoCdBushoCd(aplngLogonKigyoCd, apstrNaibuShainCD, apstrSelShinseiDate, apstrShinseiMotoTenpo, apstrShinseiMotoBusho) Then Exit Function
 
 	If apstrSelShinseiTenpoCd = "0" Then
 		'所属店舗CDをセット
@@ -405,6 +408,7 @@ Function afTourokuCheck_StartTime()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCnt
@@ -416,7 +420,7 @@ Dim xIdx
 
 
 	'応援元店舗・部署を取得
-	If Not afGetShozokuTenpoCdBushoCd(aplngLogonKigyoCd, apstrSelShinseiShainCd, apstrSelShinseiDate, apstrShinseiMotoTenpo, apstrShinseiMotoBusho) Then Exit Function
+	If Not afGetShozokuTenpoCdBushoCd(aplngLogonKigyoCd, apstrNaibuShainCD, apstrSelShinseiDate, apstrShinseiMotoTenpo, apstrShinseiMotoBusho) Then Exit Function
 
 	If apstrSelShinseiTenpoCd = "0" Then
 		'所属店舗CDをセット
@@ -469,6 +473,7 @@ Function afTourokuCheck_Jufuku()
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
 '*  　　　　    : Rev 15.8.20 No15-035 店舗ごとに部署作成・時間表記対応 by 力久
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCount
@@ -494,7 +499,7 @@ Dim xDataTaikin
 		xSql = xSql & "     ON E_ｼﾌﾄ申請F.企業CD = M_社員.企業CD "
 		xSql = xSql & "    AND E_ｼﾌﾄ申請F.社員CD = M_社員.社員CD "
 		xSql = xSql & "  WHERE E_ｼﾌﾄ申請F.企業CD = " & aplngLogonKigyoCd
-		xSql = xSql & "    AND E_ｼﾌﾄ申請F.社員CD = " & apstrSelShinseiShainCd
+		xSql = xSql & "    AND E_ｼﾌﾄ申請F.社員CD = " & apstrNaibuShainCD
 		xSql = xSql & "    AND E_ｼﾌﾄ申請F.年月日 = '" & apstrSelShinseiDate & "' "
 		If CStr(Trim(Request("hidPhase"))) = P_CON_SHINSEI_UPDATE Then
 			'更新処理の場合は、更新前のデータ以外を取得する
@@ -530,7 +535,7 @@ Dim xDataTaikin
 				apstrShinseiRegisterdData = apstrShinseiRegisterdData & WeekDayName(WeekDay(apstrSelShinseiDate),True)
 				apstrShinseiRegisterdData = apstrShinseiRegisterdData & ")"
 				apstrShinseiRegisterdData = apstrShinseiRegisterdData & " ("
-				apstrShinseiRegisterdData = apstrShinseiRegisterdData & apstrSelShinseiShainCd
+				apstrShinseiRegisterdData = apstrShinseiRegisterdData & apstrNaibuShainCD
 				apstrShinseiRegisterdData = apstrShinseiRegisterdData & ")"
 				apstrShinseiRegisterdData = apstrShinseiRegisterdData & xData(2, 0)
 
@@ -593,6 +598,7 @@ Function afTourokuCheck_KinmuKubun()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCount
@@ -615,7 +621,7 @@ Dim xIdx
 	xSql = xSql & "    AND VM_勤怠基本勤務区分設定.店舗CD = CASE WHEN M_社員.新店舗開始日 <= E_ｼﾌﾄ申請F.年月日 THEN M_社員.新店舗CD ELSE M_社員.店舗CD END "
 	xSql = xSql & "    AND VM_勤怠基本勤務区分設定.区分 = E_ｼﾌﾄ申請F.勤務区分 "
 	xSql = xSql & "  WHERE E_ｼﾌﾄ申請F.企業CD = " & aplngLogonKigyoCd
-	xSql = xSql & "    AND E_ｼﾌﾄ申請F.社員CD = " & apstrSelShinseiShainCd
+	xSql = xSql & "    AND E_ｼﾌﾄ申請F.社員CD = " & apstrNaibuShainCD
 	xSql = xSql & "    AND E_ｼﾌﾄ申請F.年月日 = '" & apstrSelShinseiDate & "' "
 	If CStr(Trim(Request("hidPhase"))) = P_CON_SHINSEI_UPDATE Then
 		'更新処理の場合は、更新前のデータ以外を取得する
@@ -749,6 +755,7 @@ Function afInsert_ShiftShinsei()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 『休暇』の場合は、上書き登録があるため、DELETE AND INSERT で処理する
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*              　: Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCount
@@ -762,7 +769,7 @@ On Error Resume Next
 	xSql = ""
 	xSql = xSql & " DELETE FROM E_ｼﾌﾄ申請F "
 	xSql = xSql & "  WHERE 企業CD = " & aplngLogonKigyoCd
-	xSql = xSql & "    AND 社員CD = " & apstrSelShinseiShainCd
+	xSql = xSql & "    AND 社員CD = " & apstrNaibuShainCD
 	xSql = xSql & "    AND 年月日 = '" & apstrSelShinseiDate & "' "
 	If apstrSelShinseiShukkinOKFlg <> "1" Then
 	'勤務区分がオマカセ以外
@@ -796,7 +803,8 @@ On Error Resume Next
 	xSql = xSql & "      , 更新日付 "
 	xSql = xSql & "      ) VALUES ( "
 	xSql = xSql & "        " & aplngLogonKigyoCd
-	xSql = xSql & "      , " & apstrSelShinseiShainCd
+
+	xSql = xSql & "      , " & apstrNaibuShainCD
 	xSql = xSql & "      , '" & apstrSelShinseiDate & "' "
 	xSql = xSql & "      , "  & apstrSelShinseiTenpoCd
 	xSql = xSql & "      , "  & apstrSelShinseiBushoCd
@@ -834,6 +842,7 @@ Function afUpdate_ShiftShinsei()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCount
@@ -858,7 +867,7 @@ On Error Resume Next
 	xSql = xSql & "      , ﾕｰｻﾞID = '" & apstrLogonUserId & "' "
 	xSql = xSql & "      , 更新日付 = '" & cfSetDatetime() & "' "
 	xSql = xSql & "  WHERE 企業CD = " & aplngLogonKigyoCd
-	xSql = xSql & "    AND 社員CD = " & apstrShinseiShainCd
+	xSql = xSql & "    AND 社員CD = " & apstrNaibuShainCD
 	xSql = xSql & "    AND 年月日 = '" & apstrShinseiDate & "' "
 	If apstrShinseiShukkinOKFlg <> "1" Then
 		xSql = xSql & " AND 出勤時間 = '" & apstrShinseiShukkin & "' "
@@ -890,6 +899,7 @@ Function afUpdateComment_ShiftShinsei()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCount
@@ -905,7 +915,7 @@ On Error Resume Next
 	xSql = xSql & "    SET 理由 = '" & apstrSelShinseiComment & "' "
 	xSql = xSql & "      , 勤務区分 = " & apstrSelShinseiKinmu
 	xSql = xSql & "  WHERE 企業CD = " & aplngLogonKigyoCd
-	xSql = xSql & "    AND 社員CD = " & apstrSelShinseiShainCd
+	xSql = xSql & "    AND 社員CD = " & apstrNaibuShainCD
 	xSql = xSql & "    AND 年月日 = '" & apstrSelShinseiDate & "' "
 	'**** 実行 ****
 	objConn.EXECUTE xSql,xCount
@@ -930,6 +940,7 @@ Function afDelete_ShiftShinsei()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCount
@@ -942,7 +953,7 @@ On Error Resume Next
 	xSql = ""
 	xSql = xSql & " DELETE FROM E_ｼﾌﾄ申請F "
 	xSql = xSql & "  WHERE 企業CD = " & aplngLogonKigyoCd
-	xSql = xSql & "    AND 社員CD = " & apstrShinseiShainCd
+	xSql = xSql & "    AND 社員CD = " & apstrNaibuShainCD
 	xSql = xSql & "    AND 年月日 = '" & apstrShinseiDate & "' "
 	If apstrShinseiShukkinOKFlg <> "1" Then
 		xSql = xSql & " AND 出勤時間 = '" & apstrShinseiShukkin & "' "
