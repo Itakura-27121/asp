@@ -17,7 +17,6 @@
 	Dim apstrLogonUserId	'ログオンユーザID
 	Dim apstrSysDate		'ｼｽﾃﾑ日付
 	Dim apintError			'ｴﾗｰ処理ｺｰﾄﾞ
-    dim apstrSession
 	'店舗データ
 	Dim apstrTenpoDataTbl()	'店舗保存配列
 	Dim apstrTenpoDataCnt	'店舗保存配列・件数
@@ -291,7 +290,6 @@ End Sub
 '*  戻り値　　: True : 成功  False : 失敗
 '*  備考　　　:
 '*  更新履歴　: Rev 11.7.13 新規作成 by 田坂
-'*            : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
 '************************************************************************
 Function afGetHiduke()
 	Dim xSql
@@ -324,7 +322,7 @@ Function afGetHiduke()
 	Select Case cfMkArraySearchData(xSql, xintTempCnt, xarrTempTbl, True)
 		Case SQL_NG
 			'ｴﾗｰ
-			Call asOutputLogTxt("afGetHiduke","kensaku.asp",xSql,"",SESSION("PROCID"))
+			Call asOutputLogTxt("afGetHiduke","kensaku.asp",xSql,"")
 			apintError = SQL_NG
 			Exit Function
 		Case SQL_DATA_NONE
@@ -384,7 +382,6 @@ Sub asSetSearchItem()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴　  : Rev 11.7.26 新規作成  by 田坂
-'*              : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
 '************************************************************************
 Dim xArr
 Dim xBackFlg
@@ -466,9 +463,7 @@ Dim xBackURL
 
 <%
 	End If
-	%>
-	<input type="hidden" id="idKeepProcId" value="<%=SESSION("PROCID")%>">
-    <%
+	
 	'戻り遷移先URL設定
 	Call csSetBackURL("",xBackFlg,xBackURL,apstrBackURL,apstrSeniMotoURL)
 	

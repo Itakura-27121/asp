@@ -5,7 +5,6 @@
 '*  機能概要　: コマンド画面用JavaScript
 '*  備考　　　:
 '*  更新履歴　: Rev.11.7.13 新規作成 by 田坂
-'*          　: Rev.19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
 '************************************************************************
 %>
 <script type="text/javascript">
@@ -105,7 +104,6 @@ function asjload(jTarget,jPhase){
 	,hidPage			: csGetCookie('hidPage')
 	,hidDate			: csGetCookie('hidDate')
 	,hidTime			: csGetCookie('hidTime')
-    ,hidProcId          : $("#idKeepProcId").val()
 	}
 	, function(text, status) {
 	    if (asjExecute_CallBack(text, status)){
