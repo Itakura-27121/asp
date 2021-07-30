@@ -877,7 +877,7 @@ Sub asCreateHtml_IraiTorikeshiLayer()
                         ›Šé‹Æ‚©‚ç‚ÌƒRƒƒ“ƒg
                     </span>
 
-                    <div id="idIraiTorikeshiKigyoComment" class="cell_field" style="height:auto;min-height:100pxwidth:98%;">
+                    <div id="idIraiTorikeshiKigyoComment" class="cell_field" style="height:auto;min-height:100px;width:98%;">
                         <div id="divIraiTorikeshiKigyoComment" class="left" style="width:100%;padding-top:5px;">
                             <textarea id="strIraiTorikeshiKigyoComment" class="txtCode" style="width:100%;"></textarea>
                             <input type="hidden" id="Hidden1" />
