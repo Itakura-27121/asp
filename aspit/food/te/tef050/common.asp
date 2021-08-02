@@ -871,7 +871,7 @@ Function afGetNaibuShainCD(ByVal vKigyoCd, ByVal vHyojiShainCd)
     xSql = xSql & "  SELECT    社員CD AS 内部用社員CD "
     xSql = xSql & "    FROM    M_社員 WITH(NOLOCK) "
     xSql = xSql & "   WHERE    企業CD =   " & vKigyoCd 
-    xSql = xSql & "     AND    表示用社員CD =  " & vHyojiShainCd
+    xSql = xSql & "     AND    表示用社員CD = " & vHyojiShainCd
 
     Select Case cfGetSearchData(xSql, apstrNaibuShainCD, False)
 		Case SQL_NG
