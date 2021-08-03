@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Revision 15.6.22 -->
+<!-- Revision 21.7.28 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -14,6 +14,7 @@
 <!--#INCLUDE FILE="kensaku_js.asp"-->
 <!--#INCLUDE FILE="title_js.asp"-->
 <!--#INCLUDE FILE="../../../portal/login_deviceTypeSetter.asp"-->
+
 <%
 '************************************************************************
 '*  ファイル名　　: default.asp
@@ -23,6 +24,7 @@
 '*  　　　　　　　: Rev 12.12.13 曜日が不正(スマホのみ)のバグ修正 by 神田
 '*  　　　　　　  : Rev 14.11.18 HTTP500エラー対応(include見直し) by 江崎
 '*  　　　　　　  : Rev 15.6.22  デバイス判定対応 by 樋野
+'*                : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 
 	'データ取得など
@@ -41,7 +43,11 @@ Sub asMain()
 	aplngShainCd  = CStr(Trim(Request("ShainCode")))
 	apstrDateFrom = CStr(Trim(Request("DateFrom")))
 	apstrDateTo   = CStr(Trim(Request("DateTo")))
-
+    'TODO　仮
+    aplngKigyoCd  = 1005
+    aplngShainCd  = 22
+    apstrDateFrom = "2021/07/01"
+    apstrDateTo   = "2021/07/30"
 
 	'DB接続
 	If Not cfConnectDatabase() Then

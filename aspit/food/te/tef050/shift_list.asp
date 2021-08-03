@@ -7,6 +7,7 @@
 %>
 <!--#INCLUDE FILE="../tef050/include_ajax.asp"-->
 <!--#INCLUDE FILE="shift_common.asp"-->
+<!--#INCLUDE FILE="../common/vbs_vbscript.asp"-->
 <%
 '************************************************************************
 '*  ファイル名  : shift_list.asp
@@ -63,7 +64,7 @@ Dim xTenpoCode
 	apblnFlag = 0
 
     '(検索条件の)表示用社員CDから社員CDを取得
-    If Not afGetNaibuShainCD(xKigyoCode, xShainCode) Then Exit Sub
+    If Not cfGetNaibuShainCD(xKigyoCode, xShainCode, apstrNaibuShainCD) Then Exit Sub
 	'データ取得
 	Select Case CStr(Trim(Request("phase")))
 		Case "kintai"

@@ -8,6 +8,7 @@
 <!--#INCLUDE FILE="../tef050/include_ajax.asp"-->
 <!--#INCLUDE FILE="shift_common.asp"-->
 <!--#INCLUDE FILE="shift_shinsei_js.asp"-->
+<!--#INCLUDE FILE="../common/vbs_vbscript.asp"-->
 <%
 '************************************************************************
 '*  ファイル名  : shift_shinsei.asp
@@ -149,7 +150,7 @@ Dim objBASP
 		Case P_CON_SHINSEI_TOUROKU, P_CON_SHINSEI_KOUSHIN, P_CON_SHINSEI_SAKUJO
 		'登録処理・更新処理・削除処理
             '表示用社員CDから社員CDを取得
-            If Not afGetNaibuShainCD(aplngLogonKigyoCd, apstrSelShinseiShainCd) Then Exit Sub
+            If Not cfGetNaibuShainCD(aplngLogonKigyoCd, apstrSelShinseiShainCd, apstrNaibuShainCD) Then Exit Sub
 			'データ更新処理全般
 			If Not afDataMain_ShiftShinsei() Then Exit Sub
 
@@ -220,6 +221,7 @@ Function afDataMain_ShiftShinsei()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 
 	afDataMain_ShiftShinsei = False

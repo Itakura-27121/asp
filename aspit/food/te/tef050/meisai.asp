@@ -7,6 +7,7 @@
 %>
 <!--#INCLUDE FILE="../tef050/include_ajax.asp"-->
 <!--#INCLUDE FILE="meisai_js.asp"-->
+<!--#INCLUDE FILE="../common/vbs_vbscript.asp"-->
 <%
 '************************************************************************
 '*  ファイル名  : meisai.asp
@@ -151,7 +152,7 @@ Sub asMain()
 	'◆◆データ取得・実行◆◆  
     '(検索条件の)表示用社員CDから社員CDを取得
     If CStr(apstrShainCode) <> "" Then
-        If Not afGetNaibuShainCD(aplngLogonKigyoCd, apstrShainCode) Then Exit Sub
+        If Not cfGetNaibuShainCD(aplngLogonKigyoCd, apstrShainCode, apstrNaibuShainCD) Then Exit Sub
     End If
 	Select Case apstrPhase
 		Case P_CON_PHASE_SEARCH, P_CON_PHASE_TO_MEISAI

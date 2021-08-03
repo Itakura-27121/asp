@@ -144,4 +144,6 @@ Dim aplngCommentCnt
 Const P_CON_COMMENT_FROM = 0
 Const P_CON_COMMENT_TO   = 1
 Const P_CON_COMMENT_TEXT = 2
+'œM_ŽÐˆõ.•\Ž¦—pŽÐˆõCD‚©‚çM_ŽÐˆõ.ŽÐˆõCD‚É•ÏŠ·‚µ‚½’l
+Dim apstrNaibuShainCD
 %>

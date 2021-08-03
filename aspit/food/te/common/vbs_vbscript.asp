@@ -8,6 +8,7 @@
 '*  更新履歴　　: Rev 12.9.14 E_勤怠F.残業時間を追加 by 神田
 '*			　　: Rev 12.10.11 E_月給人件費Fの作成条件を変更 by 高木
 '*				: Rev 13.3.13 人件費対応（E_人員配置Fへの項目名追加対応） by 吉村
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 %>
 <!-- Rev 13.3.13 -->
@@ -1035,6 +1036,46 @@ On Error Resume Next
 
 
 	cfKoushinGekkyuFileFromWork = True
+
+End Function
+
+Function cfGetNaibuShainCD(ByVal vKigyoCd, ByVal vHyojiShainCd, ByRef vNaibuShainCd)
+'************************************************************************
+'*  関数名　　　: Function cfGetNaibuSyainCD()
+'*  機能概要　　: 表示用社員CDを内部用社員CDに変換し、変数で返す
+'*  引数　　　　: 無し
+'*  戻り値　　　: True:成功 / False:失敗
+'*  備考　　　　: 
+'*  更新履歴　　: Rev 21.7.16  新規作成　 by 川上
+'************************************************************************
+
+    Dim xSql
+
+
+    cfGetNaibuShainCD = false
+
+
+    xSql = ""
+    xSql = xSql & "  SELECT    社員CD AS 内部用社員CD "
+    xSql = xSql & "    FROM    M_社員 WITH(NOLOCK) "
+    xSql = xSql & "   WHERE    企業CD =   " & vKigyoCd 
+    xSql = xSql & "     AND    表示用社員CD = " & vHyojiShainCd
+
+    Select Case cfGetSearchData(xSql, vNaibuShainCd, False)
+		Case SQL_NG
+		'ｴﾗｰ
+			Call csOutputLogTxt(Err.Number, "cfGetNaibuShainCD(vbs_vbscript.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
+			apintErrCd = P_CON_ERR_DB_ERROR
+			Exit Function
+		Case SQL_DATA_NONE
+		'検索ﾃﾞｰﾀ無し
+			apintErrCd = P_CON_ERR_DATA_NONE
+			Exit Function
+		Case SQL_SUCCESS
+	End Select
+
+
+    cfGetNaibuShainCD = true
 
 End Function
 %>

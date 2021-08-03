@@ -7,6 +7,7 @@
 %>
 <!--#INCLUDE FILE="const.asp"-->
 <!--#INCLUDE FILE="error.asp"-->
+<!--#INCLUDE FILE="../common/vbs_vbscript.asp"-->
 
 <!--#INCLUDE FILE="meisai_js.asp"-->
 <%
@@ -16,6 +17,7 @@
 '*  備考　　　　　: 
 '*  更新履歴　　　: Rev 12.9.5   新規作成 by 神田
 '*  更新履歴　　　: Rev 12.12.13 曜日が不正(スマホのみ)のバグ修正 by 神田
+'*                : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 %>
 
@@ -69,6 +71,9 @@ Sub asMain()
 
 
 	'◆データ更新・取得
+    '(検索条件の)表示用社員CDから社員CDを取得
+    If Not cfGetNaibuShainCD(aplngKigyoCd, aplngShainCd, apstrNaibuShainCD) Then Exit Sub
+   
 	Select Case apstrPhase
 		Case P_CON_PHASE_SEARCH
 		'検索実行
