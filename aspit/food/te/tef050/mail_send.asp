@@ -679,7 +679,7 @@ On Error Resume Next
 			xSql = xSql & "       ,  '" & cfSetDatetime() & "' "
 			xSql = xSql & "  FROM M_社員 "
             xSql = xSql & " WHERE 企業CD = '" & aplngLogonKigyoCd & "' "
-            xSql = xSql & "   AND 表示用社員CD IN ( " & apstrMailShainCSV_ALL & ")"
+            xSql = xSql & "   AND 表示用社員CD IN ( " & apstrMailShainCSV_Select & ")"
 			'**** 実行 ****
 			objConn.EXECUTE xSql
 			If err <> 0 Then
