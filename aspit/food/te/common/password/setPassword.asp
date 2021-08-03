@@ -8,6 +8,7 @@
 '*  備考　　　　: セッションチェックは行わない！←メール送信後に設定するため
 '*  　　　　　　: ※common_t/include.aspをインクルードしておくこと！
 '*  更新履歴　　: Rev 12.9.18 新規作成 by 神田
+'*              : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 %>
 
@@ -45,6 +46,7 @@ Function cfSetPassWord_CheckMaster(ByVal vKigyoCode, ByVal vShainCode, ByVal vDa
 '*  戻り値　　: True:パスワード要求有り / False:要求無し
 '*  備考　　　: 
 '*  更新履歴　: Rev 12.9.18 新規作成 by 神田
+'*            : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCount
@@ -60,7 +62,7 @@ Dim xData()
 	xSql = xSql & "     ON VM_店舗別勤怠設定.企業CD = M_社員.企業CD "
 	xSql = xSql & "    AND VM_店舗別勤怠設定.店舗CD = CASE WHEN M_社員.新店舗開始日 <= '" & vDate & "' THEN M_社員.新店舗CD ELSE M_社員.店舗CD END "
 	xSql = xSql & "  WHERE M_社員.企業CD = " & vKigyoCode
-	xSql = xSql & "    AND M_社員.社員CD = " & vShainCode
+	xSql = xSql & "    AND M_社員.表示用社員CD = " & vShainCode
 	xSql = xSql & "    AND VM_店舗別勤怠設定.ﾒｰﾙﾊﾟｽﾜｰﾄﾞ = 1 "
 	'検索データの取得
 	Select Case cfMkArraySearchData(xSql, xCount, xData, vDBConnect)
@@ -72,7 +74,6 @@ Dim xData()
 		'データ無し時
 			Exit Function
 	End Select
-
 
 	cfSetPassWord_CheckMaster = True
 
@@ -129,6 +130,8 @@ Sub csSetPassWord_Main(ByVal vKigyoCode, ByVal vShainCode, ByVal vProgramId)
 '*  更新履歴　: Rev 12.9.18 新規作成 by 神田
 '************************************************************************
 
+Dim apstrNaibuShainCD	'M_社員.表示用社員CDからM_社員.社員CDに変換した値
+
 	'エラーCD初期化
 	apstrSetPassWord_ErrorCd = 0
 	'パスワードチェックフラグ初期化
@@ -167,6 +170,9 @@ Sub csSetPassWord_Main(ByVal vKigyoCode, ByVal vShainCode, ByVal vProgramId)
 		'DB接続エラー
 		apstrSetPassWord_ErrorCd = P_CON_PASSWORD_ERR_DB_ERROR
 	Else
+        '(検索条件の)表示用社員CDから社員CDを取得　apstrSetPassWord_ShainCdに入れる
+        If Not cfGetNaibuShainCD(apstrSetPassWord_KigyoCd, apstrSetPassWord_ShainCd, apstrSetPassWord_ShainCd) Then Exit Sub
+        
 		'データ取得
 		Call csSetPassWord_DataMain()
 
@@ -187,7 +193,7 @@ Sub csSetPassWord_DataMain()
 '*  関数名　　: Sub csSetPassWord_DataMain()
 '*  機能概要　: パスワード登録画面データ取得メイン処理
 '*  引数　　　: 無し
-'*  備考　　　: 
+'*  備考　　　: tef060とtef200で使用
 '*  更新履歴　: Rev 12.9.18 新規作成 by 神田
 '************************************************************************
 Dim xPassWord
@@ -239,7 +245,7 @@ Dim xUserId
 				xPassWord2 = ""
 			End If
 		End If
-
+        
 		If Not cfUpdateJugyouinPassWord(apstrSetPassWord_KigyoCd, apstrSetPassWord_ShainCd, xPassWord, xUserId) Then
 			'DBｴﾗｰ
 			apstrSetPassWord_ErrorCd = P_CON_PASSWORD_ERR_DB_ERROR

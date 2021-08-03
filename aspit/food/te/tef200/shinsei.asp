@@ -7,6 +7,7 @@
 %>
 <!--#INCLUDE FILE="const.asp"-->
 <!--#INCLUDE FILE="error.asp"-->
+<!--#INCLUDE FILE="../common/vbs_vbscript.asp"-->
 
 <!--#INCLUDE FILE="shinsei_js.asp"-->
 <%
@@ -15,6 +16,7 @@
 '*  機能概要　　　: シフト変更申請設定画面を表示
 '*  備考　　　　　: 
 '*  更新履歴　　　: Rev 12.9.5 新規作成 by 神田
+'*                : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 %>
 
@@ -62,6 +64,8 @@ Dim objBASP
 	apstrInputComment = CStr(Trim(objBASP.Base64( Request("TxtComment") , 5)))
 	Set objBASP = Nothing
 
+    '(検索条件の)表示用社員CDから社員CDを取得
+    If Not cfGetNaibuShainCD(aplngKigyoCd, aplngShainCd, apstrNaibuShainCD) Then Exit Sub
 
 	'マスタデータを取得
 	If Not afGetShiftMaster() Then Exit Sub

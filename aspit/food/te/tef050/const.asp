@@ -136,5 +136,6 @@ Dim aplngMeisaiCnt		'表示データ総数
 Dim apstrSelTenpoName	'選択店舗名称
 Dim apstrSelBushoName	'選択部署名称
 Dim apstrSelShainName	'選択従業員名称
-Dim apstrNaibuShainCD	  '表示データ
+Dim apstrNaibuShainCD	'M_社員.表示用社員CDからM_社員.社員CDに変換した値
+
 %>

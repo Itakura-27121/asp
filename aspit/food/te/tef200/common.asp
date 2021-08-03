@@ -5,6 +5,7 @@
 '*  機能概要　　　: 共通関数を作成
 '*  備考　　　　　: ※携帯版でも使用する関数を記載
 '*  更新履歴　　　: Rev 12.8.17 新規作成 by 神田
+'*                : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 %>
 
@@ -87,6 +88,7 @@ Function afGetShainName()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.9.5 新規作成 by 神田
+'*              : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 
@@ -97,7 +99,7 @@ Dim xSql
 	xSql = xSql & " SELECT 氏名 "
 	xSql = xSql & "   FROM M_社員 "
 	xSql = xSql & "  WHERE 企業CD = " & aplngKigyoCd
-	xSql = xSql & "    AND 社員CD = " & aplngShainCd
+	xSql = xSql & "    AND 表示用社員CD = " & aplngShainCd
 	xSql = xSql & "    AND 退社年月日 >= '" & Left(cfSetDatetime(),10) & "' "
 	Select Case cfGetSearchData(xSql, apstrShainName, False)
 		Case SQL_NG
@@ -134,6 +136,7 @@ Function afGetShiftMaster()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.9.5 新規作成 by 神田
+'*              : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCnt
@@ -150,7 +153,7 @@ Dim xData()
 	xSql = xSql & "     ON VM_店舗別勤怠設定.企業CD = M_社員.企業CD "
 	xSql = xSql & "    AND VM_店舗別勤怠設定.店舗CD = CASE WHEN M_社員.新店舗開始日 <= '" & apstrDateTo & "' THEN M_社員.新店舗CD ELSE M_社員.店舗CD END "
 	xSql = xSql & "  WHERE VM_店舗別勤怠設定.企業CD = " & aplngKigyoCd
-	xSql = xSql & "    AND M_社員.社員CD = " & aplngShainCd
+	xSql = xSql & "    AND M_社員.表示用社員CD = " & aplngShainCd
 	'**** 実行 ****
 	Select Case cfMkArraySearchData(xSql, xCnt, xData, False)
 		Case SQL_NG
@@ -237,6 +240,7 @@ Function afMakeWorkTable()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.9.5 新規作成 by 神田
+'*              : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCount
@@ -252,8 +256,8 @@ On Error Resume Next
 	'----------------------------------------------
 	xSql = ""
 	xSql = xSql & " DELETE FROM WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F "
-	xSql = xSql & "  WHERE SESSIONID = '" & apstrSessionId & "'"
-	xSql = xSql & "    AND 作成日時 = '" & apstrCreateDate & "'"
+	xSql = xSql & "  WHERE 作成日時 = '" & apstrCreateDate & "'"
+	xSql = xSql & "    AND AspitID = '" & apstrSessionId & "'"
 	objConn.EXECUTE xSql,xCount
 	If err <> 0 Then
 		'ｴﾗｰ
@@ -267,8 +271,8 @@ On Error Resume Next
 	'----------------------------------------------
 	xSql = ""
 	xSql = xSql & " INSERT INTO WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F "
-	xSql = xSql & "      ( SESSIONID "
-	xSql = xSql & "      , 作成日時 "
+	xSql = xSql & "      ( 作成日時 "
+	xSql = xSql & "      , AspitID "
 	xSql = xSql & "      , 企業CD "
 	xSql = xSql & "      , 社員CD "
 	xSql = xSql & "      , 年月日 "
@@ -296,11 +300,12 @@ On Error Resume Next
 	xSql = xSql & "      , 出勤OKﾌﾗｸﾞ "
 	xSql = xSql & "      , 修正可否 "
 	xSql = xSql & "      , ｺﾒﾝﾄ "
+    xSql = xSql & "      , 表示用社員CD "
 	xSql = xSql & "      ) "
-	xSql = xSql & " SELECT '" & apstrSessionId & "' AS SESSIONID "
-	xSql = xSql & "      , '" & apstrCreateDate & "' AS 作成日時 "
+	xSql = xSql & " SELECT '" & apstrCreateDate & "' AS 作成日時 "
+	xSql = xSql & "      , '" & apstrSessionId & "' AS AspitID "
 	xSql = xSql & "      , " & aplngKigyoCd & " AS 企業CD "
-	xSql = xSql & "      , " & aplngShainCd & " AS 社員CD "
+	xSql = xSql & "      , " & apstrNaibuShainCD & " AS 社員CD "
 	xSql = xSql & "      , Z_年月日.年月日 "
 	xSql = xSql & "      , ISNULL(E_ｼﾌﾄ申請F.店舗CD,0) AS 店舗CD "
 	xSql = xSql & "      , ISNULL(E_ｼﾌﾄ申請F.部署CD,0) AS 部署CD "
@@ -418,6 +423,7 @@ On Error Resume Next
 		'単日コメント
 		xSql = xSql & "  , '' AS ｺﾒﾝﾄ "
 	End If
+    xSql = xSql & "   , " & aplngShainCd & " AS 表示用社員CD "
 	'**** FROM ****
 	xSql = xSql & "   FROM Z_年月日 "
 	'**** JOIN ****
@@ -427,21 +433,21 @@ On Error Resume Next
 	xSql = xSql & "   LEFT JOIN E_ｼﾌﾄ申請F "
 	xSql = xSql & "     ON Z_年月日.年月日 = E_ｼﾌﾄ申請F.年月日 "
 	xSql = xSql & "    AND E_ｼﾌﾄ申請F.企業CD = " & aplngKigyoCd
-	xSql = xSql & "    AND E_ｼﾌﾄ申請F.社員CD = " & aplngShainCd
+	xSql = xSql & "    AND E_ｼﾌﾄ申請F.社員CD = " & apstrNaibuShainCD
 	'**** JOIN ****
 	xSql = xSql & "   LEFT JOIN M_社員 "
 	xSql = xSql & "     ON M_社員.企業CD = " & aplngKigyoCd
-	xSql = xSql & "    AND M_社員.社員CD = " & aplngShainCd
+	xSql = xSql & "    AND M_社員.表示用社員CD = " & aplngShainCd
 	'**** JOIN ****
 	xSql = xSql & "   LEFT JOIN E_勤怠F "
 	xSql = xSql & "     ON Z_年月日.年月日 = E_勤怠F.年月日 "
 	xSql = xSql & "    AND E_勤怠F.企業CD = " & aplngKigyoCd
-	xSql = xSql & "    AND E_勤怠F.社員CD = " & aplngShainCd
+	xSql = xSql & "    AND E_勤怠F.社員CD = " & apstrNaibuShainCD
 	'**** JOIN ****
 	If apstrMCommentType = "1" Then
 		xSql = xSql & "   LEFT JOIN E_ｼﾌﾄ申請ｺﾒﾝﾄF "
 		xSql = xSql & "     ON E_ｼﾌﾄ申請ｺﾒﾝﾄF.企業CD = " & aplngKigyoCd
-		xSql = xSql & "    AND E_ｼﾌﾄ申請ｺﾒﾝﾄF.社員CD = " & aplngShainCd
+		xSql = xSql & "    AND E_ｼﾌﾄ申請ｺﾒﾝﾄF.社員CD = " & apstrNaibuShainCD
 		xSql = xSql & "    AND E_ｼﾌﾄ申請ｺﾒﾝﾄF.指定範囲開始日 = '" & apstrDateFrom & "' "
 		xSql = xSql & "    AND E_ｼﾌﾄ申請ｺﾒﾝﾄF.指定範囲終了日 = '" & apstrDateTo & "' "
 	End If
@@ -477,6 +483,7 @@ Function afUpdateWork_All()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.9.5 新規作成 by 神田
+'*              : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCnt
@@ -517,8 +524,8 @@ Dim xUpdateFlag
 	xSql = xSql & "      , ｼﾌﾄ結果休憩3開始時間 "
 	xSql = xSql & "      , ｼﾌﾄ結果休憩3終了時間 "
 	xSql = xSql & "   FROM WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F "
-	xSql = xSql & "  WHERE SESSIONID = '" & apstrSessionId & "' "
-	xSql = xSql & "    AND 作成日時 = '" & apstrCreateDate & "' "
+	xSql = xSql & "  WHERE 作成日時 = '" & apstrCreateDate & "' "
+	xSql = xSql & "    AND AspitID = '" & apstrSessionId & "' "
 	xSql = xSql & "    AND 勤務区分 IS NULL "
 	xSql = xSql & "  ORDER BY 年月日 "
 	'**** 実行 ****
@@ -648,6 +655,7 @@ Function afGetWorkTable()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 明細表示・申請入力表示時に使用する
 '*  更新履歴　　: Rev 12.9.5 新規作成 by 神田
+'*              : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCount
@@ -726,8 +734,8 @@ Dim xCount
 	xSql = xSql & "    AND WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F.応援元店舗CD = WK_SHIFT.店舗CD "
 	xSql = xSql & "    AND WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F.ｼﾌﾄ結果勤務区分 = WK_SHIFT.区分 "
 	'**** WHERE ****
-	xSql = xSql & "  WHERE WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F.SESSIONID = '" & apstrSessionId & "' "
-	xSql = xSql & "    AND WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F.作成日時 = '" & apstrCreateDate & "' "
+	xSql = xSql & "  WHERE WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F.作成日時 = '" & apstrCreateDate & "' "
+	xSql = xSql & "    AND WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F.AspitID = '" & apstrSessionId & "' "
 	If CStr(apstrWeekDateFrom) <> "" Then
 		xSql = xSql & " AND WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F.年月日 BETWEEN '" & apstrWeekDateFrom & "' AND '" & apstrWeekDateTo & "' "
 	End If
@@ -736,7 +744,7 @@ Dim xCount
 	End If
 	'**** ORDER BY ****
 	xSql = xSql & "  ORDER BY WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F.企業CD "
-	xSql = xSql & "         , WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F.社員CD "
+	xSql = xSql & "         , WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F.表示用社員CD "
 	xSql = xSql & "         , WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F.年月日 "
 	xSql = xSql & "         , WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F.出勤時間 "
 	'**** 実行 ****
@@ -841,6 +849,7 @@ Function afUpdateWork_Shinsei(vDate, vRiyuFlag)
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.9.5 新規作成 by 神田
+'*              : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCount
@@ -856,8 +865,8 @@ On Error Resume Next
 	'　ワークを取得する
 	'----------------------------------------------
 	xSql = ""
-	xSql = xSql & " SELECT SESSIONID "
-	xSql = xSql & "      , 作成日時 "
+	xSql = xSql & " SELECT 作成日時 "
+	xSql = xSql & "      , AspitID "
 	xSql = xSql & "      , 企業CD "
 	xSql = xSql & "      , 社員CD "
 	xSql = xSql & "      , 年月日 "
@@ -880,18 +889,19 @@ On Error Resume Next
 	xSql = xSql & "      , ｼﾌﾄ結果休憩3終了時間 "
 	xSql = xSql & "      , 修正可否 "
 	xSql = xSql & "      , ｺﾒﾝﾄ "
+    xSql = xSql & "      , 表示用社員CD "
 	If Not vRiyuFlag Then
 		xSql = xSql & "  , 理由 "
 	End If
 	'**** FROM ****
 	xSql = xSql & "   FROM WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F "
 	'**** WHERE ****
-	xSql = xSql & "  WHERE SESSIONID = '" & apstrSessionId & "' "
-	xSql = xSql & "    AND 作成日時 = '" & apstrCreateDate & "' "
+	xSql = xSql & "  WHERE 作成日時 = '" & apstrCreateDate & "' "
+	xSql = xSql & "    AND AspitID = '" & apstrSessionId & "' "
 	xSql = xSql & "    AND 年月日 = '" & vDate & "' "
 	'**** GROUP BY ****
-	xSql = xSql & "  GROUP BY SESSIONID "
-	xSql = xSql & "         , 作成日時 "
+	xSql = xSql & "  GROUP BY 作成日時 "
+	xSql = xSql & "         , AspitID "
 	xSql = xSql & "         , 企業CD "
 	xSql = xSql & "         , 社員CD "
 	xSql = xSql & "         , 年月日 "
@@ -914,6 +924,7 @@ On Error Resume Next
 	xSql = xSql & "         , ｼﾌﾄ結果休憩3終了時間 "
 	xSql = xSql & "         , 修正可否 "
 	xSql = xSql & "         , ｺﾒﾝﾄ "
+    xSql = xSql & "         , 表示用社員CD "
 	If Not vRiyuFlag Then
 		xSql = xSql & "     , 理由 "
 	End If
@@ -938,8 +949,8 @@ On Error Resume Next
 	'----------------------------------------------
 	xSql = ""
 	xSql = xSql & " DELETE FROM WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F "
-	xSql = xSql & "  WHERE SESSIONID = '" & apstrSessionId & "' "
-	xSql = xSql & "    AND 作成日時 = '" & apstrCreateDate & "' "
+	xSql = xSql & "  WHERE 作成日時 = '" & apstrCreateDate & "' "
+	xSql = xSql & "    AND AspitID = '" & apstrSessionId & "' "
 	xSql = xSql & "    AND 年月日 = '" & vDate & "' "
 	objConn.EXECUTE xSql,xCount
 	If err <> 0 Then
@@ -955,8 +966,8 @@ On Error Resume Next
 	For xIdx = 0 To Ubound(apstrUpdateData, 2)
 		xSql = ""
 		xSql = xSql & " INSERT INTO WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F "
-		xSql = xSql & "      ( SESSIONID "
-		xSql = xSql & "      , 作成日時 "
+		xSql = xSql & "      ( 作成日時 "
+		xSql = xSql & "      , AspitID "
 		xSql = xSql & "      , 企業CD "
 		xSql = xSql & "      , 社員CD "
 		xSql = xSql & "      , 年月日 "
@@ -984,6 +995,7 @@ On Error Resume Next
 		xSql = xSql & "      , 出勤時間 "
 		xSql = xSql & "      , 退勤時間 "
 		xSql = xSql & "      , 出勤OKﾌﾗｸﾞ "
+        xSql = xSql & "      , 表示用社員CD "
 		xSql = xSql & "      ) VALUES ( "
 		xSql = xSql & "  '" & xData(0,0) & "' "
 		xSql = xSql & ", '" & xData(1,0) & "' "
@@ -1018,6 +1030,7 @@ On Error Resume Next
 		xSql = xSql & ", '" & apstrUpdateData(P_CON_UPDATE_SHUKKIN ,xIdx) & "' "
 		xSql = xSql & ", '" & apstrUpdateData(P_CON_UPDATE_TAIKIN ,xIdx) & "' "
 		xSql = xSql & ",  " & apstrUpdateData(P_CON_UPDATE_FLAG ,xIdx)
+        xSql = xSql & ", "  & xData(3,0)
 		xSql = xSql & " ) "
 		'**** 実行 ****
 		objConn.EXECUTE xSql,xCount
@@ -1044,6 +1057,7 @@ Function afUpdateTableFromWork()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.9.5 新規作成 by 神田
+'*              : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCount
@@ -1062,7 +1076,7 @@ On Error Resume Next
 	xSql = ""
 	xSql = xSql & " DELETE FROM E_ｼﾌﾄ申請F "
 	xSql = xSql & "  WHERE 企業CD = " & aplngKigyoCd
-	xSql = xSql & "    AND 社員CD = " & aplngShainCd
+	xSql = xSql & "    AND 社員CD = " & apstrNaibuShainCD
 	xSql = xSql & "    AND 年月日 BETWEEN '" & apstrDateFrom & "' AND '" & apstrDateTo & "' "
 	objConn.EXECUTE xSql,xCount
 	If err <> 0 Then
@@ -1112,8 +1126,8 @@ On Error Resume Next
 	'**** FROM ****
 	xSql = xSql & "   FROM WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F "
 	'**** WHERE ****
-	xSql = xSql & "  WHERE SESSIONID = '" & apstrSessionId & "' "
-	xSql = xSql & "    AND 作成日時 = '" & apstrCreateDate & "' "
+	xSql = xSql & "  WHERE 作成日時 = '" & apstrCreateDate & "' "
+	xSql = xSql & "    AND AspitID = '" & apstrSessionId & "' "
 	xSql = xSql & "    AND 勤務区分 IS NOT NULL "
 	objConn.EXECUTE xSql,xCount
 	If err <> 0 Then
@@ -1134,7 +1148,7 @@ On Error Resume Next
 		xSql = ""
 		xSql = xSql & " DELETE FROM E_ｼﾌﾄ申請ｺﾒﾝﾄF "
 		xSql = xSql & "  WHERE 企業CD = " & aplngKigyoCd
-		xSql = xSql & "    AND 社員CD = " & aplngShainCd
+		xSql = xSql & "    AND 社員CD = " & apstrNaibuShainCD
 		xSql = xSql & "    AND 指定範囲開始日 = '" & apstrDateFrom & "' "
 		xSql = xSql & "    AND 指定範囲終了日 = '" & apstrDateTo & "' "
 		objConn.EXECUTE xSql,xCount
@@ -1170,8 +1184,8 @@ On Error Resume Next
 		'**** FROM ****
 		xSql = xSql & "   FROM WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F "
 		'**** WHERE ****
-		xSql = xSql & "  WHERE SESSIONID = '" & apstrSessionId & "' "
-		xSql = xSql & "    AND 作成日時 = '" & apstrCreateDate & "' "
+		xSql = xSql & "  WHERE 作成日時 = '" & apstrCreateDate & "' "
+		xSql = xSql & "    AND AspitID = '" & apstrSessionId & "' "
 		xSql = xSql & "    AND ISNULL(ｺﾒﾝﾄ, '') <> '' "
 		'**** GROUP BY ****
 		xSql = xSql & "  GROUP BY 企業CD "
@@ -1217,6 +1231,7 @@ Function afGetKinmuKubunList()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.9.5 新規作成 by 神田
+'*              : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 
@@ -1232,7 +1247,7 @@ Dim xSql
 	xSql = xSql & "     ON VM_勤怠基本勤務区分設定.企業CD = M_社員.企業CD "
 	xSql = xSql & "    AND VM_勤怠基本勤務区分設定.店舗CD = CASE WHEN M_社員.新店舗開始日 <= '" & apstrClickDate & "' THEN M_社員.新店舗CD ELSE M_社員.店舗CD END "
 	xSql = xSql & "  WHERE VM_勤怠基本勤務区分設定.企業CD = " & aplngKigyoCd
-	xSql = xSql & "    AND M_社員.社員CD = " & aplngShainCd
+	xSql = xSql & "    AND M_社員.表示用社員CD = " & aplngShainCd
 	xSql = xSql & "  ORDER BY VM_勤怠基本勤務区分設定.区分 "
 	Select Case cfMkArraySearchData(xSql, aplngKinmuKubunCnt, apstrKinmuKubunData, False)
 		Case SQL_NG
@@ -1420,6 +1435,7 @@ Function afGetShinseiCommentFromWork()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.9.5 新規作成 by 神田
+'*              : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 
@@ -1430,8 +1446,8 @@ Dim xSql
 	xSql = ""
 	xSql = xSql & " SELECT ｺﾒﾝﾄ "
 	xSql = xSql & "   FROM WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F "
-	xSql = xSql & "  WHERE SESSIONID = '" & apstrSessionId & "' "
-	xSql = xSql & "    AND 作成日時 = '" & apstrCreateDate & "' "
+	xSql = xSql & "  WHERE 作成日時 = '" & apstrCreateDate & "' "
+	xSql = xSql & "    AND AspitID = '" & apstrSessionId & "' "
 	Select Case cfGetSearchData(xSql, apstrInputComment, False)
 		Case SQL_NG
 		'ｴﾗｰ
@@ -1459,6 +1475,7 @@ Function afGetShinseiCommentFromTable()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.9.5 新規作成 by 神田
+'*              : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 
@@ -1472,7 +1489,7 @@ Dim xSql
 	xSql = xSql & "      , ｺﾒﾝﾄ "
 	xSql = xSql & "   FROM E_ｼﾌﾄ申請ｺﾒﾝﾄF "
 	xSql = xSql & "  WHERE 企業CD = " & aplngKigyoCd
-	xSql = xSql & "    AND 社員CD = " & aplngShainCd
+	xSql = xSql & "    AND 社員CD = " & apstrNaibuShainCD
 	xSql = xSql & "    AND ( ( 指定範囲開始日 <= '" & apstrDateFrom & "' "
 	xSql = xSql & "            AND "
 	xSql = xSql & "            指定範囲終了日 >= '" & apstrDateFrom & "' "
@@ -1513,6 +1530,7 @@ Function afUpdateWork_Comment()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.9.5 新規作成 by 神田
+'*              : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCount
@@ -1533,8 +1551,8 @@ On Error Resume Next
 	xSql = ""
 	xSql = xSql & " UPDATE WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F "
 	xSql = xSql & "    SET ｺﾒﾝﾄ = '" & apstrInputComment & "' "
-	xSql = xSql & "  WHERE SESSIONID = '" & apstrSessionId & "' "
-	xSql = xSql & "    AND 作成日時 = '" & apstrCreateDate & "' "
+	xSql = xSql & "  WHERE 作成日時 = '" & apstrCreateDate & "' "
+	xSql = xSql & "    AND AspitID = '" & apstrSessionId & "' "
 	'**** 実行 ****
 	objConn.EXECUTE xSql,xCount
 	If err <> 0 Then
@@ -1548,4 +1566,5 @@ On Error Resume Next
 	afUpdateWork_Comment = True
 
 End Function
+
 %>

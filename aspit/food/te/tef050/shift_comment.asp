@@ -8,6 +8,7 @@
 <!--#INCLUDE FILE="../tef050/include_ajax.asp"-->
 <!--#INCLUDE FILE="shift_common.asp"-->
 <!--#INCLUDE FILE="shift_comment_js.asp"-->
+<!--#INCLUDE FILE="../common/vbs_vbscript.asp"-->
 <%
 '************************************************************************
 '*  ファイル名  : shift_comment.asp
@@ -131,7 +132,7 @@ Sub asMain()
     End Select
 
     '(検索条件の)表示用社員CDから社員CDを取得
-    If Not afGetNaibuShainCD(aplngLogonKigyoCd, apstrTempShainCd) Then Exit Sub
+    If Not cfGetNaibuShainCD(aplngLogonKigyoCd, apstrTempShainCd, apstrNaibuShainCD) Then Exit Sub
 
     '各処理
 	Select Case apstrPhase
