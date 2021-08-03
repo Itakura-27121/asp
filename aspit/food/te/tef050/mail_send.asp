@@ -16,6 +16,7 @@
 '*              : Rev 15.8.20 No15-035 店舗ごとに部署作成・時間表記対応 by 力久
 '*              : Rev 15.10.5 №15_035 店舗ごとに部署作成・時間表記対応 INCLUDE修正 by 藤本
 '*              : Rev 15.10.5  include_ajax.aspに修正 by 吉村
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 %>
 
@@ -471,13 +472,13 @@ On Error Resume Next
 
 '■■送信するｱﾄﾞﾚｽを取得■■
 	xSql = ""
-	xSql = xSql & " SELECT 企業CD, 社員CD, ﾒｰﾙｱﾄﾞﾚｽ "
+	xSql = xSql & " SELECT 企業CD, 表示用社員CD, ﾒｰﾙｱﾄﾞﾚｽ "
 	xSql = xSql & "   FROM M_社員 "
 	xSql = xSql & "  WHERE 企業CD = " & aplngLogonKigyoCd
-	xSql = xSql & "    AND 社員CD IN (" & apstrMailShainCSV_Select & ")"
+	xSql = xSql & "    AND 表示用社員CD IN (" & apstrMailShainCSV_Select & ")"
 	xSql = xSql & "  UNION "
 	xSql = xSql & " SELECT 0 AS 企業CD "
-	xSql = xSql & "      , 0 AS 社員CD "
+	xSql = xSql & "      , 0 AS 表示用社員CD "
 	xSql = xSql & "      , '" & apstrMailTourokuData(P_CON_MAIL_TOUROKU_ADDRESS) & "' AS ﾒｰﾙｱﾄﾞﾚｽ "
 	Select Case cfMkArraySearchData(xSql, xCnt, xUser, False)
 		Case SQL_NG
@@ -571,6 +572,7 @@ Function afUpdateMailSettei()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xIdx
@@ -645,7 +647,12 @@ On Error Resume Next
 	xSql = xSql & " DELETE FROM E_ｼﾌﾄ申請ﾒｰﾙ自動送信先情報 "
 	xSql = xSql & "  WHERE 企業CD = " & aplngLogonKigyoCd
 	xSql = xSql & "    AND ﾕｰｻﾞID = '" & apstrLogonUserId & "' "
-	xSql = xSql & "    AND 社員CD IN (" & apstrMailShainCSV_ALL & ") "
+	xSql = xSql & "    AND EXISTS (SELECT * "
+    xSql = xSql & "   FROM M_社員 "
+    xSql = xSql & "  WHERE 企業CD= " & aplngLogonKigyoCd
+    xSql = xSql & "    AND 表示用社員CD IN ( " & apstrMailShainCSV_ALL & ")"
+    xSql = xSql & "    AND E_ｼﾌﾄ申請ﾒｰﾙ自動送信先情報.企業CD = M_社員.企業CD "
+    xSql = xSql & "    AND E_ｼﾌﾄ申請ﾒｰﾙ自動送信先情報.社員CD = M_社員.社員CD ) "
 	'**** 実行 ****
 	objConn.EXECUTE xSql
 	If err <> 0 Then
@@ -662,16 +669,17 @@ On Error Resume Next
 		If CStr(apstrMailShainData(1,xIdx)) = "1" Then
 			xSql = ""
 			xSql = xSql & " INSERT INTO E_ｼﾌﾄ申請ﾒｰﾙ自動送信先情報 "
-			xSql = xSql & " ( 企業CD "
-			xSql = xSql & " , ﾕｰｻﾞID "
-			xSql = xSql & " , 社員CD "
-			xSql = xSql & " , 更新日付 "
-			xSql = xSql & " ) VALUES ( "
-			xSql = xSql &          aplngLogonKigyoCd
-			xSql = xSql & " , '" & apstrLogonUserId & "' "
-			xSql = xSql & " , "  & apstrMailShainData(0,xIdx)
-			xSql = xSql & " , '" & cfSetDatetime() & "' "
-			xSql = xSql & " ) "
+            xSql = xSql & "           ( 企業CD "
+            xSql = xSql & "           , ﾕｰｻﾞID "
+            xSql = xSql & "           , 社員CD "
+            xSql = xSql & "           , 更新日付 )"
+			xSql = xSql & " SELECT   '"  & aplngLogonKigyoCd & "' "
+			xSql = xSql & "       ,  '"  & apstrLogonUserId & "' "
+			xSql = xSql & "       ,  社員CD "
+			xSql = xSql & "       ,  '" & cfSetDatetime() & "' "
+			xSql = xSql & "  FROM M_社員 "
+            xSql = xSql & " WHERE 企業CD = '" & aplngLogonKigyoCd & "' "
+            xSql = xSql & "   AND 表示用社員CD IN ( " & apstrMailShainCSV_Select & ")"
 			'**** 実行 ****
 			objConn.EXECUTE xSql
 			If err <> 0 Then
