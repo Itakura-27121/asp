@@ -129,6 +129,7 @@ Sub csSetPassWord_Main(ByVal vKigyoCode, ByVal vShainCode, ByVal vProgramId)
 '*  引数　　　: 無し
 '*  備考　　　: 
 '*  更新履歴　: Rev 12.9.18 新規作成 by 神田
+'*            : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 
 Dim apstrNaibuShainCD	'M_社員.表示用社員CDからM_社員.社員CDに変換した値
