@@ -1271,9 +1271,14 @@ Function afInsertWorkData()
 		xWkSql = xWkSql & "         FROM"
 		xWkSql = xWkSql & "             ( "
 		xWkSql = xWkSql & "                 SELECT"
-		xWkSql = xWkSql & "                     A.äÈã∆CD"
-		xWkSql = xWkSql & "                     , A.ìXï‹CD"
-		xWkSql = xWkSql & "                     , A." & xDateColumn
+		'xWkSql = xWkSql & "                     A.äÈã∆CD"
+		'xWkSql = xWkSql & "                     , A.ìXï‹CD"
+		'xWkSql = xWkSql & "                     , A." & xDateColumn
+		'TO-DO
+        xWkSql = xWkSql & "                       ISNULL(A.äÈã∆CD,A2.äÈã∆CD) AS äÈã∆CD"
+		xWkSql = xWkSql & "                     , ISNULL(A.ìXï‹CD,A2.ìXï‹CD) AS ìXï‹CD"
+		xWkSql = xWkSql & "                     , ISNULL(A." & xDateColumn & ",A2." & xDateColumn & ") AS " & xDateColumn
+        'TO-DO
 		xWkSql = xWkSql & "                     , A.åv0âÒêî"
 		xWkSql = xWkSql & "                     , A.åv1âÒêî"
 		xWkSql = xWkSql & "                     , A.åv2âÒêî"
@@ -1374,17 +1379,30 @@ Function afInsertWorkData()
 		xWkSql = xWkSql & "                     , A2.åv97âÒêî"
 		xWkSql = xWkSql & "                     , A2.åv98âÒêî"
 		xWkSql = xWkSql & "                     , A2.åv99âÒêî"
-    	xWkSql = xWkSql & "                 FROM"
-		xWkSql = xWkSql & "                     " & xTempTable
-		xWkSql = xWkSql & "                     LEFT JOIN "
-		xWkSql = xWkSql & "                     " & xTempTable2
-		xWkSql = xWkSql & "                         ON A.äÈã∆CD = A2.äÈã∆CD "
-		xWkSql = xWkSql & "                         AND A.ìXï‹CD = A2.ìXï‹CD "
-		xWkSql = xWkSql & "                         AND A." & xDateColumn & " = A2." & xDateColumn
-		xWkSql = xWkSql & "                 WHERE"
-        xWkSql = xWkSql & "						A.äÈã∆CD = " & apstrLoopKigyoCd
-        xWkSql = xWkSql & "					AND A.ìXï‹CD IN ( " & apstrLoopTenpoCdCSV & ")"
-		xWkSql = xWkSql & "					AND A." & xDateColumn & " BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
+    	'TO-DO
+        'xWkSql = xWkSql & "                 FROM "
+		'xWkSql = xWkSql & "                     " & xTempTable
+		'xWkSql = xWkSql & "                     LEFT JOIN "
+		'xWkSql = xWkSql & "                     " & xTempTable2
+		'xWkSql = xWkSql & "                         ON A.äÈã∆CD = A2.äÈã∆CD "
+		'xWkSql = xWkSql & "                         AND A.ìXï‹CD = A2.ìXï‹CD "
+		'xWkSql = xWkSql & "                         AND A." & xDateColumn & " = A2." & xDateColumn
+		'xWkSql = xWkSql & "                 WHERE"
+        'xWkSql = xWkSql & "						A.äÈã∆CD = " & apstrLoopKigyoCd
+        'xWkSql = xWkSql & "					AND A.ìXï‹CD IN ( " & apstrLoopTenpoCdCSV & ")"
+		'xWkSql = xWkSql & "					AND A." & xDateColumn & " BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
+
+       	xWkSql = xWkSql & "                 FROM "
+		xWkSql = xWkSql & "                     (SELECT äÈã∆CD,ìXï‹CD," & xDateColumn & " FROM " & xTempTable
+        xWkSql = xWkSql & "                       WHERE äÈã∆CD=" & apstrLoopKigyoCd & " AND ìXï‹CD IN (" & apstrLoopTenpoCdCSV & ")"
+        xWkSql = xWkSql & "                         AND " & xDateColumn & " BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
+		xWkSql = xWkSql & "                     UNION "
+		xWkSql = xWkSql & "                      SELECT äÈã∆CD,ìXï‹CD," & xDateColumn & " FROM " & xTempTable2
+        xWkSql = xWkSql & "                       WHERE äÈã∆CD=" & apstrLoopKigyoCd & " AND ìXï‹CD IN (" & apstrLoopTenpoCdCSV & ")"
+        xWkSql = xWkSql & "                         AND " & xDateColumn & " BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "')ä˙ä‘TMP"
+        xWkSql = xWkSql & "                        LEFT JOIN " & xTempTable  & " ON ä˙ä‘TMP." &  xDateColumn & "= A." &  xDateColumn     
+        xWkSql = xWkSql & "                        LEFT JOIN " & xTempTable2 & " ON ä˙ä‘TMP." &  xDateColumn & "= A2." &  xDateColumn
+        'TO-DO
 		xWkSql = xWkSql & "             ) P UNPIVOT( "
 		xWkSql = xWkSql & "                 åvâÒêî FOR COLNAME IN ( "
 		xWkSql = xWkSql & "                       åv0âÒêî"
@@ -1507,9 +1525,14 @@ Function afInsertWorkData()
 		xWkSql = xWkSql & "         FROM"
 		xWkSql = xWkSql & "             ( "
 		xWkSql = xWkSql & "                 SELECT"
-		xWkSql = xWkSql & "                     A.äÈã∆CD"
-		xWkSql = xWkSql & "                     , A.ìXï‹CD"
-		xWkSql = xWkSql & "                     , A." & xDateColumn
+        'TO-DO
+		'xWkSql = xWkSql & "                       A.äÈã∆CD"
+		'xWkSql = xWkSql & "                     , A.ìXï‹CD"
+		'xWkSql = xWkSql & "                     , A." & xDateColumn
+        xWkSql = xWkSql & "                       ISNULL(A.äÈã∆CD,A2.äÈã∆CD) AS äÈã∆CD"
+		xWkSql = xWkSql & "                     , ISNULL(A.ìXï‹CD,A2.ìXï‹CD) AS ìXï‹CD"
+		xWkSql = xWkSql & "                     , ISNULL(A." & xDateColumn & ",A2." & xDateColumn & ") AS " & xDateColumn
+        'TO-DO
 		xWkSql = xWkSql & "                     , A.åv0ã‡äz"
 		xWkSql = xWkSql & "                     , A.åv1ã‡äz"
 		xWkSql = xWkSql & "                     , A.åv2ã‡äz"
@@ -1610,18 +1633,34 @@ Function afInsertWorkData()
 		xWkSql = xWkSql & "                     , A2.åv97ã‡äz"
 		xWkSql = xWkSql & "                     , A2.åv98ã‡äz"
 		xWkSql = xWkSql & "                     , A2.åv99ã‡äz"
-		xWkSql = xWkSql & "                 FROM"
-		xWkSql = xWkSql & "                     " & xTempTable
-		xWkSql = xWkSql & "                     LEFT JOIN "
-		xWkSql = xWkSql & "                     " & xTempTable2
-		xWkSql = xWkSql & "                         ON A.äÈã∆CD = A2.äÈã∆CD "
-		xWkSql = xWkSql & "                         AND A.ìXï‹CD = A2.ìXï‹CD "
-		xWkSql = xWkSql & "                         AND A." & xDateColumn & " = A2." & xDateColumn
-		xWkSql = xWkSql & "                 WHERE"
-        xWkSql = xWkSql & "						A.äÈã∆CD = " & apstrLoopKigyoCd
-        xWkSql = xWkSql & "					AND A.ìXï‹CD IN ( " & apstrLoopTenpoCdCSV & ")"
-		xWkSql = xWkSql & "					AND A." & xDateColumn & " BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
-		xWkSql = xWkSql & "             ) P UNPIVOT( "
+		
+        'TO-DO
+       ' xWkSql = xWkSql & "                 FROM"
+		'xWkSql = xWkSql & "                     " & xTempTable
+		'xWkSql = xWkSql & "                     LEFT JOIN "
+		'xWkSql = xWkSql & "                     " & xTempTable2
+		'xWkSql = xWkSql & "                         ON A.äÈã∆CD = A2.äÈã∆CD "
+		'xWkSql = xWkSql & "                         AND A.ìXï‹CD = A2.ìXï‹CD "
+		'xWkSql = xWkSql & "                         AND A." & xDateColumn & " = A2." & xDateColumn
+		'xWkSql = xWkSql & "                 WHERE"
+        'xWkSql = xWkSql & "						A.äÈã∆CD = " & apstrLoopKigyoCd
+        'xWkSql = xWkSql & "					AND A.ìXï‹CD IN ( " & apstrLoopTenpoCdCSV & ")"
+		'xWkSql = xWkSql & "					AND A." & xDateColumn & " BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
+	    xWkSql = xWkSql & "                 FROM "
+		xWkSql = xWkSql & "                     (SELECT äÈã∆CD,ìXï‹CD," & xDateColumn & " FROM " & xTempTable
+        xWkSql = xWkSql & "                       WHERE äÈã∆CD=" & apstrLoopKigyoCd & " AND ìXï‹CD IN (" & apstrLoopTenpoCdCSV & ")"
+        xWkSql = xWkSql & "                         AND " & xDateColumn & " BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
+		xWkSql = xWkSql & "                     UNION "
+		xWkSql = xWkSql & "                      SELECT äÈã∆CD,ìXï‹CD," & xDateColumn & " FROM " & xTempTable2
+        xWkSql = xWkSql & "                       WHERE äÈã∆CD=" & apstrLoopKigyoCd & " AND ìXï‹CD IN (" & apstrLoopTenpoCdCSV & ")"
+        xWkSql = xWkSql & "                         AND " & xDateColumn & " BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "')ä˙ä‘TMP"
+        xWkSql = xWkSql & "                        LEFT JOIN " & xTempTable  & " ON ä˙ä‘TMP." &  xDateColumn & "= A." &  xDateColumn     
+        xWkSql = xWkSql & "                        LEFT JOIN " & xTempTable2 & " ON ä˙ä‘TMP." &  xDateColumn & "= A2." &  xDateColumn
+        'xWkSql = xWkSql & "                       WHERE A.äÈã∆CD=A2.äÈã∆CD AND A.ìXï‹CD=A2.ìXï‹CD AND A." &  xDateColumn & "= A2." &  xDateColumn  
+                               
+       'TO-DO	
+
+        xWkSql = xWkSql & "             ) P UNPIVOT( "
 		xWkSql = xWkSql & "                 åvã‡äz FOR COLNAME IN ( "
 		xWkSql = xWkSql & "                       åv0ã‡äz"
 		xWkSql = xWkSql & "                     , åv1ã‡äz"
@@ -1802,7 +1841,7 @@ Function afInsertWorkData()
 		xWkSql = xWkSql & "                 M.äÈã∆CD = KAI.äÈã∆CD "
 		xWkSql = xWkSql & "                 AND M.ìXï‹CD = KAI.ìXï‹CD"
 		xWkSql = xWkSql & "         ) "
-		
+		Call asOutputLogTxt("afInsertWorkData","crw.asp",xWkSql,"")
 		xPOSShiharaiDataSql = xWkSql 
 		
 		'--- ï\é¶ëŒè€ÇÃ∏⁄ºﬁØƒîÑè„√ﬁ∞¿Ç™Ç†ÇÈèÍçá
@@ -1868,7 +1907,8 @@ Function afInsertWorkData()
 			xWkSql = xWkSql & " WHERE "
 			xWkSql = xWkSql & "			0 <> WK_ç∑ï™.ç∑ï™âÒêî"
 			xWkSql = xWkSql & "		OR  0 <> WK_ç∑ï™.ç∑ï™ã‡äz"
-
+            'TO-DO
+            Call asOutputLogTxt("afInsertWorkData","crw.asp",xWkSql,"")
 			
 			'SQLé¿çs
 			Select Case cfMkArraySearchData(xWkSql, xintTempCnt, xSubtractDat, False)
