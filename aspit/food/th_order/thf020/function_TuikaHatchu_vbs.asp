@@ -2664,18 +2664,22 @@ Function afInsert_H_HatchuCommentF(ByVal vWkCreateTime, ByVal vUpdateDateTime)
 '*  備考        : 仕入先への発注時のみ使用
 '*  更新履歴    : Rev 14.11.19 新規作成 by 森川
 '*              : Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 21.8.4   No.253 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾                
 '************************************************************************
     Dim xSql
     Dim xParameterList
     Dim xTempCnt
     Dim xResultCode
+    Dim xAspitID                'AspitID
     
     afInsert_H_HatchuCommentF = False
     
     Call csMonitorLog("function_TuikaHatchu_vbs.asp", "afInsert_H_HatchuCommentF")
     
     Set xParameterList = New ParameterList
-    
+
+    'AspitIDの取得
+    xAspitID = SESSION("AspitID")
     
     xSql = ""
     xSql = xSql & " INSERT INTO [H_発注ｺﾒﾝﾄF] ("
@@ -2712,14 +2716,12 @@ Function afInsert_H_HatchuCommentF(ByVal vWkCreateTime, ByVal vUpdateDateTime)
     xSql = xSql & " ,[ﾕｰｻﾞID]"
     xSql = xSql & " ,[更新日付]"
     xSql = xSql & " FROM [WH_発注ｺﾒﾝﾄF]"
-    xSql = xSql & " WHERE [SESSIONID] = ? "
+    xSql = xSql & " WHERE [AspitID] = ? "
     xSql = xSql & " AND [作成日時] = ? "
-    xSql = xSql & " AND [ｻｰﾊﾞｰ名] = ? "
     xSql = xSql & " AND [締ﾌﾗｸﾞ] = 0 "
     xSql = xSql & " AND [発注ｺﾒﾝﾄ] <> '' "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID
+    Call xParameterList.AddVarchar(xAspitID, 60)                'AspitID
     Call xParameterList.AddVarchar(vWkCreateTime, 19)           '作成日時
-    Call xParameterList.AddVarchar(apstrServerName, 20)         'ｻｰﾊﾞｰ名
     
     xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xTempCnt, "afInsert_H_HatchuCommentF(function_TuikaHatchu_vbs.asp)", apstrLogName,apblnConst_DebugMode)
     If xResultCode <> SQL_SUCCESS Then
