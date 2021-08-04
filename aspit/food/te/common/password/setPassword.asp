@@ -1,6 +1,7 @@
 <!-- Rev 12.9.18 -->
 <!--#INCLUDE FILE="../../../common_t/timerecorder/include.asp"-->	<%' timerecorder共通%>
 <!--#INCLUDE FILE="setPassword_js.asp"-->
+<!--#INCLUDE FILE="../vbs_vbscript.asp"-->
 <%
 '************************************************************************
 '*	ファイル名　: setPassword.asp
@@ -170,9 +171,10 @@ Dim apstrNaibuShainCD	'M_社員.表示用社員CDからM_社員.社員CDに変換した値
 		'DB接続エラー
 		apstrSetPassWord_ErrorCd = P_CON_PASSWORD_ERR_DB_ERROR
 	Else
-        '(検索条件の)表示用社員CDから社員CDを取得　apstrSetPassWord_ShainCdに入れる
-        If Not cfGetNaibuShainCD(apstrSetPassWord_KigyoCd, apstrSetPassWord_ShainCd, apstrSetPassWord_ShainCd) Then Exit Sub
-        
+        If CStr(Trim(Request("hidSetPassWord_KigyoCode"))) = "" Then
+            '(検索条件の)表示用社員CDから社員CDを取得　apstrSetPassWord_ShainCdに入れる
+            If Not cfGetNaibuShainCD(apstrSetPassWord_KigyoCd, apstrSetPassWord_ShainCd, apstrSetPassWord_ShainCd) Then Exit Sub
+        End If
 		'データ取得
 		Call csSetPassWord_DataMain()
 

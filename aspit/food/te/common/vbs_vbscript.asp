@@ -1046,7 +1046,7 @@ Function cfGetNaibuShainCD(ByVal vKigyoCd, ByVal vHyojiShainCd, ByRef vNaibuShai
 '*  引数　　　　: 無し
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
-'*  更新履歴　　: Rev 21.7.16  新規作成　 by 川上
+'*  更新履歴　　: Rev 21.7.28  新規作成　 by 川上
 '************************************************************************
 
     Dim xSql
