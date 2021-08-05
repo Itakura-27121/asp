@@ -228,7 +228,6 @@ Class vbs_order_cpt
     '*  更新履歴    : Rev 15.10.20 No.15_050 エラー検知、操作ログ取得 新規作成 By 吉村
     '*              : Rev 14. 6. 4 マルチ発注(THF170)対応 by 安田
     '*              : Rev 17.4.24  No.17_010 【タイムアウト・内部エラー改善①、③】[WH_発注入力更新2014]にNOLOCKヒント追加 by 吉村
-    '*              : Rev 21.8.5   No.253 SESSIONID削除 AspitID追加 by 横尾  
     '************************************************************************
     Public Function cfCheckShimeZumi(ByVal vCreateDateTime _
                                     ,ByVal vTenpoCD _
@@ -268,8 +267,8 @@ Class vbs_order_cpt
             xSql = xSql & "        FROM "
             xSql = xSql & "            WH_発注入力更新2014 AS W WITH(NOLOCK)"
             xSql = xSql & "        WHERE "
-            xSql = xSql & "            W.作成日時 = ? "
-            xSql = xSql & "            AND W.AspitID = ? "
+            xSql = xSql & "            W.SESSIONID = ? "
+            xSql = xSql & "            AND W.作成日時 = ? "
             xSql = xSql & "            AND (W.更新ﾌﾗｸﾞ = 1 OR (W.摘要更新ﾌﾗｸﾞ = 1 AND W.発注量 > 0))  "
             xSql = xSql & "            AND W.ID = CONVERT(VARCHAR, H.ID) "
             xSql = xSql & "    )  "
@@ -284,8 +283,8 @@ Class vbs_order_cpt
             Call xParameterList.AddNumeric(vHaisoPatternCD, 4, 0)       '配送ﾊﾟﾀｰﾝCD
             Call xParameterList.AddVarchar(vNohimbi, 10)                '納品日
 
+            Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID
             Call xParameterList.AddVarchar(vCreateDateTime, 19)         '作成日時
-            Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID
         Case "THF110"
             xSql = ""
             xSql = xSql & "SELECT "
@@ -367,7 +366,6 @@ Class vbs_order_cpt
     '*  備考        : 検索実行日時以降に、今回更新対象の食材がH_発注Fに更新されていないかチェック
     '*              : 「＠ワーク検索日時 < H_発注F．更新日時」 の場合、同食材に対して他ユーザが更新処理を行ったとみなす。
     '*  更新履歴    : Rev 15.10.20 No.15_050 エラー検知、操作ログ取得 新規作成 By 吉村
-    '*              : Rev 21.8.5   No.253 SESSIONID削除 AspitID追加 by 横尾  
     '************************************************************************
     Public Function cfCheckUpdateAnotherUser(ByVal vCreateDateTime _
                                             ,ByVal vTenpoCD _
@@ -455,8 +453,8 @@ Class vbs_order_cpt
             xSql = xSql & "        FROM "
             xSql = xSql & "            WH_発注入力更新2014 AS W  "
             xSql = xSql & "        WHERE "
-            xSql = xSql & "            W.作成日時 = ? "
-            xSql = xSql & "            AND W.AspitID = ? "
+            xSql = xSql & "            W.SESSIONID = ? "
+            xSql = xSql & "            AND W.作成日時 = ? "
             xSql = xSql & "            AND (W.更新ﾌﾗｸﾞ = 1 OR (W.摘要更新ﾌﾗｸﾞ = 1 AND W.発注量 > 0))  "
             xSql = xSql & "            AND W.企業CD = H.企業CD  "
             xSql = xSql & "            AND W.店舗CD = H.店舗CD  "
@@ -479,8 +477,8 @@ Class vbs_order_cpt
             Call xParameterList.AddVarchar(vNohimbi, 10)                '納品日
             Call xParameterList.AddVarchar(vCreateDateTime, 19)         '更新日付
 
+            Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID
             Call xParameterList.AddVarchar(vCreateDateTime, 19)         '作成日時
-            Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID
         End If
 
         Select Case afIsExistData_CPT(xSql, xParameterList,"cfCheckUpdateAnotherUser(vbs_order_cpt.asp)",ProgramID,DebugFlag)
@@ -1769,7 +1767,6 @@ Class vbs_order_cpt
     '*              : False：異常
     '*  備考        : 
     '*  更新履歴    : Rev 15.10.20 No.15_050 エラー検知、操作ログ取得 新規作成 By 吉村
-    '*              : Rev 21.8.5   No.253 SESSIONID削除 AspitID追加 by 横尾  
     '************************************************************************
         Dim xSql
         Dim xParameterList
@@ -1801,8 +1798,8 @@ Class vbs_order_cpt
         xSql = xSql & "FROM "
         xSql = xSql & "    WH_発注入力更新2014 AS W  "
         xSql = xSql & "WHERE "
-        xSql = xSql & "    W.作成日時 = ? "
-        xSql = xSql & "    AND W.AspitID = ? "
+        xSql = xSql & "    W.SESSIONID = ? "
+        xSql = xSql & "    AND W.作成日時 = ? "
         xSql = xSql & "    AND W.企業CD = ? "
         xSql = xSql & "    AND W.店舗CD = ? "
         If vZenBumonFlag = 0 Then
@@ -1815,8 +1812,8 @@ Class vbs_order_cpt
         xSql = xSql & "    AND ((W.更新ﾌﾗｸﾞ = 1) OR (W.摘要更新ﾌﾗｸﾞ = 1 AND W.発注量 > 0)) "
         xSql = xSql & "    AND ((W.ID = 'NEW' AND W.発注量 <> 0) OR (W.ID <> 'NEW'))"
 
+        Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID
         Call xParameterList.AddVarchar(vCreateDateTime, 19)         '作成日時
-        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID
         Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   '企業CD
         Call xParameterList.AddNumeric(vTenpoCD, 4, 0)              '店舗CD
         If vZenBumonFlag = 0 Then
