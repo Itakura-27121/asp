@@ -2678,8 +2678,6 @@ Function afInsert_H_HatchuCommentF(ByVal vWkCreateTime, ByVal vUpdateDateTime)
     
     Set xParameterList = New ParameterList
 
-    'AspitID‚Ìæ“¾
-    xAspitID = SESSION("AspitID")
     
     xSql = ""
     xSql = xSql & " INSERT INTO [H_”­’ºÒİÄF] ("
@@ -2716,12 +2714,12 @@ Function afInsert_H_HatchuCommentF(ByVal vWkCreateTime, ByVal vUpdateDateTime)
     xSql = xSql & " ,[Õ°»ŞID]"
     xSql = xSql & " ,[XV“ú•t]"
     xSql = xSql & " FROM [WH_”­’ºÒİÄF]"
-    xSql = xSql & " WHERE [AspitID] = ? "
-    xSql = xSql & " AND [ì¬“ú] = ? "
+    xSql = xSql & " WHERE [ì¬“ú] = ? "
+    xSql = xSql & " AND [AspitID] = ? "
     xSql = xSql & " AND [’÷Ì×¸Ş] = 0 "
     xSql = xSql & " AND [”­’ºÒİÄ] <> '' "
-    Call xParameterList.AddVarchar(xAspitID, 60)                'AspitID
     Call xParameterList.AddVarchar(vWkCreateTime, 19)           'ì¬“ú
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID
     
     xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xTempCnt, "afInsert_H_HatchuCommentF(function_TuikaHatchu_vbs.asp)", apstrLogName,apblnConst_DebugMode)
     If xResultCode <> SQL_SUCCESS Then

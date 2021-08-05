@@ -37,7 +37,6 @@ Response.Charset = "Shift_JIS"
     Dim apintResultCode	            '処理結果
     Dim apintCommentShoriMode       '処理モード
     Dim apstrCreateDateTime         '作成日時
-    Dim apstrAspitID                'AspitID
     Dim apRequestDataMap
     
     Dim apintTenpoCD                '店舗CD
@@ -128,9 +127,6 @@ Sub asMain()
     
     apintResultCode = G_CON_RESULT_CODE_NG
     
-    'AspitIDの取得
-    apstrAspitID = SESSION("AspitID")
-    
     Select Case apintCommentShoriMode
     Case P_CON_SHORI_MODE_COMMENT_DISPLAY
         '【コメントレイヤ表示時】
@@ -189,11 +185,11 @@ Function afDeleteWkCommentData()
     
     xSql = ""
     xSql = xSql & " DELETE FROM [WH_発注ｺﾒﾝﾄF] "
-    xSql = xSql & " WHERE [AspitID] = ? "
-    xSql = xSql & "   AND [作成日時] = ? "
+    xSql = xSql & " WHERE [作成日時] = ? "
+    xSql = xSql & "   AND [AspitID] = ? "
     
-    Call xParameterList.AddVarchar(apstrAspitID, 60)            'AspitID
     Call xParameterList.AddVarchar(apstrCreateDateTime, 19)     '作成日時
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID
     
     xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xTempCnt, "afDeleteWkCommentData(comment_ajax_vbs.asp)", apstrLogName,apblnConst_DebugMode)
     If xResultCode <> SQL_SUCCESS Then
@@ -233,8 +229,8 @@ Function afInsertWkCommentData()
     
     xSql = ""
     xSql = xSql & " INSERT INTO [WH_発注ｺﾒﾝﾄF] ("
-    xSql = xSql & "  [AspitID]"
-    xSql = xSql & " ,[作成日時]"
+    xSql = xSql & "  [作成日時]"
+    xSql = xSql & " ,[AspitID]"
     xSql = xSql & " ,[企業CD]"
     xSql = xSql & " ,[店舗CD]"
     xSql = xSql & " ,[部門CD]"
@@ -251,8 +247,8 @@ Function afInsertWkCommentData()
     xSql = xSql & " ,[ﾕｰｻﾞID]"
     xSql = xSql & " ,[更新日付]"
     xSql = xSql & " ) SELECT "
-    xSql = xSql & "  ? AS [AspitID] "
-    xSql = xSql & " ,? AS [作成日時] "
+    xSql = xSql & "  ? AS [作成日時] "
+    xSql = xSql & " ,? AS [AspitID] "
     xSql = xSql & " ,TMP.[企業CD] "
     xSql = xSql & " ,TMP.[店舗CD] "
     xSql = xSql & " ,TMP.[部門CD] "
@@ -268,8 +264,8 @@ Function afInsertWkCommentData()
     xSql = xSql & " ,TMP.[追加配送区分] "
     xSql = xSql & " ,TMP.[ﾕｰｻﾞID] "
     xSql = xSql & " ,TMP.[更新日付] "
-    Call xParameterList.AddVarchar(apstrAspitID, 60)            'AspitID
     Call xParameterList.AddVarchar(apstrCreateDateTime, 19)     '作成日時
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID
     
     xSql = xSql & " FROM ( "
     '--締済コメントの取得
@@ -406,12 +402,13 @@ Function afGetHatchuComment()
         xSql = xSql & "     ,[WH_発注ｺﾒﾝﾄF].[納品日] "
         xSql = xSql & "     ,[WH_発注ｺﾒﾝﾄF].[追加配送区分] "
         xSql = xSql & "     FROM [WH_発注ｺﾒﾝﾄF] WITH (NOLOCK) "
-        xSql = xSql & "     WHERE [WH_発注ｺﾒﾝﾄF].[AspitID] = ? "
-        xSql = xSql & "         AND [WH_発注ｺﾒﾝﾄF].[作成日時] = ? "
+        xSql = xSql & "     WHERE [WH_発注ｺﾒﾝﾄF].[作成日時] = ? "
+        xSql = xSql & "         AND [WH_発注ｺﾒﾝﾄF].[AspitID] = ? "
         xSql = xSql & "         AND [WH_発注ｺﾒﾝﾄF].[追加配送区分] = 1 "
         xSql = xSql & "         AND [WH_発注ｺﾒﾝﾄF].[締ﾌﾗｸﾞ] = 1 "
-    Call xParameterList.AddVarchar(apstrAspitID, 60)            'AspitID
     Call xParameterList.AddVarchar(apstrCreateDateTime, 19)     '作成日時
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID
+
         xSql = xSql & " ) AS TMP_入力件数用 "
         xSql = xSql & " ON [WH_発注ｺﾒﾝﾄF].[企業CD] = TMP_入力件数用.[企業CD] "
         xSql = xSql & " AND [WH_発注ｺﾒﾝﾄF].[店舗CD] = TMP_入力件数用.[店舗CD] "
@@ -420,11 +417,11 @@ Function afGetHatchuComment()
         xSql = xSql & " AND [WH_発注ｺﾒﾝﾄF].[配送ﾊﾟﾀｰﾝCD] = TMP_入力件数用.[配送ﾊﾟﾀｰﾝCD] "
         xSql = xSql & " AND [WH_発注ｺﾒﾝﾄF].[納品日] = TMP_入力件数用.[納品日] "
     End If
-    xSql = xSql & " WHERE [WH_発注ｺﾒﾝﾄF].[AspitID] = ? "
-    xSql = xSql & "     AND [WH_発注ｺﾒﾝﾄF].[作成日時] = ? "
-    Call xParameterList.AddVarchar(apstrAspitID, 60)            'AspitID
+    xSql = xSql & " WHERE [WH_発注ｺﾒﾝﾄF].[作成日時] = ? "
+    xSql = xSql & "     AND [WH_発注ｺﾒﾝﾄF].[AspitID] = ? "
     Call xParameterList.AddVarchar(apstrCreateDateTime, 19)     '作成日時
-    
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID
+
     xSql = xSql & " GROUP BY "
     xSql = xSql & " [WH_発注ｺﾒﾝﾄF].[納品日] "
     xSql = xSql & ",[WH_発注ｺﾒﾝﾄF].[発注ｺﾒﾝﾄ] "
@@ -499,11 +496,11 @@ Function afUpdateWkCommentData()
     Call xParameterList.AddVarchar(xstrComment, 200)                                '発注ｺﾒﾝﾄ
     Call xParameterList.AddVarchar(xstrUserId, 8)                                   'ﾕｰｻﾞID
     Call xParameterList.AddVarchar(xstrUpdateTime, 19)                              '更新日付
-    xSql = xSql & " WHERE [WH_発注ｺﾒﾝﾄF].[AspitID] = ? "
-    xSql = xSql & "     AND [WH_発注ｺﾒﾝﾄF].[作成日時] = ? "
+    xSql = xSql & " WHERE [WH_発注ｺﾒﾝﾄF].[作成日時] = ? "
+    xSql = xSql & "     AND [WH_発注ｺﾒﾝﾄF].[AspitID] = ? "
     xSql = xSql & "     AND [WH_発注ｺﾒﾝﾄF].[締ﾌﾗｸﾞ] = 0 "
-    Call xParameterList.AddVarchar(apstrAspitID, 60)            'AspitID
     Call xParameterList.AddVarchar(apstrCreateDateTime, 19)     '作成日時
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID
 
     xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xTempCnt, "afUpdateWkCommentData(comment_ajax_vbs.asp)", apstrLogName,apblnConst_DebugMode)
     If xResultCode <> SQL_SUCCESS Then
