@@ -437,7 +437,7 @@ On Error Resume Next
 	'**** JOIN ****
 	xSql = xSql & "   LEFT JOIN M_社員 "
 	xSql = xSql & "     ON M_社員.企業CD = " & aplngKigyoCd
-	xSql = xSql & "    AND M_社員.表示用社員CD = " & aplngShainCd
+	xSql = xSql & "    AND M_社員.社員CD = " & apstrNaibuShainCD
 	'**** JOIN ****
 	xSql = xSql & "   LEFT JOIN E_勤怠F "
 	xSql = xSql & "     ON Z_年月日.年月日 = E_勤怠F.年月日 "
@@ -1030,7 +1030,7 @@ On Error Resume Next
 		xSql = xSql & ", '" & apstrUpdateData(P_CON_UPDATE_SHUKKIN ,xIdx) & "' "
 		xSql = xSql & ", '" & apstrUpdateData(P_CON_UPDATE_TAIKIN ,xIdx) & "' "
 		xSql = xSql & ",  " & apstrUpdateData(P_CON_UPDATE_FLAG ,xIdx)
-        xSql = xSql & ", "  & xData(3,0)
+        xSql = xSql & ", "  & xData(24,0)
 		xSql = xSql & " ) "
 		'**** 実行 ****
 		objConn.EXECUTE xSql,xCount
