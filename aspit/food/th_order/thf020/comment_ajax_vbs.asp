@@ -317,8 +317,8 @@ Function afInsertWkCommentData()
     xSql = xSql & "     ,'' AS [ﾕｰｻﾞID] "
     xSql = xSql & "     ,'' AS [更新日付] "
     xSql = xSql & "     FROM [WH_発注入力更新2014] AS Wk_発注入力 WITH(NOLOCK) "
-    xSql = xSql & "     WHERE Wk_発注入力.[SESSIONID] = ? "
-    xSql = xSql & "         AND Wk_発注入力.[作成日時] = ? "
+    xSql = xSql & "     WHERE Wk_発注入力.[作成日時] = ? "
+    xSql = xSql & "         AND Wk_発注入力.[AspitID] = ? "
     xSql = xSql & "         AND Wk_発注入力.[企業CD] = ? "
     xSql = xSql & "         AND Wk_発注入力.[店舗CD] = ? "
     xSql = xSql & "         AND Wk_発注入力.[部門CD] = ? "
@@ -327,8 +327,8 @@ Function afInsertWkCommentData()
     xSql = xSql & "         AND Wk_発注入力.[納品日] = ? "
     xSql = xSql & " ) AS TMP"
     
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID
     Call xParameterList.AddVarchar(xstrWH_HatchuNyuryoku_CreateDate, 19)     '作成日時
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID
     Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   '企業CD
     Call xParameterList.AddNumeric(apintTenpoCD, 4, 0)          '店舗CD
     Call xParameterList.AddNumeric(apintBumonCD, 4, 0)          '部門CD
