@@ -598,7 +598,8 @@ End Function
 '*	更新履歴  : Rev.11.7.13 新規作成 by 田坂
 '*			  : Rev 12.1.26 NEC/日幸商事(No337)　対応　by　高木
 '*            : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
-'*            : Rev 21.6.10   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
+'*            : Rev 21.6.10  No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
+'*            : Rev 21.8.5   No.208 NEC集信売上区分取込処理拡張の件（s-1087) 支払明細1が存在せず、支払明細2だけ存在する場合に正しく表示されるよう対応 by 西野
 '************************************************************************
 Function afInsertWorkData()
 	Const CON_NEBIKI_MAX1 = 15
@@ -1271,36 +1272,31 @@ Function afInsertWorkData()
 		xWkSql = xWkSql & "         FROM"
 		xWkSql = xWkSql & "             ( "
 		xWkSql = xWkSql & "                 SELECT"
-		'xWkSql = xWkSql & "                     A.企業CD"
-		'xWkSql = xWkSql & "                     , A.店舗CD"
-		'xWkSql = xWkSql & "                     , A." & xDateColumn
-		'TO-DO
         xWkSql = xWkSql & "                       ISNULL(A.企業CD,A2.企業CD) AS 企業CD"
 		xWkSql = xWkSql & "                     , ISNULL(A.店舗CD,A2.店舗CD) AS 店舗CD"
 		xWkSql = xWkSql & "                     , ISNULL(A." & xDateColumn & ",A2." & xDateColumn & ") AS " & xDateColumn
-        'TO-DO
-		xWkSql = xWkSql & "                     , A.計0回数"
-		xWkSql = xWkSql & "                     , A.計1回数"
-		xWkSql = xWkSql & "                     , A.計2回数"
-		xWkSql = xWkSql & "                     , A.計3回数"
-		xWkSql = xWkSql & "                     , A.計4回数"
-		xWkSql = xWkSql & "                     , A.計5回数"
-		xWkSql = xWkSql & "                     , A.計6回数"
-		xWkSql = xWkSql & "                     , A.計7回数"
-		xWkSql = xWkSql & "                     , A.計8回数"
-		xWkSql = xWkSql & "                     , A.計9回数"
-		xWkSql = xWkSql & "                     , A.計10回数"
-		xWkSql = xWkSql & "                     , A.計11回数"
-		xWkSql = xWkSql & "                     , A.計12回数"
-		xWkSql = xWkSql & "                     , A.計13回数"
-		xWkSql = xWkSql & "                     , A.計14回数"
-		xWkSql = xWkSql & "                     , A.計15回数"
-		xWkSql = xWkSql & "                     , A.計16回数"
-		xWkSql = xWkSql & "                     , A.計17回数"
-		xWkSql = xWkSql & "                     , A.計18回数"
-		xWkSql = xWkSql & "                     , A.計19回数"
-		xWkSql = xWkSql & "                     , A.計20回数"
-		xWkSql = xWkSql & "                     , A.計21回数"
+		xWkSql = xWkSql & "                     , ISNULL(A.計0回数,0) AS 計0回数"
+		xWkSql = xWkSql & "                     , ISNULL(A.計1回数,0) AS 計1回数"
+		xWkSql = xWkSql & "                     , ISNULL(A.計2回数,0) AS 計2回数"
+		xWkSql = xWkSql & "                     , ISNULL(A.計3回数,0) AS 計3回数"
+		xWkSql = xWkSql & "                     , ISNULL(A.計4回数,0) AS 計4回数"
+		xWkSql = xWkSql & "                     , ISNULL(A.計5回数,0) AS 計5回数"
+		xWkSql = xWkSql & "                     , ISNULL(A.計6回数,0) AS 計6回数"
+		xWkSql = xWkSql & "                     , ISNULL(A.計7回数,0) AS 計7回数"
+		xWkSql = xWkSql & "                     , ISNULL(A.計8回数,0) AS 計8回数"
+		xWkSql = xWkSql & "                     , ISNULL(A.計9回数,0) AS 計9回数"
+		xWkSql = xWkSql & "                     , ISNULL(A.計10回数,0) AS 計10回数"
+		xWkSql = xWkSql & "                     , ISNULL(A.計11回数,0) AS 計11回数"
+		xWkSql = xWkSql & "                     , ISNULL(A.計12回数,0) AS 計12回数"
+		xWkSql = xWkSql & "                     , ISNULL(A.計13回数,0) AS 計13回数"
+		xWkSql = xWkSql & "                     , ISNULL(A.計14回数,0) AS 計14回数"
+		xWkSql = xWkSql & "                     , ISNULL(A.計15回数,0) AS 計15回数"
+		xWkSql = xWkSql & "                     , ISNULL(A.計16回数,0) AS 計16回数"
+		xWkSql = xWkSql & "                     , ISNULL(A.計17回数,0) AS 計17回数"
+		xWkSql = xWkSql & "                     , ISNULL(A.計18回数,0) AS 計18回数"
+		xWkSql = xWkSql & "                     , ISNULL(A.計19回数,0) AS 計19回数"
+		xWkSql = xWkSql & "                     , ISNULL(A.計20回数,0) AS 計20回数"
+		xWkSql = xWkSql & "                     , ISNULL(A.計21回数,0) AS 計21回数"
 		xWkSql = xWkSql & "                     , A2.計22回数"
 		xWkSql = xWkSql & "                     , A2.計23回数"
 		xWkSql = xWkSql & "                     , A2.計24回数"
@@ -1379,30 +1375,33 @@ Function afInsertWorkData()
 		xWkSql = xWkSql & "                     , A2.計97回数"
 		xWkSql = xWkSql & "                     , A2.計98回数"
 		xWkSql = xWkSql & "                     , A2.計99回数"
-    	'TO-DO
-        'xWkSql = xWkSql & "                 FROM "
-		'xWkSql = xWkSql & "                     " & xTempTable
-		'xWkSql = xWkSql & "                     LEFT JOIN "
-		'xWkSql = xWkSql & "                     " & xTempTable2
-		'xWkSql = xWkSql & "                         ON A.企業CD = A2.企業CD "
-		'xWkSql = xWkSql & "                         AND A.店舗CD = A2.店舗CD "
-		'xWkSql = xWkSql & "                         AND A." & xDateColumn & " = A2." & xDateColumn
-		'xWkSql = xWkSql & "                 WHERE"
-        'xWkSql = xWkSql & "						A.企業CD = " & apstrLoopKigyoCd
-        'xWkSql = xWkSql & "					AND A.店舗CD IN ( " & apstrLoopTenpoCdCSV & ")"
-		'xWkSql = xWkSql & "					AND A." & xDateColumn & " BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
-
-       	xWkSql = xWkSql & "                 FROM "
-		xWkSql = xWkSql & "                     (SELECT 企業CD,店舗CD," & xDateColumn & " FROM " & xTempTable
-        xWkSql = xWkSql & "                       WHERE 企業CD=" & apstrLoopKigyoCd & " AND 店舗CD IN (" & apstrLoopTenpoCdCSV & ")"
-        xWkSql = xWkSql & "                         AND " & xDateColumn & " BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
-		xWkSql = xWkSql & "                     UNION "
-		xWkSql = xWkSql & "                      SELECT 企業CD,店舗CD," & xDateColumn & " FROM " & xTempTable2
-        xWkSql = xWkSql & "                       WHERE 企業CD=" & apstrLoopKigyoCd & " AND 店舗CD IN (" & apstrLoopTenpoCdCSV & ")"
-        xWkSql = xWkSql & "                         AND " & xDateColumn & " BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "')期間TMP"
-        xWkSql = xWkSql & "                        LEFT JOIN " & xTempTable  & " ON 期間TMP." &  xDateColumn & "= A." &  xDateColumn     
-        xWkSql = xWkSql & "                        LEFT JOIN " & xTempTable2 & " ON 期間TMP." &  xDateColumn & "= A2." &  xDateColumn
-        'TO-DO
+     	xWkSql = xWkSql & "                 FROM "
+		'xWkSql = xWkSql & "                      (SELECT M_店舗.企業CD,M_店舗.店舗CD,年月日 AS " & xDateColumn & " FROM Z_年月日 WITH(NOLOCK)"
+        'xWkSql = xWkSql & "                        CROSS JOIN M_店舗 WITH(NOLOCK) "
+        'xWkSql = xWkSql & "                        WHERE M_店舗.企業CD=" & apstrLoopKigyoCd & " AND 店舗CD IN (" & apstrLoopTenpoCdCSV & ")"
+		Select Case Cint(Request("hidJyoken"))
+        Case 1,2	'年度,月度
+    	xWkSql = xWkSql & "                      (SELECT DISTINCT M_店舗.企業CD,M_店舗.店舗CD,Left(年月日,7) AS " & xDateColumn & " FROM Z_年月日 WITH(NOLOCK)"
+        xWkSql = xWkSql & "                        CROSS JOIN M_店舗 WITH(NOLOCK) "
+        xWkSql = xWkSql & "                        WHERE M_店舗.企業CD=" & apstrLoopKigyoCd & " AND 店舗CD IN (" & apstrLoopTenpoCdCSV & ")"
+        xWkSql = xWkSql & "                          AND Left(年月日,7) BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"    
+        Case 3		'日
+		xWkSql = xWkSql & "                      (SELECT M_店舗.企業CD,M_店舗.店舗CD,年月日 AS " & xDateColumn & " FROM Z_年月日 WITH(NOLOCK)"
+        xWkSql = xWkSql & "                        CROSS JOIN M_店舗 WITH(NOLOCK) "
+        xWkSql = xWkSql & "                        WHERE M_店舗.企業CD=" & apstrLoopKigyoCd & " AND 店舗CD IN (" & apstrLoopTenpoCdCSV & ")"
+      	xWkSql = xWkSql & "                          AND 年月日 BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
+        End Select
+        xWkSql = xWkSql & "                       )期間TMP "  
+        xWkSql = xWkSql & "                        LEFT JOIN (SELECT * FROM " & xTempTable & " WHERE 企業CD=" & apstrLoopKigyoCd & " AND 店舗CD IN (" & apstrLoopTenpoCdCSV & ")"
+        xWkSql = xWkSql & "                                      AND " & xDateColumn & " BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "') A "
+        xWkSql = xWkSql & "                               ON 期間TMP.企業CD = A.企業CD "
+        xWkSql = xWkSql & "                              AND 期間TMP.店舗CD = A.店舗CD "
+        xWkSql = xWkSql & "                              AND 期間TMP." &  xDateColumn & "= A." &  xDateColumn 
+        xWkSql = xWkSql & "                        LEFT JOIN (SELECT * FROM " & xTempTable2 & " WHERE 企業CD=" & apstrLoopKigyoCd & " AND 店舗CD IN (" & apstrLoopTenpoCdCSV & ")"
+        xWkSql = xWkSql & "                                      AND " & xDateColumn & " BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "') A2"
+        xWkSql = xWkSql & "                               ON 期間TMP.企業CD = A2.企業CD "
+        xWkSql = xWkSql & "                              AND 期間TMP.店舗CD = A2.店舗CD "
+        xWkSql = xWkSql & "                              AND 期間TMP." &  xDateColumn & "= A2." &  xDateColumn 
 		xWkSql = xWkSql & "             ) P UNPIVOT( "
 		xWkSql = xWkSql & "                 計回数 FOR COLNAME IN ( "
 		xWkSql = xWkSql & "                       計0回数"
@@ -1525,36 +1524,31 @@ Function afInsertWorkData()
 		xWkSql = xWkSql & "         FROM"
 		xWkSql = xWkSql & "             ( "
 		xWkSql = xWkSql & "                 SELECT"
-        'TO-DO
-		'xWkSql = xWkSql & "                       A.企業CD"
-		'xWkSql = xWkSql & "                     , A.店舗CD"
-		'xWkSql = xWkSql & "                     , A." & xDateColumn
         xWkSql = xWkSql & "                       ISNULL(A.企業CD,A2.企業CD) AS 企業CD"
 		xWkSql = xWkSql & "                     , ISNULL(A.店舗CD,A2.店舗CD) AS 店舗CD"
 		xWkSql = xWkSql & "                     , ISNULL(A." & xDateColumn & ",A2." & xDateColumn & ") AS " & xDateColumn
-        'TO-DO
-		xWkSql = xWkSql & "                     , A.計0金額"
-		xWkSql = xWkSql & "                     , A.計1金額"
-		xWkSql = xWkSql & "                     , A.計2金額"
-		xWkSql = xWkSql & "                     , A.計3金額"
-		xWkSql = xWkSql & "                     , A.計4金額"
-		xWkSql = xWkSql & "                     , A.計5金額"
-		xWkSql = xWkSql & "                     , A.計6金額"
-		xWkSql = xWkSql & "                     , A.計7金額"
-		xWkSql = xWkSql & "                     , A.計8金額"
-		xWkSql = xWkSql & "                     , A.計9金額"
-		xWkSql = xWkSql & "                     , A.計10金額"
-		xWkSql = xWkSql & "                     , A.計11金額"
-		xWkSql = xWkSql & "                     , A.計12金額"
-		xWkSql = xWkSql & "                     , A.計13金額"
-		xWkSql = xWkSql & "                     , A.計14金額"
-		xWkSql = xWkSql & "                     , A.計15金額"
-		xWkSql = xWkSql & "                     , A.計16金額"
-		xWkSql = xWkSql & "                     , A.計17金額"
-		xWkSql = xWkSql & "                     , A.計18金額"
-		xWkSql = xWkSql & "                     , A.計19金額"
-		xWkSql = xWkSql & "                     , A.計20金額"
-		xWkSql = xWkSql & "                     , A.計21金額"
+    	xWkSql = xWkSql & "                     , ISNULL(A.計0金額,0) AS 計0金額"
+		xWkSql = xWkSql & "                     , ISNULL(A.計1金額,0) AS 計1金額"
+		xWkSql = xWkSql & "                     , ISNULL(A.計2金額,0) AS 計2金額"
+		xWkSql = xWkSql & "                     , ISNULL(A.計3金額,0) AS 計3金額"
+		xWkSql = xWkSql & "                     , ISNULL(A.計4金額,0) AS 計4金額"
+		xWkSql = xWkSql & "                     , ISNULL(A.計5金額,0) AS 計5金額"
+		xWkSql = xWkSql & "                     , ISNULL(A.計6金額,0) AS 計6金額"
+		xWkSql = xWkSql & "                     , ISNULL(A.計7金額,0) AS 計7金額"
+		xWkSql = xWkSql & "                     , ISNULL(A.計8金額,0) AS 計8金額"
+		xWkSql = xWkSql & "                     , ISNULL(A.計9金額,0) AS 計9金額"
+		xWkSql = xWkSql & "                     , ISNULL(A.計10金額,0) AS 計10金額"
+		xWkSql = xWkSql & "                     , ISNULL(A.計11金額,0) AS 計11金額"
+		xWkSql = xWkSql & "                     , ISNULL(A.計12金額,0) AS 計12金額"
+		xWkSql = xWkSql & "                     , ISNULL(A.計13金額,0) AS 計13金額"
+		xWkSql = xWkSql & "                     , ISNULL(A.計14金額,0) AS 計14金額"
+		xWkSql = xWkSql & "                     , ISNULL(A.計15金額,0) AS 計15金額"
+		xWkSql = xWkSql & "                     , ISNULL(A.計16金額,0) AS 計16金額"
+		xWkSql = xWkSql & "                     , ISNULL(A.計17金額,0) AS 計17金額"
+		xWkSql = xWkSql & "                     , ISNULL(A.計18金額,0) AS 計18金額"
+		xWkSql = xWkSql & "                     , ISNULL(A.計19金額,0) AS 計19金額"
+		xWkSql = xWkSql & "                     , ISNULL(A.計20金額,0) AS 計20金額"
+		xWkSql = xWkSql & "                     , ISNULL(A.計21金額,0) AS 計21金額"
 		xWkSql = xWkSql & "                     , A2.計22金額"
 		xWkSql = xWkSql & "                     , A2.計23金額"
 		xWkSql = xWkSql & "                     , A2.計24金額"
@@ -1632,34 +1626,34 @@ Function afInsertWorkData()
 		xWkSql = xWkSql & "                     , A2.計96金額"
 		xWkSql = xWkSql & "                     , A2.計97金額"
 		xWkSql = xWkSql & "                     , A2.計98金額"
-		xWkSql = xWkSql & "                     , A2.計99金額"
-		
-        'TO-DO
-       ' xWkSql = xWkSql & "                 FROM"
-		'xWkSql = xWkSql & "                     " & xTempTable
-		'xWkSql = xWkSql & "                     LEFT JOIN "
-		'xWkSql = xWkSql & "                     " & xTempTable2
-		'xWkSql = xWkSql & "                         ON A.企業CD = A2.企業CD "
-		'xWkSql = xWkSql & "                         AND A.店舗CD = A2.店舗CD "
-		'xWkSql = xWkSql & "                         AND A." & xDateColumn & " = A2." & xDateColumn
-		'xWkSql = xWkSql & "                 WHERE"
-        'xWkSql = xWkSql & "						A.企業CD = " & apstrLoopKigyoCd
-        'xWkSql = xWkSql & "					AND A.店舗CD IN ( " & apstrLoopTenpoCdCSV & ")"
-		'xWkSql = xWkSql & "					AND A." & xDateColumn & " BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
-	    xWkSql = xWkSql & "                 FROM "
-		xWkSql = xWkSql & "                     (SELECT 企業CD,店舗CD," & xDateColumn & " FROM " & xTempTable
-        xWkSql = xWkSql & "                       WHERE 企業CD=" & apstrLoopKigyoCd & " AND 店舗CD IN (" & apstrLoopTenpoCdCSV & ")"
-        xWkSql = xWkSql & "                         AND " & xDateColumn & " BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
-		xWkSql = xWkSql & "                     UNION "
-		xWkSql = xWkSql & "                      SELECT 企業CD,店舗CD," & xDateColumn & " FROM " & xTempTable2
-        xWkSql = xWkSql & "                       WHERE 企業CD=" & apstrLoopKigyoCd & " AND 店舗CD IN (" & apstrLoopTenpoCdCSV & ")"
-        xWkSql = xWkSql & "                         AND " & xDateColumn & " BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "')期間TMP"
-        xWkSql = xWkSql & "                        LEFT JOIN " & xTempTable  & " ON 期間TMP." &  xDateColumn & "= A." &  xDateColumn     
-        xWkSql = xWkSql & "                        LEFT JOIN " & xTempTable2 & " ON 期間TMP." &  xDateColumn & "= A2." &  xDateColumn
-        'xWkSql = xWkSql & "                       WHERE A.企業CD=A2.企業CD AND A.店舗CD=A2.店舗CD AND A." &  xDateColumn & "= A2." &  xDateColumn  
-                               
-       'TO-DO	
-
+		xWkSql = xWkSql & "                     , A2.計99金額"	
+      	xWkSql = xWkSql & "                 FROM "
+		' = xWkSql & "                      (SELECT M_店舗.企業CD,M_店舗.店舗CD,年月日 AS " & xDateColumn & " FROM Z_年月日 WITH(NOLOCK)"
+        'xWkSql = xWkSql & "                        CROSS JOIN M_店舗 WITH(NOLOCK) "
+        'xWkSql = xWkSql & "                        WHERE M_店舗.企業CD=" & apstrLoopKigyoCd & " AND 店舗CD IN (" & apstrLoopTenpoCdCSV & ")"
+		Select Case Cint(Request("hidJyoken"))
+        Case 1,2	'年度,月度
+		xWkSql = xWkSql & "                      (SELECT DISTINCT M_店舗.企業CD,M_店舗.店舗CD,Left(年月日,7) AS " & xDateColumn & " FROM Z_年月日 WITH(NOLOCK)"
+        xWkSql = xWkSql & "                        CROSS JOIN M_店舗 WITH(NOLOCK) "
+        xWkSql = xWkSql & "                        WHERE M_店舗.企業CD=" & apstrLoopKigyoCd & " AND 店舗CD IN (" & apstrLoopTenpoCdCSV & ")"
+        xWkSql = xWkSql & "                          AND Left(年月日,7) BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"    
+        Case 3		'日
+    	xWkSql = xWkSql & "                      (SELECT M_店舗.企業CD,M_店舗.店舗CD,年月日 AS " & xDateColumn & " FROM Z_年月日 WITH(NOLOCK)"
+        xWkSql = xWkSql & "                        CROSS JOIN M_店舗 WITH(NOLOCK) "
+        xWkSql = xWkSql & "                        WHERE M_店舗.企業CD=" & apstrLoopKigyoCd & " AND 店舗CD IN (" & apstrLoopTenpoCdCSV & ")"
+        xWkSql = xWkSql & "                          AND 年月日 BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
+        End Select
+        xWkSql = xWkSql & "                       )期間TMP "  
+        xWkSql = xWkSql & "                        LEFT JOIN (SELECT * FROM " & xTempTable & " WHERE 企業CD=" & apstrLoopKigyoCd & " AND 店舗CD IN (" & apstrLoopTenpoCdCSV & ")"
+        xWkSql = xWkSql & "                                      AND " & xDateColumn & " BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "') A "
+        xWkSql = xWkSql & "                               ON 期間TMP.企業CD = A.企業CD "
+        xWkSql = xWkSql & "                              AND 期間TMP.店舗CD = A.店舗CD "
+        xWkSql = xWkSql & "                              AND 期間TMP." &  xDateColumn & "= A." &  xDateColumn 
+        xWkSql = xWkSql & "                        LEFT JOIN (SELECT * FROM " & xTempTable2 & " WHERE 企業CD=" & apstrLoopKigyoCd & " AND 店舗CD IN (" & apstrLoopTenpoCdCSV & ")"
+        xWkSql = xWkSql & "                                      AND " & xDateColumn & " BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "') A2"
+        xWkSql = xWkSql & "                               ON 期間TMP.企業CD = A2.企業CD "
+        xWkSql = xWkSql & "                              AND 期間TMP.店舗CD = A2.店舗CD "
+        xWkSql = xWkSql & "                              AND 期間TMP." &  xDateColumn & "= A2." &  xDateColumn                               
         xWkSql = xWkSql & "             ) P UNPIVOT( "
 		xWkSql = xWkSql & "                 計金額 FOR COLNAME IN ( "
 		xWkSql = xWkSql & "                       計0金額"
@@ -1841,7 +1835,7 @@ Function afInsertWorkData()
 		xWkSql = xWkSql & "                 M.企業CD = KAI.企業CD "
 		xWkSql = xWkSql & "                 AND M.店舗CD = KAI.店舗CD"
 		xWkSql = xWkSql & "         ) "
-		Call asOutputLogTxt("afInsertWorkData","crw.asp",xWkSql,"")
+		
 		xPOSShiharaiDataSql = xWkSql 
 		
 		'--- 表示対象のｸﾚｼﾞｯﾄ売上ﾃﾞｰﾀがある場合
@@ -1907,8 +1901,7 @@ Function afInsertWorkData()
 			xWkSql = xWkSql & " WHERE "
 			xWkSql = xWkSql & "			0 <> WK_差分.差分回数"
 			xWkSql = xWkSql & "		OR  0 <> WK_差分.差分金額"
-            'TO-DO
-            Call asOutputLogTxt("afInsertWorkData","crw.asp",xWkSql,"")
+
 			
 			'SQL実行
 			Select Case cfMkArraySearchData(xWkSql, xintTempCnt, xSubtractDat, False)
