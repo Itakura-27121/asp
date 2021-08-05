@@ -1,4 +1,4 @@
-<!-- Rev 12.9.18 -->
+<!-- Rev 21.7.28 -->
 <!--#INCLUDE FILE="../../../common_t/timerecorder/include.asp"-->	<%' timerecorder共通%>
 <!--#INCLUDE FILE="setPassword_js.asp"-->
 <!--#INCLUDE FILE="../vbs_vbscript.asp"-->
@@ -132,8 +132,6 @@ Sub csSetPassWord_Main(ByVal vKigyoCode, ByVal vShainCode, ByVal vProgramId)
 '*            : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 
-Dim apstrNaibuShainCD	'M_社員.表示用社員CDからM_社員.社員CDに変換した値
-
 	'エラーCD初期化
 	apstrSetPassWord_ErrorCd = 0
 	'パスワードチェックフラグ初期化
@@ -172,10 +170,12 @@ Dim apstrNaibuShainCD	'M_社員.表示用社員CDからM_社員.社員CDに変換した値
 		'DB接続エラー
 		apstrSetPassWord_ErrorCd = P_CON_PASSWORD_ERR_DB_ERROR
 	Else
+        
+        '初期表示の場合、(検索条件の)表示用社員CDから社員CDを取得
         If CStr(Trim(Request("hidSetPassWord_KigyoCode"))) = "" Then
-            '(検索条件の)表示用社員CDから社員CDを取得　apstrSetPassWord_ShainCdに入れる
             If Not cfGetNaibuShainCD(apstrSetPassWord_KigyoCd, apstrSetPassWord_ShainCd, apstrSetPassWord_ShainCd) Then Exit Sub
         End If
+
 		'データ取得
 		Call csSetPassWord_DataMain()
 

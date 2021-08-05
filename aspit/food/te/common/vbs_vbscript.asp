@@ -11,7 +11,7 @@
 '*              : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 %>
-<!-- Rev 13.3.13 -->
+<!-- Rev 21.7.28 -->
 <%
 Function cfUpdateKintaiJinkenhi(ByVal vSessionId, ByVal vCreateDate, ByVal vUserId, ByVal vKigyoCode, ByVal vDateFrom, ByVal vDateTo)
 '************************************************************************
@@ -1042,8 +1042,10 @@ End Function
 Function cfGetNaibuShainCD(ByVal vKigyoCd, ByVal vHyojiShainCd, ByRef vNaibuShainCd)
 '************************************************************************
 '*  関数名　　　: Function cfGetNaibuSyainCD()
-'*  機能概要　　: 表示用社員CDを内部用社員CDに変換し、変数で返す
-'*  引数　　　　: 無し
+'*  機能概要　　: 表示用社員CDを内部用社員CDに変換し、引数で返す
+'*  引数　　　　: vKigyoCd:企業CD
+'*      　　　　: vHyojiShainCd:表示用社員CD
+'*      　　　　: vNaibuShainCd:内部用社員CD(社員CD)
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 21.7.28  新規作成　 by 川上
