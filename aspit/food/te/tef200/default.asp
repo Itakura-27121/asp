@@ -43,6 +43,11 @@ Sub asMain()
 	aplngShainCd  = CStr(Trim(Request("ShainCode")))
 	apstrDateFrom = CStr(Trim(Request("DateFrom")))
 	apstrDateTo   = CStr(Trim(Request("DateTo")))
+    'TODOÅ@âº
+    aplngKigyoCd  = 1005
+    aplngShainCd  = 22
+    apstrDateFrom = "2021/07/01"
+    apstrDateTo   = "2021/07/30"
 
 	'DBê⁄ë±
 	If Not cfConnectDatabase() Then
