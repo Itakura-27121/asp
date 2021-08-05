@@ -1376,9 +1376,6 @@ Function afInsertWorkData()
 		xWkSql = xWkSql & "                     , A2.計98回数"
 		xWkSql = xWkSql & "                     , A2.計99回数"
      	xWkSql = xWkSql & "                 FROM "
-		'xWkSql = xWkSql & "                      (SELECT M_店舗.企業CD,M_店舗.店舗CD,年月日 AS " & xDateColumn & " FROM Z_年月日 WITH(NOLOCK)"
-        'xWkSql = xWkSql & "                        CROSS JOIN M_店舗 WITH(NOLOCK) "
-        'xWkSql = xWkSql & "                        WHERE M_店舗.企業CD=" & apstrLoopKigyoCd & " AND 店舗CD IN (" & apstrLoopTenpoCdCSV & ")"
 		Select Case Cint(Request("hidJyoken"))
         Case 1,2	'年度,月度
     	xWkSql = xWkSql & "                      (SELECT DISTINCT M_店舗.企業CD,M_店舗.店舗CD,Left(年月日,7) AS " & xDateColumn & " FROM Z_年月日 WITH(NOLOCK)"
@@ -1628,9 +1625,6 @@ Function afInsertWorkData()
 		xWkSql = xWkSql & "                     , A2.計98金額"
 		xWkSql = xWkSql & "                     , A2.計99金額"	
       	xWkSql = xWkSql & "                 FROM "
-		' = xWkSql & "                      (SELECT M_店舗.企業CD,M_店舗.店舗CD,年月日 AS " & xDateColumn & " FROM Z_年月日 WITH(NOLOCK)"
-        'xWkSql = xWkSql & "                        CROSS JOIN M_店舗 WITH(NOLOCK) "
-        'xWkSql = xWkSql & "                        WHERE M_店舗.企業CD=" & apstrLoopKigyoCd & " AND 店舗CD IN (" & apstrLoopTenpoCdCSV & ")"
 		Select Case Cint(Request("hidJyoken"))
         Case 1,2	'年度,月度
 		xWkSql = xWkSql & "                      (SELECT DISTINCT M_店舗.企業CD,M_店舗.店舗CD,Left(年月日,7) AS " & xDateColumn & " FROM Z_年月日 WITH(NOLOCK)"
