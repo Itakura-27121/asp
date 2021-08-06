@@ -541,6 +541,7 @@ Function afGetTargetShokuzaiData(ByVal vCreateDateTime _
 '*              : Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 17.10.4  No.17_052 食材マスタの中間テーブル構築(s-768) by 鈴木
 '*              : Rev 19.5.24  No.18_015 軽減税率対応(s-57) - ②受発注：入力機能 by 吉村み
+'*              : Rev 21.8.5   No.253 SESSIONID削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -2297,7 +2298,7 @@ Function afInsert_G_NyukaYoteiF(ByVal vCreateDateTime _
 '*  備考        : 
 '*  更新履歴    : Rev 14.11.19 新規作成 by 森川
 '*              : Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
-'*              : Rev 21.8.5   No.253 SESSIONID削除 AspitID追加 by 横尾  
+'*              : Rev 21.8.6   No.253 SESSIONID削除 AspitID追加 by 横尾  
 '************************************************************************
 
     Dim xSql
@@ -2545,6 +2546,7 @@ Function afInsert_H_HatchuF_Haiso(ByVal vCreateDateTime _
 '*  備考        : 配送部門への発注時に使用
 '*  更新履歴    : Rev 14.11.19 新規作成 by 森川
 '*              : Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 21.8.5   No.253 SESSIONID削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList

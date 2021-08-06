@@ -188,6 +188,7 @@ End Function
 '*  備考        : 
 '*  更新履歴    : Rev 13.12.23 新規作成 by 田坂
 '*              : Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 21.8.5   No.253 SESSIONID削除 AspitID追加 by 横尾  
 '************************************************************************
 Function afGetWorkTekiyoData()
 	Dim xSql
@@ -211,8 +212,8 @@ Function afGetWorkTekiyoData()
     xSql = xSql & "        AND M.店舗CD = W.店舗CD  "
     xSql = xSql & "        AND M.部門CD = W.部門CD  "
     xSql = xSql & "WHERE "
-    xSql = xSql & "    W.SESSIONID = ? "
-    xSql = xSql & "    AND W.作成日時 = ? "
+    xSql = xSql & "    W.作成日時 = ? "
+    xSql = xSql & "    AND W.AspitID = ? "
     xSql = xSql & "    AND W.企業CD = ? "
     xSql = xSql & "    AND W.店舗CD = ? "
     If Request("intZenBumonFlag") = 0 Then
@@ -223,8 +224,8 @@ Function afGetWorkTekiyoData()
     xSql = xSql & "    AND W.配送部門CD = ? "
     xSql = xSql & "    AND W.配送ﾊﾟﾀｰﾝCD = ? "
 
-    Call xParameterList.AddVarchar(Session.SessionID, 20)                 'SESSIONID
     Call xParameterList.AddVarchar(Request("strCreateDateTime"), 19)      '作成日時
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)                'AspitID
     Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)             '企業CD
     Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)           '店舗CD
     If Request("intZenBumonFlag") = 0 Then
@@ -262,6 +263,7 @@ Function afUpdateTekiyo()
 '*  備考        : 
 '*  更新履歴    : Rev 13.12.23 新規作成 by 田坂
 '*              : Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 21.8.6   No.253 SESSIONID削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xTempCnt
@@ -305,8 +307,8 @@ Function afUpdateTekiyo()
         xSql = xSql & "    , 摘要文言 = ? "
         xSql = xSql & "    , 摘要更新ﾌﾗｸﾞ = 1 "
         xSql = xSql & "WHERE "
-        xSql = xSql & "    SESSIONID = ? "
-        xSql = xSql & "    AND 作成日時 = ? "
+        xSql = xSql & "    作成日時 = ? "
+        xSql = xSql & "    AND AspitID = ? "
         xSql = xSql & "    AND 企業CD = ? "
         xSql = xSql & "    AND 店舗CD = ? "
         xSql = xSql & "    AND 部門CD = ? "
@@ -324,8 +326,8 @@ Function afUpdateTekiyo()
         End If
         Call xParameterList.AddVarchar(xstrTekiyoMongon, 60)                  '摘要文言
 
-        Call xParameterList.AddVarchar(Session.SessionID, 20)                 'SESSIONID
         Call xParameterList.AddVarchar(Request("strCreateDateTime"), 19)      '作成日時
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)                'AspitID
         Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)             '企業CD
         Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)           '店舗CD
         Call xParameterList.AddNumeric(xArrBumonCD(xIdx), 4, 0)               '部門CD

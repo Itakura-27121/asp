@@ -328,7 +328,7 @@ Function afInsertWkCommentData()
     xSql = xSql & " ) AS TMP"
     
     Call xParameterList.AddVarchar(xstrWH_HatchuNyuryoku_CreateDate, 19)     'ì¬“ú
-    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)                   'AspitID
     Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   'Šé‹ÆCD
     Call xParameterList.AddNumeric(apintTenpoCD, 4, 0)          '“X•ÜCD
     Call xParameterList.AddNumeric(apintBumonCD, 4, 0)          '•”–åCD

@@ -1982,7 +1982,6 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork(ByVal vcurKakeritsu)
                 xSql = xSql & "    AND WH_発注入力更新2014.部門CD = ? "
             End If
 
-
             Call xParameterList.AddVarchar(apstrCreateDateTime, 19)             '作成日時
             Call xParameterList.AddVarchar(SESSION("AspitID"), 60)              'AspitID
             Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)           '企業CD
@@ -2156,7 +2155,7 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork(ByVal vcurKakeritsu)
         If Request("intZenBumonFlag") = 0 Then
             xSql = xSql & "    AND WH_発注入力更新2014.部門CD = ? "
         End If
-            
+
         Call xParameterList.AddVarchar(apstrCreateDateTime, 19)             '作成日時
         Call xParameterList.AddVarchar(SESSION("AspitID"), 60)              'AspitID
         Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)           '企業CD
@@ -2427,7 +2426,7 @@ Function afUpdateHatchuSupportColumn()
 '*  更新履歴    : Rev 14.12.24 新規作成 by 森川
 '*              : Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 19.6.18  No.19_007 イートアンド新受発注対応 by 松尾
-'*              : Rev 21.8.4   No.253 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾  
+'*              : Rev 21.8.5   No.253 SESSIONID削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xTempCnt
@@ -2746,13 +2745,13 @@ Function afUpdateHatchuSupportColumn()
     xSql = xSql & "       AND TMP_在庫.[企業食材CD] = TMP_発注入力.[食材CD] "
 
     xSql = xSql & "    WHERE"
-    xSql = xSql & "      TMP_発注入力.[SESSIONID] = ? "
-    xSql = xSql & "      AND TMP_発注入力.[作成日時] = ? "
+    xSql = xSql & "      TMP_発注入力.[作成日時] = ? "
+    xSql = xSql & "      AND TMP_発注入力.[AspitID] = ? "
     xSql = xSql & "  ) AS Wk_自動計算 "
     xSql = xSql & "    ON Wk_自動計算.[食材CD] = [WH_発注入力更新2014].[食材CD] "
     xSql = xSql & "    AND Wk_自動計算.[納品日] = [WH_発注入力更新2014].[納品日] "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)               'SESSIONID
     Call xParameterList.AddVarchar(apstrCreateDateTime, 19)             '作成日時
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)              'AspitID
     
     xSql = xSql & "WHERE "
     xSql = xSql & "  [WH_発注入力更新2014].[作成日時] = ? "
@@ -3202,7 +3201,7 @@ Function afGetWorkData()
 '*              : Rev 17.4.24  No.17_010 【タイムアウト・内部エラー改善①、③】発注済検索・全部門の場合のサブクエリの記述を修正 by 吉村
 '*              : Rev 17.8.10  No.17_043 全部門選択時におけるSQL処理速度改善 by 松尾
 '*              : Rev 19.6.18  No.19_007 イートアンド新受発注対応 by 松尾
-'*              : Rev 21.8.5   No.253 SESSIONID削除 AspitID追加 by 横尾  
+'*              : Rev 21.8.6   No.253 SESSIONID削除 AspitID追加 by 横尾  
 '************************************************************************
 	Dim xSql
 	Dim xSql_From
@@ -5174,7 +5173,7 @@ Function afGetUpdateTargetData(ByRef rReturnValue _
 '*  備考        :
 '*  更新履歴    : Rev 13.12.23 新規作成 by 田坂
 '*              : Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
-'*              : Rev 21.8.5   No.253 SESSIONID削除 AspitID追加 by 横尾  
+'*              : Rev 21.8.6   No.253 SESSIONID削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -5222,8 +5221,8 @@ Function afGetUpdateTargetData(ByRef rReturnValue _
     xSql = xSql & "    , W.配送ﾊﾟﾀｰﾝCD "
     xSql = xSql & "    , W.納品日 "
 
-    Call xParameterList.AddVarchar(vCreateDateTime, 19)             '作成日時
-    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)              'AspitID
+    Call xParameterList.AddVarchar(vCreateDateTime, 19)         '作成日時
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID
     Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   '企業CD
     Call xParameterList.AddNumeric(vTenpoCD, 4, 0)              '店舗CD
     If Request("intZenBumonFlag") = 0 Then
@@ -5289,7 +5288,7 @@ End Sub
 '*              : Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 16.4.13  発注量テキストにスペースが入るとページ遷移時にエラーとなる不具合に対応 by 土井
 '*              : Rev 16.5.13  発注量に「+」,「3 1」等を入力してページ遷移時するとエラーとなる不具合を修正 by 田坂
-'*              : Rev 21.8.5   No.253 SESSIONID削除 AspitID追加 by 横尾  
+'*              : Rev 21.8.6   No.253 SESSIONID削除 AspitID追加 by 横尾  
 '************************************************************************
 Function afUpdateWH_HatchuNyuryokuKoshin2014()
     Dim xSql
@@ -5356,7 +5355,7 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014()
         Call xParameterList.AddMoney(xHatchuryo)                            '発注量
 
         Call xParameterList.AddVarchar(Request("strCreateDateTime"), 19)    '作成日時
-        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)              'AspitID        
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)              'AspitID
         Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)           '企業CD
         Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)         '店舗CD
 '        Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0)         '部門CD
