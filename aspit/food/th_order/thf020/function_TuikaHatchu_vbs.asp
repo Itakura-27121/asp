@@ -541,6 +541,7 @@ Function afGetTargetShokuzaiData(ByVal vCreateDateTime _
 '*              : Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 17.10.4  No.17_052 食材マスタの中間テーブル構築(s-768) by 鈴木
 '*              : Rev 19.5.24  No.18_015 軽減税率対応(s-57) - ②受発注：入力機能 by 吉村み
+'*              : Rev 21.8.5   No.253 SESSIONID削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -671,8 +672,8 @@ Function afGetTargetShokuzaiData(ByVal vCreateDateTime _
     
     '--WHERE句--
     xSql = xSql & "WHERE "
-    xSql = xSql & "    Wk_発注入力.[SESSIONID] = ? "
-    xSql = xSql & "    AND Wk_発注入力.[作成日時] = ? "
+    xSql = xSql & "    Wk_発注入力.[作成日時] = ? "
+    xSql = xSql & "    AND Wk_発注入力.[AspitID] = ? "
     xSql = xSql & "    AND Wk_発注入力.[企業CD] = ? "
     xSql = xSql & "    AND Wk_発注入力.[店舗CD] = ? "
     If vZenBumonFlag = 0 Then
@@ -689,8 +690,8 @@ Function afGetTargetShokuzaiData(ByVal vCreateDateTime _
     xSql = xSql & "    , Wk_発注入力.[配送ﾊﾟﾀｰﾝCD] "
     xSql = xSql & "    , Wk_発注入力.[食材CD] "
 
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID
     Call xParameterList.AddVarchar(vCreateDateTime, 19)         '作成日時
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID
     Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   '企業CD
     Call xParameterList.AddNumeric(vTenpoCD, 4, 0)              '店舗CD
     If vZenBumonFlag = 0 Then
@@ -2297,6 +2298,7 @@ Function afInsert_G_NyukaYoteiF(ByVal vCreateDateTime _
 '*  備考        : 
 '*  更新履歴    : Rev 14.11.19 新規作成 by 森川
 '*              : Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 21.8.6   No.253 SESSIONID削除 AspitID追加 by 横尾  
 '************************************************************************
 
     Dim xSql
@@ -2366,8 +2368,8 @@ Function afInsert_G_NyukaYoteiF(ByVal vCreateDateTime _
     xSql = xSql & " ,? AS 更新日付 "
     xSql = xSql & " ,[配送ﾊﾟﾀｰﾝCD] "
     xSql = xSql & " FROM [WH_発注入力更新2014] "
-    xSql = xSql & " WHERE [SESSIONID] = ? "
-    xSql = xSql & "     AND [作成日時] = ? "
+    xSql = xSql & " WHERE [作成日時] = ? "
+    xSql = xSql & "     AND [AspitID] = ? "
     xSql = xSql & "     AND [企業CD] = ? "
     xSql = xSql & "     AND [店舗CD] = ? "
     If vZenBumonFlag = 0 Then
@@ -2382,8 +2384,8 @@ Function afInsert_G_NyukaYoteiF(ByVal vCreateDateTime _
     Call xParameterList.AddVarchar(vShukkaYoteiDate, 10)        '出荷予定日
     Call xParameterList.AddVarchar(vPickingDate, 10)            'ﾋﾟｯｷﾝｸﾞ日
     Call xParameterList.AddVarchar(vUpdateDateTime, 19)         '更新日付
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID
     Call xParameterList.AddVarchar(vCreateDateTime, 19)         '作成日時
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID
     Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   '企業CD
     Call xParameterList.AddNumeric(vTenpoCD, 4, 0)              '店舗CD
     If vZenBumonFlag = 0 Then
@@ -2544,6 +2546,7 @@ Function afInsert_H_HatchuF_Haiso(ByVal vCreateDateTime _
 '*  備考        : 配送部門への発注時に使用
 '*  更新履歴    : Rev 14.11.19 新規作成 by 森川
 '*              : Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 21.8.5   No.253 SESSIONID削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -2612,8 +2615,8 @@ Function afInsert_H_HatchuF_Haiso(ByVal vCreateDateTime _
     xSql = xSql & " ,? AS 更新日付 "
     
     xSql = xSql & " FROM [WH_発注入力更新2014] AS Wk_発注入力 "
-    xSql = xSql & " WHERE Wk_発注入力.[SESSIONID] = ? "
-    xSql = xSql & "     AND Wk_発注入力.[作成日時] = ? "
+    xSql = xSql & " WHERE Wk_発注入力.[作成日時] = ? "
+    xSql = xSql & "     AND Wk_発注入力.[AspitID] = ? "
     xSql = xSql & "     AND Wk_発注入力.[企業CD] = ? "
     xSql = xSql & "     AND Wk_発注入力.[店舗CD] = ? "
     If vZenBumonFlag = 0 Then
@@ -2628,8 +2631,8 @@ Function afInsert_H_HatchuF_Haiso(ByVal vCreateDateTime _
     Call xParameterList.AddVarchar(vUpdateDateTime, 19)         '締日時
     Call xParameterList.AddVarchar(vUpdateDateTime, 19)         '更新日付
     
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID
     Call xParameterList.AddVarchar(vCreateDateTime, 19)         '作成日時
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID
     Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   '企業CD
     Call xParameterList.AddNumeric(vTenpoCD, 4, 0)              '店舗CD
     If vZenBumonFlag = 0 Then
