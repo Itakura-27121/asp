@@ -63,7 +63,6 @@ Response.Charset = "Shift_JIS"
     '--Sessionî•ñ“™‚ÌƒZƒbƒg--
     aplngLogonKigyoCd	    = cfTryCLng(Trim(Session("wk_ComCd")), 0)
     aplngTenpoCd	        = cfTryCLng(Trim(Session("wk_BrcCD")), 0)
-    apstrSessionId          = Session.SessionID
     apstrCreateDate         = cfSetDatetime()
     apstrDateFrom           = apstrSelDateFrom
     apstrDateTo             = apstrSelDateTo

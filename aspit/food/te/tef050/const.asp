@@ -122,7 +122,6 @@ Dim apstrDateFrom		'対象日付From
 Dim apstrDateTo			'対象日付To
 Dim apstrShinseiType	'コメント入力方法[0:単日ｺﾒﾝﾄ/1:範囲ｺﾒﾝﾄ]
 
-Dim apstrSessionId		'SESSIONID
 Dim apstrCreateDate		'作成日時
 Dim apstrSelMeisaiJouken'選択明細条件
 Dim apstrClickShainCD	'選択社員CD

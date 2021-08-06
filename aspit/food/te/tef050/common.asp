@@ -286,7 +286,7 @@ On Error Resume Next
 	xSql = ""
 	xSql = xSql & " DELETE FROM SVE_ｼﾌﾄ変更申請入力 "
 	xSql = xSql & "  WHERE 作成日時 = '" & apstrCreateDate & "'"
-	xSql = xSql & "    AND AspitID = '" & apstrSessionId & "'"
+	xSql = xSql & "    AND AspitID = '" & Session("AspitId") & "'"
 	objConn.EXECUTE xSql,xCount
 	If err <> 0 Then
 		'ｴﾗｰ
@@ -353,7 +353,7 @@ On Error Resume Next
     xSql = xSql & "      , 表示用社員CD "
 	xSql = xSql & "  FROM ( "
 	xSql = xSql & " SELECT '" & apstrCreateDate & "' AS 作成日時 "
-	xSql = xSql & "      , '" & apstrSessionId & "' AS AspitID "
+	xSql = xSql & "      , '" & Session("AspitId") & "' AS AspitID "
 	xSql = xSql & "      , M_社員.企業CD "
 	xSql = xSql & "      , " & xItemKigyoCd_L & " AS 企業CDL "
 	xSql = xSql & "      , " & xItemKigyoNm_L & " AS 企業名称L "
@@ -763,7 +763,7 @@ Function afMakePreviewSql()
 			xSql = xSql & "  AND SVE_ｼﾌﾄ変更申請入力.社員CD = WK_TABLE.社員CD "
 			'**** WHERE ****
 			xSql = xSql & " WHERE SVE_ｼﾌﾄ変更申請入力.作成日時 = '" & apstrCreateDate & "'"
-			xSql = xSql & "   AND SVE_ｼﾌﾄ変更申請入力.AspitID = '" & apstrSessionId & "'"
+			xSql = xSql & "   AND SVE_ｼﾌﾄ変更申請入力.AspitID = '" & Session("AspitId") & "'"
 			If CStr(apstrSelMeisaiJouken) <> "" And apstrPhase = P_CON_PHASE_PDFSELECT Then
 			'明細条件で選択
 				If apstrDisplayOrder = "1" Then
@@ -819,7 +819,7 @@ Function afMakePreviewSql()
 			xSql = xSql & " FROM SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ "
 			'**** WHERE ****
 			xSql = xSql & " WHERE SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.作成日時 = '" & apstrCreateDate & "'"
-			xSql = xSql & "   AND SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.AspitID = '" & apstrSessionId & "'"
+			xSql = xSql & "   AND SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.AspitID = '" & Session("AspitId") & "'"
 			If CStr(apstrSelMeisaiJouken) <> "" And apstrPhase = P_CON_PHASE_PDFSELECT Then
 			'明細条件で選択
 				If apstrDisplayOrder = "1" Then
