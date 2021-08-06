@@ -599,7 +599,7 @@ End Function
 '*			  : Rev 12.1.26 NEC/日幸商事(No337)　対応　by　高木
 '*            : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
 '*            : Rev 21.6.10  No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
-'*            : Rev 21.8.5   No.208 NEC集信売上区分取込処理拡張の件（s-1087) 支払明細1が存在せず、支払明細2だけ存在する場合に正しく表示されるよう対応 by 西野
+'*            : Rev 21.8.5   No.208 NEC集信売上区分取込処理拡張の件（s-1087) 値引/支払明細1が存在せず、値引/支払明細2だけ存在する場合に正しく表示されるよう対応 by 西野
 '************************************************************************
 Function afInsertWorkData()
 	Const CON_NEBIKI_MAX1 = 15
@@ -715,25 +715,25 @@ Function afInsertWorkData()
 		xSql = xSql & "         FROM"
 		xSql = xSql & "             ( "
 		xSql = xSql & "                 SELECT"
-		xSql = xSql & "                     A.企業CD"
-		xSql = xSql & "                     , A.店舗CD"
-		xSql = xSql & "                     , A." & xDateColumn
-		xSql = xSql & "                     , A.単品値引回数"
-		xSql = xSql & "                     , A.値引1回数"
-		xSql = xSql & "                     , A.値引2回数"
-		xSql = xSql & "                     , A.値引3回数"
-		xSql = xSql & "                     , A.値引4回数"
-		xSql = xSql & "                     , A.値引5回数"
-		xSql = xSql & "                     , A.値引6回数"
-		xSql = xSql & "                     , A.値引7回数"
-		xSql = xSql & "                     , A.値引8回数"
-		xSql = xSql & "                     , A.値引9回数"
-		xSql = xSql & "                     , A.値引10回数"
-		xSql = xSql & "                     , A.値引11回数"
-		xSql = xSql & "                     , A.値引12回数"
-		xSql = xSql & "                     , A.値引13回数"
-		xSql = xSql & "                     , A.値引14回数"
-		xSql = xSql & "                     , A.値引15回数"
+		xSql = xSql & "                       ISNULL(A.企業CD,A2.企業CD) AS 企業CD"
+		xSql = xSql & "                     , ISNULL(A.店舗CD,A2.店舗CD) AS 店舗CD"
+		xSql = xSql & "                     , ISNULL(A." & xDateColumn & ",A2." & xDateColumn & ") AS " & xDateColumn
+		xSql = xSql & "                     , ISNULL(A.単品値引回数,0) AS 単品値引回数"
+		xSql = xSql & "                     , ISNULL(A.値引1回数,0) AS 値引1回数"
+		xSql = xSql & "                     , ISNULL(A.値引2回数,0) AS 値引2回数"
+		xSql = xSql & "                     , ISNULL(A.値引3回数,0) AS 値引3回数"
+		xSql = xSql & "                     , ISNULL(A.値引4回数,0) AS 値引4回数"
+		xSql = xSql & "                     , ISNULL(A.値引5回数,0) AS 値引5回数"
+		xSql = xSql & "                     , ISNULL(A.値引6回数,0) AS 値引6回数"
+		xSql = xSql & "                     , ISNULL(A.値引7回数,0) AS 値引7回数"
+		xSql = xSql & "                     , ISNULL(A.値引8回数,0) AS 値引8回数"
+		xSql = xSql & "                     , ISNULL(A.値引9回数,0) AS 値引9回数"
+		xSql = xSql & "                     , ISNULL(A.値引10回数,0) AS 値引10回数"
+		xSql = xSql & "                     , ISNULL(A.値引11回数,0) AS 値引11回数"
+		xSql = xSql & "                     , ISNULL(A.値引12回数,0) AS 値引12回数"
+		xSql = xSql & "                     , ISNULL(A.値引13回数,0) AS 値引13回数"
+		xSql = xSql & "                     , ISNULL(A.値引14回数,0) AS 値引14回数"
+		xSql = xSql & "                     , ISNULL(A.値引15回数,0) AS 値引15回数"
 		xSql = xSql & "                     , A2.値引16回数"
 		xSql = xSql & "                     , A2.値引17回数"
 		xSql = xSql & "                     , A2.値引18回数"
@@ -810,17 +810,30 @@ Function afInsertWorkData()
 		xSql = xSql & "                     , A2.値引89回数"
 		xSql = xSql & "                     , A2.値引90回数"
 		xSql = xSql & "                     , A2.値引91回数 "
-		xSql = xSql & "                 FROM"
-		xSql = xSql & "                     " & xTempTable
-		xSql = xSql & "                     LEFT JOIN "
-		xSql = xSql & "                     " & xTempTable2
-		xSql = xSql & "                         ON A.企業CD = A2.企業CD "
-		xSql = xSql & "                         AND A.店舗CD = A2.店舗CD "
-		xSql = xSql & "                         AND A." & xDateColumn & " = A2." & xDateColumn
-		xSql = xSql & "                 WHERE"
-        xSql = xSql & "						A.企業CD = " & apstrLoopKigyoCd
-        xSql = xSql & "					AND A.店舗CD IN ( " & apstrLoopTenpoCdCSV & ")"
-		xSql = xSql & "					AND A." & xDateColumn & " BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
+		xSql = xSql & "                 FROM"    
+        Select Case Cint(Request("hidJyoken"))
+        Case 1,2	'年度,月度
+    	xSql = xSql & "                      (SELECT DISTINCT M_店舗.企業CD,M_店舗.店舗CD,Left(年月日,7) AS " & xDateColumn & " FROM Z_年月日 WITH(NOLOCK)"
+        xSql = xSql & "                        CROSS JOIN M_店舗 WITH(NOLOCK) "
+        xSql = xSql & "                        WHERE M_店舗.企業CD=" & apstrLoopKigyoCd & " AND 店舗CD IN (" & apstrLoopTenpoCdCSV & ")"
+        xSql = xSql & "                          AND Left(年月日,7) BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"    
+        Case 3		'日
+		xSql = xSql & "                      (SELECT M_店舗.企業CD,M_店舗.店舗CD,年月日 AS " & xDateColumn & " FROM Z_年月日 WITH(NOLOCK)"
+        xSql = xSql & "                        CROSS JOIN M_店舗 WITH(NOLOCK) "
+        xSql = xSql & "                        WHERE M_店舗.企業CD=" & apstrLoopKigyoCd & " AND 店舗CD IN (" & apstrLoopTenpoCdCSV & ")"
+      	xSql = xSql & "                          AND 年月日 BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
+        End Select
+        xSql = xSql & "                       )期間TMP "  
+        xSql = xSql & "                        LEFT JOIN (SELECT * FROM " & xTempTable & " WHERE 企業CD=" & apstrLoopKigyoCd & " AND 店舗CD IN (" & apstrLoopTenpoCdCSV & ")"
+        xSql = xSql & "                                      AND " & xDateColumn & " BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "') A "
+        xSql = xSql & "                               ON 期間TMP.企業CD = A.企業CD "
+        xSql = xSql & "                              AND 期間TMP.店舗CD = A.店舗CD "
+        xSql = xSql & "                              AND 期間TMP." &  xDateColumn & "= A." &  xDateColumn 
+        xSql = xSql & "                        LEFT JOIN (SELECT * FROM " & xTempTable2 & " WHERE 企業CD=" & apstrLoopKigyoCd & " AND 店舗CD IN (" & apstrLoopTenpoCdCSV & ")"
+        xSql = xSql & "                                      AND " & xDateColumn & " BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "') A2"
+        xSql = xSql & "                               ON 期間TMP.企業CD = A2.企業CD "
+        xSql = xSql & "                              AND 期間TMP.店舗CD = A2.店舗CD "
+        xSql = xSql & "                              AND 期間TMP." &  xDateColumn & "= A2." &  xDateColumn 
 		xSql = xSql & "             ) P UNPIVOT( "
 		xSql = xSql & "                 値引回数 FOR COLNAME IN ( "
 		xSql = xSql & "                     単品値引回数"
@@ -935,25 +948,25 @@ Function afInsertWorkData()
 		xSql = xSql & "         FROM"
 		xSql = xSql & "             ( "
 		xSql = xSql & "                 SELECT"
-		xSql = xSql & "                     A.企業CD"
-		xSql = xSql & "                     , A.店舗CD"
-		xSql = xSql & "                     , A." & xDateColumn
-		xSql = xSql & "                     , A.単品値引金額"
-		xSql = xSql & "                     , A.値引1金額"
-		xSql = xSql & "                     , A.値引2金額"
-		xSql = xSql & "                     , A.値引3金額"
-		xSql = xSql & "                     , A.値引4金額"
-		xSql = xSql & "                     , A.値引5金額"
-		xSql = xSql & "                     , A.値引6金額"
-		xSql = xSql & "                     , A.値引7金額"
-		xSql = xSql & "                     , A.値引8金額"
-		xSql = xSql & "                     , A.値引9金額"
-		xSql = xSql & "                     , A.値引10金額"
-		xSql = xSql & "                     , A.値引11金額"
-		xSql = xSql & "                     , A.値引12金額"
-		xSql = xSql & "                     , A.値引13金額"
-		xSql = xSql & "                     , A.値引14金額"
-		xSql = xSql & "                     , A.値引15金額"
+		xSql = xSql & "                       ISNULL(A.企業CD,A2.企業CD) AS 企業CD"
+		xSql = xSql & "                     , ISNULL(A.店舗CD,A2.店舗CD) AS 店舗CD"
+		xSql = xSql & "                     , ISNULL(A." & xDateColumn & ",A2." & xDateColumn & ") AS " & xDateColumn
+		xSql = xSql & "                     , ISNULL(A.単品値引金額,0) AS 単品値引金額"
+		xSql = xSql & "                     , ISNULL(A.値引1金額,0) AS 値引1金額"
+		xSql = xSql & "                     , ISNULL(A.値引2金額,0) AS 値引2金額"
+		xSql = xSql & "                     , ISNULL(A.値引3金額,0) AS 値引3金額"
+		xSql = xSql & "                     , ISNULL(A.値引4金額,0) AS 値引4金額"
+		xSql = xSql & "                     , ISNULL(A.値引5金額,0) AS 値引5金額"
+		xSql = xSql & "                     , ISNULL(A.値引6金額,0) AS 値引6金額"
+		xSql = xSql & "                     , ISNULL(A.値引7金額,0) AS 値引7金額"
+		xSql = xSql & "                     , ISNULL(A.値引8金額,0) AS 値引8金額"
+		xSql = xSql & "                     , ISNULL(A.値引9金額,0) AS 値引9金額"
+		xSql = xSql & "                     , ISNULL(A.値引10金額,0) AS 値引10金額"
+		xSql = xSql & "                     , ISNULL(A.値引11金額,0) AS 値引11金額"
+		xSql = xSql & "                     , ISNULL(A.値引12金額,0) AS 値引12金額"
+		xSql = xSql & "                     , ISNULL(A.値引13金額,0) AS 値引13金額"
+		xSql = xSql & "                     , ISNULL(A.値引14金額,0) AS 値引14金額"
+		xSql = xSql & "                     , ISNULL(A.値引15金額,0) AS 値引15金額"
 		xSql = xSql & "                     , A2.値引16金額"
 		xSql = xSql & "                     , A2.値引17金額"
 		xSql = xSql & "                     , A2.値引18金額"
@@ -1031,16 +1044,29 @@ Function afInsertWorkData()
 		xSql = xSql & "                     , A2.値引90金額"
 		xSql = xSql & "                     , A2.値引91金額 "
 		xSql = xSql & "                 FROM"
-		xSql = xSql & "                     " & xTempTable
-		xSql = xSql & "                     LEFT JOIN "
-		xSql = xSql & "                     " & xTempTable2
-		xSql = xSql & "                         ON A.企業CD = A2.企業CD "
-		xSql = xSql & "                         AND A.店舗CD = A2.店舗CD "
-		xSql = xSql & "                         AND A." & xDateColumn & " = A2." & xDateColumn
-		xSql = xSql & "                 WHERE"
-        xSql = xSql & "						A.企業CD = " & apstrLoopKigyoCd
-        xSql = xSql & "					AND A.店舗CD IN ( " & apstrLoopTenpoCdCSV & ")"
-		xSql = xSql & "					AND A." & xDateColumn & " BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
+        Select Case Cint(Request("hidJyoken"))
+        Case 1,2	'年度,月度
+    	xSql = xSql & "                      (SELECT DISTINCT M_店舗.企業CD,M_店舗.店舗CD,Left(年月日,7) AS " & xDateColumn & " FROM Z_年月日 WITH(NOLOCK)"
+        xSql = xSql & "                        CROSS JOIN M_店舗 WITH(NOLOCK) "
+        xSql = xSql & "                        WHERE M_店舗.企業CD=" & apstrLoopKigyoCd & " AND 店舗CD IN (" & apstrLoopTenpoCdCSV & ")"
+        xSql = xSql & "                          AND Left(年月日,7) BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"    
+        Case 3		'日
+		xSql = xSql & "                      (SELECT M_店舗.企業CD,M_店舗.店舗CD,年月日 AS " & xDateColumn & " FROM Z_年月日 WITH(NOLOCK)"
+        xSql = xSql & "                        CROSS JOIN M_店舗 WITH(NOLOCK) "
+        xSql = xSql & "                        WHERE M_店舗.企業CD=" & apstrLoopKigyoCd & " AND 店舗CD IN (" & apstrLoopTenpoCdCSV & ")"
+      	xSql = xSql & "                          AND 年月日 BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
+        End Select
+        xSql = xSql & "                       )期間TMP "  
+        xSql = xSql & "                        LEFT JOIN (SELECT * FROM " & xTempTable & " WHERE 企業CD=" & apstrLoopKigyoCd & " AND 店舗CD IN (" & apstrLoopTenpoCdCSV & ")"
+        xSql = xSql & "                                      AND " & xDateColumn & " BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "') A "
+        xSql = xSql & "                               ON 期間TMP.企業CD = A.企業CD "
+        xSql = xSql & "                              AND 期間TMP.店舗CD = A.店舗CD "
+        xSql = xSql & "                              AND 期間TMP." &  xDateColumn & "= A." &  xDateColumn 
+        xSql = xSql & "                        LEFT JOIN (SELECT * FROM " & xTempTable2 & " WHERE 企業CD=" & apstrLoopKigyoCd & " AND 店舗CD IN (" & apstrLoopTenpoCdCSV & ")"
+        xSql = xSql & "                                      AND " & xDateColumn & " BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "') A2"
+        xSql = xSql & "                               ON 期間TMP.企業CD = A2.企業CD "
+        xSql = xSql & "                              AND 期間TMP.店舗CD = A2.店舗CD "
+        xSql = xSql & "                              AND 期間TMP." &  xDateColumn & "= A2." &  xDateColumn 
 		xSql = xSql & "             ) P UNPIVOT( "
 		xSql = xSql & "                 値引金額 FOR COLNAME IN ( "
 		xSql = xSql & "                     単品値引金額"
