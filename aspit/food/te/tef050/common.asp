@@ -286,7 +286,7 @@ On Error Resume Next
 	xSql = ""
 	xSql = xSql & " DELETE FROM SVE_ｼﾌﾄ変更申請入力 "
 	xSql = xSql & "  WHERE 作成日時 = '" & apstrCreateDate & "'"
-	xSql = xSql & "    AND AspitID = '" & apstrSessionId & "'"
+	xSql = xSql & "    AND AspitID = '" & Session("AspitId") & "'"
 	objConn.EXECUTE xSql,xCount
 	If err <> 0 Then
 		'ｴﾗｰ
@@ -353,7 +353,7 @@ On Error Resume Next
     xSql = xSql & "      , 表示用社員CD "
 	xSql = xSql & "  FROM ( "
 	xSql = xSql & " SELECT '" & apstrCreateDate & "' AS 作成日時 "
-	xSql = xSql & "      , '" & apstrSessionId & "' AS AspitID "
+	xSql = xSql & "      , '" & Session("AspitId") & "' AS AspitID "
 	xSql = xSql & "      , M_社員.企業CD "
 	xSql = xSql & "      , " & xItemKigyoCd_L & " AS 企業CDL "
 	xSql = xSql & "      , " & xItemKigyoNm_L & " AS 企業名称L "
@@ -710,7 +710,7 @@ Function afMakePreviewSql()
 			xSql = xSql & ",'" & xDateText & "' AS 対象期間 "
 			xSql = xSql & ",RIGHT(SVE_ｼﾌﾄ変更申請入力.年月日,5) AS 年月日 "
 			xSql = xSql & ",SVE_ｼﾌﾄ変更申請入力.曜日 "
-			xSql = xSql & ",SVE_ｼﾌﾄ変更申請入力.社員CD "
+			xSql = xSql & ",SVE_ｼﾌﾄ変更申請入力.表示用社員CD AS 社員CD "
 			xSql = xSql & ",SVE_ｼﾌﾄ変更申請入力.氏名 "
 			xSql = xSql & ",SVE_ｼﾌﾄ変更申請入力.勤務区分名称 "
 			xSql = xSql & ",SVE_ｼﾌﾄ変更申請入力.店舗CD "
@@ -742,7 +742,7 @@ Function afMakePreviewSql()
 				'選択した出力単位で改頁する
 				If apstrDisplayOrder = "1" Then
 					'従業員
-					xSql = xSql & " + RIGHT('0000000' + CONVERT(varchar, SVE_ｼﾌﾄ変更申請入力.社員CD), 8) "
+					xSql = xSql & " + RIGHT('0000000' + CONVERT(varchar, SVE_ｼﾌﾄ変更申請入力.表示用社員CD), 8) "
 				Else
 					'年月日
 					xSql = xSql & " + SVE_ｼﾌﾄ変更申請入力.年月日 "
@@ -752,22 +752,22 @@ Function afMakePreviewSql()
 			'**** FROM ****
 			xSql = xSql & " FROM SVE_ｼﾌﾄ変更申請入力 "
 			'**** JOIN ****
-			xSql = xSql & " LEFT JOIN (SELECT 作成日時, AspitID, 企業CD, 年月日, 社員CD, COUNT(社員CD) AS 件数 "
+			xSql = xSql & " LEFT JOIN (SELECT 作成日時, AspitID, 企業CD, 年月日, 表示用社員CD, COUNT(表示用社員CD) AS 件数 "
 			xSql = xSql & "              FROM SVE_ｼﾌﾄ変更申請入力 "
-			xSql = xSql & "             GROUP BY AspitID, 作成日時, 企業CD, 年月日, 社員CD "
+			xSql = xSql & "             GROUP BY AspitID, 作成日時, 企業CD, 年月日, 表示用社員CD "
 			xSql = xSql & "           ) WK_TABLE "
 			xSql = xSql & "   ON SVE_ｼﾌﾄ変更申請入力.作成日時 = WK_TABLE.作成日時 "
 			xSql = xSql & "  AND SVE_ｼﾌﾄ変更申請入力.AspitID = WK_TABLE.AspitID "
 			xSql = xSql & "  AND SVE_ｼﾌﾄ変更申請入力.企業CD = WK_TABLE.企業CD "
 			xSql = xSql & "  AND SVE_ｼﾌﾄ変更申請入力.年月日 = WK_TABLE.年月日 "
-			xSql = xSql & "  AND SVE_ｼﾌﾄ変更申請入力.社員CD = WK_TABLE.社員CD "
+			xSql = xSql & "  AND SVE_ｼﾌﾄ変更申請入力.表示用社員CD = WK_TABLE.表示用社員CD "
 			'**** WHERE ****
 			xSql = xSql & " WHERE SVE_ｼﾌﾄ変更申請入力.作成日時 = '" & apstrCreateDate & "'"
-			xSql = xSql & "   AND SVE_ｼﾌﾄ変更申請入力.AspitID = '" & apstrSessionId & "'"
+			xSql = xSql & "   AND SVE_ｼﾌﾄ変更申請入力.AspitID = '" & Session("AspitId") & "'"
 			If CStr(apstrSelMeisaiJouken) <> "" And apstrPhase = P_CON_PHASE_PDFSELECT Then
 			'明細条件で選択
 				If apstrDisplayOrder = "1" Then
-					xSql = xSql & " AND SVE_ｼﾌﾄ変更申請入力.社員CD = " & apstrSelMeisaiJouken
+					xSql = xSql & " AND SVE_ｼﾌﾄ変更申請入力.表示用社員CD = " & apstrSelMeisaiJouken
 				Else
 					xSql = xSql & " AND SVE_ｼﾌﾄ変更申請入力.年月日 = '" & apstrSelMeisaiJouken & "'"
 				End If
@@ -777,7 +777,7 @@ Function afMakePreviewSql()
 				'従業員
 				xSql = xSql & " ORDER BY"
 				xSql = xSql & "  SVE_ｼﾌﾄ変更申請入力.企業CD "
-				xSql = xSql & " ,SVE_ｼﾌﾄ変更申請入力.社員CD "
+				xSql = xSql & " ,SVE_ｼﾌﾄ変更申請入力.表示用社員CD "
 				xSql = xSql & " ,SVE_ｼﾌﾄ変更申請入力.年月日 "
 				xSql = xSql & " ,SVE_ｼﾌﾄ変更申請入力.店舗CD "
 				xSql = xSql & " ,SVE_ｼﾌﾄ変更申請入力.部署CD "
@@ -788,7 +788,7 @@ Function afMakePreviewSql()
 				xSql = xSql & " ,SVE_ｼﾌﾄ変更申請入力.年月日 "
 				xSql = xSql & " ,SVE_ｼﾌﾄ変更申請入力.店舗CD "
 				xSql = xSql & " ,SVE_ｼﾌﾄ変更申請入力.部署CD "
-				xSql = xSql & " ,SVE_ｼﾌﾄ変更申請入力.社員CD "
+				xSql = xSql & " ,SVE_ｼﾌﾄ変更申請入力.表示用社員CD "
 			End If
 
 		Case "3"
@@ -798,7 +798,7 @@ Function afMakePreviewSql()
 			xSql = xSql & ",SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.企業名称L "
 			xSql = xSql & ",SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.企業名称R "
 			xSql = xSql & ",'" & xDateText & "' AS 対象期間 "
-			xSql = xSql & ",SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.社員CD "
+			xSql = xSql & ",SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.表示用社員CD "
 			xSql = xSql & ",SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.氏名 "
 			xSql = xSql & ",SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.開始日 "
 			xSql = xSql & ",SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.終了日 "
@@ -808,7 +808,7 @@ Function afMakePreviewSql()
 				'選択した出力単位で改頁する
 				If apstrDisplayOrder = "1" Then
 					'従業員
-					xSql = xSql & " + RIGHT('0000000' + CONVERT(varchar, SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.社員CD), 8) "
+					xSql = xSql & " + RIGHT('0000000' + CONVERT(varchar, SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.表示用社員CD), 8) "
 				Else
 					'年月日
 					xSql = xSql & " + SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.年月日 "
@@ -819,11 +819,11 @@ Function afMakePreviewSql()
 			xSql = xSql & " FROM SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ "
 			'**** WHERE ****
 			xSql = xSql & " WHERE SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.作成日時 = '" & apstrCreateDate & "'"
-			xSql = xSql & "   AND SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.AspitID = '" & apstrSessionId & "'"
+			xSql = xSql & "   AND SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.AspitID = '" & Session("AspitId") & "'"
 			If CStr(apstrSelMeisaiJouken) <> "" And apstrPhase = P_CON_PHASE_PDFSELECT Then
 			'明細条件で選択
 				If apstrDisplayOrder = "1" Then
-					xSql = xSql & " AND SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.社員CD = " & apstrSelMeisaiJouken
+					xSql = xSql & " AND SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.表示用社員CD = " & apstrSelMeisaiJouken
 				Else
 					xSql = xSql & " AND SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.年月日 = '" & apstrSelMeisaiJouken & "'"
 				End If
@@ -833,7 +833,7 @@ Function afMakePreviewSql()
 				'従業員
 				xSql = xSql & " ORDER BY"
 				xSql = xSql & " SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.企業CD "
-				xSql = xSql & ",SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.社員CD "
+				xSql = xSql & ",SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.表示用社員CD "
 				xSql = xSql & ",SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.開始日 "
 				xSql = xSql & ",SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.終了日 "
 			Else
@@ -842,7 +842,7 @@ Function afMakePreviewSql()
 				xSql = xSql & " SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.企業CD "
 				xSql = xSql & ",SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.開始日 "
 				xSql = xSql & ",SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.終了日 "
-				xSql = xSql & ",SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.社員CD "
+				xSql = xSql & ",SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.表示用社員CD "
 			End If
 
 	End Select

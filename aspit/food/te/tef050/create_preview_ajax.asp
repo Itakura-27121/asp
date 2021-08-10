@@ -17,6 +17,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 15.10.5 №15_035 店舗ごとに部署作成・時間表記対応 INCLUDE修正 by 藤本
 '*              : Rev 15.10.5  include_ajax.aspに修正 by 吉村
 '*              : Rev 16.4.11  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
     '■変数宣言
     Dim bHeaderAdded        'SendHTMLHeader内で使用するグローバル変数・
@@ -63,7 +64,6 @@ Response.Charset = "Shift_JIS"
     '--Session情報等のセット--
     aplngLogonKigyoCd	    = cfTryCLng(Trim(Session("wk_ComCd")), 0)
     aplngTenpoCd	        = cfTryCLng(Trim(Session("wk_BrcCD")), 0)
-    apstrSessionId          = Session.SessionID
     apstrCreateDate         = cfSetDatetime()
     apstrDateFrom           = apstrSelDateFrom
     apstrDateTo             = apstrSelDateTo

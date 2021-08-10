@@ -6,6 +6,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 12.8.17 新規作成 by 神田
 '*				  : Rev 12.11.19 iOS6,Android4対応 by 高木
+'*                : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 %>
 
@@ -18,6 +19,7 @@ Sub asJavaScript_Command()
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
 '*				: Rev 12.11.19 iOS6,Android4対応 by 高木
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -212,7 +214,6 @@ function asLoadExecute(vTarget, vPhase){
 	,hidKensakuTenpoCode : afGetValue('idhidKensakuTenpoCode')	//検索店舗CD
 	,hidDateSpanFrom     : afGetValue('idhidDateSpanFrom')		//対象年月日範囲(From)
 	,hidDateSpanTo       : afGetValue('idhidDateSpanTo')		//対象年月日範囲(To)
-	,hidSessionId        : afGetValue('idhidSessionId')			//SESSIONID
 	,hidCreateDate       : afGetValue('idhidCreateDate')		//作成日時
 	,hidSelMeisaiJouken  : jMeisaiJouken						//選択した明細条件情報
 	//確認画面⇒明細画面
