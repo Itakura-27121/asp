@@ -212,7 +212,6 @@ function asLoadExecute(vTarget, vPhase){
 	,hidKensakuTenpoCode : afGetValue('idhidKensakuTenpoCode')	//検索店舗CD
 	,hidDateSpanFrom     : afGetValue('idhidDateSpanFrom')		//対象年月日範囲(From)
 	,hidDateSpanTo       : afGetValue('idhidDateSpanTo')		//対象年月日範囲(To)
-	,hidSessionId        : afGetValue('idhidSessionId')			//SESSIONID
 	,hidCreateDate       : afGetValue('idhidCreateDate')		//作成日時
 	,hidSelMeisaiJouken  : jMeisaiJouken						//選択した明細条件情報
 	//確認画面⇒明細画面

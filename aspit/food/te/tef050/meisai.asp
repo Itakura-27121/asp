@@ -1139,7 +1139,7 @@ Dim xDateText
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.企業名称L "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.企業名称R "
 	xSql = xSql & "      , '" & xDateText & "' AS 対象期間 "
-	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.社員CD "
+	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.表示用社員CD "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.氏名 "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.開始日 "
 	xSql = xSql & "      , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.終了日 "
@@ -1150,7 +1150,7 @@ Dim xDateText
 	'**** JOIN ****
 	xSql = xSql & "   LEFT JOIN M_社員 "
 	xSql = xSql & "     ON SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.企業CD = M_社員.企業CD "
-	xSql = xSql & "    AND SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.社員CD = M_社員.社員CD "
+	xSql = xSql & "    AND SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.表示用社員CD = M_社員.表示用社員CD "
 	'**** WHERE ****
 	xSql = xSql & "  WHERE SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.作成日時 = '" & apstrCreateDate & "'"
 	xSql = xSql & "    AND SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.AspitID = '" & Session("AspitId") & "'"
@@ -1169,7 +1169,7 @@ Dim xDateText
 		xSql = xSql & "      END "
 	End If
 	xSql = xSql & "        , CASE WHEN M_社員.社員区分 = 0 THEN 0 ELSE 1 END "
-	xSql = xSql & "        , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.社員CD "
+	xSql = xSql & "        , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.表示用社員CD AS 社員CD"
 	xSql = xSql & "        , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.開始日 "
 	xSql = xSql & "        , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.終了日 "
 	'帳票データの存在チェック
