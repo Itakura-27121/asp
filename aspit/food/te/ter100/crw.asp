@@ -39,6 +39,7 @@ Response.Charset = "ShIft_JIS"
 '*              : Rev 17.8.7 【保守対応】乖離時間の表示誤り対応 by 末永
 '*              : Rev 17.10.2 No.17_058  シフト予定実績表不具合対応 by 西野
 '*              : Rev 18.8.7  No.17_088 勤怠大改修PJ_2次（s-682） by 吉村み
+'*              : Rev 21.8.9  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by tamura
 '************************************************************************
 Dim apblnConst_DebugMode
 apblnConst_DebugMode = False
@@ -769,6 +770,7 @@ Function afGetDat_SyainName()
 '*  戻り値　　: True:処理成功 / False:処理失敗
 '*  備考　　　: 
 '*  更新履歴　: Rev 14.7.24  勤怠シフト改善１次対応 by 安田
+'*            : Rev 21.8.9  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by tamura
 '************************************************************************
 Dim xSql	'SQL
 Dim xResult	'結果
@@ -782,7 +784,7 @@ Dim xResult	'結果
 	Else
 		xSql = xSql & "         WHERE RIGHT('00000000' + CONVERT(VARCHAR,企業CD), 8) = ('" & Mid(apstrTempTenpoCd,2,8) & "')"
 	End If	
-	xSql = xSql & "   AND 社員CD = " & aplngReqEmployeeCD
+	xSql = xSql & "   AND 表示用社員CD = " & aplngReqEmployeeCD
 	Select Case cfGetSearchData(xSql,xResult,False)
 		Case SQL_SUCCESS
 			apstrSyainNm = xResult
@@ -811,6 +813,7 @@ Function afMakeWk(ByVal jSysDate_Format, ByVal rSumChakuchiYosoku)
 '*  備考　　　:
 '*  更新履歴　: Rev 12.7.11 新勤怠管理4次フェーズ対応 by 江崎
 '*            : Rev 14.7.24  勤怠シフト改善１次対応 by 安田
+'*            : Rev 21.8.9  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by tamura
 '************************************************************************
 Dim xSql
 Dim xIdx
@@ -880,7 +883,7 @@ Dim xTemp
 		xSql = xSql & "   ,来客人数_時間別" & xIdx_1
 		xSql = xSql & "   ,売上実績_時間別" & xIdx_1
 	Next
-	
+	xSql = xSql & "       ,表示用社員CD"
 	xSql = xSql & "      ) "
 	xSql = xSql & "      VALUES "
 	xSql = xSql & "      ( "
@@ -977,6 +980,7 @@ Dim xTemp
 	For xIdx_1 = 64 To 111
 		xSql = xSql & "       ," & cfNullToZero(apstrInsData(xIdx_1,0)) & ""
 	Next
+	xSql = xSql & "       ,(select 表示用社員CD from M_社員 with(nolock) where 企業CD=" & apstrInsData(4,0) & " and 社員CD=" & apstrInsData(15,0) & ")"
 
 	xSql = xSql & "      ) "
 	Call csOutputSqlLogDebug("afMakeWk(crw.asp)", xSql, apblnConst_DebugMode)
@@ -1069,6 +1073,7 @@ Function afGetJyugyoin(ByRef rResult)
 '*  更新履歴　: Rev 12.7.11 新勤怠管理4次フェーズ対応 by 江崎
 '*            : Rev 15.9.1 自動チェックツールの判定箇所を修正 by 力久
 '*            : Rev 18.8.7 No.17_088 勤怠大改修PJ_2次（s-682） by 吉村み
+'*            : Rev 21.8.9  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by tamura
 '************************************************************************
 Dim xSql
 Dim xCnt
@@ -1497,14 +1502,14 @@ Dim xItemTenpoNM
 		Else
 			xWhereSql = xWhereSql & " AND "
 		End If
-		xWhereSql = xWhereSql & " M_社員.社員CD = " & aplngReqEmployeeCD & " "
+		xWhereSql = xWhereSql & " M_社員.表示用社員CD = " & aplngReqEmployeeCD & " "
 	ElseIf aplnglinkEmployeeCD <> "" Then
 		If xWhereSql = "" Then
 			xWhereSql = " WHERE "
 		Else
 			xWhereSql = xWhereSql & " AND "
 		End If
-		xWhereSql = xWhereSql & " M_社員.社員CD = " & aplnglinkEmployeeCD & " "
+		xWhereSql = xWhereSql & " M_社員.表示用社員CD = " & aplnglinkEmployeeCD & " "
 	End If
 
 	xSql = xSql & xWhereSql
@@ -4472,6 +4477,7 @@ Function afCreateSQL()
 '*              : Rev 14.7.24  勤怠シフト改善１次対応 by 安田
 '*              : Rev15.9.1 自動チェックツールの判定箇所を修正 by 力久
 '*              : Rev15.9.7 【№15_035】店舗ごとに部署作成・時間表記対応 by 江崎
+'*              : Rev 21.8.9  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by tamura
 '************************************************************************
 Dim xCnt
 Dim xAddIdx			'ｼﾌﾄ出勤時間加算用ｲﾝﾃﾞｯｸｽ
@@ -4547,7 +4553,7 @@ Dim xResult
 		apstrSql = apstrSql & " , SVE_ｼﾌﾄ予定実績表.ｼﾌﾄ勤務区分 "
 		apstrSql = apstrSql & " , SVE_ｼﾌﾄ予定実績表.勤務区分 "
 		apstrSql = apstrSql & " , SVE_ｼﾌﾄ予定実績表.開始時間 "
-		apstrSql = apstrSql & " , SVE_ｼﾌﾄ予定実績表.社員CD "
+		apstrSql = apstrSql & " , SVE_ｼﾌﾄ予定実績表.表示用社員CD "
 		apstrSql = apstrSql & " , SVE_ｼﾌﾄ予定実績表.乖離時間 "
 		apstrSql = apstrSql & " , SVE_ｼﾌﾄ予定実績表.曜日 "
 		apstrSql = apstrSql & " , SVE_ｼﾌﾄ予定実績表.年月日 "
@@ -4690,7 +4696,7 @@ Dim xResult
 		apstrSql = apstrSql & "        , SVE_ｼﾌﾄ予定実績表.部署CD "
 	End If
 	apstrSql = apstrSql & "        , SVE_ｼﾌﾄ予定実績表.社員区分 "
-	apstrSql = apstrSql & "        , SVE_ｼﾌﾄ予定実績表.社員CD "
+	apstrSql = apstrSql & "        , SVE_ｼﾌﾄ予定実績表.表示用社員CD "
 	Call csOutputSqlLogDebug("afCreateSQL(crw.asp)", apstrSql, apblnConst_DebugMode)
 	
 	If apintDispMode = 1 Then
@@ -4895,6 +4901,7 @@ Function afGetTenpoData()
 '*              : Rev 13.11.29 出勤時間＆休憩開始時間一致時バグの対応 by 吉村
 '*              : Rev 14.7.24  勤怠シフト改善１次対応 by 安田
 '*              : Rev15.9.1 自動チェックツールの判定箇所を修正 by 力久
+'*              : Rev 21.8.9  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by tamura
 '************************************************************************
 Dim xSql
 Dim xCnt
@@ -4929,7 +4936,7 @@ Dim xResult
 		xSql = xSql & "   AND 年月日 = '" & Replace(apstrSelectTaisyobi,"/","") & "'"
 	Else
 	'【従業員別】
-		xSql = xSql & "   AND 社員CD = '" & apstrTaisyoEmployee & "' "
+		xSql = xSql & "   AND 表示用社員CD = '" & apstrTaisyoEmployee & "' "
 	End If
 	xSql = xSql & " GROUP BY "
 	xSql = xSql & "    年月日 "
@@ -6483,6 +6490,7 @@ Function afGetJyugyoin_jugyoin()
 '*  更新履歴　: Rev 14.7.24  勤怠シフト改善１次対応 by 安田
 '*            : Rev 15.9.1 自動チェックツールの判定箇所を修正 by 力久
 '*            : Rev 18.8.7 No.17_088 勤怠大改修PJ_2次（s-682） by 吉村み
+'*            : Rev 21.8.9  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by tamura
 '************************************************************************
 Dim xSql
 Dim xCnt
@@ -7107,14 +7115,14 @@ Dim xItemTenpoNM
 		Else
 			xWhereSql = xWhereSql & " AND "
 		End If
-		xWhereSql = xWhereSql & " M_社員.社員CD = " & aplngReqEmployeeCD & " "
+		xWhereSql = xWhereSql & " M_社員.表示用社員CD = " & aplngReqEmployeeCD & " "
 	ElseIf aplnglinkEmployeeCD <> "" Then
 		If xWhereSql = "" Then
 			xWhereSql = " WHERE "
 		Else
 			xWhereSql = xWhereSql & " AND "
 		End If
-		xWhereSql = xWhereSql & " M_社員.社員CD = " & aplnglinkEmployeeCD & " "
+		xWhereSql = xWhereSql & " M_社員.表示用社員CD = " & aplnglinkEmployeeCD & " "
 	End If
 	xSql = xSql & xWhereSql
 
@@ -7204,6 +7212,7 @@ Function afCreateSQL_jugyoin()
 '*              : Rev15.9.1 自動チェックツールの判定箇所を修正 by 力久
 '*              : Rev15.9.7 【№15_035】店舗ごとに部署作成・時間表記対応 by 江崎
 '*              : Rev16.6.2 60進表示の不具合対応 by 福岡
+'*              : Rev 21.8.9  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by tamura
 '************************************************************************
 Dim xCnt
 Dim xAddIdx			'ｼﾌﾄ出勤時間加算用ｲﾝﾃﾞｯｸｽ
@@ -7279,7 +7288,7 @@ Dim xResult
 		apstrSql = apstrSql & " , SVE_ｼﾌﾄ予定実績表.ｼﾌﾄ勤務区分 "
 		apstrSql = apstrSql & " , SVE_ｼﾌﾄ予定実績表.勤務区分 "
 		apstrSql = apstrSql & " , SVE_ｼﾌﾄ予定実績表.開始時間 "
-		apstrSql = apstrSql & " , SVE_ｼﾌﾄ予定実績表.社員CD "
+		apstrSql = apstrSql & " , SVE_ｼﾌﾄ予定実績表.表示用社員CD "
 		apstrSql = apstrSql & " , SVE_ｼﾌﾄ予定実績表.乖離時間 "
 		apstrSql = apstrSql & " , SVE_ｼﾌﾄ予定実績表.曜日 "
 		apstrSql = apstrSql & " , SVE_ｼﾌﾄ予定実績表.年月日 "
@@ -7314,7 +7323,7 @@ Dim xResult
 	    apstrSQL = apstrSQL & ",VM_店舗別勤怠設定.時間表示方法"
 	End If
 	'********  改ページ処理'
-	apstrSql = apstrSql & " , RIGHT('00000000' + CONVERT(VARCHAR,SVE_ｼﾌﾄ予定実績表.企業CD), 8) + RIGHT('00000000' + CONVERT(VARCHAR,SVE_ｼﾌﾄ予定実績表.社員CD), 8) AS 改ページキー "
+	apstrSql = apstrSql & " , RIGHT('00000000' + CONVERT(VARCHAR,SVE_ｼﾌﾄ予定実績表.企業CD), 8) + RIGHT('00000000' + CONVERT(VARCHAR,SVE_ｼﾌﾄ予定実績表.表示用社員CD), 8) AS 改ページキー "
 	apstrSql = apstrSql & " , SVE_ｼﾌﾄ予定実績表.開始時間 AS ﾌｯﾀｰ用開始時間 "
 
 	apstrSql = apstrSql & " , CASE WHEN SVE_ｼﾌﾄ予定実績表.企業CD = " & aplngKigyoCd & " THEN 0 "
@@ -7353,7 +7362,7 @@ Dim xResult
 		'明細HTML表示時は、店舗コード/対象日を条件に含める
 		If (apintAddJyoken = "1") Then
 	'		apstrSql = apstrSql & "   AND CONVERT(NUMERIC,RIGHT('00000000' + CONVERT(VARCHAR,企業CD), 8) + RIGHT('0000' + CONVERT(VARCHAR,店舗CD), 4)) = " & apstrSelectTenpoCd
-			apstrSql = apstrSql & "      AND 社員CD = '" & apstrTaisyoEmployee & "' "
+			apstrSql = apstrSql & "      AND 表示用社員CD = '" & apstrTaisyoEmployee & "' "
 		End If
 		apstrSql = apstrSql & "      AND ｼﾌﾄ勤務区分 <> 勤務区分 "
 		apstrSql = apstrSql & " GROUP BY 企業CD "
@@ -7371,7 +7380,7 @@ Dim xResult
 		'明細HTML表示時は、店舗コード/対象日を条件に含める
 		If (apintAddJyoken = "1") Then
 	'		apstrSql = apstrSql & "   AND CONVERT(NUMERIC,RIGHT('00000000' + CONVERT(VARCHAR,企業CD), 8) + RIGHT('0000' + CONVERT(VARCHAR,店舗CD), 4)) = " & apstrSelectTenpoCd
-			apstrSql = apstrSql & "      AND 社員CD = '" & apstrTaisyoEmployee & "' "
+			apstrSql = apstrSql & "      AND 表示用社員CD = '" & apstrTaisyoEmployee & "' "
 		End If
 		apstrSql = apstrSql & "      AND ｼﾌﾄ表示不可ﾌﾗｸﾞ+ 実績表示不可ﾌﾗｸﾞ > 0 "
 		apstrSql = apstrSql & " GROUP BY 企業CD "
@@ -7399,13 +7408,13 @@ Dim xResult
 	'------------------------------------------------------
 	If (apintAddJyoken = "1") Then
 '		apstrSql = apstrSql & "   AND CONVERT(NUMERIC,RIGHT('00000000' + CONVERT(VARCHAR,SVE_ｼﾌﾄ予定実績表.企業CD), 8) + RIGHT('0000' + CONVERT(VARCHAR,SVE_ｼﾌﾄ予定実績表.店舗CD), 4)) = " & apstrSelectTenpoCd
-		apstrSql = apstrSql & "      AND 社員CD = '" & apstrTaisyoEmployee & "' "
+		apstrSql = apstrSql & "      AND 表示用社員CD = '" & apstrTaisyoEmployee & "' "
 	End If
 
 	'** ORDER BY **
 	'応援元店舗区分が「表示」の場合
 '	If apstrReqOoEndisp = "0" Then
-		apstrSql = apstrSql & " ORDER BY 改ページキー,SVE_ｼﾌﾄ予定実績表.社員CD " 
+		apstrSql = apstrSql & " ORDER BY 改ページキー,SVE_ｼﾌﾄ予定実績表.表示用社員CD " 
 		apstrSql = apstrSql & "        , SVE_ｼﾌﾄ予定実績表.年月日 "
 		apstrSql = apstrSql & "        , 並び順企業CD "
 		apstrSql = apstrSql & "        , 並び順店舗CD "
@@ -7421,7 +7430,7 @@ Dim xResult
 '		apstrSql = apstrSql & "        , SVE_ｼﾌﾄ予定実績表.部署CD "
 '	End If
 	'apstrSql = apstrSql & "        , SVE_ｼﾌﾄ予定実績表.社員区分 "
-	'apstrSql = apstrSql & "        , SVE_ｼﾌﾄ予定実績表.社員CD "
+	'apstrSql = apstrSql & "        , SVE_ｼﾌﾄ予定実績表.表示用社員CD "
 	Call csOutputSqlLogDebug("afCreateSQL_jugyoin(crw.asp)", apstrSql, apblnConst_DebugMode)
 	
 	If apintDispMode = 1 Then
@@ -7467,6 +7476,7 @@ Function afGetEmployeeData()
 '*  戻り値      : True:成功 / False:失敗
 '*  備考        : 
 '*  更新履歴　  : Rev 14.7.24  勤怠シフト改善１次対応 by 安田
+'*              : Rev 21.8.9  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by tamura
 '************************************************************************
 Dim xSql
 Dim xCnt
@@ -7476,17 +7486,17 @@ Dim xResult
 
 	'SQL作成
 	xSql = "SELECT "
-	xSql = xSql & "   社員CD"
+	xSql = xSql & "   表示用社員CD"
 	xSql = xSql & "  ,社員名称"
 	xSql = xSql & " FROM SVE_ｼﾌﾄ予定実績表 "
 	xSql = xSql & " WHERE SESSIONID = '" & apstrSessionID & "'"
 	xSql = xSql & "   AND 作成日時 = '" & apstrSysDate & "'"
     xSql = xSql & "   AND ｻｰﾊﾞｰ名 = '" & agstrServerName & "'"
 	xSql = xSql & " GROUP BY "
-	xSql = xSql & "   社員CD"
+	xSql = xSql & "   表示用社員CD"
 	xSql = xSql & "  ,社員名称"
 	xSql = xSql & " ORDER BY"
-	xSql = xSql & "    社員CD"
+	xSql = xSql & "    表示用社員CD"
 	Call csOutputSqlLogDebug("afGetEmployeeData(crw.asp)", xSql, apblnConst_DebugMode)
 	
 	'SQL実行
