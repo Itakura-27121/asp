@@ -87,7 +87,7 @@ Dim apintReqChakuchi           '労働時間着地予測を表示する
 Dim apintReqKairiTime          '予実の乖離時間を表示する
 Dim apintReqJitudoTimeChoka    '実働時間超過データ
 Dim apintReqJitudoTimeHusoku   '実働時間不足データ
-Dim aplngReqEmployeeCD		   '検索従業員CD
+Dim aplngReqEmployeeCD		   '検索従業員CD(表示用社員CD)
 Dim apstrSyainNm               '検索従業員名
 Dim apShihutoInputSeniFlg      'ｼﾌﾄ入力遷移フラグ
 Dim apWeekShihutoInputSeniFlg  '期間ｼﾌﾄ入力遷移フラグ
@@ -7361,7 +7361,6 @@ Dim xResult
 
 		'明細HTML表示時は、店舗コード/対象日を条件に含める
 		If (apintAddJyoken = "1") Then
-	'		apstrSql = apstrSql & "   AND CONVERT(NUMERIC,RIGHT('00000000' + CONVERT(VARCHAR,企業CD), 8) + RIGHT('0000' + CONVERT(VARCHAR,店舗CD), 4)) = " & apstrSelectTenpoCd
 			apstrSql = apstrSql & "      AND 表示用社員CD = '" & apstrTaisyoEmployee & "' "
 		End If
 		apstrSql = apstrSql & "      AND ｼﾌﾄ勤務区分 <> 勤務区分 "
@@ -7379,7 +7378,6 @@ Dim xResult
 
 		'明細HTML表示時は、店舗コード/対象日を条件に含める
 		If (apintAddJyoken = "1") Then
-	'		apstrSql = apstrSql & "   AND CONVERT(NUMERIC,RIGHT('00000000' + CONVERT(VARCHAR,企業CD), 8) + RIGHT('0000' + CONVERT(VARCHAR,店舗CD), 4)) = " & apstrSelectTenpoCd
 			apstrSql = apstrSql & "      AND 表示用社員CD = '" & apstrTaisyoEmployee & "' "
 		End If
 		apstrSql = apstrSql & "      AND ｼﾌﾄ表示不可ﾌﾗｸﾞ+ 実績表示不可ﾌﾗｸﾞ > 0 "
@@ -7407,30 +7405,21 @@ Dim xResult
 	'明細HTML表示時は、店舗コード/対象日を条件に含める
 	'------------------------------------------------------
 	If (apintAddJyoken = "1") Then
-'		apstrSql = apstrSql & "   AND CONVERT(NUMERIC,RIGHT('00000000' + CONVERT(VARCHAR,SVE_ｼﾌﾄ予定実績表.企業CD), 8) + RIGHT('0000' + CONVERT(VARCHAR,SVE_ｼﾌﾄ予定実績表.店舗CD), 4)) = " & apstrSelectTenpoCd
 		apstrSql = apstrSql & "      AND 表示用社員CD = '" & apstrTaisyoEmployee & "' "
 	End If
 
 	'** ORDER BY **
 	'応援元店舗区分が「表示」の場合
-'	If apstrReqOoEndisp = "0" Then
-		apstrSql = apstrSql & " ORDER BY 改ページキー,SVE_ｼﾌﾄ予定実績表.表示用社員CD " 
-		apstrSql = apstrSql & "        , SVE_ｼﾌﾄ予定実績表.年月日 "
-		apstrSql = apstrSql & "        , 並び順企業CD "
-		apstrSql = apstrSql & "        , 並び順店舗CD "
-        apstrSQL = apstrSQL & "        , CASE WHEN VM_店舗別勤怠設定.部署管理単位 = 1 THEN M_店舗部署設定.部署表示順"
-        apstrSQL = apstrSQL & "          ELSE 0 END"
-		apstrSql = apstrSql & "        , 並び順部署CD "
-		apstrSql = apstrSql & "        , SVE_ｼﾌﾄ予定実績表.店舗CD "
-		apstrSql = apstrSql & "        , SVE_ｼﾌﾄ予定実績表.部署CD "
-'	Else
-' 		apstrSql = apstrSql & " ORDER BY 並び順企業CD ASC "
-'		apstrSql = apstrSql & "        , SVE_ｼﾌﾄ予定実績表.年月日 "
-'		apstrSql = apstrSql & "        , SVE_ｼﾌﾄ予定実績表.店舗CD "
-'		apstrSql = apstrSql & "        , SVE_ｼﾌﾄ予定実績表.部署CD "
-'	End If
-	'apstrSql = apstrSql & "        , SVE_ｼﾌﾄ予定実績表.社員区分 "
-	'apstrSql = apstrSql & "        , SVE_ｼﾌﾄ予定実績表.表示用社員CD "
+	apstrSql = apstrSql & " ORDER BY 改ページキー,SVE_ｼﾌﾄ予定実績表.表示用社員CD " 
+	apstrSql = apstrSql & "        , SVE_ｼﾌﾄ予定実績表.年月日 "
+	apstrSql = apstrSql & "        , 並び順企業CD "
+	apstrSql = apstrSql & "        , 並び順店舗CD "
+    apstrSQL = apstrSQL & "        , CASE WHEN VM_店舗別勤怠設定.部署管理単位 = 1 THEN M_店舗部署設定.部署表示順"
+    apstrSQL = apstrSQL & "          ELSE 0 END"
+	apstrSql = apstrSql & "        , 並び順部署CD "
+	apstrSql = apstrSql & "        , SVE_ｼﾌﾄ予定実績表.店舗CD "
+	apstrSql = apstrSql & "        , SVE_ｼﾌﾄ予定実績表.部署CD "
+
 	Call csOutputSqlLogDebug("afCreateSQL_jugyoin(crw.asp)", apstrSql, apblnConst_DebugMode)
 	
 	If apintDispMode = 1 Then

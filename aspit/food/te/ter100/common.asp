@@ -11,6 +11,7 @@
 '*              : Rev 15.9.1   自動チェックツールの判定箇所を修正 by 力久
 '*              : Rev 15.9.7   【№15_035】店舗ごとに部署作成・時間表記対応 by 江崎
 '*              : Rev 15.10.5  部署管理単位が１つ以上店舗単位管理の場合、従業員検索の部署セレクトが店舗連動するように修正 by 吉村
+'*              : Rev 21.8.9   No.230 シフト管理表示用社員CD使用可能対応（s-1101） by tamura
 '************************************************************************
 
 
@@ -42,12 +43,12 @@ Dim apintHyojiJyoken    '表示条件(0:日別、1:従業員別)
 Dim aplngDefaultBusyoCd '部署CD
 Dim aplngDefaultTenpoCd '店舗CD
 Dim aplngDefaultKigyoCd '企業CD(FC)
-Dim apstrJyugyoinCD     '従業員CD
+Dim apstrJyugyoinCD     '従業員CD(表示用社員CD)
 Dim apintJyugyoinKbn    '従業員区分(0:社員 1:PA 2:全て)
 Dim apintOuenmotoKbn    '応援元表示区分(0:表示 1:非表示)
 Dim apintYojituKbn      '予実検索(0:全て 1:合計勤務時間差異 2:出退勤時間差異 3:差異有り)
 Dim aplngYjtFcKigyo     'FC企業CD
-Dim apstrTaisyoSyainCD  '対象従業員CD(明細部)
+Dim apstrTaisyoSyainCD  '対象従業員CD(明細部)(表示用社員CD)
 Dim apstrTaisyoDate     '対象年月日(明細部)
 Dim apstrTaisyoTenpoCD  '対象店舗CD(明細部)
 
