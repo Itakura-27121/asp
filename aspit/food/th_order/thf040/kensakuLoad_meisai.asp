@@ -403,7 +403,7 @@ Function afInsertTenpoWork()
     xSql = xSql & ",[’n‹æCD]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
-    xSql = xSql & ",? AS [ì¬“ú]"
+    xSql = xSql & " ? AS [ì¬“ú]"
     xSql = xSql & ",? AS [AspitID]"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<ì¬“ú, varchar(19),>
     Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '<AspitID, nvarchar(60),>
