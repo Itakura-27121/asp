@@ -828,8 +828,8 @@ Dim xTemp
 	'帳票用データ抽出 → ワークテーブルへINSERT
 	xSql = " INSERT INTO SVE_ｼﾌﾄ予定実績表 "
 	xSql = xSql & "      ( "
-	xSql = xSql & "        SESSIONID "
-	xSql = xSql & "       ,作成日時 "
+	xSql = xSql & "        作成日時 "
+	xSql = xSql & "       ,SESSIONID "
 	xSql = xSql & "       ,ｻｰﾊﾞｰ名 "
 	xSql = xSql & "       ,対象日 "
 	xSql = xSql & "       ,企業CD "
@@ -888,8 +888,8 @@ Dim xTemp
 	xSql = xSql & "      VALUES "
 	xSql = xSql & "      ( "
 
-	xSql = xSql & "        '" & apstrInsData(0,0) & "'"
-	xSql = xSql & "       ,'" & apstrInsData(1,0) & "'"
+	xSql = xSql & "        '" & apstrInsData(1,0) & "'"
+	xSql = xSql & "       ,'" & apstrInsData(0,0) & "'"
     xSql = xSql & "       ,'" & agstrServerName & "'"
 	xSql = xSql & "       ,'" & apstrInsData(2,0) & "'"
 	xSql = xSql & "       ," & apstrInsData(3,0) & ""
@@ -4277,6 +4277,7 @@ Function afGetTotal()
 '*              : Rev 13.11.29 出勤時間＆休憩開始時間一致時バグの対応 by 吉村
 '*              : Rev 15.9.1   自動チェックツールの判定箇所を修正 by 力久
 '*              : Rev 15.10.23 開始時間バグ修正(FC店舗判断間違い) by tamura
+'*              : Rev 21.8.9  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by tamura
 '************************************************************************
 Dim xSql
 Dim xIdx
@@ -4305,8 +4306,8 @@ On Error Resume Next
 	'対象企業店舗を抽出
 	xSql = " SELECT 企業CD,店舗CD,LEFT(開始時間,2) "
 	xSql = xSql & " FROM SVE_ｼﾌﾄ予定実績表 "
-	xSql = xSql & " WHERE SESSIONID = '" & apstrSessionID & "' "
-	xSql = xSql & " AND 作成日時 = '" & apstrSysDate & "' "
+	xSql = xSql & " WHERE 作成日時 = '" & apstrSysDate & "' "
+	xSql = xSql & " AND SESSIONID = '" & apstrSessionID & "' "
 	xSql = xSql & " AND ｻｰﾊﾞｰ名 = '" & agstrServerName & "'"
 	xSql = xSql & " GROUP BY 企業CD,店舗CD,開始時間 "
 	
@@ -4444,8 +4445,8 @@ On Error Resume Next
 		  'Rev 13.5.29 end
 		Next
 
-		xSql = xSql & "         WHERE SESSIONID = '" & apstrSessionID & "' "
-		xSql = xSql & "           AND 作成日時 = '" & apstrSysDate & "' "
+		xSql = xSql & "         WHERE 作成日時 = '" & apstrSysDate & "' "
+		xSql = xSql & "           AND SESSIONID = '" & apstrSessionID & "' "
 	    xSql = xSql & "           AND ｻｰﾊﾞｰ名 = '" & agstrServerName & "'"
 	    xSql = xSql & "           AND SVE_ｼﾌﾄ予定実績表.企業CD = " & xTaisyoKigyo
 	    xSql = xSql & "           AND SVE_ｼﾌﾄ予定実績表.店舗CD = " & xTaisyoTenpo
@@ -4624,8 +4625,8 @@ Dim xResult
 		apstrSql = apstrSql & " LEFT JOIN ( "
 		apstrSql = apstrSql & "   SELECT 企業CD "
 		apstrSql = apstrSql & "     FROM SVE_ｼﾌﾄ予定実績表 "
-		apstrSql = apstrSql & "    WHERE SESSIONID = '" & apstrSessionID & "' "
-		apstrSql = apstrSql & "      AND 作成日時 = '" & apstrSysDate & "' "
+		apstrSql = apstrSql & "    WHERE 作成日時 = '" & apstrSysDate & "' "
+		apstrSql = apstrSql & "      AND SESSIONID = '" & apstrSessionID & "' "
         apstrSql = apstrSql & "      AND ｻｰﾊﾞｰ名 = '" & agstrServerName & "'"
 		'明細HTML表示時は、店舗コード/対象日を条件に含める
 		If (apintAddJyoken = "1") Then
@@ -4641,8 +4642,8 @@ Dim xResult
 		apstrSql = apstrSql & " LEFT JOIN ( "
 		apstrSql = apstrSql & "   SELECT 企業CD "
 		apstrSql = apstrSql & "     FROM SVE_ｼﾌﾄ予定実績表 "
-		apstrSql = apstrSql & "    WHERE SESSIONID = '" & apstrSessionID & "' "
-		apstrSql = apstrSql & "      AND 作成日時 = '" & apstrSysDate & "' "
+		apstrSql = apstrSql & "    WHERE 作成日時 = '" & apstrSysDate & "' "
+		apstrSql = apstrSql & "      AND SESSIONID = '" & apstrSessionID & "' "
         apstrSql = apstrSql & "      AND ｻｰﾊﾞｰ名 = '" & agstrServerName & "'"
 		'明細HTML表示時は、店舗コード/対象日を条件に含める
 		If (apintAddJyoken = "1") Then
@@ -4665,8 +4666,8 @@ Dim xResult
 	apstrSQL = apstrSQL & " AND  SVE_ｼﾌﾄ予定実績表.店舗CD = M_店舗部署設定.店舗CD  "
 	apstrSQL = apstrSQL & " AND  SVE_ｼﾌﾄ予定実績表.部署CD = M_店舗部署設定.部署CD  "
 
-	apstrSql = apstrSql & " WHERE SVE_ｼﾌﾄ予定実績表.SESSIONID = '" & apstrSessionID & "' "
-	apstrSql = apstrSql & "   AND SVE_ｼﾌﾄ予定実績表.作成日時 = '" & apstrSysDate & "' "
+	apstrSql = apstrSql & " WHERE SVE_ｼﾌﾄ予定実績表.作成日時 = '" & apstrSysDate & "' "
+	apstrSql = apstrSql & "   AND SVE_ｼﾌﾄ予定実績表.SESSIONID = '" & apstrSessionID & "' "
     apstrSql = apstrSql & "   AND SVE_ｼﾌﾄ予定実績表.ｻｰﾊﾞｰ名 = '" & agstrServerName & "'"
 	'------------------------------------------------------
 	'明細HTML表示時は、店舗コード/対象日を条件に含める
@@ -4838,6 +4839,7 @@ Function afGetDateData()
 '*  備考        : 
 '*  更新履歴    : Rev 12.7.11 新勤怠管理4次フェーズ対応 by 江崎
 '*              : Rev 13.11.29 出勤時間＆休憩開始時間一致時バグの対応 by 吉村
+'*              : Rev 21.8.9  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by tamura
 '************************************************************************
 Dim xSql
 Dim xCnt
@@ -4850,8 +4852,8 @@ Dim xResult
 	xSql = xSql & "   年月日"
 	xSql = xSql & "  ,対象日"
 	xSql = xSql & " FROM SVE_ｼﾌﾄ予定実績表 "
-	xSql = xSql & " WHERE SESSIONID = '" & apstrSessionID & "'"
-	xSql = xSql & "   AND 作成日時 = '" & apstrSysDate & "'"
+	xSql = xSql & " WHERE 作成日時 = '" & apstrSysDate & "'"
+	xSql = xSql & "   AND SESSIONID = '" & apstrSessionID & "'"
     xSql = xSql & "   AND ｻｰﾊﾞｰ名 = '" & agstrServerName & "'"
 	xSql = xSql & " GROUP BY "
 	xSql = xSql & "   年月日"
@@ -4928,8 +4930,8 @@ Dim xResult
 	xSql = xSql & " , 店舗名称"
 	xSql = xSql & " , 企業CD"
 	xSql = xSql & " FROM SVE_ｼﾌﾄ予定実績表 "
-	xSql = xSql & " WHERE SESSIONID = '" & apstrSessionID & "'"
-	xSql = xSql & "   AND 作成日時 = '" & apstrSysDate & "'"
+	xSql = xSql & " WHERE 作成日時 = '" & apstrSysDate & "'"
+	xSql = xSql & "   AND SESSIONID = '" & apstrSessionID & "'"
     xSql = xSql & "   AND ｻｰﾊﾞｰ名 = '" & agstrServerName & "'"
 	If apintReqHyojiJoken = "0" Then
 	'【日別】
@@ -6385,6 +6387,7 @@ Function afUpdateWk_jigyoin(jSysDate_Format)
 '*  備考　　　:
 '*  更新履歴　: Rev 12.7.11 新勤怠管理4次フェーズ対応 by 江崎
 '*            : Rev15.9.1 自動チェックツールの判定箇所を修正 by 力久
+'*            : Rev 21.8.9  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by tamura
 '************************************************************************
 Dim xSql
 Dim xIdx
@@ -6433,8 +6436,8 @@ On Error Resume Next
 	xSql = xSql & "                          FROM ( "
 	xSql = xSql & "                                SELECT Sum (実績時間) 着地予測 "
 	xSql = xSql & "                                FROM SVE_ｼﾌﾄ予定実績表 "
-	xSql = xSql & "                                WHERE SESSIONID = '" & apstrInsData(0,0) & "'"
-	xSql = xSql & "                                  AND 作成日時 = '" & apstrInsData(1,0) & "'"
+	xSql = xSql & "                                WHERE 作成日時 = '" & apstrInsData(1,0) & "'"
+	xSql = xSql & "                                  AND SESSIONID = '" & apstrInsData(0,0) & "'"
 	xSql = xSql & "                                  AND ｻｰﾊﾞｰ名 = '" & agstrServerName & "'"
 	xSql = xSql & "                                  AND 企業CD = " & apstrInsData(3,0) & ""
 	xSql = xSql & "                                  AND 社員CD = " & apstrInsData(15,0) & ""
@@ -6443,8 +6446,8 @@ On Error Resume Next
 	xSql = xSql & "                               Union "
 	xSql = xSql & "                                Select Sum(ｼﾌﾄ時間) 着地予測 "
 	xSql = xSql & "                                  From SVE_ｼﾌﾄ予定実績表 "
-	xSql = xSql & "                                 WHERE SESSIONID = '" & apstrInsData(0,0) & "'"
-	xSql = xSql & "                                   AND 作成日時 = '" & apstrInsData(1,0) & "'"
+	xSql = xSql & "                                 WHERE 作成日時 = '" & apstrInsData(1,0) & "'"
+	xSql = xSql & "                                   AND SESSIONID = '" & apstrInsData(0,0) & "'"
 	xSql = xSql & "                                   AND ｻｰﾊﾞｰ名 = '" & agstrServerName & "'"
 	xSql = xSql & "                                   AND 企業CD = " & apstrInsData(3,0) & ""
 	xSql = xSql & "                                   AND 社員CD = " & apstrInsData(15,0) & ""
@@ -6457,8 +6460,8 @@ On Error Resume Next
 
 	
 	xSql = xSql & "  WHERE "
-	xSql = xSql & "        SESSIONID = '" & apstrInsData(0,0) & "'"
-	xSql = xSql & "    AND 作成日時  = '" & apstrInsData(1,0) & "'"
+	xSql = xSql & "        作成日時  = '" & apstrInsData(1,0) & "'"
+	xSql = xSql & "    AND SESSIONID = '" & apstrInsData(0,0) & "'"
 	xSql = xSql & "    AND ｻｰﾊﾞｰ名   = '" & agstrServerName & "'"
 	xSql = xSql & "    AND 企業CD    =  " & apstrInsData(3,0) & ""
 	xSql = xSql & "    AND 社員CD    =  " & apstrInsData(15,0) & ""
@@ -7355,8 +7358,8 @@ Dim xResult
 		apstrSql = apstrSql & " LEFT JOIN ( "
 		apstrSql = apstrSql & "   SELECT 企業CD "
 		apstrSql = apstrSql & "     FROM SVE_ｼﾌﾄ予定実績表 "
-		apstrSql = apstrSql & "    WHERE SESSIONID = '" & apstrSessionID & "' "
-		apstrSql = apstrSql & "      AND 作成日時 = '" & apstrSysDate & "' "
+		apstrSql = apstrSql & "    WHERE 作成日時 = '" & apstrSysDate & "' "
+		apstrSql = apstrSql & "      AND SESSIONID = '" & apstrSessionID & "' "
         apstrSql = apstrSql & "      AND ｻｰﾊﾞｰ名 = '" & agstrServerName & "'"
 
 		'明細HTML表示時は、店舗コード/対象日を条件に含める
@@ -7372,8 +7375,8 @@ Dim xResult
 		apstrSql = apstrSql & " LEFT JOIN ( "
 		apstrSql = apstrSql & "   SELECT 企業CD "
 		apstrSql = apstrSql & "     FROM SVE_ｼﾌﾄ予定実績表 "
-		apstrSql = apstrSql & "    WHERE SESSIONID = '" & apstrSessionID & "' "
-		apstrSql = apstrSql & "      AND 作成日時 = '" & apstrSysDate & "' "
+		apstrSql = apstrSql & "    WHERE 作成日時 = '" & apstrSysDate & "' "
+		apstrSql = apstrSql & "      AND SESSIONID = '" & apstrSessionID & "' "
         apstrSql = apstrSql & "      AND ｻｰﾊﾞｰ名 = '" & agstrServerName & "'"
 
 		'明細HTML表示時は、店舗コード/対象日を条件に含める
@@ -7396,8 +7399,8 @@ Dim xResult
 	apstrSQL = apstrSQL & " AND  SVE_ｼﾌﾄ予定実績表.店舗CD = M_店舗部署設定.店舗CD  "
 	apstrSQL = apstrSQL & " AND  SVE_ｼﾌﾄ予定実績表.部署CD = M_店舗部署設定.部署CD  "
 
-	apstrSql = apstrSql & " WHERE SVE_ｼﾌﾄ予定実績表.SESSIONID = '" & apstrSessionID & "' "
-	apstrSql = apstrSql & "   AND SVE_ｼﾌﾄ予定実績表.作成日時 = '" & apstrSysDate & "' "
+	apstrSql = apstrSql & " WHERE SVE_ｼﾌﾄ予定実績表.作成日時 = '" & apstrSysDate & "' "
+	apstrSql = apstrSql & "   AND SVE_ｼﾌﾄ予定実績表.SESSIONID = '" & apstrSessionID & "' "
     apstrSql = apstrSql & "   AND SVE_ｼﾌﾄ予定実績表.ｻｰﾊﾞｰ名 = '" & agstrServerName & "'"
 
 
@@ -7478,8 +7481,8 @@ Dim xResult
 	xSql = xSql & "   表示用社員CD"
 	xSql = xSql & "  ,社員名称"
 	xSql = xSql & " FROM SVE_ｼﾌﾄ予定実績表 "
-	xSql = xSql & " WHERE SESSIONID = '" & apstrSessionID & "'"
-	xSql = xSql & "   AND 作成日時 = '" & apstrSysDate & "'"
+	xSql = xSql & " WHERE 作成日時 = '" & apstrSysDate & "'"
+	xSql = xSql & "   AND SESSIONID = '" & apstrSessionID & "'"
     xSql = xSql & "   AND ｻｰﾊﾞｰ名 = '" & agstrServerName & "'"
 	xSql = xSql & " GROUP BY "
 	xSql = xSql & "   表示用社員CD"
