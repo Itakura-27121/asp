@@ -17,6 +17,7 @@
 '*  　　　　    : Rev 14.9.22 勤怠シフト改修三次 by 内田
 '*  　　　　　  : Rev 15.1.16 勤怠シフト改修５次 by 内田
 '*  　　　　　  : Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*              : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 %>
 
@@ -71,7 +72,10 @@ Const P_CON_IDX_BUSYO_COPY_TO    = 33	'複写先部署(従業員マスタ)
 Const P_CON_IDX_ADD_FLG   = 34	'社員追加順
 Const P_CON_IDX_OWNER_FLG = 35	'FCｵｰﾅｰﾌﾗｸﾞ(0:従業員入替可能 1:従業員入替不可)
 Const P_CON_IDX_LEFTTIME  = 36	'ﾀｲﾑﾃｰﾌﾞﾙ最左列
-Const P_CON_IDX_LASTCOL   = 131 '最終行
+    'TODO8/6表示するときのインデックス
+Const P_CON_IDX_HYOJISYAINCD  = 132	'表示用社員CD
+    'TODO8/6一枠増やす131→132
+Const P_CON_IDX_LASTCOL       = 132 '最終行
 
 
 'ワークデータ用インデックス
@@ -102,6 +106,8 @@ Const P_CON_WK_FUKUSHA_FLG = 23	    '複写ﾌﾗｸﾞ(0:複写元 1:複写先)
 Const P_CON_WK_SHINSEI_KINMU = 24	'申請_勤務区分(-1:申請以外 -1以外:申請データ)
 Const P_CON_WK_SHINSEI_TENPO_CD = 25	'E_申請F_店舗CD
 Const P_CON_WK_SHINSEI_BUSHO_CD = 26	'E_申請F_部署CD
+'TO-DOにしの 27
+Const P_CON_WK_HYOUJIYOSHAIN_CD = 27	'E_申請F_部署CD  
 
 'シフトデータ用INDEX
 Const P_CON_S_SYAIN_CD          = 0	'社員CD
@@ -131,12 +137,19 @@ Const P_CON_S_REST_S3           = 23	'休憩3開始
 Const P_CON_S_REST_E3           = 24	'休憩3終了
 Const P_CON_S_PATTERN_CD        = 25	'出勤ｼﾌﾄﾊﾟﾀｰﾝCD
 Const P_CON_S_SHINSEI_OUEN_KBN  = 26	'申請応援区分(0:自店舗申請or申請なし 1:応援申請)
-Const P_CON_S_ROUDOTIME_COPY    = 27	'労働時間_複写
-Const P_CON_S_KINMU_KBN_COPY    = 28	'勤務区分_複写
-Const P_CON_S_TENPO_CD_COPY     = 29	'複写元店舗CD
-Const P_CON_S_BUSYO_CD_COPY     = 30	'複写元部署CD
-Const P_CON_S_OUEN_NG           = 31	'応援不可ﾌﾗｸﾞ(0:応援可 1:応援不可)
 
+'Const P_CON_S_ROUDOTIME_COPY    = 27	'労働時間_複写
+'Const P_CON_S_KINMU_KBN_COPY    = 28	'勤務区分_複写
+'Const P_CON_S_TENPO_CD_COPY     = 29	'複写元店舗CD
+'Const P_CON_S_BUSYO_CD_COPY     = 30	'複写元部署CD
+'Const P_CON_S_OUEN_NG           = 31	'応援不可ﾌﾗｸﾞ(0:応援可 1:応援不可)
+'TODO8 配列操作しているときのインデックス
+Const P_CON_S_HYOJISYAIN_CD     = 27	'表示用社員CD
+Const P_CON_S_ROUDOTIME_COPY    = 28	'労働時間_複写
+Const P_CON_S_KINMU_KBN_COPY    = 29	'勤務区分_複写
+Const P_CON_S_TENPO_CD_COPY     = 30	'複写元店舗CD
+Const P_CON_S_BUSYO_CD_COPY     = 31	'複写元部署CD
+Const P_CON_S_OUEN_NG           = 32	'応援不可ﾌﾗｸﾞ(0:応援可 1:応援不可)
 
 'シフトカラー
 Const P_CON_COLOR_SHIFT       = "red"
@@ -221,6 +234,8 @@ Dim apDebugInformation
 Dim apRequestDataMap            'パラメータリスト取得用'
 Dim apPageMoveUtil              '画面遷移用'
 Dim apintPageMove               '画面遷移モード'
+
+Dim apstrNaibuShainCD  'M_社員.表示用社員CDからM_社員.社員CDに変換した値
 %>
 
 
