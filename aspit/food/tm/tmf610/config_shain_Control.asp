@@ -25,6 +25,7 @@ Response.Charset = "Shift_JIS"
 '*                  : Rev 15.11.17 エラー検知対応 by 力久
 '*                  : Rev 15.12.03 №15_053 勤怠強制更新対応 by 佐藤
 '*                  : Rev 19.3.19 勤怠2018リリースによるエラー対応 by tamura
+'*                  : Rev 21.8.11  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 倉元
 '************************************************************************
 
 
@@ -1602,6 +1603,7 @@ Function afInsert_Shain(ByVal vUpdateDate)
 '*                  : Rev 15.8.17  №15_035 店舗ごとに部署作成・時間表記対応  CInt→CLng対応 by 藤本
 '*                  : Rev 15.11.17 エラー検知対応 by 力久
 '*                  : Rev 15.12.03 №15_053 勤怠強制更新対応 by 佐藤
+'*                  : Rev 21.8.11  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 倉元
 '************************************************************************
 Dim xHonbuShoninKbn
 Dim xKanriKbnSelected
@@ -1723,6 +1725,7 @@ Dim xResultCode
 	xStr = xStr & ",[在留有効期間終了] "
 	xStr = xStr & ",[新交通費開始日] "
 	xStr = xStr & ",[新交通費] "
+	xStr = xStr & ",[表示用社員CD] "
 	xStr = xStr & ",[ﾕｰｻﾞID]"
 	xStr = xStr & ",[更新日付])"
 	xStr = xStr & "VALUES"
@@ -1968,6 +1971,7 @@ Dim xResultCode
 	xStr = xStr & "," & "'" & Request("hidZairyuKikan_T") & "'"
 	xStr = xStr & "," & "'" & cfNullToDefault(Request("hidKotsuhiKaishi"), "9999/99/99") & "'"	'<新交通費開始日, varchar(10),>
 	xStr = xStr & "," & cfNullToDefault(Request("hidKoutsuhi_N"), 0)							'<新交通費, numeric,>
+	xStr = xStr & "," & agstrShainCd				                                			'<社員CD, numeric,>
 
 
 	xStr = xStr & "," & "'" & SESSION("LogonID") & "'"					'<ﾕｰｻﾞID, varchar(8),>
