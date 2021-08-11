@@ -22,6 +22,7 @@
 <!--#INCLUDE FILE="error.asp"-->
 <!--#INCLUDE FILE="meisai_js.asp"-->
 <!--#INCLUDE FILE="update.asp"-->
+<!--#INCLUDE FILE="../common/vbs_vbscript.asp"-->
 <%
 '************************************************************************
 '*	ファイル名　: meisai.asp
@@ -37,6 +38,7 @@
 '*              : Rev 16.4.1  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
 '*              : Rev 18.4.12 【保守対応】必要合計人数・合計シフト人数の色付けがされない不具合を修正（help-2401） by 末永
 '*              : Rev 20.6.15  No.159 シフト入力で2桁の勤務区分を対応（s-1068） by 吉村み
+'*              : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 %>
 
@@ -202,6 +204,7 @@ Sub asMain()
 '*  　　　　　: Rev 15.1.16 勤怠シフト改修５次 by 内田
 '*  　　　　　: Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*            : Rev 16.4.1  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
+'*            : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xTemp()
 Dim xCnt
@@ -266,6 +269,10 @@ Dim xMeisaiJouken
 	apstrDateTo              = Request("hidDateTo")				'対象日付(To)
 	apstrDateCopyS           = Request("hidDateCopyS")			'複写先対象日付(From)
 	apstrDateCopyE           = Request("hidDateCopyE")			'複写先対象日付(To)
+    If CStr(aplngSyainCd) <> "" Then
+        '(検索条件の)表示用社員CDから社員CDを取得
+        If Not cfGetNaibuShainCD(aplngLogonKigyoCd, aplngSyainCd, aplngSyainCd) Then Exit Sub
+    End If
 	'対象日付
 	If (CLng(apintKensakuJouken) = 1 or CLng(apintKensakuJouken) = 2) and CLng(apintHyojiJouken) = 1 Then
 	    '(シフトを作成するorシフトを作成する(複写)) and 日付指定の場合は単日検索
@@ -626,6 +633,7 @@ Dim xMeisaiJouken
 			        Call asSetData(2, apstrShiftDataCopyFrom, apstrWorkDataCopyFrom)
 
 			        'ワークデータ登録(表示用)
+                    'TODO8/6
 			        If Not afInsertWorkTable_Copy(apstrDateCopyS, apstrDateFrom) Then Exit Sub
     	    	    If Not(afGetData_ShiftSF(apstrDateCopyS, apstrDateFrom, false)) Then Exit Sub
 			        'ワークデータ取得(表示用)
@@ -861,14 +869,17 @@ Function afGetDat_SyainName()
 '*  戻り値　　: True:処理成功 / False:処理失敗
 '*  備考　　　: 
 '*  更新履歴　: Rev 11.12.13 新規作成 by 神田
+'*            : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql	'SQL
 Dim xResult	'結果
 
 	afGetDat_SyainName = False
 
+    'TODO 社員CDを追加(検索内部用社員CD)
 	xSql = "SELECT 氏名 FROM M_社員 "
 	xSql = xSql & " WHERE 企業CD = " & aplngSelKigyoCd
+    'TODO　表示用社員CDに変更
 	xSql = xSql & "   AND 社員CD = " & aplngSyainCd
 	Select Case cfGetSearchData(xSql,xResult,False)
 		Case SQL_SUCCESS
@@ -897,6 +908,7 @@ Function afGetItemDisplay()
 '*  更新履歴　: Rev 11.12.13 新規作成 by 神田
 '*  　　　　  : Rev 14.9.22 勤怠シフト改修三次 by 内田
 '*  　　　　　: Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*            : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCnt
@@ -982,7 +994,7 @@ Dim xIdx
 						apstrItemDisplay(xIdx,3) = P_CON_DISP_IDX_JYUGYOINKBN
 					Case "15"
 						apstrItemDisplay(xIdx,0) = "従業員CD"
-						apstrItemDisplay(xIdx,2) = P_CON_IDX_SYAINCD
+						apstrItemDisplay(xIdx,2) = P_CON_IDX_HYOJISYAINCD
 						apstrItemDisplay(xIdx,3) = P_CON_DISP_IDX_JUGYOINCD
 					Case "20"
 						apstrItemDisplay(xIdx,0) = "氏名"
@@ -1049,6 +1061,7 @@ Sub asSetData(ByVal vFlg, ByRef rShiftData(), ByRef rWorkData())
 '*  更新履歴　: Rev 11.12.13 新規作成 by 神田
 '*  　　　　  : Rev 14.9.22 勤怠シフト改修三次 by 内田
 '*  　　　　　: Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*            : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xShiftIdx
 Dim xIdx
@@ -1075,9 +1088,12 @@ Dim xStartValue
 
     For xIdx = 0 To aplngDataCnt - 1
 	    xShiftIdx = xIdx + xStartValue
+        'TODO8
 	    rShiftData(P_CON_IDX_SYAINCD,xShiftIdx*2)   = apstrTblData(P_CON_S_SYAIN_CD,xIdx)	'従業員CD
 	    rShiftData(P_CON_IDX_SYAINNM,xShiftIdx*2)   = apstrTblData(P_CON_S_SYAIN_NM,xIdx)	'氏名
 	    rShiftData(P_CON_IDX_SYAINKBN,xShiftIdx*2)  = apstrTblData(P_CON_S_SYAIN_KBN,xIdx)	'従業員区分
+        'TODOrWorkDataの22を入れる かわかみ追加修正
+        rShiftData(P_CON_IDX_HYOJISYAINCD,xShiftIdx*2)   = apstrTblData(P_CON_S_HYOJISYAIN_CD,xIdx)	'表示用従業員CD
         If vFlg = 2 Then
             '複写元の場合
 	        rShiftData(P_CON_IDX_KINMUKBN,xShiftIdx*2)  = apstrTblData(P_CON_S_KINMU_KBN_COPY,xIdx)	'勤務区分
@@ -1192,6 +1208,7 @@ Dim xStartValue
 		    For xIdx2 = 0 To aplngDataCnt - 1
 			    xShiftIdx = xIdx2 + xStartValue
 			    '従業員CD比較
+                'TODO
 			    If CLng(rShiftData(P_CON_IDX_SYAINCD,xShiftIdx*2)) = CLng(apstrHaichiF(P_CON_IDX_SYAINCD,xIdx)) Then
 				    xColFrom = cfGetCol(apstrHaichiF(3,xIdx),afTime(apstrKaisiTime),P_CON_IDX_LEFTTIME)	'開始列
 				    xColTo   = cfGetCol(apstrHaichiF(4,xIdx),afTime(apstrKaisiTime),P_CON_IDX_LEFTTIME)	'終了列
@@ -1507,6 +1524,7 @@ Function afSetData_Jugyoin(vFlg)
 '*  更新履歴　: Rev 11.12.13 新規作成 by 神田
 '*  　　　　  : Rev 14.9.22 勤怠シフト改修三次 by 内田
 '*  　　　　　: Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*            : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xIdx
 Dim xRow
@@ -1716,6 +1734,8 @@ Dim xWhereShift
 		        xSql = xSql & ", TBL_ｼﾌﾄ.複写元部署 "
         	    xSql = xSql & ", TBL_ｼﾌﾄ.応援不可ﾌﾗｸﾞ "
             End If
+            'TODO8/11表示用社員CDを追加
+            xSql = xSql & ", TBL_ｼﾌﾄ.表示用社員CD "
 		    xSql = xSql & " FROM ("
 		    xSql = xSql & "SELECT M_社員.社員CD"
 		    xSql = xSql & ",氏名"
@@ -1750,6 +1770,9 @@ Dim xWhereShift
 		        xSql = xSql & ",CASE WHEN M_社員.新店舗開始日 <= '" & xTempDayCopy & "' THEN M_社員.新部署CD ELSE M_社員.部署CD END 複写元部署 "
                 xSql = xSql & ",CASE WHEN '" & xTempDayCopy & "' < M_社員.新店舗開始日 AND M_社員.新店舗開始日 <= '" & xTempDay & "' THEN 1 ELSE 0 END 応援不可ﾌﾗｸﾞ"
             End If
+            'TODO8/11表示用社員CDを追加
+            xSql = xSql & ", 表示用社員CD "
+            
 		    'FROM
 		    
             xSql = xSql & " FROM M_社員"
@@ -3151,6 +3174,7 @@ Function afGetData_ShiftSF(vDate, vDate2, vFlg)
 '*  　　　　　: Rev 15.1.16 勤怠シフト改修５次 by 内田
 '*  　　　　　: Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*  　　　　　: Rev 15.8.24 部署管理単位が店舗単位の場合のSQLバグ修正 by 藤本
+'*            : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql	'SQL
 Dim xTemp	'Temp
@@ -3250,7 +3274,7 @@ Dim xPtTable
 		    xTable = xTable & ") WE_ｼﾌﾄﾃﾞｰﾀ更新F"
 
             'ｼﾌﾄﾊﾟﾀｰﾝ表示順を取得
-            xPtTable = "LEFT JOIN "
+            xPtTable = "LEFT JOIN "                                             
 	        xPtTable = xPtTable & "(SELECT WE_ｼﾌﾄﾃﾞｰﾀ更新F.企業CD,WE_ｼﾌﾄﾃﾞｰﾀ更新F.社員CD,WE_ｼﾌﾄﾃﾞｰﾀ更新F.ｼﾌﾄﾊﾟﾀｰﾝCD,ｼﾌﾄﾊﾟﾀｰﾝ_勤怠.表示順 "
 	        xPtTable = xPtTable & "  FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F "
 	        xPtTable = xPtTable & "  LEFT JOIN M_ｼﾌﾄﾊﾟﾀｰﾝ AS ｼﾌﾄﾊﾟﾀｰﾝ_勤怠 "
@@ -3260,7 +3284,7 @@ Dim xPtTable
 	        xPtTable = xPtTable & " WHERE SESSIONID = '" & apstrSessionId & "' "
 	        xPtTable = xPtTable & "   AND 作成日時 = '" & apstrCreateDate & "' "
 	        xPtTable = xPtTable & "   AND サーバー名 = '" & cfGetServerName() & "'"
-		    xPtTable = xPtTable & "   AND 年月日 = '" & vDate & "' "
+		    xPtTable = xPtTable & "   AND 年月日 = '" & vDate & "' "           
 	        xPtTable = xPtTable & " GROUP BY WE_ｼﾌﾄﾃﾞｰﾀ更新F.企業CD,WE_ｼﾌﾄﾃﾞｰﾀ更新F.社員CD,WE_ｼﾌﾄﾃﾞｰﾀ更新F.ｼﾌﾄﾊﾟﾀｰﾝCD,ｼﾌﾄﾊﾟﾀｰﾝ_勤怠.表示順 "
 	        xPtTable = xPtTable & " ) AS 勤務シフト "
 	        xPtTable = xPtTable & " ON 勤務シフト.企業CD = M_社員.企業CD "
@@ -3317,8 +3341,8 @@ Dim xPtTable
 		xAddTable = Replace(xTable, "社員追加順 = 0","社員追加順 <> 0")
 
         'ｼﾌﾄﾊﾟﾀｰﾝ表示順を取得
-        xPtTable = "LEFT JOIN "
-	    xPtTable = xPtTable & "(SELECT WE_ｼﾌﾄﾃﾞｰﾀ更新F.企業CD,WE_ｼﾌﾄﾃﾞｰﾀ更新F.社員CD,WE_ｼﾌﾄﾃﾞｰﾀ更新F.ｼﾌﾄﾊﾟﾀｰﾝCD,ｼﾌﾄﾊﾟﾀｰﾝ_勤怠.表示順 "
+        xPtTable = "LEFT JOIN "                             'TODO8/6　表示用社員CDに変更
+	    xPtTable = xPtTable & "(SELECT WE_ｼﾌﾄﾃﾞｰﾀ更新F.企業CD,WE_ｼﾌﾄﾃﾞｰﾀ更新F.表示用社員CD,WE_ｼﾌﾄﾃﾞｰﾀ更新F.ｼﾌﾄﾊﾟﾀｰﾝCD,ｼﾌﾄﾊﾟﾀｰﾝ_勤怠.表示順 "
 	    xPtTable = xPtTable & "  FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F "
 	    xPtTable = xPtTable & "  LEFT JOIN M_ｼﾌﾄﾊﾟﾀｰﾝ AS ｼﾌﾄﾊﾟﾀｰﾝ_勤怠 "
 	    xPtTable = xPtTable & "    ON ｼﾌﾄﾊﾟﾀｰﾝ_勤怠.企業CD = WE_ｼﾌﾄﾃﾞｰﾀ更新F.企業CD "
@@ -3327,8 +3351,8 @@ Dim xPtTable
 	    xPtTable = xPtTable & " WHERE SESSIONID = '" & apstrSessionId & "' "
 	    xPtTable = xPtTable & "   AND 作成日時 = '" & apstrCreateDate & "' "
 	    xPtTable = xPtTable & "   AND サーバー名 = '" & cfGetServerName() & "'"
-		xPtTable = xPtTable & "   AND 年月日 = '" & vDate & "' "
-	    xPtTable = xPtTable & " GROUP BY WE_ｼﾌﾄﾃﾞｰﾀ更新F.企業CD,WE_ｼﾌﾄﾃﾞｰﾀ更新F.社員CD,WE_ｼﾌﾄﾃﾞｰﾀ更新F.ｼﾌﾄﾊﾟﾀｰﾝCD,ｼﾌﾄﾊﾟﾀｰﾝ_勤怠.表示順 "
+		xPtTable = xPtTable & "   AND 年月日 = '" & vDate & "' "               'TODO8/6　表示用社員CDに変更
+	    xPtTable = xPtTable & " GROUP BY WE_ｼﾌﾄﾃﾞｰﾀ更新F.企業CD,WE_ｼﾌﾄﾃﾞｰﾀ更新F.表示用社員CD,WE_ｼﾌﾄﾃﾞｰﾀ更新F.ｼﾌﾄﾊﾟﾀｰﾝCD,ｼﾌﾄﾊﾟﾀｰﾝ_勤怠.表示順 "
 	    xPtTable = xPtTable & " ) AS 勤務シフト "
 	    xPtTable = xPtTable & " ON 勤務シフト.企業CD = M_社員.企業CD "
 	    xPtTable = xPtTable & " AND 勤務シフト.社員CD = M_社員.社員CD "
@@ -3363,6 +3387,8 @@ Dim xPtTable
 	xSql = xSql & ", TBL_ｼﾌﾄ.休憩終了_3 "
 	xSql = xSql & ", TBL_ｼﾌﾄ.出勤ｼﾌﾄﾊﾟﾀｰﾝCD "
     xSql = xSql & ", TBL_ｼﾌﾄ.申請応援区分 "
+    'TODO？表示用社員CDを追加
+    xSql = xSql & ", TBL_ｼﾌﾄ.表示用社員CD " 
 	If CLng(apintKensakuJouken) = 2 Then
 	    '複写時
 	    xSql = xSql & ", TBL_ｼﾌﾄ.労時間_複写"
@@ -3427,12 +3453,14 @@ Dim xPtTable
 	    xSql = xSql & "     , CASE WHEN 新店舗開始日 <= '" & vDate2 & "' THEN M_社員.新部署CD ELSE M_社員.部署CD END 複写元部署"
         xSql = xSql & "     , CASE WHEN '" & vDate2 & "' < 新店舗開始日 AND 新店舗開始日 <= '" & vDate & "' THEN 1 ELSE 0 END 応援不可ﾌﾗｸﾞ"
     End If
+    'TODO？表示用社員CDを追加
 
     'M_勤怠基本.部署管理単位：店舗単位の場合のみ 
     If (Clng(apintFlagManageBusho) = P_CON_BUSHO_MANAGE_FLAG_TENPO) Then
 	     xSql = xSql & "     , ISNULL(M_店舗部署設定.部署表示順,9999) AS 部署表示順"
     End If
-
+    'TO-DOにしの
+    xSql = xSql & "     , 表示用社員CD"
 	'FROM
 	xSql = xSql & " FROM M_社員"
 
@@ -3609,6 +3637,7 @@ Dim xPtTable
 
 	'  ③社員CD = 検索部の社員CD
 	If xSearchShainCD <> "" Then
+        'TODO　検索内部用社員CD
 		xSql = xSql & "AND M_社員.社員CD IN (" & xSearchShainCD & ") "
 	End If
 	'社員区分
@@ -3724,6 +3753,7 @@ Dim xPtTable
 	        xSql = xSql & "     , CASE WHEN 新店舗開始日 <= '" & vDate2 & "' THEN M_社員.新部署CD ELSE M_社員.部署CD END 複写元部署"
 	        xSql = xSql & "     , CASE WHEN '" & vDate2 & "' < 新店舗開始日 AND 新店舗開始日 <= '" & vDate & "' THEN 1 ELSE 0 END 応援不可ﾌﾗｸﾞ"
         End If
+        'TODO？表示用社員CDを追加
 
         'M_勤怠基本.部署管理単位：店舗単位の場合のみ
         If (Clng(apintFlagManageBusho) = P_CON_BUSHO_MANAGE_FLAG_TENPO) Then
@@ -3853,6 +3883,7 @@ Dim xPtTable
 	    xSql = xSql & "  AND TBL_ｼﾌﾄ.店舗 = VM_勤怠基本勤務区分設定_複写.店舗CD "
 	    xSql = xSql & "  AND TBL_ｼﾌﾄ.勤務区分_複写 = VM_勤怠基本勤務区分設定_複写.区分 "
     End If
+    'TODO　WHERE句？
     xSql = xSql & xWhere
     
 	'ORDER BY
@@ -3919,7 +3950,9 @@ Dim xPtTable
 		End If
 	End If
 	xSql = xSql & "        ,社員M社員区分"
-	xSql = xSql & "        ,社員CD"
+    'TODO表示用社員CDに変更
+    'TO-DOにしの
+	xSql = xSql & "        ,表示用社員CD"
 	
 	If CLng(apintKensakuJouken) = 2 and vFlg = True Then
 	    '複写時かつ複写元・先データの場合はWE_ｼﾌﾄﾃﾞｰﾀ更新F_複写から取得(再計算)
@@ -3940,6 +3973,7 @@ Dim xPtTable
 	End Select
 	
 	'◆◆検索社員◆◆
+    'TODOxSyainに表示用社員CDを入れられたら良い。。
 	For xIdx = 0 To aplngDataCnt - 1
 		If xIdx = 0 Then
 			xSyain = apstrTblData(P_CON_S_SYAIN_CD,xIdx)
@@ -3981,6 +4015,7 @@ Dim xPtTable
 
 	    '◆◆人員配置・ｼﾌﾄ申請ﾃﾞｰﾀ取得◆◆
 	    xSql = ""
+        'TODO？表示用社員CDに変更
 	    xSql = xSql & "SELECT 社員CD,WE_ｼﾌﾄﾃﾞｰﾀ更新F.店舗CD,部署CD,出勤時間,退勤時間,1,勤務区分 "
 	    xSql = xSql & " FROM (SELECT * FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F"
 	    xSql = xSql & "        WHERE SESSIONID = '" & apstrSessionId & "'"
@@ -4005,6 +4040,7 @@ Dim xPtTable
 	    xSql = xSql & "   AND E_ｼﾌﾄ申請F.社員CD IN (" & xSyain & ") "
 	    xSql = xSql & "   AND E_ｼﾌﾄ申請F.年月日 = '" & vDate & "' "
 	    xSql = xSql & "   AND VM_勤怠基本勤務区分設定.種別 = 0 "
+        'TODO？表示用社員CDに変更
 	    xSql = xSql & " ORDER BY 社員CD "
 
 	    If CLng(apintKensakuJouken) = 2Then
@@ -4147,6 +4183,7 @@ Function afGetData_Alert()
 '*  更新履歴　: Rev 11.12.13 新規作成 by 神田
 '*  　　　　  : Rev 14.9.22 勤怠シフト改修三次 by 内田
 '*  　　　　　: Rev 15.1.16 勤怠シフト改修５次 by 内田
+'*            : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xKensakuDate    '対象年月日
 Dim xShainCd        '対象社員CD
@@ -4220,8 +4257,8 @@ Dim xPtTable
 				xTable = xTable & "   AND 社員追加順 = 0) WE_ｼﾌﾄﾃﾞｰﾀ更新F"
 
                 'ｼﾌﾄﾊﾟﾀｰﾝ表示順を取得
-                xPtTable = "LEFT JOIN "
-	            xPtTable = xPtTable & "(SELECT WE_ｼﾌﾄﾃﾞｰﾀ更新F.企業CD,WE_ｼﾌﾄﾃﾞｰﾀ更新F.社員CD,WE_ｼﾌﾄﾃﾞｰﾀ更新F.ｼﾌﾄﾊﾟﾀｰﾝCD,ｼﾌﾄﾊﾟﾀｰﾝ_勤怠.表示順 "
+                xPtTable = "LEFT JOIN "                                 'TODO8/6　表示用社員CDに変更
+	            xPtTable = xPtTable & "(SELECT WE_ｼﾌﾄﾃﾞｰﾀ更新F.企業CD,WE_ｼﾌﾄﾃﾞｰﾀ更新F.表示用社員CD,WE_ｼﾌﾄﾃﾞｰﾀ更新F.ｼﾌﾄﾊﾟﾀｰﾝCD,ｼﾌﾄﾊﾟﾀｰﾝ_勤怠.表示順 "
 	            xPtTable = xPtTable & "  FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F "
 	            xPtTable = xPtTable & "  LEFT JOIN M_ｼﾌﾄﾊﾟﾀｰﾝ AS ｼﾌﾄﾊﾟﾀｰﾝ_勤怠 "
 	            xPtTable = xPtTable & "    ON ｼﾌﾄﾊﾟﾀｰﾝ_勤怠.企業CD = WE_ｼﾌﾄﾃﾞｰﾀ更新F.企業CD "
@@ -4230,8 +4267,8 @@ Dim xPtTable
 	            xPtTable = xPtTable & " WHERE SESSIONID = '" & apstrSessionId & "' "
 	            xPtTable = xPtTable & "   AND 作成日時 = '" & apstrCreateDate & "' "
 	            xPtTable = xPtTable & "   AND サーバー名 = '" & cfGetServerName() & "'"
-		        xPtTable = xPtTable & "   AND 年月日 = '" & xKensakuDate & "' "
-	            xPtTable = xPtTable & " GROUP BY WE_ｼﾌﾄﾃﾞｰﾀ更新F.企業CD,WE_ｼﾌﾄﾃﾞｰﾀ更新F.社員CD,WE_ｼﾌﾄﾃﾞｰﾀ更新F.ｼﾌﾄﾊﾟﾀｰﾝCD,ｼﾌﾄﾊﾟﾀｰﾝ_勤怠.表示順 "
+		        xPtTable = xPtTable & "   AND 年月日 = '" & xKensakuDate & "' "  'TODO8/6　表示用社員CDに変更
+	            xPtTable = xPtTable & " GROUP BY WE_ｼﾌﾄﾃﾞｰﾀ更新F.企業CD,WE_ｼﾌﾄﾃﾞｰﾀ更新F.表示用社員CD,WE_ｼﾌﾄﾃﾞｰﾀ更新F.ｼﾌﾄﾊﾟﾀｰﾝCD,ｼﾌﾄﾊﾟﾀｰﾝ_勤怠.表示順 "
 	            xPtTable = xPtTable & " ) AS 勤務シフト "
 	            xPtTable = xPtTable & " ON 勤務シフト.企業CD = M_社員.企業CD "
 	            xPtTable = xPtTable & " AND 勤務シフト.社員CD = M_社員.社員CD "
@@ -4265,6 +4302,8 @@ Dim xPtTable
 		    xSql = xSql & ", TBL_ｼﾌﾄ.休憩終了_3 "
         	xSql = xSql & ", TBL_ｼﾌﾄ.出勤ｼﾌﾄﾊﾟﾀｰﾝCD "
             xSql = xSql & ", TBL_ｼﾌﾄ.申請応援区分 "
+            'TO-DOにしの
+            xSql = xSql & ", TBL_ｼﾌﾄ.表示用社員CD "
 			xSql = xSql & " FROM ("
 			xSql = xSql & "SELECT M_社員.社員CD"
 			xSql = xSql & "     , 氏名"
@@ -4316,6 +4355,8 @@ Dim xPtTable
             End If		
 
 			'FROM
+            'TO-DOにしの
+            xSql = xSql & ", 表示用社員CD　"
 			xSql = xSql & "  FROM M_社員"
 			'JOIN(W_自配置)
 			xSql = xSql & "  LEFT JOIN (SELECT 企業CD,社員CD,SUM(労働時間) AS 自労働,勤務区分"
@@ -4455,8 +4496,10 @@ Dim xPtTable
 			End If
 
 			xSql = xSql & "        ,社員M社員区分"
-			xSql = xSql & "        ,社員CD"
+            
+			xSql = xSql & "        ,表示用社員CD"
 			'検索データの取得
+            'TODO警告選択時 TO-DOにしの
 			Select Case cfMkArraySearchData(xSql,aplngDataCnt,apstrTblData,False)
 				Case SQL_DATA_NONE,SQL_DATA_DEL
 				'データ無し処理
@@ -4909,6 +4952,7 @@ Function afInsertWorkTable(vShainCd , vDate, vYobi, vDate2)
 '*  更新履歴　: Rev 11.12.13 新規作成 by 神田
 '*  　　　　  : Rev 14.9.22 勤怠シフト改修三次 by 内田
 '*  　　　　　: Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*            : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCount
@@ -5039,6 +5083,8 @@ On Error Resume Next
 	    xSql = xSql & ",複写元年月日 "
 	    xSql = xSql & ",複写ﾌﾗｸﾞ "
 	End If
+    'TODO8/6 表示用社員CDを追加
+    xSql = xSql & ",表示用社員CD "
 	xSql = xSql & ")"
 	xSql = xSql & " SELECT"
 	xSql = xSql & "'"  & apstrSessionId & "'"
@@ -5105,6 +5151,8 @@ On Error Resume Next
 	    xSql = xSql & ",'"  & vDate2 & "' AS 複写元年月日"
 	    xSql = xSql & ",1 AS 複写ﾌﾗｸﾞ "
 	End If
+    'TODO8/6　表示用社員CDを追加
+    xSql = xSql & ",M_社員.表示用社員CD"
 	xSql = xSql & "  FROM M_社員"
 	xSql = xSql & "  LEFT JOIN " & xTable
 	xSql = xSql & "    ON M_社員.企業CD = E_人員配置F.企業CD"
@@ -6172,6 +6220,7 @@ Function afGetWorkData(vDate, vShainCd, vFlg)
 '*  更新履歴　: Rev 11.12.13 新規作成 by 神田
 '*  　　　　  : Rev 14.9.22 勤怠シフト改修三次 by 内田
 '*  　　　　　: Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*            : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCount
@@ -6181,7 +6230,7 @@ Dim xIdx
 
 	xSql = " SELECT DISTINCT "
 	xSql = xSql & " WE_ｼﾌﾄﾃﾞｰﾀ更新F.企業CD "
-	xSql = xSql & ",WE_ｼﾌﾄﾃﾞｰﾀ更新F.社員CD "
+    xSql = xSql & ",WE_ｼﾌﾄﾃﾞｰﾀ更新F.社員CD "
 	xSql = xSql & ",WE_ｼﾌﾄﾃﾞｰﾀ更新F.所属店舗CD "
 	xSql = xSql & ",WE_ｼﾌﾄﾃﾞｰﾀ更新F.所属部署CD "
 	xSql = xSql & ",WE_ｼﾌﾄﾃﾞｰﾀ更新F.所属店舗名称 "
@@ -6235,6 +6284,8 @@ Dim xIdx
 	xSql = xSql & ",WE_ｼﾌﾄﾃﾞｰﾀ更新F.退職者ﾌﾗｸﾞ "
 	xSql = xSql & ",WE_ｼﾌﾄﾃﾞｰﾀ更新F.複写ﾌﾗｸﾞ "
 	xSql = xSql & ",WE_ｼﾌﾄﾃﾞｰﾀ更新F.申請_勤務区分 "
+    'TODO8/10表示用社員CDを追加
+    xSql = xSql & ",WE_ｼﾌﾄﾃﾞｰﾀ更新F.表示用社員CD "
 	'FROM
 	xSql = xSql & "  FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F "
 	'JOIN(FCｵｰﾅｰ企業取得用)
@@ -6285,7 +6336,8 @@ Dim xIdx
 	xSql = xSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F.社員CD    = " & CLng(vShainCd)
 	End If
 	xSql = xSql & " ORDER BY WE_ｼﾌﾄﾃﾞｰﾀ更新F.企業CD "
-	xSql = xSql & "         ,WE_ｼﾌﾄﾃﾞｰﾀ更新F.社員CD "
+    'TODO表示用社員CDに変更
+	xSql = xSql & "         ,WE_ｼﾌﾄﾃﾞｰﾀ更新F.表示用社員CD "
 	xSql = xSql & "         ,WE_ｼﾌﾄﾃﾞｰﾀ更新F.所属店舗CD "
 	xSql = xSql & "         ,WE_ｼﾌﾄﾃﾞｰﾀ更新F.所属部署CD "
 	'検索データの取得
@@ -6372,6 +6424,7 @@ Function afUpdateWorkDisplayOrder(vShainCd, vDate)
 '*  備考　　　: 
 '*  更新履歴　: Rev 11.12.13 新規作成 by 神田
 '*  　　　　　: Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*            : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCount
@@ -6384,6 +6437,7 @@ Dim xCount
 	xSql = xSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F.作成日時  = '" & apstrCreateDate & "'"
     xSql = xSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F.サーバー名 = '" & cfGetServerName() & "'"
 	xSql = xSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F.企業CD = " & aplngSelKigyoCd
+    'TODO？表示用社員CDに変更
 	xSql = xSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F.社員CD IN (" & vShainCd & ")"
 	xSql = xSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F.年月日    = '" & vDate & "'"
 
@@ -7630,6 +7684,7 @@ Sub asEditHTML()
 '*  更新履歴　: Rev 11.12.13 新規作成 by 神田
 '*  　　　　  : Rev 14.9.22 勤怠シフト改修三次 by 内田
 '*  　　　　　: Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*            : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xDataHeight
 
@@ -7712,7 +7767,8 @@ Dim xDispText       'テキスト内容
         '「従業員」検索
             xDispStyle1 = ""
 	        xDispButton = "style='display:none;'"
-	        xDispText   = "(" & apstrShiftData(P_CON_IDX_SYAINCD, 0) & ")" & apstrShiftData(P_CON_IDX_SYAINNM, 0) & "【" & apstrShiftData(P_CON_IDX_TENPO_NM, 0) & "】"
+            'TODO表示用社員CDに変更
+	        xDispText   = "(" & apstrShiftData(P_CON_IDX_HYOJISYAINCD, 0) & ")" & apstrShiftData(P_CON_IDX_SYAINNM, 0) & "【" & apstrShiftData(P_CON_IDX_TENPO_NM, 0) & "】"
         End If
     Case 3
     '「警告」検索
@@ -8398,6 +8454,7 @@ Sub asMakeHtml_DataItem()
 '*  更新履歴　: Rev 11.12.13 新規作成 by 神田
 '*  　　　　  : Rev 14.9.22 勤怠シフト改修三次 by 内田
 '*  　　　　　: Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*            : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xCol
 Dim xRow
@@ -8543,7 +8600,7 @@ Dim xOuen_NG        '"応援不可"
 				End If
 			Next
 		End If
-		
+		'TODO8/10なんのループ？3/12で0
 		For xIdx = 0 To Ubound(apstrItemDisplay,1)
 			If CStr(apstrItemDisplay(xIdx,1)) <> "0" Then
 				'横幅設定
@@ -8610,8 +8667,8 @@ Dim xOuen_NG        '"応援不可"
 				<td class="<%= xColorClass %> cell_center" id="idJyoinKbn<%= Cstr(apstrItemDisplay(xIdx,3)) %><%=xRow%>" width="<%=xTitleWidth%>%" style="height:<%= P_CON_FIELD_HEIGHT %>;">
 					<%= cfSetSpace(apstrShiftData(apstrItemDisplay(xIdx,2), xRow*2)) %>
 				</td>
-
-<%				Case CStr(P_CON_IDX_SYAINCD)
+                <%'TODO8/10この条件を修正してなかったから欄自体がきえてた%>
+<%				Case CStr(P_CON_IDX_HYOJISYAINCD)
 				'従業員CD%>
 				<td class="<%= xAlertClass %> cell_right" id="idJyugyoinCd<%=xRow %>" width="<%=xTitleWidth%>%" style="height:<%= P_CON_FIELD_HEIGHT %>;">
 <%					If CLng(apintKensakuJouken) = 1 and CLng(apintHyojiJouken) = 1 Then	'年月日検索時のみ(複写時はリンク非表示)
@@ -8621,18 +8678,19 @@ Dim xOuen_NG        '"応援不可"
 							'ﾘﾝｸ表示%>
 					<span class="forLinkText" onclick="asSwitchDateToShain('<%= apintHyojiJouken %>',<%= apstrShiftData(P_CON_IDX_SYAINCD, xRow*2) %>,'');"
 					 onmouseover="window.status='<%= apstrShiftData(P_CON_IDX_TENPO_NM, xRow*2) %>';" onmouseout="window.status='';">
+                        <%'TODO表示用社員CDに変更 'TO-DOにしの%>
 						<%= apstrShiftData(apstrItemDisplay(xIdx,2), xRow*2) %>
 					</span>
 <%						Else
 							'ﾘﾝｸ非表示%>
-					<span onMouseOver="window.status='<%= apstrShiftData(P_CON_IDX_TENPO_NM, xRow*2) %>';" onmouseout="window.status=''">
-						<%= apstrShiftData(apstrItemDisplay(xIdx,2), xRow*2) %>
+					<span onMouseOver="window.status='<%= apstrShiftData(P_CON_IDtX_TENPO_NM, xRow*2) %>';" onmouseout="window.status=''">
+						<%= apstrShiftData(apstrItemDisplay(xIdx,2), xRow*2) %>テスト１
 					</span>
 <%						End If
 
 					Else%>
 					<span onMouseOver="window.status='<%= apstrShiftData(P_CON_IDX_TENPO_NM, xRow*2) %>';" onmouseout="window.status=''">
-						<%= apstrShiftData(apstrItemDisplay(xIdx,2), xRow*2) %>
+						<%= apstrShiftData(apstrItemDisplay(xIdx,2), xRow*2) %>テスト２
 					</span>
 <%					End If%>
 				</td>
@@ -9387,6 +9445,10 @@ Dim xReturn
 				Case "入力", CStr(P_CON_IDX_ROUDOTIME)
 				'入力・労働
 					xSumWidth = xSumWidth + P_CON_WIDTH_NYUURYOKU
+
+                Case CStr(P_CON_IDX_HYOJISYAINCD)
+				'表示用従業員CD
+					xSumWidth = xSumWidth + P_CON_WIDTH_JUGYOINCD
 				End Select
 			End If
 		Next
@@ -9438,6 +9500,10 @@ Dim xReturn
 			Case "入力", CStr(P_CON_IDX_ROUDOTIME)
 			'入力・労働
 				xPercent = P_CON_WIDTH_NYUURYOKU / aplngItemTableWidth
+
+            Case CStr(P_CON_IDX_HYOJISYAINCD)
+			'従業員CD
+				xPercent = P_CON_WIDTH_JUGYOINCD / aplngItemTableWidth
 
 			End Select
 			xReturn = cfRoundFormatNumber(xPercent * 100,2)
