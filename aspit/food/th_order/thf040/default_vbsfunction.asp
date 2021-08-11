@@ -115,6 +115,7 @@ Function afUpdateWork_Input_Sub(ByVal vIdx)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 16.4.6   No.16_013 本部発注入力 新受発注対応 新規作成 by 吉村
+'*             : Rev 21.8.10   No.253 SESSIONID削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xcurHacchuAmount
     Dim xlngTenpoCd
@@ -147,8 +148,8 @@ Function afUpdateWork_Input_Sub(ByVal vIdx)
     Call xParameterList.AddMoney(xcurHacchuAmount)      '発注量, money
     Call xParameterList.AddMoney(xcurHacchuAmount)      '発注量, money
     Call xParameterList.AddMoney(xcurHacchuAmount)      '発注量, money
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
     xSql = xSql & " AND [企業CD] = ?"
     xSql = xSql & " AND [店舗CD] = ?"
     xSql = xSql & " AND [部門CD] = ?"
@@ -158,8 +159,8 @@ Function afUpdateWork_Input_Sub(ByVal vIdx)
     xSql = xSql & " AND [仕入先CD] = ?"
     xSql = xSql & " AND [配送部門CD] = ?"
     xSql = xSql & " AND [配送ﾊﾟﾀｰﾝCD] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID, nvarchar(60)
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '企業CD, numeric(8,0)
     Call xParameterList.AddNumeric(xlngTenpoCd, 4, 0)           '店舗CD, numeric(4,0)
     Call xParameterList.AddNumeric(xlngBumonCd, 4, 0)           '部門CD, numeric(4,0)
