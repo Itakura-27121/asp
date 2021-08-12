@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 19.10.31 default.asp -->
+<!-- Rev 21.8.11 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -24,6 +24,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 17.10.12 No.17_063 エラー改善_出荷確定一覧、勤怠データダウンロード、発注状況一覧(s-789) by 吉村み
 '*              : Rev 18.5.21 No.18_027 【ウオクニ】小分け可否設定、発注入力画面のPHP対応(s-845、s-857) by 鈴木
 '*              : Rev 19.10.31 No.19_035  ios12,android9対応(s-978) by 川浪
+'*              : Rev 21.8.11  No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../thf100/include_default.asp"-->
