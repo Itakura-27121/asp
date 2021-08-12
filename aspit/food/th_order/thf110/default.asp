@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 20.1.20 default.asp -->
+<!-- Rev 21.8.12 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -43,6 +43,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.9.30  【保守対応】 タイムアウト時間延長対応（30s→150s）(help-4615) by 末永
 '*              : Rev 19.10.29 No.19_035  ios12,android9対応(s-978) by 小川・川浪
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*              : Rev 21.8.12  No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾
 '************************************************************************
 ' ⇒PCでしか使用しない機能の場合、vbs_multidevice.aspを削除してください
 ' ⇒共通セレクトボックス・検索レイヤーを使用しない場合、selectbox_paramを削除してください

@@ -749,6 +749,7 @@ End Sub
 '*              : Rev 16.2.2   検索処理時のレスポンス対応_2 by 森川
 '*              : Rev 16.2.8   検索処理時のレスポンス対応_3 by 森川
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*              : Rev 21.8.12  No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾
 '************************************************************************
 Function afInsertWH_HatchuNyuryokuKoshin2014(ByVal vArrShokuzaiData,ByVal vHaisoPatternList_HaisoOK)
     Dim xIdx_Shokuzai
@@ -768,10 +769,10 @@ Function afInsertWH_HatchuNyuryokuKoshin2014(ByVal vArrShokuzaiData,ByVal vHaiso
     'ワーク削除
     xSql = ""
     xSql = xSql & " DELETE FROM WH_週間発注入力2014"
-    xSql = xSql & " WHERE SESSIONID = ?"
-    xSql = xSql & " AND 作成日時 = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)                                'SESSIONID
+    xSql = xSql & " WHERE 作成日時 = ?"
+    xSql = xSql & " AND AspitID = ?"
     Call xParameterList.AddVarchar(apstrCreateDateTime, 19)                              '作成日時
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)                               'AspitID
     Call csSQLMonitorLog("meisai_ajax.asp", "afInsertWH_HatchuNyuryokuKoshin2014", xSql, xParameterList)
     
     xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xTempCnt, "afInsertWH_HatchuNyuryokuKoshin2014(meisai_ajax.asp)", Request("strLogName"),apblnConst_DebugMode)
@@ -826,8 +827,8 @@ Function afInsertWH_HatchuNyuryokuKoshin2014(ByVal vArrShokuzaiData,ByVal vHaiso
                     If xSqlCount = 0 Then
                         
                         xSql = "INSERT INTO WH_週間発注入力2014 (  "
-                        xSql = xSql & "    WH_週間発注入力2014.SESSIONID "
-                        xSql = xSql & "    , WH_週間発注入力2014.作成日時 "
+                        xSql = xSql & "    WH_週間発注入力2014.作成日時 "
+                        xSql = xSql & "    , WH_週間発注入力2014.AspitID "
                         xSql = xSql & "    , WH_週間発注入力2014.企業CD "
                         xSql = xSql & "    , WH_週間発注入力2014.店舗CD "
                         xSql = xSql & "    , WH_週間発注入力2014.部門CD "
@@ -878,8 +879,8 @@ Function afInsertWH_HatchuNyuryokuKoshin2014(ByVal vArrShokuzaiData,ByVal vHaiso
                         xSql = xSql & ",( "
                     End If
                     
-                    xSql = xSql & "      ? "  'SESSIONID
-                    xSql = xSql & "    , ? "  '作成日時
+                    xSql = xSql & "      ? "  '作成日時
+                    xSql = xSql & "    , ? "  'AspitID
                     xSql = xSql & "    , ? "  '企業CD
                     xSql = xSql & "    , ? "  '店舗CD
                     xSql = xSql & "    , ? "  '部門CD
@@ -927,8 +928,8 @@ Function afInsertWH_HatchuNyuryokuKoshin2014(ByVal vArrShokuzaiData,ByVal vHaiso
                     xSql = xSql & "    , ? "  'ﾕｰｻﾞID
                     xSql = xSql & ")  "
                     
-                    Call xParameterList.AddVarchar(Session.SessionID, 20)                                'SESSIONID
                     Call xParameterList.AddVarchar(apstrCreateDateTime, 19)                              '作成日時
+                    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)                               'AspitID
                     Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)                            '企業CD
                     Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)                          '店舗CD
                     Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0)                          '部門CD
@@ -1051,6 +1052,7 @@ End Function
 '*              : Rev 16.2.8   検索処理時のレスポンス対応_3、前週累計発注量が計算されない不具合等対応 by 森川
 '*              : Rev 17.4.24  No.17_010 【タイムアウト・内部エラー改善①、③】検索時発注量関連の更新と発注締済関連の更新を分割・前週実績の更新を仕入伝票データと振替データで分割 by 吉村
 '*              : Rev.17.12.4  【保守対応】タイムアウト対応(afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork インデックス指定) by tamura
+'*              : Rev 21.8.12  No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾
 '************************************************************************
 Function afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork()
     Dim xSql
@@ -1120,14 +1122,14 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork()
         Call xParameterList.AddVarchar(Format(DateAdd("d",xIdx,Request("strKitembi")),"yyyy/mm/dd"), 10)    '納品日
         
         xSql = xSql & "WHERE "
-        xSql = xSql & "    WH_週間発注入力2014.SESSIONID = ? "
-        xSql = xSql & "    AND WH_週間発注入力2014.作成日時 = ? "
+        xSql = xSql & "    WH_週間発注入力2014.作成日時 = ? "
+        xSql = xSql & "    AND WH_週間発注入力2014.AspitID = ? "
         xSql = xSql & "    AND WH_週間発注入力2014.企業CD = ? "
         xSql = xSql & "    AND WH_週間発注入力2014.店舗CD = ? "
         xSql = xSql & "    AND WH_週間発注入力2014.部門CD = ? "
         
-        Call xParameterList.AddVarchar(Session.SessionID, 20)               'SESSIONID
         Call xParameterList.AddVarchar(apstrCreateDateTime, 19)             '作成日時
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)              'AspitID
         Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)           '企業CD
         Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)         '店舗CD
         Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0)         '部門CD
@@ -1209,14 +1211,14 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork()
         Call xParameterList.AddVarchar(Format(DateAdd("d",xIdx,Request("strKitembi")),"yyyy/mm/dd"), 10)    '納品日
         
         xSql = xSql & "WHERE "
-        xSql = xSql & "    WH_週間発注入力2014.SESSIONID = ? "
-        xSql = xSql & "    AND WH_週間発注入力2014.作成日時 = ? "
+        xSql = xSql & "    WH_週間発注入力2014.作成日時 = ? "
+        xSql = xSql & "    AND WH_週間発注入力2014.AspitID = ? "
         xSql = xSql & "    AND WH_週間発注入力2014.企業CD = ? "
         xSql = xSql & "    AND WH_週間発注入力2014.店舗CD = ? "
         xSql = xSql & "    AND WH_週間発注入力2014.部門CD = ? "
         
-        Call xParameterList.AddVarchar(Session.SessionID, 20)               'SESSIONID
         Call xParameterList.AddVarchar(apstrCreateDateTime, 19)             '作成日時
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)              'AspitID
         Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)           '企業CD
         Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)         '店舗CD
         Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0)         '部門CD
@@ -1275,14 +1277,14 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork()
         Call xParameterList.AddVarchar(Format(DateAdd("d",xIdx,Request("strKitembi")),"yyyy/mm/dd"), 10)    '納品日
         
         xSql = xSql & "WHERE "
-        xSql = xSql & "    WH_週間発注入力2014.SESSIONID = ? "
-        xSql = xSql & "    AND WH_週間発注入力2014.作成日時 = ? "
+        xSql = xSql & "    WH_週間発注入力2014.作成日時 = ? "
+        xSql = xSql & "    AND WH_週間発注入力2014.AspitID = ? "
         xSql = xSql & "    AND WH_週間発注入力2014.企業CD = ? "
         xSql = xSql & "    AND WH_週間発注入力2014.店舗CD = ? "
         xSql = xSql & "    AND WH_週間発注入力2014.部門CD = ? "
         
-        Call xParameterList.AddVarchar(Session.SessionID, 20)               'SESSIONID
         Call xParameterList.AddVarchar(apstrCreateDateTime, 19)             '作成日時
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)              'AspitID
         Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)           '企業CD
         Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)         '店舗CD
         Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0)         '部門CD
@@ -1390,15 +1392,15 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork()
     Call xParameterList.AddVarchar(Format(DateAdd("d",-1,Request("strKitembi")),"yyyy/mm/dd"), 10)    '納品日
     
     xSql = xSql & "WHERE "
-    xSql = xSql & "    WH_週間発注入力2014.SESSIONID = ? "
-    xSql = xSql & "    AND WH_週間発注入力2014.作成日時 = ? "
+    xSql = xSql & "    WH_週間発注入力2014.作成日時 = ? "
+    xSql = xSql & "    AND WH_週間発注入力2014.AspitID = ? "
     xSql = xSql & "    AND WH_週間発注入力2014.企業CD = ? "
     xSql = xSql & "    AND WH_週間発注入力2014.店舗CD = ? "
     xSql = xSql & "    AND WH_週間発注入力2014.部門CD = ? "
     xSql = xSql & "    AND WH_週間発注入力2014.基点日前日納品日 <> -1 "
     
-    Call xParameterList.AddVarchar(Session.SessionID, 20)               'SESSIONID
     Call xParameterList.AddVarchar(apstrCreateDateTime, 19)             '作成日時
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)              'AspitID
     Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)           '企業CD
     Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)         '店舗CD
     Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0)         '部門CD
@@ -1474,14 +1476,14 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork()
     xSql = xSql & "                                  END "
     xSql = xSql & "        AND TMP_仕入伝票.企業食材CD = WH_週間発注入力2014.食材CD  "
     xSql = xSql & "WHERE "
-    xSql = xSql & "    WH_週間発注入力2014.SESSIONID = ? "
-    xSql = xSql & "    AND WH_週間発注入力2014.作成日時 = ? "
+    xSql = xSql & "    WH_週間発注入力2014.作成日時 = ? "
+    xSql = xSql & "    AND WH_週間発注入力2014.AspitID = ? "
     xSql = xSql & "    AND WH_週間発注入力2014.企業CD = ? "
     xSql = xSql & "    AND WH_週間発注入力2014.店舗CD = ? "
     xSql = xSql & "    AND WH_週間発注入力2014.部門CD = ? "
     
-    Call xParameterList.AddVarchar(Session.SessionID, 20)               'SESSIONID
     Call xParameterList.AddVarchar(apstrCreateDateTime, 19)             '作成日時
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)              'AspitID
     Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)           '企業CD
     Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)         '店舗CD
     Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0)         '部門CD
@@ -1554,14 +1556,14 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork()
     xSql = xSql & "        AND TMP_振替データ.企業食材CD = WH_週間発注入力2014.食材CD  "
     
     xSql = xSql & "WHERE "
-    xSql = xSql & "    WH_週間発注入力2014.SESSIONID = ? "
-    xSql = xSql & "    AND WH_週間発注入力2014.作成日時 = ? "
+    xSql = xSql & "    WH_週間発注入力2014.作成日時 = ? "
+    xSql = xSql & "    AND WH_週間発注入力2014.AspitID = ? "
     xSql = xSql & "    AND WH_週間発注入力2014.企業CD = ? "
     xSql = xSql & "    AND WH_週間発注入力2014.店舗CD = ? "
     xSql = xSql & "    AND WH_週間発注入力2014.部門CD = ? "
     
-    Call xParameterList.AddVarchar(Session.SessionID, 20)               'SESSIONID
     Call xParameterList.AddVarchar(apstrCreateDateTime, 19)             '作成日時
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)              'AspitID
     Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)           '企業CD
     Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)         '店舗CD
     Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0)         '部門CD
@@ -1589,14 +1591,14 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork()
     xSql = xSql & "        ON WK_摘要管理.企業CD = WH_週間発注入力2014.企業CD  "
     xSql = xSql & "        AND WK_摘要管理.仕入先CD = WH_週間発注入力2014.仕入先CD  "
     xSql = xSql & "WHERE "
-    xSql = xSql & "    WH_週間発注入力2014.SESSIONID = ? "
-    xSql = xSql & "    AND WH_週間発注入力2014.作成日時 = ? "
+    xSql = xSql & "    WH_週間発注入力2014.作成日時 = ? "
+    xSql = xSql & "    AND WH_週間発注入力2014.AspitID = ? "
     xSql = xSql & "    AND WH_週間発注入力2014.企業CD = ? "
     xSql = xSql & "    AND WH_週間発注入力2014.店舗CD = ? "
     xSql = xSql & "    AND WH_週間発注入力2014.部門CD = ? "
     
-    Call xParameterList.AddVarchar(Session.SessionID, 20)               'SESSIONID
     Call xParameterList.AddVarchar(apstrCreateDateTime, 19)             '作成日時
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)              'AspitID
     Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)           '企業CD
     Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)         '店舗CD
     Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0)         '部門CD
@@ -1831,6 +1833,7 @@ End Function
 '*              : Rev 14.12.18 週間発注量制限機能追加 by 森川
 '*              : Rev 15.10.2  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 16.2.8   前週累計発注量が計算されない不具合等対応 by 森川
+'*              : Rev 21.8.12  No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾
 '************************************************************************
 Function afGetWorkData()
     Dim xSql
@@ -1983,8 +1986,8 @@ Function afGetWorkData()
     xSql_From = ""
     xSql_From = xSql_From & "FROM WH_週間発注入力2014 AS W  "
     xSql_From = xSql_From & "WHERE "
-    xSql_From = xSql_From & "    W.SESSIONID = ? "
-    xSql_From = xSql_From & "    AND W.作成日時 = ? "
+    xSql_From = xSql_From & "    W.作成日時 = ? "
+    xSql_From = xSql_From & "    AND W.AspitID = ? "
     xSql_From = xSql_From & "    AND W.企業CD = ? "
     xSql_From = xSql_From & "    AND W.店舗CD = ? "
     xSql_From = xSql_From & "    AND W.部門CD = ? "
@@ -2001,8 +2004,8 @@ Function afGetWorkData()
     '※1週間の中で単価や仕入先が変わる場合は旧⇒新の順に表示されるようにする
     xSql = xSql & "   ,W.開始日"
     
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID
     Call xParameterList.AddVarchar(apstrCreateDateTime, 19)     '作成日時
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID
     Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   '企業CD
     Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0) '店舗CD
     Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0) '部門CD
@@ -2413,6 +2416,7 @@ End Function
 '*  備考        :
 '*  更新履歴    : Rev 14.1.22  新規作成 by 田坂
 '*              : Rev 15.10.2  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 21.8.12  No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾
 '************************************************************************
 Function afGetUpdateTargetData(ByRef rReturnValue _
                               ,ByRef rUpdateTargetData() _
@@ -2439,8 +2443,8 @@ Function afGetUpdateTargetData(ByRef rReturnValue _
     xSql = xSql & "    , W.配送ﾊﾟﾀｰﾝ名称 "
     xSql = xSql & "FROM WH_週間発注入力2014 AS W  "
     xSql = xSql & "WHERE "
-    xSql = xSql & "    W.SESSIONID = ? "
-    xSql = xSql & "    AND W.作成日時 = ? "
+    xSql = xSql & "    W.作成日時 = ? "
+    xSql = xSql & "    AND W.AspitID = ? "
     xSql = xSql & "    AND W.企業CD = ? "
     xSql = xSql & "    AND W.店舗CD = ? "
     xSql = xSql & "    AND W.部門CD = ? "
@@ -2458,8 +2462,8 @@ Function afGetUpdateTargetData(ByRef rReturnValue _
     xSql = xSql & "    , W.配送部門CD "
     xSql = xSql & "    , W.配送ﾊﾟﾀｰﾝCD "
     
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID
     Call xParameterList.AddVarchar(vCreateDateTime, 19)         '作成日時
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID
     Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   '企業CD
     Call xParameterList.AddNumeric(vTenpoCD, 4, 0)              '店舗CD
     Call xParameterList.AddNumeric(vBumonCD, 4, 0)              '部門CD
@@ -2521,6 +2525,7 @@ End Sub
 '*  更新履歴    : Rev 14.1.22  新規作成 by 田坂
 '*              : Rev 14.12.18 週間発注量制限機能追加 by 森川
 '*              : Rev 15.10.2  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 21.8.12  No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾
 '************************************************************************
 Function afUpdateWH_HatchuNyuryokuKoshin2014()
     Dim xSql
@@ -2570,8 +2575,8 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014()
     End If
     
     xSql = xSql & "WHERE "
-    xSql = xSql & "    [SESSIONID] = ? "
-    xSql = xSql & "    AND [作成日時] = ? "
+    xSql = xSql & "    [作成日時] = ? "
+    xSql = xSql & "    AND [AspitID] = ? "
     xSql = xSql & "    AND [企業CD] = ? "
     xSql = xSql & "    AND [店舗CD] = ? "
     xSql = xSql & "    AND [部門CD] = ? "
@@ -2584,8 +2589,8 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014()
     xSql = xSql & "    AND [配送ﾊﾟﾀｰﾝCD] = ? "
     xSql = xSql & "    AND [開始日] = ? "
     
-    Call xParameterList.AddVarchar(Session.SessionID, 20)               'SESSIONID
     Call xParameterList.AddVarchar(Request("strCreateDateTime"), 19)    '作成日時
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)              'AspitID
     Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)           '企業CD
     Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)         '店舗CD
     Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0)         '部門CD
@@ -2620,8 +2625,8 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014()
     xSql = xSql & "FROM "
     xSql = xSql & "    (  "
     xSql = xSql & "        SELECT "
-    xSql = xSql & "              SESSIONID "
-    xSql = xSql & "            , 作成日時 "
+    xSql = xSql & "              作成日時 "
+    xSql = xSql & "            , AspitID "
     xSql = xSql & "            , 企業CD "
     xSql = xSql & "            , 店舗CD "
     xSql = xSql & "            , 部門CD "
@@ -2638,8 +2643,8 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014()
     '【全配送ﾊﾟﾀｰﾝ発注量】
     xSql = xSql & "    INNER JOIN (  "
     xSql = xSql & "        SELECT "
-    xSql = xSql & "              SESSIONID "
-    xSql = xSql & "            , 作成日時 "
+    xSql = xSql & "              作成日時 "
+    xSql = xSql & "            , AspitID "
     xSql = xSql & "            , 企業CD "
     xSql = xSql & "            , 店舗CD "
     xSql = xSql & "            , 部門CD "
@@ -2649,16 +2654,16 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014()
     xSql = xSql & "            , SUM(発注量0 + 発注量1 + 発注量2 + 発注量3 + 発注量4 + 発注量5 + 発注量6 + 当週累計発注締済量 ) AS 当週累計全発注量 "
     xSql = xSql & "        FROM WH_週間発注入力2014 "
     xSql = xSql & "        GROUP BY "
-    xSql = xSql & "              SESSIONID "
-    xSql = xSql & "            , 作成日時 "
+    xSql = xSql & "              作成日時 "
+    xSql = xSql & "            , AspitID "
     xSql = xSql & "            , 企業CD "
     xSql = xSql & "            , 店舗CD "
     xSql = xSql & "            , 部門CD "
     xSql = xSql & "            , 食材CD "
     xSql = xSql & "            , 配送部門CD "
     xSql = xSql & "    ) AS TEMP_全配送ﾊﾟﾀｰﾝ発注量  "
-    xSql = xSql & "    ON TEMP_全配送ﾊﾟﾀｰﾝ発注量.SESSIONID = TEMP_週間発注入力2014.SESSIONID  "
-    xSql = xSql & "    AND TEMP_全配送ﾊﾟﾀｰﾝ発注量.作成日時 = TEMP_週間発注入力2014.作成日時  "
+    xSql = xSql & "    ON TEMP_全配送ﾊﾟﾀｰﾝ発注量.作成日時 = TEMP_週間発注入力2014.作成日時  "
+    xSql = xSql & "    AND TEMP_全配送ﾊﾟﾀｰﾝ発注量.AspitID = TEMP_週間発注入力2014.AspitID  "
     xSql = xSql & "    AND TEMP_全配送ﾊﾟﾀｰﾝ発注量.企業CD = TEMP_週間発注入力2014.企業CD  "
     xSql = xSql & "    AND TEMP_全配送ﾊﾟﾀｰﾝ発注量.店舗CD = TEMP_週間発注入力2014.店舗CD  "
     xSql = xSql & "    AND TEMP_全配送ﾊﾟﾀｰﾝ発注量.部門CD = TEMP_週間発注入力2014.部門CD  "
@@ -2666,8 +2671,8 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014()
     xSql = xSql & "    AND TEMP_全配送ﾊﾟﾀｰﾝ発注量.配送部門CD = TEMP_週間発注入力2014.配送部門CD  "
     
     xSql = xSql & "WHERE "
-    xSql = xSql & "    WH_週間発注入力2014.SESSIONID = TEMP_週間発注入力2014.SESSIONID  "
-    xSql = xSql & "    AND WH_週間発注入力2014.作成日時 = TEMP_週間発注入力2014.作成日時  "
+    xSql = xSql & "    WH_週間発注入力2014.作成日時 = TEMP_週間発注入力2014.作成日時  "
+    xSql = xSql & "    AND WH_週間発注入力2014.AspitID = TEMP_週間発注入力2014.AspitID  "
     xSql = xSql & "    AND WH_週間発注入力2014.企業CD = TEMP_週間発注入力2014.企業CD  "
     xSql = xSql & "    AND WH_週間発注入力2014.店舗CD = TEMP_週間発注入力2014.店舗CD  "
     xSql = xSql & "    AND WH_週間発注入力2014.部門CD = TEMP_週間発注入力2014.部門CD  "
@@ -2676,14 +2681,14 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014()
     xSql = xSql & "    AND WH_週間発注入力2014.配送部門CD = TEMP_週間発注入力2014.配送部門CD  "
     xSql = xSql & "    AND WH_週間発注入力2014.配送ﾊﾟﾀｰﾝCD = TEMP_週間発注入力2014.配送ﾊﾟﾀｰﾝCD  "
     xSql = xSql & "    AND WH_週間発注入力2014.開始日 = TEMP_週間発注入力2014.開始日 "
-    xSql = xSql & "    AND WH_週間発注入力2014.SESSIONID = ? "
     xSql = xSql & "    AND WH_週間発注入力2014.作成日時 = ? "
+    xSql = xSql & "    AND WH_週間発注入力2014.AspitID = ? "
     xSql = xSql & "    AND WH_週間発注入力2014.企業CD = ? "
     xSql = xSql & "    AND WH_週間発注入力2014.店舗CD = ? "
     xSql = xSql & "    AND WH_週間発注入力2014.部門CD = ? "
     
-    Call xParameterList.AddVarchar(Session.SessionID, 20)               'SESSIONID
     Call xParameterList.AddVarchar(Request("strCreateDateTime"), 19)    '作成日時
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)              'AspitID
     Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)           '企業CD
     Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)         '店舗CD
     Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0)         '部門CD
@@ -2703,8 +2708,8 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014()
     xSql = xSql & "UPDATE [WH_週間発注入力2014] SET  "
     xSql = xSql & "    更新ﾌﾗｸﾞ = 0 "
     xSql = xSql & "WHERE "
-    xSql = xSql & "    [SESSIONID] = ? "
-    xSql = xSql & "    AND [作成日時] = ? "
+    xSql = xSql & "    [作成日時] = ? "
+    xSql = xSql & "    AND [AspitID] = ? "
     xSql = xSql & "    AND [企業CD] = ? "
     xSql = xSql & "    AND [店舗CD] = ? "
     xSql = xSql & "    AND [部門CD] = ? "
@@ -2724,8 +2729,8 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014()
     xSql = xSql & "    AND 発注量5 = 検索時発注量5 "
     xSql = xSql & "    AND 発注量6 = 検索時発注量6 "
     
-    Call xParameterList.AddVarchar(Session.SessionID, 20)               'SESSIONID
     Call xParameterList.AddVarchar(Request("strCreateDateTime"), 19)    '作成日時
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)              'AspitID
     Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)           '企業CD
     Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)         '店舗CD
     Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0)         '部門CD
