@@ -1,4 +1,4 @@
-<!-- vbs_order_cpt.asp Rev 20.2.12 -->
+<!-- vbs_order_cpt.asp Rev 21.8.11 -->
 <%
 '************************************************************************
 '*  ファイル名  : vbs_order_cpt.asp
@@ -18,6 +18,7 @@
 '*              : Rev 18.9.18 【保守対応】タイムアウト対応(loop joinパラメーター追加 help-3135) by tamura
 '*              : Rev 19.9.30 【保守対応】 タイムアウト時間延長対応（30s→150s）(help-4615) by 末永
 '*              : Rev 20.2.12  No.87 小数発注制御の改修（s-1043） By 川浪
+'*              : Rev 21.8.11  No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾
 '************************************************************************
 
 '************************************************************************
@@ -307,8 +308,8 @@ Class vbs_order_cpt
             xSql = xSql & "        FROM "
             xSql = xSql & "            WH_週間発注入力2014 AS W WITH(NOLOCK)"
             xSql = xSql & "        WHERE "
-            xSql = xSql & "            W.SESSIONID = ? "
-            xSql = xSql & "            AND W.作成日時 = ? "
+            xSql = xSql & "            W.作成日時 = ? "
+            xSql = xSql & "            AND W.AspitID = ? "
             xSql = xSql & "            AND (W.更新ﾌﾗｸﾞ = 1 OR (W.摘要更新ﾌﾗｸﾞ = 1 AND (W.発注量0 + W.発注量1 + W.発注量2 + W.発注量3 + W.発注量4 + W.発注量5 + W.発注量6) > 0))  "
             xSql = xSql & "            AND W.企業CD = H.企業CD "
             xSql = xSql & "            AND W.店舗CD = H.店舗CD "
@@ -331,8 +332,8 @@ Class vbs_order_cpt
             Call xParameterList.AddVarchar(vCreateDateTime, 19)                                 '作成日時
             Call xParameterList.AddVarchar(vUpdateDateTime, 19)                                 '更新日時
 
-            Call xParameterList.AddVarchar(Session.SessionID, 20)                               'SESSIONID
             Call xParameterList.AddVarchar(vCreateDateTime, 19)                                 '作成日時
+            Call xParameterList.AddVarchar(SESSION("AspitID"), 60)                              'AspitID
 
         End Select
 
@@ -405,8 +406,8 @@ Class vbs_order_cpt
             xSql = xSql & "        FROM "
             xSql = xSql & "            WH_週間発注入力2014 AS W  "
             xSql = xSql & "        WHERE "
-            xSql = xSql & "            W.SESSIONID = ? "
-            xSql = xSql & "            AND W.作成日時 = ? "
+            xSql = xSql & "            W.作成日時 = ? "
+            xSql = xSql & "            AND W.AspitID = ? "
             xSql = xSql & "            AND (W.更新ﾌﾗｸﾞ = 1 OR (W.摘要更新ﾌﾗｸﾞ = 1 AND (W.発注量0 + W.発注量1 + W.発注量2 + W.発注量3 + W.発注量4 + W.発注量5 + W.発注量6) > 0))  "
             xSql = xSql & "            AND W.企業CD = H.企業CD  "
             xSql = xSql & "            AND W.店舗CD = H.店舗CD  "
@@ -428,8 +429,8 @@ Class vbs_order_cpt
             Call xParameterList.AddVarchar(Format(DateAdd("d",6,vNohimbi),"yyyy/mm/dd"), 10)    '基点日 + 6
             Call xParameterList.AddVarchar(vCreateDateTime, 19)                                 '更新日付
 
-            Call xParameterList.AddVarchar(Session.SessionID, 20)                               'SESSIONID
             Call xParameterList.AddVarchar(vCreateDateTime, 19)                                 '作成日時
+            Call xParameterList.AddVarchar(SESSION("AspitID"), 60)                              'AspitID
         Else
             '発注入力の場合
             xSql = ""
@@ -1348,6 +1349,7 @@ Class vbs_order_cpt
     '*              :   1：配送可能
     '*  備考        :
     '*  更新履歴    : Rev 16.9.1  新規作成（週間発注の確定入力納品日判断修正対応） by 森川
+    '*             : Rev 21.8.11   No.253 SESSIONID削除 AspitID追加 by 横尾  
     '************************************************************************
     Public Function cfCheckShiiresakiHaisoPossible_HacchuDateTime(ByVal vCreateDateTime _
                                                                  ,ByVal vCreateDateTime_THF100 _
@@ -1388,15 +1390,15 @@ Class vbs_order_cpt
             xSql = xSql & " FROM "
             xSql = xSql & "    WH_発注状況一覧2014 AS W  "
             xSql = xSql & " WHERE "
-            xSql = xSql & "    W.SESSIONID = ? "
-            xSql = xSql & "    AND W.作成日時 = ? "
+            xSql = xSql & "    W.作成日時 = ? "
+            xSql = xSql & "    AND W.AspitID = ? "
             xSql = xSql & "    AND W.仕入先CD = ? "
             xSql = xSql & "    AND W.配送ﾊﾟﾀｰﾝCD = ? "
             xSql = xSql & "    AND W.発注日 = ? "
             xSql = xSql & "    AND W.配送部門CD = 0 "
 
-            Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID
             Call xParameterList.AddVarchar(vCreateDateTime_THF100, 19)  '発注状況一覧作成日時
+            Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID
             Call xParameterList.AddNumeric(vShiiresakiCD, 9, 0)         '仕入先CD
             Call xParameterList.AddNumeric(vHaisoPatternCD, 4, 0)       '配送ﾊﾟﾀｰﾝCD
             Call xParameterList.AddVarchar(vHatchubi, 10)               '発注日
@@ -1627,14 +1629,14 @@ Class vbs_order_cpt
             xSql = xSql & " FROM "
             xSql = xSql & "    WH_発注状況一覧2014 AS W  "
             xSql = xSql & " WHERE "
-            xSql = xSql & "    W.SESSIONID = ? "
-            xSql = xSql & "    AND W.作成日時 = ? "
+            xSql = xSql & "    W.作成日時 = ? "
+            xSql = xSql & "    AND W.AspitID = ? "
             xSql = xSql & "    AND W.配送部門CD = ? "
             xSql = xSql & "    AND W.配送ﾊﾟﾀｰﾝCD = ? "
             xSql = xSql & "    AND W.発注日 = ? "
 
-            Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID
             Call xParameterList.AddVarchar(vCreateDateTime_THF100, 19)  '発注状況一覧作成日時
+            Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID
             Call xParameterList.AddNumeric(vHaisoBumonCD, 4, 0)         '配送部門CD
             Call xParameterList.AddNumeric(vHaisoPatternCD, 4, 0)       '配送ﾊﾟﾀｰﾝCD
             Call xParameterList.AddVarchar(vHatchubi, 10)               '発注日
@@ -2069,8 +2071,8 @@ Class vbs_order_cpt
         xSql = xSql & "FROM "
         xSql = xSql & "    WH_週間発注入力2014 AS W  "
         xSql = xSql & "WHERE "
-        xSql = xSql & "    W.SESSIONID = ? "
-        xSql = xSql & "    AND W.作成日時 = ? "
+        xSql = xSql & "    W.作成日時 = ? "
+        xSql = xSql & "    AND W.AspitID = ? "
         xSql = xSql & "    AND W.企業CD = ? "
         xSql = xSql & "    AND W.店舗CD = ? "
         xSql = xSql & "    AND W.部門CD = ? "
@@ -2093,8 +2095,8 @@ Class vbs_order_cpt
         xSql = xSql & "        ) "
         xSql = xSql & "    ) "
 
-        Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID
         Call xParameterList.AddVarchar(vCreateDateTime, 19)         '作成日時
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID
         Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   '企業CD
         Call xParameterList.AddNumeric(vTenpoCD, 4, 0)              '店舗CD
         Call xParameterList.AddNumeric(vBumonCD, 4, 0)              '部門CD
@@ -2373,6 +2375,7 @@ Class vbs_order_cpt
     '*  更新履歴    : Rev 15.10.20 No.15_050 エラー検知、操作ログ取得 新規作成 By 吉村
 	'*              : Rev 16.2.12  No.15_081 レスポンス対応 by 山村
     '*              : Rev 16.10.27 No.16_028 スマホ一発発注　他（Tab部門、発注ﾚｽﾎﾟﾝｽ) by 力久
+    '*              : Rev 21.8.11   No.253 SESSIONID削除 AspitID追加 by 横尾  
     '************************************************************************
     Function cfGetShiiresakiHaisoPattern(ByVal vHacchuJyokyoDate _
                                         ,ByVal vKigyoCD _
@@ -2466,14 +2469,14 @@ Class vbs_order_cpt
             xSql = xSql & "      AND   [M_配送基本2014].[配送ﾊﾟﾀｰﾝCD] IN ( "
             xSql = xSql & "                 SELECT [配送ﾊﾟﾀｰﾝCD] "
             xSql = xSql & "                 FROM [WH_発注状況一覧2014] "
-            xSql = xSql & "                 WHERE [SESSIONID] = ? "
-            xSql = xSql & "                 AND   [作成日時] = ? "
+            xSql = xSql & "                 WHERE [作成日時] = ? "
+            xSql = xSql & "                 AND   [AspitID] = ? "
             xSql = xSql & "                 AND   [企業CD] = ? "
             xSql = xSql & "                 AND   [仕入先CD] = ? "
             xSql = xSql & "                 AND   [発注日] = ? "
             xSql = xSql & "                 AND   [選択] = 1) "
-            Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID
             Call xParameterList.AddVarchar(vHacchuJyokyoDate, 19)   '作成日時
+            Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID
             Call xParameterList.AddNumeric(vKigyoCD, 8, 0)          '企業CD
             Call xParameterList.AddNumeric(vShiiresakiCD, 8, 0)     '仕入先CD
             Call xParameterList.AddVarchar(vHacchubi, 10)           '発注日
@@ -3218,6 +3221,7 @@ Class vbs_order_cpt
     '*  更新履歴    : Rev 15.10.20 No.15_050 エラー検知、操作ログ取得 新規作成 By 吉村
 	'*              : Rev 16.2.12  No.15_081 レスポンス対応 by 山村
     '*              : Rev 16.10.27 No.16_028 スマホ一発発注　他（Tab部門、発注ﾚｽﾎﾟﾝｽ) by 力久
+    '*              : Rev 21.8.11   No.253 SESSIONID削除 AspitID追加 by 横尾  
     '************************************************************************
     Function cfGetHaisobumonHaisoPattern(ByVal vHacchuJyokyoDate _
                                         ,ByVal vKigyoCD _
@@ -3303,14 +3307,14 @@ Class vbs_order_cpt
             xSql = xSql & "      AND   [M_配送部門用配送基本2014].[配送ﾊﾟﾀｰﾝCD] IN ( "
             xSql = xSql & "                 SELECT [配送ﾊﾟﾀｰﾝCD] "
             xSql = xSql & "                 FROM [WH_発注状況一覧2014] "
-            xSql = xSql & "                 WHERE [SESSIONID] = ? "
-            xSql = xSql & "                 AND   [作成日時] = ? "
+            xSql = xSql & "                 WHERE [作成日時] = ? "
+            xSql = xSql & "                 AND   [AspitID] = ? "
             xSql = xSql & "                 AND   [企業CD] = ? "
             xSql = xSql & "                 AND   [配送部門CD] = ? "
             xSql = xSql & "                 AND   [発注日] = ? "
             xSql = xSql & "                 AND   [選択] = 1) "
-            Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID
             Call xParameterList.AddVarchar(vHacchuJyokyoDate, 19)   '作成日時
+            Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID
             Call xParameterList.AddNumeric(vKigyoCD, 8, 0)          '企業CD
             Call xParameterList.AddNumeric(vHaisoBumonCD, 4, 0)     '配送部門CD
             Call xParameterList.AddVarchar(vHacchubi, 10)           '発注日
