@@ -164,6 +164,7 @@ function afGetHattyuComment()
 '*              : Rev 14.11.7  即受け追加発注対応 by森川
 '*              : Rev 15.8.27  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 吉村
 '*              : Rev 16.9.8   No.16_028 スマホ一発発注　他 部門選択対応 by 吉村
+'*              : Rev 21.8.11   No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾  
 '************************************************************************
 Dim xSql
 Dim xParameterList
@@ -225,18 +226,16 @@ Dim xIdx
             xSql = xSql & " AND 入力件数用F.納品日 = ?"
             Call xParameterList.AddVarchar(xNouhinDate, 10) '<納品日, varchar(10),>
         End if
-        xSql = xSql & " WHERE WH_発注状況一覧2014.SESSIONID = ?"
-        xSql = xSql & " AND WH_発注状況一覧2014.作成日時 = ?"
-        xSql = xSql & " AND WH_発注状況一覧2014.サーバー名 = ?"
+        xSql = xSql & " WHERE WH_発注状況一覧2014.作成日時 = ?"
+        xSql = xSql & " AND WH_発注状況一覧2014.AspitID = ?"
         xSql = xSql & " AND WH_発注状況一覧2014.仕入先CD = ?"
         xSql = xSql & " AND WH_発注状況一覧2014.配送ﾊﾟﾀｰﾝCD = ?"
         xSql = xSql & " AND WH_発注状況一覧2014.企業CD = ?"
         xSql = xSql & " AND WH_発注状況一覧2014.店舗CD = ?"
         xSql = xSql & " AND WH_発注状況一覧2014.部門CD = ?"
         xSql = xSql & " AND WH_発注状況一覧2014.追加配送区分 = 0"
-        Call xParameterList.AddVarchar(Session.SessionID, 20)                   '<SESSIONID, varchar(20),>
         Call xParameterList.AddVarchar(apstrReqWorkCreateDateTime_THF100, 19)   '<作成日時, varchar(19),>
-        Call xParameterList.AddVarchar(apstrServerName, 20)                     '<サーバー名, varchar(20),>
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)                  '<AspitID, nvarchar(60),>
         Call xParameterList.AddNumeric(apstrReqShiiresakiCD, 9, 0)              '<仕入先CD, numeric(9,0),>
         Call xParameterList.AddNumeric(apstrReqHaisoPatternCD, 4, 0)            '<配送ﾊﾟﾀｰﾝCD, numeric(4,0),>
         Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)                 '<企業CD, numeric(8,0),>

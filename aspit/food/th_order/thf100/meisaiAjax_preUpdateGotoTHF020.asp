@@ -108,6 +108,7 @@ Function afValidateExistsChoice()
 '*              : Rev 15.8.27  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 吉村
 '*              : Rev 16.9.8   No.16_028 スマホ一発発注　他 処理の整理 by 吉村
 '*              : Rev 17.10.12 No.17_063 エラー改善_出荷確定一覧、勤怠データダウンロード、発注状況一覧(s-789) by 吉村み
+'*              : Rev 21.8.11   No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -120,13 +121,11 @@ Function afValidateExistsChoice()
     Set xParameterList = New ParameterList
     xSql = ""
     xSql = xSql & "SELECT TOP 1 * FROM [WH_発注状況一覧2014] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
-    xSql = xSql & " AND [サーバー名] = ?"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
     xSql = xSql & " AND [選択] = 1"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)                   'SESSIONID
     Call xParameterList.AddVarchar(apstrReqWorkCreateDateTime_THF100, 19)   '作成日時
-    Call xParameterList.AddVarchar(apstrServerName, 20)                     'サーバー名
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)                  'AspitID
     
     xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afValidateExistsChoice(meisaiAjax_preUpdateGotoTHF020.asp)", apstrLogName, apblnConst_DebugMode)
     Select Case xResultCode

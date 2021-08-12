@@ -432,6 +432,7 @@ Function afValidateExistWorkData(ByVal vstrWorkCreateDate)
 '*  戻り値      : True:存在する、False:存在しない（エラーはレアケースとみなす）
 '*  備考        : 
 '*  更新履歴    : Rev 16.9.8   No.16_028 スマホ一発発注　他 新規作成 by 吉村
+'*             : Rev 21.8.11   No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -443,12 +444,10 @@ Function afValidateExistWorkData(ByVal vstrWorkCreateDate)
     'SQL文
     xSql = ""
     xSql = xSql & "SELECT TOP 1 * FROM [WH_発注状況一覧2014] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
-    xSql = xSql & " AND [サーバー名] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
     Call xParameterList.AddVarchar(vstrWorkCreateDate, 19)  '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
     
     xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afValidateExistWorkData(meisai_vbs.asp)", apstrLogName, apblnConst_DebugMode)
     Select Case xResultCode
