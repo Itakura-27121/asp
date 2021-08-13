@@ -212,6 +212,7 @@ Function afUpdateWork_Input_Sub(ByVal vChoice, ByVal vShiiresakiCd, ByVal vHaiso
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : afWorkUpdateから分離
 '*  更新履歴    : Rev 16.9.8   No.16_028 スマホ一発発注　他 新規作成 by 吉村
+'*             : Rev 21.8.11   No.253  接続APサーバー切替り対応_ASP発注入力 接続APサーバー切替り対応_ASP発注入力 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -227,18 +228,16 @@ Function afUpdateWork_Input_Sub(ByVal vChoice, ByVal vShiiresakiCd, ByVal vHaiso
     xSql = "UPDATE WH_発注状況一覧2014 SET"
     xSql = xSql & " 選択 = ?"
     Call xParameterList.AddNumeric(vChoice, 1, 0)    '選択(0:未選択、1:選択、2:disable)
-    xSql = xSql & " WHERE SESSIONID = ?"
-    xSql = xSql & "   AND 作成日時 = ?"
-    xSql = xSql & "   AND サーバー名 = ?"
+    xSql = xSql & " WHERE 作成日時 = ?"
+    xSql = xSql & "   AND AspitID = ?"
     xSql = xSql & "   AND 発注日 = ?"
     xSql = xSql & "   AND 仕入先CD = ?"
     xSql = xSql & "   AND 配送部門CD = ?"
     xSql = xSql & "   AND 配送ﾊﾟﾀｰﾝCD = ?"
     xSql = xSql & "   AND 追加配送区分 = ?"
     xSql = xSql & "   AND 選択 <> 2"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)                   'SESSIONID
     Call xParameterList.AddVarchar(apstrReqWorkCreateDateTime_THF100, 19)   '作成日時
-    Call xParameterList.AddVarchar(apstrServerName, 20)                     'サーバー名
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)                  'AspitID
     Call xParameterList.AddVarchar(apstrHachubi, 10)                        '発注日
     Call xParameterList.AddNumeric(vShiiresakiCd ,9, 0)                     '仕入先CD
     Call xParameterList.AddNumeric(vHaisouBumonCd, 4, 0)                    '配送部門CD
@@ -278,6 +277,7 @@ Function afUpdateWork_ForMeisaiData(ByVal vlngRowNumberF, ByVal vlngRowNumberT)
 '*  備考        : 
 '*  更新履歴    : Rev 16.9.8   No.16_028 スマホ一発発注　他 新規作成 by 吉村
 '*              : Rev 17.10.12 No.17_063 エラー改善_出荷確定一覧、勤怠データダウンロード、発注状況一覧(s-789) by 吉村み
+'*              : Rev 21.8.11   No.253  接続APサーバー切替り対応_ASP発注入力 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -309,12 +309,10 @@ Function afUpdateWork_ForMeisaiData(ByVal vlngRowNumberF, ByVal vlngRowNumberT)
     xSql = xSql & ",[配送ﾊﾟﾀｰﾝ店舗CD]"
     xSql = xSql & ",[祝祭日休業設定]"
     xSql = xSql & " FROM [WH_発注状況一覧2014] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
-    xSql = xSql & " AND [サーバー名] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)                   'SESSIONID, varchar(20)
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
     Call xParameterList.AddVarchar(apstrReqWorkCreateDateTime_THF100, 19)   '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)                     'サーバー名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)                  'AspitID, nvarchar(60)
     If vlngRowNumberF > 0 Then
         xSql = xSql & " AND [行番号] BETWEEN ? AND ?"
         Call xParameterList.AddNumeric(vlngRowNumberF, 4, 0)                '行番号, numeric(4, 0)
@@ -413,13 +411,11 @@ Function afUpdateWork_ForMeisaiData(ByVal vlngRowNumberF, ByVal vlngRowNumberT)
             Call xParameterList.AddVarchar(xResultTbl(34, xIdx), 2)     '<発注ｺﾒﾝﾄ7, varchar(2),>
             xSql = xSql & ",[発注コメント使用フラグ] = ?"
             Call xParameterList.AddNumeric(xResultTbl(35, xIdx), 1, 0)     '<発注コメント使用フラグ, numeric(1,0),>
-            xSql = xSql & " WHERE [SESSIONID] = ?"
-            xSql = xSql & " AND [作成日時] = ?"
-            xSql = xSql & " AND [サーバー名] = ?"
+            xSql = xSql & " WHERE [作成日時] = ?"
+            xSql = xSql & " AND [AspitID] = ?"
             xSql = xSql & " AND [行番号] = ?"
-            Call xParameterList.AddVarchar(Session.SessionID, 20)                   'SESSIONID, varchar(20)
             Call xParameterList.AddVarchar(apstrReqWorkCreateDateTime_THF100, 19)   '作成日時, varchar(19)
-            Call xParameterList.AddVarchar(apstrServerName, 20)                     'サーバー名, varchar(20)
+            Call xParameterList.AddVarchar(SESSION("AspitID"), 60)                  'AspitID, nvarchar(60)
             Call xParameterList.AddNumeric(xResultTbl(0, xIdx), 4, 0)               '行番号, numeric(4, 0)
             
             Call csSQLMonitorLog("default_vbsfunction.asp", "afUpdateWork_ForMeisaiData:2" , xSql, xParameterList)
@@ -618,6 +614,7 @@ Function afUpdateWork_KensuKingaku()
 '*  備考        : 画面遷移時用
 '*  更新履歴    : Rev 16.11.9  No.16_028 スマホ一発発注　他 リリース後対応・新規作成 by 吉村
 '*              : Rev 17.10.12 No.17_063 エラー改善_出荷確定一覧、勤怠データダウンロード、発注状況一覧(s-789) by 吉村み
+'*              : Rev 21.8.11   No.253  接続APサーバー切替り対応_ASP発注入力 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -645,13 +642,10 @@ Function afUpdateWork_KensuKingaku()
     xSql = xSql & ",[優先順位]"
     xSql = xSql & ",[追加配送区分]"
     xSql = xSql & " FROM [WH_発注状況一覧2014] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
-    xSql = xSql & " AND [サーバー名] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)                   'SESSIONID, varchar(20)
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
     Call xParameterList.AddVarchar(apstrReqWorkCreateDateTime_THF100, 19)   '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)                     'サーバー名, varchar(20)
-    
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)                  'AspitID, nvarchar(60)
     xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xRecordCount, xResultTbl, "afUpdateWork_ForMeisaiData(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
@@ -691,13 +685,11 @@ Function afUpdateWork_KensuKingaku()
             xSql = xSql & ",[金額] = ?"
             Call xParameterList.AddNumeric(xHacchuCount, 8, 0)      '<件数, numeric(8,0),>
             Call xParameterList.AddNumeric(xHacchuKingaku, 12, 0)   '<金額, numeric(12,0),>
-            xSql = xSql & " WHERE [SESSIONID] = ?"
-            xSql = xSql & " AND [作成日時] = ?"
-            xSql = xSql & " AND [サーバー名] = ?"
+            xSql = xSql & " WHERE [作成日時] = ?"
+            xSql = xSql & " AND [AspitID] = ?"
             xSql = xSql & " AND [行番号] = ?"
-            Call xParameterList.AddVarchar(Session.SessionID, 20)                   'SESSIONID, varchar(20)
             Call xParameterList.AddVarchar(apstrReqWorkCreateDateTime_THF100, 19)   '作成日時, varchar(19)
-            Call xParameterList.AddVarchar(apstrServerName, 20)                     'サーバー名, varchar(20)
+            Call xParameterList.AddVarchar(SESSION("AspitID"), 60)                  'AspitID, nvarchar(60)
             Call xParameterList.AddNumeric(xResultTbl(0, xIdx), 4, 0)               '行番号, numeric(4, 0)
             
             Call csSQLMonitorLog("default_vbsfunction.asp", "afUpdateWork_KensuKingaku" , xSql, xParameterList)

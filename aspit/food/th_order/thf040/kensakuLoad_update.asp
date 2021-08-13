@@ -284,6 +284,7 @@ Function afGetListOfUpdateTarget(ByRef rDBResult)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 16.4.6   No.16_013 本部発注入力 新受発注対応 新規作成 by 吉村
+'*              : Rev 21.8.10   No.253 SESSIONID削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -313,8 +314,8 @@ Function afGetListOfUpdateTarget(ByRef rDBResult)
     xSql = xSql & " ON [M_部門].[企業CD] = [WH_発注入力更新2014].[企業CD]"
     xSql = xSql & " AND [M_部門].[店舗CD] = [WH_発注入力更新2014].[店舗CD]"
     xSql = xSql & " AND [M_部門].[部門CD] = [WH_発注入力更新2014].[部門CD]"
-    xSql = xSql & " WHERE [WH_発注入力更新2014].[SESSIONID] = ?"
-    xSql = xSql & " AND [WH_発注入力更新2014].[作成日時] = ?"
+    xSql = xSql & " WHERE [WH_発注入力更新2014].[作成日時] = ?"
+    xSql = xSql & " AND [WH_発注入力更新2014].[AspitID] = ?"
     xSql = xSql & " AND [WH_発注入力更新2014].[企業CD] = ?"
     xSql = xSql & " AND [WH_発注入力更新2014].[更新ﾌﾗｸﾞ] = 1"
     xSql = xSql & " ORDER BY"
@@ -324,8 +325,8 @@ Function afGetListOfUpdateTarget(ByRef rDBResult)
     xSql = xSql & ",[WH_発注入力更新2014].[配送部門CD]"
     xSql = xSql & ",[WH_発注入力更新2014].[配送ﾊﾟﾀｰﾝCD]"
     xSql = xSql & ",[WH_発注入力更新2014].[納品日]"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0) '企業CD, numeric(8,0)
     
     Set rDBResult = cfSelectArrayData(xSql, xParameterList, "afGetListOfUpdateTarget(kensakuLoad_update.asp)")

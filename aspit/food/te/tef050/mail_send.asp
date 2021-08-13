@@ -665,30 +665,28 @@ On Error Resume Next
 	End If
 
 	'チェックされているデータだけ登録
-	If CStr(apstrMailShainData(1,xIdx)) = "1" Then
-		xSql = ""
-		xSql = xSql & " INSERT INTO E_ｼﾌﾄ申請ﾒｰﾙ自動送信先情報 "
-        xSql = xSql & "           ( 企業CD "
-        xSql = xSql & "           , ﾕｰｻﾞID "
-        xSql = xSql & "           , 社員CD "
-        xSql = xSql & "           , 更新日付 )"
-		xSql = xSql & " SELECT   '"  & aplngLogonKigyoCd & "' "
-		xSql = xSql & "       ,  '"  & apstrLogonUserId & "' "
-		xSql = xSql & "       ,  社員CD "
-		xSql = xSql & "       ,  '" & cfSetDatetime() & "' "
-		xSql = xSql & "  FROM M_社員 "
-        xSql = xSql & " WHERE 企業CD = '" & aplngLogonKigyoCd & "' "
-        xSql = xSql & "   AND 表示用社員CD IN ( " & apstrMailShainCSV_Select & ")"
-		'**** 実行 ****
-		objConn.EXECUTE xSql
-		If err <> 0 Then
-			'ｴﾗｰ
-			Call csOutputLogTxt(Err.Number, "afUpdateMailSettei(mail_send.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
-			apintErrCd = P_CON_ERR_DB_ERROR
-			'ﾛｰﾙﾊﾞｯｸ
-			objConn.RollbackTrans
-			Exit Function
-		End If
+	xSql = ""
+	xSql = xSql & " INSERT INTO E_ｼﾌﾄ申請ﾒｰﾙ自動送信先情報 "
+    xSql = xSql & "           ( 企業CD "
+    xSql = xSql & "           , ﾕｰｻﾞID "
+    xSql = xSql & "           , 社員CD "
+    xSql = xSql & "           , 更新日付 )"
+	xSql = xSql & " SELECT   '"  & aplngLogonKigyoCd & "' "
+	xSql = xSql & "       ,  '"  & apstrLogonUserId & "' "
+	xSql = xSql & "       ,  社員CD "
+	xSql = xSql & "       ,  '" & cfSetDatetime() & "' "
+	xSql = xSql & "  FROM M_社員 "
+    xSql = xSql & " WHERE 企業CD = '" & aplngLogonKigyoCd & "' "
+    xSql = xSql & "   AND 表示用社員CD IN ( " & apstrMailShainCSV_Select & ")"
+	'**** 実行 ****
+	objConn.EXECUTE xSql
+	If err <> 0 Then
+		'ｴﾗｰ
+		Call csOutputLogTxt(Err.Number, "afUpdateMailSettei(mail_send.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
+		apintErrCd = P_CON_ERR_DB_ERROR
+		'ﾛｰﾙﾊﾞｯｸ
+		objConn.RollbackTrans
+		Exit Function
 	End If
 
 	'ｺﾐｯﾄ

@@ -7,6 +7,7 @@
 '*  備考            : 
 '*  更新履歴        : Rev 13.12.26 新規作成 by 田坂
 '*                  : Rev 16.9.8   No.16_028 スマホ一発発注　他 「仕入先グループCD」の追加 by 吉村
+'*                  : Rev 21.8.11   No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾
 '************************************************************************
 
 
@@ -68,6 +69,7 @@ End Function
 '*  備考        :
 '*  更新履歴    : Rev 13.12.26 新規作成 by 田坂
 '*              : Rev 16.9.8   No.16_028 スマホ一発発注　他 「仕入先グループCD」の追加 by 吉村
+'*              : Rev 21.8.11   No.253 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾  
 '************************************************************************
 Sub afCreateSqlShiiresaki_thf020(ByRef rSql _
                                 ,ByRef rParameterList _
@@ -118,15 +120,15 @@ Sub afCreateSqlShiiresaki_thf020(ByRef rSql _
             rSql = rSql & "        FROM "
             rSql = rSql & "            WH_発注状況一覧2014  "
             rSql = rSql & "        WHERE "
-            rSql = rSql & "            WH_発注状況一覧2014.SESSIONID = ? "
-            rSql = rSql & "            AND WH_発注状況一覧2014.作成日時 = ? "
+            rSql = rSql & "            WH_発注状況一覧2014.作成日時 = ? "
+            rSql = rSql & "            AND WH_発注状況一覧2014.AspitID = ? "
             rSql = rSql & "            AND WH_発注状況一覧2014.発注日 = ? "
             rSql = rSql & "            AND WH_発注状況一覧2014.選択 = 1  "
             rSql = rSql & "            AND WH_発注状況一覧2014.仕入先CD <> 999999999 "
             rSql = rSql & "    ) AS WH_指定仕入先  "
             rSql = rSql & "        ON M_店舗仕入先選択.仕入先CD = WH_指定仕入先.仕入先CD "
-            Call rParameterList.AddVarchar(Session.SessionID, 20)          'SESSIONID
             Call rParameterList.AddVarchar(vWorkCreateDateTime_THF100, 19) '作成日時
+            Call xParameterList.AddVarchar(SESSION("AspitID"), 60)         'AspitID
             Call rParameterList.AddVarchar(vKijunbi, 10)                   '基準日
         End If
 
@@ -226,16 +228,16 @@ Sub afCreateSqlShiiresaki_thf020(ByRef rSql _
             rSql = rSql & "        FROM "
             rSql = rSql & "            WH_発注状況一覧2014  "
             rSql = rSql & "        WHERE "
-            rSql = rSql & "            WH_発注状況一覧2014.SESSIONID = ? "
-            rSql = rSql & "            AND WH_発注状況一覧2014.作成日時 = ? "
+            rSql = rSql & "            WH_発注状況一覧2014.作成日時 = ? "
+            rSql = rSql & "            AND WH_発注状況一覧2014.AspitID = ? "
             rSql = rSql & "            AND WH_発注状況一覧2014.発注日 = ? "
             rSql = rSql & "            AND WH_発注状況一覧2014.選択 = 1  "
             rSql = rSql & "            AND WH_発注状況一覧2014.仕入先CD = 999999999  "
             rSql = rSql & "            AND WH_発注状況一覧2014.配送部門CD <> ? "
             rSql = rSql & "    ) AS WH_指定仕入先  "
             rSql = rSql & "        ON M_店舗.店舗CD = WH_指定仕入先.配送部門CD  "
-            Call rParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID
             Call rParameterList.AddVarchar(vWorkCreateDateTime_THF100, 19)  '作成日時
+            Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID
             Call rParameterList.AddVarchar(vKijunbi, 10)                    '基準日
     	    Call rParameterList.AddNumeric(vTenpoCD, 4, 0)	                '店舗CD
         End If
@@ -342,16 +344,16 @@ Sub afCreateSqlShiiresaki_thf020(ByRef rSql _
             rSql = rSql & "        FROM "
             rSql = rSql & "            WH_発注状況一覧2014  "
             rSql = rSql & "        WHERE "
-            rSql = rSql & "            WH_発注状況一覧2014.SESSIONID = ? "
-            rSql = rSql & "            AND WH_発注状況一覧2014.作成日時 = ? "
+            rSql = rSql & "            WH_発注状況一覧2014.作成日時 = ? "
+            rSql = rSql & "            AND WH_発注状況一覧2014.AspitID = ? "
             rSql = rSql & "            AND WH_発注状況一覧2014.発注日 = ? "
             rSql = rSql & "            AND WH_発注状況一覧2014.選択 = 1  "
             rSql = rSql & "            AND WH_発注状況一覧2014.仕入先CD = 999999999  "
             rSql = rSql & "            AND WH_発注状況一覧2014.配送部門CD <> ? "
             rSql = rSql & "    ) AS WH_指定仕入先  "
             rSql = rSql & "        ON VM_店舗.配送部門CD = WH_指定仕入先.配送部門CD  "
-            Call rParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID
             Call rParameterList.AddVarchar(vWorkCreateDateTime_THF100, 19)  '作成日時
+            Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID
             Call rParameterList.AddVarchar(vKijunbi, 10)                    '基準日
     	    Call rParameterList.AddNumeric(vTenpoCD, 4, 0)	                '店舗CD
         End If

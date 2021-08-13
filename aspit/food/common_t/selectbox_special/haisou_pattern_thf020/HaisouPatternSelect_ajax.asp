@@ -15,6 +15,7 @@
 '*  備考            : 
 '*  更新履歴        : Rev 13.11.29  No.13_001 新受発注システム 新規作成 by 吉村
 '*                  : Rev 14. 6.18  店舗セレクト対応  by 安田
+'*                  : Rev 21.8.11   No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾
 '************************************************************************
 	'■変数宣言
 	'・引継パラメータ
@@ -110,14 +111,14 @@ If CInt(Request("intShiiresakiKubun")) <> 0 Then
             xSql = xSql & "        FROM "
             xSql = xSql & "            WH_発注状況一覧2014  "
             xSql = xSql & "        WHERE "
-            xSql = xSql & "            WH_発注状況一覧2014.SESSIONID = ? "
-            xSql = xSql & "            AND WH_発注状況一覧2014.作成日時 = ? "
+            xSql = xSql & "            WH_発注状況一覧2014.作成日時 = ? "
+            xSql = xSql & "            AND WH_発注状況一覧2014.AspitID = ? "
             xSql = xSql & "            AND WH_発注状況一覧2014.選択 = 1  "
             xSql = xSql & "    ) AS WH_指定仕入先  "
             xSql = xSql & "        ON M_配送基本2014.仕入先CD = WH_指定仕入先.仕入先CD "
             xSql = xSql & "        AND M_配送基本2014.配送ﾊﾟﾀｰﾝCD = WH_指定仕入先.配送ﾊﾟﾀｰﾝCD "
-            Call xParameterList.AddVarchar(Session.SessionID, 20)          'SESSIONID
             Call xParameterList.AddVarchar(xWorkCreateDateTime_THF100, 19) '作成日時
+            Call xParameterList.AddVarchar(SESSION("AspitID"), 60)         'AspitID
         End If
 
 	    xSql = xSql & " LEFT JOIN [M_仕入先配送ﾊﾟﾀｰﾝ] WITH(NOLOCK)"
@@ -145,10 +146,10 @@ If CInt(Request("intShiiresakiKubun")) <> 0 Then
 	    ElseIf (xstrCreateDate <> "" And xstrHacchuDate <> "") Then
 		    xSql = xSql & " AND EXISTS "
 		    xSql = xSql & "(SELECT * FROM [WH_発注状況一覧2014] WITH(NOLOCK)"
-		    xSql = xSql & " WHERE [WH_発注状況一覧2014].[SESSIONID] = ?"
-		    Call xParameterList.AddVarchar(Session.SessionId, 20)	'SESSIONID…Varchar(20)
-		    xSql = xSql & " AND [WH_発注状況一覧2014].[作成日時] = ?"
+		    xSql = xSql & " WHERE [WH_発注状況一覧2014].[作成日時] = ?"
 		    Call xParameterList.AddVarchar(xstrCreateDate, 19)		'作成日時…Varchar(19)
+		    xSql = xSql & " AND [WH_発注状況一覧2014].[AspitID] = ?"
+            Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID…Nvarchar(60)
 		    xSql = xSql & " AND [WH_発注状況一覧2014].[発注日] = ?"
 		    Call xParameterList.AddVarchar(xstrHacchuDate, 8)		'発注日…Varchar(8)
 		    xSql = xSql & " AND [WH_発注状況一覧2014].[選択] = 1"
@@ -194,11 +195,11 @@ If CInt(Request("intShiiresakiKubun")) <> 0 Then
             xSql = xSql & "        FROM "
             xSql = xSql & "            WH_発注状況一覧2014  "
             xSql = xSql & "        WHERE "
-            xSql = xSql & "            WH_発注状況一覧2014.SESSIONID = ? "
-            xSql = xSql & "            AND WH_発注状況一覧2014.作成日時 = ? "
+            xSql = xSql & "            WH_発注状況一覧2014.作成日時 = ? "
+            xSql = xSql & "            AND WH_発注状況一覧2014.AspitID = ? "
             xSql = xSql & "            AND WH_発注状況一覧2014.選択 = 1 "
-            Call xParameterList.AddVarchar(Session.SessionID, 20)          'SESSIONID
             Call xParameterList.AddVarchar(xWorkCreateDateTime_THF100, 19) '作成日時
+            Call xParameterList.AddVarchar(SESSION("AspitID"), 60)         'AspitID
             xSql = xSql & "    ) AS WH_指定仕入先  "
             xSql = xSql & "        ON M_配送部門用配送基本2014.企業CD = WH_指定仕入先.企業CD  "
             xSql = xSql & "        AND M_配送部門用配送基本2014.配送部門CD = WH_指定仕入先.配送部門CD  "

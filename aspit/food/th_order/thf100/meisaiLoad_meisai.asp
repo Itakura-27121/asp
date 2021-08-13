@@ -211,6 +211,7 @@ Function afDeleteWork_MeisaiSearch()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : 
 '*  更新履歴    : Rev 16.9.8   No.16_028 スマホ一発発注　他 新規作成 by 吉村
+'*             : Rev 21.8.11   No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -223,12 +224,10 @@ Function afDeleteWork_MeisaiSearch()
     'SQL文
     xSql = ""
     xSql = xSql & "DELETE FROM [WH_発注状況一覧2014] "
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
-    xSql = xSql & " AND [サーバー名] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)                   'SESSIONID, varchar(20)
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
     Call xParameterList.AddVarchar(apstrReqWorkCreateDateTime_THF100, 19)   '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)                     'サーバー名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)                  'AspitID, nvarchar(60)
     
     'DELETE実行
     xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRecordCount, "afDeleteWork_MeisaiSearch(meisaiLoad_meisai.asp)", apstrLogName, apblnConst_DebugMode)
@@ -473,6 +472,7 @@ Function afGetHaisoPatternDetail_Tuika(ByVal vlngShiiresakiType, ByRef rHaisoPat
 '*  更新履歴    : Rev 16.9.8   No.16_028 スマホ一発発注　他 新規作成 by 吉村
 '*              : Rev 17.2.8   配送部門の即受け分が表示されないバグ対応 by 高木
 '*              : Rev 17.10.12 No.17_063 エラー改善_出荷確定一覧、勤怠データダウンロード、発注状況一覧(s-789) by 吉村み
+'*              : Rev 21.8.11   No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -513,9 +513,8 @@ Function afGetHaisoPatternDetail_Tuika(ByVal vlngShiiresakiType, ByRef rHaisoPat
         xSql = xSql & " AND [WH_発注状況一覧2014].[配送ﾊﾟﾀｰﾝ営業所地区CD] = [M_配送基本2014_追加].[営業所CD]"
         xSql = xSql & " AND [WH_発注状況一覧2014].[配送ﾊﾟﾀｰﾝ店舗CD] = [M_配送基本2014_追加].[店舗CD]"
         xSql = xSql & " AND [WH_発注状況一覧2014].[配送ﾊﾟﾀｰﾝCD] = [M_配送基本2014_追加].[配送ﾊﾟﾀｰﾝCD]"
-        xSql = xSql & " WHERE [WH_発注状況一覧2014].[SESSIONID] = ?"
-        xSql = xSql & " AND [WH_発注状況一覧2014].[作成日時] = ?"
-        xSql = xSql & " AND [WH_発注状況一覧2014].[サーバー名] = ?"
+        xSql = xSql & " WHERE [WH_発注状況一覧2014].[作成日時] = ?"
+        xSql = xSql & " AND [WH_発注状況一覧2014].[AspitID] = ?"
         xSql = xSql & " AND [WH_発注状況一覧2014].[仕入先CD] < 999999999"
         xSql = xSql & " AND [WH_発注状況一覧2014].[追加配送区分] = 0"
     Case P_CON_SHIIRESAKI_TYPE_HAISOUBUMON
@@ -546,15 +545,13 @@ Function afGetHaisoPatternDetail_Tuika(ByVal vlngShiiresakiType, ByRef rHaisoPat
         xSql = xSql & " AND [WH_発注状況一覧2014].[配送ﾊﾟﾀｰﾝ営業所地区CD] = [M_配送部門用配送基本2014_追加].[地区CD]"
         xSql = xSql & " AND [WH_発注状況一覧2014].[配送ﾊﾟﾀｰﾝ店舗CD] = [M_配送部門用配送基本2014_追加].[店舗CD]"
         xSql = xSql & " AND [WH_発注状況一覧2014].[配送ﾊﾟﾀｰﾝCD] = [M_配送部門用配送基本2014_追加].[配送ﾊﾟﾀｰﾝCD]"
-        xSql = xSql & " WHERE [WH_発注状況一覧2014].[SESSIONID] = ?"
-        xSql = xSql & " AND [WH_発注状況一覧2014].[作成日時] = ?"
-        xSql = xSql & " AND [WH_発注状況一覧2014].[サーバー名] = ?"
+        xSql = xSql & " WHERE [WH_発注状況一覧2014].[作成日時] = ?"
+        xSql = xSql & " AND [WH_発注状況一覧2014].[AspitID] = ?"
         xSql = xSql & " AND [WH_発注状況一覧2014].[仕入先CD] = 999999999"
         xSql = xSql & " AND [WH_発注状況一覧2014].[追加配送区分] = 0"
     End Select
-    Call xParameterList.AddVarchar(Session.SessionID, 20)                   'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrReqWorkCreateDateTime_THF100, 19)   '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)                     'サーバー名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)                  'AspitID, nvarchar(60)
     
     Call csSQLMonitorLog("meisaiLoad_meisai.asp", "afGetHaisoPatternDetail_Tuika", xSql, xParameterList)
     
@@ -591,6 +588,7 @@ Function afInsertWork_ByHaisouPatternList(ByVal vlngShiiresakiType, ByVal vTuika
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : 
 '*  更新履歴    : Rev 16.9.8   No.16_028 スマホ一発発注　他 新規作成 by 吉村
+'*             : Rev 21.8.11   No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -612,9 +610,8 @@ Function afInsertWork_ByHaisouPatternList(ByVal vlngShiiresakiType, ByVal vTuika
         xCount = 0
         xSql = ""
         xSql = xSql & "INSERT INTO [WH_発注状況一覧2014] "
-        xSql = xSql & "([SESSIONID]"
-        xSql = xSql & ",[作成日時]"
-        xSql = xSql & ",[サーバー名]"
+        xSql = xSql & "([作成日時]"
+        xSql = xSql & ",[AspitID]"
         xSql = xSql & ",[発注日]"
         xSql = xSql & ",[仕入先CD]"
         xSql = xSql & ",[配送部門CD]"
@@ -637,12 +634,11 @@ Function afInsertWork_ByHaisouPatternList(ByVal vlngShiiresakiType, ByVal vTuika
             If xCount > 0 Then
                 xSql = xSql & ","
             End If
-            xSql = xSql & "(?"      '<SESSIONID, varchar(20),>
-            xSql = xSql & ",?"      '<作成日時, varchar(19),>
-            xSql = xSql & ",?"      '<サーバー名, varchar(20),>
-            Call xParameterList.AddVarchar(Session.SessionID, 20)
+            xSql = xSql & "(?"      '<作成日時, varchar(19),>
+            xSql = xSql & ",?"      '<AspitID, nvarchar(60),>
+
             Call xParameterList.AddVarchar(apstrReqWorkCreateDateTime_THF100, 19)
-            Call xParameterList.AddVarchar(apstrServerName, 20)
+            Call xParameterList.AddVarchar(SESSION("AspitID"), 60) 
             
             xSql = xSql & ",?"      '<発注日, varchar(10),>
             Call xParameterList.AddVarchar(apstrReqHatchuSoteibi, 10)
@@ -740,6 +736,7 @@ Function afUpdateWork_RowNumber()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : 
 '*  更新履歴    : Rev 16.9.8   No.16_028 スマホ一発発注　他 新規作成 by 吉村
+'*             : Rev 21.8.11   No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -757,9 +754,8 @@ Function afUpdateWork_RowNumber()
     xSql = xSql & " [行番号] = TMP.行番号"
     xSql = xSql & " FROM"
     xSql = xSql & "(SELECT"
-    xSql = xSql & " [WH_発注状況一覧2014].[SESSIONID]"
-    xSql = xSql & ",[WH_発注状況一覧2014].[作成日時]"
-    xSql = xSql & ",[WH_発注状況一覧2014].[サーバー名]"
+    xSql = xSql & " [WH_発注状況一覧2014].[作成日時]"
+    xSql = xSql & ",[WH_発注状況一覧2014].[AspitID]"
     xSql = xSql & ",[WH_発注状況一覧2014].[仕入先CD]"
     xSql = xSql & ",[WH_発注状況一覧2014].[配送部門CD]"
     xSql = xSql & ",[WH_発注状況一覧2014].[配送ﾊﾟﾀｰﾝCD]"
@@ -773,16 +769,14 @@ Function afUpdateWork_RowNumber()
     xSql = xSql & ",[WH_発注状況一覧2014].[追加配送区分]"
     xSql = xSql & ") AS 行番号"
     xSql = xSql & " FROM [WH_発注状況一覧2014]"
-    xSql = xSql & " WHERE [WH_発注状況一覧2014].[SESSIONID] = ?"
-    xSql = xSql & " AND [WH_発注状況一覧2014].[作成日時] = ?"
-    xSql = xSql & " AND [WH_発注状況一覧2014].[サーバー名] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)                   'SESSIONID, varchar(20)
+    xSql = xSql & " WHERE [WH_発注状況一覧2014].[作成日時] = ?"
+    xSql = xSql & " AND [WH_発注状況一覧2014].[AspitID] = ?"
     Call xParameterList.AddVarchar(apstrReqWorkCreateDateTime_THF100, 19)   '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)                     'サーバー名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)                  'AspitID, nvarchar(60)
+
     xSql = xSql & ") AS TMP"
-    xSql = xSql & " WHERE TMP.[SESSIONID] = [WH_発注状況一覧2014].[SESSIONID]"
-    xSql = xSql & " AND TMP.[作成日時] = [WH_発注状況一覧2014].[作成日時]"
-    xSql = xSql & " AND TMP.[サーバー名] = [WH_発注状況一覧2014].[サーバー名]"
+    xSql = xSql & " WHERE TMP.[作成日時] = [WH_発注状況一覧2014].[作成日時]"
+    xSql = xSql & " AND TMP.[AspitID] = [WH_発注状況一覧2014].[AspitID]"
     xSql = xSql & " AND TMP.[仕入先CD] = [WH_発注状況一覧2014].[仕入先CD]"
     xSql = xSql & " AND TMP.[配送部門CD] = [WH_発注状況一覧2014].[配送部門CD]"
     xSql = xSql & " AND TMP.[配送ﾊﾟﾀｰﾝCD] = [WH_発注状況一覧2014].[配送ﾊﾟﾀｰﾝCD]"
@@ -826,6 +820,7 @@ Function afGetWkData()
 '*              : Rev 14.11.7  即受け追加発注対応 by森川
 '*              : Rev 15.8.27  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 吉村
 '*              : Rev 16.9.8   No.16_028 スマホ一発発注　他 サーバー名追加 by 吉村
+'*              : Rev 21.8.11   No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -898,62 +893,56 @@ Function afGetWkData()
         xSql = xSql & " ,SUM(件数) AS 件数 "
         xSql = xSql & " ,SUM(金額) AS 金額 "
     End If
-    xSql = xSql & " ,SESSIONID,作成日時,仕入先CD,配送部門CD "
+    xSql = xSql & " ,作成日時,AspitID,仕入先CD,配送部門CD "
     xSql = xSql & "  FROM WH_発注状況一覧2014 WITH (NOLOCK) "
-    xSql = xSql & "  WHERE SESSIONID = ? "
-    xSql = xSql & "    AND 作成日時 = ? "
-    xSql = xSql & "    AND サーバー名 = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)                   'SESSIONID
+    xSql = xSql & "  WHERE 作成日時 = ? "
+    xSql = xSql & "    AND AspitID = ? "
     Call xParameterList.AddVarchar(apstrReqWorkCreateDateTime_THF100, 19)   '作成日時
-    Call xParameterList.AddVarchar(apstrServerName, 20)                     'サーバー名
-    xSql = xSql & "  GROUP BY SESSIONID,作成日時,仕入先CD,配送部門CD "
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)                  'AspitID
+    xSql = xSql & "  GROUP BY 作成日時,AspitID,仕入先CD,配送部門CD "
     xSql = xSql & " ) TBL_CNT "
-    xSql = xSql & " ON WH_発注状況一覧2014.SESSIONID=TBL_CNT.SESSIONID "
-    xSql = xSql & " AND WH_発注状況一覧2014.作成日時=TBL_CNT.作成日時 "
+    xSql = xSql & " ON WH_発注状況一覧2014.作成日時=TBL_CNT.作成日時 "
+    xSql = xSql & " AND WH_発注状況一覧2014.AspitID=TBL_CNT.AspitID "
     xSql = xSql & " AND WH_発注状況一覧2014.仕入先CD=TBL_CNT.仕入先CD "
     xSql = xSql & " AND WH_発注状況一覧2014.配送部門CD=TBL_CNT.配送部門CD "
     xSql = xSql & " LEFT JOIN  "
     xSql = xSql & " (SELECT  "
     xSql = xSql & "  COUNT(追加配送区分) AS 追加配送件数 "
-    xSql = xSql & " ,SESSIONID "
     xSql = xSql & " ,作成日時 "
+    xSql = xSql & " ,AspitID "
     xSql = xSql & " ,仕入先CD "
     xSql = xSql & " ,配送部門CD "
     xSql = xSql & " ,配送ﾊﾟﾀｰﾝCD "
     xSql = xSql & "  FROM WH_発注状況一覧2014 WITH (NOLOCK) "
-    xSql = xSql & "  WHERE SESSIONID = ? "
-    xSql = xSql & "    AND 作成日時 = ? "
-    xSql = xSql & "    AND サーバー名 = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)                   'SESSIONID
+    xSql = xSql & "  WHERE 作成日時 = ? "
+    xSql = xSql & "    AND AspitID = ? "
     Call xParameterList.AddVarchar(apstrReqWorkCreateDateTime_THF100, 19)   '作成日時
-    Call xParameterList.AddVarchar(apstrServerName, 20)                     'サーバー名
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)                  'AspitID
     xSql = xSql & "  GROUP BY "
-    xSql = xSql & "  SESSIONID "
-    xSql = xSql & " ,作成日時 "
+    xSql = xSql & "  作成日時 "
+    xSql = xSql & " ,AspitID "
     xSql = xSql & " ,仕入先CD "
     xSql = xSql & " ,配送部門CD "
     xSql = xSql & " ,配送ﾊﾟﾀｰﾝCD "
     xSql = xSql & " ) TBL_TUIKA_HAISO_CNT "
-    xSql = xSql & " ON WH_発注状況一覧2014.SESSIONID=TBL_TUIKA_HAISO_CNT.SESSIONID "
-    xSql = xSql & " AND WH_発注状況一覧2014.作成日時=TBL_TUIKA_HAISO_CNT.作成日時 "
+    xSql = xSql & " ON WH_発注状況一覧2014.作成日時=TBL_TUIKA_HAISO_CNT.作成日時 "
+    xSql = xSql & " AND WH_発注状況一覧2014.AspitID=TBL_TUIKA_HAISO_CNT.AspitID "
     xSql = xSql & " AND WH_発注状況一覧2014.仕入先CD=TBL_TUIKA_HAISO_CNT.仕入先CD "
     xSql = xSql & " AND WH_発注状況一覧2014.配送部門CD=TBL_TUIKA_HAISO_CNT.配送部門CD "
     xSql = xSql & " AND WH_発注状況一覧2014.配送ﾊﾟﾀｰﾝCD=TBL_TUIKA_HAISO_CNT.配送ﾊﾟﾀｰﾝCD "
     
     xSql = xSql & " LEFT JOIN WH_発注状況一覧2014 AS TBL_発注状況一覧_通常 WITH(NOLOCK) "
-    xSql = xSql & " ON WH_発注状況一覧2014.SESSIONID=TBL_発注状況一覧_通常.SESSIONID "
-    xSql = xSql & " AND WH_発注状況一覧2014.作成日時=TBL_発注状況一覧_通常.作成日時 "
+    xSql = xSql & " ON WH_発注状況一覧2014.作成日時=TBL_発注状況一覧_通常.作成日時 "
+    xSql = xSql & " AND WH_発注状況一覧2014.AspitID=TBL_発注状況一覧_通常.AspitID "
     xSql = xSql & " AND WH_発注状況一覧2014.仕入先CD=TBL_発注状況一覧_通常.仕入先CD "
     xSql = xSql & " AND WH_発注状況一覧2014.配送部門CD=TBL_発注状況一覧_通常.配送部門CD "
     xSql = xSql & " AND WH_発注状況一覧2014.配送ﾊﾟﾀｰﾝCD=TBL_発注状況一覧_通常.配送ﾊﾟﾀｰﾝCD "
     xSql = xSql & " AND TBL_発注状況一覧_通常.追加配送区分 = 0"
     
-    xSql = xSql & " WHERE WH_発注状況一覧2014.SESSIONID=?"
-    xSql = xSql & "   AND WH_発注状況一覧2014.作成日時=?"
-    xSql = xSql & "   AND WH_発注状況一覧2014.サーバー名 = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)                   'SESSIONID
+    xSql = xSql & " WHERE WH_発注状況一覧2014.作成日時=?"
+    xSql = xSql & "   AND WH_発注状況一覧2014.AspitID=?"
     Call xParameterList.AddVarchar(apstrReqWorkCreateDateTime_THF100, 19)   '作成日時
-    Call xParameterList.AddVarchar(apstrServerName, 20)                     'サーバー名
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)                  'AspitID
     
     xSql = xSql & " ORDER BY "
     xSql = xSql & " WH_発注状況一覧2014.優先順位"

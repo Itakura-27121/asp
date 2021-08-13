@@ -217,6 +217,7 @@ Function afDeleteWork_MeisaiSearch()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 16.4.6   No.16_013 本部発注入力 新受発注対応 新規作成 by 吉村
+'*              : Rev 21.8.10   No.253 SESSIONID削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -228,11 +229,11 @@ Function afDeleteWork_MeisaiSearch()
     'SQL文
     xSql = ""
     xSql = xSql & "DELETE FROM [WH_発注入力更新2014] "
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
     xSql = xSql & " AND [企業CD] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0) '企業CD, numeric(8,0)
     
     'DELETE実行
@@ -381,6 +382,7 @@ Function afInsertTenpoWork()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 16.4.6   No.16_013 本部発注入力 新受発注対応 新規作成 by 吉村
+'*              : Rev 21.8.6   No.253 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -393,21 +395,18 @@ Function afInsertTenpoWork()
     'SQL文
     xSql = ""
     xSql = xSql & "INSERT INTO [WH_本部発注入力_対象店舗2014]"
-    xSql = xSql & "([SESSIONID]"
-    xSql = xSql & ",[作成日時]"
-    xSql = xSql & ",[サーバー名]"
+    xSql = xSql & "([作成日時]"
+    xSql = xSql & ",[AspitID]"
     xSql = xSql & ",[企業CD]"
     xSql = xSql & ",[店舗CD]"
     xSql = xSql & ",[営業所CD]"
     xSql = xSql & ",[地区CD]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
-    xSql = xSql & " ? AS [SESSIONID]"
-    xSql = xSql & ",? AS [作成日時]"
-    xSql = xSql & ",? AS [サーバー名]"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       '<SESSIONID, varchar(20),>
+    xSql = xSql & " ? AS [作成日時]"
+    xSql = xSql & ",? AS [AspitID]"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<作成日時, varchar(19),>
-    Call xParameterList.AddVarchar(apstrServerName, 20)         '<サーバー名, varchar(20),>
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '<AspitID, nvarchar(60),>
     xSql = xSql & ",[M_店舗].[企業CD]"
     xSql = xSql & ",[M_店舗].[店舗CD]"
     If aplngShiiresaki > 0 Then
@@ -688,6 +687,7 @@ Function afDeleteInterWork()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 16.4.6   No.16_013 本部発注入力 新受発注対応 新規作成 by 吉村
+'*              : Rev 21.8.6   No.253 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -699,12 +699,11 @@ Function afDeleteInterWork()
     'SQL文
     xSql = ""
     xSql = xSql & "DELETE FROM [WH_本部発注入力_中間2014] "
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
-    xSql = xSql & " AND [サーバー名] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
+
     
     'DELETE実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afDeleteInterWork(kensakuLoad_meisai.asp)")
@@ -783,6 +782,7 @@ Function afInsertInterWork_INSERT(ByVal vlngHaisouPatternCd, ByVal vlngNouhinDat
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 16.4.6   No.16_013 本部発注入力 新受発注対応 新規作成 by 吉村
+'*              : Rev 21.8.6   No.253 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -794,9 +794,8 @@ Function afInsertInterWork_INSERT(ByVal vlngHaisouPatternCd, ByVal vlngNouhinDat
     'SQL文([1] 店舗CD≠０を中間ワークに登録)
     xSql = ""
     xSql = xSql & "INSERT INTO [WH_本部発注入力_中間2014]"
-    xSql = xSql & "([SESSIONID]"
-    xSql = xSql & ",[作成日時]"
-    xSql = xSql & ",[サーバー名]"
+    xSql = xSql & "([作成日時]"
+    xSql = xSql & ",[AspitID]"
     xSql = xSql & ",[企業CD]"
     xSql = xSql & ",[仕入先配送部門CD]"
     xSql = xSql & ",[営業所地区CD]"
@@ -807,9 +806,8 @@ Function afInsertInterWork_INSERT(ByVal vlngHaisouPatternCd, ByVal vlngNouhinDat
     xSql = xSql & ",[祝祭日休業フラグ]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
-    xSql = xSql & " TMP.[SESSIONID]"
-    xSql = xSql & ",TMP.[作成日時]"
-    xSql = xSql & ",TMP.[サーバー名]"
+    xSql = xSql & " TMP.[作成日時]"
+    xSql = xSql & ",TMP.[AspitID]"
     xSql = xSql & ",TMP.[企業CD]"
     xSql = xSql & ",TMP.[仕入先配送部門CD]"
     xSql = xSql & ",TMP.[営業所地区CD]"
@@ -837,9 +835,8 @@ Function afInsertInterWork_INSERT(ByVal vlngHaisouPatternCd, ByVal vlngNouhinDat
     If aplngShiiresaki > 0 Then
         '（※検索条件:仕入先で仕入先選択時）
         xSql = xSql & "(SELECT"
-        xSql = xSql & " 対象店舗.[SESSIONID]"
-        xSql = xSql & ",対象店舗.[作成日時]"
-        xSql = xSql & ",対象店舗.[サーバー名]"
+        xSql = xSql & " 対象店舗.[作成日時]"
+        xSql = xSql & ",対象店舗.[AspitID]"
         xSql = xSql & ",対象店舗.[企業CD]"
         xSql = xSql & ",対象店舗.[店舗CD]"
         xSql = xSql & ",対象店舗.[営業所CD] AS [営業所地区CD]"
@@ -867,21 +864,18 @@ Function afInsertInterWork_INSERT(ByVal vlngHaisouPatternCd, ByVal vlngNouhinDat
         xSql = xSql & " AND 配送基本.[配送ﾊﾟﾀｰﾝCD] = ?"
         Call xParameterList.AddNumeric(aplngShiiresaki, 8, 0)       '<仕入先CD, numeric(8,0),>
         Call xParameterList.AddNumeric(vlngHaisouPatternCd, 4, 0)   '<配送ﾊﾟﾀｰﾝCD, numeric(4,0),>
-        xSql = xSql & " WHERE 対象店舗.[SESSIONID] = ?"
-        xSql = xSql & " AND 対象店舗.[作成日時] = ?"
-        xSql = xSql & " AND 対象店舗.[サーバー名] = ?"
-        Call xParameterList.AddVarchar(Session.SessionID, 20)       '<SESSIONID, varchar(20),>
+        xSql = xSql & " WHERE 対象店舗.[作成日時] = ?"
+        xSql = xSql & " AND 対象店舗.[AspitID] = ?"
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<作成日時, varchar(19),>
-        Call xParameterList.AddVarchar(apstrServerName, 20)         '<サーバー名, varchar(20),>
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '<AspitID, nvarchar(60),>
         xSql = xSql & ") AS TMP"
     End If
     
     If aplngHaisou > 0 Then
         '（※検索条件:仕入先で配送部門選択時）
         xSql = xSql & "(SELECT"
-        xSql = xSql & " 対象店舗.[SESSIONID]"
-        xSql = xSql & ",対象店舗.[作成日時]"
-        xSql = xSql & ",対象店舗.[サーバー名]"
+        xSql = xSql & " 対象店舗.[作成日時]"
+        xSql = xSql & ",対象店舗.[AspitID]"
         xSql = xSql & ",対象店舗.[企業CD]"
         xSql = xSql & ",対象店舗.[店舗CD]"
         xSql = xSql & ",対象店舗.[地区CD] AS [営業所地区CD]"
@@ -909,12 +903,10 @@ Function afInsertInterWork_INSERT(ByVal vlngHaisouPatternCd, ByVal vlngNouhinDat
         xSql = xSql & " AND 配送基本.[配送ﾊﾟﾀｰﾝCD] = ?"
         Call xParameterList.AddNumeric(aplngHaisou, 4, 0)           '<配送部門CD, numeric(4,0),>
         Call xParameterList.AddNumeric(vlngHaisouPatternCd, 4, 0)   '<配送ﾊﾟﾀｰﾝCD, numeric(4,0),>
-        xSql = xSql & " WHERE 対象店舗.[SESSIONID] = ?"
-        xSql = xSql & " AND 対象店舗.[作成日時] = ?"
-        xSql = xSql & " AND 対象店舗.[サーバー名] = ?"
-        Call xParameterList.AddVarchar(Session.SessionID, 20)       '<SESSIONID, varchar(20),>
+        xSql = xSql & " WHERE 対象店舗.[作成日時] = ?"
+        xSql = xSql & " AND 対象店舗.[AspitID] = ?"
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<作成日時, varchar(19),>
-        Call xParameterList.AddVarchar(apstrServerName, 20)         '<サーバー名, varchar(20),>
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '<AspitID, nvarchar(60),>
         xSql = xSql & ") AS TMP"
     End If
     
@@ -939,9 +931,8 @@ Function afInsertInterWork_INSERT(ByVal vlngHaisouPatternCd, ByVal vlngNouhinDat
     'SQL文([2] 店舗CD＝０を中間ワークに登録)
     xSql = ""
     xSql = xSql & "INSERT INTO [WH_本部発注入力_中間2014]"
-    xSql = xSql & "([SESSIONID]"
-    xSql = xSql & ",[作成日時]"
-    xSql = xSql & ",[サーバー名]"
+    xSql = xSql & "([作成日時]"
+    xSql = xSql & ",[AspitID]"
     xSql = xSql & ",[企業CD]"
     xSql = xSql & ",[仕入先配送部門CD]"
     xSql = xSql & ",[営業所地区CD]"
@@ -952,9 +943,8 @@ Function afInsertInterWork_INSERT(ByVal vlngHaisouPatternCd, ByVal vlngNouhinDat
     xSql = xSql & ",[祝祭日休業フラグ]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
-    xSql = xSql & " TMP.[SESSIONID]"
-    xSql = xSql & ",TMP.[作成日時]"
-    xSql = xSql & ",TMP.[サーバー名]"
+    xSql = xSql & " TMP.[作成日時]"
+    xSql = xSql & ",TMP.[AspitID]"
     xSql = xSql & ",TMP.[企業CD]"
     xSql = xSql & ",TMP.[仕入先配送部門CD]"
     xSql = xSql & ",TMP.[営業所地区CD]"
@@ -968,9 +958,8 @@ Function afInsertInterWork_INSERT(ByVal vlngHaisouPatternCd, ByVal vlngNouhinDat
     
     If aplngShiiresaki > 0 Then
         xSql = xSql & "(SELECT"
-        xSql = xSql & " 対象営業所地区.[SESSIONID]"
-        xSql = xSql & ",対象営業所地区.[作成日時]"
-        xSql = xSql & ",対象営業所地区.[サーバー名]"
+        xSql = xSql & " 対象営業所地区.[作成日時]"
+        xSql = xSql & ",対象営業所地区.[AspitID]"
         xSql = xSql & ",対象営業所地区.[企業CD]"
         xSql = xSql & ",対象営業所地区.[営業所CD] AS [営業所地区CD]"
         xSql = xSql & ",配送基本.[仕入先CD] AS [仕入先配送部門CD]"
@@ -997,25 +986,21 @@ Function afInsertInterWork_INSERT(ByVal vlngHaisouPatternCd, ByVal vlngNouhinDat
         xSql = xSql & ") AS 営業所地区別順位"
         xSql = xSql & " FROM "
         xSql = xSql & "(SELECT DISTINCT"
-        xSql = xSql & " [SESSIONID]"
-        xSql = xSql & ",[作成日時]"
-        xSql = xSql & ",[サーバー名]"
+        xSql = xSql & " [作成日時]"
+        xSql = xSql & ",[AspitID]"
         xSql = xSql & ",[企業CD]"
         xSql = xSql & ",[営業所CD]"
         xSql = xSql & " FROM [WH_本部発注入力_対象店舗2014] WITH(NOLOCK)"
-        xSql = xSql & " WHERE [SESSIONID] = ?"
-        xSql = xSql & " AND [作成日時] = ?"
-        xSql = xSql & " AND [サーバー名] = ?"
+        xSql = xSql & " WHERE [作成日時] = ?"
+        xSql = xSql & " AND [AspitID] = ?"
         xSql = xSql & " AND NOT EXISTS "
         xSql = xSql & "(SELECT * FROM [WH_本部発注入力_中間2014] AS 中間ワーク WITH(NOLOCK)"
-        xSql = xSql & " WHERE 中間ワーク.[SESSIONID] = [WH_本部発注入力_対象店舗2014].[SESSIONID]"
-        xSql = xSql & " AND 中間ワーク.[作成日時] = [WH_本部発注入力_対象店舗2014].[作成日時]"
-        xSql = xSql & " AND 中間ワーク.[サーバー名] = [WH_本部発注入力_対象店舗2014].[サーバー名]"
+        xSql = xSql & " WHERE 中間ワーク.[作成日時] = [WH_本部発注入力_対象店舗2014].[作成日時]"
+        xSql = xSql & " AND 中間ワーク.[AspitID] = [WH_本部発注入力_対象店舗2014].[AspitID]"
         xSql = xSql & " AND 中間ワーク.[店舗CD] = [WH_本部発注入力_対象店舗2014].[店舗CD]"
         xSql = xSql & ")"
-        Call xParameterList.AddVarchar(Session.SessionID, 20)       '<SESSIONID, varchar(20),>
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<作成日時, varchar(19),>
-        Call xParameterList.AddVarchar(apstrServerName, 20)         '<サーバー名, varchar(20),>
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '<AspitID, nvarchar(60),>
         xSql = xSql & ") AS 対象営業所地区"
         xSql = xSql & " INNER JOIN [M_配送基本2014] AS 配送基本 WITH(NOLOCK)"
         xSql = xSql & " ON 配送基本.[企業CD] = 対象営業所地区.[企業CD]"
@@ -1029,9 +1014,8 @@ Function afInsertInterWork_INSERT(ByVal vlngHaisouPatternCd, ByVal vlngNouhinDat
     End If
     If aplngHaisou > 0 Then
         xSql = xSql & "(SELECT"
-        xSql = xSql & " 対象営業所地区.[SESSIONID]"
-        xSql = xSql & ",対象営業所地区.[作成日時]"
-        xSql = xSql & ",対象営業所地区.[サーバー名]"
+        xSql = xSql & " 対象営業所地区.[作成日時]"
+        xSql = xSql & ",対象営業所地区.[AspitID]"
         xSql = xSql & ",対象営業所地区.[企業CD]"
         xSql = xSql & ",対象営業所地区.[地区CD] AS [営業所地区CD]"
         xSql = xSql & ",配送基本.[配送部門CD] AS [仕入先配送部門CD]"
@@ -1058,25 +1042,21 @@ Function afInsertInterWork_INSERT(ByVal vlngHaisouPatternCd, ByVal vlngNouhinDat
         xSql = xSql & ") AS 営業所地区別順位"
         xSql = xSql & " FROM "
         xSql = xSql & "(SELECT DISTINCT"
-        xSql = xSql & " [SESSIONID]"
-        xSql = xSql & ",[作成日時]"
-        xSql = xSql & ",[サーバー名]"
+        xSql = xSql & " [作成日時]"
+        xSql = xSql & ",[AspitID]"
         xSql = xSql & ",[企業CD]"
         xSql = xSql & ",[地区CD]"
         xSql = xSql & " FROM [WH_本部発注入力_対象店舗2014] WITH(NOLOCK)"
-        xSql = xSql & " WHERE [SESSIONID] = ?"
-        xSql = xSql & " AND [作成日時] = ?"
-        xSql = xSql & " AND [サーバー名] = ?"
+        xSql = xSql & " WHERE [作成日時] = ?"
+        xSql = xSql & " AND [AspitID] = ?"
         xSql = xSql & " AND NOT EXISTS "
         xSql = xSql & "(SELECT * FROM [WH_本部発注入力_中間2014] AS 中間ワーク WITH(NOLOCK)"
-        xSql = xSql & " WHERE 中間ワーク.[SESSIONID] = [WH_本部発注入力_対象店舗2014].[SESSIONID]"
-        xSql = xSql & " AND 中間ワーク.[作成日時] = [WH_本部発注入力_対象店舗2014].[作成日時]"
-        xSql = xSql & " AND 中間ワーク.[サーバー名] = [WH_本部発注入力_対象店舗2014].[サーバー名]"
+        xSql = xSql & " WHERE 中間ワーク.[作成日時] = [WH_本部発注入力_対象店舗2014].[作成日時]"
+        xSql = xSql & " AND 中間ワーク.[AspitID] = [WH_本部発注入力_対象店舗2014].[AspitID]"
         xSql = xSql & " AND 中間ワーク.[店舗CD] = [WH_本部発注入力_対象店舗2014].[店舗CD]"
         xSql = xSql & ")"
-        Call xParameterList.AddVarchar(Session.SessionID, 20)       '<SESSIONID, varchar(20),>
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<作成日時, varchar(19),>
-        Call xParameterList.AddVarchar(apstrServerName, 20)         '<サーバー名, varchar(20),>
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '<AspitID, nvarchar(60),>
         xSql = xSql & ") AS 対象営業所地区"
         xSql = xSql & " INNER JOIN [M_配送部門用配送基本2014] AS 配送基本 WITH(NOLOCK)"
         xSql = xSql & " ON 配送基本.[企業CD] = 対象営業所地区.[企業CD]"
@@ -1119,6 +1099,7 @@ Function afInsertInterWork_UPDATE_SpecialSetting(ByVal vlngHaisouPatternCd)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 16.4.6   No.16_013 本部発注入力 新受発注対応 新規作成 by 吉村
+'*              : Rev 21.8.6   No.253 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -1130,9 +1111,8 @@ Function afInsertInterWork_UPDATE_SpecialSetting(ByVal vlngHaisouPatternCd)
     'SQL文([1] 中間ワークに無い店舗CD≠０の臨時設定を中間ワークに登録)
     xSql = ""
     xSql = xSql & "INSERT INTO [WH_本部発注入力_中間2014]"
-    xSql = xSql & "([SESSIONID]"
-    xSql = xSql & ",[作成日時]"
-    xSql = xSql & ",[サーバー名]"
+    xSql = xSql & "([作成日時]"
+    xSql = xSql & ",[AspitID]"
     xSql = xSql & ",[企業CD]"
     xSql = xSql & ",[仕入先配送部門CD]"
     xSql = xSql & ",[営業所地区CD]"
@@ -1146,9 +1126,8 @@ Function afInsertInterWork_UPDATE_SpecialSetting(ByVal vlngHaisouPatternCd)
     xSql = xSql & ",[発注日]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
-    xSql = xSql & " TMP.[SESSIONID]"
-    xSql = xSql & ",TMP.[作成日時]"
-    xSql = xSql & ",TMP.[サーバー名]"
+    xSql = xSql & " TMP.[作成日時]"
+    xSql = xSql & ",TMP.[AspitID]"
     xSql = xSql & ",TMP.[企業CD]"
     xSql = xSql & ",TMP.[仕入先配送部門CD]"
     xSql = xSql & ",TMP.[営業所地区CD]"
@@ -1166,9 +1145,8 @@ Function afInsertInterWork_UPDATE_SpecialSetting(ByVal vlngHaisouPatternCd)
     If aplngShiiresaki > 0 Then
         '（※検索条件:仕入先で仕入先選択時）
         xSql = xSql & "(SELECT"
-        xSql = xSql & " 対象店舗.[SESSIONID]"
-        xSql = xSql & ",対象店舗.[作成日時]"
-        xSql = xSql & ",対象店舗.[サーバー名]"
+        xSql = xSql & " 対象店舗.[作成日時]"
+        xSql = xSql & ",対象店舗.[AspitID]"
         xSql = xSql & ",対象店舗.[企業CD]"
         xSql = xSql & ",対象店舗.[店舗CD]"
         xSql = xSql & ",対象店舗.[営業所CD] AS [営業所地区CD]"
@@ -1186,26 +1164,22 @@ Function afInsertInterWork_UPDATE_SpecialSetting(ByVal vlngHaisouPatternCd)
         xSql = xSql & ") AS 店舗別順位"
         xSql = xSql & " FROM "
         xSql = xSql & "(SELECT DISTINCT"
-        xSql = xSql & " [SESSIONID]"
-        xSql = xSql & ",[作成日時]"
-        xSql = xSql & ",[サーバー名]"
+        xSql = xSql & " [作成日時]"
+        xSql = xSql & ",[AspitID]"
         xSql = xSql & ",[企業CD]"
         xSql = xSql & ",[店舗CD]"
         xSql = xSql & ",[営業所CD]"
         xSql = xSql & " FROM [WH_本部発注入力_対象店舗2014] WITH(NOLOCK)"
-        xSql = xSql & " WHERE [SESSIONID] = ?"
-        xSql = xSql & " AND [作成日時] = ?"
-        xSql = xSql & " AND [サーバー名] = ?"
+        xSql = xSql & " WHERE [作成日時] = ?"
+        xSql = xSql & " AND [AspitID] = ?"
         xSql = xSql & " AND NOT EXISTS "
         xSql = xSql & "(SELECT * FROM [WH_本部発注入力_中間2014] AS 中間ワーク WITH(NOLOCK)"
-        xSql = xSql & " WHERE 中間ワーク.[SESSIONID] = [WH_本部発注入力_対象店舗2014].[SESSIONID]"
-        xSql = xSql & " AND 中間ワーク.[作成日時] = [WH_本部発注入力_対象店舗2014].[作成日時]"
-        xSql = xSql & " AND 中間ワーク.[サーバー名] = [WH_本部発注入力_対象店舗2014].[サーバー名]"
+        xSql = xSql & " WHERE 中間ワーク.[作成日時] = [WH_本部発注入力_対象店舗2014].[作成日時]"
+        xSql = xSql & " AND 中間ワーク.[AspitID] = [WH_本部発注入力_対象店舗2014].[AspitID]"
         xSql = xSql & " AND 中間ワーク.[店舗CD] = [WH_本部発注入力_対象店舗2014].[店舗CD]"
         xSql = xSql & ")"
-        Call xParameterList.AddVarchar(Session.SessionID, 20)       '<SESSIONID, varchar(20),>
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<作成日時, varchar(19),>
-        Call xParameterList.AddVarchar(apstrServerName, 20)         '<サーバー名, varchar(20),>
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '<AspitID, nvarchar(60),>
         xSql = xSql & ") AS 対象店舗"
         xSql = xSql & " INNER JOIN [M_仕入先ｶﾚﾝﾀﾞ] AS 臨時設定 WITH(NOLOCK)"
         xSql = xSql & " ON 臨時設定.[仕入先CD] = ?"
@@ -1223,9 +1197,8 @@ Function afInsertInterWork_UPDATE_SpecialSetting(ByVal vlngHaisouPatternCd)
     If aplngHaisou > 0 Then
         '（※検索条件:仕入先で配送部門選択時）
         xSql = xSql & "(SELECT"
-        xSql = xSql & " 対象店舗.[SESSIONID]"
-        xSql = xSql & ",対象店舗.[作成日時]"
-        xSql = xSql & ",対象店舗.[サーバー名]"
+        xSql = xSql & " 対象店舗.[作成日時]"
+        xSql = xSql & ",対象店舗.[AspitID]"
         xSql = xSql & ",対象店舗.[企業CD]"
         xSql = xSql & ",対象店舗.[店舗CD]"
         xSql = xSql & ",対象店舗.[地区CD] AS [営業所地区CD]"
@@ -1242,26 +1215,22 @@ Function afInsertInterWork_UPDATE_SpecialSetting(ByVal vlngHaisouPatternCd)
         xSql = xSql & ") AS 店舗別順位"
         xSql = xSql & " FROM "
         xSql = xSql & "(SELECT DISTINCT"
-        xSql = xSql & " [SESSIONID]"
-        xSql = xSql & ",[作成日時]"
-        xSql = xSql & ",[サーバー名]"
+        xSql = xSql & " [作成日時]"
+        xSql = xSql & ",[AspitID]"
         xSql = xSql & ",[企業CD]"
         xSql = xSql & ",[店舗CD]"
         xSql = xSql & ",[地区CD]"
         xSql = xSql & " FROM [WH_本部発注入力_対象店舗2014] WITH(NOLOCK)"
-        xSql = xSql & " WHERE [SESSIONID] = ?"
-        xSql = xSql & " AND [作成日時] = ?"
-        xSql = xSql & " AND [サーバー名] = ?"
+        xSql = xSql & " WHERE [作成日時] = ?"
+        xSql = xSql & " AND [AspitID] = ?"
         xSql = xSql & " AND NOT EXISTS "
         xSql = xSql & "(SELECT * FROM [WH_本部発注入力_中間2014] AS 中間ワーク WITH(NOLOCK)"
-        xSql = xSql & " WHERE 中間ワーク.[SESSIONID] = [WH_本部発注入力_対象店舗2014].[SESSIONID]"
-        xSql = xSql & " AND 中間ワーク.[作成日時] = [WH_本部発注入力_対象店舗2014].[作成日時]"
-        xSql = xSql & " AND 中間ワーク.[サーバー名] = [WH_本部発注入力_対象店舗2014].[サーバー名]"
+        xSql = xSql & " WHERE 中間ワーク.[作成日時] = [WH_本部発注入力_対象店舗2014].[作成日時]"
+        xSql = xSql & " AND 中間ワーク.[AspitID] = [WH_本部発注入力_対象店舗2014].[AspitID]"
         xSql = xSql & " AND 中間ワーク.[店舗CD] = [WH_本部発注入力_対象店舗2014].[店舗CD]"
         xSql = xSql & ")"
-        Call xParameterList.AddVarchar(Session.SessionID, 20)       '<SESSIONID, varchar(20),>
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<作成日時, varchar(19),>
-        Call xParameterList.AddVarchar(apstrServerName, 20)         '<サーバー名, varchar(20),>
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '<AspitID, nvarchar(60),>
         xSql = xSql & ") AS 対象店舗"
         xSql = xSql & " INNER JOIN [M_配送ｶﾚﾝﾀﾞ] AS 臨時設定 WITH(NOLOCK)"
         xSql = xSql & " ON 臨時設定.[企業CD] = 対象店舗.[企業CD]"
@@ -1298,9 +1267,8 @@ Function afInsertInterWork_UPDATE_SpecialSetting(ByVal vlngHaisouPatternCd)
     'SQL文([2] 中間ワークに無い店舗CD＝０の臨時設定を中間ワークに登録)
     xSql = ""
     xSql = xSql & "INSERT INTO [WH_本部発注入力_中間2014]"
-    xSql = xSql & "([SESSIONID]"
-    xSql = xSql & ",[作成日時]"
-    xSql = xSql & ",[サーバー名]"
+    xSql = xSql & "([作成日時]"
+    xSql = xSql & ",[AspitID]"
     xSql = xSql & ",[企業CD]"
     xSql = xSql & ",[仕入先配送部門CD]"
     xSql = xSql & ",[営業所地区CD]"
@@ -1314,9 +1282,8 @@ Function afInsertInterWork_UPDATE_SpecialSetting(ByVal vlngHaisouPatternCd)
     xSql = xSql & ",[発注日]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
-    xSql = xSql & " TMP.[SESSIONID]"
-    xSql = xSql & ",TMP.[作成日時]"
-    xSql = xSql & ",TMP.[サーバー名]"
+    xSql = xSql & " TMP.[作成日時]"
+    xSql = xSql & ",TMP.[AspitID]"
     xSql = xSql & ",TMP.[企業CD]"
     xSql = xSql & ",TMP.[仕入先配送部門CD]"
     xSql = xSql & ",TMP.[営業所地区CD]"
@@ -1334,9 +1301,8 @@ Function afInsertInterWork_UPDATE_SpecialSetting(ByVal vlngHaisouPatternCd)
     If aplngShiiresaki > 0 Then
         '（※検索条件:仕入先で仕入先選択時）
         xSql = xSql & "(SELECT"
-        xSql = xSql & " 対象営業所地区.[SESSIONID]"
-        xSql = xSql & ",対象営業所地区.[作成日時]"
-        xSql = xSql & ",対象営業所地区.[サーバー名]"
+        xSql = xSql & " 対象営業所地区.[作成日時]"
+        xSql = xSql & ",対象営業所地区.[AspitID]"
         xSql = xSql & ",対象営業所地区.[企業CD]"
         xSql = xSql & ",対象営業所地区.[営業所CD] AS [営業所地区CD]"
         xSql = xSql & ",臨時設定.[仕入先CD] AS [仕入先配送部門CD]"
@@ -1353,27 +1319,23 @@ Function afInsertInterWork_UPDATE_SpecialSetting(ByVal vlngHaisouPatternCd)
         xSql = xSql & ") AS 営業所地区別順位"
         xSql = xSql & " FROM "
         xSql = xSql & "(SELECT DISTINCT"
-        xSql = xSql & " [SESSIONID]"
-        xSql = xSql & ",[作成日時]"
-        xSql = xSql & ",[サーバー名]"
+        xSql = xSql & " [作成日時]"
+        xSql = xSql & ",[AspitID]"
         xSql = xSql & ",[企業CD]"
         xSql = xSql & ",[営業所CD]"
         xSql = xSql & " FROM [WH_本部発注入力_対象店舗2014] WITH(NOLOCK)"
-        xSql = xSql & " WHERE [SESSIONID] = ?"
-        xSql = xSql & " AND [作成日時] = ?"
-        xSql = xSql & " AND [サーバー名] = ?"
+        xSql = xSql & " WHERE [作成日時] = ?"
+        xSql = xSql & " AND [AspitID] = ?"
         xSql = xSql & " AND [店舗CD] = 0"
         xSql = xSql & " AND NOT EXISTS "
         xSql = xSql & "(SELECT * FROM [WH_本部発注入力_中間2014] AS 中間ワーク WITH(NOLOCK)"
-        xSql = xSql & " WHERE 中間ワーク.[SESSIONID] = [WH_本部発注入力_対象店舗2014].[SESSIONID]"
-        xSql = xSql & " AND 中間ワーク.[作成日時] = [WH_本部発注入力_対象店舗2014].[作成日時]"
-        xSql = xSql & " AND 中間ワーク.[サーバー名] = [WH_本部発注入力_対象店舗2014].[サーバー名]"
+        xSql = xSql & " WHERE 中間ワーク.[作成日時] = [WH_本部発注入力_対象店舗2014].[作成日時]"
+        xSql = xSql & " AND 中間ワーク.[AspitID] = [WH_本部発注入力_対象店舗2014].[AspitID]"
         xSql = xSql & " AND 中間ワーク.[店舗CD] = 0"
         xSql = xSql & " AND 中間ワーク.[営業所地区CD] = [WH_本部発注入力_対象店舗2014].[営業所CD]"
         xSql = xSql & ")"
-        Call xParameterList.AddVarchar(Session.SessionID, 20)       '<SESSIONID, varchar(20),>
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<作成日時, varchar(19),>
-        Call xParameterList.AddVarchar(apstrServerName, 20)         '<サーバー名, varchar(20),>
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '<AspitID, nvarchar(60),>
         xSql = xSql & ") AS 対象営業所地区"
         xSql = xSql & " INNER JOIN [M_仕入先ｶﾚﾝﾀﾞ] AS 臨時設定 WITH(NOLOCK)"
         xSql = xSql & " ON 臨時設定.[仕入先CD] = ?"
@@ -1391,9 +1353,8 @@ Function afInsertInterWork_UPDATE_SpecialSetting(ByVal vlngHaisouPatternCd)
     If aplngHaisou > 0 Then
         '（※検索条件:仕入先で配送部門選択時）
         xSql = xSql & "(SELECT"
-        xSql = xSql & " 対象営業所地区.[SESSIONID]"
-        xSql = xSql & ",対象営業所地区.[作成日時]"
-        xSql = xSql & ",対象営業所地区.[サーバー名]"
+        xSql = xSql & " 対象営業所地区.[作成日時]"
+        xSql = xSql & ",対象営業所地区.[AspitID]"
         xSql = xSql & ",対象営業所地区.[企業CD]"
         xSql = xSql & ",対象営業所地区.[地区CD] AS [営業所地区CD]"
         xSql = xSql & ",臨時設定.[配送部門CD] AS [仕入先配送部門CD]"
@@ -1409,27 +1370,23 @@ Function afInsertInterWork_UPDATE_SpecialSetting(ByVal vlngHaisouPatternCd)
         xSql = xSql & ") AS 営業所地区別順位"
         xSql = xSql & " FROM "
         xSql = xSql & "(SELECT DISTINCT"
-        xSql = xSql & " [SESSIONID]"
-        xSql = xSql & ",[作成日時]"
-        xSql = xSql & ",[サーバー名]"
+        xSql = xSql & " [作成日時]"
+        xSql = xSql & ",[AspitID]"
         xSql = xSql & ",[企業CD]"
         xSql = xSql & ",[地区CD]"
         xSql = xSql & " FROM [WH_本部発注入力_対象店舗2014] WITH(NOLOCK)"
-        xSql = xSql & " WHERE [SESSIONID] = ?"
-        xSql = xSql & " AND [作成日時] = ?"
-        xSql = xSql & " AND [サーバー名] = ?"
+        xSql = xSql & " WHERE [作成日時] = ?"
+        xSql = xSql & " AND [AspitID] = ?"
         xSql = xSql & " AND [店舗CD] = 0"
         xSql = xSql & " AND NOT EXISTS "
         xSql = xSql & "(SELECT * FROM [WH_本部発注入力_中間2014] AS 中間ワーク WITH(NOLOCK)"
-        xSql = xSql & " WHERE 中間ワーク.[SESSIONID] = [WH_本部発注入力_対象店舗2014].[SESSIONID]"
-        xSql = xSql & " AND 中間ワーク.[作成日時] = [WH_本部発注入力_対象店舗2014].[作成日時]"
-        xSql = xSql & " AND 中間ワーク.[サーバー名] = [WH_本部発注入力_対象店舗2014].[サーバー名]"
+        xSql = xSql & " WHERE 中間ワーク.[作成日時] = [WH_本部発注入力_対象店舗2014].[作成日時]"
+        xSql = xSql & " AND 中間ワーク.[AspitID] = [WH_本部発注入力_対象店舗2014].[AspitID]"
         xSql = xSql & " AND 中間ワーク.[店舗CD] = 0"
         xSql = xSql & " AND 中間ワーク.[営業所地区CD] = [WH_本部発注入力_対象店舗2014].[地区CD]"
         xSql = xSql & ")"
-        Call xParameterList.AddVarchar(Session.SessionID, 20)       '<SESSIONID, varchar(20),>
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<作成日時, varchar(19),>
-        Call xParameterList.AddVarchar(apstrServerName, 20)         '<サーバー名, varchar(20),>
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '<AspitID, nvarchar(60),>
         xSql = xSql & ") AS 対象営業所地区"
         xSql = xSql & " INNER JOIN [M_配送ｶﾚﾝﾀﾞ] AS 臨時設定 WITH(NOLOCK)"
         xSql = xSql & " ON 臨時設定.[企業CD] = 対象営業所地区.[企業CD]"
@@ -1473,9 +1430,8 @@ Function afInsertInterWork_UPDATE_SpecialSetting(ByVal vlngHaisouPatternCd)
     If aplngShiiresaki > 0 Then
         '（※検索条件:仕入先で仕入先選択時）
         xSql = xSql & "(SELECT"
-        xSql = xSql & " 中間ワーク.[SESSIONID]"
-        xSql = xSql & ",中間ワーク.[作成日時]"
-        xSql = xSql & ",中間ワーク.[サーバー名]"
+        xSql = xSql & " 中間ワーク.[作成日時]"
+        xSql = xSql & ",中間ワーク.[AspitID]"
         xSql = xSql & ",中間ワーク.[店舗CD]"
         xSql = xSql & ",中間ワーク.[営業所地区CD]"
         xSql = xSql & ",CASE WHEN 臨時設定.[休日区分] = 0 THEN 1 ELSE 0 END AS 臨時設定休業フラグ"
@@ -1494,17 +1450,15 @@ Function afInsertInterWork_UPDATE_SpecialSetting(ByVal vlngHaisouPatternCd)
         xSql = xSql & " AND 臨時設定.[日付] = 中間ワーク.[納品日]"
         xSql = xSql & " AND 臨時設定.[企業CD] IN (0, 中間ワーク.[企業CD])"
         xSql = xSql & " AND 臨時設定.[配送ﾊﾟﾀｰﾝCD] IN (99999, 中間ワーク.[配送ﾊﾟﾀｰﾝCD])"
-        xSql = xSql & " WHERE 中間ワーク.[SESSIONID] = ?"
-        xSql = xSql & " AND 中間ワーク.[作成日時] = ?"
-        xSql = xSql & " AND 中間ワーク.[サーバー名] = ?"
+        xSql = xSql & " WHERE 中間ワーク.[作成日時] = ?"
+        xSql = xSql & " AND 中間ワーク.[AspitID] = ?"
         xSql = xSql & ") AS TMP"
     End If
     If aplngHaisou > 0 Then
         '（※検索条件:仕入先で配送部門選択時）
         xSql = xSql & "(SELECT"
-        xSql = xSql & " 中間ワーク.[SESSIONID]"
-        xSql = xSql & ",中間ワーク.[作成日時]"
-        xSql = xSql & ",中間ワーク.[サーバー名]"
+        xSql = xSql & " 中間ワーク.[作成日時]"
+        xSql = xSql & ",中間ワーク.[AspitID]"
         xSql = xSql & ",中間ワーク.[店舗CD]"
         xSql = xSql & ",中間ワーク.[営業所地区CD]"
         xSql = xSql & ",CASE WHEN 臨時設定.[発注日] = '' THEN 1 ELSE 0 END AS 臨時設定休業フラグ"
@@ -1522,20 +1476,17 @@ Function afInsertInterWork_UPDATE_SpecialSetting(ByVal vlngHaisouPatternCd)
         xSql = xSql & " AND 臨時設定.[納品日] = 中間ワーク.[納品日]"
         xSql = xSql & " AND 臨時設定.[地区CD] = 0"
         xSql = xSql & " AND 臨時設定.[店舗CD] = 0"
-        xSql = xSql & " WHERE 中間ワーク.[SESSIONID] = ?"
-        xSql = xSql & " AND 中間ワーク.[作成日時] = ?"
-        xSql = xSql & " AND 中間ワーク.[サーバー名] = ?"
+        xSql = xSql & " WHERE 中間ワーク.[作成日時] = ?"
+        xSql = xSql & " AND 中間ワーク.[AspitID] = ?"
         xSql = xSql & ") AS TMP"
     End If
-    xSql = xSql & " WHERE [WH_本部発注入力_中間2014].[SESSIONID] = TMP.[SESSIONID]"
-    xSql = xSql & " AND [WH_本部発注入力_中間2014].[作成日時] = TMP.[作成日時]"
-    xSql = xSql & " AND [WH_本部発注入力_中間2014].[サーバー名] = TMP.[サーバー名]"
+    xSql = xSql & " WHERE [WH_本部発注入力_中間2014].[作成日時] = TMP.[作成日時]"
+    xSql = xSql & " AND [WH_本部発注入力_中間2014].[AspitID] = TMP.[AspitID]"
     xSql = xSql & " AND [WH_本部発注入力_中間2014].[店舗CD] = TMP.[店舗CD]"
     xSql = xSql & " AND [WH_本部発注入力_中間2014].[営業所地区CD] = TMP.[営業所地区CD]"
     xSql = xSql & " AND TMP.順位 = 1"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       '<SESSIONID, varchar(20),>
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<作成日時, varchar(19),>
-    Call xParameterList.AddVarchar(apstrServerName, 20)         '<サーバー名, varchar(20),>
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '<AspitID, nvarchar(60),>
     
     'UPDATE実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertInterWork_UPDATE_SpecialSetting(kensakuLoad_meisai.asp)")
@@ -1564,9 +1515,8 @@ Function afInsertInterWork_UPDATE_SpecialSetting(ByVal vlngHaisouPatternCd)
     If aplngShiiresaki > 0 Then
         '（※検索条件:仕入先で仕入先選択時）
         xSql = xSql & "(SELECT"
-        xSql = xSql & " 中間ワーク.[SESSIONID]"
-        xSql = xSql & ",中間ワーク.[作成日時]"
-        xSql = xSql & ",中間ワーク.[サーバー名]"
+        xSql = xSql & " 中間ワーク.[作成日時]"
+        xSql = xSql & ",中間ワーク.[AspitID]"
         xSql = xSql & ",中間ワーク.[店舗CD]"
         xSql = xSql & ",中間ワーク.[営業所地区CD]"
         xSql = xSql & ",CASE WHEN 臨時設定.[休日区分] = 0 THEN 1 ELSE 0 END AS 臨時設定休業フラグ"
@@ -1589,17 +1539,15 @@ Function afInsertInterWork_UPDATE_SpecialSetting(ByVal vlngHaisouPatternCd)
         xSql = xSql & " AND 臨時設定.[日付] = 中間ワーク.[納品日]"
         xSql = xSql & " AND 臨時設定.[企業CD] IN (0, 中間ワーク.[企業CD])"
         xSql = xSql & " AND 臨時設定.[配送ﾊﾟﾀｰﾝCD] IN (99999, 中間ワーク.[配送ﾊﾟﾀｰﾝCD])"
-        xSql = xSql & " WHERE 中間ワーク.[SESSIONID] = ?"
-        xSql = xSql & " AND 中間ワーク.[作成日時] = ?"
-        xSql = xSql & " AND 中間ワーク.[サーバー名] = ?"
+        xSql = xSql & " WHERE 中間ワーク.[作成日時] = ?"
+        xSql = xSql & " AND 中間ワーク.[AspitID] = ?"
         xSql = xSql & ") AS TMP"
     End If
     If aplngHaisou > 0 Then
         '（※検索条件:仕入先で配送部門選択時）
         xSql = xSql & "(SELECT"
-        xSql = xSql & " 中間ワーク.[SESSIONID]"
-        xSql = xSql & ",中間ワーク.[作成日時]"
-        xSql = xSql & ",中間ワーク.[サーバー名]"
+        xSql = xSql & " 中間ワーク.[作成日時]"
+        xSql = xSql & ",中間ワーク.[AspitID]"
         xSql = xSql & ",中間ワーク.[店舗CD]"
         xSql = xSql & ",中間ワーク.[営業所地区CD]"
         xSql = xSql & ",CASE WHEN 臨時設定.[発注日] = '' THEN 1 ELSE 0 END AS 臨時設定休業フラグ"
@@ -1621,20 +1569,17 @@ Function afInsertInterWork_UPDATE_SpecialSetting(ByVal vlngHaisouPatternCd)
         xSql = xSql & " AND 臨時設定.[地区CD] = 中間ワーク.[営業所地区CD]"
         xSql = xSql & " AND 臨時設定.[地区CD] > 0"
         xSql = xSql & " AND 臨時設定.[店舗CD] = 0"
-        xSql = xSql & " WHERE 中間ワーク.[SESSIONID] = ?"
-        xSql = xSql & " AND 中間ワーク.[作成日時] = ?"
-        xSql = xSql & " AND 中間ワーク.[サーバー名] = ?"
+        xSql = xSql & " WHERE 中間ワーク.[作成日時] = ?"
+        xSql = xSql & " AND 中間ワーク.[AspitID] = ?"
         xSql = xSql & ") AS TMP"
     End If
-    xSql = xSql & " WHERE [WH_本部発注入力_中間2014].[SESSIONID] = TMP.[SESSIONID]"
-    xSql = xSql & " AND [WH_本部発注入力_中間2014].[作成日時] = TMP.[作成日時]"
-    xSql = xSql & " AND [WH_本部発注入力_中間2014].[サーバー名] = TMP.[サーバー名]"
+    xSql = xSql & " WHERE [WH_本部発注入力_中間2014].[作成日時] = TMP.[作成日時]"
+    xSql = xSql & " AND [WH_本部発注入力_中間2014].[AspitID] = TMP.[AspitID]"
     xSql = xSql & " AND [WH_本部発注入力_中間2014].[店舗CD] = TMP.[店舗CD]"
     xSql = xSql & " AND [WH_本部発注入力_中間2014].[営業所地区CD] = TMP.[営業所地区CD]"
     xSql = xSql & " AND TMP.順位 = 1"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       '<SESSIONID, varchar(20),>
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<作成日時, varchar(19),>
-    Call xParameterList.AddVarchar(apstrServerName, 20)         '<サーバー名, varchar(20),>
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '<AspitID, nvarchar(60),>
     
     'UPDATE実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertInterWork_UPDATE_SpecialSetting(kensakuLoad_meisai.asp)")
@@ -1663,9 +1608,8 @@ Function afInsertInterWork_UPDATE_SpecialSetting(ByVal vlngHaisouPatternCd)
     If aplngShiiresaki > 0 Then
         '（※検索条件:仕入先で仕入先選択時）
         xSql = xSql & "(SELECT"
-        xSql = xSql & " 中間ワーク.[SESSIONID]"
-        xSql = xSql & ",中間ワーク.[作成日時]"
-        xSql = xSql & ",中間ワーク.[サーバー名]"
+        xSql = xSql & " 中間ワーク.[作成日時]"
+        xSql = xSql & ",中間ワーク.[AspitID]"
         xSql = xSql & ",中間ワーク.[店舗CD]"
         xSql = xSql & ",中間ワーク.[営業所地区CD]"
         xSql = xSql & ",CASE WHEN 臨時設定.[休日区分] = 0 THEN 1 ELSE 0 END AS 臨時設定休業フラグ"
@@ -1688,17 +1632,15 @@ Function afInsertInterWork_UPDATE_SpecialSetting(ByVal vlngHaisouPatternCd)
         xSql = xSql & " AND 臨時設定.[日付] = 中間ワーク.[納品日]"
         xSql = xSql & " AND 臨時設定.[企業CD] IN (0, 中間ワーク.[企業CD])"
         xSql = xSql & " AND 臨時設定.[配送ﾊﾟﾀｰﾝCD] IN (99999, 中間ワーク.[配送ﾊﾟﾀｰﾝCD])"
-        xSql = xSql & " WHERE 中間ワーク.[SESSIONID] = ?"
-        xSql = xSql & " AND 中間ワーク.[作成日時] = ?"
-        xSql = xSql & " AND 中間ワーク.[サーバー名] = ?"
+        xSql = xSql & " WHERE 中間ワーク.[作成日時] = ?"
+        xSql = xSql & " AND 中間ワーク.[AspitID] = ?"
         xSql = xSql & ") AS TMP"
     End If
     If aplngHaisou > 0 Then
         '（※検索条件:仕入先で配送部門選択時）
         xSql = xSql & "(SELECT"
-        xSql = xSql & " 中間ワーク.[SESSIONID]"
-        xSql = xSql & ",中間ワーク.[作成日時]"
-        xSql = xSql & ",中間ワーク.[サーバー名]"
+        xSql = xSql & " 中間ワーク.[作成日時]"
+        xSql = xSql & ",中間ワーク.[AspitID]"
         xSql = xSql & ",中間ワーク.[店舗CD]"
         xSql = xSql & ",中間ワーク.[営業所地区CD]"
         xSql = xSql & ",CASE WHEN 臨時設定.[発注日] = '' THEN 1 ELSE 0 END AS 臨時設定休業フラグ"
@@ -1720,20 +1662,17 @@ Function afInsertInterWork_UPDATE_SpecialSetting(ByVal vlngHaisouPatternCd)
         xSql = xSql & " AND 臨時設定.[地区CD] = 中間ワーク.[営業所地区CD]"
         xSql = xSql & " AND 臨時設定.[店舗CD] = 中間ワーク.[店舗CD]"
         xSql = xSql & " AND 臨時設定.[店舗CD] > 0"
-        xSql = xSql & " WHERE 中間ワーク.[SESSIONID] = ?"
-        xSql = xSql & " AND 中間ワーク.[作成日時] = ?"
-        xSql = xSql & " AND 中間ワーク.[サーバー名] = ?"
+        xSql = xSql & " WHERE 中間ワーク.[作成日時] = ?"
+        xSql = xSql & " AND 中間ワーク.[AspitID] = ?"
         xSql = xSql & ") AS TMP"
     End If
-    xSql = xSql & " WHERE [WH_本部発注入力_中間2014].[SESSIONID] = TMP.[SESSIONID]"
-    xSql = xSql & " AND [WH_本部発注入力_中間2014].[作成日時] = TMP.[作成日時]"
-    xSql = xSql & " AND [WH_本部発注入力_中間2014].[サーバー名] = TMP.[サーバー名]"
+    xSql = xSql & " WHERE [WH_本部発注入力_中間2014].[作成日時] = TMP.[作成日時]"
+    xSql = xSql & " AND [WH_本部発注入力_中間2014].[AspitID] = TMP.[AspitID]"
     xSql = xSql & " AND [WH_本部発注入力_中間2014].[店舗CD] = TMP.[店舗CD]"
     xSql = xSql & " AND [WH_本部発注入力_中間2014].[営業所地区CD] = TMP.[営業所地区CD]"
     xSql = xSql & " AND TMP.順位 = 1"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       '<SESSIONID, varchar(20),>
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<作成日時, varchar(19),>
-    Call xParameterList.AddVarchar(apstrServerName, 20)         '<サーバー名, varchar(20),>
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '<AspitID, nvarchar(60),>
     
     'UPDATE実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertInterWork_UPDATE_SpecialSetting(kensakuLoad_meisai.asp)")
@@ -1764,6 +1703,7 @@ Function afInsertInterWork_UPDATE_HaisouShutdown(ByVal vlngNouhinDateWeek, ByVal
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 16.4.6   No.16_013 本部発注入力 新受発注対応 新規作成 by 吉村
+'*              : Rev 21.8.6   No.253 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -1776,9 +1716,8 @@ Function afInsertInterWork_UPDATE_HaisouShutdown(ByVal vlngNouhinDateWeek, ByVal
     xSql = ""
     xSql = xSql & "UPDATE [WH_本部発注入力_中間2014] SET"
     xSql = xSql & " [配送休業フラグ] = 1"
-    xSql = xSql & " WHERE [WH_本部発注入力_中間2014].[SESSIONID] = ?"
-    xSql = xSql & " AND [WH_本部発注入力_中間2014].[作成日時] = ?"
-    xSql = xSql & " AND [WH_本部発注入力_中間2014].[サーバー名] = ?"
+    xSql = xSql & " WHERE [WH_本部発注入力_中間2014].[作成日時] = ?"
+    xSql = xSql & " AND [WH_本部発注入力_中間2014].[AspitID] = ?"
     xSql = xSql & " AND [WH_本部発注入力_中間2014].[臨時設定有無] = 0"
     xSql = xSql & " AND EXISTS "
     
@@ -1844,9 +1783,8 @@ Function afInsertInterWork_UPDATE_HaisouShutdown(ByVal vlngNouhinDateWeek, ByVal
         xSql = xSql & ")"
     End If
     
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       '<SESSIONID, varchar(20),>
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<作成日時, varchar(19),>
-    Call xParameterList.AddVarchar(apstrServerName, 20)         '<サーバー名, varchar(20),>
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '<AspitID, nvarchar(60),>
     Call xParameterList.AddNumeric(vlngNouhinDateWeekNumber, 1, 0)  '<第何曜日, numeric(1,0),>
     Call xParameterList.AddNumeric(vlngNouhinDateWeek, 1, 0)        '<曜日, numeric(1,0),>
     
@@ -1878,6 +1816,7 @@ Function afInsertInterWork_UPDATE_HaisouDate()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 16.4.6   No.16_013 本部発注入力 新受発注対応 新規作成 by 吉村
+'*              : Rev 21.8.6   No.253 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -1890,16 +1829,14 @@ Function afInsertInterWork_UPDATE_HaisouDate()
     xSql = ""
     xSql = xSql & "UPDATE [WH_本部発注入力_中間2014] SET"
     xSql = xSql & " [発注日] = CONVERT(VARCHAR, DATEADD(dd, [WH_本部発注入力_中間2014].[リードタイム] * -1, [WH_本部発注入力_中間2014].[納品日]), 111)"
-    xSql = xSql & " WHERE [WH_本部発注入力_中間2014].[SESSIONID] = ?"
-    xSql = xSql & " AND [WH_本部発注入力_中間2014].[作成日時] = ?"
-    xSql = xSql & " AND [WH_本部発注入力_中間2014].[サーバー名] = ?"
+    xSql = xSql & " WHERE [WH_本部発注入力_中間2014].[作成日時] = ?"
+    xSql = xSql & " AND [WH_本部発注入力_中間2014].[AspitID] = ?"
     xSql = xSql & " AND [WH_本部発注入力_中間2014].[臨時設定有無] = 0"
     xSql = xSql & " AND [WH_本部発注入力_中間2014].[祝祭日休業フラグ] = 0"
     xSql = xSql & " AND [WH_本部発注入力_中間2014].[配送休業フラグ] = 0"
     xSql = xSql & " AND [WH_本部発注入力_中間2014].[リードタイム] >= 0"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       '<SESSIONID, varchar(20),>
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<作成日時, varchar(19),>
-    Call xParameterList.AddVarchar(apstrServerName, 20)         '<サーバー名, varchar(20),>
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '<AspitID, nvarchar(60),>
     
     'UPDATE実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertInterWork_UPDATE_HaisouDate(kensakuLoad_meisai.asp)")
@@ -1922,13 +1859,11 @@ Function afInsertInterWork_UPDATE_HaisouDate()
     xSql = ""
     xSql = xSql & "UPDATE [WH_本部発注入力_中間2014] SET"
     xSql = xSql & " [発注曜日] = DATEPART(weekday, [WH_本部発注入力_中間2014].[発注日])"
-    xSql = xSql & " WHERE [WH_本部発注入力_中間2014].[SESSIONID] = ?"
-    xSql = xSql & " AND [WH_本部発注入力_中間2014].[作成日時] = ?"
-    xSql = xSql & " AND [WH_本部発注入力_中間2014].[サーバー名] = ?"
+    xSql = xSql & " WHERE [WH_本部発注入力_中間2014].[作成日時] = ?"
+    xSql = xSql & " AND [WH_本部発注入力_中間2014].[AspitID] = ?"
     xSql = xSql & " AND [WH_本部発注入力_中間2014].[発注日] <> ''"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       '<SESSIONID, varchar(20),>
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<作成日時, varchar(19),>
-    Call xParameterList.AddVarchar(apstrServerName, 20)         '<サーバー名, varchar(20),>
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '<AspitID, nvarchar(60),>
     
     'UPDATE実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertInterWork_UPDATE_HaisouDate(kensakuLoad_meisai.asp)")
@@ -1958,6 +1893,7 @@ Function afInsertInterWork_UPDATE_HaisouShimeTime()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 16.4.6   No.16_013 本部発注入力 新受発注対応 新規作成 by 吉村
+'*              : Rev 21.8.6   No.253 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -1969,9 +1905,8 @@ Function afInsertInterWork_UPDATE_HaisouShimeTime()
     'SQL文([1] 中間ワークに無い店舗CD≠０の発注締時間設定について、中間ワークにレコードを作成)
     xSql = ""
     xSql = xSql & "INSERT INTO [WH_本部発注入力_中間2014]"
-    xSql = xSql & "([SESSIONID]"
-    xSql = xSql & ",[作成日時]"
-    xSql = xSql & ",[サーバー名]"
+    xSql = xSql & "([作成日時]"
+    xSql = xSql & ",[AspitID]"
     xSql = xSql & ",[企業CD]"
     xSql = xSql & ",[仕入先配送部門CD]"
     xSql = xSql & ",[営業所地区CD]"
@@ -1987,9 +1922,8 @@ Function afInsertInterWork_UPDATE_HaisouShimeTime()
     xSql = xSql & ",[発注曜日]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
-    xSql = xSql & " TMP.[SESSIONID]"
-    xSql = xSql & ",TMP.[作成日時]"
-    xSql = xSql & ",TMP.[サーバー名]"
+    xSql = xSql & " TMP.[作成日時]"
+    xSql = xSql & ",TMP.[AspitID]"
     xSql = xSql & ",TMP.[企業CD]"
     xSql = xSql & ",TMP.[仕入先配送部門CD]"
     xSql = xSql & ",TMP.[営業所地区CD]"
@@ -2008,9 +1942,8 @@ Function afInsertInterWork_UPDATE_HaisouShimeTime()
     If aplngShiiresaki > 0 Then
         '（※検索条件:仕入先で仕入先選択時）
         xSql = xSql & "(SELECT"
-        xSql = xSql & " 参照上位設定.[SESSIONID]"
-        xSql = xSql & ",参照上位設定.[作成日時]"
-        xSql = xSql & ",参照上位設定.[サーバー名]"
+        xSql = xSql & " 参照上位設定.[作成日時]"
+        xSql = xSql & ",参照上位設定.[AspitID]"
         xSql = xSql & ",参照上位設定.[企業CD]"
         xSql = xSql & ",参照上位設定.[仕入先配送部門CD]"
         xSql = xSql & ",対象店舗.[営業所CD] AS [営業所地区CD]"
@@ -2031,31 +1964,26 @@ Function afInsertInterWork_UPDATE_HaisouShimeTime()
         xSql = xSql & ") AS 店舗別順位"
         xSql = xSql & " FROM "
         xSql = xSql & "(SELECT"
-        xSql = xSql & " [SESSIONID]"
-        xSql = xSql & ",[作成日時]"
-        xSql = xSql & ",[サーバー名]"
+        xSql = xSql & " [作成日時]"
+        xSql = xSql & ",[AspitID]"
         xSql = xSql & ",[企業CD]"
         xSql = xSql & ",[店舗CD]"
         xSql = xSql & ",[営業所CD]"
         xSql = xSql & " FROM [WH_本部発注入力_対象店舗2014] WITH(NOLOCK)"
-        xSql = xSql & " WHERE [SESSIONID] = ?"
-        xSql = xSql & " AND [作成日時] = ?"
-        xSql = xSql & " AND [サーバー名] = ?"
+        xSql = xSql & " WHERE [作成日時] = ?"
+        xSql = xSql & " AND [AspitID] = ?"
         xSql = xSql & " AND NOT EXISTS "
         xSql = xSql & "(SELECT * FROM [WH_本部発注入力_中間2014] AS 中間ワーク WITH(NOLOCK)"
-        xSql = xSql & " WHERE 中間ワーク.[SESSIONID] = [WH_本部発注入力_対象店舗2014].[SESSIONID]"
-        xSql = xSql & " AND 中間ワーク.[作成日時] = [WH_本部発注入力_対象店舗2014].[作成日時]"
-        xSql = xSql & " AND 中間ワーク.[サーバー名] = [WH_本部発注入力_対象店舗2014].[サーバー名]"
+        xSql = xSql & " WHERE 中間ワーク.[作成日時] = [WH_本部発注入力_対象店舗2014].[作成日時]"
+        xSql = xSql & " AND 中間ワーク.[AspitID] = [WH_本部発注入力_対象店舗2014].[AspitID]"
         xSql = xSql & " AND 中間ワーク.[店舗CD] = [WH_本部発注入力_対象店舗2014].[店舗CD]"
         xSql = xSql & ")"
-        Call xParameterList.AddVarchar(Session.SessionID, 20)       '<SESSIONID, varchar(20),>
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<作成日時, varchar(19),>
-        Call xParameterList.AddVarchar(apstrServerName, 20)         '<サーバー名, varchar(20),>
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '<AspitID, nvarchar(60),>
         xSql = xSql & ") AS 対象店舗"
         xSql = xSql & " INNER JOIN [WH_本部発注入力_中間2014] AS 参照上位設定 WITH(NOLOCK)"
-        xSql = xSql & " ON 参照上位設定.[SESSIONID] = 対象店舗.[SESSIONID]"
-        xSql = xSql & " AND 参照上位設定.[作成日時] = 対象店舗.[作成日時]"
-        xSql = xSql & " AND 参照上位設定.[サーバー名] = 対象店舗.[サーバー名]"
+        xSql = xSql & " ON 参照上位設定.[作成日時] = 対象店舗.[作成日時]"
+        xSql = xSql & " AND 参照上位設定.[AspitID] = 対象店舗.[AspitID]"
         xSql = xSql & " AND 参照上位設定.[店舗CD] = 0"
         xSql = xSql & " AND 参照上位設定.[営業所地区CD] IN (0, 対象店舗.[営業所CD])"
         xSql = xSql & " WHERE EXISTS"
@@ -2074,9 +2002,8 @@ Function afInsertInterWork_UPDATE_HaisouShimeTime()
     If aplngHaisou > 0 Then
         '（※検索条件:仕入先で配送部門選択時）
         xSql = xSql & "(SELECT"
-        xSql = xSql & " 参照上位設定.[SESSIONID]"
-        xSql = xSql & ",参照上位設定.[作成日時]"
-        xSql = xSql & ",参照上位設定.[サーバー名]"
+        xSql = xSql & " 参照上位設定.[作成日時]"
+        xSql = xSql & ",参照上位設定.[AspitID]"
         xSql = xSql & ",参照上位設定.[企業CD]"
         xSql = xSql & ",参照上位設定.[仕入先配送部門CD]"
         xSql = xSql & ",対象店舗.[地区CD] AS [営業所地区CD]"
@@ -2097,31 +2024,26 @@ Function afInsertInterWork_UPDATE_HaisouShimeTime()
         xSql = xSql & ") AS 店舗別順位"
         xSql = xSql & " FROM "
         xSql = xSql & "(SELECT"
-        xSql = xSql & " [SESSIONID]"
-        xSql = xSql & ",[作成日時]"
-        xSql = xSql & ",[サーバー名]"
+        xSql = xSql & " [作成日時]"
+        xSql = xSql & ",[AspitID]"
         xSql = xSql & ",[企業CD]"
         xSql = xSql & ",[店舗CD]"
         xSql = xSql & ",[地区CD]"
         xSql = xSql & " FROM [WH_本部発注入力_対象店舗2014] WITH(NOLOCK)"
-        xSql = xSql & " WHERE [SESSIONID] = ?"
-        xSql = xSql & " AND [作成日時] = ?"
-        xSql = xSql & " AND [サーバー名] = ?"
+        xSql = xSql & " WHERE [作成日時] = ?"
+        xSql = xSql & " AND [AspitID] = ?"
         xSql = xSql & " AND NOT EXISTS "
         xSql = xSql & "(SELECT * FROM [WH_本部発注入力_中間2014] AS 中間ワーク WITH(NOLOCK)"
-        xSql = xSql & " WHERE 中間ワーク.[SESSIONID] = [WH_本部発注入力_対象店舗2014].[SESSIONID]"
-        xSql = xSql & " AND 中間ワーク.[作成日時] = [WH_本部発注入力_対象店舗2014].[作成日時]"
-        xSql = xSql & " AND 中間ワーク.[サーバー名] = [WH_本部発注入力_対象店舗2014].[サーバー名]"
+        xSql = xSql & " WHERE 中間ワーク.[作成日時] = [WH_本部発注入力_対象店舗2014].[作成日時]"
+        xSql = xSql & " AND 中間ワーク.[AspitID] = [WH_本部発注入力_対象店舗2014].[AspitID]"
         xSql = xSql & " AND 中間ワーク.[店舗CD] = [WH_本部発注入力_対象店舗2014].[店舗CD]"
         xSql = xSql & ")"
-        Call xParameterList.AddVarchar(Session.SessionID, 20)       '<SESSIONID, varchar(20),>
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<作成日時, varchar(19),>
-        Call xParameterList.AddVarchar(apstrServerName, 20)         '<サーバー名, varchar(20),>
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '<AspitID, nvarchar(60),>
         xSql = xSql & ") AS 対象店舗"
         xSql = xSql & " INNER JOIN [WH_本部発注入力_中間2014] AS 参照上位設定 WITH(NOLOCK)"
-        xSql = xSql & " ON 参照上位設定.[SESSIONID] = 対象店舗.[SESSIONID]"
-        xSql = xSql & " AND 参照上位設定.[作成日時] = 対象店舗.[作成日時]"
-        xSql = xSql & " AND 参照上位設定.[サーバー名] = 対象店舗.[サーバー名]"
+        xSql = xSql & " ON 参照上位設定.[作成日時] = 対象店舗.[作成日時]"
+        xSql = xSql & " AND 参照上位設定.[AspitID] = 対象店舗.[AspitID]"
         xSql = xSql & " AND 参照上位設定.[店舗CD] = 0"
         xSql = xSql & " AND 参照上位設定.[営業所地区CD] IN (0, 対象店舗.[地区CD])"
         xSql = xSql & " WHERE EXISTS"
@@ -2159,9 +2081,8 @@ Function afInsertInterWork_UPDATE_HaisouShimeTime()
     'SQL文([2] 中間ワークに無い店舗CD＝０の発注締時間設定について、中間ワークにレコードを作成)
     xSql = ""
     xSql = xSql & "INSERT INTO [WH_本部発注入力_中間2014]"
-    xSql = xSql & "([SESSIONID]"
-    xSql = xSql & ",[作成日時]"
-    xSql = xSql & ",[サーバー名]"
+    xSql = xSql & "([作成日時]"
+    xSql = xSql & ",[AspitID]"
     xSql = xSql & ",[企業CD]"
     xSql = xSql & ",[仕入先配送部門CD]"
     xSql = xSql & ",[営業所地区CD]"
@@ -2177,9 +2098,8 @@ Function afInsertInterWork_UPDATE_HaisouShimeTime()
     xSql = xSql & ",[発注曜日]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
-    xSql = xSql & " TMP.[SESSIONID]"
-    xSql = xSql & ",TMP.[作成日時]"
-    xSql = xSql & ",TMP.[サーバー名]"
+    xSql = xSql & " TMP.[作成日時]"
+    xSql = xSql & ",TMP.[AspitID]"
     xSql = xSql & ",TMP.[企業CD]"
     xSql = xSql & ",TMP.[仕入先配送部門CD]"
     xSql = xSql & ",TMP.[営業所地区CD]"
@@ -2198,9 +2118,8 @@ Function afInsertInterWork_UPDATE_HaisouShimeTime()
     If aplngShiiresaki > 0 Then
         '（※検索条件:仕入先で仕入先選択時）
         xSql = xSql & "(SELECT"
-        xSql = xSql & " 参照上位設定.[SESSIONID]"
-        xSql = xSql & ",参照上位設定.[作成日時]"
-        xSql = xSql & ",参照上位設定.[サーバー名]"
+        xSql = xSql & " 参照上位設定.[作成日時]"
+        xSql = xSql & ",参照上位設定.[AspitID]"
         xSql = xSql & ",参照上位設定.[企業CD]"
         xSql = xSql & ",参照上位設定.[仕入先配送部門CD]"
         xSql = xSql & ",対象店舗.[営業所CD] AS [営業所地区CD]"
@@ -2216,31 +2135,26 @@ Function afInsertInterWork_UPDATE_HaisouShimeTime()
         xSql = xSql & ",参照上位設定.[発注曜日]"
         xSql = xSql & " FROM "
         xSql = xSql & "(SELECT DISTINCT"
-        xSql = xSql & " [SESSIONID]"
-        xSql = xSql & ",[作成日時]"
-        xSql = xSql & ",[サーバー名]"
+        xSql = xSql & " [作成日時]"
+        xSql = xSql & ",[AspitID]"
         xSql = xSql & ",[企業CD]"
         xSql = xSql & ",[営業所CD]"
         xSql = xSql & " FROM [WH_本部発注入力_対象店舗2014] WITH(NOLOCK)"
-        xSql = xSql & " WHERE [SESSIONID] = ?"
-        xSql = xSql & " AND [作成日時] = ?"
-        xSql = xSql & " AND [サーバー名] = ?"
+        xSql = xSql & " WHERE [作成日時] = ?"
+        xSql = xSql & " AND [AspitID] = ?"
         xSql = xSql & " AND NOT EXISTS "
         xSql = xSql & "(SELECT * FROM [WH_本部発注入力_中間2014] AS 中間ワーク WITH(NOLOCK)"
-        xSql = xSql & " WHERE 中間ワーク.[SESSIONID] = [WH_本部発注入力_対象店舗2014].[SESSIONID]"
-        xSql = xSql & " AND 中間ワーク.[作成日時] = [WH_本部発注入力_対象店舗2014].[作成日時]"
-        xSql = xSql & " AND 中間ワーク.[サーバー名] = [WH_本部発注入力_対象店舗2014].[サーバー名]"
+        xSql = xSql & " WHERE 中間ワーク.[作成日時] = [WH_本部発注入力_対象店舗2014].[作成日時]"
+        xSql = xSql & " AND 中間ワーク.[AspitID] = [WH_本部発注入力_対象店舗2014].[AspitID]"
         xSql = xSql & " AND 中間ワーク.[店舗CD] = 0"
         xSql = xSql & " AND 中間ワーク.[営業所地区CD] = [WH_本部発注入力_対象店舗2014].[営業所CD]"
         xSql = xSql & ")"
-        Call xParameterList.AddVarchar(Session.SessionID, 20)       '<SESSIONID, varchar(20),>
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<作成日時, varchar(19),>
-        Call xParameterList.AddVarchar(apstrServerName, 20)         '<サーバー名, varchar(20),>
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '<AspitID, nvarchar(60),>
         xSql = xSql & ") AS 対象店舗"
         xSql = xSql & " INNER JOIN [WH_本部発注入力_中間2014] AS 参照上位設定 WITH(NOLOCK)"
-        xSql = xSql & " ON 参照上位設定.[SESSIONID] = 対象店舗.[SESSIONID]"
-        xSql = xSql & " AND 参照上位設定.[作成日時] = 対象店舗.[作成日時]"
-        xSql = xSql & " AND 参照上位設定.[サーバー名] = 対象店舗.[サーバー名]"
+        xSql = xSql & " ON 参照上位設定.[作成日時] = 対象店舗.[作成日時]"
+        xSql = xSql & " AND 参照上位設定.[AspitID] = 対象店舗.[AspitID]"
         xSql = xSql & " AND 参照上位設定.[店舗CD] = 0"
         xSql = xSql & " AND 参照上位設定.[営業所地区CD] = 0"
         xSql = xSql & " WHERE EXISTS"
@@ -2259,9 +2173,8 @@ Function afInsertInterWork_UPDATE_HaisouShimeTime()
     If aplngHaisou > 0 Then
         '（※検索条件:仕入先で配送部門選択時）
         xSql = xSql & "(SELECT"
-        xSql = xSql & " 参照上位設定.[SESSIONID]"
-        xSql = xSql & ",参照上位設定.[作成日時]"
-        xSql = xSql & ",参照上位設定.[サーバー名]"
+        xSql = xSql & " 参照上位設定.[作成日時]"
+        xSql = xSql & ",参照上位設定.[AspitID]"
         xSql = xSql & ",参照上位設定.[企業CD]"
         xSql = xSql & ",参照上位設定.[仕入先配送部門CD]"
         xSql = xSql & ",対象店舗.[地区CD] AS [営業所地区CD]"
@@ -2277,31 +2190,26 @@ Function afInsertInterWork_UPDATE_HaisouShimeTime()
         xSql = xSql & ",参照上位設定.[発注曜日]"
         xSql = xSql & " FROM "
         xSql = xSql & "(SELECT DISTINCT"
-        xSql = xSql & " [SESSIONID]"
-        xSql = xSql & ",[作成日時]"
-        xSql = xSql & ",[サーバー名]"
+        xSql = xSql & " [作成日時]"
+        xSql = xSql & ",[AspitID]"
         xSql = xSql & ",[企業CD]"
         xSql = xSql & ",[地区CD]"
         xSql = xSql & " FROM [WH_本部発注入力_対象店舗2014] WITH(NOLOCK)"
-        xSql = xSql & " WHERE [SESSIONID] = ?"
-        xSql = xSql & " AND [作成日時] = ?"
-        xSql = xSql & " AND [サーバー名] = ?"
+        xSql = xSql & " WHERE [作成日時] = ?"
+        xSql = xSql & " AND [AspitID] = ?"
         xSql = xSql & " AND NOT EXISTS "
         xSql = xSql & "(SELECT * FROM [WH_本部発注入力_中間2014] AS 中間ワーク WITH(NOLOCK)"
-        xSql = xSql & " WHERE 中間ワーク.[SESSIONID] = [WH_本部発注入力_対象店舗2014].[SESSIONID]"
-        xSql = xSql & " AND 中間ワーク.[作成日時] = [WH_本部発注入力_対象店舗2014].[作成日時]"
-        xSql = xSql & " AND 中間ワーク.[サーバー名] = [WH_本部発注入力_対象店舗2014].[サーバー名]"
+        xSql = xSql & " WHERE 中間ワーク.[作成日時] = [WH_本部発注入力_対象店舗2014].[作成日時]"
+        xSql = xSql & " AND 中間ワーク.[AspitID] = [WH_本部発注入力_対象店舗2014].[AspitID]"
         xSql = xSql & " AND 中間ワーク.[店舗CD] = 0"
         xSql = xSql & " AND 中間ワーク.[営業所地区CD] = [WH_本部発注入力_対象店舗2014].[地区CD]"
         xSql = xSql & ")"
-        Call xParameterList.AddVarchar(Session.SessionID, 20)       '<SESSIONID, varchar(20),>
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<作成日時, varchar(19),>
-        Call xParameterList.AddVarchar(apstrServerName, 20)         '<サーバー名, varchar(20),>
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '<AspitID, nvarchar(60),>
         xSql = xSql & ") AS 対象店舗"
         xSql = xSql & " INNER JOIN [WH_本部発注入力_中間2014] AS 参照上位設定 WITH(NOLOCK)"
-        xSql = xSql & " ON 参照上位設定.[SESSIONID] = 対象店舗.[SESSIONID]"
-        xSql = xSql & " AND 参照上位設定.[作成日時] = 対象店舗.[作成日時]"
-        xSql = xSql & " AND 参照上位設定.[サーバー名] = 対象店舗.[サーバー名]"
+        xSql = xSql & " ON 参照上位設定.[作成日時] = 対象店舗.[作成日時]"
+        xSql = xSql & " AND 参照上位設定.[AspitID] = 対象店舗.[AspitID]"
         xSql = xSql & " AND 参照上位設定.[店舗CD] = 0"
         xSql = xSql & " AND 参照上位設定.[営業所地区CD] = 0"
         xSql = xSql & " WHERE EXISTS"
@@ -2342,9 +2250,8 @@ Function afInsertInterWork_UPDATE_HaisouShimeTime()
     If aplngShiiresaki > 0 Then
         '（※検索条件:仕入先で仕入先選択時）
         xSql = xSql & "(SELECT"
-        xSql = xSql & " 中間ワーク.[SESSIONID]"
-        xSql = xSql & ",中間ワーク.[作成日時]"
-        xSql = xSql & ",中間ワーク.[サーバー名]"
+        xSql = xSql & " 中間ワーク.[作成日時]"
+        xSql = xSql & ",中間ワーク.[AspitID]"
         xSql = xSql & ",中間ワーク.[店舗CD]"
         xSql = xSql & ",中間ワーク.[営業所地区CD]"
         xSql = xSql & ",発注締時間設定.[発注締時間]"
@@ -2366,18 +2273,16 @@ Function afInsertInterWork_UPDATE_HaisouShimeTime()
         xSql = xSql & " AND 発注締時間設定.[発注日] = '9999/99/99'"
         xSql = xSql & " AND 発注締時間設定.[配送ﾊﾟﾀｰﾝCD] IN (99999, 中間ワーク.[配送ﾊﾟﾀｰﾝCD])"
         xSql = xSql & " AND 発注締時間設定.[当日納品区分] = 0"
-        xSql = xSql & " WHERE 中間ワーク.[SESSIONID] = ?"
-        xSql = xSql & " AND 中間ワーク.[作成日時] = ?"
-        xSql = xSql & " AND 中間ワーク.[サーバー名] = ?"
+        xSql = xSql & " WHERE 中間ワーク.[作成日時] = ?"
+        xSql = xSql & " AND 中間ワーク.[AspitID] = ?"
         xSql = xSql & " AND 中間ワーク.[発注日] <> ''"
         xSql = xSql & ") AS TMP"
     End If
     If aplngHaisou > 0 Then
         '（※検索条件:仕入先で配送部門選択時）
         xSql = xSql & "(SELECT"
-        xSql = xSql & " 中間ワーク.[SESSIONID]"
-        xSql = xSql & ",中間ワーク.[作成日時]"
-        xSql = xSql & ",中間ワーク.[サーバー名]"
+        xSql = xSql & " 中間ワーク.[作成日時]"
+        xSql = xSql & ",中間ワーク.[AspitID]"
         xSql = xSql & ",中間ワーク.[店舗CD]"
         xSql = xSql & ",中間ワーク.[営業所地区CD]"
         xSql = xSql & ",発注締時間設定.[発注締時間]"
@@ -2399,21 +2304,18 @@ Function afInsertInterWork_UPDATE_HaisouShimeTime()
         xSql = xSql & " AND 発注締時間設定.[発注日] = '9999/99/99'"
         xSql = xSql & " AND 発注締時間設定.[配送ﾊﾟﾀｰﾝCD] IN (99999, 中間ワーク.[配送ﾊﾟﾀｰﾝCD])"
         xSql = xSql & " AND 発注締時間設定.[当日納品区分] = 0"
-        xSql = xSql & " WHERE 中間ワーク.[SESSIONID] = ?"
-        xSql = xSql & " AND 中間ワーク.[作成日時] = ?"
-        xSql = xSql & " AND 中間ワーク.[サーバー名] = ?"
+        xSql = xSql & " WHERE 中間ワーク.[作成日時] = ?"
+        xSql = xSql & " AND 中間ワーク.[AspitID] = ?"
         xSql = xSql & " AND 中間ワーク.[発注日] <> ''"
         xSql = xSql & ") AS TMP"
     End If
-    xSql = xSql & " WHERE [WH_本部発注入力_中間2014].[SESSIONID] = TMP.[SESSIONID]"
-    xSql = xSql & " AND [WH_本部発注入力_中間2014].[作成日時] = TMP.[作成日時]"
-    xSql = xSql & " AND [WH_本部発注入力_中間2014].[サーバー名] = TMP.[サーバー名]"
+    xSql = xSql & " WHERE [WH_本部発注入力_中間2014].[作成日時] = TMP.[作成日時]"
+    xSql = xSql & " AND [WH_本部発注入力_中間2014].[AspitID] = TMP.[AspitID]"
     xSql = xSql & " AND [WH_本部発注入力_中間2014].[店舗CD] = TMP.[店舗CD]"
     xSql = xSql & " AND [WH_本部発注入力_中間2014].[営業所地区CD] = TMP.[営業所地区CD]"
     xSql = xSql & " AND TMP.順位 = 1"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       '<SESSIONID, varchar(20),>
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<作成日時, varchar(19),>
-    Call xParameterList.AddVarchar(apstrServerName, 20)         '<サーバー名, varchar(20),>
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '<AspitID, nvarchar(60),>
     
     'UPDATE実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertInterWork_UPDATE_HaisouShimeTime(kensakuLoad_meisai.asp)")
@@ -2440,9 +2342,8 @@ Function afInsertInterWork_UPDATE_HaisouShimeTime()
     If aplngShiiresaki > 0 Then
         '（※検索条件:仕入先で仕入先選択時）
         xSql = xSql & "(SELECT"
-        xSql = xSql & " 中間ワーク.[SESSIONID]"
-        xSql = xSql & ",中間ワーク.[作成日時]"
-        xSql = xSql & ",中間ワーク.[サーバー名]"
+        xSql = xSql & " 中間ワーク.[作成日時]"
+        xSql = xSql & ",中間ワーク.[AspitID]"
         xSql = xSql & ",中間ワーク.[店舗CD]"
         xSql = xSql & ",中間ワーク.[営業所地区CD]"
         xSql = xSql & ",発注締時間設定.[発注締時間]"
@@ -2464,18 +2365,16 @@ Function afInsertInterWork_UPDATE_HaisouShimeTime()
         xSql = xSql & " AND 発注締時間設定.[発注日] = 中間ワーク.[発注日]"
         xSql = xSql & " AND 発注締時間設定.[配送ﾊﾟﾀｰﾝCD] IN (99999, 中間ワーク.[配送ﾊﾟﾀｰﾝCD])"
         xSql = xSql & " AND 発注締時間設定.[当日納品区分] = 0"
-        xSql = xSql & " WHERE 中間ワーク.[SESSIONID] = ?"
-        xSql = xSql & " AND 中間ワーク.[作成日時] = ?"
-        xSql = xSql & " AND 中間ワーク.[サーバー名] = ?"
+        xSql = xSql & " WHERE 中間ワーク.[作成日時] = ?"
+        xSql = xSql & " AND 中間ワーク.[AspitID] = ?"
         xSql = xSql & " AND 中間ワーク.[発注日] <> ''"
         xSql = xSql & ") AS TMP"
     End If
     If aplngHaisou > 0 Then
         '（※検索条件:仕入先で配送部門選択時）
         xSql = xSql & "(SELECT"
-        xSql = xSql & " 中間ワーク.[SESSIONID]"
-        xSql = xSql & ",中間ワーク.[作成日時]"
-        xSql = xSql & ",中間ワーク.[サーバー名]"
+        xSql = xSql & " 中間ワーク.[作成日時]"
+        xSql = xSql & ",中間ワーク.[AspitID]"
         xSql = xSql & ",中間ワーク.[店舗CD]"
         xSql = xSql & ",中間ワーク.[営業所地区CD]"
         xSql = xSql & ",発注締時間設定.[発注締時間]"
@@ -2497,21 +2396,18 @@ Function afInsertInterWork_UPDATE_HaisouShimeTime()
         xSql = xSql & " AND 発注締時間設定.[発注日] = 中間ワーク.[発注日]"
         xSql = xSql & " AND 発注締時間設定.[配送ﾊﾟﾀｰﾝCD] IN (99999, 中間ワーク.[配送ﾊﾟﾀｰﾝCD])"
         xSql = xSql & " AND 発注締時間設定.[当日納品区分] = 0"
-        xSql = xSql & " WHERE 中間ワーク.[SESSIONID] = ?"
-        xSql = xSql & " AND 中間ワーク.[作成日時] = ?"
-        xSql = xSql & " AND 中間ワーク.[サーバー名] = ?"
+        xSql = xSql & " WHERE 中間ワーク.[作成日時] = ?"
+        xSql = xSql & " AND 中間ワーク.[AspitID] = ?"
         xSql = xSql & " AND 中間ワーク.[発注日] <> ''"
         xSql = xSql & ") AS TMP"
     End If
-    xSql = xSql & " WHERE [WH_本部発注入力_中間2014].[SESSIONID] = TMP.[SESSIONID]"
-    xSql = xSql & " AND [WH_本部発注入力_中間2014].[作成日時] = TMP.[作成日時]"
-    xSql = xSql & " AND [WH_本部発注入力_中間2014].[サーバー名] = TMP.[サーバー名]"
+    xSql = xSql & " WHERE [WH_本部発注入力_中間2014].[作成日時] = TMP.[作成日時]"
+    xSql = xSql & " AND [WH_本部発注入力_中間2014].[AspitID] = TMP.[AspitID]"
     xSql = xSql & " AND [WH_本部発注入力_中間2014].[店舗CD] = TMP.[店舗CD]"
     xSql = xSql & " AND [WH_本部発注入力_中間2014].[営業所地区CD] = TMP.[営業所地区CD]"
     xSql = xSql & " AND TMP.順位 = 1"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       '<SESSIONID, varchar(20),>
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<作成日時, varchar(19),>
-    Call xParameterList.AddVarchar(apstrServerName, 20)         '<サーバー名, varchar(20),>
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '<AspitID, nvarchar(60),>
     
     'UPDATE実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertInterWork_UPDATE_HaisouShimeTime(kensakuLoad_meisai.asp)")
@@ -2541,6 +2437,7 @@ Function afInsertInterWork_UPDATE_HacchuAvailability()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 16.4.6   No.16_013 本部発注入力 新受発注対応 新規作成 by 吉村
+'*              : Rev 21.8.6   No.253 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -2565,13 +2462,11 @@ Function afInsertInterWork_UPDATE_HacchuAvailability()
         xSql = xSql & " END"
     End If
     xSql = xSql & " END"
-    xSql = xSql & " WHERE [WH_本部発注入力_中間2014].[SESSIONID] = ?"
-    xSql = xSql & " AND [WH_本部発注入力_中間2014].[作成日時] = ?"
-    xSql = xSql & " AND [WH_本部発注入力_中間2014].[サーバー名] = ?"
+    xSql = xSql & " WHERE [WH_本部発注入力_中間2014].[作成日時] = ?"
+    xSql = xSql & " AND [WH_本部発注入力_中間2014].[AspitID] = ?"
     xSql = xSql & " AND [WH_本部発注入力_中間2014].[発注日] <> ''"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       '<SESSIONID, varchar(20),>
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<作成日時, varchar(19),>
-    Call xParameterList.AddVarchar(apstrServerName, 20)         '<サーバー名, varchar(20),>
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '<AspitID, nvarchar(60),>
     
     'UPDATE実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertInterWork_UPDATE_HacchuAvailability(kensakuLoad_meisai.asp)")
@@ -2602,6 +2497,7 @@ Function afInsertWorkFromInterWork()
 '*  備考        : 発注日≠""であるレコードのみを登録する
 '*  更新履歴    : Rev 16.4.6   No.16_013 本部発注入力 新受発注対応 新規作成 by 吉村
 '*              : Rev 20.3.5   No.87 小数発注制御の改修（s-1043） By 西野
+'*              : Rev 21.8.10   No.253 SESSIONID削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -2622,8 +2518,8 @@ Function afInsertWorkFromInterWork()
         'SQL文(1:店舗CD≠0のレコードを登録する, 2:店舗CD＝0のレコードを登録する)
         xSql = ""
         xSql = xSql & "INSERT INTO [WH_発注入力更新2014] "
-        xSql = xSql & "([SESSIONID]"
-        xSql = xSql & ",[作成日時]"
+        xSql = xSql & "([作成日時]"
+        xSql = xSql & ",[AspitID]"
         xSql = xSql & ",[企業CD]"
         xSql = xSql & ",[店舗CD]"
         xSql = xSql & ",[部門CD]"
@@ -2661,8 +2557,8 @@ Function afInsertWorkFromInterWork()
         xSql = xSql & ",[発注可フラグ]"
         xSql = xSql & ") "
         xSql = xSql & "SELECT"
-        xSql = xSql & " 中間ワーク.[SESSIONID]"
-        xSql = xSql & ",中間ワーク.[作成日時]"
+        xSql = xSql & " 中間ワーク.[作成日時]"
+        xSql = xSql & ",中間ワーク.[AspitID]"
         xSql = xSql & ",対象店舗.[企業CD]"
         xSql = xSql & ",対象店舗.[店舗CD]"
         xSql = xSql & ",ISNULL([M_部門].[部門CD], 0)"
@@ -2763,16 +2659,13 @@ Function afInsertWorkFromInterWork()
             xSql = xSql & ",1 AS 店舗別順位"
         End Select
         xSql = xSql & " FROM [WH_本部発注入力_中間2014] WITH(NOLOCK)"
-        xSql = xSql & " WHERE [WH_本部発注入力_中間2014].[SESSIONID] = ?"
-        xSql = xSql & " AND [WH_本部発注入力_中間2014].[作成日時] = ?"
-        xSql = xSql & " AND [WH_本部発注入力_中間2014].[サーバー名] = ?"
-        Call xParameterList.AddVarchar(Session.SessionID, 20)       '<SESSIONID, varchar(20),>
+        xSql = xSql & " WHERE [WH_本部発注入力_中間2014].[作成日時] = ?"
+        xSql = xSql & " AND [WH_本部発注入力_中間2014].[AspitID] = ?"
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<作成日時, varchar(19),>
-        Call xParameterList.AddVarchar(apstrServerName, 20)         '<サーバー名, varchar(20),>
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '<AspitID, nvarchar(60),>
         xSql = xSql & ") AS 中間ワーク"
-        xSql = xSql & " ON 中間ワーク.[SESSIONID] = 対象店舗.[SESSIONID]"
-        xSql = xSql & " AND 中間ワーク.[作成日時] = 対象店舗.[作成日時]"
-        xSql = xSql & " AND 中間ワーク.[サーバー名] = 対象店舗.[サーバー名]"
+        xSql = xSql & " ON 中間ワーク.[作成日時] = 対象店舗.[作成日時]"
+        xSql = xSql & " AND 中間ワーク.[AspitID] = 対象店舗.[AspitID]"
         xSql = xSql & " AND 中間ワーク.[企業CD] = 対象店舗.[企業CD]"
         Select Case xIdx
         Case 1
@@ -2830,8 +2723,8 @@ Function afInsertWorkFromInterWork()
         If xIdx = 2 Then
             xSql = xSql & " AND NOT EXISTS "
             xSql = xSql & "(SELECT * FROM [WH_発注入力更新2014] AS WORK"
-            xSql = xSql & " WHERE WORK.[SESSIONID] = 中間ワーク.[SESSIONID]"
-            xSql = xSql & " AND WORK.[作成日時] = 中間ワーク.[作成日時]"
+            xSql = xSql & " WHERE WORK.[作成日時] = 中間ワーク.[作成日時]"
+            xSql = xSql & " AND WORK.[AspitID] = 中間ワーク.[AspitID]"
             xSql = xSql & " AND WORK.[企業CD] = 中間ワーク.[企業CD]"
             xSql = xSql & " AND WORK.[店舗CD] = 対象店舗.[店舗CD]"
             xSql = xSql & " AND WORK.[部門CD] = ISNULL([M_部門].[部門CD], 0)"
@@ -2963,6 +2856,7 @@ Function afInsertWork_UPDATE()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : 発注済み検索の場合、検索時発注量＝０のレコードも削除する
 '*  更新履歴    : Rev 16.4.6   No.16_013 本部発注入力 新受発注対応 新規作成 by 吉村
+'*              : Rev 21.8.10   No.253 SESSIONID削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -2974,12 +2868,12 @@ Function afInsertWork_UPDATE()
     'SQL文(指定日発注不可のレコードを削除する・[発注可フラグ]＝0は締時間超過なので表示対象)
     xSql = ""
     xSql = xSql & "DELETE FROM [WH_発注入力更新2014] "
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
     xSql = xSql & " AND [企業CD] = ?"
     xSql = xSql & " AND [発注日] = ''"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0) '企業CD, numeric(8,0)
     
     'DELETE実行
@@ -3003,11 +2897,11 @@ Function afInsertWork_UPDATE()
     xSql = ""
     xSql = xSql & "UPDATE [WH_発注入力更新2014] SET"
     xSql = xSql & " [発注単価] = [WH_発注入力更新2014].[入数] * [WH_発注入力更新2014].[単価]"
-    xSql = xSql & " WHERE [WH_発注入力更新2014].[SESSIONID] = ?"
-    xSql = xSql & " AND [WH_発注入力更新2014].[作成日時] = ?"
+    xSql = xSql & " WHERE [WH_発注入力更新2014].[作成日時] = ?"
+    xSql = xSql & " AND [WH_発注入力更新2014].[AspitID] = ?"
     xSql = xSql & " AND [WH_発注入力更新2014].[企業CD] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       '<SESSIONID, varchar(20),>
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<作成日時, varchar(19),>
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '<AspitID, nvarchar(60),>
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '<企業CD, numeric(8,0),>
     
     'UPDATE実行
@@ -3033,8 +2927,8 @@ Function afInsertWork_UPDATE()
     xSql = xSql & " [科目CD] = TMP.科目CD"
     xSql = xSql & " FROM "
     xSql = xSql & "(SELECT"
-    xSql = xSql & " [WH_発注入力更新2014].[SESSIONID]"
-    xSql = xSql & ",[WH_発注入力更新2014].[作成日時]"
+    xSql = xSql & " [WH_発注入力更新2014].[作成日時]"
+    xSql = xSql & ",[WH_発注入力更新2014].[AspitID]"
     xSql = xSql & ",[WH_発注入力更新2014].[企業CD]"
     xSql = xSql & ",[WH_発注入力更新2014].[店舗CD]"
     xSql = xSql & ",[WH_発注入力更新2014].[部門CD]"
@@ -3073,15 +2967,15 @@ Function afInsertWork_UPDATE()
     xSql = xSql & " AND 店舗中分類科目変換.[部門CD] = [WH_発注入力更新2014].[部門CD]"
     xSql = xSql & " AND 店舗中分類科目変換.[大分類CD] = [WH_発注入力更新2014].[大分類CD]"
     xSql = xSql & " AND 店舗中分類科目変換.[中分類CD] = [WH_発注入力更新2014].[中分類CD]"
-    xSql = xSql & " WHERE [WH_発注入力更新2014].[SESSIONID] = ?"
-    xSql = xSql & " AND [WH_発注入力更新2014].[作成日時] = ?"
+    xSql = xSql & " WHERE [WH_発注入力更新2014].[作成日時] = ?"
+    xSql = xSql & " AND [WH_発注入力更新2014].[AspitID] = ?"
     xSql = xSql & " AND [WH_発注入力更新2014].[企業CD] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       '<SESSIONID, varchar(20),>
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<作成日時, varchar(19),>
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '<AspitID, nvarchar(60),>
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '<企業CD, numeric(8,0),>
     xSql = xSql & ") AS TMP"
-    xSql = xSql & " WHERE TMP.[SESSIONID] = [WH_発注入力更新2014].[SESSIONID]"
-    xSql = xSql & " AND TMP.[作成日時] = [WH_発注入力更新2014].[作成日時]"
+    xSql = xSql & " WHERE TMP.[作成日時] = [WH_発注入力更新2014].[作成日時]"
+    xSql = xSql & " AND TMP.[AspitID] = [WH_発注入力更新2014].[AspitID]"
     xSql = xSql & " AND TMP.[企業CD] = [WH_発注入力更新2014].[企業CD]"
     xSql = xSql & " AND TMP.[店舗CD] = [WH_発注入力更新2014].[店舗CD]"
     xSql = xSql & " AND TMP.[部門CD] = [WH_発注入力更新2014].[部門CD]"
@@ -3119,8 +3013,8 @@ Function afInsertWork_UPDATE()
     xSql = xSql & ",[摘要CD] = ISNULL([H_発注F].[摘要CD], 0)"
     xSql = xSql & ",[摘要文言] = ISNULL([H_発注F].[摘要文言], '')"
     xSql = xSql & " FROM [H_発注F]"
-    xSql = xSql & " WHERE [WH_発注入力更新2014].[SESSIONID] = ?"
-    xSql = xSql & " AND [WH_発注入力更新2014].[作成日時] = ?"
+    xSql = xSql & " WHERE [WH_発注入力更新2014].[作成日時] = ?"
+    xSql = xSql & " AND [WH_発注入力更新2014].[AspitID] = ?"
     xSql = xSql & " AND [WH_発注入力更新2014].[企業CD] = ?"
     xSql = xSql & " AND [H_発注F].[企業CD] = [WH_発注入力更新2014].[企業CD]"
     xSql = xSql & " AND [H_発注F].[店舗CD] = [WH_発注入力更新2014].[店舗CD]"
@@ -3132,8 +3026,8 @@ Function afInsertWork_UPDATE()
     xSql = xSql & " AND [H_発注F].[企業食材CD] = [WH_発注入力更新2014].[食材CD]"
     xSql = xSql & " AND [H_発注F].[発注締ﾌﾗｸﾞ] = 0"
     xSql = xSql & " AND [H_発注F].[配送ﾊﾟﾀｰﾝCD] = [WH_発注入力更新2014].[配送ﾊﾟﾀｰﾝCD]"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       '<SESSIONID, varchar(20),>
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<作成日時, varchar(19),>
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '<AspitID, nvarchar(60),>
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '<企業CD, numeric(8,0),>
     
     'UPDATE実行
@@ -3185,8 +3079,8 @@ Function afInsertWork_UPDATE()
     xSql = xSql & ",[発注締ﾌﾗｸﾞ]"
     xSql = xSql & ",[配送ﾊﾟﾀｰﾝCD]"
     xSql = xSql & ") AS 発注締済"
-    xSql = xSql & " WHERE [WH_発注入力更新2014].[SESSIONID] = ?"
-    xSql = xSql & " AND [WH_発注入力更新2014].[作成日時] = ?"
+    xSql = xSql & " WHERE [WH_発注入力更新2014].[作成日時] = ?"
+    xSql = xSql & " AND [WH_発注入力更新2014].[AspitID] = ?"
     xSql = xSql & " AND [WH_発注入力更新2014].[企業CD] = ?"
     xSql = xSql & " AND 発注締済.[企業CD] = [WH_発注入力更新2014].[企業CD]"
     xSql = xSql & " AND 発注締済.[店舗CD] = [WH_発注入力更新2014].[店舗CD]"
@@ -3198,8 +3092,8 @@ Function afInsertWork_UPDATE()
     xSql = xSql & " AND 発注締済.[企業食材CD] = [WH_発注入力更新2014].[食材CD]"
     xSql = xSql & " AND 発注締済.[発注締ﾌﾗｸﾞ] = 1"
     xSql = xSql & " AND 発注締済.[配送ﾊﾟﾀｰﾝCD] = [WH_発注入力更新2014].[配送ﾊﾟﾀｰﾝCD]"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       '<SESSIONID, varchar(20),>
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '<作成日時, varchar(19),>
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  '<AspitID, nvarchar(60),>
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '<企業CD, numeric(8,0),>
     
     'UPDATE実行
@@ -3223,13 +3117,13 @@ Function afInsertWork_UPDATE()
         'SQL文(発注済み検索対象外レコードの削除)
         xSql = ""
         xSql = xSql & "DELETE FROM [WH_発注入力更新2014] "
-        xSql = xSql & " WHERE [SESSIONID] = ?"
-        xSql = xSql & " AND [作成日時] = ?"
+        xSql = xSql & " WHERE [作成日時] = ?"
+        xSql = xSql & " AND [AspitID] = ?"
         xSql = xSql & " AND [企業CD] = ?"
         xSql = xSql & " AND [検索時発注量] = 0 "
         xSql = xSql & " AND [発注締済量] = 0 "
-        Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
         Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0) '企業CD, numeric(8,0)
         
         'DELETE実行
@@ -3267,6 +3161,7 @@ Function afGetWorkDataList()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 16.4.6   No.16_013 本部発注入力 新受発注対応 新規作成 by 吉村
+'*              : Rev 21.8.10   No.253 SESSIONID削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -3405,11 +3300,11 @@ Function afGetWorkDataList()
     xSql = xSql & " SUM([発注量]) + SUM([発注締済量]) AS 発注量計"
     xSql = xSql & ",SUM([金額]) + SUM([締済金額]) AS 発注金額計"
     xSql = xSql & " FROM [WH_発注入力更新2014] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
     xSql = xSql & " AND [企業CD] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0) '企業CD, numeric(8,0)
     
     Set apTotalDBResult = cfSelectArrayData(xSql, xParameterList, "afGetWorkDataList(kensakuLoad_meisai.asp)")
@@ -3431,12 +3326,12 @@ Function afGetWorkDataList()
     'SQL文(発注単位・発注入数の表示要否を取得)
     xSql = ""
     xSql = xSql & "SELECT * FROM [WH_発注入力更新2014] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
     xSql = xSql & " AND [企業CD] = ?"
     xSql = xSql & " AND (ISNULL([発注単位], '') <> ? OR [入数] <> ?)"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0) '企業CD, numeric(8,0)
     Call xParameterList.AddVarchar(apShokuzaiDBResult.RecordTbl(5, 0), 8)   '発注単位, varchar(8)
     Call xParameterList.AddMoney(apShokuzaiDBResult.RecordTbl(3, 0))        '入数, money
@@ -3504,11 +3399,11 @@ Function afGetWorkDataList()
     xSql = xSql & " LEFT JOIN [M_地区] WITH(NOLOCK)"
     xSql = xSql & " ON [M_地区].[企業CD] = [M_店舗].[企業CD]"
     xSql = xSql & " AND [M_地区].[地区CD] = [M_店舗].[地区CD]"
-    xSql = xSql & " WHERE ワーク.[SESSIONID] = ?"
-    xSql = xSql & " AND ワーク.[作成日時] = ?"
+    xSql = xSql & " WHERE ワーク.[作成日時] = ?"
+    xSql = xSql & " AND ワーク.[AspitID] = ?"
     xSql = xSql & " AND ワーク.[企業CD] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0) '企業CD, numeric(8,0)
     xSql = xSql & " ORDER BY"
     Select Case aplngSortOrder
@@ -3556,11 +3451,11 @@ Function afGetWorkDataList()
     xSql = xSql & " LEFT JOIN [M_店舗] WITH(NOLOCK)"
     xSql = xSql & " ON [M_店舗].[企業CD] = ワーク.[企業CD]"
     xSql = xSql & " AND [M_店舗].[店舗CD] = ワーク.[店舗CD]"
-    xSql = xSql & " WHERE ワーク.[SESSIONID] = ?"
-    xSql = xSql & " AND ワーク.[作成日時] = ?"
+    xSql = xSql & " WHERE ワーク.[作成日時] = ?"
+    xSql = xSql & " AND ワーク.[AspitID] = ?"
     xSql = xSql & " AND ワーク.[企業CD] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0) '企業CD, numeric(8,0)
     xSql = xSql & " ORDER BY"
     Select Case aplngSortOrder
