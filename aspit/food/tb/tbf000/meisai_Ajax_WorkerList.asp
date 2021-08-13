@@ -20,9 +20,10 @@
 '*				: Rev 14.10.14 includeの見直し　by 江崎
 '*				: Rev 18.7.5   No.17_001 勤怠大改修PJ_1次（s-682） by 吉村み
 '*              : Rev 19.5.30  No.17_089 勤怠大改修PJ_3次（s-682）[表示用社員CD]表示対応  by 力久
+'* 				: Rev 21.8.13  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by tamura
 '************************************************************************
 %>
-<!-- Rev 18.7.5 meisai_Ajax_WorkerList.asp -->
+<!-- Rev 21.8.13 meisai_Ajax_WorkerList.asp -->
 <%
 
 	Dim xIdx
@@ -50,7 +51,7 @@
     Dim xlngKintaiUseKubun      '勤怠使用区分
 	
 	'出勤者一覧データ
-	' 列0 : 社員CD
+	' 列0 : 社員CD(表示用社員CD)
 	' 列1 : 氏名
 	Dim apstrWorkerData()
 
@@ -229,6 +230,7 @@ Function afGetWorkerList()
 '*  備考        :
 '*  更新履歴    : Rev 18.7.5 No.17_001 勤怠大改修PJ_1次（s-682） by 吉村み
 '*              : Rev 19.5.30  No.17_089 勤怠大改修PJ_3次（s-682）[表示用社員CD]表示対応  by 力久
+'* 				: Rev 21.8.13  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by tamura
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -242,11 +244,7 @@ Function afGetWorkerList()
 	'■出勤者データの取得
 	xSql = ""
 	xSql = xSql & " SELECT"
-    If CStr(xlngKintaiUseKubun) = P_CON_KINTAI_USE_KUBUN_AFTER_2018 Then
-	    xSql = xSql & "     M_社員.表示用社員CD AS 社員CD"
-    Else
-	    xSql = xSql & "     M_社員.社員CD"
-    End If
+    xSql = xSql & "     M_社員.表示用社員CD AS 社員CD"
 	xSql = xSql & "     ,M_社員.氏名"
 	xSql = xSql & "     ,0 所属店舗ﾌﾗｸﾞ"
 	xSql = xSql & "     ,M_社員.社員区分"
@@ -304,11 +302,7 @@ Function afGetWorkerList()
 	xSql = xSql & " UNION ALL"
 
 	xSql = xSql & " SELECT"
-    If CStr(xlngKintaiUseKubun) = P_CON_KINTAI_USE_KUBUN_AFTER_2018 Then
-	    xSql = xSql & "     M_社員.表示用社員CD AS 社員CD"
-    Else
-	    xSql = xSql & "     M_社員.社員CD"
-    End If
+    xSql = xSql & "     M_社員.表示用社員CD AS 社員CD"
 	xSql = xSql & "     ,M_社員.氏名"
 	xSql = xSql & "     ,1 所属店舗ﾌﾗｸﾞ"
 	xSql = xSql & "     ,M_社員.社員区分"
@@ -349,11 +343,7 @@ Function afGetWorkerList()
 	xSql = xSql & " ORDER BY"
 	xSql = xSql & "     所属店舗ﾌﾗｸﾞ"
 	xSql = xSql & "     ,M_社員.社員区分"
-    If CStr(xlngKintaiUseKubun) = P_CON_KINTAI_USE_KUBUN_AFTER_2018 Then
-	    xSql = xSql & "     , M_社員.表示用社員CD "
-    Else
-	    xSql = xSql & "     , M_社員.社員CD "
-    End If
+    xSql = xSql & "     , M_社員.表示用社員CD "
 
 	'SQL実行
     xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, apstrWorkerData, "afGetWorkerList(meisai_Ajax_WorkerList.asp)", SESSION("PROCID"), False)
