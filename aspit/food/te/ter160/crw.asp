@@ -16,6 +16,7 @@ Dim iWhichRpt
 '*                  : Rev 15.9.14  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*                  : Rev 16.3.31  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
 '*                  : Rev 17.9.29  No.17_055 シフト休憩対応 by 松尾
+'*                  : Rev 21.8.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 倉元
 '************************************************************************
 %>
 <%
@@ -588,6 +589,7 @@ Function afInsertBase()
 '*  備考　　　:
 '*  更新履歴　: Rev12.7.9 新規作成 by 佐藤
 '*            : Rev 15.9.14  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*            : Rev 21.8.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 倉元
 '************************************************************************
 	Dim xSql
 	Dim xWhere
@@ -626,10 +628,10 @@ On Error Resume Next
 
 	' 対象期間内の人員配置されているデータからワークテーブルにデータ登録
 	xSql = " insert into SVE_ｼﾌﾄ表15日 ( "
-	xSql = xSql & " SESSIONID, 作成日時, サーバー名, 企業CD, 企業名称L, 年月日, ｼﾌﾄ作成日時, 店舗ﾌﾗｸﾞ, 店舗CD, 店舗名称, 部署CD, 部署名称, 社員CD, 氏名 "
+	xSql = xSql & " 作成日時, SESSIONID, サーバー名, 企業CD, 企業名称L, 年月日, ｼﾌﾄ作成日時, 店舗ﾌﾗｸﾞ, 店舗CD, 店舗名称, 部署CD, 部署名称, 社員CD, 氏名, 表示用社員CD "
 	xSql = xSql & " ) "
 	xSql = xSql & " select "
-	xSql = xSql & " 	'" & agstrSessionID & "' as SESSIONID, '" & agstrSystemDate & "' as 作成日時, '" & apstrServerName & "' as サーバー名,"
+	xSql = xSql & " 	'" & agstrSystemDate & "' as 作成日時, '" & agstrSessionID & "' as SESSIONID, '" & apstrServerName & "' as サーバー名,"
 	xSql = xSql & " 	人員配置.企業CD, M_企業.企業略称, "
 	xSql = xSql & " 	'" & agstrNengetuFrom & "', W_ｼﾌﾄ作成日付.ｼﾌﾄ作成日付, "
 	
@@ -641,7 +643,7 @@ On Error Resume Next
 	
 	xSql = xSql & " 	人員配置.店舗CD, M_店舗.店舗名称, "
 	xSql = xSql & " 	人員配置.部署CD, M_部署.部署名称, "
-	xSql = xSql & " 	人員配置.社員CD, M_社員.氏名 "
+	xSql = xSql & " 	人員配置.社員CD, M_社員.氏名, M_社員.表示用社員CD "
 
 	xSql = xSql & " from E_勤怠F 人員配置 "
 
@@ -674,7 +676,7 @@ On Error Resume Next
 	xSql = xSql & " 	W_ｼﾌﾄ作成日付.ｼﾌﾄ作成日付, "
 	xSql = xSql & " 	人員配置.店舗CD, M_店舗.店舗名称, "
 	xSql = xSql & " 	人員配置.部署CD, M_部署.部署名称, "
-	xSql = xSql & " 	人員配置.社員CD, M_社員.氏名 "
+	xSql = xSql & " 	人員配置.社員CD, M_社員.氏名, M_社員.表示用社員CD "
 
 	objConn.Execute xSql
 
@@ -721,10 +723,10 @@ On Error Resume Next
 	afUpdateShiftData = False
 
 	' ワークテーブルに登録されているレコードを取得
-	xSql = "select SESSIONID, 作成日時, 企業CD, 店舗CD, 部署CD, 社員CD, 年月日 "
+	xSql = "select 作成日時, SESSIONID, 企業CD, 店舗CD, 部署CD, 社員CD, 年月日 "
 	xSql = xSql & " from SVE_ｼﾌﾄ表15日 "
-	xSql = xSql & " where SESSIONID = '" & agstrSessionID & "' "
-	xSql = xSql & " and 作成日時 = '" & agstrSystemDate & "' "
+	xSql = xSql & " where 作成日時 = '" & agstrSystemDate & "' "
+	xSql = xSql & " and  SESSIONID = '" & agstrSessionID & "' "
 	xSql = xSql & " and サーバー名 = '" & apstrServerName & "' "
 	xSql = xSql & " order by 社員CD, 店舗CD, 部署CD "
 
@@ -795,8 +797,8 @@ On Error Resume Next
 		xSql = xSql & " and 店舗CD = " & xSyainTbl(3, xIdx)
 		xSql = xSql & " and 部署CD = " & xSyainTbl(4, xIdx)
 		xSql = xSql & " and 社員CD = " & xSyainTbl(5, xIdx)
-	    xSql = xSql & " and SESSIONID = '" & xSyainTbl(0, xIdx) & "' "
 	    xSql = xSql & " and 作成日時 = '" & xSyainTbl(1, xIdx) & "' "
+	    xSql = xSql & " and SESSIONID = '" & xSyainTbl(0, xIdx) & "' "
 	    xSql = xSql & " and サーバー名 = '" & apstrServerName & "' "
 
 		objConn.Execute xSql
@@ -846,7 +848,7 @@ Function afUpdateNinzu()
 	xSql = xSql & " from E_日別時間別人員F "
 	xSql = xSql & " inner join ( "
 	xSql = xSql & " 	select 企業CD, 店舗CD, 部署CD from SVE_ｼﾌﾄ表15日 "
-	xSql = xSql & " 	where SESSIONID = '" & agstrSessionID & "' and 作成日時 = '" & agstrSystemDate & "' and サーバー名 = '" & apstrServerName & "' "
+	xSql = xSql & " 	where 作成日時 = '" & agstrSystemDate & "' and SESSIONID = '" & agstrSessionID & "' and サーバー名 = '" & apstrServerName & "' "
 	xSql = xSql & " 	group by 企業CD, 店舗CD, 部署CD "
 	xSql = xSql & " ) as SVE_ｼﾌﾄ表15日 on "
 	xSql = xSql & " 	E_日別時間別人員F.企業CD = SVE_ｼﾌﾄ表15日.企業CD and E_日別時間別人員F.店舗CD = SVE_ｼﾌﾄ表15日.店舗CD "
@@ -890,8 +892,8 @@ Function afUpdateNinzu()
 					
 			xSql = " update SVE_ｼﾌﾄ表15日 set "
 			xSql = xSql & xSubSql
-			xSql = xSql & " WHERE SESSIONID = '" & agstrSessionID & "'"
-			xSql = xSql & " and 作成日時 = '" & agstrSystemdate & "'"
+			xSql = xSql & " WHERE 作成日時 = '" & agstrSystemdate & "'"
+			xSql = xSql & " and SESSIONID = '" & agstrSessionID & "'"
  			xSql = xSql & " and サーバー名 = '" & apstrServerName & "' "
 			xSql = xSql & " and 企業CD = " & xNinzuTbl(0, xIdx)
 			xSql = xSql & " and 店舗CD = " & xNinzuTbl(1, xIdx)
@@ -930,6 +932,7 @@ Function afCreateWorkTable_S()
 '*  更新履歴　: Rev12.7.9 新規作成 by 佐藤
 '*            : Rev 15.9.14  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*            : Rev 17.9.29  No.17_055 シフト休憩対応 by 松尾
+'*            : Rev 21.8.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 倉元
 '************************************************************************
 On Error Resume Next
 	Dim xSql
@@ -938,8 +941,8 @@ On Error Resume Next
 	
 	' 対象期間内の人員配置されているデータからワークテーブルにデータ登録
 	xSql = " INSERT INTO SVE_ｼﾌﾄ表 "
-	xSql = xSql & "  ( SESSIONID "
-	xSql = xSql & "           , 作成日時 "
+	xSql = xSql & "  ( 作成日時 "
+	xSql = xSql & "           , SESSIONID "
 	xSql = xSql & "           , サーバー名 "
 	xSql = xSql & "           , 企業CD "
 	xSql = xSql & "           , 企業名称 "
@@ -958,9 +961,10 @@ On Error Resume Next
 	xSql = xSql & "           , 店舗ｼﾌﾄ人数計 "
 	xSql = xSql & "           , 部署ｼﾌﾄ人数計 "
 	xSql = xSql & "           ,応援ﾌﾗｸﾞ  "
+	xSql = xSql & "           ,表示用社員CD "
 	xSql = xSql & " ) "
-	xSql = xSql & " SELECT '" & agstrSessionID & "' "
-	xSql = xSql & "      , '" & agstrSystemDate & "' "
+	xSql = xSql & " SELECT '" & agstrSystemDate & "' "
+	xSql = xSql & "      , '" & agstrSessionID & "' "
 	xSql = xSql & "      , '" & apstrServerName & "' "
 	xSql = xSql & "      , 人員配置F.企業CD "
 	xSql = xSql & "      , M_企業.企業略称 "
@@ -979,6 +983,7 @@ On Error Resume Next
 	xSql = xSql & "      , ISNULL(店舗ｼﾌﾄ人数,0) "
 	xSql = xSql & "      , ISNULL(部署ｼﾌﾄ人数,0) "
 	xSql = xSql & "      , 応援ﾌﾗｸﾞ "
+	xSql = xSql & "      , M_社員.表示用社員CD "
 
 	xSql = xSql & " FROM ( "
 	'【E_勤怠F】
@@ -1366,16 +1371,16 @@ On Error Resume Next
 	xSql = xSql & "  FROM "
 	xSql = xSql & " (select * "
 	xSql = xSql & "  FROM SVE_ｼﾌﾄ表15日" 
-	xSql = xSql & " WHERE SESSIONID = '" & agstrSessionID & "'"
-	xSql = xSql & "   AND 作成日時 = '" & agstrSystemdate & "'"
+	xSql = xSql & " WHERE 作成日時 = '" & agstrSystemdate & "'"
+	xSql = xSql & "   AND SESSIONID = '" & agstrSessionID & "'"
 	xSql = xSql & "   AND サーバー名 = '" & apstrServerName & "'"
 	xSql = xSql & "       ) WK_TBL"
 	xSql = xSql & xstrJoinSql
 	xSql = xSql & " )WK_マスタ "
 	xSql = xSql & "    ON SVE_ｼﾌﾄ表15日" & ".企業CD = WK_マスタ.企業CD"
 	xSql = xSql & "   AND SVE_ｼﾌﾄ表15日" & ".店舗CD = WK_マスタ.店舗CD"
-	xSql = xSql & " WHERE SESSIONID = '" & agstrSessionID & "'"
-	xSql = xSql & "   AND 作成日時 = '" & agstrSystemdate & "'"
+	xSql = xSql & " WHERE 作成日時 = '" & agstrSystemdate & "'"
+	xSql = xSql & "   AND SESSIONID = '" & agstrSessionID & "'"
 	xSql = xSql & "   AND サーバー名 = '" & apstrServerName & "'"
 	
 
@@ -1405,6 +1410,7 @@ Function afReportHTML()
 '*  備考　　　:
 '*  更新履歴　: Rev12.7.9 新規作成 by 佐藤
 '*            : Rev 15.9.14  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*            : Rev 21.8.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 倉元
 '************************************************************************
 	Dim xSql
 	Dim xobjSvf		'帳票エンジン
@@ -1433,15 +1439,20 @@ On Error Resume Next
 	xSql = xSql & " AND [SVE_ｼﾌﾄ表15日].[店舗CD] = [M_店舗部署設定].[店舗CD]"
 	xSql = xSql & " AND [SVE_ｼﾌﾄ表15日].[部署CD] = [M_店舗部署設定].[部署CD]"
 
-	xSql = xSql & " WHERE SVE_ｼﾌﾄ表15日.SESSIONID = '" & agstrSessionID & "'"
-	xSql = xSql & " AND SVE_ｼﾌﾄ表15日.作成日時 = '" & agstrSystemdate & "'"
+	xSql = xSql & " WHERE SVE_ｼﾌﾄ表15日.作成日時 = '" & agstrSystemdate & "'"
+	xSql = xSql & " AND SVE_ｼﾌﾄ表15日.SESSIONID = '" & agstrSessionID & "'"
 	xSql = xSql & " AND SVE_ｼﾌﾄ表15日.サーバー名 = '" & apstrServerName & "'"
 
     xSql = xSql & " ORDER BY SVE_ｼﾌﾄ表15日.企業CD,SVE_ｼﾌﾄ表15日.店舗CD,"
 	xSql = xSql & "       CASE WHEN VM_店舗別勤怠設定.部署管理単位 = 0 THEN 0"   
 	xSql = xSql & "       ELSE ISNULL(M_店舗部署設定.部署表示順,9999)"
 	xSql = xSql & "       END,"
-    xSql = xSql & " SVE_ｼﾌﾄ表15日.部署CD,SVE_ｼﾌﾄ表15日.社員CD"
+    xSql = xSql & " SVE_ｼﾌﾄ表15日.部署CD,"
+    xSql = xSql & " CASE "
+    xSql = xSql & " WHEN SVE_ｼﾌﾄ表15日.社員CD <> SVE_ｼﾌﾄ表15日.表示用社員CD "
+    xSql = xSql & " THEN SVE_ｼﾌﾄ表15日.表示用社員CD "
+    xSql = xSql & " ELSE SVE_ｼﾌﾄ表15日.社員CD "
+    xSql = xSql & " END "
 
 	'帳票データの存在チェック
 	Select Case csIsReportDataExist(xSql, false)
@@ -1524,6 +1535,7 @@ Function afCreateSQL()
 '*  更新履歴　: Rev 12.4.10 新規作成 by 佐藤
 '*            : Rev 15.9.14  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*            : Rev 17.9.29  No.17_055 シフト休憩対応 by 松尾
+'*            : Rev 21.8.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 倉元
 '************************************************************************
 Dim xCnt
 Dim xField
@@ -1577,8 +1589,8 @@ Dim xMeisaiData()
 
     End If
 
-    apstrSQL = apstrSQL & "WHERE SVE_ｼﾌﾄ表.SESSIONID = '" & agstrSessionID & "' "
-    apstrSQL = apstrSQL & "AND SVE_ｼﾌﾄ表.作成日時 = '" & agstrSystemDate & "' "
+    apstrSQL = apstrSQL & "WHERE SVE_ｼﾌﾄ表.作成日時 = '" & agstrSystemDate & "' "
+    apstrSQL = apstrSQL & "AND SVE_ｼﾌﾄ表.SESSIONID = '" & agstrSessionID & "' " 
     apstrSQL = apstrSQL & "AND SVE_ｼﾌﾄ表.サーバー名 = '" & apstrServerName & "' "
 
  	apstrSQL = apstrSQL & " ORDER BY "
@@ -1589,11 +1601,13 @@ Dim xMeisaiData()
         If (Clng(apintFlagManageBusho) = P_CON_BUSHO_MANAGE_FLAG_KIGYO) Then
         '企業単位
 		    apstrSQL = apstrSQL & "       CASE WHEN SVE_ｼﾌﾄ表.企業CD = " & aglngKigyoCd & " THEN 0 ELSE SVE_ｼﾌﾄ表.企業CD END"
-		    apstrSQL = apstrSQL & "     , SVE_ｼﾌﾄ表.店舗CD,SVE_ｼﾌﾄ表.部署CD,SVE_ｼﾌﾄ表.応援ﾌﾗｸﾞ,SVE_ｼﾌﾄ表.社員CD"   
+		    apstrSQL = apstrSQL & "     , SVE_ｼﾌﾄ表.店舗CD,SVE_ｼﾌﾄ表.部署CD,SVE_ｼﾌﾄ表.応援ﾌﾗｸﾞ,"   
+            apstrSQL = apstrSQL & "       CASE WHEN SVE_ｼﾌﾄ表.社員CD <> SVE_ｼﾌﾄ表.表示用社員CD THEN SVE_ｼﾌﾄ表.表示用社員CD ELSE SVE_ｼﾌﾄ表.社員CD END "
         Else
         '店舗単位
 		    apstrSQL = apstrSQL & "       CASE WHEN SVE_ｼﾌﾄ表.企業CD = " & aglngKigyoCd & " THEN 0 ELSE SVE_ｼﾌﾄ表.企業CD END"
-		    apstrSQL = apstrSQL & "     , SVE_ｼﾌﾄ表.店舗CD,ISNULL(M_店舗部署設定.部署表示順,9999),SVE_ｼﾌﾄ表.部署CD,SVE_ｼﾌﾄ表.応援ﾌﾗｸﾞ,SVE_ｼﾌﾄ表.社員CD"   
+		    apstrSQL = apstrSQL & "     , SVE_ｼﾌﾄ表.店舗CD,ISNULL(M_店舗部署設定.部署表示順,9999),SVE_ｼﾌﾄ表.部署CD,SVE_ｼﾌﾄ表.応援ﾌﾗｸﾞ,"   
+            apstrSQL = apstrSQL & "       CASE WHEN SVE_ｼﾌﾄ表.社員CD <> SVE_ｼﾌﾄ表.表示用社員CD THEN SVE_ｼﾌﾄ表.表示用社員CD ELSE SVE_ｼﾌﾄ表.社員CD END "
         End If        
  	
  	else
@@ -1602,10 +1616,12 @@ Dim xMeisaiData()
         If (Clng(apintFlagManageBusho) = P_CON_BUSHO_MANAGE_FLAG_KIGYO) Then
  		    apstrSQL = apstrSQL & "       CASE WHEN SVE_ｼﾌﾄ表.企業CD = " & aglngKigyoCd & " THEN 0 ELSE SVE_ｼﾌﾄ表.企業CD END"
 		    apstrSQL = apstrSQL & "     , SVE_ｼﾌﾄ表.年月日,SVE_ｼﾌﾄ表.応援ﾌﾗｸﾞ,SVE_ｼﾌﾄ表.店舗CD,SVE_ｼﾌﾄ表.部署CD"   
+            apstrSQL = apstrSQL & "       CASE WHEN SVE_ｼﾌﾄ表.社員CD <> SVE_ｼﾌﾄ表.表示用社員CD THEN SVE_ｼﾌﾄ表.表示用社員CD ELSE SVE_ｼﾌﾄ表.社員CD END "
         Else
         '店舗単位
  		    apstrSQL = apstrSQL & "       CASE WHEN SVE_ｼﾌﾄ表.企業CD = " & aglngKigyoCd & " THEN 0 ELSE SVE_ｼﾌﾄ表.企業CD END"
 		    apstrSQL = apstrSQL & "     , SVE_ｼﾌﾄ表.年月日,SVE_ｼﾌﾄ表.応援ﾌﾗｸﾞ,SVE_ｼﾌﾄ表.店舗CD,ISNULL(M_店舗部署設定.部署表示順,9999),SVE_ｼﾌﾄ表.部署CD"   
+            apstrSQL = apstrSQL & "       CASE WHEN SVE_ｼﾌﾄ表.社員CD <> SVE_ｼﾌﾄ表.表示用社員CD THEN SVE_ｼﾌﾄ表.表示用社員CD ELSE SVE_ｼﾌﾄ表.社員CD END "
         End If  
  	end if
  	
