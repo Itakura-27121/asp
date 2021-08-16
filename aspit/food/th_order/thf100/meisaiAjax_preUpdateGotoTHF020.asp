@@ -15,6 +15,7 @@ Response.Clear()
 '*  備考        : 旧：meisai_ajax_search.aspから分離
 '*  更新履歴    : Rev 16.9.8   No.16_028 スマホ一発発注　他 新規作成 by 吉村
 '*              : Rev 17.10.12 No.17_063 エラー改善_出荷確定一覧、勤怠データダウンロード、発注状況一覧(s-789) by 吉村み
+'*              : Rev 21.8.11  No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾  
 '************************************************************************
     
     Call csMonitorLog("meisaiAjax_preUpdateGotoTHF020.asp", "START")
