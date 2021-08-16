@@ -21,6 +21,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 検索処理時のajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 14. 5.14 新規作成 by安田
+'*              : Rev 21.8.16  No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾
 '************************************************************************
 	
 	Dim aparrHatchuHyojiKomoku()                                '明細表示項目ﾃﾞｰﾀ
@@ -389,8 +390,8 @@ Function afGetUpdateTargetData(ByRef rReturnValue _
     xSql = xSql & "FROM "
     xSql = xSql & "    WH_発注入力更新2014 AS W  "
     xSql = xSql & "WHERE "
-    xSql = xSql & "    W.SESSIONID = ? "
-    xSql = xSql & "    AND W.作成日時 = ? "
+    xSql = xSql & "    W.作成日時 = ? "
+    xSql = xSql & "    AND W.AspitID = ? "
     xSql = xSql & "    AND W.企業CD = ? "
     xSql = xSql & "    AND W.店舗CD = ? "
     xSql = xSql & "    AND W.部門CD = ? "
@@ -409,8 +410,8 @@ Function afGetUpdateTargetData(ByRef rReturnValue _
     xSql = xSql & "    , W.配送ﾊﾟﾀｰﾝCD "
     xSql = xSql & "    , W.納品日 "
 
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID
     Call xParameterList.AddVarchar(vCreateDateTime, 19)         '作成日時
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID
     Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   '企業CD
     Call xParameterList.AddNumeric(vTenpoCD, 4, 0)              '店舗CD
     Call xParameterList.AddNumeric(vBumonCD, 4, 0)              '部門CD

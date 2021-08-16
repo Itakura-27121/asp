@@ -17,6 +17,7 @@
 '*  更新履歴    : Rev 14. 5.14 新規作成 by 安田
 '*              : Rev 14. 9. 9 商品情報表示レイヤの共通処理化 by 末永
 '*              : Rev 18.4.2  【保守対応】商品情報レイヤの摘要文言テキストボックスでEnter押下時のエラー対応 by 末永
+'*              : Rev 21.8.16  No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾
 '************************************************************************
 	'■変数宣言
 	Dim apProcessingResult	            '処理結果(P_CON_AJAX_RESULT_～～が格納される)
@@ -196,8 +197,8 @@ Function asGetWorkTekiyoData()
     xSql = xSql & "        AND M.店舗CD = W.店舗CD  "
     xSql = xSql & "        AND M.部門CD = W.部門CD  "
     xSql = xSql & "WHERE "
-    xSql = xSql & "    W.SESSIONID = ? "
-    xSql = xSql & "    AND W.作成日時 = ? "
+    xSql = xSql & "    W.作成日時 = ? "
+    xSql = xSql & "    AND W.AspitID = ? "
     xSql = xSql & "    AND W.企業CD = ? "
     xSql = xSql & "    AND W.店舗CD = ? "
     xSql = xSql & "    AND W.部門CD = ? "
@@ -206,8 +207,8 @@ Function asGetWorkTekiyoData()
     xSql = xSql & "    AND W.配送部門CD = ? "
     xSql = xSql & "    AND W.配送ﾊﾟﾀｰﾝCD = ? "
 
-    Call xParameterList.AddVarchar(Session.SessionID, 20)                 'SESSIONID
     Call xParameterList.AddVarchar(Request("strCreateDateTime"), 19)      '作成日時
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)                'AspitID
     Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)             '企業CD
     Call xParameterList.AddNumeric(apintTenpoCD, 4, 0)           '店舗CD
     Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0)           '部門CD
@@ -277,8 +278,8 @@ Function afUpdateTekiyo()
         xSql = xSql & "    , 摘要文言 = ? "
         xSql = xSql & "    , 摘要更新ﾌﾗｸﾞ = 1 "
         xSql = xSql & "WHERE "
-        xSql = xSql & "    SESSIONID = ? "
-        xSql = xSql & "    AND 作成日時 = ? "
+        xSql = xSql & "    作成日時 = ? "
+        xSql = xSql & "    AND AspitID = ? "
         xSql = xSql & "    AND 企業CD = ? "
         xSql = xSql & "    AND 店舗CD = ? "
         xSql = xSql & "    AND 部門CD = ? "
@@ -295,8 +296,8 @@ Function afUpdateTekiyo()
             Call xParameterList.AddVarchar("", 60)                            '摘要文言
         End If
 
-        Call xParameterList.AddVarchar(Session.SessionID, 20)                 'SESSIONID
         Call xParameterList.AddVarchar(Request("strCreateDateTime"), 19)      '作成日時
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)                'AspitID
         Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)             '企業CD
         Call xParameterList.AddNumeric(apintTenpoCD, 4, 0)           '店舗CD
         Call xParameterList.AddNumeric(xArrBumonCD(xIdx), 4, 0)               '部門CD
