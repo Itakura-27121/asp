@@ -24,6 +24,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 14. 5.14 新規作成 by安田
 '*              : Rev 14.10.15 IE9のバグ対策 by 田坂
 '*              : Rev 16.1.7   発注日指定検索時に変数未定義エラーとなる不具合対応 by 森川
+'*              : Rev 21.8.16  No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾
 '************************************************************************
 	
 	Dim aparrHatchuHyojiKomoku()                                '明細表示項目ﾃﾞｰﾀ
@@ -908,8 +909,8 @@ Function afInsertWH_HatchuNyuryokuKoshin2014(ByVal vArrShokuzaiData,ByVal vHaiso
                         xParameterList.Clear
                         xSql = ""
                         xSql = xSql & "INSERT INTO WH_発注入力更新2014 (  "
-                        xSql = xSql & "    WH_発注入力更新2014.SESSIONID "
-                        xSql = xSql & "    , WH_発注入力更新2014.作成日時 "
+                        xSql = xSql & "    WH_発注入力更新2014.作成日時 "
+                        xSql = xSql & "    , WH_発注入力更新2014.AspitID "
                         xSql = xSql & "    , WH_発注入力更新2014.企業CD "
                         xSql = xSql & "    , WH_発注入力更新2014.店舗CD "
                         xSql = xSql & "    , WH_発注入力更新2014.部門CD "
@@ -959,8 +960,8 @@ Function afInsertWH_HatchuNyuryokuKoshin2014(ByVal vArrShokuzaiData,ByVal vHaiso
                         xSql = xSql & "    , WH_発注入力更新2014.ﾕｰｻﾞID "
                         xSql = xSql & ")  "
                         xSql = xSql & "VALUES (  "
-                        xSql = xSql & "    ?"   'SESSIONID
-                        xSql = xSql & "    , ?" '作成日時
+                        xSql = xSql & "    ?"   '作成日時
+                        xSql = xSql & "    , ?" 'AspitID
                         xSql = xSql & "    , ?" '企業CD
                         xSql = xSql & "    , ?" '店舗CD
                         xSql = xSql & "    , ?" '部門CD
@@ -1010,8 +1011,8 @@ Function afInsertWH_HatchuNyuryokuKoshin2014(ByVal vArrShokuzaiData,ByVal vHaiso
                         xSql = xSql & "    , ?" 'ﾕｰｻﾞID
                         xSql = xSql & ")  "
 
-                        Call xParameterList.AddVarchar(Session.SessionID, 20)                               'SESSIONID
                         Call xParameterList.AddVarchar(apstrCreateDateTime, 19)                             '作成日時
+                        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)                              'AspitID
                         Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)                           '企業CD
                         Call xParameterList.AddNumeric(apintTenpoCD, 4, 0)                         '店舗CD
                         Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0)                 '部門CD
@@ -1244,14 +1245,14 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork()
     xSql = xSql & "        AND WK_摘要.発注締ﾌﾗｸﾞ = 0 "
 
     xSql = xSql & "WHERE "
-    xSql = xSql & "    WH_発注入力更新2014.SESSIONID = ? "
-    xSql = xSql & "    AND WH_発注入力更新2014.作成日時 = ? "
+    xSql = xSql & "    WH_発注入力更新2014.作成日時 = ? "
+    xSql = xSql & "    AND WH_発注入力更新2014.AspitID = ? "
     xSql = xSql & "    AND WH_発注入力更新2014.企業CD = ? "
     xSql = xSql & "    AND WH_発注入力更新2014.店舗CD = ? "
     xSql = xSql & "    AND WH_発注入力更新2014.部門CD = ? "
 
-    Call xParameterList.AddVarchar(Session.SessionID, 20)               'SESSIONID
     Call xParameterList.AddVarchar(apstrCreateDateTime, 19)             '作成日時
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)              'AspitID
     Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)           '企業CD
     Call xParameterList.AddNumeric(apintTenpoCD, 4, 0)         '店舗CD
     Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0)         '部門CD
@@ -1346,8 +1347,8 @@ Function afGetWorkData()
     xSql_From = xSql_From & "FROM "
     xSql_From = xSql_From & "    WH_発注入力更新2014 AS W  "
     xSql_From = xSql_From & "WHERE "
-    xSql_From = xSql_From & "    W.SESSIONID = ? "
-    xSql_From = xSql_From & "    AND W.作成日時 = ? "
+    xSql_From = xSql_From & "    W.作成日時 = ? "
+    xSql_From = xSql_From & "    AND W.AspitID = ? "
     xSql_From = xSql_From & "    AND W.企業CD = ? "
     xSql_From = xSql_From & "    AND W.店舗CD = ? "
     xSql_From = xSql_From & "    AND W.部門CD = ? "
@@ -1367,8 +1368,8 @@ Function afGetWorkData()
     'End If
 
 
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID
     Call xParameterList.AddVarchar(apstrCreateDateTime, 19)     '作成日時
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID
     Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   '企業CD
     Call xParameterList.AddNumeric(apintTenpoCD, 4, 0)          '店舗CD
     Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0) '部門CD
@@ -1861,8 +1862,8 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014()
         xSql = xSql & "    , [金額] = ROUND(? * 発注単価 + 0.49,0)"
         xSql = xSql & "    , [更新ﾌﾗｸﾞ] = CASE 検索時発注量 WHEN ? THEN 0 ELSE 1 END "
         xSql = xSql & "WHERE "
-        xSql = xSql & "    [SESSIONID] = ? "
-        xSql = xSql & "    AND [作成日時] = ? "
+        xSql = xSql & "    [作成日時] = ? "
+        xSql = xSql & "    AND [AspitID] = ? "
         xSql = xSql & "    AND [企業CD] = ? "
         xSql = xSql & "    AND [店舗CD] = ? "
         xSql = xSql & "    AND [部門CD] = ? "
@@ -1885,8 +1886,8 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014()
         Call xParameterList.AddMoney(Request("lngHatchuryoCsv"))                '発注量
         Call xParameterList.AddMoney(Request("lngHatchuryoCsv"))                '発注量
 
-        Call xParameterList.AddVarchar(Session.SessionID, 20)                   'SESSIONID
         Call xParameterList.AddVarchar(apstrCreateDateTime, 19)                 '作成日時
+            Call xParameterList.AddVarchar(SESSION("AspitID"), 60)              'AspitID
         Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)               '企業CD
         Call xParameterList.AddNumeric(apintTenpoCD, 4, 0)                      '店舗CD
         Call xParameterList.AddNumeric(Request("intBumonCDCsv"), 4, 0)          '部門CD
