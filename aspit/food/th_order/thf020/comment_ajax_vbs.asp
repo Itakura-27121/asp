@@ -31,7 +31,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 14.11.19 新規作成 by 森川
 '*              : Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 17.4.24  「Request("strLogName")」→「apstrLogName」 by 吉村
-'*              : Rev 21.8.4   No.253 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾                
+'*              : Rev 21.8.4   No.253 No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾                
 '************************************************************************
     '■変数宣言
     Dim apintResultCode	            '処理結果

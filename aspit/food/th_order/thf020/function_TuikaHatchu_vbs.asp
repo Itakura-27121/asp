@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 17.4.24  「Request("strLogName")」→「apstrLogName」 by 吉村
 '*              : Rev 17.10.4  No.17_052 食材マスタの中間テーブル構築(s-768) by 鈴木
 '*              : Rev 19.5.24  No.18_015 軽減税率対応(s-57) - ②受発注：入力機能 by 吉村み
+'*              : Rev 21.8.5   No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾
 '************************************************************************
 
 Function afExecuteTuikaHatchu(ByVal vCreateDateTime _

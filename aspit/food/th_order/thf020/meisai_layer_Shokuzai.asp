@@ -29,6 +29,7 @@
 '*              : Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 17.4.24  「Request("strLogName")」→「apstrLogName」 by 吉村
 '*              : Rev 18.4.2  【保守対応】商品情報レイヤの摘要文言テキストボックスでEnter押下時のエラー対応 by 末永
+'*              : Rev 21.8.5   No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾
 '************************************************************************
 	'■変数宣言
 	Dim apProcessingResult	            '処理結果(P_CON_AJAX_RESULT_～～が格納される)
