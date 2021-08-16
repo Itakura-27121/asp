@@ -52,6 +52,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.6.18  No.19_007 イートアンド新受発注対応 by 松尾
 '*              : Rev 19.10.29 No.19_035 更新後メッセージ調整 by 小川
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*              : Rev 21.8.5   No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾
 '************************************************************************
 	'■変数宣言
 	Dim apProcessingResult	                                    '処理結果(P_CON_AJAX_RESULT_～～が格納される)

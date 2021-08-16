@@ -16,6 +16,7 @@ Response.Clear()
 '*  機能概要    : 明細更新処理時のajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 16.4.6   No.16_013 本部発注入力 新受発注対応 新規作成 by 吉村
+'*              : Rev 21.8.11  No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾  
 '************************************************************************
     Dim apListOfNoShimeTime     '締時間無しによる未処理リスト
     Dim apListOfShimeTimeOver   '締時間またぎエラーによる未処理リスト
