@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 16.5.11  No.16_007 ホンダ開発 新規作成 by 吉村
 '*              : Rev 17.7.26  No.17_042  ソフメリ発注データ取込時のキー項目 by 力久
+'*              : Rev 21.8.16  No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
 
 Function afGetMessage(ByVal vErrorCode)
@@ -164,9 +165,8 @@ Function afUpdateWork_Input_Sub(ByVal vIdx)
     xSql = xSql & "    , [金額] = ROUND(? * 発注単価 + 0.49,0)"
     xSql = xSql & "    , [更新ﾌﾗｸﾞ] = CASE 検索時発注量 WHEN ? THEN 0 ELSE 1 END "
     xSql = xSql & "WHERE "
-    xSql = xSql & "    [SESSIONID] = ? "
-    xSql = xSql & "    AND [作成日時] = ? "
-    xSql = xSql & "    AND [サーバー名] = ? "
+    xSql = xSql & "    [作成日時] = ? "
+    xSql = xSql & "    AND [AspitID] = ? "
     xSql = xSql & "    AND [納品日] = ? "
     xSql = xSql & "    AND [食材CD] = ? "
     xSql = xSql & "    AND [仕入先CD] = ? "
@@ -179,9 +179,8 @@ Function afUpdateWork_Input_Sub(ByVal vIdx)
     Call xParameterList.AddMoney(xcurHacchuAmount)          '発注量
     Call xParameterList.AddMoney(xcurHacchuAmount)          '発注量
 
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID
     Call xParameterList.AddVarchar(xstrNouhinDate, 10)      '納品日
     Call xParameterList.AddVarchar(xstrShokuzaiCd, 13)      '食材CD
     Call xParameterList.AddNumeric(xlngShiiresakiCd, 8, 0)  '仕入先CD

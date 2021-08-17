@@ -17,6 +17,7 @@ Response.Clear()
 '*  備考        : 
 '*  更新履歴    : Rev 16.5.11  No.16_007 ホンダ開発 新規作成 by 田坂
 '*              : Rev 20.6.5   No.139 ホンダ開発様の発注入力における仕様改修の件（s-1063） by 川村
+'*              : Rev 21.8.16  No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
     Dim apListOfShimeTimeOver   '締時間またぎエラーによる未処理リスト
     Dim apListOfExistShimeZumi  '締済みデータありによる未処理リスト
@@ -298,9 +299,8 @@ Function afGetUpdateTargetData(ByRef rDBResult)
     xSql = xSql & "FROM "
     xSql = xSql & "    WH_発注入力更新ソフメリ対応 WITH (NOLOCK)  "
     xSql = xSql & "WHERE "
-    xSql = xSql & "    WH_発注入力更新ソフメリ対応.SESSIONID = ? "
-    xSql = xSql & "    AND WH_発注入力更新ソフメリ対応.作成日時 = ? "
-    xSql = xSql & "    AND WH_発注入力更新ソフメリ対応.サーバー名 = ? "
+    xSql = xSql & "    WH_発注入力更新ソフメリ対応.作成日時 = ? "
+    xSql = xSql & "    AND WH_発注入力更新ソフメリ対応.AspitID = ? "
     xSql = xSql & "    AND "
     xSql = xSql & "    ("
     xSql = xSql & "      ("
@@ -326,9 +326,8 @@ Function afGetUpdateTargetData(ByRef rDBResult)
     xSql = xSql & "    WH_発注入力更新ソフメリ対応.仕入先CD "
     xSql = xSql & "    , WH_発注入力更新ソフメリ対応.配送ﾊﾟﾀｰﾝCD "
     xSql = xSql & "    , WH_発注入力更新ソフメリ対応.納品日 "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時
-    Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID
     
     'SQL発行
     Set rDBResult = cfSelectArrayData(xSql, xParameterList, "afGetUpdateTargetData(kensakuLoad_update.asp)")
@@ -540,16 +539,14 @@ Public Function afCheckShimeZumi(ByVal vlngTenpoCd _
     xSql = xSql & "        FROM "
     xSql = xSql & "            WH_発注入力更新ソフメリ対応 AS W  "
     xSql = xSql & "        WHERE "
-    xSql = xSql & "            W.SESSIONID = ? "
-    xSql = xSql & "            AND W.作成日時 = ? "
-    xSql = xSql & "            AND W.サーバー名 = ? "
+    xSql = xSql & "            W.作成日時 = ? "
+    xSql = xSql & "            AND W.AspitID = ? "
     xSql = xSql & "            AND W.更新ﾌﾗｸﾞ = 1 "
     xSql = xSql & "            AND W.ID <> 'NEW' "
     xSql = xSql & "            AND W.ID = CONVERT(VARCHAR, H.ID) "
     xSql = xSql & "    )  "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID
     
     'SQL発行
     Set xDBResult = cfSelectFirstData(xSql, xParameterList, "afCheckShimeZumi(kensakuLoad_update.asp)")
@@ -624,9 +621,8 @@ Function afCheckUpdateAnotherUser(ByVal vlngTenpoCd _
     xSql = xSql & "        FROM "
     xSql = xSql & "            WH_発注入力更新ソフメリ対応 AS W  "
     xSql = xSql & "        WHERE "
-    xSql = xSql & "            W.SESSIONID = ? "
-    xSql = xSql & "            AND W.作成日時 = ? "
-    xSql = xSql & "            AND W.サーバー名 = ? "
+    xSql = xSql & "            W.作成日時 = ? "
+    xSql = xSql & "            AND W.AspitID = ? "
     xSql = xSql & "            AND (  "
     xSql = xSql & "                (W.更新ﾌﾗｸﾞ = 1)  "
     xSql = xSql & "                AND (  "
@@ -640,9 +636,8 @@ Function afCheckUpdateAnotherUser(ByVal vlngTenpoCd _
     xSql = xSql & "            AND W.納品日 = H.納品日  "
     xSql = xSql & "            AND W.食材CD = H.企業食材CD "
     xSql = xSql & "    )  "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID
     
     'SQL発行
     Set xDBResult = cfSelectFirstData(xSql, xParameterList, "afCheckUpdateAnotherUser(kensakuLoad_update.asp)")
@@ -862,9 +857,8 @@ Function afUpdate_H_HacchuF(ByVal vlngShiiresakiCd _
     xSql = xSql & "FROM "
     xSql = xSql & "    WH_発注入力更新ソフメリ対応 "
     xSql = xSql & "WHERE "
-    xSql = xSql & "    WH_発注入力更新ソフメリ対応.SESSIONID = ? "
-    xSql = xSql & "    AND WH_発注入力更新ソフメリ対応.作成日時 = ? "
-    xSql = xSql & "    AND WH_発注入力更新ソフメリ対応.サーバー名 = ? "
+    xSql = xSql & "    WH_発注入力更新ソフメリ対応.作成日時 = ? "
+    xSql = xSql & "    AND WH_発注入力更新ソフメリ対応.AspitID = ? "
     xSql = xSql & "    AND WH_発注入力更新ソフメリ対応.納品日 = ? "
     xSql = xSql & "    AND WH_発注入力更新ソフメリ対応.仕入先CD = ? "
     xSql = xSql & "    AND WH_発注入力更新ソフメリ対応.配送ﾊﾟﾀｰﾝCD = ? "
@@ -886,9 +880,8 @@ Function afUpdate_H_HacchuF(ByVal vlngShiiresakiCd _
     xSql = xSql & "    WH_発注入力更新ソフメリ対応.仕入先CD "
     xSql = xSql & "    , WH_発注入力更新ソフメリ対応.配送ﾊﾟﾀｰﾝCD "
     xSql = xSql & "    , WH_発注入力更新ソフメリ対応.納品日 "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時
-    Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID
     Call xParameterList.AddVarchar(vstrNouhinDate, 10)          '納品日
     Call xParameterList.AddNumeric(vlngShiiresakiCd, 8, 0)      '仕入先CD
     Call xParameterList.AddNumeric(vlngHaisouPatternCd, 4, 0)   '配送ﾊﾟﾀｰﾝCD
