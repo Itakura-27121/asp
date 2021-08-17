@@ -17,6 +17,7 @@ Response.Clear()
 '*              : Rev 17.7.7 【保守対応】発注数量が0.5以下の場合に空白で表示されてしまう不具合修正(help-1249) by 末永
 '*              : Rev 17.7.26  No.17_042  ソフメリ発注データ取込時のキー項目 by 力久
 '*              : Rev 18.1.26【保守対応】表示順選択時内部エラー対応 by 末永
+'*              : Rev 21.8.16  No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
     
     '--------------------------------------------------------
@@ -138,12 +139,10 @@ Function afDeleteDetailWork_detailLayer()
     'SQL文
     xSql = ""
     xSql = xSql & "DELETE FROM [WH_発注入力更新ソフメリ対応_詳細入力] "
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
-    xSql = xSql & " AND [サーバー名] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
     
     'DELETE実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afDeleteDetailWork_detailLayer(kensakuLoad_detailLayer.asp)")
@@ -215,9 +214,8 @@ Function afInsertDetailWork_detailLayer()
     'SQL文
     xSql = ""
     xSql = xSql & "INSERT INTO [WH_発注入力更新ソフメリ対応_詳細入力] "
-    xSql = xSql & "([SESSIONID]"
-    xSql = xSql & ",[作成日時]"
-    xSql = xSql & ",[サーバー名]"
+    xSql = xSql & "([作成日時]"
+    xSql = xSql & ",[AspitID]"
     xSql = xSql & ",[納品日]"
     xSql = xSql & ",[食材CD]"
     xSql = xSql & ",[仕入先CD]"
@@ -235,9 +233,8 @@ Function afInsertDetailWork_detailLayer()
     xSql = xSql & ",[業者指示]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
-    xSql = xSql & " ワーク.[SESSIONID]"
-    xSql = xSql & ",ワーク.[作成日時]"
-    xSql = xSql & ",ワーク.[サーバー名]"
+    xSql = xSql & " ワーク.[作成日時]"
+    xSql = xSql & ",ワーク.[AspitID]"
     xSql = xSql & ",ワーク.[納品日]"
     xSql = xSql & ",ワーク.[食材CD]"
     xSql = xSql & ",ワーク.[仕入先CD]"
@@ -255,9 +252,8 @@ Function afInsertDetailWork_detailLayer()
     xSql = xSql & ",ワーク.[摘要文言] AS [業者指示]"
     xSql = xSql & " FROM "
     xSql = xSql & "(SELECT"
-    xSql = xSql & " [SESSIONID]"
-    xSql = xSql & ",[作成日時]"
-    xSql = xSql & ",[サーバー名]"
+    xSql = xSql & " [作成日時]"
+    xSql = xSql & ",[AspitID]"
     xSql = xSql & ",[納品日]"
     xSql = xSql & ",[食材CD]"
     xSql = xSql & ",[食材ｶﾅ名]"
@@ -275,15 +271,13 @@ Function afInsertDetailWork_detailLayer()
     xSql = xSql & ",[発注分類CD]"
     xSql = xSql & ",[優先順位]"
     xSql = xSql & " FROM [WH_発注入力更新ソフメリ対応] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
-    xSql = xSql & " AND [サーバー名] = ?"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
     xSql = xSql & " AND [納品日] = ?"
     xSql = xSql & " AND [食材CD] = ?"
     xSql = xSql & " AND [仕入先CD] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
     Call xParameterList.AddVarchar(apdateNouhinDate, 10)    '納品日, varchar(10)
     Call xParameterList.AddVarchar(apstrShokuzaiCd, 13)     '食材CD, varchar(13)
     Call xParameterList.AddNumeric(aplngShiiresaki, 8, 0)   '仕入先CD, numeric(8, 0)
@@ -349,9 +343,8 @@ Function afUpdateWorkByDetailWork_detailLayer()
         xSql = ""
         xSql = xSql & "MERGE [WH_発注入力更新ソフメリ対応_詳細入力] USING "
         xSql = xSql & "(SELECT"
-        xSql = xSql & " [SESSIONID]"
-        xSql = xSql & ",[作成日時]"
-        xSql = xSql & ",[サーバー名]"
+        xSql = xSql & " [作成日時]"
+        xSql = xSql & ",[AspitID]"
         xSql = xSql & ",[納品日]"
         xSql = xSql & ",[食材CD]"
         xSql = xSql & ",[仕入先CD]"
@@ -370,17 +363,14 @@ Function afUpdateWorkByDetailWork_detailLayer()
         xSql = xSql & ",? AS 業者指示"
         Call xParameterList.AddVarchar(xstrInstruction, 60)  '業者指示, varchar(60)
         xSql = xSql & " FROM [WH_発注入力更新ソフメリ対応_詳細入力]"
-        xSql = xSql & " WHERE [SESSIONID] = ?"
-        xSql = xSql & " AND [作成日時] = ?"
-        xSql = xSql & " AND [サーバー名] = ?"
+        xSql = xSql & " WHERE [作成日時] = ?"
+        xSql = xSql & " AND [AspitID] = ?"
         xSql = xSql & " AND [行番号] = 0"
-        Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
-        Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名, varchar(20)
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
         xSql = xSql & ") AS WORK"
-        xSql = xSql & " ON [WH_発注入力更新ソフメリ対応_詳細入力].[SESSIONID] = WORK.SESSIONID"
-        xSql = xSql & " AND [WH_発注入力更新ソフメリ対応_詳細入力].[作成日時] = WORK.作成日時"
-        xSql = xSql & " AND [WH_発注入力更新ソフメリ対応_詳細入力].[サーバー名] = WORK.サーバー名"
+        xSql = xSql & " ON [WH_発注入力更新ソフメリ対応_詳細入力].[作成日時] = WORK.作成日時"
+        xSql = xSql & " AND [WH_発注入力更新ソフメリ対応_詳細入力].[AspitID] = WORK.AspitID"
         xSql = xSql & " AND [WH_発注入力更新ソフメリ対応_詳細入力].[行番号] = WORK.行番号"
         xSql = xSql & " WHEN MATCHED"
         xSql = xSql & " THEN"
@@ -394,9 +384,8 @@ Function afUpdateWorkByDetailWork_detailLayer()
         xSql = xSql & " WHEN NOT MATCHED AND (ISNULL(WORK.[発注量], 0) > 0)"
         xSql = xSql & " THEN"
         xSql = xSql & " INSERT "
-        xSql = xSql & "([SESSIONID]"
-        xSql = xSql & ",[作成日時]"
-        xSql = xSql & ",[サーバー名]"
+        xSql = xSql & "([作成日時]"
+        xSql = xSql & ",[AspitID]"
         xSql = xSql & ",[納品日]"
         xSql = xSql & ",[食材CD]"
         xSql = xSql & ",[仕入先CD]"
@@ -413,9 +402,8 @@ Function afUpdateWorkByDetailWork_detailLayer()
         xSql = xSql & ",[料理名]"
         xSql = xSql & ",[業者指示]"
         xSql = xSql & ") VALUES "
-        xSql = xSql & "(WORK.SESSIONID"
-        xSql = xSql & ",WORK.作成日時"
-        xSql = xSql & ",WORK.サーバー名"
+        xSql = xSql & "(WORK.作成日時"
+        xSql = xSql & ",WORK.AspitID"
         xSql = xSql & ",WORK.納品日"
         xSql = xSql & ",WORK.食材CD"
         xSql = xSql & ",WORK.仕入先CD"
@@ -459,18 +447,16 @@ Function afUpdateWorkByDetailWork_detailLayer()
     xSql = xSql & ",[実施日]"
     xSql = xSql & ",COUNT(*) AS 件数"
     xSql = xSql & " FROM [WH_発注入力更新ソフメリ対応_詳細入力]"
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
-    xSql = xSql & " AND [サーバー名] = ?"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
     xSql = xSql & " GROUP BY"
     xSql = xSql & " [食種名]"
     xSql = xSql & ",[提供時間CD]"
     xSql = xSql & ",[料理名]"
     xSql = xSql & ",[実施日]"
     xSql = xSql & " HAVING COUNT(*) > 1"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
     
     Set xDBResult = cfIsExistData(xSql, xParameterList, "afUpdateWorkByDetailWork_detailLayer(kensakuLoad_detailLayer.asp)")
     Select Case xDBResult.Code
@@ -498,9 +484,8 @@ Function afUpdateWorkByDetailWork_detailLayer()
     xSql = ""
     xSql = xSql & "MERGE [WH_発注入力更新ソフメリ対応] USING "
     xSql = xSql & "(SELECT"
-    xSql = xSql & " 詳細入力.[SESSIONID]"
-    xSql = xSql & ",詳細入力.[作成日時]"
-    xSql = xSql & ",詳細入力.[サーバー名]"
+    xSql = xSql & " 詳細入力.[作成日時]"
+    xSql = xSql & ",詳細入力.[AspitID]"
     xSql = xSql & ",WORKMAIN.[企業CD]"
     xSql = xSql & ",WORKMAIN.[店舗CD]"
     xSql = xSql & ",詳細入力.[納品日]"
@@ -546,14 +531,12 @@ Function afUpdateWorkByDetailWork_detailLayer()
     xSql = xSql & ",詳細入力.[表示時_料理名]"
     xSql = xSql & " FROM [WH_発注入力更新ソフメリ対応_詳細入力] AS 詳細入力"
     xSql = xSql & " INNER JOIN [WH_発注入力更新ソフメリ対応_詳細入力] AS 結合用"
-    xSql = xSql & " ON 結合用.[SESSIONID] = 詳細入力.[SESSIONID]"
-    xSql = xSql & " AND 結合用.[作成日時] = 詳細入力.[作成日時]"
-    xSql = xSql & " AND 結合用.[サーバー名] = 詳細入力.[サーバー名]"
+    xSql = xSql & " ON 結合用.[作成日時] = 詳細入力.[作成日時]"
+    xSql = xSql & " AND 結合用.[AspitID] = 詳細入力.[AspitID]"
     xSql = xSql & " AND 結合用.[行番号] = 0"
     xSql = xSql & " INNER JOIN [WH_発注入力更新ソフメリ対応] AS WORKMAIN"
-    xSql = xSql & " ON WORKMAIN.[SESSIONID] = 結合用.[SESSIONID]"
-    xSql = xSql & " AND WORKMAIN.[作成日時] = 結合用.[作成日時]"
-    xSql = xSql & " AND WORKMAIN.[サーバー名] = 結合用.[サーバー名]"
+    xSql = xSql & " ON WORKMAIN.[作成日時] = 結合用.[作成日時]"
+    xSql = xSql & " AND WORKMAIN.[AspitID] = 結合用.[AspitID]"
     xSql = xSql & " AND WORKMAIN.[納品日] = 結合用.[納品日]"
     xSql = xSql & " AND WORKMAIN.[食材CD] = 結合用.[食材CD]"
     xSql = xSql & " AND WORKMAIN.[仕入先CD] = 結合用.[仕入先CD]"
@@ -564,16 +547,13 @@ Function afUpdateWorkByDetailWork_detailLayer()
     xSql = xSql & " LEFT JOIN [MNT_提供時間]"
     xSql = xSql & " ON [MNT_提供時間].[企業CD] = WORKMAIN.[企業CD]"
     xSql = xSql & " AND [MNT_提供時間].[提供時間CD] = 詳細入力.[提供時間CD]"
-    xSql = xSql & " WHERE 詳細入力.[SESSIONID] = ?"
-    xSql = xSql & " AND 詳細入力.[作成日時] = ?"
-    xSql = xSql & " AND 詳細入力.[サーバー名] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
+    xSql = xSql & " WHERE 詳細入力.[作成日時] = ?"
+    xSql = xSql & " AND 詳細入力.[AspitID] = ?"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
     xSql = xSql & ") AS WORK"
-    xSql = xSql & " ON [WH_発注入力更新ソフメリ対応].[SESSIONID] = WORK.[SESSIONID]"
-    xSql = xSql & " AND [WH_発注入力更新ソフメリ対応].[作成日時] = WORK.[作成日時]"
-    xSql = xSql & " AND [WH_発注入力更新ソフメリ対応].[サーバー名] = WORK.[サーバー名]"
+    xSql = xSql & " ON [WH_発注入力更新ソフメリ対応].[作成日時] = WORK.[作成日時]"
+    xSql = xSql & " AND [WH_発注入力更新ソフメリ対応].[AspitID] = WORK.[AspitID]"
     xSql = xSql & " AND [WH_発注入力更新ソフメリ対応].[納品日] = WORK.[納品日]"
     xSql = xSql & " AND [WH_発注入力更新ソフメリ対応].[食材CD] = WORK.[食材CD]"
     xSql = xSql & " AND [WH_発注入力更新ソフメリ対応].[仕入先CD] = WORK.[仕入先CD]"
@@ -609,9 +589,8 @@ Function afUpdateWorkByDetailWork_detailLayer()
     xSql = xSql & " WHEN NOT MATCHED AND (ISNULL(WORK.[発注量], 0) > 0)"
     xSql = xSql & " THEN"
     xSql = xSql & " INSERT "
-    xSql = xSql & "([SESSIONID]"
-    xSql = xSql & ",[作成日時]"
-    xSql = xSql & ",[サーバー名]"
+    xSql = xSql & "([作成日時]"
+    xSql = xSql & ",[AspitID]"
     xSql = xSql & ",[企業CD]"
     xSql = xSql & ",[店舗CD]"
     xSql = xSql & ",[納品日]"
@@ -653,9 +632,8 @@ Function afUpdateWorkByDetailWork_detailLayer()
     xSql = xSql & ",[料理名]"
     xSql = xSql & ",[自社管理項目]"
     xSql = xSql & ") VALUES "
-    xSql = xSql & "(WORK.[SESSIONID]"
-    xSql = xSql & ",WORK.[作成日時]"
-    xSql = xSql & ",WORK.[サーバー名]"
+    xSql = xSql & "(WORK.[作成日時]"
+    xSql = xSql & ",WORK.[AspitID]"
     xSql = xSql & ",WORK.[企業CD]"
     xSql = xSql & ",WORK.[店舗CD]"
     xSql = xSql & ",WORK.[納品日]"
@@ -756,13 +734,11 @@ Function afGetDetailWorkDataList_detailLayer()
     xSql = xSql & ",[発注量制限数]"
     xSql = xSql & ",[小数発注]"
     xSql = xSql & " FROM [WH_発注入力更新ソフメリ対応] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
-    xSql = xSql & " AND [サーバー名] = ?"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
     xSql = xSql & " AND [食材CD] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
     Call xParameterList.AddVarchar(apstrShokuzaiCd, 13)     '食材CD, varchar(13)
     
     Set apShokuzaiInfoDBResult = cfSelectArrayData(xSql, xParameterList, "afGetDetailWorkDataList_detailLayer(kensakuLoad_detailLayer.asp)")
@@ -822,12 +798,10 @@ Function afGetDetailWorkDataList_detailLayer()
     xSql = xSql & ",[料理名]"       '6
     xSql = xSql & ",[業者指示]"     '7
     xSql = xSql & " FROM [WH_発注入力更新ソフメリ対応_詳細入力] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
-    xSql = xSql & " AND [サーバー名] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
     xSql = xSql & " ORDER BY"
     xSql = xSql & " [行番号]"
     
