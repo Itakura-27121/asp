@@ -328,7 +328,7 @@ Dim xArrCnt
 	afGetJugyoinNm = False
 	
 	'M_社員ﾏｽﾀ取得
-    xSql = "SELECT 氏名 FROM M_社員 "
+    xSql = "SELECT 氏名 FROM M_社員 WITH(NOLOCK) "
     xSql = xSql & " WHERE 表示用社員CD = " & agstrSyainCd
     xSql = xSql & " AND 企業CD IN( " 
       For xIdx = 0 To Ubound(pKigyoCd)
@@ -646,26 +646,26 @@ On Error Resume Next
 	xSql = xSql & " 	人員配置.部署CD, M_部署.部署名称, "
 	xSql = xSql & " 	人員配置.社員CD, M_社員.氏名, M_社員.表示用社員CD "
 
-	xSql = xSql & " from E_勤怠F 人員配置 "
+	xSql = xSql & " from E_勤怠F 人員配置 with(nolock) "
 
-	xSql = xSql & " left join M_企業 on "
+	xSql = xSql & " left join M_企業 with(nolock) on "
 	xSql = xSql & " 	人員配置.企業CD = M_企業.企業CD "
-	xSql = xSql & " left join M_店舗 on "
+	xSql = xSql & " left join M_店舗 with(nolock) on "
 	xSql = xSql & " 	人員配置.企業CD = M_店舗.企業CD and 人員配置.店舗CD = M_店舗.店舗CD "
-	xSql = xSql & " left join M_部署 on "
+	xSql = xSql & " left join M_部署 with(nolock) on "
 	xSql = xSql & " 	人員配置.企業CD = M_部署.企業CD and 人員配置.部署CD = M_部署.部署CD "
-	xSql = xSql & " left join M_社員 on  "
+	xSql = xSql & " left join M_社員 with(nolock) on  "
 	xSql = xSql & " 	人員配置.企業CD = M_社員.企業CD and 人員配置.社員CD = M_社員.社員CD "
 
 	xSql = xSql & " left join ( "
 	xSql = xSql & " 	select 人員配置.企業CD,人員配置.店舗CD,max(人員配置.更新日付) as シフト作成日付 "
-	xSql = xSql & " 	from E_勤怠F 人員配置 left join M_社員 on "
+	xSql = xSql & " 	from E_勤怠F 人員配置 with(nolock) left join M_社員 with(nolock) on "
 	xSql = xSql & " 		人員配置.企業CD = M_社員.企業CD and 人員配置.社員CD = M_社員.社員CD " & xWhere
 	xSql = xSql & " 	group by 人員配置.企業CD,人員配置.店舗CD "
 	xSql = xSql & " ) W_シフト作成日付 on "
 	xSql = xSql & " 	人員配置.企業CD = W_シフト作成日付.企業CD AND 人員配置.店舗CD = W_シフト作成日付.店舗CD "
 	
-	xSql = xSql & " left join VM_勤怠基本勤務区分設定 on  "
+	xSql = xSql & " left join VM_勤怠基本勤務区分設定 with(nolock) on  "
 	xSql = xSql & " 	人員配置.企業CD = VM_勤怠基本勤務区分設定.企業CD and 人員配置.店舗CD = VM_勤怠基本勤務区分設定.店舗CD "
 	xSql = xSql & " 	and 人員配置.勤務区分 = VM_勤怠基本勤務区分設定.区分 "
 	
@@ -703,6 +703,7 @@ Function afUpdateShiftData()
 '*  備考　　　:
 '*  更新履歴　: Rev12.7.9 新規作成 by 佐藤
 '*            : Rev 15.9.14  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*            : Rev 21.8.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 倉元
 '************************************************************************
 On Error Resume Next
 	Dim xSql
@@ -724,8 +725,8 @@ On Error Resume Next
 	afUpdateShiftData = False
 
 	' ワークテーブルに登録されているレコードを取得
-	xSql = "select 作成日時, SESSIONID, 企業CD, 店舗CD, 部署CD, 社員CD, 年月日 "
-	xSql = xSql & " from SVE_ｼﾌﾄ表15日 "
+	xSql = "select SESSIONID, 作成日時, 企業CD, 店舗CD, 部署CD, 社員CD, 年月日 "
+	xSql = xSql & " from SVE_ｼﾌﾄ表15日　with(nolock) "
 	xSql = xSql & " where 作成日時 = '" & agstrSystemDate & "' "
 	xSql = xSql & " and  SESSIONID = '" & agstrSessionID & "' "
 	xSql = xSql & " and サーバー名 = '" & apstrServerName & "' "
@@ -826,6 +827,7 @@ Function afUpdateNinzu()
 '*  備考　　　:
 '*  更新履歴　: Rev12.7.9 新規作成 by 佐藤
 '*            : Rev 15.9.14  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*            : Rev 21.8.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 倉元
 '************************************************************************
 	Dim xSql
 	Dim xSubSql
@@ -846,20 +848,20 @@ Function afUpdateNinzu()
 	xSql = " select E_日別時間別人員F.企業CD, E_日別時間別人員F.店舗CD, E_日別時間別人員F.部署CD "
 	xSql = xSql & ", E_日別時間別人員F.年月日, sum(E_日別時間別人員F.人数) "
 	xSql = xSql & ", M_企業.企業略称, M_店舗.店舗名称, M_部署.部署名称 "
-	xSql = xSql & " from E_日別時間別人員F "
+	xSql = xSql & " from E_日別時間別人員F with(nolock) "
 	xSql = xSql & " inner join ( "
-	xSql = xSql & " 	select 企業CD, 店舗CD, 部署CD from SVE_ｼﾌﾄ表15日 "
+	xSql = xSql & " 	select 企業CD, 店舗CD, 部署CD from SVE_ｼﾌﾄ表15日 with(nolock) "
 	xSql = xSql & " 	where 作成日時 = '" & agstrSystemDate & "' and SESSIONID = '" & agstrSessionID & "' and サーバー名 = '" & apstrServerName & "' "
 	xSql = xSql & " 	group by 企業CD, 店舗CD, 部署CD "
 	xSql = xSql & " ) as SVE_ｼﾌﾄ表15日 on "
 	xSql = xSql & " 	E_日別時間別人員F.企業CD = SVE_ｼﾌﾄ表15日.企業CD and E_日別時間別人員F.店舗CD = SVE_ｼﾌﾄ表15日.店舗CD "
 	xSql = xSql & " 	and E_日別時間別人員F.部署CD = SVE_ｼﾌﾄ表15日.部署CD "
-	xSql = xSql & " left join M_企業 "
+	xSql = xSql & " left join M_企業 with(nolock) "
 	xSql = xSql & " on E_日別時間別人員F.企業CD = M_企業.企業CD "
-	xSql = xSql & " left join M_店舗 "
+	xSql = xSql & " left join M_店舗 with(nolock) "
 	xSql = xSql & " on E_日別時間別人員F.企業CD = M_店舗.企業CD "
 	xSql = xSql & " and E_日別時間別人員F.店舗CD = M_店舗.店舗CD "
-	xSql = xSql & " left join M_部署 "
+	xSql = xSql & " left join M_部署 with(nolock) "
 	xSql = xSql & " on E_日別時間別人員F.企業CD = M_部署.企業CD "
 	xSql = xSql & " and E_日別時間別人員F.部署CD = M_部署.部署CD "
 	xSql = xSql & " where E_日別時間別人員F.年月日 between '" & agstrNengetuFrom & "' and '" & agstrNengetuTo & "' "
@@ -1033,18 +1035,19 @@ On Error Resume Next
     '従業員別のみ
         xSql = xSql & "	     , E_勤怠F.店舗CD AS 所属店舗CD "
     End If
-	xSql = xSql & "   FROM E_勤怠F "
-	xSql = xSql & "   LEFT JOIN VM_勤怠基本勤務区分設定 "
+	xSql = xSql & "   FROM E_勤怠F WITH(NOLOCK) "
+	xSql = xSql & "   LEFT JOIN VM_勤怠基本勤務区分設定 WITH(NOLOCK) "
 	xSql = xSql & "     ON  E_勤怠F.企業CD = VM_勤怠基本勤務区分設定.企業CD "
 	xSql = xSql & "    AND E_勤怠F.店舗CD = VM_勤怠基本勤務区分設定.店舗CD "
 	xSql = xSql & "    AND E_勤怠F.勤務区分 = VM_勤怠基本勤務区分設定.区分 "
-	xSql = xSql & "   LEFT JOIN M_社員 "
-	xSql = xSql & "   ON E_勤怠F.社員CD = M_社員.社員CD "
+	xSql = xSql & "   LEFT JOIN M_社員 WITH(NOLOCK) "
+    xSql = xSql & "     ON E_勤怠F.企業CD = M_社員.企業CD "
+	xSql = xSql & "    AND E_勤怠F.社員CD = M_社員.社員CD "
 	if (apintSearch = "0") then
 	'日別のみ
 		xSql = xSql & " INNER JOIN ( "
 		xSql = xSql & "       SELECT 企業CD,店舗CD,部署CD,年月日,社員CD,勤務区分 "
-		xSql = xSql & "         FROM E_人員配置F "
+		xSql = xSql & "         FROM E_人員配置F WITH(NOLOCK) "
 		xSql = xSql & "        GROUP BY 企業CD,店舗CD,部署CD,年月日,社員CD,勤務区分 "
 		xSql = xSql & "            ) E_人員配置F "
 		xSql = xSql & "    ON E_勤怠F.企業CD = E_人員配置F.企業CD "
@@ -1055,7 +1058,7 @@ On Error Resume Next
 		xSql = xSql & "   AND E_勤怠F.勤務区分 = E_人員配置F.勤務区分 "
     	xSql = xSql & " LEFT JOIN ( "
     	xSql = xSql & "       SELECT 企業CD,年月日,社員CD,SUM(実労働時間) AS 応援時間 "
-		xSql = xSql & "         FROM E_応援F "
+		xSql = xSql & "         FROM E_応援F WITH(NOLOCK) "
 		xSql = xSql & "        GROUP BY 企業CD,年月日,社員CD "
 		xSql = xSql & "            ) 応援F "
 		xSql = xSql & "    ON E_勤怠F.企業CD = 応援F.企業CD "
@@ -1065,8 +1068,8 @@ On Error Resume Next
     '従業員別のみ
         xSql = xSql & " LEFT JOIN ( "
 		xSql = xSql & "       SELECT E_応援F.企業CD,E_応援F.年月日,E_応援F.社員CD,E_応援F.店舗CD,SUM(E_応援F.実労働時間) AS 応援時間, M_社員.表示用社員CD "
-		xSql = xSql & "         FROM E_応援F "
-		xSql = xSql & "         LEFT JOIN M_社員 "
+		xSql = xSql & "         FROM E_応援F WITH(NOLOCK) "
+		xSql = xSql & "         LEFT JOIN M_社員 WITH(NOLOCK) "
 		xSql = xSql & "           ON E_応援F.社員CD = M_社員.社員CD "
 	    xSql = xSql & "        WHERE E_応援F.企業CD = " & aglngKigyoCd
         xSql = xSql & "          AND E_応援F.店舗CD = " & aglngTenpoCd
@@ -1099,7 +1102,7 @@ On Error Resume Next
 	    if (apintSearch = "1") then
 	    '従業員別のみ
     	    xSql = xSql & "       OR EXISTS ("
-    	    xSql = xSql & "              SELECT 'X' FROM E_応援F "
+    	    xSql = xSql & "              SELECT 'X' FROM E_応援F WITH(NOLOCK) "
     	    xSql = xSql & "               WHERE E_勤怠F.企業CD = E_応援F.企業CD "
     	    xSql = xSql & "                 AND E_勤怠F.社員CD = E_応援F.社員CD "
     	    xSql = xSql & "                 AND E_勤怠F.年月日 = E_応援F.年月日 "
@@ -1130,13 +1133,14 @@ On Error Resume Next
     '従業員別のみ
         xSql = xSql & "	     , E_勤怠F.店舗CD AS 所属店舗CD "
     End If
-	xSql = xSql & "	  FROM E_応援F "
-	xSql = xSql & "   LEFT JOIN M_社員 "
-    xSql = xSql & "     ON E_応援F.社員CD = M_社員.社員CD "
+	xSql = xSql & "	  FROM E_応援F WITH(NOLOCK) "
+	xSql = xSql & "   LEFT JOIN M_社員 WITH(NOLOCK) "
+    xSql = xSql & "     ON E_応援F.企業CD = M_社員.企業CD "
+    xSql = xSql & "    AND E_応援F.社員CD = M_社員.社員CD "
 
 	if (apintSearch = "1") then
 	'従業員別のみ
-		xSql = xSql & " INNER JOIN E_勤怠F "
+		xSql = xSql & " INNER JOIN E_勤怠F WITH(NOLOCK) "
 		xSql = xSql & "    ON E_応援F.企業CD = E_勤怠F.企業CD "
 		xSql = xSql & "   AND E_応援F.年月日 = E_勤怠F.年月日 "
 		xSql = xSql & "   AND E_応援F.社員CD = E_勤怠F.社員CD "
@@ -1178,11 +1182,11 @@ On Error Resume Next
 	xSql = xSql & "	      SELECT E_人員配置F.企業CD,E_人員配置F.店舗CD, E_人員配置F.年月日,COUNT(E_人員配置F.企業CD) AS 店舗ｼﾌﾄ人数 "
 	xSql = xSql & "	        FROM ( "
 	xSql = xSql & "	              SELECT E_人員配置F.企業CD,E_人員配置F.店舗CD, E_人員配置F.年月日,E_人員配置F.社員CD,M_社員.表示用社員CD "
-	xSql = xSql & "	                FROM E_人員配置F "
-	xSql = xSql & "                 LEFT JOIN M_社員 "
+	xSql = xSql & "	                FROM E_人員配置F WITH(NOLOCK) "
+	xSql = xSql & "                 LEFT JOIN M_社員 WITH(NOLOCK) "
 	xSql = xSql & "                   ON E_人員配置F.企業CD = M_社員.企業CD "
 	xSql = xSql & "                  AND E_人員配置F.社員CD = M_社員.社員CD "
-	xSql = xSql & "	                LEFT JOIN VM_勤怠基本勤務区分設定 "
+	xSql = xSql & "	                LEFT JOIN VM_勤怠基本勤務区分設定 WITH(NOLOCK) "
 	xSql = xSql & "	                  ON E_人員配置F.企業CD = VM_勤怠基本勤務区分設定.企業CD "
 	xSql = xSql & "	                 AND CASE WHEN M_社員.新店舗開始日 <= E_人員配置F.年月日 THEN M_社員.新店舗CD ELSE M_社員.店舗CD END = VM_勤怠基本勤務区分設定.店舗CD "
 	xSql = xSql & "	                 AND E_人員配置F.勤務区分 = VM_勤怠基本勤務区分設定.区分 "
@@ -1216,11 +1220,11 @@ On Error Resume Next
 	xSql = xSql & "       SELECT E_人員配置F.企業CD,E_人員配置F.店舗CD,E_人員配置F.部署CD,E_人員配置F.年月日,COUNT(E_人員配置F.企業CD) AS 部署ｼﾌﾄ人数"
 	xSql = xSql & "         FROM ( "
 	xSql = xSql & "               SELECT E_人員配置F.企業CD,E_人員配置F.店舗CD, E_人員配置F.年月日,E_人員配置F.部署CD,E_人員配置F.社員CD,M_社員.表示用社員CD "
-	xSql = xSql & "                 FROM E_人員配置F "
-	xSql = xSql & "                 LEFT JOIN M_社員 "
+	xSql = xSql & "                 FROM E_人員配置F WITH(NOLOCK) "
+	xSql = xSql & "                 LEFT JOIN M_社員 WITH(NOLOCK) "
 	xSql = xSql & "                   ON E_人員配置F.企業CD = M_社員.企業CD "
 	xSql = xSql & "                  AND E_人員配置F.社員CD = M_社員.社員CD "
-	xSql = xSql & "                 LEFT JOIN VM_勤怠基本勤務区分設定 "
+	xSql = xSql & "                 LEFT JOIN VM_勤怠基本勤務区分設定 WITH(NOLOCK) "
 	xSql = xSql & "                   ON E_人員配置F.企業CD = VM_勤怠基本勤務区分設定.企業CD "
 	xSql = xSql & "                  AND CASE WHEN M_社員.新店舗開始日 <= E_人員配置F.年月日 THEN M_社員.新店舗CD ELSE M_社員.店舗CD END = VM_勤怠基本勤務区分設定.店舗CD "
 	xSql = xSql & "                  AND E_人員配置F.勤務区分 = VM_勤怠基本勤務区分設定.区分 "
@@ -1253,18 +1257,18 @@ On Error Resume Next
 	xSql = xSql & "   AND 人員配置F.部署CD = W_部署計.部署CD "  
 	xSql = xSql & "   AND 人員配置F.年月日 = W_部署計.年月日 "
 	
-	xSql = xSql & "  LEFT JOIN M_企業 "
+	xSql = xSql & "  LEFT JOIN M_企業 WITH(NOLOCK) "
 	xSql = xSql & "    ON 人員配置F.企業CD = M_企業.企業CD "
 	
-	xSql = xSql & "  LEFT JOIN M_店舗 "
+	xSql = xSql & "  LEFT JOIN M_店舗 WITH(NOLOCK) "
 	xSql = xSql & "    ON 人員配置F.企業CD = M_店舗.企業CD "
 	xSql = xSql & "   AND 人員配置F.店舗CD = M_店舗.店舗CD "
 	
-	xSql = xSql & "  LEFT JOIN M_部署 "
+	xSql = xSql & "  LEFT JOIN M_部署 WITH(NOLOCK) "
 	xSql = xSql & "    ON 人員配置F.企業CD = M_部署.企業CD "
 	xSql = xSql & "   AND 人員配置F.部署CD = M_部署.部署CD "
 	
-	xSql = xSql & "  LEFT JOIN M_社員 "
+	xSql = xSql & "  LEFT JOIN M_社員 WITH(NOLOCK) "
 	xSql = xSql & "    ON 人員配置F.企業CD = M_社員.企業CD "
 	xSql = xSql & "   AND 人員配置F.社員CD = M_社員.社員CD "
 
@@ -1315,6 +1319,7 @@ Function afUpdateWkData()
 '*  備考　　　: 
 '*  更新履歴　: Rev12.7.9 新規作成 by 佐藤
 '*            : Rev 15.9.14  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*            : Rev 21.8.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 倉元
 '************************************************************************
 	Dim xSql
 	Dim xIdx
@@ -1356,7 +1361,7 @@ On Error Resume Next
 	xSql = xSql & "     , 企業名称R  = WK_マスタ.企業名称R"
 
     For xIdx = 1 To 14
-	    xSql = xSql & " , 曜日区分" & xIdx & " = CASE WHEN EXISTS (SELECT * FROM [M_祝祭日] WHERE [M_祝祭日].[年月日] = '" & xYMD & "')"
+	    xSql = xSql & " , 曜日区分" & xIdx & " = CASE WHEN EXISTS (SELECT * FROM [M_祝祭日] WITH(NOLOCK) WHERE [M_祝祭日].[年月日] = '" & xYMD & "')"
 	    xSql = xSql & "                               THEN '2'"
 	    xSql = xSql & "                               WHEN CAST(DATEPART(w, CAST('" & xYMD & "' AS DATETIME)) AS VARCHAR) = '1'"
 	    xSql = xSql & "                               THEN '2'"
@@ -1368,7 +1373,7 @@ On Error Resume Next
         xYMD =  Format(DateAdd("d", 1, xYMD), "yyyy/mm/dd")
     Next
 
-	xSql = xSql & "  FROM SVE_ｼﾌﾄ表15日" 
+	xSql = xSql & "  FROM SVE_ｼﾌﾄ表15日 WITH(NOLOCK)" 
 	xSql = xSql & "  LEFT JOIN"
 	xSql = xSql & "(SELECT WK_TBL.企業CD"
 	xSql = xSql & "     , " & xstrItemKigyoCD_L   & " AS 企業CDL"
@@ -1378,7 +1383,7 @@ On Error Resume Next
 	xSql = xSql & "     , " & xstrItemKigyoDisp_R & " AS 企業名称R"
 	xSql = xSql & "  FROM "
 	xSql = xSql & " (select * "
-	xSql = xSql & "  FROM SVE_ｼﾌﾄ表15日" 
+	xSql = xSql & "  FROM SVE_ｼﾌﾄ表15日 WITH(NOLOCK) " 
 	xSql = xSql & " WHERE 作成日時 = '" & agstrSystemdate & "'"
 	xSql = xSql & "   AND SESSIONID = '" & agstrSessionID & "'"
 	xSql = xSql & "   AND サーバー名 = '" & apstrServerName & "'"
@@ -1435,14 +1440,14 @@ On Error Resume Next
 	xSql = xSql & ",VM_店舗別勤怠設定.時間表示方法 "
     xSql = xSql & "," & cfConvertDecimalToSexagesimalSql("SVE_ｼﾌﾄ表15日.ｼﾌﾄ時間","ｼﾌﾄ時間60")
 	
-    xSql = xSql & " FROM SVE_ｼﾌﾄ表15日"
+    xSql = xSql & " FROM SVE_ｼﾌﾄ表15日 WITH(NOLOCK) "
 
-	xSql = xSql & " LEFT JOIN VM_店舗別勤怠設定"
+	xSql = xSql & " LEFT JOIN VM_店舗別勤怠設定 WITH(NOLOCK) "
 	xSql = xSql & " ON [SVE_ｼﾌﾄ表15日].[企業CD] = [VM_店舗別勤怠設定].[企業CD]"
 	xSql = xSql & " AND [SVE_ｼﾌﾄ表15日].[店舗CD] = [VM_店舗別勤怠設定].[店舗CD]"
 
 
-	xSql = xSql & " LEFT JOIN M_店舗部署設定"
+	xSql = xSql & " LEFT JOIN M_店舗部署設定 WITH(NOLOCK) "
 	xSql = xSql & " ON [SVE_ｼﾌﾄ表15日].[企業CD] = [M_店舗部署設定].[企業CD]"
 	xSql = xSql & " AND [SVE_ｼﾌﾄ表15日].[店舗CD] = [M_店舗部署設定].[店舗CD]"
 	xSql = xSql & " AND [SVE_ｼﾌﾄ表15日].[部署CD] = [M_店舗部署設定].[部署CD]"
@@ -1571,21 +1576,21 @@ Dim xMeisaiData()
     apstrSQL = apstrSQL & "SVE_ｼﾌﾄ表.休憩時間帯3 "
 
 
-    apstrSQL = apstrSQL & " FROM SVE_ｼﾌﾄ表 "
+    apstrSQL = apstrSQL & " FROM SVE_ｼﾌﾄ表 WITH(NOLOCK) "
 
 	'JOIN(VM_店舗別勤怠設定)
-	apstrSQL = apstrSQL & "   LEFT JOIN VM_店舗別勤怠設定 "
+	apstrSQL = apstrSQL & "   LEFT JOIN VM_店舗別勤怠設定 WITH(NOLOCK) "
 	apstrSQL = apstrSQL & "     ON SVE_ｼﾌﾄ表.企業CD = VM_店舗別勤怠設定.企業CD "
 	apstrSQL = apstrSQL & "    AND SVE_ｼﾌﾄ表.店舗CD = VM_店舗別勤怠設定.店舗CD "
 
 	'M_祝祭日マスタ
-	apstrSQL = apstrSQL & "  LEFT JOIN M_祝祭日 "
+	apstrSQL = apstrSQL & "  LEFT JOIN M_祝祭日 WITH(NOLOCK) "
 	apstrSQL = apstrSQL & "    ON SVE_ｼﾌﾄ表.年月日 = M_祝祭日.年月日 "
 
 
     If (Clng(apintFlagManageBusho) = P_CON_BUSHO_MANAGE_FLAG_TENPO) Then
     '店舗単位
-	    apstrSQL = apstrSQL & " LEFT JOIN M_店舗部署設定"
+	    apstrSQL = apstrSQL & " LEFT JOIN M_店舗部署設定 WITH(NOLOCK) "
 		apstrSQL = apstrSQL & " ON [SVE_ｼﾌﾄ表].[企業CD] = [M_店舗部署設定].[企業CD]"
 		apstrSQL = apstrSQL & " AND [SVE_ｼﾌﾄ表].[店舗CD] = [M_店舗部署設定].[店舗CD]"
 		apstrSQL = apstrSQL & " AND [SVE_ｼﾌﾄ表].[部署CD] = [M_店舗部署設定].[部署CD]"
@@ -1616,11 +1621,11 @@ Dim xMeisaiData()
         '部署管理単位    
         If (Clng(apintFlagManageBusho) = P_CON_BUSHO_MANAGE_FLAG_KIGYO) Then
  		    apstrSQL = apstrSQL & "       CASE WHEN SVE_ｼﾌﾄ表.企業CD = " & aglngKigyoCd & " THEN 0 ELSE SVE_ｼﾌﾄ表.企業CD END"
-		    apstrSQL = apstrSQL & "     , SVE_ｼﾌﾄ表.年月日,SVE_ｼﾌﾄ表.応援ﾌﾗｸﾞ,SVE_ｼﾌﾄ表.店舗CD,SVE_ｼﾌﾄ表.部署CD,SVE_ｼﾌﾄ表.表示用社員CD "
+		    apstrSQL = apstrSQL & "     , SVE_ｼﾌﾄ表.年月日,SVE_ｼﾌﾄ表.応援ﾌﾗｸﾞ,SVE_ｼﾌﾄ表.店舗CD,SVE_ｼﾌﾄ表.部署CD "
         Else
         '店舗単位
  		    apstrSQL = apstrSQL & "       CASE WHEN SVE_ｼﾌﾄ表.企業CD = " & aglngKigyoCd & " THEN 0 ELSE SVE_ｼﾌﾄ表.企業CD END"
-		    apstrSQL = apstrSQL & "     , SVE_ｼﾌﾄ表.年月日,SVE_ｼﾌﾄ表.応援ﾌﾗｸﾞ,SVE_ｼﾌﾄ表.店舗CD,ISNULL(M_店舗部署設定.部署表示順,9999),SVE_ｼﾌﾄ表.部署CD,SVE_ｼﾌﾄ表.表示用社員CD "
+		    apstrSQL = apstrSQL & "     , SVE_ｼﾌﾄ表.年月日,SVE_ｼﾌﾄ表.応援ﾌﾗｸﾞ,SVE_ｼﾌﾄ表.店舗CD,ISNULL(M_店舗部署設定.部署表示順,9999),SVE_ｼﾌﾄ表.部署CD "
         End If  
  	end if
  	
