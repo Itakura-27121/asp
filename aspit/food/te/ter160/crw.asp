@@ -1067,10 +1067,11 @@ On Error Resume Next
     elseif (apintSearch = "1") then
     '従業員別のみ
         xSql = xSql & " LEFT JOIN ( "
-		xSql = xSql & "       SELECT E_応援F.企業CD,E_応援F.年月日,E_応援F.社員CD,E_応援F.店舗CD,SUM(E_応援F.実労働時間) AS 応援時間, M_社員.表示用社員CD "
+		xSql = xSql & "       SELECT E_応援F.企業CD,E_応援F.年月日,E_応援F.社員CD,E_応援F.店舗CD,SUM(E_応援F.実労働時間) AS 応援時間 "
 		xSql = xSql & "         FROM E_応援F WITH(NOLOCK) "
 		xSql = xSql & "         LEFT JOIN M_社員 WITH(NOLOCK) "
-		xSql = xSql & "           ON E_応援F.社員CD = M_社員.社員CD "
+		xSql = xSql & "           ON E_応援F.企業CD = M_社員.企業CD "
+		xSql = xSql & "          AND E_応援F.社員CD = M_社員.社員CD "
 	    xSql = xSql & "        WHERE E_応援F.企業CD = " & aglngKigyoCd
         xSql = xSql & "          AND E_応援F.店舗CD = " & aglngTenpoCd
 	    If aglngBusyoCd <> "0" Then
@@ -1080,7 +1081,7 @@ On Error Resume Next
 		    xSql = xSql & "      AND M_社員.表示用社員CD = " & agstrSyainCd
 	    End If
 	    xSql = xSql & "          AND E_応援F.年月日 BETWEEN '" & agstrNengetuFrom & "' AND '" & agstrNengetuTo & "' "
-		xSql = xSql & "     GROUP BY E_応援F.企業CD,E_応援F.年月日,E_応援F.社員CD,E_応援F.店舗CD,M_社員.表示用社員CD "
+		xSql = xSql & "     GROUP BY E_応援F.企業CD,E_応援F.年月日,E_応援F.社員CD,E_応援F.店舗CD "
 		xSql = xSql & "            ) 応援F "
 		xSql = xSql & "    ON E_勤怠F.企業CD = 応援F.企業CD "
 		xSql = xSql & "   AND E_勤怠F.年月日 = 応援F.年月日 "
@@ -1373,7 +1374,7 @@ On Error Resume Next
         xYMD =  Format(DateAdd("d", 1, xYMD), "yyyy/mm/dd")
     Next
 
-	xSql = xSql & "  FROM SVE_ｼﾌﾄ表15日 WITH(NOLOCK)" 
+	xSql = xSql & "  FROM SVE_ｼﾌﾄ表15日" 
 	xSql = xSql & "  LEFT JOIN"
 	xSql = xSql & "(SELECT WK_TBL.企業CD"
 	xSql = xSql & "     , " & xstrItemKigyoCD_L   & " AS 企業CDL"
@@ -1383,7 +1384,7 @@ On Error Resume Next
 	xSql = xSql & "     , " & xstrItemKigyoDisp_R & " AS 企業名称R"
 	xSql = xSql & "  FROM "
 	xSql = xSql & " (select * "
-	xSql = xSql & "  FROM SVE_ｼﾌﾄ表15日 WITH(NOLOCK) " 
+	xSql = xSql & "  FROM SVE_ｼﾌﾄ表15日 " 
 	xSql = xSql & " WHERE 作成日時 = '" & agstrSystemdate & "'"
 	xSql = xSql & "   AND SESSIONID = '" & agstrSessionID & "'"
 	xSql = xSql & "   AND サーバー名 = '" & apstrServerName & "'"
