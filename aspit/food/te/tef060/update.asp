@@ -98,6 +98,8 @@ Dim xInfoIdx
 	'シフト開始時間
 	apstrShiftTime = Request("hidShiftTime")
 	
+    'response.write(Request("hidSyaiCd2"))
+    'response.end
 	'データ件数分繰り返す
 	For xLoopRow = 0 To apintMaxRow
 
@@ -112,13 +114,9 @@ Dim xInfoIdx
 		xPatternCD  = Request("hidPatternCD" & xLoopRow)		'ﾊﾟﾀｰﾝCD
 		xCopyFromToFlg = Request("hidCopyFromToFlg" & xLoopRow)	'複写元先ﾌﾗｸﾞ
 
-        If CStr(xShainCode) <> "" Then
-            '(検索条件の)表示用社員CDから社員CDを取得
-            If Not cfGetNaibuShainCD(xKigyoCode, xShainCode, aplngNaibuSyainCd) Then Exit Function
-        End If
-
 		'ﾜｰｸに登録済みの社員ﾏｽﾀ情報を取得
 		xSql = ""
+        'TODO社員CDを追加
 		xSql = xSql & " SELECT 所属店舗CD "
 		xSql = xSql & "      , 所属店舗名称 "
 		xSql = xSql & "      , 所属部署CD "
@@ -137,13 +135,14 @@ Dim xInfoIdx
 		xSql = xSql & "      , 複写元年月日 "
 		xSql = xSql & "      , ｼﾌﾄﾊﾟﾀｰﾝ略称 "
 		xSql = xSql & "      , 退職者ﾌﾗｸﾞ "
+        xSql = xSql & "      , 社員CD "
 		xSql = xSql & "   FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F "
 		xSql = xSql & "  WHERE SESSIONID = '" & apstrSessionId & "'"
 		xSql = xSql & "    AND 作成日時  = '" & apstrCreateDate & "'"
         xSql = xSql & "    AND サーバー名 = '" & cfGetServerName() & "'"
 		xSql = xSql & "    AND 企業CD = " & xKigyoCode
-        'TODO内部用社員CDに変更
-		xSql = xSql & "    AND 社員CD = " & aplngNaibuSyainCd
+        'TODO表示用社員CDに変更
+		xSql = xSql & "    AND 表示用社員CD = " & xShainCode
 		xSql = xSql & "    AND 年月日 = '" & xDate & "'"
 		Select Case cfMkArraySearchData(xSql, xCnt, xData, False)
 			Case SQL_NG
@@ -160,8 +159,8 @@ Dim xInfoIdx
 					'休み⇒所属店舗・所属部署で登録
 					xRow = cfArrayCount(apstrHaichi,2)
 					ReDim Preserve apstrHaichi(P_CON_UPD_MAX,xRow)	
-                    'TODO内部用社員CDに変更
-					apstrHaichi(P_CON_UPD_SHAIN,xRow) = aplngNaibuSyainCd	'従業員CD
+                    'TODOxData社員CDに変更
+					apstrHaichi(P_CON_UPD_SHAIN,xRow) = xData(18, 0)	'従業員CD
                     'TODO更新　表示用社員CDを追加
 					apstrHaichi(P_CON_UPD_HYOJISHAIN,xRow) = xShainCode	    '表示用従業員CD
 					apstrHaichi(P_CON_UPD_DATE,xRow)  = xDate		'日付
@@ -212,8 +211,8 @@ Dim xInfoIdx
 						If xStime <> "" And xEtime <> "" Then
 							xRow = cfArrayCount(apstrHaichi,2)
 							ReDim Preserve apstrHaichi(P_CON_UPD_MAX,xRow)
-                            'TODO内部用社員CDに変更
-							apstrHaichi(P_CON_UPD_SHAIN,xRow) = aplngNaibuSyainCd	'従業員CD
+                            'TODOxData社員CDに変更
+							apstrHaichi(P_CON_UPD_SHAIN,xRow) = xData(18, 0)	'従業員CD
                             'TODO更新　表示用社員CDを追加
                             apstrHaichi(P_CON_UPD_HYOJISHAIN,xRow) = xShainCode	    '表示用従業員CD
 							apstrHaichi(P_CON_UPD_DATE,xRow)  = xDate		'日付
@@ -247,8 +246,8 @@ Dim xInfoIdx
 						'ﾜｰｸにﾃﾞｰﾀがあるのに、自店舗ﾃﾞｰﾀが無い場合
 						xRow = cfArrayCount(apstrHaichi,2)
 						ReDim Preserve apstrHaichi(P_CON_UPD_MAX,xRow)
-                        'TODO内部用社員CDに変更
-						apstrHaichi(P_CON_UPD_SHAIN,xRow) = aplngNaibuSyainCd	'従業員CD
+                        'TODOxData社員CDに変更
+						apstrHaichi(P_CON_UPD_SHAIN,xRow) = xData(18, 0)	'従業員CD
                         'TODO更新　表示用社員CDを追加
                         apstrHaichi(P_CON_UPD_HYOJISHAIN,xRow) = xShainCode	    '表示用従業員CD
 						apstrHaichi(P_CON_UPD_DATE,xRow)  = xDate		'日付
@@ -306,7 +305,7 @@ On Error Resume Next
 	xBackDate    = ""
 	'●●データ件数分繰り返す●●
 	For xRow = 0 To cfArrayCount(apstrHaichi,2) - 1
-		If xBackShainCd <> apstrHaichi(P_CON_UPD_SHAIN,xRow) Or xBackDate <> apstrHaichi(P_CON_UPD_DATE,xRow) Then
+		If clng(xBackShainCd) <> clng(apstrHaichi(P_CON_UPD_SHAIN,xRow)) Or xBackDate <> apstrHaichi(P_CON_UPD_DATE,xRow) Then
 			'自店舗・自部署ﾃﾞｰﾀを削除する
 			xSql = ""
 			xSql = xSql & " DELETE FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F "
@@ -1927,6 +1926,8 @@ On Error Resume Next
     xInsertSql = xInsertSql & " , 複写ﾌﾗｸﾞ "
 	xInsertSql = xInsertSql & " , ｼﾌﾄﾊﾟﾀｰﾝ略称 "
 	xInsertSql = xInsertSql & " , ｼﾌﾄﾊﾟﾀｰﾝCD "
+    'TODO複写　表示用社員CDを追加
+    xInsertSql = xInsertSql & " , 表示用社員CD "
 	xInsertSql = xInsertSql & " )VALUES( "
     If vCopyKbn then
         '複写元データの場合はWE_ｼﾌﾄﾃﾞｰﾀ更新F_複写が対象
@@ -1978,6 +1979,8 @@ On Error Resume Next
 	    xSql = xSql & " , "  & xMotoShiftData(CON_SHIFT_COPY_FLG,xIdx)	'複写ﾌﾗｸﾞ
 		xSql = xSql & " , '" & xSakiMasterData(CON_PATTERN_NM,0) & "'"		'ｼﾌﾄﾊﾟﾀｰﾝ略称
 		xSql = xSql & " , "  & xMotoShiftData(CON_SHIFT_PATTERN_CD,xIdx)	'ｼﾌﾄﾊﾟﾀｰﾝCD
+        'TODO複写　表示用社員CDを追加
+		xSql = xSql & " , "  & aplngSyainCd		'表示用社員CD
 		xSql = xSql & " ) "
 		'SQL実行
 		objConn.EXECUTE xSql,xCount
@@ -2038,6 +2041,8 @@ On Error Resume Next
         End If
         xSql = xSql & " , '" & xSakiMasterData(CON_PATTERN_NM,0) & "'"		'ｼﾌﾄﾊﾟﾀｰﾝ略称
         xSql = xSql & " , 0"    'ｼﾌﾄﾊﾟﾀｰﾝCD
+        'TODO複写　表示用社員CDを追加
+		xSql = xSql & " , "  & aplngSyainCd		'表示用社員CD
 		xSql = xSql & " ) "
 		'SQL実行
 		objConn.EXECUTE xSql,xCount
@@ -2094,6 +2099,8 @@ On Error Resume Next
     End If
     xSql = xSql & " , '" & xMotoMasterData(CON_PATTERN_NM,0) & "'"		'ｼﾌﾄﾊﾟﾀｰﾝ略称
     xSql = xSql & " , 0"    'ｼﾌﾄﾊﾟﾀｰﾝCD
+    'TODO複写　表示用社員CDを追加
+	xSql = xSql & " , "  & aplngSyainCd		'表示用社員CD
 	xSql = xSql & " ) "
 	'SQL実行
 	objConn.EXECUTE xSql,xCount

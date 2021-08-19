@@ -235,7 +235,7 @@ Dim apRequestDataMap            'パラメータリスト取得用'
 Dim apPageMoveUtil              '画面遷移用'
 Dim apintPageMove               '画面遷移モード'
 
-Dim apstrNaibuShainCD  'M_社員.表示用社員CDからM_社員.社員CDに変換した値
+Dim aplngNaibuSyainCd		'M_社員.表示用社員CDからM_社員.社員CDに変換した値
 %>
 
 

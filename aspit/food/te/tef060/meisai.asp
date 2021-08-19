@@ -269,9 +269,20 @@ Dim xMeisaiJouken
 	apstrDateTo              = Request("hidDateTo")				'対象日付(To)
 	apstrDateCopyS           = Request("hidDateCopyS")			'複写先対象日付(From)
 	apstrDateCopyE           = Request("hidDateCopyE")			'複写先対象日付(To)
+
+    
     If CStr(aplngSyainCd) <> "" Then
+    	aplngNaibuSyainCd = 0 
         '(検索条件の)表示用社員CDから社員CDを取得
-        If Not cfGetNaibuShainCD(aplngLogonKigyoCd, aplngSyainCd, aplngNaibuSyainCd) Then Exit Sub
+        If Not cfGetNaibuShainCD(aplngLogonKigyoCd, aplngSyainCd, aplngNaibuSyainCd) Then 
+        	Call asMakeHtml_Error(99)
+        	Exit Sub 
+        End if
+        '内部用社員CD取得できなかった場合のチェック
+        if clng(aplngNaibuSyainCd) = 0 then
+        	Call asMakeHtml_Error(11)
+        	Exit Sub
+        end if
     End If
     
 	'対象日付
@@ -361,12 +372,21 @@ Dim xMeisaiJouken
 	aplngChangeMotoDate = Request("hidChangeMotoDate")	'入替元年月日
 	aplngChangeSakiCode = Request("hidChangeSakiCode")	'入替先社員CD
 	aplngChangeMotoDateCopyTo = Request("hidChangeMotoDateCopyTo")	'入替元年月日(複写先)
-    'TODO内部用社員CDに変更
+
     If CStr(aplngChangeSakiCode) <> "" Then
+		aplngNaibuSyainCd = 0 
         '(検索条件の)表示用社員CDから社員CDを取得
-        If Not cfGetNaibuShainCD(aplngLogonKigyoCd, aplngChangeSakiCode, aplngNaibuSyainCd) Then Exit Sub
+        If Not cfGetNaibuShainCD(aplngLogonKigyoCd, aplngChangeSakiCode, aplngNaibuSyainCd) Then 
+        	Call asMakeHtml_Error(99)
+        	Exit Sub 
+        End if
+        '内部用社員CD取得できなかった場合のチェック
+        if clng(aplngNaibuSyainCd) = 0 then
+        	Call asMakeHtml_Error(11)
+        	Exit Sub
+        end if
     End If
-	
+    
 	'『年月日⇔従業員』用日付
 	If CStr(apintPhase) = "" Then
 		'初期検索時
@@ -3454,6 +3474,8 @@ Dim xPtTable
 	xSql = xSql & "                 END "
 	xSql = xSql & "         END AS ｼﾌﾄﾊﾟﾀｰﾝ表示順 "
 	xSql = xSql & "     , CASE WHEN W_自申請.勤務区分 IS NULL THEN CASE WHEN W_他申請.勤務区分 IS NULL THEN 0 ELSE 1 END ELSE 0 END AS 申請応援区分"
+    'TODO複写　表示用社員CDを追加
+	xSql = xSql & "     , M_社員.表示用社員CD"
 	If CLng(apintKensakuJouken) = 2 Then
 	    xSql = xSql & "     , CASE WHEN 自労働_複写=0 THEN NULL ELSE 自労働_複写 END AS 労時間_複写"
     	xSql = xSql & "     , W_自配置_複写.勤務区分 AS 勤務区分_複写"
@@ -3466,8 +3488,7 @@ Dim xPtTable
     If (Clng(apintFlagManageBusho) = P_CON_BUSHO_MANAGE_FLAG_TENPO) Then
 	     xSql = xSql & "     , ISNULL(M_店舗部署設定.部署表示順,9999) AS 部署表示順"
     End If
-    'TO-DOにしの　
-    xSql = xSql & "     , 表示用社員CD"
+
 	'FROM
 	xSql = xSql & " FROM M_社員"
 
@@ -4021,7 +4042,6 @@ Dim xPtTable
 
 	    '◆◆人員配置・ｼﾌﾄ申請ﾃﾞｰﾀ取得◆◆
 	    xSql = ""
-        'TODO？表示用社員CDに変更
 	    xSql = xSql & "SELECT 社員CD,WE_ｼﾌﾄﾃﾞｰﾀ更新F.店舗CD,部署CD,出勤時間,退勤時間,1,勤務区分 "
 	    xSql = xSql & " FROM (SELECT * FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F"
 	    xSql = xSql & "        WHERE SESSIONID = '" & apstrSessionId & "'"
@@ -4046,7 +4066,6 @@ Dim xPtTable
 	    xSql = xSql & "   AND E_ｼﾌﾄ申請F.社員CD IN (" & xSyain & ") "
 	    xSql = xSql & "   AND E_ｼﾌﾄ申請F.年月日 = '" & vDate & "' "
 	    xSql = xSql & "   AND VM_勤怠基本勤務区分設定.種別 = 0 "
-        'TODO？表示用社員CDに変更
 	    xSql = xSql & " ORDER BY 社員CD "
 
 	    If CLng(apintKensakuJouken) = 2Then
@@ -4066,7 +4085,6 @@ Dim xPtTable
 	    '複写時
 	    If CLng(apintKensakuJouken) = 2 Then
 	        xSql = ""
-        'TODO？表示用社員CDに変更
 	        xSql = xSql & "SELECT 社員CD,WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写.店舗CD,部署CD,出勤時間,退勤時間,1,勤務区分 "
 	        xSql = xSql & " FROM (SELECT * FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写"
 	        xSql = xSql & "        WHERE SESSIONID = '" & apstrSessionId & "'"
@@ -4080,7 +4098,6 @@ Dim xPtTable
 	        xSql = xSql & "   AND 社員CD IN (" & xSyain & ") "
 	        xSql = xSql & "   AND 年月日 = '" & vDate2 & "' "
 	        xSql = xSql & "   AND VM_勤怠基本勤務区分設定.種別 = 0 "
-        'TODO？表示用社員CDに変更
 	        xSql = xSql & " ORDER BY 社員CD "
 	        '検索データの取得
 	        Select Case cfMkArraySearchData(xSql,apstrHaichiCntCopyFrom,apstrHaichiFCopyFrom,False)
@@ -5711,6 +5728,8 @@ On Error Resume Next
 	            xSql = xSql & ",対象ﾌﾗｸﾞ "
                 xSql = xSql & ",複写元年月日 "
                 xSql = xSql & ",複写ﾌﾗｸﾞ "
+                'TODO複写表示用社員CDを追加
+                xSql = xSql & ",表示用社員CD "
 	            xSql = xSql & ")"
 	            xSql = xSql & " SELECT "
                 Select Case xDataKbn
@@ -5754,6 +5773,8 @@ On Error Resume Next
 	                xSql = xSql & ",1 AS 対象ﾌﾗｸﾞ "
                     xSql = xSql & ",'"  & vDate2 & "' AS 複写元年月日"
                     xSql = xSql & ",0 AS 複写ﾌﾗｸﾞ "
+                    'TODO複写表示用社員CDを追加
+                    xSql = xSql & ",複写元.表示用社員CD "
 	                xSql = xSql & "  FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写 AS 複写元 "
 	                xSql = xSql & "  LEFT JOIN WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写 AS 複写先 "
 	                xSql = xSql & "    ON 複写元.SESSIONID = 複写先.SESSIONID "
@@ -8867,8 +8888,8 @@ Dim xOuen_NG        '"応援不可"
 		    <input type="hidden" id="hidKinmuKbnDefaultCopyTo<%=xRow%>" value="<%= apstrShiftDataCopyTo(P_CON_IDX_KINMUKBN, xRow*2) %>">
 		    <input type="hidden" id="hidKinmuKbnDefaultCopyFrom<%=xRow%>" value="<%= apstrShiftDataCopyFrom(P_CON_IDX_KINMUKBN, xRow*2) %>">
 
-			<input type="hidden" id="hidSyaiCdCopyTo<%=xRow%>"   value="<%= apstrShiftDataCopyTo(P_CON_IDX_SYAINCD, xRow*2)%>">
-			<input type="hidden" id="hidSyaiCdCopyFrom<%=xRow%>" value="<%= apstrShiftDataCopyFrom(P_CON_IDX_SYAINCD, xRow*2)%>">
+			<input type="hidden" id="hidSyaiCdCopyTo<%=xRow%>"   value="<%= apstrShiftDataCopyTo(P_CON_IDX_HYOJISYAINCD, xRow*2)%>">
+			<input type="hidden" id="hidSyaiCdCopyFrom<%=xRow%>" value="<%= apstrShiftDataCopyFrom(P_CON_IDX_HYOJISYAINCD, xRow*2)%>">
 
 			<input type="hidden" id="hidPatternCDCopyTo<%=xRow%>" value="<%= apstrShiftDataCopyTo(P_CON_IDX_SENTAKU, xRow*2) %>">
 			<input type="hidden" id="hidPatternCDCopyFrom<%=xRow%>" value="<%= apstrShiftDataCopyFrom(P_CON_IDX_SENTAKU, xRow*2) %>">
