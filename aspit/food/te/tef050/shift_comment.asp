@@ -130,9 +130,11 @@ Sub asMain()
             apstrTempShainCd = apstrCommentDelShainCd
 
     End Select
-
-    '(検索条件の)表示用社員CDから社員CDを取得
-    If Not cfGetNaibuShainCD(aplngLogonKigyoCd, apstrTempShainCd, apstrNaibuShainCD) Then Exit Sub
+    
+     If CStr(apstrTempShainCd) <> "" Then
+        '(検索条件の)表示用社員CDから社員CDを取得
+        If Not cfGetNaibuShainCD(aplngLogonKigyoCd, apstrTempShainCd, apstrNaibuShainCD) Then Exit Sub
+    End If
 
     '各処理
 	Select Case apstrPhase

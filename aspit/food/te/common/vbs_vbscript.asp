@@ -1039,13 +1039,13 @@ On Error Resume Next
 
 End Function
 
-Function cfGetNaibuShainCD(ByVal vKigyoCd, ByVal vHyojiShainCd, ByRef vNaibuShainCd)
+Function cfGetNaibuShainCD(ByVal vKigyoCd, ByVal vHyojiShainCd, ByRef rNaibuShainCd)
 '************************************************************************
 '*  関数名　　　: Function cfGetNaibuSyainCD()
 '*  機能概要　　: 表示用社員CDを内部用社員CDに変換し、引数で返す
 '*  引数　　　　: vKigyoCd:企業CD
 '*      　　　　: vHyojiShainCd:表示用社員CD
-'*      　　　　: vNaibuShainCd:内部用社員CD(社員CD)
+'*      　　　　: rNaibuShainCd:内部用社員CD(社員CD)
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 21.7.28  新規作成　 by 川上
@@ -1063,15 +1063,14 @@ Function cfGetNaibuShainCD(ByVal vKigyoCd, ByVal vHyojiShainCd, ByRef vNaibuShai
     xSql = xSql & "   WHERE    企業CD =   " & vKigyoCd 
     xSql = xSql & "     AND    表示用社員CD = " & vHyojiShainCd
 
-    Select Case cfGetSearchData(xSql, vNaibuShainCd, False)
+    Select Case cfGetSearchData(xSql, rNaibuShainCd, False)
 		Case SQL_NG
 		'ｴﾗｰ
 			Call csOutputLogTxt(Err.Number, "cfGetNaibuShainCD(vbs_vbscript.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
-			apintErrCd = P_CON_ERR_DB_ERROR
 			Exit Function
 		Case SQL_DATA_NONE
 		'検索ﾃﾞｰﾀ無し
-			apintErrCd = P_CON_ERR_DATA_NONE
+			cfGetNaibuShainCD = true 
 			Exit Function
 		Case SQL_SUCCESS
 	End Select

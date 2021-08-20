@@ -11,6 +11,7 @@
 <!--#INCLUDE FILE="../const.asp"-->
 <!--#INCLUDE FILE="../error.asp"-->
 <!--#INCLUDE FILE="shainAddMeisai_js.asp"-->
+<!--#INCLUDE FILE="../../common/vbs_vbscript.asp"-->
 <%
 '************************************************************************
 '*	ファイル名　: shainAddMeisai.asp
@@ -21,6 +22,7 @@
 '*  　　　　　  : Rev 15.1.16 勤怠シフト改修５次 by 内田
 '*  　　　　　  : Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*              : Rev 16.4.1  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 佐藤
+'*              : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 
 'メイン画面からの引継
@@ -94,6 +96,7 @@ Sub asMain()
 '*  　　　　  : Rev 14.09.22 勤怠シフト改修三次 by 内田
 '*  　　　　　: Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*            : Rev 16.4.1  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 佐藤
+'*            : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xIdx
 Dim xKanriKubun
@@ -164,6 +167,12 @@ Dim xKanriKubun
 	apintKensakuHoukou = Request("hidKensakuHoukou")'検索方向
 	aplngClickShainCd  = Request("hidClickShainCd")	'選択した社員CD
 	Set objBASP = Nothing
+    If CStr(aplngClickShainCd) <> "" Then
+        '(検索条件の)表示用社員CDから社員CDを取得
+        'TODO18内部用社員CDに変更
+        If Not cfGetNaibuShainCD(aplngSelKigyoCd, aplngClickShainCd, aplngNaibuSyainCd) Then Exit Sub
+    End If
+
 	
 	'●●ﾜｰｸ更新処理●●
 	If CStr(apintPhase) = "1" Then
@@ -435,6 +444,8 @@ Dim xTaishoDate
 	xSql = "  SELECT M_社員.社員CD "
 	xSql = xSql & ", M_社員.氏名 "
 	xSql = xSql & ", M_社員.応援ﾌﾗｸﾞ "
+    'TODO18　表示用社員CDを追加
+	xSql = xSql & ", M_社員.表示用社員CD "
 	xSql = xSql & "  FROM ( " & xShainSql & ") M_社員 "
 	xSql = xSql & "  LEFT JOIN M_店舗詳細"
 	xSql = xSql & "    ON M_社員.企業CD = M_店舗詳細.企業CD"
@@ -445,12 +456,14 @@ Dim xTaishoDate
 	If CStr(apintShainSpanFlg) = "1" Then
 	'値指定
 		If Clng(aplngShainCdFrom) <> 0 Then
-		xSql = xSql & "   AND M_社員.社員CD = " & aplngShainCdFrom
+        'TODO表示用社員CDに変更
+		xSql = xSql & "   AND M_社員.表示用社員CD = " & aplngShainCdFrom
 		End If
 	Else
 	'範囲指定
-	xSql = xSql & "   AND M_社員.社員CD >= " & aplngShainCdFrom
-	xSql = xSql & "   AND M_社員.社員CD <= " & aplngShainCdTo
+    'TODO表示用社員CDに変更
+	xSql = xSql & "   AND M_社員.表示用社員CD >= " & aplngShainCdFrom
+	xSql = xSql & "   AND M_社員.表示用社員CD <= " & aplngShainCdTo
 	End If
 	xSql = xSql & "   AND M_社員.入社年月日 <= '" & xTaishoDate & "'"
 	xSql = xSql & "   AND (M_社員.退社年月日 >= '" & xTaishoDate & "' OR M_社員.退社年月日 IS NULL OR M_社員.退社年月日='')"
@@ -501,7 +514,8 @@ Dim xTaishoDate
 	xSql = xSql & "             ELSE '9999/99/99' END)>='" & apstrBaseDate & "'"
 	'ORDER BY
 	xSql = xSql & " ORDER BY M_社員.応援ﾌﾗｸﾞ "
-	xSql = xSql & "        , M_社員.社員CD"
+    'TODO表示用社員CDに変更
+	xSql = xSql & "        , M_社員.表示用社員CD"
 	'検索データの取得
 	objConn.CommandTimeout = 60
 	apintShainResult = cfMkSearchTbl(xSql, apintKensakuHoukou, CLng(apintSelKensu), aplngRcdNum, aplntShainCnt, apstrShainData, False)
@@ -705,6 +719,9 @@ Const CON_KANRI_3     = 16	'管理区分名称3
 Const CON_COMMENT     = 17	'ｺﾒﾝﾄ
 Const CON_COMMENT_FLG = 18	'ｺﾒﾝﾄﾌﾗｸﾞ
 Const CON_PATTERN_NM  = 19	'ｼﾌﾄﾊﾟﾀｰﾝ略称
+'TODO18 表示用社員CDを追加
+Const CON_HYOJISHAIN_CD    = 20	'表示用社員CD
+
 
 
 On Error Resume Next
@@ -770,6 +787,8 @@ On Error Resume Next
 	xSql = xSql & "         ELSE '' "
 	xSql = xSql & "         END "
 	xSql = xSql & "     END AS ﾊﾟﾀｰﾝ略称 "
+    'TODO18 表示用社員CDを追加
+    xSql = xSql & ",M_社員.表示用社員CD "
 	xSql = xSql & "  FROM M_社員 "
 	'JOIN(M_店舗)
 	xSql = xSql & "  LEFT JOIN M_店舗 "
@@ -815,7 +834,7 @@ On Error Resume Next
     xSql = xSql & "   AND M_ｼﾌﾄﾊﾟﾀｰﾝ.表示制御区分 = 0 "
 	'WHERE
 	xSql = xSql & " WHERE M_社員.企業CD = " & aplngSelKigyoCd
-	xSql = xSql & "   AND M_社員.社員CD = " & aplngClickShainCd
+	xSql = xSql & "   AND M_社員.社員CD = " & aplngNaibuSyainCd
 	Select Case cfMkArraySearchData(xSql, xCount, xData, False)
 		Case SQL_NG
 		'DBｴﾗｰ
@@ -885,7 +904,9 @@ On Error Resume Next
 	    xSql = xSql & " ,複写元年月日 "
 	    xSql = xSql & " ,複写ﾌﾗｸﾞ "
 	End If
-	xSql = xSql & " ,対象ﾌﾗｸﾞ) "
+	xSql = xSql & " ,対象ﾌﾗｸﾞ "
+    'TODO18 表示用社員CDを追加
+    xSql = xSql & " ,表示用社員CD) "
 	If xShiftExistFlg = True Then
 		xSql = xSql & " SELECT "
 		xSql = xSql & "'"  & apstrSessionID & "' AS SESSIONID "
@@ -937,6 +958,8 @@ On Error Resume Next
 	        xSql = xSql & ",1 AS 複写ﾌﾗｸﾞ "
 	    End If
 		xSql = xSql & ",1 AS 対象ﾌﾗｸﾞ "
+        'TODO18 表示用社員CDを追加
+        xSql = xSql & ","  & xData(CON_HYOJISHAIN_CD,0) & " AS 表示用社員CD "
 		xSql = xSql & "  FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F "
 		xSql = xSql & " INNER JOIN E_人員配置F "
 		xSql = xSql & "    ON E_人員配置F.企業CD = " & aplngSelKigyoCd
@@ -1049,6 +1072,8 @@ On Error Resume Next
 	        xSql = xSql & ",1 AS 複写ﾌﾗｸﾞ "
 	    End If
 		xSql = xSql & ",1 AS 対象ﾌﾗｸﾞ "
+        'TODO18 表示用社員CDを追加
+        xSql = xSql & ","  & xData(CON_HYOJISHAIN_CD,0) & " AS 表示用社員CD "
 		xSql = xSql & "  FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F"
 		xSql = xSql & " WHERE SESSIONID = '" & apstrSessionID & "'"
 		xSql = xSql & "   AND 作成日時 = '" & apstrCreateDate & "'"
@@ -1058,6 +1083,7 @@ On Error Resume Next
     	ElseIf vKbn = P_CON_ADD_SAKI Then
 		    xSql = xSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F.複写ﾌﾗｸﾞ = 1"
 		End If
+        
 	End If
 	
 	If vKbn = P_CON_ADD_MOTO or vKbn = P_CON_ADD_SAKI Then
@@ -1164,12 +1190,12 @@ Dim xShainClass
 		End If%>
 	<tr>
 		<td class="<%= xShainClass %> cell_right">
-			<a href="javascript:void(0);" onclick="asClickShainCodeName('<%= aplngShainCode %>',<%= apstrShainData(0,xIdx) %>);">
-			<%= apstrShainData(0,xIdx) %>
+			<a href="javascript:void(0);" onclick="asClickShainCodeName('<%= aplngShainCode %>',<%= apstrShainData(3,xIdx) %>);">
+			<%= apstrShainData(3,xIdx) %>
 			</a>
 		</td>
 		<td class="<%= xShainClass %> cell_left">
-			<a href="javascript:void(0);" onclick="asClickShainCodeName('<%= aplngShainCode %>',<%= apstrShainData(0,xIdx) %>);">
+			<a href="javascript:void(0);" onclick="asClickShainCodeName('<%= aplngShainCode %>',<%= apstrShainData(3,xIdx) %>);">
 			<%= apstrShainData(1,xIdx) %>
 			</a>
 		</td>

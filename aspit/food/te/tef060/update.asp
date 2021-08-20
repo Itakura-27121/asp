@@ -1,4 +1,5 @@
 <!-- update.asp -->
+<!--#INCLUDE FILE="../common/vbs_vbscript.asp"-->
 <%
 '************************************************************************
 '*	ファイル名　: update.asp
@@ -9,6 +10,7 @@
 '*  　　　　　　: Rev 12.9.14  新勤怠4次フェーズ対応 by 神田
 '*  　　　　　　: Rev 14.9.22 勤怠シフト改修三次 by 内田
 '*  　　　　　  : Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*              : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 %>
 
@@ -48,8 +50,10 @@ Const P_CON_UPD_TAISHO_FLG= 26	'対象ﾌﾗｸﾞ
 Const P_CON_UPD_KINMU_KBN = 27	'勤務区分('I'or'O'付き)
 Const P_CON_UPD_COPY_FLG  = 28	'複写ﾌﾗｸﾞ
 Const P_CON_UPD_SHIFT_CD  = 29	'ｼﾌﾄﾊﾟﾀｰﾝCD
+'TODO更新　表示用社員CDを追加
+Const P_CON_UPD_HYOJISHAIN = 30	'表示用従業員CD
 
-Const P_CON_UPD_MAX   = 29
+Const P_CON_UPD_MAX   = 30
 %>
 
 <%
@@ -62,6 +66,7 @@ Function afGetData()
 '*  備考　　　: 
 '*  更新履歴　: Rev 11.12.13 新規作成 by 神田
 '*  　　　　　: Rev 14.9.22 勤怠シフト改修三次 by 内田
+'*            : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xShainCode	'従業員CD
 Dim xDate		'日付
@@ -93,8 +98,11 @@ Dim xInfoIdx
 	'シフト開始時間
 	apstrShiftTime = Request("hidShiftTime")
 	
+    'response.write(Request("hidSyaiCd2"))
+    'response.end
 	'データ件数分繰り返す
 	For xLoopRow = 0 To apintMaxRow
+
 		xShainCode  = Request("hidSyaiCd" & xLoopRow)			'従業員CD
 		xDate       = Request("hidDay" & xLoopRow)				'日付
 		xKinmuKubun = Trim(Request("hidKinmuKubun" & xLoopRow))	'勤務区分
@@ -108,6 +116,7 @@ Dim xInfoIdx
 
 		'ﾜｰｸに登録済みの社員ﾏｽﾀ情報を取得
 		xSql = ""
+        'TODO社員CDを追加
 		xSql = xSql & " SELECT 所属店舗CD "
 		xSql = xSql & "      , 所属店舗名称 "
 		xSql = xSql & "      , 所属部署CD "
@@ -126,12 +135,14 @@ Dim xInfoIdx
 		xSql = xSql & "      , 複写元年月日 "
 		xSql = xSql & "      , ｼﾌﾄﾊﾟﾀｰﾝ略称 "
 		xSql = xSql & "      , 退職者ﾌﾗｸﾞ "
+        xSql = xSql & "      , 社員CD "
 		xSql = xSql & "   FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F "
 		xSql = xSql & "  WHERE SESSIONID = '" & apstrSessionId & "'"
 		xSql = xSql & "    AND 作成日時  = '" & apstrCreateDate & "'"
         xSql = xSql & "    AND サーバー名 = '" & cfGetServerName() & "'"
 		xSql = xSql & "    AND 企業CD = " & xKigyoCode
-		xSql = xSql & "    AND 社員CD = " & xShainCode
+        'TODO表示用社員CDに変更
+		xSql = xSql & "    AND 表示用社員CD = " & xShainCode
 		xSql = xSql & "    AND 年月日 = '" & xDate & "'"
 		Select Case cfMkArraySearchData(xSql, xCnt, xData, False)
 			Case SQL_NG
@@ -148,7 +159,10 @@ Dim xInfoIdx
 					'休み⇒所属店舗・所属部署で登録
 					xRow = cfArrayCount(apstrHaichi,2)
 					ReDim Preserve apstrHaichi(P_CON_UPD_MAX,xRow)	
-					apstrHaichi(P_CON_UPD_SHAIN,xRow) = xShainCode	'従業員CD
+                    'TODOxData社員CDに変更
+					apstrHaichi(P_CON_UPD_SHAIN,xRow) = xData(18, 0)	'従業員CD
+                    'TODO更新　表示用社員CDを追加
+					apstrHaichi(P_CON_UPD_HYOJISHAIN,xRow) = xShainCode	    '表示用従業員CD
 					apstrHaichi(P_CON_UPD_DATE,xRow)  = xDate		'日付
 					apstrHaichi(P_CON_UPD_KIGYO,xRow) = xKigyoCode	'企業CD
 					apstrHaichi(P_CON_UPD_TENPO,xRow) = xData(0, 0)	'店舗CD
@@ -197,7 +211,10 @@ Dim xInfoIdx
 						If xStime <> "" And xEtime <> "" Then
 							xRow = cfArrayCount(apstrHaichi,2)
 							ReDim Preserve apstrHaichi(P_CON_UPD_MAX,xRow)
-							apstrHaichi(P_CON_UPD_SHAIN,xRow) = xShainCode	'従業員CD
+                            'TODOxData社員CDに変更
+							apstrHaichi(P_CON_UPD_SHAIN,xRow) = xData(18, 0)	'従業員CD
+                            'TODO更新　表示用社員CDを追加
+                            apstrHaichi(P_CON_UPD_HYOJISHAIN,xRow) = xShainCode	    '表示用従業員CD
 							apstrHaichi(P_CON_UPD_DATE,xRow)  = xDate		'日付
 							apstrHaichi(P_CON_UPD_KIGYO,xRow) = xKigyoCode	'企業CD
 							apstrHaichi(P_CON_UPD_TENPO,xRow) = xTenpoCode	'店舗CD
@@ -229,7 +246,10 @@ Dim xInfoIdx
 						'ﾜｰｸにﾃﾞｰﾀがあるのに、自店舗ﾃﾞｰﾀが無い場合
 						xRow = cfArrayCount(apstrHaichi,2)
 						ReDim Preserve apstrHaichi(P_CON_UPD_MAX,xRow)
-						apstrHaichi(P_CON_UPD_SHAIN,xRow) = xShainCode	'従業員CD
+                        'TODOxData社員CDに変更
+						apstrHaichi(P_CON_UPD_SHAIN,xRow) = xData(18, 0)	'従業員CD
+                        'TODO更新　表示用社員CDを追加
+                        apstrHaichi(P_CON_UPD_HYOJISHAIN,xRow) = xShainCode	    '表示用従業員CD
 						apstrHaichi(P_CON_UPD_DATE,xRow)  = xDate		'日付
 						apstrHaichi(P_CON_UPD_KIGYO,xRow) = xKigyoCode	'企業CD
 						apstrHaichi(P_CON_UPD_TENPO,xRow) = xTenpoCode	'店舗CD
@@ -268,6 +288,7 @@ Function afUpdData()
 '*  戻り値　　: True:処理成功 / False:処理失敗
 '*  備考　　　: 
 '*  更新履歴　: Rev 11.12.13 新規作成 by 神田
+'*            : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xBackShainCd
 Dim xBackDate
@@ -284,7 +305,7 @@ On Error Resume Next
 	xBackDate    = ""
 	'●●データ件数分繰り返す●●
 	For xRow = 0 To cfArrayCount(apstrHaichi,2) - 1
-		If xBackShainCd <> apstrHaichi(P_CON_UPD_SHAIN,xRow) Or xBackDate <> apstrHaichi(P_CON_UPD_DATE,xRow) Then
+		If clng(xBackShainCd) <> clng(apstrHaichi(P_CON_UPD_SHAIN,xRow)) Or xBackDate <> apstrHaichi(P_CON_UPD_DATE,xRow) Then
 			'自店舗・自部署ﾃﾞｰﾀを削除する
 			xSql = ""
 			xSql = xSql & " DELETE FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F "
@@ -378,6 +399,8 @@ On Error Resume Next
 			xSql = xSql & ", 退職者ﾌﾗｸﾞ "
 			xSql = xSql & ", 複写ﾌﾗｸﾞ "
 			xSql = xSql & ", ｼﾌﾄﾊﾟﾀｰﾝCD "
+            'TODO更新　表示用社員CDを追加
+			xSql = xSql & ", 表示用社員CD "
 			xSql = xSql & ") VALUES ("
 			xSql = xSql & " '" & apstrSessionId & "'"
 			xSql = xSql & ",'" & apstrCreateDate & "'"
@@ -418,6 +441,8 @@ On Error Resume Next
 			xSql = xSql & "," & apstrHaichi(P_CON_UPD_TAISHOKUSHA_FLG,xRow)	    '退職者ﾌﾗｸﾞ
 			xSql = xSql & "," & apstrHaichi(P_CON_UPD_COPY_FLG,xRow)	        '複写ﾌﾗｸﾞ
 			xSql = xSql & "," & apstrHaichi(P_CON_UPD_SHIFT_CD,xRow)	        'ｼﾌﾄﾊﾟﾀｰﾝCD
+            'TODO更新　表示用社員CDを追加
+			xSql = xSql & ","  & apstrHaichi(P_CON_UPD_HYOJISHAIN,xRow)         '表示用社員CD
 			xSql = xSql & ")"
 			'SQL実行
 			objConn.EXECUTE xSql
@@ -531,6 +556,7 @@ Function afChangeWorkUpdate()
 '*  備考　　　: 
 '*  更新履歴　: Rev 11.12.13 新規作成 by 神田
 '*  　　　　  : Rev 14.9.22 勤怠シフト改修三次 by 内田
+'*            : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xInsertSql
@@ -588,7 +614,8 @@ On Error Resume Next
 
 '★★①入替先ﾃﾞｰﾀの取得★★
 	'◆◆ﾜｰｸにﾃﾞｰﾀが存在するか◆◆
-	Select Case afSearchWEShiftDataExist(apstrSessionID, apstrCreateDate, aplngSelKigyoCd, aplngChangeSakiCode, xTaishoDate, aplngSelTenpoCd, aplngSelBusyoCd, 2, true)
+    'TODO内部用社員CDに変更
+	Select Case afSearchWEShiftDataExist(apstrSessionID, apstrCreateDate, aplngSelKigyoCd, aplngNaibuSyainCd, xTaishoDate, aplngSelTenpoCd, aplngSelBusyoCd, 2, true)
 		Case SQL_NG
 		'DBｴﾗｰ
 			Call asMakeHtml_Error(99)
@@ -691,7 +718,8 @@ On Error Resume Next
 	        xSql = xSql & "   AND M_ｼﾌﾄﾊﾟﾀｰﾝ.表示制御区分 = 0 "
 			'WHERE
 			xSql = xSql & " WHERE M_社員.企業CD = " & aplngSelKigyoCd
-			xSql = xSql & "   AND M_社員.社員CD = " & aplngChangeSakiCode
+            'TODO内部用社員CDに変更
+			xSql = xSql & "   AND M_社員.社員CD = " & aplngNaibuSyainCd
 			Select Case cfMkArraySearchData(xSql, xCount, xSakiMasterData, False)
 				Case SQL_NG
 				'DBｴﾗｰ
@@ -758,7 +786,8 @@ On Error Resume Next
 	        xSql = xSql & "                 ON E_応援F.企業CD = M_社員.企業CD "
 	        xSql = xSql & "                AND E_応援F.社員CD = M_社員.社員CD "
 	        xSql = xSql & "              WHERE E_応援F.企業CD = " & aplngSelKigyoCd
-	        xSql = xSql & "                AND E_応援F.社員CD = " & aplngChangeSakiCode
+            'TODO内部用社員CDに変更
+	        xSql = xSql & "                AND E_応援F.社員CD = " & aplngNaibuSyainCd
 	        xSql = xSql & "                AND E_応援F.年月日 = '" & xTaishoDate & "'"
 	        xSql = xSql & "                AND E_応援F.店舗CD = " & aplngSelTenpoCd
             If aplngSelBusyoCd <> "NOSELECT" Then
@@ -776,7 +805,8 @@ On Error Resume Next
 	        xSql = xSql & "   AND ｼﾌﾄﾊﾟﾀｰﾝ_応援.ﾊﾟﾀｰﾝCD = E_応援F.ｼﾌﾄﾊﾟﾀｰﾝCD"
 	        xSql = xSql & "   AND ｼﾌﾄﾊﾟﾀｰﾝ_応援.表示制御区分 = 0"
 			xSql = xSql & "  WHERE E_人員配置F.企業CD = " & aplngSelKigyoCd
-			xSql = xSql & "    AND E_人員配置F.社員CD = " & aplngChangeSakiCode
+            'TODO内部用社員CDに変更
+			xSql = xSql & "    AND E_人員配置F.社員CD = " & aplngNaibuSyainCd
 			xSql = xSql & "    AND E_人員配置F.年月日 = '" & xTaishoDate & "'"
 			xSql = xSql & "    AND CASE WHEN E_人員配置F.店舗CD = " & aplngSelTenpoCd
 			If aplngSelBusyoCd <> "NOSELECT" Then
@@ -800,13 +830,15 @@ On Error Resume Next
 		Case SQL_SUCCESS
 		'ﾃﾞｰﾀ有り⇒ﾜｰｸからﾃﾞｰﾀ取得
 			'●●ﾏｽﾀﾃﾞｰﾀ取得●●
+            'TODO内部用社員CDに変更
 			If Not afGetMasterData_FromWorkTable(apstrSessionID, apstrCreateDate, aplngSelKigyoCd _
-			                                     , aplngChangeSakiCode, xTaishoDate _
+			                                     , aplngNaibuSyainCd, xTaishoDate _
 			                                     , aplngSelTenpoCd, aplngSelBusyoCd, false, xSakiMasterData) Then Exit Function
 
 			'●●ｼﾌﾄﾃﾞｰﾀ(自店舗・自部署ﾃﾞｰﾀ)取得●●
+            'TODO内部用社員CDに変更
 			If Not afGetShiftData_FromWorkTable(apstrSessionID, apstrCreateDate, aplngSelKigyoCd _
-			                                    , aplngChangeSakiCode, xTaishoDate _
+			                                    , aplngNaibuSyainCd, xTaishoDate _
 			                                    , aplngSelTenpoCd, aplngSelBusyoCd, false, xSakiShiftData) Then Exit Function
 
 	End Select
@@ -825,7 +857,8 @@ On Error Resume Next
 '★★③入替先・入替元ﾃﾞｰﾀの削除★★
 
 	'◆◆入替先ﾃﾞｰﾀを削除◆◆
-	If Not afDeleteChangeData(apstrSessionId, apstrCreateDate, aplngSelKigyoCd, aplngChangeSakiCode _
+    'TODO内部用社員CDに変更
+	If Not afDeleteChangeData(apstrSessionId, apstrCreateDate, aplngSelKigyoCd, aplngNaibuSyainCd _
 	                          , xTaishoDate, aplngSelTenpoCd, aplngSelBusyoCd, false) Then Exit Function
 
 	'◆◆入替元ﾃﾞｰﾀを削除◆◆
@@ -885,7 +918,8 @@ On Error Resume Next
 		xSql = xSql & " , '" & apstrCreateDate & "'"	'作成日時
 		xSql = xSql & " , '" & cfGetServerName() & "'"	'サーバー名
 		xSql = xSql & " , "  & aplngSelKigyoCd			'企業CD
-		xSql = xSql & " , "  & aplngChangeSakiCode		'社員CD
+        'TODO内部用社員CDに変更
+		xSql = xSql & " , "  & aplngNaibuSyainCd		'社員CD
 		xSql = xSql & " , '" & xTaishoDate & "'"		'年月日
 		xSql = xSql & " , "  & xSakiMasterData(CON_TENPO_CD,0)	'店舗CD
 		xSql = xSql & " , "  & xSakiMasterData(CON_BUSHO_CD,0)	'部署CD
@@ -931,7 +965,7 @@ On Error Resume Next
 	If xShiftCount = 0 Then
 		'登録するシフトが一件も無い場合
 		'◆◆ﾜｰｸにﾃﾞｰﾀが存在するか◆◆
-		Select Case afSearchWEShiftDataExist(apstrSessionID, apstrCreateDate, aplngSelKigyoCd, aplngChangeSakiCode, aplngChangeMotoDate, aplngSelTenpoCd, aplngSelBusyoCd, 2, true)
+		Select Case afSearchWEShiftDataExist(apstrSessionID, apstrCreateDate, aplngSelKigyoCd, aplngNaibuSyainCd, aplngChangeMotoDate, aplngSelTenpoCd, aplngSelBusyoCd, 2, true)
 			Case SQL_NG
 			'DBｴﾗｰ
 				Call asMakeHtml_Error(99)
@@ -945,7 +979,8 @@ On Error Resume Next
 				xSql = xSql & " , '" & apstrCreateDate & "'"	'作成日時
         		xSql = xSql & " , '" & cfGetServerName() & "'"	'サーバー名
 				xSql = xSql & " , "  & aplngSelKigyoCd			'企業CD
-				xSql = xSql & " , "  & aplngChangeSakiCode		'社員CD
+                'TODO内部用社員CDに変更
+				xSql = xSql & " , "  & aplngNaibuSyainCd		'社員CD
 				xSql = xSql & " , '" & xTaishoDate & "'"		'年月日
 				xSql = xSql & " , "  & xSakiMasterData(CON_TENPO_CD,0)	'店舗CD
 				xSql = xSql & " , "  & xSakiMasterData(CON_BUSHO_CD,0)	'部署CD
@@ -1609,6 +1644,7 @@ Function afSubstituteWorkUpdate(vCopyKbn)
 '*  備考　　　: 
 '*  更新履歴　: Rev 14.9.22 新規作成 by 内田
 '*  　　　　　: Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*            : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xInsertSql
@@ -1765,7 +1801,8 @@ On Error Resume Next
     xSql = xSql & "   AND M_ｼﾌﾄﾊﾟﾀｰﾝ.表示制御区分 = 0 "
 	'WHERE
 	xSql = xSql & " WHERE M_社員.企業CD = " & aplngSelKigyoCd
-	xSql = xSql & "   AND M_社員.社員CD = " & aplngChangeSakiCode
+    'TODO内部用社員CDに変更
+	xSql = xSql & "   AND M_社員.社員CD = " & aplngNaibuSyainCd
 	Select Case cfMkArraySearchData(xSql, xCount, xSakiMasterData, False)
 		Case SQL_NG
 		'DBｴﾗｰ
@@ -1788,7 +1825,8 @@ On Error Resume Next
 	xSql = xSql & "      WHERE WE_ｼﾌﾄﾃﾞｰﾀ更新F.SESSIONID = '" & apstrSessionID & "'"
 	xSql = xSql & "        AND WE_ｼﾌﾄﾃﾞｰﾀ更新F.作成日時 = '" & apstrCreateDate & "'"
 	xSql = xSql & "        AND WE_ｼﾌﾄﾃﾞｰﾀ更新F.サーバー名 = '" & cfGetServerName() & "'"
-	xSql = xSql & "        AND WE_ｼﾌﾄﾃﾞｰﾀ更新F.社員CD = " & aplngChangeSakiCode
+    'TODO内部用社員CDに変更
+	xSql = xSql & "        AND WE_ｼﾌﾄﾃﾞｰﾀ更新F.社員CD = " & aplngNaibuSyainCd
     If vCopyKbn then
         '複写元データの場合はWE_ｼﾌﾄﾃﾞｰﾀ更新F_複写が対象
     	xSql = xSql & "    AND WE_ｼﾌﾄﾃﾞｰﾀ更新F.複写ﾌﾗｸﾞ = 0"
@@ -1837,7 +1875,8 @@ On Error Resume Next
 '★★③代替先・代替元ﾃﾞｰﾀの削除★★
 
 	'◆◆代替先ﾃﾞｰﾀを削除◆◆
-	If Not afDeleteChangeData(apstrSessionId, apstrCreateDate, aplngSelKigyoCd, aplngChangeSakiCode _
+    'TODO内部用社員CDに変更
+	If Not afDeleteChangeData(apstrSessionId, apstrCreateDate, aplngSelKigyoCd, aplngNaibuSyainCd _
 	                          , xTaishoDate, aplngSelTenpoCd, aplngSelBusyoCd, vCopyKbn) Then Exit Function
 
 	'◆◆代替元ﾃﾞｰﾀを削除◆◆
@@ -1887,6 +1926,8 @@ On Error Resume Next
     xInsertSql = xInsertSql & " , 複写ﾌﾗｸﾞ "
 	xInsertSql = xInsertSql & " , ｼﾌﾄﾊﾟﾀｰﾝ略称 "
 	xInsertSql = xInsertSql & " , ｼﾌﾄﾊﾟﾀｰﾝCD "
+    'TODO複写　表示用社員CDを追加
+    xInsertSql = xInsertSql & " , 表示用社員CD "
 	xInsertSql = xInsertSql & " )VALUES( "
     If vCopyKbn then
         '複写元データの場合はWE_ｼﾌﾄﾃﾞｰﾀ更新F_複写が対象
@@ -1903,7 +1944,8 @@ On Error Resume Next
 		xSql = xSql & " , '" & apstrCreateDate & "'"	'作成日時
 		xSql = xSql & " , '" & cfGetServerName() & "'"	'サーバー名
 		xSql = xSql & " , "  & aplngSelKigyoCd			'企業CD
-		xSql = xSql & " , "  & aplngChangeSakiCode		'社員CD
+        'TODO内部用社員CDに変更
+		xSql = xSql & " , "  & aplngNaibuSyainCd		'社員CD
 		xSql = xSql & " , '" & xTaishoDate & "'"		'年月日
 		xSql = xSql & " , "  & xSakiMasterData(CON_TENPO_CD,0)	'店舗CD
 		xSql = xSql & " , "  & xSakiMasterData(CON_BUSHO_CD,0)	'部署CD
@@ -1937,6 +1979,8 @@ On Error Resume Next
 	    xSql = xSql & " , "  & xMotoShiftData(CON_SHIFT_COPY_FLG,xIdx)	'複写ﾌﾗｸﾞ
 		xSql = xSql & " , '" & xSakiMasterData(CON_PATTERN_NM,0) & "'"		'ｼﾌﾄﾊﾟﾀｰﾝ略称
 		xSql = xSql & " , "  & xMotoShiftData(CON_SHIFT_PATTERN_CD,xIdx)	'ｼﾌﾄﾊﾟﾀｰﾝCD
+        'TODO複写　表示用社員CDを追加
+		xSql = xSql & " , "  & aplngSyainCd		'表示用社員CD
 		xSql = xSql & " ) "
 		'SQL実行
 		objConn.EXECUTE xSql,xCount
@@ -1957,7 +2001,8 @@ On Error Resume Next
 		xSql = xSql & " , '" & apstrCreateDate & "'"	'作成日時
 		xSql = xSql & " , '" & cfGetServerName() & "'"	'サーバー名
 		xSql = xSql & " , "  & aplngSelKigyoCd			'企業CD
-		xSql = xSql & " , "  & aplngChangeSakiCode		'社員CD
+        'TODO内部用社員CDに変更
+		xSql = xSql & " , "  & aplngNaibuSyainCd		'社員CD
 		xSql = xSql & " , '" & xTaishoDate & "'"		'年月日
 		xSql = xSql & " , "  & xSakiMasterData(CON_TENPO_CD,0)	'店舗CD
 		xSql = xSql & " , "  & xSakiMasterData(CON_BUSHO_CD,0)	'部署CD
@@ -1996,6 +2041,8 @@ On Error Resume Next
         End If
         xSql = xSql & " , '" & xSakiMasterData(CON_PATTERN_NM,0) & "'"		'ｼﾌﾄﾊﾟﾀｰﾝ略称
         xSql = xSql & " , 0"    'ｼﾌﾄﾊﾟﾀｰﾝCD
+        'TODO複写　表示用社員CDを追加
+		xSql = xSql & " , "  & aplngSyainCd		'表示用社員CD
 		xSql = xSql & " ) "
 		'SQL実行
 		objConn.EXECUTE xSql,xCount
@@ -2052,6 +2099,8 @@ On Error Resume Next
     End If
     xSql = xSql & " , '" & xMotoMasterData(CON_PATTERN_NM,0) & "'"		'ｼﾌﾄﾊﾟﾀｰﾝ略称
     xSql = xSql & " , 0"    'ｼﾌﾄﾊﾟﾀｰﾝCD
+    'TODO複写　表示用社員CDを追加
+	xSql = xSql & " , "  & aplngSyainCd		'表示用社員CD
 	xSql = xSql & " ) "
 	'SQL実行
 	objConn.EXECUTE xSql,xCount
@@ -2076,6 +2125,7 @@ Function afSubstituteWorkUpdate_CopyTo()
 '*  戻り値　　: True:成功 False:失敗
 '*  備考　　　: 
 '*  更新履歴　: Rev 14.9.22 新規作成 by 内田
+'*            : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xInsertSql
@@ -2129,7 +2179,8 @@ On Error Resume Next
 	afSubstituteWorkUpdate_CopyTo = False
 	
 '★★①代替先ﾃﾞｰﾀの取得★★
-	Select Case afSearchWEShiftDataExist(apstrSessionID, apstrCreateDate, aplngSelKigyoCd, aplngChangeSakiCode, aplngChangeMotoDateCopyTo, aplngSelTenpoCd, aplngSelBusyoCd, 2, true)
+    'TODO内部用社員CDに変更
+	Select Case afSearchWEShiftDataExist(apstrSessionID, apstrCreateDate, aplngSelKigyoCd, aplngNaibuSyainCd, aplngChangeMotoDateCopyTo, aplngSelTenpoCd, aplngSelBusyoCd, 2, true)
 		Case SQL_NG
 		'DBｴﾗｰ
 			Call asMakeHtml_Error(99)
@@ -2232,7 +2283,8 @@ On Error Resume Next
             xSql = xSql & "   AND M_ｼﾌﾄﾊﾟﾀｰﾝ.表示制御区分 = 0 "
 	        'WHERE
 	        xSql = xSql & " WHERE M_社員.企業CD = " & aplngSelKigyoCd
-	        xSql = xSql & "   AND M_社員.社員CD = " & aplngChangeSakiCode
+            'TODO内部用社員CDに変更
+	        xSql = xSql & "   AND M_社員.社員CD = " & aplngNaibuSyainCd
 	        Select Case cfMkArraySearchData(xSql, xCount, xSakiMasterData, False)
 		        Case SQL_NG
 		        'DBｴﾗｰ
@@ -2269,13 +2321,15 @@ On Error Resume Next
 		Case SQL_SUCCESS
 		'ﾃﾞｰﾀ有り⇒ﾜｰｸからﾃﾞｰﾀ取得
 			'●●ﾏｽﾀﾃﾞｰﾀ取得●●
+            'TODO内部用社員CDに変更
 			If Not afGetMasterData_FromWorkTable(apstrSessionID, apstrCreateDate, aplngSelKigyoCd _
-			                                     , aplngChangeSakiCode, aplngChangeMotoDateCopyTo _
+			                                     , aplngNaibuSyainCd, aplngChangeMotoDateCopyTo _
 			                                     , aplngSelTenpoCd, aplngSelBusyoCd, false, xSakiMasterData) Then Exit Function
 	End Select
 
 '◆◆代替先ﾃﾞｰﾀを削除◆◆
-	If Not afDeleteChangeData(apstrSessionId, apstrCreateDate, aplngSelKigyoCd, aplngChangeSakiCode _
+    'TODO内部用社員CDに変更
+	If Not afDeleteChangeData(apstrSessionId, apstrCreateDate, aplngSelKigyoCd, aplngNaibuSyainCd _
 	                          , aplngChangeMotoDateCopyTo, aplngSelTenpoCd, aplngSelBusyoCd, true) Then Exit Function
 
 '★★②代替先ﾃﾞｰﾀの登録★★
@@ -2329,7 +2383,8 @@ On Error Resume Next
     xSql = xSql & " , '" & apstrCreateDate & "'"	'作成日時
     xSql = xSql & " , '" & cfGetServerName() & "'"	'サーバー名
     xSql = xSql & " , "  & aplngSelKigyoCd			'企業CD
-    xSql = xSql & " , "  & aplngChangeSakiCode		'社員CD
+    'TODO内部用社員CDに変更
+    xSql = xSql & " , "  & aplngNaibuSyainCd		'社員CD
     xSql = xSql & " , '" & aplngChangeMotoDateCopyTo & "'"	'年月日
     xSql = xSql & " , "  & xSakiMasterData(CON_TENPO_CD,0)	'店舗CD
     xSql = xSql & " , "  & xSakiMasterData(CON_BUSHO_CD,0)	'部署CD

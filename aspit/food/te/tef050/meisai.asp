@@ -147,7 +147,8 @@ Sub asMain()
 
 	'◆◆データ取得・実行◆◆  
     '(検索条件の)表示用社員CDから社員CDを取得
-    If CStr(apstrShainCode) <> "" Then
+    'TODOP_CON_PHASE_TEF06の時通らないように
+    If CStr(apstrShainCode) <> "" And CStr(apstrPhase) <> P_CON_PHASE_TEF06 Then
         If Not cfGetNaibuShainCD(aplngLogonKigyoCd, apstrShainCode, apstrNaibuShainCD) Then Exit Sub
     End If
 	Select Case apstrPhase
@@ -462,7 +463,11 @@ On Error Resume Next
 	xTable = xTable & "      , 1 AS ｺﾒﾝﾄﾌﾗｸﾞ "
 	xTable = xTable & "   FROM ( " & afMakeJoinSql_CommentF()
 	xTable = xTable & "        ) WK_ｺﾒﾝﾄ "
-	xTable = xTable & "  WHERE 社員CD IN (" & CStr(apstrShainCode) & ") "
+    'TODOexist句で
+    xTable = xTable & "  WHERE EXISTS (SELECT * FROM M_社員 " 
+    xTable = xTable & "  WHERE 表示用社員CD IN ( " & CStr(apstrShainCode) & ") "
+    xTable = xTable & "    AND 企業CD = " & aplngLogonKigyoCd & ") "
+	'xTable = xTable & "  WHERE 社員CD IN (" & CStr(apstrNaibuShainCD) & ") "
 	xTable = xTable & "  UNION "
 	xTable = xTable & " SELECT 企業CD "
 	xTable = xTable & "      , 社員CD "
@@ -1169,7 +1174,7 @@ Dim xDateText
 		xSql = xSql & "      END "
 	End If
 	xSql = xSql & "        , CASE WHEN M_社員.社員区分 = 0 THEN 0 ELSE 1 END "
-	xSql = xSql & "        , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.表示用社員CD AS 社員CD"
+	xSql = xSql & "        , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.表示用社員CD "
 	xSql = xSql & "        , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.開始日 "
 	xSql = xSql & "        , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.終了日 "
 	'帳票データの存在チェック
