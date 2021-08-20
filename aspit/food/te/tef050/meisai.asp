@@ -146,11 +146,21 @@ Sub asMain()
 
 
 	'◆◆データ取得・実行◆◆  
-    '(検索条件の)表示用社員CDから社員CDを取得
-    'TODOP_CON_PHASE_TEF06の時通らないように
+	
     If CStr(apstrShainCode) <> "" And CStr(apstrPhase) <> P_CON_PHASE_TEF06 Then
-        If Not cfGetNaibuShainCD(aplngLogonKigyoCd, apstrShainCode, apstrNaibuShainCD) Then Exit Sub
+    	apstrNaibuShainCD = 0 
+        '(検索条件の)表示用社員CDから社員CDを取得
+        If Not cfGetNaibuShainCD(aplngLogonKigyoCd, apstrShainCode, apstrNaibuShainCD) Then 
+        	Call asMakeHtml_Error(99)
+        	Exit Sub 
+        End if
+        '内部用社員CD取得できなかった場合のチェック
+        if clng(apstrNaibuShainCD) = 0 then
+        	apintErrCd = P_CON_ERR_DATA_NONE
+        	Exit Sub
+        end if
     End If
+    
 	Select Case apstrPhase
 		Case P_CON_PHASE_SEARCH, P_CON_PHASE_TO_MEISAI
 		'検索実行

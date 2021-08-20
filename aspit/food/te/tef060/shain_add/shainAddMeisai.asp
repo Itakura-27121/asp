@@ -169,7 +169,6 @@ Dim xKanriKubun
 	Set objBASP = Nothing
     If CStr(aplngClickShainCd) <> "" Then
         '(検索条件の)表示用社員CDから社員CDを取得
-        'TODO18内部用社員CDに変更
         If Not cfGetNaibuShainCD(aplngSelKigyoCd, aplngClickShainCd, aplngNaibuSyainCd) Then Exit Sub
     End If
 
@@ -340,8 +339,8 @@ Dim xTaishoDate
 		'社員追加時⇒ﾜｰｸ登録社員
 		xWorkSql = " SELECT 社員CD "
 		xWorkSql = xWorkSql & "  FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F"
-		xWorkSql = xWorkSql & " WHERE WE_ｼﾌﾄﾃﾞｰﾀ更新F.SESSIONID = '" & apstrSessionID & "'"
-		xWorkSql = xWorkSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F.作成日時 = '" & apstrCreateDate & "'"
+		xWorkSql = xWorkSql & " WHERE WE_ｼﾌﾄﾃﾞｰﾀ更新F.作成日時 = '" & apstrCreateDate & "'"
+		xWorkSql = xWorkSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F.SESSIONID = '" & apstrSessionID & "'"
 		xWorkSql = xWorkSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F.サーバー名 = '" & cfGetServerName() & "'"
 		xWorkSql = xWorkSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F.年月日 = '" & xTaishoDate & "'"
 		xWorkSql = xWorkSql & " GROUP BY 社員CD "
@@ -350,32 +349,32 @@ Dim xTaishoDate
             '代替時⇒ﾜｰｸ登録社員 + 選択社員
 		    xWorkSql = " SELECT 社員CD "
 		    xWorkSql = xWorkSql & "  FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写"
-		    xWorkSql = xWorkSql & " WHERE WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写.SESSIONID = '" & apstrSessionID & "'"
-		    xWorkSql = xWorkSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写.作成日時 = '" & apstrCreateDate & "'"
+		    xWorkSql = xWorkSql & " WHERE WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写.作成日時 = '" & apstrCreateDate & "'"
+		    xWorkSql = xWorkSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写.SESSIONID = '" & apstrSessionID & "'"
 		    xWorkSql = xWorkSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写.サーバー名 = '" & cfGetServerName() & "'"
 		    xWorkSql = xWorkSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写.年月日 = '" & apstrDate & "'"
 		    xWorkSql = xWorkSql & "   AND ISNULL(WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写.勤務区分, 2) <> 2"
 		    xWorkSql = xWorkSql & " UNION "
 		    xWorkSql = xWorkSql & " SELECT 社員CD "
 		    xWorkSql = xWorkSql & "  FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写"
-		    xWorkSql = xWorkSql & " WHERE WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写.SESSIONID = '" & apstrSessionID & "'"
-		    xWorkSql = xWorkSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写.作成日時 = '" & apstrCreateDate & "'"
+		    xWorkSql = xWorkSql & " WHERE WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写.作成日時 = '" & apstrCreateDate & "'"
+		    xWorkSql = xWorkSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写.SESSIONID = '" & apstrSessionID & "'"
 		    xWorkSql = xWorkSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写.サーバー名 = '" & cfGetServerName() & "'"
 		    xWorkSql = xWorkSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写.年月日 = '" & apstrDateCopyTo & "'"
 		    xWorkSql = xWorkSql & "   AND ISNULL(WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写.勤務区分, 2) <> 2"
 		    xWorkSql = xWorkSql & " UNION "
 		    xWorkSql = xWorkSql & " SELECT TOP(1) " & aplngShainCode & " AS 社員CD "
 		    xWorkSql = xWorkSql & "  FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写"
-		    xWorkSql = xWorkSql & " WHERE WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写.SESSIONID = '" & apstrSessionID & "'"
-		    xWorkSql = xWorkSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写.作成日時 = '" & apstrCreateDate & "'"
+		    xWorkSql = xWorkSql & " WHERE WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写.作成日時 = '" & apstrCreateDate & "'"
+		    xWorkSql = xWorkSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写.SESSIONID = '" & apstrSessionID & "'"
 		    xWorkSql = xWorkSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写.サーバー名 = '" & cfGetServerName() & "'"
 		    xWorkSql = xWorkSql & " GROUP BY 社員CD "
         Else
 		    '社員入替時⇒選択社員
 		    xWorkSql = " SELECT TOP(1) " & aplngShainCode & " AS 社員CD "
 		    xWorkSql = xWorkSql & "  FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F"
-		    xWorkSql = xWorkSql & " WHERE WE_ｼﾌﾄﾃﾞｰﾀ更新F.SESSIONID = '" & apstrSessionID & "'"
-		    xWorkSql = xWorkSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F.作成日時 = '" & apstrCreateDate & "'"
+		    xWorkSql = xWorkSql & " WHERE WE_ｼﾌﾄﾃﾞｰﾀ更新F.作成日時 = '" & apstrCreateDate & "'"
+		    xWorkSql = xWorkSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F.SESSIONID = '" & apstrSessionID & "'"
 		    xWorkSql = xWorkSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F.サーバー名 = '" & cfGetServerName() & "'"
         End If
 	End If
@@ -423,8 +422,8 @@ Dim xTaishoDate
 		    xOuenSql = xOuenSql & "   AND E_人員配置F.社員CD NOT IN ("
 		    xOuenSql = xOuenSql & "              SELECT 社員CD "
 		    xOuenSql = xOuenSql & "                FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F "
-		    xOuenSql = xOuenSql & "               WHERE SESSIONID = '" & apstrSessionID & "'"
-		    xOuenSql = xOuenSql & "                 AND 作成日時 = '" & apstrCreateDate & "'"
+		    xOuenSql = xOuenSql & "               WHERE 作成日時 = '" & apstrCreateDate & "'"
+		    xOuenSql = xOuenSql & "                 AND SESSIONID = '" & apstrSessionID & "'"
     	    xOuenSql = xOuenSql & "                 AND サーバー名 = '" & cfGetServerName() & "'"
 		    xOuenSql = xOuenSql & "                 AND 年月日 = '" & xTaishoDate & "')"
 		End If
@@ -444,7 +443,6 @@ Dim xTaishoDate
 	xSql = "  SELECT M_社員.社員CD "
 	xSql = xSql & ", M_社員.氏名 "
 	xSql = xSql & ", M_社員.応援ﾌﾗｸﾞ "
-    'TODO18　表示用社員CDを追加
 	xSql = xSql & ", M_社員.表示用社員CD "
 	xSql = xSql & "  FROM ( " & xShainSql & ") M_社員 "
 	xSql = xSql & "  LEFT JOIN M_店舗詳細"
@@ -456,12 +454,10 @@ Dim xTaishoDate
 	If CStr(apintShainSpanFlg) = "1" Then
 	'値指定
 		If Clng(aplngShainCdFrom) <> 0 Then
-        'TODO表示用社員CDに変更
 		xSql = xSql & "   AND M_社員.表示用社員CD = " & aplngShainCdFrom
 		End If
 	Else
 	'範囲指定
-    'TODO表示用社員CDに変更
 	xSql = xSql & "   AND M_社員.表示用社員CD >= " & aplngShainCdFrom
 	xSql = xSql & "   AND M_社員.表示用社員CD <= " & aplngShainCdTo
 	End If
@@ -514,7 +510,6 @@ Dim xTaishoDate
 	xSql = xSql & "             ELSE '9999/99/99' END)>='" & apstrBaseDate & "'"
 	'ORDER BY
 	xSql = xSql & " ORDER BY M_社員.応援ﾌﾗｸﾞ "
-    'TODO表示用社員CDに変更
 	xSql = xSql & "        , M_社員.表示用社員CD"
 	'検索データの取得
 	objConn.CommandTimeout = 60
@@ -719,7 +714,6 @@ Const CON_KANRI_3     = 16	'管理区分名称3
 Const CON_COMMENT     = 17	'ｺﾒﾝﾄ
 Const CON_COMMENT_FLG = 18	'ｺﾒﾝﾄﾌﾗｸﾞ
 Const CON_PATTERN_NM  = 19	'ｼﾌﾄﾊﾟﾀｰﾝ略称
-'TODO18 表示用社員CDを追加
 Const CON_HYOJISHAIN_CD    = 20	'表示用社員CD
 
 
@@ -787,7 +781,6 @@ On Error Resume Next
 	xSql = xSql & "         ELSE '' "
 	xSql = xSql & "         END "
 	xSql = xSql & "     END AS ﾊﾟﾀｰﾝ略称 "
-    'TODO18 表示用社員CDを追加
     xSql = xSql & ",M_社員.表示用社員CD "
 	xSql = xSql & "  FROM M_社員 "
 	'JOIN(M_店舗)
@@ -864,8 +857,8 @@ On Error Resume Next
 	'◆◆ﾜｰｸ登録処理(E_人員配置に存在するデータで更新)◆◆
 	'Insert文作成
 	xSql = "INSERT INTO WE_ｼﾌﾄﾃﾞｰﾀ更新F( "
-	xSql = xSql & "  SESSIONID "
-	xSql = xSql & " ,作成日時 "
+	xSql = xSql & "  作成日時 "
+	xSql = xSql & " ,SESSIONID "
 	xSql = xSql & " ,サーバー名 "
 	xSql = xSql & " ,企業CD "
 	xSql = xSql & " ,社員CD "
@@ -905,12 +898,11 @@ On Error Resume Next
 	    xSql = xSql & " ,複写ﾌﾗｸﾞ "
 	End If
 	xSql = xSql & " ,対象ﾌﾗｸﾞ "
-    'TODO18 表示用社員CDを追加
     xSql = xSql & " ,表示用社員CD) "
 	If xShiftExistFlg = True Then
 		xSql = xSql & " SELECT "
-		xSql = xSql & "'"  & apstrSessionID & "' AS SESSIONID "
-		xSql = xSql & ",'" & apstrCreateDate & "' AS 作成日時 "
+		xSql = xSql & "'"  & apstrCreateDate & "' AS 作成日時 "
+		xSql = xSql & ",'" & apstrSessionID & "' AS SESSIONID "
 		xSql = xSql & ",'" & cfGetServerName() & "' AS サーバー名 "
 		xSql = xSql & ","  & aplngSelKigyoCd & " AS 企業CD "
 		xSql = xSql & ",ISNULL(E_人員配置F.社員CD," & xData(CON_SHAIN_CD,0) & ") AS 社員CD "
@@ -958,7 +950,6 @@ On Error Resume Next
 	        xSql = xSql & ",1 AS 複写ﾌﾗｸﾞ "
 	    End If
 		xSql = xSql & ",1 AS 対象ﾌﾗｸﾞ "
-        'TODO18 表示用社員CDを追加
         xSql = xSql & ","  & xData(CON_HYOJISHAIN_CD,0) & " AS 表示用社員CD "
 		xSql = xSql & "  FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F "
 		xSql = xSql & " INNER JOIN E_人員配置F "
@@ -1007,8 +998,8 @@ On Error Resume Next
         xSql = xSql & "    ON ｼﾌﾄﾊﾟﾀｰﾝ_応援.企業CD =E_応援F.企業CD"
         xSql = xSql & "   AND ｼﾌﾄﾊﾟﾀｰﾝ_応援.ﾊﾟﾀｰﾝCD = E_応援F.ｼﾌﾄﾊﾟﾀｰﾝCD"
         xSql = xSql & "   AND ｼﾌﾄﾊﾟﾀｰﾝ_応援.表示制御区分 = 0"
-		xSql = xSql & " WHERE WE_ｼﾌﾄﾃﾞｰﾀ更新F.SESSIONID = '" & apstrSessionID & "'"
-		xSql = xSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F.作成日時 = '" & apstrCreateDate & "'"
+		xSql = xSql & " WHERE WE_ｼﾌﾄﾃﾞｰﾀ更新F.作成日時 = '" & apstrCreateDate & "'"
+		xSql = xSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F.SESSIONID = '" & apstrSessionID & "'"
 		xSql = xSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F.サーバー名 = '" & cfGetServerName() & "'"
 	    If vKbn = P_CON_ADD_MOTO Then
     		xSql = xSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F.複写ﾌﾗｸﾞ = 0"
@@ -1031,8 +1022,8 @@ On Error Resume Next
         xSql = xSql & "        , ｼﾌﾄﾊﾟﾀｰﾝ_応援.ﾊﾟﾀｰﾝCD"
 	Else
 		xSql = xSql & " SELECT "
-		xSql = xSql & "'"  & apstrSessionID & "' AS SESSIONID "
-		xSql = xSql & ",'" & apstrCreateDate & "' AS 作成日時 "
+		xSql = xSql & "'"  & apstrCreateDate & "' AS 作成日時 "
+		xSql = xSql & ",'" & apstrSessionID & "' AS SESSIONID "
 		xSql = xSql & ",'" & cfGetServerName() & "' AS サーバー名 "
 		xSql = xSql & ","  & aplngSelKigyoCd & " AS 企業CD "
 		xSql = xSql & ","  & xData(CON_SHAIN_CD,0) & " AS 社員CD "
@@ -1072,11 +1063,10 @@ On Error Resume Next
 	        xSql = xSql & ",1 AS 複写ﾌﾗｸﾞ "
 	    End If
 		xSql = xSql & ",1 AS 対象ﾌﾗｸﾞ "
-        'TODO18 表示用社員CDを追加
         xSql = xSql & ","  & xData(CON_HYOJISHAIN_CD,0) & " AS 表示用社員CD "
 		xSql = xSql & "  FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F"
-		xSql = xSql & " WHERE SESSIONID = '" & apstrSessionID & "'"
-		xSql = xSql & "   AND 作成日時 = '" & apstrCreateDate & "'"
+		xSql = xSql & " WHERE 作成日時 = '" & apstrCreateDate & "'"
+		xSql = xSql & "   AND SESSIONID = '" & apstrSessionID & "'"
 		xSql = xSql & "   AND サーバー名 = '" & cfGetServerName() & "'"
 	    If vKbn = P_CON_ADD_MOTO Then
     		xSql = xSql & "   AND WE_ｼﾌﾄﾃﾞｰﾀ更新F.複写ﾌﾗｸﾞ = 0"

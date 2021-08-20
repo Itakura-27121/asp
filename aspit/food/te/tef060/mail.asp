@@ -252,7 +252,6 @@ On Error Resume Next
 	xSql = xSql & "     ON M_社員.企業CD = E_人員配置F.企業CD "
 	xSql = xSql & "    AND M_社員.社員CD = E_人員配置F.社員CD "
 	xSql = xSql & "  WHERE M_社員.企業CD = " & xKigyoCd
-    'TODO表示用社員CDに変更
 	xSql = xSql & "    AND M_社員.表示用社員CD IN (" & xShainCd & ") "
 	xSql = xSql & "  UNION "
 	xSql = xSql & " SELECT 0 AS 社員CD "
