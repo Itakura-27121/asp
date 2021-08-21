@@ -10,6 +10,7 @@
 <!--#INCLUDE FILE="../../common/cTime.asp"-->
 <!--#INCLUDE FILE="const.asp"-->
 <!--#INCLUDE FILE="shiftSet_js.asp"-->
+<!--#INCLUDE FILE="../common/vbs_vbscript.asp"-->
 <%
 '************************************************************************
 '*	ファイル名　: shiftSet.asp
@@ -19,6 +20,7 @@
 '*  　　　　　　: Rev 12.9.14  新勤怠4次フェーズ対応 by 神田
 '*  更新履歴    : Rev 14.10.22 勤怠シフト改善3次 シフトパターン追加対応 by tamura
 '*  　　　　　  : Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*              : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim objBASP
 Dim aplngRowNumber		'選択行
@@ -54,6 +56,7 @@ Sub asMain()
 '*  備考　　　: 
 '*  更新履歴　: Rev 11.12.13 新規作成 by 神田
 '*  更新履歴  : Rev 14.10.22 勤怠シフト改善3次 シフトパターン追加対応 by tamura
+'*            : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSelTenpo
 Dim xSelBusho
@@ -83,11 +86,25 @@ Dim xSelBusho
 	apintShiftPatternCd = Request("hidShiftPatternCd")
 	Set objBASP = Nothing
 
+    If CStr(aplngShainCd) <> "" Then
+    	aplngNaibuSyainCd = 0 
+        '(検索条件の)表示用社員CDから社員CDを取得
+        If Not cfGetNaibuShainCD(aplngKigyoCd, aplngShainCd, aplngNaibuSyainCd) Then 
+        	Call asMakeHtml_Error(99)
+        	Exit Sub 
+        End if
+        '内部用社員CD取得できなかった場合のチェック
+        if clng(aplngNaibuSyainCd) = 0 then
+        	Call asMakeHtml_Error(11)
+        	Exit Sub
+        end if
+    End If
+
 	'勤務区分ﾃﾞｰﾀを取得
-	If Not afGetKinmuKubun(aplngKigyoCd, aplngShainCd, apstrDay) Then Exit Sub
+	If Not afGetKinmuKubun(aplngKigyoCd, aplngNaibuSyainCd, apstrDay) Then Exit Sub
 
 	'他店・他部署ﾃﾞｰﾀが存在するかチェック
-	If Not afGetOtherData(aplngKigyoCd, aplngShainCd, apstrDay, xSelTenpo, xSelBusho, apstrOtherKinmuKubun) Then Exit Sub
+	If Not afGetOtherData(aplngKigyoCd, aplngNaibuSyainCd, apstrDay, xSelTenpo, xSelBusho, apstrOtherKinmuKubun) Then Exit Sub
 
 	'開始終了時間を取得
 	Call asSetShiftTimeData()

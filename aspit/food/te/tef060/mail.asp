@@ -17,6 +17,7 @@
 '*  備考　　　　:
 '*  更新履歴　　: Rev 12.9.14 新規作成 by 神田
 '*  　　　　    : Rev 14.9.22 勤怠シフト改修三次(INCLUDE) by 内田
+'*              : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim apstrMailListData()
 Dim aplngMailListCnt
@@ -162,6 +163,7 @@ Function afSendMail()
 '*  戻り値　　: True:処理成功 / False:処理失敗
 '*  備考　　　: 
 '*  更新履歴　: Rev 12.9.14 新規作成 by 神田
+'*            : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 'Request値
 Dim xKigyoCd
@@ -250,7 +252,7 @@ On Error Resume Next
 	xSql = xSql & "     ON M_社員.企業CD = E_人員配置F.企業CD "
 	xSql = xSql & "    AND M_社員.社員CD = E_人員配置F.社員CD "
 	xSql = xSql & "  WHERE M_社員.企業CD = " & xKigyoCd
-	xSql = xSql & "    AND M_社員.社員CD IN (" & xShainCd & ") "
+	xSql = xSql & "    AND M_社員.表示用社員CD IN (" & xShainCd & ") "
 	xSql = xSql & "  UNION "
 	xSql = xSql & " SELECT 0 AS 社員CD "
 	xSql = xSql & "      , 0 AS 店舗CD "

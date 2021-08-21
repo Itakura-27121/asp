@@ -146,10 +146,21 @@ Sub asMain()
 
 
 	'◆◆データ取得・実行◆◆  
-    '(検索条件の)表示用社員CDから社員CDを取得
-    If CStr(apstrShainCode) <> "" Then
-        If Not cfGetNaibuShainCD(aplngLogonKigyoCd, apstrShainCode, apstrNaibuShainCD) Then Exit Sub
+	
+    If CStr(apstrShainCode) <> "" And CStr(apstrPhase) <> P_CON_PHASE_TEF06 Then
+    	apstrNaibuShainCD = 0 
+        '(検索条件の)表示用社員CDから社員CDを取得
+        If Not cfGetNaibuShainCD(aplngLogonKigyoCd, apstrShainCode, apstrNaibuShainCD) Then 
+        	Call asMakeHtml_Error(99)
+        	Exit Sub 
+        End if
+        '内部用社員CD取得できなかった場合のチェック
+        if clng(apstrNaibuShainCD) = 0 then
+        	apintErrCd = P_CON_ERR_DATA_NONE
+        	Exit Sub
+        end if
     End If
+    
 	Select Case apstrPhase
 		Case P_CON_PHASE_SEARCH, P_CON_PHASE_TO_MEISAI
 		'検索実行
@@ -462,7 +473,11 @@ On Error Resume Next
 	xTable = xTable & "      , 1 AS ｺﾒﾝﾄﾌﾗｸﾞ "
 	xTable = xTable & "   FROM ( " & afMakeJoinSql_CommentF()
 	xTable = xTable & "        ) WK_ｺﾒﾝﾄ "
-	xTable = xTable & "  WHERE 社員CD IN (" & CStr(apstrShainCode) & ") "
+    'TODOexist句で
+    xTable = xTable & "  WHERE EXISTS (SELECT * FROM M_社員 " 
+    xTable = xTable & "  WHERE 表示用社員CD IN ( " & CStr(apstrShainCode) & ") "
+    xTable = xTable & "    AND 企業CD = " & aplngLogonKigyoCd & ") "
+	'xTable = xTable & "  WHERE 社員CD IN (" & CStr(apstrNaibuShainCD) & ") "
 	xTable = xTable & "  UNION "
 	xTable = xTable & " SELECT 企業CD "
 	xTable = xTable & "      , 社員CD "
@@ -1169,7 +1184,7 @@ Dim xDateText
 		xSql = xSql & "      END "
 	End If
 	xSql = xSql & "        , CASE WHEN M_社員.社員区分 = 0 THEN 0 ELSE 1 END "
-	xSql = xSql & "        , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.表示用社員CD AS 社員CD"
+	xSql = xSql & "        , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.表示用社員CD "
 	xSql = xSql & "        , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.開始日 "
 	xSql = xSql & "        , SVE_ｼﾌﾄ変更申請ｺﾒﾝﾄ.終了日 "
 	'帳票データの存在チェック
