@@ -24,6 +24,8 @@
 <!--#INCLUDE FILE="../../common/cTime.asp"-->
 <!--#INCLUDE FILE="../../common/svfAccessor.asp"-->
 <!--#INCLUDE FILE="../../common/format.asp"-->			<% 'format関数ファイル(スクリプト作成) %>
+<!--#INCLUDE FILE="../common/vbs_vbscript.asp"-->
+
 
 <%
 
@@ -90,6 +92,8 @@ Const P_CON_COL_KINGAKUHASU = 4		'金額計算端数
 
 
 Dim apstrSql						'明細取得用SQL
+
+Dim aplngNaibuSyainCd               '内部用社員CD
 
 '-----追加分-----
 
@@ -181,6 +185,20 @@ Sub asMain()
 	
 
 	'■入力チェック(店舗と社員関連)■
+    If CStr(agstrSyainCd) <> "" Then
+    	aplngNaibuSyainCd = 0 
+        '(検索条件の)表示用社員CDから社員CDを取得
+        If Not cfGetNaibuShainCD(aglngSelKigyoCd, agstrSyainCd, aplngNaibuSyainCd) Then 
+        	Call asErrorHTML(99)
+        	Exit Sub 
+        End if
+        '内部用社員CD取得できなかった場合のチェック
+        if clng(aplngNaibuSyainCd) = 0 then
+        	Call asErrorHTML(1)
+        	Exit Sub
+        end if
+    End If
+
 	if not afChkSyain then	
 		exit sub
 	end if 
@@ -305,7 +323,8 @@ function afChkSyain()
 			
 			'M_社員ﾏｽﾀ取得
 			apstrSql = "SELECT 氏名 FROM M_社員 "
-			apstrSql = apstrSql & " WHERE 社員CD = " & agstrSyainCd
+            'TODO内部用社員CDに変更
+			apstrSql = apstrSql & " WHERE 社員CD = " & aplngNaibuSyainCd
 
 			if aglngSelKigyoCd <> "0" Then
 				apstrSql = apstrSql & " AND 企業CD = " & aglngSelKigyoCd
@@ -356,7 +375,8 @@ function afChkSyain()
 	'★店舗・社員関連ﾁｪｯｸ★
 	'M_社員ﾏｽﾀ取得
 	apstrSql = "SELECT 新店舗開始日,店舗CD,新店舗CD,氏名 FROM M_社員"
-	apstrSql = apstrSql & " WHERE 社員CD = " & agstrSyainCd
+    'TODO内部用社員CD
+	apstrSql = apstrSql & " WHERE 社員CD = " & aplngNaibuSyainCd
 	
 	if aglngSelKigyoCd <> "0" Then
 		apstrSql = apstrSql & " AND 企業CD = " & aglngSelKigyoCd
@@ -576,6 +596,7 @@ Dim xKigyoTenpo		'店舗選択時判断用
 		agstrSQL = agstrSQL & "        ELSE M_店舗.店舗名称 "
 		agstrSQL = agstrSQL &"    END AS 店舗名称表示 "
 	end if
+    'TODOM_社員.表示用社員CDに変更
 	agstrSQL = agstrSQL & " , E_人員配置F.社員CD AS 社員CD表示 "
 	agstrSQL = agstrSQL & " , M_社員.氏名 AS 社員名称表示 "
 	agstrSQL = agstrSQL & " , VM_勤怠基本勤務区分設定.名称 AS 勤務区分名称 "
@@ -647,7 +668,8 @@ Dim xKigyoTenpo		'店舗選択時判断用
 	'社員CDの指定
 	If agstrSyainCd <> "" Then
 		If CLng(agstrSyainCd) <> 0 Then
-			agstrSQL = agstrSQL & " AND E_人員配置F.社員CD = " & agstrSyainCd
+            'TODO内部用社員
+			agstrSQL = agstrSQL & " AND E_人員配置F.社員CD = " & aplngNaibuSyainCd
 			if Session("PROCID") <> "TER070" then
 			'属している社員か判断
 				agstrSQL = agstrSQL & " AND (CONVERT(NUMERIC,Right('0000000' + CONVERT(VARCHAR,M_社員.企業CD) ,8) + Right('000' + CONVERT(VARCHAR,M_社員.新店舗CD),4))"
@@ -667,7 +689,7 @@ Dim xKigyoTenpo		'店舗選択時判断用
 	'PA
 		agstrSQL = agstrSQL & " AND M_社員.社員区分 <> 0 "
 	end if
-	
+	'TODO表示用社員
 	agstrSQL = agstrSQL & " ORDER BY A_M_店舗.企業CD,A_M_店舗.店舗CD,社員CD,年月日,昇順用"
 
 	agstrResultFlg = cfMkArraySearchData(agstrSQL,aglngTotalData1,agstrJugyoinData1,false)
@@ -732,7 +754,8 @@ Dim xKigyoTenpo		'店舗選択時判断用
 		'社員CDの指定
 		IF agstrSyainCd <> "" Then
 			IF CLng(agstrSyainCd) <> 0 Then
-				agstrSQL = agstrSQL & " AND E_ｼﾌﾄ申請F.社員CD = " & agstrSyainCd
+                'TODO内部用社員
+				agstrSQL = agstrSQL & " AND E_ｼﾌﾄ申請F.社員CD = " & aplngNaibuSyainCd
 			End If
 		End If
 		agstrSQL = agstrSQL & " ORDER BY E_ｼﾌﾄ申請F.企業CD,E_ｼﾌﾄ申請F.店舗CD,E_ｼﾌﾄ申請F.社員CD,E_ｼﾌﾄ申請F.年月日,昇順用 "
@@ -1438,7 +1461,7 @@ Dim xKigyoTenpo		'店舗選択時判断用
 	end if
 	'社員CDの指定
 	IF (agstrSyainCd <> "") Then
-		agstrSQL = agstrSQL & "   AND M_社員.社員CD = " & agstrSyainCd
+		agstrSQL = agstrSQL & "   AND M_社員.社員CD = " & aplngNaibuSyainCd
 			
 		if Session("PROCID") <> "TER070" then
 		'属している社員か判断
@@ -1525,7 +1548,7 @@ Dim xKigyoTenpo		'店舗選択時判断用
 		'社員CDの指定
 		IF agstrSyainCd <> "" Then
 			IF CLng(agstrSyainCd) <> 0 Then
-				agstrSQL = agstrSQL & " AND E_ｼﾌﾄ申請F.社員CD = " & agstrSyainCd
+				agstrSQL = agstrSQL & " AND E_ｼﾌﾄ申請F.社員CD = " & aplngNaibuSyainCd
 			End If
 		End If
 
@@ -2756,7 +2779,7 @@ On Error Resume Next
 	agstrSQL = agstrSQL & "                            E_人員配置F.企業CD = " & aplngKigyoCd
 	agstrSQL = agstrSQL & "                        AND E_人員配置F.店舗CD = " & apintTenpoCD
 	if (agstrSyainCd <> "")  then
-		agstrSQL = agstrSQL & "                    AND E_人員配置F.社員CD = " & agstrSyainCd
+		agstrSQL = agstrSQL & "                    AND E_人員配置F.社員CD = " & aplngNaibuSyainCd
 	end if
 	agstrSQL = agstrSQL & "                      GROUP BY E_人員配置F.企業CD, E_人員配置F.店舗CD, E_人員配置F.年月日, E_人員配置F.社員CD, 当日配置.当日労働時間 "
 	agstrSQL = agstrSQL & "                             , M_社員.給与区分, VM_店舗別勤怠設定.人件費表示時給者, VM_店舗別勤怠設定.人件費表示日給者, VM_店舗別勤怠設定.人件費表示月給者 "

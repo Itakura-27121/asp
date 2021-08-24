@@ -374,14 +374,14 @@ Dim xMeisaiJouken
 	aplngChangeMotoDateCopyTo = Request("hidChangeMotoDateCopyTo")	'入替元年月日(複写先)
 
     If CStr(aplngChangeSakiCode) <> "" Then
-		aplngNaibuSyainCd = 0 
+		aplngNaibuChangeSakiSyainCd = 0 
         '(検索条件の)表示用社員CDから社員CDを取得
-        If Not cfGetNaibuShainCD(aplngLogonKigyoCd, aplngChangeSakiCode, aplngNaibuSyainCd) Then 
+        If Not cfGetNaibuShainCD(aplngLogonKigyoCd, aplngChangeSakiCode, aplngNaibuChangeSakiSyainCd) Then 
         	Call asMakeHtml_Error(99)
         	Exit Sub 
         End if
         '内部用社員CD取得できなかった場合のチェック
-        if clng(aplngNaibuSyainCd) = 0 then
+        if clng(aplngNaibuChangeSakiSyainCd) = 0 then
         	Call asMakeHtml_Error(11)
         	Exit Sub
         end if
@@ -421,6 +421,12 @@ Dim xMeisaiJouken
 	End If
 	'『年月日⇔従業員』用社員CD
 	aplngSwitchShainCd = Request("hidSwitchShainCd")
+
+    If CStr(aplngSwitchShainCd) <> "" Then
+        '(検索条件の)表示用社員CDから社員CDを取得
+        If Not cfGetNaibuShainCD(aplngSelKigyoCd, aplngSwitchShainCd, aplngNaibuSyainCd) Then Exit Sub
+    End If
+
 
     '★画面遷移時戻ってくるためにPageMoveUtilにデータを設定する
     Call apPageMoveUtil.SetItem("intExecKubun", apintKensakuJouken)             '検索条件
@@ -1581,7 +1587,7 @@ Dim xWhereShift
 	If CStr(apintPhase) <> "3" Then
 		xShainCode = aplngNaibuSyainCd
 	Else
-		xShainCode = aplngSwitchShainCd
+		xShainCode = aplngNaibuSyainCd
 	End If
 
 	Do 
@@ -8652,7 +8658,7 @@ Dim xOuen_NG        '"応援不可"
 					<tr>
 					<td class="<%= xAlertClass %> cell_center" style="border-bottom:0px; border-top:0px; border-left:0px;">
 						<%If CLng(apintKensakuJouken) <> 2 Then %>
-						    <span class="forLinkText" onclick="asSwitchDateToShain('<%= apintHyojiJouken %>',<%= apstrShiftData(P_CON_IDX_SYAINCD, xRow*2) %>,'<%= apstrShiftData(P_CON_IDX_DATE,xRow*2) %>')">
+						    <span class="forLinkText" onclick="asSwitchDateToShain('<%= apintHyojiJouken %>',<%= apstrShiftData(P_CON_IDX_HYOJISYAINCD, xRow*2) %>,'<%= apstrShiftData(P_CON_IDX_DATE,xRow*2) %>')">
 						    <%= Right("0" & Datepart("m",apstrShiftData(P_CON_IDX_DATE,xRow*2)),2) & "/" & Right("0" & Datepart("d",apstrShiftData(P_CON_IDX_DATE,xRow*2)),2) %>
 						    </span>
 						<%Else  '複写時は年月日⇔従業員の切替無し%>
@@ -8679,14 +8685,14 @@ Dim xOuen_NG        '"応援不可"
 						'ﾘﾝｸ表示非表示設定
 						If CStr(apstrShiftData(P_CON_IDX_OWNER_FLG, xRow*2)) = "0" Then
 							'ﾘﾝｸ表示%>
-					<span class="forLinkText" onclick="asSwitchDateToShain('<%= apintHyojiJouken %>',<%= apstrShiftData(P_CON_IDX_SYAINCD, xRow*2) %>,'');"
+					<span class="forLinkText" onclick="asSwitchDateToShain('<%= apintHyojiJouken %>',<%= apstrShiftData(P_CON_IDX_HYOJISYAINCD, xRow*2) %>,'');"
 					 onmouseover="window.status='<%= apstrShiftData(P_CON_IDX_TENPO_NM, xRow*2) %>';" onmouseout="window.status='';">
 						<%= apstrShiftData(apstrItemDisplay(xIdx,2), xRow*2) %>
 					</span>
 <%						Else
 							'ﾘﾝｸ非表示%>
 					<span onMouseOver="window.status='<%= apstrShiftData(P_CON_IDtX_TENPO_NM, xRow*2) %>';" onmouseout="window.status=''">
-						<%= apstrShiftData(apstrItemDisplay(xIdx,2), xRow*2) %>テスト１
+						<%= apstrShiftData(apstrItemDisplay(xIdx,2), xRow*2) %>
 					</span>
 <%						End If
 
@@ -8725,7 +8731,7 @@ Dim xOuen_NG        '"応援不可"
 						'ﾘﾝｸ表示非表示設定
 						If CStr(apstrShiftData(P_CON_IDX_OWNER_FLG, xRow*2)) = "0" and CLng(apintKensakuJouken) = 1 Then
 							'ﾘﾝｸ表示%>
-					<span class="forLinkText" onclick="asSwitchDateToShain('<%= apintHyojiJouken %>',<%= apstrShiftData(P_CON_IDX_SYAINCD, xRow*2) %>,'')"
+					<span class="forLinkText" onclick="asSwitchDateToShain('<%= apintHyojiJouken %>',<%= apstrShiftData(P_CON_IDX_HYOJISYAINCD, xRow*2) %>,'')"
 					 onMouseOver="window.status='<%= apstrShiftData(P_CON_IDX_TENPO_NM, xRow*2) %>';" onmouseout="window.status=''">
 						<%= apstrShiftData(apstrItemDisplay(xIdx,2), xRow*2) %><%=xTaishoku %>
 					</span>
@@ -9448,9 +9454,6 @@ Dim xReturn
 				'入力・労働
 					xSumWidth = xSumWidth + P_CON_WIDTH_NYUURYOKU
 
-                Case CStr(P_CON_IDX_HYOJISYAINCD)
-				'表示用従業員CD
-					xSumWidth = xSumWidth + P_CON_WIDTH_JUGYOINCD
 				End Select
 			End If
 		Next
@@ -9503,10 +9506,6 @@ Dim xReturn
 			'入力・労働
 				xPercent = P_CON_WIDTH_NYUURYOKU / aplngItemTableWidth
 
-            Case CStr(P_CON_IDX_HYOJISYAINCD)
-			'従業員CD
-				xPercent = P_CON_WIDTH_JUGYOINCD / aplngItemTableWidth
-
 			End Select
 			xReturn = cfRoundFormatNumber(xPercent * 100,2)
 		End If
@@ -9546,7 +9545,7 @@ Dim xSyainCode
     
     '『年月日⇔従業員』を行って「従業員指定」状態の場合は表示の従業員CDを渡す
     If CLng(apintHyojiJouken) = 2 and CStr(apintPhase) = "3" Then
-        xSyainCode = aplngSwitchShainCd
+        xSyainCode = aplngSyainCd
     Else
         xSyainCode = aplngSyainCd
     End If

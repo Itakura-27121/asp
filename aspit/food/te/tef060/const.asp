@@ -104,7 +104,7 @@ Const P_CON_WK_FUKUSHA_FLG = 23	    '複写ﾌﾗｸﾞ(0:複写元 1:複写先)
 Const P_CON_WK_SHINSEI_KINMU = 24	'申請_勤務区分(-1:申請以外 -1以外:申請データ)
 Const P_CON_WK_SHINSEI_TENPO_CD = 25	'E_申請F_店舗CD
 Const P_CON_WK_SHINSEI_BUSHO_CD = 26	'E_申請F_部署CD
-Const P_CON_WK_HYOUJIYOSHAIN_CD = 27	'E_申請F_部署CD  
+Const P_CON_WK_HYOUJIYOSHAIN_CD = 27	'表示用社員CD  
 
 'シフトデータ用INDEX
 Const P_CON_S_SYAIN_CD          = 0	'社員CD
@@ -225,7 +225,8 @@ Dim apRequestDataMap            'パラメータリスト取得用'
 Dim apPageMoveUtil              '画面遷移用'
 Dim apintPageMove               '画面遷移モード'
 
-Dim aplngNaibuSyainCd		'M_社員.表示用社員CDからM_社員.社員CDに変換した値
+Dim aplngNaibuSyainCd		      'M_社員.表示用社員CDからM_社員.社員CDに変換した値
+Dim aplngNaibuChangeSakiSyainCd   'M_社員.表示用社員CDからM_社員.社員CDに変換した値(従業員入替用)
 %>
 
 
