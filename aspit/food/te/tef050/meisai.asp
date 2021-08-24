@@ -473,11 +473,9 @@ On Error Resume Next
 	xTable = xTable & "      , 1 AS ｺﾒﾝﾄﾌﾗｸﾞ "
 	xTable = xTable & "   FROM ( " & afMakeJoinSql_CommentF()
 	xTable = xTable & "        ) WK_ｺﾒﾝﾄ "
-    'TODOexist句で
     xTable = xTable & "  WHERE EXISTS (SELECT * FROM M_社員 " 
     xTable = xTable & "  WHERE 表示用社員CD IN ( " & CStr(apstrShainCode) & ") "
     xTable = xTable & "    AND 企業CD = " & aplngLogonKigyoCd & ") "
-	'xTable = xTable & "  WHERE 社員CD IN (" & CStr(apstrNaibuShainCD) & ") "
 	xTable = xTable & "  UNION "
 	xTable = xTable & " SELECT 企業CD "
 	xTable = xTable & "      , 社員CD "
@@ -488,7 +486,9 @@ On Error Resume Next
 	xTable = xTable & "   FROM E_ｼﾌﾄ申請F "
 	xTable = xTable & "  WHERE 企業CD = " & aplngLogonKigyoCd
 	xTable = xTable & "    AND 年月日 BETWEEN '" & apstrDateFrom & "' AND '" & apstrDateTo & "' "
-	xTable = xTable & "    AND 社員CD IN (" & CStr(apstrShainCode) & ") "
+    xTable = xTable & "    AND EXISTS (SELECT * FROM M_社員 " 
+    xTable = xTable & "  WHERE 表示用社員CD IN ( " & CStr(apstrShainCode) & ") "
+    xTable = xTable & "    AND 企業CD = " & aplngLogonKigyoCd & ") "
 	xTable = xTable & "    AND ISNULL(理由,'') <> '' "
 
 	'登録SQL
@@ -506,6 +506,7 @@ On Error Resume Next
 	xSql = xSql & "      , 社員CD "
 	xSql = xSql & "      , 氏名 "
 	xSql = xSql & "      , ｺﾒﾝﾄ "
+	xSql = xSql & "      , 表示用社員CD "
 	xSql = xSql & "      ) "
 	xSql = xSql & " SELECT '" & apstrCreateDate & "' AS 作成日時 "
 	xSql = xSql & "      , '" & Session("AspitId") & "' AS AspitID "
@@ -521,6 +522,7 @@ On Error Resume Next
 	xSql = xSql & "      , M_社員.社員CD "
 	xSql = xSql & "      , M_社員.氏名 "
 	xSql = xSql & "      , ISNULL(WK_ｺﾒﾝﾄ.ｺﾒﾝﾄ,'') AS ｺﾒﾝﾄ "
+	xSql = xSql & "      , M_社員.表示用社員CD "
 	'**** FROM ****
 	xSql = xSql & "   FROM M_社員 "
 	'**** JOIN ****

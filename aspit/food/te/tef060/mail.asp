@@ -245,7 +245,6 @@ On Error Resume Next
 	xSql = xSql & "      ( SELECT 企業CD, 社員CD, MIN(年月日) AS 年月日 "
 	xSql = xSql & "          FROM E_人員配置F "
 	xSql = xSql & "         WHERE 企業CD = " & xKigyoCd
-	xSql = xSql & "           AND 社員CD IN (" & xShainCd & ") "
 	xSql = xSql & "           AND E_人員配置F.年月日 BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "' "
 	xSql = xSql & "         GROUP BY 企業CD, 社員CD "
 	xSql = xSql & "      ) E_人員配置F "
