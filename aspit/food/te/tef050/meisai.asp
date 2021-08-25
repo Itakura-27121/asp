@@ -146,11 +146,21 @@ Sub asMain()
 
 
 	'◆◆データ取得・実行◆◆  
-    '(検索条件の)表示用社員CDから社員CDを取得
-    'TODOP_CON_PHASE_TEF06の時通らないように
+	
     If CStr(apstrShainCode) <> "" And CStr(apstrPhase) <> P_CON_PHASE_TEF06 Then
-        If Not cfGetNaibuShainCD(aplngLogonKigyoCd, apstrShainCode, apstrNaibuShainCD) Then Exit Sub
+    	apstrNaibuShainCD = 0 
+        '(検索条件の)表示用社員CDから社員CDを取得
+        If Not cfGetNaibuShainCD(aplngLogonKigyoCd, apstrShainCode, apstrNaibuShainCD) Then 
+        	Call asMakeHtml_Error(99)
+        	Exit Sub 
+        End if
+        '内部用社員CD取得できなかった場合のチェック
+        if clng(apstrNaibuShainCD) = 0 then
+        	apintErrCd = P_CON_ERR_DATA_NONE
+        	Exit Sub
+        end if
     End If
+    
 	Select Case apstrPhase
 		Case P_CON_PHASE_SEARCH, P_CON_PHASE_TO_MEISAI
 		'検索実行
@@ -463,11 +473,9 @@ On Error Resume Next
 	xTable = xTable & "      , 1 AS ｺﾒﾝﾄﾌﾗｸﾞ "
 	xTable = xTable & "   FROM ( " & afMakeJoinSql_CommentF()
 	xTable = xTable & "        ) WK_ｺﾒﾝﾄ "
-    'TODOexist句で
     xTable = xTable & "  WHERE EXISTS (SELECT * FROM M_社員 " 
     xTable = xTable & "  WHERE 表示用社員CD IN ( " & CStr(apstrShainCode) & ") "
     xTable = xTable & "    AND 企業CD = " & aplngLogonKigyoCd & ") "
-	'xTable = xTable & "  WHERE 社員CD IN (" & CStr(apstrNaibuShainCD) & ") "
 	xTable = xTable & "  UNION "
 	xTable = xTable & " SELECT 企業CD "
 	xTable = xTable & "      , 社員CD "
@@ -478,7 +486,9 @@ On Error Resume Next
 	xTable = xTable & "   FROM E_ｼﾌﾄ申請F "
 	xTable = xTable & "  WHERE 企業CD = " & aplngLogonKigyoCd
 	xTable = xTable & "    AND 年月日 BETWEEN '" & apstrDateFrom & "' AND '" & apstrDateTo & "' "
-	xTable = xTable & "    AND 社員CD IN (" & CStr(apstrShainCode) & ") "
+    xTable = xTable & "    AND EXISTS (SELECT * FROM M_社員 " 
+    xTable = xTable & "  WHERE 表示用社員CD IN ( " & CStr(apstrShainCode) & ") "
+    xTable = xTable & "    AND 企業CD = " & aplngLogonKigyoCd & ") "
 	xTable = xTable & "    AND ISNULL(理由,'') <> '' "
 
 	'登録SQL
@@ -496,6 +506,7 @@ On Error Resume Next
 	xSql = xSql & "      , 社員CD "
 	xSql = xSql & "      , 氏名 "
 	xSql = xSql & "      , ｺﾒﾝﾄ "
+	xSql = xSql & "      , 表示用社員CD "
 	xSql = xSql & "      ) "
 	xSql = xSql & " SELECT '" & apstrCreateDate & "' AS 作成日時 "
 	xSql = xSql & "      , '" & Session("AspitId") & "' AS AspitID "
@@ -511,6 +522,7 @@ On Error Resume Next
 	xSql = xSql & "      , M_社員.社員CD "
 	xSql = xSql & "      , M_社員.氏名 "
 	xSql = xSql & "      , ISNULL(WK_ｺﾒﾝﾄ.ｺﾒﾝﾄ,'') AS ｺﾒﾝﾄ "
+	xSql = xSql & "      , M_社員.表示用社員CD "
 	'**** FROM ****
 	xSql = xSql & "   FROM M_社員 "
 	'**** JOIN ****

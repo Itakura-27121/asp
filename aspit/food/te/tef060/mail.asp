@@ -245,14 +245,12 @@ On Error Resume Next
 	xSql = xSql & "      ( SELECT 企業CD, 社員CD, MIN(年月日) AS 年月日 "
 	xSql = xSql & "          FROM E_人員配置F "
 	xSql = xSql & "         WHERE 企業CD = " & xKigyoCd
-	xSql = xSql & "           AND 社員CD IN (" & xShainCd & ") "
 	xSql = xSql & "           AND E_人員配置F.年月日 BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "' "
 	xSql = xSql & "         GROUP BY 企業CD, 社員CD "
 	xSql = xSql & "      ) E_人員配置F "
 	xSql = xSql & "     ON M_社員.企業CD = E_人員配置F.企業CD "
 	xSql = xSql & "    AND M_社員.社員CD = E_人員配置F.社員CD "
 	xSql = xSql & "  WHERE M_社員.企業CD = " & xKigyoCd
-    'TODO表示用社員CDに変更
 	xSql = xSql & "    AND M_社員.表示用社員CD IN (" & xShainCd & ") "
 	xSql = xSql & "  UNION "
 	xSql = xSql & " SELECT 0 AS 社員CD "
