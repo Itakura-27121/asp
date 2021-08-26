@@ -23,6 +23,7 @@ Response.Clear()
 '*              : Rev 17.10.4  No.17_060 ソフメリ連携利用時の発注入力画面の検索条件追加(s-749) by 吉村
 '*              : Rev 18.1.26【保守対応】表示順選択時内部エラー対応 by 末永
 '*              : Rev 20.6.5   No.139 ホンダ開発様の発注入力における仕様改修の件（s-1063） by 田村
+'*              : Rev 21.8.16  No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
     
     '--------------------------------------------------------
@@ -181,12 +182,10 @@ Function afDeleteWork_MeisaiSearch()
     'SQL文
     xSql = ""
     xSql = xSql & "DELETE FROM [WH_発注入力更新ソフメリ対応] "
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
-    xSql = xSql & " AND [サーバー名] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
     
     'DELETE実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afDeleteWork_MeisaiSearch(kensakuLoad_meisai.asp)")
@@ -836,8 +835,8 @@ Function afInsertTemporaryWork_INSERT_Sub(vHaisouPatternList, vIdxH, vShokuzaiLi
     'SQL文
     xSql = ""
     xSql = xSql & "INSERT INTO [WH_発注入力更新2014] "
-    xSql = xSql & "([SESSIONID]"
-    xSql = xSql & ",[作成日時]"
+    xSql = xSql & "([作成日時]"
+    xSql = xSql & ",[AspitID]"
     xSql = xSql & ",[企業CD]"
     xSql = xSql & ",[店舗CD]"
     xSql = xSql & ",[部門CD]"
@@ -872,9 +871,9 @@ Function afInsertTemporaryWork_INSERT_Sub(vHaisouPatternList, vIdxH, vShokuzaiLi
     xSql = xSql & ",[ﾕｰｻﾞID]"
     xSql = xSql & ") VALUES "
     xSql = xSql & "(?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)                                   '<SESSIONID, varchar(20),>
-    xSql = xSql & ",?"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)                                 '<作成日時, varchar(19),>
+    xSql = xSql & ",?"
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)                                  '<AspitID, nvarchar(60),>
     xSql = xSql & ",?"
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)                                 '<企業CD, numeric(8,0),>
     xSql = xSql & ",?"
@@ -983,10 +982,11 @@ Function afDeleteTemporaryWork_NoData()
     'SQL文([H_発注F]無しを消す)
     xSql = ""
     xSql = xSql & "DELETE FROM [WH_発注入力更新2014] "
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
+
     xSql = xSql & " AND NOT EXISTS "
     xSql = xSql & "(SELECT * FROM [H_発注F] WITH(NOLOCK)"
     xSql = xSql & " WHERE [H_発注F].[企業CD] = [WH_発注入力更新2014].[企業CD]"
@@ -1017,10 +1017,10 @@ Function afDeleteTemporaryWork_NoData()
     'SQL文(発注数量=0 AND 発注締済量=0を消す)
     xSql = ""
     xSql = xSql & "DELETE FROM [WH_発注入力更新2014] "
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
     xSql = xSql & " AND EXISTS "
     xSql = xSql & "(SELECT * FROM "
     xSql = xSql & "(SELECT"
@@ -1095,9 +1095,8 @@ Function afInsertWork_INSERT()
     'SQL文
     xSql = ""
     xSql = xSql & "INSERT INTO [WH_発注入力更新ソフメリ対応]"
-    xSql = xSql & "([SESSIONID]"
-    xSql = xSql & ",[作成日時]"
-    xSql = xSql & ",[サーバー名]"
+    xSql = xSql & "([作成日時]"
+    xSql = xSql & ",[AspitID]"
     xSql = xSql & ",[企業CD]"
     xSql = xSql & ",[店舗CD]"
     xSql = xSql & ",[納品日]"
@@ -1145,10 +1144,8 @@ Function afInsertWork_INSERT()
     xSql = xSql & ",[検索時摘要文言]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
-    xSql = xSql & " [WH_発注入力更新2014].[SESSIONID]"
-    xSql = xSql & ",[WH_発注入力更新2014].[作成日時]"
-    xSql = xSql & ",? AS [サーバー名]"
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名, varchar(20)
+    xSql = xSql & " [WH_発注入力更新2014].[作成日時]"
+    xSql = xSql & ",[WH_発注入力更新2014].[AspitID]"
     xSql = xSql & ",[WH_発注入力更新2014].[企業CD]"
     xSql = xSql & ",[WH_発注入力更新2014].[店舗CD]"
     xSql = xSql & ",[WH_発注入力更新2014].[納品日]"
@@ -1209,11 +1206,11 @@ Function afInsertWork_INSERT()
     xSql = xSql & " LEFT JOIN [M_企業食材] WITH(NOLOCK)"
     xSql = xSql & " ON [M_企業食材].[企業CD] = [WH_発注入力更新2014].[企業CD]"
     xSql = xSql & " AND [M_企業食材].[企業食材CD] = [WH_発注入力更新2014].[食材CD]"
-    xSql = xSql & " WHERE [WH_発注入力更新2014].[SESSIONID] = ?"
-    xSql = xSql & " AND [WH_発注入力更新2014].[作成日時] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
+    xSql = xSql & " WHERE [WH_発注入力更新2014].[作成日時] = ?"
+    xSql = xSql & " AND [WH_発注入力更新2014].[AspitID] = ?"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
-    
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
+
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_INSERT(kensakuLoad_meisai.asp)")
     Select Case xDBResult.Code
     Case SQL_SUCCESS
@@ -1284,9 +1281,8 @@ Function afInsertWork_UPDATE()
     xSql = xSql & ",[提供時間CD]"
     xSql = xSql & ",[料理名]"
     xSql = xSql & ") AS 発注締済"
-    xSql = xSql & " WHERE [WH_発注入力更新ソフメリ対応].[SESSIONID] = ?"
-    xSql = xSql & " AND [WH_発注入力更新ソフメリ対応].[作成日時] = ?"
-    xSql = xSql & " AND [WH_発注入力更新ソフメリ対応].[サーバー名] = ?"
+    xSql = xSql & " WHERE [WH_発注入力更新ソフメリ対応].[作成日時] = ?"
+    xSql = xSql & " AND [WH_発注入力更新ソフメリ対応].[AspitID] = ?"
     xSql = xSql & " AND 発注締済.[企業CD] = [WH_発注入力更新ソフメリ対応].[企業CD]"
     xSql = xSql & " AND 発注締済.[店舗CD] = [WH_発注入力更新ソフメリ対応].[店舗CD]"
     xSql = xSql & " AND 発注締済.[部門CD] = 0"
@@ -1300,9 +1296,8 @@ Function afInsertWork_UPDATE()
     xSql = xSql & " AND 発注締済.[食種名] = [WH_発注入力更新ソフメリ対応].[食種名]"
     xSql = xSql & " AND 発注締済.[提供時間CD] = [WH_発注入力更新ソフメリ対応].[提供時間CD]"
     xSql = xSql & " AND 発注締済.[料理名] = [WH_発注入力更新ソフメリ対応].[料理名]"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
     
     'UPDATE実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_UPDATE(kensakuLoad_meisai.asp)")
@@ -1326,15 +1321,13 @@ Function afInsertWork_UPDATE()
     xSql = xSql & "UPDATE [WH_発注入力更新ソフメリ対応] SET"
     xSql = xSql & " [提供時間名称] = ISNULL([MNT_提供時間].[提供時間名称], '')"
     xSql = xSql & " FROM [MNT_提供時間]"
-    xSql = xSql & " WHERE [WH_発注入力更新ソフメリ対応].[SESSIONID] = ?"
-    xSql = xSql & " AND [WH_発注入力更新ソフメリ対応].[作成日時] = ?"
-    xSql = xSql & " AND [WH_発注入力更新ソフメリ対応].[サーバー名] = ?"
+    xSql = xSql & " WHERE [WH_発注入力更新ソフメリ対応].[作成日時] = ?"
+    xSql = xSql & " AND [WH_発注入力更新ソフメリ対応].[AspitID] = ?"
     xSql = xSql & " AND [MNT_提供時間].[企業CD] = [WH_発注入力更新ソフメリ対応].[企業CD]"
     xSql = xSql & " AND [MNT_提供時間].[提供時間CD] = [WH_発注入力更新ソフメリ対応].[提供時間CD]"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名, varchar(20)
-    
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID nvarchar(60)
+
     'UPDATE実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_UPDATE(kensakuLoad_meisai.asp)")
     Select Case xDBResult.Code
@@ -1380,14 +1373,12 @@ Function afDeleteWork_NoData()
     'SQL文
     xSql = ""
     xSql = xSql & "DELETE FROM [WH_発注入力更新ソフメリ対応] "
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
-    xSql = xSql & " AND [サーバー名] = ?"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
     xSql = xSql & " AND [検索時発注量] = 0"
     xSql = xSql & " AND [発注締済量] = 0"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
     
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afDeleteWork_NoData(kensakuLoad_meisai.asp)")
     Select Case xDBResult.Code
@@ -1489,12 +1480,10 @@ Function afGetWorkDataList()
     xSql = xSql & ",ワーク.[検索時発注量]"  '24
     xSql = xSql & ",ワーク.[発注量制限数]"  '25
     xSql = xSql & " FROM [WH_発注入力更新ソフメリ対応] AS ワーク WITH(NOLOCK)"
-    xSql = xSql & " WHERE ワーク.[SESSIONID] = ?"
-    xSql = xSql & " AND ワーク.[作成日時] = ?"
-    xSql = xSql & " AND ワーク.[サーバー名] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
+    xSql = xSql & " WHERE ワーク.[作成日時] = ?"
+    xSql = xSql & " AND ワーク.[AspitID] = ?"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
     xSql = xSql & " ORDER BY"
     xSql = xSql & " " & xSortSQL
     xSql = xSql & ",[提供時間CD]"   'xSortSQL以降はkensakuLoad_detailLayer.aspのafInsertDetailWork_detailLayer()の[行番号]と同じ並び順
@@ -1531,12 +1520,10 @@ Function afGetWorkDataList()
     xSql = xSql & "SELECT"
     xSql = xSql & " CASE WHEN [更新ﾌﾗｸﾞ] = 1 Or [摘要更新ﾌﾗｸﾞ] = 1 THEN 1 ELSE 0 END AS 未更新有無 "
     xSql = xSql & " FROM [WH_発注入力更新ソフメリ対応] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
-    xSql = xSql & " AND [サーバー名] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
     xSql = xSql & " ORDER BY"
     xSql = xSql & " " & xSortSQL
     xSql = xSql & ",[提供時間CD]"   'xSortSQL以降はkensakuLoad_detailLayer.aspのafInsertDetailWork_detailLayer()の[行番号]と同じ並び順
