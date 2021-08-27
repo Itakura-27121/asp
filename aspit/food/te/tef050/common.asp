@@ -710,7 +710,7 @@ Function afMakePreviewSql()
 			xSql = xSql & ",'" & xDateText & "' AS 対象期間 "
 			xSql = xSql & ",RIGHT(SVE_ｼﾌﾄ変更申請入力.年月日,5) AS 年月日 "
 			xSql = xSql & ",SVE_ｼﾌﾄ変更申請入力.曜日 "
-			xSql = xSql & ",SVE_ｼﾌﾄ変更申請入力.表示用社員CD AS 社員CD "
+			xSql = xSql & ",SVE_ｼﾌﾄ変更申請入力.表示用社員CD "
 			xSql = xSql & ",SVE_ｼﾌﾄ変更申請入力.氏名 "
 			xSql = xSql & ",SVE_ｼﾌﾄ変更申請入力.勤務区分名称 "
 			xSql = xSql & ",SVE_ｼﾌﾄ変更申請入力.店舗CD "

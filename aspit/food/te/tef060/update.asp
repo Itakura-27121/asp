@@ -886,6 +886,7 @@ On Error Resume Next
 	xInsertSql = xInsertSql & " , 対象ﾌﾗｸﾞ "
 	xInsertSql = xInsertSql & " , ｼﾌﾄﾊﾟﾀｰﾝ略称 "
 	xInsertSql = xInsertSql & " , ｼﾌﾄﾊﾟﾀｰﾝCD "
+    xInsertSql = xInsertSql & " , 表示用社員CD "
 	xInsertSql = xInsertSql & " )VALUES( "
 
 	'◆◆入替先用のﾃﾞｰﾀを登録◆◆
@@ -930,6 +931,7 @@ On Error Resume Next
 		xSql = xSql & " , 1 "	'対象ﾌﾗｸﾞ
 		xSql = xSql & " , '"  & xSakiMasterData(CON_PATTERN_NM,0) & "'"		'ｼﾌﾄﾊﾟﾀｰﾝ略称
 		xSql = xSql & " , "  & xMotoShiftData(CON_SHIFT_PATTERN_CD,xIdx)	'ｼﾌﾄﾊﾟﾀｰﾝCD
+        xSql = xSql & " , "  & aplngChangeSakiCode		'表示用社員CD
 		xSql = xSql & " ) "
 		'SQL実行
 		objConn.EXECUTE xSql,xCount
@@ -990,6 +992,7 @@ On Error Resume Next
 				xSql = xSql & " , 1 "	'対象ﾌﾗｸﾞ
 		        xSql = xSql & " , '"  & xSakiMasterData(CON_PATTERN_NM,0) & "'"		'ｼﾌﾄﾊﾟﾀｰﾝ略称
 		        xSql = xSql & " , 0"    'ｼﾌﾄﾊﾟﾀｰﾝCD
+                xSql = xSql & " , "  & aplngChangeSakiCode		'表示用社員CD
 				xSql = xSql & " ) "
 				'SQL実行
 				objConn.EXECUTE xSql,xCount
@@ -1045,6 +1048,7 @@ On Error Resume Next
 		xSql = xSql & " , 1 "	'対象ﾌﾗｸﾞ
 		xSql = xSql & " , '"  & xMotoMasterData(CON_PATTERN_NM,0) & "'"		'ｼﾌﾄﾊﾟﾀｰﾝ略称
 		xSql = xSql & " , "  & xSakiShiftData(CON_SHIFT_PATTERN_CD,xIdx)	'ｼﾌﾄﾊﾟﾀｰﾝCD
+        xSql = xSql & "       ,(select 表示用社員CD from M_社員 with(nolock) where 企業CD=" & aplngSelKigyoCd & " and 社員CD=" & aplngChangeMotoCode & ")"		'表示用社員CD
 		xSql = xSql & " ) "
 		'SQL実行
 		objConn.EXECUTE xSql,xCount
@@ -1105,6 +1109,7 @@ On Error Resume Next
 				xSql = xSql & " , 1 "	'対象ﾌﾗｸﾞ
 		        xSql = xSql & " , '" & xMotoMasterData(CON_PATTERN_NM,0) & "'"		'ｼﾌﾄﾊﾟﾀｰﾝ略称
 		        xSql = xSql & " , 0"    'ｼﾌﾄﾊﾟﾀｰﾝCD
+                xSql = xSql & "       ,(select 表示用社員CD from M_社員 with(nolock) where 企業CD=" & aplngSelKigyoCd & " and 社員CD=" & aplngChangeMotoCode & ")"     '表示用社員CD
 				xSql = xSql & " ) "
 				'SQL実行
 				objConn.EXECUTE xSql,xCount
