@@ -324,7 +324,7 @@ Dim xKigyoNm
 		<td class="cell_field">
 			<div id="idJyugyoinArea">
 				<input type="text" id="txtJyugyoin" name="txtJyugyoin" maxlength="8" class="txtNum8" />
-				<span id="idJyugyoinName"></span><% 'TODO%>
+				<span id="idJyugyoinName"></span>
 			</div>
 
 			<select id="idBusho2Selector" name="selBusho" class="sel_100per" size="4" style="margin:2px 0px;display:none">
