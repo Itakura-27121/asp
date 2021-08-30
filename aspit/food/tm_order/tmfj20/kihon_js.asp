@@ -189,6 +189,7 @@ function asMeisaiUpdate() {
 		  , strHatyuKihonFlug					: $("#idstrHatyuKihonFlug").val()
 		  , intHacchuShienKbn					: $("input[name=rdoHacchuShienKbn]:checked").val()
 		  , strHacchutenHacchu					: $("#chkHacchutenHacchu").attr("checked")
+		  , strShosuIkaKiriage					: $("#chkShosuIkaKiriage").attr("checked")
 		  , strShukanHituyouHacchu				: $("#chkShukanHituyouHacchu").attr("checked")
 		  , intSoftMeritFlg      			    : xintSoftMeritFlg
 		  , intMikenpinJidouKensakuFlag      	: $("input[name=intMikenpinJidouKensakuFlag]:checked").val()
@@ -367,6 +368,27 @@ function asrdoHacchuShienKbnChange(vObjValue) {
 		$("#chkShukanHituyouHacchu").attr("disabled", "true");
 	}
 	<% End If %>
+}
+
+<%
+'************************************************************************
+'*	Javascript関数名: asrdoHacchuHoshikiChange
+'*	機能概要		: 発注支援使用可否を変更したときのイベント
+'*	引数			: vObj : クリックされたオブジェクト
+'*	備考			:
+'*  更新履歴        : Rev 14.1.6 新規作成 by 藤本
+'************************************************************************
+%>
+function asrdoHacchuHoshikiChange(vObjValue) {
+    <% If( apstrComType = CON_ASPIT )Then %>
+    if( vObjValue == "1" ){
+        //チェックあり
+        $("#chkShosuIkaKiriage").removeAttr("disabled");
+    }else{
+    //チェックなし
+        $("#chkShosuIkaKiriage").attr("disabled", "true");
+}
+    <% End If %>
 }
 
 // -->

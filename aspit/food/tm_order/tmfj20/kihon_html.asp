@@ -15,6 +15,7 @@ Sub asCreateHtml_Kihon()
 '*              : Rev 15.06.08 No.15_014 全部門発注タブレット対応 by 安田
 '*              : Rev 16.05.12 No.16_007 ホンダ開発対応 by 佐藤
 '*              : Rev 18.2.22  No.17_082 未検品一覧、棚卸一覧表、棚卸記入表のタイムアウトエラー改善 (s-814) By 矢俣
+'*              : Rev 21.8.27  No.261 発注支援機能の強化（s-1122）By 川上
 '************************************************************************
 	Dim xIdx
 	Dim xintHacchuULJidoRenkeiFlag         '自動連携フラグ
@@ -378,6 +379,11 @@ Call asCreateHtml_Common_Message
 					<%If apstrComType <> 1 Then %>disabled="disabled"<%End If%> 
 					<%If aparrHatyuControlListCnt <> 0 Then %><% = cfCompareToChecked(aparrHatyuControlList( P_CON_HACCHUTEN_HACCHU,P_CON_FIRST_DATA), 1) %><%End If%>>
 				<label for="chkHacchutenHacchu">発注点発注方式</label>&emsp;
+                <% 'TODO%>
+                (<input type="checkbox" value="1" id="chkShosuIkaKiriage" 
+					<%If apstrComType <> 1 Then %>disabled="disabled"<%End If%> 
+					<%If aparrHatyuControlListCnt <> 0 Then %><% = cfCompareToChecked(aparrHatyuControlList( TODO,P_CON_FIRST_DATA), 1) %><%End If%>>
+				<label for="chkShosuIkaKiriage">小数以下切上げ )</label>&emsp;
 				<input type="checkbox" value="1" id="chkShukanHituyouHacchu" 
 					<%If apstrComType <> 1 Then %>disabled="disabled"<%End If%> 
 					<%If aparrHatyuControlListCnt <> 0 Then %><% = cfCompareToChecked(aparrHatyuControlList( P_CON_SHUKAN_HITUYOU_HACCHU,P_CON_FIRST_DATA), 1) %><%End If%>>

@@ -187,6 +187,7 @@ Const P_CON_SYOKUZAI_NAME 				= 26	'表示検索項目_食材名称
 Const P_CON_START_DATE 					= 27	'使用開始日
 Const P_CON_HACCHU_SHIEN_KBN			= 28	'発注支援区分
 Const P_CON_HACCHUTEN_HACCHU			= 29	'発注支援区分（発注点発注方式）
+'TODO小数以下切上げを追加
 Const P_CON_SHUKAN_HITUYOU_HACCHU		= 30	'発注支援区分（週間必要数量発注方式）
 Const P_CON_HACCHU_UL_JIDOU_RENKEI_FLAG			= 31	'発注UL_自動連携フラグ
 Const P_CON_HACCHU_UL_JIDOU_RENKEI_FOLDER		= 32	'発注UL_自動連携フォルダ
