@@ -9539,8 +9539,12 @@ Dim xSyainCode
         xAgeKbn = CStr(apstrBirthDay)
     End If
     
-    '従業員CDを渡す
-    xSyainCode = aplngSyainCd
+    '『年月日⇔従業員』を行って「従業員指定」状態の場合は表示の従業員CDを渡す
+    If CLng(apintHyojiJouken) = 2 and CStr(apintPhase) = "3" Then
+        xSyainCode = aplngSwitchShainCd
+    Else
+        xSyainCode = aplngSyainCd
+    End If
     
     '従業員区分はシフト入力と期間シフト入力でValue値が違うため調整
     Select Case CLng(aplngSyainKbn)
