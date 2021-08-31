@@ -14,6 +14,7 @@ Sub asCreateJavascriptHtml_Kihon()
 '*              : Rev 15.05.08 No.15_001 カクヤス対応 by 安田
 '*              : Rev 16.05.12 No.16_007 ホンダ開発対応 by 佐藤
 '*              : Rev 18.2.22  No.17_082 未検品一覧、棚卸一覧表、棚卸記入表のタイムアウトエラー改善 (s-814) By 矢俣
+'*              : Rev 21.8.27  No.261 発注支援機能の強化（s-1122）By 川上
 '************************************************************************
 		
 	'共通使用DIV
@@ -366,6 +367,7 @@ function asrdoHacchuShienKbnChange(vObjValue) {
 		//使用しない
 		$("#chkHacchutenHacchu").attr("disabled", "true");
 		$("#chkShukanHituyouHacchu").attr("disabled", "true");
+		$("#chkShosuIkaKiriage").attr("disabled", "true");
 	}
 	<% End If %>
 }
@@ -373,10 +375,10 @@ function asrdoHacchuShienKbnChange(vObjValue) {
 <%
 '************************************************************************
 '*	Javascript関数名: asrdoHacchuHoshikiChange
-'*	機能概要		: 発注支援使用可否を変更したときのイベント
+'*	機能概要		: 発注支援区分を変更したときのイベント
 '*	引数			: vObj : クリックされたオブジェクト
 '*	備考			:
-'*  更新履歴        : Rev 14.1.6 新規作成 by 藤本
+'*  更新履歴        : Rev 21.8.27 新規作成 by 川上
 '************************************************************************
 %>
 function asrdoHacchuHoshikiChange(vObjValue) {
