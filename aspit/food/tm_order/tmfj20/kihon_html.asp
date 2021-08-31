@@ -378,9 +378,8 @@ Call asCreateHtml_Common_Message
 				<input type="checkbox" value="1" id="chkHacchutenHacchu" 
 					<%If apstrComType <> 1 Then %>disabled="disabled"<%End If%> 
 					<%If aparrHatyuControlListCnt <> 0 Then %><% = cfCompareToChecked(aparrHatyuControlList( P_CON_HACCHUTEN_HACCHU,P_CON_FIRST_DATA), 1) %><%End If%>
-                    onClick="asrdoHacchuHoshikiChange(this.checked);">
+                    onClick="asrdoHacchuShienKbnChange(this.checked);">
 				<label for="chkHacchutenHacchu">”­’“_”­’•û®</label>&emsp;
-                <% 'TODO%>
                 (<input type="checkbox" value="1" id="chkShosuIkaKiriage" 
 					<%If apstrComType <> 1 Then %>disabled="disabled"<%End If%> 
 					<%If aparrHatyuControlListCnt <> 0 Then %><% = cfCompareToChecked(aparrHatyuControlList( P_CON_SHOSUIKA_KIRIAGE,P_CON_FIRST_DATA), 1) %><%Else%>checked<%End If%>>

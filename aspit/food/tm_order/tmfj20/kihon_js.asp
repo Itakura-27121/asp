@@ -355,6 +355,7 @@ function afGetYoubi_R() {
 '*	引数			: vObj : クリックされたオブジェクト
 '*	備考			:
 '*  更新履歴        : Rev 14.1.6 新規作成 by 藤本
+'*                  : Rev 21.8.27  No.261 発注支援機能の強化（s-1122）By 川上
 '************************************************************************
 %>
 function asrdoHacchuShienKbnChange(vObjValue) {
@@ -363,35 +364,22 @@ function asrdoHacchuShienKbnChange(vObjValue) {
 		//使用する
 		$("#chkHacchutenHacchu").removeAttr("disabled");
 		$("#chkShukanHituyouHacchu").removeAttr("disabled");
-	}else{
+		if( document.getElementById("chkHacchutenHacchu").checked == true ){
+		    $("#chkShosuIkaKiriage").removeAttr("disabled");
+		}
+	}else if ( vObjValue == "0"  && document.getElementById("rdoHacchuShienKbn_1").checked == false){
 		//使用しない
 		$("#chkHacchutenHacchu").attr("disabled", "true");
 		$("#chkShukanHituyouHacchu").attr("disabled", "true");
 		$("#chkShosuIkaKiriage").attr("disabled", "true");
-	}
+	}else {
+        //発注点発注方式にチェックなし
+        $("#chkShosuIkaKiriage").attr("disabled", "true");
+    }
 	<% End If %>
 }
 
-<%
-'************************************************************************
-'*	Javascript関数名: asrdoHacchuHoshikiChange
-'*	機能概要		: 発注支援区分を変更したときのイベント
-'*	引数			: vObj : クリックされたオブジェクト
-'*	備考			:
-'*  更新履歴        : Rev 21.8.27 新規作成 by 川上
-'************************************************************************
-%>
-function asrdoHacchuHoshikiChange(vObjValue) {
-    <% If( apstrComType = CON_ASPIT )Then %>
-    if( vObjValue == true ){
-        //チェックあり
-        $("#chkShosuIkaKiriage").removeAttr("disabled");
-    }else{
-        //チェックなし
-        $("#chkShosuIkaKiriage").attr("disabled", "true");
-}
-    <% End If %>
-}
+
 
 // -->
 </script>

@@ -188,7 +188,6 @@ Const P_CON_SYOKUZAI_NAME 				= 26	'表示検索項目_食材名称
 Const P_CON_START_DATE 					= 27	'使用開始日
 Const P_CON_HACCHU_SHIEN_KBN			= 28	'発注支援区分
 Const P_CON_HACCHUTEN_HACCHU			= 29	'発注支援区分（発注点発注方式）
-'TODO小数以下切上げを追加
 Const P_CON_SHOSUIKA_KIRIAGE			= 30	'発注支援区分（発注点発注方式(小数以下切上フラグ))
 Const P_CON_SHUKAN_HITUYOU_HACCHU		= 31	'発注支援区分（週間必要数量発注方式）
 Const P_CON_HACCHU_UL_JIDOU_RENKEI_FLAG			= 32	'発注UL_自動連携フラグ
@@ -201,18 +200,6 @@ Const P_CON_MIKENPIN_JIDOU_KENSAKU_FLAG			= 37	'未検品自動検索フラグ
 
 Const P_CON_USER_ID    					= 38	'ユーザID
 Const P_CON_KOUSHIN_DAY   				= 39	'更新日付
-
-'Const P_CON_SHUKAN_HITUYOU_HACCHU		= 30	'発注支援区分（週間必要数量発注方式）
-'Const P_CON_HACCHU_UL_JIDOU_RENKEI_FLAG			= 31	'発注UL_自動連携フラグ
-'Const P_CON_HACCHU_UL_JIDOU_RENKEI_FOLDER		= 32	'発注UL_自動連携フォルダ
-'Const P_CON_HACCHU_UL_MAIL_SEND_SETTING			= 33	'発注UL_メール送信設定
-'Const P_CON_HACCHU_UL_RESULT_FILE_CREATE_RECORD	= 34	'発注UL_更新結果ファイル作成設定
-
-'Const P_CON_SOFTMERIT_USE_FLG	= 35	'ｿﾌﾒﾘ使用ﾌﾗｸﾞ
-'Const P_CON_MIKENPIN_JIDOU_KENSAKU_FLAG			= 36	'未検品自動検索フラグ
-
-'Const P_CON_USER_ID    					= 37	'ユーザID
-'Const P_CON_KOUSHIN_DAY   				= 38	'更新日付
 
 
 '【配列最初のデータ】

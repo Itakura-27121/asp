@@ -63,7 +63,6 @@ Response.Charset = "Shift_JIS"
 	Dim xStartDateUpdFlag
 	Dim xintHacchuShienKbn
 	Dim xintHacchutenHacchu
-    'TODO小数以下切上げを追加
     Dim xShosuIkaKiriage
 	Dim xintShukanHituyouHacchu
 	Dim xintUL_JidouRenkeiFlag
@@ -131,7 +130,6 @@ On Error Resume Next
 	
 	xintHacchuShienKbn					= cfRequestToCInt("intHacchuShienKbn" , 0)
 	xintHacchutenHacchu					= cfIIF( xintHacchuShienKbn = 1 AND cfRequestToCStr("strHacchutenHacchu") = "true" , 1 , 0 )
-    'TODO小数以下切上げを追加
     xShosuIkaKiriage                    = cfIIF( xShosuIkaKiriage = 1 AND cfRequestToCStr("strShosuIkaKiriage") = "true" , 1 , 0 )
 	xintShukanHituyouHacchu				= cfIIF( xintHacchuShienKbn = 1 AND cfRequestToCStr("strShukanHituyouHacchu") = "true" , 1 , 0 )
 
@@ -320,7 +318,6 @@ function afInsertTb()
 	xSql = xSql & "				,使用開始日 "
 	xSql = xSql & "				,発注支援区分 "
 	xSql = xSql & "				,発注支援方式_発注点発注方式 "
-    'TODO小数以下切上げを追加
     xSql = xSql & "				,発注支援方式_発注点発注方式_小数以下切上フラグ
 	xSql = xSql & "				,発注支援方式_週間必要数量発注方式 "
 	xSql = xSql & "				,発注UL_自動連携フラグ"
@@ -393,7 +390,6 @@ function afInsertTb()
 	    Call xParameterList.AddNumeric(xintHacchuShienKbn, 1, 0)
 	xSql = xSql & "				, ?  "
 	    Call xParameterList.AddNumeric(xintHacchutenHacchu, 1, 0)
-    'TODO小数以下切上げを追加
     xSql = xSql & "				, ?  "
 	    Call xParameterList.AddNumeric(xShosuIkaKiriage, 1, 0)
 	xSql = xSql & "				, ?  "
@@ -514,7 +510,6 @@ function afUpdateTb(StartDateUpdFlag)
 	    Call xParameterList.AddNumeric(xintHacchuShienKbn, 1, 0)
 	xSql = xSql & "		,発注支援方式_発注点発注方式 = ?  "
 	    Call xParameterList.AddNumeric(xintHacchutenHacchu, 1, 0)
-    'TODO小数以下切上げを追加
     xSql = xSql & "		,発注支援方式_発注点発注方式_小数以下切上フラグ = ?  "
 	    Call xParameterList.AddNumeric(xShosuIkaKiriage, 1, 0)
 	xSql = xSql & "		,発注支援方式_週間必要数量発注方式 = ? "
