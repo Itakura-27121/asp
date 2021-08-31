@@ -383,11 +383,11 @@ function asrdoHacchuShienKbnChange(vObjValue) {
 %>
 function asrdoHacchuHoshikiChange(vObjValue) {
     <% If( apstrComType = CON_ASPIT )Then %>
-    if( vObjValue == "1" ){
+    if( vObjValue == true ){
         //チェックあり
         $("#chkShosuIkaKiriage").removeAttr("disabled");
     }else{
-    //チェックなし
+        //チェックなし
         $("#chkShosuIkaKiriage").attr("disabled", "true");
 }
     <% End If %>
