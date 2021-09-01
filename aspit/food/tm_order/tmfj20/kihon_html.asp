@@ -358,13 +358,13 @@ Call asCreateHtml_Common_Message
 				<input type="radio" value="1" name="rdoHacchuShienKbn" id="rdoHacchuShienKbn_1" value="1" 
 					<%If apstrComType <> 1 Then %>disabled="disabled"<%End If%> 
 					<%If aparrHatyuControlListCnt <> 0 Then %><% = cfCompareToChecked(aparrHatyuControlList( P_CON_HACCHU_SHIEN_KBN,P_CON_FIRST_DATA), 1) %><%End If%>
-				  onClick="asrdoHacchuShienKbnChange(this.value);">
+				  onClick="asrdoHacchuShienKbnChange();">
 				<label for="rdoHacchuShienKbn_1">使用する</label>&emsp;
 				<input type="radio" value="0" name="rdoHacchuShienKbn" id="rdoHacchuShienKbn_0" value="0" 
 					<%If apstrComType <> 1 Then %>disabled="disabled"<%End If%> 
 					<%If aparrHatyuControlListCnt <> 0 Then %><% = cfCompareToChecked(aparrHatyuControlList( P_CON_HACCHU_SHIEN_KBN,P_CON_FIRST_DATA), 0) %>
 					<%Else%>checked<%End If%>
-				   onClick="asrdoHacchuShienKbnChange(this.value);">
+				   onClick="asrdoHacchuShienKbnChange();">
 				<label for="rdoHacchuShienKbn_0">使用しない</label>
 			</td>
 		</tr>
@@ -378,7 +378,7 @@ Call asCreateHtml_Common_Message
 				<input type="checkbox" value="1" id="chkHacchutenHacchu" 
 					<%If apstrComType <> 1 Then %>disabled="disabled"<%End If%> 
 					<%If aparrHatyuControlListCnt <> 0 Then %><% = cfCompareToChecked(aparrHatyuControlList( P_CON_HACCHUTEN_HACCHU,P_CON_FIRST_DATA), 1) %><%End If%>
-                    onClick="asrdoHacchuShienKbnChange(this.checked);">
+                    onClick="asrdoHacchuShienKbnChange();">
 				<label for="chkHacchutenHacchu">発注点発注方式</label>&emsp;
                 (<input type="checkbox" value="1" id="chkShosuIkaKiriage" 
 					<%If apstrComType <> 1 Then %>disabled="disabled"<%End If%> 

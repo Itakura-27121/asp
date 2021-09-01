@@ -102,7 +102,8 @@ $(function(){
 	afGetYoubi_R();
 <% end if %>
 
-	asrdoHacchuShienKbnChange($("input[name=rdoHacchuShienKbn]:checked").val());
+	asrdoHacchuShienKbnChange();
+	
 
 })
 
@@ -358,24 +359,30 @@ function afGetYoubi_R() {
 '*                  : Rev 21.8.27  No.261 発注支援機能の強化（s-1122）By 川上
 '************************************************************************
 %>
-function asrdoHacchuShienKbnChange(vObjValue) {
-	<% If( apstrComType = CON_ASPIT )Then %>
-	if( vObjValue == "1" ){
-		//使用する
+function asrdoHacchuShienKbnChange() {
+    <% If( apstrComType = CON_ASPIT )Then %>
+
+    strRdoHacchuShienKbn_1	  = $("#rdoHacchuShienKbn_1").attr("checked");
+    strRdoHacchuShienKbn_0	  = $("#rdoHacchuShienKbn_0").attr("checked");
+    strChkHacchutenHacchu    = $("#chkHacchutenHacchu").attr("checked");
+
+	if( strRdoHacchuShienKbn_1 == true ){
+        //使用する
 		$("#chkHacchutenHacchu").removeAttr("disabled");
 		$("#chkShukanHituyouHacchu").removeAttr("disabled");
-		if( document.getElementById("chkHacchutenHacchu").checked == true ){
+		if( strChkHacchutenHacchu == true ){
+		    //発注点発注方式にチェックあり
 		    $("#chkShosuIkaKiriage").removeAttr("disabled");
+		}else {
+		    //発注点発注方式にチェックなし
+		    $("#chkShosuIkaKiriage").attr("disabled", "true");
 		}
-	}else if ( vObjValue == "0"  && document.getElementById("rdoHacchuShienKbn_1").checked == false){
+	}else if ( strRdoHacchuShienKbn_0 == true ){
 		//使用しない
 		$("#chkHacchutenHacchu").attr("disabled", "true");
 		$("#chkShukanHituyouHacchu").attr("disabled", "true");
 		$("#chkShosuIkaKiriage").attr("disabled", "true");
-	}else {
-        //発注点発注方式にチェックなし
-        $("#chkShosuIkaKiriage").attr("disabled", "true");
-    }
+	}
 	<% End If %>
 }
 
