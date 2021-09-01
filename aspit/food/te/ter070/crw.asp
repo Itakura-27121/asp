@@ -8,6 +8,7 @@
 '*  　　　　　		: Rev 14.11.25 HTTP500エラー対応(include見直し) by 江崎
 '*  　　　　　		: Rev 15.8.20 No.15_035 店舗ごと部署作成・60進法表示対応 by 江崎
 '*                  : Rev 16.3.31  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
+'*                  : Rev 21.8.20  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 
 %>
@@ -323,14 +324,14 @@ function afChkSyain()
 			
 			'M_社員ﾏｽﾀ取得
 			apstrSql = "SELECT 氏名 FROM M_社員 "
-            'TODO内部用社員CDに変更
-			apstrSql = apstrSql & " WHERE 社員CD = " & aplngNaibuSyainCd
 
 			if aglngSelKigyoCd <> "0" Then
-				apstrSql = apstrSql & " AND 企業CD = " & aglngSelKigyoCd
+				apstrSql = apstrSql & " WHERE 企業CD = " & aglngSelKigyoCd
 			else
-				apstrSql = apstrSql & " AND 企業CD IN (" & xKigyoCd & ")"
+				apstrSql = apstrSql & " WHERE 企業CD IN (" & xKigyoCd & ")"
 			end if
+            
+			apstrSql = apstrSql & " AND 社員CD = " & aplngNaibuSyainCd
 			
 			if Session("PROCID") <> "TER070" then
 				apstrSql = apstrSql & " AND (CONVERT(NUMERIC,Right('0000000' + CONVERT(VARCHAR, M_社員.企業CD) ,8) + Right('000' + CONVERT(VARCHAR, M_社員.店舗CD),4))"
@@ -375,7 +376,6 @@ function afChkSyain()
 	'★店舗・社員関連ﾁｪｯｸ★
 	'M_社員ﾏｽﾀ取得
 	apstrSql = "SELECT 新店舗開始日,店舗CD,新店舗CD,氏名 FROM M_社員"
-    'TODO内部用社員CD
 	apstrSql = apstrSql & " WHERE 社員CD = " & aplngNaibuSyainCd
 	
 	if aglngSelKigyoCd <> "0" Then
@@ -596,8 +596,7 @@ Dim xKigyoTenpo		'店舗選択時判断用
 		agstrSQL = agstrSQL & "        ELSE M_店舗.店舗名称 "
 		agstrSQL = agstrSQL &"    END AS 店舗名称表示 "
 	end if
-    'TODOM_社員.表示用社員CDに変更
-	agstrSQL = agstrSQL & " , E_人員配置F.社員CD AS 社員CD表示 "
+	agstrSQL = agstrSQL & " , M_社員.表示用社員CD AS 社員CD表示 "
 	agstrSQL = agstrSQL & " , M_社員.氏名 AS 社員名称表示 "
 	agstrSQL = agstrSQL & " , VM_勤怠基本勤務区分設定.名称 AS 勤務区分名称 "
 	agstrSQL = agstrSQL & " , VM_店舗別勤怠設定.開始時間 "
@@ -607,6 +606,7 @@ Dim xKigyoTenpo		'店舗選択時判断用
 	agstrSQL = agstrSQL & "        THEN CONVERT(varchar,CONVERT(int,left(E_人員配置F.出勤時間,2)) + 24) + CONVERT(varchar,right(E_人員配置F.出勤時間,2)) "
 	agstrSQL = agstrSQL & "        ELSE replace(E_人員配置F.出勤時間,':','') "
 	agstrSQL = agstrSQL & "   END AS 昇順用 "
+    agstrSQL = agstrSQL & " , M_社員.表示用社員CD AS 表示用社員CD "
 	
 	'【E_人員配置F】
 	agstrSQL = agstrSQL & " FROM (E_人員配置F LEFT JOIN M_店舗 ON"
@@ -668,7 +668,6 @@ Dim xKigyoTenpo		'店舗選択時判断用
 	'社員CDの指定
 	If agstrSyainCd <> "" Then
 		If CLng(agstrSyainCd) <> 0 Then
-            'TODO内部用社員
 			agstrSQL = agstrSQL & " AND E_人員配置F.社員CD = " & aplngNaibuSyainCd
 			if Session("PROCID") <> "TER070" then
 			'属している社員か判断
@@ -689,8 +688,7 @@ Dim xKigyoTenpo		'店舗選択時判断用
 	'PA
 		agstrSQL = agstrSQL & " AND M_社員.社員区分 <> 0 "
 	end if
-	'TODO表示用社員
-	agstrSQL = agstrSQL & " ORDER BY A_M_店舗.企業CD,A_M_店舗.店舗CD,社員CD,年月日,昇順用"
+	agstrSQL = agstrSQL & " ORDER BY A_M_店舗.企業CD,A_M_店舗.店舗CD,表示用社員CD,年月日,昇順用"
 
 	agstrResultFlg = cfMkArraySearchData(agstrSQL,aglngTotalData1,agstrJugyoinData1,false)
 	
@@ -754,7 +752,6 @@ Dim xKigyoTenpo		'店舗選択時判断用
 		'社員CDの指定
 		IF agstrSyainCd <> "" Then
 			IF CLng(agstrSyainCd) <> 0 Then
-                'TODO内部用社員
 				agstrSQL = agstrSQL & " AND E_ｼﾌﾄ申請F.社員CD = " & aplngNaibuSyainCd
 			End If
 		End If
@@ -775,7 +772,7 @@ Dim xKigyoTenpo		'店舗選択時判断用
 
 	'◆◆◆ 取得データの編集 ◆◆◆
 	'シフト登録されている従業員配列を作成:agIntJugyoin
-	redim agIntJugyoin(16,aglngTotalData1)
+	redim agIntJugyoin(17,aglngTotalData1)
 
 	xCount = 0
 	
@@ -805,6 +802,8 @@ Dim xKigyoTenpo		'店舗選択時判断用
 				
 				agIntJugyoin(15,xCount) = agstrJugyoinData1(25,xIdx)  '開始時間
 				agIntJugyoin(16,xCount) = agstrJugyoinData1(26,xIdx)  '金額計算端数
+
+                agIntJugyoin(17,xCount) = agstrJugyoinData1(28,xIdx)    '表示用社員CD
 				
 				xCount = xCount + 1
 			else
@@ -841,6 +840,8 @@ Dim xKigyoTenpo		'店舗選択時判断用
 					
 					agIntJugyoin(15,xCount) = agstrJugyoinData1(25,xIdx)  '開始時間
 					agIntJugyoin(16,xCount) = agstrJugyoinData1(26,xIdx)  '金額計算端数
+
+                    agIntJugyoin(17,xCount) = agstrJugyoinData1(28,xIdx)    '表示用社員CD
 					
 					xCount = xCount + 1
 				end if
@@ -861,7 +862,7 @@ Dim xKigyoTenpo		'店舗選択時判断用
 	
 	xDateDiv = DateDiff("d", agstrNengetuFrom, agstrNengetuTo)
 	'配列の初期化
-	redim agInsData(78,xDateDiv)
+	redim agInsData(79,xDateDiv)
 
 	'0	企業CD
 	'1	企業略称　(※使用なし　空が入る)
@@ -902,6 +903,8 @@ Dim xKigyoTenpo		'店舗選択時判断用
 	
 	'77	勤務区分名称
 	'78	金額計算端数
+    
+    '79 表示用社員CD
 	
 	
 	for xIdx3 = 0 to xDateDiv
@@ -947,6 +950,8 @@ Dim xKigyoTenpo		'店舗選択時判断用
 			
 			agInsData(77,xHidukeIndex) = "公休"					'勤務区分名称(初期値)
 			agInsData(78,xHidukeIndex) = agIntJugyoin(16,xIdx) '金額計算端数
+
+            agInsData(79,xHidukeIndex) = agIntJugyoin(17,xIdx) '表示用社員CD
 			
 			'配列：agstrJugyoinData1
 			for xIdx2 = 0 to aglngTotalData1 - 1
@@ -1242,7 +1247,7 @@ Dim xKigyoTenpo		'店舗選択時判断用
 		if Not(afInsData(agInsData(0,0),agInsData(2,0),agInsData(4,0))) then exit function
 		
 		'配列の初期化
-		redim agInsData(78,xDateDiv)
+		redim agInsData(79,xDateDiv)
 		for xHidukeIndex = 0 to xDateDiv
 			agInsData(65,xHidukeIndex) = 0 '予定時間…初期化:0
 			agInsData(66,xHidukeIndex) = 0 'シフト時間…初期化:0
@@ -1382,7 +1387,7 @@ Dim xKigyoTenpo		'店舗選択時判断用
 	agstrSQL = agstrSQL & "        THEN M_店舗_人員.店舗名称 "
 	agstrSQL = agstrSQL & "        ELSE " & xstrItemTenpoNM
 	agstrSQL = agstrSQL & "   END AS 店舗名称 "
-	agstrSQL = agstrSQL & " , M_社員.社員CD AS 社員CD表示 "
+	agstrSQL = agstrSQL & " , M_社員.表示用社員CD AS 社員CD表示 "
 	agstrSQL = agstrSQL & " , M_社員.氏名 AS 社員名称表示 "
 	agstrSQL = agstrSQL & " , VM_店舗別勤怠設定.開始時間 "
 	agstrSQL = agstrSQL & " , VM_店舗別勤怠設定.金額計算端数 "
@@ -1392,8 +1397,9 @@ Dim xKigyoTenpo		'店舗選択時判断用
 	agstrSQL = agstrSQL & "        THEN CONVERT(varchar,CONVERT(int,left(E_人員配置F.出勤時間,2)) + 24) + CONVERT(varchar,right(E_人員配置F.出勤時間,2)) "
 	agstrSQL = agstrSQL & "        ELSE replace(E_人員配置F.出勤時間,':','') "
 	agstrSQL = agstrSQL & "   END AS 昇順用 "
+    agstrSQL = agstrSQL & " , M_社員.表示用社員CD AS 表示用社員CD "
 	'【M_社員】
-	agstrSQL = agstrSQL & "  FROM ( SELECT 企業CD,社員CD ,社員区分,氏名,入社年月日,退社年月日 "
+	agstrSQL = agstrSQL & "  FROM ( SELECT 企業CD,社員CD ,社員区分,氏名,入社年月日,退社年月日,表示用社員CD "
 	agstrSQL = agstrSQL & "              , CASE WHEN 新店舗開始日 <= '" & agstrNengetuFrom & "' THEN 新部署CD ELSE 部署CD END 部署CD "
 	agstrSQL = agstrSQL & "              , CASE WHEN 新店舗開始日 <= '" & agstrNengetuFrom & "' THEN 新店舗CD ELSE 店舗CD END 店舗CD "
 	agstrSQL = agstrSQL & "		      FROM M_社員 "
@@ -1487,7 +1493,7 @@ Dim xKigyoTenpo		'店舗選択時判断用
 	'シフト入力済み従業員
 		agstrSQL = agstrSQL & " AND ISNULL(E_人員配置F.勤務区分,2) <> 2 "	'公休以外
 	end if
-	agstrSQL = agstrSQL & " ORDER BY M_社員.企業CD, IsNull(E_人員配置F.店舗CD, M_社員.店舗CD), IsNull(E_人員配置F.部署CD, M_社員.部署CD), 社員CD, 年月日, 昇順用"
+	agstrSQL = agstrSQL & " ORDER BY M_社員.企業CD, IsNull(E_人員配置F.店舗CD, M_社員.店舗CD), IsNull(E_人員配置F.部署CD, M_社員.部署CD), 表示用社員CD, 年月日, 昇順用"
 	
 	agstrResultFlg = cfMkArraySearchData(agstrSQL,aglngTotalData1,agstrJugyoinData1,false)
 	select case agstrResultFlg
@@ -1570,8 +1576,7 @@ Dim xKigyoTenpo		'店舗選択時判断用
 	
 '◆◆◆ 取得データの編集 ◆◆◆
 'シフト登録されている従業員配列を作成:agIntJugyoin
-
-	redim agIntJugyoin(18,aglngTotalData1 -1)
+	redim agIntJugyoin(19,aglngTotalData1 -1)
 
 	xCount = 0
 	for xIdx = 0 to aglngTotalData1 - 1
@@ -1602,6 +1607,8 @@ Dim xKigyoTenpo		'店舗選択時判断用
 				agIntJugyoin(16,xCount) = agstrJugyoinData1(21,xIdx)  '開始時間
 				agIntJugyoin(17,xCount) = agstrJugyoinData1(22,xIdx)  '金額計算端数
 				agIntJugyoin(18,xCount) = agstrJugyoinData1(23,xIdx)  '分析時間単位
+
+                agIntJugyoin(19,xCount) = agstrJugyoinData1(25,xIdx)  '表示用社員CD
 				
 				xCount = xCount + 1	
 			else
@@ -1632,6 +1639,8 @@ Dim xKigyoTenpo		'店舗選択時判断用
 						agIntJugyoin(16,xCount) = agstrJugyoinData1(21,xIdx)  '開始時間
 						agIntJugyoin(17,xCount) = agstrJugyoinData1(22,xIdx)  '金額計算端数
 						agIntJugyoin(18,xCount) = agstrJugyoinData1(23,xIdx)  '分析時間単位
+                        
+                        agIntJugyoin(19,xCount) = agstrJugyoinData1(25,xIdx)  '表示用社員CD
 	
 						xCount = xCount + 1
 					end if
@@ -1657,6 +1666,8 @@ Dim xKigyoTenpo		'店舗選択時判断用
 					agIntJugyoin(17,xCount) = agstrJugyoinData1(22,xIdx)  '金額計算端数
 					agIntJugyoin(18,xCount) = agstrJugyoinData1(23,xIdx)  '分析時間単位
 
+                    agIntJugyoin(19,xCount) = agstrJugyoinData1(25,xIdx)  '表示用社員CD
+
 					xCount = xCount + 1
 				end if
 
@@ -1677,7 +1688,7 @@ Dim xKigyoTenpo		'店舗選択時判断用
 	end if	
 	
 	'配列の初期化
-	redim agInsData(136,xCount -1)
+	redim agInsData(137,xCount -1)
 	'0	企業CD
 	'1	店舗CD
 	'2	店舗名称
@@ -1719,6 +1730,8 @@ Dim xKigyoTenpo		'店舗選択時判断用
 
 	'135 金額計算端数
 	'136 分析時間単位
+
+    '137 表示用社員CD
 	
 
 	Dim xIndex
@@ -1759,6 +1772,8 @@ Dim xKigyoTenpo		'店舗選択時判断用
 		
 		agInsData(135,xIndex) = agIntJugyoin(17,xIdx) '金額計算端数
 		agInsData(136,xIndex) = agIntJugyoin(18,xIdx) '分析時間単位
+
+        agInsData(137,xIndex) = agIntJugyoin(19,xIdx) '表示用社員CD
 			
 		'配列：agstrJugyoinData1
 		for xIdx2 = 0 to aglngTotalData1 - 1
@@ -2139,12 +2154,12 @@ on error resume next
 	
 	'ワークテーブルDELETE
 	xStr = "DELETE FROM SVE_従業員別ｼﾌﾄ表 " & _
-	       "WHERE SESSIONID = '" & agstrSessionID & "'" & _
-	       " AND 作成日時 = '" & agstrSystemdate & "'" & _
-           " AND ｻｰﾊﾞｰ名 = '" & agstrServerName & "'" & _
-	       " AND 企業CD = " & xKigyo & _
-	       " AND 店舗CD = " & xTenpo & _
-	       " AND 社員CD = " & xShain
+	       "WHERE 作成日時 = '" & agstrSystemdate & "'" & _
+	       "  AND SESSIONID = '" & agstrSessionID & "'" & _
+           "  AND ｻｰﾊﾞｰ名 = '" & agstrServerName & "'" & _
+	       "  AND 企業CD = " & xKigyo & _
+	       "  AND 店舗CD = " & xTenpo & _
+	       "  AND 社員CD = " & xShain
 
 	objConn.EXECUTE xStr
 	
@@ -2161,7 +2176,7 @@ on error resume next
 	for xRow = 0 to cfArrayCount(agInsData,2) - 1
 	
 		xStr = "INSERT INTO SVE_従業員別ｼﾌﾄ表 "
-		xStr = xStr & "(SESSIONID,作成日時,ｻｰﾊﾞｰ名,対象日,企業CD,"
+		xStr = xStr & "(作成日時,SESSIONID,ｻｰﾊﾞｰ名,対象日,企業CD,"
 		
 		if agInsData(70,xRow) <> "" then
 			xStr = xStr & "企業CDL,"
@@ -2195,10 +2210,11 @@ on error resume next
 		xStr = xStr & "予定時間,ｼﾌﾄ時間,人件費,開始時間,予定時間表示ﾌﾗｸﾞ, "
 		xStr = xStr & "店舗CD表示,店舗名称表示,社員CD表示,社員名称表示"		
 		xStr = xStr & ",勤務区分名称"
+        xStr = xStr & ",表示用社員CD"
 		
 		xStr = xStr & ")VALUES("
-		xStr = xStr & "'" & agstrSessionID & "',"      'セッション
 		xStr = xStr & "'" & agstrSystemdate & "',"     '作成日時
+		xStr = xStr & "'" & agstrSessionID & "',"      'セッション
 		xStr = xStr & "'" & agstrServerName & "',"     'ｻｰﾊﾞｰ名
 		xStr = xStr & "'" & agstrTaishobi & "',"       '対象日
 		xStr = xStr & agInsData(0,xRow) & ","          '企業CD
@@ -2272,8 +2288,9 @@ on error resume next
 		xStr = xStr & "'" & agInsData(75,xRow) & "',"        '社員CD表示
 		xStr = xStr & "'" & agInsData(76,xRow) & "'," '社員名称表示
 		
-		xStr = xStr & "'" & agInsData(77,xRow) & "')" '勤務区分名称
-		
+		xStr = xStr & "'" & agInsData(77,xRow) & "'," '勤務区分名称
+
+        xStr = xStr & "'" & agInsData(79,xRow) & "')" '表示用社員CD
 		objConn.EXECUTE xStr
 
 		'HTML作成
@@ -2308,9 +2325,9 @@ on error resume next
 
 	'ワークテーブルDELETE
 	xStr = "DELETE FROM SVE_日別ｼﾌﾄ表 " & _
-	       "WHERE SESSIONID = '" & agstrSessionID & "'" & _
-	       " AND 作成日時 = '" & agstrSystemdate & "'" & _
-           " AND ｻｰﾊﾞｰ名 = '" & agstrServerName & "'"
+	       "WHERE 作成日時 = '" & agstrSystemdate & "'" & _
+	       "  AND SESSIONID = '" & agstrSessionID & "'" & _
+           "  AND ｻｰﾊﾞｰ名 = '" & agstrServerName & "'"
 
 	objConn.EXECUTE xStr
 	
@@ -2354,7 +2371,7 @@ on error resume next
 	for xRow = 0 to cfArrayCount(agInsData,2) - 1
 	
 		xStr = "INSERT INTO SVE_日別ｼﾌﾄ表 "
-		xStr = xStr & "(SESSIONID,作成日時,ｻｰﾊﾞｰ名,対象日,企業CD,"
+		xStr = xStr & "(作成日時,SESSIONID,ｻｰﾊﾞｰ名,対象日,企業CD,"
 		if agInsData(50,xRow) <> "" then
 			xStr = xStr & "企業CDL,"
 		end if
@@ -2396,9 +2413,10 @@ on error resume next
 				xStr = xStr & ",売上予算_時間別" & (xIndex)
 			end if
 		next
+        xStr = xStr & ", 表示用社員CD"
 		xStr = xStr & ")VALUES("
-		xStr = xStr & "'" & agstrSessionID & "',"      'セッション
 		xStr = xStr & "'" & agstrSystemdate & "',"     '作成日時
+		xStr = xStr & "'" & agstrSessionID & "',"      'セッション
 		xStr = xStr & "'" & agstrServerName & "',"     'ｻｰﾊﾞｰ名
 		xStr = xStr & "'" & agstrTaishobi & "',"       '対象日
 		xStr = xStr & agInsData(0,xRow) & ","          '企業CD
@@ -2462,6 +2480,7 @@ on error resume next
 				xStr = xStr & "'," & agInsData(59+ xIndex * 3,xRow)          '売上予算_時間別
 			end if
 		next
+        xStr = xStr & ",'" & agInsData(137,xRow) & "'"   '表示用社員CD
 		xStr = xStr & ")"
 		
 		objConn.EXECUTE xStr
@@ -2543,9 +2562,9 @@ function afSetHituyoNinjiData(apstrKaisiTime, apintBunseki, aplngKigyoCd, apintT
 		agstrSQL = agstrSQL & " AND SVE_日別ｼﾌﾄ表.部署CD = E_日別時間別人員F_" & xJinjiIndex & ".部署CD "
 		agstrSQL = agstrSQL & " AND SVE_日別ｼﾌﾄ表.年月日 = SUBSTRING(E_日別時間別人員F_" & xJinjiIndex & ".年月日,1,4) + SUBSTRING(E_日別時間別人員F_" & xJinjiIndex & ".年月日,6,2) + SUBSTRING(E_日別時間別人員F_" & xJinjiIndex & ".年月日,9,2) "
 	next
-	agstrSQL = agstrSQL & " WHERE SESSIONID = '" & agstrSessionID & "' "
-	agstrSQL = agstrSQL & " AND 作成日時 = '" & agstrSystemdate & "' "
-    agstrSQL = agstrSQL & " AND ｻｰﾊﾞｰ名 = '" & agstrServerName & "'"
+	agstrSQL = agstrSQL & " WHERE 作成日時 = '" & agstrSystemdate & "' "
+	agstrSQL = agstrSQL & "   AND SESSIONID = '" & agstrSessionID & "' "
+    agstrSQL = agstrSQL & "   AND ｻｰﾊﾞｰ名 = '" & agstrServerName & "'"
 	
 	agstrSQL = agstrSQL & " AND SVE_日別ｼﾌﾄ表.企業CD = " & aplngKigyoCd
 	agstrSQL = agstrSQL & " AND SVE_日別ｼﾌﾄ表.店舗CD = " & apintTenpoCD
@@ -2629,10 +2648,9 @@ function afSetFotJikanbetuSumData(apstrKaisiTime, aplngKigyoCd, apintTenpoCD)
 		agstrSQL = agstrSQL & " AND SVE_日別ｼﾌﾄ表.店舗CD = E_日別時間別人員F_" & xJinjiIndex & ".店舗CD "
 		agstrSQL = agstrSQL & " AND SVE_日別ｼﾌﾄ表.年月日 = SUBSTRING(E_日別時間別人員F_" & xJinjiIndex & ".年月日,1,4) + SUBSTRING(E_日別時間別人員F_" & xJinjiIndex & ".年月日,6,2) + SUBSTRING(E_日別時間別人員F_" & xJinjiIndex & ".年月日,9,2) "
 	next
-	
-	agstrSQL = agstrSQL & " WHERE SESSIONID = '" & agstrSessionID & "' "
-	agstrSQL = agstrSQL & " AND 作成日時 = '" & agstrSystemdate & "' "
-    agstrSQL = agstrSQL & " AND ｻｰﾊﾞｰ名 = '" & agstrServerName & "'"
+	agstrSQL = agstrSQL & " WHERE 作成日時 = '" & agstrSystemdate & "' "
+	agstrSQL = agstrSQL & "   AND SESSIONID = '" & agstrSessionID & "' "
+    agstrSQL = agstrSQL & "   AND ｻｰﾊﾞｰ名 = '" & agstrServerName & "'"
 	
 	agstrSQL = agstrSQL & " AND SVE_日別ｼﾌﾄ表.企業CD = " & aplngKigyoCd
 	agstrSQL = agstrSQL & " AND SVE_日別ｼﾌﾄ表.店舗CD = " & apintTenpoCD
@@ -2737,8 +2755,8 @@ On Error Resume Next
 	agstrSQL = agstrSQL & "                              INNER JOIN SVE_日別ｼﾌﾄ表 "
 	agstrSQL = agstrSQL & "                                 ON E_人員配置F.企業CD = SVE_日別ｼﾌﾄ表.企業CD "
 	agstrSQL = agstrSQL & "                                AND E_人員配置F.社員CD = SVE_日別ｼﾌﾄ表.社員CD "
-	agstrSQL = agstrSQL & "                                AND SVE_日別ｼﾌﾄ表.SESSIONID = '" & agstrSessionID & "' "
 	agstrSQL = agstrSQL & "                                AND SVE_日別ｼﾌﾄ表.作成日時 = '" & agstrSystemdate & "' "
+	agstrSQL = agstrSQL & "                                AND SVE_日別ｼﾌﾄ表.SESSIONID = '" & agstrSessionID & "' "
 	agstrSQL = agstrSQL & "                                AND SVE_日別ｼﾌﾄ表.ｻｰﾊﾞｰ名 = '" & agstrServerName & "' "
 	agstrSQL = agstrSQL & "                                AND SVE_日別ｼﾌﾄ表.企業CD = " & aplngKigyoCd
 	agstrSQL = agstrSQL & "                                AND SVE_日別ｼﾌﾄ表.店舗CD = " & apintTenpoCD
@@ -2789,8 +2807,8 @@ On Error Resume Next
 	agstrSQL = agstrSQL & "   ON SVE_日別ｼﾌﾄ表.企業CD = E_人員配置F.企業CD "
 	agstrSQL = agstrSQL & "  AND SVE_日別ｼﾌﾄ表.店舗CD = E_人員配置F.店舗CD "
 	agstrSQL = agstrSQL & "  AND SVE_日別ｼﾌﾄ表.年月日 = SUBSTRING(E_人員配置F.年月日,1,4) + SUBSTRING(E_人員配置F.年月日,6,2) + SUBSTRING(E_人員配置F.年月日,9,2) "
-	agstrSQL = agstrSQL & " WHERE SESSIONID = '" & agstrSessionID & "' "
-	agstrSQL = agstrSQL & "   AND 作成日時 = '" & agstrSystemdate & "' "
+    agstrSQL = agstrSQL & " WHERE 作成日時 = '" & agstrSystemdate & "' "
+	agstrSQL = agstrSQL & "   AND SESSIONID = '" & agstrSessionID & "' "
 	agstrSQL = agstrSQL & "   AND ｻｰﾊﾞｰ名 = '" & agstrServerName & "' "
 	agstrSQL = agstrSQL & "   AND SVE_日別ｼﾌﾄ表.企業CD = " & aplngKigyoCd
 	agstrSQL = agstrSQL & "   AND SVE_日別ｼﾌﾄ表.店舗CD = " & apintTenpoCD
@@ -2842,16 +2860,16 @@ Dim xCnt
 		apstrSQL = apstrSQL & "      SVE_日別ｼﾌﾄ表.企業CD = M_店舗部署設定.企業CD  "
 		apstrSQL = apstrSQL & " AND  SVE_日別ｼﾌﾄ表.店舗CD = M_店舗部署設定.店舗CD  "
 		apstrSQL = apstrSQL & " AND  SVE_日別ｼﾌﾄ表.部署CD = M_店舗部署設定.部署CD  "
-		apstrSQL = apstrSQL & " WHERE SVE_日別ｼﾌﾄ表.SESSIONID = '" & agstrSessionID & "'"
-		apstrSQL = apstrSQL & " AND SVE_日別ｼﾌﾄ表.作成日時 = '" & agstrSystemdate & "'"
-		apstrSQL = apstrSQL & " AND SVE_日別ｼﾌﾄ表.ｻｰﾊﾞｰ名 = '" & agstrServerName & "'"
+		apstrSQL = apstrSQL & " WHERE SVE_日別ｼﾌﾄ表.作成日時 = '" & agstrSystemdate & "'"
+		apstrSQL = apstrSQL & "   AND SVE_日別ｼﾌﾄ表.SESSIONID = '" & agstrSessionID & "'"
+		apstrSQL = apstrSQL & "   AND SVE_日別ｼﾌﾄ表.ｻｰﾊﾞｰ名 = '" & agstrServerName & "'"
 		apstrSQL = apstrSQL & " ORDER BY "		
         apstrSQL = apstrSQL & "    SVE_日別ｼﾌﾄ表.企業CD"
         apstrSQL = apstrSQL & "   ,SVE_日別ｼﾌﾄ表.店舗CD"
         apstrSQL = apstrSQL & "   ,CASE WHEN VM_店舗別勤怠設定.部署管理単位 = 1 THEN M_店舗部署設定.部署表示順"
         apstrSQL = apstrSQL & "    ELSE 0 END"
         apstrSQL = apstrSQL & "   ,SVE_日別ｼﾌﾄ表.部署CD"
-        apstrSQL = apstrSQL & "   ,社員区分,社員CD"
+        apstrSQL = apstrSQL & "   ,社員区分,表示用社員CD"
 	else
 	'従業員別
 		apstrSQL = "SELECT *"
@@ -2872,10 +2890,10 @@ Dim xCnt
 		apstrSQL = apstrSQL & " LEFT JOIN VM_店舗別勤怠設定 ON "
 		apstrSQL = apstrSQL & "      SVE_従業員別ｼﾌﾄ表.企業CD = VM_店舗別勤怠設定.企業CD  "
 		apstrSQL = apstrSQL & " AND  SVE_従業員別ｼﾌﾄ表.店舗CD = VM_店舗別勤怠設定.店舗CD  "
-		apstrSQL = apstrSQL & " WHERE SVE_従業員別ｼﾌﾄ表.SESSIONID = '" & agstrSessionID & "'"
-		apstrSQL = apstrSQL & " AND SVE_従業員別ｼﾌﾄ表.作成日時 = '" & agstrSystemdate & "'"
-		apstrSQL = apstrSQL & " AND SVE_従業員別ｼﾌﾄ表.ｻｰﾊﾞｰ名 = '" & agstrServerName & "'"
-		apstrSQL = apstrSQL & " ORDER BY SVE_従業員別ｼﾌﾄ表.企業CD,SVE_従業員別ｼﾌﾄ表.店舗CD,社員区分,社員CD,年月日"
+		apstrSQL = apstrSQL & " WHERE SVE_従業員別ｼﾌﾄ表.作成日時 = '" & agstrSystemdate & "'"
+		apstrSQL = apstrSQL & "   AND SVE_従業員別ｼﾌﾄ表.SESSIONID = '" & agstrSessionID & "'"
+		apstrSQL = apstrSQL & "   AND SVE_従業員別ｼﾌﾄ表.ｻｰﾊﾞｰ名 = '" & agstrServerName & "'"
+		apstrSQL = apstrSQL & " ORDER BY SVE_従業員別ｼﾌﾄ表.企業CD,SVE_従業員別ｼﾌﾄ表.店舗CD,社員区分,表示用社員CD,年月日"
 	end if       
 
 

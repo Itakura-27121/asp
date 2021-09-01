@@ -368,9 +368,9 @@ Dim xMeisaiJouken
 		apstrCreateDate = Trim(Request("hidCreateDate"))
 	End If
 	'従業員入替用変数
-	aplngChangeMotoCode = Request("hidChangeMotoCode")	'入替元社員CD
+	aplngChangeMotoCode = Request("hidChangeMotoCode")	'入替元社員CD(社員CD)
 	aplngChangeMotoDate = Request("hidChangeMotoDate")	'入替元年月日
-	aplngChangeSakiCode = Request("hidChangeSakiCode")	'入替先社員CD
+	aplngChangeSakiCode = Request("hidChangeSakiCode")	'入替先社員CD(表示用社員CD)
 	aplngChangeMotoDateCopyTo = Request("hidChangeMotoDateCopyTo")	'入替元年月日(複写先)
 
     If CStr(aplngChangeSakiCode) <> "" Then
@@ -1584,11 +1584,7 @@ Dim xWhereShift
 	End If
 	xRow     = 0
 	'社員CDの設定
-	If CStr(apintPhase) <> "3" Then
-		xShainCode = aplngNaibuSyainCd
-	Else
-		xShainCode = aplngNaibuSyainCd
-	End If
+	xShainCode = aplngNaibuSyainCd
 
 	Do 
 	    xWhere = ""
@@ -9430,7 +9426,7 @@ Dim xReturn
 				'年少者・選択
 					xSumWidth = xSumWidth + P_CON_WIDTH_SEINENGAPPI
 				
-				Case CStr(P_CON_IDX_SYAINCD)
+				Case CStr(P_CON_IDX_HYOJISYAINCD)
 				'従業員CD
 					xSumWidth = xSumWidth + P_CON_WIDTH_JUGYOINCD
 
@@ -9482,7 +9478,7 @@ Dim xReturn
 			'年少者・選択
 				xPercent = P_CON_WIDTH_SEINENGAPPI / aplngItemTableWidth
 
-			Case CStr(P_CON_IDX_SYAINCD)
+			Case CStr(P_CON_IDX_HYOJISYAINCD)
 			'従業員CD
 				xPercent = P_CON_WIDTH_JUGYOINCD / aplngItemTableWidth
 
@@ -9545,7 +9541,7 @@ Dim xSyainCode
     
     '『年月日⇔従業員』を行って「従業員指定」状態の場合は表示の従業員CDを渡す
     If CLng(apintHyojiJouken) = 2 and CStr(apintPhase) = "3" Then
-        xSyainCode = aplngSyainCd
+        xSyainCode = aplngSwitchShainCd
     Else
         xSyainCode = aplngSyainCd
     End If

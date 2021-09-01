@@ -473,9 +473,11 @@ On Error Resume Next
 	xTable = xTable & "      , 1 AS ｺﾒﾝﾄﾌﾗｸﾞ "
 	xTable = xTable & "   FROM ( " & afMakeJoinSql_CommentF()
 	xTable = xTable & "        ) WK_ｺﾒﾝﾄ "
-    xTable = xTable & "  WHERE EXISTS (SELECT * FROM M_社員 " 
-    xTable = xTable & "  WHERE 表示用社員CD IN ( " & CStr(apstrShainCode) & ") "
-    xTable = xTable & "    AND 企業CD = " & aplngLogonKigyoCd & ") "
+    xTable = xTable & "  WHERE EXISTS (SELECT * FROM M_社員 WITH(NOLOCK) "
+    xTable = xTable & "  WHERE 企業CD = " & aplngLogonKigyoCd
+    xTable = xTable & "    AND 表示用社員CD IN ( " & CStr(apstrShainCode) & ")"
+    xTable = xTable & "    AND M_社員.企業CD = WK_ｺﾒﾝﾄ.企業CD "
+    xTable = xTable & "    AND M_社員.社員CD = WK_ｺﾒﾝﾄ.社員CD) "
 	xTable = xTable & "  UNION "
 	xTable = xTable & " SELECT 企業CD "
 	xTable = xTable & "      , 社員CD "
@@ -486,9 +488,11 @@ On Error Resume Next
 	xTable = xTable & "   FROM E_ｼﾌﾄ申請F "
 	xTable = xTable & "  WHERE 企業CD = " & aplngLogonKigyoCd
 	xTable = xTable & "    AND 年月日 BETWEEN '" & apstrDateFrom & "' AND '" & apstrDateTo & "' "
-    xTable = xTable & "    AND EXISTS (SELECT * FROM M_社員 " 
-    xTable = xTable & "  WHERE 表示用社員CD IN ( " & CStr(apstrShainCode) & ") "
-    xTable = xTable & "    AND 企業CD = " & aplngLogonKigyoCd & ") "
+    xTable = xTable & "    AND EXISTS (SELECT * FROM M_社員 WITH(NOLOCK) "
+    xTable = xTable & "  WHERE 企業CD = " & aplngLogonKigyoCd
+    xTable = xTable & "    AND 表示用社員CD IN ( " & CStr(apstrShainCode) & ")"
+    xTable = xTable & "    AND M_社員.企業CD = E_ｼﾌﾄ申請F.企業CD "
+    xTable = xTable & "    AND M_社員.社員CD = E_ｼﾌﾄ申請F.社員CD) "
 	xTable = xTable & "    AND ISNULL(理由,'') <> '' "
 
 	'登録SQL
