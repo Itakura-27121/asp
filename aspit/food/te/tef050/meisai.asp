@@ -493,7 +493,6 @@ On Error Resume Next
     xTable = xTable & "    AND 表示用社員CD IN ( " & CStr(apstrShainCode) & ")"
     xTable = xTable & "    AND M_社員.企業CD = E_ｼﾌﾄ申請F.企業CD "
     xTable = xTable & "    AND M_社員.社員CD = E_ｼﾌﾄ申請F.社員CD) "
-    xTable = xTable & "    AND 企業CD = " & aplngLogonKigyoCd 
 	xTable = xTable & "    AND ISNULL(理由,'') <> '' "
 
 	'登録SQL

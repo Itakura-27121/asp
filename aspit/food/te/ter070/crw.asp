@@ -1608,7 +1608,7 @@ Dim xKigyoTenpo		'店舗選択時判断用
 				agIntJugyoin(17,xCount) = agstrJugyoinData1(22,xIdx)  '金額計算端数
 				agIntJugyoin(18,xCount) = agstrJugyoinData1(23,xIdx)  '分析時間単位
 
-                agIntJugyoin(19,xCount) = agstrJugyoinData1(25,xIdx)  '社員CD
+                agIntJugyoin(19,xCount) = agstrJugyoinData1(25,xIdx)  '表示用社員CD
 				
 				xCount = xCount + 1	
 			else
@@ -1639,6 +1639,8 @@ Dim xKigyoTenpo		'店舗選択時判断用
 						agIntJugyoin(16,xCount) = agstrJugyoinData1(21,xIdx)  '開始時間
 						agIntJugyoin(17,xCount) = agstrJugyoinData1(22,xIdx)  '金額計算端数
 						agIntJugyoin(18,xCount) = agstrJugyoinData1(23,xIdx)  '分析時間単位
+                        
+                        agIntJugyoin(19,xCount) = agstrJugyoinData1(25,xIdx)  '表示用社員CD
 	
 						xCount = xCount + 1
 					end if
@@ -1663,6 +1665,8 @@ Dim xKigyoTenpo		'店舗選択時判断用
 					agIntJugyoin(16,xCount) = agstrJugyoinData1(21,xIdx)  '開始時間
 					agIntJugyoin(17,xCount) = agstrJugyoinData1(22,xIdx)  '金額計算端数
 					agIntJugyoin(18,xCount) = agstrJugyoinData1(23,xIdx)  '分析時間単位
+
+                    agIntJugyoin(19,xCount) = agstrJugyoinData1(25,xIdx)  '表示用社員CD
 
 					xCount = xCount + 1
 				end if
