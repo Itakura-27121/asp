@@ -16,6 +16,7 @@ Sub asCreateHtml_Meisai()
 '*              : Rev 16.11.9  発注分類の連動設定を修正 by 吉村
 '*              : Rev 16.11.25 発注分類セレクトの初期値指定処理を修正 by 吉村
 '*              : Rev 17.4.24  No.17_010 【タイムアウト・内部エラー改善①、③】部門セレクトも初期表示時の待ち合わせ対応に設定 by 吉村
+'*              : Rev 21.9.3   No.261 発注支援機能の強化（s-1122） by 鈴木
 '************************************************************************
 	Dim xIdx
     Dim xColSpan
@@ -595,11 +596,12 @@ Sub asCreateHtml_Meisai()
 	<input type="hidden" id="idSelect_Common_Func_AjaxWaitHide" value="afAjaxWaitHide" />
 	<input type="hidden" id="idSelect_Common_Func_EscapeSJIS"   value="afAjaxSearch_EscapeSJIS" />
 	<%'発注支援関連項目 %>
-	<input type="hidden" id='hidTanaoroshiDate' value='<%=apstrTanaoroshiDate %>' />
-    <input type="hidden" id='hidUriageShukkoDate' value='<%=apstrUriageShukkoDate %>' />
-	<input type="hidden" id='hidHatchuAmountPatternKubun' value='<%=apintHatchuAmountPatternKubun %>' />
+	<input type="hidden" id='hidTanaoroshiDate'              value='<%=apstrTanaoroshiDate %>' />
+    <input type="hidden" id='hidUriageShukkoDate'            value='<%=apstrUriageShukkoDate %>' />
+	<input type="hidden" id='hidHatchuAmountPatternKubun'    value='<%=apintHatchuAmountPatternKubun %>' />
     <input type="hidden" id='hidHatchuSupportCompositeKubun' value='<%=apintHatchuSupportCompositeKubun %>' />
     <input type="hidden" id='hidHatchuSupportCalculateKubun' value='<%=apintHatchuSupportCalculateKubun %>' />
+    <input type="hidden" id='hidHatchuSupportFloorFlag'      value='<%=apintHatchuSupportFloorFlag %>' />
 </div>
 </form>
 

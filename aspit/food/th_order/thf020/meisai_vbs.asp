@@ -26,6 +26,7 @@ Sub asInitialize_Meisai()
 '*              : Rev 17.1.17  発注合計金額（明細）が計算されない不具合対応 by 高木
 '*              : Rev 17.4.24  No.17_010 【タイムアウト・内部エラー改善①、③】エラー改善を実施 by 吉村
 '*              : Rev 19.6.18  No.19_007  イートアンド新受発注対応 by 松尾
+'*              : Rev 21.9.3   No.261 発注支援機能の強化（s-1122） by 鈴木
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -874,6 +875,7 @@ End Function
 '*  更新履歴    : Rev 14.12.24 新規作成 by 森川
 '*              : Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 19.6.18  No.19_007  イートアンド新受発注対応 by 松尾
+'*              : Rev 21.9.3   項目『発注支援方式_発注点発注方式_小数以下切上フラグ』取得追加 by 鈴木
 '************************************************************************
 Function afGetHatchuSupportFlag()
     Dim xSql
@@ -901,6 +903,7 @@ Function afGetHatchuSupportFlag()
     xSql = xSql & "       END AS 発注支援機能使用フラグ "
     xSql = xSql & "      ,[発注支援複合設定区分] "
     xSql = xSql & "      ,[発注支援計算区分] "
+    xSql = xSql & "      ,[発注支援方式_発注点発注方式_小数以下切上フラグ] "
     xSql = xSql & "  FROM [M_発注ｺﾝﾄﾛｰﾙ]"
     xSql = xSql & " WHERE [M_発注ｺﾝﾄﾛｰﾙ].[企業CD] = ?"
     
@@ -912,6 +915,7 @@ Function afGetHatchuSupportFlag()
         apUseHatchuSupportFlag = (xTmpArr(0, 0) = 1)
         apintHatchuSupportCompositeKubun = CInt(xTmpArr(1, 0))
         apintHatchuSupportCalculateKubun = CInt(xTmpArr(2, 0))
+        apintHatchuSupportFloorFlag      = CInt(xTmpArr(3, 0))
         If Not apUseHatchuSupportFlag Then
             Set xParameterList = Nothing
             afGetHatchuSupportFlag = True
