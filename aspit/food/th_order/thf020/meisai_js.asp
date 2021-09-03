@@ -2,7 +2,6 @@
 <%
 Response.Charset = "Shift_JIS"
 
-
 Sub asCreateJavascriptHtml_Meisai()
 '************************************************************************
 '*  関数名      : Sub asCreateJavascriptHtml_Meisai() 
@@ -23,6 +22,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*              : Rev 17.1.26  No.16_055 iOS10対応(更新押下後に戻るやトップへのボタンが動かないバグの修正) by 藤本
 '*              : Rev 18.5.9  【保守対応】発注分類リスト取得失敗時の不具合修正（help-2335） by 末永
 '*              : Rev 19.6.18  No.19_007  イートアンド新受発注対応 by 松尾
+'*              : Rev 21.9.3   No.261 発注支援機能の強化（s-1122） by 鈴木
 '************************************************************************
 Dim xIdx
 
@@ -785,6 +785,7 @@ function asChangeHatchuSupportDisplay() {
 '*              : Rev 17.8.10  No.17_043 エラー、検索結果無しの場合における更新ボタン非表示対応 by 松尾
 '*              : Rev 18.5.9  【保守対応】発注分類リスト取得失敗時の不具合修正（help-2335） by 末永
 '*              : Rev 19.6.18  No.19_007  イートアンド新受発注対応 by 松尾
+'*              : Rev 21.9.3   連携項目追加 by 鈴木
 '************************************************************************
 %>
 function asMeisaiSearch(vShoriMode) {
@@ -889,6 +890,7 @@ function asMeisaiSearch(vShoriMode) {
 		, intHatchuAmountPatternKubun         : $("#hidHatchuAmountPatternKubun").val()                                         //発注点数量パターン設定区分
         , intHatchuSupportCompositeKubun      : $("#hidHatchuSupportCompositeKubun").val()                                      //発注支援複合設定区分
         , intHatchuSupportCalculateKubun      : $("#hidHatchuSupportCalculateKubun").val()                                      //発注支援計算区分
+        , intHatchuSupportFloorFlag           : $("#hidHatchuSupportFloorFlag").val()                                           //発注支援方式_発注点発注方式_小数以下切上フラグ
 		, blnOverwriteFlag                    : $("#idchkOverwrite").prop('checked')                                            //上書きﾌﾗｸﾞ
         , lngHacchuBunruiCtrl_Bumon           : <% = aplngHacchuBunruiCtrl_Bumon %>                                             //発注分類表示制御使用ﾌﾗｸﾞ_部門
 	}
