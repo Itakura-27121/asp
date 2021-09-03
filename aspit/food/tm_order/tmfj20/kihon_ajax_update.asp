@@ -318,7 +318,7 @@ function afInsertTb()
 	xSql = xSql & "				,使用開始日 "
 	xSql = xSql & "				,発注支援区分 "
 	xSql = xSql & "				,発注支援方式_発注点発注方式 "
-    xSql = xSql & "				,発注支援方式_発注点発注方式_小数以下切上フラグ
+    xSql = xSql & "				,発注支援方式_発注点発注方式_小数以下切上フラグ"
 	xSql = xSql & "				,発注支援方式_週間必要数量発注方式 "
 	xSql = xSql & "				,発注UL_自動連携フラグ"
 	xSql = xSql & "				,発注UL_自動連携フォルダ"
