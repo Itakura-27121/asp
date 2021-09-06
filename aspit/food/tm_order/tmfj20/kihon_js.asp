@@ -249,6 +249,7 @@ function asjClearSubWin() {
 	
 	<%' ŒŸõðŒ‚ðƒNƒŠƒA %>
 	frmMeisai.reset();
+	asrdoHacchuShienKbnChange();
 }
 
 <%'2014/04/30 Add Start %>

@@ -130,7 +130,7 @@ On Error Resume Next
 	
 	xintHacchuShienKbn					= cfRequestToCInt("intHacchuShienKbn" , 0)
 	xintHacchutenHacchu					= cfIIF( xintHacchuShienKbn = 1 AND cfRequestToCStr("strHacchutenHacchu") = "true" , 1 , 0 )
-    xShosuIkaKiriage                    = cfIIF( xShosuIkaKiriage = 1 AND cfRequestToCStr("strShosuIkaKiriage") = "true" , 1 , 0 )
+    xShosuIkaKiriage                    = cfIIF( xintHacchuShienKbn = 1 AND xintHacchutenHacchu = 1 AND cfRequestToCStr("strShosuIkaKiriage") = "true" , 1 , 0 )
 	xintShukanHituyouHacchu				= cfIIF( xintHacchuShienKbn = 1 AND cfRequestToCStr("strShukanHituyouHacchu") = "true" , 1 , 0 )
 
 	xintSoftMeritFlg		            = cfRequestToCInt("intSoftMeritFlg", 0)
