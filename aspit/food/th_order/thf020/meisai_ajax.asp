@@ -4405,9 +4405,9 @@ If apblnAllBumon_Tab Then%>
                         End If
                         xControl = xValue
                         xDisplayDetailAreaFlag = True
-                    Case CON_LOGICALZAIKO       '発注当日理論在庫(値が0の時は空白表示)
+                    Case CON_LOGICALZAIKO       '発注当日理論在庫
                         xClassMeisai = "LOGICALZAIKO_Meisai LOGICALZAIKO_Width"
-                        xControl = cfTryCLng(aparrMeisaiData(46, XIdx_Y), 0)
+                        xControl = aparrMeisaiData(46, XIdx_Y)
                         xDisplayDetailAreaFlag = True
                     End Select
 
