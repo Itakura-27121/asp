@@ -25,6 +25,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 15.05.08 No.15_001 カクヤス対応 by 安田
 '*              : Rev 16.05.12 No.16_007 ホンダ開発対応 by 佐藤
 '*              : Rev 18.2.22  No.17_082 未検品一覧、棚卸一覧表、棚卸記入表のタイムアウトエラー改善 (s-814) By 矢俣
+'*              : Rev 21.8.27  No.261 発注支援機能の強化（s-1122）By 川上
 '************************************************************************
 	'■変数宣言
 	Dim apstrResult
@@ -62,6 +63,7 @@ Response.Charset = "Shift_JIS"
 	Dim xStartDateUpdFlag
 	Dim xintHacchuShienKbn
 	Dim xintHacchutenHacchu
+    Dim xShosuIkaKiriage
 	Dim xintShukanHituyouHacchu
 	Dim xintUL_JidouRenkeiFlag
 	Dim xstrUL_JidoRenkeiFolder
@@ -128,6 +130,7 @@ On Error Resume Next
 	
 	xintHacchuShienKbn					= cfRequestToCInt("intHacchuShienKbn" , 0)
 	xintHacchutenHacchu					= cfIIF( xintHacchuShienKbn = 1 AND cfRequestToCStr("strHacchutenHacchu") = "true" , 1 , 0 )
+    xShosuIkaKiriage                    = cfIIF( xintHacchuShienKbn = 1 AND xintHacchutenHacchu = 1 AND cfRequestToCStr("strShosuIkaKiriage") = "true" , 1 , 0 )
 	xintShukanHituyouHacchu				= cfIIF( xintHacchuShienKbn = 1 AND cfRequestToCStr("strShukanHituyouHacchu") = "true" , 1 , 0 )
 
 	xintSoftMeritFlg		            = cfRequestToCInt("intSoftMeritFlg", 0)
@@ -315,6 +318,7 @@ function afInsertTb()
 	xSql = xSql & "				,使用開始日 "
 	xSql = xSql & "				,発注支援区分 "
 	xSql = xSql & "				,発注支援方式_発注点発注方式 "
+    xSql = xSql & "				,発注支援方式_発注点発注方式_小数以下切上フラグ"
 	xSql = xSql & "				,発注支援方式_週間必要数量発注方式 "
 	xSql = xSql & "				,発注UL_自動連携フラグ"
 	xSql = xSql & "				,発注UL_自動連携フォルダ"
@@ -386,6 +390,8 @@ function afInsertTb()
 	    Call xParameterList.AddNumeric(xintHacchuShienKbn, 1, 0)
 	xSql = xSql & "				, ?  "
 	    Call xParameterList.AddNumeric(xintHacchutenHacchu, 1, 0)
+    xSql = xSql & "				, ?  "
+	    Call xParameterList.AddNumeric(xShosuIkaKiriage, 1, 0)
 	xSql = xSql & "				, ?  "
 	    Call xParameterList.AddNumeric(xintShukanHituyouHacchu, 1, 0)
 	xSql = xSql & "				, ? "
@@ -504,6 +510,8 @@ function afUpdateTb(StartDateUpdFlag)
 	    Call xParameterList.AddNumeric(xintHacchuShienKbn, 1, 0)
 	xSql = xSql & "		,発注支援方式_発注点発注方式 = ?  "
 	    Call xParameterList.AddNumeric(xintHacchutenHacchu, 1, 0)
+    xSql = xSql & "		,発注支援方式_発注点発注方式_小数以下切上フラグ = ?  "
+	    Call xParameterList.AddNumeric(xShosuIkaKiriage, 1, 0)
 	xSql = xSql & "		,発注支援方式_週間必要数量発注方式 = ? "
 	    Call xParameterList.AddNumeric(xintShukanHituyouHacchu, 1, 0)
 	xSql = xSql & "		,発注UL_自動連携フラグ = ? "

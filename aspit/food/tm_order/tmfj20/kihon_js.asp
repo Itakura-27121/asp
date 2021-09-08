@@ -14,6 +14,7 @@ Sub asCreateJavascriptHtml_Kihon()
 '*              : Rev 15.05.08 No.15_001 カクヤス対応 by 安田
 '*              : Rev 16.05.12 No.16_007 ホンダ開発対応 by 佐藤
 '*              : Rev 18.2.22  No.17_082 未検品一覧、棚卸一覧表、棚卸記入表のタイムアウトエラー改善 (s-814) By 矢俣
+'*              : Rev 21.8.27  No.261 発注支援機能の強化（s-1122）By 川上
 '************************************************************************
 		
 	'共通使用DIV
@@ -101,7 +102,8 @@ $(function(){
 	afGetYoubi_R();
 <% end if %>
 
-	asrdoHacchuShienKbnChange($("input[name=rdoHacchuShienKbn]:checked").val());
+	asrdoHacchuShienKbnChange();
+	
 
 })
 
@@ -189,6 +191,7 @@ function asMeisaiUpdate() {
 		  , strHatyuKihonFlug					: $("#idstrHatyuKihonFlug").val()
 		  , intHacchuShienKbn					: $("input[name=rdoHacchuShienKbn]:checked").val()
 		  , strHacchutenHacchu					: $("#chkHacchutenHacchu").attr("checked")
+		  , strShosuIkaKiriage					: $("#chkShosuIkaKiriage").attr("checked")
 		  , strShukanHituyouHacchu				: $("#chkShukanHituyouHacchu").attr("checked")
 		  , intSoftMeritFlg      			    : xintSoftMeritFlg
 		  , intMikenpinJidouKensakuFlag      	: $("input[name=intMikenpinJidouKensakuFlag]:checked").val()
@@ -246,6 +249,7 @@ function asjClearSubWin() {
 	
 	<%' 検索条件をクリア %>
 	frmMeisai.reset();
+	asrdoHacchuShienKbnChange();
 }
 
 <%'2014/04/30 Add Start %>
@@ -353,21 +357,37 @@ function afGetYoubi_R() {
 '*	引数			: vObj : クリックされたオブジェクト
 '*	備考			:
 '*  更新履歴        : Rev 14.1.6 新規作成 by 藤本
+'*                  : Rev 21.8.27  No.261 発注支援機能の強化（s-1122）By 川上
 '************************************************************************
 %>
-function asrdoHacchuShienKbnChange(vObjValue) {
-	<% If( apstrComType = CON_ASPIT )Then %>
-	if( vObjValue == "1" ){
-		//使用する
+function asrdoHacchuShienKbnChange() {
+    <% If( apstrComType = CON_ASPIT )Then %>
+
+    strRdoHacchuShienKbn_1	  = $("#rdoHacchuShienKbn_1").attr("checked");
+    strRdoHacchuShienKbn_0	  = $("#rdoHacchuShienKbn_0").attr("checked");
+    strChkHacchutenHacchu    = $("#chkHacchutenHacchu").attr("checked");
+
+	if( strRdoHacchuShienKbn_1 == true ){
+        //使用する
 		$("#chkHacchutenHacchu").removeAttr("disabled");
 		$("#chkShukanHituyouHacchu").removeAttr("disabled");
-	}else{
+		if( strChkHacchutenHacchu == true ){
+		    //発注点発注方式にチェックあり
+		    $("#chkShosuIkaKiriage").removeAttr("disabled");
+		}else {
+		    //発注点発注方式にチェックなし
+		    $("#chkShosuIkaKiriage").attr("disabled", "true");
+		}
+	}else if ( strRdoHacchuShienKbn_0 == true ){
 		//使用しない
 		$("#chkHacchutenHacchu").attr("disabled", "true");
 		$("#chkShukanHituyouHacchu").attr("disabled", "true");
+		$("#chkShosuIkaKiriage").attr("disabled", "true");
 	}
 	<% End If %>
 }
+
+
 
 // -->
 </script>
