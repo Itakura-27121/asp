@@ -128,7 +128,7 @@ Sub afCreateSqlShiiresaki_thf020(ByRef rSql _
             rSql = rSql & "    ) AS WH_指定仕入先  "
             rSql = rSql & "        ON M_店舗仕入先選択.仕入先CD = WH_指定仕入先.仕入先CD "
             Call rParameterList.AddVarchar(vWorkCreateDateTime_THF100, 19) '作成日時
-            Call xParameterList.AddVarchar(SESSION("AspitID"), 60)         'AspitID
+            Call rParameterList.AddVarchar(SESSION("AspitID"), 60)         'AspitID
             Call rParameterList.AddVarchar(vKijunbi, 10)                   '基準日
         End If
 
@@ -237,7 +237,7 @@ Sub afCreateSqlShiiresaki_thf020(ByRef rSql _
             rSql = rSql & "    ) AS WH_指定仕入先  "
             rSql = rSql & "        ON M_店舗.店舗CD = WH_指定仕入先.配送部門CD  "
             Call rParameterList.AddVarchar(vWorkCreateDateTime_THF100, 19)  '作成日時
-            Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID
+            Call rParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID
             Call rParameterList.AddVarchar(vKijunbi, 10)                    '基準日
     	    Call rParameterList.AddNumeric(vTenpoCD, 4, 0)	                '店舗CD
         End If
@@ -353,7 +353,7 @@ Sub afCreateSqlShiiresaki_thf020(ByRef rSql _
             rSql = rSql & "    ) AS WH_指定仕入先  "
             rSql = rSql & "        ON VM_店舗.配送部門CD = WH_指定仕入先.配送部門CD  "
             Call rParameterList.AddVarchar(vWorkCreateDateTime_THF100, 19)  '作成日時
-            Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID
+            Call rParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID
             Call rParameterList.AddVarchar(vKijunbi, 10)                    '基準日
     	    Call rParameterList.AddNumeric(vTenpoCD, 4, 0)	                '店舗CD
         End If
