@@ -30,6 +30,7 @@
 '*              : Rev 19.11.19 No.19_035  ios12,android9対応(s-978) by 川浪
 '*              : Rev 19.12.23 No.66  【保守】棚卸分析比較表棚卸数表示不具合 by 力久 
 '*              : Rev 20.6.8   No.155 棚卸分析比較表の数量表示(help-5603) by 川村
+'*              : Rev 21.9.17  No.288 【保守対応】棚卸分析比較表 評価単価(help-7057) by 鈴木
 '************************************************************************
 
 
@@ -2078,9 +2079,9 @@ Dim xObjArgument
 		xSql = xSql & " LEFT JOIN M_棚卸単位変換 AS MTTH WITH (NOLOCK)"
 		xSql = xSql & " ON   TBL_食材情報.企業CD = MTTH.企業CD "
 		xSql = xSql & " AND  TBL_食材情報.企業食材CD = MTTH.企業食材CD "
-		xSql = xSql & " AND  MG.業者CD = MTTH.仕入先CD "
+		xSql = xSql & " AND  IsNull(MG.業者CD, 0) = MTTH.仕入先CD "
 		xSql = xSql & " AND  TBL_食材情報.配送部門CD = MTTH.配送部門CD "
-		xSql = xSql & " AND  MG.業者食材CD = MTTH.業者食材CD "
+		xSql = xSql & " AND  IsNull(MG.業者食材CD, '') = MTTH.業者食材CD "
 		'【M_単位(TMP_棚卸単位)】
 		xSql = xSql & " LEFT JOIN M_単位 AS TMP_棚卸単位 WITH (NOLOCK) "
 		xSql = xSql & " ON TMP_棚卸単位.単位CD = MTTH.変換後単価単位  "
@@ -2320,9 +2321,9 @@ Dim xObjArgument
 '		    xSql = xSql & " LEFT JOIN M_棚卸単位変換 AS MTTH WITH (NOLOCK)"
 '		    xSql = xSql & " ON   TEMP_今回棚卸日マスタ単価.企業CD = MTTH.企業CD "
 '		    xSql = xSql & " AND  TEMP_今回棚卸日マスタ単価.企業食材CD = MTTH.企業食材CD "
-'		    xSql = xSql & " AND  TEMP_今回棚卸日マスタ単価.仕入先CD = MTTH.仕入先CD "
+'		    xSql = xSql & " AND  IsNull(TEMP_今回棚卸日マスタ単価.仕入先CD, 0) = MTTH.仕入先CD "
 '		    xSql = xSql & " AND  TEMP_今回棚卸日マスタ単価.配送部門CD = MTTH.配送部門CD "
-'		    xSql = xSql & " AND  TEMP_今回棚卸日マスタ単価.業者食材CD = MTTH.業者食材CD "
+'		    xSql = xSql & " AND  IsNull(TEMP_今回棚卸日マスタ単価.業者食材CD, '') = MTTH.業者食材CD "
 '		    Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai72")
 '	    End If
 '	    
