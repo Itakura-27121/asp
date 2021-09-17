@@ -2078,9 +2078,9 @@ Dim xObjArgument
 		xSql = xSql & " LEFT JOIN M_棚卸単位変換 AS MTTH WITH (NOLOCK)"
 		xSql = xSql & " ON   TBL_食材情報.企業CD = MTTH.企業CD "
 		xSql = xSql & " AND  TBL_食材情報.企業食材CD = MTTH.企業食材CD "
-		xSql = xSql & " AND  MG.業者CD = MTTH.仕入先CD "
+		xSql = xSql & " AND  IsNull(MG.業者CD, 0) = MTTH.仕入先CD "
 		xSql = xSql & " AND  TBL_食材情報.配送部門CD = MTTH.配送部門CD "
-		xSql = xSql & " AND  MG.業者食材CD = MTTH.業者食材CD "
+		xSql = xSql & " AND  IsNull(MG.業者食材CD, '') = MTTH.業者食材CD "
 		'【M_単位(TMP_棚卸単位)】
 		xSql = xSql & " LEFT JOIN M_単位 AS TMP_棚卸単位 WITH (NOLOCK) "
 		xSql = xSql & " ON TMP_棚卸単位.単位CD = MTTH.変換後単価単位  "
@@ -2320,9 +2320,9 @@ Dim xObjArgument
 '		    xSql = xSql & " LEFT JOIN M_棚卸単位変換 AS MTTH WITH (NOLOCK)"
 '		    xSql = xSql & " ON   TEMP_今回棚卸日マスタ単価.企業CD = MTTH.企業CD "
 '		    xSql = xSql & " AND  TEMP_今回棚卸日マスタ単価.企業食材CD = MTTH.企業食材CD "
-'		    xSql = xSql & " AND  TEMP_今回棚卸日マスタ単価.仕入先CD = MTTH.仕入先CD "
+'		    xSql = xSql & " AND  IsNull(TEMP_今回棚卸日マスタ単価.仕入先CD, 0) = MTTH.仕入先CD "
 '		    xSql = xSql & " AND  TEMP_今回棚卸日マスタ単価.配送部門CD = MTTH.配送部門CD "
-'		    xSql = xSql & " AND  TEMP_今回棚卸日マスタ単価.業者食材CD = MTTH.業者食材CD "
+'		    xSql = xSql & " AND  IsNull(TEMP_今回棚卸日マスタ単価.業者食材CD, '') = MTTH.業者食材CD "
 '		    Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai72")
 '	    End If
 '	    
