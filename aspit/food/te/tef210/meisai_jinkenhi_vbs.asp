@@ -58,12 +58,12 @@ Function afUpdateWork_CaluculateJinkenhi(ByVal vShainCd, ByVal vDate_F, ByVal vD
     xSql = xSql & " [社員CD]"
     xSql = xSql & ",[年月日]"
     xSql = xSql & " FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [SESSIONID] = ?"
     xSql = xSql & " AND [サーバー名] = ?"
     xSql = xSql & " AND [企業CD] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)        '企業CD:Numeric(8, 0)
     If vShainCd > 0 Then
@@ -120,12 +120,12 @@ Function afUpdateWork_CaluculateJinkenhi(ByVal vShainCd, ByVal vDate_F, ByVal vD
     xSql = ""
     xSql = xSql & "UPDATE [WE_ｼﾌﾄﾃﾞｰﾀ更新F] SET"
     xSql = xSql & " [対象ﾌﾗｸﾞ] = 0"
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [SESSIONID] = ?"
     xSql = xSql & " AND [サーバー名] = ?"
     xSql = xSql & " AND [企業CD] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)        '企業CD:Numeric(8, 0)
     If vShainCd > 0 Then
@@ -215,13 +215,13 @@ Function afUpdateWork_TargetFlag()
     xSql = ""
     xSql = xSql & "UPDATE [WE_ｼﾌﾄﾃﾞｰﾀ更新F] SET"
     xSql = xSql & " [対象ﾌﾗｸﾞ] = 1"
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [SESSIONID] = ?"
     xSql = xSql & " AND [サーバー名] = ?"
     xSql = xSql & " AND [企業CD] = ?"
     xSql = xSql & " AND [年月日] BETWEEN ? AND ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)        '企業CD:Numeric(8, 0)
     Call xParameterList.AddVarchar(apdateTargetKikanFrom, 10)   '年月日:Varchar(10)
@@ -240,8 +240,8 @@ Function afUpdateWork_TargetFlag()
         xSql = xSql & " AND EXISTS "
         xSql = xSql & "(SELECT * FROM"
         xSql = xSql & "(SELECT"
-        xSql = xSql & " ワーク.[SESSIONID]"
-        xSql = xSql & ",ワーク.[作成日時]"
+        xSql = xSql & " ワーク.[作成日時]"
+        xSql = xSql & ",ワーク.[SESSIONID]"
         xSql = xSql & ",ワーク.[サーバー名]"
         xSql = xSql & ",ワーク.[企業CD]"
         xSql = xSql & ",ワーク.[社員CD]"
@@ -254,13 +254,13 @@ Function afUpdateWork_TargetFlag()
         xSql = xSql & " LEFT JOIN [M_社員]"
         xSql = xSql & " ON [M_社員].[企業CD] = ワーク.[企業CD]"
         xSql = xSql & " AND [M_社員].[社員CD] = ワーク.[社員CD]"
-        xSql = xSql & " WHERE ワーク.[SESSIONID] = ?"
-        xSql = xSql & " AND ワーク.[作成日時] = ?"
+        xSql = xSql & " WHERE ワーク.[作成日時] = ?"
+        xSql = xSql & " AND ワーク.[SESSIONID] = ?"
         xSql = xSql & " AND ワーク.[サーバー名] = ?"
         xSql = xSql & " AND ワーク.[企業CD] = ?"
         xSql = xSql & " AND ワーク.[年月日] BETWEEN ? AND ?"
-        Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+        Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
         Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
         Call xParameterList.AddNumeric(aplngKigyo, 8, 0)        '企業CD:Numeric(8, 0)
         Call xParameterList.AddVarchar(apdateTargetKikanFrom, 10)   '年月日:Varchar(10)
@@ -269,8 +269,8 @@ Function afUpdateWork_TargetFlag()
         Call xParameterList.AddVarchar(xLatestUpdateDate_TankaTime, 19) '更新日付:Varchar(19)
         Call xParameterList.AddVarchar(xLatestUpdateDate_TankaTime, 19) '更新日付:Varchar(19)
         xSql = xSql & ") AS TEMP"
-        xSql = xSql & " WHERE TEMP.[SESSIONID] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[SESSIONID]"
-        xSql = xSql & " AND TEMP.[作成日時] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[作成日時]"
+        xSql = xSql & " WHERE TEMP.[作成日時] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[作成日時]"
+        xSql = xSql & " AND TEMP.[SESSIONID] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[SESSIONID]"
         xSql = xSql & " AND TEMP.[サーバー名] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[サーバー名]"
         xSql = xSql & " AND TEMP.[企業CD] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[企業CD]"
         xSql = xSql & " AND TEMP.[社員CD] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[社員CD]"
@@ -311,14 +311,14 @@ Function afSelectExistWork_TargetFlag()
     'SQL文
     xSql = ""
     xSql = xSql & "SELECT * FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [SESSIONID] = ?"
     xSql = xSql & " AND [サーバー名] = ?"
     xSql = xSql & " AND [企業CD] = ?"
     xSql = xSql & " AND [年月日] BETWEEN ? AND ?"
     xSql = xSql & " AND [対象ﾌﾗｸﾞ] = 1"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名:Varchar(20)
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)            '企業CD:Numeric(8, 0)
     Call xParameterList.AddVarchar(apdateTargetKikanFrom, 10)   '年月日:Varchar(10)
