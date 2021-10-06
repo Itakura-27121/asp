@@ -23,6 +23,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 14.9.17  No.14_003 勤怠シフト改修 新規作成 by 吉村
 '*              : Rev 15.1.15  No.14_003 勤怠シフト改修５次 時間入力・画面遷移追加対応 by 吉村
 '*              : Rev 16.1.13 tb/common → tb/common_old に変更（エラー検知ログ未対応のため）  by 土井
+'*              : Rev 21.10.6  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 松尾
 '************************************************************************
 
 
@@ -66,7 +67,7 @@ Function afUpdateWork_CaluculateJinkenhi(ByVal vShainCd, ByVal vDate_F, ByVal vD
     Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)        '企業CD:Numeric(8, 0)
     If vShainCd > 0 Then
-        xSql = xSql & " AND [社員CD] = ?"
+        xSql = xSql & " AND [表示用社員CD] = ?"
         Call xParameterList.AddNumeric(vShainCd, 8, 0)      '社員CD:Numeric(8, 0)
     End If
     xSql = xSql & " AND [年月日] BETWEEN ? AND ?"
@@ -128,7 +129,7 @@ Function afUpdateWork_CaluculateJinkenhi(ByVal vShainCd, ByVal vDate_F, ByVal vD
     Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)        '企業CD:Numeric(8, 0)
     If vShainCd > 0 Then
-        xSql = xSql & " AND [社員CD] = ?"
+        xSql = xSql & " AND [表示用社員CD] = ?"
         Call xParameterList.AddNumeric(vShainCd, 8, 0)      '社員CD:Numeric(8, 0)
     End If
     xSql = xSql & " AND [年月日] BETWEEN ? AND ?"

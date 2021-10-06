@@ -31,6 +31,7 @@ Response.Clear()
 '*              : ・[WE_勤怠F]
 '*  更新履歴    : Rev 14.9.17  No.14_003 勤怠シフト改修 新規作成 by 吉村
 '*              : Rev 20.6.15  No.159 シフト入力で2桁の勤務区分を対応（s-1068） by 吉村み
+'*              : Rev 21.10.6  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 松尾
 '************************************************************************
     Dim apShainCd
     Dim apintSyncType
@@ -231,7 +232,7 @@ Function afDeleteWork_WithoutOuen()
     xSql = xSql & " AND [作成日時] = ?"
     xSql = xSql & " AND [サーバー名] = ?"
     xSql = xSql & " AND [企業CD] = ?"
-    xSql = xSql & " AND [社員CD] = ?"
+    xSql = xSql & " AND [表示用社員CD] = ?"
     xSql = xSql & " AND [年月日] BETWEEN ? AND ?"
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時:Varchar(19)
@@ -403,7 +404,7 @@ Function afGetJugyoinData(ByRef rListCnt, ByRef rListTbl)
     Next
     xSql = xSql & " FROM [M_社員] WITH(NOLOCK)"
     xSql = xSql & " WHERE [M_社員].[企業CD] = ?"
-    xSql = xSql & " AND [M_社員].[社員CD] = ?"
+    xSql = xSql & " AND [M_社員].[表示用社員CD] = ?"
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)        '企業CD:Numeric(8, 0)
     Call xParameterList.AddNumeric(apShainCd, 8, 0)         '社員CD:Numeric(8, 0)
     
@@ -493,6 +494,7 @@ Function afInsertWork_ShiftPatternDayData_IsMaster(ByVal vShiftOrder, ByVal vJug
     xSql = xSql & ",[社員追加順]"
     xSql = xSql & ",[表示順]"
     xSql = xSql & ",[対象ﾌﾗｸﾞ]"
+    xSql = xSql & ",[表示用社員CD]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
     xSql = xSql & " 社員情報.[SESSIONID]"
@@ -638,6 +640,7 @@ Function afInsertWork_ShiftPatternDayData_IsMaster(ByVal vShiftOrder, ByVal vJug
     xSql = xSql & ",0 AS 社員追加順"
     xSql = xSql & ",0 AS 表示順"
     xSql = xSql & ",1 AS 対象ﾌﾗｸﾞ"
+    xSql = xSql & ",社員情報.[表示用社員CD]"
     xSql = xSql & " FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F] AS 社員情報 WITH(NOLOCK)"
     xSql = xSql & " INNER JOIN [M_社員] WITH(NOLOCK)"
     xSql = xSql & " ON [M_社員].[企業CD] = 社員情報.[企業CD]"
@@ -676,13 +679,13 @@ Function afInsertWork_ShiftPatternDayData_IsMaster(ByVal vShiftOrder, ByVal vJug
     xSql = xSql & " AND 社員情報.[作成日時] = ?"
     xSql = xSql & " AND 社員情報.[サーバー名] = ?"
     xSql = xSql & " AND 社員情報.[企業CD] = ?"
-    xSql = xSql & " AND 社員情報.[社員CD] = ?"
+    xSql = xSql & " AND 社員情報.[表示用社員CD] = ?"
     xSql = xSql & " AND 社員情報.[年月日] = '9999/99/99'"
     Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
     Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)        '企業CD:Numeric(8, 0)
-    Call xParameterList.AddNumeric(apShainCd, 8, 0)         '社員CD:Numeric(8, 0)
+    Call xParameterList.AddNumeric(apShainCd, 8, 0)         '表示用社員CD:Numeric(8, 0)
     If vShiftOrder > 1 Then
         'ｼﾌﾄ順＞１では、出勤時間＝''となるレコードを登録しない
         xSql = xSql & " AND CASE WHEN [M_祝祭日].[年月日] IS NULL"
@@ -807,6 +810,7 @@ Function afInsertWork_ShiftPatternDayData_ByWorkTime(ByVal vShiftOrder, ByVal vW
     xSql = xSql & ",[社員追加順]"
     xSql = xSql & ",[表示順]"
     xSql = xSql & ",[対象ﾌﾗｸﾞ]"
+    xSql = xSql & ",[表示用社員CD]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
     xSql = xSql & " 社員情報.[SESSIONID]"
@@ -881,6 +885,7 @@ Function afInsertWork_ShiftPatternDayData_ByWorkTime(ByVal vShiftOrder, ByVal vW
     xSql = xSql & ",0 AS 社員追加順"
     xSql = xSql & ",0 AS 表示順"
     xSql = xSql & ",1 AS 対象ﾌﾗｸﾞ"
+    xSql = xSql & ",社員情報.[表示用社員CD]"
     xSql = xSql & " FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F] AS 社員情報 WITH(NOLOCK)"
     xSql = xSql & " INNER JOIN [M_社員] WITH(NOLOCK)"
     xSql = xSql & " ON [M_社員].[企業CD] = 社員情報.[企業CD]"
@@ -917,7 +922,7 @@ Function afInsertWork_ShiftPatternDayData_ByWorkTime(ByVal vShiftOrder, ByVal vW
     xSql = xSql & " AND 社員情報.[作成日時] = ?"
     xSql = xSql & " AND 社員情報.[サーバー名] = ?"
     xSql = xSql & " AND 社員情報.[企業CD] = ?"
-    xSql = xSql & " AND 社員情報.[社員CD] = ?"
+    xSql = xSql & " AND 社員情報.[表示用社員CD] = ?"
     xSql = xSql & " AND 社員情報.[年月日] = '9999/99/99'"
     Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
@@ -1136,6 +1141,7 @@ Function afInsertWork_SyncRestApply()
     xSql = xSql & ",[社員追加順]"
     xSql = xSql & ",[表示順]"
     xSql = xSql & ",[対象ﾌﾗｸﾞ]"
+    xSql = xSql & ",[表示用社員CD]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
     xSql = xSql & " 社員情報.[SESSIONID]"
@@ -1191,6 +1197,7 @@ Function afInsertWork_SyncRestApply()
     xSql = xSql & ",0 AS 社員追加順"
     xSql = xSql & ",0 AS 表示順"
     xSql = xSql & ",0 AS 対象ﾌﾗｸﾞ"
+    xSql = xSql & ",社員情報.[表示用社員CD]"
     xSql = xSql & " FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F] AS 社員情報 WITH(NOLOCK)"
     xSql = xSql & " INNER JOIN [M_社員] WITH(NOLOCK)"
     xSql = xSql & " ON [M_社員].[企業CD] = 社員情報.[企業CD]"

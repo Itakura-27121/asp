@@ -19,6 +19,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 16.4.11  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
 '*              : Rev 17.9.27  No.17_055 シフト休憩対応（s-759） 休憩時間入力対応 by 吉村
 '*              : Rev 20.6.15  No.159 シフト入力で2桁の勤務区分を対応（s-1068） by 吉村み
+'*              : Rev 21.10.6  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 松尾
 '************************************************************************
 
 
@@ -421,6 +422,7 @@ Function afInsertWork_JugyoinList()
     xSql = xSql & ",[管理区分名称2]"
     xSql = xSql & ",[管理区分名称3]"
     xSql = xSql & ",[対象ﾌﾗｸﾞ]"
+    xSql = xSql & ",[表示用社員CD]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
     xSql = xSql & " ? AS [SESSIONID]"
@@ -460,6 +462,7 @@ Function afInsertWork_JugyoinList()
     xSql = xSql & ",ISNULL(管理区分2.[管理区分名称], '') AS 管理区分名称2"
     xSql = xSql & ",ISNULL(管理区分3.[管理区分名称], '') AS 管理区分名称3"
     xSql = xSql & ",0 AS 対象ﾌﾗｸﾞ"
+    xSql = xSql & ",[M_社員].[表示用社員CD]"
     xSql = xSql & " FROM [M_社員] WITH(NOLOCK)"
     xSql = xSql & " LEFT JOIN [M_管理区分] AS 管理区分1 WITH(NOLOCK)"
     xSql = xSql & " ON 管理区分1.[企業CD] = [M_社員].[企業CD]"
@@ -478,7 +481,7 @@ Function afInsertWork_JugyoinList()
     xSql = xSql & " AND [M_社員].[退社年月日] >= ?"
     Call xParameterList.AddVarchar(cfFormatDateYMD(apdateTargetKikanFrom), 10)   '退社年月日:Varchar(10)
     If apstrJugyoinCd <> "" Then    '条件：従業員CD
-        xSql = xSql & " AND [M_社員].[社員CD] = ?"
+        xSql = xSql & " AND [M_社員].[表示用社員CD] = ?"
         Call xParameterList.AddNumeric(apstrJugyoinCd, 8, 0)        '社員CD:Numeric(8, 0)
     End If
     Select Case apintJugyoinKubun   '条件：従業員区分
@@ -820,6 +823,7 @@ Function afInsertWork_ShiftPatternDataList(ByVal vdateKikanFrom, ByVal vdateKika
     xSql = xSql & ",[社員追加順]"
     xSql = xSql & ",[表示順]"
     xSql = xSql & ",[対象ﾌﾗｸﾞ]"
+    xSql = xSql & ",[表示用社員CD]"
     xSql = xSql & ") "
     '--------------------------------------------------
     '入力データ（人員配置ベース）
@@ -896,6 +900,7 @@ Function afInsertWork_ShiftPatternDataList(ByVal vdateKikanFrom, ByVal vdateKika
     xSql = xSql & ",0 AS 社員追加順"
     xSql = xSql & ",0 AS 表示順"
     xSql = xSql & ",0 AS 対象ﾌﾗｸﾞ"  '※人員配置ベースのデータは対象ﾌﾗｸﾞ＝0
+    xSql = xSql & ",社員情報.[表示用社員CD]"
     xSql = xSql & " FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F] AS 社員情報 WITH(NOLOCK)"
     xSql = xSql & " INNER JOIN [M_社員] WITH(NOLOCK)"
     xSql = xSql & " ON [M_社員].[企業CD] = 社員情報.[企業CD]"
@@ -1357,6 +1362,7 @@ Function afInsertWork_ShiftPatternCopyDataList(ByVal vdateKikanFrom, ByVal vdate
     xSql = xSql & ",[社員追加順]"
     xSql = xSql & ",[表示順]"
     xSql = xSql & ",[対象ﾌﾗｸﾞ]"
+    xSql = xSql & ",[表示用社員CD]"
     xSql = xSql & ") "
     '--------------------------------------------------
     '複写元データ（ワークテーブルベース）
@@ -1434,6 +1440,7 @@ Function afInsertWork_ShiftPatternCopyDataList(ByVal vdateKikanFrom, ByVal vdate
     xSql = xSql & ",0 AS 社員追加順"
     xSql = xSql & ",0 AS 表示順"
     xSql = xSql & ",0 AS 対象ﾌﾗｸﾞ"  '※複写元のデータは人員配置ベースなので対象ﾌﾗｸﾞ＝0
+    xSql = xSql & ",社員情報.[表示用社員CD]"
     xSql = xSql & " FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F] AS 社員情報 WITH(NOLOCK)"
     xSql = xSql & " INNER JOIN [M_社員] WITH(NOLOCK)"
     xSql = xSql & " ON [M_社員].[企業CD] = 社員情報.[企業CD]"
@@ -1966,7 +1973,7 @@ Function afUpdateWork_SortOrder()
     End If
     xSql = xSql & " ISNULL(ソート用データ.ソートキー, 999999999)"
     xSql = xSql & ",シフト社員.[社員区分]"
-    xSql = xSql & ",シフト社員.[社員CD]"
+    xSql = xSql & ",シフト社員.[表示用社員CD]"
     xSql = xSql & ") AS 表示順"
     xSql = xSql & " FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F] AS シフト社員"
     xSql = xSql & " LEFT JOIN "
@@ -2124,6 +2131,7 @@ Function afDelete_WE_JininHaichiF(ByVal vKigyoCd, ByVal vShainCd, ByVal vDate_F,
         Call xParameterList.AddNumeric(vKigyoCd, 8, 0)          '企業CD:Numeric(8, 0)
     End If
     If vShainCd > 0 Then
+        'TODO：ここは内部用社員CD？
         xSql = xSql & " AND [社員CD] = ?"
         Call xParameterList.AddNumeric(vShainCd, 8, 0)          '社員CD:Numeric(8, 0)
     End If
@@ -2210,7 +2218,7 @@ Function afInsert_WE_JininHaichiF(ByVal vKigyoCd, ByVal vShainCd, ByVal vDate_F,
         Call xParameterList.AddNumeric(vKigyoCd, 8, 0)              '企業CD:Numeric(8, 0)
     End If
     If vShainCd > 0 Then
-        xSql = xSql & " AND [社員CD] = ?"
+        xSql = xSql & " AND [表示用社員CD] = ?"
         Call xParameterList.AddNumeric(vShainCd, 8, 0)              '社員CD:Numeric(8, 0)
     End If
     xSql = xSql & " AND [年月日] BETWEEN ? AND ?"
@@ -2272,6 +2280,7 @@ Function afDelete_WE_KintaiF(ByVal vKigyoCd, ByVal vShainCd, ByVal vDate_F, ByVa
         Call xParameterList.AddNumeric(vKigyoCd, 8, 0)          '企業CD:Numeric(8, 0)
     End If
     If vShainCd > 0 Then
+        'TODO：ここは内部用社員CD？
         xSql = xSql & " AND [社員CD] = ?"
         Call xParameterList.AddNumeric(vShainCd, 8, 0)          '社員CD:Numeric(8, 0)
     End If
@@ -2419,7 +2428,7 @@ Function afInsert_WE_KintaiF(ByVal vKigyoCd, ByVal vShainCd, ByVal vDate_F, ByVa
         Call xParameterList.AddNumeric(vKigyoCd, 8, 0)          '企業CD:Numeric(8, 0)
     End If
     If vShainCd > 0 Then
-        xSql = xSql & " AND [社員CD] = ?"
+        xSql = xSql & " AND [表示用社員CD] = ?"
         Call xParameterList.AddNumeric(vShainCd, 8, 0)          '社員CD:Numeric(8, 0)
     End If
     xSql = xSql & " AND [年月日] BETWEEN ? AND ?"
@@ -2456,7 +2465,7 @@ Function afInsert_WE_KintaiF(ByVal vKigyoCd, ByVal vShainCd, ByVal vDate_F, ByVa
         Call xParameterList.AddNumeric(vKigyoCd, 8, 0)          '企業CD:Numeric(8, 0)
     End If
     If vShainCd > 0 Then
-        xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[社員CD] = ?"
+        xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[表示用社員CD] = ?"
         Call xParameterList.AddNumeric(vShainCd, 8, 0)          '社員CD:Numeric(8, 0)
     End If
     xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[年月日] BETWEEN ? AND ?"
@@ -3291,7 +3300,7 @@ Function afGetJugyoinList(ByRef rListCnt, ByRef rListTbl)
     'SQL文
     xSql = ""
     xSql = xSql & "SELECT"
-    xSql = xSql & " [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[社員CD]"         '0
+    xSql = xSql & " [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[表示用社員CD]"   '0
     xSql = xSql & ",[WE_ｼﾌﾄﾃﾞｰﾀ更新F].[氏名]"           '1
     xSql = xSql & ",CASE [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[社員区分]"
     xSql = xSql & " WHEN 0 THEN '社'"
@@ -3674,7 +3683,7 @@ Function afGetShiftBaseDataList()
     'SQL文
     xSql = ""
     xSql = xSql & "SELECT DISTINCT"
-    xSql = xSql & " シフトデータ.[社員CD]"              '0
+    xSql = xSql & " シフトデータ.[表示用社員CD]"        '0
     xSql = xSql & ",シフトデータ.[年月日]"              '1
     xSql = xSql & ",シフトデータ.[勤務区分]"            '2
     xSql = xSql & ",シフトデータ.[退職者ﾌﾗｸﾞ]"          '3
@@ -3968,8 +3977,8 @@ Function afGetShiftInputDataList()
     'SQL文
     xSql = ""
     xSql = xSql & "SELECT"
-    xSql = xSql & " シフトデータ.[社員CD]"      '0
-    xSql = xSql & ",シフトデータ.[年月日]"      '1
+    xSql = xSql & " シフトデータ.[表示用社員CD]"  '0
+    xSql = xSql & ",シフトデータ.[年月日]"        '1
     xSql = xSql & ",CASE WHEN 従業員単位データ.[店舗CD] = シフトデータ.[所属店舗CD]"
     If apintBusho > 0 Then
         xSql = xSql & " AND 従業員単位データ.[部署CD] = シフトデータ.[所属部署CD]"
@@ -4234,11 +4243,14 @@ Function afGetShiftApplyDataList()
     'SQL文
     xSql = ""
     xSql = xSql & "SELECT"
-    xSql = xSql & " シフト申請データ.[社員CD]"  '0
+    xSql = xSql & " [M_社員].[表示用社員CD]"    '0
     xSql = xSql & ",シフト申請データ.[年月日]"  '1
     xSql = xSql & ",CASE WHEN ISNULL(シフト申請データ.出勤OKﾌﾗｸﾞ, 0) = 1 THEN '' ELSE ISNULL(NULLIF(シフト申請データ.[出勤時間],'99:99'), '') END AS 出勤時間"
     xSql = xSql & ",CASE WHEN ISNULL(シフト申請データ.出勤OKﾌﾗｸﾞ, 0) = 1 THEN '' ELSE ISNULL(NULLIF(シフト申請データ.[退勤時間],'99:99'), '') END AS 退勤時間"
     xSql = xSql & " FROM [E_ｼﾌﾄ申請F] AS シフト申請データ WITH(NOLOCK)"
+    xSql = xSql & " INNER JOIN [M_社員] WITH(NOLOCK)"
+    xSql = xSql & " ON [M_社員].[企業CD] = シフト申請データ.[企業CD]"
+    xSql = xSql & " AND [M_社員].[社員CD] = シフト申請データ.[社員CD]"
     xSql = xSql & " WHERE EXISTS "
     xSql = xSql & "(SELECT * FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F]"
     xSql = xSql & " WHERE [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[SESSIONID] = ?"
