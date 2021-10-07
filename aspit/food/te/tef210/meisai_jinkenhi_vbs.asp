@@ -31,7 +31,7 @@ Function afUpdateWork_CaluculateJinkenhi(ByVal vShainCd, ByVal vDate_F, ByVal vD
 '************************************************************************
 '*  関数名      : Function afUpdateWork_CaluculateJinkenhi
 '*  機能概要    : [WE_ｼﾌﾄﾃﾞｰﾀ更新F]の労働時間・人件費を更新（tb/commonの共通関数使用）
-'*  引数        : ByVal vShainCd : 社員CD（0は省略扱い）(IN)
+'*  引数        : ByVal vShainCd : 表示用社員CD（0は省略扱い）(IN)
 '*              : ByVal vDate_F  : 年月日(IN)
 '*              : ByVal vDate_T  : 年月日(IN)
 '*  戻り値      : True:正常時、False:異常時
@@ -68,7 +68,7 @@ Function afUpdateWork_CaluculateJinkenhi(ByVal vShainCd, ByVal vDate_F, ByVal vD
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)        '企業CD:Numeric(8, 0)
     If vShainCd > 0 Then
         xSql = xSql & " AND [表示用社員CD] = ?"
-        Call xParameterList.AddNumeric(vShainCd, 8, 0)      '社員CD:Numeric(8, 0)
+        Call xParameterList.AddNumeric(vShainCd, 8, 0)      '表示用社員CD:Numeric(8, 0)
     End If
     xSql = xSql & " AND [年月日] BETWEEN ? AND ?"
     xSql = xSql & " AND [対象ﾌﾗｸﾞ] = 1"
@@ -130,7 +130,7 @@ Function afUpdateWork_CaluculateJinkenhi(ByVal vShainCd, ByVal vDate_F, ByVal vD
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)        '企業CD:Numeric(8, 0)
     If vShainCd > 0 Then
         xSql = xSql & " AND [表示用社員CD] = ?"
-        Call xParameterList.AddNumeric(vShainCd, 8, 0)      '社員CD:Numeric(8, 0)
+        Call xParameterList.AddNumeric(vShainCd, 8, 0)      '表示用社員CD:Numeric(8, 0)
     End If
     xSql = xSql & " AND [年月日] BETWEEN ? AND ?"
     xSql = xSql & " AND [対象ﾌﾗｸﾞ] = 1"

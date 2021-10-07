@@ -125,12 +125,12 @@ Sub asMain_Preview()
     Set xParameterList = New ParameterList
     xSql = ""
     xSql = xSql & "SELECT * FROM [SVE_ｼﾌﾄ表期間指定] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [SESSIONID] = ?"
     xSql = xSql & " AND [ｻｰﾊﾞｰ名] = ?"
     xSql = xSql & " AND [応援ﾌﾗｸﾞ] = 1"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(xstrWorkCreateDate, 19)  '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(cfGetServerName(), 20)   'ｻｰﾊﾞｰ名, varchar(20)
     Select Case cfIsExistData_Param(xSql, xParameterList, "asMain_Preview(pdf_ter220_1_ajax.asp)", apstrLogName, apblnConst_DebugMode)
     Case SQL_NG
@@ -169,15 +169,15 @@ Sub asMain_Preview()
     xSql = xSql & "       AND [M_店舗部署設定].[店舗CD] = [SVE_ｼﾌﾄ表期間指定].[店舗CD] "
     xSql = xSql & "       AND [M_店舗部署設定].[部署CD] = [SVE_ｼﾌﾄ表期間指定].[部署CD] "
 
-    xSql = xSql & " WHERE [SESSIONID] = '" & Session.SessionID & "'"
-    xSql = xSql & " AND [作成日時] = '" & xstrWorkCreateDate & "'"
+    xSql = xSql & " WHERE [作成日時] = '" & xstrWorkCreateDate & "'"
+    xSql = xSql & " AND [SESSIONID] = '" & Session.SessionID & "'"
     xSql = xSql & " AND [ｻｰﾊﾞｰ名] = '" & cfGetServerName() & "'"
     xSql = xSql & " ORDER BY"
     xSql = xSql & " [企業CD]"
     xSql = xSql & ",[店舗CD]"
 	xSql = xSql & ", CASE WHEN [VM_店舗別勤怠設定].部署管理単位 = 1 THEN ISNULL(M_店舗部署設定.部署表示順,9999) ELSE 0 END "
     xSql = xSql & ",[部署CD]"
-    xSql = xSql & ",[社員CD]"
+    xSql = xSql & ",[表示用社員CD]"
     
     '--------------------------------------------------------
     ' データ存在チェック

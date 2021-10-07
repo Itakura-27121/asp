@@ -482,7 +482,7 @@ Function afInsertWork_JugyoinList()
     Call xParameterList.AddVarchar(cfFormatDateYMD(apdateTargetKikanFrom), 10)   '退社年月日:Varchar(10)
     If apstrJugyoinCd <> "" Then    '条件：従業員CD
         xSql = xSql & " AND [M_社員].[表示用社員CD] = ?"
-        Call xParameterList.AddNumeric(apstrJugyoinCd, 8, 0)        '社員CD:Numeric(8, 0)
+        Call xParameterList.AddNumeric(apstrJugyoinCd, 8, 0)        '表示用社員CD:Numeric(8, 0)
     End If
     Select Case apintJugyoinKubun   '条件：従業員区分
     Case P_CON_JUGYOIN_KUBUN_SHAIN
@@ -2103,7 +2103,7 @@ Function afDelete_WE_JininHaichiF(ByVal vKigyoCd, ByVal vShainCd, ByVal vDate_F,
 '*  関数名      : Function afDelete_WE_JininHaichiF
 '*  機能概要    : [WE_人員配置F]の事前削除処理
 '*  引数        : ByVal vKigyoCd : 企業CD（0は省略扱い）(IN)
-'*              : ByVal vShainCd : 社員CD（0は省略扱い）(IN)
+'*              : ByVal vShainCd : 内部用社員CD（0は省略扱い）(IN)
 '*              : ByVal vDate_F  : 年月日（""は省略扱い）(IN)
 '*              : ByVal vDate_T  : 年月日（""は省略扱い）(IN)
 '*  戻り値      : True:正常時、False:異常時
@@ -2131,7 +2131,6 @@ Function afDelete_WE_JininHaichiF(ByVal vKigyoCd, ByVal vShainCd, ByVal vDate_F,
         Call xParameterList.AddNumeric(vKigyoCd, 8, 0)          '企業CD:Numeric(8, 0)
     End If
     If vShainCd > 0 Then
-        'TODO：ここは内部用社員CD？
         xSql = xSql & " AND [社員CD] = ?"
         Call xParameterList.AddNumeric(vShainCd, 8, 0)          '社員CD:Numeric(8, 0)
     End If
@@ -2158,7 +2157,7 @@ Function afInsert_WE_JininHaichiF(ByVal vKigyoCd, ByVal vShainCd, ByVal vDate_F,
 '*  関数名      : Function afInsert_WE_JininHaichiF
 '*  機能概要    : [WE_ｼﾌﾄﾃﾞｰﾀ更新F] → [WE_人員配置F]
 '*  引数        : ByVal vKigyoCd : 企業CD（0は省略扱い）(IN)
-'*              : ByVal vShainCd : 社員CD（0は省略扱い）(IN)
+'*              : ByVal vShainCd : 表示用社員CD（0は省略扱い）(IN)
 '*              : ByVal vDate_F  : 年月日（""は省略扱い）(IN)
 '*              : ByVal vDate_T  : 年月日（""は省略扱い）(IN)
 '*  戻り値      : True:正常時、False:異常時
@@ -2219,7 +2218,7 @@ Function afInsert_WE_JininHaichiF(ByVal vKigyoCd, ByVal vShainCd, ByVal vDate_F,
     End If
     If vShainCd > 0 Then
         xSql = xSql & " AND [表示用社員CD] = ?"
-        Call xParameterList.AddNumeric(vShainCd, 8, 0)              '社員CD:Numeric(8, 0)
+        Call xParameterList.AddNumeric(vShainCd, 8, 0)              '表示用社員CD:Numeric(8, 0)
     End If
     xSql = xSql & " AND [年月日] BETWEEN ? AND ?"
     If vDate_F <> "" Then
@@ -2252,7 +2251,7 @@ Function afDelete_WE_KintaiF(ByVal vKigyoCd, ByVal vShainCd, ByVal vDate_F, ByVa
 '*  関数名      : Function afDelete_WE_KintaiF
 '*  機能概要    : [WE_勤怠F]の事前削除処理
 '*  引数        : ByVal vKigyoCd : 企業CD（0は省略扱い）(IN)
-'*              : ByVal vShainCd : 社員CD（0は省略扱い）(IN)
+'*              : ByVal vShainCd : 内部用社員CD（0は省略扱い）(IN)
 '*              : ByVal vDate_F  : 年月日（""は省略扱い）(IN)
 '*              : ByVal vDate_T  : 年月日（""は省略扱い）(IN)
 '*  戻り値      : True:正常時、False:異常時
@@ -2280,7 +2279,6 @@ Function afDelete_WE_KintaiF(ByVal vKigyoCd, ByVal vShainCd, ByVal vDate_F, ByVa
         Call xParameterList.AddNumeric(vKigyoCd, 8, 0)          '企業CD:Numeric(8, 0)
     End If
     If vShainCd > 0 Then
-        'TODO：ここは内部用社員CD？
         xSql = xSql & " AND [社員CD] = ?"
         Call xParameterList.AddNumeric(vShainCd, 8, 0)          '社員CD:Numeric(8, 0)
     End If
@@ -2307,7 +2305,7 @@ Function afInsert_WE_KintaiF(ByVal vKigyoCd, ByVal vShainCd, ByVal vDate_F, ByVa
 '*  関数名      : Function afInsert_WE_KintaiF
 '*  機能概要    : [WE_ｼﾌﾄﾃﾞｰﾀ更新F] → [WE_勤怠F]
 '*  引数        : ByVal vKigyoCd : 企業CD（0は省略扱い）(IN)
-'*              : ByVal vShainCd : 社員CD（0は省略扱い）(IN)
+'*              : ByVal vShainCd : 表示用社員CD（0は省略扱い）(IN)
 '*              : ByVal vDate_F  : 年月日（""は省略扱い）(IN)
 '*              : ByVal vDate_T  : 年月日（""は省略扱い）(IN)
 '*  戻り値      : True:正常時、False:異常時
@@ -2429,7 +2427,7 @@ Function afInsert_WE_KintaiF(ByVal vKigyoCd, ByVal vShainCd, ByVal vDate_F, ByVa
     End If
     If vShainCd > 0 Then
         xSql = xSql & " AND [表示用社員CD] = ?"
-        Call xParameterList.AddNumeric(vShainCd, 8, 0)          '社員CD:Numeric(8, 0)
+        Call xParameterList.AddNumeric(vShainCd, 8, 0)          '表示用社員CD:Numeric(8, 0)
     End If
     xSql = xSql & " AND [年月日] BETWEEN ? AND ?"
     If vDate_F <> "" Then
@@ -2466,7 +2464,7 @@ Function afInsert_WE_KintaiF(ByVal vKigyoCd, ByVal vShainCd, ByVal vDate_F, ByVa
     End If
     If vShainCd > 0 Then
         xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[表示用社員CD] = ?"
-        Call xParameterList.AddNumeric(vShainCd, 8, 0)          '社員CD:Numeric(8, 0)
+        Call xParameterList.AddNumeric(vShainCd, 8, 0)          '表示用社員CD:Numeric(8, 0)
     End If
     xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[年月日] BETWEEN ? AND ?"
     If vDate_F <> "" Then
@@ -3873,7 +3871,7 @@ Sub asSetJugyoinDayTbl_BaseData(ByVal vCol, ByVal vRow, ByVal vShainCd, ByVal vD
 '*  機能概要    : aparrJugyoinDayTblへのセット（シフトパターン基本データ）
 '*  引数        : ByVal vCol                : 列INDEX（日付と対応）
 '*              : ByVal vRow                : 行INDEX（従業員と対応）
-'*              : ByVal vShainCd            : 社員CD
+'*              : ByVal vShainCd            : 表示用社員CD
 '*              : ByVal vDate               : 年月日
 '*              : ByVal vWorkKubun          : 勤務区分
 '*              : ByVal vWorkKubunName      : 勤務区分名称
@@ -4356,7 +4354,7 @@ Function afGetRowIndexByShainCd(ByVal vShainCd)
 '************************************************************************
 '*  関数名      : Function afGetRowIndexByShainCd
 '*  機能概要    : 行INDEXの取得
-'*  引数        : ByVal vShainCd : 社員CD(IN)
+'*  引数        : ByVal vShainCd : 表示用社員CD(IN)
 '*  戻り値      : 行INDEX
 '*  備考        :
 '*  更新履歴    : Rev 14.9.17  No.14_003 勤怠シフト改修 新規作成 by 吉村
