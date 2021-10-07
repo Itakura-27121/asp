@@ -99,8 +99,11 @@ Response.Clear()
     '--------------------------------------------------
     ' 表示用社員CDから内部用社員CDを取得
     '--------------------------------------------------
-    If afSelectNaibuShainCd(aplngKigyo, apShainCd) Then
-        Response.End
+    apNaibushainCd = 0
+    If apShainCd > 0 Then
+        If afSelectNaibuShainCd() = False Then
+            Response.End
+        End If
     End If
     '--------------------------------------------------
     ' メイン処理
@@ -159,7 +162,7 @@ Sub asMain_Sync()
     '--------------------------------------------------------
     ' [WE_人員配置F]の更新
     '--------------------------------------------------------
-    If Not afDelete_WE_JininHaichiF(aplngKigyo, apShainCd, apTargetDate_F, apTargetDate_T) Then
+    If Not afDelete_WE_JininHaichiF(aplngKigyo, apNaibuShainCd, apTargetDate_F, apTargetDate_T) Then
         Exit Sub
     End If
     If Not afInsert_WE_JininHaichiF(aplngKigyo, apShainCd, apTargetDate_F, apTargetDate_T) Then
@@ -169,7 +172,7 @@ Sub asMain_Sync()
     '--------------------------------------------------------
     ' [WE_勤怠F]の更新
     '--------------------------------------------------------
-    If Not afDelete_WE_KintaiF(aplngKigyo, apShainCd, apTargetDate_F, apTargetDate_T) Then
+    If Not afDelete_WE_KintaiF(aplngKigyo, apNaibuShainCd, apTargetDate_F, apTargetDate_T) Then
         Exit Sub
     End If
     If Not afInsert_WE_KintaiF(aplngKigyo, apShainCd, apTargetDate_F, apTargetDate_T) Then
@@ -224,6 +227,7 @@ Function afSelectNaibuShainCd()
 '************************************************************************
     Dim xSql
     Dim xParameterList
+    Dim xData
     
     afSelectNaibuShainCd = False
     
@@ -237,7 +241,7 @@ Function afSelectNaibuShainCd()
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)        '企業CD:Numeric(8, 0)
     Call xParameterList.AddNumeric(apShainCd, 8, 0)         '表示用社員CD:Numeric(8, 0)
     
-    Select Case cfSelectFirstData_CPT(xSql, xParameterList, apNaibuShainCd, "afSelectNaibuShainCd(meisai_search_vbs.asp)", apstrLogName, apblnConst_DebugMode)
+    Select Case cfSelectFirstData_CPT(xSql, xParameterList, xData, "afSelectNaibuShainCd(meisai_search_vbs.asp)", apstrLogName, apblnConst_DebugMode)
     Case SQL_NG
         Set xParameterList = Nothing
         apintResultCode = G_CON_RESULT_CODE_NG
@@ -249,6 +253,7 @@ Function afSelectNaibuShainCd()
         Exit Function
     Case Else
         'SQL_SUCCESS
+        apNaibuShainCd = CLng(xData)
     End Select
     Set xParameterList = Nothing
     

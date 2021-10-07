@@ -425,8 +425,8 @@ Function afInsertWork_JugyoinList()
     xSql = xSql & ",[表示用社員CD]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
-    xSql = xSql & ",? AS [作成日時]"
-    xSql = xSql & " ? AS [SESSIONID]"
+    xSql = xSql & " ? AS [作成日時]"
+    xSql = xSql & ",? AS [SESSIONID]"
     xSql = xSql & ",? AS [サーバー名]"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時:Varchar(19)
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID:Varchar(20)
