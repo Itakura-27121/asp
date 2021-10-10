@@ -241,13 +241,13 @@ Function afSelectNaibuShainCd()
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)        '企業CD:Numeric(8, 0)
     Call xParameterList.AddNumeric(apShainCd, 8, 0)         '表示用社員CD:Numeric(8, 0)
     
-    Select Case cfSelectFirstData_CPT(xSql, xParameterList, xData, "afSelectNaibuShainCd(meisai_search_vbs.asp)", apstrLogName, apblnConst_DebugMode)
+    Select Case cfSelectFirstData_CPT(xSql, xParameterList, xData, "afSelectNaibuShainCd(meisai_search_sync.asp)", apstrLogName, apblnConst_DebugMode)
     Case SQL_NG
         Set xParameterList = Nothing
         apintResultCode = G_CON_RESULT_CODE_NG
         Exit Function
     Case SQL_DATA_NONE
-        Call csOutputSqlLog_Param(Err.Number, Err.Description, "afSelectNaibuShainCd(meisai_search_vbs.asp):SQL_DATA_NONE", xSql, xParameterList, "Debug", apstrLogName, apblnConst_DebugMode)
+        Call csOutputSqlLog_Param(Err.Number, Err.Description, "afSelectNaibuShainCd(meisai_search_sync.asp):SQL_DATA_NONE", xSql, xParameterList, "Debug", apstrLogName, apblnConst_DebugMode)
         Set xParameterList = Nothing
         apintResultCode = G_CON_RESULT_CODE_NO_DATA
         Exit Function
@@ -462,13 +462,13 @@ Function afGetJugyoinData(ByRef rListCnt, ByRef rListTbl)
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)        '企業CD:Numeric(8, 0)
     Call xParameterList.AddNumeric(apShainCd, 8, 0)         '表示用社員CD:Numeric(8, 0)
     
-    Select Case cfMkArraySearchData_Param(xSql, xParameterList, rListCnt, rListTbl, "afGetJugyoinData(meisai_search_vbs.asp)", apstrLogName, apblnConst_DebugMode)
+    Select Case cfMkArraySearchData_Param(xSql, xParameterList, rListCnt, rListTbl, "afGetJugyoinData(meisai_search_sync.asp)", apstrLogName, apblnConst_DebugMode)
     Case SQL_NG
         Set xParameterList = Nothing
         apintResultCode = G_CON_RESULT_CODE_NG
         Exit Function
     Case SQL_DATA_NONE
-        Call csOutputSqlLog_Param(Err.Number, Err.Description, "afGetJugyoinData(meisai_search_vbs.asp):SQL_DATA_NONE", xSql, xParameterList, "Debug", apstrLogName, apblnConst_DebugMode)
+        Call csOutputSqlLog_Param(Err.Number, Err.Description, "afGetJugyoinData(meisai_search_sync.asp):SQL_DATA_NONE", xSql, xParameterList, "Debug", apstrLogName, apblnConst_DebugMode)
         Set xParameterList = Nothing
         apintResultCode = G_CON_RESULT_CODE_NO_DATA
         Exit Function
