@@ -33,7 +33,8 @@ Response.Clear()
 '*              : Rev 20.6.15  No.159 シフト入力で2桁の勤務区分を対応（s-1068） by 吉村み
 '*              : Rev 21.10.6  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 松尾
 '************************************************************************
-    Dim apShainCd
+    Dim apShainCd       '表示用社員CD
+    Dim apNaibuShainCd  '内部用社員CD
     Dim apintSyncType
     Dim apTargetDate_F
     Dim apTargetDate_T
@@ -96,6 +97,15 @@ Response.Clear()
         Response.End
     End If
     '--------------------------------------------------
+    ' 表示用社員CDから内部用社員CDを取得
+    '--------------------------------------------------
+    apNaibushainCd = 0
+    If apShainCd > 0 Then
+        If afSelectNaibuShainCd() = False Then
+            Response.End
+        End If
+    End If
+    '--------------------------------------------------
     ' メイン処理
     '--------------------------------------------------
     Select Case apintSyncType
@@ -152,7 +162,7 @@ Sub asMain_Sync()
     '--------------------------------------------------------
     ' [WE_人員配置F]の更新
     '--------------------------------------------------------
-    If Not afDelete_WE_JininHaichiF(aplngKigyo, apShainCd, apTargetDate_F, apTargetDate_T) Then
+    If Not afDelete_WE_JininHaichiF(aplngKigyo, apNaibuShainCd, apTargetDate_F, apTargetDate_T) Then
         Exit Sub
     End If
     If Not afInsert_WE_JininHaichiF(aplngKigyo, apShainCd, apTargetDate_F, apTargetDate_T) Then
@@ -162,7 +172,7 @@ Sub asMain_Sync()
     '--------------------------------------------------------
     ' [WE_勤怠F]の更新
     '--------------------------------------------------------
-    If Not afDelete_WE_KintaiF(aplngKigyo, apShainCd, apTargetDate_F, apTargetDate_T) Then
+    If Not afDelete_WE_KintaiF(aplngKigyo, apNaibuShainCd, apTargetDate_F, apTargetDate_T) Then
         Exit Sub
     End If
     If Not afInsert_WE_KintaiF(aplngKigyo, apShainCd, apTargetDate_F, apTargetDate_T) Then
@@ -207,6 +217,50 @@ End Sub
 '*----- サブルーチン関数群
 '******
 
+Function afSelectNaibuShainCd()
+'************************************************************************
+'*  関数名      : Function afSelectNaibuShainCd
+'*  機能概要    : 表示用社員CDをもとに、通常の社員CD（内部用社員CD）を取得する
+'*  引数        : なし
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        : 
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xData
+    
+    afSelectNaibuShainCd = False
+    
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "SELECT [社員CD] AS 内部用社員CD"
+    xSql = xSql & "  FROM [M_社員] WITH(NOLOCK)"
+    xSql = xSql & " WHERE [M_社員].[企業CD] = ?"
+    xSql = xSql & "   AND [M_社員].[表示用社員CD] = ?"
+    Call xParameterList.AddNumeric(aplngKigyo, 8, 0)        '企業CD:Numeric(8, 0)
+    Call xParameterList.AddNumeric(apShainCd, 8, 0)         '表示用社員CD:Numeric(8, 0)
+    
+    Select Case cfSelectFirstData_CPT(xSql, xParameterList, xData, "afSelectNaibuShainCd(meisai_search_sync.asp)", apstrLogName, apblnConst_DebugMode)
+    Case SQL_NG
+        Set xParameterList = Nothing
+        apintResultCode = G_CON_RESULT_CODE_NG
+        Exit Function
+    Case SQL_DATA_NONE
+        Call csOutputSqlLog_Param(Err.Number, Err.Description, "afSelectNaibuShainCd(meisai_search_sync.asp):SQL_DATA_NONE", xSql, xParameterList, "Debug", apstrLogName, apblnConst_DebugMode)
+        Set xParameterList = Nothing
+        apintResultCode = G_CON_RESULT_CODE_NO_DATA
+        Exit Function
+    Case Else
+        'SQL_SUCCESS
+        apNaibuShainCd = CLng(xData)
+    End Select
+    Set xParameterList = Nothing
+    
+    afSelectNaibuShainCd = True
+    
+End Function
+
 
 Function afDeleteWork_WithoutOuen()
 '************************************************************************
@@ -238,7 +292,7 @@ Function afDeleteWork_WithoutOuen()
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名:Varchar(20)
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)            '企業CD:Numeric(8, 0)
-    Call xParameterList.AddNumeric(apShainCd, 8, 0)             '社員CD:Numeric(8, 0)
+    Call xParameterList.AddNumeric(apShainCd, 8, 0)             '表示用社員CD:Numeric(8, 0)
     Call xParameterList.AddVarchar(apTargetDate_F, 10)          '年月日:Varchar(10)
     Call xParameterList.AddVarchar(apTargetDate_T, 10)          '年月日:Varchar(10)
     Select Case apintSyncType
@@ -406,15 +460,15 @@ Function afGetJugyoinData(ByRef rListCnt, ByRef rListTbl)
     xSql = xSql & " WHERE [M_社員].[企業CD] = ?"
     xSql = xSql & " AND [M_社員].[表示用社員CD] = ?"
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)        '企業CD:Numeric(8, 0)
-    Call xParameterList.AddNumeric(apShainCd, 8, 0)         '社員CD:Numeric(8, 0)
+    Call xParameterList.AddNumeric(apShainCd, 8, 0)         '表示用社員CD:Numeric(8, 0)
     
-    Select Case cfMkArraySearchData_Param(xSql, xParameterList, rListCnt, rListTbl, "afGetJugyoinData(meisai_search_vbs.asp)", apstrLogName, apblnConst_DebugMode)
+    Select Case cfMkArraySearchData_Param(xSql, xParameterList, rListCnt, rListTbl, "afGetJugyoinData(meisai_search_sync.asp)", apstrLogName, apblnConst_DebugMode)
     Case SQL_NG
         Set xParameterList = Nothing
         apintResultCode = G_CON_RESULT_CODE_NG
         Exit Function
     Case SQL_DATA_NONE
-        Call csOutputSqlLog_Param(Err.Number, Err.Description, "afGetJugyoinData(meisai_search_vbs.asp):SQL_DATA_NONE", xSql, xParameterList, "Debug", apstrLogName, apblnConst_DebugMode)
+        Call csOutputSqlLog_Param(Err.Number, Err.Description, "afGetJugyoinData(meisai_search_sync.asp):SQL_DATA_NONE", xSql, xParameterList, "Debug", apstrLogName, apblnConst_DebugMode)
         Set xParameterList = Nothing
         apintResultCode = G_CON_RESULT_CODE_NO_DATA
         Exit Function
@@ -928,7 +982,7 @@ Function afInsertWork_ShiftPatternDayData_ByWorkTime(ByVal vShiftOrder, ByVal vW
     Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)        '企業CD:Numeric(8, 0)
-    Call xParameterList.AddNumeric(apShainCd, 8, 0)         '社員CD:Numeric(8, 0)
+    Call xParameterList.AddNumeric(apShainCd, 8, 0)         '表示用社員CD:Numeric(8, 0)
     If apintSyncType = P_CON_SYNC_TYPE_JYUGYOIN Then
         '応援データがある日付は従業員単位一括チェック処理の対象外
         xSql = xSql & " AND NOT EXISTS "
