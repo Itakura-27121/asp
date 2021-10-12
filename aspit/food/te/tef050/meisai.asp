@@ -148,14 +148,13 @@ Sub asMain()
 	'◆◆データ取得・実行◆◆  
 	
     If CStr(apstrShainCode) <> "" And CStr(apstrPhase) <> P_CON_PHASE_TEF06 Then
-    	apstrNaibuShainCD = 0 
         '(検索条件の)表示用社員CDから社員CDを取得
         If Not cfGetNaibuShainCD(aplngLogonKigyoCd, apstrShainCode, apstrNaibuShainCD) Then 
         	Call asMakeHtml_Error(99)
         	Exit Sub 
         End if
         '内部用社員CD取得できなかった場合のチェック
-        if clng(apstrNaibuShainCD) = 0 then
+        if apstrNaibuShainCD = 0 then
         	apintErrCd = P_CON_ERR_DATA_NONE
         	Exit Sub
         end if
