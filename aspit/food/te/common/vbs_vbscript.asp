@@ -1052,10 +1052,10 @@ Function cfGetNaibuShainCD(ByVal vKigyoCd, ByVal vHyojiShainCd, ByRef rNaibuShai
 '************************************************************************
 
     Dim xSql
-
+    Dim xResult
 
     cfGetNaibuShainCD = false
-
+    rNaibuShainCd = 0
 
     xSql = ""
     xSql = xSql & "  SELECT    é–àıCD AS ì‡ïîópé–àıCD "
@@ -1063,7 +1063,7 @@ Function cfGetNaibuShainCD(ByVal vKigyoCd, ByVal vHyojiShainCd, ByRef rNaibuShai
     xSql = xSql & "   WHERE    äÈã∆CD =   " & vKigyoCd 
     xSql = xSql & "     AND    ï\é¶ópé–àıCD = " & vHyojiShainCd
 
-    Select Case cfGetSearchData(xSql, rNaibuShainCd, False)
+    Select Case cfGetSearchData(xSql, xResult, False)
 		Case SQL_NG
 		'¥◊∞
 			Call csOutputLogTxt(Err.Number, "cfGetNaibuShainCD(vbs_vbscript.asp):" & err.Description & "ÅySQLÅz" & xSql, "Error",SESSION("PROCID"))
@@ -1075,7 +1075,7 @@ Function cfGetNaibuShainCD(ByVal vKigyoCd, ByVal vHyojiShainCd, ByRef rNaibuShai
 		Case SQL_SUCCESS
 	End Select
 
-
+    rNaibuShainCd = CLng(xResult)
     cfGetNaibuShainCD = true
 
 End Function
