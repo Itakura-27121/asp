@@ -33,7 +33,11 @@ Sub asMakeHtml_Command()
 	Call csCommonCommandButton(P_CON_TITLE,Request("hidStartMode"),SYS_PORTAL_ID_SHIFT)
 	'設定ﾎﾞﾀﾝ表示 %>
 	<img src="<%= G_CON_IMG_CMD_UPDATE %>" id="imgUpdate" name="imgUpdate" alt="更新" border="0" class="img_button img_right img_nodisp" onclick="afKoushinClick();">
+    <% If apblnUseAppApply Then %>
+    <img src="<%= G_CON_IMG_CMD_NOTICE_SEND %>" id="imgMailSend" name="imgSearch" alt="通知送信" border="0" class="img_button img_right img_nodisp" onclick="afMailClick();">
+    <% Else %>
 	<img src="<%= G_CON_IMG_CMD_MAIL_SEND %>" id="imgMailSend" name="imgSearch" alt="メール送信" border="0" class="img_button img_right img_nodisp" onclick="afMailClick();">
+    <% End If %>
 <%	If apblnBackFlag_tar94 = True Then
 	'戻るﾎﾞﾀﾝ表示 %>
 	<img src="<%= G_CON_IMG_CMD_BACK_TO_PREURL %>" id="imgBackToPreURL" name="imgBackToPreURL" alt="戻る" border="0" class="img_button img_right" onclick="document.frmPageMove_1.submit();">

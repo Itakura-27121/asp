@@ -1,28 +1,30 @@
 <!-- command_js.asp -->
 <%
 '************************************************************************
-'*	ファイル名　: command_js.asp
-'*  機能概要　　: コマンド画面のJavaScript関数
-'*  備考　　　　:
-'*  更新履歴　　: Rev 11.12.13 新規作成 by 神田
-'*  　　　　　　: Rev 12.9.14  新勤怠4次フェーズ対応 by 神田
-'*  　　　　    : Rev 14.9.22 勤怠シフト改修三次 by 内田
-'*  　　　　　  : Rev 15.1.16 勤怠シフト改修５次 by 内田
-'*  　　　　　  : Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*	ファイル名  : command_js.asp
+'*  機能概要    : コマンド画面のJavaScript関数
+'*  備考        :
+'*  更新履歴    : Rev 11.12.13 新規作成 by 神田
+'*              : Rev 12.9.14  新勤怠4次フェーズ対応 by 神田
+'*              : Rev 14.9.22 勤怠シフト改修三次 by 内田
+'*              : Rev 15.1.16 勤怠シフト改修５次 by 内田
+'*              : Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*              : Rev 21.10.14 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
 '************************************************************************
 %>
 
 <%
 Sub asJavaScript_Command()
 '************************************************************************
-'*  関数名　　: Sub asJavaScript_Command()
-'*  機能概要　: コマンド部のJavaScript関数
-'*  引数　　　: 無し
-'*  備考　　　: 
-'*  更新履歴　: Rev 11.12.13 新規作成 by 神田
-'*  　　　　  : Rev 14.9.22 勤怠シフト改修三次 by 内田
-'*  　　　　　: Rev 15.1.16 勤怠シフト改修５次 by 内田
-'*  　　　　　  : Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*  関数名      : Sub asJavaScript_Command()
+'*  機能概要    : コマンド部のJavaScript関数
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 11.12.13 新規作成 by 神田
+'*              : Rev 14.9.22  勤怠シフト改修三次 by 内田
+'*              : Rev 15.1.16  勤怠シフト改修５次 by 内田
+'*              : Rev 15.8.24  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*              : Rev 21.10.14 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -128,6 +130,7 @@ var jKeikokusha = 0;
 	,hidSort           : $("input[name=rdoSort]:checked").val()				//ソート順(0:シフトパターン順 1:入力順 2:部署順)
 	,hidShiftRestCheck : $("input[name=hidShiftRestCheck]").val()			//ｼﾌﾄ可能時間
 	,hidKitenbi        : $("input[name=hidKitenbi]").val()					//基点日
+    ,hidUseAppApply    : document.frmSearch.hidUseAppApply.value            //アプリ申請機能の利用企業の場合に1
 	,hidStartMode      : '<%=CStr(Request("hidStartMode"))%>'
 	,hidPageMove       : $('#hidPageMove').val()		                    //画面遷移モード
 	,hidFlagManageBusho : $("#idBushoSelector_FlagManageBusho").val()		//部署管理単位
@@ -238,6 +241,7 @@ function afMailClick(){
 	 //Ajax処理
 	 $("#divMailSend").load("../tef060/mail.asp"
 	, {
+     hidUseAppApply : document.frmSearch.hidUseAppApply.value //アプリ申請機能の利用企業の場合に1
 	}
 	, function(text, status) {
 	    if (asExecute_CallBack(text, status)){

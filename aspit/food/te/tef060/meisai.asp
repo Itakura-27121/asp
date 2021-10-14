@@ -25,20 +25,21 @@
 <!--#INCLUDE FILE="../common/vbs_vbscript.asp"-->
 <%
 '************************************************************************
-'*	ファイル名　: meisai.asp
-'*  機能概要　　: 明細画面表示
-'*  備考　　　　:
-'*  更新履歴　　: Rev 11.12.13 新規作成 by 神田
-'*  　　　　　　: Rev 12.8.8   週間ｼﾌﾄ入力用に関数共通化 by 神田
-'*  　　　　　　: Rev 12.9.14  新勤怠4次フェーズ対応 by 神田
-'*  　　　　    : Rev 14.9.22 勤怠シフト改修三次 by 内田
-'*  　　　　　  : Rev 15.1.16 勤怠シフト改修５次 by 内田
-'*  　　　　　  : Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
-'*              : Rev 16.1.13 tb/common → tb/common_old に変更（エラー検知ログ未対応のため）  by 土井
-'*              : Rev 16.4.1  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 明細画面表示
+'*  備考        :
+'*  更新履歴    : Rev 11.12.13 新規作成 by 神田
+'*              : Rev 12.8.8   週間ｼﾌﾄ入力用に関数共通化 by 神田
+'*              : Rev 12.9.14  新勤怠4次フェーズ対応 by 神田
+'*              : Rev 14.9.22  勤怠シフト改修三次 by 内田
+'*              : Rev 15.1.16  勤怠シフト改修５次 by 内田
+'*              : Rev 15.8.24  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*              : Rev 16.1.13  tb/common → tb/common_old に変更（エラー検知ログ未対応のため）  by 土井
+'*              : Rev 16.4.1   No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
 '*              : Rev 18.4.12 【保守対応】必要合計人数・合計シフト人数の色付けがされない不具合を修正（help-2401） by 末永
 '*              : Rev 20.6.15  No.159 シフト入力で2桁の勤務区分を対応（s-1068） by 吉村み
-'*              : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
+'*              : Rev 21.8.4   No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
+'*              : Rev 21.10.14 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
 '************************************************************************
 %>
 
@@ -195,16 +196,17 @@ Const CON_KOUKYU = "O2"
 <%
 Sub asMain()
 '************************************************************************
-'*  関数名　　: Sub asMain() 
-'*  機能概要　: 明細画面メイン処理
-'*  引数　　　: 無し
-'*  備考　　　: 
-'*  更新履歴　: Rev 11.12.13 新規作成 by 神田
-'*  　　　　  : Rev 14.9.22 勤怠シフト改修三次 by 内田
-'*  　　　　　: Rev 15.1.16 勤怠シフト改修５次 by 内田
-'*  　　　　　: Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
-'*            : Rev 16.4.1  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
-'*            : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
+'*  関数名      : Sub asMain() 
+'*  機能概要    : 明細画面メイン処理
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 11.12.13 新規作成 by 神田
+'*              : Rev 14.9.22  勤怠シフト改修三次 by 内田
+'*              : Rev 15.1.16  勤怠シフト改修５次 by 内田
+'*              : Rev 15.8.24  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*              : Rev 16.4.1   No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
+'*              : Rev 21.8.4   No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
+'*              : Rev 21.10.14 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
 '************************************************************************
 Dim xTemp()
 Dim xCnt
@@ -269,6 +271,7 @@ Dim xMeisaiJouken
 	apstrDateTo              = Request("hidDateTo")				'対象日付(To)
 	apstrDateCopyS           = Request("hidDateCopyS")			'複写先対象日付(From)
 	apstrDateCopyE           = Request("hidDateCopyE")			'複写先対象日付(To)
+    apblnUseAppApply         = (Trim(Request("hidUseAppApply")) = "1")  'アプリ申請機能の利用企業の場合にTrue
 
     
     If CStr(aplngSyainCd) <> "" Then
@@ -6893,15 +6896,16 @@ End Function
 <%
 Function afGetMailSendList()
 '************************************************************************
-'*  関数名　　: Function afGetMailSendList()
-'*  機能概要　: メール送信者データを取得
-'*  引数　　　: 無し
-'*  戻り値　　: True:処理成功 / False:処理失敗
-'*  備考　　　: 
-'*  更新履歴　: Rev 12.9.14 新規作成 by 神田
-'*  　　　　　: Rev 15.1.16 勤怠シフト改修５次 by 内田
-'*  　　　　　: Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
-'*            : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
+'*  関数名      : Function afGetMailSendList()
+'*  機能概要    : メール送信者データを取得
+'*  引数        : 無し
+'*  戻り値      : True:処理成功 / False:処理失敗
+'*  備考        : 
+'*  更新履歴    : Rev 12.9.14  新規作成 by 神田
+'*              : Rev 15.1.16  勤怠シフト改修５次 by 内田
+'*              : Rev 15.8.24  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*              : Rev 21.8.4   No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
+'*              : Rev 21.10.14 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
 '************************************************************************
 Dim xSql
 Dim xIdx
@@ -6913,7 +6917,22 @@ Dim xIdx
 	xSql = xSql & "      , M_社員.表示用社員CD "
 	xSql = xSql & "      , M_社員.氏名 "
 	xSql = xSql & "      , CASE WHEN M_社員.社員区分=0 THEN '社' ELSE CASE WHEN M_社員.社員区分=1 THEN 'Ｐ' ELSE 'Ａ' END END AS 区分 "
+    If apblnUseAppApply Then
+        'アプリ通知対応の場合
+        xSql = xSql & " , CASE WHEN ISNULL(M_社員.ﾒｰﾙｱﾄﾞﾚｽ,'') > ''"
+        xSql = xSql & "          OR (EXISTS (SELECT * FROM [M_APPパスワード] WITH(NOLOCK)"
+        xSql = xSql & "                       WHERE [M_APPパスワード].[企業CD] = M_社員.企業CD"
+        xSql = xSql & "                         AND [M_APPパスワード].[社員CD] = M_社員.社員CD)"
+        xSql = xSql & "              AND"
+        xSql = xSql & "              EXISTS (SELECT * FROM [Z_APPログオン情報] WITH(NOLOCK)"
+        xSql = xSql & "                       WHERE [Z_APPログオン情報].[企業CD] = M_社員.企業CD"
+        xSql = xSql & "                         AND [Z_APPログオン情報].[社員CD] = M_社員.社員CD"
+        xSql = xSql & "                         AND [Z_APPログオン情報].[FCMトークン] > '')"
+        xSql = xSql & "             )"
+        xSql = xSql & "   THEN '' ELSE 'disabled' END AS ﾁｪｯｸ可否 "
+    Else
 	xSql = xSql & "      , CASE WHEN ISNULL(M_社員.ﾒｰﾙｱﾄﾞﾚｽ,'') = '' THEN 'disabled' ELSE '' END AS ﾁｪｯｸ可否 "
+    End If
 	xSql = xSql & "      , CASE WHEN MIN(WK_社員.ｼﾌﾄﾌﾗｸﾞ) = 0 "
 	xSql = xSql & "                  AND MAX(WK_社員.ｼﾌﾄﾌﾗｸﾞ) = 1 "
 	xSql = xSql & "                  AND ISNULL(M_社員.ﾒｰﾙｱﾄﾞﾚｽ, '') <> '' THEN 'checked' ELSE '' END AS ﾁｪｯｸ有 "
@@ -7010,6 +7029,7 @@ Dim xIdx
 	End If
 	'GROUP BY
 	xSql = xSql & "  GROUP BY M_社員.企業CD "
+	xSql = xSql & "         , M_社員.社員CD "
 	xSql = xSql & "         , M_社員.表示用社員CD "
 	xSql = xSql & "         , M_社員.氏名 "
 	xSql = xSql & "         , M_社員.社員区分 "
@@ -7895,11 +7915,12 @@ End Sub
 <%
 Sub asMakeHtml_MailList()
 '************************************************************************
-'*  関数名　　: Sub asMakeHtml_MailList()
-'*  機能概要　: 明細表示HTML文作成(メール送信)
-'*  引数　　　: 無し
-'*  備考　　　: 
-'*  更新履歴　: Rev 12.9.14 新規作成 by 神田
+'*  関数名      : Sub asMakeHtml_MailList()
+'*  機能概要    : 明細表示HTML文作成(メール送信)
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 12.9.14 新規作成 by 神田
+'*              : Rev 21.10.14 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
 '************************************************************************
 Dim xIdx
 Dim xCellClass
@@ -7926,7 +7947,7 @@ Dim xCellClass
 <%'●● 明細情報 ●●%>
 	<table width="500px">
 	<tr>
-		<td class="cell_header cell_center">メール送信</td>
+		<td class="cell_header cell_center"><%= cfIIf(apblnUseAppApply, "通知", "メール") %>送信</td>
 		<td class="cell_header cell_center">従業員CD</td>
 		<td class="cell_header cell_center">氏名</td>
 		<td class="cell_header cell_center">区分</td>

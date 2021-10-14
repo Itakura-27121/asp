@@ -7,17 +7,18 @@
 <!--#INCLUDE FILE="../../common/multidevice.asp"-->
 <%
 '************************************************************************
-'*	ファイル名　: const.asp
-'*  機能概要　　: 共通定数の設定
-'*  備考　　　　:
-'*  更新履歴　　: Rev 11.12.13 新規作成 by 神田
-'*  　　　　　　: Rev 12.6.13  FL管理表からの遷移を追加 by 神田
-'*  　　　　　　: Rev 12.9.14  新勤怠4次フェーズ対応 by 神田
-'*  　　　　　　: Rev 14.07.25 勤怠シフト改修一次 by 樋野
-'*  　　　　    : Rev 14.9.22 勤怠シフト改修三次 by 内田
-'*  　　　　　  : Rev 15.1.16 勤怠シフト改修５次 by 内田
-'*  　　　　　  : Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
-'*              : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
+'*	ファイル名  : const.asp
+'*  機能概要    : 共通定数の設定
+'*  備考        :
+'*  更新履歴    : Rev 11.12.13 新規作成 by 神田
+'*              : Rev 12.6.13  FL管理表からの遷移を追加 by 神田
+'*              : Rev 12.9.14  新勤怠4次フェーズ対応 by 神田
+'*              : Rev 14.07.25 勤怠シフト改修一次 by 樋野
+'*              : Rev 14.9.22  勤怠シフト改修三次 by 内田
+'*              : Rev 15.1.16  勤怠シフト改修５次 by 内田
+'*              : Rev 15.8.24  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*              : Rev 21.8.4   No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
+'*              : Rev 21.10.14 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
 '************************************************************************
 %>
 
@@ -218,6 +219,9 @@ Dim apblnBackFlag_tar94	'FL管理表(tar94*)画面遷移ﾌﾗｸﾞ[True:FL管理表から画面遷移 
 Dim apblnConst_DebugMode
 apblnConst_DebugMode = false
 'apblnConst_DebugMode = True
+agblnDebugMode = True
+agstrLogName = SESSION("PROCID")
+
 '  デバッグ情報コレクション
 Dim apDebugInformation
 
@@ -227,6 +231,8 @@ Dim apintPageMove               '画面遷移モード'
 
 Dim aplngNaibuSyainCd		      'M_社員.表示用社員CDからM_社員.社員CDに変換した値
 Dim aplngNaibuChangeSakiSyainCd   'M_社員.表示用社員CDからM_社員.社員CDに変換した値(従業員入替用)
+
+Dim apblnUseAppApply            'アプリ申請機能の利用企業の場合にTrue
 %>
 
 

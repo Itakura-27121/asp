@@ -112,6 +112,7 @@ function asMailExecute(){
 	,TxtSendMailText  : EscapeSJIS($('#idTxtSendMailText').val())	//ﾒｰﾙ本文
 	,hidDateFrom      : document.frmMailList.hidDateFrom.value		//対象日付(from)
 	,hidDateTo        : document.frmMailList.hidDateTo.value		//対象日付(to)
+    ,hidUseAppApply   : document.frmSearch.hidUseAppApply.value     //アプリ申請機能の利用企業の場合に1
 
 //	,hidMailKigyoCd : $('input[name=hidMailKigyoCd]').val()
 //	,hidMailShainCd : $('input[name=hidMailShainCd]').val()
