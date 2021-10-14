@@ -634,12 +634,6 @@ On Error Resume Next
     If xNoticeCnt > 0 Then
         'アプリ通知・起動
         If afExecuteBatchFcm(xNoticeKey) Then
-            Dim xintGetsudo
-            If apstrSelGatsudo > "" Then
-                xintGetsudo = cfTryCInt(Right(apstrSelGatsudo, 2), 0)
-            Else
-                xintGetsudo = 0
-            End If
             '成功⇒履歴に登録
             For xIdx = 0 To xNoticeCnt - 1
                 Set xParameterList = New ParameterList
@@ -672,8 +666,8 @@ On Error Resume Next
                 Call xParameterList.AddVarchar(apstrLogonUserId, 8)
                 xSql = xSql & ",?"  '更新日付:varchar(19)
                 Call xParameterList.AddVarchar(cfSetDatetime(), 19)
-                xSql = xSql & ",?"  '申請依頼月度:numeric(2,0)
-                Call xParameterList.AddNumeric(xintGetsudo, 2, 0)
+                xSql = xSql & ",?"  '申請依頼月度:varchar(7)
+                Call xParameterList.AddVarchar(apstrSelGatsudo, 7)
                 xSql = xSql & ",?"  '申請依頼期間開始日:varchar(10)
                 Call xParameterList.AddVarchar(apstrSelDateFrom, 10)
                 xSql = xSql & ",?"  '申請依頼期間終了日:varchar(10)
