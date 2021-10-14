@@ -1,4 +1,4 @@
-<!-- Rev 18.10.31 const_img.asp -->
+<!-- Rev 21.10.13 const_img.asp -->
 <%
 '************************************************************************
 '*  ファイル名  : const_img.asp
@@ -160,6 +160,7 @@ Const G_CON_IMG_BTN_SUB_OUTPUT					        = "../../../food/common_t/images/butt
 Const G_CON_IMG_BTN_SUB_REDISPLAY				        = "../../../food/common_t/images/button/SubRedisplay.gif"				        'サブ画面の再表示ボタン
 Const G_CON_IMG_BTN_SUB_SETTEI					        = "../../../food/common_t/images/button/SubSettei.gif"					        'サブ画面の設定ボタン
 Const G_CON_IMG_BTN_SUB_MAIL_SEND				        = "../../../food/common_t/images/button/SubMailSend.gif"				        'サブ画面のメール送信ボタン
+Const G_CON_IMG_BTN_SUB_NOTICE_SEND				        = "../../../food/common_t/images/button/SubNoticeSend.gif"				        'サブ画面の通知送信ボタン
 Const G_CON_IMG_BTN_SUB_EDIT					        = "../../../food/common_t/images/button/SubEdit.gif"					        '明細部の編集ボタン
 Const G_CON_IMG_BTN_SUB_MODIFY					        = "../../../food/common_t/images/button/SubModify.gif"					        '明細部の修正ボタン
 Const G_CON_IMG_BTN_SUB_SETTING					        = "../../../food/common_t/images/button/SubSetting.gif"					        '明細部の設定ボタン
@@ -462,6 +463,8 @@ Const G_CON_IMG_CMD_ORDERS_CONTENTS_DISPLAY		= "../../../food/common_t/images/co
 Const G_CON_IMG_CMD_SHIFT_ALIGNMENT				= "../../../food/common_t/images/command/ShiftAlignment.gif"			'コマンドの『人員配置』ボタン
 Const G_CON_IMG_CMD_MAIL_SEND					= "../../../food/common_t/images/command/MailSend.gif"					'コマンドの『メール送信』ボタン
 Const G_CON_IMG_CMD_CONF_TEIKI_MAIL_SEND		= "../../../food/common_t/images/command/ConfigTeikiMailSend.gif"		'コマンドの『定期メール送信設定』ボタン
+Const G_CON_IMG_CMD_NOTICE_SEND					= "../../../food/common_t/images/command/NoticeSend.gif"				'コマンドの『通知送信』ボタン
+Const G_CON_IMG_CMD_CONF_TEIKI_NOTICE_SEND		= "../../../food/common_t/images/command/ConfigTeikiNoticeSend.gif"		'コマンドの『定期通知送信設定』ボタン
 Const G_CON_IMG_CMD_SECURITY_CONFIG				= "../../../food/common_t/images/command/SecurityConfig.gif"			'コマンドの『ｾｷｭﾘﾃｨ設定』ボタン
 Const G_CON_IMG_CMD_WARN_CONFIG					= "../../../food/common_t/images/command/WarnConfig.gif"				'コマンドの『警告設定』ボタン
 Const G_CON_IMG_CMD_WARNDETAOLS_CONFIG			= "../../../food/common_t/images/command/WarnDetailsConfig.gif"			'コマンドの『警告詳細設定』ボタン

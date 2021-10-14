@@ -1,25 +1,27 @@
 <!-- command_js.asp -->
 <%
 '************************************************************************
-'*  ファイル名　　: command_js.asp
-'*  機能概要　　　: コマンドボタンJavaScript関数を作成
-'*  備考　　　　　:
-'*  更新履歴　　　: Rev 12.8.17 新規作成 by 神田
-'*				  : Rev 12.11.19 iOS6,Android4対応 by 高木
-'*                : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
+'*  ファイル名  : command_js.asp
+'*  機能概要    : コマンドボタンJavaScript関数を作成
+'*  備考        :
+'*  更新履歴    : Rev 12.8.17 新規作成 by 神田
+'*              : Rev 12.11.19 iOS6,Android4対応 by 高木
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
+'*              : Rev 21.10.13 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
 '************************************************************************
 %>
 
 <%
 Sub asJavaScript_Command()
 '************************************************************************
-'*  関数名　　　: Sub asJavaScript_Command()
-'*  機能概要　　: コマンド画面のJavaScript作成
-'*  引数　　　　: 無し
-'*  備考　　　　: 
-'*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
-'*				: Rev 12.11.19 iOS6,Android4対応 by 高木
+'*  関数名      : Sub asJavaScript_Command()
+'*  機能概要    : コマンド画面のJavaScript作成
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 12.8.17 新規作成 by 神田
+'*              : Rev 12.11.19 iOS6,Android4対応 by 高木
 '*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
+'*              : Rev 21.10.13 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -210,6 +212,7 @@ function asLoadExecute(vTarget, vPhase){
 	,hidDisplayPage    : $('#idhidDisplayPage').val()	//出力単位チェック[1:選択した出力単位で改頁する]
 	,SelKigyo          : $('#idSelKigyo').val()
 	,hidBackFlag_tef06 : $('#idhidBackFlag_tef06').val()	//シフト入力遷移フラグ[True:遷移している]
+    ,hidUseAppApply    : $('#idhidUseAppApply').val()   //アプリ申請機能の利用企業の場合にTrue
 	//明細部引継
 	,hidKensakuTenpoCode : afGetValue('idhidKensakuTenpoCode')	//検索店舗CD
 	,hidDateSpanFrom     : afGetValue('idhidDateSpanFrom')		//対象年月日範囲(From)
@@ -385,8 +388,10 @@ function asMailDisplayLoadExecute(vTarget, vPhase){
 	//明細画面の引継
 	,chkMailSend    : jCheckShain	//チェックの値
 	,hidMailShain   : jhidShain		//全社員CD
+	,hidSelDateGatsudo : $('#hidSelDateGatsudo').val()//月度[yyyy/mm]
 	,hidSelDateFrom : $('#hidDate_F').val()	//年月日From[yyyy/mm/dd]
 	,hidSelDateTo   : $('#hidDate_T').val()	//年月日To[yyyy/mm/dd]
+    ,hidUseAppApply : $('#idhidUseAppApply').val()  //アプリ申請機能の利用企業の場合にTrue
 	//メール画面の引継
 	,TxtSourceAddress : jAddress			//ﾒｰﾙｱﾄﾞﾚｽ
 	,TxtSendMailText  : EscapeSJIS(jText)	//ﾒｰﾙ本文

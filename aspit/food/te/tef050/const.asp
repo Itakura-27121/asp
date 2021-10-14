@@ -1,13 +1,14 @@
 <!-- const.asp -->
 <%
 '************************************************************************
-'*  ファイル名　　: const.asp
-'*  機能概要　　　: 共通定数変数の設定
-'*  備考　　　　　: 
-'*  更新履歴　　　: Rev 12.8.17 新規作成 by 神田
-'*				  : Rev 14.10.29 勤怠シフト改善３次対応：期間シフト入力帳票出力機能を追加 by森川
-'*  　　　　      : Rev 15.8.20 No15-035 店舗ごとに部署作成・時間表記対応 by 力久
-'*  　　　　      : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
+'*  ファイル名  : const.asp
+'*  機能概要    : 共通定数変数の設定
+'*  備考        : 
+'*  更新履歴    : Rev 12.8.17 新規作成 by 神田
+'*              : Rev 14.10.29 勤怠シフト改善３次対応：期間シフト入力帳票出力機能を追加 by森川
+'*              : Rev 15.8.20 No15-035 店舗ごとに部署作成・時間表記対応 by 力久
+'*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
+'*              : Rev 21.10.13 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
 '************************************************************************
 %>
 
@@ -90,6 +91,8 @@ Dim apstrLogName
 Dim apblnConst_DebugMode
 apblnConst_DebugMode = False
 'apblnConst_DebugMode = True
+Dim apDBResult
+'agblnDebugMode = True
 
 '検索部変数
 Dim apblnBackFlag_tef06	'シフト入力からの遷移(PDFを表示させる)
@@ -99,6 +102,8 @@ Dim apstrSystemDate		'システム日付[yyyy/mm/dd]
 Dim apstrCommentTypeData()	'コメント入力方法データ
 
 Dim apblnOnlyKigyoBusho         '全ての店舗で部署管理単位が企業単位で管理の場合にTrue
+
+Dim apblnUseAppApply            'アプリ申請機能の利用企業の場合にTrue
 
 '明細部変数
 Dim apstrPhase			'フェーズ

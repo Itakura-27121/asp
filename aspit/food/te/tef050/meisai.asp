@@ -21,7 +21,9 @@
 '*              : Rev 15.10.5  include_ajax.aspに修正 by 吉村
 '*              : Rev 16.4.11  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
 '*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
+'*              : Rev 21.10.13 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
 '************************************************************************
+    agstrLogName = SESSION("PROCID")
 %>
 
 <%
@@ -34,7 +36,6 @@ Dim fName
 Dim bRunSuccess
 Dim bHeaderAdded
 Dim iWhichRpt
-
 
 	'メイン
 	Call asMain
@@ -101,6 +102,7 @@ Sub asMain()
 	apstrDisplayOrder    = CStr(Trim(Request("hidDisplayOrder")))	'出力単位ラジオ[1:従業員/2:年月日]
 	apstrDisplayPage     = CStr(Trim(Request("hidDisplayPage")))	'出力単位チェック[1:選択した出力単位で改頁する]
 	apblnBackFlag_tef06  = CBool(Trim(Request("hidBackFlag_tef06")))	'シフト入力遷移フラグ[True:遷移している]
+    apblnUseAppApply     = (Trim(Request("hidUseAppApply")) = "1")  'アプリ申請機能の利用企業の場合にTrue
 	'明細情報引継
 	apstrKensakuTenpoCD  = CStr(Trim(Request("hidKensakuTenpoCode")))'検索店舗CD
 	apstrDateFrom        = CStr(Trim(Request("hidDateSpanFrom")))	'対象年月日範囲(From)
@@ -136,6 +138,7 @@ Sub asMain()
 	If apstrDateFrom = "" Or apstrDateTo = "" Then
 		If apstrKensakuJouken = "1" Then
 		'年月日
+            apstrSelGatsudo = ""
 			apstrDateFrom = apstrSelDateFrom
 			apstrDateTo   = apstrSelDateTo
 		Else
@@ -586,6 +589,18 @@ Dim xSql
 		'定期メールの場合
 		xSql = xSql & "  , CASE WHEN E_ｼﾌﾄ申請ﾒｰﾙ自動送信先情報.企業CD IS NOT NULL THEN 1 ELSE 0 END AS ﾁｪｯｸﾌﾗｸﾞ "
 	End If
+    If apblnUseAppApply Then
+        xSql = xSql & "  , CASE WHEN EXISTS (SELECT * FROM [M_APPパスワード] WITH(NOLOCK)"
+        xSql = xSql & "               WHERE [M_APPパスワード].[企業CD] = M_社員.企業CD"
+        xSql = xSql & "                 AND [M_APPパスワード].[社員CD] = M_社員.社員CD)"
+        xSql = xSql & "          AND EXISTS (SELECT * FROM [Z_APPログオン情報] WITH(NOLOCK)"
+        xSql = xSql & "               WHERE [Z_APPログオン情報].[企業CD] = M_社員.企業CD"
+        xSql = xSql & "                 AND [Z_APPログオン情報].[社員CD] = M_社員.社員CD"
+        xSql = xSql & "                 AND [Z_APPログオン情報].[FCMトークン] > '')"
+        xSql = xSql & "    THEN 1 ELSE 0 END AS アプリ通知可否 "
+    Else
+        xSql = xSql & "  , 0 AS アプリ通知可否 "
+    End If
 	'**** FROM ****
 	xSql = xSql & "   FROM M_社員 "
 	'**** JOIN ****
@@ -613,6 +628,7 @@ Dim xSql
 	xSql = xSql & "  WHERE " & afMakeWhereSql_Common()
 	'**** GROUP BY ****
 	xSql = xSql & "  GROUP BY M_社員.企業CD " 
+	xSql = xSql & "         , M_社員.社員CD "
 	xSql = xSql & "         , M_社員.表示用社員CD "
 	xSql = xSql & "         , M_社員.氏名 "
 	xSql = xSql & "         , CASE WHEN E_ｼﾌﾄ申請F.企業CD IS NOT NULL "
@@ -1584,12 +1600,13 @@ End Function
 <%
 Sub asMakeHtml_Meisai_ShinseiKakunin()
 '************************************************************************
-'*  関数名　　　: Sub asMakeHtml_Meisai_ShinseiKakunin()
-'*  機能概要　　: HTML文作成(申請確認データ・定期メール)
-'*  引数　　　　: 無し
-'*  備考　　　　: 
-'*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
-'*				: Rev 12.11.19 iOS6,Android4対応 by 高木
+'*  関数名      : Sub asMakeHtml_Meisai_ShinseiKakunin()
+'*  機能概要    : HTML文作成(申請確認データ・定期メール)
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 12.8.17 新規作成 by 神田
+'*              : Rev 12.11.19 iOS6,Android4対応 by 高木
+'*              : Rev 21.10.13 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
 '************************************************************************
 Const CON_KIGYO_CD     = 0
 Const CON_SHAIN_CD     = 1
@@ -1598,6 +1615,7 @@ Const CON_SHINSEI_DATA = 3
 Const CON_MAILADDRESS  = 4
 Const CON_SHAINKUBUN   = 5
 Const CON_CHECK_FLAG   = 6
+Const CON_APP_NOTICE   = 7
 
 Dim xIdx
 Dim xDisabled
@@ -1610,7 +1628,7 @@ Dim xChecked
 
 <table width="600px">
 	<tr>
-		<td class="cell_header cell_center" width="100px">メール送信</td>
+		<td class="cell_header cell_center" width="100px"><%= cfIIf(apblnUseAppApply, "通知", "メール") %>送信</td>
 		<td class="cell_header cell_center" width="100px">従業員コード</td>
 		<td class="cell_header cell_center" width="200px">従業員名</td>
 		<td class="cell_header cell_center" width="100px">社員区分</td>
@@ -1622,6 +1640,9 @@ Dim xChecked
 
 		xDisabled = "disabled"
 		If CStr(apstrMeisaiData(CON_MAILADDRESS, xIdx)) = "1" Then
+			xDisabled = ""
+		End If
+		If apblnUseAppApply And CStr(apstrMeisaiData(CON_APP_NOTICE, xIdx)) = "1" Then
 			xDisabled = ""
 		End If
 		xChecked = ""
@@ -1657,6 +1678,7 @@ Dim xChecked
 
 	<input type="hidden" id="idhidShinseiNoneCount" value="<%= Ubound(apstrMeisaiData, 2) %>">
 
+	<input type="hidden" id="hidSelDateGatsudo"		value="<%= apstrSelGatsudo %>">	<%'月度[yyyy/mm] %>
 	<input type="hidden" id="hidDate_F"		value="<%= apstrDateFrom %>">	<%'年月日From[yyyy/mm/dd] %>
 	<input type="hidden" id="hidDate_T"		value="<%= apstrDateTo %>">		<%'年月日To[yyyy/mm/dd] %>
 
