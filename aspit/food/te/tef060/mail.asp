@@ -439,7 +439,7 @@ On Error Resume Next
                 xSql = xSql & ",?"  'ĞˆõCD:numeric(9,0)
                 Call xParameterList.AddNumeric(xNoticeTbl(1, xIdx), 9, 0)
                 xSql = xSql & ",?"  'Ò°Ù‘—MºÒİÄ:varchar(500)
-                Call xParameterList.AddVarchar(xData(4, 0), 500)
+                Call xParameterList.AddVarchar(xNoticeBody, 500)
                 xSql = xSql & ",?"  'ProgramID:varchar(20)
                 Call xParameterList.AddVarchar(SESSION("PROCID"), 20)
                 xSql = xSql & ",''" 'Ò°Ù‘—MŒ³±ÄŞÚ½:varchar(50)
