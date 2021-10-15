@@ -91,7 +91,6 @@ Dim apstrLogName
 Dim apblnConst_DebugMode
 apblnConst_DebugMode = False
 'apblnConst_DebugMode = True
-Dim apDBResult
 'agblnDebugMode = True
 
 'ŒŸõ•”•Ï”

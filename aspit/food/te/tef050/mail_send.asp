@@ -440,9 +440,12 @@ Function afSendMail()
 '************************************************************************
 Dim xSql
 Dim xParameterList
+Dim xDBResult
 Dim xCnt
 Dim xIdx
 Dim xData()
+Dim xNoticeTitle
+Dim xNoticeBody
 Dim xNoticeKey
 Dim xUser()
 Dim xNoticeCnt
@@ -486,6 +489,8 @@ On Error Resume Next
 			Exit Function
 	End Select
 
+    xNoticeTitle = xData(3, 0)
+    xNoticeBody = xData(4, 0)
     xNoticeKey = cfFormatDateTime_YYYYMMDDHHMMSS(Now) & P_CON_PROCID & Session("AspitId")
     xNoticeCnt = 0
     Erase xNoticeTbl
@@ -548,9 +553,9 @@ On Error Resume Next
             xSql = xSql & " ?"  '通知識別キー:varchar(255)
             Call xParameterList.AddVarchar(xNoticeKey, 255)
             xSql = xSql & ",?"  'タイトル:nvarchar(20)
-            Call xParameterList.AddVarchar(xData(3, 0), 20)
+            Call xParameterList.AddVarchar(xNoticeTitle, 20)
             xSql = xSql & ",?"  'メッセージボディ:nvarchar(100)
-            Call xParameterList.AddVarchar(xData(4, 0), 100)
+            Call xParameterList.AddVarchar(xNoticeBody, 100)
             xSql = xSql & ",?"  'FCMトークン:varchar(255)
             Call xParameterList.AddVarchar(xUser(CON_FCM_TOKEN, xIdx), 255) 
             xSql = xSql & ",?"  'ユーザID:nvarchar(8)
@@ -558,8 +563,8 @@ On Error Resume Next
             xSql = xSql & ",Replace(CONVERT(VARCHAR, GETDATE(), 120),'-','/')"
             xSql = xSql & ")"
             
-            Set apDBResult = cfExecuteSql(xSql, xParameterList, "afSendMail(mail_send.asp)")
-            Select Case apDBResult.Code
+            Set xDBResult = cfExecuteSql(xSql, xParameterList, "afSendMail(mail_send.asp)")
+            Select Case xDBResult.Code
             Case SQL_NG
                 'DBエラー
                 Call csOutputLogTxt(Err.Number, "afSendMail(mail_send.asp):アプリ通知失敗【社員CD】" & xUser(CON_SHAIN,xIdx), "Error",SESSION("PROCID"))
@@ -658,7 +663,7 @@ On Error Resume Next
                 xSql = xSql & ",?"  '社員CD:numeric(9,0)
                 Call xParameterList.AddNumeric(xNoticeTbl(1, xIdx), 9, 0)
                 xSql = xSql & ",?"  'ﾒｰﾙ送信ｺﾒﾝﾄ:varchar(500)
-                Call xParameterList.AddVarchar(xData(4, 0), 500)
+                Call xParameterList.AddVarchar(xNoticeBody, 500)
                 xSql = xSql & ",?"  'ProgramID:varchar(20)
                 Call xParameterList.AddVarchar(P_CON_PROCID, 20)
                 xSql = xSql & ",''" 'ﾒｰﾙ送信元ｱﾄﾞﾚｽ:varchar(50)
@@ -674,17 +679,14 @@ On Error Resume Next
                 Call xParameterList.AddVarchar(apstrSelDateTo, 10)
                 xSql = xSql & ")"
                 
-                Set apDBResult = cfExecuteSql(xSql, xParameterList, "afSendMail(mail_send.asp)")
-                Select Case apDBResult.Code
+                Set xDBResult = cfExecuteSql(xSql, xParameterList, "afSendMail(mail_send.asp)")
+                Select Case xDBResult.Code
                 Case SQL_NG
                     'DBエラー
-                    Call csOutputLogTxt(Err.Number, "afSendMail(mail_send.asp):アプリ通知失敗【社員CD】" & xUser(CON_SHAIN,xIdx), "Error",SESSION("PROCID"))
+                    Call csOutputLogTxt(Err.Number, "afSendMail(mail_send.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
+                    apintErrCd = P_CON_ERR_DB_ERROR
                 Case Else
                     'SQL_SUCCESS:成功
-                    Redim Preserve xNoticeTbl(xMaxColIndex, xNoticeCnt)
-                    xNoticeTbl(0, xNoticeCnt) = cfSetDatetime()         '現在時刻
-                    xNoticeTbl(1, xNoticeCnt) = xUser(CON_SHAIN,xIdx)   '社員CD
-                    xNoticeCnt = xNoticeCnt + 1
                 End Select
                 Set xParameterList = Nothing
             Next
