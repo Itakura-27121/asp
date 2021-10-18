@@ -450,11 +450,10 @@ Dim xNoticeKey
 Dim xUser()
 Dim xNoticeCnt
 Dim xNoticeTbl()
-Const CON_KIGYO      = 0
-Const CON_SHAIN      = 1
-Const CON_DISP_SHAIN = 2
-Const CON_ADDRESS    = 3
-Const CON_FCM_TOKEN  = 4
+Const CON_KIGYO     = 0
+Const CON_SHAIN     = 1
+Const CON_ADDRESS   = 2
+Const CON_FCM_TOKEN = 3
 Dim objBASP
 Dim xFrom_Mail
 Dim xRply_To
@@ -500,7 +499,6 @@ On Error Resume Next
     xSql = xSql & " SELECT"
     xSql = xSql & "  M_社員.企業CD"
     xSql = xSql & ", M_社員.社員CD"
-    xSql = xSql & ", M_社員.表示用社員CD"
     xSql = xSql & ", M_社員.ﾒｰﾙｱﾄﾞﾚｽ "
     xSql = xSql & ", Z_APPログオン情報.FCMトークン "
     xSql = xSql & "   FROM M_社員 "
@@ -513,7 +511,6 @@ On Error Resume Next
     xSql = xSql & " SELECT"
     xSql = xSql & "  0 AS 企業CD "
     xSql = xSql & ", 0 AS 社員CD "
-    xSql = xSql & ", 0 AS 表示用社員CD "
     xSql = xSql & ", '" & apstrMailTourokuData(P_CON_MAIL_TOUROKU_ADDRESS) & "' AS ﾒｰﾙｱﾄﾞﾚｽ "
     xSql = xSql & ", '' AS FCMトークン "
 	Select Case cfMkArraySearchData(xSql, xCnt, xUser, False)
@@ -582,7 +579,7 @@ On Error Resume Next
 		'URL作成
 		xURL = xData(2, 0)
 		xURL = xURL & "?key1=" & objBASP.Base64(CStr(Trim(xUser(CON_KIGYO, xIdx))), 0)
-		xURL = xURL & "&key2=" & objBASP.Base64(CStr(Trim(xUser(CON_DISP_SHAIN, xIdx))), 0)
+		xURL = xURL & "&key2=" & objBASP.Base64(CStr(Trim(xUser(CON_SHAIN, xIdx))), 0)
 		xURL = xURL & "&key3=" & objBASP.Base64(CStr(Trim(apstrSelDateFrom)), 0)
 		xURL = xURL & "&key4=" & objBASP.Base64(CStr(Trim(apstrSelDateTo)), 0)
 		'***** 本文 *****
