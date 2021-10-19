@@ -40,7 +40,7 @@ Sub asMain()
 
 	apintErrCd = 0
 	aplngKigyoCd  = CStr(Trim(Request("KigyoCode")))
-	aplngShainCd  = CStr(Trim(Request("ShainCode")))
+	apstrNaibuShainCD  = CStr(Trim(Request("ShainCode")))
 	apstrDateFrom = CStr(Trim(Request("DateFrom")))
 	apstrDateTo   = CStr(Trim(Request("DateTo")))
 
