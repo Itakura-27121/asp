@@ -2549,6 +2549,7 @@ Function afInsertWorkTable_Copy_Jugyoin(vDate, vDate2, vRow)
 '*  更新履歴　: Rev 14.9.22  新規作成 by 内田
 '*  　　　　　: Rev 15.8.24  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*            : Rev 20.6.15  No.159 シフト入力で2桁の勤務区分を対応（s-1068） by 吉村み
+'*            : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by tamura
 '************************************************************************
 Dim xSql
 Dim xCount
@@ -2697,6 +2698,7 @@ On Error Resume Next
             xSql = xSql & ",対象ﾌﾗｸﾞ "
             xSql = xSql & ",複写元年月日 "
             xSql = xSql & ",複写ﾌﾗｸﾞ "
+            xSql = xSql & ",表示用社員CD "
             xSql = xSql & ")"
             xSql = xSql & " SELECT "
             Select Case xDataKbn
@@ -2740,6 +2742,7 @@ On Error Resume Next
                 xSql = xSql & ",1 AS 対象ﾌﾗｸﾞ "
                 xSql = xSql & ",'"  & vDate2 & "' AS 複写元年月日"
                 xSql = xSql & ",0 AS 複写ﾌﾗｸﾞ "
+                xSql = xSql & ",複写元.表示用社員CD "
                 xSql = xSql & "  FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写 AS 複写元 "
                 xSql = xSql & "  LEFT JOIN WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写 AS 複写先 "
                 xSql = xSql & "    ON 複写元.SESSIONID = 複写先.SESSIONID "
@@ -2794,6 +2797,7 @@ On Error Resume Next
                 xSql = xSql & ",1 AS 対象ﾌﾗｸﾞ "
                 xSql = xSql & ",'"  & vDate2 & "' AS 複写元年月日"
                 xSql = xSql & ",1 AS 複写ﾌﾗｸﾞ "
+                xSql = xSql & ",表示用社員CD "
                 xSql = xSql & "  FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写 "
                 xSql = xSql & " WHERE 作成日時 = '" & apstrCreateDate & "'"
                 xSql = xSql & "   AND SESSIONID = '" & apstrSessionId & "'"
@@ -2849,6 +2853,7 @@ On Error Resume Next
                 xSql = xSql & ",1 AS 対象ﾌﾗｸﾞ "
                 xSql = xSql & ",'"  & vDate2 & "' AS 複写元年月日"
                 xSql = xSql & ",1 AS 複写ﾌﾗｸﾞ "
+                xSql = xSql & ",表示用社員CD "
                 xSql = xSql & "  FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写 "
                 xSql = xSql & " WHERE 作成日時 = '" & apstrCreateDate & "'"
                 xSql = xSql & "   AND SESSIONID = '" & apstrSessionId & "'"
@@ -2915,6 +2920,7 @@ On Error Resume Next
                         xSql = xSql & ",複写元年月日 "
                         xSql = xSql & ",複写ﾌﾗｸﾞ "
                         xSql = xSql & ",申請_勤務区分 "
+                        xSql = xSql & ",表示用社員CD "
                         xSql = xSql & ")"
                         xSql = xSql & " SELECT DISTINCT"
                         xSql = xSql & " 作成日時 "
@@ -2956,6 +2962,7 @@ On Error Resume Next
                         xSql = xSql & ",'"  & vDate2 & "' AS 複写元年月日"
                         xSql = xSql & ",1 AS 複写ﾌﾗｸﾞ "
                         xSql = xSql & "," & CLng(apstrHaichiF(6,xIdx)) & " AS 勤務区分 "
+                        xSql = xSql & ",表示用社員CD "
                         xSql = xSql & "  FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写 "
                         xSql = xSql & " WHERE 作成日時 = '" & apstrCreateDate & "'"
                         xSql = xSql & "   AND SESSIONID = '" & apstrSessionId & "'"
@@ -5533,6 +5540,7 @@ Function afInsertWorkTable_Copy(vDate, vDate2)
 '*  更新履歴　: Rev 14.9.22  新規作成 by 内田
 '*  　　　　　: Rev 15.8.24  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*            : Rev 20.6.15  No.159 シフト入力で2桁の勤務区分を対応（s-1068） by 吉村み
+'*            : Rev 21.8.4  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by tamura
 '************************************************************************
 Dim xSql
 Dim xCount
@@ -5809,6 +5817,7 @@ On Error Resume Next
 	                xSql = xSql & ",1 AS 対象ﾌﾗｸﾞ "
                     xSql = xSql & ",'"  & vDate2 & "' AS 複写元年月日"
                     xSql = xSql & ",1 AS 複写ﾌﾗｸﾞ "
+                    xSql = xSql & ",表示用社員CD "
 	                xSql = xSql & "  FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写 "
 	                xSql = xSql & " WHERE 作成日時 = '" & apstrCreateDate & "'"
 	                xSql = xSql & "   AND SESSIONID = '" & apstrSessionId & "'"
@@ -5864,6 +5873,7 @@ On Error Resume Next
 	                xSql = xSql & ",1 AS 対象ﾌﾗｸﾞ "
                     xSql = xSql & ",'"  & vDate2 & "' AS 複写元年月日"
                     xSql = xSql & ",1 AS 複写ﾌﾗｸﾞ "
+                    xSql = xSql & ",表示用社員CD "
 	                xSql = xSql & "  FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写 "
 	                xSql = xSql & " WHERE 作成日時 = '" & apstrCreateDate & "'"
 	                xSql = xSql & "   AND SESSIONID = '" & apstrSessionId & "'"
@@ -5939,6 +5949,7 @@ On Error Resume Next
                                 xSql = xSql & ",複写元年月日 "
                                 xSql = xSql & ",複写ﾌﾗｸﾞ "
                                 xSql = xSql & ",申請_勤務区分 "
+                                xSql = xSql & ",表示用社員CD "
 	                            xSql = xSql & ")"
 	                            xSql = xSql & " SELECT DISTINCT"
                                 xSql = xSql & " 作成日時 "
@@ -5980,6 +5991,7 @@ On Error Resume Next
                                 xSql = xSql & ",'"  & vDate2 & "' AS 複写元年月日"
                                 xSql = xSql & ",1 AS 複写ﾌﾗｸﾞ "
                                 xSql = xSql & "," & CLng(apstrHaichiF(6,xIdx)) & " AS 勤務区分 "
+                                xSql = xSql & ",表示用社員CD "
                                 xSql = xSql & "  FROM WE_ｼﾌﾄﾃﾞｰﾀ更新F_複写 "
                                 xSql = xSql & " WHERE 作成日時 = '" & apstrCreateDate & "'"
                                 xSql = xSql & "   AND SESSIONID = '" & apstrSessionId & "'"
