@@ -1957,8 +1957,9 @@ On Error Resume Next
 	    xSql = xSql & " , "  & xMotoShiftData(CON_SHIFT_COPY_FLG,xIdx)	'複写ﾌﾗｸﾞ
 		xSql = xSql & " , '" & xSakiMasterData(CON_PATTERN_NM,0) & "'"		'ｼﾌﾄﾊﾟﾀｰﾝ略称
 		xSql = xSql & " , "  & xMotoShiftData(CON_SHIFT_PATTERN_CD,xIdx)	'ｼﾌﾄﾊﾟﾀｰﾝCD
-		xSql = xSql & " , "  & aplngSyainCd		'表示用社員CD
+		xSql = xSql & " , "  & aplngChangeSakiCode		'表示用社員CD
 		xSql = xSql & " ) "
+		
 		'SQL実行
 		objConn.EXECUTE xSql,xCount
 		If err <> 0 Then
@@ -2017,8 +2018,9 @@ On Error Resume Next
         End If
         xSql = xSql & " , '" & xSakiMasterData(CON_PATTERN_NM,0) & "'"		'ｼﾌﾄﾊﾟﾀｰﾝ略称
         xSql = xSql & " , 0"    'ｼﾌﾄﾊﾟﾀｰﾝCD
-		xSql = xSql & " , "  & aplngSyainCd		'表示用社員CD
+		xSql = xSql & " , "  & aplngChangeSakiCode		'表示用社員CD
 		xSql = xSql & " ) "
+		
 		'SQL実行
 		objConn.EXECUTE xSql,xCount
 		If err <> 0 Then
@@ -2074,8 +2076,9 @@ On Error Resume Next
     End If
     xSql = xSql & " , '" & xMotoMasterData(CON_PATTERN_NM,0) & "'"		'ｼﾌﾄﾊﾟﾀｰﾝ略称
     xSql = xSql & " , 0"    'ｼﾌﾄﾊﾟﾀｰﾝCD
-	xSql = xSql & " , "  & aplngSyainCd		'表示用社員CD
+	xSql = xSql & " ,(select 表示用社員CD from M_社員 with(nolock) where 企業CD=" & aplngSelKigyoCd & " and 社員CD=" & aplngChangeMotoCode & ")"		'表示用社員CD
 	xSql = xSql & " ) "
+	
 	'SQL実行
 	objConn.EXECUTE xSql,xCount
 	If err <> 0 Then
@@ -2344,6 +2347,7 @@ On Error Resume Next
     xInsertSql = xInsertSql & " , 複写ﾌﾗｸﾞ "
     xInsertSql = xInsertSql & " , ｼﾌﾄﾊﾟﾀｰﾝ略称 "
     xInsertSql = xInsertSql & " , ｼﾌﾄﾊﾟﾀｰﾝCD "
+    xInsertSql = xInsertSql & " , 表示用社員CD "
     xInsertSql = xInsertSql & " )VALUES( "
 
     '◆◆代替先用のﾃﾞｰﾀを登録◆◆
@@ -2387,6 +2391,7 @@ On Error Resume Next
     xSql = xSql & " , 1"                                                '複写ﾌﾗｸﾞ
     xSql = xSql & " , '" & xSakiMasterData(CON_PATTERN_NM,0) & "'"		'ｼﾌﾄﾊﾟﾀｰﾝ略称
     xSql = xSql & " , 0"                                                'ｼﾌﾄﾊﾟﾀｰﾝCD
+    xSql = xSql & " , "  & aplngChangeSakiCode		'表示用社員CD
     xSql = xSql & " ) "
     'SQL実行
     objConn.EXECUTE xSql,xCount
