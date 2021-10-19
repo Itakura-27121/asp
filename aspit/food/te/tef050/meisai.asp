@@ -146,8 +146,9 @@ Sub asMain()
 
 
 	'◆◆データ取得・実行◆◆  
-	
-    If CStr(apstrShainCode) <> "" And CStr(apstrPhase) <> P_CON_PHASE_TEF06 Then
+
+	'出力条件が申請状況を確認の明細画面部分の検索条件部表示処理時点では何も行わないため処理を省く(データ無しの対応のため) 
+    If CStr(apstrShainCode) <> "" And CStr(apstrPhase) <> P_CON_PHASE_TEF06 And (apstrPhase <> P_CON_PHASE_SEARCH or apstrOutputType <>"1") Then
     	apstrNaibuShainCD = 0 
         '(検索条件の)表示用社員CDから社員CDを取得
         If Not cfGetNaibuShainCD(aplngLogonKigyoCd, apstrShainCode, apstrNaibuShainCD) Then 

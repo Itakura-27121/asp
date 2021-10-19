@@ -1,4 +1,4 @@
-<!-- Rev 21.7.28 -->
+<!-- Rev 12.9.18 -->
 <!--#INCLUDE FILE="../../../common_t/timerecorder/include.asp"-->	<%' timerecorder共通%>
 <!--#INCLUDE FILE="setPassword_js.asp"-->
 <!--#INCLUDE FILE="../vbs_vbscript.asp"-->
@@ -9,7 +9,6 @@
 '*  備考　　　　: セッションチェックは行わない！←メール送信後に設定するため
 '*  　　　　　　: ※common_t/include.aspをインクルードしておくこと！
 '*  更新履歴　　: Rev 12.9.18 新規作成 by 神田
-'*              : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 %>
 
@@ -47,7 +46,6 @@ Function cfSetPassWord_CheckMaster(ByVal vKigyoCode, ByVal vShainCode, ByVal vDa
 '*  戻り値　　: True:パスワード要求有り / False:要求無し
 '*  備考　　　: 
 '*  更新履歴　: Rev 12.9.18 新規作成 by 神田
-'*            : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
 Dim xCount
@@ -63,7 +61,7 @@ Dim xData()
 	xSql = xSql & "     ON VM_店舗別勤怠設定.企業CD = M_社員.企業CD "
 	xSql = xSql & "    AND VM_店舗別勤怠設定.店舗CD = CASE WHEN M_社員.新店舗開始日 <= '" & vDate & "' THEN M_社員.新店舗CD ELSE M_社員.店舗CD END "
 	xSql = xSql & "  WHERE M_社員.企業CD = " & vKigyoCode
-	xSql = xSql & "    AND M_社員.表示用社員CD = " & vShainCode
+	xSql = xSql & "    AND M_社員.社員CD = " & vShainCode
 	xSql = xSql & "    AND VM_店舗別勤怠設定.ﾒｰﾙﾊﾟｽﾜｰﾄﾞ = 1 "
 	'検索データの取得
 	Select Case cfMkArraySearchData(xSql, xCount, xData, vDBConnect)
@@ -129,7 +127,6 @@ Sub csSetPassWord_Main(ByVal vKigyoCode, ByVal vShainCode, ByVal vProgramId)
 '*  引数　　　: 無し
 '*  備考　　　: 
 '*  更新履歴　: Rev 12.9.18 新規作成 by 神田
-'*            : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 
 	'エラーCD初期化
@@ -170,11 +167,6 @@ Sub csSetPassWord_Main(ByVal vKigyoCode, ByVal vShainCode, ByVal vProgramId)
 		'DB接続エラー
 		apstrSetPassWord_ErrorCd = P_CON_PASSWORD_ERR_DB_ERROR
 	Else
-        
-        '初期表示の場合、(検索条件の)表示用社員CDから社員CDを取得
-        If CStr(Trim(Request("hidSetPassWord_KigyoCode"))) = "" Then
-            If Not cfGetNaibuShainCD(apstrSetPassWord_KigyoCd, apstrSetPassWord_ShainCd, apstrSetPassWord_ShainCd) Then Exit Sub
-        End If
 
 		'データ取得
 		Call csSetPassWord_DataMain()

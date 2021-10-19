@@ -472,13 +472,13 @@ On Error Resume Next
 
 '■■送信するｱﾄﾞﾚｽを取得■■
 	xSql = ""
-	xSql = xSql & " SELECT 企業CD, 表示用社員CD, ﾒｰﾙｱﾄﾞﾚｽ "
+	xSql = xSql & " SELECT 企業CD, 社員CD, ﾒｰﾙｱﾄﾞﾚｽ "
 	xSql = xSql & "   FROM M_社員 "
 	xSql = xSql & "  WHERE 企業CD = " & aplngLogonKigyoCd
 	xSql = xSql & "    AND 表示用社員CD IN (" & apstrMailShainCSV_Select & ")"
 	xSql = xSql & "  UNION "
 	xSql = xSql & " SELECT 0 AS 企業CD "
-	xSql = xSql & "      , 0 AS 表示用社員CD "
+	xSql = xSql & "      , 0 AS 社員CD "
 	xSql = xSql & "      , '" & apstrMailTourokuData(P_CON_MAIL_TOUROKU_ADDRESS) & "' AS ﾒｰﾙｱﾄﾞﾚｽ "
 	Select Case cfMkArraySearchData(xSql, xCnt, xUser, False)
 		Case SQL_NG

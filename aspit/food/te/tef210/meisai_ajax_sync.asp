@@ -31,8 +31,10 @@ Response.Clear()
 '*              : ・[WE_勤怠F]
 '*  更新履歴    : Rev 14.9.17  No.14_003 勤怠シフト改修 新規作成 by 吉村
 '*              : Rev 20.6.15  No.159 シフト入力で2桁の勤務区分を対応（s-1068） by 吉村み
+'*              : Rev 21.10.6  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 松尾
 '************************************************************************
-    Dim apShainCd
+    Dim apShainCd       '表示用社員CD
+    Dim apNaibuShainCd  '内部用社員CD
     Dim apintSyncType
     Dim apTargetDate_F
     Dim apTargetDate_T
@@ -95,6 +97,15 @@ Response.Clear()
         Response.End
     End If
     '--------------------------------------------------
+    ' 表示用社員CDから内部用社員CDを取得
+    '--------------------------------------------------
+    apNaibushainCd = 0
+    If apShainCd > 0 Then
+        If afSelectNaibuShainCd() = False Then
+            Response.End
+        End If
+    End If
+    '--------------------------------------------------
     ' メイン処理
     '--------------------------------------------------
     Select Case apintSyncType
@@ -151,7 +162,7 @@ Sub asMain_Sync()
     '--------------------------------------------------------
     ' [WE_人員配置F]の更新
     '--------------------------------------------------------
-    If Not afDelete_WE_JininHaichiF(aplngKigyo, apShainCd, apTargetDate_F, apTargetDate_T) Then
+    If Not afDelete_WE_JininHaichiF(aplngKigyo, apNaibuShainCd, apTargetDate_F, apTargetDate_T) Then
         Exit Sub
     End If
     If Not afInsert_WE_JininHaichiF(aplngKigyo, apShainCd, apTargetDate_F, apTargetDate_T) Then
@@ -161,7 +172,7 @@ Sub asMain_Sync()
     '--------------------------------------------------------
     ' [WE_勤怠F]の更新
     '--------------------------------------------------------
-    If Not afDelete_WE_KintaiF(aplngKigyo, apShainCd, apTargetDate_F, apTargetDate_T) Then
+    If Not afDelete_WE_KintaiF(aplngKigyo, apNaibuShainCd, apTargetDate_F, apTargetDate_T) Then
         Exit Sub
     End If
     If Not afInsert_WE_KintaiF(aplngKigyo, apShainCd, apTargetDate_F, apTargetDate_T) Then
@@ -206,6 +217,50 @@ End Sub
 '*----- サブルーチン関数群
 '******
 
+Function afSelectNaibuShainCd()
+'************************************************************************
+'*  関数名      : Function afSelectNaibuShainCd
+'*  機能概要    : 表示用社員CDをもとに、通常の社員CD（内部用社員CD）を取得する
+'*  引数        : なし
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        : 
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xData
+    
+    afSelectNaibuShainCd = False
+    
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "SELECT [社員CD] AS 内部用社員CD"
+    xSql = xSql & "  FROM [M_社員] WITH(NOLOCK)"
+    xSql = xSql & " WHERE [M_社員].[企業CD] = ?"
+    xSql = xSql & "   AND [M_社員].[表示用社員CD] = ?"
+    Call xParameterList.AddNumeric(aplngKigyo, 8, 0)        '企業CD:Numeric(8, 0)
+    Call xParameterList.AddNumeric(apShainCd, 8, 0)         '表示用社員CD:Numeric(8, 0)
+    
+    Select Case cfSelectFirstData_CPT(xSql, xParameterList, xData, "afSelectNaibuShainCd(meisai_search_sync.asp)", apstrLogName, apblnConst_DebugMode)
+    Case SQL_NG
+        Set xParameterList = Nothing
+        apintResultCode = G_CON_RESULT_CODE_NG
+        Exit Function
+    Case SQL_DATA_NONE
+        Call csOutputSqlLog_Param(Err.Number, Err.Description, "afSelectNaibuShainCd(meisai_search_sync.asp):SQL_DATA_NONE", xSql, xParameterList, "Debug", apstrLogName, apblnConst_DebugMode)
+        Set xParameterList = Nothing
+        apintResultCode = G_CON_RESULT_CODE_NO_DATA
+        Exit Function
+    Case Else
+        'SQL_SUCCESS
+        apNaibuShainCd = CLng(xData)
+    End Select
+    Set xParameterList = Nothing
+    
+    afSelectNaibuShainCd = True
+    
+End Function
+
 
 Function afDeleteWork_WithoutOuen()
 '************************************************************************
@@ -227,17 +282,17 @@ Function afDeleteWork_WithoutOuen()
     'SQL文
     xSql = ""
     xSql = xSql & "DELETE FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F]"
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [SESSIONID] = ?"
     xSql = xSql & " AND [サーバー名] = ?"
     xSql = xSql & " AND [企業CD] = ?"
-    xSql = xSql & " AND [社員CD] = ?"
+    xSql = xSql & " AND [表示用社員CD] = ?"
     xSql = xSql & " AND [年月日] BETWEEN ? AND ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名:Varchar(20)
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)            '企業CD:Numeric(8, 0)
-    Call xParameterList.AddNumeric(apShainCd, 8, 0)             '社員CD:Numeric(8, 0)
+    Call xParameterList.AddNumeric(apShainCd, 8, 0)             '表示用社員CD:Numeric(8, 0)
     Call xParameterList.AddVarchar(apTargetDate_F, 10)          '年月日:Varchar(10)
     Call xParameterList.AddVarchar(apTargetDate_T, 10)          '年月日:Varchar(10)
     Select Case apintSyncType
@@ -255,8 +310,8 @@ Function afDeleteWork_WithoutOuen()
         '従業員単位のDB同期の場合、退職データ・応援データがある日付を除く
         xSql = xSql & " AND NOT EXISTS "
         xSql = xSql & "(SELECT * FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F] AS TMP"
-        xSql = xSql & " WHERE TMP.[SESSIONID] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[SESSIONID]"
-        xSql = xSql & " AND TMP.[作成日時] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[作成日時]"
+        xSql = xSql & " WHERE TMP.[作成日時] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[作成日時]"
+        xSql = xSql & " AND TMP.[SESSIONID] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[SESSIONID]"
         xSql = xSql & " AND TMP.[サーバー名] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[サーバー名]"
         xSql = xSql & " AND TMP.[企業CD] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[企業CD]"
         xSql = xSql & " AND TMP.[社員CD] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[社員CD]"
@@ -403,17 +458,17 @@ Function afGetJugyoinData(ByRef rListCnt, ByRef rListTbl)
     Next
     xSql = xSql & " FROM [M_社員] WITH(NOLOCK)"
     xSql = xSql & " WHERE [M_社員].[企業CD] = ?"
-    xSql = xSql & " AND [M_社員].[社員CD] = ?"
+    xSql = xSql & " AND [M_社員].[表示用社員CD] = ?"
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)        '企業CD:Numeric(8, 0)
-    Call xParameterList.AddNumeric(apShainCd, 8, 0)         '社員CD:Numeric(8, 0)
+    Call xParameterList.AddNumeric(apShainCd, 8, 0)         '表示用社員CD:Numeric(8, 0)
     
-    Select Case cfMkArraySearchData_Param(xSql, xParameterList, rListCnt, rListTbl, "afGetJugyoinData(meisai_search_vbs.asp)", apstrLogName, apblnConst_DebugMode)
+    Select Case cfMkArraySearchData_Param(xSql, xParameterList, rListCnt, rListTbl, "afGetJugyoinData(meisai_search_sync.asp)", apstrLogName, apblnConst_DebugMode)
     Case SQL_NG
         Set xParameterList = Nothing
         apintResultCode = G_CON_RESULT_CODE_NG
         Exit Function
     Case SQL_DATA_NONE
-        Call csOutputSqlLog_Param(Err.Number, Err.Description, "afGetJugyoinData(meisai_search_vbs.asp):SQL_DATA_NONE", xSql, xParameterList, "Debug", apstrLogName, apblnConst_DebugMode)
+        Call csOutputSqlLog_Param(Err.Number, Err.Description, "afGetJugyoinData(meisai_search_sync.asp):SQL_DATA_NONE", xSql, xParameterList, "Debug", apstrLogName, apblnConst_DebugMode)
         Set xParameterList = Nothing
         apintResultCode = G_CON_RESULT_CODE_NO_DATA
         Exit Function
@@ -451,8 +506,8 @@ Function afInsertWork_ShiftPatternDayData_IsMaster(ByVal vShiftOrder, ByVal vJug
     'SQL文
     xSql = ""
     xSql = xSql & "INSERT INTO [WE_ｼﾌﾄﾃﾞｰﾀ更新F] "
-    xSql = xSql & "([SESSIONID]"
-    xSql = xSql & ",[作成日時]"
+    xSql = xSql & "([作成日時]"
+    xSql = xSql & ",[SESSIONID]"
     xSql = xSql & ",[サーバー名]"
     xSql = xSql & ",[企業CD]"
     xSql = xSql & ",[社員CD]"
@@ -493,10 +548,11 @@ Function afInsertWork_ShiftPatternDayData_IsMaster(ByVal vShiftOrder, ByVal vJug
     xSql = xSql & ",[社員追加順]"
     xSql = xSql & ",[表示順]"
     xSql = xSql & ",[対象ﾌﾗｸﾞ]"
+    xSql = xSql & ",[表示用社員CD]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
-    xSql = xSql & " 社員情報.[SESSIONID]"
-    xSql = xSql & ",社員情報.[作成日時]"
+    xSql = xSql & " 社員情報.[作成日時]"
+    xSql = xSql & ",社員情報.[SESSIONID]"
     xSql = xSql & ",社員情報.[サーバー名]"
     xSql = xSql & ",社員情報.[企業CD]"
     xSql = xSql & ",社員情報.[社員CD]"
@@ -638,6 +694,7 @@ Function afInsertWork_ShiftPatternDayData_IsMaster(ByVal vShiftOrder, ByVal vJug
     xSql = xSql & ",0 AS 社員追加順"
     xSql = xSql & ",0 AS 表示順"
     xSql = xSql & ",1 AS 対象ﾌﾗｸﾞ"
+    xSql = xSql & ",社員情報.[表示用社員CD]"
     xSql = xSql & " FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F] AS 社員情報 WITH(NOLOCK)"
     xSql = xSql & " INNER JOIN [M_社員] WITH(NOLOCK)"
     xSql = xSql & " ON [M_社員].[企業CD] = 社員情報.[企業CD]"
@@ -672,17 +729,17 @@ Function afInsertWork_ShiftPatternDayData_IsMaster(ByVal vShiftOrder, ByVal vJug
     xSql = xSql & " LEFT JOIN [M_部署] AS 所属部署 WITH(NOLOCK)"
     xSql = xSql & " ON 所属部署.[企業CD] = 社員情報.[企業CD]"
     xSql = xSql & " AND 所属部署.[部署CD] = CASE WHEN [M_社員].[新店舗開始日] <= [Z_年月日].[年月日] THEN [M_社員].[新部署CD] ELSE [M_社員].[部署CD] END"
-    xSql = xSql & " WHERE 社員情報.[SESSIONID] = ?"
-    xSql = xSql & " AND 社員情報.[作成日時] = ?"
+    xSql = xSql & " WHERE 社員情報.[作成日時] = ?"
+    xSql = xSql & " AND 社員情報.[SESSIONID] = ?"
     xSql = xSql & " AND 社員情報.[サーバー名] = ?"
     xSql = xSql & " AND 社員情報.[企業CD] = ?"
-    xSql = xSql & " AND 社員情報.[社員CD] = ?"
+    xSql = xSql & " AND 社員情報.[表示用社員CD] = ?"
     xSql = xSql & " AND 社員情報.[年月日] = '9999/99/99'"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)        '企業CD:Numeric(8, 0)
-    Call xParameterList.AddNumeric(apShainCd, 8, 0)         '社員CD:Numeric(8, 0)
+    Call xParameterList.AddNumeric(apShainCd, 8, 0)         '表示用社員CD:Numeric(8, 0)
     If vShiftOrder > 1 Then
         'ｼﾌﾄ順＞１では、出勤時間＝''となるレコードを登録しない
         xSql = xSql & " AND CASE WHEN [M_祝祭日].[年月日] IS NULL"
@@ -715,8 +772,8 @@ Function afInsertWork_ShiftPatternDayData_IsMaster(ByVal vShiftOrder, ByVal vJug
     '退職データ・応援データがある日付は明細チェック処理の対象外
     xSql = xSql & " AND NOT EXISTS "
     xSql = xSql & "(SELECT * FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F] AS TMP"
-    xSql = xSql & " WHERE TMP.[SESSIONID] = 社員情報.[SESSIONID]"
-    xSql = xSql & " AND TMP.[作成日時] = 社員情報.[作成日時]"
+    xSql = xSql & " WHERE TMP.[作成日時] = 社員情報.[作成日時]"
+    xSql = xSql & " AND TMP.[SESSIONID] = 社員情報.[SESSIONID]"
     xSql = xSql & " AND TMP.[サーバー名] = 社員情報.[サーバー名]"
     xSql = xSql & " AND TMP.[企業CD] = 社員情報.[企業CD]"
     xSql = xSql & " AND TMP.[社員CD] = 社員情報.[社員CD]"
@@ -765,8 +822,8 @@ Function afInsertWork_ShiftPatternDayData_ByWorkTime(ByVal vShiftOrder, ByVal vW
     'SQL文
     xSql = ""
     xSql = xSql & "INSERT INTO [WE_ｼﾌﾄﾃﾞｰﾀ更新F] "
-    xSql = xSql & "([SESSIONID]"
-    xSql = xSql & ",[作成日時]"
+    xSql = xSql & "([作成日時]"
+    xSql = xSql & ",[SESSIONID]"
     xSql = xSql & ",[サーバー名]"
     xSql = xSql & ",[企業CD]"
     xSql = xSql & ",[社員CD]"
@@ -807,10 +864,11 @@ Function afInsertWork_ShiftPatternDayData_ByWorkTime(ByVal vShiftOrder, ByVal vW
     xSql = xSql & ",[社員追加順]"
     xSql = xSql & ",[表示順]"
     xSql = xSql & ",[対象ﾌﾗｸﾞ]"
+    xSql = xSql & ",[表示用社員CD]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
-    xSql = xSql & " 社員情報.[SESSIONID]"
-    xSql = xSql & ",社員情報.[作成日時]"
+    xSql = xSql & " 社員情報.[作成日時]"
+    xSql = xSql & ",社員情報.[SESSIONID]"
     xSql = xSql & ",社員情報.[サーバー名]"
     xSql = xSql & ",社員情報.[企業CD]"
     xSql = xSql & ",社員情報.[社員CD]"
@@ -818,8 +876,8 @@ Function afInsertWork_ShiftPatternDayData_ByWorkTime(ByVal vShiftOrder, ByVal vW
     xSql = xSql & ",ISNULL("
     xSql = xSql & "(SELECT MAX([WE_ｼﾌﾄﾃﾞｰﾀ更新F].[ｼﾌﾄ順])"
     xSql = xSql & " FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[SESSIONID] = 社員情報.[SESSIONID]"
-    xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[作成日時] = 社員情報.[作成日時]"
+    xSql = xSql & " WHERE [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[作成日時] = 社員情報.[作成日時]"
+    xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[SESSIONID] = 社員情報.[SESSIONID]"
     xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[サーバー名] = 社員情報.[サーバー名]"
     xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[企業CD] = 社員情報.[企業CD]"
     xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[社員CD] = 社員情報.[社員CD]"
@@ -881,6 +939,7 @@ Function afInsertWork_ShiftPatternDayData_ByWorkTime(ByVal vShiftOrder, ByVal vW
     xSql = xSql & ",0 AS 社員追加順"
     xSql = xSql & ",0 AS 表示順"
     xSql = xSql & ",1 AS 対象ﾌﾗｸﾞ"
+    xSql = xSql & ",社員情報.[表示用社員CD]"
     xSql = xSql & " FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F] AS 社員情報 WITH(NOLOCK)"
     xSql = xSql & " INNER JOIN [M_社員] WITH(NOLOCK)"
     xSql = xSql & " ON [M_社員].[企業CD] = 社員情報.[企業CD]"
@@ -913,23 +972,23 @@ Function afInsertWork_ShiftPatternDayData_ByWorkTime(ByVal vShiftOrder, ByVal vW
     xSql = xSql & " LEFT JOIN [M_部署] AS 所属部署 WITH(NOLOCK)"
     xSql = xSql & " ON 所属部署.[企業CD] = 社員情報.[企業CD]"
     xSql = xSql & " AND 所属部署.[部署CD] = CASE WHEN [M_社員].[新店舗開始日] <= [Z_年月日].[年月日] THEN [M_社員].[新部署CD] ELSE [M_社員].[部署CD] END"
-    xSql = xSql & " WHERE 社員情報.[SESSIONID] = ?"
-    xSql = xSql & " AND 社員情報.[作成日時] = ?"
+    xSql = xSql & " WHERE 社員情報.[作成日時] = ?"
+    xSql = xSql & " AND 社員情報.[SESSIONID] = ?"
     xSql = xSql & " AND 社員情報.[サーバー名] = ?"
     xSql = xSql & " AND 社員情報.[企業CD] = ?"
-    xSql = xSql & " AND 社員情報.[社員CD] = ?"
+    xSql = xSql & " AND 社員情報.[表示用社員CD] = ?"
     xSql = xSql & " AND 社員情報.[年月日] = '9999/99/99'"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)        '企業CD:Numeric(8, 0)
-    Call xParameterList.AddNumeric(apShainCd, 8, 0)         '社員CD:Numeric(8, 0)
+    Call xParameterList.AddNumeric(apShainCd, 8, 0)         '表示用社員CD:Numeric(8, 0)
     If apintSyncType = P_CON_SYNC_TYPE_JYUGYOIN Then
         '応援データがある日付は従業員単位一括チェック処理の対象外
         xSql = xSql & " AND NOT EXISTS "
         xSql = xSql & "(SELECT * FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F] AS TMP"
-        xSql = xSql & " WHERE TMP.[SESSIONID] = 社員情報.[SESSIONID]"
-        xSql = xSql & " AND TMP.[作成日時] = 社員情報.[作成日時]"
+        xSql = xSql & " WHERE TMP.[作成日時] = 社員情報.[作成日時]"
+        xSql = xSql & " AND TMP.[SESSIONID] = 社員情報.[SESSIONID]"
         xSql = xSql & " AND TMP.[サーバー名] = 社員情報.[サーバー名]"
         xSql = xSql & " AND TMP.[企業CD] = 社員情報.[企業CD]"
         xSql = xSql & " AND TMP.[社員CD] = 社員情報.[社員CD]"
@@ -1034,21 +1093,21 @@ Function afDeleteWork_SyncRestApply()
     'SQL文
     xSql = ""
     xSql = xSql & "DELETE FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F]"
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [SESSIONID] = ?"
     xSql = xSql & " AND [サーバー名] = ?"
     xSql = xSql & " AND [年月日] BETWEEN ? AND ?"
     xSql = xSql & " AND [申請_勤務区分種別] = 1"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名:Varchar(20)
     Call xParameterList.AddVarchar(apTargetDate_F, 10)          '年月日:Varchar(10)
     Call xParameterList.AddVarchar(apTargetDate_T, 10)          '年月日:Varchar(10)
     '退職データ・応援データがある日付を除く
     xSql = xSql & " AND NOT EXISTS "
     xSql = xSql & "(SELECT * FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F] AS TMP"
-    xSql = xSql & " WHERE TMP.[SESSIONID] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[SESSIONID]"
-    xSql = xSql & " AND TMP.[作成日時] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[作成日時]"
+    xSql = xSql & " WHERE TMP.[作成日時] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[作成日時]"
+    xSql = xSql & " AND TMP.[SESSIONID] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[SESSIONID]"
     xSql = xSql & " AND TMP.[サーバー名] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[サーバー名]"
     xSql = xSql & " AND TMP.[企業CD] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[企業CD]"
     xSql = xSql & " AND TMP.[社員CD] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[社員CD]"
@@ -1094,8 +1153,8 @@ Function afInsertWork_SyncRestApply()
     'SQL文
     xSql = ""
     xSql = xSql & "INSERT INTO [WE_ｼﾌﾄﾃﾞｰﾀ更新F] "
-    xSql = xSql & "([SESSIONID]"
-    xSql = xSql & ",[作成日時]"
+    xSql = xSql & "([作成日時]"
+    xSql = xSql & ",[SESSIONID]"
     xSql = xSql & ",[サーバー名]"
     xSql = xSql & ",[企業CD]"
     xSql = xSql & ",[社員CD]"
@@ -1136,10 +1195,11 @@ Function afInsertWork_SyncRestApply()
     xSql = xSql & ",[社員追加順]"
     xSql = xSql & ",[表示順]"
     xSql = xSql & ",[対象ﾌﾗｸﾞ]"
+    xSql = xSql & ",[表示用社員CD]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
-    xSql = xSql & " 社員情報.[SESSIONID]"
-    xSql = xSql & ",社員情報.[作成日時]"
+    xSql = xSql & " 社員情報.[作成日時]"
+    xSql = xSql & ",社員情報.[SESSIONID]"
     xSql = xSql & ",社員情報.[サーバー名]"
     xSql = xSql & ",社員情報.[企業CD]"
     xSql = xSql & ",社員情報.[社員CD]"
@@ -1191,6 +1251,7 @@ Function afInsertWork_SyncRestApply()
     xSql = xSql & ",0 AS 社員追加順"
     xSql = xSql & ",0 AS 表示順"
     xSql = xSql & ",0 AS 対象ﾌﾗｸﾞ"
+    xSql = xSql & ",社員情報.[表示用社員CD]"
     xSql = xSql & " FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F] AS 社員情報 WITH(NOLOCK)"
     xSql = xSql & " INNER JOIN [M_社員] WITH(NOLOCK)"
     xSql = xSql & " ON [M_社員].[企業CD] = 社員情報.[企業CD]"
@@ -1223,19 +1284,19 @@ Function afInsertWork_SyncRestApply()
     xSql = xSql & " LEFT JOIN [M_部署] AS 所属部署 WITH(NOLOCK)"
     xSql = xSql & " ON 所属部署.[企業CD] = 社員情報.[企業CD]"
     xSql = xSql & " AND 所属部署.[部署CD] = CASE WHEN [M_社員].[新店舗開始日] <= [Z_年月日].[年月日] THEN [M_社員].[新部署CD] ELSE [M_社員].[部署CD] END"
-    xSql = xSql & " WHERE 社員情報.[SESSIONID] = ?"
-    xSql = xSql & " AND 社員情報.[作成日時] = ?"
+    xSql = xSql & " WHERE 社員情報.[作成日時] = ?"
+    xSql = xSql & " AND 社員情報.[SESSIONID] = ?"
     xSql = xSql & " AND 社員情報.[サーバー名] = ?"
     xSql = xSql & " AND 社員情報.[年月日] = '9999/99/99'"
     xSql = xSql & " AND ISNULL(勤務区分設定.種別, 0) = 1"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名:Varchar(20)
     '退職データ・応援データがある日付は処理の対象外
     xSql = xSql & " AND NOT EXISTS "
     xSql = xSql & "(SELECT * FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F] AS TMP"
-    xSql = xSql & " WHERE TMP.[SESSIONID] = 社員情報.[SESSIONID]"
-    xSql = xSql & " AND TMP.[作成日時] = 社員情報.[作成日時]"
+    xSql = xSql & " WHERE TMP.[作成日時] = 社員情報.[作成日時]"
+    xSql = xSql & " AND TMP.[SESSIONID] = 社員情報.[SESSIONID]"
     xSql = xSql & " AND TMP.[サーバー名] = 社員情報.[サーバー名]"
     xSql = xSql & " AND TMP.[企業CD] = 社員情報.[企業CD]"
     xSql = xSql & " AND TMP.[社員CD] = 社員情報.[社員CD]"
@@ -1284,27 +1345,27 @@ Function afDelete_WE_JininHaichiF_SyncRestApply()
     xSql = xSql & "DELETE FROM [WE_人員配置F]"
     xSql = xSql & " WHERE EXISTS "
     xSql = xSql & "(SELECT * FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F]"
-    xSql = xSql & " WHERE [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[SESSIONID] = [WE_人員配置F].[SESSIONID]"
-    xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[作成日時] = [WE_人員配置F].[作成日時]"
+    xSql = xSql & " WHERE [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[作成日時] = [WE_人員配置F].[作成日時]"
+    xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[SESSIONID] = [WE_人員配置F].[SESSIONID]"
     xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[サーバー名] = [WE_人員配置F].[サーバー名]"
     xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[企業CD] = [WE_人員配置F].[企業CD]"
     xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[社員CD] = [WE_人員配置F].[社員CD]"
     xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[年月日] = [WE_人員配置F].[年月日]"
-    xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[SESSIONID] = ?"
     xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[作成日時] = ?"
+    xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[SESSIONID] = ?"
     xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[サーバー名] = ?"
     xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[年月日] BETWEEN ? AND ?"
     xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[申請_勤務区分種別] = 1"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名:Varchar(20)
     Call xParameterList.AddVarchar(apTargetDate_F, 10)          '年月日:Varchar(10)
     Call xParameterList.AddVarchar(apTargetDate_T, 10)          '年月日:Varchar(10)
     '応援データがある日付は処理の対象外
     xSql = xSql & " AND NOT EXISTS "
     xSql = xSql & "(SELECT * FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F] AS TMP"
-    xSql = xSql & " WHERE TMP.[SESSIONID] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[SESSIONID]"
-    xSql = xSql & " AND TMP.[作成日時] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[作成日時]"
+    xSql = xSql & " WHERE TMP.[作成日時] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[作成日時]"
+    xSql = xSql & " AND TMP.[SESSIONID] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[SESSIONID]"
     xSql = xSql & " AND TMP.[サーバー名] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[サーバー名]"
     xSql = xSql & " AND TMP.[企業CD] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[企業CD]"
     xSql = xSql & " AND TMP.[社員CD] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[社員CD]"
@@ -1381,21 +1442,21 @@ Function afInsert_WE_JininHaichiF_SyncRestApply()
     xSql = xSql & ",[労働時間]"
     xSql = xSql & ",[人件費]"
     xSql = xSql & " FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F]"
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [SESSIONID] = ?"
     xSql = xSql & " AND [サーバー名] = ?"
     xSql = xSql & " AND [年月日] BETWEEN ? AND ?"
     xSql = xSql & " AND [申請_勤務区分種別] = 1"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名:Varchar(20)
     Call xParameterList.AddVarchar(apTargetDate_F, 10)          '年月日:Varchar(10)
     Call xParameterList.AddVarchar(apTargetDate_T, 10)          '年月日:Varchar(10)
     '応援データがある日付を除く
     xSql = xSql & " AND NOT EXISTS "
     xSql = xSql & "(SELECT * FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F] AS TMP"
-    xSql = xSql & " WHERE TMP.[SESSIONID] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[SESSIONID]"
-    xSql = xSql & " AND TMP.[作成日時] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[作成日時]"
+    xSql = xSql & " WHERE TMP.[作成日時] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[作成日時]"
+    xSql = xSql & " AND TMP.[SESSIONID] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[SESSIONID]"
     xSql = xSql & " AND TMP.[サーバー名] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[サーバー名]"
     xSql = xSql & " AND TMP.[企業CD] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[企業CD]"
     xSql = xSql & " AND TMP.[社員CD] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[社員CD]"
@@ -1444,27 +1505,27 @@ Function afDelete_WE_KintaiF_SyncRestApply()
     xSql = xSql & "DELETE FROM [WE_勤怠F]"
     xSql = xSql & " WHERE EXISTS "
     xSql = xSql & "(SELECT * FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F]"
-    xSql = xSql & " WHERE [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[SESSIONID] = [WE_勤怠F].[SESSIONID]"
-    xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[作成日時] = [WE_勤怠F].[作成日時]"
+    xSql = xSql & " WHERE [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[作成日時] = [WE_勤怠F].[作成日時]"
+    xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[SESSIONID] = [WE_勤怠F].[SESSIONID]"
     xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[サーバー名] = [WE_勤怠F].[サーバー名]"
     xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[企業CD] = [WE_勤怠F].[企業CD]"
     xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[社員CD] = [WE_勤怠F].[社員CD]"
     xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[年月日] = [WE_勤怠F].[年月日]"
-    xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[SESSIONID] = ?"
     xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[作成日時] = ?"
+    xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[SESSIONID] = ?"
     xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[サーバー名] = ?"
     xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[年月日] BETWEEN ? AND ?"
     xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[申請_勤務区分種別] = 1"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名:Varchar(20)
     Call xParameterList.AddVarchar(apTargetDate_F, 10)          '年月日:Varchar(10)
     Call xParameterList.AddVarchar(apTargetDate_T, 10)          '年月日:Varchar(10)
     '応援データがある日付は処理の対象外
     xSql = xSql & " AND NOT EXISTS "
     xSql = xSql & "(SELECT * FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F] AS TMP"
-    xSql = xSql & " WHERE TMP.[SESSIONID] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[SESSIONID]"
-    xSql = xSql & " AND TMP.[作成日時] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[作成日時]"
+    xSql = xSql & " WHERE TMP.[作成日時] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[作成日時]"
+    xSql = xSql & " AND TMP.[SESSIONID] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[SESSIONID]"
     xSql = xSql & " AND TMP.[サーバー名] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[サーバー名]"
     xSql = xSql & " AND TMP.[企業CD] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[企業CD]"
     xSql = xSql & " AND TMP.[社員CD] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[社員CD]"
@@ -1557,21 +1618,21 @@ Function afInsert_WE_KintaiF_SyncRestApply()
     xSql = xSql & ",0 AS 残業時間"
     xSql = xSql & ",0 AS ｼﾌﾄﾊﾟﾀｰﾝCD"
     xSql = xSql & " FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F]"
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [SESSIONID] = ?"
     xSql = xSql & " AND [サーバー名] = ?"
     xSql = xSql & " AND [年月日] BETWEEN ? AND ?"
     xSql = xSql & " AND [申請_勤務区分種別] = 1"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID:Varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名:Varchar(20)
     Call xParameterList.AddVarchar(apTargetDate_F, 10)          '年月日:Varchar(10)
     Call xParameterList.AddVarchar(apTargetDate_T, 10)          '年月日:Varchar(10)
     '応援データがある日付を除く
     xSql = xSql & " AND NOT EXISTS "
     xSql = xSql & "(SELECT * FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F] AS TMP"
-    xSql = xSql & " WHERE TMP.[SESSIONID] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[SESSIONID]"
-    xSql = xSql & " AND TMP.[作成日時] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[作成日時]"
+    xSql = xSql & " WHERE TMP.[作成日時] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[作成日時]"
+    xSql = xSql & " AND TMP.[SESSIONID] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[SESSIONID]"
     xSql = xSql & " AND TMP.[サーバー名] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[サーバー名]"
     xSql = xSql & " AND TMP.[企業CD] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[企業CD]"
     xSql = xSql & " AND TMP.[社員CD] = [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[社員CD]"
