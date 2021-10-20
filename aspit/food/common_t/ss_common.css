@@ -262,6 +262,7 @@ div.divImageBox {
 	margin-right: 5px;
 	border-bottom-width: 3px;
 	border-bottom-style: solid;
+	background-color: white;
 }
 div.divTitle {
 	width: 100%;

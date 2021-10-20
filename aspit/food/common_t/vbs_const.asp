@@ -32,7 +32,7 @@
 '*              : Rev 20.1.22  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） ss_common_smartphone.css更新対応  by 川村
 '*              : Rev 20.2.5   No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） ss_common_smartphone.css更新対応  by 川村
 '*              : Rev 21.7.14  【保守対応】2021年の特例措置祝日対応(help-6890) by tamura
-'*              : Rev 21.10.20 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-2 ss_common.css更新対応 by 吉村
+'*              : Rev 21.10.20 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-2,7 ss_common.css更新対応 by 吉村
 '************************************************************************
 
 'ポータルのシステムID
