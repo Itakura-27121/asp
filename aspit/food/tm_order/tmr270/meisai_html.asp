@@ -10,6 +10,7 @@ Sub asCreateHtml_Meisai()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 14.4.24 新規作成 by 原田
+'*              : Rev 21.10.20 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 	Dim xIdx
 %>
@@ -299,7 +300,6 @@ Sub asCreateHtml_Meisai()
         		<!-- 年 -->
 	            <%'管理者 %>
 	            <% If apstrComType_Sub = CON_ASPIT Then %>
-	                <input type="text" style="width:0px"/>
 	                <input type="text" id="idRecordYear" name="selRecord" class="txtNum4" onchange="afGetYoubi();" value="<%= Left(cfSetDatetime(),4) %>" maxlength="4" style="text-align:right; ime-mode: disabled; vertical-align:middle;"> 年
 		        <% Else %>    
         		
