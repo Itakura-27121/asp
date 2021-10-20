@@ -22,10 +22,11 @@
 '*					: Rev 13.2.22 納品先追加対応(広島駅弁当) by 福岡
 '*                  : Rev 15.1.29 サーバー移行対応 by 山村
 '*                  : Rev 18.9.3  【保守対応】タイムアウトエラー対応(help-3049) loop join 追加 by tamura
+'*                  : Rev 21.10.20 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 %>
 <HTML>
-<!-- Revision 18.9.3 -->
+<!-- Revision 21.10.20 -->
 <HEAD>
 <META HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <META NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
