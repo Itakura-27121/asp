@@ -38,6 +38,7 @@ Const OpenFileForAppending = 8
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/02/26 Ver 001 版数を001とする  by 白石
 '*                : Rev 16.10.13 No.16_044 SFTPでのデータ連携 by 力久
+'*                : Rev 21.10.20 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No6 by 吉村
 '************************************************************************
 %>
 <%
@@ -273,11 +274,11 @@ Sub Main
 	call OutLog(UserId,SiireCD,nDate,DatCount,ERR.NUMBER,wMes,SyoriNo)
 	'ここよりダウンロード処理
 	'ダウンロードファイル名の設定 （現在は、jyutyu.datに固定）
-	DlFileNm = "filename=jyutyu.dat"
+	DlFileNm = "jyutyu.dat"
     Response.Expires = 0
     Response.Buffer = TRUE
     Response.Clear
-	Response.AddHeader "Content-Disposition",DlFileNm
+	Response.AddHeader "Content-disposition", "attachment; filename=""" & DlFileNm & """"
 	Response.AddHeader "Content-Type", "text/http; charset=iso-8859-1"
 	Response.ContentType = "application/x-download"
 	'ファイルOPEN
