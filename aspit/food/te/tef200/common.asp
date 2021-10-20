@@ -30,7 +30,7 @@ Function afCheckURL()
 
 
 	'引数の存在チェック
-	If aplngKigyoCd = "" Or aplngShainCd = "" Or apstrDateFrom = "" Or apstrDateTo = "" Then
+	If aplngKigyoCd = "" Or apstrNaibuShainCD = "" Or apstrDateFrom = "" Or apstrDateTo = "" Then
 		Exit Function
 	End If
 
@@ -91,17 +91,19 @@ Function afGetShainName()
 '*              : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '************************************************************************
 Dim xSql
+Dim xCnt
+Dim xData()
 
 	afGetShainName = False
 
 
 	xSql = ""
-	xSql = xSql & " SELECT 氏名 "
+	xSql = xSql & " SELECT 氏名, 表示用社員CD "
 	xSql = xSql & "   FROM M_社員 "
 	xSql = xSql & "  WHERE 企業CD = " & aplngKigyoCd
-	xSql = xSql & "    AND 表示用社員CD = " & aplngShainCd
+	xSql = xSql & "    AND 社員CD = " & apstrNaibuShainCD
 	xSql = xSql & "    AND 退社年月日 >= '" & Left(cfSetDatetime(),10) & "' "
-	Select Case cfGetSearchData(xSql, apstrShainName, False)
+	Select Case cfMkArraySearchData(xSql, xCnt, xData, False)
 		Case SQL_NG
 		'ｴﾗｰ
 			Call csOutputLogTxt(Err.Number, "afGetShainName(common.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
@@ -112,6 +114,8 @@ Dim xSql
 			apintErrCd = P_CON_ERR_URL_WRONG
 			Exit Function
 		Case SQL_SUCCESS
+            apstrShainName = xData(0,0)
+            aplngShainCd   = xData(1,0)
 	End Select
 
 
