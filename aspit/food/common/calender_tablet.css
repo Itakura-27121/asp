@@ -5,13 +5,17 @@ Calender Class
 table.TblCalender{}
 
 img.CalenderClose{
-	width="15px"
-	height="15px"
+	//width="15px"
+	//height="15px"
+	width: 15px;
+	height: 15px;
 }
 
 img.CalenderNext{
-	width="5px";
-	height="5px";
+	//width="5px";
+	//height="5px";
+	width: 5px;
+	height: 5px;
 }
 
 table.TblCalender > tbody > tr.TrDate{
