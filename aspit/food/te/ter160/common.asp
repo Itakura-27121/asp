@@ -13,6 +13,7 @@
 '*                : Rev 15.9.14  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*                : Rev15.10.7   №15_035 店舗ごとに部署作成・時間表記対応 部署セレクト連動対応 by 佐藤
 '*                : Rev15.10.13 №15_035 スマホ版従業員検索レイヤ位置調整 by 西野
+'*                : Rev 21.8.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by tamura
 '************************************************************************
 
 '************************************************************************
@@ -32,9 +33,10 @@ Dim apintFcKbn        'FC区分
 'URLからの引き継ぎ項目
 Dim aplngShiftKigyoCd	'所属企業ｺｰﾄﾞ
 Dim aplngShiftTenpoCd	'店舗ｺｰﾄﾞ
-Dim aplngShiftJugyoinCd	'従業員CD
+Dim aplngShiftJugyoinCd	'従業員CD(表示用社員CD)
 Dim apstrShiftYMD		'対象日
 Dim aplngShiftMode		'シフトモード(0:PC/通常モード、1:スマートフォン/通常モード、2:スマートフォン/従業員固定モード)
+Dim aplngShiftNaibuJugyoinCd	'従業員CD(内部用社員CD)
 
 Dim xTitleStyle
 Dim xKensakuStyle
@@ -50,6 +52,7 @@ Sub asMainInit()
 '*  更新履歴　	: Rev12.7.9 新規作成 by 佐藤
 '*              : Rev 15.9.14  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*              : Rev15.10.7   №15_035 店舗ごとに部署作成・時間表記対応 部署セレクト連動対応 by 佐藤
+'*              : Rev 21.8.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by tamura
 '************************************************************************
 
 	'変数初期化
@@ -63,11 +66,19 @@ Sub asMainInit()
 
 	aplngShiftKigyoCd = Request("hidShiftKigyoCd")
 	aplngShiftTenpoCd = Request("hidShiftTenpoCd")
-	aplngShiftJugyoinCd = Request("hidShiftJugyoinCd")
+	aplngShiftJugyoinCd = ""	'表示用社員CD
+	aplngShiftNaibuJugyoinCd = Request("hidShiftJugyoinCd")	'内部用社員CD
 	apstrShiftYMD = Request("hidShiftYMD")
 	
 	aplngShiftMode = Request("hidShiftMode")
 	
+
+	'DB接続
+	If Not cfConnectDatabase() Then
+		apintErrFlg = SQL_NG
+		Exit sub
+	End If
+
 	'aplngShiftMode = ""の場合はﾒﾆｭｰから起動した場合なのでデバイスチェック
 	'（※aplngShiftMode <> ""の場合は従業員固定モード(2)なのでスマートフォン固定）
 	if (aplngShiftMode = "") then
@@ -98,7 +109,6 @@ Sub asMainInit()
 	else
 	
 		aplngKigyoCd   = aplngShiftKigyoCd
-		aplngKigyoCd   = aplngShiftKigyoCd
 		
 		If cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then	
 			'スマートフォン版
@@ -114,19 +124,21 @@ Sub asMainInit()
 			xTenpKensaku  = "50"		
 		end if
 
+		'表示用社員CD取得
+		If Not cfGetDispShainCD(aplngKigyoCd,aplngShiftNaibuJugyoinCd,aplngShiftJugyoinCd) Then
+			apintErrFlg = SQL_NG
+			exit sub
+		End If
+		If cstr(aplngShiftJugyoinCd) = "" Then
+			'検索データなし
+			apintErrFlg = 4
+			exit sub
+		End If
 		
 	end if
 	
-
-	'DB接続
-	If Not cfConnectDatabase() Then
-		apintErrFlg = SQL_NG
-		Exit sub
-	End If
-
 	apintKbn = CStr(Session("wk_ComType"))
 	
-
 	'検索条件の日付ﾃﾞｰﾀ取得
 	if not(afGetHiduke()) then
 		apintErrFlg = SQL_NG
@@ -174,6 +186,44 @@ Sub asMainInit()
 	'DB接続解除
 	Call cfCloseDatabase()
 End Sub
+
+Function afGetDispShainCD(ByVal vKigyoCd, ByVal vNaibuShainCd, ByRef rDispShainCd)
+'************************************************************************
+'*  関数名　　　: Function afGetDispShainCD()
+'*  機能概要　　: 内部用社員CDを表示用社員CDに変換し、引数で返す
+'*  引数　　　　: vKigyoCd:企業CD
+'*      　　　　: vNaibuShainCd:内部用社員CD(社員CD)
+'*      　　　　: rDispShainCd:表示用社員CD
+'*  戻り値　　　: True:成功 / False:失敗
+'*  備考　　　　: 
+'*              : Rev 21.8.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by tamura
+'************************************************************************
+
+    Dim xSql
+
+    afGetDispShainCD = false
+
+    xSql = ""
+    xSql = xSql & "  SELECT    表示用社員CD "
+    xSql = xSql & "    FROM    M_社員 WITH(NOLOCK) "
+    xSql = xSql & "   WHERE    企業CD =   " & vKigyoCd 
+    xSql = xSql & "     AND    社員CD = " & vNaibuShainCd
+
+    Select Case cfGetSearchData(xSql, rDispShainCd, False)
+		Case SQL_NG
+		'ｴﾗｰ
+			Call csOutputLogTxt(Err.Number, "afGetDispShainCD(common.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
+			Exit Function
+		Case SQL_DATA_NONE
+		'検索ﾃﾞｰﾀ無し
+			afGetDispShainCD = true 
+			Exit Function
+		Case SQL_SUCCESS
+	End Select
+
+    afGetDispShainCD = true
+
+End Function
 %>
 
 <%

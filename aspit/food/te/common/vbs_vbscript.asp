@@ -1079,4 +1079,43 @@ Function cfGetNaibuShainCD(ByVal vKigyoCd, ByVal vHyojiShainCd, ByRef rNaibuShai
     cfGetNaibuShainCD = true
 
 End Function
+
+
+Function cfGetDispShainCD(ByVal vKigyoCd, ByVal vNaibuShainCd, ByRef rDispShainCd)
+'************************************************************************
+'*  関数名　　　: Function cfGetDispShainCD()
+'*  機能概要　　: 内部用社員CDを表示用社員CDに変換し、引数で返す
+'*  引数　　　　: vKigyoCd:企業CD
+'*      　　　　: vNaibuShainCd:内部用社員CD(社員CD)
+'*      　　　　: rDispShainCd:表示用社員CD
+'*  戻り値　　　: True:成功 / False:失敗
+'*  備考　　　　: 
+'*              : Rev 21.8.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by tamura
+'************************************************************************
+
+    Dim xSql
+
+    cfGetDispShainCD = false
+
+    xSql = ""
+    xSql = xSql & "  SELECT    表示用社員CD "
+    xSql = xSql & "    FROM    M_社員 WITH(NOLOCK) "
+    xSql = xSql & "   WHERE    企業CD =   " & vKigyoCd 
+    xSql = xSql & "     AND    社員CD = " & vNaibuShainCd
+
+    Select Case cfGetSearchData(xSql, rDispShainCd, False)
+		Case SQL_NG
+		'ｴﾗｰ
+			Call csOutputLogTxt(Err.Number, "cfGetDispShainCD(vbs_vbscript.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
+			Exit Function
+		Case SQL_DATA_NONE
+		'検索ﾃﾞｰﾀ無し
+			cfGetDispShainCD = true 
+			Exit Function
+		Case SQL_SUCCESS
+	End Select
+
+    cfGetDispShainCD = true
+
+End Function
 %>

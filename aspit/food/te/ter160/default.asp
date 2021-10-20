@@ -30,6 +30,7 @@
 <!--#INCLUDE FILE="../../common_t/selectbox_param/busho/BushoSelect.asp"-->
 <!--#INCLUDE FILE="../../common_t/selectbox_param/busho/BushoSelect_js.asp"-->
 
+<!--#INCLUDE FILE="../common/vbs_vbscript.asp"-->
 
 <!--#INCLUDE FILE="common.asp"-->
 <!--#INCLUDE FILE="kensaku.asp"-->
