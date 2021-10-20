@@ -270,7 +270,7 @@ function afIsExistClickList(vClickData){
 
 asInitialize_SubWin();
 
-/-->
+//-->
 </script>
 
 <%
