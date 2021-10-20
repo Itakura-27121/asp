@@ -1,7 +1,6 @@
 <!-- Rev 12.9.18 -->
 <!--#INCLUDE FILE="../../../common_t/timerecorder/include.asp"-->	<%' timerecorder共通%>
 <!--#INCLUDE FILE="setPassword_js.asp"-->
-<!--#INCLUDE FILE="../vbs_vbscript.asp"-->
 <%
 '************************************************************************
 '*	ファイル名　: setPassword.asp
@@ -73,6 +72,7 @@ Dim xData()
 		'データ無し時
 			Exit Function
 	End Select
+
 
 	cfSetPassWord_CheckMaster = True
 
@@ -167,7 +167,6 @@ Sub csSetPassWord_Main(ByVal vKigyoCode, ByVal vShainCode, ByVal vProgramId)
 		'DB接続エラー
 		apstrSetPassWord_ErrorCd = P_CON_PASSWORD_ERR_DB_ERROR
 	Else
-
 		'データ取得
 		Call csSetPassWord_DataMain()
 
@@ -188,7 +187,7 @@ Sub csSetPassWord_DataMain()
 '*  関数名　　: Sub csSetPassWord_DataMain()
 '*  機能概要　: パスワード登録画面データ取得メイン処理
 '*  引数　　　: 無し
-'*  備考　　　: tef060とtef200で使用
+'*  備考　　　: 
 '*  更新履歴　: Rev 12.9.18 新規作成 by 神田
 '************************************************************************
 Dim xPassWord
@@ -240,7 +239,7 @@ Dim xUserId
 				xPassWord2 = ""
 			End If
 		End If
-        
+
 		If Not cfUpdateJugyouinPassWord(apstrSetPassWord_KigyoCd, apstrSetPassWord_ShainCd, xPassWord, xUserId) Then
 			'DBｴﾗｰ
 			apstrSetPassWord_ErrorCd = P_CON_PASSWORD_ERR_DB_ERROR
