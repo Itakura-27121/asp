@@ -40,9 +40,9 @@ Function afCheckURL()
 	If Len(aplngKigyoCd) > 8 Then Exit Function
 
 	'社員CDの数値チェック
-	If IsNumeric(aplngShainCd) = False Then Exit Function
+	If IsNumeric(apstrNaibuShainCD) = False Then Exit Function
 	'社員CDの桁数チェック
-	If Len(aplngShainCd) > 8 Then Exit Function
+	If Len(apstrNaibuShainCD) > 8 Then Exit Function
 
 	'From日付の妥当性チェック
 	If IsDate(apstrDateFrom) = False Then Exit Function
