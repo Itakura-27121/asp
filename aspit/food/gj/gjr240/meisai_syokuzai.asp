@@ -10,6 +10,7 @@
 '*					: 2010/03/23 Ver 002 SVF化 by 鈴木
 '*					: 2010/06/07 Rev 10.6.7 検索条件の追加による修正  by 西野
 '*					: Rev 12.5.29 【案件No.369】[商奉行] 特別ﾗﾍﾞﾙ置換マスタ対応 by 吉村
+'*                  : Rev 21.10.20 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 %>
 <%
@@ -851,6 +852,7 @@ Sub asEditHTML()
 '*  備考　　　:
 '*  更新履歴　: 2009/06/12 Rev 9.6.12 版数を001とする           by 北原
 '*            : 2010/06/07 Rev 10.6.7 検索条件の追加による修正  by 西野
+'*            : Rev 21.10.20 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 Dim xButtonBack
 Dim xButtonNext
@@ -944,7 +946,7 @@ Dim xNouhinbiTo     'index
 	</TR>
 	</TABLE>
 	
-	<DIV id="Layer_Bottom" style="overflow-y: scroll; width: 0px; height:550px; overflow-y:auto;">
+	<DIV id="Layer_Bottom" style="overflow-y: scroll; height:550px; overflow-y:auto;">
 	<TABLE width="900px" border="1" cellspacing="1" cellpadding="0" align="center" bordercolor="<% = REFER_TABLE_BORDERCOLOR %>" bordercolordark="<% = REFER_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = REFER_TABLE_BORDERCOLORLIGHT %>">
 
 <%If asstrRadData = "1" Then '食材単位%>
