@@ -353,7 +353,7 @@ function fncSetValue(apstrSyoCd,apstrSyoNm){
 	parent.close();
 	<%=Request("cgstrProc") %>
 }
-/-->
+//-->
 </script>
 
 <%
