@@ -1,5 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
+<!-- Rev 21.10.21 -->
 <%
 '********************************************************
 '                       インクルード
@@ -9,16 +10,15 @@
 <!--#INCLUDE FILE="const.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : default.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 初期画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2009/02/12 Ver 001 版数を001とする  by Suzuki
+'*  ファイル名  : default.asp
+'*  機能概要    : 初期画面を表示
+'*  備考        :
+'*  更新履歴    : 2009/02/12 Ver 001 版数を001とする  by Suzuki
+'*              : Rev 21.10.21 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 %>
 
 <html>
-<!-- Revision 9.2.12 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

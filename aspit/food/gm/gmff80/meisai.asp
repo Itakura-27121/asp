@@ -1,11 +1,11 @@
 <%@ Language=VBScript %><% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 1.0.0
-'*  機能概要　　　: 登録画面を表示
-'*  備考　　　　　:
-'*  更新履歴　    : 2009/02/12 Ver 001 版数を001とする  by Suzuki
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 登録画面を表示
+'*  備考        :
+'*  更新履歴    : 2009/02/12 Ver 001 版数を001とする  by Suzuki
+'*              : Rev 21.10.21 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 %>
 <%
@@ -364,6 +364,7 @@ Sub asMeisaiHTML()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2009/02/12 Ver 001 版数を001とする  by Suzuki
+'*            : Rev 21.10.21 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 	Dim i
 	Dim selected		'フォーム設定値
@@ -381,18 +382,18 @@ Sub asMeisaiHTML()
 	<BODY onload="csChgSecondListValue(frmStoreSearchParam.selGyoutaiList, frmStoreSearchParam.selKigyoList.selectedIndex, <%=agstrSrcGyoutaiCdSel%>, false, false, agValGyoutai, agTxtGyoutai, agCntGyoutai, '');
 				  csChgSecondListValue(frmStoreSearchParam.selAreaList, frmStoreSearchParam.selKigyoList.selectedIndex, <%=agstrSrcAreaCdSel%>, false, false, agValArea, agTxtArea, agCntArea, '');
 		<% = xOnloadHtml%><% = xOnloadHtml2%>">
-		<TABLE border="0" cellspacing="0" cellpadding="0" align="center" height="100%" width="100%">
+		<TABLE border="0" cellspacing="0" cellpadding="0" align="center" height="100%" style="WIDTH:100%"><%'【外枠のテーブル】開始%>
 		<TR><TD nowrap width="50%" valign="top">
 			<% '*******店舗検索条件入力部******* %>
-			<TABLE border="0" cellspacing="0" cellpadding="0" align="center" width="100%">
+			<TABLE border="0" cellspacing="0" cellpadding="0" align="center" style="WIDTH:100%;"><%'［左側領域のテーブル］開始%>
 			<TR><TD align="left" valign="bottom" height="30px">
 				<FONT color="brown"><STRONG style="font-size:170%">||　店舗選択</STRONG></FONT>
 			</TD></TR>
 			<TR><TD align="left">
 				<FORM name="frmStoreSearchParam">
-				<TABLE border="1" cellspacing="1" cellpadding="2" align="left" width="320px">
+				<TABLE border="1" cellspacing="1" cellpadding="2" align="left" style="width: 320px;"><%'{店舗検索条件のテーブル}開始%>
 					<TR>
-						<TD nowrap width="100px" bgcolor="<% = MASTER_TABLE_TITLE %>" >
+						<TD nowrap bgcolor="<% = MASTER_TABLE_TITLE %>" style="width:100px">
 							<FONT color="white">企業名</FONT>
 						</TD>
 						<TD nowrap width="*" bgcolor="<% = MASTER_TABLE_FIELD %>" >
@@ -454,11 +455,13 @@ Sub asMeisaiHTML()
 					<TR>
 						<TD nowrap bgcolor="<% = MASTER_TABLE_FIELD %>" >※未設定の店舗を検索</TD>
 					</TR>
-				</TABLE>
+				</TABLE><%'{店舗検索条件のテーブル}終了%>
 				</FORM>
 			</TD></TR>
-			<TR><TD align="right" valign="center" height="40px" width="320px">
-				<INPUT type="button" value="検索" style="HEIGHT: 25px; WIDTH: 120px" onclick="afClickStoreSearch();">
+			<TR><TD style="height: 40px;">
+			    <div style="width: 320px;" align="right">
+				    <INPUT type="button" value="検索" style="HEIGHT: 25px; WIDTH: 120px; display:block; margin-left: auto;" onclick="afClickStoreSearch();">
+				</div>
 			</TD></TR>
 			<TR><TD align="left">
 				<% '*******店舗一覧表示部(ヘッダ)******* %>
@@ -466,17 +469,17 @@ Sub asMeisaiHTML()
 				If (Request("hidSearchFlg") = "true") Or ((Request("hidSearchFlg") = "True")) Then
 					'検索フラグが立っている場合のみ店舗一覧を表示
 				%>
-				<TABLE border="1" cellspacing="1" cellpadding="2" align="left" width="320px">
+				<TABLE border="1" cellspacing="1" cellpadding="2" align="left" style="width: 320px;"><%'{店舗一覧表示(ヘッダ)のテーブル}開始%>
 					<TR>
 						<TD width="70px" height=15px align=center bgcolor=<% = MASTER_TABLE_TITLE %>><FONT color=white>企業名</FONT></TD>
 						<TD width="*"   height=15px align=center bgcolor=<% = MASTER_TABLE_TITLE %>><FONT color=white>店舗名称</FONT></TD>
 					</TR>
-				</TABLE>
+				</TABLE><%'{店舗一覧表示(ヘッダ)のテーブル}終了%>
 			</TD></TR>
-			<TR><TD height="300px" align="left">
+			<TR><TD align="left">
 				<% '*******店舗一覧表示部(データ)******* %>
-				<DIV style="overflow:auto; height=100%; width=100%">
-				<TABLE border="1" cellspacing="1" cellpadding="2" align="left" width="320px">
+				<DIV style="width: 338px; height: 300px; overflow-x:hidden; overflow-y:auto;"><%'※テーブルが幅320px、コンテナ領域が幅338px%>
+				<TABLE border="1" cellspacing="1" cellpadding="2" align="left" style="width: 320px;"><%'{店舗一覧表示(データ)のテーブル}開始%>
 				<%
 					apintTempKey =99999
 					For aglngCnt = 0 To (apintStoreCnt - 1)
@@ -499,12 +502,12 @@ Sub asMeisaiHTML()
 					<TR bgcolor=<% = MASTER_TABLE_FIELD %> height="28px">
 						<TD width="70px" align=right><% = apstrStoreTbl(2,aglngCnt) %></TD>
 						<TD width="*">
-							<TABLE border="0" cellspacing="0" cellpadding="0" align="center" height="100%" width="100%">
+							<TABLE border="0" cellspacing="0" cellpadding="0" align="center" height="100%" style="WIDTH:100%">
 								<TR>
 <% if cint(agintSelIdx)-1=cint(aglngCnt) then %>
-									<TD width="70%" align=left><a name="start_position"><% = apstrStoreTbl(3,aglngCnt) %></a></TD>
+									<TD width="70%" align=left style="word-break: break-all;"><a name="start_position"><% = apstrStoreTbl(3,aglngCnt) %></a></TD>
 <% else %>
-									<TD width="70%" align=left><% = apstrStoreTbl(3,aglngCnt) %></TD>
+									<TD width="70%" align=left style="word-break: break-all;"><% = apstrStoreTbl(3,aglngCnt) %></TD>
 <% end if %>
 									<TD width="*" align=right><INPUT type="button" value="選択" align=right style="HEIGHT: 20px; WIDTH: 40px"
 									               onclick="afClickStoreSelect(0, <% = apstrStoreTbl(0, aglngCnt) %>, <% = apstrStoreTbl(2, aglngCnt) %>, <% = aglngCnt %>,frmSelect.hidSelectIdx2.value);"></TD>
@@ -514,23 +517,23 @@ Sub asMeisaiHTML()
 					</TR><%
 					Next
 				%>
-		</TABLE>
+				</TABLE><%'{店舗一覧表示(データ)のテーブル}終了%>
 				</DIV>
 				<%
 				End If
 				%>
 			</TD></TR>
-			</TABLE>
+			</TABLE><%'［左側領域のテーブル］終了%>
 		</TD>
 		<TD nowrap width="50%" valign="top">
-			<TABLE border="0" cellspacing="0" cellpadding="0" align="center" width="92%">
+			<TABLE border="0" cellspacing="0" cellpadding="0" align="center" width="92%"><%'［右側領域のテーブル］開始%>
 			<TR><TD align="left" valign="bottom" height="30px">
 				<FONT color="brown"><STRONG style="font-size:170%">||　配送ルート設定</STRONG></FONT>
 			</TD></TR>
 			<TR><TD align="left" valign="top">
 				<% '*******配送ルート設定******* %>
 				<FORM name="frmRouteInfo">
-				<TABLE border="1" cellspacing="1" cellpadding="2" align="left" width="320px">
+				<TABLE border="1" cellspacing="1" cellpadding="2" align="left" style="width: 320px;"><%'{配送ルート設定のテーブル}開始%>
 					<TR>
 						<TD nowrap bgcolor="<% = MASTER_TABLE_TITLE %>"><FONT color="white">ｺｰﾄﾞ</FONT></TD>
 						<TD nowrap bgcolor="<% = MASTER_TABLE_FIELD %>">
@@ -547,26 +550,26 @@ Sub asMeisaiHTML()
 							<INPUT name="hidRouteNm" value="<% = agstrRouteNm %>" style="HEIGHT:22px; WIDTH:100%" maxlength="20">
 						</TD>
 					</TR>
-				</TABLE>
+				</TABLE><%'{配送ルート設定のテーブル}終了%>
 				</FORM>
 			</TD></TR>
 			<TR><TD align="left" valign="bottom" height="30px">
 				<% '*******配送ルートパターン設定(ヘッダ)******* %>
-				<TABLE border="1" cellspacing="1" cellpadding="2" align="left" width="320px">
+				<TABLE border="1" cellspacing="1" cellpadding="2" align="left" style="width: 320px;"><%'{配送ルートパターン設定(ヘッダ)のテーブル}開始%>
 					<TR>
 						<TD width="15%" height=15px align=center bgcolor=<% = MASTER_TABLE_TITLE %>><FONT color=white>No</FONT></TD>
 						<TD width="45%" height=15px align=center bgcolor=<% = MASTER_TABLE_TITLE %>><FONT color=white>店舗名称</FONT></TD>
 						<TD width="15%" height=15px align=center bgcolor=<% = MASTER_TABLE_TITLE %>><FONT color=white>時間</FONT></TD>
 						<TD width="*"   height=15px align=center bgcolor=<% = MASTER_TABLE_TITLE %>><FONT color=white>&nbsp;</FONT></TD>
 					</TR>
-				</TABLE>
+				</TABLE><%'{配送ルートパターン設定(ヘッダ)のテーブル}終了%>
 			</TD></TR>
-			<TR><TD align="left" height="148px">
+			<TR><TD align="left">
 				<% '*******配送ルートパターン設定(データ)******* %>
-				<DIV style="overflow:auto; height=100%; width=100%">
+				<DIV style="width: 338px; height: 148px; overflow-x:hidden; overflow-y:auto;"><%'※テーブルが幅320px、コンテナ領域が幅338px%>
 				<FORM name="frmStoreInfo">
 				<INPUT type="hidden" name="hidRouteWKCnt" value="<% = apintRouteWKCnt %>">
-				<TABLE border="1" cellspacing="1" cellpadding="2" align="left" width="320px">
+				<TABLE border="1" cellspacing="1" cellpadding="2" align="left" style="width: 320px;"><%'{配送ルートパターン設定(データ)のテーブル}開始%>
 					<%
 				apintTempKey =99999
 				For aglngCnt = 0 To (apintRouteWKCnt - 1)
@@ -589,14 +592,14 @@ Sub asMeisaiHTML()
 					<TR bgcolor=<% = MASTER_TABLE_FIELD %> height="28px">
 						<TD width="15%" align=right><% = (Cint(apstrRouteWKTbl(5, aglngCnt)) + 1) %></TD>
 <% if cint(agintSelIdx2)-1=cint(aglngCnt) then %>
-									<TD width="45%" align=left><a name="start_position2"><% = apstrRouteWKTbl(3, aglngCnt) %></a></TD>
+						<TD width="45%" align=left style="word-break: break-all;"><a name="start_position2"><% = apstrRouteWKTbl(3, aglngCnt) %></a></TD>
 <% else %>
-									<TD width="45%" align=left><% = apstrRouteWKTbl(3, aglngCnt) %></TD>
+						<TD width="45%" align=left style="word-break: break-all;"><% = apstrRouteWKTbl(3, aglngCnt) %></TD>
 <% end if %>
 						
 						<TD width="15%" ><INPUT type="text" name="StoreTime_<% = aglngCnt %>" maxlength="5" style="width:100%" value="<% = apstrRouteWKTbl(4, aglngCnt) %>"></TD>
 						<TD width="*" align=left>
-							<TABLE border="0" cellspacing="0" cellpadding="0" align="center" height="100%" width="100%">
+							<TABLE border="0" cellspacing="0" cellpadding="0" align="center" height="100%" style="WIDTH:100%"><%'(ボタンを３個並べたテーブル)%>
 							<TR>
 						<%If aglngCnt = 0 Then
 								selected = "disabled"
@@ -612,11 +615,12 @@ Sub asMeisaiHTML()
 								<TD><INPUT type="button" value="↓" <% = selected %> onclick="afClickStoreSelect(2, <% = apstrRouteWKTbl(0, aglngCnt) %>, <% = apstrRouteWKTbl(2, aglngCnt) %>, frmSelect.hidSelectIdx.value, <% = aglngCnt %>);"></TD>
 								<TD><INPUT type="button" value="削" onclick="afClickStoreSelect(3, <% = apstrRouteWKTbl(0, aglngCnt) %>, <% = apstrRouteWKTbl(2, aglngCnt) %>,frmSelect.hidSelectIdx.value, <% = aglngCnt %>);"></TD>
 							</TR>
-							</TABLE></TD>
+							</TABLE>
+						</TD>
 					</TR><%
 				Next
 				%>
-				</TABLE>
+				</TABLE><%'{配送ルートパターン設定(データ)のテーブル}終了%>
 				</FORM>
 				</DIV>
 			</TD></TR>
@@ -628,20 +632,20 @@ Sub asMeisaiHTML()
 			</TD></TR>
 			<TR><TD align="left">
 				<% '*******配送ルートグループ設定(ヘッダ)******* %>
-				<TABLE border="1" cellspacing="1" cellpadding="2" align="left" width="320px">
+				<TABLE border="1" cellspacing="1" cellpadding="2" align="left" style="width: 320px;"><%'{配送ルートグループ設定(ヘッダ)のテーブル}開始%>
 					<TR>
 						<TD width="55%" height=15px align=center bgcolor=<% = MASTER_TABLE_TITLE %>><FONT color=white>配送ﾙｰﾄｸﾞﾙｰﾌﾟ名</FONT></TD>
 						<TD width="30%" height=15px align=center bgcolor=<% = MASTER_TABLE_TITLE %>><FONT color=white>設定店舗数</FONT></TD>
 						<TD width="*"   height=15px align=center bgcolor=<% = MASTER_TABLE_TITLE %>><FONT color=white>設定</FONT></TD>
 					</TR>
-				</TABLE>
+				</TABLE><%'{配送ルートグループ設定(ヘッダ)のテーブル}終了%>
 			</TD></TR>
-			<TR><TD align="left" height="137px">
+			<TR><TD align="left">
 				<% '*******配送ルートグループ設定(データ)******* %>
-				<DIV style="overflow:auto; height=100%; width=100%">
+				<DIV style="width: 338px; height: 137px; overflow-x:hidden; overflow-y:auto;"><%'※テーブルが幅320px、コンテナ領域が幅338px%>
 				<FORM name="frmRouteGpInfo">
 				<INPUT type="hidden" name="hidRouteGpCnt" value="<% = apintRouteGpCnt %>">
-				<TABLE border="1" cellspacing="1" cellpadding="2" align="left" width="320px">
+				<TABLE border="1" cellspacing="1" cellpadding="2" align="left" style="width: 320px;"><%'{配送ルートグループ設定(データ)のテーブル}開始%>
 				<%
 				For aglngCnt = 0 To (apintRouteGpCnt - 1) %>
 					<TR bgcolor=<% = MASTER_TABLE_FIELD %>>
@@ -656,13 +660,13 @@ Sub asMeisaiHTML()
 					</TR><%
 				Next
 				%>
-				</TABLE>
+				</TABLE><%'{配送ルートグループ設定(データ)のテーブル}終了%>
 				</FORM>
 				</DIV>
 			</TD></TR>
 			<TR><TD>
 				<% '*******コマンドボタン******* %>
-				<TABLE border="0" cellspacing="0" cellpadding="0" align="center" height="100%" width="100%">
+				<TABLE border="0" cellspacing="0" cellpadding="0" align="center" height="100%" style="WIDTH:100%"><%'{ボタン配置用のテーブル}開始%>
 					<TR  valign="bottom" height="40px">
 					<%If blnEditaleRouteCd Then %>
 						<TD width="50%" align="center"><INPUT type=button style="HEIGHT: 25px; WIDTH: 90px" value="登録"     onclick="if (afChkData(0)) { afClickRegistBtn(); }"></TD>
@@ -674,11 +678,11 @@ Sub asMeisaiHTML()
 					<%End If %>
 						
 					</TR>
-				</TABLE>
+				</TABLE><%'{ボタン配置用のテーブル}終了%>
 			</TD></TR>
-			</TABLE>
+			</TABLE><%'［右側領域のテーブル］終了%>
 		</TD></TR>
-		</TABLE>
+		</TABLE><%'【外枠のテーブル】終了%>
 		<% '=============店舗検索用フォーム============== %>
 		<FORM name="frmSearch" action="meisai.asp" target="_self" method="post">
 			<INPUT type="hidden" name="hidPhase" value="2">
