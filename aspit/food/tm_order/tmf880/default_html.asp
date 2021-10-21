@@ -11,6 +11,7 @@ Sub asCreateHtml_Default()
 '*  備考        : 
 '*  更新履歴    : Rev 13.12.18 新規作成 by minenaga
 '*              : Rev 20.10.29 No.134 配送確認カレンダー画面のタブレット対応（s-1057） by 鈴木
+'*              : Rev 21.10.21 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 Dim xDivHeaderWidth
 Dim xDivCommandClass
@@ -38,7 +39,7 @@ Dim xDivCommandClass
 Call csIncludeCommonCssHtmlHeader()
 %>
 <link rel="StyleSheet" type="text/css" href="<%= TM_CSS %>">
-<link rel="StyleSheet" type="text/css" href="../tmf880/program.css?20141225a">
+<link rel="StyleSheet" type="text/css" href="../tmf880/program.css?20211021a">
 
 <title><%= P_CON_TITLE_BROWSER%></title>
 </head>
