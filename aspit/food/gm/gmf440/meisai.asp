@@ -120,35 +120,35 @@ function afChkMaisai()
 		apintIdx = 0;
 		while (apintIdx < document.frmMeisai.hidDispCnt.value )
 		{
-			if (((parent.fraMeisai.document.frmMeisai.txtHonbuTanKa(apintIdx).value!="") && (parent.fraMeisai.document.frmMeisai.txtTenpoTanKa(apintIdx).value==""))
-				|| ((parent.fraMeisai.document.frmMeisai.txtTenpoTanKa(apintIdx).value!="") && (parent.fraMeisai.document.frmMeisai.txtHonbuTanKa(apintIdx).value=="")))
+			if (((parent.fraMeisai.document.frmMeisai.txtHonbuTanKa[apintIdx].value!="") && (parent.fraMeisai.document.frmMeisai.txtTenpoTanKa[apintIdx].value==""))
+				|| ((parent.fraMeisai.document.frmMeisai.txtTenpoTanKa[apintIdx].value!="") && (parent.fraMeisai.document.frmMeisai.txtHonbuTanKa[apintIdx].value=="")))
 					{apFlg=1;}
 			//–{•””„‰¿
-			if ((document.frmMeisai.txtHonbuTanKa(apintIdx).value != "") && (document.frmMeisai.txtHonbuTanKa(apintIdx).value != null))
+			if ((document.frmMeisai.txtHonbuTanKa[apintIdx].value != "") && (document.frmMeisai.txtHonbuTanKa[apintIdx].value != null))
 			{
-				if (afChkNumber(frmMeisai.txtHonbuTanKa(apintIdx),'–{•””„‰¿',7,2,10,false,frmMeisai.hidSoubaKbn(apintIdx),1)==false)
+				if (afChkNumber(frmMeisai.txtHonbuTanKa[apintIdx],'–{•””„‰¿',7,2,10,false,frmMeisai.hidSoubaKbn[apintIdx],1)==false)
 				{	
 					return false;
 				}
-				if (parseFloat(document.frmMeisai.txtHonbuTanKa(apintIdx).value) != parseFloat(document.frmMeisai.hidHonbuTanKa(apintIdx).value))
+				if (parseFloat(document.frmMeisai.txtHonbuTanKa[apintIdx].value) != parseFloat(document.frmMeisai.hidHonbuTanKa[apintIdx].value))
 				{
 					apintKousin = 1;
-					document.frmMeisai.hidUpData1(apintIdx).value = 1;
-					document.frmMeisai.hidUpData2(apintIdx).value = 1;
+					document.frmMeisai.hidUpData1[apintIdx].value = 1;
+					document.frmMeisai.hidUpData2[apintIdx].value = 1;
 				}
 			}
 			//“X•Ü’P‰¿
-			if ((document.frmMeisai.txtTenpoTanKa(apintIdx).value != "") && (document.frmMeisai.txtTenpoTanKa(apintIdx).value != null))
+			if ((document.frmMeisai.txtTenpoTanKa[apintIdx].value != "") && (document.frmMeisai.txtTenpoTanKa[apintIdx].value != null))
 			{
-				if (afChkNumber(frmMeisai.txtTenpoTanKa(apintIdx),'“X•Ü’P‰¿',7,2,10,false,frmMeisai.hidSoubaKbn(apintIdx),0)==false)
+				if (afChkNumber(frmMeisai.txtTenpoTanKa[apintIdx],'“X•Ü’P‰¿',7,2,10,false,frmMeisai.hidSoubaKbn[apintIdx],0)==false)
 				{
 					return false;
 				}
-				if (parseFloat(document.frmMeisai.txtTenpoTanKa(apintIdx).value) != parseFloat(document.frmMeisai.hidTenpoTanKa(apintIdx).value))
+				if (parseFloat(document.frmMeisai.txtTenpoTanKa[apintIdx].value) != parseFloat(document.frmMeisai.hidTenpoTanKa[apintIdx].value))
 				{
 					apintKousin = 1;
-					document.frmMeisai.hidUpData1(apintIdx).value = 1;
-					document.frmMeisai.hidUpData2(apintIdx).value = 1;
+					document.frmMeisai.hidUpData1[apintIdx].value = 1;
+					document.frmMeisai.hidUpData2[apintIdx].value = 1;
 				}
 			}
 		
