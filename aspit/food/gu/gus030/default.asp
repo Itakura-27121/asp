@@ -1,5 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
+<!-- Revision 21.10.20 -->
 <%
 '************************************************************************
 ' Revision : 2.0.0 2001/09/14 by 山村　H,F追加 
@@ -13,6 +14,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/03/13 Ver 001 版数を001とする  by 白石
 '*  　　　　　　　: 2005/01/06 Rev 5.1.6 年月コンボの設定変更  by toho大森
+'*                : Rev 21.10.20 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No6 by 吉村
 '************************************************************************
 %>
 <%
@@ -23,7 +25,6 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 
 <html>
-<!-- Revision 5.1.6 2005/01/06 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

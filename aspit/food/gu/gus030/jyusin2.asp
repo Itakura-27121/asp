@@ -10,6 +10,7 @@ Option Explicit
 '*  機能概要　　　: 受信画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/03/13 Ver 001 版数を001とする  by 白石
+'*                : Rev 21.10.20 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No6 by 吉村
 '************************************************************************
 %>
 <%
@@ -133,11 +134,11 @@ Sub Main
 	call OutLog(UserId,SiireCD,nDate,agintRcdNum,0,wMes,03)
 	'ここよりダウンロード処理
 	'ダウンロードファイル名の設定 （現在は、jyutyu.datに固定）
-	DlFileNm = "filename=Nyukin.dat"
+	DlFileNm = "Nyukin.dat"
     Response.Expires = 0
     Response.Buffer = TRUE
     Response.Clear
-	Response.AddHeader "Content-Disposition",DlFileNm
+	Response.AddHeader "Content-disposition", "attachment; filename=""" & DlFileNm & """"
 	Response.AddHeader "Content-Type", "text/http; charset=iso-8859-1"
 	Response.ContentType = "application/x-download"
 	

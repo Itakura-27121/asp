@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 13.12.18 meisai_ajax_kensaku.asp -->
+<!-- meisai_ajax_kensaku.asp -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -26,6 +26,7 @@
 '*  備考        : 
 '*  更新履歴    : Rev 13.12.18 新規作成 by minenaga
 '*              : Rev 14.12.25 レイヤーの上部に更新ボタンを追加 by 森川
+'*              : Rev 21.10.21 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 	'■変数宣言
 	Dim xintList				'選択データの値（企業CD）
@@ -428,8 +429,8 @@ End If
                 <colgroup>
 	                <col width="80px" />
 	                <col width="250px" />
-	                <col width="80px" />
-	                <col width="250px" />
+	                <col width="100px" />
+	                <col width="*" />
 	            </colgroup>
 	            <tr height="17px">
 		            <td class="cell_header2 cell_left">営業所名</td>

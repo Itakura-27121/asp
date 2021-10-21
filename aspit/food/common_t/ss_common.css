@@ -262,6 +262,7 @@ div.divImageBox {
 	margin-right: 5px;
 	border-bottom-width: 3px;
 	border-bottom-style: solid;
+	background-color: white;
 }
 div.divTitle {
 	width: 100%;
@@ -536,6 +537,22 @@ img.img_hidden {
 input.txtAlphabet {
 	text-align: left;
 	ime-mode: disabled;
+}
+input.txtNum1,
+input.txtNum2,
+input.txtNum3,
+input.txtNum4,
+input.txtNum5,
+input.txtNum6,
+input.txtNum7,
+input.txtNum8,
+input.txtNum9,
+input.txtNum10,
+input.txtNum11,
+input.txtNum12,
+input.txtNum13 {
+	padding: 1px;
+	border-width: 1px;
 }
 input.txtNum1 {
 	text-align: right;

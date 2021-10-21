@@ -2,25 +2,25 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名	: list.asp
-'*  版数			: 001
-'*  機能概要		: 仕入先営業所設定マスタの検索画面を作成
-'*  備考			:
-'*  更新履歴		: 2001/04/25 Ver 001 版数を001とする  by 林田
+'*  ファイル名  : list.asp
+'*  機能概要    : 仕入先営業所設定マスタの検索画面を作成
+'*  備考        :
+'*  更新履歴    : 2001/04/25 Ver 001 版数を001とする  by 林田
+'*              : Rev 21.10.21 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 %>
-<html>
-<head>
-<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
-<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
-<link rel="StyleSheet" type="text/css" href="<% = MASTER_STYLESHEET %>">
-</head>
 <%
 '************************************************************************
 ' INCLUDE 
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
+<html>
+<head>
+<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
+<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
+<link rel="StyleSheet" type="text/css" href="<% = MASTER_STYLESHEET %>">
+</head>
 
 <%
 Dim agintKigyoCd		'企業コード
@@ -173,7 +173,7 @@ Dim apintIndx		'ｲﾝﾃﾞｯｸｽ
 		    <div id="divEigyoCd<% = apintIndx %>"><% = cfSetSpace(objRS("営業所CD")) %></div>
 		    <input type="hidden" name="hidEigyoCd<% = apintIndx %>" value="<% = objRS("営業所CD") %>"></td> -->
 		    <td noWrap width="360px" align="left" bgcolor="<% = MASTER_TABLE_FIELD %>">
-		    <div id="divEigyoNm<% = apintIndx %>">&nbsp;<%= cfSetSpace(objRS("営業所名称")) %></div>
+		    <div id="divEigyoNm<% = apintIndx %>" style="white-space: pre">&nbsp;<%= cfSetSpace(objRS("営業所名称")) %></div>
 		    <input type="hidden" name="hidEigyoNm<% = apintIndx %>" value="<% = objRS("営業所名称") %>">
 		    <input type="hidden" name="hidEigyoCd<% = apintIndx %>" value="<% = objRS("営業所CD") %>"></td> 
 		    </tr>  
@@ -251,7 +251,7 @@ Dim apintMax		'データ件数
 	else
 	'HTML作成
 		%>
-		<body onload="CommandRedrawOK();btnKakunin.focus();">
+		<body onload="CommandRedrawOK();frmSend.btnKakunin.focus();">
 		<table BORDER="0" CELLSPACING="0" CELLPADDING="0" height="100%" width="100%">
 		<tr align="center"><td NOWRAP align="center">
 		
@@ -297,9 +297,9 @@ Dim apintMax		'データ件数
 		  Loop 
 		  %>  
 		</table>
-		</form>
 			<input type="button" value="更新" style="HEIGHT: 25px; WIDTH: 110px" onclick="frmSend.hidPhase.value=3;frmSend.submit();CommandRedraw();" id="button1" name="btnKakunin">
 			<input type="submit" value="戻る" style="HEIGHT: 25px; WIDTH: 110px" id="button2" name="subReturn" onclick="frmSend.hidPhase.value=2;frmSend.submit();">
+		</form>
 
 		
 		</body>

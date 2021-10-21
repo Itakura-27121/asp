@@ -1,4 +1,4 @@
-<!-- Rev 21.7.14 vbs_const.asp -->
+<!-- Rev 21.10.20 vbs_const.asp -->
 <%
 '************************************************************************
 '*  ファイル名  : vbs_const.asp
@@ -26,12 +26,13 @@
 '*              : Rev 17.10.6  G_CON_MASTER_REFER_TYPE_KIGYO_SHIIRESAKI_TENPO_SHIIRE_SELECTION_SHIIRE_EIGYOSHOを追加 by 鈴木
 '*              : Rev 17.11.16 選択無し表示ラベルの区分追加(科目、配送パターン) by 吉村み
 '*              : Rev 18.4.17  選択無し表示ラベルの区分追加(発注分類) by 吉村
-'*        　　　: Rev 19.3.27  No.18_015 軽減税率対応(s-57) by 藤本
+'*              : Rev 19.3.27  No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 19.10.25 タブレットでの説明レイヤの赤枠がはみ出ていたレイアウトバグの修正 by 小川
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） ss_common_tablet.css更新対応  by 川村
 '*              : Rev 20.1.22  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） ss_common_smartphone.css更新対応  by 川村
 '*              : Rev 20.2.5   No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） ss_common_smartphone.css更新対応  by 川村
 '*              : Rev 21.7.14  【保守対応】2021年の特例措置祝日対応(help-6890) by tamura
+'*              : Rev 21.10.20 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-2,7 ss_common.css更新対応 by 吉村
 '************************************************************************
 
 'ポータルのシステムID
@@ -275,7 +276,7 @@ Dim TU_CSS				'売掛用
 Dim SF_CSS				'食の安心用
 Dim INPUT_NUMBER_CSS	'数値入力用
 
-	COMMON_CSS			= "../../../food/common_t/ss_common.css?Rev=17.8.22"			'共通用
+	COMMON_CSS			= "../../../food/common_t/ss_common.css?Rev=21.10.20"			'共通用
 	COMMON_LTE_IE9_CSS	= "../../../food/common_t/ss_common_lteIE9.css?Rev=15.3.16"		'IE9以下共通用
 	COMMON_SEARCH_CSS	= "../../../food/common_t/ss_common_search.css?Rev=14.3.20"		'共通検索画面用
 	TA_CSS				= "../../../food/common_t/ss_ta.css?Rev=14.4.14"				'売上管理機能用

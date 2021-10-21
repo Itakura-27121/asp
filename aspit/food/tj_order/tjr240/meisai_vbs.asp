@@ -1,5 +1,6 @@
 <!-- meisai_vbs.asp -->
 <!--#INCLUDE FILE="../../../food/common_t/maintenance_vbs.asp"-->
+<!--#INCLUDE FILE="../../common_t/vbs_sql_shokuzai.asp"-->
 <%
 Response.Charset = "Shift_JIS"
 	
@@ -397,13 +398,19 @@ Function afInsertWork_MeisaiSearch()
 '*              : Rev 17.12.11 【保守対応】検索実行時の内部エラー対応 by 末永
 '*              : Rev 18.8.29  【保守対応】数量表示不具合対応(help-2978 s-886) by tamura
 '*              : Rev 18.10.31 全営業所の受注予定照会DL機能(s-895) by 石川
-'*              : Rev 20.1.30 No.34 店舗価格、本部価格の表示の改修（s-1014） by 松尾
+'*              : Rev 20.1.30  No.34 店舗価格、本部価格の表示の改修（s-1014） by 松尾
+'*              : Rev 21.10.20 【保守対応】 No.296 受注予定照会で検索条件によって数量が異なる不具合(help-7137) by 松尾
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
 	Dim xRcdCount
 	Dim xArray
 	Dim xIdx
+    Dim xObjArgument
+
+    '店舗使用食材サブクエリ生成用
+    Set xObjArgument = New Argument_TenpoShiyoShokuzai
+    xObjArgument.Select_ShiiresakiItem = True
 	
 	afInsertWork_MeisaiSearch = False
 	Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch1")
@@ -636,10 +643,13 @@ Function afInsertWork_MeisaiSearch()
 	If apstrShiwakeGroupCd <> "0" Or apstrShokuzaiCodeFrom <> "" Or apstrShokuzaiCodeTo <> "" _
 	 Or apstrShokuzaiCode <> "" Or apstrShokuzaiName <> "" Then
 	    '--INNER JOIN(食材条件の絞込用)--
-	    xSql = xSql & " INNER JOIN [M_業者企業食材] WITH(NOLOCK)"
-	    xSql = xSql & " ON [M_業者企業食材].[企業CD] = [H_発注F].[企業CD]"
-	    xSql = xSql & " AND [M_業者企業食材].[業者CD] = [H_発注F].[仕入先CD]"
-	    xSql = xSql & " AND [M_業者企業食材].[企業食材CD] = [H_発注F].[企業食材CD]"
+	    xSql = xSql & " INNER JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS 店舗使用食材 "
+		xSql = xSql & " ON 店舗使用食材.[企業CD] = [H_発注F].[企業CD]"
+		xSql = xSql & " AND 店舗使用食材.[店舗CD] = [H_発注F].[店舗CD]"
+	    xSql = xSql & " AND 店舗使用食材.[仕入先CD] = [H_発注F].[仕入先CD]"
+	    xSql = xSql & " AND 店舗使用食材.[企業食材CD] = [H_発注F].[企業食材CD]"
+        xSql = xSql & " AND 店舗使用食材.開始日 <= [H_発注F].[納品日]"
+        xSql = xSql & " AND 店舗使用食材.終了日 >  [H_発注F].[納品日]"
 	    Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch10")
 	End If
 	
@@ -701,38 +711,38 @@ Function afInsertWork_MeisaiSearch()
 	    End If
 	    xSql = xSql & " AND [M_仕分ｸﾞﾙｰﾌﾟ設定].[仕分ｸﾞﾙｰﾌﾟCD] = ?"
 	    Call xParameterList.AddNumeric(cfTryCInt(Right(apstrShiwakeGroupCd,4), 0), 4, 0)		'仕分ｸﾞﾙｰﾌﾟCD, numeric(4, 0)
-	    xSql = xSql & " AND [M_仕分ｸﾞﾙｰﾌﾟ設定].[食材CD] = [M_業者企業食材].[業者食材CD]"
+	    xSql = xSql & " AND [M_仕分ｸﾞﾙｰﾌﾟ設定].[食材CD] = 店舗使用食材.[業者食材CD]"
 	    xSql = xSql & " )"
 	End If
 	
 	Select Case apintShokuzaiCodeMethod
 	Case G_CON_SHITEI_METHOD_VALUE
 		If apstrShokuzaiCodeFrom <> "" Then
-			xSql = xSql & " AND [M_業者企業食材].[業者食材CD] = ?"
+			xSql = xSql & " AND 店舗使用食材.[業者食材CD] = ?"
 			Call xParameterList.AddVarchar(apstrShokuzaiCodeFrom, 13)	'業者食材CD, Varchar(13)
 			Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch15")
 		End If
 	Case G_CON_SHITEI_METHOD_PREFIX_SEARCH
 		If apstrShokuzaiCodeFrom <> "" Then
-			xSql = xSql & " AND [M_業者企業食材].[業者食材CD] LIKE ?"
+			xSql = xSql & " AND 店舗使用食材.[業者食材CD] LIKE ?"
 			Call xParameterList.AddVarchar(apstrShokuzaiCodeFrom & "%", 14)	'業者食材CD, Varchar(13)
 			Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch16")
 		End If
 	Case G_CON_SHITEI_METHOD_RANGE
 		If apstrShokuzaiCodeFrom <> "" Then
-			xSql = xSql & " AND [M_業者企業食材].[業者食材CD] >= ?"
+			xSql = xSql & " AND 店舗使用食材.[業者食材CD] >= ?"
 			Call xParameterList.AddVarchar(apstrShokuzaiCodeFrom, 13)	'業者食材CD, Varchar(13)
 			Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch17")
 		End If
 		If apstrShokuzaiCodeTo <> "" Then
-			xSql = xSql & " AND [M_業者企業食材].[業者食材CD] <= ?"
+			xSql = xSql & " AND 店舗使用食材.[業者食材CD] <= ?"
 			Call xParameterList.AddVarchar(apstrShokuzaiCodeTo, 13)		'業者食材CD, Varchar(13)
 			Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch18")
 		End If
 	Case G_CON_SHITEI_METHOD_MULTIPLE
 		If apstrShokuzaiCode <> "" Then
 			xArray = Split(apstrShokuzaiCode, vbLf)
-			xSql = xSql & " AND [M_業者企業食材].[業者食材CD] IN ("
+			xSql = xSql & " AND 店舗使用食材.[業者食材CD] IN ("
 			For xIdx = 0 To UBound(xArray)
 				If xIdx > 0 Then
 					xSql = xSql & ", ?"
@@ -746,7 +756,7 @@ Function afInsertWork_MeisaiSearch()
 		End If
 	End Select
 	If apstrShokuzaiName <> "" Then
-		xSql = xSql & " AND ([M_業者企業食材].[業者食材名称] LIKE ? OR [M_業者企業食材].[業者食材ｶﾅ名称] LIKE ?)"
+		xSql = xSql & " AND (店舗使用食材.[業者食材名称] LIKE ? OR 店舗使用食材.[業者食材ｶﾅ名称] LIKE ?)"
 		Call xParameterList.AddVarchar("%" & apstrShokuzaiName & "%", 52)	'業者食材名称, varchar(50)
 		Call xParameterList.AddVarchar("%" & apstrShokuzaiName & "%", 52)	'業者食材名称, varchar(50)
 		Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch20")
@@ -801,10 +811,13 @@ Function afInsertWork_MeisaiSearch()
 	If apstrShiwakeGroupCd <> "0" Or apstrShokuzaiCodeFrom <> "" Or apstrShokuzaiCodeTo <> "" _
 	 Or apstrShokuzaiCode <> "" Or apstrShokuzaiName <> "" Then
 	    '--INNER JOIN(食材条件の絞込用)--
-	    xSql = xSql & " INNER JOIN [M_業者企業食材] WITH(NOLOCK)"
-	    xSql = xSql & " ON [M_業者企業食材].[企業CD] = [H_発注予定F].[企業CD]"
-	    xSql = xSql & " AND [M_業者企業食材].[業者CD] = [H_発注予定F].[仕入先CD]"
-	    xSql = xSql & " AND [M_業者企業食材].[企業食材CD] = [H_発注予定F].[企業食材CD]"
+	    xSql = xSql & " INNER JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS 店舗使用食材 "
+		xSql = xSql & " ON 店舗使用食材.[企業CD] = [H_発注予定F].[企業CD]"
+		xSql = xSql & " AND 店舗使用食材.[店舗CD] = [H_発注予定F].[店舗CD]"
+	    xSql = xSql & " AND 店舗使用食材.[仕入先CD] = [H_発注予定F].[仕入先CD]"
+	    xSql = xSql & " AND 店舗使用食材.[企業食材CD] = [H_発注予定F].[企業食材CD]"
+        xSql = xSql & " AND 店舗使用食材.開始日 <= [H_発注予定F].[納品日]"
+        xSql = xSql & " AND 店舗使用食材.終了日 >  [H_発注予定F].[納品日]"
 	    Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch21")
 	End If
 	
@@ -866,33 +879,33 @@ Function afInsertWork_MeisaiSearch()
 	    End If
 	    xSql = xSql & " AND [M_仕分ｸﾞﾙｰﾌﾟ設定].[仕分ｸﾞﾙｰﾌﾟCD] = ?"
 	    Call xParameterList.AddNumeric(cfTryCInt(Right(apstrShiwakeGroupCd,4), 0), 4, 0)		'仕分ｸﾞﾙｰﾌﾟCD, numeric(4, 0)
-	    xSql = xSql & " AND [M_仕分ｸﾞﾙｰﾌﾟ設定].[食材CD] = [M_業者企業食材].[業者食材CD]"
+	    xSql = xSql & " AND [M_仕分ｸﾞﾙｰﾌﾟ設定].[食材CD] = 店舗使用食材.[業者食材CD]"
 	    xSql = xSql & " )"
 	End If
 	
 	Select Case apintShokuzaiCodeMethod
 	Case G_CON_SHITEI_METHOD_VALUE
 		If apstrShokuzaiCodeFrom <> "" Then
-			xSql = xSql & " AND [M_業者企業食材].[業者食材CD] = ?"
+			xSql = xSql & " AND 店舗使用食材.[業者食材CD] = ?"
 			Call xParameterList.AddVarchar(apstrShokuzaiCodeFrom, 13)	'業者食材CD, Varchar(13)
 			Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch26")
 		End If
 		Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch27")
 	Case G_CON_SHITEI_METHOD_PREFIX_SEARCH
 		If apstrShokuzaiCodeFrom <> "" Then
-			xSql = xSql & " AND [M_業者企業食材].[業者食材CD] LIKE ?"
+			xSql = xSql & " AND 店舗使用食材.[業者食材CD] LIKE ?"
 			Call xParameterList.AddVarchar(apstrShokuzaiCodeFrom & "%", 14)	'業者食材CD, Varchar(13)
 			Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch28")
 		End If
 		Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch29")
 	Case G_CON_SHITEI_METHOD_RANGE
 		If apstrShokuzaiCodeFrom <> "" Then
-			xSql = xSql & " AND [M_業者企業食材].[業者食材CD] >= ?"
+			xSql = xSql & " AND 店舗使用食材.[業者食材CD] >= ?"
 			Call xParameterList.AddVarchar(apstrShokuzaiCodeFrom, 13)	'業者食材CD, Varchar(13)
 			Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch30")
 		End If
 		If apstrShokuzaiCodeTo <> "" Then
-			xSql = xSql & " AND [M_業者企業食材].[業者食材CD] <= ?"
+			xSql = xSql & " AND 店舗使用食材.[業者食材CD] <= ?"
 			Call xParameterList.AddVarchar(apstrShokuzaiCodeTo, 13)		'業者食材CD, Varchar(13)
 			Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch31")
 		End If
@@ -900,7 +913,7 @@ Function afInsertWork_MeisaiSearch()
 	Case G_CON_SHITEI_METHOD_MULTIPLE
 		If apstrShokuzaiCode <> "" Then
 			xArray = Split(apstrShokuzaiCode, vbLf)
-			xSql = xSql & " AND [M_業者企業食材].[業者食材CD] IN ("
+			xSql = xSql & " AND 店舗使用食材.[業者食材CD] IN ("
 			For xIdx = 0 To UBound(xArray)
 				If xIdx > 0 Then
 					xSql = xSql & ", ?"
@@ -915,7 +928,7 @@ Function afInsertWork_MeisaiSearch()
 		Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch34")
 	End Select
 	If apstrShokuzaiName <> "" Then
-		xSql = xSql & " AND ([M_業者企業食材].[業者食材名称] LIKE ? OR [M_業者企業食材].[業者食材ｶﾅ名称] LIKE ?)"
+		xSql = xSql & " AND (店舗使用食材.[業者食材名称] LIKE ? OR 店舗使用食材.[業者食材ｶﾅ名称] LIKE ?)"
 		Call xParameterList.AddVarchar("%" & apstrShokuzaiName & "%", 52)	'業者食材名称, varchar(50)
 		Call xParameterList.AddVarchar("%" & apstrShokuzaiName & "%", 52)	'業者食材名称, varchar(50)
 		Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch35")
@@ -979,13 +992,13 @@ Function afInsertWork_MeisaiSearch()
 	        xSql = xSql & " AND [S_入出荷予定伝票ｻﾌﾞMF].[行番号] = [S_入出荷予定伝票MF].[行番号]"
         End If
 	    
-	    If apstrShiwakeGroupCd <> "0" Or apstrShokuzaiCodeFrom <> "" Or apstrShokuzaiCodeTo <> "" _
-	     Or apstrShokuzaiCode <> "" Or apstrShokuzaiName <> "" Then
+	    If apstrShokuzaiName <> "" Then
 	        '--INNER JOIN(食材条件の絞込用)--
 	        xSql = xSql & " INNER JOIN [M_業者企業食材] WITH(NOLOCK)"
 	        xSql = xSql & " ON [M_業者企業食材].[企業CD] = [S_入出荷予定伝票HF].[企業CD]"
 	        xSql = xSql & " AND [M_業者企業食材].[業者CD] = [S_入出荷予定伝票HF].[仕入先CD]"
 	        xSql = xSql & " AND [M_業者企業食材].[企業食材CD] = [S_入出荷予定伝票MF].[企業食材CD]"
+	        xSql = xSql & " AND [M_業者企業食材].[業者食材CD] = [S_入出荷予定伝票MF].[業者食材CD]"
 	        Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch36")
 	    End If
     	
@@ -1046,33 +1059,33 @@ Function afInsertWork_MeisaiSearch()
 	        End If
 	        xSql = xSql & " AND [M_仕分ｸﾞﾙｰﾌﾟ設定].[仕分ｸﾞﾙｰﾌﾟCD] = ?"
 	        Call xParameterList.AddNumeric(cfTryCInt(Right(apstrShiwakeGroupCd,4), 0), 4, 0)		'仕分ｸﾞﾙｰﾌﾟCD, numeric(4, 0)
-	        xSql = xSql & " AND [M_仕分ｸﾞﾙｰﾌﾟ設定].[食材CD] = [M_業者企業食材].[業者食材CD]"
+	        xSql = xSql & " AND [M_仕分ｸﾞﾙｰﾌﾟ設定].[食材CD] = [S_入出荷予定伝票MF].[業者食材CD]"
 	        xSql = xSql & " )"
 	    End If
     	
 	    Select Case apintShokuzaiCodeMethod
 	    Case G_CON_SHITEI_METHOD_VALUE
 		    If apstrShokuzaiCodeFrom <> "" Then
-			    xSql = xSql & " AND [M_業者企業食材].[業者食材CD] = ?"
+			    xSql = xSql & " AND [S_入出荷予定伝票MF].[業者食材CD] = ?"
 			    Call xParameterList.AddVarchar(apstrShokuzaiCodeFrom, 13)	'業者食材CD, Varchar(13)
 			    Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch41")
 		    End If
 		    Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch42")
 	    Case G_CON_SHITEI_METHOD_PREFIX_SEARCH
 		    If apstrShokuzaiCodeFrom <> "" Then
-			    xSql = xSql & " AND [M_業者企業食材].[業者食材CD] LIKE ?"
+			    xSql = xSql & " AND [S_入出荷予定伝票MF].[業者食材CD] LIKE ?"
 			    Call xParameterList.AddVarchar(apstrShokuzaiCodeFrom & "%", 14)	'業者食材CD, Varchar(13)
 			    Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch43")
 		    End If
 		    Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch44")
 	    Case G_CON_SHITEI_METHOD_RANGE
 		    If apstrShokuzaiCodeFrom <> "" Then
-			    xSql = xSql & " AND [M_業者企業食材].[業者食材CD] >= ?"
+			    xSql = xSql & " AND [S_入出荷予定伝票MF].[業者食材CD] >= ?"
 			    Call xParameterList.AddVarchar(apstrShokuzaiCodeFrom, 13)	'業者食材CD, Varchar(13)
 			    Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch45")
 		    End If
 		    If apstrShokuzaiCodeTo <> "" Then
-			    xSql = xSql & " AND [M_業者企業食材].[業者食材CD] <= ?"
+			    xSql = xSql & " AND [S_入出荷予定伝票MF].[業者食材CD] <= ?"
 			    Call xParameterList.AddVarchar(apstrShokuzaiCodeTo, 13)		'業者食材CD, Varchar(13)
 			    Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch46")
 		    End If
@@ -1080,7 +1093,7 @@ Function afInsertWork_MeisaiSearch()
 	    Case G_CON_SHITEI_METHOD_MULTIPLE
 		    If apstrShokuzaiCode <> "" Then
 			    xArray = Split(apstrShokuzaiCode, vbLf)
-			    xSql = xSql & " AND [M_業者企業食材].[業者食材CD] IN ("
+			    xSql = xSql & " AND [S_入出荷予定伝票MF].[業者食材CD] IN ("
 			    For xIdx = 0 To UBound(xArray)
 				    If xIdx > 0 Then
 					    xSql = xSql & ", ?"

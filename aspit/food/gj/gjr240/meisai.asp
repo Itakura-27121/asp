@@ -9,6 +9,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: 2009/06/12 Rev 9.6.12 版数を001とする          by 北原
 '*				  : 2010/06/07 Rev 10.6.7 検索条件の追加による修正 by 西野
+'*                : Rev 21.10.20 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 %>
 <%
@@ -609,6 +610,7 @@ Sub asJavascript()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2009/06/12 Rev 9.6.12 版数を001とする by 北原
+'*            : Rev 21.10.20 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 %>
 
@@ -656,8 +658,8 @@ function Sentakukaisyo()
 	}else{
 	//表示件数が複数件のとき
 		for (i=0; i<<%=ubound(agstrTblData,2)+1%>;i++){
-			if (document.frmMeisai.elements["chkSelect"](i).disabled==false){
-				document.frmMeisai.elements["chkSelect"](i).checked = false;
+			if (document.frmMeisai.elements["chkSelect"][i].disabled==false){
+				document.frmMeisai.elements["chkSelect"][i].checked = false;
 			}
 		}
 	}
@@ -668,7 +670,7 @@ function Sentakukaisyo()
 	}else{
 	//全件数が複数件のとき
 		for (i=0; i<<%=clng(aglngTotalData)%>;i++){
-			parent.fraKensakuJouken.document.frmKensakujyoken.hidChkFlg(i).value=0;
+			parent.fraKensakuJouken.document.frmKensakujyoken.hidChkFlg[i].value=0;
 		}
 	}
 }
@@ -684,8 +686,8 @@ function Sentaku()
 	}else{
 	//表示件数が複数件のとき
 		for (i=0; i<<%=ubound(agstrTblData,2)+1%>;i++){
-			if (document.frmMeisai.elements["chkSelect"](i).disabled==false){
-				document.frmMeisai.elements["chkSelect"](i).checked = true;
+			if (document.frmMeisai.elements["chkSelect"][i].disabled==false){
+				document.frmMeisai.elements["chkSelect"][i].checked = true;
 			}
 		}
 	}
@@ -696,7 +698,7 @@ function Sentaku()
 	}else{
 	//全件数が複数件のとき
 		for (i=0; i<<%=clng(aglngTotalData)%>;i++){
-			parent.fraKensakuJouken.document.frmKensakujyoken.hidChkFlg(i).value=1;
+			parent.fraKensakuJouken.document.frmKensakujyoken.hidChkFlg[i].value=1;
 		}
 	}
 
@@ -745,8 +747,8 @@ function fncSetChk()
 	//表示件数が1件全件数が複数件のとき
 	if (<%=ubound(agstrTblData,2)+1%>==1 && <%=aglngTotalData%>!=1){
 		for (i=0;i<<%=aglngTotalData%>;i++){
-			if (document.frmMeisai.elements["chkSelect"].value == parent.fraKensakuJouken.document.frmKensakujyoken.hidCd(i).value){
-				if (parent.fraKensakuJouken.document.frmKensakujyoken.hidChkFlg(i).value==1 && document.frmMeisai.elements["chkSelect"].disabled==false){
+			if (document.frmMeisai.elements["chkSelect"].value == parent.fraKensakuJouken.document.frmKensakujyoken.hidCd[i].value){
+				if (parent.fraKensakuJouken.document.frmKensakujyoken.hidChkFlg[i].value==1 && document.frmMeisai.elements["chkSelect"].disabled==false){
 					document.frmMeisai.elements["chkSelect"].checked = true;
 				}else{
 					document.frmMeisai.elements["chkSelect"].checked = false;
@@ -760,11 +762,11 @@ function fncSetChk()
 	if (<%=ubound(agstrTblData,2)+1%>!=1 && <%=aglngTotalData%>!=1){
 		for (i=0; i<<%=ubound(agstrTblData,2)+1%>;i++){
 			for (i2=0;i2< <%=aglngTotalData%>;i2++){
-				if (document.frmMeisai.elements["chkSelect"](i).value == parent.fraKensakuJouken.document.frmKensakujyoken.hidCd[i2].value){
-					if (parent.fraKensakuJouken.document.frmKensakujyoken.hidChkFlg[i2].value==1 && document.frmMeisai.elements["chkSelect"](i).disabled==false){
-						document.frmMeisai.elements["chkSelect"](i).checked = true;
+				if (document.frmMeisai.elements["chkSelect"][i].value == parent.fraKensakuJouken.document.frmKensakujyoken.hidCd[i2].value){
+					if (parent.fraKensakuJouken.document.frmKensakujyoken.hidChkFlg[i2].value==1 && document.frmMeisai.elements["chkSelect"][i].disabled==false){
+						document.frmMeisai.elements["chkSelect"][i].checked = true;
 					}else{
-						document.frmMeisai.elements["chkSelect"](i).checked = false;
+						document.frmMeisai.elements["chkSelect"][i].checked = false;
 					}
 					break
 				}

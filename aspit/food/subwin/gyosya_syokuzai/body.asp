@@ -1,4 +1,11 @@
 <%@ Language=VBScript %><% Option Explicit %>
+<%
+'************************************************************************
+'*  改修時の変更ファイル検出用
+'*
+'*  更新履歴    : Rev 21.10.20 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
+'************************************************************************
+%>
 <!--#INCLUDE FILE="../../common/include.asp"-->
 
 <html>
@@ -252,7 +259,7 @@ function fncSetValue(apstrSyoCd,apstrSyoNm){
 	parent.close();
 	<%=Request("cgstrProc") %>
 }
-/-->
+//-->
 </script>
 
 <%

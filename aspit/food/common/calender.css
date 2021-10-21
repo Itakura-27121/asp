@@ -1,17 +1,26 @@
 /*******************************
 Calender Class
 ********************************/
+/**
+ * 改修時の変更ファイル検出用
+ *
+ * @version  Rev 21.10.20 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
+ */
 
 table.TblCalender{}
 
 img.CalenderClose{
-	width="20px";
-	height="20px";
+	//width="20px";
+	//height="20px";
+    width: 20px;
+    height: 20px;
 }
 
 img.CalenderNext{
-	width="10px";
-	height="10px";
+	//width="10px";
+	//height="10px";
+    width: 10px;
+    height: 10px;
 }
 
 table.TblCalender > tbody > tr.TrDate{
