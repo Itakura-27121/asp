@@ -24,6 +24,7 @@ Function afCheckURL()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.9.5 新規作成 by 神田
+'*              : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by tamura
 '************************************************************************
 
 	afCheckURL = False
@@ -42,7 +43,7 @@ Function afCheckURL()
 	'社員CDの数値チェック
 	If IsNumeric(apstrNaibuShainCD) = False Then Exit Function
 	'社員CDの桁数チェック
-	If Len(apstrNaibuShainCD) > 8 Then Exit Function
+	If Len(apstrNaibuShainCD) > 9 Then Exit Function
 
 	'From日付の妥当性チェック
 	If IsDate(apstrDateFrom) = False Then Exit Function
