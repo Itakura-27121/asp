@@ -648,6 +648,8 @@ Function afInsertWork_MeisaiSearch()
 		xSql = xSql & " AND 店舗使用食材.[店舗CD] = [H_発注F].[店舗CD]"
 	    xSql = xSql & " AND 店舗使用食材.[仕入先CD] = [H_発注F].[仕入先CD]"
 	    xSql = xSql & " AND 店舗使用食材.[企業食材CD] = [H_発注F].[企業食材CD]"
+        xSql = xSql & " AND 店舗使用食材.開始日 <= [H_発注F].[納品日]"
+        xSql = xSql & " AND 店舗使用食材.終了日 >  [H_発注F].[納品日]"
 	    Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch10")
 	End If
 	
@@ -814,6 +816,8 @@ Function afInsertWork_MeisaiSearch()
 		xSql = xSql & " AND 店舗使用食材.[店舗CD] = [H_発注予定F].[店舗CD]"
 	    xSql = xSql & " AND 店舗使用食材.[仕入先CD] = [H_発注予定F].[仕入先CD]"
 	    xSql = xSql & " AND 店舗使用食材.[企業食材CD] = [H_発注予定F].[企業食材CD]"
+        xSql = xSql & " AND 店舗使用食材.開始日 <= [H_発注予定F].[納品日]"
+        xSql = xSql & " AND 店舗使用食材.終了日 >  [H_発注予定F].[納品日]"
 	    Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch21")
 	End If
 	
