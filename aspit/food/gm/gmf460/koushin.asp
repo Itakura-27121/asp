@@ -1,11 +1,11 @@
 <%@ Language=VBScript %>
 <%
 '************************************************************************
-'*  ファイル名　  : koushin.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: テーブルのデータの修正
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/01/22 Ver 001 版数を001とする  by 山村
+'*  ファイル名  : koushin.asp
+'*  機能概要    : テーブルのデータの修正
+'*  備考        :
+'*  更新履歴    : 2001/01/22 Ver 001 版数を001とする  by 山村
+'*              : Rev 21.10.21 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
  
 '************************************************************************
@@ -112,7 +112,7 @@ Sub MakeHTML()
 					<input type="hidden" name="hidTenpoNm" value="<% = Request("hidTenpoNm") %>">
 				</td>
 				<td noWrap width="300px" bgcolor=<% = MASTER_TABLE_FIELD %>>
-					<select  size="1" id="EigyoCdList" name="selEigyoCd" style="HEIGHT: 22px; WIDTH: 300px; TEXT-ALIGN:right;" onchange="afDataSet();">
+					<select  size="1" id="EigyoCdList" name="selEigyoCd" style="HEIGHT: 22px; WIDTH: 300px;" onchange="afDataSet();">
 					<%
 					call csMakeList(agstrEigyoData,0,1,Request("hidEigyoCd"),true,agintEigyoCnt)
 					%>
