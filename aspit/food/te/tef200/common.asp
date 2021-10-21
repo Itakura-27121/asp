@@ -1126,7 +1126,7 @@ On Error Resume Next
 	xSql = xSql & "      , 応援元店舗CD "
 	xSql = xSql & "      , 応援元部署CD "
 	xSql = xSql & "      , 出勤OKﾌﾗｸﾞ "
-	xSql = xSql & "      , 社員CD AS ﾕｰｻﾞID "
+	xSql = xSql & "      , 'tef200' AS ﾕｰｻﾞID "
 	xSql = xSql & "      , '" & cfSetDatetime() & "' AS 更新日付 "
 	'**** FROM ****
 	xSql = xSql & "   FROM WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F "
@@ -1184,7 +1184,7 @@ On Error Resume Next
 		xSql = xSql & "      , '" & apstrDateFrom & "' AS 指定範囲開始日 "
 		xSql = xSql & "      , '" & apstrDateTo & "' AS 指定範囲終了日 "
 		xSql = xSql & "      , ｺﾒﾝﾄ "
-		xSql = xSql & "      , 社員CD AS ﾕｰｻﾞID "
+		xSql = xSql & "      , 'tef200' AS ﾕｰｻﾞID "
 		xSql = xSql & "      , '" & cfSetDatetime() & "' AS 更新日付 "
 		'**** FROM ****
 		xSql = xSql & "   FROM WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F "
