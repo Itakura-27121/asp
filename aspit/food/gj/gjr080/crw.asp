@@ -21,20 +21,21 @@ Dim agStrErrDes		'エラーメッセージ(ASPのエラー)
 <!--#INCLUDE FILE="meisaicommon.asp" -->
 <%
 '************************************************************************
-'*  ファイル名	: crw.asp
-'*  版数		: 009
-'*  機能概要	: 納品明細書のプレビュー画面を表示
-'*  備考		:
-'*  更新履歴	: 2001/02/24 Ver 001 版数を001とする  by 大谷
-'*				: 2004/02/13 Ver 002 操作監視履歴作成処理追加  by toho大森
-'*				: 2004/09/16 Ver 4.9.16 AR実行障害回避・レスポンス改善対応  by toho大森
-'*				: 2004/11/22 Ver 4.11.22 AR2対応  by 山村
-'*				: 2006/05/30 Ver 6.5.30 ﾚｲｱｳﾄ変更対応,SQLも見直し(ﾚｽﾎﾟﾝｽ改善)  by 山村
-'*				: 2007/05/14 Ver 7.5.14 FAX業者は出荷確定済み時も入出荷予定伝票から取得するように変更  by yamamura
-'*				: 2009/05/12 Ver 9.5.12 FCオーナー企業名表示対応  by katahira
-'*				: 2010/03/20 Ver 10.3.20 SVF化 by M.Iiduka
-'*				: 2010/05/13 Rev 10.5.13 業者情報の出力選択を追加 by 鈴木
-'*				: 2011/05/23 Rev 11.5.23 CK在庫対応(企業機能追加) by 神田
+'*  ファイル名  : crw.asp
+'*  版数        : 009
+'*  機能概要    : 納品明細書のプレビュー画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/02/24 Ver 001 版数を001とする  by 大谷
+'*              : 2004/02/13 Ver 002 操作監視履歴作成処理追加  by toho大森
+'*              : 2004/09/16 Ver 4.9.16 AR実行障害回避・レスポンス改善対応  by toho大森
+'*              : 2004/11/22 Ver 4.11.22 AR2対応  by 山村
+'*              : 2006/05/30 Ver 6.5.30 ﾚｲｱｳﾄ変更対応,SQLも見直し(ﾚｽﾎﾟﾝｽ改善)  by 山村
+'*              : 2007/05/14 Ver 7.5.14 FAX業者は出荷確定済み時も入出荷予定伝票から取得するように変更  by yamamura
+'*              : 2009/05/12 Ver 9.5.12 FCオーナー企業名表示対応  by katahira
+'*              : 2010/03/20 Ver 10.3.20 SVF化 by M.Iiduka
+'*              : 2010/05/13 Rev 10.5.13 業者情報の出力選択を追加 by 鈴木
+'*              : 2011/05/23 Rev 11.5.23 CK在庫対応(企業機能追加) by 神田
+'*              : Rev 21.10.22 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 '■変数宣言
 Dim apintErrCd			'エラーコード
@@ -81,7 +82,7 @@ function ajButtonOn(){
 	window.opener.parent.fraCommand.imgSaihakko.disabled=false;
 	window.opener.parent.fraCommand.imgSaihakko.src="images/saihakko.gif";
 	if (<%=Request("hidHakkoKbn")%> == 1){
-		window.opener.parent.fraMeisai.frmMeisai.btnUp(2).disabled=false;
+		window.opener.parent.fraMeisai.frmMeisai.btnUp[2].disabled=false;
 	}
 }
 
