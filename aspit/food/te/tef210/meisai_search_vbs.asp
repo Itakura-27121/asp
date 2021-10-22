@@ -2284,7 +2284,7 @@ Function afDelete_WE_KintaiF(ByVal vKigyoCd, ByVal vShainCd, ByVal vDate_F, ByVa
     End If
     If vShainCd > 0 Then
         xSql = xSql & " AND [ŽÐˆõCD] = ?"
-        Call xParameterList.AddNumeric(vShainCd, 8, 0)          'ŽÐˆõCD:Numeric(8, 0)
+        Call xParameterList.AddNumeric(vShainCd, 9, 0)          'ŽÐˆõCD:Numeric(9, 0)
     End If
     If vDate_F <> "" Then
         xSql = xSql & " AND [”NŒŽ“ú] BETWEEN ? AND ?"
