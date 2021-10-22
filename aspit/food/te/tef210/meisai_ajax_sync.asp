@@ -15,6 +15,7 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../tef210/meisai_vbs.asp"-->
 <!--#INCLUDE FILE="../tef210/meisai_jinkenhi_vbs.asp"-->
 <!--#INCLUDE FILE="../tef210/meisai_search_vbs.asp"-->
+<!--#INCLUDE FILE="../common/vbs_vbscript.asp"-->
 <%
 Response.Clear()
 '************************************************************************
@@ -96,15 +97,16 @@ Response.Clear()
     If cfConnectDatabase = False Then
         Response.End
     End If
+
     '--------------------------------------------------
     ' 表示用社員CDから内部用社員CDを取得
     '--------------------------------------------------
-    apNaibushainCd = 0
-    If apShainCd > 0 Then
-        If afSelectNaibuShainCd() = False Then
-            Response.End
-        End If
+    If apShainCd <> "" Then
+        If Not cfGetNaibuShainCD(aplngKigyo, apShainCd, apNaibuShainCd) Then 
+        	Response.End
+        End if
     End If
+
     '--------------------------------------------------
     ' メイン処理
     '--------------------------------------------------
@@ -216,51 +218,6 @@ End Sub
 '******
 '*----- サブルーチン関数群
 '******
-
-Function afSelectNaibuShainCd()
-'************************************************************************
-'*  関数名      : Function afSelectNaibuShainCd
-'*  機能概要    : 表示用社員CDをもとに、通常の社員CD（内部用社員CD）を取得する
-'*  引数        : なし
-'*  戻り値      : True:正常時、False:異常時
-'*  備考        : 
-'************************************************************************
-    Dim xSql
-    Dim xParameterList
-    Dim xData
-    
-    afSelectNaibuShainCd = False
-    
-    Set xParameterList = New ParameterList
-    'SQL文
-    xSql = ""
-    xSql = xSql & "SELECT [社員CD] AS 内部用社員CD"
-    xSql = xSql & "  FROM [M_社員] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [M_社員].[企業CD] = ?"
-    xSql = xSql & "   AND [M_社員].[表示用社員CD] = ?"
-    Call xParameterList.AddNumeric(aplngKigyo, 8, 0)        '企業CD:Numeric(8, 0)
-    Call xParameterList.AddNumeric(apShainCd, 8, 0)         '表示用社員CD:Numeric(8, 0)
-    
-    Select Case cfSelectFirstData_CPT(xSql, xParameterList, xData, "afSelectNaibuShainCd(meisai_search_sync.asp)", apstrLogName, apblnConst_DebugMode)
-    Case SQL_NG
-        Set xParameterList = Nothing
-        apintResultCode = G_CON_RESULT_CODE_NG
-        Exit Function
-    Case SQL_DATA_NONE
-        Call csOutputSqlLog_Param(Err.Number, Err.Description, "afSelectNaibuShainCd(meisai_search_sync.asp):SQL_DATA_NONE", xSql, xParameterList, "Debug", apstrLogName, apblnConst_DebugMode)
-        Set xParameterList = Nothing
-        apintResultCode = G_CON_RESULT_CODE_NO_DATA
-        Exit Function
-    Case Else
-        'SQL_SUCCESS
-        apNaibuShainCd = CLng(xData)
-    End Select
-    Set xParameterList = Nothing
-    
-    afSelectNaibuShainCd = True
-    
-End Function
-
 
 Function afDeleteWork_WithoutOuen()
 '************************************************************************

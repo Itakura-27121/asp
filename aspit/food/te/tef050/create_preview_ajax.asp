@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 %>
 <!--#INCLUDE FILE="../defaultConnection.asp"-->
 <!--#INCLUDE FILE="../tef050/include_ajax.asp"-->
+<!--#INCLUDE FILE="../common/vbs_vbscript.asp"-->
 <%
 '************************************************************************
 '*  ファイル名  : create_preview_ajax.asp
@@ -81,6 +82,15 @@ Response.Charset = "Shift_JIS"
     '--------------------------------------------------
     If cfConnectDatabase = False Then
         Response.End
+    End If
+
+    '--------------------------------------------------
+    ' 表示用社員CDから内部用社員CDを取得
+    '--------------------------------------------------
+    If apstrShainCode <> "" Then
+        If Not cfGetNaibuShainCD(aplngLogonKigyoCd, apstrShainCode, apstrNaibuShainCD) Then 
+        	Response.End
+        End if
     End If
     
     '--------------------------------------------------
