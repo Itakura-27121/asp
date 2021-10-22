@@ -9,11 +9,11 @@
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名      : meisai.asp
-'*  版数            : 001
-'*  機能概要        : 明細画面を表示
-'*  備考            :
-'*  更新履歴        : 2007/05/24 Ver 7.5.24 新規作成  by Iiduka
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 明細画面を表示
+'*  備考        :
+'*  更新履歴    : 2007/05/24 Ver 7.5.24 新規作成  by Iiduka
+'*              : Rev 21.10.22 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 	
 	Dim aglngTotalData			'検索データ総数
@@ -257,6 +257,16 @@ Sub asEditHTML(xMsgFlg)
 'HTML作成
 Dim xMeisho
 Dim xMongon
+
+Dim xWidth1
+Dim xWidth2
+    If CStr(agintTekiyoKubun) = "3" Then
+        xWidth1 = 768
+        xWidth2 = 750
+    Else
+        xWidth1 = 333
+        xWidth2 = 315
+    End If
 %>
 <body onload="javascript:parent.fraCommand.asMKHTML_Update();">
 <form action="meisai.asp" method="post" name="frmIchiran" target="fraMeisai" onsubmit="return false">
@@ -277,71 +287,50 @@ Dim xMongon
 		</tr>
 	</table>
 	<p>
-	<%If CStr(agintTekiyoKubun) = "3" Then%>
-	<table width="750px" border="0" height="100%">
-	<%Else%>
-	<table width="315px" border="0" height="100%">
-	<%End If%>
-	<tr><td>
-		<div id="Layer_Top" style="position:absolute; width:100%; height:100%; z-index:2; top: 80px;">
-		<%If CStr(agintTekiyoKubun) = "3" Then%>
-		<table nowrap width="750px" ALIGN="center" CELLSPACING=0 CELLPADDING=0><tr><td>
-		<table nowrap width="745px" ALIGN="left" CELLSPACING=0 CELLPADDING=0><tr><td>
-		<%Else%>
-		<table nowrap width="315px" ALIGN="center" CELLSPACING=0 CELLPADDING=0><tr><td>
-		<table nowrap width="310px" ALIGN="left" CELLSPACING=0 CELLPADDING=0><tr><td>
-		<%End If%>
-			<table height="20px" ALIGN="left" BORDER="1" CELLSPACING="1" CELLPADDING="2" bgcolor="<% = MASTER_TABLE_FIELD %>" bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>" bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
-				<tr>
-					<td nowrap width="50px" bgcolor="<% = MASTER_TABLE_TITLE %>" ALIGN="center"><font color="white">摘要CD</font></td>
-					<td nowrap width="220px" bgcolor="<% = MASTER_TABLE_TITLE %>" ALIGN="center"><font color="white">摘要名称</font></td>
-					<%If CStr(agintTekiyoKubun) = "3" Then%>
-						<td nowrap width="430px" bgcolor="<% = MASTER_TABLE_TITLE %>" ALIGN="center"><font color="white">摘要文言</font></td>
-					<%End If%>
-				</tr>
-			</table>
-		</td></tr></table>
-		</td></tr></table>
-		</div>
-	</td></tr>
-	<tr><td>
-		<div id="Layer_Bottom" style="position:absolute; width:100%; height:135%; overflow: auto;z-index:1; top: 105px;">
-		<table height="20px" ALIGN="left" BORDER="1" CELLSPACING="1" CELLPADDING="2" bgcolor="<% = MASTER_TABLE_FIELD %>" bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>" bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
-			<%for xIdx=0 to aglngTotalData - 1 %>
-			<tr>
-				<td nowrap width="50px" ALIGN="right">
-					<%If CStr(agintPhase) = "3" Then%>
-						<% = agstrTblData(0,xIdx) %>
-					<%Else%>
-					<a href="javascript:showUpdate('<% = agstrKigyoCd %>','<% = agintTekiyoKubun %>',<% = xIdx %>);">
-						<% = agstrTblData(0,xIdx) %>
-					</a>
-					<%End If%>
-				</td>
-				<%If agstrTblData(1,xIdx) = "" Then
-					 xMeisho = "　"
-				  Else
-					 xMeisho = agstrTblData(1,xIdx)
-				  End If%>
-				<td nowrap width="220px" ALIGN="left">
-					<% = xMeisho %>
-				</td>
-				<%If CStr(agintTekiyoKubun) = "3" Then
-						If agstrTblData(2,xIdx) = "" Then
-							xMongon = "　"
-						Else
-							xMongon = agstrTblData(2,xIdx)
-						End If	%>
-					<td nowrap width="430px" ALIGN="left">
-						<% = xMongon %>
-					</td>
-				<%End If%>
-			</tr>
-			<%next%>
-		</table>
-		</div>
-	</td></tr>
-	</table>
+    <div style="width: <% = xWidth1 %>px;">
+        <table ALIGN="left" BORDER="1" CELLSPACING="1" CELLPADDING="2" bgcolor="<% = MASTER_TABLE_FIELD %>" bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>" bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>" style="width: <% = xWidth2 %>px;">
+        <tr>
+            <td style="background-color: <% = MASTER_TABLE_TITLE %>; text-align: center; white-space: nowrap; width: 50px;"><font color="white">摘要CD</font></td>
+            <td style="background-color: <% = MASTER_TABLE_TITLE %>; text-align: center; white-space: nowrap;"><font color="white">摘要名称</font></td>
+            <% If CStr(agintTekiyoKubun) = "3" Then %>
+            <td style="background-color: <% = MASTER_TABLE_TITLE %>; text-align: center; white-space: nowrap; width: 430px;"><font color="white">摘要文言</font></td>
+            <% End If %>
+        </tr>
+        </table>
+        <div style="width: <% = xWidth1 %>px; height: calc(100% - 110px); overflow-x:hidden; overflow-y:auto;">
+            <%'{データテーブル}開始%>
+            <table ALIGN="left" BORDER="1" CELLSPACING="1" CELLPADDING="2" bgcolor="<% = MASTER_TABLE_FIELD %>" bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>" bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>" style="width: <% = xWidth2 %>px;">
+            <% For xIdx=0 To aglngTotalData - 1 %>
+            <tr>
+                <td style="text-align: right; white-space: nowrap; width: 50px;"><%'摘要CD'%>
+                    <% If CStr(agintPhase) = "3" Then %>
+                    <span><% = agstrTblData(0,xIdx) %></span>
+                    <% Else %>
+                    <a href="javascript:showUpdate('<% = agstrKigyoCd %>','<% = agintTekiyoKubun %>',<% = xIdx %>);"><% = agstrTblData(0,xIdx) %></a>
+                    <% End If %>
+                </td>
+                <td style="text-align: left; white-space: nowrap;"><%'摘要名称'%>
+                    <% If agstrTblData(1,xIdx) = "" Then %>
+                    &nbsp;
+                    <% Else %>
+                    <span><% = agstrTblData(1,xIdx) %></span>
+                    <% End If %>
+                </td>
+                <% If CStr(agintTekiyoKubun) = "3" Then %>
+                <td style="text-align: left; white-space: nowrap; width: 430px;"><%'摘要文言'%>
+                    <% If agstrTblData(2,xIdx) = "" Then %>
+                    &nbsp;
+                    <% Else %>
+                    <span><% = agstrTblData(2,xIdx) %></span>
+                    <% End If %>
+                </td>
+                <% End If %>
+            </tr>
+            <% Next %>
+            </table>
+            <%'{データテーブル}終了%>
+        </div>
+    </div>
 	
 	<script Language="JavaScript">
 	<!--

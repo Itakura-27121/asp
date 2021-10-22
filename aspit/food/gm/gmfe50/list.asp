@@ -2,11 +2,11 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名      : list.asp
-'*  版数            : 001
-'*  機能概要        : 摘要設定マスタの検索画面を作成
-'*  備考            :
-'*  更新履歴        : 2007/05/24 Ver 7.5.24 新規作成  by Iiduka
+'*  ファイル名  : list.asp
+'*  機能概要    : 摘要設定マスタの検索画面を作成
+'*  備考        :
+'*  更新履歴    : 2007/05/24 Ver 7.5.24 新規作成  by Iiduka
+'*              : Rev 21.10.22 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 
 '************************************************************************
@@ -21,7 +21,11 @@
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
 <link rel="StyleSheet" type="text/css" href="<% = MASTER_STYLESHEET %>">
-
+<style type="text/css">
+.display-none {
+    display: none;
+}
+</style>
 <script Language="JavaScript">
 <!--
 //ブラウザの戻るボタンを無効化
@@ -41,14 +45,11 @@ function afOnload(){
 function afMongonDisp(xIndex){
 
 	//摘要"CDのみ"の場合、検索条件「摘要文言」は非表示
-	if(wkKigyoMTbl[2][xIndex] == 1){
-		clmMongon.style.display="none";
-		clmMongon.style.visibility="hidden";
-	}
-	if(wkKigyoMTbl[2][xIndex] == 3){
-		clmMongon.style.display="block";
-		clmMongon.style.visibility="visible";
-	}
+    if (wkKigyoMTbl[2][xIndex] == 1) {<%'本来はclassNameよりclassListのadd/removeだが、IE非対応なのでこっちを使う'%>
+        document.getElementById("clmMongon").className = "display-none";
+    } else {
+        document.getElementById("clmMongon").className = "";
+    }
 	
 		//企業CD・企業略称・摘要区分をhiddenに設定
 		document.frmSearch.hidKigyoCD.value=wkKigyoMTbl[0][xIndex];
