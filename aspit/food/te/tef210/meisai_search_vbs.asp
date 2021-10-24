@@ -2136,7 +2136,7 @@ Function afDelete_WE_JininHaichiF(ByVal vKigyoCd, ByVal vShainCd, ByVal vDate_F,
     End If
     If vShainCd > 0 Then
         xSql = xSql & " AND [ŽÐˆõCD] = ?"
-        Call xParameterList.AddNumeric(vShainCd, 8, 0)          'ŽÐˆõCD:Numeric(8, 0)
+        Call xParameterList.AddNumeric(vShainCd, 9, 0)          'ŽÐˆõCD:Numeric(9, 0)
     End If
     If vDate_F <> "" Then
         xSql = xSql & " AND [”NŒŽ“ú] BETWEEN ? AND ?"
@@ -2284,7 +2284,7 @@ Function afDelete_WE_KintaiF(ByVal vKigyoCd, ByVal vShainCd, ByVal vDate_F, ByVa
     End If
     If vShainCd > 0 Then
         xSql = xSql & " AND [ŽÐˆõCD] = ?"
-        Call xParameterList.AddNumeric(vShainCd, 8, 0)          'ŽÐˆõCD:Numeric(8, 0)
+        Call xParameterList.AddNumeric(vShainCd, 9, 0)          'ŽÐˆõCD:Numeric(9, 0)
     End If
     If vDate_F <> "" Then
         xSql = xSql & " AND [”NŒŽ“ú] BETWEEN ? AND ?"
@@ -2693,7 +2693,7 @@ Function afInsert_WE_KintaiF(ByVal vKigyoCd, ByVal vShainCd, ByVal vDate_F, ByVa
             xSql = xSql & ",?"
             Call xParameterList.AddNumeric(xKintaiData(CON_K_KIGYO,xIdx), 8, 0) 'Šé‹ÆCD:Numeric(8, 0)
             xSql = xSql & ",?"
-            Call xParameterList.AddNumeric(xKintaiData(CON_K_SHAIN,xIdx), 8, 0) 'ŽÐˆõCD:Numeric(8, 0)
+            Call xParameterList.AddNumeric(xKintaiData(CON_K_SHAIN,xIdx), 9, 0) 'ŽÐˆõCD:Numeric(9, 0)
             xSql = xSql & ",?"
             Call xParameterList.AddVarchar(xKintaiData(CON_K_DATE,xIdx), 10)   '”NŒŽ“ú:Varchar(10)
             xSql = xSql & ",?"

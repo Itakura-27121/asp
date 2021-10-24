@@ -11,21 +11,21 @@
 <!--#INCLUDE FILE="meisaicommon.asp" -->
 <%
 '************************************************************************
-'*  ファイル名	: meisai.asp
-'*  更新履歴	: 008
-'*  機能概要	: ???a?`?[?I???×?a?E?d?i?￢
-'*  備考		:
-'*  更新履歴	: 2000/12/01 Ver 001 版数を001とする	  by ?a?J
-'*				: 2001/04/17 Ver 002 METAA，T?I?E?u?I?X?@by ?N?c
-'*				: 2001/04/26 Ver 003 ?d???E?X?U?d?C?A	?@by ?a?J
-'*				: 2006/06/01 Ver 004 一覧表示をWKを利用するように変更
-'*				: 2007/05/14 Ver 7.5.14 FAX業者は出荷確定済み時も入出荷予定伝票から取得するように変更  by yamamura
-'*				: 2009/05/12 Ver 9.5.12 FCオーナー企業名表示対応  by katahira
-'*				: 2010/03/20 Ver 10.3.20 SVF化 by M.Iiduka
-'*				: 2010/05/13 Rev 10.5.13 業者情報の出力選択を追加 by 鈴木
-'*				: 2011/05/23 Rev 11.5.23 CK在庫対応(企業機能追加) by 神田
+'*  ファイル名  : meisai.asp
+'*  機能概要    : ???a?`?[?I???×?a?E?d?i?￢
+'*  備考        :
+'*  更新履歴    : 2000/12/01 Ver 001 版数を001とする      by ?a?J
+'*              : 2001/04/17 Ver 002 METAA，T?I?E?u?I?X?@by ?N?c
+'*              : 2001/04/26 Ver 003 ?d???E?X?U?d?C?A   ?@by ?a?J
+'*              : 2006/06/01 Ver 004 一覧表示をWKを利用するように変更
+'*              : 2007/05/14 Ver 7.5.14 FAX業者は出荷確定済み時も入出荷予定伝票から取得するように変更  by yamamura
+'*              : 2009/05/12 Ver 9.5.12 FCオーナー企業名表示対応  by katahira
+'*              : 2010/03/20 Ver 10.3.20 SVF化 by M.Iiduka
+'*              : 2010/05/13 Rev 10.5.13 業者情報の出力選択を追加 by 鈴木
+'*              : 2011/05/23 Rev 11.5.23 CK在庫対応(企業機能追加) by 神田
 '*              : 2011/09/14 Rev 11.9.14 仕入先ログイン時の金額非表示対応 by y.ikematsu
-'*		　　	: Rev 13.2.4 納品先名の追加（広島駅弁対応）、WITH (NOLOCK)追加 by 高木
+'*              : Rev 13.2.4 納品先名の追加（広島駅弁対応）、WITH (NOLOCK)追加 by 高木
+'*              : Rev 21.10.22 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 '変数宣言
 Dim apintPhase          'フェーズ(1:発行 2:再発行 3:プレビュー)
@@ -147,7 +147,7 @@ function afSetCnt(){
 		parent.fraCommand.document.imgHakko.src="images/hakko_disable.gif";
 		parent.fraCommand.document.imgSaihakko.disabled=true;
 		parent.fraCommand.document.imgSaihakko.src="images/saihakko_disable.gif";
-		frmMeisai.btnUp(2).disabled=true;
+		frmMeisai.btnUp[2].disabled=true;
 		return true;
 	}
 }		
