@@ -1061,6 +1061,7 @@ Function afGetJugyoinData_JininHaichi(ByVal vSyainTbl, ByVal vIdx, ByRef rShiftT
 '*  備考        :
 '*  更新履歴    : Rev 14.10.3 新規作成 by 安田
 '*            　: Rev15.8.31 自動チェックツールの判定箇所を修正 by 力久
+'*              : Rev 21.7.12 No.230 シフト管理表示用社員CD使用可能対応 by tamura
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -1240,7 +1241,7 @@ Function afGetJugyoinData_JininHaichi(ByVal vSyainTbl, ByVal vIdx, ByRef rShiftT
 	xSql = xSql & " WHERE 人員配置.企業CD = ? "
 	xSql = xSql & "     AND 人員配置.社員CD = ? "
 	Call xParameterList.AddNumeric(vSyainTbl(P_CON_KIGYOCD, vIdx), 8, 0)        '企業CD, Numeric(8)
-	Call xParameterList.AddNumeric(vSyainTbl(P_CON_SYAINCD, vIdx), 8, 0)        '社員CD, Numeric(8)
+	Call xParameterList.AddNumeric(vSyainTbl(P_CON_SYAINCD, vIdx), 9, 0)        '社員CD, Numeric(9)
 	If apintKikanShiteiMethod = P_CON_GATUDO_SHITEI Then
 		xSql = xSql & "AND 人員配置.年月日  >= CASE WHEN M_社員.社員区分 = 0"
 		xSql = xSql & " THEN Left(dbo.fn_GetGetsudoHanni2(?, M_勤怠基本.締日, M_勤怠基本.月度ﾌﾗｸﾞ),10)"
@@ -1377,7 +1378,7 @@ Function afUpdateShift(ByVal vSyainTbl, ByVal vIdx, ByVal vShiftTbl ,ByRef rShif
 	Call xParameterList.AddNumeric(vSyainTbl(P_CON_KIGYOCD, vIdx), 8, 0)        '企業CD, Numeric(8)
 	Call xParameterList.AddNumeric(vSyainTbl(P_CON_TENPOCD, vIdx), 4, 0)        '店舗CD, Numeric(4)
 	Call xParameterList.AddNumeric(vSyainTbl(P_CON_BUSHOCD, vIdx), 4, 0)        '部署CD, Numeric(4)
-	Call xParameterList.AddNumeric(vSyainTbl(P_CON_SYAINCD, vIdx), 8, 0)        '社員CD, Numeric(8)
+	Call xParameterList.AddNumeric(vSyainTbl(P_CON_SYAINCD, vIdx), 9, 0)        '社員CD, Numeric(9)
 
 	'UPDATET実行
 	If Not cfExecSql_Param(xSql, xParameterList, xRcdCount, "afUpdateShift(preview_ajax.asp)", apstrLogName, apblnConst_DebugMode) Then
