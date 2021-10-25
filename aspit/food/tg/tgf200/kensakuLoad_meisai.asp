@@ -1991,6 +1991,7 @@ Function afInsertWork_UpdateHanseihinRecipeTanka_MeisaiSearch()
         xSql = xSql & ") "
         xSql = xSql & "SELECT"
         xSql = xSql & "?"
+        Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
         xSql = xSql & ",[WG_’I‰µ“ü—Í2015].[ì¬“ú]"
         xSql = xSql & ",[WG_’I‰µ“ü—Í2015].[Šé‹ÆCD]"
         xSql = xSql & ",0 AS [‹Æ‘ÔCD]"
@@ -2002,7 +2003,6 @@ Function afInsertWork_UpdateHanseihinRecipeTanka_MeisaiSearch()
         xSql = xSql & " WHERE [WG_’I‰µ“ü—Í2015].[ì¬“ú] = ?"
         xSql = xSql & " AND [WG_’I‰µ“ü—Í2015].[AspitID] = ?"
         xSql = xSql & " AND [WG_’I‰µ“ü—Í2015].[”¼»•i‹æ•ª] = 1"
-        Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) 'ì¬“ú:Varchar(19)
         Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60)
         xSql = xSql & " AND NOT EXISTS "

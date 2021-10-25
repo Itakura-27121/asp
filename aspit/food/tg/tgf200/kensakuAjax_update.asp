@@ -1277,6 +1277,10 @@ Function afInsertTmpGZaikoCalc_Work()
     xSql = xSql & "?"
     xSql = xSql & ",WG_棚卸入力2015.[作成日時]"
     xSql = xSql & ",?"
+
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
+    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
+
     xSql = xSql & ",WG_棚卸入力2015.[企業CD]"
     xSql = xSql & ",WG_棚卸入力2015.[店舗CD]"
     xSql = xSql & ",WG_棚卸入力2015.[部門CD]"
@@ -1295,8 +1299,7 @@ Function afInsertTmpGZaikoCalc_Work()
     xSql = xSql & " AND [WG_棚卸入力2015].[企業CD] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[店舗CD] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[更新要否フラグ] = 1"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
+
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
     Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60)
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)        '企業CD:Numeric(8, 0)
@@ -1395,9 +1398,8 @@ Function afGetNotUpdateRecords()
     xSql = xSql & " ,OTHER.棚卸数 他入力棚卸数 "
     xSql = xSql & " FROM WG_棚卸入力2015 MY "
     xSql = xSql & " INNER JOIN WG_中間棚卸2015 OTHER "
-    xSql = xSql & " ON  (   OTHER.AspitID  <> ? "
+    xSql = xSql & " ON  OTHER.AspitID  <> ? "
     Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60)
-    xSql = xSql & "     ) "
     xSql = xSql & " AND OTHER.実績F更新日時 BETWEEN MY.作成日時 AND ? "   
     Call xParameterList.AddVarchar(apstrUpdateDate, 19)  
     xSql = xSql & " AND OTHER.企業CD = MY.企業CD "
