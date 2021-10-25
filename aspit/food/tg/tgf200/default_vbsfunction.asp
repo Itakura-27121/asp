@@ -293,6 +293,7 @@ Function afInsertWork_UpdateFlags_MeisaiSearch()
 '*              : Rev 16.10.3  DBタイムアウト対応 by 末永
 '*              : Rev.17.10.12 W/E判断部バグ修正(棚卸初回考慮対応) by tamura
 '*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
+'*              : Rev 21.10.22 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -310,12 +311,10 @@ Function afInsertWork_UpdateFlags_MeisaiSearch()
     xSql = xSql & " [W条件ﾌﾗｸﾞ] = CASE WHEN (ISNULL(前回棚卸数,ISNULL(直近棚卸数,0))>0 OR 計算列_棚卸後入庫数>0) AND 棚卸数 IS NULL THEN 1 ELSE 0 END"
     xSql = xSql & ",[E条件ﾌﾗｸﾞ] = CASE WHEN ISNULL(前回棚卸数,ISNULL(直近棚卸数,0))+計算列_棚卸後入庫数-計算列_棚卸後出庫数 < 棚卸数 THEN 1 ELSE 0 END"
     xSql = xSql & " WHERE [作成日時] = ?"
-    xSql = xSql & " AND [SESSIONID] = ?"
-    xSql = xSql & " AND [サーバー名] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
-    
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
+        
     'UPDATE実行
     Call csMonitorLog("default_vbsfunction.asp", "afInsertWork_UpdateFlags_MeisaiSearch")
     Call csSQLMonitorLog("default_vbsfunction.asp", "afInsertWork_UpdateFlags_MeisaiSearch", xSql, xParameterList)
@@ -354,6 +353,7 @@ Function afUpdateWork_Input()
 '*              : Rev.17.10.12 No.16_070 【その他】サーバ負荷とエラー対策(s-9)・更新を主キーだけで行うように修正 by 吉村
 '*              : Rev 19.8.5   検索実行時の件数取得不具合修正(help-4016) by 末永
 '*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
+'*              : Rev 21.10.22 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -390,20 +390,17 @@ Function afUpdateWork_Input()
         xSql = xSql & " FROM [WG_中間棚卸2015] WITH(NOLOCK)"
         xSql = xSql & " INNER JOIN [WG_棚卸入力2015] WITH(NOLOCK)"
         xSql = xSql & " ON [WG_棚卸入力2015].[作成日時] = [WG_中間棚卸2015].[作成日時]"
-        xSql = xSql & " AND [WG_棚卸入力2015].[SESSIONID] = [WG_中間棚卸2015].[SESSIONID]"
-        xSql = xSql & " AND [WG_棚卸入力2015].[サーバー名] = [WG_中間棚卸2015].[サーバー名]"
+        xSql = xSql & " AND [WG_棚卸入力2015].[AspitID] = [WG_中間棚卸2015].[AspitID]"
         xSql = xSql & " AND [WG_棚卸入力2015].[企業CD] = [WG_中間棚卸2015].[企業CD]"
         xSql = xSql & " AND [WG_棚卸入力2015].[企業食材CD] = [WG_中間棚卸2015].[企業食材CD]"
         xSql = xSql & " AND [WG_棚卸入力2015].[行番号] BETWEEN ? AND ?"
         Call xParameterList.AddNumeric(xMinRowNumber, 5, 0)     '行番号:Numeric(5, 0)
         Call xParameterList.AddNumeric(xMaxRowNumber, 5, 0)     '行番号:Numeric(5, 0)
         xSql = xSql & " WHERE [WG_中間棚卸2015].[作成日時] = ?"
-        xSql = xSql & " AND [WG_中間棚卸2015].[SESSIONID] = ?"
-        xSql = xSql & " AND [WG_中間棚卸2015].[サーバー名] = ?"
+        xSql = xSql & " AND [WG_中間棚卸2015].[AspitID] = ?"
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
-        Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
-        Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
-        
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60)
+            
         xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xMappingCnt, xMappingTbl, "afUpdateWork_Input(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
         Select Case xResultCode
         Case SQL_SUCCESS
@@ -479,6 +476,7 @@ Function afUpdateWork_Input_Row2(ByVal vRowNumber, ByVal vRowNumber2, ByVal vKig
 '*              : Rev.17.10.12 No.16_070 【その他】サーバ負荷とエラー対策(s-9)・更新を主キーだけで行うように修正 by 吉村
 '*              : Rev 18.11.14 No.18_006 同一食材の棚卸入力同時更新(s-784) by 石川
 '*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
+'*              : Rev 21.10.22 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -515,10 +513,8 @@ Function afUpdateWork_Input_Row2(ByVal vRowNumber, ByVal vRowNumber2, ByVal vKig
     Call xParameterList.AddVarchar(cfNullToDefault(apstrUpdateDate, cfSetDatetime()), 19) 
     xSql = xSql & " WHERE [作成日時] = ?"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
-    xSql = xSql & " AND [SESSIONID] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
-    xSql = xSql & " AND [サーバー名] = ?"
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
+    xSql = xSql & " AND [AspitID] = ?"
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60)
     xSql = xSql & " AND [企業CD] = ?"
     Call xParameterList.AddNumeric(vKigyoCode, 8, 0)        '企業CD:Numeric(8, 0)
     xSql = xSql & " AND [企業食材CD] = ?"
@@ -565,6 +561,7 @@ Function afUpdateWorkFromWGChukanTanaoroshi_MeisaiSearch(ByVal vIsFirst)
 '*              : Rev 16.10.3  DBタイムアウト対応 by 末永
 '*              : Rev 19.8.5   検索実行時の件数取得不具合修正(help-4016) by 末永
 '*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
+'*              : Rev 21.10.22 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -584,35 +581,28 @@ Function afUpdateWorkFromWGChukanTanaoroshi_MeisaiSearch(ByVal vIsFirst)
     End If
     xSql = xSql & " FROM "
     xSql = xSql & "(SELECT"
-    xSql = xSql & " [SESSIONID]"
+    xSql = xSql & " [AspitID]"
     xSql = xSql & ",[作成日時]"
-    xSql = xSql & ",[サーバー名]"
     xSql = xSql & ",[企業CD]"
     xSql = xSql & ",[企業食材CD]"
     xSql = xSql & ",SUM([棚卸数] / [変換倍率]) AS 棚卸数"
     xSql = xSql & " FROM [WG_中間棚卸2015]"
     xSql = xSql & " WHERE [作成日時] = ?"
-    xSql = xSql & " AND [SESSIONID] = ?"
-    xSql = xSql & " AND [サーバー名] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
     xSql = xSql & " GROUP BY"
-    xSql = xSql & " [SESSIONID]"
+    xSql = xSql & " [AspitID]"
     xSql = xSql & ",[作成日時]"
-    xSql = xSql & ",[サーバー名]"
     xSql = xSql & ",[企業CD]"
     xSql = xSql & ",[企業食材CD]"
     xSql = xSql & ") AS 中間集計"
     xSql = xSql & " WHERE [WG_棚卸入力2015].[作成日時] = ?"
-    xSql = xSql & " AND [WG_棚卸入力2015].[SESSIONID] = ?"
-    xSql = xSql & " AND [WG_棚卸入力2015].[サーバー名] = ?"
+    xSql = xSql & " AND [WG_棚卸入力2015].[AspitID] = ?"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID, nvarchar(60)
     xSql = xSql & " AND [WG_棚卸入力2015].[作成日時] = 中間集計.[作成日時]"
-    xSql = xSql & " AND [WG_棚卸入力2015].[SESSIONID] = 中間集計.[SESSIONID]"
-    xSql = xSql & " AND [WG_棚卸入力2015].[サーバー名] = 中間集計.[サーバー名]"
+    xSql = xSql & " AND [WG_棚卸入力2015].[AspitID] = 中間集計.[AspitID]"
     xSql = xSql & " AND [WG_棚卸入力2015].[企業CD] = 中間集計.[企業CD]"
     xSql = xSql & " AND [WG_棚卸入力2015].[企業食材CD] = 中間集計.[企業食材CD]"
     If Not vIsFirst Then

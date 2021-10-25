@@ -101,6 +101,7 @@ Function afUpdateEditFlagOff()
 '*  備考        :
 '*  更新履歴    : Rev 18.11.14 No.18_006 同一食材の棚卸入力同時更新(s-784) by 石川
 '*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
+'*              : Rev 21.10.22 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -114,12 +115,10 @@ Function afUpdateEditFlagOff()
     xSql = xSql & "UPDATE [WG_棚卸入力2015] SET"
     xSql = xSql & " [棚卸入力更新可否フラグ] = 0"
     xSql = xSql & " WHERE [作成日時] = ?"
-    xSql = xSql & "  AND [SESSIONID] = ?"
-    xSql = xSql & "  AND [サーバー名] = ?"
+    xSql = xSql & "  AND [AspitID] = ?"
     xSql = xSql & "  AND [棚卸入力更新可否フラグ] = 1"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名:Varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60)
     xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
     'UPDATE実行
     Call csMonitorLog("kensakuAjax_editflg_off.asp", "afUpdateEditFlagOff")
