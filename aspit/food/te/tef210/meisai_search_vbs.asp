@@ -1090,6 +1090,7 @@ Function afInsertWork_ShiftPatternDataList(ByVal vdateKikanFrom, ByVal vdateKika
         xSql = xSql & ",0 AS 社員追加順"
         xSql = xSql & ",0 AS 表示順"
         xSql = xSql & ",1 AS 対象ﾌﾗｸﾞ"  '※シフト申請ベースのデータは人件費計算未実施なので対象ﾌﾗｸﾞ＝1
+        xSql = xSql & ",社員情報.[表示用社員CD]"
         xSql = xSql & " FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F] AS 社員情報 WITH(NOLOCK)"
         xSql = xSql & " INNER JOIN [M_社員] WITH(NOLOCK)"
         xSql = xSql & " ON [M_社員].[企業CD] = 社員情報.[企業CD]"
@@ -1219,6 +1220,7 @@ Function afInsertWork_ShiftPatternDataList(ByVal vdateKikanFrom, ByVal vdateKika
         xSql = xSql & ",0 AS 社員追加順"
         xSql = xSql & ",0 AS 表示順"
         xSql = xSql & ",1 AS 対象ﾌﾗｸﾞ"  '※従業員シフト設定ベースのデータは人件費計算未実施なので対象ﾌﾗｸﾞ＝1
+        xSql = xSql & ",社員情報.[表示用社員CD]"
         xSql = xSql & " FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F] AS 社員情報 WITH(NOLOCK)"
         xSql = xSql & " INNER JOIN [M_社員] WITH(NOLOCK)"
         xSql = xSql & " ON [M_社員].[企業CD] = 社員情報.[企業CD]"
@@ -1604,6 +1606,7 @@ Function afInsertWork_ShiftPatternCopyDataList(ByVal vdateKikanFrom, ByVal vdate
         xSql = xSql & ",0 AS 社員追加順"
         xSql = xSql & ",0 AS 表示順"
         xSql = xSql & ",0 AS 対象ﾌﾗｸﾞ"  '※人員配置ベースのデータは対象ﾌﾗｸﾞ＝0
+        xSql = xSql & ",社員情報.[表示用社員CD]"
         xSql = xSql & " FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F] AS 社員情報 WITH(NOLOCK)"
         xSql = xSql & " INNER JOIN [M_社員] WITH(NOLOCK)"
         xSql = xSql & " ON [M_社員].[企業CD] = 社員情報.[企業CD]"
@@ -1741,6 +1744,7 @@ Function afInsertWork_ShiftPatternCopyDataList(ByVal vdateKikanFrom, ByVal vdate
             xSql = xSql & ",0 AS 社員追加順"
             xSql = xSql & ",0 AS 表示順"
             xSql = xSql & ",1 AS 対象ﾌﾗｸﾞ"  '※シフト申請ベースのデータは人件費計算未実施なので対象ﾌﾗｸﾞ＝1
+            xSql = xSql & ",社員情報.[表示用社員CD]"
             xSql = xSql & " FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F] AS 社員情報 WITH(NOLOCK)"
             xSql = xSql & " INNER JOIN [M_社員] WITH(NOLOCK)"
             xSql = xSql & " ON [M_社員].[企業CD] = 社員情報.[企業CD]"
@@ -2132,7 +2136,7 @@ Function afDelete_WE_JininHaichiF(ByVal vKigyoCd, ByVal vShainCd, ByVal vDate_F,
     End If
     If vShainCd > 0 Then
         xSql = xSql & " AND [社員CD] = ?"
-        Call xParameterList.AddNumeric(vShainCd, 8, 0)          '社員CD:Numeric(8, 0)
+        Call xParameterList.AddNumeric(vShainCd, 9, 0)          '社員CD:Numeric(9, 0)
     End If
     If vDate_F <> "" Then
         xSql = xSql & " AND [年月日] BETWEEN ? AND ?"
@@ -2280,7 +2284,7 @@ Function afDelete_WE_KintaiF(ByVal vKigyoCd, ByVal vShainCd, ByVal vDate_F, ByVa
     End If
     If vShainCd > 0 Then
         xSql = xSql & " AND [社員CD] = ?"
-        Call xParameterList.AddNumeric(vShainCd, 8, 0)          '社員CD:Numeric(8, 0)
+        Call xParameterList.AddNumeric(vShainCd, 9, 0)          '社員CD:Numeric(9, 0)
     End If
     If vDate_F <> "" Then
         xSql = xSql & " AND [年月日] BETWEEN ? AND ?"
@@ -2689,7 +2693,7 @@ Function afInsert_WE_KintaiF(ByVal vKigyoCd, ByVal vShainCd, ByVal vDate_F, ByVa
             xSql = xSql & ",?"
             Call xParameterList.AddNumeric(xKintaiData(CON_K_KIGYO,xIdx), 8, 0) '企業CD:Numeric(8, 0)
             xSql = xSql & ",?"
-            Call xParameterList.AddNumeric(xKintaiData(CON_K_SHAIN,xIdx), 8, 0) '社員CD:Numeric(8, 0)
+            Call xParameterList.AddNumeric(xKintaiData(CON_K_SHAIN,xIdx), 9, 0) '社員CD:Numeric(9, 0)
             xSql = xSql & ",?"
             Call xParameterList.AddVarchar(xKintaiData(CON_K_DATE,xIdx), 10)   '年月日:Varchar(10)
             xSql = xSql & ",?"

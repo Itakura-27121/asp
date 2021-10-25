@@ -424,6 +424,7 @@ Function afInsertSVFWork_Jyugyoin(ByVal vstrWorkCreateDate, ByVal vJoinSql, ByVa
     xSql = xSql & ",[時間帯]"
     xSql = xSql & ",[表示順]"
     xSql = xSql & ",[応援ﾌﾗｸﾞ]"
+    xSql = xSql & ",[表示用社員CD]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT "
     xSql = xSql & " ? AS [作成日時]"
@@ -453,6 +454,7 @@ Function afInsertSVFWork_Jyugyoin(ByVal vstrWorkCreateDate, ByVal vJoinSql, ByVa
     xSql = xSql & ",'' AS [時間帯]"
     xSql = xSql & ",0 AS [表示順]"
     xSql = xSql & ",従業員データ.[応援ﾌﾗｸﾞ]"
+    xSql = xSql & ",従業員データ.[表示用社員CD]"
     'FROM句
     xSql = xSql & " FROM "
     xSql = xSql & "(SELECT DISTINCT"
@@ -472,6 +474,7 @@ Function afInsertSVFWork_Jyugyoin(ByVal vstrWorkCreateDate, ByVal vJoinSql, ByVa
     xSql = xSql & " THEN 0" '通常データ
     xSql = xSql & " ELSE 1" '応援入データ
     xSql = xSql & " END) AS 応援ﾌﾗｸﾞ"
+    xSql = xSql & ",[M_社員].[表示用社員CD]"
     xSql = xSql & " FROM [WE_ｼﾌﾄﾃﾞｰﾀ更新F] AS シフトデータ WITH(NOLOCK)"
     xSql = xSql & " LEFT JOIN [M_社員] WITH(NOLOCK)"
     xSql = xSql & " ON [M_社員].[企業CD] = シフトデータ.[企業CD]"
@@ -516,6 +519,7 @@ Function afInsertSVFWork_Jyugyoin(ByVal vstrWorkCreateDate, ByVal vJoinSql, ByVa
     xSql = xSql & ",シフトデータ.[氏名]"
     xSql = xSql & ",[M_社員].[入社年月日]"
     xSql = xSql & ",[M_社員].[退社年月日]"
+    xSql = xSql & ",[M_社員].[表示用社員CD]"
     xSql = xSql & ") AS 従業員データ"
     xSql = xSql & vJoinSql
     'INSERT実行

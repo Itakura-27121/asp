@@ -11,6 +11,7 @@
 '*				 : 2001/04/17 Ver 002 METAﾀｸﾞの位置変更　by 林田
 '*				 : 2001/05/01 Ver 003 新単価開始日に曜日追加、入力ﾘｾｯﾄの位置変更　by 田中
 '*				  : 2005/08/10 Rev5.8.10 検索条件追加に対応 by 安倍
+'*                : Rev 21.10.21 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '****************************************************************************************
 %>
 <%
@@ -98,7 +99,7 @@ Sub asMain()
 					<td nowrap width="90px" height="20px" bgcolor="<%=MASTER_TABLE_TITLE %>">
 						<font color="white">食材コード</font>
 					</td>
-					<td nowrap width="250px" height="20px" bgcolor="<%=MASTER_TABLE_FIELD%>" colspan=2">
+					<td nowrap width="250px" height="20px" bgcolor="<%=MASTER_TABLE_FIELD%>" colspan="2">
 						<input type="text" name="txtSyokuzaiCodeFrom" maxlength="13" style="width:100px"></input>
 						～
 						<input type="text" name="txtSyokuzaiCodeTo" maxlength="13" style="width:100px"></input>
@@ -109,15 +110,15 @@ Sub asMain()
 					<td nowrap width="90px" height="20px" bgcolor="<%=MASTER_TABLE_TITLE %>">
 						<font color="white">食材名称</font>
 					</td>
-					<td nowrap width="250px" height="20px" bgcolor="<%=MASTER_TABLE_FIELD%>" colspan=2">
-						％<input type="text" name="txtSyokuzaiName" style="width:200px"></input>％
+					<td nowrap width="250px" height="20px" bgcolor="<%=MASTER_TABLE_FIELD%>" colspan="2">
+						＊<input type="text" name="txtSyokuzaiName" style="width:200px"></input>＊
 				</tr>
 				<!-- 単価適用区分 -->
 				<tr>
 					<td nowrap width="90px" height="20px" bgcolor="<%=MASTER_TABLE_TITLE %>">
 						<font color="white">単価適用区分</font>
 					</td>
-					<td nowrap width="250px" height="20px" bgcolor="<%=MASTER_TABLE_FIELD%>" colspan=2">
+					<td nowrap width="250px" height="20px" bgcolor="<%=MASTER_TABLE_FIELD%>" colspan="2">
 						<input type="radio" name="rdoTankaTekiyouKbn" value="0" onChange="afChangeTankaTekiyouKbn(0)">UP(率)</input>
 						<input type="radio" name="rdoTankaTekiyouKbn" value="1" onChange="afChangeTankaTekiyouKbn(1)">UP金額</input>
 						<input type="radio" name="rdoTankaTekiyouKbn" value="2" onChange="afChangeTankaTekiyouKbn(2)" checked>固定金額</input>

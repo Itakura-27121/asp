@@ -19,6 +19,7 @@
 '*                : 2005/09/14 Rev5.8.20 登録日付未設定レコードも明細表示対象にする by 安倍
 '*                : Rev 14.2.25  M_業者企業食材_承認履歴更新処理追加 by 森川
 '*                : Rev 19.3.28  No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
+'*                : Rev 21.10.21 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 %>
 <HTML>
@@ -119,35 +120,35 @@ function afChkMaisai()
 		apintIdx = 0;
 		while (apintIdx < document.frmMeisai.hidDispCnt.value )
 		{
-			if (((parent.fraMeisai.document.frmMeisai.txtHonbuTanKa(apintIdx).value!="") && (parent.fraMeisai.document.frmMeisai.txtTenpoTanKa(apintIdx).value==""))
-				|| ((parent.fraMeisai.document.frmMeisai.txtTenpoTanKa(apintIdx).value!="") && (parent.fraMeisai.document.frmMeisai.txtHonbuTanKa(apintIdx).value=="")))
+			if (((parent.fraMeisai.document.frmMeisai.txtHonbuTanKa[apintIdx].value!="") && (parent.fraMeisai.document.frmMeisai.txtTenpoTanKa[apintIdx].value==""))
+				|| ((parent.fraMeisai.document.frmMeisai.txtTenpoTanKa[apintIdx].value!="") && (parent.fraMeisai.document.frmMeisai.txtHonbuTanKa[apintIdx].value=="")))
 					{apFlg=1;}
 			//本部売価
-			if ((document.frmMeisai.txtHonbuTanKa(apintIdx).value != "") && (document.frmMeisai.txtHonbuTanKa(apintIdx).value != null))
+			if ((document.frmMeisai.txtHonbuTanKa[apintIdx].value != "") && (document.frmMeisai.txtHonbuTanKa[apintIdx].value != null))
 			{
-				if (afChkNumber(frmMeisai.txtHonbuTanKa(apintIdx),'本部売価',7,2,10,false,frmMeisai.hidSoubaKbn(apintIdx),1)==false)
+				if (afChkNumber(frmMeisai.txtHonbuTanKa[apintIdx],'本部売価',7,2,10,false,frmMeisai.hidSoubaKbn[apintIdx],1)==false)
 				{	
 					return false;
 				}
-				if (parseFloat(document.frmMeisai.txtHonbuTanKa(apintIdx).value) != parseFloat(document.frmMeisai.hidHonbuTanKa(apintIdx).value))
+				if (parseFloat(document.frmMeisai.txtHonbuTanKa[apintIdx].value) != parseFloat(document.frmMeisai.hidHonbuTanKa[apintIdx].value))
 				{
 					apintKousin = 1;
-					document.frmMeisai.hidUpData1(apintIdx).value = 1;
-					document.frmMeisai.hidUpData2(apintIdx).value = 1;
+					document.frmMeisai.hidUpData1[apintIdx].value = 1;
+					document.frmMeisai.hidUpData2[apintIdx].value = 1;
 				}
 			}
 			//店舗単価
-			if ((document.frmMeisai.txtTenpoTanKa(apintIdx).value != "") && (document.frmMeisai.txtTenpoTanKa(apintIdx).value != null))
+			if ((document.frmMeisai.txtTenpoTanKa[apintIdx].value != "") && (document.frmMeisai.txtTenpoTanKa[apintIdx].value != null))
 			{
-				if (afChkNumber(frmMeisai.txtTenpoTanKa(apintIdx),'店舗単価',7,2,10,false,frmMeisai.hidSoubaKbn(apintIdx),0)==false)
+				if (afChkNumber(frmMeisai.txtTenpoTanKa[apintIdx],'店舗単価',7,2,10,false,frmMeisai.hidSoubaKbn[apintIdx],0)==false)
 				{
 					return false;
 				}
-				if (parseFloat(document.frmMeisai.txtTenpoTanKa(apintIdx).value) != parseFloat(document.frmMeisai.hidTenpoTanKa(apintIdx).value))
+				if (parseFloat(document.frmMeisai.txtTenpoTanKa[apintIdx].value) != parseFloat(document.frmMeisai.hidTenpoTanKa[apintIdx].value))
 				{
 					apintKousin = 1;
-					document.frmMeisai.hidUpData1(apintIdx).value = 1;
-					document.frmMeisai.hidUpData2(apintIdx).value = 1;
+					document.frmMeisai.hidUpData1[apintIdx].value = 1;
+					document.frmMeisai.hidUpData2[apintIdx].value = 1;
 				}
 			}
 		
@@ -411,6 +412,7 @@ Sub asEditHTML()
 '*  更新履歴　: 2001/03/26 Ver 001 版数を001とする  by 白石
 '*  更新履歴　: 2001/05/18 Ver 002 単価アンマッチ時のbgcolor変更  by 田中
 '*  更新履歴　: 2005/08/10 Rev5.8.10 検索条件追加対応 by 安倍
+'*            : Rev 21.10.21 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 	Dim apintI			'ループカウンタ
 	Dim apstrColor		'bgcolor
@@ -675,7 +677,7 @@ Sub asEditHTML()
 				<INPUT type="hidden" name="hidKSyokuzai" value="<%= agvalTblData(0,apintI) %>">
 			</TD>
 			<!--業者食材名称-->
-			<TD noWrap width="28%" height="10px" colspan="2"><% = rtrim(agvalTblData(1,apintI)) %>
+			<TD style="word-break: break-all" width="28%" height="10px" colspan="2" ><% = rtrim(agvalTblData(1,apintI)) %>
 			</TD>
 			<!--業者新単価開始日-->
 			<TD noWrap width="8%" height="10px" rowspan="2">
@@ -708,12 +710,12 @@ Sub asEditHTML()
 				<input name="txtTenpoTanKa" maxlength="10" value="" style="width: 100%;height: 20px;text-align:right" onfocus="this.focus();">
 			</TD>
 			<!--企業略称-->
-			<TD rowspan=2 width="14%"><% = cfSetSpace(agvalTblData(10,apintI)) %>
+			<TD style="word-break: break-all" rowspan=2 width="14%"><% = cfSetSpace(agvalTblData(10,apintI)) %>
 			</TD>
 		</TR>
 		<TR height="10px" bgcolor="<% = apstrColor %>">
 			<!--規格-->
-			<TD noWrap width="18%" height="10px"><% = cfSetSpace(agvalTblData(2,apintI)) %>
+			<TD style="word-break: break-all" width="18%" height="10px"><% = cfSetSpace(agvalTblData(2,apintI)) %>
 			</TD>
 			<!--相場品-->
 			<TD noWrap width="10%" height="10px" align="center"><% = cfSetSpace(xTemp) %>
