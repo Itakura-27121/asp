@@ -419,6 +419,7 @@ Function afCreateSVGTanaoroshiItiranhyo2014_Jittana(  vKigyoCd,vstrJoinSql _
 '*      		: Rev 15.10.6 発注分類の開始日終了日の絞り込み判断を修正 by 森川
 '*              : Rev 18.2.22 No.17_082 未検品一覧、棚卸一覧表、棚卸記入表のタイムアウトエラー改善 (s-814) By 矢俣
 '*              : Rev 18.9.12 No.18_037 レスポンス改善(s-867) By 松尾
+'*              : Rev 21.10.26 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
 Dim xSql
 Dim xParameterList
@@ -469,8 +470,7 @@ afCreateSVGTanaoroshiItiranhyo2014_Jittana = False
 	xSql = xSql & "INSERT "
 	xSql = xSql & " INTO [SVG_棚卸一覧表2015] ("
 	xSql = xSql & "    [作成日時]"
-    xSql = xSql & "  , [SESSIONID]"
-	xSql = xSql & "  , [ｻｰﾊﾞｰ名]"
+    xSql = xSql & "  , [AspitID]"
 	xSql = xSql & "  , [企業CD]"
 	xSql = xSql & "  , [企業CDL]"
 	xSql = xSql & "  , [企業名称L]"
@@ -511,11 +511,10 @@ afCreateSVGTanaoroshiItiranhyo2014_Jittana = False
 	xSql = xSql & "  , [変換倍率]"
 	xSql = xSql & " ) "
 	xSql = xSql & " SELECT ? AS [作成日時] "
-	xSql = xSql & "      , ? AS [SESSIONID]"
-	xSql = xSql & "      , ? AS [ｻｰﾊﾞｰ名]"
+	xSql = xSql & "      , ? AS [AspitID]"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID:Nvarchar(60)
+
 	xSql = xSql & "      ,[G_棚卸F].[企業CD]"
 	xSql = xSql & "      , " & vstrItemKigyoCD_L & " AS [企業CDL]"
 	xSql = xSql & "      , " & vstrItemKigyoNM_L & " AS [企業名称L]"
@@ -1009,10 +1008,8 @@ afCreateSVGTanaoroshiItiranhyo2014_Jittana = False
     '■■■ WHERE句
     xSql = xSql & " WHERE [SVG_棚卸一覧表2015].[作成日時] = ? "
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
-    xSql = xSql & "   AND [SVG_棚卸一覧表2015].[SESSIONID] = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
-    xSql = xSql & "   AND [SVG_棚卸一覧表2015].[ｻｰﾊﾞｰ名] = ? "
-    Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
+    xSql = xSql & "   AND [SVG_棚卸一覧表2015].[AspitID] = ? "
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID:Nvarchar(60)
 	
 	Call csSQLMonitorLog("default_vbsfunction.asp", "  afCreateSVGTanaoroshiItiranhyo2014_Jittana",xSql,xParameterList)
 
@@ -1033,10 +1030,8 @@ afCreateSVGTanaoroshiItiranhyo2014_Jittana = False
     xSql = xSql & "DELETE FROM [SVG_棚卸一覧表2015] "
     xSql = xSql & " WHERE [作成日時] = ? "
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
-    xSql = xSql & "   AND [SESSIONID] = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
-    xSql = xSql & "   AND [ｻｰﾊﾞｰ名] = ? "
-    Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
+    xSql = xSql & "   AND [AspitID] = ? "
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID:Nvarchar(60)
 
     '行番号にNULLがセットされているレコードが削除対象
     xSql = xSql & "   AND 行番号 IS NULL "
@@ -1110,6 +1105,7 @@ Function afCreateSVGTanaoroshiItiranhyo2014_Rironchi(vKigyoCd _
 '*      		: Rev 15.10.6 発注分類の開始日終了日の絞り込み判断を修正 by 森川
 '*      		: Rev 16.2.2 レスポンス対応（実績データ取得部の条件追加） by 山村
 '*              : Rev 18.2.22 No.17_082 未検品一覧、棚卸一覧表、棚卸記入表のタイムアウトエラー改善 (s-814) By 矢俣
+'*              : Rev 21.10.26 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
 Dim xSql
 Dim xParameterList
@@ -1163,9 +1159,8 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
     xSql = ""
 	xSql = xSql & "INSERT "
 	xSql = xSql & " INTO [SVG_棚卸一覧表2015] ("
-	xSql = xSql & "  [SESSIONID]"
-	xSql = xSql & "  , [作成日時]"
-	xSql = xSql & "  , [ｻｰﾊﾞｰ名]"
+	xSql = xSql & "  [作成日時]"
+	xSql = xSql & "  , [AspitID]"
 	xSql = xSql & "  , [企業CD]"
 	xSql = xSql & "  , [企業CDL]"
 	xSql = xSql & "  , [企業名称L]"
@@ -1209,12 +1204,10 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
 	xSql = xSql & "  , [明細罫線ﾌﾗｸﾞ] "
 	xSql = xSql & "  , [最終棚卸日] "
 	xSql = xSql & " ) "
-	xSql = xSql & " SELECT ? AS [SESSIONID] "
-	xSql = xSql & "      , ? AS [作成日時]"
-	xSql = xSql & "      , ? AS [ｻｰﾊﾞｰ名]"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
+	xSql = xSql & " SELECT ? AS [作成日時] "
+	xSql = xSql & "      , ? AS [AspitID]"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID:Nvarchar(60)
 	xSql = xSql & "      ,[TMP_在庫F].[企業CD]"
 	xSql = xSql & "      , " & vstrItemKigyoCD_L & " AS [企業CDL]"
 	xSql = xSql & "      , " & vstrItemKigyoNM_L & " AS [企業名称L]"
@@ -1680,9 +1673,8 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
     xSql = ""
 	xSql = xSql & "INSERT"
 	xSql = xSql & " INTO [WG_棚卸一覧食材2015] ("
-	xSql = xSql & "   [SESSIONID]"
-	xSql = xSql & "   , [作成日時]"
-	xSql = xSql & "   , [サーバー名]"
+	xSql = xSql & "   [作成日時]"
+	xSql = xSql & "   , [AspitID]"
 	xSql = xSql & "   , [企業CD]"
 	xSql = xSql & "   , [店舗CD]"
 	xSql = xSql & "   , [部門CD]"
@@ -1690,9 +1682,8 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
 	xSql = xSql & "   , [最終棚卸日]"
 	xSql = xSql & " )"
 	xSql = xSql & " SELECT"
-	xSql = xSql & "   [SESSIONID]"
-	xSql = xSql & "   , [作成日時]"
-	xSql = xSql & "   , [サーバー名]"
+	xSql = xSql & "   [作成日時]"
+	xSql = xSql & "   , [AspitID]"
 	xSql = xSql & "   , [企業CD]"
 	xSql = xSql & "   , [店舗CD]"
 	xSql = xSql & "   , [部門CD]"
@@ -1701,19 +1692,16 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
 	Call xParameterList.AddVarchar(vStrShimeYMD, 10)             '締年月日   ,varchar(10)
 	xSql = xSql & " FROM"
 	xSql = xSql & "   SVG_棚卸一覧表2015"	
-    xSql = xSql & " WHERE SVG_棚卸一覧表2015.[SESSIONID] = ?"
-    xSql = xSql & "   AND SVG_棚卸一覧表2015.[作成日時] = ?"
-    xSql = xSql & "   AND SVG_棚卸一覧表2015.[ｻｰﾊﾞｰ名] = ?"
+    xSql = xSql & " WHERE SVG_棚卸一覧表2015.[作成日時] = ?"
+    xSql = xSql & "   AND SVG_棚卸一覧表2015.[AspitID] = ?"
     xSql = xSql & "   AND SVG_棚卸一覧表2015.[企業CD] = ? "
     xSql = xSql & "   AND SVG_棚卸一覧表2015.[理論値ﾌﾗｸﾞ] = 1 "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID , nvarchar(60)
 	Call xParameterList.AddNumeric(vKigyoCd, 8, 0)                  '企業CD  , numeric(8,0)
 	xSql = xSql & " GROUP BY"
-	xSql = xSql & "   [SESSIONID]"
-	xSql = xSql & "   , [作成日時]"
-	xSql = xSql & "   , [サーバー名]"
+	xSql = xSql & "   [作成日時]"
+	xSql = xSql & "   , [AspitID]"
 	xSql = xSql & "   , [企業CD]"
 	xSql = xSql & "   , [店舗CD]"
 	xSql = xSql & "   , [部門CD]"
@@ -1760,13 +1748,11 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
     xSql = xSql & "   AND S_仕入伝票HF.店舗CD IN ("
     xSql = xSql &        " SELECT 店舗CD "
     xSql = xSql &        " FROM [WG_棚卸一覧食材2015] WITH(NOLOCK) "
-    xSql = xSql &        " WHERE WG_棚卸一覧食材2015.[SESSIONID] = ?"
-    xSql = xSql &        "  AND WG_棚卸一覧食材2015.[作成日時] = ?"
-    xSql = xSql &        "  AND WG_棚卸一覧食材2015.[ｻｰﾊﾞｰ名] = ?"
+    xSql = xSql &        " WHERE WG_棚卸一覧食材2015.[作成日時] = ?"
+    xSql = xSql &        "  AND WG_棚卸一覧食材2015.[AspitID] = ?"
     xSql = xSql &        "  AND WG_棚卸一覧食材2015.[企業CD] = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID , nvarchar(60)
 	Call xParameterList.AddNumeric(vKigyoCd, 8, 0)                  '企業CD  , numeric(8,0)
 	xSql = xSql &        ")"    
     xSql = xSql & "   AND S_仕入伝票HF.精算仕入日 BETWEEN ? AND ?" 
@@ -1776,13 +1762,11 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
     xSql = xSql & "    AND EXISTS "
     xSql = xSql & "      ( SELECT * "
     xSql = xSql & "          FROM [WG_棚卸一覧食材2015] WITH(NOLOCK) "
-    xSql = xSql & "        WHERE WG_棚卸一覧食材2015.[SESSIONID] = ?"
-    xSql = xSql & "          AND WG_棚卸一覧食材2015.[作成日時] = ?"
-    xSql = xSql & "          AND WG_棚卸一覧食材2015.[ｻｰﾊﾞｰ名] = ?"
+    xSql = xSql & "        WHERE WG_棚卸一覧食材2015.[作成日時] = ?"
+    xSql = xSql & "          AND WG_棚卸一覧食材2015.[AspitID] = ?"
     xSql = xSql & "          AND WG_棚卸一覧食材2015.[企業CD] = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID , nvarchar(60)
 	Call xParameterList.AddNumeric(vKigyoCd, 8, 0)                  '企業CD  , numeric(8,0)
     xSql = xSql & "        AND WG_棚卸一覧食材2015.[企業CD]     = S_仕入伝票HF.企業CD "
     xSql = xSql & "        AND WG_棚卸一覧食材2015.[店舗CD]     = S_仕入伝票HF.店舗CD "
@@ -1815,13 +1799,11 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
     xSql = xSql & " SET 棚卸数 = 棚卸数 + 理論値tbl.仕入数量 "
     xSql = xsql & "   , 棚卸金額 = 棚卸金額 + (理論値tbl.仕入数量 * 棚卸単価) "
     xSql = xSql & " FROM #一時テーブル 理論値tbl "   
-    xSql = xSql & " WHERE SVG_棚卸一覧表2015.[SESSIONID] = ?"
-    xSql = xSql & "   AND SVG_棚卸一覧表2015.[作成日時] = ?"
-    xSql = xSql & "   AND SVG_棚卸一覧表2015.[ｻｰﾊﾞｰ名] = ?"
+    xSql = xSql & " WHERE SVG_棚卸一覧表2015.[作成日時] = ?"
+    xSql = xSql & "   AND SVG_棚卸一覧表2015.[AspitID] = ?"
     xSql = xSql & "   AND SVG_棚卸一覧表2015.[企業CD] = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID , nvarchar(60)
 	Call xParameterList.AddNumeric(vKigyoCd, 8, 0)                  '企業CD  , numeric(8,0)
 	xSql = xSql & "  AND SVG_棚卸一覧表2015.店舗CD = 理論値tbl.店舗CD"
 	xSql = xSql & "  AND SVG_棚卸一覧表2015.部門CD = 理論値tbl.部門CD"
@@ -1866,13 +1848,11 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
     xSql = xSql & "   AND G_生産入庫F.店舗CD IN ("
     xSql = xSql &        " SELECT 店舗CD "
     xSql = xSql &        " FROM [WG_棚卸一覧食材2015] WITH(NOLOCK) "
-    xSql = xSql &        " WHERE WG_棚卸一覧食材2015.[SESSIONID] = ?"
-    xSql = xSql &        "  AND WG_棚卸一覧食材2015.[作成日時] = ?"
-    xSql = xSql &        "  AND WG_棚卸一覧食材2015.[ｻｰﾊﾞｰ名] = ?"
+    xSql = xSql &        " WHERE WG_棚卸一覧食材2015.[作成日時] = ?"
+    xSql = xSql &        "  AND WG_棚卸一覧食材2015.[AspitID] = ?"
     xSql = xSql &        "  AND WG_棚卸一覧食材2015.[企業CD] = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID , nvarchar(60)
 	Call xParameterList.AddNumeric(vKigyoCd, 8, 0)                  '企業CD  , numeric(8,0)
 	xSql = xSql &        ")"    
     xSql = xSql & "   AND G_生産入庫F.生産日 BETWEEN ? AND ?" 
@@ -1883,13 +1863,11 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
    xSql = xSql & "    WHERE EXISTS "
     xSql = xSql & "       ( SELECT * "
     xSql = xSql & "           FROM WG_棚卸一覧食材2015  WITH(NOLOCK)"
-    xSql = xSql & "          WHERE WG_棚卸一覧食材2015.[SESSIONID] = ?"
-    xSql = xSql & "            AND WG_棚卸一覧食材2015.[作成日時] = ?"
-    xSql = xSql & "            AND WG_棚卸一覧食材2015.[ｻｰﾊﾞｰ名] = ?"
+    xSql = xSql & "          WHERE WG_棚卸一覧食材2015.[作成日時] = ?"
+    xSql = xSql & "            AND WG_棚卸一覧食材2015.[AspitID] = ?"
     xSql = xSql & "            AND WG_棚卸一覧食材2015.[企業CD] = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID , nvarchar(60)
 	Call xParameterList.AddNumeric(vKigyoCd, 8, 0)                  '企業CD  , numeric(8,0)
     xSql = xSql & "        AND WG_棚卸一覧食材2015.[企業CD]     = G_生産入庫F.企業CD "
     xSql = xSql & "        AND WG_棚卸一覧食材2015.[店舗CD]     = G_生産入庫F.店舗CD "
@@ -1907,13 +1885,11 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
 	xSql = xSql & "      , G_生産入庫F.企業食材CD"
     xSql = xSql & "  ) 理論値tbl "
     
-    xSql = xSql & " WHERE SVG_棚卸一覧表2015.[SESSIONID] = ?"
-    xSql = xSql & "   AND SVG_棚卸一覧表2015.[作成日時] = ?"
-    xSql = xSql & "   AND SVG_棚卸一覧表2015.[ｻｰﾊﾞｰ名] = ?"
+    xSql = xSql & " WHERE SVG_棚卸一覧表2015.[作成日時] = ?"
+    xSql = xSql & "   AND SVG_棚卸一覧表2015.[AspitID] = ?"
     xSql = xSql & "   AND SVG_棚卸一覧表2015.[企業CD] = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID , nvarchar(60)
 	Call xParameterList.AddNumeric(vKigyoCd, 8, 0)                  '企業CD  , numeric(8,0)
 	xSql = xSql & "  AND SVG_棚卸一覧表2015.店舗CD = 理論値tbl.店舗CD"
 	xSql = xSql & "  AND SVG_棚卸一覧表2015.部門CD = 理論値tbl.部門CD"
@@ -1959,13 +1935,11 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
     xSql = xSql & "   AND G_出庫F.店舗CD IN ("
     xSql = xSql &        " SELECT 店舗CD "
     xSql = xSql &        " FROM [WG_棚卸一覧食材2015] WITH(NOLOCK) "
-    xSql = xSql &        " WHERE WG_棚卸一覧食材2015.[SESSIONID] = ?"
-    xSql = xSql &        "  AND WG_棚卸一覧食材2015.[作成日時] = ?"
-    xSql = xSql &        "  AND WG_棚卸一覧食材2015.[ｻｰﾊﾞｰ名] = ?"
+    xSql = xSql &        " WHERE WG_棚卸一覧食材2015.[作成日時] = ?"
+    xSql = xSql &        "  AND WG_棚卸一覧食材2015.[AspitID] = ?"
     xSql = xSql &        "  AND WG_棚卸一覧食材2015.[企業CD] = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID , nvarchar(60)
 	Call xParameterList.AddNumeric(vKigyoCd, 8, 0)                  '企業CD  , numeric(8,0)
 	xSql = xSql &        ")"    
     xSql = xSql & "   AND G_出庫F.出庫日 BETWEEN ? AND ?" 
@@ -1974,13 +1948,11 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
 	xSql = xSql &     ") AS G_出庫F"   
 
    	xSql = xSql & "   INNER JOIN [WG_棚卸一覧食材2015]  WITH(NOLOCK)"
-    xSql = xSql & "          ON WG_棚卸一覧食材2015.[SESSIONID] = ?"
-    xSql = xSql & "         AND WG_棚卸一覧食材2015.[作成日時] = ? "
-    xSql = xSql & "         AND WG_棚卸一覧食材2015.[ｻｰﾊﾞｰ名] = ?"
+    xSql = xSql & "          ON WG_棚卸一覧食材2015.[作成日時] = ?"
+    xSql = xSql & "         AND WG_棚卸一覧食材2015.[AspitID] = ? "
     xSql = xSql & "         AND WG_棚卸一覧食材2015.[企業CD] = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID , nvarchar(60)
 	Call xParameterList.AddNumeric(vKigyoCd, 8, 0)                  '企業CD  , numeric(8,0)
     xSql = xSql & "         AND WG_棚卸一覧食材2015.企業CD     = G_出庫F.企業CD "
     xSql = xSql & "         AND WG_棚卸一覧食材2015.店舗CD     = G_出庫F.店舗CD "
@@ -2016,13 +1988,11 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
 	xSql = xSql & "      ,G_出庫F.[企業食材CD]"    
     xSql = xSql & "   ) 理論値tbl "
 
-    xSql = xSql & " WHERE SVG_棚卸一覧表2015.[SESSIONID] = ?"
-    xSql = xSql & "   AND SVG_棚卸一覧表2015.[作成日時] = ?"
-    xSql = xSql & "   AND SVG_棚卸一覧表2015.[ｻｰﾊﾞｰ名] = ?"
+    xSql = xSql & " WHERE SVG_棚卸一覧表2015.[作成日時] = ?"
+    xSql = xSql & "   AND SVG_棚卸一覧表2015.[AspitID] = ?"
     xSql = xSql & "   AND SVG_棚卸一覧表2015.[企業CD] = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID , nvarchar(60)
 	Call xParameterList.AddNumeric(vKigyoCd, 8, 0)                  '企業CD  , numeric(8,0)
 	xSql = xSql & "  AND SVG_棚卸一覧表2015.店舗CD = 理論値tbl.店舗CD"
 	xSql = xSql & "  AND SVG_棚卸一覧表2015.部門CD = 理論値tbl.部門CD"
@@ -2068,13 +2038,11 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
     xSql = xSql & "   AND G_振替F.振替先店舗CD IN ("
     xSql = xSql &        " SELECT 店舗CD "
     xSql = xSql &        " FROM [WG_棚卸一覧食材2015] WITH(NOLOCK) "
-    xSql = xSql &        " WHERE WG_棚卸一覧食材2015.[SESSIONID] = ?"
-    xSql = xSql &        "  AND WG_棚卸一覧食材2015.[作成日時] = ?"
-    xSql = xSql &        "  AND WG_棚卸一覧食材2015.[ｻｰﾊﾞｰ名] = ?"
+    xSql = xSql &        " WHERE WG_棚卸一覧食材2015.[作成日時] = ?"
+    xSql = xSql &        "  AND WG_棚卸一覧食材2015.[AspitID] = ?"
     xSql = xSql &        "  AND WG_棚卸一覧食材2015.[企業CD] = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID , nvarchar(60)
 	Call xParameterList.AddNumeric(vKigyoCd, 8, 0)                  '企業CD  , numeric(8,0)
 	xSql = xSql &        ")"    
     xSql = xSql & "   AND G_振替F.振替日 BETWEEN ? AND ?" 
@@ -2085,13 +2053,11 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
     xSql = xSql & "   WHERE EXISTS "
     xSql = xSql & "      ( SELECT * "
     xSql = xSql & "          FROM [WG_棚卸一覧食材2015]  WITH(NOLOCK)"
-    xSql = xSql & "        WHERE WG_棚卸一覧食材2015.[SESSIONID] = ?"
-    xSql = xSql & "          AND WG_棚卸一覧食材2015.[作成日時] = ?"
-    xSql = xSql & "          AND WG_棚卸一覧食材2015.[ｻｰﾊﾞｰ名] = ?"
+    xSql = xSql & "        WHERE WG_棚卸一覧食材2015.[作成日時] = ?"
+    xSql = xSql & "          AND WG_棚卸一覧食材2015.[AspitID] = ?"
     xSql = xSql & "          AND WG_棚卸一覧食材2015.[企業CD] = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID , nvarchar(60)
 	Call xParameterList.AddNumeric(vKigyoCd, 8, 0)                  '企業CD  , numeric(8,0)
     xSql = xSql & "        AND WG_棚卸一覧食材2015.[企業CD]     = TMP_振替入庫.企業CD "
     xSql = xSql & "        AND WG_棚卸一覧食材2015.[店舗CD]     = TMP_振替入庫.振替先店舗CD "
@@ -2138,13 +2104,11 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
 	xSql = xSql & "      , TMP_振替入庫.企業食材CD"
     
     xSql = xSql & "  ) 理論値tbl "
-    xSql = xSql & " WHERE SVG_棚卸一覧表2015.[SESSIONID] = ?"
-    xSql = xSql & "   AND SVG_棚卸一覧表2015.[作成日時] = ?"
-    xSql = xSql & "   AND SVG_棚卸一覧表2015.[ｻｰﾊﾞｰ名] = ?"
+    xSql = xSql & " WHERE SVG_棚卸一覧表2015.[作成日時] = ?"
+    xSql = xSql & "   AND SVG_棚卸一覧表2015.[AspitID] = ?"
 	xSql = xSql & "   AND SVG_棚卸一覧表2015.[企業CD] = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID , nvarchar(60)
 	Call xParameterList.AddNumeric(vKigyoCd, 8, 0)                  '企業CD  , numeric(8,0)
 	xSql = xSql & "   AND SVG_棚卸一覧表2015.店舗CD = 理論値tbl.振替先店舗CD"
 	xSql = xSql & "   AND SVG_棚卸一覧表2015.部門CD = 理論値tbl.振替先部門CD"
@@ -2188,13 +2152,11 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
     xSql = xSql & "   AND G_振替F.振替元店舗CD IN ("
     xSql = xSql &        " SELECT 店舗CD "
     xSql = xSql &        " FROM [WG_棚卸一覧食材2015] WITH(NOLOCK) "
-    xSql = xSql &        " WHERE WG_棚卸一覧食材2015.[SESSIONID] = ?"
-    xSql = xSql &        "  AND WG_棚卸一覧食材2015.[作成日時] = ?"
-    xSql = xSql &        "  AND WG_棚卸一覧食材2015.[ｻｰﾊﾞｰ名] = ?"
+    xSql = xSql &        " WHERE WG_棚卸一覧食材2015.[作成日時] = ?"
+    xSql = xSql &        "  AND WG_棚卸一覧食材2015.[AspitID] = ?"
     xSql = xSql &        "  AND WG_棚卸一覧食材2015.[企業CD] = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID , nvarchar(60)
 	Call xParameterList.AddNumeric(vKigyoCd, 8, 0)                  '企業CD  , numeric(8,0)
 	xSql = xSql &        ")"    
     xSql = xSql & "   AND G_振替F.振替日 BETWEEN ? AND ?" 
@@ -2205,13 +2167,11 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
     xSql = xSql & "   WHERE EXISTS "
     xSql = xSql & "      ( SELECT * "
     xSql = xSql & "          FROM [WG_棚卸一覧食材2015]  WITH(NOLOCK)"
-    xSql = xSql & "        WHERE WG_棚卸一覧食材2015.[SESSIONID] = ?"
-    xSql = xSql & "          AND WG_棚卸一覧食材2015.[作成日時] = ?"
-    xSql = xSql & "          AND WG_棚卸一覧食材2015.[ｻｰﾊﾞｰ名] = ?"
+    xSql = xSql & "        WHERE WG_棚卸一覧食材2015.[作成日時] = ?"
+    xSql = xSql & "          AND WG_棚卸一覧食材2015.[AspitID] = ?"
     xSql = xSql & "          AND WG_棚卸一覧食材2015.[企業CD] = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID , nvarchar(60)
 	Call xParameterList.AddNumeric(vKigyoCd, 8, 0)                  '企業CD  , numeric(8,0)
     xSql = xSql & "        AND WG_棚卸一覧食材2015.[企業CD]     = TMP_振替出庫.企業CD "
     xSql = xSql & "        AND WG_棚卸一覧食材2015.[店舗CD]     = TMP_振替出庫.振替元店舗CD "
@@ -2259,13 +2219,11 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
 
     xSql = xSql & "  ) 理論値tbl "
     
-    xSql = xSql & " WHERE SVG_棚卸一覧表2015.[SESSIONID] = ?"
-    xSql = xSql & "   AND SVG_棚卸一覧表2015.[作成日時] = ?"
-    xSql = xSql & "   AND SVG_棚卸一覧表2015.[ｻｰﾊﾞｰ名] = ?"
+    xSql = xSql & " WHERE SVG_棚卸一覧表2015.[作成日時] = ?"
+    xSql = xSql & "   AND SVG_棚卸一覧表2015.[AspitID] = ?"
     xSql = xSql & "   AND SVG_棚卸一覧表2015.[企業CD] = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID , nvarchar(60)
 	Call xParameterList.AddNumeric(vKigyoCd, 8, 0)                  '企業CD  , numeric(8,0)
 	xSql = xSql & "  AND SVG_棚卸一覧表2015.店舗CD = 理論値tbl.振替元店舗CD"
 	xSql = xSql & "  AND SVG_棚卸一覧表2015.部門CD = 理論値tbl.振替元部門CD"
@@ -2310,13 +2268,11 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
     xSql = xSql & "   AND G_食材廃棄F.店舗CD IN ("
     xSql = xSql &        " SELECT 店舗CD "
     xSql = xSql &        " FROM [WG_棚卸一覧食材2015] WITH(NOLOCK) "
-    xSql = xSql &        " WHERE WG_棚卸一覧食材2015.[SESSIONID] = ?"
-    xSql = xSql &        "  AND WG_棚卸一覧食材2015.[作成日時] = ?"
-    xSql = xSql &        "  AND WG_棚卸一覧食材2015.[ｻｰﾊﾞｰ名] = ?"
+    xSql = xSql &        " WHERE WG_棚卸一覧食材2015.[作成日時] = ?"
+    xSql = xSql &        "  AND WG_棚卸一覧食材2015.[AspitID] = ?"
     xSql = xSql &        "  AND WG_棚卸一覧食材2015.[企業CD] = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID , nvarchar(60)
 	Call xParameterList.AddNumeric(vKigyoCd, 8, 0)                  '企業CD  , numeric(8,0)
 	xSql = xSql &        ")"    
     xSql = xSql & "   AND G_食材廃棄F.廃棄日 BETWEEN ? AND ?" 
@@ -2325,13 +2281,11 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
 	xSql = xSql &     ") AS G_食材廃棄F"   
 
     xSql = xSql & "  INNER JOIN [WG_棚卸一覧食材2015]  WITH(NOLOCK)"
-    xSql = xSql & "           ON WG_棚卸一覧食材2015.[SESSIONID] = ?"
-    xSql = xSql & "          AND WG_棚卸一覧食材2015.[作成日時] = ?"
-    xSql = xSql & "          AND WG_棚卸一覧食材2015.[ｻｰﾊﾞｰ名] = ?"
+    xSql = xSql & "           ON WG_棚卸一覧食材2015.[作成日時] = ?"
+    xSql = xSql & "          AND WG_棚卸一覧食材2015.[AspitID] = ?"
     xSql = xSql & "          AND WG_棚卸一覧食材2015.[企業CD] = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID , nvarchar(60)
 	Call xParameterList.AddNumeric(vKigyoCd, 8, 0)                  '企業CD  , numeric(8,0)
     xSql = xSql & "        AND WG_棚卸一覧食材2015.[企業CD]     = G_食材廃棄F.企業CD "
     xSql = xSql & "        AND WG_棚卸一覧食材2015.[店舗CD]     = G_食材廃棄F.店舗CD "
@@ -2368,13 +2322,11 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
 	xSql = xSql & "      , G_食材廃棄F.企業食材CD"
     xSql = xSql & "  ) 理論値tbl "
     
-    xSql = xSql & " WHERE SVG_棚卸一覧表2015.[SESSIONID] = ?"
-    xSql = xSql & "   AND SVG_棚卸一覧表2015.[作成日時] = ?"
-    xSql = xSql & "   AND SVG_棚卸一覧表2015.[ｻｰﾊﾞｰ名] = ?"
+    xSql = xSql & " WHERE SVG_棚卸一覧表2015.[作成日時] = ?"
+    xSql = xSql & "   AND SVG_棚卸一覧表2015.[AspitID] = ?"
     xSql = xSql & "   AND SVG_棚卸一覧表2015.[企業CD] = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID , nvarchar(60)
 	Call xParameterList.AddNumeric(vKigyoCd, 8, 0)                  '企業CD  , numeric(8,0)
 	xSql = xSql & "  AND SVG_棚卸一覧表2015.店舗CD = 理論値tbl.店舗CD"
 	xSql = xSql & "  AND SVG_棚卸一覧表2015.部門CD = 理論値tbl.部門CD"
@@ -2399,12 +2351,10 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
     xParameterList.Clear()
     xSql = ""
     xSql = xSql & " DELETE SVG_棚卸一覧表2015 "
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & "   AND [作成日時] = ?"
-    xSql = xSql & "   AND [ｻｰﾊﾞｰ名] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & "   AND [AspitID] = ?"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID , nvarchar(60)
     xSql = xSql & "   AND [理論値ﾌﾗｸﾞ] = 1 "
     xSql = xSql & "   AND [棚卸数] <= 0 "
     
@@ -2585,6 +2535,7 @@ Function afCreateSVGTanaoroshiItiranhyo2014_KigyoKei()
 '*  備考        :
 '*  更新履歴    : Rev 15.2.4 新規作成 by 藤本
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 21.10.26 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
 Dim xSql
 Dim xParameterList
@@ -2599,9 +2550,8 @@ afCreateSVGTanaoroshiItiranhyo2014_KigyoKei = False
     xSql = ""
 	xSql = xSql & "INSERT "
 	xSql = xSql & " INTO [SVG_棚卸一覧表2015] ("
-	xSql = xSql & "  [SESSIONID]"
-	xSql = xSql & "  , [作成日時]"
-	xSql = xSql & "  , [ｻｰﾊﾞｰ名]"
+	xSql = xSql & "  [作成日時]"
+	xSql = xSql & "  , [AspitID]"
 	xSql = xSql & "  , [企業CD]"
 	xSql = xSql & "  , [企業CDL]"
 	xSql = xSql & "  , [企業名称L]"
@@ -2634,9 +2584,8 @@ afCreateSVGTanaoroshiItiranhyo2014_KigyoKei = False
 	xSql = xSql & "  , [単位名称]"
 	xSql = xSql & "  , [変換倍率]"
 	xSql = xSql & " ) "
-	xSql = xSql & " SELECT TMP_棚卸一覧表2015.[SESSIONID] "
-	xSql = xSql & "      , TMP_棚卸一覧表2015.[作成日時]"
-	xSql = xSql & "      , TMP_棚卸一覧表2015.[ｻｰﾊﾞｰ名]"
+	xSql = xSql & " SELECT TMP_棚卸一覧表2015.[作成日時] "
+	xSql = xSql & "      , TMP_棚卸一覧表2015.[AspitID]"
 	xSql = xSql & "      , TMP_棚卸一覧表2015.[企業CD]"
 	xSql = xSql & "      , TMP_棚卸一覧表2015.[企業CDL]"
 	xSql = xSql & "      , TMP_棚卸一覧表2015.[企業名称L]"
@@ -2675,9 +2624,8 @@ afCreateSVGTanaoroshiItiranhyo2014_KigyoKei = False
 	xSql = xSql & "      ,TMP_棚卸一覧表2015.[変換倍率]"
 	xSql = xSql & " FROM ( "
 	xSql = xSql & "         SELECT " 
-	xSql = xSql & "            [SESSIONID]"
-	xSql = xSql & "           ,[作成日時]"
-	xSql = xSql & "           ,[ｻｰﾊﾞｰ名]"
+	xSql = xSql & "            [作成日時]"
+	xSql = xSql & "           ,[AspitID]"
 	xSql = xSql & "           ,[企業CD]"
 	xSql = xSql & "           ,[企業CDL]"
 	xSql = xSql & "           ,[企業名称L]"
@@ -2699,9 +2647,8 @@ afCreateSVGTanaoroshiItiranhyo2014_KigyoKei = False
 	xSql = xSql & "           ,[変換倍率]"
 	xSql = xSql & "         FROM SVG_棚卸一覧表2015 "
 	xSql = xSql & "         GROUP BY "
-	xSql = xSql & "            [SESSIONID]"
-	xSql = xSql & "           ,[作成日時]"
-	xSql = xSql & "           ,[ｻｰﾊﾞｰ名]"
+	xSql = xSql & "            [作成日時]"
+	xSql = xSql & "           ,[AspitID]"
 	xSql = xSql & "           ,[企業CD]"
 	xSql = xSql & "           ,[企業CDL]"
 	xSql = xSql & "           ,[企業名称L]"
@@ -2722,18 +2669,16 @@ afCreateSVGTanaoroshiItiranhyo2014_KigyoKei = False
 	xSql = xSql & "       ) TMP_棚卸一覧表2015 "
 	xSql = xSql & " INNER JOIN ( "
 	xSql = xSql & "         SELECT " 
-	xSql = xSql & "            [SESSIONID]"
-	xSql = xSql & "           ,[作成日時]"
-	xSql = xSql & "           ,[ｻｰﾊﾞｰ名]"
+	xSql = xSql & "            [作成日時]"
+	xSql = xSql & "           ,[AspitID]"
 	xSql = xSql & "           ,[企業CD]"
 	xSql = xSql & "           ,[企業食材CD]"
 	xSql = xSql & "           ,SUM([店舗部門単位棚卸金額]) AS 合計棚卸金額"
 	xSql = xSql & "           ,SUM([店舗部門単位実棚卸金額]) AS 合計実棚卸金額"
 	xSql = xSql & "         FROM ( "
 	xSql = xSql & "                 SELECT " 
-	xSql = xSql & "                    [SESSIONID]"
-	xSql = xSql & "                   ,[作成日時]"
-	xSql = xSql & "                   ,[ｻｰﾊﾞｰ名]"
+	xSql = xSql & "                    [作成日時]"
+	xSql = xSql & "                   ,[AspitID]"
 	xSql = xSql & "                   ,[企業CD]"
 	xSql = xSql & "                   ,[店舗CD]"
 	xSql = xSql & "                   ,[部門CD]"
@@ -2742,9 +2687,8 @@ afCreateSVGTanaoroshiItiranhyo2014_KigyoKei = False
 	xSql = xSql & "                   ,[実棚卸金額] AS 店舗部門単位実棚卸金額"
 	xSql = xSql & "                 FROM SVG_棚卸一覧表2015 "
 	xSql = xSql & "                 GROUP BY "
-	xSql = xSql & "                    [SESSIONID]"
-	xSql = xSql & "                   ,[作成日時]"
-	xSql = xSql & "                   ,[ｻｰﾊﾞｰ名]"
+	xSql = xSql & "                    [作成日時]"
+	xSql = xSql & "                   ,[AspitID]"
 	xSql = xSql & "                   ,[企業CD]"
 	xSql = xSql & "                   ,[店舗CD]"
 	xSql = xSql & "                   ,[部門CD]"
@@ -2753,23 +2697,19 @@ afCreateSVGTanaoroshiItiranhyo2014_KigyoKei = False
 	xSql = xSql & "                   ,[実棚卸金額] "
 	xSql = xSql & "               ) 店舗部門単位集約 "
 	xSql = xSql & "         GROUP BY "
-	xSql = xSql & "            [SESSIONID]"
-	xSql = xSql & "           ,[作成日時]"
-	xSql = xSql & "           ,[ｻｰﾊﾞｰ名]"
+	xSql = xSql & "            [作成日時]"
+	xSql = xSql & "           ,[AspitID]"
 	xSql = xSql & "           ,[企業CD]"
 	xSql = xSql & "           ,[企業食材CD]"
 	xSql = xSql & "  ) TMP_棚卸一覧表2015_食材 "
-	xSql = xSql & "   ON TMP_棚卸一覧表2015_食材.[SESSIONID]  = TMP_棚卸一覧表2015.[SESSIONID] "
-	xSql = xSql & "  AND TMP_棚卸一覧表2015_食材.[作成日時]   = TMP_棚卸一覧表2015.[作成日時]"
-	xSql = xSql & "  AND TMP_棚卸一覧表2015_食材.[ｻｰﾊﾞｰ名]    = TMP_棚卸一覧表2015.[ｻｰﾊﾞｰ名]"
+	xSql = xSql & "   ON TMP_棚卸一覧表2015_食材.[作成日時]  = TMP_棚卸一覧表2015.[作成日時] "
+	xSql = xSql & "  AND TMP_棚卸一覧表2015_食材.[AspitID]   = TMP_棚卸一覧表2015.[AspitID]"
 	xSql = xSql & "  AND TMP_棚卸一覧表2015_食材.[企業CD]     = TMP_棚卸一覧表2015.[企業CD] "
 	xSql = xSql & "  AND TMP_棚卸一覧表2015_食材.[企業食材CD] = TMP_棚卸一覧表2015.[企業食材CD] "
-    xSql = xSql & "  WHERE TMP_棚卸一覧表2015.[SESSIONID] = ?"
+    xSql = xSql & "  WHERE TMP_棚卸一覧表2015.[作成日時] = ?"
     xSql = xSql & "    AND TMP_棚卸一覧表2015.[作成日時] = ?"
-    xSql = xSql & "    AND TMP_棚卸一覧表2015.[ｻｰﾊﾞｰ名] = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'ｻｰﾊﾞｰ名    , varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID , nvarchar(60)
 
 	Call csSQLMonitorLog("default_vbsfunction.asp", "  afCreateSVGTanaoroshiItiranhyo2014_KigyoKei",xSql,xParameterList)
 	Call csMonitorLog("default_vbsfunction.asp", "  afCreateSVGTanaoroshiItiranhyo2014_KigyoKei( IN)")
@@ -2802,6 +2742,7 @@ Function afDeleteSVGTanaoroshiItiranhyo2014_KigyoShoKei()
 '*  備考        :
 '*  更新履歴    : Rev 15.2.4 新規作成 by 藤本
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 21.10.26 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
 Dim xSql
 Dim xParameterList
@@ -2815,13 +2756,11 @@ afDeleteSVGTanaoroshiItiranhyo2014_KigyoShoKei = False
     'SQL文
     xSql = ""
 	xSql = xSql & "DELETE FROM [SVG_棚卸一覧表2015] "
-    xSql = xSql & "  WHERE [SESSIONID] = ?"
-    xSql = xSql & "    AND [作成日時] = ?"
-    xSql = xSql & "    AND [ｻｰﾊﾞｰ名] = ? "
+    xSql = xSql & "  WHERE [作成日時] = ?"
+    xSql = xSql & "    AND [AspitID] = ?"
     xSql = xSql & "    AND [店舗CD] <> 99999 "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'ｻｰﾊﾞｰ名    , varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID , nvarchar(60)
     
     'DELETE実行
     
@@ -2854,6 +2793,7 @@ Function afUpdateWork_RowNumber()
 '*  備考        :
 '*  更新履歴    : Rev 15.2.4 新規作成 by 藤本
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 21.10.26 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -2869,8 +2809,8 @@ Function afUpdateWork_RowNumber()
     xSql = xSql & " [行番号] = TMP.行番号"
     xSql = xSql & " FROM"
     xSql = xSql & "(SELECT"
-    xSql = xSql & "      [SVG_棚卸一覧表2015].[SESSIONID]"
-    xSql = xSql & "    , [SVG_棚卸一覧表2015].[作成日時]"
+    xSql = xSql & "      [SVG_棚卸一覧表2015].[作成日時]"
+    xSql = xSql & "    , [SVG_棚卸一覧表2015].[AspitID]"
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[企業CD]"
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[店舗CD] "
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[部門CD] "
@@ -2901,20 +2841,16 @@ Function afUpdateWork_RowNumber()
     xSql = xSql & "        , [SVG_棚卸一覧表2015].[単位CD] "
     xSql = xSql & "    ) AS 行番号"
     xSql = xSql & " FROM [SVG_棚卸一覧表2015]"
-    xSql = xSql & " WHERE [SVG_棚卸一覧表2015].[SESSIONID] = ?"
-    xSql = xSql & " AND [SVG_棚卸一覧表2015].[作成日時] = ?"
-    xSql = xSql & " AND [SVG_棚卸一覧表2015].[ｻｰﾊﾞｰ名] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
+    xSql = xSql & " WHERE [SVG_棚卸一覧表2015].[作成日時] = ?"
+    xSql = xSql & " AND [SVG_棚卸一覧表2015].[AspitID] = ?"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID , nvarchar(60)
     xSql = xSql & ") AS TMP"
     
-    xSql = xSql & " WHERE [SVG_棚卸一覧表2015].[SESSIONID] = ?"
-    xSql = xSql & " AND [SVG_棚卸一覧表2015].[作成日時] = ?"
-    xSql = xSql & " AND [SVG_棚卸一覧表2015].[ｻｰﾊﾞｰ名] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
+    xSql = xSql & " WHERE [SVG_棚卸一覧表2015].[作成日時] = ?"
+    xSql = xSql & " AND [SVG_棚卸一覧表2015].[AspitID] = ?"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID , nvarchar(60)
     xSql = xSql & " AND TMP.[企業CD] = [SVG_棚卸一覧表2015].[企業CD]"
     xSql = xSql & " AND TMP.[店舗CD] = [SVG_棚卸一覧表2015].[店舗CD]"
     xSql = xSql & " AND TMP.[部門CD] = [SVG_棚卸一覧表2015].[部門CD]"
@@ -2959,6 +2895,7 @@ Function afUpdateWork_MeisaiKeisenFlg()
 '*  更新履歴    : Rev 15.2.4 新規作成 by 藤本
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 17.10.2  3行毎の罫線表示誤り及び、同一食材名称で2行目以降の名称＋規格が非表示となってしまう帳票不具合対応 by 力久
+'*              : Rev 21.10.26 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -2981,8 +2918,8 @@ Function afUpdateWork_MeisaiKeisenFlg()
     xSql = xSql & "       END"
     xSql = xSql & " FROM ( "
     xSql = xSql & "   SELECT "
-    xSql = xSql & "      [SVG_棚卸一覧表2015].[SESSIONID]"
-    xSql = xSql & "    , [SVG_棚卸一覧表2015].[作成日時]"
+    xSql = xSql & "      [SVG_棚卸一覧表2015].[作成日時]"
+    xSql = xSql & "    , [SVG_棚卸一覧表2015].[AspitID]"
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[企業CD]"
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[店舗CD] "
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[部門CD] "
@@ -3015,15 +2952,13 @@ Function afUpdateWork_MeisaiKeisenFlg()
     xSql = xSql & "        , [SVG_棚卸一覧表2015].[企業食材CD] "
     xSql = xSql & "    ) AS 食材単位行番号 "
     xSql = xSql & " FROM [SVG_棚卸一覧表2015] "
-    xSql = xSql & " WHERE [SVG_棚卸一覧表2015].[SESSIONID] = ?"
-    xSql = xSql & " AND [SVG_棚卸一覧表2015].[作成日時] = ?"
-    xSql = xSql & " AND [SVG_棚卸一覧表2015].[ｻｰﾊﾞｰ名] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
+    xSql = xSql & " WHERE [SVG_棚卸一覧表2015].[作成日時] = ?"
+    xSql = xSql & " AND [SVG_棚卸一覧表2015].[AspitID] = ?"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID , nvarchar(60)
     xSql = xSql & "  GROUP BY "
-    xSql = xSql & "      [SVG_棚卸一覧表2015].[SESSIONID]"
-    xSql = xSql & "    , [SVG_棚卸一覧表2015].[作成日時]"
+    xSql = xSql & "      [SVG_棚卸一覧表2015].[作成日時]"
+    xSql = xSql & "    , [SVG_棚卸一覧表2015].[AspitID]"
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[企業CD]"
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[店舗CD] "
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[部門CD] "
@@ -3037,8 +2972,8 @@ Function afUpdateWork_MeisaiKeisenFlg()
 	End Select
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[企業食材CD] "
     xSql = xSql & ") AS TMP"
-    xSql = xSql & " WHERE TMP.[SESSIONID] = [SVG_棚卸一覧表2015].[SESSIONID]"
-    xSql = xSql & " AND TMP.[作成日時] = [SVG_棚卸一覧表2015].[作成日時]"
+    xSql = xSql & " WHERE TMP.[作成日時] = [SVG_棚卸一覧表2015].[作成日時]"
+    xSql = xSql & " AND TMP.[AspitID] = [SVG_棚卸一覧表2015].[AspitID]"
     xSql = xSql & " AND TMP.[企業CD] = [SVG_棚卸一覧表2015].[企業CD]"
     xSql = xSql & " AND TMP.[店舗CD] = [SVG_棚卸一覧表2015].[店舗CD]"
     xSql = xSql & " AND TMP.[部門CD] = [SVG_棚卸一覧表2015].[部門CD]"
@@ -3078,6 +3013,7 @@ Function afUpdateWork_TanaoroshiGokei()
 '*  備考        :
 '*  更新履歴    : Rev 15.2.4 新規作成 by 藤本
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 21.10.26 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -3093,8 +3029,8 @@ Function afUpdateWork_TanaoroshiGokei()
     xSql = xSql & " [合計用棚卸金額] = CASE WHEN 行番号 = 1 THEN TMP.合計棚卸金額 ELSE 0 END "
     xSql = xSql & " FROM ( "
     xSql = xSql & "   SELECT "
-    xSql = xSql & "      [SVG_棚卸一覧表2015].[SESSIONID]"
-    xSql = xSql & "    , [SVG_棚卸一覧表2015].[作成日時]"
+    xSql = xSql & "      [SVG_棚卸一覧表2015].[作成日時]"
+    xSql = xSql & "    , [SVG_棚卸一覧表2015].[AspitID]"
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[企業CD]"
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[店舗CD] "
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[部門CD] "
@@ -3106,16 +3042,14 @@ Function afUpdateWork_TanaoroshiGokei()
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[企業食材CD] "
     xSql = xSql & "    , SUM([SVG_棚卸一覧表2015].[棚卸金額]) AS 合計棚卸金額 "
     xSql = xSql & " FROM [SVG_棚卸一覧表2015] "
-    xSql = xSql & " WHERE [SVG_棚卸一覧表2015].[SESSIONID] = ?"
-    xSql = xSql & " AND [SVG_棚卸一覧表2015].[作成日時] = ?"
-    xSql = xSql & " AND [SVG_棚卸一覧表2015].[ｻｰﾊﾞｰ名] = ?"
+    xSql = xSql & " WHERE [SVG_棚卸一覧表2015].[作成日時] = ?"
+    xSql = xSql & " AND [SVG_棚卸一覧表2015].[AspitID] = ?"
     xSql = xSql & " AND [SVG_棚卸一覧表2015].[行番号] = 1 "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID , nvarchar(60)
     xSql = xSql & "  GROUP BY "
-    xSql = xSql & "      [SVG_棚卸一覧表2015].[SESSIONID]"
-    xSql = xSql & "    , [SVG_棚卸一覧表2015].[作成日時]"
+    xSql = xSql & "      [SVG_棚卸一覧表2015].[作成日時]"
+    xSql = xSql & "    , [SVG_棚卸一覧表2015].[AspitID]"
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[企業CD]"
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[店舗CD] "
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[部門CD] "
@@ -3126,8 +3060,8 @@ Function afUpdateWork_TanaoroshiGokei()
 	End If
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[企業食材CD] "
     xSql = xSql & ") AS TMP"
-    xSql = xSql & " WHERE TMP.[SESSIONID] = [SVG_棚卸一覧表2015].[SESSIONID]"
-    xSql = xSql & " AND TMP.[作成日時] = [SVG_棚卸一覧表2015].[作成日時]"
+    xSql = xSql & " WHERE TMP.[作成日時] = [SVG_棚卸一覧表2015].[作成日時]"
+    xSql = xSql & " AND TMP.[AspitID] = [SVG_棚卸一覧表2015].[AspitID]"
     xSql = xSql & " AND TMP.[企業CD] = [SVG_棚卸一覧表2015].[企業CD]"
     xSql = xSql & " AND TMP.[店舗CD] = [SVG_棚卸一覧表2015].[店舗CD]"
     xSql = xSql & " AND TMP.[部門CD] = [SVG_棚卸一覧表2015].[部門CD]"
@@ -3157,8 +3091,8 @@ Function afUpdateWork_TanaoroshiGokei()
     xSql = xSql & " [合計用実棚卸金額] = CASE WHEN 行番号 = 1 THEN TMP.合計実棚卸金額 ELSE 0 END "
     xSql = xSql & " FROM ( "
     xSql = xSql & "   SELECT "
-    xSql = xSql & "      [SVG_棚卸一覧表2015].[SESSIONID]"
-    xSql = xSql & "    , [SVG_棚卸一覧表2015].[作成日時]"
+    xSql = xSql & "      [SVG_棚卸一覧表2015].[作成日時]"
+    xSql = xSql & "    , [SVG_棚卸一覧表2015].[AspitID]"
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[企業CD]"
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[店舗CD] "
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[部門CD] "
@@ -3170,16 +3104,14 @@ Function afUpdateWork_TanaoroshiGokei()
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[企業食材CD] "
     xSql = xSql & "    , SUM([SVG_棚卸一覧表2015].[実棚卸金額]) AS 合計実棚卸金額 "
     xSql = xSql & " FROM [SVG_棚卸一覧表2015] "
-    xSql = xSql & " WHERE [SVG_棚卸一覧表2015].[SESSIONID] = ?"
-    xSql = xSql & " AND [SVG_棚卸一覧表2015].[作成日時] = ?"
-    xSql = xSql & " AND [SVG_棚卸一覧表2015].[ｻｰﾊﾞｰ名] = ?"
+    xSql = xSql & " WHERE [SVG_棚卸一覧表2015].[作成日時] = ?"
+    xSql = xSql & " AND [SVG_棚卸一覧表2015].[AspitID] = ?"
     xSql = xSql & " AND [SVG_棚卸一覧表2015].[行番号] = 1 "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID , nvarchar(60)
     xSql = xSql & "  GROUP BY "
-    xSql = xSql & "      [SVG_棚卸一覧表2015].[SESSIONID]"
-    xSql = xSql & "    , [SVG_棚卸一覧表2015].[作成日時]"
+    xSql = xSql & "      [SVG_棚卸一覧表2015].[作成日時]"
+    xSql = xSql & "    , [SVG_棚卸一覧表2015].[AspitID]"
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[企業CD]"
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[店舗CD] "
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[部門CD] "
@@ -3190,8 +3122,8 @@ Function afUpdateWork_TanaoroshiGokei()
 	End If
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[企業食材CD] "
     xSql = xSql & ") AS TMP"
-    xSql = xSql & " WHERE TMP.[SESSIONID] = [SVG_棚卸一覧表2015].[SESSIONID]"
-    xSql = xSql & " AND TMP.[作成日時] = [SVG_棚卸一覧表2015].[作成日時]"
+    xSql = xSql & " WHERE TMP.[作成日時] = [SVG_棚卸一覧表2015].[作成日時]"
+    xSql = xSql & " AND TMP.[AspitID] = [SVG_棚卸一覧表2015].[AspitID]"
     xSql = xSql & " AND TMP.[企業CD] = [SVG_棚卸一覧表2015].[企業CD]"
     xSql = xSql & " AND TMP.[店舗CD] = [SVG_棚卸一覧表2015].[店舗CD]"
     xSql = xSql & " AND TMP.[部門CD] = [SVG_棚卸一覧表2015].[部門CD]"

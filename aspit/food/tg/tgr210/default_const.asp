@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 定数および、実質的に定数であるモジュールグローバル変数の宣言
 '*  備考        : 
 '*  更新履歴    : Rev 15.2.4 新規作成 by 藤本
+'*              : Rev 21.10.26 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
 
 '【ポータルシステムID】
@@ -128,22 +129,22 @@ Const P_CON_COL_SEL_BUMON_CODE   = 5
 Const P_CON_COL_SEL_BUMON_MEISHO = 6
 
 'aparrRecordTbl（明細用配列）
-Const P_CON_COL_KIGYO_CODE                   = 3
-Const P_CON_COL_KIGYO_CODE_L                 = 4
-Const P_CON_COL_KIGYO_NAME_L                 = 5
-Const P_CON_COL_TENPO_NAME                   = 9
-Const P_CON_COL_BUMON_NAME                   = 11
-Const P_CON_COL_HACCHUBUNRUI_CODE            = 13
-Const P_CON_COL_HACCHUBUNRUI_NAME            = 14
-Const P_CON_COL_DAIBUNRUI_CODE               = 16
-Const P_CON_COL_DAIBUNRUI_NAME               = 17
-Const P_CON_COL_CHUBUNRUI_CODE               = 18
-Const P_CON_COL_CHUBUNRUI_NAME               = 19
-Const P_CON_COL_SHOKUZAI_CODE                = 20
-Const P_CON_COL_TANAOROSHI_KIN               = 25
-Const P_CON_COL_TANAOROSHI_GOKEI_KIN         = 31
-Const P_CON_COL_TANAOROSHI_JITTANA_GOKEI_KIN = 32
-Const P_CON_COL_KIGYO_NAME                   = 33
+Const P_CON_COL_KIGYO_CODE                   = 2
+Const P_CON_COL_KIGYO_CODE_L                 = 3
+Const P_CON_COL_KIGYO_NAME_L                 = 4
+Const P_CON_COL_TENPO_NAME                   = 8
+Const P_CON_COL_BUMON_NAME                   = 10
+Const P_CON_COL_HACCHUBUNRUI_CODE            = 12
+Const P_CON_COL_HACCHUBUNRUI_NAME            = 13
+Const P_CON_COL_DAIBUNRUI_CODE               = 15
+Const P_CON_COL_DAIBUNRUI_NAME               = 16
+Const P_CON_COL_CHUBUNRUI_CODE               = 17
+Const P_CON_COL_CHUBUNRUI_NAME               = 18
+Const P_CON_COL_SHOKUZAI_CODE                = 19
+Const P_CON_COL_TANAOROSHI_KIN               = 24
+Const P_CON_COL_TANAOROSHI_GOKEI_KIN         = 30
+Const P_CON_COL_TANAOROSHI_JITTANA_GOKEI_KIN = 31
+Const P_CON_COL_KIGYO_NAME                   = 32
 
 '【数値設定】
 'コード入力最大値

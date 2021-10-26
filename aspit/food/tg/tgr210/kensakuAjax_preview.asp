@@ -101,6 +101,7 @@ Sub asMain_Preview()
 '*  更新履歴    : Rev 15.2.4 新規作成 by 藤本
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev.16.6.9 No.16_007 ホンダ開発  by 末永
+'*              : Rev 21.10.26 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
 	Dim xstrWorkCreateDate  '操作監視履歴 記録用 日時
     Dim xSql
@@ -211,9 +212,8 @@ Sub asMain_Preview()
     xSql = xSql & " FROM [SVG_棚卸一覧表2015] WITH(NOLOCK)"
     xSql = xSql & " LEFT JOIN [M_発注ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
     xSql = xSql & " ON [M_発注ｺﾝﾄﾛｰﾙ].[企業CD] = [SVG_棚卸一覧表2015].[企業CD]"
-    xSql = xSql & " WHERE [SESSIONID] = '" & Session.SessionID & "'"
-    xSql = xSql & " AND   [作成日時]  = '" & apstrWorkCreateDate & "'"
-    xSql = xSql & " AND   [ｻｰﾊﾞｰ名]   = '" & apstrServerName & "'"
+    xSql = xSql & " WHERE [作成日時] = '" & apstrWorkCreateDate& "'"
+    xSql = xSql & " AND   [AspitID]  = '" & SESSION("AspitID") & "'"
     If( apstrSourceId = "imgSelectDataPdf" )Then
     '明細部セレクトによる絞り込み
 		If( Split(aplngMeisaiSelCd,",")(0) <> 0 )Then

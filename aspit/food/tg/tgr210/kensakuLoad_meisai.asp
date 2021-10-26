@@ -247,6 +247,7 @@ Function afDeleteWork_MeisaiSearch()
 '*  備考        :
 '*  更新履歴    : Rev 15.2.4 新規作成 by 藤本
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 21.10.26 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -259,12 +260,10 @@ Function afDeleteWork_MeisaiSearch()
     'SQL文
     xSql = ""
     xSql = xSql & "DELETE FROM [SVG_棚卸一覧表2015] "
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ? "
-    xSql = xSql & " AND [ｻｰﾊﾞｰ名] = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [AspitID] = ? "
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID , nvarchar(60)
     
     'DELETE実行
 
@@ -340,12 +339,10 @@ Function afGetSelListFromWorkData(ByVal vSelectMode , ByRef rSetCnt , ByRef rSet
 	xSql = xSql & " FROM [SVG_棚卸一覧表2015] WITH(NOLOCK)"
 	xSql = xSql & " LEFT JOIN M_企業  WITH(NOLOCK)"
 	xSql = xSql & "     ON [SVG_棚卸一覧表2015].企業CD = M_企業.企業CD "
-    xSql = xSql & " WHERE [SVG_棚卸一覧表2015].[SESSIONID] = ?"
-    xSql = xSql & "   AND [SVG_棚卸一覧表2015].[作成日時] = ?"
-    xSql = xSql & "   AND [SVG_棚卸一覧表2015].[ｻｰﾊﾞｰ名] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID , varchar(20)
+    xSql = xSql & " WHERE [SVG_棚卸一覧表2015].[作成日時] = ?"
+    xSql = xSql & "   AND [SVG_棚卸一覧表2015].[AspitID] = ?"
     Call xParameterList.AddVarchar(apstrWorkCreateDate,19) '作成日時  , varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'ｻｰﾊﾞｰ名    , varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60) 'AspitID , nvarchar(60)
     
     If( vSelectMode = P_CON_SELECTMODE_BUMON )Then
     	If( aplngMeisaiSelCd <> "" )Then
@@ -357,9 +354,8 @@ Function afGetSelListFromWorkData(ByVal vSelectMode , ByRef rSetCnt , ByRef rSet
 	End If
     
     xSql = xSql & " GROUP BY "
-    xSql = xSql & "   [SESSIONID] "
-    xSql = xSql & "  ,[作成日時] "
-    xSql = xSql & "  ,[ｻｰﾊﾞｰ名] "
+    xSql = xSql & "   [作成日時] "
+    xSql = xSql & "  ,[AspitID] "
     xSql = xSql & "  ,[SVG_棚卸一覧表2015].[企業CD] "
     xSql = xSql & "  ,[企業CDL] "
     
@@ -435,6 +431,7 @@ Function afGetWorkDataList()
 '*  備考        :
 '*  更新履歴    : Rev 15.2.4 新規作成 by 藤本
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 21.10.26 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
     Dim xSql
     Dim xSql_HyojiMeisai
@@ -456,13 +453,11 @@ Function afGetWorkDataList()
     xSql = xSql & "SELECT"
     xSql = xSql & " COUNT(*) AS 件数"
 	xSql = xSql & " FROM [SVG_棚卸一覧表2015]  WITH(NOLOCK)"
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
-    xSql = xSql & " AND [ｻｰﾊﾞｰ名] = ? "
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
     xSql = xSql & " AND [行番号] > 0"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID , varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時  , varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'ｻｰﾊﾞｰ名    , varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID , nvarchar(60)
     
     xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, xTemp, "afGetWorkDataList(kensakuLoad_meisai.asp)", apstrLogName, apblnConst_DebugMode)
     Select Case xResultCode
@@ -489,9 +484,8 @@ Function afGetWorkDataList()
     'SQL文(表示用リスト取得)
     xSql = ""
 	xSql = xSql & "SELECT"
-	xSql = xSql & "    [SESSIONID]"
-	xSql = xSql & "  , [作成日時]"
-	xSql = xSql & "  , [ｻｰﾊﾞｰ名]"
+	xSql = xSql & "    [作成日時]"
+	xSql = xSql & "  , [AspitID]"
 	xSql = xSql & "  , [SVG_棚卸一覧表2015].[企業CD]"
 	xSql = xSql & "  , [企業CDL]"
 	xSql = xSql & "  , [企業名称L]"
@@ -526,12 +520,10 @@ Function afGetWorkDataList()
 	xSql = xSql & " FROM [SVG_棚卸一覧表2015]  WITH(NOLOCK)"
 	xSql = xSql & " INNER JOIN M_企業 "
 	xSql = xSql & "    ON M_企業.企業CD = [SVG_棚卸一覧表2015].企業CD "
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
-    xSql = xSql & " AND [ｻｰﾊﾞｰ名] = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'ｻｰﾊﾞｰ名    , varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID , nvarchar(60)
 
     '明細部セレクトによる明細の絞り込み(店舗ログイン以外)
 	If( aplngMeisaiSelCd <> "" )Then
@@ -611,9 +603,8 @@ Function afGetWorkDataList()
     xSql = xSql & "          , 企業食材CD"
     xSql = xSql & "          , 発注分類CD"
     xSql = xSql & "        FROM ( " & xSql_HyojiMeisai & ") 表示明細 "
-	Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(apstrServerName, 20)     'ｻｰﾊﾞｰ名    , varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID , nvarchar(60)
 	If( xMeisaiSelKigyoCd <> 0 )Then
 	    Call xParameterList.AddNumeric(xMeisaiSelKigyoCd, 8, 0)   '企業CD (Numeric , 8,0)
 	End If
