@@ -11,12 +11,12 @@
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : kensaku.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 検索条件画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2004/04/16 Ver 001 版数を001とする  by 山村
-'*  更新履歴	  : 2009/04/22 Rev 9.4.22 単価、単位、金額表示追加 by M.Iiduka
+'*  ファイル名  : kensaku.asp
+'*  機能概要    : 検索条件画面を表示
+'*  備考        :
+'*  更新履歴    : 2004/04/16 Ver 001 版数を001とする  by 山村
+'*              : 2009/04/22 Rev 9.4.22 単価、単位、金額表示追加 by M.Iiduka
+'*              : Rev 21.10.26 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 %>
 <html>
@@ -42,13 +42,13 @@ function afGetOrderYoubi(){
 function afdisableCtrl()
 {
 	var DispValue = csGetCookie("DefDisp");
-	frmSearch.rdoDisp(eval(DispValue)).checked = true;
+	frmSearch.rdoDisp[eval(DispValue)].checked = true;
 
 	var DispDate = csGetCookie("DefDate");
-	frmSearch.rdoDate(eval(DispDate)).checked = true;
+	frmSearch.rdoDate[eval(DispDate)].checked = true;
 
 	var DispJudge = csGetCookie("DefDispJudge");
-	frmSearch.rdoDispJudge(eval(DispJudge)).checked = true;
+	frmSearch.rdoDispJudge[eval(DispJudge)].checked = true;
 
 	switch (eval(DispDate)){
 	case 0:afdisable(1);break;
