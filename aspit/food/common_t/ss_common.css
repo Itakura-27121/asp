@@ -70,14 +70,17 @@ select {
 
 button {
     font-family: '‚l‚r ‚oƒSƒVƒbƒN';
+    padding: 1px 0.5px;
 }
 
 input[type='button'] {
     font-family: '‚l‚r ‚oƒSƒVƒbƒN';
+    padding: 1px 0.5px;
 }
 
 input[type='reset'] {
     font-family: '‚l‚r ‚oƒSƒVƒbƒN';
+    padding: 1px 0.5px;
 }
 
 ul, ol, li {
