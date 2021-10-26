@@ -9,16 +9,16 @@
 <!--#INCLUDE FILE="../../common/putlog.asp" -->
 <%
 '************************************************************************
-'*  ファイル名	: meisai.asp
-'*  更新履歴	: 004
-'*  機能概要	: 明細画面（再発行押下時）
-'*  備考		:
-'*  更新履歴	: 2009/02/09 Ver 001 版数を001とする	  by 土井
-'*				: 2009/10/23 Ver 002 出力順、出力対象選択を追加 by 鈴木
-'*				: 2010/03/01 Rev 10.3.1 SVF化、[gjr250]追加対応 by M.Iiduka
-'*				: 2010/05/13 Rev 10.5.13 gjr250に業者情報の出力選択を追加 by 鈴木
-'*				: 2011/09/15 Rev 11.9.15 仕入先ログイン時の金額非表示対応 by y.ikematsu
-'*				: Rev 12.5.24 【案件No.369】[商奉行] 特別ﾗﾍﾞﾙ置換マスタ対応 by 吉村
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 明細画面（再発行押下時）
+'*  備考        :
+'*  更新履歴    : 2009/02/09 Ver 001 版数を001とする      by 土井
+'*              : 2009/10/23 Ver 002 出力順、出力対象選択を追加 by 鈴木
+'*              : 2010/03/01 Rev 10.3.1 SVF化、[gjr250]追加対応 by M.Iiduka
+'*              : 2010/05/13 Rev 10.5.13 gjr250に業者情報の出力選択を追加 by 鈴木
+'*              : 2011/09/15 Rev 11.9.15 仕入先ログイン時の金額非表示対応 by y.ikematsu
+'*              : Rev 12.5.24 【案件No.369】[商奉行] 特別ﾗﾍﾞﾙ置換マスタ対応 by 吉村
+'*              : Rev 21.10.26 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 %>
 <html>
@@ -118,7 +118,7 @@ function afSetCnt(){
 		parent.fraCommand.document.imgAllSaihakko.src="images/allsaihakko_disable.gif";
 		parent.fraCommand.document.imgSaihakko.disabled=true;
 		parent.fraCommand.document.imgSaihakko.src="images/saihakko_disable.gif";
-		frmMeisai.btnUp(2).disabled=true;
+		frmMeisai.btnUp[2].disabled=true;
 		return true;
 	}
 }		
