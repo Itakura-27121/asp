@@ -68,6 +68,18 @@ select {
 	font-family: '‚l‚r ‚oƒSƒVƒbƒN'
 }
 
+button {
+    font-family: '‚l‚r ‚oƒSƒVƒbƒN';
+}
+
+input[type='button'] {
+    font-family: '‚l‚r ‚oƒSƒVƒbƒN';
+}
+
+input[type='reset'] {
+    font-family: '‚l‚r ‚oƒSƒVƒbƒN';
+}
+
 ul, ol, li {
     margin: 0;
     padding: 0;
