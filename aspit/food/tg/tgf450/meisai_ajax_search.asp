@@ -889,6 +889,7 @@ Function afCreateWK_Meisai_Search(vKigyoCd, vTenpoIndex)
 '*              : Rev 16.1.29  No.15_021 生産管理(ベーカリー店舗内向け)廃棄理由の初期値設定対応 by 佐藤
 '*              : Rev 16.5.24  NOLOCKヒント追加 by 高木
 '*              : Rev 21.6.14  No.254 【保守対応】廃棄入力の検索時間（help-6798） タイムアウト秒数延長 by 鈴木
+'*              : Rev 21.10.27 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID削除 AspitID追加 by 横尾
 '************************************************************************
 Dim xSql
 Dim xParameterList
@@ -924,10 +925,11 @@ Dim xObjArgument
 	'----------------------------------------------
 	xSql = ""	
 	xSql = xSql & "DELETE FROM [WTG_廃棄入力]"
-	xSql = xSql & " WHERE [SESSIONID] = ?"
-	xSql = xSql & " AND [作成日時] = ?"
-	Call xParameterList.AddVarchar(apstrSessionID, 20)			'SESSIONID…Varchar(20)
+	xSql = xSql & " WHERE [作成日時] = ?"
+	xSql = xSql & " AND [AspitID] = ?"
 	Call xParameterList.AddVarchar(xstrWorkDateTime, 19)	    '作成日時…Varchar(19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID…Nvarchar(60)
+
 	'DELETE実行
     xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRecCnt, "afSearchLogic_RegistJyoken_Jyoken(meisai_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
     If xResultCode <> SQL_SUCCESS Then
@@ -967,8 +969,8 @@ Dim xObjArgument
 
         'ワークデータ登録
 		xSql = "INSERT INTO [WTG_廃棄入力] "
-		xSql = xSql & "([SESSIONID]"
-		xSql = xSql & ",[作成日時]"
+		xSql = xSql & "([作成日時]"
+		xSql = xSql & ",[AspitID]"
 		xSql = xSql & ",[企業CD]"
 		xSql = xSql & ",[企業名称]"
 		xSql = xSql & ",[店舗CD]"
@@ -993,10 +995,10 @@ Dim xObjArgument
 		xSql = xSql & ",[調理単位名称]"
 		xSql = xSql & ")"
 		xSql = xSql & " SELECT"
-		xSql = xSql & " ? AS SESSIONID"
-		xSql = xSql & ",? AS 作成日時"
-		Call xParameterList.AddVarchar(Session.SessionID, 20)	'SESSIONID…Varchar(20)
+		xSql = xSql & " ? AS 作成日時"
+		xSql = xSql & ",? AS AspitID"
 		Call xParameterList.AddVarchar(xstrWorkDateTime, 19)	'作成日時…Varchar(19)
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID…Nvarchar(60)
 		xSql = xSql & ",[M_店舗].[企業CD]"
 		xSql = xSql & ",[M_企業].[企業名称]"
 		xSql = xSql & ",[M_店舗].[店舗CD]"
@@ -1460,8 +1462,8 @@ Dim xObjArgument
         
         'ワークデータ登録
 		xSql = "INSERT INTO [WTG_廃棄入力] "
-		xSql = xSql & "([SESSIONID]"
-		xSql = xSql & ",[作成日時]"
+		xSql = xSql & "([作成日時]"
+		xSql = xSql & ",[AspitID]"
 		xSql = xSql & ",[企業CD]"
 		xSql = xSql & ",[企業名称]"
 		xSql = xSql & ",[店舗CD]"
@@ -1486,10 +1488,10 @@ Dim xObjArgument
 		xSql = xSql & ",[調理単位名称]"
 		xSql = xSql & ")"
 		xSql = xSql & " SELECT"
-		xSql = xSql & " ? AS SESSIONID"
-		xSql = xSql & ",? AS 作成日時"
-		Call xParameterList.AddVarchar(Session.SessionID, 20)	'SESSIONID…Varchar(20)
+		xSql = xSql & " ? AS 作成日時"
+		xSql = xSql & ",? AS AspitID"
 		Call xParameterList.AddVarchar(xstrWorkDateTime, 19)	'作成日時…Varchar(19)
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID…Nvarchar(60)
 		xSql = xSql & ",[WK_食材一覧].[企業CD]"
 		xSql = xSql & ",[WK_食材一覧].[企業名称]"
 		xSql = xSql & ",[WK_食材一覧].[店舗CD]"
@@ -2060,6 +2062,7 @@ Function afCreateSQL()
 '*  更新履歴    : Rev 13.10.2 新規作成 by 内田
 '*              : Rev 15.9.16 発注分類不具合対応および共通化対応 by 末永
 '*              : Rev 16.5.24 NOLOCKヒント追加 by 高木
+'*              : Rev 21.10.27 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID削除 AspitID追加 by 横尾
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -2138,10 +2141,10 @@ Function afCreateSQL()
 	xSql = xSql & "             , SUM(廃棄数量 * 廃棄単価) AS 金額"
 	xSql = xSql & "             , SUM(廃棄数量) AS 廃棄数量合計"
 	xSql = xSql & "          FROM [WTG_廃棄入力] AS 廃棄入力_A WITH(NOLOCK) "
-    xSql = xSql & "         WHERE 廃棄入力_A.SESSIONID = ? "
-	xSql = xSql & "           AND 廃棄入力_A.作成日時 = ? "
-	Call xParameterList.AddVarchar(apstrSessionID, 20)			'SESSIONID…Varchar(20)
+    xSql = xSql & "         WHERE 廃棄入力_A.作成日時 = ? "
+	xSql = xSql & "           AND 廃棄入力_A.AspitID = ? "
 	Call xParameterList.AddVarchar(xstrWorkDateTime, 19)	    '作成日時…Varchar(19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID…Nvarchar(60)
 	Select Case apstrShiborikomi
 	Case "W"
 	    If xHaikiWarningVal <> 9999999 Then
@@ -2154,17 +2157,17 @@ Function afCreateSQL()
 	xSql = xSql & "                 SELECT * "
 	xSql = xSql & "                 FROM ( "
 	xSql = xSql & "                     SELECT TOP " & xStart - 1
-	xSql = xSql & "                           SESSIONID "
-	xSql = xSql & "                         , 作成日時 "
+	xSql = xSql & "                           作成日時 "
+	xSql = xSql & "                         , AspitID "
 	xSql = xSql & "                         , 表示順 "
 	xSql = xSql & "                         , COUNT(*) AS 行数"
 	xSql = xSql & "                         , SUM(廃棄数量 * 廃棄単価) AS 金額"
 	xSql = xSql & "                         , SUM(廃棄数量) AS 廃棄数量合計"
 	xSql = xSql & "                     FROM [WTG_廃棄入力] WITH(NOLOCK) "
-    xSql = xSql & "                     WHERE [WTG_廃棄入力].SESSIONID = ? "
-	xSql = xSql & "                       AND [WTG_廃棄入力].作成日時 = ? "
-	Call xParameterList.AddVarchar(apstrSessionID, 20)			'SESSIONID…Varchar(20)
+    xSql = xSql & "                     WHERE [WTG_廃棄入力].作成日時 = ? "
+	xSql = xSql & "                       AND [WTG_廃棄入力].AspitID = ? "
 	Call xParameterList.AddVarchar(xstrWorkDateTime, 19)	    '作成日時…Varchar(19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID…Nvarchar(60)
 	Select Case apstrShiborikomi
 	Case "W"
 	    If xHaikiWarningVal <> 9999999 Then
@@ -2172,10 +2175,10 @@ Function afCreateSQL()
     	    Call xParameterList.AddNumeric(xHaikiWarningVal, 6, 0)
         End If
     End Select
-	xSql = xSql & "                     GROUP BY SESSIONID,作成日時,表示順"
+	xSql = xSql & "                     GROUP BY 作成日時,AspitID,表示順"
 	xSql = xSql & "                 ) 廃棄入力_B "
-    xSql = xSql & "                 WHERE 廃棄入力_A.SESSIONID = 廃棄入力_B.SESSIONID "
-	xSql = xSql & "                   AND 廃棄入力_A.作成日時 = 廃棄入力_B.作成日時 "
+    xSql = xSql & "                 WHERE 廃棄入力_A.作成日時 = 廃棄入力_B.作成日時 "
+	xSql = xSql & "                   AND 廃棄入力_A.AspitID = 廃棄入力_B.AspitID "
 	xSql = xSql & "                   AND 廃棄入力_A.表示順 = 廃棄入力_B.表示順 "
 	xSql = xSql & "             ) "
 'End-表示開始「表示順」以前のレコードを除く
@@ -2183,14 +2186,14 @@ Function afCreateSQL()
     xSql = xSql & "  ) AS WK_TBL"
     xSql = xSql & "    ON [WTG_廃棄入力].表示順 = WK_TBL.表示順"
 	xSql = xSql & "  LEFT JOIN"
-	xSql = xSql & "       (SELECT SESSIONID, 作成日時, COUNT(*) AS 表示件数"
+	xSql = xSql & "       (SELECT 作成日時, AspitID, COUNT(*) AS 表示件数"
 	xSql = xSql & "          FROM ( "
-	xSql = xSql & "             SELECT SESSIONID, 作成日時, COUNT([表示順]) AS 件数 "
+	xSql = xSql & "             SELECT 作成日時, AspitID, COUNT([表示順]) AS 件数 "
 	xSql = xSql & "             FROM [WTG_廃棄入力] WITH(NOLOCK) "
-	xSql = xSql & "             WHERE [WTG_廃棄入力].SESSIONID = ? "
-	xSql = xSql & "               AND [WTG_廃棄入力].作成日時 = ? "
-	Call xParameterList.AddVarchar(apstrSessionID, 20)			'SESSIONID…Varchar(20)
+	xSql = xSql & "             WHERE [WTG_廃棄入力].作成日時 = ? "
+	xSql = xSql & "               AND [WTG_廃棄入力].AspitID = ? "
 	Call xParameterList.AddVarchar(xstrWorkDateTime, 19)	    '作成日時…Varchar(19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID…Nvarchar(60)
 	Select Case apstrShiborikomi
 	Case "W"
 	    If xHaikiWarningVal <> 9999999 Then
@@ -2198,17 +2201,17 @@ Function afCreateSQL()
     	    Call xParameterList.AddNumeric(xHaikiWarningVal, 6, 0)
         End If
     End Select
-	xSql = xSql & "             GROUP BY SESSIONID,作成日時,表示順"
+	xSql = xSql & "             GROUP BY 作成日時,AspitID,表示順"
 	xSql = xSql & "             ) AS WK_件数 "
-	xSql = xSql & "         GROUP BY SESSIONID,作成日時"
+	xSql = xSql & "         GROUP BY 作成日時,AspitID"
     xSql = xSql & "  ) AS WK_TBL2"
-    xSql = xSql & "    ON [WTG_廃棄入力].SESSIONID = WK_TBL2.SESSIONID"
-    xSql = xSql & "    AND  [WTG_廃棄入力].作成日時 = WK_TBL2.作成日時"
+    xSql = xSql & "    ON [WTG_廃棄入力].作成日時 = WK_TBL2.作成日時"
+    xSql = xSql & "    AND  [WTG_廃棄入力].AspitID = WK_TBL2.AspitID"
 	'-- ●WHERE
-	xSql = xSql & " WHERE [WTG_廃棄入力].SESSIONID = ? "
-	xSql = xSql & "   AND [WTG_廃棄入力].作成日時 = ? "
-	Call xParameterList.AddVarchar(apstrSessionID, 20)			'SESSIONID…Varchar(20)
+	xSql = xSql & " WHERE [WTG_廃棄入力].作成日時 = ? "
+	xSql = xSql & "   AND [WTG_廃棄入力].AspitID = ? "
 	Call xParameterList.AddVarchar(xstrWorkDateTime, 19)	    '作成日時…Varchar(19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID…Nvarchar(60)
 	Select Case apstrShiborikomi
 	Case "W"
 	    If xHaikiWarningVal <> 9999999 Then

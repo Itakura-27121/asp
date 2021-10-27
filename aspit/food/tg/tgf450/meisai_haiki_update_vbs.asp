@@ -556,6 +556,7 @@ Function afGetUpdateList()
 '*  更新履歴　: 2013/10/07   Rev 13.10.7 新規作成 by 福岡
 '*            : Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*            : Rev 16.5.24  NOLOCKヒント追加 by 高木
+'*              : Rev 21.10.27 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID削除 AspitID追加 by 横尾
 '************************************************************************
 	Dim xModuleNm
 	
@@ -580,12 +581,12 @@ Function afGetUpdateList()
     xSql = xSql & "     , メニューCD "
     xSql = xSql & "     , 表示順 "
     xSql = xSql & "  FROM WTG_廃棄入力 WITH(NOLOCK)"
-    xSql = xSql & " WHERE SESSIONID = ? "
-    xSql = xSql & "   AND 作成日時  = ? "
+    xSql = xSql & " WHERE 作成日時 = ? "
+    xSql = xSql & "   AND AspitID  = ? "
     xSql = xSql & "   AND (更新前廃棄理由CD <> 廃棄理由CD "
     xSql = xSql & "    OR  更新前廃棄数量   <> 廃棄数量) "
-	Call xParameterList.AddVarchar(apstrSessionIdHaiki, 20)	    '-- SESSIONID…Varchar(20)
 	Call xParameterList.AddVarchar(apstrCreateDateHaiki, 19)    '-- 作成日時 …Varchar(19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '-- AspitID …Nvarchar(60)
 	
     xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, apstrUpdateCnt, apstrUpdateList, xModuleNm, SESSION("PROCID"), apblnLogFlg)
     Select Case xResultCode
@@ -626,6 +627,7 @@ Function afGetHaikiList(ByVal vExeKbn,  ByVal vDispNo,  ByVal vKigyoCd, _
 '*  更新履歴　: 2013/10/07   Rev 13.10.7 新規作成 by 福岡
 '*			  : Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*            : Rev 16.5.24  NOLOCKヒント追加 by 高木
+'*            : Rev 21.10.27 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID削除 AspitID追加 by 横尾
 '************************************************************************
 	Dim xModuleNm
 	
@@ -670,8 +672,8 @@ Function afGetHaikiList(ByVal vExeKbn,  ByVal vDispNo,  ByVal vKigyoCd, _
         xSql = xSql & "     , 0 廃棄単価 "
     End If
     xSql = xSql & "  FROM WTG_廃棄入力 WITH(NOLOCK)"
-    xSql = xSql & " WHERE SESSIONID   = ? "
-    xSql = xSql & "   AND 作成日時    = ? "
+    xSql = xSql & " WHERE 作成日時   = ? "
+    xSql = xSql & "   AND AspitID    = ? "
     xSql = xSql & "   AND 廃棄理由CD <> 0 "
     xSql = xSql & "   AND 表示順      = ? "
     xSql = xSql & " GROUP BY 企業CD "
@@ -682,8 +684,8 @@ Function afGetHaikiList(ByVal vExeKbn,  ByVal vDispNo,  ByVal vKigyoCd, _
     xSql = xSql & "        , 廃棄理由CD "
     xSql = xSql &  "       , 廃棄単価 "
     xSql = xSql & ") TBL_WORK "
-	Call xParameterList.AddVarchar(apstrSessionIdHaiki, 20)	    '-- SESSIONID…Varchar(20)
 	Call xParameterList.AddVarchar(apstrCreateDateHaiki, 19)    '-- 作成日時 …Varchar(19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      '-- AspitID …Nvarchar(60)
 	Call xParameterList.AddNumeric(vDispNo, 4, 0)	            '-- 表示順…Numeric(4, 0)
     xSql = xSql & "FULL JOIN ( "
     xSql = xSql & "SELECT 企業CD "
