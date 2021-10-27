@@ -13,6 +13,7 @@ Sub asCreateHtml_Kensaku()
 '*              : Rev 17.5.11 No.17_021 見積依頼データ連携改修（s-689） by 力久
 '*              : Rev 17.11.21 No.17_022 食材ステータスの確認機能（s-698） by 力久
 '*              : Rev 18.10.16 No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
+'*              : Rev 21.10.27 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
     Dim xIdx
 %>
@@ -301,7 +302,7 @@ Sub asCreateHtml_Kensaku()
             <td class="cell_field" colspan="3">
                 <div id="idKigyoShokuzaiCodeText" class="left">
                     <input type="text" id="strKigyoShokuzaiCodeFrom" class="txtAlphabet" maxlength="13"
-                     value="<% cwStr(apstrKigyoShokuzaiCodeFrom) %>" />
+                     value="<% cwStr(apstrKigyoShokuzaiCodeFrom) %>" style="width:127px;" />
                 </div>
                 <div id="idKigyoShokuzaiCodeTextArea" class="left wrapTxtCodeFrom nodisp">
                     <textarea id="strKigyoShokuzaiCode" class="txtCode" style="width:127px;"><% cwStr(apstrKigyoShokuzaiCode) %></textarea>
@@ -311,7 +312,7 @@ Sub asCreateHtml_Kensaku()
                 <div id="idKigyoShokuzaiCodeTextTo" class="left">
                 　    ～　
                     <input type="text" id="strKigyoShokuzaiCodeTo" class="txtAlphabet" maxlength="13"
-                     value="<% cwStr(apstrKigyoShokuzaiCodeTo) %>" disabled />
+                     value="<% cwStr(apstrKigyoShokuzaiCodeTo) %>" style="width:127px;" disabled />
                 </div>
                 <div id="idKigyoShokuzaiCodeShiteiMethod" class="left">
                     <label for="lngKigyoShokuzaiCodeShiteiMethod_<% cwStr(G_CON_SHITEI_METHOD_VALUE) %>">
