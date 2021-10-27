@@ -2,13 +2,13 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ?t?@?C?????@  : list.asp
-'*  ?A???@?@?@?@?@: 003
-'*  ?@?\?T?v?@?@?@: ?u?a?m?e???I???o?a?E?d?i?￢
-'*  ?o?l?@?@?@?@?@:
-'*  ?X?V???d?@?@?@: 2000/02/22 Ver 001 ?A???d001?A?・?e  by ???{
-'*				  : 2001/04/17 Ver 002 METAA，T?I?E?u?I?X?@by ?N?c
-'*				  : 2010/08/04 Ver 003 表示区分追加 by 樋野
+'*  ファイル名  : list.asp
+'*  機能概要    : 検索画面を表示
+'*  備考        :
+'*  更新履歴    : 2000/02/22 Ver 001 ?A???d001?A?・?e  by ???{
+'*              : 2001/04/17 Ver 002 METAA，T?I?E?u?I?X?@by ?N?c
+'*              : 2010/08/04 Ver 003 表示区分追加 by 樋野
+'*              : Rev 21.10.26 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 
 '************************************************************************
@@ -95,7 +95,7 @@ Sub Main()
 	<input type="hidden" name="hidUserId" value="<%=agstrUserId%>">
 	
 	<p>
-	<table height="100%" width="100%" valign="middle" align=center><tr><td>
+	<table height="90%" width="100%" valign="middle" align=center><tr><td>
 	<table WIDTH="365px" HEIGHT="20px" BORDER="1" CELLSPACING="1" CELLPADDING="2" bordercolor="<% = BUYING_TABLE_BORDERCOLOR %>" bordercolordark="<% = BUYING_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = BUYING_TABLE_BORDERCOLORLIGHT %>">
 	<tr>
 <%	
