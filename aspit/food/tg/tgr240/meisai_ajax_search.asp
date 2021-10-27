@@ -201,6 +201,7 @@ Function afGetMeisaiKigyoList()
 '*  戻り値      : True:成功 False:失敗
 '*  備考        : 
 '*  更新履歴    : Rev 15.3.6 新規作成 by森川
+'*              : Rev 21.10.27 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
     Dim xSql
 	Dim xParameterList
@@ -218,12 +219,10 @@ Function afGetMeisaiKigyoList()
 	xSql = xSql & " FROM [SVG_棚卸集計表2014] WITH(NOLOCK)"
 	xSql = xSql & " INNER JOIN [M_企業] WITH(NOLOCK)"
 	xSql = xSql & " ON [M_企業].[企業CD] = [SVG_棚卸集計表2014].[企業CD]"
-	xSql = xSql & " WHERE [SESSIONID] = ?"
-	xSql = xSql & " AND [作成日時] = ?"
-	xSql = xSql & " AND [ｻｰﾊﾞｰ名] = ?"
-	Call xParameterList.AddVarchar(Session.SessionID, 20)
+	xSql = xSql & " WHERE [作成日時] = ?"
+	xSql = xSql & " AND [AspitID] = ?"
 	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)
-	Call xParameterList.AddVarchar(apstrServerName, 20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)        
 	If apintOutputFormat = P_CON_OUTPUT_FORMAT_YOKO Then
 	    xSql = xSql &   " AND (IsNull([前回棚卸金額],0)<> 0 OR IsNull([今回棚卸金額],0)<>0 OR [仕入入庫金額]<>0 OR [振替入庫金額]<>0 OR [売上出庫金額]<>0 OR [入力出庫金額]<>0 OR [振替出庫金額]<>0 OR [廃棄出庫金額]<>0)"
 	Else
@@ -260,6 +259,7 @@ Function afGetMeisaiHeaderKeyList()
 '*  戻り値      : True:成功 False:失敗
 '*  備考        : SVRﾛｸﾞｲﾝで第一キーの改ページが無い場合も対象期間で改ページできるようにする
 '*  更新履歴    : Rev 15.3.6 新規作成 by森川
+'*              : Rev 21.10.27 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
     Dim xSql
 	Dim xParameterList
@@ -308,12 +308,10 @@ Function afGetMeisaiHeaderKeyList()
 	    xSql = xSql & " INNER JOIN [M_企業] WITH(NOLOCK)"
 	    xSql = xSql & " ON [M_企業].[企業CD] = [SVG_棚卸集計表2014].[企業CD]"
 	End If
-	xSql = xSql & " WHERE [SESSIONID] = ?"
-	xSql = xSql & " AND [作成日時] = ?"
-	xSql = xSql & " AND [ｻｰﾊﾞｰ名] = ?"
-	Call xParameterList.AddVarchar(Session.SessionID, 20)
+	xSql = xSql & " WHERE [作成日時] = ?"
+	xSql = xSql & " AND [AspitID] = ?"
 	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)
-	Call xParameterList.AddVarchar(apstrServerName, 20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)       
 	If apintOutputFormat = P_CON_OUTPUT_FORMAT_YOKO Then
 	    xSql = xSql &   " AND (IsNull([前回棚卸金額],0)<> 0 OR IsNull([今回棚卸金額],0)<>0 OR [仕入入庫金額]<>0 OR [振替入庫金額]<>0 OR [売上出庫金額]<>0 OR [入力出庫金額]<>0 OR [振替出庫金額]<>0 OR [廃棄出庫金額]<>0)"
 	    Call csMonitorLog("meisai_ajax_search.asp", "afGetMeisaiHeaderKeyList6")
@@ -392,6 +390,7 @@ Function afGetWorkDataList()
 '*  戻り値      : True:成功 False:失敗
 '*  備考        : 
 '*  更新履歴    : Rev 15.3.6 新規作成 by森川
+'*              : Rev 21.10.27 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
     Dim xSql
 	Dim xParameterList
@@ -436,12 +435,10 @@ Function afGetWorkDataList()
 	xSql = xSql & ",IsNull([理論在庫使用ﾌﾗｸﾞ], 0) AS 理論在庫使用ﾌﾗｸﾞ"
 	xSql = xSql & " FROM [SVG_棚卸集計表2014] WITH(NOLOCK)"
 	'===WHERE===
-	xSql = xSql & " WHERE [SESSIONID] = ?"
-	xSql = xSql & " AND [作成日時] = ?"
-	xSql = xSql & " AND [ｻｰﾊﾞｰ名] = ?"
-	Call xParameterList.AddVarchar(Session.SessionID, 20)
+	xSql = xSql & " WHERE [作成日時] = ?"
+	xSql = xSql & " AND [AspitID] = ?"
 	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)
-	Call xParameterList.AddVarchar(apstrServerName, 20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)       
 	If apintOutputFormat = P_CON_OUTPUT_FORMAT_YOKO Then
 	    xSql = xSql &   " AND (IsNull([前回棚卸金額],0)<> 0 OR IsNull([今回棚卸金額],0)<>0 OR [仕入入庫金額]<>0 OR [振替入庫金額]<>0 OR [売上出庫金額]<>0 OR [入力出庫金額]<>0 OR [振替出庫金額]<>0 OR [廃棄出庫金額]<>0)"
 	    Call csMonitorLog("meisai_ajax_search.asp", "afGetWorkDataList2")

@@ -58,6 +58,7 @@ Function afDeleteWork_TanaoroshiShukeihyo()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 14.8.6 新規作成 by森川
+'*              : Rev 21.10.27 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -71,12 +72,10 @@ Function afDeleteWork_TanaoroshiShukeihyo()
 	'SQL文
 	xSql = ""
 	xSql = xSql & "DELETE FROM [SVG_棚卸集計表2014] "
-	xSql = xSql & " WHERE [SESSIONID] = ?"
-	xSql = xSql & " AND [作成日時] = ?"
-	xSql = xSql & " AND [ｻｰﾊﾞｰ名] = ?"
-	Call xParameterList.AddVarchar(Session.SessionID, 20)	'SESSIONID, varchar(20)
+	xSql = xSql & " WHERE [作成日時] = ?"
+	xSql = xSql & " AND [AspitID] = ?"
 	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)	'作成日時, varchar(19)
-	Call xParameterList.AddVarchar(apstrServerName, 20)     'ｻｰﾊﾞｰ名, varchar(20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID , nvarchar(60)
 	
 	
 	'DELETE実行
@@ -334,6 +333,7 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 '*              : Rev 15.3.6 新在庫棚卸管理システム対応 新規作成 by 森川
 '*              : Rev 15.4.3 レスポンス対応(ワーク作成処理を分割) by 福岡
 '*              : Rev 18.2.28 No.18_007 棚卸集計表のタイムアウトエラー改善(s-825) by 西野 
+'*              : Rev 21.10.27 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -433,9 +433,8 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	'SQL文
 	xSql = ""
 	xSql = xSql & "INSERT INTO [SVG_棚卸集計表2014] ("
-	xSql = xSql & " [SESSIONID]"
-	xSql = xSql & ",[作成日時]"
-	xSql = xSql & ",[ｻｰﾊﾞｰ名]"
+	xSql = xSql & " [作成日時]"
+	xSql = xSql & ",[AspitID]"
 	xSql = xSql & ",[企業CD]"
 	xSql = xSql & ",[企業CDL]"
 	xSql = xSql & ",[企業名称L]"
@@ -491,12 +490,10 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 '	xSql = xSql & ",[理論在庫使用ﾌﾗｸﾞ]"
 	xSql = xSql & ")"
 	xSql = xSql & " SELECT"
-	xSql = xSql & " ? AS SESSIONID"
-	Call xParameterList.AddVarchar(Session.SessionID, 20)
-	xSql = xSql & ",? AS 作成日時"
+	xSql = xSql & " ? AS 作成日時"
 	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)
-	xSql = xSql & ",? AS ｻｰﾊﾞｰ名"
-	Call xParameterList.AddVarchar(apstrServerName, 20)
+	xSql = xSql & ",? AS AspitID"
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      
 	xSql = xSql & ",WK_TBL.[企業CD]"
 	xSql = xSql & "," & xstrItemKigyoCD_L   & " AS 企業CDL"
 	xSql = xSql & "," & xstrItemKigyoNM_L   & " AS 企業名称L"
@@ -1666,6 +1663,7 @@ Function afUpdateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vstrUpdColu
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : 
 '*  更新履歴    : Rev 15.4.3 新規作成 by福岡
+'*              : Rev 21.10.27 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
 	Dim xSql
 	Dim xRcdCount
@@ -1683,9 +1681,8 @@ Function afUpdateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vstrUpdColu
 	xSql = xSql & " [SVG_棚卸集計表2014] UPD_TBL"
 	xSql = xSql & " INNER JOIN"
 	xSql = xSql & "(SELECT"
-	xSql = xSql & " [SVG_棚卸集計表2014].[SESSIONID]"
-	xSql = xSql & ",[SVG_棚卸集計表2014].[作成日時]"
-	xSql = xSql & ",[SVG_棚卸集計表2014].[ｻｰﾊﾞｰ名]"
+	xSql = xSql & " [SVG_棚卸集計表2014].[作成日時]"
+	xSql = xSql & ",[SVG_棚卸集計表2014].[AspitID]"
 	xSql = xSql & ",[SVG_棚卸集計表2014].[企業CD]"
 	xSql = xSql & ",[SVG_棚卸集計表2014].[店舗CD]"
 	xSql = xSql & ",[SVG_棚卸集計表2014].[部門CD]"
@@ -1694,39 +1691,33 @@ Function afUpdateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vstrUpdColu
 	xSql = xSql & "," & vstrRefColumn
 	xSql = xSql & " FROM [SVG_棚卸集計表2014]"
 	xSql = xSql & vstrJoinOn
-	xSql = xSql & " WHERE [SVG_棚卸集計表2014].[SESSIONID] = ?"
-	xSql = xSql & "   AND [SVG_棚卸集計表2014].[作成日時]  = ?"
-	xSql = xSql & "   AND [SVG_棚卸集計表2014].[ｻｰﾊﾞｰ名]   = ?"
+	xSql = xSql & " WHERE [SVG_棚卸集計表2014].[作成日時] = ?"
+	xSql = xSql & "   AND [SVG_棚卸集計表2014].[AspitID]  = ?"
 	xSql = xSql & "   AND [SVG_棚卸集計表2014].[企業CD]    = ?"
-	Call vParameterList.AddVarchar(Session.SessionID, 20)
 	Call vParameterList.AddVarchar(apstrWorkCreateDate, 19)
-	Call vParameterList.AddVarchar(apstrServerName, 20)
+    Call vParameterList.AddVarchar(SESSION("AspitID"), 60)
 	Call vParameterList.AddNumeric(vlngKigyoCd, 8, 0)
 	xSql = xSql & " GROUP BY"
-	xSql = xSql & " [SVG_棚卸集計表2014].[SESSIONID]"
-	xSql = xSql & ",[SVG_棚卸集計表2014].[作成日時]"
-	xSql = xSql & ",[SVG_棚卸集計表2014].[ｻｰﾊﾞｰ名]"
+	xSql = xSql & " [SVG_棚卸集計表2014].[作成日時]"
+	xSql = xSql & ",[SVG_棚卸集計表2014].[AspitID]"
 	xSql = xSql & ",[SVG_棚卸集計表2014].[企業CD]"
 	xSql = xSql & ",[SVG_棚卸集計表2014].[店舗CD]"
 	xSql = xSql & ",[SVG_棚卸集計表2014].[部門CD]"
 	xSql = xSql & ",[SVG_棚卸集計表2014].[大分類CD]"
 	xSql = xSql & ",[SVG_棚卸集計表2014].[科目CD]"
 	xSql = xSql & ") AS TMP"
-	xSql = xSql & " ON UPD_TBL.[SESSIONID] = TMP.[SESSIONID]"
-	xSql = xSql & " AND UPD_TBL.[作成日時] = TMP.[作成日時]"
-	xSql = xSql & " AND UPD_TBL.[ｻｰﾊﾞｰ名]  = TMP.[ｻｰﾊﾞｰ名]"
+	xSql = xSql & " ON UPD_TBL.[作成日時] = TMP.[作成日時]"
+	xSql = xSql & " AND UPD_TBL.[AspitID] = TMP.[AspitID]"
 	xSql = xSql & " AND UPD_TBL.[企業CD]   = TMP.[企業CD]"
 	xSql = xSql & " AND UPD_TBL.[店舗CD]   = TMP.[店舗CD]"
 	xSql = xSql & " AND UPD_TBL.[部門CD]   = TMP.[部門CD]"
 	xSql = xSql & " AND UPD_TBL.[大分類CD] = TMP.[大分類CD]"
 	xSql = xSql & " AND UPD_TBL.[科目CD]   = TMP.[科目CD]"
-	xSql = xSql & " WHERE UPD_TBL.[SESSIONID] = ?"
-	xSql = xSql & " AND UPD_TBL.[作成日時]    = ?"
-	xSql = xSql & " AND UPD_TBL.[ｻｰﾊﾞｰ名]     = ?"
+	xSql = xSql & " WHERE UPD_TBL.[作成日時] = ?"
+	xSql = xSql & " AND UPD_TBL.[AspitID]    = ?"
 	xSql = xSql & " AND UPD_TBL.[企業CD]      = ?"
-	Call vParameterList.AddVarchar(Session.SessionID, 20)
 	Call vParameterList.AddVarchar(apstrWorkCreateDate, 19)
-	Call vParameterList.AddVarchar(apstrServerName, 20)
+    Call vParameterList.AddVarchar(SESSION("AspitID"), 60)       
 	Call vParameterList.AddNumeric(vlngKigyoCd, 8, 0)
 	
 	Call csSQLMonitorLog("WorkCreate_funcion_vbs.asp", "afUpdateSVGWorkTanaoroshiShukeihyo", xSql, vParameterList)
@@ -1749,6 +1740,7 @@ Function afUpdate_MeisaiLineFlg()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : 
 '*  更新履歴    : Rev 14.8.6 新規作成 by森川
+'*              : Rev 21.10.27 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -1766,9 +1758,8 @@ Function afUpdate_MeisaiLineFlg()
 	xSql = xSql & " [明細罫線フラグ] = CASE TMP.明細カウント % 3 WHEN 0 THEN 1 ELSE 0 END"
 	xSql = xSql & " FROM"
 	xSql = xSql & "(SELECT"
-	xSql = xSql & " [SESSIONID]"
-	xSql = xSql & ",[作成日時]"
-	xSql = xSql & ",[ｻｰﾊﾞｰ名]"
+	xSql = xSql & " [作成日時]"
+	xSql = xSql & ",[AspitID]"
 	xSql = xSql & ",[企業CD]"
 	xSql = xSql & ",[店舗CD]"
 	xSql = xSql & ",[部門CD]"
@@ -1778,9 +1769,8 @@ Function afUpdate_MeisaiLineFlg()
 	
 	xSql = xSql & ",RANK() OVER "
 	xSql = xSql & "(PARTITION BY"
-	xSql = xSql & " [SESSIONID]"
-	xSql = xSql & ",[作成日時]"
-	xSql = xSql & ",[ｻｰﾊﾞｰ名]"
+	xSql = xSql & " [作成日時]"
+	xSql = xSql & ",[AspitID]"
 	If apintFcMode <> G_CON_FC_MODE_SVR Then
 	    xSql = xSql & ",[企業CD]"
 	    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afUpdate_MeisaiLineFlg2")
@@ -1836,23 +1826,19 @@ Function afUpdate_MeisaiLineFlg()
 
 	xSql = xSql & ") AS 明細カウント"
 	xSql = xSql & " FROM [SVG_棚卸集計表2014]"
-	xSql = xSql & " WHERE [SESSIONID] = ?"
-	xSql = xSql & " AND [作成日時] = ?"
-	xSql = xSql & " AND [ｻｰﾊﾞｰ名] = ?"
+	xSql = xSql & " WHERE [作成日時] = ?"
+	xSql = xSql & " AND [AspitID] = ?"
 	xSql = xSql & " AND ([前回棚卸金額]<> 0 OR [今回棚卸金額]<>0 OR [仕入入庫金額]<>0 OR [振替入庫金額]<>0 OR [売上出庫金額]<>0 OR [入力出庫金額]<>0 OR [振替出庫金額]<>0 OR [廃棄出庫金額]<>0)"
 	xSql = xSql & ") AS TMP"
-	xSql = xSql & " WHERE TMP.[SESSIONID] = [SVG_棚卸集計表2014].[SESSIONID]"
-	xSql = xSql & " AND TMP.[作成日時] = [SVG_棚卸集計表2014].[作成日時]"
-	xSql = xSql & " AND TMP.[ｻｰﾊﾞｰ名] = [SVG_棚卸集計表2014].[ｻｰﾊﾞｰ名]"
+	xSql = xSql & " WHERE TMP.[作成日時] = [SVG_棚卸集計表2014].[作成日時]"
+	xSql = xSql & " AND TMP.[AspitID] = [SVG_棚卸集計表2014].[AspitID]"
 	xSql = xSql & " AND TMP.[企業CD] = [SVG_棚卸集計表2014].[企業CD]"
 	xSql = xSql & " AND TMP.[店舗CD] = [SVG_棚卸集計表2014].[店舗CD]"
 	xSql = xSql & " AND TMP.[部門CD] = [SVG_棚卸集計表2014].[部門CD]"
 	xSql = xSql & " AND TMP.[大分類CD] = [SVG_棚卸集計表2014].[大分類CD]"
 	xSql = xSql & " AND TMP.[科目CD] = [SVG_棚卸集計表2014].[科目CD]"
-	Call xParameterList.AddVarchar(Session.SessionID, 20)
 	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)
-	Call xParameterList.AddVarchar(apstrServerName, 20)
-	
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)
 	Call csSQLMonitorLog("WorkCreate_funcion_vbs.asp", "afUpdate_MeisaiLineFlg", xSql, xParameterList)
 	
 	'UPDATE実行
@@ -1878,6 +1864,7 @@ Function afUpdate_TanaoroshiSum()
 '*  備考        : 
 '*  更新履歴    : Rev 14.8.6 新規作成 by森川
 '*              : Rev 18.2.28 No.18_007 棚卸集計表のタイムアウトエラー改善(s-825) by 西野
+'*              : Rev 21.10.27 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -1907,9 +1894,8 @@ Function afUpdate_TanaoroshiSum()
     '*今回棚卸の計
     xSql = xSql & " LEFT HASH JOIN ("
     xSql = xSql & "     SELECT"
-    xSql = xSql & "      [SESSIONID]"
-    xSql = xSql & "     ,[作成日時]"
-    xSql = xSql & "     ,[ｻｰﾊﾞｰ名]"
+    xSql = xSql & "      [作成日時]"
+    xSql = xSql & "     ,[AspitID]"
     If apintFcMode <> G_CON_FC_MODE_SVR Then
         xSql = xSql & "     ,[企業CD]"
         Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afUpdate_TanaoroshiSum4")
@@ -1919,25 +1905,21 @@ Function afUpdate_TanaoroshiSum()
     End If
     xSql = xSql & "     ,SUM([今回棚卸金額]) AS 棚卸計"
     xSql = xSql & "     FROM [SVG_棚卸集計表2014] WITH(NOLOCK)"
-    xSql = xSql & "     WHERE [SESSIONID]= ?"
-    xSql = xSql & "     AND [作成日時]= ?"
-    xSql = xSql & "     AND [ｻｰﾊﾞｰ名] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)
+    xSql = xSql & "     WHERE [作成日時]= ?"
+    xSql = xSql & "     AND [AspitID]= ?"
 	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)
-	Call xParameterList.AddVarchar(apstrServerName, 20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)
     xSql = xSql & "     GROUP BY"
-    xSql = xSql & "      [SESSIONID]"
-    xSql = xSql & "     ,[作成日時]"
-    xSql = xSql & "     ,[ｻｰﾊﾞｰ名]"
+    xSql = xSql & "      [作成日時]"
+    xSql = xSql & "     ,[AspitID]"
     If apintFcMode <> G_CON_FC_MODE_SVR Then
         xSql = xSql & "     ,[企業CD]"
     Else
         xSql = xSql & "     ,[今回棚卸日]"
     End If
     xSql = xSql & " ) AS TBL_今回計_企業"
-    xSql = xSql & "  ON [SVG_棚卸集計表2014].[SESSIONID]=TBL_今回計_企業.[SESSIONID]"
+    xSql = xSql & "  ON [SVG_棚卸集計表2014].[作成日時]=TBL_今回計_企業.[作成日時]"
     xSql = xSql & "  AND [SVG_棚卸集計表2014].[作成日時]=TBL_今回計_企業.[作成日時]"
-    xSql = xSql & "  AND [SVG_棚卸集計表2014].[ｻｰﾊﾞｰ名]=TBL_今回計_企業.[ｻｰﾊﾞｰ名]"
     If apintFcMode <> G_CON_FC_MODE_SVR Then
         xSql = xSql & "  AND [SVG_棚卸集計表2014].[企業CD]=TBL_今回計_企業.[企業CD]"
     Else
@@ -1949,9 +1931,8 @@ Function afUpdate_TanaoroshiSum()
     Case P_CON_HEADER_KEY_TENPOBUMON
         xSql = xSql & " LEFT HASH JOIN ("
        xSql = xSql & "     SELECT"
-       xSql = xSql & "      [SESSIONID]"
-       xSql = xSql & "     ,[作成日時]"
-       xSql = xSql & "     ,[ｻｰﾊﾞｰ名]"
+       xSql = xSql & "      [作成日時]"
+       xSql = xSql & "     ,[AspitID]"
        xSql = xSql & "     ,[企業CD]"
        xSql = xSql & "     ,[店舗CD]"
        If apintHeaderKey_2 <> P_CON_HEADER_KEY_NONE Then
@@ -1960,25 +1941,21 @@ Function afUpdate_TanaoroshiSum()
        End If
        xSql = xSql & "     ,SUM([今回棚卸金額]) AS 棚卸計"
        xSql = xSql & "     FROM [SVG_棚卸集計表2014] WITH(NOLOCK)"
-       xSql = xSql & "     WHERE [SESSIONID]= ?"
-       xSql = xSql & "     AND [作成日時]= ?"
-       xSql = xSql & "     AND [ｻｰﾊﾞｰ名] = ?"
-       Call xParameterList.AddVarchar(Session.SessionID, 20)
+       xSql = xSql & "     WHERE [作成日時]= ?"
+       xSql = xSql & "     AND [AspitID]= ?"
 	   Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)
-	   Call xParameterList.AddVarchar(apstrServerName, 20)
+       Call xParameterList.AddVarchar(SESSION("AspitID"), 60)
        xSql = xSql & "     GROUP BY"
-       xSql = xSql & "      [SESSIONID]"
-       xSql = xSql & "     ,[作成日時]"
-       xSql = xSql & "     ,[ｻｰﾊﾞｰ名]"
+       xSql = xSql & "      [作成日時]"
+       xSql = xSql & "     ,[AspitID]"
        xSql = xSql & "     ,[企業CD]"
        xSql = xSql & "     ,[店舗CD]"
        If apintHeaderKey_2 <> P_CON_HEADER_KEY_NONE Then
            xSql = xSql & ",[部門CD]"
        End If
        xSql = xSql & " ) AS TBL_今回計_グループ1"
-       xSql = xSql & "  ON [SVG_棚卸集計表2014].[SESSIONID]=TBL_今回計_グループ1.[SESSIONID]"
-       xSql = xSql & "  AND [SVG_棚卸集計表2014].[作成日時]=TBL_今回計_グループ1.[作成日時]"
-       xSql = xSql & "  AND [SVG_棚卸集計表2014].[ｻｰﾊﾞｰ名]=TBL_今回計_グループ1.[ｻｰﾊﾞｰ名]"
+       xSql = xSql & "  ON [SVG_棚卸集計表2014].[作成日時]=TBL_今回計_グループ1.[作成日時]"
+       xSql = xSql & "  AND [SVG_棚卸集計表2014].[AspitID]=TBL_今回計_グループ1.[AspitID]"
        xSql = xSql & "  AND [SVG_棚卸集計表2014].[企業CD]=TBL_今回計_グループ1.[企業CD]"
        xSql = xSql & "  AND [SVG_棚卸集計表2014].[店舗CD]=TBL_今回計_グループ1.[店舗CD]"
         If apintHeaderKey_2 <> P_CON_HEADER_KEY_NONE Then
@@ -1989,9 +1966,8 @@ Function afUpdate_TanaoroshiSum()
         If apintHeaderKey_2 <> P_CON_HEADER_KEY_NONE Then
             xSql = xSql & " LEFT HASH JOIN ("
             xSql = xSql & "     SELECT"
-            xSql = xSql & "      [SESSIONID]"
-            xSql = xSql & "     ,[作成日時]"
-            xSql = xSql & "     ,[ｻｰﾊﾞｰ名]"
+            xSql = xSql & "      [作成日時]"
+            xSql = xSql & "     ,[AspitID]"
             xSql = xSql & "     ,[企業CD]"
             Select Case apintHeaderKey_1
             Case P_CON_HEADER_KEY_TENPO
@@ -2014,16 +1990,13 @@ Function afUpdate_TanaoroshiSum()
             End Select
             xSql = xSql & "     ,SUM([今回棚卸金額]) AS 棚卸計"
             xSql = xSql & "     FROM [SVG_棚卸集計表2014] WITH(NOLOCK)"
-            xSql = xSql & "     WHERE [SESSIONID]= ?"
-            xSql = xSql & "     AND [作成日時]= ?"
-            xSql = xSql & "     AND [ｻｰﾊﾞｰ名] = ?"
-            Call xParameterList.AddVarchar(Session.SessionID, 20)
+            xSql = xSql & "     WHERE [作成日時]= ?"
+            xSql = xSql & "     AND [AspitID]= ?"
 	        Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)
-	        Call xParameterList.AddVarchar(apstrServerName, 20)
+            Call xParameterList.AddVarchar(SESSION("AspitID"), 60)
             xSql = xSql & "     GROUP BY"
-            xSql = xSql & "      [SESSIONID]"
-            xSql = xSql & "     ,[作成日時]"
-            xSql = xSql & "     ,[ｻｰﾊﾞｰ名]"
+            xSql = xSql & "      [作成日時]"
+            xSql = xSql & "     ,[AspitID]"
             xSql = xSql & "     ,[企業CD]"
             Select Case apintHeaderKey_1
             Case P_CON_HEADER_KEY_TENPO
@@ -2044,9 +2017,8 @@ Function afUpdate_TanaoroshiSum()
                 Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afUpdate_TanaoroshiSum21")
             End Select
             xSql = xSql & " ) AS TBL_今回計_グループ1"
-            xSql = xSql & "  ON [SVG_棚卸集計表2014].[SESSIONID]=TBL_今回計_グループ1.[SESSIONID]"
-            xSql = xSql & "  AND [SVG_棚卸集計表2014].[作成日時]=TBL_今回計_グループ1.[作成日時]"
-            xSql = xSql & "  AND [SVG_棚卸集計表2014].[ｻｰﾊﾞｰ名]=TBL_今回計_グループ1.[ｻｰﾊﾞｰ名]"
+            xSql = xSql & "  ON [SVG_棚卸集計表2014].[作成日時]=TBL_今回計_グループ1.[作成日時]"
+            xSql = xSql & "  AND [SVG_棚卸集計表2014].[AspitID]=TBL_今回計_グループ1.[AspitID]"
             xSql = xSql & "  AND [SVG_棚卸集計表2014].[企業CD]=TBL_今回計_グループ1.[企業CD]"
             Select Case apintHeaderKey_1
             Case P_CON_HEADER_KEY_TENPO
@@ -2073,9 +2045,8 @@ Function afUpdate_TanaoroshiSum()
     If apintHeaderKey_3 <> P_CON_HEADER_KEY_NONE Then
         xSql = xSql & " LEFT HASH JOIN ("
         xSql = xSql & "     SELECT"
-        xSql = xSql & "      [SESSIONID]"
-        xSql = xSql & "     ,[作成日時]"
-        xSql = xSql & "     ,[ｻｰﾊﾞｰ名]"
+        xSql = xSql & "      [作成日時]"
+        xSql = xSql & "     ,[AspitID]"
         xSql = xSql & "     ,[企業CD]"
         Select Case apintHeaderKey_1
         Case P_CON_HEADER_KEY_TENPO
@@ -2112,16 +2083,13 @@ Function afUpdate_TanaoroshiSum()
         End Select
         xSql = xSql & "     ,SUM([今回棚卸金額]) AS 棚卸計"
         xSql = xSql & "     FROM [SVG_棚卸集計表2014] WITH(NOLOCK)"
-        xSql = xSql & "     WHERE [SESSIONID]= ?"
-        xSql = xSql & "     AND [作成日時]= ?"
-        xSql = xSql & "     AND [ｻｰﾊﾞｰ名] = ?"
-        Call xParameterList.AddVarchar(Session.SessionID, 20)
+        xSql = xSql & "     WHERE [作成日時]= ?"
+        xSql = xSql & "     AND [AspitID]= ?"
 	    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)
-	    Call xParameterList.AddVarchar(apstrServerName, 20)
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)
         xSql = xSql & "     GROUP BY"
-        xSql = xSql & "      [SESSIONID]"
-        xSql = xSql & "     ,[作成日時]"
-        xSql = xSql & "     ,[ｻｰﾊﾞｰ名]"
+        xSql = xSql & "      [作成日時]"
+        xSql = xSql & "     ,[AspitID]"
         xSql = xSql & "     ,[企業CD]"
         Select Case apintHeaderKey_1
         Case P_CON_HEADER_KEY_TENPO
@@ -2157,9 +2125,8 @@ Function afUpdate_TanaoroshiSum()
             Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afUpdate_TanaoroshiSum49")
         End Select
         xSql = xSql & " ) AS TBL_今回計_グループ2"
-        xSql = xSql & "  ON [SVG_棚卸集計表2014].[SESSIONID]=TBL_今回計_グループ2.[SESSIONID]"
-        xSql = xSql & "  AND [SVG_棚卸集計表2014].[作成日時]=TBL_今回計_グループ2.[作成日時]"
-        xSql = xSql & "  AND [SVG_棚卸集計表2014].[ｻｰﾊﾞｰ名]=TBL_今回計_グループ2.[ｻｰﾊﾞｰ名]"
+        xSql = xSql & "  ON [SVG_棚卸集計表2014].[作成日時]=TBL_今回計_グループ2.[作成日時]"
+        xSql = xSql & "  AND [SVG_棚卸集計表2014].[AspitID]=TBL_今回計_グループ2.[AspitID]"
         xSql = xSql & "  AND [SVG_棚卸集計表2014].[企業CD]=TBL_今回計_グループ2.[企業CD]"
         Select Case apintHeaderKey_1
         Case P_CON_HEADER_KEY_TENPO
@@ -2198,12 +2165,10 @@ Function afUpdate_TanaoroshiSum()
 
 
     '===WHERE===
-    xSql = xSql & " WHERE [SVG_棚卸集計表2014].[SESSIONID] = ?"
-    xSql = xSql & " AND [SVG_棚卸集計表2014].[作成日時] = ?"
-    xSql = xSql & " AND [SVG_棚卸集計表2014].[ｻｰﾊﾞｰ名] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)
+    xSql = xSql & " WHERE [SVG_棚卸集計表2014].[作成日時] = ?"
+    xSql = xSql & " AND [SVG_棚卸集計表2014].[AspitID] = ?"
 	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)
-	Call xParameterList.AddVarchar(apstrServerName, 20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)
 	
 	Call csSQLMonitorLog("WorkCreate_funcion_vbs.asp", "afUpdate_TanaoroshiSum", xSql, xParameterList)
 	

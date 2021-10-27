@@ -109,6 +109,7 @@ Sub asMain_Preview()
 '*  備考        : 
 '*  更新履歴    : Rev 14.8.6 新規作成 by森川
 '*              : Rev 20.3.2 棚卸集計表にて「プレビュー」と「全データ出力」で表示される帳票に差異がある不具合対応 by 廣瀬
+'*              : Rev 21.10.27 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
 	Dim xstrWorkCreateDate			'ワーク作成日時
 	Dim xintHeaderType              'ﾍｯﾀﾞｰﾀｲﾌﾟ
@@ -173,9 +174,8 @@ Sub asMain_Preview()
 		
 	
 	'===WHERE===
-	xSql = xSql & " WHERE [SVG_棚卸集計表2014].[SESSIONID] = '" & Session.SessionID & "'"
-	xSql = xSql & " AND [SVG_棚卸集計表2014].[作成日時] = '" & apstrWorkCreateDate & "'"
-	xSql = xSql & " AND [SVG_棚卸集計表2014].[ｻｰﾊﾞｰ名] = '" & apstrServerName & "'"
+	xSql = xSql & " WHERE [SVG_棚卸集計表2014].[作成日時] = '" & apstrWorkCreateDate & "'"
+	xSql = xSql & " AND [SVG_棚卸集計表2014].[AspitID] = '" & SESSION("AspitID") & "'"
 	If apintOutputFormat = P_CON_OUTPUT_FORMAT_YOKO Then
 	    xSql = xSql &   " AND (IsNull([前回棚卸金額],0)<> 0 OR IsNull([今回棚卸金額],0)<>0 OR [仕入入庫金額]<>0 OR [振替入庫金額]<>0 OR [売上出庫金額]<>0 OR [入力出庫金額]<>0 OR [振替出庫金額]<>0 OR [廃棄出庫金額]<>0)"
 	    Call csMonitorLog("preview_ajax.asp", "asMain_Preview4")
