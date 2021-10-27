@@ -1,15 +1,16 @@
 <!-- kensaku.asp -->
 <%
 '************************************************************************
-'*	ファイル名　: kensaku.asp
-'*  機能概要　　: 検索画面のデータ取得・画面表示
-'*  備考　　　　:
-'*  更新履歴　　: Rev 11.12.13 新規作成 by 神田
-'*  　　　　　　: Rev 12.6.13  FL管理表からの遷移を追加 by 神田
-'*  　　　　　　: Rev 12.9.14  新勤怠4次フェーズ対応 by 神田
-'*  　　　　　　: Rev 14.07.25 勤怠シフト改修一次 by 樋野
-'*  　　　　　　: Rev 14.9.22 勤怠シフト改修三次 by 内田
-'*  　　　　　  : Rev 15.1.16 勤怠シフト改修５次 by 内田
+'*  ファイル名  : kensaku.asp
+'*  機能概要    : 検索画面のデータ取得・画面表示
+'*  備考        :
+'*  更新履歴    : Rev 11.12.13 新規作成 by 神田
+'*              : Rev 12.6.13  FL管理表からの遷移を追加 by 神田
+'*              : Rev 12.9.14  新勤怠4次フェーズ対応 by 神田
+'*              : Rev 14.07.25 勤怠シフト改修一次 by 樋野
+'*              : Rev 14.9.22 勤怠シフト改修三次 by 内田
+'*              : Rev 15.1.16 勤怠シフト改修５次 by 内田
+'*              : Rev 21.10.14 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
 '************************************************************************
 
 Dim apstrUserId		'ユーザID
@@ -76,15 +77,16 @@ Dim apstrSelectDisabled
 <%
 Function afGetKensakuData()
 '************************************************************************
-'*  関数名　　: Function afGetKensakuData()
-'*  機能概要　: 検索部のデータ取得メイン処理
-'*  引数　　　: 無し
-'*  戻り値　　: True:処理成功 / False:処理失敗
-'*  備考　　　: 
-'*  更新履歴　: Rev 11.12.13 新規作成 by 神田
-'*  　　　　  : Rev 14.9.22 勤怠シフト改修三次 by 内田
-'*  　　　　　: Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
-'*            : Rev 15.10.6  部署管理単位が１つ以上店舗単位管理の場合、従業員検索の部署セレクトが店舗連動するように修正 by 西野
+'*  関数名      : Function afGetKensakuData()
+'*  機能概要    : 検索部のデータ取得メイン処理
+'*  引数        : 無し
+'*  戻り値      : True:処理成功 / False:処理失敗
+'*  備考        : 
+'*  更新履歴    : Rev 11.12.13 新規作成 by 神田
+'*              : Rev 14.9.22 勤怠シフト改修三次 by 内田
+'*              : Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*              : Rev 15.10.6  部署管理単位が１つ以上店舗単位管理の場合、従業員検索の部署セレクトが店舗連動するように修正 by 西野
+'*              : Rev 21.10.14 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
 '************************************************************************
 
 
@@ -139,6 +141,12 @@ Function afGetKensakuData()
 
 	'管理区分ﾃﾞｰﾀ存在ﾁｪｯｸは無し
 	
+    'アプリ申請機能の利用企業かどうかの判定
+    If Not afGetUseAppApply(aplngKigyoCd, apblnUseAppApply) Then
+        aplngErrorCd = 99
+        Exit Function
+    End If
+
 	'ｼﾌﾄ基本ﾏｽﾀ情報を取得
 	If Not afGet_ShiftKihonM() Then
 		Exit Function
@@ -151,6 +159,49 @@ Function afGetKensakuData()
 
 	afGetKensakuData = True
 
+End Function
+
+
+Function afGetUseAppApply(ByVal vlngLogonKigyoCd, ByRef rblnUseAppApply)
+'************************************************************************
+'*  関数名      : Function afGetUseAppApply()
+'*  機能概要    : アプリ申請機能の利用企業かどうかの判定
+'*  引数        : 無し
+'*  戻り値      : True:成功 / False:失敗
+'*  備考        : 
+'*  更新履歴    : Rev 21.10.14 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+    
+    afGetUseAppApply = False
+    
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql =  ""
+    xSql = xSql & "SELECT * FROM [M_勤怠基本] WITH(NOLOCK)"
+    xSql = xSql & " WHERE [企業CD] = ?"
+    xSql = xSql & " AND [勤怠シフトアプリ使用フラグ] = 1"
+    xSql = xSql & " AND ([シフト申請使用フラグ] = 1 OR [休暇申請使用フラグ] = 1)"
+    Call xParameterList.AddNumeric(vlngLogonKigyoCd, 8, 0) '企業CD
+    
+    'SQL実行
+    Set xDBResult = cfIsExistData(xSql, xParameterList, "afGetUseAppApply(kensakuLoad_test.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        rblnUseAppApply = True
+    Case SQL_DATA_NONE
+        rblnUseAppApply = False
+    Case Else
+        'SQL_NG
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
+    
+    afGetUseAppApply = True
+    
 End Function
 %>
 
@@ -467,16 +518,17 @@ End Function
 <%
 Sub asMakeHtml_Kenaku()
 '************************************************************************
-'*  関数名　　: Sub asMakeHtml_Kenaku() 
-'*  機能概要　: 検索部HTML作成
-'*  引数　　　: 無し
-'*  戻り値　　: True:処理成功 / False:処理失敗
-'*  備考　　　: 
-'*  更新履歴　: Rev 11.12.13 新規作成 by 神田
-'*  　　　　  : Rev 14.9.22 勤怠シフト改修三次 by 内田
-'*  　　　　　: Rev 15.1.16 勤怠シフト改修５次 by 内田
-'*  　　　　　: Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
-'*  　　　　　: Rev 15.10.14 №15_035 店舗ごとに部署作成・時間表記対応 部署連動対応 by 佐藤
+'*  関数名      : Sub asMakeHtml_Kenaku() 
+'*  機能概要    : 検索部HTML作成
+'*  引数        : 無し
+'*  戻り値      : True:処理成功 / False:処理失敗
+'*  備考        : 
+'*  更新履歴    : Rev 11.12.13 新規作成 by 神田
+'*              : Rev 14.9.22 勤怠シフト改修三次 by 内田
+'*              : Rev 15.1.16 勤怠シフト改修５次 by 内田
+'*              : Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*              : Rev 15.10.14 №15_035 店舗ごとに部署作成・時間表記対応 部署連動対応 by 佐藤
+'*              : Rev 21.10.14 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
 '************************************************************************
 Dim xIdx
 %>
@@ -496,7 +548,7 @@ Dim xIdx
 			<input type="radio" name="radKensakuJyouken" value="3" id="radKensakuJyouken3" <%= afCheck(apstrDefaultJouken,3) %> onclick="frmSearch.radKensakuJyouken.value=this.value;afInnerHtml_Date();">
 				<label for="radKensakuJyouken3">警告者を表示する</label>
 			<input type="radio" name="radKensakuJyouken" value="4" id="radKensakuJyouken4" <%= afCheck(apstrDefaultJouken,4) %> onclick="frmSearch.radKensakuJyouken.value=this.value;afInnerHtml_Date();">
-				<label for="radKensakuJyouken4">メールを送信する</label>
+				<label for="radKensakuJyouken4">メールを送信する<%= cfIIf(apblnUseAppApply, "／アプリへ通知する", "") %></label>
 		</td>
 	</tr>
     </table>
@@ -760,6 +812,7 @@ Dim xIdx
 		<input type="hidden" name="hidDateCopyS" value="<%= Format(now,"yyyy/mm/dd") %>">		
 		<input type="hidden" name="hidDateCopyE" value="<%= Format(now,"yyyy/mm/dd") %>">		
 		<input type="hidden" name="hidKitenbi"  value="<%= apstrKitenbi%>">
+        <input type="hidden" name="hidUseAppApply" value="<%= cfIIf(apblnUseAppApply, 1, 0) %>">
 		<!--シフト可能時間-->
 		<%'ｼﾌﾄ可能時間は、"休憩加味する"に固定%>
 		<input type="hidden" name="hidShiftRestCheck" value="1">
