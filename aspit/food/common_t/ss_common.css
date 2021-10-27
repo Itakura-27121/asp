@@ -1,24 +1,13 @@
 /************************************************************************
-'*  ファイル名      : common.css
-'*  機能概要        : 共通用スタイルシート
-'*  備考            :
-'*  更新履歴        : Rev 11.5.11  新規作成 by 吉村
-'*                  : Rev ??.??.?? ???????? by ????
-'*                  : Rev 11.12.21 colorWeekday1～colorWeekday7,colorHolidayを追加 by 吉村
-'*                  : Rev 12.1.17  bodyのborder-left: 0;border-right: 0;もコメントアウト by 吉村
-'*                  : Rev 12.6.11  cell_header3を追加 by 吉村
-'*                  : Rev 12.7.24  cell_header4を追加 by 佐藤
-'*                  : Rev 13.10.29 spanSubTitle,divLayerBase,divDescriptionFrame,spanDescriptionLinkを追加 by 吉村
-'*                  : Rev 13.11.27 input[disabled="disabled"]を追加・テキスト＆セレクトwidth調整 by 吉村
-'*                  : Rev 14.3.13  div.divTitleについて、「height: 30px」→「min-height: 30px」 by 吉村
-'*                  : Rev 14.3.28  項目説明レイヤDocumentMode7対応 by 田坂
-'*                  : Rev 14.4.16  divTitleBox3にline-height:100%;を追加(IE8でサブタイトルが切れる対策) by 田坂
-'*                  : Rev 14.7.29  「cursor:hand」を「cursor:pointer」に修正 by 吉村
-'*                  : Rev 15.2.6   textareaもdisabledによるグレー設定を追加 by 吉村
-'*                  : Rev 17.3.29  案件No.16_074による銀行・銀行支店セレクト追加対応 by 吉村
-'*                  :              ・「.PopupBackgroundWrapperThird」を追加
-'*                  :              ・「.PopupWrapperAtLevel」を追加
-'*                  : Rev 17.8.22  No.17_039 【タイムアウト・内部エラー改善】仕入実績DL 検索レイヤ(deferred版)用<div>を追加 by 吉村
+'*  ファイル名  : ss_common.css
+'*  機能概要    : 共通用スタイルシート
+ *  備考        : このファイルの修正時はvbs_const.aspの更新履歴とCOMMON_CSSの値を更新すること！！
+ *  更新履歴    : このファイルでは記録しない
+'************************************************************************
+ * 改修時の変更ファイル検出用（リリース済のものは時々消すこと）
+'*
+ * @version  Rev 21.10.27 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
+'*
 '************************************************************************/
 /*
  基本タグ関連
