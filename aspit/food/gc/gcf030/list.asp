@@ -2,11 +2,11 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : list.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 検索画面を作成
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/10/18 Ver 001 版数を001とする  by 志藤
+'*  ファイル名  : list.asp
+'*  機能概要    : 検索画面を作成
+'*  備考        :
+'*  更新履歴    : 2001/10/18 Ver 001 版数を001とする  by 志藤
+'*              : Rev 21.10.26 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 
 '************************************************************************
@@ -203,7 +203,7 @@ function Kensaku(){
 </head>
 <body onLoad=ChgHTML(1);SetTokuisaki();>
 <form action="meisai_top.asp" method="post" name="frmKensaku" target="fraMeisai_Top">
-<table WIDTH="100%" HEIGHT="100%" ALIGN="center" BORDER="0" CELLSPACING="0" CELLPADDING="0"><tr><td>
+<table WIDTH="100%" HEIGHT="90%" ALIGN="center" BORDER="0" CELLSPACING="0" CELLPADDING="0"><tr><td>
 <table BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor="<% = GC_TABLE_BORDERCOLOR %>" 
 bordercolordark="<% = GC_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = GC_TABLE_BORDERCOLORLIGHT %>"><tr>
 	<td bgcolor="<% = GC_TABLE_TITLE %>" width="100px" nowrap>
