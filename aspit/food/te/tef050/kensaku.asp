@@ -7,6 +7,7 @@
 '*  更新履歴    : Rev 12.8.17  新規作成 by 神田
 '*              : Rev 15.8.20  No15-035 店舗ごとに部署作成・時間表記対応 by 力久
 '*              : Rev 15.10.5  部署管理単位が１つ以上店舗単位管理の場合、従業員検索の部署セレクトが店舗連動するように修正 by 吉村
+'*              : Rev 21.10.13 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
 '************************************************************************
 
 
@@ -19,6 +20,7 @@ Function afMain_Kensaku()
 '*  備考        : 
 '*  更新履歴    : Rev 12.8.17  新規作成 by 神田
 '*              : Rev 15.10.5  部署管理単位が１つ以上店舗単位管理の場合、従業員検索の部署セレクトが店舗連動するように修正 by 吉村
+'*              : Rev 21.10.13 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
 '************************************************************************
 
 	afMain_Kensaku = False
@@ -51,11 +53,60 @@ Function afMain_Kensaku()
         Exit Function
     End If
 
+    'アプリ申請機能の利用企業かどうかの判定
+    If Not afGetUseAppApply(aplngLogonKigyoCd, apblnUseAppApply) Then
+        apintErrCd = P_CON_ERR_DB_ERROR
+        Exit Function
+    End If
+
 	'勤怠基本マスタを取得する
 	If Not afGetCommentType(P_CON_FROM_FILENAME_KENSAKU) Then Exit Function
 
 	afMain_Kensaku = True
 
+End Function
+
+
+Function afGetUseAppApply(ByVal vlngLogonKigyoCd, ByRef rblnUseAppApply)
+'************************************************************************
+'*  関数名      : Function afGetUseAppApply()
+'*  機能概要    : アプリ申請機能の利用企業かどうかの判定
+'*  引数        : 無し
+'*  戻り値      : True:成功 / False:失敗
+'*  備考        : 
+'*  更新履歴    : Rev 21.10.13 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+    
+    afGetUseAppApply = False
+    
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql =  ""
+    xSql = xSql & "SELECT * FROM [M_勤怠基本] WITH(NOLOCK)"
+    xSql = xSql & " WHERE [企業CD] = ?"
+    xSql = xSql & " AND [勤怠シフトアプリ使用フラグ] = 1"
+    xSql = xSql & " AND ([シフト申請使用フラグ] = 1 OR [休暇申請使用フラグ] = 1)"
+    Call xParameterList.AddNumeric(vlngLogonKigyoCd, 8, 0) '企業CD
+    
+    'SQL実行
+    Set xDBResult = cfIsExistData(xSql, xParameterList, "afGetUseAppApply(kensakuLoad_test.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        rblnUseAppApply = True
+    Case SQL_DATA_NONE
+        rblnUseAppApply = False
+    Case Else
+        'SQL_NG
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
+    
+    afGetUseAppApply = True
+    
 End Function
 
 
@@ -125,6 +176,7 @@ Sub asMakeHtml_Kensaku()
 '*  更新履歴    : Rev 12.8.17  新規作成 by 神田
 '*              : Rev 15.8.20  No15-035 店舗ごとに部署作成・時間表記対応 by 力久
 '*              : Rev 15.10.5  部署管理単位が１つ以上店舗単位管理の場合、従業員検索の部署セレクトが店舗連動するように修正 by 吉村
+'*              : Rev 21.10.13 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
 '************************************************************************
 Dim xIdx
 Dim xBackVal
@@ -357,6 +409,8 @@ Dim xSaiFlag
 	<%'シフト入力遷移フラグ%>
 	<input type="hidden" id="idSelKigyo"          value="<%= CStr(Trim(Request("selKigyo"))) %>">
 	<input type="hidden" id="idhidBackFlag_tef06" value="<%= apblnBackFlag_tef06 %>">
+
+	<input type="hidden" id="idhidUseAppApply"    value="<%= cfIIf(apblnUseAppApply,1,0) %>">
 
 	<%'セッションチェック用hidden項目
 	Call csSessionCheck_hiddenHtml()%>

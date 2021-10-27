@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 21.7.16 -->
+<!-- Rev 21.10.13 -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -19,11 +19,13 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 18.9.20  No.18_037 レスポンス改善(s-867) by 松尾み
 '*              : Rev 20.6.15  No.159 シフト入力で2桁の勤務区分を対応（s-1068） by 吉村み
 '*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
+'*              : Rev 21.10.13 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tef050/include_default.asp"-->
 <%
 	SESSION("PROCID") = "TEF050"
+	agstrLogName = SESSION("PROCID")
 
 
 	'データ取得など

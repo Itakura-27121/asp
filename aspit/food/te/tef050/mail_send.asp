@@ -17,7 +17,9 @@
 '*              : Rev 15.10.5 №15_035 店舗ごとに部署作成・時間表記対応 INCLUDE修正 by 藤本
 '*              : Rev 15.10.5  include_ajax.aspに修正 by 吉村
 '*              : Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
+'*              : Rev 21.10.13 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
 '************************************************************************
+    agstrLogName = SESSION("PROCID")
 %>
 
 <%
@@ -89,8 +91,10 @@ Dim xIdx
 	apstrLogonUserId  = Session("LOGONID")
 	'引継項目
 	apstrKensakuTenpoIdx = CStr(Trim(Request("selTenpo")))		'検索店舗INDEX
+    apstrSelGatsudo  = CStr(Trim(Request("hidSelDateGatsudo"))) '月度[yyyy/mm]
 	apstrSelDateFrom = CStr(Trim(Request("hidSelDateFrom")))	'年月日From[yyyy/mm/dd]
 	apstrSelDateTo   = CStr(Trim(Request("hidSelDateTo")))		'年月日To[yyyy/mm/dd]
+    apblnUseAppApply = (Trim(Request("hidUseAppApply")) = "1")  'アプリ申請機能の利用企業の場合にTrue
 	'フェーズ決定
 	apstrPhase = CStr(Trim(Request("processing")))
 
@@ -426,21 +430,30 @@ End Function
 <%
 Function afSendMail()
 '************************************************************************
-'*  関数名　　　: Function afSendMail()
-'*  機能概要　　: メールを送信
-'*  引数　　　　: 無し
-'*  戻り値　　　: True:成功 / False:失敗
-'*  備考　　　　: 
-'*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*  関数名      : Function afSendMail()
+'*  機能概要    : メールを送信
+'*  引数        : 無し
+'*  戻り値      : True:成功 / False:失敗
+'*  備考        : 
+'*  更新履歴    : Rev 12.8.17 新規作成 by 神田
+'*              : Rev 21.10.13 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
 '************************************************************************
 Dim xSql
+Dim xParameterList
+Dim xDBResult
 Dim xCnt
 Dim xIdx
 Dim xData()
+Dim xNoticeTitle
+Dim xNoticeBody
+Dim xNoticeKey
 Dim xUser()
-Const CON_KIGYO   = 0
-Const CON_SHAIN   = 1
-Const CON_ADDRESS = 2
+Dim xNoticeCnt
+Dim xNoticeTbl()
+Const CON_KIGYO     = 0
+Const CON_SHAIN     = 1
+Const CON_ADDRESS   = 2
+Const CON_FCM_TOKEN = 3
 Dim objBASP
 Dim xFrom_Mail
 Dim xRply_To
@@ -456,7 +469,12 @@ On Error Resume Next
 
 '■■送信設定を取得■■
 	xSql = ""
-	xSql = xSql & " SELECT 件名, ｺﾒﾝﾄ, URL "
+	xSql = xSql & " SELECT"
+	xSql = xSql & "  件名"
+	xSql = xSql & ", ｺﾒﾝﾄ"
+	xSql = xSql & ", URL "
+	xSql = xSql & ", アプリ通知_タイトル "
+	xSql = xSql & ", アプリ通知_メッセージボディ "
 	xSql = xSql & "   FROM M_ｼﾌﾄﾒｰﾙﾃﾝﾌﾟﾚｰﾄ "
 	xSql = xSql & "  WHERE ProgramID = '" & LCase(P_CON_PROCID) & "' "
 	Select Case cfMkArraySearchData(xSql, xCnt, xData, False)
@@ -470,16 +488,31 @@ On Error Resume Next
 			Exit Function
 	End Select
 
+    xNoticeTitle = xData(3, 0)
+    xNoticeBody = xData(4, 0)
+    xNoticeKey = cfFormatDateTime_YYYYMMDDHHMMSS(Now) & P_CON_PROCID & Session("AspitId")
+    xNoticeCnt = 0
+    Erase xNoticeTbl
+
 '■■送信するｱﾄﾞﾚｽを取得■■
 	xSql = ""
-	xSql = xSql & " SELECT 企業CD, 社員CD, ﾒｰﾙｱﾄﾞﾚｽ "
-	xSql = xSql & "   FROM M_社員 "
-	xSql = xSql & "  WHERE 企業CD = " & aplngLogonKigyoCd
-	xSql = xSql & "    AND 表示用社員CD IN (" & apstrMailShainCSV_Select & ")"
-	xSql = xSql & "  UNION "
-	xSql = xSql & " SELECT 0 AS 企業CD "
-	xSql = xSql & "      , 0 AS 社員CD "
-	xSql = xSql & "      , '" & apstrMailTourokuData(P_CON_MAIL_TOUROKU_ADDRESS) & "' AS ﾒｰﾙｱﾄﾞﾚｽ "
+    xSql = xSql & " SELECT"
+    xSql = xSql & "  M_社員.企業CD"
+    xSql = xSql & ", M_社員.社員CD"
+    xSql = xSql & ", M_社員.ﾒｰﾙｱﾄﾞﾚｽ "
+    xSql = xSql & ", Z_APPログオン情報.FCMトークン "
+    xSql = xSql & "   FROM M_社員 "
+    xSql = xSql & "   LEFT JOIN Z_APPログオン情報 "
+    xSql = xSql & "     ON Z_APPログオン情報.企業CD = M_社員.企業CD"
+    xSql = xSql & "    AND Z_APPログオン情報.社員CD = M_社員.社員CD"
+    xSql = xSql & "  WHERE M_社員.企業CD = " & aplngLogonKigyoCd
+    xSql = xSql & "    AND M_社員.表示用社員CD IN (" & apstrMailShainCSV_Select & ")"
+    xSql = xSql & "  UNION "
+    xSql = xSql & " SELECT"
+    xSql = xSql & "  0 AS 企業CD "
+    xSql = xSql & ", 0 AS 社員CD "
+    xSql = xSql & ", '" & apstrMailTourokuData(P_CON_MAIL_TOUROKU_ADDRESS) & "' AS ﾒｰﾙｱﾄﾞﾚｽ "
+    xSql = xSql & ", '' AS FCMトークン "
 	Select Case cfMkArraySearchData(xSql, xCnt, xUser, False)
 		Case SQL_NG
 			Call csOutputLogTxt(Err.Number, "afSendMail(mail_send.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
@@ -502,6 +535,47 @@ On Error Resume Next
 '■■該当者へメール送信■■
 	Set objBASP = Server.CreateObject("BASP21")
 	For xIdx = 0 To Ubound(xUser,2)
+        If xUser(CON_FCM_TOKEN, xIdx) > "" Then
+            'アプリ通知・準備
+            Set xParameterList = New ParameterList
+            xSql = ""
+            xSql = xSql & "INSERT INTO [Z_FCM送信メッセージ] ("
+            xSql = xSql & " [通知識別キー]"
+            xSql = xSql & ",[タイトル]"
+            xSql = xSql & ",[メッセージボディ]"
+            xSql = xSql & ",[FCMトークン]"
+            xSql = xSql & ",[ユーザID]"
+            xSql = xSql & ",[更新日付]"
+            xSql = xSql & ") VALUES ("
+            xSql = xSql & " ?"  '通知識別キー:varchar(255)
+            Call xParameterList.AddVarchar(xNoticeKey, 255)
+            xSql = xSql & ",?"  'タイトル:nvarchar(20)
+            Call xParameterList.AddVarchar(xNoticeTitle, 20)
+            xSql = xSql & ",?"  'メッセージボディ:nvarchar(100)
+            Call xParameterList.AddVarchar(xNoticeBody, 100)
+            xSql = xSql & ",?"  'FCMトークン:varchar(255)
+            Call xParameterList.AddVarchar(xUser(CON_FCM_TOKEN, xIdx), 255) 
+            xSql = xSql & ",?"  'ユーザID:nvarchar(8)
+            Call xParameterList.AddVarchar(apstrLogonUserId, 8)
+            xSql = xSql & ",Replace(CONVERT(VARCHAR, GETDATE(), 120),'-','/')"
+            xSql = xSql & ")"
+            
+            Set xDBResult = cfExecuteSql(xSql, xParameterList, "afSendMail(mail_send.asp)")
+            Select Case xDBResult.Code
+            Case SQL_NG
+                'DBエラー
+                Call csOutputLogTxt(Err.Number, "afSendMail(mail_send.asp):アプリ通知失敗【社員CD】" & xUser(CON_SHAIN,xIdx), "Error",SESSION("PROCID"))
+            Case Else
+                'SQL_SUCCESS:成功
+                Redim Preserve xNoticeTbl(1, xNoticeCnt)
+                xNoticeTbl(0, xNoticeCnt) = cfSetDatetime()         '現在時刻
+                xNoticeTbl(1, xNoticeCnt) = xUser(CON_SHAIN,xIdx)   '社員CD
+                xNoticeCnt = xNoticeCnt + 1
+            End Select
+            Set xParameterList = Nothing
+            'アプリ通知・準備はココマデ
+         Else
+            'メール送信
 		'URL作成
 		xURL = xData(2, 0)
 		xURL = xURL & "?key1=" & objBASP.Base64(CStr(Trim(xUser(CON_KIGYO, xIdx))), 0)
@@ -554,12 +628,104 @@ On Error Resume Next
 				Exit Function
 			End If
 		End If
+            'メール送信ココまで
+        End If
 	Next
 	Set objBASP = Nothing
 
+    If xNoticeCnt > 0 Then
+        'アプリ通知・起動
+        If afExecuteBatchFcm(xNoticeKey) Then
+            '成功⇒履歴に登録
+            For xIdx = 0 To xNoticeCnt - 1
+                Set xParameterList = New ParameterList
+                xSql = ""
+                xSql = xSql & "INSERT INTO [E_ｼﾌﾄﾒｰﾙ送信履歴] ("
+                xSql = xSql & " [ﾒｰﾙ送信日時]"
+                xSql = xSql & ",[企業CD]"
+                xSql = xSql & ",[社員CD]"
+                xSql = xSql & ",[ﾒｰﾙ送信ｺﾒﾝﾄ]"
+                xSql = xSql & ",[ProgramID]"
+                xSql = xSql & ",[ﾒｰﾙ送信元ｱﾄﾞﾚｽ]"
+                xSql = xSql & ",[ﾕｰｻﾞID]"
+                xSql = xSql & ",[更新日付]"
+                xSql = xSql & ",[申請依頼月度]"
+                xSql = xSql & ",[申請依頼期間開始日]"
+                xSql = xSql & ",[申請依頼期間終了日]"
+                xSql = xSql & ") VALUES ("
+                xSql = xSql & " ?"  'ﾒｰﾙ送信日時:varchar(19)
+                Call xParameterList.AddVarchar(xNoticeTbl(0, xIdx), 19)
+                xSql = xSql & ",?"  '企業CD:numeric(8,0)
+                Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)
+                xSql = xSql & ",?"  '社員CD:numeric(9,0)
+                Call xParameterList.AddNumeric(xNoticeTbl(1, xIdx), 9, 0)
+                xSql = xSql & ",?"  'ﾒｰﾙ送信ｺﾒﾝﾄ:varchar(500)
+                Call xParameterList.AddVarchar(xNoticeBody, 500)
+                xSql = xSql & ",?"  'ProgramID:varchar(20)
+                Call xParameterList.AddVarchar(P_CON_PROCID, 20)
+                xSql = xSql & ",''" 'ﾒｰﾙ送信元ｱﾄﾞﾚｽ:varchar(50)
+                xSql = xSql & ",?"  'ﾕｰｻﾞID:varchar(8)
+                Call xParameterList.AddVarchar(apstrLogonUserId, 8)
+                xSql = xSql & ",?"  '更新日付:varchar(19)
+                Call xParameterList.AddVarchar(cfSetDatetime(), 19)
+                xSql = xSql & ",?"  '申請依頼月度:varchar(7)
+                Call xParameterList.AddVarchar(apstrSelGatsudo, 7)
+                xSql = xSql & ",?"  '申請依頼期間開始日:varchar(10)
+                Call xParameterList.AddVarchar(apstrSelDateFrom, 10)
+                xSql = xSql & ",?"  '申請依頼期間終了日:varchar(10)
+                Call xParameterList.AddVarchar(apstrSelDateTo, 10)
+                xSql = xSql & ")"
+                
+                Set xDBResult = cfExecuteSql(xSql, xParameterList, "afSendMail(mail_send.asp)")
+                Select Case xDBResult.Code
+                Case SQL_NG
+                    'DBエラー
+                    Call csOutputLogTxt(Err.Number, "afSendMail(mail_send.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
+                    apintErrCd = P_CON_ERR_DB_ERROR
+                Case Else
+                    'SQL_SUCCESS:成功
+                End Select
+                Set xParameterList = Nothing
+            Next
+        End If
+    End If
 
 	afSendMail = True
 
+End Function
+
+
+Function afExecuteBatchFcm(ByVal vNoticeKey)
+'************************************************************************
+'*  関数名      : Function afExecuteBatchFcm()
+'*  機能概要    : バッチ起動処理
+'*  引数        : ByVal vNoticeKey : 通知識別キー(IN)
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        : 
+'*  更新履歴    : Rev 21.10.13 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
+'************************************************************************
+    Dim xExe        '実行するバッチコマンドのフルパス＋引数
+    Dim xWshShell   'WScript.Shellオブジェクト
+    
+    afExecuteBatchFcm = False
+    
+    'BatchFcm\bin\BatchFcm.bat (通知識別キー)
+    xExe = SERVER_EXEPATH & "\BatchFcm\bin\BatchFcm.bat """ & vNoticeKey & """"
+    
+On Error Resume Next 'Require For ExecuteBatch : バッチ起動の為に必要
+    
+    'EXE実行
+    Set xWshShell = Server.CreateObject("WScript.Shell")
+    xWshShell.Run xExe
+    Set xWshShell = Nothing
+    If err <> 0 Then
+        aplngResultCode = G_CON_RESULT_CODE_NG
+        Call csWriteErrorLog("afExecuteBatchFcm(mail_send.asp)", "アプリ通知失敗 BatchFcm.bat " & vNoticeKey & ":" & err.Description)
+        Exit Function
+    End If
+    
+    afExecuteBatchFcm = True
+    
 End Function
 %>
 
@@ -701,11 +867,12 @@ End Function
 <%
 Sub asMakeHtml_MailSend()
 '************************************************************************
-'*  関数名　　　: Sub asMakeHtml_MailSend()
-'*  機能概要　　: メール送信画面のHTML作成
-'*  引数　　　　: 無し
-'*  備考　　　　: 
-'*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*  関数名      : Sub asMakeHtml_MailSend()
+'*  機能概要    : メール送信画面のHTML作成
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 12.8.17 新規作成 by 神田
+'*              : Rev 21.10.13 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
 '************************************************************************
 %>
 
@@ -715,7 +882,7 @@ Sub asMakeHtml_MailSend()
 
 	<div class="common_search_div_title">
 		<div class="common_search_divArrow" style="float: left;">&gt;&gt;</div>
-		<div style="float: left;">シフト変更申請メール送信</div>
+		<div style="float: left;">シフト変更申請<%= cfIIf(apblnUseAppApply, "通知", "メール") %>送信</div>
 		<img src="<% = G_CON_IMG_BTN_CLOSE_LAYER %>" id="imgSubClose" alt="閉じる" class="PopupCloser img_right img_button" />
 		<div style="clear:both;"></div>
 	</div>
@@ -744,12 +911,13 @@ End Sub
 <%
 Sub asMakeHtml_MailSend_Meisai()
 '************************************************************************
-'*  関数名　　　: Sub asMakeHtml_MailSend_Meisai()
-'*  機能概要　　: メール送信画面のHTML作成
-'*  引数　　　　: 無し
-'*  備考　　　　: 
-'*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
-'*  　　　　    : Rev 15.8.20 No15-035 店舗ごとに部署作成・時間表記対応 by 力久
+'*  関数名      : Sub asMakeHtml_MailSend_Meisai()
+'*  機能概要    : メール送信画面のHTML作成
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 12.8.17 新規作成 by 神田
+'*              : Rev 15.8.20 No15-035 店舗ごとに部署作成・時間表記対応 by 力久
+'*              : Rev 21.10.13 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
 '************************************************************************
 Dim xIdx
 Dim xIndex
@@ -832,7 +1000,11 @@ Dim xDateAreaWidth
 
 	<%'ボタン%>
 	<div class="left" style="width:95%; margin-top:10px; margin-bottom:5px;">
+        <% If apblnUseAppApply Then %>
+        <img src="<%=G_CON_IMG_BTN_SUB_NOTICE_SEND%>" alt="通知送信" class="img_right img_button" id="imgSubSend">
+        <% Else %>
 		<img src="<%=G_CON_IMG_BTN_SUB_MAIL_SEND%>" alt="メール送信" class="img_right img_button" id="imgSubSend">
+        <% End If %>
 	</div>
 
 
@@ -901,7 +1073,10 @@ Dim xDateAreaWidth
 	<%'ボタン%>
 	<div style="width:95%; margin-top:10px; margin-bottom:5px;">
 <%		If apblnMasterMessageFlg Then%>
-		<label class="forMessage left" style="text-align:left; margin-left:30px;">勤怠基本マスタでシフト申請設定がされていないため、<br>定期メールは送信されません。</label>
+		<label class="forMessage left" style="text-align:left; margin-left:30px;">勤怠基本マスタでシフト申請設定がされていないため、<br>定期メール<%= cfIIf(apblnUseAppApply, "（定期通知）", "") %>は送信されません。</label>
+<%		End If%>
+<%		If apblnUseAppApply Then%>
+		<label class="forMessage left" style="text-align:left; margin:10px 0 0 30px;">※勤怠シフトアプリを利用中の従業員にはアプリ内通知による通知、<br>　利用中でない従業員にはメールによる通知が行われます。<br>※設定した「送信メール 本文」はアプリ内通知には含まれません。</label>
 <%		End If%>
 		<img src="<%= G_CON_IMG_BTN_SUB_SAVE %>" alt="保存" class="img_right img_button" id="imgSubMailSave">
 	</div>
