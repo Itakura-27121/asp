@@ -35,9 +35,7 @@
 
 
 Dim aplngTenpoCd			'ﾛｸﾞｵﾝ店舗CD
-Dim apstrSessionID			'SESSIONID
 Dim apstrSysDate			'システム日付(帳票作成日付)
-Dim apstrServerName         'ｻｰﾊﾞｰ名
 Dim apintTenpoKbn			'店舗区分(0:店舗ログイン,1:本部ログイン)
 Dim apstrKitenDay			'基点日
 
@@ -157,10 +155,8 @@ Dim apstrSql			'データ抽出SQL
 	' セッション/システム値を取得、変数初期化
 	'----------------------------------------------
 	'
-	apstrSessionID    = Session.SessionID
 	apstrSysDate      = cfSetDatetime()
 	aplngTenpoCd      = Trim(CStr(Session("wk_BrcCD")))			'店舗CD
-    apstrServerName = cfGetServerName()
 	
 	
 	'--------------------------------------------------------
@@ -750,9 +746,8 @@ Dim xTmpSql
     
 	xSql = ""
 	xSql = xSql & "INSERT INTO [SVG_棚卸分析比較表2015_仕入] "
-	xSql = xSql & "([SESSIONID]"
-	xSql = xSql & ",[作成日時]"
-	xSql = xSql & ",[ｻｰﾊﾞｰ名]"
+	xSql = xSql & "([作成日時]"
+	xSql = xSql & ",[AspitID]"
 	xSql = xSql & ",[企業CD]"
 	xSql = xSql & ",[店舗CD]"
 	xSql = xSql & ",[部門CD]"
@@ -761,12 +756,10 @@ Dim xTmpSql
 	xSql = xSql & ",[店舗仕入金額]"
 	xSql = xSql & ") "
 	xSql = xSql & "SELECT"
-	xSql = xSql & " ? AS SESSIONID"
-	Call xParameterList.AddVarchar(apstrSessionID, 20)
-	xSql = xSql & ",? AS 作成日時"
+	xSql = xSql & " ? AS 作成日時"
 	Call xParameterList.AddVarchar(apstrSysDate, 19)
-	xSql = xSql & ",? AS ｻｰﾊﾞｰ名"
-	Call xParameterList.AddVarchar(apstrServerName, 20)
+  	xSql = xSql & ",? AS AspitID"
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)
 	xSql = xSql & ",TBL_仕入伝票.[企業CD] "
 	xSql = xSql & ",TBL_仕入伝票.[店舗CD] "
 	xSql = xSql & ",TBL_仕入伝票.[部門CD] "
@@ -971,8 +964,8 @@ Dim xObjArgument
 	Set xParameterList = New ParameterList
 	xSql = ""
 	xSql = xSql & "INSERT INTO SVG_棚卸分析比較表 "
-	xSql = xSql & "(SESSIONID"
-	xSql = xSql & ",作成日時"
+	xSql = xSql & "(作成日時"
+	xSql = xSql & ",AspitID"
 	xSql = xSql & ",企業CD"
 	'▼レスポンス対応（後でUPDATEする）
 '	xSql = xSql & ",企業CDL"
@@ -1021,10 +1014,10 @@ Dim xObjArgument
 	
 	xSql = xSql & ") "
 	xSql = xSql & "SELECT"
-	xSql = xSql & " ? AS SESSIONID"
-	Call xParameterList.AddVarchar(apstrSessionID, 20)
-	xSql = xSql & ",? AS 作成日時"
+	xSql = xSql & " ? AS 作成日時"
 	Call xParameterList.AddVarchar(apstrSysDate, 19)
+	xSql = xSql & ",? AS AspitID"
+     Call xParameterList.AddVarchar(SESSION("AspitID"), 60)
 	xSql = xSql & ",BASE_TABLE.企業CD"
 	
 	xSql = xSql & ",? AS 対象期間"
@@ -1843,12 +1836,10 @@ Dim xObjArgument
 	
 	'【SVG_棚卸分析比較表2015_仕入(仕入伝票)】
 	xSql = xSql & " LEFT JOIN SVG_棚卸分析比較表2015_仕入 AS 仕入伝票 WITH(NOLOCK)"
-	xSql = xSql & "  ON 仕入伝票.SESSIONID = ?"
-	xSql = xSql & " AND 仕入伝票.作成日時 = ?"
-	xSql = xSql & " AND 仕入伝票.ｻｰﾊﾞｰ名 = ?"
-	Call xParameterList.AddVarchar(apstrSessionID, 20)
+	xSql = xSql & "  ON 仕入伝票.作成日時 = ?"
+	xSql = xSql & " AND 仕入伝票.AspitID = ?"
 	Call xParameterList.AddVarchar(apstrSysDate, 19)
-	Call xParameterList.AddVarchar(apstrServerName, 20)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)
 	xSql = xSql & " AND TBL_食材情報.企業CD = 仕入伝票.企業CD "
 	xSql = xSql & " AND TBL_食材情報.店舗CD = 仕入伝票.店舗CD "
 	xSql = xSql & " AND TBL_食材情報.部門CD = 仕入伝票.部門CD "
@@ -2454,10 +2445,10 @@ Dim xObjArgument
 	xSql = xSql & ",[店舗名称] = " & apstrItemTenpoNM
 	xSql = xSql & " FROM [SVG_棚卸分析比較表]"
 	xSql = xSql & apstrJoinSql
-	xSql = xSql & " WHERE [SVG_棚卸分析比較表].[SESSIONID] = ?"
-	xSql = xSql & " AND [SVG_棚卸分析比較表].[作成日時] = ?"
-	Call xParameterList.AddVarchar(apstrSessionID, 20)
+	xSql = xSql & " WHERE [SVG_棚卸分析比較表].[作成日時] = ?"
+	xSql = xSql & " AND [SVG_棚卸分析比較表].[AspitID] = ?"
 	Call xParameterList.AddVarchar(apstrSysDate, 19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)
 	
     
     'UPDATE実行
@@ -2478,8 +2469,8 @@ Dim xObjArgument
 	xSql = xSql & ",[改ページキー] = TMP.改ページキー"
 	xSql = xSql & " FROM"
 	xSql = xSql & "(SELECT"
-	xSql = xSql & " [SESSIONID]"
-	xSql = xSql & ",[作成日時]"
+	xSql = xSql & " [作成日時]"
+	xSql = xSql & ",[AspitID]"
 	xSql = xSql & ",[企業CD]"
 	xSql = xSql & ",[店舗CD]"
 	xSql = xSql & ",[部門CD]"
@@ -2495,8 +2486,8 @@ Dim xObjArgument
 	End If
 	xSql = xSql & ",RANK() OVER "
 	xSql = xSql & "(PARTITION BY"
-	xSql = xSql & " [SESSIONID]"
-	xSql = xSql & ",[作成日時]"
+	xSql = xSql & " [作成日時]"
+	xSql = xSql & ",[AspitID]"
 	xSql = xSql & ",[企業CD]"
 	xSql = xSql & ",[店舗CD]"
 	xSql = xSql & ",[部門CD]"
@@ -2528,22 +2519,22 @@ Dim xObjArgument
 	End Select
 	xSql = xSql & ") AS 明細カウント"
 	xSql = xSql & " FROM [SVG_棚卸分析比較表]"
-	xSql = xSql & " WHERE [SESSIONID] = ?"
-	xSql = xSql & " AND [作成日時] = ?"
+	xSql = xSql & " WHERE [作成日時] = ?"
+	xSql = xSql & " AND [AspitID] = ?"
 	xSql = xSql & " AND [大分類計フラグ] = 0"
 	xSql = xSql & " AND [中分類計フラグ] = 0"
 	xSql = xSql & " AND [合計フラグ] = 0"
 	xSql = xSql & ") AS TMP"
-	xSql = xSql & " WHERE TMP.[SESSIONID] = [SVG_棚卸分析比較表].[SESSIONID]"
-	xSql = xSql & " AND TMP.[作成日時] = [SVG_棚卸分析比較表].[作成日時]"
+	xSql = xSql & " WHERE TMP.[作成日時] = [SVG_棚卸分析比較表].[作成日時]"
+	xSql = xSql & " AND TMP.[AspitID] = [SVG_棚卸分析比較表].[AspitID]"
 	xSql = xSql & " AND TMP.[企業CD] = [SVG_棚卸分析比較表].[企業CD]"
 	xSql = xSql & " AND TMP.[店舗CD] = [SVG_棚卸分析比較表].[店舗CD]"
 	xSql = xSql & " AND TMP.[部門CD] = [SVG_棚卸分析比較表].[部門CD]"
 	xSql = xSql & " AND TMP.[大分類CD] = [SVG_棚卸分析比較表].[大分類CD]"
 	xSql = xSql & " AND TMP.[中分類CD] = [SVG_棚卸分析比較表].[中分類CD]"
 	xSql = xSql & " AND TMP.[企業食材CD] = [SVG_棚卸分析比較表].[企業食材CD]"
-	Call xParameterList.AddVarchar(apstrSessionID, 20)
 	Call xParameterList.AddVarchar(apstrSysDate, 19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)
 	
 	Call csSQLMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai4", xSql, xParameterList)
 	
@@ -2812,8 +2803,8 @@ Dim xRcdCount
 	Set xParameterList = New ParameterList
 	xSql = ""
 	xSql = xSql & "INSERT INTO SVG_棚卸分析比較表 "
-	xSql = xSql & "(SESSIONID"
-	xSql = xSql & ",作成日時"
+	xSql = xSql & "(作成日時"
+	xSql = xSql & ",AspitID"
 	xSql = xSql & ",企業CD"
 	xSql = xSql & ",企業CDL"
 	xSql = xSql & ",企業名称L"
@@ -2847,8 +2838,8 @@ Dim xRcdCount
 	
 	'○SELECT句
 	xSql = xSql & "SELECT"
-	xSql = xSql & " SESSIONID "
-	xSql = xSql & ",作成日時"
+	xSql = xSql & " 作成日時 "
+	xSql = xSql & ",AspitID"
 	xSql = xSql & ",企業CD"
 	xSql = xSql & ",企業CDL"
 	xSql = xSql & ",企業名称L"
@@ -2941,18 +2932,18 @@ Dim xRcdCount
 	xSql = xSql & " FROM SVG_棚卸分析比較表 WITH (NOLOCK)"
 	
 	'○WHERE句
-	xSql = xSql & " WHERE SESSIONID = ?"
-	xSql = xSql & " AND 作成日時 = ?"
+	xSql = xSql & " WHERE 作成日時 = ?"
+	xSql = xSql & " AND AspitID = ?"
 	xSql = xSql & " AND 中分類計フラグ = 0"
 	xSql = xSql & " AND 大分類計フラグ = 0"
 	xSql = xSql & " AND 合計フラグ = 0"
-	Call xParameterList.AddVarchar(apstrSessionID, 20)
 	Call xParameterList.AddVarchar(apstrSysDate, 19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)
 	
 	'○GROUP BY句
 	xSql = xSql & " GROUP BY"
-	xSql = xSql & " SESSIONID "
-	xSql = xSql & ",作成日時"
+	xSql = xSql & " 作成日時 "
+	xSql = xSql & ",AspitID"
 	xSql = xSql & ",企業CD"
 	xSql = xSql & ",企業CDL"
 	xSql = xSql & ",企業名称L"
@@ -3019,10 +3010,10 @@ Dim xParameterList
 	xSql = xSql & ",企業CD"
 	xSql = xSql & ",RIGHT('00000000' + CAST(企業CD AS VARCHAR), 8) + RIGHT('0000' + CAST(店舗CD AS VARCHAR), 4) AS VAL"
 	xSql = xSql & " FROM SVG_棚卸分析比較表 WITH(NOLOCK)"
-	xSql = xSql & " WHERE SESSIONID = ?"
-	xSql = xSql & " AND 作成日時 = ?"
-	Call xParameterList.AddVarchar(apstrSessionID, 20)
+	xSql = xSql & " WHERE 作成日時 = ?"
+	xSql = xSql & " AND AspitID = ?"
 	Call xParameterList.AddVarchar(apstrSysDate, 19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)
 	xSql = xSql & " GROUP BY"
 	xSql = xSql & " 企業CD"
 	xSql = xSql & ",店舗CD"
@@ -3073,11 +3064,11 @@ Dim xParameterList
 	xSql = xSql & " 部門CD"
 	xSql = xSql & ",ISNULL(部門名称,'未設定') AS 部門名称"
 	xSql = xSql & " FROM SVG_棚卸分析比較表 WITH(NOLOCK)"
-	xSql = xSql & " WHERE SESSIONID = ?"
-	xSql = xSql & " AND 作成日時 = ?"
+	xSql = xSql & " WHERE 作成日時 = ?"
+	xSql = xSql & " AND AspitID = ?"
     xSql = xSql & " AND CONVERT(NUMERIC,RIGHT('00000000' + CONVERT(Varchar,企業CD), 8) + RIGHT('0000' + CONVERT(Varchar,店舗CD), 4)) = ?"
-	Call xParameterList.AddVarchar(apstrSessionID, 20)
 	Call xParameterList.AddVarchar(apstrSysDate, 19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)
 	Call xParameterList.AddVarchar(apstrSelectTenpoCd, 12)
 	xSql = xSql & " GROUP BY 部門CD,部門名称"
 	xSql = xSql & " ORDER BY 部門CD"
@@ -3187,10 +3178,10 @@ Function afGetWorkDataList()
 	xSql = xSql & ",前回棚卸未入力"
 	xSql = xSql & ",今回棚卸未入力"
 	xSql = xSql & " FROM SVG_棚卸分析比較表 WITH(NOLOCK)"
-	xSql = xSql & " WHERE SESSIONID = ?"
-	xSql = xSql & " AND 作成日時 = ?"
-	Call xParameterList.AddVarchar(apstrSessionID, 20)
+	xSql = xSql & " WHERE 作成日時 = ?"
+	xSql = xSql & " AND AspitID = ?"
 	Call xParameterList.AddVarchar(apstrSysDate, 19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)
 	If apintAddJyoken = 1 Then
 		xSql = xSql & " AND CONVERT(NUMERIC,RIGHT('00000000' + CONVERT(Varchar,企業CD), 8) + RIGHT('0000' + CONVERT(Varchar,店舗CD), 4)) = ?"
 		Call xParameterList.AddVarchar(apstrSelectTenpoCd, 12)
@@ -3275,8 +3266,8 @@ Function afCreateReportSql()
 	xSql = xSql & " ," & apintNotInputDisplay & " AS 未入力表示方法"
 	
 	xSql = xSql & " FROM SVG_棚卸分析比較表 WITH(NOLOCK)"
-	xSql = xSql & " WHERE SESSIONID = '" & apstrSessionID & "'"
-	xSql = xSql & " AND 作成日時 = '" & apstrSysDate & "'"
+	xSql = xSql & " WHERE 作成日時 = '" & apstrSysDate & "'"
+	xSql = xSql & " AND AspitID = '" & SESSION("AspitID") & "'"
 	If apintAddJyoken = 1 Then
 		xSql = xSql & " AND CONVERT(NUMERIC,RIGHT('00000000' + CONVERT(Varchar,企業CD), 8) + RIGHT('0000' + CONVERT(Varchar,店舗CD), 4)) = '" & apstrSelectTenpoCd & "'"
 		Call csMonitorLog("meisai_ajax_search.asp", "afCreateReportSql2")

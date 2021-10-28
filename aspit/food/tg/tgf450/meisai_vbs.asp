@@ -181,6 +181,7 @@ Function afUpdateWK_HaikiNyuryoku(ByVal vstrSessionID, _
 '*  更新履歴    : Rev 13.10.2 新規作成 by 内田
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 16.1.29 No.15_021 生産管理(ベーカリー店舗内向け)廃棄理由の初期値設定対応 by 佐藤
+'*              : Rev 21.10.27 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID削除 AspitID追加 by 横尾
 '************************************************************************
 	Dim objBASP
 	Dim xSql
@@ -251,12 +252,12 @@ Function afUpdateWK_HaikiNyuryoku(ByVal vstrSessionID, _
 		Call xParameterList.AddMoney(xSelect_Riyu)		'-- 廃棄理由CD…money
 		Call xParameterList.AddMoney(xInput_Suryo)		'-- 廃棄数量…money
 
-		xSql = xSql & " WHERE [SESSIONID] = ?"
-		xSql = xSql & " AND [作成日時] = ?"
+		xSql = xSql & " WHERE [作成日時] = ?"
+		xSql = xSql & " AND [AspitID] = ?"
 		xSql = xSql & " AND [表示順] = ?"
 		xSql = xSql & " AND [行番号] = ?"
-		Call xParameterList.AddVarchar(vstrSessionID, 20)		'SESSIONID…Varchar(20)
 		Call xParameterList.AddVarchar(vstrStartUpDateTime, 19)	'作成日時…Varchar(19)
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID …Nvarchar(60)
 		Call xParameterList.AddNumeric(xDisp_Num, 4, 0)		    '表示順…Numeric(4)
 		Call xParameterList.AddNumeric(xRow_Num, 4, 0)	        '行番号…Numeric(4)
 		'UPDATE実行
@@ -297,6 +298,7 @@ Function afInsertWK_HaikiNyuryoku(ByVal vstrSessionID, _
 '*              : Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 16.01.29 No.15_021 生産管理(ベーカリー店舗内向け) by 佐藤
 '*              : Rev 16.5.24  NOLOCKヒント追加 by 高木
+'*              : Rev 21.10.27 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID削除 AspitID追加 by 横尾
 '************************************************************************
 	Dim objBASP
 	Dim xSql
@@ -313,8 +315,8 @@ Function afInsertWK_HaikiNyuryoku(ByVal vstrSessionID, _
 	
 	'SQL文
 	xSql = "INSERT INTO [WTG_廃棄入力] "
-	xSql = xSql & "([SESSIONID]"
-	xSql = xSql & ",[作成日時]"
+	xSql = xSql & "([作成日時]"
+	xSql = xSql & ",[AspitID]"
 	xSql = xSql & ",[企業CD]"
 	xSql = xSql & ",[企業名称]"
 	xSql = xSql & ",[店舗CD]"
@@ -339,10 +341,10 @@ Function afInsertWK_HaikiNyuryoku(ByVal vstrSessionID, _
 	xSql = xSql & ",[調理単位名称]"
 	xSql = xSql & ")"
 	xSql = xSql & " SELECT"
-	xSql = xSql & " ? AS SESSIONID"
-	xSql = xSql & ",? AS 作成日時"
-	Call xParameterList.AddVarchar(Session.SessionID, 20)	'SESSIONID…Varchar(20)
+	xSql = xSql & " ? AS 作成日時"
+	xSql = xSql & ",? AS AspitID"
 	Call xParameterList.AddVarchar(xstrWorkDateTime, 19)	'作成日時…Varchar(19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID…Nvarchar(60)
 	xSql = xSql & ",[企業CD]"
 	xSql = xSql & ",[企業名称]"
 	xSql = xSql & ",[店舗CD]"
@@ -370,13 +372,13 @@ Function afInsertWK_HaikiNyuryoku(ByVal vstrSessionID, _
 	
 	xSql = xSql & " FROM [WTG_廃棄入力] WITH(NOLOCK)"
 
-	xSql = xSql & " WHERE [SESSIONID] = ?"
-	xSql = xSql & " AND [作成日時] = ?"
+	xSql = xSql & " WHERE [作成日時] = ?"
+	xSql = xSql & " AND [AspitID] = ?"
 	xSql = xSql & " AND [表示順] = ?"
-	Call xParameterList.AddVarchar(vstrSessionID, 20)		'SESSIONID…Varchar(20)
 	Call xParameterList.AddVarchar(vstrStartUpDateTime, 19)	'作成日時…Varchar(19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID…Nvarchar(60)
 	Call xParameterList.AddNumeric(vstrDisp_Num, 4, 0)		'表示順…Numeric(4)
-	xSql = xSql & " GROUP BY [SESSIONID],[作成日時],[企業CD],[企業名称],[店舗CD],[店舗名称],[部門CD],[部門名称],[廃棄日],[メニュー区分],[メニューCD],[メニュー名称],[企業食材CD],[企業食材名称],[単位],[廃棄単価],[表示順],[調理倍率],[調理単位名称]"
+	xSql = xSql & " GROUP BY [作成日時],[AspitID],[企業CD],[企業名称],[店舗CD],[店舗名称],[部門CD],[部門名称],[廃棄日],[メニュー区分],[メニューCD],[メニュー名称],[企業食材CD],[企業食材名称],[単位],[廃棄単価],[表示順],[調理倍率],[調理単位名称]"
 
 	'INSERT実行
 	xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCount, "afInsertWK_HaikiNyuryoku(meisai_vbs.asp)", vstrLogName, apblnConst_DebugMode)
