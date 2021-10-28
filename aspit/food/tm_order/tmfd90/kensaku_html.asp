@@ -10,6 +10,7 @@ Sub asCreateHtml_Kensaku()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 21.10.27 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
     Dim xIdx
 %>
@@ -28,10 +29,10 @@ Sub asCreateHtml_Kensaku()
 <div id="divKensaku" class="divKensakuFrame" style="height:auto; width:810px">
     <table width="100%" class="tbl_radius tbl_shadow tbl_border">
     <tr>
-        <td class="cell_header" width="120px">
+        <td class="cell_header" style="width: 120px">
             表示件数
         </td>
-        <td class="cell_field" width="200px">
+        <td class="cell_field">
             <select id="lngMeisaiDisplayCount" class="selNum3">
             <% For xIdx = 0 To UBound(aparrMaxCount) %>
                 <option value="<% cwStr(aparrMaxCount(xIdx)) %>" <% cwStr(cfCompareToSelected(aplngDisplayCount, aparrMaxCount(xIdx))) %>><% cwStr(aparrMaxCount(xIdx)) %></option>
@@ -42,7 +43,7 @@ Sub asCreateHtml_Kensaku()
     </tr>
 
     <tr>
-        <td class="cell_header" width="120px">
+        <td class="cell_header">
             <span>
                 企業コード
             </span>
@@ -77,7 +78,7 @@ Sub asCreateHtml_Kensaku()
         </td>
     </tr>
     <tr>
-        <td class="cell_header" width="120px">
+        <td class="cell_header">
             <span>
                企業名
             </span>
@@ -121,7 +122,7 @@ Sub asCreateHtml_Kensaku()
         </td>
     </tr>
     <tr>
-        <td class="cell_header" width="120px">
+        <td class="cell_header">
              設定有無
         </td>
         <td class="cell_field">
