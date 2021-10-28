@@ -17,6 +17,7 @@ Response.Clear()
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 19.10.29 No.19_035  ios12,android9対応(s-978) by 小川
 '*              : Rev 20.2.12 No.86 「請求書」「買掛承認」の画面仕様変更の件（s-1044） by 田中(瑞)
+'*              : Rev 21.10.26 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 Dim xWorkCreateDate
 Dim apblnTaxCalcGetsudoChangedShiiresakiExistFlg
@@ -1460,6 +1461,7 @@ Sub asCreateHtml_MeisaiSearch()
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 21.10.26 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
     Dim xDateF
     Dim xDateT
@@ -1482,11 +1484,11 @@ Sub asCreateHtml_MeisaiSearch()
     <div class="divKensakuJyoken left" style="margin : 5px;">
         <table>
         <tr>
-            <td width="80px">
+            <td style="min-width: 95px">
                 対象日
             </td>
             <td>：</td>
-            <td width="250px">
+            <td style="min-width: 230px">
 
                 <%
                  Select Case aplngTaishoDateMethod
@@ -1503,11 +1505,11 @@ Sub asCreateHtml_MeisaiSearch()
                 
                 %>
             </td>
-            <td width="80px">
+            <td style="min-width: 80px">
                 営業所名
             </td>
             <td>：</td>
-            <td width="150px">
+            <td style="min-width: 150px">
                 <% cwStr(apstrSelEigyoshoNm) %>
             </td>
         </tr>
