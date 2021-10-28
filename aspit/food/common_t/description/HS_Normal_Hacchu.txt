@@ -1,4 +1,4 @@
-<div style="width:500px;height:auto;">
+<div style="width:500px;min-height:auto;">
 	<input type="hidden" class="LayerHeight" value="120">
     <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="•Â‚¶‚é" title="•Â‚¶‚é" class="img_button img_right PopupCloser">
     <div class="divTitleBox1 divTitleBox1_th">
