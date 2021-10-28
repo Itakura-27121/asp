@@ -1,4 +1,4 @@
-<!-- Rev 21.3.19 vbs_html.asp -->
+<!-- Rev 21.10.27 vbs_html.asp -->
 <%
 '************************************************************************
 '*  モジュール名    : vbs_html.asp
@@ -43,6 +43,7 @@
 '*                  : Rev 20.2.5   No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '*                  : Rev 20.8.17  No.33 【インテック様案件】メニュー刷新に伴うリダイレクト処理追加（s-982） by 鈴木
 '*                  : Rev 21.3.19  【保守対応】No.236 ダブルタップによる拡大無効対応(help-6513) by tamura
+'*                  : Rev 21.10.27 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-3 by 吉村
 '************************************************************************
 
 'jQueryのバージョン指定用定数(vbs_const.aspから移動)
@@ -238,7 +239,7 @@ Sub csIncludeCommonJavaScriptHtml_MainByProcId(ByVal vCommonT, ByVal vVersionFor
 <%      End If %>
 <%  End If %>
 <script type="text/javascript" src="../../../food/common_t/js_check.js?20180116a"></script>
-<script type="text/javascript" src="../../../food/common_t/js_common.js?20210319a"></script>
+<script type="text/javascript" src="../../../food/common_t/js_common.js?20211027a"></script>
 <%  If agCookieType = G_CON_COOKIE_FIXKEY Then %>
 <script type="text/javascript" src="../../../food/common_t/js_common_Cookie.js"></script>
 <%  End If %>
@@ -332,6 +333,7 @@ Sub csCommonDivHtml()
 '*  更新履歴    : Rev 11.5.11  新規作成 by 鈴木
 '*              : Rev 13.10.29 項目説明用DIVを追加 by 吉村
 '*              : Rev 15.3.6   モバイルデバイス向けに数値入力表示DIVを追加 by 吉村
+'*              : Rev 21.10.27 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-3 by 吉村
 '************************************************************************
 %>
 <%'ポップアップ表示時操作ブロック%>
@@ -351,7 +353,7 @@ Sub csCommonDivHtml()
 </div>
 
 <%'PDF設定画面%>
-<div id="divPDF" class="PopupWrapper" style="width:95%; top:80px; left:10px; padding:10px; background-color:white;">
+<div id="divPDF" class="PopupWrapper" style="width:95%; max-width: 800px; top:80px; left:10px; padding:10px; background-color:white;">
 </div>
 
 <%'検索レイヤ(deferred版)用%>
@@ -372,6 +374,7 @@ Sub csCommonDivHtmlSecond()
 '*              : Rev 13.10.29 項目説明用DIVを追加 by 吉村
 '*              : Rev 15.3.6   モバイルデバイス向けに数値入力表示DIVを追加 by 吉村
 '*              : Rev 17.3.29  案件No.16_074による銀行・銀行支店セレクト追加対応・idPopupBackgroundWrapperThirdを追加 by 吉村
+'*              : Rev 21.10.27 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-3 by 吉村
 '************************************************************************
 %>
 <%'ポップアップ表示時操作ブロック%>
@@ -401,7 +404,7 @@ Sub csCommonDivHtmlSecond()
 </div>
 
 <%'PDF設定画面%>
-<div id="divPDF" class="PopupWrapper" style="width:95%; top:80px; left:10px; padding:10px; background-color:white;">
+<div id="divPDF" class="PopupWrapper" style="width:95%; max-width: 800px; top:80px; left:10px; padding:10px; background-color:white;">
 </div>
 
 <%'検索レイヤ(deferred版)用%>

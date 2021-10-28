@@ -3,6 +3,11 @@
  *  機能概要    : 共通処理関数群
  *  備考        : このファイルの修正時はvbs_html.aspのcsIncludeCommonJavascriptHtmlHeaderを更新すること！！
  *  更新履歴    : このファイルでは記録しない
+ ************************************************************************
+ * 改修時の変更ファイル検出用（リリース済のものは時々消すこと）
+ *
+ * @version  Rev 21.10.27 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
+ *
  ************************************************************************/
 
 /************************************************************************
@@ -982,12 +987,12 @@ function csMakePdfDisplay(){
 
 var jHtml = "";
 	jHtml = jHtml + "<form name=frmRpt>"
-	jHtml = jHtml + "<table width=100% border=0 >"
+	jHtml = jHtml + "<table width=100% border=0>"
 	jHtml = jHtml + "<tr>"
-	jHtml = jHtml + "<td width=700px  rowspan=3 align='center'>"
-	jHtml = jHtml + "	<table width=100% class='tbl_radius tbl_shadow tbl_border'>"
+	jHtml = jHtml + "<td rowspan=3 align='center' style='width: 700px'>"
+	jHtml = jHtml + "	<table width=100% class='tbl_shadow tbl_border'>"
 	jHtml = jHtml + "    <tr>"
-	jHtml = jHtml + "		<td class='cell_header'>ページ番号</td>"
+	jHtml = jHtml + "		<td class='cell_header' nowrap>ページ番号</td>"
 	jHtml = jHtml + "		<td class='cell_field'>"
 	jHtml = jHtml + "			<table width=100%>"
 	jHtml = jHtml + "			<tr>"
@@ -1007,7 +1012,7 @@ var jHtml = "";
 	jHtml = jHtml + "		</td>"
 	jHtml = jHtml + "	</tr>"
 	jHtml = jHtml + "	<tr>"
-	jHtml = jHtml + "		<td nowrap class='cell_header'>出力日付</td>"
+	jHtml = jHtml + "		<td nowrap class='cell_header' nowrap>出力日付</td>"
 	jHtml = jHtml + "		<td class='cell_field'>"
 	jHtml = jHtml + "			<table width=100%>"
 	jHtml = jHtml + "			<tr>"
@@ -1031,7 +1036,7 @@ var jHtml = "";
 	jHtml = jHtml + "		</td>"
 	jHtml = jHtml + "	</tr>"
 	jHtml = jHtml + "	<tr>"
-	jHtml = jHtml + "		<td nowrap class='cell_header'>出力時間</td>"
+	jHtml = jHtml + "		<td nowrap class='cell_header' nowrap>出力時間</td>"
 	jHtml = jHtml + "		<td nowrap class='cell_field'>"
 	jHtml = jHtml + "			<table width=100%>"
 	jHtml = jHtml + "			<tr>"
@@ -1052,13 +1057,19 @@ var jHtml = "";
 	jHtml = jHtml + "	</tr>"
 	jHtml = jHtml + "	</table>"
 	jHtml = jHtml + "</td>"
-	jHtml = jHtml + "<td width=1% nowrap><img src='../../common_t/images/button/PdfSettei.gif' alt='設定' title='設定' onclick='csSetPdfCookie();cfClosePopup();' style='cursor:pointer;'></td>"
+	jHtml = jHtml + "<td style='text-align:right'>"
+	jHtml = jHtml + "	<img src='../../common_t/images/button/PdfSettei.gif' alt='設定' title='設定' onclick='csSetPdfCookie();cfClosePopup();' style='cursor:pointer;'>"
+	jHtml = jHtml + "</td>"
 	jHtml = jHtml + "</tr>"
 	jHtml = jHtml + "<tr>"
-	jHtml = jHtml + "<td width=1% nowrap><img src='../../common_t/images/button/PdfClear.gif' alt='クリア' title='クリア' onclick='csGetPdfCookie();' style='cursor:pointer;'></td>"
+	jHtml = jHtml + "<td style='text-align:right'>"
+	jHtml = jHtml + "	<img src='../../common_t/images/button/PdfClear.gif' alt='クリア' title='クリア' onclick='csGetPdfCookie();' style='cursor:pointer;'>"
+	jHtml = jHtml + "</td>"
 	jHtml = jHtml + "</tr>"
 	jHtml = jHtml + "<tr>"
-	jHtml = jHtml + "<td width=1% nowrap><img src='../../common_t/images/button/PdfClose.gif' alt='閉じる' title='閉じる' onclick='cfClosePopup();' style='cursor:pointer;'></td>"
+	jHtml = jHtml + "<td style='text-align:right'>"
+	jHtml = jHtml + "	<img src='../../common_t/images/button/PdfClose.gif' alt='閉じる' title='閉じる' onclick='cfClosePopup();' style='cursor:pointer;'>"
+	jHtml = jHtml + "</td>"
 	jHtml = jHtml + "</tr>"
 	jHtml = jHtml + "</table>"
 	jHtml = jHtml + "<input type=hidden name=hidPage  value=''>"
@@ -2594,11 +2605,13 @@ function csConsoleLog(vObj, vTitle) {
  ************************************************************************/
  if (!cfEqDeviceType(G_CON_DEVICE_PC)){
 	var cLastTouchEnd = 0;
-	document.documentElement.addEventListener('touchend', function (event) {
-		var cTouchNow = (new Date()).getTime();
-		if (cTouchNow - cLastTouchEnd <= 500) {
-		    event.preventDefault();
-		}
-		cLastTouchEnd = cTouchNow;
-	}, false);
+	if (document.documentElement.addEventListener) {
+		document.documentElement.addEventListener('touchend', function (event) {
+			var cTouchNow = (new Date()).getTime();
+			if (cTouchNow - cLastTouchEnd <= 500) {
+				event.preventDefault();
+			}
+			cLastTouchEnd = cTouchNow;
+		}, false);
+	}
 }
