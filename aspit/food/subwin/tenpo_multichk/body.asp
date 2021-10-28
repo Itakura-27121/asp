@@ -2,10 +2,10 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : body.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 検索結果を表示
-'*  備考　　　　　:
+'*  ファイル名  : body.asp
+'*  機能概要    : 検索結果を表示
+'*  備考        :
+'*              : Rev 21.10.26 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 %>
 <HTML>
@@ -193,13 +193,13 @@ End Sub
 <%
 Sub asEditHTML()
 '************************************************************************
-'*  関数名　　: Sub asEditHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 検索データ表示HTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2009/06/04 Ver 001 版数を001とする  by 田中
+'*  関数名      : Sub asEditHTML() 
+'*  機能概要    : 検索データ表示HTML文作成
+'*  引数        : 無し
+'*  戻り値      : 無し
+'*  備考        :
+'*  更新履歴    : 2009/06/04 Ver 001 版数を001とする  by 田中
+'*              : Rev 21.10.26 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 	'HTML作成
 	%>
@@ -251,9 +251,9 @@ function Sentakukaisyo()
 		fncSetValue(document.frmBody.elements["chkSentaku"].value,lblTenpoNm.innerHTML,0)
 	}else{
 		for (i=0; i<<% = ubound(agvalTblData,2) + 1%>; i++){
-			document.frmBody.elements["chkSentaku"](i).checked = false;
-			fncUpdateHidChkFlg(document.frmBody.elements["chkSentaku"](i).value,0);
-			fncSetValue(document.frmBody.elements["chkSentaku"](i).value,lblTenpoNm[i].innerHTML,0)
+			document.frmBody.elements["chkSentaku"][i].checked = false;
+			fncUpdateHidChkFlg(document.frmBody.elements["chkSentaku"][i].value,0);
+			fncSetValue(document.frmBody.elements["chkSentaku"][i].value,lblTenpoNm[i].innerHTML,0)
 		}
 	}
 }
@@ -266,9 +266,9 @@ function Sentaku()
 		fncSetValue(document.frmBody.elements["chkSentaku"].value,lblTenpoNm.innerHTML,1)
 }else{
 		for (i=0; i<<% = ubound(agvalTblData,2) + 1%>; i++){
-			document.frmBody.elements["chkSentaku"](i).checked = true;
-			fncUpdateHidChkFlg(document.frmBody.elements["chkSentaku"](i).value,1);
-			fncSetValue(document.frmBody.elements["chkSentaku"](i).value,lblTenpoNm[i].innerHTML,1)
+			document.frmBody.elements["chkSentaku"][i].checked = true;
+			fncUpdateHidChkFlg(document.frmBody.elements["chkSentaku"][i].value,1);
+			fncSetValue(document.frmBody.elements["chkSentaku"][i].value,lblTenpoNm[i].innerHTML,1)
 		}
 	}
 }
@@ -305,11 +305,11 @@ function fncSetChk()
 				}
 			}else{
 				for (i2=0;i2<parent.fraBottom.document.frmClear.hidTenpoCd.length;i2++){
-					if (document.frmBody.elements["chkSentaku"](i).value == parent.fraBottom.document.frmClear.hidTenpoCd[i2].value){
+					if (document.frmBody.elements["chkSentaku"][i].value == parent.fraBottom.document.frmClear.hidTenpoCd[i2].value){
 						if (parent.fraBottom.document.frmClear.hidChkFlg[i2].value==1){
-							document.frmBody.elements["chkSentaku"](i).checked = true;
+							document.frmBody.elements["chkSentaku"][i].checked = true;
 						}else{
-							document.frmBody.elements["chkSentaku"](i).checked = false;
+							document.frmBody.elements["chkSentaku"][i].checked = false;
 						}
 						break
 					}

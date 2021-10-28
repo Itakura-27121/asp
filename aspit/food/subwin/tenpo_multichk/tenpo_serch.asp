@@ -1,14 +1,15 @@
-
-<%@ Language=VBScript %><% Option Explicit %>
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<!-- Revision 21.10.26 -->
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : tenpo_serch.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 初期画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　  : 2009/06/04 Ver 001 版数を001とする  by 田中
-'*  更新履歴　　  : 2009/07/30 Ver 9.7.30 8桁未満の企業CDの場合のバグ修正  by 大庭
+'*  ファイル名  : tenpo_serch.asp
+'*  機能概要    : 初期画面を表示
+'*  備考        :
+'*  更新履歴    : 2009/06/04 Ver 001 版数を001とする  by 田中
+'*              : 2009/07/30 Ver 9.7.30 8桁未満の企業CDの場合のバグ修正  by 大庭
+'*              : Rev 21.10.26 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 %>
 
@@ -25,7 +26,6 @@ Sub asMain()
 %>
 
 <html>
-<!-- Revision 9.7.30 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
