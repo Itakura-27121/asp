@@ -142,6 +142,8 @@ Dim objBASP
 
 		Case P_CON_SHINSEI_CHECK
 		'入力チェック
+            '表示用社員CDから社員CDを取得
+            If Not cfGetNaibuShainCD(aplngLogonKigyoCd, apstrSelShinseiShainCd, apstrNaibuShainCD) Then Exit Sub
 			If Not afTourokuCheck_StartTime() Then Exit Sub
 			If Not afTourokuCheck_Jufuku() Then Exit Sub
 			If Not afTourokuCheck_KinmuKubun() Then Exit Sub
