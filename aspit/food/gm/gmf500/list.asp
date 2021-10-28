@@ -2,12 +2,12 @@
 <% Option Explicit %>
 <%
 '****************************************************************************************
-'*  ファイル名　  : list.asp
-'*  版数　　　　　: 002
-'*  機能概要　　　: 企業食材単価マスタの検索画面を作成
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/05/07 Ver 001 版数を001とする  by 田中
-'*                : 2005/08/08 Rev5.8.9 検索条件を追加 by 安倍
+'*  ファイル名  : list.asp
+'*  機能概要    : 企業食材単価マスタの検索画面を作成
+'*  備考        :
+'*  更新履歴    : 2001/05/07 Ver 001 版数を001とする  by 田中
+'*              : 2005/08/08 Rev5.8.9 検索条件を追加 by 安倍
+'*              : Rev 21.10.28 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '****************************************************************************************
 %>
 <%
@@ -157,7 +157,7 @@ Sub asMain()
 <!-- add-sta 2005/08/08 by H.Abe Rev5.8.8 -->
 			<!-- 食材コード -->
 			<tr>
-				<td WIDTH="90px" HEIGHT=26px" bgcolor="<% =MASTER_TABLE_TITLE %>">
+				<td WIDTH="90px" HEIGHT="26px" bgcolor="<% =MASTER_TABLE_TITLE %>">
 					<FONT color="white">食材コード</FONT>
 				</td>
 				<td NOWRAP WIDTH="240px" HEIGHT="20px" bgcolor="<%= MASTER_TABLE_FIELD %>" COLSPAN="2">
@@ -169,16 +169,16 @@ Sub asMain()
 
 			<!-- 食材名称 -->
 			<tr>
-				<td WIDTH="90px" HEIGHT=26px" bgcolor="<% =MASTER_TABLE_TITLE %>">
+				<td WIDTH="90px" HEIGHT="26px" bgcolor="<% =MASTER_TABLE_TITLE %>">
 					<FONT color="white">食材名称</FONT>
 				</td>
 				<td NOWRAP WIDTH="230px" HEIGHT="20px" bgcolor="<%= MASTER_TABLE_FIELD %>" COLSPAN="2">
-					％<input type="text" name="txtSyokuzaiName" style="WIDTH:70%">％</input>
+					＊<input type="text" name="txtSyokuzaiName" style="WIDTH:70%">＊</input>
 				</td>
 			</tr>
 			<!-- 単価適用区分 -->
 			<tr>
-				<td WIDTH="90px" HEIGHT=26px" bgcolor="<% =MASTER_TABLE_TITLE %>">
+				<td WIDTH="90px" HEIGHT="26px" bgcolor="<% =MASTER_TABLE_TITLE %>">
 					<FONT color="white">単価適用区分</FONT>
 				</td>
 				<td NOWRAP WIDTH="230px" HEIGHT="20px" bgcolor="<%= MASTER_TABLE_FIELD %>" COLSPAN="2">

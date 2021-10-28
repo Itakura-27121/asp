@@ -116,7 +116,7 @@ Sub asMain()
 					<font color="white">‹ÆÒHŞ–¼Ì</font>
 				</td>
 				<td NOWRAP WIDTH="240px" HEIGHT="20px" bgcolor="<%=MASTER_TABLE_FIELD%>" COLSPAN="2">
-					“<input type="text" name="txtSyokuzaiName" style="WIDTH:70%">“</input>
+					–<input type="text" name="txtSyokuzaiName" style="WIDTH:70%">–</input>
 				</td>
 			</tr>
 			
