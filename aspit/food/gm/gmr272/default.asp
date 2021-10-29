@@ -1,4 +1,6 @@
-<%@ Language=VBScript %><% Option Explicit %>
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<!-- Revision 21.10.28 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -7,16 +9,15 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : default.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 初期画面を表示
-'*  備考	  	  : FCザー機能
-'*  更新履歴　　　: 2010/03/22 Rev10.3.22 新規作成 by 宮本
+'*  ファイル名  : default.asp
+'*  機能概要    : 初期画面を表示
+'*  備考        : FCザー機能
+'*  更新履歴    : 2010/03/22 Rev10.3.22 新規作成 by 宮本
+'*              : Rev 21.10.28 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 %>
 
 <html>
-<!-- Revision 10.3.22 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

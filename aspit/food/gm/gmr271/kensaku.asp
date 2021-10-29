@@ -9,11 +9,11 @@
 <!--#INCLUDE FILE="../../common/fccommon.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : kensaku.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 検索画面を表示
-'*  備考	  	  : FCジー機能
-'*  更新履歴　　　: 2010/03/22 Rev10.3.22 新規作成 by 宮本
+'*  ファイル名  : kensaku.asp
+'*  機能概要    : 検索画面を表示
+'*  備考        : FCジー機能
+'*  更新履歴    : 2010/03/22 Rev10.3.22 新規作成 by 宮本
+'*              : Rev 21.10.28 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 %>
 
@@ -70,8 +70,8 @@ function afGetCookie() {
 	// ｺｰﾄﾞ出力
 	if(apintCodeOutput == ""){apintCodeOutput = 0;}
 	for(xIdx = 0; xIdx < document.frmKensaku.rdoCodePrn.length; xIdx++) {
-		if(document.frmKensaku.rdoCodePrn(xIdx).value == apintCodeOutput) {
-			document.frmKensaku.rdoCodePrn(xIdx).checked = true;
+		if(document.frmKensaku.rdoCodePrn[xIdx].value == apintCodeOutput) {
+			document.frmKensaku.rdoCodePrn[xIdx].checked = true;
 			document.frmKensaku.hidCodeOutput.value = apintCodeOutput;
 		}
 	}
@@ -83,8 +83,8 @@ function afGetCookie() {
 		apstrFormat = 'B4';
 	}
 	for(xIdx = 0; xIdx < document.frmKensaku.rdoSize.length; xIdx++) {
-		if(document.frmKensaku.rdoSize(xIdx).value == apstrFormat) {
-			document.frmKensaku.rdoSize(xIdx).checked = true;
+		if(document.frmKensaku.rdoSize[xIdx].value == apstrFormat) {
+			document.frmKensaku.rdoSize[xIdx].checked = true;
 			document.frmKensaku.hidFormat.value = apintFormat;
 		}
 	}
