@@ -10,11 +10,12 @@
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名	    : batch.asp
-'*  機能概要		: 処理状況を表示
-'*  備考			:
-'*  更新履歴		: Rev 11.6.30 新規作成 by oisi
-'*                  : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
+'*  ファイル名  : batch.asp
+'*  機能概要    : 処理状況を表示
+'*  備考        :
+'*  更新履歴    : Rev 11.6.30 新規作成 by oisi
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 	'■定数宣言
 	Const P_CON_INTERVAL = 5
@@ -152,7 +153,7 @@ function csOpenSyokuzaiSubWin(){
 
 	var option
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 

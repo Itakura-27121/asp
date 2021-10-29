@@ -9,12 +9,12 @@
 
 <%
 '************************************************************************
-'*  ファイル名　  : kensaku.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 検索画面
-'*  備考　　　　　:
-'*  更新履歴　　　: 2009/02/09 Ver 001 版数を001とする  by 土井
-'*　　　　　　　　: 2009/10/23 Ver 002 出力順・出力対象選択を追加、帳票への備考出力を追加  by 鈴木
+'*  ファイル名  : kensaku.asp
+'*  機能概要    : 検索画面
+'*  備考        :
+'*  更新履歴    : 2009/02/09 Ver 001 版数を001とする  by 土井
+'*              : 2009/10/23 Ver 002 出力順・出力対象選択を追加、帳票への備考出力を追加  by 鈴木
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <html>
@@ -142,7 +142,7 @@ function asOpenTenpoSubWin(apstrTenpo,apstrKigyo,apstrEigyo,apstrTaisyoToYear,ap
 	var apstrTaisyoToDate = apstrTaisyoToYear + '/' + apstrTaisyoToMonth + '/' + apstrTaisyoToDay
 	url = 'subwin_tenpo/tenpo_serch.asp?selTenpo=' + apstrTenpo + '&apstrKigyo=' + apstrKigyo + '&apstrEigyo=' + apstrEigyo + '&apstrBaseDate=' + apstrTaisyoToDate;
 	//url = '../subwin/tenpo/tenpo_serch.asp?selTenpo=' + apstrTenpo + '&apstrKigyo=' + apstrKigyo
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 

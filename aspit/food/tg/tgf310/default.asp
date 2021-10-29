@@ -1,4 +1,6 @@
-<%@ Language=VBScript %><% Option Explicit %>
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<!-- Revision 21.10.29 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -20,10 +22,10 @@
 '*              : Rev 15.3.16  科目変換設定の不具合修正 by 鈴木
 '*              : Rev 15.11.6 仕入先切替された食材検索時の不具合修正 by 末永
 '*              : Rev 21.1.25  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <html>
-<!-- Revision 21.1.25 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

@@ -17,6 +17,7 @@
 '*				: 2010/10/18 Rev 10.10.18 買掛締の確認テーブルを『S_買掛締F』から『VJ_買掛締』に変更 by 鈴木
 '*				: 2011/04/12 Rev 11.4.12 CK在庫管理対応 by 神田
 '*  	      	: Rev 14.6.24 マスタ単価取得のSQLバグ修正 by 高木
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4のみ by 吉村
 '************************************************************************
 %>
 <HTML>
@@ -259,7 +260,7 @@ function csOpenTenpoBumonSubWin(){
 	url = url + '&selNohinbi=' + frmMeisai.hidDate.value;
 	url = url + '&selKSyokuzai=' + frmMeisai.hidKShokuzaiCd.value;
 	url = url + '&selTenpoBumon=' + frmMeisai.selTenpoBumon.value;
-	option = 'width=350px,height=550px,'
+	option = 'width=520,height=550px,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 

@@ -1,4 +1,6 @@
-<%@ Language=VBScript %><% Option Explicit %>
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<!-- Revision 21.10.29 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -7,17 +9,17 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名	    : default.asp
-'*  機能概要		: フレーム分割
-'*  備考			:
-'*  更新履歴		: 2012/11/15 Rev 12.11.15 新規作成 by 酒匂
-'*					: Rev 12.12.14 店舗の選択に制限追加（５店舗以内）
-'*					:			   マスタ配信処理の実行制御を追加 by 高木
+'*  ファイル名  : default.asp
+'*  機能概要    : フレーム分割
+'*  備考        :
+'*  更新履歴    : 2012/11/15 Rev 12.11.15 新規作成 by 酒匂
+'*              : Rev 12.12.14 店舗の選択に制限追加（５店舗以内）
+'*              :              マスタ配信処理の実行制御を追加 by 高木
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 
 <html>
-<!-- Revision 12.12.14 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

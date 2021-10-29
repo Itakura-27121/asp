@@ -2,14 +2,14 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : kensaku.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 検索画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　:2001/02/21 Ver 001 版数を001とする  by山本
-'*               : 2008/03/19 支払日・支払先名のﾃﾞﾌｫﾙﾄ値を設定・自社仕入先CDでのソート機能追加 by 大庭
-'*               : 2012/01/16 支払伝票自動起票機能追加 by 酒匂
-'*               : 2019/04/08 No.18_015 軽減税率対応(s-57) by 川浪
+'*  ファイル名  : kensaku.asp
+'*  機能概要    : 検索画面を表示
+'*  備考        :
+'*  更新履歴    :2001/02/21 Ver 001 版数を001とする  by山本
+'*              : 2008/03/19 支払日・支払先名のﾃﾞﾌｫﾙﾄ値を設定・自社仕入先CDでのソート機能追加 by 大庭
+'*              : 2012/01/16 支払伝票自動起票機能追加 by 酒匂
+'*              : 2019/04/08 No.18_015 軽減税率対応(s-57) by 川浪
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <%
@@ -86,7 +86,7 @@ function asOpenSiireSubWin(vstrShiire,vSortFlg){
 	
 	url = '../gkf070/subwin_shiire/shiire_search.asp?selShiire=' + vstrShiire + '&hidSort=' + vSortFlg;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 

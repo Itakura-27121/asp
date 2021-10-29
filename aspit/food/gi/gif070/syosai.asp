@@ -13,6 +13,7 @@
 '*  機能概要　　　: 詳細表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/12/20 Ver 001 版数を001とする  by 志藤
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4のみ by 吉村
 '************************************************************************	
 	Const MAXTUIKA = 4			'新規追加ﾒﾆｭｰ最大数(0含む)
 	
@@ -154,6 +155,7 @@ Sub MakeHTML()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/12/20 Ver 001 版数を001とする  by 志藤
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4のみ by 吉村
 '************************************************************************
 Dim i
 %>
@@ -199,7 +201,7 @@ function asOpenSubWin(apbolNew,apstrProc){
 		return false;}
 	url = parent.fraMeisai.frmChgPage.hidWkDate.value;
 	url = 'subwin/menu_search.asp?agstrWkID=<%=SESSION.SessionID%>&agstrWkDate=' + url + '&selTenpoList=<%=agstrTenpoCd%>&cgbolNew=' + apbolNew + '&cgstrProc=' + apstrProc;
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 	

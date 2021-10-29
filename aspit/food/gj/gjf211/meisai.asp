@@ -21,6 +21,7 @@
 '*				: 2011/04/12 Rev 11.4.12 CK在庫管理対応 by 神田
 '*  	      	: Rev 14.6.24 マスタ単価取得のSQLバグ修正 by 高木
 '*  	      	: Rev 18.5.14 No.18_023  No.18_026に統合_食材別出荷入力の新受発注対応(s-848) by 矢俣
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4のみ by 吉村
 '************************************************************************
 %>
 <HTML>
@@ -280,7 +281,7 @@ function csOpenTenpoBumonSubWin(){
 	url = url + '&selNohinbi=' + frmMeisai.hidDate.value;
 	url = url + '&selKSyokuzai=' + frmMeisai.hidKShokuzaiCd.value;
 	url = url + '&selTenpoBumon=' + frmMeisai.selTenpoBumon.value;
-	option = 'width=350px,height=550px,'
+	option = 'width=520,height=550px,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 

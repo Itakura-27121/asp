@@ -2,11 +2,11 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ?t?@?C?????@  : title.asp
-'*  ?A???@?@?@?@?@: 001
-'*  ?@?\?T?v?@?@?@: ?^?C?g???d?\?|
-'*  ?o?l?@?@?@?@?@:
-'*  ?X?V???d?@?@?@: 2002/02/14 Ver 001 ?A???d001?A?・?e  by ???{
+'*  ファイル名  : title.asp
+'*  機能概要    : タイトル画面を表示
+'*  備考        :
+'*  更新履歴    : 2002/02/14 Ver 001 ?A???d001?A?・?e  by ???{
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <%
@@ -77,13 +77,13 @@
 
 <% sub asOpenMenuSubWin()
 '************************************************************************
-'*  関数名　　: sub asOpenMenuSubWin()
-'*  版数　　　: 001
-'*  機能概要　: メニュー検索SUB WINDOW を OPEN する。
-'*  JAVA引数　: apstrKaishibi	IN 仕入先開始日
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  履歴    　: Rev 13.7.9 レシピ展開方法変更(アイビー) by 福岡
+'*  関数名      : sub asOpenMenuSubWin()
+'*  機能概要    : メニュー検索SUB WINDOW を OPEN する。
+'*  引数        : apstrKaishibi	IN 仕入先開始日
+'*  戻り値      : 無し
+'*  備考        :
+'*  更新履歴    : Rev 13.7.9 レシピ展開方法変更(アイビー) by 福岡
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -91,10 +91,7 @@
 
 var subWin
 
-// Upd -S- Rev 13.7.9
-//function asOpenMenuSubWin(apstrMenuKbn,apstrTenpoCd,apstrGyotaiCd,apstrProc,apstrHaikiDate){
 function asOpenMenuSubWin(apstrMenuKbn,apstrTenpoCd,apstrGyotaiCd,apstrProc,apstrHaikiDate, apstrBumonCd){
-// Upd -E- Rev 13.7.9
 	var url	
 	var option
 	
@@ -103,13 +100,8 @@ function asOpenMenuSubWin(apstrMenuKbn,apstrTenpoCd,apstrGyotaiCd,apstrProc,apst
 	url = url + '&cgstrGyotaiCd=' + apstrGyotaiCd   	
 	url = url + '&cgstrProc=' + apstrProc	
 	url = url + '&cgstrHaikiDate=' + apstrHaikiDate
-// Add -S- Rev 13.7.9
 	url = url + '&cgstrBumonCd=' + apstrBumonCd;
-// Add -S- Rev 13.7.9
-// Upd -S- Rev 13.7.9
-//	option = 'width=350,height=550,'
-	option = 'width=375,height=550,'
-// Upd -E- Rev 13.7.9
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 

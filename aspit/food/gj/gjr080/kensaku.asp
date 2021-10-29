@@ -9,17 +9,17 @@
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名	: kensaku.asp
-'*  版数		: 006
-'*  機能概要	: 検索画面を表示する
-'*  備考		:
-'*  更新履歴	: 2001/01/17 Ver 001 版数を001とする  by ?a?J
-'*				: 2001/04/17 Ver 002 METAA，T?I?E?u?I?X?@by ?N?c
-'*				: 2006/05/30 Ver 003 HTML整理　by 山村
-'*				: 2009/05/12 Ver 9.5.12 FCオーナー企業名表示対応
-'*				: 2010/03/20 Ver 10.3.20 SVF化 by M.Iiduka
-'*				: 2010/05/13 Rev 10.5.13 業者情報の出力選択を追加 by 鈴木
-'*				: 2011/05/23 Rev 11.5.23 CK在庫対応(企業機能追加) by 神田
+'*  ファイル名  : kensaku.asp
+'*  機能概要    : 検索画面を表示する
+'*  備考        :
+'*  更新履歴    : 2001/01/17 Ver 001 版数を001とする  by ?a?J
+'*              : 2001/04/17 Ver 002 METAA，T?I?E?u?I?X?@by ?N?c
+'*              : 2006/05/30 Ver 003 HTML整理　by 山村
+'*              : 2009/05/12 Ver 9.5.12 FCオーナー企業名表示対応
+'*              : 2010/03/20 Ver 10.3.20 SVF化 by M.Iiduka
+'*              : 2010/05/13 Rev 10.5.13 業者情報の出力選択を追加 by 鈴木
+'*              : 2011/05/23 Rev 11.5.23 CK在庫対応(企業機能追加) by 神田
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 '■変数宣言
 Dim apintErrCd			'エラーコード
@@ -120,7 +120,7 @@ function asOpenTenpoSubWin(apstrTenpo,apstrKigyo,apstrBaseDate){
 	var option
 	url = '../subwin/tenpo_heiten/tenpo_heiten.asp?selTenpo=' + apstrTenpo + '&apstrKigyo=' + apstrKigyo + '&apstrBaseDate=' + apstrBaseDate;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -134,7 +134,7 @@ function asOpenShiireWin(vKigyoCd,vShiireForm){
 	var option
 	url = '../subwin/shiire_zaiko/shiire_zaiko.asp?selShiire=' + vShiireForm + '&apstrKigyo=' + vKigyoCd;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 

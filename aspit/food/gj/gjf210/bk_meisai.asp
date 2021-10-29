@@ -15,6 +15,7 @@
 '*  機能概要　　　: 食材別出荷入力の明細画面を作成
 '*  備考　　　　　:
 '*  更新履歴　    : 2009/02/24 Ver 001 版数を001とする  by 片平
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4のみ by 吉村
 '************************************************************************
 %>
 <HTML>
@@ -230,7 +231,7 @@ function csOpenTenpoBumonSubWin(apstrTenpo,apstrKigyo){
 	var option;
 
 	url = 'tenpo_bumon/kensaku.asp?selTenpo=' + apstrTenpo + '&selKigyo=' + apstrKigyo;	
-	option = 'width=350px,height=550px,'
+	option = 'width=520,height=550px,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 

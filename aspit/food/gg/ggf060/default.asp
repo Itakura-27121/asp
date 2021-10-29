@@ -1,12 +1,13 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
+<!-- Revision 21.10.29 -->
 <%
 '************************************************************************
-'*  ファイル名　　: default.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 初期画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2002/02/05 Ver 001 版数を001とする  by 中本
+'*  ファイル名  : default.asp
+'*  機能概要    : 初期画面を表示
+'*  備考        :
+'*  更新履歴    : 2002/02/05 Ver 001 版数を001とする  by 中本
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <%
@@ -17,7 +18,6 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 
 <html>
-<!-- Revision 1.0.0 2002/02/05 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

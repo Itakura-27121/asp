@@ -1,41 +1,42 @@
-<!-- Revision 13.9.26 javascript-->
+<!-- Revision 21.10.29 javascript-->
 <%
 '************************************************************************
-'*  モジュール名　: JavaScript文記述
-'*  機能概要　　　: 
-'*  備考　　　　　:
-'*  更新履歴　　　: 2000/11/16 Ver 001 版数を001とする  by 志藤
-'*                : 2004/01/28 Rev 4.1.28 関数追加 by 井上
-'*                : 2006/06/13 Revision 6.6.13  by 山村 FC版等、共通でASPを使用しているプログラムに対応したActiveX Viewer作成 
-'*                : 2006/08/04 Revision 6.8.4 by T.Yoshimura csMakeConfigActiveXNewについて、ポップアップ型に対応
-'*                : 2006/09/21 Ver 6.9.21 SQL書き換え版csOpenKigyoSubWin2追加 by T.Yoshimura
-'*                : 2008/07/14 Ver 8.7.14  csOpenTenpoSubWinS/csOpenSyainSubWinS 新規作成 by M.Iiduka
-'*                : 2008/08/22 Ver 8.8.22  csOpenTenpoSubWinSFC 新規作成 by M.Iiduka
-'*                : 2008/11/05 Ver 8.11.5  csOpenTenpoOnlySubWinS 新規作成 by kita
-'*                : 2008/11/07 Ver 8.12.15 csOpenKigyoSubWin3     新規作成 by kita
-'*                : 2008/12/02 Ver 8.12.15 csOpenMakerSubWin      新規作成 by kita
-'*                : 2009/03/02 Ver 9.3.2 csOpenTenpoSubWinS_multi,csOpenTenpoSubWinSFC_multi  新規作成 by 大庭
-'*                : 2009/04/21 Ver 9.4.21 csOpenMakerSubWin  ﾒｰｶｰ機能追加による引数の追加 by tamura
-'*                : 2009/06/04 Ver 9.6.4 by 田中　csOpenTenpoSubWinS_multiChk  PF2次フェーズ
-'*                : 2009/11/25 Ver 9.11.25 csOpenGyoSyokuSubWin3() 新規作成 by 池松
-'*                : 2010/08/18 Rev 10.8.18 csOpenKigyoSubWin4    新規作成 by 土井
-'*                : 2010/10/21 Rev 10.10.21 csOpenKigyoSubWin5   新規作成 by 土井
-'*                : 2010/11/22 Rev 10.11.22 csOpenSyainSubWinFCg 新規作成 by 土井
-'*                : 2010/12/01 Rev 10.12.01 csOpenSyainSubWinFC 新規作成 by M.Iiduka
-'*                : 2011/06/15 Ver 11.6.15 csOpenKigyoSubWin5廃止→csOpenKigyoZaikoSubWin 新規作成 by 神田
-'*                : 2011/06/15 Ver 11.6.15 csOpenSiireZaikoSubWin 新規作成 by 神田
-'*                : Rev 11.6.20 csOpenKigyoSubWin2に引数として営業所CD追加 by 神田
-'*                : Rev 11.12.7 cfTextChgNumToStr,cfTextFormatNumber新規作成[iOS5の対応]
-'*                :             ※OS判断は直書きしています by 神田
-'*                : 2012/01/23 Rev 12.1.23 csChkDateにて1900年以前をNG by 吉村
-'*                : 2012/04/19 Rev 12.4.19 csChkMenuCd 新規作成 by tamura
-'*                : Rev 12.11.7 新iOS対応 by 高木
-'*                : Rev 13.1.18 csOpenSiireSubWin_multiChk()追加 by 神田
-'*                : Rev 13.5.14 csOpenKigyoSyokuzaiOrderbookSubWin()追加 by 佐藤
-'*                : Rev 13.7.18 csIsBlankSecond()追加 by 森川
-'*                : Rev 13.8.6 '´¨±×÷°§¶'を2バイトとして数えるように修正 by 吉村
-'*                : Rev 13.9.26 cfTextChgNumToStrにiOSの判断が無かったので追加 by 田坂
-'*                : Rev 15.3.26 csFixKeyCookie 追加 by 八太
+'*  ファイル名  : JavaScript文記述
+'*  機能概要    : 
+'*  備考        :
+'*  更新履歴    : 2000/11/16 Ver 001 版数を001とする  by 志藤
+'*              : 2004/01/28 Rev 4.1.28 関数追加 by 井上
+'*              : 2006/06/13 Revision 6.6.13  by 山村 FC版等、共通でASPを使用しているプログラムに対応したActiveX Viewer作成 
+'*              : 2006/08/04 Revision 6.8.4 by T.Yoshimura csMakeConfigActiveXNewについて、ポップアップ型に対応
+'*              : 2006/09/21 Ver 6.9.21 SQL書き換え版csOpenKigyoSubWin2追加 by T.Yoshimura
+'*              : 2008/07/14 Ver 8.7.14  csOpenTenpoSubWinS/csOpenSyainSubWinS 新規作成 by M.Iiduka
+'*              : 2008/08/22 Ver 8.8.22  csOpenTenpoSubWinSFC 新規作成 by M.Iiduka
+'*              : 2008/11/05 Ver 8.11.5  csOpenTenpoOnlySubWinS 新規作成 by kita
+'*              : 2008/11/07 Ver 8.12.15 csOpenKigyoSubWin3     新規作成 by kita
+'*              : 2008/12/02 Ver 8.12.15 csOpenMakerSubWin      新規作成 by kita
+'*              : 2009/03/02 Ver 9.3.2 csOpenTenpoSubWinS_multi,csOpenTenpoSubWinSFC_multi  新規作成 by 大庭
+'*              : 2009/04/21 Ver 9.4.21 csOpenMakerSubWin  ﾒｰｶｰ機能追加による引数の追加 by tamura
+'*              : 2009/06/04 Ver 9.6.4 by 田中　csOpenTenpoSubWinS_multiChk  PF2次フェーズ
+'*              : 2009/11/25 Ver 9.11.25 csOpenGyoSyokuSubWin3() 新規作成 by 池松
+'*              : 2010/08/18 Rev 10.8.18 csOpenKigyoSubWin4    新規作成 by 土井
+'*              : 2010/10/21 Rev 10.10.21 csOpenKigyoSubWin5   新規作成 by 土井
+'*              : 2010/11/22 Rev 10.11.22 csOpenSyainSubWinFCg 新規作成 by 土井
+'*              : 2010/12/01 Rev 10.12.01 csOpenSyainSubWinFC 新規作成 by M.Iiduka
+'*              : 2011/06/15 Ver 11.6.15 csOpenKigyoSubWin5廃止→csOpenKigyoZaikoSubWin 新規作成 by 神田
+'*              : 2011/06/15 Ver 11.6.15 csOpenSiireZaikoSubWin 新規作成 by 神田
+'*              : Rev 11.6.20 csOpenKigyoSubWin2に引数として営業所CD追加 by 神田
+'*              : Rev 11.12.7 cfTextChgNumToStr,cfTextFormatNumber新規作成[iOS5の対応]
+'*              :             ※OS判断は直書きしています by 神田
+'*              : 2012/01/23 Rev 12.1.23 csChkDateにて1900年以前をNG by 吉村
+'*              : 2012/04/19 Rev 12.4.19 csChkMenuCd 新規作成 by tamura
+'*              : Rev 12.11.7 新iOS対応 by 高木
+'*              : Rev 13.1.18 csOpenSiireSubWin_multiChk()追加 by 神田
+'*              : Rev 13.5.14 csOpenKigyoSyokuzaiOrderbookSubWin()追加 by 佐藤
+'*              : Rev 13.7.18 csIsBlankSecond()追加 by 森川
+'*              : Rev 13.8.6 '´¨±×÷°§¶'を2バイトとして数えるように修正 by 吉村
+'*              : Rev 13.9.26 cfTextChgNumToStrにiOSの判断が無かったので追加 by 田坂
+'*              : Rev 15.3.26 csFixKeyCookie 追加 by 八太
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <% sub csIsBlank(txtBox,xName)
@@ -708,13 +709,13 @@ function csTextboxToListbox()
 
 <% sub csOpenKigyoSubWin()
 '************************************************************************
-'*  関数名　　: sub csOpenKigyoSubWin()
-'*  版数　　　: 002
-'*  機能概要　: 企業検索SUB WINDOW を OPEN する。
-'*  引数　　　: ByVal apstrTenpo 企業名称格納リストボックスコントロール名(フォーム名付) form名.selTenpo
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2001/01/17 Ver 001 版数を001とする  by 山本
+'*  関数名      : sub csOpenKigyoSubWin()
+'*  機能概要    : 企業検索SUB WINDOW を OPEN する。
+'*  引数        : ByVal apstrTenpo 企業名称格納リストボックスコントロール名(フォーム名付) form名.selTenpo
+'*  戻り値      : 無し
+'*  備考        :
+'*  更新履歴    : 2001/01/17 Ver 001 版数を001とする  by 山本
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -723,7 +724,7 @@ function csOpenKigyoSubWin(apstrKigyo){
 	var option
 	url = '../../subwin/kigyo/kigyo_serch.asp?selKigyo=' + apstrKigyo;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -736,14 +737,13 @@ end sub
 <% sub csOpenKigyoSubWin2()
 '************************************************************************
 '*  関数名      : sub csOpenKigyoSubWin2()
-'*  版数        : 001
 '*  機能概要    : 企業検索SUB WINDOW を OPEN する。
 '*  引数        : ByVal apstrTenpo 企業名称格納リストボックスコントロール名(フォーム名付) form名.selTenpo
-'*  戻り値      : 無し
 '*  備考        : JavaScript関数名が同一のため、sub csOpenKigyoSubWin()と同居不可。
 '*              : sub csOpenKigyoSubWin()と置き換えて使用。
 '*  更新履歴    : 2006/09/21 Ver 6.9.21 SQL書き換え版 by T.Yoshimura
-'*  　　　　　　: Rev 11.6.20 引数に営業所CDを追加 by 神田
+'*              : Rev 11.6.20 引数に営業所CDを追加 by 神田
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -753,7 +753,7 @@ function csOpenKigyoSubWin(apstrKigyo,aplngEigyoCd){
 	url = '../../subwin/kigyo2/kigyo_search.asp?selKigyo=' + apstrKigyo;
 	url = url + '&hidEigyoCd=' + aplngEigyoCd;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -767,12 +767,12 @@ end sub
 <% sub csOpenKigyoSubWin3()
 '************************************************************************
 '*  関数名      : sub csOpenKigyoSubWin3()
-'*  版数        : 001
 '*  機能概要    : 企業検索SUB WINDOW を OPEN する。
 '*  引数        : ByVal apstrTenpo 企業名称格納リストボックスコントロール名(フォーム名付) form名.selTenpo
 '*  戻り値      : 無し
 '*  備考        : fdb用
 '*  更新履歴    : 2008/11/07 Ver 8.12.15 新規作成 by kita
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -781,7 +781,7 @@ function csOpenKigyoSubWin(apstrKigyo){
 	var option
 	url = '../../subwin/kigyo/kigyo_search.asp?selKigyo=' + apstrKigyo;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -795,13 +795,12 @@ end sub
 
 <% sub csOpenKigyoSubWin4()
 '************************************************************************
-'*  関数名　　: sub csOpenKigyoSubWin4()
-'*  版数　　　: 002
-'*  機能概要　: 企業検索SUB WINDOW を OPEN する。
-'*  引数　　　: ByVal apstrKigyo 企業名称格納リストボックスコントロール名(フォーム名付) form名.selKigyo
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2010/08/18 Ver 001 版数を001とする  by 土井
+'*  関数名      : sub csOpenKigyoSubWin4()
+'*  機能概要    : 企業検索SUB WINDOW を OPEN する。
+'*  引数        : ByVal apstrKigyo 企業名称格納リストボックスコントロール名(フォーム名付) form名.selKigyo
+'*  備考        :
+'*  更新履歴    : 2010/08/18 Ver 001 版数を001とする  by 土井
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -810,7 +809,7 @@ function csOpenKigyoSubWin4(apstrKigyo){
 	var option
 	url = '../../subwin/kigyo3/kigyo_serch.asp?selKigyo=' + apstrKigyo;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -839,7 +838,7 @@ function csOpenKigyoSubWin5(apstrKigyo){
 	var option
 	url = '../../subwin/kigyo4/kigyo_serch.asp?selKigyo=' + apstrKigyo;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -852,15 +851,14 @@ end sub
 
 <% sub csOpenKigyoZaikoSubWin()
 '************************************************************************
-'*  関数名　　: sub csOpenKigyoZaikoSubWin()
-'*  版数　　　: 001
-'*  機能概要　: 企業検索SUB WINDOW を OPEN する。(卸在庫管理使用企業を表示)
-'*  引数　　　: selKigyo    : 企業名称格納ﾘｽﾄﾎﾞｯｸｽｺﾝﾄﾛｰﾙ名(ﾌｫｰﾑ名付) form.selKigyo
-'*  　　　　　: apstrShiire : ﾛｸﾞｲﾝ仕入先CD
-'*  　　　　　: apstrFunc   : 処理終了時呼出関数
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2011/06/15 Ver 11.6.15 版数を001とする by 神田
+'*  関数名      : sub csOpenKigyoZaikoSubWin()
+'*  機能概要    : 企業検索SUB WINDOW を OPEN する。(卸在庫管理使用企業を表示)
+'*  引数        : selKigyo    : 企業名称格納ﾘｽﾄﾎﾞｯｸｽｺﾝﾄﾛｰﾙ名(ﾌｫｰﾑ名付) form.selKigyo
+'*              : apstrShiire : ﾛｸﾞｲﾝ仕入先CD
+'*              : apstrFunc   : 処理終了時呼出関数
+'*  備考        :
+'*  更新履歴    : 2011/06/15 Ver 11.6.15 版数を001とする by 神田
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -871,7 +869,7 @@ function csOpenKigyoZaikoSubWin(selKigyo,apstrShiire,apstrFunc){
 	url = url + '&apstrShiire=' + apstrShiire ;
 	url = url + '&apstrFunc=' + apstrFunc ;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -884,15 +882,14 @@ end sub
 
 <% sub csOpenTenpoSubWin()
 '************************************************************************
-'*  関数名　　: sub csOpenTenpoSubWin()
-'*  版数　　　: 003
-'*  機能概要　: 店舗検索SUB WINDOW を OPEN する。
-'*  引数　　　: ByVal apstrTenpo 店舗名称格納リストボックスコントロール名(フォーム名付) form.selTenpo
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2001/01/17 Ver 001 版数を001とする  by 山口
-'*  更新履歴　: 2001/01/23 Ver 002 VBScriptより引数を削除。Javascriptにて引数を使用する By Yama。
-'*  更新履歴　: 2001/02/12 Ver 003 企業コードを引数に追加 Yama。
+'*  関数名      : sub csOpenTenpoSubWin()
+'*  機能概要    : 店舗検索SUB WINDOW を OPEN する。
+'*  引数        : ByVal apstrTenpo 店舗名称格納リストボックスコントロール名(フォーム名付) form.selTenpo
+'*  備考        :
+'*  更新履歴    : 2001/01/17 Ver 001 版数を001とする  by 山口
+'*              : 2001/01/23 Ver 002 VBScriptより引数を削除。Javascriptにて引数を使用する By Yama。
+'*              : 2001/02/12 Ver 003 企業コードを引数に追加 Yama。
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -901,7 +898,7 @@ function csOpenTenpoSubWin(apstrTenpo,apstrKigyo){
 	var option
 	url = '../../subwin/tenpo/tenpo_serch.asp?selTenpo=' + apstrTenpo + '&apstrKigyo=' + apstrKigyo;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -910,17 +907,17 @@ function csOpenTenpoSubWin(apstrTenpo,apstrKigyo){
 </script>
 <%
 '************************************************************************
-'*  関数名　　: function csOpenTenpoSubWinS()
-'*  版数　　　: 001
-'*  機能概要　: 店舗検索SUB WINDOW を OPEN する。※閉店店舗考慮版
-'*  引数　　　: apstrTenpo 店舗名称格納リストボックスコントロール名(フォーム名付) form.selTenpo
-'*      　　　: apstrKigyo 企業CD
-'*      　　　: apstrBaseDate 基点日:対象日付
-'*      　　　: apstrFunc 処理終了時呼出関数(※省略可)
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2008/07/14 Ver 001 新規作成 by M.Iiduka
-'*  更新履歴　: 2008/08/25 Ver 002 引数追加(apstrFunc) by M.Iiduka
+'*  関数名      : function csOpenTenpoSubWinS()
+'*  機能概要    : 店舗検索SUB WINDOW を OPEN する。※閉店店舗考慮版
+'*  引数        : apstrTenpo 店舗名称格納リストボックスコントロール名(フォーム名付) form.selTenpo
+'*              : apstrKigyo 企業CD
+'*              : apstrBaseDate 基点日:対象日付
+'*              : apstrFunc 処理終了時呼出関数(※省略可)
+'*  戻り値      : 無し
+'*  備考        :
+'*  更新履歴    : 2008/07/14 Ver 001 新規作成 by M.Iiduka
+'*              : 2008/08/25 Ver 002 引数追加(apstrFunc) by M.Iiduka
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -930,7 +927,7 @@ function csOpenTenpoSubWinS(apstrTenpo,apstrKigyo,apstrBaseDate,apstrFunc){
 
 	url = '../../subwin/tenpo_heiten/tenpo_serch.asp?selTenpo=' + apstrTenpo + '&apstrKigyo=' + apstrKigyo + '&apstrBaseDate=' + apstrBaseDate + '&apstrFunc=' + apstrFunc;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -940,18 +937,17 @@ function csOpenTenpoSubWinS(apstrTenpo,apstrKigyo,apstrBaseDate,apstrFunc){
 
 <%
 '************************************************************************
-'*  関数名　　: function csOpenTenpoOnlySubWinS()
-'*  版数　　　: 001
-'*  機能概要　: 店舗検索SUB WINDOW を OPEN する。※閉店店舗考慮版
-'*  引数　　　: apstrTenpo 店舗名称格納リストボックスコントロール名(フォーム名付) form.selTenpo
-'*      　　　: apstrKigyo 企業CD
-'*      　　　: apstrBaseDate 基点日:対象日付
-'*      　　　: apstrFunc 処理終了時呼出関数(※省略時 undefined を渡す)
-'*      　　　: apstrTenpoFlg 対象ﾃﾞｰﾀﾌﾗｸﾞ 
-'*      　　　: 0:店舗 1:店舗・本部 2:店舗・配送 3:本部・配送 引数無：全て 
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2008/11/05 Ver 001 新規作成 by kita
+'*  関数名      : function csOpenTenpoOnlySubWinS()
+'*  機能概要    : 店舗検索SUB WINDOW を OPEN する。※閉店店舗考慮版
+'*  引数        : apstrTenpo 店舗名称格納リストボックスコントロール名(フォーム名付) form.selTenpo
+'*              : apstrKigyo 企業CD
+'*              : apstrBaseDate 基点日:対象日付
+'*              : apstrFunc 処理終了時呼出関数(※省略時 undefined を渡す)
+'*              : apstrTenpoFlg 対象ﾃﾞｰﾀﾌﾗｸﾞ 
+'*              : 0:店舗 1:店舗・本部 2:店舗・配送 3:本部・配送 引数無：全て 
+'*  備考        :
+'*  更新履歴    : 2008/11/05 Ver 001 新規作成 by kita
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -961,7 +957,7 @@ function csOpenTenpoOnlySubWinS(apstrTenpo,apstrKigyo,apstrBaseDate,apstrFunc,ap
 
 	url = '../../subwin/tenpo_heiten/tenpo_serch.asp?selTenpo=' + apstrTenpo + '&apstrKigyo=' + apstrKigyo + '&apstrBaseDate=' + apstrBaseDate + '&apstrFunc=' + apstrFunc + '&apstrTenpoFlg=' + apstrTenpoFlg ;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -971,20 +967,19 @@ function csOpenTenpoOnlySubWinS(apstrTenpo,apstrKigyo,apstrBaseDate,apstrFunc,ap
 
 <%
 '************************************************************************
-'*  関数名　　: function csOpenTenpoSubWinSFC()
-'*  版数　　　: 002
-'*  機能概要　: 店舗検索SUB WINDOW を OPEN する。※閉店店舗考慮版
-'*  引数　　　: apstrTenpo 店舗名称格納リストボックスコントロール名(フォーム名付) form.selTenpo
-'*      　　　: apstrKigyo ログイン企業CD
-'*      　　　: apstrBaseDate 基点日:対象日付
-'*      　　　: apstrFcKigyo [FCジー版]選択FCザー企業CD、[FCザー版]選択FCジー企業CD
-'*      　　　: apstrFlg 1:FCジー版 2:FCザー版 3:SVR版
-'*      　　　: apstrTenpoKbn 9:店舗区分指定なしでの検索 9以外:店舗区分(店舗区分指定あり時)
-'*      　　　: apstrFunc 処理終了時呼出関数(※省略可)
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2008/08/22 Ver 001 新規作成 by M.Iiduka
-'*			  : 2010/03/04 Ver 002 SVR機能追加 by 鈴木
+'*  関数名      : function csOpenTenpoSubWinSFC()
+'*  機能概要    : 店舗検索SUB WINDOW を OPEN する。※閉店店舗考慮版
+'*  引数        : apstrTenpo 店舗名称格納リストボックスコントロール名(フォーム名付) form.selTenpo
+'*              : apstrKigyo ログイン企業CD
+'*              : apstrBaseDate 基点日:対象日付
+'*              : apstrFcKigyo [FCジー版]選択FCザー企業CD、[FCザー版]選択FCジー企業CD
+'*              : apstrFlg 1:FCジー版 2:FCザー版 3:SVR版
+'*              : apstrTenpoKbn 9:店舗区分指定なしでの検索 9以外:店舗区分(店舗区分指定あり時)
+'*              : apstrFunc 処理終了時呼出関数(※省略可)
+'*  備考        :
+'*  更新履歴    : 2008/08/22 Ver 001 新規作成 by M.Iiduka
+'*              : 2010/03/04 Ver 002 SVR機能追加 by 鈴木
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -995,7 +990,7 @@ function csOpenTenpoSubWinSFC(apstrTenpo,apstrKigyo,apstrBaseDate,apstrFcKigyo,a
 	url = '../../subwin/tenpo_heitenFC/tenpo_serch.asp?selTenpo=' + apstrTenpo + '&apstrKigyo=' + apstrKigyo+ '&apstrBaseDate=' + apstrBaseDate;
 	url = url + '&apstrFcKigyo=' + apstrFcKigyo + '&apstrFlg=' + apstrFlg + '&apstrTenpoKbn=' + apstrTenpoKbn + '&apstrFunc=' + apstrFunc;
 	
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -1008,20 +1003,20 @@ end sub
 
 <% sub csOpenTenpoSubWin_select()
 '************************************************************************
-'*  関数名　　: sub csOpenTenpoSubWin_select()
-'*  版数　　　: 001
-'*  機能概要　: 店舗検索SUB WINDOW を OPEN する。
-'*  引数　　　: ByVal apstrTenpo 店舗名称格納リストボックスコントロール名(フォーム名付) form.selTenpo
-'*      　　　: apstrKigyo ログイン企業CD
-'*      　　　: apstrBaseDate 基点日:対象日付
-'*      　　　: apstrTenpoFlg 対象ﾃﾞｰﾀﾌﾗｸﾞ 
-'*      　　　: apstrFcKbn FC区分 0 or Null or 省略:通常企業 1:FCｼﾞｰ 2:FCｻﾞｰ 3:ｽｰﾊﾟｰﾊﾞｲｻﾞｰ
-'*      　　　: apstrFcKigyo 選択企業コード　[FCジー版]選択FCザー企業CD、[FCザー版]選択FCジー企業CD(※省略時''を渡す)
-'*      　　　: apstrFunc 処理終了時呼出関数(※省略時 undefined を渡す)
-'*      　　　: apstrDataFmt データフォーマット　4：店舗コードのみ、12：企業コード＆店舗コード（省略時 4）
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2010/02/08 Ver 001 版数を001とする  by M.Iiduka
+'*  関数名      : sub csOpenTenpoSubWin_select()
+'*  機能概要    : 店舗検索SUB WINDOW を OPEN する。
+'*  引数        : ByVal apstrTenpo 店舗名称格納リストボックスコントロール名(フォーム名付) form.selTenpo
+'*              : apstrKigyo ログイン企業CD
+'*              : apstrBaseDate 基点日:対象日付
+'*              : apstrTenpoFlg 対象ﾃﾞｰﾀﾌﾗｸﾞ 
+'*              : apstrFcKbn FC区分 0 or Null or 省略:通常企業 1:FCｼﾞｰ 2:FCｻﾞｰ 3:ｽｰﾊﾟｰﾊﾞｲｻﾞｰ
+'*              : apstrFcKigyo 選択企業コード　[FCジー版]選択FCザー企業CD、[FCザー版]選択FCジー企業CD(※省略時''を渡す)
+'*              : apstrFunc 処理終了時呼出関数(※省略時 undefined を渡す)
+'*              : apstrDataFmt データフォーマット　4：店舗コードのみ、12：企業コード＆店舗コード（省略時 4）
+'*  戻り値      : 無し
+'*  備考        :
+'*  更新履歴    : 2010/02/08 Ver 001 版数を001とする  by M.Iiduka
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -1033,7 +1028,7 @@ function csOpenTenpoSubWin_select(apstrTenpo,apstrKigyo,apstrBaseDate,apstrTenpo
 	}
 	url = '../../subwin/tenpo_heiten2/tenpo_serch.asp?selTenpo=' + apstrTenpo + '&apstrKigyo=' + apstrKigyo + '&apstrBaseDate=' + apstrBaseDate;
 	url = url + '&apstrTenpoFlg=' + apstrTenpoFlg + '&apstrFcKbn=' + apstrFcKbn + '&apstrFcKigyo=' + apstrFcKigyo + '&apstrFunc=' + apstrFunc + '&apstrDataFmt=' + apstrDataFmt;
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -1053,6 +1048,7 @@ end sub
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2007/01/17 Ver 7.1.17 版数を001とする  by 香山
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -1061,7 +1057,7 @@ function csOpenTenpoSubWinFC(apstrTenpo,apstrKigyo){
 	var option
 	url = '../../subwin/tenpo_search/tenpo_serch.asp?hidKigyoCd=' + apstrKigyo + '&ctlTenpoCd=' + apstrTenpo;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -1081,6 +1077,7 @@ end sub
 '*  戻り値　　: 無し
 '*  備考　　　: 店舗区分=0の店舗のみ検索
 '*  更新履歴　: 2001/12/27 Ver 001 版数を001とする  by 山村
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -1089,7 +1086,7 @@ function csOpenTenpoOnlySubWin(apstrTenpo,apstrKigyo){
 	var option
 	url = '../../subwin/tenpoOnly/tenpo_serch.asp?selTenpo=' + apstrTenpo + '&apstrKigyo=' + apstrKigyo;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -1116,6 +1113,7 @@ end sub
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2009/03/02 Ver 9.3.2 新規作成 by 大庭
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -1125,7 +1123,7 @@ function csOpenTenpoSubWinS_multi(apstrTenpo,apstrKigyo,apstrBaseDate,apstrFunc,
 
 	url = '../../subwin/tenpo_heiten/tenpo_serch.asp?selTenpo=' + apstrTenpo + '&apstrKigyo=' + apstrKigyo + '&apstrBaseDate=' + apstrBaseDate + '&apstrFunc=' + apstrFunc + '&apstrTenpoFlg=' + apstrTenpoFlg + '&apstrMultiFlg=' + apstrMultiFlg + '&apstrNoselectValue=' + apstrNoselectValue ;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -1153,6 +1151,7 @@ end sub
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2009/03/02 Ver 9.3.2 新規作成 by 大庭
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -1163,7 +1162,7 @@ function csOpenTenpoSubWinSFC_multi(apstrTenpo,apstrKigyo,apstrBaseDate,apstrFcK
 	url = '../../subwin/tenpo_heitenFC/tenpo_serch.asp?selTenpo=' + apstrTenpo + '&apstrKigyo=' + apstrKigyo+ '&apstrBaseDate=' + apstrBaseDate;
 	url = url + '&apstrFcKigyo=' + apstrFcKigyo + '&apstrFlg=' + apstrFlg + '&apstrTenpoKbn=' + apstrTenpoKbn + '&apstrFunc=' + apstrFunc + '&apstrMultiFlg=' + apstrMultiFlg + '&apstrNoselectValue=' + apstrNoselectValue ;
 	
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -1190,6 +1189,7 @@ end sub
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2009/06/04 Ver 001 版数を001とする  by 田中
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -1202,7 +1202,7 @@ function csOpenTenpoSubWinS_multiChk(apstrTenpo,apstrKigyo,apstrBaseDate,apstrTe
 	}
 	url = '../../subwin/tenpo_multichk/tenpo_serch.asp?selTenpo=' + apstrTenpo + '&apstrKigyo=' + apstrKigyo + '&apstrBaseDate=' + apstrBaseDate;
 	url = url + '&apstrTenpoFlg=' + apstrTenpoFlg + '&apstrFcKbn=' + apstrFcKbn + '&apstrFcKigyo=' + apstrFcKigyo + '&apstrFunc=' + apstrFunc + '&apstrDataFmt=' + apstrDataFmt;
-	option = 'width=350,height=670,'
+	option = 'width=520,height=670,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -1223,6 +1223,7 @@ end sub
 '*  備考　　　:
 '*  更新履歴　: 2001/01/17 Ver 001 版数を001とする  by 山口
 '*  更新履歴　: 2001/01/23 Ver 002 VBScriptより引数を削除。Javascriptにて引数を使用する By Yama。
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -1232,7 +1233,7 @@ function csOpenSiireSubWin(apstrSiire,apstrTenpoCd){
 	
 	url = '../../subwin/siire/siire_serch.asp?selSiire=' + apstrSiire + '&cgintTenpoCd=' + apstrTenpoCd;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -1250,6 +1251,7 @@ end sub
 '*  引数　　　: 
 '*  備考　　　: 
 '*  更新履歴　: Rev 13.1.18 新規作成 by 神田
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -1259,7 +1261,7 @@ function csOpenSiireSubWin_multiChk(apstrSiire,apstrTenpoCd){
 
 	url = '../../subwin/siire_multichk/siire_serch.asp?selSiire=' + apstrSiire + '&cgintTenpoCd=' + apstrTenpoCd;
 
-	option = 'width=350,height=670'
+	option = 'width=520,height=670'
 	option = option + ',toolbar=no,menubar=no,scrollbar=no'
 	option = option + ',status=no,location=no,resizable=yes'
 	option = option + ',top=0'
@@ -1280,6 +1282,7 @@ end sub
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2007/01/17 Ver 7.1.17 版数を001とする  by 香山
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -1289,7 +1292,7 @@ function csOpenSiireSubWinFC(apstrSiire,apstrTenpoCd,apstrKigyoCd){
 	
 	url = '../../subwin/shiire_search/siire_serch.asp?hidKigyoCd=' + apstrKigyoCd + '&hidTenpoCd=' + apstrTenpoCd + '&ctlShiiresaki=' + apstrSiire ;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -1312,6 +1315,7 @@ end sub
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2011/06/15 Ver 11.6.15 版数を001とする by 神田
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -1324,7 +1328,7 @@ function csOpenSiireZaikoSubWin(selShiire,apstrKigyo,apstrTenpo,apstrFunc){
 	url = url + '&apstrTenpo=' + apstrTenpo ;
 	url = url + '&apstrFunc=' + apstrFunc ;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -1352,6 +1356,7 @@ end sub
 '*  更新履歴　: 2001/01/23 Ver 002	VBScriptより引数を削除。Javascriptにて引数を使用する By Yama。
 '*  更新履歴　: 2001/03/28 Ver 003	本部発注入力での使用対応のため引数の変更			 by Otani
 '*  更新履歴　: 2001/04/11 Ver 003	本部振替入力での使用対応のため引数(apintFlg)の追加	 by Otani
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -1364,7 +1369,7 @@ function csOpenSyokuzaiSubWin(apintSiireCd,apstrNohinbi_Y,apstrNohinbi_M,apstrNo
 	+ apintSiireCd + '&cgstrNohinbiY=' + apstrNohinbi_Y + '&cgstrNohinbiM='
 	+ apstrNohinbi_M + '&cgstrNohinbiD=' + apstrNohinbi_D + '&cgstrProc=' + apstrProc + '&cgintFlg=' + apintFlg;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -1385,6 +1390,7 @@ end sub
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2004/01/23 Ver 001	版数を001とする  by 井上
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -1395,7 +1401,7 @@ function csOpenKigyoSyokuzaiSubWin(apstrProc){
 	
 	url = '../../subwin/kigyo_syokuzai/syokuzai_serch.asp?cgstrProc='
 	+ apstrProc;
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -1415,6 +1421,7 @@ end sub
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2013/05/14 Ver 001	版数を001とする  by 佐藤
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -1425,7 +1432,7 @@ function csOpenKigyoSyokuzaiOrderbookSubWin(apstrProc){
 	
 	url = '../../subwin/kigyo_syokuzai_orderbook/syokuzai_serch.asp?cgstrProc='
 	+ apstrProc;
-	option = 'width=450,height=615,'
+	option = 'width=520,height=615,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -1449,23 +1456,24 @@ Sub csOpenGyoSyokuSubWin()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/03/08 Ver 001 版数を001とする  by 山口
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language=JavaScript>
 <!--
-	function csOpenGyoSyokuSubWin(apintSiireCd,apbolNew,apstrProc){
-		var url
-		var option
-		
-		url = '../../subwin/gyosya_syokuzai/syokuzai_serch.asp?cgintSiireCd=' 
-		+ apintSiireCd + '&cgbolNew=' + apbolNew + '&cgstrProc=' + apstrProc;
-		
-		option = 'width=350,height=550,'
-		option = option + 'toolbar=no,menubar=no,scrollbar=no,'
-		option = option + 'status=no,location=no,resizable=yes'
-				
-		subWin = window.open(url,'subWindow',option)
-	}
+function csOpenGyoSyokuSubWin(apintSiireCd,apbolNew,apstrProc){
+	var url
+	var option
+	
+	url = '../../subwin/gyosya_syokuzai/syokuzai_serch.asp?cgintSiireCd=' 
+	+ apintSiireCd + '&cgbolNew=' + apbolNew + '&cgstrProc=' + apstrProc;
+	
+	option = 'width=520,height=550,'
+	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
+	option = option + 'status=no,location=no,resizable=yes'
+			
+	subWin = window.open(url,'subWindow',option)
+}
 //-->
 </script>
 <%
@@ -1484,6 +1492,7 @@ Sub csOpenGyoSyokuSubWin3()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2009/11/25 Rev9.11.25 新規作成 　by 池松
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -1494,7 +1503,7 @@ function csOpenGyoSyokuSubWin3(apintSiireCd,apstrProc){
 
 	url = '../../subwin/gyosya_syokuzai3/syokuzai_serch.asp?cgintSiireCd=' + apintSiireCd
 	+ '&cgstrProc='	+ apstrProc;
-	option = 'width=450,height=645,'
+	option = 'width=520,height=645,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -1517,6 +1526,7 @@ end sub
 '*  備考        : fdb用
 '*  更新履歴    : 2008/12/02 Ver 8.12.15 新規作成 by kita
 '*              : 2009/04/21 Ver 9.4.21  ﾒｰｶｰ機能追加による引継ぎ業者CD引数の追加 by tamura
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -1525,7 +1535,7 @@ function csOpenMakerSubWin(hidGyosyaCd,txtMakerNm){
 	var option
 	url = '../../subwin/maker/maker_search.asp?hidGyosyaCd=' + hidGyosyaCd + '&txtMakerNm=' + txtMakerNm;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -2730,18 +2740,18 @@ end sub
 
 <% sub csOpenSyainSubWin()
 '************************************************************************
-'*  関数名　　: sub csOpenSyainSubWin()
-'*  版数　　　: 003
-'*  機能概要　: 社員検索SUB WINDOW を OPEN する。
-'*  引数　　　: apstrId 社員名称格納id名 
-'*        　　: apctlCd 社員CD格納コントロール名(フォーム名付) 
-'*        　　: aplngKigyo 企業CD
-'*        　　: aplngTenpo 店舗CD
-'*        　　: apKbn 店舗区分
-'*        　　: apstrDate 日付(yyyy/mm/dd or yyyy/mm)
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2001/08/10 Ver 001 版数を001とする  by 山村
+'*  関数名      : sub csOpenSyainSubWin()
+'*  機能概要    : 社員検索SUB WINDOW を OPEN する。
+'*  引数        : apstrId 社員名称格納id名 
+'*              : apctlCd 社員CD格納コントロール名(フォーム名付) 
+'*              : aplngKigyo 企業CD
+'*              : aplngTenpo 店舗CD
+'*              : apKbn 店舗区分
+'*              : apstrDate 日付(yyyy/mm/dd or yyyy/mm)
+'*  戻り値      : 無し
+'*  備考        :
+'*  更新履歴    : 2001/08/10 Ver 001 版数を001とする  by 山村
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -2750,7 +2760,7 @@ function csOpenSyainSubWin(apstrId,apctlCd,aplngKigyo,aplngTenpo,apstrDate,apKbn
 	var option
 	url = '../../subwin/syain/syain_serch.asp?selTenpo=' + aplngTenpo + '&aplngKigyo=' + aplngKigyo + '&apKbn=' + apKbn + '&hidDate=' + apstrDate + '&apstrId=' + apstrId + '&apstrCd=' + apctlCd;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -2772,6 +2782,7 @@ function csOpenSyainSubWin(apstrId,apctlCd,aplngKigyo,aplngTenpo,apstrDate,apKbn
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2008/07/17 Ver 001 版数を001とする  by 山村
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -2780,7 +2791,7 @@ function csOpenSyainSubWinS(apstrId,apctlCd,aplngKigyo,aplngTenpo,apstrDate,apKb
 	var option
 	url = '../../subwin/syain_heiten/syain_serch.asp?selTenpo=' + aplngTenpo + '&aplngKigyo=' + aplngKigyo + '&apKbn=' + apKbn + '&hidDate=' + apstrDate + '&apstrId=' + apstrId + '&apstrCd=' + apctlCd + '&apstrBaseDate=' + apstrBaseDate;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -2806,6 +2817,7 @@ sub csOpenSyainSubWinFCg()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2010/11/22 Ver 001 版数を001とする  by 土井
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -2814,7 +2826,7 @@ function csOpenSyainSubWinFCg(apstrId,apctlCd,aplngKigyo,aplngTenpo,apstrDate,ap
 	var option
 	url = '../../subwin/syainFCg/syain_serch.asp?selTenpo=' + aplngTenpo + '&aplngKigyo=' + aplngKigyo + '&apKbn=' + apKbn + '&hidDate=' + apstrDate + '&apstrId=' + apstrId + '&apstrCd=' + apctlCd;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -2845,6 +2857,7 @@ sub csOpenSyainSubWinFC()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2010/12/01 新規作成 by M.Iiduka
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -2854,7 +2867,7 @@ function csOpenSyainSubWinFC(apstrId,apctlCd,apstrKigyo,apstrFcKigyo,apstrFlg,ap
 	url = '../../subwin/syainFC/syain_serch.asp?selTenpo=' + apstrTenpo + '&apstrKigyo=' + apstrKigyo + '&apstrId=' + apstrId + '&apstrCd=' + apctlCd;
 	url = url + '&apstrFcKigyo=' + apstrFcKigyo + '&apstrFlg=' + apstrFlg + '&apstrTenpoKbn=' + apstrTenpoKbn + '&apstrDate=' + apstrDate + '&apstrBaseDate=' + apstrBaseDate + '&apstrFunc=' + apstrFunc;
 
-	option = 'width=350,height=590,'
+	option = 'width=520,height=590,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -2930,6 +2943,7 @@ end sub
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2002/01/23 Ver 001 版数を001とする  by 宮城
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -2938,7 +2952,7 @@ function csOpenJyusyoSubWin(apstrId,apctlCd,apYubinCD){
 	var option
 	url = '../../subwin/jyusyo/jyusyo_serch.asp?hidJyusyo=' + apstrId + '&hidYubin=' + apctlCd + '&hidYubinCD=' + apYubinCD;
 
-	option = 'width=420,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -2958,6 +2972,7 @@ end sub
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2002/02/15 Ver 001 版数を001とする  by 宮城
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -2966,7 +2981,7 @@ function csOpenTenpoMenuSubWin(apctlCd,apKigyoCD,apTenpoCD){
 	var option
 	url = '../../subwin/tenpo_menu/tenpomenu_serch.asp?hidKigyoCD=' + apKigyoCD + '&hidTenpoCD=' + apTenpoCD + '&hidCtrl=' + apctlCd;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 

@@ -1,5 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
+<!--Revision 21.10.29-->
 <%
 '************************************************************************
 '*  ファイル名　  : default.asp
@@ -8,6 +9,7 @@
 '*  備考　　　　　: 食材地区マスタ(gmf230)の99%コピー
 '*  更新履歴　　　: 2001/03/08 Ver 001 版数を001とする  by 志藤
 '*				 : 2001/04/17 Ver 002 METAﾀｸﾞの位置変更　by 林田
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4のみ by 吉村
 '************************************************************************
 %>
 <%
@@ -38,7 +40,6 @@ dim apstrSyokuzaiCd
 	
 	%>
 	<html>
-	<!--Revision 1.2.0	2002/07/08 title.aspにも記入-->
 	<head>
 	<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 	<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
