@@ -1072,12 +1072,16 @@ Dim xDateAreaWidth
 
 	<%'ボタン%>
 	<div style="width:95%; margin-top:10px; margin-bottom:5px;">
-<%		If apblnMasterMessageFlg Then%>
-		<label class="forMessage left" style="text-align:left; margin-left:30px;">勤怠基本マスタでシフト申請設定がされていないため、<br>定期メール<%= cfIIf(apblnUseAppApply, "（定期通知）", "") %>は送信されません。</label>
-<%		End If%>
-<%		If apblnUseAppApply Then%>
-		<label class="forMessage left" style="text-align:left; margin:10px 0 0 30px;">※勤怠シフトアプリを利用中の従業員にはアプリ内通知による通知、<br>　利用中でない従業員にはメールによる通知が行われます。<br>※設定した「送信メール 本文」はアプリ内通知には含まれません。</label>
-<%		End If%>
+        <% If apblnMasterMessageFlg Or apblnUseAppApply Then %>
+        <div class="left" style="text-align:left; margin-left:30px;">
+            <% If apblnMasterMessageFlg Then %>
+            <div class="forMessage" style="margin: 5px 0;">勤怠基本マスタでシフト申請設定がされていないため、<br>定期メール<%= cfIIf(apblnUseAppApply, "（定期通知）", "") %>は送信されません。</div>
+            <% End If %>
+            <% If apblnUseAppApply Then %>
+            <div class="forMessage" style="margin: 5px 0;">※勤怠シフトアプリを利用中の従業員にはアプリ内通知による通知、<br>　利用中でない従業員にはメールによる通知が行われます。<br>※設定した「送信メール 本文」はアプリ内通知には含まれません。</div>
+            <% End If %>
+        </div>
+        <% End If %>
 		<img src="<%= G_CON_IMG_BTN_SUB_SAVE %>" alt="保存" class="img_right img_button" id="imgSubMailSave">
 	</div>
 
