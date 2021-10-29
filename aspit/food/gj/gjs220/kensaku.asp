@@ -9,17 +9,17 @@
 
 <%
 '************************************************************************
-'*  ファイル名　   : kensaku.asp
-'*  版数　　　　　 : 001
-'*  機能概要　　　 : 検索画面
-'*  備考　　　　　 :
-'*  更新履歴　　　 : 2009/03/23 Rev 9.3.23 新規作成  by 大庭
-'*  更新履歴       : 2009/04/16 Rev 9.4.16 入力リセット押下時は初期値が入るように修正  by 片平
-'*  更新履歴       : 2011/04/18 Rev 11.4.18 カレンダー追加  
-'*                                          ユーザID単位での店舗情報保持機能追加 by 樋野
-'*  更新履歴      : Rev 12.10.2 ログ埋め込み（ボタン制御処理/店舗選択件数表示追加） by 土井  
-'*                : Rev 17.8.30 No.17_049  受注データダウンロード画面の抽出条件機能追加(イートアンド専用)(s-747) by 藤本
-'*                : Rev 20.10.1  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 鈴木
+'*  ファイル名  : kensaku.asp
+'*  機能概要    : 検索画面
+'*  備考        :
+'*  更新履歴    : 2009/03/23 Rev 9.3.23 新規作成  by 大庭
+'*              : 2009/04/16 Rev 9.4.16 入力リセット押下時は初期値が入るように修正  by 片平
+'*              : 2011/04/18 Rev 11.4.18 カレンダー追加  
+'*              :                        ユーザID単位での店舗情報保持機能追加 by 樋野
+'*              : Rev 12.10.2 ログ埋め込み（ボタン制御処理/店舗選択件数表示追加） by 土井  
+'*              : Rev 17.8.30 No.17_049  受注データダウンロード画面の抽出条件機能追加(イートアンド専用)(s-747) by 藤本
+'*              : Rev 20.10.1  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 鈴木
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 %>
 <html>
@@ -530,16 +530,15 @@ End function
 <%
 Sub asMakeHTML()
 '************************************************************************
-'*  関数名　　: Sub asMakeHTML() 
-'*  版数　　　: 001
-'*  機能概要　: HTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2009/03/23 Rev 9.3.23 新規作成  by 大庭
-'*  更新履歴　: 2009/04/16 Rev 9.4.16 入力リセット押下時は初期値が入るように修正  by 片平
-'*  更新履歴　: 2011/04/18 Rev 11.4.18 カレンダー追加  by 樋野
-'*  更新履歴  : Rev 17.8.30 No.17_049  受注データダウンロード画面の抽出条件機能追加(イートアンド専用)(s-747) by 藤本
+'*  関数名      : Sub asMakeHTML() 
+'*  機能概要    : HTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2009/03/23 Rev 9.3.23 新規作成  by 大庭
+'*              : 2009/04/16 Rev 9.4.16 入力リセット押下時は初期値が入るように修正  by 片平
+'*              : 2011/04/18 Rev 11.4.18 カレンダー追加  by 樋野
+'*              : Rev 17.8.30 No.17_049  受注データダウンロード画面の抽出条件機能追加(イートアンド専用)(s-747) by 藤本
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '************************************************************************
 Const P_CON_JUCHU_DATA_BUTTON_ID = 0   'ボタンID
 Const P_CON_JUCHU_DATA_BUTTON_NAME = 1 'ボタン名称
@@ -652,7 +651,7 @@ Dim xDefJyutyubiD
 <!--HTML本文開始-->
 <body onload="afGetYoubiNouhin();afGetYoubiJyutyu();asjSetDefault();" onunload="afjWinClose();">
 <%'*****カレンダーページ*******************************************%>
-<div id="divCalenderBack" align="center" style="z-index:2; position:absolute; top:0px; left:0px; margin:0px; padding:0px; width:100%;height:auto; display:none; filter:alpha(opacity=50); background-color:white;" onclick="csCloseCalender();">&nbsp;
+<div id="divCalenderBack" align="center" style="z-index:2; position:absolute; top:0px; left:0px; margin:0px; padding:0px; width:100%;height:auto; display:none; filter:alpha(opacity=40); background-color:black; opacity:0.4;" onclick="csCloseCalender();">&nbsp;
 </div>
 <div id="divCalender"  align="center" style="z-index:3;position:absolute; width:350px;height:100% top:20%;left:40%; background-color:white; display:none;">
 </div>
