@@ -980,7 +980,7 @@ Dim xTemp
 	For xIdx_1 = 64 To 111
 		xSql = xSql & "       ," & cfNullToZero(apstrInsData(xIdx_1,0)) & ""
 	Next
-	xSql = xSql & "       ,(select 表示用社員CD from M_社員 with(nolock) where 企業CD=" & apstrInsData(4,0) & " and 社員CD=" & apstrInsData(15,0) & ")"
+	xSql = xSql & "       ,(select 表示用社員CD from M_社員 with(nolock) where 企業CD=" & apstrInsData(3,0) & " and 社員CD=" & apstrInsData(15,0) & ")"
 
 	xSql = xSql & "      ) "
 	Call csOutputSqlLogDebug("afMakeWk(crw.asp)", xSql, apblnConst_DebugMode)
