@@ -7,6 +7,7 @@
 '*  備考　　　　　:
 '*  更新履歴　	  : Rev12.7.9 新規作成 by 佐藤
 '*                : Rev15.9.14  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*                : Rev 21.8.16 No.230 シフト管理表示用社員CD使用可能対応（s-1101） by tamura
 '************************************************************************
 Dim aglngKigyoCd	'企業CD
 Dim aglngTenpoCd	'店舗CD
@@ -26,6 +27,7 @@ Sub asMain()
 '*  機能概要	: 初期処理
 '*  備考		:
 '*  更新履歴　	: Rev12.7.9 新規作成 by 佐藤
+'*              : Rev 21.8.16 No.230 シフト管理表示用社員CD使用可能対応（s-1101） by tamura
 '************************************************************************
 Dim strDeviceMsg
 Dim objBASP
@@ -75,7 +77,7 @@ on error resume next
         End If
 
         '従業員CDの桁数チェック
-        If Len(aglngJugyoinCd) > 8 Then
+        If Len(aglngJugyoinCd) > 9 Then
             Call asErrorHTML(100)
             Exit Sub
         End If
