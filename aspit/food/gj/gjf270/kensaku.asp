@@ -8,10 +8,11 @@
 <!--#INCLUDE FILE="common.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : kensaku.asp
-'*  機能概要　　　: 検索画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: Rev.12.6.22 新規作成 by 田坂
+'*  ファイル名  : kensaku.asp
+'*  機能概要    : 検索画面を表示
+'*  備考        :
+'*  更新履歴    : Rev.12.6.22 新規作成 by 田坂
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 	if cfConnectDatabase = false then	'DB接続
 		agintError = 99
@@ -34,11 +35,12 @@ End Sub
 
 Sub asCreateHTML()
 '************************************************************************
-'*  関数名　　: asCreateHTML() 
-'*  機能概要　: HTMLを生成
-'*  引数　　　: 無し
-'*  備考　　　:
-'*  更新履歴　: Rev 12.6.11 新規作成 by 田坂
+'*  関数名      : asCreateHTML() 
+'*  機能概要    : HTMLを生成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev 12.6.11 新規作成 by 田坂
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 Dim xJavaSelIdx
 Dim xHBunrui
@@ -692,7 +694,7 @@ function csOpenTenpoSubWin(jTenpoCode,jKigyoCode,jEigyoushoCode){
 var url	
 
 	url = 'tenpo_search/tenpo_serch.asp?selTenpo=' + jTenpoCode + '&selKigyo=' + jKigyoCode + '&selEigyousho=' + jEigyoushoCode;
-	option = 'width=350px,height=550px,'
+	option = 'width=520,height=550px,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 

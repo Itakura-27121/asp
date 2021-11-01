@@ -9,13 +9,13 @@
 <!--#INCLUDE FILE="../../common/putlog.asp" -->
 <%
 '************************************************************************
-'*  ファイル名		: kensaku.asp
-'*  版数			: 001
-'*  機能概要		: 検索画面
-'*  備考			:
-'*  更新履歴		: 2010/03/02 Rev 10.3.2 新規作成※[gjr200]流用 by M.Iiduka
-'*					: 2010/05/13 Rev 10.5.13 業者情報の出力選択を追加 by 鈴木
-'*					: Rev 12.5.24 【案件No.369】[商奉行] 特別ﾗﾍﾞﾙ置換マスタ対応 by 吉村
+'*  ファイル名  : kensaku.asp
+'*  機能概要    : 検索画面
+'*  備考        :
+'*  更新履歴    : 2010/03/02 Rev 10.3.2 新規作成※[gjr200]流用 by M.Iiduka
+'*              : 2010/05/13 Rev 10.5.13 業者情報の出力選択を追加 by 鈴木
+'*              : Rev 12.5.24 【案件No.369】[商奉行] 特別ﾗﾍﾞﾙ置換マスタ対応 by 吉村
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 	'■変数宣言
 	Dim apintErrCd		'エラー処理コード
@@ -148,7 +148,7 @@ function asOpenTenpoSubWin(apstrTenpo,apstrKigyo,apstrEigyo,apstrTaisyoToYear,ap
 	var option
 	var apstrTaisyoToDate = apstrTaisyoToYear + '/' + apstrTaisyoToMonth + '/' + apstrTaisyoToDay
 	url = 'subwin_tenpo/tenpo_serch.asp?selTenpo=' + apstrTenpo + '&apstrKigyo=' + apstrKigyo + '&apstrEigyo=' + apstrEigyo + '&apstrBaseDate=' + apstrTaisyoToDate;
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -489,7 +489,7 @@ function asOpenTenpoSubWin(apstrTenpo,apstrKigyo,apstrBaseDate){
 
 	url = '../subwin/tenpo_heiten/tenpo_heiten.asp?selTenpo=' + apstrTenpo + '&apstrKigyo=' + apstrKigyo + '&apstrBaseDate=' + apstrBaseDate;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 

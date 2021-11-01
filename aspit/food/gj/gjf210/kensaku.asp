@@ -15,6 +15,7 @@
 '*  備考            :
 '*  更新履歴        : 2009/02/24 Ver 001 版数を001とする  by 片平
 '*                  : 2011/04/12 Rev 11.4.12 CK在庫管理対応 by 神田
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4のみ by 吉村
 '************************************************************************
 %>
 <html>
@@ -219,6 +220,7 @@ Sub asCreate_HTML()
 '*  備考        :
 '*  更新履歴    : 2009/02/24 Ver 001 版数を001とする  by 片平
 '*              : 2011/04/12 Rev 11.4.12 CK在庫管理対応(ｶﾚﾝﾀﾞｰ追加) by 神田
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4のみ by 吉村
 '************************************************************************
 Dim xIdx				'一時INDEX
 	
@@ -259,7 +261,7 @@ function csOpenGyoSyokuSubWin2(apintSiireCd,apstrProc){
 	url = '../../subwin/gyosya_syokuzai2/syokuzai_serch.asp?cgintSiireCd=' 
 	+ apintSiireCd + '&cgstrProc=' + apstrProc;
 		
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 				

@@ -3,11 +3,11 @@
 
 <%
 '************************************************************************
-'*  ファイル名    : list.asp
-'*  版数          : 001
-'*  機能概要      : 検索画面を表示
-'*  備考          :
-'*  更新履歴　	  : 2008/12/25 Rev 8.12.25 新規作成  by T.Yamamura
+'*  ファイル名  : list.asp
+'*  機能概要    : 検索画面を表示
+'*  備考        :
+'*  更新履歴    : 2008/12/25 Rev 8.12.25 新規作成  by T.Yamamura
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <%
@@ -89,7 +89,7 @@ function afOpenSyainSubWinS(apstrId,apctlCd,aplngKigyo,aplngTenpo,apstrDate,apKb
 	
 	url = '../../subwin/syain_heiten/syain_serch.asp?selTenpo=' + aplngTenpo + '&aplngKigyo=' + aplngKigyo + '&apKbn=' + apKbn + '&hidDate=' + apstrDate + '&apstrId=' + apstrId + '&apstrCd=' + apctlCd + '&apstrBaseDate=' + apstrBaseDate;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 

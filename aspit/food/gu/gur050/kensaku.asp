@@ -1,14 +1,15 @@
 <%@ Language=VBScript %><% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : kensaku.asp
-'*  機能概要　　　: 売掛元帳の検索画面を作成
-'*  備考　　　　　:
-'*  更新履歴　　　: 2004/04/15 Ver 001 版数を001とする  by toho大森
-'*  　　　　　　　: 2004/08/02 Rev 4.8.2 表示区分の初期値変更　by 山村
-'*  　　　　　　　: 2009/10/15 Rev 9.10.15 金額表示区分の切替機能追加 by 鈴木
-'*  　　　　　　　: 2011/09/16 Rev 11.9.16 金額非表示、帳票タイトル選択追加対応 by y.ikematsu
-'*  　　　　　　　: Rev 14.3.28 企業名セレクトのサイズ拡大(3⇒5)、企業検索機能追加 by 森川
+'*  ファイル名  : kensaku.asp
+'*  機能概要    : 売掛元帳の検索画面を作成
+'*  備考        :
+'*  更新履歴    : 2004/04/15 Ver 001 版数を001とする  by toho大森
+'*              : 2004/08/02 Rev 4.8.2 表示区分の初期値変更  by 山村
+'*              : 2009/10/15 Rev 9.10.15 金額表示区分の切替機能追加 by 鈴木
+'*              : 2011/09/16 Rev 11.9.16 金額非表示、帳票タイトル選択追加対応 by y.ikematsu
+'*              : Rev 14.3.28 企業名セレクトのサイズ拡大(3⇒5)、企業検索機能追加 by 森川
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <%
@@ -265,7 +266,7 @@ function asOpenKigyoSubWin(apstrKigyo){
 	var option
 	url = '../../gu/gur050/kigyo/kigyo_serch.asp?selKigyo=' + apstrKigyo;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 

@@ -10,11 +10,11 @@
 <!--#INCLUDE FILE="../../common/fccommon.asp"-->
 <%
 '************************************************************************
-'*  ファイル名      : kensaku.asp
-'*  版数            : 001
-'*  機能概要        : 検索画面を表示
-'*  備考            :
-'*  更新履歴		: 2012/11/15 Rev 12.11.15 新規作成 by 酒匂
+'*  ファイル名  : kensaku.asp
+'*  機能概要    : 検索画面を表示
+'*  備考        :
+'*  更新履歴    : 2012/11/15 Rev 12.11.15 新規作成 by 酒匂
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <html>
@@ -146,12 +146,11 @@ End function
 Sub asEditHtml()
 '************************************************************************
 '*  関数名      : Sub asEditHtml() 
-'*  版数        : 001
 '*  機能概要    : HTML文作成
 '*  引数        : 無し
-'*  戻り値      : 無し
 '*  備考        :
-'*  更新履歴	: 2012/11/15 Rev 12.11.15 新規作成 by 酒匂
+'*  更新履歴    : 2012/11/15 Rev 12.11.15 新規作成 by 酒匂
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 Dim xIdx
 
@@ -206,7 +205,7 @@ function asOpenTenpoSubWinS_multiChk(apstrTenpo,apstrKigyo,apstrBaseDate,apstrTe
 	}
 	url = 'tenpo_multichk/tenpo_serch.asp?selTenpo=' + apstrTenpo + '&apstrKigyo=' + apstrKigyo + '&apstrBaseDate=' + apstrBaseDate;
 	url = url + '&apstrTenpoFlg=' + apstrTenpoFlg + '&apstrFcKbn=' + apstrFcKbn + '&apstrFcKigyo=' + apstrFcKigyo + '&apstrFunc=' + apstrFunc + '&apstrDataFmt=' + apstrDataFmt;
-	option = 'width=350,height=670,'
+	option = 'width=540,height=670,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 

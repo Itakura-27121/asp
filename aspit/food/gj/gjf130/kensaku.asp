@@ -9,12 +9,12 @@
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名      : kensaku.asp
-'*  版数            : 001
-'*  機能概要        : 検索条件を表示
-'*  備考            :
-'*  更新履歴        : 2004/01/15 Ver 001 版数を001とする  by toho大森
-'*                  : 2006/10/02 Ver 6.10.2 伝票制御機能追加 by T.Yoshimura
+'*  ファイル名  : kensaku.asp
+'*  機能概要    : 検索条件を表示
+'*  備考        :
+'*  更新履歴    : 2004/01/15 Ver 001 版数を001とする  by toho大森
+'*              : 2006/10/02 Ver 6.10.2 伝票制御機能追加 by T.Yoshimura
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <html>
@@ -100,13 +100,12 @@ End Sub
 Sub asCreate_HTML()
 '************************************************************************
 '*  関数名      : asCreate_HTML()
-'*  版数        : 001
 '*  機能概要    : 画面表示HTML
 '*  引数        : 無し
-'*  戻り値      : 無し
 '*  備考        :
 '*  更新履歴    : 2001/02/14 Ver 001 版数を001とする  by toho大森
-'*  　　　　    : 2011/04/28 Rev 11.04.20 ｶﾚﾝﾀﾞ-機能と虫眼鏡の追加 BY 江﨑
+'*              : 2011/04/28 Rev 11.04.20 ｶﾚﾝﾀﾞ-機能と虫眼鏡の追加 BY 江﨑
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 	Dim xIdx	'一時INDEX
 	Dim xInitDispCnt
@@ -138,7 +137,7 @@ function csOpenGyoSyokuSubWin2(apintSiireCd,apstrProc){
 	url = '../../subwin/gyosya_syokuzai2/syokuzai_serch.asp?cgintSiireCd=' 
 	+ apintSiireCd + '&cgstrProc=' + apstrProc;
 		
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 				

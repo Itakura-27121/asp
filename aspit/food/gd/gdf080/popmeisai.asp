@@ -8,11 +8,11 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : popmeisai.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 明細詳細を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2009/05/14 Ver 001 版数を001とする  by katahira
+'*  ファイル名  : popmeisai.asp
+'*  機能概要    : 明細詳細を表示
+'*  備考        :
+'*  更新履歴    : 2009/05/14 Ver 001 版数を001とする  by katahira
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <html>
@@ -1039,13 +1039,13 @@ end sub
 <%
 function afGetKanren()
 '************************************************************************
-'*  関数名　　: function afGetKanren() 
-'*  版数　　　: 001
-'*  機能概要　: 関連企業データ取得
-'*  引数　　　: 無し
-'*　戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2009/05/14 Ver 001 版数を001とする  by katahira
+'*  関数名      : function afGetKanren() 
+'*  機能概要    : 関連企業データ取得
+'*  引数        : 無し
+'*  戻り値      : 無し
+'*  備考        :
+'*  更新履歴    : 2009/05/14 Ver 001 版数を001とする  by katahira
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 Dim xstr
 Dim apKanrenTotal
@@ -1099,7 +1099,7 @@ function asSearchSubWin(apstrKigyo,apstrProc,apstrKigyocd){
 		
 	url = 'sub_search_default.asp?selKigyo=' + apstrKigyocd;
 	
-	option = 'width=350,height=570,'
+	option = 'width=520,height=570,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=no'
 

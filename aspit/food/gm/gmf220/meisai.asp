@@ -7,6 +7,7 @@
 '*  機能概要　　　: 明細画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/03/12 Ver 001 版数を001とする  by 林田
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4のみ by 吉村
 '************************************************************************
 %>
 <%
@@ -1122,7 +1123,7 @@ function asOpenGyoSyokuSubWin(apintSiireCd,apbolNew,apstrProc,apintProcID,apstrS
 	'&cgstrProc=' + apstrProc + 
 	'&txtFrom=' + apstrSyokuzai;
 		
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 

@@ -2,12 +2,12 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名      : search.asp
-'*  版数            : 001
-'*  機能概要        : 検索画面を作成
-'*  備考            :
-'*  更新履歴        : 2007/11/30 Ver 7.11.30 新規作成  by Iiduka
-'*  更新履歴        : 2009/04/17 Ver 9.4.17  合計シフト時間（ｈ）表示
+'*  ファイル名  : search.asp
+'*  機能概要    : 検索画面を作成
+'*  備考        :
+'*  更新履歴    : 2007/11/30 Ver 7.11.30 新規作成  by Iiduka
+'*              : 2009/04/17 Ver 9.4.17  合計シフト時間（ｈ）表示
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 '************************************************************************
 ' INCLUDE 
@@ -65,13 +65,13 @@ history.forward();
 
 Sub asMain()
 '************************************************************************
-'*  関数名          : asMain
-'*  版数            : 001
-'*  機能概要        : メイン処理
-'*  引数　　　      : 無し
-'*  戻り値　　      : 無し
-'*  備考            :
-'*  更新履歴        : 2007/11/30 Ver 7.11.30 新規作成  by Iiduka
+'*  関数名      : asMain
+'*  機能概要    : メイン処理
+'*  引数        : 無し
+'*  戻り値      : 無し
+'*  備考        :
+'*  更新履歴    : 2007/11/30 Ver 7.11.30 新規作成  by Iiduka
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 Dim aplngIdx				'カウンタ
 Dim apTemp()
@@ -101,7 +101,7 @@ function csOpenTenpoOnlySubWinS(apstrTenpo,apstrKigyo,apstrBaseDate,apstrFunc,ap
 
 	url = '../../subwin/tenpo_heiten/tenpo_serch.asp?selTenpo=' + apstrTenpo + '&apstrKigyo=' + apstrKigyo + '&apstrBaseDate=' + apstrBaseDate + '&apstrFunc=undefined&apstrTenpoFlg=' + apstrTenpoFlg ;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 

@@ -1,5 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
+<!-- Revision 21.10.29 -->
 
 <%
 '************************************************************************
@@ -12,6 +13,7 @@
 '*  更新履歴　　　: 2001/12/13 Ver 003 諸口・相場品関連変更  by 宮城
 '*  更新履歴　　　: 2002/04/08 Ver 004 ボタンを上部にも追加  by 宮城
 '*  更新履歴　　　: 2002/05/09 Ver 005 ボタン表示時の不具合修正  by 宮城
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4のみ by 吉村
 '************************************************************************
 %>
 <%
@@ -22,7 +24,6 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 
 <html>
-<!-- Revision 1.5.1 2002/05/09 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

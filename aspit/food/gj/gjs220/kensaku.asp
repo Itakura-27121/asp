@@ -9,17 +9,17 @@
 
 <%
 '************************************************************************
-'*  ファイル名　   : kensaku.asp
-'*  版数　　　　　 : 001
-'*  機能概要　　　 : 検索画面
-'*  備考　　　　　 :
-'*  更新履歴　　　 : 2009/03/23 Rev 9.3.23 新規作成  by 大庭
-'*  更新履歴       : 2009/04/16 Rev 9.4.16 入力リセット押下時は初期値が入るように修正  by 片平
-'*  更新履歴       : 2011/04/18 Rev 11.4.18 カレンダー追加  
-'*                                          ユーザID単位での店舗情報保持機能追加 by 樋野
-'*  更新履歴      : Rev 12.10.2 ログ埋め込み（ボタン制御処理/店舗選択件数表示追加） by 土井  
-'*                : Rev 17.8.30 No.17_049  受注データダウンロード画面の抽出条件機能追加(イートアンド専用)(s-747) by 藤本
-'*                : Rev 20.10.1  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 鈴木
+'*  ファイル名  : kensaku.asp
+'*  機能概要    : 検索画面
+'*  備考        :
+'*  更新履歴    : 2009/03/23 Rev 9.3.23 新規作成  by 大庭
+'*              : 2009/04/16 Rev 9.4.16 入力リセット押下時は初期値が入るように修正  by 片平
+'*              : 2011/04/18 Rev 11.4.18 カレンダー追加  
+'*              :                        ユーザID単位での店舗情報保持機能追加 by 樋野
+'*              : Rev 12.10.2 ログ埋め込み（ボタン制御処理/店舗選択件数表示追加） by 土井  
+'*              : Rev 17.8.30 No.17_049  受注データダウンロード画面の抽出条件機能追加(イートアンド専用)(s-747) by 藤本
+'*              : Rev 20.10.1  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 鈴木
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <html>
@@ -51,7 +51,7 @@ function asOpenTenpoSubWin(apstrTenpo,apstrKigyo,apstrEigyo){
 	var url
 	var option
 	url = 'subwin_tenpo/tenpo_serch.asp?selTenpo=' + apstrTenpo + '&apstrKigyo=' + apstrKigyo + '&apstrEigyo=' + apstrEigyo + '&apstrBaseDate=<%=left(cfSetDatetime(),10)%>';
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes,left=650,top=50'
 

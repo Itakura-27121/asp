@@ -8,12 +8,12 @@
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : kensaku.asp
-'*  版数　　　　　: 002
-'*  機能概要　　　: 検索画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2006/02/15 Ver 001 版数を001とする  toho大森
-'*                : 2010/06/04 Rev 10.6.4 単価設定機能追加対応:ﾛｸﾞ出力機能追加 by宮本
+'*  ファイル名  : kensaku.asp
+'*  機能概要    : 検索画面を表示
+'*  備考        :
+'*  更新履歴    : 2006/02/15 Ver 001 版数を001とする  toho大森
+'*              : 2010/06/04 Rev 10.6.4 単価設定機能追加対応:ﾛｸﾞ出力機能追加 by宮本
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 
@@ -892,13 +892,13 @@ End function
 <%
 Sub asOpenSyokuzaiSubWin()
 '************************************************************************
-'*  関数名　　: function afUpdate()
-'*  版数　　　: 001
-'*  機能概要　: 企業食材検索用関数作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2006/02/27 Ver 001 版数を001とする  toho大森
+'*  関数名      : function asOpenSyokuzaiSubWin()
+'*  機能概要    : 企業食材検索用関数作成
+'*  引数        : 無し
+'*  戻り値      : 無し
+'*  備考        :
+'*  更新履歴    : 2006/02/27 Ver 001 版数を001とする  toho大森
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -913,7 +913,7 @@ function asOpenSyokuzaiSubWin(apstrKaishibi,apstrTenpoCd,apstrBumonCd,apstrProc)
 	url = url + '&cgstrTenpoCd=' + apstrTenpoCd + '&cgstrBumonCd=' + apstrBumonCd 	
 	url = url + '&cgstrProc=' + apstrProc;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 

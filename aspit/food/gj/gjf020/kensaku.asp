@@ -10,14 +10,15 @@
 <!--#INCLUDE FILE="common.asp"-->
 <%
 '************************************************************************
-'*	ファイル名	: kensaku.asp
-'*	機能概要	: 検索画面を表示
-'*	備考		:
-'*	更新履歴	: 2001/01/23 Ver 001 版数を001とする  by山本
-'*				: 2001/04/17 Ver 002 METAﾀｸﾞの位置変更　by 林田
-'*				: Rev.11.6.22 CK在庫管理対応 by 田坂
-'*				: Rev 12.6.13 【案件No.369】[IBK] 特別ﾗﾍﾞﾙ置換マスタ対応 by 吉村
-'*				: Rev 12.9.12 発注コメント機能追加対応 by tamura
+'*  ファイル名  : kensaku.asp
+'*  機能概要    : 検索画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/01/23 Ver 001 版数を001とする  by山本
+'*              : 2001/04/17 Ver 002 METAﾀｸﾞの位置変更　by 林田
+'*              : Rev.11.6.22 CK在庫管理対応 by 田坂
+'*              : Rev 12.6.13 【案件No.369】[IBK] 特別ﾗﾍﾞﾙ置換マスタ対応 by 吉村
+'*              : Rev 12.9.12 発注コメント機能追加対応 by tamura
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 '■変数宣言
 Dim apintErrCd			'エラーコード
@@ -219,12 +220,13 @@ On Error Resume Next
 End Function
 
 '************************************************************************
-'*  関数名		: asMakeHTML
-'*  機能概要	: HTML文作成
-'*  引数		: 無し
-'*  備考		:
-'*  更新履歴	: Rev.11.6.22 CK在庫管理対応 by 田坂
-'*				: Rev 12.9.12 発注コメント機能追加対応 by tamura
+'*  関数名      : asMakeHTML
+'*  機能概要    : HTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev.11.6.22 CK在庫管理対応 by 田坂
+'*              : Rev 12.9.12 発注コメント機能追加対応 by tamura
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 Sub asMakeHTML()
 Dim xIdx
@@ -282,7 +284,7 @@ function asOpenShiireWin(vKigyoCd,vShiireForm){
 	var option
 	url = '../subwin/shiire_zaiko/shiire_zaiko.asp?selShiire=' + vShiireForm + '&apstrKigyo=' + vKigyoCd;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 

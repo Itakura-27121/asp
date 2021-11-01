@@ -2,11 +2,11 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ?t?@?C?????@  : title.asp
-'*  ?A???@?@?@?@?@: 001
-'*  ?@?\?T?v?@?@?@: ?^?C?g???d?\?|
-'*  ?o?l?@?@?@?@?@:
-'*  ?X?V???d?@?@?@: 2002/02/05 Ver 001 ?A???d001?A?・?e  by ???{
+'*  ファイル名  : title.asp
+'*  機能概要    : タイトル画面表示
+'*  備考        :
+'*  更新履歴    : 2002/02/05 Ver 001 ?A???d001?A?・?e  by ???{
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <%
@@ -79,12 +79,12 @@ history.forward();
 
 <% sub asOpenSyokuzaiSubWin()
 '************************************************************************
-'*  関数名　　: sub asOpenSyokuzaiSubWin()
-'*  版数　　　: 001
-'*  機能概要　: 企業食材検索SUB WINDOW を OPEN する。
-'*  JAVA引数　: apstrKaishibi	IN 仕入先開始日
-'*  戻り値　　: 無し
-'*  備考　　　:
+'*  関数名      : sub asOpenSyokuzaiSubWin()
+'*  機能概要    : 企業食材検索SUB WINDOW を OPEN する。
+'*  引数        : apstrKaishibi	IN 仕入先開始日
+'*  戻り値      : 無し
+'*  備考        :
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -102,7 +102,7 @@ function asOpenSyokuzaiSubWin(apstrKaishibi,apstrTenpoCd,apstrBumonCd,apstrProc)
 	url = url + '&cgstrHuriKbn=1';
 	url = url + '&cgstrProc=' + apstrProc;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 

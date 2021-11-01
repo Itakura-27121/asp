@@ -1,14 +1,15 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
+<!-- Revision 21.10.29 -->
 
 <%
 '************************************************************************
-'*  ファイル名　  : default.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 初期画面を表示
-'*  備考　　　　　:
-'*  更新履歴　	  : 2008/12/18 Rev 8.12.18 新規作成  by T.Yamamura
-'*    　 　　　	  : Rev 12.3.19 新勤怠管理対応  by 土井
+'*  ファイル名  : default.asp
+'*  機能概要    : 初期画面を表示
+'*  備考        :
+'*  更新履歴    : 2008/12/18 Rev 8.12.18 新規作成  by T.Yamamura
+'*              : Rev 12.3.19 新勤怠管理対応  by 土井
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <%
@@ -23,7 +24,6 @@
 %>
 
 	<html>
-	<!-- Revision 12.3.19 -->
 	<head>
 	<meta HTTP-EQUIV="Content-Type" content="text/html; charset=x-sjis">
 	<meta name="GENERATOR" content="Microsoft Visual Studio 6.0">

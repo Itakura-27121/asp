@@ -6,6 +6,7 @@
 '*  機能概要　　　: 表画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/03/09 Ver 001 版数を001とする  by 志藤
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4のみ by 吉村
 '************************************************************************
 %>
 <%
@@ -677,7 +678,7 @@ function asOpenSubWin(apintSiireCd,apbolNew,apstrProc,apstrSyokuzai){
 	var option;
 	url = 'subwin/syokuzai_serch.asp?cgintSiireCd=' 
 	+ apintSiireCd + '&cgbolNew=' + apbolNew + '&cgstrProc=' + apstrProc + '&cgstrSyokuzai=' + apstrSyokuzai;
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 	

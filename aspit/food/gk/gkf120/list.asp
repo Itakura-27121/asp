@@ -2,16 +2,16 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : list.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 買掛照会の検索画面を作成
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/04/13 Ver 001 版数を001とする  by 林田
-'*			 	  : 2001/05/01 Ver 002 入力ﾘｾｯﾄの位置変更　by 田中
-'*          　　　: 2007/01/23 Rev 7.1.19 FCザー対応 by 香山
-'*          　　　: 2008/01/10 Rev 8.1.10 SQLServer2005互換性モードでの不具合に対応 by 安倍
-'*			      : Rev 19.5.08  軽減税率対応(s-57)のため処理を追加 by 小川
-'*                : Rev 20.9.3   No.152 PHPバージョンアップ（s-1065） POPUP起動対応 by 吉村み
+'*  ファイル名  : list.asp
+'*  機能概要    : 買掛照会の検索画面を作成
+'*  備考        :
+'*  更新履歴    : 2001/04/13 Ver 001 版数を001とする  by 林田
+'*              : 2001/05/01 Ver 002 入力ﾘｾｯﾄの位置変更　by 田中
+'*              : 2007/01/23 Rev 7.1.19 FCザー対応 by 香山
+'*              : 2008/01/10 Rev 8.1.10 SQLServer2005互換性モードでの不具合に対応 by 安倍
+'*              : Rev 19.5.08  軽減税率対応(s-57)のため処理を追加 by 小川
+'*              : Rev 20.9.3   No.152 PHPバージョンアップ（s-1065） POPUP起動対応 by 吉村み
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 
 '************************************************************************
@@ -189,7 +189,7 @@ function asOpenSiireSubWinFC(apstrSiire,apstrKigyoCd){
 
 	url = '../../subwin/shiire_search/siire_serch.asp?hidKigyoCd=' + apstrKigyoCd + '&hidTenpoCd=NOSELECT' + '&ctlShiiresaki=' + apstrSiire + '&hidOptionCd=1' ;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
@@ -212,7 +212,7 @@ function asOpenTenpoSubWinFC(apstrTenpo,apstrKigyo){
 
 	url = '../../subwin/tenpo_search/tenpo_serch.asp?hidKigyoCd=' + apstrKigyo + '&ctlTenpoCd=' + apstrTenpo + '&hidShiiresakiCd=' + apstrShiiresakiCd + '&hidClosedTempoFlg=1';
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 

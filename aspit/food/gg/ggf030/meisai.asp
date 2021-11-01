@@ -10,17 +10,17 @@
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　　: meisai.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 初期画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2002/02/28 Ver 001 版数を001とする  by 田代
-'*  　　　　　　　: 2005/04/06 Ver 002 配送センター対応  by toho大森
-'*  　　　　　　　: 2005/10/07 Rev 5.10.11 客注対応 by 安倍
-'*  　　　　　　　: 2006/05/18 Rev 6.5.18 ﾏｲﾅｽ時のバグ修正 by 安倍
-'*                : 2008/12/09 Rev 8.12.09 G_在庫FがINSERTされる場合のバグ対応 by大庭
-'*                : 2010/06/01 Rev 10.6.1 単価設定機能追加対応 by宮本
-'*                : Rev 14.3.13 半製品食材の考慮漏れ対応 by 土井
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 初期画面を表示
+'*  備考        :
+'*  更新履歴    : 2002/02/28 Ver 001 版数を001とする  by 田代
+'*              : 2005/04/06 Ver 002 配送センター対応  by toho大森
+'*              : 2005/10/07 Rev 5.10.11 客注対応 by 安倍
+'*              : 2006/05/18 Rev 6.5.18 ﾏｲﾅｽ時のバグ修正 by 安倍
+'*              : 2008/12/09 Rev 8.12.09 G_在庫FがINSERTされる場合のバグ対応 by大庭
+'*              : 2010/06/01 Rev 10.6.1 単価設定機能追加対応 by宮本
+'*              : Rev 14.3.13 半製品食材の考慮漏れ対応 by 土井
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <html>
@@ -1966,13 +1966,13 @@ End Function
 
 Sub asOpenSyokuzaiSubWin()
 '************************************************************************
-'*  関数名　　: function afUpdate()
-'*  版数　　　: 001
-'*  機能概要　: 企業食材検索用関数作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2002/02/28 Ver 001 版数を001とする  by 田代
+'*  関数名      : function asOpenSyokuzaiSubWin()
+'*  機能概要    : 企業食材検索用関数作成
+'*  引数        : 無し
+'*  戻り値      : 無し
+'*  備考        :
+'*  更新履歴    : 2002/02/28 Ver 001 版数を001とする  by 田代
+'*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -1988,7 +1988,7 @@ function asOpenSyokuzaiSubWin(apstrKaishibi,apstrTenpoCd,apstrBumonCd,apstrProc)
 	url = url + '&cgstrHuriKbn=<%=aglngFurikaeKbn%>';
 	url = url + '&cgstrProc=' + apstrProc;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
