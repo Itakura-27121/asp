@@ -9,12 +9,12 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : list.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 食材一覧
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/11/29 Ver 001 版数を001とする  by 山村
-'*  更新履歴	  : 2013/05/13 Rev 13.5.13 未承認食材のオーダーブック登録対応 by 江崎
+'*  ファイル名  : list.asp
+'*  機能概要    : 食材一覧
+'*  備考        :
+'*  更新履歴    : 2001/11/29 Ver 001 版数を001とする  by 山村
+'*              : 2013/05/13 Rev 13.5.13 未承認食材のオーダーブック登録対応 by 江崎
+'*              : Rev 21.11.02 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3 by 吉村
 '************************************************************************
 %>
 <html>
@@ -420,14 +420,13 @@ end sub
 <%
 Sub asEditHTML()
 '************************************************************************
-'*  関数名　　: asEditHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 検索データ表示HTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2001/05/08 Ver 001 版数を001とする  by 山村
-'*  更新履歴  : 2013/05/13 Rev 13.5.13 未承認食材のオーダーブック登録対応 by 江崎
+'*  関数名      : asEditHTML() 
+'*  機能概要    : 検索データ表示HTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2001/05/08 Ver 001 版数を001とする  by 山村
+'*              : 2013/05/13 Rev 13.5.13 未承認食材のオーダーブック登録対応 by 江崎
+'*              : Rev 21.11.02 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3 by 吉村
 '************************************************************************
 'HTML作成
 Dim apblnNextBtn	'ﾎﾞﾀﾝ制御用
@@ -456,93 +455,87 @@ Dim apblnBackBtn	'ﾎﾞﾀﾝ制御用
 	end select
 	
 	%>
-	<center>
-	<table width="575px" border="0" height="98%">
-	<tr height="46px"><td>
-	<div id="Layer_Top" style="position:absolute;width:100%; height:100%;overflow: no; z-index:1;top: 5px;">
-	<table WIDTH="550px" ALIGN="center" BORDER="0" CELLSPACING="0" CELLPADDING="0">
-		<tr>
-			<td NOWRAP align="right" height="20px" valign="middle" width="25%">
-			<%=apblnBackBtn%></td>
-			<td width="50%" align="center">
-			<table WIDTH="250px" ALIGN="center" BORDER="1" CELLSPACING="1" CELLPADDING="2">
-			<tr>
-				<td width="100%" height="20px" align="center" bgcolor="<%=MASTER_TABLE_TITLE%>">
-				<font color="white">件数：</font>
-				<font color="white"><strong><% = aglngSearchCnt %></strong></font>
-				<font color="white">件（<% = aglngRcdNum/agintHyoujiCnt+1%> / <% = (aglngSearchCnt+agintHyoujiCnt-1)\agintHyoujiCnt %>ページ）</font></td></tr></table></td>
-			<td NOWRAP align="left" height="20px" valign="middle" width="25%">
-			<%=apblnNextBtn%></td></tr>
-	</table>
-	<table width="550px" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor=<% = WORK_TABLE_BORDERCOLOR %> 
-		 bordercolordark=<% = WORK_TABLE_BORDERCOLORDARK %> bordercolorlight=<% = WORK_TABLE_BORDERCOLORLIGHT %>>
-	<!--ﾍｯﾀﾞｰ部-->
-	<tr height="20px" align="center" bgcolor="<% = MASTER_TABLE_TITLE %>">
-		<td width="25%"><font color="white">企業食材コード</font></td>
-		<td width="50%"><font color="white">企業食材名称</font></td>
-		<td width="10%"><font color="white">選択</font></td>
-		<td width="15%"><font color="white">優先順位</font>
-		<form action="command.asp?hidCommandPhase=1" method="post" name="frmCommand" target="fraCommand"></form>
-		<form action="list.asp" method="post" name="frmChgPage" target="fraList">
-			<input type="hidden" name="hidKensakuHoukou">
-			<input type="hidden" name="selTenpoList" value=<% = agselTenpo %>>
-			<input type="hidden" name="selBunruiList" value=<% = agselBunrui %>>
-			<input type="hidden" name="selHyoujiKensuList" value=<% = agintHyoujiCnt %>>
-			<input type="hidden" name="rdoOrder" value=<% = agintOrder %>>
-			<input type="hidden" name="rdoSelect" value=<% = agintSyokuzai %>>
-<!-- add sta Rev 13.5.13 -->
-			<input type="hidden" name="rdoApproval" value=<% = agintApproval %>>
-<!-- add sta Rev 13.5.13 -->
-			<input type="hidden" name="selKigyoList" value=<%= Request("selKigyoList")%>>
-			<input type="hidden" name="DownLoadFlg">
-			<input type="hidden" name="hidRcdNumber" value=<% = aglngRcdNum %>></form></td>
-	</tr></table></div>
+    <center>
+    <table width="575px" border="0" height="98%" cellspacing="1" cellpadding="0">
+    <tr height="46px">
+        <td valign="bottom">
+            <table WIDTH="550px" ALIGN="center" BORDER="0" CELLSPACING="0" CELLPADDING="0">
+            <tr>
+                <td NOWRAP align="right" height="20px" valign="middle" width="25%"><%=apblnBackBtn%></td>
+                <td width="50%" align="center">
+                    <table WIDTH="250px" ALIGN="center" BORDER="1" CELLSPACING="1" CELLPADDING="2">
+                        <tr>
+                            <td width="100%" height="20px" align="center" bgcolor="<%=MASTER_TABLE_TITLE%>">
+                            <font color="white">件数：</font>
+                            <font color="white"><strong><% = aglngSearchCnt %></strong></font>
+                            <font color="white">件（<% = aglngRcdNum/agintHyoujiCnt+1%> / <% = (aglngSearchCnt+agintHyoujiCnt-1)\agintHyoujiCnt %>ページ）</font>
+                        </td>
+                    </tr>
+                    </table>
+                </td>
+                <td NOWRAP align="left" height="20px" valign="middle" width="25%"><%=apblnNextBtn%></td>
+            </tr>
+            </table>
+            <table width="550px" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor=<% = WORK_TABLE_BORDERCOLOR %> 
+                 bordercolordark=<% = WORK_TABLE_BORDERCOLORDARK %> bordercolorlight=<% = WORK_TABLE_BORDERCOLORLIGHT %>>
+            <!--ﾍｯﾀﾞｰ部-->
+            <tr height="20px" align="center" bgcolor="<% = MASTER_TABLE_TITLE %>">
+                <td width="25%"><font color="white">企業食材コード</font></td>
+                <td width="50%"><font color="white">企業食材名称</font></td>
+                <td width="10%"><font color="white">選択</font></td>
+                <td width="15%">
+                    <font color="white">優先順位</font>
+                    <form action="command.asp?hidCommandPhase=1" method="post" name="frmCommand" target="fraCommand"></form>
+                    <form action="list.asp" method="post" name="frmChgPage" target="fraList">
+                        <input type="hidden" name="hidKensakuHoukou">
+                        <input type="hidden" name="selTenpoList" value=<% = agselTenpo %>>
+                        <input type="hidden" name="selBunruiList" value=<% = agselBunrui %>>
+                        <input type="hidden" name="selHyoujiKensuList" value=<% = agintHyoujiCnt %>>
+                        <input type="hidden" name="rdoOrder" value=<% = agintOrder %>>
+                        <input type="hidden" name="rdoSelect" value=<% = agintSyokuzai %>>
+                        <input type="hidden" name="rdoApproval" value=<% = agintApproval %>>
+                        <input type="hidden" name="selKigyoList" value=<%= Request("selKigyoList")%>>
+                        <input type="hidden" name="DownLoadFlg">
+                        <input type="hidden" name="hidRcdNumber" value=<% = aglngRcdNum %>>
+                    </form>
+                </td>
+            </tr>
+            </table>
+        </td>
+    </tr>
 <%	
 	'結果表示	
-	call asListHTML_Main
-		%>
-<%
-end sub
-%>
-
-<%
-Sub asListHTML_Main()
-'************************************************************************
-'*  関数名　　: asListHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 検索結果のテーブルHTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2001/05/08 Ver 001 版数を001とする  by 山村
-'************************************************************************
 Dim aplngIdx	'ループカウンタ
 Dim apstrHTML	'確認部HTML
 Dim apstrColor	'bgcolor
-
-
-	%>
-	<!--明細-->
-	<tr><td>
-	<div id="Layer_Bottom" style="position:absolute;width:100%; height:100%; overflow: auto;z-index:1; top: 52px;">
-	<table width="550px" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor=<% = WORK_TABLE_BORDERCOLOR %> 
-		 bordercolordark=<% = WORK_TABLE_BORDERCOLORDARK %> bordercolorlight=<% = WORK_TABLE_BORDERCOLORLIGHT %>>
-	<%
-	aplngIdx = 0
-	Do until aplngIdx > ubound(agstrSearchData,2)
-%>	
-	<tr height="20px" align="left" bgcolor="<% = MASTER_TABLE_FIELD %>">
-		<td width="25%" align="right">&nbsp;<% =agstrSearchData(0,aplngIdx)%></font></td>
-		<td width="50%" align="left">&nbsp;<% =agstrSearchData(1,aplngIdx)%></font></td>
-		<td width="10%" align="center"><% =afResetData2(agstrSearchData(2,aplngIdx))%></font></td>
-		<td width="15%" align="right">&nbsp;<% =afResetData(agstrSearchData(3,aplngIdx))%></font></td>
-	</tr>
-<%		
-		aplngIdx = aplngIdx + 1
-	Loop
-	%>
-	</table></div></td></tr></table>
-	<%
+%>
+    <!--明細-->
+    <tr>
+        <td valign="top">
+            <DIV style="width: 568px; height: 96%; overflow-x:hidden; overflow-y:auto;"><%'※テーブルが幅550px、コンテナ領域が幅568px%>
+            <table width="550px" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor=<% = WORK_TABLE_BORDERCOLOR %> 
+             bordercolordark=<% = WORK_TABLE_BORDERCOLORDARK %> bordercolorlight=<% = WORK_TABLE_BORDERCOLORLIGHT %>>
+    <%
+    aplngIdx = 0
+    Do until aplngIdx > ubound(agstrSearchData,2)
+%>  
+            <tr height="20px" align="left" bgcolor="<% = MASTER_TABLE_FIELD %>">
+                <td width="25%" align="right">&nbsp;<% =agstrSearchData(0,aplngIdx)%></font></td>
+                <td width="50%" align="left">&nbsp;<% =agstrSearchData(1,aplngIdx)%></font></td>
+                <td width="10%" align="center"><% =afResetData2(agstrSearchData(2,aplngIdx))%></font></td>
+                <td width="15%" align="right">&nbsp;<% =afResetData(agstrSearchData(3,aplngIdx))%></font></td>
+            </tr>
+<%      
+        aplngIdx = aplngIdx + 1
+    Loop
+    %>
+            </table>
+            </DIV>
+        </td>
+    </tr>
+    </table>
+    </center>
+<%
 end sub
 %>
 
