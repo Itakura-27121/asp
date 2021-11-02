@@ -4,7 +4,7 @@ Calender Class
 /**
  * 改修時の変更ファイル検出用
  *
- * @version  Rev 21.10.20 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
+ * @version  Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
  */
 
 table.TblCalender{}
@@ -29,8 +29,22 @@ table.TblCalender > tbody > tr.TrDate{
 */
 }
 
+
+/*
+	※グラデーション・透明度について
+	background:linear-gradient      : 今後の標準(IE10?)
+	opacity:透明度;                 : 標準
+	background:-webkit-gradient     : webkit系ブラウザ(iOS/Android)
+	background:-moz-linear-gradient : mozilla系ブラウザ(Firefox)
+	-moz-opacity:.透明度;           : mozilla系ブラウザ(Firefox)
+	filter:progid:……              : IE9以前
+	       alpha(opacity=…)        : IE9以前
+*/
+
 .TrBody{
-	background: -webkit-gradient(linear, left top, left bottom, from(ghostwhite), to(gainsboro));
+	background:linear-gradient(to bottom, ghostwhite, gainsboro);
+	background:-webkit-gradient(linear, left top, left bottom, from(ghostwhite), to(gainsboro));
+	background:-moz-linear-gradient(ghostwhite, gainsboro);
 	filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=ghostwhite,EndColorStr=gainsboro);
 		   alpha(opacity=70);
 	-ms-filter: "progid:DXImageTransform.Microsoft.gradient(Enabled=1,GradientType=0,StartColorStr=ghostwhite, EndColorStr=gainsboro);alpha(opacity=70)";
@@ -44,13 +58,18 @@ table.TblCalender > tbody > tr.TrDate{
 }
 
 .btnColor{
+	background:linear-gradient(to bottom, darkgray, dimgray);
+	background:-webkit-gradient(linear, left top, left bottom, from(darkgray), to(dimgray));
+	background:-moz-linear-gradient(darkgray, dimgray);
 	filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=darkgray,EndColorStr=dimgray);
 		   alpha(opacity=70);
 	-ms-filter: "progid:DXImageTransform.Microsoft.gradient(Enabled=1,GradientType=0,StartColorStr=darkgray, EndColorStr=dimgray);alpha(opacity=70)";
 }
 
 .noneday{
-	background: -webkit-gradient(linear, left top, left bottom, from(ghostwhite), to(gainsboro));
+	background:linear-gradient(to bottom, ghostwhite, gainsboro);
+	background:-webkit-gradient(linear, left top, left bottom, from(ghostwhite), to(gainsboro));
+	background:-moz-linear-gradient(ghostwhite, gainsboro);
 	filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=ghostwhite,EndColorStr=gainsboro);
 		   alpha(opacity=70);
 	-ms-filter: "progid:DXImageTransform.Microsoft.gradient(Enabled=1,GradientType=0,StartColorStr=ghostwhite, EndColorStr=gainsboro);alpha(opacity=70)";
@@ -58,7 +77,9 @@ table.TblCalender > tbody > tr.TrDate{
 }
 
 .today{
-	background: -webkit-gradient(linear, left top, left bottom, from(orange), to(darkorange));
+	background:linear-gradient(to bottom, orange, darkorange);
+	background:-webkit-gradient(linear, left top, left bottom, from(orange), to(darkorange));
+	background:-moz-linear-gradient(orange, darkorange);
 	filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=orange,EndColorStr=darkorange);
 		   alpha(opacity=70);
 	-ms-filter: "progid:DXImageTransform.Microsoft.gradient(Enabled=1,GradientType=0,StartColorStr=orange, EndColorStr=darkorange);alpha(opacity=70)";
@@ -67,7 +88,9 @@ table.TblCalender > tbody > tr.TrDate{
 }
 
 .weekday{
-	background: -webkit-gradient(linear, left top, left bottom, from(floralwhite), to(antiquewhite));
+	background:linear-gradient(to bottom, floralwhite, #FAEBD7);
+	background:-webkit-gradient(linear, left top, left bottom, from(floralwhite), to(antiquewhite));
+	background:-moz-linear-gradient(floralwhite, antiquewhite);
 	filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=floralwhite,EndColorStr=antiquewhite);
 		   alpha(opacity=70);
 	-ms-filter: "progid:DXImageTransform.Microsoft.gradient(Enabled=1,GradientType=0,StartColorStr=floralwhite, EndColorStr=antiquewhite);alpha(opacity=70)";
@@ -76,7 +99,9 @@ table.TblCalender > tbody > tr.TrDate{
 }
 
 .saturday{
-	background: -webkit-gradient(linear, left top, left bottom, from(blue), to(darkblue));
+	background:linear-gradient(to bottom, blue, darkblue);
+	background:-webkit-gradient(linear, left top, left bottom, from(blue), to(darkblue));
+	background:-moz-linear-gradient(blue, darkblue);
 	filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=blue,EndColorStr=darkblue);
 		   alpha(opacity=70);
 	-ms-filter: "progid:DXImageTransform.Microsoft.gradient(Enabled=1,GradientType=0,StartColorStr=blue, EndColorStr=darkblue);alpha(opacity=70)";
@@ -85,7 +110,9 @@ table.TblCalender > tbody > tr.TrDate{
 }
 
 .sunday{
-	background: -webkit-gradient(linear, left top, left bottom, from(red), to(crimson));
+	background:linear-gradient(to bottom, red, #EC2F6C);
+	background:-webkit-gradient(linear, left top, left bottom, from(red), to(crimson));
+	background:-moz-linear-gradient(red, crimson);
 	filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=red,EndColorStr=crimson);
 		   alpha(opacity=70);
 	-ms-filter: "progid:DXImageTransform.Microsoft.gradient(Enabled=1,GradientType=0,StartColorStr=red, EndColorStr=crimson);alpha(opacity=70)";
@@ -94,7 +121,9 @@ table.TblCalender > tbody > tr.TrDate{
 }
 
 .holiday{
-	background: -webkit-gradient(linear, left top, left bottom, from(red), to(crimson));
+	background:linear-gradient(to bottom, red, #EC2F6C);
+	background:-webkit-gradient(linear, left top, left bottom, from(red), to(crimson));
+	background:-moz-linear-gradient(red, crimson);
 	filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=red,EndColorStr=crimson);
 		   alpha(opacity=70);
 	-ms-filter: "progid:DXImageTransform.Microsoft.gradient(Enabled=1,GradientType=0,StartColorStr=red, EndColorStr=crimson);alpha(opacity=70)";
