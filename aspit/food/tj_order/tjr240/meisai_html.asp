@@ -11,6 +11,7 @@ Sub asCreateHtml_Meisai()
 '*  備考        : 
 '*  更新履歴    : Rev 14.9.4 新規作成 by森川
 '*              : Rev 18.10.31 全営業所の受注予定照会DL機能(s-895) by 石川
+'*              : Rev 21.11.02 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3 by 吉村
 '************************************************************************
 	Dim xIdx
 %>
@@ -61,17 +62,11 @@ End If
 <form id="frmKensaku" name="frmKensaku">
 <div id="divKensaku" class="divKensakuFrame" style="height:auto; width:850px">
 	<table width="100%" class="tbl_radius tbl_shadow tbl_border">
-	<colgroup>
-		<col width="120px">
-		<col width="200px">
-		<col width="100px">
-		<col width="*">
-	</colgroup>
 	<tr>
 	    <td class="cell_header cell_center" colspan="4">出力単位設定</td>
 	</tr>
 	<tr>
-	    <td class="cell_header">
+	    <td class="cell_header" style="width: 120px;">
 			出力単位
 		</td>
 		<td class="cell_field" colspan="3">
@@ -131,7 +126,7 @@ End If
 		    <input type="hidden" id="strHaisouPatternCd_SpecialValueType" value="<% = G_CON_SPECIAL_VALUE_TYPE_999NOSELECT %>">
 		    <input type="hidden" id="strHaisouPatternCd_ReferHacchuControl"  value="1" /> 
 		</td>
-		<td class="cell_field" style="border-left:none;" colspan="2">
+		<td class="cell_field" style="border-left:none; white-space:nowrap;" colspan="2">
 		    <label for="intKaiPageHaisouPattern_0">
 				<input type="radio" name="intKaiPageHaisouPattern"
 				 id="intKaiPageHaisouPattern_0"
@@ -309,7 +304,7 @@ End If
 		<td class="cell_header">
 			出力方法
 		</td>
-		<td id ="td_OutputMethodRadio" class="cell_field" style="padding:3px;">
+		<td id ="td_OutputMethodRadio" class="cell_field" style="padding:3px; width: 280px;">
 		    <table>
 		    <tr><td>
 			    <label for="intOutputMethod_<%=P_CON_OUTPUT_METHOD_SHOKUZAI_EACH_TENPO%>">
@@ -340,7 +335,7 @@ End If
 			</td></tr>
 			</table>
 		</td>
-		<td class="cell_header cell_OutputOrder">
+		<td class="cell_header cell_OutputOrder" style="width: 100px;">
 			出力順
 		</td>
 		<td class="cell_field cell_OutputOrder" class="nodisp">
