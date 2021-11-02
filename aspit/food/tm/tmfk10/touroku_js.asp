@@ -1445,32 +1445,29 @@ function afValidateInput_Route() {
 %>
 function afValidateInput_Detail() {
 
-    <% 'POS企業CD/スマレジ契約ID TO-DO' %>
+    <% 'POS企業CD/スマレジ契約ID' %>
     if ($("#idPosKigyoCd:input[type='text']")[0]) {
-
         <%'空白チェック'%>
         if ( cfValidateIsBlank_jQueryObj($("#idPosKigyoCd"), $("#idlblPosKigyoCd").text()) == false ){
-        //to-do if ( cfValidateIsBlank_jQueryObj($("#idPosKigyoCd"), "POS企業コード") == false ){
             return false ;
         }
         <%'数値チェック スマレジは文字を許可to-do'%>
         if ($("#idTargetPosType").val() - 0 != <% cwStr(P_CON_POSTYPE_SUMAREG) %>){
-            <% 'TRIMしてから数値チェック' %>
-            $("#idPosKigyoCd").val($("#idPosKigyoCd").val().trim());
-            if ( cfValidateIsNumeric_jQueryObj($("#idPosKigyoCd")) == false){
+            <%'数値チェック'%>
+            if ( cfValidateIsNumeric_jQueryObj($("#idPosKigyoCd")) == false ){
                 return false;
+            }
             <%'マイナスチェック'%>
             if ( cfValidateMinus_jQueryObj($("#idPosKigyoCd")) == false ){ 
                 return false;
-            }           
+            }
         }
-
     }
 
     <% 'POS店舗CD／端末番号/スマレジ店舗ID' %>
     if ($("#idPosTanmatsuNo:input[type='text']")[0]) {
-        <%'数値チェック…CXD（M_ｼｽﾃﾑ連携企業変換）のみ数値制限あり TO-DO'%>
-        if ($("#idTargetPosType").val() - 0 == <% cwStr(P_CON_POSTYPE_CXD) %> || $("#idTargetPosType").val() - 0 == <% cwStr(P_CON_POSTYPE_DEJIJAPAN) %>|| $("#idTargetPosType").val() - 0 == <% cwStr(P_CON_POSTYPE_SUMAREG) %>){
+        <%'数値チェック…CXD（M_ｼｽﾃﾑ連携企業変換）のみ数値制限あり'%>
+        if ($("#idTargetPosType").val() - 0 == <% cwStr(P_CON_POSTYPE_CXD) %> || $("#idTargetPosType").val() - 0 == <% cwStr(P_CON_POSTYPE_DEJIJAPAN) %> || $("#idTargetPosType").val() - 0 == <% cwStr(P_CON_POSTYPE_SUMAREG) %>){
             <% 'TRIMしてからチェック' %>
             $("#idPosTanmatsuNo").val($("#idPosTanmatsuNo").val().trim());
             if ( cfValidateIsNumeric_jQueryObj($("#idPosTanmatsuNo")) == false){
@@ -1489,7 +1486,6 @@ function afValidateInput_Detail() {
                     return false;
                 }
                 break;
-            <%'TO-DO'%>
             case <% cwStr(P_CON_POSTYPE_SUMAREG) %>:
                 <%'空白チェック'%>
                 if ( cfValidateIsBlank_jQueryObj($("#idPosTanmatsuNo"), $("#idlblTanmatsuNo").text()) == false ){
