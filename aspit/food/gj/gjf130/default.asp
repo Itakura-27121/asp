@@ -61,7 +61,7 @@ Sub asMain()
 	Dim xTitleAsp
 	xTitleAsp="title.asp?hidPhase=" & Request("hidPhase")
 %>
-<frameset rows="170px,*" frameborder="yes" border="1" framespacing="1" cols="*">
+<frameset rows="190px,*" frameborder="yes" border="1" framespacing="1" cols="*">
 	<frameset cols="*,400px,120px" frameborder="yes" border="1" framespacing="1" rows="*">
 		<!--タイトル部分のファイル指定(上左)-->
 		<frame name="fraTitle" scrolling="no" src="<% =xTitleAsp %>" marginheight="5px" marginwidth="5px">
