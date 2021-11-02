@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 17.3.15  16_083 TECPOS客層別売上集信対応 by 八太
 '*              : Rev 17.11.21 No.17_067 TEC_POS サーバ優先時の仕様変更(s-721) by 吉村み
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 21.11.2  No.215 スマレジとの売上連携対応（s-1091） by 西野
 '************************************************************************
 
 
@@ -1444,26 +1445,32 @@ function afValidateInput_Route() {
 %>
 function afValidateInput_Detail() {
 
-    <% 'POS企業CD' %>
+    <% 'POS企業CD/スマレジ契約ID TO-DO' %>
     if ($("#idPosKigyoCd:input[type='text']")[0]) {
-        <%'数値チェック'%>
-        if ( cfValidateIsNumeric_jQueryObj($("#idPosKigyoCd")) == false ){
-            return false;
-        }
+
         <%'空白チェック'%>
-        if ( cfValidateIsBlank_jQueryObj($("#idPosKigyoCd"), "POS企業コード") == false ){
+        if ( cfValidateIsBlank_jQueryObj($("#idPosKigyoCd"), $("#idlblPosKigyoCd").text()) == false ){
+        //to-do if ( cfValidateIsBlank_jQueryObj($("#idPosKigyoCd"), "POS企業コード") == false ){
             return false ;
         }
-        <%'マイナスチェック'%>
-        if ( cfValidateMinus_jQueryObj($("#idPosKigyoCd")) == false ){ 
-            return false;
+        <%'数値チェック スマレジは文字を許可to-do'%>
+        if ($("#idTargetPosType").val() - 0 != <% cwStr(P_CON_POSTYPE_SUMAREG) %>){
+            <% 'TRIMしてから数値チェック' %>
+            $("#idPosKigyoCd").val($("#idPosKigyoCd").val().trim());
+            if ( cfValidateIsNumeric_jQueryObj($("#idPosKigyoCd")) == false){
+                return false;
+            <%'マイナスチェック'%>
+            if ( cfValidateMinus_jQueryObj($("#idPosKigyoCd")) == false ){ 
+                return false;
+            }           
         }
+
     }
 
-    <% 'POS店舗CD／端末番号' %>
+    <% 'POS店舗CD／端末番号/スマレジ店舗ID' %>
     if ($("#idPosTanmatsuNo:input[type='text']")[0]) {
-        <%'数値チェック…CXD（M_ｼｽﾃﾑ連携企業変換）のみ数値制限あり'%>
-        if ($("#idTargetPosType").val() - 0 == <% cwStr(P_CON_POSTYPE_CXD) %> || $("#idTargetPosType").val() - 0 == <% cwStr(P_CON_POSTYPE_DEJIJAPAN) %>){
+        <%'数値チェック…CXD（M_ｼｽﾃﾑ連携企業変換）のみ数値制限あり TO-DO'%>
+        if ($("#idTargetPosType").val() - 0 == <% cwStr(P_CON_POSTYPE_CXD) %> || $("#idTargetPosType").val() - 0 == <% cwStr(P_CON_POSTYPE_DEJIJAPAN) %>|| $("#idTargetPosType").val() - 0 == <% cwStr(P_CON_POSTYPE_SUMAREG) %>){
             <% 'TRIMしてからチェック' %>
             $("#idPosTanmatsuNo").val($("#idPosTanmatsuNo").val().trim());
             if ( cfValidateIsNumeric_jQueryObj($("#idPosTanmatsuNo")) == false){
@@ -1480,6 +1487,13 @@ function afValidateInput_Detail() {
                 <%'マイナスチェック'%>
                 if ( cfValidateMinus_jQueryObj($("#idPosTanmatsuNo")) == false ){ 
                     return false;
+                }
+                break;
+            <%'TO-DO'%>
+            case <% cwStr(P_CON_POSTYPE_SUMAREG) %>:
+                <%'空白チェック'%>
+                if ( cfValidateIsBlank_jQueryObj($("#idPosTanmatsuNo"), $("#idlblTanmatsuNo").text()) == false ){
+                    return false ;
                 }
                 break;
         }

@@ -23,6 +23,7 @@ Response.Clear()
 '*              : Rev 19.10.31 No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加 by 吉村み
 '*              : Rev 20.4.13  【保守】No.136 売上データ取込設定画面にてエラーが発生する件について by 松尾
 '*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
+'*              : Rev 21.11.2  No.215 スマレジとの売上連携対応（s-1091） by 西野
 '************************************************************************
 
     Dim apstrMkdirPath      'mkdir を行った対象パス（実際に作ったときのみ設定）
@@ -2280,8 +2281,13 @@ Sub asSetWorkKanriAndFuka_Detail()
     End If
     Call csOutputLogDebug("asSetWorkKanriAndFuka_Detail(tourokuLoad_meisai.asp)", "apstrSetKanri(P_CON_IDX_WORKKANRI_SOKUHOU) :" & apstrSetKanri(P_CON_IDX_WORKKANRI_SOKUHOU) , agblnDebugMode)
     Call csOutputLogDebug("asSetWorkKanriAndFuka_Detail(tourokuLoad_meisai.asp)", "apstrSetFuka(P_CON_IDX_WORKFUKA_SOKUHOUDATAPATH):" & apstrSetFuka(P_CON_IDX_WORKFUKA_SOKUHOUDATAPATH), agblnDebugMode)
-    
-    apstrSetKanri(P_CON_IDX_WORKKANRI_POSKIGYOCD) =  apRequestDataMap.GetLng("idPosKigyoCd", 0)
+    'TO-DO
+    'If aplngPosType = P_CON_POSTYPE_SUMAREG Then 
+        apstrSetKanri(P_CON_IDX_WORKKANRI_POSKIGYOCD) =  apRequestDataMap.GetStrNullToDefault("idPosKigyoCd", "")
+    'Else
+        'apstrSetKanri(P_CON_IDX_WORKKANRI_POSKIGYOCD) =  apRequestDataMap.GetLng("idPosKigyoCd", 0)
+    'End If
+    'TO-DO
     
     xstrTanmatsuNo =apRequestDataMap.GetStrNullToDefault("idPosTanmatsuNo", "")
 
@@ -3445,8 +3451,11 @@ Function afInsertWorkKanri_FromWork()
         xSql = xSql & " , ? " '端末番号
         Call xParameterList.AddVarchar(apstrSetKanri(P_CON_IDX_WORKKANRI_TANMATSU_NO                   ), 13)
     End If
+    'to-do
     xSql = xSql & " , ? " 'POS企業CD
-    Call xParameterList.AddNumeric(apstrSetKanri(P_CON_IDX_WORKKANRI_POSKIGYOCD                    ), 8, 0)
+    'Call xParameterList.AddNumeric(apstrSetKanri(P_CON_IDX_WORKKANRI_POSKIGYOCD                    ), 8, 0)
+    Call xParameterList.AddVarchar(apstrSetKanri(P_CON_IDX_WORKKANRI_POSKIGYOCD                    ), 20)
+    'to-do
     xSql = xSql & " , ? " '値引区分ﾏｽﾀ取込ﾌﾗｸﾞ
     Call xParameterList.AddNumeric(apstrSetKanri(P_CON_IDX_WORKKANRI_NEBIKIMASTER_RCV              ), 1, 0)
     xSql = xSql & " , ? " '売上区分ﾏｽﾀ取込ﾌﾗｸﾞ
@@ -10665,7 +10674,7 @@ Sub asCreateHtml_Detail()
     Dim xstrClassName       '「ｻｰﾊﾞ優先ﾌﾗｸﾞ」,「ｻｰﾊﾞ優先ﾌﾗｸﾞ_詳細項目」か判断するためのクラス名を格納する
     Dim xstrOnClickShori    '「ｻｰﾊﾞ優先ﾌﾗｸﾞ」のみonclick処理を格納する
     Dim xstrDisplay         '「ｻｰﾊﾞ優先ﾌﾗｸﾞ」の"ASPIT上のマスタから取得"の値が「ｻｰﾊﾞ優先ﾌﾗｸﾞ_詳細項目」の有無により変わるため表示制御を行う
-
+    Dim xstrLabelTitleKigyo 'to-do
     xlngCommon = -1
     xlngUnique = -1
     xlngCommonSetOnCount = 0
@@ -10728,17 +10737,23 @@ Sub asCreateHtml_Detail()
             <%
             'POS企業コードを入力する場合
             If xlngKigyoUse = 1 Then
-                If aplngPosType = P_CON_POSTYPE_TEC Then
-                    xstrPosKigyoCdLength = "4"
-                    xstrPosKigyoCdClass  = "txtNum4"
-                Else
-                    xstrPosKigyoCdLength = "8"
-                    xstrPosKigyoCdClass  = "txtNum8"
-                End If
+                xstrLabelTitleKigyo ="POS企業コード"
+                Select Case aplngPosType
+                    Case P_CON_POSTYPE_TEC
+                         xstrPosKigyoCdLength = "4"
+                         xstrPosKigyoCdClass  = "txtNum4"
+                    Case P_CON_POSTYPE_SUMAREG
+                         xstrLabelTitleKigyo ="スマレジ契約ID"
+                         xstrPosKigyoCdLength = "20"
+                         xstrPosKigyoCdClass  = "txtAlphabet"
+                    Case Else
+                         xstrPosKigyoCdLength = "8"
+                         xstrPosKigyoCdClass  = "txtNum8"
+                End Select
             %>
                 <tr>
                     <td class="cell_header" style="width:200px;text-align:center;">
-                        POS企業コード
+                        <label id="idlblPosKigyoCd"><% cwStr(xstrLabelTitleKigyo) %></label>
                     </td>
                     <td class="cell_field" style="text-align:left;">
                         <input type="text" id="idPosKigyoCd" maxlength="<% cwStr(xstrPosKigyoCdLength) %>" class="<% cwStr(xstrPosKigyoCdClass) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_IDX_KANRI_POSKIGYOCD, 0)) %>"/>
@@ -10760,6 +10775,10 @@ Sub asCreateHtml_Detail()
                         xstrLabelTitle      = "端末番号"
                         xstrTextMaxLength   = "13"
                         xstrClassName_Text  = "txtAlphabet"
+                    Case P_CON_POSTYPE_SUMAREG
+                        xstrLabelTitle      = "スマレジ店舗ID"
+                         xstrTextMaxLength = "9"
+                         xstrClassName_Text  = "txtNum9"
                     Case Else
                         xstrLabelTitle      = "POS店舗コード"
                         xstrTextMaxLength   = "4"
