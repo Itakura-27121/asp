@@ -11,7 +11,8 @@ Sub asCreateHtml_Meisai()
 '*  備考        : 
 '*  更新履歴    : Rev 14.2.13  新規作成 by 原田
 '*              : Rev 16.7.5   No.16_034 レスポンス改善(仕入訂正等) by 田坂
-'*  　　　　    : Rev 16.8.16  No.16_041 オーダーブックダウンロード機能追加（出力順) by 力久
+'*              : Rev 16.8.16  No.16_041 オーダーブックダウンロード機能追加（出力順) by 力久
+'*              : Rev 21.11.02 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3 by 吉村
 '************************************************************************
 	Dim xIdx
 	Dim chk1
@@ -169,8 +170,6 @@ Sub asCreateHtml_Meisai()
     <colgroup>
 	    <col width="118px" />
 	    <col width="auto" />
-	    <col width="110px" />
-	    <col width="auto" />
 	</colgroup>
     <tr>
 	    <td class="common_search_cell_header" style="border-top-style: none;">
@@ -204,7 +203,7 @@ Sub asCreateHtml_Meisai()
 	    <td class="common_search_cell_header">
 			<label>発注分類名</label>
 		</td>
-		<td class="cell_field" style="padding: 3px;" colspan="3">
+		<td class="cell_field" style="padding: 3px;" colspan="1">
 		    <label>&nbsp＊&nbsp</label>
 		    <input type="text" id="idHacchuName" name="HacchuName" style="width:250px" Maxlength=20>
 		    <label>&nbsp＊&nbsp</label>
@@ -249,7 +248,7 @@ Sub asCreateHtml_Meisai()
 		</td>
 	</tr>
 	<tr>
-	    <td class="cell_field" style="padding: 3px;" colspan="3">
+	    <td class="cell_field" style="padding: 3px;" colspan="1">
 	        <input type="checkbox" name="chkUse_<%=P_CON_DATE_FIN %>"    id="chkUse_<%=P_CON_DATE_FIN %>" checked><label for="chkUse_<%=P_CON_DATE_FIN %>" id="labUse_<%=P_CON_DATE_FIN %>"></label>
 	        <input type="checkbox" name="chkUse_<%=P_CON_DATE_NOW %>"    id="chkUse_<%=P_CON_DATE_NOW %>" checked><label for="chkUse_<%=P_CON_DATE_NOW %>" id="labUse_<%=P_CON_DATE_NOW %>"></label>
 	        <input type="checkbox" name="chkUse_<%=P_CON_DATE_BEFORE %>" id="chkUse_<%=P_CON_DATE_BEFORE %>" checked><label for="chkUse_<%=P_CON_DATE_BEFORE %>" id="labUse_<%=P_CON_DATE_BEFORE %>"></label>
@@ -272,7 +271,7 @@ Sub asCreateHtml_Meisai()
 		    chk5 = "checked='checked'"
 		   End If
 		%>
-		<td class="cell_field" style="padding: 3px;" colspan="3">
+		<td class="cell_field" style="padding: 3px;" colspan="1">
 		    <input type="checkbox" name="chkGyomu_<%=P_CON_GYOMU_OR %>"     id="chkGyomu_<%=P_CON_GYOMU_OR %>"     <%=chk3%>> <label for="chkGyomu_<%=P_CON_GYOMU_OR %>">在庫・発注で使用</label>
 		    <input type="checkbox" name="chkGyomu_<%=P_CON_GYOMU_HACCHU %>" id="chkGyomu_<%=P_CON_GYOMU_HACCHU %>" <%=chk4%>> <label for="chkGyomu_<%=P_CON_GYOMU_HACCHU %>">発注でのみ使用</label>
 	        <input type="checkbox" name="chkGyomu_<%=P_CON_GYOMU_ZAIKO %>"  id="chkGyomu_<%=P_CON_GYOMU_ZAIKO %>"  <%=chk5%>> <label for="chkGyomu_<%=P_CON_GYOMU_ZAIKO %>">在庫でのみ使用</label>
@@ -280,7 +279,7 @@ Sub asCreateHtml_Meisai()
 	</tr>
 	<% End If %>
 	<tr>
-		<td class="common_search_cell_header" colspan="4" style="text-align: center">
+		<td class="common_search_cell_header" colspan="2" style="text-align: center">
 			ダウンロード対象食材
 		</td>
     </tr>   
@@ -297,7 +296,7 @@ Sub asCreateHtml_Meisai()
 	    <td class="common_search_cell_header">
 			登録状況
 		</td>
-		<td class="cell_field" style="padding: 3px;" colspan="3">
+		<td class="cell_field" style="padding: 3px;" colspan="1">
 			<input type="radio" name="rdoStatus" id="rdoStatus_<%=P_CON_STATUS_ALL %>" value="<%=P_CON_STATUS_ALL %>" <%=chk1%>>
 			    <label for="rdoStatus_<%=P_CON_STATUS_ALL %>">使用可能な全食材</label>
 			<input type="radio" name="rdoStatus" id="rdoStatus_<%=P_CON_STATUS_CONFIGURED %>" value="<%=P_CON_STATUS_CONFIGURED %>" <%=chk2%>>
@@ -319,7 +318,7 @@ Sub asCreateHtml_Meisai()
             <td class="common_search_cell_header">
 		        <label>企業未承認</label>
 	        </td>
-	        <td class="cell_field" style="padding: 3px;" colspan="3">
+	        <td class="cell_field" style="padding: 3px;" colspan="1">
 		        <input type="radio" name="rdoUnapproved" id="rdoUnapproved_<%=P_CON_UNAPPROVED_INCLUDE_NOT %>" value="<%=P_CON_UNAPPROVED_INCLUDE_NOT %>" <%=chk1%>>
 		            <label for="rdoUnapproved_<%=P_CON_UNAPPROVED_INCLUDE_NOT %>">含まない</label>
 		        <input type="radio" name="rdoUnapproved" id="rdoUnapproved_<%=P_CON_UNAPPROVED_INCLUDE %>" value="<%=P_CON_UNAPPROVED_INCLUDE %>" <%=chk2%>>
