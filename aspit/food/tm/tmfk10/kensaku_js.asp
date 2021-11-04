@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
 '*              : Rev 17.11.21 No.17_067 TEC_POS サーバ優先時の仕様変更(s-721) by 吉村み
+'*              : Rev 21.11.2  No.215 スマレジとの売上連携対応（s-1091） by 西野
 '************************************************************************
 
 
@@ -1099,6 +1100,9 @@ function afValidateCopyAtOneTimeLayer_Commit(){
                 case <% cwStr(P_CON_POSTYPE_SHARP) %>:
                 case <% cwStr(P_CON_POSTYPE_FOODADDRESS) %>:
                     xstrNameTanmatsuOrPosTenpo = "端末番号";
+                    break;
+                case <% cwStr(P_CON_POSTYPE_SUMAREG) %>:
+                    xstrNameTanmatsuOrPosTenpo = "スマレジ店舗ID TO-DO";
                     break;
                 default:
                     xstrNameTanmatsuOrPosTenpo = "POS店舗コード";
