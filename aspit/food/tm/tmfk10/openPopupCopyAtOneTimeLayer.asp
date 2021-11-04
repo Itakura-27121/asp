@@ -2298,7 +2298,7 @@ Sub asCreateHtml_TableCopyToList_Header()
         Case P_CON_POSTYPE_SHARP,P_CON_POSTYPE_FOODADDRESS
             xstrLabelTitle      = "端末番号指定"
         Case P_CON_POSTYPE_SUMAREG
-            xstrLabelTitle      = "スマレジ店舗ID指定　to-do"
+            xstrLabelTitle      = "スマレジ店舗ID指定"
         Case Else
             xstrLabelTitle      = "POS店舗コード指定"
         End Select
@@ -2396,7 +2396,7 @@ Sub asCreateHtml_TableCopyToList_Data(byVal vIdx)
             'M_端末番号企業店舗変換を使用する場合
             xstrTextMaxLength   = "13"
             xstrClassName_Text  = "txtAlphabet txtNum15"
-        Case P_CON_POSTYPE_SUMAREG 'TO-DO
+        Case P_CON_POSTYPE_SUMAREG 
             'M_売上ﾃﾞｰﾀ取込管理を使用する場合
             xstrTextMaxLength   = "9"
             xstrClassName_Text  = "txtNum9"

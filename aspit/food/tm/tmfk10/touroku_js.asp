@@ -1451,7 +1451,7 @@ function afValidateInput_Detail() {
         if ( cfValidateIsBlank_jQueryObj($("#idPosKigyoCd"), $("#idlblPosKigyoCd").text()) == false ){
             return false ;
         }
-        <%'数値チェック スマレジは文字を許可to-do'%>
+        <%'数値チェック スマレジは文字を許可'%>
         if ($("#idTargetPosType").val() - 0 != <% cwStr(P_CON_POSTYPE_SUMAREG) %>){
             <%'数値チェック'%>
             if ( cfValidateIsNumeric_jQueryObj($("#idPosKigyoCd")) == false ){

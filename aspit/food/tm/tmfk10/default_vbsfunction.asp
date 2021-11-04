@@ -1599,7 +1599,7 @@ Function afGetSqlKanriByPosType(byval vPosType)
             xSql = xSql & "  , ASPIT“X•ÜCD AS “X•ÜCD "
             xSql = xSql & "  , POS‹æ•ª AS POSŽí•Ê "
             xSql = xSql & "  , CONVERT(VARCHAR, “X•ÜCD) AS ’[––”Ô† "
-            xSql = xSql & "  , CONVERT(VARCHAR, Šé‹ÆCD) AS POSŠé‹ÆCD " 'to-do
+            xSql = xSql & "  , CONVERT(VARCHAR, Šé‹ÆCD) AS POSŠé‹ÆCD " 
             xSql = xSql & "  , 0 AS ’lˆø‹æ•ªÏ½ÀŽæžÌ×¸Þ "
             xSql = xSql & "  , 0 AS ”„ã‹æ•ªÏ½ÀŽæžÌ×¸Þ "
             xSql = xSql & "  , 0 AS ÒÆ­°Ï½ÀŽæžÌ×¸Þ "

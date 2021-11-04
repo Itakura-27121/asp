@@ -1102,7 +1102,7 @@ function afValidateCopyAtOneTimeLayer_Commit(){
                     xstrNameTanmatsuOrPosTenpo = "端末番号";
                     break;
                 case <% cwStr(P_CON_POSTYPE_SUMAREG) %>:
-                    xstrNameTanmatsuOrPosTenpo = "スマレジ店舗ID TO-DO";
+                    xstrNameTanmatsuOrPosTenpo = "スマレジ店舗ID";
                     break;
                 default:
                     xstrNameTanmatsuOrPosTenpo = "POS店舗コード";
