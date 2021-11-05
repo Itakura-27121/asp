@@ -7,6 +7,7 @@
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../../common_t/include_core.asp"-->
+<!--#INCLUDE FILE="../../common_t/vbs_vbscript_view.asp"-->
 <!--#INCLUDE FILE="const.asp"-->
 <!--#INCLUDE FILE="error.asp"-->
 <!--#INCLUDE FILE="mail_js.asp"-->
@@ -90,12 +91,13 @@ End Sub
 <%
 Function afGetMailData()
 '************************************************************************
-'*  関数名　　: Function afGetMailData() 
-'*  機能概要　: メール送信データを取得
-'*  引数　　　: 無し
-'*  戻り値　　: True:処理成功 / False:処理失敗
-'*  備考　　　: 
-'*  更新履歴　: Rev 12.9.14 新規作成 by 神田
+'*  関数名      : Function afGetMailData() 
+'*  機能概要    : メール送信データを取得
+'*  引数        : 無し
+'*  戻り値      : True:処理成功 / False:処理失敗
+'*  備考        : 
+'*  更新履歴    : Rev 12.9.14  新規作成 by 神田
+'*              : Rev 21.10.14 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
 '************************************************************************
 Dim xSql
 
@@ -118,7 +120,7 @@ Dim xSql
 	xSql = xSql & "         WHERE 企業CD = " & CLng(Trim(CStr(Session("wk_ComCD"))))
 	xSql = xSql & "           AND ﾕｰｻﾞID = '" & Session("LOGONID") & "' "
 	xSql = xSql & "           AND ProgramID = '" & Session("PROCID") & "' "
-	xSql = xSql & "         ORDER BY ﾒｰﾙ送信日時 DESC "
+	xSql = xSql & "         ORDER BY ﾒｰﾙ送信日時 DESC, ID "
 	xSql = xSql & "        ) WK_履歴 "
 	xSql = xSql & "  ORDER BY 使用順 "
 	'SQL実行
@@ -139,7 +141,7 @@ Dim xSql
 	xSql = xSql & "  WHERE 企業CD = " & CLng(Trim(CStr(Session("wk_ComCD"))))
 	xSql = xSql & "    AND ﾕｰｻﾞID = '" & Session("LOGONID") & "' "
 	xSql = xSql & "    AND ProgramID = '" & Session("PROCID") & "' "
-	xSql = xSql & "  ORDER BY ﾒｰﾙ送信日時 DESC "
+	xSql = xSql & "  ORDER BY ﾒｰﾙ送信日時 DESC, ID "
 	'SQL実行
 	Select Case cfGetSearchData(xSql, apstrMailHistoryComment, False)
 		Case SQL_NG
@@ -564,7 +566,7 @@ Dim xHistory
 			<td class="cell_header cell_center">前回メール送信　本文</td>
 		</tr>
 		<tr>
-			<td class="cell_field cell_left" style="padding-top:5px; padding-bottom:5px; word-break:break-all;"><%= xHistory %></td>
+			<td class="cell_field cell_left" style="padding-top:5px; padding-bottom:5px; word-break:break-all;"><%= cfHtmlEncode(xHistory) %></td>
 			<input type="hidden" id="idTxtSendMailBack" value="<%= apstrMailHistoryComment %>">
 		</tr>
 	</table>

@@ -281,12 +281,13 @@ End Function
 <%
 Function afGetMailHistory()
 '************************************************************************
-'*  関数名　　　: Function afGetMailHistory()
-'*  機能概要　　: メール履歴(E_ｼﾌﾄﾒｰﾙ送信履歴)取得処理
-'*  引数　　　　: 無し
-'*  戻り値　　　: True:成功 / False:失敗
-'*  備考　　　　: 
-'*  更新履歴　　: Rev 12.8.17 新規作成 by 神田
+'*  関数名      : Function afGetMailHistory()
+'*  機能概要    : メール履歴(E_ｼﾌﾄﾒｰﾙ送信履歴)取得処理
+'*  引数        : 無し
+'*  戻り値      : True:成功 / False:失敗
+'*  備考        : 
+'*  更新履歴    : Rev 12.8.17 新規作成 by 神田
+'*              : Rev 21.10.13 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
 '************************************************************************
 Dim xSql
 Dim xCount
@@ -301,7 +302,7 @@ Dim xData()
 	xSql = xSql & "  WHERE 企業CD = " & aplngLogonKigyoCd
 	xSql = xSql & "    AND ﾕｰｻﾞID = '" & apstrLogonUserId & "' "
 	xSql = xSql & "    AND ProgramID = '" & LCase(P_CON_PROCID) & "' "
-	xSql = xSql & "  ORDER BY ﾒｰﾙ送信日時 DESC "
+	xSql = xSql & "  ORDER BY ﾒｰﾙ送信日時 DESC, ID"
 	'SQL実行
 	Select Case cfMkArraySearchData(xSql, xCount, xData, False)
 		Case SQL_NG
@@ -967,7 +968,7 @@ Dim xDateAreaWidth
 			<td class="cell_header cell_center">前回メール送信　本文</td>
 		</tr>
 		<tr>
-			<td class="cell_field cell_left" style="padding-top:5px; padding-bottom:5px; word-break:break-all;"><%= xHistory %></td>
+			<td class="cell_field cell_left" style="padding-top:5px; padding-bottom:5px; word-break:break-all;"><%= cfHtmlEncode(xHistory) %></td>
 			<input type="hidden" id="idTxtSendMailBack" value="<%= apstrMailHistoryComment %>">
 		</tr>
 	</table>
