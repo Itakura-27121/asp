@@ -452,6 +452,7 @@ Dim xNoticeKey
 Dim xUser()
 Dim xNoticeCnt
 Dim xNoticeTbl()
+Dim xMailSendDateTime
 Const CON_KIGYO     = 0
 Const CON_SHAIN     = 1
 Const CON_ADDRESS   = 2
@@ -526,6 +527,8 @@ On Error Resume Next
 			apintErrCd = P_CON_ERR_DB_ERROR
 			Exit Function
 	End Select
+
+    xMailSendDateTime = cfSetDatetime()
 
 '■■送信元情報■■
 	'***** 送信元をｾｯﾄ *****
@@ -613,7 +616,7 @@ On Error Resume Next
 			xSql = xSql & " , ﾕｰｻﾞID "
 			xSql = xSql & " , 更新日付 "
 			xSql = xSql & " ) VALUES ( "
-			xSql = xSql & "   '" & cfSetDatetime() & "' "
+			xSql = xSql & "   '" & xMailSendDateTime & "' "
 			xSql = xSql & " , "  & aplngLogonKigyoCd
 			xSql = xSql & " , "  & xUser(CON_SHAIN,xIdx)
 			xSql = xSql & " , '" & apstrMailTourokuData(P_CON_MAIL_TOUROKU_TEXT) & "' "
@@ -657,7 +660,7 @@ On Error Resume Next
                 xSql = xSql & ",[申請依頼期間終了日]"
                 xSql = xSql & ") VALUES ("
                 xSql = xSql & " ?"  'ﾒｰﾙ送信日時:varchar(19)
-                Call xParameterList.AddVarchar(xNoticeTbl(0, xIdx), 19)
+                Call xParameterList.AddVarchar(xMailSendDateTime, 19)
                 xSql = xSql & ",?"  '企業CD:numeric(8,0)
                 Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)
                 xSql = xSql & ",?"  '社員CD:numeric(9,0)
