@@ -502,11 +502,12 @@ On Error Resume Next
     xSql = xSql & "  M_社員.企業CD"
     xSql = xSql & ", M_社員.社員CD"
     xSql = xSql & ", M_社員.ﾒｰﾙｱﾄﾞﾚｽ "
-    xSql = xSql & ", Z_APPログオン情報.FCMトークン "
+    xSql = xSql & ", ISNULL(Z_APPログオン情報.FCMトークン,'') AS FCMトークン"
     xSql = xSql & "   FROM M_社員 "
     xSql = xSql & "   LEFT JOIN Z_APPログオン情報 "
     xSql = xSql & "     ON Z_APPログオン情報.企業CD = M_社員.企業CD"
     xSql = xSql & "    AND Z_APPログオン情報.社員CD = M_社員.社員CD"
+    xSql = xSql & "    AND EXISTS (SELECT * FROM M_勤怠基本 WHERE M_勤怠基本.企業CD = Z_APPログオン情報.企業CD AND M_勤怠基本.勤怠シフトアプリ使用フラグ = 1)"
     xSql = xSql & "  WHERE M_社員.企業CD = " & aplngLogonKigyoCd
     xSql = xSql & "    AND M_社員.表示用社員CD IN (" & apstrMailShainCSV_Select & ")"
     xSql = xSql & "  UNION "

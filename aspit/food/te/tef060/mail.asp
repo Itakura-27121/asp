@@ -264,7 +264,7 @@ On Error Resume Next
 	xSql = xSql & "      , CASE WHEN M_社員.新店舗開始日 <= '" & xDateFrom & "' THEN M_社員.新店舗CD ELSE M_社員.店舗CD END "
 	xSql = xSql & "      , M_社員.ﾒｰﾙｱﾄﾞﾚｽ "
 	xSql = xSql & "      , CASE WHEN ISNULL(E_人員配置F.年月日,'') = '' THEN '" & xDateFrom & "' ELSE E_人員配置F.年月日 END AS 年月日 "
-    xSql = xSql & "      , Z_APPログオン情報.FCMトークン "
+    xSql = xSql & "      , ISNULL(Z_APPログオン情報.FCMトークン, '') AS FCMトークン"
 	xSql = xSql & "   FROM M_社員 "
 	xSql = xSql & "   LEFT JOIN "
 	xSql = xSql & "      ( SELECT 企業CD, 社員CD, MIN(年月日) AS 年月日 "
@@ -278,6 +278,7 @@ On Error Resume Next
     xSql = xSql & "   LEFT JOIN Z_APPログオン情報 "
     xSql = xSql & "     ON Z_APPログオン情報.企業CD = M_社員.企業CD"
     xSql = xSql & "    AND Z_APPログオン情報.社員CD = M_社員.社員CD"
+    xSql = xSql & "    AND EXISTS (SELECT * FROM M_勤怠基本 WHERE M_勤怠基本.企業CD = Z_APPログオン情報.企業CD AND M_勤怠基本.勤怠シフトアプリ使用フラグ = 1)"
 	xSql = xSql & "  WHERE M_社員.企業CD = " & xKigyoCd
 	xSql = xSql & "    AND M_社員.表示用社員CD IN (" & xShainCd & ") "
 	xSql = xSql & "  UNION "
