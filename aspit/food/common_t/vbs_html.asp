@@ -1,4 +1,4 @@
-<!-- Rev 21.10.27 vbs_html.asp -->
+<!-- Rev 21.11.5 vbs_html.asp -->
 <%
 '************************************************************************
 '*  モジュール名    : vbs_html.asp
@@ -44,6 +44,7 @@
 '*                  : Rev 20.8.17  No.33 【インテック様案件】メニュー刷新に伴うリダイレクト処理追加（s-982） by 鈴木
 '*                  : Rev 21.3.19  【保守対応】No.236 ダブルタップによる拡大無効対応(help-6513) by tamura
 '*                  : Rev 21.10.27 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-3 by 吉村
+'*                  : Rev 21.11.5  【保守対応】No.236 ダブルタップによる拡大無効対応(help-6513) by 吉村
 '************************************************************************
 
 'jQueryのバージョン指定用定数(vbs_const.aspから移動)
@@ -239,7 +240,7 @@ Sub csIncludeCommonJavaScriptHtml_MainByProcId(ByVal vCommonT, ByVal vVersionFor
 <%      End If %>
 <%  End If %>
 <script type="text/javascript" src="../../../food/common_t/js_check.js?20180116a"></script>
-<script type="text/javascript" src="../../../food/common_t/js_common.js?20211027a"></script>
+<script type="text/javascript" src="../../../food/common_t/js_common.js?20211105a"></script>
 <%  If agCookieType = G_CON_COOKIE_FIXKEY Then %>
 <script type="text/javascript" src="../../../food/common_t/js_common_Cookie.js"></script>
 <%  End If %>
@@ -316,6 +317,19 @@ $(function(){
 	<%' 入力リセットボタン押下時の共通メッセージ '%>
 	$("#imgResetCommon").bind("click", function() {if (confirm("検索条件をリセットしてよろしいですか？" ) == true) {afReset();}});
 	
+    <%'タブレット、スマホでダブルタップによる拡大を禁止。（PHP版 aspit_Food.js 同様。ASP版では強制的に禁止とする。）'%>
+    if (!cfEqDeviceType(G_CON_DEVICE_PC)){
+        var cLastTouchEnd = 0;
+        if (document.documentElement.addEventListener) {
+            document.documentElement.addEventListener('touchend', function (event) {
+                var cTouchNow = (new Date()).getTime();
+                if (cTouchNow - cLastTouchEnd <= 500) {
+                    event.preventDefault();
+                }
+                cLastTouchEnd = cTouchNow;
+            }, false);
+        }
+    }
 })
 //-->
 </script>
