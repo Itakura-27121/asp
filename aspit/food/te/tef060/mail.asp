@@ -517,7 +517,7 @@ Sub asMakeHtml_MailSend()
 Dim xIdx
 Dim xHistory
 
-	xHistory = apstrMailHistoryComment
+	xHistory = cfHtmlEncode(apstrMailHistoryComment)
 	xHistory = Replace(xHistory, vbCrLf, "<br>")
 	xHistory = Replace(xHistory, vbCr, "<br>")
 	xHistory = Replace(xHistory, vbLf, "<br>")
@@ -566,7 +566,7 @@ Dim xHistory
 			<td class="cell_header cell_center">前回メール送信　本文</td>
 		</tr>
 		<tr>
-			<td class="cell_field cell_left" style="padding-top:5px; padding-bottom:5px; word-break:break-all;"><%= cfHtmlEncode(xHistory) %></td>
+			<td class="cell_field cell_left" style="padding-top:5px; padding-bottom:5px; word-break:break-all;"><%= xHistory %></td>
 			<input type="hidden" id="idTxtSendMailBack" value="<%= apstrMailHistoryComment %>">
 		</tr>
 	</table>

@@ -928,12 +928,12 @@ Dim xTeikei
 Dim xHistory
 Dim xDateAreaWidth
 
-	xTeikei = apstrMailSetteiData(P_CON_SETTEI_TEXT, 0)
+	xTeikei = cfHtmlEncode(apstrMailSetteiData(P_CON_SETTEI_TEXT, 0))
 	xTeikei = Replace(xTeikei, vbCrLf, "<br>")
 	xTeikei = Replace(xTeikei, vbCr, "<br>")
 	xTeikei = Replace(xTeikei, vbLf, "<br>")
 
-	xHistory = apstrMailHistoryComment
+	xHistory = cfHtmlEncode(apstrMailHistoryComment)
 	xHistory = Replace(xHistory, vbCrLf, "<br>")
 	xHistory = Replace(xHistory, vbCr, "<br>")
 	xHistory = Replace(xHistory, vbLf, "<br>")
@@ -968,7 +968,7 @@ Dim xDateAreaWidth
 			<td class="cell_header cell_center">前回メール送信　本文</td>
 		</tr>
 		<tr>
-			<td class="cell_field cell_left" style="padding-top:5px; padding-bottom:5px; word-break:break-all;"><%= cfHtmlEncode(xHistory) %></td>
+			<td class="cell_field cell_left" style="padding-top:5px; padding-bottom:5px; word-break:break-all;"><%= xHistory %></td>
 			<input type="hidden" id="idTxtSendMailBack" value="<%= apstrMailHistoryComment %>">
 		</tr>
 	</table>
