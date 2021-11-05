@@ -2595,23 +2595,3 @@ function csConsoleLog(vObj, vTitle) {
         }
     }
 }
-
-/************************************************************************
- *  JS関数名    : 
- *  機能概要    : タブレット、スマホでダブルタップによる拡大を禁止。
- *  引数        : なし
- *  戻り値      : 
- *  備考        : PHP版 aspit_Food.js 同様。ASP版では強制的に禁止とする。
- ************************************************************************/
- if (!cfEqDeviceType(G_CON_DEVICE_PC)){
-	var cLastTouchEnd = 0;
-	if (document.documentElement.addEventListener) {
-		document.documentElement.addEventListener('touchend', function (event) {
-			var cTouchNow = (new Date()).getTime();
-			if (cTouchNow - cLastTouchEnd <= 500) {
-				event.preventDefault();
-			}
-			cLastTouchEnd = cTouchNow;
-		}, false);
-	}
-}
