@@ -452,6 +452,7 @@ Dim xNoticeKey
 Dim xUser()
 Dim xNoticeCnt
 Dim xNoticeTbl()
+Dim xMailSendDateTime
 Const CON_KIGYO     = 0
 Const CON_SHAIN     = 1
 Const CON_ADDRESS   = 2
@@ -502,11 +503,12 @@ On Error Resume Next
     xSql = xSql & "  M_社員.企業CD"
     xSql = xSql & ", M_社員.社員CD"
     xSql = xSql & ", M_社員.ﾒｰﾙｱﾄﾞﾚｽ "
-    xSql = xSql & ", Z_APPログオン情報.FCMトークン "
+    xSql = xSql & ", ISNULL(Z_APPログオン情報.FCMトークン,'') AS FCMトークン"
     xSql = xSql & "   FROM M_社員 "
     xSql = xSql & "   LEFT JOIN Z_APPログオン情報 "
     xSql = xSql & "     ON Z_APPログオン情報.企業CD = M_社員.企業CD"
     xSql = xSql & "    AND Z_APPログオン情報.社員CD = M_社員.社員CD"
+    xSql = xSql & "    AND EXISTS (SELECT * FROM M_勤怠基本 WHERE M_勤怠基本.企業CD = Z_APPログオン情報.企業CD AND M_勤怠基本.勤怠シフトアプリ使用フラグ = 1)"
     xSql = xSql & "  WHERE M_社員.企業CD = " & aplngLogonKigyoCd
     xSql = xSql & "    AND M_社員.表示用社員CD IN (" & apstrMailShainCSV_Select & ")"
     xSql = xSql & "  UNION "
@@ -525,6 +527,8 @@ On Error Resume Next
 			apintErrCd = P_CON_ERR_DB_ERROR
 			Exit Function
 	End Select
+
+    xMailSendDateTime = cfSetDatetime()
 
 '■■送信元情報■■
 	'***** 送信元をｾｯﾄ *****
@@ -612,7 +616,7 @@ On Error Resume Next
 			xSql = xSql & " , ﾕｰｻﾞID "
 			xSql = xSql & " , 更新日付 "
 			xSql = xSql & " ) VALUES ( "
-			xSql = xSql & "   '" & cfSetDatetime() & "' "
+			xSql = xSql & "   '" & xMailSendDateTime & "' "
 			xSql = xSql & " , "  & aplngLogonKigyoCd
 			xSql = xSql & " , "  & xUser(CON_SHAIN,xIdx)
 			xSql = xSql & " , '" & apstrMailTourokuData(P_CON_MAIL_TOUROKU_TEXT) & "' "
@@ -656,7 +660,7 @@ On Error Resume Next
                 xSql = xSql & ",[申請依頼期間終了日]"
                 xSql = xSql & ") VALUES ("
                 xSql = xSql & " ?"  'ﾒｰﾙ送信日時:varchar(19)
-                Call xParameterList.AddVarchar(xNoticeTbl(0, xIdx), 19)
+                Call xParameterList.AddVarchar(xMailSendDateTime, 19)
                 xSql = xSql & ",?"  '企業CD:numeric(8,0)
                 Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)
                 xSql = xSql & ",?"  '社員CD:numeric(9,0)
@@ -928,12 +932,12 @@ Dim xTeikei
 Dim xHistory
 Dim xDateAreaWidth
 
-	xTeikei = apstrMailSetteiData(P_CON_SETTEI_TEXT, 0)
+	xTeikei = cfHtmlEncode(apstrMailSetteiData(P_CON_SETTEI_TEXT, 0))
 	xTeikei = Replace(xTeikei, vbCrLf, "<br>")
 	xTeikei = Replace(xTeikei, vbCr, "<br>")
 	xTeikei = Replace(xTeikei, vbLf, "<br>")
 
-	xHistory = apstrMailHistoryComment
+	xHistory = cfHtmlEncode(apstrMailHistoryComment)
 	xHistory = Replace(xHistory, vbCrLf, "<br>")
 	xHistory = Replace(xHistory, vbCr, "<br>")
 	xHistory = Replace(xHistory, vbLf, "<br>")
@@ -968,7 +972,7 @@ Dim xDateAreaWidth
 			<td class="cell_header cell_center">前回メール送信　本文</td>
 		</tr>
 		<tr>
-			<td class="cell_field cell_left" style="padding-top:5px; padding-bottom:5px; word-break:break-all;"><%= cfHtmlEncode(xHistory) %></td>
+			<td class="cell_field cell_left" style="padding-top:5px; padding-bottom:5px; word-break:break-all;"><%= xHistory %></td>
 			<input type="hidden" id="idTxtSendMailBack" value="<%= apstrMailHistoryComment %>">
 		</tr>
 	</table>
