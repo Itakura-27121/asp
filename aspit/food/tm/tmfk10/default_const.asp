@@ -14,6 +14,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
 '*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '*              : Rev 21.7.7   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
+'*              : Rev 21.11.2  No.215 スマレジとの売上連携対応（s-1091） by 西野
 '************************************************************************
 
 '【ポータルシステムID】
@@ -197,6 +198,7 @@ Const P_CON_POSTYPE_JSP         = 14    'JSP
 Const P_CON_POSTYPE_NECF1OLD    = 71    '旧NECF1（NECI使用）
 Const P_CON_POSTYPE_NOTLINK     = 98    '連携なし（ローカル集信）
 Const P_CON_POSTYPE_MANUAL      = 99    '手動連携（手入力）
+Const P_CON_POSTYPE_SUMAREG     = 20    'スマレジ 
 
 '判定に必要なメーカーCD
 Const P_CON_MAKERCODE_TEC       = 2     'TEC（ST700系）のメーカーTEC

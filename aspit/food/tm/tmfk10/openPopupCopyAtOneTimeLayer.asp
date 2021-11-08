@@ -21,6 +21,7 @@ Response.Clear()
 '*              : Rev 17.11.21 No.17_067 TEC_POS サーバ優先時の仕様変更(s-721) by 吉村み
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
 '*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
+'*              : Rev 21.11.2  No.215 スマレジとの売上連携対応（s-1091） by 西野
 '************************************************************************
     
     '基本パラメタ
@@ -2292,6 +2293,15 @@ Sub asCreateHtml_TableCopyToList_Header()
         Else
             xstrLabelTitle      = "POS店舗コード指定"
         End If
+
+        Select Case  aplngPosType
+        Case P_CON_POSTYPE_SHARP,P_CON_POSTYPE_FOODADDRESS
+            xstrLabelTitle      = "端末番号指定"
+        Case P_CON_POSTYPE_SUMAREG
+            xstrLabelTitle      = "スマレジ店舗ID指定"
+        Case Else
+            xstrLabelTitle      = "POS店舗コード指定"
+        End Select
     Else
         xlngColspan = 5
     End If
@@ -2386,6 +2396,10 @@ Sub asCreateHtml_TableCopyToList_Data(byVal vIdx)
             'M_端末番号企業店舗変換を使用する場合
             xstrTextMaxLength   = "13"
             xstrClassName_Text  = "txtAlphabet txtNum15"
+        Case P_CON_POSTYPE_SUMAREG 
+            'M_売上ﾃﾞｰﾀ取込管理を使用する場合
+            xstrTextMaxLength   = "9"
+            xstrClassName_Text  = "txtNum9"
         Case Else
             'M_売上ﾃﾞｰﾀ取込管理を使用する場合
             xstrTextMaxLength   = "4"

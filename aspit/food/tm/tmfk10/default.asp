@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 21.7.7 default.asp -->   
+<!-- Rev 21.11.2 default.asp -->   
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -23,6 +23,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 20.4.13  【保守】No.136 売上データ取込設定画面にてエラーが発生する件について by 松尾
 '*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '*              : Rev 21.7.7   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
+'*              : Rev 21.11.2  No.215 スマレジとの売上連携対応（s-1091） by 西野
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tmfk10/include_default.asp"-->
