@@ -1,10 +1,11 @@
-<!-- Rev 20.7.31 jyoken_A3_14_NetTuhanSign.asp -->
+<!-- Rev 21.11.11 jyoken_A3_14_NetTuhanSign.asp -->
 <%
 '************************************************************************
 '*  ファイル名  : jyoken_A3_14_NetTuhanSign.asp
 '*  機能概要    : 
 '*  備考        : 更新履歴コメント部追記（Rev 20.7.31）
 '*  更新履歴    : Rev 20.7.31  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
+'*              : Rev 21.11.11 【保守対応】「ネット通販サイン」ラベル変更のお願い by 鈴木
 '************************************************************************
 
 Response.Charset = "Shift_JIS"
@@ -106,7 +107,7 @@ Sub asCreateHtml_JyokenDisplay_NetTuhanSign()
                 ELse
                     xStr = xStr & "　" & "含む"
                 End If  
-		Call asCreateHtml_JyokenDisplay_Common("ネット通販サイン", xStr)
+		Call asCreateHtml_JyokenDisplay_Common("和日配サイン", xStr)
         END If
 	Next
 End Sub
