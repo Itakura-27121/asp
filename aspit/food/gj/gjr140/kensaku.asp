@@ -41,20 +41,26 @@ function afGetOrderYoubi(){
 
 function afdisableCtrl()
 {
-	var DispValue = csGetCookie("DefDisp");
-	frmSearch.rdoDisp[eval(DispValue)].checked = true;
+	var rdoDispIndex = csGetCookie("DefDisp") - 0;
+	var rdoDateIndex = csGetCookie("DefDate") - 0;
+	var rdoDispJudgeIndex = csGetCookie("DefDispJudge") - 0;
+	
+	frmSearch.rdoDisp[rdoDispIndex].checked = true;
+	frmSearch.rdoDate[rdoDateIndex].checked = true;
+	frmSearch.rdoDispJudge[rdoDispJudgeIndex].checked = true;
 
-	var DispDate = csGetCookie("DefDate");
-	frmSearch.rdoDate[eval(DispDate)].checked = true;
-
-	var DispJudge = csGetCookie("DefDispJudge");
-	frmSearch.rdoDispJudge[eval(DispJudge)].checked = true;
-
-	switch (eval(DispDate)){
-	case 0:afdisable(1);break;
-	case 1:afdisable(2);break;
-	case 2:afdisable(0);break;
-	default:afdisable(1);break;}
+    switch (rdoDateIndex) {
+    case 1:
+        afdisable(2);
+        break;
+    case 2:
+        afdisable(0);
+        break;
+    case 0:
+    default:
+        afdisable(1);
+        break;
+    }
 }
 
 function afdisable(apCtrlFlg){
