@@ -1195,15 +1195,16 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
 '*  引数        : ByVal vIdx : インデックス
 '*  備考        : 
 '*  更新履歴    : Rev 15.2.4 新規作成 by 藤本
+'*              : Rev 21.11.11 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
-    Const IDX_SHOKUZAI_CODE     = 20
-    Const IDX_SHOKUZAI_NAME     = 21
-    Const IDX_KIKAKU            = 22
-    Const IDX_TANAOROSHI_SU     = 23
-    Const IDX_RIRONCHI_FLG      = 24
-    Const IDX_TANAOROSHI_TANNI  = 28
-    Const IDX_TANKA             = 26
-    Const IDX_TANAOROSHI_KIN    = 31
+    Const IDX_SHOKUZAI_CODE     = 19
+    Const IDX_SHOKUZAI_NAME     = 20
+    Const IDX_KIKAKU            = 21
+    Const IDX_TANAOROSHI_SU     = 22
+    Const IDX_RIRONCHI_FLG      = 23
+    Const IDX_TANAOROSHI_TANNI  = 27
+    Const IDX_TANKA             = 25
+    Const IDX_TANAOROSHI_KIN    = 30
     
     'RowSpanの計算
     Dim xShokuzaiMeiOutputFlg

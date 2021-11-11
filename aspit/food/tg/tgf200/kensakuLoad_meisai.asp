@@ -1990,7 +1990,7 @@ Function afInsertWork_UpdateHanseihinRecipeTanka_MeisaiSearch()
         xSql = xSql & ",[–‘O“o˜^ƒtƒ‰ƒO]"
         xSql = xSql & ") "
         xSql = xSql & "SELECT"
-        xSql = xSql & "?"
+        xSql = xSql & " ?"
         Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID:Varchar(20)
         xSql = xSql & ",[WG_’I‰µ“ü—Í2015].[ì¬“ú]"
         xSql = xSql & ",[WG_’I‰µ“ü—Í2015].[Šé‹ÆCD]"
