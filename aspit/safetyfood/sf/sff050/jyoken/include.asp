@@ -1,10 +1,11 @@
-<!-- Rev 20.7.31 include.asp -->
+<!-- Rev 21.11.11 include.asp -->
 <%
 '************************************************************************
 '*  ファイル名  : include.asp
 '*  機能概要    : 
 '*  備考        : 更新履歴コメント部追記（Rev 20.7.31）
 '*  更新履歴    : Rev 20.7.31  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
+'*              : Rev 21.11.11 【保守対応】「ネット通販サイン」ラベル変更のお願い by 鈴木
 '************************************************************************
 Response.Charset = "Shift_JIS"
 	
@@ -1070,7 +1071,7 @@ Sub asCreateHtml_JyokenInput_AllJyoken(xJyokenName)
 		Case "不定貫"               : Call asCreateHtml_JyokenInput_Huteikan()
 		Case "ＳＰスペック"         : Call asCreateHtml_JyokenInput_SPSpec()
 		Case "デリカサイン"         : Call asCreateHtml_JyokenInput_DelicaSign()
-		Case "ネット通販サイン"     : Call asCreateHtml_JyokenInput_NetTuhanSign()
+		Case "和日配サイン"         : Call asCreateHtml_JyokenInput_NetTuhanSign()
 		Case "フロチルサイン"       : Call asCreateHtml_JyokenInput_FrotilSign()
 		Case "終売商品を含める"     : Call asCreateHtml_JyokenInput_EndSaleFlag()
 		Case "リニューアル商品を含める" : Call asCreateHtml_JyokenInput_RenewalShohinFlag()
@@ -1381,7 +1382,7 @@ Sub asCreateHtml_JyokenDisplay_AllJyoken(xJyokenName)
 		Case "不定貫"               : Call asCreateHtml_JyokenDisplay_Huteikan()
 		Case "ＳＰスペック"         : Call asCreateHtml_JyokenDisplay_SPSpec()
         Case "デリカサイン"         : Call asCreateHtml_JyokenDisplay_DelicaSign()
-        Case "ネット通販サイン"     : Call asCreateHtml_JyokenDisplay_NetTuhanSign()
+        Case "和日配サイン"         : Call asCreateHtml_JyokenDisplay_NetTuhanSign()
         Case "フロチルサイン"       : Call asCreateHtml_JyokenDisplay_FrotilSign()
 		Case "終売商品を含める"     : Call asCreateHtml_JyokenDisplay_EndSaleFlag()
 		Case "リニューアル商品を含める" : Call asCreateHtml_JyokenDisplay_RenewalShohinFlag()
