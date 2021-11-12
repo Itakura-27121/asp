@@ -98,7 +98,9 @@ Sub asExecute_DownloadData()
     xSql = xSql & "      ,[ﾏｽﾀ_客層] "
     xSql = xSql & "      ,[ﾏｽﾀ_売上区分] "
     xSql = xSql & "      ,[ﾏｽﾀ_値引区分] "
-    xSql = xSql & "      ,[ﾏｽﾀ_ｸﾚｼﾞｯﾄ会社] "
+    xSql = xSql & "      ,[ﾏｽﾀ_ｸﾚｼﾞｯﾄ会社] " 
+    xSql = xSql & "      ,[ﾏｽﾀ_売上ﾁｹｯﾄ] "'to-do
+    xSql = xSql & "      ,[ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ] "'to-do
     xSql = xSql & "      ,[poscube軽減税率対応ﾌﾗｸﾞ] "
     xSql = xSql & "      ,[売上日判断基準日時] "
     xSql = xSql & "      ,[最終集信ﾒｰｶｰCD] "
@@ -350,9 +352,11 @@ Function afReadLine(ByVal vstrLineEnd, ByVal vIdx)
                         'ﾁｹｯﾄ_税抜ﾌﾗｸﾞ
                         xstrData = afGetStringByDetailFlag(P_CON_ARR_IDX_DETAIL_TICKETZEINUKI, xstrData, apMeisaiDBResult.RecordTbl(P_CON_IDX_WORKKENSAKU_TICKETURIAGE, vIdx), xlngStatus)
                     Case Else
-                        'そのまま出力か、各種取込フラグ（詳細フラグは設定済み）
-                        If P_CON_IDX_WORKKENSAKU_SOTSU_UMU < xIdx And xIdx <= P_CON_IDX_WORKKENSAKU_CREDITMASTER_RCV Then
+                        'そのまま出力か、各種取込フラグ（詳細フラグは設定済み）    
+                        'If P_CON_IDX_WORKKENSAKU_SOTSU_UMU < xIdx And xIdx <= P_CON_IDX_WORKKENSAKU_CREDITMASTER_RCV Then
                             '各種フラグ（16～46）
+                        If P_CON_IDX_WORKKENSAKU_SOTSU_UMU < xIdx And xIdx <= P_CON_IDX_WORKKENSAKU_MENUGROUPMASTER_RCV Then
+                            '各種フラグ（16～48）
                             xstrData = aparrKubunName_CSV(cLng(xstrData))
                         Else
                             'そのまま出力
