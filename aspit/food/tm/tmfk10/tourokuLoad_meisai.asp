@@ -1146,6 +1146,9 @@ Function afGetMasterDataListOnlyKanri(byval vKigyoCd, byval vTenpoCd, byval vPos
     xSql = xSql & "  , ''                                                AS •t‰Á_WMI—¹“ú "
     xSql = xSql & "  , ''                                                AS •t‰Á_“X•Üà–¾ "
     xSql = xSql & "  , ISNULL(TBL_ŠÇ—.[”„ã“ú”»’fŠî€“úŽž], 0)          AS ŠÇ—_”„ã“ú”»’fŠî€“úŽž "
+    xSql = xSql & "  , ISNULL(TBL_ŠÇ—.[”„ãÁ¹¯ÄÏ½ÀŽæžÌ×¸Þ], 0)         AS ŠÇ—_”„ãÁ¹¯ÄÏ½ÀŽæžÌ×¸Þ " 
+    xSql = xSql & "  , ISNULL(TBL_ŠÇ—.[ÒÆ­°¸ÞÙ°ÌßÏ½ÀŽæžÌ×¸Þ], 0)       AS ŠÇ—_ÒÆ­°¸ÞÙ°ÌßÏ½ÀŽæžÌ×¸Þ " 
+
     xSql = xSql & " FROM " & afGetSqlKanriByPosType(vPosType) & " TBL_ŠÇ— "
     xSql = xSql & "   LEFT JOIN M_Šé‹Æ WITH(NOLOCK) "
     xSql = xSql & "     ON TBL_ŠÇ—.Šé‹ÆCD = M_Šé‹Æ.Šé‹ÆCD "
@@ -1279,6 +1282,8 @@ Function afUpdateWorkKanri_CopyWith()
     xSql = xSql & "     , poscubeŒyŒ¸Å—¦‘Î‰žÌ×¸Þ     = TBL_COPY.poscubeŒyŒ¸Å—¦‘Î‰žÌ×¸Þ        "
     xSql = xSql & "     , €–Úà–¾                    = TBL_COPY.€–Úà–¾               "
     xSql = xSql & "     , ”„ã“ú”»’fŠî€“úŽž          = TBL_COPY.”„ã“ú”»’fŠî€“úŽž "
+    xSql = xSql & "     , ”„ãÁ¹¯ÄÏ½ÀŽæžÌ×¸Þ         = TBL_COPY.”„ãÁ¹¯ÄÏ½ÀŽæžÌ×¸Þ " 
+    xSql = xSql & "     , ÒÆ­°¸ÞÙ°ÌßÏ½ÀŽæžÌ×¸Þ       = TBL_COPY.ÒÆ­°¸ÞÙ°ÌßÏ½ÀŽæžÌ×¸Þ " 
     xSql = xSql & " FROM WM_”„ãÃÞ°ÀŽæžŠÇ— TBL_‘ÎÛ "
     xSql = xSql & "  INNER JOIN ("
     xSql = xSql & "    SELECT [SessionID] "
@@ -1347,6 +1352,8 @@ Function afUpdateWorkKanri_CopyWith()
     xSql = xSql & "          ,[poscubeŒyŒ¸Å—¦‘Î‰žÌ×¸Þ] "
     xSql = xSql & "          ,[€–Úà–¾] "
     xSql = xSql & "          ,[”„ã“ú”»’fŠî€“úŽž] "
+    xSql = xSql & "          ,[”„ãÁ¹¯ÄÏ½ÀŽæžÌ×¸Þ] "
+    xSql = xSql & "          ,[ÒÆ­°¸ÞÙ°ÌßÏ½ÀŽæžÌ×¸Þ] "
     xSql = xSql & "    FROM [WM_”„ãÃÞ°ÀŽæžŠÇ—] WITH(NOLOCK) "
     xSql = xSql & "    WHERE "
     xSql = xSql & "      SessionID = ? "
@@ -1623,7 +1630,9 @@ Sub asSetWorkKanriAndFuka_Base()
     apstrSetKanri(P_CON_IDX_WORKKANRI_TAX_HASUSYORI                 ) = apWorkKanri.RecordTbl(P_CON_IDX_WORKKANRI_TAX_HASUSYORI                 , 0)
     apstrSetKanri(P_CON_IDX_WORKKANRI_MASTER_DATA_RENKEIZUMI        ) = apWorkKanri.RecordTbl(P_CON_IDX_WORKKANRI_MASTER_DATA_RENKEIZUMI        , 0)
     apstrSetKanri(P_CON_IDX_WORKKANRI_URIAGE_BASE_DATETIME          ) = apWorkKanri.RecordTbl(P_CON_IDX_WORKKANRI_URIAGE_BASE_DATETIME          , 0)
-        
+    apstrSetKanri(P_CON_IDX_WORKKANRI_URIAGETICKETMASTER_RCV        ) = apWorkKanri.RecordTbl(P_CON_IDX_WORKKANRI_URIAGETICKETMASTER_RCV        , 0)
+    apstrSetKanri(P_CON_IDX_WORKKANRI_MENUGROUPMASTER_RCV           ) = apWorkKanri.RecordTbl(P_CON_IDX_WORKKANRI_MENUGROUPMASTER_RCV           , 0)
+      
     apstrSetFuka(P_CON_IDX_WORKFUKA_SESSIONID              ) = apWorkFuka.RecordTbl(P_CON_IDX_WORKFUKA_SESSIONID               , 0)
     apstrSetFuka(P_CON_IDX_WORKFUKA_SERVERNAME             ) = apWorkFuka.RecordTbl(P_CON_IDX_WORKFUKA_SERVERNAME              , 0)
     apstrSetFuka(P_CON_IDX_WORKFUKA_CREATEDATE             ) = apWorkFuka.RecordTbl(P_CON_IDX_WORKFUKA_CREATEDATE              , 0)
@@ -1775,7 +1784,10 @@ Sub asSetEveryFlagInitialValue()
     apstrSetKanri(P_CON_IDX_WORKKANRI_NEBIKIMASTER_RCV      ) = cfIIf(cLng(apJisseki.RecordTbl(P_CON_IDX_JISSEKI_MASTER_NEBIKI      , 0)) = 2, 1, cLng(apJisseki.RecordTbl(P_CON_IDX_JISSEKI_MASTER_NEBIKI      , 0)))
     '”„ã‹æ•ªÏ½ÀŽæžÌ×¸Þ
     apstrSetKanri(P_CON_IDX_WORKKANRI_URIAGEMASTER_RCV      ) = cfIIf(cLng(apJisseki.RecordTbl(P_CON_IDX_JISSEKI_MASTER_URIAGE      , 0)) = 2, 1, cLng(apJisseki.RecordTbl(P_CON_IDX_JISSEKI_MASTER_URIAGE      , 0)))
-
+    '”„ãÁ¹¯ÄÏ½ÀŽæžÌ×¸Þ
+    apstrSetKanri(P_CON_IDX_WORKKANRI_URIAGETICKETMASTER_RCV) = cfIIf(cLng(apJisseki.RecordTbl(P_CON_IDX_JISSEKI_MASTER_URIAGETICKET, 0)) = 2, 1, cLng(apJisseki.RecordTbl(P_CON_IDX_JISSEKI_MASTER_URIAGETICKET, 0)))
+    'ÒÆ­°¸ÞÙ°ÌßÏ½ÀŽæžÌ×¸Þ
+    apstrSetKanri(P_CON_IDX_WORKKANRI_MENUGROUPMASTER_RCV   ) = cfIIf(cLng(apJisseki.RecordTbl(P_CON_IDX_JISSEKI_MASTER_MENUGROUP   , 0)) = 2, 1, cLng(apJisseki.RecordTbl(P_CON_IDX_JISSEKI_MASTER_MENUGROUP   , 0)))
 
 End Sub
 
@@ -2032,6 +2044,10 @@ Sub asSetWorkKanriAndFuka_Master()
                 apstrSetKanri(P_CON_IDX_WORKKANRI_NEBIKIMASTER_RCV) = xValue
             Case  5:
                 apstrSetKanri(P_CON_IDX_WORKKANRI_CREDITMASTER_RCV) = xValue
+            Case  6:
+                apstrSetKanri(P_CON_IDX_WORKKANRI_URIAGETICKETMASTER_RCV) = xValue
+            Case  7:
+                apstrSetKanri(P_CON_IDX_WORKKANRI_MENUGROUPMASTER_RCV) = xValue
         End Select
     Next
 End Sub
@@ -3424,6 +3440,8 @@ Function afInsertWorkKanri_FromWork()
     xSql = xSql & "  , Á”ïÅ’[”ˆ— "
     xSql = xSql & "  , Ï½ÀÃÞ°À˜AŒgÏÌ×¸Þ "
     xSql = xSql & "  , ”„ã“ú”»’fŠî€“úŽž "
+    xSql = xSql & "  , ”„ãÁ¹¯ÄÏ½ÀŽæžÌ×¸Þ "  
+    xSql = xSql & "  , ÒÆ­°¸ÞÙ°ÌßÏ½ÀŽæžÌ×¸Þ "  
     xSql = xSql & ") "
     xSql = xSql & "VALUES ( "
     xSql = xSql & "   ? " 'SessionID
@@ -3567,6 +3585,10 @@ Function afInsertWorkKanri_FromWork()
     Call xParameterList.AddNumeric(apstrSetKanri(P_CON_IDX_WORKKANRI_MASTER_DATA_RENKEIZUMI        ), 1, 0)
     xSql = xSql & " , ? " '”„ã“ú”»’fŠî€“úŽž
     Call xParameterList.AddNumeric(apstrSetKanri(P_CON_IDX_WORKKANRI_URIAGE_BASE_DATETIME ), 1, 0)
+    xSql = xSql & " , ? " '”„ãÁ¹¯ÄÏ½ÀŽæžÌ×¸Þ
+    Call xParameterList.AddNumeric(apstrSetKanri(P_CON_IDX_WORKKANRI_URIAGETICKETMASTER_RCV ), 1, 0)
+    xSql = xSql & " , ? " 'ÒÆ­°¸ÞÙ°ÌßÏ½ÀŽæžÌ×¸Þ
+    Call xParameterList.AddNumeric(apstrSetKanri(P_CON_IDX_WORKKANRI_MENUGROUPMASTER_RCV ), 1, 0)
     xSql = xSql & " ) "
     
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWorkKanri_FromWork(tourokuLoad_meisai.asp)")
@@ -5547,6 +5569,8 @@ Function afGetWorkDataList()
     xSql = xSql & "  , ISNULL(TBL_•t‰Á.[ÅŽí—ÞÝ’èÌ×¸Þ], 0)              AS •t‰Á_ÅŽí—ÞÝ’èÌ×¸Þ "
     xSql = xSql & "  , ISNULL(TBL_•t‰Á.[VÅŽí—ÞŠJŽn“ú], '9999/99/99')   AS •t‰Á_VÅŽí—ÞŠJŽn“ú "
     xSql = xSql & "  , ISNULL(TBL_ŠÇ—.[”„ã“ú”»’fŠî€“úŽž], 0)          AS ŠÇ—_”„ã“ú”»’fŠî€“úŽž "
+    xSql = xSql & "  , ISNULL(TBL_ŠÇ—.[”„ãÁ¹¯ÄÏ½ÀŽæžÌ×¸Þ], 0)         AS ŠÇ—_”„ãÁ¹¯ÄÏ½ÀŽæžÌ×¸Þ "
+    xSql = xSql & "  , ISNULL(TBL_ŠÇ—.[ÒÆ­°¸ÞÙ°ÌßÏ½ÀŽæžÌ×¸Þ], 0)       AS ŠÇ—_ÒÆ­°¸ÞÙ°ÌßÏ½ÀŽæžÌ×¸Þ "
 
     xSql = xSql & " FROM [WM_”„ãÃÞ°ÀŽæžŠÇ—_•t‰Áî•ñ] TBL_•t‰Á WITH(NOLOCK) "
     xSql = xSql & "   LEFT JOIN [WM_”„ãÃÞ°ÀŽæžŠÇ—] TBL_ŠÇ— WITH(NOLOCK) "
@@ -7424,6 +7448,8 @@ Function afGetTorikomiInfoJisseki()
     xSql = xSql & "       ,[¸Ú¼Þ¯Ä‰ïŽÐÏ½ÀŽæžÌ×¸Þ]"
     xSql = xSql & "       ,[’lˆø‹æ•ªÏ½ÀŽæžÌ×¸Þ]"
     xSql = xSql & "       ,[”„ã‹æ•ªÏ½ÀŽæžÌ×¸Þ]"
+    xSql = xSql & "       ,[”„ãÁ¹¯ÄÏ½ÀŽæžÌ×¸Þ]"
+    xSql = xSql & "       ,[ÒÆ­°¸ÞÙ°ÌßÏ½ÀŽæžÌ×¸Þ]"
     xSql = xSql & " FROM [MNT_”„ãÃÞ°ÀŽæž_ŽæžÌ×¸Þ] WITH(NOLOCK) "
     xSql = xSql & " LEFT JOIN [MNT_”„ãÃÞ°ÀŽæžPOSŽí•ÊŒo˜H‘ŠŠÖ] WITH(NOLOCK) "
     xSql = xSql & " ON [MNT_”„ãÃÞ°ÀŽæž_ŽæžÌ×¸Þ].[POSŽí•Ê] = [MNT_”„ãÃÞ°ÀŽæžPOSŽí•ÊŒo˜H‘ŠŠÖ].[POSŽí•Ê] "
@@ -7646,6 +7672,8 @@ Function afGetTorikomiInfoMaster()
     xSql = xSql & "  , ”„ã‹æ•ªÏ½ÀŽæžÌ×¸Þ "
     xSql = xSql & "  , ’lˆø‹æ•ªÏ½ÀŽæžÌ×¸Þ "
     xSql = xSql & "  , ¸Ú¼Þ¯Ä‰ïŽÐÏ½ÀŽæžÌ×¸Þ "
+    xSql = xSql & "  , ”„ãÁ¹¯ÄÏ½ÀŽæžÌ×¸Þ "
+    xSql = xSql & "  , ÒÆ­°¸ÞÙ°ÌßÏ½ÀŽæžÌ×¸Þ "
     xSql = xSql & "FROM MNT_”„ãÃÞ°ÀŽæž_ŽæžÌ×¸Þ WITH(NOLOCK) "
     xSql = xSql & "WHERE "
     xSql = xSql & "      POSŽí•Ê = ? "
@@ -10571,7 +10599,7 @@ Sub asCreateHtml_Master()
 '*  ”õl        : 
 '*  XV—š—ð    : Rev 15.10.21 V‹Kì¬ by ”ª‘¾
 '************************************************************************
-    Dim xarrMasterCheck(5)
+    Dim xarrMasterCheck(7) 
     Dim xIdxWriteRow
     Dim xIdxMaster
     
@@ -10582,13 +10610,15 @@ Sub asCreateHtml_Master()
         xarrMasterCheck(3) = apMeisaiDBResult.RecordTbl(P_CON_IDX_KANRI_URIAGEMASTER_RCV, 0)
         xarrMasterCheck(4) = apMeisaiDBResult.RecordTbl(P_CON_IDX_KANRI_NEBIKIMASTER_RCV, 0)
         xarrMasterCheck(5) = apMeisaiDBResult.RecordTbl(P_CON_IDX_KANRI_CREDITMASTER_RCV, 0)
+        xarrMasterCheck(6) = apMeisaiDBResult.RecordTbl(P_CON_IDX_KANRI_URIAGETICKETMASTER_RCV, 0) 
+        xarrMasterCheck(7) = apMeisaiDBResult.RecordTbl(P_CON_IDX_KANRI_MENUGROUPMASTER_RCV, 0)    
     End If
-    For xIdxMaster = 0 To 5
+    For xIdxMaster = 0 To 7 
         'ƒtƒ‰ƒO‚ªu2vi•K{j‚Å‚ ‚ê‚ÎAƒ`ƒFƒbƒNONŒÅ’è
         If cLng(apMaster.RecordTbl(xIdxMaster, 0)) = 2 Then
             xarrMasterCheck(xIdxMaster) = 1
         End If
-        Call csOutputLogDebug("asCreateHtml_Master(tourokuLoad_meisai.asp)", "xarrMasterCheck 0 - 5 = " & xarrMasterCheck(xIdxMaster), agblnDebugMode)
+        Call csOutputLogDebug("asCreateHtml_Master(tourokuLoad_meisai.asp)", "xarrMasterCheck 0 - 7 = " & xarrMasterCheck(xIdxMaster), agblnDebugMode)
     Next
 
     %>

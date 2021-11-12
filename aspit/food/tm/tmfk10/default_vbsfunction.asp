@@ -1662,6 +1662,8 @@ Function afGetSqlKanriByPosType(byval vPosType)
             xSql = xSql & "  , '' AS ﾕｰｻﾞID "
             xSql = xSql & "  , '' AS 更新日付  "
             xSql = xSql & "  , 0 AS 売上日判断基準日時 "
+            xSql = xSql & "  , 0 AS 売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ "
+            xSql = xSql & "  , 0 AS ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ "
             xSql = xSql & "FROM M_ｼｽﾃﾑ連携企業変換 WITH(NOLOCK) "
 
         'M_端末番号企業店舗変換
@@ -1734,6 +1736,8 @@ Function afGetSqlKanriByPosType(byval vPosType)
             xSql = xSql & "  , ﾕｰｻﾞID "
             xSql = xSql & "  , 更新日付  "
             xSql = xSql & "  , 0 AS 売上日判断基準日時 "
+            xSql = xSql & "  , 0 AS 売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ " 
+            xSql = xSql & "  , 0 AS ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ " 
             xSql = xSql & "FROM M_端末番号企業店舗変換 WITH(NOLOCK) "
 
         'M_NECIﾃﾞｰﾀ取込管理
@@ -1806,6 +1810,8 @@ Function afGetSqlKanriByPosType(byval vPosType)
             xSql = xSql & "   , ﾕｰｻﾞID"
             xSql = xSql & "   , 更新日付 "
             xSql = xSql & "   , 0 AS 売上日判断基準日時"
+            xSql = xSql & "  , 0 AS 売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ " 
+            xSql = xSql & "  , 0 AS ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ " 
             xSql = xSql & " FROM M_NECIﾃﾞｰﾀ取込管理 WITH(NOLOCK) "
         
         'M_売上ﾃﾞｰﾀ取込管理
@@ -1878,6 +1884,8 @@ Function afGetSqlKanriByPosType(byval vPosType)
             xSql = xSql & "   , ﾕｰｻﾞID"
             xSql = xSql & "   , 更新日付 "
             xSql = xSql & "   , 売上日判断基準日時"
+            xSql = xSql & "   , 売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ" 
+            xSql = xSql & "   , ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ" 
             xSql = xSql & " FROM M_売上ﾃﾞｰﾀ取込管理 WITH(NOLOCK) "
 
     End Select
@@ -3850,6 +3858,8 @@ Function afGetWorkKanri()
     xSql = xSql & "      ,[消費税端数処理] "
     xSql = xSql & "      ,[ﾏｽﾀﾃﾞｰﾀ連携済ﾌﾗｸﾞ] "
     xSql = xSql & "      ,[売上日判断基準日時] "
+    xSql = xSql & "      ,[売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ] "
+    xSql = xSql & "      ,[ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ] "
     xSql = xSql & "  FROM [WM_売上ﾃﾞｰﾀ取込管理] WITH(NOLOCK) "
     xSql = xSql & "  WHERE"
     xSql = xSql & "       [SessionID] = ? "

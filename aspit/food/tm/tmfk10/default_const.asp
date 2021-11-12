@@ -382,6 +382,9 @@ Const P_CON_GAMEN_NO_MAX = 9
     Const P_CON_IDX_FUKA_TAX_TYPE_SET_FLAG               = 82  '税種類設定ﾌﾗｸﾞ
     Const P_CON_IDX_FUKA_NEW_TAX_TYPE_START_DATE         = 83  '新税種類開始日
     Const P_CON_IDX_KANRI_URIAGE_BASE_DATETIME           = 84  '売上日判断基準日時
+    Const P_CON_IDX_KANRI_URIAGETICKETMASTER_RCV         = 85  '売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ
+    Const P_CON_IDX_KANRI_MENUGROUPMASTER_RCV            = 86  'ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ
+
 
     '売上ﾃﾞｰﾀ取込管理のIDX【修正POINT：実績項目追加】【修正POINT：詳細項目追加】
     Const P_CON_IDX_WORKKANRI_SESSIONID                      = 0   'SessionID
@@ -452,6 +455,8 @@ Const P_CON_GAMEN_NO_MAX = 9
     Const P_CON_IDX_WORKKANRI_TAX_HASUSYORI                  = 65  '消費税端数処理
     Const P_CON_IDX_WORKKANRI_MASTER_DATA_RENKEIZUMI         = 66  'ﾏｽﾀﾃﾞｰﾀ連携済ﾌﾗｸﾞ
     Const P_CON_IDX_WORKKANRI_URIAGE_BASE_DATETIME           = 67  '売上日判断基準日時
+    Const P_CON_IDX_WORKKANRI_URIAGETICKETMASTER_RCV         = 68  '売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ
+    Const P_CON_IDX_WORKKANRI_MENUGROUPMASTER_RCV            = 69  'ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ
 
     'WM_売上ﾃﾞｰﾀ取込管理_付加情報のIDX
     Const P_CON_IDX_WORKFUKA_SESSIONID               = 0   'SessionID
@@ -677,6 +682,8 @@ Const P_CON_GAMEN_NO_MAX = 9
     Const P_CON_IDX_JISSEKI_MASTER_CREDIT         = 17
     Const P_CON_IDX_JISSEKI_MASTER_NEBIKI         = 18
     Const P_CON_IDX_JISSEKI_MASTER_URIAGE         = 19
+    Const P_CON_IDX_JISSEKI_MASTER_URIAGETICKET   = 20
+    Const P_CON_IDX_JISSEKI_MASTER_MENUGROUP      = 21
 
     '売上実績帳票相関のIDX【修正POINT：実績項目追加】
     Const P_CON_IDX_SOUKAN_ID                     = 0
@@ -698,9 +705,9 @@ Const P_CON_GAMEN_NO_MAX = 9
 
     '売上実績、マスタのデータ数とその名称【修正POINT：実績項目追加】
     Const P_CON_IDX_URIAGEJISSEKI_SU  = 12
-    Const P_CON_IDX_MASTER_SU         = 6
+    Const P_CON_IDX_MASTER_SU         = 8
     '固定値を配列として定義するため、名称を「ap…」として使用
-    Dim aparrDataName(18)
+    Dim aparrDataName(19)
     aparrDataName(0)    = "時間別売上"
     aparrDataName(1)    = "メニュー別売上"
     aparrDataName(2)    = "時間別メニュー売上"
@@ -719,6 +726,8 @@ Const P_CON_GAMEN_NO_MAX = 9
     aparrDataName(15)   = "売上区分マスタ"
     aparrDataName(16)   = "値引区分マスタ"
     aparrDataName(17)   = "クレジット会社マスタ"
+    aparrDataName(18)   = "売上チケットマスタ"
+    aparrDataName(19)   = "メニューグループマスタ"
 
     '詳細設定のIDX
     Const P_CON_IDX_DETAIL_POSTYPE                        = 0
