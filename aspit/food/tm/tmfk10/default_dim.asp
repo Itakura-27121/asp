@@ -88,7 +88,6 @@ Dim aplngCSVDownloadResultCode  'CSVダウンロードの終了値
     Dim apWorkNebikiKubun           '値引区分ワーク
     Dim apWorkNebikiRenkei          '値引区分連携ワーク
     Dim apWorkTaxType               'WM_売上ﾃﾞｰﾀ取込_税種類設定
-    'TO-DO 67⇒69
     Dim apstrSetKanri(69)           'WM_売上ﾃﾞｰﾀ取込管理の「更新（DEL-INS）」用配列【修正POINT：実績項目追加】【修正POINT：詳細項目追加】
     Dim apstrSetFuka(20)            'WM_売上ﾃﾞｰﾀ取込管理_付加情報の「更新（DEL-INS）」用配列
     Dim apstrSetUriageKubun()       'WM_売上区分の更新用配列

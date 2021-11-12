@@ -1146,8 +1146,8 @@ Function afGetMasterDataListOnlyKanri(byval vKigyoCd, byval vTenpoCd, byval vPos
     xSql = xSql & "  , ''                                                AS 付加_集信終了日 "
     xSql = xSql & "  , ''                                                AS 付加_店舗説明 "
     xSql = xSql & "  , ISNULL(TBL_管理.[売上日判断基準日時], 0)          AS 管理_売上日判断基準日時 "
-    xSql = xSql & "  , ISNULL(TBL_管理.[売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ], 0)         AS 管理_売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ " 'TO-DO
-    xSql = xSql & "  , ISNULL(TBL_管理.[ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ], 0)       AS 管理_ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ " 'TO-DO
+    xSql = xSql & "  , ISNULL(TBL_管理.[売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ], 0)         AS 管理_売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ " 
+    xSql = xSql & "  , ISNULL(TBL_管理.[ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ], 0)       AS 管理_ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ " 
 
     xSql = xSql & " FROM " & afGetSqlKanriByPosType(vPosType) & " TBL_管理 "
     xSql = xSql & "   LEFT JOIN M_企業 WITH(NOLOCK) "
@@ -1282,8 +1282,8 @@ Function afUpdateWorkKanri_CopyWith()
     xSql = xSql & "     , poscube軽減税率対応ﾌﾗｸﾞ     = TBL_COPY.poscube軽減税率対応ﾌﾗｸﾞ        "
     xSql = xSql & "     , 項目説明                    = TBL_COPY.項目説明               "
     xSql = xSql & "     , 売上日判断基準日時          = TBL_COPY.売上日判断基準日時 "
-    xSql = xSql & "     , 売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ         = TBL_COPY.売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ " 'TO-DO
-    xSql = xSql & "     , ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ       = TBL_COPY.ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ " 'TO-DO
+    xSql = xSql & "     , 売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ         = TBL_COPY.売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ " 
+    xSql = xSql & "     , ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ       = TBL_COPY.ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ " 
     xSql = xSql & " FROM WM_売上ﾃﾞｰﾀ取込管理 TBL_対象 "
     xSql = xSql & "  INNER JOIN ("
     xSql = xSql & "    SELECT [SessionID] "
@@ -1352,8 +1352,8 @@ Function afUpdateWorkKanri_CopyWith()
     xSql = xSql & "          ,[poscube軽減税率対応ﾌﾗｸﾞ] "
     xSql = xSql & "          ,[項目説明] "
     xSql = xSql & "          ,[売上日判断基準日時] "
-    xSql = xSql & "          ,[売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ] "'TO-DO
-    xSql = xSql & "          ,[ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ] "'TO-DO
+    xSql = xSql & "          ,[売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ] "
+    xSql = xSql & "          ,[ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ] "
     xSql = xSql & "    FROM [WM_売上ﾃﾞｰﾀ取込管理] WITH(NOLOCK) "
     xSql = xSql & "    WHERE "
     xSql = xSql & "      SessionID = ? "
@@ -1632,8 +1632,7 @@ Sub asSetWorkKanriAndFuka_Base()
     apstrSetKanri(P_CON_IDX_WORKKANRI_URIAGE_BASE_DATETIME          ) = apWorkKanri.RecordTbl(P_CON_IDX_WORKKANRI_URIAGE_BASE_DATETIME          , 0)
     apstrSetKanri(P_CON_IDX_WORKKANRI_URIAGETICKETMASTER_RCV        ) = apWorkKanri.RecordTbl(P_CON_IDX_WORKKANRI_URIAGETICKETMASTER_RCV        , 0)
     apstrSetKanri(P_CON_IDX_WORKKANRI_MENUGROUPMASTER_RCV           ) = apWorkKanri.RecordTbl(P_CON_IDX_WORKKANRI_MENUGROUPMASTER_RCV           , 0)
-    
-    'TO-D0       
+      
     apstrSetFuka(P_CON_IDX_WORKFUKA_SESSIONID              ) = apWorkFuka.RecordTbl(P_CON_IDX_WORKFUKA_SESSIONID               , 0)
     apstrSetFuka(P_CON_IDX_WORKFUKA_SERVERNAME             ) = apWorkFuka.RecordTbl(P_CON_IDX_WORKFUKA_SERVERNAME              , 0)
     apstrSetFuka(P_CON_IDX_WORKFUKA_CREATEDATE             ) = apWorkFuka.RecordTbl(P_CON_IDX_WORKFUKA_CREATEDATE              , 0)
@@ -1785,12 +1784,10 @@ Sub asSetEveryFlagInitialValue()
     apstrSetKanri(P_CON_IDX_WORKKANRI_NEBIKIMASTER_RCV      ) = cfIIf(cLng(apJisseki.RecordTbl(P_CON_IDX_JISSEKI_MASTER_NEBIKI      , 0)) = 2, 1, cLng(apJisseki.RecordTbl(P_CON_IDX_JISSEKI_MASTER_NEBIKI      , 0)))
     '売上区分ﾏｽﾀ取込ﾌﾗｸﾞ
     apstrSetKanri(P_CON_IDX_WORKKANRI_URIAGEMASTER_RCV      ) = cfIIf(cLng(apJisseki.RecordTbl(P_CON_IDX_JISSEKI_MASTER_URIAGE      , 0)) = 2, 1, cLng(apJisseki.RecordTbl(P_CON_IDX_JISSEKI_MASTER_URIAGE      , 0)))
-    'TO-DO
     '売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ
     apstrSetKanri(P_CON_IDX_WORKKANRI_URIAGETICKETMASTER_RCV) = cfIIf(cLng(apJisseki.RecordTbl(P_CON_IDX_JISSEKI_MASTER_URIAGETICKET, 0)) = 2, 1, cLng(apJisseki.RecordTbl(P_CON_IDX_JISSEKI_MASTER_URIAGETICKET, 0)))
     'ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ
     apstrSetKanri(P_CON_IDX_WORKKANRI_MENUGROUPMASTER_RCV   ) = cfIIf(cLng(apJisseki.RecordTbl(P_CON_IDX_JISSEKI_MASTER_MENUGROUP   , 0)) = 2, 1, cLng(apJisseki.RecordTbl(P_CON_IDX_JISSEKI_MASTER_MENUGROUP   , 0)))
-    'TO-DO
 
 End Sub
 
@@ -2047,12 +2044,10 @@ Sub asSetWorkKanriAndFuka_Master()
                 apstrSetKanri(P_CON_IDX_WORKKANRI_NEBIKIMASTER_RCV) = xValue
             Case  5:
                 apstrSetKanri(P_CON_IDX_WORKKANRI_CREDITMASTER_RCV) = xValue
-            'TO-DO 
             Case  6:
                 apstrSetKanri(P_CON_IDX_WORKKANRI_URIAGETICKETMASTER_RCV) = xValue
             Case  7:
                 apstrSetKanri(P_CON_IDX_WORKKANRI_MENUGROUPMASTER_RCV) = xValue
-                'TO-DO 
         End Select
     Next
 End Sub
@@ -3445,8 +3440,8 @@ Function afInsertWorkKanri_FromWork()
     xSql = xSql & "  , 消費税端数処理 "
     xSql = xSql & "  , ﾏｽﾀﾃﾞｰﾀ連携済ﾌﾗｸﾞ "
     xSql = xSql & "  , 売上日判断基準日時 "
-    xSql = xSql & "  , 売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ "  'TO-DO
-    xSql = xSql & "  , ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ "  'TO-DO
+    xSql = xSql & "  , 売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ "  
+    xSql = xSql & "  , ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ "  
     xSql = xSql & ") "
     xSql = xSql & "VALUES ( "
     xSql = xSql & "   ? " 'SessionID
@@ -3590,9 +3585,9 @@ Function afInsertWorkKanri_FromWork()
     Call xParameterList.AddNumeric(apstrSetKanri(P_CON_IDX_WORKKANRI_MASTER_DATA_RENKEIZUMI        ), 1, 0)
     xSql = xSql & " , ? " '売上日判断基準日時
     Call xParameterList.AddNumeric(apstrSetKanri(P_CON_IDX_WORKKANRI_URIAGE_BASE_DATETIME ), 1, 0)
-    xSql = xSql & " , ? " '売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ TO-DO
+    xSql = xSql & " , ? " '売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ
     Call xParameterList.AddNumeric(apstrSetKanri(P_CON_IDX_WORKKANRI_URIAGETICKETMASTER_RCV ), 1, 0)
-    xSql = xSql & " , ? " 'ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ  TO-DO
+    xSql = xSql & " , ? " 'ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ
     Call xParameterList.AddNumeric(apstrSetKanri(P_CON_IDX_WORKKANRI_MENUGROUPMASTER_RCV ), 1, 0)
     xSql = xSql & " ) "
     
@@ -7453,8 +7448,8 @@ Function afGetTorikomiInfoJisseki()
     xSql = xSql & "       ,[ｸﾚｼﾞｯﾄ会社ﾏｽﾀ取込ﾌﾗｸﾞ]"
     xSql = xSql & "       ,[値引区分ﾏｽﾀ取込ﾌﾗｸﾞ]"
     xSql = xSql & "       ,[売上区分ﾏｽﾀ取込ﾌﾗｸﾞ]"
-    xSql = xSql & "       ,[売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ]" 'TO-DO
-    xSql = xSql & "       ,[ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ]" 'TO-DO
+    xSql = xSql & "       ,[売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ]"
+    xSql = xSql & "       ,[ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ]"
     xSql = xSql & " FROM [MNT_売上ﾃﾞｰﾀ取込_取込ﾌﾗｸﾞ] WITH(NOLOCK) "
     xSql = xSql & " LEFT JOIN [MNT_売上ﾃﾞｰﾀ取込POS種別経路相関] WITH(NOLOCK) "
     xSql = xSql & " ON [MNT_売上ﾃﾞｰﾀ取込_取込ﾌﾗｸﾞ].[POS種別] = [MNT_売上ﾃﾞｰﾀ取込POS種別経路相関].[POS種別] "
@@ -10604,7 +10599,7 @@ Sub asCreateHtml_Master()
 '*  備考        : 
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
 '************************************************************************
-    Dim xarrMasterCheck(7) 'TO-DO 5⇒7
+    Dim xarrMasterCheck(7) 
     Dim xIdxWriteRow
     Dim xIdxMaster
     
@@ -10615,10 +10610,10 @@ Sub asCreateHtml_Master()
         xarrMasterCheck(3) = apMeisaiDBResult.RecordTbl(P_CON_IDX_KANRI_URIAGEMASTER_RCV, 0)
         xarrMasterCheck(4) = apMeisaiDBResult.RecordTbl(P_CON_IDX_KANRI_NEBIKIMASTER_RCV, 0)
         xarrMasterCheck(5) = apMeisaiDBResult.RecordTbl(P_CON_IDX_KANRI_CREDITMASTER_RCV, 0)
-        xarrMasterCheck(6) = apMeisaiDBResult.RecordTbl(P_CON_IDX_KANRI_URIAGETICKETMASTER_RCV, 0)  'TO-DO
-        xarrMasterCheck(7) = apMeisaiDBResult.RecordTbl(P_CON_IDX_KANRI_MENUGROUPMASTER_RCV, 0)     'TO-DO
+        xarrMasterCheck(6) = apMeisaiDBResult.RecordTbl(P_CON_IDX_KANRI_URIAGETICKETMASTER_RCV, 0) 
+        xarrMasterCheck(7) = apMeisaiDBResult.RecordTbl(P_CON_IDX_KANRI_MENUGROUPMASTER_RCV, 0)    
     End If
-    For xIdxMaster = 0 To 7 'TO-DO 5⇒7
+    For xIdxMaster = 0 To 7 
         'フラグが「2」（必須）であれば、チェックON固定
         If cLng(apMaster.RecordTbl(xIdxMaster, 0)) = 2 Then
             xarrMasterCheck(xIdxMaster) = 1
