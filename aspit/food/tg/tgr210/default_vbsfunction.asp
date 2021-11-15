@@ -2707,7 +2707,7 @@ afCreateSVGTanaoroshiItiranhyo2014_KigyoKei = False
 	xSql = xSql & "  AND TMP_棚卸一覧表2015_食材.[企業CD]     = TMP_棚卸一覧表2015.[企業CD] "
 	xSql = xSql & "  AND TMP_棚卸一覧表2015_食材.[企業食材CD] = TMP_棚卸一覧表2015.[企業食材CD] "
     xSql = xSql & "  WHERE TMP_棚卸一覧表2015.[作成日時] = ?"
-    xSql = xSql & "    AND TMP_棚卸一覧表2015.[作成日時] = ?"
+    xSql = xSql & "    AND TMP_棚卸一覧表2015.[AspitID] = ?"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
     Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID , nvarchar(60)
 
