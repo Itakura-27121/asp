@@ -1276,19 +1276,21 @@ Const P_CON_GAMEN_NO_MAX = 9
     Const P_CON_IDX_WORKKENSAKU_URIAGEMASTER_RCV                     = 50  'ﾏｽﾀ_売上区分
     Const P_CON_IDX_WORKKENSAKU_NEBIKIMASTER_RCV                     = 51  'ﾏｽﾀ_値引区分
     Const P_CON_IDX_WORKKENSAKU_CREDITMASTER_RCV                     = 52  'ﾏｽﾀ_ｸﾚｼﾞｯﾄ会社
-    Const P_CON_IDX_WORKKENSAKU_POSCUBE_REDUCED_TAX_RATE_FLAG        = 53  'poscube軽減税率対応ﾌﾗｸﾞ
-    Const P_CON_IDX_WORKKENSAKU_URIAGE_BASE_DATETIME                 = 54  '売上日判断基準日時
-    Const P_CON_IDX_WORKKENSAKU_LASTRCV_MAKERCD                      = 55  '最終集信ﾒｰｶｰCD
-    Const P_CON_IDX_WORKKENSAKU_LASTRCV_MAKERNAME                    = 56  '最終集信ﾒｰｶｰ名称
-    Const P_CON_IDX_WORKKENSAKU_LASTRCV_POSTYPE                      = 57  '最終集信POS種別
-    Const P_CON_IDX_WORKKENSAKU_LASTRCV_FORMATNAME                   = 58  '最終集信ﾌｫｰﾏｯﾄ名称
-    Const P_CON_IDX_WORKKENSAKU_LASTRCV_TIME                         = 59  '最終集信日時
-    Const P_CON_IDX_WORKKENSAKU_SHUSHIN_END_DAY                      = 60  '集信終了日
-    Const P_CON_IDX_WORKKENSAKU_ROWNUMBER                            = 61  '行番号
-    Const P_CON_IDX_WORKKENSAKU_RIREKI_TAIOU_FLAG                    = 62  '集信履歴対応フラグ
+    Const P_CON_IDX_WORKKENSAKU_URIAGETICKETMASTER_RCV               = 53  'ﾏｽﾀ_売上ﾁｹｯﾄ
+    Const P_CON_IDX_WORKKENSAKU_MENUGROUPMASTER_RCV                  = 54  'ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ
+    Const P_CON_IDX_WORKKENSAKU_POSCUBE_REDUCED_TAX_RATE_FLAG        = 55  'poscube軽減税率対応ﾌﾗｸﾞ
+    Const P_CON_IDX_WORKKENSAKU_URIAGE_BASE_DATETIME                 = 56  '売上日判断基準日時
+    Const P_CON_IDX_WORKKENSAKU_LASTRCV_MAKERCD                      = 57  '最終集信ﾒｰｶｰCD
+    Const P_CON_IDX_WORKKENSAKU_LASTRCV_MAKERNAME                    = 58  '最終集信ﾒｰｶｰ名称
+    Const P_CON_IDX_WORKKENSAKU_LASTRCV_POSTYPE                      = 59  '最終集信POS種別
+    Const P_CON_IDX_WORKKENSAKU_LASTRCV_FORMATNAME                   = 60  '最終集信ﾌｫｰﾏｯﾄ名称
+    Const P_CON_IDX_WORKKENSAKU_LASTRCV_TIME                         = 61  '最終集信日時
+    Const P_CON_IDX_WORKKENSAKU_SHUSHIN_END_DAY                      = 62  '集信終了日
+    Const P_CON_IDX_WORKKENSAKU_ROWNUMBER                            = 63  '行番号
+    Const P_CON_IDX_WORKKENSAKU_RIREKI_TAIOU_FLAG                    = 64  '集信履歴対応フラグ
 
     '検索WORKテーブルタイトル（配列定義のためConstではなくDim使用）【修正POINT：実績項目追加】【修正POINT：詳細項目追加】
-    Dim aparrCsvTitle(61)
+    Dim aparrCsvTitle(63)
     aparrCsvTitle( 0) = "SESSIONID"
     aparrCsvTitle( 1) = "作成日時"
     aparrCsvTitle( 2) = "サーバー名"
@@ -1342,15 +1344,17 @@ Const P_CON_GAMEN_NO_MAX = 9
     aparrCsvTitle(50) = "ﾏｽﾀ_売上区分"
     aparrCsvTitle(51) = "ﾏｽﾀ_値引区分"
     aparrCsvTitle(52) = "ﾏｽﾀ_ｸﾚｼﾞｯﾄ会社"
-    aparrCsvTitle(53) = "poscube軽減税率対応ﾌﾗｸﾞ"
-    aparrCsvTitle(54) = "売上日判断基準日時"
-    aparrCsvTitle(55) = "最終集信ﾒｰｶｰCD"
-    aparrCsvTitle(56) = "最終集信ﾒｰｶｰ名称"
-    aparrCsvTitle(57) = "最終集信ﾌｫｰﾏｯﾄ番号"  '※POS種別
-    aparrCsvTitle(58) = "最終集信ﾌｫｰﾏｯﾄ名称"
-    aparrCsvTitle(59) = "最終集信日時"
-    aparrCsvTitle(60) = "集信終了日"
-    aparrCsvTitle(61) = "行番号"
+    aparrCsvTitle(53) = "ﾏｽﾀ_売上ﾁｹｯﾄ"
+    aparrCsvTitle(54) = "ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ"
+    aparrCsvTitle(55) = "poscube軽減税率対応ﾌﾗｸﾞ"
+    aparrCsvTitle(56) = "売上日判断基準日時"
+    aparrCsvTitle(57) = "最終集信ﾒｰｶｰCD"
+    aparrCsvTitle(58) = "最終集信ﾒｰｶｰ名称"
+    aparrCsvTitle(59) = "最終集信ﾌｫｰﾏｯﾄ番号"  '※POS種別
+    aparrCsvTitle(60) = "最終集信ﾌｫｰﾏｯﾄ名称"
+    aparrCsvTitle(61) = "最終集信日時"
+    aparrCsvTitle(62) = "集信終了日"
+    aparrCsvTitle(63) = "行番号"
 
 
     'CSVダウンロード時のファイル名
