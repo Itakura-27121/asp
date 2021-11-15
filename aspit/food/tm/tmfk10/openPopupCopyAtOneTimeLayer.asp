@@ -1030,6 +1030,8 @@ Function afInsertMasterKanri_Copy(byVal vIdx)
     xSql = xSql & "  , ﾕｰｻﾞID "
     xSql = xSql & "  , 更新日付 "
     xSql = xSql & "  , 売上日判断基準日時 "
+    xSql = xSql & "  , 売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ " 'TO-DO
+    xSql = xSql & "  , ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ " 'TO-DO
     xSql = xSql & ") "
     xSql = xSql & "SELECT "
     xSql = xSql & "    ? AS 企業CD "
@@ -1110,6 +1112,8 @@ Function afInsertMasterKanri_Copy(byVal vIdx)
     Call xParameterList.AddVarchar(Session("LogonID"), 8)   'ﾕｰｻﾞID
     Call xParameterList.AddVarchar(cfSetDatetime(), 19)     '更新日付
     xSql = xSql & "  , 売上日判断基準日時 "
+    xSql = xSql & "  , 売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ " 'to-do
+    xSql = xSql & "  , ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ " 'to-do
     xSql = xSql & "FROM M_売上ﾃﾞｰﾀ取込管理 WITH(NOLOCK) "
     xSql = xSql & "WHERE "
     xSql = xSql & "      企業CD = ? "

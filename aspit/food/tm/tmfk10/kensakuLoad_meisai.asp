@@ -331,6 +331,8 @@ Function afInsertWorkData()
     xSqlInsert = xSqlInsert & "  , 行番号 "
     xSqlInsert = xSqlInsert & "  , 集信履歴対応ﾌﾗｸﾞ "
     xSqlInsert = xSqlInsert & "  , 売上日判断基準日時 "
+    xSqlInsert = xSqlInsert & "  , ﾏｽﾀ_売上ﾁｹｯﾄ "  'TO-DO
+    xSqlInsert = xSqlInsert & "  , ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ "'TO-DO
     xSqlInsert = xSqlInsert & ") "
 
     'INSERT-SELECTのSELECT～FROM作成
@@ -406,6 +408,8 @@ Function afInsertWorkData()
     xSql = xSql & "  , 行番号 "
     xSql = xSql & "  , 集信履歴対応ﾌﾗｸﾞ "
     xSql = xSql & "  , 売上日判断基準日時 "
+    xSql = xSql & "  , ﾏｽﾀ_売上ﾁｹｯﾄ "    'TO-DO
+    xSql = xSql & "  , ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ "  'TO-DO
 
     xSql = xSql & " FROM ( "
 
@@ -663,7 +667,9 @@ Function afCreateSqlSelectConfiguredData(byRef rParameterList)
     xSqlSelect = xSqlSelect & "  , ISNULL(TBL_ﾌｫｰﾏｯﾄ.集信履歴対応ﾌﾗｸﾞ, 0) AS 集信履歴対応ﾌﾗｸﾞ "
     xSqlSelect = xSqlSelect & "  , ISNULL(M_店舗詳細.ASPITﾃﾞｰﾀ終了日付, '9999/99/99') AS ASPITﾃﾞｰﾀ終了日付 "
     xSqlSelect = xSqlSelect & "  , " & afCreateCaseDetail(xstrTorikomiAliasUnique_Detail, xstrTorikomiAliasCommon_Detail, "売上日判断基準日時", "売上日判断基準日時") & " AS 売上日判断基準日時 "
-
+    xSqlSelect = xSqlSelect & "  , " & afCreateCase(xstrTorikomiAliasUnique, xstrTorikomiAliasCommon, "売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ", "売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ") & " AS ﾏｽﾀ_売上ﾁｹｯﾄ " 'TO-DO
+    xSqlSelect = xSqlSelect & "  , " & afCreateCase(xstrTorikomiAliasUnique, xstrTorikomiAliasCommon, "ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ", "ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ") & " AS ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ" 'TO-DO
+    
     '【SQL文作成（FROM）】
     xSqlFrom = ""
     '主となるテーブルの取得（M_売上ﾃﾞｰﾀ取込管理および類似（NECI、端末番号企業店舗変換、ｼｽﾃﾑ連携企業変換）のテーブル）
@@ -853,7 +859,10 @@ Function afCreateSqlSelectConfiguredData_Zenten(byRef rParameterList)
     xSqlSelect = xSqlSelect & "  , ISNULL(TBL_ﾌｫｰﾏｯﾄ.集信履歴対応ﾌﾗｸﾞ, 0) AS 集信履歴対応ﾌﾗｸﾞ "
     xSqlSelect = xSqlSelect & "  , ISNULL(M_店舗詳細.ASPITﾃﾞｰﾀ終了日付, '9999/99/99') AS ASPITﾃﾞｰﾀ終了日付 "
     
-    xSqlSelect = xSqlSelect & "  , NULL AS 売上日判断基準日時 "
+    xSqlSelect = xSqlSelect & "  , NULL AS 売上日判断基準日時 " 
+    xSqlSelect = xSqlSelect & "  , NULL AS ﾏｽﾀ_売上ﾁｹｯﾄ " 'TO-DO
+    xSqlSelect = xSqlSelect & "  , NULL AS ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ "  'TO-DO
+
 
     '【SQL文作成（FROM）】
     xSqlFrom = ""
@@ -1018,7 +1027,10 @@ Function afCreateSqlSelectNotSet(byRef rParameterList)
     xSqlSelect = xSqlSelect & "  , 0                                     AS 集信履歴対応ﾌﾗｸﾞ "
     xSqlSelect = xSqlSelect & "  , ISNULL(M_店舗詳細.ASPITﾃﾞｰﾀ終了日付, '9999/99/99') AS ASPITﾃﾞｰﾀ終了日付 "
 
-    xSqlSelect = xSqlSelect & "  , 0 AS 売上日判断基準日時 "
+    xSqlSelect = xSqlSelect & "  , 0 AS 売上日判断基準日時 " 
+    xSqlSelect = xSqlSelect & "  , 0 AS ﾏｽﾀ_売上ﾁｹｯﾄ " 'TO-DO
+    xSqlSelect = xSqlSelect & "  , 0 AS ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ " 'TO-DO
+
 
     '【SQL文作成（FROM）】
     xSqlFrom = ""
@@ -1207,8 +1219,10 @@ Function afCreateSqlKigyoOnly(byVal vstrSql)
     xSql = xSql & "  , '' AS 集信終了日 "
     xSql = xSql & "  , 0 AS 行番号  "
     xSql = xSql & "  , 0 AS 集信履歴対応ﾌﾗｸﾞ  "
-    xSql = xSql & "  , 0 AS 売上日判断基準日時 "
-    xSql = xSql & "FROM ( " & vstrSql & ") AS TBL_GROUP "
+    xSql = xSql & "  , 0 AS 売上日判断基準日時 " 
+    xSql = xSql & "  , 0 AS ﾏｽﾀ_売上ﾁｹｯﾄ "   'TO-DO
+    xSql = xSql & "  , 0 AS ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ " 'TO-DO
+    xSql = xSql & "FROM ( " & vstrSql & ") AS TBL_GROUP "  
     xSql = xSql & "GROUP BY "
     xSql = xSql & "  SESSIONID "
     xSql = xSql & "  , 作成日時 "
@@ -1566,15 +1580,17 @@ Function afGetWorkDataList()
     xSql = xSql & ",[ﾏｽﾀ_売上区分]"           '27
     xSql = xSql & ",[ﾏｽﾀ_値引区分]"           '28
     xSql = xSql & ",[ﾏｽﾀ_ｸﾚｼﾞｯﾄ会社]"         '29
-    xSql = xSql & ",[最終集信ﾒｰｶｰ名称]"       '30
-    xSql = xSql & ",[最終集信ﾌｫｰﾏｯﾄ名称]"     '31
-    xSql = xSql & ",[最終集信日時]"           '32
+    xSql = xSql & ",[ﾏｽﾀ_売上ﾁｹｯﾄ]"           '30to-do　ここ
+    xSql = xSql & ",[ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ]"         '31to-do
+    xSql = xSql & ",[最終集信ﾒｰｶｰ名称]"       '32
+    xSql = xSql & ",[最終集信ﾌｫｰﾏｯﾄ名称]"     '33
+    xSql = xSql & ",[最終集信日時]"           '34
     xSql = xSql & ",CASE WHEN [最終集信日時] <> '' THEN '表示' "
     xSql = xSql & "      ELSE '' "             
-    xSql = xSql & " END AS 集信履歴表示 "     '33
-    xSql = xSql & ",[集信終了日]"             '34
-    xSql = xSql & ",[集信履歴対応ﾌﾗｸﾞ] "      '35
-    xSql = xSql & ",[経路CD]"                 '36 '登録画面へ渡す引数用
+    xSql = xSql & " END AS 集信履歴表示 "     '35
+    xSql = xSql & ",[集信終了日]"             '36
+    xSql = xSql & ",[集信履歴対応ﾌﾗｸﾞ] "      '37
+    xSql = xSql & ",[経路CD]"                 '38 '登録画面へ渡す引数用
 
     xSql = xSql & " FROM [WM_売上ﾃﾞｰﾀ取込検索] WITH(NOLOCK)"
     xSql = xSql & " WHERE [SESSIONID] = ?"
@@ -1983,7 +1999,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader()
     <td class="cell_header cell_center" rowspan="<% cwStr(xlngRowSpan) %>" style="width:40px" nowrap>設定<br />POS<br />機種名</td>
     <td class="cell_header cell_center" rowspan="<% cwStr(xlngRowSpan) %>" style="width:40px" nowrap>集信経路</td>
     <td class="cell_header cell_center" colspan="12" nowrap>データ種類（売上実績）</td>
-    <td class="cell_header cell_center" colspan="6"  nowrap>データ種類（マスタ）</td>
+    <td class="cell_header cell_center" colspan="8"  nowrap>データ種類（マスタ）</td>
     <td class="cell_header cell_center" rowspan="<% cwStr(xlngRowSpan) %>" style="width:60px" nowrap>最終集信<br />POS<br />メーカー</td>
     <td class="cell_header cell_center" rowspan="<% cwStr(xlngRowSpan) %>" style="width:70px" nowrap>最終集信<br />フォーマット</td>
     <td class="cell_header cell_center" rowspan="<% cwStr(xlngRowSpan) %>" style="width:60px" nowrap>最終集信<br />日時</td>
@@ -2011,6 +2027,8 @@ Sub asCreateHtml_MeisaiSearch_TableHeader()
     <td class="cell_header cell_center" style="width:30px" nowrap>売上<br />区分</td>
     <td class="cell_header cell_center" style="width:30px" nowrap>値引<br />区分</td>
     <td class="cell_header cell_center" style="width:30px" nowrap>ｸﾚ<br />ｼﾞｯﾄ<br />会社</td>
+    <td class="cell_header cell_center" style="width:30px" nowrap>売上<br />ﾁｹｯﾄ</td>
+    <td class="cell_header cell_center" style="width:30px" nowrap>ﾒﾆｭ-<br />ｸﾞﾙ<br />ｰﾌﾟ</td>
 </tr>
 <% End If %>
 <%
@@ -2057,13 +2075,19 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx, byRef rstrPreKigyoName)
     Const IDX_MASTER_PAY              = 27
     Const IDX_MASTER_DISCOUNT         = 28
     Const IDX_MASTER_CREDIT           = 29
-    Const IDX_RECEIVE_MAKER           = 30
-    Const IDX_RECEIVE_FORMAT          = 31
-    Const IDX_RECEIVE_LASTTIME        = 32
-    Const IDX_RECEIVE_LOG             = 33
-    Const IDX_ENDDAY                  = 34
-    Const IDX_RIREKI_TAIOU_FLAG       = 35
-    Const IDX_CONFIG_KEIROCD          = 36 '経路CD（引数用）
+    'xSql = xSql & ",[ﾏｽﾀ_売上ﾁｹｯﾄ]"           '30to-do ここ
+    'xSql = xSql & ",[ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ]"         '31to-do
+    Const IDX_MASTER_URIAGETICKET     = 30
+    Const IDX_MASTER_MENUGROUP        = 31
+
+    Const IDX_RECEIVE_MAKER           = 32 'to-do
+
+    Const IDX_RECEIVE_FORMAT          = 33
+    Const IDX_RECEIVE_LASTTIME        = 34
+    Const IDX_RECEIVE_LOG             = 35
+    Const IDX_ENDDAY                  = 36
+    Const IDX_RIREKI_TAIOU_FLAG       = 37
+    Const IDX_CONFIG_KEIROCD          = 38 '経路CD（引数用）
 %>
 <tr>
 <% If aplngYouto = P_CON_YOUTO_ALL Then %>
@@ -2197,6 +2221,12 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx, byRef rstrPreKigyoName)
         <% 'マスタ：ｸﾚｼﾞｯﾄ会社' %>
         <td class="cell_field cell_center" nowrap>
         </td>
+        <% 'マスタ：売上ﾁｹｯﾄ' %>
+        <td class="cell_field cell_center" nowrap>
+        </td>
+        <% 'マスタ：ﾒﾆｭｰｸﾞﾙｰﾌﾟ' %>
+        <td class="cell_field cell_center" nowrap>
+        </td>
     <% Else %>
         <% '全店準拠と未設定でない場合、それぞれ表示' %>
         <% '売上実績：時間別' %>
@@ -2272,6 +2302,15 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx, byRef rstrPreKigyoName)
         <td class="cell_field<% If cLng(apMeisaiDBResult.RecordTbl(IDX_MASTER_CREDIT, vIdx)) = P_CON_KUBUN_NOT_COVERED Then %>_gray<% End If %> cell_center" nowrap>
             <% cwStr(aparrKubunName(apMeisaiDBResult.RecordTbl(IDX_MASTER_CREDIT, vIdx))) %>
         </td>
+        <% 'マスタ：売上ﾁｹｯﾄ' %>
+        <td class="cell_field<% If cLng(apMeisaiDBResult.RecordTbl(IDX_MASTER_URIAGETICKET, vIdx)) = P_CON_KUBUN_NOT_COVERED Then %>_gray<% End If %> cell_center" nowrap>
+            <% cwStr(aparrKubunName(apMeisaiDBResult.RecordTbl(IDX_MASTER_URIAGETICKET, vIdx))) %>
+        </td>
+        <% 'マスタ：ﾒﾆｭｰｸﾞﾙｰﾌﾟ' %>
+        <td class="cell_field<% If cLng(apMeisaiDBResult.RecordTbl(IDX_MASTER_MENUGROUP, vIdx)) = P_CON_KUBUN_NOT_COVERED Then %>_gray<% End If %> cell_center" nowrap>
+            <% cwStr(aparrKubunName(apMeisaiDBResult.RecordTbl(IDX_MASTER_MENUGROUP, vIdx))) %>
+        </td>
+
 
     <% End If %>
 
