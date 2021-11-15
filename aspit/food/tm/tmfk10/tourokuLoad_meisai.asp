@@ -992,9 +992,8 @@ Function afGetMasterDataList(byval vKigyoCd, byval vTenpoCd, byval vPosType)
     xSql = xSql & "  , ISNULL(TBL_付加.[税種類設定ﾌﾗｸﾞ], 0)              AS 付加_税種類設定ﾌﾗｸﾞ "
     xSql = xSql & "  , ISNULL(TBL_付加.[新税種類開始日], '9999/99/99')   AS 付加_新税種類開始日 "
     xSql = xSql & "  , ISNULL(TBL_管理.[売上日判断基準日時], 0)          AS 管理_売上日判断基準日時 "
-    xSql = xSql & "  , ISNULL(TBL_管理.[売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ], 0)         AS 管理_売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ "'TO-DO
-    xSql = xSql & "  , ISNULL(TBL_管理.[ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ], 0)       AS 管理_ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ "'TO-DO
-
+    xSql = xSql & "  , ISNULL(TBL_管理.[売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ], 0)         AS 管理_売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ "
+    xSql = xSql & "  , ISNULL(TBL_管理.[ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ], 0)       AS 管理_ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ "
     xSql = xSql & " FROM [M_売上ﾃﾞｰﾀ取込管理_付加情報] TBL_付加 WITH(NOLOCK) "
     xSql = xSql & "   LEFT JOIN " & afGetSqlKanriByPosType(vPosType) & " TBL_管理 "
     xSql = xSql & "     ON TBL_付加.企業CD = TBL_管理.企業CD "
@@ -3245,8 +3244,8 @@ Function afInsertWorkKanri_FromMaster(byval vKigyoCd, byval vTenpoCd, byval vPos
     xSql = xSql & "  , 消費税端数処理 "
     xSql = xSql & "  , ﾏｽﾀﾃﾞｰﾀ連携済ﾌﾗｸﾞ "
     xSql = xSql & "  , 売上日判断基準日時 "
-    xSql = xSql & "  , 売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ " 'TO-DO
-    xSql = xSql & "  , ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ " 'TO-DO
+    xSql = xSql & "  , 売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ " 
+    xSql = xSql & "  , ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ " 
     xSql = xSql & ") "
     xSql = xSql & "SELECT TOP 1 "
     xSql = xSql & "  ? AS SessionID "
@@ -3321,8 +3320,8 @@ Function afInsertWorkKanri_FromMaster(byval vKigyoCd, byval vTenpoCd, byval vPos
     xSql = xSql & "  , 消費税端数処理 "
     xSql = xSql & "  , ﾏｽﾀﾃﾞｰﾀ連携済ﾌﾗｸﾞ "
     xSql = xSql & "  , 売上日判断基準日時 "
-    xSql = xSql & "  , 売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ " 'TO-DO
-    xSql = xSql & "  , ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ " 'TO-DO
+    xSql = xSql & "  , 売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ " 
+    xSql = xSql & "  , ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ "
     xSql = xSql & "FROM " & afGetSqlKanriByPosType(vPosType) & " TBL_管理 "
     xSql = xSql & "WHERE "
     xSql = xSql & "  企業CD = ? "

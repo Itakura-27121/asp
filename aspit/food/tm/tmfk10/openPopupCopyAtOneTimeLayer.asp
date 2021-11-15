@@ -1030,8 +1030,8 @@ Function afInsertMasterKanri_Copy(byVal vIdx)
     xSql = xSql & "  , Õ°»ÞID "
     xSql = xSql & "  , XV“ú•t "
     xSql = xSql & "  , ”„ã“ú”»’fŠî€“úŽž "
-    xSql = xSql & "  , ”„ãÁ¹¯ÄÏ½ÀŽæžÌ×¸Þ " 'TO-DO
-    xSql = xSql & "  , ÒÆ­°¸ÞÙ°ÌßÏ½ÀŽæžÌ×¸Þ " 'TO-DO
+    xSql = xSql & "  , ”„ãÁ¹¯ÄÏ½ÀŽæžÌ×¸Þ " 
+    xSql = xSql & "  , ÒÆ­°¸ÞÙ°ÌßÏ½ÀŽæžÌ×¸Þ " 
     xSql = xSql & ") "
     xSql = xSql & "SELECT "
     xSql = xSql & "    ? AS Šé‹ÆCD "
