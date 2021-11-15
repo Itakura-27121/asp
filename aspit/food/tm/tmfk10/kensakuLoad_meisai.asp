@@ -18,6 +18,7 @@ Response.Clear()
 '*              : Rev 17.11.21 No.17_067 TEC_POS サーバ優先時の仕様変更(s-721) by 吉村み
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
 '*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
+'*              : Rev 21.11.2  No.215 スマレジとの売上連携対応（s-1091） by 西野
 '************************************************************************
     
     Dim apstrTenpoMulti
@@ -331,8 +332,8 @@ Function afInsertWorkData()
     xSqlInsert = xSqlInsert & "  , 行番号 "
     xSqlInsert = xSqlInsert & "  , 集信履歴対応ﾌﾗｸﾞ "
     xSqlInsert = xSqlInsert & "  , 売上日判断基準日時 "
-    xSqlInsert = xSqlInsert & "  , ﾏｽﾀ_売上ﾁｹｯﾄ "  'TO-DO
-    xSqlInsert = xSqlInsert & "  , ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ "'TO-DO
+    xSqlInsert = xSqlInsert & "  , ﾏｽﾀ_売上ﾁｹｯﾄ "
+    xSqlInsert = xSqlInsert & "  , ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ "
     xSqlInsert = xSqlInsert & ") "
 
     'INSERT-SELECTのSELECT～FROM作成
@@ -408,8 +409,8 @@ Function afInsertWorkData()
     xSql = xSql & "  , 行番号 "
     xSql = xSql & "  , 集信履歴対応ﾌﾗｸﾞ "
     xSql = xSql & "  , 売上日判断基準日時 "
-    xSql = xSql & "  , ﾏｽﾀ_売上ﾁｹｯﾄ "    'TO-DO
-    xSql = xSql & "  , ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ "  'TO-DO
+    xSql = xSql & "  , ﾏｽﾀ_売上ﾁｹｯﾄ "
+    xSql = xSql & "  , ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ "
 
     xSql = xSql & " FROM ( "
 
@@ -1220,8 +1221,8 @@ Function afCreateSqlKigyoOnly(byVal vstrSql)
     xSql = xSql & "  , 0 AS 行番号  "
     xSql = xSql & "  , 0 AS 集信履歴対応ﾌﾗｸﾞ  "
     xSql = xSql & "  , 0 AS 売上日判断基準日時 " 
-    xSql = xSql & "  , 0 AS ﾏｽﾀ_売上ﾁｹｯﾄ "   'TO-DO
-    xSql = xSql & "  , 0 AS ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ " 'TO-DO
+    xSql = xSql & "  , 0 AS ﾏｽﾀ_売上ﾁｹｯﾄ "
+    xSql = xSql & "  , 0 AS ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ "
     xSql = xSql & "FROM ( " & vstrSql & ") AS TBL_GROUP "  
     xSql = xSql & "GROUP BY "
     xSql = xSql & "  SESSIONID "
@@ -1580,8 +1581,8 @@ Function afGetWorkDataList()
     xSql = xSql & ",[ﾏｽﾀ_売上区分]"           '27
     xSql = xSql & ",[ﾏｽﾀ_値引区分]"           '28
     xSql = xSql & ",[ﾏｽﾀ_ｸﾚｼﾞｯﾄ会社]"         '29
-    xSql = xSql & ",[ﾏｽﾀ_売上ﾁｹｯﾄ]"           '30to-do　ここ
-    xSql = xSql & ",[ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ]"         '31to-do
+    xSql = xSql & ",[ﾏｽﾀ_売上ﾁｹｯﾄ]"           '30
+    xSql = xSql & ",[ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ]"         '31
     xSql = xSql & ",[最終集信ﾒｰｶｰ名称]"       '32
     xSql = xSql & ",[最終集信ﾌｫｰﾏｯﾄ名称]"     '33
     xSql = xSql & ",[最終集信日時]"           '34
@@ -2075,13 +2076,9 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx, byRef rstrPreKigyoName)
     Const IDX_MASTER_PAY              = 27
     Const IDX_MASTER_DISCOUNT         = 28
     Const IDX_MASTER_CREDIT           = 29
-    'xSql = xSql & ",[ﾏｽﾀ_売上ﾁｹｯﾄ]"           '30to-do ここ
-    'xSql = xSql & ",[ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ]"         '31to-do
     Const IDX_MASTER_URIAGETICKET     = 30
     Const IDX_MASTER_MENUGROUP        = 31
-
-    Const IDX_RECEIVE_MAKER           = 32 'to-do
-
+    Const IDX_RECEIVE_MAKER           = 32
     Const IDX_RECEIVE_FORMAT          = 33
     Const IDX_RECEIVE_LASTTIME        = 34
     Const IDX_RECEIVE_LOG             = 35

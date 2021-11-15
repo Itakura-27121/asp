@@ -1276,8 +1276,8 @@ Const P_CON_GAMEN_NO_MAX = 9
     Const P_CON_IDX_WORKKENSAKU_URIAGEMASTER_RCV                     = 50  'ﾏｽﾀ_売上区分
     Const P_CON_IDX_WORKKENSAKU_NEBIKIMASTER_RCV                     = 51  'ﾏｽﾀ_値引区分
     Const P_CON_IDX_WORKKENSAKU_CREDITMASTER_RCV                     = 52  'ﾏｽﾀ_ｸﾚｼﾞｯﾄ会社
-    Const P_CON_IDX_WORKKENSAKU_URIAGETICKETMASTER_RCV               = 53  'ﾏｽﾀ_売上ﾁｹｯﾄ'to-do
-    Const P_CON_IDX_WORKKENSAKU_MENUGROUPMASTER_RCV                  = 54  'ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ'to-do
+    Const P_CON_IDX_WORKKENSAKU_URIAGETICKETMASTER_RCV               = 53  'ﾏｽﾀ_売上ﾁｹｯﾄ
+    Const P_CON_IDX_WORKKENSAKU_MENUGROUPMASTER_RCV                  = 54  'ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ
     Const P_CON_IDX_WORKKENSAKU_POSCUBE_REDUCED_TAX_RATE_FLAG        = 55  'poscube軽減税率対応ﾌﾗｸﾞ
     Const P_CON_IDX_WORKKENSAKU_URIAGE_BASE_DATETIME                 = 56  '売上日判断基準日時
     Const P_CON_IDX_WORKKENSAKU_LASTRCV_MAKERCD                      = 57  '最終集信ﾒｰｶｰCD
@@ -1290,7 +1290,7 @@ Const P_CON_GAMEN_NO_MAX = 9
     Const P_CON_IDX_WORKKENSAKU_RIREKI_TAIOU_FLAG                    = 64  '集信履歴対応フラグ
 
     '検索WORKテーブルタイトル（配列定義のためConstではなくDim使用）【修正POINT：実績項目追加】【修正POINT：詳細項目追加】
-    Dim aparrCsvTitle(63)'to-do61⇒63
+    Dim aparrCsvTitle(63)
     aparrCsvTitle( 0) = "SESSIONID"
     aparrCsvTitle( 1) = "作成日時"
     aparrCsvTitle( 2) = "サーバー名"
@@ -1344,8 +1344,8 @@ Const P_CON_GAMEN_NO_MAX = 9
     aparrCsvTitle(50) = "ﾏｽﾀ_売上区分"
     aparrCsvTitle(51) = "ﾏｽﾀ_値引区分"
     aparrCsvTitle(52) = "ﾏｽﾀ_ｸﾚｼﾞｯﾄ会社"
-    aparrCsvTitle(53) = "ﾏｽﾀ_売上ﾁｹｯﾄ"'to-do
-    aparrCsvTitle(54) = "ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ"'to-do
+    aparrCsvTitle(53) = "ﾏｽﾀ_売上ﾁｹｯﾄ"
+    aparrCsvTitle(54) = "ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ"
     aparrCsvTitle(55) = "poscube軽減税率対応ﾌﾗｸﾞ"
     aparrCsvTitle(56) = "売上日判断基準日時"
     aparrCsvTitle(57) = "最終集信ﾒｰｶｰCD"

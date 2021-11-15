@@ -1112,8 +1112,8 @@ Function afInsertMasterKanri_Copy(byVal vIdx)
     Call xParameterList.AddVarchar(Session("LogonID"), 8)   'Õ°»ŞID
     Call xParameterList.AddVarchar(cfSetDatetime(), 19)     'XV“ú•t
     xSql = xSql & "  , ”„ã“ú”»’fŠî€“ú "
-    xSql = xSql & "  , ”„ãÁ¹¯ÄÏ½ÀæÌ×¸Ş " 'to-do
-    xSql = xSql & "  , ÒÆ­°¸ŞÙ°ÌßÏ½ÀæÌ×¸Ş " 'to-do
+    xSql = xSql & "  , ”„ãÁ¹¯ÄÏ½ÀæÌ×¸Ş "
+    xSql = xSql & "  , ÒÆ­°¸ŞÙ°ÌßÏ½ÀæÌ×¸Ş "
     xSql = xSql & "FROM M_”„ãÃŞ°ÀæŠÇ— WITH(NOLOCK) "
     xSql = xSql & "WHERE "
     xSql = xSql & "      Šé‹ÆCD = ? "
