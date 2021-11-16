@@ -6,7 +6,14 @@
             <div class="divTitleBox3">「発注支援区分」</div>
         </div>
     </div>
-    <div class="divDescriptionFrame" style="margin-top: 10px;">
-        発注支援を使用する場合に、発注点発注などの発注支援区分を設定します。
+    <div class="divDescriptionFrame" style="margin-top: 10px; line-height:14px;">
+	発注支援を使用する場合、発注数の算出方式を設定します。<br/>
+	[発注点発注方式]<br/>
+	在庫数を基に発注数を算出する方式です。<br/>
+	<br/>
+	[週間必要数量発注方式] <br/>
+	在庫数、売上実績、売上予算などを基に一定期間の必要数を算出する方式です。 <br/>
+	<br/>
+	<span style="color:red;">※当項目の設定変更を希望される場合は、アスピットの担当営業までご相談ください。</span>
     </div>
 </div>

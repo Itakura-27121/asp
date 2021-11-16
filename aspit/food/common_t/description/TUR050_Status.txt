@@ -6,7 +6,7 @@
             <div class="divTitleBox3">「処理ｽﾃｰﾀｽ」の説明</div>
         </div>
     </div>
-    <div class="divDescriptionFrame" style="width:520px;margin-top: 10px;">
+    <div class="divDescriptionFrame" style="margin-top: 10px;">
     	「異常終了」となった場合は、ASPIT管理者にご連絡ください。<br>
     </div>
 </div>

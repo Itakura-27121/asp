@@ -1,4 +1,4 @@
-<div style="width:590px;min-height:470px;">
+<div style="width:550px;min-height:330px;">
 	<input type="hidden" class="LayerHeight" value="120">
     <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
     <div class="divTitleBox1">
@@ -6,7 +6,7 @@
             <div class="divTitleBox3">「明細出力内容」の説明</div>
         </div>
     </div>
-    <div class="divDescriptionFrame" style="width:570px;margin-top: 10px;">
+    <div class="divDescriptionFrame" style="margin-top: 10px;">
     	帳票の出力内容です。<br>
         &nbsp;・店舗合計<br>
         &nbsp;&nbsp;&nbsp;・・・店舗の合計金額を一覧で表示したい場合に選択してください。<br>
