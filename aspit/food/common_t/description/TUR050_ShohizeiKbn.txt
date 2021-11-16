@@ -1,4 +1,4 @@
-<div style="width:540px;min-height:300px;">
+<div style="width:540px;min-height:220px;">
 	<input type="hidden" class="LayerHeight" value="120">
     <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
     <div class="divTitleBox1">
@@ -6,7 +6,7 @@
             <div class="divTitleBox3">「消費税計算区分」の説明</div>
         </div>
     </div>
-    <div class="divDescriptionFrame" style="width:520px;margin-top: 10px;">
+    <div class="divDescriptionFrame" style="margin-top: 10px;">
     	外食企業側で設定されている消費税の計算区分です。<br>
         &nbsp;・企業単位<br>
         &nbsp;&nbsp;&nbsp;・・・企業の合計金額に消費税がかかります。<br><br>

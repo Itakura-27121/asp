@@ -1,4 +1,4 @@
-<div style="width:610px;min-height:460px;">
+<div style="width:610px;min-height:350px;">
 	<input type="hidden" class="LayerHeight" value="120">
     <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
     <div class="divTitleBox1">
@@ -6,7 +6,7 @@
             <div class="divTitleBox3">「買掛締」の説明</div>
         </div>
     </div>
-    <div class="divDescriptionFrame" style="width:590px;margin-top: 10px;">
+    <div class="divDescriptionFrame" style="margin-top: 10px;">
     	買掛締の状況を表示します。<br>
         &nbsp;・済<br>
         &nbsp;&nbsp;&nbsp;・・・出力対象期間末日時点が買掛締済みの場合に表示します。<br><br>

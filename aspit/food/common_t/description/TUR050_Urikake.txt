@@ -1,4 +1,4 @@
-<div style="width:420px;min-height:100px;">
+<div style="width:540px;min-height:100px;">
 	<input type="hidden" class="LayerHeight" value="120">
     <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
     <div class="divTitleBox1">
@@ -6,7 +6,7 @@
             <div class="divTitleBox3">「売掛金額」の説明</div>
         </div>
     </div>
-    <div class="divDescriptionFrame" style="width:400px;margin-top: 10px;">
+    <div class="divDescriptionFrame" style="margin-top: 10px;">
     	出荷確定した金額です。<br>
 		外税消費税額は含んでおりません。
     </div>

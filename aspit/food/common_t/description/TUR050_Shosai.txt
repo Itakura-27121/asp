@@ -6,7 +6,7 @@
             <div class="divTitleBox3">「詳細情報」の説明</div>
         </div>
     </div>
-    <div class="divDescriptionFrame" style="width:520px;margin-top: 10px;">
+    <div class="divDescriptionFrame" style="margin-top: 10px;">
     	検索設定参照を押すと、データ出力時の検索条件の確認ができます。<br>
     </div>
 </div>
