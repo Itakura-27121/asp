@@ -14,6 +14,7 @@ Response.Clear()
 '*  機能概要    : 明細更新処理時のajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.4 新規作成 by 力久
+'*              : Rev 21.11.18 No.215 スマレジとの売上連携対応（s-1091） by 鈴木
 '************************************************************************
     
     Dim aglngKigyoCD
@@ -145,7 +146,7 @@ Function afUpdateTable()
     Call xParameterList.AddNumeric(aglngKigyoCD, 8, 0) '企業CD
     Call xParameterList.AddNumeric(aglngTenpoCD, 4, 0) '店舗CD
     Call xParameterList.AddVarchar(agstrUriagebi, 19) '売上日
-    Call xParameterList.AddVarchar(agstrReceiptNo, 9) 'レシートNo
+    Call xParameterList.AddVarchar(agstrReceiptNo, 20) 'レシートNo
     Call xParameterList.AddVarchar(agstrKaikeiDate, 19) '会計日時
     Call xParameterList.AddVarchar(agstrRegisterNo, 13) 'レジNo
 
