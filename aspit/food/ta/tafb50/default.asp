@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 20.3.3 default.asp -->
+<!-- Rev 21.11.18 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*  XV—š—ð    : Rev 16.2.4 V‹Kì¬ by —Í‹v
 '*              : Rev 19.8.23  No.18_015 ŒyŒ¸Å—¦‘Î‰ž‡E”„ãŠÇ— by œA£
 '*              : Rev 20.3.3   No.73 iOS12,iOS13,iPadOS,Android9‘Î‰ž‚Ì‚½‚ß‚Ì‰üCis-1031jby “¡–{
+'*              : Rev 21.11.18 No.215 ƒXƒ}ƒŒƒW‚Æ‚Ì”„ã˜AŒg‘Î‰žis-1091j by —é–Ø
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tafb50/include_default.asp"-->

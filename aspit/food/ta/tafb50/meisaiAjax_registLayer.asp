@@ -15,6 +15,7 @@ Response.Clear()
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.4 新規作成 by 力久
 '*              : Rev 19.8.23  No.18_015 軽減税率対応⑥売上管理 by 廣瀬
+'*              : Rev 21.11.18 No.215 スマレジとの売上連携対応（s-1091） by 鈴木
 '************************************************************************
     
     Dim aglngKigyoCD
@@ -277,7 +278,7 @@ Function afGetReceiptInfo()
     xSql = xSql & "	  AND A_取消レシートHF.ﾚｼﾞNo = ? 	"
     Call xParameterList.AddVarchar(agRegisterNo, 13) 'レジNo
     xSql = xSql & "	  AND A_取消レシートHF.ﾚｼｰﾄNo = ? 	"
-    Call xParameterList.AddVarchar(agstrReceiptNo, 9) 'レシートNo
+    Call xParameterList.AddVarchar(agstrReceiptNo, 20) 'レシートNo
     xSql = xSql & "	GROUP BY	"
     xSql = xSql & "	  A_取消レシートHF.企業CD	"
     xSql = xSql & "	  , A_取消レシートHF.店舗CD	"
@@ -386,7 +387,7 @@ Function afGetMeisai()
     xSql = xSql & "	  AND A_取消レシートMF.ﾚｼﾞNo = ? 	"
     Call xParameterList.AddVarchar(agRegisterNo, 13) 'レジNo
     xSql = xSql & "	  AND A_取消レシートMF.ﾚｼｰﾄNo = ? 	"
-    Call xParameterList.AddVarchar(agstrReceiptNo, 9) 'レシートNo
+    Call xParameterList.AddVarchar(agstrReceiptNo, 20) 'レシートNo
 
     Set agReceiptInfoDataList = cfSelectArrayData(xSql, xParameterList, "afGetMeisai(meisaiAjax_registLayer.asp)")
     Select Case agReceiptInfoDataList.Code
@@ -446,7 +447,7 @@ Function afGetReason()
     xSql = xSql & "	  AND A_取消レシートHF.ﾚｼﾞNo = ? 	"
     Call xParameterList.AddVarchar(agRegisterNo, 13) 'レジNo
     xSql = xSql & "	  AND A_取消レシートHF.ﾚｼｰﾄNo = ? 	"
-    Call xParameterList.AddVarchar(agstrReceiptNo, 9) 'レシートNo
+    Call xParameterList.AddVarchar(agstrReceiptNo, 20) 'レシートNo
 
     Set agReceiptInfoDataList = cfSelectArrayData(xSql, xParameterList, "afGetReason(meisaiAjax_registLayer.asp)")
     Select Case agReceiptInfoDataList.Code
@@ -1005,13 +1006,12 @@ Function afMinusValueCheck(vValue)
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.4 新規作成 by 力久
 '************************************************************************
-
-    If  CLng(vValue) < 0 Then
-        afMinusValueCheck = "MinusValue"
-    Else
-        afMinusValueCheck = ""
+    afMinusValueCheck = ""
+    If Not IsNull(vValue) Then
+        If CLng(vValue) < 0 Then
+            afMinusValueCheck = "MinusValue"
+        End If
     End If
-
 End Function
 
 Sub asCreateHtml_MeisaiSearch_Error()
