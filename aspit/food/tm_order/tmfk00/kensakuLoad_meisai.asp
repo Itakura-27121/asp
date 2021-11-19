@@ -20,6 +20,7 @@ Response.Clear()
 '*              : Rev 19.9.24  No.19_026 レスポンス対応 by 川村
 '*              : Rev 20.5.25  No.154 店舗を基準に設定する場合の「使用選択設定」の表示制御(help-5587) by 川村
 '*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
+'*              : Rev 21.11.19 【保守対応】help-7186 食材使用可否取扱終了設定のヘルプ案内の表示 by 井上
 '************************************************************************
     
     '--------------------------------------------------------
@@ -3522,6 +3523,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Shokuzai_TenpoGyotai()
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.6 新規作成 by　八太
 '*              : Rev 18.9.26  No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
+'*              : Rev 21.11.19 【保守対応】help-7186 食材使用可否取扱終了設定のヘルプ案内の表示 by 井上
 '************************************************************************
     Dim xlngColspanSize
     If apstrWkComType = CON_HONBU And apblnEnabledZaiko Then
@@ -3581,7 +3583,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Shokuzai_TenpoGyotai()
 		    <table style="width:100%">
 		    <tr>
 			    <td class="cell_center" nowrap>
-				    <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Hacchu_Shiire')" style="color:white">
+				    <span style="color:white">
 					    発注・仕入
 				    </span>
 			    </td>
@@ -3597,7 +3599,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Shokuzai_TenpoGyotai()
 		    <table style="width:100%">
 		    <tr>
 			    <td class="cell_center" nowrap>
-				    <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Zaiko_Tanaoroshi')" style="color:white">
+				    <span style="color:white">
 					    在庫・棚卸
 				    </span>
 			    </td>
@@ -3613,7 +3615,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Shokuzai_TenpoGyotai()
 		    <table style="width:100%">
 		    <tr>
 			    <td class="cell_center" nowrap>
-				    <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Shokuzai')" style="color:white">
+				    <span style="color:white">
 					    食材の取扱終了日
 				    </span>
 			    </td>
@@ -3625,7 +3627,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Shokuzai_TenpoGyotai()
 		    <table style="width:100%">
 		    <tr>
 			    <td class="cell_center" nowrap>
-				    <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Shokuzai')" style="color:white">
+				    <span style="color:white">
 					    <% cwStr(cfIIf(apstrWkComType = CON_HONBU, "食材の取扱終了日", "食材の取扱終了日（未承認）")) %>
 				    </span>
 			    </td>
@@ -3642,7 +3644,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Shokuzai_TenpoGyotai()
 		    <table style="width:100%">
 		    <tr>
 			    <td class="cell_center" nowrap>
-				    <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Shiiresaki_Deal')" style="color:white">
+				    <span style="color:white">
 					    仕入先との取引終了日
 				    </span>
 			    </td>
@@ -3655,7 +3657,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Shokuzai_TenpoGyotai()
 		    <table style="width:100%">
 		    <tr>
 			    <td class="cell_center" nowrap>
-				    <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Shiiresaki_Deal')" style="color:white">
+				    <span style="color:white">
 					    店舗との取引終了日
 				    </span>
 			    </td>
@@ -3676,6 +3678,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Shokuzai_TenpoOnly()
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.6 新規作成 by　八太
 '*              : Rev 18.9.26  No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
+'*              : Rev 21.11.19 【保守対応】help-7186 食材使用可否取扱終了設定のヘルプ案内の表示 by 井上
 '************************************************************************
     Dim xlngColspanSize
     Dim xlngColspanSize_UseSelect
@@ -3784,7 +3787,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Shokuzai_TenpoOnly()
 
         <% If aplngGyotaiEndSiyoKubunValue = P_CON_GYOTAIBASE_SEARCH_CAN_USE Then %>
         <td class="cell_header2 cell_header_color_child cell_center cell_nopadding" nowrap>
-			<span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Zaiko_Tanaoroshi')" style="color:white">
+			<span style="color:white">
 				発注・仕入（業態）
 			</span>
         </td>
@@ -3793,7 +3796,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Shokuzai_TenpoOnly()
 		    <table style="width:100%">
 		    <tr>
 			    <td class="cell_center" nowrap>
-				    <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Hacchu_Shiire')" style="color:white">
+				    <span style="color:white">
 					    発注・仕入（店舗）
 				    </span>
 			    </td>
@@ -3816,7 +3819,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Shokuzai_TenpoOnly()
         <% If apblnEnabledZaiko And apstrWkComType = CON_HONBU Then %>
         <% If aplngGyotaiEndSiyoKubunValue = P_CON_GYOTAIBASE_SEARCH_CAN_USE Then %>
         <td class="cell_header2 cell_header_color_child cell_center cell_nopadding" nowrap>
-			<span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Zaiko_Tanaoroshi')" style="color:white">
+			<span style="color:white">
 				在庫・棚卸（業態）
 			</span>
         </td>
@@ -3825,7 +3828,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Shokuzai_TenpoOnly()
 		    <table style="width:100%">
 		    <tr>
 			    <td class="cell_center" nowrap>
-				    <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Zaiko_Tanaoroshi')" style="color:white">
+				    <span style="color:white">
 					    在庫・棚卸（店舗）
 				    </span>
 			    </td>
@@ -3841,7 +3844,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Shokuzai_TenpoOnly()
 		    <table style="width:100%">
 		    <tr>
 			    <td class="cell_center" nowrap>
-				    <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Shokuzai')" style="color:white">
+				    <span style="color:white">
 					    食材の取扱終了日
 				    </span>
 			    </td>
@@ -3853,7 +3856,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Shokuzai_TenpoOnly()
 		    <table style="width:100%">
 		    <tr>
 			    <td class="cell_center" nowrap>
-				    <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Shokuzai')" style="color:white">
+				    <span style="color:white">
 					    <% cwStr(cfIIf(apstrWkComType = CON_HONBU, "食材の取扱終了日", "食材の取扱終了日（未承認）")) %>
 				    </span>
 			    </td>
@@ -3869,7 +3872,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Shokuzai_TenpoOnly()
 		    <table style="width:100%">
 		    <tr>
 			    <td class="cell_center" nowrap>
-				    <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Shiiresaki_Deal')" style="color:white">
+				    <span style="color:white">
 					    <% cwStr(xstrEndTitle) %>
 				    </span>
 			    </td>
@@ -3889,6 +3892,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Shokuzai_GyotaiOnly()
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.6 新規作成 by　八太
 '*              : Rev 18.9.26  No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
+'*              : Rev 21.11.19 【保守対応】help-7186 食材使用可否取扱終了設定のヘルプ案内の表示 by 井上
 '************************************************************************
     Dim xlngColspanSize
 
@@ -3957,7 +3961,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Shokuzai_GyotaiOnly()
 		    <table style="width:100%">
 		    <tr>
 			    <td class="cell_center" nowrap>
-				    <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Hacchu_Shiire')" style="color:white">
+				    <span style="color:white">
 					    発注・仕入
 				    </span>
 			    </td>
@@ -3975,7 +3979,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Shokuzai_GyotaiOnly()
 		    <table style="width:100%">
 		    <tr>
 			    <td class="cell_center" nowrap>
-				    <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Zaiko_Tanaoroshi')" style="color:white">
+				    <span style="color:white">
 					    在庫・棚卸
 				    </span>
 			    </td>
@@ -3987,7 +3991,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Shokuzai_GyotaiOnly()
 	    </td>
 		<% End If %>
         <td class="cell_header2 cell_header_color_child cell_center cell_nopadding" style="width:85px" nowrap>
-			<span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Zaiko_Tanaoroshi')" style="color:white">
+			<span style="color:white">
 				店舗別詳細
 			</span>
         </td>
@@ -3996,7 +4000,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Shokuzai_GyotaiOnly()
 		    <table style="width:100%">
 		    <tr>
 			    <td class="cell_center" nowrap>
-				    <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Shokuzai')" style="color:white">
+				    <span style="color:white">
 					    食材の取扱終了日
 				    </span>
 			    </td>
@@ -4008,7 +4012,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Shokuzai_GyotaiOnly()
 		    <table style="width:100%">
 		    <tr>
 			    <td class="cell_center" nowrap>
-				    <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Shokuzai')" style="color:white">
+				    <span style="color:white">
 					    <% cwStr(cfIIf(apstrWkComType = CON_HONBU, "食材の取扱終了日", "食材の取扱終了日（未承認）")) %>
 				    </span>
 			    </td>
@@ -5117,6 +5121,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Gyotai()
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.6 新規作成 by　八太
 '*              : Rev 18.9.26  No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
+'*              : Rev 21.11.19 【保守対応】help-7186 食材使用可否取扱終了設定のヘルプ案内の表示 by 井上
 '************************************************************************
     Dim xlngColSpanSize
 
@@ -5186,7 +5191,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Gyotai()
 		    <table style="width:100%">
 		    <tr>
 			    <td class="cell_center" nowrap>
-				    <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Hacchu_Shiire')" style="color:white">
+				    <span style="color:white">
 					    発注・仕入
 				    </span>
 			    </td>
@@ -5203,7 +5208,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Gyotai()
 		    <table style="width:100%">
 		    <tr>
 			    <td class="cell_center" nowrap>
-				    <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Zaiko_Tanaoroshi')" style="color:white">
+				    <span style="color:white">
 					    在庫・棚卸
 				    </span>
 			    </td>
@@ -5216,7 +5221,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Gyotai()
         <% End If %>
 
         <td class="cell_header2 cell_header_color_child cell_center cell_nopadding" style="width:85px" nowrap>
-			<span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Zaiko_Tanaoroshi')" style="color:white">
+			<span style="color:white">
 				店舗別詳細
 			</span>
         </td>
@@ -5225,7 +5230,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Gyotai()
 		    <table style="width:100%">
 		    <tr>
 			    <td class="cell_center" nowrap>
-				    <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Shokuzai')" style="color:white">
+				    <span style="color:white">
 					    食材の取扱終了日
 				    </span>
 			    </td>
@@ -5237,7 +5242,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Gyotai()
 		    <table style="width:100%">
 		    <tr>
 			    <td class="cell_center" nowrap>
-				    <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Shokuzai')" style="color:white">
+				    <span style="color:white">
 					    <% cwStr(cfIIf(apstrWkComType = CON_HONBU, "食材の取扱終了日", "食材の取扱終了日（未承認）")) %>
 				    </span>
 			    </td>
@@ -5562,6 +5567,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Tenpo()
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.6 新規作成 by　八太
 '*              : Rev 18.9.26  No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
+'*              : Rev 21.11.19 【保守対応】help-7186 食材使用可否取扱終了設定のヘルプ案内の表示 by 井上
 '************************************************************************
     Dim xlngColSpanSize
     Dim xlngColSpanSize_UseSelect
@@ -5673,7 +5679,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Tenpo()
 		    <table style="width:100%">
 		    <tr>
 			    <td class="cell_center" nowrap>
-				    <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Hacchu_Shiire')" style="color:white">
+				    <span style="color:white">
 					    発注・仕入（店舗）
 				    </span>
 			    </td>
@@ -5692,7 +5698,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Tenpo()
 		    <table style="width:100%">
 		    <tr>
 			    <td class="cell_center" nowrap>
-				    <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Zaiko_Tanaoroshi')" style="color:white">
+				    <span style="color:white">
 					    在庫・棚卸（店舗）
 				    </span>
 			    </td>
@@ -5708,7 +5714,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Tenpo()
 		    <table style="width:100%">
 		    <tr>
 			    <td class="cell_center" nowrap>
-				    <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Shokuzai')" style="color:white">
+				    <span style="color:white">
 					    食材の取扱終了日
 				    </span>
 			    </td>
@@ -5720,7 +5726,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Tenpo()
 		    <table style="width:100%">
 		    <tr>
 			    <td class="cell_center" nowrap>
-				    <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Shokuzai')" style="color:white">
+				    <span style="color:white">
 					    <% cwStr(cfIIf(apstrWkComType = CON_HONBU, "食材の取扱終了日", "食材の取扱終了日（未承認）")) %>
 				    </span>
 			    </td>
@@ -5732,7 +5738,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Tenpo()
 		    <table style="width:100%">
 		    <tr>
 			    <td class="cell_center" nowrap>
-				    <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Shokuzai')" style="color:white">
+				    <span style="color:white">
 					    仕入先との取引終了日
 				    </span>
 			    </td>
@@ -5744,7 +5750,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader_Tenpo()
 		    <table style="width:100%">
 		    <tr>
 			    <td class="cell_center" nowrap>
-				    <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TMFK00_EndDate_Shokuzai')" style="color:white">
+				    <span style="color:white">
 					    店舗との取引終了日
 				    </span>
 			    </td>
