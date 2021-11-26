@@ -12,19 +12,19 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../../../food/common_t/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : list.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 検索条件を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/08/07 Ver 001 版数を001とする  by 山村  
-'*                : 2005/09/13 Rev 5.9.22 締制御機能追加に対応 by 安倍
-'*                : 2007/02/13 Rev 7.2.13 特定単価UP対応,日給対応 by 山村
-'*				  : 2010/10/06 Rev 10.10.6 ｴﾗｰ時背景色変更 by 神田
-'*				  : 2010/11/22 Rev 10.11.22 閉店店舗対応 by 土井
-'*  　　　　　　　: 2011/02/09 Rev 11.2.9 FCジー機能でエラー表示をした際に検索なしとなる不具合 by M.Iiduka
-'*				  : 2011/09/05 Rev 11.9.5 勤怠応援先人件費対応 by 橋本
-'*　　　　　      : 2011/10/20 Rev 11.10.20 締制御されているラベル項目に対してシフト反映のバグ修正(社員とPAとで制御が異なる) by M.Iiduka
-'*  　　　　　　　: Rev 12.10.27 時間は小数第3位で四捨五入するように修正 by 神田
+'*  ファイル名  : list.asp
+'*  機能概要    : 検索条件を表示
+'*  備考        :
+'*  更新履歴    : 2001/08/07 Ver 001 版数を001とする  by 山村
+'*              : Rev 5.9.22   締制御機能追加に対応 by 安倍
+'*              : Rev 7.2.13   特定単価UP対応,日給対応 by 山村
+'*              : Rev 10.10.6  ｴﾗｰ時背景色変更 by 神田
+'*              : Rev 10.11.22 閉店店舗対応 by 土井
+'*              : Rev 11.2.9   FCジー機能でエラー表示をした際に検索なしとなる不具合 by M.Iiduka
+'*              : Rev 11.9.5   勤怠応援先人件費対応 by 橋本
+'*              : Rev 11.10.20 締制御されているラベル項目に対してシフト反映のバグ修正(社員とPAとで制御が異なる) by M.Iiduka
+'*              : Rev 12.10.27 時間は小数第3位で四捨五入するように修正 by 神田
+'*              : Rev 21.11.26 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 %>
 
@@ -33,6 +33,12 @@ Response.Charset = "Shift_JIS"
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
 <link rel="StyleSheet" type="text/css" href="<% = WORK_STYLESHEET %>">
+<style>
+.list-table td {
+    white-space: normal;
+    word-break: break-all;
+}
+</style>
 <script type="text/javascript" src="../../../food/common/javascript/jquery.js"></script>
 <script Language="JavaScript">
 <!--
@@ -1525,16 +1531,15 @@ End Function
 <%
 Sub asEditHTML_ERROR()
 '************************************************************************
-'*  関数名　　: asEditHTML_ERROR 
-'*  版数　　　: 001
-'*  機能概要　: HTML文作成(エラーデータ)
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2001/08/20 Ver 001 版数を001とする  by 山村
-'*            : 2005/09/14 Rev5.9.22 勤怠締制御機能追加に対応 by 安倍
-'*			  : 2010/10/06 Rev 10.10.6 ｴﾗｰ時背景色変更 by 神田
-'*			  : 2011/09/05 Rev 11.9.5  勤怠応援先人件費対応 by 橋本
+'*  関数名      : asEditHTML_ERROR 
+'*  機能概要    : HTML文作成(エラーデータ)
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2001/08/20 Ver 001 版数を001とする  by 山村
+'*              : Rev 5.9.22   勤怠締制御機能追加に対応 by 安倍
+'*              : Rev 10.10.6  ｴﾗｰ時背景色変更 by 神田
+'*              : Rev 11.9.5   勤怠応援先人件費対応 by 橋本
+'*              : Rev 21.11.26 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 Dim apintIdx	'ﾙｰﾌﾟｶｳﾝﾀ
 Dim apintWidth	'ﾃｰﾌﾞﾙｾﾙ幅
@@ -1573,51 +1578,52 @@ Dim apstrJava
 	<center>
 	<div id="divList">
 	<table width="973px" border="0" height="90%">
-	<tr height="46px"><td>
+	<tr height="46px">
+	<td>
 		<div id="Layer_Top" style="position:absolute; width:100%; height:100%; z-index:1;top: 5px;">
 		<table width="950px" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor=<% = WORK_TABLE_BORDERCOLOR %> 
-			 bordercolordark=<% = WORK_TABLE_BORDERCOLORDARK %> bordercolorlight=<% = WORK_TABLE_BORDERCOLORLIGHT %>>
+			 bordercolordark=<% = WORK_TABLE_BORDERCOLORDARK %> bordercolorlight=<% = WORK_TABLE_BORDERCOLORLIGHT %>
+			 class="list-table">
 		<tr height="13" align="center" bgcolor=<% = WORK_TABLE_TITLE %>>
-			<td nowrap width="8%"><font color=white>年月</font></td>
-			<td nowrap width="11%"><font color=white>従業員コード</font></td>
-			<td nowrap width="2%" rowspan=2><font color=white>従<br>区</font></td>
-			<td nowrap width="6%" rowspan=2><a href="javascript:afOpenWindow();"><font color=yellow>勤務<br>区分</font></a></td>
-			<td nowrap width="6%" rowspan=2><font color=white>出勤</font></td>
-			<td nowrap width="6%" rowspan=2><font color=white>退勤</font></td>
-			<td nowrap width="12%" colspan=2><font color=white>休憩①</font></td>
-			<td nowrap width="12%" colspan=2><font color=white>休憩②</font></td>
-			<td nowrap width="12%" colspan=2><font color=white>休憩③</font></td>
-			<td nowrap width="20%" colspan=4><font color=white>単価時間</font></td>
-			<td nowrap width="5%" rowspan=2><font color=white>実労<br>時間</font></td>
-			
-		<!--ins-sta Ver 5.3.9 by nishimura -->
-			<td nowrap width="40px" rowspan=2><font color=white><% =agCntNm(1) %></font></td>
-			<td nowrap width="40px" rowspan=2><font color=white><% =agCntNm(2) %></font></td>
-			<td nowrap width="40px" rowspan=2><font color=white><% =agCntNm(3) %></font></td>
-		<!--ins-end Ver 5.3.9 -->
-						
-			</tr>
+			<td width="57px"><font color=white>年月</font></td>
+			<td width="*"><font color=white>従業員コード</font></td>
+			<td width="14px" rowspan=2><font color=white>従<br>区</font></td>
+			<td width="44px" rowspan=2><a href="javascript:afOpenWindow();"><font color=yellow>勤務<br>区分</font></a></td>
+			<td width="44px" rowspan=2><font color=white>出勤</font></td>
+			<td width="44px" rowspan=2><font color=white>退勤</font></td>
+			<td width="*" colspan=2><font color=white>休憩①</font></td>
+			<td width="*" colspan=2><font color=white>休憩②</font></td>
+			<td width="*" colspan=2><font color=white>休憩③</font></td>
+			<td width="*" colspan=4><font color=white>単価時間</font></td>
+			<td width="33px" rowspan=2><font color=white>実労<br>時間</font></td>
+			<td width="40px" rowspan=2><font color=white><% =agCntNm(1) %></font></td>
+			<td width="40px" rowspan=2><font color=white><% =agCntNm(2) %></font></td>
+			<td width="40px" rowspan=2><font color=white><% =agCntNm(3) %></font></td>
+		</tr>
 		<tr height="13px" align="center" bgcolor=<% = WORK_TABLE_TITLE %>>
-			<td nowrap width="8%"><font color=white>日付</font></td>
-			<td nowrap width="11%"><font color=white>氏名</font></td>
-			<td nowrap width="6%"><font color=white>開始</font></td>
-			<td nowrap width="6%"><font color=white>終了</font></td>
-			<td nowrap width="6%"><font color=white>開始</font></td>
-			<td nowrap width="6%"><font color=white>終了</font></td>
-			<td nowrap width="6%"><font color=white>開始</font></td>
-			<td nowrap width="6%"><font color=white>終了</font></td>
-			<td nowrap width="5%"><font color=white>①</font></td>
-			<td nowrap width="5%"><font color=white>②</font></td>
-			<td nowrap width="5%"><font color=white>③</font></td>
-			<td nowrap width="5%"><font color=white>④</font></td>
-			
-			</tr>
-		</table></div></td></tr>
-	<tr><td>
-		<div id="Layer_Bottom" style="position:absolute; width:100%; height:100%; overflow: auto;z-index:1; top: 45px;">
+			<td width="57px"><font color=white>日付</font></td>
+			<td width="*"><font color=white>氏名</font></td>
+			<td width="44px"><font color=white>開始</font></td>
+			<td width="44px"><font color=white>終了</font></td>
+			<td width="44px"><font color=white>開始</font></td>
+			<td width="44px"><font color=white>終了</font></td>
+			<td width="44px"><font color=white>開始</font></td>
+			<td width="44px"><font color=white>終了</font></td>
+			<td width="33px"><font color=white>①</font></td>
+			<td width="33px"><font color=white>②</font></td>
+			<td width="33px"><font color=white>③</font></td>
+			<td width="33px"><font color=white>④</font></td>
+		</tr>
+		</table>
+		</div>
+	</td>
+	</tr>
+	<tr>
+	<td>
+		<div id="Layer_Bottom" style="position:absolute; width:967px; height:90%; overflow-y: auto;z-index:1; top: 45px;">
 		<table width="950px" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor=<% = WORK_TABLE_BORDERCOLOR %> 
-			 bordercolordark=<% = WORK_TABLE_BORDERCOLORDARK %> bordercolorlight=<% = WORK_TABLE_BORDERCOLORLIGHT %>>
-		<!--<form name="frmUpdate" method="post" action="update.asp" target="_self">-->
+			 bordercolordark=<% = WORK_TABLE_BORDERCOLORDARK %> bordercolorlight=<% = WORK_TABLE_BORDERCOLORLIGHT %>
+			 class="list-table">
 		<form id="frmUpdate" name="frmUpdate" method="post" action="update.asp" target="_self">
 		<!--明細部-->
 <%	'データの数分ﾙｰﾌﾟ
@@ -1678,32 +1684,29 @@ Dim apstrJava
 			end if
 		End If
 		%>
-			<tr align="left" nowrap ><%
+			<tr align="left" ><%
 
 '			if cint(agstrInf(23,apintIdx))=1 then%>
-<!--			<tr align="left" nowrap bgcolor=Khaki >	-->
+<!--			<tr align="left" bgcolor=Khaki >	-->
 			<%
 '			else%>
-<!--			<tr align="left" nowrap bgcolor=<%'=WORK_TABLE_FIELD%> >		-->
+<!--			<tr align="left" bgcolor=<%'=WORK_TABLE_FIELD%> >		-->
 			<%
 '			end if
 '--chg end Rev 10.10.6---
 
 
 		%>
-			<td nowrap align="left" width="8%" rowspan="2"><%=left(agstrInf(0,apintIdx),7)%><br><%=right(agstrInf(0,apintIdx),2)%>日(<%=Format(agstrInf(0,apintIdx),"aaa")%>)
+			<td width="57px" align="left" rowspan="2"><%=left(agstrInf(0,apintIdx),7)%><br><%=right(agstrInf(0,apintIdx),2)%>日(<%=Format(agstrInf(0,apintIdx),"aaa")%>)
 				<input type="hidden" name="hidUpCtrl" value="0">
 				<input type="hidden" id="hidWorkDate<%=apintIdx%>" name="hidWorkDate" value="<%=agstrInf(0,apintIdx)%>">
 				<input type="hidden" name="hidOuenFlg" value="<%=agstrInf(23,apintIdx)%>"></td>
-			<td width="11%" align="right"><%=agstrInf(1,apintIdx)%>
-				<!--<input type="hidden" name="hidSyainCd" value="<%=agstrInf(1,apintIdx)%>">-->
+			<td width="*" align="right"><%=agstrInf(1,apintIdx)%>
 				<input type="hidden" id="hidSyainCd<%=apintIdx%>" name="hidSyainCd" value="<%=agstrInf(1,apintIdx)%>">
 			</td>
-			<td nowrap align="center" rowspan="2" width="2%"><%=agstrInf(3,apintIdx)%></td>
-			<!--<td nowrap width="6%" rowspan="2"><input type="<%=apstrTextPty%>" name="txtKinmKbn" style="width:13px; text-align:right" onblur="afKinmuKbn(this.value,<%=apintIdx%>);frmCommand.hidLine.value=<%=apintIdx%>;"
-					   value="<%=agstrInf(4,apintIdx)%>" maxlength="1" onfocus="this.focus();if(frmCommand.hidLine.value!=<%=apintIdx%>){afSaikeisan(frmCommand.hidLine.value);}"><font id="idKbn"><%=agstrKinmKbn(cint(agstrInf(4,apintIdx)))%></font>-->
-			<td nowrap width="6%" rowspan="2">
-				<input type="<%=apstrTextPty%>" id="txtKinmKbn<%=apintIdx%>" name="txtKinmKbn" style="width:13px; text-align:right;"
+			<td width="14px" align="center" rowspan="2"><%=agstrInf(3,apintIdx)%></td>
+			<td width="44px" rowspan="2">
+				<input type="<%=apstrTextPty%>" id="txtKinmKbn<%=apintIdx%>" name="txtKinmKbn" style="width:14px; text-align:right;"
 				 onblur="afKinmuKbn(this.value,<%=apintIdx%>);frmCommand.hidLine.value=<%=apintIdx%>;"
 			     value="<%=agstrInf(4,apintIdx)%>"
 			     maxlength="1" onfocus="this.focus();if(frmCommand.hidLine.value!=<%=apintIdx%>){afSaikeisan(frmCommand.hidLine.value);}"><font id="idKbn"><%=agstrKinmKbn(cint(agstrInf(4,apintIdx)))%></font>
@@ -1711,7 +1714,7 @@ Dim apstrJava
 				<input type="hidden" id="hidKinmKbn<%=apintIdx%>" name="hidKinmKbn" 
 				 value="<%=agstrInf(4,apintIdx)%>">
 			</td>
-			<td nowrap width="6%" rowspan="2">
+			<td width="44px" rowspan="2">
 				<% if apstrTextPty = "hidden" then%>
 				<%= agstrInf(5,apintIdx)%>
 				<% end if %>
@@ -1744,7 +1747,7 @@ Dim apstrJava
 				<input type="hidden" id="hidRestFull3_<%=apintIdx%>" name="hidRestFull3" value="<%=agstrInf(20,apintIdx)%>">
 				<% 'ins-end Rev 5.3.9 %>				
 				</td>
-			<td nowrap width="6%" rowspan="2">
+			<td width="44px" rowspan="2">
 				<% if apstrTextPty = "hidden" then%>
 				<%= agstrInf(6,apintIdx)%>
 				<% end if %>
@@ -1754,7 +1757,7 @@ Dim apstrJava
 				 onblur="if(afTimeRound(this,<%=agstrRndSyukkin%>,<%=KIRISUTE%>)){afKbnSet(<%=apintIdx%>);frmCommand.hidLine.value=<%=apintIdx%>;}">
 				<input type="hidden" name="hidTaikin" value="<%=agstrInf(6,apintIdx)%>">
 			</td>
-			<td nowrap width="6%" rowspan="2">
+			<td width="44px" rowspan="2">
 				<% if apstrTextPty = "hidden" then%>
 				<%= agstrInf(7,apintIdx)%>
 				<% end if %>
@@ -1763,7 +1766,7 @@ Dim apstrJava
 				 maxlength="5" onfocus="this.focus();if(frmCommand.hidLine.value!=<%=apintIdx%>){afSaikeisan(frmCommand.hidLine.value);}"
 				 onblur="if(afTimeRound(this,<%=agstrRndRest%>,<%=KIRISUTE%>)){frmCommand.hidLine.value=<%=apintIdx%>;}">
 				<input type="hidden" name="hidRest1S" value="<%=agstrInf(7,apintIdx)%>"></td>
-			<td nowrap width="6%" rowspan="2">
+			<td width="44px" rowspan="2">
 				<% if apstrTextPty = "hidden" then%>
 				<%= agstrInf(8,apintIdx)%>
 				<% end if %>
@@ -1772,7 +1775,7 @@ Dim apstrJava
 				 maxlength="5" onfocus="this.focus();if(frmCommand.hidLine.value!=<%=apintIdx%>){afSaikeisan(frmCommand.hidLine.value);}"
 				 onblur="if(afTimeRound(this,<%=agstrRndRest%>,<%=KIRIAGE%>)){frmCommand.hidLine.value=<%=apintIdx%>;}">
 				<input type="hidden" name="hidRest1E" value="<%=agstrInf(8,apintIdx)%>"></td>
-			<td nowrap width="6%" rowspan="2">
+			<td width="44px" rowspan="2">
 				<% if apstrTextPty = "hidden" then%>
 				<%= agstrInf(9,apintIdx)%>
 				<% end if %>
@@ -1781,7 +1784,7 @@ Dim apstrJava
 				 maxlength="5" onfocus="this.focus();if(frmCommand.hidLine.value!=<%=apintIdx%>){afSaikeisan(frmCommand.hidLine.value);}"
 				 onblur="if(afTimeRound(this,<%=agstrRndRest%>,<%=KIRISUTE%>)){frmCommand.hidLine.value=<%=apintIdx%>;}">
 				<input type="hidden" name="hidRest2S" value="<%=agstrInf(9,apintIdx)%>"></td>
-			<td nowrap width="6%" rowspan="2">
+			<td width="44px" rowspan="2">
 				<% if apstrTextPty = "hidden" then%>
 				<%= agstrInf(10,apintIdx)%>
 				<% end if %>
@@ -1790,7 +1793,7 @@ Dim apstrJava
 				 maxlength="5" onfocus="this.focus();if(frmCommand.hidLine.value!=<%=apintIdx%>){afSaikeisan(frmCommand.hidLine.value);}"
 				 onblur="if(afTimeRound(this,<%=agstrRndRest%>,<%=KIRIAGE%>)){frmCommand.hidLine.value=<%=apintIdx%>;}">
 				<input type="hidden" name="hidRest2E" value="<%=agstrInf(10,apintIdx)%>"></td>
-			<td nowrap width="6%" rowspan="2">
+			<td width="44px" rowspan="2">
 				<% if apstrTextPty = "hidden" then%>
 				<%= agstrInf(11,apintIdx)%>
 				<% end if %>
@@ -1799,7 +1802,7 @@ Dim apstrJava
 				 maxlength="5" onfocus="this.focus();if(frmCommand.hidLine.value!=<%=apintIdx%>){afSaikeisan(frmCommand.hidLine.value);}"
 				 onblur="if(afTimeRound(this,<%=agstrRndRest%>,<%=KIRISUTE%>)){frmCommand.hidLine.value=<%=apintIdx%>;}">
 				<input type="hidden" name="hidRest3S" value="<%=agstrInf(11,apintIdx)%>"></td>
-			<td nowrap width="6%" rowspan="2">
+			<td width="44px" rowspan="2">
 				<% if apstrTextPty = "hidden" then%>
 				<%= agstrInf(12,apintIdx)%>
 				<% end if %>
@@ -1809,35 +1812,35 @@ Dim apstrJava
 				 onblur="if(afTimeRound(this,<%=agstrRndRest%>,<%=KIRIAGE%>)){frmCommand.hidLine.value=<%=apintIdx%>;}">
 				<input type="hidden" name="hidRest3E" value="<%=agstrInf(12,apintIdx)%>">
 		<%	if apIdTan(1) =0 then		
-		%>			<td nowrap align="right" width="5%" id="idTanka1" rowspan="2">&nbsp;</td>
+		%>	<td width="33px" align="right" id="idTanka1" rowspan="2">&nbsp;</td>
 		<%	else 
-		%>			<td nowrap align="right" width="5%" id="idTanka1" rowspan="2"><%=FormatNumber(apIdTan(1),2,-1,0,-1)%></td>
+		%>	<td width="33px" align="right" id="idTanka1" rowspan="2"><%=FormatNumber(apIdTan(1),2,-1,0,-1)%></td>
 		<%	end if	
 			if apIdTan(2)=0 then		
-		%>			<td nowrap align="right" width="5%" id="idTanka2" rowspan="2">&nbsp;</td>
+		%>	<td width="33px" align="right" id="idTanka2" rowspan="2">&nbsp;</td>
 		<%	else
-		%>			<td nowrap align="right" width="5%" id="idTanka2" rowspan="2"><%=FormatNumber(apIdTan(2),2,-1,0,-1)%></td>
+		%>	<td width="33px" align="right" id="idTanka2" rowspan="2"><%=FormatNumber(apIdTan(2),2,-1,0,-1)%></td>
 		<%	end if	
 			if apIdTan(3)=0 then		
-		%>			<td nowrap align="right" width="5%" id="idTanka3" rowspan="2">&nbsp;</td>
+		%>	<td width="33px" align="right" id="idTanka3" rowspan="2">&nbsp;</td>
 		<%	else
-		%>			<td nowrap align="right" width="5%" id="idTanka3" rowspan="2"><%=FormatNumber(apIdTan(3),2,-1,0,-1)%></td>
+		%>	<td width="33px" align="right" id="idTanka3" rowspan="2"><%=FormatNumber(apIdTan(3),2,-1,0,-1)%></td>
 		<%	end if	
 			if apIdTan(4)=0 then		
-		%>			<td nowrap align="right" width="5%" id="idTanka4" rowspan="2">&nbsp;</td>
+		%>	<td width="33px" align="right" id="idTanka4" rowspan="2">&nbsp;</td>
 		<%	else
-		%>			<td nowrap align="right" width="5%" id="idTanka4" rowspan="2"><%=FormatNumber(apIdTan(4),2,-1,0,-1)%></td>
+		%>	<td width="33px" align="right" id="idTanka4" rowspan="2"><%=FormatNumber(apIdTan(4),2,-1,0,-1)%></td>
 		<%	end if	
 			if apIdTan(5)=0 then		
-		%>			<td nowrap align="right" width="5%" id="idJitudo" rowspan="2">&nbsp;</td>
+		%>	<td width="33px" align="right" id="idJitudo" rowspan="2">&nbsp;</td>
 		<%	else
-		%>			<td nowrap align="right" width="5%" id="idJitudo" rowspan="2"><%=FormatNumber(apIdTan(5),2,-1,0,-1)%></td>
+		%>	<td width="33px" align="right" id="idJitudo" rowspan="2"><%=FormatNumber(apIdTan(5),2,-1,0,-1)%></td>
 		<%	end if	
 %>		
 		
 <% 'ins-end Rev 5.3.9 by nishimura 項目追加(ｶｳﾝﾄ１～３・単価時間１～４、区分、UP幅、深夜区分１～４、残業時間区分、残業UP幅) %>
 	<% for apintCntIdx = 1 to 3 %>
-		<td nowrap width="40px" align="center" rowspan="2">
+		<td width="40px" align="center" rowspan="2">
 		<% if IsNull(agstrInf(24 + apintCntIdx,apintIdx)) or agstrInf(24 + apintCntIdx,apintIdx) = "" or agstrInf(24 + apintCntIdx,apintIdx) ="0" then %>
 			<input type="<%=apstrTextPty%>" name="txtCnt<%=apintCntIdx%>" style="width:35px;text-align:right;" value="" maxlength="2"
 				onfocus="this.focus();" onblur = "afChkCnt(<%=apintIdx%>,<%=apintCntIdx%>);">
@@ -1957,14 +1960,13 @@ end sub
 <%
 Sub asEditHTML_DATE()
 '************************************************************************
-'*  関数名　　: asEditHTML_DATE 
-'*  版数　　　: 001
-'*  機能概要　: HTML文作成(日別)
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2001/08/08 Ver 001 版数を001とする  by 山村
-'*			  : 2011/09/05 Rev 11.9.5  勤怠応援先人件費対応 by 橋本
+'*  関数名      : asEditHTML_DATE 
+'*  機能概要    : HTML文作成(日別)
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2001/08/08 Ver 001 版数を001とする  by 山村
+'*              : Rev 11.9.5   勤怠応援先人件費対応 by 橋本
+'*              : Rev 21.11.26 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 Dim apintIdx 
 Dim apstrJava
@@ -1996,7 +1998,8 @@ Dim apstrJava
 	</table>
 	<% End If %>
 	<table width="973px" border="0" height="90%">
-	<tr height="76px"><td>
+	<tr height="76px">
+	<td>
 		<div id="Layer_Top" style="position:absolute; width:100%; height:100%; z-index:1; top: 40px;">
 		<table width="950px" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor=<% = WORK_TABLE_BORDERCOLOR %> 
 			 bordercolordark=<% = WORK_TABLE_BORDERCOLORDARK %> bordercolorlight=<% = WORK_TABLE_BORDERCOLORLIGHT %>>
@@ -2019,53 +2022,50 @@ Dim apstrJava
 			<td nowrap width="6%" bgcolor=<% = WORK_TABLE_FIELD %> align="right" id="idTan4"></td>
 			<td nowrap width="6%"bgcolor=<% = WORK_TABLE_TITLE %>><font color=white>実働</font></td>
 			<td nowrap width="7%" bgcolor=<% = WORK_TABLE_FIELD %> align="right" id="idWork"></td>
-
-		<!--ins-sta Ver 5.3.9 by nishimura -->
 			<td nowrap width="60px"bgcolor=<% = WORK_TABLE_TITLE %>><font color=white><% =agCntNm(1) %></font></td>
 			<td nowrap width="15px" bgcolor=<% = WORK_TABLE_FIELD %> align="right" id="idCnt1"></td>
 			<td nowrap width="60px"bgcolor=<% = WORK_TABLE_TITLE %>><font color=white><% =agCntNm(2) %></font></td>
 			<td nowrap width="15px" bgcolor=<% = WORK_TABLE_FIELD %> align="right" id="idCnt2"></td>
 			<td nowrap width="60px"bgcolor=<% = WORK_TABLE_TITLE %>><font color=white><% =agCntNm(3) %></font></td>
 			<td nowrap width="15px" bgcolor=<% = WORK_TABLE_FIELD %> align="right" id="idCnt3"></td>
-		<!--ins-end Ver 5.3.9 -->
-			</tr>
-			
+		</tr>
 		</table>
 		<table width="950px" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor=<% = WORK_TABLE_BORDERCOLOR %> 
-			 bordercolordark=<% = WORK_TABLE_BORDERCOLORDARK %> bordercolorlight=<% = WORK_TABLE_BORDERCOLORLIGHT %>>
+			 bordercolordark=<% = WORK_TABLE_BORDERCOLORDARK %> bordercolorlight=<% = WORK_TABLE_BORDERCOLORLIGHT %>
+			 class="list-table">
 		<!--ヘッダー部-->
 		<tr height="13" align="center" bgcolor=<% = WORK_TABLE_TITLE %>>
-			<td nowrap width="8%" rowspan=2><font color=white>従業員<br>コード</font></td>
-			<td nowrap width="11%" rowspan=2><font color=white>氏名</font></td>
-			<td nowrap width="2%" rowspan=2><font color=white>従<br>区</font></td>
-			<td nowrap width="6%" rowspan=2><a href="javascript:afOpenWindow();"><font color=yellow>勤務<br>区分</font></a></td>
-			<td nowrap width="6%" rowspan=2><font color=white>出勤</font></td>
-			<td nowrap width="6%" rowspan=2><font color=white>退勤</font></td>
-			<td nowrap width="12%" colspan=2><font color=white>休憩①</font></td>
-			<td nowrap width="12%" colspan=2><font color=white>休憩②</font></td>
-			<td nowrap width="12%" colspan=2><font color=white>休憩③</font></td>
-			<td nowrap width="20%" colspan=4><font color=white>単価時間</font></td>
-			<td nowrap width="5%" rowspan=2><font color=white>実労<br>時間</font></td>
-			
-		<!--ins-sta Ver 5.3.9 by nishimura -->
-			<td nowrap width="40px" rowspan=2><font color=white><% =agCntNm(1) %></font></td>
-			<td nowrap width="40px" rowspan=2><font color=white><% =agCntNm(2) %></font></td>
-			<td nowrap width="40px" rowspan=2><font color=white><% =agCntNm(3) %></font></td>
-		<!--ins-end Ver 5.3.9 -->
-			</tr>
-			
+			<td width="60px" rowspan=2><font color=white>従業員<br>コード</font></td>
+			<td width="*" rowspan=2><font color=white>氏名</font></td>
+			<td width="15px" rowspan=2><font color=white>従<br>区</font></td>
+			<td width="47px" rowspan=2><a href="javascript:afOpenWindow();"><font color=yellow>勤務<br>区分</font></a></td>
+			<td width="44px" rowspan=2><font color=white>出勤</font></td>
+			<td width="44px" rowspan=2><font color=white>退勤</font></td>
+			<td width="*" colspan=2><font color=white>休憩①</font></td>
+			<td width="*" colspan=2><font color=white>休憩②</font></td>
+			<td width="*" colspan=2><font color=white>休憩③</font></td>
+			<td width="*" colspan=4><font color=white>単価時間</font></td>
+			<td width="36px" rowspan=2><font color=white>実労<br>時間</font></td>
+			<td width="40px" rowspan=2><font color=white><% =agCntNm(1) %></font></td>
+			<td width="40px" rowspan=2><font color=white><% =agCntNm(2) %></font></td>
+			<td width="40px" rowspan=2><font color=white><% =agCntNm(3) %></font></td>
+		</tr>
 		<tr height="13px" align="center" bgcolor=<% = WORK_TABLE_TITLE %>>
-			<td nowrap width="6%"><font color=white>開始</font></td>
-			<td nowrap width="6%"><font color=white>終了</font></td>
-			<td nowrap width="6%"><font color=white>開始</font></td>
-			<td nowrap width="6%"><font color=white>終了</font></td>
-			<td nowrap width="6%"><font color=white>開始</font></td>
-			<td nowrap width="6%"><font color=white>終了</font></td>
-			<td nowrap width="5%"><font color=white>①</font></td>
-			<td nowrap width="5%"><font color=white>②</font></td>
-			<td nowrap width="5%"><font color=white>③</font></td>
-			<td nowrap width="5%"><font color=white>④</font></td></tr>
-		</table></div></td></tr>
+			<td width="44px"><font color=white>開始</font></td>
+			<td width="44px"><font color=white>終了</font></td>
+			<td width="44px"><font color=white>開始</font></td>
+			<td width="44px"><font color=white>終了</font></td>
+			<td width="44px"><font color=white>開始</font></td>
+			<td width="44px"><font color=white>終了</font></td>
+			<td width="36px"><font color=white>①</font></td>
+			<td width="36px"><font color=white>②</font></td>
+			<td width="36px"><font color=white>③</font></td>
+			<td width="36px"><font color=white>④</font></td>
+		</tr>
+		</table>
+		</div>
+	</td>
+	</tr>
 		<script laguage="javascript">
 		<!--
 		//window.open('', '', 'scrollbars=yes,dependent=yes').document.write('<plaintext>' + document.body.innerHTML);
@@ -2080,14 +2080,13 @@ end sub
 <%
 Sub asEditHTML_SYAIN()
 '************************************************************************
-'*  関数名　　: asEditHTML_SYAIN 
-'*  版数　　　: 001
-'*  機能概要　: HTML文作成(社員別)
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2001/08/09 Ver 001 版数を001とする  by 山村
-'*			  : 2011/09/05 Rev 11.9.5  勤怠応援先人件費対応 by 橋本
+'*  関数名      : asEditHTML_SYAIN 
+'*  機能概要    : HTML文作成(社員別)
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2001/08/09 Ver 001 版数を001とする  by 山村
+'*              : Rev 11.9.5   勤怠応援先人件費対応 by 橋本
+'*              : Rev 21.11.26 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 Dim apintIdx 
 Dim apstrJava
@@ -2119,7 +2118,8 @@ Dim apstrJava
 	</table>
 	<% End If %>
 	<table width="973px" border="0" height="90%">
-	<tr height="76px"><td>
+	<tr height="76px">
+	<td>
 		<div id="Layer_Top" style="position:absolute; width:100%; height:100%; z-index:1;top: 40px;">
 		<table width="950px" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor=<% = WORK_TABLE_BORDERCOLOR %> 
 			 bordercolordark=<% = WORK_TABLE_BORDERCOLORDARK %> bordercolorlight=<% = WORK_TABLE_BORDERCOLORLIGHT %>>
@@ -2142,56 +2142,52 @@ Dim apstrJava
 			<td nowrap width="6%" bgcolor=<% = WORK_TABLE_FIELD %> align="right" id="idTan4"></td>
 			<td nowrap width="6%"bgcolor=<% = WORK_TABLE_TITLE %>><font color=white>実働</font></td>
 			<td nowrap width="7%" bgcolor=<% = WORK_TABLE_FIELD %> align="right" id="idWork">
-
-		<!--ins-sta Ver 5.3.9 by nishimura -->
 			<td nowrap width="60px"bgcolor=<% = WORK_TABLE_TITLE %>><font color=white><% =agCntNm(1) %></font></td>
 			<td nowrap width="15px" bgcolor=<% = WORK_TABLE_FIELD %> align="right" id="idCnt1"></td>
 			<td nowrap width="60px"bgcolor=<% = WORK_TABLE_TITLE %>><font color=white><% =agCntNm(2) %></font></td>
 			<td nowrap width="15px" bgcolor=<% = WORK_TABLE_FIELD %> align="right" id="idCnt2"></td>
 			<td nowrap width="60px"bgcolor=<% = WORK_TABLE_TITLE %>><font color=white><% =agCntNm(3) %></font></td>
 			<td nowrap width="15px" bgcolor=<% = WORK_TABLE_FIELD %> align="right" id="idCnt3"></td>
-		<!--ins-end Ver 5.3.9 -->
-
 			<input type="hidden" name="hidKirikaeTime" value="<%=agstrChgTime%>">
 			<input type="hidden" name="hidMatagari" value="0">
-			</td></tr>
+			</td>
+		</tr>
 		</table>
 		<table width="950px" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor=<% = WORK_TABLE_BORDERCOLOR %> 
-			 bordercolordark=<% = WORK_TABLE_BORDERCOLORDARK %> bordercolorlight=<% = WORK_TABLE_BORDERCOLORLIGHT %>>
+			 bordercolordark=<% = WORK_TABLE_BORDERCOLORDARK %> bordercolorlight=<% = WORK_TABLE_BORDERCOLORLIGHT %>
+			 class="list-table">
 		<!--ヘッダー部-->
 		<tr height="13px" align="center" bgcolor=<% = WORK_TABLE_TITLE %>>
-			<td nowrap width="3%" rowspan=2><font color=white>日<br>付</font></td>
-			<td nowrap width="3%" rowspan=2><font color=white>曜<br>日</font></td>
-			<td nowrap width="7%" rowspan=2><a href="javascript:afOpenWindow();"><font color=yellow>勤務<br>区分</font></a></td>
-			<td nowrap width="6%" rowspan=2><font color=white>出勤</font></td>
-			<td nowrap width="6%" rowspan=2><font color=white>退勤</font></td>
-			<td nowrap width="12%" colspan=2><font color=white>休憩①</font></td>
-			<td nowrap width="12%" colspan=2><font color=white>休憩②</font></td>
-			<td nowrap width="12%" colspan=2><font color=white>休憩③</font></td>
-			<td nowrap width="24%" colspan=4><font color=white>単価時間</font></td>
-			<td nowrap width="7%" rowspan=2><font color=white>実労<br>時間</font></td>
-			
-		<!--ins-sta Ver 5.3.9 by nishimura -->
-			<td nowrap width="40px" rowspan=2><font color=white><% =agCntNm(1) %></font></td>
-			<td nowrap width="40px" rowspan=2><font color=white><% =agCntNm(2) %></font></td>
-			<td nowrap width="40px" rowspan=2><font color=white><% =agCntNm(3) %></font></td>
-		<!--ins-end Ver 5.3.9 -->
-		
-			</tr>
+			<td width="22px" rowspan=2><font color=white>日<br>付</font></td>
+			<td width="22px" rowspan=2><font color=white>曜<br>日</font></td>
+			<td width="50px" rowspan=2><a href="javascript:afOpenWindow();"><font color=yellow>勤務<br>区分</font></a></td>
+			<td width="44px" rowspan=2><font color=white>出勤</font></td>
+			<td width="44px" rowspan=2><font color=white>退勤</font></td>
+			<td width="*" colspan=2><font color=white>休憩①</font></td>
+			<td width="*" colspan=2><font color=white>休憩②</font></td>
+			<td width="*" colspan=2><font color=white>休憩③</font></td>
+			<td width="*" colspan=4><font color=white>単価時間</font></td>
+			<td width="50px" rowspan=2><font color=white>実労<br>時間</font></td>
+			<td width="40px" rowspan=2><font color=white><% =agCntNm(1) %></font></td>
+			<td width="40px" rowspan=2><font color=white><% =agCntNm(2) %></font></td>
+			<td width="40px" rowspan=2><font color=white><% =agCntNm(3) %></font></td>
+		</tr>
 		<tr height="13px" align="center" bgcolor=<% = WORK_TABLE_TITLE %>>
-			<td nowrap width="7%"><font color=white>開始</font></td>
-			<td nowrap width="7%"><font color=white>終了</font></td>
-			<td nowrap width="7%"><font color=white>開始</font></td>
-			<td nowrap width="7%"><font color=white>終了</font></td>
-			<td nowrap width="7%"><font color=white>開始</font></td>
-			<td nowrap width="7%"><font color=white>終了</font></td>
-			<td nowrap width="6%"><font color=white>①</font></td>
-			<td nowrap width="6%"><font color=white>②</font></td>
-			<td nowrap width="6%"><font color=white>③</font></td>
-			<td nowrap width="6%"><font color=white>④</font></td></tr>
-		</table></div></td></tr>
-		
-<%	
+			<td width="50px"><font color=white>開始</font></td>
+			<td width="50px"><font color=white>終了</font></td>
+			<td width="50px"><font color=white>開始</font></td>
+			<td width="50px"><font color=white>終了</font></td>
+			<td width="50px"><font color=white>開始</font></td>
+			<td width="50px"><font color=white>終了</font></td>
+			<td width="44px"><font color=white>①</font></td>
+			<td width="44px"><font color=white>②</font></td>
+			<td width="44px"><font color=white>③</font></td>
+			<td width="44px"><font color=white>④</font></td></tr>
+		</table>
+		</div>
+	</td>
+	</tr>
+<%
 	call asCommonHTML
 end sub
 %>
@@ -2199,17 +2195,16 @@ end sub
 <%
 Sub asCommonHTML()
 '************************************************************************
-'*  関数名　　: asCommonHTML 
-'*  版数　　　: 001
-'*  機能概要　: 共通HTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2001/08/09 Ver 001 版数を001とする  by 山村
-'*            : 2005/09/14 Rev5.9.22 勤怠締制御機能追加に対応 by 安倍
-'*			  : 2010/10/06 Rev 10.10.6 ｴﾗｰ時背景色変更 by 神田
-'*			  : 2011/09/05 Rev 11.9.5  勤怠応援先人件費対応 by 橋本
-'*　　　　    : 2011/10/20 Rev 11.10.20 締制御されているラベル項目に対してシフト反映のバグ修正(社員とPAとで制御が異なる) by M.Iiduka
+'*  関数名      : asCommonHTML 
+'*  機能概要    : 共通HTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2001/08/09 Ver 001 版数を001とする  by 山村
+'*              : Rev 5.9.22   勤怠締制御機能追加に対応 by 安倍
+'*              : Rev 10.10.6  ｴﾗｰ時背景色変更 by 神田
+'*              : Rev 11.9.5   勤怠応援先人件費対応 by 橋本
+'*              : Rev 11.10.20 締制御されているラベル項目に対してシフト反映のバグ修正(社員とPAとで制御が異なる) by M.Iiduka
+'*              : Rev 21.11.26 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 Dim apintIdx			'ﾙｰﾌﾟｶｳﾝﾀ
 Dim apintIdx2			'ﾙｰﾌﾟｶｳﾝﾀ2
@@ -2237,10 +2232,10 @@ Const KIRISUTE = 1
 %>
 
 	<tr><td>
-		<div id="Layer_Bottom" style="position:absolute; width:100%; height:100%; overflow: auto;z-index:1; top: 110px;">
+		<div id="Layer_Bottom" style="position:absolute; width:967px; height:80%; overflow-y: auto;z-index:1; top: 110px;">
 		<table width="950px" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor=<% = WORK_TABLE_BORDERCOLOR %> 
-			 bordercolordark=<% = WORK_TABLE_BORDERCOLORDARK %> bordercolorlight=<% = WORK_TABLE_BORDERCOLORLIGHT %>>
-		<!--<form name="frmUpdate" method="post" action="update.asp" target="_self">-->
+			 bordercolordark=<% = WORK_TABLE_BORDERCOLORDARK %> bordercolorlight=<% = WORK_TABLE_BORDERCOLORLIGHT %>
+			 class="list-table">
 		<form id="frmUpdate" name="frmUpdate" method="post" action="update.asp" target="_self">
 		<div id="divUpdate">
 		<!--明細部-->
@@ -2345,9 +2340,9 @@ Const KIRISUTE = 1
 				next
 			end select
 			
-			apintWidth = "6%"
-			apintWidth2 = "5%"
-			apintWidth3 = "5%"
+			apintWidth = "44px"
+			apintWidth2 = "36px"
+			apintWidth3 = "36px"
 			
 			'シフト反映ボタン押下時
 			If Request("shiftHanei") <> "" And agblnJininHaitiExistFlg And CStr(apstrTextPty)="text" Then
@@ -2355,13 +2350,13 @@ Const KIRISUTE = 1
 				Call asGetShiftData(apintIdx)
 			End If
 			%>	
-			<td nowrap align="right" width="8%"><%=agstrInf(0,apintIdx)%>
+			<td width="60px" align="right"><%=agstrInf(0,apintIdx)%>
 				<input type="hidden" name="hidUpCtrl" value="0">
 				<input type="hidden" id="hidSyainCd<%=apintIdx%>" name="hidSyainCd" value="<%=agstrInf(0,apintIdx)%>">
 				<input type="hidden" name="hidWorkDate" value="<%=agstrDate%>"></td>
-			<td width="11%"><%=agstrInf(1,apintIdx)%></td>
-			<td nowrap align="center" width="2%"><%=agstrInf(2,apintIdx)%></td>
-			<td nowrap width="47px">
+			<td width="*"><%=agstrInf(1,apintIdx)%></td>
+			<td width="15px" align="center"><%=agstrInf(2,apintIdx)%></td>
+			<td width="47px">
 				<input type="<%=apstrTextPty%>" id="txtKinmKbn<%=apintIdx%>"name="txtKinmKbn" style="width:14px; text-align:right;<%If agblnShiftData Then Response.Write "color:red" End If %>"
 				 onblur="afKinmuKbn(this.value,<%=apintIdx%>);frmCommand.hidLine.value=<%=apintIdx%>;" 
 				 value="<%If agblnShiftData Then Response.Write(agArrDispShiftData(1,agShiftIdx)) Else  Response.Write(agstrInf(3,apintIdx)) End If%>"
@@ -2411,9 +2406,9 @@ Const KIRISUTE = 1
 				next
 			end select
 			
-			apintWidth = "7%"	
-			apintWidth2 = "6%"
-			apintWidth3 = "7%"
+			apintWidth = "50px"	
+			apintWidth2 = "44px"
+			apintWidth3 = "50px"
 			
 			'シフト反映ボタン押下時
 			If Request("shiftHanei") <> "" And agblnJininHaitiExistFlg Then
@@ -2422,13 +2417,13 @@ Const KIRISUTE = 1
 			End If
 			
 			%>
-			<td nowrap align="right" width="3%"><%=agstrInf(0,apintIdx)%>
+			<td width="22px" align="right"><%=agstrInf(0,apintIdx)%>
 				<input type="hidden" name="hidUpCtrl" value="0">
 				<input type="hidden" id="hidDispKey<%=apintIdx%>" name="hidDispKey" value="<%=agstrInf(0,apintIdx)%>">
 				<input type="hidden" id="hidSyainCd<%=apintIdx%>" name="hidSyainCd" value="<%=aglngSyainCd%>">
 				<input type="hidden" name="hidWorkDate" value="<%=agstrInf(21,apintIdx)%>"></td>
-			<td nowrap align="center" width="3%"><%=agstrInf(1,apintIdx)%></td>
-			<td nowrap width="7%">
+			<td width="22px" align="center"><%=agstrInf(1,apintIdx)%></td>
+			<td width="50px">
 				<input type="<%=apstrTextPty%>" id="txtKinmKbn<%=apintIdx%>"name="txtKinmKbn" style="width:14px; text-align:right;<%If agblnShiftData Then Response.Write "color:red" End If %>"
 				 onblur="afKinmuKbn(this.value,<%=apintIdx%>);frmCommand.hidLine.value=<%=apintIdx%>;" 
 				 value="<% If agblnShiftData Then Response.Write(agArrDispShiftData(1,agShiftIdx)) Else Response.Write(agstrInf(2,apintIdx)) End If%>"
@@ -2440,7 +2435,7 @@ Const KIRISUTE = 1
 				<input type="hidden" name="hidOuenFlg" value="<%=agstrInf(22,apintIdx)%>"></td>
 <%		end if	
 %>
-			<td nowrap width="6%" align="center"><%=apstrTextValue(0)%>
+			<td width="44px" align="center"><%=apstrTextValue(0)%>
 				<input type="<%=apstrTextPty%>" id="txtSyukkin<%=apintIdx%>" name="txtSyukkin" style="width:100%;<%If agblnShiftData Then Response.Write "color:red" End If %>"
 				 value="<%If agblnShiftData Then Response.Write(agArrDispShiftData(2,agShiftIdx)) Else Response.Write(agstrInf(4-agblnSelect,apintIdx)) End If%>"
 				 maxlength="5" onfocus="this.focus();if(frmCommand.hidLine.value!=<%=apintIdx%>){afSaikeisan(frmCommand.hidLine.value);}"
@@ -2470,78 +2465,78 @@ Const KIRISUTE = 1
 				<input type="hidden" id="hidRestFull3_<%=apintIdx%>" name="hidRestFull3" value="<%=agstrInf(19-agblnSelect,apintIdx)%>">
 				<% 'ins-end Rev 5.3.9 %>
 				</td>
-			<td nowrap width="6%" align="center"><%=apstrTextValue(1)%>
+			<td width="44px" align="center"><%=apstrTextValue(1)%>
 				<input type="<%=apstrTextPty%>" id="txtTaikin<%=apintIdx%>" name="txtTaikin" style="width:100%;<%If agblnShiftData Then Response.Write "color:red" End If %>"
 				 value="<%If agblnShiftData Then Response.Write(agArrDispShiftData(3,agShiftIdx)) Else Response.Write(agstrInf(5-agblnSelect,apintIdx)) End If%>"
 				 maxlength="5" onfocus="this.focus();if(frmCommand.hidLine.value!=<%=apintIdx%>){afSaikeisan(frmCommand.hidLine.value);}"
 				 onblur="if(afTimeRound(this,<%=agstrRndSyukkin%>,<%=KIRISUTE%>)){afKbnSet(<%=apintIdx%>);frmCommand.hidLine.value=<%=apintIdx%>;}">
 				<input type="hidden" id="hidTaikin<%=apintIdx%>" name="hidTaikin" value="<%=agstrInf(5-agblnSelect,apintIdx)%>"></td>
-			<td nowrap width="<%=apintWidth%>" align="center"><%=apstrTextValue(2)%>
+			<td width="<%=apintWidth%>" align="center"><%=apstrTextValue(2)%>
 				<input type="<%=apstrTextPty%>" id="txtRest1S_<%=apintIdx%>" name="txtRest1S" style="width:100%;<%If agblnShiftData Then Response.Write "color:red" End If %>"
 				 value="<%If agblnShiftData Then Response.Write(agArrDispShiftData(4,agShiftIdx)) Else Response.Write(agstrInf(6-agblnSelect,apintIdx)) End If%>"
 				 maxlength="5" onfocus="this.focus();if(frmCommand.hidLine.value!=<%=apintIdx%>){afSaikeisan(frmCommand.hidLine.value);}"
 				 onblur="if(afTimeRound(this,<%=agstrRndRest%>,<%=KIRISUTE%>)){frmCommand.hidLine.value=<%=apintIdx%>;}">
 				<input type="hidden" id="hidRest1S_<%=apintIdx%>" name="hidRest1S" value="<%=agstrInf(6-agblnSelect,apintIdx)%>"></td>
-			<td nowrap width="<%=apintWidth%>" align="center"><%=apstrTextValue(3)%>
+			<td width="<%=apintWidth%>" align="center"><%=apstrTextValue(3)%>
 				<input type="<%=apstrTextPty%>" id="txtRest1E_<%=apintIdx%>" name="txtRest1E" style="width:100%;<%If agblnShiftData Then Response.Write "color:red" End If %>"
 				 value="<%If agblnShiftData Then Response.Write(agArrDispShiftData(5,agShiftIdx)) Else Response.Write(agstrInf(7-agblnSelect,apintIdx)) End If%>"
 				 maxlength="5" onfocus="this.focus();if(frmCommand.hidLine.value!=<%=apintIdx%>){afSaikeisan(frmCommand.hidLine.value);}"
 				 onblur="if(afTimeRound(this,<%=agstrRndRest%>,<%=KIRIAGE%>)){frmCommand.hidLine.value=<%=apintIdx%>;}">
 				<input type="hidden" id="hidRest1E_<%=apintIdx%>" name="hidRest1E" value="<%=agstrInf(7-agblnSelect,apintIdx)%>"></td>
-			<td nowrap width="<%=apintWidth%>" align="center"><%=apstrTextValue(4)%>
+			<td width="<%=apintWidth%>" align="center"><%=apstrTextValue(4)%>
 				<input type="<%=apstrTextPty%>" id="txtRest2S_<%=apintIdx%>" name="txtRest2S" style="width:100%;<%If agblnShiftData Then Response.Write "color:red" End If %>"
 				 value="<%If agblnShiftData Then Response.Write(agArrDispShiftData(6,agShiftIdx)) Else Response.Write(agstrInf(8-agblnSelect,apintIdx)) End If%>"
 				 maxlength="5" onfocus="this.focus();if(frmCommand.hidLine.value!=<%=apintIdx%>){afSaikeisan(frmCommand.hidLine.value);}"
 				 onblur="if(afTimeRound(this,<%=agstrRndRest%>,<%=KIRISUTE%>)){frmCommand.hidLine.value=<%=apintIdx%>;}">
 				<input type="hidden" id="hidRest2S_<%=apintIdx%>" name="hidRest2S" value="<%=agstrInf(8-agblnSelect,apintIdx)%>"></td>
-			<td nowrap width="<%=apintWidth%>" align="center"><%=apstrTextValue(5)%>
+			<td width="<%=apintWidth%>" align="center"><%=apstrTextValue(5)%>
 				<input type="<%=apstrTextPty%>" id="txtRest2E_<%=apintIdx%>" name="txtRest2E" style="width:100%;<%If agblnShiftData Then Response.Write "color:red" End If %>"
 				 value="<%If agblnShiftData Then Response.Write(agArrDispShiftData(7,agShiftIdx)) Else Response.Write(agstrInf(9-agblnSelect,apintIdx)) End If%>"
 				 maxlength="5" onfocus="this.focus();if(frmCommand.hidLine.value!=<%=apintIdx%>){afSaikeisan(frmCommand.hidLine.value);}"
 				 onblur="if(afTimeRound(this,<%=agstrRndRest%>,<%=KIRIAGE%>)){frmCommand.hidLine.value=<%=apintIdx%>;}">
 				<input type="hidden" id="hidRest2E_<%=apintIdx%>" name="hidRest2E" value="<%=agstrInf(9-agblnSelect,apintIdx)%>"></td>
-			<td nowrap width="<%=apintWidth%>" align="center"><%=apstrTextValue(6)%>
+			<td width="<%=apintWidth%>" align="center"><%=apstrTextValue(6)%>
 				<input type="<%=apstrTextPty%>" id="txtRest3S_<%=apintIdx%>" name="txtRest3S" style="width:100%;<%If agblnShiftData Then Response.Write "color:red" End If %>"
 				 value="<%If agblnShiftData Then Response.Write(agArrDispShiftData(8,agShiftIdx)) Else Response.Write(agstrInf(10-agblnSelect,apintIdx)) End If%>"
 				 maxlength="5" onfocus="this.focus();if(frmCommand.hidLine.value!=<%=apintIdx%>){afSaikeisan(frmCommand.hidLine.value);}"
 				 onblur="if(afTimeRound(this,<%=agstrRndRest%>,<%=KIRISUTE%>)){frmCommand.hidLine.value=<%=apintIdx%>;}">
 				<input type="hidden" id="hidRest3S_<%=apintIdx%>" name="hidRest3S" value="<%=agstrInf(10-agblnSelect,apintIdx)%>"></td>
-			<td nowrap width="<%=apintWidth%>" align="center"><%=apstrTextValue(7)%>
+			<td width="<%=apintWidth%>" align="center"><%=apstrTextValue(7)%>
 				<input type="<%=apstrTextPty%>" id="txtRest3E_<%=apintIdx%>" name="txtRest3E" style="width:100%;<%If agblnShiftData Then Response.Write "color:red" End If %>"
 				 value="<%If agblnShiftData Then Response.Write(agArrDispShiftData(9,agShiftIdx)) Else  Response.Write(agstrInf(11-agblnSelect,apintIdx)) End If%>"
 				 maxlength="5" onfocus="this.focus();if(frmCommand.hidLine.value!=<%=apintIdx%>){afSaikeisan(frmCommand.hidLine.value);}"
 				 onblur="if(afTimeRound(this,<%=agstrRndRest%>,<%=KIRIAGE%>)){frmCommand.hidLine.value=<%=apintIdx%>;}">
 				<input type="hidden" id="hidRest3E_<%=apintIdx%>" name="hidRest3E" value="<%=agstrInf(11-agblnSelect,apintIdx)%>"></td>
 	<%	if apIdTan(1)=0 then		
-	%>			<td nowrap align="right" width="<%=apintWidth2%>" id="idTanka1">&nbsp;</td>
+	%>		<td width="<%=apintWidth2%>" align="right" id="idTanka1">&nbsp;</td>
 	<%	else
-	%>			<td nowrap align="right" width="<%=apintWidth2%>" id="idTanka1"><%=FormatNumber(apIdTan(1),2,-1,0,-1)%></td>
+	%>		<td width="<%=apintWidth2%>" align="right" id="idTanka1"><%=FormatNumber(apIdTan(1),2,-1,0,-1)%></td>
 	<%	end if	
 		if apIdTan(2)=0 then		
-	%>			<td nowrap align="right" width="<%=apintWidth2%>" id="idTanka2">&nbsp;</td>
+	%>		<td width="<%=apintWidth2%>" align="right" id="idTanka2">&nbsp;</td>
 	<%	else
-	%>			<td nowrap align="right" width="<%=apintWidth2%>" id="idTanka2"><%=FormatNumber(apIdTan(2),2,-1,0,-1)%></td>
+	%>		<td width="<%=apintWidth2%>" align="right" id="idTanka2"><%=FormatNumber(apIdTan(2),2,-1,0,-1)%></td>
 	<%	end if	
 		if apIdTan(3)=0 then		
-	%>			<td nowrap align="right" width="<%=apintWidth2%>" id="idTanka3">&nbsp;</td>
+	%>		<td width="<%=apintWidth2%>" align="right" id="idTanka3">&nbsp;</td>
 	<%	else
-	%>			<td nowrap align="right" width="<%=apintWidth2%>" id="idTanka3"><%=FormatNumber(apIdTan(3),2,-1,0,-1)%></td>
+	%>		<td width="<%=apintWidth2%>" align="right" id="idTanka3"><%=FormatNumber(apIdTan(3),2,-1,0,-1)%></td>
 	<%	end if	
 		if apIdTan(4)=0 then		
-	%>			<td nowrap align="right" width="<%=apintWidth2%>" id="idTanka4">&nbsp;</td>
+	%>		<td width="<%=apintWidth2%>" align="right" id="idTanka4">&nbsp;</td>
 	<%	else
-	%>			<td nowrap align="right" width="<%=apintWidth2%>" id="idTanka4"><%=FormatNumber(apIdTan(4),2,-1,0,-1)%></td>
+	%>		<td width="<%=apintWidth2%>" align="right" id="idTanka4"><%=FormatNumber(apIdTan(4),2,-1,0,-1)%></td>
 	<%	end if	
 		if apIdTan(5)=0 then		
-	%>			<td nowrap align="right" width="<%=apintWidth3%>" id="idJitudo">&nbsp;</td>
+	%>		<td width="<%=apintWidth3%>" align="right" id="idJitudo">&nbsp;</td>
 	<%	else
-	%>			<td nowrap align="right" width="<%=apintWidth3%>" id="idJitudo"><%=FormatNumber(apIdTan(5),2,-1,0,-1)%></td>
+	%>		<td width="<%=apintWidth3%>" align="right" id="idJitudo"><%=FormatNumber(apIdTan(5),2,-1,0,-1)%></td>
 	<%	end if	
 	%>		
 			
 <% 'ins-end Rev 5.3.9 by nishimura 項目追加(ｶｳﾝﾄ１～３・単価時間１～４、区分、UP幅、残業時間区分、残業UP幅) %>
 	<% for apintCntIdx = 1 to 3 %>
-		<td nowrap width="40px" align="right">
+		<td width="40px" align="right">
 		<% if IsNull(agstrInf(23 + apintCntIdx,apintIdx)) or agstrInf(23 + apintCntIdx,apintIdx) = "" or agstrInf(23 + apintCntIdx,apintIdx) = "0" then %>
 			<input type="<%=apstrTextPty%>" id="txtCnt<%=apintCntIdx%>_<%=apintIdx%>" name="txtCnt<%=apintCntIdx%>" style="width:36px;text-align:right;" value="" maxlength="2"
 				onfocus="this.focus();" onblur = "afChkCnt(<%=apintIdx%>,<%=apintCntIdx%>);">
@@ -2682,13 +2677,12 @@ end sub
 <%
 Sub asDisplayMsg(apintMsgCd)
 '************************************************************************
-'*  関数名　　: asDisplayMsg 
-'*  版数　　　: 001
-'*  機能概要　: ﾒｯｾｰｼﾞ文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2001/08/07 Ver 001 版数を001とする  by 山村
+'*  関数名      : asDisplayMsg 
+'*  機能概要    : ﾒｯｾｰｼﾞ文作成
+'*  引数        : apintMsgCd : メッセージCD
+'*  備考        :
+'*  更新履歴    : 2001/08/07 Ver 001 版数を001とする  by 山村
+'*              : Rev 21.11.26 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 Dim apstrMsg
 
@@ -2736,6 +2730,9 @@ function afSendSyainNm()
 {
 	parent.fraSearch.idSyainNm.innerText = " " + "<%=agstrSyainNm%>";
 }
+document.addEventListener("DOMContentLoaded", function() {
+    parent.fraCommand.asWinClose();
+});
 //-->
 </script>
 
