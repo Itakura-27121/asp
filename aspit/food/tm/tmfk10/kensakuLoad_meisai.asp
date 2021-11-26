@@ -2158,7 +2158,7 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx, byRef rstrPreKigyoName)
         <td colspan="12" class="cell_field cell_center" nowrap>
             ‘S“Xİ’è‚É€‹’
         </td>
-        <td colspan="6" class="cell_field cell_center" nowrap>
+        <td colspan="8" class="cell_field cell_center" nowrap>
             ‘S“Xİ’è‚É€‹’
         </td>
     <% ElseIf cLng(apMeisaiDBResult.RecordTbl(IDX_CONFIG_ONOFF, vIdx)) = P_CON_STATUS_NOT_SET Then %>
