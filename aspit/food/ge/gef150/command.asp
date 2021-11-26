@@ -2,11 +2,11 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名      : command.asp
-'*  版数            : 001
-'*  機能概要        : コマンド画面を表示
-'*  備考            :
-'*  更新履歴        : 2007/11/30 Ver 7.11.30 新規作成  by Iiduka
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : Ver 7.11.30 新規作成  by Iiduka
+'*              : Rev 21.11.26 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 '************************************************************************
 ' INCLUDE 
@@ -27,61 +27,61 @@ history.forward();
 
 //コマンドボタン動作処理
 function afKensakuimg1() {
-	if(document.imgKensaku.disabled == false) {
+	if(document.imgKensaku.hasAttribute("disabled") == false) {
 		document.imgKensaku.src="../images/kensakukaishi_on.gif";
 	}
 }
 function afKensakuimg2() {
-	if(document.imgKensaku.disabled == false) {
+	if(document.imgKensaku.hasAttribute("disabled") == false) {
 		document.imgKensaku.src="../images/kensakukaishi.gif";
 	}
 }
 function imgKoushin1() {
-	if(document.imgKoushin.disabled == false) {
+	if(document.imgKoushin.hasAttribute("disabled") == false) {
 		document.imgKoushin.src="../images/koushin_on.gif";
 	}
 }
 function imgKoushin2() {
-	if(document.imgKoushin.disabled == false) {
+	if(document.imgKoushin.hasAttribute("disabled") == false) {
 		document.imgKoushin.src="../images/koushin.gif";
 	}
 }
 function afMenuimg1() {
-	if(document.imgMenu.disabled == false) {
+	if(document.imgMenu.hasAttribute("disabled") == false) {
 		document.imgMenu.src="../images/menu_on.gif";
 	}
 }
 function afMenuimg2() {
-	if(document.imgMenu.disabled == false) {
+	if(document.imgMenu.hasAttribute("disabled") == false) {
 		document.imgMenu.src="../images/menu.gif";
 	}
 }
 function afTopimg1() {
-	if(document.imgTop.disabled == false) {
+	if(document.imgTop.hasAttribute("disabled") == false) {
 		document.imgTop.src="../images/top_on.gif";
 	}
 }
 function afTopimg2() {
-	if(document.imgTop.disabled == false) {
+	if(document.imgTop.hasAttribute("disabled") == false) {
 		document.imgTop.src="../images/top.gif";
 	}
 }
 function asDisable(apMode) {
 	if(apMode == 0) {
 		document.imgKensaku.src = "../images/kensakukaishi_disable.gif";
-		document.imgKensaku.disabled = true;
+		document.imgKensaku.setAttribute("disabled", true);
 		document.imgKoushin.src = "../images/koushin_disable.gif";
-		document.imgKoushin.disabled = true;
+		document.imgKoushin.setAttribute("disabled", true);
 	} else if(apMode == 1) {
 		document.imgKensaku.src = "../images/kensakukaishi.gif";
-		document.imgKensaku.disabled = false;
+		document.imgKensaku.removeAttribute("disabled");
 		document.imgKoushin.src = "../images/koushin.gif";
-		document.imgKoushin.disabled = false;
+		document.imgKoushin.removeAttribute("disabled");
 	} else {
 		document.imgKensaku.src = "../images/kensakukaishi.gif";
-		document.imgKensaku.disabled = false;
+		document.imgKensaku.removeAttribute("disabled");
 		document.imgKoushin.src = "../images/koushin_disable.gif";
-		document.imgKoushin.disabled = true;
+		document.imgKoushin.setAttribute("disabled", true);
 	}
 }
 
