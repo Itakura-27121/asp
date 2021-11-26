@@ -8,11 +8,11 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: コマンド画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/08/06 Ver 001 版数を001とする  by 山村
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/08/06 Ver 001 版数を001とする  by 山村
+'*              : Rev 21.11.26 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 %>
 
@@ -61,12 +61,15 @@ function afTopimg2()
 	{document.imgTopimg.src="../images/top.gif";}
 //待ち画面ウインドウ表示
 var dialogWin;
-function ShowWaitWindow(apIdx){
-	dialogWin = showModelessDialog("wait.asp?hidPhase=" + apIdx,window,"status:no;dialogWidth:600px;dialogHeight:40px;help:no;scroll:no;edge:sunken;unadorned:yes;");
+function ShowWaitWindow(apIdx) {
+    var xTop = window.screenY + ((window.outerHeight - 40) / 2);
+    var xLeft = window.screenX + ((window.outerWidth - 600) / 2);
+    dialogWin = window.open("wait.asp?hidPhase=" + apIdx, "", "width=600,height=40,top=" + xTop + ",left=" + xLeft);
 }
-function asWinClose()
-{
-	dialogWin.close()
+function asWinClose() {
+    if (dialogWin && dialogWin.close) {
+        dialogWin.close();
+    }
 }
 function afAskEnd()
 {
