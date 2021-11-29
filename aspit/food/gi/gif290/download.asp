@@ -10,12 +10,12 @@
 <!--#INCLUDE FILE="log.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : download.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: ﾀﾞｳﾝﾛｰド処理
-'*  備考　　　　　:
-'*  更新履歴　　　: 2007/12/10 Rev 7.12.10 新規作成 by 山村
-'*                : Rev 16.4.11  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
+'*  ファイル名  : download.asp
+'*  機能概要    : ﾀﾞｳﾝﾛｰド処理
+'*  備考        :
+'*  更新履歴    : 2007/12/10 Rev 7.12.10 新規作成 by 山村
+'*              : Rev 16.4.11  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No7 by 吉村
 '************************************************************************
 %>
 <html>
@@ -563,17 +563,17 @@ End Function
 Sub asLoopHTML()
 '************************************************************************
 '*  関数名      : Sub asLoopHTML()
-'*  版数        : 001
 '*  機能概要    : ファイル作成待ち
 '*  引数        : 無し
 '*  戻り値      : 無し
 '*  備考        :
-'*  更新履歴　　: 2007/11/30 Rev 7.11.30 新規作成 by 山村
+'*  更新履歴    : 2007/11/30 Rev 7.11.30 新規作成 by 山村
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No7 by 吉村
 '************************************************************************
 	
 %>
 <body>
-	<meta HTTP-EQUIV="Refresh" CONTENT="10;URL=download.asp?hidPhase=3&amp;txtDLFileNm=<%=request("txtDLFileNm")%>&amp;hidPatternID=<%=aplngDLPatternID%>&amp;hidSysDateTime=<%=apstrSysDateTime%>;">
+	<meta HTTP-EQUIV="Refresh" CONTENT="10;URL=download.asp?hidPhase=3&amp;txtDLFileNm=<%=request("txtDLFileNm")%>&amp;hidPatternID=<%=aplngDLPatternID%>&amp;hidSysDateTime=<%=apstrSysDateTime%>">
 	<table WIDTH="100%" HEIGHT="100%">
 	<tr VALIGN="middle">
 		<td ALIGN="center">
@@ -723,7 +723,6 @@ Dim FSO				'FileSystemObject
 	
 	set FSO = nothing
 	Response.Clear 
-	Response.Buffer = False
 	
 	afFileDL = True
 

@@ -8,13 +8,13 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 検索条件を表示
-'*  備考　　　　　:
-'*  更新履歴      : 2005/10/24 Rev 5.10.27 by 安倍 新規作成
-'*                : 2005/12/09 Rev 5.12.9 by 安倍 ﾋﾟｯｷﾝｸﾞ日追加対応
-'*                : 2005/12/12 Rev 5.12.9 by 安倍 振替元/先マージ機能追加対応
+'*  ファイル名  : download.asp
+'*  機能概要    : ダウンロード処理用
+'*  備考        :
+'*  更新履歴    : 2005/10/24 Rev 5.10.27 by 安倍 新規作成
+'*              : 2005/12/09 Rev 5.12.9 by 安倍 ﾋﾟｯｷﾝｸﾞ日追加対応
+'*              : 2005/12/12 Rev 5.12.9 by 安倍 振替元/先マージ機能追加対応
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No7 by 吉村
 '************************************************************************
 %>
 <html>
@@ -488,7 +488,6 @@ Dim FSO				'FileSystemObject
 	
 	set FSO = nothing
 	Response.Clear 
-	Response.Buffer = false
 	
 	afCSVDL = true
 	
@@ -496,18 +495,17 @@ end function
 
 Sub asLoopHTML()
 '************************************************************************
-'*  関数名　　: asLoopHTML 
-'*  版数　　　: 001
-'*  機能概要　: ファイル作成待ち
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2005/10/25 Rev 5.10.25 by 安倍 新規作成
+'*  関数名      : asLoopHTML 
+'*  機能概要    : ファイル作成待ち
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2005/10/25 Rev 5.10.25 by 安倍 新規作成
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No7 by 吉村
 '************************************************************************
 	
 %>
 <body>
-	<META HTTP-EQUIV="Refresh" CONTENT="10;URL=download.asp?hidPhase=2&hidWkTime=<%=apstrWkTime%>&txtDLName=<%=apstrCsvNm%>;">
+	<META HTTP-EQUIV="Refresh" CONTENT="10;URL=download.asp?hidPhase=2&hidWkTime=<%=apstrWkTime%>&txtDLName=<%=apstrCsvNm%>">
 	<table height=100% width=100%><tr valign="middle"><td align="center">
 		<table BORDER="1" CELLSPACING="1" CELLPADDING="0" 
 		bordercolor=<% = GG_TABLE_BORDERCOLOR %> bordercolordark=<% = GG_TABLE_BORDERCOLORDARK %> bordercolorlight=<% = GG_TABLE_BORDERCOLORLIGHT %>>

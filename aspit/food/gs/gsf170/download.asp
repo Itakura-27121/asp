@@ -10,19 +10,20 @@
 <!--#INCLUDE FILE="./apcommon.asp"-->
 <%
 '************************************************************************
-'*  ファイル名	: download.asp
-'*  機能概要	: ダウンロード処理用
-'*  備考		:
-'*  更新履歴	: 2004/09/30 Rev 4.9.30 新規登録 by やまむら
-'*				: 2004/11/09 Rev 4.11.9 処理ステータス見直し by やまむら
-'*				: 2006/09/14 Ver 6.9.14 FC対応＆店舗利用対応  by T.Yoshimura
-'*				: 2007/04/12 Rev7.4.4 DLﾊﾟﾀｰﾝ対応 by 安倍
-'*				: 2010/06/16 Rev 10.6.16 食材CD[]対応 by oisi
-'*				: 2011/02/09 Rev 11.2.9 消費税項目追加対応 by 鈴木
-'*				: 2011/03/17 Rev 11.3.17 SVR対応 by 樋野
-'*				: 2012/03/16 Ver 12.3.16 集計項目のみ選択した場合にエラーとなるバグ修正 by 鈴木
-'*				: Rev 16.1.13 食材名曖昧検索時のレスポンス対応 by 森川
-'*				: Rev 18.7.15 データ削除ロールバックのロック待ちによるタイムアウト対応 by 鈴木
+'*  ファイル名  : download.asp
+'*  機能概要    : ダウンロード処理用
+'*  備考        :
+'*  更新履歴    : 2004/09/30 Rev 4.9.30 新規登録 by やまむら
+'*              : 2004/11/09 Rev 4.11.9 処理ステータス見直し by やまむら
+'*              : 2006/09/14 Ver 6.9.14 FC対応＆店舗利用対応  by T.Yoshimura
+'*              : 2007/04/12 Rev7.4.4 DLﾊﾟﾀｰﾝ対応 by 安倍
+'*              : 2010/06/16 Rev 10.6.16 食材CD[]対応 by oisi
+'*              : 2011/02/09 Rev 11.2.9 消費税項目追加対応 by 鈴木
+'*              : 2011/03/17 Rev 11.3.17 SVR対応 by 樋野
+'*              : 2012/03/16 Ver 12.3.16 集計項目のみ選択した場合にエラーとなるバグ修正 by 鈴木
+'*              : Rev 16.1.13 食材名曖昧検索時のレスポンス対応 by 森川
+'*              : Rev 18.7.15 データ削除ロールバックのロック待ちによるタイムアウト対応 by 鈴木
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No7 by 吉村
 '************************************************************************
 	'グローバルSession変数定義
 	Dim aplngKigyoCd			'所属企業コード
@@ -922,6 +923,7 @@ Function afExeKick()
 	xCommand = right("00000000000000000000" & session.SessionID,20)	'セッションID
 	xCommand = xCommand & apstrWkTime & ASPIT_TYPE					'更新日付
 	Set wshShell = Server.CreateObject("WScript.Shell")
+    'Call csOutputLogTxt(Err.Number, "afExeKick(download.asp) " & Err.Description & "：xCommand=" & xCommand, "Debug", SESSION("PROCID"))
 	wshShell.Run SERVER_EXEPATH & "gmf515.exe " & xCommand
 	Set wshShell=Nothing
 	
@@ -979,12 +981,12 @@ End Function
 Function afCSVDL()
 '************************************************************************
 '*  関数名      : Function afCSVDL()
-'*  版数        : 001
 '*  機能概要    : CABファイルのダウンロード
 '*  引数        : 無し
-'*  戻り値      : 無し
+'*  戻り値      : ダウンロード成否
 '*  備考        :
 '*  更新履歴    : 2004/10/04 Ver 001 版数を001とする  by 山村
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 	Dim xPath
 	Dim ReadDirectory	'読み込みファイル格納ディレクトリ
@@ -992,20 +994,23 @@ Function afCSVDL()
 	Dim objBASP
 	Dim Buffer
 	Dim FSO				'FileSystemObject
+	Dim xFilePath
 
 	xPath=CCur(apstrSession) & Replace(Replace(Replace(apstrWkTime,"/",""),":","")," ","")
 	ReadDirectory = "c:\tempcab\" & xPath & "\"
 	FileNm = apstrCsvNm & ".cab"
+    xFilePath = ReadDirectory & FileNm
 	
 	Set FSO = CreateObject("Scripting.FileSystemObject")
-	If not FSO.FileExists(ReadDirectory & FileNm) Then
+    'Call csOutputLogTxt(Err.Number, "afCSVDL(download.asp) " & Err.Description & "：xFilePath=" & xFilePath, "Debug", SESSION("PROCID"))
+	If not FSO.FileExists(xFilePath) Then
 		afCSVDL = False
 		Call asErrorHTML(SQL_DATA_NONE)
 		Exit Function
 	End If
 	
 	Set objBASP = Server.CreateObject("BASP21")
-	Buffer = objBASP.BinaryRead(ReadDirectory & FileNm)
+	Buffer = objBASP.BinaryRead(xFilePath)
 	
 	Response.Buffer = TRUE
 	Response.Clear
@@ -1019,14 +1024,13 @@ Function afCSVDL()
 	End If
 	Response.AddHeader "content-disposition", "inline;filename="& FileNm
 	Response.BinaryWrite Buffer
-	FSO.deleteFile ReadDirectory & FileNm
+	FSO.deleteFile xFilePath
 	FSO.deletefolder left(ReadDirectory,len(ReadDirectory)-1)
 	set objBASP=nothing
 	Response.Flush 
 	
 	set FSO = nothing
 	Response.Clear 
-	Response.Buffer = False
 	
 	afCSVDL = True
 	
@@ -1037,16 +1041,15 @@ End Function
 Sub asLoopHTML()
 '************************************************************************
 '*  関数名      : Sub asLoopHTML()
-'*  版数        : 001
 '*  機能概要    : ファイル作成待ち
 '*  引数        : 無し
-'*  戻り値      : 無し
 '*  備考        :
 '*  更新履歴    : 2004/10/04 Ver 001 版数を001とする  by 山村
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No7 by 吉村
 '************************************************************************	
 %>
 <body>
-<meta HTTP-EQUIV="Refresh" CONTENT="10;URL=download.asp?hidPhase=2&hidWkTime=<%=apstrWkTime%>&txtDLName=<%=apstrCsvNm%>;">
+<meta HTTP-EQUIV="Refresh" CONTENT="10;URL=download.asp?hidPhase=2&hidWkTime=<%=apstrWkTime%>&txtDLName=<%=apstrCsvNm%>">
 <table WIDTH="100%" HEIGHT="100%">
 <tr VALIGN="middle">
 	<td ALIGN="center">

@@ -8,11 +8,11 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 検索条件を表示
-'*  備考　　　　　:
-'*  更新履歴	  : 2006/08/03 Rev 6.8.3 新規作成　By 山村
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 検索条件を表示
+'*  備考        :
+'*  更新履歴    : 2006/08/03 Rev 6.8.3 新規作成　By 山村
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No7 by 吉村
 '************************************************************************
 %>
 <html>
@@ -552,7 +552,6 @@ Dim FSO				'FileSystemObject
 	
 	set FSO = nothing
 	Response.Clear 
-	Response.Buffer = false
 	
 	afCSVDL = true
 	
@@ -560,18 +559,17 @@ end function
 
 Sub asLoopHTML()
 '************************************************************************
-'*  関数名　　: asLoopHTML 
-'*  版数　　　: 001
-'*  機能概要　: ファイル作成待ち
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2004/10/06 Ver 001 版数を001とする  by 山村
+'*  関数名      : asLoopHTML 
+'*  機能概要    : ファイル作成待ち
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2004/10/06 Ver 001 版数を001とする  by 山村
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No7 by 吉村
 '************************************************************************
 	
 %>
 <body>
-	<meta HTTP-EQUIV="Refresh" CONTENT="10;URL=download.asp?hidPhase=2&amp;hidWkTime=<%=apstrWkTime%>&amp;txtDLName=<%=apstrCsvNm%>;">
+	<meta HTTP-EQUIV="Refresh" CONTENT="10;URL=download.asp?hidPhase=2&amp;hidWkTime=<%=apstrWkTime%>&amp;txtDLName=<%=apstrCsvNm%>">
 	<table height="100%" width="100%"><tr valign="middle"><td align="center">
 		<table BORDER="1" CELLSPACING="1" CELLPADDING="0" bordercolor="<% = PURCHASE_TABLE_BORDERCOLOR %>" bordercolordark="<% = PURCHASE_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = PURCHASE_TABLE_BORDERCOLORLIGHT %>">
 		<tr height="40px" valign="middle" bgcolor="<% = PURCHASE_TABLE_FIELD %>">

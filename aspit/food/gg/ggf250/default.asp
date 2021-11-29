@@ -1,4 +1,6 @@
-<%@ Language=VBScript %><% Option Explicit %>
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<!-- Revision 21.11.29 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -7,18 +9,17 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : default.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 初期画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2003/10/29 Ver 3.11.21 新規作成  by 山村
-'*　　　    　　　: 2005/01/25 発注分類『選択なし』に伴う修正 By:Motono
-'*　　　    　　　: 2008/09/08 Rev.8.9.8 棚卸単位機能対応/閉店店舗対応 by M.Iiduka
+'*  ファイル名  : default.asp
+'*  機能概要    : 初期画面を表示
+'*  備考        :
+'*  更新履歴    : 2003/10/29 Ver 3.11.21 新規作成  by 山村
+'*              : 2005/01/25 発注分類『選択なし』に伴う修正 By:Motono
+'*              : 2008/09/08 Rev.8.9.8 棚卸単位機能対応/閉店店舗対応 by M.Iiduka
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No7 by 吉村
 '************************************************************************
 %>
 
 <html>
-<!-- Revision 8.9.8 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

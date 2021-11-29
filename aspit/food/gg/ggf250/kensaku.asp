@@ -8,13 +8,13 @@
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : kensaku.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 検索画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2003/10/29 Ver 3.10.29 新規作成  by 山村
-'*　　　    　　　: 2005/01/25 発注分類『選択なし』に伴う修正 By:Motono
-'*　　　    　　　: 2008/09/08 Rev.8.9.8 棚卸単位機能対応/閉店店舗対応 by M.Iiduka
+'*  ファイル名  : kensaku.asp
+'*  機能概要    : 検索画面を表示
+'*  備考        :
+'*  更新履歴    : 2003/10/29 Ver 3.10.29 新規作成  by 山村
+'*              : 2005/01/25 発注分類『選択なし』に伴う修正 By:Motono
+'*              : 2008/09/08 Rev.8.9.8 棚卸単位機能対応/閉店店舗対応 by M.Iiduka
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No7 by 吉村
 '************************************************************************
 %>
 
@@ -442,13 +442,12 @@ end function
 <%
 sub asWaitHTML()
 '************************************************************************
-'*  関数名　　: asWaitHTML 
-'*  版数　　　: 001
-'*  機能概要　: 待ちウィンドウのHTML作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2003/10/21 Ver 001 版数を001とする  by 山村
+'*  関数名      : asWaitHTML 
+'*  機能概要    : 待ちウィンドウのHTML作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2003/10/21 Ver 001 版数を001とする  by 山村
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No7 by 吉村
 '************************************************************************
 Dim sMsg
 
@@ -467,7 +466,7 @@ Dim sMsg
 %>
 <META HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <META NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
-<META HTTP-EQUIV="Refresh" CONTENT="10;URL=kensaku.asp?hidPhase=2&hidSysDate=<%=agstrSysDate%>&hidSKanshiDate=<%=agstrSKanshiDate%>;">
+<META HTTP-EQUIV="Refresh" CONTENT="10;URL=kensaku.asp?hidPhase=2&hidSysDate=<%=agstrSysDate%>&hidSKanshiDate=<%=agstrSKanshiDate%>">
 <link rel="StyleSheet" type="text/css" href="ss_null.css">
 </HEAD>
 
