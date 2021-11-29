@@ -3,21 +3,23 @@
 Response.Charset = "Shift_JIS"
 
 '************************************************************************
-'*  ファイル名	: configSearchPattern_html.asp
-'*  機能概要	: 勤怠ポータル（環境設定（セキュリティ設定））
-'*  備考		: 
-'*  更新履歴	: Rev 14.10.27 勤怠シフト４次対応　by 安田
+'*  ファイル名  : configSearchPattern_html.asp
+'*  機能概要    : 勤怠ポータル（環境設定（セキュリティ設定））
+'*  備考        : 
+'*  更新履歴    : Rev 14.10.27 勤怠シフト４次対応　by 安田
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No8 by 吉村
 '************************************************************************
 %>
 
 <%
 Sub asConfigSearchPatternHtml()
 '************************************************************************
-'*  関数名		: Sub asConfigSearchPatternHtml() 
-'*  機能概要	: セキュリティ設定画面の検索レイヤー（検索条件）HTMLを生成する
-'*	引数		: 
-'*  備考		: 
-'*  更新履歴	: Rev 14.10.27 勤怠シフト４次対応　by 安田
+'*  関数名      : Sub asConfigSearchPatternHtml() 
+'*  機能概要    : セキュリティ設定画面の検索レイヤー（検索条件）HTMLを生成する
+'*  引数        : 
+'*  備考        : 
+'*  更新履歴    : Rev 14.10.27 勤怠シフト４次対応　by 安田
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No8 by 吉村
 '************************************************************************
 Dim xIdx
 Dim xKigyoNm
@@ -66,7 +68,7 @@ Dim xKigyoCnt
 		</tr>
 	</table>
 	<div id="search_pattern_div_search_condition_tbl">
-		<table width="610px" class="tbl_radius tbl_shadow tbl_border common_search_tbl_margin">
+		<table width="610px" class="tbl_shadow tbl_border common_search_tbl_margin">
 			<colgroup>
 				<col width="20%" />
 				<col width="80%" />
