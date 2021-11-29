@@ -5,16 +5,18 @@
 '*  備考        :
 '*  更新履歴    : Rev 11.6.13 新規作成 by 橋本
 '*              : Rev 16.3.29  No.16_006 InputNumber追加対応 by 末永
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11 by 吉村
 '************************************************************************
 
 Sub asCreateMeisaiJavascript()
 '************************************************************************
-'*  関数名    : Sub asCreateMeisaiJavascript()
-'*  機能概要  : 明細画面JavaScript関数の作成
-'*  引数      : 無し
-'*  備考      :
-'*  更新履歴  : Rev 11.6.13 新規作成 by 橋本
-'*            : Rev 16.3.29  No.16_006 InputNumber追加対応 by 末永
+'*  関数名      : Sub asCreateMeisaiJavascript()
+'*  機能概要    : 明細画面JavaScript関数の作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev 11.6.13 新規作成 by 橋本
+'*              : Rev 16.3.29  No.16_006 InputNumber追加対応 by 末永
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11 by 吉村
 '************************************************************************
   Call cfChgStrToNum
   Call cfChgNumToStr
@@ -88,6 +90,7 @@ $(function () {
 '*  戻り値      : 数値入力レイヤの閉じる前に呼び出される関数
 '*  備考        : 
 '*  更新履歴    : Rev 16.3.29  No.16_006 InputNumber追加対応 by 末永
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11 by 吉村
 '************************************************************************
 %>
 function afFuncValidate(vKey, vIdx) {
@@ -116,7 +119,7 @@ function afFuncValidate(vKey, vIdx) {
   function (e)
   {
 
-    if(document.all)//IEの場合
+    if(cfEqDeviceType(G_CON_DEVICE_PC))
     {
       if(event.keyCode == 13)
       {

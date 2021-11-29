@@ -1,22 +1,24 @@
 <!-- meisai_js.asp -->
 <%
 '************************************************************************
-'*  ファイル名　　: meisai_js.asp
-'*  機能概要　　　: 明細部用JavaScript
-'*  備考　　　　　:
-'*  更新履歴　　　: Rev 12.6.27 新勤怠管理4次フェーズ対応 by 江崎
-'*          　　　: Rev 19.11.11 No.19_035  ios12,android9対応(s-978) by 川浪
+'*  ファイル名  : meisai_js.asp
+'*  機能概要    : 明細部用JavaScript
+'*  備考        :
+'*  更新履歴    : Rev 12.6.27 新勤怠管理4次フェーズ対応 by 江崎
+'*              : Rev 19.11.11 No.19_035  ios12,android9対応(s-978) by 川浪
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11 by 吉村
 '************************************************************************
 %>
 
 <%
 Sub asCreateJavascriptForMeisai()
 '************************************************************************
-'*  関数名　　: Sub asCreateJavascriptForMeisai() 
-'*  機能概要　: 検索部用JavaScript関数
-'*  備考　　　:
-'*  更新履歴　: Rev 12.6.27 新勤怠管理4次フェーズ対応 by 江崎
-'*      　　　: Rev 19.11.11 No.19_035  ios12,android9対応(s-978) by 川浪
+'*  関数名      : Sub asCreateJavascriptForMeisai() 
+'*  機能概要    : 検索部用JavaScript関数
+'*  備考        :
+'*  更新履歴    : Rev 12.6.27 新勤怠管理4次フェーズ対応 by 江崎
+'*              : Rev 19.11.11 No.19_035  ios12,android9対応(s-978) by 川浪
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11 by 吉村
 '************************************************************************
 Call cfChgNumToStr     'カンマ編集処理
 Call cfChgStrToNum     'カンマ削除
@@ -33,7 +35,7 @@ Call csRoundNumber     '四捨五入
 // ==========================================
 $(document).bind("keydown",
   function (e) {
-      if(document.all) { // IEの場合
+      if(cfEqDeviceType(G_CON_DEVICE_PC)) {
           if(event.keyCode == 13) {
 			  //テキストボックスでEnterが押された場合
 			  if ((event.srcElement.id).indexOf("idTxtInput") != -1) {				  

@@ -1,20 +1,22 @@
 <!-- meisai_js.asp -->
 <%
 '************************************************************************
-'*  ファイル名　　: meisai_js.asp
-'*  機能概要　　　: 明細部用JavaScript
-'*  備考　　　　　:
-'*  更新履歴　　　: Rev 12.6.4 新勤怠管理4次フェーズ対応 by 池松
+'*  ファイル名  : meisai_js.asp
+'*  機能概要    : 明細部用JavaScript
+'*  備考        :
+'*  更新履歴    : Rev 12.6.4 新勤怠管理4次フェーズ対応 by 池松
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11 by 吉村
 '************************************************************************
 %>
 
 <%
 Sub asCreateJavascriptForMeisai()
 '************************************************************************
-'*  関数名　　: Sub asCreateJavascriptForMeisai() 
-'*  機能概要　: 検索部用JavaScript関数
-'*  備考　　　:
-'*  更新履歴　: Rev 12.6.4 新勤怠管理4次フェーズ対応 by 池松
+'*  関数名      : Sub asCreateJavascriptForMeisai() 
+'*  機能概要    : 検索部用JavaScript関数
+'*  備考        :
+'*  更新履歴    : Rev 12.6.4 新勤怠管理4次フェーズ対応 by 池松
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11 by 吉村
 '************************************************************************
 Call cfChgNumToStr     'カンマ編集処理
 Call cfChgStrToNum     'カンマ削除
@@ -33,7 +35,7 @@ Call cfFmtPoint        '小数点フォーマット
 // ==========================================
 $(document).bind("keydown",
   function (e) {
-      if(document.all) { // IEの場合
+      if(cfEqDeviceType(G_CON_DEVICE_PC)) {
           if(event.keyCode == 13) {
 			  //当年予算金額でEnterが押された場合
 			  if ((event.srcElement.id).indexOf("idTxtInput") != -1) {				  
