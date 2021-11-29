@@ -1,4 +1,4 @@
-<!-- Revision 21.10.29 javascript-->
+<!-- Revision 21.11.29 javascript-->
 <%
 '************************************************************************
 '*  ファイル名  : JavaScript文記述
@@ -37,18 +37,19 @@
 '*              : Rev 13.9.26 cfTextChgNumToStrにiOSの判断が無かったので追加 by 田坂
 '*              : Rev 15.3.26 csFixKeyCookie 追加 by 八太
 '*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No10 by 吉村
 '************************************************************************
 %>
 <% sub csIsBlank(txtBox,xName)
 '************************************************************************
-'*  関数名　　: sub csIsBlank(txtBox,xName)
-'*  版数　　　: 001
-'*  機能概要　: ブランクチェック及びSQL文チェック(シングルクォーテーションは使用不可)
-'*  引数　　　: txtBox テキストボックス名, xName エラーメッセージ用名称
-'*  戻り値　　: False 失敗
-'*  備考　　　:
-'*  更新履歴　: 2000/11/16 Ver 001 版数を001とする  by 志藤
-'*			 : 2001/03/21 Ver 002 ダブルクォーテーションの削除追加 by 山村
+'*  関数名      : sub csIsBlank(txtBox,xName)
+'*  機能概要    : ブランクチェック及びSQL文チェック(シングルクォーテーションは使用不可)
+'*  引数        : txtBox テキストボックス名, xName エラーメッセージ用名称
+'*  戻り値      : False 失敗
+'*  備考        :
+'*  更新履歴    : 2000/11/16 Ver 001 版数を001とする  by 志藤
+'*              : 2001/03/21 Ver 002 ダブルクォーテーションの削除追加 by 山村
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No10 by 吉村
 '************************************************************************
 %>
 	var xValue=<%=txtBox%>.value;
@@ -64,7 +65,10 @@
 	while(xValue.charAt(0)==" "||xValue.charAt(0)=="　"){xValue = xValue.slice(1,99)}
 	while(xValue.charAt(xValue.length-1)==" "||xValue.charAt(xValue.length-1)=="　"){xValue = xValue.slice(0,xValue.length-1)}
 	
-	<%=txtBox%>.value = xValue;
+    if (!(<%=txtBox%>.tagName.toLowerCase() == "input" && <%=txtBox%>.type.toLowerCase() == "file")) {
+        <%'input type=file以外の場合に修正値をセット%>
+        <%=txtBox%>.value = xValue;
+    }
 	<%'ブランクチェック%>
 	if (xValue == "") {	
 		alert("<%=xName%>を入力してください");

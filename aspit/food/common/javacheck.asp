@@ -1,27 +1,27 @@
-<!-- Revision 15.3.26 javacheck -->
+<!-- Revision 21.11.29 javacheck -->
 <%
 '************************************************************************
-'*  モジュール名　: JavaScript文記述2
-'*  版数　　　　　: 001
-'*  機能概要　　　: JavaScript関数をそのまま書き出します
-'*  備考　　　　　: 
-'*  更新履歴　　　: 2001/02/13 Ver 001 版数を001とする  by 志藤
-'*  更新履歴　　　: 2006/12/28 Ver 6.12.28 MAILﾁｪｯｸ用Javascript追加 by 山村
-'*  　　　　　　　: 2012/01/23 Rev 12.1.23 csFuncChkDateにて1900年以前をNG by 吉村
-'*  　　　　　　　: Rev 13.8.6 全角半角判定で'´¨±×÷°§¶'を2バイトとして数えるように修正 by 吉村
-'*                : Rev 15.3.26 csFuncChkSQL_Master 追加 by 藤本
+'*  ファイル名  : JavaScript文記述2
+'*  機能概要    : JavaScript関数をそのまま書き出します
+'*  備考        : 
+'*  更新履歴    : 2001/02/13 Ver 001 版数を001とする  by 志藤
+'*              : 2006/12/28 Ver 6.12.28 MAILﾁｪｯｸ用Javascript追加 by 山村
+'*              : 2012/01/23 Rev 12.1.23 csFuncChkDateにて1900年以前をNG by 吉村
+'*              : Rev 13.8.6 全角半角判定で'´¨±×÷°§¶'を2バイトとして数えるように修正 by 吉村
+'*              : Rev 15.3.26 csFuncChkSQL_Master 追加 by 藤本
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No10 by 吉村
 '************************************************************************
 %>
 
 <% sub csFuncIsBlank()
 '************************************************************************
-'*  関数名　　: sub csFuncIsBlank(txtBox,xName)
-'*  版数　　　: 001
-'*  機能概要　: ブランクチェック及びSQL文チェック(シングルクォーテーションは使用不可)
-'*  引数　　　: txtBox テキストボックス名, xName エラーメッセージ用名称
-'*  戻り値　　: True 成功, False 失敗
-'*  備考　　　:
-'*  更新履歴　: 2001/02/13 Ver 001 版数を001とする  by 志藤
+'*  関数名      : sub csFuncIsBlank(txtBox,xName)
+'*  機能概要    : ブランクチェック及びSQL文チェック(シングルクォーテーションは使用不可)
+'*  引数        : txtBox テキストボックス名, xName エラーメッセージ用名称
+'*  戻り値      : True 成功, False 失敗
+'*  備考        :
+'*  更新履歴    : 2001/02/13 Ver 001 版数を001とする  by 志藤
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No10 by 吉村
 '************************************************************************
 %>
 function csFuncIsBlank(txtBox,xName)
@@ -35,7 +35,10 @@ function csFuncIsBlank(txtBox,xName)
 	while(xValue.charAt(0)==" "||xValue.charAt(0)=="　"){xValue = xValue.slice(1,99)}
 	while(xValue.charAt(xValue.length-1)==" "||xValue.charAt(xValue.length-1)=="　"){xValue = xValue.slice(0,xValue.length-1)}
 	
-	txtBox.value = xValue;
+    if (!(txtBox.tagName.toLowerCase() == "input" && txtBox.type.toLowerCase() == "file")) {
+        <%'input type=file以外の場合に修正値をセット%>
+        txtBox.value = xValue;
+    }
 	<%'ブランクチェック%>
 	if (xValue == "") {	
 		alert(xName + "を入力してください");
