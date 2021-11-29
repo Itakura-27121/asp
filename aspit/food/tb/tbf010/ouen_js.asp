@@ -11,9 +11,10 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 15.9.8   №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*              : Rev 15.10.5  部署管理単位が１つ以上店舗単位管理の場合、従業員検索の部署セレクトが店舗連動するように修正 by 吉村
 '*              : Rev 15.10.07 №15_035 店舗ごとに部署作成・時間表記対応 部署セレクトの部署管理単位対応 by 佐藤
-'*  		    : Rev 15.11.10 №15_053 勤怠強制更新対応 by 佐藤
-'*  		    : Rev 18.9.26  No.18_049 タイムアウト・内部エラー改善(s-894) by 松尾み
+'*              : Rev 15.11.10 №15_053 勤怠強制更新対応 by 佐藤
+'*              : Rev 18.9.26  No.18_049 タイムアウト・内部エラー改善(s-894) by 松尾み
 '*              : Rev 20.3.19  No.113  店舗ログオン時応援先店舗に紐付く部署が表示されるようにする改修 by 力久
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No9 by 吉村
 '************************************************************************
 
 Sub asCreateOuenJavascript(ByVal vShoriMode)
@@ -902,13 +903,14 @@ function asjLoadOuenSakiTenpo() {
 }
 <%
 '************************************************************************
-'*	Javascript関数名: asjLoadOuenKotuhi
-'*	機能概要		: 日付/従業員/応援先店舗変更時の交通費再取得処理
-'*	引数			: なし
-'*	備考			: 自店交通費、応援交通費、交通費支払元を再取得する
-'*	更新履歴		: Rev 15.6.8 新規作成 応援交通費対応 by 田中
-'*                  : Rev 15.9.08 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
-'*  		        : Rev 15.11.10 №15_053 勤怠強制更新対応 by 佐藤
+'*  関数名      : asjLoadOuenKotuhi
+'*  機能概要    : 日付/従業員/応援先店舗変更時の交通費再取得処理
+'*  引数        : なし
+'*  備考        : 自店交通費、応援交通費、交通費支払元を再取得する
+'*  更新履歴    : Rev 15.6.8 新規作成 応援交通費対応 by 田中
+'*              : Rev 15.9.08 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*              : Rev 15.11.10 №15_053 勤怠強制更新対応 by 佐藤
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No9 by 吉村
 '************************************************************************
 %>
 function asjLoadOuenKotuhi() {
@@ -967,9 +969,9 @@ function asjLoadOuenKotuhi() {
         }
             //自店交通費表示制御
         if ($("#hidKotuhiKubun").val() == 1 || $("#hidKotuhiKubun").val() == 2){
-            $("#idJitenTitle, #idJitenKingaku, #idJitenNote").show();
+            $("#idJitenTitle, #idJitenKingaku, #idJitenNote").removeClass("nodisp");
         }else{
-            $("#idJitenTitle, #idJitenKingaku, #idJitenNote").hide();
+            $("#idJitenTitle, #idJitenKingaku, #idJitenNote").addClass("nodisp");
         }
             //交通費加算区分
         $("#hidKotuhiKasanKubun").val($("#hidKotuhiKasanKubunReget").val());
