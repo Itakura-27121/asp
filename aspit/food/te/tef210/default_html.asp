@@ -11,6 +11,7 @@ Sub asCreateHtml_Head()
 '*  更新履歴    : Rev 14.9.17  No.14_003 勤怠シフト改修 新規作成 by 吉村
 '*              : Rev 15.1.15  No.14_003 勤怠シフト改修５次 時間入力・画面遷移追加対応 by 吉村
 '*              : Rev 17.9.27  No.17_055 シフト休憩対応（s-759） 休憩時間入力対応 by 吉村
+'*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No16 by 吉村
 '************************************************************************
 Dim xCssFile
     If cfEqDeviceType(G_CON_DEVICE_TABLET) Then
@@ -31,7 +32,7 @@ Dim xCssFile
 Call csIncludeCommonCssHtmlHeader()
 %>
 <link rel="StyleSheet" type="text/css" href="<%= TB_CSS %>">
-<link rel="StyleSheet" type="text/css" href="../tef210/<% = xCssFile %>?20170927a">
+<link rel="StyleSheet" type="text/css" href="../tef210/<% = xCssFile %>?20211130a">
 <title><%= P_CON_TITLE_BROWSER%></title>
 </head>
 <%
