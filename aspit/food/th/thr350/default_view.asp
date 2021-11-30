@@ -12,20 +12,22 @@
 
 <%
 '************************************************************************
-'*  ファイル名	: default_view.asp
-'*  機能概要	: 初期画面の表示
-'*  備考		: 
-'*  更新履歴　　: Rev 12.2.2 新規作成 by 高木
+'*  ファイル名  : default_view.asp
+'*  機能概要    : 初期画面の表示
+'*  備考        : 
+'*  更新履歴    : Rev 12.2.2 新規作成 by 高木
+'*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No18 by 吉村
 '************************************************************************
 %>
 
 <%
 Sub asCreateDefaultHtml()
 '************************************************************************
-'*  関数名		: Sub asCreateDefaultHtml()
-'*  機能概要	: 初期表示画面のHTML作成
-'*  備考		:
-'*  更新履歴　　: Rev 12.2.2 新規作成 by 高木
+'*  関数名      : Sub asCreateDefaultHtml()
+'*  機能概要    : 初期表示画面のHTML作成
+'*  備考        :
+'*  更新履歴    : Rev 12.2.2 新規作成 by 高木
+'*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No18 by 吉村
 '************************************************************************
 
 %>
@@ -45,9 +47,7 @@ Call csGetCookie()
 
 '表示画面別のヘッダファイル
 If apstrMessage = "" Then
-	Call asCreateTitleJavascript()
 	Call asCreateCommonJavascript()
-	Call asCreateKensakuJavascript()
 	
 	Call csIncludeTenpoSelectHeader()		'--- 店舗選択用
 	Call csIncludeTenpoSearchHeader()		'--- 店舗検索用

@@ -2,20 +2,21 @@
 
 <%
 '************************************************************************
-'*  ファイル名	: common_js.asp
-'*  機能概要	: 共通JavaScript関数
-'*  備考		:
-'*  更新履歴　　: Rev 12.2.2 新規作成 by 高木
+'*  ファイル名  : common_js.asp
+'*  機能概要    : 共通JavaScript関数
+'*  備考        :
+'*  更新履歴    : Rev 12.2.2 新規作成 by 高木
+'*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No18 by 吉村
 '************************************************************************
 
 Sub asCreateCommonJavascript()
 '************************************************************************
-'*  関数名　　: Sub asCreateCommonJavascript() 
-'*  機能概要　: JavaScript関数
-'*  引数　　　: 無し
-'*  戻り値		: 無し
-'*  備考		:
-'*  更新履歴　　: Rev 12.2.2 新規作成 by 高木
+'*  関数名      : Sub asCreateCommonJavascript() 
+'*  機能概要    : JavaScript関数
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev 12.2.2 新規作成 by 高木
+'*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No18 by 吉村
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -29,29 +30,168 @@ Sub asCreateCommonJavascript()
 */
 $(function () {
 
+    $(".img_button").live("click", function(){
+        
+        // 全画像ボタンをdisabled化
+        $(".img_button").attr("disabled", "true");
+        
+        // name属性からどの画像ボタンが押下されたかを判断
+        var xName = $(this).attr("name");
+        switch (xName) {
+            case "imgReset":    <%' 『入力リセット』（ボタン） %>
+                if (confirm(MSG_COMF016)) {
+                    afReset();
+                }
+                break;
+        }
+        
+        // 全画像ボタンのDisabled解除
+        $(".img_button").removeAttr("disabled");
+    });
+
+    //------------------------------------------------
+    // 納品日範囲指定(単日/範囲)押下時処理
+    //------------------------------------------------
+    $("*[name=rdoNouhinbi]").click(function(){
+        afDateToCtrl($(this).val());
+    })
+
+    //------------------------------------------------
+    // 出力条件指定(出力条件変更)押下時処理
+    //------------------------------------------------
+    $("#idSearchLayer").click(asChangeKensakuDisplay);
 
     //------------------------------------------------
     // 検索実行押下時処理
     //------------------------------------------------
     $("#imgSearch").click(function () {
-    
-		asjload("#divMeisai",<%= P_CON_PHASE_SEARCH %>);
-		   
+        asjload("#divMeisai",<%= P_CON_PHASE_SEARCH %>);
     });
 
     //------------------------------------------------
     // プレビュー押下時処理
     //------------------------------------------------
     $("#imgPreview").click(function () {
-			
-		asjload("#divMeisaiForPDF",<%= P_CON_PHASE_PREVIEW %>);
+        asjload("#divMeisaiForPDF",<%= P_CON_PHASE_PREVIEW %>);
     });
-    
-})
+        
+    //-- 初期表示処理
+    afOnLoad();
+});
 
-/*
-	検索実行、プレビュー処理
-*/
+<%'
+'************************************************************************
+'*  JS関数名    : afOnLoad
+'*  機能概要    : 初期表示処理
+'*  引数        : 無し
+'*  備考        : 
+'************************************************************************
+%>
+function afOnLoad(){
+
+	$("#selKensu").val(csGetCookie("SelKensu"))
+	$("*[name=rdoNouhinbi]:checked").trigger("click");
+	afSetWeekDay(0);
+	afSetWeekDay(1);
+	
+}
+
+<%'
+'************************************************************************
+'*  JS関数名    : afReset
+'*  機能概要    : 入力リセット押下時処理
+'*  引数        : 無し
+'*  備考        : 
+'************************************************************************
+%>
+function afReset(){
+
+	frmKensaku.reset();
+	$("#selKensu").val(csGetCookie("SelKensu"))
+	$("*[name=rdoNouhinbi]:checked").trigger("click");
+}
+
+<%'
+'************************************************************************
+'*  JS関数名    : asChangeKensakuDisplay
+'*  機能概要    : 検索条件入力部の表示切替
+'*  引数        : 無し
+'*  備考        : 無し
+'************************************************************************
+%>
+function asChangeKensakuDisplay() {
+    asToggleDivKensaku($("#divKensaku").css("display") !== "block");
+}
+<%'
+'************************************************************************
+'*  JS関数名    : asToggleDivKensaku
+'*  機能概要    : 検索条件入力部の表示設定
+'*  引数        : vFlg：true:表示する、false:非表示にする
+'*  備考        : 無し
+'************************************************************************
+%>
+function asToggleDivKensaku(vFlg) {
+    $("#divKensaku").toggle(vFlg);
+    if (vFlg) {
+        $("#idSearchLayer").attr("src","<%= G_CON_IMG_BTN_CLOSE_SEARCH_LAYER_TH %>");
+        $("#idSearchLayer").attr("alt","出力条件を非表示にします");
+        $("#idTenpoSelector").css("display","");
+        $("#idKigyoSelector").css("display","");
+    } else {
+        $("#idSearchLayer").attr("src","<%= G_CON_IMG_BTN_OPEN_SEARCH_LAYER_TH %>");
+        $("#idSearchLayer").attr("alt","出力条件を表示します");
+    }
+}
+
+<%'
+'************************************************************************
+'*  JS関数名    : afDateToCtrl
+'*  機能概要    : 日付(To)の制御
+'*  引数        : jValue：1:単日、2:範囲
+'*  備考        : 無し
+'************************************************************************
+%>
+function afDateToCtrl(jValue){
+
+	switch (jValue){
+		case "1": // 単日
+			$("#idNouhinbi_To select").attr("disabled", true);
+			$("#idCalender_Nouhinbi_To").hide();
+			$("#idCalender_Nouhinbi_To_Dis").show();
+			break;
+		case "2": // 範囲
+			$("#idNouhinbi_To select").removeAttr("disabled");
+			$("#idCalender_Nouhinbi_To").show();
+			$("#idCalender_Nouhinbi_To_Dis").hide();
+			break;
+	}
+}
+
+<%'
+'************************************************************************
+'*  JS関数名    : afSetWeekDay
+'*  機能概要    : 曜日の設定
+'*  引数        : jFlg：0:From、1:To
+'*  備考        : 無し
+'************************************************************************
+%>
+function afSetWeekDay(jFlg) {
+	if (jFlg == 0){
+		cfSetWeekdayName_ById("selYear_From","selMonth_From","selDay_From","idWeekDay_From")
+	}else{
+		cfSetWeekdayName_ById("selYear_To","selMonth_To","selDay_To","idWeekDay_To")
+	}
+}
+
+<%'
+'************************************************************************
+'*  JS関数名    : asjload
+'*  機能概要    : 検索実行、プレビュー処理
+'*  引数        : jTarget： "#divMeisai" or "#divMeisaiForPDF"
+'*              : jPhase：1:検索実行、2:ﾍﾟｰｼﾞ遷移、3:ﾌﾟﾚﾋﾞｭｰ、4:選択ﾃﾞｰﾀ出力
+'*  備考        : 無し
+'************************************************************************
+%>
 function asjload(jTarget,jPhase){
 var jCreateDate		= "";
 var jKensakuHoukou	= 0;
@@ -132,9 +272,16 @@ var jAllItems		= "";
 		, function(text, status) {asjExecute_CallBack(text, status);}
 	);
 }
-/*
-	ｺｰﾙﾊﾞｯｸ処理
-*/
+
+<%'
+'************************************************************************
+'*  JS関数名    : asjExecute_CallBack
+'*  機能概要    : ｺｰﾙﾊﾞｯｸ処理
+'*  引数        : text : 実行結果テキスト
+'*              : status : ステータス
+'*  備考        : 無し
+'************************************************************************
+%>
 function asjExecute_CallBack(text, status) {
 
 	//Ajax用セッションタイムアウトチェック
@@ -163,9 +310,15 @@ function asjExecute_CallBack(text, status) {
 		return false;
 	}
 }
-/*
-	Ajaxﾀｲﾑｱｳﾄ時のｴﾗｰﾒｯｾｰｼﾞ表示
-*/
+
+<%'
+'************************************************************************
+'*  JS関数名    : asjSetTimeOutHtml
+'*  機能概要    : Ajaxﾀｲﾑｱｳﾄ時のｴﾗｰﾒｯｾｰｼﾞ表示
+'*  引数        : 無し
+'*  備考        : 無し
+'************************************************************************
+%>
 function asjSetTimeOutHtml(){
 var jHtml = '';
 	jHtml = jHtml + '<div id="divError" style="width:100%; min-height:200px; height: auto !important; height:200px;">'
@@ -179,9 +332,16 @@ var jHtml = '';
 	jHtml = jHtml + '</div>'
 	$("#divMeisai").html(jHtml);
 }
-/*
-	処理中表示
-*/
+
+<%'
+'************************************************************************
+'*  JS関数名    : asjDisplayProcessing
+'*  機能概要    : 処理中表示
+'*  引数        : jHideCommand : コマンドをボタンを非表示する場合true
+'*              : jHideMeisai : 明細を非表示にする場合true
+'*  備考        : 無し
+'************************************************************************
+%>
 function asjDisplayProcessing(jHideCommand,jHideMeisai){
 	//ボタン非表示
 	if (jHideCommand){
@@ -191,7 +351,7 @@ function asjDisplayProcessing(jHideCommand,jHideMeisai){
 	}
 	
     //検索条件非表示
-    $("#divKensaku").hide();
+    asToggleDivKensaku(false);
 
 	$("#divMeisaiForPDF").html('');
 	if (jHideMeisai){
@@ -204,17 +364,29 @@ function asjDisplayProcessing(jHideCommand,jHideMeisai){
 	// Ajax処理実行  timeoutの設定は3分
 	$.ajaxSetup({ timeout: 180000, type: "GET" });
 }
-/*
-	検索条件のCookie保存
-*/
+
+<%'
+'************************************************************************
+'*  JS関数名    : asjSetCookie
+'*  機能概要    : 検索条件のCookie保存
+'*  引数        : 無し
+'*  備考        : 無し
+'************************************************************************
+%>
 function asjSetCookie(){
 
 	csSetCookie("SelKensu",$("#selKensu").val());	//-- 表示件数
 
 }
-/*
-	検索条件のCookie保存
-*/
+
+<%'
+'************************************************************************
+'*  JS関数名    : asjInputChk
+'*  機能概要    : 検索条件の入力チェック
+'*  引数        : 無し
+'*  備考        : 無し
+'************************************************************************
+%>
 function asjInputChk(){
 
 	var jKbn = $("input[name=rdoNouhinbi]:checked").val();	//-- 納品日区分(1:単日、2:範囲)

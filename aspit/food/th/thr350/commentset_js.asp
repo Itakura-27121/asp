@@ -1,18 +1,20 @@
 <!-- commontset_js.asp -->
 <%
 '************************************************************************
-'*  ファイル名	: commontset_js.asp
-'*  機能概要	: 備考入力画面用JavaScript
-'*  備考		:
-'*  更新履歴	: Rev 12.2.2 新規作成 by 高木
+'*  ファイル名  : commontset_js.asp
+'*  機能概要    : 備考入力画面用JavaScript
+'*  備考        :
+'*  更新履歴    : Rev 12.2.2 新規作成 by 高木
+'*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No19 by 吉村
 '************************************************************************
 
 Sub asCreateJavascript_Comment()
 '************************************************************************
-'*  関数名		: Sub asCreateJavascript_Comment() 
-'*  機能概要	: 備考入力画面用JavaScript関数
-'*  備考		:
-'*  更新履歴	: Rev 12.2.2 新規作成 by 高木
+'*  関数名      : Sub asCreateJavascript_Comment() 
+'*  機能概要    : 備考入力画面用JavaScript関数
+'*  備考        :
+'*  更新履歴    : Rev 12.2.2 新規作成 by 高木
+'*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No19 by 吉村
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -197,7 +199,7 @@ function asjInputChk_Comment(){
 	csFuncChkBracket(frmComment.txtComment)
 	
 	//-- 桁数チェック
-	if (!csFuncChkLength(frmComment.txtComment,frmComment.txtComment.maxlength)){return false};
+	if (!csFuncChkLength(frmComment.txtComment,frmComment.txtComment.maxLength)){return false};
 
 	//-- 改行ﾁｪｯｸ
 	if (!asjChkLineBreakCnt($("#txtComment"))){
