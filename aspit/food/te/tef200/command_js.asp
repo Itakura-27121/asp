@@ -1,21 +1,23 @@
 <!-- command_js.asp -->
 <%
 '************************************************************************
-'*  ファイル名　　: command_js.asp
-'*  機能概要　　　: コマンドボタンJavaScript関数を作成
-'*  備考　　　　　:
-'*  更新履歴　　　: Rev 12.9.5 新規作成 by 神田
+'*  ファイル名  : command_js.asp
+'*  機能概要    : コマンドボタンJavaScript関数を作成
+'*  備考        :
+'*  更新履歴    : Rev 12.9.5 新規作成 by 神田
+'*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No13 by 吉村
 '************************************************************************
 %>
 
 <%
 Sub asJavaScript_Command()
 '************************************************************************
-'*  関数名　　　: Sub asJavaScript_Command()
-'*  機能概要　　: コマンド画面のJavaScript作成
-'*  引数　　　　: 無し
-'*  備考　　　　: 
-'*  更新履歴　　: Rev 12.9.5 新規作成 by 神田
+'*  関数名      : Sub asJavaScript_Command()
+'*  機能概要    : コマンド画面のJavaScript作成
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 12.9.5 新規作成 by 神田
+'*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No13 by 吉村
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -31,14 +33,6 @@ $(function () {
 	$(".PopupBackgroundWrapper").live("click", function(){
 		asSetAllButton(true);
 	});
-
-	//ブラウザチェック
-	if ( $('#divBrowserCheckText').length ){
-		if ( cfEqBrowserType(G_CON_BROWSER_IE)==false ){
-			//PCでIE以外
-			$('#divBrowserCheckText').show();
-		}
-	}
 
 	//------------------------------------------------
 	// 検索実行押下時処理
