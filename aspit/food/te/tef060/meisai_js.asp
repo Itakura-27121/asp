@@ -1,30 +1,32 @@
 <!-- meisai_js.asp -->
 <%
 '************************************************************************
-'*	ファイル名　: meisai_js.asp
-'*  機能概要　　: 明細画面のJavaScript関数
-'*  備考　　　　:
-'*  更新履歴　　: Rev 11.12.13 新規作成 by 神田
-'*  　　　　　　: Rev 12.6.13  FL管理表からの遷移を追加 by 神田
-'*  　　　　　　: Rev 12.9.14  新勤怠4次フェーズ対応 by 神田
-'*  　　　　　　: Rev 13.10.4  シフト入力マス点滅制御Ver修正対応 by tamura
-'*  　　　　    : Rev 14.9.22 勤怠シフト改修三次 by 内田
-'*  　　　　　  : Rev 15.1.16 勤怠シフト改修５次 by 内田
-'*  　　　　　  : Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*	ファイル名  : meisai_js.asp
+'*  機能概要    : 明細画面のJavaScript関数
+'*  備考        :
+'*  更新履歴    : Rev 11.12.13 新規作成 by 神田
+'*              : Rev 12.6.13  FL管理表からの遷移を追加 by 神田
+'*              : Rev 12.9.14  新勤怠4次フェーズ対応 by 神田
+'*              : Rev 13.10.4  シフト入力マス点滅制御Ver修正対応 by tamura
+'*              : Rev 14.9.22 勤怠シフト改修三次 by 内田
+'*              : Rev 15.1.16 勤怠シフト改修５次 by 内田
+'*              : Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No12 by 吉村
 '************************************************************************
 %>
 
 <%
 Sub asJavaScript_Meisai()
 '************************************************************************
-'*  関数名　　: Sub asJavaScript_Meisai()
-'*  機能概要　: 明細部のJavaScript関数
-'*  引数　　　: 無し
-'*  備考　　　: 
-'*  更新履歴　: Rev 11.12.13 新規作成 by 神田
-'*  　　　　　: Rev 13.10.4  シフト入力マス点滅制御Ver修正対応 by tamura
-'*  　　　　  : Rev 14.9.22 勤怠シフト改修三次 by 内田
-'*  　　　　　: Rev 15.1.16 勤怠シフト改修５次 by 内田
+'*  関数名      : Sub asJavaScript_Meisai()
+'*  機能概要    : 明細部のJavaScript関数
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 11.12.13 新規作成 by 神田
+'*              : Rev 13.10.4  シフト入力マス点滅制御Ver修正対応 by tamura
+'*              : Rev 14.9.22 勤怠シフト改修三次 by 内田
+'*              : Rev 15.1.16 勤怠シフト改修５次 by 内田
+'*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No12 by 吉村
 '************************************************************************
 Dim xRow
 Dim xCol2
@@ -1943,6 +1945,7 @@ function afShainAddExecute(vShainCode, vRow){
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 14.9.22 新規作成 by 内田
+'*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No12 by 吉村
 '************************************************************************
 %>
 function asColorDiscription(){
@@ -1967,13 +1970,13 @@ xHtml = xHtml + '<tr>';
 xHtml = xHtml + '   <td width="25%" style="padding-top:10px;padding-bottom:10px;">';
 xHtml = xHtml + '       <table width="100%" height="100%">';
 xHtml = xHtml + '       <tr>';
-xHtml = xHtml + '           <td style="height:10px" style="cursor:text;" class="backcolor_Yotei">';
-xHtml = xHtml + '               <table height="100%" width="100%" style="border-collapse:separate;">';
+xHtml = xHtml + '           <td style="height:10px" style="cursor:text;" class="border_Schedule_bold">';
+xHtml = xHtml + '               <table height="100%" width="100%" style="border-collapse:collapse;">';
 xHtml = xHtml + '               <tr>';
-xHtml = xHtml + '               <td style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_YOTEI%>">&nbsp;</td>';
-xHtml = xHtml + '               <td style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_YOTEI%>">&nbsp;</td>';
-xHtml = xHtml + '               <td style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_YOTEI%>">&nbsp;</td>';
-xHtml = xHtml + '               <td style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_YOTEI%>">&nbsp;</td>';
+xHtml = xHtml + '               <td class="border_Schedule" style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_YOTEI%>">&nbsp;</td>';
+xHtml = xHtml + '               <td class="border_Schedule" style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_YOTEI%>">&nbsp;</td>';
+xHtml = xHtml + '               <td class="border_Schedule" style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_YOTEI%>">&nbsp;</td>';
+xHtml = xHtml + '               <td class="border_Schedule" style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_YOTEI%>">&nbsp;</td>';
 xHtml = xHtml + '               </tr>';
 xHtml = xHtml + '               </table>';
 xHtml = xHtml + '           </td>';
@@ -2000,13 +2003,13 @@ xHtml = xHtml + '<tr>';
 xHtml = xHtml + '   <td width="25%" style="padding-top:10px;padding-bottom:10px;">';
 xHtml = xHtml + '       <table width="100%" height="100%">';
 xHtml = xHtml + '       <tr>';
-xHtml = xHtml + '           <td style="height:10px" style="cursor:text;" class="backcolor_Yotei">';
-xHtml = xHtml + '               <table height="100%" width="100%" style="border-collapse:separate;">';
+xHtml = xHtml + '           <td style="height:10px" style="cursor:text;" class="border_Schedule_bold">';
+xHtml = xHtml + '               <table height="100%" width="100%" style="border-collapse:collapse;">';
 xHtml = xHtml + '               <tr>';
-xHtml = xHtml + '               <td style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_YOTEI_OUEN%>">&nbsp;</td>';
-xHtml = xHtml + '               <td style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_YOTEI_OUEN%>">&nbsp;</td>';
-xHtml = xHtml + '               <td style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_YOTEI_OUEN%>">&nbsp;</td>';
-xHtml = xHtml + '               <td style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_YOTEI_OUEN%>">&nbsp;</td>';
+xHtml = xHtml + '               <td class="border_Schedule" style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_YOTEI_OUEN%>">&nbsp;</td>';
+xHtml = xHtml + '               <td class="border_Schedule" style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_YOTEI_OUEN%>">&nbsp;</td>';
+xHtml = xHtml + '               <td class="border_Schedule" style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_YOTEI_OUEN%>">&nbsp;</td>';
+xHtml = xHtml + '               <td class="border_Schedule" style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_YOTEI_OUEN%>">&nbsp;</td>';
 xHtml = xHtml + '               </tr>';
 xHtml = xHtml + '               </table>';
 xHtml = xHtml + '           </td>';
@@ -2033,13 +2036,13 @@ xHtml = xHtml + '<tr>';
 xHtml = xHtml + '   <td width="25%" style="padding-top:10px;padding-bottom:10px;">';
 xHtml = xHtml + '       <table width="100%" height="100%">';
 xHtml = xHtml + '       <tr>';
-xHtml = xHtml + '           <td style="height:10px" style="cursor:text;" class="backcolor_Yotei">';
-xHtml = xHtml + '               <table height="100%" width="100%" style="border-collapse:separate;">';
+xHtml = xHtml + '           <td style="height:10px" style="cursor:text;" class="border_Schedule_bold">';
+xHtml = xHtml + '               <table height="100%" width="100%" style="border-collapse:collapse;">';
 xHtml = xHtml + '               <tr>';
-xHtml = xHtml + '               <td style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_YOTEI_TENPO%>">&nbsp;</td>';
-xHtml = xHtml + '               <td style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_YOTEI_TENPO%>">&nbsp;</td>';
-xHtml = xHtml + '               <td style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_YOTEI_TENPO%>">&nbsp;</td>';
-xHtml = xHtml + '               <td style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_YOTEI_TENPO%>">&nbsp;</td>';
+xHtml = xHtml + '               <td class="border_Schedule" style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_YOTEI_TENPO%>">&nbsp;</td>';
+xHtml = xHtml + '               <td class="border_Schedule" style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_YOTEI_TENPO%>">&nbsp;</td>';
+xHtml = xHtml + '               <td class="border_Schedule" style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_YOTEI_TENPO%>">&nbsp;</td>';
+xHtml = xHtml + '               <td class="border_Schedule" style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_YOTEI_TENPO%>">&nbsp;</td>';
 xHtml = xHtml + '               </tr>';
 xHtml = xHtml + '               </table>';
 xHtml = xHtml + '           </td>';
@@ -2066,13 +2069,13 @@ xHtml = xHtml + '<tr>';
 xHtml = xHtml + '   <td width="25%" style="padding-top:10px;padding-bottom:10px;">';
 xHtml = xHtml + '       <table width="100%" height="100%">';
 xHtml = xHtml + '       <tr>';
-xHtml = xHtml + '           <td style="height:10px" style="cursor:text;" class="backcolor_Yotei">';
-xHtml = xHtml + '               <table height="100%" width="100%" style="border-collapse:separate;">';
+xHtml = xHtml + '           <td style="height:10px" style="cursor:text;" class="border_Schedule_bold">';
+xHtml = xHtml + '               <table height="100%" width="100%" style="border-collapse:collapse;">';
 xHtml = xHtml + '               <tr>';
-xHtml = xHtml + '               <td style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_KINMU%>">&nbsp;</td>';
-xHtml = xHtml + '               <td style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_KINMU%>">&nbsp;</td>';
-xHtml = xHtml + '               <td style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_KINMU%>">&nbsp;</td>';
-xHtml = xHtml + '               <td style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_KINMU%>">&nbsp;</td>';
+xHtml = xHtml + '               <td class="border_Schedule" style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_KINMU%>">&nbsp;</td>';
+xHtml = xHtml + '               <td class="border_Schedule" style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_KINMU%>">&nbsp;</td>';
+xHtml = xHtml + '               <td class="border_Schedule" style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_KINMU%>">&nbsp;</td>';
+xHtml = xHtml + '               <td class="border_Schedule" style="height:10px" width="25%" bgcolor="<%=P_CON_COLOR_KINMU%>">&nbsp;</td>';
 xHtml = xHtml + '               </tr>';
 xHtml = xHtml + '               </table>';
 xHtml = xHtml + '           </td>';
