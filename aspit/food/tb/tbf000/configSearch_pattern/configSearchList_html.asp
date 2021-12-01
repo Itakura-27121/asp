@@ -1,10 +1,11 @@
 <!-- configSearchList_html.asp -->
 <%
 '************************************************************************
-'*  ファイル名	: configSearchList_html.asp
-'*  機能概要	: 勤怠ポータル（環境設定）
-'*  備考		: 
-'*  更新履歴	: Rev 14.10.27 勤怠シフト４次対応　by 安田
+'*  ファイル名  : configSearchList_html.asp
+'*  機能概要    : 勤怠ポータル（環境設定）
+'*  備考        : 
+'*  更新履歴    : Rev 14.10.27 勤怠シフト４次対応　by 安田
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No8 by 吉村
 '************************************************************************
 
 '結果HTML出力前処理(**これがないとAjaxでロード時、文字化けします)
@@ -105,11 +106,12 @@ End Sub
 <%
 Sub asConfiWaningDetails_meisai()
 '************************************************************************
-'*  関数名		: Sub asConfiWaningDetails_meisai() 
-'*  機能概要	: 警告詳細設定画面の明細）HTMLを生成する
-'*  引数		: 無し
-'*  備考		: 
-'*  更新履歴	: Rev 14.10.27 勤怠シフト４次対応　by 安田
+'*  関数名      : Sub asConfiWaningDetails_meisai() 
+'*  機能概要    : 警告詳細設定画面の明細）HTMLを生成する
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 14.10.27 勤怠シフト４次対応　by 安田
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No8 by 吉村
 '************************************************************************
 
 Dim xKigyoCD		'-- 企業CD
@@ -123,19 +125,15 @@ Dim xWidth2
 
 %>
 
-	<table width="610px" class="tbl_radius tbl_shadow tbl_border common_search_tbl_margin">
-		<colgroup>
-			<col width="100px" />
-			<col width="*" />
-		</colgroup>
+	<table width="610px" class="tbl_shadow tbl_border common_search_tbl_margin">
 		<tr>
-			<td class="common_search_cell_header cell_center">パターンCD</td>
-			<td class="common_search_cell_header cell_center">パターン名称</td>
+			<td class="common_search_cell_header cell_center" width="100px">パターンCD</td>
+			<td class="common_search_cell_header cell_center" width="*">パターン名称</td>
 		</tr>
 	</table>
 
-	<div style="width: 627px; height:330px; overflow:auto; padding:0px; margin-left:10px; text-align:left;">
-		<table width="610px" class="tbl_radius tbl_shadow tbl_border" style="margin:0px">
+	<div style="width: 627px; height:330px; overflow:auto; padding:0; margin:0; text-align:left;">
+		<table width="610px" class="tbl_shadow tbl_border" style="margin-left:12px">
 			<%
 			For xIdx = 0 To UBound(apSearchPattern_PatternTbl, 2)
 				xKigyoCD	= CLng(apSearchPattern_PatternTbl(0, xIdx))
