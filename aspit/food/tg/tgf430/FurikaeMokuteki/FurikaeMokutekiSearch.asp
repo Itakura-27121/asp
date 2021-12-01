@@ -2,11 +2,12 @@
 
 <%
 '************************************************************************
-'*  モジュール名    : FurikaeMokutekiSearch.asp
-'*  機能概要        : 振替目的検索レイヤー処理
-'*  備考            : 
-'*  更新履歴        : Rev 13.11.19 新規作成 by 成尾
-'*              　　: Rev 16.3.2   No.15_068 配送部門の振替伝票制御 by 江崎
+'*  ファイル名  : FurikaeMokutekiSearch.asp
+'*  機能概要    : 振替目的検索レイヤー処理
+'*  備考        : 
+'*  更新履歴    : Rev 13.11.19 新規作成 by 成尾
+'*              : Rev 16.3.2   No.15_068 配送部門の振替伝票制御 by 江崎
+'*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No17 by 吉村
 '************************************************************************
 '■定数（値の持ち方）
 Const P_CON_FURIKAEMOKUTEKI_SEARCH_VALUE_TYPE_CODE			= 0		'振替目的CD4桁
@@ -24,11 +25,12 @@ Sub asCreateFurikaeMokutekiSearchLayerHtml_Param(ByVal vblnIsSecond)
 '*  備考        :
 '*  更新履歴    : Rev 13.11.19 新規作成 by 成尾
 '*              : Rev 16.3.2   No.15_068 配送部門の振替伝票制御 by 江崎
+'*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No17 by 吉村
 '************************************************************************
 Dim xSecond
 	xSecond = cfIIf(vblnIsSecond, "Second", "")
 %>
-<div id="idFurikaeMokutekiSearchArea<% = xSecond %>" class="PopupWrapper<% = xSecond %> common_search_background" style="width:400px; height:250px;">
+<div id="idFurikaeMokutekiSearchArea<% = xSecond %>" class="PopupWrapper<% = xSecond %> common_search_background" style="width:400px; min-height:250px;">
 	
 	<%'タイトル部%>
 	<div class="common_search_div_title clearfix">
