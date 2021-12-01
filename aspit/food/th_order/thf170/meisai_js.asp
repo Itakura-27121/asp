@@ -1224,6 +1224,7 @@ Sub asCreateJavascriptHtml_Meisai2()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 14. 5.14 新規作成 by安田
+'*              : Rev 21.12.1  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No23 by 吉村
 '************************************************************************
 %>
 
@@ -1261,6 +1262,7 @@ $(function(){
          jIdy = $(".clsBumonHatchuryo_0").index(this);
          
          if (!afCheckInputHatchuryo(this, 0, jIdy)) {
+            $(this).val($(this).data("amount"));
         	return;
          }
          //発注量変更時の処理

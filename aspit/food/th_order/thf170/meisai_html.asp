@@ -9,25 +9,14 @@ Sub asCreateHtml_Meisai()
 '*  機能概要    : 明細検索・表示画面のHTMLを出力する
 '*  引数        : 無し
 '*  備考        : 
-'*  更新履歴    : Rev 14. 5.14 新規作成 by安田
-'*              : Rev 14. 8.25 直近納品日不具合対応 by安田
-'*              : Rev 14. 9. 9 商品情報表示レイヤの共通処理化 by 末永
+'*  更新履歴    : Rev 14.5.14  新規作成 by安田
+'*              : Rev 14.8.25  直近納品日不具合対応 by安田
+'*              : Rev 14.9.9   商品情報表示レイヤの共通処理化 by 末永
+'*              : Rev 21.12.1  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No22 by 吉村
 '************************************************************************
 	Dim xIdx
-	Dim xTenpoHyoji_Select	'店舗表示関係
-	Dim xTenpoHyoji_Text	'店舗表示関係
-	Dim xTenpoHyoji_HedderCell	'店舗表示関係
 	Dim xChuBunrui_Disp		'中分類表示関係
 	
-	If apstrwkComType = CON_TENPO Then
-		xTenpoHyoji_Select     = "display:none;"
-		xTenpoHyoji_Text       = "display:block;"
-		xTenpoHyoji_HedderCell = "cell_header"
-	Else
-		xTenpoHyoji_Select     = "display:block;"
-		xTenpoHyoji_Text       = "display:none;"
-		xTenpoHyoji_HedderCell = "cell_header_search"
-	End If
 	
 	If apShokuzaiChubunruiDisplayFlag Then
 		xChuBunrui_Disp = ""	'IE10でレイアウトが崩れるため、"display:block;"ではなく""
@@ -64,24 +53,31 @@ Sub asCreateHtml_Meisai()
 			</td>
 		</tr>
 		<tr>
-			<td class="<% = xTenpoHyoji_HedderCell%> TenpoSearchAreaOpener" nowrap>
+    		<% If apstrwkComType = CON_TENPO Then %>
+			<td class="cell_header" nowrap>
 				店舗名
-				<%If apstrwkComType <> CON_TENPO Then%>
+			</td>
+			<td class="cell_field" style="padding: 3px;">
+				<input type="hidden" id="idTenpoSelector" value="<% = apintTenpoIndex%>">
+				<%= aplngLogonTempoName %>
+			</td>
+    		<% Else %>
+			<td class="cell_header_search TenpoSearchAreaOpener" nowrap>
+				店舗名
 				<img src="<%=G_CON_IMG_ICON_SEARCH_GLASS%>" width="20px" height="20px" style="vertical-align: middle;">
 				<input type="hidden" class="Id_SelectBox" value="idTenpoSelector" />
 				<input type="hidden" class="LayerTop" value="" />
 				<input type="hidden" class="LayerLeft" value="350" />
-				<%End If%>
 			</td>
 			<td class="cell_field" style="padding: 3px;">
-				<select id="idTenpoSelector" class="sel_100per" style="<%= xTenpoHyoji_Select%>">
+				<select id="idTenpoSelector" class="sel_100per">
 				</select>
 				<input type="hidden" aspitignore="true" id="idTenpoSelector_InitValue"         value="<% = apintTenpoIndex%>">
 				<input type="hidden" aspitignore="true" id="idTenpoSelector_FlagNoSelect"      value="0">
 				<input type="hidden" aspitignore="true" id="idTenpoSelector_FlagHacchuBunrui"  value="0">
 				<input type="hidden" aspitignore="true" id="idTenpoSelector_ValueType"         value="<% = G_CON_TENPO_SELECT_VALUE_TYPE_INDEX %>">
-				<label style="<% = xTenpoHyoji_Text%>"><% = aplngLogonTempoName%></label>
 			</td>
+    		<% End If %>
 		</tr>
 		<tr>
 			<td class="cell_header">
