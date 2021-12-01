@@ -14,6 +14,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*              : Rev 15.8.27  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 吉村
 '*              : Rev 16.9.8   No.16_028 スマホ一発発注　他 仕入先グループマスタ遷移対応、仕入先グループセレクト追加対応、部門選択対応 by 吉村
 '*              : Rev 17.1.26  No.16_084 発注分類初期値の優先順位変更(s-580) by 藤本
+'*              : Rev 21.12.1  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No20 by 吉村
 '************************************************************************
     
     '--------------------------------------------------
@@ -234,6 +235,7 @@ function disabledSwitch() {
 '*  備考        : 旧：asSetKensakuDisplay
 '*  更新履歴    : Rev 13.12.4  新規作成 by tamura
 '*              : Rev 16.9.8   No.16_028 スマホ一発発注　他 実装の修正 by 吉村
+'*              : Rev 21.12.1  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No20 by 吉村
 '************************************************************************
 %>
 function asToggleDivKensaku(vFlg) {
@@ -243,6 +245,15 @@ function asToggleDivKensaku(vFlg) {
     $("#idSearchLayer").attr("title",(vFlg ? "検索条件を閉じる" : "検索条件を開く"))
                        .attr("alt",  (vFlg ? "検索条件を閉じる" : "検索条件を開く"))
                        .attr("src",  (vFlg ? "<%=G_CON_IMG_BTN_CLOSE_SEARCH_LAYER_TH%>" : "<%=G_CON_IMG_BTN_OPEN_SEARCH_LAYER_TH%>"));
+    <%  If apblnShowHacchuShiiresakiGroup Then %>
+    $("#divMeisaiPageButtons").css("margin-left", "10px").css("top", vFlg ? "380px" : "166px");
+    $("#divMeisaiHeader").css("margin-left", "10px").css("top", vFlg ? "412px" : "198px");
+    $("#divMeisaiMain").css("margin-top", vFlg ? "473px" : "259px");
+    <%  Else %>
+    $("#divMeisaiPageButtons").css("margin-left", "10px").css("top", vFlg ? "359px" : "166px");
+    $("#divMeisaiHeader").css("margin-left", "10px").css("top", vFlg ? "391px" : "198px");
+    $("#divMeisaiMain").css("margin-top", vFlg ? "452px" : "259px");
+    <%  End If %>
     <% Else %>
     $("#divKensakuInput").toggle(vFlg);
     <%'▼の向きを変更'%>
