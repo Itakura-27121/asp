@@ -4,11 +4,6 @@
 '*  機能概要　　　: アップロード画面JavaScript関数
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 11.8.9 新規作成 by 橋本
-'*	        	  : Rev 18.4.11 No.17_016 売上データアップロード(s-582) by 矢俣
-'*
-'*  ☆★No.17_016　売上データアップロード(s-582)により、
-'*               この画面でのアップロード機能は使用しなくなりました。★☆
-'*
 '************************************************************************
 
 Sub asCreateUpLoadJavascript()
@@ -48,6 +43,7 @@ Sub asCreateUpLoadJavascript()
     //ボタン非表示
     $("#imgPageBack").toggle(false);
     $("#imgSearchAgain").toggle(false);
+    $("#imgFileDL").toggle(false);
     $("#imgUpLoad").toggle(false);
   }
   

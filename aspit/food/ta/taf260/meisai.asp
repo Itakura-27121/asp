@@ -54,7 +54,7 @@ Function afGetInitData()
   
   If Session("PROCID") <> "TAF261" Then
   '店舗コードを取得
-  If Trim(Session("Wk_ComType")) = CON_HONBU Then
+  If Session("Wk_ComType") = "3" Then
     xArrTenpo = split(Request("hidTenpoTbl"),",")
     For xIntIdx = 0 To Ubound(xArrTenpo)
       xStrTenpo = split(xArrTenpo(xIntIdx),":")
@@ -90,7 +90,7 @@ Function afGetInitData()
   End If
   
   '店舗リストの表示順を取得(BKデータ判定用)
-  If Trim(Session("Wk_ComType")) = CON_TENPO Then
+  If Session("Wk_ComType") = "4" Then
     xArrTenpo = split(Request("hidTenpoTbl"),",")
     For xIntIdx = 0 To Ubound(xArrTenpo)
       xStrTenpo = split(xArrTenpo(xIntIdx),":")
@@ -766,7 +766,7 @@ Sub asMakeMeisaiHTML()
            <%= Request("hidSelKigyoName") %>
          </td>
          <% End If
-            If Trim(Session("Wk_ComType")) = CON_HONBU Then
+            If Session("Wk_ComType") = "3" Then
               If Session("PROCID") = "TAF261" Then %>
          <tr>
            <% End If %>

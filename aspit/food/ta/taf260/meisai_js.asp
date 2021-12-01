@@ -1,25 +1,22 @@
 <%
 '************************************************************************
-'*  ファイル名  : meisai_js.asp
-'*  機能概要    : 明細画面JavaScript関数
-'*  備考        :
-'*  更新履歴    : Rev 11.6.24 新規作成 by 橋本
-'*              : Rev 12.11.16 iOS6,Android4対応 by 高木
-'*              : Rev 16.3.29  No.16_006 InputNumber追加対応 by 末永
-'*              : Rev 18.4.11 No.17_016 売上データアップロード(s-582) by 矢俣
-'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11 by 吉村
+'*  ファイル名　  : meisai_js.asp
+'*  機能概要　　　: 明細画面JavaScript関数
+'*  備考　　　　　:
+'*  更新履歴　　　: Rev 11.6.24 新規作成 by 橋本
+'*				  : Rev 12.11.16 iOS6,Android4対応 by 高木
+'*              　: Rev 16.3.29  No.16_006 InputNumber追加対応 by 末永
 '************************************************************************
 
 Sub asCreateMeisaiJavascript()
 '************************************************************************
-'*  関数名      : Sub asCreateMeisaiJavascript()
-'*  機能概要    : 明細画面JavaScript関数の作成
-'*  引数        : 無し
-'*  備考        :
-'*  更新履歴    : Rev 11.6.24 新規作成 by 橋本
-'*              : Rev 12.11.16 iOS6,Android4対応(ﾊﾞｸﾞ修正) by 高木
-'*              : Rev 16.3.29  No.16_006 InputNumber追加対応 by 末永
-'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11 by 吉村
+'*  関数名　　: Sub asCreateMeisaiJavascript()
+'*  機能概要　: 明細画面JavaScript関数の作成
+'*  引数　　　: 無し
+'*  備考　　　:
+'*  更新履歴　: Rev 11.6.24 新規作成 by 橋本
+'*			  : Rev 12.11.16 iOS6,Android4対応(ﾊﾞｸﾞ修正) by 高木
+'*            : Rev 16.3.29  No.16_006 InputNumber追加対応 by 末永
 '************************************************************************
   Call cfChgStrToNum
   Call cfChgNumToStr
@@ -103,8 +100,6 @@ $(function () {
 '*  戻り値      : 数値入力レイヤの閉じる前に呼び出される関数
 '*  備考        : 
 '*  更新履歴    : Rev 16.3.29  No.16_006 InputNumber追加対応 by 末永
-'*              : Rev 18.4.11  No.17_016 売上データアップロード(s-582) by 矢俣
-'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11 by 吉村
 '************************************************************************
 %>
 function afFuncValidate(vKey, vIdx) {
@@ -129,7 +124,7 @@ function afFuncValidate(vKey, vIdx) {
   $(document).bind("keydown",
   function (e)
   {
-    if(cfEqDeviceType(G_CON_DEVICE_PC))
+    if(document.all)//IEの場合
     {
       if(event.keyCode == 13)
       {
@@ -209,7 +204,9 @@ function afFuncValidate(vKey, vIdx) {
       $("#imgSearch").toggle(false);
       $("#imgUpdate").toggle(false);
       $("#imgPageBack").toggle(false);
-      $("#imgGotoTAFC20").toggle(false);
+      $("#imgSearchAgain").toggle(false);
+      $("#imgFileDL").toggle(false);
+      $("#imgUpLoad").toggle(false);
   	}
   }
   

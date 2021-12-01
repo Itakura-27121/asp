@@ -1,16 +1,17 @@
-<!-- error.asp Rev 18.4.11 -->
+<!-- error.asp Rev 11.6.24 -->
 <%
 '************************************************************************
 '*  ファイル名      : error.asp
 '*  機能概要        : メッセージ画面のHTML作成
 '*  備考            :
 '*  更新履歴        : Rev 11.6.24 新規作成 by 橋本
-'*	        		: Rev 18.4.11 No.17_016 売上データアップロード(s-582) by 矢俣
 '************************************************************************
 Dim apBlnImgRtnVisible         '戻るボタン表示フラグ
 Dim apBlnImgUpdateVisible      '更新ボタン表示フラグ
 Dim apBlnImgSearchVisible      '検索ボタン表示フラグ
-Dim apBlnImgGotoTAFC20Visible  '売上アップロード遷移ボタン表示フラグ
+Dim apBlnImgSearchAgainVisible '再検索ボタン表示フラグ
+Dim apBlnImgFileDLVisible      'ファイルレイアウトDLボタン表示フラグ
+Dim apBlnImgUpLoadVisible      'アップロードボタン表示フラグ
 
 Sub asDisplayMsg(ByVal vMsgCd)
 '************************************************************************
@@ -19,7 +20,6 @@ Sub asDisplayMsg(ByVal vMsgCd)
 '*  引数　　　: vMsgCd:メッセージCD
 '*  備考　　　:
 '*  更新履歴  : Rev 11.6.24 新規作成 by 橋本
-'*	          : Rev 18.4.11 No.17_016 売上データアップロード(s-582) by 矢俣
 '************************************************************************
   Dim xStrMsg
   
@@ -29,13 +29,17 @@ Sub asDisplayMsg(ByVal vMsgCd)
     xStrMsg = MSG_INF009
     apBlnImgUpdateVisible = "false"
     apBlnImgSearchVisible = "false"
-    apBlnImgGotoTAFC20Visible = "false"
+    apBlnImgSearchAgainVisible = "false"
+    apBlnImgFileDLVisible = "false"
+    apBlnImgUpLoadVisible = "false"
   Case 2
     '「店舗マスタに必要なデータが存在しませんでした」
     xStrMsg = Replace(MSG_INF006,"{0}","店舗マスタ")
     apBlnImgUpdateVisible = "false"
     apBlnImgSearchVisible = "false"
-    apBlnImgGotoTAFC20Visible = "false"
+    apBlnImgSearchAgainVisible = "false"
+    apBlnImgFileDLVisible = "false"
+    apBlnImgUpLoadVisible = "false"
   Case 3
     '「更新が終了しました」
     xStrMsg = MSG_INF003
@@ -44,60 +48,80 @@ Sub asDisplayMsg(ByVal vMsgCd)
     xStrMsg = MSG_ERR020
     apBlnImgUpdateVisible = "false"
     apBlnImgSearchVisible = "false"
-    apBlnImgGotoTAFC20Visible = "false"
+    apBlnImgSearchAgainVisible = "false"
+    apBlnImgFileDLVisible = "false"
+    apBlnImgUpLoadVisible = "false"
   Case 5
     '「指定期間(日付)のデータは入力できません<br>期間を選択し直してください」
     xStrMsg = MSG_ERR021
     apBlnImgUpdateVisible = "false"
     apBlnImgSearchVisible = "true"
-    apBlnImgGotoTAFC20Visible = "false"
+    apBlnImgSearchAgainVisible = "false"
+    apBlnImgFileDLVisible = "false"
+    apBlnImgUpLoadVisible = "false"
   Case 6
     '「コントロールマスタに必要なデータが存在しませんでした」
     xStrMsg = Replace(MSG_INF006,"{0}","コントロールマスタ")
     apBlnImgUpdateVisible = "false"
     apBlnImgSearchVisible = "false"
-    apBlnImgGotoTAFC20Visible = "true"
+    apBlnImgSearchAgainVisible = "true"
+    apBlnImgFileDLVisible = "true"
+    apBlnImgUpLoadVisible = "true"
   Case SQL_DATA_NONE
     '「検索データはありませんでした」
     xStrMsg = MSG_INF007
     apBlnImgUpdateVisible = "false"
     apBlnImgSearchVisible = "false"
-    apBlnImgGotoTAFC20Visible = "false"
+    apBlnImgSearchAgainVisible = "false"
+    apBlnImgFileDLVisible = "false"
+    apBlnImgUpLoadVisible = "false"
   Case SQL_NG
     '「処理がタイムアウトになりました<br>時間をおいて再度実行してください」
     xStrMsg = MSG_ERR001
     apBlnImgUpdateVisible = "false"
     apBlnImgSearchVisible = "false"
-    apBlnImgGotoTAFC20Visible = "false"
+    apBlnImgSearchAgainVisible = "false"
+    apBlnImgFileDLVisible = "false"
+    apBlnImgUpLoadVisible = "false"
   Case 7
     Select Case apIntUpload_ErrCd
 	Case 0
 	  xStrMsg = "正常に送信されました"
       apBlnImgUpdateVisible = "false"
       apBlnImgSearchVisible = "false"
-      apBlnImgGotoTAFC20Visible = "true"
+      apBlnImgSearchAgainVisible = "true"
+      apBlnImgFileDLVisible = "true"
+      apBlnImgUpLoadVisible = "true"
 	Case 1
 	  xStrMsg = "送信に失敗しました"
       apBlnImgUpdateVisible = "false"
       apBlnImgSearchVisible = "false"
-      apBlnImgGotoTAFC20Visible = "true"
+      apBlnImgSearchAgainVisible = "true"
+      apBlnImgFileDLVisible = "true"
+      apBlnImgUpLoadVisible = "true"
 	Case 99
 	  xStrMsg = "データの更新に失敗しました"
       apBlnImgUpdateVisible = "false"
       apBlnImgSearchVisible = "false"
-      apBlnImgGotoTAFC20Visible = "true"
+      apBlnImgSearchAgainVisible = "true"
+      apBlnImgFileDLVisible = "true"
+      apBlnImgUpLoadVisible = "true"
 	Case Else
 	  xStrMsg = MSG_ERR001
       apBlnImgUpdateVisible = "false"
       apBlnImgSearchVisible = "false"
-      apBlnImgGotoTAFC20Visible = "false"
+      apBlnImgSearchAgainVisible = "false"
+      apBlnImgFileDLVisible = "false"
+      apBlnImgUpLoadVisible = "false"
     End Select
   Case 8
     '「ログインした店舗は既に閉店店舗として設定されています<br>閉店店舗でデータの入力はできません」
     xStrMsg = MSG_ERR030
     apBlnImgUpdateVisible = "false"
     apBlnImgSearchVisible = "false"
-    apBlnImgGotoTAFC20Visible = "false"
+    apBlnImgSearchAgainVisible = "false"
+    apBlnImgFileDLVisible = "false"
+    apBlnImgUpLoadVisible = "false"
   End Select
   
   If vMsgCd <> "3" And vMsgCd <> "5" Then %>
@@ -125,17 +149,6 @@ Sub asDisplayMsg(ByVal vMsgCd)
 </form>
 <form id="frmChange" name="frmChange" action="default.asp" method="post">
   <input type="hidden" name="hidPhase">
-  <% 'セッションチェック用hidden項目
-     Call csSessionCheck_hiddenHtml() %>
-</form>
-<form id="frmGoToTAFC20" name="frmGoToTAFC20" action="<%= LOAD_MAPPATH_2 %>/food/uriage/tafc20" method="post">
-  <input type="hidden" name="hidCommandBackURL" value="/food/ta/taf260/default.asp">
-  <% 'セッションチェック用hidden項目
-     Call csSessionCheck_hiddenHtml() %>
-</form>
-<form id="formPopupTAFC20" name="formPopupTAFC20" action="<%= LOAD_MAPPATH_2 %>/food/uriage/tafc20" method="post" target="WindowTAFC20">
-<!-- 引き継ぎ項目 -->
-  <input type="hidden" name="hidPopup" value="1">
   <% 'セッションチェック用hidden項目
      Call csSessionCheck_hiddenHtml() %>
 </form>
