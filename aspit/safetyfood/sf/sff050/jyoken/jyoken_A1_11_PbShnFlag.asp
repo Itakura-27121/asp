@@ -1,4 +1,4 @@
-<!-- Rev 20.12.14 jyoken_A1_11_PbShnFlag.asp -->
+<!-- Rev 21.12.1 jyoken_A1_11_PbShnFlag.asp -->
 <%
 Response.Charset = "Shift_JIS"
 
@@ -30,11 +30,10 @@ End Function
 Sub asCreateHtml_JyokenInput_PbShnFlag()
 %>
 <select size="4" name="selIncPbShn" id="selIncPbShn" class="MultipleSelectBox" multiple>
-	<option value="1" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",1,") > 0, "selected", "")%>>ＮＢ</option>
+	<option value="1,7" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",1,") > 0, "selected", "")%>>ＮＢ</option>
 	<option value="2" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",2,") > 0, "selected", "")%>>国分オリジナル商品</option>
 	<option value="3" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",3,") > 0, "selected", "")%>>留型</option>
 	<option value="4" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",4,") > 0, "selected", "")%>>手印</option>
-	<option value="7" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",7,") > 0, "selected", "")%>>ＮＢ（FS用）</option>
 	<option value="8" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",8,") > 0, "selected", "")%>>物流受託用</option>
 	<option value="9" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",9,") > 0, "selected", "")%>>PB（企業PB）</option>
 </select>
@@ -50,11 +49,10 @@ Sub asCreateHtml_JyokenJavascript_PbShnFlag()
 <!--
 // 初期表示処理
 function asInitDispJyoken_PbShnFlag() {
-	<% If xstrInitJyoken_PbShnFlag <> "" Then %>
+    <% If xstrInitJyoken_PbShnFlag <> "" Then %>
 	$("#selIncPbShn option[value='2']").attr("selected", <% = cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",2,") > 0, "true", "false") %>);
 	$("#selIncPbShn option[value='3']").attr("selected", <% = cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",3,") > 0, "true", "false") %>);
 	$("#selIncPbShn option[value='4']").attr("selected", <% = cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",4,") > 0, "true", "false") %>);
-	$("#selIncPbShn option[value='7']").attr("selected", <% = cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",7,") > 0, "true", "false") %>);
 	$("#selIncPbShn option[value='8']").attr("selected", <% = cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",8,") > 0, "true", "false") %>);
 	$("#selIncPbShn option[value='9']").attr("selected", <% = cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",9,") > 0, "true", "false") %>);
 	$("#selIncPbShn option[value='1']").attr("selected", <% = cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",1,") > 0, "true", "false") %>);
