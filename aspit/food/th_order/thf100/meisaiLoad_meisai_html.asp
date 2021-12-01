@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 14.11.7  即受け追加発注対応 by森川
 '*              : Rev 15.8.27  No.15_050 エラー検知、操作ログ取得 コードチェックツール反映 by 吉村
 '*              : Rev 16.9.8   No.16_028 スマホ一発発注　他 レスポンス改善対応等 by 吉村
+'*              : Rev 21.12.1  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No20 by 吉村
 '************************************************************************
 
 Sub asCreateHtml_Meisai_Search()
@@ -21,6 +22,7 @@ Sub asCreateHtml_Meisai_Search()
 '*              : Rev 14.11.7  即受け追加発注対応 by森川
 '*              : Rev 15.8.27  No.15_050 エラー検知、操作ログ取得 コードチェックツール反映 by 吉村
 '*              : Rev 16.9.8   No.16_028 スマホ一発発注　他 レスポンス改善対応等 by 吉村
+'*              : Rev 21.12.1  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No20 by 吉村
 '************************************************************************
 
 '--------------------------------------------------
@@ -113,7 +115,7 @@ Sub asCreateHtml_Meisai_Search()
 	End Select
 %>
 
-<div id="divHachuJyokyoItiranKensaku"  style="<%=xDivWidth1%>">
+<div id="divHachuJyokyoItiranKensaku"  style="width:<%=xDivWidth1%>">
 <form action="default.asp" method="post" name="frmKoushin" target="_top">
 
 <%Select Case cfGetDeviceTypeWithoutOS()%>
@@ -192,7 +194,7 @@ Sub asCreateHtml_Meisai_Search()
 <%Select Case cfGetDeviceTypeWithoutOS()%>
 <%Case G_CON_DEVICE_PC%>
 <%'■■■PC■■■%>
-	<div class="FixedArea">
+	<div id="divMeisaiHeader" class="FixedArea">
     <table class="tbl_radius tbl_shadow tbl_border" style="width:<%=xDivWidth1%>;">
     <!--明細ヘッダ-->
 	        <tr>
@@ -248,7 +250,7 @@ Sub asCreateHtml_Meisai_Search()
 	
 	xBeforeShiiresakiCd = ""
 %>
-	<div style="width: <%=xDivWidth2%>;overflow:auto; margin-left:0px; padding:0px; text-align:left;">
+	<div id="divMeisaiMain" style="width: <%=xDivWidth2%>;overflow:auto; margin-left:0px; padding:0px; text-align:left;">
 	<table class="tbl_radius tbl_shadow tbl_border" id='idMeisaiTable'>
         <tbody id='idMeisaitbody'>
 		<%For xMeisaiIndex = 0 To Ubound(aparrMeisaiData,2)%>

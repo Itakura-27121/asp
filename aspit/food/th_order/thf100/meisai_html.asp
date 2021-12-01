@@ -12,6 +12,7 @@ Sub asCreateHtml_Meisai()
 '*              : Rev 15.8.27  No.15_050 エラー検知、操作ログ取得 コードチェックツール反映 by 吉村
 '*              : Rev 16.9.8   No.16_028 スマホ一発発注　他 変数の整理・処理の整理と仕入先グループマスタ遷移対応、仕入先グループセレクト追加対応、部門選択対応 by 吉村
 '*              : Rev 18.5.21 No.18_027 【ウオクニ】小分け可否設定、発注入力画面のPHP対応(s-845、s-857) by 鈴木
+'*              : Rev 21.12.1  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No20 by 吉村
 '************************************************************************
 Dim X_CON_MIN_YEAR
 Dim X_CON_MAX_YEAR
@@ -28,8 +29,8 @@ Dim xIdx
 	Case G_CON_DEVICE_PC%>
 	<%'■■■PC■■■%>
 	<form name="frmKensaku" id="frmKensaku">
-	<div class="FixedArea">
-		<div id="divKensaku" class="divKensakuFrame nodisp" style="width:940px;">
+	<div id="divKensakuContainer" class="FixedArea" style="margin-left: 10px; top: 166px;">
+		<div id="divKensaku" class="divKensakuFrame nodisp" style="width:940px; margin-bottom: 10px;">
 			<table width="100%" class="tbl_radius tbl_shadow">
 		        <tr>
 		            <td>
