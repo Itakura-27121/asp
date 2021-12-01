@@ -40,6 +40,7 @@
 '*              : Rev 20.6.15  No.159 シフト入力で2桁の勤務区分を対応（s-1068） by 吉村み
 '*              : Rev 21.8.4   No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '*              : Rev 21.10.14 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
+'*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No12 by 吉村
 '************************************************************************
 %>
 
@@ -8942,13 +8943,14 @@ End Sub
 <%
 Sub asMakeHtml_DataTime()
 '************************************************************************
-'*  関数名　　: Sub asMakeHtml_DataTime()
-'*  機能概要　: 時間データ[右下]HTML文作成(共通)
-'*  引数　　　: 無し
-'*  備考　　　: 
-'*  更新履歴　: Rev 11.12.13 新規作成 by 神田
-'*  　　　　  : Rev 14.9.22 勤怠シフト改修三次 by 内田
-'*  　　　　　: Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*  関数名      : Sub asMakeHtml_DataTime()
+'*  機能概要    : 時間データ[右下]HTML文作成(共通)
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 11.12.13 新規作成 by 神田
+'*              : Rev 14.9.22 勤怠シフト改修三次 by 内田
+'*              : Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No12 by 吉村
 '************************************************************************
 Dim xRow
 Dim xCol
@@ -8968,7 +8970,9 @@ Dim xAutoYoteiKbn	'(0:自店舗申請時間なし / 1:自店舗申請時間有り)
 Dim xAutoYoteiOuenKbn	'(0:応援申請時間なし / 1:応援申請時間有り)
 Dim xAutoKinmuKbn	'(0:自店舗実働時間なし / 1:自店舗実働時間有り)
 Dim xAllRoudouTime	'全労働時間
-Dim xYoteiClass		'申請・予定クラス
+Dim xYoteiClass1	'申請・予定クラス
+Dim xYoteiClass2	'申請・予定クラス
+Dim xYoteiCollapse	'申請・予定
 Dim xHeaderHeightClass
 
 Dim xJitudouFlgCopyTo		'(0:実働時間ｾﾞﾛ / 1:実働時間有り)(複写先)
@@ -9002,11 +9006,16 @@ Dim xTaikinCelPos           '退勤時間セル位置
 
 Dim xConfirmFlg     'ｼﾌﾄﾊﾟﾀｰﾝ変更時確認ﾌﾗｸﾞ
 
-	xYoteiClass = ""
-	If Not cfEqDeviceType(G_CON_DEVICE_PC) Then
-		'PC以外の場合
-		xYoteiClass = "border_Yotei"
-	End If
+    If cfEqDeviceType(G_CON_DEVICE_PC) Then
+        xYoteiClass1 = "border_Schedule_bold"
+        xYoteiClass2 = "border_Schedule"
+        xYoteiCollapse = "collapse"
+    Else
+        'PC以外の場合
+        xYoteiClass1 = "border_Yotei backcolor_Yotei"
+        xYoteiClass2 = "border_Yotei"
+        xYoteiCollapse = "separate"
+    End If
 
 	If cfEqDeviceType(G_CON_DEVICE_PC) Then
 		'PCの場合
@@ -9079,8 +9088,8 @@ Dim xConfirmFlg     'ｼﾌﾄﾊﾟﾀｰﾝ変更時確認ﾌﾗｸﾞ
 <%		xAutoYoteiKbn = 0
         xAutoYoteiOuenKbn = 0
 		For xCol2 = 0 To P_CON_DAY_HOURS%>
-				<td style="height:10px" width="4%" style="cursor:text;" class="<%= xYoteiClass %> backcolor_Yotei">
-					<table height="100%" width="100%" style="border-collapse:separate;">
+				<td style="height:10px" width="4%" style="cursor:text;" class="<%= xYoteiClass1 %>">
+					<table height="100%" width="100%" style="border-collapse:<%= xYoteiCollapse %>;">
 					<tr>
 <%			For xCol = 0 To P_CON_QUARTER_HOURS
 				Select Case apstrShiftData(xCol+xCol2*4+P_CON_IDX_LEFTTIME, xRow*2)
@@ -9100,7 +9109,7 @@ Dim xConfirmFlg     'ｼﾌﾄﾊﾟﾀｰﾝ変更時確認ﾌﾗｸﾞ
 					xTempColor = P_CON_COLOR_NULL
 				End Select 
 %>
-					<td class="<%= xYoteiClass %>" style="height:10px" width="25%" bgcolor="<%=xTempColor%>">&nbsp;
+					<td class="<%= xYoteiClass2 %>" style="height:10px" width="25%" bgcolor="<%=xTempColor%>">&nbsp;
 						<input type="hidden" name="hidYoteiCel<%=xRow%>" value="<%=apstrShiftData(xCol+xCol2*4+P_CON_IDX_LEFTTIME, xRow*2)%>">
 					</td>
 <%			Next%>
