@@ -1,17 +1,21 @@
-<!-- title.asp Rev 18.4.11 -->
+<!-- title.asp Rev 11.6.24 -->
 <%
 '************************************************************************
 '*  ファイル名      : title.asp
 '*  機能概要        : タイトル画面表示
 '*  備考            :
 '*  更新履歴        : Rev 11.6.24 新規作成 by 橋本
-'*	        		: Rev 18.4.11 No.17_016 売上データアップロード(s-582) by 矢俣
 '************************************************************************
 %>
 <div class="divTitleBox1">
   <div class="divTitleBox2">
     <table width="430px">
       <tr>
+      <% If apStrPhase = P_CON_UPLOAD Then %>
+        <td>
+          <div class="divTitleBox3"><%= P_CON_TITLE_UPLOAD %></div>
+        </td>
+      <% Else %>
         <td>
           <div class="divTitleBox3"><%= P_CON_TITLE %></div>
         </td>
@@ -26,6 +30,7 @@
           <% End If %>
         </td>
         <% End If %>
+      <% End If %>
       </tr>
     </table>
   </div>

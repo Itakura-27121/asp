@@ -207,7 +207,7 @@ Function afGetTenpo()
   '---*---*---店舗取得(終了)---*---*---*---*---*---	
 	
   '閉店店舗チェック(ログイン店舗)
-  If Trim(Session("Wk_ComType")) = CON_TENPO Then
+  If Session("Wk_ComType") = "4" Then
     xStrSql = ""
 	xStrSql = xStrSql & "SELECT 企業CD, 店舗CD"
 	xStrSql = xStrSql & "  FROM (" & cfGetSelectedTenpoSubQuery(0, apLngKigyoCd, Session("LOGONID"), 0, apStrKitenDay, apLngKigyoCd, cfGetLogonTenpoIndex(0,apLngKigyoCd,apIntTenpoCd,Session("LOGONID"),False))
@@ -417,7 +417,7 @@ Sub asMakeKensakuHTML()
 		</td>
       </tr>
       <% End If %>
-	  <% If Trim(Session("Wk_ComType")) = CON_HONBU Then %>
+	  <% If Session("Wk_ComType") = "3" Then %>
 	  <tr>
 	    <td class="cell_header_search TenpoSearchAreaOpener">
 		  店舗名
@@ -485,17 +485,6 @@ Sub asMakeKensakuHTML()
 	<input type="hidden" name="hidPhase" value="">
 	<% 'セッションチェック用hidden項目
 	   Call csSessionCheck_hiddenHtml() %>
-  </form>
-  <form id="frmGoToTAFC20" name="frmGoToTAFC20" action="<%= LOAD_MAPPATH_2 %>/food/uriage/tafc20" method="post">
-	<input type="hidden" name="hidCommandBackURL" value="/food/ta/taf260/default.asp">
-	<% 'セッションチェック用hidden項目
-	   Call csSessionCheck_hiddenHtml() %>
-  </form>
-  <form id="formPopupTAFC20" name="formPopupTAFC20" action="<%= LOAD_MAPPATH_2 %>/food/uriage/tafc20" method="post" target="WindowTAFC20">
-  <!-- 引き継ぎ項目 -->
-    <input type="hidden" name="hidPopup" value="1">
-    <% 'セッションチェック用hidden項目
-        Call csSessionCheck_hiddenHtml() %>
   </form>
 </div>
 <br>
