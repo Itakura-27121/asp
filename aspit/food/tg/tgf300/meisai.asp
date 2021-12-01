@@ -8,13 +8,13 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 検索条件を表示
-'*  備考　　　　　:
-'*  更新履歴      : 2005/10/24 Rev 5.10.27 by 安倍 新規作成
-'*                : Rev 13.11.08 検索部に配送ﾊﾟﾀｰﾝ追加 by minenaga
-'*                : Rev 14.02.21 新受発注移行判定追加 by Uchida
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 検索条件を表示
+'*  備考        :
+'*  更新履歴    : 2005/10/24 Rev 5.10.27 by 安倍 新規作成
+'*              : Rev 13.11.08 検索部に配送ﾊﾟﾀｰﾝ追加 by minenaga
+'*              : Rev 14.02.21 新受発注移行判定追加 by Uchida
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 %>
 <html>
@@ -227,10 +227,10 @@ var subWin;
 //出力用aspをオープンする
 function ajOpenWin(){
 	ajWindowClose();
-	var screenh=(parent.window.screen.height-100)/2;
+	var screenh=(parent.window.screen.height-140)/2;
 	var screenw=(parent.window.screen.width-400)/2;
 	
-	subWin = window.open('','StatusWin','Width=400,Height=100,left=' + screenw + ',top=' + screenh + ',toolbar=no,menubar=no,scrollbar=no,status=no,location=no,resizable=no');
+	subWin = window.open('','StatusWin','Width=400,Height=140,left=' + screenw + ',top=' + screenh + ',toolbar=no,menubar=no,scrollbar=no,status=no,location=no,resizable=no');
 }
 
 //ｻﾌﾞｳｨﾝﾄﾞｳのｸﾛｰｽﾞ

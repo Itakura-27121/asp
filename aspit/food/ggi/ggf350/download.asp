@@ -3,11 +3,11 @@
 
 <%
 '************************************************************************
-'*  ファイル名　  : download.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: ダウンロード実行
-'*  備考　　　　　:
-'*  更新履歴　	  : 2009/11/24 Rev 9.11.24 新規作成  by Seike
+'*  ファイル名  : download.asp
+'*  機能概要    : ダウンロード実行
+'*  備考        :
+'*  更新履歴    : 2009/11/24 Rev 9.11.24 新規作成  by Seike
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No7 by 吉村
 '************************************************************************
 %>
 <%
@@ -625,7 +625,6 @@ Dim FSO				'FileSystemObject
 	
 	set FSO = nothing
 	Response.Clear 
-	Response.Buffer = False
 	
 	afCSVDL = True
 	
@@ -634,17 +633,16 @@ End Function
 Sub asLoopHTML()
 '************************************************************************
 '*  関数名      : Sub asLoopHTML()
-'*  版数        : 001
 '*  機能概要    : ファイル作成待ち
 '*  引数        : 無し
-'*  戻り値      : 無し
 '*  備考        :
 '*  更新履歴    : 2009/11/24 Ver 001 版数を001とする  by Seike
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No7 by 吉村
 '************************************************************************
 	
 %>
 <body>
-	<meta HTTP-EQUIV="Refresh" CONTENT="10;URL=download.asp?hidPhase=2&amp;hidWkTime=<%=apstrWkTime%>&amp;txtDLName=<%=apstrCsvNm%>;">
+	<meta HTTP-EQUIV="Refresh" CONTENT="10;URL=download.asp?hidPhase=2&amp;hidWkTime=<%=apstrWkTime%>&amp;txtDLName=<%=apstrCsvNm%>">
 	<table WIDTH="100%" HEIGHT="100%">
 	<tr VALIGN="middle">
 		<td ALIGN="center">

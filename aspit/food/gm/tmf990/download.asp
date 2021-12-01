@@ -9,13 +9,13 @@
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名      : download.asp
-'*  版数            : 001
-'*  機能概要        : ダウンロード処理用
-'*  備考            :
-'*  更新履歴        : 2007/04/12 Rev 7.4.12 新規登録 by 山村
-'*　　　　　　　　　: 2010/12/09 Rev 10.12.9 固定長ﾀﾞｳﾝﾛｰﾄﾞ機能追加　by 神田
-'*                  : Rev 12.6.27 ﾒﾆｭｰCD型・桁数変更対応 by tamura
+'*  ファイル名  : download.asp
+'*  機能概要    : ダウンロード処理用
+'*  備考        :
+'*  更新履歴    : 2007/04/12 Rev 7.4.12 新規登録 by 山村
+'*              : 2010/12/09 Rev 10.12.9 固定長ﾀﾞｳﾝﾛｰﾄﾞ機能追加　by 神田
+'*              : Rev 12.6.27 ﾒﾆｭｰCD型・桁数変更対応 by tamura
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No7 by 吉村
 '************************************************************************
 %>
 
@@ -467,7 +467,6 @@ Dim FSO				'FileSystemObject
 	
 	set FSO = nothing
 	Response.Clear
-	Response.Buffer = False
 	
 	afCSVDL = True
 	
@@ -482,11 +481,12 @@ Sub asLoopHTML()
 '*  戻り値      : 無し
 '*  備考        :
 '*  更新履歴    : 2007/04/12 Ver 001 版数を001とする  by 山村
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No7 by 吉村
 '************************************************************************
 	
 %>
 <body>
-	<META HTTP-EQUIV="Refresh" CONTENT="10;URL=download.asp?hidPhase=2&hidWkTime=<%=apstrWkTime%>&txtDLName=<%=apstrCsvNm%>;">
+	<META HTTP-EQUIV="Refresh" CONTENT="10;URL=download.asp?hidPhase=2&hidWkTime=<%=apstrWkTime%>&txtDLName=<%=apstrCsvNm%>">
 	<table WIDTH="100%" HEIGHT="100%">
 	<tr VALIGN="middle">
 		<td ALIGN="center">

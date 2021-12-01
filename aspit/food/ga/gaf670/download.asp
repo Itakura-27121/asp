@@ -9,13 +9,14 @@
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : download.asp
-'*  機能概要　　　: ﾀﾞｳﾝﾛｰド処理
-'*  備考　　　　　:
-'*  更新履歴　　　: 2007/11/30 Rev 7.11.30 新規作成 by 田村
-'*  更新履歴　　　: Rev 12.3.27 レスポンス改善 by 田坂
-'*  			  : Rev 12.12.13 ﾊﾞｸﾞ修正(ﾊﾟﾀｰﾝ登録時のDBｴﾗｰ)
-'*			　	  :				 SVRﾛｸﾞｲﾝ時の店舗検索にて検索実行ｴﾗｰのﾊﾞｸﾞ修正 by 高木
+'*  ファイル名  : download.asp
+'*  機能概要    : ﾀﾞｳﾝﾛｰド処理
+'*  備考        :
+'*  更新履歴    : 2007/11/30 Rev 7.11.30 新規作成 by 田村
+'*              : Rev 12.3.27 レスポンス改善 by 田坂
+'*              : Rev 12.12.13 ﾊﾞｸﾞ修正(ﾊﾟﾀｰﾝ登録時のDBｴﾗｰ)
+'*              :              SVRﾛｸﾞｲﾝ時の店舗検索にて検索実行ｴﾗｰのﾊﾞｸﾞ修正 by 高木
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No7 by 吉村
 '************************************************************************
 %>
 <html>
@@ -586,17 +587,16 @@ End Function
 Sub asLoopHTML()
 '************************************************************************
 '*  関数名      : Sub asLoopHTML()
-'*  版数        : 001
 '*  機能概要    : ファイル作成待ち
 '*  引数        : 無し
-'*  戻り値      : 無し
 '*  備考        :
-'*  更新履歴　　: 2007/11/30 Rev 7.11.30 新規作成 by 田村
+'*  更新履歴    : 2007/11/30 Rev 7.11.30 新規作成 by 田村
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No7 by 吉村
 '************************************************************************
 	
 %>
 <body>
-	<META HTTP-EQUIV="Refresh" CONTENT="10;URL=download.asp?hidPhase=3&hidWkTime=<%=agstrSysDate%>&txtDLFileNm=<%=agstrDLNm%>&hidDLPatternID=<%=agstrSaisin%>;">
+	<META HTTP-EQUIV="Refresh" CONTENT="10;URL=download.asp?hidPhase=3&hidWkTime=<%=agstrSysDate%>&txtDLFileNm=<%=agstrDLNm%>&hidDLPatternID=<%=agstrSaisin%>">
 	<table WIDTH="100%" HEIGHT="100%">
 	<tr VALIGN="middle">
 		<td ALIGN="center">

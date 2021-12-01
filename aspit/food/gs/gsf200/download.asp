@@ -9,12 +9,12 @@
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : download.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: ﾀﾞｳﾝﾛｰド処理
-'*  備考　　　　　:
-'*  更新履歴      : 2008/03/07 Rev 8.2.19 新規作成 by 安倍
-'*  更新履歴      : 2008/06/24 Rev 8.6.24 仕入先絞込機能追加,exeへの引数変更 by 大庭
+'*  ファイル名  : download.asp
+'*  機能概要    : ﾀﾞｳﾝﾛｰド処理
+'*  備考        :
+'*  更新履歴    : 2008/03/07 Rev 8.2.19 新規作成 by 安倍
+'*              : 2008/06/24 Rev 8.6.24 仕入先絞込機能追加,exeへの引数変更 by 大庭
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No7 by 吉村
 '************************************************************************
 %>
 <html>
@@ -517,11 +517,12 @@ Sub asLoopHTML()
 '*  戻り値      : 無し
 '*  備考        :
 '*  更新履歴    : 2008/03/07 Rev 8.2.19 新規作成 by 安倍
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No7 by 吉村
 '************************************************************************
 	
 %>
 <body>
-	<META HTTP-EQUIV="Refresh" CONTENT="10;URL=download.asp?hidPhase=3&hidWkTime=<%=agstrSysDate%>&txtDLFileNm=<%=agstrDLNm%>&hidDLPatternID=<%=agstrSaisin%>;">
+	<META HTTP-EQUIV="Refresh" CONTENT="10;URL=download.asp?hidPhase=3&hidWkTime=<%=agstrSysDate%>&txtDLFileNm=<%=agstrDLNm%>&hidDLPatternID=<%=agstrSaisin%>">
 	<table WIDTH="100%" HEIGHT="100%">
 	<tr VALIGN="middle">
 		<td ALIGN="center">

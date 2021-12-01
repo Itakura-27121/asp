@@ -10,12 +10,12 @@
 <!--#INCLUDE FILE="apcommon.asp"-->
 <%
 '************************************************************************
-'*  ファイル名      : download.asp
-'*  版数            : 001
-'*  機能概要        : ダウンロード処理用
-'*  備考            :
-'*  更新履歴        : 2010/06/11 Rev 10.6.11 新規登録 by oisi
-'*                  : Rev 12.2.1 出荷確定ﾌﾗｸﾞを追加 by 神田
+'*  ファイル名  : download.asp
+'*  機能概要    : ダウンロード処理用
+'*  備考        :
+'*  更新履歴    : 2010/06/11 Rev 10.6.11 新規登録 by oisi
+'*              : Rev 12.2.1 出荷確定ﾌﾗｸﾞを追加 by 神田
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No7 by 吉村
 '************************************************************************
 %>
 <html>
@@ -959,7 +959,6 @@ Dim FSO				'FileSystemObject
 	
 	set FSO = nothing
 	Response.Clear
-	Response.Buffer = False
 	
 	afCSVDL = True
 	
@@ -970,17 +969,16 @@ End Function
 Sub asLoopHTML()
 '************************************************************************
 '*  関数名      : Sub asLoopHTML()
-'*  版数        : 001
 '*  機能概要    : ファイル作成待ち
 '*  引数        : 無し
-'*  戻り値      : 無し
 '*  備考        :
 '*  更新履歴    : 2004/10/04 Ver 001 版数を001とする  by 山村
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No7 by 吉村
 '************************************************************************
 	
 %>
 <body>
-	<META HTTP-EQUIV="Refresh" CONTENT="10;URL=download.asp?hidPhase=2&hidWkTime=<%=apstrWkTime%>&txtDLName=<%=apstrCsvNm%>;">
+	<META HTTP-EQUIV="Refresh" CONTENT="10;URL=download.asp?hidPhase=2&hidWkTime=<%=apstrWkTime%>&txtDLName=<%=apstrCsvNm%>">
 	<table WIDTH="100%" HEIGHT="100%">
 	<tr VALIGN="middle">
 		<td ALIGN="center">

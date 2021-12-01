@@ -1,4 +1,5 @@
-<%@ Language=VBScript %><% Option Explicit %>
+<%@ Language=VBScript %>
+<% Option Explicit %>
 
 <%
 '************************************************************************
@@ -6,17 +7,18 @@
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
+<!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 検索条件を表示
-'*  備考　　　　　:
-'*  更新履歴      : 2005/10/24 Rev 5.10.27 by 安倍 新規作成
-'*                : 2005/12/09 Rev 5.12.9 by 安倍 ﾋﾟｯｷﾝｸﾞ日追加対応
-'*                : 2005/12/12 Rev 5.12.9 by 安倍 振替元/先マージ機能追加対応
-'*                : Rev 13.11.08 検索部に配送ﾊﾟﾀｰﾝ追加 by minenaga
-'*                : Rev 14.02.21 新受発注移行判定追加 by Uchida
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 検索条件を表示
+'*  備考        :
+'*  更新履歴    : 2005/10/24 Rev 5.10.27 by 安倍 新規作成
+'*              : 2005/12/09 Rev 5.12.9 by 安倍 ﾋﾟｯｷﾝｸﾞ日追加対応
+'*              : 2005/12/12 Rev 5.12.9 by 安倍 振替元/先マージ機能追加対応
+'*              : Rev 13.11.08 検索部に配送ﾊﾟﾀｰﾝ追加 by minenaga
+'*              : Rev 14.02.21 新受発注移行判定追加 by Uchida
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No7 by 吉村
 '************************************************************************
 %>
 <html>
@@ -486,13 +488,13 @@ end function
 
 function afCSVDL()
 '************************************************************************
-'*  関数名　　: afCSVDL 
-'*  版数　　　: 001
-'*  機能概要　: CABファイルのダウンロード
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2005/10/25 Rev 5.10.25 by 安倍 新規作成
+'*  関数名      : afCSVDL 
+'*  機能概要    : CABファイルのダウンロード
+'*  引数        : 無し
+'*  戻り値      : ダウンロード成否
+'*  備考        :
+'*  更新履歴    : 2005/10/25 Rev 5.10.25 by 安倍 新規作成
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No7 by 吉村
 '************************************************************************
 Dim xPath
 Dim ReadDirectory	'読み込みファイル格納ディレクトリ
@@ -500,20 +502,23 @@ Dim FileNm
 Dim objBASP
 Dim Buffer
 Dim FSO				'FileSystemObject
+Dim xFilePath
 
 	xPath=ccur(apstrSession) & Replace(Replace(Replace(apstrWkTime,"/",""),":","")," ","")
 	ReadDirectory = "c:\tempcab\" & xPath & "\"
 	FileNm = apstrCsvNm & ".cab"
+    xFilePath = ReadDirectory & FileNm
 	
 	Set FSO = CreateObject("Scripting.FileSystemObject")
-	if not FSO.FileExists(ReadDirectory & FileNm) then
+    'Call csOutputLogTxt(Err.Number, "afCSVDL(download.asp) " & Err.Description & "：xFilePath=" & xFilePath, "Debug", SESSION("PROCID"))
+	if not FSO.FileExists(xFilePath) then
 		afCSVDL = false
 		call asErrorHTML(3)
 		exit function
 	end if
 	
 	Set objBASP = Server.CreateObject("BASP21")
-	Buffer = objBASP.BinaryRead(ReadDirectory & FileNm)
+	Buffer = objBASP.BinaryRead(xFilePath)
 	
 	Response.Buffer = TRUE
 	Response.Clear
@@ -527,14 +532,13 @@ Dim FSO				'FileSystemObject
 	End If
 	Response.AddHeader "content-disposition", "inline;filename="& FileNm
 	Response.BinaryWrite Buffer
-	FSO.deleteFile ReadDirectory & FileNm
+	FSO.deleteFile xFilePath
 	FSO.deletefolder left(ReadDirectory,len(ReadDirectory)-1)
 	set objBASP=nothing
 	Response.Flush 
 	
 	set FSO = nothing
 	Response.Clear 
-	Response.Buffer = false
 	
 	afCSVDL = true
 	
@@ -542,18 +546,17 @@ end function
 
 Sub asLoopHTML()
 '************************************************************************
-'*  関数名　　: asLoopHTML 
-'*  版数　　　: 001
-'*  機能概要　: ファイル作成待ち
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2005/10/25 Rev 5.10.25 by 安倍 新規作成
+'*  関数名      : asLoopHTML 
+'*  機能概要    : ファイル作成待ち
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2005/10/25 Rev 5.10.25 by 安倍 新規作成
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No7 by 吉村
 '************************************************************************
 	
 %>
 <body>
-	<META HTTP-EQUIV="Refresh" CONTENT="10;URL=download.asp?hidPhase=2&hidWkTime=<%=apstrWkTime%>&txtDLName=<%=apstrCsvNm%>;">
+	<META HTTP-EQUIV="Refresh" CONTENT="10;URL=download.asp?hidPhase=2&hidWkTime=<%=apstrWkTime%>&txtDLName=<%=apstrCsvNm%>">
 	<table height=100% width=100%><tr valign="middle"><td align="center">
 		<table BORDER="1" CELLSPACING="1" CELLPADDING="0" 
 		bordercolor=<% = GG_TABLE_BORDERCOLOR %> bordercolordark=<% = GG_TABLE_BORDERCOLORDARK %> bordercolorlight=<% = GG_TABLE_BORDERCOLORLIGHT %>>

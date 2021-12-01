@@ -20,8 +20,9 @@
 '*              : 2011/02/09 Rev 11.2.9 消費税項目追加対応 by 鈴木
 '*              : 2011/03/17 Rev 11.3.17 SVR対応 by 樋野
 '*              : Rev 12.5.31 【案件No.369】[商奉行] 特別ﾗﾍﾞﾙ置換マスタ対応 by 吉村
-'*              : Rev 13.1.29 納品先追加対応(広島駅弁当) by 渡邉
-'*              : Rev 13.9.17 食材特殊フォーマット使用フラグが"2"の場合のバグ対応
+'*              : Rev 13.1.29  納品先追加対応(広島駅弁当) by 渡邉
+'*              : Rev 13.9.17  食材特殊フォーマット使用フラグが"2"の場合のバグ対応
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 	'変数宣言
 	Dim aplngKigyoCd				'所属企業コード
@@ -256,10 +257,10 @@ function ajOpenWin()
 	
 	name = 'StatusWin';
 	
-	var screenh=(parent.window.screen.height-100)/2;
+	var screenh=(parent.window.screen.height-140)/2;
 	var screenw=(parent.window.screen.width-400)/2;
 	
-	style = 'width=400,height=100'
+	style = 'width=400,height=140'
 	style = style + ',left=' + screenw + ',top=' + screenh;
 	style = style + ',toolbar=no,menubar=no,';
 	style = style + ',scrollbar=no,status=no,location=no,resizable=no';
