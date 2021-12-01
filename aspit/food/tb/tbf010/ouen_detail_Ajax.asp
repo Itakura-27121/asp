@@ -20,17 +20,18 @@
 
 <%
 '************************************************************************
-'*	ファイル名		: ouen_detail_Ajax.asp
-'*	機能概要		: 応援入力：応援設定画面を表示
-'*	備考			:
-'*  更新履歴		: Rev 11.12.16 No.303 新勤怠管理 by 吉村
-'*  　　　　　　    : Rev 14.11.20 HTTP500エラー対応(include見直し) by 江崎
-'*                  : Rev 15. 6. 8 応援交通費対応 by 田中
-'*	            	: Rev 15.8.28  自動チェックツールの判定箇所を修正 by 力久
-'*                  : Rev 15.9.08  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
-'*                  : Rev 15.10.7  №15_035 店舗ごとに部署作成・時間表記対応 部署セレクト連動対応 by 佐藤
-'*  		        : Rev 15.11.10 №15_053 勤怠強制更新対応 by 佐藤
-'*                  : Rev 20.3.19  No.113  店舗ログオン時応援先店舗に紐付く部署が表示されるようにする改修 by 力久
+'*  ファイル名  : ouen_detail_Ajax.asp
+'*  機能概要    : 応援入力：応援設定画面を表示
+'*  備考        :
+'*  更新履歴    : Rev 11.12.16 No.303 新勤怠管理 by 吉村
+'*              : Rev 14.11.20 HTTP500エラー対応(include見直し) by 江崎
+'*              : Rev 15. 6. 8 応援交通費対応 by 田中
+'*              : Rev 15.8.28  自動チェックツールの判定箇所を修正 by 力久
+'*              : Rev 15.9.08  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*              : Rev 15.10.7  №15_035 店舗ごとに部署作成・時間表記対応 部署セレクト連動対応 by 佐藤
+'*              : Rev 15.11.10 №15_053 勤怠強制更新対応 by 佐藤
+'*              : Rev 20.3.19  No.113  店舗ログオン時応援先店舗に紐付く部署が表示されるようにする改修 by 力久
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No9 by 吉村
 '************************************************************************
 Dim apintFcMode			'FCモード(0:通常、1:ｼﾞｰ企業本部、2:ｻﾞｰ企業本部、3:SVR)
 Dim apintMode			'モード(0:新規作成,1:詳細表示)
@@ -256,16 +257,17 @@ End Sub
 
 Sub asCreateOuenSubHtml()
 '************************************************************************
-'*	関数名			: Sub asCreateOuenSubHtml
-'*	機能概要		: 応援設定画面HTMLの作成
-'*	引数			: 無し
-'*	備考			:
-'*  更新履歴		: Rev 11.12.16 No.303 新勤怠管理 by 吉村
-'*                  : Rev 14. 7.16 勤怠データ（退勤時間）の端数処理機能追加 by 安田
-'*                  : Rev 15. 6. 8 応援交通費対応 by 田中
-'*	            	: Rev 15.8.28  自動チェックツールの判定箇所を修正 by 力久
-'*                  : Rev 15.9.08 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
-'*  　　　　　      : Rev 15.10.14 №15_035 店舗ごとに部署作成・時間表記対応 部署連動対応 by 佐藤
+'*  関数名      : Sub asCreateOuenSubHtml
+'*  機能概要    : 応援設定画面HTMLの作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev 11.12.16 No.303 新勤怠管理 by 吉村
+'*              : Rev 14. 7.16 勤怠データ（退勤時間）の端数処理機能追加 by 安田
+'*              : Rev 15. 6. 8 応援交通費対応 by 田中
+'*              : Rev 15.8.28  自動チェックツールの判定箇所を修正 by 力久
+'*              : Rev 15.9.08 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*              : Rev 15.10.14 №15_035 店舗ごとに部署作成・時間表記対応 部署連動対応 by 佐藤
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No9 by 吉村
 '************************************************************************
 
 %>
@@ -290,7 +292,7 @@ Sub asCreateOuenSubHtml()
 %>
 
 	<div class="clearfix" style="margin-top: 20px;">
-	<table class="tbl_radius tbl_shadow " style="float: left;">
+	<table class="tbl_shadow " style="float: left;">
 	<tbody>
 		<tr>
 			<td width="40px" class="cell_header">日付</td>
@@ -303,8 +305,8 @@ Sub asCreateOuenSubHtml()
 					<% = apOuenDataTbl(0, 0) %> (<% = apOuenDataTbl(1, 0) %>)
 				<% End If %>
 			</td>
-			<td id="idJitenTitle" width="70px" class="cell_header" style="display:none">自店交通費</td>
-			<td id="idJitenKingaku" width="100px" class="cell_field" style="display:none">
+			<td id="idJitenTitle" width="70px" class="cell_header nodisp">自店交通費</td>
+			<td id="idJitenKingaku" width="100px" class="cell_field nodisp">
                 <% If apIsEditable Then%>
 				<input type ="text" id="txtJitenKotuhi" name="txtJitenKotuhi" class="txtNum10 txtJitenKotuhi" maxlength="5" 
 						value="<%=cfFormatCommaNumber(apOuenDataTbl(15, 0), 0)%>" onfocus="asjOnfocusJitenKotuhi()" onblur="asjOnblurJitenKotuhi()">
@@ -314,7 +316,7 @@ Sub asCreateOuenSubHtml()
                 <label><%=P_CON_YEN%></label>
 
 			</td>
-			<td id="idJitenNote"style="vertical-align:middle; border-top:hidden; border-bottom:hidden; border-right:hidden; display:none;">　※自店交通費は、その日1日に支払われる交通費です。<br>　　 応援交通費は含みません。</td>
+			<td id="idJitenNote" class="nodisp" style="vertical-align:middle; border-top:hidden; border-bottom:hidden; border-right:hidden;">　※自店交通費は、その日1日に支払われる交通費です。<br>　　 応援交通費は含みません。</td>
         	<input type="hidden" name="hidJitenKotuhiMst" id="hidJitenKotuhiMst" value="<% = apOuenDataTbl(16, 0) %>">
          	<input type="hidden" name="hidJitenKotuhiMstFlg" id="hidJitenKotuhiMstFlg" value="0">
 		</tr>
@@ -322,7 +324,7 @@ Sub asCreateOuenSubHtml()
 	</table>
 	</div>
 	<div class="clearfix">
-	<table class="tbl_radius tbl_shadow tbl_border" style="float: left;" width="100%">
+	<table class="tbl_shadow tbl_border" style="float: left;" width="100%">
 	<tbody>
 		<tr>
 			<td width="318px" class="cell_header">応援元店舗名</td>
@@ -540,9 +542,9 @@ Sub asCreateOuenSubHtml()
 	$("#selSubOuenSakiTenpoCd").trigger("change");
 	<% End If %>
     <% If CLng(apOuenDataTbl(17, 0)) = 1 Or CLng(apOuenDataTbl(17, 0)) = 2 Then %>
-	document.getElementById('idJitenTitle').style.display = 'block';
-	document.getElementById('idJitenKingaku').style.display = 'block';
-	document.getElementById('idJitenNote').style.display = 'block';
+	document.getElementById("idJitenTitle").removeClass("nodisp");
+	document.getElementById("idJitenKingaku").removeClass("nodisp");
+	document.getElementById("idJitenNote").removeClass("nodisp");
 	<% End If %>
 
 
