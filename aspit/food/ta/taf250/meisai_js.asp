@@ -1,18 +1,20 @@
 <%
 '************************************************************************
-'*  ファイル名　  : meisai_js.asp
-'*  機能概要　　　: 明細画面JavaScript関数
-'*  備考　　　　　:
-'*  更新履歴　　　: Rev 11.6.6 新規作成 by 橋本
+'*  ファイル名  : meisai_js.asp
+'*  機能概要    : 明細画面JavaScript関数
+'*  備考        :
+'*  更新履歴    : Rev 11.6.6 新規作成 by 橋本
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11 by 吉村
 '************************************************************************
 
 Sub asCreateMeisaiJavascript()
 '************************************************************************
-'*  関数名　　: Sub asCreateMeisaiJavascript()
-'*  機能概要　: 明細画面JavaScript関数の作成
-'*  引数　　　: 無し
-'*  備考　　　:
-'*  更新履歴　: Rev 11.6.6 新規作成 by 橋本
+'*  関数名      : Sub asCreateMeisaiJavascript()
+'*  機能概要    : 明細画面JavaScript関数の作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev 11.6.6 新規作成 by 橋本
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11 by 吉村
 '************************************************************************
   Call cfChgStrToNum
   Call cfChgNumToStr
@@ -28,7 +30,7 @@ Sub asCreateMeisaiJavascript()
   $(document).bind("keydown",
   function (e)
   {
-    if(document.all)//IEの場合
+    if(cfEqDeviceType(G_CON_DEVICE_PC))
     {
       if(event.keyCode == 13)
       {
@@ -42,7 +44,7 @@ Sub asCreateMeisaiJavascript()
             //1行目へフォーカス移動
             document.getElementById("txtUriage_This0").focus();
           } else {
-            event.keyCode = 9;
+            document.getElementById("txtUriage_This" + (+xIdx+1)).focus();
           }
         }
       }
