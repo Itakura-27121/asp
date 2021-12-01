@@ -202,7 +202,11 @@ img.imgCalender {
 {
     background-color:limegreen;
     background-image: -ms-linear-gradient(limegreen,limegreen);
-    filter:""
+    background:linear-gradient(to bottom, limegreen, limegreen);
+    background:-webkit-gradient(linear, left top, left bottom, from(limegreen), to(limegreen));
+    background:-moz-linear-gradient(#fff0e8, #ffe4b5);
+    -ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=limegreen,EndColorStr=limegreen)";
+    //filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=limegreen,EndColorStr=limegreen);
 }
 
 /***********************************************************************
@@ -211,7 +215,11 @@ img.imgCalender {
 .FoodNotAvailableCellBackground
 {
     background-color:Gray;
-    filter:"";
+    background:linear-gradient(to bottom, Gray, Gray);
+    background:-webkit-gradient(linear, left top, left bottom, from(Gray), to(Gray));
+    background:-moz-linear-gradient(#fff0e8, #ffe4b5);
+    -ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=Gray,EndColorStr=Gray)";
+    //filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=Gray,EndColorStr=Gray);
     border: 1px #bbbbbb solid;
 }
 
@@ -326,7 +334,11 @@ img.imgCalender {
 {
     background-color:#00994c;
     background-image: -ms-linear-gradient(#00994c,#00994c);
-    filter:""
+    background:linear-gradient(to bottom, #00994c, #00994c);
+    background:-webkit-gradient(linear, left top, left bottom, from(#00994c), to(#00994c));
+    background:-moz-linear-gradient(#fff0e8, #ffe4b5);
+    -ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#00994c,EndColorStr=#00994c)";
+    //filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#00994c,EndColorStr=#00994c);
 }
 .KITEMBIFUKUMU1SHUKAN_Width    /*äÓì_ì˙ä‹Çﬁ1èTä‘*/
 {
@@ -340,7 +352,11 @@ img.imgCalender {
 {
     background-color:#33ccff;
     background-image: -ms-linear-gradient(#33ccff,#33ccff);
-    filter:""
+    background:linear-gradient(to bottom, #33ccff, #33ccff);
+    background:-webkit-gradient(linear, left top, left bottom, from(#33ccff), to(#33ccff));
+    background:-moz-linear-gradient(#fff0e8, #ffe4b5);
+    -ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#33ccff,EndColorStr=#33ccff)";
+    //filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#33ccff,EndColorStr=#33ccff);
 }
 .Saturday_Color              /*ìyójì˙(ï∂éöêF)*/
 {
@@ -350,7 +366,11 @@ img.imgCalender {
 {
     background-color:Red;
     background-image: -ms-linear-gradient(Red,Red);
-    filter:""
+    background:linear-gradient(to bottom, Red, Red);
+    background:-webkit-gradient(linear, left top, left bottom, from(Red), to(Red));
+    background:-moz-linear-gradient(#fff0e8, #ffe4b5);
+    -ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=Red,EndColorStr=Red)";
+    //filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=Red,EndColorStr=Red);
 }
 .Holiday_Color              /*ì˙èjì˙(ï∂éöêF)*/
 {
