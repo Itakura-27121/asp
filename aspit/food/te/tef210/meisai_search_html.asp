@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 15.8.31  自動チェックツールの判定箇所を修正 by 力久
 '*              : Rev 15.9.3   №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*              : Rev 17.9.27  No.17_055 シフト休憩対応（s-759） 休憩時間入力対応 by 吉村
+'*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No14 by 吉村
 '************************************************************************
 
 
@@ -24,6 +25,7 @@ Sub asCreateResultHTML_MeisaiSearch()
 '*  更新履歴    : Rev 14.9.17  No.14_003 勤怠シフト改修 新規作成 by 吉村
 '*              : Rev 15.1.15  No.14_003 勤怠シフト改修５次 時間入力・画面遷移追加対応 by 吉村
 '*              : Rev 15.9.03 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
+'*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No14 by 吉村
 '************************************************************************
 %>
 <textarea id="idJsonArea_MeisaiSearch" class="nodisp">
@@ -34,11 +36,11 @@ Sub asCreateResultHTML_MeisaiSearch()
         Select Case apintExecKubun
         Case P_CON_EXEC_KUBUN_REFER
 %>
-<span style="color:red">既にシフトデータが存在する日付については、申請／予定データはセットされません。</span>
+<span style="color:red; display:inline-block; margin-bottom: 10px;">既にシフトデータが存在する日付については、申請／予定データはセットされません。</span>
 <%
         Case P_CON_EXEC_KUBUN_COPY
 %>
-<span style="color:red">※複写先期間内に指定店舗(部署)に在籍していない従業員は、表示対象外となります。(退職された方、所属移動された方。複写元合計シフト人数にも退職者等は含みません。）</span>
+<span style="color:red; display:inline-block; margin-bottom: 10px;">※複写先期間内に指定店舗(部署)に在籍していない従業員は、表示対象外となります。(退職された方、所属移動された方。複写元合計シフト人数にも退職者等は含みません。）</span>
 <%
         End Select
 %>
@@ -929,8 +931,12 @@ Sub asCreateHTML_MeisaiSearch_JugyoinHeader()
 '*  備考        : 
 '*  更新履歴    : Rev 15.1.15  No.14_003 勤怠シフト改修５次 時間入力・画面遷移追加対応 by 吉村
 '*              : Rev 15.8.31 自動チェックツールの判定箇所を修正 by 力久
+'*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No14 by 吉村
 '************************************************************************
 Dim xIdx
+
+
+
 %>
 <tr>
     <%
@@ -940,9 +946,10 @@ Dim xIdx
     %>
     <td class="cell_header cell_DataHeaderLeft cell_center cell_JugyoinKubun">
         <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
-        <div style="width:100%;height:100%;">
-            <div class="right"><img src="<% = G_CON_IMG_BTN_CLOSE_MEISAI %>" name="imgCloseMeisai_JugyoinKubun" class="img_button" alt="閉じる" title="閉じる" /></div>
-            <div style="margin:1px 4px;">従区</div>
+        <div style="width:100%; height:100%; display:flex; flex-direction:column; justify-content: space-between;">
+            <div style="text-align: right"><img src="<% = G_CON_IMG_BTN_CLOSE_MEISAI %>" name="imgCloseMeisai_JugyoinKubun" class="img_button" alt="閉じる" title="閉じる" /></div>
+            <span>従区</span>
+            <span>&nbsp;</span>
         </div>
         <% ElseIf cfEqDeviceType(G_CON_DEVICE_ANDROID_TABLET) Then %>
         <img src="<% = G_CON_IMG_BTN_CLOSE_MEISAI %>" name="imgCloseMeisai_JugyoinKubun" class="img_button" style="margin-left:15px;" alt="閉じる" title="閉じる" />
@@ -958,9 +965,10 @@ Dim xIdx
     %>
     <td class="cell_header cell_DataHeaderLeft cell_center cell_JugyoinCode">
         <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
-        <div style="width:100%;height:100%;">
-            <div class="right"><img src="<% = G_CON_IMG_BTN_CLOSE_MEISAI %>" name="imgCloseMeisai_JugyoinCode" class="img_button" alt="閉じる" title="閉じる" /></div>
-            <div style="margin:20px 1px;">従業員CD</div>
+        <div style="width:100%; height:100%; display:flex; flex-direction:column; justify-content: space-between;">
+            <div style="text-align: right"><img src="<% = G_CON_IMG_BTN_CLOSE_MEISAI %>" name="imgCloseMeisai_JugyoinCode" class="img_button" alt="閉じる" title="閉じる" /></div>
+            <span>従業員CD</span>
+            <span>&nbsp;</span>
         </div>
         <% ElseIf cfEqDeviceType(G_CON_DEVICE_ANDROID_TABLET) Then %>
         <img src="<% = G_CON_IMG_BTN_CLOSE_MEISAI %>" name="imgCloseMeisai_JugyoinCode" class="img_button" style="margin-left:45px;" alt="閉じる" title="閉じる" />
@@ -982,9 +990,10 @@ Dim xIdx
     %>
     <td class="cell_header cell_DataHeaderLeft cell_center cell_Nenshosha">
         <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
-        <div style="width:100%;height:100%;">
-            <div class="right"><img src="<% = G_CON_IMG_BTN_CLOSE_MEISAI %>" name="imgCloseMeisai_Nenshosha" class="img_button" alt="閉じる" title="閉じる" /></div>
-            <div style="margin:20px 1px;">年少者</div>
+        <div style="width:100%; height:100%; display:flex; flex-direction:column; justify-content: space-between;">
+            <div style="text-align: right"><img src="<% = G_CON_IMG_BTN_CLOSE_MEISAI %>" name="imgCloseMeisai_Nenshosha" class="img_button" alt="閉じる" title="閉じる" /></div>
+            <span>年少者</span>
+            <span>&nbsp;</span>
         </div>
         <% ElseIf cfEqDeviceType(G_CON_DEVICE_ANDROID_TABLET) Then %>
         <img src="<% = G_CON_IMG_BTN_CLOSE_MEISAI %>" name="imgCloseMeisai_Nenshosha" class="img_button" style="margin-left:35px;" alt="閉じる" title="閉じる" />
@@ -1000,9 +1009,10 @@ Dim xIdx
     %>
     <td class="cell_header cell_DataHeaderLeft cell_center cell_KanriKubun">
         <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
-        <div style="width:100%;height:100%;">
-            <div class="right"><img src="<% = G_CON_IMG_BTN_CLOSE_MEISAI %>" name="imgCloseMeisai_KanriKubun" class="img_button" alt="閉じる" title="閉じる" /></div>
-            <div style="margin:20px 1px;">管理区分</div>
+        <div style="width:100%; height:100%; display:flex; flex-direction:column; justify-content: space-between;">
+            <div style="text-align: right"><img src="<% = G_CON_IMG_BTN_CLOSE_MEISAI %>" name="imgCloseMeisai_KanriKubun" class="img_button" alt="閉じる" title="閉じる" /></div>
+            <span>管理区分</span>
+            <span>&nbsp;</span>
         </div>
         <% ElseIf cfEqDeviceType(G_CON_DEVICE_ANDROID_TABLET) Then %>
         <img src="<% = G_CON_IMG_BTN_CLOSE_MEISAI %>" name="imgCloseMeisai_KanriKubun" class="img_button" style="margin-left:165px;" alt="閉じる" title="閉じる" />
@@ -1018,9 +1028,10 @@ Dim xIdx
     %>
     <td class="cell_header cell_DataHeaderLeft cell_center cell_ShiftRank">
         <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
-        <div style="width:100%;height:100%;">
-            <div class="right"><img src="<% = G_CON_IMG_BTN_CLOSE_MEISAI %>" name="imgCloseMeisai_ShiftRank" class="img_button" alt="閉じる" title="閉じる" /></div>
-            <div style="margin:20px 1px;">ﾗﾝｸ</div>
+        <div style="width:100%; height:100%; display:flex; flex-direction:column; justify-content: space-between;">
+            <div style="text-align: right"><img src="<% = G_CON_IMG_BTN_CLOSE_MEISAI %>" name="imgCloseMeisai_ShiftRank" class="img_button" alt="閉じる" title="閉じる" /></div>
+            <span>ﾗﾝｸ</span>
+            <span>&nbsp;</span>
         </div>
         <% ElseIf cfEqDeviceType(G_CON_DEVICE_ANDROID_TABLET) Then %>
         <img src="<% = G_CON_IMG_BTN_CLOSE_MEISAI %>" name="imgCloseMeisai_ShiftRank" class="img_button" style="margin-left:25px;" alt="閉じる" title="閉じる" />
@@ -1036,9 +1047,10 @@ Dim xIdx
     %>
     <td class="cell_header cell_DataHeaderLeft cell_center cell_Hyouka">
         <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
-        <div style="width:100%;height:100%;">
-            <div class="right"><img src="<% = G_CON_IMG_BTN_CLOSE_MEISAI %>" name="imgCloseMeisai_Hyouka" class="img_button" alt="閉じる" title="閉じる" /></div>
-            <div style="margin:20px 1px;">評価</div>
+        <div style="width:100%; height:100%; display:flex; flex-direction:column; justify-content: space-between;">
+            <div style="text-align: right"><img src="<% = G_CON_IMG_BTN_CLOSE_MEISAI %>" name="imgCloseMeisai_Hyouka" class="img_button" alt="閉じる" title="閉じる" /></div>
+            <span>評価</span>
+            <span>&nbsp;</span>
         </div>
         <% ElseIf cfEqDeviceType(G_CON_DEVICE_ANDROID_TABLET) Then %>
         <img src="<% = G_CON_IMG_BTN_CLOSE_MEISAI %>" name="imgCloseMeisai_Hyouka" class="img_button" style="margin-left:60px;" alt="閉じる" title="閉じる" />

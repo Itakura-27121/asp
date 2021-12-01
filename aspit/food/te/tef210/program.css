@@ -249,6 +249,7 @@ select {
 img.imgCalender {
     vertical-align: middle;
 }
+#divDescription_TEF210_ColorDescription_1 input.hasError,
 input.hasError {
     background-color: pink;
     border-color: red;

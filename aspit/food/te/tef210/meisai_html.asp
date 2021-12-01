@@ -12,6 +12,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 15.8.31  自動チェックツールの判定箇所を修正 by 力久
 '*              : Rev 15.10.14 №15_035 店舗ごとに部署作成・時間表記対応 部署連動対応 by 佐藤
 '*              : Rev 17.9.27  No.17_055 シフト休憩対応（s-759） 休憩時間入力対応 by 吉村
+'*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No14 by 吉村
 '************************************************************************
 
 
@@ -27,6 +28,7 @@ Sub asCreateHtml_Meisai()
 '*              : Rev 15.9.3   №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*              : Rev 15.10.14 №15_035 店舗ごとに部署作成・時間表記対応 部署連動対応 by 佐藤
 '*              : Rev 17.9.27  No.17_055 シフト休憩対応（s-759） 休憩時間入力対応 by 吉村
+'*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No14 by 吉村
 '************************************************************************
     Dim xdateCopyFromGatsudo            '対象期間(月度)／複写元(月度)'
     Dim xdateCopyFromDate               '対象期間(年月日)／複写元(年月日)'
@@ -663,7 +665,7 @@ Call asCreateHtml_Common_Message
 ' 明細表示部
 '--------------------------------------------------
 %>
-<div id="divMeisai" class="nodisp" style="width:980px;height:auto;">
+<div id="divMeisai" class="nodisp" style="width:990px;height:auto;">
     <% Call asCreateHtml_MeisaiSearch() %>
 </div>
 

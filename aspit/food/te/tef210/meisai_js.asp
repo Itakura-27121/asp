@@ -14,6 +14,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*              : Rev 15.1.15  No.14_003 勤怠シフト改修５次 時間入力・画面遷移追加対応 by 吉村
 '*              : Rev 15.9.3   №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*              : Rev 17.9.27  No.17_055 シフト休憩対応（s-759） 休憩時間入力対応 by 吉村
+'*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No14 by 吉村
 '************************************************************************
     
     '--------------------------------------------------
@@ -924,6 +925,7 @@ function asOnWindowResize() {
 '*              : ・その他の画面崩れ対応の調整
 '*  更新履歴    : Rev 14.9.17  No.14_003 勤怠シフト改修 新規作成 by 吉村
 '*              : Rev 15.1.15  No.14_003 勤怠シフト改修５次 時間入力・画面遷移追加対応 by 吉村
+'*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No14 by 吉村
 '************************************************************************
 %>
 function asResizeMeisai() {
@@ -954,7 +956,7 @@ function asResizeMeisai() {
     var xDisplayAllTop = 35;
     var xLimitHeight = (document.documentElement.scrollHeight || document.body.scrollHeight) - 330;
     if (apMeisaiSearchResult.intExecKubun == <% = P_CON_EXEC_KUBUN_REFER %> || apMeisaiSearchResult.intExecKubun == <% = P_CON_EXEC_KUBUN_COPY %>) {
-        xDisplayAllTop += 13;
+        xDisplayAllTop += 23;
         xLimitHeight -= 13;
     }
     if (apMeisaiSearchResult.intInputMethod == <% = P_CON_INPUT_METHOD_SHIFT_PATTERN %>) {
