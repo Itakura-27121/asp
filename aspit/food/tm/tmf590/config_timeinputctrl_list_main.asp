@@ -8,14 +8,15 @@ Response.Charset = "Shift_JIS"
 
 <%
 '************************************************************************
-'*	ファイル名		: config_timeinputctrl_list_main.asp
-'*	機能概要		: 勤怠入力制御設定一覧画面表示
-'*	備考			: 
-'*	更新履歴		: Rev 11.12.14 新規作成 by 高木
-'*					: Rev 12.7.27 ﾀｲﾑﾚｺｰﾀﾞｰのﾎﾞﾀﾝの改善 by 高木
-'*  				: Rev 14.10.17 静紋ﾊﾟｽﾜｰﾄﾞ削除項目の追加 by 藤本
-'*	　　　　　　	: Rev 15.8.10  部署管理単位項目と時間表示方法項目の追加 by 力久
-'*	　　　　　　	: Rev 15.11.10 No.15_053 勤怠強制更新対応 by 福岡
+'*  ファイル名  : config_timeinputctrl_list_main.asp
+'*  機能概要    : 勤怠入力制御設定一覧画面表示
+'*  備考        : 
+'*  更新履歴    : Rev 11.12.14 新規作成 by 高木
+'*              : Rev 12.7.27 ﾀｲﾑﾚｺｰﾀﾞｰのﾎﾞﾀﾝの改善 by 高木
+'*              : Rev 14.10.17 静紋ﾊﾟｽﾜｰﾄﾞ削除項目の追加 by 藤本
+'*              : Rev 15.8.10  部署管理単位項目と時間表示方法項目の追加 by 力久
+'*              : Rev 15.11.10 No.15_053 勤怠強制更新対応 by 福岡
+'*              : Rev 21.12.2  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No24 by 吉村
 '************************************************************************
 '/*
 '	■定数宣言
@@ -530,7 +531,7 @@ Dim xIdx
 <% '【POPUP】ﾀｲﾑﾚｺｰﾀﾞｰ入力制御設定部 %>
 <div id="divConfigTimeInputCtrlSetArea" class="PopupWrapper divConfigTimeInputCtrlSetArea"></div>
 <% '--- 更新後画面表示切替処理エリア %>
-<div id="divConfigTimeInputCtrlAfterUpdateArea"></div>
+<div id="divConfigTimeInputCtrlAfterUpdateArea" class="nodisp"></div>
 <form action="config_timeinputctrl_list.asp" method="post" name="frmMain" id="frmMain" onsubmit="return false">
 	<input type="hidden" id="hidStartMode" name="hidStartMode" value="<% = Request("hidStartMode") %>" />
 	<input type="hidden" id="hidSelect" name="hidSelect" value="true" />
