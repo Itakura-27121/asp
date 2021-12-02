@@ -2,13 +2,13 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: コマンド画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/02/21 Ver 001 版数を001とする  by山本
-'*                : 2008/03/19 rev 8.3.19 自社仕入先CDでのソート機能追加 by 大庭
-'*              　: 2012/01/16 rev 12.01.16 支払伝票自動起票機能追加 by 酒匂
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/02/21 Ver 001 版数を001とする  by山本
+'*              : 2008/03/19 rev 8.3.19 自社仕入先CDでのソート機能追加 by 大庭
+'*              : 2012/01/16 rev 12.01.16 支払伝票自動起票機能追加 by 酒匂
+'*              : Rev 21.12.2  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No23 by 吉村
 '************************************************************************
 %>
 <%
@@ -201,7 +201,7 @@ function asOpenWin(xVal1,xVal2,xVal3,xVal4,xVal5)
 	url = "../gkf080/default.asp"
 	url = url + "?hidShiharaibi=" + encodeURI(xVal1)
 	url = url + "&hidShiharaiCd=" + encodeURI(xVal2)
-	url = url + "&hidShiharaiNm=" + encodeURI(xVal3)
+	url = url + "&hidShiharaiNm=" + encodeURIComponent(xVal3)
 	url = url + "&hidDenpyouNo=" + encodeURI(xVal4)
 	url = url + "&hidPhase=" + encodeURI(xVal5)
 	url = url + "&hidSort=" + encodeURI(parent.fraMeisai.frmMeisai.hidSort.value)
