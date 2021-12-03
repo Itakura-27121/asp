@@ -2,12 +2,12 @@
 <% Option Explicit %>
 <% 
 '************************************************************************
-'*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 明細画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/02/21 Ver 001 版数を001とする  by 山本
-'*              　: 2008/03/19 支払日・支払先名のﾃﾞﾌｫﾙﾄ値を設定・自社仕入先CDでのソート機能追加 by 大庭
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 明細画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/02/21 Ver 001 版数を001とする  by 山本
+'*              : 2008/03/19 支払日・支払先名のﾃﾞﾌｫﾙﾄ値を設定・自社仕入先CDでのソート機能追加 by 大庭
+'*              : Rev 21.12.2  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No23 by 吉村
 '************************************************************************
 %>
 <%
@@ -53,6 +53,59 @@
 
 	history.forward(); 
 	
+<%'
+'************************************************************************
+'*  JS関数名    : afOnBlurTxtKingaku
+'*  機能概要    : 支払金額のフォーカスロスト時処理
+'*  引数        : vObj   : 支払金額テキスト
+'*              : vIdx   : インデックス
+'*  備考        : 
+'************************************************************************
+%>
+function afOnBlurTxtKingaku(vObj, vIdx) {
+    if (!asBlankChk("txtKingaku" + vIdx, "selShiharaiMethod" + vIdx)) {
+        if (vObj.dataset) {
+            vObj.value = vObj.dataset.initial;
+        } else {
+            vObj.value = vObj.getAttribute("data-initial");
+        }
+        return false;
+    }
+    if (!cfFormatNumber(vObj,9,0,1,true)) {
+        if (vObj.dataset) {
+            vObj.value = vObj.dataset.initial;
+        } else {
+            vObj.value = vObj.getAttribute("data-initial");
+        }
+        return false;
+    }
+    asCalcuKei("txtKingaku" + vIdx, "selShiharaiMethod" + vIdx);
+    return true;
+}
+<%'
+'************************************************************************
+'*  JS関数名    : afOnBlurTxtTegataNo
+'*  機能概要    : 手形番号のフォーカスロスト時処理
+'*  引数        : vObj   : 手形番号テキスト
+'*              : vIdx   : インデックス
+'*  備考        : 
+'************************************************************************
+%>
+function afOnBlurTxtTegataNo(vObj, vIdx) {
+    if (!asTegataNoChk("txtTegataNo" + vIdx, "selShiharaiMethod" + vIdx)) {
+        if (vObj.dataset) {
+            vObj.value = vObj.dataset.initial;
+        } else {
+            vObj.value = vObj.getAttribute("data-initial");
+        }
+        return false;
+    }
+    return true;
+}
+
+
+
+
 	//支払金額のブランクチェック
     function asBlankChk(xName,xNameKey)
     {
@@ -348,13 +401,12 @@ end sub
 <%
 Sub KekkaTbl()
 '************************************************************************
-'*  関数名　　: Sub KekkaTbl() 
-'*  版数　　　: 001
-'*  機能概要　: 検索結果のテーブルHTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2001/02/21 Ver 001 版数を001とする  by 山本
+'*  関数名      : Sub KekkaTbl() 
+'*  機能概要    : 検索結果のテーブルHTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2001/02/21 Ver 001 版数を001とする  by 山本
+'*              : Rev 21.12.2  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No23 by 吉村
 '************************************************************************
 
 dim apstrHtmlStr(6)
@@ -444,25 +496,22 @@ if request("hidPhase") = 0 then
 					%>
 						<input type="text" style="text-align:right;WIDTH:100%" name="txtKingaku<%=aglngIdx%>" maxlength="12"
 						value="<%= formatnumber(agstrTblData(1,aglngIdx),0,-1,0,-1) %>" onfocus="txtKingaku<%=aglngIdx%>.focus();"
-						onblur="if (asBlankChk('txtKingaku<%=aglngIdx%>','selShiharaiMethod<%=aglngIdx%>')){if (cfFormatNumber(this,9,0,1,true)){asCalcuKei('txtKingaku<%=aglngIdx%>','selShiharaiMethod<%=aglngIdx%>');}}"></td>
+						data-initial="<%= formatnumber(agstrTblData(1,aglngIdx),0,-1,0,-1) %>"
+						onblur="afOnBlurTxtKingaku(this, <%=aglngIdx%>)"></td>
 						<div id="divKingaku"></div>
 					<%
 					else
-					'------------- ここから 2001/04/26 By Shido.%>
+					%>
 						<div id="divKingaku">　</div></td>
-					<!--
-						<input type="text" style="text-align:right "size="90px" name="txtKingaku<%=aglngIdx%>" maxlength="11"
-						onfocus="txtKingaku<%=aglngIdx%>.focus();"
-						onblur="if (asBlankChk('txtKingaku<%=aglngIdx%>','selShiharaiMethod<%=aglngIdx%>')){if (cfFormatNumber(this,8,0,1)){asCalcuKei('txtKingaku<%=aglngIdx%>','selShiharaiMethod<%=aglngIdx%>');}}"></td>
-					--><%
-					'--------------- ここまで 2001/04/26 By Shido.
+					<%
 					end if				
 				else
 				'新規登録時	
 					%>
 						<input type="text" style="text-align:right;WIDTH:100%"
 						 name="txtKingaku<%=aglngIdx%>"  maxlength="12" onfocus="txtKingaku<%=aglngIdx%>.focus();"
-						 onblur="if (asBlankChk('txtKingaku<%=aglngIdx%>','selShiharaiMethod<%=aglngIdx%>')){if (cfFormatNumber(this,9,0,1,true)){asCalcuKei('txtKingaku<%=aglngIdx%>','selShiharaiMethod<%=aglngIdx%>');}}"></td>
+						 data-initial=""
+						 onblur="afOnBlurTxtKingaku(this, <%=aglngIdx%>)"></td>
 					<%
 				end if
 				%>
@@ -477,18 +526,14 @@ if request("hidPhase") = 0 then
 						 id=text2 name=txtTegataNo<%=aglngIdx%> 
 						 onkeyup = "asChkShiharai('selShiharaiMethod<%= aglngIdx%>','txtTegataNo<%=aglngIdx%>');"
 						 onfocus="txtTegataNo<%=aglngIdx%>.focus();"
-						 onblur="asTegataNoChk('txtTegataNo<%=aglngIdx%>','selShiharaiMethod<%=aglngIdx%>')"></td>
+						 data-initial="<%= agstrTblData(2,aglngIdx) %>"
+						 onblur="afOnBlurTxtTegataNo(this, <%=aglngIdx%>)"></td>
 						<div id="divBango"></div>
 					<%
 					else
-					'------------- ここから 2001/04/26 By Shido.%>
+					%>
 						<div id="divBango">　</div></td>
-						<!--<input type="text" style="text-align:right " size="90px" maxlength="8"
-						 id=text2 name=txtTegataNo<%=aglngIdx%> 
-						 onkeyup = "asChkShiharai('selShiharaiMethod<%= aglngIdx%>','txtTegataNo<%=aglngIdx%>');"
-						 onfocus="txtTegataNo<%=aglngIdx%>.focus();"
-						 onblur="asTegataNoChk('txtTegataNo<%=aglngIdx%>','selShiharaiMethod<%=aglngIdx%>')"></td>
-					--><%
+					<%
 					end if				
 				'新規登録時
 				else
@@ -497,7 +542,8 @@ if request("hidPhase") = 0 then
 						 id=text2 name=txtTegataNo<%=aglngIdx%> 
 						 onkeyup = "asChkShiharai('selShiharaiMethod<%= aglngIdx%>','txtTegataNo<%=aglngIdx%>');"
 						 onfocus="txtTegataNo<%=aglngIdx%>.focus();"
-						 onblur="asTegataNoChk('txtTegataNo<%=aglngIdx%>','selShiharaiMethod<%=aglngIdx%>')"></td>
+						 data-initial=""
+						 onblur="afOnBlurTxtTegataNo(this, <%=aglngIdx%>)"></td>
 				<%
 				end if
 				%>
@@ -1097,12 +1143,11 @@ End Sub
 <% 
 Sub asShinkiTuikaJscript()
 '**************************************************************************************
-'*	関数名　　:Sub asShinkiTuikaJscript()
-'*  版数　　　: 001
-'*  機能概要　: 新規登録時の明細追加ボタン押下処理
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  更新履歴　: 2001/04/26 Ver 001 版数を001とする  by 志藤
+'*	関数名      : Sub asShinkiTuikaJscript()
+'*  機能概要    : 新規登録時の明細追加ボタン押下処理
+'*  引数        : 無し
+'*  更新履歴    : 2001/04/26 Ver 001 版数を001とする  by 志藤
+'*              : Rev 21.12.2  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No23 by 吉村
 '**************************************************************************************
 
 %>	
@@ -1152,17 +1197,25 @@ var i;
 		xStr = xStr + '<option value="6">手数料</option></select>'}
 	divHouhou[xGyo].innerHTML = xStr;
 	//支払い金額
-	xStr = '<input type="text" style="text-align:right;width:100%" name="txtKingaku' + xGyo + '"'
-	xStr = xStr + 'maxlength="11" onfocus="txtKingaku' + xGyo + '.focus();" value="0" '
-	xStr = xStr + 'onblur=if(asBlankChk("txtKingaku' + xGyo + '","selShiharaiMethod' + xGyo + '"))'
-	xStr = xStr + '{if(cfFormatNumber(this,9,0,1,true)){asCalcuKei("txtKingaku' + xGyo + '","selShiharaiMethod' + xGyo + '");}}>'
+	xStr = '<input type="text"'
+	xStr = xStr + ' style="text-align:right;width:100%"'
+	xStr = xStr + ' name="txtKingaku' + xGyo + '"'
+	xStr = xStr + ' maxlength="11"'
+	xStr = xStr + ' value="0"'
+	xStr = xStr + ' data-initial="0"'
+	xStr = xStr + ' onfocus="txtKingaku' + xGyo + '.focus();"'
+	xStr = xStr + ' onblur="afOnBlurTxtKingaku(this, ' + xGyo + ')">'
 	divKingaku[xGyo].innerHTML = xStr;
 	//手形番号
-	xStr = '<input type="text" style="text-align:right;width:100%" maxlength="8" '
-	xStr = xStr + 'name=txtTegataNo' + xGyo + ' '
-	xStr = xStr + 'onkeyup = asChkShiharai("selShiharaiMethod' + xGyo + '","txtTegataNo' + xGyo + '");'
+	xStr = '<input type="text"'
+	xStr = xStr + ' style="text-align:right;width:100%"'
+	xStr = xStr + ' name=txtTegataNo' + xGyo + ''
+	xStr = xStr + ' maxlength="8"'
+	xStr = xStr + ' value=""'
+	xStr = xStr + ' data-initial=""'
+	xStr = xStr + ' onkeyup=asChkShiharai("selShiharaiMethod' + xGyo + '","txtTegataNo' + xGyo + '");'
 	xStr = xStr + ' onfocus="txtTegataNo' + xGyo + '.focus();"'
-	xStr = xStr + 'onblur=asTegataNoChk("txtTegataNo' + xGyo + '","selShiharaiMethod' + xGyo + '")>'
+	xStr = xStr + ' onblur="afOnBlurTxtTegataNo(this, ' + xGyo + ')">'
 	divBango[xGyo].innerHTML = xStr;					 
 	//手形満期日			  
 	xStr = '<select size="1" id="Mankibi_Year" name="selMankibi_Year' + xGyo + '" style="HEIGHT: 22px; WIDTH: 60px" '

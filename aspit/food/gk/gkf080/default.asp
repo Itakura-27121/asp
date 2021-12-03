@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Revision 21.10.29 -->
+<!-- Revision 21.12.2 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -20,6 +20,7 @@
 '*              : 2012/01/16 支払伝票自動起票機能追加 by 酒匂
 '*              : 2019/04/08 No.18_015 軽減税率対応(s-57) by 川浪
 '*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
+'*              : Rev 21.12.2  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No23 by 吉村
 '************************************************************************
 %>
 <html>
@@ -59,7 +60,6 @@ Sub Main()
 			<!--検索部分のファイル指定(上右)-->
 			<frame name="fraKensaku" scrolling="no"
 			 src="kensaku.asp?hidShiharaibi=<%=Request("hidShiharaibi")%>&hidShiharaiCd=<%=request("hidShiharaiCd")%>
-							&hidShiharaiNm=<%=Request("hidShiharaiNm")%>
 							&hidDenpyouNo=<%=Request("hidDenpyouNo")%>
 							&hidPhase=<%=request("hidPhase")%>
 							&hidSort=<%=request("hidSort")%>
@@ -69,7 +69,6 @@ Sub Main()
 			<!--コマンド部分のファイル指定(上右)-->
 			<frame name="fraCommand" scrolling="no"
 			 src="command.asp?hidShiharaibi=<%=Request("hidShiharaibi")%>&hidShiharaiCd=<%=request("hidShiharaiCd")%>
-							&hidShiharaiNm=<%=Request("hidShiharaiNm")%>
 							&hidDenpyouNo=<%=Request("hidDenpyouNo")%>
 							&hidPhase=<%=request("hidPhase")%>" marginheight=5px marginwidth=0px>
 		</frameset>
