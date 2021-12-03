@@ -1,4 +1,4 @@
-<!-- Rev 20.10.27 vbscript.asp -->
+<!-- Rev 21.12.3 vbscript.asp -->
 <%
 '************************************************************************
 '*  モジュール名    : vbScript汎用関数
@@ -65,6 +65,7 @@
 '*                  : Rev 18.3.20  SESSION("OutPdfKbn")の設定漏れ対応 by 吉村
 '*                  : Rev 18.4.12  No.17_081 新サーバー移行作業 (s-823) [Z_ログオン情報].[Session_UserName]のデータ型をnvarchar(255)に修正対応 by 吉村
 '*                  : Rev 20.10.27 No.33 【インテック様案件】メニュー刷新に伴うリダイレクト処理追加（s-982） by 鈴木
+'*                  : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 
 function cfSessionChk()
@@ -4576,5 +4577,55 @@ Dim xIdx
 		xResult = Replace(xResult,xZenkaku(xIdx),xHankaku(xIdx))
 	Next
 	cfConvertToHanKana = xResult
+End Function
+
+
+Function cfHtmlEnc(ByVal vStr)
+'************************************************************************
+'*  関数名      : Function cfHtmlEnc
+'*  機能概要    : 文字列をHTMLエンコードする
+'*  引数        : ByVal vStr : 元文字列
+'*  戻り値      : エンコード後文字列
+'*  備考        : vbs_vbscript_view.aspのcfHtmlEncode()
+'*  更新履歴    : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
+'************************************************************************
+Dim xStr
+Dim xBuf
+Dim xTmp
+Dim xIdx
+	
+On Error Resume Next
+	
+	If IsNull(vStr) Then
+		cfHtmlEnc = ""
+		Exit Function
+	End If
+	xStr = CStr(vStr)
+	xBuf = ""
+	For xIdx = 1 To Len(xStr)
+		xTmp = Mid(xStr, xIdx, 1)
+		Select Case xTmp
+		Case "<"
+			xTmp = "&lt;"
+		Case ">"
+			xTmp = "&gt;"
+		Case "&"
+			xTmp = "&amp;"
+			If xIdx < Len(xStr) Then
+				If Mid(xStr, xIdx + 1, 1) = "#" Then
+				    xTmp = "&"
+				End If
+			End If
+		Case """"
+			xTmp = "&quot;"
+		Case "'"
+			xTmp = "&#39;"
+		End Select
+		xBuf = xBuf & xTmp
+	Next
+	cfHtmlEnc = xBuf
+	If Err.Number<>0 Then
+		cfHtmlEnc = vStr
+	End If
 End Function
 %>

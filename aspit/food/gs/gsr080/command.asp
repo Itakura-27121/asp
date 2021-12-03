@@ -3,15 +3,15 @@
 
 <%
 '************************************************************************
-'*  ファイル名      : command.asp
-'*  版数            : 001
-'*  機能概要        : コマンド画面を表示
-'*  備考            :
-'*  更新履歴        : 2001/03/23 Ver 001 ?A???d001?A?・?e  by ?c??
-'*                  : 2004/06/22 Ver 4.6.22 ２重ｸﾘｯｸ防止追加 by 山村
-'*                  : 2006/06/30 Ver 6.6.30 クッキー設定処理追加 by T.Yoshimura
-'*                  : 2010/03/24 Ver 10.3.24 SVF対応 by 樋野
-'*				    : 2012/12/20 Rev 12.12.20 帳票のポップアップ機能追加　by 渡邉
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/03/23 Ver 001 ?A???d001?A?・?e  by ?c??
+'*              : 2004/06/22 Ver 4.6.22 ２重ｸﾘｯｸ防止追加 by 山村
+'*              : 2006/06/30 Ver 6.6.30 クッキー設定処理追加 by T.Yoshimura
+'*              : 2010/03/24 Ver 10.3.24 SVF対応 by 樋野
+'*              : 2012/12/20 Rev 12.12.20 帳票のポップアップ機能追加　by 渡邉
+'*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No32 by 吉村
 '************************************************************************
 %>
 <%
@@ -34,13 +34,13 @@
 //コマンドボタン動作処理
 function afPreviewimg1()
 {
-	if (imgPreview.disabled==false){
+	if (imgPreview.hasAttribute("disabled") == false){
 		document.imgPreview.src="../images/preview_on.gif";
 	}
 }
 function afPreviewimg2()
 {
-	if (imgPreview.disabled==false){
+	if (imgPreview.hasAttribute("disabled") == false){
 		document.imgPreview.src="../images/preview.gif";
 	}
 }
@@ -74,7 +74,7 @@ function afPreview(pPop)
 		parent.fraList.document.frmSearch.hidPop.value=0;
 	}
 	
-	imgPreview.disabled=true;
+	imgPreview.setAttribute("disabled", true);
 	imgPreview.src="../images/preview_disable.gif";
 	
 	var searchAction = '../gsr080/meisai.asp'
@@ -106,7 +106,7 @@ function afPreview_Pop(pPop)
 		parent.fraList.document.frmSearch.hidPop.value=1;
 	}
 	
-	imgPreview.disabled=false;
+	imgPreview.removeAttribute("disabled");
 	Win = window.open("","RptFrame","width=789,height=545,toolbar=no,menubar=no,scrollbars=no,status=no,location=no,resizable=yes");
 	imgPreview.src="../images/preview.gif";
 	

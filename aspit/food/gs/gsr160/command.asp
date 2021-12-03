@@ -8,11 +8,11 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 明細画面を表示
-'*  備考　　　　　:
-'*  更新履歴		 : 2003/09/19 Ver 001 版数を001とする  by 山村
+'*  ファイル名  : command.asp
+'*  機能概要    : 明細画面を表示
+'*  備考        :
+'*  更新履歴    : 2003/09/19 Ver 001 版数を001とする  by 山村
+'*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No32 by 吉村
 '************************************************************************
 
 Dim agintFlg
@@ -69,13 +69,15 @@ function afShiireChk()
 //コマンドボタン動作処理
 function afPreviewimg1()
 {
-	if (imgPreview.disabled==false){
-		document.imgPreview.src="../images/preview_on.gif";}
+	if (document.imgPreview.hasAttribute("disabled") == false){
+		document.imgPreview.src="../images/preview_on.gif";
+	}
 }
 function afPreviewimg2()
 {
-	if (imgPreview.disabled==false){
-		document.imgPreview.src="../images/preview.gif";}
+	if (document.imgPreview.hasAttribute("disabled") == false){
+		document.imgPreview.src="../images/preview.gif";
+	}
 }
 
 function afMenuimg1()
@@ -106,13 +108,13 @@ Dim i
 %>
 function afPreview()
 {
-	imgPreview.disabled=true;
+	imgPreview.setAttribute("disabled", true);
 	document.imgPreview.src="../images/preview_disable.gif";
 	
 	//明細単位
 	for (apIdx = 0; apIdx < parent.fraList.document.frmSearch.radMeisai.length; apIdx++) {
-		if (parent.fraList.document.frmSearch.radMeisai(apIdx).checked==true) {
-			asSetCookie(1,parent.fraList.document.frmSearch.radMeisai(apIdx).value);
+		if (parent.fraList.document.frmSearch.radMeisai[apIdx].checked==true) {
+			asSetCookie(1,parent.fraList.document.frmSearch.radMeisai[apIdx].value);
 		}
 	}
 <%
@@ -121,7 +123,7 @@ function afPreview()
 	//集計区分
 	if (frmMenu.hidFCZeeCnt.value > 0) {
 		<%For i=0 To 1%>
-		if (parent.fraList.document.frmSearch.radShukeiKubn(<%=i%>).checked==true) {
+		if (parent.fraList.document.frmSearch.radShukeiKubn[<%=i%>].checked==true) {
 			asSetCookie(2,<%=i%>);
 		}
 		<%Next%>
@@ -133,7 +135,7 @@ function afPreview()
 	//金額表示区分
 	if (frmMenu.hidFCKubnFlg.value!=0) {
 		<%For i=0 To 1%>
-		if (parent.fraList.document.frmSearch.radKingakuHyojiKubn(<%=i%>).checked==true) {
+		if (parent.fraList.document.frmSearch.radKingakuHyojiKubn[<%=i%>].checked==true) {
 			asSetCookie(3,<%=i%>);
 		}
 		<%Next%>

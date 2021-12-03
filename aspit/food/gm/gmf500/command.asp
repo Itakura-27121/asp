@@ -2,13 +2,13 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: コマンド画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/05/07 Ver 001 版数を001とする  by 田中
-'*  更新履歴　　　: 2001/12/13 Ver 002 相場品区分によるエラーチェックの方法変更  by 宮城
-'*  更新履歴　　　: 2005/08/08 Rev5.8.9 検索条件追加対応 by 安倍
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/05/07 Ver 001 版数を001とする  by 田中
+'*              : 2001/12/13 Ver 002 相場品区分によるエラーチェックの方法変更  by 宮城
+'*              : 2005/08/08 Rev5.8.9 検索条件追加対応 by 安倍
+'*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No32 by 吉村
 '************************************************************************
 %>
 <%
@@ -58,9 +58,9 @@ function afNewTankaChk()
 			     "parent.fraList.document.frmSearch.NewTanka_Month", _
 			     "parent.fraList.document.frmSearch.NewTanka_Day" %>		     
 
-	document.kensakuimg.disabled=true;
+	document.kensakuimg.setAttribute("disabled", true);
 	document.kensakuimg.src="../images/kensakukaishi_disable.gif";
-	document.koushinimg.disabled=true;
+	document.koushinimg.setAttribute("disabled", true);
 	document.koushinimg.src="../images/koushin_disable.gif";
 	return true;
 }
@@ -103,15 +103,15 @@ function afSend_Meisai()
 	if (parent.fraMeisai.document.frmMeisai.hidGyoCnt.value==1)
 	{
 		//業者CDの値を取得
-		parent.fraCommand.document.frmKoushin.hidGyosyaCd(apintIdx).value=parent.fraMeisai.document.frmMeisai.hidGyosyaCd.value;
+		parent.fraCommand.document.frmKoushin.hidGyosyaCd[apintIdx].value=parent.fraMeisai.document.frmMeisai.hidGyosyaCd.value;
 		//食材CDの値を取得
-		parent.fraCommand.document.frmKoushin.hidSyokuzaiCd(apintIdx).value=parent.fraMeisai.document.frmMeisai.hidSyokuzaiCd.value;
+		parent.fraCommand.document.frmKoushin.hidSyokuzaiCd[apintIdx].value=parent.fraMeisai.document.frmMeisai.hidSyokuzaiCd.value;
 		//本部売価の値を取得
-		parent.fraCommand.document.frmKoushin.txtHonbuTanKa(apintIdx).value=parent.fraMeisai.document.frmMeisai.txtHonbuTanKa.value;
+		parent.fraCommand.document.frmKoushin.txtHonbuTanKa[apintIdx].value=parent.fraMeisai.document.frmMeisai.txtHonbuTanKa.value;
 		//店舗売価の値を取得
-		parent.fraCommand.document.frmKoushin.txtTenpoTanKa(apintIdx).value=parent.fraMeisai.document.frmMeisai.txtTenpoTanKa.value;
+		parent.fraCommand.document.frmKoushin.txtTenpoTanKa[apintIdx].value=parent.fraMeisai.document.frmMeisai.txtTenpoTanKa.value;
 		//食材ID
-			parent.fraCommand.document.frmKoushin.hidID(apintIdx).value = parent.fraMeisai.document.frmMeisai.hidID.value;
+			parent.fraCommand.document.frmKoushin.hidID[apintIdx].value = parent.fraMeisai.document.frmMeisai.hidID.value;
 
 		if (((parent.fraMeisai.document.frmMeisai.txtHonbuTanKa.value!="") && (parent.fraMeisai.document.frmMeisai.txtTenpoTanKa.value==""))
 			|| ((parent.fraMeisai.document.frmMeisai.txtTenpoTanKa.value!="") && (parent.fraMeisai.document.frmMeisai.txtHonbuTanKa.value=="")))
@@ -125,8 +125,8 @@ function afSend_Meisai()
 			{
 				apintKoushinFlg=1;
 				//本部売価更新フラグを「1」にセット
-				parent.fraCommand.document.frmKoushin.hidHonbuUpFlg(apintIdx).value=1;
-				parent.fraCommand.document.frmKoushin.hidTenpoUpFlg(apintIdx).value=1;
+				parent.fraCommand.document.frmKoushin.hidHonbuUpFlg[apintIdx].value=1;
+				parent.fraCommand.document.frmKoushin.hidTenpoUpFlg[apintIdx].value=1;
 			}
 		}
 		//店舗売価チェック
@@ -137,8 +137,8 @@ function afSend_Meisai()
 			{
 				apintKoushinFlg=1;
 				//店舗売価更新フラグを「1」にセット
-				parent.fraCommand.document.frmKoushin.hidTenpoUpFlg(apintIdx).value=1;
-				parent.fraCommand.document.frmKoushin.hidHonbuUpFlg(apintIdx).value=1;
+				parent.fraCommand.document.frmKoushin.hidTenpoUpFlg[apintIdx].value=1;
+				parent.fraCommand.document.frmKoushin.hidHonbuUpFlg[apintIdx].value=1;
 			}
 		}
 		//if (parent.fraMeisai.document.frmMeisai.hidSoubaKbn.value!=0){
@@ -154,77 +154,77 @@ function afSend_Meisai()
 		while (apintIdx<parent.fraMeisai.document.frmMeisai.hidGyoCnt.value)
 		{
 			//業者CDの値を取得
-			parent.fraCommand.document.frmKoushin.hidGyosyaCd(apintIdx).value=parent.fraMeisai.document.frmMeisai.hidGyosyaCd(apintIdx).value;
+			parent.fraCommand.document.frmKoushin.hidGyosyaCd[apintIdx].value=parent.fraMeisai.document.frmMeisai.hidGyosyaCd[apintIdx].value;
 			//食材CDの値を取得
-			parent.fraCommand.document.frmKoushin.hidSyokuzaiCd(apintIdx).value=parent.fraMeisai.document.frmMeisai.hidSyokuzaiCd(apintIdx).value;
+			parent.fraCommand.document.frmKoushin.hidSyokuzaiCd[apintIdx].value=parent.fraMeisai.document.frmMeisai.hidSyokuzaiCd[apintIdx].value;
 			//本部売価の値を取得
-			parent.fraCommand.document.frmKoushin.txtHonbuTanKa(apintIdx).value=parent.fraMeisai.document.frmMeisai.txtHonbuTanKa(apintIdx).value;
+			parent.fraCommand.document.frmKoushin.txtHonbuTanKa[apintIdx].value=parent.fraMeisai.document.frmMeisai.txtHonbuTanKa[apintIdx].value;
 			//店舗売価の値を取得
-			parent.fraCommand.document.frmKoushin.txtTenpoTanKa(apintIdx).value=parent.fraMeisai.document.frmMeisai.txtTenpoTanKa(apintIdx).value;
+			parent.fraCommand.document.frmKoushin.txtTenpoTanKa[apintIdx].value=parent.fraMeisai.document.frmMeisai.txtTenpoTanKa[apintIdx].value;
 			//食材ID
-			parent.fraCommand.document.frmKoushin.hidID(apintIdx).value = parent.fraMeisai.document.frmMeisai.hidID(apintIdx).value;
+			parent.fraCommand.document.frmKoushin.hidID[apintIdx].value = parent.fraMeisai.document.frmMeisai.hidID[apintIdx].value;
 			
-			if (((parent.fraMeisai.document.frmMeisai.txtHonbuTanKa(apintIdx).value!="") && (parent.fraMeisai.document.frmMeisai.txtTenpoTanKa(apintIdx).value==""))
-				|| ((parent.fraMeisai.document.frmMeisai.txtTenpoTanKa(apintIdx).value!="") && (parent.fraMeisai.document.frmMeisai.txtHonbuTanKa(apintIdx).value=="")))
+			if (((parent.fraMeisai.document.frmMeisai.txtHonbuTanKa[apintIdx].value!="") && (parent.fraMeisai.document.frmMeisai.txtTenpoTanKa[apintIdx].value==""))
+				|| ((parent.fraMeisai.document.frmMeisai.txtTenpoTanKa[apintIdx].value!="") && (parent.fraMeisai.document.frmMeisai.txtHonbuTanKa[apintIdx].value=="")))
 					{alert("両方の売価を設定して下さい");
 					return false;}
 			//本部売価チェック
-			if ((parent.fraMeisai.document.frmMeisai.txtHonbuTanKa(apintIdx).value!="") && (parent.fraMeisai.document.frmMeisai.txtHonbuTanKa(apintIdx).value!=null))
+			if ((parent.fraMeisai.document.frmMeisai.txtHonbuTanKa[apintIdx].value!="") && (parent.fraMeisai.document.frmMeisai.txtHonbuTanKa[apintIdx].value!=null))
 			{
-				if (afChkNumber(parent.fraMeisai.document.frmMeisai.txtHonbuTanKa(apintIdx),8,2,11,parent.fraMeisai.frmMeisai.hidSoubaKbn(apintIdx),1)==false){return false};
+				if (afChkNumber(parent.fraMeisai.document.frmMeisai.txtHonbuTanKa[apintIdx],8,2,11,parent.fraMeisai.frmMeisai.hidSoubaKbn[apintIdx],1)==false){return false};
 // add-sta 2005/08/09 by H.Abe Rev5.8.9
 				// 単価適用区分が「固定金額」の場合
 				if(parent.fraList.document.frmSearch.hidTankaTekiyouKbn.value == 2){
-					if (parseFloat(parent.fraMeisai.document.frmMeisai.txtHonbuTanKa(apintIdx).value) <= 0){
+					if (parseFloat(parent.fraMeisai.document.frmMeisai.txtHonbuTanKa[apintIdx].value) <= 0){
 						alert("単価には0より大きい値を設定してください");
 					}
 				}
 				else{
-					if (parseFloat(parent.fraMeisai.document.frmMeisai.txtHonbuTanKa(apintIdx).value) < 0){
+					if (parseFloat(parent.fraMeisai.document.frmMeisai.txtHonbuTanKa[apintIdx].value) < 0){
 						alert("単価には0以上の値を設定してください");
 					}
 				}
 // add-end 2005/08/09 by H.Abe Rev5.8.9
-				if (parseFloat(parent.fraMeisai.document.frmMeisai.txtHonbuTanKa(apintIdx).value)!=parseFloat(parent.fraMeisai.document.frmMeisai.hidHonbuNewTanKa(apintIdx).value))
+				if (parseFloat(parent.fraMeisai.document.frmMeisai.txtHonbuTanKa[apintIdx].value)!=parseFloat(parent.fraMeisai.document.frmMeisai.hidHonbuNewTanKa[apintIdx].value))
 				{
 					apintKoushinFlg=1;
 					//本部売価更新フラグを「1」にセット
-					parent.fraCommand.document.frmKoushin.hidHonbuUpFlg(apintIdx).value=1;
+					parent.fraCommand.document.frmKoushin.hidHonbuUpFlg[apintIdx].value=1;
 					//店舗売価更新フラグを「1」にセット
-					parent.fraCommand.document.frmKoushin.hidTenpoUpFlg(apintIdx).value=1;
+					parent.fraCommand.document.frmKoushin.hidTenpoUpFlg[apintIdx].value=1;
 				}
 			}
 			//店舗売価チェック
-			if ((parent.fraMeisai.document.frmMeisai.txtTenpoTanKa(apintIdx).value!="") && (parent.fraMeisai.document.frmMeisai.txtTenpoTanKa(apintIdx).value!=null))
+			if ((parent.fraMeisai.document.frmMeisai.txtTenpoTanKa[apintIdx].value!="") && (parent.fraMeisai.document.frmMeisai.txtTenpoTanKa[apintIdx].value!=null))
 			{
-				if (afChkNumber(parent.fraMeisai.document.frmMeisai.txtTenpoTanKa(apintIdx),8,2,11,parent.fraMeisai.frmMeisai.hidSoubaKbn(apintIdx),0)==false){return false};
+				if (afChkNumber(parent.fraMeisai.document.frmMeisai.txtTenpoTanKa[apintIdx],8,2,11,parent.fraMeisai.frmMeisai.hidSoubaKbn[apintIdx],0)==false){return false};
 // add-sta 2005/08/09 by H.Abe Rev5.8.9
 				// 単価適用区分が「固定金額」の場合
 				if(parent.fraList.document.frmSearch.hidTankaTekiyouKbn.value == 2){
-					if (parseFloat(parent.fraMeisai.document.frmMeisai.txtTenpoTanKa(apintIdx).value) <= 0){
+					if (parseFloat(parent.fraMeisai.document.frmMeisai.txtTenpoTanKa[apintIdx].value) <= 0){
 						alert("単価には0より大きい値を設定してください");
 					}
 
 				}
 				else{
-					if (parseFloat(parent.fraMeisai.document.frmMeisai.txtTenpoTanKa(apintIdx).value) < 0){
+					if (parseFloat(parent.fraMeisai.document.frmMeisai.txtTenpoTanKa[apintIdx].value) < 0){
 						alert("単価には0以上の値を設定してください");
 					}
 				}
 // add-end 2005/08/09 by H.Abe Rev5.8.9
-				if (parseFloat(parent.fraMeisai.document.frmMeisai.txtTenpoTanKa(apintIdx).value)!=parseFloat(parent.fraMeisai.document.frmMeisai.hidTenpoNewTanKa(apintIdx).value))
+				if (parseFloat(parent.fraMeisai.document.frmMeisai.txtTenpoTanKa[apintIdx].value)!=parseFloat(parent.fraMeisai.document.frmMeisai.hidTenpoNewTanKa[apintIdx].value))
 				{
 					apintKoushinFlg=1;
 					//本部売価更新フラグを「1」にセット
-					parent.fraCommand.document.frmKoushin.hidHonbuUpFlg(apintIdx).value=1;
+					parent.fraCommand.document.frmKoushin.hidHonbuUpFlg[apintIdx].value=1;
 					//店舗売価更新フラグを「1」にセット
-					parent.fraCommand.document.frmKoushin.hidTenpoUpFlg(apintIdx).value=1;
+					parent.fraCommand.document.frmKoushin.hidTenpoUpFlg[apintIdx].value=1;
 				}
 			}
-			//if (parent.fraMeisai.document.frmMeisai.hidSoubaKbn(apintIdx).value!=0){
-			//	if (Number(parent.fraMeisai.document.frmMeisai.txtTenpoTanKa(apintIdx).value)!=Number(parent.fraMeisai.document.frmMeisai.txtHonbuTanKa(apintIdx).value)){
+			//if (parent.fraMeisai.document.frmMeisai.hidSoubaKbn[apintIdx].value!=0){
+			//	if (Number(parent.fraMeisai.document.frmMeisai.txtTenpoTanKa[apintIdx].value)!=Number(parent.fraMeisai.document.frmMeisai.txtHonbuTanKa[apintIdx].value)){
 			//		alert("相場品は(本部単価=店舗単価)を設定してください");
-			//		parent.fraMeisai.document.frmMeisai.txtHonbuTanKa(apintIdx).focus();
+			//		parent.fraMeisai.document.frmMeisai.txtHonbuTanKa[apintIdx].focus();
 			//		return false;}
 			//}
 			apintIdx=apintIdx+1;
@@ -262,9 +262,9 @@ function afSend_Meisai()
 			parent.fraCommand.document.frmKoushin.hidMonth.value=parent.fraList.document.frmSearch.NewTanka_Month.value;
 			parent.fraCommand.document.frmKoushin.hidDay.value=parent.fraList.document.frmSearch.NewTanka_Day.value;
 			parent.fraCommand.document.frmKoushin.submit();
-			document.kensakuimg.disabled=true;
+			document.kensakuimg.setAttribute("disabled", true);
 			document.kensakuimg.src="../images/kensakukaishi_disable.gif";
-			document.koushinimg.disabled=true;
+			document.koushinimg.setAttribute("disabled", true);
 			document.koushinimg.src="../images/koushin_disable.gif";
 		}
 	}
@@ -298,19 +298,19 @@ function afChkNumber(apCtlNm,aglngKeta,aglngKeta1,aglngKeta2,apSouba,apKubun)
 //コマンドボタン動作処理
 //コマンドボタン動作処理
 function kensakuimg1(){
-	if (kensakuimg.disabled==false){
+	if (kensakuimg.hasAttribute("disabled") == false){
 		document.kensakuimg.src="../images/kensakukaishi_on.gif";}
 }
 function kensakuimg2(){
-	if (kensakuimg.disabled==false){
+	if (kensakuimg.hasAttribute("disabled") == false){
 		document.kensakuimg.src="../images/kensakukaishi.gif";}
 }
 function koushinimg1(){
-	if (koushinimg.disabled==false){
+	if (koushinimg.hasAttribute("disabled") == false){
 		document.koushinimg.src="../images/koushin_on.gif";}
 }
 function koushinimg2(){
-	if (koushinimg.disabled==false){
+	if (koushinimg.hasAttribute("disabled") == false){
 		document.koushinimg.src="../images/koushin.gif";}
 }
 function menuimg1()

@@ -2,13 +2,13 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ?t?@?C?????@  : command.asp
-'*  ?A???@?@?@?@?@: 001
-'*  ?@?\?T?v?@?@?@: ?R?}???h?a?E?d?\?|
-'*  ?o?l?@?@?@?@?@:
-'*  ?X?V???d?@?@?@: 2001/03/29 Ver 001 ?A???d001?A?・?e  by ???I
-'*                : 2006/07/03 Rev 6.6.29 自社仕入先CD対応 by 安倍
-'*          　    : 2009/02/17 Ver 9.2.17 イートアンド対応 by 北原
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/03/29 Ver 001 ?A???d001?A?・?e  by ???I
+'*              : 2006/07/03 Rev 6.6.29 自社仕入先CD対応 by 安倍
+'*              : 2009/02/17 Ver 9.2.17 イートアンド対応 by 北原
+'*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No32 by 吉村
 '************************************************************************
 %>
 <%
@@ -41,7 +41,7 @@ function afSend_Value()
 	document.frmMeisai.hidTenpoCd.value = parent.fraList.document.frmSearch.hidTenpoCd.value;
 	if (parent.fraList.document.frmSearch.hidHonbu.value == 1) {
 		//出力単位の値を取得
-		if (parent.fraList.document.frmSearch.radTani_T(0).checked == true){
+		if (parent.fraList.document.frmSearch.radTani_T[0].checked == true){
 			document.frmMeisai.hidTani.value = 0;
 		}else{
 			document.frmMeisai.hidTani.value = 1;
@@ -67,11 +67,11 @@ function afSend_Value()
 	else
 	{
 		document.frmMeisai.hidselTenpoCnt.value = 1;
-		document.frmMeisai.hidselTenpoCd(0).value = parent.fraList.document.frmSearch.hidselTenpoCd.value;	
+		document.frmMeisai.hidselTenpoCd[0].value = parent.fraList.document.frmSearch.hidselTenpoCd.value;	
 	}		 
 
 // add-sta 2006/07/04 by Abe
-	if(parent.fraList.document.frmSearch.rdoYusen(0).checked == true) {
+	if(parent.fraList.document.frmSearch.rdoYusen[0].checked == true) {
 		document.frmMeisai.hidYusen.value = 0;
 	} else {
 		document.frmMeisai.hidYusen.value = 1;
@@ -84,19 +84,19 @@ function afSend_Value()
 function afSend_Tenpo()
 {
 	var apintCnt
-	if (parent.fraList.document.frmSearch.selDataTenpo(0).selected)
+	if (parent.fraList.document.frmSearch.selDataTenpo[0].selected)
 	{
 		document.frmMeisai.hidselTenpoCnt.value = 1;
-		document.frmMeisai.hidselTenpoCd(0).value = "NOSELECT";
+		document.frmMeisai.hidselTenpoCd[0].value = "NOSELECT";
 	}
 	else
 	{
 		apintCnt = 0;
 		for(var i = 0;i<= parent.fraList.document.frmSearch.selDataTenpo.length-1;i++)
 		{
-			if (parent.fraList.document.frmSearch.selDataTenpo(i).selected)
+			if (parent.fraList.document.frmSearch.selDataTenpo[i].selected)
 			{
-				document.frmMeisai.hidselTenpoCd(apintCnt).value = parent.fraList.document.frmSearch.hidselTenpoCd(i).value;
+				document.frmMeisai.hidselTenpoCd(apintCnt).value = parent.fraList.document.frmSearch.hidselTenpoCd[i].value;
 				apintCnt = apintCnt + 1; 
 			}
 		}
@@ -126,13 +126,13 @@ function afSend_Tenpo()
 //コマンドボタン動作処理
 function afPreviewimg1()
 {
-	if(document.imgPreview.disabled == false) {
+	if(document.imgPreview.hasAttribute("disabled") == false) {
 		document.imgPreview.src="../images/preview_on.gif";
 	}
 }
 function afPreviewimg2()
 {
-	if(document.imgPreview.disabled == false) {
+	if(document.imgPreview.hasAttribute("disabled") == false) {
 		document.imgPreview.src="../images/preview.gif";
 	}
 }
@@ -168,7 +168,7 @@ function afPreview()
 	}
 
 	// ﾌﾟﾚﾋﾞｭｰを無効状態にする
-	document.imgPreview.disabled = true;
+	document.imgPreview.setAttribute("disabled", true);
 	document.imgPreview.src = "../images/preview_disable.gif"
 
 	parent.fraList.afSetCookie();

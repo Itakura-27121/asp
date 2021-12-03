@@ -17,14 +17,14 @@ Dim bHeaderAdded
 <!--#INCLUDE FILE="../../common/fccommon.asp"-->
 <%
 '************************************************************************
-'*  ファイル名	: crw.asp
-'*  版数		: 001
-'*  機能概要	: 帳票出力処理
-'*  備考		: 
-'*  更新履歴	: Rev 10.3.31 SVF化、FCｼﾞｰｻﾞｰSVR機能追加 by oisi
-'*				: Rev 12.8.27 集計分類別出力機能追加　by 酒匂
-'*				: Rev 12.12.12 帳票のポップアップ機能追加　by 渡邉
-'*				: Rev 16.2.19  ブラウザタイトル追加 by tamura
+'*  ファイル名  : crw.asp
+'*  機能概要    : 帳票出力処理
+'*  備考        : 
+'*  更新履歴    : Rev 10.3.31 SVF化、FCｼﾞｰｻﾞｰSVR機能追加 by oisi
+'*              : Rev 12.8.27 集計分類別出力機能追加　by 酒匂
+'*              : Rev 12.12.12 帳票のポップアップ機能追加　by 渡邉
+'*              : Rev 16.2.19  ブラウザタイトル追加 by tamura
+'*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No32 by 吉村
 '************************************************************************
 	'■ 変数宣言
 	Dim apintErrCd			'エラーコード
@@ -65,13 +65,13 @@ history.forward();
 
 function ajPrevOn()
 {
-	parent.fraCommand.imgKensaku.disabled=false;
+	parent.fraCommand.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.imgKensaku.src="../images/preview.gif";
 }
 
 function ajPrevOn_Pop()
 {
-	opener.parent.fraCommand.imgKensaku.disabled=false;
+	opener.parent.fraCommand.imgKensaku.removeAttribute("disabled");
 	opener.parent.fraCommand.imgKensaku.src="../images/preview.gif";
 }
 

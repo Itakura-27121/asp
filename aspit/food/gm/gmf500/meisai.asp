@@ -2,14 +2,14 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 002
-'*  機能概要　　　: 企業食材単価マスタの明細画面を作成
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/05/08 Ver 001 版数を001とする  by 田中
-'*          　　　: 2001/12/13 Ver 002 相場品区分によるエラーチェックの方法変更  by 宮城
-'*  　        　　: 2005/08/08 Rev5.8.8 検索条件追加対応 by 安倍
-'*                : 2019/03/28 No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 企業食材単価マスタの明細画面を作成
+'*  備考        :
+'*  更新履歴    : 2001/05/08 Ver 001 版数を001とする  by 田中
+'*              : 2001/12/13 Ver 002 相場品区分によるエラーチェックの方法変更  by 宮城
+'*              : 2005/08/08 Rev5.8.8 検索条件追加対応 by 安倍
+'*              : 2019/03/28 No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
+'*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No32 by 吉村
 '************************************************************************
 %>
 <%
@@ -107,37 +107,37 @@ function afKoushin_Chk()
 		apintIdx = 0;
 		while (apintIdx < document.frmMeisai.hidGyoCnt.value)
 		{	
-			if (((parent.fraMeisai.document.frmMeisai.txtHonbuTanKa(apintIdx).value!="") && (parent.fraMeisai.document.frmMeisai.txtTenpoTanKa(apintIdx).value==""))
-				|| ((parent.fraMeisai.document.frmMeisai.txtTenpoTanKa(apintIdx).value!="") && (parent.fraMeisai.document.frmMeisai.txtHonbuTanKa(apintIdx).value=="")))
+			if (((parent.fraMeisai.document.frmMeisai.txtHonbuTanKa[apintIdx].value!="") && (parent.fraMeisai.document.frmMeisai.txtTenpoTanKa[apintIdx].value==""))
+				|| ((parent.fraMeisai.document.frmMeisai.txtTenpoTanKa[apintIdx].value!="") && (parent.fraMeisai.document.frmMeisai.txtHonbuTanKa[apintIdx].value=="")))
 					{apFlg=1;}
 			//本部売価チェック
-			if ((document.frmMeisai.txtHonbuTanKa(apintIdx).value!="") && (document.frmMeisai.txtHonbuTanKa(apintIdx).value!=null))
+			if ((document.frmMeisai.txtHonbuTanKa[apintIdx].value!="") && (document.frmMeisai.txtHonbuTanKa[apintIdx].value!=null))
 			{
-				if (afChkNumber(document.frmMeisai.txtHonbuTanKa(apintIdx),7,2,10,frmMeisai.hidSoubaKbn(apintIdx),1)==false){return false};
-				if (parseFloat(document.frmMeisai.txtHonbuTanKa(apintIdx).value)!=parseFloat(document.frmMeisai.hidHonbuNewTanKa(apintIdx).value))
+				if (afChkNumber(document.frmMeisai.txtHonbuTanKa[apintIdx],7,2,10,frmMeisai.hidSoubaKbn[apintIdx],1)==false){return false};
+				if (parseFloat(document.frmMeisai.txtHonbuTanKa[apintIdx].value)!=parseFloat(document.frmMeisai.hidHonbuNewTanKa[apintIdx].value))
 				{
 					apintKoushinFlg=1;
 					//本部売価更新フラグを「1」にセット
-					document.frmMeisai.hidHonbuUpFlg(apintIdx).value=1;
-					document.frmMeisai.hidTenpoUpFlg(apintIdx).value=1;
+					document.frmMeisai.hidHonbuUpFlg[apintIdx].value=1;
+					document.frmMeisai.hidTenpoUpFlg[apintIdx].value=1;
 				}
 			}
 			//店舗売価チェック
-			if ((document.frmMeisai.txtTenpoTanKa(apintIdx).value!="") && (document.frmMeisai.txtTenpoTanKa(apintIdx).value!=null))
+			if ((document.frmMeisai.txtTenpoTanKa[apintIdx].value!="") && (document.frmMeisai.txtTenpoTanKa[apintIdx].value!=null))
 			{
-				if (afChkNumber(document.frmMeisai.txtTenpoTanKa(apintIdx),7,2,10,frmMeisai.hidSoubaKbn(apintIdx),0)==false){return false};
-				if (parseFloat(document.frmMeisai.txtTenpoTanKa(apintIdx).value)!=parseFloat(document.frmMeisai.hidTenpoNewTanKa(apintIdx).value))
+				if (afChkNumber(document.frmMeisai.txtTenpoTanKa[apintIdx],7,2,10,frmMeisai.hidSoubaKbn[apintIdx],0)==false){return false};
+				if (parseFloat(document.frmMeisai.txtTenpoTanKa[apintIdx].value)!=parseFloat(document.frmMeisai.hidTenpoNewTanKa[apintIdx].value))
 				{
 					apintKoushinFlg=1;
 					//店舗売価更新フラグを「1」にセット
-					document.frmMeisai.hidHonbuUpFlg(apintIdx).value=1;
-					document.frmMeisai.hidTenpoUpFlg(apintIdx).value=1;
+					document.frmMeisai.hidHonbuUpFlg[apintIdx].value=1;
+					document.frmMeisai.hidTenpoUpFlg[apintIdx].value=1;
 				}
 			}
-			//if (frmMeisai.hidSoubaKbn(apintIdx).value!=0){
-			//	if (Number(document.frmMeisai.txtTenpoTanKa(apintIdx).value)!=Number(document.frmMeisai.txtHonbuTanKa(apintIdx).value)){
+			//if (frmMeisai.hidSoubaKbn[apintIdx].value!=0){
+			//	if (Number(document.frmMeisai.txtTenpoTanKa[apintIdx].value)!=Number(document.frmMeisai.txtHonbuTanKa[apintIdx].value)){
 			//		alert("相場品は(本部単価=店舗単価)を設定してください");
-			//		document.frmMeisai.txtHonbuTanKa(apintIdx).focus();
+			//		document.frmMeisai.txtHonbuTanKa[apintIdx].focus();
 			//		return false;}
 			//}
 			apintIdx=apintIdx+1;
@@ -422,15 +422,14 @@ end function
 <%
 Sub asEditHTML()
 '************************************************************************
-'*  関数名　　: Sub asEditHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 明細表示HTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2001/05/08 Ver 001 版数を001とする  by 田中
-'*  更新履歴　: 2001/05/18 Ver 002 単価アンマッチ時のbgcolor変更  by 田中
-'*  更新履歴　: 2005/08/9 Rev5.8.9 検索条件追加対応 by 安倍
+'*  関数名      : Sub asEditHTML() 
+'*  機能概要    : 明細表示HTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2001/05/08 Ver 001 版数を001とする  by 田中
+'*              : 2001/05/18 Ver 002 単価アンマッチ時のbgcolor変更  by 田中
+'*              : 2005/08/9 Rev5.8.9 検索条件追加対応 by 安倍
+'*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No32 by 吉村
 '************************************************************************
 	Dim apintIdx		'ループカウンタ
 	Dim apstrColor		'bgcolor
@@ -540,25 +539,25 @@ Sub asEditHTML()
 			   bordercolorlight	="<% = MASTER_TABLE_BORDERCOLORLIGHT %>"
 			   WIDTH="998px">
 			<tr>
-				<td nowrap width="10%" height="14px" align="center" rowspan="2" bgcolor="<% = MASTER_TABLE_TITLE %>">
+				<td width="10%" height="14px" align="center" rowspan="2" bgcolor="<% = MASTER_TABLE_TITLE %>">
 					<font color="white">食材ｺｰﾄﾞ</font>
 				</td>
-				<td nowrap width="28%" height="14px" align="center" bgcolor="<% = MASTER_TABLE_TITLE %>" colspan="2">
+				<td width="28%" height="14px" align="center" bgcolor="<% = MASTER_TABLE_TITLE %>" colspan="2">
 					<font color="white">食材名称</font>
 				</td>
-				<td nowrap width="8%" height="14px" align="center" rowspan="2" bgcolor="<% = MASTER_TABLE_TITLE %>">
+				<td width="8%" height="14px" align="center" rowspan="2" bgcolor="<% = MASTER_TABLE_TITLE %>">
 					<font color="white">新単価<br>開始日</font>
 				</td>
-				<td nowrap width="8%" height="14px" align="center" bgcolor="<% = MASTER_TABLE_TITLE %>">
+				<td width="8%" height="14px" align="center" bgcolor="<% = MASTER_TABLE_TITLE %>">
 					<font color="white">本部単価</font>
 				</td>
-				<td nowrap width="8%" height="14px" align="center" rowspan="2" bgcolor="<% = MASTER_TABLE_TITLE %>">
+				<td width="8%" height="14px" align="center" rowspan="2" bgcolor="<% = MASTER_TABLE_TITLE %>">
 					<font color="white">本部変更後<br>単価</font>
 				</td>
-				<td nowrap width="8%" height="14px" align="center" bgcolor="<% = MASTER_TABLE_TITLE %>">
+				<td width="8%" height="14px" align="center" bgcolor="<% = MASTER_TABLE_TITLE %>">
 					<font color=white>店舗単価</font>
 				</td>
-				<td nowrap width="9%" height="14px" align="center" rowspan="2" bgcolor="<% = MASTER_TABLE_TITLE %>">
+				<td width="9%" height="14px" align="center" rowspan="2" bgcolor="<% = MASTER_TABLE_TITLE %>">
 					<font color=white>単価適用区分</font> <br>
 				<%	If agstrTankaTekiyouKbn = 0 Then %>
 					<font color=white>(UP率(%))</font>
@@ -568,24 +567,24 @@ Sub asEditHTML()
 					<font color=white>(固定金額)</font>
 				<%	End If %>
 				</td>
-				<td nowrap width="8%" height="14px" align="center" rowspan="2" bgcolor="<% = MASTER_TABLE_TITLE %>">
+				<td width="8%" height="14px" align="center" rowspan="2" bgcolor="<% = MASTER_TABLE_TITLE %>">
 					<font color="white">店舗変更後<br>単価</font>
 				</td>
-				<td nowrap width="13%" height="14px" align="center" rowspan="2" bgcolor="<% = MASTER_TABLE_TITLE %>">
+				<td width="13%" height="14px" align="center" rowspan="2" bgcolor="<% = MASTER_TABLE_TITLE %>">
 					<font color="white">仕入先名</font>
 				</td>
 			</tr>
 			<tr>
-				<td nowrap width="18%" height="14px" align="center" bgcolor="<% = MASTER_TABLE_TITLE %>">
+				<td width="18%" height="14px" align="center" bgcolor="<% = MASTER_TABLE_TITLE %>">
 					<font color="white">規格</font>
 				</td>
-				<td nowrap width="10%" height="14px" align="center" bgcolor="<% = MASTER_TABLE_TITLE %>">
+				<td width="10%" height="14px" align="center" bgcolor="<% = MASTER_TABLE_TITLE %>">
 					<font color="white">相場品区分</font>
 				</td>
-				<td nowrap width="8%" height="14px" align="center" bgcolor="<% = MASTER_TABLE_TITLE %>">
+				<td width="8%" height="14px" align="center" bgcolor="<% = MASTER_TABLE_TITLE %>">
 					<font color=white>本部新単価</font>
 				</td>
-				<td nowrap width="8%" height="14px" align="center" bgcolor="<% = MASTER_TABLE_TITLE %>">
+				<td width="8%" height="14px" align="center" bgcolor="<% = MASTER_TABLE_TITLE %>">
 					<font color="white">店舗新単価</font>
 				</td>
 			</tr>
@@ -593,7 +592,7 @@ Sub asEditHTML()
 		</table>
 	</TABLE>
 	</div>
-	<div id="Layer_Bottom" style="position:absolute; width: 1015px; height:80%; overflow: auto;z-index:1; top: 72px; left: 0px;">
+	<div id="Layer_Bottom" style="position:absolute; width: 1015px; height:80%; overflow: auto;z-index:1; top: 70px; left: 0px;">
 		<table align="left" BORDER="1" CELLSPACING="1" CELLPADDING="1"
 		   bordercolor		="<% = MASTER_TABLE_BORDERCOLOR %>" 
 		   bordercolordark	="<% = MASTER_TABLE_BORDERCOLORDARK %>" 
@@ -639,58 +638,58 @@ Sub asEditHTML()
 	%>
 			<tr height="10px" bgcolor="<% = apstrColor %>">
 				<!--企業食材コード-->
-				<td nowrap width="10%" height="10px" rowspan="2" align="right"><% = agstrTblData(2,apintIdx) %>
+				<td width="10%" height="10px" rowspan="2" align="right"><% = agstrTblData(2,apintIdx) %>
 					<input type="hidden" name="hidSyokuzaiCd" value="<% = agstrTblData(2,apintIdx) %>">
 				</td>
 				<!--企業食材名称-->
-				<td nowrap width="28%" height="10px" colspan="2"><% = cfSetSpace(agstrTblData(3,apintIdx)) %></td>
+				<td width="28%" height="10px" colspan="2"><% = cfHtmlEnc(cfSetSpace(agstrTblData(3,apintIdx))) %></td>
 				<!--新単価開始日-->
-				<td nowrap width="8%" height="10px" rowspan="2">
+				<td width="8%" height="10px" rowspan="2">
 				<%if agstrTblData(5,apintIdx) = "9999/99/99" then%>
 					&nbsp;</td>
 				<%else%>
 					<% = cfSetSpace(agstrTblData(5,apintIdx)) %></td>
 				<%end if%>
 				<!--本部旧売価-->
-				<td nowrap width="8%" height="10px" align="right"><%=Formatnumber(apOldHonbuTanka,2,-1,0,0)%></td>
+				<td width="8%" height="10px" align="right"><%=Formatnumber(apOldHonbuTanka,2,-1,0,0)%></td>
 				<!--本部変更後単価-->
-				<td nowrap width="8%" height="20px" rowspan="2">
+				<td width="8%" height="20px" rowspan="2">
 					<input name="txtHonbuTanKa" maxlength="10" value="" style="width: 100%;height: 20px;text-align:right" 
 					onchange="if (((document.frmMeisai.txtTenpoTanKa<%=xIndex%>.value==0||document.frmMeisai.txtTenpoTanKa<%=xIndex%>.value=='')==true) && <%=agstrTankaTekiyouKbn%> == 2)
 					{document.frmMeisai.txtTenpoTanKa<%=xIndex%>.value=this.value;}" onfocus="this.focus();">
 				</td>
 				<!--店舗旧売価-->
-				<td nowrap width="8%" height="10px" align="right">
+				<td width="8%" height="10px" align="right">
 					<%=Formatnumber(afCalcTenpoTanka(apOldHonbuTanka,apOldTenpoTanka,apOldTankaTekiyouKbn),2,-1,0,0)%>
 				</td>
 				<!-- 旧単価適用区分 -->
-				<td nowrap width="9%" height="10px" align="center">
+				<td width="9%" height="10px" align="center">
 					<% Call asTankaTekiyouKbnHTML(apOldTankaTekiyouKbn) %>
 				</td>
 				<!--店舗変更後単価-->
-				<td nowrap width="8%" height="10px" rowspan="2">
+				<td width="8%" height="10px" rowspan="2">
 					<input name="txtTenpoTanKa" maxlength="10" value="" style="width: 100%;height: 20px;text-align:right" onfocus="this.focus();">
 				</td>
 				<!--仕入先略称-->
-				<td nowrap width="13%" rowspan="2"><% = cfSetSpace(agstrTblData(11,apintIdx)) %></td>
+				<td width="13%" rowspan="2"><% = cfHtmlEnc(cfSetSpace(agstrTblData(11,apintIdx))) %></td>
 			</tr>
 			<tr height="10px" bgcolor="<% = apstrColor %>">
 				<!--規格-->
-				<td nowrap width="18%" height="10px"><% = cfSetSpace(agstrTblData(4,apintIdx)) %></td>
+				<td width="18%" height="10px"><% = cfHtmlEnc(cfSetSpace(agstrTblData(4,apintIdx))) %></td>
 				<!--相場品区分-->
-				<td nowrap width="10%" height="10px" align="center"><% = cfSetSpace(xTemp) %>
+				<td width="10%" height="10px" align="center"><% = cfSetSpace(xTemp) %>
 					<input type="hidden" name="hidSoubaKbn" value="<%=agstrTblData(12,apintIdx)%>"></td>
 				<!--本部新売価-->
-				<td nowrap width="8%" height="10px" align="right"><% = Formatnumber(cfSetZero(agstrTblData(7,apintIdx)),2,-1,0,0) %>
+				<td width="8%" height="10px" align="right"><% = Formatnumber(cfSetZero(agstrTblData(7,apintIdx)),2,-1,0,0) %>
 					<input type="hidden" name="hidHonbuNewTanKa" value="<% = Formatnumber(cfSetZero(agstrTblData(7,apintIdx)),2,-1,0,0) %>">
 				</td>
 				<!--店舗新売価-->
-				<td nowrap width="8%" height=10px align="right">
+				<td width="8%" height=10px align="right">
 					<%=Formatnumber(afCalcTenpoTanka(apNewHonbuTanka,apNewTenpoTanka,apNewTankaTekiyouKbn),2,-1,0,0)%>
 					<input type="hidden" name="hidTenpoNewTanKa" value="<%=Formatnumber(apNewTenpoTanka,2,-1,0,0)%>">
 				</td>
 				<!-- 旧単価適用区分 -->
-				<td nowrap width="90px" height="10px" align="center">
+				<td width="90px" height="10px" align="center">
 					<% Call asTankaTekiyouKbnHTML(apNewTankaTekiyouKbn) %>
 				</td>
 				<input type="hidden" name="hidGyosyaCd" value="<% = agstrTblData(0,apintIdx) %>">	<!--業者CD-->
