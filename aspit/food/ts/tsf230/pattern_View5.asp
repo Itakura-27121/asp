@@ -2,21 +2,23 @@
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
-'*	ファイル名		: pattern_View5.asp
-'*	機能概要		: 会計連携ダウンロード：会計連携パターン設定HTML(抽出条件設定画面)
-'*	備考			: 
-'*					: Rev 15.6.18  定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
-'*					: Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
+'*  ファイル名  : pattern_View5.asp
+'*  機能概要    : 会計連携ダウンロード：会計連携パターン設定HTML(抽出条件設定画面)
+'*  備考        : 
+'*              : Rev 15.6.18  定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*              : Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
+'*              : Rev 21.12.2  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No26 by 吉村
 '************************************************************************
 
 Sub asCreatePatternHtml_5()
 '************************************************************************
-'*	関数名			: Sub asCreatePatternHtml_5
-'*	機能概要		: 会計連携パターン設定(抽出条件設定画面)の処理画面作成
-'*	引数			: なし
-'*	備考			:
-'*					: Rev 15.6.18  定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
-'*					: Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
+'*  関数名      : Sub asCreatePatternHtml_5
+'*  機能概要    : 会計連携パターン設定(抽出条件設定画面)の処理画面作成
+'*  引数        : なし
+'*  備考        :
+'*              : Rev 15.6.18  定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*              : Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
+'*              : Rev 21.12.2  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No26 by 吉村
 '************************************************************************
 Dim xType				'[M_会計連携DLﾊﾟﾀｰﾝ].[区分]
 Dim xDLPatternName		'[M_会計連携DLﾊﾟﾀｰﾝ].[ﾊﾟﾀｰﾝ名称]
@@ -183,6 +185,7 @@ Dim xTsvFlg
 				<input type="hidden" id="idSelect_Kigyo_InitValue" name="Select_Kigyo_InitValue" value="<%= xFcList %>">
 				<input type="hidden" id="idSelect_Kigyo_FlagNoSelect" name="Select_Kigyo_FlagNoSelect" value="1">
 				<select id="idKigyoSelector" name="selFCList" class="sel_100per" multiple size="5"></select>
+				<input type="hidden" id="idSelect_Kigyo_NoSelectLabelType" name="Select_Kigyo_NoSelectLabelType" value="<% cwStr(G_CON_NOSELECT_LABEL_TYPE_EVERY_KIGYO) %>">
 			    <input type="checkbox" id="chkSelectFCOwner_Reverse" name="chkSelectFCOwner_Reverse" value="1" <% = cfCompareToChecked(xFcReverseFlg, "1") %>>
 			    <label for="chkSelectFCOwner_Reverse" >選択FC企業以外を抽出</label>
 			</td>
