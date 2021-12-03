@@ -36,6 +36,7 @@
 '*  機能概要    : 仕入先別設定レイヤーのajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 14.6.6 新規作成 by 原田
+'*              : Rev 21.12.2  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No30 by 吉村
 '************************************************************************
 	'■定数宣言		
     Const P_CON_MEISAI_SIIRECD  = 0 '仕入先CD
@@ -295,9 +296,9 @@ Sub asCreateHtml_SiireSetting_layer_F()
 '*  関数名      : Sub asCreateHtml_SiireSetting_layer_F() 
 '*  機能概要    : 仕入先別設定画面のHTMLを出力する
 '*  引数        : 無し
-'*  戻り値　　	: 無し
 '*  備考        : 複写元
 '*  更新履歴    : Rev 14.6.6 新規作成 by 原田
+'*              : Rev 21.12.2  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No30 by 吉村
 '************************************************************************
     Dim xPage				'現在ページ
 	Dim xPageMax			'総ページ数
@@ -402,8 +403,8 @@ Sub asCreateHtml_SiireSetting_layer_F()
         <% Next %>
     </table>
     <!--hidden項目-->
-    <input type="hidden" id="hidMaxPage_S_To" value="<%=xPageMax%>" /> <!--最大ページ数-->
-    <input type="hidden" id="hidRcdNum_S_To"  value="<%=xlngRcdNum%>" /> <!--表示開始レコード-->
+    <input type="hidden" id="hidMaxPage_S" value="<%=xPageMax%>" /> <!--最大ページ数-->
+    <input type="hidden" id="hidRcdNum_S"  value="<%=xlngRcdNum%>" /> <!--表示開始レコード-->
 </div>
 <%
 End Sub
