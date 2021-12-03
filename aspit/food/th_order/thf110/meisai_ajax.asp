@@ -51,6 +51,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.10.29 No.19_035  ios12,android9対応(s-978) by 小川・川浪
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '*              : Rev 21.8.12  No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾
+'*              : Rev 21.12.1  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21&23 by 吉村
 '************************************************************************
     '■変数宣言
     Dim apProcessingResult                                      '処理結果(P_CON_AJAX_RESULT_～～が格納される)
@@ -2997,6 +2998,7 @@ End Function
 '*              : Rev 19.8.28  【保守対応】 明細部のレイアウト不具合対応(help-4258) by 末永
 '*              : Rev 19.11.7  No.19_035  ios12,android9対応(s-978) by 川浪
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*              : Rev 21.12.1  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21&23 by 吉村
 '************************************************************************
 Sub asCreateHtml_Meisai_Search()
     'MNT_発注表示項目.項目IDの値
@@ -4173,7 +4175,7 @@ $(function () {
             var xId = $(this).attr("id")
             var xIdx_X = xId.substr(xId.lastIndexOf("_X") + 2,1);   //横インデックス
             var xIdx_Y = xId.substring(xId.lastIndexOf("_Y") + 2);  //縦インデックス
-            asProcessOfChengeAtTheTimeOfHatchuryo(xIdx_X, xIdx_Y);
+            afProcessOfChengeAtTheTimeOfHatchuryo(xIdx_X, xIdx_Y);
         });
         
         //発注量キーダウン時処理(フォーカス遷移処理・↓→)
@@ -4186,6 +4188,9 @@ $(function () {
                 var xIdx_Y = xId.substring(xId.lastIndexOf("_Y") + 2)-0;  //縦インデックス
                 var $xNext;
                 
+                if (!cfEqBrowserType(G_CON_BROWSER_IE) && !afProcessOfChengeAtTheTimeOfHatchuryo(xIdx_X, xIdx_Y)) {
+                    return false;
+                }
                 for (var xTmpIdxY = xIdx_Y+1; xTmpIdxY <= MAX_IDX_Y; xTmpIdxY++) {
                     if (xTmpIdxY == MAX_IDX_Y) {
                         //一番下がtextでない場合次の列へ
@@ -4195,14 +4200,11 @@ $(function () {
                         if (xIdx_X == 7) {
                             //最後の列の場合
                             <% If xVisibleBtnNext = "visible" Then %>
-                            //次のページボタンが表示されている場合
-                            $(this).change();   //キーダウンをキャンセルするので強制的にchangeイベント発生
-                            //次のページボタンへフォーカスを移動
+                            //次のページボタンが表示されている場合、次のページボタンへフォーカスを移動
                             $("#imgMeisai_PageNext").focus();
-                            return false;   //次のページボタンが実行されてしまうのでキーダウンをキャンセルする
-                            <% Else %>
-                            break;
+                            e.preventDefault();
                             <% End If %>
+                            break;
                         } else {
                             //一番上までスクロール
                             scrollTo(document.body.scrollLeft,0);
@@ -4212,6 +4214,7 @@ $(function () {
                     if ($xNext.attr("type")=="text") {
                         //次の発注量へセットフォーカス
                         $xNext.focus();
+                        e.preventDefault();
                         break;
                     }
                 }
@@ -4238,7 +4241,7 @@ $(function () {
         for (var xIdx_Y = 0; xIdx_Y < MAX_IDX_Y; xIdx_Y++) {
             for (var xIdx_X = 0; xIdx_X < MAX_IDX_X; xIdx_X++) {
                 var xValidate = (function(vIdx_X, vIdx_Y){
-                    return function() {asProcessOfChengeAtTheTimeOfHatchuryo(vIdx_X, vIdx_Y);return true;}
+                    return function() {afProcessOfChengeAtTheTimeOfHatchuryo(vIdx_X, vIdx_Y);return true;}
                 })(xIdx_X, xIdx_Y);
                 var xOptions = {"fieldId": "idHatchuryo_X" + xIdx_X + "_Y" + xIdx_Y, "intlength":7, "declength":1, "name":"発注量", "AllowNegative":false, "validate": xValidate};
                 apInputNumber.addInput("lblHacchuAmount_X" + xIdx_X + "_Y" + xIdx_Y, xOptions);
@@ -4356,15 +4359,17 @@ function asCalcGassanKingaku() {
 
 <%
 '************************************************************************
-'*  JS関数名    : asProcessOfChengeAtTheTimeOfHatchuryo
+'*  JS関数名    : afProcessOfChengeAtTheTimeOfHatchuryo
 '*  機能概要    : 発注量変更時の処理
 '*  引数        : vIdx_X：横インデックス(納品日)
 '*              : vIdx_Y：縦インデックス(食材)
+'*  戻り値      : true:入力チェックエラーでない、 false:入力チェックエラー
 '*  備考        : 
 '*  更新履歴    : Rev 16.11.10 数値入力用InputNumber導入（タブレット・スマートフォン） by 吉村
+'*              : Rev 21.12.1  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21&23 by 吉村
 '************************************************************************
 %>
-function asProcessOfChengeAtTheTimeOfHatchuryo(vIdx_X, vIdx_Y) {
+function afProcessOfChengeAtTheTimeOfHatchuryo(vIdx_X, vIdx_Y) {
     var $xHatchuryo   = $("#idHatchuryo_X" + vIdx_X + "_Y" + vIdx_Y)
     var xValHatchuryo = $xHatchuryo.val();                              //発注量
     var xHatchuTanka  = $("#idhidHatchuTanka_Y" + vIdx_Y).val() - 0;    //発注単価
@@ -4375,7 +4380,7 @@ function asProcessOfChengeAtTheTimeOfHatchuryo(vIdx_X, vIdx_Y) {
     
     //変更無い場合は抜ける
     if (xValHatchuryo == xHatchuryo_Before) {
-        return;
+        return true;
     }
     
     <%
@@ -4401,7 +4406,7 @@ function asProcessOfChengeAtTheTimeOfHatchuryo(vIdx_X, vIdx_Y) {
     '**********************************************
     %>
     if (!afCheckInputHatchuryo($xHatchuryo.get(0), "", vIdx_X, vIdx_Y)) {
-        if (cfEqDeviceType(G_CON_DEVICE_TABLET) || cfEqDeviceType(G_CON_DEVICE_SMARTPHONE)) {
+        if (!cfEqBrowserType(G_CON_BROWSER_IE)) {
             $xHatchuryo.val(xHatchuryo_Before);
             $("#idUpdateMark_X" + vIdx_X + "_Y" + vIdx_Y).text((xHatchuryo_Before == xHatchuryo_First) ? "" : "＊");
             $("#lblHacchuAmount_X" + vIdx_X + "_Y" + vIdx_Y).text(xHatchuryo_Before);
@@ -4410,7 +4415,7 @@ function asProcessOfChengeAtTheTimeOfHatchuryo(vIdx_X, vIdx_Y) {
         if (cfEqDeviceType(G_CON_DEVICE_PC)) {
             $xHatchuryo.focus();
         }
-        return;
+        return false;
     }
     
     //変更無い時の抜ける用に1つ前の値を取っておく
@@ -4479,6 +4484,8 @@ function asProcessOfChengeAtTheTimeOfHatchuryo(vIdx_X, vIdx_Y) {
     
     //入力中データ存在フラグを有りにセットする
     $("#hidIsExistInputData").val("True");
+    
+    return true;
 }
 <%'
 '************************************************************************
@@ -4525,7 +4532,7 @@ function asOnClickHacchuAmountButton(vIdx_Y, vDiff) {
     }
     $xHatchuryo.val(xValHatchuryo);
     $("#lblHacchuAmount_X" + xIdx_X + "_Y" + vIdx_Y).text(xValHatchuryo);
-    asProcessOfChengeAtTheTimeOfHatchuryo(xIdx_X, vIdx_Y);
+    afProcessOfChengeAtTheTimeOfHatchuryo(xIdx_X, vIdx_Y);
 }
 // -->
 </script>
