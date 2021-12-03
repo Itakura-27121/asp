@@ -25,6 +25,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 14.10.15 IE9のバグ対策 by 田坂
 '*              : Rev 16.1.7   発注日指定検索時に変数未定義エラーとなる不具合対応 by 森川
 '*              : Rev 21.8.16  No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾
+'*              : Rev 21.12.1  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No23 by 吉村
 '************************************************************************
 	
 	Dim aparrHatchuHyojiKomoku()                                '明細表示項目ﾃﾞｰﾀ
@@ -1427,6 +1428,7 @@ Sub asCreateHtml_Meisai_Search()
 '*  備考        : 
 '*  更新履歴    : Rev 14. 5.14 新規作成 by安田
 '*              : Rev 14.10.15 IE9のバグ対策 by 田坂
+'*              : Rev 21.12.1  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No23 by 吉村
 '************************************************************************
     'MNT_発注表示項目.項目IDの値
     'Const CON_OBSETTEI              = 1
@@ -1701,7 +1703,7 @@ Sub asCreateHtml_Meisai_Search()
                     Case CON_HATCHURYO                          '発注量
                         xClassMeisai = "HATCHURYO_Meisai HATCHURYO_Width"
                         xControl = "<span id='idUpdateMark_X0_Y" & XIdx_Y & "' class='UpdateMark_0 BoldRed'>" & aparrMeisaiData(4,XIdx_Y) & "</span>"
-                        xControl = xControl & "<input type='text' id='idHatchuryo_X0_Y" & XIdx_Y & "' class='HATCHURYO_text txtNum8 clsBumonHatchuryo_0' maxlength='9' value='" & afDispHatchuryo(aparrMeisaiData(4,XIdx_Y),aparrMeisaiData(5,XIdx_Y)) & "'/>"
+                        xControl = xControl & "<input type='text' id='idHatchuryo_X0_Y" & XIdx_Y & "' class='HATCHURYO_text txtNum8 clsBumonHatchuryo_0' maxlength='9' value='" & afDispHatchuryo(aparrMeisaiData(4,XIdx_Y),aparrMeisaiData(5,XIdx_Y)) & "' data-amount='" & afDispHatchuryo(aparrMeisaiData(4,XIdx_Y),aparrMeisaiData(5,XIdx_Y)) & "'/>"
                         
 
                     Case CON_HATCHUSHIMEZUMIRYO                 '発注締済量
