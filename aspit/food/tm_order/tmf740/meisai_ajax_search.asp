@@ -45,6 +45,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 15.1.28  レスポンス対応 by 福岡
 '*              : Rev 15.2.17  店舗ログイン時のエラー対応 by 福岡
 '*              : Rev 16.7.5   No.16_034 レスポンス改善(仕入訂正等) by 田坂
+'*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No34 by 吉村
 '************************************************************************
 	'■変数宣言
 	Dim agObjArgument_Tenpo
@@ -577,12 +578,13 @@ Function afGetWorkDataList()
 End Function
 
 '************************************************************************
-'*  関数名    : Sub asCreateHtml_Meisai_Search()
-'*  機能概要  : 検索データ表示HTML文作成
-'*  引数      : 無し
-'*  備考      :
-'*  更新履歴  : Rev 14.2.13  新規作成 by 原田
-'*            : Rev 16.7.5   No.16_034 レスポンス改善(仕入訂正等) by 田坂
+'*  関数名      : Sub asCreateHtml_Meisai_Search()
+'*  機能概要    : 検索データ表示HTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev 14.2.13  新規作成 by 原田
+'*              : Rev 16.7.5   No.16_034 レスポンス改善(仕入訂正等) by 田坂
+'*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No34 by 吉村
 '************************************************************************
 Sub asCreateHtml_Meisai_Search
 Response.ContentType = "text/html"
@@ -786,7 +788,7 @@ Dim aparrDisplayCount(6)	'-- 表示件数セレクト
             <tr>
                 <!--選択-->
                 <td class="cell_field cell_center" nowrap> 
-                    <input type="checkbox" id="chk_<%= xIdx %>" checked/>
+                    <input type="checkbox" id="chk_<%= xIdx %>" class="dlTarget" checked/>
                 </td>
                 
                 <!--業態名/店舗名-->

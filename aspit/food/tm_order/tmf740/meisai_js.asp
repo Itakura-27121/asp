@@ -12,9 +12,10 @@ Sub asCreateJavascriptHtml_Meisai()
 '*  更新履歴    : Rev 14.2.13 新規作成 by 原田
 '*              : Rev 15.2.23 店舗検索レイヤが表示されない不具合対応 by 土井
 '*              : Rev 16.7.5   No.16_034 レスポンス改善(仕入訂正等) by 田坂
-'*  　　　　    : Rev 16.8.16  No.16_041 オーダーブックダウンロード機能追加（出力順) by 力久
+'*              : Rev 16.8.16  No.16_041 オーダーブックダウンロード機能追加（出力順) by 力久
 '*              : Rev 19.9.2   【保守対応】仕入先ログイン時のアップロードを一時的に不可能とする対応(help-4433) by 末永
 '*              : Rev 19.10.31 No.19_039 仕入先側のオーダーブックのアップロードについて(s-1004) by 廣瀬
+'*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No33&34 by 吉村
 '************************************************************************
 
 	'【レイヤーの読込】
@@ -116,19 +117,20 @@ $(function(){
 				break;			
             
             case "imgDownload":	    // 『ダウンロード』（明細埋め込みボタン）
+                var xIdx = $(this).attr("value");
 				// 一番上にScrollTopさせる
 				$(window).scrollTop(0);
 				// コマンド部の横幅調整	
 	            csSetCommandWidth();
 	            
 				// サブミット用フォームに値セット
-				asHiddenSet3(this.value);
+				asHiddenSet3(xIdx);
 				
                 //ajaxWait画像を表示
 				afAjaxWaitShow()
 
                 //ダウンロード処理
-				asDownload_Row(this.value);
+				asDownload_Row(xIdx);
 
 				break;
 				
@@ -1471,18 +1473,22 @@ function asDisplayShokuzaiCount_CallBack(text, status) {
 '*	引数        : vRowIdx:処理対象行Index、ダウンロードボタン押下時は 0 を指定
 '*	備考        : 
 '*  更新履歴    : Rev 16.7.5   No.16_034 レスポンス改善(仕入訂正等) by 田坂
+'*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No34 by 吉村
 '************************************************************************
 %>
 var xDownloadTargetCount = 1;   //ダウンロード対象数
 var xDownloadWorkInsertCount = 0;
 function asDownload(vRowIdx) {
     //ダウンロード対象数をセット
-    xDownloadTargetCount = $('#divMeisai :checked').length;
+    xDownloadTargetCount = $("#divMeisai input.dlTarget:checked").length;
     
-    if($("#chk_" + vRowIdx).prop("checked") == true){
-        asDownload_Row(vRowIdx);
-    }else {
-        asDownload(vRowIdx + 1)
+    var $checkbox = $("#chk_" + vRowIdx);
+    if ($checkbox.length) {
+        if ($checkbox.prop("checked")) {
+            asDownload_Row(vRowIdx);
+        } else {
+            asDownload(vRowIdx + 1);
+        }
     }
 }
 
