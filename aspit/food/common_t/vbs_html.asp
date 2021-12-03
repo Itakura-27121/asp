@@ -1,4 +1,4 @@
-<!-- Rev 21.11.5 vbs_html.asp -->
+<!-- Rev 21.12.2 vbs_html.asp -->
 <%
 '************************************************************************
 '*  モジュール名    : vbs_html.asp
@@ -45,6 +45,7 @@
 '*                  : Rev 21.3.19  【保守対応】No.236 ダブルタップによる拡大無効対応(help-6513) by tamura
 '*                  : Rev 21.10.27 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-3 by 吉村
 '*                  : Rev 21.11.5  【保守対応】No.236 ダブルタップによる拡大無効対応(help-6513) by 吉村
+'*                  : Rev 21.12.2  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No29 by 吉村
 '************************************************************************
 
 'jQueryのバージョン指定用定数(vbs_const.aspから移動)
@@ -354,7 +355,7 @@ Sub csCommonDivHtml()
 <div id="idPopupBackgroundWrapper" class="PopupBackgroundWrapper">&nbsp;
 </div>
 <%If cfEqDeviceType(G_CON_DEVICE_PC) Then%>
-<iframe src="../..../food/common_t/vbs_null.asp" id="idPopupBackgroundIFrame" class="PopupBackgroundIFrame">
+<iframe src="../../../food/common_t/vbs_null.asp" id="idPopupBackgroundIFrame" class="PopupBackgroundIFrame">
 </iframe>
 <%End If%>
 
@@ -395,14 +396,14 @@ Sub csCommonDivHtmlSecond()
 <div id="idPopupBackgroundWrapper" class="PopupBackgroundWrapper">&nbsp;
 </div>
 <%If cfEqDeviceType(G_CON_DEVICE_PC) Then%>
-<iframe src="../..../food/common_t/vbs_null.asp" id="idPopupBackgroundIFrame" class="PopupBackgroundIFrame">
+<iframe src="../../../food/common_t/vbs_null.asp" id="idPopupBackgroundIFrame" class="PopupBackgroundIFrame">
 </iframe>
 <%End If%>
 <%'ポップアップ表示時操作ブロック%>
 <div id="idPopupBackgroundWrapperSecond" class="PopupBackgroundWrapperSecond">&nbsp;
 </div>
 <%If cfEqDeviceType(G_CON_DEVICE_PC) Then%>
-<iframe src="../..../food/common_t/vbs_null.asp" id="idPopupBackgroundIFrameSecond" class="PopupBackgroundIFrameSecond">
+<iframe src="../../../food/common_t/vbs_null.asp" id="idPopupBackgroundIFrameSecond" class="PopupBackgroundIFrameSecond">
 </iframe>
 <%End If%>
 <%'ポップアップ表示時操作ブロック%>
