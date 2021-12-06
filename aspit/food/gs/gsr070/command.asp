@@ -8,13 +8,13 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名	: command.asp
-'*  版数		: 002
-'*  機能概要	: コマンド画面を表示
-'*  備考		:
-'*  更新履歴	: 2001/01/17 Ver 001 ?A???d001?A?・?e  by ?a?J
-'*				: 2009/02/19 Ver 9.2.19 イートアンド対応 by 北原
-'*				: 2012/12/12 Rev 12.12.12 帳票のポップアップ機能追加　by 渡邉
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/01/17 Ver 001 ?A???d001?A?・?e  by ?a?J
+'*              : 2009/02/19 Ver 9.2.19 イートアンド対応 by 北原
+'*              : 2012/12/12 Rev 12.12.12 帳票のポップアップ機能追加　by 渡邉
+'*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No32 by 吉村
 '************************************************************************
 %>
 <html>
@@ -31,11 +31,11 @@
 //コマンドボタン動作処理
 function afPreview1()
 {
-	if (imgKensaku.disabled==false){document.imgKensaku.src="../images/preview_on.gif";}
+	if (imgKensaku.hasAttribute("disabled") == false){document.imgKensaku.src="../images/preview_on.gif";}
 }
 function afPreview2()
 {
-	if (imgKensaku.disabled==false){document.imgKensaku.src="../images/preview.gif";}
+	if (imgKensaku.hasAttribute("disabled") == false){document.imgKensaku.src="../images/preview.gif";}
 }
 function imgMenu1()
 {
@@ -62,7 +62,7 @@ function afAskEnd()
 
 function afPreview()
 {
-	imgKensaku.disabled=true;
+	imgKensaku.setAttribute("disabled", true);
 	imgKensaku.src="../images/preview_disable.gif";
     parent.fraKensaku.document.frmKensaku.action='../gsr070/crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
 	parent.fraKensaku.frmKensaku.target = "fraPreview";
@@ -71,7 +71,7 @@ function afPreview()
 
 function afPreview_Pop()
 {
-	imgKensaku.disabled=false;
+	imgKensaku.removeAttribute("disabled");
     Win = window.open("","RptFrame","width=789,height=545,toolbar=no,menubar=no,scrollbars=no,status=no,location=no,resizable=yes");
     parent.fraKensaku.document.frmKensaku.action='../gsr070/crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
 	parent.fraKensaku.frmKensaku.target = "RptFrame";

@@ -10,16 +10,16 @@
 <!--#INCLUDE FILE="../../common/fccommon.asp"-->
 <%
 '************************************************************************
-'*  ?t?@?C?????@  : list.asp
-'*  ?A???@?@?@?@?@: 002
-'*  ?@?\?T?v?@?@?@: ?d?u?a?E?d?u?????U?A?i?I???o?a?E?d?i?￢
-'*  ?o?l?@?@?@?@?@:
-'*  ?X?V???d?@?@?@: 2001/03/29 Ver 001 ?A???d001?A?・?e  by ???I
-'*				 : 2001/04/17 Ver 002 METAA，T?I?E?u?I?X?@by ?N?c
-'*				 : 2003/10/10 Rev 3.10.24 部門対応 By 山村
-'*                : 2006/06/29 Rev 6.6.29 自社仕入先表示対応 by 安倍
-'*          　    : 2009/02/17 Ver 9.2.17 イートアンド対応 by 北原
-'*          　    : 2010/04/06 Ver 10.4.6 SVF帳票対応 by 樋野
+'*  ファイル名  : list.asp
+'*  機能概要    : 検索画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/03/29 Ver 001 ?A???d001?A?・?e  by ???I
+'*              : 2001/04/17 Ver 002 METAA，T?I?E?u?I?X?@by ?N?c
+'*              : 2003/10/10 Rev 3.10.24 部門対応 By 山村
+'*              : 2006/06/29 Rev 6.6.29 自社仕入先表示対応 by 安倍
+'*              : 2009/02/17 Ver 9.2.17 イートアンド対応 by 北原
+'*              : 2010/04/06 Ver 10.4.6 SVF帳票対応 by 樋野
+'*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No32 by 吉村
 '************************************************************************
 %>
 
@@ -69,24 +69,24 @@ function afGetCookie() {
 		// 出力単位
 		if(apintTani == ""){apintTani = 0;}
 		for(xIdx = 0; xIdx < document.frmSearch.radTani_T.length; xIdx++) {
-			if(document.frmSearch.radTani_T(xIdx).value == apintTani) {
-				document.frmSearch.radTani_T(xIdx).checked = true;
+			if(document.frmSearch.radTani_T[xIdx].value == apintTani) {
+				document.frmSearch.radTani_T[xIdx].checked = true;
 				document.frmSearch.hidTani.value = apintTani;
 			}
 		}
 		// 明細単位
 		if(apintMeisai == ""){apintMeisai = 0;}
 		for(xIdx = 0; xIdx < document.frmSearch.rdoMeisai.length; xIdx++) {
-			if(document.frmSearch.rdoMeisai(xIdx).value == apintMeisai) {
-				document.frmSearch.rdoMeisai(xIdx).checked = true;
+			if(document.frmSearch.rdoMeisai[xIdx].value == apintMeisai) {
+				document.frmSearch.rdoMeisai[xIdx].checked = true;
 				document.frmSearch.hidBumon.value = apintMeisai;
 			}
 		}
 		// 地区計
 		if(apintChiku == ""){apintChiku = 0;}
 		for(xIdx = 0; xIdx < document.frmSearch.rdoChiku.length; xIdx++) {
-			if(document.frmSearch.rdoChiku(xIdx).value == apintChiku) {
-				document.frmSearch.rdoChiku(xIdx).checked = true;
+			if(document.frmSearch.rdoChiku[xIdx].value == apintChiku) {
+				document.frmSearch.rdoChiku[xIdx].checked = true;
 				document.frmSearch.hidChiku.value = apintChiku;
 			}
 		}
@@ -99,16 +99,16 @@ function afGetCookie() {
 		// 総合計
 		if(apintGokei == ""){apintGokei = 0;}
 		for(xIdx = 0; xIdx < document.frmSearch.rdoHyouji.length; xIdx++){
-			if(document.frmSearch.rdoHyouji(xIdx).value == apintGokei) {
-				document.frmSearch.rdoHyouji(xIdx).checked = true;
+			if(document.frmSearch.rdoHyouji[xIdx].value == apintGokei) {
+				document.frmSearch.rdoHyouji[xIdx].checked = true;
 				document.frmSearch.hidGokei.value = apintGokei;
 			}
 		}
 		// 優先出力ｺｰﾄﾞ
 		if(apintYusen == ""){apintYusen = 0;}
 		for(xIdx = 0; xIdx < document.frmSearch.rdoYusen.length; xIdx++) {
-			if(document.frmSearch.rdoYusen(xIdx).value == apintYusen) {
-				document.frmSearch.rdoYusen(xIdx).checked = true;
+			if(document.frmSearch.rdoYusen[xIdx].value == apintYusen) {
+				document.frmSearch.rdoYusen[xIdx].checked = true;
 				document.frmSearch.hidYusen.value = apintYusen;
 			}
 		}
@@ -117,16 +117,16 @@ function afGetCookie() {
 		// 明細単位
 		if(apintMeisai == ""){apintMeisai = 0;}
 		for(xIdx = 0; xIdx < document.frmSearch.rdoMeisai.length; xIdx++) {
-			if(document.frmSearch.rdoMeisai(xIdx).value == apintMeisai) {
-				document.frmSearch.rdoMeisai(xIdx).checked = true;
+			if(document.frmSearch.rdoMeisai[xIdx].value == apintMeisai) {
+				document.frmSearch.rdoMeisai[xIdx].checked = true;
 				document.frmSearch.hidBumon.value = apintMeisai;
 			}
 		}
 		// 優先出力ｺｰﾄﾞ
 		if(apintYusen == ""){apintYusen = 0;}
 		for(xIdx = 0; xIdx < document.frmSearch.rdoYusen.length; xIdx++) {
-			if(document.frmSearch.rdoYusen(xIdx).value == apintYusen) {
-				document.frmSearch.rdoYusen(xIdx).checked = true;
+			if(document.frmSearch.rdoYusen[xIdx].value == apintYusen) {
+				document.frmSearch.rdoYusen[xIdx].checked = true;
 				document.frmSearch.hidYusen.value = apintYusen;
 			}
 		}

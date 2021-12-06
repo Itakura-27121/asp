@@ -17,18 +17,18 @@ Dim bHeaderAdded
 <!--#INCLUDE FILE="../../common/fccommon.asp"-->
 <%
 '************************************************************************
-'*  ファイル名      : meisai.asp
-'*  版数            : 001
-'*  機能概要        : 明細画面を表示
-'*  備考            :
-'*  更新履歴        : 2001/03/23 Ver 001 版数を001とする  by 田中
-'*                  : 2006/06/30 Ver 6.6.30 自社仕入先CDを選択できるように変更
-'*                                          WZ_操作監視履歴への出力追加 by T.Yoshimura
-'*                  : 2006/09/19 Ver 6.9.19 FC対応 金額表示区分追加 ActiveReport2.0化 by T.Yoshimura
-'*  　　　  　　　　: 2009/03/02 Ver 9.3.2  閉店店舗非表示対応  by大庭
-'*  　　　  　　　　: 2010/03/24 Ver 10.3.24  SVF帳票対応  by 樋野
-'*				    : 2012/12/20 Rev 12.12.20 帳票のポップアップ機能追加　by 渡邉
-'*					: 2018/09/18 Rev 12.12.20 No.18_037 レスポンス改善(s-867)　by 松尾み
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 明細画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/03/23 Ver 001 版数を001とする  by 田中
+'*              : 2006/06/30 Ver 6.6.30 自社仕入先CDを選択できるように変更
+'*              :                       WZ_操作監視履歴への出力追加 by T.Yoshimura
+'*              : 2006/09/19 Ver 6.9.19 FC対応 金額表示区分追加 ActiveReport2.0化 by T.Yoshimura
+'*              : 2009/03/02 Ver 9.3.2  閉店店舗非表示対応  by大庭
+'*              : 2010/03/24 Ver 10.3.24  SVF帳票対応  by 樋野
+'*              : 2012/12/20 Rev 12.12.20 帳票のポップアップ機能追加　by 渡邉
+'*              : 2018/09/18 Rev 12.12.20 No.18_037 レスポンス改善(s-867)　by 松尾み
+'*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No32 by 吉村
 '************************************************************************
 	
 	'■ 変数宣言
@@ -67,19 +67,19 @@ history.forward();
 // ボタン有効化
 function asEnableButtons()
 {
-	parent.fraCommand.imgPreview.disabled=false;
+	parent.fraCommand.imgPreview.removeAttribute("disabled");
 	parent.fraCommand.imgPreview.src="../images/preview.gif";
 }
 
 function ajPrevOn()
 {
-	parent.fraCommand.imgPreview.disabled=false;
+	parent.fraCommand.imgPreview.removeAttribute("disabled");
 	parent.fraCommand.imgPreview.src="../images/preview.gif";
 }
 
 function ajPrevOn_Pop()
 {
-	opener.parent.fraCommand.imgPreview.disabled=false;
+	opener.parent.fraCommand.imgPreview.removeAttribute("disabled");
 	opener.parent.fraCommand.imgPreview.src="../images/preview.gif";
 }
 

@@ -9,11 +9,11 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 明細画面を表示
-'*  備考　　　　　:
-'*  更新履歴	  : 2006/09/27 Ver 001 版数を001とする  by 山村
+'*  ファイル名  : command.asp
+'*  機能概要    : 明細画面を表示
+'*  備考        :
+'*  更新履歴    : 2006/09/27 Ver 001 版数を001とする    by 山村
+'*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No32 by 吉村
 '************************************************************************
 %>
 
@@ -31,13 +31,13 @@
 //コマンドボタン動作処理
 function afPreviewimg1()
 {
-	if (imgPreview.disabled==false){
+	if (imgPreview.hasAttribute("disabled") == false){
 		document.imgPreview.src="../images/preview_on.gif";
 	}
 }
 function afPreviewimg2()
 {
-	if (imgPreview.disabled==false){
+	if (imgPreview.hasAttribute("disabled") == false){
 		document.imgPreview.src="../images/preview.gif";
 	}
 }
@@ -79,14 +79,14 @@ function afPreview()
 //プレビューボタン無効化
 function asDisablePreviewButton()
 {
-	imgPreview.disabled=true;
+	imgPreview.setAttribute("disabled", true);
 	imgPreview.src="../images/preview_disable.gif";
 }
 
 //プレビューボタン有効化
 function asEnablePreviewButton()
 {
-	imgPreview.disabled=false;
+	imgPreview.removeAttribute("disabled");
 	imgPreview.src="../images/preview.gif";
 }
 

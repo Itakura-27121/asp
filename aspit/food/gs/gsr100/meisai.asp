@@ -10,12 +10,12 @@ Dim bHeaderAdded
 Dim iWhichRpt
 
 '************************************************************************
-'*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 明細画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/03/29 Ver 001 版数を001とする  by 白石
-'*          　    : 2009/02/17 Ver 9.2.17 イートアンド対応 by 北原
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 明細画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/03/29 Ver 001 版数を001とする  by 白石
+'*              : 2009/02/17 Ver 9.2.17 イートアンド対応 by 北原
+'*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No32 by 吉村
 '************************************************************************
 %>
 <%
@@ -38,7 +38,7 @@ Dim iWhichRpt
 <!--
 
 function afCommandOK() {
-	parent.fraCommand.document.imgPreview.disabled = false;
+	parent.fraCommand.document.imgPreview.removeAttribute("disabled");
 	parent.fraCommand.document.imgPreview.src = "../images/preview.gif"
 }
 
