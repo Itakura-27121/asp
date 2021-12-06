@@ -13,6 +13,7 @@ Sub asCreateHtml_Meisai()
 '*              : Rev 16.7.5   No.16_034 レスポンス改善(仕入訂正等) by 田坂
 '*              : Rev 16.8.16  No.16_041 オーダーブックダウンロード機能追加（出力順) by 力久
 '*              : Rev 21.11.02 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3 by 吉村
+'*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 	Dim xIdx
 	Dim chk1
@@ -181,7 +182,7 @@ Sub asCreateHtml_Meisai()
 	            <input type="text" id="idHacchuCode_From" name="HacchuCode_From" style="text-align:right; ime-mode:disabled; width:60px;" maxlength="4">
 	        </div>
 	        <div class="left">
-	            <label>&nbsp～&nbsp</label>
+	            <label>&nbsp;～&nbsp;</label>
 		        <input type="text" id="idHacchuCode_To" name="HacchuCode_To" style="text-align:right; ime-mode:disabled; width:60px;" Maxlength=4>    		    
 		        <input type="radio" name="rdoHacchuRange" id="rdoHacchuRange_<%=P_CON_HACCHURANGE_VALUE %>" value="<%=P_CON_HACCHURANGE_VALUE %>"
 		        <%= cfCompareToChecked(apintC_Range, P_CON_HACCHURANGE_VALUE) %>>
@@ -204,9 +205,9 @@ Sub asCreateHtml_Meisai()
 			<label>発注分類名</label>
 		</td>
 		<td class="cell_field" style="padding: 3px;" colspan="1">
-		    <label>&nbsp＊&nbsp</label>
+		    <label>&nbsp;＊&nbsp;</label>
 		    <input type="text" id="idHacchuName" name="HacchuName" style="width:250px" Maxlength=20>
-		    <label>&nbsp＊&nbsp</label>
+		    <label>&nbsp;＊&nbsp;</label>
 		</td>
 	</tr>
 	
