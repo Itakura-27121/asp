@@ -11,6 +11,7 @@ Sub asCreateHtml_Hatyu()
 '*  備考        : 
 '*  更新履歴    : Rev 13.10.25 新規作成 by 安田
 '*              : Rev 16.7.21  No.16_026 レスポンス対応（前週実績）by 藤本
+'*              : Rev 21.12.6  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No36 by 吉村
 '************************************************************************
 Dim xIdx
 Dim xintTekiyouFlug
@@ -179,7 +180,8 @@ Call asCreateHtml_Common_Message
 			<%If Not(apstrTekiyouFlug) And cint(aparrHyojiList(P_CON_HYOJIKANOU_KOUMOKU_ID,xIdx)) = P_CON_KOUMOKU_ID_TEKIYO Then
 				xintTekiyouFlug = 1%>
 				<td class="cell_field_gray cell_right" id="idHyoujijun_<%=aparrHyojiList(P_CON_HYOJIKANOU_KOUMOKU_ID,xIdx)%>">
-				<label id="txtHyojiNum_<% = aparrHyojiList(P_CON_HYOJIKANOU_KOUMOKU_ID,xIdx) %>" name="txtHyojiNum" value="<%=xIdx + 1%>"><%=xIdx + 1%></label>
+				<%=xIdx + 1%>
+				<input type="hidden" id="txtHyojiNum_<% = aparrHyojiList(P_CON_HYOJIKANOU_KOUMOKU_ID,xIdx) %>" name="txtHyojiNum" value="<%=xIdx + 1%>">
 			<%ElseIf apCheckFlug = 0  Then%>
 				<td class="cell_field cell_right" id="idHyoujijun_<%=aparrHyojiList(P_CON_HYOJIKANOU_KOUMOKU_ID,xIdx)%>">
 				<label id="txtHyojiNum_<% = aparrHyojiList(P_CON_HYOJIKANOU_KOUMOKU_ID,xIdx) %>" name="txtHyojiNum"><%=xIdx + 1%></label>

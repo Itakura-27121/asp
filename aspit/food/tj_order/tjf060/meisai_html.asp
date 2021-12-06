@@ -13,6 +13,7 @@ Sub asCreateHtml_Meisai()
 '*              : Rev 14.10. 1 マスタ単価自動反映区分不具合対応 by安田
 '*              : Rev 16.5.27  No.16_007 ホンダ開発(#208) by 藤本
 '*              : Rev 18.6.13  No.18_029  【ウオクニ様対応含む】使用日対応(s-856)対応 by 石川
+'*              : Rev 21.12.6  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No36 by 吉村
 '************************************************************************
 	Dim xIdx
 	Dim xAllWidth			'表の横幅
@@ -140,7 +141,7 @@ Call asCreateHtml_Last_Message
 			<%If apintDefault_DisplayFlag = CON_MODE_DENPYO_TOUROKU Then '伝票登録%>
 				<input class="txt_right cell_100per" id="selDenpyomoto" name="selDenpyomoto" value="<%=aplngMotoKigyoDenNum%>" style="ime-mode: disabled;" maxlength="8" >
 			<%Else %>
-				<label id="selDenpyomoto" value="<%= aplngMotoKigyoDenNum%>"><%If aplngMotoKigyoDenNum <> "0" Then%><%=aplngMotoKigyoDenNum%><%End If%></label>
+				<%If aplngMotoKigyoDenNum <> "0" Then%><%=aplngMotoKigyoDenNum%><%End If%>
 			<%End If%>
 		</TD>
 		<td 
@@ -168,7 +169,7 @@ Call asCreateHtml_Last_Message
 				<input type="hidden" id="idKigyoSelector_InitValue"    value="<% = aplngSentakuKigyoCD %>">
 				<input type="hidden" id="idKigyoSelector_FlagNoSelect" value="1">
 				<input type="hidden" id="idKigyoSelector_NoSelectLabelType" value="0">
-				<label id = "idKigyoSelector" value="<%=aparrHedderData(CON_HEDDER_KIGYO_SHIIRESAKI_CD,0)%>"><%=aparrHedderData(CON_HEDDER_KIGYO_NAME,0)%></label>
+				<%=aparrHedderData(CON_HEDDER_KIGYO_NAME,0)%>
 			<%End If%>
 		</td>
 	</TR>
@@ -180,7 +181,7 @@ Call asCreateHtml_Last_Message
 					<OPTION value="0" <% =cfCompareToSelected(apintShiharaiKbn, 0) %>>売掛</OPTION>
 					<OPTION value="1" <% =cfCompareToSelected(apintShiharaiKbn, 1) %>>現金</OPTION></SELECT>
 			<%Else%>
-				<label id = "selKubun" value="<%= CLng(aparrHedderData(CON_HEDDER_S_SHIHARAI_KUBUN,0))%>"><%If CLng(aparrHedderData(CON_HEDDER_S_SHIHARAI_KUBUN,0)) = 0 Then%>売掛<%Else%>現金<%End If%></label>
+				<%If CLng(aparrHedderData(CON_HEDDER_S_SHIHARAI_KUBUN,0)) = 0 Then%>売掛<%Else%>現金<%End If%>
 			<%End If%>
 		</TD>
 		<TD class="cell_header_hight23">自社伝票番号</TD>
@@ -207,7 +208,7 @@ Call asCreateHtml_Last_Message
 					<input type="hidden" id="idTenpoSelector_ValueType"     value="<% = G_CON_S_TENPO_SELECT_VALUE_TYPE_CODE %>">
 					<input type="hidden" id="idTenpoSelector_IdKigyoSelect" value="idKigyoSelector">
 			<%Else	'伝票訂正、差分・返品伝票登録%>
-				<label id = "idTenpoSelector" value="<%=aparrHedderData(CON_HEDDER_TENPO_CD,0)%>"><%=aparrHedderData(CON_HEDDER_TENPO_NAME,0)%></label>
+				<%=aparrHedderData(CON_HEDDER_TENPO_NAME,0)%>
 			<%End If%>
 		</TD>
 	</TR>
@@ -262,7 +263,7 @@ Call asCreateHtml_Last_Message
 					<input type="hidden" id="idBumonSelector_IdKigyoSelect" 	value="idKigyoSelector">
 					<input type="hidden" id="idBumonSelector_IdTenpoSelect" 	value="idTenpoSelector">
 			<%Else%>
-				<label id = "idBumonSelector" value="<%=aparrHedderData(CON_HEDDER_BUMON_CD,0)%>"><%=aparrHedderData(CON_HEDDER_BUMON_NAME,0)%></label>
+				<%=aparrHedderData(CON_HEDDER_BUMON_NAME,0)%>
 			<%End If%>
 	    </TD>
 	</TR>
@@ -308,7 +309,7 @@ Call asCreateHtml_Last_Message
 		<TD class="cell_header_hight23" colspan="2">科目名</TD>
 		<TD class="cell_field_hight23" colspan="3">
 			<%If Not(apAllTeiseiFlg) Then%>
-				<label id = "idKamokuSelector" value="<%=aparrHedderData(CON_HEDDER_S_KAMOKU_CD,0)%>"><%=aparrHedderData(CON_HEDDER_KAMOKU_NAME,0)%></label>
+				<%=aparrHedderData(CON_HEDDER_KAMOKU_NAME,0)%>
 			<%Else%>
 				<select id="idKamokuSelector" name="selKamoku" class="sel_100per" ></select>
 				<input type="hidden" id="idKamokuSelector_InitValue"          value="<% = aplngKamokuCD %>">
