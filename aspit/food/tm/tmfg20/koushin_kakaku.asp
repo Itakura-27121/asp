@@ -11,10 +11,11 @@ Response.Charset = "Shift_JIS"
 Response.Clear()
 
 '************************************************************************
-'*  ファイル名: koushin.asp
-'*  機能概要　: 登録画面
-'*  備考　　　:
-'*  更新履歴　: Rev11.10.24 新規作成 by 高木
+'*  ファイル名  : koushin_kakaku.asp
+'*  機能概要    : 登録画面
+'*  備考        :
+'*  更新履歴    : Rev 11.10.24 新規作成 by 高木
+'*              : Rev 21.12.2  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No31 by 吉村
 '************************************************************************
 
 '************************************************************************
@@ -101,7 +102,7 @@ Dim apstrAfterTanka_Now		'--- （現）適用後単価
 Dim apstrAfterTanka_New		'--- （新）適用後単価
 
 Dim apintErrorCd			'--- ｴﾗｰｺｰﾄﾞ
-
+apintErrorCd = 0
 	
 	'セッションチェック
 	If Not(cfSessionCheck_t) Then
@@ -830,11 +831,12 @@ End Function
 <%
 Sub asMakehtml_Koushin_Kakaku()
 '************************************************************************
-'*	関数名	  : asMakehtml_Koushin_Kakaku
-'*	機能概要  : Html作成（価格設定変更後）
-'*	引数	  : 無し
-'*	備考	  :
-'*  更新履歴　: Rev11.10.25 新規作成 by 高木
+'*  関数名      : asMakehtml_Koushin_Kakaku
+'*  機能概要    : Html作成（価格設定変更後）
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev 11.10.25 新規作成 by 高木
+'*              : Rev 21.12.2  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No31 by 吉村
 '************************************************************************
 '/** 定数宣言 **/
 Const CON_PARCENT = "%"
@@ -991,6 +993,8 @@ Dim xParcent_New
 	Response.ContentType = "text/html"
 	Response.Charset = "Shift_JIS"
 %>
+<table class="nodisp">
+<tr>
 	<td class="cell_field cell_center <%=xBGColor%>"><%= xSetteiNm %></td>
 	<td class="cell_field cell_left <%=xBGColor%>"><span class="forLinkText" onclick="asjOpenTouroku(<% = xItems %>);"><%= apstrSelCode %></span></td>
 	<td class="cell_field cell_left <%=xBGColor%>"><span class="forLinkText" onclick="asjOpenTouroku(<% = xItems %>);"><%= apstrSelName %></span></td>
@@ -1005,6 +1009,8 @@ Dim xParcent_New
 	<td class="cell_field cell_right  <%=xBGColor%>"><%= afCommaEditing(apstrAfterTanka_New) %></td>
 	
 	<input type="hidden" id="hidReturnCode" value="<%= apintErrorCd %>" />
+</tr>
+</table>
 <%
 End Sub
 %>

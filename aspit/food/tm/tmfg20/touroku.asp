@@ -11,11 +11,12 @@ Response.Buffer = TRUE
 Response.Charset = "Shift_JIS"
 
 '************************************************************************
-'*  ファイル名: touroku.asp
-'*  機能概要　: 登録画面
-'*  備考　　　:
-'*  更新履歴　: Rev11.10.7 新規作成 by 高木
-'*      　　　: Rev 12.4.2  価格登録時の初期予約日修正対応 by 土井
+'*  ファイル名  : touroku.asp
+'*  機能概要    : 登録画面
+'*  備考        :
+'*  更新履歴    : Rev11.10.7 新規作成 by 高木
+'*              : Rev 12.4.2  価格登録時の初期予約日修正対応 by 土井
+'*              : Rev 21.12.2  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No31 by 吉村
 '************************************************************************
 
 '************************************************************************
@@ -712,11 +713,12 @@ End Function
 <%
 Sub asMakehtml_Touroku()
 '************************************************************************
-'*	関数名	  : asMakehtml_Touroku_Hasu 
-'*	機能概要  : Html作成（価格登録）
-'*	引数	  : 無し
-'*	備考	  :
-'*  更新履歴　: Rev11.10.12 新規作成 by 高木
+'*  関数名      : asMakehtml_Touroku_Hasu 
+'*  機能概要    : Html作成（価格登録）
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev11.10.12 新規作成 by 高木
+'*              : Rev 21.12.2  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No31 by 吉村
 '************************************************************************
 Dim xIdx
 Dim xName
@@ -752,7 +754,7 @@ Dim xShowFlg
 		xCol_2 = "0px"
 	Case 1,3
 		xCol_1 = "150px"
-		xCol_2 = "230px"
+		xCol_2 = "240px"
 	End Select
 	
 %>
@@ -768,7 +770,7 @@ Dim xShowFlg
     	<img src="<% = G_CON_IMG_BTN_SUB_DELETE %>" id="imgSubDelete" alt="削除" class="img_right img_button">
     </div>    
 <!-- メッセージ表示エリア -->
-	<table width="410px">
+	<table width="410px" style="margin: 0 auto">
 		<tr>
 		  <td>更新ﾓｰﾄﾞ　：　
 		  <span id="idModeName" class="font_black" ><%= xModeName %></span></td>
@@ -782,7 +784,7 @@ Dim xShowFlg
 <%	end select
 %>		</td></tr>
 	</table>
-    <table class="tbl_radius tbl_shadow">
+    <table class="tbl_radius tbl_shadow" style="margin: 0 auto">
         <colgroup>
 		    <col width="80px">
 		    <col width="<%= xCol_1 %>">
@@ -814,10 +816,10 @@ Dim xShowFlg
     </table>
 <!-- ﾘｾｯﾄﾎﾞﾀﾝ -->
 	<br>
-	<table width="410px">
+	<table width="410px" style="margin: 0 auto">
 		<tr><td>
 		<img src="<% = G_CON_IMG_BTN_SUB_RESET %>" id="imgSubClear" alt="入力リセット" class="img_right img_button"
-		     onclick="afOnclickReset();"><!--asjLoadCookie(1);"-->
+		     onclick="afOnclickReset();"><!--asjLoadCookie(1);-->
 		</td></tr>
 	</table>
 	<br>

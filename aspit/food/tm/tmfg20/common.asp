@@ -16,10 +16,11 @@
 
 <%
 '************************************************************************
-'*  ファイル名　  : common.asp
-'*  機能概要　　　: 初期画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: Rev 11.10.5 新規作成 by 高木
+'*  ファイル名  : common.asp
+'*  機能概要    : 初期画面を表示
+'*  備考        :
+'*  更新履歴    : Rev 11.10.5 新規作成 by 高木
+'*              : Rev 21.12.2  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No31 by 吉村
 '************************************************************************
 
 '************************************************************************
@@ -150,10 +151,11 @@ End Sub
 <%
 Sub asCreateHTML()
 '************************************************************************
-'*  関数名		: Sub asCreateHTML()
-'*  機能概要	: HTML画面表示
-'*  備考		:
-'*  更新履歴　　: Rev 11.10.5 新規作成 by 高木
+'*  関数名      : Sub asCreateHTML()
+'*  機能概要    : HTML画面表示
+'*  備考        :
+'*  更新履歴    : Rev 11.10.5 新規作成 by 高木
+'*              : Rev 21.12.2  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No31 by 吉村
 '************************************************************************
 
 %>
@@ -166,7 +168,7 @@ Sub asCreateHTML()
 	<!-- マスタ系共通CSS -->
 	<link rel="StyleSheet" type="text/css" href="<% = TM_CSS %>">
 	<!-- 独自CSS -->
-	<link rel="StyleSheet" type="text/css" href="tmfg20.css">
+	<link rel="StyleSheet" type="text/css" href="tmfg20.css?Rev=21.12.2">
 	<script type="text/javascript" src="<% = P_CON_JS_ECL %>"></script>
 	
 	<% '共通CSS、JavaScriptファイルInclude
@@ -234,7 +236,7 @@ Sub asCreateHTML()
 <%	  '--- 複写画面
 %>	  <div id="divCopy" class="PopupWrapper divCopyArea"></div>
 <%	  '--- 更新後画面表示切替処理エリア
-%>	  <div id="divKoushin_Area"></div>
+%>	  <div id="divKoushin_Area" class="nodisp"></div>
 
 <%	  '検索待機中画像
 	  Call csCommonAjaxWaitHtml()

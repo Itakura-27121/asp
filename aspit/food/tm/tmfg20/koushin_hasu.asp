@@ -1,4 +1,4 @@
-<!-- koushin.asp -->
+<!-- koushin_hasu.asp -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -11,10 +11,11 @@ Response.Charset = "Shift_JIS"
 Response.Clear()
 
 '************************************************************************
-'*  ファイル名: koushin.asp
-'*  機能概要　: 登録画面
-'*  備考　　　:
-'*  更新履歴　: Rev11.10.24 新規作成 by 高木
+'*  ファイル名  : koushin_hasu.asp
+'*  機能概要    : 登録画面
+'*  備考        :
+'*  更新履歴    : Rev11.10.24 新規作成 by 高木
+'*              : Rev 21.12.2  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No31 by 吉村
 '************************************************************************
 
 '************************************************************************
@@ -60,6 +61,7 @@ Dim apintHasuKeta			'--- 端数桁数
 Dim apintHasuKbn			'--- 端数処理区分
 
 Dim apintErrorCd			'--- ｴﾗｰｺｰﾄﾞ
+apintErrorCd = 0
 
 	
 	'セッションチェック
@@ -318,11 +320,12 @@ End Function
 <%
 Sub asMakehtml_Touroku_Hasu()
 '************************************************************************
-'*	関数名	  : asMakehtml_Touroku_Hasu 
-'*	機能概要  : Html作成（端数登録）
-'*	引数	  : 無し
-'*	備考	  :
-'*  更新履歴　: Rev11.10.7 新規作成 by 高木
+'*  関数名      : asMakehtml_Touroku_Hasu 
+'*  機能概要    : Html作成（端数登録）
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev 11.10.7 新規作成 by 高木
+'*              : Rev 21.12.2  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No31 by 吉村
 '************************************************************************
 	Dim xKigyoCd
 	Dim xSetteiNm
@@ -379,12 +382,16 @@ Sub asMakehtml_Touroku_Hasu()
 	xItems = xItems & "'"
 		
 %>	
+<table class="nodisp">
+<tr>
 	<td class="cell_field cell_center <%=xBGColor%>"><%= xSetteiNm %></td>
 	<td class="cell_field cell_left <%=xBGColor%>"><span class="forLinkText" onclick="asjOpenTouroku_Hasu(<% = xItems %>);"><%= apstrDispTaniNm %></span></td>
 	<td class="cell_field cell_center <%=xBGColor%>"><%= xHasuKeta %></td>
 	<td class="cell_field cell_center <%=xBGColor%>"><%= xHasuKbn %></td>
 
 	<input type="hidden" id="hidReturnCode" value="<%= apintErrorCd %>">
+</tr>
+</table>
 <%
 End Sub
 %>
