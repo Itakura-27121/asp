@@ -5,7 +5,7 @@
 '*  機能概要    : 明細画面用JavaScript
 '*  備考        :
 '*  更新履歴    : Rev 12.6.7 新規作成 by 小川
-'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11 by 吉村
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11&21 by 吉村
 '************************************************************************
 %>
 
@@ -16,7 +16,7 @@ Sub asCreateJavascriptForMeisai()
 '*  機能概要    : 明細画面用JavaScript関数
 '*  備考        :
 '*  更新履歴    : Rev 12.6.7 新規作成 by 小川
-'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11 by 吉村
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11&21 by 吉村
 '************************************************************************
 Call cfFormatNumber    '文字列フォーマット
 %>
@@ -33,7 +33,7 @@ Call cfFormatNumber    '文字列フォーマット
 $(document).bind("keydown",
   function (e) {
       if(cfEqDeviceType(G_CON_DEVICE_PC)) {
-          if(event.keyCode == 13) {
+          if(cfIsKeyPressEnter(event)) {
 			  //当年予算金額でEnterが押された場合
 			  if ((event.srcElement.id).indexOf("idTxtNinzu") != -1) {				  
 				  var xIdx = (event.srcElement.id).slice(10);
