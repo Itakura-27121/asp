@@ -6,7 +6,7 @@
 '*  備考        :
 '*  更新履歴    : Rev 12.6.27 新勤怠管理4次フェーズ対応 by 江崎
 '*              : Rev 19.11.11 No.19_035  ios12,android9対応(s-978) by 川浪
-'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11 by 吉村
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11&21 by 吉村
 '************************************************************************
 %>
 
@@ -18,7 +18,7 @@ Sub asCreateJavascriptForMeisai()
 '*  備考        :
 '*  更新履歴    : Rev 12.6.27 新勤怠管理4次フェーズ対応 by 江崎
 '*              : Rev 19.11.11 No.19_035  ios12,android9対応(s-978) by 川浪
-'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11 by 吉村
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11&21 by 吉村
 '************************************************************************
 Call cfChgNumToStr     'カンマ編集処理
 Call cfChgStrToNum     'カンマ削除
@@ -36,7 +36,7 @@ Call csRoundNumber     '四捨五入
 $(document).bind("keydown",
   function (e) {
       if(cfEqDeviceType(G_CON_DEVICE_PC)) {
-          if(event.keyCode == 13) {
+          if(cfIsKeyPressEnter(event)) {
 			  //テキストボックスでEnterが押された場合
 			  if ((event.srcElement.id).indexOf("idTxtInput") != -1) {				  
 				  var xIdx = (event.srcElement.id).slice(10);
