@@ -12,6 +12,7 @@ Sub asCreateJavascriptHtml_Hatyu()
 '*  備考        : 
 '*  更新履歴    : Rev 13.10.25 新規作成 by 安田
 '*              : Rev 16.7.21  No.16_026 レスポンス対応（前週実績）by 藤本
+'*              : Rev 21.12.6  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 
 	'共通使用DIV
@@ -234,12 +235,13 @@ function asCheckInput(){
 
 <%
 '************************************************************************
-'*	Javascript関数名: asjChoiceColumn
-'*	機能概要		: 『追加』・『全て追加』・『表示項目設定を行う』押下時共通処理
-'*	引数			: vIdx：選択元項目ID
-'*	備考			:
-'*	更新履歴		: Rev 13.10.25 新規作成 by 安田
-'*                  : Rev 16.7.21  No.16_026 レスポンス対応（前週実績）by 藤本
+'*  JS関数名    : asjChoiceColumn
+'*  機能概要    : 『追加』・『全て追加』・『表示項目設定を行う』押下時共通処理
+'*  引数        : vIdx：選択元項目ID
+'*  備考        :
+'*  更新履歴    : Rev 13.10.25 新規作成 by 安田
+'*              : Rev 16.7.21  No.16_026 レスポンス対応（前週実績）by 藤本
+'*              : Rev 21.12.6  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 %>
 function asjChoiceColumn(vIdx) {
@@ -301,18 +303,19 @@ function asjChoiceColumn(vIdx) {
 		xClone.find(".cell_Senteku").find("img").attr("style", "vertical-align: middle;");
 	
 	//最後の行に追加
-	$("#tbodyHyojiKoumoku").append(xClone);
+	$("#tbodyHyojiKoumoku").append(xClone.children());
 }
 
 
 <%
 '************************************************************************
-'*	Javascript関数名: asjHyojunHyojiKoumoku
-'*	機能概要		: 『標準表示項目に戻す』押下時の処理
-'*	引数			:
-'*	備考			:
-'*	更新履歴		: Rev 13.10.25 新規作成 by 安田
-'*                  : Rev 16.7.21  No.16_026 レスポンス対応（前週実績）by 藤本
+'*  JS関数名    : asjHyojunHyojiKoumoku
+'*  機能概要    : 『標準表示項目に戻す』押下時の処理
+'*  引数        :
+'*  備考        :
+'*  更新履歴    : Rev 13.10.25 新規作成 by 安田
+'*              : Rev 16.7.21  No.16_026 レスポンス対応（前週実績）by 藤本
+'*              : Rev 21.12.6  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 %>
 function asjHyojunHyojiKoumoku() {
@@ -370,7 +373,7 @@ function asjHyojunHyojiKoumoku() {
 				xClone.find(".cell_Senteku").empty();
 				
 			//最後の行に追加
-			$("#tbodyHyojiKoumoku").append(xClone);					
+			$("#tbodyHyojiKoumoku").append(xClone.children());
 		}
 	}
 }

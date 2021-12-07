@@ -21,6 +21,7 @@
 '*  機能概要    : 明細テストレイヤのajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 13.12.4 新規作成 by安田
+'*              : Rev 21.12.6  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No36 by 吉村
 '************************************************************************
 	'■変数宣言
 	Dim objBASP
@@ -450,10 +451,14 @@ End function
 
 
 Sub asCreateHtml_MeisaiTest_layer()
-'--------------------------------------------------------
-' レイヤ内HTMLを作成
-'--------------------------------------------------------
-
+'************************************************************************
+'*  関数名      : asCreateHtml_MeisaiTest_layer
+'*  機能概要    : レイヤ内HTMLを作成
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 13.12.4 新規作成 by安田
+'*              : Rev 21.12.6  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No36 by 吉村
+'************************************************************************	
 %>
 <div id="divSyousai" class="divSyousaiFrame" style="height:auto;">
 <form name="frmLayer" id="idFrmLayer">
@@ -478,7 +483,8 @@ Sub asCreateHtml_MeisaiTest_layer()
 						<input type="text" id="txtHaisouPatternCd_Layer" name="txtHaisouPatternCd_Layer" value="" maxlength="4" class="txtNum5" />
 						<img class="img_button" name="imgCmdHissu"  alt="必須"     src="<%= G_CON_IMG_ICON_REQUIRED%>">
 					<%Else%>
-						<label type="text" id="txtHaisouPatternCd_Layer" name="txtHaisouPatternCd_Layer" value="<% =aplngLinkCode %>"><% =aplngLinkCode %></label>
+						<input type="hidden" id="txtHaisouPatternCd_Layer" name="txtHaisouPatternCd_Layer" value="<% =aplngLinkCode %>">
+						<% =aplngLinkCode %>
 					<%End If%>
 				</td>
 			</tr>
