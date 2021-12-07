@@ -91,7 +91,7 @@ $(function(){
 	// 機能概要: Enterキー押下時処理(PCのみ)
 	// ==========================================
 	$(".JinninInput").live("keydown", function(e){
-		if(cfIsKeyPressEnter(e)){
+		if(cfIsKeyPressEnter(event)){
 			// Enterキー押下時関数へ
 			asEnterKeyDownNextText(this);
 		}
