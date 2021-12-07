@@ -6,7 +6,7 @@
 '*  備考        :
 '*  更新履歴    : Rev 12.5.7 新勤怠管理3次フェーズ対応 by 池松
 '*              : Rev 18.8.21 売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
-'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11 by 吉村
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11&21&23 by 吉村
 '************************************************************************
 %>
 
@@ -18,7 +18,7 @@ Sub asCreateJavascriptForMeisai()
 '*  備考        :
 '*  更新履歴    : Rev 12.5.7 新勤怠管理3次フェーズ対応 by 池松
 '*              : Rev 18.8.21 売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
-'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11 by 吉村
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11&21&23 by 吉村
 '************************************************************************
 Call cfChgNumToStr     'カンマ編集処理
 Call cfChgStrToNum     'カンマ削除
@@ -120,7 +120,7 @@ function afFuncValidate(vIdx) {
 $(document).bind("keydown",
   function (e) {
       if(cfEqDeviceType(G_CON_DEVICE_PC)) {
-          if(event.keyCode == 13) {
+          if(cfIsKeyPressEnter(event)) {
 			  //当年予算金額でEnterが押された場合
 			  if ((event.srcElement.id).indexOf("idTxtYosokuKg") != -1) {
 				  var xIdx = (event.srcElement.id).slice(13);
@@ -441,18 +441,19 @@ function asjTxtYosokuKgOnBlur(vIdx)
 	var jVal;
 	var jYosokuKgObj;
 	var jRowNum = frmMeisai.hidRowNum.value;
-
-	// 入力チェック
-	if (!asjChkInputYosokuKg(vIdx)) {
-		return false;
-	}
-	
-	// Object名設定
 	if (jRowNum == 1) {
 		jYosokuKgObj = frmMeisai.txtYosokuKg;
 	} else {
 		jYosokuKgObj = frmMeisai.txtYosokuKg[vIdx];
 	}
+
+	// 入力チェック
+	if (!asjChkInputYosokuKg(vIdx)) {
+		jYosokuKgObj.value = 0;
+		jYosokuKgObj.select();
+		return false;
+	}
+	
 	
 	// 入力値カンマ編集
 	jVal = asjTrimStr(jYosokuKgObj.value);

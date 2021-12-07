@@ -7,7 +7,7 @@
 '*  更新履歴    : Rev 11.7.5   新規作成 by 橋本
 '*              : Rev 16.3.25  No.16_006 InputNumber追加対応 by 吉村
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
-'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11 by 吉村
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11&21 by 吉村
 '************************************************************************
 
 Sub asCreateMeisaiJavascript()
@@ -19,7 +19,7 @@ Sub asCreateMeisaiJavascript()
 '*  更新履歴    : Rev 11.7.5   新規作成 by 橋本
 '*              : Rev 16.3.25  No.16_006 InputNumber追加対応 by 吉村
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
-'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11 by 吉村
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11&21 by 吉村
 '************************************************************************
   Call cfChgStrToNum
   Call cfChgNumToStr
@@ -69,7 +69,7 @@ Sub asCreateMeisaiJavascript()
   {
     if(cfEqDeviceType(G_CON_DEVICE_PC))
     {
-      if(event.keyCode == 13)
+      if(cfIsKeyPressEnter(event))
       {
         //数量でEnterが押された場合
         if((event.srcElement.name).indexOf("txtSuryo") != -1)

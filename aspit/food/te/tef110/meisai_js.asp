@@ -36,7 +36,7 @@ Call cfFmtPoint        '小数点フォーマット
 $(document).bind("keydown",
   function (e) {
       if(cfEqDeviceType(G_CON_DEVICE_PC)) {
-          if(event.keyCode == 13) {
+          if(cfIsKeyPressEnter(event)) {
 			  //当年予算金額でEnterが押された場合
 			  if ((event.srcElement.id).indexOf("idTxtInput") != -1) {				  
 				  var xIdx = (event.srcElement.id).slice(10);

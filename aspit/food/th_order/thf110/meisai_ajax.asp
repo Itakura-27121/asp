@@ -4180,7 +4180,7 @@ $(function () {
         
         //発注量キーダウン時処理(フォーカス遷移処理・↓→)
         $(".HATCHURYO_text").keydown(function (e) {
-            if (e.keyCode == 13) {
+            if (cfIsKeyPressEnter(e)) {
                 //Enter押下時
                 var MAX_IDX_Y = $("#hidMeisaiDataCount").val()-0;
                 var xId = $(this).attr("id")

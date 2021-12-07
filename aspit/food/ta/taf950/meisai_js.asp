@@ -1,4 +1,4 @@
-<!-- meisai_js.asp Rev 12.4.27 -->
+<!-- meisai_js.asp -->
 <%
 '************************************************************************
 '* ファイル名   : meisai_js.asp
@@ -7,19 +7,20 @@
 '* 更新履歴     : 2012/04/27 Rev 12.4.27 新規作成 by 橋本
 '*              : Rev 12.11.16 iOS6,Android4対応 by 高木
 '*              : Rev 15.1.8   1日が祝日だとJSエラーとなるバグ修正 by 鈴木
+'*              : Rev 21.12.7  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '************************************************************************
 %>
 
 <%
 Sub asCreateMeisaiJavascript()
 '************************************************************************
-'*  関数名　　: Sub asCreateMeisaiJavascript() 
-'*  機能概要　: JavaScript関数
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: Rev 12.4.27 新規作成 by 橋本
-'*			  : Rev 12.11.16 iOS6,Android4対応 by 高木
+'*  関数名      : Sub asCreateMeisaiJavascript() 
+'*  機能概要    : JavaScript関数
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev 12.4.27 新規作成 by 橋本
+'*              : Rev 12.11.16 iOS6,Android4対応 by 高木
+'*              : Rev 21.12.7  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '************************************************************************
 	Call cfFormatNumber
 	Call cfChgStrToNum
@@ -68,7 +69,7 @@ Sub asCreateMeisaiJavascript()
 	//Enterキーでフォーカス移動(PCのみ)
 	$(document).bind("keydown",
 	function (e) {
-		if(event.keyCode == 13)	{
+		if(cfIsKeyPressEnter(event))	{
 			if((event.srcElement.id).indexOf("idTxtJinkenhiYosan") != -1) {
 				//当年人件費予算金額でEnterが押された場合
 				var i = (event.srcElement.id).slice(18);

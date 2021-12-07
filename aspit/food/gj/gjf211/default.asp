@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Revision 21.10.29 -->
+<!-- Revision 21.12.7 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -9,16 +9,16 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名	: default.asp
-'*  版数		: 001
-'*  機能概要	: フレームを表示
-'*  備考		:
-'*  更新履歴	: 2009/02/24 Ver 001 版数を001とする  by 片平
-'*				: 2010/10/18 Rev 10.10.18 買掛締の確認テーブルを『S_買掛締F』から『VJ_買掛締』に変更 by 鈴木
-'*				: 2011/04/12 Rev 11.4.12 CK在庫管理対応 by 神田
+'*  ファイル名  : default.asp
+'*  機能概要    : フレームを表示
+'*  備考        :
+'*  更新履歴    : 2009/02/24 Ver 001 版数を001とする  by 片平
+'*              : 2010/10/18 Rev 10.10.18 買掛締の確認テーブルを『S_買掛締F』から『VJ_買掛締』に変更 by 鈴木
+'*              : 2011/04/12 Rev 11.4.12 CK在庫管理対応 by 神田
 '*              : 2018/09/27 Rev 18.9.27 食材情報ラベル名修正  by 石川
 '*              : Rev 18.12.18  【保守対応】業者条件追加(help-3511) by tamura
 '*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4のみ by 吉村
+'*              : Rev 21.12.7  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '************************************************************************
 %>
 
@@ -61,9 +61,9 @@ Sub asMain()
 <%
 '営業所選択なしとそれ以外の場合で検索フレームの幅を変更する
 If CStr(Session("wk_BrcCD")) = "0" Then%>
-<frameset rows="200px,80px,*" frameborder="yes" border="1" framespacing="1" cols="*">
+<frameset rows="200px,85px,*" frameborder="yes" border="1" framespacing="1" cols="*">
 <%Else%>
-<frameset rows="180px,80px,*" frameborder="yes" border="1" framespacing="1" cols="*">
+<frameset rows="180px,85px,*" frameborder="yes" border="1" framespacing="1" cols="*">
 <%End If%>
 	<frameset cols="*,600px,120px" frameborder="yes" border="1" framespacing="1" rows="*">
 		<!--タイトル部分のファイル指定(上左)-->

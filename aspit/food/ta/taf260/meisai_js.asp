@@ -6,7 +6,7 @@
 '*  更新履歴    : Rev 11.6.24 新規作成 by 橋本
 '*              : Rev 12.11.16 iOS6,Android4対応 by 高木
 '*              : Rev 16.3.29  No.16_006 InputNumber追加対応 by 末永
-'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11 by 吉村
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11&21&23 by 吉村
 '************************************************************************
 
 Sub asCreateMeisaiJavascript()
@@ -18,7 +18,7 @@ Sub asCreateMeisaiJavascript()
 '*  更新履歴    : Rev 11.6.24 新規作成 by 橋本
 '*              : Rev 12.11.16 iOS6,Android4対応(ﾊﾞｸﾞ修正) by 高木
 '*              : Rev 16.3.29  No.16_006 InputNumber追加対応 by 末永
-'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11 by 吉村
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11&21&23 by 吉村
 '************************************************************************
   Call cfChgStrToNum
   Call cfChgNumToStr
@@ -128,7 +128,7 @@ function afFuncValidate(vKey, vIdx) {
   {
     if(cfEqDeviceType(G_CON_DEVICE_PC))
     {
-      if(event.keyCode == 13)
+      if(cfIsKeyPressEnter(event))
       {
         //当年予算金額でEnterが押された場合
         if((event.srcElement.id).indexOf("txtTouYosan") != -1)
@@ -233,11 +233,9 @@ function afFuncValidate(vKey, vIdx) {
   }
 
   <% If apIntDefault_ErrCd = 0 And apStrPhase <> P_CON_UPDATE And apStrSearchFlg <> "0" and apStrSearchFlg <> "" Then %>
-  //当月予算よりポインタを失った時の処理
+  //当月予算のフォーカスロスト時処理
   function afjTouYosanProc(xRow)
   {
-  	var xWkData;
-  	
   	//未入力の場合は0を設定
   	if(frmMeisai.txtTouYosan[xRow].value == "")
   	{
@@ -247,11 +245,12 @@ function afFuncValidate(vKey, vIdx) {
   	//当年予算のチェック処理
   	if(frmMeisai.txtTouYosan[xRow].value != 0)
   	{
-  	  xWkData = frmMeisai.txtTouYosan[xRow].value;
-  	  
   	  //全角⇒半角へ変換
   	  if(!csFuncToHankaku(document.frmMeisai.txtTouYosan[xRow]))
   	  {
+  	    //0を設定
+  	    frmMeisai.txtTouYosan[xRow].value = 0;
+  	    
   	    //入力チェックエラーフラグ設定
   	    document.frmSearch.hidInputChk.value = 1;
   	    document.frmMeisai.hidInputChk.value = 1;
@@ -263,6 +262,7 @@ function afFuncValidate(vKey, vIdx) {
   	    setTimeout(function(){document.frmMeisai.txtTouYosan[xRow].focus();}, 200);
   	    <% End If %>
   	    
+  	    frmMeisai.txtTouYosan[xRow].select();
   	    return false;
   	  }
   	  
@@ -281,8 +281,8 @@ function afFuncValidate(vKey, vIdx) {
   	    document.frmSearch.hidInputChk.value = 1;
   	    document.frmMeisai.hidInputChk.value = 1;
   	    
-  	    //値を戻す
-  	    frmMeisai.txtTouYosan[xRow].value = xWkData;
+  	    //0を設定
+  	    frmMeisai.txtTouYosan[xRow].value = 0;
   	    //エラーメッセージ
   	    alert(MSG_ERR004);
   	    
@@ -293,6 +293,7 @@ function afFuncValidate(vKey, vIdx) {
   	    setTimeout(function(){document.frmMeisai.txtTouYosan[xRow].focus();}, 200);
   	    <% End If %>
   	    
+  	    frmMeisai.txtTouYosan[xRow].select();
   	    return false;
   	  }
   	  
@@ -303,6 +304,8 @@ function afFuncValidate(vKey, vIdx) {
   	    document.frmSearch.hidInputChk.value = 1;
   	    document.frmMeisai.hidInputChk.value = 1;
   	    
+  	    //0を設定
+  	    frmMeisai.txtTouYosan[xRow].value = 0;
   	    //エラーメッセージ
   	    alert(cfReplaceMessage(MSG_ERR005,"9"));
   	    
@@ -313,6 +316,7 @@ function afFuncValidate(vKey, vIdx) {
   	    setTimeout(function(){document.frmMeisai.txtTouYosan[xRow].focus();}, 200);
   	    <% End If %>
   	    
+  	    frmMeisai.txtTouYosan[xRow].select();
   	    return false;
   	  }
   	  
@@ -322,6 +326,9 @@ function afFuncValidate(vKey, vIdx) {
   	    //入力チェックエラーフラグ設定
   	    document.frmSearch.hidInputChk.value = 1;
   	    document.frmMeisai.hidInputChk.value = 1;
+  	    
+  	    //0を設定
+  	    frmMeisai.txtTouYosan[xRow].value = 0;
   	    //エラーメッセージ
   	    alert(cfReplaceMessage(MSG_ERR006,"0"));
   	    
@@ -332,6 +339,7 @@ function afFuncValidate(vKey, vIdx) {
   	    setTimeout(function(){document.frmMeisai.txtTouYosan[xRow].focus();}, 200);
   	    <% End If %>
   	    
+  	    frmMeisai.txtTouYosan[xRow].select();
   	    return false;
   	  }
 
@@ -345,6 +353,9 @@ function afFuncValidate(vKey, vIdx) {
 		}
   	  if(!afIsNumeric(document.frmMeisai.txtTouYosan[xRow].value,jLength,0))
   	  {
+  	    //0を設定
+  	    frmMeisai.txtTouYosan[xRow].value = 0;
+  	    
   	    //入力チェックエラーフラグ設定
   	    document.frmSearch.hidInputChk.value = 1;
   	    document.frmMeisai.hidInputChk.value = 1;
@@ -356,6 +367,7 @@ function afFuncValidate(vKey, vIdx) {
   	    setTimeout(function(){document.frmMeisai.txtTouYosan[xRow].focus();}, 200);
   	    <% End If %>
   	    
+  	    frmMeisai.txtTouYosan[xRow].select();
   	    return false;
   	  }
   	}

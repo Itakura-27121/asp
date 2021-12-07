@@ -3,13 +3,13 @@
 
 <%
 '************************************************************************
-'*  ファイル名      : list.asp
-'*  版数            : 001
-'*  機能概要        : 出荷単価変更対象の一覧表示
-'*  備考            :
-'*  更新履歴　      : 2009/02/24 Ver 001 版数を001とする  by 片平
-'*                  : 2018/09/27 食材情報ラベル名修正  by 石川
-'*                  : Rev 18.12.18  【保守対応】業者条件追加(help-3511) by tamura
+'*  ファイル名  : list.asp
+'*  機能概要    : 出荷単価変更対象の一覧表示
+'*  備考        :
+'*  更新履歴    : 2009/02/24 Ver 001 版数を001とする  by 片平
+'*              : 2018/09/27 食材情報ラベル名修正  by 石川
+'*              : Rev 18.12.18  【保守対応】業者条件追加(help-3511) by tamura
+'*              : Rev 21.12.7  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 %>
 <%
@@ -238,13 +238,12 @@ End Function
 Sub asEditHTML()
 '************************************************************************
 '*  関数名      : asEditHTML()
-'*  版数        : 001
 '*  機能概要    : 検索データ表示HTML文作成
 '*  引数        : 無し
-'*  戻り値      : 無し
 '*  備考        :
-'*  更新履歴　  : 2009/02/24 Ver 001 版数を001とする  by 片平
+'*  更新履歴    : 2009/02/24 Ver 001 版数を001とする  by 片平
 '*              : 2018/09/27 食材情報ラベル名修正  by 石川
+'*              : Rev 21.12.7  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 Dim xPage				'現在ページ
 Dim xPageMax			'総ページ数
@@ -303,13 +302,13 @@ function movePage(targetPage) {
 </script>
 <body onload="CommandRedrawOK();frmMeisai.submit();">
 	
+	<table WIDTH="827px" ALIGN="center">
+	<tr><td style="color: #0033CC; font-weight: bold;">&lt;&lt;食材情報&gt;&gt;</td></tr>
+	</table>
 	<table WIDTH="827px" ALIGN="center" BORDER="1" CELLSPACING="0" CELLPADDING="0"
 	 BORDERCOLOR="<% = REFER_TABLE_BORDERCOLOR %>"
 	 BORDERCOLORDARK="<% = REFER_TABLE_BORDERCOLORDARK %>"
 	 BORDERCOLORLIGHT="<% = REFER_TABLE_BORDERCOLORLIGHT %>">
-	<tr HEIGHT="24px">
-		<label><font color="#0033CC"><b>&lt;&lt;食材情報&gt;&gt;</b></font></label> 
-	</tr> 
 	<tr HEIGHT="24px">
 		<td WIDTH="" ALIGN="center" BGCOLOR="<% = REFER_TABLE_TITLE %>"><font color="white">食材ｺｰﾄﾞ</font></td>
 		<td WIDTH="230px" ALIGN="center" BGCOLOR="<% = REFER_TABLE_TITLE %>"><font color="white">食材名称</font></td>
