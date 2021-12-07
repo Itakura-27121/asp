@@ -1,4 +1,5 @@
-<%@ Language=VBScript %><% Option Explicit %>
+<%@ Language=VBScript %>
+<% Option Explicit %>
 
 <%
 '************************************************************************
@@ -8,12 +9,12 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 明細画面表示
-'*  備考　　　　　:
-'*  更新履歴　    : 2009/02/12 Ver 001 版数を001とする  by 片平
-'*          　    : Rev 15.6.2  月末時のカレンダ表示バグ対応  by 土井
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 明細画面表示
+'*  備考        :
+'*  更新履歴    : 2009/02/12 Ver 001 版数を001とする  by 片平
+'*              : Rev 15.6.2  月末時のカレンダ表示バグ対応  by 土井
+'*              : Rev 21.12.6  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No35 by 吉村
 '************************************************************************
 %>
 
@@ -70,55 +71,51 @@ End sub
 <%
 sub asHTML_Headder()
 '************************************************************************
-'*  関数名　　: asHTML_Headder() 
-'*  版数　　　: 001
-'*  機能概要　: 明細表示時のHTMLﾍｯﾀﾞｰ部作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2009/02/12 Ver 001 版数を001とする  by 片平
+'*  関数名      : asHTML_Headder() 
+'*  機能概要    : 明細表示時のHTMLﾍｯﾀﾞｰ部作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2009/02/12 Ver 001 版数を001とする  by 片平
+'*              : Rev 21.12.6  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No35 by 吉村
 '************************************************************************
 %>
-	<html>
-	<head>
-	<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
-	<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
-	<link rel="StyleSheet" type="text/css" href="<% = Master_StyleSheet %>">
-	</head>
-	<script Language="JavaScript">
-	<!--
-	//ブラウザの戻るボタンを無効化
-	history.forward();
+<html>
+<head>
+    <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
+    <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
+    <link rel="StyleSheet" type="text/css" href="<% = Master_StyleSheet %>">
+</head>
+<script Language="JavaScript">
+<!--
+//ブラウザの戻るボタンを無効化
+history.forward();
 
-	//日付クリック
-	function asClickday(pjIdx)
-	{
-　　if (document.getElementById("chkTenkyuDay" + pjIdx).checked==true) {
-　　　　document.getElementById("tdTenkyuDay" + pjIdx).style.backgroundColor='#FFD700';
-　　　　document.getElementById("tdTenkyuDay" + pjIdx).value = pjIdx;
-　　} else {
-　　　　document.getElementById("tdTenkyuDay" + pjIdx).style.backgroundColor='#FFFFCC';　
-　　　　document.getElementById("tdTenkyuDay" + pjIdx).value = pjIdx;   
-　　}
+//日付クリック
+function asClickday(pjIdx) {
+    if (document.getElementById("chkTenkyuDay" + pjIdx).checked==true) {
+        document.getElementById("tdTenkyuDay" + pjIdx).style.backgroundColor='#FFD700';
+        document.getElementById("tdTenkyuDay" + pjIdx).value = pjIdx;
+    } else {
+        document.getElementById("tdTenkyuDay" + pjIdx).style.backgroundColor='#FFFFCC';
+        document.getElementById("tdTenkyuDay" + pjIdx).value = pjIdx;   
+    }
+}
 
-	}
+//リセットボタンクリック
+function asResetcolor() {
+    for( cnt = 1 ; cnt <= 31 ; cnt++ ) {
+        if (document.getElementById("chkTenkyuDay" + cnt).checked==true) {
+            document.getElementById("tdTenkyuDay" + cnt).style.backgroundColor='#FFD700';
+            document.getElementById("tdTenkyuDay" + cnt).value = cnt; 
+        } else {
+            document.getElementById("tdTenkyuDay" + cnt).style.backgroundColor='#FFFFCC';
+            document.getElementById("tdTenkyuDay" + cnt).value = cnt; 
+        }
+    }
+}
 
-	//リセットボタンクリック
-	function asResetcolor()
-	{
-		for( cnt = 1 ; cnt <= 31 ; cnt++ ) {
-　　		if (document.getElementById("chkTenkyuDay" + cnt).checked==true) {
-　　		　　document.getElementById("tdTenkyuDay" + cnt).style.backgroundColor='#FFD700';
-　　		　　document.getElementById("tdTenkyuDay" + cnt).value = cnt; 
-　　		}else{
-　　		　　document.getElementById("tdTenkyuDay" + cnt).style.backgroundColor='#FFFFCC';
-　　		　　document.getElementById("tdTenkyuDay" + cnt).value = cnt; 
-　　		}
-		} 
-	}
-
-	//-->
-	</script>
+//-->
+</script>
 <%
 end sub
 %>
@@ -206,13 +203,12 @@ end sub
 <%
 Sub asMeisaiHTML()
 '************************************************************************
-'*  関数名　　: Sub asMeisaiHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 明細表示時のHTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2009/02/12 Ver 001 版数を001とする  by 片平
+'*  関数名      : Sub asMeisaiHTML() 
+'*  機能概要    : 明細表示時のHTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2009/02/12 Ver 001 版数を001とする  by 片平
+'*              : Rev 21.12.6  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No35 by 吉村
 '************************************************************************
 Dim xCheck
 	
@@ -319,145 +315,127 @@ function fnUpdData(){
 	}
 }
 
-//************************************************************************
-//*  関数名　　: function fnCalendar() 
-//*  版数　　　: 001
-//*  機能概要　: カレンダーのHTML文作成
-//*  引数 　　 : Hyojiymd		:年月日
-//*  戻り値　　: 
-//*  備考　　　:
-//*  更新履歴　: 2009/02/12 Ver 001 版数を001とする  by 片平
-//************************************************************************
-function fnCalendar(Hyojiymd)
-{
-
-
-// ****************
-// **   準備   **
-// ****************
-myYear = <%=mid(aglngHyojiYmd,1,4)%>;
-myMonth = <%=mid(aglngHyojiYmd,5,2)-1%>; 
-
-cldr = ""; 
-day = new Date(); 
-
-day.setDate(1)              // '日'を１日にして..
-day.setFullYear(myYear);	// '年'を変更
-day.setMonth(myMonth);		// '月'を変更
-//day.setDate(1)              // '日'を１日にして..
-
-
-thisday = day.getDate();	//今日の日付 - 背景色を変更するため 
-day.setDate(1);				//今月最初の日にセット 
-
-month = day.getMonth() + 1; 
-year = day.getYear(); 
-if(year < 2000) year += 1900; 
-numdays = new Array(31,28,31,30,31,30,31,31,30,31,30,31); 
- 
-// うるう年 
-if((year%4 == 0) && (year%100 != 0) || (year%400 == 0)) numdays[1] = 29; 
- 
-// カレンダー本体 
-cldr += "<table WIDTH=100%  border=\"1\" CELLSPACING=\"1\" CELLPADDING=\"1\" bordercolor=\"DarkOrange\" bordercolordark=\"DarkGray\" bordercolorlight=\"Burlywood\">"; 
-cldr += "<tr align=left><th bgcolor=\"Coral\"><font color=\"white\">店舗名</th><th colspan=100 bgcolor=\"Moccasin\"><%=aglngTenpoCd%>:<%=agstrTenpoNm%></th></tr>";
-cldr += "<tr align=center bgcolor=\"LightSalmon\"><th style=\"WIDTH:10%\"><font color=\"#ff0000\">日</a></th><th style=\"WIDTH:10%\">月</th><th style=\"WIDTH:10%\">火</th><th style=\"WIDTH:10%\">水</th><th style=\"WIDTH:10%\">木</th><th style=\"WIDTH:10%\">金</th><th style=\"WIDTH:10%\"><font color=\"#0000ff\">土</a></th></tr>"; 
- 
- 
-// 日付の書き込み 
-//for(sunday = 1-day.getDay(); sunday <= 31; sunday +=7){ 
-for(sunday = 1-day.getDay(); sunday <= 36; sunday +=7){ 
-  cldr += "<TR align=center bgcolor=\"#FFFFCC\" style=\"HEIGHT:70px\">"; 
-  for(i = sunday; i < sunday + 7; i++){ 
-    if((i > 0) && (i <= numdays[month-1])){ 
-        day.setDate(i); 
-        today = day.getDay(); 
-
- 	    tenkyuflg = false //店休日フラグ
-   
-<%
-	    for aglngCnt = 0 to aglngTotalData - 1
+<%'
+'************************************************************************
+'*  JS関数名    : fnCalendar
+'*  機能概要    : カレンダーのHTML文作成
+'*  引数        : 無し
+'*  備考        : 
+'************************************************************************
 %>
-		if(i == <%=CInt(agstrTblData(0,aglngCnt))%> && '店休日' == '<%=agstrTblData(1,aglngCnt)%>'){
-		   tenkyuflg = true
-		}		
-		
-<%
-	    next 
-%> 
-
-		if(tenkyuflg){
-					 cldr += "<td id=\"tdTenkyuDay"+ i +"\" bgcolor='#FFD700'>"	
-		}else{
-					cldr += "<td id=\"tdTenkyuDay"+ i +"\" >"
-		}
-
-      
-        saijitsuflg = false //祭日フラグ
-<%
-	    for aglngCnt = 0 to aglngTotalData - 1
-%>
-			if(i == <%=CInt(agstrTblData(0,aglngCnt))%> && !('店休日' == '<%=agstrTblData(1,aglngCnt)%>')){
-			  cldr += "<font color=\"#33CC66\"><!--祝日--><%=agstrTblData(1,aglngCnt)%></font><br>"
-			  saijitsuflg = true
-			}	
-<%
-	    next 
-%> 
-		if(saijitsuflg == false){
-		    cldr += "<br>"; //祭日ない場合用
-		}
+function fnCalendar() {
 
 
-		//以下、各日付の数字とチェックボックスの設定(店休日フラグがtrueの場合はチェックをつける)
-		 
-		if(today == 0){ //日曜
-			if(tenkyuflg){
-				cldr += "<font color=\"#ff0000\">"+ i +"</font><br><input type=\"checkbox\" name=\"chkTenkyuDay"+ i +"\" onclick=\"frmKakunin.hidPhase.value=1;asClickday("+ i +");\" checked ></td>"; 
-			}else{
-				cldr += "<font color=\"#ff0000\">"+ i +"</font><br><input type=\"checkbox\" name=\"chkTenkyuDay"+ i +"\" onclick=\"frmKakunin.hidPhase.value=1;asClickday("+ i +");\" ></td>"; 
-			}        
-		}else if(today == 6){  //土曜
-			if(tenkyuflg){
-				if(saijitsuflg){ //祭日の場合は文字を赤くする。
-					cldr += "<font color=\"#ff0000\">"+ i +"</font><br><input type=\"checkbox\" name=\"chkTenkyuDay"+ i +"\" onclick=\"frmKakunin.hidPhase.value=1;asClickday("+ i +");\" checked ></TD>"; 
-				}else{ //祭日でない土曜は青にする。
-					cldr += "<font color=\"#0000ff\">"+ i +"</font><br><input type=\"checkbox\" name=\"chkTenkyuDay"+ i +"\" onclick=\"frmKakunin.hidPhase.value=1;asClickday("+ i +");\" checked ></TD>"; 
-				}  			
-			}else{
-				if(saijitsuflg){ //祭日の場合は文字を赤くする。
-					cldr += "<font color=\"#ff0000\">"+ i +"</font><br><input type=\"checkbox\" name=\"chkTenkyuDay"+ i +"\" onclick=\"frmKakunin.hidPhase.value=1;asClickday("+ i +");\" ></TD>"; 
-				}else{ //祭日でない土曜は青にする。
-					cldr += "<font color=\"#0000ff\">"+ i +"</font><br><input type=\"checkbox\" name=\"chkTenkyuDay"+ i +"\" onclick=\"frmKakunin.hidPhase.value=1;asClickday("+ i +");\" ></TD>"; 
-				} 
-			}         
-		}else{ //その他
-			if(tenkyuflg){
-				if(saijitsuflg){ //祭日の場合は文字を赤くする。
-					cldr += "<font color=\"#ff0000\">"+ i +"</font><br><input type=\"checkbox\" name=\"chkTenkyuDay"+ i +"\" onclick=\"frmKakunin.hidPhase.value=1;asClickday("+ i +");\" Checked ></td>"; 
-				}else{ //祭日でない平日はfontの設定を行わない。
-					cldr += ""+ i +"<br><input type=\"checkbox\" name=\"chkTenkyuDay"+ i +"\" onclick=\"frmKakunin.hidPhase.value=1;asClickday("+ i +");\" Checked ></td>"; 
-				}  			
-			}else{
-				if(saijitsuflg){ //祭日の場合は文字を赤くする。
-					cldr += "<font color=\"#ff0000\">"+ i +"</font><br><input type=\"checkbox\" name=\"chkTenkyuDay"+ i +"\" onclick=\"frmKakunin.hidPhase.value=1;asClickday("+ i +");\" ></td>"; 
-				}else{ //祭日でない平日はfontの設定を行わない。
-					cldr += ""+ i +"<br><input type=\"checkbox\" name=\"chkTenkyuDay"+ i +"\" onclick=\"frmKakunin.hidPhase.value=1;asClickday("+ i +");\" ></td>"; 
-				}			
-			}       
-		} 
- 
-    }else{ //空白の行用(カレンダーの5行目以降に日付が存在しない場合のみ使用)
-      cldr += "<td><br><br><br><br></td>"; 
-    } 
-  } 
-  cldr += "</TR>"; 
-} 
-
- 
-cldr += "</TABLE>"; 
- 
-document.write(cldr); 
+    // ****************
+    // **   準備   **
+    // ****************
+    myYear = <%=mid(aglngHyojiYmd,1,4)%>;
+    myMonth = <%=mid(aglngHyojiYmd,5,2)-1%>; 
+    
+    cldr = ""; 
+    day = new Date(); 
+    
+    day.setDate(1)              // '日'を１日にして..
+    day.setFullYear(myYear);	// '年'を変更
+    day.setMonth(myMonth);		// '月'を変更
+    
+    
+    thisday = day.getDate();	//今日の日付 - 背景色を変更するため 
+    day.setDate(1);				//今月最初の日にセット 
+    
+    month = day.getMonth() + 1; 
+    year = day.getYear(); 
+    if(year < 2000) year += 1900; 
+    numdays = new Array(31,28,31,30,31,30,31,31,30,31,30,31); 
+    
+    // うるう年 
+    if((year%4 == 0) && (year%100 != 0) || (year%400 == 0)) numdays[1] = 29; 
+    
+    // カレンダー本体 
+    cldr += "<table WIDTH=100%  border=\"1\" CELLSPACING=\"1\" CELLPADDING=\"1\" bordercolor=\"DarkOrange\" bordercolordark=\"DarkGray\" bordercolorlight=\"Burlywood\">"; 
+    cldr += "<tr align=left>"; 
+    cldr += "<th bgcolor=\"Coral\"><font color=\"white\">店舗名</th>"; 
+    cldr += "<th colspan=100 bgcolor=\"Moccasin\"><%=aglngTenpoCd%>:<%=agstrTenpoNm%></th>"; 
+    cldr += "</tr>";
+    cldr += "<tr align=center bgcolor=\"LightSalmon\">"; 
+    cldr += "<th style=\"WIDTH:10%\"><font color=\"#ff0000\">日</a></th>"; 
+    cldr += "<th style=\"WIDTH:10%\">月</th>"; 
+    cldr += "<th style=\"WIDTH:10%\">火</th>"; 
+    cldr += "<th style=\"WIDTH:10%\">水</th>"; 
+    cldr += "<th style=\"WIDTH:10%\">木</th>"; 
+    cldr += "<th style=\"WIDTH:10%\">金</th>"; 
+    cldr += "<th style=\"WIDTH:10%\"><font color=\"#0000ff\">土</a>"; 
+    cldr += "</th>"; 
+    cldr += "</tr>"; 
+     
+     
+    // 日付の書き込み 
+    for(sunday = 1-day.getDay(); sunday <= 36; sunday +=7){ 
+        cldr += "<TR align=center bgcolor=\"#FFFFCC\" style=\"HEIGHT:70px\">"; 
+        for(i = sunday; i < sunday + 7; i++) {
+            if ((i > 0) && (i <= numdays[month-1])) {
+                day.setDate(i);
+                today = day.getDay();
+                
+                tenkyuflg = false; //店休日フラグ
+                
+                <% for aglngCnt = 0 to aglngTotalData - 1 %>
+                if (i == <%=CInt(agstrTblData(0,aglngCnt))%> && '店休日' == '<%=agstrTblData(1,aglngCnt)%>') {
+                    tenkyuflg = true;
+                }
+                <% next %>
+                
+                if (tenkyuflg) {
+                    cldr += "<td id=\"tdTenkyuDay"+ i +"\" bgcolor='#FFD700'>";
+                } else {
+                    cldr += "<td id=\"tdTenkyuDay"+ i +"\" >";
+                }
+                
+                saijitsuflg = false; //祭日フラグ
+                
+                <% for aglngCnt = 0 to aglngTotalData - 1 %>
+                if (i == <%=CInt(agstrTblData(0,aglngCnt))%> && !('店休日' == '<%=agstrTblData(1,aglngCnt)%>')) {
+                    cldr += "<font color=\"#33CC66\"><!--祝日--><%=agstrTblData(1,aglngCnt)%></font><br>";
+                    saijitsuflg = true;
+                }
+                <% next %>
+                
+                if (saijitsuflg == false) {
+                    cldr += "<br>"; //祭日ない場合用
+                }
+                
+                
+                //以下、各日付の数字とチェックボックスの設定(店休日フラグがtrueの場合はチェックをつける)
+                var xId = "chkTenkyuDay" + i;
+                var xFontColor = "black";
+                var xChecked = "";
+                if (today == 0) { //日曜
+                    xFontColor = "#ff0000";
+                } else if (today == 6) {  //土曜
+                    if (saijitsuflg) { //祭日の場合は文字を赤くする。
+                        xFontColor = "#ff0000";
+                    } else { //祭日でない土曜は青にする。
+                        xFontColor = "#0000ff";
+                    }
+                } else { //その他
+                    if (saijitsuflg) { //祭日の場合は文字を赤くする。
+                        xFontColor = "#ff0000";
+                    }
+                }
+                if (tenkyuflg) {
+                    xChecked = "checked";
+                }        
+                cldr += "<font color=\"" + xFontColor + "\">"+ i +"</font><br>";
+                cldr += "<input type=\"checkbox\" id=\"" + xId +"\" name=\"" + xId +"\" onclick=\"frmKakunin.hidPhase.value=1;asClickday("+ i +");\" " + xChecked + "></td>";
+            } else { //空白の行用(カレンダーの5行目以降に日付が存在しない場合のみ使用)
+                cldr += "<td><br><br><br><br></td>";
+            }
+        }
+        cldr += "</TR>";
+    }
+    cldr += "</TABLE>"; 
+     
+    document.write(cldr); 
 
 } 
 // --> 
