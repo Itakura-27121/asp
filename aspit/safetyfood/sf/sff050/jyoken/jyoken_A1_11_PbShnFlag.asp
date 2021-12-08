@@ -30,7 +30,7 @@ End Function
 Sub asCreateHtml_JyokenInput_PbShnFlag()
 %>
 <select size="4" name="selIncPbShn" id="selIncPbShn" class="MultipleSelectBox" multiple>
-	<option value="1,7" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",1,") > 0, "selected", "")%>>ÇmÇa</option>
+	<option value="1" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",1,") > 0, "selected", "")%>>ÇmÇa</option>
 	<option value="2" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",2,") > 0, "selected", "")%>>çëï™ÉIÉäÉWÉiÉãè§ïi</option>
 	<option value="3" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",3,") > 0, "selected", "")%>>óØå^</option>
 	<option value="4" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",4,") > 0, "selected", "")%>>éËàÛ</option>
@@ -121,12 +121,6 @@ Sub asCreateHtml_JyokenDisplay_PbShnFlag()
 				End If
 				xStr = xStr & "éËàÛ"
 			End If
-			If InStr(xTmp, ",7,") > 0 Then
-				If xStr <> "" Then
-					xStr = xStr & ", "
-				End If
-				xStr = xStr & "ÇmÇaÅiFSópÅj"
-			End If
 			If InStr(xTmp, ",8,") > 0 Then
 				If xStr <> "" Then
 					xStr = xStr & ", "
@@ -159,17 +153,15 @@ Sub asCreateSQL_Where_PbShnFlag(ByVal vstrSessionId, ByVal vstrWorkDateTime, ByV
 		xstrTemp = Replace(CStr(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_PBSHN_FLAG, vintWorkIndex)), " ", "")
 		xarrTemp = Split(xstrTemp, ",")
 		For xIdx = 0 To UBound(xarrTemp)
-			If xIdx <> 0 Then
+            If xIdx <> 0 Then
 				xSql = xSql & ", "
+		    End If
+			If Trim(CStr(xarrTemp(xIdx))) = "1" Then
+				xSql = xSql & "1, 7"
+			Else
+				xSql = xSql & "?"
+				Call rSqlControlInfo.AddCommonVarchar(xarrTemp(xIdx), 1)	'ÇoÇaè§ïi:Varchar(1)
 			End If
-			xSql = xSql & "?"
-			Call rSqlControlInfo.AddCommonVarchar(xarrTemp(xIdx), 1)	'ÇoÇaè§ïi:Varchar(1)
-			'If Trim(CStr(xarrTemp(xIdx))) = "1" Then
-			'	xSql = xSql & "1, 7"
-			'Else
-			'	xSql = xSql & "?"
-			'	Call rSqlControlInfo.AddCommonVarchar(xarrTemp(xIdx), 1)	'ÇoÇaè§ïi:Varchar(1)
-			'End If
 		Next
 		xSql = xSql & ")"
 		Call rSqlControlInfo.AddCommonSql(xSql)
