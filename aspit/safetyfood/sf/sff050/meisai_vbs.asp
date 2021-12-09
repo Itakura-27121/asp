@@ -319,7 +319,7 @@ Function afInitialize_Meisai()
 			xSql = xSql & "    ON UM_K商品マスタ仕入先別属性部.仕入先CD = UM_K商品マスタ基本属性部.仕入先CD"
 			xSql = xSql & "   AND UM_K商品マスタ仕入先別属性部.JIコード = WM_DFS検索結果.JIコード"
 			xSql = xSql & "   AND UM_K商品マスタ仕入先別属性部.会計単位 = UM_K会計単位マスタ.会計単位"
-			xSql = xSql & " LEFT JOIN"
+			xSql = xSql & "  LEFT JOIN"
 			xSql = xSql & "       UM_K要注意仕入先商品 WITH(NOLOCK)"
             xSql = xSql & "    ON UM_K商品マスタ基本属性部.仕入先CD = UM_K要注意仕入先商品.仕入先CD"
             xSql = xSql & "   AND UM_K要注意仕入先商品.会計単位 = (CASE WHEN UM_K会計単位マスタ.予備エリア1 = '' THEN '' ELSE UM_K会計単位マスタ.会計単位 END)"
