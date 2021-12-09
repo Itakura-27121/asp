@@ -54,6 +54,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '*              : Rev 21.8.5   No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾
 '*              : Rev 21.9.3   No.261 発注支援機能の強化（s-1122） by 鈴木
+'*              : Rev 21.12.9  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '************************************************************************
 	'■変数宣言
 	Dim apProcessingResult	                                    '処理結果(P_CON_AJAX_RESULT_～～が格納される)
@@ -3595,9 +3596,10 @@ Sub asCreateHtml_Meisai_Search()
 '*              : Rev 14.12.17 IE8で100件表示後のページ遷移がエラーとなる現象を回避 by 田坂
 '*              : Rev 14.12.24 発注支援対応 by 森川
 '*              : Rev 15.05.21 No.15_014 全部門発注タブレット対応（Edge対応） by 安田
-'*  　　　　    : Rev 16.9.9   No.16_028 スマホ一発発注　他（Tab部門、発注ﾚｽﾎﾟﾝｽ)by 力久
+'*              : Rev 16.9.9   No.16_028 スマホ一発発注　他（Tab部門、発注ﾚｽﾎﾟﾝｽ)by 力久
 '*              : Rev 19.6.18  No.19_007 イートアンド新受発注対応 by 松尾
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*              : Rev 21.12.9  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '************************************************************************
     'MNT_発注表示項目.項目IDの値
     Const CON_OBSETTEI              = 1
@@ -4774,7 +4776,7 @@ If apblnAllBumon_Tab Then%>
 
         //発注量キーダウン時処理
         $(".HATCHURYO_text").keydown(function (e) {
-            if (e.keyCode == 13) {
+            if (cfIsKeyPressEnter(e)) {
                 //Enter押下時
                 var xIdx = $(".HATCHURYO_text").index(this);
                 if (xIdx + 1 == $(".HATCHURYO_text").length) {

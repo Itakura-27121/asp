@@ -1288,7 +1288,7 @@ $(function(){
     
     //発注量キーダウン時処理
     $(".HATCHURYO_text").keydown(function (e) {
-        if (e.keyCode == 13) {
+        if (cfIsKeyPressEnter(e)) {
             //Enter押下時
             var xIdx = $(".HATCHURYO_text").index(this);
             if (xIdx + 1 == $(".HATCHURYO_text").length) {

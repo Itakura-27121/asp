@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 21.8.16 default.asp -->
+<!-- Rev 21.12.9 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -15,6 +15,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 18.1.26【保守対応】表示順選択時内部エラー対応 by 末永
 '*              : Rev 20.6.5   No.139 ホンダ開発様の発注入力における仕様改修の件（s-1063） by 川村
 '*              : Rev 21.8.16  No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
+'*              : Rev 21.12.9  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../thf430/include_default.asp"-->
