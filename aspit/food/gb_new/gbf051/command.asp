@@ -8,13 +8,13 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: コマンド画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/08/06 Ver 001 版数を001とする  by 山村
-'*  　　　　	  : 2005/03/29 Rev 5.3.29 FC対応 by nishimura
-'*　　　　　　    : 2011/09/05 Rev 11.9.5 勤怠応援先人件費対応 by 橋本
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/08/06 Ver 001 版数を001とする  by 山村
+'*              : 2005/03/29 Rev 5.3.29 FC対応 by nishimura
+'*              : 2011/09/05 Rev 11.9.5 勤怠応援先人件費対応 by 橋本
+'*              : Rev 21.12.9  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No2 by 吉村
 '************************************************************************
 %>
 
@@ -65,7 +65,9 @@ function afTopimg2()
 //待ち画面ウインドウ表示
 var dialogWin;
 function ShowWaitWindow(apIdx){
-	dialogWin = showModelessDialog("../gbf050/wait.asp?hidPhase=" + apIdx,window,"status:no;dialogWidth:600px;dialogHeight:40px;help:no;scroll:no;edge:sunken;unadorned:yes;");
+    var xTop = window.screenY + ((window.outerHeight - 40) / 2);
+    var xLeft = window.screenX + ((window.outerWidth - 600) / 2);
+    dialogWin = window.open("../gbf050/wait.asp?hidPhase=" + apIdx, "", "width=600,height=40,top=" + xTop + ",left=" + xLeft);
 }
 function asWinClose()
 {
