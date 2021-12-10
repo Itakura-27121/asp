@@ -2,12 +2,12 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: コマンド画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2002/03/15 Ver 001 版数を001とする  by 田代
-'*              　: 2010/05/18 Rev 10.5.18 FCジー・FCザー・SVR機能追加 by 田坂
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2002/03/15 Ver 001 版数を001とする  by 田代
+'*              : 2010/05/18 Rev 10.5.18 FCジー・FCザー・SVR機能追加 by 田坂
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <%
@@ -27,34 +27,39 @@
 //ブラウザの戻るボタンを無効化
 history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afPreviewimg1()
 {
-	if (imgPreview.disabled==false){
+	if (afIsEnabled(document.imgPreview)) {
 		document.imgPreview.src="../images/preview_on.gif";
 	}
 }
 function afPreviewimg2()
 {
-	if (imgPreview.disabled==false){
+	if (afIsEnabled(document.imgPreview)) {
 		document.imgPreview.src="../images/preview.gif";
 	}
 }
 function afMenuimg1()
 {
-document.imgMenu.src="../images/menu_on.gif";
+    document.imgMenu.src="../images/menu_on.gif";
 }
 function afMenuimg2()
 {
-document.imgMenu.src="../images/menu.gif";
+    document.imgMenu.src="../images/menu.gif";
 }
 function afTopimg1()
 {
-document.imgTop.src="../images/top_on.gif";
+    document.imgTop.src="../images/top_on.gif";
 }
 function afTopimg2()
 {
-document.imgTop.src="../images/top.gif";
+    document.imgTop.src="../images/top.gif";
 }
 
 function afAskEnd()
@@ -87,7 +92,7 @@ function afPreview()
 				<td nowrap align="center">
 					<a href="#" target="_self" onMouseOver="afPreviewimg1()" onMouseOut="afPreviewimg2()">
 					<img src="../images/preview.gif" name="imgPreview" alt="プレビュー" 
-						onclick="document.imgPreview.disabled=true;document.imgPreview.src='../images/preview_disable.gif';parent.fraList.afSearch();" border="0" width="90px" height="18px"></a></td>
+						onclick="document.imgPreview.setAttribute('disabled', true);document.imgPreview.src='../images/preview_disable.gif';parent.fraList.afSearch();" border="0" width="90px" height="18px"></a></td>
 			</tr>
 			<tr>
 			    <!--ﾒﾆｭｰに戻るボタン-->

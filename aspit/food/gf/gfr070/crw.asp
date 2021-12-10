@@ -11,15 +11,13 @@
 <!--#INCLUDE FILE="../../common/fccommon.asp" -->
 <%
 '************************************************************************
-'*  関数名　　: crw.asp() 
-'*  版数　　　: 001
-'*  機能概要　: レポート表示
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2002/03/14 Ver 001 版数を001とする  by 林田
-'*  更新履歴  : 2010/04/22 Rev 10.4.22 SVF化、FCE･FCR･SVR対応  by Tanaka
-'*  更新履歴　: 2011/04/26 Rev 11.4.26 金額赤字表示機能追加 by 神田
+'*  ファイル名  : crw.asp
+'*  機能概要    : レポート表示
+'*  備考        :
+'*  更新履歴    : 2002/03/14 Ver 001 版数を001とする  by 林田
+'*              : 2010/04/22 Rev 10.4.22 SVF化、FCE･FCR･SVR対応  by Tanaka
+'*              : 2011/04/26 Rev 11.4.26 金額赤字表示機能追加 by 神田
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 
 Response.Buffer = TRUE 
@@ -41,7 +39,7 @@ Dim bHeaderAdded
 history.forward();
 
 function ajPrevOn(){
-	parent.fraCommand.imgKensaku.disabled=false;
+	parent.fraCommand.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.imgKensaku.src="../images/preview.gif";
 }
 

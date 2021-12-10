@@ -17,15 +17,13 @@ Dim bHeaderAdded
 <!--#INCLUDE FILE="../../common/fccommon.asp"-->
 <%
 '************************************************************************
-'*  関数名		: crw.asp() 
-'*  版数		: 003
-'*  機能概要	: レポート表示
-'*  引数		: 無し
-'*  戻り値		: 無し
-'*  備考		:
-'*  更新履歴	: 2008/03/21 Ver 001 版数を001とする  by 姫原
-'*				: 2008/12/04 Ver 8.11.18 購入先の追加/CSVダウンロードの追加/店舗毎の締による修正 by 北原
-'*				: 2010/03/26 Ver 003 帳票SVF化対応、ｼﾞｰ/ｻﾞｰ/SVR機能追加、閉店店舗対応 by 鈴木
+'*  ファイル名  : crw.asp
+'*  機能概要    : レポート表示
+'*  備考        :
+'*  更新履歴    : 2008/03/21 Ver 001 版数を001とする  by 姫原
+'*              : 2008/12/04 Ver 8.11.18 購入先の追加/CSVダウンロードの追加/店舗毎の締による修正 by 北原
+'*              : 2010/03/26 Ver 003 帳票SVF化対応、ｼﾞｰ/ｻﾞｰ/SVR機能追加、閉店店舗対応 by 鈴木
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 	'■ 変数宣言
 	Dim apintErrCd
@@ -63,7 +61,7 @@ history.forward();
 
 function ajPrevOn()
 {
-	parent.fraCommand.imgKensaku.disabled=false;
+	parent.fraCommand.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.imgKensaku.src="../images/preview.gif";
 }
 

@@ -1,12 +1,13 @@
-<%@ Language=VBScript %><% Option Explicit %>
+<%@ Language=VBScript %>
+<% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: コマンド画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/12/26 Ver 001 版数を001とする  by 大谷
-'*  更新履歴	  : 2010/4/22 Rev 10.4.22 SVF化、FCE･FCR･SVR対応  by Tanaka
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/12/26 Ver 001 版数を001とする  by 大谷
+'*              : 2010/4/22 Rev 10.4.22 SVF化、FCE･FCR･SVR対応  by Tanaka
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <%
@@ -27,16 +28,21 @@
 	//ブラウザの戻るボタンを無効化
 	history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afPreview1()
 {
-	if (imgKensaku.disabled==false){
+	if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/preview_on.gif";
 	}
 }
 function afPreview2()
 {
-	if (imgKensaku.disabled==false){
+	if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/preview.gif";
 	}
 }
@@ -66,7 +72,7 @@ function afAskEnd()
 function afPreview()
 {
 		document.imgKensaku.src="../images/preview_disable.gif"
-		document.imgKensaku.disabled=true;
+		document.imgKensaku.setAttribute("disabled", true);
 		parent.fraKensaku.frmKensaku.action='../gfr070/crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
 		parent.fraKensaku.frmKensaku.submit();
 }

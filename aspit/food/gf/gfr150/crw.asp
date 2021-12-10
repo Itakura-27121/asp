@@ -17,12 +17,12 @@ Dim bHeaderAdded
 <!--#INCLUDE FILE="../../common/fccommon.asp"-->
 <%
 '************************************************************************
-'*  ファイル名	: crw.asp
-'*  版数		: 001
-'*  機能概要	: 帳票プレビュー表示
-'*  備考		:
-'*  更新履歴	: 2008/03/12 Ver 8.3.12 新規作成 by 大庭
-'*				: 2010/03/24 Ver 002 SVF化、ｼﾞｰｻﾞｰSVR機能追加 by 鈴木
+'*  ファイル名  : crw.asp
+'*  機能概要    : 帳票プレビュー表示
+'*  備考        :
+'*  更新履歴    : 2008/03/12 Ver 8.3.12 新規作成 by 大庭
+'*              : 2010/03/24 Ver 002 SVF化、ｼﾞｰｻﾞｰSVR機能追加 by 鈴木
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 	
 	'■ 変数宣言
@@ -52,7 +52,7 @@ history.forward();
 // プレビューボタン使用可能に
 function ajPrevOn()
 {
-	parent.fraCommand.imgPreview.disabled=false;
+	parent.fraCommand.imgPreview.removeAttribute("disabled");
 	parent.fraCommand.imgPreview.src="../images/preview.gif";
 }
 

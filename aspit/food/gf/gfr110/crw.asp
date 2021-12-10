@@ -2,15 +2,13 @@
 <% option explicit%>
 <%
 '************************************************************************
-'*  関数名　　: crw.asp() 
-'*  版数　　　: 001
-'*  機能概要　: レポート表示
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2007/12/01 Ver 001 版数を001とする  by yumiyama
-'*			　: 2009/07/16 Rev9.7.16 日別出力に対応 by Seike
-'*			  : 2010/04/01 Rev 10.4.1 SVF化、ｼﾞｰ/ｻﾞｰ/SVR機能対応 by oisi
+'*  ファイル名  : crw.asp
+'*  機能概要    : レポート表示
+'*  備考        :
+'*  更新履歴    : 2007/12/01 Ver 001 版数を001とする  by yumiyama
+'*              : 2009/07/16 Rev9.7.16 日別出力に対応 by Seike
+'*              : 2010/04/01 Rev 10.4.1 SVF化、ｼﾞｰ/ｻﾞｰ/SVR機能対応 by oisi
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 Response.Buffer = TRUE 
 
@@ -38,7 +36,7 @@ Dim agintErrorType
 history.forward();
 
 function ajPrevOn(){
-	parent.fraCommand.imgKensaku.disabled=false;
+	parent.fraCommand.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.imgKensaku.src="../images/preview.gif";
 }
 -->
