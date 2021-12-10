@@ -1,12 +1,13 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
+<!--Revision 21.12.10 -->
 <%
 '************************************************************************
-'*  ファイル名　  : default.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 初期画面を表示
-'*  備考　　　　　:
-'*  更新履歴　	  : 2008/04/22 Rev 8.4.22 新規作成  by 大庭
+'*  ファイル名  : default.asp
+'*  機能概要    : 初期画面を表示
+'*  備考        :
+'*  更新履歴    : 2008/04/22 Rev 8.4.22 新規作成  by 大庭
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <%
@@ -17,7 +18,6 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 
 <html>
-<!--Revision 8.4.22 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

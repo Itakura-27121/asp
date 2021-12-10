@@ -29,14 +29,14 @@
 function afPreview1()
 {
 	<% '‚QdƒNƒŠƒbƒN–hŽ~ %>
-	if (imgKensaku.disabled==false){
+	if (imgKensaku.hasAttribute ? imgKensaku.hasAttribute("disabled") == false : imgKensaku.disabled == false){
 		document.imgKensaku.src="../images/preview_on.gif";
 	}
 }
 function afPreview2()
 {
 	<% '‚QdƒNƒŠƒbƒN–hŽ~ %>
-	if (imgKensaku.disabled==false){
+	if (imgKensaku.hasAttribute ? imgKensaku.hasAttribute("disabled") == false : imgKensaku.disabled == false){
 		document.imgKensaku.src="../images/preview.gif";
 	}
 }
@@ -80,7 +80,7 @@ function afPreview()
 	parent.fraKensaku.asWindowChk();
 	
 	<% '‚QdƒNƒŠƒbƒN–hŽ~ %>
-	document.imgKensaku.disabled=true;
+	document.imgKensaku.setAttribute("disabled", true);
 	document.imgKensaku.src="../images/preview_disable.gif";
 	parent.fraKensaku.asjSetCookie();
 	parent.fraKensaku.frmKensaku.action='../gar660/crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');

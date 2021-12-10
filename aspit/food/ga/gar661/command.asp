@@ -29,14 +29,14 @@
 function afPreview1()
 {
 	<% '２重クリック防止 %>
-	if (imgKensaku.disabled==false){
+	if (imgKensaku.hasAttribute("disabled") == false){
 		document.imgKensaku.src="../images/preview_on.gif";
 	}
 }
 function afPreview2()
 {
 	<% '２重クリック防止 %>
-	if (imgKensaku.disabled==false){
+	if (imgKensaku.hasAttribute("disabled") == false){
 		document.imgKensaku.src="../images/preview.gif";
 	}
 }
@@ -81,7 +81,7 @@ function afPreview()
 	// サブウィンドウを閉じる
 	parent.fraKensaku.asWindowChk();
 	
-	document.imgKensaku.disabled=true;
+	document.imgKensaku.setAttribute("disabled", true);
 	document.imgKensaku.src="../images/preview_disable.gif";
 	parent.fraKensaku.asjSetCookie();
 	parent.fraKensaku.frmKensaku.action='../gar660/crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');

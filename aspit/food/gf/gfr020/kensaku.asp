@@ -10,18 +10,19 @@
 <!--#INCLUDE FILE="../../common/fccommon.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : kensaku.asp
-'*  機能概要　　　: 検索画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/08/08 Ver 001 版数を001とする  by 大谷
-'*                : 2006/03/01 Rev 6.3.10 週計表示対応 by 安倍
-'*                : 2010/04/07 Rev 10.4.7 閉店店舗非表示対応 by 田坂
-'*                : 2010/04/16 Rev 10.4.16 SVR機能追加 by 田坂
-'*                : 2010/04/22 Rev 10.4.22 店舗選択必須チェック追加 by 田坂
-'*                : 2010/08/24 Rev 10.8.24 金額表示区分追加 by 樋野
-'*                : 2011/05/16 Rev 11.5.16 金額赤字表示機能を追加
-'*                :                        月給人件費/交通費/ｶｳﾝﾄ金額を追加(ｳｲﾝｽﾞｼﾞｬﾊﾟﾝのみ対応) by 神田
-'*				  : Rev 12.12.19 ウインズ独自の処理を削除（交通費、ｶｳﾝﾄ金額表示） by 高木
+'*  ファイル名  : kensaku.asp
+'*  機能概要    : 検索画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/08/08 Ver 001 版数を001とする  by 大谷
+'*              : 2006/03/01 Rev 6.3.10 週計表示対応 by 安倍
+'*              : 2010/04/07 Rev 10.4.7 閉店店舗非表示対応 by 田坂
+'*              : 2010/04/16 Rev 10.4.16 SVR機能追加 by 田坂
+'*              : 2010/04/22 Rev 10.4.22 店舗選択必須チェック追加 by 田坂
+'*              : 2010/08/24 Rev 10.8.24 金額表示区分追加 by 樋野
+'*              : 2011/05/16 Rev 11.5.16 金額赤字表示機能を追加
+'*              :                        月給人件費/交通費/ｶｳﾝﾄ金額を追加(ｳｲﾝｽﾞｼﾞｬﾊﾟﾝのみ対応) by 神田
+'*              : Rev 12.12.19 ウインズ独自の処理を削除（交通費、ｶｳﾝﾄ金額表示） by 高木
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <html>
@@ -59,7 +60,7 @@ function afInputCheck()
 
 	//ﾗｼﾞｵﾎﾞﾀﾝ再設定(交通費/ｶｳﾝﾄ金額)
 	if (document.frmKensaku.rdoKoutuuhi){
-		if (document.frmKensaku.rdoKoutuuhi(0).checked == true){
+		if (document.frmKensaku.rdoKoutuuhi[0].checked == true){
 			document.frmKensaku.hidKoutuuhi.value = 0;
 		}else{
 			document.frmKensaku.hidKoutuuhi.value = 1;
@@ -68,7 +69,7 @@ function afInputCheck()
 		document.frmKensaku.hidKoutuuhi.value = 1;
 	}
 	if (document.frmKensaku.rdoCountMoney){
-		if (document.frmKensaku.rdoCountMoney(0).checked == true){
+		if (document.frmKensaku.rdoCountMoney[0].checked == true){
 			document.frmKensaku.hidCountMoney.value = 0;
 		}else{
 			document.frmKensaku.hidCountMoney.value = 1;
@@ -134,34 +135,34 @@ function asGetCookie()
 	document.frmKensaku.rdoKeihiHyoujiKbn.value = csGetCookie("DefaultKeihiHyoujiKbn");
 	document.frmKensaku.hidKeihiHyoujiKbn.value = csGetCookie("DefaultKeihiHyoujiKbn");
 	if(document.frmKensaku.rdoKeihiHyoujiKbn.value == 1) {
-		document.frmKensaku.rdoKeihiHyoujiKbn(1).checked = true;
+		document.frmKensaku.rdoKeihiHyoujiKbn[1].checked = true;
 	} else {
-		document.frmKensaku.rdoKeihiHyoujiKbn(0).checked = true;
+		document.frmKensaku.rdoKeihiHyoujiKbn[0].checked = true;
 	}
 	// 人件費表示区分
 	document.frmKensaku.rdoJinkenhiHyoujiKbn.value = csGetCookie("DefaultJinkenhiHyoujiKbn");
 	document.frmKensaku.hidJinkenhiHyoujiKbn.value = csGetCookie("DefaultJinkenhiHyoujiKbn");
 	if(document.frmKensaku.rdoJinkenhiHyoujiKbn.value == 1) {
-		document.frmKensaku.rdoJinkenhiHyoujiKbn(1).checked = true;
+		document.frmKensaku.rdoJinkenhiHyoujiKbn[1].checked = true;
 	} else {
-		document.frmKensaku.rdoJinkenhiHyoujiKbn(0).checked = true;
+		document.frmKensaku.rdoJinkenhiHyoujiKbn[0].checked = true;
 	}
 	// 週計区分
 	document.frmKensaku.rdoSyuuKei.value = csGetCookie("DefaultSyuuKei");
 	document.frmKensaku.hidSyuuKei.value = csGetCookie("DefaultSyuuKei");
 	if(document.frmKensaku.rdoSyuuKei.value == 1) {
-		document.frmKensaku.rdoSyuuKei(1).checked = true;
+		document.frmKensaku.rdoSyuuKei[1].checked = true;
 	} else {
-		document.frmKensaku.rdoSyuuKei(0).checked = true;
+		document.frmKensaku.rdoSyuuKei[0].checked = true;
 	}
 	// 金額表示区分
 	if (document.frmKensaku.rdoKingakuKbn){
 		document.frmKensaku.rdoKingakuKbn.value = csGetCookie("DefaultKingakuKbn");
 		document.frmKensaku.hidKingakuKbn.value = csGetCookie("DefaultKingakuKbn");
 		if(document.frmKensaku.rdoKingakuKbn.value == 1) {
-			document.frmKensaku.rdoKingakuKbn(1).checked = true;
+			document.frmKensaku.rdoKingakuKbn[1].checked = true;
 		} else {
-			document.frmKensaku.rdoKingakuKbn(0).checked = true;
+			document.frmKensaku.rdoKingakuKbn[0].checked = true;
 		}
 	}
 	// 交通費
@@ -169,9 +170,9 @@ function asGetCookie()
 		document.frmKensaku.rdoKoutuuhi.value = csGetCookie("DefaultKoutuuhi");
 		document.frmKensaku.hidKoutuuhi.value = csGetCookie("DefaultKoutuuhi");
 		if(document.frmKensaku.rdoKoutuuhi.value == 1) {
-			document.frmKensaku.rdoKoutuuhi(1).checked = true;
+			document.frmKensaku.rdoKoutuuhi[1].checked = true;
 		} else {
-			document.frmKensaku.rdoKoutuuhi(0).checked = true;
+			document.frmKensaku.rdoKoutuuhi[0].checked = true;
 		}
 	}
 	// ｶｳﾝﾄ金額
@@ -179,9 +180,9 @@ function asGetCookie()
 		document.frmKensaku.rdoCountMoney.value = csGetCookie("DefaultCountMoney");
 		document.frmKensaku.hidCountMoney.value = csGetCookie("DefaultCountMoney");
 		if(document.frmKensaku.rdoCountMoney.value == 1) {
-			document.frmKensaku.rdoCountMoney(1).checked = true;
+			document.frmKensaku.rdoCountMoney[1].checked = true;
 		} else {
-			document.frmKensaku.rdoCountMoney(0).checked = true;
+			document.frmKensaku.rdoCountMoney[0].checked = true;
 		}
 	}
 }

@@ -2,12 +2,12 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 小口現金締の明細画面を作成
-'*  備考　　　　　:
-'*  更新履歴　　　: 2008/03/14 Ver 001 版数を001とする  by 姫原
-'*          　　　: 2008/11/13 Ver 002                  by 土井
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 小口現金締の明細画面を作成
+'*  備考        :
+'*  更新履歴    : 2008/03/14 Ver 001 版数を001とする  by 姫原
+'*              : 2008/11/13 Ver 002                  by 土井
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 
 '************************************************************************
@@ -62,7 +62,7 @@ function afDisableBtn()
 }
 function afExecimg3()
 {
-	parent.fraCommand.imgExec.disabled=true;
+	parent.fraCommand.imgExec.setAttribute("disabled", true);
 	parent.fraCommand.imgExec.src="../images/jikko_disable.gif";
 }
 

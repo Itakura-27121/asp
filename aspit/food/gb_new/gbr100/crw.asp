@@ -1,24 +1,22 @@
 <%@ Language=VBScript %>
 <% option explicit%>
 <!--#INCLUDE FILE="../../common/include.asp"-->
-<% 'ins-sta Rev 5.4.4 by nishimura %>
 <!--#INCLUDE FILE="../../common/dispStatus.asp"-->	
-<% 'ins-end Rev 5.4.4 %>
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ?t?@?C?????@  : crw.asp
-'*  ?A???@?@?@?@?@: 001
-'*  ?@?\?T?v?@?@?@: ?R?}???h?a?E?d?\?|
-'*  ?o?l?@?@?@?@?@:
-'*  ?X?V???d?@?@?@: 2001/10/02 Ver 001 ?A???d001?A?・?e  by ?E?μ?T?c
-'*  ?@?@?@?@?@?@?@: 2004/02/04 Ver 002 ?l???i?I?]?A?o?a?a?I?d?@?\?I??    by toho?a?X
-'*  ?@?@?@?@?@?@?@: 2004/02/05 Ver 003 ?{?^???n?d?N???b?N?h?~  by toho?a?X
-'*  ?@?@?@?@?@?@?@: 2004/02/05 Rev 5.4.4 ???[?N?Erpx?d?g?p?B?[???????C?A by nishimura
-'*                : 2008/01/11 Ver 8.1.11 新環境バグ対応＊asDisplayMsg追加 by 飯塚
-'*                : 2009/06/12 Ver 9.6.12 FCｼﾞｰ時、企業「選択なし」追加 + コメント削除 by 大庭
-'*                : 2010/2/24 Ver 10.2.24 帳票SVF対応、FCR・SVR対応 By 大庭
-'*  　　　　　　　: Rev 12.10.27 時間は小数第3位で四捨五入するように修正 by 神田
+'*  ファイル名  : crw.asp
+'*  機能概要    : プレビュー画面を作成
+'*  備考        :
+'*  更新履歴    : 2001/10/02 Ver 001 ?A???d001?A?・?e  by ?E?μ?T?c
+'*              : 2004/02/04 Ver 002 ?l???i?I?]?A?o?a?a?I?d?@?\?I??    by toho?a?X
+'*              : 2004/02/05 Ver 003 ?{?^???n?d?N???b?N?h?~  by toho?a?X
+'*              : 2004/02/05 Rev 5.4.4 ???[?N?Erpx?d?g?p?B?[???????C?A by nishimura
+'*              : 2008/01/11 Ver 8.1.11 新環境バグ対応＊asDisplayMsg追加 by 飯塚
+'*              : 2009/06/12 Ver 9.6.12 FCｼﾞｰ時、企業「選択なし」追加 + コメント削除 by 大庭
+'*              : 2010/2/24 Ver 10.2.24 帳票SVF対応、FCR・SVR対応 By 大庭
+'*              : Rev 12.10.27 時間は小数第3位で四捨五入するように修正 by 神田
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 
@@ -70,11 +68,8 @@ history.forward();
 //プレビュー実行後のコマンド画面の変更処理(検索データ有り) → プレビューボタン使用可能
 function CommandRedrawOK()
 {
-	//ins-sta Rev 5.4.4 by nishimura ２重クリック防止
-	//parent.fraCommand.location.href="command.asp";
-	parent.fraCommand.imgKensaku.disabled=false;
+	parent.fraCommand.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.imgKensaku.src="../images/preview.gif";
-	//ins-end Rev 5.4.4
 }
 -->
 </script>

@@ -2,13 +2,13 @@
 <% option explicit%>
 <%
 '************************************************************************
-'*  ファイル名　  : crw.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 帳票プレビュー表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2007/08/16 Rev 7.8.16 新規作成  by 大庭
-'*                : 2009/04/01 Rev 9.4.1 まれにエラーとなるバグ修正※SQLにORDER BY区追加 by M.Iiduka
-'*                : 2010/02/10 Rev 10.2.10 SVF対応  by 樋野
+'*  ファイル名  : crw.asp
+'*  機能概要    : 帳票プレビュー表示
+'*  備考        :
+'*  更新履歴    : 2007/08/16 Rev 7.8.16 新規作成  by 大庭
+'*              : 2009/04/01 Rev 9.4.1 まれにエラーとなるバグ修正※SQLにORDER BY区追加 by M.Iiduka
+'*              : 2010/02/10 Rev 10.2.10 SVF対応  by 樋野
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 
 Response.Buffer = TRUE 
@@ -39,7 +39,7 @@ history.forward();
 //プレビュー実行後のコマンド画面の変更処理(検索データ有り) → プレビューボタン使用可能
 function CommandRedrawOK()
 {
-	parent.fraCommand.imgKensaku.disabled=false;
+	parent.fraCommand.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.imgKensaku.src="../images/preview.gif";
 }
 

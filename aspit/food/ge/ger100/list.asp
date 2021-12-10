@@ -9,13 +9,13 @@
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名	: list.asp
-'*  版数　　　	: 001
-'*  機能概要	: 初期画面を表示
-'*  備考　　　	:
-'*  更新履歴　	: 2001/12/26 Ver 001 版数を001とする  by にしむら
-'*  　　　		: 2009/07/21 Rev 9.7.21 ジーザー対応、期間指定対応、閉店店舗対応、店舗検索ウィンドウ追加 By 鈴木
-'*  更新履歴　  : 2010/04/22 Rev 10.4.22 バグ修正 by tamura
+'*  ファイル名  : list.asp
+'*  機能概要    : 初期画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/12/26 Ver 001 版数を001とする  by にしむら
+'*              : 2009/07/21 Rev 9.7.21 ジーザー対応、期間指定対応、閉店店舗対応、店舗検索ウィンドウ追加 By 鈴木
+'*              : 2010/04/22 Rev 10.4.22 バグ修正 by tamura
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 
 %>
@@ -25,6 +25,11 @@
 <META HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <META name="GENERATOR" Content="Microsoft Visual Studio 6.0">
 <LINK rel="StyleSheet" type="text/css" href="<% =  GE_STYLESHEET %>">
+<style>
+.nodisp {
+    display: none;
+}
+</style>
 <SCRIPT Language="JavaScript">
 <!--
 
@@ -99,11 +104,11 @@ function asjSetCookie()
 function asChgSearchType(vType)
 {
 	if (vType == "0") {
-		document.getElementById("trDateSingle").style.display = 'block';
-		document.getElementById("trDateSpan").style.display = 'none';
+		document.getElementById("trDateSingle").classList.remove("nodisp");
+		document.getElementById("trDateSpan").classList.add("nodisp");
 	} else {
-		document.getElementById("trDateSingle").style.display = 'none';
-		document.getElementById("trDateSpan").style.display = 'block';
+		document.getElementById("trDateSingle").classList.add("nodisp");
+		document.getElementById("trDateSpan").classList.remove("nodisp");
 	}
 }
 
@@ -237,14 +242,13 @@ End Sub
 <%
 Sub asEdithtml()
 '************************************************************************
-'*  関数名　　: Sub asEdithtml() 
-'*  版数　　　: 001
-'*  機能概要　: 検索データ表示HTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2001/12/26 Ver 001 版数を001とする  by にしむら
-'*  　　　	  : 2009/07/21 Ver 002 期間指定対応、店舗検索ウィンドウ追加 By 鈴木
+'*  関数名      : Sub asEdithtml() 
+'*  機能概要    : 検索データ表示HTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2001/12/26 Ver 001 版数を001とする  by にしむら
+'*              : 2009/07/21 Ver 002 期間指定対応、店舗検索ウィンドウ追加 By 鈴木
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 	Dim aplngIdx
 	Dim apintYear		'システム年
@@ -269,15 +273,15 @@ Sub asEdithtml()
 					<FONT color=white>検索条件</FONT>
 				</TD>
 				<TD nowrap bgcolor="<% = GE_TABLE_FIELD %>" style="width:390px;">
-					<INPUT type="radio"  name="rdoSearchType" value="0" onclick="hidSearchType.value=this.value;asChgSearchType(this.value)">日付指定
-					<INPUT type="radio"  name="rdoSearchType" value="1" onclick="hidSearchType.value=this.value;asChgSearchType(this.value)">期間指定
+					<label><INPUT type="radio"  name="rdoSearchType" value="0" onclick="hidSearchType.value=this.value;asChgSearchType(this.value)">日付指定</label>
+					<label><INPUT type="radio"  name="rdoSearchType" value="1" onclick="hidSearchType.value=this.value;asChgSearchType(this.value)">期間指定</label>
 					<INPUT type="hidden" name="hidSearchType" value="0">
 				</TD>
 				<TD nowrap bgcolor="<% = GE_TABLE_FIELD %>" style="width:100px;">
 					<input type="checkbox" name="chkSai">差異のみ
 				</TD>
 			</TR>
-			<TR height="24" id="trDateSingle" style="display:block;"> 
+			<TR height="24" id="trDateSingle"> 
 				<TD nowrap bgcolor=<% = GE_TABLE_TITLE %>>
 					<FONT color=white>年月日</FONT>
 				</TD>
@@ -303,7 +307,7 @@ Sub asEdithtml()
 					<FONT id="Youbi"></FONT>
 				</TD>
 			</TR>
-			<TR height="24" id="trDateSpan" style="display:none;">
+			<TR height="24" id="trDateSpan" class="nodisp">
 				<TD nowrap bgcolor=<% = GE_TABLE_TITLE %>>
 					<FONT color=white>対象期間</FONT>
 				</TD>

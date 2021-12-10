@@ -19,13 +19,13 @@ Dim iWhichRpt
 <!--#INCLUDE FILE="../../common/fccommon.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : crw.asp
-'*  版数　　　　　: 003
-'*  機能概要　　　: レポートのプレビュー画面を作成
-'*  備考　　　　　:
-'*  更新履歴　　　: 2004/05/24 Ver 001 版数を001とする  by 山村
-'*				  : 2009/06/04 Ver 002 PF2次フェーズ by 片平
-'*				  : 2010/02/10 Ver 003 SVF化、ｼﾞｰ/ｻﾞｰ/SVR機能対応 by 鈴木
+'*  ファイル名  : crw.asp
+'*  機能概要    : レポートのプレビュー画面を作成
+'*  備考        :
+'*  更新履歴    : 2004/05/24 Ver 001 版数を001とする  by 山村
+'*              : 2009/06/04 Ver 002 PF2次フェーズ by 片平
+'*              : 2010/02/10 Ver 003 SVF化、ｼﾞｰ/ｻﾞｰ/SVR機能対応 by 鈴木
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 	'■ 変数宣言
 	Dim apstrSysDate			'ｼｽﾃﾑ日付
@@ -80,7 +80,7 @@ Dim iWhichRpt
 history.forward();
 
 function ajPrevOn(){
-	parent.fraCommand.imgPreview.disabled=false;
+	parent.fraCommand.imgPreview.removeAttribute("disabled");
 	parent.fraCommand.imgPreview.src="../images/preview.gif";
 }
 

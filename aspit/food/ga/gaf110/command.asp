@@ -1,12 +1,13 @@
-<%@ Language=VBScript %><% Option Explicit %>
+<%@ Language=VBScript %>
+<% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名	: command.asp
-'*  版数			: 001
-'*  機能概要		: コマンドフレームを表示
-'*  備考			:
-'*  更新履歴　　	: 2001/09/20 Ver 001 版数を001とする  by 宮城
-'*                  : 2009/10/02 Rev 9.10.2 入力制御対応、閉店店舗非表示対応　by 大庭
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンドフレームを表示
+'*  備考        :
+'*  更新履歴    : 2001/09/20 Ver 001 版数を001とする  by 宮城
+'*              : 2009/10/02 Rev 9.10.2 入力制御対応、閉店店舗非表示対応 by 大庭
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 
 '************************************************************************
@@ -26,28 +27,33 @@
 	//ブラウザの戻るボタンを無効化
 	history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afKensakuimg1()
 {
-	if (imgKensaku.disabled==false){
+	if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/kensakukaishi_on.gif";
 	}
 }
 function afKensakuimg2()
 {
-	if (imgKensaku.disabled==false){
+	if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/kensakukaishi.gif";
 	}
 }
 function koushinimg1()
 {
-	if (koushinimg.disabled==false){
+	if (afIsEnabled(document.koushinimg)) {
 		document.koushinimg.src="../images/koushin_on.gif";
 	}
 }
 function koushinimg2()
 {
-	if (koushinimg.disabled==false){
+	if (afIsEnabled(document.koushinimg)) {
 		document.koushinimg.src="../images/koushin.gif";
 	}
 }
@@ -83,10 +89,10 @@ function afAskEnd()
 }
 function afkensaku()
 {
-	//二重クリック防止 Rev9.10.2
-	document.imgKensaku.disabled=true;
+	//二重クリック防止
+	document.imgKensaku.setAttribute("disabled", true);
 	document.imgKensaku.src="../images/kensakukaishi_disable.gif";
-	document.koushinimg.disabled=true;
+	document.koushinimg.setAttribute("disabled", true);
 	document.koushinimg.src="../images/koushin_disable.gif";	
 	parent.fraKensaku.frmKensaku.action='meisai.asp?hidstr=1&hidPhase=0&hidstart=<%=Request("hidstart")%>&nextjyoken=<%=request("nextjyoken")%>';
 	parent.fraKensaku.frmKensaku.submit();

@@ -2,12 +2,12 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: コマンド画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2008/03/14 Ver 001 版数を001とする  by 姫原
-'*          　　　: 2008/11/13 Ver 002                  by 土井
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2008/03/14 Ver 001 版数を001とする  by 姫原
+'*              : 2008/11/13 Ver 002                  by 土井
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
@@ -28,47 +28,52 @@
 //ブラウザの戻るボタンを無効化
 history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afKensakuimg1()
 {
-document.imgKensaku.src="../images/kensakukaishi_on.gif";
+    document.imgKensaku.src="../images/kensakukaishi_on.gif";
 }
 function afKensakuimg2()
 {
-document.imgKensaku.src="../images/kensakukaishi.gif";
+    document.imgKensaku.src="../images/kensakukaishi.gif";
 }
 function afExecimg1()
 {
-	if (document.imgExec.disabled==false){
+	if (afIsEnabled(document.imgExec)) {
 		document.imgExec.src="../images/jikko_on.gif";
 	}	
 }
 function afExecimg2()
 {
-	if (document.imgExec.disabled==false){
+	if (afIsEnabled(document.imgExec)) {
 		document.imgExec.src="../images/jikko.gif";
 	}	
 }
 function afExecimg3()
 {
-document.imgExec.disabled=true;
-document.imgExec.src="../images/jikko_disable.gif";
+    document.imgExec.setAttribute("disabled", true);
+    document.imgExec.src="../images/jikko_disable.gif";
 }
 function afMenuimg1()
 {
-document.imgMenu.src="../images/menu_on.gif";
+    document.imgMenu.src="../images/menu_on.gif";
 }
 function afMenuimg2()
 {
-document.imgMenu.src="../images/menu.gif";
+    document.imgMenu.src="../images/menu.gif";
 }
 function afTopimg1()
 {
-document.imgTop.src="../images/top_on.gif";
+    document.imgTop.src="../images/top_on.gif";
 }
 function afTopimg2()
 {
-document.imgTop.src="../images/top.gif";
+    document.imgTop.src="../images/top.gif";
 }
 function askEnd()
 {

@@ -7,15 +7,15 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: コマンド画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/08/08 Ver 001 版数を001とする  by 大谷
-'*                : 2006/03/01 Rev 6.3.10 週計表示対応 by 安倍
-'*        　      : 2010/04/08 Rev 10.4.8 SVF化 by 田坂
-'*                : 2010/04/16 Rev 10.4.16 FCジー・FCザー・SVR機能追加 by 田坂
-'*                : 2010/04/22 Rev 10.4.22 店舗選択必須チェック追加 by 田坂
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/08/08 Ver 001 版数を001とする  by 大谷
+'*              : 2006/03/01 Rev 6.3.10 週計表示対応 by 安倍
+'*              : 2010/04/08 Rev 10.4.8 SVF化 by 田坂
+'*              : 2010/04/16 Rev 10.4.16 FCジー・FCザー・SVR機能追加 by 田坂
+'*              : 2010/04/22 Rev 10.4.22 店舗選択必須チェック追加 by 田坂
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <html>
@@ -29,16 +29,21 @@
 	//ブラウザの戻るボタンを無効化
 	history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afPreview1()
 {
-	if(document.imgKensaku.disabled == false) {
+	if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/preview_on.gif";
 	}
 }
 function afPreview2()
 {
-	if(document.imgKensaku.disabled == false) {
+	if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/preview.gif";
 	}
 }
@@ -70,7 +75,7 @@ function afPreview()
 	parent.fraKensaku.asSetCookie();
 	parent.fraKensaku.afjWinClose();
 	document.imgKensaku.src="../images/preview_disable.gif"
-	document.imgKensaku.disabled=true;
+	document.imgKensaku.setAttribute("disabled", true);
 
 	parent.fraKensaku.frmKensaku.action='../gfr020/crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
 	parent.fraKensaku.frmKensaku.submit();

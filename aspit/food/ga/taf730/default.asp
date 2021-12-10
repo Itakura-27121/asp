@@ -1,13 +1,14 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
+<!--Revision 21.12.10 -->
 <%
 '************************************************************************
-'*  ファイル名　  : default.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 初期画面を表示
-'*  備考　　　　　:
-'*  更新履歴　	  : 2008/06/16 Rev 8.6.16 新規作成  by M.Iiduka
-'*  　　　　　　　: 2011/08/19 Rev 11.8.19 新売上管理対応  by 橋本
+'*  ファイル名  : default.asp
+'*  機能概要    : 初期画面を表示
+'*  備考        :
+'*  更新履歴    : 2008/06/16 Rev 8.6.16 新規作成  by M.Iiduka
+'*              : 2011/08/19 Rev 11.8.19 新売上管理対応  by 橋本
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <%
@@ -21,7 +22,6 @@
 	Call csIncludeCommonJavascriptHtmlHeader_ForOld()
 %>
 <html>
-<!--Revision 11.8.19 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
@@ -64,7 +64,7 @@ Sub asMain()
 		</frameset>
 		<frame name="fraNUll" src="../null.asp" scrolling="no" marginheight="0px" marginwidth="0px">
 		<!--ﾌﾟﾚﾋﾞｭｰ部分のファイル指定(上中)-->
-		<frameset rows="80px,*" frameborder="no" border="0" framespacing="0" cols="*">
+		<frameset rows="98px,*" frameborder="no" border="0" framespacing="0" cols="*">
 			<frame name="fraMidashi" src="../null.asp" scrolling="auto" marginwidth="5px">
 			<frame name="fraMeisai" scrolling="auto" src="../null.asp" marginheight="0px" marginwidth="5px">	
 		</frameset>	

@@ -26,7 +26,7 @@ Dim iWhichRpt
 history.forward();
 
 function ajPrevOn(){
-	parent.fraCommand.imgKensaku.disabled=false;
+	parent.fraCommand.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.imgKensaku.src="../images/preview.gif";
 }
 -->

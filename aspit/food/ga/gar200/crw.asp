@@ -28,9 +28,9 @@ Dim iWhichRpt
 history.forward();
 
 function ajPrevOn(){
-	parent.fraCommand.imgPreview.disabled=false;
+	parent.fraCommand.imgPreview.removeAttribute("disabled");
 	parent.fraCommand.imgPreview.src="../images/preview.gif";
-	parent.fraCommand.imgGraph.disabled=false;
+	parent.fraCommand.imgGraph.removeAttribute("disabled");
 	parent.fraCommand.imgGraph.src="../images/graph.gif";
 }
 -->

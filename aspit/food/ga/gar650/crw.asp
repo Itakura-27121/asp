@@ -16,12 +16,12 @@ Dim bHeaderAdded
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : crw.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 帳票プレビュー表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2007/09/12 Rev 7.9.12 新規作成  by 田村
-'*  更新履歴　　　: 2010/02/08 Ver 10.2.8　SVF化対応 by 大庭
+'*  ファイル名  : crw.asp
+'*  機能概要    : 帳票プレビュー表示
+'*  備考        :
+'*  更新履歴    : 2007/09/12 Rev 7.9.12 新規作成  by 田村
+'*              : 2010/02/08 Ver 10.2.8　SVF化対応 by 大庭
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 	
 	Dim apstrSessionID		'ｾｯｼｮﾝID
@@ -70,7 +70,7 @@ function csOpenStatusWin(xSession,xCreDate,xCount,xExeData,xStyle)
 // プレビュー実行後のコマンド画面の変更処理(検索データ有り) → プレビューボタン使用可能
 function CommandRedrawOK()
 {
-	parent.fraCommand.imgKensaku.disabled=false;
+	parent.fraCommand.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.imgKensaku.src="../images/preview.gif";
 }
 

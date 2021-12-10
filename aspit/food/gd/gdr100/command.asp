@@ -8,11 +8,12 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: コマンド画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2006/01/17 Ver 001 版数を001とする  by toho大森
+'************************************************************************
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2006/01/17 Ver 001 版数を001とする  by toho大森
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <html>
@@ -26,25 +27,32 @@
 // ブラウザの戻るボタンを無効化
 history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 // コマンドボタン動作処理
 function imgKensaku1()
 {
-	if(document.imgKensaku.disabled==false){
-	document.imgKensaku.src="../images/kensakukaishi_on.gif";}
+	if (afIsEnabled(document.imgKensaku)) {
+	    document.imgKensaku.src="../images/kensakukaishi_on.gif";
+	}
 }
 function imgKensaku2()
 {
-	if(document.imgKensaku.disabled==false){
-	document.imgKensaku.src="../images/kensakukaishi.gif";}
+	if (afIsEnabled(document.imgKensaku)) {
+	    document.imgKensaku.src="../images/kensakukaishi.gif";
+	}
 }
 function imgKensaku3()//disabled
 {
-	document.imgKensaku.disabled=true;
+	document.imgKensaku.setAttribute("disabled", true);
 	document.imgKensaku.src="../images/kensakukaishi_disable.gif";
 }
 function imgKensaku4()//disabled解除
 {
-	document.imgKensaku.disabled=false;
+	document.imgKensaku.removeAttribute("disabled");
 	document.imgKensaku.src="../images/kensakukaishi.gif";
 }
 function imgMenu1()

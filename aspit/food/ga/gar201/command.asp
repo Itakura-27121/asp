@@ -8,12 +8,12 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名	: command.asp
-'*  版数		: 001
-'*  機能概要	: コマンドフレームを表示
-'*  備考		: FCジー機能
-'*  更新履歴	: 2010/02/15 Rev 10.2.15 新規作成  by 弓山
-'*　更新履歴　　: 2011/02/10 Rev 11.2.10 検索条件のｸｯｷｰ保存を追加 by 神田
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンドフレームを表示
+'*  備考        : FCジー機能
+'*  更新履歴    : 2010/02/15 Rev 10.2.15 新規作成  by 弓山
+'*              : 2011/02/10 Rev 11.2.10 検索条件のｸｯｷｰ保存を追加 by 神田
+'*              : Rev 21.12.9  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No2 by 吉村
 '************************************************************************
 %>
 <html>
@@ -30,27 +30,27 @@
 //コマンドボタン動作処理
 function afGraphimg1()
 {
-	if (document.imgGraph.disabled == false){
-	document.imgGraph.src="../images/graph_on.gif";
-	}
+    if (document.imgGraph.hasAttribute("disabled") == false){
+        document.imgGraph.src="../images/graph_on.gif";
+    }
 }
 function afGraphimg2()
 {
-	if (document.imgGraph.disabled == false){
-	document.imgGraph.src="../images/graph.gif";
-	}
+    if (document.imgGraph.hasAttribute("disabled") == false){
+        document.imgGraph.src="../images/graph.gif";
+    }
 }
 function afPreviewimg1()
 {
-	if (document.imgPreview.disabled == false){
-	document.imgPreview.src="../images/preview_on.gif";
-	}
+    if (document.imgPreview.hasAttribute("disabled") == false){
+        document.imgPreview.src="../images/preview_on.gif";
+    }
 }
 function afPreviewimg2()
 {
-	if (document.imgPreview.disabled == false){
-	document.imgPreview.src="../images/preview.gif";
-	}
+    if (document.imgPreview.hasAttribute("disabled") == false){
+        document.imgPreview.src="../images/preview.gif";
+    }
 }
 function imgMenu1()
 {
@@ -72,17 +72,17 @@ document.imgTop.src="../images/top.gif";
 function afDisable(){
 
 	imgGraph.src="../images/graph_disable.gif"
-	imgGraph.disabled=true;
+	imgGraph.setAttribute("disabled", true);
 	imgPreview.src="../images/preview_disable.gif"
-	imgPreview.disabled=true;	
+	imgPreview.setAttribute("disabled", true);
 }
 //2重クリック解除
 function afDisableOff(){
 
 	imgGraph.src="../images/graph.gif"
-	imgGraph.disabled=false;
+	imgGraph.removeAttribute("disabled");
 	imgPreview.src="../images/preview.gif"
-	imgPreview.disabled=false;	
+	imgPreview.removeAttribute("disabled");
 }
 function afAskEnd()
 {

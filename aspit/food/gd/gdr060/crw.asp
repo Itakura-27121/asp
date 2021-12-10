@@ -41,6 +41,7 @@ Dim bHeaderAdded
 '*              : Rev 15.7.22  No.15_024 請求業務改善対応 by 森川
 '*              : Rev 15.8.19  No.15_024 請求業務改善(二次) 検索条件追加、請求マスタ履歴保持対応 by 森川
 '*              : Rev 19.9.24  No.18_015 軽減税率対応(s-57)  by 吉村
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 'デバッグログ用
 agblnDebugMode = False
@@ -98,9 +99,9 @@ function asCloseWin()
 function ajButtonOn()
 {
 	<%if CStr(Request("hidWebFlg"))<>"1" then %>
-	window.opener.parent.fraCommand.imgHakko.disabled=false;
+	window.opener.parent.fraCommand.imgHakko.removeAttribute("disabled");
 	window.opener.parent.fraCommand.imgHakko.src="images/Hakko.gif";
-	window.opener.parent.fraCommand.imgSaihakko.disabled=false;
+	window.opener.parent.fraCommand.imgSaihakko.removeAttribute("disabled");
 	window.opener.parent.fraCommand.imgSaihakko.src="images/saihakko.gif";
 	<%end if%>
 	if (<%=Request("hidHakkoKbn")%> == 1){
@@ -111,9 +112,9 @@ function ajButtonOn()
 function ajButtonOn2()
 {
 	<%if CStr(Request("hidWebFlg"))<>"1" then %>
-	window.opener.parent.fraCommand.imgHakko.disabled=true;
+	window.opener.parent.fraCommand.imgHakko.setAttribute("disabled", true);
 	window.opener.parent.fraCommand.imgHakko.src="images/hakko_disable.gif";
-	window.opener.parent.fraCommand.imgSaihakko.disabled=true;
+	window.opener.parent.fraCommand.imgSaihakko.setAttribute("disabled", true);
 	window.opener.parent.fraCommand.imgSaihakko.src="images/saihakko_disable.gif";
 	<%end if%>
 	if (<%=Request("hidHakkoKbn")%> == 1){

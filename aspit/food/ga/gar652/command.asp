@@ -8,11 +8,11 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: コマンド画面を表示
-'*  備考　　　　　: FCザー用
-'*  更新履歴　	  : 2007/09/12 Rev 7.9.12 新規作成  by 田村
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        : FCザー用
+'*  更新履歴    : 2007/09/12 Rev 7.9.12 新規作成  by 田村
+'*              : Rev 21.12.9  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No2 by 吉村
 '************************************************************************
 %>
 <html>
@@ -29,13 +29,13 @@ history.forward();
 //コマンドボタン動作処理
 function afPreview1()
 {
-	if (imgKensaku.disabled==false){
+	if (imgKensaku.hasAttribute("disabled") == false){
 		document.imgKensaku.src="../images/preview_on.gif";
 	}
 }
 function afPreview2()
 {
-	if (imgKensaku.disabled==false){
+	if (imgKensaku.hasAttribute("disabled") == false){
 		document.imgKensaku.src="../images/preview.gif";
 	}
 }
@@ -65,7 +65,7 @@ function afAskEnd()
 
 function afPreview()
 {
-	document.imgKensaku.disabled=true;
+	document.imgKensaku.setAttribute("disabled", true);
 	document.imgKensaku.src="../images/preview_disable.gif";
 	parent.fraKensaku.asjSetCookie();
 	parent.fraKensaku.frmKensaku.action='../gar650/crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');

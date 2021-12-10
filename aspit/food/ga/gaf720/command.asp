@@ -1,11 +1,12 @@
-<%@ Language=VBScript %><% Option Explicit %>
+<%@ Language=VBScript %>
+<% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 画面表示
-'*  備考　　　　　:
-'*  更新履歴　	  : 2008/04/22 Rev 8.4.22 新規作成  by 大庭
+'*  ファイル名  : command.asp
+'*  機能概要    : 画面表示
+'*  備考        :
+'*  更新履歴    : 2008/04/22 Rev 8.4.22 新規作成  by 大庭
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <%
@@ -25,28 +26,34 @@
 	//ブラウザの戻るボタンを無効化
 	history.forward();
 		
+
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afKensaku1()
 {
-	if (document.imgKensaku.disabled==false){
+	if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/kensakukaishi_on.gif";
 	}
 }
 function afKensaku2()
 {
-	if (document.imgKensaku.disabled==false){
+	if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/kensakukaishi.gif";
 	}
 }
 function afKoushin1()
 {
-	if (document.imgKoushin.disabled==false){
+	if (afIsEnabled(document.imgKoushin)) {
 		document.imgKoushin.src="../images/Koushin_on.gif";
 	}
 }
 function afKoushin2()
 {
-	if (document.imgKoushin.disabled==false){
+	if (afIsEnabled(document.imgKoushin)) {
 		document.imgKoushin.src="../images/Koushin.gif";
 	}
 }
@@ -109,9 +116,9 @@ function afjClkKoushin(){
 function asjDisable(){
 
 	imgKensaku.src="../images/kensakukaishi_disable.gif"
-	imgKensaku.disabled=true;
+	imgKensaku.setAttribute("disabled", true);
 	imgKoushin.src="../images/koushin_disable.gif"
-	imgKoushin.disabled=true;	
+	imgKoushin.setAttribute("disabled", true);
 }
 
 -->
