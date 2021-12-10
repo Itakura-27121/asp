@@ -4,7 +4,7 @@
 '*  機能概要    : 明細画面JavaScript関数
 '*  備考        :
 '*  更新履歴    : Rev 11.6.10 新規作成 by 橋本
-'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11 by 吉村
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11&21&23 by 吉村
 '************************************************************************
 
 Sub asCreateMeisaiJavascript()
@@ -14,7 +14,7 @@ Sub asCreateMeisaiJavascript()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 11.6.10 新規作成 by 橋本
-'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11 by 吉村
+'*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11&21&23 by 吉村
 '************************************************************************
 	Call cfChgStrToNum
   Call cfChgNumToStr
@@ -32,7 +32,7 @@ Sub asCreateMeisaiJavascript()
   {
     if(cfEqDeviceType(G_CON_DEVICE_PC))
     {
-      if(event.keyCode == 13)
+      if(cfIsKeyPressEnter(event))
       {
         //当年平均売上金額でEnterが押された場合
         if((event.srcElement.id).indexOf("txtUriage_This") != -1)
@@ -91,7 +91,6 @@ Sub asCreateMeisaiJavascript()
   function afjUriage_ThisProc(xRow)
   {
     var xIdx;
-    var xWkData;
     var xLen;
     var xStr;
 
@@ -104,7 +103,6 @@ Sub asCreateMeisaiJavascript()
     //当年平均売上のチェック処理
     if(document.frmMeisai.txtUriage_This[xRow].value != 0)
     {
-  	  xWkData = frmMeisai.txtUriage_This[xRow].value;
   	  frmMeisai.txtUriage_This[xRow].value = frmMeisai.txtUriage_This[xRow].value.split(",").join("");
   	  
   	  //半角全角スペースを削除
@@ -120,8 +118,8 @@ Sub asCreateMeisaiJavascript()
   	    document.frmSearch.hidInputChk.value = 1;
   	    document.frmMeisai.hidInputChk.value = 1;
   	    
-  	    //値を戻す
-  	    frmMeisai.txtUriage_This[xRow].value = xWkData;
+  	    //0を設定
+  	    frmMeisai.txtUriage_This[xRow].value = 0;
   	    //エラーメッセージ
   	    alert(MSG_ERR004);
   	    
@@ -132,6 +130,7 @@ Sub asCreateMeisaiJavascript()
   	    setTimeout(function(){document.frmMeisai.txtUriage_This[xRow].focus();}, 200);
   	    <% End If %>
   	    
+  	    frmMeisai.txtUriage_This[xRow].select();
   	    return false;
   	  }
   	   
@@ -141,6 +140,9 @@ Sub asCreateMeisaiJavascript()
   	    //入力チェックエラーフラグ設定
   	    document.frmSearch.hidInputChk.value = 1;
   	    document.frmMeisai.hidInputChk.value = 1;
+  	    
+  	    //0を設定
+  	    frmMeisai.txtUriage_This[xRow].value = 0;
   	    //エラーメッセージ
   	    alert(cfReplaceMessage(MSG_ERR005,"9"));
   	    
@@ -151,12 +153,16 @@ Sub asCreateMeisaiJavascript()
   	    setTimeout(function(){document.frmMeisai.txtUriage_This[xRow].focus();}, 200);
   	    <% End If %>
   	    
+  	    frmMeisai.txtUriage_This[xRow].select();
   	    return false;
   	  }
       
       //全角⇒半角へ変換
   	  if(!csFuncToHankaku(document.frmMeisai.txtUriage_This[xRow]))
   	  {
+  	    //0を設定
+  	    frmMeisai.txtUriage_This[xRow].value = 0;
+  	    
   	    //入力チェックエラーフラグ設定
   	    document.frmSearch.hidInputChk.value = 1;
   	    document.frmMeisai.hidInputChk.value = 1;
@@ -168,6 +174,7 @@ Sub asCreateMeisaiJavascript()
   	    setTimeout(function(){document.frmMeisai.txtUriage_This[xRow].focus();}, 200);
   	    <% End If %>
   	    
+  	    frmMeisai.txtUriage_This[xRow].select();
   	    return false;
   	  }
   	  
@@ -177,6 +184,9 @@ Sub asCreateMeisaiJavascript()
   	    //入力チェックエラーフラグ設定
   	    document.frmSearch.hidInputChk.value = 1;
   	    document.frmMeisai.hidInputChk.value = 1;
+  	    
+  	    //0を設定
+  	    frmMeisai.txtUriage_This[xRow].value = 0;
   	    //エラーメッセージ
   	    alert(cfReplaceMessage(MSG_ERR006,"0"));
   	    
@@ -187,12 +197,16 @@ Sub asCreateMeisaiJavascript()
   	    setTimeout(function(){document.frmMeisai.txtUriage_This[xRow].focus();}, 200);
   	    <% End If %>
   	    
+  	    frmMeisai.txtUriage_This[xRow].select();
   	    return false;
   	  }
   	  
   	  //その他チェック
   	  if(!afIsNumeric(document.frmMeisai.txtUriage_This[xRow].value,9,0))
   	  {
+  	    //0を設定
+  	    frmMeisai.txtUriage_This[xRow].value = 0;
+  	    
   	    //入力チェックエラーフラグ設定
   	    document.frmSearch.hidInputChk.value = 1;
   	    document.frmMeisai.hidInputChk.value = 1;
@@ -204,6 +218,7 @@ Sub asCreateMeisaiJavascript()
   	    setTimeout(function(){document.frmMeisai.txtUriage_This[xRow].focus();}, 200);
   	    <% End If %>
   	    
+  	    frmMeisai.txtUriage_This[xRow].select();
   	    return false;
   	  }
   	}

@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 21.8.11 default.asp -->
+<!-- Rev 21.12.9 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -13,7 +13,8 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 15.1.28  [M_大分類]が削除された食材は取得しないように変更等 By 森川
 '*              : Rev 16.4.6   No.16_013 本部発注入力 新受発注対応 新規作成 by 吉村
 '*              : Rev 20.3.5   No.87 小数発注制御の改修（s-1043） By 西野
-'*              : Rev 21.8.11  No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾  
+'*              : Rev 21.8.11  No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾
+'*              : Rev 21.12.9  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../thf040/include_default.asp"-->

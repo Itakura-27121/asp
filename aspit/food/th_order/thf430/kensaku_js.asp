@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 16.5.11  No.16_007 ホンダ開発 新規作成 by 吉村
 '*              : Rev 17.7.26  No.17_042  ソフメリ発注データ取込時のキー項目 by 力久
 '*              : Rev 17.10.4  No.17_060 ソフメリ連携利用時の発注入力画面の検索条件追加(s-749) by 吉村
+'*              : Rev 21.12.9  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '************************************************************************
 
 
@@ -20,6 +21,7 @@ Sub asCreateJavascriptHtml_Kensaku()
 '*  更新履歴    : Rev 16.5.11  No.16_007 ホンダ開発 新規作成 by 吉村
 '*              : Rev 17.7.26  No.17_042  ソフメリ発注データ取込時のキー項目 by 力久
 '*              : Rev 17.10.4  No.17_060 ソフメリ連携利用時の発注入力画面の検索条件追加(s-749) by 吉村
+'*              : Rev 21.12.9  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '************************************************************************
     
     '-----------------------------------------------------------------------------------
@@ -186,7 +188,7 @@ $(function(){
     $(document).on("change", "#dateHacchuSouteibi_Y, #dateHacchuSouteibi_M, #dateHacchuSouteibi_D", apHacchuSouteibi.setWeekName);
     <%'明細編集'%>
     $(document).on("keydown", "#tblMeisai_Meisai input.curHacchuAmount", function(e){
-        if (e.keyCode == 13) {
+        if (cfIsKeyPressEnter(e)) {
             <%'Enter押下時'%>
             var $curHacchuAmount = $("#tblMeisai_Meisai input.curHacchuAmount");
             var xNextIdx = $curHacchuAmount.index(this) + 1;

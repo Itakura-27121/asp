@@ -7,12 +7,13 @@
 <!--#INCLUDE FILE="./kensaku_js.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　: kensaku.asp
-'*  機能概要　　: 検索条件を表示
-'*  備考　　　　:
-'*  更新履歴　　: Rev 11.7.5   新規作成 by 橋本
-'*          　　: Rev 11.11.22 管理者ログイン時のバグ対応　by 土井
-'*            　: Rev 16.12.9  店舗ログイン時、MT_店舗選択表示の先頭行店舗を参照するバグ修正 by tamura
+'*  ファイル名  : kensaku.asp
+'*  機能概要    : 検索条件を表示
+'*  備考        :
+'*  更新履歴    : Rev 11.7.5   新規作成 by 橋本
+'*              : Rev 11.11.22 管理者ログイン時のバグ対応　by 土井
+'*              : Rev 16.12.9  店舗ログイン時、MT_店舗選択表示の先頭行店舗を参照するバグ修正 by tamura
+'*              : Rev 21.12.7  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '************************************************************************
 
 '変数宣言
@@ -556,11 +557,12 @@ End Function
 
 Sub asMakeKensakuHTML()
 '************************************************************************
-'*  関数名　　: Sub asMakeKensakuHTML() 
-'*  機能概要　: HTML文作成
-'*  引数　　　: 無し
-'*  備考　　　:
-'*  更新履歴　: Rev 11.7.5 新規作成 by 橋本
+'*  関数名      : Sub asMakeKensakuHTML() 
+'*  機能概要    : HTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev 11.7.5 新規作成 by 橋本
+'*              : Rev 21.12.7  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '************************************************************************
   '検索画面用Javascript作成
   Call asCreateKensakuJavascript()
@@ -602,7 +604,7 @@ Sub asMakeKensakuHTML()
         <td class="cell_field cell_select_field">
         <% '管理者ログイン時
            If Trim(CStr(Session("ComType"))) = CON_ASPIT Then %>
-          <input type="text" id="idFromYear" name="selYear" class="txtNum5" maxlength="4" onchange="afjGetYoubi()" onkeydown="if(event.keyCode == 13){return false;}" 
+          <input type="text" id="idFromYear" name="selYear" class="txtNum5" maxlength="4" onchange="afjGetYoubi()" onkeydown="if(cfIsKeyPressEnter(event)){return false;}" 
                 value="<% If apStrSelYear <> "" Then Response.Write(apStrSelYear) Else Response.Write Left(apStrSysDate,4) End If %>">
         <% Else %>
           <select id="idFromYear" name="selYear" class="selNum5" onchange="afjGetYoubi()">
@@ -735,11 +737,12 @@ End Sub
 
 Sub asMakeKensakuHTMLForSmartPhone()
 '************************************************************************
-'*  関数名　　: Sub asMakeKensakuHTMLForSmartPhone() 
-'*  機能概要　: HTML文作成
-'*  引数　　　: 無し
-'*  備考　　　:
-'*  更新履歴　: Rev 11.7.5 新規作成 by 橋本
+'*  関数名      : Sub asMakeKensakuHTMLForSmartPhone() 
+'*  機能概要    : HTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev 11.7.5 新規作成 by 橋本
+'*              : Rev 21.12.7  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '************************************************************************
   '検索画面用Javascript作成
   Call asCreateKensakuJavascript()
@@ -785,7 +788,7 @@ Sub asMakeKensakuHTMLForSmartPhone()
         <td class="cell_field cell_select_field">
         <% '管理者ログイン時
         If Trim(CStr(Session("ComType"))) = CON_ASPIT Then %>
-          <input type="text" id="idFromYear" name="selYear" class="txtNum5" maxlength="4" onchange="afjGetYoubi()" onkeydown="if(e.keyCode == 13){return false;}"
+          <input type="text" id="idFromYear" name="selYear" class="txtNum5" maxlength="4" onchange="afjGetYoubi()" onkeydown="if(cfIsKeyPressEnter(e)){return false;}"
                  value="<% If apStrSelYear <> "" Then Response.Write(apStrSelYear) Else Response.Write Left(apStrSysDate,4) End If %>">
         <% Else %>
           <select id="idFromYear" name="selYear" class="selNum5" onchange="afjGetYoubi()">

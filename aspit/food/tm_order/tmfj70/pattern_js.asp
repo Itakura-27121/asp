@@ -10,6 +10,7 @@ Sub asCreateJavascriptHtml_Pattern()
 '*  引数        : 無し
 '*  備考        : tmfi50をもとに新規作成 (tmfj70が標準。tmfi50はアメイズ専用)
 '*  更新履歴    : Rev 15.1.6 新規作成  by 藤本
+'*              : Rev 21.12.9  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -93,7 +94,7 @@ $(function(){
 	
 	
 	$("#strPatternName_Insert").keydown(function(e){
-		if( e.keyCode == 13){
+		if (cfIsKeyPressEnter(e)) {
 		//	$(img[name="imgInsert_Insert"]).click();
 			return false;
 		}

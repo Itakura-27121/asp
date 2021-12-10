@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 検索画面のJavaScript
 '*  備考        : 
 '*  更新履歴    : Rev 16.4.6   No.16_013 本部発注入力 新受発注対応 新規作成 by 吉村
+'*              : Rev 21.12.9  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '************************************************************************
 
 
@@ -16,6 +17,7 @@ Sub asCreateJavascriptHtml_Kensaku()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 16.4.6   No.16_013 本部発注入力 新受発注対応 新規作成 by 吉村
+'*              : Rev 21.12.9  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '************************************************************************
     
     '-----------------------------------------------------------------------------------
@@ -166,7 +168,7 @@ $(function(){
     $(document).on("change", "#strShiiresakiHaisou", asChangeShiiresakiHaisou);
     <%'コードによる食材検索(Enter押下時)'%>
     $("#strKigyoShokuzaiSearch").keydown(function(e) {
-        if (e.keyCode == 13) {
+        if (cfIsKeyPressEnter(e)) {
             asSearchShokuzaiByCode();
         }
     });
@@ -180,7 +182,7 @@ $(function(){
     $(document).on("click", "#idShokuzaiNameLink", asOpenPopupSafetyFoodLayer);
     <%'明細編集'%>
     $(document).on("keydown", "#tblMeisai_Meisai input.curHacchuAmount", function(e){
-        if (e.keyCode == 13) {
+        if (cfIsKeyPressEnter(e)) {
             <%'Enter押下時'%>
             var $curHacchuAmount = $("#tblMeisai_Meisai input.curHacchuAmount");
             var xNextIdx = $curHacchuAmount.index(this) + 1;

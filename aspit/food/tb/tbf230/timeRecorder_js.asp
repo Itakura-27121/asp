@@ -1,33 +1,35 @@
 <!-- timeRecorder_js.asp -->
 <%
 '************************************************************************
-'*	ファイル名　: timeRecorder_js.asp
-'*  機能概要　　: タイムレコーダー画面のJavaScript関数
-'*  備考　　　　:
-'*  更新履歴　　: Rev 12.2.6 新規作成 by 神田
-'*  　　　　　　: Rev 12.8.2 ボタン名称改善＆800×600サイズ対応 by 神田
-'*				: Rev 12.11.21 iOS6,Android4対応 by 高木
-'*  　　        : Rev 14.7.14 打刻端数処理の個別化、出勤(予定)者一覧表示内容変更対応 by 内田
+'*  ファイル名  : timeRecorder_js.asp
+'*  機能概要    : タイムレコーダー画面のJavaScript関数
+'*  備考        :
+'*  更新履歴    : Rev 12.2.6 新規作成 by 神田
+'*              : Rev 12.8.2 ボタン名称改善＆800×600サイズ対応 by 神田
+'*              : Rev 12.11.21 iOS6,Android4対応 by 高木
+'*              : Rev 14.7.14 打刻端数処理の個別化、出勤(予定)者一覧表示内容変更対応 by 内田
 '*              : Rev 15.6.22 デバイス判定対応 by 吉村
 '*              : Rev 17.9.11 No.17_053 iPadタイムレコーダー利用時の揺れ防止(s-745) by 吉村み
 '*              : Rev 18.2.11 No.17_053  -ボタン長押しによるスクロール対応 by 高木
 '*              : Rev 18.12.26 No.18_046  勤怠データ移行プログラム構築(s-885) by 力久
+'*              : Rev 21.12.7  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '************************************************************************
 %>
 
 <%
 Sub asJavaScript_timeRecorder()
 '************************************************************************
-'*  関数名　　: Sub asJavaScript_timeRecorder()
-'*  機能概要　: タイムレコーダー部のJavaScript関数
-'*  引数　　　: 無し
-'*  備考　　　: 
-'*  更新履歴　: Rev 12.2.6 新規作成 by 神田
-'*			  : Rev 12.11.21 iOS6,Android4対応 by 高木
-'*  　　      : Rev 14.7.14 打刻端数処理の個別化、出勤(予定)者一覧表示内容変更対応 by 内田
-'*            : Rev 15.6.22 デバイス判定対応（cfGetDeviceType→cfEqDeviceType） by 吉村
-'*            : Rev 18.2.11 No.17_053  -ボタン長押しによるスクロール対応 by 高木
-'*            : Rev 18.12.26 No.18_046  勤怠データ移行プログラム構築(s-885) by 力久
+'*  関数名      : Sub asJavaScript_timeRecorder()
+'*  機能概要    : タイムレコーダー部のJavaScript関数
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 12.2.6 新規作成 by 神田
+'*              : Rev 12.11.21 iOS6,Android4対応 by 高木
+'*              : Rev 14.7.14 打刻端数処理の個別化、出勤(予定)者一覧表示内容変更対応 by 内田
+'*              : Rev 15.6.22 デバイス判定対応（cfGetDeviceType→cfEqDeviceType） by 吉村
+'*              : Rev 18.2.11 No.17_053  -ボタン長押しによるスクロール対応 by 高木
+'*              : Rev 18.12.26 No.18_046  勤怠データ移行プログラム構築(s-885) by 力久
+'*              : Rev 21.12.7  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -199,7 +201,7 @@ $(function(){
 	//従業員CDテキストEnter押下処理
 	if (document.frmMain.txtSearchJugyouin){
 		$('#idTxtSearchJugyouin').keydown(function(e){
-			if (e.keyCode == 13){
+			if (cfIsKeyPressEnter(event)){
 				//Enter押下時
 				if (document.frmMain.txtSetPassWord){
 					//パスワードが存在する場合、パスワードにフォーカスセット
@@ -215,7 +217,7 @@ $(function(){
 	//パスワードテキストEnter押下処理
 	if (document.frmMain.txtSetPassWord){
 		$('#idTxtSetPassWord').keydown(function(e){
-			if (e.keyCode == 13){
+			if (cfIsKeyPressEnter(event)){
 				//Enter押下時、検索実行
 				$('#idImgJugyouinSearch').click();
 			}

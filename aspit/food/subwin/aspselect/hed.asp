@@ -558,14 +558,13 @@ end sub
 <%
 Sub asCreateJavascriptHtml()
 '************************************************************************
-'*  関数名　　: Sub asCreateJavascriptHtml() 
-'*  版数　　　: 001
-'*  機能概要　: Javascriptの読み込み
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2017/02/20 Rev 17.2.20 管理者画面の企業・仕入先・メーカー検索画面のレスポンス改善  by 酒匂
-'*          　: Rev 17.4.4 オートコンプリート対応 by tamura
+'*  関数名      : Sub asCreateJavascriptHtml() 
+'*  機能概要    : Javascriptの読み込み
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2017/02/20 Rev 17.2.20 管理者画面の企業・仕入先・メーカー検索画面のレスポンス改善  by 酒匂
+'*              : Rev 17.4.4 オートコンプリート対応 by tamura
+'*              : Rev 21.12.7  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '************************************************************************
 	'--------------------------------------------------
 	' 全機能共通JS
@@ -635,19 +634,14 @@ Sub asCreateJavascriptHtml()
     }
     
     //Enterキー押下時の処理
-    var xKeyCode = 0
+    var xKeyEvent = "";
     function asOnEnter_KeyDown(vObj) {
-        xKeyCode = window.event.keyCode
+        xKeyEvent = window.event.key;
     }
     function asOnEnter(vObj) {
-        if (window.event.keyCode == 13 && window.event.keyCode == xKeyCode) {
-            asSearch()
-            xKeyCode = 0
-        } else {
-            if (window.event.keyCode == 13 && xKeyCode == 0) {
-                asSearch()
-                xKeyCode = 0
-            }
+        if (window.event.key === "Enter" && (window.event.key == xKeyEvent || xKeyEvent == "")) {
+            asSearch();
+            xKeyEvent = "";
         }
     }
         

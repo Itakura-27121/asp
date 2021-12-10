@@ -7,6 +7,7 @@
  * 改修時の変更ファイル検出用（リリース済のものは時々消すこと）
  *
  * @version  Rev 21.10.27 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
+ * @version  Rev 21.12.7  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
  *
  ************************************************************************/
 
@@ -216,18 +217,16 @@ function cfGetBrowserType(){
 /************************************************************************
  *  JS関数名    : cfIsKeyPressEnter
  *  機能概要    : 押されたキーがEnterか否か判定して返却する。
- *  引数        : vEvt : キーイベント
+ *  引数        : event : キーイベント
  *  戻り値      : Enterの場合true
- *  備考        : 
+ *  備考        : event.keyCodeは非推奨のためkeyに変更
  ************************************************************************/
-function cfIsKeyPressEnter(vEvt) {
-    var keyCode;
-    if (vEvt) {
-        keyCode = vEvt.keyCode;
+function cfIsKeyPressEnter(event) {
+    if (event && event.key === "Enter") {
+        return true;
     } else {
-        keyCode = event.keyCode;
+        return false;
     }
-    return (keyCode == 10 || keyCode == 13);
 }
 
 

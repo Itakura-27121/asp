@@ -1,12 +1,13 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
+<!-- Revision 21.12.9 -->
 <%
 '************************************************************************
-'*  ファイル名　　: entry.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 単価設定画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2010/06/01 Rev 10.6.1 新規作成 by宮本
+'*  ファイル名  : entry.asp
+'*  機能概要    : 単価設定画面を表示
+'*  備考        :
+'*  更新履歴    : 2010/06/01 Rev 10.6.1 新規作成 by宮本
+'*              : Rev 21.12.9  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '************************************************************************
 %>
 <%
@@ -27,7 +28,6 @@
 <META HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <META NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
 <TITLE>単価設定</TITLE>
-<!-- Revision 10.6.1 -->
 <LINK rel="StyleSheet" type="text/css" href="../<% = SUBWIN_STYLESHEET %>">
 
 <SCRIPT Language="JavaScript">
@@ -911,7 +911,7 @@ function asSubmitStop(e)
 {
     if(!e) var e = window.event;
     
-    if(e.keyCode == 13) {
+    if(e.key === "Enter") {
 		return false;
     }    
 }

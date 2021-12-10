@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.5   No.15_021 生産管理(ベーカリー店舗内向け) 新規作成 by 吉村
 '*              : Rev 16.5.24  追加対応（Enter遷移追加） by 吉村
+'*              : Rev 21.12.7  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '************************************************************************
 
 
@@ -18,6 +19,7 @@ Sub asCreateJavascriptHtml_Kensaku()
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.5   No.15_021 生産管理(ベーカリー店舗内向け) 新規作成 by 吉村
 '*              : Rev 16.5.24  追加対応（Enter遷移追加） by 吉村
+'*              : Rev 21.12.7  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '************************************************************************
     
     '-----------------------------------------------------------------------------------
@@ -189,25 +191,25 @@ $(function(){
     
     <%'Enter遷移(持込み数)'%>
     $(document).on("keydown", "#tblMenuMeisai_Meisai input.txtMochikomiAmount", function(e) {
-        if (e.keyCode == 13) {asOnEnterAmountText(this, "#tblMenuMeisai_Meisai input.txtMochikomiAmount");}
+        if (cfIsKeyPressEnter(e)) {asOnEnterAmountText(this, "#tblMenuMeisai_Meisai input.txtMochikomiAmount");}
     });
     for (var xIdxTimeRange = 1; xIdxTimeRange <= 9; xIdxTimeRange++) {
         <%'Enter遷移(生産数)'%>
         $(document).on("keydown", "#tblMenuMeisai_Meisai input.txtSeisanAmount" + xIdxTimeRange, (function(vIdxTimeRange) {
             return function(e) {
-                if (e.keyCode == 13) {asOnEnterAmountText(this, "#tblMenuMeisai_Meisai input.txtSeisanAmount" + vIdxTimeRange);}
+                if (cfIsKeyPressEnter(e)) {asOnEnterAmountText(this, "#tblMenuMeisai_Meisai input.txtSeisanAmount" + vIdxTimeRange);}
             };
         })(xIdxTimeRange));
         <%'Enter遷移(鉄板数)'%>
         $(document).on("keydown", "#tblMenuMeisai_Meisai input.txtTeppanAmount" + xIdxTimeRange, (function(vIdxTimeRange) {
             return function(e) {
-                if (e.keyCode == 13) {asOnEnterAmountText(this, "#tblMenuMeisai_Meisai input.txtTeppanAmount" + vIdxTimeRange);}
+                if (cfIsKeyPressEnter(e)) {asOnEnterAmountText(this, "#tblMenuMeisai_Meisai input.txtTeppanAmount" + vIdxTimeRange);}
             };
         })(xIdxTimeRange));
     }
     <%'Enter遷移(持出し数)'%>
     $(document).on("keydown", "#tblMenuMeisai_Meisai input.txtMochidashiAmount", function(e) {
-        if (e.keyCode == 13) {asOnEnterAmountText(this, "#tblMenuMeisai_Meisai input.txtMochidashiAmount");}
+        if (cfIsKeyPressEnter(e)) {asOnEnterAmountText(this, "#tblMenuMeisai_Meisai input.txtMochidashiAmount");}
     });
     
     <%'カレンダーの設定 '%>
@@ -759,6 +761,7 @@ function asOnEnterAmountText(vObj, vSelector) {
 '*  引数        : vRow : 行INDEX
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.5   No.15_021 生産管理(ベーカリー店舗内向け) 新規作成 by 吉村
+'*              : Rev 21.12.7  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '************************************************************************
 %>
 function asOnChangeMochikomiAmount(vRow) {
@@ -766,9 +769,11 @@ function asOnChangeMochikomiAmount(vRow) {
     <%'入力チェック（数値チェック(4,0)、マイナスチェック）'%>
     var $xObj = $("#txtMochikomiAmount_" + vRow);
     if (!cfValidateIsNumeric2_jQueryObj($xObj, 4, 0)) {
+        $xObj.val("");
         return;
     }
     if (!cfValidateMinus_jQueryObj($xObj)) {
+        $xObj.val("");
         return;
     }
     if (apCaluculateTable.arrRecords[vRow][xColId] === 0 && $xObj.val() === "") {
@@ -790,6 +795,7 @@ function asOnChangeMochikomiAmount(vRow) {
 '*              : vRow          : 行INDEX
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.5   No.15_021 生産管理(ベーカリー店舗内向け) 新規作成 by 吉村
+'*              : Rev 21.12.7  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '************************************************************************
 %>
 function asOnChangeSeisanAmount(vIdxTimeRange, vRow) {
@@ -797,9 +803,11 @@ function asOnChangeSeisanAmount(vIdxTimeRange, vRow) {
     <%'入力チェック（数値チェック(4,0)、マイナスチェック）'%>
     var $xObj = $("#txtSeisanAmount" + vIdxTimeRange + "_" + vRow);
     if (!cfValidateIsNumeric2_jQueryObj($xObj, 4, 0)) {
+        $xObj.val("");
         return;
     }
     if (!cfValidateMinus_jQueryObj($xObj)) {
+        $xObj.val("");
         return;
     }
     if (apCaluculateTable.arrRecords[vRow][xColId] === 0 && $xObj.val() === "") {
@@ -828,6 +836,7 @@ function asOnChangeSeisanAmount(vIdxTimeRange, vRow) {
 '*              : vRow          : 行INDEX
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.5   No.15_021 生産管理(ベーカリー店舗内向け) 新規作成 by 吉村
+'*              : Rev 21.12.7  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '************************************************************************
 %>
 function asOnChangeTeppanAmount(vIdxTimeRange, vRow) {
@@ -835,9 +844,11 @@ function asOnChangeTeppanAmount(vIdxTimeRange, vRow) {
     <%'入力チェック（数値チェック(3,0)、マイナスチェック）'%>
     var $xObj = $("#txtTeppanAmount" + vIdxTimeRange + "_" + vRow);
     if (!cfValidateIsNumeric2_jQueryObj($xObj, 3, 0)) {
+        $xObj.val("");
         return;
     }
     if (!cfValidateMinus_jQueryObj($xObj)) {
+        $xObj.val("");
         return;
     }
     if (apCaluculateTable.arrRecords[vRow][xColId] === 0 && $xObj.val() === "") {
@@ -858,6 +869,7 @@ function asOnChangeTeppanAmount(vIdxTimeRange, vRow) {
 '*  引数        : vRow : 行INDEX
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.5   No.15_021 生産管理(ベーカリー店舗内向け) 新規作成 by 吉村
+'*              : Rev 21.12.7  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '************************************************************************
 %>
 function asOnChangeMochidashiAmount(vRow) {
@@ -865,9 +877,11 @@ function asOnChangeMochidashiAmount(vRow) {
     <%'入力チェック（数値チェック(4,0)、マイナスチェック）'%>
     var $xObj = $("#txtMochidashiAmount_" + vRow);
     if (!cfValidateIsNumeric2_jQueryObj($xObj, 4, 0)) {
+        $xObj.val("");
         return;
     }
     if (!cfValidateMinus_jQueryObj($xObj)) {
+        $xObj.val("");
         return;
     }
     if (apCaluculateTable.arrRecords[vRow][xColId] === 0 && $xObj.val() === "") {
