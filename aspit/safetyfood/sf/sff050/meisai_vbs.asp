@@ -158,6 +158,26 @@ Function afInitialize_Meisai()
 	'--------------------------------------------------
 	' 明細表示用情報を取得(表示区分によってSQLを変更)
 	'--------------------------------------------------
+    'UM_K会計単位マスタ.予備エリア1を取得
+    Dim apstrMKaikeiTanniYobiEria
+    xParameterList.Clear
+	xSql = ""
+    xSql = xSql & "   SELECT UM_K会計単位マスタ.予備エリア1"
+	xSql = xSql & "   FROM UM_Kユーザーマスタ LEFT JOIN UM_K会計単位マスタ WITH(NOLOCK)"
+    xSql = xSql & "   ON UM_Kユーザーマスタ.会計単位 = UM_K会計単位マスタ.会計単位"
+    xSql = xSql & "   WHERE UM_Kユーザーマスタ.仕入先CD = " & CLng(Session("Wk_ComCd"))
+    xSql = xSql & "   AND ユーザーID = '"& CStr(Session("SSOLogonID")) & "'"
+    'SQL実行
+	Select Case cfMkArraySearchData_Param(xSql, xParameterList, xTempCnt, xTempTbl, "afInitialize_Meisai(meisai_vbs.asp)", SESSION("PROCID"), apblnConst_DebugMode)
+		Case SQL_NG
+			agintDefault_ErrCd = 99
+			Call csOutputLogTxt(err.number, "afInitialize_Meisai(meisai_vbs.asp):" & err.Description & "【SQL】" & xSql, "Error", SESSION("PROCID"))	
+			Set xParameterList = Nothing
+			Exit Function
+		Case SQL_SUCCESS
+			apstrMKaikeiTanniYobiEria = xTempTbl(0, 0)
+	End Select
+
 	xParameterList.Clear
 	xSql = ""
 	Select Case CInt(Trim(CStr(Request("hidMeisaiKubun"))))
@@ -322,8 +342,12 @@ Function afInitialize_Meisai()
 			xSql = xSql & "  LEFT JOIN"
 			xSql = xSql & "       UM_K要注意仕入先商品 WITH(NOLOCK)"
             xSql = xSql & "    ON UM_K商品マスタ基本属性部.仕入先CD = UM_K要注意仕入先商品.仕入先CD"
-            xSql = xSql & "   AND UM_K要注意仕入先商品.会計単位 = (CASE WHEN UM_K会計単位マスタ.予備エリア1 = '' THEN '' ELSE UM_K会計単位マスタ.会計単位 END)"
-			xSql = xSql & "   AND UM_K商品マスタ基本属性部.国分商品コード = UM_K要注意仕入先商品.商品コード"
+            If apstrMKaikeiTanniYobiEria = "" Then 
+				xSql = xSql & "   AND UM_K要注意仕入先商品.会計単位 = ''"
+			Else
+				xSql = xSql & "   AND UM_K要注意仕入先商品.会計単位 = UM_K会計単位マスタ.会計単位"
+			End If
+            xSql = xSql & "   AND UM_K商品マスタ基本属性部.国分商品コード = UM_K要注意仕入先商品.商品コード"
             xSql = xSql & "  LEFT JOIN"
 			xSql = xSql & "       MNT_注意アイコン管理 WITH(NOLOCK)"
 			xSql = xSql & "    ON MNT_注意アイコン管理.管理コード = UM_K要注意仕入先商品.予備フラグ1"
