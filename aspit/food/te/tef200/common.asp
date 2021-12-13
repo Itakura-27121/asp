@@ -1027,7 +1027,7 @@ On Error Resume Next
 		xSql = xSql & ", "  & xData(22,0)
 		xSql = xSql & ", '" & xData(23,0) & "' "
 		If Not vRiyuFlag Then
-			xSql = xSql & ", '" & xData(24,0) & "' "
+			xSql = xSql & ", '" & xData(25,0) & "' "
 		Else
 			xSql = xSql & ", '" & apstrUpdateData(P_CON_UPDATE_COMMENT ,xIdx) & "' "
 		End If
