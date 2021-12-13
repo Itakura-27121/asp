@@ -1,19 +1,20 @@
-<%@ Language=VBScript %><% Option Explicit %>
+<%@ Language=VBScript %>
+<% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　　: meisai.asp
-'*  版数　　　　　: 002
-'*  機能概要　　　: ???a?`?[?I???×?a?E?d?i?￢
-'*  備考　　　　　:
-'*  更新履歴　　　: 2000/12/01 Ver 001 版数を001とする  by 志藤
-'*	　　　　　　　: 2001/04/17 Ver 002 METAA，T?I?E?u?I?X?@by 林田
-'*	　　　　　　　: 2001/04/26 Ver 003 ?d???E?X?U?d?C?A	?@by 志藤
-'*	　　　　　　　: 2005/04/25 Ver 004 科目対応  by toho大森
-'*	　　　　　　　: 2005/10/18 Rev 5.10.19 客注対応 by 安倍
-'*      　　　　　: 2010/04/06 Rev 10.4.6 SVF化対応 by 田坂
-'*                : 2011/02/10 Rev 11.2.10 納品明細書レイアウト変更対応 by M.Iiduka
-'*                : 2013/11/15 Rev 13.11.15 配送ﾊﾟﾀｰﾝ追加対応 by 酒匂
-'*                : 2014/10/17 Rev 14.10.17 件数部押下処理の修正 by 末永
+'*  ファイル名  : meisai.asp
+'*  機能概要    : ???a?`?[?I???×?a?E?d?i?￢
+'*  備考        :
+'*  更新履歴    : 2000/12/01 Ver 001 版数を001とする  by 志藤
+'*              : 2001/04/17 Ver 002 METAA，T?I?E?u?I?X?@by 林田
+'*              : 2001/04/26 Ver 003 ?d???E?X?U?d?C?A ?@by 志藤
+'*              : 2005/04/25 Ver 004 科目対応  by toho大森
+'*              : 2005/10/18 Rev 5.10.19 客注対応 by 安倍
+'*              : 2010/04/06 Rev 10.4.6 SVF化対応 by 田坂
+'*              : 2011/02/10 Rev 11.2.10 納品明細書レイアウト変更対応 by M.Iiduka
+'*              : 2013/11/15 Rev 13.11.15 配送ﾊﾟﾀｰﾝ追加対応 by 酒匂
+'*              : 2014/10/17 Rev 14.10.17 件数部押下処理の修正 by 末永
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <%
@@ -38,9 +39,9 @@
 history.forward();
 
 function ajPrevOn(){
-	parent.fraCommand.imgHakko.disabled=false;
+	parent.fraCommand.imgHakko.removeAttribute("disabled");
 	parent.fraCommand.imgHakko.src="../images/Hakko.gif";
-	parent.fraCommand.imgSaihakko.disabled=false;
+	parent.fraCommand.imgSaihakko.removeAttribute("disabled");
 	parent.fraCommand.imgSaihakko.src="../images/saihakko.gif";}
 
 var Win;
@@ -366,15 +367,14 @@ end sub
 <%
 Sub asEditHTML()
 '************************************************************************
-'*  関数名　　: Sub asEditHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 明細表示HTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2002/02/12 Ver 001 版数を001とする  by 高松
-'*            : 2013/11/15 Rev 13.11.15 配送ﾊﾟﾀｰﾝ追加対応 by 酒匂
-'*            : 2014/10/17 Rev 14.10.17 件数部押下処理の修正 by 末永
+'*  関数名      : Sub asEditHTML() 
+'*  機能概要    : 明細表示HTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2002/02/12 Ver 001 版数を001とする  by 高松
+'*              : 2013/11/15 Rev 13.11.15 配送ﾊﾟﾀｰﾝ追加対応 by 酒匂
+'*              : 2014/10/17 Rev 14.10.17 件数部押下処理の修正 by 末永
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 Dim apintIdx
 Dim apintCnt
@@ -665,13 +665,14 @@ function afMovePage(apHyoujiKensu,apintPage)
 
 function ajDisable(bMode)
 {
-	parent.fraCommand.imgHakko.disabled = bMode;
-	parent.fraCommand.imgSaihakko.disabled = bMode;
 	if(bMode) {
+		parent.fraCommand.imgHakko.setAttribute("disabled", true);
+		parent.fraCommand.imgSaihakko.setAttribute("disabled", true);
 		parent.fraCommand.imgHakko.src = "../images/hakko_disable.gif";
 		parent.fraCommand.imgSaihakko.src = "../images/saihakko_disable.gif";
-	}
-	else {
+	} else {
+		parent.fraCommand.imgHakko.removeAttribute("disabled");
+		parent.fraCommand.imgSaihakko.removeAttribute("disabled");
 		parent.fraCommand.imgHakko.src = "../images/hakko.gif";
 		parent.fraCommand.imgSaihakko.src = "../images/saihakko.gif";
 	}

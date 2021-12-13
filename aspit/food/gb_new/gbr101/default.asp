@@ -1,14 +1,16 @@
-<%@ Language=VBScript %><% Option Explicit %>
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<!--Revision 21.12.10 -->
 <%
 '************************************************************************
-'*  ファイル名　  : default.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 初期画面を表示
-'*  備考　　　　　: GBR100をコピー(FC対応)
-'*  更新履歴　	  : 2005/04/4 Ver 1.0.0 by nishimura
-'*                : 2008/01/11 Ver 8.1.11 新環境バグ対応＊asDisplayMsg追加 by 飯塚
-'*                : 2009/06/12 Ver 9.6.12 複数店舗選択機能追加、閉店店舗非表示対応 by 大庭
-'*                : 2010/2/24 Ver 10.2.24 帳票SVF対応、FCR・SVR対応 By 大庭
+'*  ファイル名  : default.asp
+'*  機能概要    : 初期画面を表示
+'*  備考        : GBR100をコピー(FC対応)
+'*  更新履歴    : 2005/04/4 Ver 1.0.0 by nishimura
+'*              : 2008/01/11 Ver 8.1.11 新環境バグ対応＊asDisplayMsg追加 by 飯塚
+'*              : 2009/06/12 Ver 9.6.12 複数店舗選択機能追加、閉店店舗非表示対応 by 大庭
+'*              : 2010/2/24 Ver 10.2.24 帳票SVF対応、FCR・SVR対応 By 大庭
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <%
@@ -19,7 +21,6 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 
 <html>
-<!--Revision 10.2.24 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

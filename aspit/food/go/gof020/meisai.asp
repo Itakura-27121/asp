@@ -8,12 +8,13 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　　: meisai.asp
-'*  機能概要　　　: 明細画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/02/20 Ver 001 版数を001とする  by t.tanaka
-'*  　　　　　　　: 2010/12/03 Rev 10.12.3 入金予定残不具合対応 by M.Iiduka
-'*  　　　　　　　: Rev 16.6.22 入金金額/振込手数料/調整金額を空にすると入金予定残額が計算できない不具合対応 by 森川
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 明細画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/02/20 Ver 001 版数を001とする  by t.tanaka
+'*              : 2010/12/03 Rev 10.12.3 入金予定残不具合対応 by M.Iiduka
+'*              : Rev 16.6.22 入金金額/振込手数料/調整金額を空にすると入金予定残額が計算できない不具合対応 by 森川
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 Dim apintKensu				'検索結果の1ページ表示件数
 Dim apintSerchHoukou		'検索方向(前のデータ・次のデータ)
@@ -55,13 +56,13 @@ history.forward(); //ブラウザの戻るボタンを無効化
 function CommandRedrawOK()
 {
 	parent.fraCommand.document.imgKousin.src="../images/koushin.gif";
-	parent.fraCommand.document.imgKousin.disabled=false;
+	parent.fraCommand.document.imgKousin.removeAttribute("disabled");
 }
 //検索実行後のコマンド画面の変更処理(検索データ無し)
 function CommandRedrawNone()
 {
 	parent.fraCommand.document.imgKousin.src="../images/koushin_disable.gif";
-	parent.fraCommand.document.imgKousin.disabled=true;
+	parent.fraCommand.document.imgKousin.setAttribute("disabled", true);
 }
 
 //-->

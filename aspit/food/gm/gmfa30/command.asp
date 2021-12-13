@@ -1,4 +1,5 @@
-<%@ Language=VBScript %><% Option Explicit %>
+<%@ Language=VBScript %>
+<% Option Explicit %>
 <%
 '************************************************************************
 ' INCLUDE 
@@ -7,11 +8,11 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : command.asp
-'*  版数　　　　　: 003
-'*  機能概要　　　: コマンド画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2004/01/23 Ver 001 版数を001とする  by 山村
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2004/01/23 Ver 001 版数を001とする  by 山村
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <html>
@@ -24,52 +25,64 @@
 //ブラウザの戻るボタンを無効化
 history.forward();
 
-//コマンドボタン動作処理
-function imgKensaku1(){
-	if (imgKensaku.disabled==false){
-		document.imgKensaku.src="../images/kensakukaishi_on.gif";}
-}
-function imgKensaku2(){
-	if (imgKensaku.disabled==false){
-		document.imgKensaku.src="../images/kensakukaishi.gif";}
-}
-function imgKoushin1(){
-	if (imgKoushin.disabled==false){
-		document.imgKoushin.src="../images/koushin_on.gif";}
-}
-function imgKoushin2(){
-	if (imgKoushin.disabled==false){
-		document.imgKoushin.src="../images/koushin.gif";}
-}
-function imgMenu1(){
-	document.imgMenu.src="../images/menu_on.gif";}
-function imgMenu2(){
-	document.imgMenu.src="../images/menu.gif";}
-function imgTop1(){
-	document.imgTop.src="../images/top_on.gif";}
-function imgTop2(){
-	document.imgTop.src="../images/top.gif";}
-function imgFukusya1(){
-	if (imgFukusya.disabled==false){
-		document.imgFukusya.src="../images/fukusya_on.gif";}
-}
-function imgFukusya2(){
-	if (imgFukusya.disabled==false){
-		document.imgFukusya.src="../images/fukusya.gif";}
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
 }
 
-function afAskEnd()
-{
+//コマンドボタン動作処理
+function imgKensaku1(){
+	if (afIsEnabled(document.imgKensaku)) {
+		document.imgKensaku.src="../images/kensakukaishi_on.gif";
+	}
+}
+function imgKensaku2(){
+	if (afIsEnabled(document.imgKensaku)) {
+		document.imgKensaku.src="../images/kensakukaishi.gif";
+	}
+}
+function imgKoushin1(){
+	if (afIsEnabled(document.imgKoushin)) {
+		document.imgKoushin.src="../images/koushin_on.gif";
+	}
+}
+function imgKoushin2(){
+	if (afIsEnabled(document.imgKoushin)) {
+		document.imgKoushin.src="../images/koushin.gif";
+	}
+}
+function imgMenu1(){
+	document.imgMenu.src="../images/menu_on.gif";
+}
+function imgMenu2(){
+	document.imgMenu.src="../images/menu.gif";
+}
+function imgTop1(){
+	document.imgTop.src="../images/top_on.gif";
+}
+function imgTop2(){
+	document.imgTop.src="../images/top.gif";
+}
+function imgFukusya1(){
+	if (afIsEnabled(document.imgFukusya)) {
+		document.imgFukusya.src="../images/fukusya_on.gif";
+	}
+}
+function imgFukusya2(){
+	if (afIsEnabled(document.imgFukusya)) {
+		document.imgFukusya.src="../images/fukusya.gif";
+	}
+}
+
+function afAskEnd() {
 	//プログラム終了確認
 	<% csAskEnd "使用食材選択マスタ" %>
 	return true;
 }
 
 
-function afFrmInfo(xFlg)
-{
-
-	if (document.imgKoushin.disabled==false){
+function afFrmInfo(xFlg) {
+	if (afIsEnabled(document.imgKoushin)) {
 		if (parent.fraMeisai.frmMeisai.hidUpFlg.value==1){
 			if (confirm("更新後検索実行しますが、よろしいですか？")){
 				parent.fraMeisai.frmMeisai.hidPhase.value=98;
@@ -81,11 +94,11 @@ function afFrmInfo(xFlg)
 	//選択日付の妥当性チェック  2001/11/19 追加 
 	if(parent.fraKensaku.afTaisyobiChk()){}else{return false;}
 	
-	document.imgKensaku.disabled=true;
+	document.imgKensaku.setAttribute("disabled", true);
 	document.imgKensaku.src="../images/kensakukaishi_disable.gif";
-	document.imgKoushin.disabled=true;
+	document.imgKoushin.setAttribute("disabled", true);
 	document.imgKoushin.src="../images/Koushin_disable.gif";
-	document.imgFukusya.disabled=true;
+	document.imgFukusya.setAttribute("disabled", true);
 	document.imgFukusya.src="../images/fukusya_disable.gif";
 	
 	parent.fraKensaku.document.frmKensaku.submit();

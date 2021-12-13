@@ -8,7 +8,7 @@
 '*  更新履歴    : 2001/03/29 Ver 001 ?A???d001?A?・?e  by ???I
 '*              : 2006/07/03 Rev 6.6.29 自社仕入先CD対応 by 安倍
 '*              : 2009/02/17 Ver 9.2.17 イートアンド対応 by 北原
-'*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No32 by 吉村
+'*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6&32 by 吉村
 '************************************************************************
 %>
 <%
@@ -123,16 +123,21 @@ function afSend_Tenpo()
 	return true;
 }
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afPreviewimg1()
 {
-	if(document.imgPreview.hasAttribute("disabled") == false) {
+	if (afIsEnabled(document.imgPreview)) {
 		document.imgPreview.src="../images/preview_on.gif";
 	}
 }
 function afPreviewimg2()
 {
-	if(document.imgPreview.hasAttribute("disabled") == false) {
+	if (afIsEnabled(document.imgPreview)) {
 		document.imgPreview.src="../images/preview.gif";
 	}
 }

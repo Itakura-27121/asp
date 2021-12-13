@@ -8,12 +8,12 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 004
-'*  機能概要　　　: 使用食材マスタの明細画面を作成
-'*  備考　　　　　:
-'*  更新履歴　　　: 2004/01/23 Ver 001 版数を001とする  by 山村
-'*                : Rev 14.1.16 ソート順不具合修正 by tamura
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 使用食材マスタの明細画面を作成
+'*  備考        :
+'*  更新履歴    : 2004/01/23 Ver 001 版数を001とする  by 山村
+'*              : Rev 14.1.16 ソート順不具合修正 by tamura
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <html>
@@ -44,17 +44,17 @@ function afUpdateMsg()
 //検索実行後のコマンド画面の変更処理(検索データ有り)
 function CommandRedrawOK()
 {
-	parent.fraCommand.imgKensaku.disabled=false;
+	parent.fraCommand.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
-	parent.fraCommand.imgKoushin.disabled=false;
+	parent.fraCommand.imgKoushin.removeAttribute("disabled");
 	parent.fraCommand.imgKoushin.src="../images/Koushin.gif";
 }
 //検索実行後のコマンド画面の変更処理(検索データ無し)
 function CommandRedrawNone()
 {
-	parent.fraCommand.imgKensaku.disabled=false;
+	parent.fraCommand.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
-	parent.fraCommand.imgKoushin.disabled=true;
+	parent.fraCommand.imgKoushin.setAttribute("disabled", true);
 	parent.fraCommand.imgKoushin.src="../images/koushin_disable.gif";
 }
 

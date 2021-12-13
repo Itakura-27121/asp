@@ -1,19 +1,18 @@
-<%@ Language=VBScript %><% Option Explicit %>
+<%@ Language=VBScript %>
+<% Option Explicit %>
 <%
 '************************************************************************
 ' INCLUDE 
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
-
-
 <%
 '************************************************************************
-'*  ファイル名　　: command.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 納品明細書のコマンドボタン部
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/01/17 Ver 001 Ver 001 版数を001とする  by ?a?J
+'*  ファイル名  : command.asp
+'*  機能概要    : 納品明細書のコマンドボタン部
+'*  備考        :
+'*  更新履歴    : 2001/01/17 Ver 001 Ver 001 版数を001とする  by ?a?J
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 
@@ -30,22 +29,31 @@
 history.forward();
 
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function imgHakko1(){
-	if (document.imgHakko.disabled==false){
-		document.imgHakko.src="../images/Hakko_on.gif";}
+	if (afIsEnabled(document.imgHakko)) {
+		document.imgHakko.src="../images/Hakko_on.gif";
+	}
 }
 function imgHakko2(){
-	if (document.imgHakko.disabled==false){
-		document.imgHakko.src="../images/Hakko.gif";}
+	if (afIsEnabled(document.imgHakko)) {
+		document.imgHakko.src="../images/Hakko.gif";
+	}
 }
 function imgSaihakko1(){
-	if (document.imgSaihakko.disabled==false){
-		document.imgSaihakko.src="../images/saihakko_on.gif";}
+	if (afIsEnabled(document.imgSaihakko)) {
+		document.imgSaihakko.src="../images/saihakko_on.gif";
+	}
 }
 function imgSaihakko2(){
-	if (document.imgSaihakko.disabled==false){
-		document.imgSaihakko.src="../images/saihakko.gif";}
+	if (afIsEnabled(document.imgSaihakko)) {
+		document.imgSaihakko.src="../images/saihakko.gif";
+	}
 }
 function imgKensaku1(){
 	document.imgKensaku.src="../images/kensakukaishi_on.gif";
@@ -86,9 +94,9 @@ function asWindowChk()
 }
 function afFrmInfo(xFlg)
 {
-	document.imgHakko.disabled=true;
+	document.imgHakko.setAttribute("disabled", true);
 	document.imgHakko.src="../images/hakko_disable.gif";
-	document.imgSaihakko.disabled=true;
+	document.imgSaihakko.setAttribute("disabled", true);
 	document.imgSaihakko.src="../images/saihakko_disable.gif";
 
 	if (xFlg == 0){

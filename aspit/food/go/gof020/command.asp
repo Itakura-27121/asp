@@ -8,12 +8,12 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: コマンド画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2000/02/20 Ver 001 版数を001とする  by 林田
-'*  　　　　　　　: 2005/01/18 Ver 002 DL/UL機能の追加  by 元野
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2000/02/20 Ver 001 版数を001とする  by 林田
+'*              : 2005/01/18 Ver 002 DL/UL機能の追加  by 元野
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 
@@ -29,6 +29,11 @@
 <script Language="JavaScript">
 <!--
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afKensakuimg1(){
 	imgKensaku.src="../images/kensakukaishi_on.gif";
@@ -38,12 +43,14 @@ function afKensakuimg2(){
 }
 
 function afKousinimg1(){
-	if (imgKousin.disabled==false){
-		document.imgKousin.src="../images/koushin_on.gif";}
+	if (afIsEnabled(document.imgKousin)) {
+		document.imgKousin.src="../images/koushin_on.gif";
+	}
 }
 function afKousinimg2(){
-	if (imgKousin.disabled==false){
-		document.imgKousin.src="../images/koushin.gif";}
+	if (afIsEnabled(document.imgKousin)) {
+		document.imgKousin.src="../images/koushin.gif";
+	}
 }
 
 function afMenuimg1(){
@@ -71,7 +78,8 @@ function afErrChk()
 function asKensakuChk()
 {
 	if(afErrChk()){
-		parent.fraList.document.frmSearch.submit();}
+		parent.fraList.document.frmSearch.submit();
+	}
 }
 
 //終了MSG

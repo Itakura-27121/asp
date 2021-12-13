@@ -13,7 +13,7 @@
 '*  備考        : FCジー機能
 '*  更新履歴    : 2010/02/15 Rev 10.2.15 新規作成  by 弓山
 '*              : 2011/02/10 Rev 11.2.10 検索条件のｸｯｷｰ保存を追加 by 神田
-'*              : Rev 21.12.9  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No2 by 吉村
+'*              : Rev 21.12.9  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No2&6 by 吉村
 '************************************************************************
 %>
 <html>
@@ -27,28 +27,33 @@
 	//ブラウザの戻るボタンを無効化
 	history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afGraphimg1()
 {
-    if (document.imgGraph.hasAttribute("disabled") == false){
+    if (afIsEnabled(document.imgGraph)) {
         document.imgGraph.src="../images/graph_on.gif";
     }
 }
 function afGraphimg2()
 {
-    if (document.imgGraph.hasAttribute("disabled") == false){
+    if (afIsEnabled(document.imgGraph)) {
         document.imgGraph.src="../images/graph.gif";
     }
 }
 function afPreviewimg1()
 {
-    if (document.imgPreview.hasAttribute("disabled") == false){
+    if (afIsEnabled(document.imgPreview)) {
         document.imgPreview.src="../images/preview_on.gif";
     }
 }
 function afPreviewimg2()
 {
-    if (document.imgPreview.hasAttribute("disabled") == false){
+    if (afIsEnabled(document.imgPreview)) {
         document.imgPreview.src="../images/preview.gif";
     }
 }

@@ -11,7 +11,7 @@
 '*              : 2006/06/30 Ver 6.6.30 クッキー設定処理追加 by T.Yoshimura
 '*              : 2010/03/24 Ver 10.3.24 SVF対応 by 樋野
 '*              : 2012/12/20 Rev 12.12.20 帳票のポップアップ機能追加　by 渡邉
-'*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No32 by 吉村
+'*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6&32 by 吉村
 '************************************************************************
 %>
 <%
@@ -31,16 +31,21 @@
 //ブラウザの戻るボタンを無効化
 	history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afPreviewimg1()
 {
-	if (imgPreview.hasAttribute("disabled") == false){
+	if (afIsEnabled(document.imgPreview)) {
 		document.imgPreview.src="../images/preview_on.gif";
 	}
 }
 function afPreviewimg2()
 {
-	if (imgPreview.hasAttribute("disabled") == false){
+	if (afIsEnabled(document.imgPreview)) {
 		document.imgPreview.src="../images/preview.gif";
 	}
 }

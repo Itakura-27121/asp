@@ -8,12 +8,12 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: コマンド画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/02/06 Ver 001 版数を001とする  by 林田
-'*　　　　　　　　: 2011/01/06 Rev 11.1.6 一括承認ﾎﾞﾀﾝ押下後制御追加 by 神田
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/02/06 Ver 001 版数を001とする  by 林田
+'*              : 2011/01/06 Rev 11.1.6 一括承認ﾎﾞﾀﾝ押下後制御追加 by 神田
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 
@@ -29,124 +29,85 @@
 
 //コマンドボタン動作処理
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //全件検索
-function afZenKensakuimg1()
-{
-// upd-sta 2005/09/16 by H.Abe
-	if(document.imgZenKensaku.disabled == false){
+function afZenKensakuimg1() {
+	if (afIsEnabled(document.imgZenKensaku)) {
 		document.imgZenKensaku.src="images/zenkenkensaku_on.gif";
 	}
-//document.imgZenKensaku.src="images/zenkenkensaku_on.gif";
-// upd-end 2005/09/16 by H.Abe
 }
-function afZenKensakuimg2()
-{
-// upd-sta 2005/09/16 by H.Abe
-	if(document.imgZenKensaku.disabled == false){
+function afZenKensakuimg2() {
+	if (afIsEnabled(document.imgZenKensaku)) {
 		document.imgZenKensaku.src="images/zenkenkensaku.gif";
 	}
-//document.imgZenKensaku.src="images/zenkenkensaku.gif";
-// upd-end 2005/09/16 by H.Abe
 }
 
 //新規分検索
-function afSinkiKensakuimg1()
-{
-// upd-sta 2005/09/16 by H.Abe
-	if(document.imgSinkiKensaku.disabled == false){
+function afSinkiKensakuimg1() {
+	if (afIsEnabled(document.imgSinkiKensaku)) {
 		document.imgSinkiKensaku.src="images/shinkibunkensaku_on.gif";
 	}
-//document.imgSinkiKensaku.src="images/shinkibunkensaku_on.gif";
-// upd-end 2005/09/16 by H.Abe
 }
-function afSinkiKensakuimg2()
-{
-// upd-sta 2005/09/16 by H.Abe
-	if(document.imgSinkiKensaku.disabled == false){
+function afSinkiKensakuimg2() {
+	if (afIsEnabled(document.imgSinkiKensaku)) {
 		document.imgSinkiKensaku.src="images/shinkibunkensaku.gif";
 	}
-//document.imgSinkiKensaku.src="images/shinkibunkensaku.gif";
-// upd-end 2005/09/16 by H.Abe
 }
 
 //更新分検索
-function afKousinKensakuimg1()
-{
-// upd-sta 2005/09/16 by H.Abe
-	if(document.imgKousinKensaku.disabled == false){
+function afKousinKensakuimg1() {
+	if (afIsEnabled(document.imgKousinKensaku)) {
 		document.imgKousinKensaku.src="images/koushinbunkensaku_on.gif";
 	}
-//document.imgKousinKensaku.src="images/koushinbunkensaku_on.gif";
-// upd-end 2005/09/16 by H.Abe
 }
-function afKousinKensakuimg2()
-{
-// upd-sta 2005/09/16 by H.Abe
-	if(document.imgKousinKensaku.disabled == false){
+function afKousinKensakuimg2() {
+	if (afIsEnabled(document.imgKousinKensaku)) {
 		document.imgKousinKensaku.src="images/koushinbunkensaku.gif";
 	}
-//document.imgKousinKensaku.src="images/koushinbunkensaku.gif";
-// upd-end 2005/09/16 by H.Abe
 }
 
 //未更新分検索
-function afMiKousinKensakuimg1()
-{
-// upd-sta 2005/09/16 by H.Abe
-	if(document.imgMiKousinKensaku.disabled == false){
+function afMiKousinKensakuimg1() {
+	if (afIsEnabled(document.imgMiKousinKensaku)) {
 		document.imgMiKousinKensaku.src="images/misyoribun_on.gif";
 	}
-// document.imgMiKousinKensaku.src="images/misyoribun_on.gif";
-// upd-end 2005/09/16 by H.Abe
 }
-function afMiKousinKensakuimg2()
-{
-// upd-sta 2005/09/16 by H.Abe
-	if(document.imgMiKousinKensaku.disabled == false){
+function afMiKousinKensakuimg2() {
+	if (afIsEnabled(document.imgMiKousinKensaku)) {
 		document.imgMiKousinKensaku.src="images/misyoribun.gif";
 	}
-//document.imgMiKousinKensaku.src="images/misyoribun.gif";
-// upd-end 2005/09/16 by H.Abe
 }
 
 //一括承認
-function afIkkatsuSyoninimg1()
-{
-// upd-sta 2005/09/16 by H.Abe
-	if(document.imgIkkatsuSyonin.disabled == false){
+function afIkkatsuSyoninimg1() {
+	if (afIsEnabled(document.imgIkkatsuSyonin)) {
 		document.imgIkkatsuSyonin.src="../images/ikkatusyonin_on.gif";
 	}
-//document.imgIkkatsuSyonin.src="../images/ikkatusyonin_on.gif";
-// upd-end 2005/09/16 by H.Abe
 }
-function afIkkatsuSyoninimg2()
-{
-// upd-sta 2005/09/16 by H.Abe
-	if(document.imgIkkatsuSyonin.disabled == false){
+function afIkkatsuSyoninimg2() {
+	if (afIsEnabled(document.imgIkkatsuSyonin)) {
 		document.imgIkkatsuSyonin.src="../images/ikkatusyonin.gif";
 	}
-//document.imgIkkatsuSyonin.src="../images/ikkatusyonin.gif";
-// upd-end 2005/09/16 by H.Abe
 }
 
 //メニューへ戻る
-function afMenuimg1()
-{
-document.imgMenu.src="../images/menu_on.gif";
+function afMenuimg1() {
+    document.imgMenu.src="../images/menu_on.gif";
 }
-function afMenuimg2()
-{
-document.imgMenu.src="../images/menu.gif";
+function afMenuimg2() {
+    document.imgMenu.src="../images/menu.gif";
 }
 
 //トップに戻る
-function afTopimg1()
-{
-document.imgTop.src="../images/top_on.gif";
+function afTopimg1() {
+    document.imgTop.src="../images/top_on.gif";
 }
-function afTopimg2()
-{
-document.imgTop.src="../images/top.gif";
+function afTopimg2() {
+    document.imgTop.src="../images/top.gif";
 }
 
 //エラーチェック
@@ -169,57 +130,42 @@ function afErrChk()
 					 "parent.fraList.document.frmSearch.TaishoTo_Month", _
 					 "parent.fraList.document.frmSearch.TaishoTo_Day" %>
 
-// chg sta Rev 11.1.6
-// add-sta 2005/09/16 by H.Abe
-/*	document.imgZenKensaku.disabled = true;
-	document.imgZenKensaku.src = "images/zenkenkensaku_disable.gif";
-	document.imgSinkiKensaku.disabled = true;
-	document.imgSinkiKensaku.src = "images/shinkibunkensaku_disable.gif";
-	document.imgKousinKensaku.disabled = true;
-	document.imgKousinKensaku.src = "images/koushinbunkensaku_disable.gif";
-	document.imgMiKousinKensaku.disabled = true;
-	document.imgMiKousinKensaku.src = "images/misyoribun_disable.gif";
-	document.imgIkkatsuSyonin.disabled = true;
-	document.imgIkkatsuSyonin.src = "../images/ikkatusyonin_disable.gif";
-*/
-// add-end 2005/09/16 by H.Abe
 	//ﾎﾞﾀﾝ使用不可
 	asjBtnDisabled();
 	//Cookie保存
 	parent.fraList.asjSetKensuCookie(parent.fraList.frmSearch.selHyoujiKensuList.value);
-// chg end Rev 11.1.6
 
 	return true;
 }
 
-//add sta Rev 11.1.6
 //ﾎﾞﾀﾝ使用不可
 function asjBtnDisabled(){
 
-	document.imgZenKensaku.disabled = true;
+	document.imgZenKensaku.setAttribute("disabled", true);
 	document.imgZenKensaku.src = "images/zenkenkensaku_disable.gif";
-	document.imgSinkiKensaku.disabled = true;
+	document.imgSinkiKensaku.setAttribute("disabled", true);
 	document.imgSinkiKensaku.src = "images/shinkibunkensaku_disable.gif";
-	document.imgKousinKensaku.disabled = true;
+	document.imgKousinKensaku.setAttribute("disabled", true);
 	document.imgKousinKensaku.src = "images/koushinbunkensaku_disable.gif";
-	document.imgMiKousinKensaku.disabled = true;
+	document.imgMiKousinKensaku.setAttribute("disabled", true);
 	document.imgMiKousinKensaku.src = "images/misyoribun_disable.gif";
-	document.imgIkkatsuSyonin.disabled = true;
+	document.imgIkkatsuSyonin.setAttribute("disabled", true);
 	document.imgIkkatsuSyonin.src = "../images/ikkatusyonin_disable.gif";
 }
 
 //明細画面ﾎﾞﾀﾝ使用不可
 function asjMeisaiBtnDisabled(){
 
-	parent.fraMeisai.frmKousin.btnChecked_All.disabled = true;	
-	parent.fraMeisai.frmKousin.btnChecked_None.disabled = true;
+	parent.fraMeisai.frmKousin.btnChecked_All.setAttribute("disabled", true);	
+	parent.fraMeisai.frmKousin.btnChecked_None.setAttribute("disabled", true);
 	if (parent.fraMeisai.frmKousin.btnBefore){
-		parent.fraMeisai.frmKousin.btnBefore.disabled = true;}
+		parent.fraMeisai.frmKousin.btnBefore.setAttribute("disabled", true);
+	}
 	if (parent.fraMeisai.frmKousin.btnAfter){
-		parent.fraMeisai.frmKousin.btnAfter.disabled = true;}
-	parent.fraMeisai.frmKousin.btnUp.disabled = true;
+		parent.fraMeisai.frmKousin.btnAfter.setAttribute("disabled", true);
+	}
+	parent.fraMeisai.frmKousin.btnUp.setAttribute("disabled", true);
 }
-//add end Rev 11.1.6
 
 //プログラム終了確認
 function askEnd()

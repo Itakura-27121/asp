@@ -1,5 +1,5 @@
-<%@ Language=VBScript %><% Option Explicit %>
-
+<%@ Language=VBScript %>
+<% Option Explicit %>
 <%
 '************************************************************************
 ' INCLUDE 
@@ -9,11 +9,11 @@
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 004
-'*  機能概要　　　: 勤怠情報の明細画面を作成
-'*  備考　　　　　:
-'*  更新履歴　　　: 2005/09/05 Rev5.8.9 版数を001とする  by 安倍
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 勤怠情報の明細画面を作成
+'*  備考        :
+'*  更新履歴    : 2005/09/05 Rev5.8.9 版数を001とする  by 安倍
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <html>
@@ -31,7 +31,7 @@ history.forward();
 //検索実行後のコマンド画面の変更処理(検索データ有り)
 function CommandRedrawOK()
 {
-	parent.fraCommand.imgKensaku.disabled=false;
+	parent.fraCommand.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
 }
 

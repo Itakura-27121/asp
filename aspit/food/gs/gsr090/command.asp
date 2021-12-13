@@ -10,7 +10,7 @@
 '*              : 2004/07/29 Rev 4.7.29 店舗、大分類の選択件数チェック削除 by　山村
 '*              : 2006/09/27 Ver 6.9.27 検索条件追加 ActiveReport2.0化 FC対応 by T.Yoshimura
 '*              : 2012/12/25 Rev 12.12.25 帳票のポップアップ機能追加　by 渡邉
-'*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No32 by 吉村
+'*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6&32 by 吉村
 '************************************************************************
 %>
 <%
@@ -30,16 +30,21 @@
 //ブラウザの戻るボタンを無効化
 	history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afPreviewimg1()
 {
-	if (imgPreview.hasAttribute("disabled") == false){
+	if (afIsEnabled(document.imgPreview)) {
 		document.imgPreview.src="../images/preview_on.gif";
 	}
 }
 function afPreviewimg2()
 {
-	if (imgPreview.hasAttribute("disabled") == false){
+	if (afIsEnabled(document.imgPreview)) {
 		document.imgPreview.src="../images/preview.gif";
 	}
 }

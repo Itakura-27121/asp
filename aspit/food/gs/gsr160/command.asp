@@ -12,7 +12,7 @@
 '*  機能概要    : 明細画面を表示
 '*  備考        :
 '*  更新履歴    : 2003/09/19 Ver 001 版数を001とする  by 山村
-'*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No32 by 吉村
+'*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6&32 by 吉村
 '************************************************************************
 
 Dim agintFlg
@@ -66,16 +66,21 @@ function afShiireChk()
 	return true;
 }
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afPreviewimg1()
 {
-	if (document.imgPreview.hasAttribute("disabled") == false){
+	if (afIsEnabled(document.imgPreview)) {
 		document.imgPreview.src="../images/preview_on.gif";
 	}
 }
 function afPreviewimg2()
 {
-	if (document.imgPreview.hasAttribute("disabled") == false){
+	if (afIsEnabled(document.imgPreview)) {
 		document.imgPreview.src="../images/preview.gif";
 	}
 }

@@ -1,5 +1,5 @@
 <%@ Language=VBScript %>
-<% option explicit%>
+<% Option Explicit %>
 <%
 Response.Buffer = TRUE 
 
@@ -10,15 +10,15 @@ Dim bHeaderAdded
 Dim iWhichRpt
 
 '************************************************************************
-'*  ファイル名　　: crw.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 納品明細書のプレビュー画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2002/02/12 Ver 001 版数を001とする  by 高松
-'*  　　　　　　　: 2005/04/25 Ver 002 科目対応  by toho大森
-'*  　　　　　    : 2010/04/06 Rev 10.4.6 SVF化対応 by 田坂
-'*                : 2011/02/10 Rev 11.2.10 納品明細書レイアウト変更対応 by M.Iiduka
-'*            　　: 2013/11/15 Rev 13.11.15 配送ﾊﾟﾀｰﾝ追加対応 by 酒匂
+'*  ファイル名  : crw.asp
+'*  機能概要    : 納品明細書のプレビュー画面を表示
+'*  備考        :
+'*  更新履歴    : 2002/02/12 Ver 001 版数を001とする  by 高松
+'*              : 2005/04/25 Ver 002 科目対応  by toho大森
+'*              : 2010/04/06 Rev 10.4.6 SVF化対応 by 田坂
+'*              : 2011/02/10 Rev 11.2.10 納品明細書レイアウト変更対応 by M.Iiduka
+'*              : 2013/11/15 Rev 13.11.15 配送ﾊﾟﾀｰﾝ追加対応 by 酒匂
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 
@@ -38,9 +38,9 @@ Dim iWhichRpt
 history.forward();
 
 function ajPrevOn(){
-	parent.opener.parent.fraCommand.imgHakko.disabled=false;
+	parent.opener.parent.fraCommand.imgHakko.removeAttribute("disabled");
 	parent.opener.parent.fraCommand.imgHakko.src="../images/Hakko.gif";
-	parent.opener.parent.fraCommand.imgSaihakko.disabled=false;
+	parent.opener.parent.fraCommand.imgSaihakko.removeAttribute("disabled");
 	parent.opener.parent.fraCommand.imgSaihakko.src="../images/saihakko.gif";}
 
 //Windowを閉じる 
