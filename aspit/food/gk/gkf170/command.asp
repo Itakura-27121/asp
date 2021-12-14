@@ -9,11 +9,11 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: コマンド画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2004/03/26 Ver 001 版数を001とする  by 山村
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2004/03/26 Ver 001 版数を001とする  by 山村
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <html>
@@ -28,22 +28,31 @@
 //ブラウザの戻るボタンを無効化
 history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afKensakuimg1(){
-	if (imgKensaku.disabled==false){
-		document.imgKensaku.src="../images/kensakukaishi_on.gif";}
+	if (afIsEnabled(document.imgKensaku)) {
+		document.imgKensaku.src="../images/kensakukaishi_on.gif";
+	}
 }
 function afKensakuimg2(){
-	if (imgKensaku.disabled==false){
-		document.imgKensaku.src="../images/kensakukaishi.gif";}
+	if (afIsEnabled(document.imgKensaku)) {
+		document.imgKensaku.src="../images/kensakukaishi.gif";
+	}
 }
 function afExecimg1(){
-	if (imgExec.disabled==false){
-		document.imgExec.src="../images/jikko_on.gif";}
+	if (afIsEnabled(document.imgExec)) {
+		document.imgExec.src="../images/jikko_on.gif";
+	}
 }
 function afExecimg2(){
-	if (imgExec.disabled==false){
-		document.imgExec.src="../images/jikko.gif";}
+	if (afIsEnabled(document.imgExec)) {
+		document.imgExec.src="../images/jikko.gif";
+	}
 }
 function afMenuimg1(){
 	document.imgMenu.src="../images/menu_on.gif";
@@ -62,9 +71,9 @@ function afChkSearch(){
 	if (parent.fraList.frmList.selShime.value==''){
 		alert("締日を選択してください");
 		return false;}
-	document.imgKensaku.disabled=true;
+	document.imgKensaku.setAttribute("disabled", true);
 	document.imgKensaku.src="../images/kensakukaishi_disable.gif";
-	document.imgExec.disabled=true;
+	document.imgExec.setAttribute("disabled", true);
 	document.imgExec.src="../images/jikko_disable.gif";
 	parent.fraList.frmList.submit();
 }

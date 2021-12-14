@@ -11,19 +11,19 @@
 <!--#INCLUDE FILE="../../common/fccommon.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : list.asp
-'*  版数　　　　　: 002
-'*  機能概要　　　: ?H?T?E?d?u?????U?A?i?I???o?a?E?d?i?￢
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/04/11 Ver 001 ?A???d001?A?・?e  by ???I
-'*				  : 2001/04/17 Ver 002 METAA，T?I?E?u?I?X?@by ?N?c
-'*				  : 2003/10/10 Ver 3.10.10 部門対応 by 山村
-'*				  : 2003/12/22 Ver 3.12.22 抽出条件追加対応 by toho大森
-'*				  : 2004/08/23 Ver 4.8.23 抽出条件追加(仕入先)対応 by 山村
-'*          　　　: 2009/03/09 Rev 9.3.9 ストアド移行＆AR2.0対応 by 鈴木
-'*				  : 2010/04/22 Rev 10.4.22 入力チェック追加 by 田坂
-'*                : 2010/04/22 Rev 10.4.22 実績種別に[平均単価]追加 by 田坂
-'*                : 2010/04/26 Rev 10.4.26 FCジー・FCザー・SVR機能追加 by 田坂
+'*  ファイル名  : list.asp
+'*  機能概要    : ?H?T?E?d?u?????U?A?i?I???o?a?E?d?i?￢
+'*  備考        :
+'*  更新履歴    : 2001/04/11 Ver 001 ?A???d001?A?・?e  by ???I
+'*              : 2001/04/17 Ver 002 METAA，T?I?E?u?I?X?@by ?N?c
+'*              : 2003/10/10 Ver 3.10.10 部門対応 by 山村
+'*              : 2003/12/22 Ver 3.12.22 抽出条件追加対応 by toho大森
+'*              : 2004/08/23 Ver 4.8.23 抽出条件追加(仕入先)対応 by 山村
+'*              : 2009/03/09 Rev 9.3.9 ストアド移行＆AR2.0対応 by 鈴木
+'*              : 2010/04/22 Rev 10.4.22 入力チェック追加 by 田坂
+'*              : 2010/04/22 Rev 10.4.22 実績種別に[平均単価]追加 by 田坂
+'*              : 2010/04/26 Rev 10.4.26 FCジー・FCザー・SVR機能追加 by 田坂
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <html>
@@ -370,7 +370,7 @@ Dim xCols1				'一時値(実績種別のcolspan)
 			<tr height="23px">
 				<td nowrap bgcolor="<% = PURCHASE_TABLE_TITLE %>">
 					<font color="white">実績種別</font></td>
-				<td width="180px" nowrap bgcolor="<% = PURCHASE_TABLE_FIELD %>" colspan = "<% =xCols1 %>"">
+				<td width="180px" nowrap bgcolor="<% = PURCHASE_TABLE_FIELD %>" colspan = "<% =xCols1 %>">
 					<input type="radio" name="radJiseki" value="0" checked>金額
 					<input type="radio" name="radJiseki" value="1">数量
 					<input type="radio" name="radJiseki" value="2">平均単価

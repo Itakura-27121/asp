@@ -19,13 +19,13 @@ Dim iWhichRpt
 Dim SyainNM
 
 '************************************************************************
-'*  ファイル名	: keisai.asp
-'*  版数　　　	: 001
-'*  機能概要　	: 明細画面を表示
-'*  備考　　	:
-'*  更新履歴　	: 2001/12/26 Ver 001 版数を001とする  by にしむら
-'*  　　　		: 2009/07/21 Rev 9.7.21 ジーザー対応、期間指定対応 By 鈴木
-'*				: 2010/04/22 Rev 10.4.22 SVR、SVF対応 by tamura 
+'*  ファイル名  : keisai.asp
+'*  機能概要    : 明細画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/12/26 Ver 001 版数を001とする  by にしむら
+'*              : 2009/07/21 Rev 9.7.21 ジーザー対応、期間指定対応 By 鈴木
+'*              : 2010/04/22 Rev 10.4.22 SVR、SVF対応 by tamura 
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 
@@ -41,7 +41,7 @@ Dim SyainNM
 history.forward();
 
 function ajPrevOn(){
-	parent.fraCommand.imgKensaku.disabled = false;
+	parent.fraCommand.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.imgKensaku.src = "../images/preview.gif";
 }
 //-->

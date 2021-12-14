@@ -25,34 +25,40 @@
 
 //ブラウザの戻るボタンを無効化
 	history.forward();
-	//コマンドボタン動作処理
+
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
+//コマンドボタン動作処理
 function afKensakuimg1()
 {
-	if (imgKensaku.disabled==false){
+	if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/preview_on.gif";
 	}
 }
 function afKensakuimg2()
 {
-	if (imgKensaku.disabled==false){
+	if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/preview.gif";
 	}
 }
 function afMenuimg1()
 {
-document.imgMenu.src="../images/menu_on.gif";
+    document.imgMenu.src="../images/menu_on.gif";
 }
 function afMenuimg2()
 {
-document.imgMenu.src="../images/menu.gif";
+    document.imgMenu.src="../images/menu.gif";
 }
 function afTopimg1()
 {
-document.imgTop.src="../images/top_on.gif";
+    document.imgTop.src="../images/top_on.gif";
 }
 function afTopimg2()
 {
-document.imgTop.src="../images/top.gif";
+    document.imgTop.src="../images/top.gif";
 }
 
 function afAskEnd()

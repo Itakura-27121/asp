@@ -27,16 +27,21 @@
 	//ブラウザの戻るボタンを無効化
 	history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afKensakuimg1()
 {
-	if (document.imgKensaku.disabled==false){
+	if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/preview_on.gif";
 	}
 }
 function afKensakuimg2()
 {
-	if (document.imgKensaku.disabled==false){
+	if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/preview.gif";
 	}
 }
@@ -68,7 +73,7 @@ function afPreview()
 		alert("店舗を選択してください")
 		return false;}
 
-	document.imgKensaku.disabled=true;
+	document.imgKensaku.setAttribute("disabled", true);
 	document.imgKensaku.src="../images/preview_disable.gif";
 	parent.fraKensaku.asjSetCookie();
 	parent.fraKensaku.asWindowChk();

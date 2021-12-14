@@ -8,7 +8,7 @@
 '*  更新履歴    : 2001/05/07 Ver 001 版数を001とする  by 田中
 '*              : 2001/12/13 Ver 002 相場品区分によるエラーチェックの方法変更  by 宮城
 '*              : 2005/08/08 Rev5.8.9 検索条件追加対応 by 安倍
-'*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No32 by 吉村
+'*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6&32 by 吉村
 '************************************************************************
 %>
 <%
@@ -295,39 +295,48 @@ function afChkNumber(apCtlNm,aglngKeta,aglngKeta1,aglngKeta2,apSouba,apKubun)
 		}
 	
 }
-//コマンドボタン動作処理
+
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function kensakuimg1(){
-	if (kensakuimg.hasAttribute("disabled") == false){
-		document.kensakuimg.src="../images/kensakukaishi_on.gif";}
+	if (afIsEnabled(document.kensakuimg)) {
+		document.kensakuimg.src="../images/kensakukaishi_on.gif";
+	}
 }
 function kensakuimg2(){
-	if (kensakuimg.hasAttribute("disabled") == false){
-		document.kensakuimg.src="../images/kensakukaishi.gif";}
+	if (afIsEnabled(document.kensakuimg)) {
+		document.kensakuimg.src="../images/kensakukaishi.gif";
+	}
 }
 function koushinimg1(){
-	if (koushinimg.hasAttribute("disabled") == false){
-		document.koushinimg.src="../images/koushin_on.gif";}
+	if (afIsEnabled(document.koushinimg)) {
+		document.koushinimg.src="../images/koushin_on.gif";
+	}
 }
 function koushinimg2(){
-	if (koushinimg.hasAttribute("disabled") == false){
-		document.koushinimg.src="../images/koushin.gif";}
+	if (afIsEnabled(document.koushinimg)) {
+		document.koushinimg.src="../images/koushin.gif";
+	}
 }
 function menuimg1()
 {
-document.menuimg.src="../images/menu_on.gif";
+    document.menuimg.src="../images/menu_on.gif";
 }
 function menuimg2()
 {
-document.menuimg.src="../images/menu.gif";
+    document.menuimg.src="../images/menu.gif";
 }
 function topimg1()
 {
-document.topimg.src="../images/top_on.gif";
+    document.topimg.src="../images/top_on.gif";
 }
 function topimg2()
 {
-document.topimg.src="../images/top.gif";
+    document.topimg.src="../images/top.gif";
 }
 function afAskEnd()
 {

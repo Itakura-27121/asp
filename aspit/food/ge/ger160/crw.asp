@@ -13,11 +13,11 @@ Dim aglngSyainCd
 Dim agstrErrMD
 
 '************************************************************************
-'*  ファイル名　  : crw.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 明細画面を表示
-'*  備考　　　　　:
-'*  更新履歴　    : 2007/12/05 Rev7.12.10 新規作成 by 安倍
+'*  ファイル名  : crw.asp
+'*  機能概要    : 明細画面を表示
+'*  備考        :
+'*  更新履歴    : 2007/12/05 Rev7.12.10 新規作成 by 安倍
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <%
@@ -44,7 +44,7 @@ Dim agstrErrMD
 history.forward();
 
 function ajButtonOn(){
-	parent.fraCommand.imgKensaku.disabled=false;
+	parent.fraCommand.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.imgKensaku.src="../images/preview.gif";
 }
 

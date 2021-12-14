@@ -1,5 +1,6 @@
-<%@ Language=VBScript %><% Option Explicit %>
-
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<!-- Revision 21.12.10 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -25,8 +26,9 @@
 '*              : 2011/08/25 Rev 11.8.25 管理者ユーザで検索時、ｳｲﾝｽﾞｼﾞｬﾊﾟﾝ対応されないバグ修正 by M.Iiduka
 '*              : Rev 12.7.5 月給人件費が二重計上されていたバグ修正。
 '*              :            （日別実働が月給者人件費を加味するようになった際の対応漏れ） by 鈴木
-'*				: Rev 12.12.19 ウインズ独自の処理を削除（交通費、ｶｳﾝﾄ金額表示） by 高木
+'*              : Rev 12.12.19 ウインズ独自の処理を削除（交通費、ｶｳﾝﾄ金額表示） by 高木
 '*              : Rev 13.4.18 簡易損益タブレット対応 by 田坂
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 
 
@@ -65,7 +67,6 @@ Dim xFrameHeight
 
 %>
 <html>
-<!-- Revision 13.4.18 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" content="text/html; charset=x-sjis">
 <meta name="GENERATOR" content="Microsoft Visual Studio 6.0">

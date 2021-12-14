@@ -7,11 +7,11 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名	: command.asp
-'*  版数		: 001
-'*  機能概要	: コマンドフレームを表示
-'*  備考		: FCジー機能
-'*  更新履歴　	: 2009/07/21 Rev 9.7.21 新規作成 By 鈴木
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンドフレームを表示
+'*  備考        : FCジー機能
+'*  更新履歴    : 2009/07/21 Rev 9.7.21 新規作成 By 鈴木
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 
@@ -25,34 +25,40 @@
 
 //ブラウザの戻るボタンを無効化
 	history.forward();
-	//コマンドボタン動作処理
+
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
+//コマンドボタン動作処理
 function afKensakuimg1()
 {
-	if (imgKensaku.disabled==false){
+	if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/preview_on.gif";
 	}
 }
 function afKensakuimg2()
 {
-	if (imgKensaku.disabled==false){
+	if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/preview.gif";
 	}
 }
 function afMenuimg1()
 {
-document.imgMenu.src="../images/menu_on.gif";
+    document.imgMenu.src="../images/menu_on.gif";
 }
 function afMenuimg2()
 {
-document.imgMenu.src="../images/menu.gif";
+    document.imgMenu.src="../images/menu.gif";
 }
 function afTopimg1()
 {
-document.imgTop.src="../images/top_on.gif";
+    document.imgTop.src="../images/top_on.gif";
 }
 function afTopimg2()
 {
-document.imgTop.src="../images/top.gif";
+    document.imgTop.src="../images/top.gif";
 }
 
 function afAskEnd()
@@ -63,8 +69,7 @@ function afAskEnd()
 }
 function afChk()
 {
-
-return true;
+    return true;
 }
 function afPreview()
 {
@@ -79,7 +84,7 @@ function afPreview()
 	parent.list.asWindowChk();
 	
 	// 2重クリック防止
-	document.imgKensaku.disabled=true;
+	document.imgKensaku.setAttribute("disabled", true);
 	document.imgKensaku.src="../images/preview_disable.gif";
 
 	parent.list.afSearch()

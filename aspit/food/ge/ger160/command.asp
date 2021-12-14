@@ -1,11 +1,11 @@
 <%@ Language=VBScript %>
 <%
 '************************************************************************
-'*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 初期画面を表示
-'*  備考　　　　　:
-'*  更新履歴      : 2007/12/05 Rev7.12.10 新規作成 by 安倍 
+'*  ファイル名  : command.asp
+'*  機能概要    : 初期画面を表示
+'*  備考        :
+'*  更新履歴    : 2007/12/05 Rev7.12.10 新規作成 by 安倍 
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
@@ -19,45 +19,51 @@
 
 //ブラウザの戻るボタンを無効化
 	history.forward();
-	//コマンドボタン動作処理
+
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
+//コマンドボタン動作処理
 function afKensakuimg1() {
-	if (document.imgKensaku.disabled==false) {
+	if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/preview_on.gif";
 	}
 }
 function afKensakuimg2() {
-	if (document.imgKensaku.disabled==false) {
+	if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/preview.gif";
 	}
 }
 function afMenuimg1() {
-	if(document.imgMenu.disabled == false) {
+	if (afIsEnabled(document.imgMenu)) {
 		document.imgMenu.src="../images/menu_on.gif";
 	}
 }
 function afMenuimg2() {
-	if(document.imgMenu.disabled == false) {
+	if (afIsEnabled(document.imgMenu)) {
 		document.imgMenu.src="../images/menu.gif";
 	}
 }
 function afTopimg1() {
-	if(document.imgTop.disabled == false) {
+	if (afIsEnabled(document.imgTop)) {
 		document.imgTop.src="../images/top_on.gif";
 	}
 }
 function afTopimg2() {
-	if(document.imgTop.disabled == false) {
+	if (afIsEnabled(document.imgTop)) {
 		document.imgTop.src="../images/top.gif";
 	}
 }
 //プレビューボタン無効化
 function asDisablePreviewButton() {
-	imgKensaku.disabled=true;
+	imgKensaku.setAttribute("disabled", true);
 	imgKensaku.src="../images/preview_disable.gif";
 }
 //プレビューボタン有効化
 function asEnablePreviewButton() {
-	imgKensaku.disabled=false;
+	imgKensaku.removeAttribute("disabled");
 	imgKensaku.src="../images/preview.gif";
 }
 function afAskEnd() {

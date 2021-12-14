@@ -1,14 +1,15 @@
-<%@ Language=VBScript %><% Option Explicit %>
+<%@ Language=VBScript %>
+<% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : list.asp
-'*  版数　　　　　: 002
-'*  機能概要　　　: 検索画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/12/10 Ver 001 版数を001とする  by 大谷
-'*  　　　　　　　: 2006/03/01 Ver 004 システム改変  by toho大森
-'*  　　　　　　　: 2008/02/20 Ver 8.2.20 型変換エラーのﾊﾞｸﾞ修正  by 大庭
-'*                : 2011/04/25 Ver 11.4.25 経費入力支援対応、閉店店舗対応 by 池松
+'*  ファイル名  : list.asp
+'*  機能概要    : 検索画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/12/10 Ver 001 版数を001とする  by 大谷
+'*              : 2006/03/01 Ver 004 システム改変  by toho大森
+'*              : 2008/02/20 Ver 8.2.20 型変換エラーのﾊﾞｸﾞ修正  by 大庭
+'*              : 2011/04/25 Ver 11.4.25 経費入力支援対応、閉店店舗対応 by 池松
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <%
@@ -86,9 +87,9 @@ function afKensaku_Chk()
 		return false;
 	}
 	parent.fraCommand.document.imgKensaku.src="../images/kensakukaishi_disable.gif"
-	parent.fraCommand.document.imgKensaku.disabled=true;
+	parent.fraCommand.document.imgKensaku.setAttribute("disabled", true);
 	parent.fraCommand.document.imgKoushin.src="../images/koushin_disable.gif"
-	parent.fraCommand.document.imgKoushin.disabled=true;
+	parent.fraCommand.document.imgKoushin.setAttribute("disabled", true);
 
 
 	frmKensaku.TaishoDay.value=xTaisyo;

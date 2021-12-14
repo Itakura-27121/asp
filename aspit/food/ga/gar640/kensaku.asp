@@ -1,4 +1,5 @@
-<%@ Language=VBScript %><% Option Explicit %>
+<%@ Language=VBScript %>
+<% Option Explicit %>
 <%
 '************************************************************************
 ' INCLUDE 
@@ -8,11 +9,11 @@
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : kensaku.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 検索画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2007/08/16 Rev 7.8.16 新規作成  by 大庭
+'*  ファイル名  : kensaku.asp
+'*  機能概要    : 検索画面を表示
+'*  備考        :
+'*  更新履歴    : 2007/08/16 Rev 7.8.16 新規作成  by 大庭
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <html>
@@ -169,13 +170,12 @@ End Sub
 <%
 Sub asEditHTML()
 '************************************************************************
-'*  関数名　　: Sub asEditHTML() 
-'*  版数　　　: 001
-'*  機能概要　: HTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2007/08/16 Rev 7.8.16 新規作成  by 大庭
+'*  関数名      : Sub asEditHTML() 
+'*  機能概要    : HTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2007/08/16 Rev 7.8.16 新規作成  by 大庭
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 Dim xIdx
 Dim xSql 
@@ -285,7 +285,7 @@ Dim	xintStartD     '月度開始日（日）
 			</select> 日
 			<font id='idYoubi_End'></font>
 		</td>
-		<td align="center" bgcolor="<%=SELL_TABLE_FIELD%>">
+		<td width="80px" align="center" bgcolor="<%=SELL_TABLE_FIELD%>">
 			<input align="center" type="button" width="120px" value="入力リセット" name="btnReset" onclick="reset();asjGetCookie();afGetYoubi_Start();afGetYoubi_End();">
 		</td>
 	</tr>
@@ -327,12 +327,12 @@ Dim	xintStartD     '月度開始日（日）
 		<td WIDTH="25%" bgcolor="<%= SELL_TABLE_TITLE %>">
 			<font color="white">売上金額</font>
 		</td>
-		<td WIDTH="60%" bgcolor="<%= SELL_TABLE_FIELD %>" >
+		<td WIDTH="180px" bgcolor="<%= SELL_TABLE_FIELD %>" >
 			<input type="radio" name="rdoUriage" value="0" onclick="hidUriage.value=this.value">総売上
 			<input type="radio" name="rdoUriage" value="1" onclick="hidUriage.value=this.value" checked>純売上
 			<input type="hidden" name="hidUriage" value="0" >
 		</td>
-		<td  bgcolor="<%= SELL_TABLE_FIELD %>" colspan="2">
+		<td nowrap bgcolor="<%= SELL_TABLE_FIELD %>" colspan="2">
 			<input type="radio" name="rdoZei" value="0" onclick="hidZei.value=this.value">税抜
 			<input type="radio" name="rdoZei" value="1" onclick="hidZei.value=this.value" checked>税込
 			<input type="hidden" name="hidZei" value="0" >

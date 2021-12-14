@@ -2,12 +2,12 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名	: crw.asp
-'*  版数		: 001
-'*  機能概要	: 初期画面を表示
-'*  備考		:
-'*  更新履歴　　: 2002/03/15 Ver 001 版数を001とする  by 田代
-'*  更新履歴　　: 2010/05/18 Rev 10.5.18 FCジー・FCザー・SVR機能追加 by 田坂
+'*  ファイル名  : crw.asp
+'*  機能概要    : レポート表示
+'*  備考        :
+'*  更新履歴    : 2002/03/15 Ver 001 版数を001とする  by 田代
+'*              : 2010/05/18 Rev 10.5.18 FCジー・FCザー・SVR機能追加 by 田坂
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <%
@@ -881,14 +881,13 @@ end function
 
 Sub asCrtReport()
 '************************************************************************
-'*  関数名　　: Sub asCrtReport() 
-'*  版数　　　: 001
-'*  機能概要　: レポートの作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2002/03/15 Ver 001 版数を001とする  by 田代
-'*          　: 2010/05/18 Rev 10.5.18 FCジー・FCザー・SVR機能追加 by 田坂
+'*  関数名      : Sub asCrtReport() 
+'*  機能概要    : レポートの作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2002/03/15 Ver 001 版数を001とする  by 田代
+'*              : 2010/05/18 Rev 10.5.18 FCジー・FCザー・SVR機能追加 by 田坂
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
     Dim xobjSvf '帳票エンジン
     Dim xSql    'SQL 
@@ -1002,7 +1001,7 @@ Sub asCrtReport()
 %>
 <script language="javascript">
 <!--
-	parent.fraCommand.document.imgPreview.disabled=false;
+	parent.fraCommand.document.imgPreview.removeAttribute("disabled");
 	parent.fraCommand.document.imgPreview.src="../images/preview.gif";
 //-->
 </script>
@@ -1016,14 +1015,13 @@ end sub
 
 Sub asErrorHTML(apintError)
 '************************************************************************
-'*  関数名　　: Sub asErrorHTML() 
-'*  版数　　　: 001
-'*  機能概要　: DBエラー時のHTML文作成
-'*  引数　　　: apintError
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2002/03/15 Ver 001 版数を001とする  by 田代
-'*          　: 2010/05/18 Rev 10.5.18 FCジー・FCザー・SVR機能追加 by 田坂
+'*  関数名      : Sub asErrorHTML() 
+'*  機能概要    : DBエラー時のHTML文作成
+'*  引数        : apintError
+'*  備考        :
+'*  更新履歴    : 2002/03/15 Ver 001 版数を001とする  by 田代
+'*              : 2010/05/18 Rev 10.5.18 FCジー・FCザー・SVR機能追加 by 田坂
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 	Dim apstrMsg  'エラーメッセージ
 	
@@ -1042,7 +1040,7 @@ Sub asErrorHTML(apintError)
 %>
 <script language="javascript">
 <!--
-	parent.fraCommand.document.imgPreview.disabled=false;
+	parent.fraCommand.document.imgPreview.removeAttribute("disabled");
 	parent.fraCommand.document.imgPreview.src="../images/preview.gif";
 //-->
 </script>

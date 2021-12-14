@@ -9,11 +9,11 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 買掛締対象仕入先表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2004/03/26 Ver 001 版数を001とする  by 山村
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 買掛締対象仕入先表示
+'*  備考        :
+'*  更新履歴    : 2004/03/26 Ver 001 版数を001とする  by 山村
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <html>
@@ -29,18 +29,18 @@ history.forward();
 //検索実行後のコマンド画面の変更処理(検索データ有り)
 function CommandRedrawOK()
 {
-	parent.fraCommand.document.imgKensaku.disabled=false;
+	parent.fraCommand.document.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.document.imgKensaku.src="../images/kensakukaishi.gif";
-	parent.fraCommand.document.imgExec.disabled=false;
+	parent.fraCommand.document.imgExec.removeAttribute("disabled");
 	parent.fraCommand.document.imgExec.src="../images/jikko.gif";
 }
 
 //締実行中のコマンド画面の変更処理
 function afCommandRedrawNone()
 {
-	parent.fraCommand.document.imgKensaku.disabled=true;
+	parent.fraCommand.document.imgKensaku.setAttribute("disabled", true);
 	parent.fraCommand.document.imgKensaku.src="../images/kensakukaishi_disable.gif";
-	parent.fraCommand.document.imgExec.disabled=true;
+	parent.fraCommand.document.imgExec.setAttribute("disabled", true);
 	parent.fraCommand.document.imgExec.src="../images/jikko_disable.gif";
 }
 
@@ -402,13 +402,12 @@ end sub
 <%
 Sub asErrorHTML(pErrCd)
 '************************************************************************
-'*  関数名　　: Sub asErrorHTML() 
-'*  版数　　　: 001
-'*  機能概要　: DBエラー時のHTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2004/03/26 Ver 001 版数を001とする  by 山村
+'*  関数名      : Sub asErrorHTML() 
+'*  機能概要    : DBエラー時のHTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2004/03/26 Ver 001 版数を001とする  by 山村
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 Dim xMsg
 
@@ -424,9 +423,9 @@ Dim xMsg
 
 <script Language="JavaScript">
 <!--
-parent.fraCommand.document.imgKensaku.disabled=false;
+parent.fraCommand.document.imgKensaku.removeAttribute("disabled");
 parent.fraCommand.document.imgKensaku.src="../images/kensakukaishi.gif";
-parent.fraCommand.document.imgExec.disabled=true;
+parent.fraCommand.document.imgExec.setAttribute("disabled", true);
 parent.fraCommand.document.imgExec.src="../images/jikko_disable.gif";
 //-->
 </script>

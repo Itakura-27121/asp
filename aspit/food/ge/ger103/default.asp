@@ -1,4 +1,6 @@
-<%@ Language=VBScript %><% Option Explicit %>
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<!-- Revision 21.12.10 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -8,16 +10,15 @@
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名	: default.asp
-'*  版数　　	: 001
-'*  機能概要	: 初期画面を表示
-'*  備考		: SVRー機能
-'*  更新履歴	: 2010/04/22 Rev 10.4.22 新規作成 by tamura
+'*  ファイル名  : default.asp
+'*  機能概要    : 初期画面を表示
+'*  備考        : SVRー機能
+'*  更新履歴    : 2010/04/22 Rev 10.4.22 新規作成 by tamura
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 
 <HTML>
-<!-- Revision 10.4.22 -->
 <HEAD>
 <META HTTP-EQUIV="Content-Type" content="text/html; charset=x-sjis">
 <META name="GENERATOR" content="Microsoft Visual Studio 6.0">
@@ -49,8 +50,8 @@ Sub asMain()
 	Call csCheckUseFunction(SESSION("PROCID"))
 
 %>	
-<FRAMESET cols="*" rows="150px,*" frameborder="YES" border="1" framespacing="1" >
-	<FRAMESET cols="*,600px,110px" rows="*" frameborder="YES" border="1" framespacing="1" >
+<FRAMESET cols="*" rows="160px,*" frameborder="YES" border="1" framespacing="1" >
+	<FRAMESET cols="*,605px,110px" rows="*" frameborder="YES" border="1" framespacing="1" >
 		<FRAME name="title" src="../ger100/title.asp" target="main" scrolling="no"  marginheight="5px" marginwidth="5px">
 		<FRAME name="list" src="list.asp" target="main" scrolling="auto" marginheight="5px" marginwidth="5px">
 		<FRAME name="fraCommand" src="command.asp" target="main" scrolling="no" marginheight="15px" marginwidth="5px">

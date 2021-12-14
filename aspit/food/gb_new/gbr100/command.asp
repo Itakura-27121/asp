@@ -1,13 +1,14 @@
-<%@ Language=VBScript %><% Option Explicit %>
+<%@ Language=VBScript %>
+<% Option Explicit %>
 <%
 '************************************************************************
-'*  ?t?@?C?????@  : command.asp
-'*  ?A???@?@?@?@?@: 001
-'*  ?@?\?T?v?@?@?@: ?R?}???h?a?E?d?\?|
-'*  ?o?l?@?@?@?@?@:
-'*  ?X?V???d?@?@?@: 2001/10/02 Ver 001 ?A???d001?A?・?e  by ?E?μ?T?c
-'*  ?@?@?@?@?@?@?@: 2004/02/05 Ver 002 ?{?^???n?d?N???b?N?h?~  by toho?a?X
-'*                : 2008/01/11 Ver 8.1.11 新環境バグ対応＊asDisplayMsg追加 by 飯塚
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンドフレームを表示
+'*  備考        :
+'*  更新履歴    : 2001/10/02 Ver 001 ?A???d001?A?・?e  by ?E?μ?T?c
+'*              : 2004/02/05 Ver 002 ?{?^???n?d?N???b?N?h?~  by toho?a?X
+'*              : 2008/01/11 Ver 8.1.11 新環境バグ対応＊asDisplayMsg追加 by 飯塚
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <%
@@ -28,29 +29,24 @@
 	//ブラウザの戻るボタンを無効化
 	history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afPreview1()
 {
-	<% 'ins-sta Rev 5.4.4 by nishimura ２重クリック防止 %>
-	if (imgKensaku.disabled==false){
+	if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/preview_on.gif";
 	}
-	<% 
-	'document.imgKensaku.src="../images/preview_on.gif";
-	'ins-end Rev 5.4.4
-	%>
 
 }
 function afPreview2()
 {
-	<% 'ins-sta Rev 5.3.25 by nishimura ２重クリック防止 %>
-	if (imgKensaku.disabled==false){
+	if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/preview.gif";
 	}
-	<% 
-	'document.imgKensaku.src="../images/preview.gif";
-	'ins-end Rev 5.3.25 
-	%>
 }
 function imgMenu1()
 {
@@ -78,7 +74,7 @@ function afAskEnd()
 function afPreview()
 {
 	//ボタン制御
-	document.imgKensaku.disabled=true;
+	document.imgKensaku.setAttribute("disabled", true);
 	document.imgKensaku.src="../images/preview_disable.gif";
 	parent.fraKensaku.frmKensaku.action='../gbr100/crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
 	parent.fraKensaku.frmKensaku.submit();

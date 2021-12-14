@@ -9,15 +9,15 @@
 <!--#INCLUDE FILE="../../common/putlog.asp" -->
 <%
 '************************************************************************
-'*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 明細画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/02/06 Ver 001 版数を001とする  by 林田
-'*                : 2005/08/18 Rev5.8.18 単価適用区分追加対応 by 安倍
-'*                : 2010/12/17 Rev 10.12.17 食材承認一覧のバグ対応 by 土井
-'*　　　　　　　　: 2011/01/06 Rev 11.1.6 業者取扱開始日/終了日の追加 企業食材CD=""時の対応 by 神田
-'*　　　　　　　　: 2012/04/13 Rev 12.4.13 商品情報取得部にASPIT使用期間を考慮、商品情報取得部SQLバグ修正 by 酒匂
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 明細画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/02/06 Ver 001 版数を001とする  by 林田
+'*              : 2005/08/18 Rev5.8.18 単価適用区分追加対応 by 安倍
+'*              : 2010/12/17 Rev 10.12.17 食材承認一覧のバグ対応 by 土井
+'*              : 2011/01/06 Rev 11.1.6 業者取扱開始日/終了日の追加 企業食材CD=""時の対応 by 神田
+'*              : 2012/04/13 Rev 12.4.13 商品情報取得部にASPIT使用期間を考慮、商品情報取得部SQLバグ修正 by 酒匂
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 
 	Dim agintRcdNum					'レコードナンバー
@@ -160,15 +160,15 @@ function afUpdateMsg(aplngRowCnt)
 	return true;
 }
 function ajImgDisable(){
-	parent.fraCommand.imgZenKensaku.disabled = true;
+	parent.fraCommand.imgZenKensaku.setAttribute("disabled", true);
 	parent.fraCommand.imgZenKensaku.src = "images/zenkenkensaku_disable.gif";
-	parent.fraCommand.imgSinkiKensaku.disabled = true;
+	parent.fraCommand.imgSinkiKensaku.setAttribute("disabled", true);
 	parent.fraCommand.imgSinkiKensaku.src = "images/shinkibunkensaku_disable.gif";
-	parent.fraCommand.imgKousinKensaku.disabled = true;
+	parent.fraCommand.imgKousinKensaku.setAttribute("disabled", true);
 	parent.fraCommand.imgKousinKensaku.src = "images/koushinbunkensaku_disable.gif";
-	parent.fraCommand.imgMiKousinKensaku.disabled = true;
+	parent.fraCommand.imgMiKousinKensaku.setAttribute("disabled", true);
 	parent.fraCommand.imgMiKousinKensaku.src = "images/misyoribun_disable.gif";
-	parent.fraCommand.imgIkkatsuSyonin.disabled = true;
+	parent.fraCommand.imgIkkatsuSyonin.setAttribute("disabled", true);
 	parent.fraCommand.imgIkkatsuSyonin.src = "../images/ikkatusyonin_disable.gif";
 }
 //更新処理失敗時、入力画面の変更処理

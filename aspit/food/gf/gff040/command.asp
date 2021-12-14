@@ -2,12 +2,12 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: コマンド画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/10/05 Ver 001 版数を001とする  by 大谷
-'*  　　　　　　　: 2006/03/01 Ver 002 システム改変  by toho大森
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/10/05 Ver 001 版数を001とする  by 大谷
+'*              : 2006/03/01 Ver 002 システム改変  by toho大森
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <%
@@ -34,51 +34,56 @@ function asSetCookie()
 	csSetCookie("DefaultKensu",parent.fraList.frmKensaku.selKensu.value);
 }
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afKensakuimg1()
 {
-	if(document.imgKensaku.disabled == false) {
+	if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/kensakukaishi_on.gif";
 	}
 }
 function afKensakuimg2()
 {
-	if(document.imgKensaku.disabled == false) {
+	if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/kensakukaishi.gif";
 	}
 }
 function afKoushin1()
 {
-	if(document.imgKoushin.disabled == false) {
+	if (afIsEnabled(document.imgKoushin)) {
 		document.imgKoushin.src="../images/koushin_on.gif";
 	}
 }
 function afKoushin2()
 {
-	if(document.imgKoushin.disabled == false) {
+	if (afIsEnabled(document.imgKoushin)) {
 		document.imgKoushin.src="../images/koushin.gif";
 	}
 }
 function afMenuimg1()
 {
-document.imgMenu.src="../images/menu_on.gif";
+    document.imgMenu.src="../images/menu_on.gif";
 }
 function afMenuimg2()
 {
-document.imgMenu.src="../images/menu.gif";
+    document.imgMenu.src="../images/menu.gif";
 }
 function afTopimg1()
 {
-document.imgTop.src="../images/top_on.gif";
+    document.imgTop.src="../images/top_on.gif";
 }
 function afTopimg2()
 {
-document.imgTop.src="../images/top.gif";
+    document.imgTop.src="../images/top.gif";
 }
 
 function afAskEnd()
 {
-	if (document.imgKoushin.disabled==false){
+	if (afIsEnabled(document.imgKoushin)){
 		if (parent.fraMeisai.frmMeisai.hidWeekGokeiMoto.value!=parent.fraMeisai.frmMeisai.hidWeekGokei.value){
 			if (confirm("更新されていないデータがありますがよろしいでしょうか？")==false){
 				return false;

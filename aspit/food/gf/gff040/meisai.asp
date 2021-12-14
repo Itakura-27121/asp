@@ -9,14 +9,14 @@
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 経費実績入力の明細画面を作成
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/12/10 Ver 001 版数を001とする  by 大谷
-'*  　　　　　　　: 2006/03/01 Ver 002 システム改変  by toho大森 → 途中で山村引継ぎ
-'*  　　　　　　　: 2008/02/20 Ver 8.2.20 型変換エラーのﾊﾞｸﾞ修正  by 大庭
-'*                : 2011/04/25 Ver 11.4.25 経費入力支援対応 by 池松
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 経費実績入力の明細画面を作成
+'*  備考        :
+'*  更新履歴    : 2001/12/10 Ver 001 版数を001とする  by 大谷
+'*              : 2006/03/01 Ver 002 システム改変  by toho大森 → 途中で山村引継ぎ
+'*              : 2008/02/20 Ver 8.2.20 型変換エラーのﾊﾞｸﾞ修正  by 大庭
+'*              : 2011/04/25 Ver 11.4.25 経費入力支援対応 by 池松
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 
 
@@ -594,17 +594,17 @@ function afUpdateMsg()
 //検索実行後のコマンド画面の変更処理(検索データ有り)
 function CommandRedrawOK()
 {
-	parent.fraCommand.imgKensaku.disabled=false;
+	parent.fraCommand.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
-	parent.fraCommand.imgKoushin.disabled=false;
+	parent.fraCommand.imgKoushin.removeAttribute("disabled");
 	parent.fraCommand.imgKoushin.src="../images/koushin.gif";
 }
 //検索実行後のコマンド画面の変更処理(検索データ無し)
 function CommandRedrawNone()
 {
-	parent.fraCommand.imgKensaku.disabled=false;
+	parent.fraCommand.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
-	parent.fraCommand.imgKoushin.disabled=true;
+	parent.fraCommand.imgKoushin.setAttribute("disabled", true);
 	parent.fraCommand.imgKoushin.src="../images/koushin_disable.gif";
 }
 

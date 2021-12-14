@@ -1,5 +1,5 @@
-<%@ Language=VBScript %><% Option Explicit %>
-
+<%@ Language=VBScript %>
+<% Option Explicit %>
 <%
 '************************************************************************
 ' INCLUDE 
@@ -8,12 +8,12 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: コマンド画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/01/17 Ver 001 版数を001とする  by 大谷
-'*  　　　　		 : 2004/03/05 Ver 002 食材コード表示機能追加対応  by toho大森
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/01/17 Ver 001 版数を001とする  by 大谷
+'*              : 2004/03/05 Ver 002 食材コード表示機能追加対応  by toho大森
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <html>
@@ -27,54 +27,59 @@
 //ブラウザの戻るボタンを無効化
 history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function imgKensaku1(){
-	if (imgKensaku.disabled==false){
-		document.imgKensaku.src="../images/kensakukaishi_on.gif";}
+	if (afIsEnabled(document.imgKensaku)) {
+		document.imgKensaku.src="../images/kensakukaishi_on.gif";
+	}
 }
 function imgKensaku2(){
-	if (imgKensaku.disabled==false){
-		document.imgKensaku.src="../images/kensakukaishi.gif";}
+	if (afIsEnabled(document.imgKensaku)) {
+		document.imgKensaku.src="../images/kensakukaishi.gif";
+	}
 }
 function imgPreview1(){
-	if (imgPreview.disabled==false){
-		document.imgPreview.src="../images/preview_on.gif";}
+	if (afIsEnabled(document.imgPreview)) {
+		document.imgPreview.src="../images/preview_on.gif";
+	}
 }
 function imgPreview2(){
-	if (imgPreview.disabled==false){
-		document.imgPreview.src="../images/preview.gif";}
+	if (afIsEnabled(document.imgPreview)) {
+		document.imgPreview.src="../images/preview.gif";
+	}
 }
 function imgShiiresakiPreview1(){
-	if (imgShiiresakiPreview.disabled==false){
-		document.imgShiiresakiPreview.src="images/shiiresakipreview_on.gif";}
+	if (afIsEnabled(document.imgShiiresakiPreview)) {
+		document.imgShiiresakiPreview.src="images/shiiresakipreview_on.gif";
+	}
 }
 function imgShiiresakiPreview2(){
-	if (imgShiiresakiPreview.disabled==false){
-		document.imgShiiresakiPreview.src="images/shiiresakipreview.gif";}
+	if (afIsEnabled(document.imgShiiresakiPreview)) {
+		document.imgShiiresakiPreview.src="images/shiiresakipreview.gif";
+	}
 }
-function imgMenu1()
-{
-document.imgMenu.src="../images/menu_on.gif";
+function imgMenu1() {
+    document.imgMenu.src="../images/menu_on.gif";
 }
-function imgMenu2()
-{
-document.imgMenu.src="../images/menu.gif";
+function imgMenu2() {
+    document.imgMenu.src="../images/menu.gif";
 }
-function imgTop1()
-{
-document.imgTop.src="../images/top_on.gif";
+function imgTop1() {
+    document.imgTop.src="../images/top_on.gif";
 }
-function imgTop2()
-{
-document.imgTop.src="../images/top.gif";
+function imgTop2() {
+    document.imgTop.src="../images/top.gif";
 }
-function imgTitle1()
-{
-document.imgTitle.src="images/Input_title_on.gif";
+function imgTitle1() {
+    document.imgTitle.src="images/Input_title_on.gif";
 }
-function imgTitle2()
-{
-document.imgTitle.src="images/Input_title.gif";
+function imgTitle2() {
+    document.imgTitle.src="images/Input_title.gif";
 }
 
 function afAskEnd()
@@ -96,11 +101,11 @@ function asWindowChk()
 }
 function afDisable()
 {
-	document.imgKensaku.disabled=true;
+	document.imgKensaku.setAttribute("disabled", true);
 	document.imgKensaku.src="../images/kensakukaishi_disable.gif";
-	document.imgShiiresakiPreview.disabled=true;
+	document.imgShiiresakiPreview.setAttribute("disabled", true);
 	document.imgShiiresakiPreview.src="images/shiiresakipreview_disable.gif";
-	document.imgPreview.disabled=true;
+	document.imgPreview.setAttribute("disabled", true);
 	document.imgPreview.src="../images/preview_disable.gif";
 }
 function afFrmInfo(xFlg)

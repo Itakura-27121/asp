@@ -14,19 +14,19 @@ Dim bHeaderAdded
 Dim iWhichRpt
 
 '************************************************************************
-'*  ファイル名　  : crw.asp
-'*  版数　　　　　: 002
-'*  機能概要　　　: オーダブック作成のプレビュー画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/02/24 Ver 001 版数を001とする  by 大谷
-'*  　　　　　　　: 2001/11/21 Ver 002 業態によるｵｰﾀﾞｰﾌﾞｯｸ登録を可能に  by 高松
-'*  　　　　		 : 2004/03/03 Ver 003 食材コード表示機能追加対応  by toho大森
-'*  　　　　		 : 2005/06/17 Ver 004 配送部門、ﾀｲﾄﾙ選択対応  by 山村
-'*                : 2006/12/01 Rev6.12.1 発注入力画面とのｿｰﾄ順の違いに対応 by 安倍
-'*                : 2007/06/14 Ver 7.6.14 オーダーブックA4版レイアウト変更対応
-'*                :                       エラーログ出力追加     by 飯塚
-'*				  : 2009/12/16 Rev9.11.24 バグ対応(半製品を表示しない) by 池松
-'*          　　　: 2010/03/22 Rev10.3.22 ｼﾞｰ、ｻﾞｰ、SVR対応、SVF化対応 by 宮本
+'*  ファイル名  : crw.asp
+'*  機能概要    : オーダブック作成のプレビュー画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/02/24 Ver 001 版数を001とする  by 大谷
+'*              : 2001/11/21 Ver 002 業態によるｵｰﾀﾞｰﾌﾞｯｸ登録を可能に  by 高松
+'*              : 2004/03/03 Ver 003 食材コード表示機能追加対応  by toho大森
+'*              : 2005/06/17 Ver 004 配送部門、ﾀｲﾄﾙ選択対応  by 山村
+'*              : 2006/12/01 Rev6.12.1 発注入力画面とのｿｰﾄ順の違いに対応 by 安倍
+'*              : 2007/06/14 Ver 7.6.14 オーダーブックA4版レイアウト変更対応
+'*              :                       エラーログ出力追加     by 飯塚
+'*              : 2009/12/16 Rev9.11.24 バグ対応(半製品を表示しない) by 池松
+'*              : 2010/03/22 Rev10.3.22 ｼﾞｰ、ｻﾞｰ、SVR対応、SVF化対応 by 宮本
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 
@@ -42,17 +42,17 @@ Dim iWhichRpt
 history.forward();
 
 function ajButtonOn(){
-	parent.opener.document.imgKensaku.disabled=false;
+	parent.opener.document.imgKensaku.removeAttribute("disabled");
 	parent.opener.document.imgKensaku.src="../images/kensakukaishi.gif";
-	parent.opener.document.imgShiiresakiPreview.disabled=false;
+	parent.opener.document.imgShiiresakiPreview.removeAttribute("disabled");
 	parent.opener.document.imgShiiresakiPreview.src="images/shiiresakipreview.gif";
 
 	//検索時のコード出力区分が2(業者食材コード)の場合は仕入先プレビューのみ使用可 → 追加
 	if (<%=Request("hidCodePrn2")%>==2){
-		parent.opener.document.imgPreview.disabled=true;
+		parent.opener.document.imgPreview.setAttribute("disabled", true);
 		parent.opener.document.imgPreview.src='../images/preview_disable.gif';}
 	else{
-		parent.opener.document.imgPreview.disabled=false;
+		parent.opener.document.imgPreview.removeAttribute("disabled");
 		parent.opener.document.imgPreview.src="../images/preview.gif";}
 }
 function asCloseWin()

@@ -6,7 +6,7 @@
 '*  機能概要    : コマンド画面を表示
 '*  備考        :
 '*  更新履歴    : Rev 7.12.3   新規作成 by 安倍
-'*              : Rev 21.11.26 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <%
@@ -46,54 +46,59 @@
 		UpdButton.innerHTML = agstrOffHTML
 	}
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afKensaku1() {
-	if(document.imgKensaku.hasAttribute("disabled") == false) {
+	if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/kensakukaishi_on.gif";
 	}
 }
 function afKensaku2() {
-	if(document.imgKensaku.hasAttribute("disabled") == false) {
+	if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/kensakukaishi.gif";
 	}
 }
 function afSaiKeisan1() {
-	if(document.imgSaiKeisan.hasAttribute("disabled") == false) {
+	if (afIsEnabled(document.imgSaiKeisan)) {
 		document.imgSaiKeisan.src="../images/saikeisan_on.gif";
 	}
 }
 function afSaiKeisan2() {
-	if(document.imgSaiKeisan.hasAttribute("disabled") == false) {
+	if (afIsEnabled(document.imgSaiKeisan)) {
 		document.imgSaiKeisan.src="../images/saikeisan.gif";
 	}
 }
 function afKoushin1() {
-	if(document.imgKoushin.hasAttribute("disabled") == false) {
+	if (afIsEnabled(document.imgKoushin)) {
 		document.imgKoushin.src="../images/Koushin_on.gif";
 	}
 }
 function afKoushin2() {
-	if(document.imgKoushin.hasAttribute("disabled") == false) {
+	if (afIsEnabled(document.imgKoushin)) {
 		document.imgKoushin.src="../images/Koushin.gif";
 	}
 }
 function afMenu1() {
-	if(document.imgMenu.hasAttribute("disabled") == false) {
+	if (afIsEnabled(document.imgMenu)) {
 		document.imgMenu.src="../images/menu_on.gif";
 	}
 }
 function afMenu2() {
-	if(document.imgMenu.hasAttribute("disabled") == false) {
+	if (afIsEnabled(document.imgMenu)) {
 		document.imgMenu.src="../images/menu.gif";
 	}
 }
 function afTop1() {
-	if(document.imgTop.hasAttribute("disabled") == false) {
+	if (afIsEnabled(document.imgTop)) {
 		document.imgTop.src="../images/top_on.gif";
 	}
 }
 function afTop2() {
-	if(document.imgTop.hasAttribute("disabled") == false) {
+	if (afIsEnabled(document.imgTop)) {
 		document.imgTop.src="../images/top.gif";
 	}
 }

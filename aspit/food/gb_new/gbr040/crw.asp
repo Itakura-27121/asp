@@ -1,4 +1,4 @@
-	<%@ Language=VBScript %>
+<%@ Language=VBScript %>
 <% option explicit%>
 <%
 Response.Buffer = TRUE 
@@ -25,14 +25,12 @@ Dim iWhichRpt
 //ブラウザの戻るボタンを無効化
 history.forward();
 
-<% 'ins-sta Rev 5.4.4 by nishimura ２重クリック防止 %>
 //プレビュー実行後のコマンド画面の変更処理(検索データ有り) → プレビューボタン使用可能
 function CommandRedrawOK()
 {
-	parent.fraCommand.imgKensaku.disabled=false;
+	parent.fraCommand.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.imgKensaku.src="../images/preview.gif";
 }
-<% 'ins-end Rev 5.4.4 %>
 
 -->
 </script>

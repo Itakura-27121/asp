@@ -55,7 +55,7 @@
 					<font color="white">“X•Ü–¼</font>
 				</td>
 				<td bgcolor="<% = GE_TABLE_FIELD %>" height="12px" NOWRAP>
-					<% = Session("wk_BrcName") %>
+					<% = Session("wk_BrcName") %>&nbsp;
 				</td>
 			</tr>
 

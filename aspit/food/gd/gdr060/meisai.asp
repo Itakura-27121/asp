@@ -10,14 +10,15 @@
 <!--#INCLUDE FILE="../../common/dispStatus.asp"-->	
 <%
 '************************************************************************
-'*	ファイル名	: meisai.asp
-'*  機能概要	: 検索結果表示
-'*  備考		:
-'*  更新履歴	: 2006/01/17 Ver 001 版数を001とする  by toho大森
-'*				: 2009/04/24 Rev 9.4.24 アスピット請求改善 by 田中
-'*				: 2011/05/30 Rev 11.5.30 Web発行ﾁｪｯｸ時に個別設定が加味されていなかったﾊﾞｸﾞ修正 by 土井
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 検索結果表示
+'*  備考        :
+'*  更新履歴    : 2006/01/17 Ver 001 版数を001とする  by toho大森
+'*              : 2009/04/24 Rev 9.4.24 アスピット請求改善 by 田中
+'*              : 2011/05/30 Rev 11.5.30 Web発行ﾁｪｯｸ時に個別設定が加味されていなかったﾊﾞｸﾞ修正 by 土井
 '*              : Rev 15.7.22 No.15_024 請求業務改善対応 by 森川
-'*				: Rev 15.8.19 No.15_024 請求業務改善(二次) 検索条件追加、請求マスタ履歴保持対応 by 森川
+'*              : Rev 15.8.19 No.15_024 請求業務改善(二次) 検索条件追加、請求マスタ履歴保持対応 by 森川
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 
     Dim apintErrCd		'エラーコード
@@ -83,9 +84,9 @@ function asWindowChk()
 
 function ajButtonOn()
 {
-	parent.fraCommand.imgHakko.disabled=false;
+	parent.fraCommand.imgHakko.removeAttribute("disabled");
 	parent.fraCommand.imgHakko.src="images/hakko.gif";
-	parent.fraCommand.imgSaihakko.disabled=false;
+	parent.fraCommand.imgSaihakko.removeAttribute("disabled");
 	parent.fraCommand.imgSaihakko.src="images/saihakko.gif";
 }
 

@@ -1,12 +1,12 @@
 <%@ Language=VBScript %>
 <% Option Explicit 
 '************************************************************************
-'*  ファイル名　  : list.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 初期画面を表示
-'*  備考　　　　　:
-'*  更新履歴      : 2007/12/05 Rev7.12.10 新規作成 by 安倍 
-'*                : 2010/04/05 Rev 10.4.5 FCｼﾞｰ/ｻﾞｰ/SVR機能対応、閉店店舗対応、SVF対応	by yumiyama
+'*  ファイル名  : list.asp
+'*  機能概要    : 初期画面を表示
+'*  備考        :
+'*  更新履歴    : 2007/12/05 Rev7.12.10 新規作成 by 安倍 
+'*              : 2010/04/05 Rev 10.4.5 FCｼﾞｰ/ｻﾞｰ/SVR機能対応、閉店店舗対応、SVF対応	by yumiyama
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <%
@@ -141,8 +141,8 @@ function afGetCookie() {
 	// 従業員区分
 	if(apintJugyoinKubun == ""){apintJugyoinKubun = 0;}
 	for(xIdx = 0; xIdx < document.frmSearch.cbxJugyoin.length; xIdx++) {
-		if(document.frmSearch.cbxJugyoin(xIdx).value == apintJugyoinKubun) {
-			document.frmSearch.cbxJugyoin(xIdx).checked = true;
+		if(document.frmSearch.cbxJugyoin[xIdx].value == apintJugyoinKubun) {
+			document.frmSearch.cbxJugyoin[xIdx].checked = true;
 			document.frmSearch.rdoJugyoin.value = apintJugyoinKubun;
 		}
 	}

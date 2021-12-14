@@ -12,16 +12,16 @@
 <!--#INCLUDE FILE="../../common/dispStatus.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 明細画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/04/11 Ver 001 版数を001とする  by 白石
-'*                : Rev 9.3.9 ストアド移行＆AR2.0対応 by 鈴木
-'*                : Rev 10.4.19 SVF化 by 田坂
-'*                : Rev 10.4.22 実績種別に[平均単価]追加 by 田坂
-'*                : Rev 10.4.26 FCジー・FCザー・SVR機能追加 by 田坂
-'*                : Rev 16.3.14 レスポンス対応 by tamura
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 明細画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/04/11 Ver 001 版数を001とする  by 白石
+'*              : Rev 9.3.9 ストアド移行＆AR2.0対応 by 鈴木
+'*              : Rev 10.4.19 SVF化 by 田坂
+'*              : Rev 10.4.22 実績種別に[平均単価]追加 by 田坂
+'*              : Rev 10.4.26 FCジー・FCザー・SVR機能追加 by 田坂
+'*              : Rev 16.3.14 レスポンス対応 by tamura
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <html>
@@ -1577,16 +1577,15 @@ End Function
 <%
 Sub asDataExitHTML()
 '************************************************************************
-'*  関数名　　: Sub asDataExitHTML() 
-'*  版数　　　: 001
-'*  機能概要　: レポート出力時のHTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2001/04/11 Ver 001 版数を001とする  by 白石
-'*      　　　: 2009/03/09 Rev 9.3.9 AR2.0対応 by 鈴木
-'*            : 2010/04/19 Rev 10.4.19 SVF化 by 田坂
-'*            : 2010/04/26 Rev 10.4.26 FCジー・FCザー・SVR機能追加 by 田坂
+'*  関数名      : Sub asDataExitHTML() 
+'*  機能概要    : レポート出力時のHTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2001/04/11 Ver 001 版数を001とする  by 白石
+'*              : 2009/03/09 Rev 9.3.9 AR2.0対応 by 鈴木
+'*              : 2010/04/19 Rev 10.4.19 SVF化 by 田坂
+'*              : 2010/04/26 Rev 10.4.26 FCジー・FCザー・SVR機能追加 by 田坂
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
     Dim xSql    'SQL文
     Dim xobjSvf '帳票エンジン
@@ -1655,7 +1654,7 @@ Sub asDataExitHTML()
 %>
 <script language="javascript">
 <!--
-	parent.fraCommand.document.imgPreview.disabled=false;
+	parent.fraCommand.document.imgPreview.removeAttribute("disabled");
 	parent.fraCommand.document.imgPreview.src="../images/preview.gif";
 //-->
 </script>
@@ -1694,13 +1693,12 @@ end sub
 <%
 Sub asErrorHTML(apintError)
 '************************************************************************
-'*  関数名　　: Sub asErrorHTML() 
-'*  版数　　　: 001
-'*  機能概要　: DBエラー時のHTML文作成
-'*  引数　　　: apintError :エラーの種類
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　:2001/03/30 Ver 001 版数を001とする  by 白石
+'*  関数名      : Sub asErrorHTML() 
+'*  機能概要    : DBエラー時のHTML文作成
+'*  引数        : apintError :エラーの種類
+'*  備考        :
+'*  更新履歴    :2001/03/30 Ver 001 版数を001とする  by 白石
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************	
 Dim apstrMsg  'エラーメッセージ
 	
@@ -1723,7 +1721,7 @@ Dim apstrMsg  'エラーメッセージ
 %>
 <script language="javascript">
 <!--
-	parent.fraCommand.document.imgPreview.disabled=false;
+	parent.fraCommand.document.imgPreview.removeAttribute("disabled");
 	parent.fraCommand.document.imgPreview.src="../images/preview.gif";
 //-->
 </script>

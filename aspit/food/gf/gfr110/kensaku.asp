@@ -1,14 +1,15 @@
-<%@ Language=VBScript %><% Option Explicit %>
+<%@ Language=VBScript %>
+<% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : kensaku.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 検索画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2007/12/01 Ver 001 版数を001とする  by yumiyama
-'*                : 2008/07/03 Rev8.7.3 FC店舗がある場合に検索画面が正しく表示されない不具合に対応
-'*                : 2009/07/16 Rev9.7.16 日別出力に対応 by Seike
-'*				  : 2010/04/01 Rev 10.4.1 SVF化、ｼﾞｰ/ｻﾞｰ/SVR機能対応 by oisi
+'*  ファイル名  : kensaku.asp
+'*  機能概要    : 検索画面を表示
+'*  備考        :
+'*  更新履歴    : 2007/12/01 Ver 001 版数を001とする  by yumiyama
+'*              : 2008/07/03 Rev8.7.3 FC店舗がある場合に検索画面が正しく表示されない不具合に対応
+'*              : 2009/07/16 Rev9.7.16 日別出力に対応 by Seike
+'*              : 2010/04/01 Rev 10.4.1 SVF化、ｼﾞｰ/ｻﾞｰ/SVR機能対応 by oisi
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 %>
 <%
@@ -162,18 +163,18 @@ function asGetCookie()
 	if(csGetCookie("DefaultBetu") == 1) {
 		document.frmKensaku.rdoBetu.value = 1;
 		document.frmKensaku.hidBetu.value = 1;
-		document.frmKensaku.rdoBetu(1).checked = true;
+		document.frmKensaku.rdoBetu[1].checked = true;
 	}
 	else {
 		if(csGetCookie("DefaultBetu") == 2) {
 		document.frmKensaku.rdoBetu.value = 2;
 		document.frmKensaku.hidBetu.value = 2;
-		document.frmKensaku.rdoBetu(2).checked = true;
+		document.frmKensaku.rdoBetu[2].checked = true;
 		}
 		else {
 			document.frmKensaku.rdoBetu.value = 0;
 			document.frmKensaku.hidBetu.value = 0;
-			document.frmKensaku.rdoBetu(0).checked = true;
+			document.frmKensaku.rdoBetu[0].checked = true;
 		}
 	}
 	
@@ -184,12 +185,12 @@ function asGetCookie()
 
 		document.frmKensaku.rdoOut.value = 1;
 		document.frmKensaku.hidOut.value = 1;
-		document.frmKensaku.rdoOut(1).checked = true;
+		document.frmKensaku.rdoOut[1].checked = true;
 	}
 	else {
 		document.frmKensaku.rdoOut.value = 0;
 		document.frmKensaku.hidOut.value = 0;
-		document.frmKensaku.rdoOut(0).checked = true;
+		document.frmKensaku.rdoOut[0].checked = true;
 	}
 	//by Seike
 	
@@ -198,36 +199,36 @@ function asGetCookie()
 	if(csGetCookie("DefaultJissekiKbn") == 1) {
 		document.frmKensaku.rdoJissekiKbn.value = 1;
 		document.frmKensaku.hidJissekiKbn.value = 1;
-		document.frmKensaku.rdoJissekiKbn(1).checked = true;
+		document.frmKensaku.rdoJissekiKbn[1].checked = true;
 	}
 	else {
 		document.frmKensaku.rdoJissekiKbn.value = 0;
 		document.frmKensaku.hidJissekiKbn.value = 0;
-		document.frmKensaku.rdoJissekiKbn(0).checked = true;
+		document.frmKensaku.rdoJissekiKbn[0].checked = true;
 	}
 	// 人件費（予算）区分
 
 	if(csGetCookie("DefaultYosanKbn") == 1) {
 		document.frmKensaku.rdoYosanKbn.value = 1;
 		document.frmKensaku.hidYosanKbn.value = 1;
-		document.frmKensaku.rdoYosanKbn(1).checked = true;
+		document.frmKensaku.rdoYosanKbn[1].checked = true;
 	}
 	else {
 		document.frmKensaku.rdoYosanKbn.value = 0;
 		document.frmKensaku.hidYosanKbn.value = 0;
-		document.frmKensaku.rdoYosanKbn(0).checked = true;
+		document.frmKensaku.rdoYosanKbn[0].checked = true;
 	}
 	if(document.frmKensaku.rdoSiireKbn!=undefined){
 	// 仕入金額区分
 	if(csGetCookie("DefaultSiireKbn") == 1) {
 		document.frmKensaku.rdoSiireKbn.value = 1;
 		document.frmKensaku.hidSiireKbn.value = 1;
-		document.frmKensaku.rdoSiireKbn(1).checked = true;
+		document.frmKensaku.rdoSiireKbn[1].checked = true;
 	}
 	else {
 		document.frmKensaku.rdoSiireKbn.value = 0;
 		document.frmKensaku.hidSiireKbn.value = 0;
-		document.frmKensaku.rdoSiireKbn(0).checked = true;
+		document.frmKensaku.rdoSiireKbn[0].checked = true;
 	}
 	}
 }

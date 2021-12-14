@@ -10,11 +10,11 @@
 <!--#INCLUDE FILE="../../common/fccommon.asp"-->
 <%
 '************************************************************************
-'*  ファイル名	: list.asp
-'*  版数　　　	: 001
-'*  機能概要	: 初期画面を表示
-'*  備考　　　	: FCザー機能
-'*  更新履歴　	: 2010/04/22 Rev 10.4.22 新規作成 by tamura
+'*  ファイル名  : list.asp
+'*  機能概要    : 初期画面を表示
+'*  備考        : FCザー機能
+'*  更新履歴    : 2010/04/22 Rev 10.4.22 新規作成 by tamura
+'*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '************************************************************************
 	'■ 変数宣言
 	Dim aplngKigyoCd			'企業コード(ﾛｸﾞｲﾝ企業)
@@ -30,6 +30,11 @@
 <META HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <META name="GENERATOR" Content="Microsoft Visual Studio 6.0">
 <LINK rel="StyleSheet" type="text/css" href="<% =  GE_STYLESHEET %>">
+<style>
+.nodisp {
+    display: none;
+}
+</style>
 <SCRIPT Language="JavaScript">
 <!--
 
@@ -111,11 +116,11 @@ function asjSetCookie()
 function asChgSearchType(vType)
 {
 	if (vType == "0") {
-		document.getElementById("trDateSingle").style.display = 'block';
-		document.getElementById("trDateSpan").style.display = 'none';
+		document.getElementById("trDateSingle").classList.remove("nodisp");
+		document.getElementById("trDateSpan").classList.add("nodisp");
 	} else {
-		document.getElementById("trDateSingle").style.display = 'none';
-		document.getElementById("trDateSpan").style.display = 'block';
+		document.getElementById("trDateSingle").classList.add("nodisp");
+		document.getElementById("trDateSpan").classList.remove("nodisp");
 	}
 }
 
@@ -351,7 +356,7 @@ Sub asEdithtml()
 %>
 <BODY onload="asWindowChk();asjGetCookie();afGetYoubi();" onunload="asWindowChk();">
 <FORM name="frmSearch" method="post" action="keisai.asp" target="main">
-	<TABLE align="center" height="100%" width="100%">
+	<TABLE align="center" width="100%">
 	<TR>
 		<TD>		
 			<TABLE align="center" style="width:570px;" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor=<% = GE_TABLE_BORDERCOLOR %> bordercolordark=<% = GE_TABLE_BORDERCOLORDARK %> bordercolorlight=<% = GE_TABLE_BORDERCOLORLIGHT %>>
@@ -370,7 +375,7 @@ Sub asEdithtml()
 				</TD>
 			</TR>
 			<!--日付指定-->
-			<TR height="24" id="trDateSingle" style="display:block;"> 
+			<TR height="24" id="trDateSingle"> 
 				<TD nowrap bgcolor=<% = GE_TABLE_TITLE %>>
 					<FONT color=white>年月日</FONT>
 				</TD>
@@ -397,7 +402,7 @@ Sub asEdithtml()
 				</TD>
 			</TR>
 			<!--対象期間-->
-			<TR height="24" id="trDateSpan" style="display:none;">
+			<TR height="24" id="trDateSpan" class="nodisp">
 				<TD nowrap bgcolor=<% = GE_TABLE_TITLE %>>
 					<FONT color=white>対象期間</FONT>
 				</TD>
