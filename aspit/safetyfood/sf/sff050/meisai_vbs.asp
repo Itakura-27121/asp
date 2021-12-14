@@ -1,4 +1,4 @@
-<!-- Rev 20.7.31 meisai_vbs.asp -->
+<!-- Rev 21.12.1 meisai_vbs.asp -->
 <%
 Response.Charset = "Shift_JIS"
 
@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 更新履歴コメント部追記（Rev 20.7.31）
 '*  更新履歴    : Rev 20.7.31  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
 '*              : Rev 20.12.14 No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064）PB区分名称変更暫定対応 by 鈴木
+'*              : Rev 21.12.1 No.210_275_商品情報検索機能改修 by 川上
 '************************************************************************
 	'■変数宣言
 	'明細件数
@@ -99,6 +100,7 @@ Function afInitialize_Meisai()
 '*              : Rev 17.10.5 No.17_050 ｵｰﾌﾟﾝ価格表示対応 by 松尾
 '*              : Rev 17.11.13 No.17_065 商品情報検索システム改修_2次 by 矢俣
 '*              : Rev 20.7.31  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
+'*              : Rev 21.12.1 No.210_275_商品情報検索機能改修 by 川上
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -156,6 +158,26 @@ Function afInitialize_Meisai()
 	'--------------------------------------------------
 	' 明細表示用情報を取得(表示区分によってSQLを変更)
 	'--------------------------------------------------
+    'UM_K会計単位マスタ.予備エリア1を取得
+    Dim apstrMKaikeiTanniYobiEria
+    xParameterList.Clear
+	xSql = ""
+    xSql = xSql & "   SELECT UM_K会計単位マスタ.予備エリア1"
+	xSql = xSql & "   FROM UM_Kユーザーマスタ LEFT JOIN UM_K会計単位マスタ WITH(NOLOCK)"
+    xSql = xSql & "   ON UM_Kユーザーマスタ.会計単位 = UM_K会計単位マスタ.会計単位"
+    xSql = xSql & "   WHERE UM_Kユーザーマスタ.仕入先CD = " & CLng(Session("Wk_ComCd"))
+    xSql = xSql & "   AND ユーザーID = '"& CStr(Session("SSOLogonID")) & "'"
+    'SQL実行
+	Select Case cfMkArraySearchData_Param(xSql, xParameterList, xTempCnt, xTempTbl, "afInitialize_Meisai(meisai_vbs.asp)", SESSION("PROCID"), apblnConst_DebugMode)
+		Case SQL_NG
+			agintDefault_ErrCd = 99
+			Call csOutputLogTxt(err.number, "afInitialize_Meisai(meisai_vbs.asp):" & err.Description & "【SQL】" & xSql, "Error", SESSION("PROCID"))	
+			Set xParameterList = Nothing
+			Exit Function
+		Case SQL_SUCCESS
+			apstrMKaikeiTanniYobiEria = xTempTbl(0, 0)
+	End Select
+
 	xParameterList.Clear
 	xSql = ""
 	Select Case CInt(Trim(CStr(Request("hidMeisaiKubun"))))
@@ -163,7 +185,7 @@ Function afInitialize_Meisai()
 			xSql = xSql & "SELECT WM_DFS検索結果.表示順"
 			xSql = xSql & "     , WM_DFS検索結果.JIコード"
 			xSql = xSql & "     , WM_DFS検索結果.選択ﾌﾗｸﾞ"
-			xSql = xSql & "     , CASE WHEN UM_K要注意仕入先商品.仕入先CD Is Null THEN '' ELSE ISNULL(MNT_注意アイコン管理.画像パス,'') END AS 要注意仕入先画像パス"
+			xSql = xSql & "     , CASE WHEN UM_K要注意仕入先商品.予備フラグ1 <> '1' THEN '' ELSE ISNULL(MNT_注意アイコン管理.画像パス,'') END AS 要注意仕入先画像パス"
 			xSql = xSql & "     , IsNull(UM_K商品マスタ基本属性部.商品名漢字, M_DFS商品情報_基本.商品名_長) AS メーカー正式商品名"
 			xSql = xSql & "     , IsNull(UM_K商品マスタ基本属性部.規格漢字, M_DFS商品情報_基本.規格_漢字) AS 規格"
 			xSql = xSql & "     , IsNull(UM_K商品マスタ基本属性部.入数, M_DFS商品情報_ITF.ケース_外装_単品入数) AS 規格"
@@ -319,8 +341,13 @@ Function afInitialize_Meisai()
 			xSql = xSql & "   AND UM_K商品マスタ仕入先別属性部.会計単位 = UM_K会計単位マスタ.会計単位"
 			xSql = xSql & "  LEFT JOIN"
 			xSql = xSql & "       UM_K要注意仕入先商品 WITH(NOLOCK)"
-			xSql = xSql & "    ON UM_K商品マスタ基本属性部.仕入先CD = UM_K要注意仕入先商品.仕入先CD"
-			xSql = xSql & "   AND UM_K商品マスタ基本属性部.国分商品コード = UM_K要注意仕入先商品.商品コード"
+            xSql = xSql & "    ON UM_K商品マスタ基本属性部.仕入先CD = UM_K要注意仕入先商品.仕入先CD"
+            If apstrMKaikeiTanniYobiEria = "" Then 
+				xSql = xSql & "   AND UM_K要注意仕入先商品.会計単位 = ''"
+			Else
+				xSql = xSql & "   AND UM_K要注意仕入先商品.会計単位 = UM_K会計単位マスタ.会計単位"
+			End If
+            xSql = xSql & "   AND UM_K商品マスタ基本属性部.国分商品コード = UM_K要注意仕入先商品.商品コード"
             xSql = xSql & "  LEFT JOIN"
 			xSql = xSql & "       MNT_注意アイコン管理 WITH(NOLOCK)"
 			xSql = xSql & "    ON MNT_注意アイコン管理.管理コード = UM_K要注意仕入先商品.予備フラグ1"
