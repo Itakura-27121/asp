@@ -1,17 +1,16 @@
 <%
 Sub asEditJAVA()
 '************************************************************************
-'*  関数名　　: asEditJAVA
-'*  版数　　　: 001
-'*  機能概要　: JAVA文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2001/08/08 Ver 001 版数を001とする  by 山村
-'*  更新履歴　: 2010/09/13 Rev 10.9.13 休憩時間重複チェック処理追加&単価①～④切捨て  by 土井
-'*  　　　　　: 2010/10/06 Rev 10.10.6 ｴﾗｰ時背景色変更処理を追加　by 神田
-'*  　　　　　: 2011/09/05 Rev 11.9.5 勤怠応援先人件費対応 by 橋本
-'*  　　　　　: Rev 12.10.27 時間は小数第3位で四捨五入するように修正 by 神田
+'*  関数名      : asEditJAVA
+'*  機能概要    : JS文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2001/08/08 Ver 001 版数を001とする  by 山村
+'*              : 2010/09/13 Rev 10.9.13 休憩時間重複チェック処理追加&単価①～④切捨て  by 土井
+'*              : 2010/10/06 Rev 10.10.6 ｴﾗｰ時背景色変更処理を追加　by 神田
+'*              : 2011/09/05 Rev 11.9.5 勤怠応援先人件費対応 by 橋本
+'*              : Rev 12.10.27 時間は小数第3位で四捨五入するように修正 by 神田
+'*              : Rev 21.12.14 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 Dim apstrJava
 Dim apintIdx
@@ -156,15 +155,15 @@ var mFlg;
 	else{
 		xMsg="更新してもよろしいですか？"}
 	if (confirm(xMsg)){
-		parent.fraCommand.imgUpdateimg.disabled=true;
+		parent.fraCommand.imgUpdateimg.setAttribute("disabled", true);
 		parent.fraCommand.imgUpdateimg.src="../images/koushin_disable.gif";
-		parent.fraCommand.imgAllUpdate.disabled=true;
+		parent.fraCommand.imgAllUpdate.setAttribute("disabled", true);
 		<% If Session("PROCID") = "GBF050" Then %>
 		parent.fraCommand.imgAllUpdate.src="images/kyousei_disable.gif";
 		<% Else %>
 		parent.fraCommand.imgAllUpdate.src="../gbf050/images/kyousei_disable.gif";
 		<% End If %>
-		parent.fraCommand.imgSearchimg.disabled=true;
+		parent.fraCommand.imgSearchimg.setAttribute("disabled", true);
 		parent.fraCommand.imgSearchimg.src="../images/kensakukaishi_disable.gif";
 
 		frmUpdate.submit();}
@@ -280,11 +279,11 @@ var xCnt
 }
 
 function ajImgOn(){
-	parent.fraCommand.imgUpdateimg.disabled=false;
+	parent.fraCommand.imgUpdateimg.removeAttribute("disabled");
 	parent.fraCommand.imgUpdateimg.src="../images/koushin.gif";
-	parent.fraCommand.imgSearchimg.disabled=false;
+	parent.fraCommand.imgSearchimg.removeAttribute("disabled");
 	parent.fraCommand.imgSearchimg.src="../images/kensakukaishi.gif";
-	parent.fraCommand.imgAllUpdate.disabled=false;
+	parent.fraCommand.imgAllUpdate.removeAttribute("disabled");
 	<% If Session("PROCID") = "GBF050" Then %>
 	parent.fraCommand.imgAllUpdate.src="images/kyousei.gif";
 	<% Else %>
@@ -294,11 +293,11 @@ function ajImgOn(){
 }
 
 function ajImgOff(){
-	parent.fraCommand.imgUpdateimg.disabled=true;
+	parent.fraCommand.imgUpdateimg.setAttribute("disabled", true);
 	parent.fraCommand.imgUpdateimg.src="../images/koushin_disable.gif";
-	parent.fraCommand.imgSearchimg.disabled=false;
+	parent.fraCommand.imgSearchimg.removeAttribute("disabled");
 	parent.fraCommand.imgSearchimg.src="../images/kensakukaishi.gif";
-	parent.fraCommand.imgAllUpdate.disabled=true;
+	parent.fraCommand.imgAllUpdate.setAttribute("disabled", true);
 	<% If Session("PROCID") = "GBF050" Then %>
 	parent.fraCommand.imgAllUpdate.src="images/kyousei_disable.gif";
 	<% Else %>
@@ -1015,7 +1014,7 @@ function getShiftData(xFlg)
 	}		
 	
     $("#divList").load
-      ("list.asp"
+      ("list_ajax.asp"
          , {
          selKigyoList               : $("input[name='selKigyoList']").val()
          ,selTenpo                  : $("input[name='selTenpo']").val()
@@ -1087,7 +1086,17 @@ function asjExecute_CallBack(text, status)
 
 	if(status == "success")
 	{
-	
+        switch ($("#idAjaxCallBack").val()) {
+        case "1":
+            afOnloadJava(1);
+            asjReCalc();
+            break;
+        case "2":
+            parent.fraCommand.asWinClose();
+            frmCommand.submit();
+            parent.fraSearch.idSyainNm.innerText = $("#idAjaxSyainNm").val();
+            break;
+        }
 	} else if (status == "timeout") {
 		// タイムアウト
 		alert("非同期通信に失敗しました。");

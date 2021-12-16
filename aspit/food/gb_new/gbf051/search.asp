@@ -5,17 +5,16 @@
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
-
 <%
 '************************************************************************
-'*  ファイル名　  : list.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 検索条件を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/08/07 Ver 001 版数を001とする  by 山村
-'*  　　　　	  : 2005/03/29 Rev 5.3.29 FC対応 by nishimura
-'*　　　　　　　　: 2010/11/22 Rev 10.11.22 勤怠修正データ保持対応(従業員検索追加) by 土井
-'*　　　　　　    : 2011/09/05 Rev 11.9.5 勤怠応援先人件費対応 by 橋本
+'*  ファイル名  : search.asp
+'*  機能概要    : 検索条件を表示
+'*  備考        :
+'*  更新履歴    : 2001/08/07 Ver 001 版数を001とする  by 山村
+'*              : 2005/03/29 Rev 5.3.29 FC対応 by nishimura
+'*              : 2010/11/22 Rev 10.11.22 勤怠修正データ保持対応(従業員検索追加) by 土井
+'*              : 2011/09/05 Rev 11.9.5 勤怠応援先人件費対応 by 橋本
+'*              : Rev 21.12.14 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 %>
 
@@ -407,14 +406,14 @@ var xDate
 	}
 	//ins-end Ver 5.3.9
 	
-	parent.fraCommand.imgUpdateimg.disabled==true;
+	parent.fraCommand.imgUpdateimg.setAttribute("disabled", true);
 	parent.fraCommand.imgUpdateimg.src="../images/koushin_disable.gif";
-	parent.fraCommand.imgSearchimg.disabled==true;
+	parent.fraCommand.imgSearchimg.setAttribute("disabled", true);
 	parent.fraCommand.imgSearchimg.src="../images/kensakukaishi_disable.gif";
-	parent.fraCommand.imgAllUpdate.disabled=true;
+	parent.fraCommand.imgAllUpdate.setAttribute("disabled", true);
 	parent.fraCommand.imgAllUpdate.src="../gbf050/images/kyousei_disable.gif";
 	parent.fraCommand.ShowWaitWindow(2);
-	frmSearch.action="../gbf050/list.asp";
+	frmSearch.action="../gbf050/list_search.asp";
 	frmSearch.submit();
 	frmSearch.action="javascript:void(0);";
 	

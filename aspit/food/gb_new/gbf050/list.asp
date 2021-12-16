@@ -1,20 +1,11 @@
-<%@ Language=VBScript %>
-<% Option Explicit
-Response.Charset = "Shift_JIS"
-'************************************************************************
-' INCLUDE 
-'************************************************************************
-%>
-<!--#INCLUDE FILE="javacreate.asp"-->
-<!--#INCLUDE FILE="../../common/cKintai.asp" -->
-<!--#INCLUDE FILE="../../common/dispstatus.asp" -->
-<!--#INCLUDE FILE="../../common/putlog.asp"-->
-<!--#INCLUDE FILE="../../../food/common_t/include.asp"-->
 <%
+Response.Charset = "Shift_JIS"
 '************************************************************************
 '*  ファイル名  : list.asp
 '*  機能概要    : 検索条件を表示
-'*  備考        :
+'*  備考        : Rev 21.12.14時に固有部は分割。
+'*              : 検索（submit）はlist_search.asp
+'*              : シフト反映（ajax）はlist_ajax.asp
 '*  更新履歴    : 2001/08/07 Ver 001 版数を001とする  by 山村
 '*              : Rev 5.9.22   締制御機能追加に対応 by 安倍
 '*              : Rev 7.2.13   特定単価UP対応,日給対応 by 山村
@@ -24,58 +15,9 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 11.9.5   勤怠応援先人件費対応 by 橋本
 '*              : Rev 11.10.20 締制御されているラベル項目に対してシフト反映のバグ修正(社員とPAとで制御が異なる) by M.Iiduka
 '*              : Rev 12.10.27 時間は小数第3位で四捨五入するように修正 by 神田
-'*              : Rev 21.11.26 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
+'*              : Rev 21.12.14 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 %>
-
-<html>
-<head>
-<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
-<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
-<link rel="StyleSheet" type="text/css" href="<% = WORK_STYLESHEET %>">
-<style>
-.list-table td {
-    white-space: normal;
-    word-break: break-all;
-}
-</style>
-<script type="text/javascript" src="../../../food/common/javascript/jquery.js"></script>
-<script Language="JavaScript">
-<!--
-//ブラウザの戻るボタンを無効化
-history.forward();
-
-var subWin
-function afOpenWindow()
-{
-	var url
-	var option
-	url = 'subwin.asp'
-
-	option = 'width=140,height=180,'
-	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
-	option = option + 'status=no,location=no,resizable=yes'
-
-	subWin = window.open(url,'subWindow',option)
-}
-
-//ｳｲﾝﾄﾞｳを閉じる
-function asWindowChk()
-{
-	if (subWin==null){
-		return true;
-	}
-	if (subWin.closed){
-		return true;
-	}else{
-		subWin.close();
-	}
-}
-
-//-->
-</script>
-</head>
-
 <%
 '□□□□□□□□□□□　変数宣言　□□□□□□□□□□□
 	Dim aglngKigyoCd		'企業CD
@@ -196,18 +138,14 @@ Sub Main()
 		Exit Sub
 	End If
 	
-	If Request("shiftHanei") = "" Then
-'☆☆☆　Satus表示　☆☆☆☆
-	call csSetPGSTATUS_H()
-	apcntStatus = 20
-'☆☆☆　Satus表示　☆☆☆☆
-	End If
+	'☆☆☆　ステータス表示　☆☆☆☆
+	Call asSetPGSTATUS_H()
 
 	'データベース接続
 	if not(cfConnectDatabase) then
 		'エラーログ
 		call csOutputLogTxt(err.number, "cfConnectDatabase(list.asp):DB接続失敗" , "Error", "gbf050")
-		call asErrorHTML(99)	
+		call asDisplayMsg(99)
 		exit sub
 	end if
 	
@@ -269,7 +207,7 @@ Sub Main()
 			Call asSetDispData(agblnSelect)
 		End If
 
-		call asEditHTML_DATE		'画面表示
+		call asCreateHTML_DATE		'画面表示
 	case 1
 	'社員別入力
 		agstrDate = Request("selYear") & "/" & right("0" & Request("selMonth"),2)		
@@ -280,12 +218,12 @@ Sub Main()
 			Call asSetDispData(agblnSelect)
 		End If
 
-		call asEditHTML_SYAIN		'画面表示
+		call asCreateHTML_SYAIN		'画面表示
 	case 8,9
 	'エラー入力＆日付跨ぎ入力
 		if not(asGetErrorData()) then exit sub	'ﾃﾞｰﾀ取得
 
-		call asEditHTML_ERROR
+		call asCreateHTML_ERROR
 	end select
 	
 end sub
@@ -665,11 +603,8 @@ Dim apstrHoriday		'"1":祝祭日
 
     asGetDateData = False   '戻値初期化
     
-	If Request("shiftHanei") = "" Then
-'☆☆☆　Satus表示　☆☆☆☆
-	call csSetPGSTATUS_Bar(1)
-'☆☆☆　Satus表示　☆☆☆☆
-	End If
+	'☆☆☆　ステータス表示　☆☆☆☆
+	Call asSetPGSTATUS_Bar(1)
 
 'ins-sta Rev 5.3.9 by nishimura M_勤怠基本からｶｳﾝﾄ１～３名称、深夜区分1～4取得取得
 	xStr = "SELECT (CASE WHEN 社員区分=0 THEN 締日 ELSE 締日PA END)," & _
@@ -752,11 +687,8 @@ Dim apstrHoriday		'"1":祝祭日
 	
 	erase apstrTemp
 
-	If Request("shiftHanei") = "" Then
-'☆☆☆　Satus表示　☆☆☆☆
-	call csSetPGSTATUS_Bar(1)
-'☆☆☆　Satus表示　☆☆☆☆
-	End If
+	'☆☆☆　ステータス表示　☆☆☆☆
+	Call asSetPGSTATUS_Bar(1)
 	
 	xStr = "SELECT 新店舗開始日,店舗CD,部署CD,新店舗CD,新部署CD,氏名,応援区分 " & _
 		   "FROM M_社員 WHERE 企業CD = " & aglngKigyoCd & " AND 社員CD = " & aglngSyainCd
@@ -837,11 +769,8 @@ Dim apstrHoriday		'"1":祝祭日
 		end if
 	end if
 
-	If Request("shiftHanei") = "" Then
-'☆☆☆　Satus表示　☆☆☆☆
-	call csSetPGSTATUS_Bar(1)
-'☆☆☆　Satus表示　☆☆☆☆
-	End If
+	'☆☆☆　ステータス表示　☆☆☆☆
+	Call asSetPGSTATUS_Bar(1)
 	
 	'---M_店舗CD取得
 	xStr = "SELECT 1 AS KBN,業態CD" 
@@ -883,11 +812,8 @@ Dim apstrHoriday		'"1":祝祭日
 	
 	'ins-end Rev 5.3.9
 
-	If Request("shiftHanei") = "" Then
-'☆☆☆　Satus表示　☆☆☆☆
-	call csSetPGSTATUS_Bar(1)
-'☆☆☆　Satus表示　☆☆☆☆
-	End If
+	'☆☆☆　ステータス表示　☆☆☆☆
+	Call asSetPGSTATUS_Bar(1)
 		
 	xStr = "SELECT 新店舗開始日,店舗CD,部署CD,新店舗CD,新部署CD,氏名,応援区分 " & _
 		   "FROM M_社員 WHERE 企業CD = " & aglngKigyoCd & " AND 社員CD = " & aglngSyainCd
@@ -928,11 +854,8 @@ Dim apstrHoriday		'"1":祝祭日
     apstrSearch = "(CASE WHEN 新店舗開始日<=年月日 THEN 新店舗CD ELSE M_社員.店舗CD END) =勤怠.店舗CD "
     '社員M検索SQL
 
-	If Request("shiftHanei") = "" Then
-'☆☆☆　Satus表示　☆☆☆☆
-	call csSetPGSTATUS_Bar(1)
-'☆☆☆　Satus表示　☆☆☆☆
-	End If
+	'☆☆☆　ステータス表示　☆☆☆☆
+	Call asSetPGSTATUS_Bar(1)
     
 'ins-sta Rev 5.3.9 by nishimura B_勤怠Fからｶｳﾝﾄ１～３取得,祝祭日チェック
     xStr = "SELECT M_社員.社員CD,勤怠.年月日," & _
@@ -1152,11 +1075,8 @@ Dim apGatudo			'入力日付の月度
 Dim apGatudoPA			'入力日付の月度(ﾊﾟｰﾄ/ｱﾙﾊﾞｲﾄ)
 'ins-end Rev 5.3.9  
 
-	If Request("shiftHanei") = "" Then
-'☆☆☆　Satus表示　☆☆☆☆
-	call csSetPGSTATUS_Bar(1)
-'☆☆☆　Satus表示　☆☆☆☆
-	End If
+	'☆☆☆　ステータス表示　☆☆☆☆
+	Call asSetPGSTATUS_Bar(1)
 
     asGetSyainData = False   '戻値初期
    
@@ -1225,11 +1145,8 @@ Dim apGatudoPA			'入力日付の月度(ﾊﾟｰﾄ/ｱﾙﾊﾞｲﾄ)
 		exit function
 	end if
 
-	If Request("shiftHanei") = "" Then
-'☆☆☆　Satus表示　☆☆☆☆
-	call csSetPGSTATUS_Bar(1)
-'☆☆☆　Satus表示　☆☆☆☆
-	End If
+	'☆☆☆　ステータス表示　☆☆☆☆
+	Call asSetPGSTATUS_Bar(1)
     
     '日別入力
     apstrDateFrom = Format(DateAdd("d", -7, agstrDate), "yyyy/mm/dd")    'ｼｽﾃﾑ日付1週間前
@@ -1562,11 +1479,6 @@ Dim apIdTan(5)			'単価時間数
 
 Dim apstrJava
 
-'☆☆☆　Satus表示　☆☆☆☆
-	call csSetPGSTATUS_F()
-	call csClsPGSTATUS()
-'☆☆☆　Satus表示　☆☆☆☆
-
 	if agintCnt > 1 then 
 		apstrJava="[0]"
 	else
@@ -1574,9 +1486,6 @@ Dim apstrJava
 	end if
 %>
 
-<body onload="afOnloadJava(0);" onunload="asWindowChk();">
-	<center>
-	<div id="divList">
 	<table width="973px" border="0" height="90%">
 	<tr height="46px">
 	<td>
@@ -1621,10 +1530,10 @@ Dim apstrJava
 	<tr>
 	<td>
 		<div id="Layer_Bottom" style="position:absolute; width:967px; height:90%; overflow-y: auto;z-index:1; top: 45px;">
+		<form id="frmUpdate" name="frmUpdate" method="post" action="update.asp" target="_self">
 		<table width="950px" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor=<% = WORK_TABLE_BORDERCOLOR %> 
 			 bordercolordark=<% = WORK_TABLE_BORDERCOLORDARK %> bordercolorlight=<% = WORK_TABLE_BORDERCOLORLIGHT %>
 			 class="list-table">
-		<form id="frmUpdate" name="frmUpdate" method="post" action="update.asp" target="_self">
 		<!--明細部-->
 <%	'データの数分ﾙｰﾌﾟ
 	for apintIdx=0 to agintCnt-1
@@ -1931,6 +1840,7 @@ Dim apstrJava
 <%'--add end Rev 10.10.6---%>
 				
 <%	next	%>
+		</table><%'class=list-table'%>
 			<input type="hidden" name="selTenpo" value="<%=aglngTenpoCd%>">
 			<input type="hidden" name="hidKirikaeTime" value="<%=agstrChgTime%>">
 			<input type="hidden" name="hidMatagari" value="0">
@@ -1941,17 +1851,15 @@ Dim apstrJava
 			<input type="hidden" name="selSearch" value="<%=agblnSelect%>">
 			<input type="hidden" name="hidJinkenhiTekiyou" value="<%=agintJinkenhiTekiyou%>">
 			<input type="hidden" name="hidShiftHaneiBtnDispFlg" value="<%=agintShiftHaneiBtnDispFlg%>">
-			</div>
-		</form>
+		</form><%'name=frmUpdate'%>
 		<form name="frmCommand" method="post" action="command.asp" target="fraCommand">
 			<input type="hidden" name="hidLine">
-			<input type="hidden" name="hidCommandPhase" value="1"></form>
-		</table></div></td></tr>
-	</table></div></center>
-<% call asEditJAVA %>
-</body>
-
-</html>
+			<input type="hidden" name="hidCommandPhase" value="1">
+		</form><%'name=frmCommand'%>
+		</div><%'id=Layer_Bottom'%>
+	</td>
+	</tr>
+	</table>
 
 <%
 end sub
@@ -1975,19 +1883,8 @@ Dim apstrJava
 	else
 		apstrJava=""
 	end if
-	
-	If Request("shiftHanei") = "" Then
-'☆☆☆　Satus表示　☆☆☆☆
-	call csSetPGSTATUS_F()
-	call csClsPGSTATUS()
-'☆☆☆　Satus表示　☆☆☆☆
-	End If
-
 %>
 
-<body onload="afOnloadJava(1);" onunload="asWindowChk();">
-	<center>
-	<div id="divList">
 	<% If agintShiftHaneiBtnDispFlg = "1" Then %>
 	<table width="940px" border="0">
 		<tr align="right">
@@ -2095,19 +1992,8 @@ Dim apstrJava
 	else
 		apstrJava=""
 	end if
-	
-	If Request("shiftHanei") = "" Then
-'☆☆☆　Satus表示　☆☆☆☆
-	call csSetPGSTATUS_F()
-	call csClsPGSTATUS()
-'☆☆☆　Satus表示　☆☆☆☆
-	End If
-	
 %>
 
-<body onload="afOnloadJava(1);" onunload="asWindowChk();">
-	<center>
-	<div id="divList">
 	<% If agintShiftHaneiBtnDispFlg = "1" Then %>
 	<table width="940px" border="0">
 		<tr align="right">
@@ -2231,13 +2117,13 @@ Const KIRISUTE = 1
 
 %>
 
-	<tr><td>
+	<tr>
+	<td>
 		<div id="Layer_Bottom" style="position:absolute; width:967px; height:80%; overflow-y: auto;z-index:1; top: 110px;">
+		<form id="frmUpdate" name="frmUpdate" method="post" action="update.asp" target="_self">
 		<table width="950px" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor=<% = WORK_TABLE_BORDERCOLOR %> 
 			 bordercolordark=<% = WORK_TABLE_BORDERCOLORDARK %> bordercolorlight=<% = WORK_TABLE_BORDERCOLORLIGHT %>
 			 class="list-table">
-		<form id="frmUpdate" name="frmUpdate" method="post" action="update.asp" target="_self">
-		<div id="divUpdate">
 		<!--明細部-->
 <%
 	'データの数分ﾙｰﾌﾟ
@@ -2614,6 +2500,7 @@ Const KIRISUTE = 1
 <%'--add end Rev 10.10.6---%>
 
 <%	next	%>
+		</table><%'class=list-table'%>
 			<input type="hidden" name="selTenpo" value="<%=aglngTenpoCd%>">
 			<input type="hidden" name="hidKirikaeTime" value="<%=agstrChgTime%>">
 			<input type="hidden" name="hidMatagari" value="0">
@@ -2621,32 +2508,15 @@ Const KIRISUTE = 1
 			<input type="hidden" name="selSearch" value="<%=agblnSelect%>">
 			<input type="hidden" name="hidJinkenhiTekiyou" value="<%=agintJinkenhiTekiyou%>">
 			<input type="hidden" name="hidShiftHaneiBtnDispFlg" value="<%=agintShiftHaneiBtnDispFlg%>">
-			</div>
-		</form>
+		</form><%'name=frmUpdate'%>
 		<form name="frmCommand" method="post" action="command.asp" target="fraCommand">
 			<input type="hidden" name="hidLine">
-			<input type="hidden" name="hidCommandPhase" value="1"></form>
-		</table></div></td></tr>
-	</table></div></center>
-	<% If Request("shiftHanei") <> "" Then %>
-	<script language="javascript">
-	<!--
-	    /**
-     * 初期ロード処理
-     */
-    $(document).ready(function(){
-		afOnloadJava(1);
-		asjReCalc();
-	});
-	-->
-	</script>
-	<% Else
-		Call asEditJAVA
-	   End If %>
-<% 'call asEditJAVA %>
-</body>
-
-</html>
+			<input type="hidden" name="hidCommandPhase" value="1">
+		</form><%'name=frmCommand'%>
+		</div><%'id=Layer_Bottom'%>
+	</td>
+	</tr>
+	</table>
 
 <%
 end sub
@@ -2675,71 +2545,35 @@ end sub
 %>
 
 <%
-Sub asDisplayMsg(apintMsgCd)
+Function afGetMessage(apintMsgCd)
 '************************************************************************
-'*  関数名      : asDisplayMsg 
-'*  機能概要    : ﾒｯｾｰｼﾞ文作成
+'*  関数名      : Function afGetMessage()
+'*  機能概要    : メッセージ文取得
 '*  引数        : apintMsgCd : メッセージCD
-'*  備考        :
+'*  備考        : asDisplayMsg()→afGetMessage()
 '*  更新履歴    : 2001/08/07 Ver 001 版数を001とする  by 山村
 '*              : Rev 21.11.26 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 Dim apstrMsg
 
-
-If Request("shiftHanei") = "" Then
-'☆☆☆　Satus表示　☆☆☆☆
-	call csSetPGSTATUS_F()
-	call csClsPGSTATUS()
-'☆☆☆　Satus表示　☆☆☆☆
-End If
-
 	select case apintMsgCd
-'	case 1
-'		apstrMsg = "該当する社員がいません"
 	case 2
 		apstrMsg = "勤怠基本マスタが設定されていないか<br>該当する社員が存在しません"
 	case 1,3
 		apstrMsg = "該当するデータがありません"
 	case 4
 		apstrMsg = "対象となる社員がいません"
-		
-	'ins-sta Rev 5.3.9 by nishimura
 	case 5
 		apstrMsg = "単価時間が設定されていません"
 	case 6
 		apstrMsg = "業態が設定されていません"
-	'ins-end Rev 5.3.9
-	
 	case 99
 		apstrMsg = "処理がタイムアウトになりました</br>時間をおいて再度実行してください"
 	end select
-	
-%>
-<body onload="frmCommand.submit();afSendSyainNm();" onunload="asWindowChk();">
-	<table width=100% height=100%>
-	<form action="command.asp" method="post" name="frmCommand" target="fraCommand"></form>
-	<tr><td align=center valign=center>
-		<strong><font color="red"><%=apstrMsg%></font></strong>
-	</td></tr></table>
-</body>
-
-<script Language="JavaScript">
-<!--
-function afSendSyainNm()
-{
-	parent.fraSearch.idSyainNm.innerText = " " + "<%=agstrSyainNm%>";
-}
-document.addEventListener("DOMContentLoaded", function() {
-    parent.fraCommand.asWinClose();
-});
-//-->
-</script>
-
-</html>
-<%
-	
-end sub
+    
+    afGetMessage = apstrMsg
+    
+End Function
 %>
 
 <%
@@ -3010,11 +2844,8 @@ function afGetTankaTime(inNewTempcd,inOldTempcd)
 Dim xIdx				'ｶｳﾝﾀ
 Dim xWhereFlg
 
-	If Request("shiftHanei") = "" Then
-'☆☆☆　Satus表示　☆☆☆☆
-	call csSetPGSTATUS_Bar(1)
-'☆☆☆　Satus表示　☆☆☆☆
-	End If
+	'☆☆☆　ステータス表示　☆☆☆☆
+	Call asSetPGSTATUS_Bar(1)
 
     afGetTankaTime = False   '戻値初期化
 	xWhereFlg = 0
@@ -3113,11 +2944,8 @@ Function afGetKintaiCtrlData()
 
 	afGetKintaiCtrlData = False
 
-	If Request("shiftHanei") = "" Then
-'☆☆☆　Satus表示　☆☆☆☆
-	call csSetPGSTATUS_Bar(1)
-'☆☆☆　Satus表示　☆☆☆☆
-	End If
+	'☆☆☆　ステータス表示　☆☆☆☆
+	Call asSetPGSTATUS_Bar(1)
 
 	' M_勤怠コントロールからデータを取得
 	xSql = "SELECT 店舗CD, PA識別ﾌﾗｸﾞ, 区分, 日数, 日付 FROM M_勤怠ｺﾝﾄﾛｰﾙ"
