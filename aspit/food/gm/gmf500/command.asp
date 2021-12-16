@@ -98,6 +98,7 @@ function afSend_Meisai()
 	var apstrSystemDate;
 	var apstrNewTanka;
 	
+	apintIdx=0;
 	apintKoushinFlg=0;
 	
 	if (parent.fraMeisai.document.frmMeisai.hidGyoCnt.value==1)
@@ -150,7 +151,6 @@ function afSend_Meisai()
 	}
 	else
 	{
-		apintIdx=0;
 		while (apintIdx<parent.fraMeisai.document.frmMeisai.hidGyoCnt.value)
 		{
 			//‹ÆŽÒCD‚Ì’l‚ðŽæ“¾
