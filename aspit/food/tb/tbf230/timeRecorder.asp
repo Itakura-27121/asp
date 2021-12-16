@@ -1,16 +1,17 @@
 <!-- timeRecorder.asp -->
 <%
 '************************************************************************
-'*	ファイル名　: timeRecorder.asp
-'*  機能概要　　: タイムレコーダー画面のデータ取得・画面作成
-'*  備考　　　　:
-'*  更新履歴　　: Rev 12.2.6 新規作成 by 神田
-'*  　　　　　　: Rev 12.8.2 ボタン名称改善＆800×600サイズ対応 by 神田
-'*				: Rev 12.11.21 iOS6,Android4対応 by 高木
-'*  　　        : Rev 14.7.14 打刻端数処理の個別化、出勤(予定)者一覧表示内容変更対応 by 内田
+'*	ファイル名  : timeRecorder.asp
+'*  機能概要    : タイムレコーダー画面のデータ取得・画面作成
+'*  備考        :
+'*  更新履歴    : Rev 12.2.6 新規作成 by 神田
+'*              : Rev 12.8.2 ボタン名称改善＆800×600サイズ対応 by 神田
+'*              : Rev 12.11.21 iOS6,Android4対応 by 高木
+'*              : Rev 14.7.14 打刻端数処理の個別化、出勤(予定)者一覧表示内容変更対応 by 内田
 '*              : Rev 17.9.11 No.17_053 iPadタイムレコーダー利用時の揺れ防止(s-745) by 吉村み
 '*              : Rev 18.2.11 No.17_053  -ボタン長押しによるスクロール対応 by 高木
 '*              : Rev 18.12.26 No.18_046  勤怠データ移行プログラム構築(s-885) by 力久
+'*              : Rev 21.12.16 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No1 by 吉村
 '************************************************************************
 %>
 
@@ -306,13 +307,14 @@ End Sub
 <%
 Sub asMakeHtml_TimeRecorder_Jugyouin()
 '************************************************************************
-'*  関数名　　: Sub asMakeHtml_TimeRecorder_Jugyouin()
-'*  機能概要　: タイムレコーダー画面 従業員検索・一覧HTML作成
-'*  引数　　　: 無し
-'*  備考　　　: 
-'*  更新履歴　: Rev 12.2.6 新規作成 by 神田
-'*            : Rev 17.9.11 No.17_053 iPadタイムレコーダー利用時の揺れ防止(s-745) by 吉村み
-'*            : Rev 18.2.11 No.17_053 iPadタイムレコーダー利用時の揺れ防止(s-745) by 高木
+'*  関数名      : Sub asMakeHtml_TimeRecorder_Jugyouin()
+'*  機能概要    : タイムレコーダー画面 従業員検索・一覧HTML作成
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 12.2.6 新規作成 by 神田
+'*              : Rev 17.9.11 No.17_053 iPadタイムレコーダー利用時の揺れ防止(s-745) by 吉村み
+'*              : Rev 18.2.11 No.17_053 iPadタイムレコーダー利用時の揺れ防止(s-745) by 高木
+'*              : Rev 21.12.16 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No1 by 吉村
 '************************************************************************
 Dim xIdx
 Dim xFieldClass
@@ -369,7 +371,7 @@ Dim xFieldClass
 		</tr>
 		</table>
         <!-- ※従業員一覧の横幅調整時注意（iOSのﾊﾞｰｼﾞｮﾝによる対応でdivJugyouinListのwidthを指定している「$('#divJugyouinList').width」で検索） -->
-		<div style="height:116px; width:320px; overflow-y:auto;" id="divJugyouinList">
+		<div style="height:116px; width:<%= cfIIf(cfEqDeviceType(G_CON_DEVICE_PC), "337px", "320px") %>; overflow-y:auto;" id="divJugyouinList">
 		<table width="320px">
 <%		For xIdx = 0 To Ubound(apstrJugyouinIchiranData, 2)
 			xFieldClass = "cellTime_field"
