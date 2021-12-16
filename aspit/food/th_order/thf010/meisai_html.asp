@@ -10,6 +10,7 @@ Sub asCreateHtml_Meisai()
 '*  引数        : 
 '*  備考        : 
 '*  更新履歴    : Rev 13.11.13 新規作成 by安田
+'*              : Rev 21.12.16 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 	Dim xIdx
 	
@@ -55,8 +56,8 @@ Call asCreateHtml_Common_Message
 	<colgroup>
 		<col width="150px">
 		<col width="300px">
-		<col width="150px">
-		<col width="300px">
+		<col width="140px">
+		<col width="*">
 	</colgroup>
 	<tr>
 		<td class="cell_header cell_center" colspan="4">
@@ -208,8 +209,8 @@ Call asCreateHtml_Common_Message
 	<colgroup>
 		<col width="150px">
 		<col width="300px">
-		<col width="150px">
-		<col width="300px">
+		<col width="140px">
+		<col width="*">
 	</colgroup>
 	<tr>
 		<td class="cell_header cell_center" colspan="4">
