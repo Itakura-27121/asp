@@ -157,7 +157,7 @@ Sub asCreateSQL_Where_PbShnFlag(ByVal vstrSessionId, ByVal vstrWorkDateTime, ByV
 				xSql = xSql & ", "
 		    End If
 			If Trim(CStr(xarrTemp(xIdx))) = "1" Then
-				xSql = xSql & "1, 7"
+				xSql = xSql & "'1', '7'"
 			Else
 				xSql = xSql & "?"
 				Call rSqlControlInfo.AddCommonVarchar(xarrTemp(xIdx), 1)	'ÇoÇaè§ïi:Varchar(1)
