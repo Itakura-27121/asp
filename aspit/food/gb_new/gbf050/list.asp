@@ -1529,7 +1529,7 @@ Dim apstrJava
 	</tr>
 	<tr>
 	<td>
-		<div id="Layer_Bottom" style="position:absolute; width:967px; height:90%; overflow-y: auto;z-index:1; top: 45px;">
+		<div id="Layer_Bottom" style="position:absolute; width:967px; height:95%; height:calc(100% - 60px); overflow-y: auto;z-index:1; top: 45px;">
 		<form id="frmUpdate" name="frmUpdate" method="post" action="update.asp" target="_self">
 		<table width="950px" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor=<% = WORK_TABLE_BORDERCOLOR %> 
 			 bordercolordark=<% = WORK_TABLE_BORDERCOLORDARK %> bordercolorlight=<% = WORK_TABLE_BORDERCOLORLIGHT %>
@@ -2119,7 +2119,7 @@ Const KIRISUTE = 1
 
 	<tr>
 	<td>
-		<div id="Layer_Bottom" style="position:absolute; width:967px; height:80%; overflow-y: auto;z-index:1; top: 110px;">
+		<div id="Layer_Bottom" style="position:absolute; width:967px; height:95%; height:calc(100% - 125px); overflow-y: auto;z-index:1; top: 110px;">
 		<form id="frmUpdate" name="frmUpdate" method="post" action="update.asp" target="_self">
 		<table width="950px" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor=<% = WORK_TABLE_BORDERCOLOR %> 
 			 bordercolordark=<% = WORK_TABLE_BORDERCOLORDARK %> bordercolorlight=<% = WORK_TABLE_BORDERCOLORLIGHT %>
