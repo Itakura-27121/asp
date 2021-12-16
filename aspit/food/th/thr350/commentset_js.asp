@@ -199,7 +199,7 @@ function asjInputChk_Comment(){
 	csFuncChkBracket(frmComment.txtComment)
 	
 	//-- 桁数チェック
-	if (!csFuncChkLength(frmComment.txtComment,frmComment.txtComment.maxLength)){return false};
+	if (!csFuncChkLength(frmComment.txtComment,400)){return false};
 
 	//-- 改行ﾁｪｯｸ
 	if (!asjChkLineBreakCnt($("#txtComment"))){
