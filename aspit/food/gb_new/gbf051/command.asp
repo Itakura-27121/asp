@@ -14,7 +14,7 @@
 '*  更新履歴    : 2001/08/06 Ver 001 版数を001とする  by 山村
 '*              : 2005/03/29 Rev 5.3.29 FC対応 by nishimura
 '*              : 2011/09/05 Rev 11.9.5 勤怠応援先人件費対応 by 橋本
-'*              : Rev 21.12.9  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No2 by 吉村
+'*              : Rev 21.12.14 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 %>
 
@@ -28,40 +28,54 @@
 //ブラウザの戻るボタンを無効化
 history.forward();
 
-//コマンドボタン動作処理
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afUpdateimg1(){
-	if (imgUpdateimg.disabled==false){
-		imgUpdateimg.src="../images/koushin_on.gif";}
+	if (afIsEnabled(document.imgUpdateimg)) {
+		imgUpdateimg.src="../images/koushin_on.gif";
+	}
 }
 function afUpdateimg2(){
-	if (imgUpdateimg.disabled==false){
-		imgUpdateimg.src="../images/koushin.gif";}
+	if (afIsEnabled(document.imgUpdateimg)) {
+		imgUpdateimg.src="../images/koushin.gif";
+	}
 }
 function afSearchimg1(){
-	if (imgSearchimg.disabled==false){
-		imgSearchimg.src="../images/kensakukaishi_on.gif";}
+	if (afIsEnabled(document.imgSearchimg)) {
+		imgSearchimg.src="../images/kensakukaishi_on.gif";
+	}
 }
 function afSearchimg2(){
-	if (imgSearchimg.disabled==false){
-		imgSearchimg.src="../images/kensakukaishi.gif";}
+	if (afIsEnabled(document.imgSearchimg)) {
+		imgSearchimg.src="../images/kensakukaishi.gif";
+	}
 }
 function ajOnAllUpdate(){
-	if (imgAllUpdate.disabled==false){
-		imgAllUpdate.src="../gbf050/images/kyousei_on.gif";}
+	if (afIsEnabled(document.imgAllUpdate)) {
+		imgAllUpdate.src="../gbf050/images/kyousei_on.gif";
+	}
 }
 function ajOffAllUpdate(){
-	if (imgAllUpdate.disabled==false){
-		imgAllUpdate.src="../gbf050/images/kyousei.gif";}
+	if (afIsEnabled(document.imgAllUpdate)) {
+		imgAllUpdate.src="../gbf050/images/kyousei.gif";
+	}
 }
-function afMenuimg1()
-	{document.imgMenuimg.src="../images/menu_on.gif";}
-function afMenuimg2()
-	{document.imgMenuimg.src="../images/menu.gif";}
-function afTopimg1()
-	{document.imgTopimg.src="../images/top_on.gif";}
-function afTopimg2()
-	{document.imgTopimg.src="../images/top.gif";}
+function afMenuimg1() {
+	document.imgMenuimg.src="../images/menu_on.gif";
+}
+function afMenuimg2() {
+	document.imgMenuimg.src="../images/menu.gif";
+}
+function afTopimg1() {
+	document.imgTopimg.src="../images/top_on.gif";
+}
+function afTopimg2() {
+	document.imgTopimg.src="../images/top.gif";
+}
 //待ち画面ウインドウ表示
 var dialogWin;
 function ShowWaitWindow(apIdx){
@@ -118,7 +132,7 @@ function afAskEnd()
 				 onclick="if(afAskEnd()){frmLogin.submit();}" border="0" width="90" height="18"></td></a></tr>
 
 			<!--更新-->
-			<form action="list.asp" method="POST" name="frmUpdate" target="fraList" onsubmit="return false">
+			<form action="list_search.asp" method="POST" name="frmUpdate" target="fraList" onsubmit="return false">
 				<input type="hidden" name="hidPhase" value="2"></form>
 			<!--ﾒﾆｭｰ画面に戻る-->
 			<form action="../../menu/default.asp?hidMenuType=<%= Session("WK_ComType")%>" method="POST" name="frmMenu" target="_parent"></form>

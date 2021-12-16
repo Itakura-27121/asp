@@ -9,12 +9,12 @@
 <!--#INCLUDE FILE="../../common/fccommon.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : list.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 検索条件を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/08/07 Ver 001 版数を001とする  by 山村
-'*          　　　: 2010/11/22 Ver 002 閉店店舗対応  by 土井
+'*  ファイル名  : search.asp
+'*  機能概要    : 検索条件を表示
+'*  備考        :
+'*  更新履歴    : 2001/08/07 Ver 001 版数を001とする  by 山村
+'*              : 2010/11/22 Ver 002 閉店店舗対応  by 土井
+'*              : Rev 21.12.14 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 %>
 
@@ -79,7 +79,7 @@ sub Main()
 	if not(cfConnectDatabase) then
 		'エラーログ
 		call csOutputLogTxt(err.number, "cfConnectDatabase(search.asp):DB接続失敗" , "Error", "gbf050")
-		call asErrorHTML(99)	
+		call asDisplayMsg(99)	
 		exit sub
 	end if
 	
@@ -336,14 +336,14 @@ var xDate
 	}
 	//ins-end Ver 5.3.9
 	
-	parent.fraCommand.imgUpdateimg.disabled=true;
+	parent.fraCommand.imgUpdateimg.setAttribute("disabled", true);
 	parent.fraCommand.imgUpdateimg.src="../images/koushin_disable.gif";
-	parent.fraCommand.imgSearchimg.disabled=true;
+	parent.fraCommand.imgSearchimg.setAttribute("disabled", true);
 	parent.fraCommand.imgSearchimg.src="../images/kensakukaishi_disable.gif";
-	parent.fraCommand.imgAllUpdate.disabled=true;
+	parent.fraCommand.imgAllUpdate.setAttribute("disabled", true);
 	parent.fraCommand.imgAllUpdate.src="images/kyousei_disable.gif";
 	parent.fraCommand.ShowWaitWindow(2);
-	frmSearch.action="list.asp";
+	frmSearch.action="../gbf050/list_search.asp";
 	frmSearch.submit();
 	frmSearch.action="javascript:void(0);";
 	
