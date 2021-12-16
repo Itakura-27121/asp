@@ -7,7 +7,7 @@
  * 改修時の変更ファイル検出用（リリース済のものは時々消すこと）
  *
  * @version  Rev 21.10.27 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
- * @version  Rev 21.12.2  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No29 by 吉村
+ * @version  Rev 21.12.16 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
  *
  ************************************************************************/
 /*
@@ -605,32 +605,71 @@ input.txtNum7 {
 input.txtNum8 {
 	text-align: right;
 	ime-mode: disabled;
-	width: 62px;
+	width: 64px;
 }
 input.txtNum9 {
 	text-align: right;
 	ime-mode: disabled;
-	width: 69px;
+	width: 71px;
 }
 input.txtNum10 {
 	text-align: right;
 	ime-mode: disabled;
-	width: 76px;
+	width: 78px;
 }
 input.txtNum11 {
 	text-align: right;
 	ime-mode: disabled;
-	width: 83px;
+	width: 100px;
 }
 input.txtNum12 {
 	text-align: right;
 	ime-mode: disabled;
-	width: 110px;
+	width: 107px;
 }
 input.txtNum13 {
 	text-align: right;
 	ime-mode: disabled;
-	width: 117px;
+	width: 114px;
+}
+input[type='number'].txtNum1 {
+	width: 28px;
+}
+input[type='number'].txtNum2 {
+	width: 35px;
+}
+input[type='number'].txtNum3 {
+	width: 42px;
+}
+input[type='number'].txtNum4 {
+	width: 49px;
+}
+input[type='number'].txtNum5 {
+	width: 57px;
+}
+input[type='number'].txtNum6 {
+	width: 64px;
+}
+input[type='number'].txtNum7 {
+	width: 71px;
+}
+input[type='number'].txtNum8 {
+	width: 78px;
+}
+input[type='number'].txtNum9 {
+	width: 86px;
+}
+input[type='number'].txtNum10 {
+	width: 93px;
+}
+input[type='number'].txtNum11 {
+	width: 100px;
+}
+input[type='number'].txtNum12 {
+	width: 108px;
+}
+input[type='number'].txtNum13 {
+	width: 115px;
 }
 input.txtZipCode {
 	text-align: left;
