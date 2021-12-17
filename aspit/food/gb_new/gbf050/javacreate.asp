@@ -423,15 +423,15 @@ function afSetDisplay(xIdx)
 //´×°”wŒiF•ÏXˆ—
 function asjErrBGColorSet(xIdx)
 {
-	//‹Î–±‹æ•ª‚ª¾ŞÛ‚Ü‚½‚Í1@‚©‚Â@À˜JŠÔ‚ª' '‚Ìê‡‚Í´×°”wŒiF
-	if ((frmUpdate.txtKinmKbn<%=apstrJava%>.value == 0 || frmUpdate.txtKinmKbn<%=apstrJava%>.value == 1) && idJitudo<%=apstrJava%>.innerText == ' ')
-	{				
-		idColData<%=apstrJava%>.style.backgroundColor = '<%=P_CON_ERR_TABLE%>';
-	}
-	//³í‚Ì”wŒiF‚É–ß‚·
-	else
-	{
-		idColData<%=apstrJava%>.style.backgroundColor = $("#hidDefaultBGColor" + xIdx).val();
+    var listRow = document.getElementById("listRow_" + xIdx);
+    var kinmuKubun = frmUpdate.txtKinmKbn<%=apstrJava%>.value;
+    var jitsudo = idJitudo<%=apstrJava%>.innerText - 0;
+	if ((kinmuKubun == 0 || kinmuKubun == 1) && jitsudo == 0) {
+		//‹Î–±‹æ•ª‚ª’Êí‚Ü‚½‚Í‹xo‚ÅAÀ˜J“­ŠÔ‚ª0‚Ìê‡FƒGƒ‰[”wŒiF‚É‚·‚é
+		listRow.style.backgroundColor = "<%=P_CON_ERR_TABLE%>";
+	} else {
+		//³í‚Ì”wŒiF‚É–ß‚·
+		listRow.style.backgroundColor = $("#hidDefaultBGColor" + xIdx).val();
 	}
 }
 //--add end Rev 10.10.6---

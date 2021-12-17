@@ -1479,6 +1479,9 @@ Dim apIdTan(5)			'íPâøéûä‘êî
 
 Dim apstrJava
 
+Dim xBGColor            'îwåiêF
+Dim xDefaultBGColor     'ê≥èÌéûÇÃîwåiêF
+
 	if agintCnt > 1 then 
 		apstrJava="[0]"
 	else
@@ -1578,34 +1581,19 @@ Dim apstrJava
 		Else
 			%><input type="hidden" name="hidDefaultBGColor" value="<%=WORK_TABLE_FIELD%>"><%
 		End If
+        If Cint(agstrInf(23,apintIdx))=1 Then
+            xDefaultBGColor = "Khaki"
+        Else
+            xDefaultBGColor = WORK_TABLE_FIELD
+        End If
+        xBGColor = xDefaultBGColor
 
 		'ãŒñ±ãÊï™Ç™2ñ¢ñû(0 or 1)Ç≈é¿òJéûä‘Ç™æﬁ€ÇÃèÍçáÇÕÅA¥◊∞Ç≈îwåiêFïœçX
-		If Cint(agstrInf(4,apintIdx)) < 2 And Cint(agstrInf(17,apintIdx)) = 0 Then
-		%>
-		<thead id="idColData" bgcolor=<%=P_CON_ERR_TABLE%>><%
-		Else
-			if cint(agstrInf(23,apintIdx))=1 then
-			%>
-		<thead id="idColData" bgcolor=Khaki><%
-			else
-			%>
-		<thead id="idColData" bgcolor=<%=WORK_TABLE_FIELD%>><%
-			end if
-		End If
-		%>
-			<tr align="left" ><%
-
-'			if cint(agstrInf(23,apintIdx))=1 then%>
-<!--			<tr align="left" bgcolor=Khaki >	-->
-			<%
-'			else%>
-<!--			<tr align="left" bgcolor=<%'=WORK_TABLE_FIELD%> >		-->
-			<%
-'			end if
-'--chg end Rev 10.10.6---
-
-
-		%>
+        If Cint(agstrInf(4,apintIdx)) < 2 And Cint(agstrInf(17,apintIdx)) = 0 Then
+            xBGColor = P_CON_ERR_TABLE
+        End If
+        %>
+		<tr id="listRow_<%=apintIdx%>" align="left" bgcolor="<%=xBGColor%>">
 			<td width="57px" align="left" rowspan="2"><%=left(agstrInf(0,apintIdx),7)%><br><%=right(agstrInf(0,apintIdx),2)%>ì˙(<%=Format(agstrInf(0,apintIdx),"aaa")%>)
 				<input type="hidden" name="hidUpCtrl" value="0">
 				<input type="hidden" id="hidWorkDate<%=apintIdx%>" name="hidWorkDate" value="<%=agstrInf(0,apintIdx)%>">
@@ -1645,8 +1633,6 @@ Dim apstrJava
 				<input type="hidden" id="hidRest3_<%=apintIdx%>" name="hidRest3" value="<%=agstrInf(20,apintIdx)%>">
 				<input type="hidden" id="hidTenpoCd<%=apintIdx%>" name="hidTenpoCd" value="<%=agstrInf(21,apintIdx)%>">
 				<input type="hidden" id="hidBusyoCd<%=apintIdx%>" name="hidBusyoCd" value="<%=agstrInf(22,apintIdx)%>">
-
-				<% 'ins-sta Rev 5.3.9 by nishimura è¨êîëÊ4åÖ %>
 				<input type="hidden" id="hidTanFull1_<%=apintIdx%>" name="hidTanFull1" value="<%=agstrInf(13,apintIdx)%>">
 				<input type="hidden" id="hidTanFull2_<%=apintIdx%>" name="hidTanFull2" value="<%=agstrInf(14,apintIdx)%>">
 				<input type="hidden" id="hidTanFull3_<%=apintIdx%>" name="hidTanFull3" value="<%=agstrInf(15,apintIdx)%>">
@@ -1654,7 +1640,7 @@ Dim apstrJava
 				<input type="hidden" id="hidRestFull1_<%=apintIdx%>" name="hidRestFull1" value="<%=agstrInf(18,apintIdx)%>">
 				<input type="hidden" id="hidRestFull2_<%=apintIdx%>" name="hidRestFull2" value="<%=agstrInf(19,apintIdx)%>">
 				<input type="hidden" id="hidRestFull3_<%=apintIdx%>" name="hidRestFull3" value="<%=agstrInf(20,apintIdx)%>">
-				<% 'ins-end Rev 5.3.9 %>				
+				<input type="hidden" id="hidDefaultBGColor<%=apintIdx%>" name="hidDefaultBGColor" value="<%=xDefaultBGColor%>">
 				</td>
 			<td width="44px" rowspan="2">
 				<% if apstrTextPty = "hidden" then%>
@@ -2112,6 +2098,9 @@ Dim apIdTan(5)			'íPâøéûä‘êî
 'ins-end Rev 5.3.9
 Dim apstrTextPty		'√∞ÃﬁŸÃﬂ€ ﬂ√®
 
+Dim xBGColor            'îwåiêF
+Dim xDefaultBGColor     'ê≥èÌéûÇÃîwåiêF
+
 Const KIRIAGE = 0
 Const KIRISUTE = 1
 
@@ -2127,130 +2116,103 @@ Const KIRISUTE = 1
 		<!--ñæç◊ïî-->
 <%
 	'ÉfÅ[É^ÇÃêîï™Ÿ∞Ãﬂ
-	for apintIdx=0 to agintCnt-1
-	
-		'ins-sta Rev 5.3.9 by nishimura è¨êîëÊ4åÖÇ2åÖÇ…êÿéÃÇƒéûä‘íPâø1Å`4ÇâÊñ Ç…ÉZÉbÉg,îOÇÃà◊Ç…é¿ì≠Ç‡è¨êîëÊ2åÖÇ…êÿéÃÇƒ
-		'                               Å®è¨êîëÊ3à ÇéléÃå‹ì¸Ç…ïœçX
-		for apintIdx2 = 1 to 5
-			'apIdTan(apintIdx2) = fix(agstrInf(11 + apintIdx2 - agblnSelect,apintIdx) * 100) / 100
-			apIdTan(apintIdx2) = Round(agstrInf(11 + apintIdx2 - agblnSelect,apintIdx) , 2)
-		next 
-		'ins-end Rev 5.3.9
+    For apintIdx=0 To agintCnt-1
+    
+        'íPâøéûä‘êî(1Å`5)Ç…íPâø1Å`4éûä‘Ç∆é¿òJì≠éûä‘ÇÉZÉbÉg(Å¶è¨êî2åÖÇ‹Ç≈óLå¯)
+        For apintIdx2 = 1 To 5
+            apIdTan(apintIdx2) = Round(agstrInf(11 + apintIdx2 - agblnSelect,apintIdx) , 2)
+        Next
 
-'--chg sta Rev 10.10.6---
-		'ê≥èÌéûÇÃîwåiêFÇæØƒ		
-		If Cint(agstrInf(22,apintIdx))=1 Then
-			%><input type="hidden" id="hidDefaultBGColor<%=apintIdx%>" name="hidDefaultBGColor" value="Khaki"><%
-		Else
-			%><input type="hidden" id="hidDefaultBGColor<%=apintIdx%>" name="hidDefaultBGColor" value="<%=WORK_TABLE_FIELD%>"><%
-		End If
+        'ê≥èÌéûÇÃîwåiêFÇæØƒ
+        If Cint(agstrInf(22,apintIdx))=1 Then
+            xDefaultBGColor = "Khaki"
+        Else
+            xDefaultBGColor = WORK_TABLE_FIELD
+        End If
+        xBGColor = xDefaultBGColor
 
-		'ãŒñ±ãÊï™Ç™2ñ¢ñû(0 or 1)Ç≈é¿òJéûä‘Ç™æﬁ€ÇÃèÍçáÇÕÅA¥◊∞Ç≈îwåiêFïœçX
-		'Rev 10.11.22 edit Cint Å® Ccur
-		'If Cint(agstrInf(3-agblnSelect,apintIdx)) < 2 And Cint(agstrInf(16-agblnSelect,apintIdx)) = 0 Then
-		If Cint(agstrInf(3-agblnSelect,apintIdx)) <> "" Then
-		If Cint(agstrInf(3-agblnSelect,apintIdx)) < 2 And Ccur(agstrInf(16-agblnSelect,apintIdx)) = 0 Then
-		%>
-		<thead id="idColData" bgcolor=<%=P_CON_ERR_TABLE%>><%
-		Else
-			If Cint(agstrInf(22,apintIdx))=1 Then
-		%>
-		<thead id="idColData" bgcolor="Khaki"><%
-			Else
-			%>
-		<thead id="idColData" bgcolor=<%=WORK_TABLE_FIELD%>><%
-			End If
-		End If
-		End If
-			%>
-			<tr align="left" nowrap height="25px" ><%
-
-'			if cint(agstrInf(22,apintIdx))=1 then
-			%>
-<!--			<tr align="left" nowrap bgcolor=Khaki height="25px" >		-->
-			<%
-'			else
-			%>
-<!--			<tr align="left" nowrap bgcolor=<%'=WORK_TABLE_FIELD%> height="25px" >		-->
-			<%
-'			end if
-'--chg end Rev 10.10.6---
-
-		if agblnSelect=0 then
-		'ì˙ï ì¸óÕÇÃèÍçá	
-			if agstrInf(27,apintIdx) = "1" Then
-				apstrTextPty = "hidden"
-			else
-				apstrTextPty = "text"
-
-				'èCê≥ãÊï™
-				'ìXï‹ãNìÆéûÅAèCê≥ãÊï™Ç™(1:ìXï‹èCê≥ïsâ¬ÅjÇÃéûÅAé–àıÇÕèoóÕÇµÇ»Ç¢
-				if cstr(Session("WK_ComType"))= con_tenpo then
-					select case agintSyuseiKbn  
-					case "1" 
-						if cint(agstrInf(23,apintIdx)) = 0 then
-							apstrTextPty = "hidden"
-						end if
-					case "2"
-						apstrTextPty = "hidden"
-					end select
-				end if
-			
-				If apstrTextPty <> "hidden" Then
-					' ãŒë”í˜êßå‰Ç≥ÇÍÇƒÇ¢Ç»Ç¢Ç©í≤Ç◊ÇÈ Å¶ ìXï‹CD, é–àıãÊï™, îNåéì˙
-					If afCheckKintaiCtrl(agstrInf(20,apintIdx), agstrInf(23,apintIdx), agstrDate) = True Then
-						' í˜êßå‰Ç≥ÇÍÇƒÇ¢ÇÈ
-						apstrTextPty = "hidden"
-					End If
-				End If
-			end if
-			
-			select case apstrTextPty
-			case "hidden"
-				for apintIdx2=0 to 7
-					apstrTextValue(apintIdx2) = agstrInf(4-agblnSelect+apintIdx2,apintIdx)
-				next
-				
-				'ins-sta Rev 5.3.9 by nishimura ∂≥›ƒÇPÅ`ÇRï\é¶
-				for apintIdx2 = 24 to 26
-					apstrTextValue(apintIdx2) = agstrInf(apintIdx2,apintIdx)
-				next
-				'ins-end Rev 5.3.9
-				
-			case "text"
-				'ins-sta Rev 5.3.9 by nishimura
-				for apintIdx2=0 to 26
-				'for apintIdx2=0 to 7
-				'ins-end Rev 5.3.9
-					apstrTextValue(apintIdx2) = ""
-				next
-			end select
-			
-			apintWidth = "44px"
-			apintWidth2 = "36px"
-			apintWidth3 = "36px"
-			
-			'ÉVÉtÉgîΩâfÉ{É^Éìâüâ∫éû
-			If Request("shiftHanei") <> "" And agblnJininHaitiExistFlg And CStr(apstrTextPty)="text" Then
-				'ÉVÉtÉgÉfÅ[É^îΩâfîªíË
-				Call asGetShiftData(apintIdx)
-			End If
-			%>	
-			<td width="60px" align="right"><%=agstrInf(0,apintIdx)%>
+        'ãŒñ±ãÊï™Ç™2ñ¢ñû(0 or 1)Ç≈é¿òJéûä‘Ç™æﬁ€ÇÃèÍçáÇÕÅA¥◊∞Ç≈îwåiêFïœçX
+        If Cint(agstrInf(3-agblnSelect,apintIdx)) <> "" Then
+            If Cint(agstrInf(3-agblnSelect,apintIdx)) < 2 And Ccur(agstrInf(16-agblnSelect,apintIdx)) = 0 Then
+                xBGColor = P_CON_ERR_TABLE
+            End If
+        End If
+        %>
+		<tr id="listRow_<%=apintIdx%>" nowrap align="left" height="25px" bgcolor="<%=xBGColor%>">
+        <%
+        
+        If agblnSelect=0 Then
+            'ì˙ï ì¸óÕÇÃèÍçá 
+            If agstrInf(27,apintIdx) = "1" Then
+                apstrTextPty = "hidden"
+            Else
+                apstrTextPty = "text"
+                'èCê≥ãÊï™
+                'ìXï‹ãNìÆéûÅAèCê≥ãÊï™Ç™(1:ìXï‹èCê≥ïsâ¬ÅjÇÃéûÅAé–àıÇÕèoóÕÇµÇ»Ç¢
+                If cstr(Session("WK_ComType"))= con_tenpo then
+                    select case agintSyuseiKbn  
+                    case "1" 
+                        if cint(agstrInf(23,apintIdx)) = 0 then
+                            apstrTextPty = "hidden"
+                        end if
+                    case "2"
+                        apstrTextPty = "hidden"
+                    end select
+                End If
+                If apstrTextPty <> "hidden" Then
+                    ' ãŒë”í˜êßå‰Ç≥ÇÍÇƒÇ¢Ç»Ç¢Ç©í≤Ç◊ÇÈ Å¶ ìXï‹CD, é–àıãÊï™, îNåéì˙
+                    If afCheckKintaiCtrl(agstrInf(20,apintIdx), agstrInf(23,apintIdx), agstrDate) = True Then
+                        ' í˜êßå‰Ç≥ÇÍÇƒÇ¢ÇÈ
+                        apstrTextPty = "hidden"
+                    End If
+                End If
+            End If
+            
+            Select Case apstrTextPty
+            Case "hidden"
+                For apintIdx2 = 0 To 7
+                    apstrTextValue(apintIdx2) = agstrInf(4-agblnSelect+apintIdx2,apintIdx)
+                Next
+                'ÉJÉEÉìÉg1Å`3
+                For apintIdx2 = 24 To 26
+                    apstrTextValue(apintIdx2) = agstrInf(apintIdx2,apintIdx)
+                Next
+            Case "text"
+                For apintIdx2 = 0 To 26
+                    apstrTextValue(apintIdx2) = ""
+                Next
+            End Select
+            
+            apintWidth = "44px"
+            apintWidth2 = "36px"
+            apintWidth3 = "36px"
+            
+            'ÉVÉtÉgîΩâfÉ{É^Éìâüâ∫éû
+            If Request("shiftHanei") <> "" And agblnJininHaitiExistFlg And CStr(apstrTextPty)="text" Then
+                'ÉVÉtÉgÉfÅ[É^îΩâfîªíË
+                Call asGetShiftData(apintIdx)
+            End If
+            %>
+			<td width="60px" align="right"><%'è]ã∆àıÉRÅ[Éh'%>
+			    <%=agstrInf(0,apintIdx)%>
 				<input type="hidden" name="hidUpCtrl" value="0">
 				<input type="hidden" id="hidSyainCd<%=apintIdx%>" name="hidSyainCd" value="<%=agstrInf(0,apintIdx)%>">
-				<input type="hidden" name="hidWorkDate" value="<%=agstrDate%>"></td>
-			<td width="*"><%=agstrInf(1,apintIdx)%></td>
-			<td width="15px" align="center"><%=agstrInf(2,apintIdx)%></td>
-			<td width="47px">
-				<input type="<%=apstrTextPty%>" id="txtKinmKbn<%=apintIdx%>"name="txtKinmKbn" style="width:14px; text-align:right;<%If agblnShiftData Then Response.Write "color:red" End If %>"
+				<input type="hidden" name="hidWorkDate" value="<%=agstrDate%>">
+			</td>
+			<td width="*"><%=agstrInf(1,apintIdx)%></td><%'éÅñº'%>
+			<td width="15px" align="center"><%=agstrInf(2,apintIdx)%></td><%'è]ã∆àıãÊï™'%>
+			<td width="47px"><%'ãŒñ±ãÊï™'%>
+				<input type="<%=apstrTextPty%>" id="txtKinmKbn<%=apintIdx%>" name="txtKinmKbn" style="width:14px; text-align:right;<%If agblnShiftData Then Response.Write "color:red" End If %>"
 				 onblur="afKinmuKbn(this.value,<%=apintIdx%>);frmCommand.hidLine.value=<%=apintIdx%>;" 
 				 value="<%If agblnShiftData Then Response.Write(agArrDispShiftData(1,agShiftIdx)) Else  Response.Write(agstrInf(3,apintIdx)) End If%>"
 				 maxlength="1" onfocus="this.focus();if(frmCommand.hidLine.value!=<%=apintIdx%>){afSaikeisan(frmCommand.hidLine.value);}"><font id="idKbn"><%If agblnShiftData Then Response.Write(agstrKinmKbn(Cint(agArrDispShiftData(1,agShiftIdx)))) Else Response.Write(agstrKinmKbn(cint(agstrInf(3,apintIdx)))) End If%></font>
 				<input type="hidden" id="hidKinmKbn<%=apintIdx%>" name="hidKinmKbn" value="<%=agstrInf(3,apintIdx)%>">
-				<input type="hidden" name="hidOuenFlg" value="<%=agstrInf(22,apintIdx)%>"></td>
-<%		else
-		'é–àıï ì¸óÕÇÃèÍçá	
+				<input type="hidden" name="hidOuenFlg" value="<%=agstrInf(22,apintIdx)%>">
+			</td>
+            <%
+            'ì˙ï ì¸óÕÇÃèÍçáÅEÉRÉRÉ}Éf
+        else
+            'é–àıï ì¸óÕÇÃèÍçá
 			if agstrInf(27,apintIdx) = "1" Then
 				apstrTextPty = "hidden"
 			else
@@ -2303,13 +2265,14 @@ Const KIRISUTE = 1
 			End If
 			
 			%>
-			<td width="22px" align="right"><%=agstrInf(0,apintIdx)%>
+			<td width="22px" align="right"><%'ì˙ït'%>
+				<%=agstrInf(0,apintIdx)%>
 				<input type="hidden" name="hidUpCtrl" value="0">
 				<input type="hidden" id="hidDispKey<%=apintIdx%>" name="hidDispKey" value="<%=agstrInf(0,apintIdx)%>">
 				<input type="hidden" id="hidSyainCd<%=apintIdx%>" name="hidSyainCd" value="<%=aglngSyainCd%>">
 				<input type="hidden" name="hidWorkDate" value="<%=agstrInf(21,apintIdx)%>"></td>
-			<td width="22px" align="center"><%=agstrInf(1,apintIdx)%></td>
-			<td width="50px">
+			<td width="22px" align="center"><%=agstrInf(1,apintIdx)%></td><%'ójì˙'%>
+			<td width="50px"><%'ãŒñ±ãÊï™'%>
 				<input type="<%=apstrTextPty%>" id="txtKinmKbn<%=apintIdx%>"name="txtKinmKbn" style="width:14px; text-align:right;<%If agblnShiftData Then Response.Write "color:red" End If %>"
 				 onblur="afKinmuKbn(this.value,<%=apintIdx%>);frmCommand.hidLine.value=<%=apintIdx%>;" 
 				 value="<% If agblnShiftData Then Response.Write(agArrDispShiftData(1,agShiftIdx)) Else Response.Write(agstrInf(2,apintIdx)) End If%>"
@@ -2319,9 +2282,12 @@ Const KIRISUTE = 1
 				</font>
 				<input type="hidden" name="hidKinmKbn" value="<%=agstrInf(2,apintIdx)%>">
 				<input type="hidden" name="hidOuenFlg" value="<%=agstrInf(22,apintIdx)%>"></td>
-<%		end if	
-%>
-			<td width="44px" align="center"><%=apstrTextValue(0)%>
+            <%
+            'é–àıï ì¸óÕÇÃèÍçáÅEÉRÉRÉ}Éf
+        End If
+            %>
+			<td width="44px" align="center"><%'èoãŒ'%>
+				<%=apstrTextValue(0)%>
 				<input type="<%=apstrTextPty%>" id="txtSyukkin<%=apintIdx%>" name="txtSyukkin" style="width:100%;<%If agblnShiftData Then Response.Write "color:red" End If %>"
 				 value="<%If agblnShiftData Then Response.Write(agArrDispShiftData(2,agShiftIdx)) Else Response.Write(agstrInf(4-agblnSelect,apintIdx)) End If%>"
 				 maxlength="5" onfocus="this.focus();if(frmCommand.hidLine.value!=<%=apintIdx%>){afSaikeisan(frmCommand.hidLine.value);}"
@@ -2330,7 +2296,6 @@ Const KIRISUTE = 1
 				<input type="hidden" id="hidSyainKbn<%=apintIdx%>" name="hidSyainKbn" value="<%=agstrInf(23,apintIdx)%>">
 				<input type="hidden" id="hidSyukkin<%=apintIdx%>" name="hidSyukkin" value="<%=agstrInf(4-agblnSelect,apintIdx)%>">
 				<input type="hidden" id="hidWork<%=apintIdx%>" name="hidWork" value="<%=agstrInf(16-agblnSelect,apintIdx)%>">
-				
 				<input type="hidden" id="hidTan1_<%=apintIdx%>" name="hidTan1" value="<%=agstrInf(12-agblnSelect,apintIdx)%>">
 				<input type="hidden" id="hidTan2_<%=apintIdx%>" name="hidTan2" value="<%=agstrInf(13-agblnSelect,apintIdx)%>">
 				<input type="hidden" id="hidTan3_<%=apintIdx%>" name="hidTan3" value="<%=agstrInf(14-agblnSelect,apintIdx)%>">
@@ -2340,8 +2305,6 @@ Const KIRISUTE = 1
 				<input type="hidden" id="hidRest3_<%=apintIdx%>" name="hidRest3" value="<%=agstrInf(19-agblnSelect,apintIdx)%>">
 				<input type="hidden" id="hidTenpoCd<%=apintIdx%>" name="hidTenpoCd" value="<%=agstrInf(20-agblnSelect,apintIdx)%>">
 				<input type="hidden" id="hidBusyoCd<%=apintIdx%>" name="hidBusyoCd" value="<%=agstrInf(21-agblnSelect,apintIdx)%>">
-
-				<% 'ins-sta Rev 5.3.9 by nishimura %>
 				<input type="hidden" id="hidTanFull1_<%=apintIdx%>" name="hidTanFull1" value="<%=agstrInf(12-agblnSelect,apintIdx)%>">
 				<input type="hidden" id="hidTanFull2_<%=apintIdx%>" name="hidTanFull2" value="<%=agstrInf(13-agblnSelect,apintIdx)%>">
 				<input type="hidden" id="hidTanFull3_<%=apintIdx%>" name="hidTanFull3" value="<%=agstrInf(14-agblnSelect,apintIdx)%>">
@@ -2349,92 +2312,105 @@ Const KIRISUTE = 1
 				<input type="hidden" id="hidRestFull1_<%=apintIdx%>" name="hidRestFull1" value="<%=agstrInf(17-agblnSelect,apintIdx)%>">
 				<input type="hidden" id="hidRestFull2_<%=apintIdx%>" name="hidRestFull2" value="<%=agstrInf(18-agblnSelect,apintIdx)%>">
 				<input type="hidden" id="hidRestFull3_<%=apintIdx%>" name="hidRestFull3" value="<%=agstrInf(19-agblnSelect,apintIdx)%>">
-				<% 'ins-end Rev 5.3.9 %>
-				</td>
-			<td width="44px" align="center"><%=apstrTextValue(1)%>
+				<input type="hidden" id="hidDefaultBGColor<%=apintIdx%>" name="hidDefaultBGColor" value="<%=xDefaultBGColor%>">
+			</td>
+			<td width="44px" align="center"><%'ëﬁãŒ'%>
+				<%=apstrTextValue(1)%>
 				<input type="<%=apstrTextPty%>" id="txtTaikin<%=apintIdx%>" name="txtTaikin" style="width:100%;<%If agblnShiftData Then Response.Write "color:red" End If %>"
 				 value="<%If agblnShiftData Then Response.Write(agArrDispShiftData(3,agShiftIdx)) Else Response.Write(agstrInf(5-agblnSelect,apintIdx)) End If%>"
 				 maxlength="5" onfocus="this.focus();if(frmCommand.hidLine.value!=<%=apintIdx%>){afSaikeisan(frmCommand.hidLine.value);}"
 				 onblur="if(afTimeRound(this,<%=agstrRndSyukkin%>,<%=KIRISUTE%>)){afKbnSet(<%=apintIdx%>);frmCommand.hidLine.value=<%=apintIdx%>;}">
-				<input type="hidden" id="hidTaikin<%=apintIdx%>" name="hidTaikin" value="<%=agstrInf(5-agblnSelect,apintIdx)%>"></td>
-			<td width="<%=apintWidth%>" align="center"><%=apstrTextValue(2)%>
+				<input type="hidden" id="hidTaikin<%=apintIdx%>" name="hidTaikin" value="<%=agstrInf(5-agblnSelect,apintIdx)%>">
+			</td>
+			<td width="<%=apintWidth%>" align="center"><%'ãxåeá@äJén'%>
+				<%=apstrTextValue(2)%>
 				<input type="<%=apstrTextPty%>" id="txtRest1S_<%=apintIdx%>" name="txtRest1S" style="width:100%;<%If agblnShiftData Then Response.Write "color:red" End If %>"
 				 value="<%If agblnShiftData Then Response.Write(agArrDispShiftData(4,agShiftIdx)) Else Response.Write(agstrInf(6-agblnSelect,apintIdx)) End If%>"
 				 maxlength="5" onfocus="this.focus();if(frmCommand.hidLine.value!=<%=apintIdx%>){afSaikeisan(frmCommand.hidLine.value);}"
 				 onblur="if(afTimeRound(this,<%=agstrRndRest%>,<%=KIRISUTE%>)){frmCommand.hidLine.value=<%=apintIdx%>;}">
-				<input type="hidden" id="hidRest1S_<%=apintIdx%>" name="hidRest1S" value="<%=agstrInf(6-agblnSelect,apintIdx)%>"></td>
-			<td width="<%=apintWidth%>" align="center"><%=apstrTextValue(3)%>
+				<input type="hidden" id="hidRest1S_<%=apintIdx%>" name="hidRest1S" value="<%=agstrInf(6-agblnSelect,apintIdx)%>">
+			</td>
+			<td width="<%=apintWidth%>" align="center"><%'ãxåeá@èIóπ'%>
+				<%=apstrTextValue(3)%>
 				<input type="<%=apstrTextPty%>" id="txtRest1E_<%=apintIdx%>" name="txtRest1E" style="width:100%;<%If agblnShiftData Then Response.Write "color:red" End If %>"
 				 value="<%If agblnShiftData Then Response.Write(agArrDispShiftData(5,agShiftIdx)) Else Response.Write(agstrInf(7-agblnSelect,apintIdx)) End If%>"
 				 maxlength="5" onfocus="this.focus();if(frmCommand.hidLine.value!=<%=apintIdx%>){afSaikeisan(frmCommand.hidLine.value);}"
 				 onblur="if(afTimeRound(this,<%=agstrRndRest%>,<%=KIRIAGE%>)){frmCommand.hidLine.value=<%=apintIdx%>;}">
-				<input type="hidden" id="hidRest1E_<%=apintIdx%>" name="hidRest1E" value="<%=agstrInf(7-agblnSelect,apintIdx)%>"></td>
-			<td width="<%=apintWidth%>" align="center"><%=apstrTextValue(4)%>
+				<input type="hidden" id="hidRest1E_<%=apintIdx%>" name="hidRest1E" value="<%=agstrInf(7-agblnSelect,apintIdx)%>">
+			</td>
+			<td width="<%=apintWidth%>" align="center"><%'ãxåeáAäJén'%>
+				<%=apstrTextValue(4)%>
 				<input type="<%=apstrTextPty%>" id="txtRest2S_<%=apintIdx%>" name="txtRest2S" style="width:100%;<%If agblnShiftData Then Response.Write "color:red" End If %>"
 				 value="<%If agblnShiftData Then Response.Write(agArrDispShiftData(6,agShiftIdx)) Else Response.Write(agstrInf(8-agblnSelect,apintIdx)) End If%>"
 				 maxlength="5" onfocus="this.focus();if(frmCommand.hidLine.value!=<%=apintIdx%>){afSaikeisan(frmCommand.hidLine.value);}"
 				 onblur="if(afTimeRound(this,<%=agstrRndRest%>,<%=KIRISUTE%>)){frmCommand.hidLine.value=<%=apintIdx%>;}">
-				<input type="hidden" id="hidRest2S_<%=apintIdx%>" name="hidRest2S" value="<%=agstrInf(8-agblnSelect,apintIdx)%>"></td>
-			<td width="<%=apintWidth%>" align="center"><%=apstrTextValue(5)%>
+				<input type="hidden" id="hidRest2S_<%=apintIdx%>" name="hidRest2S" value="<%=agstrInf(8-agblnSelect,apintIdx)%>">
+			</td>
+			<td width="<%=apintWidth%>" align="center"><%'ãxåeáAèIóπ'%>
+				<%=apstrTextValue(5)%>
 				<input type="<%=apstrTextPty%>" id="txtRest2E_<%=apintIdx%>" name="txtRest2E" style="width:100%;<%If agblnShiftData Then Response.Write "color:red" End If %>"
 				 value="<%If agblnShiftData Then Response.Write(agArrDispShiftData(7,agShiftIdx)) Else Response.Write(agstrInf(9-agblnSelect,apintIdx)) End If%>"
 				 maxlength="5" onfocus="this.focus();if(frmCommand.hidLine.value!=<%=apintIdx%>){afSaikeisan(frmCommand.hidLine.value);}"
 				 onblur="if(afTimeRound(this,<%=agstrRndRest%>,<%=KIRIAGE%>)){frmCommand.hidLine.value=<%=apintIdx%>;}">
-				<input type="hidden" id="hidRest2E_<%=apintIdx%>" name="hidRest2E" value="<%=agstrInf(9-agblnSelect,apintIdx)%>"></td>
-			<td width="<%=apintWidth%>" align="center"><%=apstrTextValue(6)%>
+				<input type="hidden" id="hidRest2E_<%=apintIdx%>" name="hidRest2E" value="<%=agstrInf(9-agblnSelect,apintIdx)%>">
+			</td>
+			<td width="<%=apintWidth%>" align="center"><%'ãxåeáBäJén'%>
+				<%=apstrTextValue(6)%>
 				<input type="<%=apstrTextPty%>" id="txtRest3S_<%=apintIdx%>" name="txtRest3S" style="width:100%;<%If agblnShiftData Then Response.Write "color:red" End If %>"
 				 value="<%If agblnShiftData Then Response.Write(agArrDispShiftData(8,agShiftIdx)) Else Response.Write(agstrInf(10-agblnSelect,apintIdx)) End If%>"
 				 maxlength="5" onfocus="this.focus();if(frmCommand.hidLine.value!=<%=apintIdx%>){afSaikeisan(frmCommand.hidLine.value);}"
 				 onblur="if(afTimeRound(this,<%=agstrRndRest%>,<%=KIRISUTE%>)){frmCommand.hidLine.value=<%=apintIdx%>;}">
-				<input type="hidden" id="hidRest3S_<%=apintIdx%>" name="hidRest3S" value="<%=agstrInf(10-agblnSelect,apintIdx)%>"></td>
-			<td width="<%=apintWidth%>" align="center"><%=apstrTextValue(7)%>
+				<input type="hidden" id="hidRest3S_<%=apintIdx%>" name="hidRest3S" value="<%=agstrInf(10-agblnSelect,apintIdx)%>">
+			</td>
+			<td width="<%=apintWidth%>" align="center"><%'ãxåeáBèIóπ'%>
+				<%=apstrTextValue(7)%>
 				<input type="<%=apstrTextPty%>" id="txtRest3E_<%=apintIdx%>" name="txtRest3E" style="width:100%;<%If agblnShiftData Then Response.Write "color:red" End If %>"
 				 value="<%If agblnShiftData Then Response.Write(agArrDispShiftData(9,agShiftIdx)) Else  Response.Write(agstrInf(11-agblnSelect,apintIdx)) End If%>"
 				 maxlength="5" onfocus="this.focus();if(frmCommand.hidLine.value!=<%=apintIdx%>){afSaikeisan(frmCommand.hidLine.value);}"
 				 onblur="if(afTimeRound(this,<%=agstrRndRest%>,<%=KIRIAGE%>)){frmCommand.hidLine.value=<%=apintIdx%>;}">
-				<input type="hidden" id="hidRest3E_<%=apintIdx%>" name="hidRest3E" value="<%=agstrInf(11-agblnSelect,apintIdx)%>"></td>
-	<%	if apIdTan(1)=0 then		
+				<input type="hidden" id="hidRest3E_<%=apintIdx%>" name="hidRest3E" value="<%=agstrInf(11-agblnSelect,apintIdx)%>">
+			</td>
+	<%	if apIdTan(1)=0 then		'íPâøéûä‘á@'
 	%>		<td width="<%=apintWidth2%>" align="right" id="idTanka1">&nbsp;</td>
 	<%	else
 	%>		<td width="<%=apintWidth2%>" align="right" id="idTanka1"><%=FormatNumber(apIdTan(1),2,-1,0,-1)%></td>
 	<%	end if	
-		if apIdTan(2)=0 then		
+		if apIdTan(2)=0 then		'íPâøéûä‘áA'
 	%>		<td width="<%=apintWidth2%>" align="right" id="idTanka2">&nbsp;</td>
 	<%	else
 	%>		<td width="<%=apintWidth2%>" align="right" id="idTanka2"><%=FormatNumber(apIdTan(2),2,-1,0,-1)%></td>
 	<%	end if	
-		if apIdTan(3)=0 then		
+		if apIdTan(3)=0 then		'íPâøéûä‘áB'
 	%>		<td width="<%=apintWidth2%>" align="right" id="idTanka3">&nbsp;</td>
 	<%	else
 	%>		<td width="<%=apintWidth2%>" align="right" id="idTanka3"><%=FormatNumber(apIdTan(3),2,-1,0,-1)%></td>
 	<%	end if	
-		if apIdTan(4)=0 then		
+		if apIdTan(4)=0 then		'íPâøéûä‘áC'
 	%>		<td width="<%=apintWidth2%>" align="right" id="idTanka4">&nbsp;</td>
 	<%	else
 	%>		<td width="<%=apintWidth2%>" align="right" id="idTanka4"><%=FormatNumber(apIdTan(4),2,-1,0,-1)%></td>
 	<%	end if	
-		if apIdTan(5)=0 then		
+		if apIdTan(5)=0 then		'é¿òJéûä‘'
 	%>		<td width="<%=apintWidth3%>" align="right" id="idJitudo">&nbsp;</td>
 	<%	else
 	%>		<td width="<%=apintWidth3%>" align="right" id="idJitudo"><%=FormatNumber(apIdTan(5),2,-1,0,-1)%></td>
 	<%	end if	
 	%>		
 			
-<% 'ins-end Rev 5.3.9 by nishimura çÄñ⁄í«â¡(∂≥›ƒÇPÅ`ÇRÅEíPâøéûä‘ÇPÅ`ÇSÅAãÊï™ÅAUPïùÅAécã∆éûä‘ãÊï™ÅAécã∆UPïù) %>
-	<% for apintCntIdx = 1 to 3 %>
-		<td width="40px" align="right">
-		<% if IsNull(agstrInf(23 + apintCntIdx,apintIdx)) or agstrInf(23 + apintCntIdx,apintIdx) = "" or agstrInf(23 + apintCntIdx,apintIdx) = "0" then %>
-			<input type="<%=apstrTextPty%>" id="txtCnt<%=apintCntIdx%>_<%=apintIdx%>" name="txtCnt<%=apintCntIdx%>" style="width:36px;text-align:right;" value="" maxlength="2"
-				onfocus="this.focus();" onblur = "afChkCnt(<%=apintIdx%>,<%=apintCntIdx%>);">
-			<input type="hidden" name="hidCnt<%=apintCntIdx%>" value="0">			
-		<% else %>
+	<%	for apintCntIdx = 1 to 3	'ÉJÉEÉìÉg1Å`3' %>
+			<td width="40px" align="right">
+		<%	if IsNull(agstrInf(23 + apintCntIdx,apintIdx)) or agstrInf(23 + apintCntIdx,apintIdx) = "" or agstrInf(23 + apintCntIdx,apintIdx) = "0" then %>
+				<input type="<%=apstrTextPty%>" id="txtCnt<%=apintCntIdx%>_<%=apintIdx%>" name="txtCnt<%=apintCntIdx%>" style="width:36px;text-align:right;" value="" maxlength="2"
+				 onfocus="this.focus();" onblur = "afChkCnt(<%=apintIdx%>,<%=apintCntIdx%>);">
+				<input type="hidden" name="hidCnt<%=apintCntIdx%>" value="0">
+		<%	else %>
 			<% =apstrTextValue(23 + apintCntIdx) %>
-			<input type="<%=apstrTextPty%>" id="txtCnt<%=apintCntIdx%>_<%=apintIdx%>" name="txtCnt<%=apintCntIdx%>" style="width:36px;text-align:right;" value="<%=agstrInf(23 + apintCntIdx,apintIdx)%>" maxlength="2"
-				onfocus="this.focus();" onblur = "afChkCnt(<%=apintIdx%>,<%=apintCntIdx%>);">
-			<input type="hidden" name="hidCnt<%=apintCntIdx%>" value="<%=agstrInf(23 + apintCntIdx,apintIdx)%>">			
-		<% end if %>
-		</td>
-	<% next %>
+				<input type="<%=apstrTextPty%>" id="txtCnt<%=apintCntIdx%>_<%=apintIdx%>" name="txtCnt<%=apintCntIdx%>" style="width:36px;text-align:right;" value="<%=agstrInf(23 + apintCntIdx,apintIdx)%>" maxlength="2"
+				 onfocus="this.focus();" onblur = "afChkCnt(<%=apintIdx%>,<%=apintCntIdx%>);">
+				<input type="hidden" name="hidCnt<%=apintCntIdx%>" value="<%=agstrInf(23 + apintCntIdx,apintIdx)%>">
+		<%	end if %>
+			</td>
+	<%	next %>
 	
 	<% 'íPâøéûä‘ÇPÅ`ÇSÇÃç≈è¨éûä‘Ç™ê›íËÇ≥ÇÍÇΩ≤›√ﬁØ∏ΩÇéÊìæ
 	apintTankaIdx_min = 1
