@@ -23,6 +23,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*              : Rev 18.5.9  【保守対応】発注分類リスト取得失敗時の不具合修正（help-2335） by 末永
 '*              : Rev 19.6.18  No.19_007  イートアンド新受発注対応 by 松尾
 '*              : Rev 21.9.3   No.261 発注支援機能の強化（s-1122） by 鈴木
+'*              : Rev 21.12.17  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 Dim xIdx
 
@@ -786,6 +787,7 @@ function asChangeHatchuSupportDisplay() {
 '*              : Rev 18.5.9  【保守対応】発注分類リスト取得失敗時の不具合修正（help-2335） by 末永
 '*              : Rev 19.6.18  No.19_007  イートアンド新受発注対応 by 松尾
 '*              : Rev 21.9.3   連携項目追加 by 鈴木
+'*              : Rev 21.12.17  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 %>
 function asMeisaiSearch(vShoriMode) {
@@ -995,6 +997,7 @@ function asMeisaiSearch(vShoriMode) {
                 //IE8IE9用調整
                 asAdjustIE8_IE9()
 
+                window.setTimeout(asAdjustLayout, 10);
             <%Else%>
                 <%If afIsTransitionFromTHF100_Input() Then%>
                 //仕入先以外を非表示
