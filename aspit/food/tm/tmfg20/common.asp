@@ -8,6 +8,7 @@
 <!--#INCLUDE FILE="../../common_t/layer/detailanalyze/include.asp"-->
 
 <%'¡ŒÂ•ÊincludeÌ§²Ù‚Ì“Ç‚Ýž‚Ý%>
+<!DOCTYPE html>
 <!--#INCLUDE FILE="include.asp"-->
 
 <!--#INCLUDE FILE="kensaku.asp"-->
