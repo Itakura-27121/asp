@@ -18,6 +18,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 18.5.9  【保守対応】発注分類リスト取得失敗時の不具合修正（help-2335） by 末永
 '*              : Rev 19.5.24  No.18_015 軽減税率対応(s-57) - ②受発注：入力機能 by 吉村み
 '*              : Rev 21.9.3   No.261 発注支援機能の強化（s-1122） by 鈴木
+'*              : Rev 21.12.17 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 
 '【画面別固有情報のSpecificInfoオブジェクト】
@@ -27,7 +28,7 @@ Dim apSpec
     apSpec.lngSystemPortalId = SYS_PORTAL_ID_ORDER                  'ポータルシステムID
     apSpec.strTitleBrowser   = "発注入力"                           'ブラウザのタイトルバーに表示されるタイトル
     apSpec.strSystemCss      = TH_CSS '画面に合わせて'              '機能別スタイルCSS'
-    apSpec.strProgramCss     = "../thf020/program.css?20150603"     'プログラム固有CSS'
+    apSpec.strProgramCss     = "../thf020/program.css?20211217"     'プログラム固有CSS'
     apSpec.strProgramJs      = ""                                   'プログラム固有JS'
 
 
