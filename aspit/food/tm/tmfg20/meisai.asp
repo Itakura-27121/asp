@@ -2057,16 +2057,16 @@ Sub asMakeMeisaiHTML()
 	<br>
 	<table class="tbl_radius tbl_shadow tbl_border">
 	  <colgroup>
-	    <col width="50px">
-	    <col width="100px">
-	    <col width="250px">
-	    <col width="52px">
-	    <col width="52px">
-	    <col width="65px">
-	    <col width="65px">
-	    <col width="52px">
-	    <col width="52px">
-	    <col width="65px">
+	    <col style="width: 50px">
+	    <col style="width: 100px">
+	    <col style="width: 250px">
+	    <col style="width: 65px">
+	    <col style="width: 65px">
+	    <col style="width: 80px">
+	    <col style="width: 80px">
+	    <col style="width: 65px">
+	    <col style="width: 65px">
+	    <col style="width: 80px">
 	  </colgroup>
 	  <tr>
 	    <td class="cell_header cell_center" rowspan="2">ê›íË<br>íPà </td>
@@ -2915,10 +2915,10 @@ Sub asMakeKensakuInfoHTML(xErr)
 		<table style="width:<%= xDivWidth %>;height:<%= xDivHeight %>;">
 		<%If apintDispMode = 0 Then%>
 		<colgroup>
-			<col width="10px">
-			<col width="80px">
-			<col width="300px">
-			<col width="80px">
+			<col style="width: 10px">
+			<col style="width: 82px">
+			<col style="width: 300px">
+			<col style="width: 82px">
 			<col >
 		</colgroup>
 		<tr>
@@ -2954,11 +2954,11 @@ Sub asMakeKensakuInfoHTML(xErr)
 		</tr>
 		<%Else%>
 		<colgroup>
-			<col width="5px">
-			<col width="80px">
+			<col style="width: 10px">
+			<col style="width: 82px">
 			<%If apintSetteiTaniFlg = 1 Then%>
-			<col width="90px">
-			<col width="50px">
+			<col style="width: 90px">
+			<col style="width: 54px">
 			<%End If%>
 			<col >
 		</colgroup>
