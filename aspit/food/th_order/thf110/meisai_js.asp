@@ -969,7 +969,8 @@ function asMeisaiSearch(vShoriMode) {
 
                 //IE8IE9—p’²®
                 asAdjustIE8_IE9()
-
+                
+                window.setTimeout(asAdjustLayout, 10);
             <%Else%>
                 //ŒŸõğŒ‚ğ”ñ•\¦
                 //$("#divKensaku").hide();
