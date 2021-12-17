@@ -10,6 +10,7 @@ Sub asCreateHtml_Kensaku()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 16.4.6   No.16_013 本部発注入力 新受発注対応 新規作成 by 吉村
+'*              : Rev 21.12.17 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
     Dim xIdx
 %>
@@ -21,7 +22,7 @@ Sub asCreateHtml_Kensaku()
 %>
 <div id="divWrapKensaku">
 <form id="frmKensaku" name="frmKensaku" onsubmit="return false;">
-<div id="divKensaku" class="divKensakuFrame" style="height:auto; width:870px">
+<div id="divKensaku" class="divKensakuFrame" style="height:auto; width:890px">
     <table width="100%" class="tbl_radius tbl_shadow tbl_border">
     <tr>
         <td class="cell_header cell_center" colspan="4">
