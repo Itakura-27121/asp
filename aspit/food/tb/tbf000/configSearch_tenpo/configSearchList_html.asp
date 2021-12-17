@@ -201,7 +201,8 @@ Dim xWidth4
 						<td class="common_search_cell_field cell_center" width="<%= xWidth2 %>"><%= cfSetSpace(xConfigFnc) %></td>
 						<td class="common_search_cell_field cell_right" width="<%= xWidth3 %>"><% = xTenpoCd %></td>
 						<td class="common_search_cell_field cell_left forLinkText" width="<%= xWidth4 %>"
-							onclick="asjChoiceTenpo(<%= xKigyoCD %>,<%= xTenpoCd %>,'<%= xName %>',<%= xConfigFncFlg %>,<%= apintPortal_SearchMode %>);">
+							onclick="asjChoiceTenpo(<%= xKigyoCD %>,<%= xTenpoCd %>,'<%= xName %>',<%= xConfigFncFlg %>,<%= apintPortal_SearchMode %>);"
+							style="word-break:break-all;">
 							<% = xNameContent %>
 						</td>
 					<%
