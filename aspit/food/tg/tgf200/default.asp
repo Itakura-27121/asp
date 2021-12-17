@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 21.10.22 default.asp -->
+<!-- Rev 21.12.16 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -48,6 +48,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 20.3.10  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '*              : Rev 21.10.22 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
+'*              : Rev 21.12.16 【保守対応】No.315 棚卸入力タイムアウト対応（help-7219） by tamura
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tgf200/include_default.asp"-->

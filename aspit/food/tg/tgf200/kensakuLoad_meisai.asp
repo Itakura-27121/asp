@@ -43,6 +43,7 @@ Response.Clear()
 '*              :              No.19_014 棚棚卸入力Ｗボタン「部門＝未設定」時の仕様の件(s-963) by tamura
 '*              : Rev 19.8.5   検索実行時の件数取得不具合修正(help-4016) by 末永
 '*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
+'*              : Rev 21.12.16 【保守対応】No.315 棚卸入力タイムアウト対応（help-7219） by tamura
 '************************************************************************
     
     '--------------------------------------------------------
@@ -928,6 +929,7 @@ Function afInsertWork_InsertShokuzai_MeisaiSearch()
 '*              : Rev 19.8.5   検索実行時の件数取得不具合修正(help-4016) by 末永
 '*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '*              : Rev 21.10.22 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
+'*              : Rev 21.12.16 【保守対応】No.315 棚卸入力タイムアウト対応（help-7219） by tamura
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -1302,6 +1304,96 @@ Function afInsertWork_InsertShokuzai_MeisaiSearch()
     End Select
     xParameterList.Clear
 
+
+    '売価情報の一時テーブル登録
+    xSql = ""
+    xSql = xSql & " INSERT INTO WG_棚卸入力2015_単価更新 "
+    xSql = xSql & " (作成日時 "
+    xSql = xSql & " ,AspitID "
+    xSql = xSql & " ,企業CD "
+    xSql = xSql & " ,店舗CD "
+    xSql = xSql & " ,企業食材CD "
+    xSql = xSql & " ,開始日 "
+    xSql = xSql & " ,終了日 "
+    xSql = xSql & " ,半製品区分 "
+    xSql = xSql & " ,本部売価 "
+    xSql = xSql & " ,店舗売価 "
+    xSql = xSql & " ,配送部門CD "
+    xSql = xSql & " ,新半製品開始日 "
+    xSql = xSql & " ,半製品原価 "
+    xSql = xSql & " ,新半製品原価 "
+    xSql = xSql & " ,振替単価適用区分 "
+    xSql = xSql & " ,新振替単価適用区分 "
+    xSql = xSql & " ,新振替単価開始日 "
+    xSql = xSql & " ,振替単価 "
+    xSql = xSql & " ,新振替単価) "
+    xSql = xSql & " SELECT "
+    xSql = xSql & "  ? AS 作成日時 "
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    xSql = xSql & " ,? AS AspitID "
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60)
+    xSql = xSql & " ,企業CD "
+    xSql = xSql & " ,店舗CD "
+    xSql = xSql & " ,企業食材CD "
+    xSql = xSql & " ,開始日 "
+    xSql = xSql & " ,終了日 "
+    xSql = xSql & " ,半製品区分 "
+    xSql = xSql & " ,本部売価 "
+    xSql = xSql & " ,店舗売価 "
+    xSql = xSql & " ,配送部門CD "
+    xSql = xSql & " ,新半製品開始日 "
+    xSql = xSql & " ,半製品原価 "
+    xSql = xSql & " ,新半製品原価 "
+    xSql = xSql & " ,振替単価適用区分 "
+    xSql = xSql & " ,新振替単価適用区分 "
+    xSql = xSql & " ,新振替単価開始日 "
+    xSql = xSql & " ,振替単価 "
+    xSql = xSql & " ,新振替単価 "
+    Set xObjArgument = New Argument_TenpoShiyoShokuzai   
+    xObjArgument.Select_KigyoItem = True
+    xObjArgument.Select_ShiiresakiItem = True
+    xObjArgument.Select_BaikaItem = True
+    xSql = xSql & " FROM (" & cfGetSubQuery_TenpoShiyoShokuzai(aplngKigyo,apintTenpoCd,xObjArgument) &" )AS 店舗使用食材"
+    Set xObjArgument = Nothing
+    xSql = xSql & " WHERE 企業CD = ? "
+    Call xParameterList.AddNumeric(aplngKigyo, 8, 0)        '企業CD:Numeric(8, 0)
+    xSql = xSql & " AND EXISTS ("
+    xSql = xSql & " SELECT * FROM WG_棚卸入力2015 WITH(NOLOCK) "
+    xSql = xSql & " WHERE WG_棚卸入力2015.[作成日時] = ? "
+    xSql = xSql & " AND WG_棚卸入力2015.[AspitID] = ? "
+    xSql = xSql & " AND WG_棚卸入力2015.[企業CD] = ? "
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60)
+    Call xParameterList.AddNumeric(aplngKigyo, 8, 0)        '企業CD:Numeric(8, 0)
+    xSql = xSql & " AND WG_棚卸入力2015.企業CD = 店舗使用食材.企業CD  "
+    xSql = xSql & " AND WG_棚卸入力2015.店舗CD = 店舗使用食材.店舗CD  "
+    xSql = xSql & " AND WG_棚卸入力2015.企業食材CD = 店舗使用食材.企業食材CD  "
+    xSql = xSql & " ) "
+    xSql = xSql & " AND 店舗使用食材.開始日 <= ? "
+    xSql = xSql & " AND 店舗使用食材.終了日 > ? "
+    Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '開始日:Varchar(10) ※棚卸実施日
+    Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '終了日:Varchar(10) ※棚卸実施日
+    xSql = xSql & " OPTION (RECOMPILE) "
+    xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
+    'INSERT実行
+    Call csMonitorLog("kensakuLoad_meisai.asp", "afInsertWork_InsertShokuzai_MeisaiSearch:売価一時登録")
+    Call csSQLMonitorLog("kensakuLoad_meisai.asp", "afInsertWork_InsertShokuzai_MeisaiSearch:売価一時登録", xSql, xParameterList)
+    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCount, "afInsertWork_InsertShokuzai_MeisaiSearch(kensakuLoad_meisai.asp):売価一時登録", apstrLogName, apblnConst_DebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+    Case Else
+        'SQL_NG
+        If cfSystemRetryPossible(xResultCode) Then
+            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            apintResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    xParameterList.Clear
+    
+    
     '売価情報の更新
     xSql = ""
     xSql = xSql & "UPDATE WG_棚卸入力2015 SET "
@@ -1381,56 +1473,27 @@ Function afInsertWork_InsertShokuzai_MeisaiSearch()
     xSql = xSql & "  END"
     xSql = xSql & " END, 0)"
     xSql = xSql & "FROM WG_棚卸入力2015 "
-    xSql = xSql & "LEFT LOOP JOIN "
-    Set xObjArgument = New Argument_TenpoShiyoShokuzai   
-    xObjArgument.Select_KigyoItem = True
-    xObjArgument.Select_ShiiresakiItem = True
-    xObjArgument.Select_BaikaItem = True
-    xSql = xSql & " (SELECT"
-    xSql = xSql & "     企業CD"
-    xSql = xSql & "   , 店舗CD"
-    xSql = xSql & "   , 企業食材CD"
-    xSql = xSql & "   , 開始日"
-    xSql = xSql & "   , 終了日"
-    xSql = xSql & "   , 規格"
-    xSql = xSql & "   , 仕入先CD"
-    xSql = xSql & "   , 業者食材CD"
-    xSql = xSql & "   , 取扱終了日_在庫"
-    xSql = xSql & "   , 配送部門CD"
-    xSql = xSql & "   , 半製品区分"
-    xSql = xSql & "   , 配送区分"
-    xSql = xSql & "   , 本部在庫単位"
-    xSql = xSql & "   , 単価単位"
-    xSql = xSql & "   , 本部売価"
-    xSql = xSql & "   , 新半製品開始日"
-    xSql = xSql & "   , 新半製品原価"
-    xSql = xSql & "   , 半製品原価"
-    xSql = xSql & "   , 店舗売価"
-    xSql = xSql & "   , 振替単価"
-    xSql = xSql & "   , 振替単価適用区分"
-    xSql = xSql & "   , 新振替単価開始日"
-    xSql = xSql & "   , 新振替単価"
-    xSql = xSql & "   , 新振替単価適用区分"
-    xSql = xSql & " FROM (" & cfGetSubQuery_TenpoShiyoShokuzai(aplngKigyo,apintTenpoCd,xObjArgument) &") TMP )AS 店舗使用食材"
-    Set xObjArgument = Nothing
-    xSql = xSql & " ON 店舗使用食材.[開始日] <= ?"
-    xSql = xSql & " AND 店舗使用食材.[終了日] > ?"
+    xSql = xSql & " LEFT JOIN WG_棚卸入力2015_単価更新 AS 店舗使用食材 WITH(NOLOCK) "
+    xSql = xSql & " ON WG_棚卸入力2015.作成日時 = 店舗使用食材.作成日時 "
+    xSql = xSql & " AND WG_棚卸入力2015.AspitID = 店舗使用食材.AspitID "
+    xSql = xSql & " AND WG_棚卸入力2015.企業CD = 店舗使用食材.企業CD "
+    xSql = xSql & " AND WG_棚卸入力2015.店舗CD = 店舗使用食材.店舗CD "
+    xSql = xSql & " AND WG_棚卸入力2015.企業食材CD = 店舗使用食材.企業食材CD "
+    xSql = xSql & " AND 店舗使用食材.開始日 <= ? "
+    xSql = xSql & " AND 店舗使用食材.終了日 > ? "
     Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '開始日:Varchar(10) ※棚卸実施日
     Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '終了日:Varchar(10) ※棚卸実施日
-    xSql = xSql & " AND WG_棚卸入力2015.[企業CD] = 店舗使用食材.[企業CD]"
-    xSql = xSql & " AND WG_棚卸入力2015.[店舗CD] = 店舗使用食材.[店舗CD]"
-    xSql = xSql & " AND WG_棚卸入力2015.[企業食材CD] = 店舗使用食材.[企業食材CD]"
     xSql = xSql & " WHERE WG_棚卸入力2015.[作成日時] = ?"
     xSql = xSql & " AND WG_棚卸入力2015.[AspitID] = ?"
     xSql = xSql & " AND WG_棚卸入力2015.[企業CD] = ?"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
     Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60)
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)        '企業CD:Numeric(8, 0)
-    xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
+  
     'UPDATE実行
-    Call csMonitorLog("kensakuLoad_meisai.asp", "afInsertWork_InsertShokuzai_MeisaiSearch:1a2")
-    Call csSQLMonitorLog("kensakuLoad_meisai.asp", "afInsertWork_InsertShokuzai_MeisaiSearch:1a2", xSql, xParameterList)
-    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCount, "afInsertWork_InsertShokuzai_MeisaiSearch(kensakuLoad_meisai.asp)", apstrLogName, apblnConst_DebugMode)
+    Call csMonitorLog("kensakuLoad_meisai.asp", "afInsertWork_InsertShokuzai_MeisaiSearch:売価更新")
+    Call csSQLMonitorLog("kensakuLoad_meisai.asp", "afInsertWork_InsertShokuzai_MeisaiSearch:売価更新", xSql, xParameterList)
+    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCount, "afInsertWork_InsertShokuzai_MeisaiSearch(kensakuLoad_meisai.asp):売価更新", apstrLogName, apblnConst_DebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
     Case Else
