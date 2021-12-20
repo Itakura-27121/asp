@@ -8945,7 +8945,8 @@ Function afGetUriageKubunAndRenkei()
     xSql = xSql & "    POS種別 = ? "
     Call xParameterList.AddNumeric(aplngPosType, 2, 0)      'POS種別, numeric(2, 0)
     xSql = xSql & "    AND 売上値引種類 = 0 "               '売上値引種類：0（売上）
-    If aplngTenpoCd = 0 Then
+    'TO-DO NISHINO
+    If aplngTenpoCd = 0 AND aplngPosType <> P_CON_POSTYPE_OKAGE Then
         '全店設定の場合は「編集可」のもののみ表示
         xSql = xSql & "    AND 編集可ﾌﾗｸﾞ = 1 "
     End If

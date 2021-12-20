@@ -198,7 +198,8 @@ Const P_CON_POSTYPE_JSP         = 14    'JSP
 Const P_CON_POSTYPE_NECF1OLD    = 71    '旧NECF1（NECI使用）
 Const P_CON_POSTYPE_NOTLINK     = 98    '連携なし（ローカル集信）
 Const P_CON_POSTYPE_MANUAL      = 99    '手動連携（手入力）
-Const P_CON_POSTYPE_SUMAREG     = 20    'スマレジ 
+Const P_CON_POSTYPE_SUMAREG     = 20    'スマレジ
+Const P_CON_POSTYPE_OKAGE       = 21    'OKAGE TO-DO
 
 '判定に必要なメーカーCD
 Const P_CON_MAKERCODE_TEC       = 2     'TEC（ST700系）のメーカーTEC
