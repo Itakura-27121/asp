@@ -1,4 +1,14 @@
-/* このファイルの修正時はvbs_html.aspのcsIncludeCommonJavascriptHtmlHeaderを更新すること！！ */
+/************************************************************************
+ *  ファイル名  : js_check.js
+ *  機能概要    : 共通処理関数群
+ *  備考        : このファイルの修正時はvbs_html.aspのcsIncludeCommonJavascriptHtmlHeaderを更新すること！！
+ *  更新履歴    : このファイルでは記録しない
+ ************************************************************************
+ * 改修時の変更ファイル検出用（リリース済のものは時々消すこと）
+ *
+ * @version  Rev 21.12.20 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
+ *
+ ************************************************************************/
 
 //機能概要 ブランクチェック及びSQL文チェック
 //追加引数 xName : 項目名※必須
@@ -15,7 +25,10 @@ function cfValidateIsBlank_jQueryObj($Obj,xName) {
 	//両側半角全角スペースを削除
 	while(xValue.charAt(0)==" "||xValue.charAt(0)=="　"){xValue = xValue.slice(1,99)}
 	while(xValue.charAt(xValue.length-1)==" "||xValue.charAt(xValue.length-1)=="　"){xValue = xValue.slice(0,xValue.length-1)}
-	$Obj.val(xValue)
+    if (!$Obj.is(":file")) {
+        //input type=file以外の場合に修正値をセット
+        $Obj.val(xValue)
+    }
 	
 	if (xValue == "") {	
 		alert(xName + "を入力してください。");
@@ -70,9 +83,12 @@ function cfValidateSQL(xObj) {
 }
 function cfValidateSQL_jQueryObj($Obj) {
 	var xValue=$Obj.val();
-	xValue = xValue.split('"').join("");
-	xValue = xValue.split("'").join("");
-	$Obj.val(xValue);
+	if (!$Obj.is(":file")) {
+		//input type=file以外の場合に修正値をセット
+		xValue = xValue.split('"').join("");
+		xValue = xValue.split("'").join("");
+		$Obj.val(xValue);
+	}
 	return true;
 }
 
