@@ -8,12 +8,12 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名	: command.asp
-'*  版数		: 002
-'*  機能概要	: コマンド画面を表示
-'*  備考		:
-'*  更新履歴	: 2004/04/06 Ver 001 版数を001とする  by toho大森
-'*				: 2010/05/28 Ver 002 SVF化 by 鈴木
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2004/04/06 Ver 001 版数を001とする  by toho大森
+'*              : 2010/05/28 Ver 002 SVF化 by 鈴木
+'*              : Rev 21.12.20 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 %>
 <html>
@@ -36,19 +36,29 @@ function afTaisyoChk()
 			     "parent.fraList.document.frmSearch.Taisyo_Day" %>
 	
 	//ボタン制御
-	document.imgKensaku.disabled=true;
+	document.imgKensaku.setAttribute("disabled", true);
 	document.imgKensaku.src="../images/preview_disable.gif";
 
 	return true;
 }
+
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afKensakuimg1()
 {
-	if (document.imgKensaku.disabled == false){document.imgKensaku.src="../images/preview_on.gif";}
+	if (afIsEnabled(document.imgKensaku)) {
+	    document.imgKensaku.src="../images/preview_on.gif";
+	}
 }
 function afKensakuimg2()
 {
-	if (document.imgKensaku.disabled == false){document.imgKensaku.src="../images/preview.gif";}
+	if (afIsEnabled(document.imgKensaku)) {
+	    document.imgKensaku.src="../images/preview.gif";
+	}
 }
 function afMenuimg1()
 {
@@ -77,7 +87,7 @@ function afAskEnd()
 function afPreview()
 {
 	if(afTaisyoChk()){
-		imgKensaku.disabled=true;
+		imgKensaku.setAttribute("disabled", true);
 		imgKensaku.src="../images/preview_disable.gif";
 		parent.fraList.document.frmSearch.action = 'meisai.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
 		parent.fraList.document.frmSearch.submit();

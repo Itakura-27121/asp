@@ -18,13 +18,13 @@ Dim iWhichRpt
 <!--#INCLUDE FILE="../../common/dispStatus.asp"-->
 <%
 '************************************************************************
-'*  ファイル名	: meisai.asp
-'*  版数		: 001
-'*  機能概要	: 明細画面を表示
-'*  備考		:
-'*  更新履歴	: 2004/04/06 Ver 001 版数を001とする  by toho大森
-'*				: 2010/05/28 Ver 002 SVF化、閉店店舗対応 by 鈴木
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 明細画面を表示
+'*  備考        :
+'*  更新履歴    : 2004/04/06 Ver 001 版数を001とする  by toho大森
+'*              : 2010/05/28 Ver 002 SVF化、閉店店舗対応 by 鈴木
 '*              : 2010/08/24 Rev 10.8.24 買掛締なしかつ前回の締情報が存在しない場合のバグ修正 by M.Iiduka
+'*              : Rev 21.12.20 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 	Dim apintError				'エラーコード
 	Dim apstrSessionID			'SESSIONID
@@ -54,7 +54,7 @@ Dim iWhichRpt
 history.forward();
 
 function ajPrevOn(){
-	parent.fraCommand.document.imgKensaku.disabled=false;
+	parent.fraCommand.document.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.document.imgKensaku.src="../images/preview.gif";
 }
 
