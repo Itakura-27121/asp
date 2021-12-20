@@ -7,14 +7,14 @@ Response.Charset = "Shift_JIS"
 %>
 <%
 '************************************************************************
-'*	ファイル名		: sub_travel_cost_main.asp
-'*	版数			: 001
-'*	機能概要		: 交通費上限店舗個別設定画面表示
-'*	備考			:
-'*	更新履歴		: 2011/04/28 Rev 11.4.28  版数を001とする by 吉村
-'*	　　　　		: 2011/09/02 Rev 11.9.2   勤怠応援先人件費対応 by 橋本
-'*	　　　　　　	: Rev 15.8.10  部署管理単位項目と時間表示方法項目の追加 by 力久
-'*	　　　　　　	: Rev 15.11.10 No.15_053 勤怠強制更新対応 by 福岡
+'*  ファイル名  : sub_travel_cost_main.asp
+'*  機能概要    : 交通費上限店舗個別設定画面表示
+'*  備考        :
+'*  更新履歴    : 2011/04/28 Rev 11.4.28  版数を001とする by 吉村
+'*              : 2011/09/02 Rev 11.9.2   勤怠応援先人件費対応 by 橋本
+'*              : Rev 15.8.10  部署管理単位項目と時間表示方法項目の追加 by 力久
+'*              : Rev 15.11.10 No.15_053 勤怠強制更新対応 by 福岡
+'*              : Rev 21.12.20 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 Dim xIdx
 %>
@@ -108,8 +108,8 @@ var xDataSetList;
 function asjSaveSubTravelCost_CallBack(text, status) {
 	// セッションチェック
 	if (!csSessionCheck_Ajax(text)) {
-　　　　　return;
-　　}
+        return;
+    }
 	// Wait画像非表示
 	$("#Ajax_divWait").hide();
 	if (status == "success") {
@@ -141,7 +141,7 @@ function asjSaveSubTravelCost_CallBack(text, status) {
 			<td width="80px" class="sub_cell_header cell_center" nowrap>交通費(円)</td>
 		</tr>
 		</table>
-		<div style="width: 427px; height:300px; overflow:auto; padding:0px; margin-left:10px; text-align:left;">
+		<div style="width: 462px; height:300px; overflow-x:hidden; overlow-y:auto; padding:0px; margin-left:12px; text-align:left;">
 			<table width="410px" class="tbl_radius tbl_shadow tbl_border">
 
 			<%	For xIdx = 0 To apTravelCostTenpoCnt - 1 %>

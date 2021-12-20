@@ -2,13 +2,13 @@
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
-'*  モジュール名	: default.asp
-'*  版数			: 001
-'*  機能概要		: 店舗検索の検索画面を作成
-'*  備考			:
-'*	更新履歴		: 2011/04/28 Rev 11.4.28  版数を001とする by 吉村
-'*	　　　　　　	: Rev 15.8.10  部署管理単位項目と時間表示方法項目の追加 by 力久
-'*	　　　　　　	: Rev 15.11.10 No.15_053 勤怠強制更新対応 by 福岡
+'*  ファイル名  : default.asp
+'*  機能概要    : 店舗検索の検索画面を作成
+'*  備考        :
+'*  更新履歴    : 2011/04/28 Rev 11.4.28  版数を001とする by 吉村
+'*              : Rev 15.8.10  部署管理単位項目と時間表示方法項目の追加 by 力久
+'*              : Rev 15.11.10 No.15_053 勤怠強制更新対応 by 福岡
+'*              : Rev 21.12.20 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 %>
 <%	If False Then %>
@@ -27,15 +27,15 @@ Response.Charset = "Shift_JIS"
 <%
 Sub csSearchTenpo_makeHtml(vSearchType, vKigyoCd)
 '************************************************************************
-'*	関数名			: Sub csSearchTenpo_makeHtml
-'*	版数			: 001
-'*	機能概要		: HTML作成
-'*	引数			: vSearchType：検索タイプ
-'*					: vKigyoCd：企業CD
-'*	備考			:
-'*	更新履歴		: 2011/04/28 Rev 11.4.28  版数を001とする by 吉村
-'*	　　　　　　	: Rev 15.8.10  部署管理単位項目と時間表示方法項目の追加 by 力久
-'*	　　　　　　	: Rev 15.11.10 No.15_053 勤怠強制更新対応 by 福岡
+'*  関数名      : Sub csSearchTenpo_makeHtml
+'*  機能概要    : HTML作成
+'*  引数        : vSearchType：検索タイプ
+'*              : vKigyoCd：企業CD
+'*  備考        :
+'*  更新履歴    : 2011/04/28 Rev 11.4.28  版数を001とする by 吉村
+'*              : Rev 15.8.10  部署管理単位項目と時間表示方法項目の追加 by 力久
+'*              : Rev 15.11.10 No.15_053 勤怠強制更新対応 by 福岡
+'*              : Rev 21.12.20 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 Dim xTitle
 Dim xSetteiTitle
@@ -69,7 +69,7 @@ var xKigyoCd = <% = vKigyoCd %>;
 -->
 </script>
 <form name="frmSearchTenpo">
-	<div class="common_search_div_title">
+	<div class="common_search_div_title" style="max-width: 620px">
 		<div class="common_search_divArrow" style="float: left;">&gt;&gt;</div>
 		<div style="float: left;"><% = xTitle %></div>
 		<img src="<% = G_CON_IMG_BTN_CLOSE_LAYER %>" id="imgSubClose" alt="閉じる" class="PopupCloser img_right img_button" />
@@ -146,14 +146,14 @@ var xKigyoCd = <% = vKigyoCd %>;
 	<%'隠し項目%>
 	<input type="hidden" name="hidProcId" id="hidProcId" value="<%cwStr(SESSION("PROCID"))%>">
 	<%'ボタン%>
-	<div id="search_tempo_divButtonBlock" style="width: 95%; margin-top:10px;">
+	<div id="search_tempo_divButtonBlock" style="width: 95%; max-width: 620px; margin-top:10px;">
 		<img src="<% = G_CON_IMG_BTN_SUB_SEARCH %>" id="imgSubSearch" alt="検索" class="img_right img_button"
 		 onclick="asjSearchTenpo_Begin(0, 0);" />
 		<img src="<% = G_CON_IMG_BTN_SUB_CLEAR %>" id="imgSubClear" alt="クリア" class="img_right img_button"
 		 onclick="asjSearchTenpo_Clear();" />
 	</div>
 	<%'明細部%>
-	<div id="search_tempo_divMeisaiBlock" style="margin-top:10px;">
+	<div id="search_tempo_divMeisaiBlock" style="margin-top:10px; max-width: 620px">
 	</div>
 	<% '待ち画像 %>
 	<%	Call csCommonAjaxWaitHtml() %>
