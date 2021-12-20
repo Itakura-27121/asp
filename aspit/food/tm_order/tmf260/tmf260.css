@@ -29,7 +29,7 @@ div.divMeisaiMain {
 */
 #idEndDateLayer {
 	background-color:white;
-	width:550px;
+	min-width:550px;
 	height:auto;
 	padding: 20 20 20 20;
 	text-align:left;

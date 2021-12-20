@@ -13,6 +13,7 @@ Sub asCreateHtml_Default()
 '*  更新履歴    : Rev 13.9.11  新規作成 by 原田
 '*              : Rev 14.8.25  店舗別食材取扱終了設定の追加 by 吉村
 '*              : Rev 16.2.22  No.15_015 食材ステータス管理 画面遷移制御追加 by 末永
+'*              : Rev 21.12.20 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 Dim xDivHeaderWidth
 Dim xDivCommandClass
@@ -40,7 +41,7 @@ Dim xDivCommandClass
 Call csIncludeCommonCssHtmlHeader()
 %>
 <link rel="StyleSheet" type="text/css" href="<%= TA_CSS %>">
-<link rel="StyleSheet" type="text/css" href="tmf260.css?20130823a">
+<link rel="StyleSheet" type="text/css" href="tmf260.css?20211220a">
 <title><%= P_CON_TITLE_BROWSER%></title>
 </head>
 <body onunload="asClosePopup();">
