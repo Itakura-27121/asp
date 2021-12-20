@@ -28,7 +28,6 @@ Sub asCreateHtml_Meisai_Search()
 '--------------------------------------------------
 ' ページ遷移部
 '--------------------------------------------------
-	Dim xMaxCount			'データ表示件数
 	Dim xRcdNumber			'データレコード位置
 	Dim xSearchResult		'データ検索結果
 	Dim xPage				'現在ページ
@@ -56,13 +55,12 @@ Sub asCreateHtml_Meisai_Search()
 	Dim xDivWidth2			'スクロール付きテーブル幅
 	
 
-	xMaxCount     = cfRequestToCLng("selMeisai_MaxCount",10)
 	xSearchResult = apintMeisai_SqlResult
 	
 	' 現在ページ
-	xPage = aplngRcdNumber/xMaxCount + 1
+	xPage = aplngRcdNumber/aplngDisplayCount + 1
 	' 総ページ数
-	xPageMax = (apintRcdCount + xMaxCount - 1) \ xMaxCount
+	xPageMax = (apintRcdCount + aplngDisplayCount - 1) \ aplngDisplayCount
 	' ボタン表示制御
 	If xSearchResult = BUTTON_BACK Or xSearchResult = BUTTON_BOTH Then
 		xVisibleBtnPrev = "visible"
@@ -163,7 +161,7 @@ Sub asCreateHtml_Meisai_Search()
 			        表示件数
 			        <select id="selMeisai_MaxCount" class="selNum3" onchange="asReDisplay_MeisaiSearch(this);">
 			        <% For xIdx = 0 To UBound(aparrMaxCount) %>
-				        <option value="<% = aparrMaxCount(xIdx) %>" <% = cfCompareToSelected(xMaxCount, aparrMaxCount(xIdx)) %>><% = aparrMaxCount(xIdx) %></option>
+				        <option value="<% = aparrMaxCount(xIdx) %>" <% = cfCompareToSelected(aplngDisplayCount, aparrMaxCount(xIdx)) %>><% = aparrMaxCount(xIdx) %></option>
 			        <% Next %>
 			        </select>
 			        件
