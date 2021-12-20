@@ -7,7 +7,7 @@
  * 改修時の変更ファイル検出用（リリース済のものは時々消すこと）
  *
  * @version  Rev 21.10.27 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
- * @version  Rev 21.12.16 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
+ * @version  Rev 21.12.20 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
  *
  ************************************************************************/
 /*
@@ -75,6 +75,10 @@ input[type='reset'] {
 
 input[type='checkbox']:focus {
     outline: dotted 2px black;
+}
+
+textarea {
+    resize: none;
 }
 
 ul, ol, li {
