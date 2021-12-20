@@ -1,15 +1,15 @@
 /************************************************************************
-'*	ファイル名		: tmf590.css
-'*	版数			: 001
-'*	機能概要		: 勤怠基本マスタ固有スタイルシート
-'*	備考			:
-'*	更新履歴		: 2011/04/28 Rev 11.4.28  版数を001とする by 吉村
-'*	　　　　		: Rev 11.12.14 新勤怠管理対応 by 高木
-'*	　　　　		: Rev 14.4.24  日付切替区分追加 by 樋野
-'*	　　　　		: Rev 14.7.15  勤怠データ（時間）の端数処理機能追加 by 安田
-'*					: Rev.14.10.17 人件費累計開始日レイヤー追加 by 藤本
-'*					: Rev.15.8.10 部署管理単位と時間表示方法の追加 by 力久
-'*	　　　　　　	: Rev 15.11.10 No.15_053 勤怠強制更新対応 by 福岡
+'*  ファイル名  : tmf590.css
+'*  機能概要    : 勤怠基本マスタ固有スタイルシート
+'*  備考        :
+'*  更新履歴    : 2011/04/28 Rev 11.4.28  版数を001とする by 吉村
+'*              : Rev 11.12.14 新勤怠管理対応 by 高木
+'*              : Rev 14.4.24  日付切替区分追加 by 樋野
+'*              : Rev 14.7.15  勤怠データ（時間）の端数処理機能追加 by 安田
+'*              : Rev.14.10.17 人件費累計開始日レイヤー追加 by 藤本
+'*              : Rev.15.8.10 部署管理単位と時間表示方法の追加 by 力久
+'*              : Rev 15.11.10 No.15_053 勤怠強制更新対応 by 福岡
+'*              : Rev 21.12.20 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************/
 /*
  交通費上限店舗個別設定部(レイヤ)
@@ -18,8 +18,8 @@ div.divConfigTravelCostArea {
 	background-color:white;
 	margin-top: auto;
 	margin-bottom: auto;
-	width:480px;
-	height:500px;
+	min-width:480px;
+	min-height:500px;
 	top:40px;
 	left:60px;
 }
@@ -31,8 +31,8 @@ div.divSearchTenpoArea {
 	background-color:white;
 	margin-top: auto;
 	margin-bottom: auto;
-	width:620px;
-	height:580px;
+	min-width:620px;
+	min-height:580px;
 	top:20px;
 	left:30px;
 }
@@ -44,8 +44,8 @@ div.divConfigCountTankaArea {
 	background-color:white;
 	margin-top: auto;
 	margin-bottom: auto;
-	width:390px;
-	height:300px;
+	min-width:390px;
+	min-height:300px;
 	top:40px;
 	left:60px;
 }
@@ -57,8 +57,8 @@ div.divConfigInputCtrlSetArea {
 	background-color:white;
 	margin-top: auto;
 	margin-bottom: auto;
-	width:700px;
-	height:300px;
+	min-width:700px;
+	min-height:300px;
 	top:40px;
 	left:60px;
 }
@@ -70,8 +70,8 @@ div.divConfigTimeInputCtrlSetArea {
 	background-color:white;
 	margin-top: auto;
 	margin-bottom: auto;
-	width:650px;
-	height:450px;
+	min-width:650px;
+	min-height:450px;
 	top:40px;
 	left:60px;
 }
@@ -83,8 +83,8 @@ div.divConfigJinkenhiRuikeiKaisibiArea {
 	background-color:white;
 	margin-top: auto;
 	margin-bottom: auto;
-	width:400px;
-	height:220px;
+	min-width:400px;
+	min-height:220px;
 	top:40px;
 	left:60px;
 }
@@ -96,8 +96,8 @@ div.divConfigDaySwitchArea {
 	background-color:white;
 	margin-top: auto;
 	margin-bottom: auto;
-	width:480px;
-	height:300px;
+	min-width:480px;
+	min-height:300px;
 	top:40px;
 	left:60px;
 }
@@ -109,8 +109,8 @@ div.divConfigHasuShoriSwitchArea {
 	background-color:white;
 	margin-top: auto;
 	margin-bottom: auto;
-	width:480px;
-	height:280px;
+	min-width:480px;
+	min-height:280px;
 	top:40px;
 	left:60px;
 }
@@ -122,8 +122,8 @@ div.divConfigJikanHyoujiMethodSwitchArea {
 	background-color:white;
 	margin-top: auto;
 	margin-bottom: auto;
-	width:480px;
-	height:240px;
+	min-width:480px;
+	min-height:240px;
 	top:40px;
 	left:60px;
 }
@@ -135,8 +135,8 @@ div.divConfigKensyuKanryoziArea {
 	background-color:white;
 	margin-top: auto;
 	margin-bottom: auto;
-	width:480px;
-	height:280px;
+	min-width:480px;
+	min-height:280px;
 	top:40px;
 	left:60px;
 }

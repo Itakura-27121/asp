@@ -16,15 +16,15 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="search_sql.asp"-->
 <%
 '************************************************************************
-'*  モジュール名	: search_result.asp
-'*  版数			: 001
-'*  機能概要		: 検索結果画面を作成
-'*  備考			:
-'*	更新履歴		: 2011/04/28 Rev 11.4.28  版数を001とする by 吉村
-'*	　　　　		: 2011/09/02 Rev 11.9.2   勤怠応援先人件費対応 by 橋本
-'*					: Rev 11.12.14 閉店店舗対応処理変更 by 高木
-'*	　　　　　　	: Rev 15.8.10  部署管理単位項目と時間表示方法項目の追加 by 力久
-'*	　　　　　　	: Rev 15.11.10 No.15_053 勤怠強制更新対応 by 福岡
+'*  ファイル名  : search_result.asp
+'*  機能概要    : 検索結果画面を作成
+'*  備考        :
+'*  更新履歴    : 2011/04/28 Rev 11.4.28  版数を001とする by 吉村
+'*              : 2011/09/02 Rev 11.9.2   勤怠応援先人件費対応 by 橋本
+'*              : Rev 11.12.14 閉店店舗対応処理変更 by 高木
+'*              : Rev 15.8.10  部署管理単位項目と時間表示方法項目の追加 by 力久
+'*              : Rev 15.11.10 No.15_053 勤怠強制更新対応 by 福岡
+'*              : Rev 21.12.20 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 Dim apSearchTenpo_Result
 	
@@ -58,13 +58,13 @@ Dim apSearchTenpo_Result
 
 Sub asSearchTenpo_MeisaiHtml()
 '************************************************************************
-'*	関数名			: Sub asSearchTenpo_MeisaiHtml 
-'*	版数			: 001
-'*	機能概要		: 検索結果明細HTMLを出力
-'*	引数			: 無し
-'*	備考			:
-'*	更新履歴		: 2011/04/28 Rev 11.4.28  版数を001とする by 吉村
-'*	　　　　　　	: Rev 15.8.10  部署管理単位項目と時間表示方法項目の追加 by 力久
+'*  関数名      : Sub asSearchTenpo_MeisaiHtml 
+'*  機能概要    : 検索結果明細HTMLを出力
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2011/04/28 Rev 11.4.28  版数を001とする by 吉村
+'*              : Rev 15.8.10  部署管理単位項目と時間表示方法項目の追加 by 力久
+'*              : Rev 21.12.20 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 Dim xKeyCd1		'キー１（企業）
 Dim xKeyCd2		'キー２（業態または地区）
@@ -144,7 +144,7 @@ Dim xVisibleBtnNext		'次のデータボタン表示スタイル
 
 	<tr>
 		<td width="60px" class="common_search_cell_header cell_center">設定</td>
-		<td width="44px" class="common_search_cell_header cell_center">店舗CD</td>
+		<td width="48px" class="common_search_cell_header cell_center">店舗CD</td>
 		<td class="common_search_cell_header cell_center">店　舗　名</td>
 	</tr>
 	</table>
@@ -219,7 +219,7 @@ Dim xVisibleBtnNext		'次のデータボタン表示スタイル
 %>
 		<tr>
 			<td width="60px" class="common_search_cell_field cell_center"><% = xConfigContent %></td>
-			<td width="44px" class="common_search_cell_field cell_right"><% = xTenpoCd %></td>
+			<td width="48px" class="common_search_cell_field cell_right"><% = xTenpoCd %></td>
 			<td class="common_search_cell_field cell_left"><% = xNameContent %></td>
 		</tr>
 <%
