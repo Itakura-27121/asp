@@ -1,4 +1,4 @@
-<!-- Rev 21.12.20 vbs_html.asp -->
+<!-- Rev 21.12.21 vbs_html.asp -->
 <%
 '************************************************************************
 '*  モジュール名    : vbs_html.asp
@@ -45,7 +45,7 @@
 '*                  : Rev 21.3.19  【保守対応】No.236 ダブルタップによる拡大無効対応(help-6513) by tamura
 '*                  : Rev 21.10.27 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-3 by 吉村
 '*                  : Rev 21.11.5  【保守対応】No.236 ダブルタップによる拡大無効対応(help-6513) by 吉村
-'*                  : Rev 21.12.20 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21&29 by 吉村
+'*                  : Rev 21.12.21 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21&29 by 吉村
 '************************************************************************
 
 'jQueryのバージョン指定用定数(vbs_const.aspから移動)
@@ -241,7 +241,7 @@ Sub csIncludeCommonJavaScriptHtml_MainByProcId(ByVal vCommonT, ByVal vVersionFor
 <%      End If %>
 <%  End If %>
 <script type="text/javascript" src="../../../food/common_t/js_check.js?20211220b"></script>
-<script type="text/javascript" src="../../../food/common_t/js_common.js?20211207a"></script>
+<script type="text/javascript" src="../../../food/common_t/js_common.js?20211221a"></script>
 <%  If agCookieType = G_CON_COOKIE_FIXKEY Then %>
 <script type="text/javascript" src="../../../food/common_t/js_common_Cookie.js"></script>
 <%  End If %>
