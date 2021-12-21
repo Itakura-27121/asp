@@ -138,6 +138,7 @@ td.cell_ImageHeader_none{
 	height: 28px;
 	color: white;
 	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #4169E1, #0000FF);
 	background:-moz-linear-gradient(#4169E1, #0000FF);
 	background:-webkit-gradient(linear, left top, left bottom, from(#4169E1), to(#0000FF));
 	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#4169E1,EndColorStr=#0000FF);
@@ -148,7 +149,8 @@ td.cell_ImageField_none{
 	height: 28px;
 	color: black;
 	border: 1px #bbbbbb solid;
-	background:-moz-linear-gradient(#F0F8FF, #E6E6FA);
+	background:linear-gradient(to bottom, #F0F8FF, #F0F8FF);
+	background:-moz-linear-gradient(#F0F8FF, #F0F8FF);
 	background:-webkit-gradient(linear, left top, left bottom, from(#F0F8FF), to(#E6E6FA));
 	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#F0F8FF,EndColorStr=#E6E6FA);
 	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#F0F8FF,EndColorStr=#E6E6FA)";
