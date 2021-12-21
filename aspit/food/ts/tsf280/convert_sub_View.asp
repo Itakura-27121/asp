@@ -2,10 +2,11 @@
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
-'*	ファイル名		: convert_sub_View.asp
-'*	機能概要		: 仕入データアップロード変換表設定画面HTML
-'*	備考			: 
-'*  更新履歴        : Rev 16.4.4 新規作成 by 末永
+'*  ファイル名  : convert_sub_View.asp
+'*  機能概要    : 仕入データアップロード変換表設定画面HTML
+'*  備考        : 
+'*  更新履歴    : Rev 16.4.4 新規作成 by 末永
+'*              : Rev 21.12.20 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 
 Sub asCreateConvertSubHtml()
@@ -141,12 +142,13 @@ End Sub
 
 Sub asMake_MessageHtmlSub(ByVal vMessage, ByVal vResultCount)
 '************************************************************************
-'*	関数名			: Sub asMake_MessageHtmlSub
-'*	機能概要		: メッセージ画面のHTML作成
-'*	引数			: ByVal vMessage：メッセージ文字列
-'*					: ByVal vResultCount：件数
-'*	備考			:
-'*  更新履歴        : Rev 16.4.4 新規作成 by 末永
+'*  関数名      : Sub asMake_MessageHtmlSub
+'*  機能概要    : メッセージ画面のHTML作成
+'*  引数        : ByVal vMessage：メッセージ文字列
+'*              : ByVal vResultCount：件数
+'*  備考        :
+'*  更新履歴    : Rev 16.4.4 新規作成 by 末永
+'*              : Rev 21.12.20 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 Dim xSelectCountSub
 Dim xIdx
@@ -159,10 +161,8 @@ Dim xIdx
 		<div style="clear:both;"></div>
 	</div>
 	<input type="hidden" id="hidResultCount" value="<% = vResultCount %>" />
-	<div style="margin-top: 150px;">
-<%
-	Call asMake_MessageHtml_Height(vMessage, "70%")
-%>
+	<div style="height: 100%; display: flex; justify-content: center; align-items: center;">
+	    <span class="forMessage"><% = vMessage %></span>
 	</div>
 </form>
 <%
