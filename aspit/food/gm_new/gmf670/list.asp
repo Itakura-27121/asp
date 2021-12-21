@@ -10,13 +10,13 @@
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : list.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 従業員一覧
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/11/29 Ver 001 版数を001とする  by 山村
-'*				  : 2009/12/16 Rev 9.12.16 エラーログの追加 by Seike
-'*			　    : Rev 11.9.6 管理区分2,3追加対応(M_社員⇒VM_社員を見る) by 池松
+'*  ファイル名  : list.asp
+'*  機能概要    : 従業員一覧
+'*  備考        :
+'*  更新履歴    : 2001/11/29 Ver 001 版数を001とする  by 山村
+'*              : 2009/12/16 Rev 9.12.16 エラーログの追加 by Seike
+'*              : Rev 11.9.6 管理区分2,3追加対応(M_社員⇒VM_社員を見る) by 池松
+'*              : Rev 21.12.21 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 %>
 <html>
@@ -311,13 +311,12 @@ end sub
 <%
 Sub asEditHTML()
 '************************************************************************
-'*  関数名　　: asEditHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 検索データ表示HTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2001/05/08 Ver 001 版数を001とする  by 山村
+'*  関数名      : asEditHTML() 
+'*  機能概要    : 検索データ表示HTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2001/05/08 Ver 001 版数を001とする  by 山村
+'*              : Rev 21.12.21 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 'HTML作成
 Dim apblnNextBtn	'ﾎﾞﾀﾝ制御用
@@ -349,7 +348,7 @@ Dim apblnBackBtn	'ﾎﾞﾀﾝ制御用
 	<center>
 	<table width="778px" border="0" height="100%">
 	<tr height="46px"><td>
-	<div id="Layer_Top" style="position:absolute; width:100%; height:100%; z-index:1;top: 5px;">
+	<div id="Layer_Top" style="position:absolute; width:778px; height:100%; z-index:1;top: 5px;">
 	<table WIDTH="750px" ALIGN="center" BORDER="0" CELLSPACING="0" CELLPADDING="0">
 		<tr>
 			<td NOWRAP align="right" height="20px" valign="middle" width="25%">
