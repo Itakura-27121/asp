@@ -16,7 +16,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        :
 '*  更新履歴    : Rev11.10.7 新規作成 by 高木
 '*              : Rev 12.4.2  価格登録時の初期予約日修正対応 by 土井
-'*              : Rev 21.12.2  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No31 by 吉村
+'*              : Rev 21.12.21 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 
 '************************************************************************
@@ -718,7 +718,7 @@ Sub asMakehtml_Touroku()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev11.10.12 新規作成 by 高木
-'*              : Rev 21.12.2  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No31 by 吉村
+'*              : Rev 21.12.21 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 Dim xIdx
 Dim xName
@@ -762,7 +762,7 @@ Dim xShowFlg
 </script>
 
   <form name="frmTouroku" onSubmit="return false;">
-    <div class="common_search_div_title">
+    <div class="common_search_div_title" style="height: 80px">
     	<div class="common_search_divArrow" style="float:left;">&gt;&gt;</div>
     	<div style="float:left;"><%= P_CON_SUBTITLE%></div>
     	<img src="<% = G_CON_IMG_BTN_CLOSE_LAYER %>" id="imgSubClose" alt="閉じる" class="img_right img_button btnSubClose">
@@ -770,21 +770,22 @@ Dim xShowFlg
     	<img src="<% = G_CON_IMG_BTN_SUB_DELETE %>" id="imgSubDelete" alt="削除" class="img_right img_button">
     </div>    
 <!-- メッセージ表示エリア -->
-	<table width="410px" style="margin: 0 auto">
-		<tr>
-		  <td>更新ﾓｰﾄﾞ　：　
-		  <span id="idModeName" class="font_black" ><%= xModeName %></span></td>
-		  <td>
-<%	select case apintDataModeFlg
-	case 0
-	case 1
-%>		<img src="<% = P_CON_IMG_BTN_SUB_UPDATE_MODE %>" id="imgUpdateMode" alt="「データ修正」ﾓｰﾄﾞに切り替えます" class="img_right img_button">
-<%	case 2,3
-%>		<img src="<% = P_CON_IMG_BTN_SUB_NEWKAKAKU_MODE %>" id="imgUpdateMode" alt="「新価格登録」ﾓｰﾄﾞに切り替えます" class="img_right img_button">
-<%	end select
-%>		</td></tr>
-	</table>
-    <table class="tbl_radius tbl_shadow" style="margin: 0 auto">
+    <div style="width:600px">
+        <table width="410px" style="margin: 0 auto">
+        <tr>
+            <td>更新ﾓｰﾄﾞ　：　<span id="idModeName" class="font_black" ><%= xModeName %></span></td>
+            <td>
+            <%  select case apintDataModeFlg
+                case 0
+                case 1 %>
+                <img src="<% = P_CON_IMG_BTN_SUB_UPDATE_MODE %>" id="imgUpdateMode" alt="「データ修正」ﾓｰﾄﾞに切り替えます" class="img_right img_button">
+            <%  case 2,3 %>
+                <img src="<% = P_CON_IMG_BTN_SUB_NEWKAKAKU_MODE %>" id="imgUpdateMode" alt="「新価格登録」ﾓｰﾄﾞに切り替えます" class="img_right img_button">
+            <%  end select %>
+            </td>
+        </tr>
+        </table>
+        <table class="tbl_radius tbl_shadow" style="margin: 0 auto">
         <colgroup>
 		    <col width="80px">
 		    <col width="<%= xCol_1 %>">
@@ -805,15 +806,16 @@ Dim xShowFlg
 		If xShowFlg = 0 Then
 %>		<tr>
         	<td id="idTaniName<%= xIdx %>" class="sub_cell_header"><%= apstrSelTopTaniName(xIdx) %></td>
-        	<td id="idDataName<%= xIdx %>" class="sub_cell_field"  colspan="2"><%= apstrSelTopDataName(xIdx) %></td></tr>
+        	<td id="idDataName<%= xIdx %>" class="sub_cell_field"  colspan="2"><%= apstrSelTopDataName(xIdx) %></td>
+        </tr>
 <%		End If
-	
 	Next
 		
 	call asMakehtml_Kakaku
 %>
 
-    </table>
+        </table>
+    </div>
 <!-- ﾘｾｯﾄﾎﾞﾀﾝ -->
 	<br>
 	<table width="410px" style="margin: 0 auto">
@@ -1219,11 +1221,12 @@ end sub
 <%
 Sub asMakehtml_Touroku_Hasu()
 '************************************************************************
-'*	関数名	  : asMakehtml_Touroku_Hasu 
-'*	機能概要  : Html作成（端数登録）
-'*	引数	  : 無し
-'*	備考	  :
-'*  更新履歴　: Rev11.10.7 新規作成 by 高木
+'*  関数名      : asMakehtml_Touroku_Hasu 
+'*  機能概要    : Html作成（端数登録）
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev11.10.7 新規作成 by 高木
+'*              : Rev 21.12.21 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 
 Dim xName
@@ -1242,14 +1245,15 @@ Dim xName
 
   <form name="frmTouroku">
   
-    <div class="common_search_div_title">
+    <div class="common_search_div_title" style="height:80px;">
     	<div class="common_search_divArrow" style="float:left;">&gt;&gt;</div>
     	<div style="float:left;"><%= P_CON_SUBTITLE_HASU%></div>
     	<img src="<% = G_CON_IMG_BTN_CLOSE_LAYER %>" id="imgSubClose" alt="閉じる" class="img_right img_button btnSubClose">
     	<img src="<% = G_CON_IMG_BTN_SUB_UPDATE %>" id="imgSubUpdate" alt="更新" class="img_right img_button">
     	<img src="<% = G_CON_IMG_BTN_SUB_DELETE %>" id="imgSubDelete" alt="削除" class="img_right img_button">
     </div>
-    <table class="tbl_radius tbl_shadow">
+    <div style="width:600px">
+        <table class="tbl_radius tbl_shadow" style="margin: 0 auto">
         <colgroup>
 		    <col width="120px">
 		    <col >
@@ -1272,16 +1276,16 @@ Dim xName
         <tr>
         	<td class="sub_cell_header">端数処理区分</td>
         	<td class="sub_cell_field" >
-				<input type="radio" value="1" name="rdoHasuKbn" id="rdoHasuKbn_1"
-			<% If apintHasuKbn = "1" Then %> checked <% End If %>>
+				<input type="radio" value="1" name="rdoHasuKbn" id="rdoHasuKbn_1" <% If apintHasuKbn = "1" Then %> checked <% End If %>>
 				<label for="rdoHasuKbn_1">切捨て</label>
-				<input type="radio" value="2" name="rdoHasuKbn" id="rdoHasuKbn_2"
-			<% If apintHasuKbn = "2" Then %> checked <% End If %>>
+				<input type="radio" value="2" name="rdoHasuKbn" id="rdoHasuKbn_2" <% If apintHasuKbn = "2" Then %> checked <% End If %>>
 				<label for="rdoHasuKbn_2">四捨五入</label>
-				<input type="radio" value="3" name="rdoHasuKbn" id="rdoHasuKbn_3"
-			<% If apintHasuKbn = "3" Then %> checked <% End If %>>
-				<label for="rdoHasuKbn_3">切上げ</label></td></tr>
-    </table>
+				<input type="radio" value="3" name="rdoHasuKbn" id="rdoHasuKbn_3" <% If apintHasuKbn = "3" Then %> checked <% End If %>>
+				<label for="rdoHasuKbn_3">切上げ</label>
+			</td>
+		</tr>
+        </table>
+    </div>
 <!-- ﾘｾｯﾄﾎﾞﾀﾝ -->
 	<br>
 	<table width="510px">
