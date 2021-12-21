@@ -1,10 +1,11 @@
 <!-- kensaku.asp -->
 <%
 '************************************************************************
-'*  ﾌｧｲﾙ名		: kesaku.asp
-'*  機能概要	: 検索画面を表示
-'*  備考		:
-'*  更新履歴　　: Rev 11.10.5 新規作成 by 高木
+'*  ファイル名  : kesaku.asp
+'*  機能概要    : 検索画面を表示
+'*  備考        :
+'*  更新履歴    : Rev 11.10.5 新規作成 by 高木
+'*              : Rev 21.12.21 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 
 	'■変数宣言
@@ -144,11 +145,12 @@ End Sub
 
 Sub asMakeSearchHTML()
 '************************************************************************
-'*  関数名　　: Sub asMakeSearchHTML() 
-'*  機能概要　: HTML文作成（価格設定）
-'*  引数　　　: 無し
-'*  備考　　　:
-'*  更新履歴　: Rev 11.10.5 新規作成 by 高木
+'*  関数名      : Sub asMakeSearchHTML() 
+'*  機能概要    : HTML文作成（価格設定）
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev 11.10.5 新規作成 by 高木
+'*              : Rev 21.12.21 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 	Dim xIdx
 	Dim xMultipleSize
@@ -163,7 +165,7 @@ Sub asMakeSearchHTML()
 <!--HTML本文開始-->
 <br>
 <form name="frmKensaku" id="idFrmKensaku" action="../<%=apstrPGID%>/default.asp" target="_self" method="POST" onsubmit="return false">
-	<div id="divKensaku" class="divKensakuFrame divKensaku" style="width:820px; height:230px;">
+	<div id="divKensaku" class="divKensakuFrame divKensaku" style="width:820px; height:250px;">
 		<!--検索条件ヘッダ-->
 		<table class="tbl_radius tbl_shadow tbl_border" style="width:810px;">
 		<colgroup>
