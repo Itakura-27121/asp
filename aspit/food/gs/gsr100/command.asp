@@ -96,7 +96,7 @@ function afSend_Tenpo()
 		{
 			if (parent.fraList.document.frmSearch.selDataTenpo[i].selected)
 			{
-				document.frmMeisai.hidselTenpoCd(apintCnt).value = parent.fraList.document.frmSearch.hidselTenpoCd[i].value;
+				document.frmMeisai.hidselTenpoCd[apintCnt].value = parent.fraList.document.frmSearch.hidselTenpoCd[i].value;
 				apintCnt = apintCnt + 1; 
 			}
 		}
