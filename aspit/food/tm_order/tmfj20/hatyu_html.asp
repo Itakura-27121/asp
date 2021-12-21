@@ -11,7 +11,7 @@ Sub asCreateHtml_Hatyu()
 '*  備考        : 
 '*  更新履歴    : Rev 13.10.25 新規作成 by 安田
 '*              : Rev 16.7.21  No.16_026 レスポンス対応（前週実績）by 藤本
-'*              : Rev 21.12.6  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No36 by 吉村
+'*              : Rev 21.12.21 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 Dim xIdx
 Dim xintTekiyouFlug
@@ -143,12 +143,12 @@ Call asCreateHtml_Common_Message
 			<img class="img_left img_button" name="imgBtnHyojunKoumoku"	alt="標準表示項目に戻す"	src="<% = P_CON_IMG_CMD_STANDARD_ITEM%>">
 			<img class="img_left img_button" name="imgBtnDokujiKoumoku"	alt="表示項目設定を行う"		src="<% = P_CON_IMG_CMD_ITEM_SETTING%>"  style="display:none;">
 			<img class="img_right img_button" name="imgBtnRemoveAll"	alt="全て解除"		src="<% = G_CON_IMG_BTN_SUB_RELEASE_ALL	 %>">
-			<b style="color:red" id="aspit_hyouji" style="display:none;">&emsp;&emsp;※ASPITでの標準項目です。</b>
+			<b id="aspit_hyouji" style="color:red;display:none;">&emsp;&emsp;※ASPITでの標準項目です。</b>
 		<%Else%>
 			<img class="img_left img_button" name="imgBtnHyojunKoumoku"	alt="標準表示項目に戻す"	src="<% = P_CON_IMG_CMD_STANDARD_ITEM%>"  style="display:none;">
 			<img class="img_left img_button" name="imgBtnDokujiKoumoku"	alt="表示項目設定を行う"		src="<% = P_CON_IMG_CMD_ITEM_SETTING%>">
 			<img class="img_right img_button" name="imgBtnRemoveAll"	alt="全て解除"		src="<% = G_CON_IMG_BTN_SUB_RELEASE_ALL	 %>"   style="display:none;">
-			<b style="color:red" id="aspit_hyouji">&emsp;&emsp;※ASPITでの標準項目です。</b>
+			<b id="aspit_hyouji" style="color:red">&emsp;&emsp;※ASPITでの標準項目です。</b>
 		<%End If%>
 	</td><td>&nbsp;</td></tr>
 	<tr><td>
