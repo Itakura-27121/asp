@@ -2,19 +2,21 @@
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
-'*	ファイル名		: pattern_View3.asp
-'*	機能概要		: 入荷予定・実績ダウンロード：入荷予定・実績パターン設定HTML(詳細設定画面)
-'*	備考			: 
-'*  更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'*  ファイル名  : pattern_View3.asp
+'*  機能概要    : 入荷予定・実績ダウンロード：入荷予定・実績パターン設定HTML(詳細設定画面)
+'*  備考        : 
+'*  更新履歴    : Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'*              : Rev 21.12.21 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 
 Sub asCreatePatternHtml_3()
 '************************************************************************
-'*	関数名			: Sub asCreatePatternHtml_3
-'*	機能概要		: 入荷予定・実績パターン設定(詳細設定画面)の処理画面作成
-'*	引数			: なし
-'*	備考			:
-'*	更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'*  関数名      : Sub asCreatePatternHtml_3
+'*  機能概要    : 入荷予定・実績パターン設定(詳細設定画面)の処理画面作成
+'*  引数        : なし
+'*  備考        :
+'*  更新履歴    : Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'*              : Rev 21.12.21 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 Dim xDLPatternName		'[M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ].[ﾊﾟﾀｰﾝ名称]
 Dim xOutputType			'[M_仕入実績_未検品伝票DLﾊﾟﾀｰﾝ].[出力形式]
@@ -68,9 +70,9 @@ Dim xIdx2
 		<table id="tblPatternInfo" class="tbl_radius tbl_shadow tbl_border left">
 		<colgroup>
 			<col width="80px" />
-			<col width="120px" />
-			<col width="80px" />
-			<col width="80px" />
+			<col width="130px" />
+			<col width="95px" />
+			<col width="90px" />
 			<col width="300px" />
 		</colgroup>
 		<tr>
@@ -118,12 +120,12 @@ Dim xIdx2
 	<div id="divMeisaiBlock">
 		<table id="tblPatternMeisai" class="tbl_radius tbl_shadow tbl_border" style="margin-top: 20px;">
 		<colgroup>
-			<col width="39px" />
+			<col width="50px" />
 			<col width="170px" />
 			<col width="150px" />
-			<col width="52px" />
-			<col width="63px" />
-			<col width="46px" />
+			<col width="65px" />
+			<col width="65px" />
+			<col width="60px" />
 			<col width="110px" />
 			<col width="160px" />
 			<col width="100px" />
