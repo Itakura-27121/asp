@@ -41,7 +41,7 @@ Dim xDivCommandClass
 Call csIncludeCommonCssHtmlHeader()
 %>
 <link rel="StyleSheet" type="text/css" href="<%= TA_CSS %>">
-<link rel="StyleSheet" type="text/css" href="tmf260.css?20211220a">
+<link rel="StyleSheet" type="text/css" href="tmf260.css?20211221a">
 <title><%= P_CON_TITLE_BROWSER%></title>
 </head>
 <body onunload="asClosePopup();">
