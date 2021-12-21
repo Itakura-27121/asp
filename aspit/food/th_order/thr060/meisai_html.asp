@@ -9,7 +9,8 @@ Sub asCreateHtml_Meisai()
 '*  機能概要    : 明細検索・表示画面のHTMLを出力する
 '*  引数        : 無し
 '*  備考        : 
-'*  更新履歴　  : Rev 13.9.18 新規作成 by 森川
+'*  更新履歴    : Rev 13.9.18 新規作成 by 森川
+'*              : Rev 21.12.21 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 	Dim xIdx
 %>
@@ -20,7 +21,7 @@ Sub asCreateHtml_Meisai()
 '--------------------------------------------------
 %>
 <br>
-<div id="divKensaku" class="divKensakuFrame" style="height:auto; width:800px">
+<div id="divKensaku" class="divKensakuFrame" style="height:auto; width:860px">
 	<form method="POST" name="frmSearch" onsubmit="return false" target="_self">
 	<table width="100%" class="tbl_radius tbl_shadow tbl_border">
 	
