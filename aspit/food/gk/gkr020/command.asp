@@ -8,14 +8,14 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名	: command.asp
-'*  版数		: 003
-'*  機能概要	: コマンド画面を表示
-'*  備考		:
-'*  更新履歴	: 2001/02/13 Ver 001 ?A???d001?A?・?e  by ?c??
-'*				: 2006/06/20 Ver 6.6.20 優先出力コード、表示順の追加 by T.Yoshimura
-'*				: 2010/03/30 Ver 003 SVF化 by 鈴木
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/02/13 Ver 001 ?A???d001?A?・?e  by ?c??
+'*              : 2006/06/20 Ver 6.6.20 優先出力コード、表示順の追加 by T.Yoshimura
+'*              : 2010/03/30 Ver 003 SVF化 by 鈴木
 '*              : 2012/01/20 Rev 12.01.20 支払区分による支払予定日調整機能追加 by 酒匂
+'*              : Rev 21.12.22 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 %>
 <html>
@@ -29,22 +29,35 @@
 // ブラウザの戻るボタンを無効化
 history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 // コマンドボタン動作処理
 function afKensakuimg1()
 {
-	if (imgKensaku.disabled==false){document.imgKensaku.src="../images/preview_on.gif";}
+	if (afIsEnabled(document.imgKensaku)) {
+	    document.imgKensaku.src="../images/preview_on.gif";
+	}
 }
 function afKensakuimg2()
 {
-	if (imgKensaku.disabled==false){document.imgKensaku.src="../images/preview.gif";}
+	if (afIsEnabled(document.imgKensaku)) {
+	    document.imgKensaku.src="../images/preview.gif";
+	}
 }
 function afNyuryokuimg1()
 {
-	if (imgNyuryoku.disabled==false){document.imgNyuryoku.src="../images/nyuryoku_on.gif";}
+	if (afIsEnabled(document.imgNyuryoku)) {
+	    document.imgNyuryoku.src="../images/nyuryoku_on.gif";
+	}
 }
 function afNyuryokuimg2()
 {
-	if (imgNyuryoku.disabled==false){document.imgNyuryoku.src="../images/nyuryoku.gif";}
+	if (afIsEnabled(document.imgNyuryoku)) {
+	    document.imgNyuryoku.src="../images/nyuryoku.gif";
+	}
 }
 function afMenuimg1()
 {
@@ -78,8 +91,8 @@ function afPreview()
 	// 支払予定日チェック
 	if(parent.fraList.afShiharaiYoteiChk() == false) {return;}
 	
-	imgKensaku.disabled=true;
-	imgNyuryoku.disabled=true;
+	imgKensaku.setAttribute("disabled", true);
+	imgNyuryoku.setAttribute("disabled", true);
 	imgKensaku.src="../images/preview_disable.gif";
 	imgNyuryoku.src="../images/nyuryoku_disable.gif";
 	parent.fraList.frmSearch.action='meisai.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
