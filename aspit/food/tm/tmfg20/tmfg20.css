@@ -57,7 +57,8 @@ table.tablemargin_bottom_0{
 .cell_field2 {
 	color: black;
 	border: 1px #bbbbbb solid;
-	background:-moz-linear-gradient(#FFDAB9, #F4A460);
+	background:linear-gradient(to bottom, #FFDAB9, #FFDAB9);
+	background:-moz-linear-gradient(#FFDAB9, #FFDAB9);
 	background:-webkit-gradient(linear, left top, left bottom, from(#FFDAB9), to(#F4A460));
 	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FFDAB9,EndColorStr=#F4A460);
 	//-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FFDAB9,EndColorStr=#F4A460)";
@@ -65,6 +66,7 @@ table.tablemargin_bottom_0{
 .cell_field3 {
 	color: black;
 	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #FFF0F5, #FFC0CB);
 	background:-moz-linear-gradient(#FFF0F5, #FFC0CB);
 	background:-webkit-gradient(linear, left top, left bottom, from(#FFF0F5), to(#FFC0CB));
 	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FFF0F5,EndColorStr=#FFC0CB);
@@ -73,6 +75,7 @@ table.tablemargin_bottom_0{
 .cell_field4 {
 	color: black;
 	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #fff0f8, #FFA07A);
 	background:-moz-linear-gradient(#fff0f8, #FFA07A);
 	background:-webkit-gradient(linear, left top, left bottom, from(#fff0f8), to(#FFA07A));
 	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#fff0f8,EndColorStr=#FFA07A);
