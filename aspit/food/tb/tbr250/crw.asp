@@ -17,16 +17,17 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="crw_js.asp"-->
 <%
 '************************************************************************
-'*	ファイル名		: crw.asp
-'*	機能概要		: 警告者一覧：レポート明細表示
-'*	備考			:
-'*  更新履歴		: Rev 12.9.10 新規作成 by 佐藤
-'*					: Rev 12.9.10 バグ修正、バッチ処理追加 by 高木
-'*					: Rev 12.11.9 バグ修正(ワークテーブルdelete処理追加) by 高木
-'*					: Rev14.11.13 勤怠シフト改善（４次）対応 by 安田
-'*                  : Rev 14.12.18 バッチファイルのフォルダ構成変更 by 内田
-'*                  : Rev 16.3.31  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
-'*	                : Rev 19.3.1   No.17_088 勤怠大改修PJ_2次（s-682） by 吉村み
+'*  ファイル名  : crw.asp
+'*  機能概要    : 警告者一覧：レポート明細表示
+'*  備考        :
+'*  更新履歴    : Rev 12.9.10 新規作成 by 佐藤
+'*              : Rev 12.9.10 バグ修正、バッチ処理追加 by 高木
+'*              : Rev 12.11.9 バグ修正(ワークテーブルdelete処理追加) by 高木
+'*              : Rev14.11.13 勤怠シフト改善（４次）対応 by 安田
+'*              : Rev 14.12.18 バッチファイルのフォルダ構成変更 by 内田
+'*              : Rev 16.3.31  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
+'*              : Rev 19.3.1   No.17_088 勤怠大改修PJ_2次（s-682） by 吉村み
+'*              : Rev 21.12.22 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 Response.Buffer = TRUE 
 
@@ -1633,19 +1634,20 @@ End Sub
 
 Sub asMakeKensakuInfoHTML()
 '************************************************************************
-'*	関数名			: Sub asMakeKensakuInfoHTML()
-'*	機能概要		: 明細HTML作成(検索条件表示部)
-'*	引数			: 無し
-'*	備考			:
-'*  更新履歴		: Rev 12.9.10 新規作成 by 佐藤
+'*  関数名      : Sub asMakeKensakuInfoHTML()
+'*  機能概要    : 明細HTML作成(検索条件表示部)
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev 12.9.10 新規作成 by 佐藤
+'*              : Rev 21.12.22 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 Dim xNextKeyCd						'前のデータのキーCD
 Dim xPrevKeyCd						'次のデータのキーCD
 Dim xStyleVisibility_PrevButton		'前のデータボタンの表示スタイル
 Dim xStyleVisibility_NextButton		'次のデータボタンの表示スタイル
 Dim xStyleDisplay_ButtonArea		'ボタン領域の表示スタイル
-Dim xStyleDisplay_AllSelectButtonArea	'全データ出力・選択データ出力ボタンの表示スタイル
-Dim xStyleDisplay_DataButtonArea		'データ出力ボタンの表示スタイル
+Dim xClass_AllSelectButtonArea	'全データ出力・選択データ出力ボタンの表示スタイル
+Dim xClass_DataButtonArea		'データ出力ボタンの表示スタイル
 
 Dim xDispKikan						'対象期間
 Dim xJKubunNm						'従業員区分名
@@ -1664,8 +1666,8 @@ Dim xIdx		'ループINDEX
 	xStyleVisibility_PrevButton = "hidden"
 	xStyleVisibility_NextButton = "hidden"
 	xStyleDisplay_ButtonArea = "display:none;"
-	xStyleDisplay_AllSelectButtonArea = "display:none;"
-	xStyleDisplay_DataButtonArea = "display:block;"
+	xClass_AllSelectButtonArea = "nodisp"
+	xClass_DataButtonArea = ""
 	
 	if (xPrevKeyCd <> "") then
 		'「前のデータ」を表示
@@ -1678,14 +1680,14 @@ Dim xIdx		'ループINDEX
 	'いずれかのボタンが表示されている場合はボタン領域を表示
 	if xStyleVisibility_PrevButton = "visible" or xStyleVisibility_NextButton = "visible" then
 		xStyleDisplay_ButtonArea = "display:block;"
-		xStyleDisplay_AllSelectButtonArea = "display:block;"
-		xStyleDisplay_DataButtonArea = "display:none"
+		xClass_AllSelectButtonArea = ""
+		xClass_DataButtonArea = "nodisp"
 	end if
 	
 	'明細表示データがない場合は、データ出力・全データ出力・選択データ出力ボタンを表示しない
 	if apintMeisaiCnt = 0 Then
-		xStyleDisplay_AllSelectButtonArea = "display:none;"
-		xStyleDisplay_DataButtonArea = "display:none"
+		xClass_AllSelectButtonArea = "nodisp"
+		xClass_DataButtonArea = "nodisp"
 	end if
 	
 	'対象期間の表示情報取得
@@ -1902,17 +1904,17 @@ Dim xIdx		'ループINDEX
 	<table style="margin-top: 5px;">
 		<tr>
 			<!-- 全データ出力 -->
-			<td style="<%=xStyleDisplay_AllSelectButtonArea%>">
+			<td class="<%=xClass_AllSelectButtonArea%>">
 				<img src="<%=G_CON_IMG_BTN_ALLDATA_PDF%>" class="img_button" id="btnOutPDFAll" alt="全データ出力"
-				onclick="asjOutputDataExecute(6);" />&nbsp;&nbsp;&nbsp;
+				onclick="asjOutputDataExecute(6);" />
 			</td>
 			<!-- 選択データ出力 -->
-			<td style="<%=xStyleDisplay_AllSelectButtonArea%>">
+			<td class="<%=xClass_AllSelectButtonArea%>" style="padding-left: 5px;">
 				<img src="<%=G_CON_IMG_BTN_SELECTDATA_PDF%>" class="img_button" id="btnOutPDF" alt="選択データ出力"
 				onclick="asjOutputDataExecute(7);" />
 			</td>
 			<!-- データ出力 -->
-			<td style="<%=xStyleDisplay_DataButtonArea%>">
+			<td class="<%=xClass_DataButtonArea%>">
 				<img src="<%=G_CON_IMG_BTN_DATA_PDF%>" class="img_button" id="btnOutPDFTenpo" alt="データ出力"
 				onclick="asjOutputDataExecute(6)" />
 			</td>
