@@ -2057,7 +2057,7 @@ Sub asMakeMeisaiHTML()
 	<br>
 	<table class="tbl_radius tbl_shadow tbl_border">
 	  <colgroup>
-	    <col style="width: 50px">
+	    <col style="width: 62px">
 	    <col style="width: 100px">
 	    <col style="width: 250px">
 	    <col style="width: 65px">

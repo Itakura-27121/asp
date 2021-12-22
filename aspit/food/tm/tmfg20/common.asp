@@ -169,7 +169,7 @@ Sub asCreateHTML()
 	<!-- マスタ系共通CSS -->
 	<link rel="StyleSheet" type="text/css" href="<% = TM_CSS %>">
 	<!-- 独自CSS -->
-	<link rel="StyleSheet" type="text/css" href="tmfg20.css?Rev=21.12.2">
+	<link rel="StyleSheet" type="text/css" href="tmfg20.css?Rev=21.12.22">
 	<script type="text/javascript" src="<% = P_CON_JS_ECL %>"></script>
 	
 	<% '共通CSS、JavaScriptファイルInclude

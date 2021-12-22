@@ -770,7 +770,7 @@ Dim xShowFlg
     	<img src="<% = G_CON_IMG_BTN_SUB_DELETE %>" id="imgSubDelete" alt="削除" class="img_right img_button">
     </div>    
 <!-- メッセージ表示エリア -->
-    <div style="width:600px">
+    <div style="width:600px; text-align: left">
         <table width="410px" style="margin: 0 auto">
         <tr>
             <td>更新ﾓｰﾄﾞ　：　<span id="idModeName" class="font_black" ><%= xModeName %></span></td>
@@ -1252,7 +1252,7 @@ Dim xName
     	<img src="<% = G_CON_IMG_BTN_SUB_UPDATE %>" id="imgSubUpdate" alt="更新" class="img_right img_button">
     	<img src="<% = G_CON_IMG_BTN_SUB_DELETE %>" id="imgSubDelete" alt="削除" class="img_right img_button">
     </div>
-    <div style="width:600px">
+    <div style="width:600px; text-align: left">
         <table class="tbl_radius tbl_shadow" style="margin: 0 auto">
         <colgroup>
 		    <col width="120px">
