@@ -40,6 +40,7 @@ Response.Charset = "ShIft_JIS"
 '*              : Rev 17.10.2 No.17_058  シフト予定実績表不具合対応 by 西野
 '*              : Rev 18.8.7  No.17_088 勤怠大改修PJ_2次（s-682） by 吉村み
 '*              : Rev 21.8.9  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by tamura
+'*              : Rev 21.12.22 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 Dim apblnConst_DebugMode
 apblnConst_DebugMode = False
@@ -5117,22 +5118,23 @@ End Function
 <%
 Sub asMakeKensakuInfoHTML()
 '************************************************************************
-'*  関数名　　: Sub asMakeKensakuInfoHTML() 
-'*  機能概要　: 明細HTML作成(検索条件表示部)
-'*  引数　　　: 無し
-'*  備考　　　:
-'*  更新履歴　: Rev 12.7.11 新勤怠管理4次フェーズ対応 by 江崎
-'*            : Rev 14.7.24  勤怠シフト改善１次対応 by 安田
-'*  　　　　　: Rev 15.1.16 勤怠シフト改修５次 by 内田
-'*            : Rev15.9.1 自動チェックツールの判定箇所を修正 by 力久
+'*  関数名      : Sub asMakeKensakuInfoHTML() 
+'*  機能概要    : 明細HTML作成(検索条件表示部)
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev 12.7.11 新勤怠管理4次フェーズ対応 by 江崎
+'*              : Rev 14.7.24  勤怠シフト改善１次対応 by 安田
+'*              : Rev 15.1.16 勤怠シフト改修５次 by 内田
+'*              : Rev 15.9.1 自動チェックツールの判定箇所を修正 by 力久
+'*              : Rev 21.12.22 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************	
 Dim xSort
 Dim xSelectIdx
 Dim xVal
 Dim xDispPDFTbl		'PDF出力ﾎﾞﾀﾝﾃｰﾌﾞﾙ表示切替
-Dim xDispPDFAll		'PDF(全ﾃﾞｰﾀ出力)ﾎﾞﾀﾝ表示切替
-Dim xDispPDFSel		'PDF(選択ﾃﾞｰﾀ出力)ﾎﾞﾀﾝ表示切替
-Dim xDispPDF		'PDF(ﾃﾞｰﾀ出力)ﾎﾞﾀﾝ表示切替
+Dim xClassPDFAll		'PDF(全ﾃﾞｰﾀ出力)ﾎﾞﾀﾝ表示切替
+Dim xClassPDFSel		'PDF(選択ﾃﾞｰﾀ出力)ﾎﾞﾀﾝ表示切替
+Dim xClassPDFOne		'PDF(ﾃﾞｰﾀ出力)ﾎﾞﾀﾝ表示切替
 Dim xDispReturn		'戻るﾎﾞﾀﾝ表示切替
 Dim xDataCount		'ﾃﾞｰﾀ件数(日付指定/期間指定)
 
@@ -5201,9 +5203,9 @@ Dim xstrMeisaiDate
 	
 	'PDF出力ﾎﾞﾀﾝ表示制御
 	xDispPDFTbl = "display:none;"
-	xDispPDFAll = "display:none;"
-	xDispPDFSel = "display:none;"
-	xDispPDF = "display:none;"
+	xClassPDFAll = "nodisp"
+	xClassPDFSel = "nodisp"
+	xClassPDFOne = "nodisp"
 	xDispReturn = "display:none;"
 
 	'期間指定の場合
@@ -5215,14 +5217,14 @@ Dim xstrMeisaiDate
 
 	'複数ﾃﾞｰﾀ存在する場合
 	If xDataCount > 0 Then
-		xDispPDFAll = "display:block;"
-		xDispPDFSel = "display:block;"
+		xClassPDFAll = ""
+		xClassPDFSel = ""
 	Else
 		'対象が1件の場合、「データ出力」ﾎﾞﾀﾝを表示
-		xDispPDF = "display:block;"
+		xClassPDFOne = ""
 	End If
 	
-	If xDispPDFAll = "display:block;" Or xDispPDFSel = "display:block;" Or xDispPDF = "display:block;" Then
+	If xClassPDFAll = "" Or xClassPDFSel = "" Or xClassPDFOne = "" Then
 		xDispPDFTbl = "display:block;"
 	End If
 	
@@ -5356,17 +5358,17 @@ Dim xstrMeisaiDate
 		<table style="<%=xDispPDFTbl%>">
 			<tr>
 				<!-- 全データ出力 -->
-				<td style="<%=xDispPDFAll%>">
+				<td class="<%=xClassPDFAll%>">
 					<img src="<%=G_CON_IMG_BTN_ALLDATA_PDF%>" class="img_butTon" id="btnOutPDFAll" alt="全データ出力"
 					onclick="asjOutPDFAllOnClick();" />&nbsp;&nbsp;&nbsp;
 				</td>
 				<!-- 選択データ出力 -->
-				<td style="<%=xDispPDFSel%>">
+				<td class="<%=xClassPDFSel%>">
 					<img src="<%=G_CON_IMG_BTN_SELECTDATA_PDF%>" class="img_butTon" id="btnOutPDF" alt="選択データ出力"
 					onclick="asjOutPDFOnClick_Hibetu();" />
 				</td>
 				<!-- データ出力 -->
-				<td style="<%=xDispPDF%>">
+				<td class="<%=xClassPDFOne%>">
 					<img src="<%=G_CON_IMG_BTN_DATA_PDF%>" class="img_butTon" id="btnOutPDFTenpo" alt="データ出力"
 					onclick="asjOutPDFOnClick_Hibetu();" />
 				</td>
@@ -7516,21 +7518,22 @@ End Function
 
 Sub asMakeKensakuInfoHTML_jugyoin()
 '************************************************************************
-'*  関数名　　: Sub asMakeKensakuInfoHTML_jugyoin() 
-'*  機能概要　: 明細HTML作成(検索条件表示部)
-'*  引数　　　: 無し
-'*  備考　　　:
-'*  更新履歴　: Rev 14.7.24  勤怠シフト改善１次対応 by 安田
-'*  　　　　　: Rev 15.1.16 勤怠シフト改修５次 by 内田
-'*            : Rev15.9.1 自動チェックツールの判定箇所を修正 by 力久
+'*  関数名      : Sub asMakeKensakuInfoHTML_jugyoin() 
+'*  機能概要    : 明細HTML作成(検索条件表示部)
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev 14.7.24  勤怠シフト改善１次対応 by 安田
+'*              : Rev 15.1.16 勤怠シフト改修５次 by 内田
+'*              : Rev15.9.1 自動チェックツールの判定箇所を修正 by 力久
+'*              : Rev 21.12.22 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************	
 Dim xSort
 Dim xSelectIdx
 Dim xVal
 Dim xDispPDFTbl		'PDF出力ﾎﾞﾀﾝﾃｰﾌﾞﾙ表示切替
-Dim xDispPDFAll		'PDF(全ﾃﾞｰﾀ出力)ﾎﾞﾀﾝ表示切替
-Dim xDispPDFSel		'PDF(選択ﾃﾞｰﾀ出力)ﾎﾞﾀﾝ表示切替
-Dim xDispPDF		'PDF(ﾃﾞｰﾀ出力)ﾎﾞﾀﾝ表示切替
+Dim xClassPDFAll		'PDF(全ﾃﾞｰﾀ出力)ﾎﾞﾀﾝ表示切替
+Dim xClassPDFSel		'PDF(選択ﾃﾞｰﾀ出力)ﾎﾞﾀﾝ表示切替
+Dim xClassPDFOne		'PDF(ﾃﾞｰﾀ出力)ﾎﾞﾀﾝ表示切替
 Dim xDispReturn		'戻るﾎﾞﾀﾝ表示切替
 Dim xDataCount		'ﾃﾞｰﾀ件数
 
@@ -7583,23 +7586,23 @@ Dim xGetsudoYM       '月度
 	
 	'PDF出力ﾎﾞﾀﾝ表示制御
 	xDispPDFTbl = "display:none;"
-	xDispPDFAll = "display:none;"
-	xDispPDFSel = "display:none;"
-	xDispPDF = "display:none;"
+	xClassPDFAll = "nodisp"
+	xClassPDFSel = "nodisp"
+	xClassPDFOne = "nodisp"
 	xDispReturn = "display:none;"
 
 	xDataCount = aplngEmployeeCnt
 
 	'複数ﾃﾞｰﾀ存在する場合
 	If xDataCount > 0 Then
-		xDispPDFAll = "display:block;"
-		xDispPDFSel = "display:block;"
+		xClassPDFAll = ""
+		xClassPDFSel = ""
 	Else
 		'対象が1件の場合、「データ出力」ﾎﾞﾀﾝを表示
-		xDispPDF = "display:block;"
+		xClassPDFOne = ""
 	End If
 	
-	If xDispPDFAll = "display:block;" Or xDispPDFSel = "display:block;" Or xDispPDF = "display:block;" Then
+	If xClassPDFAll = "" Or xClassPDFSel = "" Or xClassPDFOne = "" Then
 		xDispPDFTbl = "display:block;"
 	End If
 	
@@ -7764,17 +7767,17 @@ Dim xGetsudoYM       '月度
 		<table style="<%=xDispPDFTbl%>">
 			<tr>
 				<!-- 全データ出力 -->
-				<td style="<%=xDispPDFAll%>">
+				<td class="<%=xClassPDFAll%>">
 					<img src="<%=G_CON_IMG_BTN_ALLDATA_PDF%>" class="img_butTon" id="btnOutPDFAll" alt="全データ出力"
 					onclick="asjOutPDFAllOnClick();" />&nbsp;&nbsp;&nbsp;
 				</td>
 				<!-- 選択データ出力 -->
-				<td style="<%=xDispPDFSel%>">
+				<td class="<%=xClassPDFSel%>">
 					<img src="<%=G_CON_IMG_BTN_SELECTDATA_PDF%>" class="img_butTon" id="btnOutPDF" alt="選択データ出力"
 					onclick="asjOutPDFOnClick_jugyoin();" />
 				</td>
 				<!-- データ出力 -->
-				<td style="<%=xDispPDF%>">
+				<td class="<%=xClassPDFOne%>">
 					<img src="<%=G_CON_IMG_BTN_DATA_PDF%>" class="img_butTon" id="btnOutPDFTenpo" alt="データ出力"
 					onclick="asjOutPDFOnClick_jugyoin();" />
 				</td>
