@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Revision 21.10.29 -->
+<!-- Revision 21.12.22 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -26,6 +26,7 @@
 '*              : Rev 19.5.08 軽減税率対応(s-57)のため処理を追加 by 小川
 '*              : Rev 20.8.26  No.152 PHPバージョンアップ（s-1065） POPUP起動対応 by 鈴木
 '*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
+'*              : Rev 21.12.22 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 %>
 <html>
@@ -64,8 +65,7 @@ Sub asMain()
 	%>
 <%	If Session("WK_COMTYPE") = 3 Then %>
 	<!-- 本部起動時 -->
-	<!--<frameset rows="180px,*" frameborder="YES" border="1" framespacing="1" cols="*">-->
-	<frameset rows="200px,*" frameborder="YES" border="1" framespacing="1" cols="*">
+	<frameset rows="205px,*" frameborder="YES" border="1" framespacing="1" cols="*">
 <%	Else %>
 	<!-- 店舗起動時 -->
 	<frameset rows="150px,*" frameborder="YES" border="1" framespacing="1" cols="*">

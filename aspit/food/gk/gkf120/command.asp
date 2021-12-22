@@ -2,13 +2,13 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: コマンド画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/04/13 Ver 001 版数を001とする  by 林田
-'*         　　　 : 2007/01/23 Rev 7.1.19 FCザー対応 by 香山
-'*                : Rev 20.8.26  No.152 PHPバージョンアップ（s-1065） POPUP起動対応 by 鈴木
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/04/13 Ver 001 版数を001とする  by 林田
+'*              : 2007/01/23 Rev 7.1.19 FCザー対応 by 香山
+'*              : Rev 20.8.26  No.152 PHPバージョンアップ（s-1065） POPUP起動対応 by 鈴木
+'*              : Rev 21.12.22 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 %>
 <%
@@ -30,48 +30,55 @@
 	//ブラウザの戻るボタンを無効化
 	history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 
 //検索
 function afKensakuimg1()
 {
-	if (imgKensaku.disabled==false){
-		imgKensaku.src="../images/kensakukaishi_on.gif";}
+	if (afIsEnabled(document.imgKensaku)) {
+		imgKensaku.src="../images/kensakukaishi_on.gif";
+	}
 }
 function afKensakuimg2()
 {
-	if (imgKensaku.disabled==false){
-		imgKensaku.src="../images/kensakukaishi.gif";}
+	if (afIsEnabled(document.imgKensaku)) {
+		imgKensaku.src="../images/kensakukaishi.gif";
+	}
 }
 
 //メニューへ戻る
 function afMenuimg1()
 {
-document.imgMenu.src="../images/menu_on.gif";
+    document.imgMenu.src="../images/menu_on.gif";
 }
 function afMenuimg2()
 {
-document.imgMenu.src="../images/menu.gif";
+    document.imgMenu.src="../images/menu.gif";
 }
 
 //トップに戻る
 function afTopimg1()
 {
-document.imgTop.src="../images/top_on.gif";
+    document.imgTop.src="../images/top_on.gif";
 }
 function afTopimg2()
 {
-document.imgTop.src="../images/top.gif";
+    document.imgTop.src="../images/top.gif";
 }
 
 //閉じる
 function ajOnClose()
 {
-document.imgReturn.src="../images/tojiru_on.gif";
+    document.imgReturn.src="../images/tojiru_on.gif";
 }
 function ajOutClose()
 {
-document.imgReturn.src="../images/tojiru.gif";
+    document.imgReturn.src="../images/tojiru.gif";
 }
 
 
@@ -107,7 +114,7 @@ function afKensakuSubmit()
 		parent.fraList.asSetDispRadio();
 	}
 	imgKensaku.src="../images/kensakukaishi_disable.gif";
-	imgKensaku.disabled=true;
+	imgKensaku.setAttribute("disabled", true);
 	parent.fraList.document.frmSearch.submit();
 }
 

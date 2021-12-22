@@ -2,17 +2,17 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 003
-'*  機能概要　　　: 明細画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/04/13 Ver 001 版数を001とする  by 林田
-'*				  : 2001/11/05 Ver 002 返品伝票の表示修正　by 山村
-'*				  : 2003/03/25 Ver 003 照合する月度違いの明示　by toho大森
-'*                : 2005/11/09 Rev 5.11.11 検索条件に店舗選択を追加 by 安倍
-'*          　　　: 2007/01/23 Rev 7.1.19 FCザー対応 by 香山
-'*			      : Rev 14.4.22 仕入訂正(新OR旧)画面起動判断処理追加 by 西野
-'*			      : Rev 19.5.08 軽減税率対応(s-57)のため処理を追加 by 小川
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 明細画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/04/13 Ver 001 版数を001とする  by 林田
+'*              : 2001/11/05 Ver 002 返品伝票の表示修正　by 山村
+'*              : 2003/03/25 Ver 003 照合する月度違いの明示　by toho大森
+'*              : 2005/11/09 Rev 5.11.11 検索条件に店舗選択を追加 by 安倍
+'*              : 2007/01/23 Rev 7.1.19 FCザー対応 by 香山
+'*              : Rev 14.4.22 仕入訂正(新OR旧)画面起動判断処理追加 by 西野
+'*              : Rev 19.5.08 軽減税率対応(s-57)のため処理を追加 by 小川
+'*              : Rev 21.12.22 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 %>
 <%
@@ -97,7 +97,7 @@ function asWindowChk()
 function jfCommandRedraw()
 {
 	parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
-	parent.fraCommand.imgKensaku.disabled=false;
+	parent.fraCommand.imgKensaku.removeAttribute("disabled");
 }
 
 function afMovePage(apHyoujiKensu, apRecCnt)
