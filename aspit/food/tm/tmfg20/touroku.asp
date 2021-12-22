@@ -753,8 +753,8 @@ Dim xShowFlg
 		xCol_1 = "300px"
 		xCol_2 = "0px"
 	Case 1,3
-		xCol_1 = "150px"
-		xCol_2 = "240px"
+		xCol_1 = "170px"
+		xCol_2 = "260px"
 	End Select
 	
 %>
