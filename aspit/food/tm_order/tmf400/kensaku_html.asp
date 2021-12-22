@@ -11,6 +11,7 @@ Sub asCreateHtml_Kensaku()
 '*  備考        : 
 '*  更新履歴    : Rev 15.7.3   新規作成 by 安田
 '*              : Rev 16.5.9   センターフィー設定の項目追加と全企業オープン（No.15_086 仕入データアップロード） by 高木
+'*              : Rev 21.12.22 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
     Dim xIdx
 %>
@@ -26,7 +27,7 @@ Sub asCreateHtml_Kensaku()
         <td class="cell_header" width="120px">
             表示件数
         </td>
-        <td class="cell_field" width="200px">
+        <td class="cell_field">
             <select id="intDisplayCount" class="selNum3">
             <% For xIdx = 0 To UBound(aparrMaxCount) %>
                 <option value="<% cwStr(aparrMaxCount(xIdx)) %>" <% cwStr(cfCompareToSelected(apintDisplayCount, aparrMaxCount(xIdx))) %>><% cwStr(aparrMaxCount(xIdx)) %></option>
