@@ -18,17 +18,17 @@ Dim iWhichRpt
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名	: meisai.asp
-'*  版数		: 003
-'*  機能概要	: 明細画面を表示
-'*  備考		:
-'*  更新履歴	: 2001/02/14 Ver 001 版数を001とする  by 田中
-'*				: 2006/06/20 Ver 6.6.20 優先出力コード、表示順の追加、
-'*				:						処理単位でのステータスアップ追加、
-'*				:						WZ_操作監視履歴への出力追加 by T.Yoshimura
-'*				: 2007/03/27 Rev7.3.27 合計行表示対応, ActiveReport2化 by 安倍
-'*				: 2010/03/30 Ver 003 SVF化、ストアドからASPに処理を移植 by 鈴木
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 明細画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/02/14 Ver 001 版数を001とする  by 田中
+'*              : 2006/06/20 Ver 6.6.20 優先出力コード、表示順の追加、
+'*              :                       処理単位でのステータスアップ追加、
+'*              :                       WZ_操作監視履歴への出力追加 by T.Yoshimura
+'*              : 2007/03/27 Rev7.3.27 合計行表示対応, ActiveReport2化 by 安倍
+'*              : 2010/03/30 Ver 003 SVF化、ストアドからASPに処理を移植 by 鈴木
 '*              : 2012/01/20 Rev 12.01.20 支払区分による支払予定日調整機能追加 by 酒匂
+'*              : Rev 21.12.22 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 	
 	'■ 変数宣言
@@ -55,8 +55,8 @@ history.forward();
 
 function ajPrevOn()
 {
-	parent.fraCommand.imgKensaku.disabled=false;
-	parent.fraCommand.imgNyuryoku.disabled=false;
+	parent.fraCommand.imgKensaku.removeAttribute("disabled");
+	parent.fraCommand.imgNyuryoku.removeAttribute("disabled");
 	parent.fraCommand.imgKensaku.src="../images/preview.gif";
 	parent.fraCommand.imgNyuryoku.src="../images/nyuryoku.gif";
 }
