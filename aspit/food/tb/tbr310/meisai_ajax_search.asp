@@ -22,6 +22,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 14.9.4 新規作成 by安田
 '*              : Rev 16.3.31  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
+'*              : Rev 21.12.22 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 	'--------------------------------------------------------
 	' セッションチェック
@@ -224,6 +225,7 @@ Sub asCreateHtml_MeisaiSearch()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 14.9.4 新規作成 by安田
+'*              : Rev 21.12.22 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 	Dim xMaxPage			'総ページ数
 	Dim xVisibleBtnPrev		'前ページボタン表示スタイル
@@ -248,27 +250,10 @@ Response.ContentType = "text/html"
 Response.Charset = "Shift_JIS"
 %>
 <div id="divPageButtons">
-	<table style="width:1000px;">
+	<table>
 	<tr>
-		<td width="90px"></td>
-		<td width="90px"></td>
-		<td width="45px"></td>
-		<td width="45px"></td>
-		<td width="140px"></td>
-		<td width="60px"></td>
-		<td width="45px"></td>
-		<td width="45px"></td>
-		<td width="60px"></td>
-		<td width="80px"></td>
-		<td width="45px"></td>
-		<td width="30px"></td>
-		<td width="70px"></td>
-		<td width="30px"></td>
-		<td width="80px"></td>
-	</tr>
-	<tr>
-		<td colspan="9">
-			<div id="divKensakuJyoken" class="divKensakuFrame">
+		<td>
+			<div id="divKensakuJyoken" class="divKensakuFrame" style="width: 660px">
 				<table>
 				<colgroup>
 					<col width="120px">
@@ -340,10 +325,29 @@ Response.Charset = "Shift_JIS"
 				</table>
 			</div>
 		</td>
-		<td colspan="6">
+		<td>
 			<span style="color:red;" >&nbsp;&nbsp;※研修期間内で勤怠のエラーデータが存在する場合、
 			                          <br>&nbsp;　　対象研修者の研修完了処理は実行できません。</span>
 		</td>
+	</tr>
+	</table>
+	<table style="width:1000px;">
+	<tr>
+		<td width="90px"></td>
+		<td width="90px"></td>
+		<td width="45px"></td>
+		<td width="45px"></td>
+		<td width="140px"></td>
+		<td width="60px"></td>
+		<td width="45px"></td>
+		<td width="45px"></td>
+		<td width="60px"></td>
+		<td width="80px"></td>
+		<td width="45px"></td>
+		<td width="30px"></td>
+		<td width="70px"></td>
+		<td width="30px"></td>
+		<td width="80px"></td>
 	</tr>
 	<tr>
 		<td colspan="15">
