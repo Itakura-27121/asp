@@ -6,10 +6,11 @@
 %>
 <%
 '************************************************************************
-'*  モジュール名	: list.asp
-'*  機能概要		: 検索結果画面を作成
-'*  備考			:
-'*	更新履歴		: Rev 12.9.5  新規作成 by 佐藤
+'*  ファイル名  : list.asp
+'*  機能概要    : 検索結果画面を作成
+'*  備考        :
+'*  更新履歴    : Rev 12.9.5  新規作成 by 佐藤
+'*              : Rev 21.12.22 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 
     '結果HTML出力前処理(**これがないとAjaxでロード時、文字化けします)
@@ -23,11 +24,12 @@
 <%	
 Sub asSearchMaster_MeisaiHtml()
 '************************************************************************
-'*	関数名			: Sub asSearchMaster_MeisaiHtml 
-'*	機能概要		: 検索結果明細HTMLを出力
-'*	引数			: 無し
-'*	備考			:
-'*	更新履歴		: Rev 12.9.5  新規作成 by 佐藤
+'*  関数名      : Sub asSearchMaster_MeisaiHtml 
+'*  機能概要    : 検索結果明細HTMLを出力
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev 12.9.5  新規作成 by 佐藤
+'*              : Rev 21.12.22 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 Dim xPage				'現在ページ
 Dim xPageMax			'総ページ数
@@ -100,9 +102,9 @@ Dim xIdx
 	</tr>
 	</table>
 	<%'明細 %>
-	<table width="580px" class="tbl_radius tbl_shadow tbl_border common_search_tbl_margin">
+	<table width="580px" class="tbl_shadow tbl_border common_search_tbl_margin">
 	<colgroup>
-		<col width="80px" />
+		<col width="85px" />
 		<col />
 	</colgroup>
 	<tr>
@@ -113,10 +115,10 @@ Dim xIdx
 <%
 	If apSearchMasterCnt > 0 Then
 %>
-	<div style="width: 597px; height:345px; overflow:auto; padding:0; margin-left:10px; text-align:left;">
-		<table width="580px" class="tbl_radius tbl_shadow tbl_border" style="margin:0">
+	<div style="width: 597px; height:345px; overflow:auto; padding:0; margin-left:12px; text-align:left;">
+		<table width="580px" class="tbl_shadow tbl_border" style="margin:0">
 		<colgroup>
-			<col width="80px" />
+			<col width="85px" />
 		</colgroup>
 <%
 		For xIdx = 0 To UBound(apSearchMasterTbl, 2)
