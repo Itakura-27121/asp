@@ -2,11 +2,11 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : list.asp
-'*  版数　　　　　: 002
-'*  機能概要　　　: 発注履歴の検索画面を作成
-'*  備考　　　　　:
-'*  更新履歴　　　: 2002/09/05 Ver 001 版数を001とする  by 柴田
+'*  ファイル名  : list.asp
+'*  機能概要    : 発注履歴の検索画面を作成
+'*  備考        :
+'*  更新履歴    : 2002/09/05 Ver 001 版数を001とする  by 柴田
+'*              : Rev 21.12.22 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 
 '************************************************************************
@@ -103,7 +103,7 @@ Sub Main()
 	<input type="hidden" name="hidKigyoCd" value="<%=aglngKigyoCd%>">
 	<input type="hidden" name="hidKensakuhoukou" value="0">
 	<input type="hidden" name="hidJokenFlg">	
-	<table align="center" width="100%" BORDER="1" CELLSPACING="1" CELLPADDING="2" bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>" bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
+	<table align="center" width="100%" BORDER="1" CELLSPACING="1" CELLPADDING="2" bordercolor="<% = ORDER_TABLE_BORDERCOLOR %>" bordercolordark="<% = ORDER_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = ORDER_TABLE_BORDERCOLORLIGHT %>">
 <%	'検索結果表示件数%>
 		<tr>
 			<td NOWRAP WIDTH="65px" bgcolor="<% = ORDER_TABLE_TITLE %>" >
@@ -217,13 +217,12 @@ end sub
 <%
 Sub asMakeMonth()
 '************************************************************************
-'*  関数名　　: Sub asMakeMonth() 
-'*  版数　　　: 001
-'*  機能概要　: 日付HTML作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2002/09/05 Ver 001 版数を001とする  by 柴田
+'*  関数名      : Sub asMakeMonth() 
+'*  機能概要    : 日付HTML作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2002/09/05 Ver 001 版数を001とする  by 柴田
+'*              : Rev 21.12.22 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 Dim apintIdx
 Dim aplngIdx	'ループカウンタ
@@ -245,7 +244,7 @@ var strControl;
 		apOnclick="onclick='afGetYoubiFrom();'";
 		frmSearch.selHyoujiKensuList.disabled=true;
 	}
-		apstrHTML ="<table align='center' width='100%' BORDER='1' CELLSPACING='1' CELLPADDING='2' bordercolor='<% = MASTER_TABLE_BORDERCOLOR %>' bordercolordark='<% = MASTER_TABLE_BORDERCOLORDARK %>' bordercolorlight='<% = MASTER_TABLE_BORDERCOLORLIGHT %>'>"
+		apstrHTML ="<table align='center' width='100%' BORDER='1' CELLSPACING='1' CELLPADDING='2' bordercolor='<% = ORDER_TABLE_BORDERCOLOR %>' bordercolordark='<% = ORDER_TABLE_BORDERCOLORDARK %>' bordercolorlight='<% = ORDER_TABLE_BORDERCOLORLIGHT %>'>"
 				   + "<tr>"
 				   + "<td NOWRAP WIDTH='65px' bgcolor='<% = ORDER_TABLE_TITLE %>' >"
 				   + "<font color='white'>発注日</font>"
