@@ -27,6 +27,7 @@
 '*  更新履歴    : Rev 13.12.18 新規作成 by minenaga
 '*              : Rev 14.12.25 レイヤーの上部に更新ボタンを追加 by 森川
 '*              : Rev 21.10.21 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
+'*              : Rev 21.12.23 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応（s-1103） by 吉村
 '************************************************************************
 	'■変数宣言
 	Dim xintList				'選択データの値（企業CD）
@@ -521,11 +522,11 @@ End If
 	        <table border="1" style="width: 960px;">
 	 
 	            <colgroup>
-	                <col width="305px" />
-		            <col width="390px" />
-		            <col width="75px" />
-		            <col width="135px" />
-		            <col width="55px" />
+                    <col width="288px" />
+                    <col width="392px" />
+                    <col width="77px" />
+                    <col width="131px" />
+                    <col width="70px" />
 	            </colgroup>
 		        
 	            <% if apintHyojiKubun = 1 then %>
@@ -561,11 +562,11 @@ End If
 	<table border="1" style="width: 960px;">
 	    
 	    <colgroup>
-	        <col width="300px" />
-		    <col width="380px" />
-		    <col width="80px" />
-		    <col width="140px" />
-		    <col width="60px" />
+            <col width="288px" />
+            <col width="392px" />
+            <col width="77px" />
+            <col width="131px" />
+            <col width="70px" />
 		</colgroup>
 		
 		<% For xIdx=0 To UBOUND(apvalTblData,2): Do %>

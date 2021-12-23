@@ -10,6 +10,7 @@ Sub asCreateHtml_Meisai()
 '*  備考        : 
 '*  更新履歴    : Rev 13.12.18 新規作成 by minenaga
 '*              : Rev 20.12.17 【保守対応】No.217 臨時配送の設定文言追加対応 by tamura
+'*              : Rev 21.12.23 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応（s-1103） by 吉村
 '************************************************************************
 	Dim xIdx
 	
@@ -414,10 +415,34 @@ Call asCreateHtml_Common_Message
 
 <input type="hidden" id="idhidUpDownJuchuDate" value="" />
 <input type="hidden" id="idhidUpdatedShimeTime" value="" />
-
+<div class="nodisp">
+    <img id="<%= afGetImgId(G_CON_IMG_ICON_TMF_KYUJITSU_GRAY) %>" src="<%=G_CON_IMG_ICON_TMF_KYUJITSU%>" />
+    <img id="<%= afGetImgId(G_CON_IMG_ICON_TMF_KYUJITSU) %>" src="<%=G_CON_IMG_ICON_TMF_KYUJITSU_GRAY%>" />
+    <img id="<%= afGetImgId(G_CON_IMG_ICON_TMF_TUIKAHAISO_GRAY) %>" src="<%=G_CON_IMG_ICON_TMF_TUIKAHAISO%>" />
+    <img id="<%= afGetImgId(G_CON_IMG_ICON_TMF_TUIKAHAISO) %>" src="<%=G_CON_IMG_ICON_TMF_TUIKAHAISO_GRAY%>" />
+    <img id="<%= afGetImgId(G_CON_IMG_ICON_TMF_SHIMETIME_GRAY) %>" src="<%=G_CON_IMG_ICON_TMF_SHIMETIME%>" />
+    <img id="<%= afGetImgId(G_CON_IMG_ICON_TMF_SHIMETIME) %>" src="<%=G_CON_IMG_ICON_TMF_SHIMETIME_GRAY%>" />
+</div>
 
 <%
 End Sub
+
+Function afGetImgId(ByVal vSrc)
+'************************************************************************
+'*  関数名      : Function afGetImgId()
+'*  機能概要    : 画像IDの取得
+'*  引数        : ByVal vSrc 画像ソース
+'*  戻り値      : 画像ID
+'*  備考        : 
+'*  更新履歴    : Rev 21.12.23 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応（s-1103） by 吉村
+'************************************************************************
+Dim xLngStart
+Dim xFileName
+    xLngStart = InStrRev(vSrc, "/") + 1
+    xFileName = Mid(vSrc, xLngStart)
+    afGetImgId = "idImg_" & Mid(xFileName, 1, Len(xFileName) - 4)
+End Function
+
 
 Function afGetComTypeConstName()
 '************************************************************************
