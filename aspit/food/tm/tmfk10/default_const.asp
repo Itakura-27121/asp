@@ -15,6 +15,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '*              : Rev 21.7.7   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '*              : Rev 21.11.2  No.215 スマレジとの売上連携対応（s-1091） by 西野
+'*              : Rev 21.12.23 No.197 Okage株式会社との新規連携（s-1084）by 西野
 '************************************************************************
 
 '【ポータルシステムID】
@@ -199,7 +200,7 @@ Const P_CON_POSTYPE_NECF1OLD    = 71    '旧NECF1（NECI使用）
 Const P_CON_POSTYPE_NOTLINK     = 98    '連携なし（ローカル集信）
 Const P_CON_POSTYPE_MANUAL      = 99    '手動連携（手入力）
 Const P_CON_POSTYPE_SUMAREG     = 20    'スマレジ
-Const P_CON_POSTYPE_OKAGE       = 21    'OKAGE TO-DO
+Const P_CON_POSTYPE_OKAGE       = 21    'OKAGE 
 
 '判定に必要なメーカーCD
 Const P_CON_MAKERCODE_TEC       = 2     'TEC（ST700系）のメーカーTEC
