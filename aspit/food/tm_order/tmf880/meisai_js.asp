@@ -29,6 +29,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*  備考        : 
 '*  更新履歴    : Rev 13.12.18 新規作成 by minenaga
 '*  更新履歴    : Rev 14.04.09 1or6週間ずらすボタン追加 by 佐藤
+'*              : Rev 21.12.23 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応（s-1103） by 吉村
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -1235,41 +1236,12 @@ function asSetQJitsu(){
     asToggleClass(xId)
 }
 
-<%'絶対パスを返す関数(CONST値とsrcの差を吸収)%>
-var get_abs = function(path){
-    var e = document.createElement('span');
-    e.innerHTML = '<a href="'+path+'" />';
-    return e.firstChild.href;
-}
-
 //Toogleなsrcを返す関数
-function asToggleImage(xId){
-
+function asToggleImage(xId) {
     var xSrc = $("#"+xId).attr("src");
-    var retSrc = "";
-
-    
-    if(xSrc == get_abs("<%=G_CON_IMG_ICON_TMF_KYUJITSU%>")){
-        retSrc = get_abs("<%=G_CON_IMG_ICON_TMF_KYUJITSU_GRAY %>");
-    }else if(xSrc == get_abs("<%=G_CON_IMG_ICON_TMF_KYUJITSU_GRAY%>")){
-        retSrc = get_abs("<%=G_CON_IMG_ICON_TMF_KYUJITSU %>");
-    }
-    
-    if(xSrc == get_abs("<%=G_CON_IMG_ICON_TMF_TUIKAHAISO%>")){
-        retSrc = get_abs("<%=G_CON_IMG_ICON_TMF_TUIKAHAISO_GRAY %>");
-    }else if(xSrc == get_abs("<%=G_CON_IMG_ICON_TMF_TUIKAHAISO_GRAY%>")){
-        retSrc = get_abs("<%=G_CON_IMG_ICON_TMF_TUIKAHAISO %>");
-    }
-    
-    if(xSrc == get_abs("<%=G_CON_IMG_ICON_TMF_SHIMETIME%>")){
-        retSrc = get_abs("<%=G_CON_IMG_ICON_TMF_SHIMETIME_GRAY %>");
-    }else if(xSrc == get_abs("<%=G_CON_IMG_ICON_TMF_SHIMETIME_GRAY%>")){
-        retSrc = get_abs("<%=G_CON_IMG_ICON_TMF_SHIMETIME %>");
-    }
-    
-    
+    var xFileName = xSrc.substring(xSrc.lastIndexOf("/") + 1);
+    var retSrc = $("#idImg_" + xFileName.slice(0, -4)).attr("src");
     return retSrc;
-
 }
 
 
