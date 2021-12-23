@@ -37,7 +37,8 @@ Sub asCreateHtml_Meisai_Search_Jyoken()
 '*  備考        : 
 '*  更新履歴    : Rev 13.10.2 新規作成 by 内田
 '*              : Rev 14.3.18 検索条件『入力単位』追加対応 by 内田
-'*				: Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 21.12.23 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 	Dim xDate
 	Dim xHTaishoNm
@@ -65,8 +66,8 @@ Sub asCreateHtml_Meisai_Search_Jyoken()
     End If
 
 	%>
-	<div style="width:850px;">
-        <div id="divInfo" class="divKensakuFrame" style="height:auto; width:600px; padding:10px; float:left;">
+	<div style="width: 900px; display: flex;justify-content: space-between; align-items: flex-start;">
+        <div id="divInfo" class="divKensakuFrame" style="height:auto; width:600px; padding:10px;">
             <table width="100%">
 
             <tr>
@@ -104,7 +105,7 @@ Sub asCreateHtml_Meisai_Search_Jyoken()
     		
         </div>
         <%If xintHaikiTaisho = P_CON_HAIKI_TAISHO_SHOKUZAI Then %>
-            <div id="divInfo2" class="divKensakuFrame_tgf450" style="height:auto; width:200px; padding:10px; float:right; vertical-align:middle; text-align:center;">
+            <div id="divInfo2" class="divKensakuFrame_tgf450" style="height: auto; width: 200px; padding:10px; float:right; vertical-align:middle; text-align:center;">
                 <%=xDispInputTani%>
             </div>
         <%End If %>
