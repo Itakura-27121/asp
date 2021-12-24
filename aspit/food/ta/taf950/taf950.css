@@ -1,8 +1,9 @@
 /************************************************************************
-'*	ファイル名		: tbr040.css
-'*	機能概要		: 勤怠集計表(従業員)の固有スタイルシート
-'*	備考			:
-'*	更新履歴		: Rev 12.3.15 新勤怠管理　2次ﾌｪｰｽﾞ対応 by 橋本
+'*  ファイル名  : taf950.css
+'*  機能概要    : 勤怠集計表(従業員)の固有スタイルシート
+'*  備考        :
+'*  更新履歴    : 2012/04/27 Rev 12.4.27 新規作成 by 橋本
+'*              : Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************/
 div.cell_Closable {
 	width: 100%;
@@ -11,3 +12,14 @@ div.cell_Closable {
 	text-align: center;
 }
 
+#divJinkenhiSetArea {
+    background-color: white;
+    padding: 0 10px 10px 10px;
+    min-width: 400px;
+}
+
+#divGenkaSetArea {
+    background-color: white;
+    padding: 0 10px 10px 10px;
+    min-width: 770px;
+}

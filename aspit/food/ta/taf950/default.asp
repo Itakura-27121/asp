@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!--Revision 21.12.7 -->
+<!--Revision 21.12.24 -->
 <%
 '************************************************************************
 '*  ファイル名  : default.asp
@@ -13,6 +13,7 @@
 '*              : Rev 15.1.8   1日が祝日だとJSエラーとなるバグ修正 by 鈴木
 '*              : Rev 19.10.28 No.19_035  ios12,android9対応(s-978) by 川浪
 '*              : Rev 21.12.7  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
+'*              : Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 
@@ -250,6 +251,7 @@ Sub asHTMLInit()
 '*  備考        :
 '*  更新履歴    : Rev 12.4.27 新規作成 by 橋本
 '*              : Rev 19.10.28 No.19_035  ios12,android9対応(s-978) by 川浪
+'*              : Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************  
 %>
 <html>
@@ -261,7 +263,7 @@ Sub asHTMLInit()
     <%= P_CON_TITLE %>
     </title>
     <link rel="StyleSheet" type="text/css" href="<%= TA_CSS %>">
-    <link rel="StyleSheet" type="text/css" href="./taf950.css">
+    <link rel="StyleSheet" type="text/css" href="./taf950.css?Rev=21.12.24">
     <script type="text/javascript" src="<%= P_CON_JS_ECL %>"></script>
     <% Call csIncludeCommonCssHtmlHeader()
        Call csIncludeCommonJavascriptHtmlHeader()
