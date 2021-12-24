@@ -5,6 +5,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 検索画面のJavaScript
 '*  備考        : 
 '*  更新履歴    : Rev 15.01.27 新規作成 by八太
+'*              : Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 
 
@@ -15,6 +16,7 @@ Sub asCreateJavascriptHtml_Description()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 15.01.27 新規作成 by八太
+'*              : Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
     
     '-----------------------------------------------------------------------------------
@@ -1320,6 +1322,7 @@ function asShowMessage_Insert(vMessage) {
 '*  引数        :  
 '*  備考        : 
 '*  更新履歴    : Rev 15.01.27 新規作成 by八太
+'*              : Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 function asChangeBunrui_Happen(vIdx) {
@@ -1327,49 +1330,37 @@ function asChangeBunrui_Happen(vIdx) {
     
     var xobjSelectGroup = document.getElementById("idSelectMenuGroup_" + vIdx);
     var xobjSelectBumon = document.getElementById("idSelectMenuBumon_" + vIdx);
-    var xobjTextMenu    = document.getElementById("idTextMenuCode_" + vIdx);
-    var xobjLabelMenu   = document.getElementById("idLabelMenuName_" + vIdx);
-    var xobjButtonMenu  = document.getElementById("idBtnMenu_" + vIdx);
+    var xobjDivMenu     = document.getElementById("idMenuCodeAndMenuName_" + vIdx);
     var xobjTextDirect  = document.getElementById("idTextDirect_" + vIdx);
     switch (xSelectBunrui) {
     case <% = aparrSelectBunruiID(1) %> :
         xobjSelectGroup.style.display = "block";
         xobjSelectBumon.style.display = "none" ;
-        xobjTextMenu.style.display    = "none" ;
-        xobjLabelMenu.style.display   = "none" ;
-        xobjButtonMenu.style.display  = "none" ;
+        xobjDivMenu.style.display     = "none" ;
         xobjTextDirect.style.display  = "none" ;
         break;
     case <% = aparrSelectBunruiID(2) %> :
         xobjSelectGroup.style.display = "none" ;
         xobjSelectBumon.style.display = "block" ;
-        xobjTextMenu.style.display    = "none" ;
-        xobjLabelMenu.style.display   = "none" ;
-        xobjButtonMenu.style.display  = "none" ;
+        xobjDivMenu.style.display     = "none" ;
         xobjTextDirect.style.display  = "none" ;
         break;
     case <% = aparrSelectBunruiID(3) %> :
         xobjSelectGroup.style.display = "none" ;
         xobjSelectBumon.style.display = "none" ;
-        xobjTextMenu.style.display    = "block" ;
-        xobjLabelMenu.style.display   = "block" ;
-        xobjButtonMenu.style.display  = "block" ;
+        xobjDivMenu.style.display     = "flex" ;
         xobjTextDirect.style.display  = "none" ;
         break;
     case <% = aparrSelectBunruiID(4) %> :
         xobjSelectGroup.style.display = "none" ;
         xobjSelectBumon.style.display = "none" ;
-        xobjTextMenu.style.display    = "none" ;
-        xobjLabelMenu.style.display   = "none" ;
-        xobjButtonMenu.style.display  = "none" ;
+        xobjDivMenu.style.display     = "none" ;
         xobjTextDirect.style.display  = "block" ;
         break;
     default:
         xobjSelectGroup.style.display = "none" ;
         xobjSelectBumon.style.display = "none" ;
-        xobjTextMenu.style.display    = "none" ;
-        xobjLabelMenu.style.display   = "none" ;
-        xobjButtonMenu.style.display  = "none" ;
+        xobjDivMenu.style.display     = "none" ;
         xobjTextDirect.style.display  = "none" ;
         break;
     }

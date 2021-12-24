@@ -10,6 +10,7 @@ Sub asCreateHtml_Description()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev YY.M.D 新規作成 by----
+'*              : Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
     Dim xIdx
     Dim xSelectGyotai       '[M_在庫DL_検索条件_選択業態].[選択業態CD]
@@ -134,8 +135,8 @@ Sub asCreateHtml_Description()
         </td>
     </tr>
     </table>
-    <div style="width: 100%">
-        <img src="<% cwStr(G_CON_IMG_BTN_SUB_RESET) %>" name="imgReset" class="img_button right" style="margin-top: 10px;"
+    <div style="width: 100%; text-align: right;">
+        <img src="<% cwStr(G_CON_IMG_BTN_SUB_RESET) %>" name="imgReset" class="img_button" style="margin-top: 10px;"
          alt="入力リセット" title="入力リセット" />
     </div>
     

@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 定数および、実質的に定数であるモジュールグローバル変数の宣言
 '*  備考        : 
 '*  更新履歴    : Rev 15.01.27 新規作成 by八太
+'*              : Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 
 
@@ -19,7 +20,7 @@ Dim apstrProgramCss                         'プログラム固有CSS'
 Dim apstrProgramJs                          'プログラム固有JS'
 Const P_CON_MOBILE_HEADER_WIDTH = "800px"   'PC以外でのヘッダ部の幅(100%にすると不具合が出るため)'
     apstrSystemCss = TM_CSS '画面に合わせて'
-    apstrProgramCss = "../tmfj90/default.css"
+    apstrProgramCss = "../tmfj90/default.css?Rev=21.12.24"
     apstrProgramJs  = "../tmfj90/default.js"
 
 

@@ -14,6 +14,7 @@ Response.Clear()
 '*  機能概要    : 新規登録レイヤのajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 15.01.27 新規作成 by八太
+'*              : Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
     
     Const IDX_INITIAL_DATAKUBUN   = 0
@@ -1861,9 +1862,10 @@ Sub asCreateHtml_DescriptionCreateData()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 15.01.27 新規作成 by八太
+'*              : Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
-    <div id="divDescriptionResultOnly" style="width:1060px; ">
+    <div id="divDescriptionResultOnly" class="clearfix" style="width:1060px; ">
 <%
     Dim xIdxBlank
     Dim xIdxExists
@@ -2001,6 +2003,7 @@ Sub asCreateHtml_DescriptionCreateData_Fix_Meisai(ByVal vIdxBlank, ByVal vIdxExi
 '*  引数        : 
 '*  備考        : 
 '*  更新履歴    : Rev 15.01.27 新規作成 by八太
+'*              : Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 <%
@@ -2067,7 +2070,7 @@ Sub asCreateHtml_DescriptionCreateData_Fix_Meisai(ByVal vIdxBlank, ByVal vIdxExi
         End If
         If xTblSelected(IDX_GET_MENU_CD, vIdxExists) <> "" And (xCntMenuGroup <> 0 Or xCntMenuBumon <> 0) Then
             xBunrui = aparrSelectBunruiID(3)
-            xHiddenTextMenuName    = "display:block;"
+            xHiddenTextMenuName    = "display:flex;"
         End If
         If xTblSelected(IDX_GET_DIRECT, vIdxExists) <> "" Then
             xBunrui = aparrSelectBunruiID(4)
@@ -2141,14 +2144,15 @@ Sub asCreateHtml_DescriptionCreateData_Fix_Meisai(ByVal vIdxBlank, ByVal vIdxExi
         </select>
 
         <%'メニューコード、メニュー名%>
-        <div id="menuLeft"style="align:left; float:left" >
-        <input type="text" class="txtAlphabet" id="idTextMenuCode_<% = vIdxBlank%>" value="<%cwStr(xMenuCD)%>" style="float:left;width:120px; <%cwstr(xHiddenTextMenuName)%>" maxlength = "14" 
-         onchange="asChangedYet();" onfocus="asSetBeforeMenuCode(this);" onblur="asSetMenuNameAll(this);"
-        />
-        <label class="cell_left" id="idLabelMenuName_<% = vIdxBlank%>" style="<%cwstr(xHiddenTextMenuName)%>" ><% cwStr(xMenuName) %></label>
-        </div>
-        <div id="menuRight" style="align:right; float:right" >
-        <input class="cell_rigtht" type="button" name="nameBtnMenu" id="idBtnMenu_<% = vIdxBlank %>" value="検索" onclick="afPopupMenuNameSearchByMenuCode(<% = vIdxBlank %>)" style="<%cwstr(xHiddenTextMenuName)%>" />
+        <div id="idMenuCodeAndMenuName_<% = vIdxBlank%>" style="<%cwstr(xHiddenTextMenuName)%> justify-content: space-between;">
+            <div class="menuInput">
+                <input type="text" id="idTextMenuCode_<% = vIdxBlank%>" value="<%cwStr(xMenuCD)%>" maxlength="14" class="txtAlphabet" style="width:120px;"
+                 onchange="asChangedYet();" onfocus="asSetBeforeMenuCode(this);" onblur="asSetMenuNameAll(this);" />
+                <label id="idLabelMenuName_<% = vIdxBlank%>"><% cwStr(xMenuName) %></label>
+            </div>
+            <div class="menuSearch">
+                <input type="button" name="nameBtnMenu" id="idBtnMenu_<% = vIdxBlank %>" value="検索" onclick="afPopupMenuNameSearchByMenuCode(<% = vIdxBlank %>)" />
+            </div>
         </div>
         <%'直接入力%>
         <input type="text" id="idTextDirect_<% = vIdxBlank%>" value="<%cwStr(xDirect)%>" style="width:100%; <%cwstr(xHiddenTextDirect)%>" maxlength = "50" onchange="asChangedYet();" />
