@@ -24,6 +24,7 @@ Response.Clear()
 '*              : Rev 20.4.13  【保守】No.136 売上データ取込設定画面にてエラーが発生する件について by 松尾
 '*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '*              : Rev 21.11.2  No.215 スマレジとの売上連携対応（s-1091） by 西野
+'*              : Rev 21.12.23 No.197 Okage株式会社との新規連携（s-1084）by 西野
 '************************************************************************
 
     Dim apstrMkdirPath      'mkdir を行った対象パス（実際に作ったときのみ設定）
@@ -6439,8 +6440,8 @@ Function afInsertMasterKanri()
     xSql = xSql & "  , ? AS ﾕｰｻﾞID "
     xSql = xSql & "  , ? AS 更新日付 "
     xSql = xSql & "  , 売上日判断基準日時 "
-    xSql = xSql & "  , 売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ "'to-do 
-    xSql = xSql & "  , ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ "'to-do  
+    xSql = xSql & "  , 売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ "
+    xSql = xSql & "  , ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ "  
     Call xParameterList.AddVarchar(Session("LogonID"), 8)   'ﾕｰｻﾞID
     Call xParameterList.AddVarchar(cfSetDatetime(), 19)     '更新日付
     xSql = xSql & "FROM WM_売上ﾃﾞｰﾀ取込管理 WITH(NOLOCK) "
@@ -8945,7 +8946,7 @@ Function afGetUriageKubunAndRenkei()
     xSql = xSql & "    POS種別 = ? "
     Call xParameterList.AddNumeric(aplngPosType, 2, 0)      'POS種別, numeric(2, 0)
     xSql = xSql & "    AND 売上値引種類 = 0 "               '売上値引種類：0（売上）
-    If aplngTenpoCd = 0 Then
+    If aplngTenpoCd = 0 AND aplngPosType <> P_CON_POSTYPE_OKAGE Then
         '全店設定の場合は「編集可」のもののみ表示
         xSql = xSql & "    AND 編集可ﾌﾗｸﾞ = 1 "
     End If
