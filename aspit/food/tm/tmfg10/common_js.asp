@@ -5,10 +5,11 @@ Response.Charset = "Shift_JIS"
 
 <%
 '************************************************************************
-'*  ファイル名: js_common.asp
-'*  機能概要　: 共通処理
-'*  備考　　　:
-'*  更新履歴　: Rev11.6.9 新規作成 by oisi
+'*  ファイル名  : common_js.asp
+'*  機能概要    : 共通処理
+'*  備考        :
+'*  更新履歴    : Rev11.6.9 新規作成 by oisi
+'*              : Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 '************************************************************************
 ' 定数定義
@@ -22,12 +23,12 @@ CONST P_CON_PHASE_INSERT_CHECK = 5  '登録チェック処理
 CONST P_CON_PHASE_UPDATE_CHECK = 6  '更新チェック処理
 
 '************************************************************************
-'*	関数名	  : asCreateJavascript
-'*	機能概要  : JavaScript関数生成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*	備考	  :
-'*  更新履歴　: Rev11.6.9 新規作成 by oisi
+'*  関数名      : asCreateJavascript
+'*  機能概要    : JavaScript関数生成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev11.6.9 新規作成 by oisi
+'*              : Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Sub asCreateJavascript()
 %>
@@ -250,19 +251,19 @@ function asjUpdate() {
 	//入力チェック
 	for (xIdx=0;xIdx<=$("#hidCounter").val();xIdx++){
 		//必須チェック
-		if (document.getElementsByName("selHour")(xIdx).value=="" && document.getElementsByName("selMin")(xIdx).value=="" && $("input[name=txtMailAddress1]")[xIdx].value=="" && $("input[name=txtMailAddress2]")[xIdx].value=="") {
+		if (document.getElementsByName("selHour")[xIdx].value=="" && document.getElementsByName("selMin")[xIdx].value=="" && $("input[name=txtMailAddress1]")[xIdx].value=="" && $("input[name=txtMailAddress2]")[xIdx].value=="") {
 			//すべて空白はスルー
 		} else if ($("input[name=txtMailAddress1]")[xIdx].value=="" && $("input[name=txtMailAddress2]")[xIdx].value!="") {
 			//ﾒｰﾙｱﾄﾞﾚｽ2が入力されていてﾒｰﾙｱﾄﾞﾚｽ1が空白のとき
 			if (!csFuncIsBlank($("input[name=txtMailAddress1]")[xIdx],"送信先ﾒｰﾙｱﾄﾞﾚｽ")){return false};
 		} else if (true) {
 			//空白チェック
-			if (!csFuncIsBlank(document.getElementsByName("selHour")(xIdx),"ﾒｰﾙ送信時間帯")){return false};
-			if (!csFuncIsBlank(document.getElementsByName("selMin")(xIdx),"ﾒｰﾙ送信時間帯")){return false};
+			if (!csFuncIsBlank(document.getElementsByName("selHour")[xIdx],"ﾒｰﾙ送信時間帯")){return false};
+			if (!csFuncIsBlank(document.getElementsByName("selMin")[xIdx],"ﾒｰﾙ送信時間帯")){return false};
 			if (!csFuncIsBlank($("input[name=txtMailAddress1]")[xIdx],"送信先ﾒｰﾙｱﾄﾞﾚｽ")){return false};
 			//送信時間可否チェック
-			if (document.getElementsByName("selHour")(xIdx).value!="" && document.getElementsByName("selMin")(xIdx).value!="") {
-				if ((document.getElementsByName("selHour")(xIdx).value+document.getElementsByName("selMin")(xIdx).value)>="0530" && (document.getElementsByName("selHour")(xIdx).value+document.getElementsByName("selMin")(xIdx).value)<="0630"){
+			if (document.getElementsByName("selHour")[xIdx].value!="" && document.getElementsByName("selMin")[xIdx].value!="") {
+				if ((document.getElementsByName("selHour")[xIdx].value+document.getElementsByName("selMin")[xIdx].value)>="0530" && (document.getElementsByName("selHour")[xIdx].value+document.getElementsByName("selMin")[xIdx].value)<="0630"){
 					alert("05:30～06:30は設定できません");
 					return false;
 				}
