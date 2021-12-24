@@ -1,51 +1,52 @@
-<!-- Rev 21.12.21 vbs_html.asp -->
+<!-- Rev 21.12.24 vbs_html.asp -->
 <%
 '************************************************************************
-'*  モジュール名    : vbs_html.asp
-'*  機能概要        : 共通HTML関数
-'*  備考            : 
-'*  更新履歴        : Rev 11.5.11  新規作成 by 鈴木
-'*                  : Rev 13.9.9   デバッグモード向け改修 by 吉村
-'*                  : Rev 13.10.29 項目説明用DIVを追加 by 吉村
-'*                  : Rev 14.4.14  新しいjQueryライブラリに対応 by 吉村
-'*                  : Rev 14.5.15  定数を移動 by 吉村
-'*                  : Rev 14.7.4   Includeを関数化し、呼び出し回数を削減 by 山村
-'*                  : Rev 14.7.7   ajax化に伴い、vbs_html_description.aspのINCLUDE自体を廃止 by 吉村
-'*                  : Rev 15.3.6   モバイルデバイス向けに数値入力表示CSSを追加 by 吉村
-'*                  : Rev 15.3.26  Cookieの単一キー対応（FixKey）関連関数追加 by 八太
-'*                  : Rev 15.5.27  Enterボタン追加 by 安田
-'*                  : Rev 15.6.22  デバイス判定対応 by 樋野
-'*                  : Rev 15.11.24 js_check.jsにcfValidateSelected追加 by 吉村
-'*                  : Rev 16.3.16  js_common.jsにcfEqMSIE8or9or10追加などレイヤ拝啓サイズ調整対応 by 吉村
-'*                  : Rev 16.3.25  js_input_number_ie5.jsの新規追加 by 吉村
-'*                  : Rev 16.7.6   ＋/－ボタンを－ボタンに修正 by 末永
-'*                  : Rev 16.9.6   No.16_028 スマホ一発発注　他 簡単ログオン時の「メニューに戻る」URL修正 by 吉村
-'*                  : Rev 16.11.2  No.16_028 スマホ一発発注　他 簡単ログオン時の「メニューに戻る」画像修正・簡単ログオンリンク画面からの遷移時はヘルプ非表示 by 吉村
-'*                  : Rev 16.11.18 js_common.jsにおける関数csAspitAjaxJSON内のtypoバグ修正 by 吉村
-'*                  : Rev 16.12.19 js_common.jsにファイルアップロード部品「cfCreateUploaderObj」追加 by 吉村
-'*                  : Rev 16.12.27 csCommonCommandButtonBySpecificInfoを追加 by 吉村
-'*                  : Rev 17.1.19  js_check.jsにテキスト行数チェック関数追加 by 吉村
-'*                  : Rev 17.1.26  No.16_055 iOS10対応(js_input_number.jsの閉じるボタンの押下時処理およびEnterボタンのタッチ時処理について修正 by 藤本
-'*                  : Rev 17.2.1   ヘルプ画像ファイルの存在チェックによる表示制御追加 by 力久
-'*                  : Rev 17.2.27  js_common.jsに端数計算処理関数追加 by 吉村
-'*                  : Rev 17.3.28  js_common.jsの端数計算処理関数でdecimal.jsを使うように修正（誤差対策） by 吉村
-'*                  : Rev 17.3.29  案件No.16_074による銀行・銀行支店セレクト追加対応 by 吉村
-'*                  :              ・<div id="idPopupBackgroundWrapperThird">を追加
-'*                  :              ・JavaScript関数「cfOpenPopupAtLevel」、「cfClosePopupAtLevel」を追加
-'*                  : Rev 17.4.17  js_common.jsのcsSetPopupSizeで１段目・２段目・３段目全て同じサイズに調整するように修正 by 吉村
-'*                  : Rev 17.4.24  No.17_010 【タイムアウト・内部エラー改善①、③】js_message.jsへメッセージ追加 by 吉村
-'*                  : Rev 17.5.11  js_check.jsの関数に項目名が渡せるように修正。またメッセージに「。」を追加 by 吉村
-'*                  : Rev 17.8.22  No.17_039 【タイムアウト・内部エラー改善】仕入実績DL 検索レイヤ(deferred版)用<div>を追加 by 吉村
-'*                  : Rev 17.10.5  No.17_050 商品データ照会専用エラー画面対応 by 松尾
-'*                  : Rev 18.1.16  【保守対応】JavaScript関数「cfValidateIsHankaku_ById」の引数渡しミスを修正 by 末永
-'*                  : Rev 18.7.5   【ASPIT要望】『ヘルプ』ボタンの画像変更（『ヘルプ』→『マニュアル』）対応（help-2713） by 末永
-'*                  : Rev 18.7.23  No.18_014 ポータル機能強化 ポータルURLを定数に置換 by 鈴木
-'*                  : Rev 20.2.5   No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
-'*                  : Rev 20.8.17  No.33 【インテック様案件】メニュー刷新に伴うリダイレクト処理追加（s-982） by 鈴木
-'*                  : Rev 21.3.19  【保守対応】No.236 ダブルタップによる拡大無効対応(help-6513) by tamura
-'*                  : Rev 21.10.27 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-3 by 吉村
-'*                  : Rev 21.11.5  【保守対応】No.236 ダブルタップによる拡大無効対応(help-6513) by 吉村
-'*                  : Rev 21.12.21 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21&29 by 吉村
+'*  ファイル名  : vbs_html.asp
+'*  機能概要    : 共通HTML関数
+'*  備考        : 
+'*  更新履歴    : Rev 11.5.11  新規作成 by 鈴木
+'*              : Rev 13.9.9   デバッグモード向け改修 by 吉村
+'*              : Rev 13.10.29 項目説明用DIVを追加 by 吉村
+'*              : Rev 14.4.14  新しいjQueryライブラリに対応 by 吉村
+'*              : Rev 14.5.15  定数を移動 by 吉村
+'*              : Rev 14.7.4   Includeを関数化し、呼び出し回数を削減 by 山村
+'*              : Rev 14.7.7   ajax化に伴い、vbs_html_description.aspのINCLUDE自体を廃止 by 吉村
+'*              : Rev 15.3.6   モバイルデバイス向けに数値入力表示CSSを追加 by 吉村
+'*              : Rev 15.3.26  Cookieの単一キー対応（FixKey）関連関数追加 by 八太
+'*              : Rev 15.5.27  Enterボタン追加 by 安田
+'*              : Rev 15.6.22  デバイス判定対応 by 樋野
+'*              : Rev 15.11.24 js_check.jsにcfValidateSelected追加 by 吉村
+'*              : Rev 16.3.16  js_common.jsにcfEqMSIE8or9or10追加などレイヤ拝啓サイズ調整対応 by 吉村
+'*              : Rev 16.3.25  js_input_number_ie5.jsの新規追加 by 吉村
+'*              : Rev 16.7.6   ＋/－ボタンを－ボタンに修正 by 末永
+'*              : Rev 16.9.6   No.16_028 スマホ一発発注　他 簡単ログオン時の「メニューに戻る」URL修正 by 吉村
+'*              : Rev 16.11.2  No.16_028 スマホ一発発注　他 簡単ログオン時の「メニューに戻る」画像修正・簡単ログオンリンク画面からの遷移時はヘルプ非表示 by 吉村
+'*              : Rev 16.11.18 js_common.jsにおける関数csAspitAjaxJSON内のtypoバグ修正 by 吉村
+'*              : Rev 16.12.19 js_common.jsにファイルアップロード部品「cfCreateUploaderObj」追加 by 吉村
+'*              : Rev 16.12.27 csCommonCommandButtonBySpecificInfoを追加 by 吉村
+'*              : Rev 17.1.19  js_check.jsにテキスト行数チェック関数追加 by 吉村
+'*              : Rev 17.1.26  No.16_055 iOS10対応(js_input_number.jsの閉じるボタンの押下時処理およびEnterボタンのタッチ時処理について修正 by 藤本
+'*              : Rev 17.2.1   ヘルプ画像ファイルの存在チェックによる表示制御追加 by 力久
+'*              : Rev 17.2.27  js_common.jsに端数計算処理関数追加 by 吉村
+'*              : Rev 17.3.28  js_common.jsの端数計算処理関数でdecimal.jsを使うように修正（誤差対策） by 吉村
+'*              : Rev 17.3.29  案件No.16_074による銀行・銀行支店セレクト追加対応 by 吉村
+'*              :              ・<div id="idPopupBackgroundWrapperThird">を追加
+'*              :              ・JavaScript関数「cfOpenPopupAtLevel」、「cfClosePopupAtLevel」を追加
+'*              : Rev 17.4.17  js_common.jsのcsSetPopupSizeで１段目・２段目・３段目全て同じサイズに調整するように修正 by 吉村
+'*              : Rev 17.4.24  No.17_010 【タイムアウト・内部エラー改善①、③】js_message.jsへメッセージ追加 by 吉村
+'*              : Rev 17.5.11  js_check.jsの関数に項目名が渡せるように修正。またメッセージに「。」を追加 by 吉村
+'*              : Rev 17.8.22  No.17_039 【タイムアウト・内部エラー改善】仕入実績DL 検索レイヤ(deferred版)用<div>を追加 by 吉村
+'*              : Rev 17.10.5  No.17_050 商品データ照会専用エラー画面対応 by 松尾
+'*              : Rev 18.1.16  【保守対応】JavaScript関数「cfValidateIsHankaku_ById」の引数渡しミスを修正 by 末永
+'*              : Rev 18.7.5   【ASPIT要望】『ヘルプ』ボタンの画像変更（『ヘルプ』→『マニュアル』）対応（help-2713） by 末永
+'*              : Rev 18.7.23  No.18_014 ポータル機能強化 ポータルURLを定数に置換 by 鈴木
+'*              : Rev 20.2.5   No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*              : Rev 20.8.17  No.33 【インテック様案件】メニュー刷新に伴うリダイレクト処理追加（s-982） by 鈴木
+'*              : Rev 21.3.19  【保守対応】No.236 ダブルタップによる拡大無効対応(help-6513) by tamura
+'*              : Rev 21.10.27 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-3 by 吉村
+'*              : Rev 21.11.5  【保守対応】No.236 ダブルタップによる拡大無効対応(help-6513) by 吉村
+'*              : Rev 21.12.21 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21&29 by 吉村
+'*              : Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 
 'jQueryのバージョン指定用定数(vbs_const.aspから移動)
@@ -241,7 +242,7 @@ Sub csIncludeCommonJavaScriptHtml_MainByProcId(ByVal vCommonT, ByVal vVersionFor
 <%      End If %>
 <%  End If %>
 <script type="text/javascript" src="../../../food/common_t/js_check.js?20211220b"></script>
-<script type="text/javascript" src="../../../food/common_t/js_common.js?20211221a"></script>
+<script type="text/javascript" src="../../../food/common_t/js_common.js?20211224a"></script>
 <%  If agCookieType = G_CON_COOKIE_FIXKEY Then %>
 <script type="text/javascript" src="../../../food/common_t/js_common_Cookie.js"></script>
 <%  End If %>
