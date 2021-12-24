@@ -1,6 +1,5 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-
 <%
 '************************************************************************
 ' INCLUDE 
@@ -16,6 +15,7 @@
 '*  更新履歴    : Rev 11.6.30 新規作成 by oisi
 '*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
 '*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
+'*              : Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 	'■定数宣言
 	Const P_CON_INTERVAL = 5
@@ -556,7 +556,8 @@ Sub asMakeHtml_Kensaku()
 '*  機能概要    : 検索画面HTML文作成
 '*  引数        : 無し
 '*  備考        :
-'*  更新履歴	: Rev 11.6.30 新規作成 by oisi
+'*  更新履歴    : Rev 11.6.30 新規作成 by oisi
+'*              : Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Dim xIdx
 %>
@@ -567,8 +568,9 @@ Dim xIdx
 <div id="divCalender" height="100%" align="center" style="z-index:3;position:absolute; top:0px; left:0px; background-color:white; width:350px; display:none;">
 </div>
 
-<div id="divBatch">
+<div id="divBatch" style="width: 700px; margin: 0 auto;">
 	<form action="batch.asp" method="post" name="frmBatch" onsubmit="return false" target="_self">
+		<label style="font-size:100%;font-weight:bold;">■在庫反映条件指定</label>
 		<!--検索条件ヘッダ-->
 		<table ALIGN="center" WIDTH="700px" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor="<% = BUYING_TABLE_BORDERCOLOR %>" bordercolordark="<% = GG_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = GG_TABLE_BORDERCOLORLIGHT %>">
 		<colgroup>
@@ -576,7 +578,6 @@ Dim xIdx
 			<col width="490px">
 			<col width="100px">
 		</colgroup>
-		<label style="font-size:100%;font-weight:bold;">■在庫反映条件指定</label>
 		<%'物流センター名%>
 		<tr HEIGHT="23px">
 			<td bgcolor="<% = GG_TABLE_TITLE %>" nowrap>
@@ -646,9 +647,9 @@ Dim xIdx
 			</td>
 		</tr>
 		</table>
-		<table align="center" style="margin:10px;">
+		<div style="margin:10px 0 0 0; text-align: center;">
 			<input type="button" value="在庫反映" alt="在庫反映" style="WIDTH: 100px;" id="btnRunBatch" name="btnRunBatch" onclick="asjRunBatch();">
-		</table>
+		</div>
 		<input type="hidden" id="phase"           name="phase"           value="<%=Request("phase")%>">
 		<input type="hidden" id="hidShokuzaiCd"   name="hidShokuzaiCd"   value="<%=Request("hidShokuzaiCd")%>">
 		<input type="hidden" id="hidShokuzaiName" name="hidShokuzaiName" value="<%=Request("hidShokuzaiName")%>">
