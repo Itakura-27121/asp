@@ -1,4 +1,5 @@
-<%@ Language=VBScript %><% Option Explicit %>
+<%@ Language=VBScript %>
+<% Option Explicit %>
 <%
 '************************************************************************
 ' INCLUDE 
@@ -10,11 +11,11 @@
 
 <%
 '************************************************************************
-'*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 明細画面を表示
-'*  備考　　　　　:
-'*  更新履歴　	  : 2008/3/12 Rev 8.3.12 新規作成  by 姫原
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 明細画面を表示
+'*  備考        :
+'*  更新履歴    : 2008/3/12 Rev 8.3.12 新規作成  by 姫原
+'*              : Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 <html>
@@ -52,7 +53,7 @@ function afKingakuKei(pIdx)
 function asIkkatsu()
 {
 	for (xIdx=0; xIdx<=frmMeisai.hidKensu.value; xIdx++){ 
-		frmMeisai.hidKonkaiGaku(xIdx).value=frmIkkatsu.IkkatsuGaku.value
+		frmMeisai.hidKonkaiGaku[xIdx].value=frmIkkatsu.IkkatsuGaku.value
 		}
 }
 
@@ -95,58 +96,58 @@ function afKoushinChk()
 	if (frmMeisai.hidKensu.value>0) 
 	{
 		for (xIdx=0; xIdx<=frmMeisai.hidKensu.value; xIdx++){
-			if (csFuncIsNumeric2(frmMeisai.HeikinTanka(xIdx),6,2)== false){return false};
+			if (csFuncIsNumeric2(frmMeisai.HeikinTanka[xIdx],6,2)== false){return false};
 
-			if (csFuncIsNumeric2(frmMeisai.HeikinTanka_N(xIdx),6,2)== false){return false};
+			if (csFuncIsNumeric2(frmMeisai.HeikinTanka_N[xIdx],6,2)== false){return false};
 
-			if (frmMeisai.HeikinTanka(xIdx).value < 0){
+			if (frmMeisai.HeikinTanka[xIdx].value < 0){
 				alert("マイナス金額は入力できません");
 				return false;}
 
-			if (frmMeisai.selYear(xIdx).value < 0){
+			if (frmMeisai.selYear[xIdx].value < 0){
 				alert("マイナス金額は入力できません");
 				return false;}
 
-			if (frmMeisai.HeikinTanka_N(xIdx).value < 0){
+			if (frmMeisai.HeikinTanka_N[xIdx].value < 0){
 				alert("マイナス金額は入力できません");
 				return false;}
 		
 			xcntDate = 0
-			if (frmMeisai.selYear(xIdx).value != ""){
+			if (frmMeisai.selYear[xIdx].value != ""){
 				xcntDate=1 
-				if (csFuncIsNumeric2(frmMeisai.selYear(xIdx),4,0)== false){return false};  
-				<%csChkDate "document.frmMeisai.selYear(xIdx)","document.frmMeisai.selMonth(xIdx)","document.frmMeisai.selDay(xIdx)"%>	 
+				if (csFuncIsNumeric2(frmMeisai.selYear[xIdx],4,0)== false){return false};  
+				<%csChkDate "document.frmMeisai.selYear[xIdx]","document.frmMeisai.selMonth[xIdx]","document.frmMeisai.selDay[xIdx]"%>	 
 			}
 		
-			if (frmMeisai.selMonth(xIdx).value != ""){
+			if (frmMeisai.selMonth[xIdx].value != ""){
 				xcntDate=xcntDate+1  
-				<%csChkDate "document.frmMeisai.selYear(xIdx)","document.frmMeisai.selMonth(xIdx)","document.frmMeisai.selDay(xIdx)"%>	 
+				<%csChkDate "document.frmMeisai.selYear[xIdx]","document.frmMeisai.selMonth[xIdx]","document.frmMeisai.selDay[xIdx]"%>	 
 			}
 		
-			if (frmMeisai.selDay(xIdx).value != ""){
-				<%csChkDate "document.frmMeisai.selYear(xIdx)","document.frmMeisai.selMonth(xIdx)","document.frmMeisai.selDay(xIdx)"%>	 
+			if (frmMeisai.selDay[xIdx].value != ""){
+				<%csChkDate "document.frmMeisai.selYear[xIdx]","document.frmMeisai.selMonth[xIdx]","document.frmMeisai.selDay[xIdx]"%>	 
 				xcntDate=xcntDate+1  
 			}
 		
 			if (xcntDate==3){
-				if (document.frmMeisai.HeikinTanka_N(xIdx).value==""){
+				if (document.frmMeisai.HeikinTanka_N[xIdx].value==""){
 					alert("新平均単価を入力してください")
-					document.frmMeisai.HeikinTanka_N(xIdx).focus();
+					document.frmMeisai.HeikinTanka_N[xIdx].focus();
 					return false;
 				}
 			}		
 		
-			if (document.frmMeisai.HeikinTanka_N(xIdx).value!="")  {
+			if (document.frmMeisai.HeikinTanka_N[xIdx].value!="")  {
 				if (xcntDate<3){
 					alert("新平均単価開始日を入力してください")
-					document.frmMeisai.selYear(xIdx).focus();
+					document.frmMeisai.selYear[xIdx].focus();
 					return false;
 				}
 			}		
-			if (document.frmMeisai.HeikinTanka_N(xIdx).value!="")  {
-				if (document.frmMeisai.HeikinTanka(xIdx).value==""){
+			if (document.frmMeisai.HeikinTanka_N[xIdx].value!="")  {
+				if (document.frmMeisai.HeikinTanka[xIdx].value==""){
 					alert("平均単価入力してください")
-					document.frmMeisai.HeikinTanka(xIdx).focus();
+					document.frmMeisai.HeikinTanka[xIdx].focus();
 					return false;
 				}
 			}		
@@ -422,13 +423,12 @@ end function
 <%
 Sub asMeisaiHTML()
 '************************************************************************
-'*  関数名　　: Sub asMeisaiHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 明細表示時のHTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2008/03/12 Rev 8.3.12 版数を001とする  by 姫原
+'*  関数名      : Sub asMeisaiHTML() 
+'*  機能概要    : 明細表示時のHTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2008/03/12 Rev 8.3.12 版数を001とする  by 姫原
+'*              : Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 
 Dim xIdxData
@@ -442,7 +442,7 @@ Dim BusyoName
 
 %>
 <body onload=asOn();>
-			<table WIDTH="770px" align="center"  BORDER="1" CELLSPACING="1" CELLPADDING="2" bordercolor="<% = SELL_TABLE_BORDERCOLOR %>" bordercolordark="<% = SELL_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = SELL_TABLE_BORDERCOLORLIGHT %>">
+			<table WIDTH="770px" align="center"  BORDER="1" CELLSPACING="1" CELLPADDING="2" bordercolor="<% = SELL_TABLE_BORDERCOLOR %>" bordercolordark="<% = SELL_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = SELL_TABLE_BORDERCOLORLIGHT %>" style="word-break: break-all;">
 				<form action="meisai.asp" method="post" name="frmMeisai" target="fraMeisai" onsubmit="return false">
 					<colgroup width="150px" height="18px"></colgroup>
 					<colgroup width="100px" height="18px"></colgroup>
