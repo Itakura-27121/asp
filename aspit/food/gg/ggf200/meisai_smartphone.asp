@@ -14,11 +14,12 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../ggf200/common_javascript.asp"-->
 <%
 '************************************************************************
-'*  ファイル名	    : meisai_smartphone.asp
-'*  機能概要		: 明細画面を表示(ｽﾏｰﾄﾌｫﾝ)
-'*  備考			:
-'*  更新履歴		: Rev 11.9.8 新規作成 by 神田
-'*				    : Rev 11.12.8 単価洗替え対応 by 酒匂
+'*  ファイル名  : meisai_smartphone.asp
+'*  機能概要    : 明細画面を表示(ｽﾏｰﾄﾌｫﾝ)
+'*  備考        :
+'*  更新履歴    : Rev 11.9.8 新規作成 by 神田
+'*              : Rev 11.12.8 単価洗替え対応 by 酒匂
+'*              : Rev 21.12.23 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 
@@ -457,9 +458,9 @@ For xIdx = 0 To Ubound(apstrDataTbl,2)
 		<!--食材CD-->
 		<input type="hidden" name="hidSyokuzaiCd<%=aplngFoodCnt%>" value="<%=apstrDataTbl(COLIDX_SYOKUZAICD,xIdx)%>">
 		<!--棚卸金額-->   
-		<input type="hidden" name="hidTanaoroshiKingaku<%=aplngFoodCnt%>" value="<%=FormatNumber(apstrDataTbl(COLIDX_TANAOROSHIKINGAKU,xIdx),0)%>">
+		<input type="hidden" name="hidTanaoroshiKingaku<%=aplngFoodCnt%>" id="hidTanaoroshiKingaku<%=aplngFoodCnt%>" value="<%=FormatNumber(apstrDataTbl(COLIDX_TANAOROSHIKINGAKU,xIdx),0)%>">
 		<!--棚卸単価--> 
-		<input type="hidden" name="hidTanaoroshiTanka<%=aplngFoodCnt%>" value="<%=apstrDataTbl(COLIDX_TANAOROSHITANKA,xIdx)%>">
+		<input type="hidden" name="hidTanaoroshiTanka<%=aplngFoodCnt%>" id="hidTanaoroshiTanka<%=aplngFoodCnt%>" value="<%=cfSetZero(apstrDataTbl(COLIDX_TANAOROSHITANKA,xIdx))%>">
 <%
 	End If
 

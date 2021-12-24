@@ -1,17 +1,18 @@
 <!-- common_meisai.asp -->
 <%
 '************************************************************************
-'*  ファイル名　　: common_meisai.asp
-'*  機能概要　　　: meisai.aspの関数
-'*  備考　　　　　: 
-'*  更新履歴　　　: Rev 11.9.8 meisai.aspの関数を移行 by 神田
-'*  更新履歴　　　: Rev 11.12.7 ﾏﾙﾁ端末対応[iOS 5 対応] by 神田
-'*				  : Rev 11.12.8 単価洗替え対応 by 酒匂
-'*				  : Rev 12.8.2  棚卸単価=0による除算ｴﾗｰ対応 by 土井
-'*				  : Rev 13.5.15 最新単価検索時の更新処理エラー対応 by 高木
-'*                : Rev 14.9.9  デバイス判別修正 by 吉村
-'*                : Rev 14.9.26 ログインユーザーがアメイズの場合、月別総平均単価の計算方法をアメイズ仕様に変更 by 田坂
-'*                : Rev 14.11.4 ログインユーザーがアメイズの場合、翌月棚卸単価計算時の不具合を修正 by 田坂
+'*  ファイル名  : common_meisai.asp
+'*  機能概要    : meisai.aspの関数
+'*  備考        : 
+'*  更新履歴    : Rev 11.9.8 meisai.aspの関数を移行 by 神田
+'*              : Rev 11.12.7 ﾏﾙﾁ端末対応[iOS 5 対応] by 神田
+'*              : Rev 11.12.8 単価洗替え対応 by 酒匂
+'*              : Rev 12.8.2  棚卸単価=0による除算ｴﾗｰ対応 by 土井
+'*              : Rev 13.5.15 最新単価検索時の更新処理エラー対応 by 高木
+'*              : Rev 14.9.9  デバイス判別修正 by 吉村
+'*              : Rev 14.9.26 ログインユーザーがアメイズの場合、月別総平均単価の計算方法をアメイズ仕様に変更 by 田坂
+'*              : Rev 14.11.4 ログインユーザーがアメイズの場合、翌月棚卸単価計算時の不具合を修正 by 田坂
+'*              : Rev 21.12.23 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Const P_CON_KIGYOCD_AMAZE = 6342502   'アメイズの企業CD
 Dim apstrShimeNengetsu                '在庫締年月
@@ -1655,15 +1656,14 @@ end function
 
 Sub asEditHTML()
 '************************************************************************
-'*  関数名　　: Sub asEditHTML()
-'*  版数　　　: 001
-'*  機能概要　: HTML編集
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2002/01/18 Ver 001 版数を001とする  by 田代
-'*          　: 2009/01/21 Rev 9.1.21 複数棚卸単位対応、大分類･中分類のヘッダ出力方法変更（表示行が流動するため） by 大庭
-'*            : 2009/06/05 Rev 9.6.4 分類別棚卸対応 by 大庭
+'*  関数名      : Sub asEditHTML()
+'*  機能概要    : HTML編集
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2002/01/18 Ver 001 版数を001とする  by 田代
+'*              : 2009/01/21 Rev 9.1.21 複数棚卸単位対応、大分類･中分類のヘッダ出力方法変更（表示行が流動するため） by 大庭
+'*              : 2009/06/05 Rev 9.6.4 分類別棚卸対応 by 大庭
+'*              : Rev 21.12.23 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Dim xIdx        'ループカウンタ
 Dim xMidashi
@@ -1840,9 +1840,9 @@ CONST CON_COLOR ="palegoldenrod"
         <!--食材CD-->
         <input type="hidden" name="hidSyokuzaiCd<%=aplngFoodCnt%>" value="<%=apstrDataTbl(COLIDX_SYOKUZAICD,xIdx)%>">     
         <!--棚卸金額-->   
-		<input type="hidden" name="hidTanaoroshiKingaku<%=aplngFoodCnt%>" value="<%=FormatNumber(apstrDataTbl(COLIDX_TANAOROSHIKINGAKU,xIdx),0)%>">
+		<input type="hidden" name="hidTanaoroshiKingaku<%=aplngFoodCnt%>" id="hidTanaoroshiKingaku<%=aplngFoodCnt%>" value="<%=FormatNumber(apstrDataTbl(COLIDX_TANAOROSHIKINGAKU,xIdx),0)%>">
 		<!--棚卸単価--> 
-		<input type="hidden" name="hidTanaoroshiTanka<%=aplngFoodCnt%>" value="<%=apstrDataTbl(COLIDX_TANAOROSHITANKA,xIdx)%>">
+		<input type="hidden" name="hidTanaoroshiTanka<%=aplngFoodCnt%>" id="hidTanaoroshiTanka<%=aplngFoodCnt%>" value="<%=cfSetZero(apstrDataTbl(COLIDX_TANAOROSHITANKA,xIdx))%>">
 <%			
 			end if
 			
@@ -1889,7 +1889,7 @@ CONST CON_COLOR ="palegoldenrod"
 %>        
         <!--棚卸数量-->
         <td width=<%=xWidthCol%> align="right" bgcolor="<% = GG_TABLE_FIELD %>" nowrap>
-            <input name="txtTanaoroshiSuu<%=aplngFoodCnt%>" style="text-align:right" style="WIDTH:100%" maxlength="15" 
+            <input name="txtTanaoroshiSuu<%=aplngFoodCnt%>" style="text-align: right; width: 100%;" maxlength="15" 
             <%if isnumeric(apstrDataTbl(COLIDX_TANAOROSHISUU,xIdx)) then %>
 				value="<%=FormatNumber(ccur(apstrDataTbl(COLIDX_TANAOROSHISUU,xIdx)),3)%>"
             <%end if%>
@@ -1905,7 +1905,7 @@ CONST CON_COLOR ="palegoldenrod"
         <%end if%>             
         <!--単価-->      
         <td width=<%=xWidthCol%> align="right" bgcolor="<% = GG_TABLE_FIELD %>" nowrap>
-            <%=FormatNumber(ccur(apstrDataTbl(COLIDX_HYOJITANKA,xIdx)),2)%></td>          
+            <%=FormatNumber(ccur(cfSetZero(apstrDataTbl(COLIDX_HYOJITANKA,xIdx))),2)%></td>
         <!--金額-->
         <%if trim(xOldCd) <> trim(apstrDataTbl(COLIDX_SYOKUZAICD,xIdx)) then%>
         <td width=<%=xWidthCol%> align="right" bgcolor="<% = GG_TABLE_FIELD %>" nowrap rowspan="<%=apstrDataTbl(COLIDX_ROWSPAN,xIdx)%>">
@@ -3047,11 +3047,12 @@ End Function
 <%
 Sub asMakeJavaScript()
 '************************************************************************
-'*  関数名　　　: Sub asMakeJavaScript() 
-'*  機能概要　　: Javascript関数作成
-'*  引数　　　　: 無し
-'*  備考　　　　:
-'*  更新履歴　　: Rev 11.9.8 JavaScript関数をVBScript関数化 by 神田
+'*  関数名      : Sub asMakeJavaScript() 
+'*  機能概要    : Javascript関数作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev 11.9.8 JavaScript関数をVBScript関数化 by 神田
+'*              : Rev 21.12.23 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 
 Call cfTextFormatNumber()
@@ -3059,36 +3060,36 @@ Call cfTextFormatNumber()
 <script language="JavaScript">
 <!--
 function ajPrevOn(){
-	parent.fraCommand.imgKensaku.disabled=false;
-	parent.fraCommand.imgKoushin.disabled=false;
-	parent.fraCommand.imgKensakuTankaUpd.disabled=false;
+	parent.fraCommand.imgKensaku.removeAttribute("disabled");
+	parent.fraCommand.imgKoushin.removeAttribute("disabled");
+	parent.fraCommand.imgKensakuTankaUpd.removeAttribute("disabled");
 	
 	parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
 	parent.fraCommand.imgKoushin.src="../images/koushin.gif";
 	parent.fraCommand.imgKensakuTankaUpd.src="../images/kensakuTankaUpd.gif";
 	if (parent.fraCommand.hidUpdateFlg.value==1){
-		parent.fraCommand.imgUpLoad.disabled=false;
+		parent.fraCommand.imgUpLoad.removeAttribute("disabled");
 		parent.fraCommand.imgUpLoad.src="../images/upload.gif";
 	}
 }
 function ajPrevOff(pJflg){
 	if (pJflg==1){
-		parent.fraCommand.imgKensaku.disabled=false;
-		parent.fraCommand.imgKensakuTankaUpd.disabled=false;
+		parent.fraCommand.imgKensaku.removeAttribute("disabled");
+		parent.fraCommand.imgKensakuTankaUpd.removeAttribute("disabled");
 		if (parent.fraCommand.hidUpdateFlg.value==1){
-			parent.fraCommand.imgUpLoad.disabled=false;
+			parent.fraCommand.imgUpLoad.removeAttribute("disabled");
 			parent.fraCommand.imgUpLoad.src="../images/upload.gif";
 		}		
 		parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
 		parent.fraCommand.imgKensakuTankaUpd.src="../images/kensakuTankaUpd.gif";}
 	else{
-		parent.fraCommand.imgKensaku.disabled=true;
-		parent.fraCommand.imgKensakuTankaUpd.disabled=true;
-		parent.fraCommand.imgUpLoad.disabled=true;
+		parent.fraCommand.imgKensaku.setAttribute("disabled", true);
+		parent.fraCommand.imgKensakuTankaUpd.setAttribute("disabled", true);
+		parent.fraCommand.imgUpLoad.setAttribute("disabled", true);
 		parent.fraCommand.imgUpLoad.src="../images/upload_disable.gif";
 		parent.fraCommand.imgKensaku.src="../images/kensakukaishi_disable.gif";
 		parent.fraCommand.imgKensakuTankaUpd.src="../images/kensakuTankaUpd_disable.gif";}
-	parent.fraCommand.imgKoushin.disabled=true;
+	parent.fraCommand.imgKoushin.setAttribute("disabled", true);
 	parent.fraCommand.imgKoushin.src="../images/koushin_disable.gif";
 	parent.fraList.frmSearch.hidUpFlg.value=0;
 }
@@ -3166,9 +3167,9 @@ function afChkError()
 function asCngTanaoroshiSuu(xIdx,aplngMsgFlg)
 {
 	var xTotalSuryo = 0
-	var hidTanaKin  = document.getElementsByName("hidTanaoroshiKingaku" + xIdx)[0]
-	var spnTanaKin  = document.getElementsByName("spnTanaoroshiKingaku" + xIdx)[0]	
-	var hidTanka    = document.getElementsByName("hidTanaoroshiTanka" + xIdx)[0]
+	var hidTanaKin  = document.getElementById("hidTanaoroshiKingaku" + xIdx);
+	var spnTanaKin  = document.getElementById("spnTanaoroshiKingaku" + xIdx);
+	var hidTanka    = document.getElementById("hidTanaoroshiTanka" + xIdx);
 
 	for (xFoodIdx=0;xFoodIdx<document.getElementsByName("txtTanaoroshiSuu" + xIdx).length;xFoodIdx++){
 
