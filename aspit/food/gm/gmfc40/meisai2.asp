@@ -9,12 +9,12 @@
 <!--#INCLUDE FILE="../../common/putlog.asp" -->
 <%
 '************************************************************************
-'*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 明細画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2005/12/16 Ver 001 版数を001とする  by toho大森
-'*  更新履歴	　: Rev 12.7.23 店舗の更新制御（削除のみ許可）をできる機能追加対応  by tamura
+'*  ファイル名  : meisai2.asp
+'*  機能概要    : 明細画面を表示
+'*  備考        :
+'*  更新履歴    : 2005/12/16 Ver 001 版数を001とする  by toho大森
+'*              : Rev 12.7.23 店舗の更新制御（削除のみ許可）をできる機能追加対応  by tamura
+'*              : Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 <html>
@@ -382,14 +382,13 @@ End sub
 <%
 Sub asEditHTML()
 '************************************************************************
-'*  関数名　　: Sub asEditHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 検索データ表示HTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2005/12/16 Ver 001 版数を001とする  by toho大森
-'*  更新履歴　: Rev 12.7.23 店舗の更新制御（削除のみ許可）をできる機能追加対応  by tamura
+'*  関数名      : Sub asEditHTML() 
+'*  機能概要    : 検索データ表示HTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2005/12/16 Ver 001 版数を001とする  by toho大森
+'*              : Rev 12.7.23 店舗の更新制御（削除のみ許可）をできる機能追加対応  by tamura
+'*              : Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Dim xButtonBack
 Dim xButtonNext
@@ -492,8 +491,8 @@ function zensentaku()
 			document.frmIchiran.elements["hidSentaku"].value='on';
 		}else{
 			for (i=0; i<<% = ubound(agstrTblData,2) + 1%>; i++){
-			document.frmIchiran.elements["chkSentaku"](i).checked = true;
-			document.frmIchiran.elements["hidSentaku"](i).value='on';}
+			document.frmIchiran.elements["chkSentaku"][i].checked = true;
+			document.frmIchiran.elements["hidSentaku"][i].value='on';}
 		}
 	}else{
 	//店舗時		
@@ -503,8 +502,8 @@ function zensentaku()
 				document.frmIchiran.elements["hidSentaku"].value='on';
 			}else{
 				for (i=0; i<<% = ubound(agstrTblData,2) + 1%>; i++){
-				document.frmIchiran.elements["chkSentaku"](i).checked = true;
-				document.frmIchiran.elements["hidSentaku"](i).value='on';}
+				document.frmIchiran.elements["chkSentaku"][i].checked = true;
+				document.frmIchiran.elements["hidSentaku"][i].value='on';}
 			}
 		}else{
 			if (<% = ubound(agstrTblData,2) + 1%>==1){
@@ -512,8 +511,8 @@ function zensentaku()
 				document.frmIchiran.elements["hidDelTenpoSentaku"].value='on';
 			}else{
 				for (i=0; i<<% = ubound(agstrTblData,2) + 1%>; i++){
-				document.frmIchiran.elements["chkDelTenpoSentaku"](i).checked = true;
-				document.frmIchiran.elements["hidDelTenpoSentaku"](i).value='on';}
+				document.frmIchiran.elements["chkDelTenpoSentaku"][i].checked = true;
+				document.frmIchiran.elements["hidDelTenpoSentaku"][i].value='on';}
 			}
 		}
 	}
@@ -532,7 +531,7 @@ function zensentaku_off()
 			document.frmIchiran.elements["hidSentaku"].value='';
 		}else{
 			for (i=0; i<<% = ubound(agstrTblData,2) + 1%>; i++){
-			document.frmIchiran.elements["chkSentaku"](i).checked = false;
+			document.frmIchiran.elements["chkSentaku"][i].checked = false;
 			document.frmIchiran.hidSentaku[i].value='';}
 		}	
 	}else{
@@ -543,7 +542,7 @@ function zensentaku_off()
 				document.frmIchiran.elements["hidSentaku"].value='';
 			}else{
 				for (i=0; i<<% = ubound(agstrTblData,2) + 1%>; i++){
-				document.frmIchiran.elements["chkSentaku"](i).checked = false;
+				document.frmIchiran.elements["chkSentaku"][i].checked = false;
 				document.frmIchiran.hidSentaku[i].value='';}
 			}
 		}else{
@@ -552,7 +551,7 @@ function zensentaku_off()
 				document.frmIchiran.elements["hidDelTenpoSentaku"].value='';
 			}else{
 				for (i=0; i<<% = ubound(agstrTblData,2) + 1%>; i++){
-				document.frmIchiran.elements["chkDelTenpoSentaku"](i).checked = false;
+				document.frmIchiran.elements["chkDelTenpoSentaku"][i].checked = false;
 				document.frmIchiran.hidDelTenpoSentaku[i].value='';}
 			}
 		}
