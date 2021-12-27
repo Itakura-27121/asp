@@ -127,8 +127,8 @@ div.divConfigDisplayOutlineArea {
 	background-color:white;
 	margin-top: auto;
 	margin-bottom: auto;
-	width:680px;
-	height:280px;
+	min-width:680px;
+	min-height:280px;
 	top:40px;
 	left:60px;
 

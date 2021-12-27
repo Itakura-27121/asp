@@ -11,6 +11,7 @@ Sub asCreateHtml_Achievements()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 15.01.27 新規作成 by八太
+'*              : Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
     Dim xIdx
 %>
@@ -58,7 +59,7 @@ Call asCreateHtml_Common_Message
 <% '【POPUP】端数処理説明 %>
 <div id="divConfigDisplayOutlineArea" class="PopupWrapper divConfigDisplayOutlineArea">
 	<form name="frmOutline" >
-		<div id="config_outline_div_title" class="common_search_div_title " style="margin-bottom:10px;width:665px;">
+		<div id="config_outline_div_title" class="common_search_div_title " style="margin-bottom:10px;min-width:665px;">
 	     	<div id="config_travel_cost_div_title" class="common_search_div_title" style="width:665px;">
 	    		<div class="common_search_divArrow" style="float: left;">&gt;&gt;</div>
 	    		<div style="float: left;"><label id='lblTitle'></label></div>
