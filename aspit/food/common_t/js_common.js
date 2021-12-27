@@ -8,6 +8,7 @@
  *
  * @version  Rev 21.10.27 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
  * @version  Rev 21.12.21 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
+ * @version  Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
  *
  ************************************************************************/
 
@@ -1123,27 +1124,28 @@ function csSessionCheck_Ajax(xText){
  *  備考        : 
  ************************************************************************/
 function csSetCommandWidth(){
-    var windoWidth = 0;
-    var imageWidth = 0;
-    
-    //ｳｨﾝﾄﾞｳｻｲｽﾞ取得
-    windoWidth = $(window).width();
-    
-    //ｺﾏﾝﾄﾞﾎﾞﾀﾝの横幅の和を取得
-    $("div.divCommand .img_button").each(function(){
-        if ($(this).css("display") != "none") {
-            imageWidth += parseInt($(this).css("width").replace("px",""));
+    if (cfEqBrowserType(G_CON_BROWSER_IE)) {
+        var windoWidth = 0;
+        var imageWidth = 0;
+        
+        //ｳｨﾝﾄﾞｳｻｲｽﾞ取得
+        windoWidth = $(window).width();
+        
+        //ｺﾏﾝﾄﾞﾎﾞﾀﾝの横幅の和を取得
+        $("div.divCommand .img_button").each(function(){
+            if ($(this).css("display") != "none") {
+                imageWidth += parseInt($(this).css("width").replace("px",""));
+            }
+        });
+        
+        if (imageWidth < (windoWidth - 40)) {
+            // ウィンドウサイズに収まっている場合
+            $("div.divCommand").width(windoWidth - 20);
+        } else {
+            // ウィンドウサイズより大きい場合
+            $("div.divCommand").width(imageWidth + 100);
         }
-    });
-    
-    if (imageWidth < (windoWidth - 40)) {
-        // ウィンドウサイズに収まっている場合
-        $("div.divCommand").width(windoWidth - 20);
-    } else {
-        // ウィンドウサイズより大きい場合
-        $("div.divCommand").width(imageWidth + 100);
     }
-    
 }
 /************************************************************************
  *  JS関数名    : csSetPositionAjaxWaitImage
