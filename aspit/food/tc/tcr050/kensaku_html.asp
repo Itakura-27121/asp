@@ -10,6 +10,7 @@ Sub asCreateHtml_Kensaku()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.27  No.15_021 生産管理(ベーカリー店舗内向け) 新規作成 by 吉村
+'*              : Rev 21.12.24  no268_生産計画発注リスト出力条件の追加 by 川上
 '************************************************************************
     Dim xIdx
 %>
@@ -81,6 +82,13 @@ Sub asCreateHtml_Kensaku()
                  value="<% cwStr(P_CON_PDF_TYPE_MOCHIKOMI_LIST) %>"
                  <% cwStr(cfCompareToChecked(apstrPdfType, P_CON_PDF_TYPE_MOCHIKOMI_LIST)) %>
                  />焼成パン持込みリスト
+            </label>
+            <label for="strPdfType_<% cwStr(P_CON_PDF_TYPE_SHOKUZAI_LIST) %>">
+                <input type="radio" name="strPdfType"
+                 id="strPdfType_<% cwStr(P_CON_PDF_TYPE_SHOKUZAI_LIST) %>"
+                 value="<% cwStr(P_CON_PDF_TYPE_SHOKUZAI_LIST) %>"
+                 <% cwStr(cfCompareToChecked(apstrPdfType, P_CON_PDF_TYPE_SHOKUZAI_LIST)) %>
+                 />食材発注リスト
             </label>
         </td>
     </tr>

@@ -19,6 +19,7 @@ Response.Clear()
 '*  更新履歴    : Rev 16.1.27  No.15_021 生産管理(ベーカリー店舗内向け) 新規作成 by 吉村
 '*              : Rev 16.6.30  No.15_021 メニュー開始日情報が納品日ベースとなっていたバグ修正 by 土井
 '*              : Rev 18.3.26  【保守対応】タイムアウト時間延長対応 by 末永
+'*              : Rev 21.12.24  no268_生産計画発注リスト出力条件の追加 by 川上
 '************************************************************************
     
     '--------------------------------------------------------
@@ -101,8 +102,8 @@ Sub asAjaxMain()
     ' ワーク作成
     '--------------------------------------------------------
     Select Case apstrPdfType
-    Case P_CON_PDF_TYPE_KIJI_LIST
-        If Not afCreateWork_KijiList() Then
+    Case P_CON_PDF_TYPE_KIJI_LIST, P_CON_PDF_TYPE_SHOKUZAI_LIST
+        If Not afCreateWork_KijiList(apstrPdfType) Then
             Exit Sub
         End If
     Case P_CON_PDF_TYPE_MOCHIKOMI_LIST
@@ -302,7 +303,7 @@ Function afValidateExistsKeikakuData()
     Call xParameterList.AddVarchar(apdateRangeDateFrom, 10)         '年月日, varchar(10)
     Call xParameterList.AddVarchar(apdateRangeDateTo, 10)           '年月日, varchar(10)
     Select Case apstrPdfType
-    Case P_CON_PDF_TYPE_KIJI_LIST
+    Case P_CON_PDF_TYPE_KIJI_LIST, P_CON_PDF_TYPE_SHOKUZAI_LIST
         xSql = xSql & " AND [C_日別生産計画F].[店内生産数] > 0"
     Case P_CON_PDF_TYPE_MOCHIKOMI_LIST
         xSql = xSql & " AND [C_日別生産計画F].[持込み数] > 0"
@@ -333,11 +334,11 @@ Function afValidateExistsKeikakuData()
 End Function
 
 
-Function afCreateWork_KijiList()
+Function afCreateWork_KijiList(ByVal xPdfType)
 '************************************************************************
 '*  関数名      : Function afCreateWork_KijiList()
 '*  機能概要    : ワーク作成（生地発注リスト）
-'*  引数        : 無し
+'*  引数        : ByVal xPdfType :　出力対象 
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.27  No.15_021 生産管理(ベーカリー店舗内向け) 新規作成 by 吉村
@@ -381,12 +382,12 @@ Function afCreateWork_KijiList()
     ' 表示対象となるメニューおよび生産対象食材情報をワークに登録
     '--------------------------------------------------------
     '生産計画入力の店内生産数>0となっているメニューおよび生産対象食材をワークに登録
-    If Not afInsertWork_KijiList_WithHibetsuSeisanKeikaku(xstrJoinSql, xstrItemKigyoL_CD, xstrItemKigyoL_NM, xstrItemKigyoR_Disp, xstrItemTenpoNM) Then
+    If Not afInsertWork_KijiList_WithHibetsuSeisanKeikaku(xstrJoinSql, xstrItemKigyoL_CD, xstrItemKigyoL_NM, xstrItemKigyoR_Disp, xstrItemTenpoNM, xPdfType) Then
         Exit Function
     End If
     
    '管理対象=店内生産 のメニュー かつ未登録のメニューおよび生地食材をワークに登録
-    If Not afInsertWork_KijiList_WithoutHibetsuSeisanKeikaku(xstrJoinSql, xstrItemKigyoL_CD, xstrItemKigyoL_NM, xstrItemKigyoR_Disp, xstrItemTenpoNM) Then
+    If Not afInsertWork_KijiList_WithoutHibetsuSeisanKeikaku(xstrJoinSql, xstrItemKigyoL_CD, xstrItemKigyoL_NM, xstrItemKigyoR_Disp, xstrItemTenpoNM, xPdfType) Then
         Exit Function
     End If
     
@@ -655,7 +656,7 @@ Function afExpandRecipe_Menu()
 End Function
 
 
-Function afInsertWork_KijiList_WithHibetsuSeisanKeikaku(ByVal vstrJoinSql, ByVal vstrItemKigyoL_CD, ByVal vstrItemKigyoL_NM, ByVal vstrItemKigyoR_Disp, ByVal vstrItemTenpoNM)
+Function afInsertWork_KijiList_WithHibetsuSeisanKeikaku(ByVal vstrJoinSql, ByVal vstrItemKigyoL_CD, ByVal vstrItemKigyoL_NM, ByVal vstrItemKigyoR_Disp, ByVal vstrItemTenpoNM, ByVal vPdfType)
 '************************************************************************
 '*  関数名      : Function afInsertWork_KijiList_WithHibetsuSeisanKeikaku()
 '*  機能概要    : 生産計画入力の店内生産数>0となっているメニューおよび生産対象食材をワークに登録
@@ -727,7 +728,7 @@ Function afInsertWork_KijiList_WithHibetsuSeisanKeikaku(ByVal vstrJoinSql, ByVal
     xSql = xSql & ",TMP.仕入先名称"
     xSql = xSql & ",TMP.ﾒﾆｭｰCD"
     xSql = xSql & ",TMP.企業食材CD"
-    xSql = xSql & ",TMP.企業食材名称"
+    xSql = xSql & ",LEFT(TMP.企業食材名称, 40)"
     xSql = xSql & ",TMP.業者食材CD"
     xSql = xSql & ",TMP.入数"
     xSql = xSql & ",TMP.食材調理利用量"
@@ -831,7 +832,12 @@ Function afInsertWork_KijiList_WithHibetsuSeisanKeikaku(ByVal vstrJoinSql, ByVal
     xSql = xSql & " WHERE EXISTS "
     xSql = xSql & "(SELECT * FROM [MNT_生産管理ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
     xSql = xSql & " WHERE [MNT_生産管理ｺﾝﾄﾛｰﾙ].[企業CD] = 店舗使用食材.企業CD"
-    xSql = xSql & " AND [MNT_生産管理ｺﾝﾄﾛｰﾙ].[生地用大分類CD] = 店舗使用食材.大分類CD"
+    Select Case vPdfType
+    Case P_CON_PDF_TYPE_KIJI_LIST
+        xSql = xSql & " AND ',' + MNT_生産管理ｺﾝﾄﾛｰﾙ.生地用大分類CD + ',' like '%,' + Convert(Varchar, 店舗使用食材.大分類CD) + ',%'"
+    Case P_CON_PDF_TYPE_SHOKUZAI_LIST
+        xSql = xSql & " AND ',' + MNT_生産管理ｺﾝﾄﾛｰﾙ.食材発注用大分類CD + ',' like '%,' + Convert(Varchar, 店舗使用食材.大分類CD) + ',%'"
+    End Select
     xSql = xSql & ")"
     xSql = xSql & ") AS TMP"
     xSql = xSql & vstrJoinSql
@@ -854,7 +860,7 @@ Function afInsertWork_KijiList_WithHibetsuSeisanKeikaku(ByVal vstrJoinSql, ByVal
     
 End Function
 
-Function afInsertWork_KijiList_WithoutHibetsuSeisanKeikaku(ByVal vstrJoinSql, ByVal vstrItemKigyoL_CD, ByVal vstrItemKigyoL_NM, ByVal vstrItemKigyoR_Disp, ByVal vstrItemTenpoNM)
+Function afInsertWork_KijiList_WithoutHibetsuSeisanKeikaku(ByVal vstrJoinSql, ByVal vstrItemKigyoL_CD, ByVal vstrItemKigyoL_NM, ByVal vstrItemKigyoR_Disp, ByVal vstrItemTenpoNM, ByVal vPdfType)
 '************************************************************************
 '*  関数名      : Function afInsertWork_KijiList_WithoutHibetsuSeisanKeikaku()
 '*  機能概要    : 管理対象=店内生産 のメニュー かつ未登録のメニューおよび生地食材をワークに登録
@@ -926,7 +932,7 @@ Function afInsertWork_KijiList_WithoutHibetsuSeisanKeikaku(ByVal vstrJoinSql, By
     xSql = xSql & ",TMP.仕入先名称"
     xSql = xSql & ",TMP.ﾒﾆｭｰCD"
     xSql = xSql & ",TMP.企業食材CD"
-    xSql = xSql & ",TMP.企業食材名称"
+    xSql = xSql & ",LEFT(TMP.企業食材名称, 40)"
     xSql = xSql & ",TMP.業者食材CD"
     xSql = xSql & ",TMP.入数"
     xSql = xSql & ",TMP.食材調理利用量"
@@ -1021,7 +1027,12 @@ Function afInsertWork_KijiList_WithoutHibetsuSeisanKeikaku(ByVal vstrJoinSql, By
     xSql = xSql & " AND EXISTS "
     xSql = xSql & "(SELECT * FROM [MNT_生産管理ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
     xSql = xSql & " WHERE [MNT_生産管理ｺﾝﾄﾛｰﾙ].[企業CD] = 店舗使用食材.企業CD"
-    xSql = xSql & " AND [MNT_生産管理ｺﾝﾄﾛｰﾙ].[生地用大分類CD] = 店舗使用食材.大分類CD"
+    Select Case vPdfType
+    Case P_CON_PDF_TYPE_KIJI_LIST
+        xSql = xSql & " AND ',' + MNT_生産管理ｺﾝﾄﾛｰﾙ.生地用大分類CD + ',' like '%,' + Convert(Varchar, 店舗使用食材.大分類CD) + ',%'"
+    Case P_CON_PDF_TYPE_SHOKUZAI_LIST
+        xSql = xSql & " AND ',' + MNT_生産管理ｺﾝﾄﾛｰﾙ.食材発注用大分類CD + ',' like '%,' + Convert(Varchar, 店舗使用食材.大分類CD) + ',%'"
+    End Select
     xSql = xSql & ")"
     xSql = xSql & " AND NOT EXISTS "
     xSql = xSql & "(SELECT * FROM [SVC_生産計画発注ﾘｽﾄ] WITH(NOLOCK)"
@@ -1127,7 +1138,7 @@ Function afInsertWork_MochikomiList_WithHibetsuSeisanKeikaku(ByVal vstrJoinSql, 
     xSql = xSql & ",TMP.仕入先名称"
     xSql = xSql & ",TMP.ﾒﾆｭｰCD"
     xSql = xSql & ",TMP.企業食材CD"
-    xSql = xSql & ",TMP.企業食材名称"
+    xSql = xSql & ",LEFT(TMP.企業食材名称, 40)"
     xSql = xSql & ",TMP.業者食材CD"
     xSql = xSql & ",TMP.入数"
     xSql = xSql & ",TMP.食材調理利用量"
@@ -1292,7 +1303,7 @@ Function afInsertWork_MochikomiList_WithoutHibetsuSeisanKeikaku(ByVal vstrJoinSq
     xSql = xSql & ",TMP.仕入先名称"
     xSql = xSql & ",TMP.ﾒﾆｭｰCD"
     xSql = xSql & ",TMP.企業食材CD"
-    xSql = xSql & ",TMP.企業食材名称"
+    xSql = xSql & ",LEFT(TMP.企業食材名称, 40)"
     xSql = xSql & ",TMP.業者食材CD"
     xSql = xSql & ",TMP.入数"
     xSql = xSql & ",TMP.食材調理利用量"
@@ -1412,7 +1423,7 @@ Function afUpdateWork_DailyValue()
     For xIdx = 1 To 7
         xDateList(xIdx)     = cfIIf(xTemp <= apdateRangeDateTo, xTemp, "")
         Select Case apstrPdfType
-        Case P_CON_PDF_TYPE_KIJI_LIST
+        Case P_CON_PDF_TYPE_KIJI_LIST, P_CON_PDF_TYPE_SHOKUZAI_LIST
             xNouhinbi = cfFormatDateYMD(DateAdd("d", -1, xTemp))
         Case P_CON_PDF_TYPE_MOCHIKOMI_LIST
             xNouhinbi = xTemp
@@ -1483,7 +1494,7 @@ Function afUpdateWork_DailyValue()
             Exit For
         End If
         Select Case apstrPdfType
-        Case P_CON_PDF_TYPE_KIJI_LIST
+        Case P_CON_PDF_TYPE_KIJI_LIST, P_CON_PDF_TYPE_SHOKUZAI_LIST
             xNouhinbi = cfFormatDateYMD(DateAdd("d", -1, xDateList(xIdx)))
         Case P_CON_PDF_TYPE_MOCHIKOMI_LIST
             xNouhinbi = xDateList(xIdx)
@@ -1493,7 +1504,7 @@ Function afUpdateWork_DailyValue()
         xSql = ""
         xSql = xSql & "UPDATE [SVC_生産計画発注ﾘｽﾄ] SET"
         Select Case apstrPdfType
-        Case P_CON_PDF_TYPE_KIJI_LIST
+        Case P_CON_PDF_TYPE_KIJI_LIST, P_CON_PDF_TYPE_SHOKUZAI_LIST
             xSql = xSql & " [店内生産数" & xIdx & "] = NULLIF([C_日別生産計画F].[店内生産数], 0)"
             xSql = xSql & ",[発注数" & xIdx & "] = NULLIF([dbo].[fn_CalculateHasuuDecimal]([C_日別生産計画F].[店内生産数] * [SVC_生産計画発注ﾘｽﾄ].[食材調理利用量] / NULLIF([SVC_生産計画発注ﾘｽﾄ].[入数], 0), 2, 2), 0)"
         Case P_CON_PDF_TYPE_MOCHIKOMI_LIST
