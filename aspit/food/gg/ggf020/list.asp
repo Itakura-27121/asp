@@ -1,24 +1,23 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-
+<%
+'************************************************************************
+'*  ファイル名  : list.asp
+'*  機能概要    : 検索部を表示
+'*  備考        :
+'*  更新履歴    : 2002/02/28 Ver 001 版数を001とする  by 田代
+'*              : 2005/04/17 Ver 002 科目追加対応  by toho大森
+'*              : 2005/10/11 Rev 5.10.11 客注対応 by 安倍
+'*              : 2006/08/28 Rev 6.8.28 店舗内の別部門への振替が出来ない不具合に対応 by 山村
+'*              : Rev 21.12.27 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'************************************************************************
+%>
 <%
 '************************************************************************
 ' INCLUDE 
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
-<%
-'************************************************************************
-'*  ファイル名　　: list.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 検索部を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2002/02/28 Ver 001 版数を001とする  by 田代
-'*  更新履歴　　　: 2005/04/17 Ver 002 科目追加対応  by toho大森
-'*  更新履歴　　　: 2005/10/11 Rev 5.10.11 客注対応 by 安倍
-'*  更新履歴　　　: 2006/08/28 Rev 6.8.28 店舗内の別部門への振替が出来ない不具合に対応 by 山村
-'************************************************************************
-%>
 <html>
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
@@ -130,15 +129,14 @@ End Sub
 
 Sub asMakeHTML()
 '************************************************************************
-'*  関数名　　: Sub asMakeHTML() 
-'*  版数　　　: 001
-'*  機能概要　: HTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2002/02/28 Ver 001 版数を001とする  by 田代
-'*  更新履歴　: 2005/04/17 Ver 002 科目追加対応  by toho大森
-'*            : 2005/10/11 Rev 5.10.14 客注対応 by 安倍
+'*  関数名      : Sub asMakeHTML() 
+'*  機能概要    : HTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2002/02/28 Ver 001 版数を001とする  by 田代
+'*              : 2005/04/17 Ver 002 科目追加対応  by toho大森
+'*              : 2005/10/11 Rev 5.10.14 客注対応 by 安倍
+'*              : Rev 21.12.27 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Dim Idx
 %>
@@ -149,7 +147,7 @@ Dim Idx
     <form action="meisai.asp" method="post" name="frmSearch" target="fraMeisai" onsubmit="return false">
 	
 	<!--検索条件-->
-	<table width="540px" border="1" cellspacing="1" cellpadding="2" align="center"
+	<table width="580px" border="1" cellspacing="1" cellpadding="2" align="center"
 		bordercolor="<% = GG_TABLE_BORDERCOLOR %>"
 		bordercolordark="<% = GG_TABLE_BORDERCOLORDARK %>"
 		bordercolorlight="<% = GG_TABLE_BORDERCOLORLIGHT %>">
@@ -241,19 +239,19 @@ Dim Idx
 			</td>
 		</tr>
 	</table>
-	<table width="540px" border="1" cellspacing="1" cellpadding="0" align="center"
+	<table width="580px" border="1" cellspacing="1" cellpadding="2" align="center"
 		bordercolor="<% = GG_TABLE_BORDERCOLOR %>"
 		bordercolordark="<% = GG_TABLE_BORDERCOLORDARK %>"
-		bordercolorlight="<% = GG_TABLE_BORDERCOLORLIGHT %>">
+		bordercolorlight="<% = GG_TABLE_BORDERCOLORLIGHT %>" style="border-top: 0;">
 		<!-- 管理番号 -->
 		<tr>
-			<td nowrap width="80px" bgcolor="<% = GG_TABLE_TITLE %>">
+			<td nowrap width="80px" bgcolor="<% = GG_TABLE_TITLE %>" style="border-top: 0;">
 				<font color="white">管理番号</font>
 			</td>
-			<td nowrap width="100px" bgcolor="<% = GG_TABLE_FIELD %>">
+			<td nowrap width="100px" bgcolor="<% = GG_TABLE_FIELD %>" style="border-top: 0;">
 				<input type="text" style="width:100%;text-align:right" name="txtKanriNumber" maxlength="10">
 			</td>
-			<td nowrap width="270px" bgcolor="<% = GG_TABLE_FIELD %>" colspan="2">
+			<td nowrap width="270px" bgcolor="<% = GG_TABLE_FIELD %>" colspan="2" style="border-top: 0;">
 				<input type="radio" value="0" name="radKanriNumberSel" checked
 					onclick="frmSearch.radKanriNumberSel.value=this.value;">全て
 				<input type="radio" value="1" name="radKanriNumberSel"
@@ -261,7 +259,7 @@ Dim Idx
 				<input type="radio" value="2" name="radKanriNumberSel"
 					onclick="frmSearch.radKanriNumberSel.value=this.value;">管理番号無し
 			</td>
-			<td align="center" nowrap bgcolor="<% = GG_TABLE_FIELD %>" width="90px">
+			<td align="center" nowrap bgcolor="<% = GG_TABLE_FIELD %>" width="90px" style="border-top: 0;">
 				<input type="button" value="入力リセット" style="HEIGHT:20x; WIDTH:80px" id="reset1" name="btnReset"
 				onclick="reset();asSetKensu();afGetYoubi_From();afGetYoubi_To();
 				 csChgSecondListValue(frmSearch.selSakiBumon,frmSearch.selSakiTenpo.selectedIndex,null
