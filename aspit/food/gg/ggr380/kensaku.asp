@@ -9,12 +9,12 @@
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ﾌｧｲﾙ名　　　　: kesaku.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 検索画面を表示
-'*  備考　　　　　:
-'*  更新履歴      : 2011/04/07 Ver 001 版数を001とする  by oisi
-'*                : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
+'*  ファイル名  : kensaku.asp
+'*  機能概要    : 検索画面を表示
+'*  備考        :
+'*  更新履歴    : 2011/04/07 Ver 001 版数を001とする  by oisi
+'*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
+'*              : Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
     '■物流センター利用企業CD
     Const P_CON_BUTSURYU_KIGYO_CODE = "92005000"
@@ -606,13 +606,12 @@ End Function
 <%
 Sub asMakeHTML()
 '************************************************************************
-'*  関数名　　: Sub asMakeHTML() 
-'*  版数　　　: 001
-'*  機能概要　: HTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2011/04/07 Rev 11.4.7 新規作成  by oisi
+'*  関数名      : Sub asMakeHTML() 
+'*  機能概要    : HTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2011/04/07 Rev 11.4.7 新規作成  by oisi
+'*              : Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Dim xIdx
 %>
@@ -625,11 +624,11 @@ Dim xIdx
 <div id="divCalender" height="100%" align="center" style="z-index:3;position:absolute; top:0px; left:0px; background-color:white; width:350px; display:none;">
 </div>
 
-<div id="divMeisai">
+<div id="divMeisai" style="width: 700px; margin: 0 auto;">
 	<form action="crw.asp" method="POST" name="frmKensaku" onsubmit="return false">
+		<label style="font-size:100%;font-weight:bold;">■出力条件指定</label>
 		<!--検索条件ヘッダ-->
 		<table ALIGN="center" WIDTH="700px" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor="<% = BUYING_TABLE_BORDERCOLOR %>" bordercolordark="<% = GG_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = GG_TABLE_BORDERCOLORLIGHT %>">
-		<label style="font-size:100%;font-weight:bold;">■出力条件指定</label>
 		<colgroup>
 			<col width="110px">
 			<col width="490px">
@@ -915,11 +914,11 @@ Dim xIdx
 			</td>
 		</tr>
 		</table>
-		<table align="center" style="margin:10px;">
+		<div style="margin:10px 0 0 0; text-align: center;">
 			<input type="button" value="プレビュー" alt="プレビュー" style="WIDTH: 100px;" id="btnPreview" name="btnRunBatch" onclick="if(afChkPreview()){afPreview();}">
 			&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 			<input type="button" class="target_disabled" value="CSVダウンロード" alt="CSVダウンロード" style="WIDTH: 100px;" id="btnDownload" name="btnRunBatch" onclick="if(afChkPreview()){afDownload();}">
-		</table>
+		</div>
 		<input type="hidden" name="hidKigyoCd" value="<% = CStr(Session("wk_ComCD")) %>">
 		<input type="hidden" name="hidDaibunruiCd" value="<%=agintDaibunruiCd%>">
 		<input type="hidden" id="hidTaishoLimit" name="hidTaishoLimit" value="<%=Replace(Left(CStr(DateAdd("m",1,agstrSysDate)),8) & "01","/","")%>">
