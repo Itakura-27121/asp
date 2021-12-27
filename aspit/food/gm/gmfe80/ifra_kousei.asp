@@ -10,14 +10,14 @@
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : ifra_MenuBmn.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: メニュー価格を表示
-'*  備考　　　    :
-'*  更新履歴      : 2007/10/02 Ver 7.10.1 新規作成  by Iiduka
-'*  更新履歴      : 2008/10/09 Ver 8.10.9 複写時：サブメニュー取得のorder byに"順位"を追加  by M.Iiduka
-'*  更新履歴      : 2009/08/06 Ver 9.8.6  一列目の売価、原価が入っていない場合、税区分の表示が正常にされないバグ修正 by M.Iiduka
-'*                : Rev 19.6.18  No.18_055  宅配システム軽減税率対応(s-888)  by 力久
+'*  ファイル名  : ifra_kousei.asp
+'*  機能概要    : メニュー価格を表示
+'*  備考        :
+'*  更新履歴    : 2007/10/02 Ver 7.10.1 新規作成  by Iiduka
+'*              : 2008/10/09 Ver 8.10.9 複写時：サブメニュー取得のorder byに"順位"を追加  by M.Iiduka
+'*              : 2009/08/06 Ver 9.8.6  一列目の売価、原価が入っていない場合、税区分の表示が正常にされないバグ修正 by M.Iiduka
+'*              : Rev 19.6.18  No.18_055  宅配システム軽減税率対応(s-888)  by 力久
+'*              : Rev 21.12.27 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 <HTML>
@@ -481,14 +481,13 @@ end sub
 <%
 sub asCreateHTML()
 '************************************************************************
-'*  関数名　　: sub asCreateHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 詳細HTML作成
-'*  引数　　　: 無し
-'*  戻り値　　: 
-'*  備考　　　:
-'*  更新履歴  : 2007/10/02 Ver 7.10.1 新規作成  by Iiduka
-'*            : Rev 19.6.18  No.18_055  宅配システム軽減税率対応(s-888)  by 力久
+'*  関数名      : sub asCreateHTML() 
+'*  機能概要    : 詳細HTML作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2007/10/02 Ver 7.10.1 新規作成  by Iiduka
+'*              : Rev 19.6.18  No.18_055  宅配システム軽減税率対応(s-888)  by 力久
+'*              : Rev 21.12.27 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Dim xIdx
 Dim xIdx2
@@ -557,10 +556,12 @@ end if
 <!--
 //iframeの幅指定
 function asHeightSet(){
-	if(this["hidCount1"].value > 0 && this["hidCount2"].value > 0){
+    var xhidCount1 = document.getElementById("hidCount1");
+    var xhidCount2 = document.getElementById("hidCount2");
+	if(xhidCount1.value > 0 && xhidCount2.value > 0){
 		parent.document.getElementById('ifra_Kousei').height='357px';
 	}else{
-		if(this["hidCount1"].value == 0 && this["hidCount2"].value == 0){
+		if(xhidCount1.value == 0 && xhidCount2.value == 0){
 			parent.document.getElementById('ifra_Kousei').height='290px';
 		}else{
 			parent.document.getElementById('ifra_Kousei').height='331px';
@@ -588,16 +589,18 @@ var xCount;
 var xLoop;
 var xColumn;
 var xItem;
+    var xhidCount1 = document.getElementById("hidCount1");
+    var xhidCount2 = document.getElementById("hidCount2");
 	
 	if(xCopy!=""){
 		xItem=xCopy.split(",")
 			//項目数取得
-			xLoop=this["hidCount1"].value*this["hidCount2"].value
-			if(this["hidCount1"].value == 0){
-				xLoop = this["hidCount2"].value
+			xLoop=xhidCount1.value*xhidCount2.value
+			if(xhidCount1.value == 0){
+				xLoop = xhidCount2.value
 			}
-			if(this["hidCount2"].value == 0){
-				xLoop = this["hidCount1"].value
+			if(xhidCount2.value == 0){
+				xLoop = xhidCount1.value
 			}
 			if(xLoop==0){
 				xLoop = 1;
@@ -967,8 +970,8 @@ var xExit;
 				<input type="radio" name="radNewZeiKubun" value="2" onclick="" <%=xChecked2(2)%>>非課税
 			</td>
 		</tr>
-		<input type="hidden" name="hidCount1" value="<%=agintCount1%>">
-		<input type="hidden" name="hidCount2" value="<%=agintCount2%>">
+		<input type="hidden" name="hidCount1" id="hidCount1" value="<%=agintCount1%>">
+		<input type="hidden" name="hidCount2" id="hidCount2" value="<%=agintCount2%>">
 		<% 
 		xCount=0
 		if agintCount1 > 0 then 
