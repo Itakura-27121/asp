@@ -18,15 +18,15 @@
 </HEAD>
 <%
 '************************************************************************
-'*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: メニューマスタの明細表示
-'*  備考　　　　　:
-'*  更新履歴      : 2007/10/01 Ver 7.10.1 新規作成  by Iiduka
-'*  更新履歴      : 2008/07/25 Ver 8.7.25 予約日に設定がない場合、'0000/00/00'で登録  by M.Iiduka
-'*  更新履歴      : 2008/08/08 Ver 8.8.8  M_ﾒﾆｭｰ.予約日,新予約日には「開始日/予約日」を登録  by M.Iiduka
-'*  更新履歴      : 2009/06/01 Ver 9.6.1  予約日＜開始日、予約日>終了日チェック追加  by 土井
-'*                : Rev 19.6.18  No.18_055  宅配システム軽減税率対応(s-888)  by 力久
+'*  ファイル名  : meisai.asp
+'*  機能概要    : メニューマスタの明細表示
+'*  備考        :
+'*  更新履歴    : 2007/10/01 Ver 7.10.1 新規作成  by Iiduka
+'*              : 2008/07/25 Ver 8.7.25 予約日に設定がない場合、'0000/00/00'で登録  by M.Iiduka
+'*              : 2008/08/08 Ver 8.8.8  M_ﾒﾆｭｰ.予約日,新予約日には「開始日/予約日」を登録  by M.Iiduka
+'*              : 2009/06/01 Ver 9.6.1  予約日＜開始日、予約日>終了日チェック追加  by 土井
+'*              : Rev 19.6.18  No.18_055  宅配システム軽減税率対応(s-888)  by 力久
+'*              : Rev 21.12.27 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Const NAME_MAXLENGTH = "40"		
 
@@ -1158,14 +1158,13 @@ end sub
 <%
 Sub asShinkiHTML()
 '************************************************************************
-'*  関数名　　: asShinkiHTML
-'*  版数　　　: 001
-'*  機能概要　: ﾌｨｰﾙﾄﾞデータ取得
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴  : 2007/10/02 Ver 7.10.1 新規作成  by Iiduka
-'*            : Rev 19.6.18  No.18_055  宅配システム軽減税率対応(s-888)  by 力久
+'*  関数名      : asShinkiHTML
+'*  機能概要    : ﾌｨｰﾙﾄﾞデータ取得
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2007/10/02 Ver 7.10.1 新規作成  by Iiduka
+'*              : Rev 19.6.18  No.18_055  宅配システム軽減税率対応(s-888)  by 力久
+'*              : Rev 21.12.27 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Dim xIdx
 Dim xSql
@@ -1417,7 +1416,7 @@ function asSetMishiyo(xAllCount,xData,xName,xCount){
 			<tr height="">
 				<td colspan="2">
 					<iframe src="./ifra_Mishiyo.asp?intGyotaiCd=<%=agintGyotaiCd%>&intMenuCd=<%=agintMenuCd%>&hidMishiyoData=<%=Request("hidMishiyoData")%>&hidMishiyoCount=<%=Request("hidMishiyoCount")%>&hidPhase=<%=agintPhase%>"	
-					name="ifra_Mishiyo" scrolling="no" frameborder="0" width="725px" height="200px"　marginheight=0 marginwidth=0 framespacing=0>
+					name="ifra_Mishiyo" id="ifra_Mishiyo" scrolling="no" frameborder="0" width="725px" height="200px"　marginheight=0 marginwidth=0 framespacing=0>
 					</iframe>
 				</td>
 			</tr>
@@ -1469,13 +1468,12 @@ end sub
 <%
 Sub asMeisaiHTML()
 '************************************************************************
-'*  関数名　　: asMeisaiHTML
-'*  版数　　　: 001
-'*  機能概要　: 明細表示時のHTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴  : 2007/10/02 Ver 7.10.1 新規作成  by Iiduka
+'*  関数名      : asMeisaiHTML
+'*  機能概要    : 明細表示時のHTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2007/10/02 Ver 7.10.1 新規作成  by Iiduka
+'*              : Rev 21.12.27 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Dim apstrEnable
 	
@@ -1535,7 +1533,7 @@ Dim apstrEnable
 			<tr height="">
 				<td colspan="2">
 					<iframe src="./ifra_Mishiyo.asp?intGyotaiCd=<%=agintGyotaiCd%>&intMenuCd=<%=agintMenuCd%>&hidMishiyoData=<%=Request("hidMishiyoData")%>&hidMishiyoCount=<%=Request("hidMishiyoCount")%>&hidPhase=<%=agintPhase%>"
-					name="ifra_Mishiyo" scrolling="no" frameborder="0" width="725px" height="200px"　marginheight=0 marginwidth=0 framespacing=0>
+					name="ifra_Mishiyo" id="ifra_Mishiyo" scrolling="no" frameborder="0" width="725px" height="200px"　marginheight=0 marginwidth=0 framespacing=0>
 					</iframe>
 				</td>
 			</tr>
@@ -1590,14 +1588,13 @@ End sub
 <% 
 Sub asCommonHTML()
 '************************************************************************
-'*  関数名　　: asCommonHTML 
-'*  版数　　　: 001
-'*  機能概要　: 共通部のHTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴  : 2007/10/02 Ver 7.10.1 新規作成  by Iiduka
-'*            : Rev 19.6.18  No.18_055  宅配システム軽減税率対応(s-888)  by 力久
+'*  関数名      : asCommonHTML 
+'*  機能概要    : 共通部のHTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2007/10/02 Ver 7.10.1 新規作成  by Iiduka
+'*              : Rev 19.6.18  No.18_055  宅配システム軽減税率対応(s-888)  by 力久
+'*              : Rev 21.12.27 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Dim apintIdx
 Dim xChecked(7)
@@ -1837,7 +1834,7 @@ xListTaxSelectBox(1, 1) = "標準"
 		<td colspan="2">
 			<iframe src="./ifra_Kousei.asp?intGyotaiCd=<%=agintGyotaiCd%>&intGroupCd=<%=agintGroupCd%>&intBumonCd=<%=agintBumonCd%>&intMenuCd=<%=agintMenuCd%>&
 			strYoyakuDate=<%=agstrYoyakuDate%>&strCopy=<%=agstrCopyData%>&hidSubMenu=<%=Request("hidSubMenu")%>&hidSubMenuNum=<%=Request("hidSubMenuNum")%>&hidSubMenuAllCnt=<%=Request("hidSubMenuAllCnt")%>&hidPhase=<%=agintPhase%>&hidZeiKubun=<%=Request("hidZeiKubun")%>&hidNewZeiKubun=<%=Request("hidNewZeiKubun")%>"
-			name="ifra_Kousei" scrolling="auto" frameborder="0" width="725px" height="357px" marginheight=0 marginwidth=0 framespacing=0>
+			name="ifra_Kousei" id="ifra_Kousei" scrolling="auto" frameborder="0" width="725px" height="357px" marginheight=0 marginwidth=0 framespacing=0>
 			</iframe>
 		</td>
 	</tr>

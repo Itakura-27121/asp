@@ -10,12 +10,12 @@
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : ifra_MenuBmn.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 未使用店舗を表示
-'*  備考　　    　:
-'*  更新履歴      : 2007/10/06 Ver 7.10.1 新規作成  by Iiduka
-'*                : Rev 19.6.18  No.18_055  宅配システム軽減税率対応(s-888)  by 力久
+'*  ファイル名  : ifra_mishiyo.asp
+'*  機能概要    : 未使用店舗を表示
+'*  備考        :
+'*  更新履歴    : 2007/10/06 Ver 7.10.1 新規作成  by Iiduka
+'*              : Rev 19.6.18  No.18_055  宅配システム軽減税率対応(s-888)  by 力久
+'*              : Rev 21.12.27 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 <HTML>
@@ -33,11 +33,12 @@ history.forward();
 //iframeの幅指定
 function asHeightSet(){
 var xHeight;
+    var xhidCount = document.getElementById("hidCount");
 
-	if(this["hidCount"].value == 0){
+	if(xhidCount.value == 0){
 		parent.document.getElementById('ifra_Mishiyo').height='0px';
 	}else{
-		xHeight = this["hidCount"].value * 28 + 10;
+		xHeight = xhidCount.value * 28 + 10;
 		parent.document.getElementById('ifra_Mishiyo').height=xHeight;
 	}
 }
@@ -145,14 +146,13 @@ end sub
 <%
 sub asCreateHTML()
 '************************************************************************
-'*  関数名　　: sub asCreateHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 詳細HTML作成
-'*  引数　　　: 無し
-'*  戻り値　　: 
-'*  備考　　　:
-'*  更新履歴  : 2007/10/06 Ver 7.10.1 新規作成  by Iiduka
-'*            : Rev 19.6.18  No.18_055  宅配システム軽減税率対応(s-888)  by 力久
+'*  関数名      : sub asCreateHTML() 
+'*  機能概要    : 詳細HTML作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2007/10/06 Ver 7.10.1 新規作成  by Iiduka
+'*              : Rev 19.6.18  No.18_055  宅配システム軽減税率対応(s-888)  by 力久
+'*              : Rev 21.12.27 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Dim xIdx
 
@@ -174,7 +174,7 @@ Dim xIdx
 				</td></tr>
 				<% next %>	
 	</table>
-	<input name="hidCount" type="hidden" value="<%=agintMenuCnt%>">
+	<input name="hidCount" id="hidCount" type="hidden" value="<%=agintMenuCnt%>">
 	</body>
 </html>
 <%end sub%>
