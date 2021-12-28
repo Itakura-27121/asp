@@ -1,13 +1,15 @@
-<%@ Language=VBScript %><% Option Explicit %>
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<!-- Revision 21.12.27 -->
 <%
 '************************************************************************
-'*  ファイル名　  : default.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 初期画面を表示
-'*  備考　　　　　:
-'*  更新履歴　	  : 2007/10/18 Rev 001 新規作成  by 田村
-'*  更新履歴	　: 2008/06/16 Rev 8.6.16 複写登録ﾊﾞｸﾞ修正,識別番号を自動採番から手入力に変更 by 大庭
-'*  更新履歴	　: 2009/06/25 Rev 9.6.25 PF2次フェーズ対応 by 土井
+'*  ファイル名  : default.asp
+'*  機能概要    : 初期画面を表示
+'*  備考        :
+'*  更新履歴    : 2007/10/18 Rev 001 新規作成  by 田村
+'*              : 2008/06/16 Rev 8.6.16 複写登録ﾊﾞｸﾞ修正,識別番号を自動採番から手入力に変更 by 大庭
+'*              : 2009/06/25 Rev 9.6.25 PF2次フェーズ対応 by 土井
+'*              : Rev 21.12.27 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 <%
@@ -18,7 +20,6 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 
 <html>
-<!-- Revision 9.6.25 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

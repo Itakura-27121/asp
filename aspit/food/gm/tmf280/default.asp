@@ -1,13 +1,14 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
+<!--Revision 21.12.27 -->
 <%
 '************************************************************************
-'*  ファイル名　  : default.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 初期画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/01/09 Ver 001 版数を001とする  by 山村
-'*  　　　　　　　: 2011/08/23 Rev 11.8.23 新売上管理対応  by 橋本
+'*  ファイル名  : default.asp
+'*  機能概要    : 初期画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/01/09 Ver 001 版数を001とする  by 山村
+'*              : 2011/08/23 Rev 11.8.23 新売上管理対応  by 橋本
+'*              : Rev 21.12.27 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 <%
@@ -21,7 +22,6 @@
 	Call csIncludeCommonJavascriptHtmlHeader_ForOld()
 %>
 <html>
-<!--Revision 11.8.23 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
