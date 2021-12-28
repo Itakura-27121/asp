@@ -2,11 +2,12 @@
 
 <%
 '************************************************************************
-'*  モジュール名    : DaiChuBunruiSearch.asp
-'*  機能概要        : 食材分類検索レイヤー共通処理
-'*  備考            : 
-'*  更新履歴        : Rev 14.12.8   新規作成 by 末永
-'*                  : Rev 17.2.6  No.16_059 レシピPJ(調理工程表) レイヤータイトルの文言を変更 by 森川
+'*  ファイル名  : DaiChuBunruiSearch.asp
+'*  機能概要    : 食材分類検索レイヤー共通処理
+'*  備考        : 
+'*  更新履歴    : Rev 14.12.8   新規作成 by 末永
+'*              : Rev 17.2.6  No.16_059 レシピPJ(調理工程表) レイヤータイトルの文言を変更 by 森川
+'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 
 Sub csCreateDaiChuBunruiSearchLayerHtml_Param(ByVal vblnIsSecond)
@@ -17,6 +18,7 @@ Sub csCreateDaiChuBunruiSearchLayerHtml_Param(ByVal vblnIsSecond)
 '*  備考        :
 '*  更新履歴    : Rev 14.12.8   新規作成 by 末永
 '*              : Rev 17.2.6  No.16_059 レシピPJ(調理工程表) レイヤータイトルの文言を変更 by 森川
+'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Dim xSecond
 	xSecond = cfIIf(vblnIsSecond, "Second", "")
@@ -35,7 +37,7 @@ Dim xSecond
 		<form id="frmDaiChuBunruiSearch<% = xSecond %>" class="clearfix">
 			<table style="width:100%; float:left;">
 			<colgroup>
-				<col width="80px">
+				<col width="90px">
 				<col width="*">
 			</colgroup>
 			<tr>
