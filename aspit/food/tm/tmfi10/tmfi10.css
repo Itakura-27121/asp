@@ -1,15 +1,16 @@
 /************************************************************************
-'*  ファイル名: tmfi10.css
-'*  機能概要　: 固有スタイルシート
-'*  備考　　　:
-'*  更新履歴　: Rev11.6.10 新規作成 by 田坂
+'*  ファイル名  : tmfi10.css
+'*  機能概要    : 固有スタイルシート
+'*  備考        :
+'*  更新履歴    : Rev11.6.10 新規作成 by 田坂
+'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '***********************************************************************/
 div.divTouroku {
     background-color:white;
     margin-top: auto;
     margin-bottom: auto;
-    width:480px;
-    height:200px;
+    width:670px;
+    min-height:200px;
     top:20px;
     left:30px;
 }
@@ -18,10 +19,17 @@ div.divKensaku {
     background-color:white;
     margin-top: auto;
     margin-bottom: auto;
-    width:600px;
-    height:200px;
+    width:670px;
+    min-height:470px;
     top:20px;
     left:30px;
+}
+
+#divKensaku > .common_search_div_title,
+#divKensakuJouken,
+#search_tempo_divButtonBlock,
+#divKensakuKekka {
+    width: 650px;
 }
 
 .divScroll {
@@ -33,7 +41,7 @@ div.divKensaku {
 }
 
 table.tablewidth{
-	width: 500px;;
+	width: 600px;
 }
 
 table.tablemargin_top_0{
