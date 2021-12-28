@@ -11,9 +11,11 @@ Sub asCreateHtml_Meisai()
 '*  備考        :
 '*  更新履歴    : Rev 13.7.4   新規作成 by 佐藤
 '*              : Rev 14.7.2   No.13_023 アメイズ発注支援再構築・対応  by 吉村
+'*              : Rev 21.12.27 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Dim xTenpoRowspan
 Dim xTenpoSelectSize
+Dim xTenpoSelectHeight
 Dim xKigyoNm
 	If apintTenpoKbn = 1 Then
 		Select Case apintFcMode
@@ -21,10 +23,12 @@ Dim xKigyoNm
 			'通常ログイン・SVRログイン…企業セレクトなし・店舗セレクトあり
 			xTenpoRowspan	 = 9
 			xTenpoSelectSize = 18
+			xTenpoSelectHeight = 250
 		Case G_CON_FC_MODE_SEE, G_CON_FC_MODE_SER
 			'ＦＣジー・ＦＣザー…企業セレクトあり・店舗セレクトは次の行
 			xTenpoRowspan	 = 8
 			xTenpoSelectSize = 16
+			xTenpoSelectHeight = 220
 		End Select
 	Else
 		'店舗ログイン時…企業セレクトなし・店舗セレクトなし
@@ -78,7 +82,7 @@ Dim xKigyoNm
 		  店舗名<img src="<%= G_CON_IMG_ICON_SEARCH_GLASS%>" width="20px" height="20px">
 		</td>
 		<td rowspan="<%=xTenpoRowspan%>" class="cell_field cell_select_field">
-			<select id="idTenpoSelector" name="selTenpo" class="sel_100per" size="<%=xTenpoSelectSize%>" multiple>
+			<select id="idTenpoSelector" name="selTenpo" class="sel_100per" size="<%=xTenpoSelectSize%>" style="height:<%=xTenpoSelectHeight%>px" multiple>
 			</select>
 			<input type="hidden" id="idSelect_Tenpo_FlagNoSelect" name="Select_Tenpo_FlagNoSelect" value="1">
 			<input type="hidden" id="idSearch_Tenpo_LayerTop"  name="Search_Tenpo_LayerTop"  value="100">
@@ -175,7 +179,7 @@ Dim xKigyoNm
 			  店舗名<img src="<%= G_CON_IMG_ICON_SEARCH_GLASS%>" width="20px" height="20px">
 			</td>
 			<td rowspan="<%=xTenpoRowspan%>" class="cell_field cell_select_field">
-				<select id="idTenpoSelector" name="selTenpo" class="sel_100per" size="<%=xTenpoSelectSize%>" multiple>
+				<select id="idTenpoSelector" name="selTenpo" class="sel_100per" size="<%=xTenpoSelectSize%>" style="height:<%=xTenpoSelectHeight%>px" multiple>
 				</select>
 				<input type="hidden" id="idSelect_Tenpo_FlagNoSelect" name="Select_Tenpo_FlagNoSelect" value="1">
 				<input type="hidden" id="idSearch_Tenpo_LayerTop"  name="Search_Tenpo_LayerTop"  value="100">
