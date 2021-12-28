@@ -11,6 +11,7 @@ Sub asCreateHtml_Meisai()
 '*  備考        : 
 '*  更新履歴    : Rev 14.8.6 新規作成 by森川
 '*              : Rev 15.3.6 新在庫棚卸管理システム対応 by 森川
+'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 	Dim xIdx
 %>
@@ -65,8 +66,6 @@ End If
 	<table width="100%" class="tbl_radius tbl_shadow tbl_border">
 	<colgroup>
 		<col width="120px">
-		<col width="200px">
-		<col width="100px">
 		<col width="*">
 	</colgroup>
 	<% 
