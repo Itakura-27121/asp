@@ -2,13 +2,14 @@
 <!--#INCLUDE FILE="../../../food/ta/tar380/common_vbscript.asp"-->
 <%
 '************************************************************************
-'*  ﾌｧｲﾙ名		: kesaku.asp
+'*  ファイル名  : kesaku.asp
 '*  機能概要    : 検索画面を表示
-'*  備考		:
-'*  更新履歴　　: Rev 11.7.4 新規作成 by 池松
-'*      　      : Rev 15.6.4 <colgroup>廃止 by 田中
+'*  備考        :
+'*  更新履歴    : Rev 11.7.4 新規作成 by 池松
+'*              : Rev 15.6.4 <colgroup>廃止 by 田中
 '*              : Rev 16.5.23  [No.16_011] 検索条件制御(売上一部機能) by 江崎
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 
 '変数宣言
@@ -458,13 +459,14 @@ End Sub
 <%
 Sub asMakeSearchHTML()
 '************************************************************************
-'*  関数名　　: Sub asMakeSearchHTML() 
-'*  機能概要　: HTML文作成
-'*  引数　　　: 無し
-'*  備考　　　:
-'*  更新履歴　: Rev 11.7.4 新規作成  by 池松
-'*     　     : Rev 15.6.4 <colgroup>廃止 by 田中
-'*            : Rev 16.5.23  [No.16_011] 検索条件制御(売上一部機能) by 江崎
+'*  関数名      : Sub asMakeSearchHTML() 
+'*  機能概要    : HTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev 11.7.4 新規作成  by 池松
+'*              : Rev 15.6.4 <colgroup>廃止 by 田中
+'*              : Rev 16.5.23  [No.16_011] 検索条件制御(売上一部機能) by 江崎
+'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Dim xIdx
 Dim xHHTMLSta
@@ -560,7 +562,7 @@ Dim xValue
 		</td>
 <!-- ランク選択 -->
 		<td width="100px" class="common_search_cell_header">ランク選択</td>
-		<td width="278px" class="cell_field">
+		<td class="cell_field">
 		  <select size="1" name="selRankList" class="selNum8">
 		    <option value="NOSELECT" selected>選択なし</option>
 	        <option value="A" <% if apstrRank = "A" then %> selected <% end if %>>A</option>
@@ -580,8 +582,8 @@ Dim xValue
 %>
         </td>
 <!-- 出力区分 -->
-	    <td class="common_search_cell_header">出力区分</td>
-	    <td class='cell_field'>
+	    <td class="common_search_cell_header" style="border-bottom-width: 0px;">出力区分</td>
+	    <td class='cell_field' style="border-bottom-width: 0px;">
 		  <input type='radio' value='1' name='rdoTenpoTani' id='rdoTenpoTani_1' onclick='asKbnChange(0)' 
 				 <% If apintOutKbn = 1 Then %> checked <% End If %>>
 		    <label for='rdoTenpoTani_1'>地区別</label>
@@ -656,8 +658,8 @@ Dim xValue
 
 
 <!-- 出力順 -->
-		<td class="common_search_cell_header">出力順</td>
-		<td class="cell_field">
+		<td class="common_search_cell_header" style="border-top-width: 0px">出力順</td>
+		<td class="cell_field" style="border-top-width: 0px">
 		  <input type="radio" value="1" name="rdoSort" id="rdoSort_1" <% If apintSort = 1 Then %> checked <% End If %>>
 		    <label for="rdoSort_1">金額順</label> 
 		  <input type="radio" value="2" name="rdoSort" id="rdoSort_2" <% If apintSort = 2 Then %> checked <% End If %>>
@@ -699,13 +701,14 @@ End Sub
 <%
 Sub asMakeSearchJyokenHTML()
 '************************************************************************
-'*  関数名　　: Sub asMakeSearchJyokenHTML() 
-'*  機能概要　: HTML文作成(地区/業態/店舗部分)
-'*  引数　　　: 無し
-'*  備考　　　:
-'*  更新履歴　: Rev 11.7.4 新規作成  by 池松
-'*         　 : Rev 15.6.4 <colgroup>廃止 by 田中
-'*            : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*  関数名      : Sub asMakeSearchJyokenHTML() 
+'*  機能概要    : HTML文作成(地区/業態/店舗部分)
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev 11.7.4 新規作成  by 池松
+'*              : Rev 15.6.4 <colgroup>廃止 by 田中
+'*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Dim xColTitle
 Dim xMultipleSize
@@ -757,7 +760,7 @@ Dim xColHeight
 	      <td class="cell_field">
 	        <input type="hidden" id="idSelect_Chiku_InitValue" name="idSelect_Chiku_InitValue" value="<%=apstrChikuInit%>">
 	        <select id="idChikuSelector" name='selChikuList' class='sel_100per' 
-			        multiple size='<%=xMultipleSize%>'></select>
+			        multiple size='<%=xMultipleSize%>' style="height:83px"></select>
 	      </td>
 	    </tr>
 	    <tr>
@@ -781,7 +784,7 @@ Dim xColHeight
 	      <td class="cell_field">
 	        <input type="hidden" id="idSelect_Gyotai_InitValue" name="idSelect_Gyotai_InitValue" value="<%=apstrGyotaiInit%>">
 	        <select id="idGyotaiSelector" name='selGyotaiList' class='sel_100per' 
-			        multiple size='<%=xMultipleSize%>'></select>
+			        multiple size='<%=xMultipleSize%>' style="height:83px"></select>
 	      </td>
 	    </tr>
 	    <tr>
@@ -808,7 +811,7 @@ Dim xColHeight
 	      <td class="cell_field">
 	        <input type="hidden" id="idSelect_Tenpo_InitValue" name="Select_Tenpo_InitValue" value="<%=apstrTenpoInit%>">
 	        <select id="idTenpoSelector" name='selTenpoList' class='sel_100per' 
-			        multiple size='<%=xMultipleSizeTenpo%>'></select>
+			        multiple size='<%=xMultipleSizeTenpo%>' style="height:83px"></select>
 	      </td>
 	    </tr>
 	    <tr>
@@ -831,13 +834,14 @@ End Sub
 <%
 Sub asMakeSearchHTMLForTenpo()
 '************************************************************************
-'*  関数名　　: Sub asMakeSearchHTMLForTenpo() 
-'*  機能概要　: HTML文作成(店舗ﾛｸﾞｲﾝ時用)
-'*  引数　　　: 無し
-'*  備考　　　:
-'*  更新履歴　: Rev 11.7.4 新規作成  by 池松
-'*     　     : Rev 15.6.4 <colgroup>廃止 by 田中
-'*            : Rev 16.5.23  [No.16_011] 検索条件制御(売上一部機能) by 江崎
+'*  関数名      : Sub asMakeSearchHTMLForTenpo() 
+'*  機能概要    : HTML文作成(店舗ﾛｸﾞｲﾝ時用)
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev 11.7.4 新規作成  by 池松
+'*              : Rev 15.6.4 <colgroup>廃止 by 田中
+'*              : Rev 16.5.23  [No.16_011] 検索条件制御(売上一部機能) by 江崎
+'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Dim xIdx
 Dim xHHTMLSta
@@ -1002,7 +1006,7 @@ Dim xValue
 <!-- ランク選択 -->
 	  <tr>
 		<td width="100px" class="common_search_cell_header">ランク選択</td>
-		<td width="278px" class="cell_field">
+		<td class="cell_field">
 		  <select size="1" name="selRankList" class="selNum8">
 		    <option value="NOSELECT" selected>選択なし</option>
 	        <option value="A" <% if apstrRank = "A" then %> selected <% end if %>>A</option>
