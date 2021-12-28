@@ -2,23 +2,25 @@
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
-'*	ファイル名		: download_View2.asp
-'*	機能概要		: 入荷予定・実績ダウンロード：ダウンロード画面HTML出力asp(ダウンロード実行画面)
-'*	備考			: 
-'*	更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
-'*                  : Rev 14.2.13 複数便対応 by 森川
-'*                  : Rev 14.5.15  部門なしでも画面表示対応 by 福岡
+'*  ファイル名  : download_View2.asp
+'*  機能概要    : 入荷予定・実績ダウンロード：ダウンロード画面HTML出力asp(ダウンロード実行画面)
+'*  備考        : 
+'*  更新履歴    : Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'*              : Rev 14.2.13 複数便対応 by 森川
+'*              : Rev 14.5.15  部門なしでも画面表示対応 by 福岡
+'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 
 Sub asCreateDownloadHtml_Execute()
 '************************************************************************
-'*	関数名			: Sub asCreateDownloadHtml_Execute
-'*	機能概要		: ダウンロード実行画面のHTML出力
-'*	引数			: なし
-'*	備考			:
-'*  更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
-'*                  : Rev 14.2.13  複数便対応 by 森川
-'*                  : Rev 14.5.15  部門なしでも画面表示対応 by 福岡
+'*  関数名      : Sub asCreateDownloadHtml_Execute
+'*  機能概要    : ダウンロード実行画面のHTML出力
+'*  引数        : なし
+'*  備考        :
+'*  更新履歴    : Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'*              : Rev 14.2.13  複数便対応 by 森川
+'*              : Rev 14.5.15  部門なしでも画面表示対応 by 福岡
+'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Dim xRowCount
 	If apblnIsError Then
@@ -57,7 +59,7 @@ Dim xRowCount
 		</td>
 		<td class="cell_field">
 			<span id="status_0" style="color: blue;"><marquee scrollamount="10">～現在データ出力中～　処理終了までしばらくお待ち下さい</marquee></span>
-			<span id="status_100" style="display: none; color: red;">ダウンロードファイルの抽出が完了しました。<br>下のリンクを右クリックして「対象をファイルに保存」を選択して下さい。 </span>
+			<span id="status_100" style="display: none; color: red;">ダウンロードファイルの抽出が完了しました。<br>下のリンクを右クリックして「<% = cfGetSaveCommandName() %>」を選択して下さい。 </span>
 			<span id="status_998" style="display: none; color: blue;">対象データは存在しませんでした</span>
 			<span id="status_999" style="display: none; color: red;"><% = MSG_ERR001 %></span>
 			<span id="status_9999" style="display: none; color: red;">非同期通信に失敗しました</span>

@@ -2,11 +2,11 @@
 
 <%
 '************************************************************************
-'*  ファイル名	: download_html.asp
-'*  版数		: 001
-'*  機能概要	: ダウンロード時初期表示処理
-'*  備考		: 
+'*  ファイル名  : download_html.asp
+'*  機能概要    : ダウンロード時初期表示処理
+'*  備考        : 
 '*  更新履歴    : Rev 16.2.16  No.15_021 生産管理(ベーカリー店舗内向け) 新規作成 by 末永
+'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 
@@ -31,11 +31,12 @@ End Sub
 
 Sub asCreateHtml_DownloadMeisai()
 '************************************************************************
-'*	関数名			: Sub asCreateHtml_DownloadMeisai
-'*	機能概要		: ダウンロード実行画面の明細HTML
-'*	引数			: なし
-'*	備考			:
-'*  更新履歴		: Rev 14.10.22  新規作成 by 末永
+'*  関数名      : Sub asCreateHtml_DownloadMeisai
+'*  機能概要    : ダウンロード実行画面の明細HTML
+'*  引数        : なし
+'*  備考        :
+'*  更新履歴    : Rev 14.10.22  新規作成 by 末永
+'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 <form action="./default.asp" method="post" id="frmConfig" name="frmConfig" target="_self" onsubmit="return false">
@@ -51,7 +52,7 @@ Sub asCreateHtml_DownloadMeisai()
 		</td>
 		<td class="cell_field">
 			<span id="status_0" style="color: blue;"><marquee scrollamount="10">～現在データ出力中～　処理終了までしばらくお待ち下さい</marquee></span>
-			<span id="status_100" style="display: none; color: red;">ダウンロードファイルの抽出が完了しました。<br>下のリンクを右クリックして「対象をファイルに保存」を選択して下さい。 </span>
+			<span id="status_100" style="display: none; color: red;">ダウンロードファイルの抽出が完了しました。<br>下のリンクを右クリックして「<% = cfGetSaveCommandName() %>」を選択して下さい。 </span>
 			<span id="status_998" style="display: none; color: blue;">対象データは存在しませんでした</span>
 			<span id="status_999" style="display: none; color: red;"><% = MSG_ERR001 %></span>
 			<span id="status_9999" style="display: none; color: red;">非同期通信に失敗しました</span>
