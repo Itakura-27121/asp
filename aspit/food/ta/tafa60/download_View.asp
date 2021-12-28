@@ -2,27 +2,29 @@
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
-'*	ファイル名		: download_View.asp
-'*	機能概要		: 売上データダウンロード：ダウンロード画面HTML出力asp
-'*	備考			: 
-'*  更新履歴		: Rev 13.7.22  新規作成 by 佐藤
-'*          		: Rev 16.8.18  No.16_021 売上データダウンロードの汎用項目追加（#218）by 藤本
-'*                  : Rev 17.2.3   No.16_071 売上データダウンロード検索条件制御 by 江崎
-'*                  : Rev 17.3.24  No.16_083 TECPOS 客層別売上集信対応 by 江崎
-'*                  : Rev 18.7.24  No.18_034 売上データダウンロード項目追加の件②(s-853) by 松尾み
+'*  ファイル名  : download_View.asp
+'*  機能概要    : 売上データダウンロード：ダウンロード画面HTML出力asp
+'*  備考        : 
+'*  更新履歴    : Rev 13.7.22  新規作成 by 佐藤
+'*              : Rev 16.8.18  No.16_021 売上データダウンロードの汎用項目追加（#218）by 藤本
+'*              : Rev 17.2.3   No.16_071 売上データダウンロード検索条件制御 by 江崎
+'*              : Rev 17.3.24  No.16_083 TECPOS 客層別売上集信対応 by 江崎
+'*              : Rev 18.7.24  No.18_034 売上データダウンロード項目追加の件②(s-853) by 松尾み
+'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 
 Sub asCreateDownloadHtml()
 '************************************************************************
-'*	関数名			: Sub asCreateDownloadHtml
-'*	機能概要		: ダウンロード画面のHTML出力
-'*	引数			: 無し
-'*	備考			:
-'*  更新履歴		: Rev 13.7.22  新規作成 by 佐藤
-'*          		: Rev 16.8.18  No.16_021 売上データダウンロードの汎用項目追加（#218）by 藤本
-'*                  : Rev 17.2.3   No.16_071 売上データダウンロード検索条件制御 by 江崎
-'*                  : Rev 17.3.24  No.16_083 TECPOS 客層別売上集信対応 by 江崎
-'*                  : Rev 18.7.24  No.18_034 売上データダウンロード項目追加の件②(s-853) by 松尾み
+'*  関数名      : Sub asCreateDownloadHtml
+'*  機能概要    : ダウンロード画面のHTML出力
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev 13.7.22  新規作成 by 佐藤
+'*              : Rev 16.8.18  No.16_021 売上データダウンロードの汎用項目追加（#218）by 藤本
+'*              : Rev 17.2.3   No.16_071 売上データダウンロード検索条件制御 by 江崎
+'*              : Rev 17.3.24  No.16_083 TECPOS 客層別売上集信対応 by 江崎
+'*              : Rev 18.7.24  No.18_034 売上データダウンロード項目追加の件②(s-853) by 松尾み
+'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 <html>
@@ -293,7 +295,7 @@ Dim xIdx
 				<td class="cell_header_search ChikuSearchAreaOpener">
 					地区名
                     <img src="<% cwStr(G_CON_IMG_ICON_SEARCH_ICON_TA) %>" style="vertical-align: middle;width:40px;height:20px;">
-                    <input type="hidden" class="Id_SelectBox" value="idTenpoSelector" />
+                    <input type="hidden" class="Id_SelectBox" value="idChikuSelector" />
 					<input type="hidden" class="LayerTop" value="" />
 					<input type="hidden" class="LayerLeft" value="100" />
 				</td>
