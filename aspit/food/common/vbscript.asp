@@ -1,4 +1,4 @@
-<!-- Rev 21.12.3 vbscript.asp -->
+<!-- Rev 21.12.28 vbscript.asp -->
 <%
 '************************************************************************
 '*  モジュール名    : vbScript汎用関数
@@ -66,6 +66,7 @@
 '*                  : Rev 18.4.12  No.17_081 新サーバー移行作業 (s-823) [Z_ログオン情報].[Session_UserName]のデータ型をnvarchar(255)に修正対応 by 吉村
 '*                  : Rev 20.10.27 No.33 【インテック様案件】メニュー刷新に伴うリダイレクト処理追加（s-982） by 鈴木
 '*                  : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
+'*                  : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 
 function cfSessionChk()
@@ -4627,5 +4628,24 @@ On Error Resume Next
 	If Err.Number<>0 Then
 		cfHtmlEnc = vStr
 	End If
+End Function
+
+
+Function cfGetSaveCommandName()
+'************************************************************************
+'*  関数名      : Function cfGetSaveCommandName
+'*  機能概要    : 保存コマンド名称を取得する
+'*  引数        : 無し
+'*  戻り値      : 保存コマンド名称
+'*  備考        : 
+'*  更新履歴    : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'************************************************************************
+    Dim xUserAgent
+    xUserAgent = Request.ServerVariables("HTTP_USER_AGENT")
+    If InStr(xUserAgent,"MSIE") Or InStr(xUserAgent,"Trident") Then
+        cfGetSaveCommandName = "対象をファイルに保存"
+    Else
+        cfGetSaveCommandName = "名前を付けてリンク先を保存"
+    End If
 End Function
 %>

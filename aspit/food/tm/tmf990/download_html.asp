@@ -2,22 +2,23 @@
 
 <%
 '************************************************************************
-'*  ファイル名	: download_html.asp
-'*  版数		: 001
-'*  機能概要	: ダウンロード時初期表示処理
-'*  備考		: 
+'*  ファイル名  : download_html.asp
+'*  機能概要    : ダウンロード時初期表示処理
+'*  備考        : 
 '*  更新履歴    : Rev 16.1.12 No.15_041 メニューマスタアップロード機能統合 by 佐藤
+'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 
 <%
 Sub asCreateHtml_Download()
 '************************************************************************
-'*	関数名			: Sub asCreateHtml_Download
-'*	機能概要		: ダウンロード実行画面のHTML出力
-'*	引数			: なし
-'*	備考			:
-'*  更新履歴        : Rev 16.1.12 No.15_041 メニューマスタアップロード機能統合 by 佐藤
+'*  関数名      : Sub asCreateHtml_Download
+'*  機能概要    : ダウンロード実行画面のHTML出力
+'*  引数        : なし
+'*  備考        :
+'*  更新履歴    : Rev 16.1.12 No.15_041 メニューマスタアップロード機能統合 by 佐藤
+'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 	
 	'戻るボタンクリック時サブミットフォーム
@@ -40,7 +41,7 @@ Sub asCreateHtml_Download()
 		</td>
 		<td class="cell_field">
 			<span id="status_0" style="color: blue;"><marquee scrollamount="10">～現在データ出力中～　処理終了までしばらくお待ち下さい</marquee></span>
-			<span id="status_1" style="display: none; color: red;">ダウンロードファイルの抽出が完了しました。<br>下のリンクを右クリックして「対象をファイルに保存」を選択して下さい。 </span>
+			<span id="status_1" style="display: none; color: red;">ダウンロードファイルの抽出が完了しました。<br>下のリンクを右クリックして「<% = cfGetSaveCommandName() %>」を選択して下さい。 </span>
 			<span id="status_3" style="display: none; color: blue;">対象データは存在しませんでした</span>
 			<span id="status_2" style="display: none; color: blue;">対象データの取得に失敗しました</span>
 			<span id="status_999" style="display: none; color: red;"><% = MSG_ERR001 %></span>
