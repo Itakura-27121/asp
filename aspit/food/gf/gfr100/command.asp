@@ -1,12 +1,13 @@
-<%@ Language=VBScript %><% Option Explicit %>
+<%@ Language=VBScript %>
+<% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: コマンド画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2002/03/01 Ver 001 版数を001とする  by 宮城
-'*             　 : 2010/05/17 Rev10.5.17 閉店店舗対応、ｼﾞｰ、ｻﾞｰ、SVR対応、SVF化対応 by 宮本
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2002/03/01 Ver 001 版数を001とする  by 宮城
+'*              : 2010/05/17 Rev10.5.17 閉店店舗対応、ｼﾞｰ、ｻﾞｰ、SVR対応、SVF化対応 by 宮本
+'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 <%
@@ -27,34 +28,39 @@
 	//ブラウザの戻るボタンを無効化
 	history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afPreview1()
 {
-	if (imgKensaku.disabled==false){
+	if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/preview_on.gif";
 	}
 }
 function afPreview2()
 {
-	if (imgKensaku.disabled==false){
+	if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/preview.gif";
 	}
 }
 function imgMenu1()
 {
-document.imgMenu.src="../images/menu_on.gif";
+    document.imgMenu.src="../images/menu_on.gif";
 }
 function imgMenu2()
 {
-document.imgMenu.src="../images/menu.gif";
+    document.imgMenu.src="../images/menu.gif";
 }
 function imgTop1()
 {
-document.imgTop.src="../images/top_on.gif";
+    document.imgTop.src="../images/top_on.gif";
 }
 function imgTop2()
 {
-document.imgTop.src="../images/top.gif";
+    document.imgTop.src="../images/top.gif";
 }
 function afAskEnd()
 {
@@ -62,10 +68,21 @@ function afAskEnd()
 	<% csAskEnd "売上総利益報告書（店舗・週別）" %>
 	return true;
 }
-
+function asOnClickPreview() {
+    if (afIsEnabled(document.imgKensaku)) {
+        imgKensaku.setAttribute("disabled", true);
+        imgKensaku.src="../images/preview_disable.gif";
+        if (parent.fraKensaku.afNengetuChk()) {
+            afPreview();
+        } else {
+            imgKensaku.removeAttribute("disabled");
+            imgKensaku.src="../images/preview.gif";
+        }
+    }
+}
 function afPreview()
 {
-		imgKensaku.disabled=true;
+		imgKensaku.setAttribute("disabled", true);
 		imgKensaku.src="../images/preview_disable.gif";
 		parent.fraKensaku.frmKensaku.action='../gfr100/crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
 		parent.fraKensaku.cfGetChangeSyucd(eval(parent.fraKensaku.frmKensaku.Taisho_Year.value)-eval(parent.fraKensaku.frmKensaku.hidNendoFlg.value),1,'aaa',1);
@@ -87,7 +104,7 @@ function afPreview()
  		<tr><td nowrap align="center">
 			<a href="command.asp#" target="_self" onMouseOver="afPreview1()" onMouseOut="afPreview2()">
 			<img src="../images/preview.gif" name="imgKensaku" alt="プレビュー" 
-				onclick="if(parent.fraKensaku.afNengetuChk()){afPreview();}" border="0" width="90" height="18"></a></td>
+				onclick="asOnClickPreview()" border="0" width="90" height="18"></a></td>
 		</tr>
 
 		<!--ﾒﾆｭｰに戻るボタン(使用可)-->

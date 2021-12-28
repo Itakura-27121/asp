@@ -2,14 +2,12 @@
 <% option explicit%>
 <%
 '************************************************************************
-'*  関数名　　: crw.asp() 
-'*  版数　　　: 001
-'*  機能概要　: レポート表示
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2002/03/01 Ver 001 版数を001とする  by 宮城		
-'*            : 2010/05/17 Rev10.5.17 閉店店舗対応、ｼﾞｰ、ｻﾞｰ、SVR対応、SVF化対応 by 宮本
+'*  ファイル名  : crw.asp
+'*  機能概要    : レポート表示
+'*  備考        :
+'*  更新履歴    : 2002/03/01 Ver 001 版数を001とする  by 宮城
+'*              : 2010/05/17 Rev10.5.17 閉店店舗対応、ｼﾞｰ、ｻﾞｰ、SVR対応、SVF化対応 by 宮本
+'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 
 Response.Buffer = TRUE 
@@ -37,7 +35,7 @@ Dim iWhichRpt
 history.forward();
 
 function ajPrevOK(){
-	parent.fraCommand.imgKensaku.disabled=false;
+	parent.fraCommand.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.imgKensaku.src="../images/preview.gif";
 }
 
