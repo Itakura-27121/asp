@@ -7,6 +7,7 @@
 %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
+<!--#INCLUDE FILE="../../common/vbscript.asp"-->
 <!--#INCLUDE FILE="./apcommon.asp"-->
 <%
 '************************************************************************
@@ -17,6 +18,7 @@
 '*              : Rev 12.2.1 出荷確定ﾌﾗｸﾞを追加 by 神田
 '*              : Rev 13.1.29 納品先追加対応(広島駅弁当) by 福岡
 '*              : Rev 13.9.17 食材特殊フォーマット使用フラグが"2"の場合のバグ対応 by 鈴木
+'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 <html>
@@ -852,6 +854,7 @@ Sub asMakeHTML_OutputFlieList
 '*  戻り値      : 無し
 '*  備考        :
 '*  更新履歴    : 2013/01/29 Ver 001 版数を001とする  by 福岡
+'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Dim xIdx
 Dim xFileNm
@@ -859,7 +862,7 @@ Dim xFileNm
 %>
 <body onunload="ajWindowClose();">
 	<center>
-	<P><font color="red"><b>ダウンロードファイル名のリンクを右クリックして「対象をファイルに保存」を選択して下さい。</b></font>
+	<P><font color="red"><b>ダウンロードファイル名のリンクを右クリックして「<% = cfGetSaveCommandName() %>」を選択して下さい。</b></font>
 	</center>
 	<br>
 	<table ALIGN="center" WIDTH="350px" BORDER="1" CELLSPACING="1" CELLPADDING="0" bordercolor="<% = PURCHASE_TABLE_BORDERCOLOR %>" bordercolordark="<% = PURCHASE_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = PURCHASE_TABLE_BORDERCOLORLIGHT %>">
