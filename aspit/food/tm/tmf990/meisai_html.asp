@@ -10,6 +10,7 @@ Sub asCreateHtml_Meisai()
 '*  引数        : なし
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.12 No.15_041 メニューマスタアップロード機能統合 by 佐藤
+'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 
 '--------------------------------------------------
@@ -35,7 +36,7 @@ Call asCreateHtml_Common_Message
 ' レイヤー
 '--------------------------------------------------
 %>
-<div id="idUploadHistoryLayer" class="PopupWrapper" style="width: 800px;">
+<div id="idUploadHistoryLayer" class="PopupWrapper" style="width: 840px;">
 	<img src="<% = G_CON_IMG_BTN_CLOSE_LAYER %>" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
 	<div class="divTitleBox1">
 		<div class="divTitleBox2">
