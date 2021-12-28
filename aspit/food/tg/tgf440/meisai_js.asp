@@ -717,6 +717,7 @@ function afGetYoubi_T() {
 '*	引数        : 
 '*	備考        : 
 '*  更新履歴    : Rev 13.10.8 新規作成 by 安田
+'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 function asChangeDate() {
@@ -724,10 +725,10 @@ function asChangeDate() {
 	var xDateF
 	
 	switch ($("input[name=rdoHaikibiShitei]:checked").val()) {
-	//0:月度
 	case "0":
-		$("#idHaikibi_To").attr("disabled", "true");
-		$("#idHaikibi_From").attr("disabled", "true");
+    	//0:単日指定
+		$("#idHaikibi_To select, #idHaikibi_To input").prop("disabled", true);
+		$("#idHaikibi_From ").css("visibility", "hidden");
 		$("#idCalenderTo_T").css("display","");
 		$("#idCalenderTo").css("display","none");
 			
@@ -735,11 +736,10 @@ function asChangeDate() {
 		afGetYoubi_F();
 		break;
 		
-	//1:日付範囲
 	case "1":
-
-		$("#idHaikibi_From").removeAttr("disabled");
-		$("#idHaikibi_To").removeAttr("disabled");
+    	//1:範囲指定
+		$("#idHaikibi_To select, #idHaikibi_To input").prop("disabled", false);
+		$("#idHaikibi_From").css("visibility", "visible");
 		$("#idCalenderTo").css("display","");
 		$("#idCalenderTo_T").css("display","none");	
 			
