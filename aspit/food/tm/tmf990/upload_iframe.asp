@@ -16,9 +16,10 @@
 
 <%
 '************************************************************************
-'*  ファイル名	: upload_iframe.asp
-'*  機能概要	: アップロード用インラインフレーム
+'*  ファイル名  : upload_iframe.asp
+'*  機能概要    : アップロード用インラインフレーム
 '*  更新履歴    : Rev 16.1.12 No.15_041 メニューマスタアップロード機能統合 by 佐藤
+'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
     Dim aplngTani
     Dim aplngTaisho
@@ -65,6 +66,7 @@ Sub asMainHtml()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 16.1.12 No.15_041 メニューマスタアップロード機能統合 by 佐藤
+'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************	
     Dim xIdx
 
@@ -96,7 +98,7 @@ Call asCreateJavascriptHtml_UploadIframe
                 <td>：<%=apstrMenuMsg%></td>
             </tr>
         </table>
-        <table style ="width:760px;">
+        <table style ="width:800px;">
             <tr>
                 <td width="340px">
                     <table class="tbl_radius tbl_shadow tbl_border" style="width:340px;"> 
