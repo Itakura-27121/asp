@@ -1,8 +1,15 @@
 <%@ Language=VBScript %>
 <%Option Explicit%>
-<%Response.Buffer = True%>
 <%
+Response.Buffer = True
 Response.Charset = "Shift_JIS"
+'************************************************************************
+'*  ファイル名  : crw.asp
+'*  機能概要    : ﾌﾟﾚﾋﾞｭｰ画面作成
+'*  備考        : 
+'*  更新履歴    : Rev 11.8.4 新規作成 by 神田
+'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'************************************************************************
 
 Dim fName
 Dim bRunSuccess
@@ -13,15 +20,6 @@ Dim bHeaderAdded
 '************************************************************************
 %>
 <!--#INCLUDE FILE="common.asp"-->
-<%
-'************************************************************************
-'*  ファイル名　　: crw.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: ﾌﾟﾚﾋﾞｭｰ画面作成
-'*  備考　　　　　: 
-'*  更新履歴　　　: Rev 11.8.4 新規作成 by 神田
-'************************************************************************
-%>
 
 <%
 '■変数宣言
@@ -1927,11 +1925,12 @@ End Sub
 <%
 Sub asCreateHtml_Meisai()
 '************************************************************************
-'*  関数名　　　: Sub asCreateHtml_Meisai()
-'*  機能概要　　: 明細画面のHTML作成
-'*  引数　　　　: 無し
-'*  備考　　　　: 
-'*  更新履歴　　: Rev 11.8.4 新規作成 by 神田
+'*  関数名      : Sub asCreateHtml_Meisai()
+'*  機能概要    : 明細画面のHTML作成
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 11.8.4 新規作成 by 神田
+'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Dim xIdx
 Dim xTaishoubi
@@ -1954,7 +1953,7 @@ Dim xKeiName
 	End If
 %>
 <!-- 明細 -->
-<table class="tbl_radius tbl_shadow tbl_center tableMeisai" width="1140px" style="margin:5px;">
+<table class="tbl_radius tbl_shadow tbl_center tableMeisai" width="1160px" style="min-width: 1160px; margin:5px;">
 <colgroup>
 	<col width="40px" nowrap><%'売上日%>
 	<col width="25px" nowrap><%'曜日%>
