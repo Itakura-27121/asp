@@ -1,8 +1,8 @@
 <%@ Language=VBScript %><% Option Explicit %>
+<!--Revision 22.1.4-->
 <%
 '************************************************************************
 '*  ファイル名　  : default.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: 初期画面を表示
 '*  備考　　　　　:
 '*  更新履歴　	 : 2001/08/20 Ver 001 版数を001とする  by 宮城
@@ -12,6 +12,7 @@
 '*  　　　　		 : 2002/06/19 Rev 2.5.1 食事回数追加  by 中本
 '*  　　　　		 : 2002/10/10 Rev 2.6.1 食事削除＆店舗起動時の社員非表示対応(トリドール対応)  by 宮城
 '*  　　　　	   　: 2010/03/01 Rev 10.3.1 帳票SVR化対応、閉店対応 by 大庭
+'*  　　　　	   　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -21,7 +22,6 @@
 %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
 	<html>
-	<!--Revision 10.3.1-->
 	<head>
 	<meta HTTP-EQUIV="Content-Type" content="text/html; charset=x-sjis">
 	<meta name="GENERATOR" content="Microsoft Visual Studio 6.0">

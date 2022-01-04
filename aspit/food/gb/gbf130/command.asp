@@ -9,10 +9,10 @@
 <%
 '************************************************************************
 '*  ファイル名	: command.asp
-'*  版数			: 001
 '*  機能概要		: コマンドフレームを表示
 '*  備考			:
 '*  更新履歴		: 2003/07/25 Ver 001 版数を001とする  by 藤田
+'*  　　　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
@@ -24,6 +24,11 @@
 <!--
 //ブラウザの戻るボタンを無効化
 history.forward();
+
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
 
 //コマンドボタン動作処理
 function imgMenu1()
@@ -64,6 +69,15 @@ function afAskEnd()
 	<% csAskEnd "勤怠予定アップロード" %>
 	return true;
 }
+function asOnClickDL()
+{
+    //ダウンロードボタン押下時
+    if (afIsEnabled(document.imgDL)) {
+        imgDL.setAttribute("disabled", true);
+        imgDL.src="../images/file_disable.gif";
+        frmDL.submit();
+    }
+}
 //-->
 </script>
 </head>
@@ -80,7 +94,7 @@ function afAskEnd()
 			<!--ダウンロードボタン(使用可)-->
 			<tr><td align="center" NOWRAP>
 				<a href="#" target="_self" onMouseOver="imgDL1()" onMouseOut="imgDL2()">
-				<img SRC="../images/file.gif" name="imgDL" alt="ﾌｧｲﾙﾚｲｱｳﾄﾀﾞｳﾝﾛｰﾄﾞ" onclick="frmDL.submit();" border="0" WIDTH="90" HEIGHT="18"></a></td></tr>
+				<img SRC="../images/file.gif" name="imgDL" alt="ﾌｧｲﾙﾚｲｱｳﾄﾀﾞｳﾝﾛｰﾄﾞ" onclick="asOnClickDL();" border="0" WIDTH="90" HEIGHT="18"></a></td></tr>
 			<tr><td align="center" NOWRAP>
 				<a href="#" target="_self" onMouseOver="imgMenu1()" onMouseOut="imgMenu2()">
 				<img SRC="../images/menu.gif" name="imgMenu" alt="ﾒﾆｭｰに戻る" onclick="if(afAskEnd()){frmMenu.submit();}" border="0" WIDTH="90" HEIGHT="18"></a></td></tr>

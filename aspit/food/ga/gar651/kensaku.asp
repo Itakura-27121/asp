@@ -10,10 +10,10 @@
 <%
 '************************************************************************
 '*  ファイル名　  : kensaku.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: 検索画面を表示
 '*  備考　　　　　: FCザー用
 '*  更新履歴　　　: 2007/09/12 Rev 7.9.12 新規作成  by 田村
+'*              　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
@@ -78,14 +78,14 @@ function asjSetCookie()
 //売上金額非表示
 function UriKinHiHyoji()
 {
-	UriageKingaku1.disabled=true;
-	UriageKingaku2.disabled=true;
+    UriageKingaku1.setAttribute("disabled", true);
+    UriageKingaku2.setAttribute("disabled", true);
 }
 //売上金額表示
 function UriKinHyoji()
 {
-	UriageKingaku1.disabled=false;
-	UriageKingaku2.disabled=false;
+    UriageKingaku1.removeAttribute("disabled");
+    UriageKingaku2.removeAttribute("disabled");
 }
 
 -->

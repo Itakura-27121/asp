@@ -9,10 +9,10 @@
 <%
 '************************************************************************
 '*  ファイル名　  : list.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: 検索条件を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/10/04 Ver 001 版数を001とする  by 山村
+'*  　　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 
@@ -52,7 +52,16 @@ sub Main()
 	aglngKigyoCd = Session("wk_ComCD")		'企業CD
 	
 	if not(asGetData()) then exit sub
-	
+
+%>	
+<script language="javascript">
+<!--
+    parent.fraCommand.imgSearchimg.removeAttribute("disabled");
+    parent.fraCommand.imgSearchimg.src="../images/kensakukaishi.gif";
+//-->
+</script>
+<%
+
 	call asEdithtml()
 	
 end sub

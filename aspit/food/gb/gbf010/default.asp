@@ -1,10 +1,10 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
+<!-- Revision 22.1.4 -->
 
 <%
 '************************************************************************
 '*  ファイル名	: default.asp
-'*  版数			: 001
 '*  機能概要		: 初期画面を表示
 '*  備考			:
 '*  更新履歴		: 2001/07/24 Ver 001 版数を001とする  by 田中
@@ -19,6 +19,7 @@
 '*  　　　　		 : 2003/08/29 Rev 3.8.29 エラー表示時のＳＱＬ修正  by 藤田
 '*  　　　　		 : 2003/09/22 Rev 3.9.22 店舗のソート順修正  by 山村
 '*  　　　　		 : 2003/10/03 Rev 3.10.3 エラー表示時のSQｌ条件を日付を加味して作成  by 山村
+'*  　　　　		 : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -29,7 +30,6 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 
 <html>
-<!-- Revision 3.10.3 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
