@@ -10,11 +10,11 @@
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : ifra_MenuBmn.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: ﾒﾆｭｰ明細設定を表示
-'*  備考　　　:
-'*  更新履歴  : 2007/10/08 Ver 7.10.1 新規作成  by Iiduka
+'*  ファイル名  : ifra_MenuBmn.asp
+'*  機能概要    : ﾒﾆｭｰ明細設定を表示
+'*  備考        :
+'*  更新履歴    : 2007/10/08 Ver 7.10.1 新規作成  by Iiduka
+'*              : Rev 22.1.4   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 <HTML>
@@ -189,13 +189,12 @@ end sub
 
 sub asCreateHTML()
 '************************************************************************
-'*  関数名　　: sub asCreateHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 詳細HTML作成
-'*  引数　　　: 無し
-'*  戻り値　　: 
-'*  備考　　　:
-'*  更新履歴  : 2007/10/08 Ver 7.10.1 新規作成  by Iiduka
+'*  関数名      : sub asCreateHTML() 
+'*  機能概要    : 詳細HTML作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2007/10/08 Ver 7.10.1 新規作成  by Iiduka
+'*              : Rev 22.1.4   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Dim xIdx
 Dim xColumn
@@ -208,22 +207,19 @@ xaryMenu = Split(agstrSubMenu,",",agintMenuCnt)
 <!--
 //更新データを親画面に渡す
 function asKoushin(xNumber){
-var xColumn;
-var xColumn2;
-var xColumn3;
-
-	xColumn="hidSubMenu" + xNumber;
-	xColumn2="hidSubMenuCnt" + xNumber;
-	xColumn3="hidSubMenuFlg" + xNumber;
+	var ifra_Kousei = window.opener.parent.fraMeisai.document.getElementById("ifra_Kousei");
+	var hidSubMenu = ifra_Kousei.contentWindow.document.getElementById("hidSubMenu" + xNumber);
+	var hidSubMenuCnt = ifra_Kousei.contentWindow.document.getElementById("hidSubMenuCnt" + xNumber);
+	var hidSubMenuFlg = ifra_Kousei.contentWindow.document.getElementById("hidSubMenuFlg" + xNumber);
 	//インラインフレームに更新データを格納
 	if(document.frmSubMenu["hidAllCount"].value == 0){
-		window.opener.parent.fraMeisai.document.frames.ifra_Kousei[xColumn].value='NODATA';
-		window.opener.parent.fraMeisai.document.frames.ifra_Kousei[xColumn2].value='1';
+		hidSubMenu.value='NODATA';
+		hidSubMenuCnt.value='1';
 	}else{
-		window.opener.parent.fraMeisai.document.frames.ifra_Kousei[xColumn].value=document.frmSubMenu["hidSubMenu"].value;
-		window.opener.parent.fraMeisai.document.frames.ifra_Kousei[xColumn2].value=document.frmSubMenu["hidAllCount"].value;
+		hidSubMenu.value=document.frmSubMenu["hidSubMenu"].value;
+		hidSubMenuCnt.value=document.frmSubMenu["hidAllCount"].value;
 	}
-	window.opener.parent.fraMeisai.document.frames.ifra_Kousei[xColumn3].value="1";
+	hidSubMenuFlg.value="1";
 }
 
 -->

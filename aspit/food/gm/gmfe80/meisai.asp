@@ -26,7 +26,7 @@
 '*              : 2008/08/08 Ver 8.8.8  M_ﾒﾆｭｰ.予約日,新予約日には「開始日/予約日」を登録  by M.Iiduka
 '*              : 2009/06/01 Ver 9.6.1  予約日＜開始日、予約日>終了日チェック追加  by 土井
 '*              : Rev 19.6.18  No.18_055  宅配システム軽減税率対応(s-888)  by 力久
-'*              : Rev 21.12.27 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'*              : Rev 22.1.4   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Const NAME_MAXLENGTH = "40"		
 
@@ -165,13 +165,12 @@ End sub
 <%
 Sub asHTML_HEADDER()
 '************************************************************************
-'*  関数名　　: asHTML_HEADDER
-'*  版数　　　: 001
-'*  機能概要　: HTML文(ﾍｯﾀﾞｰ部)作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴  : 2007/10/02 Ver 7.10.1 新規作成  by Iiduka
+'*  関数名      : asHTML_HEADDER
+'*  機能概要    : HTML文(ﾍｯﾀﾞｰ部)作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2007/10/02 Ver 7.10.1 新規作成  by Iiduka
+'*              : Rev 22.1.4   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -185,31 +184,36 @@ var xIdx;
 var xColspan;
 var xColumn;
 var xColumnNew;
+	var ifra_Kousei = document.getElementById("ifra_Kousei");
 
 	for(xIdx=0; xIdx<xCount; xIdx++){ 
 	    //売価
 		xColumn="txtBaika" + xIdx
 		xColumnNew="txtNewBaika" + xIdx
-		document.frames.ifra_Kousei[xColumnNew].value=document.frames.ifra_Kousei[xColumn].value;
+		var txtBaika = ifra_Kousei.contentWindow.document.getElementById("txtBaika" + xIdx);
+		var txtNewBaika = ifra_Kousei.contentWindow.document.getElementById("txtNewBaika" + xIdx);
+		txtNewBaika.value = txtBaika.value;
 		//原価
 		xColumn="txtGenka" + xIdx
 		xColumnNew="txtNewGenka" + xIdx
-		document.frames.ifra_Kousei[xColumnNew].value=document.frames.ifra_Kousei[xColumn].value;
+		var txtGenka = ifra_Kousei.contentWindow.document.getElementById("txtGenka" + xIdx);
+		var txtNewGenka = ifra_Kousei.contentWindow.document.getElementById("txtNewGenka" + xIdx);
+		txtNewGenka.value=txtGenka.value;
 	}
 	//税区分
 	for(xIdx=0; xIdx<3; xIdx++){ 
-		if (document.frames.ifra_Kousei.radZeiKubun[xIdx].checked==true){
-			document.frames.ifra_Kousei.radNewZeiKubun[xIdx].checked=true	
+		if (ifra_Kousei.contentWindow.document.getElementById("radZeiKubun_" + xIdx).checked==true){
+			ifra_Kousei.contentWindow.document.getElementById("radNewZeiKubun_" + xIdx).checked=true;
 		}
 	}
 	
 	//Colspan設定
-	xColspan=document.frames.ifra_Kousei["hidCount1"].value*document.frames.ifra_Kousei["hidCount2"].value
-	if(document.frames.ifra_Kousei["hidCount1"].value == 0){
-		xColspan = document.frames.ifra_Kousei["hidCount2"].value
+	xColspan=ifra_Kousei.contentWindow.document.getElementById("hidCount1").value * ifra_Kousei.contentWindow.document.getElementById("hidCount2").value
+	if(ifra_Kousei.contentWindow.document.getElementById("hidCount1").value == 0){
+		xColspan = ifra_Kousei.contentWindow.document.getElementById("hidCount2").value
 	}
-	if(document.frames.ifra_Kousei["hidCount2"].value == 0){
-		xColspan = document.frames.ifra_Kousei["hidCount1"].value
+	if(ifra_Kousei.contentWindow.document.getElementById("hidCount2").value == 0){
+		xColspan = ifra_Kousei.contentWindow.document.getElementById("hidCount1").value
 	}
 	if(xColspan==0){
 		xColspan = 1;
@@ -232,14 +236,15 @@ var xColumn;
 var xColumn2;
 var xColumn3;
 var xCount;
+	var ifra_Kousei = document.getElementById("ifra_Kousei");
 
 	//Colspan設定
-	xColspan=document.frames.ifra_Kousei["hidCount1"].value*document.frames.ifra_Kousei["hidCount2"].value
-	if(document.frames.ifra_Kousei["hidCount1"].value == 0){
-		xColspan = document.frames.ifra_Kousei["hidCount2"].value
+	xColspan=ifra_Kousei.contentWindow.document.getElementById("hidCount1").value*ifra_Kousei.contentWindow.document.getElementById("hidCount2").value
+	if(ifra_Kousei.contentWindow.document.getElementById("hidCount1").value == 0){
+		xColspan = ifra_Kousei.contentWindow.document.getElementById("hidCount2").value
 	}
-	if(document.frames.ifra_Kousei["hidCount2"].value == 0){
-		xColspan = document.frames.ifra_Kousei["hidCount1"].value
+	if(ifra_Kousei.contentWindow.document.getElementById("hidCount2").value == 0){
+		xColspan = ifra_Kousei.contentWindow.document.getElementById("hidCount1").value
 	}
 	if(xColspan==0){
 		xColspan = 1;
@@ -249,19 +254,19 @@ var xCount;
 		//売価
 		xColumn="txtBaika" + xIdx
 		if(xIdx==0){
-			xSend = document.frames.ifra_Kousei[xColumn].value;
+			xSend = ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 		}else{
-			xSend = xSend + "," + document.frames.ifra_Kousei[xColumn].value;
+			xSend = xSend + "," + ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 		}
 		//原価
 		xColumn="txtGenka" + xIdx
-		xSend = xSend + "," + document.frames.ifra_Kousei[xColumn].value;
+		xSend = xSend + "," + ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 		//新売価
 		xColumn="txtNewBaika" + xIdx
-		xSend = xSend + "," + document.frames.ifra_Kousei[xColumn].value;
+		xSend = xSend + "," + ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 		//新原価
 		xColumn="txtNewGenka" + xIdx
-		xSend = xSend + "," + document.frames.ifra_Kousei[xColumn].value;		
+		xSend = xSend + "," + ifra_Kousei.contentWindow.document.getElementById(xColumn).value;		
 		
 	}
 	frmMeisai.hidCopyData.value=xSend;
@@ -275,20 +280,20 @@ var xCount;
 		xColumn="hidSubMenu" + xIdx;
 		xColumn2="hidSubMenuCnt" + xIdx;
 		xColumn3="hidSubMenuFlg" + xIdx;
-		if(document.frames.ifra_Kousei[xColumn3].value == 1){
+		if(ifra_Kousei.contentWindow.document.getElementById(xColumn3).value == 1){
 			if(xCount==0){
-				xSend = document.frames.ifra_Kousei[xColumn].value;
+				xSend = ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 				xSend2 = xIdx;
-				for(xIdx2=0; xIdx2<document.frames.ifra_Kousei[xColumn2].value-1; xIdx2++){
+				for(xIdx2=0; xIdx2<ifra_Kousei.contentWindow.document.getElementById(xColumn2).value-1; xIdx2++){
 					xSend2 = xSend2 + "," + xIdx;
 				}
-				xSend3 = document.frames.ifra_Kousei[xColumn2].value;
+				xSend3 = ifra_Kousei.contentWindow.document.getElementById(xColumn2).value;
 			}else{
-				xSend = xSend + "," + document.frames.ifra_Kousei[xColumn].value;
-				for(xIdx2=0; xIdx2<document.frames.ifra_Kousei[xColumn2].value; xIdx2++){
+				xSend = xSend + "," + ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
+				for(xIdx2=0; xIdx2<ifra_Kousei.contentWindow.document.getElementById(xColumn2).value; xIdx2++){
 					xSend2 = xSend2 + "," + xIdx;
 				}
-				xSend3 = eval(xSend3) + eval(document.frames.ifra_Kousei[xColumn2].value);
+				xSend3 = eval(xSend3) + eval(ifra_Kousei.contentWindow.document.getElementById(xColumn2).value);
 			}
 			xCount = xCount + 1
 		}
@@ -299,14 +304,14 @@ var xCount;
 	
 	//税区分
 	for(xIdx=0; xIdx<3; xIdx++){
-		if (document.frames.ifra_Kousei.radZeiKubun[xIdx].checked==true){
-			frmMeisai.hidZeiKubun.value=document.frames.ifra_Kousei.radZeiKubun[xIdx].value;
+		if (ifra_Kousei.contentWindow.document.getElementById("radZeiKubun_" + xIdx).checked==true){
+			frmMeisai.hidZeiKubun.value=ifra_Kousei.contentWindow.document.getElementById("radZeiKubun_" + xIdx).value;
 		}
 	}
 	//新税区分
 	for(xIdx=0; xIdx<3; xIdx++){
-		if (document.frames.ifra_Kousei.radNewZeiKubun[xIdx].checked==true){
-			frmMeisai.hidNewZeiKubun.value=document.frames.ifra_Kousei.radNewZeiKubun[xIdx].value;
+		if (ifra_Kousei.contentWindow.document.getElementById("radNewZeiKubun_" + xIdx).checked==true){
+			frmMeisai.hidNewZeiKubun.value=ifra_Kousei.contentWindow.document.getElementById("radNewZeiKubun_" + xIdx).value;
 		}
 	}
 }
@@ -320,10 +325,11 @@ var xIdx2;
 var xIdx3;
 var xSetData;
 var xlblFlg;
+	var ifra_Kousei = document.getElementById("ifra_Kousei");
 
     xlblFlg=0;
-    if((document.frames.ifra_Kousei["hidCount1"].value<2)
-       &&(document.frames.ifra_Kousei["hidCount2"].value<2)){
+    if((ifra_Kousei.contentWindow.document.getElementById("hidCount1").value<2)
+       &&(ifra_Kousei.contentWindow.document.getElementById("hidCount2").value<2)){
        xlblFlg=1;
     }
 
@@ -349,81 +355,81 @@ var xlblFlg;
 					xBaika="txtNewBaika" + xIdx3;
 					xGenka="txtNewGenka" + xIdx3;
 				}
-				if((document.frames.ifra_Kousei[xGenka].value!="")&&(document.frames.ifra_Kousei[xBaika].value!="") 
-				   &&(isNaN(document.frames.ifra_Kousei[xGenka].value)==false)&&(isNaN(document.frames.ifra_Kousei[xBaika].value)==false)){
-					if (document.frames.ifra_Kousei[xGenka].value==0||document.frames.ifra_Kousei[xBaika].value==0){
+				if((ifra_Kousei.contentWindow.document.getElementById(xGenka).value!="")&&(ifra_Kousei.contentWindow.document.getElementById(xBaika).value!="") 
+				   &&(isNaN(ifra_Kousei.contentWindow.document.getElementById(xGenka).value)==false)&&(isNaN(ifra_Kousei.contentWindow.document.getElementById(xBaika).value)==false)){
+					if (ifra_Kousei.contentWindow.document.getElementById(xGenka).value==0||ifra_Kousei.contentWindow.document.getElementById(xBaika).value==0){
 						xSetData=0}
 					else{
-						xSetData=document.frames.ifra_Kousei[xGenka].value/document.frames.ifra_Kousei[xBaika].value;
+						xSetData=ifra_Kousei.contentWindow.document.getElementById(xGenka).value/ifra_Kousei.contentWindow.document.getElementById(xBaika).value;
 						xSetData=Math.round(xSetData*10000)/100}
 					
-					document.frames.ifra_Kousei[xRitsu].value=xSetData;
+					ifra_Kousei.contentWindow.document.getElementById(xRitsu).value=xSetData;
 					if(xIdx2 == 0){
 						if(xlblFlg == 1){
-							document.frames.ifra_Kousei.lblRitsu.innerText=xSetData + "%";
+							ifra_Kousei.contentWindow.document.getElementById("lblRitsu").innerText=xSetData + "%";
 						}else{
-							document.frames.ifra_Kousei.lblRitsu[xIdx3].innerText=xSetData + "%";
+							ifra_Kousei.contentWindow.document.getElementById("lblRitsu_" + xIdx3).innerText=xSetData + "%";
 						}
 					}else{
 						if(xlblFlg == 1){
-							document.frames.ifra_Kousei.lblNewRitsu.innerText=xSetData + "%";
+							ifra_Kousei.contentWindow.document.getElementById("lblNewRitsu").innerText=xSetData + "%";
 						}else{
-							document.frames.ifra_Kousei.lblNewRitsu[xIdx3].innerText=xSetData + "%";
+							ifra_Kousei.contentWindow.document.getElementById("lblNewRitsu_" + xIdx3).innerText=xSetData + "%";
 						}
 					}
 				}else{
-					document.frames.ifra_Kousei[xRitsu].value="";
+					ifra_Kousei.contentWindow.document.getElementById(xRitsu).value="";
 					if(xIdx2 == 0){
 						if(xlblFlg == 1){
-							document.frames.ifra_Kousei.lblRitsu.innerText="";
+							ifra_Kousei.contentWindow.document.getElementById("lblRitsu").innerText="";
 						}else{
-							document.frames.ifra_Kousei.lblRitsu[xIdx3].innerText="";
+							ifra_Kousei.contentWindow.document.getElementById("lblRitsu_" + xIdx3).innerText="";
 						}
 					}else{
 						if(xlblFlg == 1){
-							document.frames.ifra_Kousei.lblNewRitsu.innerText="";
+							ifra_Kousei.contentWindow.document.getElementById("lblNewRitsu").innerText="";
 						}else{
-							document.frames.ifra_Kousei.lblNewRitsu[xIdx3].innerText="";
+							ifra_Kousei.contentWindow.document.getElementById("lblNewRitsu_" + xIdx3).innerText="";
 						}
 					}
 				}
 			}
 		}
 	}else{
-		if((document.frames.ifra_Kousei[xGenka].value!="")&&(document.frames.ifra_Kousei[xBaika].value!="") 
-		   &&(isNaN(document.frames.ifra_Kousei[xGenka].value)==false)&&(isNaN(document.frames.ifra_Kousei[xBaika].value)==false)){
-			if (document.frames.ifra_Kousei[xGenka].value==0||document.frames.ifra_Kousei[xBaika].value==0){
+		if((ifra_Kousei.contentWindow.document.getElementById(xGenka).value!="")&&(ifra_Kousei.contentWindow.document.getElementById(xBaika).value!="") 
+		   &&(isNaN(ifra_Kousei.contentWindow.document.getElementById(xGenka).value)==false)&&(isNaN(ifra_Kousei.contentWindow.document.getElementById(xBaika).value)==false)){
+			if (ifra_Kousei.contentWindow.document.getElementById(xGenka).value==0||ifra_Kousei.contentWindow.document.getElementById(xBaika).value==0){
 				xSetData=0}
 			else{
-				xSetData=document.frames.ifra_Kousei[xGenka].value/document.frames.ifra_Kousei[xBaika].value;
+				xSetData=ifra_Kousei.contentWindow.document.getElementById(xGenka).value/ifra_Kousei.contentWindow.document.getElementById(xBaika).value;
 				xSetData=Math.round(xSetData*10000)/100}
-			document.frames.ifra_Kousei[xRitsu].value=xSetData;
+			ifra_Kousei.contentWindow.document.getElementById(xRitsu).value=xSetData;
 			if(xFlg == 0){
 				if(xlblFlg == 1){
-					document.frames.ifra_Kousei.lblRitsu.innerText=xSetData + "%";
+					ifra_Kousei.contentWindow.document.getElementById("lblRitsu").innerText=xSetData + "%";
 				}else{
-					document.frames.ifra_Kousei.lblRitsu[xIdx].innerText=xSetData + "%";
+					ifra_Kousei.contentWindow.document.getElementById("lblRitsu_" + xIdx).innerText=xSetData + "%";
 				}
 			}else{
 				if(xlblFlg == 1){
-					document.frames.ifra_Kousei.lblNewRitsu.innerText=xSetData + "%";
+					ifra_Kousei.contentWindow.document.getElementById("lblNewRitsu").innerText=xSetData + "%";
 				}else{
-					document.frames.ifra_Kousei.lblNewRitsu[xIdx].innerText=xSetData + "%";
+					ifra_Kousei.contentWindow.document.getElementById("lblNewRitsu_" + xIdx).innerText=xSetData + "%";
 				}
 			}
 		}else{
-			document.frames.ifra_Kousei[xRitsu].value="";
+			ifra_Kousei.contentWindow.document.getElementById(xRitsu).value="";
 			if(xFlg == 0){	
 				if(xlblFlg == 1){
-					document.frames.ifra_Kousei.lblRitsu.innerText="";
+					ifra_Kousei.contentWindow.document.getElementById("lblRitsu").innerText="";
 				}else{
-					document.frames.ifra_Kousei.lblRitsu[xIdx].innerText="";
+					ifra_Kousei.contentWindow.document.getElementById("lblRitsu_" + xIdx).innerText="";
 				}
 			}else{
 				if(xlblFlg == 1){
-					document.frames.ifra_Kousei.lblNewRitsu.innerText="";
+					ifra_Kousei.contentWindow.document.getElementById("lblNewRitsu").innerText="";
 				}else{
-					document.frames.ifra_Kousei.lblNewRitsu[xIdx].innerText="";
+					ifra_Kousei.contentWindow.document.getElementById("lblNewRitsu_" + xIdx).innerText="";
 				}
 			}
 		}
@@ -469,6 +475,7 @@ function asMenuBumonChg(){
 function asChkKakunin()
 {
 var xMongon;
+	var ifra_Kousei = document.getElementById("ifra_Kousei");
 	if(document.frmMeisai.hidPhase.value==8){
 		//ﾒﾆｭｰCDブランクチェック
 		<% csIsBlank "document.frmMeisai.txtMenuCd","ﾒﾆｭｰCD" %>
@@ -477,8 +484,8 @@ var xMongon;
 		//ﾒﾆｭｰCD数値チェック
 		<% csIsCode "document.frmMeisai.txtMenuCd" %>
 		//ﾒﾆｭｰCD文字数チェック
-		if((document.frmMeisai.txtMenuCd.value.length)>(8-document.frames.ifra_Kousei['hidColumnCnt'].value)){
-			xMongon = 8-document.frames.ifra_Kousei['hidColumnCnt'].value;
+		if((document.frmMeisai.txtMenuCd.value.length)>(8-ifra_Kousei.contentWindow.document.getElementById("hidColumnCnt").value)){
+			xMongon = 8-ifra_Kousei.contentWindow.document.getElementById("hidColumnCnt").value;
 			alert("ﾒﾆｭｰCDは" + xMongon + "文字以内で入力してください");
 			document.frmMeisai.txtMenuCd.focus();
 			return false;
@@ -492,7 +499,7 @@ var xMongon;
 	<% csIsBlank "document.frmMeisai.txtMenuKana","ｶﾅ名称" %>
 	//ｶﾅ名称文字数チェック
 	<% csChkLength "document.frmMeisai.txtMenuKana",30 %>
-	if ((document.frmMeisai.txtStartYear.value==''&&document.frmMeisai.selStartMonth.value==99&&document.frmMeisai.selStartDay.value==99)==false){
+	if ((document.frmMeisai.txtStartYear.value==""&&document.frmMeisai.selStartMonth.value==99&&document.frmMeisai.selStartDay.value==99)==false){
 		//開始年を全角から半角へ変換
 		<% csToHankaku "document.frmMeisai.txtStartYear" %>
 		//開始年数値チェック
@@ -502,7 +509,7 @@ var xMongon;
 	}
 	//開始日ブランクチェック
 	<% csIsBlank "document.frmMeisai.txtStartYear","開始日" %>
-	if ((document.frmMeisai.txtEndYear.value==''&&document.frmMeisai.selEndMonth.value==99&&document.frmMeisai.selEndDay.value==99)==false){
+	if ((document.frmMeisai.txtEndYear.value==""&&document.frmMeisai.selEndMonth.value==99&&document.frmMeisai.selEndDay.value==99)==false){
 		//終了日を全角から半角へ変換
 		<% csToHankaku "document.frmMeisai.txtEndYear" %>
 		//終了日数値チェック
@@ -511,18 +518,18 @@ var xMongon;
 		<%csChkDate "document.frmMeisai.txtEndYear","document.frmMeisai.selEndMonth","document.frmMeisai.selEndDay"%>
 	}
 	//日付大小チェック
-	if (document.frmMeisai.txtStartYear.value!=''){
+	if (document.frmMeisai.txtStartYear.value!=""){
 		if (afSysDateCompare(0,document.frmMeisai.txtStartYear,document.frmMeisai.selStartMonth,document.frmMeisai.selStartDay,document.frmMeisai.txtEndYear,document.frmMeisai.selEndMonth,document.frmMeisai.selEndDay)==false){return false};
 	}
 
 //Start Rev 9.6.1 予約日<開始日 予約日>終了日チェック追加 by doi
 	//日付大小チェック
-	if (document.frames.ifra_Kousei["txtYoyakuYear"].value!=''){		
-		if (afSysDateCompare(1,document.frmMeisai.txtStartYear,document.frmMeisai.selStartMonth,document.frmMeisai.selStartDay,document.frames.ifra_Kousei["txtYoyakuYear"],document.frames.ifra_Kousei["selYoyakuMonth"],document.frames.ifra_Kousei["selYoyakuDay"])==false){return false};
+	if (ifra_Kousei.contentWindow.document.getElementById("txtYoyakuYear").value!=""){		
+		if (afSysDateCompare(1,document.frmMeisai.txtStartYear,document.frmMeisai.selStartMonth,document.frmMeisai.selStartDay,ifra_Kousei.contentWindow.document.getElementById("txtYoyakuYear"),ifra_Kousei.contentWindow.document.getElementById("selYoyakuMonth"),ifra_Kousei.contentWindow.document.getElementById("selYoyakuDay"))==false){return false};
 	}
 	//日付大小チェック
-	if (document.frmMeisai.txtEndYear.value!=''){
-		if (afSysDateCompare(1,document.frames.ifra_Kousei["txtYoyakuYear"],document.frames.ifra_Kousei["selYoyakuMonth"],document.frames.ifra_Kousei["selYoyakuDay"],document.frmMeisai.txtEndYear,document.frmMeisai.selEndMonth,document.frmMeisai.selEndDay)==false){return false};
+	if (document.frmMeisai.txtEndYear.value!=""){
+		if (afSysDateCompare(1,ifra_Kousei.contentWindow.document.getElementById("txtYoyakuYear"),ifra_Kousei.contentWindow.document.getElementById("selYoyakuMonth"),ifra_Kousei.contentWindow.document.getElementById("selYoyakuDay"),document.frmMeisai.txtEndYear,document.frmMeisai.selEndMonth,document.frmMeisai.selEndDay)==false){return false};
 	}
 //End
 
@@ -649,14 +656,15 @@ var xColBaika;
 var xColGenka;
 var xColNewBaika;
 var xColnewGenka;
+	var ifra_Kousei = document.getElementById("ifra_Kousei");
 
 	//Colspan設定
-	xColspan=document.frames.ifra_Kousei["hidCount1"].value*document.frames.ifra_Kousei["hidCount2"].value
-	if(document.frames.ifra_Kousei["hidCount1"].value == 0){
-		xColspan = document.frames.ifra_Kousei["hidCount2"].value
+	xColspan=ifra_Kousei.contentWindow.document.getElementById("hidCount1").value*ifra_Kousei.contentWindow.document.getElementById("hidCount2").value
+	if(ifra_Kousei.contentWindow.document.getElementById("hidCount1").value == 0){
+		xColspan = ifra_Kousei.contentWindow.document.getElementById("hidCount2").value
 	}
-	if(document.frames.ifra_Kousei["hidCount2"].value == 0){
-		xColspan = document.frames.ifra_Kousei["hidCount1"].value
+	if(ifra_Kousei.contentWindow.document.getElementById("hidCount2").value == 0){
+		xColspan = ifra_Kousei.contentWindow.document.getElementById("hidCount1").value
 	}
 	if(xColspan==0){
 		xColspan = 1;
@@ -669,47 +677,47 @@ var xColnewGenka;
 		xColNewBaika = "txtNewBaika" + xIdx;
 		xColNewGenka = "txtNewGenka" + xIdx;
 		//売価・原価を全角から半角へ変換
-		<% csToHankaku "document.frames.ifra_Kousei[xColBaika]" %>
-		<% csToHankaku "document.frames.ifra_Kousei[xColGenka]" %>
-		<% csToHankaku "document.frames.ifra_Kousei[xColNewBaika]" %>
-		<% csToHankaku "document.frames.ifra_Kousei[xColNewGenka]" %>
+		<% csToHankaku "ifra_Kousei.contentWindow.document.getElementById(xColBaika)" %>
+		<% csToHankaku "ifra_Kousei.contentWindow.document.getElementById(xColGenka)" %>
+		<% csToHankaku "ifra_Kousei.contentWindow.document.getElementById(xColNewBaika)" %>
+		<% csToHankaku "ifra_Kousei.contentWindow.document.getElementById(xColNewGenka)" %>
 		//売価・原価数値チェック
-		if (csFuncIsCode(document.frames.ifra_Kousei[xColBaika],0)==false){return false}
-		if (csFuncIsCode(document.frames.ifra_Kousei[xColGenka],0)==false){return false}
-		if (csFuncIsCode(document.frames.ifra_Kousei[xColNewBaika],0)==false){return false}
-		if (csFuncIsCode(document.frames.ifra_Kousei[xColNewGenka],0)==false){return false}
+		if (csFuncIsCode(ifra_Kousei.contentWindow.document.getElementById(xColBaika),0)==false){return false}
+		if (csFuncIsCode(ifra_Kousei.contentWindow.document.getElementById(xColGenka),0)==false){return false}
+		if (csFuncIsCode(ifra_Kousei.contentWindow.document.getElementById(xColNewBaika),0)==false){return false}
+		if (csFuncIsCode(ifra_Kousei.contentWindow.document.getElementById(xColNewGenka),0)==false){return false}
 		//売価・原価はセットで入力
-		if((document.frames.ifra_Kousei[xColBaika].value=="" && document.frames.ifra_Kousei[xColGenka].value!="")||
-		   (document.frames.ifra_Kousei[xColBaika].value!="" && document.frames.ifra_Kousei[xColGenka].value=="")){
-			if(document.frames.ifra_Kousei[xColBaika].value==""){
+		if((ifra_Kousei.contentWindow.document.getElementById(xColBaika).value=="" && ifra_Kousei.contentWindow.document.getElementById(xColGenka).value!="")||
+		   (ifra_Kousei.contentWindow.document.getElementById(xColBaika).value!="" && ifra_Kousei.contentWindow.document.getElementById(xColGenka).value=="")){
+			if(ifra_Kousei.contentWindow.document.getElementById(xColBaika).value==""){
 				alert("原価を入力する場合、売価を入力してください");
-				document.frames.ifra_Kousei[xColBaika].focus();
+				ifra_Kousei.contentWindow.document.getElementById(xColBaika).focus();
 				return false;
 			}
-			if(document.frames.ifra_Kousei[xColGenka].value==""){
+			if(ifra_Kousei.contentWindow.document.getElementById(xColGenka).value==""){
 				alert("原価を入力する場合、原価を入力してください");
-				document.frames.ifra_Kousei[xColGenka].focus();
+				ifra_Kousei.contentWindow.document.getElementById(xColGenka).focus();
 				return false;
 			}
 		}
-		if((document.frames.ifra_Kousei[xColNewBaika].value=="" && document.frames.ifra_Kousei[xColNewGenka].value!="")||
-		   (document.frames.ifra_Kousei[xColNewBaika].value!="" && document.frames.ifra_Kousei[xColNewGenka].value=="")){
-			if(document.frames.ifra_Kousei[xColNewBaika].value==""){
+		if((ifra_Kousei.contentWindow.document.getElementById(xColNewBaika).value=="" && ifra_Kousei.contentWindow.document.getElementById(xColNewGenka).value!="")||
+		   (ifra_Kousei.contentWindow.document.getElementById(xColNewBaika).value!="" && ifra_Kousei.contentWindow.document.getElementById(xColNewGenka).value=="")){
+			if(ifra_Kousei.contentWindow.document.getElementById(xColNewBaika).value==""){
 				alert("新原価を入力する場合、新売価を入力してください");
-				document.frames.ifra_Kousei[xColNewBaika].focus();
+				ifra_Kousei.contentWindow.document.getElementById(xColNewBaika).focus();
 				return false;
 			}
-			if(document.frames.ifra_Kousei[xColNewGenka].value==""){
+			if(ifra_Kousei.contentWindow.document.getElementById(xColNewGenka).value==""){
 				alert("新原価を入力する場合、新原価を入力してください");
-				document.frames.ifra_Kousei[xColNewGenka].focus();
+				ifra_Kousei.contentWindow.document.getElementById(xColNewGenka).focus();
 				return false;
 			}
 		}
 		//新売価・新原価入力時チェック
-		if(document.frames.ifra_Kousei[xColNewBaika].value!="" && document.frames.ifra_Kousei[xColBaika].value==""){
-			if(document.frames.ifra_Kousei[xColBaika].value==""){
+		if(ifra_Kousei.contentWindow.document.getElementById(xColNewBaika).value!="" && ifra_Kousei.contentWindow.document.getElementById(xColBaika).value==""){
+			if(ifra_Kousei.contentWindow.document.getElementById(xColBaika).value==""){
 				alert("新原価・新売価を入力する場合、売価・原価を入力してください");
-				document.frames.ifra_Kousei[xColBaika].focus();
+				ifra_Kousei.contentWindow.document.getElementById(xColBaika).focus();
 				return false;
 			}
 		}		
@@ -718,56 +726,56 @@ var xColnewGenka;
 	xCount = 0;
 	for(xIdx=0; xIdx<xColspan; xIdx++){
 		xColBaika = "txtBaika" + xIdx;
-		if(document.frames.ifra_Kousei[xColBaika].value!=""){
+		if(ifra_Kousei.contentWindow.document.getElementById(xColBaika).value!=""){
 			xCount = xCount + 1;
 		}
 	}
 	if(xCount==0){
 		alert("原価・売価を入力してください");
-		document.frames.ifra_Kousei["txtBaika0"].focus();
+		ifra_Kousei.contentWindow.document.getElementById("txtBaika0").focus();
 		return false;
 	}
 	
-	if ((document.frames.ifra_Kousei["txtYoyakuYear"].value==''&&document.frames.ifra_Kousei["selYoyakuMonth"].value==99&&document.frames.ifra_Kousei["selYoyakuDay"].value==99)==false){
+	if ((ifra_Kousei.contentWindow.document.getElementById("txtYoyakuYear").value==""&&ifra_Kousei.contentWindow.document.getElementById("selYoyakuMonth").value==99&&ifra_Kousei.contentWindow.document.getElementById("selYoyakuDay").value==99)==false){
 		//予約年を全角から半角へ変換
-		<% csToHankaku "document.frames.ifra_Kousei['txtYoyakuYear']" %>
+		<% csToHankaku "ifra_Kousei.contentWindow.document.getElementById('txtYoyakuYear')" %>
 		//予約年数値チェック
-		<% csIsCode "document.frames.ifra_Kousei['txtYoyakuYear']" %>
+		<% csIsCode "ifra_Kousei.contentWindow.document.getElementById('txtYoyakuYear')" %>
 		//予約日チェック
-		<%csChkDate "document.frames.ifra_Kousei['txtYoyakuYear']","document.frames.ifra_Kousei['selYoyakuMonth']","document.frames.ifra_Kousei['selYoyakuDay']"%>
+		<%csChkDate "ifra_Kousei.contentWindow.document.getElementById('txtYoyakuYear')","ifra_Kousei.contentWindow.document.getElementById('selYoyakuMonth')","ifra_Kousei.contentWindow.document.getElementById('selYoyakuDay')"%>
 		//予約日はシステム+180日以降エラー
-		if (afNengetuChk(document.frames.ifra_Kousei['txtYoyakuYear'].value,document.frames.ifra_Kousei['selYoyakuMonth'].value,document.frames.ifra_Kousei['selYoyakuDay'].value)==false){
-			document.frames.ifra_Kousei['txtYoyakuYear'].focus();
+		if (afNengetuChk(ifra_Kousei.contentWindow.document.getElementById("txtYoyakuYear").value,ifra_Kousei.contentWindow.document.getElementById("selYoyakuMonth").value,ifra_Kousei.contentWindow.document.getElementById("selYoyakuDay").value)==false){
+			ifra_Kousei.contentWindow.document.getElementById("txtYoyakuYear").focus();
 			return false;
 		}
 	}
 	//新売価・新原価入力時、予約日必須チェック
-	if(document.frames.ifra_Kousei["txtYoyakuYear"].value==''){
+	if(ifra_Kousei.contentWindow.document.getElementById("txtYoyakuYear").value==""){
 		xCount = 0;
 		for(xIdx=0; xIdx<xColspan; xIdx++){
 			xColNewBaika = "txtNewBaika" + xIdx;
-			if(document.frames.ifra_Kousei[xColNewBaika].value!=""){
+			if(ifra_Kousei.contentWindow.document.getElementById(xColNewBaika).value!=""){
 				xCount = xCount + 1;
 			}
 		}
 		if(xCount>0){
 			alert("新原価・新売価を入力する場合、予約日を入力してください");
-			document.frames.ifra_Kousei["txtYoyakuYear"].focus();
+			ifra_Kousei.contentWindow.document.getElementById("txtYoyakuYear").focus();
 			return false;
 		}
 	}
 	//予約日時、新売価・新原価入力必須チェック
-	if(document.frames.ifra_Kousei["txtYoyakuYear"].value!=''){
+	if(ifra_Kousei.contentWindow.document.getElementById("txtYoyakuYear").value!=""){
 		xCount = 0;
 		for(xIdx=0; xIdx<xColspan; xIdx++){
 			xColNewBaika = "txtNewBaika" + xIdx;
-			if(document.frames.ifra_Kousei[xColNewBaika].value!=""){
+			if(ifra_Kousei.contentWindow.document.getElementById(xColNewBaika).value!=""){
 				xCount = xCount + 1;
 			}
 		}
 		if(xCount==0){
 			alert("予約日を入力する場合、新原価・新売価を入力してください");
-			document.frames.ifra_Kousei["txtNewBaika0"].focus();
+			ifra_Kousei.contentWindow.document.getElementById("txtNewBaika0").focus();
 			return false;
 		}
 	}
@@ -793,10 +801,11 @@ function afSetCopyData(){
 var xIdx;
 var xColumn;
 var xCount;
+	var ifra_Kousei = document.getElementById("ifra_Kousei");
 
 	//予約日
-	if(document.frames.ifra_Kousei.txtYoyakuYear.value!=""){
-	frmCopy.strYoyakuDate.value=document.frames.ifra_Kousei.txtYoyakuYear.value + "/" + document.frames.ifra_Kousei.selYoyakuMonth.value + "/" + document.frames.ifra_Kousei.selYoyakuDay.value;
+	if(ifra_Kousei.contentWindow.document.getElementById("txtYoyakuYear").value!=""){
+	frmCopy.strYoyakuDate.value=ifra_Kousei.contentWindow.document.getElementById("txtYoyakuYear").value + "/" + ifra_Kousei.contentWindow.document.getElementById("selYoyakuMonth").value + "/" + ifra_Kousei.contentWindow.document.getElementById("selYoyakuDay").value;
 	}
 	//項目数設定
 	xCount=frmMeisai.hidCount1.value*frmMeisai.hidCount2.value;
@@ -814,30 +823,30 @@ var xCount;
 		//売価
 		xColumn="txtBaika" + xIdx;
 		if(xIdx == 0){
-			frmCopy.hidBaika.value=document.frames.ifra_Kousei[xColumn].value;
+			frmCopy.hidBaika.value=ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 		}else{
-			frmCopy.hidBaika.value=frmCopy.hidBaika.value + "," + document.frames.ifra_Kousei[xColumn].value;
+			frmCopy.hidBaika.value=frmCopy.hidBaika.value + "," + ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 		}
 		//原価
 		xColumn="txtGenka" + xIdx;
 		if(xIdx == 0){
-			frmCopy.hidGenka.value=document.frames.ifra_Kousei[xColumn].value;
+			frmCopy.hidGenka.value=ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 		}else{
-			frmCopy.hidGenka.value=frmCopy.hidGenka.value + "," + document.frames.ifra_Kousei[xColumn].value;
+			frmCopy.hidGenka.value=frmCopy.hidGenka.value + "," + ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 		}
 		//新売価
 		xColumn="txtNewBaika" + xIdx;
 		if(xIdx == 0){
-			frmCopy.hidNewBaika.value=document.frames.ifra_Kousei[xColumn].value;
+			frmCopy.hidNewBaika.value=ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 		}else{
-			frmCopy.hidNewBaika.value=frmCopy.hidNewBaika.value + "," + document.frames.ifra_Kousei[xColumn].value;
+			frmCopy.hidNewBaika.value=frmCopy.hidNewBaika.value + "," + ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 		}
 		//新原価
 		xColumn="txtNewGenka" + xIdx;
 		if(xIdx == 0){
-			frmCopy.hidNewGenka.value=document.frames.ifra_Kousei[xColumn].value;
+			frmCopy.hidNewGenka.value=ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 		}else{
-			frmCopy.hidNewGenka.value=frmCopy.hidNewGenka.value + "," + document.frames.ifra_Kousei[xColumn].value;
+			frmCopy.hidNewGenka.value=frmCopy.hidNewGenka.value + "," + ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 		}
 	}
 
@@ -851,14 +860,15 @@ var xColspan;
 var xColumn;
 var xColumn2;
 var xCount;
+	var ifra_Kousei = document.getElementById("ifra_Kousei");
 
-	frmMeisai.hidCount1.value=document.frames.ifra_Kousei["hidCount1"].value;
-	frmMeisai.hidCount2.value=document.frames.ifra_Kousei["hidCount2"].value;
-	if(document.frames.ifra_Kousei["hidCount1"].value!=0){
-		frmMeisai.hidKoumokuNm1.value=document.frames.ifra_Kousei["hidKoumokuNm1"].value;
+	frmMeisai.hidCount1.value=ifra_Kousei.contentWindow.document.getElementById("hidCount1").value;
+	frmMeisai.hidCount2.value=ifra_Kousei.contentWindow.document.getElementById("hidCount2").value;
+	if(ifra_Kousei.contentWindow.document.getElementById("hidCount1").value!=0){
+		frmMeisai.hidKoumokuNm1.value=ifra_Kousei.contentWindow.document.getElementById("hidKoumokuNm1").value;
 	}
-	if(document.frames.ifra_Kousei["hidCount2"].value!=0){
-		frmMeisai.hidKoumokuNm2.value=document.frames.ifra_Kousei["hidKoumokuNm2"].value;
+	if(ifra_Kousei.contentWindow.document.getElementById("hidCount2").value!=0){
+		frmMeisai.hidKoumokuNm2.value=ifra_Kousei.contentWindow.document.getElementById("hidKoumokuNm2").value;
 	}
 	//Colspan設定
 	xColspan=frmMeisai.hidCount1.value*frmMeisai.hidCount2.value
@@ -880,90 +890,90 @@ var xCount;
 		//設定CD1
 		if(frmMeisai.hidCount1.value != 0){
 			xColumn="hidSetteiCd1" + xIdx;
-			if(document.frames.ifra_Kousei[xColumn].value==""){
-				document.frames.ifra_Kousei[xColumn].value="";
+			if(ifra_Kousei.contentWindow.document.getElementById(xColumn).value==""){
+				ifra_Kousei.contentWindow.document.getElementById(xColumn).value="";
 			}
 			if(xIdx == 0){
-				frmMeisai.hidSetteiCd1.value=document.frames.ifra_Kousei[xColumn].value;
+				frmMeisai.hidSetteiCd1.value=ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 			}else{
-				frmMeisai.hidSetteiCd1.value=frmMeisai.hidSetteiCd1.value + "," + document.frames.ifra_Kousei[xColumn].value;
+				frmMeisai.hidSetteiCd1.value=frmMeisai.hidSetteiCd1.value + "," + ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 			}
 		}
 		//設定CD2
 		if(frmMeisai.hidCount2.value != 0){
 			xColumn="hidSetteiCd2" + xIdx;
-			if(document.frames.ifra_Kousei[xColumn].value==""){
-				document.frames.ifra_Kousei[xColumn].value="";
+			if(ifra_Kousei.contentWindow.document.getElementById(xColumn).value==""){
+				ifra_Kousei.contentWindow.document.getElementById(xColumn).value="";
 			}
 			if(xIdx == 0){
-				frmMeisai.hidSetteiCd2.value=document.frames.ifra_Kousei[xColumn].value;
+				frmMeisai.hidSetteiCd2.value=ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 			}else{
-				frmMeisai.hidSetteiCd2.value=frmMeisai.hidSetteiCd2.value + "," + document.frames.ifra_Kousei[xColumn].value;
+				frmMeisai.hidSetteiCd2.value=frmMeisai.hidSetteiCd2.value + "," + ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 			}
 		}
 		//売価
 		xColumn="txtBaika" + xIdx;
-		if(document.frames.ifra_Kousei[xColumn].value==""){
-			document.frames.ifra_Kousei[xColumn].value="";
+		if(ifra_Kousei.contentWindow.document.getElementById(xColumn).value==""){
+			ifra_Kousei.contentWindow.document.getElementById(xColumn).value="";
 		}
 		if(xIdx == 0){
-			frmMeisai.hidBaika.value=document.frames.ifra_Kousei[xColumn].value;
+			frmMeisai.hidBaika.value=ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 		}else{
-			frmMeisai.hidBaika.value=frmMeisai.hidBaika.value + "," + document.frames.ifra_Kousei[xColumn].value;
+			frmMeisai.hidBaika.value=frmMeisai.hidBaika.value + "," + ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 		}
 		//原価
 		xColumn="txtGenka" + xIdx;
-		if(document.frames.ifra_Kousei[xColumn].value==""){
-			document.frames.ifra_Kousei[xColumn].value="";
+		if(ifra_Kousei.contentWindow.document.getElementById(xColumn).value==""){
+			ifra_Kousei.contentWindow.document.getElementById(xColumn).value="";
 		}
 		if(xIdx == 0){
-			frmMeisai.hidGenka.value=document.frames.ifra_Kousei[xColumn].value;
+			frmMeisai.hidGenka.value=ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 		}else{
-			frmMeisai.hidGenka.value=frmMeisai.hidGenka.value + "," + document.frames.ifra_Kousei[xColumn].value;
+			frmMeisai.hidGenka.value=frmMeisai.hidGenka.value + "," + ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 		}
 		//原価率
 		xColumn="hidGenkaRitsu" + xIdx;
 		if(xIdx == 0){
-			frmMeisai.hidGenkaRitsu.value=document.frames.ifra_Kousei[xColumn].value;
+			frmMeisai.hidGenkaRitsu.value=ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 		}else{
-			frmMeisai.hidGenkaRitsu.value=frmMeisai.hidGenkaRitsu.value + "," + document.frames.ifra_Kousei[xColumn].value;
+			frmMeisai.hidGenkaRitsu.value=frmMeisai.hidGenkaRitsu.value + "," + ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 		}
 		//新売価
 		xColumn="txtNewBaika" + xIdx;
-		if(document.frames.ifra_Kousei[xColumn].value==""){
-			document.frames.ifra_Kousei[xColumn].value="";
+		if(ifra_Kousei.contentWindow.document.getElementById(xColumn).value==""){
+			ifra_Kousei.contentWindow.document.getElementById(xColumn).value="";
 		}
 		if(xIdx == 0){
-			frmMeisai.hidNewBaika.value=document.frames.ifra_Kousei[xColumn].value;
+			frmMeisai.hidNewBaika.value=ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 		}else{
-			frmMeisai.hidNewBaika.value=frmMeisai.hidNewBaika.value + "," + document.frames.ifra_Kousei[xColumn].value;
+			frmMeisai.hidNewBaika.value=frmMeisai.hidNewBaika.value + "," + ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 		}
 		//新原価
 		xColumn="txtNewGenka" + xIdx;
-		if(document.frames.ifra_Kousei[xColumn].value==""){
-			document.frames.ifra_Kousei[xColumn].value="";
+		if(ifra_Kousei.contentWindow.document.getElementById(xColumn).value==""){
+			ifra_Kousei.contentWindow.document.getElementById(xColumn).value="";
 		}
 		if(xIdx == 0){
-			frmMeisai.hidNewGenka.value=document.frames.ifra_Kousei[xColumn].value;
+			frmMeisai.hidNewGenka.value=ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 		}else{
-			frmMeisai.hidNewGenka.value=frmMeisai.hidNewGenka.value + "," + document.frames.ifra_Kousei[xColumn].value;
+			frmMeisai.hidNewGenka.value=frmMeisai.hidNewGenka.value + "," + ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 		}
 		//新原価率
 		xColumn="hidNewGenkaRitsu" + xIdx;
 		if(xIdx == 0){
-			frmMeisai.hidNewGenkaRitsu.value=document.frames.ifra_Kousei[xColumn].value;
+			frmMeisai.hidNewGenkaRitsu.value=ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 		}else{
-			frmMeisai.hidNewGenkaRitsu.value=frmMeisai.hidNewGenkaRitsu.value + "," + document.frames.ifra_Kousei[xColumn].value;
+			frmMeisai.hidNewGenkaRitsu.value=frmMeisai.hidNewGenkaRitsu.value + "," + ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 		}
 		//サブメニューデータ
 		xColumn="hidSubMenuCnt" + xIdx;
-		xCount = document.frames.ifra_Kousei[xColumn].value;
+		xCount = ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 		xColumn="hidSubMenu" + xIdx;
 		if(xCount!=0){
 			if(xAllCount == 0){
-				frmMeisai.hidSubMenu.value=document.frames.ifra_Kousei[xColumn].value;
+				frmMeisai.hidSubMenu.value=ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 			}else{
-				frmMeisai.hidSubMenu.value=frmMeisai.hidSubMenu.value + "," + document.frames.ifra_Kousei[xColumn].value;
+				frmMeisai.hidSubMenu.value=frmMeisai.hidSubMenu.value + "," + ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
 			}
 		}
 		for(xIdx2=0; xIdx2<xCount; xIdx2++){
@@ -979,37 +989,37 @@ var xCount;
 	
 	//税区分
 	for(xIdx=0; xIdx<3; xIdx++){
-		if (document.frames.ifra_Kousei.radZeiKubun[xIdx].checked==true){
-			frmMeisai.hidZeiKubun.value=document.frames.ifra_Kousei.radZeiKubun[xIdx].value;
+		if (ifra_Kousei.contentWindow.document.getElementById("radZeiKubun_" + xIdx).checked==true){
+			frmMeisai.hidZeiKubun.value=ifra_Kousei.contentWindow.document.getElementById("radZeiKubun_" + xIdx).value;
 		}
 	}
 	//新税区分
 	for(xIdx=0; xIdx<3; xIdx++){
-		if (document.frames.ifra_Kousei.radNewZeiKubun[xIdx].checked==true){
-			frmMeisai.hidNewZeiKubun.value=document.frames.ifra_Kousei.radNewZeiKubun[xIdx].value;
+		if (ifra_Kousei.contentWindow.document.getElementById("radNewZeiKubun_" + xIdx).checked==true){
+			frmMeisai.hidNewZeiKubun.value=ifra_Kousei.contentWindow.document.getElementById("radNewZeiKubun_" + xIdx).value;
 		}
 	}
 	//予約日
-	frmMeisai.hidYoyakuYear.value=document.frames.ifra_Kousei.txtYoyakuYear.value;
-	frmMeisai.hidYoyakuMonth.value=document.frames.ifra_Kousei.selYoyakuMonth.value;
-	frmMeisai.hidYoyakuDay.value=document.frames.ifra_Kousei.selYoyakuDay.value;
+	frmMeisai.hidYoyakuYear.value=ifra_Kousei.contentWindow.document.getElementById("txtYoyakuYear").value;
+	frmMeisai.hidYoyakuMonth.value=ifra_Kousei.contentWindow.document.getElementById("selYoyakuMonth").value;
+	frmMeisai.hidYoyakuDay.value=ifra_Kousei.contentWindow.document.getElementById("selYoyakuDay").value;
 	//ﾒﾆｭｰCD桁
-	frmMeisai.hidMenuCdKeta.value=document.frames.ifra_Kousei.hidMenuCdKeta.value;
+	frmMeisai.hidMenuCdKeta.value=ifra_Kousei.contentWindow.document.getElementById("hidMenuCdKeta").value;
 	//項目名
 	if(frmMeisai.hidCount1.value!=""){
 		for(xIdx=0; xIdx<frmMeisai.hidCount1.value; xIdx++){
 			xColumn="hidColumnI" + xIdx;
 			xColumn2="hidColumnIs" + xIdx;
-			if(document.frames.ifra_Kousei[xColumn].value==""){
-				document.frames.ifra_Kousei[xColumn].value=""
-				document.frames.ifra_Kousei[xColumn2].value=""
+			if(ifra_Kousei.contentWindow.document.getElementById(xColumn).value==""){
+				ifra_Kousei.contentWindow.document.getElementById(xColumn).value=""
+				ifra_Kousei.contentWindow.document.getElementById(xColumn2).value=""
 			}
 			if(xIdx == 0){
-				frmMeisai.hidColumnI.value=document.frames.ifra_Kousei[xColumn].value;
-				frmMeisai.hidColumnIs.value=document.frames.ifra_Kousei[xColumn2].value;
+				frmMeisai.hidColumnI.value=ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
+				frmMeisai.hidColumnIs.value=ifra_Kousei.contentWindow.document.getElementById(xColumn2).value;
 			}else{
-				frmMeisai.hidColumnI.value=frmMeisai.hidColumnI.value + "," + document.frames.ifra_Kousei[xColumn].value;
-				frmMeisai.hidColumnIs.value=frmMeisai.hidColumnIs.value + "," + document.frames.ifra_Kousei[xColumn2].value;
+				frmMeisai.hidColumnI.value=frmMeisai.hidColumnI.value + "," + ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
+				frmMeisai.hidColumnIs.value=frmMeisai.hidColumnIs.value + "," + ifra_Kousei.contentWindow.document.getElementById(xColumn2).value;
 			}
 		}
 	}
@@ -1017,16 +1027,16 @@ var xCount;
 		for(xIdx=0; xIdx<frmMeisai.hidCount2.value; xIdx++){
 			xColumn="hidColumnII" + xIdx;
 			xColumn2="hidColumnIIs" + xIdx;
-			if(document.frames.ifra_Kousei[xColumn].value==""){
-				document.frames.ifra_Kousei[xColumn].value=""
-				document.frames.ifra_Kousei[xColumn2].value=""
+			if(ifra_Kousei.contentWindow.document.getElementById(xColumn).value==""){
+				ifra_Kousei.contentWindow.document.getElementById(xColumn).value=""
+				ifra_Kousei.contentWindow.document.getElementById(xColumn2).value=""
 			}
 			if(xIdx == 0){
-				frmMeisai.hidColumnII.value=document.frames.ifra_Kousei[xColumn].value;
-				frmMeisai.hidColumnIIs.value=document.frames.ifra_Kousei[xColumn2].value;
+				frmMeisai.hidColumnII.value=ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
+				frmMeisai.hidColumnIIs.value=ifra_Kousei.contentWindow.document.getElementById(xColumn2).value;
 			}else{
-				frmMeisai.hidColumnII.value=frmMeisai.hidColumnII.value + "," + document.frames.ifra_Kousei[xColumn].value;
-				frmMeisai.hidColumnIIs.value=frmMeisai.hidColumnIIs.value + "," + document.frames.ifra_Kousei[xColumn2].value;
+				frmMeisai.hidColumnII.value=frmMeisai.hidColumnII.value + "," + ifra_Kousei.contentWindow.document.getElementById(xColumn).value;
+				frmMeisai.hidColumnIIs.value=frmMeisai.hidColumnIIs.value + "," + ifra_Kousei.contentWindow.document.getElementById(xColumn2).value;
 			}
 		}
 	}
@@ -1040,7 +1050,43 @@ function asSetMenu(xData){
 
 //disabled解除処理
 function asDisabledKaijo(){
-	frmMeisai.selBumonList.disabled='';
+	frmMeisai.selBumonList.disabled="";
+}
+
+//「更新」ボタン押下時処理
+function onClickBtnKoushin() {
+    asDisabledKaijo();
+    asCopySend();
+    frmMeisai.hidPhase.value=9;
+    if (asChkKakunin()) {
+        afSendNm();
+        asSetIframeData();
+        frmMeisai.submit();
+    }
+}
+//「削除」ボタン押下時処理
+function onClickBtnDelete() {
+    asDisabledKaijo();
+    asCopySend();
+    frmMeisai.hidPhase.value=7;
+    afSendNm();
+    asSetIframeData();
+    frmMeisai.submit();
+}
+//「複写登録」ボタン押下時処理
+function onClickBtnCopyAdd(vstrCopyData) {
+    var ifra_Kousei = document.getElementById("ifra_Kousei");
+    asDisabledKaijo();
+    asCopySend();
+    frmMeisai.hidPhase.value=4;
+    frmMeisai.action="meisai.asp";
+    frmMeisai.hidGroupCd.value = wkGyotaiTbl[frmMeisai.selBumonList.selectedIndex];
+    frmMeisai.strYoyakuDate.value = ifra_Kousei.contentWindow.document.getElementById("txtYoyakuYear").value + "/"
+                                  + ifra_Kousei.contentWindow.document.getElementById("selYoyakuMonth").value + "/"
+                                  + ifra_Kousei.contentWindow.document.getElementById("selYoyakuDay").value;
+    frmMeisai.strCopy.value = vstrCopyData;
+    frmMeisai.submit();
+    asSetIframeData();
 }
 
 -->
@@ -1473,7 +1519,7 @@ Sub asMeisaiHTML()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : 2007/10/02 Ver 7.10.1 新規作成  by Iiduka
-'*              : Rev 21.12.27 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'*              : Rev 22.1.4   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Dim apstrEnable
 	
@@ -1502,9 +1548,8 @@ Dim apstrEnable
 			<table align="center" border="0" cellPadding="0" cellSpacing="2" WIDTH="370px" HEIGHT="26px">
 			<tr HEIGHT="26px">
 				<td align="center">
-					<input type="button" value="更新" name="btnKoushin" style="HEIGHT: 25px; WIDTH: 110px" 
-					onclick="asDisabledKaijo();asCopySend();frmMeisai.hidPhase.value=9;if(asChkKakunin()){afSendNm();asSetIframeData();frmMeisai.submit();}" 
-					id="button1" name="btnKoushin"></td>
+					<input type="button" value="更新" id="button1" name="btnKoushin" style="HEIGHT: 25px; WIDTH: 110px" 
+					onclick="onClickBtnKoushin()" ></td>
 				<td align="center">
 					<input type="button" value="店舗設定" style="HEIGHT: 25px; WIDTH: 110px" id="button4" name="btnTenpo" 
 					onclick="javascript:parent.fraTitle.asOpenWinTenpo(<%=agintGyotaiCd%>,<%=agintMenuCd%>);"></td>
@@ -1515,17 +1560,12 @@ Dim apstrEnable
 					         frmMeisai.submit();">
 				</td>
 				<td align="center">
-					<input type="button" value="削除" style="HEIGHT: 25px; WIDTH: 110px" 
-					onclick="asDisabledKaijo();asCopySend();frmMeisai.hidPhase.value=7;afSendNm();asSetIframeData();frmMeisai.submit();" 
-					id="button2" name="btnDelete" <%=apstrEnable%>></td>
+					<input type="button" value="削除" id="button2" name="btnDelete" style="HEIGHT: 25px; WIDTH: 110px" 
+					onclick="onClickBtnDelete()" <%=apstrEnable%>></td>
 				<td align="center">
-					<input type="button" value="複写登録" style="HEIGHT: 25px; WIDTH: 110px" 
-					onclick="asDisabledKaijo();asCopySend();frmMeisai.hidPhase.value=4;frmMeisai.action='meisai.asp';
-					         frmMeisai.hidGroupCd.value=wkGyotaiTbl[frmMeisai.selBumonList.selectedIndex];
-					         frmMeisai.strYoyakuDate.value=document.frames.ifra_Kousei['txtYoyakuYear'].value + '/' + document.frames.ifra_Kousei['selYoyakuMonth'].value + '/' + document.frames.ifra_Kousei['selYoyakuDay'].value;
-					         frmMeisai.strCopy.value='<%=agstrCopyData%>';
-					         frmMeisai.submit();asSetIframeData();" 
-					id="button3" name="btnCopyAdd"></td></tr>
+					<input type="button" value="複写登録" id="button3" name="btnCopyAdd" style="HEIGHT: 25px; WIDTH: 110px" 
+					onclick="onClickBtnCopyAdd('<%=agstrCopyData%>')" ></td>
+			</tr>
 			</table>
 			<p>
 			<%'未使用店舗一覧インラインフレーム%>

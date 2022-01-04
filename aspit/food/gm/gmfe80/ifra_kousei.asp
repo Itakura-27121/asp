@@ -17,7 +17,7 @@
 '*              : 2008/10/09 Ver 8.10.9 複写時：サブメニュー取得のorder byに"順位"を追加  by M.Iiduka
 '*              : 2009/08/06 Ver 9.8.6  一列目の売価、原価が入っていない場合、税区分の表示が正常にされないバグ修正 by M.Iiduka
 '*              : Rev 19.6.18  No.18_055  宅配システム軽減税率対応(s-888)  by 力久
-'*              : Rev 21.12.27 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'*              : Rev 22.1.4   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 <HTML>
@@ -487,7 +487,7 @@ sub asCreateHTML()
 '*  備考        :
 '*  更新履歴    : 2007/10/02 Ver 7.10.1 新規作成  by Iiduka
 '*              : Rev 19.6.18  No.18_055  宅配システム軽減税率対応(s-888)  by 力久
-'*              : Rev 21.12.27 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'*              : Rev 22.1.4   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Dim xIdx
 Dim xIdx2
@@ -571,15 +571,15 @@ function asHeightSet(){
 
 //設定ボタン押下時データ取得
 function agSetSetteiCd(xFlg,xCount,xIdx){
-var xColumn;
-
-	xColumn="hidSetteiCd" + xFlg + xIdx;
-
-	if(xCount==0){
-		return "0";
-	}else{
-		return this[xColumn].value;
-	}
+    var xColumn = "hidSetteiCd" + xFlg + xIdx;
+    if (xCount == 0) {
+        return "0";
+    } else {
+        var hidSetteiCd = document.getElementById(xColumn);
+        if (hidSetteiCd) {
+            return hidSetteiCd.value;
+        }
+    }
 }
 
 //複写時、前データセット
@@ -684,14 +684,29 @@ var xExit;
 
 }
 
+function onClickSetteiButton(vNumber,xKoumokuNm2,xKoumokuNm3,xKoumokuNm4) {
+    var xGyotaiCd = <%=agintGyotaiCd%>;
+    <% If agintMenuCd="" Then %>
+    var xMenuCd = 999999999;
+    <% Else %>
+    var xMenuCd = <%=agintMenuCd%>;
+    <% End If %>
+    var xCd1 = agSetSetteiCd(1,<%=agintCount1%>, vNumber);
+    var xCd2 = agSetSetteiCd(2,<%=agintCount2%>, vNumber);
+    var xData = document.getElementById(xKoumokuNm2).value;
+    var xDataCnt = document.getElementById(xKoumokuNm3).value;
+    var xFlg = document.getElementById(xKoumokuNm4).value;
+    parent.parent.fraTitle.asOpenWinSub(xGyotaiCd, xMenuCd, vNumber, xCd1, xCd2, xData, xDataCnt, xFlg);
+}
+
 -->
 </script>
 <html>
 	<body bgcolor="<%=MASTER_TABLE_FIELD%>" onload="asHeightSet();<%if agintPhase = 0 or agintPhase = 1 then%>parent.asSetMenu('<%=agstrMenuCdSub%>');<%end if%><%if agintPhase = 4 then%>asSetSubMenu(<%=agintSubMenuCnt%>,'<%=agstrSubMenuData%>','<%=agstrSubMenuDataNum%>','<%=Request("hidSubMenuNum")%>','<%=Request("hidSubMenuAllCnt")%>');<%end if%>asCopyDataSet('<%=Request("strCopy")%>');">
 	<table ALIGN="left" BORDER="1" CELLSPACING="0" CELLPADDING="1" bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>" bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
         <% if agintCount1 = 0 and agintCount2 = 0 then %>
-			<input type="hidden" name="hidSetteiCd10" value="">
-			<input type="hidden" name="hidSetteiCd20" value="">
+			<input type="hidden" name="hidSetteiCd10" id="hidSetteiCd10" value="">
+			<input type="hidden" name="hidSetteiCd20" id="hidSetteiCd20" value="">
         <% else %>
 			<% if agintCount2 <> 0 then %>
 				<tr HEIGHT="26px">
@@ -702,12 +717,12 @@ var xExit;
 						xKoumokuNm2="hidColumnIIs" & xIdx
 						  if agintCount1 = 0 then
 							xKoumokuNm3="hidSetteiCd2" & xIdx %>
-							<input type="hidden" name="<%=xKoumokuNm3%>" value="<%=agstrKousei2(2,xIdx)%>">
+							<input type="hidden" name="<%=xKoumokuNm3%>" id="<%=xKoumokuNm3%>" value="<%=agstrKousei2(2,xIdx)%>">
 						<% end if %>
 						<td NOWRAP bgcolor="<% = MASTER_TABLE_TITLE %>" align="center" colspan="<%=agintCount1%>">
 							<font color="white"><%=agstrKousei2(0,xIdx)%></font>
-							<input type="hidden" name="<%=xKoumokuNm%>" value="<%=agstrKousei2(0,xIdx)%>">
-							<input type="hidden" name="<%=xKoumokuNm2%>" value="<%=agstrKousei2(3,xIdx)%>">
+							<input type="hidden" name="<%=xKoumokuNm%>" id="<%=xKoumokuNm%>" value="<%=agstrKousei2(0,xIdx)%>">
+							<input type="hidden" name="<%=xKoumokuNm2%>" id="<%=xKoumokuNm2%>" value="<%=agstrKousei2(3,xIdx)%>">
 						</td>
 					<% next %>
 				</tr>
@@ -715,7 +730,8 @@ var xExit;
 			<% if agintCount1 <> 0 then %>
 				<tr HEIGHT="26px">
 					<td NOWRAP bgcolor="<% = MASTER_TABLE_TITLE %>" align="left" style="width:114px;">
-						<font color="white"><%=agstrKousei1(1,0)%></font></td>
+						<font color="white"><%=agstrKousei1(1,0)%></font>
+					</td>
 					<% xCount=0
 					   if agintCount2 = 0 then 
 						 apintIdx = 0 
@@ -729,18 +745,18 @@ var xExit;
 							xKoumokuNm3="hidSetteiCd2" & xCount
 							xKoumokuNm4="hidColumnIs" & xIdx2
 							xCount = xCount + 1 %>
-						<td NOWRAP bgcolor="<% = MASTER_TABLE_TITLE %>" align="center">
+					<td NOWRAP bgcolor="<% = MASTER_TABLE_TITLE %>" align="center">
 							<font color="white"><%=agstrKousei1(0,xIdx2)%></font>
 							<% if xIdx=0 then %>
-								<input type="hidden" name="<%=xKoumokuNm%>" value="<%=agstrKousei1(0,xIdx2)%>">
-								<input type="hidden" name="<%=xKoumokuNm4%>" value="<%=agstrKousei1(3,xIdx2)%>">
+								<input type="hidden" name="<%=xKoumokuNm%>" id="<%=xKoumokuNm%>" value="<%=agstrKousei1(0,xIdx2)%>">
+								<input type="hidden" name="<%=xKoumokuNm4%>" id="<%=xKoumokuNm4%>" value="<%=agstrKousei1(3,xIdx2)%>">
 							<% end if %>
-							<input type="hidden" name="<%=xKoumokuNm2%>" value="<%=agstrKousei1(2,xIdx2)%>">
+							<input type="hidden" name="<%=xKoumokuNm2%>" id="<%=xKoumokuNm2%>" value="<%=agstrKousei1(2,xIdx2)%>">
 							<% if agintCount2 <> 0 then %>
-								<input type="hidden" name="<%=xKoumokuNm3%>" value="<%=agstrKousei2(2,xIdx)%>">
-								<input type="hidden" name="hidarySettei2[<%=xCount-1%>]" value="<%=agstrKousei1(2,xIdx)%>">
+								<input type="hidden" name="<%=xKoumokuNm3%>" id="<%=xKoumokuNm3%>" value="<%=agstrKousei2(2,xIdx)%>">
+								<input type="hidden" name="hidarySettei2[<%=xCount-1%>]" id="hidarySettei2[<%=xCount-1%>]" value="<%=agstrKousei1(2,xIdx)%>">
 							<% end if %>
-						</td>
+					</td>
 						<% next %>
 					<% next %>
 				</tr>
@@ -784,12 +800,12 @@ var xExit;
 					
 				  end if
 				%>
-					<input type="hidden" name="<%=xKoumokuNm2%>" value="<%=xSubMenu%>">
-					<input type="hidden" name="<%=xKoumokuNm3%>" value="<%=xCount%>">
-					<input type="hidden" name="<%=xKoumokuNm4%>" value="<%=xSubMenuFlg%>">
+					<input type="hidden" name="<%=xKoumokuNm2%>" id="<%=xKoumokuNm2%>" value="<%=xSubMenu%>">
+					<input type="hidden" name="<%=xKoumokuNm3%>" id="<%=xKoumokuNm3%>" value="<%=xCount%>">
+					<input type="hidden" name="<%=xKoumokuNm4%>" id="<%=xKoumokuNm4%>" value="<%=xSubMenuFlg%>">
 					<td NOWRAP bgcolor="<% = MASTER_TABLE_FIELD %>" align="center">
 						<input type="button" name="<%=xKoumokuNm%>" value="設定" 
-						onclick="parent.parent.fraTitle.asOpenWinSub(<%=agintGyotaiCd%>,<%=agintMenuCd%>,<%=xIdx%>,agSetSetteiCd(1,<%=agintCount1%>,<%=xIdx%>),agSetSetteiCd(2,<%=agintCount2%>,<%=xIdx%>),<%=xKoumokuNm2%>.value,<%=xKoumokuNm3%>.value,<%=xKoumokuNm4%>.value);">
+						onclick="onClickSetteiButton(<%=xIdx%>, '<%=xKoumokuNm2%>', '<%=xKoumokuNm3%>', '<%=xKoumokuNm4%>');">
 					</td>
 			<% next %>
 		</tr>
@@ -798,14 +814,14 @@ var xExit;
 				<font color="white">売価</font></td>
 			<% if agintCount1 = 0 and agintCount2 = 0 then %>
 				<td NOWRAP bgcolor="<% = MASTER_TABLE_FIELD %>">
-					<input type="text" name="txtBaika0" style="WIDTH:65px;text-align:right" maxlength="8"  
+					<input type="text" name="txtBaika0" id="txtBaika0" style="WIDTH:65px;text-align:right" maxlength="8"  
 					value="<%=agstrMenuKakaku2(0,0)%>" onchange="parent.asGenkaRitsuSet(0,0);">
 				</td>
 			<% else %>
 				<% for xIdx = 0 to (xColspan-1)
 					xKoumokuNm="txtBaika" & xIdx %>
 					<td NOWRAP bgcolor="<% = MASTER_TABLE_FIELD %>">
-						<input type="text" name="<%=xKoumokuNm%>" style="WIDTH:65px;text-align:right" maxlength="8" 
+						<input type="text" name="<%=xKoumokuNm%>" id="<%=xKoumokuNm%>" style="WIDTH:65px;text-align:right" maxlength="8" 
 						value="<%=agstrMenuKakaku2(0,xIdx)%>" onchange="parent.asGenkaRitsuSet(0,<%=xIdx%>);">
 					</td>
 				<% next %>
@@ -816,14 +832,14 @@ var xExit;
 				<font color="white">原価</font></td>
 			<% if agintCount1 = 0 and agintCount2 = 0 then %>
 				<td NOWRAP bgcolor="<% = MASTER_TABLE_FIELD %>">
-					<input type="text" name="txtGenka0" style="WIDTH:65px;text-align:right" maxlength="8" 
+					<input type="text" name="txtGenka0" id="txtGenka0" style="WIDTH:65px;text-align:right" maxlength="8" 
 					value="<%=agstrMenuKakaku2(1,0)%>" onchange="parent.asGenkaRitsuSet(0,0);">
 				</td>
 			<% else %>
 				<% for xIdx = 0 to (xColspan-1)
 					xKoumokuNm="txtGenka" & xIdx %>
 					<td NOWRAP bgcolor="<% = MASTER_TABLE_FIELD %>">
-						<input type="text" name="<%=xKoumokuNm%>" style="WIDTH:65px;text-align:right" maxlength="8" 
+						<input type="text" name="<%=xKoumokuNm%>" id="<%=xKoumokuNm%>" style="WIDTH:65px;text-align:right" maxlength="8" 
 						value="<%=agstrMenuKakaku2(1,xIdx)%>" onchange="parent.asGenkaRitsuSet(0,<%=xIdx%>);">
 					</td>
 				<% next %>
@@ -845,14 +861,14 @@ var xExit;
 			<% else %>
 				<% for xIdx = 0 to (xColspan-1) 
 					xKoumokuNm="hidGenkaRitsu" & xIdx %>
-					<input type="hidden" name="<%=xKoumokuNm%>" value="">
+					<input type="hidden" name="<%=xKoumokuNm%>" id="<%=xKoumokuNm%>" value="">
 					<%
 					if agstrMenuKakaku2(2,xIdx) <> "" then
 						agstrMenuKakaku2(2,xIdx)=agstrMenuKakaku2(2,xIdx) & "%"
 					end if 
 					%>
 					<td NOWRAP bgcolor="<% = MASTER_TABLE_FIELD %>" align="right">
-					<label id="lblRitsu"><%=cfSetSpace(agstrMenuKakaku2(2,xIdx))%></label>
+					<label id="lblRitsu_<%=xIdx%>"><%=cfSetSpace(agstrMenuKakaku2(2,xIdx))%></label>
 					</td>
 				<% next %>
 			<% end if %>
@@ -861,9 +877,9 @@ var xExit;
 			<td NOWRAP bgcolor="<% = MASTER_TABLE_TITLE %>" align="left">
 				<font color="white">税区分</font></td>
 			<td NOWRAP bgcolor="<% = MASTER_TABLE_FIELD %>" align="left" colspan="<%=xColspan%>">
-				<input type="radio" name="radZeiKubun" value="1" onclick="this.value=1" <%=xChecked(1)%>>内税
-				<input type="radio" name="radZeiKubun" value="0" onclick="this.value=0" <%=xChecked(0)%>>外税
-				<input type="radio" name="radZeiKubun" value="2" onclick="this.value=2" <%=xChecked(2)%>>非課税
+				<input type="radio" name="radZeiKubun" id="radZeiKubun_1" value="1" onclick="this.value=1" <%=xChecked(1)%>>内税
+				<input type="radio" name="radZeiKubun" id="radZeiKubun_0" value="0" onclick="this.value=0" <%=xChecked(0)%>>外税
+				<input type="radio" name="radZeiKubun" id="radZeiKubun_2" value="2" onclick="this.value=2" <%=xChecked(2)%>>非課税
 			</td>
 		</tr>
 		<tr HEIGHT="26px">
@@ -874,8 +890,8 @@ var xExit;
 		<tr HEIGHT="26px">
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">予約日</font></td>
 			<td NOWRAP HEIGHT="26px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="<%=xColspan%>">
-				<INPUT type ="text" name="txtYoyakuYear" style="WIDTH: 40px" style="text-align:right" maxlength="4" value="<%=xYoyakuYear%>">年
-				<select size="1" name="selYoyakuMonth" style="WIDTH: 40px">
+				<INPUT type ="text" name="txtYoyakuYear" id="txtYoyakuYear" style="WIDTH: 40px" style="text-align:right" maxlength="4" value="<%=xYoyakuYear%>">年
+				<select size="1" name="selYoyakuMonth" id="selYoyakuMonth" style="WIDTH: 40px">
 				<option value="99" >&nbsp;</option>
 	 <% for apintIdx = 1 to 12%>
 		<% if cint(apintIdx) = cint(xYoyakuMonth) then%>
@@ -885,7 +901,7 @@ var xExit;
 		<%	end if%>
 	<% next %>
 				</select>月
-				<select size ="1" name="selYoyakuDay" style="WIDTH: 40px">
+				<select size ="1" name="selYoyakuDay" id="selYoyakuDay" style="WIDTH: 40px">
 				<option value="99">&nbsp;</option>
 	<% for apintIdx = 1 to 31%>
 		<% if cint(apintIdx) = cint(xYoyakuDay) then%>
@@ -902,14 +918,14 @@ var xExit;
 				<font color="white">新売価</font></td>
 			<% if agintCount1 = 0 and agintCount2 = 0 then %>
 				<td NOWRAP bgcolor="<% = MASTER_TABLE_FIELD %>">
-					<input type="text" name="txtNewBaika0" style="WIDTH:65px;text-align:right" maxlength="8" 
+					<input type="text" name="txtNewBaika0" id="txtNewBaika0" style="WIDTH:65px;text-align:right" maxlength="8" 
 					value="<%=agstrMenuKakaku2(4,0)%>" onchange="parent.asGenkaRitsuSet(1,0);">
 				</td>
 			<% else %>
 				<% for xIdx = 0 to (xColspan-1)
 					xKoumokuNm="txtNewBaika" & xIdx %>
 					<td NOWRAP bgcolor="<% = MASTER_TABLE_FIELD %>">
-						<input type="text" name="<%=xKoumokuNm%>" style="WIDTH:65px;text-align:right" maxlength="8" 
+						<input type="text" name="<%=xKoumokuNm%>" id="<%=xKoumokuNm%>" style="WIDTH:65px;text-align:right" maxlength="8" 
 						value="<%=agstrMenuKakaku2(4,xIdx)%>" onchange="parent.asGenkaRitsuSet(1,<%=xIdx%>);">
 					</td>
 				<% next %>
@@ -920,14 +936,14 @@ var xExit;
 				<font color="white">新原価</font></td>
 			<% if agintCount1 = 0 and agintCount2 = 0 then %>
 				<td NOWRAP bgcolor="<% = MASTER_TABLE_FIELD %>">
-					<input type="text" name="txtNewGenka0" style="WIDTH:65px;text-align:right" maxlength="8" 
+					<input type="text" name="txtNewGenka0" id="txtNewGenka0" style="WIDTH:65px;text-align:right" maxlength="8" 
 					value="<%=agstrMenuKakaku2(5,0)%>" onchange="parent.asGenkaRitsuSet(1,0);">
 				</td>
 			<% else %>
 				<% for xIdx = 0 to (xColspan-1)
 					xKoumokuNm="txtNewGenka" & xIdx %>
 					<td NOWRAP bgcolor="<% = MASTER_TABLE_FIELD %>">
-						<input type="text" name="<%=xKoumokuNm%>" style="WIDTH:65px;text-align:right" maxlength="8" 
+						<input type="text" name="<%=xKoumokuNm%>" id="<%=xKoumokuNm%>" style="WIDTH:65px;text-align:right" maxlength="8" 
 						value="<%=agstrMenuKakaku2(5,xIdx)%>" onchange="parent.asGenkaRitsuSet(1,<%=xIdx%>);">
 					</td>
 				<% next %>
@@ -949,14 +965,14 @@ var xExit;
 			<% else %>
 				<% for xIdx = 0 to (xColspan-1) 
 					xKoumokuNm="hidNewGenkaRitsu" & xIdx %>
-					<input type="hidden" name="<%=xKoumokuNm%>" value="">
+					<input type="hidden" name="<%=xKoumokuNm%>" id="<%=xKoumokuNm%>" value="">
 					<% 
 					if agstrMenuKakaku2(6,xIdx) <> "" then
 						agstrMenuKakaku2(6,xIdx)=agstrMenuKakaku2(6,xIdx) & "%"
 					end if 
 					%>
 					<td NOWRAP bgcolor="<% = MASTER_TABLE_FIELD %>" align="right">
-					<label id="lblNewRitsu"><%=cfSetSpace(agstrMenuKakaku2(6,xIdx))%></label>
+					<label id="lblNewRitsu_<%=xIdx%>"><%=cfSetSpace(agstrMenuKakaku2(6,xIdx))%></label>
 					</td>
 				<% next %>
 			<% end if %>
@@ -965,9 +981,9 @@ var xExit;
 			<td NOWRAP bgcolor="<% = MASTER_TABLE_TITLE %>" align="left">
 				<font color="white">新税区分</font></td>
 			<td NOWRAP bgcolor="<% = MASTER_TABLE_FIELD %>" align="left" colspan="<%=xColspan%>">
-				<input type="radio" name="radNewZeiKubun" value="1" onclick="" <%=xChecked2(1)%>>内税
-				<input type="radio" name="radNewZeiKubun" value="0" onclick="" <%=xChecked2(0)%>>外税
-				<input type="radio" name="radNewZeiKubun" value="2" onclick="" <%=xChecked2(2)%>>非課税
+				<input type="radio" name="radNewZeiKubun" id="radNewZeiKubun_1" value="1" onclick="" <%=xChecked2(1)%>>内税
+				<input type="radio" name="radNewZeiKubun" id="radNewZeiKubun_0" value="0" onclick="" <%=xChecked2(0)%>>外税
+				<input type="radio" name="radNewZeiKubun" id="radNewZeiKubun_2" value="2" onclick="" <%=xChecked2(2)%>>非課税
 			</td>
 		</tr>
 		<input type="hidden" name="hidCount1" id="hidCount1" value="<%=agintCount1%>">
@@ -981,15 +997,15 @@ var xExit;
 			xCount=xCount + 1
 		end if		
 		%>
-		<input type="hidden" name="hidColumnCnt" value="<%=xCount%>">
-		<input type="hidden" name="hidMenuCdKeta" value="<%=agintMenuCdKeta%>">
+		<input type="hidden" name="hidColumnCnt" id="hidColumnCnt" value="<%=xCount%>">
+		<input type="hidden" name="hidMenuCdKeta" id="hidMenuCdKeta" value="<%=agintMenuCdKeta%>">
 		<% if agintCount1 <> 0 then %>
-			<input type="hidden" name="hidKoumokuNm1" value="<%=agstrKousei1(1,0)%>">
+			<input type="hidden" name="hidKoumokuNm1" id="hidKoumokuNm1" value="<%=agstrKousei1(1,0)%>">
 		<% end if %>
 		<% if agintCount2 <> 0 then %>
-			<input type="hidden" name="hidKoumokuNm2" value="<%=agstrKousei2(1,0)%>">
+			<input type="hidden" name="hidKoumokuNm2" id="hidKoumokuNm2" value="<%=agstrKousei2(1,0)%>">
 		<% end if %>
-		<input type="hidden" name="hidBumonCd" value="<%=agintBumonCd%>">
+		<input type="hidden" name="hidBumonCd" id="hidBumonCd" value="<%=agintBumonCd%>">
 	</table>
 	</body>
 </html>
