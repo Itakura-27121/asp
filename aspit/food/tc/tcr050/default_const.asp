@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  ”õl        : 
 '*  XV—š—ð    : Rev 16.1.27  No.15_021 ¶ŽYŠÇ—(ƒx[ƒJƒŠ[“X•Ü“àŒü‚¯) V‹Kì¬ by ‹g‘º
 '*              : Rev 18.3.26  y•ÛŽç‘Î‰žzƒ^ƒCƒ€ƒAƒEƒgŽžŠÔ‰„’·‘Î‰ž by ––‰i
+'*              : Rev 21.12.24  no268_¶ŽYŒv‰æ”­’ƒŠƒXƒgo—ÍðŒ‚Ì’Ç‰Á by ìã
 '************************************************************************
 
 'yƒ|[ƒ^ƒ‹ƒVƒXƒeƒ€IDz
@@ -80,6 +81,7 @@ Const P_CON_RESULT_CODE_TENPO_MASTER_NONE           = 102       '“X•Üƒ}ƒXƒ^‚ª“o˜
 'y‹æ•ª’lz
 Const P_CON_PDF_TYPE_KIJI_LIST      = "tcr050_1"    '¶’n”­’ƒŠƒXƒg
 Const P_CON_PDF_TYPE_MOCHIKOMI_LIST = "tcr050_2"    'Ä¬ƒpƒ“Žž‚ÝƒŠƒXƒg
+Const P_CON_PDF_TYPE_SHOKUZAI_LIST      = "tcr050_3"    'HÞ”­’ƒŠƒXƒg
 
 Const P_CON_DB_COMMAND_TIMEOUT = 300 
 
