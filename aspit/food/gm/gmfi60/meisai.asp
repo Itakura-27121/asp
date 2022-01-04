@@ -16,11 +16,12 @@ Dim bHeaderAdded
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : meisai.asp
-'*  機能概要　　　: マスタ配信実行
-'*  備考　　　　　:
-'*  更新履歴	  : 2012/11/15 Rev 12.11.15 新規作成 by 酒匂
-'*				  : Rev 12.12.14 マスタ配信処理の実行制御を追加 by 高木
+'*  ファイル名  : meisai.asp
+'*  機能概要    : マスタ配信実行
+'*  備考        :
+'*  更新履歴    : 2012/11/15 Rev 12.11.15 新規作成 by 酒匂
+'*              : Rev 12.12.14 マスタ配信処理の実行制御を追加 by 高木
+'*              : Rev 22.1.4   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 	
 	Dim apstrSessionID		'ｾｯｼｮﾝID
@@ -64,7 +65,7 @@ function csOpenStatusWin(xSession,xCreDate,xCount,xExeData,xStyle)
 // ﾏｽﾀ配信ボタン使用可能に
 function CommandRedrawOK()
 {
-	parent.fraCommand.imgMasterhaishin.disabled=false;
+	parent.fraCommand.imgMasterhaishin.removeAttribute("disabled");
 	parent.fraCommand.imgMasterhaishin.src="../images/masterhaishin.gif";
 }
 
