@@ -76,12 +76,6 @@ sub main
 	Session("UploadFileName") = "kintaiyotei"
 	
 %>
-<script language="javascript">
-<!--
-    parent.fraCommand.imgDL.removeAttribute("disabled");
-    parent.fraCommand.imgDL.src="../images/file.gif";
-    //-->
-</script>
 <body>
 	<table border="0" width="100%" height="100%">
 	<form enctype="multipart/form-data" method="post" id="idUpLoad" name="frmUpLoad" action="../../common/upload.asp">
@@ -114,7 +108,7 @@ sub main
 		if (apFileNm != 'kintaiyotei.csv'){
 		   alert("ファイル名が<kintaiyotei.csv>ではありません！");}
 		else{
-		    frmUpLoad.submit1.setAttribute("disabled", true)
+			frmUpLoad.submit1.disabled=true
 		    document.frmUpLoad.submit();}
 		return;
 		}
