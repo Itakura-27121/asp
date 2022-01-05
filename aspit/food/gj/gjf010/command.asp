@@ -8,12 +8,12 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名	: command.asp
-'*  版数		: 002
-'*  機能概要	: コマンド画面を表示
-'*  備考		:
-'*  更新履歴	: 2001/01/23 Ver 001 版数を001とする  by山本
-'*				: 2009/02/20 Ver 002 初期表示時のバグ修正 by 大庭
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/01/23 Ver 001 版数を001とする  by山本
+'*              : 2009/02/20 Ver 002 初期表示時のバグ修正 by 大庭
+'*              : Rev 22.1.5   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 
@@ -29,9 +29,9 @@
 function HattyubiChk()
 {
 	<% csChkDate "parent.fraKensaku.document.frmSearch.hidNen","parent.fraKensaku.document.frmSearch.hidTuki","parent.fraKensaku.document.frmSearch.hidHi" %>
-	document.kensakuimg.disabled=true;
+	document.kensakuimg.setAttribute("disabled", true);
 	document.kensakuimg.src="../images/kensakukaishi_disable.gif";
-	document.download.disabled=true;
+	document.download.setAttribute("disabled", true);
 	document.download.src="../images/download_disable.gif";
 	return true;
 }
@@ -44,18 +44,31 @@ function asGetdataFromKenskau()
     document.frmInfo.hidHi.value = parent.fraKensaku.document.frmSearch.hidHi.value;
 }   
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function kensakuimg1(){
-	if (kensakuimg.disabled==false){document.kensakuimg.src="../images/kensakukaishi_on.gif";}
+	if (afIsEnabled(document.kensakuimg)) {
+	    document.kensakuimg.src="../images/kensakukaishi_on.gif";
+	}
 }
 function kensakuimg2(){
-	if (kensakuimg.disabled==false){document.kensakuimg.src="../images/kensakukaishi.gif";}
+	if (afIsEnabled(document.kensakuimg)) {
+	    document.kensakuimg.src="../images/kensakukaishi.gif";
+	}
 }
 function download1(){
-	if (download.disabled==false){document.download.src="../images/download_on.gif";}
+	if (afIsEnabled(document.download)) {
+	    document.download.src="../images/download_on.gif";
+	}
 }
 function download2(){
-	if (download.disabled==false){document.download.src="../images/download.gif";}
+	if (afIsEnabled(document.download)) {
+	    document.download.src="../images/download.gif";
+	}
 }
 function menuimg1()
 {
@@ -72,6 +85,24 @@ function topimg1()
 function topimg2()
 {
 	document.topimg.src="../images/top.gif";
+}
+
+function asOnClickKensaku() {
+    if (afIsEnabled(document.kensakuimg)) {
+        asGetdataFromKenskau();
+        if (HattyubiChk()) {
+            asGetdataFromKenskau();
+            parent.fraKensaku.frmSearch.submit();
+        }
+    }
+}
+
+function asOnClickDownload() {
+    if (afIsEnabled(document.download)) {
+        document.download.src="../images/download_disable.gif";
+        document.download.setAttribute("disabled", true);
+        parent.fraMeisai.frmDownLoad.submit();
+    }
 }
 
 function askEnd()
@@ -95,7 +126,7 @@ function askEnd()
 			<td NOWRAP ALIGN="center">
 				<a href="#" target="_self" onMouseOver="kensakuimg1()" onMouseOut="kensakuimg2()">
 					<img src="../images/kensakukaishi.gif" name="kensakuimg" alt="検索"
-						 onclick="asGetdataFromKenskau();if(HattyubiChk()){asGetdataFromKenskau();parent.fraKensaku.frmSearch.submit();}" border="0" WIDTH="90" HEIGHT="18"></td></a>
+						 onclick="asOnClickKensaku()" border="0" WIDTH="90" HEIGHT="18"></td></a>
 		</tr>
 		<%If (Trim(CStr(Request("hidPhase"))) = "1") Or (Trim(CStr(Request("hidPhase"))) = "") Then%>
 		<!--ダウンロードボタン(使用不可)-->
@@ -110,7 +141,7 @@ function askEnd()
 			<td NOWRAP ALIGN="center">
 				<a href="#" target="_self" onMouseOver="download1()" onMouseOut="download2()">
 					<img src="../images/download.gif" name="download" alt="ダウンロード"
-						 onclick="parent.fraMeisai.frmDownLoad.submit();" border="0" WIDTH="90" HEIGHT="18"></td></a>
+						 onclick="asOnClickDownload()" border="0" WIDTH="90" HEIGHT="18"></td></a>
 		</tr>
 		<%End If%>
 		<!--ﾒﾆｭｰに戻るボタン(使用可)-->
