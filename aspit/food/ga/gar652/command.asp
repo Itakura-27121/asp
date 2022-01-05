@@ -13,6 +13,7 @@
 '*  備考        : FCザー用
 '*  更新履歴    : 2007/09/12 Rev 7.9.12 新規作成  by 田村
 '*              : Rev 21.12.9  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No2&6 by 吉村
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
@@ -70,11 +71,13 @@ function afAskEnd()
 
 function afPreview()
 {
-	document.imgKensaku.setAttribute("disabled", true);
-	document.imgKensaku.src="../images/preview_disable.gif";
-	parent.fraKensaku.asjSetCookie();
-	parent.fraKensaku.frmKensaku.action='../gar650/crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
-	parent.fraKensaku.frmKensaku.submit();
+    if (afIsEnabled(document.imgKensaku)) {
+        document.imgKensaku.setAttribute("disabled", true);
+        document.imgKensaku.src="../images/preview_disable.gif";
+        parent.fraKensaku.asjSetCookie();
+        parent.fraKensaku.frmKensaku.action='../gar650/crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
+        parent.fraKensaku.frmKensaku.submit();
+    }
 }
 
 -->
