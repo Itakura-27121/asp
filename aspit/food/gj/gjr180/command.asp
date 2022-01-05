@@ -8,11 +8,11 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: コマンド画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2009/02/18 Ver 001 版数を001とする  by Suzuki
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2009/02/18 Ver 001 版数を001とする  by Suzuki
+'*              : Rev 22.1.5   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 <html>
@@ -26,17 +26,24 @@
 //ブラウザの戻るボタンを無効化
 history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 //ﾌﾟﾚﾋﾞｭｰボタン
 function previewimg1()
 {
-if (imgPreview.disabled == false) {
-	document.imgPreview.src = "../images/preview_on.gif";}
+	if (afIsEnabled(document.imgPreview)) {
+    	document.imgPreview.src = "../images/preview_on.gif";
+    }
 }
 function previewimg2()
 {
-if (imgPreview.disabled == false) {
-	document.imgPreview.src = "../images/preview.gif";}
+	if (afIsEnabled(document.imgPreview)) {
+    	document.imgPreview.src = "../images/preview.gif";
+	}
 }
 //ﾒﾆｭｰへ戻るボタン
 function menuimg1()
@@ -59,7 +66,7 @@ document.topimg.src="../images/top.gif";
 
 //ﾌﾟﾚﾋﾞｭｰﾎﾞﾀﾝ押下時処理
 function afFrmInfo(){
-	imgPreview.disabled=true;
+	imgPreview.setAttribute("disabled", true);
 	imgPreview.src="../images/preview_disable.gif";
 	
 	//ｸｯｷｰ保存
@@ -67,6 +74,12 @@ function afFrmInfo(){
 	
 	//帳票ﾌﾚｰﾑの表示
 	parent.fraKensaku.document.frmKensaku.submit();
+}
+
+function asOnClickPreview() {
+    if (afIsEnabled(document.imgPreview) && parent.fraKensaku.afChkData()) {
+        afFrmInfo();
+    }
 }
 
 //プログラム終了確認
@@ -91,7 +104,7 @@ function AskEnd()
 			<!--ﾌﾟﾚﾋﾞｭｰボタン(使用可)-->
 			<td nowrap>
 				<a href="#" target="_self" onMouseOver="previewimg1()" onMouseOut="previewimg2()">
-					<img src="../images/preview.gif" name="imgPreview" alt="ﾌﾟﾚﾋﾞｭｰ" onclick="if(parent.fraKensaku.afChkData()) {afFrmInfo();}" border="0" WIDTH="90" HEIGHT="18"></a></td>
+					<img src="../images/preview.gif" name="imgPreview" alt="ﾌﾟﾚﾋﾞｭｰ" onclick="asOnClickPreview()" border="0" WIDTH="90" HEIGHT="18"></a></td>
 		</tr>
 		<tr>
 			<!--ﾒﾆｭｰに戻るボタン(使用可)-->
