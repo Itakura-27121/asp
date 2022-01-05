@@ -79,8 +79,8 @@ function afPreview()
         document.imgKensaku.setAttribute("disabled", true);
         document.imgKensaku.src="../images/preview_disable.gif";
         parent.fraKensaku.frmKensaku.action='../gbr100/crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
+        parent.fraKensaku.frmKensaku.submit();
     }
-    parent.fraKensaku.frmKensaku.submit();
 }
 -->
 </script>
