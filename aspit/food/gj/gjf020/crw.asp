@@ -17,15 +17,16 @@ Dim bHeaderAdded
 <!--#INCLUDE FILE="common.asp"-->
 <%
 '************************************************************************
-'*	ファイル名	: crw.asp
-'*	機能概要	: レポートのプレビュー画面を作成
-'*	備考		:
-'*	更新履歴	: 2001/01/23 Ver 001 版数を001とする by山本
-'*				: 2010/03/17 Ver 002 SVF化 by 鈴木
-'*				: Rev.11.6.22 CK在庫管理対応 by 田坂
-'*				: Rev 12.6.13 【案件No.369】[IBK] 特別ﾗﾍﾞﾙ置換マスタ対応 by 吉村
-'*				: Rev 12.8.21 gjf029ダウンロード機能追加 by 酒匂
-'*				: Rev 12.9.12 発注コメント機能追加対応 by tamura
+'*  ファイル名  : crw.asp
+'*  機能概要    : レポートのプレビュー画面を作成
+'*  備考        :
+'*  更新履歴    : 2001/01/23 Ver 001 版数を001とする by山本
+'*              : 2010/03/17 Ver 002 SVF化 by 鈴木
+'*              : Rev.11.6.22 CK在庫管理対応 by 田坂
+'*              : Rev 12.6.13 【案件No.369】[IBK] 特別ﾗﾍﾞﾙ置換マスタ対応 by 吉村
+'*              : Rev 12.8.21 gjf029ダウンロード機能追加 by 酒匂
+'*              : Rev 12.9.12 発注コメント機能追加対応 by tamura
+'*              : Rev 22.1.5   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 	
 	'■ 変数宣言
@@ -61,16 +62,16 @@ function ajPrevOn()
 	switch ('<%=SESSION("PROCID")%>') {
 	case '<%=P_CON_PROGRAM_ID_SHIIRE%>':
 	//仕入先ログイン時
-		opener.parent.fraCommand.meisaiimg.disabled=false;
+		opener.parent.fraCommand.meisaiimg.removeAttribute("disabled");
 		opener.parent.fraCommand.meisaiimg.src="../images/meisai.gif";
-		opener.parent.fraCommand.saikensakuimg.disabled=false;
+		opener.parent.fraCommand.saikensakuimg.removeAttribute("disabled");
 		opener.parent.fraCommand.saikensakuimg.src="../images/kensaku.gif";
 		break;
 	case '<%=P_CON_PROGRAM_ID_KIGYOU%>':
 	//企業ログイン時
-		parent.fraCommand.preview.disabled=false;
+		parent.fraCommand.preview.removeAttribute("disabled");
 		parent.fraCommand.preview.src="../images/preview.gif";
-		parent.fraCommand.download.disabled=false;
+		parent.fraCommand.download.removeAttribute("disabled");
 		parent.fraCommand.download.src="../images/download.gif";
 		break;
 	}

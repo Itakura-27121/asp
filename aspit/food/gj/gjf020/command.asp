@@ -2,14 +2,15 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名	: command.asp
-'*  機能概要　　: コマンド画面を表示
-'*  備考　　　　:
-'*  更新履歴　　: 2001/01/23 Ver 001 版数を001とする  by山本
-'*				: Rev.11.6.22 CK在庫管理対応 by 田坂
-'*				: Rev.12.2.3  明細表示ボタンの制御処理追加 by 土井
-'*				: Rev 12.8.21 gjf029ダウンロード機能追加 by 酒匂
-'*				: Rev 12.9.12 発注コメント機能追加対応 by tamura
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/01/23 Ver 001 版数を001とする  by山本
+'*              : Rev.11.6.22 CK在庫管理対応 by 田坂
+'*              : Rev.12.2.3  明細表示ボタンの制御処理追加 by 土井
+'*              : Rev 12.8.21 gjf029ダウンロード機能追加 by 酒匂
+'*              : Rev 12.9.12 発注コメント機能追加対応 by tamura
+'*              : Rev 22.1.5   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 '************************************************************************
 ' INCLUDE 
@@ -28,22 +29,35 @@
 <!--
 	history.forward(); 
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function saikensakuimg1()
 {
-	if (saikensakuimg.disabled==false){document.saikensakuimg.src="../images/kensaku_on.gif";}
+	if (afIsEnabled(document.saikensakuimg)) {
+	    document.saikensakuimg.src="../images/kensaku_on.gif";
+	}
 }
 function saikensakuimg2()
 {
-	if (saikensakuimg.disabled==false){document.saikensakuimg.src="../images/kensaku.gif";}
+	if (afIsEnabled(document.saikensakuimg)) {
+	    document.saikensakuimg.src="../images/kensaku.gif";
+	}
 }
 function meisaiimg1()
 {
-	if (meisaiimg.disabled==false){document.meisaiimg.src="../images/meisai_on.gif";}
+	if (afIsEnabled(document.meisaiimg)) {
+	    document.meisaiimg.src="../images/meisai_on.gif";
+	}
 }
 function meisaiimg2()
 {
-	if (meisaiimg.disabled==false){document.meisaiimg.src="../images/meisai.gif";}
+	if (afIsEnabled(document.meisaiimg)) {
+	    document.meisaiimg.src="../images/meisai.gif";
+	}
 }
 function closeimg1()
 {
@@ -56,17 +70,25 @@ function closeimg2()
 
 function preview1()
 {
-	if (preview.disabled==false){document.preview.src="../images/preview_on.gif";}
+	if (afIsEnabled(document.preview)) {
+	    document.preview.src="../images/preview_on.gif";
+	}
 }
 function preview2()
 {
-	if (preview.disabled==false){document.preview.src="../images/preview.gif";}
+	if (afIsEnabled(document.preview)) {
+	    document.preview.src="../images/preview.gif";
+	}
 }
 function download1(){
-	if (download.disabled==false){document.download.src="../images/download_on.gif";}
+	if (afIsEnabled(document.download)) {
+	    document.download.src="../images/download_on.gif";
+	}
 }
 function download2(){
-	if (download.disabled==false){document.download.src="../images/download.gif";}
+	if (afIsEnabled(document.download)) {
+	    document.download.src="../images/download.gif";
+	}
 }
 function menuimg1()
 {
@@ -86,26 +108,24 @@ function topimg2()
 }
 
 //チェックボックスの店舗選択チェック length:オブジェクトの数を返す
-function asChkselect()
-{
+function asChkselect() {
     var j = 0;
     
-    if (parent.fraMeisai.document.forms[0].chkSyoukai.length==null){
-		if (parent.fraMeisai.document.forms[0].chkSyoukai.checked == true)
-		     j++;
-         }
-    else {
-		for (i = 0; i < parent.fraMeisai.document.forms[0].chkSyoukai.length; i++) {
-			if (parent.fraMeisai.document.forms[0].chkSyoukai[i].checked == true)
-			     j++;
-		     }
-         }
-    
-    if (j == 0){     
-      alert("店舗を選択してください")
-      return false;
+    if (parent.fraMeisai.document.forms[0].chkSyoukai.length==null) {
+        if (parent.fraMeisai.document.forms[0].chkSyoukai.checked == true)
+             j++;
+    } else {
+        for (i = 0; i < parent.fraMeisai.document.forms[0].chkSyoukai.length; i++) {
+            if (parent.fraMeisai.document.forms[0].chkSyoukai[i].checked == true)
+                 j++;
+        }
     }
-      return true;        
+    
+    if (j == 0){
+        alert("店舗を選択してください")
+        return false;
+    }
+    return true;
 }
 
 //*************************ｳｲﾝﾄﾞｳの制御(start)**************************
@@ -150,11 +170,11 @@ function afPreview()
 function asjButtondisable(){
 	<% If SESSION("PROCID") = P_CON_PROGRAM_ID_SHIIRE Then %>
 	//明細表示ボタン
-	meisaiimg.disabled=true;
+	document.meisaiimg.setAttribute("disabled", true);
 	document.meisaiimg.src="../images/meisai_disable.gif";
 	
 	//再検索ボタン
-	document.saikensakuimg.disabled=true;
+	document.saikensakuimg.setAttribute("disabled", true);
 	document.saikensakuimg.src="../images/kensaku_disable.gif";
 	<% End If %>
 }
@@ -163,9 +183,9 @@ function asjButtondisable(){
 function asjPreviewKigyou()
 {
     //二重クリック防止
-	preview.disabled=true;
+	document.preview.setAttribute("disabled", true);
 	document.preview.src="../images/preview_disable.gif";
-	download.disabled=true;
+	document.download.setAttribute("disabled", true);
 	document.download.src="../images/download_disable.gif";	
 
 	parent.fraKensaku.document.frmSearch.action='crw.asp?hidPage='+ csGetCookie('hidPage')
@@ -239,19 +259,17 @@ Select Case SESSION("PROCID")
 '仕入先ログイン時
 Case P_CON_PROGRAM_ID_SHIIRE
 %>
-		<!--再検索(使用可)-->
+		<!--再検索(使用不可)-->
 		<tr>
 			<td NOWRAP ALIGN="center">
 				<a href="#" target="_self" onMouseOver="saikensakuimg1()" onMouseOut="saikensakuimg2()">
-				<!-- Rev 12.2.3 kensaku.gif → kensaku_disable.gif に変更 -->
 					<img SRC="../images/kensaku_disable.gif" id="saikensakuimg" name="saikensakuimg" alt="再検索"
 						 border="0" WIDTH="90" HEIGHT="18"></td></a>
 		</tr>
-		<!--明細表示ボタン(使用可)-->
+		<!--明細表示ボタン(使用不可)-->
 		<tr>
 			<td NOWRAP ALIGN="center">
 				<a href="#" target="_self" onMouseOver="meisaiimg1()" onMouseOut="meisaiimg2()">
-				<!-- Rev 12.2.3 meisai.gif → meisai_disable.gif に変更 -->
 					<img SRC="../images/meisai_disable.gif" name="meisaiimg" alt="明細出力"
 						 onclick="if (asChkselect()){asOpenRpt();}" border="0" WIDTH="90" HEIGHT="18"></td></a>
 		</tr>
@@ -322,29 +340,33 @@ $(function() {
 // プレビューボタン押下時処理
 //------------------------------------------------
     $("#preview").click(function () {
+        if (afIsEnabled(document.preview)) {
 
-        //日付の妥当チェック
-        <% csChkDate "parent.fraKensaku.document.frmSearch.hidNen","parent.fraKensaku.document.frmSearch.hidTuki","parent.fraKensaku.document.frmSearch.hidHi" %>
+            //日付の妥当チェック
+            <% csChkDate "parent.fraKensaku.document.frmSearch.hidNen","parent.fraKensaku.document.frmSearch.hidTuki","parent.fraKensaku.document.frmSearch.hidHi" %>
 
-		//クッキー保存
-		csSetCookie("idchkKamokuTanni", parent.fraKensaku.document.frmSearch.chkKamokuTanni.checked);
+            //クッキー保存
+            csSetCookie("idchkKamokuTanni", parent.fraKensaku.document.frmSearch.chkKamokuTanni.checked);
 
-        asjPreviewKigyou();
+            asjPreviewKigyou();
+        }
     });
 
 //------------------------------------------------
 // 再検索ボタン押下時処理
 //------------------------------------------------
     $("#saikensakuimg").click(function(){
-		if (confirm("検索条件：科目名を保持しますか？")==true){
-			//クッキー保存
-			csSetCookie("chkKamokuTanni"+"<%=Request("hidSelectKigyoCd")%>", parent.fraKensaku.document.frmSearch.selKamoku.value);
-			csSetCookie("idchkKamokuTanni", parent.fraKensaku.document.frmSearch.chkKamokuTanni.checked);
-			if(parent.fraKensaku.document.frmSearch.chkHattyuCommentDisp != undefined){
-				csSetCookie("HattyuCommentCheckbox", parent.fraKensaku.document.frmSearch.chkHattyuCommentDisp.checked);
-			}
-		}
-        asjSaikensaku();
+        if (afIsEnabled(document.saikensakuimg)) {
+            if (confirm("検索条件：科目名を保持しますか？")==true){
+                //クッキー保存
+                csSetCookie("chkKamokuTanni"+"<%=Request("hidSelectKigyoCd")%>", parent.fraKensaku.document.frmSearch.selKamoku.value);
+                csSetCookie("idchkKamokuTanni", parent.fraKensaku.document.frmSearch.chkKamokuTanni.checked);
+                if(parent.fraKensaku.document.frmSearch.chkHattyuCommentDisp != undefined){
+                    csSetCookie("HattyuCommentCheckbox", parent.fraKensaku.document.frmSearch.chkHattyuCommentDisp.checked);
+                }
+            }
+            asjSaikensaku();
+        }
     });
 })
 
