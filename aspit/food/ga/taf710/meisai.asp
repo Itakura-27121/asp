@@ -13,7 +13,7 @@
 '*  機能概要    : 明細画面を表示
 '*  備考        :
 '*  更新履歴    : 2008/3/12 Rev 8.3.12 新規作成  by 姫原
-'*              : Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'*              : Rev 22.1.4   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 <html>
@@ -29,10 +29,7 @@
 history.forward();
 
 function asOn(){
-	parent.fraCommand.koushinimg.disabled=false;
-	parent.fraCommand.koushinimg1();
-	parent.fraCommand.koushinimg.onMouseOver="parent.fraCommand.koushinimg1();"
-	parent.fraCommand.koushinimg.onMouseOut="parent.fraCommand.koushinimg2();"
+	parent.fraCommand.asOn();
 }
 
 function afKingakuKei(pIdx)
@@ -803,13 +800,12 @@ end sub
 <%
 Sub asDisplayMsg(pMsgCd)
 '************************************************************************
-'*  関数名　　: asDisplayMsg() 
-'*  版数　　　: 1.0.0
-'*  機能概要　: ﾒｯｾｰｼﾞ表示HTML文作成
-'*  引数　　　: apintMsgCd:ﾒｯｾｰｼﾞCD
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2008/03/12 Rev 8.3.12 新規作成  by 姫原
+'*  関数名      : asDisplayMsg() 
+'*  機能概要    : ﾒｯｾｰｼﾞ表示HTML文作成
+'*  引数        : apintMsgCd:ﾒｯｾｰｼﾞCD
+'*  備考        :
+'*  更新履歴    : 2008/03/12 Rev 8.3.12 新規作成  by 姫原
+'*              : Rev 22.1.4   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Dim apstrMsg
 
@@ -831,8 +827,7 @@ Dim apstrMsg
 <script Language="JavaScript">
 <!--
 	history.forward();
-	parent.fraCommand.koushinimg.src="../images/koushin_disable.gif";
-	parent.fraCommand.koushinimg.disabled=true;
+	parent.fraCommand.asOff();
 //-->
 </script>
 </head>

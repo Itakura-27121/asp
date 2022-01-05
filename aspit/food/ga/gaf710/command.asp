@@ -2,11 +2,11 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: コマンド画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2008/03/12 Ver 001 版数を001とする  by 姫原
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2008/03/12 Ver 001 版数を001とする  by 姫原
+'*              : Rev 22.1.4   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 <%
@@ -27,42 +27,51 @@
 //ブラウザの戻るボタンを無効化
 history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function kensakuimg1()
 {
-document.kensakuimg.src="../images/kensakukaishi.gif";
+    document.kensakuimg.src="../images/kensakukaishi.gif";
 }
 function kensakuimg2()
 {
-document.kensakuimg.src="../images/kensakukaishi_on.gif";
+    document.kensakuimg.src="../images/kensakukaishi_on.gif";
 }
 function koushinimg1()
 {
-document.koushinimg.src="../images/koushin.gif";
+    if (afIsEnabled(document.koushinimg)) {
+        document.koushinimg.src="../images/koushin.gif";
+    }
 }
 function koushinimg2()
 {
-document.koushinimg.src="../images/koushin_on.gif";
+    if (afIsEnabled(document.koushinimg)) {
+        document.koushinimg.src="../images/koushin_on.gif";
+    }
 }
 function koushinimg3()
 {
-document.koushinimg.src="../images/koushin_disable.gif";
+    document.koushinimg.src="../images/koushin_disable.gif";
 }
 function menuimg1()
 {
-document.menuimg.src="../images/menu_on.gif";
+    document.menuimg.src="../images/menu_on.gif";
 }
 function menuimg2()
 {
-document.menuimg.src="../images/menu.gif";
+    document.menuimg.src="../images/menu.gif";
 }
 function topimg1()
 {
-document.topimg.src="../images/top_on.gif";
+    document.topimg.src="../images/top_on.gif";
 }
 function topimg2()
 {
-document.topimg.src="../images/top.gif";
+    document.topimg.src="../images/top.gif";
 }
 function AskEnd()
 {
@@ -70,10 +79,26 @@ function AskEnd()
 	<% csAskEnd "平均単価入力" %>
 	return true;
 }
+function asOn()
+{
+    koushinimg.removeAttribute("disabled");
+    koushinimg1();
+}
 function asOff()
 {
-	koushinimg.disabled=true;
-	koushinimg3();
+    koushinimg.setAttribute("disabled", true);
+    koushinimg3();
+}
+function onClickKensaku() {
+    if (parent.fraKensaku.afKensakuChk()) {
+        parent.fraKensaku.frmSearch.submit();
+    }
+}
+function onClickKoushin() {
+    if (afIsEnabled(document.koushinimg) && parent.fraMeisai.afKoushinChk()) {
+        asOff();
+        parent.fraMeisai.frmMeisai.submit();
+    }
 }
 -->
 </script>
@@ -85,13 +110,13 @@ function asOff()
 			<!--検索ボタン-->
 			<td NOWRAP ALIGN="center">
 				<a href="command.asp#" target="_self" onMouseOver="kensakuimg2()" onMouseOut="kensakuimg1()">
-				<img SRC="../images/kensakukaishi.gif" name="kensakuimg" alt="検索" onclick="if(parent.fraKensaku.afKensakuChk()){parent.fraKensaku.frmSearch.submit();}" border="0" WIDTH="90" HEIGHT="18"></td></a>
+				<img SRC="../images/kensakukaishi.gif" name="kensakuimg" alt="検索" onclick="onClickKensaku()" border="0" WIDTH="90" HEIGHT="18"></td></a>
 		</tr>
 		<tr>
 			<!--更新ボタン-->
 			<td NOWRAP ALIGN="center">
-				<a href="command.asp#" target="_self" onMouseOver="" onMouseOut="">
-				<img SRC="../images/koushin.gif" name="koushinimg" alt="更新" onclick="if(parent.fraMeisai.afKoushinChk()){parent.fraMeisai.frmMeisai.submit();}" border="0" WIDTH="90" HEIGHT="18"></td></a>
+				<a href="command.asp#" target="_self" onMouseOver="koushinimg2()" onMouseOut="koushinimg1()">
+				<img SRC="../images/koushin.gif" name="koushinimg" alt="更新" onclick="onClickKoushin()" border="0" WIDTH="90" HEIGHT="18" disabled></td></a>
 		</tr>
 		<tr>
 			<!--ﾒﾆｭｰに戻るボタン(使用可)-->
