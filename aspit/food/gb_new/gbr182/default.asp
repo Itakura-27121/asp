@@ -1,5 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
+<!-- Revision 22.1.5 -->
 
 <%
 '************************************************************************
@@ -10,6 +11,7 @@
 '*  更新履歴　	  : 2008/07/11 Rev 8.7.11 新規作成  by M.Iiduka
 '*  更新履歴　	  : 2008/08/18 Rev 8.8.18 休憩時間表示対応 by大庭
 '*  更新履歴　	  : 2010/02/16 Rev 10.2.16 帳票SVF化、SVR対応 by大庭
+'*  　　　　	  : Rev 22.1.5 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 川上
 '************************************************************************
 %>
 <%
@@ -20,7 +22,6 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 
 	<html>
-	<!-- Revision 10.2.16 -->
 	<head>
 	<meta HTTP-EQUIV="Content-Type" content="text/html; charset=x-sjis">
 	<meta name="GENERATOR" content="Microsoft Visual Studio 6.0">
