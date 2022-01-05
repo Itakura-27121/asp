@@ -10,21 +10,17 @@
 <!--
 
 //ブラウザの戻るボタンを無効化
-    history.forward();
-//ボタンが有効か否かの判定
-function afIsEnabled(obj) {
-    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
-}
-//コマンドボタン動作処理
+	history.forward();
+	//コマンドボタン動作処理
 function afKensakuimg1()
 {
-    if (afIsEnabled(document.imgKensaku)){
+	if (imgKensaku.disabled==false){
 		document.imgKensaku.src="../images/preview_on.gif";
 	}
 }
 function afKensakuimg2()
 {
-    if (afIsEnabled(document.imgKensaku)){
+	if (imgKensaku.disabled==false){
 		document.imgKensaku.src="../images/preview.gif";
 	}
 }	
@@ -58,12 +54,10 @@ return true;
 }
 function afPreview()
 {
-    if (afIsEnabled(document.imgKensaku)) {
-        if (parent.list.afSearch()!= true){return false}
-        document.imgKensaku.setAttribute("disabled", true);
-        document.imgKensaku.src="../images/preview_disable.gif";
-        parent.list.frmSearch.action='keisai.asp?hidPage=' + csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
-    }
+	if (parent.list.afSearch()!= true){return false}
+	document.imgKensaku.disabled=true;
+	document.imgKensaku.src="../images/preview_disable.gif";
+	parent.list.frmSearch.action='keisai.asp?hidPage=' + csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
 }
 -->
 </script>
