@@ -10,10 +10,10 @@
 <%
 '************************************************************************
 '*  ファイル名　  : list.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: 検索条件を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/10/03 Ver 001 版数を001とする  by 山村
+'*  　　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 
@@ -30,9 +30,9 @@
 function chkCheck()
 {
 	if ((frmShime.chkSyain.checked==true) || (frmShime.chkPA.checked==true)){
-		frmShime.btnShime.disabled=false;}
+	    frmShime.btnShime.removeAttribute("disabled");}
 	else{
-		frmShime.btnShime.disabled=true;}
+	    frmShime.btnShime.setAttribute("disabled", true);}
 	if (frmShime.chkSyain.checked==true){
 		frmShime.chkSyain.value=1}
 	else{

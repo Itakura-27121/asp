@@ -4,7 +4,6 @@
 <%
 '************************************************************************
 '*  ファイル名      : keisai.asp
-'*  版数            : 001
 '*  機能概要        : 明細画面を表示
 '*  備考            :
 '*  更新履歴        : 2001/08/20 Ver 001 版数を001とする  by ﾐﾔｷﾞ
@@ -15,6 +14,7 @@
 '*                  : 2010/03/01 Rev 10.3.1 帳票SVF化、SVR対応、ﾚｽﾎﾟﾝｽ対応（空行の登録方法変更） by大庭
 '*                  : 2010/11/24 Rev 10.11.24 修正データ表示対応、勤務区分追加対応
 '*                  :                         FCジー・ザー・SVR従業員ポップアップ対応 by M.Iiduka
+'*                  : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -55,7 +55,7 @@ history.forward();
 
 <% '2006/06/13 Ver 6.6.5 by T.Yoshimura----MODIFY frame name="command" => frame name="fraCommand" %>
 function ajPrevOn(){
-	parent.fraCommand.imgKensaku.disabled=false;
+    parent.fraCommand.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.imgKensaku.src="../images/preview.gif";
 }
 

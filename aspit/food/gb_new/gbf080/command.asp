@@ -9,10 +9,10 @@
 <%
 '************************************************************************
 '*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/08/06 Ver 001 版数を001とする  by 山村
+'*  　　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 
@@ -25,6 +25,11 @@
 <!--
 //ブラウザの戻るボタンを無効化
 history.forward();
+
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
 
 //コマンドボタン動作処理
 function afSearchimg1()
@@ -43,10 +48,14 @@ function afTopimg2()
 //検索開始
 function KensakuKaishi()
 {
-	if(parent.fraSearch.frmSearch.hidFcFlg.value==1){
-		parent.fraSearch.frmSearch.selTenpoNm.value =parent.fraSearch.frmSearch.selTenpo[parent.fraSearch.frmSearch.selTenpo.selectedIndex].text
-	}	
-	parent.fraSearch.frmSearch.submit();
+    if (afIsEnabled(document.imgSearchimg)) {
+        if(parent.fraSearch.frmSearch.hidFcFlg.value==1){
+            parent.fraSearch.frmSearch.selTenpoNm.value =parent.fraSearch.frmSearch.selTenpo[parent.fraSearch.frmSearch.selTenpo.selectedIndex].text
+        }	
+        imgSearchimg.setAttribute("disabled", true);
+        imgSearchimg.src="../images/kensakukaishi_disable.gif";
+        parent.fraSearch.frmSearch.submit();
+    }
 	return true;
 }
 

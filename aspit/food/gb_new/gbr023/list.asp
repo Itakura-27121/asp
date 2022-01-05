@@ -4,11 +4,11 @@
 <%
 '************************************************************************
 '*  ファイル名      : list.asp
-'*  版数            : 001
 '*  機能概要        : 検索画面を表示
 '*  備考            :
 '*  更新履歴        : 2010/03/01 Rev 10.3.1 帳票SVF化、SVR対応 by 大庭
 '*                  : 2010/11/24 Rev 10.11.24 修正データ表示対応、勤務区分追加対応 by M.Iiduka
+'*                  : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -124,13 +124,13 @@ end sub
 Sub asEditHtml()
 '************************************************************************
 '*  関数名      : Sub asEditHtml() 
-'*  版数        : 001
 '*  機能概要    : 検索データ表示HTML文作成
 '*  引数        : 無し
 '*  戻り値      : 無し
 '*  備考        :
 '*  更新履歴    : 2010/03/01 Rev 10.3.1 帳票SVF化、SVR対応 by 大庭
 '*              : 2010/11/24 Rev 10.11.24 修正データ表示対応 by M.Iiduka
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 Dim apintIdx
 %>
@@ -225,8 +225,8 @@ if cint(agintKintaiSyusei) = 1 then%>
     <tr height="22"> 
 		<td width="80px" nowrap bgcolor="<% = WORK_TABLE_TITLE %>"><font color="white">打刻差異表示</font></td> 
 		<td nowrap bgcolor="<% = WORK_TABLE_FIELD %>" colspan="4">
-			<input type="radio" value="0" name="rdoDakokuSaiDisp" checked onclick="selDakokuSaiDisp.value=this.value;chkDakokuNashiDisp.disabled=true;">しない&nbsp;
-			<input type="radio" value="1" name="rdoDakokuSaiDisp" onclick="selDakokuSaiDisp.value=this.value;chkDakokuNashiDisp.disabled=false;">する&nbsp;(
+			<input type="radio" value="0" name="rdoDakokuSaiDisp" checked onclick="selDakokuSaiDisp.value=this.value;chkDakokuNashiDisp.setAttribute("disabled", true);">しない&nbsp;
+			<input type="radio" value="1" name="rdoDakokuSaiDisp" onclick="selDakokuSaiDisp.value=this.value;chkDakokuNashiDisp.removeAttribute("disabled");">する&nbsp;(
 			<input type='checkbox' name='chkDakokuNashiDisp' value='1' checked disabled>自動生成データ／打刻なしデータ含む&nbsp;)
 			<input type="hidden" name="selDakokuSaiDisp" value="0"></td>
 	</tr>
