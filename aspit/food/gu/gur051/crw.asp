@@ -12,16 +12,17 @@
 
 <%
 '************************************************************************
-'*  ファイル名　  : crw.asp
-'*  機能概要　　　: 明細画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2004/04/15 Ver 001 版数を001とする  by yamamura
-'*  　　　　　　　: 2009/10/15 Rev 9.10.15 金額表示区分の切替機能追加 by 鈴木
-'*  　　　　　　　: 2010/04/23 Rev 10.4.23 SVF帳票化対応 by 樋野
-'*  　　　　　　　: 2010/07/01 Rev 10.7.1 実行結果がlong型以上の数値の場合にエラーになるバグ修正 by yamamura
-'*  　　　　　　　: 2011/09/16 Rev 11.9.16 金額非表示、帳票タイトル選択追加対応 by y.ikematsu
-'*                : Rev 16.10.4 No.16_036 売掛元帳機能追加対応 by 佐藤
-'*                : Rev 19.07.18 No.18_015 軽減税率対応 by 村井
+'*  ファイル名  : crw.asp
+'*  機能概要    : 明細画面を表示
+'*  備考        :
+'*  更新履歴    : 2004/04/15 Ver 001 版数を001とする  by yamamura
+'*              : 2009/10/15 Rev 9.10.15 金額表示区分の切替機能追加 by 鈴木
+'*              : 2010/04/23 Rev 10.4.23 SVF帳票化対応 by 樋野
+'*              : 2010/07/01 Rev 10.7.1 実行結果がlong型以上の数値の場合にエラーになるバグ修正 by yamamura
+'*              : 2011/09/16 Rev 11.9.16 金額非表示、帳票タイトル選択追加対応 by y.ikematsu
+'*              : Rev 16.10.4 No.16_036 売掛元帳機能追加対応 by 佐藤
+'*              : Rev 19.07.18 No.18_015 軽減税率対応 by 村井
+'*              : Rev 22.1.5   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 
 Response.Buffer = TRUE 
@@ -91,18 +92,19 @@ end sub
 
 function afOpenRpt()
 '************************************************************************
-'*  関数名　　: function afOpenRpt() 
-'*  機能概要　: レポート表示
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2004/04/15 Ver 001 版数を001とする  by yamamura
-'*  　　　　　: 2009/10/15 Ver 002 金額表示区分の切替機能追加 by 鈴木
-'*  　　　　　: 2010/04/23 Ver 003 SVF帳票化対応 by 樋野
-'*  　　　　　: 2011/09/16 Rev 11.9.16 金額非表示、帳票タイトル選択追加対応 by y.ikematsu
-'*            : Rev 16.10.4 No.16_036 売掛元帳機能追加対応 by 佐藤
-'*      　　　: Rev 17.7.28 No.17_037  売掛伝票一覧の改修(s-699) by 矢俣
-'*          　: Rev 19.07.18 No.18_015 軽減税率対応 by 村井
+'*  関数名      : function afOpenRpt() 
+'*  機能概要    : レポート表示
+'*  引数        : 無し
+'*  戻り値      : 無し
+'*  備考        :
+'*  更新履歴    : 2004/04/15 Ver 001 版数を001とする  by yamamura
+'*              : 2009/10/15 Ver 002 金額表示区分の切替機能追加 by 鈴木
+'*              : 2010/04/23 Ver 003 SVF帳票化対応 by 樋野
+'*              : 2011/09/16 Rev 11.9.16 金額非表示、帳票タイトル選択追加対応 by y.ikematsu
+'*              : Rev 16.10.4 No.16_036 売掛元帳機能追加対応 by 佐藤
+'*              : Rev 17.7.28 No.17_037  売掛伝票一覧の改修(s-699) by 矢俣
+'*              : Rev 19.07.18 No.18_015 軽減税率対応 by 村井
+'*              : Rev 22.1.5   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Dim xSelKigyo		'選択企業データ
 Dim xDateF			'売上日FROM
@@ -754,7 +756,7 @@ On error Resume Next
 %>
 <script language="javascript">
 <!--
-	parent.fraCommand.document.imgKensaku.disabled=false;
+	parent.fraCommand.document.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.document.imgKensaku.src="../images/preview.gif";
 //-->
 </script>
@@ -819,13 +821,13 @@ End Function
 <%
 Sub asDataNoneHTML(pPhase)
 '************************************************************************
-'*  関数名　　: Sub asDataNone_HTML() 
-'*  機能概要　: 検索データ無し時のHTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2004/04/15 Ver 001 版数を001とする  by yamamura 
-'*          　: Rev 19.07.18 No.18_015 軽減税率対応 by 村井
+'*  関数名      : Sub asDataNone_HTML() 
+'*  機能概要    : 検索データ無し時のHTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2004/04/15 Ver 001 版数を001とする  by yamamura 
+'*              : Rev 19.07.18 No.18_015 軽減税率対応 by 村井
+'*              : Rev 22.1.5   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Dim xMsg
 
@@ -868,7 +870,7 @@ Dim xMsg
 
 <script language="javascript">
 <!--
-	parent.fraCommand.document.imgKensaku.disabled=false;
+	parent.fraCommand.document.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.document.imgKensaku.src="../images/preview.gif";
 //-->
 </script>

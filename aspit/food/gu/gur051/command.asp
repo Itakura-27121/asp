@@ -1,11 +1,13 @@
-<%@ Language=VBScript %><% Option Explicit %>
+<%@ Language=VBScript %>
+<% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : command.asp
-'*  機能概要　　　: コマンド画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2004/04/15 Ver 001 版数を001とする  by toho大森
-'*          　　　: Rev 17.1.4 画面タイトル変更など  by 土井
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2004/04/15 Ver 001 版数を001とする  by toho大森
+'*              : Rev 17.1.4 画面タイトル変更など  by 土井
+'*              : Rev 22.1.5   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 <%
@@ -26,14 +28,21 @@
 	//ブラウザの戻るボタンを無効化
 	history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function imgKensaku1(){
-	if (imgKensaku.disabled==false){
-		document.imgKensaku.src="../images/preview_on.gif";}
+	if (afIsEnabled(document.imgKensaku)) {
+		document.imgKensaku.src="../images/preview_on.gif";
+	}
 }
 function imgKensaku2(){
-	if (imgKensaku.disabled==false){
-		document.imgKensaku.src="../images/preview.gif";}
+	if (afIsEnabled(document.imgKensaku)) {
+		document.imgKensaku.src="../images/preview.gif";
+	}
 }
 function afKensakuimg1(){
 	document.imgKensaku.src="../images/preview_on.gif";
@@ -60,8 +69,14 @@ function afAskEnd(){
 	return true;
 }
 
-function afPreview(){
-	document.imgKensaku.disabled=true;
+function asOnClickPreview() {
+    if (afIsEnabled(document.imgKensaku) && parent.fraKensaku.afTaishobiChk()) {
+        afPreview();
+    }
+}
+
+function afPreview() {
+	document.imgKensaku.setAttribute("disabled", true);
 	document.imgKensaku.src="../images/preview_disable.gif";
 	parent.fraKensaku.frmKensaku.action='crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
 	parent.fraKensaku.frmKensaku.submit();
@@ -85,7 +100,7 @@ function afPreview(){
 			<!--プレビューボタン(使用可)-->
  			<tr><td nowrap align="center">
  				<a href="#" target="_self" onMouseOver="imgKensaku1()" onMouseOut="imgKensaku2()">
-				<img src="../images/preview.gif" name="imgKensaku" alt="プレビュー" onclick="if(parent.fraKensaku.afTaishobiChk()){afPreview();}" border="0" width="90" height="18"></td></a></tr>
+				<img src="../images/preview.gif" name="imgKensaku" alt="プレビュー" onclick="asOnClickPreview()" border="0" width="90" height="18"></td></a></tr>
 			<!--ﾒﾆｭｰに戻るボタン(使用可)-->
 			<tr><td align="center" NOWRAP>
 				<a href="#" target="_self" onMouseOver="imgMenu1()" onMouseOut="imgMenu2()">
