@@ -10,16 +10,17 @@
 <!--#INCLUDE FILE="common.asp"-->
 <% 
 '************************************************************************
-'*  ファイル名	: meisai.asp
-'*  機能概要	: 明細画面を表示
-'*  備考		:
-'*  更新履歴	: 2001/01/23 Ver 001 版数を001とする  by 山本
-'*				: 2001/04/17 Ver 002 METAﾀｸﾞの位置変更　by 林田
-'*				: 2008/04/19 Rev 8.4.19 ActiveReport2化に伴いログ出力など追加 by 安倍
-'*				: 2009/02/20 Rev 9.2.20 gjf010にて作成のﾜｰｸより表示するよう変更 by 大庭
-'*				: Rev.11.6.22 CK在庫管理対応 by 田坂
-'*				: Rev.12.2.3  明細表示ボタンの制御処理追加 by 土井
-'*				: Rev 12.9.12 発注コメント機能追加対応 by tamura
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 明細画面を表示
+'*  備考        :
+'*  更新履歴    : 2001/01/23 Ver 001 版数を001とする  by 山本
+'*              : 2001/04/17 Ver 002 METAﾀｸﾞの位置変更　by 林田
+'*              : 2008/04/19 Rev 8.4.19 ActiveReport2化に伴いログ出力など追加 by 安倍
+'*              : 2009/02/20 Rev 9.2.20 gjf010にて作成のﾜｰｸより表示するよう変更 by 大庭
+'*              : Rev.11.6.22 CK在庫管理対応 by 田坂
+'*              : Rev.12.2.3  明細表示ボタンの制御処理追加 by 土井
+'*              : Rev 12.9.12 発注コメント機能追加対応 by tamura
+'*              : Rev 22.1.5   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 	
 	'■ 変数宣言
@@ -48,10 +49,10 @@
 	    switch ('<%=SESSION("PROCID")%>') {
 	        case '<%=P_CON_PROGRAM_ID_SHIIRE%>':
 	            //再検索ボタン有効化
-	            parent.fraCommand.document.saikensakuimg.disabled = false;
+	            parent.fraCommand.document.saikensakuimg.removeAttribute("disabled");
 	            parent.fraCommand.document.saikensakuimg.src = "../images/kensaku.gif";
 	            //明細表示ボタン有効化
-	            parent.fraCommand.document.meisaiimg.disabled = false;
+	            parent.fraCommand.document.meisaiimg.removeAttribute("disabled");
 	            parent.fraCommand.document.meisaiimg.src = "../images/meisai.gif";
 	    }
 	}

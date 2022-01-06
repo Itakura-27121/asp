@@ -8,12 +8,13 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名	: command.asp
-'*  機能概要	: コマンド画面を表示
-'*  備考		:
-'*  更新履歴	: 2004/01/15 Ver 001 版数を001とする  by toho大森
-'*				: 2006/10/02 Ver 6.10.2 伝票制御機能追加 by T.Yoshimura
-'*				: 2011/04/28 Ver 11.4.28 ﾏｽﾀ単価反映ボタンを追加 by 江﨑
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2004/01/15 Ver 001 版数を001とする  by toho大森
+'*              : 2006/10/02 Ver 6.10.2 伝票制御機能追加 by T.Yoshimura
+'*              : 2011/04/28 Ver 11.4.28 ﾏｽﾀ単価反映ボタンを追加 by 江﨑
+'*              : Rev 22.1.5   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 <html>
@@ -27,28 +28,33 @@
 //ブラウザの戻るボタンを無効化
 	history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afKensakuimg1()
 {
-	if (imgKensaku.disabled==false){
+	if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/kensakukaishi_on.gif";
 	}
 }
 function afKensakuimg2()
 {
-	if (imgKensaku.disabled==false){
+	if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/kensakukaishi.gif";
 	}
 }
 function afKoushinimg1()
 {
-	if (imgKoushin.disabled==false){
+	if (afIsEnabled(document.imgKoushin)) {
 		document.imgKoushin.src="../images/koushin_on.gif";
 	}
 }
 function afKoushinimg2()
 {
-	if (imgKoushin.disabled==false){
+	if (afIsEnabled(document.imgKoushin)) {
 		document.imgKoushin.src="../images/koushin.gif";
 	}
 }
@@ -70,13 +76,13 @@ function afTopimg2()
 }
 function afMstKoushinimg1()
 {
-	if (imgMstKoushin.disabled==false){
+	if (afIsEnabled(document.imgMstKoushin)) {
 		document.imgMstKoushin.src="../images/msttankahanei_on.gif";
 	}
 }
 function afMstKoushinimg2()
 {
-	if (imgMstKoushin.disabled==false){
+	if (afIsEnabled(document.imgMstKoushin)) {
 		document.imgMstKoushin.src="../images/msttankahanei.gif";
 	}
 }
@@ -121,11 +127,11 @@ function asClkKensaku()
 	}
 	
 	//ボタン制御
-	document.imgKensaku.disabled=true;
+	document.imgKensaku.setAttribute("disabled", true);
 	document.imgKensaku.src="../images/kensakukaishi_disable.gif";
-	document.imgKoushin.disabled=true;
+	document.imgKoushin.setAttribute("disabled", true);
 	document.imgKoushin.src="../images/koushin_disable.gif";
-	document.imgMstKoushin.disabled=true;
+	document.imgMstKoushin.setAttribute("disabled", true);
 	document.imgMstKoushin.src="../images/msttankahanei_disable.gif";
 	
 	//表示件数(改ページ)
@@ -231,11 +237,11 @@ function afChkNumber(apCtlNm,aglngKeta,aglngKeta1,aglngKeta2)
 function KoushinKaishi()
 {
 	//ボタン制御
-	document.imgKensaku.disabled=true;
+	document.imgKensaku.setAttribute("disabled", true);
 	document.imgKensaku.src="../images/kensakukaishi_disable.gif";
-	document.imgKoushin.disabled=true;
+	document.imgKoushin.setAttribute("disabled", true);
 	document.imgKoushin.src="../images/koushin_disable.gif";
-	document.imgMstKoushin.disabled=true;
+	document.imgMstKoushin.setAttribute("disabled", true);
 	document.imgMstKoushin.src="../images/msttankahanei_disable.gif";
 	//ワーク更新 → 更新バッチ起動 → 処理結果待ち
 	parent.fraList.document.frmList.hidPhase.value=2;
@@ -263,6 +269,24 @@ function asWindowChk(){
 '	call csFuncChkZenkaku
 %>
 
+function asOnClickKensaku() {
+    if (afIsEnabled(document.imgKensaku) && asChkDate()) {
+        asClkKensaku();
+    }
+}
+
+function asOnClickKoushin() {
+    if (afIsEnabled(document.imgKoushin) && KousinChk()) {
+        KoushinKaishi();
+    }
+}
+
+function asOnClickMstKoushin() {
+    if (afIsEnabled(document.imgMstKoushin) && KousinChk2()) {
+        KoushinKaishi();
+    }
+}
+
 function afAskEnd()
 {
 	//プログラム終了確認
@@ -287,14 +311,14 @@ function afAskEnd()
 			<td nowrap align="center">
 				<a href="#" target="_self" onMouseOver="afKensakuimg1()" onMouseOut="afKensakuimg2()">
 				<img src="../images/kensakukaishi.gif" name="imgKensaku" alt="検索"
-				 onclick="if(asChkDate()){asClkKensaku();}" border="0" width="90" height="18"></a></td>
+				 onclick="asOnClickKensaku()" border="0" width="90" height="18"></a></td>
 		</tr>
 		<tr>
 			<!--更新ボタン(使用可)-->
 			<td nowrap align="center">
 				<a href="#" target="_self" onMouseOver="afKoushinimg1()" onMouseOut="afKoushinimg2()">
 				<img src="../images/koushin.gif" name="imgKoushin" alt="更新"
-				 onclick="if(KousinChk()){KoushinKaishi();}" border="0" width="90" height="18"></a></td>
+				 onclick="asOnClickKoushin()" border="0" width="90" height="18"></a></td>
 		</tr>
 		<tr>
 			<!--ﾏｽﾀ単価更新ボタン(対象：商品指定の場合のみﾏｽﾀ単価更新)-->
@@ -302,7 +326,7 @@ function afAskEnd()
 				<td nowrap align="center">
 				<a href="#" target="_self" onMouseOver="afMstKoushinimg1()" onMouseOut="afMstKoushinimg2()">
 				<img src="../images/msttankahanei.gif" name="imgMstKoushin" alt="ﾏｽﾀ単価更新"
-				 onclick="{if(KousinChk2())KoushinKaishi();}" border="0" width="90" height="18"></a></td>
+				 onclick="asOnClickMstKoushin()" border="0" width="90" height="18"></a></td>
 			<%else%>
 				<td nowrap align="center">
 					<img src="../images/msttankahanei_disable.gif" name="imgMstKoushin" alt="" border="0" width="90" height="18"></td>
@@ -334,7 +358,7 @@ function afAskEnd()
 			<td nowrap align="center">
 				<a href="#" target="_self" onMouseOver="afKensakuimg1()" onMouseOut="afKensakuimg2()">
 				<img src="../images/kensakukaishi.gif" name="imgKensaku" alt="検索"
-				 onclick="if(asChkDate()){asClkKensaku();}" border="0" width="90" height="18"></a></td>
+				 onclick="asOnClickKensaku()" border="0" width="90" height="18"></a></td>
 		</tr>
 		<tr>
 			<!--更新ボタン(使用不可)-->

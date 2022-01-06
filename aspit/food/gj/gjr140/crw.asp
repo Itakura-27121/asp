@@ -15,13 +15,13 @@ Dim bHeaderAdded
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <% 
 '************************************************************************
-'*  ファイル名　  : crw.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 明細画面を表示
-'*  備考　　　　　:
-'*  更新履歴	  : 2004/04/16 Rev 4.4.16 新規作成 by 山村
-'*  更新履歴	  : 2009/04/22 Rev 9.4.22 単価、単位、金額表示追加 by M.Iiduka
-'*  更新履歴	  : 2010/03/17 Rev 10.3.17 SVF化対応 by 大庭
+'*  ファイル名  : crw.asp
+'*  機能概要    : 明細画面を表示
+'*  備考        :
+'*  更新履歴    : 2004/04/16 Rev 4.4.16 新規作成 by 山村
+'*              : 2009/04/22 Rev 9.4.22 単価、単位、金額表示追加 by M.Iiduka
+'*              : 2010/03/17 Rev 10.3.17 SVF化対応 by 大庭
+'*              : Rev 22.1.5   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 	Dim aglngKigyoCd
 	Dim agstrDate
@@ -44,7 +44,7 @@ history.forward();
 	
 function ajButtonOn()
 {
-	parent.fraCommand.document.preview.disabled=false;
+	parent.fraCommand.document.preview.removeAttribute("disabled");
 	parent.fraCommand.document.preview.src="../images/preview.gif";
 } 
 

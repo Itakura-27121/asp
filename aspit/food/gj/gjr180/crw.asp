@@ -18,15 +18,16 @@ Dim iWhichRpt
 <!--#INCLUDE FILE="const.asp"-->
 <%
 '************************************************************************
-'*  ファイル名	: crw.asp
-'*  機能概要	: 帳票出力
-'*  備考		: 
-'*  更新履歴	: 2009/02/18 Ver 001 版数を001とする by 鈴木
-'*				: 2010/03/15 Ver 002 SVF化対応  by Oba
-'*				: 2010/11/18 Ver 003 ロケーション対応 by 鈴木
-'*				: Rev 12.8.1 [バックアップセンター] bkcenter.aspからの呼び出し時、
-'*				:            gjp180.exeの代わりにgjp290.exeを呼び出すように修正 by 吉村
-'*			    : Rev 18.5.7 No.18_020  ルート別ピッキングリストの検索条件項目追加と帳票改修について(s-851) by 矢俣
+'*  ファイル名  : crw.asp
+'*  機能概要    : 帳票出力
+'*  備考        : 
+'*  更新履歴    : 2009/02/18 Ver 001 版数を001とする by 鈴木
+'*              : 2010/03/15 Ver 002 SVF化対応  by Oba
+'*              : 2010/11/18 Ver 003 ロケーション対応 by 鈴木
+'*              : Rev 12.8.1 [バックアップセンター] bkcenter.aspからの呼び出し時、
+'*              :            gjp180.exeの代わりにgjp290.exeを呼び出すように修正 by 吉村
+'*              : Rev 18.5.7 No.18_020  ルート別ピッキングリストの検索条件項目追加と帳票改修について(s-851) by 矢俣
+'*              : Rev 22.1.5   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 <html>
@@ -66,7 +67,7 @@ function csOpenStatusWin(xSession, xCreDate, xCount, xExeData, xStyle) {
 //ｺﾏﾝﾄﾞﾎﾞﾀﾝを使用可に設定
 function CommandBtnEnable()
 {
-	parent.fraCommand.imgPreview.disabled=false;
+	parent.fraCommand.imgPreview.removeAttribute("disabled");
 	parent.fraCommand.imgPreview.src="../images/preview.gif";
 }
 

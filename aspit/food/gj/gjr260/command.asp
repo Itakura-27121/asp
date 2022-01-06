@@ -8,11 +8,11 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名	: command.asp
-'*  版数		: 001
-'*  機能概要	: コマンド画面を表示
-'*  備考		:
-'*  更新履歴	: 2010/06/09 Rev10.6.9 新規作成 by 宮本
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2010/06/09 Rev10.6.9 新規作成 by 宮本
+'*              : Rev 22.1.5   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 <html>
@@ -28,26 +28,37 @@ history.forward();
 // プレビュー押下時処理
 function ajPrebSubmit()
 {
-	// 入力検索条件のチェック
-	if (parent.fraKensaku.afTaishobiChk() == false) {
-		return;
+	if (afIsEnabled(document.preview)) {
+    	// 入力検索条件のチェック
+    	if (parent.fraKensaku.afTaishobiChk() == false) {
+    		return;
+    	}
+    	
+    	preview.setAttribute("disabled", true);
+    	document.preview.src="../images/preview_disable.gif";
+    	
+    	parent.fraKensaku.frmSearch.action='../gjr260/crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
+    	parent.fraKensaku.frmSearch.submit();
 	}
-	
-	preview.disabled=true;
-	document.preview.src="../images/preview_disable.gif";
-	
-	parent.fraKensaku.frmSearch.action='../gjr260/crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
-	parent.fraKensaku.frmSearch.submit();
+}
+
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
 }
 
 //コマンドボタン動作処理
 function preview1()
 {
-	if (preview.disabled==false){document.preview.src="../images/preview_on.gif";}
+	if (afIsEnabled(document.preview)) {
+	    document.preview.src="../images/preview_on.gif";
+	}
 }
 function preview2()
 {
-	if (preview.disabled==false){document.preview.src="../images/preview.gif";}
+	if (afIsEnabled(document.preview)) {
+	    document.preview.src="../images/preview.gif";
+	}
 }
 function menuimg1()
 {

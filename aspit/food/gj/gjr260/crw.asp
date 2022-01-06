@@ -17,12 +17,12 @@ Dim bHeaderAdded
 <!--#INCLUDE FILE="../../common/fccommon.asp"-->
 <% 
 '************************************************************************
-'*  ファイル名	: crw.asp
-'*  版数		: 001
-'*  機能概要	: 摘要一覧のプレビュー画面を表示
-'*  備考		:
-'*  更新履歴	: 2010/06/09 Ver 001 新規作成 by 宮本
+'*  ファイル名  : crw.asp
+'*  機能概要    : 摘要一覧のプレビュー画面を表示
+'*  備考        :
+'*  更新履歴    : 2010/06/09 Ver 001 新規作成 by 宮本
 '*              : Rev 16.10.25 No.16_057 摘要一覧の受注予定データ部門対応 by 力久
+'*              : Rev 22.1.5   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 	
 	'■ 変数宣言
@@ -51,7 +51,7 @@ history.forward();
 	
 function ajPrevOn()
 {
-	parent.fraCommand.preview.disabled=false;
+	parent.fraCommand.preview.removeAttribute("disabled");
 	parent.fraCommand.preview.src="../images/preview.gif";
 }
 
