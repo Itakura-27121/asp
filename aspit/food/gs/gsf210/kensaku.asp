@@ -10,14 +10,14 @@
 <!--#INCLUDE FILE="./apcommon.asp"-->
 <%
 '************************************************************************
-'*  ファイル名      : kensaku.asp
-'*  版数            : 001
-'*  機能概要        : 検索条件を表示
-'*  備考            :
-'*  更新履歴        : 2010/06/11 Rev 10.6.11 新規登録 by oisi
-'*                  : 2011/01/12 Ver 11.1.12 年始に仕入日に本日年が指定できないバグ修正 by M.Iiduka
-'*                  : Rev 12.2.1 出荷確定ﾌﾗｸﾞを追加 by 神田
-'*                  : Rev 13.1.29 納品先追加対応(広島駅弁当) by 福岡
+'*  ファイル名  : kensaku.asp
+'*  機能概要    : 検索条件を表示
+'*  備考        :
+'*  更新履歴    : 2010/06/11 Rev 10.6.11 新規登録 by oisi
+'*              : 2011/01/12 Ver 11.1.12 年始に仕入日に本日年が指定できないバグ修正 by M.Iiduka
+'*              : Rev 12.2.1 出荷確定ﾌﾗｸﾞを追加 by 神田
+'*              : Rev 13.1.29 納品先追加対応(広島駅弁当) by 福岡
+'*              : Rev 22.1.6   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 %>
 <html>
@@ -639,15 +639,14 @@ End Function
 Sub asMakeHTML()
 '************************************************************************
 '*  関数名      : Sub asMakeHTML()
-'*  版数        : 001
 '*  機能概要    : HTML文作成
 '*  引数        : 無し
-'*  戻り値      : 無し
 '*  備考        :
 '*  更新履歴    : 2004/09/29 Ver 001 版数を001とする  by 山村
 '*              : 2006/09/14 Ver 6.9.14 FC対応＆店舗利用対応  by T.Yoshimura
-'*				: 2011/01/12 Ver 11.1.12 年始に仕入日に本日年が指定できないバグ修正 by M.Iiduka
+'*              : 2011/01/12 Ver 11.1.12 年始に仕入日に本日年が指定できないバグ修正 by M.Iiduka
 '*              : Rev 13.1.29 納品先追加対応(広島駅弁当) by 福岡
+'*              : Rev 22.1.6   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Dim xYear_F
 Dim xMonth_F
@@ -1125,13 +1124,13 @@ End If
 	Else
 %>
 			<!--年From-->
-			<input type="text" name="selFromYear" style="HEIGHT: 20px; WIDTH: 35px; ime-mode:disabled;" value="<%=xTodayYear%>" maxlength="4" onChange="afGetYoubiFrom();">年
+			<input type="text" name="selFromYear" style="HEIGHT: 20px; WIDTH: 40px; ime-mode:disabled;" value="<%=xTodayYear%>" maxlength="4" onChange="afGetYoubiFrom();">年
 <%
 	End If
 'Add -E- Rev 13.1.29 Fukuoka
 %>
 			<!--月From-->
-			<select size="1" name="selFromMonth" style="HEIGHT: 20px; WIDTH: 40px" onChange="afGetYoubiFrom();">
+			<select size="1" name="selFromMonth" style="HEIGHT: 20px; WIDTH: 42px" onChange="afGetYoubiFrom();">
 <%
 	For xIdx = 1 To 12
 		Response.Write vbTab & vbTab & vbTab & vbTab
@@ -1143,7 +1142,7 @@ End If
 	Next
 %>			</select>月
 			<!--日From-->
-			<select size="1" name="selFromDay" style="HEIGHT: 20px; WIDTH: 40px" onChange="afGetYoubiFrom();">
+			<select size="1" name="selFromDay" style="HEIGHT: 20px; WIDTH: 42px" onChange="afGetYoubiFrom();">
 <%
 	For xIdx = 1 To 31
 		Response.Write vbTab & vbTab & vbTab & vbTab
@@ -1183,13 +1182,13 @@ End If
 	Else
 %>
 			<!--年From-->
-			<input type="text" name="selToYear" style="HEIGHT: 20px; WIDTH: 35px; ime-mode:disabled;" value="<%=xTodayYear%>" maxlength="4" onChange="afGetYoubiTo();">年
+			<input type="text" name="selToYear" style="HEIGHT: 20px; WIDTH: 40px; ime-mode:disabled;" value="<%=xTodayYear%>" maxlength="4" onChange="afGetYoubiTo();">年
 <%
 	End If
 'Add -E- Rev 13.1.29 Fukuoka
 %>
 			<!--月To-->
-			<select size="1" name="selToMonth" style="HEIGHT: 20px; WIDTH: 40px" onChange="afGetYoubiTo();">
+			<select size="1" name="selToMonth" style="HEIGHT: 20px; WIDTH: 42px" onChange="afGetYoubiTo();">
 <%
 	For xIdx = 1 To 12
 		Response.Write vbTab & vbTab & vbTab & vbTab
@@ -1201,7 +1200,7 @@ End If
 	Next
 %>			</select>月
 			<!--日To-->
-			<select size="1" name="selToDay" style="HEIGHT: 20px; WIDTH: 40px" onChange="afGetYoubiTo();">
+			<select size="1" name="selToDay" style="HEIGHT: 20px; WIDTH: 42px" onChange="afGetYoubiTo();">
 <%
 	For xIdx = 1 To 31
 		Response.Write vbTab & vbTab & vbTab & vbTab
