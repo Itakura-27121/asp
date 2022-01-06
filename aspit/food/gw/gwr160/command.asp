@@ -87,7 +87,6 @@ function afPreview()
 	    parent.fraList.asWindowChk();
 	
 	    parent.fraList.document.frmSearch.action='crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
-	    console.log("‰Ÿ‚³‚ê‚½");
 	    parent.fraList.document.frmSearch.submit();
 	}
 }
