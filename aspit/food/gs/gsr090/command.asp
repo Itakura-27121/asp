@@ -11,6 +11,7 @@
 '*              : 2006/09/27 Ver 6.9.27 検索条件追加 ActiveReport2.0化 FC対応 by T.Yoshimura
 '*              : 2012/12/25 Rev 12.12.25 帳票のポップアップ機能追加　by 渡邉
 '*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6&32 by 吉村
+'*              : Rev 22.1.6 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 横尾
 '************************************************************************
 %>
 <%
@@ -72,54 +73,66 @@ function afPreview(pPop)
 	if(!parent.fraList.afPreview_Chk()) {
 		return false;
 	}
-	//設定で再出力する場合は出力方法の値を非ポップアップに設定
-	if(pPop==1) {
-		parent.fraList.document.frmSearch.hidPop.value=0;
+	if (afIsEnabled(document.imgPreview)) {
+
+	    imgPreview.setAttribute("disabled", true);
+	    imgPreview.src="../images/preview_disable.gif";
+
+	    //設定で再出力する場合は出力方法の値を非ポップアップに設定
+	    if(pPop==1) {
+	        parent.fraList.document.frmSearch.hidPop.value=0;
+	    }
+	
+	    asDisablePreviewButton();
+	
+	    var searchAction = 'meisai.asp'
+            + '?hidPage=' + csGetCookie('hidPage')
+            + '&hidDate=' + csGetCookie('hidDate')
+            + '&hidTime=' + csGetCookie('hidTime');
+	
+	    parent.fraList.document.frmSearch.action = searchAction;
+	    parent.fraList.document.frmSearch.target = "fraMeisai";
+	    parent.fraList.document.frmSearch.submit();
+
+	    //設定で再出力する場合は出力方法の値をポップアップに戻す
+	    if(pPop==1) {
+	        parent.fraList.document.frmSearch.hidPop.value=1;
+	    }
 	}
 	
-	asDisablePreviewButton();
-	
-	var searchAction = 'meisai.asp'
-		+ '?hidPage=' + csGetCookie('hidPage')
-		+ '&hidDate=' + csGetCookie('hidDate')
-		+ '&hidTime=' + csGetCookie('hidTime');
-	
-	parent.fraList.document.frmSearch.action = searchAction;
-	parent.fraList.document.frmSearch.target = "fraMeisai";
-	parent.fraList.document.frmSearch.submit();
-	
-	//設定で再出力する場合は出力方法の値をポップアップに戻す
-	if(pPop==1) {
-		parent.fraList.document.frmSearch.hidPop.value=1;
-	}
 }
 function afPreview_Pop(pPop)
 {
-	if(!parent.fraList.afPreview_Chk()) {
-		return false;
-	}
+    if(!parent.fraList.afPreview_Chk()) {
+        return false;
+    }
+    if (afIsEnabled(document.imgPreview)) {
+        
+        imgPreview.setAttribute("disabled", true);
+        imgPreview.src="../images/preview_disable.gif";
 
-	//設定で再出力する場合は出力方法の値をポップアップに設定
-	if(pPop==1) {
-		parent.fraList.document.frmSearch.hidPop.value=1;
-	}
+        //設定で再出力する場合は出力方法の値をポップアップに設定
+        if(pPop==1) {
+            parent.fraList.document.frmSearch.hidPop.value=1;
+        }
 	
-	asEnablePreviewButton();
+        asEnablePreviewButton();
 	
-	var searchAction = 'meisai.asp'
-		+ '?hidPage=' + csGetCookie('hidPage')
-		+ '&hidDate=' + csGetCookie('hidDate')
-		+ '&hidTime=' + csGetCookie('hidTime');
+        var searchAction = 'meisai.asp'
+            + '?hidPage=' + csGetCookie('hidPage')
+            + '&hidDate=' + csGetCookie('hidDate')
+            + '&hidTime=' + csGetCookie('hidTime');
 	
-	Win = window.open("","RptFrame","width=789,height=545,toolbar=no,menubar=no,scrollbars=no,status=no,location=no,resizable=yes");
-	parent.fraList.document.frmSearch.action = searchAction;
-	parent.fraList.document.frmSearch.target = "RptFrame";
-	parent.fraList.document.frmSearch.submit();
+        Win = window.open("","RptFrame","width=789,height=545,toolbar=no,menubar=no,scrollbars=no,status=no,location=no,resizable=yes");
+        parent.fraList.document.frmSearch.action = searchAction;
+        parent.fraList.document.frmSearch.target = "RptFrame";
+        parent.fraList.document.frmSearch.submit();
 	
-	//設定で再出力する場合は出力方法の値を非ポップアップに戻す
-	if(pPop==1) {
-		parent.fraList.document.frmSearch.hidPop.value=0;	
-	}
+        //設定で再出力する場合は出力方法の値を非ポップアップに戻す
+        if(pPop==1) {
+            parent.fraList.document.frmSearch.hidPop.value=0;	
+        }
+    }
 }
 
 //プレビューボタン無効化
