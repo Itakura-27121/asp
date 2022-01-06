@@ -3,7 +3,6 @@
 <%
 '************************************************************************
 '*  ファイル名　  : update.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: 登録画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/07/24 Ver 001 版数を001とする  by 田中
@@ -27,6 +26,7 @@
 '*               : 2005/09/09 Rev5.9.10 勤怠入力制御機能追加対応 by 安倍
 '*                : 2006/01/25 Rev 7.1.25 時間給個別UP対応 by 香山
 '*　　　　　　      : 2011/09/12 Rev 11.9.12 勤怠応援先人件費対応 by 橋本
+'*                  : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -50,6 +50,13 @@
 
 //ブラウザの戻るボタンを無効化
 history.forward();
+
+//検索ボタン使用不可解除//曜日名表示
+function CommandRedrawOK()
+{
+    parent.fraCommand.imgKensaku.removeAttribute("disabled");
+    parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
+}
 
 //曜日名表示
 function afGetYoubi()
@@ -126,7 +133,7 @@ function afChkDate(xYearCtlNm,xMonthCtlNm,xDayCtlNm)
 	chkMonth = xDate.getMonth();
 	if (xMonth-1 != chkMonth){
 		alert("日付の設定が誤っています");
-		if(xDayCtlNm.disabled == false){
+		if(afIsEnabled(document.xDayCtlNm)){
 			xDayCtlNm.focus();
 		}
 		return false;
@@ -350,6 +357,7 @@ Sub asMain()
 '*              2005/04/08 Ver 5.04.08 FC対応
 '*                                     B_勤怠締Fに店舗CD追加対応。
 '*                                     M_勤怠基本に出勤時間追加対応 by 後藤
+'*              Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 Dim apstrTemp()
 Dim apintTemp
@@ -572,7 +580,15 @@ Dim apstrToday
 			'データベース接続解除
 			call cfCloseDatabase			
 		end if
-		
+	
+%>	
+<script language="javascript">
+<!--
+    CommandRedrawOK();
+//-->
+</script>
+<%
+
 		'入力画面表示
 		call asNyuryokuHTML	
 	end if
@@ -3176,7 +3192,6 @@ end function
 Sub asErrorHTML(apintError)
 '************************************************************************
 '*  関数名　　: Sub asErrorHTML(apintError) 
-'*  版数　　　: 001
 '*  機能概要　: DBエラー時のHTML文作成
 '*  引数　　　: apintError :エラーの種類
 '*  戻り値　　: 無し
@@ -3184,6 +3199,7 @@ Sub asErrorHTML(apintError)
 '*  更新履歴　: 2001/07/24 Ver 001 版数を001とする  by 田中
 '*              2005/04/08 Ver 5.4.8 エラーに応援データ計算エラーを追加 by 後藤
 '*            : 2005/09/10 Rev5.9.10 勤怠締制御機能追加対応 by 安倍
+'*            : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 	
 	Dim apstrMsg  'エラーメッセージ
@@ -3260,7 +3276,11 @@ Sub asErrorHTML(apintError)
 	
 
 %>
-
+<script language="javascript">
+<!--
+    CommandRedrawOK();
+//-->
+</script>
 	<body>
 	<center>
 	<table border="0" cellspacing="0" cellpadding="0" align="center" height="100%" width="100%">

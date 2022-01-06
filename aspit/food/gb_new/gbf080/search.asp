@@ -9,10 +9,10 @@
 <%
 '************************************************************************
 '*  ファイル名　  : list.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: 検索条件を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/10/04 Ver 001 版数を001とする  by 山村
+'*  　　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 
@@ -37,14 +37,21 @@ function afSetList()
 	if(frmSearch.hidFcFlg.value==1){
 		if (frmSearch.rdoShime[0].checked==true){
 			//締単位=0(企業)のとき
-			frmSearch.selTenpo.disabled=true;
+		    frmSearch.selTenpo.setAttribute("disabled", true);;
 		}else{
 			//締単位=1(直営/FC)のとき
-			frmSearch.selTenpo.disabled=false;
+		    frmSearch.selTenpo.removeAttribute("disabled");
 		}
 	}
 	return true;
 
+}
+
+//検索ボタン使用不可解除
+function CommandRedrawOK()
+{
+    parent.fraCommand.imgSearchimg.removeAttribute("disabled");
+    parent.fraCommand.imgSearchimg.src="../images/kensakukaishi.gif";
 }
 
 //-->
@@ -88,7 +95,15 @@ sub Main()
 	'M_店舗を検索し、データを配列に格納
 	if Not(afGetTenpoM) then exit sub
 '∞∞∞∞ FC対応 End ∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞∞
-	call asEdithtml()
+
+%>	
+<script language="javascript">
+<!--
+    CommandRedrawOK();
+//-->
+</script>
+<%
+    call asEdithtml()
 	
 end sub
 %>
@@ -225,12 +240,12 @@ end function
 Sub asDisplayMsg(apintMsgCd)
 '************************************************************************
 '*  関数名　　: asDisplayMsg 
-'*  版数　　　: 001
 '*  機能概要　: ﾒｯｾｰｼﾞ文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/10/04 Ver 001 版数を001とする  by 山村
+'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 Dim apstrMsg
 
@@ -244,6 +259,8 @@ Dim apstrMsg
 %>
 	<script Language="JavaScript">
 	<!--
+	CommandRedrawOK();
+
 	function GotoError()
 	{
 		top.location.href = "error.asp?errorMsg=<% = apstrMsg %>";

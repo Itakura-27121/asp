@@ -10,17 +10,21 @@
 <!--
 
 //ブラウザの戻るボタンを無効化
-	history.forward();
-	//コマンドボタン動作処理
+    history.forward();
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+//コマンドボタン動作処理
 function afKensakuimg1()
 {
-	if (imgKensaku.disabled==false){
+    if (afIsEnabled(document.imgKensaku)){
 		document.imgKensaku.src="../images/preview_on.gif";
 	}
 }
 function afKensakuimg2()
 {
-	if (imgKensaku.disabled==false){
+    if (afIsEnabled(document.imgKensaku)){
 		document.imgKensaku.src="../images/preview.gif";
 	}
 }
@@ -54,13 +58,17 @@ return true;
 }
 function afPreview()
 {
-	//ins-sta Rev 5.3.25 by nishimura ２重クリック防止
-	imgKensaku.disabled=true;
-	imgKensaku.src="../images/preview_disable.gif";
-	//ins-end Rev 5.3.25
-	parent.list.asjSetCookie();
-	parent.list.frmSearch.action='../gbr020/keisai.asp?hidPage=' + csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
-	parent.list.frmSearch.submit();
+    if (afIsEnabled(document.imgKensaku)) {
+        if(parent.list.afSearch()){
+            //ins-sta Rev 5.3.25 by nishimura ２重クリック防止
+            imgKensaku.setAttribute("disabled", true);
+            imgKensaku.src="../images/preview_disable.gif";
+            //ins-end Rev 5.3.25
+            parent.list.asjSetCookie();
+            parent.list.frmSearch.action='../gbr020/keisai.asp?hidPage=' + csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
+            parent.list.frmSearch.submit();
+        }
+    }
 }
 -->
 </script>
@@ -80,7 +88,7 @@ call csSetCookie	'クッキー取得関数の呼び出し
 		<tr>
 			<!--検索ボタン(使用可)-->
 			<td nowrap align="center"><a href="command.asp#" target="_self" onMouseOver="afKensakuimg1()" onMouseOut="afKensakuimg2()">
-			<img src="../images/preview.gif" name="imgKensaku" alt="プレビュー" onclick="if(parent.list.afSearch()){afPreview()};" border="0" width="90" height="18"></td></a>
+			<img src="../images/preview.gif" name="imgKensaku" alt="プレビュー" onclick="afPreview();" border="0" width="90" height="18"></td></a>
 		</tr>
 		<tr>
 		    <!--ﾒﾆｭｰに戻るボタン(使用可)-->

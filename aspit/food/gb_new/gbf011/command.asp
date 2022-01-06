@@ -3,10 +3,10 @@
 <%
 '************************************************************************
 '*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2005/04/08 Ver 001 FC対応用にgbf010を元に新規作成 by 後藤
+'*　　　　　　    : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -27,25 +27,34 @@
 //ブラウザの戻るボタンを無効化
 history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //検索ボタン押下時データ処理
 function afKensaku_Chk()
 {
-	if (afNengetuChk()==false){return};
-	//FC対応 2005/04/08 by goto -------s
+    if (afIsEnabled(document.imgKensaku)) {
+        if (afNengetuChk()==false){return};
+        //FC対応 2005/04/08 by goto -------s
 
-	var xTmp = parent.fraList.frmSearch.hidTenpoList.value;
-	xTmp = xTmp.substring(9,12);
+        var xTmp = parent.fraList.frmSearch.hidTenpoList.value;
+        xTmp = xTmp.substring(9,12);
 
-	parent.fraList.afSetTenpo();
+        parent.fraList.afSetTenpo();
 	
-		
-	parent.fraList.frmSearch.action="../gbf010/meisai.asp";
-	parent.fraList.frmSearch.target="fraMeisai";
-	parent.fraList.frmSearch.submit();
-	parent.fraList.frmSearch.action="../gbf010/update.asp";
-	parent.fraList.frmSearch.target="fraUpdate";
-	parent.fraList.frmSearch.submit();
-	//FC対応 2005/04/08 by goto -------e
+        imgKensaku.setAttribute("disabled", true);
+        imgKensaku.src="../images/kensakukaishi_disable.gif";
+
+        parent.fraList.frmSearch.action="../gbf010/meisai.asp";
+        parent.fraList.frmSearch.target="fraMeisai";
+        parent.fraList.frmSearch.submit();
+        parent.fraList.frmSearch.action="../gbf010/update.asp";
+        parent.fraList.frmSearch.target="fraUpdate";
+        parent.fraList.frmSearch.submit();
+        //FC対応 2005/04/08 by goto -------e
+    }
 }
 		
 //年月チェック
