@@ -76,17 +76,20 @@ function afPreview()
 {
 	if (parent.fraList.afChkSearch()==false){return;}
 
-	imgPreview.setAttribute("disabled", true);
-	imgPreview.src="../images/preview_disable.gif";
+	if (afIsEnabled(document.imgPreview)) {
+	    imgPreview.setAttribute("disabled", true);
+	    imgPreview.src="../images/preview_disable.gif";
 	
-	// クッキー保存
-	afSetCookie();
+	    // クッキー保存
+	    afSetCookie();
 	
-	// サブウィンドウを閉じる
-	parent.fraList.asWindowChk();
+	    // サブウィンドウを閉じる
+	    parent.fraList.asWindowChk();
 	
-	parent.fraList.document.frmSearch.action='crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
-	parent.fraList.document.frmSearch.submit();
+	    parent.fraList.document.frmSearch.action='crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
+	    console.log("押された");
+	    parent.fraList.document.frmSearch.submit();
+	}
 }
 
 // ﾌﾟﾚﾋﾞｭｰﾎﾞﾀﾝ使用可
