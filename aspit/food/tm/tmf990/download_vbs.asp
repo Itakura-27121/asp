@@ -370,13 +370,14 @@ End Function
 
 Function afInsertWorkCSVData()
 '************************************************************************
-'*	関数名			: Function afInsertWorkCSVData
-'*	機能概要		: 入力された検索条件のワークテーブル登録処理
-'*	引数			: 無し
-'*	戻り値			: True:正常時、False:異常時
-'*	備考			:
-'*  更新履歴        : Rev 16.1.12 No.15_041 メニューマスタアップロード機能統合 by 佐藤
-'*                  : Rev 19.9.20 No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 白水
+'*  関数名      : Function afInsertWorkCSVData
+'*  機能概要    : 入力された検索条件のワークテーブル登録処理
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 16.1.12 No.15_041 メニューマスタアップロード機能統合 by 佐藤
+'*              : Rev 19.9.20 No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 白水
+'*              : Rev 22.1.6   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Dim xSql
 Dim xParameterList
@@ -406,18 +407,18 @@ Dim xTsuikaKomoku
         Case P_CON_TENPO_ITEM_CD '業態ｺｰﾄﾞ
 		    xTsuikaKomoku = ",TBL_ﾒｲﾝ.業態CD"
             xDLPlusKoumokuNm = ",業態CD"
-		    xTenpoKeyNo=11
+		    xTenpoKeyNo=12
         Case P_CON_TENPO_ITEM_NM '業態名
  		    xTsuikaKomoku = ",M_業態.業態名称"
             xDLPlusKoumokuNm = ",業態名称"
-		    xTenpoKeyNo=11
+		    xTenpoKeyNo=12
         Case P_CON_TENPO_ITEM_CDNM '業態ｺｰﾄﾞ/業態名
 		    xTsuikaKomoku = ",TBL_ﾒｲﾝ.業態CD,M_業態.業態名称"
             xDLPlusKoumokuNm = ",業態CD,業態名称"
-		    xTenpoKeyNo=12
+		    xTenpoKeyNo=13
         Case Else
 		    xTsuikaKomoku = ""
-		    xTenpoKeyNo=10
+		    xTenpoKeyNo=11
         End Select
 
     Else
@@ -430,20 +431,20 @@ Dim xTsuikaKomoku
 
 		    xTsuikaKomoku = ",TBL_ﾒｲﾝ.店舗CD"
             xDLPlusKoumokuNm = ",店舗CD"
-		    xTenpoKeyNo=11
+		    xTenpoKeyNo=12
         Case P_CON_TENPO_ITEM_NM '店舗名
 
  		    xTsuikaKomoku = ",M_店舗.店舗名称"
             xDLPlusKoumokuNm = ",店舗名称"
-		    xTenpoKeyNo=11
+		    xTenpoKeyNo=12
         Case P_CON_TENPO_ITEM_CDNM '店舗ｺｰﾄﾞ/店舗名
 
 		    xTsuikaKomoku = ",TBL_ﾒｲﾝ.店舗CD,M_店舗.店舗名称"
             xDLPlusKoumokuNm = ",店舗CD,店舗名称"
-		    xTenpoKeyNo=12
+		    xTenpoKeyNo=13
         Case Else'非活性
 		    xTsuikaKomoku = ""
-		    xTenpoKeyNo=10
+		    xTenpoKeyNo=11
         End Select
     End If  
 
