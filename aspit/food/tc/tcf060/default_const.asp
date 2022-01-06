@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.16  No.15_021 生産管理(ベーカリー店舗内向け) 新規作成 by 末永
 '*              : Rev 19.12.5  No.44 生産管理データダウンロードで期間設定の改修  by 松尾
+'*              : Rev 22.1.6   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 
 '【ポータルシステムID】
@@ -19,7 +20,7 @@ Dim apstrProgramCss                         'プログラム固有CSS'
 Dim apstrProgramJs                          'プログラム固有JS'
 Const P_CON_MOBILE_HEADER_WIDTH = "800px"   'PC以外でのヘッダ部の幅(100%にすると不具合が出るため)'
     apstrSystemCss = TC_CSS '画面に合わせて'
-    apstrProgramCss = "../tcf060/default.css?20160223a"
+    apstrProgramCss = "../tcf060/default.css?20220106a"
     apstrProgramJs  = "../tcf060/default.js?20160223a"
 
 
