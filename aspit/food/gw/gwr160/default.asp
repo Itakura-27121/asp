@@ -16,10 +16,11 @@
 '*           　　	: 2009/06/19 Ver 002 JANコード出力に対応
 '*           　　	:                    店舗検索ウィンドウを追加 by 鈴木
 '*                  : 2010/04/19 Rev 10.4.19 SVF化対応 by 田坂
+'*                  : Rev 22.1.6 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 横尾
 '************************************************************************
 %>
 <html>
-<!-- Revision 10.4.19 -->
+<!-- Revision 22.1.6 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
