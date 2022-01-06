@@ -12,6 +12,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 12.4.16 タブレット端末での表示に対応 by 鈴木
 '*              : Rev 17.10.5  No.17_050 セッションチェックを cfSessionCheck_sf() に置き換え by 松尾
 '*              : Rev 17.11.13 No.17_065 商品情報検索システム改修_2次 by 矢俣
+'*              : Rev 22.1.6   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 	'■変数宣言
 	Dim agintDefault_ErrCd			'エラーコード
@@ -142,12 +143,13 @@ End Sub
 <%
 Sub asCreateDefaultHtml()
 '************************************************************************
-'*  関数名		: Sub asCreateDefaultHtml()
-'*  機能概要	: 初期表示画面のHTML作成
-'*  引数		: 無し
-'*  備考		:
-'*  更新履歴	: Rev11.7.24 新規作成 by 鈴木
+'*  関数名      : Sub asCreateDefaultHtml()
+'*  機能概要    : 初期表示画面のHTML作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev11.7.24 新規作成 by 鈴木
 '*              : Rev 17.11.13 No.17_065 商品情報検索システム改修_2次 by 矢俣
+'*              : Rev 22.1.6   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <html>
@@ -177,7 +179,7 @@ End If
 <%If cfEqDeviceType(G_CON_DEVICE_ANDROID) Then%>
 <link rel="StyleSheet" type="text/css" href="../sff050/ss_sff050_androidTablet.css?20161006">
 <%Else%>
-<link rel="StyleSheet" type="text/css" href="../sff050/ss_sff050.css?20161006">
+<link rel="StyleSheet" type="text/css" href="../sff050/ss_sff050.css?20220106">
 <%End If%>
 
 <script type="text/javascript">
