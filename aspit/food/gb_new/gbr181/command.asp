@@ -6,6 +6,7 @@
 '*  機能概要　　　: 画面表示
 '*  備考　　　　　:
 '*  更新履歴　	  : 2008/07/11 Rev 8.7.11 新規作成  by M.Iiduka
+'*  　　　　	  : Rev 22.1.5 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 川上
 '************************************************************************
 %>
 <%
@@ -24,18 +25,24 @@
 <!--
 
 //ブラウザの戻るボタンを無効化
-	history.forward();
+    history.forward();
+
+    //ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 	//コマンドボタン動作処理
 function afKensakuimg1()
 {
-	if (imgKensaku.disabled==false){
-		document.imgKensaku.src="../images/preview_on.gif";
+    if (afIsEnabled(document.imgKensaku)){
+        document.imgKensaku.src="../images/preview_on.gif";
 	}
 }
 function afKensakuimg2()
 {
-	if (imgKensaku.disabled==false){
-		document.imgKensaku.src="../images/preview.gif";
+    if (afIsEnabled(document.imgKensaku)){
+        document.imgKensaku.src="../images/preview.gif";
 	}
 }
 function afMenuimg1()
@@ -57,14 +64,14 @@ document.imgTop.src="../images/top.gif";
 //検索ボタン使用不可
 function afDisabled()
 {
-	imgKensaku.disabled=true;
-	imgKensaku.src="../images/preview_disable.gif";
+    imgKensaku.setAttribute("disabled", true);
+    imgKensaku.src="../images/preview_disable.gif";
 }
 //検索ボタン使用不可解除
 function afDisabled_Off()
 {
-	imgKensaku.disabled=false;
-	imgKensaku.src="../images/preview.gif";
+    imgKensaku.removeAttribute("disabled");
+    imgKensaku.src="../images/preview.gif";
 }
 
 function afAskEnd()
@@ -80,10 +87,12 @@ return true;
 }
 function afPreview()
 {
-	afDisabled();
-	parent.fraList.asjSetCookie();
-	parent.fraList.frmSearch.action='../gbr180/meisai.asp?hidPage=' + csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
-	parent.fraList.frmSearch.submit();
+    if (afIsEnabled(document.imgKensaku)) {
+        afDisabled();
+        parent.fraList.asjSetCookie();
+        parent.fraList.frmSearch.action='../gbr180/meisai.asp?hidPage=' + csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
+        parent.fraList.frmSearch.submit();
+    }
 }
 -->
 </script>

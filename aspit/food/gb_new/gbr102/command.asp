@@ -8,6 +8,7 @@
 '*  更新履歴    : 2005/04/4 Ver 1.0.0 by nishimura
 '*              : 2008/01/11 Ver 8.1.11 新環境バグ対応＊asDisplayMsg追加 by 飯塚
 '*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
+'*  　　　　    : Rev 22.1.5 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 川上
 '************************************************************************
 %>
 <%
@@ -71,11 +72,13 @@ function afAskEnd()
 
 function afPreview()
 {
-	//ボタン制御
-	document.imgKensaku.setAttribute("disabled", true);
-	document.imgKensaku.src="../images/preview_disable.gif";
-	parent.fraKensaku.frmKensaku.action='../gbr100/crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
-	parent.fraKensaku.frmKensaku.submit();
+    //ボタン制御
+    if (afIsEnabled(document.imgKensaku)) {
+        document.imgKensaku.setAttribute("disabled", true);
+        document.imgKensaku.src="../images/preview_disable.gif";
+        parent.fraKensaku.frmKensaku.action='../gbr100/crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
+        parent.fraKensaku.frmKensaku.submit();
+    }
 }
 -->
 </script>
