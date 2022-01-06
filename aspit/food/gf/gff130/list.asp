@@ -4,11 +4,11 @@
 <%
 '************************************************************************
 '*  ファイル名　  : list.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: 検索画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2008/03/06 Ver 8.3.6 新規作成 by 大庭
-'*  更新履歴　　　: 2008/12/04 Ver 8.11.13 確定フラグの追加による修正/閉店店舗対応 by 北原
+'*  　　　　　　　: 2008/12/04 Ver 8.11.13 確定フラグの追加による修正/閉店店舗対応 by 北原
+'*  　　　　  　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -29,7 +29,13 @@
 <script language="javascript">
 <!--
 
-	history.forward(); 
+    history.forward(); 
+
+    function CommandKensakuOK()
+    {
+        parent.fraCommand.kensakuimg.removeAttribute("disabled");
+        parent.fraCommand.kensakuimg.src="../images/kensakukaishi.gif";
+    }
 
 -->
 </script>
@@ -73,6 +79,14 @@ Sub Main()
 		end if
 	end if
 	
+%>
+<script language="javascript">
+<!--
+    CommandKensakuOK();
+//-->
+</script>
+<%
+
 	'HTML作成
 	call asCreate_HTML
 	
@@ -172,13 +186,13 @@ End function
 Sub asCreate_HTML()
 '************************************************************************
 '*  関数名　　: function asCreate_HTML() 
-'*  版数　　　: 001
 '*  機能概要　: HTML作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2008/03/06 Ver 8.3.6 新規作成 by 大庭
-'*  更新履歴  : 2008/11/10 Ver 8.11.13 確認チェックボックスの追加 by 北原
+'*  　　　　  : 2008/11/10 Ver 8.11.13 確認チェックボックスの追加 by 北原
+'*  　　　　  : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 
 Dim xIdx
@@ -417,16 +431,17 @@ end sub
 Sub asErr_HTML(vErrMsg)
 '************************************************************************
 '*  関数名　　: Sub asErr_HTML() 
-'*  版数　　　: 001
 '*  機能概要　: エラーHTML文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2008/03/06 Ver 8.3.6 新規作成 by 大庭
+'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 	<script Language="JavaScript">
 	<!--
+	CommandKensakuOK();
 	function GotoError()
 	{
 		top.location.href = "error.asp?errMsg=<% = vErrMsg %>&hidCd=1"

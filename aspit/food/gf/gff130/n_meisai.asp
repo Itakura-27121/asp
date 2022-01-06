@@ -3,11 +3,11 @@
 <% 
 '************************************************************************
 '*  ファイル名　  : n_meisai.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: 小口現金伝票の明細を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2008/03/06 Ver 8.3.6 新規作成 by 大庭
-'*  更新履歴　　　: 2008/12/02 Ver 8.11.13 確定フラグの追加/桁数修正/店舗毎の締による修正 by 北原
+'*  　　　　　　　: 2008/12/02 Ver 8.11.13 確定フラグの追加/桁数修正/店舗毎の締による修正 by 北原
+'*  　　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -26,7 +26,12 @@
 
 <script Language="JavaScript">
 <!--
-	history.forward(); 
+    history.forward(); 
+    function CommandKakuteiOK()
+    {
+        parent.fraCommand.kakuteiimg.removeAttribute("disabled");
+        parent.fraCommand.kakuteiimg.src="../images/kakutei.gif";
+    }
 -->
 </script>
 </head>
@@ -201,13 +206,13 @@ end function
 Sub asEditHTML()
 '************************************************************************
 '*  関数名　　: Sub asEditHTML() 
-'*  版数　　　: 001
 '*  機能概要　: 検索データ表示HTML文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2008/03/06 Ver 8.3.6 新規作成 by 大庭
-'*  更新履歴　: 2008/11/28 Ver 8.11.13 品目桁数変更による修正 by 北原
+'*  　　　　　: 2008/11/28 Ver 8.11.13 品目桁数変更による修正 by 北原
+'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 	Dim xIdx
 	Dim xRowIdx	
@@ -397,7 +402,7 @@ function asInsertRow(){
 	
 	//99行→明細追加ボタン押下不可
 	if (frmMeisai.hidRowCount.value >= 99) {
-		frmMeisai.btnTsuika.disabled = true;
+	    frmMeisai.btnTsuika.setAttribute("disabled", true);
 	} 
 }
 
@@ -556,18 +561,32 @@ function asjRowDisable(vIdx,vBln){
 
 	if (frmMeisai.hidRowCount.value == 1 ){ 
 	
-		//一行のみ時
-		frmMeisai.selKamoku.disabled = vBln;
-		frmMeisai.txtHinmoku.disabled = vBln;
-		frmMeisai.txtSuryo.disabled = vBln;
-		frmMeisai.txtKingaku.disabled = vBln;
+	    //一行のみ時
+	    if (vBln){ 
+	        frmMeisai.selKamoku.setAttribute("disabled", true);
+	        frmMeisai.txtHinmoku.setAttribute("disabled", true);
+	        frmMeisai.txtSuryo.setAttribute("disabled", true);
+	        frmMeisai.txtKingaku.setAttribute("disabled", true);
+	    }else{
+	        frmMeisai.selKamoku.removeAttribute("disabled");
+	        frmMeisai.txtHinmoku.removeAttribute("disabled");
+	        frmMeisai.txtSuryo.removeAttribute("disabled");
+	        frmMeisai.txtKingaku.removeAttribute("disabled");
+	    }
 	}else{
 			
-		//複数行時
-		frmMeisai.selKamoku[vIdx].disabled = vBln;
-		frmMeisai.txtHinmoku[vIdx].disabled = vBln;
-		frmMeisai.txtSuryo[vIdx].disabled = vBln;
-		frmMeisai.txtKingaku[vIdx].disabled = vBln;		
+	    //複数行時
+	    if (vBln){ 
+	        frmMeisai.selKamoku[vIdx].setAttribute("disabled", true);
+	        frmMeisai.txtHinmoku[vIdx].setAttribute("disabled", true);
+	        frmMeisai.txtSuryo[vIdx].setAttribute("disabled", true);
+	        frmMeisai.txtKingaku[vIdx].setAttribute("disabled", true);	
+	    }else{
+	        frmMeisai.selKamoku[vIdx].removeAttribute("disabled");
+	        frmMeisai.txtHinmoku[vIdx].removeAttribute("disabled");
+	        frmMeisai.txtSuryo[vIdx].removeAttribute("disabled");
+	        frmMeisai.txtKingaku[vIdx].removeAttribute("disabled");	
+	    }	
 	}
 }
 
@@ -802,17 +821,17 @@ end function
 Sub asMsgHTML(vErrMsg)
 '************************************************************************
 '*  関数名　　: Sub asMsgHTML() 
-'*  版数　　　: 001
 '*  機能概要　: DBエラー時 or 更新後のHTML文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2008/03/06 Ver 8.3.6 新規作成 by 大庭
+'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 
 	'HTML作成
 %>
-	<body onload="frmCommand.submit();"onUnload="parent.opener.parent.fraCommand.asjClkSearch();">
+	<body onload="frmCommand.submit();"onUnload="parent.opener.parent.fraCommand.asjClkSearch();CommandKakuteiOK();">
 
 	<center>
 	<table BORDER="0" CELLSPACING="0" CELLPADDING="0" align="center" height="80%" width="100%">

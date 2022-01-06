@@ -8,7 +8,8 @@
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2008/03/06 Ver 8.3.6 新規作成 by 大庭
-'*  更新履歴　　　: 2008/11/10 Ver 8.11.13 確定ボタン追加 by 北原
+'*  　　　　　　　: 2008/11/10 Ver 8.11.13 確定ボタン追加 by 北原
+'*  　　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 
 '************************************************************************
@@ -31,6 +32,10 @@
 <!--
 	history.forward(); 
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
 //コマンドボタン動作処理
 function kensakuimg1()
 {
@@ -44,7 +49,7 @@ document.kensakuimg.src="../images/kensakukaishi.gif";
 <% if (request("hidTenpoKbn")) = "1" then %>
 	function kakuteiimg1()
 	{
-		if (document.kakuteiimg.disabled==true){
+	    if (afIsEnabled(document.kakuteiimg)==false){
 			document.kakuteiimg.src="../images/kakutei_disable.gif";
 		}else{
 			document.kakuteiimg.src="../images/kakutei_on.gif";
@@ -52,7 +57,7 @@ document.kensakuimg.src="../images/kensakukaishi.gif";
 	}
 	function kakuteiimg2()
 	{
-		if (document.kakuteiimg.disabled==true){
+	    if (afIsEnabled(document.kakuteiimg)==false){
 			document.kakuteiimg.src="../images/kakutei_disable.gif";
 		}else{
 			document.kakuteiimg.src="../images/kakutei.gif";
@@ -87,16 +92,21 @@ document.topimg.src="../images/top.gif";
 //検索ボタン押下時
 function asjClkSearch(){
 
+    if (afIsEnabled(document.kensakuimg)==false) {return false};
+
 	//入力チェック
 	if(parent.fraList.afjNyuryokuChk()==false){return false};
 	
-	//表示件数クッキー保存
+    //検索ボタンのDisabled制御
+	kensakuimg.setAttribute("disabled", true);
+	kensakuimg.src="../images/kensakukaishi_disable.gif";
+
+    //表示件数クッキー保存
 	csSetCookie("DefaultKensu",parent.fraList.frmList.selHyoujiKensu.value);
-	
 	
 	//確定ボタンのDisabled制御解除
 	<% if (request("hidTenpoKbn")) = "1" then %>
-		document.kakuteiimg.disabled=false;
+		document.kakuteiimg.removeAttribute("disabled");
 		document.kakuteiimg.src="../images/kakutei.gif";
 	<% end if %>
 	
@@ -108,9 +118,15 @@ function asjClkSearch(){
 //確定ボタン押下時
 function asjClkKakutei(){
 
+    if (afIsEnabled(document.kakuteiimg)==false) {return false};
+
 	//入力チェック
 	if(parent.fraList.afjNyuryokuChk()==false){return false};
 	
+    //確定ボタンのDisabled制御
+	kakuteiimg.setAttribute("disabled", true);
+	kakuteiimg.src="../images/kakutei_disable.gif";
+
 	//表示件数クッキー保存
 	csSetCookie("DefaultKensu",parent.fraList.frmList.selHyoujiKensu.value);
 	

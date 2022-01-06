@@ -10,11 +10,11 @@
 <%
 '************************************************************************
 '*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: 明細画面を表示
 '*  備考　　　　　:
 '*  更新履歴　	  : 2008/03/04 Rev 8.3.4 新規作成  by 姫原
-'*  更新履歴      : 2009/10/01 Rev 9.10.1 一度も締めが行われていない場合、検索結果なしとなるバグ修正 by M.Iiduka
+'*  　　　　      : 2009/10/01 Rev 9.10.1 一度も締めが行われていない場合、検索結果なしとなるバグ修正 by M.Iiduka
+'*  　　　　      : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
@@ -28,10 +28,17 @@
 <!--
 function asOn()
 {
-	parent.fraCommand.koushinimg.disabled=false;
+    parent.fraCommand.koushinimg.removeAttribute("disabled");
 	parent.fraCommand.koushinimg1();
 	parent.fraCommand.koushinimg.onMouseOver="parent.fraCommand.koushinimg1();"
 	parent.fraCommand.koushinimg.onMouseOut="parent.fraCommand.koushinimg2();"
+}
+
+//検索ボタン使用不可解除
+function CommandRedrawOK()
+{
+    parent.fraCommand.kensakuimg.removeAttribute("disabled");
+    parent.fraCommand.kensakuimg1();
 }
 
 function afKingakuKei(pIdx)
@@ -378,18 +385,23 @@ end function
 Sub asMeisaiHTML()
 '************************************************************************
 '*  関数名　　: Sub asMeisaiHTML() 
-'*  版数　　　: 001
 '*  機能概要　: 明細表示時のHTML文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2008/03/04 Rev 8.3.4 版数を001とする  by 姫原
+'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 
 Dim xIdx
 Dim apstrTirasiHani
 Dim xCurWk
 %>
+<script language="javascript">
+<!--
+    CommandRedrawOK();
+//-->
+</script>
 <body onload=asOn();>
 <% call cfChgNumToStr%>
 <% call cfChgStrToNum %>
@@ -684,12 +696,12 @@ end sub
 Sub asDisplayMsg(pMsgCd)
 '************************************************************************
 '*  関数名　　: asDisplayMsg() 
-'*  版数　　　: 1.0.0
 '*  機能概要　: ﾒｯｾｰｼﾞ表示HTML文作成
 '*  引数　　　: apintMsgCd:ﾒｯｾｰｼﾞCD
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2008/03/4 Rev 8.3.4 新規作成  by 姫原
+'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 Dim apstrMsg
 
@@ -712,9 +724,10 @@ Dim apstrMsg
 <link rel="StyleSheet" type="text/css" href="<% = GF_StyleSheet %>">
 <script Language="JavaScript">
 <!--
-	history.forward();
+    history.forward();
+    CommandRedrawOK();
 	parent.fraCommand.koushinimg.src="../images/koushin_disable.gif";
-	parent.fraCommand.koushinimg.disabled=true;
+	parent.fraCommand.koushinimg.setAttribute("disabled", true);
 //-->
 </script>
 </head>

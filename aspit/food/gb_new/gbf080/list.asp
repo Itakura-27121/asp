@@ -25,7 +25,13 @@
 <script Language="JavaScript">
 <!--
 	//ブラウザの戻るボタンを無効化
-	history.forward();
+    history.forward();
+
+    //検索ボタン使用不可解除
+    function CommandRedrawOK() {
+        parent.fraCommand.imgSearchimg.removeAttribute("disabled");
+        parent.fraCommand.imgSearchimg.src = "../images/kensakukaishi.gif";
+    }
 	
 function chkCheck()
 {
@@ -136,6 +142,14 @@ Dim apErrP
 	end if
 	'勤怠締F取得
 	if not asGetShimeF() then exit sub
+
+%>	
+<script language="javascript">
+<!--
+    CommandRedrawOK();
+//-->
+</script>
+<%
 	call asEditHTML
 	
 end sub
@@ -749,12 +763,12 @@ end function
 Sub asDisplayMsg(apintMsgCd)
 '************************************************************************
 '*  関数名　　: asDisplayMsg 
-'*  版数　　　: 001
 '*  機能概要　: ﾒｯｾｰｼﾞ文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　: 
 '*  更新履歴　: 2001/10/05 Ver 001 版数を001とする  by 山村
+'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 Dim apstrMsg
 
@@ -767,7 +781,12 @@ Dim apstrMsg
 		apstrMsg = "処理がタイムアウトになりました<br>時間をおいて再度実行してください"
 	end select
 	
-%>
+%>	
+<script language="javascript">
+<!--
+    CommandRedrawOK();
+//-->
+</script>
 <body>
 	<table width="100%" height="100%">
 	<tr><td align="center" valign="center">

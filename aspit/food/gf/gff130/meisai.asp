@@ -3,11 +3,11 @@
 <% 
 '************************************************************************
 '*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: 小口現金伝票の一覧を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2008/03/06 Ver 8.3.6 新規作成 by 大庭
-'*  更新履歴　　　: 2008/12/03 Ver 8.11.13 確定フラグの追加/金額桁数修正/店舗毎の締による修正 by 北原
+'*  　　　　　　　: 2008/12/03 Ver 8.11.13 確定フラグの追加/金額桁数修正/店舗毎の締による修正 by 北原
+'*  　　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -26,7 +26,12 @@
 
 <script Language="JavaScript">
 <!--
-	history.forward(); 
+    history.forward(); 
+    function CommandKakuteiOK()
+    {
+        parent.fraCommand.kakuteiimg.removeAttribute("disabled");
+        parent.fraCommand.kakuteiimg.src="../images/kakutei.gif";
+    }
 -->
 </script>
 </head>
@@ -86,6 +91,14 @@ sub Main()
 			if not afGetZandaka then exit sub
 			
 		end if
+
+%>
+<script language="javascript">
+<!--
+    CommandKakuteiOK();
+//-->
+</script>
+<%
 
 		'HTML文作成
 		call asEditHTML
@@ -645,18 +658,18 @@ end sub
 Sub asMsgHTML(apErrMsg)
 '************************************************************************
 '*  関数名　　: Sub asErrorHTML() 
-'*  版数　　　: 001
 '*  機能概要　: DBエラー時のHTML文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2008/03/06 Ver 8.3.6 新規作成 by 大庭
-'*  更新履歴　: 2008/11/12 Ver 8.11.13 確定フラグ追加による修正 by 北原
+'*  　　　　　: 2008/11/12 Ver 8.11.13 確定フラグ追加による修正 by 北原
+'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 
 	'HTML作成
 %>
-	<body onload="parent.fraList.frmListCommand.submit();">
+	<body onload="parent.fraList.frmListCommand.submit();CommandKakuteiOK();">
 
 	<center>
 	<table BORDER="0" CELLSPACING="0" CELLPADDING="0" align="center" height="80%" width="100%">

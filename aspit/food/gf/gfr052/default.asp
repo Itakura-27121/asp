@@ -1,5 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
+<!-- Revision 22.1.4 -->
 <%
 '************************************************************************
 '*  ファイル名	: default.asp
@@ -7,6 +8,7 @@
 '*  機能概要		: 初期画面を表示（FCザー機能）
 '*  備考			:
 '*  更新履歴　　　　: 2009/07/22 Rev 9.7.22 新規作成（FCｼﾞｰ・ｻﾞｰ対応） by 大庭
+'*  　　　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -17,7 +19,6 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 
 <html>
-<!-- Revision 9.7.22 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
