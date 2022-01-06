@@ -7,6 +7,7 @@
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2000/12/20 Ver 001 版数を001とする  by 志藤
+'*                : Rev 22.1.6 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 横尾
 '************************************************************************
 %>
 <%
@@ -31,6 +32,12 @@
 
 //ブラウザの戻るボタンを無効化
 history.forward();
+
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) 
+{
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
 
 //コマンドボタン動作処理
 function afKensakuimg1()
@@ -76,7 +83,24 @@ function asCloseSubwin()
 		parent.fraList.subWin.close();
 	}
 }
-
+function asOnClickSearch()
+{
+    
+    if(parent.fraList.afTaishobiChk()){
+        if (afIsEnabled(document.imgKensaku)) {
+            imgKensaku.setAttribute("disabled", true);
+            imgKensaku.src="../images/kensakukaishi_disable.gif";
+            
+            asCloseSubwin();
+            parent.fraList.document.frmSearch.submit();
+        }
+    }
+    else{
+        imgKensaku.removeAttribute("disabled");
+        imgKensaku.src="../images/kensakukaishi.gif";
+    }
+    
+}
 -->
 </script>
 
@@ -90,7 +114,7 @@ function asCloseSubwin()
 		<tr>
 			<!--検索ボタン(使用可)-->
 			<td NOWRAP ALIGN="center"><a href="#" target="_self" onMouseOver="afKensakuimg1()" onMouseOut="afKensakuimg2()">
-			<img SRC="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="if(parent.fraList.afTaishobiChk()){asCloseSubwin();parent.fraList.document.frmSearch.submit();}" border="0" WIDTH="90" HEIGHT="18"></td></a>
+			<img SRC="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="asOnClickSearch()" border="0" WIDTH="90" HEIGHT="18"></td></a>
 		</tr>
 		<tr>
 		    <!--ﾒﾆｭｰに戻るボタン(使用可)-->
