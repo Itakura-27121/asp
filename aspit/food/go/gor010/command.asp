@@ -8,6 +8,7 @@
 '*  機能概要        : コマンド画面を表示
 '*  備考            :
 '*  更新履歴        : 2006/08/09 Ver 6.8.9 新規作成  by T.Yoshimura
+'*                  : Rev 22.1.6 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 横尾
 '************************************************************************
 %>
 <%
@@ -27,30 +28,34 @@
 //ブラウザの戻るボタンを無効化
 history.forward();
 
-
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) 
+{
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
 //コマンドボタン動作処理
 function imgHakko1()
 {
-	if (imgHakko.disabled==false){
+    if (afIsEnabled(document.imgHakko)) {
 		document.imgHakko.src="../images/hakko_on.gif";
 	}
 }
 function imgHakko2()
 {
-	if (imgHakko.disabled==false){
-		document.imgHakko.src="../images/hakko.gif";
+    if (afIsEnabled(document.imgHakko)) {
+        document.imgHakko.src="../images/hakko.gif";
 	}
 }
 function imgSaihakko1()
 {
-	if (imgSaihakko.disabled==false){
-		document.imgSaihakko.src="../images/saihakko_on.gif";
+    if (afIsEnabled(document.imgSaihakko)) {
+        document.imgSaihakko.src="../images/saihakko_on.gif";
 	}
 }
 function imgSaihakko2()
 {
-	if (imgSaihakko.disabled==false){
-		document.imgSaihakko.src="../images/saihakko.gif";
+    if (afIsEnabled(document.imgSaihakko)) {
+        document.imgSaihakko.src="../images/saihakko.gif";
 	}
 }
 function afMenuimg1()
@@ -73,38 +78,42 @@ function afTopimg2()
 // 発行ボタン/再発行ボタンの有効化
 function asEnableButtons()
 {
-	imgHakko.disabled = false;
+    imgHakko.removeAttribute("disabled");
 	imgHakko.src = "../images/hakko.gif";
-	imgSaihakko.disabled = false;
+	imgSaihakko.removeAttribute("disabled");
 	imgSaihakko.src = "../images/saihakko.gif";
 }
 // 発行ボタン/再発行ボタンの無効化
 function asDisableButtons()
 {
-	imgHakko.disabled = true;
+    imgHakko.setAttribute("disabled", true);
 	imgHakko.src = "../images/hakko_disable.gif";
-	imgSaihakko.disabled = true;
+	imgSaihakko.setAttribute("disabled", true);
 	imgSaihakko.src = "../images/saihakko_disable.gif";
 }
 // 発行ボタンの処理
 function afHakko()
 {
-	if (parent.fraKensaku.afCheckCondition()) {
-		asDisableButtons();
-		parent.fraKensaku.afCloseSubWin();
-		parent.fraKensaku.document.frmKensaku.hidPhase.value = "9"
-		parent.fraKensaku.document.frmKensaku.submit();
-	}
+    if (afIsEnabled(document.imgHakko)) {
+        if (parent.fraKensaku.afCheckCondition()) {
+            asDisableButtons();
+            parent.fraKensaku.afCloseSubWin();
+            parent.fraKensaku.document.frmKensaku.hidPhase.value = "9"
+            parent.fraKensaku.document.frmKensaku.submit();
+        }
+    }
 }
 // 再発行ボタンの処理
 function afSaihakko()
 {
-	if (parent.fraKensaku.afCheckCondition()) {
-		asDisableButtons();
-		parent.fraKensaku.afCloseSubWin();
-		parent.fraKensaku.document.frmKensaku.hidPhase.value = "0"
-		parent.fraKensaku.document.frmKensaku.submit();
-	}
+    if (afIsEnabled(document.imgSaihakko)) {
+        if (parent.fraKensaku.afCheckCondition()) {
+            asDisableButtons();
+            parent.fraKensaku.afCloseSubWin();
+            parent.fraKensaku.document.frmKensaku.hidPhase.value = "0"
+            parent.fraKensaku.document.frmKensaku.submit();
+        }
+    }
 }
 //プログラム終了確認
 function afAskEnd()
