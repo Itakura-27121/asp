@@ -3,11 +3,11 @@
 <%
 '************************************************************************
 '*  ファイル名　  : n_command.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2008/03/06 Ver 8.3.6 　新規作成 by 大庭
-'*  更新履歴　　　: 2008/11/28 Ver 8.11.13 確定フラグの追加 by 北原
+'*  　　　　　　　: 2008/11/28 Ver 8.11.13 確定フラグの追加 by 北原
+'*  　　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 
 '************************************************************************
@@ -49,6 +49,11 @@
 <!--
 	history.forward(); 
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+	return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function asfKakuteimg1()
 {
@@ -71,11 +76,17 @@ document.tojiruimg.src="../images/tojiru.gif";
 //確定ボタン押下時
 function asjClkKakutei(){
 
+    if (afIsEnabled(document.kakuteiimg)==false) {return false};
+
 	//ヘッダー部入力チェック
 	if (parent.fraHeader_n.afjHeaderChk()==false){return false};
 	//明細部入力チェック
 	if (parent.fraMeisai_n.afjMeisaiChk() == false){return false};
 	
+    //確定ボタンのDisabled制御
+	kakuteiimg.setAttribute("disabled", true);
+	kakuteiimg.src="../images/kakutei_disable.gif";
+
 	//ヘッダー部のデータを明細部へ移動
 	parent.fraMeisai_n.frmMeisai.hidTenpoCd.value = parent.fraHeader_n.frmHeader.selTenpo.value;
 	parent.fraMeisai_n.frmMeisai.hidKounyuSaki.value = parent.fraHeader_n.frmHeader.txtKounyuSaki.value;

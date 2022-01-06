@@ -7,6 +7,7 @@
 '*  備考        :
 '*  更新履歴    : 2001/10/18 Ver 001 版数を001とする  by 宮城
 '*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -70,11 +71,17 @@ function afAskEnd()
 
 function afPreview()
 {
-	document.imgKensaku.src = "../images/preview_disable.gif"
-	document.imgKensaku.setAttribute("disabled", true);
+    if (afIsEnabled(document.imgKensaku)) {
+        if (parent.fraKensaku.afNengetuChk()) {
+            parent.fraKensaku.asSetCookie();
 
-	parent.fraKensaku.frmKensaku.action='../gfr030/crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
-	parent.fraKensaku.frmKensaku.submit();
+            document.imgKensaku.src = "../images/preview_disable.gif"
+            document.imgKensaku.setAttribute("disabled", true);
+
+            parent.fraKensaku.frmKensaku.action='../gfr030/crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
+            parent.fraKensaku.frmKensaku.submit();
+        }
+    }
 }
 -->
 </script>
@@ -93,8 +100,7 @@ function afPreview()
 		<!--プレビューボタン(使用可)-->
  		<tr><td nowrap align="center">
 			<a href="command.asp#" target="_self" onMouseOver="afPreview1()" onMouseOut="afPreview2()">
-			<img src="../images/preview.gif" name="imgKensaku" alt="プレビュー" 
-				onclick="if(parent.fraKensaku.afNengetuChk()){parent.fraKensaku.asSetCookie();afPreview();}" border="0" width="90" height="18"></a></td>
+			<img src="../images/preview.gif" name="imgKensaku" alt="プレビュー" onclick="afPreview();" border="0" width="90" height="18"></a></td>
 		</tr>
 
 		<!--ﾒﾆｭｰに戻るボタン(使用可)-->

@@ -13,6 +13,7 @@
 '*  備考        :
 '*  更新履歴    : 2008/03/12 Ver 8.3.12 新規作成 by 大庭
 '*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
@@ -71,6 +72,10 @@ function afAskEnd()
 //プレビューボタン押下時
 function afPreview()
 {	
+    if (afIsEnabled(document.imgKensaku) == false) {
+        return false;
+    }
+
 	//入力チェック
 	if (parent.fraKensaku.afjNyuryokuChk() == false) {
 		return false;

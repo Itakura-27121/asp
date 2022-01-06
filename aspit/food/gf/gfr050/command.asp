@@ -3,10 +3,10 @@
 <%
 '************************************************************************
 '*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/12/19 Ver 001 版数を001とする  by 田代
+'*  　　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -29,13 +29,13 @@ history.forward();
 //コマンドボタン動作処理
 function afPreviewimg1()
 {
-	if (imgPreview.disabled==false){
+    if (afIsEnabled(document.imgPreview)){
 		document.imgPreview.src="../images/preview_on.gif";
 	}
 }
 function afPreviewimg2()
 {
-	if (imgPreview.disabled==false){
+    if (afIsEnabled(document.imgPreview)){
 		document.imgPreview.src="../images/preview.gif";
 	}
 }
@@ -65,7 +65,7 @@ function afAskEnd()
 function afPreview()
 {
 	//if (parent.fraKensaku.afTaisyoChk()==false){return;}
-	imgPreview.disabled=true;
+    imgPreview.setAttribute("disabled", true);
 	imgPreview.src="../images/preview_disable.gif";
 	parent.fraList.frmSearch.action='../gfr050/crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
 	parent.fraList.frmSearch.submit();

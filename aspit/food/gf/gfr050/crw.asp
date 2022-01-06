@@ -3,11 +3,11 @@
 <%
 '************************************************************************
 '*  ファイル名	: default.asp
-'*  版数			: 001
 '*  機能概要		: 初期画面を表示
 '*  備考			:
-'*  更新履歴　　 : 2001/12/19 Ver 001 版数を001とする  by 田代
-'*  更新履歴　　　　: 2009/07/22 Rev 9.7.22 FCｼﾞｰ・ｻﾞｰ対応 by 大庭
+'*  更新履歴　　　　: 2001/12/19 Ver 001 版数を001とする  by 田代
+'*  　　　　　　　　: 2009/07/22 Rev 9.7.22 FCｼﾞｰ・ｻﾞｰ対応 by 大庭
+'*  　　　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -32,7 +32,7 @@ history.forward();
 
 //二重クリック防止
 function CommandReadrawOK(){
-	parent.fraCommand.imgPreview.disabled=false;
+    parent.fraCommand.imgPreview.removeAttribute("disabled");
 	parent.fraCommand.imgPreview.src="../images/preview.gif";
 
 }

@@ -1,15 +1,16 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
+<!-- Revision 22.1.4 -->
 <%
 '************************************************************************
 '*  ファイル名	: default.asp
-'*  版数			: 001
 '*  機能概要		: 初期画面を表示
 '*  備考			:
 '*  更新履歴　　　　: 2001/12/19 Ver 001 版数を001とする  by 田代
 '*  　　　　		: 2002/04/24 Rev 1.1.0 ①DLL名の定数化②帳票作成処理開始ﾒｯｾｰｼﾞ表示  by 中本
 '*  更新履歴　　　　: 2009/07/22 Rev 9.7.22 店舗検索機能追加　閉店店舗非表示対応 FCｼﾞｰ・ｻﾞｰ対応 by 大庭
 '*					: 2010/04/16 Rev 10.4.16 SVR対応 by oisi
+'*  　　　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -20,7 +21,6 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 
 <html>
-<!-- Revision 10.4.16 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

@@ -3,10 +3,10 @@
 <%
 '************************************************************************
 '*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2008/03/04 Ver 001 版数を001とする  by 姫原
+'*  　　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -26,6 +26,11 @@
 
 //ブラウザの戻るボタンを無効化
 history.forward();
+
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
 
 //コマンドボタン動作処理
 function kensakuimg1()
@@ -76,6 +81,26 @@ function AskEnd()
 	<% csAskEnd "小口現金入金入力" %>
 	return true;
 }
+function asOnClickKensaku()
+{
+    if (afIsEnabled(document.kensakuimg)) {
+        if (parent.fraKensaku.afKensakuChk()) {
+            kensakuimg.setAttribute("disabled", true);
+            kensakuimg.src="../images/kensakukaishi_disable.gif";
+            parent.fraKensaku.frmSearch.submit();
+        }
+    }
+}
+function asOnClickKoushin()
+{
+    if (afIsEnabled(document.koushinimg)) {
+        if (parent.fraMeisai.afKoushinChk()) {
+            koushinimg.setAttribute("disabled", true);
+            koushinimg.src="../images/koushin_disable.gif";
+            parent.fraMeisai.frmMeisai.submit();
+        }
+    }
+}
 -->
 </script>
 </head>
@@ -87,13 +112,13 @@ function AskEnd()
 			<!--検索ボタン-->
 			<td NOWRAP ALIGN="center">
 				<a href="command.asp#" target="_self" onMouseOver="" onMouseOut="">
-				<img SRC="../images/kensakukaishi.gif" name="kensakuimg" alt="検索" onclick="if(parent.fraKensaku.afKensakuChk()){parent.fraKensaku.frmSearch.submit();}" border="0" WIDTH="90" HEIGHT="18"></td></a>
+				<img SRC="../images/kensakukaishi.gif" name="kensakuimg" alt="検索" onclick="asOnClickKensaku();" border="0" WIDTH="90" HEIGHT="18"></td></a>
 		</tr>
 		<tr>
 			<!--更新ボタン-->
 			<td NOWRAP ALIGN="center">
 				<a href="command.asp#" target="_self" onMouseOver="" onMouseOut="">
-				<img SRC="../images/koushin.gif" name="koushinimg" alt="更新" onclick="if(parent.fraMeisai.afKoushinChk()){parent.fraMeisai.frmMeisai.submit();}" border="0" WIDTH="90" HEIGHT="18"></td></a>
+				<img SRC="../images/koushin.gif" name="koushinimg" alt="更新" onclick="asOnClickKoushin();" border="0" WIDTH="90" HEIGHT="18"></td></a>
 		</tr>
 		<tr>
 			<!--ﾒﾆｭｰに戻るボタン(使用可)-->

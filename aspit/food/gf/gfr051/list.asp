@@ -3,10 +3,10 @@
 <%
 '************************************************************************
 '*  ファイル名　  : list.asp
-'*  版数　　　　　: 002
 '*  機能概要　　　: 検索画面を表示（FCジー機能）
 '*  備考　　　　　:
 '*  更新履歴　　　: 2009/07/22 Rev 9.7.22 新規作成（FCｼﾞｰ・ｻﾞｰ対応） by 大庭
+'*  　　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -449,12 +449,12 @@ end function
 Sub asErrorHTML(apintError)
 '************************************************************************
 '*  関数名　　: Sub asErrorHTML() 
-'*  版数　　　: 001
 '*  機能概要　: エラーHTML文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2009/07/22 Rev 9.7.22 新規作成（FCｼﾞｰ・ｻﾞｰ対応） by 大庭
+'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 	<script Language="JavaScript">
@@ -490,9 +490,15 @@ function afGetYoubi_To()
 	return true;
 }
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //検索実行
 function afSearch()
 {
+    if (afIsEnabled(document.imgKensaku)==false){return;}
 
 	if (frmSearch.selTenpo[0].selected==true){
 		if (frmSearch.selTenpo.length<=1){
@@ -524,7 +530,7 @@ function afSearch()
 	if (afSysDateCompare()==false){return;}
 
 	//2重クリック防止
-	parent.fraCommand.imgPreview.disabled=true;
+	parent.fraCommand.imgPreview.setAttribute("disabled", true);
 	parent.fraCommand.imgPreview.src="../images/preview_disable.gif";
 	
 	frmSearch.submit();

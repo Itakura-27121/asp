@@ -376,12 +376,12 @@ end function
 Sub asErrorHTML(apintError)
 '************************************************************************
 '*  関数名　　: Sub asErrorHTML() 
-'*  版数　　　: 001
 '*  機能概要　: エラーHTML文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/12/19 Ver 001 版数を001とする  by 田代
+'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 	<script Language="JavaScript">
@@ -417,9 +417,16 @@ function afGetYoubi_To()
 	return true;
 }
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //検索実行
 function afSearch()
 {
+    if (afIsEnabled(document.imgKensaku)==false){return;}
+
 	//対象日付(From)の妥当性チェック
 	if (asChkDate(frmSearch.selYearFrom,frmSearch.selMonthFrom,frmSearch.selDayFrom)==false){return;}
 	//対象日付(To)の妥当性チェック
@@ -442,7 +449,7 @@ function afSearch()
 	//指定範囲のチェック
 	if (afSysDateCompare()==false){return;}
 
-	parent.fraCommand.imgPreview.disabled=true;
+	parent.fraCommand.imgPreview.setAttribute("disabled", true);
 	parent.fraCommand.imgPreview.src="../images/preview_disable.gif";
 	
 	frmSearch.submit();
