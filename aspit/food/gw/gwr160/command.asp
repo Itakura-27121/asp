@@ -13,6 +13,7 @@
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
 '*  更新履歴	 : 2007/12/20 Ver 001 版数を001とする  by 山村
+'*                : Rev 22.1.6 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 横尾
 '************************************************************************
 %>
 
@@ -27,15 +28,21 @@
 //ブラウザの戻るボタンを無効化
 history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj)
+{
+return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afPreviewimg1()
 {
-	if (imgPreview.disabled==false){
+    if (afIsEnabled(document.imgPreview)){
 		document.imgPreview.src="../images/preview_on.gif";}
 }
 function afPreviewimg2()
 {
-	if (imgPreview.disabled==false){
+    if (afIsEnabled(document.imgPreview)){
 		document.imgPreview.src="../images/preview.gif";}
 }
 function afMenuimg1()
@@ -65,27 +72,28 @@ function afAskEnd()
 	
 	return true;
 }
-
 function afPreview()
 {
 	if (parent.fraList.afChkSearch()==false){return;}
 
-	imgPreview.disabled=true;
-	imgPreview.src="../images/preview_disable.gif";
+	if (afIsEnabled(document.imgPreview)) {
+	    imgPreview.setAttribute("disabled", true);
+	    imgPreview.src="../images/preview_disable.gif";
 	
-	// クッキー保存
-	afSetCookie();
+	    // クッキー保存
+	    afSetCookie();
 	
-	// サブウィンドウを閉じる
-	parent.fraList.asWindowChk();
+	    // サブウィンドウを閉じる
+	    parent.fraList.asWindowChk();
 	
-	parent.fraList.document.frmSearch.action='crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
-	parent.fraList.document.frmSearch.submit();
+	    parent.fraList.document.frmSearch.action='crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
+	    parent.fraList.document.frmSearch.submit();
+	}
 }
 
 // ﾌﾟﾚﾋﾞｭｰﾎﾞﾀﾝ使用可
 function asEnablePreviewButton(){
-	imgPreview.disabled=false;
+    imgPreview.setAttribute("disabled", true);
 	imgPreview.src="../images/preview.gif";
 }
 
