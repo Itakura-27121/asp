@@ -207,7 +207,7 @@ bordercolordark="<% = GC_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = GC_TAB
 	<td bgcolor="<% = GC_TABLE_TITLE %>" width="80px" nowrap>
 		<font color="white">’÷“ú</font></td>
 	<td bgcolor="<% = GC_TABLE_FIELD %>" width="230px" nowrap>
-	<select name="selYear" style="WIDTH: 50px" onchange="csGetDayname();">
+	<select name="selYear" style="WIDTH: 55px" onchange="csGetDayname();">
 	<option value="<% = cint(left(cfSetDatetime(),4))-1 %>"><% = cint(left(cfSetDatetime(),4))-1 %></option>
 	<option selected value="<% = cint(left(cfSetDatetime(),4)) %>"><% = cint(left(cfSetDatetime(),4)) %></option>
 	</select>”N

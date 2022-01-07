@@ -6,6 +6,7 @@
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/10/18 Ver 001 版数を001とする  by 志藤
+'*  　　　　      : Rev 22.1.5 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 川上
 '************************************************************************
 
 '************************************************************************
@@ -31,6 +32,10 @@ dim apintPhase
 <link rel="StyleSheet" type="text/css" href="<% = GC_STYLESHEET %>">
 <script Language="JavaScript">
 <!--
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
 //コマンドボタン動作処理
 function imgKensaku1()
 {
@@ -81,17 +86,26 @@ function afAskEnd()
 //検索開始
 function KensakuKaishi()
 {
-	parent.fraList.Kensaku();
+    if (afIsEnabled(document.imgKensaku)) {
+        imgKensaku.setAttribute("disabled", true);
+        parent.fraList.Kensaku();
+    }
 }
 //データ更新開始
 function KoushinKaishi()
 {
-		parent.fraMeisai.Koushin();
+    if (afIsEnabled(document.imgKensaku)) {
+        imgKensaku.setAttribute("disabled", true);
+        parent.fraMeisai.Koushin();
+    }
 }
 //発行開始
 function HakkoKaishi()
 {
-	parent.fraMeisai.Hakko();
+    if (afIsEnabled(document.imgKensaku)) {
+        imgKensaku.setAttribute("disabled", true);
+        parent.fraMeisai.Hakko();
+    }
 }
 history.forward();	//ブラウザの戻るボタンを無効化
 -->
