@@ -19,6 +19,7 @@
 '*              : Rev 11.9.8 部門取得時に終了日を見るように修正 by 神田
 '*              : Rev 11.12.8 単価洗替え対応 by 酒匂
 '*              : Rev 21.12.23 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
@@ -753,12 +754,12 @@ end function
 Sub asErrorHTML(apintError)
 '************************************************************************
 '*  関数名　　: Sub asErrorHTML() 
-'*  版数　　　: 001
 '*  機能概要　: エラーHTML文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2004/09/21Ver 001 版数を001とする  by 山村
+'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 	<script Language="JavaScript">
@@ -835,7 +836,7 @@ function afErrorChk()
 	//棚卸日の妥当性チェック
 	if (document.frmSearch.selYear.value == '0000'){
 		alert("日付の設定が誤っています");
-		if(document.frmSearch.selYear.disabled == false){
+		if(parent.fraCommand.afIsEnabled(document.frmSearch.selYear)){
 			document.frmSearch.selYear.focus();
 		}
 		return false;

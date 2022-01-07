@@ -7,6 +7,7 @@
 '*  更新履歴　　　: Rev 11.9.8 新規作成 by 神田
 '*				  : Rev 12.11.7 新iOS対応 by 高木
 '*                : Rev 20.1.22  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*                : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 
@@ -21,6 +22,7 @@ Sub asKensakuJavaScript()
 '*				: Rev 11.12.8 単価洗替え対応 by 酒匂
 '*				: Rev 12.11.7 新iOS対応(ﾊﾞｸﾞ修正) by 高木
 '*              : Rev 20.1.22  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -156,7 +158,7 @@ function afErrorChk()
 	//棚卸日の妥当性チェック
 	if (document.frmSearch.selYear.value == '0000'){
 		alert("日付の設定が誤っています");
-		if(document.frmSearch.selYear.disabled == false){
+		if(parent.fraCommand.afIsEnabled(document.frmSearch.selYear)){
 			document.frmSearch.selYear.focus();
 		}
 		return false;

@@ -11,6 +11,7 @@
 '*              : Rev 11.12.8 単価洗替え対応 by 酒匂
 '*              : Rev 14.9.26 ログインユーザーがアメイズの場合、月別総平均単価の計算方法をアメイズ仕様に変更 by 田坂
 '*              : Rev 21.12.23 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -134,6 +135,8 @@ function ajUpload()
 	if (afIsEnabled(document.imgUpLoad)) {
 		document.imgKoushin.setAttribute("disabled", true);
 		document.imgKoushin.src="../images/koushin_disable.gif";
+		document.imgUpLoad.setAttribute("disabled", true);
+		document.imgUpLoad.src="../images/upload_disable.gif";
 		frmUpLoad.submit();
 	}
 }

@@ -417,15 +417,10 @@ function afGetYoubi_To()
 	return true;
 }
 
-//ボタンが有効か否かの判定
-function afIsEnabled(obj) {
-    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
-}
-
 //検索実行
 function afSearch()
 {
-    if (afIsEnabled(document.imgKensaku)==false){return;}
+    if (parent.fraCommand.afIsEnabled(document.imgKensaku)==false){return;}
 
 	//対象日付(From)の妥当性チェック
 	if (asChkDate(frmSearch.selYearFrom,frmSearch.selMonthFrom,frmSearch.selDayFrom)==false){return;}
