@@ -1,12 +1,13 @@
-<%@ Language=VBScript %><% Option Explicit %>
+<%@ Language=VBScript %>
+<% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 明細画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2004/02/18 Ver 001 版数を001とする  by toho大森
-'*                : 2007/05/11 Rev7.5.11 発注条件指定へのボタン表示/非表示機能の追加対応
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 明細画面を表示
+'*  備考        :
+'*  更新履歴    : 2004/02/18 Ver 001 版数を001とする  by toho大森
+'*              : 2007/05/11 Rev7.5.11 発注条件指定へのボタン表示/非表示機能の追加対応
+'*              : Rev 22.1.7   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <%
@@ -254,13 +255,12 @@ end sub
 <% 
 sub asEditHTML()
 '************************************************************************
-'*  関数名　　: asEditHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 画面表示
-'*  引数　　　: なし
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2004/02/18 Ver 001 版数を001とする  by toho大森
+'*  関数名      : asEditHTML() 
+'*  機能概要    : 画面表示
+'*  引数        : なし
+'*  備考        :
+'*  更新履歴    : 2004/02/18 Ver 001 版数を001とする  by toho大森
+'*              : Rev 22.1.7   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xIdx		'カウンタ
 Dim xIdx2		'カウンタ
@@ -271,6 +271,15 @@ Dim apMenuID	'控メニューID
 Dim apChkID		'控メニューID(チェック用)
 Dim apOnFlg		'子メニュー使用フラグ
 
+Dim xUserAgent
+Dim xDivWidth
+Dim xCheckId
+    xUserAgent = LCase(Request.ServerVariables("HTTP_USER_AGENT"))
+    If InStr(xUserAgent, "msie") > 0 Or InStr(xUserAgent, "trident") > 0 Then
+        xDivWidth = "100%"
+    Else
+        xDivWidth = "calc(100% - 10px)"
+    End If
 %>
 <script language="JavaScript">
 <!--//
@@ -329,8 +338,8 @@ function afChecked(apMenuIdx, apChecked) {
 }
 //-->
 </script>
-<body OnLoad="CommandRedrawOK();">
-	<div id="Layer_Top" style="position:absolute; width:100%; height:100%; z-index:1;top: 5px;">
+<body OnLoad="CommandRedrawOK();" style="margin: 5px 0px;">
+	<div id="Layer_Top" style="position:absolute; width:100%; height:100%; z-index:1;top: 5px; padding: 0 5px;">
 	<table width="30%"BORDER="1" CELLSPACING="1" CELLPADDING="2" 
 	 bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>" 
 	 bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>" 
@@ -341,6 +350,7 @@ function afChecked(apMenuIdx, apChecked) {
 		<td colspan="3" nowrap bgcolor="<% = MASTER_TABLE_FIELD %>" height="12px" width="100px">
 			<% = agstrUserID %></td></tr>
 	</table></div>
+	<div id="Layer_Bottom" style="position:absolute; width:<%=xDivWidth%>; height:90%; overflow: auto;z-index:1; top: 35px; padding: 0 5px;">
 <%
 	apMenuID=0
 	xMenuIdx=0
@@ -354,7 +364,6 @@ function afChecked(apMenuIdx, apChecked) {
 				Response.Flush 
 %>
 
-	<div id="Layer_Bottom" style="position:absolute; width:100%; height:90%; overflow: auto;z-index:1; top: 35px;">
 	<table width="100%" height="8" bordercolor=SaddleBrown border=0 CELLSPACING="0" CELLPADDING="0">
 	<form name="frmMenu" action="meisai.asp" method="post" target="fraMeisai">
 	<tr bgcolor=SaddleBrown nowrap height=25px>
@@ -389,16 +398,18 @@ function afChecked(apMenuIdx, apChecked) {
 			<td width=10px>
 <%	'タイトルが未設定の場合はチェックボックス非表示 
 	'子メニューのチェックボックスはNAME共通で配列とし、VALUEにメニュー合成コードを設定する。
-	'また、ユニークキー項目としてURLもNAME共通配列としPOSTする。→更新時はこの2つの値を利用。 %>
+	'また、ユニークキー項目としてURLもNAME共通配列としPOSTする。→更新時はこの2つの値を利用。 
+	xCheckId = "check_" & xIdx & "_" & xIdx2
+%>
 <%	if agstrMenuTitle(1,xIdx) <> "" then	%>
 <%		if isnull(agstrMenuTitle(8,xIdx)) = true then	%>
 				<!-- 現在使用中のメニューの表示 -->
-				<input type="checkbox" name="check" value="<%=agstrMenuTitle(0,xIdx)%>"
+				<input type="checkbox" name="check" value="<%=agstrMenuTitle(0,xIdx)%>" id="<%= xCheckId %>"
 					onclick="afChecked(<%=xSMenuIdx%>, check[<%=xSMenuIdx%>].checked);" checked>
 				<input type="hidden" name="hidMid" value="">
 <%		else	%>
 				<!-- 未使用となっているメニューの表示 -->
-				<input type="checkbox" name="check" value="<%=agstrMenuTitle(0,xIdx)%>"
+				<input type="checkbox" name="check" value="<%=agstrMenuTitle(0,xIdx)%>" id="<%= xCheckId %>"
 					onclick="afChecked(<%=xSMenuIdx%>, check[<%=xSMenuIdx%>].checked);">
 				<input type="hidden" name="hidMid" value="<%=agstrMenuTitle(0,xIdx)%>">
 <%		end if	%>
@@ -413,7 +424,7 @@ function afChecked(apMenuIdx, apChecked) {
 <%	end if	%>
 			</td>
 			<td>
-				<font color="black"><%=agstrMenuTitle(1,xIdx)%></font>
+				<label for="<%= xCheckId %>" style="color:black"><%=agstrMenuTitle(1,xIdx)%></label>
 				<input type="hidden" name="hidTitle" value="<%= agstrMenuTitle(1, xIdx)%>">
 			</td>
 		</tr></table></td>
