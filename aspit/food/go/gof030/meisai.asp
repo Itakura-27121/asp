@@ -3,11 +3,11 @@
 
 <%
 '************************************************************************
-'*  ファイル名      : meisai.asp
-'*  版数            : 001
-'*  機能概要        : 検索結果表示
-'*  備考            :
-'*  更新履歴        : 2006/08/30 Ver 6.8.30 新規作成  by T.Yoshimura
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 検索結果表示
+'*  備考        :
+'*  更新履歴    : 2006/08/30 Ver 6.8.30 新規作成  by T.Yoshimura
+'*              : Rev 22.1.7   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <%
@@ -209,12 +209,11 @@ End Sub
 Sub asMakeHTML
 '************************************************************************
 '*  関数名      : Sub asMakeHTML()
-'*  版数        : 001
 '*  機能概要    : HTML作成処理
 '*  引数        : 無し
-'*  戻り値      : 無し
 '*  備考        :
 '*  更新履歴    : 2006/08/30 Ver 6.8.30 新規作成  by T.Yoshimura
+'*              : Rev 22.1.7   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xPage			'現在ページ
 Dim xPageMax		'総ページ数
@@ -381,7 +380,7 @@ function afCloseSubWin()
 			<td ALIGN="center" WIDTH="100px">
 				<font color="white">請求予定額</font>
 			</td>
-			<td ALIGN="center" WIDTH="40px">
+			<td ALIGN="center" WIDTH="45px">
 				<font color="white">買掛締</font>
 			</td>
 		</tr>
@@ -396,14 +395,16 @@ function afCloseSubWin()
 		 BORDERCOLOR="<% = GO_TABLE_BORDERCOLOR %>"
 		 BORDERCOLORDARK="<% = GO_TABLE_BORDERCOLORDARK %>"
 		 BORDERCOLORLIGHT="<% = GO_TABLE_BORDERCOLORLIGHT %>">
-		<colgroup ALIGN="center" WIDTH="30px"></colgroup>
-		<colgroup ALIGN="center" WIDTH="30px"></colgroup>
-		<colgroup ALIGN="right" WIDTH="75px"></colgroup>
-		<colgroup ALIGN="right" WIDTH="75px"></colgroup>
-		<colgroup ALIGN="left"></colgroup>
-		<colgroup ALIGN="right" WIDTH="75px"></colgroup>
-		<colgroup ALIGN="right" WIDTH="100px"></colgroup>
-		<colgroup ALIGN="center" WIDTH="40px"></colgroup>
+		<colgroup>
+    		<col ALIGN="center"></col>
+    		<col ALIGN="center"></col>
+    		<col ALIGN="right"></col>
+    		<col ALIGN="right"></col>
+    		<col ALIGN="left"></col>
+    		<col ALIGN="right"></col>
+    		<col ALIGN="right"></col>
+    		<col ALIGN="center"></col>
+		</colgroup>
 <%
 	For xIdx = 0 To UBound(agSeikyuTbl,2)
 		xSeikyushoNo = Trim(agSeikyuTbl(IDX_SEIKYUSHONO, xIdx))
@@ -418,7 +419,7 @@ function afCloseSubWin()
 			xColor = GO_TABLE_SUBFIELD
 		End If
 %>		<tr height="23px" BGCOLOR="<% = xColor %>">
-			<td><!--発行-->
+			<td WIDTH="30px"><!--発行-->
 				<%
 		If agSeikyuTbl(IDX_SEIKYUHAKKOU, xIdx) = "1" Then
 			Response.Write "済"	'発行済み
@@ -427,7 +428,7 @@ function afCloseSubWin()
 		End If
 				%>
 			</td>
-			<td><!--処理-->
+			<td WIDTH="30px"><!--処理-->
 				<%
 		If agSeikyuTbl(IDX_SHIMEKUBUN, xIdx) = "1" Then
 			xTempStr = "済"		'確定済み
@@ -448,7 +449,7 @@ function afCloseSubWin()
 		Response.Write xTempStr
 				%>
 			</td>
-			<td><!--請求書番号-->
+			<td WIDTH="75px"><!--請求書番号-->
 				<%
 		If xSeikyushoNo = 0 Then
 			xTempStr = "<input type=""hidden"" name=""hidSeikyu"" value=""0"">"
@@ -463,17 +464,17 @@ function afCloseSubWin()
 		Response.Write xTempStr
 				%>
 			</td>
-			<td><!--企業ｺｰﾄﾞ-->
+			<td WIDTH="75px"><!--企業ｺｰﾄﾞ-->
 				<% =agSeikyuTbl(IDX_SEIKYUKIGYOCD, xIdx) %>
 				<input type="hidden" name="hidKigyo" value="<%=agSeikyuTbl(IDX_SEIKYUKIGYOCD, xIdx)%>">
 			</td>
 			<td><!--名称-->
 				<% =agSeikyuTbl(IDX_SEIKYUKIGYONM, xIdx) %>
 			</td>
-			<td><!--店舗数-->
+			<td WIDTH="75px"><!--店舗数-->
 				<% =agSeikyuTbl(IDX_TENPOKENSUU, xIdx) %>
 			</td>
-			<td><!--請求予定額-->
+			<td WIDTH="100px"><!--請求予定額-->
 				<%
 		If xSeikyuGaku = "" Then
 			xTempStr = "&nbsp;"
@@ -487,7 +488,7 @@ function afCloseSubWin()
 		Response.Write xTempStr
 				%>
 			</td>
-			<td><!--買掛締-->
+			<td WIDTH="45px"><!--買掛締-->
 				<%
 		If agSeikyuTbl(IDX_FLG_KAIKAKE, xIdx) = "1" Then
 			Response.Write "済"
