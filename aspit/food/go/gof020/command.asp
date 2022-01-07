@@ -14,6 +14,7 @@
 '*  更新履歴    : 2000/02/20 Ver 001 版数を001とする  by 林田
 '*              : 2005/01/18 Ver 002 DL/UL機能の追加  by 元野
 '*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
+'*              : Rev 22.1.7 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 横尾
 '************************************************************************
 %>
 
@@ -77,9 +78,43 @@ function afErrChk()
 
 function asKensakuChk()
 {
-	if(afErrChk()){
-		parent.fraList.document.frmSearch.submit();
-	}
+    if (afIsEnabled(document.imgKensaku)) {
+        imgKensaku.setAttribute("disabled", true);
+        imgKensaku.src="../images/kensakukaishi_disable.gif";
+
+        if(afErrChk()){
+            parent.fraList.document.frmSearch.submit();
+        }
+        else{
+            imgKensaku.removeAttribute("disabled");
+            imgKensaku.src="../images/kensakukaishi.gif";
+        }
+    }
+    else{
+        imgKensaku.removeAttribute("disabled");
+        imgKensaku.src="../images/kensakukaishi.gif";
+    }
+}
+
+function asOnClickKoushin()
+{
+    if (afIsEnabled(document.imgKousin)) {
+        imgKousin.setAttribute("disabled", true);
+        imgKousin.src="../images/koushin_disable.gif";
+
+        if(parent.fraMeisai.afCheckData()== true){
+            parent.fraMeisai.document.frmAction.hidPhaseFlg.value=3;
+            parent.fraMeisai.document.frmAction.submit();
+        }
+        else{
+            imgKousin.removeAttribute("disabled");
+            imgKousin.src="../images/koushin.gif";
+        }
+    }
+    else{
+        imgKousin.removeAttribute("disabled");
+        imgKousin.src="../images/koushin.gif";
+    }
 }
 
 //終了MSG
@@ -101,7 +136,7 @@ function askEnd()
 		<tr><td NOWRAP ALIGN="center"><a href="command.asp#" target="_self" onMouseOver="afKensakuimg1()" onMouseOut="afKensakuimg2()">
 			<img SRC="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" border="0" WIDTH="90" HEIGHT="18" onclick="asKensakuChk();"></a></td></tr>
 		<tr><td NOWRAP ALIGN="center"><a href="command.asp#" target="_self" onMouseOver="afKousinimg1()" onMouseOut="afKousinimg2()">
-			<img SRC="../images/koushin_disable.gif" name="imgKousin" alt="更新" border="0" WIDTH="90" HEIGHT="18" onclick="if(parent.fraMeisai.afCheckData()== true){parent.fraMeisai.document.frmAction.hidPhaseFlg.value=3;parent.fraMeisai.document.frmAction.submit();}" disabled></a></td></tr>
+			<img SRC="../images/koushin_disable.gif" name="imgKousin" alt="更新" border="0" WIDTH="90" HEIGHT="18" onclick="asOnClickKoushin()" disabled></a></td></tr>
 		<tr><td NOWRAP ALIGN="center"><a href="command.asp#" target="_self" onMouseOver="afMenuimg1()" onMouseOut="afMenuimg2()">
 			<img SRC="../images/menu.gif" name="imgMenu" alt="ﾒﾆｭｰに戻る" border="0" WIDTH="90" HEIGHT="18" onclick="if(askEnd()){frmMenu.submit();}"></a></td></tr>
 		<tr><td NOWRAP ALIGN="center"><a href="command.asp#" target="_self" onMouseOver="afTopimg1()" onMouseOut="afTopimg2()">
