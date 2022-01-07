@@ -16,6 +16,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 11.10.20 締制御されているラベル項目に対してシフト反映のバグ修正(社員とPAとで制御が異なる) by M.Iiduka
 '*              : Rev 12.10.27 時間は小数第3位で四捨五入するように修正 by 神田
 '*              : Rev 21.12.14 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
+'*              : Rev 22.1.7   No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 %>
 <%
@@ -1457,6 +1458,7 @@ Sub asEditHTML_ERROR()
 '*              : Rev 10.10.6  ｴﾗｰ時背景色変更 by 神田
 '*              : Rev 11.9.5   勤怠応援先人件費対応 by 橋本
 '*              : Rev 21.11.26 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
+'*              : Rev 22.1.7   No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 Dim apintIdx	'ﾙｰﾌﾟｶｳﾝﾀ
 Dim apintWidth	'ﾃｰﾌﾞﾙｾﾙ幅
@@ -1603,7 +1605,7 @@ Dim xDefaultBGColor     '正常時の背景色
 			</td>
 			<td width="14px" align="center" rowspan="2"><%=agstrInf(3,apintIdx)%></td>
 			<td width="44px" rowspan="2">
-				<input type="<%=apstrTextPty%>" id="txtKinmKbn<%=apintIdx%>" name="txtKinmKbn" style="width:14px; text-align:right;"
+				<input type="<%=apstrTextPty%>" id="txtKinmKbn<%=apintIdx%>" name="txtKinmKbn" style="width:14px; text-align:center; padding:1px 0;"
 				 onblur="afKinmuKbn(this.value,<%=apintIdx%>);frmCommand.hidLine.value=<%=apintIdx%>;"
 			     value="<%=agstrInf(4,apintIdx)%>"
 			     maxlength="1" onfocus="this.focus();if(frmCommand.hidLine.value!=<%=apintIdx%>){afSaikeisan(frmCommand.hidLine.value);}"><font id="idKbn"><%=agstrKinmKbn(cint(agstrInf(4,apintIdx)))%></font>
@@ -2077,6 +2079,7 @@ Sub asCommonHTML()
 '*              : Rev 11.9.5   勤怠応援先人件費対応 by 橋本
 '*              : Rev 11.10.20 締制御されているラベル項目に対してシフト反映のバグ修正(社員とPAとで制御が異なる) by M.Iiduka
 '*              : Rev 21.11.26 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
+'*              : Rev 22.1.7   No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 Dim apintIdx			'ﾙｰﾌﾟｶｳﾝﾀ
 Dim apintIdx2			'ﾙｰﾌﾟｶｳﾝﾀ2
@@ -2202,7 +2205,7 @@ Const KIRISUTE = 1
 			<td width="*"><%=agstrInf(1,apintIdx)%></td><%'氏名'%>
 			<td width="15px" align="center"><%=agstrInf(2,apintIdx)%></td><%'従業員区分'%>
 			<td width="47px"><%'勤務区分'%>
-				<input type="<%=apstrTextPty%>" id="txtKinmKbn<%=apintIdx%>" name="txtKinmKbn" style="width:14px; text-align:right;<%If agblnShiftData Then Response.Write "color:red" End If %>"
+				<input type="<%=apstrTextPty%>" id="txtKinmKbn<%=apintIdx%>" name="txtKinmKbn" style="width:14px; text-align:center; padding:1px 0;<%If agblnShiftData Then Response.Write "color:red" End If %>"
 				 onblur="afKinmuKbn(this.value,<%=apintIdx%>);frmCommand.hidLine.value=<%=apintIdx%>;" 
 				 value="<%If agblnShiftData Then Response.Write(agArrDispShiftData(1,agShiftIdx)) Else  Response.Write(agstrInf(3,apintIdx)) End If%>"
 				 maxlength="1" onfocus="this.focus();if(frmCommand.hidLine.value!=<%=apintIdx%>){afSaikeisan(frmCommand.hidLine.value);}"><font id="idKbn"><%If agblnShiftData Then Response.Write(agstrKinmKbn(Cint(agArrDispShiftData(1,agShiftIdx)))) Else Response.Write(agstrKinmKbn(cint(agstrInf(3,apintIdx)))) End If%></font>
@@ -2273,7 +2276,7 @@ Const KIRISUTE = 1
 				<input type="hidden" name="hidWorkDate" value="<%=agstrInf(21,apintIdx)%>"></td>
 			<td width="22px" align="center"><%=agstrInf(1,apintIdx)%></td><%'曜日'%>
 			<td width="50px"><%'勤務区分'%>
-				<input type="<%=apstrTextPty%>" id="txtKinmKbn<%=apintIdx%>"name="txtKinmKbn" style="width:14px; text-align:right;<%If agblnShiftData Then Response.Write "color:red" End If %>"
+				<input type="<%=apstrTextPty%>" id="txtKinmKbn<%=apintIdx%>" name="txtKinmKbn" style="width:14px; text-align:center; padding:1px 0;<%If agblnShiftData Then Response.Write "color:red" End If %>"
 				 onblur="afKinmuKbn(this.value,<%=apintIdx%>);frmCommand.hidLine.value=<%=apintIdx%>;" 
 				 value="<% If agblnShiftData Then Response.Write(agArrDispShiftData(1,agShiftIdx)) Else Response.Write(agstrInf(2,apintIdx)) End If%>"
 				 maxlength="1" onfocus="this.focus();if(frmCommand.hidLine.value!=<%=apintIdx%>){afSaikeisan(frmCommand.hidLine.value);}">
