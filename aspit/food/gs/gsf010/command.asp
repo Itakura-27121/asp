@@ -42,11 +42,15 @@ function afIsEnabled(obj)
 //コマンドボタン動作処理
 function afKensakuimg1()
 {
-document.imgKensaku.src="../images/kensakukaishi_on.gif";
+    if (afIsEnabled(document.imgKensaku)) {
+        document.imgKensaku.src="../images/kensakukaishi_on.gif";
+    }
 }
 function afKensakuimg2()
 {
-document.imgKensaku.src="../images/kensakukaishi.gif";
+    if (afIsEnabled(document.imgKensaku)) {
+        document.imgKensaku.src="../images/kensakukaishi.gif";
+    }
 }
 function afMenuimg1()
 {
