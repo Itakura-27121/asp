@@ -109,6 +109,8 @@ function KoushinKaishi()
     if (afIsEnabled(document.imgKoushin)) {
         imgKoushin.setAttribute("disabled", true);
         parent.fraMeisai.Koushin();
+    } else {
+        imgKoushin.removeAttribute("disabled");
     }
 }
 //発行開始
@@ -117,6 +119,8 @@ function HakkoKaishi()
     if (afIsEnabled(document.imgHakko)) {
         imgHakko.setAttribute("disabled", true);
         parent.fraMeisai.Hakko();
+    } else { 
+        imgHakko.removeAttribute("disabled");
     }
 }
 history.forward();	//ブラウザの戻るボタンを無効化
