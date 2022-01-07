@@ -9,13 +9,13 @@
 <%
 '************************************************************************
 '*  ファイル名　  : list.asp
-'*  版数　　　　　: 004
 '*  機能概要　　　: 発注分類マスタの検索画面を作成
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/03/09 Ver 001 版数を001とする  by 田中
 '*				  : 2001/04/17 Ver 002 METAﾀｸﾞの位置変更　by 林田
 '*				  : 2001/04/20 Ver 003 店舗・本部の切り分けによる修正　by 大谷
 '*				  : 2001/11/14 Ver 004 業態によるｵｰﾀﾞｰﾌﾞｯｸ登録を可能に  by 高松
+'*				  : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
@@ -61,6 +61,12 @@ function asDataSend(apintTenpoCd,apintHattyuBunruiCd,apintJyokenKbn,apintKigyoCd
 	frmMeisai.hidHattyuBunruiCd.value = apintHattyuBunruiCd;
 	frmMeisai.hidJyokenKbn.value = apintJyokenKbn;
 	frmMeisai.hidKigyoCd.value = apintKigyoCd;
+}
+//検索ボタン使用不可解除
+function CommandRedrawOK()
+{
+    parent.fraCommand.imgKensakuimg.removeAttribute("disabled");
+    parent.fraCommand.imgKensakuimg.src="../images/kensaku.gif";
 }
 -->
 </script>
@@ -686,7 +692,6 @@ end sub
 Sub asEditHTML_TenpoM()
 '************************************************************************
 '*  関数名　　: Sub asEditHTML_TenpoM() 
-'*  版数　　　: 003
 '*  機能概要　: 店舗CD表示HTML文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
@@ -694,6 +699,7 @@ Sub asEditHTML_TenpoM()
 '*  更新履歴　: 2001/03/09 Ver 001 版数を001とする  by 田中
 '*  　　　　　: 2001/11/14 Ver 002 業態によるｵｰﾀﾞｰﾌﾞｯｸ登録を可能に  by 高松
 '*  　　　　　: 2002/01/21 Ver 003 企業の"選択なし"を不可に  by 高松
+'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************	
 	Dim apintIdx	'ループカウンタ
 	
@@ -718,7 +724,7 @@ Sub asEditHTML_TenpoM()
 	'検索結果データ表示
 	%>
 	<center>
-	<body onload="document.frmMeisai.selHyoujiKensuList.focus();afInnerHTML();">
+	<body onload="document.frmMeisai.selHyoujiKensuList.focus();afInnerHTML();CommandRedrawOK();">
 	<form action="list.asp" method="post" name="frmMeisai" target="fraList" onsubmit="return false">
 	<input type="hidden" name="hidKensakuHoukou" value="0">
 	<input type="hidden" name="hidRcdNumber" value="0">
@@ -819,13 +825,13 @@ end sub
 Sub asNullHTML_TenpoM()
 '************************************************************************
 '*  関数名　　: Sub asNullHTML_TenpoM() 
-'*  版数　　　: 002
 '*  機能概要　: 検索データ無し時のHTML文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/03/09 Ver 001 版数を001とする  by 田中
 '*  　　　　　: 2001/11/14 Ver 002 業態によるｵｰﾀﾞｰﾌﾞｯｸ登録を可能に  by 高松
+'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************	
 	
 	'HTML作成
@@ -844,7 +850,7 @@ Sub asNullHTML_TenpoM()
 	}
 	-->
 	</script>
-	<body onload="afTenpoM_NONE_HTML();">
+	<body onload="afTenpoM_NONE_HTML();CommandRedrawOK();">
 	</body>
 	</html>
 	<%
@@ -855,12 +861,12 @@ end sub
 Sub asErrorHTML_TenpoM()
 '************************************************************************
 '*  関数名　　: Sub asErrorHTML_TenpoM() 
-'*  版数　　　: 001
 '*  機能概要　: Dbエラー時のHTML文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/03/09 Ver 001 版数を001とする  by 田中
+'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 
 	'HTML作成
@@ -873,7 +879,7 @@ Sub asErrorHTML_TenpoM()
 	}
 	-->
 	</script>
-	<body onload="afTenpoM_ERROR_HTML();">
+	<body onload="afTenpoM_ERROR_HTML();CommandRedrawOK();">
 	</body>
 	</html>
 <%	

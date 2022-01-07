@@ -7,6 +7,7 @@
 '*  更新履歴    : 2004/08/09 Ver 001 版数を001とする  by toho大森
 '*              : Rev 13.5.09 オーダーブック自動生成対応 by sato
 '*              : Rev 21.10.26 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -223,6 +224,7 @@ Sub asKakuninHTML()
 '*  更新履歴    : 2004/08/09 Ver 001 版数を001とする  by toho大森
 '*              : 2009/11/20 Rev.9.11.20 閉店非表示対応 by 池松
 '*              : Rev 21.10.26 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 	Dim xMoto()  
 	Dim xSaki()  
@@ -371,7 +373,7 @@ Sub asKakuninHTML()
 	
 	'HTML作成
 %>
-	<body onload="parent.fraCopyKensaku.frmCopy.button1.disabled=false;">
+	<body onload="parent.fraCopyKensaku.frmCopy.button1.removeAttribute("disabled");">
 	<form id=form1 name="frmUpd" action="copy3.asp?hidPhase=1" method="POST" target="_self">
 	<center>
 	<table border="0" cellspacing="0" cellpadding="0" align="center" height="100%" width="100%">
@@ -520,12 +522,12 @@ end sub%>
 Sub asErrorHTML()
 '************************************************************************
 '*  関数名　　: Sub asErrorHTML() 
-'*  版数　　　: 001
 '*  機能概要　: エラー＆終了時HTML文作成
 '*  引数　　　: 
 '*  戻り値　　: 
 '*  備考　　　:
 '*  更新履歴　: 2004/08/09 Ver 001 版数を001とする  by toho大森
+'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 	Dim apstrMsg  'エラーメッセージ
 	
@@ -546,7 +548,7 @@ Sub asErrorHTML()
 	
 	%>
 	
-	<body onload="parent.fraCopyKensaku.frmCopy.button1.disabled=false;">
+	<body onload="parent.fraCopyKensaku.frmCopy.button1.removeAttribute("disabled");">
 	<form>
 	<center>
 	<table border="0" cellspacing="0" cellpadding="0" align="center" height="100%" width="100%">
