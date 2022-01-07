@@ -36,6 +36,7 @@
 '*  備考        : 
 '*  更新履歴    : Rev 13.10.4 新規作成 by森川
 '*              : Rev 19.9.6  No.19_023 棚卸記入表が出力できない条件の改善(s-917) (発注分類初期値の説明レイヤ削除) by 藤本
+'*              : Rev 22.1.7   No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 	'■変数宣言
 	Dim P_CON_COL_TENPO_CD          		'店舗CD
@@ -2595,14 +2596,15 @@ Sub asCreateHtml_Settei_layer()
 '*  関数名      : Sub asCreateHtml_Settei_layer() 
 '*  機能概要    : 設定画面のHTMLを出力する
 '*  引数        : 無し
-'*  戻り値　　	: 無し
 '*  備考        :
 '*  更新履歴    : Rev 13.10.4 新規作成 by 森川
+'*              : Rev 22.1.7   No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
     Dim xintMaxCount        '検索条件部・表示件数
 	Dim xCokkieNM           '表示件数・クッキー名
     Dim xNum    			'入力コード・文字数
     Dim xNumpx  			'複数選択時入力コード・幅
+    Dim xWrapPx
     Dim xDisableFlg         'OB制御_仕入先・チェックボックス・活性／非活性
     
     Select Case apintSetteiMode
@@ -2610,14 +2612,17 @@ Sub asCreateHtml_Settei_layer()
         xCokkieNM = "DefaultCount_ShiireDispLayer"
         xNum = 8
         xNumpx = 83
+        xWrapPx = 100
     Case P_CON_SETTEI_LAYER_DISP_BUMON 
         xCokkieNM = "DefaultCount_BumonDispLayer"
         xNum = 4
         xNumpx = 55
+        xWrapPx = 72
     Case P_CON_SETTEI_LAYER_OBCTRL_SHIIRE
         xCokkieNM = "DefaultCount_OBCtrlLayer" 
         xNum = 8
         xNumpx = 83
+        xWrapPx = 100
         If xintTourokuMode = P_CON_TOUROKU_LAYER_OPEN_MODE_SHINKI And xTempSave_ExistFlg = P_CON_WK_DATA_NONE Then
             xDisableFlg = "disabled"
         Else
@@ -2634,14 +2639,10 @@ Sub asCreateHtml_Settei_layer()
     
         <%If apintSetteiMode <> P_CON_SETTEI_LAYER_OBCTRL_SHIIRE Then %>
             <br>
-            <table class="tbl_radius tbl_shadow tbl_border" style="width:400px; ">
-            <colgroup>
-	            <col width="150px">
-	            <col width="*">
-            </colgroup>
+            <table class="tbl_radius tbl_shadow tbl_border" style="width:400px;">
             <tr>
                 <%If xintHacchuBunruiTanni = P_CON_HB_TANNI_GYOTAI Then %>
-                    <td class="cell_header_search Tenpo_tmf410_SearchAreaOpenerSecond" nowrap>
+                    <td class="cell_header_search Tenpo_tmf410_SearchAreaOpenerSecond" width="120px">
 		                設定対象店舗
 		                <img src="<%=G_CON_IMG_ICON_SEARCH_GLASS%>" width="20px" height="20px" style="vertical-align: middle;">
 		                <input type="hidden" class="Id_SelectBox" value="idTenpoSelector_LayerSecond" />
@@ -2657,7 +2658,7 @@ Sub asCreateHtml_Settei_layer()
 		                <input type="hidden" id="idTenpoSelector_LayerSecond_ValueType"     value="<% = G_CON_TENPO_SELECT_VALUE_TYPE_INDEX %>">
 	                </td>
 	            <%Else %>
-	                <td class = "cell_header2">
+	                <td class = "cell_header2" width="120px">
                         設定対象店舗
                     </td>
                     <td class = "sub_cell_field">
@@ -2672,18 +2673,14 @@ Sub asCreateHtml_Settei_layer()
 
 
 <br>
-<table class="tbl_radius tbl_shadow tbl_border" style="width:700px;">
-<colgroup>
-	<col width="200px">
-	<col width="*">
-</colgroup>
+<table class="tbl_radius tbl_shadow tbl_border" style="width:720px;">
 <tr>
 	<td colspan = "2" class="search_cell_group_header cell_center">
 		表示条件
 	</td>
 </tr>
 <tr>
-	<td width="150px" class="cell_header2" >
+	<td width="120px" class="cell_header2" >
 		表示件数
 	</td>
 	<td class="cell_left sub_cell_field">
@@ -2701,7 +2698,7 @@ Sub asCreateHtml_Settei_layer()
     </td>
 </tr>
 <tr>
-		<td width="150px" class="cell_header2" nowrap>
+		<td width="120px" class="cell_header2" nowrap>
 		<%If apintSetteiMode = P_CON_SETTEI_LAYER_DISP_BUMON Then %>
 		    部門コード
 		<%Else %>
@@ -2709,7 +2706,7 @@ Sub asCreateHtml_Settei_layer()
 	    <%End If %>
 		</td>
 		<td class="sub_cell_field" nowrap>
-		    <div style="width:auto;" class="left">
+		    <div style="min-width:<%=xWrapPx%>px;" class="left">
 		        <textarea name="txtInputCD" id="idtxtInputCD" class ="textbox_multiple" style="width:<%=xNumpx%>px; text-align: right; ime-mode: disabled; display: none;" rows = "3"></textarea>
 			    <input type="text" name="txtInputCD_F" id="idtxtInputCD_F" class="textbox_from txtNum<%=xNum + 3 %>" style="text-align: right;" maxlength="<%=xNum %>">
 			</div>
@@ -2729,7 +2726,7 @@ Sub asCreateHtml_Settei_layer()
 		</td>
 	</tr>
 	<tr>
-		<td width="150px" class="cell_header2" nowrap>
+		<td width="120px" class="cell_header2" nowrap>
 		<%If apintSetteiMode = P_CON_SETTEI_LAYER_DISP_BUMON Then %>
 		    部門名称
 		<%Else %>
@@ -2744,7 +2741,7 @@ Sub asCreateHtml_Settei_layer()
 	</tr>
 	<%If apintSetteiMode = P_CON_SETTEI_LAYER_OBCTRL_SHIIRE Then %>
 	    <tr>
-	        <td width="150px" class="cell_header2" nowrap>
+	        <td width="120px" class="cell_header2" nowrap>
 	            権限区分
 	        </td>
 	        <td class="sub_cell_field">
