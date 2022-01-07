@@ -889,7 +889,7 @@ function afSearch()
 	parent.fraList.frmSearch.hidUpFlg.value=0; 
     
 	//Disable対応　--Rev 13.11.6
-	if (afIsEnabled(document.getElementById("selYear")) == false){
+	if (parent.fraCommand.afIsEnabled(document.getElementById("selYear")) == false){
 	    document.getElementById("selYear").removeAttribute("disabled")
 	    document.getElementById("selMonth").removeAttribute("disabled")
 	    document.getElementById("selDay").removeAttribute("disabled")
@@ -953,7 +953,7 @@ function afErrorChk()
 	//棚卸日の妥当性チェック
 	if (document.frmSearch.selYear.value == '0000'){
 		alert("日付の設定が誤っています");
-		if(afIsEnabled(document.frmSearch.selYear)){
+		if(parent.fraCommand.afIsEnabled(document.frmSearch.selYear)){
 			document.frmSearch.selYear.focus();
 		}
 		return false;
