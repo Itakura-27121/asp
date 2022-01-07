@@ -8,6 +8,7 @@
 '*  更新履歴	: 2002/02/21 Ver 001 版数を001とする  by 宮城
 '*				: 2010/04/26 Rev 10.4.26 SVF化、ｼﾞｰ/ｻﾞｰ/SVR機能対応 by oisi
 '*              : Rev 13.5.7 メニュー売上数計算のバグ修正 by 鈴木
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -31,7 +32,7 @@
 history.forward();
 
 function ajPrevOn(){
-	parent.fraCommand.imgPreview.disabled=false;
+    parent.fraCommand.imgPreview.removeAttribute("disabled");
 	parent.fraCommand.imgPreview.src="../images/preview.gif";
 }
 

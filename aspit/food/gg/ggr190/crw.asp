@@ -19,6 +19,7 @@
 '*  　　　　	  : 2010/02/04 Rev 10.2.4 ラベル発行機能追加 by M.Iiduka
 '*  　　　　	  : 2010/03/11 Rev 10.3.11 SVF化 by M.Iiduka
 '*                : Rev 13.11.21 ページの切替行に中分類見出しがきた場合、空白行が多くなりレイアウトが崩れるﾊﾞｸﾞ修正 by 高木
+'*                : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
@@ -91,12 +92,12 @@ history.forward();
 Sub asMain()
 '************************************************************************
 '*  関数名　　: Sub asMain() 
-'*  版数　　　: 001
 '*  機能概要　: ﾒｲﾝ処理
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2004/10/14 Ver 001 版数を001とする  by toho大森
+'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 	Dim xKigyoData()	'処理対象企業
 	Dim xIdx			'ｲﾝﾃﾞｯｸｽ
@@ -174,7 +175,7 @@ Sub asMain()
 <script Language="JavaScript">
 <!--
 function ajPrevOn(){
-	parent.fraCommand.imgPreview.disabled=false;
+    parent.fraCommand.imgPreview.removeAttribute("disabled");
 	parent.fraCommand.imgPreview.src="../images/preview.gif";
 }
 
@@ -1553,12 +1554,12 @@ end function
 Sub asErrorHTML(apintError)
 '************************************************************************
 '*  関数名　　: Sub asErrorHTML() 
-'*  版数　　　: 001
 '*  機能概要　: DBエラー時のHTML文作成
 '*  引数　　　: apintError
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2004/10/14 Ver 001 版数を001とする  by toho大森
+'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 	Dim apstrMsg  'エラーメッセージ
 	
@@ -1593,7 +1594,7 @@ Sub asErrorHTML(apintError)
 	<script Language="JavaScript">
 	<!--
 	function ajPrevOn(){
-		parent.fraCommand.imgPreview.disabled=false;
+	    parent.fraCommand.imgPreview.removeAttribute("disabled");
 		parent.fraCommand.imgPreview.src="../images/preview.gif";
 	}
 	ajPrevOn();

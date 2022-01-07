@@ -20,7 +20,6 @@ Dim iWhichRpt
 <%
 '************************************************************************
 '*  ファイル名	: crw.asp
-'*  版数		: 001
 '*  機能概要	: 売上出庫一覧の帳票表示
 '*  備考		:
 '*  更新履歴	: 2002/01/10 Ver 001 版数を001とする  by 高松
@@ -32,6 +31,7 @@ Dim iWhichRpt
 '*              : Rev 15.12.17 プレビュー時タイムアウト対応(ワーク作成時に大分類の絞込みを行わない。SELECT時に絞り込み) by tamura
 '*              : Rev 16.2.18  プレビュー時タイムアウト対応(A_日別ﾒﾆｭｰF、G_出庫F temp対応) by tamura
 '*              : Rev 16.5.23  [No.16_011] 検索条件制御(売上一部機能) by 江崎
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 
@@ -47,7 +47,7 @@ Dim iWhichRpt
 history.forward();
 
 function ajPrevOK(){
-	parent.fraCommand.imgKensaku.disabled=false;
+    parent.fraCommand.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.imgKensaku.src="../images/preview.gif";
 }
 -->
