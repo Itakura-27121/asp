@@ -16,6 +16,7 @@
 '*  備考        :
 '*  更新履歴    : 2011/04/12 Ver 001 版数を001とする  by 高木
 '*              : 2011/06/18 Ver 002 レスポンス改善＆発注入数追加   by 土井
+'*              : Rev 22.1.7 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 横尾
 '************************************************************************
 'Const CON_DEBUG="Debug"
 Const CON_DEBUG=""
@@ -38,6 +39,10 @@ Const CON_DEBUG=""
 
 <SCRIPT Language="JavaScript">
 <!--
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
 function afBtnSet()
 {
 	if (frmMeisai.hidBtnMode.value == "選択分"){
@@ -56,6 +61,10 @@ function afBtnSet()
 }
 function afUpdateMsg()
 {
+    //更新不可の場合
+    if(!afIsEnabled(parent.fraCommand.imgKoushin)){
+        return false;
+    }
 	//更新前チェック処理 Rev 11.6.18 add
 	if (parent.fraMeisai.afNumChk()==false) {
 		return false;
@@ -65,26 +74,32 @@ function afUpdateMsg()
 	}else{
 		frmMeisai.hidUpFlg.value=2;
 		parent.fraKensaku.document.frmKensaku.hidUpFlg.value=0;
-		frmMeisai.btnUpdate.disabled=true;
+		frmMeisai.btnUpdate.setAttribute("disabled", true);
 	}
+
+	parent.fraCommand.imgKensaku.setAttribute("disabled", true);
+	parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
+	parent.fraCommand.imgKoushin.setAttribute("disabled", true);
+	parent.fraCommand.imgKoushin.src="../images/Koushin_disable.gif";
+
 	frmMeisai.submit();
 }
 //検索実行後のコマンド画面の変更処理(検索データ有り)
 function CommandRedrawOK()
 {
 	//parent.fraCommand.location.href="command.asp?hidCommandPhase=1";
-	parent.fraCommand.imgKensaku.disabled=false;
+    parent.fraCommand.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
-	parent.fraCommand.imgKoushin.disabled=false;
+	parent.fraCommand.imgKoushin.removeAttribute("disabled");
 	parent.fraCommand.imgKoushin.src="../images/Koushin.gif";
 }
 //検索実行後のコマンド画面の変更処理(検索データ無し)
 function CommandRedrawNone()
 {
 	//parent.fraCommand.location.href="command.asp";
-	parent.fraCommand.imgKensaku.disabled=false;
+    parent.fraCommand.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
-	parent.fraCommand.imgKoushin.disabled=true;
+	parent.fraCommand.imgKoushin.setAttribute("disabled", true);
 	parent.fraCommand.imgKoushin.src="../images/Koushin_disable.gif";
 }
 

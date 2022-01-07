@@ -15,11 +15,12 @@
 '*  備考            :
 '*  更新履歴　　　	: 2011/04/07 Ver 001 版数を001とする  by 高木
 '*                  : 2011/06/18 Ver 002 レスポンス改善＆発注入数追加   by 土井
+'*              　  : Rev 22.1.7 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 横尾
 '************************************************************************
 %>
 
 <html>
-<!-- Revision 11.6.18 -->
+<!-- Revision 22.1.7 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
