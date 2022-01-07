@@ -14,6 +14,7 @@ Response.Clear()
 '*  機能概要    : 業態or店舗設定のAjax処理
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.8   No.15_021 生産管理(ベーカリー店舗内向け) 新規作成 by 酒匂
+'*              : Rev 22.1.7   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
     
     '--------------------------------------------------------
@@ -188,6 +189,7 @@ Sub asCreateHtml_GyotaiTenpoSetteiMeisai()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.8   No.15_021 生産管理(ベーカリー店舗内向け) 新規作成 by 酒匂
+'*              : Rev 22.1.7   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xIdxJikantai
 Dim xIdx
@@ -217,7 +219,7 @@ Dim xDefaultJikantaiName
             </td>
         </tr>
         </table></br>
-        <table width="550px" class="tbl_radius tbl_shadow tbl_border">
+        <table class="tbl_radius tbl_shadow tbl_border">
         <tr>
             <td class="cell_header cell_center" width="70px">
                 時間帯
