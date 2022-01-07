@@ -7,19 +7,21 @@ Response.Charset = "Shift_JIS"
 %>
 <%
 '************************************************************************
-'*	ファイル名	: crw_view.asp
-'*	機能概要	: 発注書一覧画面表示
-'*	備考		: 
-'*  更新履歴	: Rev 12.2.2 新規作成 by 高木
+'*  ファイル名  : crw_view.asp
+'*  機能概要    : 発注書一覧画面表示
+'*  備考        : 
+'*  更新履歴    : Rev 12.2.2 新規作成 by 高木
+'*              : Rev 22.1.7   No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 
 Sub asCreateHtml_Meisai
 '************************************************************************
-'*	関数名		: asCreateHtml_Meisai 
-'*	機能概要	: 明細HTML生成
-'*	引数		: 無し
-'*	備考		:
-'*  更新履歴	: Rev 12.2.2 新規作成 by 高木
+'*  関数名      : asCreateHtml_Meisai 
+'*  機能概要    : 明細HTML生成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev 12.2.2 新規作成 by 高木
+'*              : Rev 22.1.7   No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 '■定数宣言
 Const CON_SHIIRESAKI_CD			= "0"
@@ -134,27 +136,16 @@ On Error Resume Next
 		</tr>
 	</table>
 	<table id="tblMain" class="tbl_radius tbl_shadow tbl_border"  width="1100px">
-		<colgroup>
-			<col width="40px" />
-			<col width="60px" />
-			<col width="60px" />
-			<col width="240px" />
-			<col width="60px" />
-			<col width="240px" />
-			<col width="100px" />
-			<col width="100px" />
-			<col width="200px" />
-		</colgroup>
 		<tr>
-			<td class="cell_header cell_center">選択</td>
-			<td class="cell_header cell_center">納品日</td>
-			<td class="cell_header cell_center">店舗ｺｰﾄﾞ</td>
-			<td class="cell_header cell_center">店舗名</td>
-			<td class="cell_header cell_center">部門ｺｰﾄﾞ</td>
-			<td class="cell_header cell_center">部門名</td>
-			<td class="cell_header cell_center">発注数量</td>
-			<td class="cell_header cell_center">発注金額</td>
-			<td class="cell_header cell_center">備考</td>
+			<td class="cell_header cell_center" width="40px">選択</td>
+			<td class="cell_header cell_center" width="60px">納品日</td>
+			<td class="cell_header cell_center" width="60px">店舗ｺｰﾄﾞ</td>
+			<td class="cell_header cell_center" width="240px">店舗名</td>
+			<td class="cell_header cell_center" width="60px">部門ｺｰﾄﾞ</td>
+			<td class="cell_header cell_center" width="240px">部門名</td>
+			<td class="cell_header cell_center" width="100px">発注数量</td>
+			<td class="cell_header cell_center" width="100px">発注金額</td>
+			<td class="cell_header cell_center" width="200px">備考</td>
 		</tr>
 
 		<%
