@@ -86,6 +86,7 @@ Sub asCreateHtml_List()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 16.12.15 No.16_059 レシピPJ(調理工程表) 新規作成 by 吉村
+'*              : Rev 22.1.7   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
     Const IDX_LAYOUT_CODE   = 0 'レイアウトCD
     Const IDX_LAYOUT_NAME   = 1 'レイアウト名称
@@ -114,10 +115,10 @@ Sub asCreateHtml_List()
     </div>
     <table class="tbl_radius tbl_shadow tbl_border">
     <tr>
-        <td class="cell_header cell_center" width="400px">
+        <td class="cell_header cell_center" width="550px">
             レイアウト名
         </td>
-        <td class="cell_header cell_center" width="182px">
+        <td class="cell_header cell_center" width="190px">
             操作
         </td>
         <td class="cell_header cell_center" width="60px">
@@ -154,11 +155,15 @@ Sub asCreateHtml_List()
         <td class="cell_field">
             <input type="hidden" class="layoutCode" value="<% cwStr(apLayoutListDBResult.RecordTbl(IDX_LAYOUT_CODE, xIdx)) %>" aspitignore="true" />
             <input type="hidden" id="strLayoutName_<% cwStr(apLayoutListDBResult.RecordTbl(IDX_LAYOUT_CODE, xIdx)) %>" value="<% cwStr(apLayoutListDBResult.RecordTbl(IDX_LAYOUT_NAME, xIdx)) %>" aspitignore="true" />
-            <div id="strLayoutName_<% cwStr(xIdx) %>" style="float:left; width: 342px; margin: 4px 0px;"><% cwStr(apLayoutListDBResult.RecordTbl(IDX_LAYOUT_NAME, xIdx)) %></div>
-            <img id="btnSampleHonbu_<% cwStr(xIdx) %>" name="btnSampleHonbu" src="<% cwStr(G_CON_IMG_BTN_PREVIEW_SAMPLE_HONBU) %>" class="btnSample img_button"
-             alt="サンプル(本部用)" title="サンプル(本部用)" />
-            <img id="btnSampleTenpo_<% cwStr(xIdx) %>" name="btnSampleTenpo" src="<% cwStr(G_CON_IMG_BTN_PREVIEW_SAMPLE_TENPO) %>" class="btnSample img_button"
-             alt="サンプル(店舗用)" title="サンプル(店舗用)" />
+            <div style="display: flex; justify-content: space-between;">
+                <div id="strLayoutName_<% cwStr(xIdx) %>" style="width: 342px; margin: 4px 0px;"><% cwStr(apLayoutListDBResult.RecordTbl(IDX_LAYOUT_NAME, xIdx)) %></div>
+                <div style="width: 195px;">
+                    <img id="btnSampleHonbu_<% cwStr(xIdx) %>" name="btnSampleHonbu" src="<% cwStr(G_CON_IMG_BTN_PREVIEW_SAMPLE_HONBU) %>" class="btnSample img_button"
+                     alt="サンプル(本部用)" title="サンプル(本部用)" />
+                    <img id="btnSampleTenpo_<% cwStr(xIdx) %>" name="btnSampleTenpo" src="<% cwStr(G_CON_IMG_BTN_PREVIEW_SAMPLE_TENPO) %>" class="btnSample img_button"
+                     alt="サンプル(店舗用)" title="サンプル(店舗用)" />
+                </div>
+            </div>
         </td>
         <td class="cell_field">
             <img id="btnEdit_<% cwStr(xIdx) %>" name="btnEdit" src="<% cwStr(G_CON_IMG_BTN_SUB_EDIT) %>" class="btnEdit img_button <% cwStr(cfIIf(xEditable, "", "img_hidden")) %>"
@@ -1308,6 +1313,7 @@ Sub asCreateHtml_ColumnList(ByVal vBaseLayoutType, ByVal vColumnInfoList)
 '*              : ByVal vColumnInfoList : 項目情報オブジェクトのリスト
 '*  備考        : 
 '*  更新履歴    : Rev 16.12.15 No.16_059 レシピPJ(調理工程表) 新規作成 by 吉村
+'*              : Rev 22.1.7   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
     Dim xLayoutColumnId
     Dim xColumnIdx
@@ -1327,7 +1333,7 @@ Sub asCreateHtml_ColumnList(ByVal vBaseLayoutType, ByVal vColumnInfoList)
     <td class="cell_header cell_center">
         表示内容
     </td>
-    <td class="cell_header cell_center" style="width:122px">
+    <td class="cell_header cell_center" style="width:130px">
         表示位置
     </td>
     <td class="cell_header cell_center" style="width:148px">
