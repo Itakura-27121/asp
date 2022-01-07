@@ -120,7 +120,6 @@ function afKensaku()
         if (parent.fraKensaku.afCheckCondition()) {
             asDisableButtons();
             parent.fraKensaku.document.frmKensaku.hidPhase.value = "0"
-            console.log("検索押した");
             parent.fraKensaku.document.frmKensaku.submit();
         }
     }
@@ -131,7 +130,6 @@ function afExec()
     if (afIsEnabled(document.imgExec)){
 		asDisableButtons();
 		parent.fraMeisai.frmMeisai.hidPhase.value=2;
-		console.log("実行押した");
 		parent.fraMeisai.frmMeisai.submit();
 	}
 }
@@ -142,7 +140,6 @@ function afKakutei()
 		if (confirm("確定処理を行いますか？")==true){
 			asDisableButtons();
 			parent.fraMeisai.frmMeisai.hidPhase.value=9;
-			console.log("確定押した");
 			parent.fraMeisai.frmMeisai.submit();
 		}
 	}
