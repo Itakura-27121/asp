@@ -3,7 +3,6 @@
 <%
 '************************************************************************
 '*  ファイル名　　: command.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2002/01/18 Ver 001 版数を001とする  by 田代
@@ -11,6 +10,7 @@
 '*                : 2009/06/05 Rev 9.6.4 分類別棚卸対応 by 大庭
 '*				  : Rev 11.12.8 単価洗替え対応 by 酒匂
 '*				  : Rev 13.11.6 棚卸制御区分対応 by 原田
+'*				  : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -31,34 +31,38 @@
 //ブラウザの戻るボタンを無効化
 history.forward();
 
-//コマンドボタン動作処理
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afKensakuimg1()
 {
-	if (imgKensaku.disabled==false){
+    if (afIsEnabled(document.imgKensaku)){
 		document.imgKensaku.src="../images/kensakukaishi_on.gif";}
 }
 function afKensakuimg2()
 {
-	if (imgKensaku.disabled==false){
+    if (afIsEnabled(document.imgKensaku)){
 		document.imgKensaku.src="../images/kensakukaishi.gif";}
 }
 function afKoushinimg1()
 {
-	if (imgKoushin.disabled==false){
+    if (afIsEnabled(document.imgKoushin)){
 		document.imgKoushin.src="../images/koushin_on.gif";}
 }
 function afKoushinimg2()
 {
-	if (imgKoushin.disabled==false){
+    if (afIsEnabled(document.imgKoushin)){
 		document.imgKoushin.src="../images/koushin.gif";}
 }
 function imgUpLoad1(){
-	if (imgUpLoad.disabled==false){
+    if (afIsEnabled(document.imgUpLoad)){
 		document.imgUpLoad.src="../images/upload_on.gif";}
 }
 function imgUpLoad2(){
-	if (imgUpLoad.disabled==false){
+    if (afIsEnabled(document.imgUpLoad)){
 		document.imgUpLoad.src="../images/upload.gif";}
 }
 function afMenuimg1()
@@ -79,12 +83,12 @@ document.imgTop.src="../images/top.gif";
 }
 function afKensakuTankaUpdimg1()
 {
-	if (imgKensaku.disabled==false){
+    if (afIsEnabled(document.imgKensakuTankaUpd)){
 		document.imgKensakuTankaUpd.src="../images/kensakuTankaUpd_on.gif";}
 }
 function afKensakuTankaUpdimg2()
 {
-	if (imgKensaku.disabled==false){
+    if (afIsEnabled(document.imgKensakuTankaUpd)){
 		document.imgKensakuTankaUpd.src="../images/kensakuTankaUpd.gif";}
 }
 
@@ -95,11 +99,38 @@ function afAskEnd()
 	return true;
 }
 
+function asOnclickKensaku() {
+    if (afIsEnabled(document.imgKensaku)) {
+        document.imgKensaku.setAttribute("disabled", true);
+        document.imgKensaku.src="../images/kensakukaishi_disable.gif";
+        parent.fraList.frmSearch.hidTankaUpdFlg.value='0';
+        parent.fraList.afSearch();
+    }
+}
+function asOnclickKensakuTankaUpd() {
+    if (afIsEnabled(document.imgKensakuTankaUpd)) {
+        document.imgKensakuTankaUpd.setAttribute("disabled", true);
+        document.imgKensakuTankaUpd.src="../images/kensakuTankaUpd_disable.gif";
+        parent.fraList.frmSearch.hidTankaUpdFlg.value='1';
+        parent.fraList.afSearch();
+    }
+}
+function asOnclickKoushin() {
+    if (afIsEnabled(document.imgKoushin)) {
+        document.imgKoushin.setAttribute("disabled", true);
+        document.imgKoushin.src="../images/koushin_disable.gif";
+        parent.fraMeisai.afUpdate();
+    }
+}
 function ajUpload()
 {
-	imgKoushin.disabled=true;
-	imgKoushin.src="../images/koushin_disable.gif";
-	frmUpLoad.submit();
+    if (afIsEnabled(document.imgUpLoad)) {
+        document.imgKoushin.setAttribute("disabled", true);
+        document.imgKoushin.src="../images/koushin_disable.gif";
+        document.imgUpLoad.setAttribute("disabled", true);
+        document.imgUpLoad.src="../images/upload_disable.gif";
+        frmUpLoad.submit();
+    }
 }
 
 //-->
@@ -164,18 +195,18 @@ sub asMain
 				<!--検索ボタン(使用可)-->
 				<td nowrap align="center">
 				<a href="#" target="_self" onMouseOver="afKensakuimg1()" onMouseOut="afKensakuimg2()">
-				<img src="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="parent.fraList.frmSearch.hidTankaUpdFlg.value='0';parent.fraList.afSearch();" border="0" width="90px" height="18px"></td></a></tr>
+				<img src="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="asOnclickKensaku();" border="0" width="90px" height="18px"></td></a></tr>
 			<tr>
 				<!--最新単価検索ボタン(使用可)-->
 				<td nowrap align="center">
 				<a href="#" target="_self" onMouseOver="afKensakuTankaUpdimg1()" onMouseOut="afKensakuTankaUpdimg2()">
-				<img src="../images/kensakuTankaUpd.gif" name="imgKensakuTankaUpd" alt="最新単価検索" onclick="parent.fraList.frmSearch.hidTankaUpdFlg.value='1';parent.fraList.afSearch();" border="0" width="90px" height="18px"></td></a></tr>
+				<img src="../images/kensakuTankaUpd.gif" name="imgKensakuTankaUpd" alt="最新単価検索" onclick="asOnclickKensakuTankaUpd();" border="0" width="90px" height="18px"></td></a></tr>
 
 			<tr>
 				<!--更新ボタン(使用可)-->
 				<td nowrap align="center">
 				<a href="#" target="_self" onMouseOver="afKoushinimg1()" onMouseOut="afKoushinimg2()">
-				<img src="../images/koushin_disable.gif" name="imgKoushin" alt="更新" onclick="parent.fraMeisai.afUpdate();" border="0" width="90px" height="18px" disabled></td></a></tr>
+				<img src="../images/koushin_disable.gif" name="imgKoushin" alt="更新" onclick="asOnclickKoushin();" border="0" width="90px" height="18px" disabled></td></a></tr>
 			<%if xUploadFlg=1 then%>
 			    <!--アップロードボタン(使用可)-->
 			<tr><td align="center" NOWRAP>

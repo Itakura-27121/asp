@@ -10,7 +10,6 @@
 <%
 '************************************************************************
 '*  ファイル名　　: list.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: 検索部を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2004/09/09 Ver 001 版数を001とする  by 山村
@@ -18,6 +17,7 @@
 '*                : 2009/06/05 Rev 9.6.4 分類別棚卸対応 by 大庭
 '*			      : Rev 11.12.8 単価洗替え対応 by 酒匂
 '*			　    : Rev 14.1.20 入力状況チェック機能追加 by 酒匂
+'*			　    : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
@@ -823,12 +823,12 @@ end function
 Sub asErrorHTML(apintError)
 '************************************************************************
 '*  関数名　　: Sub asErrorHTML() 
-'*  版数　　　: 001
 '*  機能概要　: エラーHTML文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2004/09/21Ver 001 版数を001とする  by 山村
+'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 	<script Language="JavaScript">
@@ -904,9 +904,9 @@ function afErrorChk()
         alert("未来日付は指定できません");
         return false;
     }
-	parent.fraCommand.imgKensaku.disabled=true;
-	parent.fraCommand.imgKoushin.disabled=true;
-	parent.fraCommand.imgUpLoad.disabled=true;
+    parent.fraCommand.imgKensaku.setAttribute("disabled", true);
+    parent.fraCommand.imgKoushin.setAttribute("disabled", true);
+    parent.fraCommand.imgUpLoad.setAttribute("disabled", true);
 	parent.fraCommand.imgKensaku.src="../images/kensakukaishi_disable.gif";
 	parent.fraCommand.imgUpLoad.src="../images/upload_disable.gif";
 	parent.fraCommand.imgKoushin.src="../images/koushin_disable.gif";

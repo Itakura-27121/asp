@@ -15,6 +15,7 @@
 '*  更新履歴	: Rev 11.3.31 新規作成 by 宮本
 '*				: Rev 11.6.23 取扱商品グループ、出力順を条件に追加 by 鈴木
 '*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
     '■ 物流センター利用企業CD
     Const P_CON_BUTSURYU_KIGYO_CODE = "92005000"
@@ -143,8 +144,8 @@ function asSetKensu(xFlg)
 	switch(Number(jradNyuryoku)){
 	case 1:
 		//実在庫選択時、入出庫区分：選択不可、移動先リスト：選択不可
-		document.frmKensaku.selNyusyukko.disabled = true;
-		document.frmKensaku.selIdousaki.disabled = true;
+	    document.frmKensaku.selNyusyukko.setAttribute("disabled", true);
+	    document.frmKensaku.selIdousaki.setAttribute("disabled", true);
 		if (document.frmKensaku.selIdousaki.value !=""){
 			frmKensaku.selIdousaki[0].selected = false
 		}
@@ -152,8 +153,8 @@ function asSetKensu(xFlg)
 		break;
 	case 2:
 		//入庫選択時、入出庫区分：選択可、移動先リスト：選択不可
-		document.frmKensaku.selNyusyukko.disabled = false;
-		document.frmKensaku.selIdousaki.disabled = true;
+	    document.frmKensaku.selNyusyukko.removeAttribute("disabled");
+		document.frmKensaku.selIdousaki.setAttribute("disabled", true);
 		if (document.frmKensaku.selIdousaki.value !=""){
 			frmKensaku.selIdousaki[0].selected = false
 		}
@@ -161,8 +162,8 @@ function asSetKensu(xFlg)
 		break;
 	case 3:
 		//出庫選択時、入出庫区分：選択可、移動先リスト：選択不可
-		document.frmKensaku.selNyusyukko.disabled = false;
-		document.frmKensaku.selIdousaki.disabled = true;
+	    document.frmKensaku.selNyusyukko.removeAttribute("disabled");
+		document.frmKensaku.selIdousaki.setAttribute("disabled", true);
 		if (document.frmKensaku.selIdousaki.value !=""){
 			frmKensaku.selIdousaki[0].selected = false
 		}
@@ -170,8 +171,8 @@ function asSetKensu(xFlg)
 		break;
 	case 4:
 		//移動選択時、入出庫区分：選択不可、移動先リスト：選択可
-		document.frmKensaku.selNyusyukko.disabled = true;
-		document.frmKensaku.selIdousaki.disabled = false;
+	    document.frmKensaku.selNyusyukko.setAttribute("disabled", true);
+	    document.frmKensaku.selIdousaki.removeAttribute("disabled");
 		if (document.frmKensaku.selIdousaki.value !=""){
 			frmKensaku.selIdousaki[0].selected = true
 		}
@@ -179,8 +180,8 @@ function asSetKensu(xFlg)
 		break;
 	case 5:
 		//指定なし選択時、入出庫区分：選択不可、移動先リスト：選択不可
-		document.frmKensaku.selNyusyukko.disabled = true;
-		document.frmKensaku.selIdousaki.disabled = true;
+	    document.frmKensaku.selNyusyukko.setAttribute("disabled", true);
+	    document.frmKensaku.selIdousaki.setAttribute("disabled", true);
 		if (document.frmKensaku.selIdousaki.value !=""){
 			frmKensaku.selIdousaki[0].selected = false
 		}
@@ -196,8 +197,8 @@ function afOnClickNyuryokuKubun(apKubun)
 	switch(Number(apKubun)){
 		case 1:
 			//実在庫選択時、入出庫区分：選択不可、移動先リスト：選択不可
-			document.frmKensaku.selNyusyukko.disabled = true;
-			document.frmKensaku.selIdousaki.disabled = true;
+		    document.frmKensaku.selNyusyukko.setAttribute("disabled", true);
+		    document.frmKensaku.selIdousaki.setAttribute("disabled", true);
 			if (document.frmKensaku.selIdousaki.value !=""){
 				frmKensaku.selIdousaki[0].selected = false
 			}
@@ -205,8 +206,8 @@ function afOnClickNyuryokuKubun(apKubun)
 			break;
 		case 2:
 			//入庫選択時、入出庫区分：選択可、移動先リスト：選択不可
-			document.frmKensaku.selNyusyukko.disabled = false;
-			document.frmKensaku.selIdousaki.disabled = true;
+		    document.frmKensaku.selNyusyukko.removeAttribute("disabled");
+			document.frmKensaku.selIdousaki.setAttribute("disabled", true);
 			if (document.frmKensaku.selIdousaki.value !=""){
 				frmKensaku.selIdousaki[0].selected = false
 			}
@@ -214,8 +215,8 @@ function afOnClickNyuryokuKubun(apKubun)
 			break;
 		case 3:
 			//出庫選択時、入出庫区分：選択可、移動先リスト：選択不可
-			document.frmKensaku.selNyusyukko.disabled = false;
-			document.frmKensaku.selIdousaki.disabled = true;
+		    document.frmKensaku.selNyusyukko.removeAttribute("disabled");
+			document.frmKensaku.selIdousaki.setAttribute("disabled", true);
 			if (document.frmKensaku.selIdousaki.value !=""){
 				frmKensaku.selIdousaki[0].selected = false
 			}
@@ -223,8 +224,8 @@ function afOnClickNyuryokuKubun(apKubun)
 			break;
 		case 4:
 			//移動選択時、入出庫区分：選択不可、移動先リスト：選択可
-			document.frmKensaku.selNyusyukko.disabled = true;
-			document.frmKensaku.selIdousaki.disabled = false;
+		    document.frmKensaku.selNyusyukko.setAttribute("disabled", true);
+		    document.frmKensaku.selIdousaki.removeAttribute("disabled");
 			for (i=0; i<frmKensaku.selIdousaki.length; i++) {
 				frmKensaku.selIdousaki[i].selected = (i==0);
 			}
@@ -232,8 +233,8 @@ function afOnClickNyuryokuKubun(apKubun)
 			break;
 		case 5:
 			//指定なし選択時、入出庫区分：選択不可、移動先リスト：選択不可
-			document.frmKensaku.selNyusyukko.disabled = true;
-			document.frmKensaku.selIdousaki.disabled = true;
+		    document.frmKensaku.selNyusyukko.setAttribute("disabled", true);
+		    document.frmKensaku.selIdousaki.setAttribute("disabled", true);
 			if (document.frmKensaku.selIdousaki.value !=""){
 				frmKensaku.selIdousaki[0].selected = false
 			}

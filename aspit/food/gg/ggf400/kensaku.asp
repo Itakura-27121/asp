@@ -11,11 +11,11 @@
 <%
 '************************************************************************
 '*  ファイル名　: kensaku.asp
-'*  版数　　　　: 001
 '*  機能概要　　: 検索画面を表示
 '*  備考　　　　:
 '*  更新履歴　　: 2011/05/27 Ver 001 版数を001とする by 神田
 '*  更新履歴　　: Rev 12.9.3 入力区分=棚卸のとき対象日の未来日付を不可とする by 酒匂
+'*  更新履歴　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
@@ -100,9 +100,9 @@ var jIdx;
 	for (jIdx=0; jIdx<document.frmKensaku.rdoHyoujiJouken.length; jIdx++){
 
 		if (vFlg==true){
-			document.frmKensaku.rdoHyoujiJouken[jIdx].disabled = true;
+		    document.frmKensaku.rdoHyoujiJouken[jIdx].setAttribute("disabled", true);
 		}else{
-			document.frmKensaku.rdoHyoujiJouken[jIdx].disabled = false;
+		    document.frmKensaku.rdoHyoujiJouken[jIdx].removeAttribute("disabled");
 		}
 	}
 }
@@ -111,11 +111,11 @@ var jIdx;
 function asSetDenpyoDisable(vFlg){
 
 	if (vFlg==true){
-		document.frmKensaku.txtDenpyouNoFrom.disabled = true;
-		document.frmKensaku.txtDenpyouNoTo.disabled = true;
+	    document.frmKensaku.txtDenpyouNoFrom.setAttribute("disabled", true);
+	    document.frmKensaku.txtDenpyouNoTo.setAttribute("disabled", true);
 	}else{
-		document.frmKensaku.txtDenpyouNoFrom.disabled = false;
-		document.frmKensaku.txtDenpyouNoTo.disabled = false;
+	    document.frmKensaku.txtDenpyouNoFrom.removeAttribute("disabled");
+	    document.frmKensaku.txtDenpyouNoTo.removeAttribute("disabled");
 	}
 }
 
@@ -125,9 +125,9 @@ function asSetRironZaikoZeroDisable(vFlg){
 	if (vFlg==true){
 		//ﾘｾｯﾄしてdisabled
 		document.frmKensaku.chkRironZaikoZero.checked = false;
-		document.frmKensaku.chkRironZaikoZero.disabled = true;
+		document.frmKensaku.chkRironZaikoZero.setAttribute("disabled", true);
 	}else{
-		document.frmKensaku.chkRironZaikoZero.disabled = false;
+	    document.frmKensaku.chkRironZaikoZero.removeAttribute("disabled");
 	}
 }
 

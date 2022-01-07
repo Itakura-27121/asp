@@ -15,6 +15,7 @@
 '*              : Rev 14.9.9  デバイス判別修正 by 吉村
 '*              : Rev 14.9.30 月別総平均単価の計算方法をアメイズ仕様に変更 by 田坂
 '*              : Rev 14.11.4 翌月棚卸単価計算時の不具合を修正 by 田坂
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 Dim apstrShimeNengetsu                '在庫締年月
 
@@ -3396,6 +3397,7 @@ Sub asMakeJavaScript()
 '*  備考　　　　:
 '*  更新履歴　　: Rev 11.9.8 JavaScript関数をVBScript関数化 by 神田
 '*			　  : Rev 14.2.20 入力状況検索機能追加 by 福岡  
+'*			　  : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 
 Call cfTextFormatNumber()
@@ -3403,36 +3405,36 @@ Call cfTextFormatNumber()
 <script language="JavaScript">
 <!--
 function ajPrevOn(){
-	parent.fraCommand.imgKensaku.disabled=false;
-	parent.fraCommand.imgKoushin.disabled=false;
-	parent.fraCommand.imgKensakuTankaUpd.disabled=false;
+    parent.fraCommand.imgKensaku.removeAttribute("disabled");
+    parent.fraCommand.imgKoushin.removeAttribute("disabled");
+    parent.fraCommand.imgKensakuTankaUpd.removeAttribute("disabled");
 	
 	parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
 	parent.fraCommand.imgKoushin.src="../images/koushin.gif";
 	parent.fraCommand.imgKensakuTankaUpd.src="../images/kensakuTankaUpd.gif";
 	if (parent.fraCommand.hidUpdateFlg.value==1){
-		parent.fraCommand.imgUpLoad.disabled=false;
+	    parent.fraCommand.imgUpLoad.removeAttribute("disabled");
 		parent.fraCommand.imgUpLoad.src="../images/upload.gif";
 	}
 }
 function ajPrevOff(pJflg){
 	if (pJflg==1){
-		parent.fraCommand.imgKensaku.disabled=false;
-		parent.fraCommand.imgKensakuTankaUpd.disabled=false;
+	    parent.fraCommand.imgKensaku.removeAttribute("disabled");
+	    parent.fraCommand.imgKensakuTankaUpd.removeAttribute("disabled");
 		if (parent.fraCommand.hidUpdateFlg.value==1){
-			parent.fraCommand.imgUpLoad.disabled=false;
+		    parent.fraCommand.imgUpLoad.removeAttribute("disabled");
 			parent.fraCommand.imgUpLoad.src="../images/upload.gif";
 		}		
 		parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
 		parent.fraCommand.imgKensakuTankaUpd.src="../images/kensakuTankaUpd.gif";}
 	else{
-		parent.fraCommand.imgKensaku.disabled=true;
-		parent.fraCommand.imgKensakuTankaUpd.disabled=true;
-		parent.fraCommand.imgUpLoad.disabled=true;
+	    parent.fraCommand.imgKensaku.setAttribute("disabled", true);
+	    parent.fraCommand.imgKensakuTankaUpd.setAttribute("disabled", true);
+	    parent.fraCommand.imgUpLoad.setAttribute("disabled", true);
 		parent.fraCommand.imgUpLoad.src="../images/upload_disable.gif";
 		parent.fraCommand.imgKensaku.src="../images/kensakukaishi_disable.gif";
 		parent.fraCommand.imgKensakuTankaUpd.src="../images/kensakuTankaUpd_disable.gif";}
-	parent.fraCommand.imgKoushin.disabled=true;
+	parent.fraCommand.imgKoushin.setAttribute("disabled", true);
 	parent.fraCommand.imgKoushin.src="../images/koushin_disable.gif";
 	parent.fraList.frmSearch.hidUpFlg.value=0;
 }
@@ -3442,19 +3444,19 @@ function afMeisaiChange(apIdx)
     //エラーチェック
     if (afChkError() == false){return;}
     //ページめくり
-	frmMeisai.selPage.disabled=true;
+    frmMeisai.selPage.setAttribute("disabled", true);
 	ajPrevOff(2);
 <%
     if (apintRcdNumber+cint(apintKensu)-1)\apintKensu+1<>1 then
 %>
-	frmMeisai.btnBefore.disabled=true;
+	frmMeisai.btnBefore.setAttribute("disabled", true);
 <%
     end if
 %>
 <%
 	if apintRcdNumber/apintKensu+1 < (Clng(aplngDataCnt)+apintKensu-1)\apintKensu then
 %>
-	frmMeisai.btnAfter.disabled=true;
+	frmMeisai.btnAfter.setAttribute("disabled", true);
 <%
 	end if
 %>		
@@ -3469,7 +3471,7 @@ function MovePage(xNum)
 		frmMeisai.selPage.value=frmMeisai.hidPage.value;	
 		return;
 	}
-	frmMeisai.selPage.disabled=true;
+    frmMeisai.selPage.setAttribute("disabled", true);
 	ajPrevOff(2);
 	frmMeisai.hidKensakuHoukou.value=1;
 	//frmMeisai.hidUpFlg.value=1;

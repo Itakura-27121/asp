@@ -9,6 +9,7 @@
 '*            　　: Rev 13.11.6 棚卸日の制御対応、ポップアップ対応 by 原田
 '*				　: Rev 14.2.20 入力状況検索機能追加 by 福岡
 '*                : Rev 20.1.22  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*                : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 
@@ -26,6 +27,7 @@ Sub asKensakuJavaScript()
 '*			　  : Rev 14.1.20 入力状況チェック機能追加 by 酒匂
 '*			  　: Rev 14.2.20 入力状況検索機能追加 by 福岡
 '*              : Rev 20.1.22  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -167,7 +169,7 @@ function afErrorChk()
 	//棚卸日の妥当性チェック
 	if (document.frmSearch.selYear.value == '0000'){
 		alert("日付の設定が誤っています");
-		if(document.frmSearch.selYear.disabled == false){
+		if(afIsEnabled(document.frmSearch.selYear)){
 			document.frmSearch.selYear.focus();
 		}
 		return false;
@@ -220,16 +222,16 @@ function afSearch(vFlg)
 	}else{
 	//SmartPhone
 		//Disable対応　--Rev 13.11.6
-	    if (document.frmSearch.selYear.disabled == true){
-	        document.frmSearch.selYear.disabled = false
-	        document.frmSearch.selMonth.disabled = false
-	        document.frmSearch.selDay.disabled = false
+	    if (afIsEnabled(document.frmSearch.selYear) == false){
+	        document.frmSearch.selYear.removeAttribute("disabled")
+	        document.frmSearch.selMonth.removeAttribute("disabled")
+	        document.frmSearch.selDay.removeAttribute("disabled")
 
 	        document.frmSearch.submit();
     	    
-	        document.frmSearch.selYear.disabled = true
-	        document.frmSearch.selMonth.disabled = true
-	        document.frmSearch.selDay.disabled = true
+	        document.frmSearch.selYear.setAttribute("disabled", true)
+	        document.frmSearch.selMonth.setAttribute("disabled", true)
+	        document.frmSearch.selDay.setAttribute("disabled", true)
 	    }else{
 	        document.frmSearch.submit();
         }

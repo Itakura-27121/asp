@@ -13,6 +13,7 @@
 '*              : Rev 14.9.26 ログインユーザーがアメイズの場合、月別総平均単価の計算方法をアメイズ仕様に変更 by 田坂
 '*              : Rev 14.11.4 ログインユーザーがアメイズの場合、翌月棚卸単価計算時の不具合を修正 by 田坂
 '*              : Rev 21.12.23 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 Const P_CON_KIGYOCD_AMAZE = 6342502   'アメイズの企業CD
 Dim apstrShimeNengetsu                '在庫締年月
@@ -3053,6 +3054,7 @@ Sub asMakeJavaScript()
 '*  備考        :
 '*  更新履歴    : Rev 11.9.8 JavaScript関数をVBScript関数化 by 神田
 '*              : Rev 21.12.23 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 
 Call cfTextFormatNumber()
@@ -3099,19 +3101,19 @@ function afMeisaiChange(apIdx)
     //エラーチェック
     if (afChkError() == false){return;}
     //ページめくり
-	frmMeisai.selPage.disabled=true;
+    frmMeisai.selPage.setAttribute("disabled", true);
 	ajPrevOff(2);
 <%
     if (apintRcdNumber+cint(apintKensu)-1)\apintKensu+1<>1 then
 %>
-	frmMeisai.btnBefore.disabled=true;
+	frmMeisai.btnBefore.setAttribute("disabled", true);
 <%
     end if
 %>
 <%
 	if apintRcdNumber/apintKensu+1 < (Clng(aplngDataCnt)+apintKensu-1)\apintKensu then
 %>
-	frmMeisai.btnAfter.disabled=true;
+	frmMeisai.btnAfter.setAttribute("disabled", true);
 <%
 	end if
 %>		
@@ -3126,7 +3128,7 @@ function MovePage(xNum)
 		frmMeisai.selPage.value=frmMeisai.hidPage.value;	
 		return;
 	}
-	frmMeisai.selPage.disabled=true;
+    frmMeisai.selPage.setAttribute("disabled", true);
 	ajPrevOff(2);
 	frmMeisai.hidKensakuHoukou.value=1;
 	//frmMeisai.hidUpFlg.value=1;

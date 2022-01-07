@@ -10,10 +10,10 @@
 <%
 '************************************************************************
 '*  ファイル名　: command.asp
-'*  版数　　　　: 001
 '*  機能概要　　: コマンド画面を表示
 '*  備考　　　　:
 '*  更新履歴　　: 2011/05/27 Ver 001 版数を001とする by 神田
+'*  更新履歴　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
@@ -26,33 +26,38 @@
 //ブラウザの戻るボタンを無効化
 history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 //検索
 function asKensakuimg1()
 {
-	if (document.imgKensaku.disabled == false){document.imgKensaku.src="../images/kensakukaishi_on.gif";}
+    if (afIsEnabled(document.imgKensaku)){document.imgKensaku.src="../images/kensakukaishi_on.gif";}
 }
 function asKensakuimg2()
 {
-	if (document.imgKensaku.disabled == false){document.imgKensaku.src="../images/kensakukaishi.gif";}
+    if (afIsEnabled(document.imgKensaku)){document.imgKensaku.src="../images/kensakukaishi.gif";}
 }
 //未確定入庫検索
 function asMikakuteiImg1()
 {
-	if (document.imgMikakutei.disabled == false){document.imgMikakutei.src="images/mikakutei_on.gif";}
+    if (afIsEnabled(document.imgMikakutei)){document.imgMikakutei.src="images/mikakutei_on.gif";}
 }
 function asMikakuteiImg2()
 {
-	if (document.imgMikakutei.disabled == false){document.imgMikakutei.src="images/mikakutei.gif";}
+    if (afIsEnabled(document.imgMikakutei)){document.imgMikakutei.src="images/mikakutei.gif";}
 }
 //更新
 function asKoushinImg1()
 {
-	if (document.imgKoushin.disabled == false){document.imgKoushin.src="../images/koushin_on.gif";}
+    if (afIsEnabled(document.imgKoushin)){document.imgKoushin.src="../images/koushin_on.gif";}
 }
 function asKoushinimg2()
 {
-	if (document.imgKoushin.disabled == false){document.imgKoushin.src="../images/koushin.gif";}
+    if (afIsEnabled(document.imgKoushin)){document.imgKoushin.src="../images/koushin.gif";}
 }
 //メニューへ戻る
 function afMenuimg1()
@@ -80,6 +85,26 @@ function askEnd()
 	return true;
 }
 
+//検索処理
+function asKensaku()
+{
+    if (afIsEnabled(document.imgKensaku)) {
+        if (parent.fraKensaku.afInputCheck(0)) {
+            asPreview();
+        }
+    }
+}
+
+//未確定入庫検索処理
+function asMikakutei()
+{
+    if (afIsEnabled(document.imgMikakutei)) {
+        if (parent.fraKensaku.afInputCheck(1)) {
+            asPreview();
+        }
+    }
+}
+
 //明細表示
 function asPreview()
 {
@@ -99,15 +124,19 @@ function asPreview()
 //更新処理
 function asUpdate()
 {
-	asSetKensakuDisable(true);
-	asSetMikakuteiDisable(true);
-	asSetKoushinDisable(true);
-	//ｻﾌﾞｳｨﾝﾄﾞｳClose
-	parent.fraKensaku.asCloseSubWindow();
-	parent.fraMeisai.asCloseWindow();
+    if (afIsEnabled(document.imgKoushin)) {
+        if (parent.fraMeisai.afChkKoushin()) {
+            asSetKensakuDisable(true);
+            asSetMikakuteiDisable(true);
+            asSetKoushinDisable(true);
+            //ｻﾌﾞｳｨﾝﾄﾞｳClose
+            parent.fraKensaku.asCloseSubWindow();
+            parent.fraMeisai.asCloseWindow();
 
-	parent.fraMeisai.frmMeisai.hidPhase.value=3;
-	parent.fraMeisai.frmMeisai.submit();
+            parent.fraMeisai.frmMeisai.hidPhase.value=3;
+            parent.fraMeisai.frmMeisai.submit();
+        }
+    }
 }
 
 //画像disabled制御
@@ -115,10 +144,10 @@ function asUpdate()
 function asSetKensakuDisable(vFlg){
 
 	if (vFlg == true){
-		document.imgKensaku.disabled=true;
+	    document.imgKensaku.setAttribute("disabled", true);
 		document.imgKensaku.src="../images/kensakukaishi_disable.gif";
 	}else{
-		document.imgKensaku.disabled=false;
+	    document.imgKensaku.removeAttribute("disabled");
 		document.imgKensaku.src="../images/kensakukaishi.gif";
 	}
 }
@@ -126,10 +155,10 @@ function asSetKensakuDisable(vFlg){
 function asSetMikakuteiDisable(vFlg){
 
 	if (vFlg == true){
-		document.imgMikakutei.disabled=true;
+	    document.imgMikakutei.setAttribute("disabled", true);
 		document.imgMikakutei.src="images/mikakutei_disable.gif";
 	}else{
-		document.imgMikakutei.disabled=false;
+	    document.imgMikakutei.removeAttribute("disabled");
 		document.imgMikakutei.src="images/mikakutei.gif";
 	}
 }
@@ -137,10 +166,10 @@ function asSetMikakuteiDisable(vFlg){
 function asSetKoushinDisable(vFlg){
 
 	if (vFlg == true){
-		document.imgKoushin.disabled=true;
+	    document.imgKoushin.setAttribute("disabled", true);
 		document.imgKoushin.src="../images/koushin_disable.gif";
 	}else{
-		document.imgKoushin.disabled=false;
+	    document.imgKoushin.removeAttribute("disabled");
 		document.imgKoushin.src="../images/koushin.gif";
 	}
 }
@@ -157,19 +186,19 @@ function asSetKoushinDisable(vFlg){
 				<!--検索ボタン(使用可)-->
 				<td nowrap align="center"><a href="#" target="_self" onMouseOver="asKensakuimg1()" onMouseOut="asKensakuimg2()">
 				<img src="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" 
-				onclick="if(parent.fraKensaku.afInputCheck(0)){asPreview();}" border="0" width="90" height="18"></td></a>
+				onclick="asKensaku();" border="0" width="90" height="18"></td></a>
 			</tr>
  			<tr>
 				<!--更新ボタン(使用不可)-->
 				<td nowrap align="center"><a href="#" target="_self" onMouseOver="asKoushinImg1()" onMouseOut="asKoushinimg2()">
 				<img src="../images/koushin_disable.gif" name="imgKoushin" alt="更新" disabled
-				onclick="if(parent.fraMeisai.afChkKoushin()){asUpdate()};" border="0" width="90" height="18"></a></td>
+				onclick="asUpdate();" border="0" width="90" height="18"></a></td>
 			</tr>
  			<tr>
 				<!--未確定入庫検索ボタン(使用可)-->
 				<td nowrap align="center"><a href="#" target="_self" onMouseOver="asMikakuteiImg1()" onMouseOut="asMikakuteiImg2()">
 				<img src="images/mikakutei.gif" name="imgMikakutei" alt="未確定入庫検索" 
-				onclick="if(parent.fraKensaku.afInputCheck(1)){asPreview();}" border="0" width="90" height="18"></a></td>
+				onclick="asMikakutei();" border="0" width="90" height="18"></a></td>
 			</tr>
 			<tr>
 			    <!--ﾒﾆｭｰに戻るボタン(使用可)-->
