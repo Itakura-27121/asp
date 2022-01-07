@@ -9,12 +9,13 @@
 
 <%
 '************************************************************************
-'*  ファイル名　  : meisai.asp
-'*  機能概要　　　: 明細画面を表示
-'*  備考　　　　　:
-'*  更新履歴　	  : 2008/03/04 Rev 8.3.4 新規作成  by 姫原
-'*  　　　　      : 2009/10/01 Rev 9.10.1 一度も締めが行われていない場合、検索結果なしとなるバグ修正 by M.Iiduka
-'*  　　　　      : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 明細画面を表示
+'*  備考        :
+'*  更新履歴    : 2008/03/04 Rev 8.3.4 新規作成  by 姫原
+'*              : 2009/10/01 Rev 9.10.1 一度も締めが行われていない場合、検索結果なしとなるバグ修正 by M.Iiduka
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
+'*              : Rev 22.1.7   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <html>
@@ -87,7 +88,7 @@ function asIkkatsu()
 		}
 	else{
 		for (xIdx=0; xIdx<=frmMeisai.hidKensu.value; xIdx++){ 
-			frmMeisai.hidKonkaiGaku(xIdx).value=frmIkkatsu.IkkatsuGaku.value
+			frmMeisai.hidKonkaiGaku[xIdx].value=frmIkkatsu.IkkatsuGaku.value
 			wk=cfChgStrToNum(frmMeisai.hidGenzaiGaku[xIdx].value) + cfChgStrToNum(frmIkkatsu.IkkatsuGaku.value);
 			ZanGaku[xIdx].innerText=cfChgNumToStr(wk.toFixed(2),1);
 			}
@@ -127,11 +128,11 @@ function afKoushinChk()
 	}else{
 		
 		for (xIdx=0; xIdx<frmMeisai.hidGenzaiGaku.length; xIdx++){
-			wk=Number(frmMeisai.hidGenzaiGaku(xIdx)) + Number(frmMeisai.hidKonkaiGaku(xIdx).value);
+			wk=Number(frmMeisai.hidGenzaiGaku[xIdx]) + Number(frmMeisai.hidKonkaiGaku[xIdx].value);
 
-			if (csFuncIsNumeric2(frmMeisai.hidKonkaiGaku(xIdx),6,0)== false){return false};
+			if (csFuncIsNumeric2(frmMeisai.hidKonkaiGaku[xIdx],6,0)== false){return false};
 
-			if (frmMeisai.hidKonkaiGaku(xIdx).value < 0){
+			if (frmMeisai.hidKonkaiGaku[xIdx].value < 0){
 				alert("マイナス金額は入力できません");
 				return false;}
 			}
@@ -384,13 +385,13 @@ end function
 <%
 Sub asMeisaiHTML()
 '************************************************************************
-'*  関数名　　: Sub asMeisaiHTML() 
-'*  機能概要　: 明細表示時のHTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2008/03/04 Rev 8.3.4 版数を001とする  by 姫原
-'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
+'*  関数名      : Sub asMeisaiHTML() 
+'*  機能概要    : 明細表示時のHTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2008/03/04 Rev 8.3.4 版数を001とする  by 姫原
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
+'*              : Rev 22.1.7   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 
 Dim xIdx
@@ -411,14 +412,11 @@ Dim xCurWk
 <td>
 			<table WIDTH="340px" align="right"  BORDER="1" CELLSPACING="1" CELLPADDING="2" bordercolor="<% = GF_TABLE_BORDERCOLOR %>" bordercolordark="<% = GF_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = GF_TABLE_BORDERCOLORLIGHT %>">
 				<form action="kakunin.asp" method="post" name="frmIkkatsu" target="fraIkkatsu" onsubmit="return false">
-					<colgroup width="110px" height="22px"></colgroup>
-					<colgroup width="230px" height="22px"></colgroup>
-					
-					<tr align="center">
-						<td bgcolor="<% = GF_TABLE_TITLE %>"><font color="white">一括入金</font>
+					<tr align="center" height="22px">
+						<td width="110px" bgcolor="<% = GF_TABLE_TITLE %>"><font color="white">一括入金</font>
 						</td>
 						<td align="right" bgcolor="<%=GF_TABLE_FIELD%>">
-							<input style="text-align: right"; name="IkkatsuGaku" maxlength=6 onchange="afTextChk(this)">
+							<input style="text-align: right; width:calc(100% - 65px);" name="IkkatsuGaku" maxlength=6 onchange="afTextChk(this)">
 							<input type = "button" value = "　反　映　" name="hidTirasiSikibetuCd" onclick="asIkkatsu()">
 						</td>
 					</tr>

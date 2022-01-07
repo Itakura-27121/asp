@@ -2,11 +2,12 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : command.asp
-'*  機能概要　　　: コマンド画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2008/03/04 Ver 001 版数を001とする  by 姫原
-'*  　　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2008/03/04 Ver 001 版数を001とする  by 姫原
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
+'*              : Rev 22.1.7   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <%
@@ -35,39 +36,47 @@ function afIsEnabled(obj) {
 //コマンドボタン動作処理
 function kensakuimg1()
 {
-document.kensakuimg.src="../images/kensakukaishi.gif";
+    if (afIsEnabled(document.kensakuimg)) {
+        document.kensakuimg.src="../images/kensakukaishi_on.gif";
+    }
 }
 function kensakuimg2()
 {
-document.kensakuimg.src="../images/kensakukaishi_on.gif";
+    if (afIsEnabled(document.kensakuimg)) {
+        document.kensakuimg.src="../images/kensakukaishi.gif";
+    }
 }
 function koushinimg1()
 {
-document.koushinimg.src="../images/koushin.gif";
+    if (afIsEnabled(document.koushinimg)) {
+        document.koushinimg.src="../images/koushin_on.gif";
+    }
 }
 function koushinimg2()
 {
-document.koushinimg.src="../images/koushin_on.gif";
+    if (afIsEnabled(document.koushinimg)) {
+        document.koushinimg.src="../images/koushin.gif";
+    }
 }
 function koushinimg3()
 {
-document.koushinimg.src="../images/koushin_disable.gif";
+    document.koushinimg.src="../images/koushin_disable.gif";
 }
 function menuimg1()
 {
-document.menuimg.src="../images/menu_on.gif";
+    document.menuimg.src="../images/menu_on.gif";
 }
 function menuimg2()
 {
-document.menuimg.src="../images/menu.gif";
+    document.menuimg.src="../images/menu.gif";
 }
 function topimg1()
 {
-document.topimg.src="../images/top_on.gif";
+    document.topimg.src="../images/top_on.gif";
 }
 function topimg2()
 {
-document.topimg.src="../images/top.gif";
+    document.topimg.src="../images/top.gif";
 }
 function asDateSet()
 {
@@ -104,21 +113,23 @@ function asOnClickKoushin()
 -->
 </script>
 </head>
-<body >
+<body>
 	<table ALIGN="center" BORDER="0" CELLSPACING="0" CELLPADDING="0">
 		<td height="20">
 		</td>
 		<tr>
 			<!--検索ボタン-->
-			<td NOWRAP ALIGN="center">
-				<a href="command.asp#" target="_self" onMouseOver="" onMouseOut="">
-				<img SRC="../images/kensakukaishi.gif" name="kensakuimg" alt="検索" onclick="asOnClickKensaku();" border="0" WIDTH="90" HEIGHT="18"></td></a>
+			<td NOWRAP>
+				<a href="#" target="_self" onMouseOver="kensakuimg1()" onMouseOut="kensakuimg2()">
+				<img SRC="../images/kensakukaishi.gif" name="kensakuimg" alt="検索"
+				 onclick="asOnClickKensaku();" border="0" WIDTH="90" HEIGHT="18"></a></td>
 		</tr>
 		<tr>
 			<!--更新ボタン-->
-			<td NOWRAP ALIGN="center">
-				<a href="command.asp#" target="_self" onMouseOver="" onMouseOut="">
-				<img SRC="../images/koushin.gif" name="koushinimg" alt="更新" onclick="asOnClickKoushin();" border="0" WIDTH="90" HEIGHT="18"></td></a>
+			<td NOWRAP>
+				<a href="#" target="_self" onMouseOver="koushinimg1()" onMouseOut="koushinimg2()">
+				<img SRC="../images/koushin.gif" name="koushinimg" alt="更新"
+				 onclick="asOnClickKoushin();" border="0" WIDTH="90" HEIGHT="18"></a></td>
 		</tr>
 		<tr>
 			<!--ﾒﾆｭｰに戻るボタン(使用可)-->
