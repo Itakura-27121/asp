@@ -13,6 +13,7 @@
 '*  備考        :
 '*  更新履歴    : 2007/10/10 Rev 7.10.10 新規作成  by 田村
 '*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
@@ -70,11 +71,15 @@ function afAskEnd()
 
 function afPreview()
 {
-	document.imgKensaku.setAttribute("disabled", true);
-	document.imgKensaku.src="../images/preview_disable.gif";
-	parent.fraKensaku.asjSetCookie();
-	parent.fraKensaku.frmKensaku.action='crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
-	parent.fraKensaku.frmKensaku.submit();
+    if (afIsEnabled(document.imgKensaku)) {
+        if (parent.fraKensaku.afNengapiChk()) {
+            document.imgKensaku.setAttribute("disabled", true);
+            document.imgKensaku.src="../images/preview_disable.gif";
+            parent.fraKensaku.asjSetCookie();
+            parent.fraKensaku.frmKensaku.action='crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
+            parent.fraKensaku.frmKensaku.submit();
+        }
+    }
 }
 
 -->
@@ -93,7 +98,7 @@ function afPreview()
 		<!--プレビューボタン(使用可)-->
  		<tr><td nowrap align="center">
 			<a href="command.asp#" target="_self" onMouseOver="afPreview1()" onMouseOut="afPreview2()">
-			<img src="../images/preview.gif" name="imgKensaku" alt="プレビュー" onclick="if(parent.fraKensaku.afNengapiChk()){afPreview()};" border="0" width="90" height="18"></a></td>
+			<img src="../images/preview.gif" name="imgKensaku" alt="プレビュー" onclick="afPreview();" border="0" width="90" height="18"></a></td>
 		</tr>
 
 		<!--ﾒﾆｭｰに戻るボタン(使用可)-->

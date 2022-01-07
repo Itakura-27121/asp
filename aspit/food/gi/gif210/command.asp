@@ -2,10 +2,10 @@
 <% Option Explicit 
 '************************************************************************
 '*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
-'*  更新履歴　	 : 2002/01/07 Ver 001 版数を001とする  by 宮城
+'*  更新履歴　	　: 2002/01/07 Ver 001 版数を001とする  by 宮城
+'*  　　　　　	　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -25,6 +25,11 @@
 //ブラウザの戻るボタンを無効化
 	history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 function afAskEnd()
 {
 	//プログラム終了確認
@@ -34,13 +39,13 @@ function afAskEnd()
 //コマンドボタン動作処理
 function afKensakuimg1()
 {
-	if (kensakuimg.disabled == false){
+    if (afIsEnabled(document.kensakuimg)){
 		document.kensakuimg.src="../images/kensakukaishi_on.gif";
 	}
 }
 function afKensakuimg2()
 {
-	if (kensakuimg.disabled == false){
+    if (afIsEnabled(document.kensakuimg)){
 		document.kensakuimg.src="../images/kensakukaishi.gif";
 	}
 }
@@ -83,10 +88,12 @@ function afUpdData(){
 }
 
 function asjClkSearch(){
-	//2重クリック防止
-	kensakuimg.disabled=true;
-	kensakuimg.src="../images/kensakukaishi_disable.gif";
-	parent.fraKensaku.frmKensaku.submit()
+    //2重クリック防止
+    if (afIsEnabled(document.kensakuimg)) {
+        kensakuimg.setAttribute("disabled", true);
+        kensakuimg.src="../images/kensakukaishi_disable.gif";
+        parent.fraKensaku.frmKensaku.submit()
+    }
 }
 
 
