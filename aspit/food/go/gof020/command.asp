@@ -81,8 +81,13 @@ function asKensakuChk()
     if (afIsEnabled(document.imgKensaku)) {
         imgKensaku.setAttribute("disabled", true);
         imgKensaku.src="../images/kensakukaishi_disable.gif";
+
         if(afErrChk()){
-               parent.fraList.document.frmSearch.submit();
+            parent.fraList.document.frmSearch.submit();
+        }
+        else{
+            imgKensaku.removeAttribute("disabled");
+            imgKensaku.src="../images/kensakukaishi.gif";
         }
     }
     else{
@@ -94,10 +99,21 @@ function asKensakuChk()
 function asOnClickKoushin()
 {
     if (afIsEnabled(document.imgKousin)) {
+        imgKousin.setAttribute("disabled", true);
+        imgKousin.src="../images/koushin_disable.gif";
+
         if(parent.fraMeisai.afCheckData()== true){
             parent.fraMeisai.document.frmAction.hidPhaseFlg.value=3;
             parent.fraMeisai.document.frmAction.submit();
         }
+        else{
+            imgKousin.removeAttribute("disabled");
+            imgKousin.src="../images/koushin.gif";
+        }
+    }
+    else{
+        imgKousin.removeAttribute("disabled");
+        imgKousin.src="../images/koushin.gif";
     }
 }
 
