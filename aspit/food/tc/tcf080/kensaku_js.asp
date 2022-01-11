@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 検索画面のJavaScript
 '*  備考        : 
 '*  更新履歴    : Rev 17.2.6 No.16_059 レシピPJ(調理工程表) 新規作成 by 森川
+'*              : Rev 22.1.7   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 
 
@@ -1031,6 +1032,7 @@ function asjGetMultipleValue($vObj){
 '*  引数        : 無し
 '*  備考        : 無し
 '*  更新履歴    : Rev 17.2.6 No.16_059 レシピPJ(調理工程表) 新規作成 by 森川
+'*              : Rev 22.1.7   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 function asMeisaiSearch() {
@@ -1125,8 +1127,10 @@ function asMeisaiSearch_success(responseText, textStatus, jqXHR) {
         <%'明細Div・コマンドボタンを表示 '%>
         $("#divMeisai").show();
         
-        <%'明細固定列の位置調整（※即実行するとなぜか位置ずれを起こすケースがあるので100ms後実行）'%>
+        <%'明細固定列の位置調整（※即実行するとなぜか位置ずれを起こすケースがあるので100ms後,300ms後,500ms後実行）'%>
         setTimeout(asAdjustMaskLeft, 100);
+        setTimeout(asAdjustMaskLeft, 300);
+        setTimeout(asAdjustMaskLeft, 500);
         
         <%'明細ParameterObjの初期化 '%>
         asConsoleLog("明細ParameterObjの初期化");
