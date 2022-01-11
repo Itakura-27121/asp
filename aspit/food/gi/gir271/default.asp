@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-
+<!--Revision 22.1.4 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -17,10 +17,10 @@
 '*              : 2009/06/08 Rev 9.6.8  PF2次フェーズ対応 by 北原
 '*              : Rev 12.12.6 レイアウト改修（チラシ配布実績　追加） by 高木
 '*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
-<!--Revision 12.12.6 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

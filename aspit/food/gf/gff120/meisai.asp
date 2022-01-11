@@ -30,7 +30,7 @@
 function asOn()
 {
     parent.fraCommand.koushinimg.removeAttribute("disabled");
-	parent.fraCommand.koushinimg1();
+    parent.fraCommand.koushinimg.src="../images/koushin.gif";
 	parent.fraCommand.koushinimg.onMouseOver="parent.fraCommand.koushinimg1();"
 	parent.fraCommand.koushinimg.onMouseOut="parent.fraCommand.koushinimg2();"
 }
@@ -39,7 +39,7 @@ function asOn()
 function CommandRedrawOK()
 {
     parent.fraCommand.kensakuimg.removeAttribute("disabled");
-    parent.fraCommand.kensakuimg1();
+    parent.fraCommand.kensakuimg.src="../images/kensakukaishi.gif";
 }
 
 function afKingakuKei(pIdx)

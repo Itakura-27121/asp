@@ -2,12 +2,12 @@
 <%
 '************************************************************************
 '*  ﾌｧｲﾙ名		: kesaku.asp
-'*  版数			: 001
 '*  機能概要		: 検索画面を表示
 '*  備考			:
 '*  更新履歴　　	: 2002/01/10 Ver 001 版数を001とする  by 高松
 '*  　　　　		: 2010/04/26 Rev 10.4.26 ｼﾞｰ、ｻﾞｰ、SVR対応、SVF化対応 by 宮本
 '*                  : Rev 16.5.31  [No.16_011] 検索条件制御(売上一部機能) by 江崎
+'*                  : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -756,13 +756,13 @@ End Sub
 Sub asMakeMonth()
 '************************************************************************
 '*  関数名　　: Sub asMakeMonth() 
-'*  版数　　　: 001
 '*  機能概要　: 日付HTML作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2002/01/10 Ver 001 版数を001とする  by 高松
 '*            : 2016/05/24 Rev 16.5.24   No.16_11 検索条件制御(売上一部機能) 新規作成 by 江崎
+'*            : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 Dim apintIdx            '添字
 dim apIdx               '添字
@@ -990,8 +990,8 @@ var apstrHTML;
 		apstrHTML = "　";
 		idSyukoKbn.innerHTML=apstrHTML;
 		//分類選択不可
-		frmKensaku.selDaiBunrui.disabled = true;
-		frmKensaku.selCyuBunrui.disabled = true;
+		frmKensaku.selDaiBunrui.setAttribute("disabled", true);
+		frmKensaku.selCyuBunrui.setAttribute("disabled", true);
 		break;
 	//食材別
 	case 2:
@@ -1002,8 +1002,8 @@ var apstrHTML;
 		apstrHTML = apstrHTML + "<input type='radio' value='2' name='rdoSyukoKbn' checked>全て";
 		idSyukoKbn.innerHTML=apstrHTML;
 		//分類選択可
-		frmKensaku.selDaiBunrui.disabled = false;
-		frmKensaku.selCyuBunrui.disabled = false;
+		frmKensaku.selDaiBunrui.removeAttribute("disabled");
+		frmKensaku.selCyuBunrui.removeAttribute("disabled");
 		break;
 	}
 }

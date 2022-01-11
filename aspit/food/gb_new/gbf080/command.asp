@@ -33,9 +33,17 @@ function afIsEnabled(obj) {
 
 //コマンドボタン動作処理
 function afSearchimg1()
-	{document.imgSearchimg.src="../images/kensakukaishi_on.gif";}
+{
+    if (afIsEnabled(document.imgSearchimg)) {
+        document.imgSearchimg.src="../images/kensakukaishi_on.gif";
+    }
+}
 function afSearchimg2()
-	{document.imgSearchimg.src="../images/kensakukaishi.gif";}
+{
+    if (afIsEnabled(document.imgSearchimg)) {
+        document.imgSearchimg.src="../images/kensakukaishi.gif";
+    }
+}
 function afMenuimg1()
 	{document.imgMenuimg.src="../images/menu_on.gif";}
 function afMenuimg2()

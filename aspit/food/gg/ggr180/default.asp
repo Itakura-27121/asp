@@ -1,5 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
+<!-- Revision 22.1.4 -->
 <%
 '************************************************************************
 '*  ファイル名	: default.asp
@@ -11,6 +12,7 @@
 '*				: 2010/04/26 SVF化、ｼﾞｰ/ｻﾞｰ/SVR機能対応 by oisi
 '*              : Rev 12.5.23 ﾒﾆｭｰCD型・桁数変更対応 by tamura
 '*              : Rev 13.5.7 メニュー売上数計算のバグ修正 by 鈴木
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -21,7 +23,6 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 
 <html>
-<!-- Revision 12.5.23 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

@@ -10,11 +10,12 @@
 <!--#INCLUDE FILE="../food/common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : kensaku.asp
-'*  機能概要　　　: 一覧検索画面を表示
-'*  備考　　　　　: 
-'*  更新履歴      : 2009/09/14 Rev 9.9.14 新規作成  by M.Iiduka
-'*                : Rev 18.7.23  No.18_014 ポータル機能強化 ポータルURLを定数に置換 by 鈴木
+'*  ファイル名  : kensaku.asp
+'*  機能概要    : 一覧検索画面を表示
+'*  備考        : 
+'*  更新履歴    : 2009/09/14 Rev 9.9.14 新規作成  by M.Iiduka
+'*              : Rev 18.7.23  No.18_014 ポータル機能強化 ポータルURLを定数に置換 by 鈴木
+'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim agstrFileKbn()	    'ファイル区分配列
 Dim agintFileKbnCnt	    'ファイル区分数
@@ -88,13 +89,12 @@ End Function
 <%
 Sub asHTML()
 '************************************************************************
-'*  関数名　　: asHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 検索画面表示
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴  : 2009/09/14 Rev 9.9.14 新規作成  by M.Iiduka
+'*  関数名      : asHTML() 
+'*  機能概要    : 検索画面表示
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2009/09/14 Rev 9.9.14 新規作成  by M.Iiduka
+'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim aplngCnt
 Dim xIdx
@@ -172,10 +172,10 @@ function afSetKensakuJouken()
 </script>
 
 <body onload="afSetKensakuJouken();frmKensaku.submit();" style="margin:0px;">
-<table cellspacing="0" cellpadding="0" border="0" width="750">
-	<tr><td>
-	<img Src="../image/header/pdl-ichiran.gif" WIDTH="776" HEIGHT="55">
-	</td></tr>
+<table cellspacing="0" cellpadding="0" border="0" width="780">
+	<tr>
+	    <td><img Src="../image/header/pdl-ichiran.gif" WIDTH="776" HEIGHT="55"></td>
+	</tr>
 	<tr><td width="100%">&nbsp;</td></tr>
 	<tr><td>
 		<table width="750" border="0" cellspacing="0" cellpadding="0">
@@ -244,7 +244,7 @@ function afSetKensakuJouken()
 							<table>
 								<tr>
 									<td width="80px">キーワード</td>
-									<td><input type="text" name="txtKeyword" value="<%=xData%>" size="80" maxlength="40">&nbsp;&nbsp;</td>
+									<td><input type="text" name="txtKeyword" value="<%=xData%>" style="width: 416px" maxlength="40">&nbsp;&nbsp;</td>
 									<td>
 										<input type="radio" name="rdoAndOr" value="0" <%=xChecked(0)%> onclick="frmKensaku.hidAndOr.value=this.value;">&nbsp;AND
 										<input type="radio" name="rdoAndOr" value="1" <%=xChecked(1)%> onclick="frmKensaku.hidAndOr.value=this.value;">&nbsp;OR

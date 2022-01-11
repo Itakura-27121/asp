@@ -331,9 +331,9 @@ span.vertical_align_top label {
 }
 #idDownloadLayerMeisai
 {
-    height:20px;
+    min-height:20px;
 }
 #idDownloadLayerMessage
 {
-    height:20px;
+    min-height:20px;
 }

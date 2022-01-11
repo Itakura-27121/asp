@@ -57,11 +57,15 @@ function afIsEnabled(obj) {
 //コマンドボタン動作処理
 function asfKakuteimg1()
 {
-document.kakuteiimg.src="../images/kakutei_on.gif";
+    if (afIsEnabled(document.kakuteiimg)) {
+        document.kakuteiimg.src="../images/kakutei_on.gif";
+    }
 }
 function asfKakuteimg2()
 {
-document.kakuteiimg.src="../images/kakutei.gif";
+    if (afIsEnabled(document.kakuteiimg)) {
+        document.kakuteiimg.src="../images/kakutei.gif";
+    }
 }
 function asjTojiruimg1()
 {

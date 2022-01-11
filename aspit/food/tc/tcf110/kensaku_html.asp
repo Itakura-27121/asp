@@ -10,6 +10,7 @@ Sub asCreateHtml_Kensaku()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 17.2.6 新規作成 by 力久
+'*              : Rev 22.1.7   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
     Dim xIdx
 
@@ -34,7 +35,7 @@ Sub asCreateHtml_Kensaku()
 %>
 
 <div id="idMenuHeader" style="width:900px;display:none;">
-    <table class="tbl_radius tbl_shadow tbl_border">
+    <table class="tbl_radius tbl_shadow">
         <tr>
             <td class="cell_header cell_center" colspan="2">
                 公開ステータス
@@ -110,23 +111,22 @@ Sub asCreateHtml_Kensaku()
 %>
 <form id="frmKensaku" name="frmKensaku">
 <div id="divKensaku" style="height:auto; width:650px;margin-top:20px;display:none;">
-    <table class="tbl_radius tbl_shadow tbl_border">
+    <table class="tbl_shadow tbl_border" style="width:380px;">
         <tr>
-            <td class="cell_header cell_center" style="width:350px;cursor:pointer;" id="idTenpoKensakuToggle">
+            <td class="cell_header cell_center" style="cursor:pointer;" id="idTenpoKensakuToggle">
                 店舗検索
                 <img src="<% cwStr(G_CON_IMG_ICON_TREE_CLOSE) %>" name="imgClose" class="img_button right" style="height:15px;width:15px;"
                  id="imgBtnTenpoSearchLayer" alt="店舗検索を開く" title="店舗検索を開く" />
             </td>
         </tr>
-
     </table>
     <div id="tblTenpoKensaku" style="display:none;">
-        <table class="tbl_radius tbl_shadow tbl_border">
+        <table class="tbl_shadow tbl_border" style="width:380px;">
             <tr>
-                <td class="cell_header cell_center" style="width:74px;">
+                <td class="cell_header cell_center" style="width:80px;">
                     表示件数
                 </td>
-                <td class="cell_field cell_left" style="width:264px;">
+                <td class="cell_field cell_left">
                     <select id="lngDisplayCount" class="selNum3">
                     <% For xIdx = 0 To UBound(aparrMaxCount) %>
                         <option value="<% cwStr(aparrMaxCount(xIdx)) %>" <% cwStr(cfCompareToSelected(aplngDisplayCount, aparrMaxCount(xIdx))) %>><% cwStr(aparrMaxCount(xIdx)) %></option>
@@ -150,7 +150,7 @@ Sub asCreateHtml_Kensaku()
                 </td>
                 <td class="cell_field cell_left">
                     ＊
-                    <input type="text" id="idTenpoName" maxlength="30" size="35"/>
+                    <input type="text" id="idTenpoName" maxlength="30" style="width: calc(100% - 50px)"/>
                     ＊
                 </td>
             </tr>

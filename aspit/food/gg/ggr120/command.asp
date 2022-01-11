@@ -2,11 +2,11 @@
 <%
 '************************************************************************
 '*  ファイル名	: command.asp
-'*  版数			: 001
 '*  機能概要		: コマンドフレームを表示
 '*  備考			:
 '*  更新履歴　　	: 2002/01/10 Ver 001 版数を001とする  by 高松
 '*  　　　　		: 2010/04/26 Rev 10.4.26 ｼﾞｰ、ｻﾞｰ、SVR対応、SVF化対応 by 宮本
+'*  　　　　		: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -27,6 +27,11 @@
 	//ブラウザの戻るボタンを無効化
 	history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afGraphimg1()
 {
@@ -38,13 +43,13 @@ document.imgGraph.src="../images/graph.gif";
 }
 function afKensakuimg1()
 {
-	if (imgKensaku.disabled==false){
+    if (afIsEnabled(imgKensaku)){
 		document.imgKensaku.src="../images/preview_on.gif";
 	}
 }
 function afKensakuimg2()
 {
-	if (imgKensaku.disabled==false){
+    if (afIsEnabled(imgKensaku)){
 		document.imgKensaku.src="../images/preview.gif";
 	}
 }
@@ -72,11 +77,15 @@ function afAskEnd()
 }
 function afPreview()
 {
-	imgKensaku.disabled=true;
-	imgKensaku.src="../images/preview_disable.gif";
-	parent.fraKensaku.frmKensaku.action='../ggr120/crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
-	//parent.fraKensaku.frmKensaku.action='crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime') + '&hidEditFlg=' + apEditFlg;
-	parent.fraKensaku.frmKensaku.submit();
+    if (afIsEnabled(document.imgKensaku)) {
+        if (parent.fraKensaku.afTaisyobiChk()) {
+            imgKensaku.setAttribute("disabled", true);
+            imgKensaku.src="../images/preview_disable.gif";
+            parent.fraKensaku.frmKensaku.action='../ggr120/crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
+            //parent.fraKensaku.frmKensaku.action='crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime') + '&hidEditFlg=' + apEditFlg;
+            parent.fraKensaku.frmKensaku.submit();
+        }
+    }
 }
 
 -->
@@ -100,7 +109,7 @@ function afPreview()
 			<td nowrap align="center">
 				<a href="command.asp#" target="_self" onMouseOver="afKensakuimg1()" onMouseOut="afKensakuimg2()">
 					<img src="../images/preview.gif" name="imgKensaku" alt="プレビュー" 
-						onclick="if(parent.fraKensaku.afTaisyobiChk()){afPreview();}" 
+						onclick="afPreview();" 
 						border="0" width="90" height="18"></a></td></tr>
 
 		<!--ﾒﾆｭｰに戻るボタン(使用可)-->

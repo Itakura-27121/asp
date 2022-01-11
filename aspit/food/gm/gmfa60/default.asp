@@ -1,12 +1,14 @@
-<%@ Language=VBScript %><% Option Explicit %>
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<!-- Revision 22.1.7 -->
 <%
 '************************************************************************
-'*  ファイル名　  : default.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: フレーム分割
-'*  備考　　　　　:
-'*  更新履歴　　　: 2004/02/18 Ver 001 版数を001とする  by toho大森
-'*                : 2007/05/11 Rev7.5.11 発注条件指定へのボタン表示/非表示機能の追加対応
+'*  ファイル名  : default.asp
+'*  機能概要    : フレーム分割
+'*  備考        :
+'*  更新履歴    : 2004/02/18 Ver 001 版数を001とする  by toho大森
+'*              : 2007/05/11 Rev7.5.11 発注条件指定へのボタン表示/非表示機能の追加対応
+'*              : Rev 22.1.7   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <%
@@ -30,7 +32,6 @@ Sub asMain()
 	Call csCheckUseFunction("GMFA60")
 	%>
 	<html>
-<!-- Revision 7.5.11 -->
 	<head>
 	<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 	<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

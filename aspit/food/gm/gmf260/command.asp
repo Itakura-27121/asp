@@ -9,7 +9,6 @@
 <%
 '************************************************************************
 '*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/01/17 Ver 001 版数を001とする  by 大谷
@@ -18,6 +17,7 @@
 '*  更新履歴　　　: 2004/08/09 Ver 004 複数業態・店舗への複写対応  by toho大森
 '*  更新履歴　　　: 2009/11/20 Rev9.11.20 閉店非表示対応、検索条件Cookie保存 by 池松
 '*                : Rev 12.7.24 店舗の更新制御（削除のみ許可）をできる機能追加対応  by tamura
+'*                : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 
@@ -32,37 +32,42 @@
 //ブラウザの戻るボタンを無効化
 history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function imgKensaku1(){
-	if (imgKensaku.disabled==false){
+    if (afIsEnabled(document.imgKensaku)){
 		document.imgKensaku.src="../images/kensakukaishi_on.gif";}
 }
 function imgKensaku2(){
-	if (imgKensaku.disabled==false){
+    if (afIsEnabled(document.imgKensaku)){
 		document.imgKensaku.src="../images/kensakukaishi.gif";}
 }
 function imgKoushin1(){
-	if (imgKoushin.disabled==false){
+    if (afIsEnabled(document.imgKoushin)){
 		document.imgKoushin.src="../images/koushin_on.gif";}
 }
 function imgKoushin2(){
-	if (imgKoushin.disabled==false){
+    if (afIsEnabled(document.imgKoushin)){
 		document.imgKoushin.src="../images/koushin.gif";}
 }
 function imgSentaku1(){
-	if (imgSentaku.disabled==false){
+    if (afIsEnabled(document.imgSentaku)){
 		document.imgSentaku.src="images/sentakunomihyoji_on.gif";}
 }
 function imgSentaku2(){
-	if (imgSentaku.disabled==false){
+    if (afIsEnabled(document.imgSentaku)){
 		document.imgSentaku.src="images/sentakunomihyoji.gif";}
 }
 function imgMisentaku1(){
-	if (imgMisentaku.disabled==false){
+    if (afIsEnabled(document.imgMisentaku)){
 		document.imgMisentaku.src="images/misettei_on.gif";}
 }
 function imgMisentaku2(){
-	if (imgMisentaku.disabled==false){
+    if (afIsEnabled(document.imgMisentaku)){
 		document.imgMisentaku.src="images/misettei.gif";}
 }
 function imgMenu1()
@@ -82,11 +87,11 @@ function imgTop2()
 document.imgTop.src="../images/top.gif";
 }
 function imgFukusya1(){
-	if (imgFukusya.disabled==false){
+    if (afIsEnabled(document.imgFukusya)){
 		document.imgFukusya.src="../images/fukusya_on.gif";}
 }
 function imgFukusya2(){
-	if (imgFukusya.disabled==false){
+    if (afIsEnabled(document.imgFukusya)){
 		document.imgFukusya.src="../images/fukusya.gif";}
 }
 function afAskEnd()
@@ -113,6 +118,15 @@ function afcopy()
 	Win = window.open('','fraCopyKensaku','Width=770,Height=660,toolbar=no,menubar=no,scrollbar=yes,status=no,location=no,resizable=yes');
 	Win.moveTo(0,0);
 	parent.fraKensaku.document.frmKensaku.submit();
+}
+
+function afUpdate()
+{
+    if (afIsEnabled(document.imgKoushin)) {
+        if (parent.fraMeisai.afNumChk()) {
+            parent.fraMeisai.afUpdateMsg();
+        }
+    }
 }
 
 //ｳｲﾝﾄﾞｳを閉じる
@@ -211,7 +225,7 @@ sub main()
 		<tr><td align="center" NOWRAP>
 		<a href="#" target="_self" onMouseOver="imgKoushin1()" onMouseOut="imgKoushin2()">
 		<img SRC="../images/koushin.gif" name="imgKoushin" alt="更新" 
-		onclick="if (parent.fraMeisai.afNumChk()){parent.fraMeisai.afUpdateMsg();}" border="0" WIDTH="90" HEIGHT="18"></a></td>
+		onclick="afUpdate();" border="0" WIDTH="90" HEIGHT="18"></a></td>
 		</tr>
 
 <%
@@ -253,6 +267,14 @@ sub main()
 
 function afFrmInfo(xFlg)
 {	
+    if (xFlg==0){
+        if (afIsEnabled(document.imgKensaku)==false){return false;}
+    }else if(xFlg==1){
+        if (afIsEnabled(document.imgSentaku)==false){return false;}
+    }else if(xFlg==4){
+        if (afIsEnabled(document.imgMisentaku)==false){return false;}
+    }
+
 	//チェック処理
 	if (parent.fraKensaku.afInputCheck()==false){return false;}
 	
@@ -283,15 +305,15 @@ function afFrmInfo(xFlg)
 			parent.fraKensaku.document.frmKensaku.target = "fraMeisai";
 			
 <%If apintHattyubunruiDelTenpoFlg = 0 Then%>
-			document.imgKensaku.disabled=true;
+			document.imgKensaku.setAttribute("disabled", true);
 			document.imgKensaku.src="../images/kensakukaishi_disable.gif";
 <%end if%>
-			document.imgKoushin.disabled=true;
+			document.imgKoushin.setAttribute("disabled", true);
 			document.imgKoushin.src="../images/Koushin_disable.gif";
-			document.imgSentaku.disabled=true;
+			document.imgSentaku.setAttribute("disabled", true);
 			document.imgSentaku.src="images/sentakunomihyoji_disable.gif";
 <%If apintHattyubunruiDelTenpoFlg = 0 Then%>
-			document.imgMisentaku.disabled=true;
+			document.imgMisentaku.setAttribute("disabled", true);
 			document.imgMisentaku.src="images/misettei_disable.gif";
 <%end if%>
 	
@@ -300,15 +322,15 @@ function afFrmInfo(xFlg)
 		}
 	}
 <%If apintHattyubunruiDelTenpoFlg = 0 Then%>
-	document.imgKensaku.disabled=true;
+	document.imgKensaku.setAttribute("disabled", true);
 	document.imgKensaku.src="../images/kensakukaishi_disable.gif";
 <%end if%>
-	document.imgKoushin.disabled=true;
+	document.imgKoushin.setAttribute("disabled", true);
 	document.imgKoushin.src="../images/Koushin_disable.gif";
-	document.imgSentaku.disabled=true;
+	document.imgSentaku.setAttribute("disabled", true);
 	document.imgSentaku.src="images/sentakunomihyoji_disable.gif";
 <%If apintHattyubunruiDelTenpoFlg = 0 Then%>
-	document.imgMisentaku.disabled=true;
+	document.imgMisentaku.setAttribute("disabled", true);
 	document.imgMisentaku.src="images/misettei_disable.gif";
 <%end if%>
 	

@@ -447,16 +447,15 @@ end sub
 <%
 Sub asMeisaiHyojiHTML()
 '************************************************************************
-'*  関数名　　: Sub asMeisaiHyojiHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 新規登録時のHTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2006/08/08 Ver 001 版数を001とする  by t.tanaka
-'*			  : 2008/07/16 Ver 8.7.16 FC請求ロイヤリティ計算対応 by M.Iiduka
-'*			  : 2011/02/22 Rev 11.2.22 FC請求改善 by 神田
-'*            : Rev 19.3.8 No.18_015 軽減税率対応(s-57) 仕入請求率,値引率の処理を削除,税率区分の処理を追加 by 田原
+'*  関数名      : Sub asMeisaiHyojiHTML() 
+'*  機能概要    : 新規登録時のHTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2006/08/08 Ver 001 版数を001とする  by t.tanaka
+'*              : 2008/07/16 Ver 8.7.16 FC請求ロイヤリティ計算対応 by M.Iiduka
+'*              : 2011/02/22 Rev 11.2.22 FC請求改善 by 神田
+'*              : Rev 19.3.8 No.18_015 軽減税率対応(s-57) 仕入請求率,値引率の処理を削除,税率区分の処理を追加 by 田原
+'*              : Rev 22.1.7   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim aplngIdx	'ループカウンタ
 Dim xTemp
@@ -849,7 +848,7 @@ Dim xChecked
 				    <TD noWrap bgcolor="<% = MASTER_TABLE_FIELD %>">
 						<input type="text" name="txtKomoku<%=xIdex%>" value=""; style="HEIGHT: 22px; WIDTH:100%" maxlength="50" style="text-ALIGN:left"></td>
 					<TD noWrap bgcolor="<% = MASTER_TABLE_FIELD %>">
-						<input type="text" name="txtKingaku<%=xIdex%>" value=""; style="HEIGHT: 22px; WIDTH:100%" maxlength="12" style="text-ALIGN:right"></TR>
+						<input type="text" name="txtKingaku<%=xIdex%>" value=""; style="HEIGHT: 22px; WIDTH:100%" maxlength="12" style="text-ALIGN:right"></TD>
 					<TD noWrap bgcolor="<% = MASTER_TABLE_FIELD %>">
 						<select size ="1" name="selSekyuKubn<%=xIdex%>" style="WIDTH:100%">
 							<option value="0"selected>固定</option>
@@ -877,7 +876,7 @@ Dim xChecked
 				    <TD noWrap bgcolor="<% = MASTER_TABLE_FIELD %>">
 						<input type="text" name="txtKomoku<%=xIdex%>" value="<% =agstrTblData(3,xArrayIndx)%>"; style="HEIGHT:22px; WIDTH:100%" maxlength="50" style="text-ALIGN:left"></td>
 					<TD noWrap bgcolor="<% = MASTER_TABLE_FIELD %>">
-						<input type="text" name="txtKingaku<%=xIdex%>" value="<% =agstrTblData(4,xArrayIndx)%>"; style="HEIGHT:22px; WIDTH:100%" maxlength="12" style="text-ALIGN:right"></TR>
+						<input type="text" name="txtKingaku<%=xIdex%>" value="<% =agstrTblData(4,xArrayIndx)%>"; style="HEIGHT:22px; WIDTH:100%" maxlength="12" style="text-ALIGN:right"></TD>
 					<TD noWrap bgcolor="<% = MASTER_TABLE_FIELD %>">
 					<%
 						erase apstrSelected '配列削除
