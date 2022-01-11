@@ -7,6 +7,7 @@
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
 '*  更新履歴　	  : 2008/07/08 Rev 8.7.2 新規作成  by M.Iiduka
+'*                : Rev 22.1.7 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 横尾
 '************************************************************************
 %>
 <%
@@ -26,17 +27,23 @@
 
 //ブラウザの戻るボタンを無効化
 history.forward();
-
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) 
+{
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
 //コマンドボタン動作処理
 function afKensakuimg1()
 {
-	if (imgKoushin.disabled==false){
-		document.imgKensaku.src="../images/kensakukaishi_on.gif";}
+    if (afIsEnabled(document.imgKoushin)) {
+        document.imgKensaku.src="../images/kensakukaishi_on.gif";
+    }
 }
 function afKensakuimg2()
 {
-	if (imgKoushin.disabled==false){
-		document.imgKensaku.src="../images/kensakukaishi.gif";}
+    if (afIsEnabled(document.imgKoushin)) {
+        document.imgKensaku.src="../images/kensakukaishi.gif";
+    }
 }
 function afMenuimg1()
 {
@@ -55,30 +62,32 @@ function afTopimg2()
 document.imgTop.src="../images/top.gif";
 }
 function imgKoushin1(){
-	if (imgKoushin.disabled==false){
-		document.imgKoushin.src="../images/Koushin_on.gif";}
+    if (afIsEnabled(document.imgKoushin)) {
+        document.imgKoushin.src="../images/Koushin_on.gif";
+    }
 }
 function imgKoushin2(){
-	if (imgKoushin.disabled==false){
-		document.imgKoushin.src="../images/Koushin.gif";}
+    if (afIsEnabled(document.imgKoushin)) {
+        document.imgKoushin.src="../images/Koushin.gif";
+    }
 }
 
 //2重クリック防止
 function afDisable(){
 	imgKensaku.src="../images/kensakukaishi_disable.gif"
-	imgKensaku.disabled=true;
+	imgKensaku.setAttribute("disabled", true);
 	imgKoushin.src="../images/koushin_disable.gif"
-	imgKoushin.disabled=true;	
+	imgKoushin.setAttribute("disabled", true);	
 }
 //2重クリック解除(検索)
 function afDisOffKensaku(){
 	imgKensaku.src="../images/kensakukaishi.gif"
-	imgKensaku.disabled=false;
+	imgKensaku.removeAttribute("disabled");
 }
 //2重クリック解除(更新)
 function afDisOffKoushin(){
 	imgKoushin.src="../images/koushin.gif"
-	imgKoushin.disabled=false;	
+	imgKoushin.removeAttribute("disabled");
 }
 
 //プログラム終了確認
@@ -91,24 +100,30 @@ function askEnd()
 //検索
 function afKensaku()
 {
-	parent.fraKensaku.asSetDispCnt();
-	parent.fraKensaku.frmSearch.submit();
+    if(afIsEnabled(document.imgKensaku)){
+        afDisable();
+        parent.fraKensaku.asSetDispCnt();
+        parent.fraKensaku.frmSearch.submit();
+    }
 }
 
 //更新
 function afKoushin()
 {
-	if (confirm("更新しますか？")==false){
-		return false;
-	}
-	//更新
-	if (parent.fraMeisai.afChkData(parent.fraMeisai.frmIchiran.hidDispKensu.value,2)==false){
-		return false;
-	}
-	afDisable();
-	parent.fraMeisai.frmIchiran.hidUpFlg.value=2;
-	parent.fraMeisai.frmIchiran.submit();		
-	return true;
+    if(afIsEnabled(document.imgKoushin)){
+    
+        if (confirm("更新しますか？")==false){
+            return false;
+        }
+        //更新
+        if (parent.fraMeisai.afChkData(parent.fraMeisai.frmIchiran.hidDispKensu.value,2)==false){
+            return false;
+        }
+        afDisable();
+        parent.fraMeisai.frmIchiran.hidUpFlg.value=2;
+        parent.fraMeisai.frmIchiran.submit();		
+        return true;
+    }
 }
 
 //-->
@@ -122,7 +137,7 @@ function afKoushin()
 	<table  ALIGN="center" width="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0">
 		<!--検索ボタン(使用可)-->
 		<tr><td NOWRAP ALIGN="center"><a href="#" target="_self" onMouseOver="afKensakuimg1()" onMouseOut="afKensakuimg2()">
-			<img SRC="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="afDisable();afKensaku()" border="0" WIDTH="90" HEIGHT="18"></td></a>
+			<img SRC="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="afKensaku()" border="0" WIDTH="90" HEIGHT="18"></td></a>
 		</tr>
 		<!--更新ボタン(使用可)-->
 		<tr><td align="center" NOWRAP>

@@ -13,6 +13,7 @@
 '*  機能概要　　　: 初期画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2006/02/16 Rev 6.2.16 新規  by yamamura
+'*                : Rev 22.1.7 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 横尾
 '************************************************************************
 %>
 
@@ -22,7 +23,7 @@
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
 <title>損益基本マスタ</title>
 </head>
-<!-- Revision 6.2.16 -->
+<!-- Revision 22.1.7 -->
 
 <script Language="JavaScript">
 <!--
