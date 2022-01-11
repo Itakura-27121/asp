@@ -1,15 +1,16 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
+<!--Revision 22.1.11 -->
 <%
 '************************************************************************
-'*  ファイル名　  : defaultkanren.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 初期画面を表示
-'*  備考　　　　　:
-'*  更新履歴　	  : 2008/12/15 Rev 8.12.15 新規作成  by 北原
-'*  　　　　　　　: 2009/04/21 Rev 9.4.21  ﾒｰｶｰ機能追加 by tamura
-'*　　　　　　　　: 2010/10/14 Rev 10.10.14 企業食材CD,企業食材名称を追加(企業ﾛｸﾞｲﾝ食材関連付ﾏｽﾀ遷移時)　by 神田
-'*　　　　　　　　: 　　　　　　　　　　　　使用可能ﾕｰｻﾞｰﾁｪｯｸを削除　by 神田
+'*  ファイル名  : defaultkanren.asp
+'*  機能概要    : 初期画面を表示
+'*  備考        :
+'*  更新履歴    : 2008/12/15 Rev 8.12.15 新規作成  by 北原
+'*              : 2009/04/21 Rev 9.4.21  ﾒｰｶｰ機能追加 by tamura
+'*              : 2010/10/14 Rev 10.10.14 企業食材CD,企業食材名称を追加(企業ﾛｸﾞｲﾝ食材関連付ﾏｽﾀ遷移時)　by 神田
+'*              :                         使用可能ﾕｰｻﾞｰﾁｪｯｸを削除　by 神田
+'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 
 '************************************************************************
@@ -19,7 +20,6 @@
 <!--#INCLUDE FILE="../../../food/common/include.asp"-->
 
 <html>
-<!--Revision 10.10.14 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
@@ -46,13 +46,20 @@ Sub Main()
 	'セッションチェック
 	if not cfSessionChk then exit sub
 
-'del Rev 10.10.14	
-'	'使用可能ユーザであるかどうかチェック
-'	call csCheckUseFunction(SESSION("PROCID"))
-	
-	%>
-	<frameset cols="350px,*" frameborder="YES" border="1" framespacing="1" rows="*"> 
-		<frameset rows="*,235px,60px" frameborder="YES" border="1" framespacing="1" cols="350px">
+Dim xUserAgent
+Dim xLeftWidth
+Dim xMidHeight
+    xUserAgent = LCase(Request.ServerVariables("HTTP_USER_AGENT"))
+    If InStr(xUserAgent, "msie") > 0 Or InStr(xUserAgent, "trident") > 0 Then
+        xLeftWidth = "350px"
+        xMidHeight = "235px"
+    Else
+        xLeftWidth = "355px"
+        xMidHeight = "255px"
+    End If
+%>
+	<frameset cols="<%=xLeftWidth%>,*" frameborder="YES" border="1" framespacing="1" rows="*"> 
+		<frameset rows="*,<%=xMidHeight%>,60px" frameborder="YES" border="1" framespacing="1" cols="350px">
 			<!--一覧部分のファイル指定(左上)-->
 			<frame name="fraList_k" scrolling="auto" src="list.asp?hidGyosyaCd=<%=request("hidGyosyaCd")%>&hidGyosyaNm=<%=Server.URLEncode(request("hidGyosyaNm"))%>&hidShokuzaiCd=<%=Server.URLEncode(request("hidShokuzaiCd"))%>&hidShokuzaiNm=<%=Server.URLEncode(request("hidShokuzaiNm"))%>&hidSelectKigyoCd=<%=request("hidSelectKigyoCd")%>&hidTransFlg=<%=request("hidTransFlg")%>
 															&hidKigyoShokuCd=<%=Server.URLEncode(Request("hidKigyoShokuCd"))%>&hidKigyoShokuNm=<%=Server.URLEncode(Request("hidKigyoShokuNm"))%>" marginheight="5px" marginwidth="5px">
