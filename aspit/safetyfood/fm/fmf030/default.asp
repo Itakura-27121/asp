@@ -72,9 +72,9 @@ Dim xUserAgent
 Dim xTopHeight
     xUserAgent = LCase(Request.ServerVariables("HTTP_USER_AGENT"))
     If InStr(xUserAgent, "msie") > 0 Or InStr(xUserAgent, "trident") > 0 Then
-        xTopHeight = "255px"
+        xTopHeight = "250px"
     Else
-        xTopHeight = "290px"
+        xTopHeight = "265px"
     End If
 
 %>
