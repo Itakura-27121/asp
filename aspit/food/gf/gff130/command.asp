@@ -39,11 +39,15 @@ function afIsEnabled(obj) {
 //コマンドボタン動作処理
 function kensakuimg1()
 {
-document.kensakuimg.src="../images/kensakukaishi_on.gif";
+    if (afIsEnabled(document.kensakuimg)) {
+        document.kensakuimg.src="../images/kensakukaishi_on.gif";
+    }
 }
 function kensakuimg2()
 {
-document.kensakuimg.src="../images/kensakukaishi.gif";
+    if (afIsEnabled(document.kensakuimg)) {
+        document.kensakuimg.src="../images/kensakukaishi.gif";
+    }
 }
 //確定ボタンの表示処理
 <% if (request("hidTenpoKbn")) = "1" then %>

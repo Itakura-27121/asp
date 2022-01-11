@@ -37,14 +37,14 @@ function afIsEnabled(obj) {
 
 //コマンドボタン動作処理
 function afKensakuimg1(){
-    if (afIsEnabled(document.imgKensaku)) {
-        imgKensaku.src="../images/kensakukaishi_on.gif";
-    }
+	if (afIsEnabled(document.imgKensaku)) {
+		imgKensaku.src="../images/kensakukaishi_on.gif";
+	}
 }
 function afKensakuimg2(){
-    if (afIsEnabled(document.imgKensaku)) {
-        imgKensaku.src="../images/kensakukaishi.gif";
-    }
+	if (afIsEnabled(document.imgKensaku)) {
+		imgKensaku.src="../images/kensakukaishi.gif";
+	}
 }
 
 function afKousinimg1(){

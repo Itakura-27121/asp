@@ -11,13 +11,13 @@
 <%
 '************************************************************************
 '*  関数名　　: asUpLoad() 
-'*  版数　　　: 001
 '*  機能概要　: ｱｯﾌﾟﾛｰﾄﾞ用HTML文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2005/11/23 Rev 5.11.23 版数を001とする  by 山村
-'* 　             : 2008/07/07 Rev 8.7.7 棚卸単位変換対応、FC統合のためID変更(ggf280→ggf200) by 大庭
+'*  　　　　　: 2008/07/07 Rev 8.7.7 棚卸単位変換対応、FC統合のためID変更(ggf280→ggf200) by 大庭
+'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
@@ -86,6 +86,12 @@ sub main
 	Session("UploadFileName") = "tanaoroshi"
 	
 %>
+<script language="javascript">
+<!--
+    document.imgUpLoad.removeAttribute("disabled");
+    document.imgUpLoad.src="../images/upload.gif";
+    //-->
+</script>
 <body>
 	<table border="0" width="100%" height="100%">
 	<form enctype="multipart/form-data" method="post" id="idUpLoad" name="frmUpLoad" action="../../common/upload.asp">
@@ -118,7 +124,7 @@ sub main
 		if (apFileNm != '\\tanaoroshi.csv'){
 		   alert("ファイル名が<tanaoroshi.csv>ではありません！");}
 		else{
-			frmUpLoad.submit1.disabled=true
+		    frmUpLoad.submit1.setAttribute("disabled", true)
 		    document.frmUpLoad.submit();}
 		return;
 		}
@@ -150,12 +156,12 @@ end function
 Sub asDisplayMsg(pError)
 '************************************************************************
 '*  関数名　　: Sub asDisplayMsg()
-'*  版数　　　: 001
 '*  機能概要　: DBエラー時のHTML文作成
 '*  引数　　　: apintError
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2002/01/18 Ver 001 版数を001とする  by 田代
+'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
     Dim xMsg  'エラーメッセージ
 
@@ -192,12 +198,12 @@ end sub
 
 function ajPrevOff(){
 
-	parent.fraCommand.imgKensaku.disabled=false;
-	parent.fraCommand.imgUpLoad.disabled=false;
+    parent.fraCommand.imgKensaku.removeAttribute("disabled");
+    parent.fraCommand.imgUpLoad.removeAttribute("disabled");
 	parent.fraCommand.imgUpLoad.src="../images/upload.gif";
 	parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
 		
-	parent.fraCommand.imgKoushin.disabled=true;
+	parent.fraCommand.imgKoushin.setAttribute("disabled", true);
 	parent.fraCommand.imgKoushin.src="../images/koushin_disable.gif";
 	parent.fraList.frmSearch.hidUpFlg.value=0;
 }

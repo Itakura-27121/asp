@@ -25,6 +25,7 @@ Dim iWhichRpt
 '*  更新履歴	: Rev 11.3.31 新規作成  by 宮本
 '*          　  : Rev 16.2.22 ﾘｰﾄﾞﾀｲﾑ変更時の更新にてﾘｰﾄﾞﾀｲﾑ違いのデータが存在するとエラーになる不具合対応（ﾘｰﾄﾞﾀｲﾑをｷｰ項目に追加） by 高木
 '*              : Rev 20.8.12  No.156 イートアンド様ホールディングス化に伴う分社化対応（s-1067） by 松尾
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 
@@ -41,11 +42,11 @@ Dim iWhichRpt
 history.forward();
 
 function ajPrevOn_Cyohyo(){
-	parent.fraCommand.imgKensaku.disabled=false;
+    parent.fraCommand.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
-	parent.fraCommand.imgPreview.disabled=false;
+	parent.fraCommand.imgPreview.removeAttribute("disabled");
 	parent.fraCommand.imgPreview.src="../images/preview.gif";
-	parent.fraCommand.imgDownLoad.disabled=false;
+	parent.fraCommand.imgDownLoad.removeAttribute("disabled");
 	parent.fraCommand.imgDownLoad.src="../images/downLoad.gif";
 }
 function afBackNext()
@@ -58,7 +59,7 @@ function afUpdateMsg()
 	if (confirm("更新しますか？")==false){
 		return false;
 	}else{
-		frmMeisai.btnUpdate.disabled=true;
+	    frmMeisai.btnUpdate.setAttribute("disabled", true);
 		return true;
 	}
 }
@@ -3250,13 +3251,13 @@ end sub
 Sub asMsgHTML(apstrMsg1,apstrMsg2)
 '************************************************************************
 '*  関数名      : Sub asMsgHTML()
-'*  版数      : 11.3.31
 '*  機能概要    : メッセージHTML文作成
 '*  引数        : apstrMsg1
 '*              : apstrMsg2
 '*  戻り値      : 無し
 '*  備考        :
-'*  更新履歴　: 2011/03/31 Rev 11.3.31 新規作成  by 宮本
+'*  更新履歴　　: 2011/03/31 Rev 11.3.31 新規作成  by 宮本
+'*  　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 
 	'HTML作成
@@ -3296,32 +3297,44 @@ function afMovePage(apHyoujiKensu,apintPage)
 
 function ajDisable(bMode)
 {
-	parent.fraCommand.imgKensaku.disabled = bMode;
-	parent.fraCommand.imgKoushin.disabled = bMode;
-	parent.fraCommand.imgPreview.disabled = bMode;
-	parent.fraCommand.imgDownLoad.disabled = bMode;
 	if(bMode) {
+	    parent.fraCommand.imgKensaku.setAttribute("disabled", true);
+	    parent.fraCommand.imgKoushin.setAttribute("disabled", true);
+	    parent.fraCommand.imgPreview.setAttribute("disabled", true);
+	    parent.fraCommand.imgDownLoad.setAttribute("disabled", true);
 		parent.fraCommand.imgKensaku.src = "../images/kensakukaishi_disable.gif";
 		parent.fraCommand.imgKoushin.src = "../images/koushin_disable.gif";
 		parent.fraCommand.imgPreview.src = "../images/preview_disable.gif";
 		parent.fraCommand.imgDownLoad.src = "../images/downLoad_disable.gif";
+		<%	Select Case agblnResultFlg
+	　　　　	Case BUTTON_NEXT %>
+		　　　　	document.frmMeisai.btnAfter.setAttribute("disabled", true);
+		<%		Case BUTTON_BACK %>
+                    document.frmMeisai.btnBefore.setAttribute("disabled", true);
+		<%		Case BUTTON_BOTH %>
+                    document.frmMeisai.btnBefore.setAttribute("disabled", true);
+	　　　　　　	document.frmMeisai.btnAfter.setAttribute("disabled", true);
+		<%	End Select %>
 	}
 	else {
+	    parent.fraCommand.imgKensaku.removeAttribute("disabled");
+	    parent.fraCommand.imgKoushin.removeAttribute("disabled");
+	    parent.fraCommand.imgPreview.removeAttribute("disabled");
+	    parent.fraCommand.imgDownLoad.removeAttribute("disabled");
 		parent.fraCommand.imgKensaku.src = "../images/kensakukaishi.gif";
 		parent.fraCommand.imgKoushin.src = "../images/koushin.gif";
 		parent.fraCommand.imgPreview.src = "../images/preview.gif";
 		parent.fraCommand.imgDownLoad.src = "../images/downLoad.gif";
+		<%	Select Case agblnResultFlg
+	　　　　	Case BUTTON_NEXT %>
+	　　　　		document.frmMeisai.btnAfter.removeAttribute("disabled");
+		<%		Case BUTTON_BACK %>
+                    document.frmMeisai.btnBefore.removeAttribute("disabled");
+		<%		Case BUTTON_BOTH %>
+                    document.frmMeisai.btnBefore.removeAttribute("disabled");
+	　　　　　　	document.frmMeisai.btnAfter.removeAttribute("disabled");
+		<%	End Select %>
 	}
-	
-<%	Select Case agblnResultFlg
-		Case BUTTON_NEXT %>
-			document.frmMeisai.btnAfter.disabled = bMode;
-<%		Case BUTTON_BACK %>
-			document.frmMeisai.btnBefore.disabled = bMode;
-<%		Case BUTTON_BOTH %>
-			document.frmMeisai.btnBefore.disabled = bMode;
-			document.frmMeisai.btnAfter.disabled = bMode;
-<%	End Select %>
 }
 -->
 </script>

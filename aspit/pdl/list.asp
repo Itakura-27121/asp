@@ -10,11 +10,11 @@
 <!--#INCLUDE FILE="../food/common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : ichiranmeisai.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: ダウンロード検索結果画面を表示
-'*  備考　　　　　: 
-'*  更新履歴      : 2009/09/14 Rev 9.9.14 新規作成  by M.Iiduka
+'*  ファイル名  : list.asp
+'*  機能概要    : ダウンロード検索結果画面を表示
+'*  備考        : 
+'*  更新履歴    : 2009/09/14 Rev 9.9.14 新規作成  by M.Iiduka
+'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <html>
@@ -275,13 +275,12 @@ End Function
 <%
 Sub asKekkaTbl()
 '************************************************************************
-'*  関数名　　: Sub KekkaTbl() 
-'*  版数　　　: 001
-'*  機能概要　: 検索結果のテーブルHTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴  : 2009/09/14 Rev 9.9.14 新規作成  by M.Iiduka
+'*  関数名      : Sub KekkaTbl() 
+'*  機能概要    : 検索結果のテーブルHTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2009/09/14 Rev 9.9.14 新規作成  by M.Iiduka
+'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Const IchiranHeadColor = "#ffcc00"					'一覧見出し行の背景色
 Const IchiranLineColor1 = "#fafad2"					'一覧行の背景色(偶数行)
@@ -292,22 +291,24 @@ Dim xChecked
 Dim xColor
 Dim xFileKbn
 %>
-<body>
+<body style="margin: 0">
 <form action="meisai.asp" method="post" id="frmList" name="frmList" target="_parent">
-<div id="divTop" style="position:absolute; width:100%; height:100%; z-index:2; top: 0px;">
-<table cellspacing="0" cellpadding="0" border="0" align="left" width="780px">	
-<tr><td>
-<table border="0" align="left" width="750px">
-<tr bgcolor="<%=IchiranHeadColor%>" height="22px">
-	<th width="40px" bgcolor="#ffffec"></th>			
-	<th width="210px">項目名</th>						 
-	<th width="300px">概要</th>
-	<th width="100px">掲載開始日</th>
-	<th width="100px">掲載終了日</th>		
-</tr>
-</table>
-</td></tr>
-</table>
+<div id="divTop" style="position:absolute; width:100%; z-index:2; top: 0px;">
+    <table cellspacing="0" cellpadding="0" border="0" align="left" width="780px">
+    <tr>
+        <td>
+            <table border="0" align="left" width="750px">
+            <tr bgcolor="<%=IchiranHeadColor%>" height="22px">
+            	<th width="40px" bgcolor="#ffffec"></th>
+            	<th width="210px">項目名</th> 
+            	<th width="300px">概要</th>
+            	<th width="100px">掲載開始日</th>
+            	<th width="100px">掲載終了日</th>
+            </tr>
+            </table>
+        </td>
+    </tr>
+    </table>
 </div>
 <tr><td>
 <div id="divList" style="position:absolute; width:780px; height:85%; overflow: auto;z-index:1; top: 25px;">

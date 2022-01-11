@@ -9,10 +9,10 @@
 <%
 '************************************************************************
 '*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/03/09 Ver 001 版数を001とする  by 田中
+'*  　　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
@@ -26,14 +26,21 @@
 //ブラウザの戻るボタンを無効化
 history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afKensakuimg1()
 {
-document.imgKensakuimg.src="../images/kensaku_on.gif";
+    if (afIsEnabled(document.imgKensakuimg)){
+        document.imgKensakuimg.src="../images/kensaku_on.gif";}
 }
 function afKensakuimg2()
 {
-document.imgKensakuimg.src="../images/kensaku.gif";
+    if (afIsEnabled(document.imgKensakuimg)){
+        document.imgKensakuimg.src="../images/kensaku.gif";}
 }
 function afShinkiimg1()
 {
@@ -76,6 +83,15 @@ function asDataGet()
 	parent.fraCommand.document.frmShinki.hidKigyoCd.value = parent.fraList.document.frmMeisai.hidKigyoCd.value;
 }
 
+function asKensaku()
+{
+    if (afIsEnabled(document.imgKensakuimg)) {
+        imgKensakuimg.setAttribute("disabled", true);
+        imgKensakuimg.src="../images/kensaku_disable.gif";
+        frmKensaku.submit();
+    }
+}
+
 -->
 </script>
 </head>
@@ -92,7 +108,7 @@ function asDataGet()
 			<td nowrap>
 				<a href="#" target="_self" onMouseOver="afKensakuimg1()" onMouseOut="afKensakuimg2()">
 				<img src="../images/kensaku.gif" name="imgKensakuimg" alt="再検索" 
-					onclick="frmKensaku.submit();" border="0" width="90" height="18"></td></a>
+					onclick="asKensaku();" border="0" width="90" height="18"></td></a>
 		</tr>
 		<tr>
 			<!--ﾒﾆｭｰに戻るボタン(使用可)-->

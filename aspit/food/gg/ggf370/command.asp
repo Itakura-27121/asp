@@ -12,6 +12,7 @@
 '*  機能概要　　　: 物流ｾﾝﾀｰ在庫入力のコマンドボタン部
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 11.3.31 新規作成  by 宮本
+'*  　　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 	'変数宣言
 	Dim agintCommandPhase
@@ -29,31 +30,35 @@
 //ブラウザの戻るボタンを無効化
 history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
 
 //コマンドボタン動作処理
 function afKensakuimg1(){
-	if(document.imgKensaku.disabled == false) {document.imgKensaku.src="../images/kensakukaishi_on.gif";}
+    if(afIsEnabled(document.imgKensaku)) {document.imgKensaku.src="../images/kensakukaishi_on.gif";}
 }
 function afKensakuimg2(){
-	if(document.imgKensaku.disabled == false) {document.imgKensaku.src="../images/kensakukaishi.gif";}
+    if(afIsEnabled(document.imgKensaku)) {document.imgKensaku.src="../images/kensakukaishi.gif";}
 }
 function afKoushinimg1(){
-	if(document.imgKoushin.disabled == false) {document.imgKoushin.src="../images/koushin_on.gif";}
+    if(afIsEnabled(document.imgKoushin)) {document.imgKoushin.src="../images/koushin_on.gif";}
 }
 function afKoushinimg2(){
-	if(document.imgKoushin.disabled == false) {document.imgKoushin.src="../images/koushin.gif";}
+    if(afIsEnabled(document.imgKoushin)) {document.imgKoushin.src="../images/koushin.gif";}
 }
 function imgPreview1(){
-	if(document.imgPreview.disabled == false) {document.imgPreview.src="../images/preview_on.gif";}
+    if(afIsEnabled(document.imgPreview)) {document.imgPreview.src="../images/preview_on.gif";}
 }
 function imgPreview2(){
-	if(document.imgPreview.disabled == false) {document.imgPreview.src="../images/preview.gif";}
+    if(afIsEnabled(document.imgPreview)) {document.imgPreview.src="../images/preview.gif";}
 }
 function imgDownLoad1(){
-	if(document.imgDownLoad.disabled == false) {document.imgDownLoad.src="../images/download_on.gif";}
+    if(afIsEnabled(document.imgDownLoad)) {document.imgDownLoad.src="../images/download_on.gif";}
 }
 function imgDownLoad2(){
-	if(document.imgDownLoad.disabled == false) {document.imgDownLoad.src="../images/download.gif";}	
+    if(afIsEnabled(document.imgDownLoad)) {document.imgDownLoad.src="../images/download.gif";}	
 }
 function imgMenu1(){
 	document.imgMenu.src="../images/menu_on.gif";
@@ -138,17 +143,43 @@ function afChkCd(xFlg)
 	
 }
 
+function asOnClickKensaku() {
+    if (afIsEnabled(document.imgKensaku)) {
+        if (afChkCd(0)) {
+            afFrmInfo(0);
+        }
+    }
+}
+
+function asOnClickKoushin() {
+    if (afIsEnabled(document.imgKoushin)) {
+        if (parent.fraMeisai.afChkUpd()) {
+            if (parent.fraMeisai.afUpdateMsg()) {
+                afFrmInfo(1);
+            }
+        }
+    }
+}
+
+function asOnClickPreview() {
+    if (afIsEnabled(document.imgPreview)) {
+        if (afChkCd(2)) {
+            afFrmInfo(2);
+        }
+    }
+}
+
 function afFrmInfo(xFlg)
 {
 	// 画像を変更
 	if (xFlg != 3) {
-		document.imgKensaku.disabled=true;
+	    document.imgKensaku.setAttribute("disabled", true);
 		document.imgKensaku.src="../images/kensakukaishi_disable.gif";
-		document.imgKoushin.disabled=true;
+		document.imgKoushin.setAttribute("disabled", true);
 		document.imgKoushin.src="../images/koushin_disable.gif";
-		document.imgPreview.disabled=true;
+		document.imgPreview.setAttribute("disabled", true);
 		document.imgPreview.src="../images/preview_disable.gif";
-		document.imgDownLoad.disabled=true;
+		document.imgDownLoad.setAttribute("disabled", true);
 		document.imgDownLoad.src="../images/downLoad_disable.gif";
 	}
 	
@@ -168,13 +199,13 @@ function afFrmInfo(xFlg)
 function afPhaseChange(hidCommandPhase)
 {
 	if(hidCommandPhase==1){
-		parent.fraCommand.imgPreview.disabled=false;
+	    parent.fraCommand.imgPreview.removeAttribute("disabled");
 		parent.fraCommand.imgPreview.src="../images/preview.gif";
-		parent.fraCommand.imgDownLoad.disabled=false;
+		parent.fraCommand.imgDownLoad.removeAttribute("disabled");
 		parent.fraCommand.imgDownLoad.src="../images/downLoad.gif";
-		parent.fraCommand.imgKensaku.disabled=false;
+		parent.fraCommand.imgKensaku.removeAttribute("disabled");
 		parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
-		parent.fraCommand.imgKoushin.disabled=false;
+		parent.fraCommand.imgKoushin.removeAttribute("disabled");
 		parent.fraCommand.imgKoushin.src="../images/koushin.gif";
 	}
 }
@@ -202,14 +233,14 @@ function afPhaseChange(hidCommandPhase)
 			<!--検索ボタン(使用可)-->
 			<tr><td align="center" NOWRAP>
 			<a href="#" target="_self" onMouseOver="afKensakuimg1()" onMouseOut="afKensakuimg2()" ondblclick="return false">
-			<img SRC="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="if(afChkCd(0)){afFrmInfo(0);}" border="0" WIDTH="90" HEIGHT="18"></a></td>
+			<img SRC="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="asOnClickKensaku();" border="0" WIDTH="90" HEIGHT="18"></a></td>
 			</tr>
 			<%Select Case agintCommandPhase%>
 			<%Case "1"%>
 			<!--更新ボタン(使用可)-->
 			<tr><td nowrap align="center">
 				<a href="#" target="_self" onMouseOver="afKoushinimg1()" onMouseOut="afKoushinimg2()">
-				<img src="../images/koushin.gif" name="imgKoushin" alt="更新" onclick="if(parent.fraMeisai.afChkUpd()){if(parent.fraMeisai.afUpdateMsg()){afFrmInfo(1);}}" border="0" width="90px" height="18px"></td></a>
+				<img src="../images/koushin.gif" name="imgKoushin" alt="更新" onclick="asOnClickKoushin();" border="0" width="90px" height="18px"></td></a>
 			</tr>
 			<%Case Else%>			
 			<!--更新ボタン(使用不可)-->
@@ -220,7 +251,7 @@ function afPhaseChange(hidCommandPhase)
 			<!--ﾌﾟﾚﾋﾞｭｰ(使用可)-->
 			<tr><td align="center" NOWRAP>
 				<a href="#" target="_self" onMouseOver="imgPreview1()" onMouseOut="imgPreview2()">
-				<img SRC="../images/preview.gif" name="imgPreview" alt="ﾌﾟﾚﾋﾞｭｰ" onclick="if(afChkCd(2)){afFrmInfo(2);}" border="0" WIDTH="90" HEIGHT="18"></a></td>
+				<img SRC="../images/preview.gif" name="imgPreview" alt="ﾌﾟﾚﾋﾞｭｰ" onclick="asOnClickPreview();" border="0" WIDTH="90" HEIGHT="18"></a></td>
 			</tr>
 			<!--ダウンロードボタン(使用可)-->
 			<tr><td align="center" NOWRAP>

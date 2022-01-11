@@ -15,6 +15,7 @@
 '*              : 2010/12/03 Rev 10.12.3 入金予定残不具合対応 by M.Iiduka
 '*              : Rev 16.6.22 入金金額/振込手数料/調整金額を空にすると入金予定残額が計算できない不具合対応 by 森川
 '*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
+'*              : Rev 22.1.7   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim apintKensu				'検索結果の1ページ表示件数
 Dim apintSerchHoukou		'検索方向(前のデータ・次のデータ)
@@ -55,12 +56,16 @@ history.forward(); //ブラウザの戻るボタンを無効化
 //検索実行後のコマンド画面の変更処理(検索データ有り)
 function CommandRedrawOK()
 {
+	parent.fraCommand.document.imgKensaku.src="../images/kensakukaishi.gif";
+	parent.fraCommand.document.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.document.imgKousin.src="../images/koushin.gif";
 	parent.fraCommand.document.imgKousin.removeAttribute("disabled");
 }
 //検索実行後のコマンド画面の変更処理(検索データ無し)
 function CommandRedrawNone()
 {
+	parent.fraCommand.document.imgKensaku.src="../images/kensakukaishi.gif";
+	parent.fraCommand.document.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.document.imgKousin.src="../images/koushin_disable.gif";
 	parent.fraCommand.document.imgKousin.setAttribute("disabled", true);
 }
@@ -663,13 +668,13 @@ End Sub
 <%
 Sub asEditHTML()
 '************************************************************************
-'*  関数名　　: Sub asEditHTML() 
-'*  機能概要　: 検索データ表示HTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2006/08/17 Ver 001 版数を001とする  by t.tanaka
-'*            : Rev 16.6.22 入金金額/振込手数料/調整金額を空にすると入金予定残額が計算できない不具合対応 by 森川
+'*  関数名      : Sub asEditHTML() 
+'*  機能概要    : 検索データ表示HTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2006/08/17 Ver 001 版数を001とする  by t.tanaka
+'*              : Rev 16.6.22 入金金額/振込手数料/調整金額を空にすると入金予定残額が計算できない不具合対応 by 森川
+'*              : Rev 22.1.7   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xIdx
 Dim xButtonBack
@@ -735,7 +740,6 @@ Const COL_DATE=6
 			<TD align="left" width="33%"><%=xButtonNext%></TD></TR></TABLE>
 	<TABLE ALIGN="center" WIDTH="600px" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor="<%=GO_TABLE_BORDERCOLOR%>" bordercolordark="<%=GO_TABLE_BORDERCOLORDARK%>" bordercolorlight="<%=GO_TABLE_BORDERCOLORLIGHT%>">
 	<FORM action="meisai.asp" method="post" name="frmAction" target="_self">
-	<DIV id="Layer_Top" style="position:absolute;width:950px; height:50px; z-index:1; left:5px; top: 55px;overflow:hidden;">
 		<TR height="22px" bgcolor="<%=GO_TABLE_TITLE%>">
 			<TD noWrap width="40%" ALIGN="center"><FONT color="white">企業名(E)</FONT></TD>
 			<TD noWrap width="15%" ALIGN="center"><FONT color="white">入金予定残額</FONT></TD>

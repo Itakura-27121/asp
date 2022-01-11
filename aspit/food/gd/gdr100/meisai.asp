@@ -10,11 +10,11 @@
 <!--#INCLUDE FILE="../../common/dispStatus.asp"-->	
 <%
 '************************************************************************
-'*	ファイル名	: meisai.asp
-'*  版数		: 001
-'*  機能概要	: 検索結果表示
-'*  備考		:
-'*  更新履歴　　: 2010/10/26 Rev 10.10.26 新規作成(gdr060流用) by M.Iiduka
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 検索結果表示
+'*  備考        :
+'*  更新履歴    : 2010/10/26 Rev 10.10.26 新規作成(gdr060流用) by M.Iiduka
+'*              : Rev 22.1.6   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 	Dim apintErrCd		'エラーコード
 	
@@ -526,14 +526,13 @@ End Function
 <%
 Sub asEditHTML()
 '************************************************************************
-'*  関数名　　: Sub asEditHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 明細表示HTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2010/10/26 Rev 10.10.26 新規作成(gdr060流用) by M.Iiduka
-'*            : Rev.17.5.26 No.17_024  請求業務改善（WEB割の自動処理）(s-664) by 西野
+'*  関数名      : Sub asEditHTML() 
+'*  機能概要    : 明細表示HTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2010/10/26 Rev 10.10.26 新規作成(gdr060流用) by M.Iiduka
+'*              : Rev.17.5.26 No.17_024  請求業務改善（WEB割の自動処理）(s-664) by 西野
+'*              : Rev 22.1.6   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 	Dim xButtonNext
 	Dim xButtonBack
@@ -654,7 +653,7 @@ function Sentakukaisyo()
 		document.frmIchiran.elements["chkSentaku"].checked = false;
 	}else{
 		for (i=0; i<<% = ubound(agvalTblData,2) + 1%>; i++){
-		document.frmIchiran.elements["chkSentaku"](i).checked = false;}
+		document.frmIchiran.elements["chkSentaku"][i].checked = false;}
 	}
 }
 //全選択
@@ -664,7 +663,7 @@ function Sentaku()
 		document.frmIchiran.elements["chkSentaku"].checked = true;
 	}else{
 		for (i=0; i<<% = ubound(agvalTblData,2) + 1%>; i++){
-		document.frmIchiran.elements["chkSentaku"](i).checked = true;}
+		document.frmIchiran.elements["chkSentaku"][i].checked = true;}
 	}
 }
 //-->
@@ -672,7 +671,7 @@ function Sentaku()
 <center>
 <table WIDTH="100%" ALIGN="center" height="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0">
 <tr height="23px">
-	<td>
+	<td style="vertical-align: top">
 		<!--データ更新フォーム-->
 		<form action="meisai.asp" method="post" name="frmIchiran" target="fraMeisai" onsubmit="return false">
 			<div id="Layer_Top" style="position:relative; width:100%; height:100%; z-index:2;top: 0px;left:0px;">

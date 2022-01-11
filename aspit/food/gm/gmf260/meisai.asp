@@ -11,7 +11,6 @@
 <%
 '************************************************************************
 '*  ファイル名      : meisai.asp
-'*  版数            : 004
 '*  機能概要        : オーダブックマスタの明細画面を作成
 '*  備考            :
 '*  更新履歴        : 2000/12/01 Ver 001 版数を001とする  by 大谷
@@ -22,8 +21,9 @@
 '*                  : 2006/10/26 Ver 6.10.26 検索条件に取扱終了食材表示追加 by T.Yoshimura
 '*                  : 2009/12/16 Rev 9.11.20 バグ対応(検索結果に半製品を表示しない) by 池松
 '*                  : Rev 12.7.24 店舗の更新制御（削除のみ許可）をできる機能追加対応  by tamura
-'*          		: Rev 13.5.07 未承認食材のオーダーブック登録対応(仕入先起動時)  by sato
+'*                  : Rev 13.5.07 未承認食材のオーダーブック登録対応(仕入先起動時)  by sato
 '*								  オーダーブック自動生成対応 by sato
+'*                  : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 'Const CON_DEBUG="Debug"
 Const CON_DEBUG=""
@@ -71,6 +71,8 @@ function afUpdateMsg()
 		frmMeisai.hidUpFlg.value=2;
 		parent.fraKensaku.document.frmKensaku.hidUpFlg.value=0;
 	}
+	imgKoushin.setAttribute("disabled", true);
+	imgKoushin.src="../images/koushin_disable.gif";
 	frmMeisai.submit();
 }
 

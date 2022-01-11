@@ -10,11 +10,11 @@
 <%
 '************************************************************************
 '*  ファイル名　  : kensaku.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: 検索画面を表示
 '*  備考　　　　　: FCジー用
 '*  更新履歴　　　: 2007/10/10 Rev 7.10.10 新規作成  by 田村
 '*          　　　: 2009/06/08 Rev 9.6.8  PF2次フェーズ対応 by 北原
+'*          　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
@@ -72,7 +72,7 @@ function csSetKigyoCd(xIndex,xFcKubun){
 		}else{
 			frmKensaku.hidSelectKigyoCd.value=frmKensaku.selKigyo[xIndex].value;
 　		}
-　		document.frmKensaku.btnTenpo.disabled=false;
+		document.frmKensaku.btnTenpo.removeAttribute("disabled");
 　	}else{
 　		frmKensaku.hidSelectKigyoCd.value='';
 　	}
@@ -85,10 +85,10 @@ function asOnChangeSelKigyo()
 	// 店舗検索ボタンの使用可・不可設定
 	if (frmKensaku.selKigyo.options[frmKensaku.selKigyo.selectedIndex].value == "NOSELECT") {
 		// 『選択無し』が選択された場合
-		frmKensaku.btnTenpo.disabled = true;
+	    frmKensaku.btnTenpo.setAttribute("disabled", true);
 	} else {
 		// 企業が選択されている場合
-		frmKensaku.btnTenpo.disabled = false;
+	    frmKensaku.btnTenpo.removeAttribute("disabled");
 	}
 	
 	// 店舗セレクトボックスを『選択無し』のみ選択状態にする
