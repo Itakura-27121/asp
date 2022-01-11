@@ -15,6 +15,7 @@
 '*              : 2006/11/14 Ver 002 条件追加,一部VB化  by 山村
 '*              : 2014/03/18 履歴テーブル登録でエラーになるバグ修正 by 鈴木
 '*              : 2015/08/10 CInt関数をCLngに変更 by 樋野
+'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 'Const CON_DEBUG="Debug"
 Const CON_DEBUG=""
@@ -383,7 +384,7 @@ On error Resume Next
 	case SQL_DATA_NONE,SQL_DATA_DEL
 	'データ無し処理
 		call asDisplayMsg(99)
-		call csOutputLogTxt(err.number, "関数【afGetInfo】ﾃﾞｰﾀがありません："&xSql , "Error","gmfb20")
+		call csOutputLogTxt(err.number, "関数【afGetInfo】ﾃﾞｰﾀがありません" , "Error","gmfb20")
 		exit function
 	case SQL_NG
 	'エラー
