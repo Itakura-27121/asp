@@ -3,11 +3,11 @@
 
 <%
 '************************************************************************
-'*  ファイル名      : meisai.asp
-'*  版数            : 001
-'*  機能概要        : 検索結果表示
-'*  備考            :
-'*  更新履歴        : 2006/08/09 Ver 6.8.9 新規作成  by T.Yoshimura
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 検索結果表示
+'*  備考        :
+'*  更新履歴    : 2006/08/09 Ver 6.8.9 新規作成  by T.Yoshimura
+'*              : Rev 22.1.7   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <%
@@ -120,12 +120,11 @@ End Sub
 Sub asMakeHTML
 '************************************************************************
 '*  関数名      : Sub asMakeHTML()
-'*  版数        : 001
 '*  機能概要    : HTML作成処理
 '*  引数        : 無し
-'*  戻り値      : 無し
 '*  備考        :
 '*  更新履歴    : 2006/08/09 Ver 6.8.9 新規作成  by T.Yoshimura
+'*              : Rev 22.1.7   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xPage			'現在ページ
 Dim xPageMax		'総ページ数
@@ -184,23 +183,17 @@ function preview() {
 }
 //全選択
 function allSelect() {
-	if (document.frmMeisai.item("chkSelect").length) {
-		for (xIdx = 0; xIdx < document.frmMeisai.item("chkSelect").length; xIdx++) {
-			document.frmMeisai.item("chkSelect", xIdx).checked = true;
-		}
-	} else {
-		document.frmMeisai.item("chkSelect").checked = true;
-	}
+    var maxIndex = +document.getElementById("maxIndex").value;
+    for (var xIdx = 0; xIdx <= maxIndex; xIdx++) {
+        document.getElementById("chkSelect_" + xIdx).checked = true;
+    }
 }
 //選択解除
 function allClear() {
-	if (document.frmMeisai.item("chkSelect").length) {
-		for (xIdx = 0; xIdx < document.frmMeisai.item("chkSelect").length; xIdx++) {
-			document.frmMeisai.item("chkSelect", xIdx).checked = false;
-		}
-	} else {
-		document.frmMeisai.item("chkSelect").checked = false;
-	}
+    var maxIndex = +document.getElementById("maxIndex").value;
+    for (var xIdx = 0; xIdx <= maxIndex; xIdx++) {
+        document.getElementById("chkSelect_" + xIdx).checked = false;
+    }
 }
 -->
 </script>
@@ -307,10 +300,10 @@ function allClear() {
 		<td><!--出力-->
 <%
 		if agSeikyushoTbl(7,xIdx) = "1" then
-%>			<input type="checkbox" name="chkSelect" value="<% = agSeikyushoTbl(5,xIdx) %>" checked>
+%>			<input type="checkbox" name="chkSelect" id="chkSelect_<%=xIdx%>" value="<% = agSeikyushoTbl(5,xIdx) %>" checked>
 <%
 		else
-%>			<input type="checkbox" name="chkSelect" value="<% = agSeikyushoTbl(5,xIdx) %>">
+%>			<input type="checkbox" name="chkSelect" id="chkSelect_<%=xIdx%>" value="<% = agSeikyushoTbl(5,xIdx) %>">
 <%
 		end if
 %>			<input type="hidden" name="hidAllSelect" value="<% = agSeikyushoTbl(5,xIdx) %>">
@@ -334,6 +327,7 @@ function allClear() {
 <%
 	next
 %>	</table>
+	<input type="hidden" id="maxIndex" value="<% =UBound(agSeikyushoTbl,2) %>">
 	<input type="hidden" name="selHyoujiKensuList" value="<% =agintHyoujiKensu %>">
 	<input type="hidden" name="hidDateTime" value="<% =agstrSysDateTime %>">
 	<input type="hidden" name="hidKensakuHoukou">
