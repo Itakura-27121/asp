@@ -1,17 +1,26 @@
 /*******************************
 Calender Class
 ********************************/
+/**
+ * 改修時の変更ファイル検出用
+ *
+ * @version  Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+ */
 
 table.TblCalender{}
 
 img.CalenderClose{
-	width="20px";
-	height="20px";
+	//width="20px";
+	//height="20px";
+    width: 20px;
+    height: 20px;
 }
 
 img.CalenderNext{
-	width="10px";
-	height="10px";
+	//width="10px";
+	//height="10px";
+    width: 10px;
+    height: 10px;
 }
 
 table.TblCalender > tbody > tr.TrDate{
@@ -20,8 +29,22 @@ table.TblCalender > tbody > tr.TrDate{
 */
 }
 
+
+/*
+	※グラデーション・透明度について
+	background:linear-gradient      : 今後の標準(IE10?)
+	opacity:透明度;                 : 標準
+	background:-webkit-gradient     : webkit系ブラウザ(iOS/Android)
+	background:-moz-linear-gradient : mozilla系ブラウザ(Firefox)
+	-moz-opacity:.透明度;           : mozilla系ブラウザ(Firefox)
+	filter:progid:……              : IE9以前
+	       alpha(opacity=…)        : IE9以前
+*/
+
 .TrBody{
-	background: -webkit-gradient(linear, left top, left bottom, from(ghostwhite), to(gainsboro));
+	background:linear-gradient(to bottom, ghostwhite, gainsboro);
+	background:-webkit-gradient(linear, left top, left bottom, from(ghostwhite), to(gainsboro));
+	background:-moz-linear-gradient(ghostwhite, gainsboro);
 	filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=ghostwhite,EndColorStr=gainsboro);
 		   alpha(opacity=70);
 	-ms-filter: "progid:DXImageTransform.Microsoft.gradient(Enabled=1,GradientType=0,StartColorStr=ghostwhite, EndColorStr=gainsboro);alpha(opacity=70)";
@@ -35,13 +58,18 @@ table.TblCalender > tbody > tr.TrDate{
 }
 
 .btnColor{
+	background:linear-gradient(to bottom, darkgray, dimgray);
+	background:-webkit-gradient(linear, left top, left bottom, from(darkgray), to(dimgray));
+	background:-moz-linear-gradient(darkgray, dimgray);
 	filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=darkgray,EndColorStr=dimgray);
 		   alpha(opacity=70);
 	-ms-filter: "progid:DXImageTransform.Microsoft.gradient(Enabled=1,GradientType=0,StartColorStr=darkgray, EndColorStr=dimgray);alpha(opacity=70)";
 }
 
 .noneday{
-	background: -webkit-gradient(linear, left top, left bottom, from(ghostwhite), to(gainsboro));
+	background:linear-gradient(to bottom, ghostwhite, gainsboro);
+	background:-webkit-gradient(linear, left top, left bottom, from(ghostwhite), to(gainsboro));
+	background:-moz-linear-gradient(ghostwhite, gainsboro);
 	filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=ghostwhite,EndColorStr=gainsboro);
 		   alpha(opacity=70);
 	-ms-filter: "progid:DXImageTransform.Microsoft.gradient(Enabled=1,GradientType=0,StartColorStr=ghostwhite, EndColorStr=gainsboro);alpha(opacity=70)";
@@ -49,7 +77,9 @@ table.TblCalender > tbody > tr.TrDate{
 }
 
 .today{
-	background: -webkit-gradient(linear, left top, left bottom, from(orange), to(darkorange));
+	background:linear-gradient(to bottom, orange, darkorange);
+	background:-webkit-gradient(linear, left top, left bottom, from(orange), to(darkorange));
+	background:-moz-linear-gradient(orange, darkorange);
 	filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=orange,EndColorStr=darkorange);
 		   alpha(opacity=70);
 	-ms-filter: "progid:DXImageTransform.Microsoft.gradient(Enabled=1,GradientType=0,StartColorStr=orange, EndColorStr=darkorange);alpha(opacity=70)";
@@ -58,7 +88,9 @@ table.TblCalender > tbody > tr.TrDate{
 }
 
 .weekday{
-	background: -webkit-gradient(linear, left top, left bottom, from(floralwhite), to(antiquewhite));
+	background:linear-gradient(to bottom, floralwhite, #FAEBD7);
+	background:-webkit-gradient(linear, left top, left bottom, from(floralwhite), to(antiquewhite));
+	background:-moz-linear-gradient(floralwhite, antiquewhite);
 	filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=floralwhite,EndColorStr=antiquewhite);
 		   alpha(opacity=70);
 	-ms-filter: "progid:DXImageTransform.Microsoft.gradient(Enabled=1,GradientType=0,StartColorStr=floralwhite, EndColorStr=antiquewhite);alpha(opacity=70)";
@@ -67,7 +99,9 @@ table.TblCalender > tbody > tr.TrDate{
 }
 
 .saturday{
-	background: -webkit-gradient(linear, left top, left bottom, from(blue), to(darkblue));
+	background:linear-gradient(to bottom, blue, darkblue);
+	background:-webkit-gradient(linear, left top, left bottom, from(blue), to(darkblue));
+	background:-moz-linear-gradient(blue, darkblue);
 	filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=blue,EndColorStr=darkblue);
 		   alpha(opacity=70);
 	-ms-filter: "progid:DXImageTransform.Microsoft.gradient(Enabled=1,GradientType=0,StartColorStr=blue, EndColorStr=darkblue);alpha(opacity=70)";
@@ -76,7 +110,9 @@ table.TblCalender > tbody > tr.TrDate{
 }
 
 .sunday{
-	background: -webkit-gradient(linear, left top, left bottom, from(red), to(crimson));
+	background:linear-gradient(to bottom, red, crimson);
+	background:-webkit-gradient(linear, left top, left bottom, from(red), to(crimson));
+	background:-moz-linear-gradient(red, crimson);
 	filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=red,EndColorStr=crimson);
 		   alpha(opacity=70);
 	-ms-filter: "progid:DXImageTransform.Microsoft.gradient(Enabled=1,GradientType=0,StartColorStr=red, EndColorStr=crimson);alpha(opacity=70)";
@@ -85,7 +121,9 @@ table.TblCalender > tbody > tr.TrDate{
 }
 
 .holiday{
-	background: -webkit-gradient(linear, left top, left bottom, from(red), to(crimson));
+	background:linear-gradient(to bottom, red, crimson);
+	background:-webkit-gradient(linear, left top, left bottom, from(red), to(crimson));
+	background:-moz-linear-gradient(red, crimson);
 	filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=red,EndColorStr=crimson);
 		   alpha(opacity=70);
 	-ms-filter: "progid:DXImageTransform.Microsoft.gradient(Enabled=1,GradientType=0,StartColorStr=red, EndColorStr=crimson);alpha(opacity=70)";
@@ -122,7 +160,9 @@ table.TblCalender > tbody > tr.TrDate{
 	padding : 0px;
 	width   : 100%;
 	height  : auto;
-	filter  : alpha(opacity=50);
 	text-align: center;
-	background-color: white;
+	background-color:black;
+	-ms-filter:'alpha( opacity=40 )';	/*IE8以降用*/
+	filter:alpha( opacity=40 );			/*IE7以前用*/
+	opacity:0.4;						/*IE以外用*/
 }

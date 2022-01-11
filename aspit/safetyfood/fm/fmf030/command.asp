@@ -8,14 +8,14 @@
 <!--#INCLUDE FILE="../../../food/common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名	: command.asp
-'*  版数		: 003
-'*  機能概要	: コマンド画面を表示
-'*  備考		:
-'*  更新履歴	: 2008/12/15 Rev 8.12.15 新規作成  by 北原
-'*				: 2009/10/30 Rev 9.10.30 項目【業者食材コード】追加　レイアウト変更 by Seike
-'*				: 2010/03/30 Ver 003 SVF化 by 鈴木
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2008/12/15 Rev 8.12.15 新規作成  by 北原
+'*              : 2009/10/30 Rev 9.10.30 項目【業者食材コード】追加　レイアウト変更 by Seike
+'*              : 2010/03/30 Ver 003 SVF化 by 鈴木
 '*              : 2014/06/24 Rev 14.6.24 カレンダー追加 by 樋野
+'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <html>
@@ -29,39 +29,60 @@
 // ブラウザの戻るボタンを無効化
 history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 // コマンドボタン動作処理
 function afKensakuimg1()
 {
-	if (imgFdbReport.disabled==false | imgFdbCsv.disabled==false){document.imgKensaku.src="../images/kensakukaishi_on.gif";}
+	if (afIsEnabled(document.imgKensaku)) {
+		document.imgKensaku.src="../images/kensakukaishi_on.gif";
+	}
 }
 function afKensakuimg2()
 {
-	if (imgFdbReport.disabled==false | imgFdbCsv.disabled==false){document.imgKensaku.src="../images/kensakukaishi.gif";}
+	if (afIsEnabled(document.imgKensaku)) {
+		document.imgKensaku.src="../images/kensakukaishi.gif";
+	}
 }
 function afFdbRepimg1()
 {
-	if (imgFdbReport.disabled==false){document.imgFdbReport.src="../images/fdbreport_on.gif";}
+	if (afIsEnabled(document.imgFdbReport)) {
+		document.imgFdbReport.src="../images/fdbreport_on.gif";
+	}
 }
 function afFdbRepimg2()
 {
-	if (imgFdbReport.disabled==false){document.imgFdbReport.src="../images/fdbreport.gif";}
+	if (afIsEnabled(document.imgFdbReport)) {
+		document.imgFdbReport.src="../images/fdbreport.gif";
+	}
 }
 function afFdbCsvimg1()
 {
-	if (imgFdbCsv.disabled==false){document.imgFdbCsv.src="../images/fdbcsv_on.gif";}
+	if (afIsEnabled(document.imgFdbCsv)) {
+		document.imgFdbCsv.src="../images/fdbcsv_on.gif";
+	}
 }
 function afFdbCsvimg2()
 {
-	if (imgFdbCsv.disabled==false){document.imgFdbCsv.src="../images/fdbcsv.gif";}
+	if (afIsEnabled(document.imgFdbCsv)) {
+		document.imgFdbCsv.src="../images/fdbcsv.gif";
+	}
 }
 
 function afMailimg1()
 {
-	if (imgMail.disabled==false){document.imgMail.src="../images/mail_on.gif";}
+	if (afIsEnabled(document.imgMail)) {
+		document.imgMail.src="../images/mail_on.gif";
+	}
 }
 function afMailimg2()
 {
-	if (imgMail.disabled==false){document.imgMail.src="../images/mail.gif";}
+	if (afIsEnabled(document.imgMail)) {
+		document.imgMail.src="../images/mail.gif";
+	}
 }
 function afMenuimg1()
 {
@@ -84,26 +105,26 @@ function afTopimg2()
 function afDisable()
 {
 	imgKensaku.src="../images/kensakukaishi_disable.gif"
-	imgKensaku.disabled=true;
+	imgKensaku.setAttribute("disabled", true);
 	imgFdbReport.src="../images/fdbreport_disable.gif"
-	imgFdbReport.disabled=true;
+	imgFdbReport.setAttribute("disabled", true);
 	imgFdbCsv.src="../images/fdbcsv_disable.gif"
-	imgFdbCsv.disabled=true;
+	imgFdbCsv.setAttribute("disabled", true);
 	imgMail.src="../images/mail_disable.gif"
-	imgMail.disabled=true;
+	imgMail.setAttribute("disabled", true);
 }
 
 // 2重クリック解除
 function afDisOffKensaku()
 {
 	imgKensaku.src="../images/kensakukaishi.gif"
-	imgKensaku.disabled=false;
+	imgKensaku.removeAttribute("disabled");
 	imgFdbReport.src="../images/fdbreport.gif"
-	imgFdbReport.disabled=false;
+	imgFdbReport.removeAttribute("disabled");
 	imgFdbCsv.src="../images/fdbcsv.gif"
-	imgFdbCsv.disabled=false;
+	imgFdbCsv.removeAttribute("disabled");
 	imgMail.src="../images/mail.gif"
-	imgMail.disabled=false;
+	imgMail.removeAttribute("disabled");
 }
 
 // プログラム終了確認
@@ -119,7 +140,7 @@ function afKensaku()
     // 入力チェック
 	if(parent.fraKensaku.afjNyuryokuChk()==false){
 	    imgKensaku.src="../images/kensakukaishi.gif"
-		imgKensaku.disabled=false;
+		imgKensaku.removeAttribute("disabled");
 		return false;
 	};
 	parent.fraKensaku.asSetDispCnt();
@@ -190,7 +211,7 @@ function afMail()
 	<table class="tblCommand" width="100%" height="100%">
 	<tr><td nowrap>
 	<!--コマンドボタン-->
-	<table class="tblCommand" >
+	<table class="tblCommand" style="border-spacing:0">
 		<!--検索ボタン(使用可)-->
 		<tr><td nowrap align="center"><a href="#" target="_self" onMouseOver="afKensakuimg1()" onMouseOut="afKensakuimg2()">
 			<img src="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="afDisable();asWindowClose();afKensaku();" border="0" width="90" height="18"></a></td>
@@ -210,18 +231,18 @@ function afMail()
 		<!--ﾒﾆｭｰに戻るボタン(使用可)-->
 		<tr><td nowrap align="center"><a href="#" target="_self" onMouseOver="afMenuimg1()" onMouseOut="afMenuimg2()">
 			<img src="../images/menu.gif" name="imgMenu" alt="ﾒﾆｭｰに戻る" onclick="if(askEnd()){frmMenu.submit();}" border="0" width="90" height="18"></a></td>
-			<!--ﾒﾆｭｰ画面に戻る-->
-			<form action="../../../food/menu/default.asp?hidMenuType=<%= Session("WK_ComType")%>" method="POST" name="frmMenu" target="_parent">
-			</form>
 		</tr>
 		<!--ﾛｸﾞｲﾝ画面に戻るボタン(使用可)-->
 		<tr><td nowrap align="center"><a href="#" target="_self" onMouseOver="afTopimg1()" onMouseOut="afTopimg2()">
 			<img src="../images/top.gif" name="imgTop" alt="topに戻る" onclick="if(askEnd()){frmLogin.submit();}" border="0" width="90" height="18"></a></td>
-			<!--ﾛｸﾞｲﾝID入力画面に戻る-->
-			<form action="<%=Application("Food_To_Portal")%>" method="POST" name="frmLogin" target="_parent" onsubmit="return false">
-			</form>
 		</tr>
 	</table>
+		<!--ﾛｸﾞｲﾝID入力画面に戻る-->
+		<form action="<%=Application("Food_To_Portal")%>" method="POST" name="frmLogin" target="_parent" onsubmit="return false">
+		</form>
+		<!--ﾒﾆｭｰ画面に戻る-->
+		<form action="../../../food/menu/default.asp?hidMenuType=<%= Session("WK_ComType")%>" method="POST" name="frmMenu" target="_parent">
+		</form>
 		<form action="copydef.asp" method="POST" name="frmCopy" target="fraCopyKensaku">
 		</form>
 	</td></tr>

@@ -2,13 +2,13 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : kensaku.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 検索画面表示
-'*  備考　　　　　:
-'*  更新履歴　	  : 2008/12/15 Rev 8.12.15 新規作成  by 北原
-'*  　　　　　	  : 2009/10/30 Rev 9.10.30 所得条件の追加 by Seike
-'*  　　　　　	  : 2014/06/24 Rev 14.6.24 カレンダー追加 by 樋野
+'*  ファイル名  : kensaku.asp
+'*  機能概要    : 検索画面表示
+'*  備考        :
+'*  更新履歴    : 2008/12/15 Rev 8.12.15 新規作成  by 北原
+'*              : 2009/10/30 Rev 9.10.30 所得条件の追加 by Seike
+'*              : 2014/06/24 Rev 14.6.24 カレンダー追加 by 樋野
+'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 
 '************************************************************************
@@ -24,7 +24,7 @@
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis"/>
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0"/>
 <link rel="StyleSheet" type="text/css" href="../../common/ss_fm.css"/>
-<link rel="StyleSheet" type="text/css" href="../../common/calender.css"/>
+<link rel="StyleSheet" type="text/css" href="../../common/calender.css?Rev=22.1.11"/>
 <script src="../../../food/common/javascript/jquery.js"></script>
 <script src="../../../safetyfood/common/calender.js"></script>
 
@@ -115,14 +115,13 @@ end function
 <%
 Sub asEditHTML
 '************************************************************************
-'*  関数名　　: Sub asEditHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 検索データ表示HTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴  : 2008/12/15 Rev 8.12.15 新規作成  by 北原
-'*            : 2014/06/24 Rev 14.6.24 カレンダー追加  by 樋野
+'*  関数名      : Sub asEditHTML() 
+'*  機能概要    : 検索データ表示HTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2008/12/15 Rev 8.12.15 新規作成  by 北原
+'*              : 2014/06/24 Rev 14.6.24 カレンダー追加  by 樋野
+'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xIdx
 Dim xYear_First			  'セレクトボックス・年最小値
@@ -139,9 +138,9 @@ xSysYmd = Format(apstrSysDate,"YYYY/MM/DD")
 
 <center>
 <body onload="asSetKensu();" onunload="ajKigyoSubWinChk();">
-    <div id="divCalenderBack" align="center" style="z-index:2; position:absolute; top:0px; left:0px; margin:0px; padding:0px; width:100%;height:auto; display:none; filter:alpha(opacity=50); background-color:white;" onclick="csCloseCalender();">&nbsp;
+    <div id="divCalenderBack" align="center" onclick="csCloseCalender();">&nbsp;
     </div>
-    <div id="divCalender" height="100%" align="center" style="display:none; width:350px; z-index:3;position:absolute; top:0px; background-color:white;">
+    <div id="divCalender" height="100%" align="center">
     </div>
 	<form action="meisai.asp" method="post" name="frmSearch" target="fraMeisai" onsubmit="return false">
 	<table class="tblTitle"  cellspacing="1" cellpadding="2" border="1">
