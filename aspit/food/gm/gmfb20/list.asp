@@ -383,7 +383,7 @@ On error Resume Next
 	case SQL_DATA_NONE,SQL_DATA_DEL
 	'データ無し処理
 		call asDisplayMsg(99)
-		call csOutputLogTxt(err.number, "関数【afGetInfo】ﾃﾞｰﾀがありません" , "Error","gmfb20")
+		call csOutputLogTxt(err.number, "関数【afGetInfo】ﾃﾞｰﾀがありません："&xSql , "Error","gmfb20")
 		exit function
 	case SQL_NG
 	'エラー
@@ -826,20 +826,19 @@ end function
 <%
 sub asWaitHTML()
 '************************************************************************
-'*  関数名　　: asWaitHTML 
-'*  版数　　　: 001
-'*  機能概要　: EXE処理完了待ち画面
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2006/11/13 Ver 001 版数を001とする  by 山村
+'*  関数名      : asWaitHTML 
+'*  機能概要    : EXE処理完了待ち画面
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2006/11/13 Ver 001 版数を001とする  by 山村
+'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xMsg
 Dim xForeColorM
 Dim xBackColorM
 Dim xMeta
 	
-	xMeta = "<META HTTP-EQUIV=Refresh CONTENT=10;URL=list.asp?hidPhase=2&selKensu=" & apintHyojiKensu & "&hidWkTime=" & left(apstrWkTime,10) & right(apstrWkTime,8) & ";>"
+	xMeta = "<META HTTP-EQUIV=""Refresh"" CONTENT=""10;URL=list.asp?hidPhase=2&selKensu=" & apintHyojiKensu & "&hidWkTime=" & left(apstrWkTime,10) & right(apstrWkTime,8) & """>"
 	xMsg = "<b><marquee>＜只今、対象データを検索中です。しばらくお待ち下さい。＞</marquee></b>"
 	xForeColorM = "#ff6600"
 	xBackColorM = "Snow"
