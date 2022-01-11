@@ -13,6 +13,7 @@
 '*  備考        :
 '*  更新履歴    : 2005/09/05 Rev5.9.8 版数を001とする  by 安倍
 '*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
+'*              : Rev 22.1.7 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 横尾
 '************************************************************************
 %>
 <html>
@@ -64,9 +65,16 @@ function afAskEnd()
 
 function afFrmInfo()
 {
-	document.imgKensaku.setAttribute("disabled", true);
-	document.imgKensaku.src="../images/kensakukaishi_disable.gif";
-	parent.fraKensaku.document.frmKensaku.submit();	
+    if (afIsEnabled(document.imgKensaku)) {
+        imgKensaku.setAttribute("disabled", true);
+        imgKensaku.src="../images/kensakukaishi_disable.gif";
+        parent.fraKensaku.document.frmKensaku.submit();	
+        parent.fraKensaku.document.frmNull.submit();
+    }
+    else{
+        imgKensaku.removeAttribute("disabled");
+        imgKensaku.src="../images/kensakukaishi.gif";
+    }
 }
 
 
@@ -83,7 +91,7 @@ function afFrmInfo()
 		<!--検索ボタン(使用可)-->
 		<tr><td align="center" NOWRAP>
 			<a href="command.asp#" target="_self" onMouseOver="imgKensaku1()" onMouseOut="imgKensaku2()">
-			<img SRC="../../gm/images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="afFrmInfo();parent.fraKensaku.document.frmNull.submit();" border="0" WIDTH="90" HEIGHT="18"></a></td></tr>
+			<img SRC="../../gm/images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="afFrmInfo();" border="0" WIDTH="90" HEIGHT="18"></a></td></tr>
 		<!--ﾒﾆｭｰに戻るボタン(使用可)-->
 		<tr><td align="center" NOWRAP>
 			<a href="command.asp#" target="_self" onMouseOver="imgMenu1()" onMouseOut="imgMenu2()">
