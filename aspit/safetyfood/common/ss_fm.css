@@ -1,14 +1,46 @@
+/**
+ * 改修時の変更ファイル検出用
+ *
+ * @version  Rev 21.10.22 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
+ */
 BODY
 {
     FONT-SIZE: 10pt;
     FONT-FAMILY: 'ＭＳ Ｐゴシック';
     BACKGROUND-COLOR: #FFFAF0
 }
+P
+{
+    FONT-SIZE: 10pt;
+    FONT-FAMILY: 'ＭＳ Ｐゴシック'
+}
+TR
+{
+    FONT-SIZE: 10pt;
+    FONT-FAMILY: 'ＭＳ Ｐゴシック'
+}
 TD
 {
     FONT-SIZE: 10pt;
     FONT-FAMILY: 'ＭＳ Ｐゴシック'
 }
+
+select {
+    font-family: 'ＭＳ Ｐゴシック';
+}
+button {
+    font-family: 'ＭＳ Ｐゴシック';
+    padding: 1px 0.5px;
+}
+input[type='button'] {
+    font-family: 'ＭＳ Ｐゴシック';
+    padding: 1px 0.5px;
+}
+input[type='reset'] {
+    font-family: 'ＭＳ Ｐゴシック';
+    padding: 1px 0.5px;
+}
+
 .tblTitle
 {
     BORDER-RIGHT: black 1px solid;
