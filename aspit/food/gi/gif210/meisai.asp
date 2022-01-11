@@ -7,6 +7,7 @@
 '*  備考        :
 '*  更新履歴    : 2002/01/07 Ver 001 版数を001とする  by 宮城
 '*              : Rev 16.3.23  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 吉村
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 Response.Buffer = TRUE 
 %>
@@ -62,7 +63,7 @@ if(xVal<0)
 	{
 		alert("0以上を入力して下さい");
 		//ロックされていない場合のみセットフォーカス
-		if(xObject.disabled == false){
+		if(parent.fraCommand.afIsEnabled(xObject)){
 			xObject.focus();
 		}
 		return false;
@@ -424,12 +425,12 @@ end function
 sub asSetHTML
 '************************************************************
 '*ファイル名		：sub asSetHTML
-'*版数			：001
 '*機能概要		：検索結果HTML表示
 '*戻り値			：無し
 '*備考         　:
 '*更新履歴       :2002/01/07 Ver 001 版数を001とする  by 宮城
-'*更新履歴　　　 :2008/05/15 Ver 8.5.15 2重ｸﾘｯｸ防止処理追加 by 大庭
+'*　　　　　　　 :2008/05/15 Ver 8.5.15 2重ｸﾘｯｸ防止処理追加 by 大庭
+'*　　　　　　　 :Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************
 Dim apintidx
 Dim i
@@ -683,25 +684,25 @@ Dim i
 		function asjDisable(vFlg){
 			if (vFlg ==0){
 				if (frmMeisai.btnAfter !=undefined){
-					frmMeisai.btnAfter.disabled =false;
+				    frmMeisai.btnAfter.removeAttribute("disabled");
 				}
 				if (frmMeisai.btnBefore !=undefined){
-					frmMeisai.btnBefore.disabled =false;
+				    frmMeisai.btnBefore.removeAttribute("disabled");
 				}			
 				if (frmMeisai.selPage !=undefined){
-					frmMeisai.selPage.disabled =false;
+				    frmMeisai.selPage.removeAttribute("disabled");
 				}				
 			}else{
 				if (frmMeisai.btnAfter !=undefined){
-					frmMeisai.btnAfter.disabled =true;
+				    frmMeisai.btnAfter.setAttribute("disabled", true);
 				}
 				if (frmMeisai.btnBefore !=undefined){
-					frmMeisai.btnBefore.disabled =true;
+				    frmMeisai.btnBefore.setAttribute("disabled", true);
 				}			
 				if (frmMeisai.selPage !=undefined){
-					frmMeisai.selPage.disabled =true;
+				    frmMeisai.selPage.setAttribute("disabled", true);
 				}				
-				parent.fraCommand.kensakuimg.disabled=true;
+				parent.fraCommand.kensakuimg.setAttribute("disabled", true);
 				parent.fraCommand.kensakuimg.src="../images/kensakukaishi_disable.gif";
 			}
 		}

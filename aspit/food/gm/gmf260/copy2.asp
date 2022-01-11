@@ -7,6 +7,7 @@
 '*  更新履歴    : 2004/08/09 Ver 001 版数を001とする  by toho大森
 '*              : 2009/11/20 Rev.9.11.20 閉店非表示対応 by 池松
 '*              : Rev 21.10.26 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -299,12 +300,12 @@ End function
 sub CopyHTML()
 '************************************************************************
 '*  関数名　　: Sub CopyHTML() 
-'*  版数　　　: 001
 '*  機能概要　: HTML文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2004/08/09 Ver 001 版数を001とする  by toho大森
+'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <BODY onload="afInnerHTML(0,0);
@@ -367,7 +368,7 @@ sub CopyHTML()
 		＊<INPUT type="text" name="txtHacchuKbnNM" style="HEIGHT: 18px; WIDTH: 220px;">＊
 		&nbsp;&nbsp;&nbsp;
 		<input type="button" value="検　索" id=button1 name=button1 style="width:70px" 
-		 onclick="if(afChk()){button1.disabled=true;frmCopy.submit();};">
+		 onclick="if(afChk()){button1.setAttribute("disabled", true);frmCopy.submit();};">
 		&nbsp;&nbsp
 		<input type="button" value="閉じる" id=reset1  name=reset1  style="width:70px" 
 		 onclick="if (confirm('複写登録画面を終了します。よろしいですか？')==true){top.window.close();}">

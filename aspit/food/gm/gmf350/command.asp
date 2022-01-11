@@ -3,10 +3,10 @@
 <%
 '************************************************************************
 '*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2000/03/01 Ver 001 版数を001とする  by 中本
+'*  　　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -27,14 +27,21 @@
 //ブラウザの戻るボタンを無効化
 history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afKensakuimg1()
 {
-document.imgKensaku.src="../images/kensakukaishi_on.gif";
+    if (afIsEnabled(document.imgKensaku)){
+        document.imgKensaku.src="../images/kensakukaishi_on.gif";}
 }
 function afKensakuimg2()
-{
-document.imgKensaku.src="../images/kensakukaishi.gif";
+    {
+    if (afIsEnabled(document.imgKensaku)){
+        document.imgKensaku.src="../images/kensakukaishi.gif";}
 }
 function afMenuimg1()
 {
@@ -61,11 +68,11 @@ function afKoushinimg2()
 document.imgKoushin.src="../images/koushin.gif";
 }
 function imgFukusya1(){
-	if (imgFukusya.disabled==false){
+    if (afIsEnabled(document.imgFukusya)){
 		document.imgFukusya.src="../images/fukusya_on.gif";}
 }
 function imgFukusya2(){
-	if (imgFukusya.disabled==false){
+    if (afIsEnabled(document.imgFukusya)){
 		document.imgFukusya.src="../images/fukusya.gif";}
 }
 
@@ -79,8 +86,13 @@ function askEnd()
 //検索開始
 function KensakuKaishi()
 {
-	parent.fraList.asSetDispCnt();
-	parent.fraList.frmSearch.submit();
+    if (afIsEnabled(document.imgKensaku)) {
+        imgKensaku.setAttribute("disabled", true);
+        imgKensaku.src="../images/kensakukaishi_disable.gif";
+
+        parent.fraList.asSetDispCnt();
+        parent.fraList.frmSearch.submit();
+    }
 }
 
 var Win;

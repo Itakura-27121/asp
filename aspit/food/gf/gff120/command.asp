@@ -35,19 +35,27 @@ function afIsEnabled(obj) {
 //コマンドボタン動作処理
 function kensakuimg1()
 {
-document.kensakuimg.src="../images/kensakukaishi.gif";
+    if (afIsEnabled(document.kensakuimg)) {
+        document.kensakuimg.src="../images/kensakukaishi.gif";
+    }
 }
 function kensakuimg2()
 {
-document.kensakuimg.src="../images/kensakukaishi_on.gif";
+    if (afIsEnabled(document.kensakuimg)) {
+        document.kensakuimg.src="../images/kensakukaishi_on.gif";
+    }
 }
 function koushinimg1()
 {
-document.koushinimg.src="../images/koushin.gif";
+    if (afIsEnabled(document.koushinimg)) {
+        document.koushinimg.src="../images/koushin.gif";
+    }
 }
 function koushinimg2()
 {
-document.koushinimg.src="../images/koushin_on.gif";
+    if (afIsEnabled(document.koushinimg)) {
+        document.koushinimg.src="../images/koushin_on.gif";
+    }
 }
 function koushinimg3()
 {

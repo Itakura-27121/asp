@@ -10,12 +10,12 @@
 <%
 '************************************************************************
 '*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: 明細画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2000/03/01 Ver 001 版数を001とする  by 中本
-'*  更新履歴　　　: 2007/03/13 rev 7.3.14 仕入先選択対応  by 山村
-'*	更新履歴　    : 2008/03/25 Rev 8.3.25 取扱終了日入力機能追加 by 大庭
+'*  　　　　　　　: 2007/03/13 rev 7.3.14 仕入先選択対応  by 山村
+'*	　　　　　    : 2008/03/25 Rev 8.3.25 取扱終了日入力機能追加 by 大庭
+'*	　　　　　    : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
@@ -122,6 +122,13 @@ function afChkData(jCnt)
 	//frmIchiran.hidUpFlg.value=1;
 	//frmIchiran.submit();		
 	return true;
+}
+
+//検索ボタン使用不可解除
+function CommandRedrawOK()
+{
+    parent.fraCommand.imgKensaku.removeAttribute("disabled");
+    parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
 }
 
 <%
@@ -276,12 +283,12 @@ End sub
 Sub asEditHTML()
 '************************************************************************
 '*  関数名　　: Sub asEditHTML() 
-'*  版数　　　: 001
 '*  機能概要　: 検索データ表示HTML文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2000/03/01 Ver 001 版数を001とする  by 中本
+'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 Dim xButtonBack
 Dim xButtonNext
@@ -378,7 +385,7 @@ function asWindowChk()
 //-->
 </script>
 
-<body onunload="asWindowChk();"onload="frmIchiran.hidOldKensu.value=frmIchiran.selPage.value;">
+<body onunload="asWindowChk();CommandRedrawOK();"onload="frmIchiran.hidOldKensu.value=frmIchiran.selPage.value;">
 	<form action="meisai.asp" method="post" name="frmIchiran" target="fraMeisai" onsubmit="return false">
 	<table ALIGN="center" BORDER="0" CELLSPACING="0" CELLPADDING="0">
 	<tr height="21px">
@@ -725,13 +732,13 @@ end function
 Sub asErrorHTML(pNum)
 '************************************************************************
 '*  関数名　　: Sub asErrorHTML() 
-'*  版数　　　: 001
 '*  機能概要　: DBエラー時のHTML文作成
 '*  引数　　　: pNum エラーの種類
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2000/12/21 Ver 001 版数を001とする  by 中本
-'*  更新履歴　: 2005/01/21 Ver 002 完全見直し  by 山村
+'*  　　　　　: 2005/01/21 Ver 002 完全見直し  by 山村
+'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 Dim xMsg		'エラーメッセージ
 
@@ -750,6 +757,11 @@ Dim xMsg		'エラーメッセージ
 	end select
 	
 %>
+<script language="javascript">
+<!--
+    CommandRedrawOK();
+//-->
+</script>
 <body> 
 	<table BORDER="0" CELLSPACING="0" CELLPADDING="0" align="center" height="100%" width="100%">
 	<tr align="center">

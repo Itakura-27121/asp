@@ -3,7 +3,6 @@
 <%
 '************************************************************************
 '*  ファイル名　　: list.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: 検索画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2002/01/07 Ver 001 版数を001とする  by 田代
@@ -11,6 +10,7 @@
 '*  　　　　	  : 2009/03/16 Rev 9.3.16 棚卸複数単位対応 by 鈴木
 '*  　　　　	  : 2010/02/04 Rev 10.2.4 ラベル発行機能追加 by M.Iiduka
 '*  　　　　	  : 2011/04/20 Rev 11.4.20 ﾊﾞｰｺｰﾄﾞ出力機能追加 by 高木 
+'*  　　　　	  : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -726,12 +726,12 @@ end function
 Sub asErrorHTML(apintError)
 '************************************************************************
 '*  関数名　　: Sub asErrorHTML() 
-'*  版数　　　: 001
 '*  機能概要　: エラーHTML文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2002/01/07 Ver 001 版数を001とする  by 田代
+'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 	<script Language="JavaScript">
@@ -777,14 +777,14 @@ function afChgKensakuJyouken()
     var apstrHtml="";
 
     if (frmSearch.radKensakuJyouken[0].checked == true) {
-        frmSearch.selDaiBunrui.disabled = true;
-        frmSearch.selTyuuBunrui.disabled = true;
+        frmSearch.selDaiBunrui.setAttribute("disabled", true);
+        frmSearch.selTyuuBunrui.setAttribute("disabled", true);
         frmSearch.selDaiBunrui.value = "NOSELECT";
         csChgSecondListValue(frmSearch.selTyuuBunrui,frmSearch.selDaiBunrui.selectedIndex
             ,null,true,true,valTyuuBunrui,txtTyuuBunrui,cntTyuuBunrui);
     }else{
-        frmSearch.selDaiBunrui.disabled = false;
-        frmSearch.selTyuuBunrui.disabled = false;
+        frmSearch.selDaiBunrui.removeAttribute("disabled");
+        frmSearch.selTyuuBunrui.removeAttribute("disabled");
     }
 }
 //店舗変更時
@@ -804,13 +804,13 @@ function afChgTenpo()
 function afChgOutput()
 {
 	if (frmSearch.selOutput.value == 0){
-		frmSearch.radBarcodeOutput[0].disabled = true;
-		frmSearch.radBarcodeOutput[1].disabled = true;
-		frmSearch.radBarcodeOutput[2].disabled = true;
+	    frmSearch.radBarcodeOutput[0].setAttribute("disabled", true);
+	    frmSearch.radBarcodeOutput[1].setAttribute("disabled", true);
+	    frmSearch.radBarcodeOutput[2].setAttribute("disabled", true);
 	}else{
-		frmSearch.radBarcodeOutput[0].disabled = false;
-		frmSearch.radBarcodeOutput[1].disabled = false;
-		frmSearch.radBarcodeOutput[2].disabled = false;
+	    frmSearch.radBarcodeOutput[0].removeAttribute("disabled");
+	    frmSearch.radBarcodeOutput[1].removeAttribute("disabled");
+	    frmSearch.radBarcodeOutput[2].removeAttribute("disabled");
 	}
 }
 -->

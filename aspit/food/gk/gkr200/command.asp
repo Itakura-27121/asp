@@ -14,6 +14,7 @@
 '*  更新履歴    : 2004/04/06 Ver 001 版数を001とする  by toho大森
 '*              : 2010/05/28 Ver 002 SVF化 by 鈴木
 '*              : Rev 21.12.20 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
@@ -86,12 +87,14 @@ function afAskEnd()
 
 function afPreview()
 {
-	if(afTaisyoChk()){
-		imgKensaku.setAttribute("disabled", true);
-		imgKensaku.src="../images/preview_disable.gif";
-		parent.fraList.document.frmSearch.action = 'meisai.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
-		parent.fraList.document.frmSearch.submit();
-	}
+    if (afIsEnabled(document.imgKensaku)) {
+        if(afTaisyoChk()){
+            imgKensaku.setAttribute("disabled", true);
+            imgKensaku.src="../images/preview_disable.gif";
+            parent.fraList.document.frmSearch.action = 'meisai.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
+            parent.fraList.document.frmSearch.submit();
+        }
+    }
 }
 -->
 </script>

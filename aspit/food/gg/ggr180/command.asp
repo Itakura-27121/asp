@@ -3,10 +3,10 @@
 <%
 '************************************************************************
 '*  ファイル名　　: command.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2002/02/21 Ver 001 版数を001とする  by 宮城
+'*  　　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -26,15 +26,20 @@
 //ブラウザの戻るボタンを無効化
 history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afPreviewimg1()
 {
-if (imgPreview.disabled == false){document.imgPreview.src="../images/preview_on.gif";}
+    if (afIsEnabled(imgPreview)){document.imgPreview.src="../images/preview_on.gif";}
 //document.imgPreview.src="../images/preview_on.gif";
 }
 function afPreviewimg2()
 {
-if (imgPreview.disabled == false){document.imgPreview.src="../images/preview.gif";}
+    if (afIsEnabled(imgPreview)){document.imgPreview.src="../images/preview.gif";}
 //document.imgPreview.src="../images/preview.gif";
 }
 function afMenuimg1()
@@ -63,11 +68,15 @@ function afAskEnd()
 
 function afPreview()
 {
-	imgPreview.disabled=true;
-	imgPreview.src="../images/preview_disable.gif";
+    if (afIsEnabled(document.imgPreview)) {
+        if (parent.fraList.afComDate()) {
+            imgPreview.setAttribute("disabled", true);
+            imgPreview.src="../images/preview_disable.gif";
 	
-	parent.fraList.frmSearch.action='../ggr180/crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
-	parent.fraList.frmSearch.submit();
+            parent.fraList.frmSearch.action='../ggr180/crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
+            parent.fraList.frmSearch.submit();
+        }
+    }
 }
 //-->
 </script>
@@ -88,7 +97,7 @@ function afPreview()
 				<td nowrap align="center">
 					<a href="#" target="_self" onMouseOver="afPreviewimg1()" onMouseOut="afPreviewimg2()">
 					<img src="../images/preview.gif" name="imgPreview" alt="プレビュー" 
-						onclick="if(parent.fraList.afComDate()){afPreview();}" border="0" width="90px" height="18px"></a></td>
+						onclick="afPreview();" border="0" width="90px" height="18px"></a></td>
 			</tr>
 			<tr>
 			    <!--ﾒﾆｭｰに戻るボタン-->
