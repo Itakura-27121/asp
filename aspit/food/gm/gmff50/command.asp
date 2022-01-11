@@ -101,8 +101,7 @@ function askEnd()
 function afKensaku()
 {
     if(afIsEnabled(document.imgKensaku)){
-        imgKensaku.setAttribute("disabled", true);
-        imgKensaku.src="../images/kensakukaishi_disable.gif"
+        afDisable();
         parent.fraKensaku.asSetDispCnt();
         parent.fraKensaku.frmSearch.submit();
     }
@@ -112,9 +111,7 @@ function afKensaku()
 function afKoushin()
 {
     if(afIsEnabled(document.imgKoushin)){
-        imgKoushin.setAttribute("disabled", true);
-        imgKoushin.src="../images/koushin_disable.gif"
-
+    
         if (confirm("XV‚µ‚Ü‚·‚©H")==false){
             return false;
         }
