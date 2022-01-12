@@ -67,86 +67,91 @@ function afTopimg2()
 	document.imgTop.src="../images/top.gif";
 }
 
-// プレビューボタン押下時の処理
+ // プレビューボタン押下時の処理
+function afOnClickPreview(){
+
+    if (afIsEnabled(document.imgPreview)) {
+
+        asDisableButtons();
+        asWindowChk();
+
+        if(parent.fraList.afPopChk()){
+            afPreview(0);
+        }
+        else{
+            afPreview_Pop(0);
+        }
+    }
+
+}
+
 function afPreview(pPop)
 {
 	if(!parent.fraList.afPreview_Chk()) {
 		return false;
 	}
-	if (afIsEnabled(document.imgPreview)) {
-
-	    imgPreview.setAttribute("disabled", true);
-	    imgPreview.src="../images/preview_disable.gif";
-
-	    //設定で再出力する場合は出力方法の値を非ポップアップに設定
-	    if(pPop==1) {
-	        parent.fraList.document.frmSearch.hidPop.value=0;
-	    }
-	
-	    asDisablePreviewButton();
-	
-	    var searchAction = 'meisai.asp'
-            + '?hidPage=' + csGetCookie('hidPage')
-            + '&hidDate=' + csGetCookie('hidDate')
-            + '&hidTime=' + csGetCookie('hidTime');
-	
-	    parent.fraList.document.frmSearch.action = searchAction;
-	    parent.fraList.document.frmSearch.target = "fraMeisai";
-	    parent.fraList.document.frmSearch.submit();
-
-	    //設定で再出力する場合は出力方法の値をポップアップに戻す
-	    if(pPop==1) {
-	        parent.fraList.document.frmSearch.hidPop.value=1;
-	    }
+	//設定で再出力する場合は出力方法の値を非ポップアップに設定
+	if(pPop==1) {
+	    parent.fraList.document.frmSearch.hidPop.value=0;
 	}
+		
+	var searchAction = 'meisai.asp'
+        + '?hidPage=' + csGetCookie('hidPage')
+        + '&hidDate=' + csGetCookie('hidDate')
+        + '&hidTime=' + csGetCookie('hidTime');
+	
+	parent.fraList.document.frmSearch.action = searchAction;
+	parent.fraList.document.frmSearch.target = "fraMeisai";
+	parent.fraList.document.frmSearch.submit();
+
+	//設定で再出力する場合は出力方法の値をポップアップに戻す
+	if(pPop==1) {
+	    parent.fraList.document.frmSearch.hidPop.value=1;
+	}
+	
 	
 }
 function afPreview_Pop(pPop)
 {
+    
     if(!parent.fraList.afPreview_Chk()) {
         return false;
     }
-    if (afIsEnabled(document.imgPreview)) {
-        
-        imgPreview.setAttribute("disabled", true);
-        imgPreview.src="../images/preview_disable.gif";
+    
 
-        //設定で再出力する場合は出力方法の値をポップアップに設定
-        if(pPop==1) {
-            parent.fraList.document.frmSearch.hidPop.value=1;
-        }
-	
-        asEnablePreviewButton();
-	
-        var searchAction = 'meisai.asp'
-            + '?hidPage=' + csGetCookie('hidPage')
-            + '&hidDate=' + csGetCookie('hidDate')
-            + '&hidTime=' + csGetCookie('hidTime');
-	
-        Win = window.open("","RptFrame","width=789,height=545,toolbar=no,menubar=no,scrollbars=no,status=no,location=no,resizable=yes");
-        parent.fraList.document.frmSearch.action = searchAction;
-        parent.fraList.document.frmSearch.target = "RptFrame";
-        parent.fraList.document.frmSearch.submit();
-	
-        //設定で再出力する場合は出力方法の値を非ポップアップに戻す
-        if(pPop==1) {
-            parent.fraList.document.frmSearch.hidPop.value=0;	
-        }
+    //設定で再出力する場合は出力方法の値をポップアップに設定
+    if(pPop==1) {
+        parent.fraList.document.frmSearch.hidPop.value=1;
     }
-}
+		
+    var searchAction = 'meisai.asp'
+        + '?hidPage=' + csGetCookie('hidPage')
+        + '&hidDate=' + csGetCookie('hidDate')
+        + '&hidTime=' + csGetCookie('hidTime');
+	
+   Win = window.open("","RptFrame","width=789,height=545,toolbar=no,menubar=no,scrollbars=no,status=no,location=no,resizable=yes");
+    parent.fraList.document.frmSearch.action = searchAction;
+    parent.fraList.document.frmSearch.target = "RptFrame";
+    parent.fraList.document.frmSearch.submit();
 
-//プレビューボタン無効化
-function asDisablePreviewButton()
-{
-	imgPreview.setAttribute("disabled", true);
-	imgPreview.src="../images/preview_disable.gif";
+    //設定で再出力する場合は出力方法の値を非ポップアップに戻す
+    if(pPop==1) {
+        parent.fraList.document.frmSearch.hidPop.value=0;	
+    }
+
 }
 
 //プレビューボタン有効化
-function asEnablePreviewButton()
+function asEnableButtons()
 {
-	imgPreview.removeAttribute("disabled");
-	imgPreview.src="../images/preview.gif";
+    imgPreview.removeAttribute("disabled");
+    imgPreview.src="../images/preview.gif";
+}
+//プレビューボタン無効化
+function asDisableButtons()
+{
+	imgPreview.setAttribute("disabled", true);
+	imgPreview.src="../images/preview_disable.gif";
 }
 
 //プログラム終了確認
@@ -178,7 +183,7 @@ function asWindowChk()
 %>
 </head>
 
-<body onunload="asWindowChk();">
+ <body onunload="asWindowChk();">
 	<table align="center" border="0" cellspacing="0" cellpadding="0" width="100%" height="100%">
 	<tr><td nowrap>
 	<!--コマンドボタン-->
@@ -188,7 +193,7 @@ function asWindowChk()
 			<td nowrap align="center">
 				<a href="command.asp#" target="_self" onMouseOver="afPreviewimg1()" onMouseOut="afPreviewimg2()">
 				<img src="../images/preview.gif" name="imgPreview" alt="プレビュー"
-				 onclick="if(parent.fraList.afPopChk()){asWindowChk();afPreview(0);}else{asWindowChk();afPreview_Pop(0);}"
+				 onclick="afOnClickPreview()"
 				 border="0" width="90" height="18"></a></td>
 		</tr>
 		<tr>

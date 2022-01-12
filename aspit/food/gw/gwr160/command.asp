@@ -74,27 +74,32 @@ function afAskEnd()
 }
 function afPreview()
 {
-	if (parent.fraList.afChkSearch()==false){return;}
+    if (afIsEnabled(document.imgPreview)) {
+        if (parent.fraList.afChkSearch()){
+            
+            asDisablePreviewButton();
 
-	if (afIsEnabled(document.imgPreview)) {
-	    imgPreview.setAttribute("disabled", true);
-	    imgPreview.src="../images/preview_disable.gif";
+            // クッキー保存
+            afSetCookie();
 	
-	    // クッキー保存
-	    afSetCookie();
+            // サブウィンドウを閉じる
+            parent.fraList.asWindowChk();
 	
-	    // サブウィンドウを閉じる
-	    parent.fraList.asWindowChk();
-	
-	    parent.fraList.document.frmSearch.action='crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
-	    parent.fraList.document.frmSearch.submit();
+            parent.fraList.document.frmSearch.action='crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
+            parent.fraList.document.frmSearch.submit();
+        }
 	}
 }
 
 // ﾌﾟﾚﾋﾞｭｰﾎﾞﾀﾝ使用可
 function asEnablePreviewButton(){
+    imgPreview.removeAttribute("disabled");
+    imgPreview.src="../images/preview.gif";
+}
+// ﾌﾟﾚﾋﾞｭｰﾎﾞﾀﾝ使用不可
+function asDisablePreviewButton(){
     imgPreview.setAttribute("disabled", true);
-	imgPreview.src="../images/preview.gif";
+    imgPreview.src="../images/preview_disable.gif";
 }
 
 function afSetCookie() {
