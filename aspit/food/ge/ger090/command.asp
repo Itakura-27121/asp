@@ -10,16 +10,20 @@
 <!--
 
 //ブラウザの戻るボタンを無効化
-	history.forward();
-	//コマンドボタン動作処理
+    history.forward();
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+//コマンドボタン動作処理
 function afKensakuimg1()
 {
-	if (imgKensaku.disabled==false){
+    if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/preview_on.gif";}
 }
 function afKensakuimg2()
 {
-	if (imgKensaku.disabled==false){
+    if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/preview.gif";}
 }
 function afMenuimg1()
@@ -41,14 +45,14 @@ document.imgTop.src="../images/top.gif";
 //プレビューボタン無効化
 function asDisablePreviewButton()
 {
-	imgKensaku.disabled=true;
+    imgKensaku.setAttribute("disabled", true);
 	imgKensaku.src="../images/preview_disable.gif";
 }
 
 //プレビューボタン有効化
 function asEnablePreviewButton()
 {
-	imgKensaku.disabled=false;
+    imgKensaku.removeAttribute("disabled");
 	imgKensaku.src="../images/preview.gif";
 }
 
