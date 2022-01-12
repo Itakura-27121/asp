@@ -12,6 +12,7 @@
 '*  機能概要		: 配送カレンダ（締時間）の画面を作成
 '*  備考			:
 '*  更新履歴　　	: 2005/03/03 Ver 001 版数を001とする  by 元野
+'*                  : Rev 22.1.12 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 横尾
 '************************************************************************
 %>
 
@@ -25,7 +26,10 @@
 <!--
 //ブラウザの戻るボタンを無効化
 history.forward();
-
+// ボタン有効化
+function asEnableButtons() {
+    parent.fraCommand.asEnableButtons();
+}
 //対象日チェック(検索ボタン押下時)
 function afTaishobiChk()
 {
@@ -444,7 +448,14 @@ sub asMessageHTML(MsgCd)
 	end select
 	'HTML作成
 	
-	%>	
+%>
+<script language="javascript">
+<!--
+    asEnableButtons();
+    //-->
+</script>
+<%
+%>
 	<body>
 	<center>
 	<table border="0" cellspacing="0" cellpadding="0" align="center" height="100%" width="100%">

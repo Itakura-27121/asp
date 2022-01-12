@@ -13,6 +13,7 @@
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2004/11/26 Ver 001 版数を001とする  by 山村
+'*                : Rev 22.1.12 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 横尾
 '************************************************************************
 %>
 <html>
@@ -24,23 +25,31 @@
 <!--
 //ブラウザの戻るﾎﾞﾀﾝの無効化
 history.forward(); 
-
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) 
+{
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
 //コマンドボタン動作処理
 function imgKensaku_on(){
-	if (imgKensaku.disabled==false){
-		imgKensaku.src="../images/kensakukaishi_on.gif";}
+    if (afIsEnabled(document.imgKensaku)) {
+        imgKensaku.src="../images/kensakukaishi_on.gif";
+    }
 }
 function imgKensaku_off(){
-	if (imgKensaku.disabled==false){
-		imgKensaku.src="../images/kensakukaishi.gif";}
+    if (afIsEnabled(document.imgKensaku)) {
+        imgKensaku.src="../images/kensakukaishi.gif";
+    }
 }
 function imgDelete_on(){
-	if (imgDelete.disabled==false){
-		imgDelete.src="images/delete_on.gif";}
+    if (afIsEnabled(document.imgDelete)) {
+        imgDelete.src="images/delete_on.gif";
+    }
 }
 function imgDelete_off(){
-	if (imgDelete.disabled==false){
-		imgDelete.src="images/delete.gif";}
+    if (afIsEnabled(document.imgDelete)) {
+        imgDelete.src="images/delete.gif";
+    }
 }
 function imgMenu_on(){
 	imgMenu.src="../images/menu_on.gif";}
@@ -60,27 +69,42 @@ function askEnd()
 
 function ajSearch()
 {
-	csFuncChkSQL(parent.fraSearch.frmSearch.txtSyokuzaiFrom)
-	csFuncChkSQL(parent.fraSearch.frmSearch.txtSyokuzaiTo)
-	csFuncChkSQL(parent.fraSearch.frmSearch.txtSyokuzaiNm)
-	csFuncToHankaku(parent.fraSearch.frmSearch.txtSyokuzaiFrom)
-	csFuncToHankaku(parent.fraSearch.frmSearch.txtSyokuzaiTo)
-	if (csFuncChkSyokuzaiCd(parent.fraSearch.frmSearch.txtSyokuzaiFrom,"","1")==false){return;}
-	if (csFuncChkSyokuzaiCd(parent.fraSearch.frmSearch.txtSyokuzaiTo,"","1")==false){return;}
-	imgKensaku.disabled=true;
-	imgKensaku.src="../images/kensakukaishi_disable.gif";
-	imgDelete.disabled=true;
-	imgDelete.src="images/delete_disable.gif";
-	parent.fraSearch.ajSetKensu();
-	parent.fraSearch.frmSearch.submit();
+    if (afIsEnabled(document.imgKensaku)) {
+
+        csFuncChkSQL(parent.fraSearch.frmSearch.txtSyokuzaiFrom)
+        csFuncChkSQL(parent.fraSearch.frmSearch.txtSyokuzaiTo)
+        csFuncChkSQL(parent.fraSearch.frmSearch.txtSyokuzaiNm)
+        csFuncToHankaku(parent.fraSearch.frmSearch.txtSyokuzaiFrom)
+        csFuncToHankaku(parent.fraSearch.frmSearch.txtSyokuzaiTo)
+        if (csFuncChkSyokuzaiCd(parent.fraSearch.frmSearch.txtSyokuzaiFrom,"","1")==false){return;}
+        if (csFuncChkSyokuzaiCd(parent.fraSearch.frmSearch.txtSyokuzaiTo,"","1")==false){return;}
+       
+        imgKensaku.setAttribute("disabled", true);
+        imgKensaku.src="../images/kensakukaishi_disable.gif";
+        imgDelete.setAttribute("disabled", true);
+        imgDelete.src="images/delete_disable.gif";
+        
+        parent.fraSearch.ajSetKensu();
+        parent.fraSearch.frmSearch.submit();
+
+    }
+
 }
 
 function ajDelete()
 {
-	if (confirm("削除対象の食材に関連するマスタはすべて削除されます。よろしいですか？")){
-		parent.fraList.frmList.hidPhase.value=1;
-		parent.fraList.frmList.submit();
-	}
+    if (afIsEnabled(document.imgDelete)) {
+
+        if (confirm("削除対象の食材に関連するマスタはすべて削除されます。よろしいですか？")){
+        
+            imgDelete.setAttribute("disabled", true);
+            imgDelete.src="images/delete_disable.gif";
+
+            parent.fraList.frmList.hidPhase.value=1;
+            parent.fraList.frmList.submit();
+        }
+
+    }
 }
 
 <%

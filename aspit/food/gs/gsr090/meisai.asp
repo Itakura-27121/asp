@@ -39,12 +39,18 @@
 <!--
 // ブラウザの戻るボタンを無効化
     history.forward();
+// ボタン有効化(ポップアップ表示時)
+function asOpenerEnableButtons()
+{
+    opener.parent.fraCommand.asEnableButtons();
+}
 // ボタン有効化
 function asEnableButtons()
 {
-    window.opener.parent.fraCommand.asEnableButtons();
+    parent.fraCommand.asEnableButtons();        
 }
--->
+
+//-->
 </script>
 <%
 Response.Buffer = TRUE 
@@ -344,20 +350,28 @@ On Error Resume Next
 	Call csClsPGSTATUS()
 '☆☆☆　Satus表示　☆☆☆☆
 	
-%>
-<script language="javascript">
-<!--
-    asEnableButtons();	
-//-->
-</script>
-<%
+
 	
 	'帳票表示HTMLの生成
 	If bRunSuccess Then
 		if apstrReqPop = 1 then
 			Call SendActiveXHTML_PDF(True, "opener.parent.fraCommand.afPreview_Pop(1);")
+%>
+<script language="javascript">
+<!--
+    asOpenerEnableButtons();
+    //-->
+</script>
+<%
 		ELSE
 			Call SendActiveXHTML_PDF(False, "parent.fraCommand.afPreview(1);")
+ %>
+<script language="javascript">
+<!--
+    asEnableButtons();
+    //-->
+</script>
+<%
 		End if
 	Else
 		Call SendRunReportError()
@@ -1313,7 +1327,7 @@ Dim apstrMsg
 <script language="javascript">
 <!--
     asEnableButtons();
-    
+
 //-->
 </script>
 <%
@@ -1328,7 +1342,12 @@ Dim apstrMsg
 	End Select
 	
 %>
-<body>
+<%if apstrReqPop <> 1 then %>
+<body onload="parent.fraCommand.asEnableButtons();">
+<%End if  %>
+<%if apstrReqPop <> 0 then %>
+<body onload="opener.parent.fraCommand.asEnableButtons();">
+<%End if  %>
     <table WIDTH="100%" HEIGHT="100%" ALIGN="center" BORDER="0" CELLSPACING="0" CELLPADDING="0"
     <tr>
         <td NOWRAP ALIGN="center">
