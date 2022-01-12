@@ -16,6 +16,7 @@
 '*              : 2014/03/18 履歴テーブル登録でエラーになるバグ修正 by 鈴木
 '*              : 2015/08/10 CInt関数をCLngに変更 by 樋野
 '*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 22.1.12  No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 横尾
 '************************************************************************
 'Const CON_DEBUG="Debug"
 Const CON_DEBUG=""
@@ -35,13 +36,13 @@ history.forward();
 
 function ajCommandOn(pFlg)
 {
-	parent.fraCommand.imgKensaku.disabled=false;
+    parent.fraCommand.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
 	if (pFlg==0){
-		parent.fraCommand.imgDelete.disabled=false;
+	    parent.fraCommand.imgDelete.removeAttribute("disabled");
 		parent.fraCommand.imgDelete.src="images/delete.gif";
 	}else{
-		parent.fraCommand.imgDelete.disabled=true;
+	    parent.fraCommand.imgDelete.setAttribute("disabled", true);
 		parent.fraCommand.imgDelete.src="images/delete_disable.gif";
 	}
 	
