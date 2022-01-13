@@ -11,12 +11,12 @@
 <!--#INCLUDE FILE="crwcommon.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : touroku.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 登録処理
-'*  備考　　　　　: 
-'*  更新履歴　　  : 2010/06/29 Rev 10.6.29 食の安心改善対応（meisai⇒tourokuへ一部移行） by M.Iiduka
-'*				  : 2010/08/23 Rev 10.8.23 食の安心改善対応（食材マスタ遷移機能追加他） by M.Iiduka
+'*  ファイル名  : touroku.asp
+'*  機能概要    : 登録処理
+'*  備考        : 
+'*  更新履歴    : 2010/06/29 Rev 10.6.29 食の安心改善対応（meisai⇒tourokuへ一部移行） by M.Iiduka
+'*              : 2010/08/23 Rev 10.8.23 食の安心改善対応（食材マスタ遷移機能追加他） by M.Iiduka
+'*              : Rev 22.1.13  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <html>
@@ -639,14 +639,13 @@ end function
 <%
 Sub asGyosyaSentakuHTML()
 '************************************************************************
-'*  関数名　　: asGyosyaSentakuHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 業者使用設定画面表示
-'*  引数　　　: なし
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2009/04/09 Rev 9.4.9 新規作成  by 土井
-'*			  : 2010/06/29 Rev 10.6.29 食の安心改善対応（一時保存、複写機能他） by M.Iiduka
+'*  関数名      : asGyosyaSentakuHTML() 
+'*  機能概要    : 業者使用設定画面表示
+'*  引数        : なし
+'*  備考        :
+'*  更新履歴    : 2009/04/09 Rev 9.4.9 新規作成  by 土井
+'*              : 2010/06/29 Rev 10.6.29 食の安心改善対応（一時保存、複写機能他） by M.Iiduka
+'*              : Rev 22.1.13  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xIdx		'ｶｳﾝﾀ
 Dim xIdx2		'ｶｳﾝﾀ
@@ -809,7 +808,7 @@ function afChecked(apFlg,pCnt)
 </table>
 </div>
 
-<div style="overflow-y:auto; position:absolute; width:500px;top:125px;height:60%;left:85px">
+<div style="overflow-y:auto; position:absolute; width:517px;top:125px;height:calc(100% - 230px);left:85px">
 <table width="500px" align="left" border="1" cellspacing="1" cellpadding="1" bordercolor="black">
 <% xGyoushaFlg = "0"
 	for xIdx = 0 to xMakerGyosyaCnt - 1 %>

@@ -79,16 +79,20 @@ end function
 <%
 function afGetInputType(ByVal MstCD, ByVal Renban, ByVal Index, ByVal Index2, ByRef xName)
 '************************************************************************
-'*  関数名　　: afGetInputType() 
-'*  版数　　　: 001
-'*  機能概要　: 要素別にInputTypeを返す
-'*  引数　　　: ﾏｽﾀ識別CD, 項番, 要素名
-'*  戻り値　　: InputType
-'*  備考　　　:
-'*  更新履歴  : 2008/11/20 Rev 8.11.20 新規作成  by 土井
-'*			  : 2014/06/26 Rev 14.6.19 食の安心２次対応  by 鶴田
-'*            : Rev19.1.25 No.18_058 食の安心の改善要件(s-902)ﾏｽﾀｺｰﾄﾞﾘｽﾄのｺｰﾄﾞ値に*が含まれる場合のｾﾚｸﾄﾎﾞｯｸｽの表示順修正 by 酒匂
-'*            : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
+'*  関数名      : afGetInputType() 
+'*  機能概要    : 要素別にInputTypeを返す
+'*  引数        : ByVal MstCD  : ﾏｽﾀ識別CD
+'*              : ByVal Renban : 項目連番
+'*              : ByVal Index  : 
+'*              : ByVal Index2 : 
+'*              : ByRef xName  : 要素名
+'*  戻り値      : InputType
+'*  備考        :
+'*  更新履歴    : 2008/11/20 Rev 8.11.20 新規作成  by 土井
+'*              : 2014/06/26 Rev 14.6.19 食の安心２次対応  by 鶴田
+'*              : Rev19.1.25 No.18_058 食の安心の改善要件(s-902)ﾏｽﾀｺｰﾄﾞﾘｽﾄのｺｰﾄﾞ値に*が含まれる場合のｾﾚｸﾄﾎﾞｯｸｽの表示順修正 by 酒匂
+'*              : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
+'*              : Rev 22.1.13  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xIdx
 Dim xSql		'SQL
@@ -242,7 +246,7 @@ Dim xLinkNo
 		else
 			xMaxLength = ""
 		end if
-		xInputType = xInputType & "<input type=""text"" size=35 " & xMaxLength & xImeMode & " name=""" & xName & """ " & xDisabled & _
+		xInputType = xInputType & "<input type=""text"" style=""width:190px"" " & xMaxLength & xImeMode & " name=""" & xName & """ " & xDisabled & _
 						xValue & " onchange='afSetData(this.value," & Index & ");'" & _
 						" onblur='afSetData(this.value," & Index & ");' onfocus='afSetData(this.value," & Index & ");'>"
 	

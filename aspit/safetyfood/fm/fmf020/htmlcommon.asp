@@ -1,19 +1,32 @@
 <% 
+'************************************************************************
+'*  ファイル名  : htmlcommon.asp
+'*  機能概要    : HTML出力関数の定義
+'*  備考        :
+'*  更新履歴    : 2008/11/20 Rev 8.11.20 新規作成  by 土井
+'*              : 2010/06/29 Rev 10.6.29 食の安心改善対応（一時保存、複写機能他） by M.Iiduka
+'*              : 2010/08/23 Rev 10.8.23 食の安心改善対応（食材マスタ遷移機能追加他） by M.Iiduka
+'*              : 2010/12/07 Rev 10.12.7 ﾒｰｶｰなりすまし仕入先ﾛｸﾞｲﾝ時閲覧バグ修正 by M.Iiduka
+'*              : 2014/05/08 Rev 14.5.8  食の安心１次対応 (DB項目追加他) by 鶴田
+'*              : 2014/09/11 Rev 14.9.11 食の安心３次対応 (常時表示項目を非公開にしたときﾚｲｱｳﾄが崩れるﾊﾞｸﾞ修正) by 西野
+'*              : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
+'*              : Rev 22.1.13  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'************************************************************************
+
 sub asEditHTML()
 '************************************************************************
-'*  関数名　　: asEditHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 登録画面表示
-'*  引数　　　: なし
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2008/11/20 Rev 8.11.20 新規作成  by 土井
-'*			  : 2010/06/29 Rev 10.6.29 食の安心改善対応（一時保存、複写機能他） by M.Iiduka
-'*			  : 2010/08/23 Rev 10.8.23 食の安心改善対応（食材マスタ遷移機能追加他） by M.Iiduka
-'*		      : 2010/12/07 Rev 10.12.7 ﾒｰｶｰなりすまし仕入先ﾛｸﾞｲﾝ時閲覧バグ修正 by M.Iiduka
-'*			  : 2014/05/08 Rev 14.5.8  食の安心１次対応 (DB項目追加他) by 鶴田
-'*			  : 2014/09/11 Rev 14.9.11 食の安心３次対応 (常時表示項目を非公開にしたときﾚｲｱｳﾄが崩れるﾊﾞｸﾞ修正) by 西野
-'*            : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
+'*  関数名      : asEditHTML() 
+'*  機能概要    : 登録画面表示
+'*  引数        : なし
+'*  備考        :
+'*  更新履歴    : 2008/11/20 Rev 8.11.20 新規作成  by 土井
+'*              : 2010/06/29 Rev 10.6.29 食の安心改善対応（一時保存、複写機能他） by M.Iiduka
+'*              : 2010/08/23 Rev 10.8.23 食の安心改善対応（食材マスタ遷移機能追加他） by M.Iiduka
+'*              : 2010/12/07 Rev 10.12.7 ﾒｰｶｰなりすまし仕入先ﾛｸﾞｲﾝ時閲覧バグ修正 by M.Iiduka
+'*              : 2014/05/08 Rev 14.5.8  食の安心１次対応 (DB項目追加他) by 鶴田
+'*              : 2014/09/11 Rev 14.9.11 食の安心３次対応 (常時表示項目を非公開にしたときﾚｲｱｳﾄが崩れるﾊﾞｸﾞ修正) by 西野
+'*              : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
+'*              : Rev 22.1.13  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xIdx		'ｶｳﾝﾀ
 Dim xIdx2
@@ -373,7 +386,7 @@ else
 	end if
 	
 %>
-<div style="overflow-y:auto;position:absolute;top:<%=xTop%>px;left:10px;height:<%=xHeight%>%;width:720px;">
+<div style="overflow-y:auto;position:absolute;top:<%=xTop%>px;left:10px;height:<%=xHeight%>%;width:792px;">
 <table width="775px" align="left" border="1" cellspacing="1" cellpadding="1" bordercolor="black">
 <%
 	'取得ﾃﾞｰﾀ分の項目表示
@@ -588,14 +601,13 @@ end sub
 <% 
 sub asGazoEditHTML()
 '************************************************************************
-'*  関数名　　: asGazoEditHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 登録画像画面表示
-'*  引数　　　: なし
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2008/11/20 Rev 8.11.20 新規作成  by 土井
-'*            : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
+'*  関数名      : asGazoEditHTML() 
+'*  機能概要    : 登録画像画面表示
+'*  引数        : なし
+'*  備考        :
+'*  更新履歴    : 2008/11/20 Rev 8.11.20 新規作成  by 土井
+'*              : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
+'*              : Rev 22.1.13  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xIdx		'ｶｳﾝﾀ
 Dim xIdx2
@@ -660,7 +672,6 @@ Dim xRecCnt		'表示項目数
 		<td class="tdHead" width="20%" align="center"><font class="font01">G12 調理済み外観画像</font></td>
 		<td class="tdHead" width="20%" align="center"><font class="font01">G13 原型バラ画像</font></td>
 		<td class="tdHead" width="20%" align="center"><font class="font01">G99 その他添付</font></td>
-		<td></td>
 	</tr>
 	<tr>
 	<% for xIdx=11 to 13 %>
@@ -1339,15 +1350,14 @@ End Sub
 <%
 Sub asDisplayMsg(apintMsgCd)
 '************************************************************************
-'*  関数名　　: asDisplayMsg() 
-'*  版数　　　: 001
-'*  機能概要　: ﾒｯｾｰｼﾞ表示HTML文作成
-'*  引数　　　: apintMsgCd:ﾒｯｾｰｼﾞCD
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2008/11/20  新規作成  by 土井
-'*			  : 2010/06/29 Rev 10.6.29 食の安心改善対応（一時保存、複写機能他） by M.Iiduka
-'*            : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
+'*  関数名      : asDisplayMsg() 
+'*  機能概要    : ﾒｯｾｰｼﾞ表示HTML文作成
+'*  引数        : apintMsgCd:ﾒｯｾｰｼﾞCD
+'*  備考        :
+'*  更新履歴    : 2008/11/20  新規作成  by 土井
+'*              : 2010/06/29 Rev 10.6.29 食の安心改善対応（一時保存、複写機能他） by M.Iiduka
+'*              : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
+'*              : Rev 22.1.13  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim apstrMsg	'ﾒｯｾｰｼﾞ
 
@@ -1375,6 +1385,14 @@ Dim apstrMsg	'ﾒｯｾｰｼﾞ
 	case 99
 		apstrMsg = "データベースエラー(管理者に問い合わせてください)"
 	end select	
+Dim xUserAgent
+Dim xWideButtonWidth
+    xUserAgent = LCase(Request.ServerVariables("HTTP_USER_AGENT"))
+    If InStr(xUserAgent, "msie") > 0 Or InStr(xUserAgent, "trident") > 0 Then
+        xWideButtonWidth = "150px"
+    Else
+        xWideButtonWidth = "170px"
+    End If
 %>
 <html>
 <head>
@@ -1416,7 +1434,7 @@ Dim apstrMsg	'ﾒｯｾｰｼﾞ
 					onclick="asResult(1,'<%=agKanrenUserID%>','<%=agblTblFlg%>');">
 				</td>
 				<td align="center">
-					<input type="button" value="この商品を食材ﾏｽﾀに登録" id="btnBack" name="btnBack" style="width:150px;height:23px;background-color:tomato;color:white;" 
+					<input type="button" value="この商品を食材ﾏｽﾀに登録" id="btnBack" name="btnBack" style="width:<%=xWideButtonWidth%>;height:23px;background-color:tomato;color:white;" 
 					onclick="parent.fraCommand.afSyokuzaiTouroku(<%=Request("hyojiFlg")%>,<%=Request("hidTransferFlg")%>);">
 				</td>
 			</tr>

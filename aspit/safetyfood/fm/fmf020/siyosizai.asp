@@ -9,11 +9,11 @@
 <!--#INCLUDE FILE="../../../food/common/putlog.asp" -->
 <%
 '************************************************************************
-'*  ファイル名　  : siyosizai.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 使用資材ﾎﾟｯﾌﾟｱｯﾌﾟｳｨﾝﾄﾞｳを表示
-'*  備考　　　　　: 
-'*  更新履歴　    : 2009/04/09 Rev 9.4.9 新規作成  by 土井
+'*  ファイル名  : siyosizai.asp
+'*  機能概要    : 使用資材ﾎﾟｯﾌﾟｱｯﾌﾟｳｨﾝﾄﾞｳを表示
+'*  備考        : 
+'*  更新履歴    : 2009/04/09 Rev 9.4.9 新規作成  by 土井
+'*              : Rev 22.1.13  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim apSizai
 Dim apBui
@@ -232,14 +232,18 @@ function addTableLast()
 	var xTr = xtable.insertRow(xRow_count);
 	var xCnt = xRow_count + 1
 	
-	var xTd = xTr.insertCell(0);	//行番号
-	xTd.innerHTML = "<font style='width:100%;text-align:center;'>" + xCnt + "</font>";
+	var xTd0 = xTr.insertCell(0);	//行番号
+	xTd0.setAttribute("align", "center");
+	xTd0.className = "tdData";
+	xTd0.innerText = xCnt;
 
-	var xTd = xTr.insertCell(1);	//使用資材
-	xTd.innerHTML = "<select name='sizai" + xRow_count + "'><%=asSizaiData(0)%></select>";	
+	var xTd1 = xTr.insertCell(1);	//使用資材
+	xTd1.className = "tdData";
+	xTd1.innerHTML = "<select name='sizai" + xRow_count + "'><%=asSizaiData(0)%></select>";	
 
-	var xTd = xTr.insertCell(2);	//部位名
-	xTd.innerHTML = "<input type='text' name='bui" + xRow_count + "' style='width:95%;'>";	
+	var xTd2 = xTr.insertCell(2);	//部位名
+	xTd2.className = "tdData";
+	xTd2.innerHTML = "<input type='text' name='bui" + xRow_count + "' style='width:240px' value=''>";
 	
 	document.frmSiyosizai.hidRecCnt.value = xCnt
 }

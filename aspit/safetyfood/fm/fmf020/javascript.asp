@@ -1,16 +1,16 @@
 <%
 '************************************************************************
-'*  ファイル名　  : javascript.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: Javascript
-'*  備考　　　　　:
-'*  更新履歴	  : 2008/12/18 Ver 001 新規作成  by 土井
-'*				  : 2010/06/29 Rev 10.6.29 食の安心改善対応（一時保存、複写機能他） by M.Iiduka
-'*				  : 2010/08/23 Rev 10.8.23 食の安心改善対応（食材マスタ遷移機能追加他） by M.Iiduka
-'*				  : 2014/05/08 Rev 14.4.24 食の安心１次対応 (DB項目追加他) by 鶴田
-'*				  : 2014/06/26 Rev 14.6.19 食の安心２次対応  by 鶴田
-'*                : Rev 16.3.2  全角チェックの不具合修正（"´¨±×÷°§¶"を2バイトとして数えるように修正） by 森川
-'*                : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
+'*  ファイル名  : javascript.asp
+'*  機能概要    : Javascript
+'*  備考        :
+'*  更新履歴    : 2008/12/18 Ver 001 新規作成  by 土井
+'*              : 2010/06/29 Rev 10.6.29 食の安心改善対応（一時保存、複写機能他） by M.Iiduka
+'*              : 2010/08/23 Rev 10.8.23 食の安心改善対応（食材マスタ遷移機能追加他） by M.Iiduka
+'*              : 2014/05/08 Rev 14.4.24 食の安心１次対応 (DB項目追加他) by 鶴田
+'*              : 2014/06/26 Rev 14.6.19 食の安心２次対応  by 鶴田
+'*              : Rev 16.3.2  全角チェックの不具合修正（"´¨±×÷°§¶"を2バイトとして数えるように修正） by 森川
+'*              : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
+'*              : Rev 22.1.13  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 
@@ -778,12 +778,17 @@ function asUpload(intKbn)
 	frmUpload.frmFileUp.submit();
 }
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //ｺﾏﾝﾄﾞﾎﾞﾀﾝ制御
 function afShinkiimg2(Flg,xKanrenUser,xTblFlg)
 {
 	if (Flg=='0' || Flg=='1') {
-		if (parent.fraCommand.document.shinkiimg.disabled==true) {
-			parent.fraCommand.document.shinkiimg.disabled=false;
+		if (afIsEnabled(parent.fraCommand.document.shinkiimg)) {
+			parent.fraCommand.document.shinkiimg.removeAttribute("disabled");
 		}
 		parent.fraCommand.document.shinkiimg.src="../images/touroku.gif";
 	}
@@ -794,7 +799,7 @@ function afShinkiimg2(Flg,xKanrenUser,xTblFlg)
 function afDeleteimg2(Flg)
 {
 	if (Flg=='1') {
-		parent.fraCommand.document.deleteimg.disabled=false;
+		parent.fraCommand.document.deleteimg.removeAttribute("disabled");
 		parent.fraCommand.document.deleteimg.src="../images/delete.gif";
 	}
 }
@@ -805,10 +810,10 @@ function afSyokuzaiimg2(Flg,xKanrenUser,xTblFlg)
 		if (parent.fraCommand.document.syokuzaiimg)
 		{
 			if (Flg!='0') {
-				parent.fraCommand.document.syokuzaiimg.disabled=false;
+				parent.fraCommand.document.syokuzaiimg.removeAttribute("disabled");
 				parent.fraCommand.document.syokuzaiimg.src="../images/syokuzai_touroku.gif";
 			}else{
-				parent.fraCommand.document.syokuzaiimg.disabled=true;
+				parent.fraCommand.document.syokuzaiimg.setAttribute("disabled", true);
 				parent.fraCommand.document.syokuzaiimg.src="../images/syokuzai_touroku_disable.gif";
 			}
 		}
@@ -817,7 +822,7 @@ function afSyokuzaiimg2(Flg,xKanrenUser,xTblFlg)
 function afFukusyaimg2(Flg)
 {
 	if (Flg=='1') {
-		parent.fraCommand.document.fukusyaimg.disabled=false;
+		parent.fraCommand.document.fukusyaimg.removeAttribute("disabled");
 		parent.fraCommand.document.fukusyaimg.src="../images/fukusya.gif";
 	}
 }
@@ -825,21 +830,21 @@ function afShinkiimg3(Flg,xKanrenUser,xTblFlg)
 {
 	//新規ﾓｰﾄﾞ
 	if (Flg=='0') {
-		parent.fraCommand.document.shinkiimg.disabled=true;
+		parent.fraCommand.document.shinkiimg.setAttribute("disabled", true);
 		parent.fraCommand.document.shinkiimg.src="../images/touroku_disable.gif";
 	//更新ﾓｰﾄﾞ
 	 } else if (Flg=='1') {
 		afDeleteimg3(Flg)
 		afSyokuzaiimg3(Flg,xKanrenUser,xTblFlg)
 		afFukusyaimg3(Flg)
-		parent.fraCommand.document.shinkiimg.disabled=true;
+		parent.fraCommand.document.shinkiimg.setAttribute("disabled", true);
 		parent.fraCommand.document.shinkiimg.src="../images/touroku_disable.gif";
 	}
 }
 function afDeleteimg3(Flg)
 {
 	if (Flg=='1') {
-		parent.fraCommand.document.deleteimg.disabled=true;
+		parent.fraCommand.document.deleteimg.setAttribute("disabled", true);
 		parent.fraCommand.document.deleteimg.src="../images/delete_disabled.gif";
 	}
 }
@@ -849,7 +854,7 @@ function afSyokuzaiimg3(Flg,xKanrenUser,xTblFlg)
 		cstr(SESSION("wk_ComType")) <> cstr(CON_MAKERKBN) then%>
 			if (parent.fraCommand.document.syokuzaiimg)
 			{
-				parent.fraCommand.document.syokuzaiimg.disabled=true;
+				parent.fraCommand.document.syokuzaiimg.setAttribute("disabled", true);
 				parent.fraCommand.document.syokuzaiimg.src="../images/syokuzai_touroku_disable.gif";
 			}		
 	<%end if%>
@@ -857,20 +862,20 @@ function afSyokuzaiimg3(Flg,xKanrenUser,xTblFlg)
 function afFukusyaimg3(Flg)
 {
 	if (Flg=='1') {
-		parent.fraCommand.document.fukusyaimg.disabled=true;
+		parent.fraCommand.document.fukusyaimg.setAttribute("disabled", true);
 		parent.fraCommand.document.fukusyaimg.src="../images/fukusya_disable.gif";
 	}
 }
 
 function afModoruRecimgDisabled()
 {
-	parent.fraCommand.document.modoruRecimg.disabled=true;
+	parent.fraCommand.document.modoruRecimg.setAttribute("disabled", true);
 	parent.fraCommand.document.modoruRecimg.src="../images/modoruRec_disable.gif";
 }
 function afModoruRecimgDisp(Flg)
 {
 	if (Flg != '2') {
-		parent.fraCommand.document.modoruRecimg.disabled=false;
+		parent.fraCommand.document.modoruRecimg.removeAttribute("disabled");
 		parent.fraCommand.document.modoruRecimg.src="../images/modoruRec.gif";
 	}
 }
@@ -1532,11 +1537,11 @@ function afInputChkHozon(HyojiFlg, Flg, Kubun)
 	while (apIdx <= document.frmMeisai.hidRecCnt.value-1){
 	    object=document.getElementById(document.frmMeisai.hidCtgryInputName[apIdx].value)
 	
-        if (object.type == "text" || object.type == "textarea") {
-		    if (document.frmMeisai.hidCtgryData[apIdx].value == '' ){
-		    	noDataCnt ++;
-	    	}
-    		alDataCnt++;
+        if (object && ((object.tagName.toLowerCase() == "input" && object.type == "text") || object.tagName.toLowerCase() == "textarea")) {
+            if (document.frmMeisai.hidCtgryData[apIdx].value == '' ){
+                noDataCnt ++;
+            }
+            alDataCnt++;
         }
 		apIdx++;
 	}
