@@ -1,16 +1,16 @@
 <%
 '************************************************************************
-'*  ファイル名　  : javascript.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: Javascript
-'*  備考　　　　　:
-'*  更新履歴	  : 2008/12/18 Ver 001 新規作成  by 土井
-'*				  : 2010/06/29 Rev 10.6.29 食の安心改善対応（一時保存、複写機能他） by M.Iiduka
-'*				  : 2010/08/23 Rev 10.8.23 食の安心改善対応（食材マスタ遷移機能追加他） by M.Iiduka
-'*				  : 2014/05/08 Rev 14.4.24 食の安心１次対応 (DB項目追加他) by 鶴田
-'*				  : 2014/06/26 Rev 14.6.19 食の安心２次対応  by 鶴田
-'*                : Rev 16.3.2  全角チェックの不具合修正（"´¨±×÷°§¶"を2バイトとして数えるように修正） by 森川
-'*                : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
+'*  ファイル名  : javascript.asp
+'*  機能概要    : Javascript
+'*  備考        :
+'*  更新履歴    : 2008/12/18 Ver 001 新規作成  by 土井
+'*              : 2010/06/29 Rev 10.6.29 食の安心改善対応（一時保存、複写機能他） by M.Iiduka
+'*              : 2010/08/23 Rev 10.8.23 食の安心改善対応（食材マスタ遷移機能追加他） by M.Iiduka
+'*              : 2014/05/08 Rev 14.4.24 食の安心１次対応 (DB項目追加他) by 鶴田
+'*              : 2014/06/26 Rev 14.6.19 食の安心２次対応  by 鶴田
+'*              : Rev 16.3.2  全角チェックの不具合修正（"´¨±×÷°§¶"を2バイトとして数えるように修正） by 森川
+'*              : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
+'*              : Rev 22.1.13  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 
@@ -1532,11 +1532,11 @@ function afInputChkHozon(HyojiFlg, Flg, Kubun)
 	while (apIdx <= document.frmMeisai.hidRecCnt.value-1){
 	    object=document.getElementById(document.frmMeisai.hidCtgryInputName[apIdx].value)
 	
-        if (object.type == "text" || object.type == "textarea") {
-		    if (document.frmMeisai.hidCtgryData[apIdx].value == '' ){
-		    	noDataCnt ++;
-	    	}
-    		alDataCnt++;
+        if (object && ((object.tagName.toLowerCase() == "input" && object.type == "text") || object.tagName.toLowerCase() == "textarea")) {
+            if (document.frmMeisai.hidCtgryData[apIdx].value == '' ){
+                noDataCnt ++;
+            }
+            alDataCnt++;
         }
 		apIdx++;
 	}
