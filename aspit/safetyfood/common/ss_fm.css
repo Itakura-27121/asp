@@ -1,14 +1,49 @@
+/**
+ * 改修時の変更ファイル検出用
+ *
+ * @version  Rev 22.1.13  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+ */
 BODY
 {
     FONT-SIZE: 10pt;
     FONT-FAMILY: 'ＭＳ Ｐゴシック';
     BACKGROUND-COLOR: #FFFAF0
 }
+P
+{
+    FONT-SIZE: 10pt;
+    FONT-FAMILY: 'ＭＳ Ｐゴシック'
+}
+TR
+{
+    FONT-SIZE: 10pt;
+    FONT-FAMILY: 'ＭＳ Ｐゴシック'
+}
 TD
 {
     FONT-SIZE: 10pt;
     FONT-FAMILY: 'ＭＳ Ｐゴシック'
 }
+
+select {
+    font-family: 'ＭＳ Ｐゴシック';
+}
+button {
+    font-family: 'ＭＳ Ｐゴシック';
+    padding: 1px 0.5px;
+}
+input[type='button'] {
+    font-family: 'ＭＳ Ｐゴシック';
+    padding: 1px 0.5px;
+}
+input[type='reset'] {
+    font-family: 'ＭＳ Ｐゴシック';
+    padding: 1px 0.5px;
+}
+textarea {
+    resize: none;
+}
+
 .tblTitle
 {
     BORDER-RIGHT: black 1px solid;
