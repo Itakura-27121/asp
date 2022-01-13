@@ -72,7 +72,7 @@ function afAskEnd()
 //プレビューボタン押下時
 function afPreview()
 {	
-    if (afIsEnabled(document.imgKensaku) == false) {
+    if (afIsEnabled(document.imgPreview) == false) {
         return false;
     }
 
