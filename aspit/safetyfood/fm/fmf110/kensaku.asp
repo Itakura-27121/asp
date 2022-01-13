@@ -8,11 +8,11 @@
 <!--#INCLUDE FILE="../../../food/common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名		: kensaku.asp
-'*  版数            : 001
-'*  機能概要        : 検索画面を表示
-'*  備考            :
-'*  更新履歴        : 2009/11/04 Ver 9.11.04 新規作成  by 池松
+'*  ファイル名  : kensaku.asp
+'*  機能概要    : 検索画面を表示
+'*  備考        :
+'*  更新履歴    : 2009/11/04 Ver 9.11.04 新規作成  by 池松
+'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <html>
@@ -80,13 +80,12 @@ function asjInputCheckDate()
 <%
 Sub asMain()
 '************************************************************************
-'*  関数名　　: sub asMain() 
-'*  版数　　　: 001
-'*  機能概要　: HTML作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2009/11/4 Rev 9.11.4 新規作成 By 池松
+'*  関数名      : sub asMain() 
+'*  機能概要    : HTML作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2009/11/4 Rev 9.11.4 新規作成 By 池松
+'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 	Dim xIdx
 %>
@@ -121,7 +120,7 @@ Sub asMain()
 			</td>
 			<td class="tdData" width="210px" height="12px">
 				<%'日付指定 年%>
-				<select size="1" id="selSelectYear" name="selSelectYear" onChange="asjSetData('Year')" style="height:12px; width:60px">
+				<select size="1" id="selSelectYear" name="selSelectYear" onChange="asjSetData('Year')" style="width:60px">
 					<option value selected></option>
 					<%For xIdx = CLng(Year(Date())) - 2 To CLng(Year(Date()))%>
 						<%If Trim(CStr(Request("hidSelYear"))) = CStr(xIdx) Then%>
@@ -132,7 +131,7 @@ Sub asMain()
 					<%Next%>
 				</select>年
 				<%'日付指定 月%>
-				<select size="1" id="selSelectMonth" name="selSelectMonth" onChange="asjSetData('Month')" style="height:12px; width:45px">
+				<select size="1" id="selSelectMonth" name="selSelectMonth" onChange="asjSetData('Month')" style="width:45px">
 					<option value selected></option>
 					<%For xIdx = 1 To 12%>
 						<%If Trim(CStr(Request("hidSelMonth"))) = CStr(xIdx) Then%>
@@ -143,7 +142,7 @@ Sub asMain()
 					<%Next%>
 				</select>月
 				<%'日付指定 日%>
-				<select size="1" id="selSelectDate" name="selSelectDate" onChange="asjSetData('Date')" style="height:12px; width:45px">
+				<select size="1" id="selSelectDate" name="selSelectDate" onChange="asjSetData('Date')" style="width:45px">
 					<option value selected></option>
 					<%For xIdx = 1 To 31%>
 						<%If Trim(CStr(Request("hidSelDate"))) = CStr(xIdx) Then%>
