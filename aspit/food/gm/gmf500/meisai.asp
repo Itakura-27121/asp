@@ -1033,30 +1033,30 @@ End Function
 function ajDisable(bMode)
 {
     if(bMode){
-        <%	Select Case agstrResultFlg
+        <%  Select Case agstrResultFlg
                 Case BUTTON_BACK
-        %>			frmMeisai.btnBefore.setAttribute("disabled", true);
-        <%		Case BUTTON_BOTH
-		%>			frmMeisai.btnAfter.setAttribute("disabled", true);
+        %>          frmMeisai.btnBefore.setAttribute("disabled", true);
+        <%      Case BUTTON_BOTH
+        %>          frmMeisai.btnAfter.setAttribute("disabled", true);
                     frmMeisai.btnBefore.setAttribute("disabled", true);
-        <%		Case BUTTON_NEXT
-		%>			frmMeisai.btnAfter.setAttribute("disabled", true);
-        <%	End Select
-		%>
-			frmMeisai.selPage.setAttribute("disabled", true);
+        <%      Case BUTTON_NEXT
+        %>          frmMeisai.btnAfter.setAttribute("disabled", true);
+        <%  End Select
+        %>
+            frmMeisai.selPage.setAttribute("disabled", true);
     }
     else {
         <%	Select Case agstrResultFlg
                 Case BUTTON_BACK
-        %>			frmMeisai.btnBefore.removeAttribute("disabled");
-        <%		Case BUTTON_BOTH
-		%>			frmMeisai.btnAfter.removeAttribute("disabled");
+        %>          frmMeisai.btnBefore.removeAttribute("disabled");
+        <%      Case BUTTON_BOTH
+        %>          frmMeisai.btnAfter.removeAttribute("disabled");
                     frmMeisai.btnBefore.removeAttribute("disabled");
-        <%		Case BUTTON_NEXT
-		%>			frmMeisai.btnAfter.removeAttribute("disabled");
-        <%	End Select
-		%>
-			frmMeisai.selPage.removeAttribute("disabled");
+        <%      Case BUTTON_NEXT
+        %>          frmMeisai.btnAfter.removeAttribute("disabled");
+        <%  End Select
+        %>
+            frmMeisai.selPage.removeAttribute("disabled");
     }
 }
 -->
