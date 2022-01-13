@@ -1972,7 +1972,7 @@ function asjMultiSelectSubWinOpen(vKbn)
 	
 	var xLeft  = window.screenLeft + 450
 	var xTop   = window.screenTop;
-	var option = 'width=360,height=590,toolbar=no,menubar=no,scrollbars=no,';
+	var option = 'width=520,height=590,toolbar=no,menubar=no,scrollbars=no,';
 	option = option + 'status=no,location=no,resizable=yes,left='+ xLeft + ',top=' + xTop
 	
 	if (window.subWin) {
@@ -2688,7 +2688,7 @@ function apOpenSiireSubWin(vstrSiire, vstrTenpoCd) {
 	
 	url = '../../subwin/siire/siire_serch.asp?selSiire=' + vstrSiire + '&cgintTenpoCd=' + vstrTenpoCd;
 	
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 
