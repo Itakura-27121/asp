@@ -1,15 +1,17 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
+<!-- Revision 22.1.12 -->
 <%
 '************************************************************************
-'*  ファイル名    : default.asp
-'*  機能概要      : 初期画面を表示
-'*  備考          :
-'*  更新履歴      : 2009/11/4 Rev 9.11.4 新規作成  by Seike
-'*                : 2010/07/12 Rev 10.7.12 項目名出力・食材情報を追加　by 神田
-'*                : 2014/07/02 Rev 14.7.02 食の安心２次対応　by 樋野
-'*                : 2014/07/02 「非公開商品制御」選択時の不具合を修正　by 末永
-'*                : Rev 20.11.13 No.165 食の安心情報サービスへのアレルゲン一覧表の機能追加（s-1037） by 鈴木
+'*  ファイル名  : default.asp
+'*  機能概要    : 初期画面を表示
+'*  備考        :
+'*  更新履歴    : Rev 9.11.4   新規作成  by Seike
+'*              : Rev 10.7.12  項目名出力・食材情報を追加　by 神田
+'*              : Rev 14.7.2   食の安心２次対応　by 樋野
+'*              :              「非公開商品制御」選択時の不具合を修正　by 末永
+'*              : Rev 20.11.13 No.165 食の安心情報サービスへのアレルゲン一覧表の機能追加（s-1037） by 鈴木
+'*              : Rev 22.1.12  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 '************************************************************************
 ' INCLUDE 
@@ -17,7 +19,6 @@
 %>
 <!--#INCLUDE FILE="../../../food/common/include.asp"-->
 <html>
-<!-- Revision 20.11.13 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
@@ -57,13 +58,12 @@ end sub
 %>
 <%Sub EDITHTML()
 '************************************************************************
-'*  関数名　　: Sub EDITHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 通常用フレームセット
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2009/11/4 Rev 9.11.4 新規作成  by Seike
+'*  関数名      : Sub EDITHTML() 
+'*  機能概要    : 通常用フレームセット
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2009/11/4 Rev 9.11.4 新規作成  by Seike
+'*              : Rev 22.1.12  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 	<frameset cols="*" frameborder="YES" border="1" framespacing="1" rows="100px,*">
@@ -76,7 +76,7 @@ end sub
 			<frame name="fraCommand" scrolling="no" src="command.asp" marginheight="5px" marginwidth="5px">
 		</frameset>
 		<!--明細部分のファイル指定(中)-->
-		<frame name="fraMeisai" scrolling="auto" src="../null.asp" marginheight="5px" marginwidth="5px">
+		<frame name="fraMeisai" scrolling="no" src="../null.asp" marginheight="5px" marginwidth="5px">
 	</frameset>
 	<!--フレームが使用できないブラウザでの処理-->
 	<noframes>

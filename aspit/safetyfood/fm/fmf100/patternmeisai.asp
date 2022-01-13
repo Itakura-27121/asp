@@ -2,13 +2,13 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : patternmeisai.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 明細画面表示
-'*  備考　　　　　:
-'*  更新履歴　	  : 2009/11/4 Rev 9.11.4 新規作成  by Seike
-'*				  : 2010/07/12 Rev 10.7.12 検索条件をhiddenとして追加　by 神田
-'*				  : 2014/07/02 Rev 14.7.02 食の安心２次対応　by 樋野
+'*  ファイル名  : patternmeisai.asp
+'*  機能概要    : 明細画面表示
+'*  備考        :
+'*  更新履歴    : 2009/11/4 Rev 9.11.4 新規作成  by Seike
+'*              : 2010/07/12 Rev 10.7.12 検索条件をhiddenとして追加　by 神田
+'*              : 2014/07/02 Rev 14.7.02 食の安心２次対応　by 樋野
+'*              : Rev 22.1.12  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 '************************************************************************
 ' INCLUDE 
@@ -17,13 +17,45 @@
 <!--#INCLUDE FILE="../../../food/common/include.asp"-->
 <!--#INCLUDE FILE="../../../food/common/putlog.asp"-->
 <html>
-<!-- Revision 14.7.2 -->
 <head>
 <%'↓文字化け対策のためheadタグ以下でinclude%>
 <!--#INCLUDE FILE="vbscriptConst.asp" -->
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
 <title>パターン詳細設定</title>
+<style>
+#containerSearch {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: calc(100% - 734px);
+	height: calc(100% - 2px);
+	overflow: hidden;
+}
+#containerSelect {
+	position: absolute;
+	top: 0;
+	left: calc(100% - 734px);
+	width: 350px;
+	height: calc(100% - 2px);
+	overflow: hidden;
+}
+#containerUpdate {
+	position: absolute;
+	top: 0;
+	left: calc(100% - 382px);
+	width: 380px;
+	height: calc(100% - 2px);
+	overflow: hidden;
+}
+iframe {
+	border-left: 1px solid gray;
+	border-right: 1px solid gray;
+	height: 100%;
+	width: 100%;
+	overflow: hidden;
+}
+</style>
 
 <script Language="JavaScript">
 <!--
@@ -81,6 +113,7 @@ if not cfSessionChk then exit sub
 
 '■HTML作成■
 %>	
+<body onload="frmSearchItem.submit(),frmSelectItem.submit(),frmUpdateItem.submit();">
 	<%'■サーチアイテムへの値渡し■%>
 	<form action="search_item.asp" method="POST" name="frmSearchItem" target="frasearch_item">
 		<%'■必要基本情報■%>
@@ -169,12 +202,16 @@ if not cfSessionChk then exit sub
 		<!--コマンドボタン部分のファイル指定(上左)-->
 		<frame name="fraupdate_item" scrolling="auto" src="../null.asp" marginheight="5px" marginwidth="5px">
 	</frameset>
-<!--フレームが使用できないブラウザでの処理-->
-<noframes>
-<body onunload="asWindowChk()">
-<p>このページにはフレームが使用されていますが、お使いのブラウザではサポートされていません。
+    <div id="containerSearch">
+        <iframe name="frasearch_item" src="../null.asp"></iframe>
+    </div>
+    <div id="containerSelect">
+        <iframe name="fraselect_item" src="../null.asp"></iframe>
+    </div>
+    <div id="containerUpdate">
+        <iframe name="fraupdate_item" src="../null.asp"></iframe>
+    </div>
 </body>
-</noframes>
 </html>
 <%end sub%>
 

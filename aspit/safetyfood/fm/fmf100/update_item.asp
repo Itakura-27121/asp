@@ -9,13 +9,13 @@
 <!--#INCLUDE FILE="../../../food/common/putlog.asp" -->
 <%
 '************************************************************************
-'*  ファイル名　  : update_item.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: リストを表示
-'*  備考　　　　　: FDB専用画面
-'*  更新履歴　　  : 2008/12/18  新規作成  by Seike
-'*			      : 2010/07/12 Rev 10.7.12 検索条件をhidden項目として追加　by 神田
-'*			      : 2014/07/02 Rev 14.7.02 食の安心２次対応　by 樋野
+'*  ファイル名  : update_item.asp
+'*  機能概要    : リストを表示
+'*  備考        : FDB専用画面
+'*  更新履歴    : 2008/12/18  新規作成  by Seike
+'*              : 2010/07/12 Rev 10.7.12 検索条件をhidden項目として追加　by 神田
+'*              : 2014/07/02 Rev 14.7.02 食の安心２次対応　by 樋野
+'*              : Rev 22.1.12  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <html>
@@ -23,6 +23,11 @@
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
 <link rel="StyleSheet" type="text/css" href="../../common/ss_fm.css">
+<style>
+body {
+	height: calc(100% - 22px);
+}
+</style>
 </head>
 <%'↓文字化け対策のためheadタグ以下でinclude%>
 <!--#INCLUDE FILE="vbscriptConst.asp" -->

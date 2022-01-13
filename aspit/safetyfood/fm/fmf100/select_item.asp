@@ -9,13 +9,13 @@
 <!--#INCLUDE FILE="../../../food/common/putlog.asp" -->
 <%
 '************************************************************************
-'*  ファイル名　  : select_item.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: リストを表示
-'*  備考　　　　　: FDB専用画面
-'*  更新履歴　　  : 2009/11/4  新規作成  by Seike
-'*				　: 2010/07/12 Rev 10.7.12 検索条件をhidden項目として追加　by 神田
-'*			      : 2014/07/02 Rev 14.7.02 食の安心２次対応　by 樋野
+'*  ファイル名  : select_item.asp
+'*  機能概要    : リストを表示
+'*  備考        : FDB専用画面
+'*  更新履歴    : 2009/11/4  新規作成  by Seike
+'*              : 2010/07/12 Rev 10.7.12 検索条件をhidden項目として追加　by 神田
+'*              : 2014/07/02 Rev 14.7.02 食の安心２次対応　by 樋野
+'*              : Rev 22.1.12  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <html>
@@ -35,6 +35,8 @@
 
     //■全選択押下時前ボタンを押下不可にする■
     function ajAllDisabled() {
+        var xZensentakuButton0 = document.getElementById("ZensentakuButton0");
+        var xZensentakuButton1 = document.getElementById("ZensentakuButton1");
         var xTxt
         var xloop
         var xloopNumber
@@ -51,14 +53,16 @@
             }
         }
         //■全選択ボタンは必ず2つ■
-        ZensentakuButton0.disabled = true
-        ZensentakuButton1.disabled = true
+        xZensentakuButton0.disabled = true
+        xZensentakuButton1.disabled = true
 
         return true;
     }
 
     //■全選択押下時前ボタンを押下可にする■
     function ajAllabled() {
+        var xZensentakuButton0 = document.getElementById("ZensentakuButton0");
+        var xZensentakuButton1 = document.getElementById("ZensentakuButton1");
         var xTxt
         var xloop
         var xloopNumber
@@ -75,8 +79,8 @@
             }
         }
         //■全選択ボタンは必ず2つ■
-        ZensentakuButton0.disabled = false;
-        ZensentakuButton1.disabled = false;
+        xZensentakuButton0.disabled = false;
+        xZensentakuButton1.disabled = false;
 
         return true;
     }
@@ -155,14 +159,13 @@ end Sub
 <%
 Sub asMakeHTML
 '************************************************************************
-'*  関数名　　: Sub asMakeHTML() 
-'*  版数　　　: 001
-'*  機能概要　: HTML作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2009/11/4 Rev 9.11.4 新規作成  by Seike
-'*			  : 2010/07/12 Rev 10.7.12 検索条件をhidden項目として追加　by 神田
+'*  関数名      : Sub asMakeHTML() 
+'*  機能概要    : HTML作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2009/11/4 Rev 9.11.4 新規作成  by Seike
+'*              : 2010/07/12 Rev 10.7.12 検索条件をhidden項目として追加　by 神田
+'*              : Rev 22.1.12  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <%if Request("hidPhase") = "2" then%>
@@ -180,7 +183,7 @@ Sub asMakeHTML
 				<strong>||項目選択</strong>
 			</td>
 			<td align="right">
-				<input type="button" name="ZensentakuButton0" value="全選択" onclick="ajAllSelect();">
+				<input type="button" name="ZensentakuButton0" id="ZensentakuButton0" value="全選択" onclick="ajAllSelect();">
 			</td>		
 		</tr>
 		
@@ -256,7 +259,7 @@ Sub asMakeHTML
 </table>
 <table border="0" align="center" width="305px" bordercolor="black">
 		<td align="right">
-			<input type="button" name="ZensentakuButton1" value="全選択" onclick="ajAllSelect();">
+			<input type="button" name="ZensentakuButton1" id="ZensentakuButton1" value="全選択" onclick="ajAllSelect();">
 		</td>
 </table>
 </body>
