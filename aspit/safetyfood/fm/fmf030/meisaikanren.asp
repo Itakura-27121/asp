@@ -1250,14 +1250,14 @@ end sub
 <%
 Sub asEditHTML2()
 '************************************************************************
-'*  関数名　　: Sub asEditHTML2() 
-'*  版数　　　: 001
-'*  機能概要　: 検索データ表示HTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　: '**FDB商品ﾃﾞｰﾀ照会企業Login時**
-'*  更新履歴  : 2008/12/15 Rev 8.12.15 新規作成  by 北原
-'*　　　　　　: 2010/10/14 Rev 10.10.14 表示件数を追加　by 神田
+'*  関数名      : Sub asEditHTML2() 
+'*  機能概要    : 検索データ表示HTML文作成
+'*  引数        : 無し
+'*  戻り値      : 無し
+'*  備考        : '**FDB商品ﾃﾞｰﾀ照会企業Login時**
+'*  更新履歴    : 2008/12/15 Rev 8.12.15 新規作成  by 北原
+'*              : 2010/10/14 Rev 10.10.14 表示件数を追加　by 神田
+'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xIdx			  'ｲﾝﾃﾞｯｸｽ
 Dim xJdx			  'ｲﾝﾃﾞｯｸｽ
@@ -1307,12 +1307,21 @@ end if
 	titleKey = ""
 'add end Rev 10.10.14
 
+Dim xUserAgent
+Dim xDivAllWidth
+    xUserAgent = LCase(Request.ServerVariables("HTTP_USER_AGENT"))
+    If InStr(xUserAgent, "msie") > 0 Or InStr(xUserAgent, "trident") > 0 Then
+        xDivAllWidth = "1010px"
+    Else
+        xDivAllWidth = "1050px"
+    End If
+
 
 'HTML作成
 %>
 <body onload="ajStWindowChk();" onunload="ajAllWindowChk();" style="overflow-y:hidden;">
 <%'★☆★☆　DIV START　☆★☆★%>
-<DIV id="divAll" style="width:1010px; height:100%; overflow-y:hidden; overflow-x:auto;">
+<DIV id="divAll" style="width:<%=xDivAllWidth%>; height:100%; overflow-y:hidden; overflow-x:auto;">
     <center>
 			<%'add end Rev 10.10.14%>
 				<div align="left">
