@@ -10,6 +10,7 @@
 '*              : 2005/08/08 Rev5.8.8 検索条件追加対応 by 安倍
 '*              : 2019/03/28 No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
 '*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No32 by 吉村
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -993,7 +994,6 @@ End Sub
 Function afCalcTenpoTanka(apHonbuTanka,apTenpoTanka,apTankaTekiyouKbn)
 '************************************************************************
 '*  関数名　　: Function afCalcTenpoTanka(apHonbuTanka,apTenpoTanka,apTankaTekiyouKbn)
-'*  版数　　　: 001
 '*  機能概要　: 新(旧)店舗単価を単価適用区分から計算
 '*  引数　　　: apHonbuTanka		: 新(旧)本部単価
 '*            : apTenpoTanka		: 新(旧)店舗単価
@@ -1001,6 +1001,7 @@ Function afCalcTenpoTanka(apHonbuTanka,apTenpoTanka,apTankaTekiyouKbn)
 '*  戻り値　　: 単価適用区分から計算した店舗単価
 '*  備考　　　:
 '*  更新履歴　: 2005/08/09 Rev5.8.9 版数を001とする by 安倍
+'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 	afCalcTenpoTanka = 0.0
 
@@ -1031,17 +1032,32 @@ End Function
 // ボタン表示状態制御
 function ajDisable(bMode)
 {
-<%	Select Case agstrResultFlg
-		Case BUTTON_BACK
-%>			frmMeisai.btnBefore.disabled = bMode;
-<%		Case BUTTON_BOTH
-%>			frmMeisai.btnAfter.disabled = bMode;
-			frmMeisai.btnBefore.disabled = bMode;
-<%		Case BUTTON_NEXT
-%>			frmMeisai.btnAfter.disabled = bMode;
-<%	End Select
-%>
-	frmMeisai.selPage.disabled = bMode;
+    if(bMode){
+        <%	Select Case agstrResultFlg
+                Case BUTTON_BACK
+        %>			frmMeisai.btnBefore.setAttribute("disabled", true);
+        <%		Case BUTTON_BOTH
+        %>			frmMeisai.btnAfter.setAttribute("disabled", true);
+                    frmMeisai.btnBefore.setAttribute("disabled", true);
+        <%		Case BUTTON_NEXT
+        %>			frmMeisai.btnAfter.setAttribute("disabled", true);
+        <%	End Select
+        %>
+            frmMeisai.selPage.setAttribute("disabled", true);
+    }
+    else {
+        <%	Select Case agstrResultFlg
+                Case BUTTON_BACK
+        %>			frmMeisai.btnBefore.removeAttribute("disabled");
+        <%		Case BUTTON_BOTH
+        %>			frmMeisai.btnAfter.removeAttribute("disabled");
+        frmMeisai.btnBefore.removeAttribute("disabled");
+        <%		Case BUTTON_NEXT
+        %>			frmMeisai.btnAfter.removeAttribute("disabled");
+        <%	End Select
+        %>
+            frmMeisai.selPage.removeAttribute("disabled");
+    }
 }
 -->
 </SCRIPT>
