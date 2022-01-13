@@ -2,20 +2,21 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名	: meisai.asp
-'*  機能概要	: 明細画面表示
-'*  備考		:
-'*  更新履歴	: 2008/12/15 Rev 8.12.15 新規作成  by 北原
-'*				: Rev 9.10.30 取得条件変更  by Seike
-'*				: 2009/10/30 Rev 10.7.22 取得条件変更  by 土井
-'*				: 2010/08/30 Rev 10.8.30 企業依頼食材：存在する業者食材の場合、企業依頼として表示しない
-'*				:                        企業依頼食材(一覧ピンク行)の説明文言追加 by M.Iiduka
-'*				: 2010/12/22 Rev 10.12.22 関連表示でASPIT使用期間を考慮  by 土井
-'*				: Rev 11.12.26 業者食材名称に"#"が含まれる場合にエラーとなるバグ修正 by 鈴木
-'*			　　: 2012/02/10 Rev 12.2.10  検索条件にASPIT使用期間を追加 by 酒匂
-'*  　　　　　	: 2014/06/24 Rev 14.6.24 カレンダー追加 by 樋野
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 明細画面表示
+'*  備考        :
+'*  更新履歴    : 2008/12/15 Rev 8.12.15 新規作成  by 北原
+'*              : Rev 9.10.30 取得条件変更  by Seike
+'*              : 2009/10/30 Rev 10.7.22 取得条件変更  by 土井
+'*              : 2010/08/30 Rev 10.8.30 企業依頼食材：存在する業者食材の場合、企業依頼として表示しない
+'*              :                        企業依頼食材(一覧ピンク行)の説明文言追加 by M.Iiduka
+'*              : 2010/12/22 Rev 10.12.22 関連表示でASPIT使用期間を考慮  by 土井
+'*              : Rev 11.12.26 業者食材名称に"#"が含まれる場合にエラーとなるバグ修正 by 鈴木
+'*              : 2012/02/10 Rev 12.2.10  検索条件にASPIT使用期間を追加 by 酒匂
+'*              : 2014/06/24 Rev 14.6.24 カレンダー追加 by 樋野
 '*              : Rev 14. 9.12 企業公開商品の抽出条件修正 by 末永
-'*              : Rev19.2.13 No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) ASP画面遷移をPHP新画面へ切替 by 藤本
+'*              : Rev 19.2.13 No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) ASP画面遷移をPHP新画面へ切替 by 藤本
+'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 
 '************************************************************************
@@ -1222,14 +1223,13 @@ end sub
 <%
 Sub asErrorHTML(pNum)
 '************************************************************************
-'*  関数名　　: Sub asErrorHTML() 
-'*  版数　　　: 001
-'*  機能概要　: DBエラー時のHTML文作成
-'*  引数　　　: pNum エラーの種類
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴  : 2008/12/15 Rev 8.12.15 新規作成  by 北原
-'*            : 2014/06/24 Rev 14.6.24 食材名称変換(&⇒＆) by 樋野
+'*  関数名      : Sub asErrorHTML() 
+'*  機能概要    : DBエラー時のHTML文作成
+'*  引数        : pNum エラーの種類
+'*  備考        :
+'*  更新履歴    : 2008/12/15 Rev 8.12.15 新規作成  by 北原
+'*              : 2014/06/24 Rev 14.6.24 食材名称変換(&⇒＆) by 樋野
+'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xMsg		'エラーメッセージ
 
@@ -1253,7 +1253,7 @@ Dim xMsg		'エラーメッセージ
 <script language="JavaScript">
 <!--
 	parent.fraCommand.document.imgKensaku.src="../images/kensakukaishi.gif"
-	parent.fraCommand.document.imgKensaku.disabled=false;
+	parent.fraCommand.document.imgKensaku.removeAttribute("disabled");
 
 //-->
 </script>
@@ -1553,15 +1553,21 @@ end sub
 <%
 Sub asFdbWindowJavascript()
 '************************************************************************
-'*  関数名　　: Sub asFdbWindowJavascript() 
-'*  版数　　　: 001
-'*  機能概要　: JavaScript関数呼び出し
-'*  引数　　　: 
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴  : 2008/12/15 Rev 8.12.15 新規作成  by 北原
+'*  関数名      : Sub asFdbWindowJavascript() 
+'*  機能概要    : JavaScript関数呼び出し
+'*  引数        : 
+'*  備考        :
+'*  更新履歴    : 2008/12/15 Rev 8.12.15 新規作成  by 北原
+'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
-    
+Dim xUserAgent
+Dim xWidth
+    xUserAgent = LCase(Request.ServerVariables("HTTP_USER_AGENT"))
+    If InStr(xUserAgent, "msie") > 0 Or InStr(xUserAgent, "trident") > 0 Then
+        xWidth = "1010"
+    Else
+        xWidth = "1050"
+    End If
 %>
 
 <script language="JavaScript">
@@ -1588,7 +1594,7 @@ var xSkzNm
 	
 	url = 'defaultkanren.asp?' + xPrm
 	
-	option = 'width=1010,height=685,'
+	option = 'width=<%=xWidth%>,height=685,'
 	option = option + 'status=yes,location=no,resizable=yes,scrollbar=no'
 	apSubWin = window.open(url,'FdbdWin',option)
 	apSubWin.moveTo(0,0);

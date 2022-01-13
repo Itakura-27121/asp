@@ -2,11 +2,11 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : commandkanren.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: コマンド画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2008/12/15 Rev 8.12.15 新規作成  by 北原
+'*  ファイル名  : commandkanren.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2008/12/15 Rev 8.12.15 新規作成  by 北原
+'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 
 '************************************************************************
@@ -37,22 +37,31 @@ end sub
 <!--
 	history.forward(); 
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afKensakuimg1()
 {
-	document.imgKensaku.src="../images/kensakukaishi_on.gif";
+	if (afIsEnabled(document.imgKensaku)) {
+		document.imgKensaku.src="../images/kensakukaishi_on.gif";
+	}
 }
 function afKensakuimg2()
 {
-	document.imgKensaku.src="../images/kensakukaishi.gif";
+	if (afIsEnabled(document.imgKensaku)) {
+		document.imgKensaku.src="../images/kensakukaishi.gif";
+	}
 }
 function asjTojiruimg1()
 {
-document.tojiruimg.src="../images/tojiru_on.gif";
+    document.tojiruimg.src="../images/tojiru_on.gif";
 }
 function asjTojiruimg2()
 {
-document.tojiruimg.src="../images/tojiru.gif";
+    document.tojiruimg.src="../images/tojiru.gif";
 }
 
 //検索
@@ -89,12 +98,12 @@ function asCloseWin()
 //2重クリック防止
 function afDisable() {
     imgKensaku.src = "../images/kensakukaishi_disable.gif"
-	imgKensaku.disabled=true;
+	imgKensaku.setAttribute("disabled", true);
 }
 //2重クリック解除
 function afDisOffKensaku(){
 	imgKensaku.src="../images/kensakukaishi.gif"
-	imgKensaku.disabled=false;
+	imgKensaku.removeAttribute("disabled");
 }
 -->
 </script>

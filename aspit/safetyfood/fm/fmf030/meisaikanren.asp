@@ -2,20 +2,20 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : meisaikanren.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 明細画面表示
-'*  備考　　　　　:
-'*  更新履歴　	  : 2008/12/15 Rev 8.12.15 新規作成  by 北原
-'*  　　　　　　　: 2009/04/21 Rev 9.4.21  取得件数制御追加/ITFコード関連付け対応 by tamura
-'*  　　　　　　　: 2009/11/11 Rev 9.11.11 項目【企業登録フラグ】追加対応 by Seike
-'*　　　　　　　　: 2010/10/14 Rev 10.10.14 企業ﾛｸﾞｲﾝ食材関連付ﾏｽﾀ遷移処理追加　by 神田
-'*			    　: 2012/02/10 Rev 12.2.10  検索条件にASPIT使用期間を追加 by 酒匂
-'*			    　: Rev 12.7.30 詳細ボタン押下時、更新モードにならないバグを修正 by 田坂
-'*                : Rev 14.9.12 企業公開商品の抽出条件修正 by 末永
-'*                : Rev 15.5.28 仕入先で企業複数選択して関連付け時、企業全体設定となるバグ修正 by tamura
-'*                : Rev 17.3.16 企業が関連付けた場合のTBLFLG更新漏れ対応　by 土井
-'*                : Rev19.2.13 No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) ASP画面遷移をPHP新画面へ切替 by 藤本
+'*  ファイル名  : meisaikanren.asp
+'*  機能概要    : 明細画面表示
+'*  備考        :
+'*  更新履歴    : 2008/12/15 Rev 8.12.15 新規作成  by 北原
+'*              : 2009/04/21 Rev 9.4.21  取得件数制御追加/ITFコード関連付け対応 by tamura
+'*              : 2009/11/11 Rev 9.11.11 項目【企業登録フラグ】追加対応 by Seike
+'*              : 2010/10/14 Rev 10.10.14 企業ﾛｸﾞｲﾝ食材関連付ﾏｽﾀ遷移処理追加　by 神田
+'*              : 2012/02/10 Rev 12.2.10  検索条件にASPIT使用期間を追加 by 酒匂
+'*              : Rev 12.7.30 詳細ボタン押下時、更新モードにならないバグを修正 by 田坂
+'*              : Rev 14.9.12 企業公開商品の抽出条件修正 by 末永
+'*              : Rev 15.5.28 仕入先で企業複数選択して関連付け時、企業全体設定となるバグ修正 by tamura
+'*              : Rev 17.3.16 企業が関連付けた場合のTBLFLG更新漏れ対応　by 土井
+'*              : Rev19.2.13 No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) ASP画面遷移をPHP新画面へ切替 by 藤本
+'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 '************************************************************************
 ' INCLUDE 
@@ -945,15 +945,16 @@ end function
 <%
 Sub asEditHTML1()
 '************************************************************************
-'*  関数名　　: Sub asEditHTML1() 
-'*  機能概要　: 検索データ表示HTML文作成
-'*  引数　　　: 無し
-'*  備考　　　: 食材関連付ﾏｽﾀ/FDB商品ﾃﾞｰﾀ照会業者Login時
-'*  更新履歴  : 2008/12/15 Rev 8.12.15 新規作成  by 北原
-'*　　　　　　: 2010/10/13 Rev 10.10.14 企業ﾛｸﾞｲﾝ食材関連付ﾏｽﾀ　by 神田
-'*　　　　　　:                         表示件数を追加　by 神田
-'*		    　: Rev 12.7.30 詳細ボタン押下時、更新モードにならないバグを修正 by 田坂
-'*            : Rev 14. 9.12 企業公開商品の抽出条件修正 by 末永
+'*  関数名      : Sub asEditHTML1() 
+'*  機能概要    : 検索データ表示HTML文作成
+'*  引数        : 無し
+'*  備考        : 食材関連付ﾏｽﾀ/FDB商品ﾃﾞｰﾀ照会業者Login時
+'*  更新履歴    : 2008/12/15 Rev 8.12.15 新規作成  by 北原
+'*              : 2010/10/13 Rev 10.10.14 企業ﾛｸﾞｲﾝ食材関連付ﾏｽﾀ　by 神田
+'*              :                         表示件数を追加　by 神田
+'*              : Rev 12.7.30 詳細ボタン押下時、更新モードにならないバグを修正 by 田坂
+'*              : Rev 14. 9.12 企業公開商品の抽出条件修正 by 末永
+'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xIdx			'ｲﾝﾃﾞｯｸｽ
 Dim xScrollHeight   'ｽｸﾛｰﾙ高さ
@@ -999,10 +1000,19 @@ end if
 	titleKey = ""
 'add end Rev 10.10.14
 
+Dim xUserAgent
+Dim xDivAllWidth
+    xUserAgent = LCase(Request.ServerVariables("HTTP_USER_AGENT"))
+    If InStr(xUserAgent, "msie") > 0 Or InStr(xUserAgent, "trident") > 0 Then
+        xDivAllWidth = "640px"
+    Else
+        xDivAllWidth = "650px"
+    End If
+
 'HTML作成
 %>
 <body onload="ajStWindowChk();" onunload="ajAllWindowChk();" style="overflow-y:hidden">
-	<DIV id="divAll" style="width:640px; height:100%; overflow-y:hidden; overflow-x:auto;">
+	<DIV id="divAll" style="width:<%=xDivAllWidth%>; height:100%; overflow-y:hidden; overflow-x:auto;">
     <center>
     <form action="meisaikanren_check.asp" method=post name="frmMeisaiCheck" target="_self" onsubmit="return false" ></form>
 	<form action="meisaikanren.asp" method="post" name="frmMeisai" target="_self" onsubmit="return false">
@@ -1240,14 +1250,14 @@ end sub
 <%
 Sub asEditHTML2()
 '************************************************************************
-'*  関数名　　: Sub asEditHTML2() 
-'*  版数　　　: 001
-'*  機能概要　: 検索データ表示HTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　: '**FDB商品ﾃﾞｰﾀ照会企業Login時**
-'*  更新履歴  : 2008/12/15 Rev 8.12.15 新規作成  by 北原
-'*　　　　　　: 2010/10/14 Rev 10.10.14 表示件数を追加　by 神田
+'*  関数名      : Sub asEditHTML2() 
+'*  機能概要    : 検索データ表示HTML文作成
+'*  引数        : 無し
+'*  戻り値      : 無し
+'*  備考        : '**FDB商品ﾃﾞｰﾀ照会企業Login時**
+'*  更新履歴    : 2008/12/15 Rev 8.12.15 新規作成  by 北原
+'*              : 2010/10/14 Rev 10.10.14 表示件数を追加　by 神田
+'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xIdx			  'ｲﾝﾃﾞｯｸｽ
 Dim xJdx			  'ｲﾝﾃﾞｯｸｽ
@@ -1297,12 +1307,21 @@ end if
 	titleKey = ""
 'add end Rev 10.10.14
 
+Dim xUserAgent
+Dim xDivAllWidth
+    xUserAgent = LCase(Request.ServerVariables("HTTP_USER_AGENT"))
+    If InStr(xUserAgent, "msie") > 0 Or InStr(xUserAgent, "trident") > 0 Then
+        xDivAllWidth = "1010px"
+    Else
+        xDivAllWidth = "1050px"
+    End If
+
 
 'HTML作成
 %>
 <body onload="ajStWindowChk();" onunload="ajAllWindowChk();" style="overflow-y:hidden;">
 <%'★☆★☆　DIV START　☆★☆★%>
-<DIV id="divAll" style="width:1010px; height:100%; overflow-y:hidden; overflow-x:auto;">
+<DIV id="divAll" style="width:<%=xDivAllWidth%>; height:100%; overflow-y:hidden; overflow-x:auto;">
     <center>
 			<%'add end Rev 10.10.14%>
 				<div align="left">

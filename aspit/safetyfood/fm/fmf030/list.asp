@@ -2,13 +2,13 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　  : list.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 検索画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2008/12/15 Rev 8.12.15 新規作成  by 北原
-'*　　　　　　　　: 2010/10/14 Rev 10.10.14 企業での食材関連付ﾏｽﾀ遷移時処理追加　by 神田
-'*                : 2014/06/27 Rev 14.6.24 食の安心情報参照  by 樋野
+'*  ファイル名  : list.asp
+'*  機能概要    : 検索画面を表示
+'*  備考        :
+'*  更新履歴    : 2008/12/15 Rev 8.12.15 新規作成  by 北原
+'*              : 2010/10/14 Rev 10.10.14 企業での食材関連付ﾏｽﾀ遷移時処理追加　by 神田
+'*              : 2014/06/27 Rev 14.6.24 食の安心情報参照  by 樋野
+'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 
 '************************************************************************
@@ -123,15 +123,14 @@ end sub
 <%
 Sub asEditHtml()
 '************************************************************************
-'*  関数名　　: function asEditHtml() 
-'*  版数　　　: 001
-'*  機能概要　: HTML作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2008/12/15 Rev 8.12.15 新規作成  by 北原
-'*			　: 2009/10/30 Rev 9.10.30 取得条件変更  by Seike
-'*			　: 2012/02/10 Rev 12.2.10  関連有無の条件にASPIT使用期間を追加 by 酒匂
+'*  関数名      : Sub asEditHtml()
+'*  機能概要    : HTML作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2008/12/15 Rev 8.12.15 新規作成  by 北原
+'*              : 2009/10/30 Rev 9.10.30 取得条件変更  by Seike
+'*              : 2012/02/10 Rev 12.2.10  関連有無の条件にASPIT使用期間を追加 by 酒匂
+'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xIdx			'ｲﾝﾃﾞｯｸｽ
 Dim xIdxSelect    	'ｲﾝﾃﾞｯｸｽ
@@ -327,15 +326,15 @@ Dim titleKey        'FDB名称
 			<%select case apintTransFlg%>
 			<%case "0" %>
 				<%if aplngKigyoCd(0) = "0" then%>
-					<td nowrap class="tdSelect">
+					<td class="tdSelect">
 				<%else%>
-					<td nowrap class="tdData">
+					<td class="tdData">
 				<%end if%>
 			<%case "1"%>
 				<%if aplngKigyoCd = "0" then%>
-					<td nowrap class="tdSelect">
+					<td class="tdSelect">
 				<%else%>
-					<td nowrap class="tdData">
+					<td class="tdData">
 				<%end if%>
 			<%end select%>
 				<%=agstrShokuzaiNm%>
@@ -382,13 +381,13 @@ end sub
 <%
 Sub asEditKigyoKanrenHTML()
 '************************************************************************
-'*  関数名　　: Sub asMakeKigyoKanrenHTML()
-'*  版数　　　: 001
-'*  機能概要　: 企業ﾛｸﾞｲﾝ食材関連ﾏｽﾀ遷移時の画面表示
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2010/10/14 Ver 001 新規作成  by 神田
+'*  関数名      : Sub asMakeKigyoKanrenHTML()
+'*  機能概要    : 企業ﾛｸﾞｲﾝ食材関連ﾏｽﾀ遷移時の画面表示
+'*  引数        : 無し
+'*  戻り値      : 無し
+'*  備考        :
+'*  更新履歴    : 2010/10/14 Ver 001 新規作成  by 神田
+'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 '定数
 Const CON_GYOSHACD = 0  '業者CD
@@ -445,7 +444,7 @@ Dim xWidth
 			<td nowrap align="left" class="tdCategory">
 				企業食材名称
 			</td>
-			<td nowrap class="tdData">
+			<td class="tdData">
 				<%=agstrShokuzaiNm%>
 			</td>
 		</tr>
@@ -477,7 +476,7 @@ Dim xWidth
 			<td nowrap align="left" class="tdCategory">
 				業者食材名称
 			</td>
-			<td nowrap class="tdData">
+			<td class="tdData">
 				<%=agstrShokuzaiData(CON_GSHOKUNM,xIdx)%>
 			</td>
 		</tr>
