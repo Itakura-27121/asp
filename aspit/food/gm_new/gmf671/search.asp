@@ -11,12 +11,12 @@
 <%
 '************************************************************************
 '*  ファイル名	: search.asp
-'*  版数			: 001
 '*  機能概要		: 検索条件を表示
 '*  備考			:
 '*  更新履歴		: 2001/11/29 Ver 001 版数を001とする  by 山村
 '*                  : 2008/01/11 Ver 8.1.11 新環境バグ対応＊asErrorHTML修正 by 飯塚
 '*          		: 2009/12/16 Rev 9.12.16 閉店店舗対応 by Seike
+'*          		: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
@@ -44,6 +44,8 @@ function afChkFromTo()
 	//大小比較チェック
 	<% csNumcompare "document.frmSearch.txtFrom","document.frmSearch.txtTo" %>
 	asSetDispCnt(frmSearch.selHyoujiKensuList.value);
+	imgKensaku.setAttribute("disabled", true);
+	imgKensaku.src="../images/kensakukaishi_disable.gif";
 	frmSearch.submit();
 	return true;
 }

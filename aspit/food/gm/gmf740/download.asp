@@ -11,10 +11,10 @@
 <%
 '************************************************************************
 '*  ファイル名	: search.asp
-'*  版数		: 001
 '*  機能概要	: 検索条件を表示
 '*  備考		:
 '*  更新履歴	: 2009/02/26 Ver 001 版数を001とする(Rev 9.2.26)  by 土井
+'*  　　　　	: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 
@@ -57,10 +57,10 @@ function asChkClick()
 function asRadioClick(intValue)
 {
 	if (document.frmTJDownload.rdoOrder.value=='1') {		//業態
-		document.frmTJDownload.selTenpoList.disabled=true
+	    document.frmTJDownload.selTenpoList.setAttribute("disabled", true)
 		
 	} else {												//店舗
-		document.frmTJDownload.selTenpoList.disabled=false
+	    document.frmTJDownload.selTenpoList.removeAttribute("disabled")
 		//発注分類を変更
 		csChgThirdListValue(frmTJDownload.selBunruiList,frmTJDownload.selGyotaiList.selectedIndex,frmTJDownload.selTenpoList.selectedIndex,null,false,true,true,valHacchuGT,txtHacchuGT,cntHacchuGT,1);		
 	}

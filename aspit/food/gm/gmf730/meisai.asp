@@ -2,11 +2,11 @@
 <%
 '************************************************************************
 '*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: メイン画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/12/17 Ver 001 版数を001とする  by 志藤
 '*				　: 2007/09/03 Rev 7.9.3 顧客分析個別設定追加 by 田村
+'*				　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -241,13 +241,13 @@ end function
 Sub asHTML()
 '************************************************************************
 '*  関数名　　: Sub asShinkiHTML() 
-'*  版数　　　: 001
 '*  機能概要　: HTML文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/07/11 Ver 1.0.0 版数を001とする  by 志藤
 '*			　: 2007/09/03 Rev 7.9.3 顧客分析個別設定追加 by 田村
+'*			　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 'HTML作成
 dim i
@@ -725,7 +725,7 @@ function csFuncIsNumeric2_kingaku(txtBox,xNumSeisu,xNumSyosu,hidBox)
 		if ("0123456789.".indexOf(xValue.charAt(i),0) < 0){
 			alert("正しい数値を入力してください");
 			<%'ロックされていない場合のみセットフォーカス%>
-			if(txtBox.disabled == false){
+			if(parent.fraCommand.afIsEnabled(txtBox)){
 				txtBox.focus();
 			}
 			return false;
@@ -736,7 +736,7 @@ function csFuncIsNumeric2_kingaku(txtBox,xNumSeisu,xNumSyosu,hidBox)
 		if (xDotChk==2){
 			alert("正しい数値を入力してください");
 			<%'ロックされていない場合のみセットフォーカス%>
-			if(txtBox.disabled == false){
+			if(parent.fraCommand.afIsEnabled(txtBox)){
 				txtBox.focus();
 			}
 			return false;
@@ -752,7 +752,7 @@ function csFuncIsNumeric2_kingaku(txtBox,xNumSeisu,xNumSyosu,hidBox)
 	if (("" + xSeisu).length>xNumSeisu){
 		alert("規定以上の数値を入力しています");
 		<%'ロックされていない場合のみセットフォーカス%>
-		if(txtBox.disabled == false){
+		if(parent.fraCommand.afIsEnabled(txtBox)){
 			txtBox.focus();
 		}
 		return false;
@@ -764,7 +764,7 @@ function csFuncIsNumeric2_kingaku(txtBox,xNumSeisu,xNumSyosu,hidBox)
 		}else{
 			alert("小数部分は" + xNumSyosu + "桁以内です");}
 		<%'ロックされていない場合のみセットフォーカス%>
-		if(txtBox.disabled == false){
+		if(parent.fraCommand.afIsEnabled(txtBox)){
 			txtBox.focus();
 		}
 		return false;
