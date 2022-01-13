@@ -1005,7 +1005,7 @@ Dim xOpenKanrenWidth_K
 			<td width="*" align="left" <%If CStr(Session("wk_ComType")) = "4" Then Response.Write("colspan='3'") End If%>>
 			<!--”N-->
 <span>
-			<select size="1" id="K_KijunDay_Year" name="K_KijunDay_Year" class="selNum4" style="HEIGHT: 20px; WIDTH: 55px" > <!-- onChange=afGetYoubiFrom(); -->
+			<select size="1" id="K_KijunDay_Year" name="K_KijunDay_Year" class="selNum4" style="WIDTH: 55px" > <!-- onChange=afGetYoubiFrom(); -->
 	 	        <% Call csMakeNumberListStep(xYear_First, xYear_Last, 1, 4, cfZeroFmt(apstrYear,4), 99, false) %>
 			</select>”N
 			<select id="K_KijunDay_Month" name="K_KijunDay_Month" class="selNum2" size="1" style="width:40px">
