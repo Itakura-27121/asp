@@ -2,10 +2,10 @@
 <%
 '************************************************************************
 '*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/04/25 Ver 001 版数を001とする  by 林田
+'*  　　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -25,22 +25,35 @@
 //ブラウザの戻るボタンを無効化
 history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function imgKensaku1()
 {
-document.imgKensaku.src="../images/kensakukaishi_on.gif";
+    if (afIsEnabled(document.imgKensaku)) {
+        document.imgKensaku.src="../images/kensakukaishi_on.gif";
+    }
 }
 function imgKensaku2()
 {
-document.imgKensaku.src="../images/kensakukaishi.gif";
+    if (afIsEnabled(document.imgKensaku)) {
+        document.imgKensaku.src="../images/kensakukaishi.gif";
+    }
 }
 function imgKoushin1()
 {
-document.imgKoushin.src="../images/koushin_on.gif";
+    if (afIsEnabled(document.imgKoushin)) {
+        document.imgKoushin.src="../images/koushin_on.gif";
+    }
 }
 function imgKoushin2()
 {
-document.imgKoushin.src="../images/koushin.gif";
+    if (afIsEnabled(document.imgKoushin)) {
+        document.imgKoushin.src="../images/koushin.gif";
+    }
 }
 function imgMenu1()
 {
@@ -82,6 +95,29 @@ var apintCd
 	frmKensaku.hidKigyoCd.value=apintCd;
 	frmKoushin.hidKigyoCd.value=apintCd;
 }
+//検索ボタン押下時
+function asOnClickKensaku()
+{
+    if (afIsEnabled(document.imgKensaku)) {
+        if (afChkShiireCd()) {
+            imgKensaku.setAttribute("disabled", true);
+            imgKensaku.src="../images/kensakukaishi_disable.gif";
+            frmKensaku.submit();
+        }
+    }
+}
+//更新ボタン押下時
+function asOnClickKoushin()
+{
+    if (afIsEnabled(document.imgKoushin)) {
+        if (afChkShiireCd()) {
+            imgKoushin.setAttribute("disabled", true);
+            imgKoushin.src="../images/koushin_disable.gif";
+            parent.fraList.document.frmSend.hidPhase.value=1;
+            parent.fraList.document.frmSend.submit();
+        }
+    }
+}
 -->
 </script>
 </head>
@@ -99,12 +135,12 @@ var apintCd
 				<!--検索ボタン(使用可)-->
 				<tr><td align="center" NOWRAP>
 				<a href="#" target="_self" onMouseOver="imgKensaku1()" onMouseOut="imgKensaku2()">
-				<img SRC="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="if(afChkShiireCd()){frmKensaku.submit();}" border="0" WIDTH="90" HEIGHT="18"></a></td>
+				<img SRC="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="asOnClickKensaku();" border="0" WIDTH="90" HEIGHT="18"></a></td>
 				</tr>
 				<!--更新ボタン(使用可)-->
 				<tr><td align="center" NOWRAP>
 				<a href="#" target="_self" onMouseOver="imgKoushin1()" onMouseOut="imgKoushin2()">
-				<img SRC="../images/koushin.gif" name="imgKoushin" alt="更新" onclick="if(afChkShiireCd()){parent.fraList.document.frmSend.hidPhase.value=1;parent.fraList.document.frmSend.submit();}" border="0" WIDTH="90" HEIGHT="18"></a></td>
+				<img SRC="../images/koushin.gif" name="imgKoushin" alt="更新" onclick="asOnClickKoushin();" border="0" WIDTH="90" HEIGHT="18"></a></td>
 				</tr>
 				<!--ﾒﾆｭｰに戻るボタン(使用可)-->
 				<tr><td align="center" NOWRAP>
@@ -129,7 +165,7 @@ var apintCd
 				<!--検索ボタン(使用可)-->
 				<tr><td align="center" NOWRAP>
 				<a href="#" target="_self" onMouseOver="imgKensaku1()" onMouseOut="imgKensaku2()">
-				<img SRC="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="if(afChkShiireCd()){frmKensaku.submit();}" border="0" WIDTH="90" HEIGHT="18"></a></td>
+				<img SRC="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="asOnClickKensaku();" border="0" WIDTH="90" HEIGHT="18"></a></td>
 				</tr>
 				<!--更新ボタン(使用不可)-->
 				<tr><td align="center" NOWRAP>

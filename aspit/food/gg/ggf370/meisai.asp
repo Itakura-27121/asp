@@ -3306,15 +3306,15 @@ function ajDisable(bMode)
 		parent.fraCommand.imgKoushin.src = "../images/koushin_disable.gif";
 		parent.fraCommand.imgPreview.src = "../images/preview_disable.gif";
 		parent.fraCommand.imgDownLoad.src = "../images/downLoad_disable.gif";
-		<%	Select Case agblnResultFlg
-	　　　　	Case BUTTON_NEXT %>
-		　　　　	document.frmMeisai.btnAfter.setAttribute("disabled", true);
-		<%		Case BUTTON_BACK %>
-                    document.frmMeisai.btnBefore.setAttribute("disabled", true);
-		<%		Case BUTTON_BOTH %>
-                    document.frmMeisai.btnBefore.setAttribute("disabled", true);
-	　　　　　　	document.frmMeisai.btnAfter.setAttribute("disabled", true);
-		<%	End Select %>
+        <%	Select Case agblnResultFlg
+                Case BUTTON_NEXT %>
+                        document.frmMeisai.btnAfter.setAttribute("disabled", true);
+        <%		Case BUTTON_BACK %>
+                        document.frmMeisai.btnBefore.setAttribute("disabled", true);
+        <%		Case BUTTON_BOTH %>
+                        document.frmMeisai.btnBefore.setAttribute("disabled", true);
+                        document.frmMeisai.btnAfter.setAttribute("disabled", true);
+        <%	End Select %>
 	}
 	else {
 	    parent.fraCommand.imgKensaku.removeAttribute("disabled");
@@ -3325,15 +3325,15 @@ function ajDisable(bMode)
 		parent.fraCommand.imgKoushin.src = "../images/koushin.gif";
 		parent.fraCommand.imgPreview.src = "../images/preview.gif";
 		parent.fraCommand.imgDownLoad.src = "../images/downLoad.gif";
-		<%	Select Case agblnResultFlg
-	　　　　	Case BUTTON_NEXT %>
-	　　　　		document.frmMeisai.btnAfter.removeAttribute("disabled");
-		<%		Case BUTTON_BACK %>
-                    document.frmMeisai.btnBefore.removeAttribute("disabled");
-		<%		Case BUTTON_BOTH %>
-                    document.frmMeisai.btnBefore.removeAttribute("disabled");
-	　　　　　　	document.frmMeisai.btnAfter.removeAttribute("disabled");
-		<%	End Select %>
+        <%	Select Case agblnResultFlg
+                Case BUTTON_NEXT %>
+                        document.frmMeisai.btnAfter.removeAttribute("disabled");
+        <%		Case BUTTON_BACK %>
+                        document.frmMeisai.btnBefore.removeAttribute("disabled");
+        <%		Case BUTTON_BOTH %>
+                        document.frmMeisai.btnBefore.removeAttribute("disabled");
+                        document.frmMeisai.btnAfter.removeAttribute("disabled");
+        <%	End Select %>
 	}
 }
 -->
