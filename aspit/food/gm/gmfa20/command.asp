@@ -2,7 +2,6 @@
 <%
 '************************************************************************
 '*  ?t?@?C?????@  : command.asp
-'*  ?A???@?@?@?@?@: 001
 '*  ?@?\?T?v?@?@?@: ?R?}???h?a?E?d?\?|
 '*  ?o?l?@?@?@?@?@:
 '*  ?X?V???d?@?@?@: 2001/01/17 Ver 001 ?A???d001?A??E?e  by ?a?J
@@ -10,6 +9,7 @@
 '*  ?X?V???d?@?@?@: 2001/12/12 Ver 003 ?X?U?N?R???!?E?o?^?s?A  by ?{?e
 '*				  : Rev 11.12.19 食材コード表示追加、終了食材背景グレー表示処理追加 by 田坂
 '*				  : Rev 13.5.15 検索条件のクッキー処理追加、業者食材マスタから遷移時のボタン表示対応 by 佐藤
+'*				  : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -32,22 +32,35 @@
 //ブラウザの戻るボタンを無効化
 history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function imgKensaku1()
 {
-document.imgKensaku.src="../images/kensakukaishi_on.gif";
+    if (afIsEnabled(document.imgKensaku)) {
+        document.imgKensaku.src="../images/kensakukaishi_on.gif";
+    }
 }
 function imgKensaku2()
 {
-document.imgKensaku.src="../images/kensakukaishi.gif";
+    if (afIsEnabled(document.imgKensaku)) {
+        document.imgKensaku.src="../images/kensakukaishi.gif";
+    }
 }
 function imgKoushin1()
 {
-document.imgKoushin.src="../images/koushin_on.gif";
+    if (afIsEnabled(document.imgKoushin)) {
+        document.imgKoushin.src="../images/koushin_on.gif";
+    }
 }
 function imgKoushin2()
 {
-document.imgKoushin.src="../images/koushin.gif";
+    if (afIsEnabled(document.imgKoushin)) {
+        document.imgKoushin.src="../images/koushin.gif";
+    }
 }
 function imgMenu1()
 {
@@ -141,6 +154,9 @@ function afFrmInfo(xFlg)
 				return false;
 			}
 			
+			imgKensaku.setAttribute("disabled", true);
+			imgKensaku.src="../images/kensakukaishi_disable.gif";
+
 			parent.fraKensaku.document.frmKensaku.hidUpFlg.value = 0;
 			parent.fraKensaku.document.frmKensaku.hidPhase.value = xFlg;
 
@@ -152,6 +168,9 @@ function afFrmInfo(xFlg)
 		}
 		
 	}
+
+	imgKensaku.setAttribute("disabled", true);
+	imgKensaku.src="../images/kensakukaishi_disable.gif";
 
 	parent.fraKensaku.document.frmKensaku.hidUpFlg.value = 0;
 	parent.fraKensaku.document.frmKensaku.hidPhase.value = xFlg;
@@ -169,6 +188,23 @@ function afFrmInfo(xFlg)
 	
 }
 
+function asOnClickKensaku()
+{
+    if (afIsEnabled(document.imgKensaku)) {
+        afFrmInfo(0);
+    }
+}
+
+function asOnClickKoushin()
+{
+    if (afIsEnabled(document.imgKoushin)) {
+        if (parent.fraMeisai.afNumChk()) {
+            imgKoushin.setAttribute("disabled", true);
+            imgKoushin.src="../images/koushin_disable.gif";
+            parent.fraMeisai.afUpdateMsg();
+        }
+    }
+}
 -->
 </script>
 </head>
@@ -182,10 +218,10 @@ Dim agintError
 sub main()
 '*****************************************************
 'ファイル名　: sub main()
-'版数　　　　: 001 
 '機能概要　　: メイン処理
 '備考　　　　: 
 '更新履歴　　: 新規作成		2004/01/21 by 井上
+'　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '*****************************************************
 	'仕入先起動 or 企業起動		
 	if  Session("wk_ComType") = 2 then
@@ -213,7 +249,7 @@ Dim flgFromGMF210
 		<tr>
             <td align="center" NOWRAP>
 		        <a target="_self" onMouseOver="imgKensaku1()" onMouseOut="imgKensaku2()">
-		            <img SRC="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="{afFrmInfo(0)}" border="0" WIDTH="90" HEIGHT="18" onMouseOver="imgKensaku1()" onMouseOut="imgKensaku2()"style="cursor:hand;">
+		            <img SRC="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="asOnClickKensaku();" border="0" WIDTH="90" HEIGHT="18" onMouseOver="imgKensaku1()" onMouseOut="imgKensaku2()"style="cursor:hand;">
                 </a>
             </td>
 		</tr>
@@ -225,7 +261,7 @@ Dim flgFromGMF210
 		<!--更新ボタン(使用可)-->
 		<tr><td align="center" NOWRAP>
 		<a href="command.asp?hidCommandPhase=1&hidFromGMF210=<%=Request("hidFromGMF210")%>" target="_self" onMouseOver="imgKoushin1()" onMouseOut="imgKoushin2()">
-		<img SRC="../images/koushin.gif" name="imgKoushin" alt="更新" onclick="if (parent.fraMeisai.afNumChk()){parent.fraMeisai.afUpdateMsg();}" border="0" WIDTH="90" HEIGHT="18"></a></td>
+		<img SRC="../images/koushin.gif" name="imgKoushin" alt="更新" onclick="asOnClickKoushin();" border="0" WIDTH="90" HEIGHT="18"></a></td>
 		</tr>
 
 <%

@@ -1,14 +1,15 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
+<!-- Revision 22.1.4 -->
 <%
 '************************************************************************
 '*  ファイル名　  : default.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: 初期画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2002/04/02 Ver 001 版数を001とする  by 宮城
 '*  更新履歴　　　: 2002/06/26 Ver 1.0.1 対象分類１件時のランタイムエラー修正  by 宮城
 '*  　　　　　　　: 2003/03/19 Ver 1.0.2 M_発注分類選択にﾕｰｻﾞID設定  by 不老
+'*  　　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -19,7 +20,6 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 
 <html>
-<!-- Revision 1.0.2 2003/03/19 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

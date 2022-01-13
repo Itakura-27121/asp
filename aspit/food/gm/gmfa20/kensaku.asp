@@ -8,6 +8,7 @@
 '*				  : Rev 11.12.19 食材コード表示追加、終了食材背景グレー表示処理追加 by 田坂
 '*				  : Rev 13.5.15 未承認食材のオーダーブック登録対応、オーダーブック自動生成対応 by 佐藤
 '*				  : Rev 13.5.15 オーダーブック登録状況確認機能追加対応、オーダーブック全選択・全選択解除追加対応 by 佐藤
+'*				  : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -822,7 +823,6 @@ End Sub
 function afInnerHTMLV()
 '************************************************************************
 '*  関数名　　: function afInnerHTML() 
-'*  版数　　　: 001
 '*  機能概要　: 企業側起動時innerHTML文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
@@ -830,6 +830,7 @@ function afInnerHTMLV()
 '*  更新履歴　: 2004/01/30 Ver 001 版数を001とする  by 井上
 '*            : 2009/11/25 Rev9.11.25 店舗検索ﾎﾞﾀﾝ追加 by 池松
 '*            : Rev 11.12.27 店舗検索サブウィンドウの引数(店舗フラグ)を修正 by 田坂
+'*            : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 Dim apintIdx
 
@@ -912,14 +913,14 @@ function afSortJyunCheck(xFlg)
 	//xFlg=1 業態
 	if(xFlg==0){
 		frmKensaku.SortJyun[0].checked	= true;	
-		frmKensaku.SortJyun[0].disabled = false;
-		frmKensaku.SortJyun[1].disabled = false;
-		frmKensaku.SortJyun[2].disabled = false;}
+		frmKensaku.SortJyun[0].removeAttribute("disabled");
+		frmKensaku.SortJyun[1].removeAttribute("disabled");
+		frmKensaku.SortJyun[2].removeAttribute("disabled");}
 	else{
 		frmKensaku.SortJyun[0].checked	= true;	
-		frmKensaku.SortJyun[0].disabled = false;
-		frmKensaku.SortJyun[1].disabled = true;
-		frmKensaku.SortJyun[2].disabled = true;}
+		frmKensaku.SortJyun[0].removeAttribute("disabled");
+		frmKensaku.SortJyun[1].setAttribute("disabled", true);
+		frmKensaku.SortJyun[2].setAttribute("disabled", true);}
 }					
 -->
 </script>

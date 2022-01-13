@@ -3,10 +3,10 @@
 <%
 '************************************************************************
 '*  ファイル名　  : command.asp
-'*  版数　　　　　: 1.0.0
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2000/07/11 Ver 1.0.0 版数を001とする  by 志藤
+'*  　　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -23,14 +23,22 @@
 <link rel="StyleSheet" type="text/css" href="<% = Master_StyleSheet %>">
 <script Language="JavaScript">
 <!--
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
 //コマンドボタン動作処理
 function imgKoushin1()
 {
-document.imgKoushin.src="../images/koushin_on.gif";
+    if (afIsEnabled(document.imgKoushin)) {
+        document.imgKoushin.src="../images/koushin_on.gif";
+    }
 }
 function imgKoushin2()
 {
-document.imgKoushin.src="../images/koushin.gif";
+    if (afIsEnabled(document.imgKoushin)) {
+        document.imgKoushin.src="../images/koushin.gif";
+    }
 }
 function imgMenu1()
 {
@@ -57,6 +65,8 @@ function afAskEnd()
 //データ更新開始
 function KoushinKaishi()
 {
+    if (afIsEnabled(document.imgKoushin)==false) { return; }
+
 	if(parent.fraMeisai.document.frmKoushin.hidChangeFlg.value==1 && parent.fraMeisai.document.frmKoushin.hidPhase.value==1){
 		alert("[棚卸使用単位]・[分類別棚卸区分]の変更により、実績データの整合性がとれなくなる場合があります。");
 	}
@@ -96,6 +106,9 @@ function KoushinKaishi()
 	}else{
 		parent.fraMeisai.document.frmKoushin.hidYobiTanaKbn7.value='0';
 	}
+
+	imgKoushin.setAttribute("disabled", true);
+	imgKoushin.src="../images/koushin_disable.gif";
 
 	parent.fraMeisai.document.frmKoushin.submit();
 }

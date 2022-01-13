@@ -3,10 +3,10 @@
 <%
 '************************************************************************
 '*  ファイル名　  : command.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2002/04/02 Ver 001 版数を001とする  by 宮城
+'*  　　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -26,14 +26,23 @@
 //ブラウザの戻るボタンを無効化
 history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afKensakuimg1()
 {
-document.imgKensakuimg.src="../images/kensakukaishi_on.gif";
+    if (afIsEnabled(document.imgKensakuimg)) {
+        document.imgKensakuimg.src="../images/kensakukaishi_on.gif";
+    }
 }
 function afKensakuimg2()
 {
-document.imgKensakuimg.src="../images/kensakukaishi.gif";
+    if (afIsEnabled(document.imgKensakuimg)) {
+        document.imgKensakuimg.src="../images/kensakukaishi.gif";
+    }
 }
 function afMenuimg1()
 {
@@ -53,11 +62,15 @@ document.imgTopimg.src="../images/top.gif";
 }
 function imgKoushin1()
 {
-document.imgKoushin.src="../images/koushin_on.gif";
+    if (afIsEnabled(document.imgKoushin)) {
+        document.imgKoushin.src="../images/koushin_on.gif";
+    }
 }
 function imgKoushin2()
 {
-document.imgKoushin.src="../images/koushin.gif";
+    if (afIsEnabled(document.imgKoushin)) {
+        document.imgKoushin.src="../images/koushin.gif";
+    }
 }
 function afAskEnd()
 {
@@ -104,6 +117,24 @@ function afCheckMeisai()
 	if (confirm("更新してもよろしいですか")==false){return false;}
 	return true;
 }
+function asOnClickKensaku() {
+    if (afIsEnabled(document.imgKensakuimg)) {
+        if (afCheck()) {
+            imgKensakuimg.setAttribute("disabled", true);
+            imgKensakuimg.src="../images/kensakukaishi_disable.gif";
+            parent.fraList.frmKensaku.submit();
+        }
+    }
+}
+function asOnClickKoushin() {
+    if (afIsEnabled(document.imgKoushin)) {
+        if (afCheckMeisai()) {
+            imgKoushin.setAttribute("disabled", true);
+            imgKoushin.src="../images/koushin_disable.gif";
+            parent.fraMeisai.frmMeisai.submit();
+        }
+    }
+}
 -->
 </script>
 </head>
@@ -115,14 +146,14 @@ function afCheckMeisai()
 			<!--検索画面ボタン(使用可)-->
 			<td nowrap>
 				<a href="command.asp#" target="_self" onMouseOver="afKensakuimg1()" onMouseOut="afKensakuimg2()">
-				<img src="../images/kensakukaishi.gif" name="imgKensakuimg" alt="検索" onclick="if (afCheck()){parent.fraList.frmKensaku.submit();}" border="0" width="90" height="18"></td></a></tr>
+				<img src="../images/kensakukaishi.gif" name="imgKensakuimg" alt="検索" onclick="asOnClickKensaku();" border="0" width="90" height="18"></td></a></tr>
 		<%select case Request("hidCommandPhase")
 		Case "1" '検索結果表示後%>
 			<!--更新ボタン(使用可)-->
 			<tr><td align="center" NOWRAP>
 			<a href="#" target="_self" onMouseOver="imgKoushin1()" onMouseOut="imgKoushin2()">
 			<img SRC="../images/koushin.gif" name="imgKoushin" alt="更新" 
-			onclick="if (afCheckMeisai()){parent.fraMeisai.frmMeisai.submit();}" border="0" WIDTH="90" HEIGHT="18"></a></td>
+			onclick="asOnClickKoushin();" border="0" WIDTH="90" HEIGHT="18"></a></td>
 			</tr>
 		<%case else '初期表示%>
 			<!--更新ボタン(使用不可)-->
