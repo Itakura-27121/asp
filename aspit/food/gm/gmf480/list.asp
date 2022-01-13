@@ -18,6 +18,7 @@
 '*				: 2013/02/08 Rev 13.2.8  項目『自社管理項目』追加 by 渡邉
 '*				: Rev 13.3.21  メモリ不足エラー対応 by吉村
 '*				: Rev 13.5.27  項目『ロス管理対象区分』『新半製品開始日』『新半製品原価』追加 by 佐藤
+'*				: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 	Dim aglngRcdNum					'レコードナンバー
 	Dim agstrTblData()				'検索結果データ
@@ -1732,13 +1733,13 @@ End Function
 Sub asCreateTekiyouKbn_HTML(apTanka,apKbn)
 '************************************************************************
 '*  関数名　　: Sun asCreateTekiyouKbn_HTML() 
-'*  版数　　　: 001
 '*  機能概要　: 単価適用区分HTMLを作成
 '*  引数　　　: apTanka:	単価
 '*            : apKbn  :	単価適用区分
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2005/08/17 Rev5.8.17 版数を001とする by 安倍
+'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%	If IsNull(apTanka) Or IsNull(apKbn) Then %>
@@ -1786,7 +1787,7 @@ function MovePage(xNum)
 }
 
 function ajPrevOK(){
-	parent.fraCommand.imgKensaku.disabled=false;
+    parent.fraCommand.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
 }
 

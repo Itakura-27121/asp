@@ -7,6 +7,7 @@
 '*  備考        :
 '*  更新履歴    : 2001/04/25 Ver 001 版数を001とする  by 林田
 '*              : Rev 21.10.21 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -75,6 +76,12 @@ sub Main()
 	function CommandRedrawNone()
 	{
 		parent.fraCommand.location.href="command.asp?hidCommandPhase=0";
+	}
+	//更新ボタン使用不可解除
+	function CommandKoushin()
+	{
+	    parent.fraCommand.imgKoushin.removeAttribute("disabled");
+	    parent.fraCommand.imgKoushin.src = "../images/koushin.gif";
 	}
 
 //-->
@@ -209,12 +216,12 @@ End sub
 Sub asKakuninHTML()
 '************************************************************************
 '*  関数名		: asKakuninHTML() 
-'*  版数			: 001
 '*  機能概要		: 確認画面のHTML文作成
 '*  引数			: 無し
 '*  戻り値		: 無し
 '*  備考			:
 '*  更新履歴		: 2001/01/24 Ver 001 版数を001とする  by 山村
+'*  　　　　		: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 Dim apintIndx		'ｲﾝﾃﾞｯｸｽ
 Dim apintMax		'データ件数
@@ -239,7 +246,7 @@ Dim apintMax		'データ件数
 	if objRS.EOF then
 		'データがすでに削除さている時の処理
 		%>
-		<body>
+		<body onload="CommandKoushin();">
 		<table BORDER="0" CELLSPACING="0" CELLPADDING="0" align="center" height="100%" width="100%"><tr align="center">
 		<td NOWRAP align="center">
 		<center><font color="red" size="4"><strong>企業CD「<% = agintKigyoCd %>」は、他のユーザにより<br>

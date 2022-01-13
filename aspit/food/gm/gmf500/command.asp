@@ -9,6 +9,7 @@
 '*              : 2001/12/13 Ver 002 相場品区分によるエラーチェックの方法変更  by 宮城
 '*              : 2005/08/08 Rev5.8.9 検索条件追加対応 by 安倍
 '*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6&32 by 吉村
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -261,6 +262,8 @@ function afSend_Meisai()
 			parent.fraCommand.document.frmKoushin.hidYear.value=parent.fraList.document.frmSearch.NewTanka_Year.value;
 			parent.fraCommand.document.frmKoushin.hidMonth.value=parent.fraList.document.frmSearch.NewTanka_Month.value;
 			parent.fraCommand.document.frmKoushin.hidDay.value=parent.fraList.document.frmSearch.NewTanka_Day.value;
+			document.koushinimg.setAttribute("disabled", true);
+			document.koushinimg.src="../images/koushin_disable.gif";
 			parent.fraCommand.document.frmKoushin.submit();
 			document.kensakuimg.setAttribute("disabled", true);
 			document.kensakuimg.src="../images/kensakukaishi_disable.gif";
@@ -344,6 +347,20 @@ function afAskEnd()
 	<% csAskEnd "企業食材単価マスタ" %>
 	return true;
 }
+function asOnClickKensaku() {
+    if (afIsEnabled(document.kensakuimg)) {
+        if (afKensaku_Chk()) {
+            kensakuimg.setAttribute("disabled", true);
+            kensakuimg.src="../images/kensakukaishi_disable.gif";
+            frmKensaku.submit();
+        }
+    }
+}
+function asOnClickKoushin() {
+    if (afIsEnabled(document.koushinimg)) {
+        afKoushin_Chk();
+    }
+}
 -->
 </script>
 </head>
@@ -357,14 +374,14 @@ function afAskEnd()
 			<!--検索ボタン(使用可)-->
 			<td nowrap align="center"><a href="#" target="_self" onMouseOver="kensakuimg1()" onMouseOut="kensakuimg2()">
 			<img src="../images/kensakukaishi.gif" name="kensakuimg" alt="検索"
-				onclick="if(afKensaku_Chk()){frmKensaku.submit();}" border="0" width="90" height="18"></td></a>
+				onclick="asOnClickKensaku();" border="0" width="90" height="18"></td></a>
 		</tr>
 		<tr>
 		<%if Request("hidCommandPhase")=1 then%>
 			<!--更新ボタン(使用可)-->
 			<td nowrap align="center"><a href="#" target="_self" onMouseOver="koushinimg1()" onMouseOut="koushinimg2()">
 			<img src="../images/koushin.gif" name="koushinimg" alt="更新"
-				onclick="afKoushin_Chk();" border="0" width="90" height="18"></td></a>	
+				onclick="asOnClickKoushin();" border="0" width="90" height="18"></td></a>	
 		<%else%>
 			<!--更新ボタン(使用不可)-->
 			<td nowrap align="center">
