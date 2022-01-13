@@ -18,6 +18,7 @@
 '*              : Rev12.10.1 品質230対応にあわせて各所既存バグの修正 by 鈴木
 '*              : 2014/08/05 Rev 14.6.19 食の安心２次対応 で発覚した障害の対応 by 鶴田
 '*              : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 岩武
+'*              : Rev 22.1.13  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <html>
@@ -545,27 +546,27 @@ function afShinkiimg3(Flg)
 {
 	//新規ﾓｰﾄﾞ
 	if (Flg=='0') {
-		parent.fraCommand.document.shinkiimg.disabled=true;
+		parent.fraCommand.document.shinkiimg.setAttribute("disabled", true);
 		parent.fraCommand.document.shinkiimg.src="../images/touroku_disable.gif";
 	//更新ﾓｰﾄﾞ
 	 } else if (Flg=='1') {
 		afDeleteimg3(Flg)
 		afFukusyaimg3(Flg)
-		parent.fraCommand.document.shinkiimg.disabled=true;
+		parent.fraCommand.document.shinkiimg.setAttribute("disabled", true);
 		parent.fraCommand.document.shinkiimg.src="../images/touroku_disable.gif";
 	}
 }
 function afDeleteimg3(Flg)
 {
 	if (Flg=='1') {
-		parent.fraCommand.document.deleteimg.disabled=true;
+		parent.fraCommand.document.deleteimg.setAttribute("disabled", true);
 		parent.fraCommand.document.deleteimg.src="../images/delete_disabled.gif";
 	}
 }
 function afFukusyaimg3(Flg)
 {
 	if (Flg=='1') {
-		parent.fraCommand.document.fukusyaimg.disabled=true;
+		parent.fraCommand.document.fukusyaimg.setAttribute("disabled", true);
 		parent.fraCommand.document.fukusyaimg.src="../images/fukusya_disable.gif";
 	}
 }

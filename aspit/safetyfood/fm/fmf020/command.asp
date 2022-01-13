@@ -3,16 +3,16 @@
 
 <%
 '************************************************************************
-'*  ?t?@?C????      : command.asp
-'*  ?A??            : 001
-'*  ?@?\?T?v        : ?R?}???h?a?E?d?\?|
-'*  ?o?l            :
-'*  ?X?V???d        : 2008/12/18 Ver 8.12.18 ?V?K?i??E  by ?y?a
-'*					: 2010/06/29 Rev 10.6.29 食の安心改善対応（一時保存、複写機能他） by M.Iiduka
-'*					: 2010/08/23 Rev 10.8.23 食の安心改善対応（食材マスタ遷移機能追加他） by M.Iiduka
-'*					: 2014/06/30 Rev 14.6.19 食の安心２次対応  by 鶴田
-'*                  : Rev 19.2.13 No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) ASP画面遷移を一部PHP新画面へ切替 by 藤本
-'*                  : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面を表示
+'*  備考        :
+'*  更新履歴    : 2008/12/18 Ver 8.12.18 ?V?K?i??E  by ?y?a
+'*              : 2010/06/29 Rev 10.6.29 食の安心改善対応（一時保存、複写機能他） by M.Iiduka
+'*              : 2010/08/23 Rev 10.8.23 食の安心改善対応（食材マスタ遷移機能追加他） by M.Iiduka
+'*              : 2014/06/30 Rev 14.6.19 食の安心２次対応  by 鶴田
+'*              : Rev 19.2.13 No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) ASP画面遷移を一部PHP新画面へ切替 by 藤本
+'*              : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
+'*              : Rev 22.1.13  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <%
@@ -81,78 +81,83 @@ end function
 // ブラウザの戻るボタンを無効化
 history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afShinkiimg1()
 {
-	if (document.deleteimg.disabled==false) {
+	if (afIsEnabled(document.shinkiimg)) {
 		document.shinkiimg.src="../images/touroku_on.gif";
 	}
 }
 function afShinkiimg2()
 {
-	if (document.deleteimg.disabled==false) {
+	if (afIsEnabled(document.shinkiimg)) {
 		document.shinkiimg.src="../images/touroku.gif";
 	}
 }
 function afShinkiimg3()
 {
-	document.deleteimg.disabled=true;
+	document.shinkiimg.setAttribute("disabled", true);
 	document.shinkiimg.src="../images/touroku_disable.gif";
 }
 function afDeleteimg1()
 {
-	if (document.deleteimg.disabled==false) {
+	if (afIsEnabled(document.deleteimg)) {
 		document.deleteimg.src="../images/delete_on.gif";
 	}
 }
 function afDeleteimg2()
 {
-	if (document.deleteimg.disabled==false) {
+	if (afIsEnabled(document.deleteimg)) {
 		document.deleteimg.src="../images/delete.gif";
 	}
 }
 function afDeleteimg3(Flg)
 {
 	if (Flg=='1') {
-		document.deleteimg.disabled=true;
+		document.deleteimg.setAttribute("disabled", true);
 		document.deleteimg.src="../images/delete_disabled.gif";
 	}
 }
 function afFukusyaimg1()
 {
-	if (document.fukusyaimg.disabled==false) {
+	if (afIsEnabled(document.fukusyaimg)) {
 		document.fukusyaimg.src="../images/fukusya_on.gif";
 	}
 }
 function afFukusyaimg2()
 {
-	if (document.fukusyaimg.disabled==false) {
+	if (afIsEnabled(document.fukusyaimg)) {
 		document.fukusyaimg.src="../images/fukusya.gif";
 	}
 }
 function afFukusyaimg3(Flg)
 {
 	if (Flg=='1') {
-		document.fukusyaimg.disabled=true;
+		document.fukusyaimg.setAttribute("disabled", true);
 		document.fukusyaimg.src="../images/fukusya_disable.gif";
 	}
 }
 function afSyokuzaiimg1()
 {
-	if (document.syokuzaiimg.disabled==false) {
+	if (afIsEnabled(document.syokuzaiimg)) {
 		document.syokuzaiimg.src="../images/syokuzai_touroku_on.gif";
 	}
 }
 function afSyokuzaiimg2()
 {
-	if (document.syokuzaiimg.disabled==false) {
+	if (afIsEnabled(document.syokuzaiimg)) {
 		document.syokuzaiimg.src="../images/syokuzai_touroku.gif";
 	}
 }
 function afSyokuzaiimg3(Flg)
 {
 	if (Flg=='0') {
-		document.syokuzaiimg.disabled=true;
+		document.syokuzaiimg.setAttribute("disabled", true);
 		document.syokuzaiimg.src="../images/syokuzai_touroku_disable.gif";
 	}
 }
@@ -166,13 +171,13 @@ document.menuimg.src="../images/menu.gif";
 }
 function afModoruRecimg1()
 {
-	if (document.modoruRecimg.disabled==false) {
+	if (afIsEnabled(document.modoruRecimg)) {
 		document.modoruRecimg.src="../images/modoruRec_on.gif";
 	}
 }
 function afModoruRecimg2()
 {
-	if (document.modoruRecimg.disabled==false) {
+	if (afIsEnabled(document.modoruRecimg)) {
 		document.modoruRecimg.src="../images/modoruRec.gif";
 	}
 }
@@ -276,6 +281,13 @@ function afNewCheck(xFlg)
 }
 
 //削除押下処理
+function onClickDeleteimg(xFlg) {
+    if (afIsEnabled(document.deleteimg)) {
+        return afDelCheck(xFlg);
+    } else {
+        return false;
+    }
+}
 function afDelCheck(xFlg)
 {
 	if(frmCommand.hidTmpReadFlg.value==1){
@@ -306,8 +318,14 @@ function afDelCheck(xFlg)
 	
 	return true;
 }
-
 //複写押下処理
+function onClickFukusyaimg() {
+    if (afIsEnabled(document.fukusyaimg) && afCopyCheck(<%=Request("hyojiFlg")%>)) {
+        <%if cstr(SESSION("wk_ComType")) <> cstr(CON_TENPO) and cstr(SESSION("wk_ComType")) <> cstr(CON_MAKERKBN) then%>
+        afSyokuzaiimg3(0);
+        <%end if%>
+    }
+}
 function afCopyCheck(xFlg)
 {
 	if (confirm("複写を行ってよろしいですか？")==false){
@@ -359,6 +377,11 @@ function afCopyCheck(xFlg)
 	return true;
 }
 //食材ﾏｽﾀ登録押下処理
+function onClickSyokuzaiimg(xPhase,xSyokuzaiFlg) {
+    if (afIsEnabled(document.syokuzaiimg)) {
+        afSyokuzaiTouroku(xPhase,xSyokuzaiFlg);
+    }
+}
 function afSyokuzaiTouroku(xPhase,xSyokuzaiFlg)
 {
 	<%
@@ -604,8 +627,7 @@ end function
 		<tr>
 			<!--複写ボタン(使用可)-->
 			<td NOWRAP><a href="#" target="_self" onMouseOver="afFukusyaimg1()" onMouseOut="afFukusyaimg2()">
-			<img SRC="../images/fukusya_disable.gif" name="fukusyaimg" alt="複写登録" onclick="if(afCopyCheck(<%=Request("hyojiFlg")%>)){;<%if cstr(SESSION("wk_ComType")) <> cstr(CON_TENPO) and cstr(SESSION("wk_ComType")) <> cstr(CON_MAKERKBN) then%>
-					afSyokuzaiimg3(0);<%end if%>}" border="0" WIDTH="90" HEIGHT="18" disabled></a></td>
+			<img SRC="../images/fukusya_disable.gif" name="fukusyaimg" alt="複写登録" onclick="onClickFukusyaimg()" border="0" WIDTH="90" HEIGHT="18" disabled></a></td>
 		</tr>
 		<%
 		end if
@@ -618,7 +640,7 @@ end function
 		<tr>
 			<!--食材ﾏｽﾀ登録ボタン(使用可)-->
 			<td NOWRAP><a href="#" target="_self" onMouseOver="afSyokuzaiimg1()" onMouseOut="afSyokuzaiimg2()">
-			<img SRC="../images/syokuzai_touroku.gif" name="syokuzaiimg" alt="食材ﾏｽﾀ登録" onclick="afSyokuzaiTouroku(<%=Request("hyojiFlg")%>,<%=agTransferFlg%>);" border="0" WIDTH="90" HEIGHT="18"></a></td>
+			<img SRC="../images/syokuzai_touroku.gif" name="syokuzaiimg" alt="食材ﾏｽﾀ登録" onclick="onClickSyokuzaiimg(<%=Request("hyojiFlg")%>,<%=agTransferFlg%>);" border="0" WIDTH="90" HEIGHT="18"></a></td>
 		</tr>
 		<%
 		end if
@@ -626,7 +648,7 @@ end function
 		<tr>
 			<!--削除ボタン-->
 			<td NOWRAP><a href="#" target="_self" onMouseOver="afDeleteimg1()" onMouseOut="afDeleteimg2()">
-			<img SRC="../images/delete_disabled.gif" name="deleteimg" alt="削除" onclick="afDelCheck(<%=Request("hyojiFlg")%>);" border="0" WIDTH="90" HEIGHT="18" disabled></a></td>
+			<img SRC="../images/delete_disabled.gif" name="deleteimg" alt="削除" onclick="onClickDeleteimg(<%=Request("hyojiFlg")%>);" border="0" WIDTH="90" HEIGHT="18" disabled></a></td>
 		</tr>
 		<tr>
 			<!--ﾒﾆｭｰに戻るボタン(使用可)-->
@@ -640,7 +662,7 @@ end function
                 </div>
 				<%else%>
 				<td NOWRAP><a href="#" target="_self" onMouseOver="afModoruRecimg1()" onMouseOut="afModoruRecimg2()">
-				<img SRC="../images/modoruRec_disable.gif" name="modoruRecimg" alt="入力内容を保存して閉じる" onclick="if(afAskEndRec()){afModoruRecExe(2);}" border="0" WIDTH="90" HEIGHT="18" disabled></a></td></tr><tr>
+				<img SRC="../images/modoruRec_disable.gif" name="modoruRecimg" alt="入力内容を保存して閉じる" onclick="if(afIsEnabled(document.modoruRecimg) && afAskEndRec()){afModoruRecExe(2);}" border="0" WIDTH="90" HEIGHT="18" disabled></a></td></tr><tr>
 				<td NOWRAP><a href="#" target="_self" onMouseOver="afModoruDelimg1()" onMouseOut="afModoruDelimg2()">
 				<img SRC="../images/modoruDel.gif" name="modoruDelimg" alt="入力内容を破棄してﾒﾆｭｰ閉じる" onclick="if(afAskEndDel()){afModoruDelExe(2);}" border="0" WIDTH="90" HEIGHT="18"></a></td>			
 				<%end if%>
@@ -650,12 +672,12 @@ end function
 				<%case "","0"%>
 					<%if CStr(Request("GyosyaCd")) = "" then 'メニューからの起動%>
 					<td NOWRAP><a href="#" target="_self" onMouseOver="afModoruRecimg1()" onMouseOut="afModoruRecimg2()">
-					<img SRC="../images/modoruRec_disable.gif" name="modoruRecimg" alt="入力内容を保存してﾒﾆｭｰﾍ戻る" onclick="if(afAskEndRec()){afModoruRecExe(1);}" border="0" WIDTH="90" HEIGHT="18" disabled></a></td></tr><tr>
+					<img SRC="../images/modoruRec_disable.gif" name="modoruRecimg" alt="入力内容を保存してﾒﾆｭｰﾍ戻る" onclick="if(afIsEnabled(document.modoruRecimg) && afAskEndRec()){afModoruRecExe(1);}" border="0" WIDTH="90" HEIGHT="18" disabled></a></td></tr><tr>
 					<td NOWRAP><a href="#" target="_self" onMouseOver="afModoruDelimg1()" onMouseOut="afModoruDelimg2()">
 					<img SRC="../images/modoruDel.gif" name="modoruDelimg" alt="入力内容を破棄してﾒﾆｭｰﾍ戻る" onclick="if(afAskEndDel()){afModoruDelExe(1);}" border="0" WIDTH="90" HEIGHT="18"></a></td>
 					<%else%>
 					<td NOWRAP><a href="#" target="_self" onMouseOver="afModoruRecimg1()" onMouseOut="afModoruRecimg2()">
-					<img SRC="../images/modoruRec_disable.gif" name="modoruRecimg" alt="入力内容を保存して閉じる" onclick="if(afAskEndRec()){afModoruRecExe(2);}" border="0" WIDTH="90" HEIGHT="18" disabled></a></td></tr><tr>
+					<img SRC="../images/modoruRec_disable.gif" name="modoruRecimg" alt="入力内容を保存して閉じる" onclick="if(afIsEnabled(document.modoruRecimg) && afAskEndRec()){afModoruRecExe(2);}" border="0" WIDTH="90" HEIGHT="18" disabled></a></td></tr><tr>
 					<td NOWRAP><a href="#" target="_self" onMouseOver="afModoruDelimg1()" onMouseOut="afModoruDelimg2()">
 					<img SRC="../images/modoruDel.gif" name="modoruDelimg" alt="入力内容を破棄して閉じる" onclick="if(afAskEndDel()){afModoruDelExe(2);}" border="0" WIDTH="90" HEIGHT="18"></a></td>
 					<%end if%>
@@ -668,7 +690,7 @@ end function
                 </div>
 				<%case else%>
 				<td NOWRAP><a href="#" target="_self" onMouseOver="afModoruRecimg1()" onMouseOut="afModoruRecimg2()">
-				<img SRC="../images/modoruRec_disable.gif" name="modoruRecimg" alt="入力内容を保存して閉じる" onclick="if(afAskEndRec()){afModoruRecExe(2);}" border="0" WIDTH="90" HEIGHT="18" disabled></a></td></tr><tr>
+				<img SRC="../images/modoruRec_disable.gif" name="modoruRecimg" alt="入力内容を保存して閉じる" onclick="if(afIsEnabled(document.modoruRecimg) && afAskEndRec()){afModoruRecExe(2);}" border="0" WIDTH="90" HEIGHT="18" disabled></a></td></tr><tr>
 				<td NOWRAP><a href="#" target="_self" onMouseOver="afModoruDelimg1()" onMouseOut="afModoruDelimg2()">
 				<img SRC="../images/modoruDel.gif" name="modoruDelimg" alt="入力内容を破棄して閉じる" onclick="if(afAskEndDel()){afModoruDelExe(2);}" border="0" WIDTH="90" HEIGHT="18"></a></td>
 				<%end select

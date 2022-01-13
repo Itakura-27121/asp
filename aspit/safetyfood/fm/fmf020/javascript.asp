@@ -778,12 +778,17 @@ function asUpload(intKbn)
 	frmUpload.frmFileUp.submit();
 }
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //ｺﾏﾝﾄﾞﾎﾞﾀﾝ制御
 function afShinkiimg2(Flg,xKanrenUser,xTblFlg)
 {
 	if (Flg=='0' || Flg=='1') {
-		if (parent.fraCommand.document.shinkiimg.disabled==true) {
-			parent.fraCommand.document.shinkiimg.disabled=false;
+		if (afIsEnabled(parent.fraCommand.document.shinkiimg)) {
+			parent.fraCommand.document.shinkiimg.removeAttribute("disabled");
 		}
 		parent.fraCommand.document.shinkiimg.src="../images/touroku.gif";
 	}
@@ -794,7 +799,7 @@ function afShinkiimg2(Flg,xKanrenUser,xTblFlg)
 function afDeleteimg2(Flg)
 {
 	if (Flg=='1') {
-		parent.fraCommand.document.deleteimg.disabled=false;
+		parent.fraCommand.document.deleteimg.removeAttribute("disabled");
 		parent.fraCommand.document.deleteimg.src="../images/delete.gif";
 	}
 }
@@ -805,10 +810,10 @@ function afSyokuzaiimg2(Flg,xKanrenUser,xTblFlg)
 		if (parent.fraCommand.document.syokuzaiimg)
 		{
 			if (Flg!='0') {
-				parent.fraCommand.document.syokuzaiimg.disabled=false;
+				parent.fraCommand.document.syokuzaiimg.removeAttribute("disabled");
 				parent.fraCommand.document.syokuzaiimg.src="../images/syokuzai_touroku.gif";
 			}else{
-				parent.fraCommand.document.syokuzaiimg.disabled=true;
+				parent.fraCommand.document.syokuzaiimg.setAttribute("disabled", true);
 				parent.fraCommand.document.syokuzaiimg.src="../images/syokuzai_touroku_disable.gif";
 			}
 		}
@@ -817,7 +822,7 @@ function afSyokuzaiimg2(Flg,xKanrenUser,xTblFlg)
 function afFukusyaimg2(Flg)
 {
 	if (Flg=='1') {
-		parent.fraCommand.document.fukusyaimg.disabled=false;
+		parent.fraCommand.document.fukusyaimg.removeAttribute("disabled");
 		parent.fraCommand.document.fukusyaimg.src="../images/fukusya.gif";
 	}
 }
@@ -825,21 +830,21 @@ function afShinkiimg3(Flg,xKanrenUser,xTblFlg)
 {
 	//新規ﾓｰﾄﾞ
 	if (Flg=='0') {
-		parent.fraCommand.document.shinkiimg.disabled=true;
+		parent.fraCommand.document.shinkiimg.setAttribute("disabled", true);
 		parent.fraCommand.document.shinkiimg.src="../images/touroku_disable.gif";
 	//更新ﾓｰﾄﾞ
 	 } else if (Flg=='1') {
 		afDeleteimg3(Flg)
 		afSyokuzaiimg3(Flg,xKanrenUser,xTblFlg)
 		afFukusyaimg3(Flg)
-		parent.fraCommand.document.shinkiimg.disabled=true;
+		parent.fraCommand.document.shinkiimg.setAttribute("disabled", true);
 		parent.fraCommand.document.shinkiimg.src="../images/touroku_disable.gif";
 	}
 }
 function afDeleteimg3(Flg)
 {
 	if (Flg=='1') {
-		parent.fraCommand.document.deleteimg.disabled=true;
+		parent.fraCommand.document.deleteimg.setAttribute("disabled", true);
 		parent.fraCommand.document.deleteimg.src="../images/delete_disabled.gif";
 	}
 }
@@ -849,7 +854,7 @@ function afSyokuzaiimg3(Flg,xKanrenUser,xTblFlg)
 		cstr(SESSION("wk_ComType")) <> cstr(CON_MAKERKBN) then%>
 			if (parent.fraCommand.document.syokuzaiimg)
 			{
-				parent.fraCommand.document.syokuzaiimg.disabled=true;
+				parent.fraCommand.document.syokuzaiimg.setAttribute("disabled", true);
 				parent.fraCommand.document.syokuzaiimg.src="../images/syokuzai_touroku_disable.gif";
 			}		
 	<%end if%>
@@ -857,20 +862,20 @@ function afSyokuzaiimg3(Flg,xKanrenUser,xTblFlg)
 function afFukusyaimg3(Flg)
 {
 	if (Flg=='1') {
-		parent.fraCommand.document.fukusyaimg.disabled=true;
+		parent.fraCommand.document.fukusyaimg.setAttribute("disabled", true);
 		parent.fraCommand.document.fukusyaimg.src="../images/fukusya_disable.gif";
 	}
 }
 
 function afModoruRecimgDisabled()
 {
-	parent.fraCommand.document.modoruRecimg.disabled=true;
+	parent.fraCommand.document.modoruRecimg.setAttribute("disabled", true);
 	parent.fraCommand.document.modoruRecimg.src="../images/modoruRec_disable.gif";
 }
 function afModoruRecimgDisp(Flg)
 {
 	if (Flg != '2') {
-		parent.fraCommand.document.modoruRecimg.disabled=false;
+		parent.fraCommand.document.modoruRecimg.removeAttribute("disabled");
 		parent.fraCommand.document.modoruRecimg.src="../images/modoruRec.gif";
 	}
 }
