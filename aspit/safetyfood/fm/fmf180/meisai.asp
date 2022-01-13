@@ -2,15 +2,15 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　: meisai.asp
-'*  版数　　　　: 001
-'*  機能概要　　: 明細画面表示
-'*  備考　　　　:
-'*  更新履歴　　: 2010/10/14 Ver 001 新規作成  by 神田
-'*				: 2012/02/10 Rev 12.2.10  関連有無の条件にASPIT使用期間を追加 by 酒匂
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 明細画面表示
+'*  備考        :
+'*  更新履歴    : 2010/10/14 Ver 001 新規作成  by 神田
+'*              : 2012/02/10 Rev 12.2.10  関連有無の条件にASPIT使用期間を追加 by 酒匂
 '*              : 2014/06/27 Rev 14.6.27 カレンダー追加  by 樋野
 '*              : Rev 15.5.13 商品関連は、M_FDB商品情報_商品基本他 も存在して商品関連有りとする様修正 by tamura
 '*              : Rev 16.7.21 上記修正は、M_FDB商品関連_企業 には不要な条件であったため修正 by 土井
+'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 
 '************************************************************************
@@ -1173,15 +1173,23 @@ end sub
 <%
 Sub asFdbWindowJavascript()
 '************************************************************************
-'*  関数名　　: Sub asFdbWindowJavascript() 
-'*  版数　　　: 001
-'*  機能概要　: JavaScript関数呼び出し
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2010/10/14 Ver 001 新規作成  by 神田
+'*  関数名      : Sub asFdbWindowJavascript() 
+'*  機能概要    : JavaScript関数呼び出し
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2010/10/14 Ver 001 新規作成  by 神田
+'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
-    
+
+Dim xUserAgent
+Dim xWidth
+    xUserAgent = LCase(Request.ServerVariables("HTTP_USER_AGENT"))
+    If InStr(xUserAgent, "msie") > 0 Or InStr(xUserAgent, "trident") > 0 Then
+        xWidth = "1010"
+    Else
+        xWidth = "1050"
+    End If
+
 %>
 
 <script language="JavaScript">
@@ -1214,7 +1222,7 @@ var xPrmSelectKigyoCd
 	     + "&hidKigyoShokuCd=" + xPrmShokuzaiCd + "&hidKigyoShokuNm=" + xPrmShokuzaiNm
 
 	url = 'defaultkanren.asp?' + xPrm
-	option = 'width=1010,height=685,'
+	option = 'width=<%=xWidth%>,height=685,'
 	option = option + 'status=yes,location=no,resizable=yes,scrollbar=no'
 	apFdbWin = window.open(url,'FdbdWin',option)
 	apFdbWin.moveTo(0,0);
