@@ -498,7 +498,7 @@ function afIsEnabled(obj) {
 //åüçıé¿çs
 function afSearch()
 {
-    if (afIsEnabled(document.imgKensaku)==false){return;}
+    if (afIsEnabled(parent.fraCommand.imgPreview)==false){return;}
 
 	if (frmSearch.selTenpo[0].selected==true){
 		if (frmSearch.selTenpo.length<=1){

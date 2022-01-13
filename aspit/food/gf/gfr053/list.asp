@@ -442,7 +442,7 @@ function afIsEnabled(obj) {
 //検索実行
 function afSearch()
 {
-    if (afIsEnabled(document.imgKensaku)==false){return;}
+    if (afIsEnabled(parent.fraCommand.imgPreview)==false){return;}
 
 	//対象日付(From)の妥当性チェック
 	if (asChkDate(frmSearch.selYearFrom,frmSearch.selMonthFrom,frmSearch.selDayFrom)==false){return;}
