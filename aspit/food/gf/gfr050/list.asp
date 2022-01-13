@@ -420,7 +420,7 @@ function afGetYoubi_To()
 //検索実行
 function afSearch()
 {
-    if (parent.fraCommand.afIsEnabled(document.imgKensaku)==false){return;}
+    if (parent.fraCommand.afIsEnabled(parent.fraCommand.imgPreview)==false){return;}
 
 	//対象日付(From)の妥当性チェック
 	if (asChkDate(frmSearch.selYearFrom,frmSearch.selMonthFrom,frmSearch.selDayFrom)==false){return;}
