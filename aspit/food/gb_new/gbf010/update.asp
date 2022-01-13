@@ -133,7 +133,7 @@ function afChkDate(xYearCtlNm,xMonthCtlNm,xDayCtlNm)
 	chkMonth = xDate.getMonth();
 	if (xMonth-1 != chkMonth){
 		alert("“ú•t‚Ìİ’è‚ªŒë‚Á‚Ä‚¢‚Ü‚·");
-		if(parent.fraCommand.afIsEnabled(document.xDayCtlNm)){
+		if(parent.fraCommand.afIsEnabled(xDayCtlNm)){
 			xDayCtlNm.focus();
 		}
 		return false;
