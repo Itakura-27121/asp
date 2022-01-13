@@ -1799,22 +1799,22 @@ function ajDisable(){
 	case BUTTON_BACK
 	'最後のページのときの処理
 %>
-	frmChgPage.btnBack.disabled=true;
+	frmChgPage.btnBack.setAttribute("disabled", true);
 <%
 	case BUTTON_BOTH
 	'途中のページのときの処理
 %>
-	frmChgPage.btnBack.disabled=true;
-	frmChgPage.btnNext.disabled=true;
+	frmChgPage.btnBack.setAttribute("disabled", true);
+	frmChgPage.btnNext.setAttribute("disabled", true);
 <%
 	case BUTTON_NEXT
 	'最初のページのときの処理
 %>
-	frmChgPage.btnNext.disabled=true;
+	frmChgPage.btnNext.setAttribute("disabled", true);
 <%
 	end select
 %>
-	frmChgPage.selPage.disabled=true;
+	frmChgPage.selPage.setAttribute("disabled", true);
 }
 //-->
 </script>
