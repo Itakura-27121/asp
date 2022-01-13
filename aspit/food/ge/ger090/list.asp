@@ -8,6 +8,7 @@
 '*  更新履歴　	 : 2001/12/19 Ver 001 版数を001とする  by にしむら
 '*                : 2007/02/22 Ver 7.2.22 ボタンdisabled制御追加  by 飯塚
 '*                : 2010/03/23 Rev 10.4.6 FCｼﾞｰ/ｻﾞｰ/SVR機能対応、閉店店舗対応、SVF対応	by tamura
+'*  　　　　      : Rev 22.1.5 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 川上
 '************************************************************************
 %>
 <%
@@ -46,13 +47,15 @@ function asWindowChk()
 //検索
 function afSearch()
 {
-	//プレビューボタンdisabled
-	parent.fraCommand.asDisablePreviewButton();
+    if (parent.fraCommand.afIsEnabled(parent.fraCommand.document.imgKensaku)) {
+        //プレビューボタンdisabled
+        parent.fraCommand.asDisablePreviewButton();
 
-var xDate
-	frmSearch.action="keisai.asp";
-	frmSearch.submit();
-	frmSearch.action="javascript:void(0);";
+        var xDate
+        frmSearch.action="keisai.asp";
+        frmSearch.submit();
+        frmSearch.action="javascript:void(0);";
+    }
 }
 
 //店舗検索ボタン押下時処理
