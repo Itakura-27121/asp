@@ -13,6 +13,7 @@
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　	 : 2006/02/16 Ver 001 版数を001とする  by 山村
+'*                : Rev 22.1.7 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 横尾
 '************************************************************************
 %>
 
@@ -24,15 +25,18 @@
 <script Language="JavaScript">
 <!--
 history.forward();	//ブラウザの戻るボタンを無効化
-
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
 //コマンドボタン動作処理
 function imgKoushin1(){
-	if (imgKoushin.disabled==false){
+    if (afIsEnabled(document.imgKoushin)){
 		document.imgKoushin.src="../images/koushin_on.gif";}
 }
 function imgKoushin2(){
-	if (imgKoushin.disabled==false){
-		document.imgKoushin.src="../images/koushin.gif";}
+    if (afIsEnabled(document.imgKoushin)){
+        document.imgKoushin.src="../images/koushin.gif";}
 }
 function imgMenu1(){
 	document.imgMenu.src="../images/menu_on.gif";

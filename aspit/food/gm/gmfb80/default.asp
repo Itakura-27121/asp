@@ -13,11 +13,12 @@
 '*  機能概要		: フレーム
 '*  備考			:
 '*  更新履歴　　	: 2005/03/11 Ver 001 版数を001とする  by 元野
+'*                  : Rev 22.1.12 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 横尾
 '************************************************************************
 %>
 
 <html>
-<!-- Revision 5.3.11 -->
+<!-- Revision 22.1.12 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

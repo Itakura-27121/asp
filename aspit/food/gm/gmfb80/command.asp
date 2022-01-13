@@ -13,6 +13,7 @@
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　  : 2005/03/03 Ver 001 版数を001とする  by 元野
+'*                : Rev 22.1.12 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 横尾
 '************************************************************************
 %>
 
@@ -26,15 +27,23 @@
 
 //ブラウザの戻るボタンを無効化
 history.forward();
-
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) 
+{
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
 //コマンドボタン動作処理
 function afKensakuimg1()
 {
-document.imgKensaku.src="../images/kensakukaishi_on.gif";
+    if (afIsEnabled(document.imgKensaku)) {
+        document.imgKensaku.src="../images/kensakukaishi_on.gif";
+    }
 }
 function afKensakuimg2()
 {
-document.imgKensaku.src="../images/kensakukaishi.gif";
+    if (afIsEnabled(document.imgKensaku)) {
+        document.imgKensaku.src="../images/kensakukaishi.gif";
+    }
 }
 function afMenuimg1()
 {
@@ -92,27 +101,44 @@ function asChkDate()
 //検索開始
 function KensakuKaishi()
 {
-	parent.fraCommand.document.frmSend.hidHyoujikensu.value = parent.fraList.document.frmSearch.selHyoujiKensuList.value
-	var apstrFrom = afFormat_Date(parent.fraList.document.frmSearch.TaishoFrom_Year.value,parent.fraList.document.frmSearch.TaishoFrom_Month.value,parent.fraList.document.frmSearch.TaishoFrom_Day.value); 
-	var apstrTo = afFormat_Date(parent.fraList.document.frmSearch.TaishoTo_Year.value,parent.fraList.document.frmSearch.TaishoTo_Month.value,parent.fraList.document.frmSearch.TaishoTo_Day.value); 
-	parent.fraCommand.document.frmSend.hidTaishoFrom.value = apstrFrom;
-	parent.fraCommand.document.frmSend.hidTaishoTo.value = apstrTo;
+    if (afIsEnabled(document.imgKensaku)) {
+        if(asChkDate()){
 
-	parent.fraCommand.document.frmSend.hidJCenter.value =parent.fraList.document.frmSearch.selCenterList.value
-	parent.fraCommand.document.frmSend.hidJPattern.value =parent.fraList.document.frmSearch.selPatternList.value
+            asDisableButtons();
+
+            parent.fraCommand.document.frmSend.hidHyoujikensu.value = parent.fraList.document.frmSearch.selHyoujiKensuList.value
+            var apstrFrom = afFormat_Date(parent.fraList.document.frmSearch.TaishoFrom_Year.value,parent.fraList.document.frmSearch.TaishoFrom_Month.value,parent.fraList.document.frmSearch.TaishoFrom_Day.value); 
+            var apstrTo = afFormat_Date(parent.fraList.document.frmSearch.TaishoTo_Year.value,parent.fraList.document.frmSearch.TaishoTo_Month.value,parent.fraList.document.frmSearch.TaishoTo_Day.value); 
+            parent.fraCommand.document.frmSend.hidTaishoFrom.value = apstrFrom;
+            parent.fraCommand.document.frmSend.hidTaishoTo.value = apstrTo;
+
+            parent.fraCommand.document.frmSend.hidJCenter.value =parent.fraList.document.frmSearch.selCenterList.value
+            parent.fraCommand.document.frmSend.hidJPattern.value =parent.fraList.document.frmSearch.selPatternList.value
 
 
-	if(parent.fraList.document.frmSearch.rdoJoken[0].checked==true){ 
-		//配送
-		parent.fraList.document.frmSearch.action="meisai.asp";
-	}else{
-		//締時間
-		parent.fraList.document.frmSearch.action="meisai_shime.asp";
-	}
-
-	parent.fraList.document.frmSearch.submit();
+            if(parent.fraList.document.frmSearch.rdoJoken[0].checked==true){ 
+                //配送
+                parent.fraList.document.frmSearch.action="meisai.asp";
+            }else{
+                //締時間
+                parent.fraList.document.frmSearch.action="meisai_shime.asp";
+            }
+            parent.fraList.document.frmSearch.submit();
+        }
+    }
 }
-
+//検索ボタン有効化
+function asEnableButtons()
+{
+    imgKensaku.removeAttribute("disabled");
+    imgKensaku.src="../images/kensakukaishi.gif";
+}
+//検索ボタン無効化
+function asDisableButtons()
+{
+    imgKensaku.setAttribute("disabled", true);
+    imgKensaku.src="../images/kensakukaishi_disable.gif";
+}
 //入力部初期表示
 function asMKHTML_Nyuryoku()
 {
@@ -193,7 +219,7 @@ function asWindowClose()
 		<tr>
 			<!--検索ボタン(使用可)-->
 			<td NOWRAP ALIGN="center"><a href="#" target="_self" onMouseOver="afKensakuimg1()" onMouseOut="afKensakuimg2()">
-			<img SRC="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="if(asChkDate()){KensakuKaishi();}" border="0" WIDTH="90" HEIGHT="18"></td></a>
+			<img SRC="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="KensakuKaishi();" border="0" WIDTH="90" HEIGHT="18"></td></a>
 		</tr>
 			<tr>
 				<!--閉じるボタン(使用可)-->

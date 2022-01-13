@@ -13,6 +13,7 @@
 '*  機能概要　　　: 明細画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2005/03/03 Ver 001 版数を001とする  by 元野
+'*                : Rev 22.1.12 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 横尾
 '************************************************************************
 
 	Dim aglngRcdNum					'レコードナンバー
@@ -67,7 +68,10 @@
 
 //ブラウザの戻るボタンを無効化
 history.forward();
-
+// ボタン有効化
+function asEnableButtons() {
+   parent.fraCommand.asEnableButtons();
+}
 //ページボタン押下時の更新確認メッセージ
 function afNextUpdateMsg()
 {
@@ -465,6 +469,11 @@ Sub asKekkaTbl()
 	xYasumi(0)="休日"
 	xYasumi(1)="　"
 %>
+<script language="javascript">
+<!--
+    asEnableButtons();
+    //-->
+</script>
 	<table WIDTH="600px" height="26px" ALIGN="center" BORDER="1" CELLSPACING="1" CELLPADDING="2" bgcolor="<% = MASTER_TABLE_FIELD %>" bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>" bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
 		<tr>
 			<td noWrap width="10%" height="26px" bgcolor="<% = MASTER_TABLE_TITLE %>" ALIGN="center">
@@ -568,7 +577,14 @@ sub asMessageHTML(MsgCd)
 	end select
 	'HTML作成
 	
-	%>	
+%>
+<script language="javascript">
+<!--
+    asEnableButtons();
+    //-->
+</script>
+<%
+%>	
 	<body>
 	<center>
 	<table border="0" cellspacing="0" cellpadding="0" align="center" height="100%" width="100%">

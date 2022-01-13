@@ -13,6 +13,7 @@
 '*  機能概要　　　: メイン画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　	 : 2006/02/16 Ver 001 版数を001とする  by 山村
+'*                : Rev 22.1.7 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 横尾
 '************************************************************************
 '変数
 Dim apSonekiMData()
@@ -234,9 +235,14 @@ Dim apstrMsg
 <link rel="StyleSheet" type="text/css" href="<% = Master_StyleSheet %>">
 <script Language="JavaScript">
 <!--
-	history.forward();
+    history.forward();
+    //ボタンが有効か否かの判定
+    function afIsEnabled(obj) {
+        return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+    }
+
 	parent.fraCommand.imgKoushin.src="../images/koushin_disable.gif";
-	parent.fraCommand.imgKoushin.disabled=true;
+	parent.fraCommand.imgKoushin.setAttribute("disabled", true);
 //-->
 </script>
 </head>

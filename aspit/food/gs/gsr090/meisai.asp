@@ -23,6 +23,7 @@
 '*　　　　　　　　　: 2010/12/21 Rev 10.12.21 仕入先別、店舗/仕入先別出力を追加　by 神田
 '*					: 2012/12/25 Rev 12.12.25 帳票のポップアップ機能追加　by 渡邉
 '*					: 2018/09/18 Rev 12.12.20 No.18_037 レスポンス改善(s-867)　by 松尾み
+'*                  : Rev 22.1.8 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 横尾
 '************************************************************************
 %>
 
@@ -37,8 +38,19 @@
 <script Language="JavaScript">
 <!--
 // ブラウザの戻るボタンを無効化
-history.forward();
--->
+    history.forward();
+// ボタン有効化(ポップアップ表示時)
+function asOpenerEnableButtons()
+{
+    opener.parent.fraCommand.asEnableButtons();
+}
+// ボタン有効化
+function asEnableButtons()
+{
+    parent.fraCommand.asEnableButtons();        
+}
+
+//-->
 </script>
 <%
 Response.Buffer = TRUE 
@@ -338,26 +350,28 @@ On Error Resume Next
 	Call csClsPGSTATUS()
 '☆☆☆　Satus表示　☆☆☆☆
 	
-%>
-<script language="javascript">
-<!--
-<%
-	if apstrReqPop <> 1 then
-%>
-		parent.fraCommand.asEnablePreviewButton();
-<%
-	End if
-%>	
-//-->
-</script>
-<%
+
 	
 	'帳票表示HTMLの生成
 	If bRunSuccess Then
 		if apstrReqPop = 1 then
 			Call SendActiveXHTML_PDF(True, "opener.parent.fraCommand.afPreview_Pop(1);")
+%>
+<script language="javascript">
+<!--
+    asOpenerEnableButtons();
+    //-->
+</script>
+<%
 		ELSE
 			Call SendActiveXHTML_PDF(False, "parent.fraCommand.afPreview(1);")
+ %>
+<script language="javascript">
+<!--
+    asEnableButtons();
+    //-->
+</script>
+<%
 		End if
 	Else
 		Call SendRunReportError()
@@ -1309,6 +1323,15 @@ Dim apstrMsg
 	Call csClsPGSTATUS()
 '☆☆☆　Satus表示　☆☆☆☆
 
+%>
+<script language="javascript">
+<!--
+    asEnableButtons();
+
+//-->
+</script>
+<%
+
 	Select Case apintMsgCd
 	Case 0
 		apstrMsg = "検索データはありませんでした"
@@ -1320,15 +1343,18 @@ Dim apstrMsg
 	
 %>
 <%if apstrReqPop <> 1 then %>
-<body onload="parent.fraCommand.asEnablePreviewButton();">
+<body onload="parent.fraCommand.asEnableButtons();">
 <%End if  %>
-	<table WIDTH="100%" HEIGHT="100%" ALIGN="center" BORDER="0" CELLSPACING="0" CELLPADDING="0"
-	<tr>
-		<td NOWRAP ALIGN="center">
-			<font color="red"><strong><%=apstrMsg%></strong></font><!--<%=apintMsgCd%>-->
-		</td>
-	</tr>
-	</table>
+<%if apstrReqPop <> 0 then %>
+<body onload="opener.parent.fraCommand.asEnableButtons();">
+<%End if  %>
+    <table WIDTH="100%" HEIGHT="100%" ALIGN="center" BORDER="0" CELLSPACING="0" CELLPADDING="0"
+    <tr>
+        <td NOWRAP ALIGN="center">
+	        <font color="red"><strong><%=apstrMsg%></strong></font><!--<%=apintMsgCd%>-->
+        </td>
+    </tr>
+    </table>
 </body>
 <!-- <% =Err.Number %> : <% =Err.Description %> -->
 </html>

@@ -16,10 +16,11 @@
 '*  更新履歴　	  : 2008/07/02 Rev 8.7.2 新規作成  by M.Iiduka
 '*  更新履歴  　　: 2009/03/26 Rev 9.3.26 Key違反になるﾊﾞｸﾞ対応　by 大庭
 '*                : Rev 19.3.29 【保守対応】タイムアウト対応(LOOP JOIN) by tamura
+'*                : Rev 22.1.7 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 横尾
 '************************************************************************
 %>
 <html>
-<!-- Revision 19.3.29 -->
+<!-- Revision 22.1.7 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
