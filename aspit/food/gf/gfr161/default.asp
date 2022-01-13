@@ -1,22 +1,22 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
+<!-- Revision 22.1.11 -->
+<%
+'************************************************************************
+'*  ファイル名  : default.asp
+'*  機能概要    : 「小口現金出納帳」・初期アクセスファイル(FCジー)
+'*  備考        : 
+'*  更新履歴    : 2010/03/26 Ver 001 新規作成 by 鈴木
+'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'************************************************************************
+%>
 <%
 '************************************************************************
 ' INCLUDE 
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
-<%
-'************************************************************************
-'*  ファイル名	: default.asp
-'*  版数		: 001
-'*  機能概要	: FCｼﾞｰ機能
-'*  備考		: 
-'*  更新履歴	: 2010/03/26 Ver 001 新規作成 by 鈴木
-'************************************************************************
-%>
 <html>
-<!-- Revision 10.3.26 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" content="text/html; charset=x-sjis">
 <meta name="GENERATOR" content="Microsoft Visual Studio 6.0">
@@ -47,7 +47,7 @@ Sub asMain()
 
 %>
 <frameset rows="168px,*" frameborder="YES" border="1" framespacing="1" cols="*">
-<frameset cols="*,445px,120px" frameborder="YES" border="1" framespacing="1" rows="*">
+<frameset cols="*,455px,120px" frameborder="YES" border="1" framespacing="1" rows="*">
 	<frame name="fraTitle" src="../gfr160/title.asp" scrolling="no" marginheight="5px" marginwidth="5px">
 	<frame name="fraKensaku" src="kensaku.asp" scrolling="no" marginheight="5px" marginwidth="5px">
 	<frame name="fraCommand" src="../gfr160/command.asp" scrolling="no" marginheight="5px" marginwidth="5px">
