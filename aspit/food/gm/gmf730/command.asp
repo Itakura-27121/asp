@@ -3,11 +3,11 @@
 <%
 '************************************************************************
 '*  ファイル名　  : command.asp
-'*  版数　　　　　: 1.0.0
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2000/12/17 Ver 1.0.0 版数を001とする  by 志藤
 '*				  : 2007/09/03 Rev 7.9.3 2重ｸﾘｯｸ防止追加  by 田村
+'*				  : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -24,28 +24,32 @@
 <link rel="StyleSheet" type="text/css" href="<% = Master_StyleSheet %>">
 <script Language="JavaScript">
 <!--
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
 //コマンドボタン動作処理
 function imgKensaku1()
 {
-	if (imgKensaku.disabled==false){
+    if (afIsEnabled(document.imgKensaku)){
 		document.imgKensaku.src="../images/kensakukaishi_on.gif";
 	}
 }
 function imgKensaku2()
 {
-	if (imgKensaku.disabled==false){
+    if (afIsEnabled(document.imgKensaku)){
 		document.imgKensaku.src="../images/kensakukaishi.gif";
 	}
 }
 function imgKoushin1()
 {
-	if (imgKoushin.disabled==false){
+    if (afIsEnabled(document.imgKoushin)){
 		document.imgKoushin.src="../images/koushin_on.gif";
 	}
 }
 function imgKoushin2()
 {
-	if (imgKoushin.disabled==false){
+    if (afIsEnabled(document.imgKoushin)){
 		document.imgKoushin.src="../images/koushin.gif";
 	}
 }
@@ -68,21 +72,21 @@ function imgTop2()
 }
 function imgKensakuDisableF()
 {
-	parent.fraCommand.imgKensaku.disabled=false;
+    parent.fraCommand.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
 }
 function imgKensakuKoushinDisableT()
 {
-	parent.fraCommand.imgKensaku.disabled=true;
+    parent.fraCommand.imgKensaku.setAttribute("disabled", true);
 	parent.fraCommand.imgKensaku.src="../images/kensakukaishi_disable.gif";
-	parent.fraCommand.imgKoushin.disabled=true;
+	parent.fraCommand.imgKoushin.setAttribute("disabled", true);
 	parent.fraCommand.imgKoushin.src="../images/koushin_disable.gif";
 }
 function imgKensakuKoushinDisableF()
 {
-	parent.fraCommand.imgKensaku.disabled=false;
+    parent.fraCommand.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
-	parent.fraCommand.imgKoushin.disabled=false;
+	parent.fraCommand.imgKoushin.removeAttribute("disabled");
 	parent.fraCommand.imgKoushin.src="../images/koushin.gif";
 }
 //プログラム終了確認
@@ -90,6 +94,14 @@ function afAskEnd()
 {
 	<% csAskEnd "顧客分析設定マスタ" %>
 	return true;
+}
+//データ検索開始
+function KensakuKaishi()
+{
+    if (afIsEnabled(document.imgKensaku)) {
+        imgKensakuKoushinDisableT();
+        parent.fraSearch.frmSearch.submit();
+    }
 }
 //データ更新開始
 function KoushinKaishi()
@@ -109,7 +121,7 @@ function KoushinKaishi()
 	<tr>
 		<td align="center" NOWRAP>
 			<a href="#" target="_self" onMouseOver="imgKensaku1()" onMouseOut="imgKensaku2()">
-			<img SRC="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="imgKensakuKoushinDisableT();parent.fraSearch.frmSearch.submit();" border="0" WIDTH="90" HEIGHT="18"></a>
+			<img SRC="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="KensakuKaishi();" border="0" WIDTH="90" HEIGHT="18"></a>
 		</td>
 	</tr>
 	<tr>

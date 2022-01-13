@@ -9,11 +9,11 @@
 <%
 '************************************************************************
 '*  ファイル名	: command.asp
-'*  版数			: 001
 '*  機能概要		: コマンドフレームを表示
 '*  備考			:
 '*  更新履歴		: 2001/12/07 Ver 001 版数を001とする  by 山村
-'*  更新履歴		: 2009/02/26 Rev 9.2.26 登録状況ﾀﾞｳﾝﾄｰﾄﾞ機能追加(ｲｰﾄｱﾝﾄﾞ様対応)  by 土井
+'*  　　　　		: 2009/02/26 Rev 9.2.26 登録状況ﾀﾞｳﾝﾄｰﾄﾞ機能追加(ｲｰﾄｱﾝﾄﾞ様対応)  by 土井
+'*  　　　　		: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
@@ -26,16 +26,21 @@
 //ブラウザの戻るボタンを無効化
 history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function imgKensaku1()
 {
-	if (document.imgKensaku.disabled==false) {
+    if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/kensakukaishi_on.gif";
 	}
 }
 function imgKensaku2()
 {
-	if (document.imgKensaku.disabled==false) {
+    if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/kensakukaishi.gif";
 	}
 }
@@ -73,23 +78,27 @@ document.imgClose.src="../images/tojiru.gif";
 }
 function imgDownLoad1()
 {
-	if (document.imgDownLoad.disabled==false) {
+    if (afIsEnabled(document.imgDownLoad)) {
 		document.imgDownLoad.src="../images/download_on.gif";
 	}
 }
 function imgDownLoad2()
 {
-	if (document.imgDownLoad.disabled==false) {
+    if (afIsEnabled(document.imgDownLoad)) {
 		document.imgDownLoad.src="../images/download.gif";
 	}
 }
 function imgUpLoad1()
 {
-document.imgUpLoad.src="../images/upload_on.gif";
+    if (afIsEnabled(document.imgUpLoad)) {
+        document.imgUpLoad.src="../images/upload_on.gif";
+    }
 }
 function imgUpLoad2()
 {
-document.imgUpLoad.src="../images/upload.gif";
+    if (afIsEnabled(document.imgUpLoad)) {
+        document.imgUpLoad.src="../images/upload.gif";
+    }
 }
 function imgKakunin1()
 {
@@ -121,13 +130,15 @@ function afAskEnd()
 //検索
 function asSearch()
 {
-	asDisableButton();
-	if (parent.fraSearch.afChkSearch() == false){
-		document.imgKensaku.disabled = false;
-		return false;
-	}
-	parent.fraSearch.asjSetCookie();
-	return true;
+    if (afIsEnabled(document.imgKensaku)) {
+        asDisableButton();
+        if (parent.fraSearch.afChkSearch() == false){
+            document.imgKensaku.removeAttribute("disabled");
+            return false;
+        }
+        parent.fraSearch.asjSetCookie();
+        return true;
+    }
 }
 
 function asDownLoad()
@@ -135,6 +146,15 @@ function asDownLoad()
 	parent.fraList.frmChgPage.DownLoadFlg.value=1;
 	parent.fraList.frmChgPage.submit();
 	parent.fraList.frmChgPage.DownLoadFlg.value=0;
+}
+
+function asUpLoad()
+{
+    if (afIsEnabled(document.imgUpLoad)) {
+        imgUpLoad.setAttribute("disabled", true);
+        imgUpLoad.src="../images/upload_disable.gif";
+        frmUpLoad.submit();
+    }
 }
 
 var subWin;
@@ -183,9 +203,9 @@ function asTJDownLoadSubWin()
 
 //検索時、検索ボタンとダウンロードボタンを押下不可とする
 function asDisableButton() {
-	document.imgKensaku.disabled = true;
+    document.imgKensaku.setAttribute("disabled", true);
 	document.imgKensaku.src="../images/kensakukaishi_disable.gif";
-	document.imgDownLoad.disabled = true;
+	document.imgDownLoad.setAttribute("disabled", true);
 	document.imgDownLoad.src="../images/download_disable.gif";
 }
 
@@ -223,7 +243,7 @@ function asDisableButton() {
 			<!--アップロードボタン(使用可)-->
 			<tr><td align="center" NOWRAP>
 				<a href="#" target="_self" onMouseOver="imgUpLoad1()" onMouseOut="imgUpLoad2()">
-				<img SRC="../images/upload.gif" name="imgUpLoad" alt="ｱｯﾌﾟﾛｰﾄﾞ" onclick="frmUpLoad.submit();" border="0" WIDTH="90" HEIGHT="18"></a></td></tr>
+				<img SRC="../images/upload.gif" name="imgUpLoad" alt="ｱｯﾌﾟﾛｰﾄﾞ" onclick="asUpLoad();" border="0" WIDTH="90" HEIGHT="18"></a></td></tr>
 			<% if cstr(Session("WK_ComType")) <> CON_SIIRE then %>
 			<!--Rev 9.2.26 登録状況ダウンロードボタン(使用可)-->
 			<tr><td align="center" NOWRAP>
