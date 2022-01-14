@@ -92,20 +92,27 @@ function asOnClickSearch()
     
     if(parent.fraList.afTaishobiChk()){
         if (afIsEnabled(document.imgKensaku)) {
-            imgKensaku.setAttribute("disabled", true);
-            imgKensaku.src="../images/kensakukaishi_disable.gif";
             
+            asDisableButtons();
             asCloseSubwin();
             parent.fraList.document.frmSearch.submit();
         }
     }
-    else{
-        imgKensaku.removeAttribute("disabled");
-        imgKensaku.src="../images/kensakukaishi.gif";
-    }
     
 }
--->
+//検索ボタン有効化
+function asEnableButtons()
+{
+    imgKensaku.removeAttribute("disabled");
+    imgKensaku.src="../images/kensakukaishi.gif";
+}
+//検索ボタン無効化
+function asDisableButtons()
+{
+    imgKensaku.setAttribute("disabled", true);
+    imgKensaku.src="../images/kensakukaishi_disable.gif";
+}
+//-->
 </script>
 
 </head>
