@@ -385,7 +385,7 @@ function asWindowChk()
 //-->
 </script>
 
-<body onunload="asWindowChk();CommandRedrawOK();"onload="frmIchiran.hidOldKensu.value=frmIchiran.selPage.value;">
+<body onunload="asWindowChk();"onload="frmIchiran.hidOldKensu.value=frmIchiran.selPage.value;CommandRedrawOK();">
 	<form action="meisai.asp" method="post" name="frmIchiran" target="fraMeisai" onsubmit="return false">
 	<table ALIGN="center" BORDER="0" CELLSPACING="0" CELLPADDING="0">
 	<tr height="21px">
