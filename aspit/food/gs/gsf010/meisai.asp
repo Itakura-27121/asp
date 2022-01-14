@@ -8,6 +8,7 @@
 '*	更新履歴	: 2000/12/20 Ver 001 版数を001とする  by 中本
 '*				: 2010/08/11 Rev 10.8.11 配送部門ログイン時のバグ修正　by 土井
 '*				: Rev 12.6.28  返品伝票は発注数量、出荷数量、店舗仕入金額がマイナスになるように修正 by 吉村
+'*              : Rev 22.1.14 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 横尾
 '************************************************************************
 %>
 <%
@@ -469,7 +470,7 @@ Sub asKekkaTbl()
 	DIm apstrColor
 	
 %>
-
+ <body onload="parent.fraCommand.asEnableButtons();">
 	<table WIDTH="1300px" ALIGN="center" BORDER="1" CELLSPACING="1" CELLPADDING="2" bordercolor=<% = PURCHASE_TABLE_BORDERCOLOR %> 
 	bordercolordark=<% = PURCHASE_TABLE_BORDERCOLORDARK %> bordercolorlight=<% = PURCHASE_TABLE_BORDERCOLORLIGHT %>>
 		<tr height="15px">
@@ -511,6 +512,7 @@ Sub asKekkaTbl()
 			</tr>
 <%		next%>
 	</table>
+  </body>
 
 	</FORM>
 <%
@@ -531,7 +533,7 @@ Sub asNullHTML()
 
 	'HTML作成
 	%>
-	<body>
+	<body onload="parent.fraCommand.asEnableButtons();">
 	
 	<center>
 	<table BORDER="0" CELLSPACING="0" CELLPADDING="0" align="center" height="100%" width="100%">
@@ -561,7 +563,7 @@ Sub asErrorHTML()
 
 	'HTML作成
 %>
-	<body>
+	<body onload="parent.fraCommand.asEnableButtons();">
 
 	<center>
 	<table BORDER="0" CELLSPACING="0" CELLPADDING="0" align="center" height="100%" width="100%">
