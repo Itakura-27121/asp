@@ -71,8 +71,8 @@ function afUpdateMsg()
 		frmMeisai.hidUpFlg.value=2;
 		parent.fraKensaku.document.frmKensaku.hidUpFlg.value=0;
 	}
-	imgKoushin.setAttribute("disabled", true);
-	imgKoushin.src="../images/koushin_disable.gif";
+	parent.fraCommand.imgKoushin.setAttribute("disabled", true);
+	parent.fraCommand.imgKoushin.src="../images/koushin_disable.gif";
 	frmMeisai.submit();
 }
 

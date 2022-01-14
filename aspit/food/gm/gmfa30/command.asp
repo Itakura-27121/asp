@@ -13,6 +13,7 @@
 '*  備考        :
 '*  更新履歴    : 2004/01/23 Ver 001 版数を001とする  by 山村
 '*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
@@ -80,12 +81,21 @@ function afAskEnd() {
 	return true;
 }
 
-
 function afFrmInfo(xFlg) {
+    if (xFlg==0) {
+        if (afIsEnabled(document.imgKensaku)==false){
+            return;
+        }
+    }
+
 	if (afIsEnabled(document.imgKoushin)) {
 		if (parent.fraMeisai.frmMeisai.hidUpFlg.value==1){
 			if (confirm("更新後検索実行しますが、よろしいですか？")){
-				parent.fraMeisai.frmMeisai.hidPhase.value=98;
+			    parent.fraMeisai.frmMeisai.hidPhase.value=98;
+
+			    imgKensaku.setAttribute("disabled", true);
+			    imgKensaku.src="../images/kensakukaishi_disable.gif";
+
 				parent.fraMeisai.frmMeisai.submit();
 				return;}
 		}
@@ -110,6 +120,12 @@ function ajChkCopy()
 	parent.fraKensaku.frmCopy.submit();
 }
 
+function asOnClickKoushin() {
+    if (afIsEnabled(document.imgKoushin)) {
+        parent.fraMeisai.afUpdateMsg();
+    }
+}
+
 //-->
 </script>
 </head>
@@ -131,7 +147,7 @@ function ajChkCopy()
 		<!--更新ボタン(使用可)-->
 		<tr><td align="center" NOWRAP>
 			<a href="command.asp#" target="_self" onMouseOver="imgKoushin1()" onMouseOut="imgKoushin2()">
-			<img SRC="../images/koushin_disable.gif" name="imgKoushin" alt="更新" onclick="parent.fraMeisai.afUpdateMsg();" border="0" WIDTH="90" HEIGHT="18" disabled></a></td></tr>
+			<img SRC="../images/koushin_disable.gif" name="imgKoushin" alt="更新" onclick="asOnClickKoushin();" border="0" WIDTH="90" HEIGHT="18" disabled></a></td></tr>
 		<!--ﾒﾆｭｰに戻るボタン(使用可)-->
 		<tr><td align="center" NOWRAP>
 			<a href="command.asp#" target="_self" onMouseOver="imgMenu1()" onMouseOut="imgMenu2()">

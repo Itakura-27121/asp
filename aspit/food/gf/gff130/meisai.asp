@@ -27,8 +27,10 @@
 <script Language="JavaScript">
 <!--
     history.forward(); 
-    function CommandKakuteiOK()
+    function CommandRedrawOK()
     {
+        parent.fraCommand.kensakuimg.removeAttribute("disabled");
+        parent.fraCommand.kensakuimg.src="../images/kensakukaishi.gif";
         parent.fraCommand.kakuteiimg.removeAttribute("disabled");
         parent.fraCommand.kakuteiimg.src="../images/kakutei.gif";
     }
@@ -95,7 +97,7 @@ sub Main()
 %>
 <script language="javascript">
 <!--
-    CommandKakuteiOK();
+    CommandRedrawOK();
 //-->
 </script>
 <%
@@ -664,12 +666,11 @@ Sub asMsgHTML(apErrMsg)
 '*  備考　　　:
 '*  更新履歴　: 2008/03/06 Ver 8.3.6 新規作成 by 大庭
 '*  　　　　　: 2008/11/12 Ver 8.11.13 確定フラグ追加による修正 by 北原
-'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 
 	'HTML作成
 %>
-	<body onload="parent.fraList.frmListCommand.submit();CommandKakuteiOK();">
+	<body onload="parent.fraList.frmListCommand.submit();">
 
 	<center>
 	<table BORDER="0" CELLSPACING="0" CELLPADDING="0" align="center" height="80%" width="100%">

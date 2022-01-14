@@ -13,6 +13,7 @@
 '*  備考        :
 '*  更新履歴    : 2004/01/23 Ver 001 版数を001とする  by 山村
 '*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
@@ -36,6 +37,9 @@ function afUpdateMsg()
 		frmMeisai.hidPhase.value=99;
 	}
 	
+	parent.fraCommand.imgKoushin.setAttribute("disabled", true);
+	parent.fraCommand.imgKoushin.src="../images/koushin_disable.gif";
+
 	frmMeisai.submit();		
 	
 }
@@ -389,12 +393,12 @@ end function
 Sub asEditHTML()
 '************************************************************************
 '*  関数名　　: Sub asEditHTML() 
-'*  版数　　　: 001
 '*  機能概要　: 明細表示HTML文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2004/01/23 Ver 001 版数を001とする  by 山村
+'*  　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 Dim xIdx
 Dim xButtonNext
@@ -418,14 +422,14 @@ function ajCheck(pjKbn)
 {
 var jIdx;
 	if (frmMeisai.hidMeisaiCnt.value==0){
-		if (frmMeisai.chkSentaku.disabled==false){
+	    if (parent.fraCommand.afIsEnabled(frmMeisai.chkSentaku)){
 			if (pjKbn==1){
 				frmMeisai.chkSentaku.checked=true;}
 			else{
 				frmMeisai.chkSentaku.checked=false;}}}
 	else{
 		for (jIdx=0;jIdx<=frmMeisai.hidMeisaiCnt.value;jIdx++){
-			if (frmMeisai.chkSentaku[jIdx].disabled==false){
+		    if (parent.fraCommand.afIsEnabled(frmMeisai.chkSentaku[jIdx])){
 				if (pjKbn==1){
 					frmMeisai.chkSentaku[jIdx].checked=true;}
 				else{
