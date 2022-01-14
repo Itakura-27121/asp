@@ -454,9 +454,6 @@ function afSearch()
 
         //従業員コードの属性チェック
         if (asIsNumeric(frmSearch.txtSyainCd)==false){return;}
-        
-        //検索ボタンをdisabled
-        parent.fraCommand.document.imgKensaku.setAttribute("disabled", true);
 	
         /* Del Hayashida 検索条件の削除 2002/03/04
             if (frmSearch.radKensakuJyouken[1].checked==true){
@@ -466,6 +463,9 @@ function afSearch()
                     frmSearch.txtSyainCd.focus();
                     return;}
             }*/
+        
+        //検索ボタンをdisabled
+        parent.fraCommand.document.imgKensaku.setAttribute("disabled", true);
 
         //年月日
         frmSearch.hidNengappi.value = frmSearch.selYearFrom.value 
