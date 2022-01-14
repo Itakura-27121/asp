@@ -7,6 +7,7 @@
 '*  機能概要　　　: シフト変更申請入力の検索画面を作成
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/12/06 Ver 001 版数を001とする  by 田代
+'*  　　　　      : Rev 22.1.5 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 川上
 '************************************************************************
 %>
 <%
@@ -422,86 +423,89 @@ function afSearchSyain()
 //検索実行
 function afSearch()
 {
-	var xDateFr;
+    if (parent.fraCommand.afIsEnabled(parent.fraCommand.document.imgKensaku)) {
+        var xDateFr;
 	
-	xDateFr = frmSearch.selYearFrom.value + frmSearch.selMonthFrom.value + frmSearch.selDayFrom.value;
+        xDateFr = frmSearch.selYearFrom.value + frmSearch.selMonthFrom.value + frmSearch.selDayFrom.value;
 
-	//対象日付(From)の妥当性チェック
-	if (asChkDate(frmSearch.selYearFrom,frmSearch.selMonthFrom,frmSearch.selDayFrom)==false){return;}
+        //対象日付(From)の妥当性チェック
+        if (asChkDate(frmSearch.selYearFrom,frmSearch.selMonthFrom,frmSearch.selDayFrom)==false){return;}
 
-    //過去日は入力できない
-/*    if (eval(xDateFr) < eval(<%=Format(now,"yyyymmdd")%>)){
-		alert("過去日は指定出来ません");
-		frmSearch.selYearFrom.focus();
-		return false;
-	}
-*/
-	//検索条件が従業員か
-/* Del Hayashida 検索条件の削除 2002/03/04
-	if (frmSearch.radKensakuJyouken[1].checked==true){*/
-		//対象日付(To)の妥当性チェック
-		if (asChkDate(frmSearch.selYearTo,frmSearch.selMonthTo,frmSearch.selDayTo)==false){return;}
-		//指定範囲のチェック(範囲は1ヶ月以内)
-		if (afSysDateCompare()==false){return;}
-/*	}*/
+        //過去日は入力できない
+        /*    if (eval(xDateFr) < eval(<%=Format(now,"yyyymmdd")%>)){
+                alert("過去日は指定出来ません");
+                frmSearch.selYearFrom.focus();
+                return false;
+            }
+        */
+        //検索条件が従業員か
+        /* Del Hayashida 検索条件の削除 2002/03/04
+            if (frmSearch.radKensakuJyouken[1].checked==true){*/
+        //対象日付(To)の妥当性チェック
+        if (asChkDate(frmSearch.selYearTo,frmSearch.selMonthTo,frmSearch.selDayTo)==false){return;}
+        //指定範囲のチェック(範囲は1ヶ月以内)
+        if (afSysDateCompare()==false){return;}
+        /*	}*/
 	
-	//従業員をクリア
-	if (frmSearch.txtSyainCd.value == ""){
-		idSyainNm.innerText="";
-	}
+        //従業員をクリア
+        if (frmSearch.txtSyainCd.value == ""){
+            idSyainNm.innerText="";
+        }
 
-	//従業員コードの属性チェック
-	if (asIsNumeric(frmSearch.txtSyainCd)==false){return;}
+        //従業員コードの属性チェック
+        if (asIsNumeric(frmSearch.txtSyainCd)==false){return;}
+        
+        //検索ボタンをdisabled
+        parent.fraCommand.document.imgKensaku.setAttribute("disabled", true);
 	
-/* Del Hayashida 検索条件の削除 2002/03/04
-	if (frmSearch.radKensakuJyouken[1].checked==true){
-	//検索条件が従業員の場合、従業員コードの入力チェック
-		if (frmSearch.txtSyainCd.value==""){
-			alert("従業員コードを入力してください");
-			frmSearch.txtSyainCd.focus();
-			return;}
-	}*/
+        /* Del Hayashida 検索条件の削除 2002/03/04
+            if (frmSearch.radKensakuJyouken[1].checked==true){
+            //検索条件が従業員の場合、従業員コードの入力チェック
+                if (frmSearch.txtSyainCd.value==""){
+                    alert("従業員コードを入力してください");
+                    frmSearch.txtSyainCd.focus();
+                    return;}
+            }*/
 
-	//年月日
-	frmSearch.hidNengappi.value = frmSearch.selYearFrom.value 
-	    + "/" + frmSearch.selMonthFrom.value+ "/" + frmSearch.selDayFrom.value;	
-	//従業員コード
-	frmSearch.selSyainCd.value = frmSearch.txtSyainCd.value;											
-	//店舗コード
-	frmSearch.selTenpo.value = frmSearch.selTenpo.value;	
-	//従業員名
-	frmSearch.hidSyainNm.value = "";							
-	//勤務区分
-	/* 勤務区分の変更にともなう修正 Hayashida 2002/03/04 
-	frmSearch.selKinmuKbn.value = "3";*/							
-	frmSearch.selKinmuKbn.value = "2";							
-	//店舗コード
-	frmSearch.selTenpoCd.value = frmSearch.selTenpo.value;							
-	//部署コード
-	frmSearch.selBusyoCd.value = "";							
-	//出勤時間
-	frmSearch.selSyukkinHH.value = "";						
-	frmSearch.selSyukkinNN.value = "";						
-	//退勤時間
-	frmSearch.selTaikinHH.value = "";						
-	frmSearch.selTaikinNN.value = "";						
-	//理由
-	frmSearch.txtRiyuu.value = "";								
-/* Del Hayashida 検索条件の削除 2002/03/04
-	//検索条件
-	if (frmSearch.radKensakuJyouken[0].checked == true){
-	    frmSearch.hidKensakuJyouken.value="0";
-    }else{
-	    frmSearch.hidKensakuJyouken.value="1";
-    }*/
-
-	parent.fraList.frmSearch.action="meisai.asp";
-	parent.fraList.frmSearch.target="fraMeisai";
-	parent.fraList.frmSearch.submit();
-	parent.fraList.frmSearch.action="update.asp";
-	parent.fraList.frmSearch.target="fraUpdate";
-	parent.fraList.frmSearch.submit();
-
+        //年月日
+        frmSearch.hidNengappi.value = frmSearch.selYearFrom.value 
+            + "/" + frmSearch.selMonthFrom.value+ "/" + frmSearch.selDayFrom.value;	
+        //従業員コード
+        frmSearch.selSyainCd.value = frmSearch.txtSyainCd.value;											
+        //店舗コード
+        frmSearch.selTenpo.value = frmSearch.selTenpo.value;	
+        //従業員名
+        frmSearch.hidSyainNm.value = "";							
+        //勤務区分
+        /* 勤務区分の変更にともなう修正 Hayashida 2002/03/04 
+        frmSearch.selKinmuKbn.value = "3";*/							
+        frmSearch.selKinmuKbn.value = "2";							
+        //店舗コード
+        frmSearch.selTenpoCd.value = frmSearch.selTenpo.value;							
+        //部署コード
+        frmSearch.selBusyoCd.value = "";							
+        //出勤時間
+        frmSearch.selSyukkinHH.value = "";						
+        frmSearch.selSyukkinNN.value = "";						
+        //退勤時間
+        frmSearch.selTaikinHH.value = "";						
+        frmSearch.selTaikinNN.value = "";						
+        //理由
+        frmSearch.txtRiyuu.value = "";								
+        /* Del Hayashida 検索条件の削除 2002/03/04
+            //検索条件
+            if (frmSearch.radKensakuJyouken[0].checked == true){
+                frmSearch.hidKensakuJyouken.value="0";
+            }else{
+                frmSearch.hidKensakuJyouken.value="1";
+            }*/
+        parent.fraList.frmSearch.action="meisai.asp";
+        parent.fraList.frmSearch.target="fraMeisai";
+        parent.fraList.frmSearch.submit();
+        parent.fraList.frmSearch.action="update.asp";
+        parent.fraList.frmSearch.target="fraUpdate";
+        parent.fraList.frmSearch.submit();
+    }
 }
 
 //対象年月日大小比較・範囲チェック

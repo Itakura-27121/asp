@@ -7,6 +7,7 @@
 '*  機能概要　　　: 登録画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/12/06 Ver 001 版数を001とする  by 田代
+'*  　　　　      : Rev 22.1.5 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 川上
 '************************************************************************
 %>
 <%
@@ -1247,6 +1248,9 @@ function afSetDefaultValue()
 <% else %>
     document.frmNyuryoku.selKinmuKbn.focus();
 <% end if %>
+
+    //検索ボタンのdisabledを解除
+    parent.fraCommand.document.imgKensaku.removeAttribute("disabled");
 }
 
 //社員選択時
