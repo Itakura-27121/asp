@@ -102,8 +102,8 @@ function asjClkSearch(){
 	if(parent.fraList.afjNyuryokuChk()==false){return false};
 	
     //検索ボタンのDisabled制御
-	kensakuimg.setAttribute("disabled", true);
-	kensakuimg.src="../images/kensakukaishi_disable.gif";
+	document.kensakuimg.setAttribute("disabled", true);
+	document.kensakuimg.src="../images/kensakukaishi_disable.gif";
 
     //表示件数クッキー保存
 	csSetCookie("DefaultKensu",parent.fraList.frmList.selHyoujiKensu.value);
@@ -128,8 +128,8 @@ function asjClkKakutei(){
 	if(parent.fraList.afjNyuryokuChk()==false){return false};
 	
     //確定ボタンのDisabled制御
-	kakuteiimg.setAttribute("disabled", true);
-	kakuteiimg.src="../images/kakutei_disable.gif";
+	document.kakuteiimg.setAttribute("disabled", true);
+	document.kakuteiimg.src="../images/kakutei_disable.gif";
 
 	//表示件数クッキー保存
 	csSetCookie("DefaultKensu",parent.fraList.frmList.selHyoujiKensu.value);
