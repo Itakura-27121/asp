@@ -422,14 +422,14 @@ function ajCheck(pjKbn)
 {
 var jIdx;
 	if (frmMeisai.hidMeisaiCnt.value==0){
-	    if (frmMeisai.chkSentaku.removeAttribute("disabled")){
+	    if (parent.fraCommand.afIsEnabled(frmMeisai.chkSentaku)){
 			if (pjKbn==1){
 				frmMeisai.chkSentaku.checked=true;}
 			else{
 				frmMeisai.chkSentaku.checked=false;}}}
 	else{
 		for (jIdx=0;jIdx<=frmMeisai.hidMeisaiCnt.value;jIdx++){
-		    if (frmMeisai.chkSentaku[jIdx].removeAttribute("disabled")){
+		    if (parent.fraCommand.afIsEnabled(frmMeisai.chkSentaku[jIdx])){
 				if (pjKbn==1){
 					frmMeisai.chkSentaku[jIdx].checked=true;}
 				else{
