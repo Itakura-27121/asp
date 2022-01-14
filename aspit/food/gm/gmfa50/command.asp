@@ -13,6 +13,7 @@
 '*  備考        :
 '*  更新履歴    : 2004/01/23 Ver 001 版数を001とする  by 山村
 '*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
+'*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
@@ -69,6 +70,12 @@ function afFrmInfo()
 	parent.fraKensaku.document.frmKensaku.submit();	
 }
 
+function asOnClickKensaku() {
+    if (afIsEnabled(document.imgKensaku)) {
+        afFrmInfo();
+        parent.fraKensaku.document.frmNull.submit();
+    }
+}
 
 //-->
 </script>
@@ -83,7 +90,7 @@ function afFrmInfo()
 		<!--検索ボタン(使用可)-->
 		<tr><td align="center" NOWRAP>
 			<a href="#" target="_self" onMouseOver="imgKensaku1()" onMouseOut="imgKensaku2()">
-			<img SRC="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="afFrmInfo();parent.fraKensaku.document.frmNull.submit();" border="0" WIDTH="90" HEIGHT="18"></a></td></tr>
+			<img SRC="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="asOnClickKensaku();" border="0" WIDTH="90" HEIGHT="18"></a></td></tr>
 		<!--ﾒﾆｭｰに戻るボタン(使用可)-->
 		<tr><td align="center" NOWRAP>
 			<a href="#" target="_self" onMouseOver="imgMenu1()" onMouseOut="imgMenu2()">

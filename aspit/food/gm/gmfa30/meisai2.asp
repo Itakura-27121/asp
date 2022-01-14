@@ -9,10 +9,10 @@
 <%
 '************************************************************************
 '*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 004
 '*  機能概要　　　: 使用食材一括(未使用)登録画面を作成
 '*  備考　　　　　:
 '*  更新履歴　　　: 2004/08/27 Ver 001 版数を001とする  by toho大森
+'*  　　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
@@ -31,8 +31,8 @@ function afUpdateMsg()
 	if (confirm("一括未使用登録を実行しますが、よろしいですか？")==false){	
 		return false;
 	}else{
-		frmMeisai.btnAllEntry.disabled=true;
-		frmMeisai.button1.disabled=true;
+	    frmMeisai.btnAllEntry.setAttribute("disabled", true);
+	    frmMeisai.button1.setAttribute("disabled", true);
 		frmMeisai.hidPhase.value=99;
 		frmMeisai.submit();		
 	}
