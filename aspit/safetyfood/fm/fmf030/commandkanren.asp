@@ -7,6 +7,7 @@
 '*  備考        :
 '*  更新履歴    : 2008/12/15 Rev 8.12.15 新規作成  by 北原
 '*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 22.1.14  No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 
 '************************************************************************
@@ -68,19 +69,22 @@ function asjTojiruimg2()
 var xTransFlg
 function afKensaku()
 {
-    afDisable();
-    //if (xTransFlg!=1){
-	//	parent.window.opener.parent.fraCommand.afDisable();
-    //}
-    //入力チェック
-	if(parent.fraKensaku_k.afjNyuryokuChk()==false){
-		afDisOffKensaku();
-		//if (xTransFlg!=1){
-		//	parent.window.opener.parent.fraCommand.afDisOffKensaku();
-		//}
-		return false;
-	}
-	parent.fraKensaku_k.frmKensaku.submit();
+    if (afIsEnabled(document.imgKensaku)) {
+        asCloseWin();
+        afDisable();
+        //if (xTransFlg!=1){
+        //	parent.window.opener.parent.fraCommand.afDisable();
+        //}
+        //入力チェック
+        if(parent.fraKensaku_k.afjNyuryokuChk()==false){
+            afDisOffKensaku();
+            //if (xTransFlg!=1){
+            //	parent.window.opener.parent.fraCommand.afDisOffKensaku();
+            //}
+            return false;
+        }
+        parent.fraKensaku_k.frmKensaku.submit();
+    }
 }
 
 function asCloseWin()
@@ -114,7 +118,7 @@ function afDisOffKensaku(){
 	<table width="110px" align="center" class="tblCommand">
 		<!--検索ボタン-->
 		<tr><td nowrap align="center"><a href="#" target="_self" onMouseOver="afKensakuimg1()" onMouseOut="afKensakuimg2()">
-			<img src="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="asCloseWin();afKensaku();" border="0" width="90" height="18"></a></td>
+			<img src="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="afKensaku();" border="0" width="90" height="18"></a></td>
 		</tr>
 		<!--閉じる-->
 		<tr><td nowrap align="center"><a href="#" target="_self" onMouseOver="asjTojiruimg1()" onMouseOut="asjTojiruimg2()">

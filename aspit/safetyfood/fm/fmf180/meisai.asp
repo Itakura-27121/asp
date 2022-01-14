@@ -11,6 +11,7 @@
 '*              : Rev 15.5.13 商品関連は、M_FDB商品情報_商品基本他 も存在して商品関連有りとする様修正 by tamura
 '*              : Rev 16.7.21 上記修正は、M_FDB商品関連_企業 には不要な条件であったため修正 by 土井
 '*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 22.1.14 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 
 '************************************************************************
@@ -1250,12 +1251,12 @@ End Sub
 Sub asErrorHTML(pNum)
 '************************************************************************
 '*  関数名　　: Sub asErrorHTML() 
-'*  版数　　　: 001
 '*  機能概要　: DBｴﾗｰ時のHTML文作成
 '*  引数　　　: pNum:ｴﾗｰの種類
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2010/10/14 Ver 001 新規作成  by 神田
+'*  　　　　　: Rev 22.1.14 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 Dim xMsg		'エラーメッセージ
 
@@ -1282,7 +1283,7 @@ Dim xMsg		'エラーメッセージ
 <script language="JavaScript">
 <!--
 	parent.fraCommand.document.imgKensaku.src="../images/kensakukaishi.gif"
-	parent.fraCommand.document.imgKensaku.disabled=false;
+	parent.fraCommand.document.imgKensaku.removeAttribute("disabled");
 //-->
 </script>
 </html>

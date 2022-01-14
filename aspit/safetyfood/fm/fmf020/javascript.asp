@@ -11,6 +11,7 @@
 '*              : Rev 16.3.2  全角チェックの不具合修正（"´¨±×÷°§¶"を2バイトとして数えるように修正） by 森川
 '*              : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
 '*              : Rev 22.1.13  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 22.1.14  No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 
@@ -22,7 +23,7 @@ function cfIsBlank(apData, apName, apObjName)
 {
 	if (apData.value == "") {
 		alert(apName.value + "を入力してください");
-		if(parent.fraMeisai.document.frmMeisai.elements[apObjName].disabled == false){
+		if(afIsEnabled(parent.fraMeisai.document.frmMeisai.elements[apObjName])){
 			//parent.fraMeisai.document.frmMeisai.apObjName.focus();
 			//parent.fraMeisai.document.frmMeisai.input4.focus();
 			parent.fraMeisai.document.frmMeisai.elements[apObjName].focus();
@@ -787,7 +788,7 @@ function afIsEnabled(obj) {
 function afShinkiimg2(Flg,xKanrenUser,xTblFlg)
 {
 	if (Flg=='0' || Flg=='1') {
-		if (afIsEnabled(parent.fraCommand.document.shinkiimg)) {
+		if (afIsEnabled(parent.fraCommand.document.shinkiimg)==false) {
 			parent.fraCommand.document.shinkiimg.removeAttribute("disabled");
 		}
 		parent.fraCommand.document.shinkiimg.src="../images/touroku.gif";
@@ -1164,7 +1165,7 @@ function aflimitChars(target,maxlength)
 	}
 	if (cnt >= maxlength){
 		alert(maxlength + "字数以内で入力してください(全角文字の文字数は２で数える)");
-		if(target.disabled == false){
+		if(parent.fraCommand.afIsEnabled(target)){
 			target.focus();
 		}
 		return false;
@@ -1766,7 +1767,8 @@ function asExecute2(HyojiFlg,xKanrenUser,xTblFlg)
 function asExecuteHozon(HyojiFlg,xKanrenUser,xTblFlg)
 {
 	//各ｺﾏﾝﾄﾞﾎﾞﾀﾝ制御
-	afShinkiimg3(HyojiFlg,xKanrenUser,xTblFlg);
+    afShinkiimg3(HyojiFlg,xKanrenUser,xTblFlg);
+    afModoruRecimgDisabled();
 	
 	parent.fraList.document.frmList.selectID.value=0
 	parent.fraList.document.frmList.hidSelectID.value=0
