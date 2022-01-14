@@ -29,10 +29,10 @@
     history.forward(); 
     function CommandRedrawOK()
     {
-        parent.fraCommand.kensakuimg.removeAttribute("disabled");
-        parent.fraCommand.kensakuimg.src="../images/kensakukaishi.gif";
-        parent.fraCommand.kakuteiimg.removeAttribute("disabled");
-        parent.fraCommand.kakuteiimg.src="../images/kakutei.gif";
+        parent.fraCommand.frmCommand.kensakuimg.removeAttribute("disabled");
+        parent.fraCommand.frmCommand.kensakuimg.src="../images/kensakukaishi.gif";
+        parent.fraCommand.frmCommand.kakuteiimg.removeAttribute("disabled");
+        parent.fraCommand.frmCommand.kakuteiimg.src="../images/kakutei.gif";
     }
 -->
 </script>
