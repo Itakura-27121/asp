@@ -98,7 +98,7 @@ sub Main()
 <script language="javascript">
 <!--
     CommandRedrawOK();
-    //-->
+//-->
 </script>
 <%
 
