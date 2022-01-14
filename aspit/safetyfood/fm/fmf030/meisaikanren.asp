@@ -1006,7 +1006,7 @@ Dim xDivAllWidth
     If InStr(xUserAgent, "msie") > 0 Or InStr(xUserAgent, "trident") > 0 Then
         xDivAllWidth = "640px"
     Else
-        xDivAllWidth = "650px"
+        xDivAllWidth = "670px"
     End If
 
 'HTMLçÏê¨
