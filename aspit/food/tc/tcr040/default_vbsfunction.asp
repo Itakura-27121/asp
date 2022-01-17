@@ -640,11 +640,12 @@ Function afInsertWork_MeisaiSearch()
 	xSql = xSql & "	INNER JOIN TMP_レシピ展開_メニュー WITH(NOLOCK)"
 	xSql = xSql & "	ON    M_企業食材.企業CD = TMP_レシピ展開_メニュー.企業CD"
 	xSql = xSql & "	AND   M_企業食材.企業食材CD = TMP_レシピ展開_メニュー.企業食材CD"
-	xSql = xSql & "	WHERE M_企業食材.企業CD = ?"															
+	xSql = xSql & "	INNER JOIN MNT_生産管理ｺﾝﾄﾛｰﾙ WITH(NOLOCK)"
+	xSql = xSql & "	ON    MNT_生産管理ｺﾝﾄﾛｰﾙ.企業CD = M_企業食材.企業CD"
+	xSql = xSql & "	WHERE M_企業食材.企業CD = ?"
 	Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)             '企業CD, numeric(8, 0)
-    xSql = xSql & "	AND   M_企業食材.大分類CD = ( SELECT 生地用大分類CD FROM MNT_生産管理ｺﾝﾄﾛｰﾙ WITH(NOLOCK) WHERE 企業CD = ? ) "
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)             '企業CD, numeric(8, 0)
-	xSql = xSql & "	AND   TMP_レシピ展開_メニュー.階層番号 = 1"					
+	xSql = xSql & "	AND ',' + [MNT_生産管理ｺﾝﾄﾛｰﾙ].[生地用大分類CD] + ',' like '%,' + Convert(Varchar, [M_企業食材].[大分類CD]) + ',%'"
+	xSql = xSql & "	AND   TMP_レシピ展開_メニュー.階層番号 = 1"
 	xSql = xSql & "	AND   TMP_レシピ展開_メニュー.半製品区分 = 0"
     xSql = xSql & " GROUP BY"
     xSql = xSql & " M_企業食材.企業CD"

@@ -17,6 +17,7 @@ Response.Clear()
 '*  更新履歴    : Rev 16.1.5   No.15_021 生産管理(ベーカリー店舗内向け) 新規作成 by 吉村
 '*              : Rev 16.4.1   フェーズ２・累計計算の修正 by 吉村
 '*              : Rev 16.5.24  追加対応（レイアウトの一部修正） by 吉村
+'*              : Rev 22.1.17  No.268 生産計画発注リスト出力条件の追加 by 鈴木
 '************************************************************************
     
     '--------------------------------------------------------
@@ -911,7 +912,6 @@ Function afUpdateWork_KijiShokuzai()
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
-'*  更新履歴    : Rev 16.1.5   No.15_021 生産管理(ベーカリー店舗内向け) 新規作成 by 吉村
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -964,7 +964,7 @@ Function afUpdateWork_KijiShokuzai()
     xSql = xSql & " AND EXISTS "
     xSql = xSql & "(SELECT * FROM [MNT_生産管理ｺﾝﾄﾛｰﾙ]"
     xSql = xSql & " WHERE [MNT_生産管理ｺﾝﾄﾛｰﾙ].[企業CD] = [M_企業食材].[企業CD]"
-    xSql = xSql & " AND [MNT_生産管理ｺﾝﾄﾛｰﾙ].[生地用大分類CD] = [M_企業食材].[大分類CD]"
+    xSql = xSql & " AND ',' + [MNT_生産管理ｺﾝﾄﾛｰﾙ].[生地用大分類CD] + ',' like '%,' + Convert(Varchar, [M_企業食材].[大分類CD]) + ',%'"
     xSql = xSql & ")"
     xSql = xSql & ") AS TMP"
     xSql = xSql & " WHERE TMP.[SESSIONID] = [WC_日別生産計画].[SESSIONID]"
