@@ -9,13 +9,13 @@
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 明細画面表示
-'*  備考　　　　　:
-'*  更新履歴　	  : 2008/07/07 Rev 8.7.2 新規作成  by M.Iiduka
-'*  更新履歴  　　: 2009/03/26 Rev 9.3.26 Key違反になるﾊﾞｸﾞ対応　by 大庭
-'*                : Rev 19.3.29 【保守対応】タイムアウト対応(LOOP JOIN) by tamura
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 明細画面表示
+'*  備考        :
+'*  更新履歴    : 2008/07/07 Rev 8.7.2 新規作成  by M.Iiduka
+'*              : 2009/03/26 Rev 9.3.26 Key違反になるﾊﾞｸﾞ対応　by 大庭
+'*              : Rev 19.3.29 【保守対応】タイムアウト対応(LOOP JOIN) by tamura
+'*              : Rev 22.1.17  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <html>
@@ -507,13 +507,12 @@ end function
 <%
 Sub asEditHTML()
 '************************************************************************
-'*  関数名　　: Sub asEditHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 検索データ表示HTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴  : 2008/07/07 Rev 8.7.2 新規作成  by M.Iiduka
+'*  関数名      : Sub asEditHTML() 
+'*  機能概要    : 検索データ表示HTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2008/07/07 Rev 8.7.2 新規作成  by M.Iiduka
+'*              : Rev 22.1.17  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xButtonBack
 Dim xButtonNext
@@ -540,6 +539,18 @@ Dim xShiireName     '仕入先or配送部門名
 		xButtonNext="<input type='button' value='次のデータ' name='btnNext' style='HEIGHT: 23px; WIDTH: 80px' onclick='afNextUpdateMsg(1," & ubound(agstrTblData,2)+1 & ");'>"
 	end select
 
+Dim xShowSet    '反映の表示
+Dim xLeftTop   '<div id="Layer_Left">のtop
+Dim xRightTop   '<div id="Layer_Right">のtop
+    If Request("selTanniList") <> "NOSELECT" Then
+        xShowSet = True
+        xLeftTop = "60px"
+        xRightTop = "55px"
+    Else
+        xShowSet = False
+        xLeftTop = "5px"
+        xRightTop = "0px"
+    End If
 'HTML作成
 %>
 <script language="JavaScript">
@@ -581,149 +592,152 @@ function afOnLoad(jCnt)
 </script>
 
 <body onload="afOnLoad(<%=ubound(agstrTblData,2)+1%>);frmIchiran.hidOldKensu.value=frmIchiran.selPage.value;" onunload="ajWindowChk();">
-	<form action="meisai.asp" method="post" name="frmIchiran" target="fraMeisai" onsubmit="return false">
-	<table width=100% height="<%=(ubound(agstrTblData,2) + 1) * 25 + (ubound(agstrTblData,2) + 1) + 85%>px" align="center">
-	<tr width="*" height="*">
-	<td width=640px>
-	<div id="Layer_Left" style="position:absolute; width:100%; height:100%; z-index:1; left: 5px; top: 5px;">
-	<table width=100% ALIGN=center BORDER=0 CELLSPACING=0 CELLPADDING=0>
-	<% if Request("selTanniList") <> "NOSELECT" then%>
-	<tr height="50px">
-		<td></td>
-		<td></td>
-		<td align="right" nowrap>
-		<table id="idSetTable" WIDTH="280px" ALIGN="right" BORDER="1" CELLSPACING="1" CELLPADDING="0" bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>" bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
-			<tr height="25px" bgcolor="<% = MASTER_TABLE_TITLE %>">
-				<td noWrap width="95px"  ALIGN="center">
-					<input type="checkbox" name="chkTanni">
-					<font color="white">棚卸単位</font></td>
-				<td noWrap width="85px"  ALIGN="center">
-					<input type="checkbox" name="chkRitsu">
-					<font color="white">変換倍率</font></td>
-				<td noWrap width="100px" ALIGN="center"><font color="white">表示分一括設定</font></td>
-			</tr>
-			<tr height="25px" bgcolor=<% = MASTER_TABLE_FIELD %>>
-			<!--単位-->	
-				<td noWrap ALIGN="left">
-					<select id="selSetTanni" name="selSetTanni" style="width:100%">
-					<%call csMakeList(apstrTanniData,0,1,null,true,aplngTanniCnt)%>
-					</select></td>
-			<!--倍率-->	
-				<td noWrap ALIGN="left">
-					<INPUT type="text" name="txtSetRitsu" style="width:83px; text-align:right" maxlength="11" onblur="afChkSetRitsu();">
-				</td>
-			<!--反映-->	
-				<td noWrap ALIGN="center">
-					<INPUT type="button" name="btnSet" value="反映" style="height: 23px; width: 80px"  onclick="afSetData(<%=ubound(agstrTblData,2)+1%>);"></td>
-			</tr>
-		</table>
-		<table id="idDammyTable">
-			<tr height="51px"><td></td></tr>
-		</table>
-		</td>
-	</tr>
-	<% end if %>
-	<tr height="21px">
-		<td width="290px" align="left" nowrap>
-			&nbsp;&nbsp;<a href="javascript:ajPop();"><font color="red">項目説明はここをクリック</font></a>
-			<INPUT type="hidden" name="selShiireList" value="<% = aplngShiiresaki %>">
-			<INPUT type="hidden" name="selDBunruiList" value="<% = aplngDBunrui %>">
-			<INPUT type="hidden" name="selTBunruiList" value="<% = aplngTBunrui %>">
-			<INPUT type="hidden" name="txtShokuzaiCdFrom" value="<% = apstrShokuzaiCdFrom %>">
-			<INPUT type="hidden" name="txtShokuzaiCdTo" value="<% = apstrShokuzaiCdTo %>">
-			<INPUT type="hidden" name="txtShokuzaiNm" value="<% = apstrShokuzaiNm %>">
-			<INPUT type="hidden" name="selTanniList" value="<% = aplngTanni %>">
-			
-			<INPUT type="hidden" name="radSettei" value="<% = Request("radSettei") %>">
-			<INPUT type="hidden" name="hidUpFlg" value="0">
-			<INPUT type="hidden" name="selKensu" value="<% = apintHyojiKensu %>">			
-			<INPUT type="hidden" name="hidKensakuHoukou">									
-			<INPUT type="hidden" name="hidRcdNumber" value="<%= apintRcdNum %>">
-			<INPUT type="hidden" name="hidDispKensu" value="<%=ubound(agstrTblData,2)+1%>">
-			<INPUT type="hidden" name="hidUpdPhase" value="0"></td>
-		<td width="430px" align="center">
-			<table align="center" border="0" cellPadding="0" cellSpacing="0" width="100%">
-			<tr height="21px">
-				<td NOWRAP align="right" width="80px"><%=xButtonBack%></td>
-				<td NOWRAP width="260px">
-				<table align="center" border="1" cellPadding="1" cellSpacing="1" width="100%">
-				<tr height="21px">
-					<td NOWRAP bgcolor="<% = MASTER_TABLE_TITLE %>" align="center" width="100%" border="1">
-					<font color="white">件数：</font>
-					<font color="white"><strong><% = aglngTotalData %></strong></font>
-					<font color="white">件（</font>
-					<select name="selPage" style="WIDTH: 45px" onchange="MovePage(this.value,<%=ubound(agstrTblData,2)+1%>);">
-					<%for xIdx=1 to (clng(aglngTotalData)+clng(apintHyojiKensu)-1)\clng(apintHyojiKensu)
-						if xIdx = clng(apintRcdNum)/clng(apintHyojiKensu)+1 then
-							%><option value="<%=xIdx%>" selected><%=xIdx%></option><%
-						else
-							%><option value="<%=xIdx%>"><%=xIdx%></option><%
-						end if
-					next%></select>
-					<font color="white"> / <% = (clng(aglngTotalData)+clng(apintHyojiKensu)-1)\clng(apintHyojiKensu) %>ページ）
-					</font></td></tr></table></td>
-					<input type="hidden" name="hidOldKensu">
-				<td NOWRAP align="left" width="80px"><%=xButtonNext%></td></tr>
-			</table></td>
-		<td></td>
-	</tr>
-	</table>
-	<table WIDTH="634px" height="26px" ALIGN="center" BORDER="1" CELLSPACING="1" CELLPADDING="0" bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>" bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
-	<tr height="25px" bgcolor="<% = MASTER_TABLE_TITLE %>">
-		<td noWrap width="100px" ALIGN="center"><font color="white">企業食材コード</font></td>
-		<td noWrap width="330px" ALIGN="center"><font color="white">食材名</font></td>
-		<td noWrap width="60px"  ALIGN="center"><font color="white">単位</font></td>
-		<td noWrap width="70px"  ALIGN="center"><font color="white">棚卸単位</font></td>
-		<td noWrap width="80px"  ALIGN="center"><font color="white">変換倍率</font></td>			
-	</tr>
-	
+    <form action="meisai.asp" method="post" name="frmIchiran" target="fraMeisai" onsubmit="return false">
+    <% If xShowSet Then %>
+    <table id="idSetTable" WIDTH="280px" ALIGN="right" BORDER="1" CELLSPACING="1" CELLPADDING="0"
+     bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>"
+     bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>"
+     bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>"
+     style="position: fixed; top: 5px; right: 5px;">
+    <tr height="25px" bgcolor="<% = MASTER_TABLE_TITLE %>">
+        <td noWrap width="95px"  ALIGN="center">
+            <input type="checkbox" name="chkTanni">
+            <font color="white">棚卸単位</font>
+        </td>
+        <td noWrap width="85px"  ALIGN="center">
+            <input type="checkbox" name="chkRitsu">
+            <font color="white">変換倍率</font>
+        </td>
+        <td noWrap width="100px" ALIGN="center"><font color="white">表示分一括設定</font></td>
+    </tr>
+    <tr height="25px" bgcolor=<% = MASTER_TABLE_FIELD %>>
+        <td noWrap ALIGN="left"><!--単位-->
+            <select id="selSetTanni" name="selSetTanni" style="width:100%">
+            <%call csMakeList(apstrTanniData,0,1,null,true,aplngTanniCnt)%>
+            </select>
+        </td>
+        <td noWrap ALIGN="left"><!--倍率-->
+            <INPUT type="text" name="txtSetRitsu" style="width:83px; text-align:right" maxlength="11"
+             onblur="afChkSetRitsu();">
+        </td>
+        <td noWrap ALIGN="center"><!--反映-->
+            <INPUT type="button" name="btnSet" value="反映" style="height: 23px; width: 80px"
+             onclick="afSetData(<%=ubound(agstrTblData,2)+1%>);">
+        </td>
+    </tr>
+    </table>
+    <% End If %>
+    <table width=100% height="<%=(ubound(agstrTblData,2) + 1) * 25 + (ubound(agstrTblData,2) + 1) + 85%>px" align="center">
+    <tr width="*" height="*">
+        <td>
+            <div id="Layer_Left" style="position:absolute; width:662px; height:auto; z-index:1; left: 5px; top: <%=xLeftTop%>;">
+                <table width=100% ALIGN=center BORDER=0 CELLSPACING=0 CELLPADDING=0>
+                <tr height="21px">
+                    <td width="290px" align="left" nowrap>
+                        &nbsp;&nbsp;<a href="javascript:ajPop();"><font color="red">項目説明はここをクリック</font></a>
+                        <INPUT type="hidden" name="selShiireList" value="<% = aplngShiiresaki %>">
+                        <INPUT type="hidden" name="selDBunruiList" value="<% = aplngDBunrui %>">
+                        <INPUT type="hidden" name="selTBunruiList" value="<% = aplngTBunrui %>">
+                        <INPUT type="hidden" name="txtShokuzaiCdFrom" value="<% = apstrShokuzaiCdFrom %>">
+                        <INPUT type="hidden" name="txtShokuzaiCdTo" value="<% = apstrShokuzaiCdTo %>">
+                        <INPUT type="hidden" name="txtShokuzaiNm" value="<% = apstrShokuzaiNm %>">
+                        <INPUT type="hidden" name="selTanniList" value="<% = aplngTanni %>">
+                        <INPUT type="hidden" name="radSettei" value="<% = Request("radSettei") %>">
+                        <INPUT type="hidden" name="hidUpFlg" value="0">
+                        <INPUT type="hidden" name="selKensu" value="<% = apintHyojiKensu %>">
+                        <INPUT type="hidden" name="hidKensakuHoukou">
+                        <INPUT type="hidden" name="hidRcdNumber" value="<%= apintRcdNum %>">
+                        <INPUT type="hidden" name="hidDispKensu" value="<%=ubound(agstrTblData,2)+1%>">
+                        <INPUT type="hidden" name="hidUpdPhase" value="0">
+                    </td>
+                    <td width="430px" align="center">
+                        <table align="center" border="0" cellPadding="0" cellSpacing="0" width="100%" height="27px;">
+                        <tr height="21px">
+                            <td NOWRAP align="right" width="80px"><%=xButtonBack%></td>
+                            <td NOWRAP width="260px">
+                                <table align="center" border="1" cellPadding="1" cellSpacing="1" width="100%">
+                                <tr height="21px">
+                                    <td NOWRAP bgcolor="<% = MASTER_TABLE_TITLE %>" align="center" width="100%" border="1">
+                                        <font color="white">件数：</font>
+                                        <font color="white"><strong><% = aglngTotalData %></strong></font>
+                                        <font color="white">件（</font>
+                                        <select name="selPage" style="WIDTH: 45px" onchange="MovePage(this.value,<%=ubound(agstrTblData,2)+1%>);">
+                                        <%for xIdx=1 to (clng(aglngTotalData)+clng(apintHyojiKensu)-1)\clng(apintHyojiKensu)
+                                            if xIdx = clng(apintRcdNum)/clng(apintHyojiKensu)+1 then
+                                                %><option value="<%=xIdx%>" selected><%=xIdx%></option><%
+                                            else
+                                                %><option value="<%=xIdx%>"><%=xIdx%></option><%
+                                            end if
+                                        next%>
+                                        </select>
+                                        <font color="white"> / <% = (clng(aglngTotalData)+clng(apintHyojiKensu)-1)\clng(apintHyojiKensu) %>ページ）</font>
+                                    </td>
+                                </tr>
+                                </table>
+                                <input type="hidden" name="hidOldKensu">
+                            </td>
+                            <td NOWRAP align="left" width="80px"><%=xButtonNext%></td>
+                        </tr>
+                        </table>
+                    </td>
+                    <td></td>
+                </tr>
+                </table>
+                <table WIDTH="656px" height="26px" ALIGN="center" BORDER="1" CELLSPACING="1" CELLPADDING="0"
+                 bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>"
+                 bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>"
+                 bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
+                <tr height="25px" bgcolor="<% = MASTER_TABLE_TITLE %>">
+                    <td noWrap width="100px" ALIGN="center"><font color="white">企業食材コード</font></td>
+                    <td noWrap width="328px" ALIGN="center"><font color="white">食材名</font></td>
+                    <td noWrap width="60px"  ALIGN="center"><font color="white">単位</font></td>
+                    <td noWrap width="72px"  ALIGN="center"><font color="white">棚卸単位</font></td>
+                    <td noWrap width="80px"  ALIGN="center"><font color="white">変換倍率</font></td>
+                </tr>
 <%	'件数分Loop
 	for xIdx = 0 to ubound(agstrTblData,2)
 %>
-	<tr height="25px" bgcolor=<% = MASTER_TABLE_FIELD %>>
-	<!--企業食材コード-->	
-		<td noWrap ALIGN="left">
-			<% = cfSetSpace(agstrTblData(0,xIdx)) %>
-			<INPUT type="hidden" name="hidKShokuzaiCd" value="<% = agstrTblData(0,xIdx) %>">
-		</td>
-	<!--食材名-->	
-		<td noWrap ALIGN="left">
-			<% = cfSetSpace(agstrTblData(1,xIdx)) %>
-		</td>
-	<!--単位-->	
-		<td noWrap ALIGN="left">
-			<% = cfSetSpace(agstrTblData(10,xIdx)) %>
-			<INPUT type="hidden" name="hidTanni" value="<% = agstrTblData(9,xIdx) %>">
-		</td>
-	<!--変換後単位-->	
-		<td noWrap ALIGN="left">
-			<select id="selAfterTanni" name="selAfterTanni" style="width:100%" onchange="frmIchiran.hidUpdPhase.value=1;">
-			<%call csMakeList(apstrTanniData,0,1,agstrTblData(11,xIdx),true,aplngTanniCnt)%>
-			</select></td>
-	<!--変換倍率-->	
-		<td noWrap ALIGN="left">
-			<INPUT type="text" name="txtAfterRitsu" value="<% = agstrTblData(12,xIdx) %>" style="width:78px; text-align:right" maxlength="11"
-			  onchange="frmIchiran.hidUpdPhase.value=1;" onblur="afOnBlur(<%=ubound(agstrTblData,2)+1%>,<%=xIdx%>,'<%=Request("hidUpFlg")%>');">
-		</td>
-	</tr>
+                <tr height="25px" bgcolor=<% = MASTER_TABLE_FIELD %>>
+                    <td noWrap ALIGN="left"><!--企業食材コード-->
+                        <% = cfSetSpace(agstrTblData(0,xIdx)) %>
+                        <INPUT type="hidden" name="hidKShokuzaiCd" value="<% = agstrTblData(0,xIdx) %>">
+                    </td>
+                    <td noWrap ALIGN="left"><!--食材名-->
+                        <% = cfSetSpace(agstrTblData(1,xIdx)) %>
+                    </td>
+                    <td noWrap ALIGN="left"><!--単位-->
+                        <% = cfSetSpace(agstrTblData(10,xIdx)) %>
+                        <INPUT type="hidden" name="hidTanni" value="<% = agstrTblData(9,xIdx) %>">
+                    </td>
+                    <td noWrap ALIGN="left"><!--変換後単位-->
+                        <select id="selAfterTanni" name="selAfterTanni" style="width:100%" onchange="frmIchiran.hidUpdPhase.value=1;">
+                        <%call csMakeList(apstrTanniData,0,1,agstrTblData(11,xIdx),true,aplngTanniCnt)%>
+                        </select>
+                    </td>
+                    <td noWrap ALIGN="left"><!--変換倍率-->
+                        <INPUT type="text" name="txtAfterRitsu" value="<% = agstrTblData(12,xIdx) %>" style="width:78px; text-align:right" maxlength="11"
+                          onchange="frmIchiran.hidUpdPhase.value=1;"
+                          onblur="afOnBlur(<%=ubound(agstrTblData,2)+1%>,<%=xIdx%>,'<%=Request("hidUpFlg")%>');">
+                    </td>
+                </tr>
 <%	
 	next
 %>
-	</table>
-	</div></td>
-	<td>
-<% if Request("selTanniList") = "NOSELECT" then%>
-	<div id="Layer_Right" style="position:absolute; width:100%; height:100%; overflow: auto;z-index:1; left: 652px; top: 0px;">
-<% else %>
-	<div id="Layer_Right" style="position:absolute; width:100%; height:100%; overflow: auto;z-index:1; left: 652px; top: 55px;">
-<% end if %>
-	<table><tr height=29px><td></td></tr></table>
-	<table ALIGN="center" BORDER="1" CELLSPACING="1" CELLPADDING="0" bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>" bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
-	<tr height="25px" bgcolor="<% = MASTER_TABLE_TITLE %>">
-		<td noWrap width="100px" ALIGN="center"><font color="white">業者食材コード</font></td>
-		<td noWrap width="250px" ALIGN="center"><font color="white">業者食材名称</font></td>		
-		<td noWrap width="250px" ALIGN="center"><font color="white">仕入先名</font></td>			
-	</tr>
+                </table>
+            </div>
+        </td>
+        <td>
+            <div id="Layer_Right" style="position:absolute; width:calc(100% - 666px); height:auto; overflow: auto;z-index:1; left: 666px; top: <%= xRightTop %>;">
+                <table BORDER="1" CELLSPACING="1" CELLPADDING="0"
+                 bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>"
+                 bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>"
+                 bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>"
+                 style="margin-top: 32px;">
+                <tr height="25px" bgcolor="<% = MASTER_TABLE_TITLE %>">
+                    <td noWrap width="100px" ALIGN="center"><font color="white">業者食材コード</font></td>
+                    <td noWrap width="250px" ALIGN="center"><font color="white">業者食材名称</font></td>
+                    <td noWrap width="250px" ALIGN="center"><font color="white">仕入先名</font></td>
+                </tr>
 <%	'件数分Loop
 	for xIdx = 0 to ubound(agstrTblData,2)
 		if agstrTblData(4,xIdx) = "0" then
@@ -732,39 +746,38 @@ function afOnLoad(jCnt)
 			xShiireName = "(配送)" & agstrTblData(5,xIdx)
 		end if
 %>
-	<tr height="25px" bgcolor=<% = MASTER_TABLE_FIELD %>>
-	<!--業者食材コード-->	
-		<td noWrap ALIGN="left">
-			<% = cfSetSpace(agstrTblData(7,xIdx)) %>
-			<INPUT type="hidden" name="hidGShokuzaiCd" value="<% = agstrTblData(7,xIdx) %>">
-		</td>
-	<!--業者食材名称-->	
-		<td noWrap ALIGN="left">
-			<% = cfSetSpace(agstrTblData(8,xIdx)) %>
-		</td>
-	<!--仕入先名-->	
-		<td noWrap ALIGN="left">
-			<% = cfSetSpace(xShiireName) %>
-			<INPUT type="hidden" name="hidShiiresakiCd" value="<% = agstrTblData(2,xIdx) %>">
-			<INPUT type="hidden" name="hidHaisouCd" value="<% = agstrTblData(4,xIdx) %>">
-		</td>
-	</tr>
+                <tr height="25px" bgcolor=<% = MASTER_TABLE_FIELD %>>
+                    <td noWrap ALIGN="left"><!--業者食材コード-->
+                        <% = cfSetSpace(agstrTblData(7,xIdx)) %>
+                        <INPUT type="hidden" name="hidGShokuzaiCd" value="<% = agstrTblData(7,xIdx) %>">
+                    </td>
+                    <td noWrap ALIGN="left"><!--業者食材名称-->
+                        <% = cfSetSpace(agstrTblData(8,xIdx)) %>
+                    </td>
+                    <td noWrap ALIGN="left"><!--仕入先名-->
+                        <% = cfSetSpace(xShiireName) %>
+                        <INPUT type="hidden" name="hidShiiresakiCd" value="<% = agstrTblData(2,xIdx) %>">
+                        <INPUT type="hidden" name="hidHaisouCd" value="<% = agstrTblData(4,xIdx) %>">
+                    </td>
+                </tr>
 <%	
 	next
 %>
-	</table>
-	</div>
-	</td></tr></table>
+                </table>
+            </div>
+        </td>
+    </tr>
+    </table>
 
-	</form>
-	</body>
-	<script language="JavaScript">
-	<!--
-		parent.fraCommand.afDisOffKensaku();
-		parent.fraCommand.afDisOffKoushin();
-	//-->
-	</script>
-	</html>
+</form>
+</body>
+<script language="JavaScript">
+<!--
+	parent.fraCommand.afDisOffKensaku();
+	parent.fraCommand.afDisOffKoushin();
+//-->
+</script>
+</html>
 
 <%
 end sub
