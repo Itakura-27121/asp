@@ -164,6 +164,7 @@ Sub asDisplayMsg(apintMsgCd)
 '*  引数        : apintMsgCd : メッセージCD
 '*  備考        :
 '*  更新履歴    : Rev 21.12.14 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
+'*              : Rev 22.1.17  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim apstrMsg
 
@@ -171,7 +172,7 @@ Dim apstrMsg
 
     apstrMsg = afGetMessage(apintMsgCd)
 %>
-<body onload="frmCommand.submit();afSendSyainNm();" onunload="asWindowChk();">
+<body onload="onloadLogic();" onunload="asWindowChk();">
 	<table width=100% height=100%>
 	<form action="command.asp" method="post" name="frmCommand" target="fraCommand"></form>
 	<tr><td align=center valign=center>
@@ -181,13 +182,11 @@ Dim apstrMsg
 
 <script Language="JavaScript">
 <!--
-function afSendSyainNm()
-{
-	parent.fraSearch.idSyainNm.innerText = " " + "<%=agstrSyainNm%>";
-}
-document.addEventListener("DOMContentLoaded", function() {
+function onloadLogic() {
     parent.fraCommand.asWinClose();
-});
+    frmCommand.submit();
+    parent.fraSearch.idSyainNm.innerText = " " + "<%=agstrSyainNm%>";
+}
 //-->
 </script>
 
