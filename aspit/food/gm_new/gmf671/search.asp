@@ -44,8 +44,8 @@ function afChkFromTo()
 	//大小比較チェック
 	<% csNumcompare "document.frmSearch.txtFrom","document.frmSearch.txtTo" %>
 	asSetDispCnt(frmSearch.selHyoujiKensuList.value);
-	imgKensaku.setAttribute("disabled", true);
-	imgKensaku.src="../images/kensakukaishi_disable.gif";
+	parent.fraCommand.imgKensaku.setAttribute("disabled", true);
+	parent.fraCommand.imgKensaku.src="../images/kensakukaishi_disable.gif";
 	frmSearch.submit();
 	return true;
 }
