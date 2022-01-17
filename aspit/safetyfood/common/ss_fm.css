@@ -35,9 +35,11 @@ button {
 input[type='button'] {
     font-family: '‚l‚r ‚oƒSƒVƒbƒN';
     padding: 1px 0.5px;
+    cursor: pointer;
 }
 input[type='button']:disabled {
     color: d0d0d0 !important;
+    cursor: auto;
 }
 input[type='reset'] {
     font-family: '‚l‚r ‚oƒSƒVƒbƒN';
