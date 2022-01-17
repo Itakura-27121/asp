@@ -1,12 +1,12 @@
 <%
 '************************************************************************
-'*  ファイル名　  : vbscriptConst.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 商品情報条件設定用vbscript&Const
-'*  備考　　　　　:
-'*  更新履歴	  : 2009/11/4 Rev 9.11.4 新規作成 by Seike
-'*				  : 2010/07/12 Rev 10.7.12 食材マスタ情報追加　by 神田
-'*				  : 2014/07/02 Rev 14.7.02 食の安心２次対応　by 樋野
+'*  ファイル名  : vbscriptConst.asp
+'*  機能概要    : 商品情報条件設定用vbscript&Const
+'*  備考        :
+'*  更新履歴    : 2009/11/4 Rev 9.11.4 新規作成 by Seike
+'*              : 2010/07/12 Rev 10.7.12 食材マスタ情報追加　by 神田
+'*              : 2014/07/02 Rev 14.7.02 食の安心２次対応　by 樋野
+'*              : Rev 22.1.17  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 '■■■■■■■■■■■■■■■■■■■■■■■
 '■					Const部					 ■
@@ -726,13 +726,12 @@ Sub asMakeSelectTenpo
 <%
 Sub asMakedivShohin
 '************************************************************************
-'*  関数名　　: asMakeShiborikomiCheck() 
-'*  版数　　　: 001
-'*  機能概要　: 絞込みチェックボックスを作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴  : 2009/11/4 Rev 9.11.4 新規作成 by Seike
+'*  関数名      : asMakeShiborikomiCheck() 
+'*  機能概要    : 絞込みチェックボックスを作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2009/11/4 Rev 9.11.4 新規作成 by Seike
+'*              : Rev 22.1.17  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <form name="frmShouhinTouroku" action="select_goods.asp" target="fraselect_item">
@@ -754,8 +753,8 @@ Sub asMakedivShohin
 	</tr>
 	<tr class="tdData">
 		<td align="center">
-			<input type="text" name="txtMakerCDFr" maxlength="13" size="17">&nbsp;～&nbsp;
-			<input type="text" name="txtMakerCDTo" maxlength="13" size="17">
+			<input type="text" name="txtMakerCDFr" maxlength="13" style="width:106px">&nbsp;～&nbsp;
+			<input type="text" name="txtMakerCDTo" maxlength="13" style="width:106px">
 		</td>
 	</tr>
 	<tr class="tdHead font01">
@@ -765,8 +764,8 @@ Sub asMakedivShohin
 	</tr>
 	<tr class="tdData">
 		<td align="center">
-			<input type="text" name="txtMakerPrivateCDFr" maxlength="13" size="17">&nbsp;～&nbsp;
-			<input type="text" name="txtMakerPrivateCDTo" maxlength="13" size="17">
+			<input type="text" name="txtMakerPrivateCDFr" maxlength="13" style="width:106px">&nbsp;～&nbsp;
+			<input type="text" name="txtMakerPrivateCDTo" maxlength="13" style="width:106px">
 		</td>
 	</tr>
 	<tr class="tdHead font01">
@@ -776,8 +775,8 @@ Sub asMakedivShohin
 	</tr>
 	<tr class="tdData">
 		<td align="center">
-			<input type="text" name="txtCommonGoodsCDFr" maxlength="13" size="17">&nbsp;～&nbsp;
-			<input type="text" name="txtCommonGoodsCDTo" maxlength="13" size="17">
+			<input type="text" name="txtCommonGoodsCDFr" maxlength="13" style="width:106px">&nbsp;～&nbsp;
+			<input type="text" name="txtCommonGoodsCDTo" maxlength="13" style="width:106px">
 		</td>
 	</tr>
 	<tr class="tdHead font01">
@@ -787,7 +786,7 @@ Sub asMakedivShohin
 	</tr>
 	<tr class="tdData">
 		<td align="center">
-			＊<input type="text" name="hidMakerName" maxlength="30" size="38">＊
+			＊<input type="text" name="hidMakerName" maxlength="30" style="width:210px">＊
 		</td>
 	</tr>
 	<tr class="tdHead font01">
@@ -797,7 +796,7 @@ Sub asMakedivShohin
 	</tr>
 	<tr class="tdData">
 		<td align="center">
-			＊<input type="text" name="txtShohinName" maxlength="30" size="38">＊
+			＊<input type="text" name="txtShohinName" maxlength="30" style="width:210px">＊
 		</td>
 	</tr>
 	<tr class="tdHead font01">
@@ -807,8 +806,8 @@ Sub asMakedivShohin
 	</tr>
 	<tr class="tdData">
 		<td align="center">
-			<input type="text" name="txtKFoodCDFr" maxlength="13" size="17">&nbsp;～&nbsp;
-			<input type="text" name="txtKFoodCDTo" maxlength="13" size="17">
+			<input type="text" name="txtKFoodCDFr" maxlength="13" style="width:106px">&nbsp;～&nbsp;
+			<input type="text" name="txtKFoodCDTo" maxlength="13" style="width:106px">
 		</td>
 	</tr>
 	<tr class="tdHead font01">
@@ -818,7 +817,7 @@ Sub asMakedivShohin
 	</tr>
 	<tr class="tdData">
 		<td align="center">
-			＊<input type="text" name="txtShokuzaiName" maxlength="30" size="38">＊
+			＊<input type="text" name="txtShokuzaiName" maxlength="30" style="width:210px">＊
 		</td>
 	</tr>
 	<tr class="tdHead font01">
@@ -844,14 +843,9 @@ Sub asMakedivShohin
 
 	<tr class="tdData">
 		<td align="left">
-			<%
-				xChk9="Checked"
-				xChk2=""
-				xChk1=""
-			%>
-			<input type="radio" name="rdoPBNB" value="9"  <%=xChk9%>>全商品
-			<input type="radio" name="rdoPBNB" value="2"  <%=xChk2%>>PB商品
-			<input type="radio" name="rdoPBNB" value="1"  <%=xChk1%>>NB商品
+			<label><input type="radio" name="rdoPBNB" value="9" id="rdoPBNB_9" checked>全商品</label>
+			<label><input type="radio" name="rdoPBNB" value="2" id="rdoPBNB_2">PB商品</label>
+			<label><input type="radio" name="rdoPBNB" value="1" id="rdoPBNB_1">NB商品</label>
 		</td>
 	</tr>	
 	
