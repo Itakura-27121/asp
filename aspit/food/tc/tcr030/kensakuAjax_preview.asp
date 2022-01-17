@@ -19,6 +19,7 @@ Response.Clear()
 '*  更新履歴    : Rev 16.1.20   No.15_021 生産管理(ベーカリー店舗内向け) 新規作成 by 佐藤
 '*              : Rev 16.5.24   No.15_021 生産管理追加対応(ベーカリー店舗内向け) 累計行を追加 by 佐藤
 '*              : Rev 16.7.15   afUpdateWork_KijiInfo(kensakuAjax_preview.asp)のタイムアウトを2分に変更 by 吉村
+'*              : Rev 22.1.17  No.268 生産計画発注リスト出力条件の追加 by 鈴木
 '************************************************************************
     
     '--------------------------------------------------------
@@ -1198,8 +1199,6 @@ Function afUpdateWork_KijiInfo()
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
-'*  更新履歴    : Rev 16.1.20   No.15_021 生産管理(ベーカリー店舗内向け) 新規作成 by 佐藤
-'*              : Rev 16.7.15   タイムアウトを2分に変更 by 吉村
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -1256,7 +1255,7 @@ Function afUpdateWork_KijiInfo()
     xSql = xSql & " AND EXISTS "
     xSql = xSql & "(SELECT * FROM [MNT_生産管理ｺﾝﾄﾛｰﾙ]"
     xSql = xSql & " WHERE [MNT_生産管理ｺﾝﾄﾛｰﾙ].[企業CD] = [M_企業食材].[企業CD]"
-    xSql = xSql & " AND [MNT_生産管理ｺﾝﾄﾛｰﾙ].[生地用大分類CD] = [M_企業食材].[大分類CD]"
+    xSql = xSql & " AND ',' + [MNT_生産管理ｺﾝﾄﾛｰﾙ].[生地用大分類CD] + ',' like '%,' + Convert(Varchar, [M_企業食材].[大分類CD]) + ',%'"
     xSql = xSql & ")"
     xSql = xSql & ") AS TMP"
     xSql = xSql & " WHERE TMP.[SESSIONID] = [SVC_生産計画書].[SESSIONID]"

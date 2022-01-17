@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 16.7.15 -->
+<!-- Rev 22.1.17 -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 16.1.20   No.15_021 生産管理(ベーカリー店舗内向け) 新規作成 by 佐藤
 '*              : Rev 16.5.24   No.15_021 生産管理追加対応(ベーカリー店舗内向け) 累計行を追加 by 佐藤
 '*              : Rev 16.7.15   afUpdateWork_KijiInfo(kensakuAjax_preview.asp)のタイムアウトを2分に変更 by 吉村
+'*              : Rev 22.1.17  No.268 生産計画発注リスト出力条件の追加 by 鈴木
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tcr030/include_default.asp"-->

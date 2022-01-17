@@ -14,6 +14,7 @@ Response.Clear()
 '*  機能概要    : 食材検索レイヤのajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.8   No.15_021 生産管理(ベーカリー店舗内向け) 新規作成 by 酒匂
+'*              : Rev 22.1.17  No.268 生産計画発注リスト出力条件の追加 by 鈴木
 '************************************************************************
     
     '--------------------------------------------------------
@@ -73,7 +74,6 @@ Function asAjaxMain()
 '*  機能概要    : メイン処理
 '*  引数        : 無し
 '*  備考        : 
-'*  更新履歴    : Rev 16.1.8   No.15_021 生産管理(ベーカリー店舗内向け) 新規作成 by 酒匂
 '************************************************************************
     
     Dim xSql
@@ -105,17 +105,19 @@ Function asAjaxMain()
     xSql = ""
     xSql = xSql & "SELECT"
     xSql = xSql & " COUNT(*) AS 件数"
-    xSql = xSql & " FROM [VM_企業店舗食材] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [企業CD] = ?"
-    xSql = xSql & "   AND [店舗CD] = ?"
+    xSql = xSql & "  FROM [VM_企業店舗食材] WITH(NOLOCK)"
+    xSql = xSql & " INNER JOIN WITH(NOLOCK)"
+    xSql = xSql & "       [MNT_生産管理ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
+    xSql = xSql & "    ON [MNT_生産管理ｺﾝﾄﾛｰﾙ].[企業CD] = [VM_企業店舗食材].[企業CD]"
+    xSql = xSql & " WHERE [VM_企業店舗食材].[企業CD] = ?"
+    xSql = xSql & "   AND [VM_企業店舗食材].[店舗CD] = ?"
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)                    '企業CD, numeric(8, 0)
     Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)                       '店舗CD, numeric(4, 0)
-    xSql = xSql & "   AND 大分類CD = ( SELECT 焼成持込用大分類CD FROM MNT_生産管理ｺﾝﾄﾛｰﾙ WHERE 企業CD = ?)"
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)                    '企業CD, numeric(8, 0)
+    xSql = xSql & "   AND ',' + [MNT_生産管理ｺﾝﾄﾛｰﾙ].[焼成持込用大分類CD] + ',' like '%,' + Convert(Varchar, [VM_企業店舗食材].[大分類CD]) + ',%'"
     xSql = xSql & "   AND ("
-    xSql = xSql & "     (半製品区分 = 0)"
+    xSql = xSql & "     ([VM_企業店舗食材].[半製品区分] = 0)"
     xSql = xSql & "     OR "
-    xSql = xSql & "     (半製品区分 = 1 AND 配送部門CD <> 0)"
+    xSql = xSql & "     ([VM_企業店舗食材].[半製品区分] = 1 AND [VM_企業店舗食材].[配送部門CD] <> 0)"
     xSql = xSql & "   )"
 
     '食材ｺｰﾄﾞ指定時
@@ -184,17 +186,19 @@ Function asAjaxMain()
     xSql = xSql & " [企業食材CD]"            '0
     xSql = xSql & ",[企業食材名称]"          '1
     xSql = xSql & ",ROW_NUMBER() OVER (PARTITION BY [VM_企業店舗食材].[企業CD] ORDER BY [企業食材CD]) 行番号"
-    xSql = xSql & " FROM [VM_企業店舗食材] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [企業CD] = ?"
-    xSql = xSql & "   AND [店舗CD] = ?" 
+    xSql = xSql & "  FROM [VM_企業店舗食材] WITH(NOLOCK)"
+    xSql = xSql & " INNER JOIN WITH(NOLOCK)"
+    xSql = xSql & "       [MNT_生産管理ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
+    xSql = xSql & "    ON [MNT_生産管理ｺﾝﾄﾛｰﾙ].[企業CD] = [VM_企業店舗食材].[企業CD]"
+    xSql = xSql & " WHERE [VM_企業店舗食材].[企業CD] = ?"
+    xSql = xSql & "   AND [VM_企業店舗食材].[店舗CD] = ?" 
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)                             '企業CD, numeric(8, 0)
     Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)                                '店舗CD, numeric(4, 0)
-    xSql = xSql & "   AND 大分類CD = ( SELECT 焼成持込用大分類CD FROM MNT_生産管理ｺﾝﾄﾛｰﾙ WHERE 企業CD = ?)"
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)                             '企業CD, numeric(8, 0)
+    xSql = xSql & "   AND ',' + [MNT_生産管理ｺﾝﾄﾛｰﾙ].[焼成持込用大分類CD] + ',' like '%,' + Convert(Varchar, [VM_企業店舗食材].[大分類CD]) + ',%'"
     xSql = xSql & "   AND ("
-    xSql = xSql & "     (半製品区分 = 0)"
+    xSql = xSql & "     ([VM_企業店舗食材].[半製品区分] = 0)"
     xSql = xSql & "     OR "
-    xSql = xSql & "     (半製品区分 = 1 AND 配送部門CD <> 0)"
+    xSql = xSql & "     ([VM_企業店舗食材].[半製品区分] = 1 AND [VM_企業店舗食材].[配送部門CD] <> 0)"
     xSql = xSql & "   )"
 
     '食材ｺｰﾄﾞ指定時
