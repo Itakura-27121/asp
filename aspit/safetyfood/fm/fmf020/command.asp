@@ -403,26 +403,13 @@ function afSyokuzaiTouroku(xPhase,xSyokuzaiFlg)
         <%
         '★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★
 	    '★ PHP遷移時の文字コード対応のため
-	    '★ 『一時的に』document.charsetを"utf-8"へ変更する（暫定処理）
-	    '★ submit()の後で、document.charsetを"shift_jis"に戻す
-	    '★ 
-	    '★ ※本当に安全を期すならば、ASP側に中間ページを用意して、パラメータを全てDBに入れる必要がある
+	    '★ 中間ページ、common/to_php.aspを経由してPHPへ遷移する
 	    '★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★
-        Dim xActionUrl
-        If xstrWkComType = CON_SIIRE then
-            xActionUrl = LOAD_MAPPATH_2 & "/food/master/tmf210"
-        Else
-            xActionUrl = LOAD_MAPPATH_2 & "/food/master/tmf430"
-        End If
-
         %>
-		document.charset="utf-8";
         SubWin_Input = window.open("../../../food/common_t/vbs_null.asp"
                                      , "WindowRegistTMF"
                                      , "toolbar=no,menubar=no,location=no,scrollbars=yes,status=no,resizable=yes,width=1250,height=550");
-        frmOpenTMF.action ="<%= xActionUrl %>"
         frmOpenTMF.submit();
-        document.charset="shift_jis";
 
    <% Else %>
         <%
@@ -590,7 +577,7 @@ end function
 	afSyokuzaiimg3(<%=Request("hyojiFlg")%>);<%end if%>
 <%if CStr(Request("hidnoOnloadFlg")) <> "1" then%>frmCommand.submit();<%end if%>" onunload="if(window.SubWin_Input){window.SubWin_Input.close();}">
 
-<form name="frmOpenTMF" target="WindowRegistTMF" method="post">
+<form name="frmOpenTMF" target="WindowRegistTMF" method="post" action="../../common/to_php.asp">
 	<input type="hidden" id="makerCode" name="makerCode" value="<%=Request("makerCd")%>" />
 	<input type="hidden" id="makerPrivateCode" name="makerPrivateCode" value="<%=Request("makerPrvCd")%>" />
 	<input type="hidden" id="kyotuShohinCode" name="kyotuShohinCode" value="<%=Request("cmGoodsCd")%>" />
@@ -600,6 +587,16 @@ end function
 	<input type="hidden" id="FDBFLG" name="FDBFLG" value="" />
 	<input type="hidden" id="TBLFLG" name="TBLFLG" value="" />
 	<input type="hidden" id="shoriMode" name="shoriMode" value="<% = INSERT_WITH_FDB %>" />	
+<%
+Dim xActionTarget
+If xstrWkComType = CON_SIIRE then
+    xActionTarget = "tmf210"
+Else
+    xActionTarget = "tmf430"
+End If
+%>
+	<input type="hidden" name="ActionPrefix" value="food/master" />
+	<input type="hidden" name="ActionTarget" value="<% = xActionTarget %>" />
 </form>
 
 <form name="frmCommand" action="meisai.asp" method="post" target="fraMeisai">
