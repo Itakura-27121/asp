@@ -16,7 +16,7 @@
 '*              : 2014/06/24 Rev 14.6.24 カレンダー追加 by 樋野
 '*              : Rev 14. 9.12 企業公開商品の抽出条件修正 by 末永
 '*              : Rev 19.2.13 No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) ASP画面遷移をPHP新画面へ切替 by 藤本
-'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 22.1.14  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 
 '************************************************************************
@@ -934,17 +934,16 @@ end sub
 <%
 Sub asEditHTML()
 '************************************************************************
-'*  関数名　　: Sub asEditHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 検索データ表示HTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴  : 2008/12/15 Rev 8.12.15 新規作成  by 北原
-'*			　: 2009/10/30 Rev 9.10.30 説明文HTMLの追加  by Seike
-'*  　　　　　: 2010/08/30 Rev 10.8.30 企業依頼食材(一覧ピンク行)の説明文言追加 by M.Iiduka
-'*            : Rev 14. 9.12 企業公開商品の抽出条件修正 by 末永
-'*            : Rev19.2.13 No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) ASP画面遷移をPHP新画面へ切替 by 藤本
+'*  関数名      : Sub asEditHTML() 
+'*  機能概要    : 検索データ表示HTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2008/12/15 Rev 8.12.15 新規作成  by 北原
+'*              : 2009/10/30 Rev 9.10.30 説明文HTMLの追加  by Seike
+'*              : 2010/08/30 Rev 10.8.30 企業依頼食材(一覧ピンク行)の説明文言追加 by M.Iiduka
+'*              : Rev 14. 9.12 企業公開商品の抽出条件修正 by 末永
+'*              : Rev19.2.13 No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) ASP画面遷移をPHP新画面へ切替 by 藤本
+'*              : Rev 22.1.14  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xButtonBack
 Dim xButtonNext
@@ -989,11 +988,13 @@ Const SHORI_MODE_INSERT = "10"
 <%end if%>
     <center>
     <%'新規作成用%>
-    <form name="frmOpenShinki" action="<%= LOAD_MAPPATH_2 %>/food/master/tmf210" target="WindowRegistFMF030" method="post">
+    <form name="frmOpenShinki" target="WindowRegistFMF030" method="post" action="../../common/to_php.asp">
         <input type="hidden" id="shoriMode" name="shoriMode" value="<% = SHORI_MODE_INSERT %>">
         <input type="hidden" id="selectedKigyoCode" name="selectedKigyoCode" value="" />
         <input type="hidden" id="defaultShokuzaiCode" name="defaultShokuzaiCode" value="" />
         <input type="hidden" id="defaultShokuzaiName" name="defaultShokuzaiName" value="" />
+        <input type="hidden" name="ActionPrefix" value="food/master" />
+        <input type="hidden" name="ActionTarget" value="tmf210" />
     </form>
     <%if agintUpFlg ="3" then 'ﾀﾞｳﾝﾛｰﾄﾞ画面の呼出%>
 	<form action="download.asp" target="_self" method="post" name="frmIchiran" onsubmit="return false" onunload="alert();frmIchiran.submit();">
@@ -1265,13 +1266,12 @@ end sub
 <%
 Sub asJavascript()
 '************************************************************************
-'*  関数名　　: Sub asJavascript() 
-'*  版数　　　: 001
-'*  機能概要　: JavaScript関数呼び出し
-'*  引数　　　: 
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴  : 2008/12/15 Rev 8.12.15 新規作成  by 北原
+'*  関数名      : Sub asJavascript()
+'*  機能概要    : JavaScript関数呼び出し
+'*  引数        : 
+'*  備考        :
+'*  更新履歴    : 2008/12/15 Rev 8.12.15 新規作成  by 北原
+'*              : Rev 22.1.14  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
     
     call cfFormatNumber
@@ -1406,15 +1406,10 @@ function asInsSyokuzaiCall(vIdx){
     <%
     '★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★
     '★ PHP遷移時の文字コード対応のため
-    '★ 『一時的に』document.charsetを"utf-8"へ変更する（暫定処理）
-    '★ submit()の後で、document.charsetを"shift_jis"に戻す
-    '★ 
-    '★ ※本当に安全を期すならば、ASP側に中間ページを用意して、パラメータを全てDBに入れる必要がある
+    '★ 中間ページ、common/to_php.aspを経由してPHPへ遷移する
     '★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★
     %>
-	document.charset="utf-8";
 	frmOpenShinki.submit();
-    document.charset="shift_jis";
 }
 
 //食材登録ｳｲﾝﾄﾞｳを閉じる
