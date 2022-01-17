@@ -9,11 +9,11 @@
 <!--#INCLUDE FILE="../../food/common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : head.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 初期画面を表示
-'*  備考　　　　　: FDB専用メニュー画面
-'*  更新履歴　　　: 2008/11/04 Rev 8.11.04 新規作成  by 土井
+'*  ファイル名  : head.asp
+'*  機能概要    : 初期画面を表示
+'*  備考        : FDB専用メニュー画面
+'*  更新履歴    : 2008/11/04 Rev 8.11.04 新規作成  by 土井
+'*              : Rev 22.1.17  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <html>
@@ -44,7 +44,7 @@ function asjSubWinOpen(xMsgFlg)
 	var option
 
 	url = 'subwin_pw.asp?hidMsgFlg=' + xMsgFlg 
-	option = 'width=450,height=220,top=240,left=320,'
+	option = 'width=520,height=220,top=240,left=320,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=no'
 

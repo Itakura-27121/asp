@@ -1,10 +1,10 @@
 <%
 '************************************************************************
-'*  ファイル名　  : javascript.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: Javascript
-'*  備考　　　　　:
-'*  更新履歴	  : 2008/11/04 Ver 001 新規作成  by 土井
+'*  ファイル名  : javascript.asp
+'*  機能概要    : Javascript
+'*  備考        :
+'*  更新履歴    : 2008/11/04 Ver 001 新規作成  by 土井
+'*              : Rev 22.1.17  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 
@@ -19,7 +19,7 @@ function asjSubWinOpenKg(xMsgFlg)
 	var option
 
 	url = 'subwin_kigyo.asp?hidMsgFlg=' + xMsgFlg 
-	option = 'width=350,height=400,top=150,left=320,'
+	option = 'width=520,height=400,top=150,left=320,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=no'
 
