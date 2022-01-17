@@ -16,6 +16,7 @@
 '*              : 2010/03/30 Ver 003 SVF化 by 鈴木
 '*              : 2014/06/24 Rev 14.6.24 カレンダー追加 by 樋野
 '*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 22.1.14  No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
@@ -146,6 +147,13 @@ function afKensaku()
 	parent.fraKensaku.asSetDispCnt();
 	parent.fraKensaku.frmSearch.submit();
 }
+function asOnClickKensaku() {
+    if (afIsEnabled(document.imgKensaku)) {
+        afDisable();
+        asWindowClose();
+        afKensaku();
+    }
+}
 
 function asWindowClose()
 {
@@ -157,14 +165,17 @@ function asWindowClose()
 // FDB登録依頼表
 function afFdbReport()
 {
-    parent.fraMeisai.frmIchiran.hidUpFlg.value=2;
-    parent.fraMeisai.frmIchiran.hidKensakuHoukou.value=0;
-    parent.fraMeisai.document.frmIchiran.action='meisai.asp'
-    parent.fraMeisai.document.frmIchiran.target='fraMeisai'
-    parent.fraMeisai.frmIchiran.submit();
-    if (parent.fraMeisai.frmIchiran.hidSkipFlg.value=false){
-		parent.fraMeisai.ajCrwWindowChk();
-		parent.fraMeisai.asWindowOpen();
+    if (afIsEnabled(document.imgFdbReport)) {
+        afDisable();
+        parent.fraMeisai.frmIchiran.hidUpFlg.value=2;
+        parent.fraMeisai.frmIchiran.hidKensakuHoukou.value=0;
+        parent.fraMeisai.document.frmIchiran.action='meisai.asp'
+        parent.fraMeisai.document.frmIchiran.target='fraMeisai'
+        parent.fraMeisai.frmIchiran.submit();
+        if (parent.fraMeisai.frmIchiran.hidSkipFlg.value=false){
+            parent.fraMeisai.ajCrwWindowChk();
+            parent.fraMeisai.asWindowOpen();
+        }
     }
 }
 
@@ -178,24 +189,29 @@ function afPreview()
 // FDB登録依頼CSV
 function afFdbCsv()
 {
-    parent.fraMeisai.frmIchiran.hidUpFlg.value=3;
-    parent.fraMeisai.frmIchiran.hidKensakuHoukou.value=0;
-    parent.fraMeisai.document.frmIchiran.action='meisai.asp'
-    parent.fraMeisai.document.frmIchiran.target='fraMeisai'
-    parent.fraMeisai.frmIchiran.submit();
+    if (afIsEnabled(document.imgFdbCsv)) {
+        afDisable();
+        parent.fraMeisai.frmIchiran.hidUpFlg.value=3;
+        parent.fraMeisai.frmIchiran.hidKensakuHoukou.value=0;
+        parent.fraMeisai.document.frmIchiran.action='meisai.asp'
+        parent.fraMeisai.document.frmIchiran.target='fraMeisai'
+        parent.fraMeisai.frmIchiran.submit();
+    }
 }
 
 // 関連付け依頼確認
 function afMail()
 {
-    if (confirm("チェックされた商品の関連付け依頼を確認済みにしますか？"))
-    {
-        afDisable();
-		parent.fraMeisai.frmIchiran.hidUpFlg.value=4;
-		parent.fraMeisai.frmIchiran.hidKensakuHoukou.value=0;
-		parent.fraMeisai.document.frmIchiran.action='meisai.asp'
-		parent.fraMeisai.document.frmIchiran.target='fraMeisai'
-		parent.fraMeisai.frmIchiran.submit();
+    if (afIsEnabled(document.imgMail)) {
+        if (confirm("チェックされた商品の関連付け依頼を確認済みにしますか？"))
+        {
+            afDisable();
+            parent.fraMeisai.frmIchiran.hidUpFlg.value=4;
+            parent.fraMeisai.frmIchiran.hidKensakuHoukou.value=0;
+            parent.fraMeisai.document.frmIchiran.action='meisai.asp'
+            parent.fraMeisai.document.frmIchiran.target='fraMeisai'
+            parent.fraMeisai.frmIchiran.submit();
+        }
     }
 }
 
@@ -214,15 +230,15 @@ function afMail()
 	<table class="tblCommand" style="border-spacing:0">
 		<!--検索ボタン(使用可)-->
 		<tr><td nowrap align="center"><a href="#" target="_self" onMouseOver="afKensakuimg1()" onMouseOut="afKensakuimg2()">
-			<img src="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="afDisable();asWindowClose();afKensaku();" border="0" width="90" height="18"></a></td>
+			<img src="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="asOnClickKensaku();" border="0" width="90" height="18"></a></td>
 		</tr>
 		<!--FDB登録依頼表ボタン(使用不可)-->
 		<tr><td nowrap align="center"><a href="#" target="_self" onMouseOver="afFdbRepimg1()" onMouseOut="afFdbRepimg2()">
-			<img src="../images/fdbreport_disable.gif" name="imgFdbReport" alt="FDB登録依頼表" onclick="afDisable();afFdbReport();" border="0" width="90" height="18" disabled></a></td>
+			<img src="../images/fdbreport_disable.gif" name="imgFdbReport" alt="FDB登録依頼表" onclick="afFdbReport();" border="0" width="90" height="18" disabled></a></td>
 		</tr>
 		<!--FDB登録依頼CSVボタン(使用不可)-->
 		<tr><td nowrap align="center"><a href="#" target="_self" onMouseOver="afFdbCsvimg1()" onMouseOut="afFdbCsvimg2()">
-			<img src="../images/fdbcsv_disable.gif" name="imgFdbCsv" alt="FDB登録依頼CSV" onclick="afDisable();afFdbCsv();" border="0" width="90" height="18" disabled></a></td>
+			<img src="../images/fdbcsv_disable.gif" name="imgFdbCsv" alt="FDB登録依頼CSV" onclick="afFdbCsv();" border="0" width="90" height="18" disabled></a></td>
 		</tr>
 		<!--関連付け依頼確認(使用不可)-->
 		<tr><td nowrap align="center"><a href="#" target="_self" onMouseOver="afMailimg1()" onMouseOut="afMailimg2()">

@@ -19,6 +19,7 @@
 '*              : 2014/08/05 Rev 14.6.19 食の安心２次対応 で発覚した障害の対応 by 鶴田
 '*              : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 岩武
 '*              : Rev 22.1.13  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 22.1.14  No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
@@ -159,7 +160,7 @@ function asCtgryBtnClk(xCtgryId, xHyojiFlg){
 
 	var apIndex;
 
-	if (frmList.master.disabled==true) {
+	if (afIsEnabled(frmList.master)==false) {
 		return false;
 	}
 	parent.fraMeisai.document.frmMeisai.hidCtgryId.value = xCtgryId
@@ -209,7 +210,7 @@ function afInputChk(xHyojiFlg)
 		return true;
 	}
 
-	if (frmList.master.disabled==true) {
+	if (afIsEnabled(frmList.master)==false) {
 		if (parent.fraMeisai.document.frmMeisai.hidWork.value=='work') {
 			alert("新規登録ボタンまたは読込みボタンを押下してください。")
 		} else {

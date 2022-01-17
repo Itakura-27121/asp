@@ -3,11 +3,11 @@
 <%
 '************************************************************************
 '*  ファイル名　: command.asp
-'*  版数　　　　: 001
 '*  機能概要　　: コマンド画面を表示
 '*  備考　　　　:
 '*  更新履歴　　: 2010/10/14 Ver 001 新規作成  by 神田
 '*              : 2014/06/24 Rev 14.6.24 カレンダー追加 by 樋野
+'*              : Rev 22.1.14 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 
 '************************************************************************
@@ -27,15 +27,23 @@
 // ブラウザの戻るボタンを無効化
 history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
 
 // コマンドボタン動作処理
 function afKensakuimg1()
 {
-	document.imgKensaku.src="../images/kensakukaishi_on.gif";
+    if (afIsEnabled(document.imgKensaku)) {
+        document.imgKensaku.src="../images/kensakukaishi_on.gif";
+    }
 }
 function afKensakuimg2()
 {
-	document.imgKensaku.src="../images/kensakukaishi.gif";
+    if (afIsEnabled(document.imgKensaku)) {
+        document.imgKensaku.src="../images/kensakukaishi.gif";
+    }
 }
 
 function afMenuimg1()
@@ -60,14 +68,14 @@ function afTopimg2()
 function afDisable()
 {
 	imgKensaku.src="../images/kensakukaishi_disable.gif"
-	imgKensaku.disabled=true;
+	imgKensaku.setAttribute("disabled", true);
 }
 
 // 2重クリック解除
 function afDisOffKensaku()
 {
 	imgKensaku.src="../images/kensakukaishi.gif"
-	imgKensaku.disabled=false;
+	imgKensaku.removeAttribute("disabled");
 }
 
 // プログラム終了確認
@@ -87,17 +95,22 @@ function asWindowClose()
 // 検索
 function afKensaku()
 {
-	//仕入先ﾎﾟｯﾌﾟを閉じる
-	parent.fraKensaku.ajShiireSubWinChk();
+    if (afIsEnabled(document.imgKensaku)) {
+        afDisable();
+        asWindowClose();
+
+        //仕入先ﾎﾟｯﾌﾟを閉じる
+        parent.fraKensaku.ajShiireSubWinChk();
 	
-    // 入力チェック
-	if(parent.fraKensaku.afjNyuryokuChk()==false){
-	    imgKensaku.src="../images/kensakukaishi.gif"
-		imgKensaku.disabled=false;
-		return false;
-	};
-	parent.fraKensaku.asSetDispCnt();
-	parent.fraKensaku.frmSearch.submit();
+        // 入力チェック
+        if(parent.fraKensaku.afjNyuryokuChk()==false){
+            imgKensaku.src="../images/kensakukaishi.gif"
+            imgKensaku.removeAttribute("disabled");
+            return false;
+        };
+        parent.fraKensaku.asSetDispCnt();
+        parent.fraKensaku.frmSearch.submit();
+    }
 }
 
 
@@ -116,7 +129,7 @@ function afKensaku()
 	<table class="tblCommand" >
 		<!--検索ボタン(使用可)-->
 		<tr><td nowrap align="center"><a href="#" target="_self" onMouseOver="afKensakuimg1()" onMouseOut="afKensakuimg2()">
-			<img src="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="afDisable();asWindowClose();afKensaku();" border="0" width="90" height="18"></td></a>
+			<img src="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="afKensaku();" border="0" width="90" height="18"></td></a>
 		</tr>		
 		<!--ﾒﾆｭｰに戻るボタン(使用可)-->
 		<tr><td nowrap align="center"><a href="#" target="_self" onMouseOver="afMenuimg1()" onMouseOut="afMenuimg2()">
