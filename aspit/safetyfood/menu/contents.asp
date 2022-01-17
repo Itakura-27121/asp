@@ -14,6 +14,7 @@
 '*  備考        : FDB専用メニュー画面
 '*  更新履歴    : 2008/11/04 Rev 8.11.04 新規作成  by 土井
 '*              : Rev 17.11.27 No.17_034 PHPログオン対応・ログアウト先を修正 by 吉村
+'*              : Rev 22.1.17  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <html>
@@ -46,7 +47,7 @@ function asjSubWinOpenPw(xMsgFlg)
 	var option
 
 	url = 'subwin_pw.asp?hidMsgFlg=' + xMsgFlg 
-	option = 'width=450,height=220,top=240,left=320,'
+	option = 'width=520,height=220,top=240,left=320,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=no'
 
@@ -65,7 +66,7 @@ function asjSubWinOpenKg(xMsgFlg)
 	var option
 
 	url = 'subwin_kigyo.asp?hidMsgFlg=' + xMsgFlg 
-	option = 'width=350,height=400,top=150,left=320,'
+	option = 'width=520,height=400,top=150,left=320,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=no'
 

@@ -7,7 +7,7 @@
 '*  備考        :
 '*  更新履歴    : 2010/10/14 Ver 001 新規作成  by 神田
 '*              : 2014/06/27 Ver 002 カレンダー追加  by 樋野
-'*              : Rev 22.1.14  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 22.1.17  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 
 '************************************************************************
@@ -278,7 +278,7 @@ Sub asJavascript()
 '*  備考        :
 '*  更新履歴    : 2010/10/14 Ver 001 新規作成  by 神田
 '*              : 2014/06/27 Ver 002 カレンダー追加  by 樋野
-'*              : Rev 22.1.14  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 22.1.17  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 	
 	Call csGetCookie
@@ -377,7 +377,7 @@ function asjOpenSiireSubWin(apstrSiire,apstrTenpoCd){
 	
 	url = '../../subwin/siiremulti/siiremulti_search.asp?selSiire=' + apstrSiire + '&cgintTenpoCd=' + apstrTenpoCd;
 
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 	option = option + 'left=0,top=0'

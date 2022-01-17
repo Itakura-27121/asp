@@ -9,13 +9,13 @@
 <!--#INCLUDE FILE="../../../food/common/putlog.asp" -->
 <%
 '************************************************************************
-'*  ファイル名　  : search_goods.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 項目絞込み画面
-'*  備考　　　　　:
-'*  更新履歴　　  : 2009/11/4  新規作成  by Seike
-'*				  : 2010/07/12 Rev 10.7.12 PB/NB分類項目を追加　by 神田
-'*			      : 2014/07/02 Rev 14.7.02 食の安心２次対応　by 樋野
+'*  ファイル名  : search_goods.asp
+'*  機能概要    : 項目絞込み画面
+'*  備考        :
+'*  更新履歴    : 2009/11/4  新規作成  by Seike
+'*              : 2010/07/12 Rev 10.7.12 PB/NB分類項目を追加　by 神田
+'*              : 2014/07/02 Rev 14.7.02 食の安心２次対応　by 樋野
+'*              : Rev 22.1.17  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <html>
@@ -147,7 +147,7 @@ function csOpenSiireSubWin(apstrSiire,apstrTenpoCd){
 	var option
 	ajSiireWindowChk();
 	url = '../../subwin/siire/siire_serch.asp?selSiire=' + apstrSiire + '&cgintTenpoCd=' + apstrTenpoCd;
-	option = 'width=350,height=550,'
+	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
 	option = option + 'status=no,location=no,resizable=yes'
 	apSiireSubWin = window.open(url,'subWindow',option)
