@@ -10,12 +10,12 @@
 
 <%
 '************************************************************************
-'*  ファイル名　  : list.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: カロリー入力の検索画面を作成
-'*  備考　　　　　:
-'*  更新履歴　　　: 2009/12/04 Ver 001 版数を001とする  by Seike
-'*  更新履歴　　　: 2010/11/16 Rev 10.11.16 表示幅変更  by doi
+'*  ファイル名  : list.asp
+'*  機能概要    : カロリー入力の検索画面を作成
+'*  備考        :
+'*  更新履歴    : 2009/12/04 Ver 001 版数を001とする  by Seike
+'*              : 2010/11/16 Rev 10.11.16 表示幅変更  by doi
+'*              : Rev 22.1.17  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <html>
@@ -39,15 +39,15 @@ function asSetKensu(){
 	if (jSettei==2){
 		frmSearch.hidTaisho.value=2;
 		frmSearch.radTaisho.value=2;
-		frmSearch.radTaisho(2).checked = true;
+		document.getElementById("radTaisho_2").checked = true;
 	}else if(jSettei==1){
 		frmSearch.hidTaisho.value=1;
 		frmSearch.radTaisho.value=1;
-		frmSearch.radTaisho(1).checked = true;
+		document.getElementById("radTaisho_1").checked = true;
 	}else{
 		frmSearch.hidTaisho.value=0;
 		frmSearch.radTaisho.value=0;
-		frmSearch.radTaisho(0).checked = true;
+		document.getElementById("radTaisho_0").checked = true;
 	}
 }
 
@@ -90,7 +90,14 @@ function ajPopWindowChk(){
 		parent.fraMeisai.ajWindowChk()
 	}
 }
-
+function onClickReset() {
+    ajPopWindowChk();
+    frmSearch.reset();
+    asSetKensu();
+    if (document.getElementById("apArrayTyubunruiCnt").value != "0") {
+        csChgSecondListValue(frmSearch.selTyuBunrui,frmSearch.selDaiBunrui.selectedIndex,0,true,true,valCyuBunrui,txtCyuBunrui,cntCyuBunrui,0,false);
+    }
+}
 
 //-->
 </script>
@@ -175,13 +182,9 @@ Sub asEditHTML
 			</select>件</TD>
 		<TD WIDTH="85px" NOWRAP colspan="1" align="center" class="tdData">
 			<input type="button" value="入力リセット" style="HEIGHT: 22px; WIDTH: 80px" id="reset1" name="resClear" 
-			onclick="ajPopWindowChk();reset();asSetKensu();
-			<%if apArrayTyubunruiCnt <> 0 then%>
-			csChgSecondListValue(frmSearch.selTyuBunrui,frmSearch.selDaiBunrui.selectedIndex,0,true,true,valCyuBunrui,txtCyuBunrui,cntCyuBunrui,0,false);">
-			<%else%>
-			">
-			<%end if%>			
-			</TD></TR>
+			onclick="onClickReset()">
+		</TD>
+	</TR>
 	<TR>
 		<TD NOWRAP WIDTH="105px"  class="tdHead"><font color="white">対象</font></TD>
 		<TD NOWRAP WIDTH="405px" colspan="2" class="tdData">
@@ -205,9 +208,9 @@ Sub asEditHTML
 			xChk2 ="checked"		
 		end select
 		%>
-			<input type="radio"		name="radTaisho" value="0"	<%=xChk0%> onclick="asSetTaisho(0);"> 全て
-			<input type="radio"		name="radTaisho" value="1"	<%=xChk1%> onclick="asSetTaisho(1);"> 設定済分
-			<input type="radio"		name="radTaisho" value="2"	<%=xChk2%> onclick="asSetTaisho(2);"> 未設定分</TD></TR>
+			<input type="radio" name="radTaisho" value="0" id="radTaisho_0" <%=xChk0%> onclick="asSetTaisho(0);"> 全て
+			<input type="radio" name="radTaisho" value="1" id="radTaisho_1" <%=xChk1%> onclick="asSetTaisho(1);"> 設定済分
+			<input type="radio" name="radTaisho" value="2" id="radTaisho_2" <%=xChk2%> onclick="asSetTaisho(2);"> 未設定分</TD></TR>
 			<input type="hidden"	name="hidTaisho">
 	<TR>
 		<TD NOWRAP WIDTH="105px" class="tdHead"><font color="white">仕入先名</font></TD>
@@ -230,7 +233,10 @@ Sub asEditHTML
 			<select size="1" name="selTyuBunrui" style="WIDTH:100%">
 				<%'■初期は選択なしのみ(大分類onchange)■%>
 				<option value="NOSELECT" selected>選択なし</option>
-			</select></TD></TR>
+			</select>
+			<input type="hidden" id="apArrayTyubunruiCnt" value="<%=apArrayTyubunruiCnt%>">
+	    </TD>
+	</TR>
 	<TR>	
 		<TD NOWRAP WIDTH="105px" class="tdHead"><font color="white">企業食材コード</font></TD>
 		<TD NOWRAP WIDTH="405px" colspan="2" class="tdData">
