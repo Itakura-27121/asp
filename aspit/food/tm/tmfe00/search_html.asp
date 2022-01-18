@@ -11,7 +11,10 @@ Sub asCreateHtml_Search()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 13.6.3   No.13_002 アイビー向け開発 新規作成 by 吉村
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
+    Const CELL_HEADER_WIDTH = "120px"
+    Const CELL_FIELD_WIDTH = "240px"
 	Dim xIdx
 %>
 
@@ -36,22 +39,16 @@ Sub asCreateHtml_Search()
 <div id="divSearch" class="divKensakuFrame nodisp">
 <form name="frmSearch" id="idFrmSearch" action="../tmfe00/default.asp" method="POST" target="_self" onsubmit="return false">
 	<table width="100%" class="tbl_radius tbl_shadow tbl_border">
-	<colgroup>
-		<col width="120px">
-		<col width="240px">
-		<col width="120px">
-		<col width="*">
-	</colgroup>
 	<tr>
 		<td class="cell_header cell_center sub_cell_header3" style="height:20px" colspan="4">
 			登録対象発注分類
 		</td>
 	</tr>
 	<tr>
-		<td id="thSearch_<% = P_CON_GUIDANCE_HACCHU_BUNRUI_TANI %>" class="cell_header">
+		<td id="thSearch_<% = P_CON_GUIDANCE_HACCHU_BUNRUI_TANI %>" class="cell_header" style="width: <%=CELL_HEADER_WIDTH%>">
 			発注分類設定単位
 		</td>
-		<td class="cell_field">
+		<td class="cell_field" style="width: <%=CELL_FIELD_WIDTH%>">
 			<label for="rdoSearch_HacchuBunruiTani_<%=P_CON_HACCHU_BUNRUI_TANI_GYOTAI%>">
 				<input type="radio" name="rdoSearch_HacchuBunruiTani"
 				 id="rdoSearch_HacchuBunruiTani_<%=P_CON_HACCHU_BUNRUI_TANI_GYOTAI%>"
@@ -67,7 +64,7 @@ Sub asCreateHtml_Search()
 				 <% = cfIIf(apblnSearch_ExistTenpo, "", "disabled") %> />店舗
 			</label>
 		</td>
-		<td id="thSearch_<% = P_CON_GUIDANCE_SUPPORT_TANI %>" class="cell_header">
+		<td id="thSearch_<% = P_CON_GUIDANCE_SUPPORT_TANI %>" class="cell_header" style="width: <%=CELL_HEADER_WIDTH%>">
 			支援単位
 		</td>
 		<td class="cell_field">
@@ -274,17 +271,13 @@ Sub asCreateHtml_Search()
 	</table>
 	
 	<table class="nodisp tblSearch_ForNyushukko" width="100%" class="tbl_radius tbl_shadow tbl_border" style="margin-top: 10px;">
-	<colgroup>
-		<col width="120px">
-		<col width="*">
-	</colgroup>
 	<tr>
 		<td class="cell_header cell_center sub_cell_header3" style="height:20px" colspan="4">
 			表示条件
 		</td>
 	</tr>
 	<tr>
-		<td id="thSearch_<% = P_CON_GUIDANCE_DISPLAY_COUNT_FOR_NYUSHUKKO %>" class="cell_header">
+		<td id="thSearch_<% = P_CON_GUIDANCE_DISPLAY_COUNT_FOR_NYUSHUKKO %>" class="cell_header" style="width: <%=CELL_HEADER_WIDTH%>">
 			表示件数
 		</td>
 		<td class="cell_field" colspan="3">
@@ -299,19 +292,13 @@ Sub asCreateHtml_Search()
 	</table>
 	
 	<table class="nodisp tblSearch_ForNyushukko" width="100%" class="tbl_radius tbl_shadow tbl_border" style="margin-top: 10px;">
-	<colgroup>
-		<col width="120px">
-		<col width="245px">
-		<col width="120px">
-		<col width="*">
-	</colgroup>
 	<tr>
 		<td class="cell_header cell_center sub_cell_header3" style="height:20px" colspan="4">
 			登録食材条件
 		</td>
 	</tr>
 	<tr>
-		<td id="thSearch_<% = P_CON_GUIDANCE_TAISHO_KIKAN %>" class="cell_header">
+		<td id="thSearch_<% = P_CON_GUIDANCE_TAISHO_KIKAN %>" class="cell_header" style="width: <%=CELL_HEADER_WIDTH%>">
 			実績データ対象期間
 		</td>
 		<td class="cell_field" colspan="3">
@@ -345,17 +332,17 @@ Sub asCreateHtml_Search()
 		</td>
 	</tr>
 	<tr>
-		<td id="thSearch_<% = P_CON_GUIDANCE_BUMON %>" class="cell_header">
+		<td id="thSearch_<% = P_CON_GUIDANCE_BUMON %>" class="cell_header" style="width: <%=CELL_HEADER_WIDTH%>">
 			部門
 		</td>
-		<td class="cell_field" style="padding: 3px;">
+		<td class="cell_field" style="padding: 3px;" style="width: <%=CELL_FIELD_WIDTH%>">
 			<select id="idBumonSelector" name="selBumon" class="sel_100per" size="5" multiple>
 			</select>
 			<input type="hidden" id="idBumonSelector_InitValue"    value="<% = apstrSearch_Bumon %>">
 			<input type="hidden" id="idBumonSelector_FlagNoSelect" value="1">
 			<input type="hidden" id="idBumonSelector_ValueType"    value="<% = G_CON_BUMON_SELECT_VALUE_TYPE_CODE %>">
 		</td>
-		<td id="thSearch_<% = P_CON_GUIDANCE_SHIIRESAKI_FOR_NYUSHUKKO %>" class="cell_header_search ShiiresakiSearchAreaOpenerSecond">
+		<td id="thSearch_<% = P_CON_GUIDANCE_SHIIRESAKI_FOR_NYUSHUKKO %>" class="cell_header_search ShiiresakiSearchAreaOpenerSecond" style="width: <%=CELL_HEADER_WIDTH%>">
 			仕入先
 			<img src="<%=G_CON_IMG_ICON_SEARCH_GLASS%>" width="20px" height="20px">
 			<input type="hidden" class="Id_SelectBox" value="idShiiresakiSelector_ForNyushukko" />
@@ -373,22 +360,16 @@ Sub asCreateHtml_Search()
 	</table>
 	
 	<table class="nodisp tblSearch_ForRecipe" width="100%" class="tbl_radius tbl_shadow tbl_border" style="margin-top: 10px;">
-	<colgroup>
-		<col width="120px">
-		<col width="240px">
-		<col width="120px">
-		<col width="*">
-	</colgroup>
 	<tr>
 		<td class="cell_header cell_center sub_cell_header3" style="height:20px" colspan="4">
 			表示条件
 		</td>
 	</tr>
 	<tr>
-		<td id="thSearch_<% = P_CON_GUIDANCE_MEISAI_DISPLAY_TANI %>" class="cell_header">
+		<td id="thSearch_<% = P_CON_GUIDANCE_MEISAI_DISPLAY_TANI %>" class="cell_header" style="width: <%=CELL_HEADER_WIDTH%>">
 			明細表示単位
 		</td>
-		<td class="cell_field">
+		<td class="cell_field" style="width: <%=CELL_FIELD_WIDTH%>">
 			<label for="rdoMeisaiDisplayTani_<%=P_CON_MEISAI_DISPLAY_TANI_HACCHU_BUNRUI%>">
 				<input type="radio" name="rdoMeisaiDisplayTani"
 				 id="rdoMeisaiDisplayTani_<%=P_CON_MEISAI_DISPLAY_TANI_HACCHU_BUNRUI%>"
@@ -404,7 +385,7 @@ Sub asCreateHtml_Search()
 				 />メニュー
 			</label>
 		</td>
-		<td id="thSearch_<% = P_CON_GUIDANCE_DISPLAY_COUNT_FOR_RECIPE %>" class="cell_header">
+		<td id="thSearch_<% = P_CON_GUIDANCE_DISPLAY_COUNT_FOR_RECIPE %>" class="cell_header" style="width: <%=CELL_HEADER_WIDTH%>">
 			表示件数
 		</td>
 		<td class="cell_field">
@@ -419,29 +400,23 @@ Sub asCreateHtml_Search()
 	</table>
 	
 	<table class="nodisp tblSearch_ForRecipe" width="100%" class="tbl_radius tbl_shadow tbl_border" style="margin-top: 10px;">
-	<colgroup>
-		<col width="120px">
-		<col width="245px">
-		<col width="120px">
-		<col width="*">
-	</colgroup>
 	<tr>
 		<td class="cell_header cell_center sub_cell_header3" style="height:20px;" colspan="4">
 			登録メニュー条件
 		</td>
 	</tr>
 	<tr>
-		<td id="thSearch_<% = P_CON_GUIDANCE_MENU_GROUP %>" class="cell_header">
+		<td id="thSearch_<% = P_CON_GUIDANCE_MENU_GROUP %>" class="cell_header" style="width: <%=CELL_HEADER_WIDTH%>">
 			メニューグループ
 		</td>
-		<td class="cell_field" style="padding: 3px;">
+		<td class="cell_field" style="padding: 3px; width: <%=CELL_FIELD_WIDTH%>">
 			<select id="idMenuGroupSelector" name="selMenuGroup" class="sel_100per" size="5" multiple>
 			</select>
 			<input type="hidden" id="idMenuGroupSelector_InitValue"    value="<% = apstrSearch_MenuGroup %>">
 			<input type="hidden" id="idMenuGroupSelector_FlagNoSelect" value="1">
 			<input type="hidden" id="idMenuGroupSelector_ValueType"    value="<% = G_CON_MENU_GROUP_SELECT_VALUE_TYPE_CODE_UNION_TEXT %>">
 		</td>
-		<td id="thSearch_<% = P_CON_GUIDANCE_MENU_BUMON %>" class="cell_header">
+		<td id="thSearch_<% = P_CON_GUIDANCE_MENU_BUMON %>" class="cell_header" style="width: <%=CELL_HEADER_WIDTH%>">
 			メニュー部門
 		</td>
 		<td class="cell_field" style="padding: 3px;">
@@ -478,12 +453,8 @@ Sub asCreateHtml_Search()
 	</table>
 	
 	<table class="nodisp tblSearch_ForRecipe" width="100%" class="tbl_radius tbl_shadow tbl_border" style="margin-top: 0px;">
-	<colgroup>
-		<col width="120px">
-		<col width="*">
-	</colgroup>
 	<tr>
-		<td id="thSearch_<% = P_CON_GUIDANCE_MENU_CODE %>" class="cell_header">
+		<td id="thSearch_<% = P_CON_GUIDANCE_MENU_CODE %>" class="cell_header" style="width: <%=CELL_HEADER_WIDTH%>">
 			メニューコード
 		</td>
 		<td class="cell_field">
@@ -626,17 +597,17 @@ Sub asCreateHtml_Search()
 		<col width="*">
 	</colgroup>
 	<tr>
-		<td id="thSearch_<% = P_CON_GUIDANCE_DAI_BUNRUI %>" class="cell_header">
+		<td id="thSearch_<% = P_CON_GUIDANCE_DAI_BUNRUI %>" class="cell_header" style="width: <%=CELL_HEADER_WIDTH%>">
 			食材大分類
 		</td>
-		<td class="cell_field" style="padding: 3px;">
+		<td class="cell_field" style="padding: 3px;width: <%=CELL_FIELD_WIDTH%>">
 			<select id="idDaiBunruiSelector" name="selDaiBunrui" class="sel_100per" size="5" multiple>
 			</select>
 			<input type="hidden" id="idDaiBunruiSelector_InitValue"    value="<% = apstrSearch_DaiBunrui %>">
 			<input type="hidden" id="idDaiBunruiSelector_FlagNoSelect" value="1">
 			<input type="hidden" id="idDaiBunruiSelector_ValueType"    value="<% = G_CON_SHOKUZAI_DAI_BUNRUI_SELECT_VALUE_TYPE_CODE %>">
 		</td>
-		<td id="thSearch_<% = P_CON_GUIDANCE_CHU_BUNRUI %>" class="cell_header">
+		<td id="thSearch_<% = P_CON_GUIDANCE_CHU_BUNRUI %>" class="cell_header" style="width: <%=CELL_HEADER_WIDTH%>">
 			食材中分類
 		</td>
 		<td class="cell_field" style="padding: 3px;">

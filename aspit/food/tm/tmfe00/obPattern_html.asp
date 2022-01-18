@@ -112,6 +112,7 @@ Sub asCreateHtml_ObMeisai_Meisai(vMaxCount, vRcdNumber, vRcdCount, vListTbl(), v
 '*              : vSearchResult     : データ検索結果
 '*  備考        :
 '*  更新履歴    : Rev 13.6.3   No.13_002 アイビー向け開発 新規作成 by 吉村
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 	If apintObMeisai_ErrorMessage <> "" Then
 		Call asCreateHtml_CreateMessageHtml(apintObMeisai_ErrorMessage)
@@ -208,27 +209,20 @@ Sub asCreateHtml_ObMeisai_Meisai(vMaxCount, vRcdNumber, vRcdCount, vListTbl(), v
 
 <div id="divObMeisaiMain" class="divMaisaiMain">
 	<table width="680px" class="tbl_radius tbl_shadow tbl_border">
-	<colgroup>
-		<col width="70px">
-		<col width="*">
-		<col width="60px">
-		<col width="60px">
-		<col width="60px">
-	</colgroup>
 	<tr>
-		<td class="cell_header cell_center">
+		<td class="cell_header cell_center" style="width: 75px">
 			発注分類CD
 		</td>
 		<td class="cell_header cell_center">
 			発注分類名称
 		</td>
-		<td class="cell_header cell_center">
+		<td class="cell_header cell_center" style="width: 60px">
 			設定済み
 		</td>
-		<td class="cell_header cell_center">
+		<td class="cell_header cell_center" style="width: 60px">
 			設定
 		</td>
-		<td class="cell_header cell_center">
+		<td class="cell_header cell_center" style="width: 60px">
 			削除
 		</td>
 	</tr>
