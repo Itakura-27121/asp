@@ -3,13 +3,14 @@
 
 <%
 '************************************************************************
-'*  ファイル名      : pop.asp
-'*  機能概要        : 項目設定ウィンドウの表示
-'*  備考            :
-'*  更新履歴        : 2006/08/30 Ver 6.8.30 新規作成  by T.Yoshimura
-'*                  : 2008/07/23 Ver 8.7.23 ﾛｲﾔﾘﾃｨ計算機能追加 by 大庭
-'*                  : Rev 19.9.25  No.18_015 軽減税率対応(s-57) - ②受発注：入力機能・軽減税率対応前が問題ないように修正 by 吉村
-'*                  : Rev 19.9.26  No.18_015 軽減税率対応(s-57) - ②受発注：入力機能・10月以降を軽減税率対応 by 吉村
+'*  ファイル名  : pop.asp
+'*  機能概要    : 項目設定ウィンドウの表示
+'*  備考        :
+'*  更新履歴    : 2006/08/30 Ver 6.8.30 新規作成  by T.Yoshimura
+'*              : 2008/07/23 Ver 8.7.23 ﾛｲﾔﾘﾃｨ計算機能追加 by 大庭
+'*              : Rev 19.9.25  No.18_015 軽減税率対応(s-57) - ②受発注：入力機能・軽減税率対応前が問題ないように修正 by 吉村
+'*              : Rev 19.9.26  No.18_015 軽減税率対応(s-57) - ②受発注：入力機能・10月以降を軽減税率対応 by 吉村
+'*              : Rev 22.1.17  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <%
@@ -229,6 +230,7 @@ Sub asMakeHTML
 '*  備考        :
 '*  更新履歴    : 2006/08/30 Ver 6.8.30 新規作成  by T.Yoshimura
 '*              : Rev 19.9.26  No.18_015 軽減税率対応(s-57) - ②受発注：入力機能・10月以降を軽減税率対応 by 吉村
+'*              : Rev 22.1.17  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xIdx				'一時INDEX
 Dim xGyoNo				'行番号
@@ -436,21 +438,7 @@ function afDelete(xGyoNo)
 		 BORDERCOLOR="<% = GO_TABLE_BORDERCOLOR %>"
 		 BORDERCOLORDARK="<% = GO_TABLE_BORDERCOLORDARK %>"
 		 BORDERCOLORLIGHT="<% = GO_TABLE_BORDERCOLORLIGHT %>">
-		<colgroup ALIGN="left"></colgroup>
-		<colgroup ALIGN="right" WIDTH="75px"></colgroup>
-		<colgroup ALIGN="left" WIDTH="75px"></colgroup>
-		<colgroup ALIGN="left" WIDTH="180px"></colgroup>
-		<colgroup ALIGN="center" WIDTH="30px"></colgroup>
 <%
-    If agstrDateSeikyuSime >= agstrDateReducedZei Then '軽減税率対応後は税率区分を表示
-%>
-        <colgroup ALIGN="center" WIDTH="60px"></colgroup>
-<%
-    End If
-	If DELETABLE Then
-%>		<colgroup ALIGN="center" WIDTH="50px"></colgroup>
-<%
-	End If
 	For xIdx = 0 to UBound(agWorkData,2)
 		If agWorkData(IDX_GOKEIKUBUN,xIdx) = "0" and agWorkData(IDX_SEIKYUKUBUN,xIdx) <> "0" Then
 			'合計区分：0（明細）の項目のみ
@@ -458,12 +446,12 @@ function afDelete(xGyoNo)
 			xTempPopUrl = "Javascript:afOpenSubWin(" & xGyoNo & ")"
 %>		<tr height="23px" BGCOLOR="<% = GO_TABLE_FIELD %>">
 			<td><!--請求項目-->
-				<a href="<% = xTempPopUrl %>"><% = agWorkData(IDX_KOUMOKU,xIdx) %></a>
+				<a href="<% = xTempPopUrl %>" style="margin: auto 2px;"><% = agWorkData(IDX_KOUMOKU,xIdx) %></a>
 			</td>
-			<td><!--請求金額-->
-				<a href="<% = xTempPopUrl %>"><% = FormatNumber(agWorkData(IDX_MEISAIKINGAKU,xIdx),0,True,False,True) %></a>
+			<td WIDTH="75px" align="right"><!--請求金額-->
+				<a href="<% = xTempPopUrl %>" style="margin: auto 2px;"><% = FormatNumber(agWorkData(IDX_MEISAIKINGAKU,xIdx),0,True,False,True) %></a>
 			</td>
-			<td><!--日付-->
+			<td WIDTH="75px"><!--日付-->
 				<%
 					If Right(agWorkData(IDX_HIDUKE,xIdx),2)="99" Then
 						Response.Write Left(agWorkData(IDX_HIDUKE,xIdx),7)
@@ -472,7 +460,7 @@ function afDelete(xGyoNo)
 					End If
 				%>
 			</td>
-			<td><!--店舗名-->
+			<td WIDTH="180px"><!--店舗名-->
 				<%
 					If agWorkData(IDX_TENPONM,xIdx)="" Then
 						Response.Write "&nbsp;"
@@ -481,7 +469,7 @@ function afDelete(xGyoNo)
 					End If
 				%>
 			</td>
-			<td><!--区分-->
+			<td WIDTH="30px"><!--区分-->
                 <%
                 Dim xMeisaiKubunName
                 Select Case CInt(agWorkData(IDX_MEISAIKUBUN,xIdx))
@@ -498,7 +486,7 @@ function afDelete(xGyoNo)
 <%
             If agstrDateSeikyuSime >= agstrDateReducedZei Then '軽減税率対応後は税率区分を表示
 %>
-            <td><!--税率区分-->
+            <td WIDTH="60px"><!--税率区分-->
                 <%
                 Dim xTaxRateKubunName
                 If CInt(agWorkData(IDX_OLDRATE_FLAG,xIdx)) = 1 Then
@@ -518,7 +506,7 @@ function afDelete(xGyoNo)
             </td>
 <%          End If 
 			If DELETABLE Then
-%>			<td>
+%>			<td WIDTH="50px" align="center">
  				<input type="button" value="削除" onclick="afDelete(<% = xGyoNo %>);" id="btnDelete" name="btnDelete">
 			</td>
 <%
