@@ -9,12 +9,12 @@
 <!--#INCLUDE FILE="../../../food/common/putlog.asp" -->
 <%
 '************************************************************************
-'*  ファイル名　  : genzairyo.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 原材料ﾎﾟｯﾌﾟｱｯﾌﾟｳｨﾝﾄﾞｳを表示
-'*  備考　　　　　: 
-'*  更新履歴　    : 2009/1/19  新規作成  by 土井 
-'*                : 2009/04/09 Rev 9.4.9 メーカー対応  by 土井
+'*  ファイル名  : genzairyo.asp
+'*  機能概要    : 原材料ﾎﾟｯﾌﾟｱｯﾌﾟｳｨﾝﾄﾞｳを表示
+'*  備考        : 
+'*  更新履歴    : 2009/1/19  新規作成  by 土井 
+'*              : 2009/04/09 Rev 9.4.9 メーカー対応  by 土井
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim apZairyo
 Dim apHaigo
@@ -161,14 +161,13 @@ Dim xIdx
 <%
 sub asInputHTML()
 '************************************************************************
-'*  関数名　　: asInputHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 入力画面表示
-'*  引数　　　: なし
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2009/04/09 Rev 9.4.9 新規作成  by 土井 
-'*  　　　　　: Rev 12.3.30 どちらか一方しか入力がない場合にエラーとなっていたバグ対応  by 土井 
+'*  関数名      : asInputHTML()
+'*  機能概要    : 入力画面表示
+'*  引数        : なし
+'*  備考        :
+'*  更新履歴    : 2009/04/09 Rev 9.4.9 新規作成  by 土井 
+'*              : Rev 12.3.30 どちらか一方しか入力がない場合にエラーとなっていたバグ対応  by 土井
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xIdx
 Dim xIdx2
@@ -235,17 +234,18 @@ function addTableLast()
 	var xTr = xtable.insertRow(xRow_count);
 	var xCnt = xRow_count + 1
 	
-	var xTd = xTr.insertCell(0);	//行番号
-	xTd.innerHTML = "<font style='width:100%;text-align:center;'>" + xCnt + "</font>";
+	var xTd0 = xTr.insertCell(0);	//行番号
+	xTd0.setAttribute("align", "center");
+	xTd0.className = "tdData";
+	xTd0.innerHTML = "<font style='width:100%;text-align:center;'>" + xCnt + "</font>";
 
-	var xTd = xTr.insertCell(1);	//原材料
-	xTd.innerHTML = "<input type='text' name='zairyo" + xRow_count + "' style='width:95%;'>";	
+	var xTd1 = xTr.insertCell(1);	//原材料
+	xTd1.className = "tdData";
+	xTd1.innerHTML = "<input type='text' name='zairyo" + xRow_count + "' style='width:240px'>";	
 
-	var xTd = xTr.insertCell(2);	//配合比率
-	//Rev 9.11.4 hashimoto---s
-	//xTd.innerHTML = "<input type='text' name='haigo" + xRow_count + "' style='width:95%'>";
-	xTd.innerHTML = "<input type='text' name='haigo" + xRow_count + "' style='width:95%' onblur='asCalcTotal()'>";
-	//Rev 9.11.4 hashimoto---e
+	var xTd2 = xTr.insertCell(2);	//配合比率
+	xTd2.className = "tdData";
+	xTd2.innerHTML = "<input type='text' name='haigo" + xRow_count + "' style='width:240px' onblur='asCalcTotal()'>";
 
 	document.frmGenzairyo.hidRecCnt.value = xCnt
 }
@@ -400,8 +400,8 @@ function toHankaku(str)
 		<td class="tdHead" align="center" width="100%"><font class="font01">合計</font></td>
 	</tr>
 	<tr height="20px">
-		<td class="tdData" align="center" width=100%">
-			<font style='width:100%;text-align:left;'><input type="text" style="width:240px" name="total" value=""></font>
+		<td class="tdData" align="center" width="100%">
+			<font style="width:100%;text-align:left;"><input type="text" style="width:240px" name="total" value=""></font>
 		</td>
 	</tr>
 </table>

@@ -9,12 +9,12 @@
 <!--#INCLUDE FILE="../../../food/common/putlog.asp" -->
 <%
 '************************************************************************
-'*  ファイル名　  : hinshitsukikaku.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 品質規格ﾎﾟｯﾌﾟｱｯﾌﾟｳｨﾝﾄﾞｳを表示
-'*  備考　　　　　: 
-'*  更新履歴　    : 2010/07/23 Rev 10.6.29 新規作成  by M.Iiduka
-'*                : Rev16.12.20    品質規格行数($区切り数)が検査項目/管理基準/検査頻度いずれか一致しない場合エラーとなる不具合修正 by tamura
+'*  ファイル名  : hinshitsukikaku.asp
+'*  機能概要    : 品質規格ﾎﾟｯﾌﾟｱｯﾌﾟｳｨﾝﾄﾞｳを表示
+'*  備考        : 
+'*  更新履歴    : 2010/07/23 Rev 10.6.29 新規作成  by M.Iiduka
+'*              : Rev 16.12.20 品質規格行数($区切り数)が検査項目/管理基準/検査頻度いずれか一致しない場合エラーとなる不具合修正 by tamura
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim apKensaKoumoku
 Dim apKanriKijun
@@ -143,14 +143,13 @@ Dim xIdx
 <%
 sub asInputHTML()
 '************************************************************************
-'*  関数名　　: asInputHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 入力画面表示
-'*  引数　　　: なし
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2010/07/23 Rev 10.6.29 新規作成  by M.Iiduka
-'*            : Rev16.12.20    品質規格行数($区切り数)が検査項目/管理基準/検査頻度いずれか一致しない場合エラーとなる不具合修正 by tamura
+'*  関数名      : asInputHTML() 
+'*  機能概要    : 入力画面表示
+'*  引数        : なし
+'*  備考        :
+'*  更新履歴    : 2010/07/23 Rev 10.6.29 新規作成  by M.Iiduka
+'*              : Rev16.12.20    品質規格行数($区切り数)が検査項目/管理基準/検査頻度いずれか一致しない場合エラーとなる不具合修正 by tamura
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xIdx
 Dim xCnt
@@ -253,17 +252,22 @@ function addTableLast()
 	var xTr = xtable.insertRow(xRow_count);
 	var xCnt = xRow_count + 1
 	
-	var xTd = xTr.insertCell(0);	//行番号
-	xTd.innerHTML = "<font style='width:100%;text-align:center;'>" + xCnt + "</font>";
+	var xTd0 = xTr.insertCell(0);	//行番号
+	xTd0.setAttribute("align", "center");
+	xTd0.className = "tdData";
+	xTd0.innerHTML = "<font style='width:100%;text-align:center;'>" + xCnt + "</font>";
 
-	var xTd = xTr.insertCell(1);	//検査項目
-	xTd.innerHTML = "<input type='text' name='kensaKoumoku" + xRow_count + "' style='width:95%;'>";
+	var xTd1 = xTr.insertCell(1);	//検査項目
+	xTd1.className = "tdData";
+	xTd1.innerHTML = "<input type='text' name='kensaKoumoku" + xRow_count + "' style='width:160px'>";
 	
-	var xTd = xTr.insertCell(2);	//管理基準
-	xTd.innerHTML = "<input type='text' name='kanriKijun" + xRow_count + "' style='width:95%;'>";	
+	var xTd2 = xTr.insertCell(2);	//管理基準
+	xTd2.className = "tdData";
+	xTd2.innerHTML = "<input type='text' name='kanriKijun" + xRow_count + "' style='width:160px'>";
 	
-	var xTd = xTr.insertCell(3);	//検査頻度
-	xTd.innerHTML = "<input type='text' name='kensaHindo" + xRow_count + "' style='width:95%;'>";	
+	var xTd3 = xTr.insertCell(3);	//検査頻度
+	xTd3.className = "tdData";
+	xTd3.innerHTML = "<input type='text' name='kensaHindo" + xRow_count + "' style='width:160px'>";
 	
 	document.frmHinshitsu.hidRecCnt.value = xCnt
 }
