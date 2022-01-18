@@ -174,48 +174,34 @@ End Sub
 
 Sub asMeisaiMenuTanituDetailHtml
 '************************************************************************
-'*	ファイル名	: Sub asMeisaiMenuTanituDetailHtml
-'*	版数		: 001
-'*	機能概要	: ﾒﾆｭｰﾚｼﾋﾟ明細画面（単一）
-'*	備考		:
+'*  ファイル名  : Sub asMeisaiMenuTanituDetailHtml
+'*  機能概要    : ﾒﾆｭｰﾚｼﾋﾟ明細画面（単一）
+'*  備考        :
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 17.1.11 No.16_059 レシピPJ(調理工程表) by 力久
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 	Dim xIdx
 	Dim xOldNewKbn
 
 %>
 <table width="100%" class="tbl_radius tbl_shadow tbl_border">
-	<colgroup>
-		<col width="60px">
-		<col width="100px">
-		<col width="*">
-		<col width="65px">
-		<col width="35px">
-		<col width="35px">
-		<col width="40px">
-		<col width="65px">
-		<col width="65px">
-		<col width="65px">
-	    <%if cint(xListTbl(P_CON_TEMPSONZAIFLG,0)) <> 9 then%><col width="70px"><%end if%><%'添付使用%>
-		<col width="70px">
-	</colgroup>
 	<tr>
-		<td class="common_search_cell_header cell_center" rowspan="2">更新対象</td>
-		<td class="common_search_cell_header cell_center" rowspan="2">ﾒﾆｭｰｺｰﾄﾞ</td>
+		<td class="common_search_cell_header cell_center" rowspan="2" style="width: 60px">更新対象</td>
+		<td class="common_search_cell_header cell_center" rowspan="2" style="width: 100px">ﾒﾆｭｰｺｰﾄﾞ</td>
 	    <td class="common_search_cell_header cell_center" rowspan="2">ﾒﾆｭｰ名称</td>
-	    <td class="common_search_cell_header cell_center" rowspan="2">設定単位</td>
+	    <td class="common_search_cell_header cell_center" rowspan="2" style="width: 65px">設定単位</td>
 	    <td class="common_search_cell_header cell_center" colspan="2">設定食材数</td>
-	    <td class="common_search_cell_header cell_center" rowspan="2">新区分</td>
-	    <td class="common_search_cell_header cell_center" rowspan="2">売価</td>
-	    <td class="common_search_cell_header cell_center" rowspan="2">原価</td>
-	    <td class="common_search_cell_header cell_center" rowspan="2">原価率</td>
-	    <%if cint(xListTbl(P_CON_TEMPSONZAIFLG,0)) <> 9 then%><td class="common_search_cell_header cell_center" rowspan="2">添付資料</td><%end if%><%'添付使用%>	
-	    <td class="common_search_cell_header cell_center" rowspan="2">ﾚｼﾋﾟ設定</td>
+	    <td class="common_search_cell_header cell_center" rowspan="2" style="width: 40px">新区分</td>
+	    <td class="common_search_cell_header cell_center" rowspan="2" style="width: 65px">売価</td>
+	    <td class="common_search_cell_header cell_center" rowspan="2" style="width: 65px">原価</td>
+	    <td class="common_search_cell_header cell_center" rowspan="2" style="width: 65px">原価率</td>
+	    <%if cint(xListTbl(P_CON_TEMPSONZAIFLG,0)) <> 9 then%><td class="common_search_cell_header cell_center" rowspan="2" style="width: 70px">添付資料</td><%end if%><%'添付使用%>	
+	    <td class="common_search_cell_header cell_center" rowspan="2" style="width: 70px">ﾚｼﾋﾟ設定</td>
 	</tr>
 	<tr>		
-		<td class="common_search_cell_header cell_center">共通</td>
-		<td class="common_search_cell_header cell_center">新</td>
+		<td class="common_search_cell_header cell_center" style="width: 35px">共通</td>
+		<td class="common_search_cell_header cell_center" style="width: 35px">新</td>
 	</tr>
 	<%For xIdx = 0 To ubound(xListTbl,2)%>
 	<tr>
@@ -309,12 +295,12 @@ End Sub
 
 Sub asMeisaiHanseihinTanituDetailHtml
 '************************************************************************
-'*	ファイル名	: Sub asMeisaiHanseihinTanituDetailHtml
-'*	版数		: 001
-'*	機能概要	: 半製品ﾚｼﾋﾟ明細画面（単一）
-'*	備考		:
+'*  ファイル名  : Sub asMeisaiHanseihinTanituDetailHtml
+'*  機能概要    : 半製品ﾚｼﾋﾟ明細画面（単一）
+'*  備考        :
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 17.1.11 No.16_059 レシピPJ(調理工程表) by 力久
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 	Dim xIdx
 	Dim xClass
@@ -325,36 +311,25 @@ Sub asMeisaiHanseihinTanituDetailHtml
 	if apintHanseihinRecipeTani = P_CON_HANSEIHIN_RECIPE_SETTEI_TANI_KIGYO Then
 		xRowspan = "rowspan=2"	
 		xColspan = "colspan=2"
+	else
+		xRowspan = ""
+		xColspan = " style=""width: 70px"""
 	end if
 %>
 <table width="100%" class="tbl_radius tbl_shadow tbl_border">
-	<colgroup>
-		<col width="60px">
-		<col width="100px">
-		<col width="*">
-		<%if apintHanseihinRecipeTani = P_CON_HANSEIHIN_RECIPE_SETTEI_TANI_KIGYO Then %>
-			<col width="35px">
-			<col width="35px">
-		<%else%>
-			<col width="70px">
-		<%end if%>
-		<col width="40px">
-		<col width="65px">
-		<col width="60px">
-	</colgroup>
 	<tr>
-		<td class="common_search_cell_header cell_center" <%=xRowspan%>>更新対象</td>
-		<td class="common_search_cell_header cell_center" <%=xRowspan%>>食材ｺｰﾄﾞ</td>
+		<td class="common_search_cell_header cell_center" <%=xRowspan%> style="width: 60px">更新対象</td>
+		<td class="common_search_cell_header cell_center" <%=xRowspan%> style="width: 100px">食材ｺｰﾄﾞ</td>
 		<td class="common_search_cell_header cell_center" <%=xRowspan%>>食材名称</td>
 		<td class="common_search_cell_header cell_center" <%=xColspan%>>設定食材数</td>
-		<td class="common_search_cell_header cell_center" <%=xRowspan%>>新区分</td>
-		<td class="common_search_cell_header cell_center" <%=xRowspan%>>原価</td>
-		<td class="common_search_cell_header cell_center" <%=xRowspan%>>ﾚｼﾋﾟ設定</td>
+		<td class="common_search_cell_header cell_center" <%=xRowspan%> style="width: 40px">新区分</td>
+		<td class="common_search_cell_header cell_center" <%=xRowspan%> style="width: 65px">原価</td>
+		<td class="common_search_cell_header cell_center" <%=xRowspan%> style="width: 60px">ﾚｼﾋﾟ設定</td>
 	</tr>
 	<%if apintHanseihinRecipeTani = P_CON_HANSEIHIN_RECIPE_SETTEI_TANI_KIGYO Then %>
 		<tr>
-			<td class="common_search_cell_header cell_center">共通</td>
-			<td class="common_search_cell_header cell_center">新</td>
+			<td class="common_search_cell_header cell_center" style="width: 35px">共通</td>
+			<td class="common_search_cell_header cell_center" style="width: 35px">新</td>
 		</tr>
 	<%end if%>
 	<%For xIdx = 0 To ubound(xListTbl,2)%>
@@ -433,28 +408,22 @@ End Sub
 
 Sub asMeisaiMultiDetailHtml
 '************************************************************************
-'*	ファイル名	: Sub asMeisaiMultiDetailHtml
-'*	版数		: 001
-'*	機能概要	: 明細画面(複数)
-'*	備考		:
+'*  ファイル名  : Sub asMeisaiMultiDetailHtml
+'*  機能概要    : 明細画面(複数)
+'*  備考        :
 '*  更新履歴    : Rev 13.5.30  新規作成 by tamura
 '*              : Rev 17.1.11 No.16_059 レシピPJ(調理工程表) by 力久
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 	Dim xIdx
 	
 %>
 <table width="100%" class="tbl_radius tbl_shadow tbl_border;">
-	<colgroup>
-		<col width="60px">
-		<col width="100px">
-		<col width="*">
-		<col width="80px">
-	</colgroup>
 	<tr>
-		<td class="common_search_cell_header cell_center">更新対象</td>
-		<td class="common_search_cell_header cell_center"><%If apintRecipePhase = P_CON_SHORI_MODE_MENU Then Response.Write("ﾒﾆｭｰ") End If%>ｺｰﾄﾞ</td>
+		<td class="common_search_cell_header cell_center" style="width: 60px">更新対象</td>
+		<td class="common_search_cell_header cell_center" style="width: 100px"><%If apintRecipePhase = P_CON_SHORI_MODE_MENU Then Response.Write("ﾒﾆｭｰ") End If%>ｺｰﾄﾞ</td>
 	    <td class="common_search_cell_header cell_center"><%If apintRecipePhase = P_CON_SHORI_MODE_MENU Then Response.Write("ﾒﾆｭｰ") End If%>名称</td>
-	    <td class="common_search_cell_header cell_center">利用店舗数</td>
+	    <td class="common_search_cell_header cell_center" style="width: 80px">利用店舗数</td>
 	</tr>
 	<%For xIdx = 0 To ubound(xListTbl,2)%>
 	<tr>
@@ -480,12 +449,12 @@ End Sub
 
 Sub asMeisaiGyotaiTenpoDetailHtml
 '************************************************************************
-'*	ファイル名	: Sub asMeisaiGyotaiTenpoDetailHtml
-'*	版数		: 001
-'*	機能概要	: 業態/店舗明細画面(明細)
-'*	備考		:
+'*  ファイル名  : Sub asMeisaiGyotaiTenpoDetailHtml
+'*  機能概要    : 業態/店舗明細画面(明細)
+'*  備考        :
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 17.1.11 No.16_059 レシピPJ(調理工程表) by 力久
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 	Dim xIdx
 	Dim xClass
@@ -496,22 +465,15 @@ Sub asMeisaiGyotaiTenpoDetailHtml
 	xGyotaiKey = 0
 %>
 <table width="100%" class="tbl_radius tbl_shadow tbl_border">
-	<colgroup>
-		<col width="45px">
-		<col width="45px">
-		<col width="*">
-		<col width="100px">
-		<col width="100px">
-	</colgroup>
 	<tr>
 		<td class="common_search_cell_header cell_center" colspan="2">更新対象メニュー</td>
 		<td class="common_search_cell_header cell_center" rowspan="2">名 称</td>
-	    <td class="common_search_cell_header cell_center" rowspan="2">メニュー数</td>
-	    <td class="common_search_cell_header cell_center" rowspan="2">レシピ登録済み<br>メニュー数</td>
+	    <td class="common_search_cell_header cell_center" rowspan="2" style="width: 100px">メニュー数</td>
+	    <td class="common_search_cell_header cell_center" rowspan="2" style="width: 100px">レシピ登録済み<br>メニュー数</td>
 	</tr>
 	<tr>		
-		<td class="common_search_cell_header cell_center">業態</td>
-		<td class="common_search_cell_header cell_center">店舗</td>
+		<td class="common_search_cell_header cell_center" style="width: 45px">業態</td>
+		<td class="common_search_cell_header cell_center" style="width: 45px">店舗</td>
 	</tr>
 	<%For xIdx = 0 To Ubound(xListTbl,2)%>
 		<%
