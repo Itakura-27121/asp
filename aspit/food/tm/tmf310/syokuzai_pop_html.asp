@@ -3,21 +3,22 @@
 Response.Charset = "Shift_JIS"
 
 '************************************************************************
-'*  ファイル名	: syokuzai_pop_html.asp
-'*  機能概要	: ポップアップ表示
-'*  備考		: ★★★「Rev 17.1.11」よりメニューレシピ設定レイヤでは『tmf310RecipeLayer_shokuzai_pop_html.asp』を使用しています★★★
-'*      		: ★★★レシピ設定レイヤ以外での食材検索ではこのファイルが使用されています★★★
+'*  ファイル名  : syokuzai_pop_html.asp
+'*  機能概要    : ポップアップ表示
+'*  備考        : ★★★「Rev 17.1.11」よりメニューレシピ設定レイヤでは『tmf310RecipeLayer_shokuzai_pop_html.asp』を使用しています★★★
+'*              : ★★★レシピ設定レイヤ以外での食材検索ではこのファイルが使用されています★★★
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 17.1.11 No.16_059 レシピPJ(調理工程表) by 力久
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 
 Sub asCreateSyokuzaiSearchHtml_Default
 '************************************************************************
-'*	ファイル名	: Sub asCreateSyokuzaiSearchHtml_Default
-'*	版数		: 001
-'*	機能概要	: 食材検索初期表示画面
-'*	備考		:
+'*  ファイル名  : Sub asCreateSyokuzaiSearchHtml_Default
+'*  機能概要    : 食材検索初期表示画面
+'*  備考        :
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xIdx
 %>
@@ -86,15 +87,15 @@ Dim xIdx
 					<td class="common_search_cell_header">食材コード</td>
 					<td class="cell_field" colspan="3" nowrap>
 				    	<div id="idSyokuzaiSearchCodeTextFrom" class="left" style="width: 130px;">
-				    		<input type="text" class="txt_left ClearTarget" id="txtSyokuzaiSearchCode_From" name="txtSyokuzaiSearchCode_From" value="" style="ime-mode:disabled;" maxlength="13">
+				    		<input type="text" class="txtNum13 txt_left ClearTarget" id="txtSyokuzaiSearchCode_From" name="txtSyokuzaiSearchCode_From" value="" style="ime-mode:disabled;" maxlength="13">
 				    	</div>
 						<div id="idSyokuzaiSearchCodeTextArea" class="left nodisp" style="width: 130px;">
 							<textarea id="txtSyokuzaiSearchCode" name="txtSyokuzaiSearchCode" style="width: 125px; height: 75px;ime-mode:disabled;"></textarea>
 							<input type="hidden" id="hidSyokuzaiSearchCodeMulti" name="hidSyokuzaiSearchCodeMulti" value="">
 						</div>
-				    	<div id="idSyokuzaiSearchCodeTextTo" class="left" style="width:160px;">
-				    		&nbsp;&nbsp;～&nbsp;&nbsp;&nbsp;&nbsp;
-				    		<input type="text" class="txt_left ClearTarget txtDisabled " id="txtSyokuzaiSearchCode_To" name="txtSyokuzaiSearchCode_To" value="" style="ime-mode:disabled;" maxlength="13" disabled>
+				    	<div id="idSyokuzaiSearchCodeTextTo" class="left" style="width:170px;">
+				    		　～　
+				    		<input type="text" class="txtNum13 txt_left ClearTarget txtDisabled " id="txtSyokuzaiSearchCode_To" name="txtSyokuzaiSearchCode_To" value="" style="ime-mode:disabled;" maxlength="13" disabled>
 				    	</div>
 				    	<div class="left">
 				    		<label for="rdoSyokuzaiSearchCode_1">

@@ -20,9 +20,9 @@ Dim apblnTitle_ButtonFlag
 
 <div class="divTitleBox1">
 	<div class="divTitleBox2">
-		<table width="90%">
+		<table width="90%" style="min-width: 580px">
 		<tr>
-			<td>
+			<td nowrap>
 				<div class="divTitleBox3"><%= apstrTitle_Title%></div>
 			</td>
 			<td style="padding-left: 3px;">
