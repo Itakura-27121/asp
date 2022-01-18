@@ -8,13 +8,13 @@
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : list.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: メニュー部門マスタの検索画面を作成
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/01/10 Ver 001 版数を001とする  by 山村
-'*  　　　　　　　: 2011/08/23 Rev 11.8.23 新売上管理対応  by 橋本
-'*            　  : 2012/05/10 Rev 12.5.10 ﾒﾆｭｰCD型・桁数変更対応 by tamura
+'*  ファイル名  : list.asp
+'*  機能概要    : メニュー部門マスタの検索画面を作成
+'*  備考        :
+'*  更新履歴    : 2001/01/10 Ver 001 版数を001とする  by 山村
+'*              : 2011/08/23 Rev 11.8.23 新売上管理対応  by 橋本
+'*              : 2012/05/10 Rev 12.5.10 ﾒﾆｭｰCD型・桁数変更対応 by tamura
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 
 %>
@@ -594,13 +594,12 @@ end sub
 <%
 Sub asEditHTML_GyotaiM()
 '************************************************************************
-'*  関数名　　: asEditHTML_GyotaiM
-'*  版数　　　: 001
-'*  機能概要　: 業態CD表示HTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
+'*  関数名      : asEditHTML_GyotaiM
+'*  機能概要    : 業態CD表示HTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2001/01/10 Ver 001 版数を001とする  by 山村
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim apintIndx 
 	'検索結果データ表示
@@ -611,13 +610,13 @@ Dim apintIndx
 	<input type="hidden" name="hidKensakuHoukou" value="0">
 	<input type="hidden" name="hidRcdNumber" value="0">
 	<p>
-	<table WIDTH="240px" height="20px" ALIGN="center" BORDER="1" CELLSPACING="1" CELLPADDING="2" bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>" bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
+	<table WIDTH="254px" height="20px" ALIGN="center" BORDER="1" CELLSPACING="1" CELLPADDING="2" bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>" bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
 	<tr bgcolor="<% = MASTER_TABLE_TITLE %>">
 	<td ALIGN="center"><font color="white">メニュー検索</font></td>
 	</tr>
 	</table>
 
-	<table WIDTH="240px" HEIGHT="20px" BORDER="1" CELLSPACING="1" CELLPADDING="2" bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>" bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
+	<table WIDTH="254px" HEIGHT="20px" BORDER="1" CELLSPACING="1" CELLPADDING="2" bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>" bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
 		<tr>
 			<td NOWRAP WIDTH="75px" bgcolor="<% = MASTER_TABLE_TITLE %>">
 			<font color="white">表示件数</font>

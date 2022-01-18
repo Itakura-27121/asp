@@ -9,20 +9,20 @@
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: メニューマスタの明細表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/01/10 Ver 001 版数を001とする  by 山村
-'*  更新履歴　　　: 2001/07/13 Ver 002 項目追加による修正  by 山村
-'*  更新履歴　　　: 2006/08/29 Ver 003 ﾒﾆｭｰ分類,ﾚｼﾋﾟ原価追加  by 山村
-'*  更新履歴　　　: 2010/02/12 Rev 10.2.12 原価/原価率税抜き計算機能追加 by M.Iiduka
-'*  更新履歴　　　: 2010/12/09 Rev 10.12.09 更新時、ﾒﾆｭｰ部門が絞り込まれない不具合対応 by M.Iiduka
-'*  更新履歴　　　: 2011/08/23 Rev 11.8.23 新売上管理対応  by 橋本
-'*  更新履歴　　　: 2012/05/10 Rev 12.5.10 ﾒﾆｭｰCD型・桁数変更対応 by tamura
-'*  更新履歴      : Rev 17.7.6 No.17_035  店舗メニューマスタ削除機能の本部利用可(s-693) by 豊永
-'*                : Rev 19.10.10 No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 廣瀬
-'*                : Rev 19.10.17 No.18_015 再計算の消費税率区分対応 by 八太
+'*  ファイル名  : meisai.asp
+'*  機能概要    : メニューマスタの明細表示
+'*  備考        :
+'*  更新履歴    : 2001/01/10 Ver 001 版数を001とする  by 山村
+'*              : 2001/07/13 Ver 002 項目追加による修正  by 山村
+'*              : 2006/08/29 Ver 003 ﾒﾆｭｰ分類,ﾚｼﾋﾟ原価追加  by 山村
+'*              : 2010/02/12 Rev 10.2.12 原価/原価率税抜き計算機能追加 by M.Iiduka
+'*              : 2010/12/09 Rev 10.12.09 更新時、ﾒﾆｭｰ部門が絞り込まれない不具合対応 by M.Iiduka
+'*              : 2011/08/23 Rev 11.8.23 新売上管理対応  by 橋本
+'*              : 2012/05/10 Rev 12.5.10 ﾒﾆｭｰCD型・桁数変更対応 by tamura
+'*              : Rev 17.7.6 No.17_035  店舗メニューマスタ削除機能の本部利用可(s-693) by 豊永
+'*              : Rev 19.10.10 No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 廣瀬
+'*              : Rev 19.10.17 No.18_015 再計算の消費税率区分対応 by 八太
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Const NAME_MAXLENGTH = "50"		
 
@@ -230,15 +230,14 @@ End sub
 <%
 Sub asHTML_HEADDER()
 '************************************************************************
-'*  関数名　　: asHTML_HEADDER
-'*  版数　　　: 001
-'*  機能概要　: HTML文(ﾍｯﾀﾞｰ部)作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2001/02/28 Ver 001 版数を001とする  by 山村
-'*  更新履歴　: 2001/07/13 Ver 002 項目追加による修正  by 山村
-'*            : 2012/05/10 Rev 12.5.10 ﾒﾆｭｰCD型・桁数変更対応 by tamura
+'*  関数名      : asHTML_HEADDER
+'*  機能概要    : HTML文(ﾍｯﾀﾞｰ部)作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2001/02/28 Ver 001 版数を001とする  by 山村
+'*              : 2001/07/13 Ver 002 項目追加による修正  by 山村
+'*              : 2012/05/10 Rev 12.5.10 ﾒﾆｭｰCD型・桁数変更対応 by tamura
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 
 %>
@@ -247,6 +246,12 @@ Sub asHTML_HEADDER()
 	<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 	<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
 	<link rel="StyleSheet" type="text/css" href="<% = MASTER_STYLESHEET %>">
+<style>
+.nodisp {
+    display: none;
+    visibility: hidden;
+}
+</style>
 	</head>
 <%
 	call csRoundNumber
@@ -772,24 +777,16 @@ function jfHanei(pKbn){
 function jfBunruiSet(){
 
 	if (frmKakunin.radBunrui[1].checked==true){
-		idGBunrui1.style.visibility="hidden";
-		idGBunrui1.style.display="none";
-		idGBunrui2.style.visibility="hidden";
-		idGBunrui2.style.display="none";	
-		idBunrui1.style.visibility="visible";	
-		idBunrui1.style.display="block";
-		idBunrui2.style.visibility="visible";	
-		idBunrui2.style.display="block";			
+		idGBunrui1.className="nodisp";
+		idGBunrui2.className="nodisp";
+		idBunrui1.className="";
+		idBunrui2.className="";
 	}
 	else{
-		idGBunrui1.style.visibility="visible";
-		idGBunrui1.style.display="block";
-		idGBunrui2.style.visibility="visible";		
-		idGBunrui2.style.display="block";		
-		idBunrui1.style.visibility="hidden";
-		idBunrui1.style.display="none";
-		idBunrui2.style.visibility="hidden";
-		idBunrui2.style.display="none";
+		idGBunrui1.className="";
+		idGBunrui2.className="";
+		idBunrui1.className="nodisp";
+		idBunrui2.className="nodisp";
 	}
 }
 
@@ -801,15 +798,15 @@ function ajOpenSetWin() {
 	 var url;
 	 var option;
 	 url = '../../gm/gmfd30/meisai.asp?ShiteiType=tenmenu';//固定
-	 url = url + '&amp;TengyoCd=' + frmKakunin.selGyotaiCd.value;//店舗コード
-	 url = url + '&amp;DispMenu=0';//1:店舗固定
-	 url = url + '&amp;MenuCode=' + frmKakunin.txtMenuCd.value;//メニューコード
-	 url = url + '&amp;MenuKbn=2';//1:店舗,2:共通
-	 url = url + '&amp;BunruiKbn=0';//0:全て固定
-	 url = url + '&amp;HyoujiSelect=0';//0:全件固定
-	 url = url + '&amp;select1=frmKakunin.selMenuBunrui1';//メニュー分類1セレクトボックス名称
-	 url = url + '&amp;select2=frmKakunin.selMenuBunrui2';//メニュー分類2セレクトボックス名称
-	 option = 'width=550,height=400';
+	 url = url + '&TengyoCd=' + frmKakunin.selGyotaiCd.value;//店舗コード
+	 url = url + '&DispMenu=0';//1:店舗固定
+	 url = url + '&MenuCode=' + frmKakunin.txtMenuCd.value;//メニューコード
+	 url = url + '&MenuKbn=2';//1:店舗,2:共通
+	 url = url + '&BunruiKbn=0';//0:全て固定
+	 url = url + '&HyoujiSelect=0';//0:全件固定
+	 url = url + '&select1=frmKakunin.selMenuBunrui1';//メニュー分類1セレクトボックス名称
+	 url = url + '&select2=frmKakunin.selMenuBunrui2';//メニュー分類2セレクトボックス名称
+	 option = 'width=560,height=400';
 	 option = option + ',toolbar=no,menubar=no,';
 	 option = option + ',status=no,location=no,resizable=yes';
 
