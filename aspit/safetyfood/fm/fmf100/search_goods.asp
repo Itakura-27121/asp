@@ -125,7 +125,7 @@ function afClear(){
 	document.frmShouhinTouroku.txtKFoodCDTo.value		=	'';
 	document.frmShouhinTouroku.txtShokuzaiName.value	=	'';
 	document.frmShouhinTouroku.selSiire.selectedIndex	=	0;
-	document.frmShouhinTouroku.rdoPBNB(0).checked		=	true;
+	document.getElementById("rdoPBNB_9").checked		=	true;
 }
 //■FromTo文字型チェック■
 function afChkfromto(xFrom,xTo){
