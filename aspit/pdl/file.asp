@@ -10,11 +10,11 @@
 <!--#INCLUDE FILE="../food/common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : file.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 添付ファイル・インラインフレーム
-'*  備考　　　　　: 
-'*  更新履歴      : 2009/09/15 Rev 9.9.14 新規作成  by M.Iiduka
+'*  ファイル名  : file.asp
+'*  機能概要    : 添付ファイル・インラインフレーム
+'*  備考        : 
+'*  更新履歴    : 2009/09/15 Rev 9.9.14 新規作成  by M.Iiduka
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <html>
@@ -146,13 +146,12 @@ End Function
 <%
 Sub asHTML()
 '************************************************************************
-'*  関数名　　: asHTML() 
-'*  版数　　　: 001
-'*  機能概要　: お知らせ情報表示
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴  : 2009/09/15 Rev 9.9.14 新規作成  by M.Iiduka
+'*  関数名      : asHTML() 
+'*  機能概要    : お知らせ情報表示
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2009/09/15 Rev 9.9.14 新規作成  by M.Iiduka
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xIdx
 Dim xHeight
@@ -160,7 +159,7 @@ Dim xHeight
 	'当インラインフレーム幅設定
  	xHeight = agintUploadFileCnt * 22
  	if CInt(xHeight) = 0 then
- 		xHeight = "25"
+ 		xHeight = "28"
  	else
  		xHeight = xHeight + 25
  	end if
@@ -235,10 +234,10 @@ function afTsuikaChk(fullpath){
 		<td width="85px" align="right"></td>
 		<% end if %>
 		<td width="5px"></td>
-		<td width="500px">
+		<td width="550px">
 				<input type="file" name="filSansho" width="240px" size="60">
 				<input type="button" value="追加" onClick="if(afTsuikaChk(filSansho.value)){frmUpLoad.submit();}" name="btnTsuika"
-				style="width:55;height:19;font-size:13;">&nbsp;<img src="../image/mark/Hs-8pt.gif" width="30" height="15">
+				style="width:55;height:auto;font-size:13;">&nbsp;<img src="../image/mark/Hs-8pt.gif" width="30" height="15">
 		</td>
 		<td>&nbsp;</td>
 	    </tr>
