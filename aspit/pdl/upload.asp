@@ -10,11 +10,12 @@
 <!--#INCLUDE FILE="../food/common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : upload.asp
-'*  機能概要　　　: 新規投稿処理
-'*  備考　　　　　: 
-'*  更新履歴      : 2009/09/15 Rev 9.9.14 新規作成  by M.Iiduka
-'*                : Rev 18.7.23  No.18_014 ポータル機能強化 ポータルURLを定数に置換 by 鈴木
+'*  ファイル名  : upload.asp
+'*  機能概要    : 新規投稿処理
+'*  備考        : 
+'*  更新履歴    : 2009/09/15 Rev 9.9.14 新規作成  by M.Iiduka
+'*              : Rev 18.7.23  No.18_014 ポータル機能強化 ポータルURLを定数に置換 by 鈴木
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <html>
@@ -432,13 +433,12 @@ End Function
 <%
 Sub asHTML()
 '************************************************************************
-'*  関数名　　: asHTML() 
-'*  版数　　　: 001
-'*  機能概要　: お知らせ情報表示
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴  : 2009/09/15 Rev 9.9.14 新規作成  by M.Iiduka
+'*  関数名      : asHTML() 
+'*  機能概要    : お知らせ情報表示
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2009/09/15 Rev 9.9.14 新規作成  by M.Iiduka
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xIdx
 Dim xChecked
@@ -713,7 +713,7 @@ function afChkToukou()
  	<!-- 添付ファイル -->
 	<tr><td>
 		<iframe src="file.asp?hidSessionId='<%=agStrSessionId%>'&hidCreateDate='<%=agStrCreateDate%>'"	
-		name="ifra_File" scrolling="no" frameborder="0" width="750px" height="25px"　marginheight=0 marginwidth=0 framespacing=0>
+		name="ifra_File" id="ifra_File" scrolling="no" frameborder="0" width="750px" height="28px"　marginheight=0 marginwidth=0 framespacing=0>
 		</iframe>
     </td></tr>
 	<!-- 掲載期間 -->
@@ -856,7 +856,7 @@ function afChkToukou()
 		</td>
 		<td width="5px"></td>
 		<td width="50px">
-			<input type="button" value="選択" style="width:55;height:19;font-size:13;"
+			<input type="button" value="選択" style="width:55;height:auto;font-size:13;"
 			onclick="afjWinClose();asOpenWinToukousaki('<%=agstrSessionID%>','<%=agStrCreateDate%>');" name="btnSentaku" disabled>
 		</td>
 		<td><img src="../image/mark/Hs-8pt.gif" width="30" height="15">&nbsp;</td>
