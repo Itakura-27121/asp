@@ -7,12 +7,12 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : list.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 店舗メニューマスタの検索画面を作成
-'*  備考　　　　　:
-'*  更新履歴　　　: 2001/09/13 Ver 001 版数を001とする  by 山村
-'*                : 2012/05/10 Rev 12.5.10 ﾒﾆｭｰCD型・桁数変更対応 by tamura
+'*  ファイル名  : list.asp
+'*  機能概要    : 店舗メニューマスタの検索画面を作成
+'*  備考        :
+'*  更新履歴    : 2001/09/13 Ver 001 版数を001とする  by 山村
+'*              : 2012/05/10 Rev 12.5.10 ﾒﾆｭｰCD型・桁数変更対応 by tamura
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 
@@ -576,13 +576,12 @@ end sub
 <%
 Sub asEditHTML_TenpoM()
 '************************************************************************
-'*  関数名　　: asEditHTML_TenpoM
-'*  版数　　　: 001
-'*  機能概要　: 店舗CD表示HTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
+'*  関数名      : asEditHTML_TenpoM
+'*  機能概要    : 店舗CD表示HTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2001/01/10 Ver 001 版数を001とする  by 山村
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim apintIndx 
 	'検索結果データ表示
@@ -593,7 +592,7 @@ Dim apintIndx
 	<input type="hidden" name="hidKensakuHoukou" value="0">
 	<input type="hidden" name="hidRcdNumber" value="0">
 	<p>
-	<table WIDTH="240px" height="20px" ALIGN="center" BORDER="1" CELLSPACING="1" CELLPADDING="1"
+	<table WIDTH="248px" height="20px" ALIGN="center" BORDER="1" CELLSPACING="1" CELLPADDING="1"
 	 bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>"
 	 bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>"
 	 bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
@@ -602,7 +601,7 @@ Dim apintIndx
 	</tr>
 	</table>
 
-	<table WIDTH="240px" HEIGHT="20px" BORDER="1" CELLSPACING="1" CELLPADDING="1"
+	<table WIDTH="248px" HEIGHT="20px" BORDER="1" CELLSPACING="1" CELLPADDING="1"
 	 bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>"
 	 bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>"
 	 bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">

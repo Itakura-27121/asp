@@ -304,6 +304,10 @@ dim xIdx
 	.vb { visibility: visible; } /* 表示する */ 
 	.hd { visibility: hidden; } /* 表示しない */ 
 	-->
+.nodisp {
+    display: none;
+    visibility: hidden;
+}
 	</STYLE>
 	</head>
 <%
@@ -791,27 +795,19 @@ dim xIdx
 	function ajMenuKbn()//店舗・共通ボタン時
 	{
 		if (frmKakunin.radKeyKubn[1].checked==true){
-		idTenpoBunrui1.style.visibility="hidden";
-		idTenpoBunrui1.style.display="none";
-		idTenpoBunrui2.style.visibility="hidden";
-		idTenpoBunrui2.style.display="none";	
-		idKyoutuBunrui1.style.visibility="visible";	
-		idKyoutuBunrui1.style.display="block";
-		idKyoutuBunrui2.style.visibility="visible";	
-		idKyoutuBunrui2.style.display="block";
+		idTenpoBunrui1.className="nodisp";
+		idTenpoBunrui2.className="nodisp";
+		idKyoutuBunrui1.className="";
+		idKyoutuBunrui2.className="";
 		document.frmKakunin.btnKakunin1.disabled=false;
 		document.frmKakunin.btnKakunin2.disabled=false;
 		
 		}
 		else{
-		idTenpoBunrui1.style.visibility="visible";
-		idTenpoBunrui1.style.display="block";
-		idTenpoBunrui2.style.visibility="visible";		
-		idTenpoBunrui2.style.display="block";		
-		idKyoutuBunrui1.style.visibility="hidden";
-		idKyoutuBunrui1.style.display="none";
-		idKyoutuBunrui2.style.visibility="hidden";
-		idKyoutuBunrui2.style.display="none";
+		idTenpoBunrui1.className="";
+		idTenpoBunrui2.className="";
+		idKyoutuBunrui1.className="nodisp";
+		idKyoutuBunrui2.className="nodisp";
 		document.frmKakunin.btnKakunin1.disabled=true;
 		document.frmKakunin.btnKakunin2.disabled=true;
 		}
