@@ -15,7 +15,7 @@
 '*              : Rev 15.5.28 仕入先で企業複数選択して関連付け時、企業全体設定となるバグ修正 by tamura
 '*              : Rev 17.3.16 企業が関連付けた場合のTBLFLG更新漏れ対応　by 土井
 '*              : Rev19.2.13 No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) ASP画面遷移をPHP新画面へ切替 by 藤本
-'*              : Rev 22.1.11  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 22.1.17  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 '************************************************************************
 ' INCLUDE 
@@ -1620,14 +1620,13 @@ end sub
 <%
 Sub asJavascript()
 '************************************************************************
-'*  関数名　　: Sub asJavascript() 
-'*  版数　　　: 001
-'*  機能概要　: JavaScript関数呼び出し
-'*  引数　　　: 
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴  : 2008/12/15 Rev 8.12.15 新規作成  by 北原
-'*            : Rev19.2.13 No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) ASP画面遷移をPHP新画面へ切替 by 藤本
+'*  関数名      : Sub asJavascript() 
+'*  機能概要    : JavaScript関数呼び出し
+'*  引数        : 
+'*  備考        :
+'*  更新履歴    : 2008/12/15 Rev 8.12.15 新規作成  by 北原
+'*              : Rev19.2.13 No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) ASP画面遷移をPHP新画面へ切替 by 藤本
+'*              : Rev 22.1.17  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
     
     call cfFormatNumber
@@ -1865,7 +1864,7 @@ var xPrm
 	      "&hidCommonItemCd=" + xComItemCd  + "&hidflgSecretHin=" + xflgSecretHin + "&hidflgSecretKak=" + xflgSecretKak
 	url = 'popopen.asp?' + xPrm
 
-	option = 'top=0,left=0,width=400,height=450,' 
+	option = 'top=0,left=0,width=520,height=450,' 
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,directories=no'
 	option = option + 'status=no,location=no,resizable=no'
 

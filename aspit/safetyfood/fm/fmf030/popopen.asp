@@ -1,11 +1,11 @@
 <%@ Language=VBScript %>
 <% Option Explicit 
 '************************************************************************
-'*  ファイル名 : popopen.asp
-'*  版数　     : 001
-'*  機能概要　 : 商品情報公開設定を行う
-'*  備考　     : 仕入先用機能
-'*  　　　　　 : 2009/11/11 Rev 9.11.11 新規作成 by Seike
+'*  ファイル名  : popopen.asp
+'*  機能概要    : 商品情報公開設定を行う
+'*  備考        : 仕入先用機能
+'*              : 2009/11/11 Rev 9.11.11 新規作成 by Seike
+'*              : Rev 22.1.17  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 
 '************************************************************************
@@ -290,13 +290,12 @@ End Sub
 <%
 Sub asEditHTML()
 '************************************************************************
-'*  関数名　　: Sub asEditHTML()
-'*  版数　　　: 001
-'*  機能概要　: HTML作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  　　　　　: 2009/11/11 Rev 9.11.11 新規作成 by Seike
+'*  関数名      : Sub asEditHTML()
+'*  機能概要    : HTML作成
+'*  引数        : 無し
+'*  備考        :
+'*              : 2009/11/11 Rev 9.11.11 新規作成 by Seike
+'*              : Rev 22.1.17  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 
 '■JavaScriptの書き出し■
@@ -308,7 +307,7 @@ Dim xChk	'□■Checkbox用変数■□
 <body>
 <form action="popopen.asp" method="POST" name="frmOpenSet" target="_self">
 	<%'□■　タイトル部div　■□%>
-	<div style="position:absolute; width: 0px;left: 5px; top: 5px;">
+	<div style="position:absolute; width: auto;left: 5px; top: 5px;">
 	<table width="370px" align="center" border="0" cellspacing="1" cellpadding="1">
 		<font style="font-size:25"><strong>||商品情報公開設定</strong></font>
 	</table>
@@ -321,7 +320,7 @@ Dim xChk	'□■Checkbox用変数■□
 	</table>
 	</div>
 	<%'□■　データ部div　■□%>
-	<div style="overflow-y: auto; position:absolute; height:228px; width: 0px;left: 5px; top: 66px;">
+	<div style="overflow-y: auto; position:absolute; height:228px; width: auto;left: 5px; top: 66px;">
 	<table width="370px" height="4px" align="center" border="1" cellspacing="1" cellpadding="1" bordercolor="black" style="table-layout: fixed">
 
 		<%
@@ -345,7 +344,7 @@ Dim xChk	'□■Checkbox用変数■□
 		</table>
 	</div>
 	<%'□■　ボタン部div　■□%>
-	<div style="position:absolute; width: 0px;left: 5px; top: 305px;">
+	<div style="position:absolute; width: auto;left: 5px; top: 305px;">
 		<table width="370px" align="center" border="0" cellspacing="1" cellpadding="1" bordercolor="black">
 			<tr height="50px">
 				<td WIDTH="50%" align="center">
