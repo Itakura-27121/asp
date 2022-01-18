@@ -5,11 +5,12 @@ Response.Charset = "Shift_JIS"
 
 Sub asCreateHtml_Default()
 '************************************************************************
-'*  関数名		: Sub asCreateHtml_Default()
-'*  機能概要	: 表示画面の制御
-'*  引数		: 無し
-'*  備考		: 
+'*  関数名      : Sub asCreateHtml_Default()
+'*  機能概要    : 表示画面の制御
+'*  引数        : 無し
+'*  備考        : 
 '*  更新履歴    : Rev 13.6.3   No.13_002 アイビー向け開発 新規作成 by 吉村
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <html>
@@ -26,7 +27,7 @@ Sub asCreateHtml_Default()
 Call csIncludeCommonCssHtmlHeader()
 %>
 <link rel="StyleSheet" type="text/css" href="<%= TM_CSS %>">
-<link rel="StyleSheet" type="text/css" href="../tmfe00/program.css?20130729">
+<link rel="StyleSheet" type="text/css" href="../tmfe00/program.css?20220118">
 <title><%= P_CON_TITLE_BROWSER%></title>
 </head>
 <body>

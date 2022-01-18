@@ -28,7 +28,7 @@ apblnTitle_ButtonFlag = (apintDefault_ErrCd = 0) And (apintHacchuBunruiMeisai_Ex
 <div class="divTitleBox1 divTitleBox1_ta">
 	<div class="divTitleBox2 divTitleBox2_ta">
 		<%If apblnTitle_ButtonFlag Then%>
-		<table width="90%">
+		<table width="90%" style="min-width: 620px">
 		<tr>
 			<td nowrap>
 				<div class="divTitleBox3"><%= apstrTitle_Title%></div>

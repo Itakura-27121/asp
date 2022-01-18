@@ -54,7 +54,7 @@ body {
 }
 .divGuidanceDetail
 {
-	width:100%;
+	width: calc(100% - 20px);
 	margin-left:20px;
 	padding:5px;
 }

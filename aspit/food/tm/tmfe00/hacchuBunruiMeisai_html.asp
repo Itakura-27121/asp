@@ -10,6 +10,7 @@ Sub asCreateHtml_HacchuBunruiMeisai()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 13.6.3   No.13_002 アイビー向け開発 新規作成 by 吉村
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 	Dim xIdx
 	
@@ -57,22 +58,13 @@ Sub asCreateHtml_HacchuBunruiMeisai()
 %>
 <div id="divDisplayJyoken" class="nodisp">
 	<table>
-	<colgroup>
-		<col width="130px" />
-		<col width="70px" />
-		<col width="80px" />
-		<col width="90px" />
-		<col width="90px" />
-		<col width="280px" />
-		<col />
-	</colgroup>
 	<tr>
-		<td>発注分類設定単位 ： </td>
-		<td><% = afGetHacchuBunruiTaniName(apintSearch_HacchuBunruiTani) %></td>
-		<td>支援単位 ： </td>
-		<td><% = afGetSupportTaniName(apintSearch_HacchuBunruiTani, apintSearch_SupportTani) %></td>
-		<td>支援パターン ： </td>
-		<td><% = afGetSupportPatternName(apintSearch_SupportPattern, apintSearch_RegistMethod) %></td>
+		<td style="width: 130px">発注分類設定単位 ： </td>
+		<td style="width: 70px"><% = afGetHacchuBunruiTaniName(apintSearch_HacchuBunruiTani) %></td>
+		<td style="width: 80px">支援単位 ： </td>
+		<td style="width: 90px"><% = afGetSupportTaniName(apintSearch_HacchuBunruiTani, apintSearch_SupportTani) %></td>
+		<td style="width: 90px">支援パターン ： </td>
+		<td style="width: 280px"><% = afGetSupportPatternName(apintSearch_SupportPattern, apintSearch_RegistMethod) %></td>
 		<td><img class="img_right img_button CommandButton" name="imgCmdBackToUrl" alt="戻る" src="<%= G_CON_IMG_BTN_SUB_RETURN%>" /></td>
 	</tr>
 	</table>
@@ -180,6 +172,7 @@ Sub asCreateHtml_HacchuBunruiMeisai_Meisai(vMaxCount, vRcdNumber, vRcdCount, vLi
 '*              : vSearchResult     : データ検索結果
 '*  備考        :
 '*  更新履歴    : Rev 13.6.3   No.13_002 アイビー向け開発 新規作成 by 吉村
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 	If apintHacchuBunruiMeisai_ErrorMessage <> "" Then
 		Call asCreateHtml_CreateMessageHtml(apintHacchuBunruiMeisai_ErrorMessage)
@@ -304,19 +297,6 @@ Sub asCreateHtml_HacchuBunruiMeisai_Meisai(vMaxCount, vRcdNumber, vRcdCount, vLi
 %>
 <div id="divHacchuBunruiMeisaiMain" class="divMaisaiMain nodisp" width="900px;">
 	<table class="tbl_radius tbl_shadow tbl_border">
-	<colgroup>
-		<col width="30px">
-		<col width="70px">
-		<col width="250px">
-		<col width="50px">
-		<col width="50px">
-		<col width="50px">
-		<col width="50px">
-		<col width="60px">
-		<% If apintHacchuBunruiMeisai_ExecuteSupport = P_CON_EXECUTE_SUPPORT_SUCCESSFUL Then %>
-		<col width="130px">
-		<% End If %>
-	</colgroup>
 	<%
 	Select Case apintSearch_SupportTani
 	Case P_CON_SUPPORT_TANI_INDIVIDUAL
@@ -337,38 +317,38 @@ Sub asCreateHtml_HacchuBunruiMeisai_Meisai(vMaxCount, vRcdNumber, vRcdCount, vLi
 	End Select
 	%>
 	<tr>
-		<td class="cell_header cell_center" rowspan="2">
+		<td class="cell_header cell_center" rowspan="2" style="width: 30px">
 			選択
 		</td>
-		<td class="cell_header cell_center" rowspan="2">
+		<td class="cell_header cell_center" rowspan="2" style="width: 80px">
 			<% = xLabelCode %>
 		</td>
-		<td class="cell_header cell_center" rowspan="2">
+		<td class="cell_header cell_center" rowspan="2" style="width: 250px">
 			<% = xLabelText %>
 		</td>
 		<td class="cell_header cell_center" colspan="4">
 			食材件数
 		</td>
-		<td class="cell_header cell_center" rowspan="2">
+		<td class="cell_header cell_center" rowspan="2" style="width: 60px">
 			修正
 		</td>
 		<% If apintHacchuBunruiMeisai_ExecuteSupport = P_CON_EXECUTE_SUPPORT_SUCCESSFUL Then %>
-		<td class="cell_header cell_center" rowspan="2">
+		<td class="cell_header cell_center" rowspan="2" style="width: 130px">
 			OB反映日時
 		</td>
 		<% End If %>
 	</tr>
 	<tr>
-		<td class="cell_header cell_center">
+		<td class="cell_header cell_center" style="width: 50px">
 			変更前
 		</td>
-		<td class="cell_header cell_center">
+		<td class="cell_header cell_center" style="width: 50px">
 			追加
 		</td>
-		<td class="cell_header cell_center">
+		<td class="cell_header cell_center" style="width: 50px">
 			削除
 		</td>
-		<td class="cell_header cell_center">
+		<td class="cell_header cell_center" style="width: 50px">
 			変更後
 		</td>
 	</tr>
