@@ -9,11 +9,11 @@
 <!--#INCLUDE FILE="../../../food/common/putlog.asp" -->
 <%
 '************************************************************************
-'*  ファイル名　  : sanchuhyoji.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 産地表示ﾎﾟｯﾌﾟｱｯﾌﾟｳｨﾝﾄﾞｳを表示
-'*  備考　　　　　: 
-'*  更新履歴　    : 2009/04/09  新規作成  by 土井 
+'*  ファイル名  : sanchuhyoji.asp
+'*  機能概要    : 産地表示ﾎﾟｯﾌﾟｱｯﾌﾟｳｨﾝﾄﾞｳを表示
+'*  備考        : 
+'*  更新履歴    : 2009/04/09  新規作成  by 土井
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim apMeisyo
 Dim apSanchi
@@ -157,14 +157,13 @@ Dim xIdx
 <%
 sub asInputHTML()
 '************************************************************************
-'*  関数名　　: asInputHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 入力画面表示
-'*  引数　　　: なし
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2009/04/09 Rev 9.4.9 新規作成  by 土井 
-'*  　　　　　: Rev 12.3.30 1つでも入力がない場合エラーとなるバグ対応  by 土井 
+'*  関数名      : asInputHTML() 
+'*  機能概要    : 入力画面表示
+'*  引数        : なし
+'*  備考        :
+'*  更新履歴    : 2009/04/09 Rev 9.4.9 新規作成  by 土井 
+'*              : Rev 12.3.30  1つでも入力がない場合エラーとなるバグ対応  by 土井
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xIdx
 Dim xIdx2
@@ -250,20 +249,22 @@ function addTableLast()
 	var xTr = xtable.insertRow(xRow_count);
 	var xCnt = xRow_count + 1
 	
-	var xTd = xTr.insertCell(0);	//行番号
-	xTd.innerHTML = "<font style='width:100%;text-align:center;'>" + xCnt + "</font>";
+	var xTd0 = xTr.insertCell(0);	//行番号
+	xTd0.setAttribute("align", "center");
+	xTd0.className = "tdData";
+	xTd0.innerHTML = "<font style='width:100%;text-align:center;'>" + xCnt + "</font>";
 
-	var xTd = xTr.insertCell(1);	//名称
-	xTd.innerHTML = "<input type='text' name='meisyo" + xRow_count + "' style='width:95%;'>";	
+	var xTd1 = xTr.insertCell(1);	//名称
+	xTd1.className = "tdData";
+	xTd1.innerHTML = "<input type='text' name='meisyo" + xRow_count + "' style='width:185px'>";	
 
-	var xTd = xTr.insertCell(2);	//産地
-	xTd.innerHTML = "<input type='text' name='sanchi" + xRow_count + "' style='width:95%'>";	
+	var xTd2 = xTr.insertCell(2);	//産地
+	xTd2.className = "tdData";
+	xTd2.innerHTML = "<input type='text' name='sanchi" + xRow_count + "' style='width:185px'>";	
 	
-	var xTd = xTr.insertCell(3);	//割合
-	//Rev 9.11.4 hashimoto---s
-	//xTd.innerHTML = "<input type='text' name='wariai" + xRow_count + "' style='width:95%'>";	
-	xTd.innerHTML = "<input type='text' name='wariai" + xRow_count + "' style='width:95%' onblur='asCalcTotal()'>";
-	//Rev 9.11.4 hashimoto---e
+	var xTd3 = xTr.insertCell(3);	//割合
+	xTd3.className = "tdData";
+	xTd3.innerHTML = "<input type='text' name='wariai" + xRow_count + "' style='width:120px' onblur='asCalcTotal()'>";
 	
 	document.frmSanchi.hidRecCnt.value = xCnt
 }

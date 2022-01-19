@@ -92,7 +92,7 @@ function afGetInputType(ByVal MstCD, ByVal Renban, ByVal Index, ByVal Index2, By
 '*              : 2014/06/26 Rev 14.6.19 食の安心２次対応  by 鶴田
 '*              : Rev19.1.25 No.18_058 食の安心の改善要件(s-902)ﾏｽﾀｺｰﾄﾞﾘｽﾄのｺｰﾄﾞ値に*が含まれる場合のｾﾚｸﾄﾎﾞｯｸｽの表示順修正 by 酒匂
 '*              : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
-'*              : Rev 22.1.13  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xIdx
 Dim xSql		'SQL
@@ -246,7 +246,7 @@ Dim xLinkNo
 		else
 			xMaxLength = ""
 		end if
-		xInputType = xInputType & "<input type=""text"" style=""width:190px"" " & xMaxLength & xImeMode & " name=""" & xName & """ " & xDisabled & _
+		xInputType = xInputType & "<input type=""text"" style=""width:190px"" " & xMaxLength & xImeMode & " id=""" & xName & """ name=""" & xName & """ " & xDisabled & _
 						xValue & " onchange='afSetData(this.value," & Index & ");'" & _
 						" onblur='afSetData(this.value," & Index & ");' onfocus='afSetData(this.value," & Index & ");'>"
 	
@@ -262,7 +262,7 @@ Dim xLinkNo
 			call asDisplayMsg(99)
 			exit function
 		case SQL_DATA_NONE
-			xInputType = xInputType & "<select size=1 id=select1 name=" & xName & xDisabled & "></select>"
+			xInputType = xInputType & "<select size=""1"" id=""" & xName & """ name=""" & xName & """ " & xDisabled & "></select>"
 		case SQL_SUCCESS
 			dim strValue
 			strValue = " "
@@ -286,11 +286,11 @@ Dim xLinkNo
             '消費税区分を判別して消費税率を表示
             select case Renban
 			case 90
-			xInputType = xInputType & "<select size=1 id=select1 name=" & xName & xDisabled & strValue & _
+			xInputType = xInputType & "<select size=""1"" id=""" & xName & """ name=""" & xName & """ " & xDisabled & strValue & _
 										" onchange='setZeiritsu(this.value," & Index & ");'>"
             '消費税率以外の表示
 		    case else
-			xInputType = xInputType & "<select size=1 id=select1 name=" & xName & xDisabled & strValue & _
+			xInputType = xInputType & "<select size=""1"" id=""" & xName & """ name=""" & xName & """ " & xDisabled & strValue & _
 										" onblur='afSetData(this.value," & Index & ");' onfocus='afSetData(this.value," & Index & ");'>"
 	        end select
 			'必須でない場合Null行追加
@@ -314,13 +314,7 @@ Dim xLinkNo
 	
 	'ﾃｷｽﾄﾏﾙﾁﾗｲﾝを返す
 	elseif xstrCtgryData(2,0) = "2" then
-		'最大桁数
-		if cint(xstrCtgryData(4,0))<>0 then
-			xMaxLength = ""
-		else
-			xMaxLength = ""
-		end if
-		xInputType = xInputType & "<textarea cols=40 rows=2 " & xMaxLength & "name=" & xName & _
+		xInputType = xInputType & "<textarea cols=""40"" rows=""2"" name=""" & xName & """ id=""" & xName & """" & _
 						" value='" & agstrInputData(Index, Index2) & "' onblur='afSetData(this.value," & Index & ");' onfocus='afSetData(this.value," & Index & ");'>" & _
 						agstrInputData(Index, Index2) & "</textarea>"
 	end if
