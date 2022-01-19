@@ -106,7 +106,7 @@ Function asAjaxMain()
     xSql = xSql & "SELECT"
     xSql = xSql & " COUNT(*) AS 審悢"
     xSql = xSql & "  FROM [VM_婇嬈揦曑怘嵽] WITH(NOLOCK)"
-    xSql = xSql & " INNER JOIN WITH(NOLOCK)"
+    xSql = xSql & " INNER JOIN"
     xSql = xSql & "       [MNT_惗嶻娗棟狠嫩百] WITH(NOLOCK)"
     xSql = xSql & "    ON [MNT_惗嶻娗棟狠嫩百].[婇嬈CD] = [VM_婇嬈揦曑怘嵽].[婇嬈CD]"
     xSql = xSql & " WHERE [VM_婇嬈揦曑怘嵽].[婇嬈CD] = ?"
@@ -187,7 +187,7 @@ Function asAjaxMain()
     xSql = xSql & ",[婇嬈怘嵽柤徧]"          '1
     xSql = xSql & ",ROW_NUMBER() OVER (PARTITION BY [VM_婇嬈揦曑怘嵽].[婇嬈CD] ORDER BY [婇嬈怘嵽CD]) 峴斣崋"
     xSql = xSql & "  FROM [VM_婇嬈揦曑怘嵽] WITH(NOLOCK)"
-    xSql = xSql & " INNER JOIN WITH(NOLOCK)"
+    xSql = xSql & " INNER JOIN"
     xSql = xSql & "       [MNT_惗嶻娗棟狠嫩百] WITH(NOLOCK)"
     xSql = xSql & "    ON [MNT_惗嶻娗棟狠嫩百].[婇嬈CD] = [VM_婇嬈揦曑怘嵽].[婇嬈CD]"
     xSql = xSql & " WHERE [VM_婇嬈揦曑怘嵽].[婇嬈CD] = ?"
