@@ -10,6 +10,7 @@ Sub asCreateHtml_Default()
 '*  引数		: 無し
 '*  備考		: 
 '*  更新履歴    : Rev 13.6.12 新規作成 by 江崎
+'*  　　　　    : Rev 22.1.19 No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 井上
 '************************************************************************
 %>
 <html>
@@ -96,7 +97,7 @@ Call asCreateJavascriptHtml_Default
 '--------------------------------------------------
 Call csCommonDivHtmlSecond()
 '店舗検索用
-Call csCreateTenpoSecondSearchHtml()
+Call csCreateTenpoSearchLayerHtml_Param(True)
 %>
 
 <%'Ajax処理待ちレイヤー%>
