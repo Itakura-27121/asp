@@ -9,11 +9,11 @@
 <%
 '************************************************************************
 '*  ファイル名　  : title.asp
-'*  版数　　　　　: 002
 '*  機能概要　　　: タイトル画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2006/02/15 Ver 001 版数を001とする  toho大森
 '*                : 2010/06/04 Rev 10.6.4 単価設定機能追加対応 by宮本
+'*                : Rev 22.1.19 No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 井上
 '************************************************************************
 %>
 <html>
@@ -37,7 +37,7 @@
 	 	url = url + '&cgstrRowCnt=' + apnumRowCnt + '&cgstrTanka=' + apnumTanka;
        SubWin = window.open(url, 
     		"SubWin3", 
-    		"toolbar=no,width=250,height=150,location=no,directories=no,status=yes,menubar=no,scrollbars=no,resizable=no");
+    		"toolbar=no,width=520,height=150,location=no,directories=no,status=yes,menubar=no,scrollbars=no,resizable=no");
     }
 
 	//ウインドウを閉じる

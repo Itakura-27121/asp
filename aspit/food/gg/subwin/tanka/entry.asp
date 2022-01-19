@@ -1,5 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
+<!-- Revision 22.1.19 -->
 <%
 '************************************************************************
 '*  ファイル名  : entry.asp
@@ -7,6 +8,7 @@
 '*  備考        :
 '*  更新履歴    : 2010/06/01 Rev 10.6.1 新規作成 by宮本
 '*              : Rev 21.12.7  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
+'*              : Rev 22.1.19 No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 井上
 '************************************************************************
 %>
 <%
@@ -22,7 +24,6 @@
 <META HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <META NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
 <TITLE>単価設定</TITLE>
-<!-- Revision 10.6.1 -->
 <LINK rel="StyleSheet" type="text/css" href="../<% = SUBWIN_STYLESHEET %>">
 
 <SCRIPT Language="JavaScript">
@@ -441,12 +442,12 @@ End function
 Sub asEditHTML()
 '************************************************************************
 '*  関数名　　: Sub asEditHTML() 
-'*  版数　　　: 001
 '*  機能概要　: 単価データ表示HTML文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2010/06/01 Rev 10.6.1 新規作成  by 宮本
+'*  　　　　　: Rev 22.1.19 No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 井上
 '************************************************************************
 	dim xFurikaeTanka
 	
@@ -463,13 +464,13 @@ Sub asEditHTML()
 	<BODY bgcolor="papayawhip">
 
 	<FORM name="frmTanaka" target="fraBody">
-	<table WIDTH="200px" height=20px  BORDER="1" CELLSPACING="1" CELLPADDING="2" 
+	<table WIDTH="500px" height=20px  BORDER="1" CELLSPACING="1" CELLPADDING="2" 
 		bordercolor=<% = GG_TABLE_BORDERCOLOR %> 
 		bordercolordark=<% = GG_TABLE_BORDERCOLORDARK %> 
 		bordercolorlight=<% = GG_TABLE_BORDERCOLORLIGHT %>  align="center">
 	</TABLE>
 			
-	<table WIDTH="200px" height=20px BORDER="1" CELLSPACING="1" CELLPADDING="2" 
+	<table WIDTH="500px" height=20px BORDER="1" CELLSPACING="1" CELLPADDING="2" 
 		bordercolor=<% = GG_TABLE_BORDERCOLOR %> 
 		bordercolordark=<% = GG_TABLE_BORDERCOLORDARK %> 
 		bordercolorlight=<% = GG_TABLE_BORDERCOLORLIGHT %> align="center">
