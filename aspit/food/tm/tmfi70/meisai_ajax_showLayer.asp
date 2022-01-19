@@ -24,6 +24,7 @@
 '*  機能概要	: 登録/更新時のajax処理
 '*  備考		: 
 '*  更新履歴    : Rev 13.6.12 新規作成 by 江崎
+'*  　　　　    : Rev 22.1.14 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 
 	'■変数宣言
@@ -112,6 +113,7 @@ Sub asCreateHtml_LayerMeisai_Insert()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 13.6.12 新規作成 by 江崎
+'*  　　　　    : Rev 22.1.14 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 
 	'-------------------------------------------------------------
@@ -121,8 +123,8 @@ Sub asCreateHtml_LayerMeisai_Insert()
 	'店舗セレクトボックスを利用(「全店舗」が必要なため、独自関数)
 	Call asIncludeTenpoSelectHeader_Param("idTenpoSelector", apblnConst_DebugMode)
 	'店舗検索レイヤーを利用
-	'Call csIncludeTenpoSearchHeader_Param(false, apblnConst_DebugMode)
-	Call csIncludeTenpoSecondSearchHeader()
+	Call csIncludeTenpoSearchHeader_Param(true, apblnConst_DebugMode)
+	'Call csIncludeTenpoSecondSearchHeader()
 	'部門セレクト
 	Call asIncludeBumonSelectHeader()
 	'食材大分類セレクト
@@ -148,7 +150,7 @@ Sub asCreateHtml_LayerMeisai_Insert()
 			</td>
 		</tr>
 		<tr>
-			<td class="cell_header_search cell_select_header TenpoSecondSearchAreaOpener">
+			<td class="cell_header_search cell_select_header TenpoSearchAreaOpenerSecond">
 				店舗<img src="<%= G_CON_IMG_ICON_SEARCH_GLASS%>" width="20px" height="20px">
 				<!-- param -->
 				<input type="hidden" class="Id_SelectBox" value="idTenpoSelector" / id=hidden1 name=hidden1>
