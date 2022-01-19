@@ -24,7 +24,7 @@
 '*  機能概要	: 登録/更新時のajax処理
 '*  備考		: 
 '*  更新履歴    : Rev 13.6.12 新規作成 by 江崎
-'*  　　　　    : Rev 22.1.14 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
+'*  　　　　    : Rev 22.1.19 No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 井上
 '************************************************************************
 
 	'■変数宣言
@@ -113,7 +113,7 @@ Sub asCreateHtml_LayerMeisai_Insert()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 13.6.12 新規作成 by 江崎
-'*  　　　　    : Rev 22.1.14 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
+'*  　　　　    : Rev 22.1.19 No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 井上
 '************************************************************************
 
 	'-------------------------------------------------------------
@@ -124,7 +124,6 @@ Sub asCreateHtml_LayerMeisai_Insert()
 	Call asIncludeTenpoSelectHeader_Param("idTenpoSelector", apblnConst_DebugMode)
 	'店舗検索レイヤーを利用
 	Call csIncludeTenpoSearchHeader_Param(true, apblnConst_DebugMode)
-	'Call csIncludeTenpoSecondSearchHeader()
 	'部門セレクト
 	Call asIncludeBumonSelectHeader()
 	'食材大分類セレクト
