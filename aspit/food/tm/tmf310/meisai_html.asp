@@ -11,6 +11,7 @@ Sub asCreateHtml_MenuMeisai()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 	Dim xIdx
 	Dim xTblHeight
@@ -138,15 +139,15 @@ Sub asCreateHtml_MenuMeisai()
 			<td id="thSearch_<% = P_CON_GUIDANCE_MENUCODE %>" class="common_search_cell_header classMenuRecipeGuidance9">メニューコード</td>
 			<td class="cell_field" colspan="3" nowrap>
 		    	<div id="idMenuCodeTextFrom" class="left" style="width: 130px;">
-		    		<input type="text" class="txt_left ClearTarget" id="txtMenuCodeFrom" name="txtMenuCodeFrom" value="" style="ime-mode:disabled;" maxlength="14">
+		    		<input type="text" class="txt_left ClearTarget" id="txtMenuCodeFrom" name="txtMenuCodeFrom" value="" style="width: 125px; ime-mode:disabled;" maxlength="14">
 		    	</div>
 				<div id="idMenuCodeTextArea" class="left nodisp" style="width: 130px;">
 					<textarea id="txtMenuCodeTextArea" name="txtMenuCodeTextArea" style="width: 125px; height: 75px;ime-mode:disabled;"></textarea>
 					<input type="hidden" id="hidMenuCodeMulti" name="hidMenuCodeMulti" value="" >
 				</div>
-		    	<div id="idMenuCodeTextTo" class="left" style="width: 125px;">
-		    		&nbsp;&nbsp;～&nbsp;&nbsp;&nbsp;&nbsp;
-		    		<input type="text" class="txt_left ClearTarget txtDisabled " id="txtMenuCodeTo" name="txtMenuCodeTo" value="" style="ime-mode:disabled;" maxlength="14" disabled>
+		    	<div id="idMenuCodeTextTo" class="left" style="width: 170px;">
+		    		　～　
+		    		<input type="text" class="txt_left ClearTarget txtDisabled " id="txtMenuCodeTo" name="txtMenuCodeTo" value="" style="width: 125px; ime-mode:disabled;" maxlength="14" disabled>
 				</div>
 				<div class="left">
 					<label for="rdoMenuCode1">
@@ -245,15 +246,15 @@ Sub asCreateHtml_MenuMeisai()
 			<td id="thSearch_<% = P_CON_GUIDANCE_SYOKUZAICODE %>" class="common_search_cell_header classMenuRecipeGuidance14">食材コード</td>
 			<td class="cell_field" nowrap>
 		    	<div id="idSyokuzaiCodeTextFrom" class="left" style="width: 130px;">
-		    		<input type="text" class="txt_left ClearTarget" id="txtSyokuzaiCode_From" name="txtSyokuzaiCode_From" value="" style="ime-mode:disabled;" maxlength="13">
+		    		<input type="text" class="txt_left ClearTarget" id="txtSyokuzaiCode_From" name="txtSyokuzaiCode_From" value="" style="width: 125px; ime-mode:disabled;" maxlength="13">
 		    	</div>
 		    	<div id="idSyokuzaiCodeTextArea" class="left nodisp" style="width: 130px;">
 		    		<textarea id="txtSyokuzaiCode" name="txtSyokuzaiCode" style="width: 125px; height: 75px;ime-mode:disabled;"></textarea>
 					<input type="hidden" id="hidSyokuzaiCodeMulti" name="hidSyokuzaiCodeMulti" value="">
 		    	</div>
-		    	<div id="idSyokuzaiCodeTextTo" class="left" style="width: 125px;">
-		    		&nbsp;&nbsp;～&nbsp;&nbsp;&nbsp;&nbsp;
-		    		<input type="text" class="txt_left ClearTarget txtDisabled " id="txtSyokuzaiCode_To" name="txtSyokuzaiCode_To" value="" style="ime-mode:disabled;" maxlength="13" disabled>
+		    	<div id="idSyokuzaiCodeTextTo" class="left" style="width: 170px;">
+		    		　～　
+		    		<input type="text" class="txt_left ClearTarget txtDisabled " id="txtSyokuzaiCode_To" name="txtSyokuzaiCode_To" value="" style="width: 125px; ime-mode:disabled;" maxlength="13" disabled>
 		    	</div>
 		    	<div class="left">
 		    		<label for="rdoSyokuzaiCode_1">
@@ -330,6 +331,7 @@ Sub asCreateHtml_HanseihinMeisai()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 	Dim xIdx
 	Dim xTblHeight
@@ -432,15 +434,15 @@ Sub asCreateHtml_HanseihinMeisai()
 			<td id="thSearch_<% = P_CON_GUIDANCE_HANSEIHIN_CODE %>" class="common_search_cell_header">コード</td>
 			<td class="cell_field" colspan="3" nowrap>
 		    	<div id="idMenuCodeTextFrom" class="left" style="width: 130px;">
-		    		<input type="text" class="txt_left ClearTarget" id="txtMenuCodeFrom" name="txtMenuCodeFrom" value="" style="ime-mode:disabled;" maxlength="13">
+		    		<input type="text" class="txtNum13 txt_left ClearTarget" id="txtMenuCodeFrom" name="txtMenuCodeFrom" value="" style="ime-mode:disabled;" maxlength="13">
 		    	</div>
 				<div id="idMenuCodeTextArea" class="left nodisp" style="width: 130px;">
 					<textarea id="txtMenuCodeTextArea" name="txtMenuCodeTextArea" style="width: 125px; height: 75px;ime-mode:disabled;"></textarea>
 					<input type="hidden" id="hidMenuCodeMulti" name="hidMenuCodeMulti" value="">
 				</div>
-		    	<div id="idMenuCodeTextTo" class="left" style="width: 125px;">
-		    		&nbsp;&nbsp;～&nbsp;&nbsp;&nbsp;&nbsp;
-		    		<input type="text" class="txt_left ClearTarget txtDisabled " id="txtMenuCodeTo" name="txtMenuCodeTo" value="" style="ime-mode:disabled;" maxlength="13" disabled>
+		    	<div id="idMenuCodeTextTo" class="left" style="width: 170px;">
+		    		　～　
+		    		<input type="text" class="txtNum13 txt_left ClearTarget txtDisabled " id="txtMenuCodeTo" name="txtMenuCodeTo" value="" style="ime-mode:disabled;" maxlength="13" disabled>
 		    	</div>
 				<div class="left">
 					<label for="rdoMenuCode1">
@@ -573,15 +575,15 @@ Sub asCreateHtml_HanseihinMeisai()
 			<td id="thSearch_<% = P_CON_GUIDANCE_HANSEIHIN_SYOKUZAICODE %>" class="common_search_cell_header">食材コード</td>
 			<td class="cell_field" nowrap>
 		    	<div id="idSyokuzaiCodeTextFrom" class="left" style="width: 130px;">
-		    		<input type="text" class="txt_left ClearTarget" id="txtSyokuzaiCode_From" name="txtSyokuzaiCode_From" value="" style="ime-mode:disabled;" maxlength="13">
+		    		<input type="text" class="txtNum13 txt_left ClearTarget" id="txtSyokuzaiCode_From" name="txtSyokuzaiCode_From" value="" style="ime-mode:disabled;" maxlength="13">
 		    	</div>
 		    	<div id="idSyokuzaiCodeTextArea" class="left nodisp" style="width: 130px;">
 		    		<textarea id="txtSyokuzaiCode" name="txtSyokuzaiCode" style="width: 125px; height: 75px;ime-mode:disabled;"></textarea>
 					<input type="hidden" id="hidSyokuzaiCodeMulti" name="hidSyokuzaiCodeMulti" value="">
 		    	</div>
-		    	<div id="idSyokuzaiCodeTextTo" class="left" style="width: 125px;">
-		    		&nbsp;&nbsp;～&nbsp;
-		    		<input type="text" class="txt_left ClearTarget txtDisabled " id="txtSyokuzaiCode_To" name="txtSyokuzaiCode_To" value="" style="ime-mode:disabled;" maxlength="13" disabled>
+		    	<div id="idSyokuzaiCodeTextTo" class="left" style="width: 170px;">
+		    		　～　
+		    		<input type="text" class="txtNum13 txt_left ClearTarget txtDisabled " id="txtSyokuzaiCode_To" name="txtSyokuzaiCode_To" value="" style="ime-mode:disabled;" maxlength="13" disabled>
 		    	</div>
 		    	<div class="left">
 		    		<label for="rdoSyokuzaiCode_1">

@@ -10,12 +10,13 @@ Sub asCreateHtml_MenuGuidance()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 
 <div class="clearfix">
 	<div class="right">
-		<select id="selGuidanceSelection" onchange="asOnChangeGuidanceSelect(this.value);" style="width:200px;">
+		<select id="selGuidanceSelection" onchange="asOnChangeGuidanceSelect(this.value);" style="min-width:200px;">
 			<option value="<% = P_CON_GUIDANCE_FIRST %>">メニューレシピマスタの機能について</option>
 			<option value="<% = P_CON_GUIDANCE_MEISAITANI %>">『明細表示単位』について</option>
 			<option value="<% = P_CON_GUIDANCE_GYOTAI %>">『業態名』について</option>
@@ -408,11 +409,12 @@ Sub asCreateHtml_HanseihinGuidance()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <div class="clearfix">
 	<div class="right">
-		<select id="selGuidanceSelection" onchange="asOnChangeGuidanceSelect(this.value);" style="width:200px;">
+		<select id="selGuidanceSelection" onchange="asOnChangeGuidanceSelect(this.value);" style="min-width:200px;">
 			<option value="<% = P_CON_GUIDANCE_HANSEIHIN_FIRST %>">半製品レシピマスタの機能について</option>
 			<%if cint(apintHanseihinKanriKbn) = P_CON_HANSEIHIN_RECIPE_SETTEI_TANI_TENPO then%>
 			<option value="<% = P_CON_GUIDANCE_HANSEIHIN_RECIPETANI %>">『レシピ設定単位』について</option>
