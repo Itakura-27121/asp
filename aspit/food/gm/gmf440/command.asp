@@ -6,11 +6,12 @@
 '*  版数　　　　　: 001
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
-'*  更新履歴　　　:2001/03/26 Ver 001 版数を001とする  by白石
-'*				 : 2001/12/13 Ver 003 相場品区分によるチェック方法変更　by 宮城
+'*  更新履歴　　　: 2001/03/26 Ver 001 版数を001とする  by白石
+'*				  : 2001/12/13 Ver 003 相場品区分によるチェック方法変更　by 宮城
 '*				  : 2005/08/10 Rev5.8.20 検索条件追加に対応 by 安倍
 '*                : 2005/09/14 Rev5.8.20 登録日付未設定レコードも明細表示対象にする by 安倍
 '*                : Rev 21.10.21 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
+'*                : Rev 22.1.18  No.323 【保守対応】業者食材単価マスタで更新ができない不具合 by 松尾
 '************************************************************************
 %>
 <%
@@ -101,8 +102,8 @@ function KousinChk()
 			if (parseFloat(parent.fraMeisai.frmMeisai.txtHonbuTanKa.value) != parseFloat(parent.fraMeisai.frmMeisai.hidHonbuTanKa.value))
 			{
 				apintKousin = 1;
-				document.frmUp.hidUpData1[apintIdx].value = 1;
-				document.frmUp.hidUpData2[apintIdx].value = 1;
+				document.frmUp.hidUpData1[0].value = 1;
+				document.frmUp.hidUpData2[0].value = 1;
 			}
 		}
 		//店舗売価チェック
@@ -114,8 +115,8 @@ function KousinChk()
 			if (parseFloat(parent.fraMeisai.frmMeisai.txtTenpoTanKa.value) != parseFloat(parent.fraMeisai.frmMeisai.hidTenpoTanKa.value))
 			{
 				apintKousin = 1;
-				document.frmUp.hidUpData1[apintIdx].value = 1;
-				document.frmUp.hidUpData2[apintIdx].value = 1;
+				document.frmUp.hidUpData1[0].value = 1;
+				document.frmUp.hidUpData2[0].value = 1;
 			}
 		}
 		//if (parent.fraMeisai.document.frmMeisai.hidSoubaKbn.value!=0){
