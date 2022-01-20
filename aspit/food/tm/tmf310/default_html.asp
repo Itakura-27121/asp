@@ -5,13 +5,14 @@ Response.Charset = "Shift_JIS"
 
 Sub asCreateHtml_Default()
 '************************************************************************
-'*  関数名		: Sub asCreateHtml_Default()
-'*  機能概要	: 表示画面の制御
-'*  引数		: 無し
-'*  備考		: 
+'*  関数名      : Sub asCreateHtml_Default()
+'*  機能概要    : 表示画面の制御
+'*  引数        : 無し
+'*  備考        : 
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 17.1.11 No.16_059 レシピPJ(調理工程表) by 力久
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by H.Ishikawa
+'*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <html>
@@ -28,7 +29,7 @@ Sub asCreateHtml_Default()
 Call csIncludeCommonCssHtmlHeader()
 %>
 <link rel="StyleSheet" type="text/css" href="<%= TA_CSS%>">
-<link rel="StyleSheet" type="text/css" href="../tmf310/tmf310.css?20130531b">
+<link rel="StyleSheet" type="text/css" href="../tmf310/tmf310.css?Rev=22.1.20">
 <link rel="StyleSheet" type="text/css" href="../common/tmf310RecipeLayer.css?20130531b">
 <title><%= P_CON_TITLE_BROWSER%></title>
 </head>

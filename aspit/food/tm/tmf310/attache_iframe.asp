@@ -11,10 +11,11 @@
 <!--#INCLUDE FILE="../tmf310/attache_iframe_js.asp"-->
 <%
 '************************************************************************
-'*  ファイル名	: meisai_ajax_search.asp
-'*  機能概要	: 検索処理時のajax処理
-'*  備考		: 
+'*  ファイル名  : attache_iframe.asp
+'*  機能概要    : 検索処理時のajax処理
+'*  備考        : 
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 	Dim apintPhase				'フェーズ
 	Dim apstrLogName			'ログ出力用名称
@@ -497,6 +498,7 @@ Sub asSyokiAttacheHtml()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <html>
@@ -513,7 +515,7 @@ Call csIncludeCommonCssHtmlHeader()
 Call asCreateJavascriptHtml_AttacheIframe
 %>
 <link rel="StyleSheet" type="text/css" href="<%= TA_CSS%>">
-<link rel="StyleSheet" type="text/css" href="tmf310.css?20130531a">
+<link rel="StyleSheet" type="text/css" href="tmf310.css?Rev=22.1.20">
 <title><%= P_CON_TITLE_BROWSER%></title>
 </head>
 <body>
@@ -537,7 +539,7 @@ Call asCreateJavascriptHtml_AttacheIframe
 					<input type="text" name="uploadFile1" id="uploadFile1" style="width:300px;" value="<%=strFile%>" onKeyPress="return submitStop(event);">
 					<input type="button" name="btnAttacheDelete" id="btnAttacheDelete" value="削　除" onclick="asAttacheLayer_FileDelete()">
 					<%Else%>
-					<input type="file" name="uploadFile1" id="uploadFile1" style="width:300px;  background-color:white;" onKeyPress="return submitStop(event);">
+					<input type="file" name="uploadFile1" id="uploadFile1" style="width:300px;" onKeyPress="return submitStop(event);">
 					<%End If%>
 				</td>
 			</tr>
@@ -602,11 +604,11 @@ End Sub
 
 sub apDispHtml
 '************************************************************************
-'*	ファイル名	: function apDispHtml
-'*	版数		: 001
-'*	機能概要	: 画面表示
-'*	備考		:
+'*  ファイル名  : function apDispHtml
+'*  機能概要    : 画面表示
+'*  備考        :
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Response.Charset = "Shift_JIS"
 %>
@@ -625,7 +627,7 @@ Call csIncludeCommonCssHtmlHeader()
 Call asCreateJavascriptHtml_AttacheIframe
 %>
 <link rel="StyleSheet" type="text/css" href="<%= TA_CSS%>">
-<link rel="StyleSheet" type="text/css" href="tmf310.css?20130531a">
+<link rel="StyleSheet" type="text/css" href="tmf310.css?Rev=22.1.20">
 <title><%= P_CON_TITLE_BROWSER%></title>
 </head>
 <body>

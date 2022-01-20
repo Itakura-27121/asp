@@ -11,11 +11,12 @@
 <!--#INCLUDE FILE="../tmf310/upload_iframe_js.asp"-->
 <%
 '************************************************************************
-'*  ファイル名	: upload_iframe.asp
-'*  機能概要	: 
-'*  備考		: 
+'*  ファイル名  : upload_iframe.asp
+'*  機能概要    : 
+'*  備考        : 
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 16.2.25  No.15_082 新レシピアップロード食材コード括弧付対応（個別フォルダ対応） by 高木
+'*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 	Dim apstrLogName	'ログ出力用名称
 	Dim apStrSyoriTime	'実行日時
@@ -92,11 +93,12 @@ End Sub
 
 Sub asSyokiUploadHtml()
 '************************************************************************
-'*  関数名      : Sub asInitialize_Default() 
+'*  関数名      : Sub asSyokiUploadHtml()
 '*  機能概要    : 画面表示制御
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************	
 %>
 <html>
@@ -113,7 +115,7 @@ Call csIncludeCommonCssHtmlHeader()
 Call asCreateJavascriptHtml_UploadIframe
 %>
 <link rel="StyleSheet" type="text/css" href="<%= TA_CSS%>">
-<link rel="StyleSheet" type="text/css" href="tmf310.css?20130531a">
+<link rel="StyleSheet" type="text/css" href="tmf310.css?Rev=22.1.20">
 <title><%= P_CON_TITLE_BROWSER%></title>
 </head>
 <body>
@@ -134,7 +136,7 @@ Call asCreateJavascriptHtml_UploadIframe
 					送信ファイル
 				</td>
 				<td class="cell_field cell_left">
-					<input type="file" name="uploadFile1" id="uploadFile1" style="width:300px; background-color:white;" onKeyPress="return submitStop(event);">
+					<input type="file" name="uploadFile1" id="uploadFile1" style="width:300px;" onKeyPress="return submitStop(event);">
 				</td>
 			</tr>
 			</table>
@@ -424,7 +426,8 @@ Sub asErrorHtml()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
-'************************************************************************	
+'*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'************************************************************************
 %>
 <html>
 <head>
@@ -440,7 +443,7 @@ Call csIncludeCommonCssHtmlHeader()
 Call asCreateJavascriptHtml_UploadIframe
 %>
 <link rel="StyleSheet" type="text/css" href="<%= TA_CSS%>">
-<link rel="StyleSheet" type="text/css" href="tmf310.css?20130531a">
+<link rel="StyleSheet" type="text/css" href="tmf310.css?Rev=22.1.20">
 <title><%= P_CON_TITLE_BROWSER%></title>
 </head>
 <body>
