@@ -7,6 +7,7 @@
 '*  更新履歴　      : Rev 11.6.16 新規作成 by 佐藤
 '*			　　　  : Rev 11.8.10 画面遷移処理追加 by 田坂
 '*                  : Rev 14.10.21 includeファイルの変更  by 末永
+'*                  : Rev 22.1.19 No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 井上
 '************************************************************************
 %>
 Response.Charset = "Shift_JIS"
@@ -1571,6 +1572,7 @@ Sub asMakeKensakuInfoHTML()
 '*  備考　　　:
 '*  更新履歴　: Rev 11.6.16 新規作成 by 佐藤
 '*			　: Rev 11.8.10 画面遷移処理追加 by 田坂
+'*			　: Rev 22.1.19 No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 井上
 '************************************************************************	
 Dim xSort
 Dim xSelectIdx
@@ -1764,17 +1766,17 @@ Dim xDispPDFTenpo'PDF(店舗ログイン用)ﾎﾞﾀﾝ表示切替
 	<br>
 	<table style="<%=xDispPDFTbl%>">
 		<tr>
-		  <td style="<%=xDispPDFAll%>">
-			<img src="<%=G_CON_IMG_BTN_ALLDATA_PDF%>" class="img_button" id="btnOutPDFAll" alt="全店舗PDF出力"
-	           onclick="asjOutPDFAllOnClick();" />&nbsp;&nbsp;&nbsp;
+		  <td>
+			<img src="<%=G_CON_IMG_BTN_ALLDATA_PDF%>" class="img_button img_left" id="btnOutPDFAll" alt="全店舗PDF出力"
+	           style="<%=xDispPDFAll%>" onclick="asjOutPDFAllOnClick();" />
 		  </td>
-	      <td style="<%=xDispPDF%>">
-	        <img src="<%=G_CON_IMG_BTN_SELECTDATA_PDF%>" class="img_button" id="btnOutPDF" alt="選択店舗PDF出力"
-	           onclick="asjOutPDFOnClick();" />
+	      <td>
+	        <img src="<%=G_CON_IMG_BTN_SELECTDATA_PDF%>" class="img_button img_left" id="btnOutPDF" alt="選択店舗PDF出力"
+	           style="<%=xDispPDF%>" onclick="asjOutPDFOnClick();" />
 	      </td>
-	      <td style="<%=xDispPDFTenpo%>">
-	        <img src="<%=G_CON_IMG_BTN_DATA_PDF%>" class="img_button" id="btnOutPDFTenpo" alt="店舗PDF出力"
-	           onclick="asjOutPDFOnClick();" />
+	      <td>
+	        <img src="<%=G_CON_IMG_BTN_DATA_PDF%>" class="img_button img_left" id="btnOutPDFTenpo" alt="店舗PDF出力"
+	           style="<%=xDispPDFTenpo%>" onclick="asjOutPDFOnClick();" />
 	      </td>	      
 		</tr>
 	</table>

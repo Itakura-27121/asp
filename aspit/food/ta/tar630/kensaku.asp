@@ -8,6 +8,7 @@
 '*			　		: Rev 11.8.10 画面遷移処理追加 by 田坂
 '*			　　	: Rev 12.11.16 iOS6,Android4対応 by 高木
 '*                  : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*                  : Rev 22.1.19 No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 井上
 '************************************************************************
 '************************************************************************
 ' 変数宣言
@@ -141,6 +142,7 @@ Sub asMakehtml_Kensaku()
 '*			  　: Rev 11.8.10 画面遷移処理追加 by 田坂
 '*            　: Rev 12.5.11 ﾒﾆｭｰCD型・桁数変更対応 by tamura
 '*			　　: Rev 12.11.16 iOS6,Android4対応 by 高木
+'*			　　: Rev 22.1.19 No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 井上
 '************************************************************************
 Dim xIdx
 
@@ -156,7 +158,7 @@ Dim xKigyoNm
 %>
 <!--HTML本文開始 -->
 
-<div id="divKensaku" style="width:850px;">
+<div id="divKensaku" style="width:920px;">
 <form name="frmKensaku" id="idFrmKensaku" action="../<%=apstrPGID%>/default.asp" target="_self">
 
 <!--検索条件ヘッダ-->
@@ -169,7 +171,7 @@ Dim xKigyoNm
 	<table class="tbl_radius tbl_shadow tbl_border tbl_Kensaku" id="idKensaku">
 	<colgroup>
 		<col width="120px" />
-		<col width="350px" />
+		<col width="420px" />
 		<col width="75px" />
 		<col width="350px" />
 	</colgroup>
@@ -223,7 +225,7 @@ Dim xKigyoNm
 					end if
 				 %>
 						 		
-				<table width="400px" height="28px">
+				<table width="424px" height="28px">
 					<colgroup>
 						 <col width="75px" />
 						 <col />
@@ -406,18 +408,32 @@ Sub asMakeHTML_Kbn()
 '*  備考        :
 '*  更新履歴　　: Rev 11.6.16 新規作成 by 佐藤
 '*			　　: Rev 12.11.16 iOS6,Android4対応 by 高木
+'*			　　: Rev 22.1.19 No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 井上
 '************************************************************************
+Dim xWidth
 Dim xHeight
 Dim xTdHeight
+Dim xSize
+Dim xTenpoSize
 
 Dim xSampText
 
+    xWidth = "424px"
 	xHeight = "100%"
 	xTdHeight = "85%"
+
+    if (apintFcKbn = 0) or (apintFcKbn = 3) then
+        xSize = "14"
+        xTenpoSize = "16"
+    else
+        xSize = "13"
+        xTenpoSize = "15"
+    end if
+
 %>
 	<!-- ■ 地区別 ■ -->
 	<div id="areaTiku" style="display:block;" class="areaOutputKbn">
-		<table width="400px" height="<%=xHeight%>">
+		<table width="<%=xWidth%>" height="<%=xHeight%>">
 			<colgroup>
 				<col width="75px" />
 				<col />
@@ -428,7 +444,7 @@ Dim xSampText
 					地区名<%=xSampText%>
 				</td>
 				<td class="cell_field cell_select_field">
-					<select id="idChikuSelector" name="selChiku" class="sel_100per" size="17" multiple disabled>
+					<select id="idChikuSelector" name="selChiku" class="sel_100per" size="<%=xSize%>" multiple disabled>
 					</select>
 					<input type="hidden" id="idSelect_Chiku_FlagNoSelect" name="Select_Chiku_FlagNoSelect" value="1">
 				</td>							
@@ -448,7 +464,7 @@ Dim xSampText
 						
 	<!-- ■ 業態別 ■ -->
 	<div id="areaGyotai" style="display:none" class="areaOutputKbn">
-		<table width="400px" height="<%=xHeight%>">
+		<table width="<%=xWidth%>" height="<%=xHeight%>">
 			<colgroup>
 				<col width="75px" />
 				<col />
@@ -459,7 +475,7 @@ Dim xSampText
 					業態名
 				</td>
 				<td class="cell_field cell_select_field">
-					<select id="idGyotaiSelector" name="selGyotai" class="sel_100per" size="17" multiple>
+					<select id="idGyotaiSelector" name="selGyotai" class="sel_100per" size="<%=xSize%>" multiple>
 					</select>
 					<input type="hidden" id="idSelect_Gyotai_FlagNoSelect" name="Select_Gyotai_FlagNoSelect" value="1">
 				</td>							
@@ -478,17 +494,17 @@ Dim xSampText
 	
 	<!-- ■ 店舗別 ■ -->
 	<div id="areaTenpo" style="display:none" class="areaOutputKbn">
-		<table width="400px" height="<%=xHeight%>">
+		<table width="<%=xWidth%>" height="<%=xHeight%>">
 			<colgroup>
 				<col width="75px" />
 				<col />
 			</colgroup>
-			<tr>
+			<tr height="<%=xTdHeight%>">
 				<td class="cell_header_search cell_select_header TenpoSearchAreaOpener">
 					店舗名<img src="<%= G_CON_IMG_ICON_SEARCH_GLASS%>" width="20px" height="20px">
 				</td>
 				<td class="cell_field cell_select_field">
-					<select id="idTenpoSelector" name="selTenpo" class="sel_100per" size="19" multiple>
+					<select id="idTenpoSelector" name="selTenpo" class="sel_100per" size="<%=xTenpoSize%>" multiple>
 					</select>
 					<input type="hidden" id="idSelect_Tenpo_FlagNoSelect" name="Select_Tenpo_FlagNoSelect" value="1">
 					<input type="hidden" id="idSearch_Tenpo_LayerTop"  name="Search_Tenpo_LayerTop"  value="100">
