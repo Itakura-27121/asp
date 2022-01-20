@@ -59,7 +59,7 @@ Sub asMain()
 	'セッションチェック
 	if not cfSessionChk then exit sub
 	%>
-	<frameset cols="265px,*" frameborder="YES" border="1" framespacing="1" rows="*"> 
+	<frameset cols="270px,*" frameborder="YES" border="1" framespacing="1" rows="*"> 
 		<frameset rows="*,65px" frameborder="YES" border="1" framespacing="1" cols="*">
 			<!--検索部分のファイル指定(左上)-->
 			<frame name="fraList" scrolling="auto" src="../null.asp" marginheight=5px marginwidth=5px>

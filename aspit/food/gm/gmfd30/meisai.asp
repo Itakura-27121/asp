@@ -3,11 +3,11 @@
 
 <%
 '************************************************************************
-'*  ファイル名      : meisai.asp
-'*  版数            : 001
-'*  機能概要        : 明細画面を表示
-'*  備考            :
-'*  更新履歴        : 2006/07/26 Ver 6.7.26 新規作成  by by T.Yoshimura
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 明細画面を表示
+'*  備考        :
+'*  更新履歴    : 2006/07/26 Ver 6.7.26 新規作成  by by T.Yoshimura
+'*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <%
@@ -1223,13 +1223,12 @@ End sub
 sub asMeisaiTenMenuHtml()
 '************************************************************************
 '*  関数名      : Sub asMeisaiTenMenuHtml()
-'*  版数        : 001
 '*  機能概要    : メニューに対する分類指定のHTML文作成（店舗メニューから起動）
 '*  引数        : 無し
-'*  戻り値      : 無し
 '*  備考        :
 '*  更新履歴    : 2006/07/26 Ver 6.7.26 新規作成  by by T.Yoshimura
-'*          　　: Rev 12.5.25 ﾒﾆｭｰCD型・桁数変更対応 by tamura
+'*              : Rev 12.5.25 ﾒﾆｭｰCD型・桁数変更対応 by tamura
+'*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim apintBunruiKbn		'分類区分
 Dim aplngMenuCode		'メニューCD
@@ -1527,14 +1526,11 @@ function getCheckBox(apKbn,apBunruiCd) {
 	 BORDERCOLOR="<% = MASTER_TABLE_BORDERCOLOR %>"
 	 BORDERCOLORDARK="<% = MASTER_TABLE_BORDERCOLORDARK %>"
 	 BORDERCOLORLIGHT="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
-	<colgroup ALIGN="center" WIDTH="30px" BGCOLOR="<% = MASTER_TABLE_FIELD %>"></colgroup>
-	<colgroup ALIGN="right" WIDTH="75px" BGCOLOR="<% = MASTER_TABLE_FIELD %>"></colgroup>
-	<colgroup ALIGN="left" BGCOLOR="<% = MASTER_TABLE_FIELD %>"></colgroup>
 	<tr>
-		<td ALIGN="center" BGCOLOR="<% = MASTER_TABLE_TITLE %>">
+		<td ALIGN="center" WIDTH="30px" BGCOLOR="<% = MASTER_TABLE_TITLE %>">
 			<font color="white">選択</font>
 		</td>
-		<td ALIGN="center" BGCOLOR="<% = MASTER_TABLE_TITLE %>">
+		<td ALIGN="center" WIDTH="75px" BGCOLOR="<% = MASTER_TABLE_TITLE %>">
 			<font color="white">分類ｺｰﾄﾞ</font>
 		</td>
 		<td ALIGN="center" BGCOLOR="<% = MASTER_TABLE_TITLE %>">
@@ -1549,9 +1545,6 @@ function getCheckBox(apKbn,apBunruiCd) {
 	 BORDERCOLOR="<% = MASTER_TABLE_BORDERCOLOR %>"
 	 BORDERCOLORDARK="<% = MASTER_TABLE_BORDERCOLORDARK %>"
 	 BORDERCOLORLIGHT="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
-	<colgroup ALIGN="center" WIDTH="30px" BGCOLOR="<% = MASTER_TABLE_FIELD %>"></colgroup>
-	<colgroup ALIGN="right" WIDTH="75px" BGCOLOR="<% = MASTER_TABLE_FIELD %>"></colgroup>
-	<colgroup ALIGN="left" BGCOLOR="<% = MASTER_TABLE_FIELD %>"></colgroup>
 <%
 	xBunruiKbn = 0
 	for xIdx = 0 to UBound(xBunruiTbl,2)
@@ -1565,13 +1558,13 @@ function getCheckBox(apKbn,apBunruiCd) {
 <%
 		end if
 %>	<tr>
-		<td>
+		<td ALIGN="center" WIDTH="30px" BGCOLOR="<% = MASTER_TABLE_FIELD %>">
 			<input type="checkbox" name="chkSelect_<% = xBunruiTbl(0,xIdx) %>_<% = xBunruiTbl(1,xIdx) %>" value="true" <% = xBunruiTbl(3,xIdx) %>>
 		</td>
-		<td>
+		<td ALIGN="right" WIDTH="75px" BGCOLOR="<% = MASTER_TABLE_FIELD %>">
 			<% = xBunruiTbl(1,xIdx) %>
 		</td>
-		<td>
+		<td ALIGN="left" BGCOLOR="<% = MASTER_TABLE_FIELD %>">
 			<% = xBunruiTbl(2,xIdx) %>
 		</td>
 	</tr>
