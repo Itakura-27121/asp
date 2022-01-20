@@ -78,15 +78,22 @@ function afChkDataDetail(xFlg,xIdx,xUpFlg){
 			xDammy = frmIchiran.txtAfterRitsu.value.replace(",", "");
 			if (isNaN(xDammy)==false){
 				//半角に変換
-				if (csFuncToHankaku(frmIchiran.txtAfterRitsu)==false){return false;}
+				if (csFuncToHankaku(frmIchiran.txtAfterRitsu)==false){
+				    frmIchiran.txtAfterRitsu.value = "";
+				    return false;
+				}
 				//999,999,999⇒999999999に変換
 				frmIchiran.txtAfterRitsu.value=cfChgStrToNum(frmIchiran.txtAfterRitsu.value);
 			}
 			//数値チェック
-			if (csFuncIsNumeric2(frmIchiran.txtAfterRitsu,6,3)== false){return false};
+			if (csFuncIsNumeric2(frmIchiran.txtAfterRitsu,6,3)== false){
+			    frmIchiran.txtAfterRitsu.value = "";
+			    return false
+			};
 			//マイナスチェック
 			if (frmIchiran.txtAfterRitsu.value.charAt(0)=="-") {
 				alert("0以上を入力して下さい");
+				frmIchiran.txtAfterRitsu.value = "";
 				frmIchiran.txtAfterRitsu.focus();
 				return false;
 			}
@@ -100,6 +107,7 @@ function afChkDataDetail(xFlg,xIdx,xUpFlg){
 			}
 			if (frmIchiran.selAfterTanni.value!='NOSELECT' && frmIchiran.txtAfterRitsu.value==""){
 				alert("変換倍率を設定してください");
+				frmIchiran.txtAfterRitsu.value = "";
 				frmIchiran.txtAfterRitsu.focus();
 				return false;
 			}
@@ -110,15 +118,22 @@ function afChkDataDetail(xFlg,xIdx,xUpFlg){
 			xDammy = frmIchiran.txtAfterRitsu[xIdx].value.replace(",", "");
 			if (isNaN(xDammy)==false){
 				//半角に変換
-				if (csFuncToHankaku(frmIchiran.txtAfterRitsu[xIdx])==false){return false;}
+				if (csFuncToHankaku(frmIchiran.txtAfterRitsu[xIdx])==false){
+				    frmIchiran.txtAfterRitsu[xIdx].value = "";
+				    return false;
+				}
 				//999,999,999⇒999999999に変換
 				frmIchiran.txtAfterRitsu[xIdx].value=cfChgStrToNum(frmIchiran.txtAfterRitsu[xIdx].value);
 			}
 			//数値チェック
-			if (csFuncIsNumeric2(frmIchiran.txtAfterRitsu[xIdx],6,3)== false){return false};
+			if (csFuncIsNumeric2(frmIchiran.txtAfterRitsu[xIdx],6,3)== false){
+			    frmIchiran.txtAfterRitsu[xIdx].value = "";
+			    return false
+			};
 			//マイナスチェック
 			if (frmIchiran.txtAfterRitsu[xIdx].value.charAt(0)=="-") {
 				alert("0以上を入力して下さい");
+				frmIchiran.txtAfterRitsu[xIdx].value = "";
 				frmIchiran.txtAfterRitsu[xIdx].focus();
 				return false;
 			}
@@ -132,6 +147,7 @@ function afChkDataDetail(xFlg,xIdx,xUpFlg){
 			}
 			if (frmIchiran.selAfterTanni[xIdx].value!='NOSELECT' && frmIchiran.txtAfterRitsu[xIdx].value==""){
 				alert("変換倍率を設定してください");
+				frmIchiran.txtAfterRitsu[xIdx].value = "";
 				frmIchiran.txtAfterRitsu[xIdx].focus();
 				return false;
 			}
@@ -209,15 +225,22 @@ function afChkSetRitsu(){
 		xDammy = frmIchiran.txtSetRitsu.value.replace(",", "");
 		if (isNaN(xDammy)==false){
 			//半角に変換
-			if (csFuncToHankaku(frmIchiran.txtSetRitsu)==false){return false;}
+			if (csFuncToHankaku(frmIchiran.txtSetRitsu)==false) {
+			    frmIchiran.txtSetRitsu.value = "";
+			    return false;
+			}
 			//999,999,999⇒999999999に変換
 			frmIchiran.txtSetRitsu.value=cfChgStrToNum(frmIchiran.txtSetRitsu.value);
 		}
 		//数値チェック
-		if (csFuncIsNumeric2(frmIchiran.txtSetRitsu,6,3)== false){return false};
+		if (csFuncIsNumeric2(frmIchiran.txtSetRitsu,6,3)== false){
+		    frmIchiran.txtSetRitsu.value = "";
+		    return false
+		};
 		//マイナスチェック
 		if (frmIchiran.txtSetRitsu.value.charAt(0)=="-") {
 			alert("0以上を入力して下さい");
+			frmIchiran.txtSetRitsu.value = "";
 			frmIchiran.txtSetRitsu.focus();
 			return false;
 		}
