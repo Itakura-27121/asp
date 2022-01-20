@@ -568,11 +568,11 @@ Dim xRightTop   '<div id="Layer_Right">のtop
     If Request("selTanniList") <> "NOSELECT" Then
         xShowSet = True
         xLeftTop = "60px"
-        xRightTop = "55px"
+        xRightTop = "87px"
     Else
         xShowSet = False
         xLeftTop = "5px"
-        xRightTop = "0px"
+        xRightTop = "32px"
     End If
 'HTML作成
 %>
@@ -726,7 +726,7 @@ function afOnLoad(jCnt)
                         <INPUT type="hidden" name="hidKShokuzaiCd" value="<% = agstrTblData(0,xIdx) %>">
                     </td>
                     <td noWrap ALIGN="left"><!--食材名-->
-                        <% = cfSetSpace(agstrTblData(1,xIdx)) %>
+                        <% = cfHtmlEnc(cfSetSpace(agstrTblData(1,xIdx))) %>
                     </td>
                     <td noWrap ALIGN="left"><!--単位-->
                         <% = cfSetSpace(agstrTblData(10,xIdx)) %>
@@ -754,8 +754,7 @@ function afOnLoad(jCnt)
                 <table BORDER="1" CELLSPACING="1" CELLPADDING="0"
                  bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>"
                  bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>"
-                 bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>"
-                 style="margin-top: 32px;">
+                 bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
                 <tr height="25px" bgcolor="<% = MASTER_TABLE_TITLE %>">
                     <td noWrap width="100px" ALIGN="center"><font color="white">業者食材コード</font></td>
                     <td noWrap width="250px" ALIGN="center"><font color="white">業者食材名称</font></td>
@@ -775,7 +774,7 @@ function afOnLoad(jCnt)
                         <INPUT type="hidden" name="hidGShokuzaiCd" value="<% = agstrTblData(7,xIdx) %>">
                     </td>
                     <td noWrap ALIGN="left"><!--業者食材名称-->
-                        <% = cfSetSpace(agstrTblData(8,xIdx)) %>
+                        <% = cfHtmlEnc((agstrTblData(8,xIdx))) %>
                     </td>
                     <td noWrap ALIGN="left"><!--仕入先名-->
                         <% = cfSetSpace(xShiireName) %>
