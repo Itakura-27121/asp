@@ -1009,6 +1009,7 @@ function afNumCheck(vObject , vKeta, vSyosuKeta){
 	//¶İÏ•ÒW‚©‚ç¶İÏ‚ğ‚Í‚¸‚·
 	if (cfChgStrToNum(vObject.value)==null){
 		alert("³‚µ‚¢”’l‚ğ“ü—Í‚µ‚Ä‚­‚¾‚³‚¢");
+		vObject.value = 0;
 		if(vObject.disabled == false){
 			vObject.focus();
 		}
@@ -1017,10 +1018,12 @@ function afNumCheck(vObject , vKeta, vSyosuKeta){
 	vObject.value = cfChgStrToNum(vObject.value);
 	//”’lÁª¯¸
 	if (csFuncIsNumeric2(vObject , vKeta , vSyosuKeta)==false){
+		vObject.value = 0;
 		return false;
 	}
 	//³”Áª¯¸
 	if (afPluschk(vObject)==false){
+		vObject.value = 0;
 		return false;
 	}
 	
@@ -1031,6 +1034,7 @@ function afPluschk(vObject){
 
 	if(vObject.value < 0){
 		alert("0ˆÈã‚ğ“ü—Í‚µ‚Ä‰º‚³‚¢");
+		vObject.value = 0;
 		if(vObject.disabled == false){
 			vObject.focus();
 		}

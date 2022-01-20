@@ -1091,6 +1091,7 @@ function asTMF310LayerMathTotalKingaku(vNewOldKbn,vFirstSecondKbn){
 '*              : vSyosuKeta  : 小数桁数
 '*  備考        : 
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
+'*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 function afTMF310LayerNumCheck(vObject , vKeta, vSyosuKeta){
@@ -1102,6 +1103,7 @@ function afTMF310LayerNumCheck(vObject , vKeta, vSyosuKeta){
     //ｶﾝﾏ編集からｶﾝﾏをはずす
     if (cfChgStrToNum(vObject.value)==null){
         alert("正しい数値を入力してください。");
+        vObject.value = 0;
         if(vObject.disabled == false){
             vObject.focus();
         }
@@ -1110,10 +1112,12 @@ function afTMF310LayerNumCheck(vObject , vKeta, vSyosuKeta){
     vObject.value = cfChgStrToNum(vObject.value);
     //数値ﾁｪｯｸ
     if (csFuncIsNumeric2(vObject , vKeta , vSyosuKeta)==false){
+        vObject.value = 0;
         return false;
     }
     //正数ﾁｪｯｸ
     if (afTMF310LayerPluschk(vObject)==false){
+        vObject.value = 0;
         return false;
     }
     
@@ -1127,12 +1131,14 @@ function afTMF310LayerNumCheck(vObject , vKeta, vSyosuKeta){
 '*  引数        : vObject     : チェック項目
 '*  備考        : 
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
+'*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 function afTMF310LayerPluschk(vObject){
 
     if(vObject.value < 0){
         alert("0以上を入力して下さい。");
+        vObject.value = 0;
         if(vObject.disabled == false){
             vObject.focus();
         }
