@@ -464,12 +464,7 @@ Sub asEditHTML()
 	<BODY bgcolor="papayawhip">
 
 	<FORM name="frmTanaka" target="fraBody">
-	<table WIDTH="500px" height=20px  BORDER="1" CELLSPACING="1" CELLPADDING="2" 
-		bordercolor=<% = GG_TABLE_BORDERCOLOR %> 
-		bordercolordark=<% = GG_TABLE_BORDERCOLORDARK %> 
-		bordercolorlight=<% = GG_TABLE_BORDERCOLORLIGHT %>  align="center">
-	</TABLE>
-			
+		
 	<table WIDTH="500px" height=20px BORDER="1" CELLSPACING="1" CELLPADDING="2" 
 		bordercolor=<% = GG_TABLE_BORDERCOLOR %> 
 		bordercolordark=<% = GG_TABLE_BORDERCOLORDARK %> 
