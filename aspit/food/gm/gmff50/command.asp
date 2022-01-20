@@ -35,13 +35,13 @@ function afIsEnabled(obj)
 //コマンドボタン動作処理
 function afKensakuimg1()
 {
-    if (afIsEnabled(document.imgKoushin)) {
+    if (afIsEnabled(document.imgKensaku)) {
         document.imgKensaku.src="../images/kensakukaishi_on.gif";
     }
 }
 function afKensakuimg2()
 {
-    if (afIsEnabled(document.imgKoushin)) {
+    if (afIsEnabled(document.imgKensaku)) {
         document.imgKensaku.src="../images/kensakukaishi.gif";
     }
 }
