@@ -42,6 +42,7 @@ body {
 	vertical-align: middle;
 	color: black;
 	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #d3d3d3, #d3d3d3);
 	background:-moz-linear-gradient(#d3d3d3, #d3d3d3);
 	background:-webkit-gradient(linear, left top, left bottom, from(#d3d3d3), to(#d3d3d3));
 	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#d3d3d3,EndColorStr=#d3d3d3);
@@ -68,6 +69,7 @@ body {
 	color: white;
 	vertical-align: middle;
 	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ff7f50, #ff3333);
 	background:-moz-linear-gradient(#ff7f50, #ff3333);
 	background:-webkit-gradient(linear, left top, left bottom, from(#ff7f50), to(#ff3333));
 	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#ff3333);
@@ -90,6 +92,7 @@ body {
 {
     color: white;
 	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #0000ff, #4876ff);
 	background:-moz-linear-gradient(#0000ff, #4876ff);
 	background:-webkit-gradient(linear, left top, left bottom, from(#0000ff), to(#4876ff));
 	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#0000ff,EndColorStr=#4876ff);
@@ -196,7 +199,7 @@ body {
 	align:center;
 }
 .divSyokuzaiSearchLayerClass {
-	width:800px;
+	width:820px;
 }
 .divUploadLayer{
 	width:450px;
@@ -282,6 +285,7 @@ div.LargeSegmentBlock {
 	color: black;
 	border-bottom: 2px #bbbbbb solid;
 	border-right: 2px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ffe4b5, #fffff0);
 	background:-moz-linear-gradient(left, #ffe4b5, #fffff0);
 	background:-webkit-gradient(linear, left top, right top, from(#ffe4b5), to(#fffff0));
 	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=1,StartColorStr=#ffe4b5,EndColorStr=#fffff0);
@@ -289,6 +293,7 @@ div.LargeSegmentBlock {
 div.LargeSegmentTitleHeader {
 	padding:3px;
 	vertical-align:middle;
+	background:linear-gradient(to bottom, #303030, #fffff0);
 	background:-moz-linear-gradient(left, #303030, #fffff0);
 	background:-webkit-gradient(linear, left top, right top, from(#303030), to(#fffff0));
 	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=1,StartColorStr=#303030,EndColorStr=#fffff0);	
@@ -337,6 +342,7 @@ img.CommandButton {
 	text-align: center;
 	vertical-align: middle;
 	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ffaa00, #ff6600);
 	background:-moz-linear-gradient(#ffaa00, #ff6600);
 	background:-webkit-gradient(linear, left top, left bottom, from(#ffaa00), to(#ff6600));
 	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffaa00,EndColorStr=#ff6600);
@@ -348,6 +354,7 @@ img.CommandButton {
 	color: black;
 	vertical-align: middle;
 	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #ffffb2, #ffff66);
 	background:-moz-linear-gradient(#ffffb2, #ffff66);
 	background:-webkit-gradient(linear, left top, left bottom, from(#ffffb2), to(#ffff66));
 	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffffb2,EndColorStr=#ffff66);
@@ -359,6 +366,7 @@ img.CommandButton {
 	color: black;
 	vertical-align: middle;
 	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #000000, #ffffff);
 	background:-moz-linear-gradient(left,#000000, #ffffff);
 	background:-webkit-gradient(linear, left top, left bottom, from(#000000), to(#ffffff));
 	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=1,StartColorStr=#000000,EndColorStr=#ffffff);
@@ -369,6 +377,7 @@ img.CommandButton {
 	color: black;
 	vertical-align: middle;
 	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #FCEBEA, #FBDADE);
 	background:-moz-linear-gradient(left,#FCEBEA, #FBDADE);
 	background:-webkit-gradient(linear, left top, left bottom, from(#FCEBEA), to(#FBDADE));
 	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FCEBEA,EndColorStr=#FBDADE);
@@ -379,6 +388,7 @@ img.CommandButton {
 	color: white;
 	text-align: left;
 	vertical-align: middle;
+	background:linear-gradient(to bottom, #303030, #fffff0);
 	background:-moz-linear-gradient(left, #303030, #fffff0);
 	background:-webkit-gradient(linear, left top, right top, from(#303030), to(#fffff0));
 	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=1,StartColorStr=#303030,EndColorStr=#fffff0);	
@@ -423,6 +433,7 @@ img.CommandButton {
 	height: 28px;
 	color: white;
 	border: 1px #bbbbbb solid;
+	background:linear-gradient(to bottom, #0b2bd7, #3a2d6b);
 	background:-moz-linear-gradient(#0b2bd7, #3a2d6b);
 	background:-webkit-gradient(linear, left top, left bottom, from(#0b2bd7), to(#3a2d6b));
 	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#0b2bd7,EndColorStr=#3a2d6b);

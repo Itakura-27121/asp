@@ -9,10 +9,11 @@
 <!--#INCLUDE FILE="../tmf310/const.asp"-->
 <%
 '************************************************************************
-'*  ファイル名	: uploadhistory_ajax_search.asp
-'*  機能概要	: 検索処理時のajax処理
-'*  備考		: 
+'*  ファイル名  : uploadhistory_ajax_search.asp
+'*  機能概要    : 検索処理時のajax処理
+'*  備考        : 
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 	Dim apstrLogName		'ログ出力用名称
 	Dim apintPhase
@@ -130,11 +131,11 @@ End Sub
 <%
 Sub asUploadHistoryHtml
 '************************************************************************
-'*	ファイル名	: Sub asUploadHistoryHtml
-'*	版数		: 001
-'*	機能概要	: アップロード履歴
-'*	備考		:
+'*  ファイル名  : Sub asUploadHistoryHtml
+'*  機能概要    : アップロード履歴
+'*  備考        :
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 	Dim xIdx
 	Dim reloadFlg
@@ -239,6 +240,7 @@ Sub asUploadHistoryHtml
 			</table>
 		</td>
 	</tr>
+	</table>
 	<input type="hidden" name="hidPhase" 		id="hidPhase" 					value="1">
 	<input type="hidden" name="hidLogName" 		id="hidAttacheHistoryLogName"   value="<%=apstrLogName%>">
 	<input type="hidden" name="hidSyoriMode" 	id="hidSyoriMode" 				value="1">
@@ -248,9 +250,9 @@ Sub asUploadHistoryHtml
 </form>
 <%'ファイルダウンロード用フォーム%>
 <form name="frmUploadHistoryLayer_FileDownload" action="uploadhistory_fileDL.asp" method="post">
-	<input type="hidden" name="hidLogName" 		id="hidUploadHistoryLayer_FileDownloadLogName"   value="<%=apstrLogName%>">
-	<input type="hidden" name="hidShoriID" 		id="idUploadHistoryLayer_FileDownload_ShoriID" 	 value>
-	<input type="hidden" name="hidFileKubun" 	id="idUploadHistoryLayer_FileDownload_FileKubun" value>
+    <input type="hidden" name="hidLogName"      id="hidUploadHistoryLayer_FileDownloadLogName"   value="<%=apstrLogName%>">
+    <input type="hidden" name="hidShoriID"      id="idUploadHistoryLayer_FileDownload_ShoriID"   value="">
+    <input type="hidden" name="hidFileKubun"    id="idUploadHistoryLayer_FileDownload_FileKubun" value="">
 </form>
 <%if reloadFlg and apIntSyoriId <> 0 then%>
 <script Language="JavaScript">

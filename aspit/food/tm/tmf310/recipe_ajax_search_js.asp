@@ -9,11 +9,12 @@ Sub asCreateJavascriptHtml_AjaxRecipe()
 '*  関数名      : Sub asCreateJavascriptHtml_AjaxRecipe() 
 '*  機能概要    : 明細検索・表示画面のJavascriptを出力する
 '*  引数        : 無し
-'*  備考		: ★★★「Rev 17.1.11」よりレシピマスタでは『tmf310RecipeLayer_ajax_js.asp』を使用していますが★★★
-'*      		: ★★★このﾌｧｲﾙは半製品生産入力(tgf410)で使用されています★★★
+'*  備考        : ★★★「Rev 17.1.11」よりレシピマスタでは『tmf310RecipeLayer_ajax_js.asp』を使用していますが★★★
+'*              : ★★★このﾌｧｲﾙは半製品生産入力(tgf410)で使用されています★★★
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
-'*          　　: Rev 14.10.17 共通ﾚｼﾋﾟを複写する場合、削除済み食材は省く by 西野
+'*              : Rev 14.10.17 共通ﾚｼﾋﾟを複写する場合、削除済み食材は省く by 西野
 '*              : Rev 17.1.11 No.16_059 レシピPJ(調理工程表) by 力久
+'*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <script type="text/javascript">
@@ -98,6 +99,7 @@ function cfPreClosePopup()
 '*	引数        : 無し
 '*	備考        : 無し
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 function asRecipeDispChangeSetteiTani() {
@@ -136,11 +138,11 @@ function asRecipeDispChangeSetteiTani() {
 		if($("#hidActiveRecipeTani").val()==<%=P_CON_RECIPEKBN_TENPO%>){
 		//店舗設定の場合
 			$("#hidActiveRecipeTani").val(<%=P_CON_RECIPEKBN_GYOTAITENPO%>);
-			$(".referenceClass").css("display", "none");
+			$(".referenceClass").addClass("nodisp");
 		}else{
 		//業態/店舗設定の場合
 			$("#hidActiveRecipeTani").val(<%=P_CON_RECIPEKBN_TENPO%>);
-			$(".referenceClass").css("display", "block");
+			$(".referenceClass").removeClass("nodisp");
 		}
 	}
 }
@@ -1007,6 +1009,7 @@ function afNumCheck(vObject , vKeta, vSyosuKeta){
 	//ｶﾝﾏ編集からｶﾝﾏをはずす
 	if (cfChgStrToNum(vObject.value)==null){
 		alert("正しい数値を入力してください");
+		vObject.value = 0;
 		if(vObject.disabled == false){
 			vObject.focus();
 		}
@@ -1015,10 +1018,12 @@ function afNumCheck(vObject , vKeta, vSyosuKeta){
 	vObject.value = cfChgStrToNum(vObject.value);
 	//数値ﾁｪｯｸ
 	if (csFuncIsNumeric2(vObject , vKeta , vSyosuKeta)==false){
+		vObject.value = 0;
 		return false;
 	}
 	//正数ﾁｪｯｸ
 	if (afPluschk(vObject)==false){
+		vObject.value = 0;
 		return false;
 	}
 	
@@ -1029,6 +1034,7 @@ function afPluschk(vObject){
 
 	if(vObject.value < 0){
 		alert("0以上を入力して下さい");
+		vObject.value = 0;
 		if(vObject.disabled == false){
 			vObject.focus();
 		}

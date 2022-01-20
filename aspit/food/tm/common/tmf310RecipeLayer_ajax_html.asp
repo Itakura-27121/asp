@@ -8,9 +8,10 @@ Response.Charset = "Shift_JIS"
 '*  備考		: ★★tmf310より作成★★
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
+'*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 
-Const P_CON_TMF310_LAYER_RECIPE_INFO_WIDTH_FOODCD       = 110
+Const P_CON_TMF310_LAYER_RECIPE_INFO_WIDTH_FOODCD       = 120
 Const P_CON_TMF310_LAYER_RECIPE_INFO_WIDTH_FOODNM       = 200
 Const P_CON_TMF310_LAYER_RECIPE_INFO_WIDTH_AMOUNT       = 75
 Const P_CON_TMF310_LAYER_RECIPE_INFO_WIDTH_COOK_TANNI   = 40

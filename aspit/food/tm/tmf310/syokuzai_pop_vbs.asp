@@ -3,12 +3,13 @@
 Response.Charset = "Shift_JIS"
     
 '************************************************************************
-'*  ファイル名	: syokuzai_pop_vbs.asp
-'*  機能概要	: ポップアップ表示
-'*  備考		: ★★★「Rev 17.1.11」よりメニューレシピ設定レイヤでは『tmf310RecipeLayer_shokuzai_pop.asp』を使用しています★★★
-'*      		: ★★★レシピ設定レイヤ以外での食材検索ではこのファイルが使用されています★★★
+'*  ファイル名  : syokuzai_pop_vbs.asp
+'*  機能概要    : ポップアップ表示
+'*  備考        : ★★★「Rev 17.1.11」よりメニューレシピ設定レイヤでは『tmf310RecipeLayer_shokuzai_pop.asp』を使用しています★★★
+'*              : ★★★レシピ設定レイヤ以外での食材検索ではこのファイルが使用されています★★★
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 17.1.11 No.16_059 レシピPJ(調理工程表) by 力久
+'*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 
 '************************************************************************
@@ -193,11 +194,11 @@ end sub
 
 Sub asDispHtml
 '************************************************************************
-'*	ファイル名	: Sub asDispHtml
-'*	版数		: 001
-'*	機能概要	: 食材検索画面表示
-'*	備考		:
+'*  ファイル名  : Sub asDispHtml
+'*  機能概要    : 食材検索画面表示
+'*  備考        :
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <html>
@@ -219,7 +220,7 @@ Call csIncludeCommonCssHtmlHeader()
 Call csIncludeCommonJavascriptHtmlHeader()
 %>
 <link rel="StyleSheet" type="text/css" href="<%= TA_CSS%>">
-<link rel="StyleSheet" type="text/css" href="tmf310.css?20130531a">
+<link rel="StyleSheet" type="text/css" href="tmf310.css?Rev=22.1.20">
 <title><%= P_CON_TITLE_SYOKUZAI_POP%></title>
 </head>
 <body>

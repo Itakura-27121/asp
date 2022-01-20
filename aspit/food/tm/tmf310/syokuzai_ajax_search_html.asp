@@ -4,13 +4,13 @@ Response.Charset = "Shift_JIS"
 
 Sub asMeisaiSyokuzaiDetailHtml
 '************************************************************************
-'*	ファイル名	: Sub asMeisaiSyokuzaiDetailHtml
-'*	版数		: 001
-'*	機能概要	: 食材設定明細画面
-'*  備考		: ★★★「Rev 17.1.11」よりメニューレシピ設定レイヤでは『tmf310RecipeLayer_shokuzai_search_ajax_html.asp』を使用しています★★★
-'*      		: ★★★レシピ設定レイヤ以外での食材検索ではこのファイルが使用されています★★★
+'*  ファイル名  : Sub asMeisaiSyokuzaiDetailHtml
+'*  機能概要    : 食材設定明細画面
+'*  備考        : ★★★「Rev 17.1.11」よりメニューレシピ設定レイヤでは『tmf310RecipeLayer_shokuzai_search_ajax_html.asp』を使用しています★★★
+'*              : ★★★レシピ設定レイヤ以外での食材検索ではこのファイルが使用されています★★★
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 17.1.11 No.16_059 レシピPJ(調理工程表) by 力久
+'*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xIdx
 Dim xPage				'現在ページ
@@ -75,17 +75,11 @@ Dim xSelZumiFlg			'0:未選択 1:選択済
 </table>
 	
 	<table width="780px" class="tbl_radius tbl_shadow tbl_border common_search_tbl_margin">
-		<colgroup>
-			<col width="120px" />
-			<col width="*"/>
-			<col width="80px" />
-			<col width="80px" />
-		</colgroup>
 		<tr>
-			<td class="common_search_cell_header cell_center">食材コード</td>
-			<td class="common_search_cell_header cell_center">食 材 名【規格】</td>
-			<td class="common_search_cell_header cell_center">調理単位</td>
-			<td class="common_search_cell_header cell_center">選択</td>
+			<td class="common_search_cell_header cell_center" width="120px">食材コード</td>
+			<td class="common_search_cell_header cell_center" width="*">食 材 名【規格】</td>
+			<td class="common_search_cell_header cell_center" width="80px">調理単位</td>
+			<td class="common_search_cell_header cell_center" width="80px">選択</td>
 		</tr>
 	</table>
 	<div id="idSyokuzaiSearchMeisai" style="width: 797px; height:300px; overflow:auto; margin-left:12px; padding:0; text-align:left;">
