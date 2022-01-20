@@ -13,6 +13,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
 '*              : Rev 17.1.11 廃棄率を金額に加味するための処理を追加・Enter連打対策機能の改善 by 吉村
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
+'*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <%
@@ -420,6 +421,7 @@ function asTMF310LayerParameterCheck(vParameter)
 '*  備考        : 無し
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
+'*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 function asTMF310LayerMeisaiRecipeSearch(vMenuCd,vRecipeSetteiTani,vMenuSiyoFlg) {
@@ -503,15 +505,15 @@ function asTMF310LayerMeisaiRecipeSearch(vMenuCd,vRecipeSetteiTani,vMenuSiyoFlg)
                     //レシピ画面参照設定
                     if($("#hidTMF310LayerMenuSiyoFlg").val()==<%=P_CON_TMF310_LAYER_GYOTAIMENU%>){
                         //業態ﾒﾆｭｰ
-                        $(".referenceClass").css("display", "block");
+                        $(".referenceClass").removeClass("nodisp");
             }else{
             //店舗ﾒﾆｭｰ
                     if($("#hidTMF310LayerActiveRecipeTani").val()==<%=P_CON_TMF310_LAYER_RECIPEKBN_TENPO%>){
                         //店舗設定の場合
-                        $(".referenceClass").css("display", "block");
+                        $(".referenceClass").removeClass("nodisp");
                     }else{
             //業態/店舗設定の場合
-                        $(".referenceClass").css("display", "none");
+                        $(".referenceClass").addClass("nodisp");
                     }
                 }
                 break;
@@ -1305,28 +1307,28 @@ function asTMF310LayerRecipeDispChangeSetteiTani() {
     if($("#hidTMF310LayerMenuSiyoFlg").val()==<%=P_CON_TMF310_LAYER_GYOTAIMENU%>){
         //業態メニュー
         if($("#hidTMF310LayerActiveRecipeTani").val()==<%=P_CON_TMF310_LAYER_RECIPEKBN_GYOTAI%>){
-        //業態/店舗設定の場合
-        $("#hidTMF310LayerActiveRecipeTani").val(<%=P_CON_TMF310_LAYER_RECIPEKBN_GYOTAITENPO%>);
-        if($("#hidTMF310LayerDefRecipeTani").val() == <%=P_CON_TMF310_LAYER_RECIPEKBN_GYOTAI%>){
+            //業態/店舗設定の場合
+            $("#hidTMF310LayerActiveRecipeTani").val(<%=P_CON_TMF310_LAYER_RECIPEKBN_GYOTAITENPO%>);
+            if($("#hidTMF310LayerDefRecipeTani").val() == <%=P_CON_TMF310_LAYER_RECIPEKBN_GYOTAI%>){
                 $("#divTMF310LayerChkMenuGenkaKoshinFlg").css("display", "none");
-    }
+            }
         }else{
             //業態設定の場合
             $("#hidTMF310LayerActiveRecipeTani").val(<%=P_CON_TMF310_LAYER_RECIPEKBN_GYOTAI%>);
             if($("#hidTMF310LayerDefRecipeTani").val() == <%=P_CON_TMF310_LAYER_RECIPEKBN_GYOTAI%>){
                 $("#divTMF310LayerChkMenuGenkaKoshinFlg").css("display", "block");
+            }
         }
-        }
+    }else{
+        //店舗メニュー
+        if($("#hidTMF310LayerActiveRecipeTani").val()==<%=P_CON_TMF310_LAYER_RECIPEKBN_TENPO%>){
+            //店舗設定の場合
+            $("#hidTMF310LayerActiveRecipeTani").val(<%=P_CON_TMF310_LAYER_RECIPEKBN_GYOTAITENPO%>);
+            $(".referenceClass").addClass("nodisp");
         }else{
-            //店舗メニュー
-            if($("#hidTMF310LayerActiveRecipeTani").val()==<%=P_CON_TMF310_LAYER_RECIPEKBN_TENPO%>){
-                //店舗設定の場合
-                $("#hidTMF310LayerActiveRecipeTani").val(<%=P_CON_TMF310_LAYER_RECIPEKBN_GYOTAITENPO%>);
-            $(".referenceClass").css("display", "none");
-        }else{
-        //業態/店舗設定の場合
-                    $("#hidTMF310LayerActiveRecipeTani").val(<%=P_CON_TMF310_LAYER_RECIPEKBN_TENPO%>);
-        $(".referenceClass").css("display", "block");
+            //業態/店舗設定の場合
+            $("#hidTMF310LayerActiveRecipeTani").val(<%=P_CON_TMF310_LAYER_RECIPEKBN_TENPO%>);
+            $(".referenceClass").removeClass("nodisp");
         }
     }
 }

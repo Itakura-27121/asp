@@ -13,6 +13,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*  備考        :
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
+'*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <script type="text/javascript">
@@ -1151,6 +1152,7 @@ function asMeisaiSearch_CallBack(text, status) {
 '*	引数        : 無し
 '*	備考        : 無し
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 function asMeisaiRecipeSearch(xMenuCd,xRecipeSetteiTani,xMenuSiyoFlg) {
@@ -1220,15 +1222,15 @@ function asMeisaiRecipeSearch_CallBack(text, status) {
 				//レシピ画面参照設定
 				if($("#hidMenuSiyoFlg").val()==<%=P_CON_GYOTAIMENU%>){
 				//業態ﾒﾆｭｰ
-					$(".referenceClass").css("display", "block");
+					$(".referenceClass").removeClass("nodisp");
 				}else{
 				//店舗ﾒﾆｭｰ
 					if($("#hidActiveRecipeTani").val()==<%=P_CON_RECIPEKBN_TENPO%>){
 					//店舗設定の場合
-						$(".referenceClass").css("display", "block");
+						$(".referenceClass").removeClass("nodisp");
 					}else{
 					//業態/店舗設定の場合
-						$(".referenceClass").css("display", "none");
+						$(".referenceClass").addClass("nodisp");
 					}
 				}
 				break;
