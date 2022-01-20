@@ -11,29 +11,22 @@ Sub asCreateHtml_ObPatternDetail_layer()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 13.6.3   No.13_002 アイビー向け開発 新規作成 by 吉村
+'*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
+    Const CELL_HEADER_WIDTH = "120px"
+    Const CELL_FIELD_WIDTH = "250px"
 %>
 <div id="divObPatternDetailLayer_DisplayJyoken">
 	<table>
-	<colgroup>
-		<% If apintObPatternDetail_SupportTani = P_CON_SUPPORT_TANI_INDIVIDUAL Then %>
-		<col width="45px">
-		<col width="190px">
-		<% End If %>
-		<col width="75px">
-		<col width="190px">
-		<col width="115px">
-		<col width="270px">
-	</colgroup>
 	<tr>
 		<% If apintObPatternDetail_SupportTani = P_CON_SUPPORT_TANI_INDIVIDUAL Then %>
-		<td nowrap><% = apstrObPatternDetail_HacchuBunruiTaniName %> ： </td>
-		<td nowrap><% = apintObPatternDetail_GyotaiTenpoCd & " " & apstrObPatternDetail_GyotaiTenpoName %></td>
+		<td style="width: 45px" nowrap><% = apstrObPatternDetail_HacchuBunruiTaniName %> ： </td>
+		<td style="width: 190px" nowrap><% = apintObPatternDetail_GyotaiTenpoCd & " " & apstrObPatternDetail_GyotaiTenpoName %></td>
 		<% End If %>
-		<td nowrap>発注分類 ： </td>
-		<td><% = apintObPatternDetail_HacchuBunruiCd & " " & apstrObPatternDetail_HacchuBunruiName %></td>
-		<td nowrap>登録支援パターン ： </td>
-		<td><% = apstrObPatternDetail_SupportPatternName %></td>
+		<td style="width: 75px" nowrap>発注分類 ： </td>
+		<td style="width: 190px"><% = apintObPatternDetail_HacchuBunruiCd & " " & apstrObPatternDetail_HacchuBunruiName %></td>
+		<td style="width: 115px" nowrap>登録支援パターン ： </td>
+		<td style="width: 270px"><% = apstrObPatternDetail_SupportPatternName %></td>
 	</tr>
 	</table>
 </div>
@@ -41,12 +34,6 @@ Sub asCreateHtml_ObPatternDetail_layer()
 
 <div id="divObPatternDetailLayer_JyokenMain">
 	<table width="100%" class="tbl_radius tbl_shadow tbl_border">
-	<colgroup>
-		<col width="120px">
-		<col width="250px">
-		<col width="120px">
-		<col width="*">
-	</colgroup>
 	<% If apintObPatternDetail_SupportPattern = P_CON_SUPPORT_PATTERN_RECIPE_SHOKUZAI Then %>
 	<tr>
 		<td class="cell_header cell_center sub_cell_header3" style="height:20px" colspan="4">
@@ -54,17 +41,17 @@ Sub asCreateHtml_ObPatternDetail_layer()
 		</td>
 	</tr>
 	<tr>
-		<td class="cell_header">
+		<td class="cell_header" style="width: <%=CELL_HEADER_WIDTH%>">
 			メニューグループ
 		</td>
-		<td class="cell_field" style="padding: 3px;">
+		<td class="cell_field" style="width: <%=CELL_FIELD_WIDTH%>; padding: 3px;">
 			<select id="idPatternDetailLayer_MenuGroupSelector" class="sel_100per" size="5" onchange="asChangePatternDetailLayer_Item();" multiple>
 			</select>
 			<input type="hidden" id="idPatternDetailLayer_MenuGroupSelector_InitValue"    value="<% = apstrObPatternDetail_MenuGroup %>">
 			<input type="hidden" id="idPatternDetailLayer_MenuGroupSelector_FlagNoSelect" value="1">
 			<input type="hidden" id="idPatternDetailLayer_MenuGroupSelector_ValueType"    value="<% = G_CON_MENU_GROUP_SELECT_VALUE_TYPE_CODE_UNION_TEXT %>">
 		</td>
-		<td class="cell_header">
+		<td class="cell_header" style="width: <%=CELL_HEADER_WIDTH%>">
 			メニュー部門
 		</td>
 		<td class="cell_field" style="padding: 3px;">
@@ -77,17 +64,17 @@ Sub asCreateHtml_ObPatternDetail_layer()
 		</td>
 	</tr>
 	<tr>
-		<td class="cell_header">
+		<td class="cell_header" style="width: <%=CELL_HEADER_WIDTH%>">
 			メニュー分類１
 		</td>
-		<td class="cell_field" style="padding: 3px;">
+		<td class="cell_field" style="width: <%=CELL_FIELD_WIDTH%>; padding: 3px;">
 			<select id="idPatternDetailLayer_MenuBunrui1Selector" class="sel_100per" size="5" onchange="asChangePatternDetailLayer_Item();" multiple>
 			</select>
 			<input type="hidden" id="idPatternDetailLayer_MenuBunrui1Selector_InitValue"    value="<% = apstrObPatternDetail_MenuBunrui1 %>">
 			<input type="hidden" id="idPatternDetailLayer_MenuBunrui1Selector_FlagNoSelect" value="1">
 			<input type="hidden" id="idPatternDetailLayer_MenuBunrui1Selector_ValueType"    value="<% = G_CON_MENU_BUNRUI_SELECT_VALUE_TYPE_CODE %>">
 		</td>
-		<td class="cell_header">
+		<td class="cell_header" style="width: <%=CELL_HEADER_WIDTH%>">
 			メニュー分類２
 		</td>
 		<td class="cell_field" style="padding: 3px;">
@@ -99,7 +86,7 @@ Sub asCreateHtml_ObPatternDetail_layer()
 		</td>
 	</tr>
 	<tr>
-		<td class="cell_header">
+		<td class="cell_header" style="width: <%=CELL_HEADER_WIDTH%>">
 			メニューコード
 		</td>
 		<td class="cell_field" colspan="3">
@@ -148,12 +135,8 @@ Sub asCreateHtml_ObPatternDetail_layer()
 	</table>
 	
 	<table width="100%" class="tbl_radius tbl_shadow tbl_border" style="margin-top: 0px;">
-	<colgroup>
-		<col width="120px">
-		<col width="*">
-	</colgroup>
 	<tr>
-		<td class="cell_header">
+		<td class="cell_header" style="width: <%=CELL_HEADER_WIDTH%>">
 			メニュー名称
 		</td>
 		<td class="cell_field">
@@ -163,7 +146,7 @@ Sub asCreateHtml_ObPatternDetail_layer()
 	</tr>
 	<%		If apintObPatternDetail_RegistMethod = P_CON_REGIST_METHOD_ADD Then %>
 	<tr>
-		<td class="cell_header">
+		<td class="cell_header" style="width: <%=CELL_HEADER_WIDTH%>">
 			レシピ更新日
 		</td>
 		<td class="cell_field">
@@ -188,7 +171,7 @@ Sub asCreateHtml_ObPatternDetail_layer()
 	</tr>
 	<%		End If %>
 	<tr>
-		<td class="cell_header">
+		<td class="cell_header" style="width: <%=CELL_HEADER_WIDTH%>">
 			利用可能メニュー
 		</td>
 		<td class="cell_field">
@@ -213,19 +196,13 @@ Sub asCreateHtml_ObPatternDetail_layer()
 	</tr>
 	</table>
 	<table width="100%" class="tbl_radius tbl_shadow tbl_border" style="margin-top: 0px;">
-	<colgroup>
-		<col width="120px">
-		<col width="250px">
-		<col width="120px">
-		<col width="*">
-	</colgroup>
 	<tr>
 		<td class="cell_header cell_center sub_cell_header3" style="height:20px" colspan="4">
 			登録メニュー条件
 		</td>
 	</tr>
 	<tr>
-		<td class="cell_header_search ShiiresakiSearchAreaOpenerSecond">
+		<td class="cell_header_search ShiiresakiSearchAreaOpenerSecond" style="width: <%=CELL_HEADER_WIDTH%>">
 			仕入先
 			<img src="<%=G_CON_IMG_ICON_SEARCH_GLASS%>" width="20px" height="20px">
 			<input type="hidden" class="Id_SelectBox" value="idPatternDetailLayer_ShiiresakiSelector" />
@@ -248,7 +225,7 @@ Sub asCreateHtml_ObPatternDetail_layer()
 	</tr>
 	<%		If apintObPatternDetail_RegistMethod <> P_CON_REGIST_METHOD_ADD Then %>
 	<tr>
-		<td class="cell_header">
+		<td class="cell_header" style="width: <%=CELL_HEADER_WIDTH%>">
 			削除条件
 		</td>
 		<td class="cell_field" colspan="3">
@@ -274,7 +251,7 @@ Sub asCreateHtml_ObPatternDetail_layer()
 	</tr>
 	<%		End If %>
 	<tr>
-		<td class="cell_header">
+		<td class="cell_header" style="width: <%=CELL_HEADER_WIDTH%>">
 			実績データ対象期間
 		</td>
 		<td class="cell_field" colspan="3">
@@ -291,17 +268,17 @@ Sub asCreateHtml_ObPatternDetail_layer()
 		</td>
 	</tr>
 	<tr>
-		<td class="cell_header">
+		<td class="cell_header" style="width: <%=CELL_HEADER_WIDTH%>">
 			部門
 		</td>
-		<td class="cell_field" style="padding: 3px;">
+		<td class="cell_field" style="width: <%=CELL_FIELD_WIDTH%>; padding: 3px;">
 			<select id="idPatternDetailLayer_BumonSelector" class="sel_100per" size="5" onchange="asChangePatternDetailLayer_Item();" multiple>
 			</select>
 			<input type="hidden" id="idPatternDetailLayer_BumonSelector_InitValue"    value="<% = apstrObPatternDetail_Bumon %>">
 			<input type="hidden" id="idPatternDetailLayer_BumonSelector_FlagNoSelect" value="1">
 			<input type="hidden" id="idPatternDetailLayer_BumonSelector_ValueType"    value="<% = G_CON_BUMON_SELECT_VALUE_TYPE_CODE %>">
 		</td>
-		<td class="cell_header_search ShiiresakiSearchAreaOpenerSecond">
+		<td class="cell_header_search ShiiresakiSearchAreaOpenerSecond" style="width: <%=CELL_HEADER_WIDTH%>">
 			仕入先
 			<img src="<%=G_CON_IMG_ICON_SEARCH_GLASS%>" width="20px" height="20px">
 			<input type="hidden" class="Id_SelectBox" value="idPatternDetailLayer_ShiiresakiSelector" />
@@ -318,17 +295,17 @@ Sub asCreateHtml_ObPatternDetail_layer()
 	</tr>
 	<% End If %>
 	<tr>
-		<td class="cell_header">
+		<td class="cell_header" style="width: <%=CELL_HEADER_WIDTH%>">
 			食材大分類
 		</td>
-		<td class="cell_field" style="padding: 3px;">
+		<td class="cell_field" style="width: <%=CELL_FIELD_WIDTH%>; padding: 3px;">
 			<select id="idPatternDetailLayer_DaiBunruiSelector" class="sel_100per" size="5" onchange="asChangePatternDetailLayer_Item();" multiple>
 			</select>
 			<input type="hidden" id="idPatternDetailLayer_DaiBunruiSelector_InitValue"    value="<% = apstrObPatternDetail_DaiBunrui %>">
 			<input type="hidden" id="idPatternDetailLayer_DaiBunruiSelector_FlagNoSelect" value="1">
 			<input type="hidden" id="idPatternDetailLayer_DaiBunruiSelector_ValueType"    value="<% = G_CON_SHOKUZAI_DAI_BUNRUI_SELECT_VALUE_TYPE_CODE %>">
 		</td>
-		<td class="cell_header">
+		<td class="cell_header" style="width: <%=CELL_HEADER_WIDTH%>">
 			食材中分類
 		</td>
 		<td class="cell_field" style="padding: 3px;">
