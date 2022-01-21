@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : ★★tmf310より作成★★
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
 '*              : Rev 17.1.11 廃棄率を金額に加味するための処理を追加 by 吉村
+'*              : Rev 22.1.21  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 
 Sub asTMF310LayerCreateJavascriptHtml_SyokuzaiSearchCommon()
@@ -354,17 +355,18 @@ Sub asTMF310LayerCreateJavascriptHtml_asAddSyokuzaiRow()
 <!--
 <%
 '************************************************************************
-'*	JS関数名    : asTMF310LayerAddSyokuzaiRow
-'*	機能概要    : 選択食材行追加
-'*	引数        : vPhase 			0:食材設定より追加 1:共通ﾚｼﾋﾟ情報より追加
-'*	            : vParentFlg 		0:ポップアップ 1:レイヤ
-'*	            : vNewOldKbn 		0:共通 2:新
-'*	            : vFirstSecondKbn 	1:第一ﾚｼﾋﾟ 2:第二ﾚｼﾋﾟ
-'*	            : vIdx 				追加元行
-'*	            : vParamNm 			追加行名称(CommonFirst など)
-'*	            : vKaisu 			追加行
-'*	備考        : 無し
+'*  JS関数名    : asTMF310LayerAddSyokuzaiRow
+'*  機能概要    : 選択食材行追加
+'*  引数        : vPhase            0:食材設定より追加 1:共通ﾚｼﾋﾟ情報より追加
+'*              : vParentFlg        0:ポップアップ 1:レイヤ
+'*              : vNewOldKbn        0:共通 2:新
+'*              : vFirstSecondKbn   1:第一ﾚｼﾋﾟ 2:第二ﾚｼﾋﾟ
+'*              : vIdx              追加元行
+'*              : vParamNm          追加行名称(CommonFirst など)
+'*              : vKaisu            追加行
+'*  備考        : 無し
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
+'*              : Rev 22.1.21  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 function asTMF310LayerAddSyokuzaiRow(vPhase,vParentFlg,vNewOldKbn,vFirstSecondKbn,vIdx,vParamNm,vKaisu){
@@ -422,8 +424,11 @@ function asTMF310LayerAddSyokuzaiRow(vPhase,vParentFlg,vNewOldKbn,vFirstSecondKb
     xTankaDisp  = cfChgNumToStr((csRoundNumber(xTanka * 100, 1, 1)/100).toFixed(2));
 
 	
-    xAddHtml = "<div id=divTMF310Layer" + vParamNm + "RecipeData" + vKaisu + " style='display:block;'><table width=100% align=center class= cell_noborder>"
-    xAddHtml = xAddHtml + "<tr><td style='width:110px;' class='cell_field_odd cell_right'>" + xSyokuzaiCd + "</td><td style='width:200px;' class=cell_field_odd>" + xSyokuzaiNm
+    xAddHtml = "<div id=divTMF310Layer" + vParamNm + "RecipeData" + vKaisu + " style='display:block;'>"
+    xAddHtml = xAddHtml + "<table width=100% align=center class= cell_noborder>"
+    xAddHtml = xAddHtml + "<tr>"
+    xAddHtml = xAddHtml + "<td style='width:120px;' class='cell_field_odd cell_right'>" + xSyokuzaiCd + "</td>"
+    xAddHtml = xAddHtml + "<td style='width:200px;' class=cell_field_odd>" + xSyokuzaiNm
     if(xKikaku != ''){
         xAddHtml = xAddHtml + "【" + xKikaku + "】"
     }
@@ -435,7 +440,8 @@ function asTMF310LayerAddSyokuzaiRow(vPhase,vParentFlg,vNewOldKbn,vFirstSecondKb
     xAddHtml = xAddHtml + "<td style='width:70px;' class='cell_field_odd cell_right' style='word-break:break-all;'><span id=spanTMF310Layer" + vParamNm + "RecipeSumCalory" + vKaisu + ">" + xSumCalory + "</span></td>"
     xAddHtml = xAddHtml + "<td style='width:30px;' class='cell_field_odd cell_center'><input type=checkbox id=chkTMF310Layer" + vParamNm + "RecipeHattyuCtrl" + vKaisu + " " + xHattyuCtrl + "></td>"
     xAddHtml = xAddHtml + "<td style='width:70px;' class='cell_field_odd cell_center'><img src=<% = G_CON_IMG_BTN_SUB_DELETE2 %> id=imgTMF310LayerSubSearch alt=削除 class='img_center img_button' onclick=asTMF310LayerDelSyokuzai(" + vKaisu + "," + vNewOldKbn + "," + vFirstSecondKbn + "); /></td>"
-    xAddHtml = xAddHtml + "</tr></table>"
+    xAddHtml = xAddHtml + "</tr>"
+    xAddHtml = xAddHtml + "</table>"
     xAddHtml = xAddHtml + "<div id=divTMF310Layer" + vParamNm + "RecipeDataHidden" + vKaisu + " style='display:none;'>"
     xAddHtml = xAddHtml + "<input type=hidden id=hidTMF310Layer" + vParamNm + "RecipeSyokuzaiCd" + vKaisu + " name=hid" + vParamNm + "RecipeSyokuzaiCd value=" + xSyokuzaiCd + ">"
     xAddHtml = xAddHtml + "<input type=hidden id=hidTMF310Layer" + vParamNm + "RecipeSyokuzaiNm" + vKaisu + " name=hid" + vParamNm + "RecipeSyokuzaiNm value=" + xSyokuzaiNm + ">"
