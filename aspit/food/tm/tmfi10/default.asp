@@ -1,13 +1,13 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Revision 21.12.28 -->
+<!-- Revision 22.1.20 -->
 <%
 '************************************************************************
 '*  ファイル名  : default.asp
 '*  機能概要    : 初期画面表示
 '*  備考        :
 '*  更新履歴    : Rev11.6.10 新規作成 by 田坂
-'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'*              : Rev 22.1.20  No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 
 '************************************************************************
@@ -66,7 +66,7 @@ End Sub
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev11.6.10 新規作成 by 田坂
-'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'*              : Rev 22.1.20  No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Sub asMake_Html()
 %>
@@ -86,7 +86,7 @@ Call csIncludeCommonJavascriptHtmlHeader()
 <link rel="StyleSheet" type="text/css" href="<% = TM_CSS %>">
 
 <!-- 独自CSS -->
-<link rel="StyleSheet" type="text/css" href="tmfi10.css?Rev=21.12.28">
+<link rel="StyleSheet" type="text/css" href="tmfi10.css?Rev=22.1.20">
 
 <!-- デコード用 -->
 <script type="text/javascript" src="<% = P_CON_JS_ECL %>"></script>

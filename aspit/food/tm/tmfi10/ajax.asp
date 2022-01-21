@@ -3,16 +3,17 @@
 <!-- ajax.asp -->
 <%
 Response.Charset = "Shift_JIS"
+'************************************************************************
+'*  ファイル名  : ajax.asp
+'*  機能概要    : ajaxサーバー側処理
+'*  備考        :
+'*  更新履歴    : Rev11.6.10 新規作成 by 田坂
+'*              : Rev 22.1.20  No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'************************************************************************
 %>
 <!--#INCLUDE FILE="../../common_t/include.asp"-->
 <!--#INCLUDE FILE="common_js.asp"-->
 <%
-'************************************************************************
-'*  ファイル名: ajax.asp
-'*  機能概要　: ajaxサーバー側処理
-'*  備考　　　:
-'*  更新履歴　: Rev11.6.10 新規作成 by 田坂
-'************************************************************************
 '************************************************************************
 ' 定数定義
 '************************************************************************
@@ -770,11 +771,12 @@ End Function
 
 
 '************************************************************************
-'*	関数名	  : asMakehtml_List 
-'*	機能概要  : リスト画面Html作成
-'*	引数	  : 無し
-'*	備考	  :
-'*	更新履歴  : Rev11.6.10 新規作成 by 田坂
+'*  関数名      : asMakehtml_List 
+'*  機能概要    : リスト画面Html作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev 11.6.10  新規作成 by 田坂
+'*              : Rev 22.1.20  No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '************************************************************************
 Sub asMakehtml_List()
     Dim xCounter
@@ -784,10 +786,10 @@ Sub asMakehtml_List()
     
     Call asMainCreateList()
 %>
+<div style="width: 620px; padding: 2px; text-align: right;">
+    <img src="<% = P_CON_IMG_BTN_SUB_ADD_GROUP %>" id="imgAddGroup" alt="グループ追加" class="img_button">
+</div>
 <table class="tbl_radius tbl_shadow">
-    <tr>
-		<img src="<% = P_CON_IMG_BTN_SUB_ADD_GROUP %>" id="imgAddGroup" alt="グループ追加" class="img_right img_button">
-    </tr>
     <tr>
     	<td class="cell_header cell_center">分析グループコード</td>
     	<td class="cell_header cell_center" colspan="4">分析グループ名称</td>
