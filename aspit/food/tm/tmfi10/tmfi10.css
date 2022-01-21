@@ -3,7 +3,7 @@
 '*  機能概要    : 固有スタイルシート
 '*  備考        :
 '*  更新履歴    : Rev11.6.10 新規作成 by 田坂
-'*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'*              : Rev 22.1.20  No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '***********************************************************************/
 div.divTouroku {
     background-color:white;
@@ -33,10 +33,10 @@ div.divKensaku {
 }
 
 .divScroll {
-    width: 517px;
+    width: 617px;
     height: 282px;
     overflow: auto;
-    margin-left:10px;
+    margin-left:12px;
     text-align:left;
 }
 
