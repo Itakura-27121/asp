@@ -13,7 +13,7 @@
 '*  機能概要    : 検索処理時のajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
-'*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 22.1.21  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 	Dim apstrLogName		'ログ出力用名称
 	Dim apintPhase
@@ -398,18 +398,22 @@ End Sub
 
 Function afGetUploadF()
 '************************************************************************
-'*  関数名　　	: afGetUploadF 
-'*  機能概要　	: L_ﾚｼﾋﾟｱｯﾌﾟﾛｰﾄﾞFより処理ｽﾃｰﾀｽを取得
-'*  引数　　　	: 無し
-'*  戻り値　　	: True:処理成功 False:処理失敗
-'*  備考　　　	: 
+'*  関数名      : afGetUploadF 
+'*  機能概要    : L_ﾚｼﾋﾟｱｯﾌﾟﾛｰﾄﾞFより処理ｽﾃｰﾀｽを取得
+'*  引数        : 無し
+'*  戻り値      : True:処理成功 False:処理失敗
+'*  備考        : 
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 22.1.21  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 	Dim xSql
 	Dim xListCnt
 	Dim xParameterList
+	Dim xFso
+	Dim xBasePath
+	Dim xFilePath
+	Dim xIdx
 
-On Error Resume Next
 	
 	afGetUploadF = False
 	
@@ -441,6 +445,24 @@ On Error Resume Next
 			apintDefault_ErrCd = SQL_DATA_NONE
 			Exit Function
 		Case SQL_SUCCESS
+		    On Error Resume Next
+		    Set xFso = CreateObject("Scripting.FileSystemObject")
+		    xBasePath = Server.MapPath(G_CON_ALIAS_FILE_BACKUP) & "\"
+		    For xIdx = 0 To ubound(xListTbl,2)
+		        If xListTbl(P_CON_BACKUP_FILENM,xIdx) <> "" then
+		            xFilePath = xBasePath & Trim(CStr(xListTbl(P_CON_BACKUP_FILENM,xIdx)))
+		            If Not xFso.FileExists(xFilePath) Then
+		                xListTbl(P_CON_BACKUP_FILENM,xIdx) = ""
+		            End If
+		        End If
+		        If xListTbl(P_CON_ERR_FILENM,xIdx) <> "" then
+		            xFilePath = xBasePath & Trim(CStr(xListTbl(P_CON_ERR_FILENM,xIdx)))
+		            If Not xFso.FileExists(xFilePath) Then
+		                xListTbl(P_CON_ERR_FILENM,xIdx) = ""
+		            End If
+		        End If
+		    Next
+		    Set xFso = Nothing
 	End Select
 	
 	'正常終了
