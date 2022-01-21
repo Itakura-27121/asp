@@ -14,6 +14,7 @@
 '*  更新履歴    : 2006/02/15 Ver 001 版数を001とする  toho大森
 '*              : 2010/06/04 Rev 10.6.4 単価設定機能追加対応:ﾛｸﾞ出力機能追加 by宮本
 '*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
+'*              : Rev 22.1.21 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 
@@ -48,8 +49,8 @@ function afShokuzaiChk(){
 
 		parent.fraCommand.imgKensaku.src="../images/kensakukaishi_disable.gif";
 		parent.fraCommand.imgKoushin.src="../images/koushin_disable.gif";
-		parent.fraCommand.imgKensaku.disabled=true;
-		parent.fraCommand.imgKoushin.disabled=true;
+		parent.fraCommand.imgKensaku.setAttribute("disabled", true);
+		parent.fraCommand.imgKoushin.setAttribute("disabled", true);
 		frmKensaku.submit();
 	}
 }

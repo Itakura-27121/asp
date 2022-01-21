@@ -249,16 +249,16 @@ function CommandRedrawOK()
 {
 	parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
 	parent.fraCommand.imgKoushin.src="../images/koushin.gif";
-	parent.fraCommand.imgKensaku.disabled=false;
-	parent.fraCommand.imgKoushin.disabled=false;
+	parent.fraCommand.imgKensaku.removeAttribute("disabled");
+	parent.fraCommand.imgKoushin.removeAttribute("disabled");
 }
 //検索実行後のコマンド画面の変更処理(検索データ無し)
 function CommandRedrawNone()
 {
 	parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
 	parent.fraCommand.imgKoushin.src="../images/koushin_disable.gif";
-	parent.fraCommand.imgKensaku.disabled=false;
-	parent.fraCommand.imgKoushin.disabled=true;
+	parent.fraCommand.imgKensaku.removeAttribute("disabled");
+	parent.fraCommand.imgKoushin.setAttribute("disabled", true);
 }
 
 //指定ページへ移動
@@ -1540,8 +1540,8 @@ function ChkKoushin()
 	}
 	parent.fraCommand.imgKensaku.src="../images/kensakukaishi_disable.gif";
 	parent.fraCommand.imgKoushin.src="../images/koushin_disable.gif";
-	parent.fraCommand.imgKensaku.disabled=true;
-	parent.fraCommand.imgKoushin.disabled=true;
+	parent.fraCommand.imgKensaku.setAttribute("disabled", true);
+	parent.fraCommand.imgKoushin.setAttribute("disabled", true);
 	return true;
 }
 
