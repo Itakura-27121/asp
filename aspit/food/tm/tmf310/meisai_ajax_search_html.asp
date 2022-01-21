@@ -14,12 +14,12 @@ Response.Charset = "Shift_JIS"
 
 Sub asMeisaiHtml
 '************************************************************************
-'*	ファイル名	: Sub asMeisaiHtml
-'*	版数		: 001
-'*	機能概要	: メニュー明細画面
-'*	備考		:
+'*  ファイル名  : Sub asMeisaiHtml
+'*  機能概要    : メニュー明細画面
+'*  備考        :
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 17.1.11 No.16_059 レシピPJ(調理工程表) by 力久
+'*              : Rev 22.1.21  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 	Dim xWidthPx
 	
@@ -30,7 +30,7 @@ Sub asMeisaiHtml
 			If apintRecipePhase = P_CON_SHORI_MODE_MENU Then
 				xWidthPx = 1000
 			Else
-				xWidthPx = 800
+				xWidthPx = 890
 			End If
 		Case P_CON_SHORI_MODE_MEISAI_MULTI,P_CON_SHORI_MODE_MEISAI_TRANSITION_MULTI,P_CON_SHORI_MODE_MEISAI_GYOTAITENPO
 			xWidthPx = 700
