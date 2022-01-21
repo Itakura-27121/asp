@@ -21,6 +21,7 @@
 '*              : 2010/06/01 Rev 10.6.1 単価設定機能追加対応 by宮本
 '*              : Rev 14.3.13 半製品食材の考慮漏れ対応 by 土井
 '*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
+'*              : Rev 22.1.21 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
@@ -2133,13 +2134,13 @@ end sub
 Sub asGuideHTML(apintMsg)
 '************************************************************************
 '*  関数名　　: Sub asErrorHTML() 
-'*  版数　　　: 001
 '*  機能概要　: エラーHTML文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2002/02/28 Ver 001 版数を001とする  by 田代
 '*  更新履歴　: 2005/04/15 Ver 002 確定日の未来日付チェックを外す  by toho大森
+'*  　　　　　: Rev 22.1.21 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 	<script Language="JavaScript">
@@ -2185,25 +2186,39 @@ function afMeisaiChange(apIdx)
 
 function afDisable(bMode)
 {
+    if(bMode == true){
 <%	Select Case agstrResultFlg %>
 <%		Case BUTTON_BOTH %>
-			frmMeisai.btnBefore.disabled = bMode;
-			frmMeisai.btnAfter.disabled = bMode;
+			frmMeisai.btnBefore.setAttribute("disabled", true);
+            frmMeisai.btnAfter.setAttribute("disabled", true);
 <%		Case BUTTON_NEXT %>
-			frmMeisai.btnAfter.disabled = bMode;
+            frmMeisai.btnAfter.setAttribute("disabled", true);
 <%		Case BUTTON_BACK %>
-			frmMeisai.btnBefore.disabled = bMode;
+            frmMeisai.btnBefore.setAttribute("disabled", true);
 <%	End Select %>
 
 <%	If agblnReadOnly = 0 Then %>
-		// 明細追加ボタン有効のときのみ
-		frmMeisai.btnAdd.disabled = bMode;
+            // 明細追加ボタン有効のときのみ
+            frmMeisai.btnAdd.setAttribute("disabled", true);
 <%	End If %>
-	parent.fraCommand.document.imgKakutei.disabled = bMode;
-	if(bMode == true){
+        parent.fraCommand.document.imgKakutei.setAttribute("disabled", true);
 		parent.fraCommand.document.imgKakutei.src = "../images/kakutei_disable.gif";
 	}
-	else {
+    else {
+<%	Select Case agstrResultFlg %>
+<%		Case BUTTON_BOTH %>
+            frmMeisai.btnBefore.removeAttribute("disabled");
+            frmMeisai.btnAfter.removeAttribute("disabled");
+<%		Case BUTTON_NEXT %>
+            frmMeisai.btnAfter.removeAttribute("disabled");
+<%		Case BUTTON_BACK %>
+            frmMeisai.btnBefore.removeAttribute("disabled");
+<%	End Select %>
+
+<%	If agblnReadOnly = 0 Then %>
+            // 明細追加ボタン有効のときのみ
+            frmMeisai.btnAdd.removeAttribute("disabled");
+<%	End If %>
 		parent.fraCommand.document.imgKakutei.src = "../images/kakutei.gif";
 	}
 }

@@ -3,11 +3,11 @@
 <%
 '************************************************************************
 '*  ファイル名　　: command.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2002/02/28 Ver 001 版数を001とする  by 田代
 '*                : 2005/10/11 Rev 5.10.14 客注対応 by 安倍
+'*                : Rev 22.1.21 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -27,28 +27,33 @@
 //ブラウザの戻るボタンを無効化
 history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function afKensakuimg1()
 {
-	if(document.imgKensaku.disabled == false){
+    if(afIsEnabled(document.imgKensaku)){
 		document.imgKensaku.src="../images/kensakukaishi_on.gif";
 	}
 }
 function afKensakuimg2()
 {
-	if(document.imgKensaku.disabled == false){
+    if(afIsEnabled(document.imgKensaku)){
 		document.imgKensaku.src="../images/kensakukaishi.gif";
 	}
 }
 function afShinkiimg1()
 {
-	if(document.imgShinki.disabled == false) {
+    if(afIsEnabled(document.imgShinki)) {
 		document.imgShinki.src="../images/shinki_on.gif";
 	}
 }
 function afShinkiimg2()
 {
-	if(document.imgShinki.disabled == false) {
+    if(afIsEnabled(document.imgShinki)) {
 		document.imgShinki.src="../images/shinki.gif";
 	}
 }
@@ -75,6 +80,12 @@ function afAskEnd()
 	<% csAskEnd "食材振替一覧" %>
 	return true;
 }
+function asOnClickKensaku() {
+    if (afIsEnabled(document.imgKensaku)) {
+        parent.fraList.afSearch();
+    }
+}
+
 
 //-->
 </script>
@@ -93,7 +104,7 @@ function afAskEnd()
 				<!--検索ボタン(使用可)-->
 				<td nowrap align="center">
 				<a href="#" target="_self" onMouseOver="afKensakuimg1()" onMouseOut="afKensakuimg2()">
-				<img src="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="parent.fraList.afSearch();" border="0" width="90px" height="18px"></td></a></tr>
+				<img src="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="asOnClickKensaku();" border="0" width="90px" height="18px"></td></a></tr>
 			<tr>
 				<!--新規ボタン(使用可)-->
 				<td nowrap align="center">

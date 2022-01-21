@@ -10,12 +10,12 @@
 <%
 '************************************************************************
 '*  ファイル名　　: default.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: 初期画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2002/02/28 Ver 001 版数を001とする  by 田代
 '*                : 2005/10/11 Rev 5.10.14 客注対応 by 安倍
 '*                : 2009/11/02 Rev 9.11.2 "&"をエスケープ by 山村
+'*                : Rev 22.1.21 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <html>
@@ -587,12 +587,12 @@ end function
 Sub asErrorHTML(apintError)
 '************************************************************************
 '*  関数名　　: Sub asErrorHTML()
-'*  版数　　　: 001
 '*  機能概要　: DBエラー時のHTML文作成
 '*  引数　　　: apintError
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2002/02/28 Ver 001 版数を001とする  by 田代
+'*  　　　　　: Rev 22.1.21 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
     Dim apstrMsg  'エラーメッセージ
 
@@ -649,22 +649,41 @@ function afMovePage(apHyoujiKensu, apintPage)
 // ボタン表示状態制御
 function afDisable(bMode)
 {
-	// ページ移動ボタン表示状態を変更
-<%	Select Case agstrResultFlg
-		Case BUTTON_BACK
-%>			document.frmMeisai.btnBefore.disabled = bMode;
-<%		Case BUTTON_BOTH
-%>			document.frmMeisai.btnAfter.disabled = bMode;
-			document.frmMeisai.btnBefore.disabled = bMode;
-<%		Case BUTTON_NEXT
-%>			document.frmMeisai.btnAfter.disabled = bMode;
-<%	End Select
-%>
-	document.frmMeisai.selPage.disabled = bMode;
-	parent.fraCommand.imgKensaku.disabled = bMode;
-	parent.fraCommand.imgKensaku.src = "../images/kensakukaishi_disable.gif";
-	parent.fraCommand.imgShinki.disabled = bMode;
-	parent.fraCommand.imgShinki.src = "../images/shinki_disable.gif";
+    if (bMode) {
+        // ページ移動ボタン表示状態を変更
+        <%	Select Case agstrResultFlg
+                Case BUTTON_BACK
+        %> 			document.frmMeisai.btnBefore.setAttribute("disabled", true);
+        <%		Case BUTTON_BOTH
+        %>			document.frmMeisai.btnAfter.setAttribute("disabled", true);
+        document.frmMeisai.btnBefore.setAttribute("disabled", true);
+        <%		Case BUTTON_NEXT
+        %>			document.frmMeisai.btnAfter.setAttribute("disabled", true);
+        <%	End Select
+        %>
+        document.frmMeisai.selPage.setAttribute("disabled", true);
+        parent.fraCommand.imgKensaku.setAttribute("disabled", true);
+        parent.fraCommand.imgKensaku.src = "../images/kensakukaishi_disable.gif";
+        parent.fraCommand.imgShinki.setAttribute("disabled", true);
+        parent.fraCommand.imgShinki.src = "../images/shinki_disable.gif";
+    } else {
+        // ページ移動ボタン表示状態を変更
+        <%	Select Case agstrResultFlg
+                Case BUTTON_BACK
+        %>			document.frmMeisai.btnBefore.removeAttribute("disabled");
+        <%		Case BUTTON_BOTH
+        %>			document.frmMeisai.btnAfter.removeAttribute("disabled");
+        document.frmMeisai.btnBefore.removeAttribute("disabled");
+        <%		Case BUTTON_NEXT
+        %>			document.frmMeisai.btnAfter.removeAttribute("disabled");
+        <%	End Select
+        %>
+        document.frmMeisai.selPage.removeAttribute("disabled");
+        parent.fraCommand.imgKensaku.removeAttribute("disabled");
+        parent.fraCommand.imgKensaku.src = "../images/kensakukaishi_disable.gif";
+        parent.fraCommand.imgShinki.removeAttribute("disabled");
+        parent.fraCommand.imgShinki.src = "../images/shinki_disable.gif";
+    }
 }
 
 // 明細画面表示時のコマンドフレーム部分の再描画処理

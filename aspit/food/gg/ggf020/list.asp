@@ -10,6 +10,7 @@
 '*              : 2005/10/11 Rev 5.10.11 客注対応 by 安倍
 '*              : 2006/08/28 Rev 6.8.28 店舗内の別部門への振替が出来ない不具合に対応 by 山村
 '*              : Rev 21.12.27 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'*              : Rev 22.1.21 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 <%
@@ -616,12 +617,12 @@ end function
 Sub asErrorHTML(apintError)
 '************************************************************************
 '*  関数名　　: Sub asErrorHTML() 
-'*  版数　　　: 001
 '*  機能概要　: エラーHTML文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2002/02/28 Ver 001 版数を001とする  by 田代
+'*  　　　　　: Rev 22.1.21 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
 '************************************************************************
 %>
 	<script Language="JavaScript">
@@ -649,7 +650,7 @@ function asSetCookie(apintKensu)
 function afSearch()
 {
     if (afErrorChk() == false){return;}
-	asSetCookie(parent.fraList.frmSearch.selHyojiKensuList.value);
+    asSetCookie(parent.fraList.frmSearch.selHyojiKensuList.value);
 	parent.fraList.frmSearch.submit();
 }
 
@@ -700,9 +701,9 @@ function afErrorChk()
     }    
     <% end if %>
 
-	parent.fraCommand.imgKensaku.disabled = true;
+	parent.fraCommand.imgKensaku.setAttribute("disabled", true);
 	parent.fraCommand.imgKensaku.src = "../images/kensakukaishi_disable.gif";
-	parent.fraCommand.imgShinki.disabled = true;
+	parent.fraCommand.imgShinki.setAttribute("disabled", true);
 	parent.fraCommand.imgShinki.src = "../images/shinki_disable.gif";
 	return true;	
 	
