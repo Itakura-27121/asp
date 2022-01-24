@@ -883,6 +883,23 @@ Function afGetHacchuAndHaisouInfo(ByVal vlngShiiresakiType, ByVal vlngTuikaHaiso
     Dim xHacchuDateTime     '最終発注日締時間
     Dim xTempShimeDate      '比較用発注締日
     
+    '---2022/01/24 【保守対応】調査用ログここから---
+    If CStr(aplngLogonKigyoCd) = "8451205" And CStr(apintReqTenpoCd) = "200" And CStr(vShiiresakiHaisouCd) = "23107863" Then
+        Dim xLogString
+        xLogString = "vlngShiiresakiType : " & vlngShiiresakiType & vbCrLf
+        xLogString = xLogString & "vlngTuikaHaisoKubun : " & vlngTuikaHaisoKubun & vbCrLf
+        xLogString = xLogString & "vShiiresakiHaisouCd : " & vShiiresakiHaisouCd & vbCrLf
+        xLogString = xLogString & "vEigyoshoChikuCd : " & vEigyoshoChikuCd & vbCrLf
+        xLogString = xLogString & "vHaisouPatternCd : " & vHaisouPatternCd & vbCrLf
+        xLogString = xLogString & "vHaisouPatternEorC_Cd : " & vHaisouPatternEorC_Cd & vbCrLf
+        xLogString = xLogString & "vHaisouPatternTenpoCd : " & vHaisouPatternTenpoCd & vbCrLf
+        xLogString = xLogString & "vSpecialHoliDay : " & vSpecialHoliDay & vbCrLf
+        xLogString = xLogString & "vNouhinDate : " & vNouhinDate & vbCrLf
+        xLogString = xLogString & "vShimeTime : " & vShimeTime
+        Call csOutputLogTxt(-1, "【調査用】" & vbCrLf & xLogString, "Error", "THF100_調査用")
+    End If
+    '---2022/01/24 【保守対応】調査用ログここまで（下にもある）---
+    
     afGetHacchuAndHaisouInfo = False
     
     rCheckHaisoPossible = ""
@@ -925,6 +942,15 @@ Function afGetHacchuAndHaisouInfo(ByVal vlngShiiresakiType, ByVal vlngTuikaHaiso
     Case Else
         '発注締時間(YYYY/MM/DD hh:mm) or "99:99"
     End Select
+    
+    '---2022/01/24 【保守対応】調査用ログここから---
+    If CStr(aplngLogonKigyoCd) = "8451205" And CStr(apintReqTenpoCd) = "200" And CStr(vShiiresakiHaisouCd) = "23107863" Then
+        xLogString = "xSpecialHaisoKbn : " & xSpecialHaisoKbn & vbCrLf
+        xLogString = xLogString & "xSpecialShimeKbn : " & xSpecialShimeKbn & vbCrLf
+        xLogString = xLogString & "vShimeTime : " & vShimeTime
+        Call csOutputLogTxt(-1, "【調査用】" & vbCrLf & xLogString, "Error", "THF100_調査用")
+    End If
+    '---2022/01/24 【保守対応】調査用ログここまで---
     
     '判定処理
     '→配送状況の値について…"o":通常納品日、"x":通常納品日(締済)、"To":指定発注日に発注すべき納品日、"So":即受け設定納品日、"h":特殊休日、
