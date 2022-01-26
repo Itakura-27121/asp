@@ -158,7 +158,7 @@ Dim xKigyoNm
 %>
 <!--HTML本文開始 -->
 
-<div id="divKensaku" style="width:920px;">
+<div id="divKensaku" style="width:940px;">
 <form name="frmKensaku" id="idFrmKensaku" action="../<%=apstrPGID%>/default.asp" target="_self">
 
 <!--検索条件ヘッダ-->
@@ -171,7 +171,7 @@ Dim xKigyoNm
 	<table class="tbl_radius tbl_shadow tbl_border tbl_Kensaku" id="idKensaku">
 	<colgroup>
 		<col width="120px" />
-		<col width="420px" />
+		<col width="440px" />
 		<col width="75px" />
 		<col width="350px" />
 	</colgroup>
