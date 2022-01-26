@@ -15,6 +15,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: 2007/12/11 Rev 7.12.11 新規作成 by 田村
 '*  更新履歴	  : 2009/06/15 Rev 9.6.15 PF2次フェーズ by 片平
+'*                : Rev 22.1.25 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）・No1 by 川上
 '************************************************************************
 %>
 <html>	
@@ -564,7 +565,7 @@ Dim xIdx
 					<font color="white">業態名</font>
 				</td>
 				<td width="40%" align="center" bgcolor="<% = GI_TABLE_FIELD %>" colspan="3">
-					<select name="selGyotai" size="3" multiple style="width:100%;height:100%;">
+					<select name="selGyotai" size="4" multiple style="width:100%;height:100%;">
 						<%call csMakeList(apGyotaiTblData,0,1,"NOSELECT",true,apGyotaiTotal) %>
 					</select>
 				</td>
@@ -572,7 +573,7 @@ Dim xIdx
 					<font color="white"> 都道府県名</font>
 				</td>
 				<td width="40%" bgcolor=<% = GI_TABLE_FIELD %> colspan="2">
-					<select name="selKenmei"  size="1" multiple style="width:100%;height:100%;">
+					<select name="selKenmei"  size="4" multiple style="width:100%;height:100%;">
 						<%call csMakeList(apKenmeiData,1,1,"NOSELECT",true,apKenmeiTotal)%>
 					</select>	
 				</td>
@@ -582,7 +583,7 @@ Dim xIdx
 					<font color="white">地区名</font>
 				</td>
 				<td align="center" bgcolor="<% = GI_TABLE_FIELD %>" colspan="3">
-					<select name="selTiku" size="3" multiple style="width:100%;height:100%;">
+					<select name="selTiku" size="4" multiple style="width:100%;height:100%;">
 						<%call csMakeList(apTikuTblData,0,1,"NOSELECT",true,apTikuTotal) %>
 					</select>
 				</td>	
@@ -608,7 +609,7 @@ Dim xIdx
 				
 				</td>
 				<td align="center" bgcolor="<% = GI_TABLE_FIELD %>"  colspan="2" >
-					<select name="selTenpo" size="7" multiple style="width:100%;height:100%;">
+					<select name="selTenpo" size="4" multiple style="width:100%;height:100%;">
 						<%call csMakeList(apTenpoTblData,0,1,"NOSELECT",true,apTenpoTotal) %>
 					</select>
 				</td>
@@ -619,7 +620,7 @@ Dim xIdx
 					<font color="white"> 都道府県名</font>
 				</td>
 				<td width="90%" bgcolor=<% = GI_TABLE_FIELD %> colspan="6">
-					<select name="selKenmei"  size="1" multiple style="width:100%;height:100%;">
+					<select name="selKenmei"  size="4" multiple style="width:100%;height:100%;">
 						<%call csMakeList(apKenmeiData,1,1,"NOSELECT",true,apKenmeiTotal)%>
 					</select>	
 				</td>

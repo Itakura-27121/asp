@@ -1,5 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
+<!--Revision 22.1.25 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -14,11 +15,11 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: 2007/12/11 Rev 7.12.11 新規作成  by 田村
 '*  更新履歴	  : 2009/06/15 Rev 9.6.15 PF2次フェーズ by 片平
+'*                : Rev 22.1.25 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）・No1 by 川上
 '************************************************************************
 %>
 
 <html>
-<!--Revision 9.6.15 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
