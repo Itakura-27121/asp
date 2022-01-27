@@ -1127,10 +1127,15 @@ function asMeisaiSearch_success(responseText, textStatus, jqXHR) {
         <%'明細Div・コマンドボタンを表示 '%>
         $("#divMeisai").show();
         
-        <%'明細固定列の位置調整（※即実行するとなぜか位置ずれを起こすケースがあるので100ms後,300ms後,500ms後実行）'%>
+        <%'明細固定列の位置調整（※即実行するとなぜか位置ずれを起こすケースがあるので100ms～2000ms後実行）'%>
         setTimeout(asAdjustMaskLeft, 100);
         setTimeout(asAdjustMaskLeft, 300);
         setTimeout(asAdjustMaskLeft, 500);
+        setTimeout(asAdjustMaskLeft, 750);
+        setTimeout(asAdjustMaskLeft, 1000);
+        setTimeout(asAdjustMaskLeft, 1250);
+        setTimeout(asAdjustMaskLeft, 1500);
+        setTimeout(asAdjustMaskLeft, 2000);
         
         <%'明細ParameterObjの初期化 '%>
         asConsoleLog("明細ParameterObjの初期化");
