@@ -15,6 +15,7 @@
 '*  機能概要　　　: 町域リストボックス（iframe_Choiki）を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2007/09/19 Ver 7.9.19 新規追加　 by 大庭
+'*                : Rev 22.1.27 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by 横尾
 '************************************************************************
 %>
 <HTML>
@@ -135,10 +136,10 @@ function asjDataSet(){
 </script>
 <html>
 	<body bgcolor="<%=MASTER_TABLE_FIELD%>" onload="parent.asjEnable();asjDataSet();">
-		<table border="0" cellspacing="0" cellpadding="0" align="left" style="width:100%">
+		<table border="0" cellspacing="0" cellpadding="0" align="left" style="width:100%" height="20px" valign="middle">
 			<form name="frmChoiki">
 			<td>
-			<select name="selChoiki"style="width:100%" onchange="parent.asjClrTxt();asjDataSet();">
+			<select name="selChoiki"style="width:100%" height="20px" onchange="parent.asjClrTxt();asjDataSet();">
 		<% for xIdx = 0 To UBound(apstrChoikiTbl, 2) %>
 			<%if apstrChoikiTbl(0, xIdx) & apstrChoikiTbl(2, xIdx) = xSelIdx then%>
 				<option value="<%=apstrChoikiTbl(0, xIdx)%><%=apstrChoikiTbl(2, xIdx)%>" selected ><%=apstrChoikiTbl(1, xIdx)%></option>	

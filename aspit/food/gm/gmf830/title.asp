@@ -51,40 +51,41 @@ function asSetKensu()
 
 %>
 <body onload="asSetKensu();">
+    <div style="min-width: 420px;">
+	    <table BORDER="0" CELLSPACING="0" CELLPADDING="0" ALIGN="left">
+	    <tr>
+		    <td NOWRAP width="175px" valign="top">
+		    <!--ƒ^ƒCƒgƒ‹‰æ‘œ-->
+			    <img SRC="images/gmf830.gif" WIDTH="170" HEIGHT="40"></td></tr>
+	    </table>
 
-	<table BORDER="0" CELLSPACING="0" CELLPADDING="0" ALIGN="left">
-	<tr>
-		<td NOWRAP width="175px" valign="top">
-		<!--ƒ^ƒCƒgƒ‹‰æ‘œ-->
-			<img SRC="images/gmf830.gif" WIDTH="170" HEIGHT="40"></td></tr>
-	</table>
+	    <table BORDER="1" CELLSPACING="1" CELLPADDING="2" bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>" bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
+	    <tr>
+		    <td bgcolor="<% = MASTER_TABLE_TITLE %>" width="60px" height="12px" nowrap>
+			    <font color="white">USER</font></td>
+		    <td colspan="3" NOWRAP bgcolor="<% = MASTER_TABLE_FIELD %>" height="12px">
+			    <% = Session("LogonID") %></td></tr>
+	    <tr>
+		    <td bgcolor="<% = MASTER_TABLE_TITLE %>" width="60px" height="12px" NOWRAP>
+			    <font color="white">Šé‹Æ–¼</font></td>
+		    <td bgcolor="<% = MASTER_TABLE_FIELD %>" height="12px" NOWRAP>
+			    <% = Session("wk_ComName") %></td>
+		    <td bgcolor="<% = MASTER_TABLE_TITLE %>" width="45px" height="12px" NOWRAP>
+			    <font color="white">“X•Ü–¼</font></td>
+		    <td bgcolor="<% = MASTER_TABLE_FIELD %>" height="12px" NOWRAP>
+			    <% = Session("wk_BrcName") %></td></tr>
 
-	<table BORDER="1" CELLSPACING="1" CELLPADDING="2" bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>" bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
-	<tr>
-		<td bgcolor="<% = MASTER_TABLE_TITLE %>" width="60px" height="12px" nowrap>
-			<font color="white">USER</font></td>
-		<td colspan="3" NOWRAP bgcolor="<% = MASTER_TABLE_FIELD %>" height="12px">
-			<% = Session("LogonID") %></td></tr>
-	<tr>
-		<td bgcolor="<% = MASTER_TABLE_TITLE %>" width="60px" height="12px" NOWRAP>
-			<font color="white">Šé‹Æ–¼</font></td>
-		<td bgcolor="<% = MASTER_TABLE_FIELD %>" height="12px" NOWRAP>
-			<% = Session("wk_ComName") %></td>
-		<td bgcolor="<% = MASTER_TABLE_TITLE %>" width="45px" height="12px" NOWRAP>
-			<font color="white">“X•Ü–¼</font></td>
-		<td bgcolor="<% = MASTER_TABLE_FIELD %>" height="12px" NOWRAP>
-			<% = Session("wk_BrcName") %></td></tr>
-
-		<form name="frmList" target="fraList" action="list.asp" method="post">
-			<input type="hidden" name="hidKensakuHoukou" value="0">
-			<input type="hidden" name="selHyoujiKensuList">
-			<%'4=“X•Ü,3=–{•”
-			if cint(Session("WK_ComType"))=4 then%>
-				<input type="hidden" name="hidTenpoCd" value="<%=Session("wk_BrcCD")%>">
-			<%end if%>
-		</form>		
-		<form name="frmCommand" target="fraCommand" action="command.asp" method="post">
-			<input type="hidden" name="selHyoujiKensuList"></form>		
-	</table>
+		    <form name="frmList" target="fraList" action="list.asp" method="post">
+			    <input type="hidden" name="hidKensakuHoukou" value="0">
+			    <input type="hidden" name="selHyoujiKensuList">
+			    <%'4=“X•Ü,3=–{•”
+			    if cint(Session("WK_ComType"))=4 then%>
+				    <input type="hidden" name="hidTenpoCd" value="<%=Session("wk_BrcCD")%>">
+			    <%end if%>
+		    </form>		
+		    <form name="frmCommand" target="fraCommand" action="command.asp" method="post">
+			    <input type="hidden" name="selHyoujiKensuList"></form>		
+	    </table>
+    </div>
 </body>
 </html>
