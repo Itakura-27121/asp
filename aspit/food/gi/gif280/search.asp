@@ -43,6 +43,7 @@ var i=""
 				if (frmSearch.txtYubinHead.value.length!=3){	
 					alert("³‚µ‚¢—X•Ö”Ô†‚ğ“ü—Í‚µ‚Ä‚­‚¾‚³‚¢")
 					frmSearch.txtYubinHead.focus();
+					frmSearch.txtYubinHead.value = "";
 					return false;
 				}
 			}
@@ -51,6 +52,7 @@ var i=""
 				if ("0123456789".indexOf(frmSearch.txtYubinHead.value.charAt(i),0) < 0){
 					alert("³‚µ‚¢”’l‚ğ“ü—Í‚µ‚Ä‚­‚¾‚³‚¢");
 					frmSearch.txtYubinHead.focus();
+					frmSearch.txtYubinHead.value = "";
 					return false;
 				}
 			}
@@ -62,6 +64,7 @@ var i=""
 					if (frmSearch.txtYubinTail.value.length!=4){
 						alert("³‚µ‚¢—X•Ö”Ô†‚ğ“ü—Í‚µ‚Ä‚­‚¾‚³‚¢")
 						frmSearch.txtYubinTail.focus();
+						frmSearch.txtYubinTail.value = "";
 						return false;
 					}
 				}
@@ -71,6 +74,7 @@ var i=""
 				if ("0123456789".indexOf(frmSearch.txtYubinTail.value.charAt(i),0) < 0){
 					alert("³‚µ‚¢”’l‚ğ“ü—Í‚µ‚Ä‚­‚¾‚³‚¢");
 					frmSearch.txtYubinTail.focus();
+					frmSearch.txtYubinTail.value = "";
 					return false;
 				}
 			}
