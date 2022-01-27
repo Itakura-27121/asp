@@ -10,11 +10,11 @@
 <!--#INCLUDE FILE="vbscript.asp" -->
 <%
 '************************************************************************
-'*  ファイル名　　: meisai.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 明細画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2009/12/04 Ver 001 版数を001とする  by Seike
+'*  ファイル名  : meisai.asp
+'*  機能概要    : 明細画面を表示
+'*  備考        :
+'*  更新履歴    : 2009/12/04 Ver 001 版数を001とする  by Seike
+'*              : Rev 22.1.27  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim apintKensu				'検索結果の1ページ表示件数
 Dim apintSerchHoukou		'検索方向
@@ -457,13 +457,12 @@ End Sub
 <%
 Sub asEditHTML()
 '************************************************************************
-'*  関数名　　: Sub asEditHTML() 
-'*  版数　　　: 001
-'*  機能概要　: 検索データ表示HTML文作成
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2009/12/04 Ver 001 版数を001とする  by Seike
+'*  関数名      : Sub asEditHTML() 
+'*  機能概要    : 検索データ表示HTML文作成
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : 2009/12/04 Ver 001 版数を001とする  by Seike
+'*              : Rev 22.1.27  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xIdx
 Dim xButtonBack
@@ -540,7 +539,6 @@ Const COL_Changeflg=15
 		<td align="left" width="30%"><%=xButtonNext%></td></tr>
 	</table>
 	<table ALIGN="center" WIDTH="980px" ALIGN="left" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor="black">
-	<div id="Layer_Top" style="position:absolute;width:980px; height:60px; z-index:1; left:5px; top: 65px;overflow: hidden;">
 	<tr height="22px">
 		<td noWrap width="100px" ALIGN="center" class="tdHead"><font color="white">企業食材ｺｰﾄﾞ</font></td>
 		<td noWrap width="220px" ALIGN="center" class="tdHead"><font color="white">企業食材名称</font></td>
@@ -549,8 +547,8 @@ Const COL_Changeflg=15
 		<td noWrap width="90px" ALIGN="center" class="tdHead"><font color="white">変換倍率</font></td>
 		<td noWrap width="100px" ALIGN="center" class="tdHead"><font color="white">業者食材ｺｰﾄﾞ</font></td>
 		<td noWrap width="220px" ALIGN="center" class="tdHead"><font color="white">業者食材名称</font></td>
-		<td noWrap width="140px" ALIGN="center" class="tdHead"><font color="white">仕入先名</font></td></tr><!--</table></Div>
-	<!--<table ALIGN="center" WIDTH="980px" ALIGN="left" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor="<%=MASTER_TABLE_BORDERCOLOR%>" bordercolordark="<%=MASTER_TABLE_BORDERCOLORDARK%>" bordercolorlight="<%=MASTER_TABLE_BORDERCOLORLIGHT%>">-->
+		<td noWrap width="140px" ALIGN="center" class="tdHead"><font color="white">仕入先名</font></td>
+	</tr>
 	<%
 	for xIdx = 0 to ubound(apstrMstData,2)
 	%>
@@ -562,8 +560,7 @@ Const COL_Changeflg=15
 	end if
 	%>
 	<tr height="22px">
-		<td  ALIGN="left"	width="100px" class="<%=xClass%>"><%=apstrMstData(COL_KigyoShokuxaiCD,xIdx)%></td>
-		<Input type="hidden" name="hidKigyoShokuzaiCd" value="<%=apstrMstData(COL_KigyoShokuxaiCD,xIdx)%>">
+		<td  ALIGN="left"	width="100px" class="<%=xClass%>"><%=apstrMstData(COL_KigyoShokuxaiCD,xIdx)%><input type="hidden" name="hidKigyoShokuzaiCd" value="<%=apstrMstData(COL_KigyoShokuxaiCD,xIdx)%>"></td>
 		<td  ALIGN="left"	width="220px" class="<%=xClass%>"><%=apstrMstData(COL_KigyoShokuxaiNm,xIdx)%></td>
 		<td  ALIGN="center" width="60px" class="<%=xClass%>"><%=apstrMstData(COL_TyouriTanni,xIdx)%></td>
 		<td  ALIGN="center"	width="60px" class="<%=xClass%>">
@@ -571,18 +568,18 @@ Const COL_Changeflg=15
 		&nbsp;
 		<%else%>
 		<%=apstrMstData(COL_KeisanTanni,xIdx)%>
-		<%end if%></td>
+		<%end if%>
+		</td>
 		<td  ALIGN="left" width="90px" class="<%=xClass%>">
 		<input type="text" style="text-ALIGN:right" name="txtHenkanBairitu" value="<%=apstrMstData(COL_HenkanBairitu,xIdx)%>" size="14" maxlength="11" onKeyPress="return ajsubmitStop(event);">
 		</td>
-		<td  ALIGN="left"	width="100px" class="<%=xClass%>"><%=apstrMstData(COL_GyoshaShokuzaiCD,xIdx)%></td>
-		<Input type="hidden" name="hidGyoshaShokuzaiCd" value="<%=apstrMstData(COL_GyoshaShokuzaiCD,xIdx)%>">
+		<td  ALIGN="left"	width="100px" class="<%=xClass%>"><%=apstrMstData(COL_GyoshaShokuzaiCD,xIdx)%><input type="hidden" name="hidGyoshaShokuzaiCd" value="<%=apstrMstData(COL_GyoshaShokuzaiCD,xIdx)%>"></td>
 		<td  ALIGN="left" width="220px" class="<%=xClass%>"><%=apstrMstData(COL_GyoshaShokuzaiNm,xIdx)%></td>
-		<td  ALIGN="left" width="140px" class="<%=xClass%>"><%=apstrMstData(COL_SiiresakiNm,xIdx)%></td></tr>
+		<td  ALIGN="left" width="140px" class="<%=xClass%>"><%=apstrMstData(COL_SiiresakiNm,xIdx)%></td>
+	</tr>
 	<%	
 	next
 	%>
-	</div>
 	</table>
 	<br><br>
 		<input type="hidden" name="selHyoujiKensuList" value="<%=apintKensu%>">
