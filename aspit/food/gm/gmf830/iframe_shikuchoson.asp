@@ -16,6 +16,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: 2007/07/30 Ver 7.7.30 新規追加　 by 大庭
 '*  更新履歴　　　: 2007/09/19 Ver 7.9.19  ｢ｴﾘｱ｣｢地域｣｢配達予測時間｣機能追加 by 大庭
+'*                : Rev 22.1.27 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by 横尾
 '************************************************************************
 %>
 <HTML>
@@ -134,11 +135,11 @@ function asjOnchg(){
 //-->
 </script>
 <html>
-	<body bgcolor="<%=MASTER_TABLE_FIELD%>" onload="asjOnchg();">
-		<table border="0" cellspacing="0" cellpadding="0" align="left" style="width:100%">
+	<body height="20px" bgcolor="<%=MASTER_TABLE_FIELD%>" onload="asjOnchg();" >
+		<table border="0" cellspacing="0" cellpadding="0" align="left"  width="100%" height="20px" valign="middle">
 			<form name="frmShi">
 			<td>
-			<select name="selShi" style="width:100%" onchange=";asjOnchg();parent.asjDisable();parent.asjClrTxt();">
+			<select name="selShi" style="width:100%" height="20px" onchange=";asjOnchg();parent.asjDisable();parent.asjClrTxt();">
 		<%	for xIdx = 0 To UBound(apstrShiTbl, 2) %>
 			<% if apstrShiTbl(0, xIdx) = xSelIdx then %>
 				<option value="<%=apstrShiTbl(0, xIdx)%>" selected><%=apstrShiTbl(1, xIdx)%></option>	

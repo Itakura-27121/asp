@@ -9,6 +9,7 @@
 '*  更新履歴　　　: 2007/07/30 Ver 7.7.30 「町域名」「世帯数」登録機能追加対応 by 大庭
 '*  更新履歴　　　: 2007/09/19 Ver 7.9.19  ｢ｴﾘｱ｣｢地域｣｢配達予測時間｣機能追加 by 大庭
 '*  更新履歴　　　: 2008/08/18 Ver 8.1.18  ﾊﾞｸﾞ対応（submitする順番を変更） by 大庭
+'*                : Rev 22.1.27 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by 横尾
 '************************************************************************
 %>
 <%
@@ -379,13 +380,13 @@ sub asHTML
 			</td>
 		</tr>
 		<tr height=22px>
-			<td width="20%" bgcolor=<% = MASTER_TABLE_TITLE %>>
+			<td width="20%" bgcolor=<% = MASTER_TABLE_TITLE %> >
 				<font color="white"> 市区町村名</font>
 			</td>
-			<td  bgcolor=<% = MASTER_TABLE_FIELD %>>
+			<td valign="middle" bgcolor=<% = MASTER_TABLE_FIELD %>>
 	<!--市区町村ｲﾝﾗｲﾝﾌﾚｰﾑ-->			
 				<iframe src="./iframe_ShiKuChoSon.asp?hidKenCd=<%=agintValIdx%>&hidShiIdx=<%=request("hidShiIdx")%>&hidChoIdx=<%=request("hidChoIdx")%>" name="ifra_Shi" 
-				 scrolling="no" frameborder="0" width=100% height=100% marginheight=0 marginwidth=0>
+				 scrolling="no" frameborder="0" width=100% height=20px marginheight=0 marginwidth=0 valign="middle">
 				</iframe>
 				<input type="hidden" name="selShi">
 			</td>
@@ -394,9 +395,9 @@ sub asHTML
 			<td width="20%" bgcolor=<% = MASTER_TABLE_TITLE %>>
 				<font color="white"> 町域名</font>
 			</td>
-			<td>
+			<td valign="middle" bgcolor=<% = MASTER_TABLE_FIELD %>>
 	<!--町域ｲﾝﾗｲﾝﾌﾚｰﾑ-->			
-				<iframe src="../null.asp" name="ifra_Choiki" width=100% height=100% scrolling="no" frameborder="0"  marginheight=0 marginwidth=0>
+				<iframe src="../null.asp" name="ifra_Choiki" scrolling="no" frameborder="0" width=100% height=20px marginheight=0 marginwidth=0 valign="middle">
 				</iframe>
 				<input type="hidden" name="selChoiki">
 			</td>
@@ -481,14 +482,14 @@ sub asHTML
 				<font color="white"> 世帯数</font>
 			</td>
 			<td width="30%"bgcolor=<% = MASTER_TABLE_FIELD %> >
-				<input type="text" name=txtSetaisu maxlength="6" style="text-align:right">&nbsp;世帯
+				<input type="text" name=txtSetaisu maxlength="6" style="text-align:right" size="10px">&nbsp;世帯
 			</td>
 	<!--配達予測時間-->
 			<td width="20%" bgcolor=<% = MASTER_TABLE_TITLE %>>
 				<font color="white"> 配達予測時間</font>
 			</td>
 			<td bgcolor=<% = MASTER_TABLE_FIELD %> width="40%">
-				<input type="text" name=txtTime maxlength="3" style="text-align:right">&nbsp;分
+				<input type="text" name=txtTime maxlength="3" style="text-align:right" size="10px">&nbsp;分
 			</td>
 		</tr>		
 	</table>
