@@ -14,7 +14,7 @@
 '*  機能概要    : 添付ファイル・インラインフレーム
 '*  備考        : 
 '*  更新履歴    : 2009/09/15 Rev 9.9.14 新規作成  by M.Iiduka
-'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 22.1.27  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <html>
@@ -58,7 +58,7 @@ Sub asMain()
 		if not afDeleteUploadFileData() then exit sub
 	case "9" 'ｱｯﾌﾟﾛｰﾄﾞｴﾗｰ
 		call asErrorHTML(9)
-		
+		Exit Sub
 	end select
 	
 	'WKダウンロードファイル取得
@@ -151,17 +151,17 @@ Sub asHTML()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : 2009/09/15 Rev 9.9.14 新規作成  by M.Iiduka
-'*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 22.1.27  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xIdx
 Dim xHeight
 
 	'当インラインフレーム幅設定
- 	xHeight = agintUploadFileCnt * 22
+ 	xHeight = agintUploadFileCnt * 26
  	if CInt(xHeight) = 0 then
  		xHeight = "28"
  	else
- 		xHeight = xHeight + 25
+ 		xHeight = xHeight + 28
  	end if
  	
 %>
@@ -173,13 +173,21 @@ history.forward();
 //iframeの幅指定
 function asHeightSet(){
 		
-	parent.document.getElementById('ifra_File').height=<%=xHeight%>;
+	parent.document.getElementById("ifra_File").height="<%=xHeight%>px";
 
 }
 //ﾌｧｲﾙ追加時チェック
 function afTsuikaChk(fullpath){
 	
 	var filename = fullpath.substring(fullpath.lastIndexOf("\\")+1, fullpath.length);
+	if (filename.length == 0) {
+	    alert("ファイルを選択してください");
+	    return false;
+	}
+	if (filename.length > 100) {
+	    alert("ファイル名が長すぎます");
+	    return false;
+	}
 	
 	if(frmUpLoad.hidUploadFileCnt.value > 0){
 		if(frmUpLoad.hidUploadFileCnt.value == 1){
@@ -219,13 +227,13 @@ function afTsuikaChk(fullpath){
 		<% end if %>
 		<td width="5px"></td>
 		<td width="500px">
-			<%=agstrUploadFile(0,xIdx)%>
-			<input type="button" value="削除" style="width:55;height:19;font-size:13;" 
+			<span style="display: inline-block; max-width: 480px; overflow-x: hidden;"><%=agstrUploadFile(0,xIdx)%></span>
+			<input type="button" value="削除" style="width:55;height:auto;font-size:13;padding:0" 
 			onClick="frmFile.hidSakujoNm.value='<%=agstrUploadFile(0,xIdx)%>';frmFile.hidPhase.value=2;frmFile.submit();" name="btnDelete">
+			<input type ="hidden" name="hidFileNm" value="<%=agstrUploadFile(0,xIdx)%>">
 		</td>
 		<td>&nbsp;</td>
 		</tr>
-		<input type ="hidden" name="hidFileNm" value="<%=agstrUploadFile(0,xIdx)%>">
 	<% next %>
 		<tr>
 		<% if CInt(agintUploadFileCnt) = 0 then%>
@@ -237,7 +245,7 @@ function afTsuikaChk(fullpath){
 		<td width="550px">
 				<input type="file" name="filSansho" width="240px" size="60">
 				<input type="button" value="追加" onClick="if(afTsuikaChk(filSansho.value)){frmUpLoad.submit();}" name="btnTsuika"
-				style="width:55;height:auto;font-size:13;">&nbsp;<img src="../image/mark/Hs-8pt.gif" width="30" height="15">
+				style="width:55;height:auto;font-size:13;padding:0">&nbsp;<img src="../image/mark/Hs-8pt.gif" width="30" height="15">
 		</td>
 		<td>&nbsp;</td>
 	    </tr>
