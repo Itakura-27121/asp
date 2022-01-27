@@ -10,11 +10,11 @@
 <!--#INCLUDE FILE="../food/common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : fileupload.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: ファイル操作
-'*  備考　　　　　: 
-'*  更新履歴        : 2009/09/16 Rev 9.9.14 新規作成  by M.Iiduka
+'*  ファイル名  : fileupload.asp
+'*  機能概要    : ファイル操作
+'*  備考        : 
+'*  更新履歴    : 2009/09/16 Rev 9.9.14 新規作成  by M.Iiduka
+'*              : Rev 22.1.27  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <html>
@@ -62,21 +62,20 @@ end sub
 <%
 function afFileInsert()
 '************************************************************************
-'*  関数名　　: afFileInsert() 
-'*  機能概要　: ファイルをワークに登録
-'*  引数　　　: なし
-'*  戻り値　　: true 成功； false 失敗
-'*  備考　　　:
-'*  更新履歴  : 2009/09/16 Rev 9.9.14 新規作成  by M.Iiduka
+'*  関数名      : afFileInsert() 
+'*  機能概要    : ファイルをワークに登録
+'*  引数        : なし
+'*  戻り値      : true 成功； false 失敗
+'*  備考        :
+'*  更新履歴    : 2009/09/16 Rev 9.9.14 新規作成  by M.Iiduka
+'*              : Rev 22.1.27  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim bary
 Dim baspObj
 Dim cn
 Dim xFileData
 Dim xFilePath
-Dim xPathLength
 Dim xIdx
-Dim xtempStr
 
 on error resume next
 
@@ -93,16 +92,14 @@ on error resume next
 	agStrCreateDate=baspObj.Form(bary,"hidCreateDate",0)  '作成日時
 	
 	'取得したﾊﾟｽからﾌｧｲﾙ名を切り出し
-    xPathLength = Len(xFilePath)
-    For xIdx = 1 To xPathLength
-        xtempStr = Right(xFilePath, xIdx)
-        xtempStr = Left(xtempStr, 1)
-        If xtempStr = "\" Then
-            xIdx = xIdx - 1
-            apstrFileNm = Right(xFilePath, xIdx)
-            Exit For
-        End If
-    Next
+    'call csOutputLogTxt(err.number, "afFileInsert(fileupload.asp):xFilePath=" & xFilePath, "Debug","pdl")
+    xIdx = InstrRev(xFilePath, "\")
+    If xIdx > 0 Then
+        apstrFileNm = Mid(xFilePath, xIdx + 1)
+    Else
+        apstrFileNm = xFilePath
+    End If
+    'call csOutputLogTxt(err.number, "afFileInsert(fileupload.asp):apstrFileNm=" & apstrFileNm, "Debug","pdl")
 
 	if len(xFileData)<> 0 then
 		'ワークにINSERT
@@ -117,16 +114,14 @@ on error resume next
 		cn.Parameters(3).value=xFileData
 		cn.execute 
 	
-		set baspobj=nothing
-    
 		if err <> 0 then
-			call csOutputLogTxt(err.number, "afFileInsert(fileUpload.asp):" & err.Description & "【SQL】" & xSql, "Error","pdl")	
-			call asEditErrorHtml("システムエラー（管理者に連絡してください）")
+			call csOutputLogTxt(err.number, "afFileInsert(fileUpload.asp):" & err.Description & "【SQL】" & cn.CommandText, "Error","pdl")
+			call asEditErrorHtml()
+			set baspobj=nothing
 			exit function
 		end if
-	else
-		set baspobj=nothing
 	end if
+	set baspobj=nothing
 	
 	afFileInsert = true
 
@@ -154,14 +149,14 @@ sub asEditSetHtml()
 end sub
 %>
 <%
-sub asEditErrorHtml(ByVal vMsg)
+sub asEditErrorHtml()
 '************************************************************************
-'*  関数名　　: asEditErrorHtml() 
-'*  機能概要　: エラー画面表示
-'*  引数　　　: なし
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2008/12/04 Rev 8.12.4 新規作成  by 大庭
+'*  関数名      : asEditErrorHtml() 
+'*  機能概要    : エラー画面表示
+'*  引数        : なし
+'*  備考        :
+'*  更新履歴    : 2008/12/04 Rev 8.12.4 新規作成  by 大庭
+'*              : Rev 22.1.27  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 %>
 <body class="subWin" onload="location.href='file.asp?hidPhase=9'">
