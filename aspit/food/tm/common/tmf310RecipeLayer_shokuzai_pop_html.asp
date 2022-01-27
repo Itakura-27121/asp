@@ -3,21 +3,22 @@
 Response.Charset = "Shift_JIS"
 
 '************************************************************************
-'*  ファイル名	: tmf310RecipeLayer_shokuzai_pop_html.asp
-'*  機能概要	: ポップアップ表示
-'*  備考		: ★★tmf310より移動★★
+'*  ファイル名  : tmf310RecipeLayer_shokuzai_pop_html.asp
+'*  機能概要    : ポップアップ表示
+'*  備考        : ★★tmf310より移動★★
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
+'*              : Rev 22.1.27  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 
 Sub asTMF310LayerCreateSyokuzaiSearchHtml_Default
 '************************************************************************
-'*	ファイル名	: Sub asTMF310LayerCreateSyokuzaiSearchHtml_Default
-'*	版数		: 001
-'*	機能概要	: 食材検索初期表示画面
-'*  備考		: ★★tmf310より移動★★
+'*  ファイル名  : Sub asTMF310LayerCreateSyokuzaiSearchHtml_Default
+'*  機能概要    : 食材検索初期表示画面
+'*  備考        : ★★tmf310より移動★★
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
+'*              : Rev 22.1.27  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xIdx
 %>
@@ -80,15 +81,15 @@ Dim xIdx
 					<td class="common_search_cell_header">食材コード</td>
 					<td class="cell_field" colspan="3" nowrap>
 				    	<div id="idTMF310LayerSyokuzaiSearchCodeTextFrom" class="left" style="width: 130px;">
-				    		<input type="text" class="txt_left ClearTarget" id="txtTMF310LayerSyokuzaiSearchCode_From" name="txtSyokuzaiSearchCode_From" value="" style="ime-mode:disabled;" maxlength="13">
+				    		<input type="text" class="txt_left ClearTarget" id="txtTMF310LayerSyokuzaiSearchCode_From" name="txtSyokuzaiSearchCode_From" value="" style="ime-mode:disabled; width:116px;" maxlength="13">
 				    	</div>
 						<div id="idTMF310LayerSyokuzaiSearchCodeTextArea" class="left nodisp" style="width: 130px;">
-							<textarea id="txtTMF310LayerSyokuzaiSearchCode" name="txtSyokuzaiSearchCode" style="width: 125px; height: 75px;ime-mode:disabled;"></textarea>
+							<textarea id="txtTMF310LayerSyokuzaiSearchCode" name="txtSyokuzaiSearchCode" style="width: 116px; height: 75px;ime-mode:disabled;"></textarea>
 							<input type="hidden" id="hidTMF310LayerSyokuzaiSearchCodeMulti" name="hidSyokuzaiSearchCodeMulti" value="">
 						</div>
 				    	<div id="idTMF310LayerSyokuzaiSearchCodeTextTo" class="left" style="width:160px;">
 				    		&nbsp;&nbsp;～&nbsp;&nbsp;&nbsp;&nbsp;
-				    		<input type="text" class="txt_left ClearTarget txtDisabled " id="txtTMF310LayerSyokuzaiSearchCode_To" name="txtSyokuzaiSearchCode_To" value="" style="ime-mode:disabled;" maxlength="13" disabled>
+				    		<input type="text" class="txt_left ClearTarget txtDisabled " id="txtTMF310LayerSyokuzaiSearchCode_To" name="txtSyokuzaiSearchCode_To" value="" style="ime-mode:disabled; width:116px;" maxlength="13" disabled>
 				    	</div>
 				    	<div class="left">
 				    		<label for="rdoTMF310LayerSyokuzaiSearchCode_1">
