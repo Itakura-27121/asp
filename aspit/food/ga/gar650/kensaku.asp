@@ -14,6 +14,7 @@
 '*  備考　　　　　: GAR650:通常 , GAR653:ｽｰﾊﾟｰﾊﾞｲｻﾞｰ
 '*  更新履歴　	  : 2007/09/12 Rev 7.9.12 新規作成  by 田村
 '*　　　　　　　　: Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
+'*                : Rev 22.1.25 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by 横尾
 '************************************************************************
 %>
 <html>
@@ -77,14 +78,19 @@ function asjSetCookie()
 //売上金額非表示
 function UriKinHiHyoji()
 {
-    UriageKingaku1.setAttribute("disabled", true);
-    UriageKingaku2.setAttribute("disabled", true);
+    frmKensaku.rdoUriageKingaku[0].setAttribute("disabled", true);
+    frmKensaku.rdoUriageKingaku[1].setAttribute("disabled", true);
+    frmKensaku.rdoZei[0].setAttribute("disabled", true);
+    frmKensaku.rdoZei[1].setAttribute("disabled", true);
+
 }
 //売上金額表示
 function UriKinHyoji()
 {
-    UriageKingaku1.removeAttribute("disabled");
-    UriageKingaku2.removeAttribute("disabled");
+    frmKensaku.rdoUriageKingaku[0].removeAttribute("disabled");
+    frmKensaku.rdoUriageKingaku[1].removeAttribute("disabled");
+    frmKensaku.rdoZei[0].removeAttribute("disabled");
+    frmKensaku.rdoZei[1].removeAttribute("disabled");
 }
 
 -->
