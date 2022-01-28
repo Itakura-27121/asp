@@ -590,7 +590,7 @@ Dim xIdx
 			</tr>
 		</table>
 		<br>
-		<div align="center">
+		<div style="text-align: center">
 			<input type="button" name="btnDL" value="ダウンロード" onclick="afSearchDataSet();if(afKensakuJokenChk()){afbtnDLPush();}">
 		</div>
 	<% end if	%>
