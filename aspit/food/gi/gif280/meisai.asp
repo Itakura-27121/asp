@@ -15,6 +15,7 @@
 '*  備考　　　　　:
 '*  更新履歴　	  : 2007/12/11 Rev 7.12.11 新規作成 by 田村
 '*  更新履歴　　　: 2011/08/21 Rev 11.8.21 未来日チェックを無効化  by 山村
+'*                : Rev 22.1.25 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）・No1 by 川上
 '************************************************************************
 %>
 <html>
@@ -589,9 +590,9 @@ Dim xIdx
 			</tr>
 		</table>
 		<br>
-		<table align="center">
+		<div style="text-align: center">
 			<input type="button" name="btnDL" value="ダウンロード" onclick="afSearchDataSet();if(afKensakuJokenChk()){afbtnDLPush();}">
-		<table>
+		</div>
 	<% end if	%>
 
 	<% if agintPhase<>2 then	%>
