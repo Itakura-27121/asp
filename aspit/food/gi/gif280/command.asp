@@ -14,6 +14,7 @@
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2007/11/30 Rev 7.11.30 新規作成 by 田村a
+'*                : Rev 22.1.25 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）・No1 by 川上
 '************************************************************************
 %>
 <html>
@@ -53,9 +54,9 @@ function ajOpenWin()
 	name = 'StatusWin';
 	
 	var screenh=(parent.window.screen.height-100)/2;
-	var screenw=(parent.window.screen.width-400)/2;
+	var screenw=(parent.window.screen.width-500)/2;
 	
-	style = 'width=400,height=100'
+	style = 'width=500,height=100'
 	style = style + ',left=' + screenw + ',top=' + screenh;
 	style = style + ',toolbar=no,menubar=no,';
 	style = style + ',scrollbar=no,status=no,location=no,resizable=no';
