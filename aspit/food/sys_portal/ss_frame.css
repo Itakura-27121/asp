@@ -1,3 +1,14 @@
+/************************************************************************
+ *  ファイル名  : ss_frame.css
+ *  機能概要    : ポータル用スタイルシート
+ *  備考        : 
+ *  更新履歴    : このファイルでは記録しない
+ ************************************************************************
+ * 改修時の変更ファイル検出用（リリース済のものは時々消すこと）
+ *
+ * @version  Rev 22.1.31  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
+ *
+ ************************************************************************/
 
 /* システムメニューアイコンの表示部 */
 .SystemMenuIconArea {
@@ -77,13 +88,11 @@
 	line-height:28px;
 	text-align:right;
 	vertical-align:middle;
-	/* 背景色設定(各種ブラウザに対応) */
-/*	background:-moz-linear-gradient(#b0c4de, #4682b4);
-	background:-webkit-gradient(linear, left top, left bottom, from(#b0c4de), to(#4682b4));
-	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#b0c4de,EndColorStr=#4682b4);	*/
-	background:-moz-linear-gradient(#D3D3D3, #C0C0C0);
+	background:linear-gradient(to bottom, #D3D3D3, #C0C0C0);
 	background:-webkit-gradient(linear, left top, left bottom, from(#D3D3D3), to(#C0C0C0));
-	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#D3D3D3,EndColorStr=#C0C0C0);
+	background:-moz-linear-gradient(#D3D3D3, #C0C0C0);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#D3D3D3,EndColorStr=#C0C0C0)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#D3D3D3,EndColorStr=#C0C0C0);
 }
 
 
@@ -123,14 +132,11 @@
 	font-weight:bold;
 	border-top-style:double;
 	border-color:gray;
-	/* 背景色設定(各種ブラウザに対応) */
-/*	background:-moz-linear-gradient(#ffdab9, #ff7f50);
-	background:-webkit-gradient(linear, left top, left bottom, from(#ffdab9), to(#ff7f50));
-	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffdab9,EndColorStr=#ff7f50);	*/
-	background:-moz-linear-gradient(#F8F8FF, #FFC0CB);
+	background:linear-gradient(to bottom, #F8F8FF, #FFC0CB);
 	background:-webkit-gradient(linear, left top, left bottom, from(#F8F8FF), to(#FFC0CB));
-	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#F8F8FF,EndColorStr=#FFC0CB);
-
+	background:-moz-linear-gradient(#F8F8FF, #FFC0CB);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#F8F8FF,EndColorStr=#FFC0CB)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#F8F8FF,EndColorStr=#FFC0CB);
 }
 
 
@@ -139,13 +145,11 @@
 	width:100%;
 	border-top-style:double;
 	border-color:gray;
-	/* 背景色設定(各種ブラウザに対応) */
-/*	background:-moz-linear-gradient(#ffeeee, #ffb6c1);
-	background:-webkit-gradient(linear, left top, left bottom, from(#ffeeee), to(#ffb6c1));
-	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ffeeee,EndColorStr=#ffb6c1);	*/
-	background:-moz-linear-gradient(#FFFFF0, #FFFFF0);
+	background:linear-gradient(to bottom, #FFFFF0, #FFFFF0);
 	background:-webkit-gradient(linear, left top, left bottom, from(#FFFFF0), to(#FFFFF0));
-	// filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FFFFF0,EndColorStr=#FFFFF0);
+	background:-moz-linear-gradient(#FFFFF0, #FFFFF0);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FFFFF0,EndColorStr=#FFFFF0)";
+	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#FFFFF0,EndColorStr=#FFFFF0);
 }
 
 /* 機能メニューボタン */

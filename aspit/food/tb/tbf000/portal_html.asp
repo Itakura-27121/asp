@@ -10,6 +10,7 @@ Sub asPortalHtml()
 '*  更新履歴    : Rev 12.9.4 新規作成　by 高木
 '*              : Rev 14.10.27 勤怠シフト４次対応(警告詳細選択 追加) by 藤本
 '*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No8 by 吉村
+'*              : Rev 22.1.31  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 Dim xMessage 'ｴﾗｰﾒｯｾｰｼ用変数ﾞ
 %>
@@ -49,7 +50,7 @@ case 1,3,5,6,7,8,11
 	<%
 end select
 %>
-<link rel="StyleSheet" type="text/css" href="../tbf000/ss_frame.css?202111291446">
+<link rel="StyleSheet" type="text/css" href="../tbf000/ss_frame.css?20220131a">
 <title>勤怠管理ポータル</title>
 </head>
 

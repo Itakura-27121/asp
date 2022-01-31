@@ -12,9 +12,10 @@
 '*  機能概要	: 勤怠ポータル(勤怠・シフト共通)
 '*  備考		: 
 '*  更新履歴	: Rev 12.9.13 新規作成 by 西野
+'*              : Rev 22.1.31  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 %>
-<!--Revision 12.9.13-->
+<!--Revision 22.1.31-->
 <%
 
 	SESSION("PROCID") = "TEF002"
@@ -27,7 +28,7 @@
 		agstrDefault_CssFilePass     = "../tb/tbf000/ss_noframe.css"
 		agstrDefault_PortalPagePass  = "../tb/tbf000/portal.asp"
 	Else
-		agstrDefault_CssFilePass     = "../tb/tbf000/ss_frame.css"
+		agstrDefault_CssFilePass     = "../tb/tbf000/ss_frame.css?20220131a"
 		agstrDefault_PortalPagePass  = "../../tb/tbf000/portal.asp"
 	End If
 	agstrDefault_BackImageHeader = "sm_tb.gif"
