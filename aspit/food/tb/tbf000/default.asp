@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Revision 21.11.29 -->
+<!-- Revision 22.1.31 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -32,6 +32,7 @@
 '*              : Rev 21.7.30 【保守対応】 No.239 食材マスタで更新エラーとなる不具合(help-6614) by 松尾
 '*              : Rev 21.8.13  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by tamura
 '*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No8 by 吉村
+'*              : Rev 22.1.31  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 %>
 <%
@@ -46,7 +47,7 @@
 		agstrDefault_CssFilePass     = "../tb/tbf000/ss_noframe.css"
 		agstrDefault_PortalPagePass  = "../tb/tbf000/portal.asp"
 	Else
-		agstrDefault_CssFilePass     = "../tb/tbf000/ss_frame.css?202111291446"
+		agstrDefault_CssFilePass     = "../tb/tbf000/ss_frame.css?20220131a"
         agstrDefault_PortalPagePass  = "../../tb/tbf000/portal.asp"
         
         '初期表示画面判定
