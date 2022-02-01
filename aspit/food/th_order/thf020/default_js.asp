@@ -15,6 +15,7 @@ Sub asCreateJavascriptHtml_Default()
 '*  　　　　    : Rev 16.9.9   No.16_028 スマホ一発発注　他（Tab部門、発注ﾚｽﾎﾟﾝｽ)by 力久
 '*              : Rev 17.1.26  No.16_055 iOS10対応(ダブルタップやピンチ操作での拡大操作を禁止) by 藤本
 '*              : Rev 17.6.1   No.17_029  Androidタブレット　Chrome最新版（57.0.2987.132）対応 by 力久
+'*              : Rev 22.2.1   No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21&23 by 吉村
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -38,6 +39,8 @@ Sub asCreateJavascriptHtml_Default()
 <script type="text/javascript">
 <!--
 history.forward();
+
+csSetCommandWidth = function(){};
 
 // Ajaxエンコーディング用Javascriptの読み込み
 $(function(){

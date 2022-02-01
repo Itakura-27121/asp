@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 21.12.9 default.asp -->
+<!-- Rev 22.2.1 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -45,7 +45,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '*              : Rev 21.8.11  No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾
 '*              : Rev 21.9.3   No.261 発注支援機能の強化（s-1122） by 鈴木
-'*              : Rev 21.12.9  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
+'*              : Rev 22.2.1   No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '************************************************************************
 
 %>

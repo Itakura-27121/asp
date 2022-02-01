@@ -3511,7 +3511,7 @@ Sub asCreateHtml_Meisai_Search()
                         xControl = "<span id='idcalcToshuRuikeiSuryo_Y" & XIdx_Y & "' class=""calcToshuRuikeiSuryo"">" & aparrMeisaiData(26,XIdx_Y) & "</span>"
                     Case CON_TOSHURUIKEIKINGAKU     'ìñèTó›åvã‡äz
                         xClassMeisai = "TOSHURUIKEIKINGAKU_Meisai TOSHURUIKEIKINGAKU_Width"
-                        xControl = "<span id=""idcalcToshuRuikeiKingaku_Y" & XIdx_Y & """ class=""calcToshuRuikeiKingaku"">" & FormatNumber(aparrMeisaiData(27,XIdx_Y), 0, -1, 0, -1) & "</span>"
+                        xControl = "<span id=""idcalcToshuRuikeiKingaku_Y" & XIdx_Y & """ class=""calcToshuRuikeiKingaku"">" & cfFormatCommaNumber(aparrMeisaiData(27,XIdx_Y), 0) & "</span>"
                         xDisplayDetailAreaFlag = True
                     Case CON_ZENSHURUIKEISURYO      'ëOèTó›åvêîó 
                         xClassMeisai = "ZENSHURUIKEISURYO_Meisai ZENSHURUIKEISURYO_Width"
