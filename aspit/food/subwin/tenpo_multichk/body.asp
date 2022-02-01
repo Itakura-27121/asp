@@ -1,11 +1,14 @@
 <%@ Language=VBScript %><% Option Explicit %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
+<!--#INCLUDE FILE="sqlcommon.asp"-->
+
 <%
 '************************************************************************
 '*  ファイル名  : body.asp
 '*  機能概要    : 検索結果を表示
 '*  備考        :
 '*              : Rev 21.10.26 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
+'*              : Rev 22.2.1 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by 横尾
 '************************************************************************
 %>
 <HTML>
@@ -37,7 +40,7 @@
 Sub asEditDefault()
 %>
 	<BODY onload="frmInit.submit();" >
-	<FORM action="bottom.asp?selTenpo=<%=Request.QueryString("selTenpo")%>&apstrKigyo=<%=Request.QueryString("apstrKigyo")%>&apstrBaseDate=<%=Request.QueryString("apstrBaseDate")%>&apstrTenpoFlg=<%=Request.QueryString("apstrTenpoFlg")%>&apstrFcKbn=<%=Request.QueryString("apstrFcKbn")%>&apstrFcKigyo=<%=Request.QueryString("apstrFcKigyo")%>&apstrFunc=<%=Request.QueryString("apstrFunc")%>&apstrDataFmt=<%=Request.QueryString("apstrDataFmt")%>&hidSQL=<%=replace(agstrSQL,"+","dum_plus")%>" method="post" name="frmInit" target="fraBottom">
+	<FORM action="bottom.asp?selTenpo=<%=Request.QueryString("selTenpo")%>&apstrKigyo=<%=Request.QueryString("apstrKigyo")%>&apstrBaseDate=<%=Request.QueryString("apstrBaseDate")%>&apstrTenpoFlg=<%=Request.QueryString("apstrTenpoFlg")%>&apstrFcKbn=<%=Request.QueryString("apstrFcKbn")%>&apstrFcKigyo=<%=Request.QueryString("apstrFcKigyo")%>&apstrFunc=<%=Request.QueryString("apstrFunc")%>&apstrDataFmt=<%=Request.QueryString("apstrDataFmt")%>" method="post" name="frmInit" target="fraBottom">
 	</FORM>
 	</BODY>
 	</HTML>
