@@ -14,6 +14,7 @@
 '*  機能概要　　　: 検索画面を表示
 '*  備考　　　　　:
 '*  更新履歴　	  : 2007/12/07 Rev 7.12.10 新規作成 by 山村
+'*                : Rev 22.1.25 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）・No1 by 川上
 '************************************************************************
 %>
 <html>
@@ -35,7 +36,7 @@ function ajReset(){
 
 function ajChkSearch(){
 	
-	parent.fraCommand.ajOpenWin(440,130);
+	parent.fraCommand.ajOpenWin(500,130);
 	
 }
 function ajDLSubmit(){
