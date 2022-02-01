@@ -15,7 +15,7 @@ Response.Charset = "Shift_JIS"
 '*              :              数値入力用InputNumber導入（タブレット・スマートフォン） by 吉村
 '*              : Rev 17.4.24  No.17_010 【タイムアウト・内部エラー改善①、③】エラー改善を実施 by 吉村
 '*              : Rev 20.1.20  No.19_035 ios12,android9対応(s-978) by 川村
-'*              : Rev 21.12.1  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21&23 by 吉村
+'*              : Rev 22.2.1   No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21&23 by 吉村
 '************************************************************************
 
 '【画面別固有情報のSpecificInfoオブジェクト】
@@ -25,7 +25,7 @@ Dim apSpec
     apSpec.lngSystemPortalId = SYS_PORTAL_ID_ORDER                  'ポータルシステムID
     apSpec.strTitleBrowser   = "週間発注入力"                       'ブラウザのタイトルバーに表示されるタイトル
     apSpec.strSystemCss      = TH_CSS '画面に合わせて'              '機能別スタイルCSS'
-    apSpec.strProgramCss     = "../thf110/program.css?Rev=21.12.1"  'プログラム固有CSS'
+    apSpec.strProgramCss     = "../thf110/program.css?Rev=22.2.1"   'プログラム固有CSS'
     apSpec.strProgramJs      = ""                                   'プログラム固有JS'
 
 
