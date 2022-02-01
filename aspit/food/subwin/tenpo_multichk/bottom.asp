@@ -1,5 +1,6 @@
 <%@ Language=VBScript %><% Option Explicit %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
+<!--#INCLUDE FILE="sqlcommon.asp"-->
 
 <html>
 <head>
@@ -111,7 +112,7 @@ dim agintResultFlg
 dim agvalTblData()
 %>
 <%
-agintResultFlg = cfMkArraySearchData(cstr(replace(Request("hidSQL"),"dum_plus","+")), xKensu, agvalTblData, True)
+agintResultFlg = cfMkArraySearchData(afBuildSQL(Request.QueryString("txtFrom"), Request.QueryString("txtTo"), Request.QueryString("txtKana"), Request.QueryString("apstrKigyo"), Request.QueryString("apstrDataFmt"), Request.QueryString("apstrFcKbn"), Request.QueryString("apstrFcKigyo"), Request.QueryString("apstrTenpoFlg"), Request.QueryString("apstrBaseDate")), xKensu, agvalTblData, True)
 %>
 <BODY onload="if(<%=agintResultFlg%>==<%=SQL_SUCCESS%>){fncCreateHidden(<%=xKensu%>,<%=Request.QueryString("apstrDataFmt")%>);}parent.fraHed.document.frmSearch.submit();">
 <form name="frmClear" action="body.asp?selTenpo=<%=Request.QueryString("selTenpo")%>&apstrKigyo=<%=Request.QueryString("apstrKigyo")%>&apstrBaseDate=<%=Request.QueryString("apstrBaseDate")%>&apstrTenpoFlg=<%=Request.QueryString("apstrTenpoFlg")%>&apstrFcKbn=<%=Request.QueryString("apstrFcKbn")%>&apstrFcKigyo=<%=Request.QueryString("apstrFcKigyo")%>&apstrFunc=<%=Request.QueryString("apstrFunc")%>&apstrDataFmt=<%=Request.QueryString("apstrDataFmt")%>&hidKensakuHoukou=0" method="post" target="fraBody">

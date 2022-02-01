@@ -1,0 +1,136 @@
+<%
+'************************************************************************
+'*  ƒtƒ@ƒCƒ‹–¼  : sqlcommon.asp
+'*  ‹@”\ŠT—v    : ŒŸõŒ‹‰Ê‚ğ•\¦
+'*  ”õl        :
+'*              : Rev 22.2.1 No.213 ƒ|ƒPƒbƒgƒt[ƒY—lê—p‰æ–Êƒuƒ‰ƒEƒU‘Î‰is-1090jby ‰¡”ö
+'************************************************************************
+%>
+
+<%
+Function afBuildSQL(txtFrom, txtTo, txtKana, apstrKigyo, apstrDataFmt, apstrFcKbn, apstrFcKigyo, apstrTenpoFlg, apstrBaseDate) 
+'************************************************************************
+'*  ŠÖ”–¼      : Function afBuildSQL() 
+'*  ‹@”\ŠT—v    : “X•ÜŒŸõSQL•¶ì¬
+'*  ˆø”        : txtFrom “X•ÜCD FROM
+'*              : txtTo “X•ÜCD TO
+'*              : txtKana “X•Ü–¼Ì
+'*              : apstrKigyo Šé‹ÆCD
+'*              : apstrDataFmt ƒf[ƒ^ƒtƒH[ƒ}ƒbƒg
+'*              : apstrFcKbn FC‹æ•ª 0 or Null or È—ª:’ÊíŠé‹Æ 1:FC¼Ş° 2:FC»Ş° 3:½°Êß°ÊŞ²»Ş°
+'*              : apstrFcKigyo FCŠé‹ÆCD
+'*              : apstrTenpoFlg ‘ÎÛÃŞ°ÀÌ×¸Ş
+'*              : apstrBaseDate Šî“_“ú:‘ÎÛ“ú•t
+'*  –ß‚è’l      : SQL•¶š—ñ
+'*  ”õl        :
+'*  XV—š—ğ    : Rev 22.2.1 No.213 ƒ|ƒPƒbƒgƒt[ƒY—lê—p‰æ–Êƒuƒ‰ƒEƒU‘Î‰is-1090jby ‰¡”ö
+'************************************************************************
+
+	dim apstrSQL			'SQL•¶Ši”[•Ï”
+
+	if txtFrom="" then
+		txtFrom = 0
+	else
+		txtFrom = cint(txtFrom)
+	end if
+
+	if txtTo="" then
+		txtTo = 9999
+	else
+		txtTo = cint(txtTo)
+	end if
+		
+	if not apstrKigyo = "NOSELECT" then
+		if apstrDataFmt = "12" then	'Šé‹ÆCD•“X•ÜCD
+			apstrSQL = apstrSQL & "SELECT RIGHT('0000000' + CONVERT(VARCHAR,M“X•Ü.Šé‹ÆCD),8)+RIGHT('000' + CONVERT(VARCHAR,M“X•Ü.“X•ÜCD),4) as “X•ÜCD, "
+		else
+			apstrSQL = apstrSQL & "SELECT M“X•Ü.“X•ÜCD, "
+		end if
+		if apstrFcKbn <> "3" then	'½°Êß°ÊŞ²»Ş°ˆÈŠO
+			apstrSQL = apstrSQL & "       “X•Ü–¼Ì "
+		else                                                '½°Êß°ÊŞ²»Ş° Û¸Ş²İÕ°»Ş‚ÌŠé‹ÆˆÈŠO‚ÍŠé‹Æ–¼‚à•\¦
+			apstrSQL = apstrSQL & "       “X•Ü–¼Ì + CASE WHEN M“X•Ü.Šé‹ÆCD = " & apstrKigyo & " THEN '' ELSE '(' + Šé‹Æ—ªÌ + ')' END "
+		end if
+		if apstrDataFmt = "12" then	'Šé‹ÆCD•“X•ÜCD
+			apstrSQL = apstrSQL & " ,CASE WHEN M“X•Ü.Šé‹ÆCD = " & apstrKigyo & " THEN 0 ELSE 1 END AS ƒ\[ƒg‡ "
+		end if
+		apstrSQL = apstrSQL & "FROM M_“X•Ü M“X•Ü "
+		if apstrFcKbn = "3" then	'½°Êß°ÊŞ²»Ş°
+			apstrSQL = apstrSQL & "INNER JOIN M_SVR’S“–“X•Ü MSVR’S“–“X•Ü "
+			apstrSQL = apstrSQL & "ON M“X•Ü.Šé‹ÆCD = MSVR’S“–“X•Ü.Šé‹ÆCD "
+			apstrSQL = apstrSQL & "AND M“X•Ü.“X•ÜCD = MSVR’S“–“X•Ü.“X•ÜCD "
+			apstrSQL = apstrSQL & "INNER JOIN M_Šé‹Æ MŠé‹Æ "
+			apstrSQL = apstrSQL & "ON MŠé‹Æ.Šé‹ÆCD = MSVR’S“–“X•Ü.Šé‹ÆCD "
+		end if
+		apstrSQL = apstrSQL & "LEFT JOIN M_“X•ÜÚ× M“X•ÜÚ× "
+		apstrSQL = apstrSQL & "ON M“X•Ü.Šé‹ÆCD = M“X•ÜÚ×.Šé‹ÆCD "
+		apstrSQL = apstrSQL & "AND M“X•Ü.“X•ÜCD = M“X•ÜÚ×.“X•ÜCD "
+		apstrSQL = apstrSQL & "LEFT JOIN M_Šé‹ÆC³ MŠé‹ÆC³ "
+		apstrSQL = apstrSQL & "ON M“X•Ü.Šé‹ÆCD = MŠé‹ÆC³.Šé‹ÆCD "
+		if apstrFcKbn = "1" then	'FC¼Ş°
+			apstrSQL = apstrSQL & "WHERE M“X•Ü.FCµ°Å°Šé‹ÆCD = " & apstrKigyo & " "
+			if apstrFcKigyo <> "" then
+				apstrSQL = apstrSQL & "AND M“X•Ü.Šé‹ÆCD = " & apstrFcKigyo & " "
+			end if
+		elseif apstrFcKbn = "2" then	'FC»Ş°
+			if cstr(apstrFcKigyo) =  apstrKigyo then
+				apstrSQL = apstrSQL & "WHERE M“X•Ü.Šé‹ÆCD = " & apstrKigyo & " "
+			else
+				apstrSQL = apstrSQL & "WHERE (M“X•Ü.FC»Ş°Šé‹ÆCD = " & apstrKigyo & " "
+				if apstrFcKigyo = "" then
+					apstrSQL = apstrSQL & "OR M“X•Ü.Šé‹ÆCD = " & apstrKigyo & " "
+				else
+					apstrSQL = apstrSQL & "AND M“X•Ü.Šé‹ÆCD = " & apstrFcKigyo & " "
+				end if
+				apstrSQL = apstrSQL & ") "
+			end if
+		elseif apstrFcKbn = "3" then	'½°Êß°ÊŞ²»Ş°
+			apstrSQL = apstrSQL & "WHERE MSVR’S“–“X•Ü.Û¸Ş²İŠé‹ÆCD = " & apstrKigyo & " "
+			apstrSQL = apstrSQL & "AND MSVR’S“–“X•Ü.Û¸Ş²İÕ°»ŞID = '" & SESSION("LogonID") & "' "
+
+			If apstrFcKigyo <> "" Then
+				apstrSQL = apstrSQL & "AND M“X•Ü.Šé‹ÆCD = " & apstrFcKigyo & " "
+			End If
+
+		else	'’ÊíŠé‹Æ
+			apstrSQL = apstrSQL & "WHERE M“X•Ü.Šé‹ÆCD = " & apstrKigyo & " "
+		end if
+		'“X•ÜCDFrom
+		if txtFrom <> "" then
+			apstrSQL = apstrSQL & "AND M“X•Ü.“X•ÜCD   >= " & txtFrom & " "
+		end if
+
+		'“X•ÜCDTo
+		if txtTo <> "" then
+			apstrSQL = apstrSQL & "AND M“X•Ü.“X•ÜCD   <= " & txtTo & " "
+		end if
+			
+		'“X•Ü–¼
+		if txtKana <> "" then
+			apstrSQL = apstrSQL & "AND M“X•Ü.“X•Ü–¼Ì LIKE '%" & txtKana & "%' "
+		end if
+	
+		if apstrTenpoFlg = "0" then	'“X•Ü
+			apstrSQL = apstrSQL & "AND M“X•Ü.“X•Ü‹æ•ª = 0 "
+		elseif apstrTenpoFlg = "1" then	'“X•ÜE–{•”
+			apstrSQL = apstrSQL & "AND (M“X•Ü.“X•Ü‹æ•ª = 0 OR M“X•Ü.“X•Ü‹æ•ª = 1) "
+		elseif apstrTenpoFlg = "2" then	'“X•ÜE”z‘—
+			apstrSQL = apstrSQL & "AND (M“X•Ü.“X•Ü‹æ•ª = 0 OR M“X•Ü.“X•Ü‹æ•ª = 2) "
+		elseif apstrTenpoFlg = "3" then	'–{•”E”z‘—
+			apstrSQL = apstrSQL & "AND (M“X•Ü.“X•Ü‹æ•ª = 1 OR M“X•Ü.“X•Ü‹æ•ª = 2) "
+		end if
+		apstrSQL = apstrSQL & "AND (CASE WHEN M“X•ÜÚ×.ASPITÃŞ°ÀI—¹“ú•t <> '9999/99/99' "
+		apstrSQL = apstrSQL & "THEN CONVERT(VARCHAR,DATEADD(MONTH,MŠé‹ÆC³.I—¹“X•Ü•\¦ŠúŠÔ,M“X•ÜÚ×.ASPITÃŞ°ÀI—¹“ú•t),111) "
+		apstrSQL = apstrSQL & "ELSE '9999/99/99' END) >= '" & cstr(apstrBaseDate) & "' "
+		if apstrDataFmt = "12" then	'Šé‹ÆCD•“X•ÜCD
+			apstrSQL = apstrSQL & " ORDER BY ƒ\[ƒg‡, M“X•Ü.Šé‹ÆCD,M“X•Ü.“X•ÜCD"
+		else
+			apstrSQL = apstrSQL & " ORDER BY M“X•Ü.“X•ÜCD"
+		end if
+		
+	end if	
+
+	afBuildSQL = apstrSQL
+	
+End Function
+%>
