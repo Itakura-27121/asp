@@ -8,6 +8,7 @@
 '*  更新履歴    : 2002/01/07 Ver 001 版数を001とする  by 宮城
 '*              : Rev 16.3.23  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 吉村
 '*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
+'*              : Rev 22.2.2 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by 横尾
 '************************************************************************
 Response.Buffer = TRUE 
 %>
@@ -589,15 +590,15 @@ Dim i
 			<td width="200px"align="center" bgcolor="<% = GI_TABLE_TITLE %>" nowrap><font color="white">氏名</font></td>
 			<td width="70px"align="center" bgcolor="<% = GI_TABLE_TITLE %>" nowrap><font color="white">印刷</font></td>
 		</tr>
-		<tr>
+		<tr height="22px">
 		<%for apintidx = 0 to ubound(agarrMeisai,2) %>
-			<td width="80px"align="right" bgcolor="<% = GI_TABLE_FIELD %>" ><font color="black"><%=agarrMeisai(0,apintidx)%></font></td>
-			<td width="200px"align="left" bgcolor="<% = GI_TABLE_FIELD %>" ><font color="black"><%=cfSetSpace(agarrMeisai(1,apintidx))%></font></td>
-			<td width="70px"align="center" bgcolor="<% = GI_TABLE_FIELD %>" >
+			<td width="80px" height="22px" align="right" bgcolor="<% = GI_TABLE_FIELD %>" ><font color="black"><%=agarrMeisai(0,apintidx)%></font></td>
+			<td width="200px" height="22px" align="left" bgcolor="<% = GI_TABLE_FIELD %>" ><font color="black"><%=cfSetSpace(agarrMeisai(1,apintidx))%></font></td>
+			<td width="70px" height="22px" align="center" bgcolor="<% = GI_TABLE_FIELD %>" >
 			<%if agarrMeisai(14,apintidx) = "1" then%>
-			<input type="checkbox" checked id=<%=apintidx%> name="chkPrint<%=apintidx%>">
+			<input type="checkbox" checked id=<%=apintidx%> name="chkPrint<%=apintidx%>" height="22px" >
 			<%else%> 
-				<input type="checkbox" id=<%=apintidx%> name="chkPrint<%=apintidx%>">
+				<input type="checkbox" id=<%=apintidx%> name="chkPrint<%=apintidx%>" height="22px" >
 			<%end if%>
 			</td>
 		</tr>
@@ -632,8 +633,7 @@ Dim i
 	</table>
 	</div></tr>
 	<td><!--明細部-->
-	<div id="Layer_RIGHT" style="position:absolute; width:100%;height:100%; overflow: auto;z-index:1; ALIGN: left; left:360px; top: 0px;">
-	<table><tr height=23px><td></td></tr></table>
+	<div id="Layer_RIGHT" style="position:absolute; width:calc(100% - 360px); height:auto; overflow: auto;z-index:1; ALIGN: left; left:360px; margin-top:26px; top: 0;">
 	<table WIDTH="*" BORDER="1" CELLSPACING="1" CELLPADDING="0" bordercolor="<% = GI_TABLE_BORDERCOLOR %>" bordercolordark="<% = GI_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = GI_TABLE_BORDERCOLORLIGHT %>">
 		<tr>
 				<td width="150px"align="center" bgcolor="<% = GI_TABLE_TITLE %>" nowrap><font color="white">カナ氏名</font></td>
