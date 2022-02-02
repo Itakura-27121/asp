@@ -176,6 +176,7 @@ Sub asDispHTML(apintMsgCd)
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2007/12/11 Rev 7.12.11 新規作成 by 田村
+'*            : Rev 22.1.25 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）・No1 by 川上
 '************************************************************************
 'HTML作成
 Dim xMsg
@@ -207,7 +208,7 @@ function ajSelect(pjIdx){
 
 	frmlist.hidCount.value=Number(frmlist.hidCount.value)+1;
 	
-	if (parent.fraMeisai.frmMeisai.hidCheck.value!=undefined){
+	if (parent.fraMeisai.frmMeisai.hidCheck.value!=undefined && parent.fraMeisai.frmMeisai.hidCheck.value!=""){
 		parent.fraMeisai.frmMeisai.hidCheck.value=frmlist.hidCount.value;
 	}else{
 		parent.fraMeisai.frmMeisai.hidCheck[pjIdx].value=frmlist.hidCount.value;
