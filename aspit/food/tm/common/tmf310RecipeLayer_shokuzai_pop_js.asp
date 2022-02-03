@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  備考		: ★★tmf310より移動★★
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
+'*              : Rev 22.2.2   No.262 廃棄入力、レシピメニューマスタ画面で不使用食材・半製品を非表示にしたい（s-1123） by 鈴木
 '************************************************************************
 
 Sub asTMF310LayerCreateJavascriptHtml_DefaultSyokuzai()
@@ -264,7 +265,8 @@ function asTMF310LayerMeisaiSyokuzaiSearch(vPhase) {
 	var xDaibunruiCd 					= $("#idTMF310LayerSyokuzaiSearchDaiBunruiSelector").val();
 	var xChubunruiCd 					= $("#idTMF310LayerSyokuzaiSearchChuBunruiSelector").val();
 	var xSyokuzaiSearchNm 				= $("#txtTMF310LayerSyokuzaiSearchName").val();	
-	var xRdoSyokuzaiSearchNameSearchKbn = $("input[name='rdoSyokuzaiSearchName']:checked").val() -0	
+	var xRdoSyokuzaiSearchNameSearchKbn = $("input[name='rdoSyokuzaiSearchName']:checked").val() -0;
+	var xrdoSyokuzaiHandling            = $("input[name='rdoSyokuzaiHandling']:checked").val() -0;
 	var xSyokuzaiSearchCdFrom
 	var xSyokuzaiSearchCdTo
 	var xSyokuzaiSearchCdSearchKbn
@@ -355,6 +357,7 @@ function asTMF310LayerMeisaiSyokuzaiSearch(vPhase) {
 		    , hidSyokuzaiSearchCdSearchKbn		: xSyokuzaiSearchCdSearchKbn
 		    , hidSyokuzaiSearchNm				: afAjaxSearch_EscapeSJIS(xSyokuzaiSearchNm)
 		    , hidSyokuzaiSearchNameSearchKbn	: xRdoSyokuzaiSearchNameSearchKbn
+		    , hidSyokuzaiSearchHandling			: xrdoSyokuzaiHandling
 			, hidMenuPhase 						: xMenuPhase
 		  	, hidHanseihinRecipeTani 			: xHanseihinRecipeTani
 		  	, hidSelMenuCd 						: xMenuCd
