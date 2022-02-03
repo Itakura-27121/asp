@@ -27,9 +27,10 @@
 '*              : Rev 18.7.5  No.17_001 勤怠大改修PJ_1次（s-682） by 吉村み
 '*              : Rev 20.2.21 No.19_017  警告機能追加(s-939、s-1006) by 田中(瑞)
 '*              : Rev 20.5.28  No.112  テストデータ作成自動化 by 力久
+'*              : Rev 22.2.2 【保守対応】 No.327 新勤怠2018利用で勤怠ポータルから旧勤怠の勤怠入力に遷移制御追加(help-7454) by tamura
 '************************************************************************
 %>
-<!-- Rev 20.5.28 meisai_Ajax_Calendar.asp -->
+<!-- Rev 22.2.2 meisai_Ajax_Calendar.asp -->
 <%
     Const P_CON_JIKAN_HYOJI_10SHIN = 1      '時間表示方法(10進(99.99)表示)
     Const P_CON_JIKAN_HYOJI_60SHIN = 2      '時間表示方法(60進(00:00)表示)
@@ -407,13 +408,12 @@
 	'--------------------------------------------------------
 	' 勤怠使用区分取得
 	'--------------------------------------------------------
-    aplngKintaiUseKubun = P_CON_KINTAI_USE_KUBUN_BEFORE_2018
+    '(最大)勤怠使用区分取得
+    If Not afGetKintaiUseKubunMax(aplngKintaiUseKubun) Then
+        Response.End()
+    End If
     If CLng(apstrSelKigyoCd_0) <> 0 Then
-        '店舗が選択されている場合のみ、勤怠使用区分取得
-        If Not afGetKintaiUseKubun(CLng(apstrSelKigyoCd_0), aplngKintaiUseKubun) Then
-            Response.End()
-        End If
-    
+        '店舗が選択されている場合
         '勤怠マスタ情報取得
         If Not afSelectKintaiMaster(CLng(apstrSelKigyoCd_0), CLng(apstrSelTenpoCd_0), aplngKintaiMasterInfo) Then
             Response.End()

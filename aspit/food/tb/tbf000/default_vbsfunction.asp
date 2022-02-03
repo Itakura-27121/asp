@@ -12,6 +12,7 @@ Response.Charset = "Shift_JIS"
 '*              : ※必要であれば追加してください※
 '*  更新履歴    : Rev 18.7.5 No.17_001 勤怠大改修PJ_1次（s-682） by 吉村み
 '*              : Rev 20.5.28  No.112  テストデータ作成自動化 by 力久
+'*              : Rev 22.2.2 【保守対応】 No.327 新勤怠2018利用で勤怠ポータルから旧勤怠の勤怠入力に遷移制御追加(help-7454) by tamura
 '************************************************************************
 
 Function afGetKintaiUseKubun(ByVal vlngKigyoCd, ByRef rlngKintaiUseKubun)
@@ -136,6 +137,49 @@ Dim xIdx
 	rTenpoCD = xData(1,0)
 	
 	afGetKigyoCdFromTenpoIndex = True
+
+End Function
+
+Function afGetKintaiUseKubunMax(ByRef rlngKintaiUseKubun)
+'************************************************************************
+'*  関数名      : Function afGetKintaiUseKubunMax
+'*  機能概要    : 対象全企業店舗 最大勤怠使用区分を取得
+'*  引数        : ByRef rlngKintaiUseKubun  : 勤怠使用区分(OUT)
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*              : Rev 22.2.2 【保守対応】 No.327 新勤怠2018利用で勤怠ポータルから旧勤怠の勤怠入力に遷移制御追加(help-7454) by tamura
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+    Dim xResultCode
+    
+    afGetKintaiUseKubunMax = False
+    
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "SELECT"
+    xSql = xSql & " MAX(勤怠使用区分)"
+    xSql = xSql & " FROM M_勤怠基本 WITH(NOLOCK)"
+    xSql = xSql & " WHERE EXISTS("
+	xSql = xSql & " SELECT 企業CD"
+	xSql = xSql & "  FROM (" & cfGetSelectedTenpoSubQuery(apstrFcMode, apstrLogonKigyoCd, apstrLogonUserId, 9, "", apstrSelKigyoCd, apstrTenpoIndexCsv)
+	xSql = xSql & "       ) WK_選択店舗"
+	xSql = xSql & "  WHERE WK_選択店舗.企業CD=M_勤怠基本.企業CD "
+    xSql = xSql & " )"
+
+    xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, rlngKintaiUseKubun, "afGetKintaiUseKubunMax(default_vbsfunction.asp)", SESSION("PROCID"), False)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+        afGetKintaiUseKubunMax = True
+    Case SQL_DATA_NONE
+        afGetKintaiUseKubunMax = True
+    Case Else
+        'SQL_NG
+        Call csOutputLogTxt(err.number, "afGetKintaiUseKubunMax(default_vbsfunction.asp):" & err.Description & "【SQL】" & xSql, "Error", SESSION("PROCID"))
+    End Select
+    Set xParameterList = Nothing
 
 End Function
 %>
