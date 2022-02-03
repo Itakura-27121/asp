@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 13.12.4 新規作成 by tamura
 '*              : Rev 15.8.27  No.15_050 エラー検知、操作ログ取得 コードチェックツール反映 by 吉村
+'*              : Rev 22.2.3   No.329 発注コメント入力の不具合改修 (s-1148) by tamura
 '************************************************************************
 
 Sub asCreateHtml_Comment()
@@ -20,6 +21,7 @@ Sub asCreateHtml_Comment()
 '*  備考        : 
 '*  更新履歴    : Rev 13.12.4 新規作成 by tamura
 '*              : Rev 15.8.27  No.15_050 エラー検知、操作ログ取得 コードチェックツール反映 by 吉村
+'*              : Rev 22.2.3   No.329 発注コメント入力の不具合改修 (s-1148) by tamura
 '************************************************************************
 %>
 <%Select Case cfGetDeviceTypeWithoutOS()%>
@@ -322,7 +324,7 @@ Const CON_NYURYOKUKENSU  = 7	'入力件数
 		
 			xRenban = 1
 			'■納品日ヘッダー
-			if (apstrHattyuCommentHyojiTbl(CON_NOHINBIMODE,xIdx) = "o" or apstrHattyuCommentHyojiTbl(CON_NOHINBIMODE,xIdx) = "To" or apstrHattyuCommentHyojiTbl(CON_NOHINBIMODE,xIdx) = "Ro" or apstrHattyuCommentHyojiTbl(CON_NOHINBIMODE,xIdx) = "Rto") then
+			if (apstrHattyuCommentHyojiTbl(CON_NOHINBIMODE,xIdx) = "o" or apstrHattyuCommentHyojiTbl(CON_NOHINBIMODE,xIdx) = "To" or apstrHattyuCommentHyojiTbl(CON_NOHINBIMODE,xIdx) = "Ro" or apstrHattyuCommentHyojiTbl(CON_NOHINBIMODE,xIdx) = "RTo") then
 				if cfGetDeviceTypeWithoutOS = G_CON_DEVICE_PC then
 					call asNouhinBiHeader(apstrHattyuCommentHyojiTbl(CON_NOHINBI,xIdx),P_CON_COMMENT_INPUT,"","")
 				else
@@ -341,7 +343,7 @@ Const CON_NYURYOKUKENSU  = 7	'入力件数
 		
 
 	'■■発注コメント入力部
-		if (apstrHattyuCommentHyojiTbl(CON_NOHINBIMODE,xIdx) = "o" or apstrHattyuCommentHyojiTbl(CON_NOHINBIMODE,xIdx) = "To" or apstrHattyuCommentHyojiTbl(CON_NOHINBIMODE,xIdx) = "Ro" or apstrHattyuCommentHyojiTbl(CON_NOHINBIMODE,xIdx) = "Rto") then
+		if (apstrHattyuCommentHyojiTbl(CON_NOHINBIMODE,xIdx) = "o" or apstrHattyuCommentHyojiTbl(CON_NOHINBIMODE,xIdx) = "To" or apstrHattyuCommentHyojiTbl(CON_NOHINBIMODE,xIdx) = "Ro" or apstrHattyuCommentHyojiTbl(CON_NOHINBIMODE,xIdx) = "RTo") then
 		'■入力可能な発注コメント
 			if apstrHattyuCommentHyojiTbl(CON_UPDATETIME,xIdx) <> "" then
 				'発注コメントデータがある場合
