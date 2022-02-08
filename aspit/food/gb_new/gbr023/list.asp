@@ -225,8 +225,8 @@ if cint(agintKintaiSyusei) = 1 then%>
     <tr height="22"> 
 		<td width="80px" nowrap bgcolor="<% = WORK_TABLE_TITLE %>"><font color="white">打刻差異表示</font></td> 
 		<td nowrap bgcolor="<% = WORK_TABLE_FIELD %>" colspan="4">
-			<input type="radio" value="0" name="rdoDakokuSaiDisp" checked onclick="selDakokuSaiDisp.value=this.value;chkDakokuNashiDisp.setAttribute("disabled", true);">しない&nbsp;
-			<input type="radio" value="1" name="rdoDakokuSaiDisp" onclick="selDakokuSaiDisp.value=this.value;chkDakokuNashiDisp.removeAttribute("disabled");">する&nbsp;(
+			<input type="radio" value="0" name="rdoDakokuSaiDisp" checked onclick="selDakokuSaiDisp.value=this.value;chkDakokuNashiDisp.disabled=true;">しない&nbsp;
+			<input type="radio" value="1" name="rdoDakokuSaiDisp" onclick="selDakokuSaiDisp.value=this.value;chkDakokuNashiDisp.disabled=false;">する&nbsp;(
 			<input type='checkbox' name='chkDakokuNashiDisp' value='1' checked disabled>自動生成データ／打刻なしデータ含む&nbsp;)
 			<input type="hidden" name="selDakokuSaiDisp" value="0"></td>
 	</tr>
