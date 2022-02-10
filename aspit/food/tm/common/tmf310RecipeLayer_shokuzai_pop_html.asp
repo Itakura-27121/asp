@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
 '*              : Rev 22.1.27  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 22.2.2   No.262 廃棄入力、レシピメニューマスタ画面で不使用食材・半製品を非表示にしたい（s-1123） by 鈴木
 '************************************************************************
 
 Sub asTMF310LayerCreateSyokuzaiSearchHtml_Default
@@ -16,9 +17,6 @@ Sub asTMF310LayerCreateSyokuzaiSearchHtml_Default
 '*  ファイル名  : Sub asTMF310LayerCreateSyokuzaiSearchHtml_Default
 '*  機能概要    : 食材検索初期表示画面
 '*  備考        : ★★tmf310より移動★★
-'*  更新履歴    : Rev 17.1.11 新規作成 by 力久
-'*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
-'*              : Rev 22.1.27  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '************************************************************************
 Dim xIdx
 %>
@@ -121,6 +119,16 @@ Dim xIdx
 						<label for="rdoTMF310LayerSyokuzaiSearchName_3">
 							<input type="radio" class="Search_Condition_rdo_Name" name="rdoSyokuzaiSearchName" id="rdoTMF310LayerSyokuzaiSearchName_3" value="<%=P_CON_TMF310_LAYER_SEARCH_KUBUN_TEXT_NONE%>">
 							含まない</label>
+					</td>
+				</tr>
+				<tr>
+				<!-- 取扱食材 -->
+					<td class="common_search_cell_header">取扱食材</td>
+					<td class="cell_field" colspan="3">
+						<label for="rdoTMF310LayerSyokuzaiHandling_1"><input type="radio" class="Search_Condition_rdo_Name" name="rdoSyokuzaiHandling" id="rdoTMF310LayerSyokuzaiHandling_1" value="<%=P_CON_TMF310_LAYER_SEARCH_KUBUN_HANDLING_ON%>"  checked>取扱中</label>
+						<label for="rdoTMF310LayerSyokuzaiHandling_2"><input type="radio" class="Search_Condition_rdo_Name" name="rdoSyokuzaiHandling" id="rdoTMF310LayerSyokuzaiHandling_2" value="<%=P_CON_TMF310_LAYER_SEARCH_KUBUN_HANDLING_ALL%>"        >全て</label>
+						<label for="rdoTMF310LayerSyokuzaiHandling_3"><input type="radio" class="Search_Condition_rdo_Name" name="rdoSyokuzaiHandling" id="rdoTMF310LayerSyokuzaiHandling_3" value="<%=P_CON_TMF310_LAYER_SEARCH_KUBUN_HANDLING_OFF%>"        >取扱終了</label>
+						　（対象日：<%= apStrTaisyoBi%>）
 					</td>
 				</tr>
 			</table>

@@ -1563,7 +1563,10 @@ Dim xObjArgument
 		xSql = xSql & "     AND   [WK_食材一覧].[店舗CD] = ? "
 		xSql = xSql & "     AND   [WK_食材一覧].[開始日] <= ? "
 		xSql = xSql & "     AND   [WK_食材一覧].[終了日] > ? "
-		xSql = xSql & "     AND [WK_食材一覧].取扱終了日_在庫 >= ?"
+		xSql = xSql & "     AND CASE WHEN [WK_食材一覧].[取扱終了日_在庫] < [WK_食材一覧].[取扱終了日]"
+		xSql = xSql & "              THEN [WK_食材一覧].[取扱終了日_在庫]"
+		xSql = xSql & "              ELSE [WK_食材一覧].[取扱終了日]"
+		xSql = xSql & "          END >= ?"
 	    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)	'企業CD:Numeric(8, 0)
 	    Call xParameterList.AddNumeric(aplngTenpoCd, 4, 0)		'店舗CD:Numeric(4, 0)
 		Call xParameterList.AddVarchar(xstrHaikiDate, 10)   	'選択廃棄日…Varchar(10, 0)
