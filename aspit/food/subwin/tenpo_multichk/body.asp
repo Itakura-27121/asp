@@ -55,7 +55,7 @@ Sub asEditTable(HyojiFlg)
 	agintRcdNum = Request("hidRcdNumber")
 	'åüçıÉfÅ[É^ÇÃéÊìæ
     if HyojiFlg = true then
-	    agintResultFlg = cfMkSearchTbl(afBuildSQL(Request.QueryString("txtFrom"), Request.QueryString("txtTo"), Request.QueryString("txtKana"), Request.QueryString("apstrKigyo"), Request.QueryString("apstrDataFmt"), Request.QueryString("apstrFcKbn"), Request.QueryString("apstrFcKigyo"), Request.QueryString("apstrTenpoFlg"), Request.QueryString("apstrBaseDate")),Request("hidKensakuHoukou"),agintHyoujiKensu,agintRcdNum,agintTotalData,agvalTblData,true)
+	    agintResultFlg = cfMkSearchTbl(afBuildSQL(Request.QueryString("apstrKigyo"), Request.QueryString("apstrDataFmt"), Request.QueryString("apstrFcKbn"), Request.QueryString("apstrFcKigyo"), Request.QueryString("apstrTenpoFlg"), Request.QueryString("apstrBaseDate")),Request("hidKensakuHoukou"),agintHyoujiKensu,agintRcdNum,agintTotalData,agvalTblData,true)
 		
         select case agintResultFlg
         case SQL_DATA_NONE
