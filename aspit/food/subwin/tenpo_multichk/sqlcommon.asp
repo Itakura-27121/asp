@@ -8,14 +8,11 @@
 %>
 
 <%
-Function afBuildSQL(txtFrom, txtTo, txtKana, apstrKigyo, apstrDataFmt, apstrFcKbn, apstrFcKigyo, apstrTenpoFlg, apstrBaseDate) 
+Function afBuildSQL(apstrKigyo, apstrDataFmt, apstrFcKbn, apstrFcKigyo, apstrTenpoFlg, apstrBaseDate) 
 '************************************************************************
 '*  ŠÖ”–¼      : Function afBuildSQL() 
 '*  ‹@”\ŠT—v    : “X•ÜŒŸõSQL•¶ì¬
-'*  ˆø”        : txtFrom “X•ÜCD FROM
-'*              : txtTo “X•ÜCD TO
-'*              : txtKana “X•Ü–¼Ì
-'*              : apstrKigyo Šé‹ÆCD
+'*  ˆø”        : apstrKigyo Šé‹ÆCD
 '*              : apstrDataFmt ƒf[ƒ^ƒtƒH[ƒ}ƒbƒg
 '*              : apstrFcKbn FC‹æ•ª 0 or Null or È—ª:’ÊíŠé‹Æ 1:FC¼Ş° 2:FC»Ş° 3:½°Êß°ÊŞ²»Ş°
 '*              : apstrFcKigyo FCŠé‹ÆCD
@@ -26,18 +23,26 @@ Function afBuildSQL(txtFrom, txtTo, txtKana, apstrKigyo, apstrDataFmt, apstrFcKb
 '*  XV—š—ğ    : Rev 22.2.1 No.213 ƒ|ƒPƒbƒgƒt[ƒY—lê—p‰æ–Êƒuƒ‰ƒEƒU‘Î‰is-1090jby ‰¡”ö
 '************************************************************************
 
+    dim xIntTenpo_From		'ŒŸõğŒ(“X•ÜFROM)
+	dim xIntTenpo_To		'ŒŸõğŒ(“X•ÜTO)
+	dim xIntTenpo_Nm		'ŒŸõğŒ(“X•Ü–¼Ì)
 	dim apstrSQL			'SQL•¶Ši”[•Ï”
 
-	if txtFrom="" then
-		txtFrom = 0
+	if Request("txtFrom")="" then
+		xIntTenpo_From = 0
 	else
-		txtFrom = cint(txtFrom)
+		xIntTenpo_From = cint(Request("txtFrom"))
 	end if
-
-	if txtTo="" then
-		txtTo = 9999
+	if Request("txtTo")="" then
+		xIntTenpo_To = 9999
 	else
-		txtTo = cint(txtTo)
+		xIntTenpo_To = cint(Request("txtTo"))
+	end if
+	
+	if Request("txtKana")="" then
+		xIntTenpo_Nm = ""
+	else
+		xIntTenpo_Nm = Request("txtKana")
 	end if
 		
 	if not apstrKigyo = "NOSELECT" then
@@ -96,18 +101,18 @@ Function afBuildSQL(txtFrom, txtTo, txtKana, apstrKigyo, apstrDataFmt, apstrFcKb
 			apstrSQL = apstrSQL & "WHERE M“X•Ü.Šé‹ÆCD = " & apstrKigyo & " "
 		end if
 		'“X•ÜCDFrom
-		if txtFrom <> "" then
-			apstrSQL = apstrSQL & "AND M“X•Ü.“X•ÜCD   >= " & txtFrom & " "
+		if xIntTenpo_From <> "" then
+			apstrSQL = apstrSQL & "AND M“X•Ü.“X•ÜCD   >= " & xIntTenpo_From & " "
 		end if
 
 		'“X•ÜCDTo
-		if txtTo <> "" then
-			apstrSQL = apstrSQL & "AND M“X•Ü.“X•ÜCD   <= " & txtTo & " "
+		if xIntTenpo_To <> "" then
+			apstrSQL = apstrSQL & "AND M“X•Ü.“X•ÜCD   <= " & xIntTenpo_To & " "
 		end if
 			
 		'“X•Ü–¼
-		if txtKana <> "" then
-			apstrSQL = apstrSQL & "AND M“X•Ü.“X•Ü–¼Ì LIKE '%" & txtKana & "%' "
+		if xIntTenpo_Nm <> "" then
+			apstrSQL = apstrSQL & "AND M“X•Ü.“X•Ü–¼Ì LIKE '%" & xIntTenpo_Nm & "%' "
 		end if
 	
 		if apstrTenpoFlg = "0" then	'“X•Ü
