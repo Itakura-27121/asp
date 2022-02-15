@@ -704,12 +704,11 @@ function asOpenSyokuzaiSearchSubWin(){
 //企業食材検索ｳｨﾝﾄﾞｳオープン
 function asSyokuzaiSearchLayer(xPhase){
 	var xTaisyobi
-
+	
 	// 一番上にScrollTopさせる
 	$(window).scrollTop(0);
 	// ajaxWait画像を表示
 	afAjaxWaitShow()
-	
 	
 	if($("#hidTaisyobi").val()===undefined){
 		xTaisyobi = $("#idSelect_Common_KitenDay").val();

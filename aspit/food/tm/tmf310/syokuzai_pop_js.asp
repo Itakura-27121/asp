@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*      		: ★★★レシピ設定レイヤ以外での食材検索ではこのファイルが使用されています★★★
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 17.1.11 No.16_059 レシピPJ(調理工程表) by 力久
+'*              : Rev 22.2.2   No.262 廃棄入力、レシピメニューマスタ画面で不使用食材・半製品を非表示にしたい（s-1123） by 鈴木
 '************************************************************************
 
 Sub asCreateJavascriptHtml_DefaultSyokuzai()
@@ -229,8 +230,9 @@ function asMeisaiSyokuzaiSearch(xPhase) {
 	var xShiireCd 						= $("#idShiiresakiSelectorSecond").val();
 	var xDaibunruiCd 					= $("#idSyokuzaiSearchDaiBunruiSelector").val();
 	var xChubunruiCd 					= $("#idSyokuzaiSearchChuBunruiSelector").val();
-	var xSyokuzaiSearchNm 				= $("#txtSyokuzaiSearchName").val();	
-	var xRdoSyokuzaiSearchNameSearchKbn = $("input[name='rdoSyokuzaiSearchName']:checked").val() -0	
+	var xSyokuzaiSearchNm 				= $("#txtSyokuzaiSearchName").val();
+	var xRdoSyokuzaiSearchNameSearchKbn = $("input[name='rdoSyokuzaiSearchName']:checked").val() -0;
+	var xRdoSyokuzaiHandling			= $("input[name='rdoSyokuzaiHandling']:checked").val() -0;
 	var xSyokuzaiSearchCdFrom
 	var xSyokuzaiSearchCdTo
 	var xSyokuzaiSearchCdSearchKbn
@@ -317,6 +319,7 @@ function asMeisaiSyokuzaiSearch(xPhase) {
 		    , hidSyokuzaiSearchCdSearchKbn		: xSyokuzaiSearchCdSearchKbn
 		    , hidSyokuzaiSearchNm				: afAjaxSearch_EscapeSJIS(xSyokuzaiSearchNm)
 		    , hidSyokuzaiSearchNameSearchKbn	: xRdoSyokuzaiSearchNameSearchKbn
+			, hidSyokuzaiHandling				: xRdoSyokuzaiHandling
 			, hidMenuPhase 						: xMenuPhase
 		  	, hidHanseihinRecipeTani 			: xHanseihinRecipeTani
 		  	, hidSelMenuCd 						: xMenuCd

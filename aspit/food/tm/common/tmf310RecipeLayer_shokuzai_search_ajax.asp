@@ -21,6 +21,7 @@
 '*  備考        : ★★tmf310より移動★★
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
 '*              : Rev 17.1.11 廃棄率を金額に加味するための処理を追加 by 吉村
+'*              : Rev 22.2.2   No.262 廃棄入力、レシピメニューマスタ画面で不使用食材・半製品を非表示にしたい（s-1123） by 鈴木
 '************************************************************************
     Dim apRequestDataMap
 	Dim apintDefault_ShoriMode
@@ -315,6 +316,7 @@ Const P_CON_TMF310_LAYER_SQL_PHASE_SYOKI  = 2			'初期画面用
 	select case xSqlPhase 
 		case P_CON_TMF310_LAYER_SQL_PHASE_TANITU 	
 		'◆◆◆単一業態or単一店舗用◆◆◆
+			xSql = xSql & "  DISTINCT"
 			xSql = xSql & "  ISNULL(WK_企業食材.企業食材CD,'') AS 企業食材CD "
 			xSql = xSql & " ,ISNULL(WK_企業食材.企業食材名称,'') "
 			xSql = xSql & " ,ISNULL(WK_企業食材.規格,'') AS 規格 "
@@ -439,7 +441,7 @@ Const P_CON_TMF310_LAYER_SQL_PHASE_SYOKI  = 2			'初期画面用
 				xSql = xSql & "     ,仕入先CD"
 				xSql = xSql & "     ,半製品区分"
 				xSql = xSql & "     ,廃棄率"
-				xSql = xSql & "     ,'9999/99/99' AS 取扱終了日"
+				xSql = xSql & "     ,取扱終了日"
 				xSql = xSql & "  FROM "
 				xSql = xSql & "     (SELECT  "
 				xSql = xSql & "          M_企業食材.企業CD"
@@ -481,6 +483,10 @@ Const P_CON_TMF310_LAYER_SQL_PHASE_SYOKI  = 2			'初期画面用
 				xSql = xSql & "         ,新単価開始日 "
 				xSql = xSql & "         ,新半製品開始日 "
 				xSql = xSql & "         ,半製品区分 "
+				xSql = xSql & "         ,CASE WHEN M_企業食材.半製品区分 = 1"
+				xSql = xSql & "               THEN M_企業食材.半製品取扱終了日"
+				xSql = xSql & "               ELSE M_業者企業食材.取扱終了日"
+				xSql = xSql & "           END AS 取扱終了日"
 				xSql = xSql & "      FROM M_企業食材 "
 				if apTMF310LayerintRecipePhase = P_CON_TMF310_LAYER_SHORI_MODE_MENU then
 					xSql = xSql & "  LEFT JOIN M_業態 "
@@ -579,7 +585,7 @@ Const P_CON_TMF310_LAYER_SQL_PHASE_SYOKI  = 2			'初期画面用
 				xSql = xSql & "       , 0 AS 仕入先CD  "
 				xSql = xSql & "       ,半製品区分 "
 				xSql = xSql & "       ,廃棄率"
-				xSql = xSql & "       ,取扱終了日"
+				xSql = xSql & "       ,半製品取扱終了日 AS 取扱終了日"
 				xSql = xSql & "     FROM VM_店舗使用食材一覧 "
 				if apintGyotaiTenpoTransitionFlg = 0 then
 					xSql = xSql & " INNER JOIN MT_店舗選択表示 "
@@ -683,10 +689,6 @@ Const P_CON_TMF310_LAYER_SQL_PHASE_SYOKI  = 2			'初期画面用
 	
 	xSql = xSql & " LEFT JOIN M_単位 "
 	xSql = xSql & " ON WK_企業食材.調理単位CD = M_単位.単位CD "
-	xSql = xSql & " LEFT JOIN M_企業食材 "
-	xSql = xSql & " ON WK_企業食材.企業CD = M_企業食材.企業CD "
-	xSql = xSql & " AND WK_企業食材.企業食材CD = M_企業食材.企業食材CD "
-
 	select case xSqlPhase 
 		case P_CON_TMF310_LAYER_SQL_PHASE_TANITU
 		'◆◆◆単一業態or単一店舗用◆◆◆
@@ -703,12 +705,14 @@ Const P_CON_TMF310_LAYER_SQL_PHASE_SYOKI  = 2			'初期画面用
 			xSql = xSql & " LEFT JOIN M_企業仕入先 "
 			xSql = xSql & " ON WK_企業食材.企業CD = M_企業仕入先.企業CD "
 			xSql = xSql & " AND WK_企業食材.仕入先CD = M_企業仕入先.仕入先CD "
+			xSql = xSql & " LEFT JOIN M_企業食材 "
+			xSql = xSql & " ON WK_企業食材.企業CD = M_企業食材.企業CD "
+			xSql = xSql & " AND WK_企業食材.企業食材CD = M_企業食材.企業食材CD "
 			xSql = xSql & " LEFT JOIN M_業者企業食材 "
 			xSql = xSql & " ON WK_企業食材.企業CD = M_業者企業食材.企業CD "
 			xSql = xSql & " AND WK_企業食材.企業食材CD = M_業者企業食材.企業食材CD "
 			xSql = xSql & " AND M_業者企業食材.食材ID = (CASE WHEN 新仕入先開始日 >= ? THEN 旧食材ID ELSE 新食材ID END) "
 			Call xParameterList.AddVarchar(apStrTaisyoBi, 10)			'対象日
-	    case else
 			xSql = xSql & " LEFT JOIN M_企業仕入先 "
 			xSql = xSql & "        ON WK_企業食材.企業CD   = M_企業仕入先.企業CD "
 			xSql = xSql & "       AND WK_企業食材.仕入先CD = M_企業仕入先.仕入先CD "
@@ -748,7 +752,7 @@ Const P_CON_TMF310_LAYER_SQL_PHASE_SYOKI  = 2			'初期画面用
 				xSql = xSql & " ,WK_企業食材.調理単位CD "
 	end select
 	
-	xSql = xSql & " ORDER BY WK_企業食材.企業食材CD "
+	xSql = xSql & " ORDER BY ISNULL(WK_企業食材.企業食材CD,'') "
 			
 	
 	if (apintDefault_ShoriMode = P_CON_TMF310_LAYER_SYOKUZAI_POP_MODE_TANITU_SEARCH) or (apintDefault_ShoriMode = P_CON_TMF310_LAYER_SYOKUZAI_POP_MODE_SYOKUZAICHANGE_INITIAL) then
@@ -883,13 +887,12 @@ Dim xarrTemp
 	
 	'取扱終了食材
 	If apintSyokuzaiSearchHandling <> P_CON_TMF310_LAYER_SEARCH_KUBUN_HANDLING_ALL Then
-		xWhere = xWhere & " AND CASE WHEN WK_企業食材.半製品区分 = 1 THEN M_企業食材.半製品取扱終了日 ELSE WK_企業食材.取扱終了日 END"
+		xWhere = xWhere & " AND WK_企業食材.取扱終了日 "
 		If apintSyokuzaiSearchHandling = P_CON_TMF310_LAYER_SEARCH_KUBUN_HANDLING_ON Then
-			xWhere = xWhere & " >= "
+			xWhere = xWhere & " >= ? "
 		Else
-			xWhere = xWhere & " < "
+			xWhere = xWhere & " < ? "
 		End If
-		xWhere = xWhere & " ? "
 		Call xParameterList.AddVarchar(apStrTaisyoBi, 10)
 	End If
 
@@ -1033,7 +1036,7 @@ Dim xIdx
 	xJoinSql = xJoinSql & " 	, 半製品区分 "
 	xJoinSql = xJoinSql & "   	, 0 AS 仕入先CD "
 	xJoinSql = xJoinSql & "   	, '' AS 規格 "
-	xJoinSql = xJoinSql & "   	, '9999/99/99' AS 取扱終了日 "
+	xJoinSql = xJoinSql & "   	, 半製品取扱終了日 AS 取扱終了日 "
 	xJoinSql = xJoinSql & " 	FROM VM_店舗使用食材一覧  "
 	xJoinSql = xJoinSql & " 	WHERE "
 	xJoinSql = xJoinSql & " 	企業CD = ?  "
@@ -1231,7 +1234,7 @@ Dim xIdx
 	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.半製品区分 "
 	xJoinSql = xJoinSql & " 		  , 0 AS 仕入先CD	 "
 	xJoinSql = xJoinSql & " 	      , ISNULL(VM_店舗使用食材一覧.規格,'') AS 規格  "
-	xJoinSql = xJoinSql & " 	      , '9999/99/99' AS 取扱終了日  "
+	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.半製品取扱終了日 AS 取扱終了日  "
 	xJoinSql = xJoinSql & " 	  FROM VM_店舗使用食材一覧  "
 	xJoinSql = xJoinSql & " 	  WHERE 企業CD = ? "
 	Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)			'企業CD
