@@ -604,7 +604,7 @@ Dim i
 		</tr>
 		<%next%>
 	</table>
-	<table WIDTH="355px" BORDER="1" CELLSPACING="1" CELLPADDING="0" bordercolor="<% = GI_TABLE_BORDERCOLOR %>" bordercolordark="<% = GI_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = GI_TABLE_BORDERCOLORLIGHT %>">
+	<table WIDTH="350px" BORDER="1" CELLSPACING="1" CELLPADDING="0" bordercolor="<% = GI_TABLE_BORDERCOLOR %>" bordercolordark="<% = GI_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = GI_TABLE_BORDERCOLORLIGHT %>">
 		<tr>
 			<td WIDTH="150px" align="center" bgcolor="<% = GI_TABLE_TITLE %>" nowrap colspan="2">
 				<font color="white">DMプリント開始位置</font>
@@ -633,7 +633,7 @@ Dim i
 	</table>
 	</div></tr>
 	<td><!--明細部-->
-	<div id="Layer_RIGHT" style="position:absolute; width:calc(100% - 360px); height:auto; overflow: auto;z-index:1; ALIGN: left; left:360px; margin-top:26px; top: 0;">
+	<div id="Layer_RIGHT" style="position:absolute; width:calc(100% - 355px); height:auto; overflow: auto;z-index:1; ALIGN: left; left:355px; margin-top:26px; top: 0;">
 	<table WIDTH="*" BORDER="1" CELLSPACING="1" CELLPADDING="0" bordercolor="<% = GI_TABLE_BORDERCOLOR %>" bordercolordark="<% = GI_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = GI_TABLE_BORDERCOLORLIGHT %>">
 		<tr>
 				<td width="150px"align="center" bgcolor="<% = GI_TABLE_TITLE %>" nowrap><font color="white">カナ氏名</font></td>
