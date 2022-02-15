@@ -23,26 +23,26 @@ Function afBuildSQL(apstrKigyo, apstrDataFmt, apstrFcKbn, apstrFcKigyo, apstrTen
 '*  XV—š—ğ    : Rev 22.2.1 No.213 ƒ|ƒPƒbƒgƒt[ƒY—lê—p‰æ–Êƒuƒ‰ƒEƒU‘Î‰is-1090jby ‰¡”ö
 '************************************************************************
 
-    dim apintTenpo_From		'ŒŸõğŒ(“X•ÜFROM)
-	dim apintTenpo_To		'ŒŸõğŒ(“X•ÜTO)
-	dim apstrTenpo_Nm		'ŒŸõğŒ(“X•Ü–¼Ì)
+    dim xIntTenpo_From		'ŒŸõğŒ(“X•ÜFROM)
+	dim xIntTenpo_To		'ŒŸõğŒ(“X•ÜTO)
+	dim xIntTenpo_Nm		'ŒŸõğŒ(“X•Ü–¼Ì)
 	dim apstrSQL			'SQL•¶Ši”[•Ï”
 
 	if Request("txtFrom")="" then
-		apintTenpo_From = 0
+		xIntTenpo_From = 0
 	else
-		apintTenpo_From = cint(Request("txtFrom"))
+		xIntTenpo_From = cint(Request("txtFrom"))
 	end if
 	if Request("txtTo")="" then
-		apintTenpo_To = 9999
+		xIntTenpo_To = 9999
 	else
-		apintTenpo_To = cint(Request("txtTo"))
+		xIntTenpo_To = cint(Request("txtTo"))
 	end if
 	
 	if Request("txtKana")="" then
-		apstrTenpo_Nm = ""
+		xIntTenpo_Nm = ""
 	else
-		apstrTenpo_Nm = Request("txtKana")
+		xIntTenpo_Nm = Request("txtKana")
 	end if
 		
 	if not apstrKigyo = "NOSELECT" then
@@ -101,18 +101,18 @@ Function afBuildSQL(apstrKigyo, apstrDataFmt, apstrFcKbn, apstrFcKigyo, apstrTen
 			apstrSQL = apstrSQL & "WHERE M“X•Ü.Šé‹ÆCD = " & apstrKigyo & " "
 		end if
 		'“X•ÜCDFrom
-		if apintTenpo_From <> "" then
-			apstrSQL = apstrSQL & "AND M“X•Ü.“X•ÜCD   >= " & apintTenpo_From & " "
+		if xIntTenpo_From <> "" then
+			apstrSQL = apstrSQL & "AND M“X•Ü.“X•ÜCD   >= " & xIntTenpo_From & " "
 		end if
 
 		'“X•ÜCDTo
-		if apintTenpo_To <> "" then
-			apstrSQL = apstrSQL & "AND M“X•Ü.“X•ÜCD   <= " & apintTenpo_To & " "
+		if xIntTenpo_To <> "" then
+			apstrSQL = apstrSQL & "AND M“X•Ü.“X•ÜCD   <= " & xIntTenpo_To & " "
 		end if
 			
 		'“X•Ü–¼
-		if apstrTenpo_Nm <> "" then
-			apstrSQL = apstrSQL & "AND M“X•Ü.“X•Ü–¼Ì LIKE '%" & apstrTenpo_Nm & "%' "
+		if xIntTenpo_Nm <> "" then
+			apstrSQL = apstrSQL & "AND M“X•Ü.“X•Ü–¼Ì LIKE '%" & xIntTenpo_Nm & "%' "
 		end if
 	
 		if apstrTenpoFlg = "0" then	'“X•Ü
