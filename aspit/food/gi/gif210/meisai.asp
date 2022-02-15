@@ -588,7 +588,7 @@ Dim i
 		<tr>
 			<td width="80px"align="center" bgcolor="<% = GI_TABLE_TITLE %>" nowrap><font color="white">ŒÚ‹qƒR[ƒh</font></td>
 			<td width="200px"align="center" bgcolor="<% = GI_TABLE_TITLE %>" nowrap><font color="white">Ž–¼</font></td>
-			<td width="70px"align="center" bgcolor="<% = GI_TABLE_TITLE %>" nowrap><font color="white">ˆóü</font></td>
+			<td width="55px"align="center" bgcolor="<% = GI_TABLE_TITLE %>" nowrap><font color="white">ˆóü</font></td>
 		</tr>
 		<tr height="22px">
 		<%for apintidx = 0 to ubound(agarrMeisai,2) %>
