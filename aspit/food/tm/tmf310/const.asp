@@ -6,6 +6,7 @@
 '*  備考        :
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by ishikawa
+'*              : Rev 22.2.2   No.262 廃棄入力、レシピメニューマスタ画面で不使用食材・半製品を非表示にしたい（s-1123） by 鈴木
 '************************************************************************
 Response.Charset = "Shift_JIS"
 
@@ -93,6 +94,11 @@ Const P_CON_SEARCH_KUBUN_CODE_SINGLE  = 1	'値指定
 Const P_CON_SEARCH_KUBUN_CODE_MULTI   = 2	'複数指定
 Const P_CON_SEARCH_KUBUN_CODE_FORWARD = 3	'前方一致
 Const P_CON_SEARCH_KUBUN_CODE_RANGE   = 4	'範囲指定
+
+'検索区分(取扱食材)
+Const P_CON_SEARCH_KUBUN_HANDLING_ON  = 1	'取扱中
+Const P_CON_SEARCH_KUBUN_HANDLING_ALL = 2	'全て
+Const P_CON_SEARCH_KUBUN_HANDLING_OFF = 3	'取扱終了
 
 'メニューコード検索複数指定可能件数
 Const P_CON_MAX_MENU_CODE_MULTIPLE = 500

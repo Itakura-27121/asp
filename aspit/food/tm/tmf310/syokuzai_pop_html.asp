@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 17.1.11 No.16_059 レシピPJ(調理工程表) by 力久
 '*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 22.2.2   No.262 廃棄入力、レシピメニューマスタ画面で不使用食材・半製品を非表示にしたい（s-1123） by 鈴木
 '************************************************************************
 
 Sub asCreateSyokuzaiSearchHtml_Default
@@ -129,10 +130,19 @@ Dim xIdx
 							含まない</label>
 					</td>
 				</tr>
+				<tr>
+				<!-- 取扱食材 -->
+					<td class="common_search_cell_header">取扱食材</td>
+					<td class="cell_field" colspan="3">
+						<label for="rdoSyokuzaiHandling_1"><input type="radio" class="Search_Condition_rdo_Name" name="rdoSyokuzaiHandling" id="rdoSyokuzaiHandling_1" value="<%=P_CON_SEARCH_KUBUN_HANDLING_ON%>"  checked>取扱中</label>
+						<label for="rdoSyokuzaiHandling_2"><input type="radio" class="Search_Condition_rdo_Name" name="rdoSyokuzaiHandling" id="rdoSyokuzaiHandling_2" value="<%=P_CON_SEARCH_KUBUN_HANDLING_ALL%>"        >全て</label>
+						<label for="rdoSyokuzaiHandling_3"><input type="radio" class="Search_Condition_rdo_Name" name="rdoSyokuzaiHandling" id="rdoSyokuzaiHandling_3" value="<%=P_CON_SEARCH_KUBUN_HANDLING_OFF%>"        >取扱終了</label>
+						　（対象日：<%= apStrTaisyoBi%>）
+					</td>
+				</tr>
 			</table>
 		<%'ボタン%>
 		<div id="search_tempo_divButtonBlock" style="width: 95%; margin-top:10px;">
-		
 			<img src="<% = G_CON_IMG_BTN_SUB_SEARCH %>" id="imgSubSearch" alt="検索" class="img_right img_button" onclick="asMeisaiSyokuzaiSearchInitial(<%=apintPhase%>);" />	
 			<img src="<% = G_CON_IMG_BTN_SUB_CLEAR %>" id="imgSubClear" alt="クリア" class="img_right img_button" onclick="asSyokuzaiSearchReset();" />
 		</div>
