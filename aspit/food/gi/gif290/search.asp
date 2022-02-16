@@ -817,30 +817,45 @@ Sub asTaisyoKikanSet()
 '*  更新履歴　: 2007/12/07 Rev 7.12.10 新規作成 by 山村
 '************************************************************************
 Dim xIdx
-
 %>
 <script Language="JavaScript">
 <!--
 function ajSetHTML(jvFlg){
-var jHTML;
+    var jHTML;
+    var xYearS, xMonthS, xDayS;
+    var xYearE, xMonthE, xDayE;
 
-		if (frmSearch.hidKikanFlg.value==jvFlg){return}
-//対象期間開始日付
-	//月度	
-		jHTML = "<select name=selYear_S size=1>";
+    if (frmSearch.hidKikanFlg.value==jvFlg){return}
+
+    if (jvFlg==1){
+        xYearS = <%= Datepart("yyyy",apstrMonth) %>;
+        xMonthS = <%= Datepart("m",apstrMonth) %>;
+        xYearE = <%= Datepart("yyyy",apstrMonth) %>;
+        xMonthE = <%= Datepart("m",apstrMonth) %>;
+    } else {
+        xYearS = <%= Datepart("yyyy",apstrDateFrom) %>;
+        xMonthS = <%= Datepart("m",apstrDateFrom) %>;
+        xDayS = <%= Datepart("d",apstrDateFrom) %>;
+        xYearE = <%= Datepart("yyyy",apstrSysDate) %>;
+        xMonthE = <%= Datepart("m",apstrSysDate) %>;
+        xDayE = <%= Datepart("d",apstrSysDate) %>;
+    }
+//対象期間開始日付  
+    //月度
+    jHTML = "<select name=selYear_S size=1>";
 <%	
-	for xIdx = cint(Datepart("yyyy",apstrDateFrom)) - 2 to cint(Datepart("yyyy",apstrDateFrom))	
+	for xIdx = cint(Datepart("yyyy",apstrDateFrom)) - 2 to cint(Datepart("yyyy",apstrDateFrom))
 %>
-		jHTML = jHTML + "<option value=<% = xIdx %>><%=xIdx%></option>";
+        jHTML = jHTML + "<option value=<% = xIdx %>" + (xYearS == <% = xIdx %> ? " selected" : "") + "><%=xIdx%></option>";
 <%		
 	next
 %>
-		jHTML = jHTML + "</select> 年 ";
-		jHTML = jHTML + "<select name=selMonth_S size=1>";
+	jHTML = jHTML + "</select> 年 ";
+    jHTML = jHTML + "<select name=selMonth_S size=1>";
 <%
 	for xIdx = 1 to 12
 %>
-		jHTML = jHTML + "<option value=<% = cfZeroFmt(xIdx,2) %>><%=xIdx%></option>";
+		jHTML = jHTML + "<option value=<% = cfZeroFmt(xIdx,2) %>" + (xMonthS == <% = xIdx %> ? " selected" : "") + "><%=xIdx%></option>";
 <%
 	next
 %>
@@ -852,7 +867,7 @@ var jHTML;
 <%
 	for xIdx = 1 to 31
 %>
-		jHTML = jHTML + "<option value=<% = cfZeroFmt(xIdx,2) %>><%=xIdx%></option>";
+		jHTML = jHTML + "<option value=<% = cfZeroFmt(xIdx,2) %>" + (xDayS == <% = xIdx %> ? " selected" : "") + "><%=xIdx%></option>";
 <%
 	next
 %>
@@ -860,18 +875,18 @@ var jHTML;
 	}
 		jHTML = jHTML + "<select name=selYear_E size=1>";
 <%	'To月度
-	for xIdx = cint(Datepart("yyyy",apstrDateFrom)) - 2 to cint(Datepart("yyyy",apstrDateFrom))	
+    for xIdx = cint(Datepart("yyyy",apstrDateFrom)) - 2 to cint(Datepart("yyyy",apstrDateFrom))  
 %>
-		jHTML = jHTML + "<option value=<% = xIdx %>><%=xIdx%></option>";
+		jHTML = jHTML + "<option value=<% = xIdx %>" + (xYearE == <% = xIdx %> ? " selected" : "") + "><%=xIdx%></option>";
 <%		
 	next
 %>
 		jHTML = jHTML + "</select> 年 ";
 		jHTML = jHTML + "<select name=selMonth_E size=1>";
 <%
-	for xIdx = 1 to 12
+	for xIdx = 1 to 12  
 %>
-		jHTML = jHTML + "<option value=<% = cfZeroFmt(xIdx,2) %>><%=xIdx%></option>";
+		jHTML = jHTML + "<option value=<% = cfZeroFmt(xIdx,2) %>" + (xMonthE == <% = xIdx %> ? " selected" : "") + "><%=xIdx%></option>";
 <%
 	next
 %>
@@ -883,7 +898,7 @@ var jHTML;
 <%
 	for xIdx = 1 to 31
 %>
-		jHTML = jHTML + "<option value=<% = cfZeroFmt(xIdx,2) %>><%=xIdx%></option>";
+		jHTML = jHTML + "<option value=<% = cfZeroFmt(xIdx,2) %>" + (xDayE == <% = xIdx %> ? " selected" : "") + "><%=xIdx%></option>";
 <%
 	next
 %>
