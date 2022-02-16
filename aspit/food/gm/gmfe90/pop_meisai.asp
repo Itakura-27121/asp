@@ -414,9 +414,22 @@ Dim xValue
 			xSql = "SELECT ﾁﾗｼ識別番号 FROM M_販促ﾁﾗｼ WHERE 企業CD=" & aglngKigyoCd & " AND ﾁﾗｼ識別番号=" & Trim(clng(Request("hidSikibetuCD" & xIdx)))
 			select case agintSetteiTaisyoSyoki
 			case 0	'業態→他店舗の場合、業態で同じﾁﾗｼ識別番号があるとNG
-				xSql = xSql & " AND 店舗CD=0"
+				select case agintSetteiTaisyo
+				case 1
+					xSql = xSql & " AND ((業態CD=0 AND 店舗CD=0) OR (業態CD<>0 AND 店舗CD=0))"
+				case 2
+					xSql = xSql & " AND ((業態CD=0 AND 店舗CD=0) OR (業態CD=0 AND 店舗CD<>0))"				
+				end select
+			case 1
+				xSql = xSql & " AND ((業態CD=0 AND 店舗CD=0) OR (業態CD<>0 AND 店舗CD=0))"
 			case 2
-				'全店からは、同じﾁﾗｼ識別番号がある時点でNG
+				'全店からは、複写先の設定対象に応じて変更する
+				select case agintSetteiTaisyo
+				case 0
+					xSql = xSql & " AND ((業態CD=0 AND 店舗CD=0) OR (業態CD=0 AND 店舗CD<>0))" 
+				case 1
+					xSql = xSql & " AND ((業態CD=0 AND 店舗CD=0) OR (業態CD<>0 AND 店舗CD=0))"
+				end select
 			end select
 			select case cfGetSearchData(xSql,xValue,false)
 			case SQL_NG
@@ -434,6 +447,14 @@ Dim xValue
 		 '*既にマスタに同識別番号が存在した場合
 			xSql = "SELECT ﾁﾗｼ識別番号 FROM M_販促ﾁﾗｼ WHERE 企業CD=" & aglngKigyoCd
 			xSql = xSql & " AND (ﾁﾗｼ識別番号=" & Trim(clng(Request("hidSikibetuCD" & xIdx))) & " AND ﾁﾗｼ識別番号<>" & aglngSikibetuCd & ")"
+			select case agintSetteiTaisyo
+			case 0
+			
+			case 1
+				xSql = xSql & "	AND ((業態CD=0 AND 店舗CD=0) OR (業態CD<>0 AND 店舗CD=0))"		
+			case 2
+			
+			end select
 			select case cfGetSearchData(xSql,xValue,false)
 			case SQL_NG
 				call csOutputLogTxt(Err.Number,"afWKUpdate(pop_meisai.asp):" & Err.Description & "【SQL】" & xSql, "Error", "gmfe90")
@@ -644,7 +665,7 @@ Dim xExistFlg
 	  '**ｷｬﾝﾍﾟｰﾝ商品
 		if xExistFlg = 1 then
 			'複写元でない場合のみ、ｷｬﾝﾍﾟｰﾝ商品の複写処理を実行
-			if clng(aglngGyotaiCD) = clng(xTempData(0,xIdx)) and clng(aglngTenpoCD) = clng(xTempData(1,xIdx)) then
+			if clng(aglngGyotaiCD) = clng(xTempData(0,xIdx)) and clng(aglngTenpoCD) = clng(xTempData(1,xIdx)) and clng(xTempData(4,xIdx)) = clng(aglngSikibetuCd) then
 			else
 				'既にｷｬﾝﾍﾟｰﾝ商品ある場合はいったんDelete
 				xSql = "DELETE FROM M_ｷｬﾝﾍﾟｰﾝ"
@@ -881,7 +902,7 @@ Dim agintDate_E					'終了日付(日)
 	<% for xIdx = 0 to aglngTotalWorkData-1 %>
 	<tr BGCOLOR="<% = MASTER_TABLE_FIELD %>">
 		<td width="50px" align="center" rowspan="2">
-			<input type="button" name="delete<%=xIdx%>" value="削除" onclick="afClkDeleteBtn(<%=agstrGetWorkData(0,xIdx)%>)">
+			<input type="button" name="delete<%=xIdx%>" value="削除" onclick="if (afChkFKakunin(<%=aglngTotalWorkData%>)){afClkDeleteBtn(<%=agstrGetWorkData(0,xIdx)%>)}">
 		</td>
 		<td WIDTH="60px" ALIGN="right" rowspan="2">
 			<%=agstrGetWorkData(0,xIdx)%>&nbsp;
@@ -1060,7 +1081,7 @@ Dim agintDate_E					'終了日付(日)
 	<tr>
 		<td width="85%" align="right">
 		<input type="button" value="登録" style="HEIGHT: 25px; WIDTH:100px" 
-				onclick="if (afChkFKakunin(<%=aglngTotalWorkData%>)){frmMeisai.submit();}" id="button1" name="button1">
+				onclick="if (afChkFKakunin(<%=Trim(clng(Request("hidDataCnt")))%>-1)){frmMeisai.submit();}" id="button1" name="button1">
 		</td>
 		<td align="center">
 		<input type="reset" value="入力リセット" style="HEIGHT: 25px; WIDTH:100px" id="reset1" name="reset1">
@@ -1095,7 +1116,7 @@ Dim agintDate_E					'終了日付(日)
 		<% 'xIdx = xIdx3 %>
 	<tr BGCOLOR="<% = MASTER_TABLE_FIELD %>">
 		<td width="50px" align="center" rowspan="2">
-			<input type="button" name="delete<%=xIdx%>" value="削除" onclick="afClkDeleteBtn(<%=Trim(clng(Request("hidGTCd" & xIdx3)))%>)">
+			<input type="button" name="delete<%=xIdx%>" value="削除" onclick="if (afChkFKakunin(<%=Trim(clng(Request("hidDataCnt")))%>-1)){afClkDeleteBtn(<%=Trim(clng(Request("hidGTCd" & xIdx3)))%>)}">
 		</td>
 		<td WIDTH="60px" ALIGN="right" rowspan="2">
 			<%=Trim(clng(Request("hidGTCd" & xIdx3)))%>&nbsp;
@@ -1205,14 +1226,14 @@ Dim agintDate_E					'終了日付(日)
 		</td>
 		<td WIDTH="170px">
 			<%	'優先順位9999の場合はNull表示
-				if clng(Request("hidOrderby" & xIdx3)) = "9999" then
+				if Request("hidOrderby" & xIdx3) = "9999" then
 					xOrderby = ""
 				else
-					xOrderby = clng(Request("hidOrderby" & xIdx3))
+					xOrderby = Request("hidOrderby" & xIdx3)
 				end if
 			%>
 			<input type="text" name="txtOrderby<%=xIdx%>" value="<%=xOrderby%>" size="12" maxlength="4" onchange="hidOrderby<%=xIdx%>.value=this.value" style="text-align:right;">
-			<input type="hidden" name="hidOrderby<%=xIdx%>" value="<%=clng(Request("hidOrderby" & xIdx3))%>">			
+			<input type="hidden" name="hidOrderby<%=xIdx%>" value="<%=Request("hidOrderby" & xIdx3)%>">			
 		</td>
 	</tr>
 	<% end if %>

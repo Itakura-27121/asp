@@ -247,6 +247,7 @@ Sub asMain()
 				<td align="center">
 				<p><center><font color="red"><strong>以下の内容を削除しますか？</strong></font></center>
 				<form action="meisai.asp" method="post" name="frmKakunin" target="fraMeisai">
+				<p><center><font color="red"><strong>※当チラシに連携済みのキャンペーン商品、クーポンも同時に削除されます。</strong></font></center>
 				<input type="hidden" name="hidPhase" value="5">
 					
 		<%
@@ -470,9 +471,6 @@ Dim xIdx
 		<td align="center">
 			<input type="submit" value="戻る" style="HEIGHT: 25px; WIDTH: 110px" id="button2" name="button2"></td>
 	</table>
-	<% if agstrButtonname = "削除" then %>
-	<p><center><font color="red"><strong>※当ちらしに連携済みのキャンペーン商品、クーポンも同時に削除されます。</strong></font></center>
-	<% end if %>
 	</form></td></tr>
 	</table>
 	</body>
