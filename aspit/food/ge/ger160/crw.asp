@@ -18,6 +18,7 @@ Dim agstrErrMD
 '*  備考        :
 '*  更新履歴    : 2007/12/05 Rev7.12.10 新規作成 by 安倍
 '*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
+'*  　　　　    : Rev 22.2.17 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090） by 西野
 '************************************************************************
 %>
 <%
@@ -406,7 +407,7 @@ Dim xShainCd
 				' PAの場合
 				xSql = xSql & " and M_社員.社員区分 in (1, 2) "
 		End Select
-	
+	    xSql = xSql & " order by E_人員配置F.社員CD "
 		Select Case cfMkArraySearchData(xSql, xHaichiCnt, xHaichiData, false)
 		Case SQL_NG
 			Call csOutputLogTxt(err.number, "afCheckHaichiTable(crw.asp):" & err.Description & "【SQL】" & xSql, "Error","ger160")
