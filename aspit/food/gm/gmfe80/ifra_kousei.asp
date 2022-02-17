@@ -702,7 +702,7 @@ function onClickSetteiButton(vNumber,xKoumokuNm2,xKoumokuNm3,xKoumokuNm4) {
 -->
 </script>
 <html>
-	<body bgcolor="<%=MASTER_TABLE_FIELD%>" onload="asHeightSet();<%if agintPhase = 0 or agintPhase = 1 then%>parent.asSetMenu('<%=agstrMenuCdSub%>');<%end if%><%if agintPhase = 4 then%>asSetSubMenu(<%=agintSubMenuCnt%>,'<%=agstrSubMenuData%>','<%=agstrSubMenuDataNum%>','<%=Request("hidSubMenuNum")%>','<%=Request("hidSubMenuAllCnt")%>');<%end if%>asCopyDataSet('<%=Request("strCopy")%>');">
+	<body style="width:max-content;" bgcolor="<%=MASTER_TABLE_FIELD%>" onload="asHeightSet();<%if agintPhase = 0 or agintPhase = 1 then%>parent.asSetMenu('<%=agstrMenuCdSub%>');<%end if%><%if agintPhase = 4 then%>asSetSubMenu(<%=agintSubMenuCnt%>,'<%=agstrSubMenuData%>','<%=agstrSubMenuDataNum%>','<%=Request("hidSubMenuNum")%>','<%=Request("hidSubMenuAllCnt")%>');<%end if%>asCopyDataSet('<%=Request("strCopy")%>');">
 	<table ALIGN="left" BORDER="1" CELLSPACING="0" CELLPADDING="1" bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>" bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
         <% if agintCount1 = 0 and agintCount2 = 0 then %>
 			<input type="hidden" name="hidSetteiCd10" id="hidSetteiCd10" value="">

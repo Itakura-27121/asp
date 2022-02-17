@@ -1538,7 +1538,7 @@ Dim apstrEnable
 			<INPUT type="hidden" name="hidPhase" value="<%=agintPhase%>">
 			<table WIDTH="725px" ALIGN="center" BORDER="1" CELLSPACING="0" CELLPADDING="1" bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>" bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
 			<tr HEIGHT="26px">
-				<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">“∆≠∞CD</font></td>
+				<td width="118px;" bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">“∆≠∞CD</font></td>
 				<td noWrap bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">&nbsp;<label id="lblMenu"></label>
 					<input type="hidden" name="txtMenuCd" value="<%=agintMenuCd%>"></td></tr>
 <%
@@ -1698,7 +1698,7 @@ xListTaxSelectBox(1, 1) = "ïWèÄ"
     
 %>
 	<tr HEIGHT="26px">
-		<td bgcolor="<% = MASTER_TABLE_TITLE %>" WIDTH="100px"><font color="white">“∆≠∞ñºèÃ</font></td>
+		<td bgcolor="<% = MASTER_TABLE_TITLE %>" WIDTH="114px"><font color="white">“∆≠∞ñºèÃ</font></td>
 		<td NOWRAP bgcolor="<% = MASTER_TABLE_FIELD %>">
 		   <INPUT type="text" name="txtMenuNm" value="<%=agstrMenuNm%>" style="HEIGHT: 22px; WIDTH: 550px" maxlength="<%=NAME_MAXLENGTH%>">
 		</td>
