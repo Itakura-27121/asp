@@ -284,7 +284,7 @@ var xColomn;
 				<% = agstrMenu(4,xIdx) %>
 				</td>
 				<td NOWRAP bgcolor="<% = MASTER_TABLE_SUBFIELD %>" align="center" width="100px">
-				<input type="button" name="btnSettei0" value="全選択" style="HEIGHT: 20px; WIDTH: 80px" onclick="asSelect(1,<%=agstrMenu(3,xIdx)%>)">
+				<input type="button" name="btnSettei0" value="全選択" style="HEIGHT: 20px; WIDTH: 80px" onclick="asSelect(1,<%=agstrMenu(3,xIdx)%>)"><br />
 				<input type="button" name="btnSettei1" value="全選択解除" style="HEIGHT: 20px; WIDTH: 80px" onclick="asSelect(0,<%=agstrMenu(3,xIdx)%>)">
 				</td>
 			</tr>
