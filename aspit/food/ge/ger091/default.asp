@@ -1,4 +1,5 @@
 <%@ Language=VBScript %><% Option Explicit %>
+<!-- Revision 22.2.17 -->
 <%
 '************************************************************************
 '*  ファイル名　  : default.asp
@@ -6,7 +7,7 @@
 '*  機能概要　　　: 初期画面を表示
 '*  備考　　　　　:
 '*  更新履歴　	  : 2010/04/06 Rev 10.4.6 新規作成  by tamura
-'*          　    : 
+'*  　　　　      : Rev 22.2.17 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090） by 西野
 '************************************************************************
 %>
 <%
@@ -15,7 +16,6 @@
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
-<!-- Revision 10.4.6 -->
 	<html>
 	<head>
 	<meta HTTP-EQUIV="Content-Type" content="text/html; charset=x-sjis">
@@ -42,9 +42,9 @@ Sub asMain()
 	call csCheckUseFunction(SESSION("PROCID"))
 	%>	
 	<frameset cols="*" rows="218px,*" frameborder="YES" border="1" framespacing="1" >
-	<frameset cols="*,420px,110px" rows="*" frameborder="YES" border="1" framespacing="1" >
+	<frameset cols="*,430px,110px" rows="*" frameborder="YES" border="1" framespacing="1" >
 		<frame name="fraTitle" src="../ger090/title.asp" target="main" scrolling="no"  marginheight="5px" marginwidth="5px">
-		<frame name="fraList" src="../ger090/list.asp" target="main" scrolling="auto" marginheight="5px" marginwidth="5px">
+		<frame name="fraList" src="../ger090/list.asp" target="main" scrolling="no" marginheight="5px" marginwidth="5px">
 		<frame name="fraCommand" src="../ger090/command.asp" target="main" scrolling="no" marginheight="15px" marginwidth="5px">
 	</frameset>
 		<frame name="main" src="../null.asp" scrolling="no">
