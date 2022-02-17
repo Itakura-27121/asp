@@ -581,7 +581,7 @@ Dim agintPageSosu	'ページ総数
 			<font color="white">件数：</font>
 			<font color="white"><strong><% = aglngTotalData %></strong></font>
 			<font color="white">件（
-				<select name="selPage" style="HEIGHT: 22px; WIDTH: 40px" onchange="MovePage(this.value);">
+				<select name="selPage" style="HEIGHT: 22px; WIDTH: 55px" onchange="MovePage(this.value);">
 				<% for xIdx=1 to agintPageSosu %>
 					<% if (xIdx = cint(agintPage)) then %>
 						<option value="<%=xIdx%>" selected><%=xIdx%></option>
