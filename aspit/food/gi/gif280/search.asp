@@ -601,10 +601,11 @@ Dim xIdx
 					<br>
 					<input type="button" align="center" value="“X•ÜŒŸõ" style="HEIGHT: 23px; WIDTH: 80px" name="btnSearchTenpo" onclick="csOpenTenpoSubWinS_multiChk('frmSearch.selTenpo',<%=aplngKigyoCd%>,'<%=apstrStartDate%>',0,0,'','undefined',4)">
 <%
+'SVR‚ÌŽž“®ì‚ª‚¨‚©‚µ‚¢ê‡‚ ‚èBŽb’è‘Î‰žB
 		else
 %>	
 					<br>
-					<input type="button" align="center" value="“X•ÜŒŸõ" style="HEIGHT: 23px; WIDTH: 80px" name="btnSearchTenpo" onclick="csOpenTenpoSubWinS_multiChk('frmSearch.selTenpo',<%=aplngKigyoCd%>,'<%=apstrStartDate%>',0,3,'','undefined',12)">
+					<input type="button" align="center" value="“X•ÜŒŸõ" style="HEIGHT: 23px; WIDTH: 80px" name="btnSearchTenpo" onclick="csOpenTenpoSubWinS_multiChk('frmSearch.selTenpo',<%=aplngKigyoCd%>,'<%=apstrStartDate%>',0,3,'','undefined',4)">
 <%
 		end if
 '2009/06/15:ADD-end by katahira
