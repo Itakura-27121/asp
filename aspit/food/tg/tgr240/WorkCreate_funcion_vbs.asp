@@ -12,7 +12,8 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 15.3.6 新在庫棚卸管理システム対応 新規作成 by 森川
 '*              : Rev 15.4.3 レスポンス対応(ワーク作成処理を分割) by 福岡
 '*              : Rev 15.9.2 実棚未入力の食材を集計値に含まない条件の場合も理論値で集計表示される不具合対応 by 高木
-'*              : Rev 18.2.28 No.18_007 棚卸集計表のタイムアウトエラー改善(s-825) by 西野 
+'*              : Rev 18.2.28 No.18_007 棚卸集計表のタイムアウトエラー改善(s-825) by 西野
+'*              : Rev 22.2.18  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
 '************************************************************************
 '■変数宣言（ワーク作成時に使用）
 'キー項目判断用
@@ -41,6 +42,7 @@ Dim apTempTankaCalcKubun_2      '単価計算区分2
 Dim apTempShimeYM               '締年月
 Dim apTempKeihiCheckKubun       '経費科目在庫計上区分
 Dim apTempTheoreticalValueKubun '棚卸理論値使用区分
+Dim apTempTankaCalcKubun_Han    '単価計算区分_半製品
 
 Dim OwnKigyoThisTanaoroshidate  '自企業今回棚卸日（SVRログイン時に使用）
 	
@@ -134,14 +136,15 @@ Function afMake_WorkData()
         Exit Function
     End If
     For xKigyoDataIdx = 0 To UBound(xKigyoData,2)
-        apTempKigyoCd            = cfTryCLng(xKigyoData(0,xKigyoDataIdx),0)
-        apTempKessanDay          = cfTryCInt(xKigyoData(1,xKigyoDataIdx),99)
-        apTempGatsudoFlg         = cfTryCInt(xKigyoData(2,xKigyoDataIdx),0)
-        apTempTankaCalcKubun     = cfTryCInt(xKigyoData(3,xKigyoDataIdx),P_CON_TANKA_CALC_LAST_SHIIRE)
-        apTempTankaCalcKubun_2   = cfTryCInt(xKigyoData(4,xKigyoDataIdx),P_CON_TANKA_CALC_2_BUMON)
-        apTempShimeYM            = cfTryCStr(xKigyoData(5,xKigyoDataIdx))
-        apTempKeihiCheckKubun    = cfTryCInt(xKigyoData(6,xKigyoDataIdx),0)
+        apTempKigyoCd               = cfTryCLng(xKigyoData(0,xKigyoDataIdx),0)
+        apTempKessanDay             = cfTryCInt(xKigyoData(1,xKigyoDataIdx),99)
+        apTempGatsudoFlg            = cfTryCInt(xKigyoData(2,xKigyoDataIdx),0)
+        apTempTankaCalcKubun        = cfTryCInt(xKigyoData(3,xKigyoDataIdx),P_CON_TANKA_CALC_LAST_SHIIRE)
+        apTempTankaCalcKubun_2      = cfTryCInt(xKigyoData(4,xKigyoDataIdx),P_CON_TANKA_CALC_2_BUMON)
+        apTempShimeYM               = cfTryCStr(xKigyoData(5,xKigyoDataIdx))
+        apTempKeihiCheckKubun       = cfTryCInt(xKigyoData(6,xKigyoDataIdx),0)
         apTempTheoreticalValueKubun = cfTryCInt(xKigyoData(7,xKigyoDataIdx),0)
+        apTempTankaCalcKubun_Han    = cfTryCInt(xKigyoData(8,xKigyoDataIdx),P_CON_TANKA_CALC_KUBUN_HAN_NORMAL)
         
         If apTempShimeYM = "" Then
         '締年月が空の場合はエラーとする
@@ -179,7 +182,7 @@ Function afMake_WorkData()
         '----------------------------------------------
         'ワーク登録
         '----------------------------------------------
-        If Not afCreateSVGWorkTanaoroshiShukeihyo(apTempKigyoCd, apTempKessanDay, apTempGatsudoFlg, apTempShimeYM, apTempTankaCalcKubun, apTempKeihiCheckKubun) Then
+        If Not afCreateSVGWorkTanaoroshiShukeihyo(apTempKigyoCd, apTempKessanDay, apTempGatsudoFlg, apTempShimeYM, apTempTankaCalcKubun, apTempKeihiCheckKubun, apTempTankaCalcKubun_Han) Then
             Exit Function
         End If
         
@@ -234,6 +237,7 @@ Function afGet_KigyoZaikoData(ByRef rKigyoData())
 	xSql = xSql & ",[M_在庫ｺﾝﾄﾛｰﾙ].[締年月]"
 	xSql = xSql & ",[M_在庫ｺﾝﾄﾛｰﾙ].[経費科目在庫計上区分]"
 	xSql = xSql & ",[M_在庫ｺﾝﾄﾛｰﾙ].[棚卸理論値使用区分]"
+	xSql = xSql & ",[M_在庫ｺﾝﾄﾛｰﾙ].[単価計算区分_半製品]"
 	xSql = xSql & " FROM [M_企業] WITH(NOLOCK)"
 	xSql = xSql & " INNER JOIN [M_在庫ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
 	xSql = xSql & " ON [M_在庫ｺﾝﾄﾛｰﾙ].[企業CD] = [M_企業].[企業CD]"
@@ -317,23 +321,19 @@ Function afGet_TenpoData(ByVal vlngSelKigyo, ByRef rTenpoData())
 End Function
 
 Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanDay, ByVal vintGatsudoFlg, _
-                                             ByVal vstrShimeYM, ByVal vintTankaCalcKubun, ByVal vintKeihiCheckKubun)
+                                             ByVal vstrShimeYM, ByVal vintTankaCalcKubun, ByVal vintKeihiCheckKubun, vintTankaCalcKubun_Han)
 '************************************************************************
 '*  関数名      : Function afCreateSVGWorkTanaoroshiShukeihyo
 '*  機能概要    : [SVG_棚卸集計表2014]作成
-'*  引数        : ByVal vlngKigyoCd        : 企業CD(IN)
-'*              : ByVal vintKessanDay      : 決算日(IN)
-'*              : ByVal vintGatsudoFlg     : 月度フラグ(IN)
-'*              : ByVal vstrShimeYM        : 締年月(IN)
-'*              : ByVal vintTankaCalcKubun : 単価計算区分(IN)
-'*              : ByVal vintKeihiCheckKubun: 経費科目在庫計上区分(IN)
+'*  引数        : ByVal vlngKigyoCd            : 企業CD(IN)
+'*              : ByVal vintKessanDay          : 決算日(IN)
+'*              : ByVal vintGatsudoFlg         : 月度フラグ(IN)
+'*              : ByVal vstrShimeYM            : 締年月(IN)
+'*              : ByVal vintTankaCalcKubun     : 単価計算区分(IN)
+'*              : ByVal vintKeihiCheckKubun    : 経費科目在庫計上区分(IN)
+'*              : ByVal vintTankaCalcKubun_Han : 単価計算区分_半製品(IN)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : 
-'*  更新履歴    : Rev 14.8.6 新規作成 by森川
-'*              : Rev 15.3.6 新在庫棚卸管理システム対応 新規作成 by 森川
-'*              : Rev 15.4.3 レスポンス対応(ワーク作成処理を分割) by 福岡
-'*              : Rev 18.2.28 No.18_007 棚卸集計表のタイムアウトエラー改善(s-825) by 西野 
-'*              : Rev 21.10.27 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -1103,7 +1103,17 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrRefColumn = xstrRefColumn & ",MAX(TBL_今回棚卸.[理論値ﾌﾗｸﾞ]) AS 理論値ﾌﾗｸﾞ"
 	xstrJoinOn = ""
 	xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
-	xstrJoinOn = xstrJoinOn & afCreate_TanaoroshiInfoSubQuery(vlngKigyoCd, apdateThisTanaoroshiDate, xThisTanaGatsudo, xLastShimeDate, vintTankaCalcKubun, xblnTheoreticalValueFlg, xParameterList)
+	If (vintTankaCalcKubun <> P_CON_TANKA_CALC_MASTER) And (vintTankaCalcKubun_Han = P_CON_TANKA_CALC_KUBUN_HAN_MASTER) Then
+		'通常食材と半製品の単価計算区分は一致しない ⇒ 別々に取得してUNION
+		'①通常食材分
+		xstrJoinOn = xstrJoinOn & afCreate_TanaoroshiInfoSubQuery(vlngKigyoCd, apdateThisTanaoroshiDate, xThisTanaGatsudo, xLastShimeDate, vintTankaCalcKubun, xblnTheoreticalValueFlg, "0", xParameterList)
+		xstrJoinOn = xstrJoinOn & " UNION ALL "
+		'②半製品分
+		xstrJoinOn = xstrJoinOn & afCreate_TanaoroshiInfoSubQuery(vlngKigyoCd, apdateThisTanaoroshiDate, xThisTanaGatsudo, xLastShimeDate, P_CON_TANKA_CALC_MASTER, xblnTheoreticalValueFlg, "1", xParameterList)
+	Else
+		'食材と半製品の単価計算区分は一致する ⇒ 一括で取得
+		xstrJoinOn = xstrJoinOn & afCreate_TanaoroshiInfoSubQuery(vlngKigyoCd, apdateThisTanaoroshiDate, xThisTanaGatsudo, xLastShimeDate, vintTankaCalcKubun, xblnTheoreticalValueFlg, "", xParameterList)
+	End If
 	xstrJoinOn = xstrJoinOn & " ) AS TBL_今回棚卸"
 	xstrJoinOn = xstrJoinOn & " ON  [SVG_棚卸集計表2014].[企業CD] = TBL_今回棚卸.[企業CD]"
 	If (apblnIsKey_Tenpo) Then
@@ -1135,7 +1145,17 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrRefColumn = xstrRefColumn & ",MAX(TBL_前回棚卸.[理論値ﾌﾗｸﾞ]) AS 理論値ﾌﾗｸﾞ"
 	xstrJoinOn = ""
 	xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
-	xstrJoinOn = xstrJoinOn & afCreate_TanaoroshiInfoSubQuery(vlngKigyoCd, apdatePrevTanaoroshiDate, xPrevTanaGatsudo, xLastShimeDate, vintTankaCalcKubun, xblnTheoreticalValueFlg, xParameterList)
+	If (vintTankaCalcKubun <> P_CON_TANKA_CALC_MASTER) And (vintTankaCalcKubun_Han = P_CON_TANKA_CALC_KUBUN_HAN_MASTER) Then
+		'通常食材と半製品の単価計算区分は一致しない ⇒ 別々に取得してUNION
+		'①通常食材分
+		xstrJoinOn = xstrJoinOn & afCreate_TanaoroshiInfoSubQuery(vlngKigyoCd, apdatePrevTanaoroshiDate, xPrevTanaGatsudo, xLastShimeDate, vintTankaCalcKubun, xblnTheoreticalValueFlg, "0", xParameterList)
+		xstrJoinOn = xstrJoinOn & " UNION ALL "
+		'②半製品分
+		xstrJoinOn = xstrJoinOn & afCreate_TanaoroshiInfoSubQuery(vlngKigyoCd, apdatePrevTanaoroshiDate, xPrevTanaGatsudo, xLastShimeDate, P_CON_TANKA_CALC_MASTER, xblnTheoreticalValueFlg, "1", xParameterList)
+	Else
+		'食材と半製品の単価計算区分は一致する ⇒ 一括で取得
+		xstrJoinOn = xstrJoinOn & afCreate_TanaoroshiInfoSubQuery(vlngKigyoCd, apdatePrevTanaoroshiDate, xPrevTanaGatsudo, xLastShimeDate, vintTankaCalcKubun, xblnTheoreticalValueFlg, "", xParameterList)
+	End If
 	xstrJoinOn = xstrJoinOn & " ) AS TBL_前回棚卸"
 	xstrJoinOn = xstrJoinOn & " ON  [SVG_棚卸集計表2014].[企業CD] = TBL_前回棚卸.[企業CD]"
 	If (apblnIsKey_Tenpo) Then
@@ -1168,9 +1188,20 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	    xstrRefColumn = xstrRefColumn & ",MAX(TBL_前々回棚卸.[理論値ﾌﾗｸﾞ]) AS 理論値ﾌﾗｸﾞ"
 	    xstrJoinOn = ""
 	    xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
-        xstrJoinOn = xstrJoinOn & afCreate_TanaoroshiInfoSubQuery(vlngKigyoCd, apdatePrev_PrevTanaoroshidate, xPrev_PrevTanaGatsudo, xLastShimeDate, vintTankaCalcKubun, xblnTheoreticalValueFlg, xParameterList)
-        xstrJoinOn = xstrJoinOn & " ) AS TBL_前々回棚卸"
-	    xstrJoinOn = xstrJoinOn & " ON  [SVG_棚卸集計表2014].[企業CD] = TBL_前々回棚卸.[企業CD]"
+	    
+		If (vintTankaCalcKubun <> P_CON_TANKA_CALC_MASTER) And (vintTankaCalcKubun_Han = P_CON_TANKA_CALC_KUBUN_HAN_MASTER) Then
+			'通常食材と半製品の単価計算区分は一致しない ⇒ 別々に取得してUNION
+			'①通常食材分
+			xstrJoinOn = xstrJoinOn & afCreate_TanaoroshiInfoSubQuery(vlngKigyoCd, apdatePrev_PrevTanaoroshidate, xPrev_PrevTanaGatsudo, xLastShimeDate, vintTankaCalcKubun, xblnTheoreticalValueFlg, "0", xParameterList)
+			xstrJoinOn = xstrJoinOn & " UNION ALL "
+			'②半製品分
+			xstrJoinOn = xstrJoinOn & afCreate_TanaoroshiInfoSubQuery(vlngKigyoCd, apdatePrev_PrevTanaoroshidate, xPrev_PrevTanaGatsudo, xLastShimeDate, P_CON_TANKA_CALC_MASTER, xblnTheoreticalValueFlg, "1", xParameterList)
+		Else
+			'食材と半製品の単価計算区分は一致する ⇒ 一括で取得
+			xstrJoinOn = xstrJoinOn & afCreate_TanaoroshiInfoSubQuery(vlngKigyoCd, apdatePrev_PrevTanaoroshidate, xPrev_PrevTanaGatsudo, xLastShimeDate, vintTankaCalcKubun, xblnTheoreticalValueFlg, "", xParameterList)
+		End If
+		xstrJoinOn = xstrJoinOn & " ) AS TBL_前々回棚卸"
+		xstrJoinOn = xstrJoinOn & " ON  [SVG_棚卸集計表2014].[企業CD] = TBL_前々回棚卸.[企業CD]"
     	If (apblnIsKey_Tenpo) Then
             xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[店舗CD] = TBL_前々回棚卸.[店舗CD]"
         End If
@@ -2184,7 +2215,7 @@ Function afUpdate_TanaoroshiSum()
 	
 End Function
 
-Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshiDate, ByVal vstrTanaoroshiGatsudo, ByVal vstrLastShimeDate, ByVal vintTankaCalcKubun, ByVal vblnTheoreticalValueFlg, ByRef rParameterList)
+Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshiDate, ByVal vstrTanaoroshiGatsudo, ByVal vstrLastShimeDate, ByVal vintTankaCalcKubun, ByVal vblnTheoreticalValueFlg, ByVal vstrHanseihinKubun, ByRef rParameterList)
 '************************************************************************
 '*  関数名      : Function afCreate_TanaoroshiInfoSubQuery() 
 '*  機能概要    : 棚卸情報のｻﾌﾞｸｴﾘを作成する
@@ -2194,15 +2225,10 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
 '*              : ByVal vstrLastShimeDate       : 最終在庫締日(IN)
 '*              : ByVal vintTankaCalcKubun      : 単価計算区分(IN)
 '*              : ByVal vblnTheoreticalValueFlg : 理論在庫使用ﾌﾗｸﾞ(棚卸データが無ければ理論在庫数を使用する)(IN)
+'*              : ByVal vstrHanseihinKubun      : 半製品区分(IN)
 '*              : ByRef rParameterList          : パラメータリスト(OUT)
-'*  戻り値　　	: 無し
+'*  戻り値      : 無し
 '*  備考        :
-'*  更新履歴　  : Rev 14.8.6 新規作成 by 森川
-'*              : Rev 14.10.24 ログインユーザーがアメイズの場合、月別総平均単価の計算方法をアメイズ仕様に変更 by 佐藤
-'*              : Rev 15.3.6 新在庫棚卸管理システム対応 新規作成 by 森川
-'*              : Rev 15.4.3 レスポンス対応(ワーク作成処理を分割) by 福岡
-'*              : Rev 15.9.2 実棚未入力の食材を集計値に含まない条件の場合も理論値で集計表示される不具合対応 by 高木
-'*              : Rev 18.2.28 No.18_007 棚卸集計表のタイムアウトエラー改善(s-825) by 西野 
 '************************************************************************
     Dim xSql
     Dim xTemp
@@ -2519,9 +2545,15 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
     xSql = xSql & " WHERE TEMP_在庫.[企業CD] = ?"
     Call rParameterList.AddNumeric(vlngKigyoCd, 8, 0)
     
+	Select Case vstrHanseihinKubun
+		Case "0"
+			xSql = xSql & " AND TEMP_企業食材.半製品区分 = 0"
+		Case "1"
+			xSql = xSql & " AND WK_食材マスタ単価.半製品区分 = 1"
+	End Select
+    
     afCreate_TanaoroshiInfoSubQuery = xSql
     
-
 End Function
 
 Function afCreate_OrderBySQL(ByVal vintKey1, ByVal vintKey2, ByVal vintKey3)

@@ -8,7 +8,8 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 14.8.6 新規作成 by森川
 '*              : Rev 14.10.24 ログインユーザーがアメイズの場合、月別総平均単価の計算方法をアメイズ仕様に変更 by 佐藤
 '*              : Rev 15.4.3 レスポンス対応(ワーク作成処理を分割) by 福岡
-'*              : Rev 18.2.28 No.18_007 棚卸集計表のタイムアウトエラー改善(s-825) by 西野 
+'*              : Rev 18.2.28 No.18_007 棚卸集計表のタイムアウトエラー改善(s-825) by 西野
+'*              : Rev 22.2.18  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
 '************************************************************************
 
 '【デバッグモードフラグ】
@@ -130,6 +131,10 @@ Const P_CON_TANKA_CALC_MASTER       = 2   'マスタ単価
 '単価計算区分2
 Const P_CON_TANKA_CALC_2_BUMON     = 0   '部門単位
 Const P_CON_TANKA_CALC_2_TENPO     = 1   '店舗単位
+
+'単価計算区分_半製品
+Const P_CON_TANKA_CALC_KUBUN_HAN_NORMAL = 1     '食材の設定に準拠する
+Const P_CON_TANKA_CALC_KUBUN_HAN_MASTER = 2     'マスタ単価
 
 '[G_出庫F].[出庫区分]
 Const P_CON_SHUKKO_KUBUN_URIAGE     = 0     '売上出庫
