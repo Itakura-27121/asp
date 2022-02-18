@@ -16,6 +16,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.8.5   検索実行時の件数取得不具合修正(help-4016) by 末永
 '*              : Rev 19.9.10 No.19_018  月末棚卸を行う際の未来日チェックに関する改修の件(s-958) by 田中(瑞)
 '*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
+'*              : Rev 22.2.18  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
 '************************************************************************
 
 Function afGetMessage(ByVal vErrorCode)
@@ -84,13 +85,6 @@ Function afGetZaikoCtl(ByVal vlngKigyo, ByRef robjZaikoCtl)
 '*              : G_CON_RESULT_CODE_NO_DATA          :データ無し
 '*              : G_CON_RESULT_CODE_NG_RETRY_POSSIBLE:異常時（リトライ可能）
 '*              : G_CON_RESULT_CODE_NG               :異常時
-'*  更新履歴    : Rev 15.2.4   No.14_045 新在庫棚卸管理システム 新規作成 by 吉村
-'*              : Rev 15.9.15  No.15_050 エラー検知、操作ログ取得 新API対応 by 吉村
-'*              : Rev 16.4.26  No.16_009 棚卸入力検索条件(半製品）追加 『検索条件「半製品区分の「半製品のみ」非活性条件を追加』by 江崎
-'*              : Rev.16.6.3   No.16_007 ホンダ開発  by 末永
-'*              : Rev 16.10.3  DBタイムアウト対応 by 末永
-'*              : Rev 18.9.19 No.18_048  【ウオクニ様対応含】棚卸入力画面の発注分類表示制御(s-880) 新規作成 by 藤本
-'*              : Rev 19.9.10 No.19_018  月末棚卸を行う際の未来日チェックに関する改修の件(s-958) by 田中(瑞)
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -139,7 +133,8 @@ Function afGetZaikoCtl(ByVal vlngKigyo, ByRef robjZaikoCtl)
     xSql = xSql & ",[備考表示ﾌﾗｸﾞ]"                 '32
     xSql = xSql & ",[発注分類表示内容_使用ﾌﾗｸﾞ]"    '33
     xSql = xSql & ",[当月末棚卸未来日許可ﾌﾗｸﾞ]"     '34
-    xSql = xSql & ",CONVERT(nvarchar,SYSDATETIME(),111) AS 'SysDate'"     '35
+    xSql = xSql & ",[単価計算区分_半製品]"          '35
+    xSql = xSql & ",CONVERT(nvarchar,SYSDATETIME(),111) AS 'SysDate'"     '36
     xSql = xSql & " FROM [M_在庫ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
     If vlngKigyo > 0 Then
         xSql = xSql & " WHERE [企業CD] = ?"
@@ -160,42 +155,43 @@ Function afGetZaikoCtl(ByVal vlngKigyo, ByRef robjZaikoCtl)
     Case SQL_SUCCESS
         afGetZaikoCtl = True
         Set robjZaikoCtl = New ZaikoCtl
-        robjZaikoCtl.lngKigyo                   = CLng(xTempTbl(0,0))
-        robjZaikoCtl.strShimeYM                 = CStr(xTempTbl(1,0))
-        robjZaikoCtl.intTankaCalcKubun          = CLng(xTempTbl(2,0))
-        robjZaikoCtl.blnShowRironZaiko          = (CLng(xTempTbl(3,0)) = 1)
-        robjZaikoCtl.intWeekdayTanaKubun1       = CLng(xTempTbl(4,0))
-        robjZaikoCtl.intWeekdayTanaKubun2       = CLng(xTempTbl(5,0))
-        robjZaikoCtl.intWeekdayTanaKubun3       = CLng(xTempTbl(6,0))
-        robjZaikoCtl.intWeekdayTanaKubun4       = CLng(xTempTbl(7,0))
-        robjZaikoCtl.intWeekdayTanaKubun5       = CLng(xTempTbl(8,0))
-        robjZaikoCtl.intWeekdayTanaKubun6       = CLng(xTempTbl(9,0))
-        robjZaikoCtl.intWeekdayTanaKubun7       = CLng(xTempTbl(10,0))
-        robjZaikoCtl.intMonthEndTanaKubun       = CLng(xTempTbl(11,0))
-        robjZaikoCtl.intTanaDayDisplayKubun     = CLng(xTempTbl(12,0))
-        robjZaikoCtl.intTankaTaniUseKubun       = CLng(xTempTbl(13,0))
-        robjZaikoCtl.blnUseHacchuTani           = (CLng(xTempTbl(14,0)) = 1)
-        robjZaikoCtl.blnUseTanaoroshiTani       = (CLng(xTempTbl(15,0)) = 1)
-        robjZaikoCtl.blnUseChoriTani            = (CLng(xTempTbl(16,0)) = 1)
-        robjZaikoCtl.intBunruiBetsuTanaKubun    = CLng(xTempTbl(17,0))
-        robjZaikoCtl.intKeihiKamokuZaikoKeijouKubun = CLng(xTempTbl(18,0))
-        robjZaikoCtl.intTankaCalcKubunBT        = CLng(xTempTbl(19,0))
-        robjZaikoCtl.intTanaRironUseKubun       = CLng(xTempTbl(20,0))
-        robjZaikoCtl.intTanaCalenderUseKubun    = CLng(xTempTbl(21,0))
-        robjZaikoCtl.intTanaoroshiExecKubun     = CLng(xTempTbl(22,0))
-        robjZaikoCtl.intTankaCalcMonth          = CLng(xTempTbl(23,0))
-        robjZaikoCtl.intWeekTanaExecKubun       = CLng(xTempTbl(24,0))
-        robjZaikoCtl.intDefaultTanaDayKubun     = CLng(xTempTbl(25,0))
-        robjZaikoCtl.blnShowZenTanaAmount       = (CLng(xTempTbl(26,0)) = 1)
-        robjZaikoCtl.blnShowNyukoAmount         = (CLng(xTempTbl(27,0)) = 1)
-        robjZaikoCtl.blnShowShukkoAmount        = (CLng(xTempTbl(28,0)) = 1)
-        robjZaikoCtl.blnUseValidateWarning      = (CLng(xTempTbl(29,0)) = 1)
-        robjZaikoCtl.blnUseValidateError        = (CLng(xTempTbl(30,0)) = 1)
-        robjZaikoCtl.blnHanseihinControlFlg     = (CLng(xTempTbl(31,0)) = 1)
-        robjZaikoCtl.blnBikoDispFlg             = (CLng(xTempTbl(32,0)) = 1)
-        robjZaikoCtl.blnHacchuBunruiDispControlUse = (CLng(xTempTbl(33,0)) = 1)
+        robjZaikoCtl.lngKigyo                                = CLng(xTempTbl(0,0))
+        robjZaikoCtl.strShimeYM                              = CStr(xTempTbl(1,0))
+        robjZaikoCtl.intTankaCalcKubun                       = CLng(xTempTbl(2,0))
+        robjZaikoCtl.blnShowRironZaiko                       = (CLng(xTempTbl(3,0)) = 1)
+        robjZaikoCtl.intWeekdayTanaKubun1                    = CLng(xTempTbl(4,0))
+        robjZaikoCtl.intWeekdayTanaKubun2                    = CLng(xTempTbl(5,0))
+        robjZaikoCtl.intWeekdayTanaKubun3                    = CLng(xTempTbl(6,0))
+        robjZaikoCtl.intWeekdayTanaKubun4                    = CLng(xTempTbl(7,0))
+        robjZaikoCtl.intWeekdayTanaKubun5                    = CLng(xTempTbl(8,0))
+        robjZaikoCtl.intWeekdayTanaKubun6                    = CLng(xTempTbl(9,0))
+        robjZaikoCtl.intWeekdayTanaKubun7                    = CLng(xTempTbl(10,0))
+        robjZaikoCtl.intMonthEndTanaKubun                    = CLng(xTempTbl(11,0))
+        robjZaikoCtl.intTanaDayDisplayKubun                  = CLng(xTempTbl(12,0))
+        robjZaikoCtl.intTankaTaniUseKubun                    = CLng(xTempTbl(13,0))
+        robjZaikoCtl.blnUseHacchuTani                        = (CLng(xTempTbl(14,0)) = 1)
+        robjZaikoCtl.blnUseTanaoroshiTani                    = (CLng(xTempTbl(15,0)) = 1)
+        robjZaikoCtl.blnUseChoriTani                         = (CLng(xTempTbl(16,0)) = 1)
+        robjZaikoCtl.intBunruiBetsuTanaKubun                 = CLng(xTempTbl(17,0))
+        robjZaikoCtl.intKeihiKamokuZaikoKeijouKubun          = CLng(xTempTbl(18,0))
+        robjZaikoCtl.intTankaCalcKubunBT                     = CLng(xTempTbl(19,0))
+        robjZaikoCtl.intTanaRironUseKubun                    = CLng(xTempTbl(20,0))
+        robjZaikoCtl.intTanaCalenderUseKubun                 = CLng(xTempTbl(21,0))
+        robjZaikoCtl.intTanaoroshiExecKubun                  = CLng(xTempTbl(22,0))
+        robjZaikoCtl.intTankaCalcMonth                       = CLng(xTempTbl(23,0))
+        robjZaikoCtl.intWeekTanaExecKubun                    = CLng(xTempTbl(24,0))
+        robjZaikoCtl.intDefaultTanaDayKubun                  = CLng(xTempTbl(25,0))
+        robjZaikoCtl.blnShowZenTanaAmount                    = (CLng(xTempTbl(26,0)) = 1)
+        robjZaikoCtl.blnShowNyukoAmount                      = (CLng(xTempTbl(27,0)) = 1)
+        robjZaikoCtl.blnShowShukkoAmount                     = (CLng(xTempTbl(28,0)) = 1)
+        robjZaikoCtl.blnUseValidateWarning                   = (CLng(xTempTbl(29,0)) = 1)
+        robjZaikoCtl.blnUseValidateError                     = (CLng(xTempTbl(30,0)) = 1)
+        robjZaikoCtl.blnHanseihinControlFlg                  = (CLng(xTempTbl(31,0)) = 1)
+        robjZaikoCtl.blnBikoDispFlg                          = (CLng(xTempTbl(32,0)) = 1)
+        robjZaikoCtl.blnHacchuBunruiDispControlUse           = (CLng(xTempTbl(33,0)) = 1)
         robjZaikoCtl.blnTanaorosiEndMonthFutureDayPermission = CLng(xTempTbl(34,0))
-        robjZaikoCtl.strSystemDate                 = CStr(xTempTbl(35,0))
+        robjZaikoCtl.intTankaCalcKubun_Han                   = CLng(xTempTbl(35,0))
+        robjZaikoCtl.strSystemDate                           = CStr(xTempTbl(36,0))
 
     Case SQL_DATA_NONE
         apintResultCode = G_CON_RESULT_CODE_NO_DATA
