@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev.16.6.3   No.16_007 ホンダ開発  by 末永
 '*              : Rev 18.9.19 No.18_048  【ウオクニ様対応含】棚卸入力画面の発注分類表示制御(s-880) 新規作成 by 藤本
 '*              : Rev 19.9.10 No.19_018  月末棚卸を行う際の未来日チェックに関する改修の件(s-958) by 田中(瑞)
+'*              : Rev 22.2.18  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
 '************************************************************************
 
 Class ZaikoCtl
@@ -16,48 +17,44 @@ Class ZaikoCtl
 '*  クラス名    : Class ZaikoCtl
 '*  機能概要    : [M_在庫ｺﾝﾄﾛｰﾙ]の情報格納用クラス
 '*  備考        : 入れ物として使用が中心のためフィールドがPublic
-'*  更新履歴    : Rev 15.2.4   No.14_045 新在庫棚卸管理システム 新規作成 by 吉村
-'*              : Rev 16.4.26  No.16_009 棚卸入力検索条件(半製品）追加 『検索条件「半製品区分の「半製品のみ」非活性条件を追加』by 江崎
-'*              : Rev.16.6.3   No.16_007 ホンダ開発  by 末永
-'*              : Rev 18.9.19 No.18_048  【ウオクニ様対応含】棚卸入力画面の発注分類表示制御(s-880) 新規作成 by 藤本
-'*              : Rev 19.9.10 No.19_018  月末棚卸を行う際の未来日チェックに関する改修の件(s-958) by 田中(瑞)
 '************************************************************************
-    Public lngKigyo                 '企業CD
-    Public strShimeYM               '締年月
-    Public intTankaCalcKubun        '単価計算区分（0:最終仕入単価、1:月別総平均単価、2:マスタ単価）
-    Public blnShowRironZaiko        '理論在庫表示可否（理論在庫表示区分＝1か否か）
-    Public intWeekdayTanaKubun1     '曜日棚卸区分1
-    Public intWeekdayTanaKubun2     '曜日棚卸区分2
-    Public intWeekdayTanaKubun3     '曜日棚卸区分3
-    Public intWeekdayTanaKubun4     '曜日棚卸区分4
-    Public intWeekdayTanaKubun5     '曜日棚卸区分5
-    Public intWeekdayTanaKubun6     '曜日棚卸区分6
-    Public intWeekdayTanaKubun7     '曜日棚卸区分7
-    Public intMonthEndTanaKubun     '月末棚卸区分（0:実施しない、1:実施する、2:月末のみ実施する）
-    Public intTanaDayDisplayKubun   '棚卸日表示区分（0:初期表示しない、1:初期表示する）
-    Public intTankaTaniUseKubun     '単価単位使用区分（1:使用する、2:棚卸単位優先）
-    Public blnUseHacchuTani         '発注単位使用可否（発注単位使用区分＝1か否か）
-    Public blnUseTanaoroshiTani     '棚卸単位使用可否（棚卸単位使用区分＝1か否か）
-    Public blnUseChoriTani          '調理単位使用可否（調理単位使用区分＝1か否か）
-    Public intBunruiBetsuTanaKubun  '分類別棚卸区分（0:食材単位、1:発注分類単位、2:ロケーション単位）
-    Public intKeihiKamokuZaikoKeijouKubun   '経費科目在庫計上区分（0:計上しない、1:計上する）
-    Public intTankaCalcKubunBT      '単価計算区分2（0:部門単位、1:店舗単位）
-    Public intTanaRironUseKubun     '棚卸理論値使用区分（0:棚卸数=0とする、1:棚卸数=理論数とする）
-    Public intTanaCalenderUseKubun  '棚卸ｶﾚﾝﾀﾞｰ使用区分（0:使用しない、1:使用する（企業単位）、2:使用する（店舗単位））
-    Public intTanaoroshiExecKubun   '棚卸実施区分（1:部門単位、2:店舗単位）
-    Public intTankaCalcMonth        '単価計算区分詳細（0:設定なし、1～12:引継期間）
-    Public intWeekTanaExecKubun     '週棚卸区分（0:曜日指定しない、1:曜日指定する（固定）、2:曜日指定する（任意））
-    Public intDefaultTanaDayKubun   '棚卸日直近表示区分（0:前日以前の直近、1:当日を含む直近）
-    Public blnShowZenTanaAmount     '前回棚卸数表示可否（前回棚卸数表示区分＝1か否か）
-    Public blnShowNyukoAmount       '入庫数表示可否（入庫数表示区分＝1か否か）
-    Public blnShowShukkoAmount      '出庫数表示可否（出庫数表示区分＝1か否か）
-    Public blnUseValidateWarning    '警告判定使用可否（棚卸入力警告機能使用ﾌﾗｸﾞ＝1(使用する(前回棚>0 or 今回入庫>0))か否か）
-    Public blnUseValidateError      'エラー判定使用可否（棚卸入力数ﾁｪｯｸ機能使用ﾌﾗｸﾞ＝1(使用する(使用する(前回棚+今回入出庫数<棚卸入力値))か否か）
-    Public blnHanseihinControlFlg   '半製品区分制御機能使用ﾌﾗｸﾞ（0:使用しない、1:使用する）
-    Public blnBikoDispFlg           '備考表示ﾌﾗｸﾞ（0:表示しない、1:表示する）
-    Public blnHacchuBunruiDispControlUse '発注分類表示内容_使用ﾌﾗｸﾞ（0:使用しない、1:使用する）
-    Public blnTanaorosiEndMonthFutureDayPermission '当月末棚卸未来日許可ﾌﾗｸﾞ(0:許可しない、1:許可する)
-    Public strSystemDate            'DBのシステム日付
+    Public lngKigyo                                 '企業CD
+    Public strShimeYM                               '締年月
+    Public intTankaCalcKubun                        '単価計算区分（0:最終仕入単価、1:月別総平均単価、2:マスタ単価）
+    Public blnShowRironZaiko                        '理論在庫表示可否（理論在庫表示区分＝1か否か）
+    Public intWeekdayTanaKubun1                     '曜日棚卸区分1
+    Public intWeekdayTanaKubun2                     '曜日棚卸区分2
+    Public intWeekdayTanaKubun3                     '曜日棚卸区分3
+    Public intWeekdayTanaKubun4                     '曜日棚卸区分4
+    Public intWeekdayTanaKubun5                     '曜日棚卸区分5
+    Public intWeekdayTanaKubun6                     '曜日棚卸区分6
+    Public intWeekdayTanaKubun7                     '曜日棚卸区分7
+    Public intMonthEndTanaKubun                     '月末棚卸区分（0:実施しない、1:実施する、2:月末のみ実施する）
+    Public intTanaDayDisplayKubun                   '棚卸日表示区分（0:初期表示しない、1:初期表示する）
+    Public intTankaTaniUseKubun                     '単価単位使用区分（1:使用する、2:棚卸単位優先）
+    Public blnUseHacchuTani                         '発注単位使用可否（発注単位使用区分＝1か否か）
+    Public blnUseTanaoroshiTani                     '棚卸単位使用可否（棚卸単位使用区分＝1か否か）
+    Public blnUseChoriTani                          '調理単位使用可否（調理単位使用区分＝1か否か）
+    Public intBunruiBetsuTanaKubun                  '分類別棚卸区分（0:食材単位、1:発注分類単位、2:ロケーション単位）
+    Public intKeihiKamokuZaikoKeijouKubun           '経費科目在庫計上区分（0:計上しない、1:計上する）
+    Public intTankaCalcKubunBT                      '単価計算区分2（0:部門単位、1:店舗単位）
+    Public intTanaRironUseKubun                     '棚卸理論値使用区分（0:棚卸数=0とする、1:棚卸数=理論数とする）
+    Public intTanaCalenderUseKubun                  '棚卸ｶﾚﾝﾀﾞｰ使用区分（0:使用しない、1:使用する（企業単位）、2:使用する（店舗単位））
+    Public intTanaoroshiExecKubun                   '棚卸実施区分（1:部門単位、2:店舗単位）
+    Public intTankaCalcMonth                        '単価計算区分詳細（0:設定なし、1～12:引継期間）
+    Public intWeekTanaExecKubun                     '週棚卸区分（0:曜日指定しない、1:曜日指定する（固定）、2:曜日指定する（任意））
+    Public intDefaultTanaDayKubun                   '棚卸日直近表示区分（0:前日以前の直近、1:当日を含む直近）
+    Public blnShowZenTanaAmount                     '前回棚卸数表示可否（前回棚卸数表示区分＝1か否か）
+    Public blnShowNyukoAmount                       '入庫数表示可否（入庫数表示区分＝1か否か）
+    Public blnShowShukkoAmount                      '出庫数表示可否（出庫数表示区分＝1か否か）
+    Public blnUseValidateWarning                    '警告判定使用可否（棚卸入力警告機能使用ﾌﾗｸﾞ＝1(使用する(前回棚>0 or 今回入庫>0))か否か）
+    Public blnUseValidateError                      'エラー判定使用可否（棚卸入力数ﾁｪｯｸ機能使用ﾌﾗｸﾞ＝1(使用する(使用する(前回棚+今回入出庫数<棚卸入力値))か否か）
+    Public blnHanseihinControlFlg                   '半製品区分制御機能使用ﾌﾗｸﾞ（0:使用しない、1:使用する）
+    Public blnBikoDispFlg                           '備考表示ﾌﾗｸﾞ（0:表示しない、1:表示する）
+    Public blnHacchuBunruiDispControlUse            '発注分類表示内容_使用ﾌﾗｸﾞ（0:使用しない、1:使用する）
+    Public blnTanaorosiEndMonthFutureDayPermission  '当月末棚卸未来日許可ﾌﾗｸﾞ(0:許可しない、1:許可する)
+    Public intTankaCalcKubun_Han                    '単価計算区分_半製品（1:食材の設定に準拠する、2:マスタ単価）
+    Public strSystemDate                            'DBのシステム日付
     
     Sub Class_Initialize()
     '************************************************************************
