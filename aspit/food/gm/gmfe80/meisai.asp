@@ -1765,7 +1765,7 @@ xListTaxSelectBox(1, 1) = "•W€"
 		<td NOWRAP bgcolor="<% = MASTER_TABLE_TITLE %>" rowspan="2">
 			<font color="white">¤•iî•ñ</font></td>
 		<td NOWRAP align="left" bgcolor="<% = MASTER_TABLE_FIELD %>">
-		<textarea name="txtItemData" cols="20" rows="3" align="left" wrap="soft" style="WIDTH: 550px"><%=agstrShouhin%></textarea>
+		<textarea name="txtItemData" cols="20" rows="3" align="left" wrap="soft" style="WIDTH: 550px;resize: none;"><%=agstrShouhin%></textarea>
 		</td>
 	</tr>
 	<tr><td NOWRAP align="left" bgcolor="<% = MASTER_TABLE_FIELD %>">&nbsp¦‰üs‚Ì•¶Žš”‚Í‚Q‚Å”‚¦‚Ü‚·</td></tr>
