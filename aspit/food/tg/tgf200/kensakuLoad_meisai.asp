@@ -2572,9 +2572,9 @@ Function afInsertWork_UpdateTanka_MeisaiSearch()
     Call xParameterList.AddNumeric(apintTenpoCd, 4, 0)      '店舗CD:Numeric(4, 0)
     xSql = xSql & " AND [WG_棚卸入力2015].[企業CD] = TMP.[企業CD]"
     xSql = xSql & " AND [WG_棚卸入力2015].[企業食材CD] = TMP.[企業食材CD]"
-    If apobjZaikoCtl.intTankaCalcKubun_Han = P_CON_TANKA_CALC_KUBUN_HAN_BT_MASTER Then
+    If apobjZaikoCtl.intTankaCalcKubun_Han = P_CON_TANKA_CALC_KUBUN_HAN_MASTER Then
         '半製品の単価計算区分が"マスタ単価"の場合、半製品は単価更新の対象外とする
-        xSql = xSql & " AND [WG_棚卸入力2015].[半製品区分] = 1"
+        xSql = xSql & " AND [WG_棚卸入力2015].[半製品区分] = 0"
     End If
     xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
     'UPDATE実行

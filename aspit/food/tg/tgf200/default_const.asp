@@ -168,8 +168,8 @@ Const P_CON_DEFAULT_TANA_DAY_KUBUN_PREV_DAY_BEFORE  = 0     '前日以前の直近
 Const P_CON_DEFAULT_TANA_DAY_KUBUN_TODAY_BEFORE     = 1     '当日を含む直近
 
 'M_在庫ｺﾝﾄﾛｰﾙ.単価計算区分_半製品
-Const P_CON_TANKA_CALC_KUBUN_HAN_BT_NORMAL          = 1     '食材の設定に準拠する
-Const P_CON_TANKA_CALC_KUBUN_HAN_BT_MASTER          = 2     'マスタ単価
+Const P_CON_TANKA_CALC_KUBUN_HAN_NORMAL          = 1     '食材の設定に準拠する
+Const P_CON_TANKA_CALC_KUBUN_HAN_MASTER          = 2     'マスタ単価
 
 '【ResultCode値】
 Const P_CON_RESULT_CODE_ZAIKO_SHIME_WORK_IN_PROCESSING  = 1001  '"yyyy年mm月度の在庫締め処理中です。<br>時間をおいて再度実行してください。"
