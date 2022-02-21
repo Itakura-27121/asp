@@ -5,6 +5,7 @@
 '*  機能概要    : 定数宣言
 '*  備考        :
 '*  更新履歴    : Rev 15.2.6 新在庫棚卸管理システム対応 新規作成 by 森川
+'*              : Rev 22.2.21  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
 '************************************************************************
 Response.Charset = "Shift_JIS"
 
@@ -98,6 +99,10 @@ Const P_CON_TANKA_CALC_MASTER      = 2   'マスタ単価
 '単価計算区分2
 Const P_CON_TANKA_CALC_2_BUMON     = 0   '部門単位
 Const P_CON_TANKA_CALC_2_TENPO     = 1   '店舗単位
+
+'単価計算区分_半製品
+Const P_CON_TANKA_CALC_KUBUN_HAN_NORMAL = 1     '食材の設定に準拠する
+Const P_CON_TANKA_CALC_KUBUN_HAN_MASTER = 2     'マスタ単価
 
 '【メッセージ】
 '食材明細非表示で、理論値で計算した食材を含んで集計した場合の注意書き
