@@ -2186,7 +2186,6 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork(ByVal vcurKakeritsu)
     '前回発注量更新(前回発注日 又は 前回実績 を表示する場合のみ)
     If (apZenkaiHatchuBiHyojiFlag = True) Or (apZenkaiHatchuRyoHyojiFlag = True) Then
         
-        'to-do
        'SQL構築（H_発注Fをワークに投入）
         xSql = ""
         xSql = xSql & "INSERT INTO WH_発注F_前回発注( "
@@ -2271,7 +2270,7 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork(ByVal vcurKakeritsu)
             xSql = xSql & "    AND H_発注F.部門CD = ? "
             Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0)     '部門CD
         End If
-        'xSql = xSql & "  AND H_発注F.発注締ﾌﾗｸﾞ = 1 "
+        xSql = xSql & "  AND H_発注F.発注締ﾌﾗｸﾞ = 1 "
         xSql = xSql & "  AND EXISTS("
         xSql = xSql & "      SELECT * FROM WH_発注入力更新2014"
         xSql = xSql & "       WHERE 作成日時 = ? " 
@@ -2297,7 +2296,6 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork(ByVal vcurKakeritsu)
             Exit Function
         End If 
        xParameterList.Clear()   
-       'to-do
  
         'SQL構築（まず前回発注日を更新）
         xSql = ""
@@ -2317,7 +2315,6 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork(ByVal vcurKakeritsu)
         xSql = xSql & "        ,配送ﾊﾟﾀｰﾝCD"
         xSql = xSql & "        ,発注締ﾌﾗｸﾞ"
         xSql = xSql & "        ,MAX(発注日) AS 前回発注日"
-        'TO-DO テーブル変更
         xSql = xSql & "    FROM WH_発注F_前回発注 WITH(NOLOCK)"
         xSql = xSql & "   WHERE 作成日時= ? " 
         xSql = xSql & "     AND AspitID = ? "
@@ -2365,8 +2362,7 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork(ByVal vcurKakeritsu)
             apProcessingResult = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
             Set xParameterList = Nothing
             Exit Function
-        End If
-        
+        End If     
         
         xParameterList.Clear()
         'SQL構築（次に前回実績を更新）
@@ -2388,8 +2384,6 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork(ByVal vcurKakeritsu)
         xSql = xSql & "            , 発注締ﾌﾗｸﾞ "
         xSql = xSql & "            , 発注日        AS 前回発注日 "
         xSql = xSql & "            , SUM(発注数量) AS 前回発注数量  "
-        'TO-DO テーブル変更
-        'xSql = xSql & "        FROM H_発注F WITH(NOLOCK) "
         xSql = xSql & "         FROM WH_発注F_前回発注 WITH(NOLOCK)"
         xSql = xSql & "        WHERE 作成日時= ? " 
         xSql = xSql & "          AND AspitID = ? "
