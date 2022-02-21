@@ -362,7 +362,7 @@ Sub asMeisaiHTML()
 	Dim apstrSql 
 	
 	apstrSql = ""
-	If agintTankaKbn <> "2" And agintTankaKbn_Hanseihin = "2" Then
+	If agintTankaKbn = "0" And agintTankaKbn_Hanseihin = "2" Then
 		'通常食材と半製品で単価計算区分を変更
 		'①通常食材
 		cCall asMakeSql(xtempSQL, agintTankaKbn, "0")
@@ -1924,7 +1924,7 @@ function afCreateWkData()
 	xSql = xSql & ",実棚卸金額"
 	xSql = xSql & ")"
 	
-	If agintTankaKbn <> "2" And agintTankaKbn_Hanseihin = "2" Then
+	If agintTankaKbn = "0" And agintTankaKbn_Hanseihin = "2" Then
 		'通常食材と半製品で単価計算区分を変更
 		'①通常食材
 		call asMakeSql_rpt(apstrSQL, apstrSQL2, agintTankaKbn, "0")
