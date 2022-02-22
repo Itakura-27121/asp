@@ -7,7 +7,8 @@
 '*  備考        : 
 '*  更新履歴    : Rev 13.7.29 アイビー向け開発のためggf140より分割し作成 by 江崎
 '*  更新履歴    : Rev 13.11.29 絞込条件追加、実棚卸数表示 by 酒匂
-'*  更新履歴    : Rev 14.5.19 洗い替え金額でない数値で表示するように変更(アイビー暫定) by 山村 
+'*  更新履歴    : Rev 14.5.19 洗い替え金額でない数値で表示するように変更(アイビー暫定) by 山村
+'*              : Rev 22.2.21  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
 '************************************************************************
 %>
 <%
@@ -34,7 +35,8 @@
 
 	Dim agstrShimeYM_Last			'締年月	
 	Dim agstrGetudo					'ｼｽﾃﾑ月度
-	Dim agintTankaKbn				'単価計算区分(0:最終仕入単価、1:月別総平均単価)
+	Dim agintTankaKbn				'単価計算区分(0:最終仕入単価、1:月別総平均単価、2:マスタ単価)
+	Dim agintTankaKbn_Hanseihin		'単価計算区分_半製品(1:食材の設定に準拠する、2:マスタ単価)
 	Dim agintEditFlg				'表示方法
 	Dim agintError					'ｴﾗｰ用変数
 	
@@ -114,12 +116,10 @@ function ajPrevOn(){
 sub asMain()
 '************************************************************************
 '*  関数名　　: Sub asMain() 
-'*  版数　　　: 001
 '*  機能概要　: ﾒｲﾝ処理
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
-'*  更新履歴　: 2010/05/10 Ver 001 版数を001とする by oisi
 '************************************************************************
 	Dim xIdx
 	Dim xKigyoData()
@@ -156,6 +156,7 @@ sub asMain()
 		Else
 			agstrShimeYM_Last = xKigyoData(5,0)				'締年月
 		End If
+		agintTankaKbn_Hanseihin = xKigyoData(6,0)		'単価計算区分_半製品
 		
 		Call csSetPGSTATUS_Bar(3)
 		
@@ -174,7 +175,8 @@ sub asMain()
 				Else
 					agstrShimeYM_Last = xKigyoData(5,0)				'締年月
 				End If
-			
+				agintTankaKbn_Hanseihin = xKigyoData(6,0)		'単価計算区分_半製品
+				
 				'WKﾃｰﾌﾞﾙ作成
 				If Not afCreateWkData Then Exit Sub
 			End If
@@ -352,17 +354,33 @@ End sub
 Sub asMeisaiHTML()
 '************************************************************************
 '*  関数名　　: Sub asMeisaiHTML() 
-'*  版数　　　: 001
 '*  機能概要　: 明細表示のHTML文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
-'*  更新履歴　: 2002/01/10 Ver 001 版数を001とする  by 中本
 '************************************************************************
+	Dim xtempSQL
 	Dim apstrSql 
 	
-	'SQL文作成
-	call asMakeSql(apstrSql)
+	apstrSql = ""
+	If agintTankaKbn = "0" And agintTankaKbn_Hanseihin = "2" Then
+		'通常食材と半製品で単価計算区分を変更
+		'①通常食材
+		cCall asMakeSql(xtempSQL, agintTankaKbn, "0")
+		apstrSql = apstrSql & xtempSQL
+		'②半製品
+		Call asMakeSql(xtempSQL, "2", "1")
+		apstrSql = apstrSql & " UNION ALL "
+		apstrSql = apstrSql & xtempSQL
+	Else
+		'通常食材と半製品で単価計算区分は同一
+		Call asMakeSql(apstrSql, agintTankaKbn, "")
+	End If
+	'ORDER BY 句を追加
+	apstrSql = apstrSql & " ORDER BY "
+	apstrSql = apstrSql & "       大分類CD"
+	apstrSql = apstrSql & "     , 中分類CD"
+	apstrSql = apstrSql & "     , 企業食材CD"
 	
 	'検索データの取得
 	agblnResultFlg = cfMkSearchTbl(apstrSql,agintKensakuHoko,Cint(agintHyojiKensu),agintRcdNum,aglngTotalData,agstrTblData,True)
@@ -658,17 +676,17 @@ end sub
 %>
 
 <%
-Sub asMakeSql(apstrSQL)
+Sub asMakeSql(apstrSQL, apintTankaKbn, apstrHanseihinKbn)
 '************************************************************************
 '*  関数名　　: Sub asMakeSql() 
-'*  版数　　　: 001
 '*  機能概要　: 検索SQL文作成
-'*  引数　　　: 無し
+'*  引数　　　: apstrSQL
+'*            : apintTankaKbn
+'*            : apstrHanseihinKbn
 '*  戻り値　　: 無し
 '*  備考　　　:
-'*  更新履歴　: 2002/01/10 Ver 001 版数を001とする  by 中本
 '************************************************************************
-	Dim apstrTblNm					
+	Dim apstrTblNm
 	Dim apstrMonth
 	Dim apstrLastMonth
 	Dim apintShimeFlg 
@@ -683,12 +701,8 @@ Sub asMakeSql(apstrSQL)
 		apintShimeFlg = apRIREKI
 		apstrLastMonth = "前月"
 		apstrMonth = "当月"
-		call asMakeSql_Select(apstrSQL_slct,apintShimeFlg,agstrTaisyoYM,apstrLastMonth,apstrMonth)
+		call asMakeSql_Select(apstrSQL_slct,apintShimeFlg,agstrTaisyoYM,apstrLastMonth,apstrMonth, apintTankaKbn, apstrHanseihinKbn)
 		apstrSQL = apstrSQL_slct
-		apstrSQL = apstrSQL & " ORDER BY "
-		apstrSQL = apstrSQL & "          M_企業食材.大分類CD"
-		apstrSQL = apstrSQL & "         ,M_企業食材.中分類CD"
-		apstrSQL = apstrSQL & "         ," & apstrTblNm & ".企業食材CD"
 	else
 		apstrTblNm = "G_在庫F"
 		'当月／翌月情報のどちらを参照するか？
@@ -710,13 +724,13 @@ Sub asMakeSql(apstrSQL)
 			apstrLastMonth = "前月"
 			apstrMonth = "当月"
 			'SELECT句（ｼｽﾃﾑ年月で当月の項目より取得）--------------------------------------------------------------------------------------------
-			call asMakeSql_Select(apstrSQL_slct,apintShimeFlg,agstrTaisyoYM,apstrLastMonth,apstrMonth)
+			call asMakeSql_Select(apstrSQL_slct,apintShimeFlg,agstrTaisyoYM,apstrLastMonth,apstrMonth, apintTankaKbn, apstrHanseihinKbn)
 			apstrSQL = apstrSQL & apstrSQL_slct
 			apstrSQL = apstrSQL & " UNION "
 			apstrLastMonth = "当月"
 			apstrMonth = "翌月"
 			'SELECT句（ｼｽﾃﾑ年月-1ヶ月で翌月の項目より取得）--------------------------------------------------------------------------------------------
-			call asMakeSql_Select(apstrSQL_slct,apintShimeFlg,format(dateadd("m",-1,agstrTaisyoYM & "/01"),"yyyy/mm"),apstrLastMonth,apstrMonth)
+			call asMakeSql_Select(apstrSQL_slct,apintShimeFlg,format(dateadd("m",-1,agstrTaisyoYM & "/01"),"yyyy/mm"),apstrLastMonth,apstrMonth, apintTankaKbn, apstrHanseihinKbn)
 			apstrSQL = apstrSQL & apstrSQL_slct
 			
 			apstrSQL = apstrSQL & " ) AS aaa "
@@ -724,45 +738,41 @@ Sub asMakeSql(apstrSQL)
 			apstrSQL = apstrSQL & "         ,企業食材名称"
 			apstrSQL = apstrSQL & "         ,大分類CD"
 			apstrSQL = apstrSQL & "         ,中分類CD"
-			apstrSQL = apstrSQL & " ORDER BY 大分類CD"
-			apstrSQL = apstrSQL & "         ,中分類CD"
-			apstrSQL = apstrSQL & "         ,企業食材CD"
 		else
 			'在庫ﾌｧｲﾙ参照時
 			if format(dateadd("m",2,agstrShimeYM_Last & "/01"),"yyyy/mm")>agstrTaisyoYM then
 				'締年月の翌々月＞対象年月だったら当月の項目より取得
 				apstrLastMonth = "前月"
 				apstrMonth = "当月"
-				call asMakeSql_Select(apstrSQL_slct,apintShimeFlg,agstrTaisyoYM,apstrLastMonth,apstrMonth)
+				call asMakeSql_Select(apstrSQL_slct, apintShimeFlg, agstrTaisyoYM, apstrLastMonth, apstrMonth, apintTankaKbn, apstrHanseihinKbn)
 			else
 				'締年月の翌々月＜＝対象年月だったら翌月の項目より取得
 				apstrLastMonth = "当月"
 				apstrMonth = "翌月"
-				call asMakeSql_Select(apstrSQL_slct,apintShimeFlg,format(dateadd("m",-1,agstrTaisyoYM & "/01"),"yyyy/mm"),apstrLastMonth,apstrMonth)
+				call asMakeSql_Select(apstrSQL_slct, apintShimeFlg, format(dateadd("m", -1, agstrTaisyoYM & "/01"), "yyyy/mm"), apstrLastMonth, apstrMonth, apintTankaKbn, apstrHanseihinKbn)
 			end if
 			'SELECT句--------------------------------------------------------------------------------------------
 			apstrSQL = apstrSQL_slct
-			apstrSQL = apstrSQL & " ORDER BY "
-			apstrSQL = apstrSQL & "          M_企業食材.大分類CD"
-			apstrSQL = apstrSQL & "         ,M_企業食材.中分類CD"
-			apstrSQL = apstrSQL & "         ," & apstrTblNm & ".企業食材CD"
 		end if
 	end if
-
+	
 end sub
 %>
 
 <%
-Sub asMakeSql_Select(apstrSQL,apintShimeFlg,apstrZaikoYM,apstrLastMonth,apstrMonth)
+Sub asMakeSql_Select(apstrSQL, apintShimeFlg, apstrZaikoYM, apstrLastMonth, apstrMonth, apintTankaKbn, apstrHanseihinKbn)
 '************************************************************************
 '*  関数名　　: Sub asMakeSql_Select()
-'*  版数　　　: 001
 '*  機能概要　: 検索SQL文作成
-'*  引数　　　: 無し
+'*  引数　　　: apstrSQL
+'*            : apintShimeFlg
+'*            : apstrZaikoYM
+'*            : apstrLastMonth
+'*            : apstrMonth
+'*            : apintTankaKbn
+'*            : apstrHanseihinKbn
 '*  戻り値　　: 無し
 '*  備考　　　:
-'*  更新履歴　: 2002/01/10 Ver 001 版数を001とする  by 中本
-'*            : Rev 13.11.29 絞込条件追加、実棚卸数表示 by 酒匂
 '************************************************************************
 	Dim apstrTblNm
 	Dim apstrTankaNm		'単価名
@@ -783,7 +793,7 @@ Sub asMakeSql_Select(apstrSQL,apintShimeFlg,apstrZaikoYM,apstrLastMonth,apstrMon
 		apstrTblNm = "G_在庫F"
 	end if
 	
-	if agintTankaKbn = "0" then	'単価計算区分
+	if apintTankaKbn = "0" then	'単価計算区分
 		apstrTankaNm = "末最終仕入出庫単価"
 		apstrTankaNm_Tana = "末最終仕入単価"
 	else
@@ -998,18 +1008,6 @@ Sub asMakeSql_Select(apstrSQL,apintShimeFlg,apstrZaikoYM,apstrLastMonth,apstrMon
 	apstrWhere = apstrWhere & " WHERE " & apstrTblNm & ".企業CD = " & aglngKigyoCd
 	apstrWhere = apstrWhere & "   AND " & apstrTblNm & ".店舗CD = " & aglngTenpoCd
 
-	''企業食材マスタのロス管理対象区分
-	'apstrWhere = apstrWhere & "   AND ("
-	'apstrWhere = apstrWhere & "           (M_企業食材.ﾛｽ管理対象区分 = 1) "
-	'apstrWhere = apstrWhere & "        OR (M_企業食材.ﾛｽ管理対象区分 = 2 "
-	'if apintShimeFlg = apRIREKI then
-	'	apstrWhere = apstrWhere & " AND (G_在庫履歴F.当月ﾒﾆｭｰ廃棄数 + G_在庫履歴F.当月食材廃棄数) > 0"
-	'else
-	'	apstrWhere = apstrWhere & " AND (G_在庫F." & apstrMonth & "ﾒﾆｭｰ廃棄数 + G_在庫F." & apstrMonth & "食材廃棄数) > 0"
-	'end if
-	'apstrWhere = apstrWhere & ") "
-	'apstrWhere = apstrWhere & "       )"
-
 	'部門別で部門CD指定時のみ
 	if agstrKensakuJyouken = "1" and aglngBumonCd <> "NOSELECT" then	
 		apstrWhere = apstrWhere & " AND " & apstrTblNm & ".部門CD = " & aglngBumonCd
@@ -1027,10 +1025,17 @@ Sub asMakeSql_Select(apstrSQL,apintShimeFlg,apstrZaikoYM,apstrLastMonth,apstrMon
 	end if
 	'年月指定
 	apstrWhere = apstrWhere & " AND " & apstrTblNm & ".年月 = '" & apstrZaikoYM & "'"
+	
 	'半製品区分=0 or 半製品区分=1かつロス管理対象区分<>対象外 の食材
-	'apstrWhere = apstrWhere & " AND M_企業食材.半製品区分 = 0"
-	apstrWhere = apstrWhere & " AND (M_企業食材.半製品区分 = 0"
-	apstrWhere = apstrWhere & " OR (M_企業食材.半製品区分 = 1 AND M_企業食材.ﾛｽ管理対象区分<>0))"
+	If apstrHanseihinKbn = "" Then
+		apstrWhere = apstrWhere & " AND (   M_企業食材.半製品区分 = 0"
+		apstrWhere = apstrWhere & "      OR (M_企業食材.半製品区分 = 1 AND M_企業食材.ﾛｽ管理対象区分<>0)"
+		apstrWhere = apstrWhere & "     )"
+	ElseIf apstrHanseihinKbn = "0" Then
+		apstrWhere = apstrWhere & " AND M_企業食材.半製品区分 = 0 "
+	Else
+		apstrWhere = apstrWhere & " AND (M_企業食材.半製品区分 = 1 AND M_企業食材.ﾛｽ管理対象区分<>0)"
+	End If
 	
 	'出力条件：当月残　（1：当月残有りのみ）
 	If agstrZanAri = "1" Then
@@ -1155,16 +1160,15 @@ end function
 %>
 
 <%
-Sub asMakeSql_rpt(apstrSQL,apstrSQL2)
+Sub asMakeSql_rpt(apstrSQL, apstrSQL2, apintTankaKbn, apstrHanseihinKbn)
 '************************************************************************
 '*  関数名　　: Sub asMakeSql_rpt() 
-'*  版数　　　: 001
 '*  機能概要　: 食材入出庫一覧用検索SQL文作成
-'*  引数　　　: 無し
+'*  引数　　　: apstrSQL
+'*            : apintTankaKbn
+'*            : apstrHanseihinKbn
 '*  戻り値　　: 無し
 '*  備考　　　:
-'*  更新履歴　: 2002/01/18 Ver 001 版数を001とする  by 中本
-'*            : Rev 13.11.29 絞込条件追加、実棚卸数表示 by 酒匂
 '************************************************************************
 	Dim apstrTblNm					
 	Dim apstrMonth
@@ -1181,7 +1185,7 @@ Sub asMakeSql_rpt(apstrSQL,apstrSQL2)
 		apintShimeFlg = apRIREKI
 		apstrLastMonth = "前月"
 		apstrMonth = "当月"
-		Call asMakeSql_rpt_Select(apstrSQL_slct,apintShimeFlg,agstrTaisyoYM,apstrLastMonth,apstrMonth)
+		Call asMakeSql_rpt_Select(apstrSQL_slct, apintShimeFlg, agstrTaisyoYM, apstrLastMonth, apstrMonth, apintTankaKbn, apstrHanseihinKbn)
 		apstrSQL = apstrSQL_slct
 	else
 		'在庫ﾌｧｲﾙ参照時
@@ -1234,14 +1238,14 @@ Sub asMakeSql_rpt(apstrSQL,apstrSQL2)
 			apstrLastMonth = "前月"
 			apstrMonth = "当月"
 			'SELECT句（ｼｽﾃﾑ年月で当月の項目より取得）--------------------------------------------------------------------------------------------
-			Call asMakeSql_rpt_Select(apstrSQL_slct,apintShimeFlg,agstrTaisyoYM,apstrLastMonth,apstrMonth)
+			Call asMakeSql_rpt_Select(apstrSQL_slct, apintShimeFlg, agstrTaisyoYM, apstrLastMonth, apstrMonth, apintTankaKbn, apstrHanseihinKbn)
 			apstrSQL = apstrSQL & apstrSQL_slct
 			apstrSQL = apstrSQL & " UNION "
 			apstrLastMonth = "当月"
 			apstrMonth = "翌月"
 			
 			'SELECT句（ｼｽﾃﾑ年月-1ヶ月で翌月の項目より取得）--------------------------------------------------------------------------------------------
-			Call asMakeSql_rpt_Select(apstrSQL_slct,apintShimeFlg,format(dateadd("m",-1,agstrTaisyoYM),"yyyy/mm"),apstrLastMonth,apstrMonth)
+			Call asMakeSql_rpt_Select(apstrSQL_slct, apintShimeFlg, format(dateadd("m", -1, agstrTaisyoYM), "yyyy/mm"), apstrLastMonth, apstrMonth, apintTankaKbn, apstrHanseihinKbn)
 			apstrSQL2 = apstrSQL_slct
 			
 			apstrSQL2 = apstrSQL2 & ") AS aaa "
@@ -1265,53 +1269,35 @@ Sub asMakeSql_rpt(apstrSQL,apstrSQL2)
 				'締年月の翌々月＞対象年月だったら当月の項目より取得
 				apstrLastMonth = "前月"
 				apstrMonth = "当月"
-				Call asMakeSql_rpt_Select(apstrSQL_slct,apintShimeFlg,agstrTaisyoYM,apstrLastMonth,apstrMonth)
+				Call asMakeSql_rpt_Select(apstrSQL_slct, apintShimeFlg, agstrTaisyoYM, apstrLastMonth, apstrMonth, apintTankaKbn, apstrHanseihinKbn)
 			else
 				'締年月の翌々月＜＝対象年月だったら翌月の項目より取得
 				apstrLastMonth = "当月"
 				apstrMonth = "翌月"
-				Call asMakeSql_rpt_Select(apstrSQL_slct,apintShimeFlg,format(dateadd("m",-1,agstrTaisyoYM & "/01"),"yyyy/mm"),apstrLastMonth,apstrMonth)
+				Call asMakeSql_rpt_Select(apstrSQL_slct, apintShimeFlg, format(dateadd("m", -1, agstrTaisyoYM & "/01"), "yyyy/mm"), apstrLastMonth, apstrMonth, apintTankaKbn, apstrHanseihinKbn)
 			end if
 			'SELECT句--------------------------------------------------------------------------------------------
 			apstrSQL = apstrSQL_slct
 		end if
 	end if
 
-	'ORDER句--------------------------------------------------------------------------------------------
-	if agstrMZaikoFlg = 0 then
-		apstrSQL2 = apstrSQL2 & " ORDER BY "
-		apstrSQL2 = apstrSQL2 & apstrTblNm & ".店舗CD,"
-		if agstrKensakuJyouken = "1" then	
-			apstrSQL2 = apstrSQL2 & apstrTblNm & ".部門CD,"
-		end if
-		apstrSQL2 = apstrSQL2 & " M_企業食材.大分類CD"
-		apstrSQL2 = apstrSQL2 & ",M_企業食材.中分類CD"
-		apstrSQL2 = apstrSQL2 & "," & apstrTblNm & ".企業食材CD"
-	else
-		apstrSQL2 = apstrSQL2 & " ORDER BY "
-		apstrSQL2 = apstrSQL2 & "店舗CD,"
-		if agstrKensakuJyouken = "1" then	
-			apstrSQL2 = apstrSQL2 & "部門CD,"
-		end if
-		apstrSQL2 = apstrSQL2 & " M_企業食材.大分類CD"
-		apstrSQL2 = apstrSQL2 & ",M_企業食材.中分類CD"
-		apstrSQL2 = apstrSQL2 & "," & apstrTblNm & ".企業食材CD"
-
-	end if
 end sub
 %>
 
 <%
-Sub asMakeSql_rpt_Select(apstrSQL,apintShimeFlg,apstrZaikoYM,apstrLastMonth,apstrMonth)
+Sub asMakeSql_rpt_Select(apstrSQL, apintShimeFlg, apstrZaikoYM, apstrLastMonth, apstrMonth, apintTankaKbn, apstrHanseihinKbn)
 '************************************************************************
 '*  関数名　　: Sub asMakeSql_rpt_Select() 
-'*  版数　　　: 001
 '*  機能概要　: 食材入出庫一覧用検索SQL文作成
-'*  引数　　　: 無し
+'*  引数　　　: apstrSQL
+'*            : apintShimeFlg
+'*            : apstrZaikoYM
+'*            : apstrLastMonth
+'*            : apstrMonth
+'*            : apintTankaKbn
+'*            : apstrHanseihinKbn
 '*  戻り値　　: 無し
 '*  備考　　　:
-'*  更新履歴　: 2002/01/18 Ver 001 版数を001とする  by 中本
-'*            : Rev 13.11.29 絞込条件追加、実棚卸数表示 by 酒匂
 '************************************************************************
 	Dim apstrTblNm					
 	Dim apstrTankaNm					
@@ -1332,7 +1318,7 @@ Sub asMakeSql_rpt_Select(apstrSQL,apintShimeFlg,apstrZaikoYM,apstrLastMonth,apst
 		apstrTblNm = "G_在庫F"		'在庫ファイルを照会
 	end if
 
-	if agintTankaKbn = "0" then	'単価計算区分
+	if apintTankaKbn = "0" then	'単価計算区分
 		apstrTankaNm = "末最終仕入出庫単価"
 		apstrTankaNm_Tana = "末最終仕入単価"
 	else
@@ -1575,9 +1561,6 @@ Sub asMakeSql_rpt_Select(apstrSQL,apintShimeFlg,apstrZaikoYM,apstrLastMonth,apst
 	apstrSQL = apstrSQL & "      ) "
 	apstrSQL = apstrSQL & "       LEFT JOIN M_単位 ON "
 	'半製品の場合を考慮
-	'apstrSQL = apstrSQL & "                           (CASE WHEN VM_企業店舗食材.新仕入先開始日>'" & agstrDateT & "' THEN"
-	'apstrSQL = apstrSQL & "                                      VM_企業店舗食材.単価単位 "
-	'apstrSQL = apstrSQL & "                            ELSE VM_企業店舗食材.新単価単位 END) = M_単位.単位CD"
 	apstrSQL = apstrSQL & "                           (CASE WHEN VM_企業店舗食材.半製品区分=1 THEN"
 	apstrSQL = apstrSQL & "                                      M_企業食材.本部在庫単位"
 	apstrSQL = apstrSQL & "                            ELSE ("
@@ -1655,10 +1638,21 @@ Sub asMakeSql_rpt_Select(apstrSQL,apintShimeFlg,apstrZaikoYM,apstrLastMonth,apst
 	end if
 	'年月指定
 	apstrWhere = apstrWhere & " AND " & apstrTblNm & ".年月 = '" & apstrZaikoYM & "'"
-	'半製品区分=0 or 半製品区分=1かつロス管理対象区分<>対象外 の食材
-	'apstrWhere = apstrWhere & " AND M_企業食材.半製品区分 = 0"
-	apstrWhere = apstrWhere & " AND (M_企業食材.半製品区分 = 0"
-	apstrWhere = apstrWhere & " OR (M_企業食材.半製品区分 = 1 AND M_企業食材.ﾛｽ管理対象区分<>0))"
+	
+	'半製品区分の絞込み
+	If apstrHanseihinKbn = "" Then
+		'通常食材と半製品の両方
+		apstrWhere = apstrWhere & " AND (   M_企業食材.半製品区分 = 0"
+		apstrWhere = apstrWhere & "      OR (M_企業食材.半製品区分 = 1 AND M_企業食材.ﾛｽ管理対象区分<>0)"
+		apstrWhere = apstrWhere & "     )"
+	ElseIf apstrHanseihinKbn = "0" Then
+		'通常食材のみ
+		apstrWhere = apstrWhere & " AND M_企業食材.半製品区分 = 0"
+	Else
+		'半製品のみ
+		apstrWhere = apstrWhere & " AND (M_企業食材.半製品区分 = 1 AND M_企業食材.ﾛｽ管理対象区分<>0)"
+	End If
+	
 
 	'出力条件：当月残　（1：当月残有りのみ）
 	If agstrZanAri = "1" Then
@@ -1734,7 +1728,6 @@ Function afGetKigyo(xpArray())
 '*  引数　　　: xpArray()
 '*  戻り値　　: True:成功、False:失敗
 '*  備考　　　:
-'*  更新履歴　: 2004/08/27 Ver 001 版数を001とする  by 山村
 '************************************************************************
 	Dim xIdx
 	Dim xSql
@@ -1750,6 +1743,7 @@ Function afGetKigyo(xpArray())
 	xSql = xSql & "     , 月度ﾌﾗｸﾞ"
 	xSql = xSql & "     , 単価計算区分"
 	xSql = xSql & "     , 締年月"
+	xSql = xSql & "     , 単価計算区分_半製品"
 	xSql = xSql & "  FROM M_企業"
 	xSql = xSql & "  LEFT JOIN"
 	xSql = xSql & "       M_店舗"
@@ -1881,15 +1875,10 @@ function afCreateWkData()
 
     afCreateWkData=false
 
-'ｴﾗｰ時も次のｽﾃｯﾌﾟへ進む
-On Error Resume Next
-
-	'SQL文作成
-	call asMakeSql_rpt(apstrSQL,apstrSQL2)	
-
     'DB接続
     call cfConnectDatabase
 	
+	'SQL文作成
 	xSql = "INSERT INTO SVG_食材入出庫一覧 ("
 	xSql = xSql & " SESSIONID"
 	xSql = xSql & ",作成日時"
@@ -1934,8 +1923,24 @@ On Error Resume Next
 	xSql = xSql & ",実棚卸数"
 	xSql = xSql & ",実棚卸金額"
 	xSql = xSql & ")"
-	xSql = xSql & apstrSQL
-	xSql = xSql & apstrSQL2
+	
+	If agintTankaKbn = "0" And agintTankaKbn_Hanseihin = "2" Then
+		'通常食材と半製品で単価計算区分を変更
+		'①通常食材
+		call asMakeSql_rpt(apstrSQL, apstrSQL2, agintTankaKbn, "0")
+		xSql = xSql & apstrSQL
+		xSql = xSql & apstrSQL2
+		'②半製品
+		call asMakeSql_rpt(apstrSQL, apstrSQL2, "2", "1")
+		xSql = xSql & " UNION ALL "
+		xSql = xSql & apstrSQL
+		xSql = xSql & apstrSQL2
+	Else
+		'通常食材と半製品で単価計算区分は同一
+		call asMakeSql_rpt(apstrSQL, apstrSQL2, agintTankaKbn, "")
+		xSql = xSql & apstrSQL
+		xSql = xSql & apstrSQL2
+	End If
 	
 	'SQL実行
 	Call cfConnectDatabase
@@ -1965,9 +1970,6 @@ Function afUpdateTanaoroshi()
     Dim xSql                'SQL文
 	
 	afUpdateTanaoroshi = False
-	
-'ｴﾗｰ時も次のｽﾃｯﾌﾟへ進む
-On Error Resume Next
 
 	xSql = "UPDATE SVG_食材入出庫一覧 SET"
 	xSql = xSql & " 棚卸出庫金額 = 前月残金額 + 仕入入庫金額 + 移動入庫金額"
@@ -2009,8 +2011,6 @@ Function afUpdateWorkDataDisplayName()
 	Dim xstrItemKigyoNM_L
 	Dim xstrItemKigyoDisp_R
 	Dim xstrItemTenpoNM
-
-On Error Resume Next
 	
     afUpdateWorkDataDisplayName = False
     

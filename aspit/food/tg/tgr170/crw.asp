@@ -8,8 +8,8 @@
 '*  更新履歴    : Rev 13.7.12 アイビー向け開発のためggr170より分割し作成 by 江崎
 '*              : Rev 14.5.23 金額計算参照項目見直し  by 樋野
 '*              : Rev 15.3.6  ゼロ除算が発生する場合があるバグ修正 by 鈴木
+'*              : Rev 22.2.21  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
 '************************************************************************
-
 %>
 <%
 '************************************************************************
@@ -50,7 +50,7 @@ function ajPrevOn(){
     Dim bRunSuccess
     Dim bHeaderAdded
     Dim iWhichRpt
-	Dim agstrSQL
+	Dim agstrSql
     Dim aglngKigyoCd                        '企業コード
     Dim agintKensakuJyouken                 '検索条件
     Dim aglngTenpoCd                        '店舗コード
@@ -60,6 +60,7 @@ function ajPrevOn(){
     Dim agstrNengetu						'検索年月度
     Dim agstrShime							'在庫締年月
     Dim agintKeisanKbn						'単価計算区分
+    Dim agintKeisanKbn_Hanseihin			'単価計算区分_半製品
     Dim agstrTankaField						'使用単価フィールド名
     Dim agstrSysDate						'システム日付
     Dim agintGetudoFlg
@@ -271,29 +272,43 @@ End Function
 Function afGetTanka()
 '************************************************************************
 '*  関数名　　: Function afGetTanka() 
-'*  版数　　　: 001
 '*  機能概要　: 在庫単価計算区分取得
 '*  引数　　　: apintFlg:0=存在チェック,1=データ取得
 '*  戻り値　　: 無し
 '*  備考　　　:
-'*  更新履歴　: 2002/02/18 Ver 001 版数を001とする  by 宮城
 '************************************************************************
+	Dim xSql
 	
 	afGetTanka = false
 	
-	agstrSQL = "SELECT "
-	agstrSQL = agstrSQL & " 単価計算区分"
-	agstrSQL = agstrSQL & "  FROM M_在庫ｺﾝﾄﾛｰﾙ"
-	agstrSQL = agstrSQL & " WHERE 企業CD = " & aglngKigyoCd
+	xSql = "SELECT "
+	xSql = xSql & " 単価計算区分"
+	xSql = xSql & "  FROM M_在庫ｺﾝﾄﾛｰﾙ"
+	xSql = xSql & " WHERE 企業CD = " & aglngKigyoCd
 
-	Select Case cfGetSearchData(agstrSQL,agintKeisanKbn,False)
+	Select Case cfGetSearchData(xSql, agintKeisanKbn, False)
 	Case SQL_NG
-		Call csOutputLogTxt(err.number, "afGetTanka(crw.asp):" & err.Description & "【SQL】" & agstrSQL, "Error", SESSION("PROCID"))
+		Call csOutputLogTxt(err.number, "afGetTanka(crw.asp):" & err.Description & "【SQL】" & xSql, "Error", SESSION("PROCID"))
 		Call asErrorHTML(SQL_NG)
 		Exit Function
 	Case SQL_DATA_NONE
 		Exit Function
 	End Select
+	
+	xSql = "SELECT "
+	xSql = xSql & " 単価計算区分_半製品"
+	xSql = xSql & "  FROM M_在庫ｺﾝﾄﾛｰﾙ"
+	xSql = xSql & " WHERE 企業CD = " & aglngKigyoCd
+
+	Select Case cfGetSearchData(xSql, agintKeisanKbn_Hanseihin, False)
+	Case SQL_NG
+		Call csOutputLogTxt(err.number, "afGetTanka(crw.asp):" & err.Description & "【SQL】" & xSql, "Error", SESSION("PROCID"))
+		Call asErrorHTML(SQL_NG)
+		Exit Function
+	Case SQL_DATA_NONE
+		Exit Function
+	End Select
+	
 	
 	afGetTanka = true
 End Function
@@ -308,7 +323,6 @@ Function afChkExist()
 '*  備考　　　:
 '*  更新履歴　: 2002/02/18 Ver 001 版数を001とする  by 宮城
 '************************************************************************
-    Dim apstrSQL        'SQL
     Dim apstrResutl     '戻り値            
 	Dim apintFlg		'在庫or在庫履歴判断用フラグ
 	Dim apTemp()
@@ -334,10 +348,34 @@ Function afChkExist()
 		agintNengetuFlg = 3			'入力月の当月＆入力月-1の翌月(在庫F指定)
 	End If
 	
-	'SQL文作成
-	apstrSQL = afCrtSQL(apintFlg)
-    
-    Select Case cfMkArraySearchData(apstrSQL,apstrResutl,apTemp,False)
+	'SQL文作成（グローバルにセット）
+	agstrSql = ""
+	If agintKeisanKbn = "0" And agintKeisanKbn_Hanseihin = "2" Then
+		'通常食材と半製品で単価計算区分を変更
+		'①通常食材
+		agstrSql = agstrSql & afCrtSQL(apintFlg, agintKeisanKbn, "0")
+		'②半製品
+		apstrSql = apstrSql & " UNION ALL "
+		agstrSql = agstrSql & afCrtSQL(apintFlg, "2", "1")
+	Else
+		'通常食材と半製品で単価計算区分は同一
+		agstrSql = agstrSql & afCrtSQL(apintFlg, agintKeisanKbn, "")
+	End If
+	'ORDER BY句
+	If agintKensakuJyouken = 0 Then
+		agstrSql = agstrSql & " ORDER BY 店舗CD"
+		agstrSql = agstrSql & "         ,大分類CD"
+		agstrSql = agstrSql & "         ,中分類CD"
+		agstrSql = agstrSql & "         ,企業食材CD "
+	Else
+		agstrSql = agstrSql & " ORDER BY 店舗CD"
+		agstrSql = agstrSql & "         ,部門CD"
+		agstrSql = agstrSql & "         ,大分類CD"
+		agstrSql = agstrSql & "         ,中分類CD"
+		agstrSql = agstrSql & "         ,企業食材CD "
+	End If
+	
+    Select Case cfMkArraySearchData(agstrSql, apstrResutl, apTemp, False)
     case SQL_SUCCESS
         If apstrResutl = 0 Then
             Exit Function
@@ -345,7 +383,7 @@ Function afChkExist()
     Case SQL_DATA_NONE
         exit Function
     Case SQL_NG
-		Call csOutputLogTxt(err.number, "afChkExist(crw.asp):" & err.Description & "【SQL】" & apstrSQL, "Error", SESSION("PROCID"))
+		Call csOutputLogTxt(err.number, "afChkExist(crw.asp):" & err.Description & "【SQL】" & agstrSql, "Error", SESSION("PROCID"))
 		Call asErrorHTML(SQL_NG)
         Exit Function
     End Select
@@ -364,23 +402,18 @@ Sub asCrtReport()
 '*  備考　　　:
 '*  更新履歴　: 2002/02/18 Ver 001 版数を001とする  by 宮城
 '************************************************************************
+	Dim xSql
 	Dim xobjSvf		'帳票エンジン
 	Dim xTemp
 	Dim xRetValue
 	
-	agstrSQL = "SELECT *"
-	agstrSQL = agstrSQL & "," & agintKensakuJyouken & " AS 検索条件"
-	agstrSQL = agstrSQL & " FROM SVG_食材ロス一覧"
-	agstrSQL = agstrSQL & " WHERE SESSIONID = '" & SESSION.SessionID & "'" 
-	agstrSQL = agstrSQL & " AND 作成日時 = '" & agstrSysDate & "'"
-	'ﾜｰｸ作成時に移行
-	'agstrSQL = agstrSQL & " AND ("
-	'agstrSQL = agstrSQL & "         (ﾛｽ管理対象区分 = 1) "
-	'agstrSQL = agstrSQL & "      OR (ﾛｽ管理対象区分 = 2  AND  廃棄出庫数 > 0) "
-	'agstrSQL = agstrSQL & "      "
-	'agstrSQL = agstrSQL & "     )"
+	xSql = "SELECT *"
+	xSql = xSql & "," & agintKensakuJyouken & " AS 検索条件"
+	xSql = xSql & " FROM SVG_食材ロス一覧"
+	xSql = xSql & " WHERE SESSIONID = '" & SESSION.SessionID & "'" 
+	xSql = xSql & " AND 作成日時 = '" & agstrSysDate & "'"
 
-	xRetValue = cfGetSearchData(agstrSQL,xTemp,True)
+	xRetValue = cfGetSearchData(xSql,xTemp,True)
 	'データが取得できない場合、処理を抜ける
 	If xRetValue <> SQL_SUCCESS Then
 		Call asErrorHTML(xRetValue)
@@ -396,7 +429,7 @@ Sub asCrtReport()
 	'レイアウトファイル名
 	xobjSvf.pLayoutFileName = "tgr170.xml"
 	'データ抽出SQL
-	xobjSvf.pSql = agstrSQL
+	xobjSvf.pSql = xSql
 	'出力形式(ページ,日付,時間)
 	xobjSvf.SetFormat Request("hidPage"), Request("hidDate"), Request("hidTime")
 	
@@ -430,18 +463,15 @@ Sub asCrtReport()
 
 end sub
 
-Function afCrtSQL(apintFlg)
+Function afCrtSQL(apintFlg, vintKeisanKbn, vstrHanseihinKbn)
 '************************************************************************
 '*  関数名      : Function afCrtSQL() 
 '*  機能概要    : SQL文の作成
 '*  引数        : apintFlg:0=存在チェック,1=データ取得
 '*  戻り値      : 無し
 '*  備考        :
-'*  更新履歴    : 2002/02/18 Ver 001 版数を001とする  by 宮城
-'*              : 2014/05/23 Ver 002 金額計算参照項目見直し  by 樋野
-'*              : Rev 15.3.6  ゼロ除算が発生する場合があるバグ修正 by 鈴木
 '************************************************************************
-    Dim apstrSQL            'SQL文
+    Dim xSql
     Dim aplngIdx            'ループカウンタ
     Dim apblnWork           'ワーク 
     Dim apstrFieldNM
@@ -452,7 +482,7 @@ Function afCrtSQL(apintFlg)
     Dim apstrYokuZan
     
     If apintFlg = 0 Then
-		If agintKeisanKbn = "0" Then
+		If vintKeisanKbn = "0" Then
 			apstrFieldNM = "当月末最終仕入出庫単価"
 			apstrFieldSnm = "前月末最終仕入単価"
 			apstrFieldTnm = "当月末最終仕入単価"
@@ -462,209 +492,183 @@ Function afCrtSQL(apintFlg)
 			apstrFieldTnm = "当月末月別総平均単価"
 		End If
 		'存在チェック
-		agstrSQl = "SELECT TableAAA.*"
-		agstrSQL = agstrSQL & ",M_単位.単位名称 FROM M_単位 RIGHT JOIN "
-		agstrSQL = agstrSQL & "(SELECT "
-		agstrSQL = agstrSQL & "        '" & SESSION.SessionID & "' AS SESSIONID"
-		agstrSQL = agstrSQL & "        ,'" & agstrSysDate & "' AS 作成日時"
-		agstrSQL = agstrSQL & "        ,'" & agstrHeader & "' AS 年月"
-		agstrSQL = agstrSQL & "        ,G_在庫履歴F.企業CD"
-		agstrSQL = agstrSQL & "        ,G_在庫履歴F.店舗CD,M_店舗.店舗名称"
+		xSql = "SELECT TableAAA.*"
+		xSql = xSql & ",M_単位.単位名称 FROM M_単位 RIGHT JOIN "
+		xSql = xSql & "(SELECT "
+		xSql = xSql & "        '" & SESSION.SessionID & "' AS SESSIONID"
+		xSql = xSql & "        ,'" & agstrSysDate & "' AS 作成日時"
+		xSql = xSql & "        ,'" & agstrHeader & "' AS 年月"
+		xSql = xSql & "        ,G_在庫履歴F.企業CD"
+		xSql = xSql & "        ,G_在庫履歴F.店舗CD,M_店舗.店舗名称"
 
 		If agintKensakuJyouken = 1 Then
-			agstrSQL = agstrSQL & "        ,G_在庫履歴F.部門CD,M_部門.部門名称"
+			xSql = xSql & "        ,G_在庫履歴F.部門CD,M_部門.部門名称"
 		Else
-			agstrSQL = agstrSQL & "        ,0 as 部門CD,'aaa' AS 部門名称"
+			xSql = xSql & "        ,0 as 部門CD,'aaa' AS 部門名称"
 		End If
 
-		agstrSQL = agstrSQL & "        ,CASE WHEN VM_企業店舗食材.大分類CD IS NULL THEN 0        ELSE VM_企業店舗食材.大分類CD END AS 大分類CD"
-		agstrSQL = agstrSQL & "        ,CASE WHEN M_大分類.大分類名称      IS NULL THEN '未設定' ELSE M_大分類.大分類名称      END AS 大分類名称"
-		agstrSQL = agstrSQL & "        ,CASE WHEN VM_企業店舗食材.中分類CD IS NULL THEN 0        ELSE VM_企業店舗食材.中分類CD END AS 中分類CD"
-		agstrSQL = agstrSQL & "        ,CASE WHEN M_中分類.中分類名称      IS NULL THEN '未設定' ELSE M_中分類.中分類名称      END AS 中分類名称"
-		agstrSQL = agstrSQL & "        ,G_在庫履歴F.企業食材CD,VM_企業店舗食材.企業食材名称"
+		xSql = xSql & "        ,CASE WHEN VM_企業店舗食材.大分類CD IS NULL THEN 0        ELSE VM_企業店舗食材.大分類CD END AS 大分類CD"
+		xSql = xSql & "        ,CASE WHEN M_大分類.大分類名称      IS NULL THEN '未設定' ELSE M_大分類.大分類名称      END AS 大分類名称"
+		xSql = xSql & "        ,CASE WHEN VM_企業店舗食材.中分類CD IS NULL THEN 0        ELSE VM_企業店舗食材.中分類CD END AS 中分類CD"
+		xSql = xSql & "        ,CASE WHEN M_中分類.中分類名称      IS NULL THEN '未設定' ELSE M_中分類.中分類名称      END AS 中分類名称"
+		xSql = xSql & "        ,G_在庫履歴F.企業食材CD,VM_企業店舗食材.企業食材名称"
 		
-		agstrSQL = agstrSQL & "        ,CASE WHEN (  SUM(G_在庫履歴F.前月末棚卸数 * G_在庫履歴F." & apstrFieldSnm & ")"
-		agstrSQL = agstrSQL & "                    + SUM(G_在庫履歴F.当月仕入入庫金額) + SUM(G_在庫履歴F.当月本部移動入庫金額)"
-		agstrSQL = agstrSQL & "                    + SUM(G_在庫履歴F.当月移動入庫金額) - SUM(G_在庫履歴F.当月移動出庫金額)"
-		agstrSQL = agstrSQL & "                    + SUM(G_在庫履歴F.当月生産入庫金額)"
-		agstrSQL = agstrSQL & "                    - SUM(G_在庫履歴F.当月末棚卸数 * G_在庫履歴F." & apstrFieldTnm & ")) = 0 THEN 0 "
-		agstrSQL = agstrSQL & "              ELSE CASE WHEN SUM(   G_在庫履歴F.前月末棚卸数 + G_在庫履歴F.当月仕入入庫数 + G_在庫履歴F.当月本部移動入庫数"
-		agstrSQL = agstrSQL & "                        + G_在庫履歴F.当月移動入庫数 - G_在庫履歴F.当月移動出庫数 - G_在庫履歴F.当月末棚卸数) = 0 THEN 0"
-		agstrSQL = agstrSQL & "                    ELSE"
-		agstrSQL = agstrSQL & "                         (  SUM(G_在庫履歴F.前月末棚卸数 * G_在庫履歴F." & apstrFieldSnm & ") + SUM(CONVERT(money,G_在庫履歴F.当月仕入入庫金額))"
-		agstrSQL = agstrSQL & "                          + SUM(CONVERT(money,G_在庫履歴F.当月本部移動入庫金額)) + SUM(CONVERT(money,G_在庫履歴F.当月移動入庫金額)) "
-		agstrSQL = agstrSQL & "                          - SUM(CONVERT(money,G_在庫履歴F.当月移動出庫金額))"
-		agstrSQL = agstrSQL & "                          + SUM(G_在庫履歴F.当月生産入庫金額)"
-		agstrSQL = agstrSQL & "                          - SUM(G_在庫履歴F.当月末棚卸数 * G_在庫履歴F." & apstrFieldTnm & "))"
-		agstrSQL = agstrSQL & "                          / (SUM(CONVERT(money,G_在庫履歴F.前月末棚卸数)) + SUM(CONVERT(money,G_在庫履歴F.当月仕入入庫数)) + SUM(CONVERT(money,G_在庫履歴F.当月本部移動入庫数))"
-		agstrSQL = agstrSQL & "                          + SUM(CONVERT(money,G_在庫履歴F.当月移動入庫数)) - SUM(CONVERT(money,G_在庫履歴F.当月移動出庫数)) - SUM(CONVERT(money,G_在庫履歴F.当月末棚卸数)))"
-		agstrSQL = agstrSQL & "              END"
-		agstrSQL = agstrSQL & "         END AS 出庫単価"
+		xSql = xSql & "        ,CASE WHEN (  SUM(G_在庫履歴F.前月末棚卸数 * G_在庫履歴F." & apstrFieldSnm & ")"
+		xSql = xSql & "                    + SUM(G_在庫履歴F.当月仕入入庫金額) + SUM(G_在庫履歴F.当月本部移動入庫金額)"
+		xSql = xSql & "                    + SUM(G_在庫履歴F.当月移動入庫金額) - SUM(G_在庫履歴F.当月移動出庫金額)"
+		xSql = xSql & "                    + SUM(G_在庫履歴F.当月生産入庫金額)"
+		xSql = xSql & "                    - SUM(G_在庫履歴F.当月末棚卸数 * G_在庫履歴F." & apstrFieldTnm & ")) = 0 THEN 0 "
+		xSql = xSql & "              ELSE CASE WHEN SUM(   G_在庫履歴F.前月末棚卸数 + G_在庫履歴F.当月仕入入庫数 + G_在庫履歴F.当月本部移動入庫数"
+		xSql = xSql & "                        + G_在庫履歴F.当月移動入庫数 - G_在庫履歴F.当月移動出庫数 - G_在庫履歴F.当月末棚卸数) = 0 THEN 0"
+		xSql = xSql & "                    ELSE"
+		xSql = xSql & "                         (  SUM(G_在庫履歴F.前月末棚卸数 * G_在庫履歴F." & apstrFieldSnm & ") + SUM(CONVERT(money,G_在庫履歴F.当月仕入入庫金額))"
+		xSql = xSql & "                          + SUM(CONVERT(money,G_在庫履歴F.当月本部移動入庫金額)) + SUM(CONVERT(money,G_在庫履歴F.当月移動入庫金額)) "
+		xSql = xSql & "                          - SUM(CONVERT(money,G_在庫履歴F.当月移動出庫金額))"
+		xSql = xSql & "                          + SUM(G_在庫履歴F.当月生産入庫金額)"
+		xSql = xSql & "                          - SUM(G_在庫履歴F.当月末棚卸数 * G_在庫履歴F." & apstrFieldTnm & "))"
+		xSql = xSql & "                          / (SUM(CONVERT(money,G_在庫履歴F.前月末棚卸数)) + SUM(CONVERT(money,G_在庫履歴F.当月仕入入庫数)) + SUM(CONVERT(money,G_在庫履歴F.当月本部移動入庫数))"
+		xSql = xSql & "                          + SUM(CONVERT(money,G_在庫履歴F.当月移動入庫数)) - SUM(CONVERT(money,G_在庫履歴F.当月移動出庫数)) - SUM(CONVERT(money,G_在庫履歴F.当月末棚卸数)))"
+		xSql = xSql & "              END"
+		xSql = xSql & "         END AS 出庫単価"
 		
-		agstrSQL = agstrSQL & "        ,SUM(G_在庫履歴F.当月売上出庫数) AS 売上出庫数"
-		agstrSQL = agstrSQL & "        ,SUM(G_在庫履歴F.当月売上出庫金額) AS 売上出庫金額"
-		agstrSQL = agstrSQL & "        ,SUM(G_在庫履歴F.当月入力出庫数) AS 出庫入力数"
-		agstrSQL = agstrSQL & "        ,SUM(G_在庫履歴F.当月入力出庫金額) AS 出庫入力金額"
-		agstrSQL = agstrSQL & "        ,SUM(G_在庫履歴F.当月食材廃棄数 + G_在庫履歴F.当月ﾒﾆｭｰ廃棄数) AS 廃棄入力数"
-		agstrSQL = agstrSQL & "        ,SUM(G_在庫履歴F.当月食材廃棄金額 + G_在庫履歴F.当月ﾒﾆｭｰ廃棄金額 ) AS 廃棄入力金額"
-		agstrSQL = agstrSQL & "        ,  SUM(G_在庫履歴F.当月売上出庫数) + SUM(G_在庫履歴F.当月入力出庫数) "
-		agstrSQL = agstrSQL & "         + SUM(G_在庫履歴F.当月食材廃棄数) + SUM(G_在庫履歴F.当月ﾒﾆｭｰ廃棄数) + SUM(G_在庫履歴F.当月生産出庫数) AS 出庫数計数"
-		'agstrSQL = agstrSQL & "        ,SUM((  G_在庫履歴F.当月売上出庫数 + G_在庫履歴F.当月入力出庫数 "
-		'agstrSQL = agstrSQL & "              + G_在庫履歴F.当月食材廃棄数 + G_在庫履歴F.当月ﾒﾆｭｰ廃棄数 + G_在庫履歴F.当月生産出庫数) * G_在庫履歴F." & apstrFieldNM & ") AS 出庫数計金額"
-		agstrSQL = agstrSQL & "        ,SUM(  G_在庫履歴F.当月売上出庫金額 + G_在庫履歴F.当月入力出庫金額 "
-		agstrSQL = agstrSQL & "              + G_在庫履歴F.当月食材廃棄金額 + G_在庫履歴F.当月ﾒﾆｭｰ廃棄金額 + G_在庫履歴F.当月生産出庫金額) AS 出庫数計金額"
-		agstrSQL = agstrSQL & "        ,  SUM(G_在庫履歴F.当月売上出庫数) + SUM(G_在庫履歴F.当月入力出庫数) + SUM(G_在庫履歴F.当月食材廃棄数) + SUM(G_在庫履歴F.当月ﾒﾆｭｰ廃棄数) "
-		agstrSQL = agstrSQL & "         + SUM(G_在庫履歴F.当月棚卸出庫数) + SUM(G_在庫履歴F.当月生産出庫数) AS 実棚出庫数"
-		agstrSQL = agstrSQL & "        ,  SUM(G_在庫履歴F.前月末棚卸数 * G_在庫履歴F." & apstrFieldSnm & ")"
-		agstrSQL = agstrSQL & "         + SUM(G_在庫履歴F.当月仕入入庫金額) + SUM(G_在庫履歴F.当月本部移動入庫金額)"
-		agstrSQL = agstrSQL & "         + SUM(G_在庫履歴F.当月移動入庫金額) - SUM(G_在庫履歴F.当月移動出庫金額)"
-		agstrSQL = agstrSQL & "         - SUM(G_在庫履歴F.当月末棚卸数 * G_在庫履歴F." & apstrFieldTnm & ")  AS 実棚出庫金額"
+		xSql = xSql & "        ,SUM(G_在庫履歴F.当月売上出庫数) AS 売上出庫数"
+		xSql = xSql & "        ,SUM(G_在庫履歴F.当月売上出庫金額) AS 売上出庫金額"
+		xSql = xSql & "        ,SUM(G_在庫履歴F.当月入力出庫数) AS 出庫入力数"
+		xSql = xSql & "        ,SUM(G_在庫履歴F.当月入力出庫金額) AS 出庫入力金額"
+		xSql = xSql & "        ,SUM(G_在庫履歴F.当月食材廃棄数 + G_在庫履歴F.当月ﾒﾆｭｰ廃棄数) AS 廃棄入力数"
+		xSql = xSql & "        ,SUM(G_在庫履歴F.当月食材廃棄金額 + G_在庫履歴F.当月ﾒﾆｭｰ廃棄金額 ) AS 廃棄入力金額"
+		xSql = xSql & "        ,  SUM(G_在庫履歴F.当月売上出庫数) + SUM(G_在庫履歴F.当月入力出庫数) "
+		xSql = xSql & "         + SUM(G_在庫履歴F.当月食材廃棄数) + SUM(G_在庫履歴F.当月ﾒﾆｭｰ廃棄数) + SUM(G_在庫履歴F.当月生産出庫数) AS 出庫数計数"
+		xSql = xSql & "        ,SUM(  G_在庫履歴F.当月売上出庫金額 + G_在庫履歴F.当月入力出庫金額 "
+		xSql = xSql & "              + G_在庫履歴F.当月食材廃棄金額 + G_在庫履歴F.当月ﾒﾆｭｰ廃棄金額 + G_在庫履歴F.当月生産出庫金額) AS 出庫数計金額"
+		xSql = xSql & "        ,  SUM(G_在庫履歴F.当月売上出庫数) + SUM(G_在庫履歴F.当月入力出庫数) + SUM(G_在庫履歴F.当月食材廃棄数) + SUM(G_在庫履歴F.当月ﾒﾆｭｰ廃棄数) "
+		xSql = xSql & "         + SUM(G_在庫履歴F.当月棚卸出庫数) + SUM(G_在庫履歴F.当月生産出庫数) AS 実棚出庫数"
+		xSql = xSql & "        ,  SUM(G_在庫履歴F.前月末棚卸数 * G_在庫履歴F." & apstrFieldSnm & ")"
+		xSql = xSql & "         + SUM(G_在庫履歴F.当月仕入入庫金額) + SUM(G_在庫履歴F.当月本部移動入庫金額)"
+		xSql = xSql & "         + SUM(G_在庫履歴F.当月移動入庫金額) - SUM(G_在庫履歴F.当月移動出庫金額)"
+		xSql = xSql & "         - SUM(G_在庫履歴F.当月末棚卸数 * G_在庫履歴F." & apstrFieldTnm & ")  AS 実棚出庫金額"
 		'出庫差異数の考え方を変更!!
-		'agstrSQL = agstrSQL & "        ,SUM(G_在庫履歴F.当月棚卸出庫数) AS 出庫差異数"
-		agstrSQL = agstrSQL & "        ,CASE WHEN CONVERT(numeric,ISNULL(MAX(M_企業食材.ロス管理対象区分),1)) = 1 THEN"
-		agstrSQL = agstrSQL & "         SUM(G_在庫履歴F.当月棚卸出庫数 + G_在庫履歴F.当月食材廃棄数 + G_在庫履歴F.当月ﾒﾆｭｰ廃棄数)"
-		agstrSQL = agstrSQL & "         ELSE SUM(G_在庫履歴F.当月食材廃棄数 + G_在庫履歴F.当月ﾒﾆｭｰ廃棄数)"
-		agstrSQL = agstrSQL & "         END AS 出庫差異数"
+		xSql = xSql & "        ,CASE WHEN CONVERT(numeric,ISNULL(MAX(M_企業食材.ロス管理対象区分),1)) = 1 THEN"
+		xSql = xSql & "         SUM(G_在庫履歴F.当月棚卸出庫数 + G_在庫履歴F.当月食材廃棄数 + G_在庫履歴F.当月ﾒﾆｭｰ廃棄数)"
+		xSql = xSql & "         ELSE SUM(G_在庫履歴F.当月食材廃棄数 + G_在庫履歴F.当月ﾒﾆｭｰ廃棄数)"
+		xSql = xSql & "         END AS 出庫差異数"
 		'出庫差異数の考え方を変更!!
-		'agstrSQL = agstrSQL & "        ,  SUM(G_在庫履歴F.前月末棚卸数 * G_在庫履歴F." & apstrFieldSnm & ")"
-		'agstrSQL = agstrSQL & "         + SUM(G_在庫履歴F.当月仕入入庫金額) + SUM(G_在庫履歴F.当月本部移動入庫金額)"
-		'agstrSQL = agstrSQL & "         + SUM(G_在庫履歴F.当月移動入庫金額) + SUM(G_在庫履歴F.当月生産入庫金額) - SUM(G_在庫履歴F.当月移動出庫金額)"
-		'agstrSQL = agstrSQL & "         - SUM(((G_在庫履歴F.当月売上出庫数) + (G_在庫履歴F.当月入力出庫数)"
-		'agstrSQL = agstrSQL & "         + (G_在庫履歴F.当月ﾒﾆｭｰ廃棄数) + (G_在庫履歴F.当月食材廃棄数)"
-		'agstrSQL = agstrSQL & "         + (G_在庫履歴F.当月生産出庫数))"
-		'agstrSQL = agstrSQL & "         * G_在庫履歴F." & apstrFieldNM & ")"
-		'agstrSQL = agstrSQL & "         - SUM(G_在庫履歴F.当月末棚卸数 * G_在庫履歴F." & apstrFieldTnm & ") AS 出庫差異金額"
-		agstrSQL = agstrSQL & "         , SUM(G_在庫履歴F.当月棚卸出庫金額) AS 出庫差異金額 "
+		xSql = xSql & "         , SUM(G_在庫履歴F.当月棚卸出庫金額) AS 出庫差異金額 "
 		'半製品の場合を考慮
-		'agstrSQL = agstrSQL & "        ,CASE WHEN VM_企業店舗食材.新仕入先開始日 > '" & agstrGetumatu & "' THEN VM_企業店舗食材.単価単位 ELSE VM_企業店舗食材.新単価単位 END AS 単価単位"
-		agstrSQL = agstrSQL & "         ,CASE WHEN VM_企業店舗食材.半製品区分=1 THEN M_企業食材.本部在庫単位 ELSE ("
-		agstrSQL = agstrSQL & "          CASE WHEN VM_企業店舗食材.新仕入先開始日 > '" & agstrGetumatu & "' THEN VM_企業店舗食材.単価単位 ELSE VM_企業店舗食材.新単価単位 END) END AS 単価単位"
+		xSql = xSql & "         ,CASE WHEN VM_企業店舗食材.半製品区分=1 THEN M_企業食材.本部在庫単位 ELSE ("
+		xSql = xSql & "          CASE WHEN VM_企業店舗食材.新仕入先開始日 > '" & agstrGetumatu & "' THEN VM_企業店舗食材.単価単位 ELSE VM_企業店舗食材.新単価単位 END) END AS 単価単位"
 
-		agstrSQL = agstrSQL & "        ,SUM(G_在庫履歴F.当月生産出庫数) AS 生産出庫数"
-		agstrSQL = agstrSQL & "        ,SUM(G_在庫履歴F.当月生産出庫金額) AS 生産出庫金額"
-		agstrSQL = agstrSQL & "        ,CONVERT(numeric,ISNULL(MAX(M_企業食材.ロス管理対象区分),1)) AS ﾛｽ管理対象区分"
+		xSql = xSql & "        ,SUM(G_在庫履歴F.当月生産出庫数) AS 生産出庫数"
+		xSql = xSql & "        ,SUM(G_在庫履歴F.当月生産出庫金額) AS 生産出庫金額"
+		xSql = xSql & "        ,CONVERT(numeric,ISNULL(MAX(M_企業食材.ロス管理対象区分),1)) AS ﾛｽ管理対象区分"
 
-		agstrSQL = agstrSQL & "   FROM G_在庫履歴F "
+		xSql = xSql & "   FROM G_在庫履歴F "
 
 		If agintKensakuJyouken = 1 Then
-			agstrSQL = agstrSQL & " LEFT JOIN M_部門 ON "
-			agstrSQL = agstrSQL & "               G_在庫履歴F.企業CD = M_部門.企業CD "
-			agstrSQL = agstrSQL & "           AND G_在庫履歴F.店舗CD = M_部門.店舗CD "
-			agstrSQL = agstrSQL & "           AND G_在庫履歴F.部門CD = M_部門.部門CD "
+			xSql = xSql & " LEFT JOIN M_部門 ON "
+			xSql = xSql & "               G_在庫履歴F.企業CD = M_部門.企業CD "
+			xSql = xSql & "           AND G_在庫履歴F.店舗CD = M_部門.店舗CD "
+			xSql = xSql & "           AND G_在庫履歴F.部門CD = M_部門.部門CD "
 		End If
 
-		agstrSQL = agstrSQL & " LEFT JOIN VM_企業店舗食材 "
-		agstrSQL = agstrSQL & " LEFT JOIN M_大分類 ON "
-		agstrSQL = agstrSQL & "               VM_企業店舗食材.企業CD = M_大分類.企業CD "
-		agstrSQL = agstrSQL & "           AND VM_企業店舗食材.大分類CD = M_大分類.大分類CD "
-		agstrSQL = agstrSQL & " LEFT JOIN M_中分類 ON "
-		agstrSQL = agstrSQL & "               VM_企業店舗食材.企業CD = M_中分類.企業CD "
-		agstrSQL = agstrSQL & "           AND VM_企業店舗食材.大分類CD = M_中分類.大分類CD "
-		agstrSQL = agstrSQL & "           AND VM_企業店舗食材.中分類CD = M_中分類.中分類CD ON"
-		agstrSQL = agstrSQL & "               G_在庫履歴F.企業CD = VM_企業店舗食材.企業CD "
-		agstrSQL = agstrSQL & "           AND G_在庫履歴F.店舗CD = VM_企業店舗食材.店舗CD "
-		agstrSQL = agstrSQL & "           AND G_在庫履歴F.企業食材CD = VM_企業店舗食材.企業食材CD "
-		agstrSQL = agstrSQL & " LEFT JOIN M_店舗 ON "
-		agstrSQL = agstrSQL & "               M_店舗.企業CD = G_在庫履歴F.企業CD "
-		agstrSQL = agstrSQL & "           AND M_店舗.店舗CD = G_在庫履歴F.店舗CD "
+		xSql = xSql & " LEFT JOIN VM_企業店舗食材 "
+		xSql = xSql & " LEFT JOIN M_大分類 ON "
+		xSql = xSql & "               VM_企業店舗食材.企業CD = M_大分類.企業CD "
+		xSql = xSql & "           AND VM_企業店舗食材.大分類CD = M_大分類.大分類CD "
+		xSql = xSql & " LEFT JOIN M_中分類 ON "
+		xSql = xSql & "               VM_企業店舗食材.企業CD = M_中分類.企業CD "
+		xSql = xSql & "           AND VM_企業店舗食材.大分類CD = M_中分類.大分類CD "
+		xSql = xSql & "           AND VM_企業店舗食材.中分類CD = M_中分類.中分類CD ON"
+		xSql = xSql & "               G_在庫履歴F.企業CD = VM_企業店舗食材.企業CD "
+		xSql = xSql & "           AND G_在庫履歴F.店舗CD = VM_企業店舗食材.店舗CD "
+		xSql = xSql & "           AND G_在庫履歴F.企業食材CD = VM_企業店舗食材.企業食材CD "
+		xSql = xSql & " LEFT JOIN M_店舗 ON "
+		xSql = xSql & "               M_店舗.企業CD = G_在庫履歴F.企業CD "
+		xSql = xSql & "           AND M_店舗.店舗CD = G_在庫履歴F.店舗CD "
 
-		agstrSQL = agstrSQL & " LEFT JOIN M_企業食材 ON "
-		agstrSQL = agstrSQL & "           M_企業食材.企業CD     = G_在庫履歴F.企業CD "
-		agstrSQL = agstrSQL & "       AND M_企業食材.企業食材CD = G_在庫履歴F.企業食材CD "
+		xSql = xSql & " LEFT JOIN M_企業食材 ON "
+		xSql = xSql & "           M_企業食材.企業CD     = G_在庫履歴F.企業CD "
+		xSql = xSql & "       AND M_企業食材.企業食材CD = G_在庫履歴F.企業食材CD "
 
-		agstrSQL = agstrSQL & " WHERE "
+		xSql = xSql & " WHERE "
 		
 		Select Case agstrProcID
 		Case "0"	'通常機能
-			agstrSQL = agstrSQL & "     G_在庫履歴F.企業CD = " & agintLogonKigyoCd
-			agstrSQL = agstrSQL & " AND G_在庫履歴F.店舗CD IN (" & agstrKigyoTenpoCSV & ")"
+			xSql = xSql & "     G_在庫履歴F.企業CD = " & agintLogonKigyoCd
+			xSql = xSql & " AND G_在庫履歴F.店舗CD IN (" & agstrKigyoTenpoCSV & ")"
 		Case "1"	'ｼﾞｰ機能
-			agstrSQL = agstrSQL & "   right('000000'+convert(varchar,G_在庫履歴F.企業CD),8)"			
-			agstrSQL = agstrSQL & " + right('000'+convert(varchar,G_在庫履歴F.店舗CD),4) IN (" & agstrKigyoTenpoCSV & ")"
+			xSql = xSql & "   right('000000'+convert(varchar,G_在庫履歴F.企業CD),8)"			
+			xSql = xSql & " + right('000'+convert(varchar,G_在庫履歴F.店舗CD),4) IN (" & agstrKigyoTenpoCSV & ")"
 			If aglngKigyoCd <> "0" Then
-				agstrSQL = agstrSQL & " AND G_在庫履歴F.企業CD = " & aglngKigyoCd
+				xSql = xSql & " AND G_在庫履歴F.企業CD = " & aglngKigyoCd
 			End If
 		Case "2"	'ｻﾞｰ機能
-			agstrSQL = agstrSQL & "   right('000000'+convert(varchar,G_在庫履歴F.企業CD),8)"			
-			agstrSQL = agstrSQL & " + right('000'+convert(varchar,G_在庫履歴F.店舗CD),4) IN (" & agstrKigyoTenpoCSV & ")"
+			xSql = xSql & "   right('000000'+convert(varchar,G_在庫履歴F.企業CD),8)"			
+			xSql = xSql & " + right('000'+convert(varchar,G_在庫履歴F.店舗CD),4) IN (" & agstrKigyoTenpoCSV & ")"
 			If aglngKigyoCd <> "0" Then
-				agstrSQL = agstrSQL & " AND G_在庫履歴F.企業CD = " & aglngKigyoCd
+				xSql = xSql & " AND G_在庫履歴F.企業CD = " & aglngKigyoCd
 			End If
 		Case "3"	'SVR機能
-			agstrSQL = agstrSQL & "   right('000000'+convert(varchar,G_在庫履歴F.企業CD),8)"			
-			agstrSQL = agstrSQL & " + right('000'+convert(varchar,G_在庫履歴F.店舗CD),4) IN (" & agstrKigyoTenpoCSV & ")"
+			xSql = xSql & "   right('000000'+convert(varchar,G_在庫履歴F.企業CD),8)"			
+			xSql = xSql & " + right('000'+convert(varchar,G_在庫履歴F.店舗CD),4) IN (" & agstrKigyoTenpoCSV & ")"
 			If aglngKigyoCd <> "0" Then
-				agstrSQL = agstrSQL & " AND G_在庫履歴F.企業CD = " & aglngKigyoCd
+				xSql = xSql & " AND G_在庫履歴F.企業CD = " & aglngKigyoCd
 			End If
 		End Select
 		
         '部門コード
         If aglngBumonCd <> "NOSELECT" Then
-            agstrSQL = agstrSQL & " AND G_在庫履歴F.部門CD=" & aglngBumonCd
+            xSql = xSql & " AND G_在庫履歴F.部門CD=" & aglngBumonCd
         Else
-			agstrSQL = agstrSQL & " AND G_在庫履歴F.部門CD >= 0"
+			xSql = xSql & " AND G_在庫履歴F.部門CD >= 0"
         End If
         '大分類コード
         If aglngDaiBunruiCd <> "NOSELECT" Then
-            agstrSQL = agstrSQL & " AND VM_企業店舗食材.大分類CD=" & aglngDaiBunruiCd
+            xSql = xSql & " AND VM_企業店舗食材.大分類CD=" & aglngDaiBunruiCd
         End If
         '中分類コード
         If aglngTyuuBunruiCd <> "NOSELECT" Then
-            agstrSQL = agstrSQL & " AND VM_企業店舗食材.中分類CD=" & aglngTyuuBunruiCd
+            xSql = xSql & " AND VM_企業店舗食材.中分類CD=" & aglngTyuuBunruiCd
         End If
         '年月
         If agstrNengetu <> "" Then
-            agstrSQL = agstrSQL & " AND G_在庫履歴F.年月='" & agstrNengetu & "' "
+            xSql = xSql & " AND G_在庫履歴F.年月='" & agstrNengetu & "' "
         End If
-        '管理対象外の食材は含まない ↓最後のwhere句に移動
- 		'agstrSQL = agstrSQL & " AND M_企業食材.ロス管理対象区分 <> 0 "
-       
+        
+		If vstrHanseihinKbn <> "" Then
+			xSql = xSql & " AND VM_企業店舗食材.半製品区分 = " & vstrHanseihinKbn
+		End If
+		
         'グループ集計--------------------------------
-        agstrSQl = agstrSQL & " GROUP BY G_在庫履歴F.企業CD"
-        agstrSQl = agstrSQL & "         ,VM_企業店舗食材.企業名称"
-        agstrSQl = agstrSQL & "         ,G_在庫履歴F.店舗CD"
-        agstrSQl = agstrSQL & "         ,M_店舗.店舗名称"
+        xSql = xSql & " GROUP BY G_在庫履歴F.企業CD"
+        xSql = xSql & "         ,VM_企業店舗食材.企業名称"
+        xSql = xSql & "         ,G_在庫履歴F.店舗CD"
+        xSql = xSql & "         ,M_店舗.店舗名称"
 
         If agintKensakuJyouken = 1 Then
-			agstrSQl = agstrSQL & ",G_在庫履歴F.部門CD"
-			agstrSQl = agstrSQL & ",M_部門.部門名称"
+			xSql = xSql & ",G_在庫履歴F.部門CD"
+			xSql = xSql & ",M_部門.部門名称"
         End If
 
-        agstrSQl = agstrSQL & ",VM_企業店舗食材.大分類CD"
-        agstrSQl = agstrSQL & ",M_大分類.大分類名称"
-        agstrSQl = agstrSQL & ",VM_企業店舗食材.中分類CD"
-        agstrSQl = agstrSQL & ",M_中分類.中分類名称"
-        agstrSQl = agstrSQL & ",G_在庫履歴F.企業食材CD"
-        agstrSQl = agstrSQL & ",VM_企業店舗食材.企業食材名称"
-        agstrSQl = agstrSQL & ",VM_企業店舗食材.新仕入先開始日"
-        agstrSQl = agstrSQL & ",VM_企業店舗食材.新単価単位"
-        agstrSQl = agstrSQL & ",VM_企業店舗食材.単価単位"
-        agstrSQl = agstrSQL & ",VM_企業店舗食材.半製品区分"
-        agstrSQl = agstrSQL & ",M_企業食材.本部在庫単位"
+        xSql = xSql & ",VM_企業店舗食材.大分類CD"
+        xSql = xSql & ",M_大分類.大分類名称"
+        xSql = xSql & ",VM_企業店舗食材.中分類CD"
+        xSql = xSql & ",M_中分類.中分類名称"
+        xSql = xSql & ",G_在庫履歴F.企業食材CD"
+        xSql = xSql & ",VM_企業店舗食材.企業食材名称"
+        xSql = xSql & ",VM_企業店舗食材.新仕入先開始日"
+        xSql = xSql & ",VM_企業店舗食材.新単価単位"
+        xSql = xSql & ",VM_企業店舗食材.単価単位"
+        xSql = xSql & ",VM_企業店舗食材.半製品区分"
+        xSql = xSql & ",M_企業食材.本部在庫単位"
         '-------------------------------------------
 
-        agstrSQl = agstrSQL & ") AS TableAAA ON"
-        agstrSQl = agstrSQL & " TableAAA.単価単位 = M_単位.単位CD "
+        xSql = xSql & ") AS TableAAA ON"
+        xSql = xSql & " TableAAA.単価単位 = M_単位.単位CD "
 
 		'棚ロスありきの考えを変更
-		'agstrSQl = agstrSQL & " WHERE     TableAAA.出庫数計金額 <> 0 "
-		'agstrSQl = agstrSQL & "       AND TableAAA.出庫差異金額 <> 0 "
-		agstrSQl = agstrSQL & " WHERE (TableAAA.ﾛｽ管理対象区分 = 2 AND TableAAA.廃棄入力金額 <> 0) "
-		'agstrSQl = agstrSQL & "    OR (TableAAA.ﾛｽ管理対象区分=1 AND ((TableAAA.出庫数計金額 <> 0 AND TableAAA.出庫差異金額 <> 0) OR (TableAAA.廃棄入力金額 <> 0))) "
-        agstrSQl = agstrSQL & "    OR (TableAAA.ﾛｽ管理対象区分=1 AND ((TableAAA.実棚出庫金額 <> 0 AND TableAAA.出庫差異金額 <> 0) OR (TableAAA.廃棄入力金額 <> 0))) "
-      
-		If agintKensakuJyouken = 0 Then
-			agstrSQL = agstrSQL & " ORDER BY 店舗CD"
-			agstrSQL = agstrSQL & "         ,大分類CD"
-			agstrSQL = agstrSQL & "         ,中分類CD"
-			agstrSQL = agstrSQL & "         ,企業食材CD "
-		Else
-			agstrSQL = agstrSQL & " ORDER BY 店舗CD"
-			agstrSQL = agstrSQL & "         ,部門CD"
-			agstrSQL = agstrSQL & "         ,大分類CD"
-			agstrSQL = agstrSQL & "         ,中分類CD"
-			agstrSQL = agstrSQL & "         ,企業食材CD "
-		End If
+		xSql = xSql & " WHERE (TableAAA.ﾛｽ管理対象区分 = 2 AND TableAAA.廃棄入力金額 <> 0) "
+        xSql = xSql & "    OR (TableAAA.ﾛｽ管理対象区分=1 AND ((TableAAA.実棚出庫金額 <> 0 AND TableAAA.出庫差異金額 <> 0) OR (TableAAA.廃棄入力金額 <> 0))) "
         
     Else
 		
@@ -686,7 +690,7 @@ Function afCrtSQL(apintFlg)
 		apstrYokuZan = apstrYokuZan & "-(G_在庫F.翌月入力出庫数)-(G_在庫F.翌月ﾒﾆｭｰ廃棄数)-(G_在庫F.翌月食材廃棄数)"
 		apstrYokuZan = apstrYokuZan & "-(G_在庫F.翌月棚卸出庫数)-(G_在庫F.翌月生産出庫数)"
 		
-		agstrSQL = ""
+		xSql = ""
 		For aplngIdx = 0 To 1
 			Select Case  agintNengetuFlg 
 			Case 1 '締年月の翌月指定時
@@ -698,468 +702,449 @@ Function afCrtSQL(apintFlg)
 					apstrFieldNM = "当月"
 					apstrYM = format(agstrNengetu,"yyyy/mm")
 
-					agstrSQL = agstrSQL & " SELECT "
-					agstrSQL = agstrSQL & "        MAX(SESSIONID)"
-					agstrSQL = agstrSQL & "       ,MAX(作成日時)"
-					agstrSQL = agstrSQL & "       ,MAX(年月)"
-					agstrSQL = agstrSQL & "       ,企業CD"
-					agstrSQL = agstrSQL & "       ,店舗CD"
-					agstrSQL = agstrSQL & "       ,店舗名称"
-					agstrSQL = agstrSQL & "       ,部門CD"
-					agstrSQL = agstrSQL & "       ,部門名称"
-					agstrSQL = agstrSQL & "       ,大分類CD"
-					agstrSQL = agstrSQL & "       ,大分類名称"
-					agstrSQL = agstrSQL & "       ,中分類CD"
-					agstrSQL = agstrSQL & "       ,中分類名称"
-					agstrSQL = agstrSQL & "       ,企業食材CD"
-					agstrSQL = agstrSQL & "       ,企業食材名称"
-					agstrSQL = agstrSQL & "       ,CASE WHEN SUM(CONVERT(money,分子)) = 0 THEN 0 "
-					agstrSQL = agstrSQL & "             ELSE "
-					agstrSQL = agstrSQL & "                  CASE WHEN SUM(分母) = 0 THEN SUM(最終仕入単価) "
-					agstrSQL = agstrSQL & "                       ELSE SUM(CONVERT(money,分子)) / SUM(分母) "
-					agstrSQL = agstrSQL & "                  END "
-					agstrSQL = agstrSQL & "        END AS 出庫単価 "
-					agstrSQL = agstrSQL & "       ,SUM(売上出庫数)   AS 売上出庫数"
-					agstrSQL = agstrSQL & "       ,SUM(売上出庫金額) AS 売上出庫金額"
-					agstrSQL = agstrSQL & "       ,SUM(出庫入力数)   AS 出庫入力数"
-					agstrSQL = agstrSQL & "       ,SUM(出庫入力金額) AS 出庫入力金額"
-					agstrSQL = agstrSQL & "       ,SUM(廃棄入力数)   AS 廃棄入力数"
-					agstrSQL = agstrSQL & "       ,SUM(廃棄入力金額) AS 廃棄入力金額"
-					agstrSQL = agstrSQL & "       ,SUM(出庫数計数)   AS 出庫数計数"
-					agstrSQL = agstrSQL & "       ,SUM(出庫数計金額) AS 出庫数計金額"
-					agstrSQL = agstrSQL & "       ,SUM(実棚出庫数)   AS 実棚出庫数"
-					agstrSQL = agstrSQL & "       ,SUM(実棚出庫金額) AS 実棚出庫金額"
-					agstrSQL = agstrSQL & "       ,SUM(出庫差異数)   AS 出庫差異数"
-					agstrSQL = agstrSQL & "       ,SUM(出庫差異金額) AS 出庫差異金額"
-					agstrSQL = agstrSQL & "       ,MAX(単価単位)"
-					agstrSQL = agstrSQL & "       ,SUM(生産出庫数)   AS 生産出庫数"
-					agstrSQL = agstrSQL & "       ,SUM(生産出庫金額) AS 生産出庫金額"
-					agstrSQL = agstrSQL & "       ,MAX(ﾛｽ管理対象区分) AS ﾛｽ管理対象区分"
-					agstrSQL = agstrSQL & "       ,MAX(単位名称) AS 単位名称"
-					agstrSQL = agstrSQL & " FROM ("
+					xSql = xSql & " SELECT "
+					xSql = xSql & "        MAX(SESSIONID)"
+					xSql = xSql & "       ,MAX(作成日時)"
+					xSql = xSql & "       ,MAX(年月)"
+					xSql = xSql & "       ,企業CD"
+					xSql = xSql & "       ,店舗CD"
+					xSql = xSql & "       ,店舗名称"
+					xSql = xSql & "       ,部門CD"
+					xSql = xSql & "       ,部門名称"
+					xSql = xSql & "       ,大分類CD"
+					xSql = xSql & "       ,大分類名称"
+					xSql = xSql & "       ,中分類CD"
+					xSql = xSql & "       ,中分類名称"
+					xSql = xSql & "       ,企業食材CD"
+					xSql = xSql & "       ,企業食材名称"
+					xSql = xSql & "       ,CASE WHEN SUM(CONVERT(money,分子)) = 0 THEN 0 "
+					xSql = xSql & "             ELSE "
+					xSql = xSql & "                  CASE WHEN SUM(分母) = 0 THEN SUM(最終仕入単価) "
+					xSql = xSql & "                       ELSE SUM(CONVERT(money,分子)) / SUM(分母) "
+					xSql = xSql & "                  END "
+					xSql = xSql & "        END AS 出庫単価 "
+					xSql = xSql & "       ,SUM(売上出庫数)   AS 売上出庫数"
+					xSql = xSql & "       ,SUM(売上出庫金額) AS 売上出庫金額"
+					xSql = xSql & "       ,SUM(出庫入力数)   AS 出庫入力数"
+					xSql = xSql & "       ,SUM(出庫入力金額) AS 出庫入力金額"
+					xSql = xSql & "       ,SUM(廃棄入力数)   AS 廃棄入力数"
+					xSql = xSql & "       ,SUM(廃棄入力金額) AS 廃棄入力金額"
+					xSql = xSql & "       ,SUM(出庫数計数)   AS 出庫数計数"
+					xSql = xSql & "       ,SUM(出庫数計金額) AS 出庫数計金額"
+					xSql = xSql & "       ,SUM(実棚出庫数)   AS 実棚出庫数"
+					xSql = xSql & "       ,SUM(実棚出庫金額) AS 実棚出庫金額"
+					xSql = xSql & "       ,SUM(出庫差異数)   AS 出庫差異数"
+					xSql = xSql & "       ,SUM(出庫差異金額) AS 出庫差異金額"
+					xSql = xSql & "       ,MAX(単価単位)"
+					xSql = xSql & "       ,SUM(生産出庫数)   AS 生産出庫数"
+					xSql = xSql & "       ,SUM(生産出庫金額) AS 生産出庫金額"
+					xSql = xSql & "       ,MAX(ﾛｽ管理対象区分) AS ﾛｽ管理対象区分"
+					xSql = xSql & "       ,MAX(単位名称) AS 単位名称"
+					xSql = xSql & " FROM ("
 				Else
 					apstrFieldNM = "翌月"
 					apstrYM = format(dateadd("m",-1,agstrNengetu),"yyyy/mm")
-					agstrSQL = agstrSQL & " UNION "
+					xSql = xSql & " UNION "
 				End If
 			End Select
 
 			'データ取得
-			agstrSQL = agstrSQL & "SELECT TableAAA.*"
-			agstrSQL = agstrSQL & "      ,M_単位.単位名称 FROM M_単位 RIGHT JOIN "
-			agstrSQL = agstrSQL & "      (SELECT"
-			agstrSQL = agstrSQL & "              '" & SESSION.SessionID & "' as SESSIONID"
-			agstrSQL = agstrSQL & "             ,'" & agstrSysDate & "' as 作成日時"
-			agstrSQL = agstrSQL & "             ,'" & agstrHeader & "' as 年月"
-			agstrSQL = agstrSQL & "             ,G_在庫F.企業CD"
-			agstrSQL = agstrSQL & "             ,G_在庫F.店舗CD,M_店舗.店舗名称"
+			xSql = xSql & "SELECT TableAAA.*"
+			xSql = xSql & "      ,M_単位.単位名称 FROM M_単位 RIGHT JOIN "
+			xSql = xSql & "      (SELECT"
+			xSql = xSql & "              '" & SESSION.SessionID & "' as SESSIONID"
+			xSql = xSql & "             ,'" & agstrSysDate & "' as 作成日時"
+			xSql = xSql & "             ,'" & agstrHeader & "' as 年月"
+			xSql = xSql & "             ,G_在庫F.企業CD"
+			xSql = xSql & "             ,G_在庫F.店舗CD,M_店舗.店舗名称"
 
 			If agintKensakuJyouken = 1 Then
-				agstrSQL = agstrSQL & ",G_在庫F.部門CD"
-				agstrSQL = agstrSQL & ",M_部門.部門名称"
+				xSql = xSql & ",G_在庫F.部門CD"
+				xSql = xSql & ",M_部門.部門名称"
 			Else
-				agstrSQL = agstrSQL & ",0 AS 部門CD"
-				agstrSQL = agstrSQL & ",'aaa' AS 部門名称"
+				xSql = xSql & ",0 AS 部門CD"
+				xSql = xSql & ",'aaa' AS 部門名称"
 			End If
 			
-			agstrSQL = agstrSQL & ",CASE WHEN VM_企業店舗食材.大分類CD IS NULL THEN 0        ELSE VM_企業店舗食材.大分類CD END AS 大分類CD"
-			agstrSQL = agstrSQL & ",CASE WHEN M_大分類.大分類名称      IS NULL THEN '未設定' ELSE M_大分類.大分類名称      END AS 大分類名称"
-			agstrSQL = agstrSQL & ",CASE WHEN VM_企業店舗食材.中分類CD IS NULL THEN 0        ELSE VM_企業店舗食材.中分類CD END AS 中分類CD"
-			agstrSQL = agstrSQL & ",CASE WHEN M_中分類.中分類名称      IS NULL THEN '未設定' ELSE M_中分類.中分類名称      END AS 中分類名称"
-			agstrSQL = agstrSQL & ",G_在庫F.企業食材CD,VM_企業店舗食材.企業食材名称"
+			xSql = xSql & ",CASE WHEN VM_企業店舗食材.大分類CD IS NULL THEN 0        ELSE VM_企業店舗食材.大分類CD END AS 大分類CD"
+			xSql = xSql & ",CASE WHEN M_大分類.大分類名称      IS NULL THEN '未設定' ELSE M_大分類.大分類名称      END AS 大分類名称"
+			xSql = xSql & ",CASE WHEN VM_企業店舗食材.中分類CD IS NULL THEN 0        ELSE VM_企業店舗食材.中分類CD END AS 中分類CD"
+			xSql = xSql & ",CASE WHEN M_中分類.中分類名称      IS NULL THEN '未設定' ELSE M_中分類.中分類名称      END AS 中分類名称"
+			xSql = xSql & ",G_在庫F.企業食材CD,VM_企業店舗食材.企業食材名称"
 			
 			Select Case agintNengetuFlg
 			Case 1		'当月
-				agstrSQL = agstrSQL & ",CASE WHEN   SUM(G_在庫F.前月末棚卸数 * G_在庫F." & apstrFieldSnm & ") "
-				agstrSQL = agstrSQL & "           + SUM(CONVERT(money,G_在庫F.当月仕入入庫金額)) "
-				agstrSQL = agstrSQL & "           + SUM(CONVERT(money,G_在庫F.当月本部移動入庫金額)) "
-				agstrSQL = agstrSQL & "           + SUM(CONVERT(money,G_在庫F.当月移動入庫金額)) "
-				agstrSQL = agstrSQL & "           - SUM(CONVERT(money,G_在庫F.当月移動出庫金額)) "
-		        agstrSQL = agstrSQL & "           + SUM(CONVERT(money,G_在庫F.当月生産入庫金額))"
-				agstrSQL = agstrSQL & "           - SUM((" & apstrTouZan & ") * G_在庫F.当月末最終仕入単価) = 0 THEN 0 "
-				agstrSQL = agstrSQL & "      ELSE "
-				agstrSQL = agstrSQL & "           CASE WHEN   SUM(CONVERT(money,G_在庫F.前月末棚卸数)) "
-				agstrSQL = agstrSQL & "                     + SUM(CONVERT(money,G_在庫F.当月仕入入庫数)) "
-				agstrSQL = agstrSQL & "                     + SUM(CONVERT(money,G_在庫F.当月本部移動入庫数))"
-				agstrSQL = agstrSQL & "                     + SUM(CONVERT(money,G_在庫F.当月移動入庫数)) "
-				agstrSQL = agstrSQL & "                     - SUM(CONVERT(money,G_在庫F.当月移動出庫数)) "
-				agstrSQL = agstrSQL & "                     - SUM(" & apstrTouZan & ") = 0 THEN SUM(G_在庫F.当月末最終仕入単価) "
-				agstrSQL = agstrSQL & "                ELSE "
-				agstrSQL = agstrSQL & "                      (  SUM(G_在庫F.前月末棚卸数 * G_在庫F." & apstrFieldSnm & ") "
-				agstrSQL = agstrSQL & "                       + SUM(CONVERT(money,G_在庫F.当月仕入入庫金額)) "
-				agstrSQL = agstrSQL & "                       + SUM(CONVERT(money,G_在庫F.当月本部移動入庫金額)) "
-				agstrSQL = agstrSQL & "                       + SUM(CONVERT(money,G_在庫F.当月移動入庫金額)) "
-				agstrSQL = agstrSQL & "                       - SUM(CONVERT(money,G_在庫F.当月移動出庫金額)) "
-		        agstrSQL = agstrSQL & "                       + SUM(CONVERT(money,G_在庫F.当月生産入庫金額))"
-				agstrSQL = agstrSQL & "                       - SUM((" & apstrTouZan & ") * G_在庫F.当月末最終仕入単価)"
-				agstrSQL = agstrSQL & "                      ) "
-				agstrSQL = agstrSQL & "                      / (  SUM(CONVERT(money,G_在庫F.前月末棚卸数)) "
-				agstrSQL = agstrSQL & "                         + SUM(CONVERT(money,G_在庫F.当月仕入入庫数)) "
-				agstrSQL = agstrSQL & "                         + SUM(CONVERT(money,G_在庫F.当月本部移動入庫数))"
-				agstrSQL = agstrSQL & "                         + SUM(CONVERT(money,G_在庫F.当月移動入庫数)) "
-				agstrSQL = agstrSQL & "                         - SUM(CONVERT(money,G_在庫F.当月移動出庫数)) "
-				agstrSQL = agstrSQL & "                         - SUM(" & apstrTouZan & ")"
-				agstrSQL = agstrSQL & "                        ) "
-				agstrSQL = agstrSQL & "           END "
-				agstrSQL = agstrSQL & " END AS 出庫単価"				
+				xSql = xSql & ",CASE WHEN   SUM(G_在庫F.前月末棚卸数 * G_在庫F." & apstrFieldSnm & ") "
+				xSql = xSql & "           + SUM(CONVERT(money,G_在庫F.当月仕入入庫金額)) "
+				xSql = xSql & "           + SUM(CONVERT(money,G_在庫F.当月本部移動入庫金額)) "
+				xSql = xSql & "           + SUM(CONVERT(money,G_在庫F.当月移動入庫金額)) "
+				xSql = xSql & "           - SUM(CONVERT(money,G_在庫F.当月移動出庫金額)) "
+		        xSql = xSql & "           + SUM(CONVERT(money,G_在庫F.当月生産入庫金額))"
+				xSql = xSql & "           - SUM((" & apstrTouZan & ") * G_在庫F.当月末最終仕入単価) = 0 THEN 0 "
+				xSql = xSql & "      ELSE "
+				xSql = xSql & "           CASE WHEN   SUM(CONVERT(money,G_在庫F.前月末棚卸数)) "
+				xSql = xSql & "                     + SUM(CONVERT(money,G_在庫F.当月仕入入庫数)) "
+				xSql = xSql & "                     + SUM(CONVERT(money,G_在庫F.当月本部移動入庫数))"
+				xSql = xSql & "                     + SUM(CONVERT(money,G_在庫F.当月移動入庫数)) "
+				xSql = xSql & "                     - SUM(CONVERT(money,G_在庫F.当月移動出庫数)) "
+				xSql = xSql & "                     - SUM(" & apstrTouZan & ") = 0 THEN SUM(G_在庫F.当月末最終仕入単価) "
+				xSql = xSql & "                ELSE "
+				xSql = xSql & "                      (  SUM(G_在庫F.前月末棚卸数 * G_在庫F." & apstrFieldSnm & ") "
+				xSql = xSql & "                       + SUM(CONVERT(money,G_在庫F.当月仕入入庫金額)) "
+				xSql = xSql & "                       + SUM(CONVERT(money,G_在庫F.当月本部移動入庫金額)) "
+				xSql = xSql & "                       + SUM(CONVERT(money,G_在庫F.当月移動入庫金額)) "
+				xSql = xSql & "                       - SUM(CONVERT(money,G_在庫F.当月移動出庫金額)) "
+		        xSql = xSql & "                       + SUM(CONVERT(money,G_在庫F.当月生産入庫金額))"
+				xSql = xSql & "                       - SUM((" & apstrTouZan & ") * G_在庫F.当月末最終仕入単価)"
+				xSql = xSql & "                      ) "
+				xSql = xSql & "                      / (  SUM(CONVERT(money,G_在庫F.前月末棚卸数)) "
+				xSql = xSql & "                         + SUM(CONVERT(money,G_在庫F.当月仕入入庫数)) "
+				xSql = xSql & "                         + SUM(CONVERT(money,G_在庫F.当月本部移動入庫数))"
+				xSql = xSql & "                         + SUM(CONVERT(money,G_在庫F.当月移動入庫数)) "
+				xSql = xSql & "                         - SUM(CONVERT(money,G_在庫F.当月移動出庫数)) "
+				xSql = xSql & "                         - SUM(" & apstrTouZan & ")"
+				xSql = xSql & "                        ) "
+				xSql = xSql & "           END "
+				xSql = xSql & " END AS 出庫単価"				
 			Case 2		'翌月
-				agstrSQL = agstrSQL & ",CASE WHEN   SUM((" & apstrTouZan & ") *  G_在庫F.当月末最終仕入単価)"
-				agstrSQL = agstrSQL & "           + SUM(CONVERT(money,G_在庫F.翌月仕入入庫金額)) "
-				agstrSQL = agstrSQL & "           + SUM(CONVERT(money,G_在庫F.翌月本部移動入庫金額))"
-				agstrSQL = agstrSQL & "           + SUM(CONVERT(money,G_在庫F.翌月移動入庫金額)) "
-				agstrSQL = agstrSQL & "           - SUM(CONVERT(money,G_在庫F.翌月移動出庫金額))"
-		        agstrSQL = agstrSQL & "           + SUM(CONVERT(money,G_在庫F.翌月生産入庫金額))"
-				agstrSQL = agstrSQL & "           - SUM((" & apstrYokuZan & ") * G_在庫F.翌月末最終仕入単価) = 0 THEN 0 "
-				agstrSQL = agstrSQL & " ELSE "
-				agstrSQL = agstrSQL & "           CASE WHEN   SUM(" & apstrTouZan & ") "
-				agstrSQL = agstrSQL & "                     + SUM(CONVERT(money,G_在庫F.翌月仕入入庫数)) "
-				agstrSQL = agstrSQL & "                     + SUM(CONVERT(money,G_在庫F.翌月本部移動入庫数))"
-				agstrSQL = agstrSQL & "                     + SUM(CONVERT(money,G_在庫F.翌月移動入庫数)) "
-				agstrSQL = agstrSQL & "                     - SUM(CONVERT(money,G_在庫F.翌月移動出庫数)) "
-				agstrSQL = agstrSQL & "                     - SUM(" & apstrYokuZan & ") = 0 THEN SUM(G_在庫F.翌月末最終仕入単価) "
-				agstrSQL = agstrSQL & "                ELSE (  SUM((" & apstrTouZan & ") *  G_在庫F.当月末最終仕入単価)"
-				agstrSQL = agstrSQL & "                      + SUM(CONVERT(money,G_在庫F.翌月仕入入庫金額)) "
-				agstrSQL = agstrSQL & "                      + SUM(CONVERT(money,G_在庫F.翌月本部移動入庫金額))"
-				agstrSQL = agstrSQL & "                      + SUM(CONVERT(money,G_在庫F.翌月移動入庫金額)) "
-				agstrSQL = agstrSQL & "                      - SUM(CONVERT(money,G_在庫F.翌月移動出庫金額))"
-		        agstrSQL = agstrSQL & "                      + SUM(CONVERT(money,G_在庫F.翌月生産入庫金額))"
-				agstrSQL = agstrSQL & "                      - SUM((" & apstrYokuZan & ") * G_在庫F.翌月末最終仕入単価)"
-				agstrSQL = agstrSQL & "                     )"
-				agstrSQL = agstrSQL & "                     / (  SUM(" & apstrTouZan & ") "
-				agstrSQL = agstrSQL & "                        + SUM(CONVERT(money,G_在庫F.翌月仕入入庫数)) "
-				agstrSQL = agstrSQL & "                        + SUM(CONVERT(money,G_在庫F.翌月本部移動入庫数))"
-				agstrSQL = agstrSQL & "                        + SUM(CONVERT(money,G_在庫F.翌月移動入庫数)) "
-				agstrSQL = agstrSQL & "                        - SUM(CONVERT(money,G_在庫F.翌月移動出庫数)) "
-				agstrSQL = agstrSQL & "                        - SUM(" & apstrYokuZan & ")"
-				agstrSQL = agstrSQL & "                       ) "
-				agstrSQL = agstrSQL & "      END "
-				agstrSQL = agstrSQL & " END AS 出庫単価"
+				xSql = xSql & ",CASE WHEN   SUM((" & apstrTouZan & ") *  G_在庫F.当月末最終仕入単価)"
+				xSql = xSql & "           + SUM(CONVERT(money,G_在庫F.翌月仕入入庫金額)) "
+				xSql = xSql & "           + SUM(CONVERT(money,G_在庫F.翌月本部移動入庫金額))"
+				xSql = xSql & "           + SUM(CONVERT(money,G_在庫F.翌月移動入庫金額)) "
+				xSql = xSql & "           - SUM(CONVERT(money,G_在庫F.翌月移動出庫金額))"
+		        xSql = xSql & "           + SUM(CONVERT(money,G_在庫F.翌月生産入庫金額))"
+				xSql = xSql & "           - SUM((" & apstrYokuZan & ") * G_在庫F.翌月末最終仕入単価) = 0 THEN 0 "
+				xSql = xSql & " ELSE "
+				xSql = xSql & "           CASE WHEN   SUM(" & apstrTouZan & ") "
+				xSql = xSql & "                     + SUM(CONVERT(money,G_在庫F.翌月仕入入庫数)) "
+				xSql = xSql & "                     + SUM(CONVERT(money,G_在庫F.翌月本部移動入庫数))"
+				xSql = xSql & "                     + SUM(CONVERT(money,G_在庫F.翌月移動入庫数)) "
+				xSql = xSql & "                     - SUM(CONVERT(money,G_在庫F.翌月移動出庫数)) "
+				xSql = xSql & "                     - SUM(" & apstrYokuZan & ") = 0 THEN SUM(G_在庫F.翌月末最終仕入単価) "
+				xSql = xSql & "                ELSE (  SUM((" & apstrTouZan & ") *  G_在庫F.当月末最終仕入単価)"
+				xSql = xSql & "                      + SUM(CONVERT(money,G_在庫F.翌月仕入入庫金額)) "
+				xSql = xSql & "                      + SUM(CONVERT(money,G_在庫F.翌月本部移動入庫金額))"
+				xSql = xSql & "                      + SUM(CONVERT(money,G_在庫F.翌月移動入庫金額)) "
+				xSql = xSql & "                      - SUM(CONVERT(money,G_在庫F.翌月移動出庫金額))"
+		        xSql = xSql & "                      + SUM(CONVERT(money,G_在庫F.翌月生産入庫金額))"
+				xSql = xSql & "                      - SUM((" & apstrYokuZan & ") * G_在庫F.翌月末最終仕入単価)"
+				xSql = xSql & "                     )"
+				xSql = xSql & "                     / (  SUM(" & apstrTouZan & ") "
+				xSql = xSql & "                        + SUM(CONVERT(money,G_在庫F.翌月仕入入庫数)) "
+				xSql = xSql & "                        + SUM(CONVERT(money,G_在庫F.翌月本部移動入庫数))"
+				xSql = xSql & "                        + SUM(CONVERT(money,G_在庫F.翌月移動入庫数)) "
+				xSql = xSql & "                        - SUM(CONVERT(money,G_在庫F.翌月移動出庫数)) "
+				xSql = xSql & "                        - SUM(" & apstrYokuZan & ")"
+				xSql = xSql & "                       ) "
+				xSql = xSql & "      END "
+				xSql = xSql & " END AS 出庫単価"
 			Case 3		'締年月なし
 				If aplngIdx = 0 Then	'当月
-					agstrSQL = agstrSQL & ",  SUM(G_在庫F.前月末棚卸数 * G_在庫F." & apstrFieldSnm & ") "
-					agstrSQL = agstrSQL & " + SUM(CONVERT(money,G_在庫F.当月仕入入庫金額)) "
-					agstrSQL = agstrSQL & " + SUM(CONVERT(money,G_在庫F.当月本部移動入庫金額)) "
-					agstrSQL = agstrSQL & " + SUM(CONVERT(money,G_在庫F.当月移動入庫金額)) "
-					agstrSQL = agstrSQL & " - SUM(CONVERT(money,G_在庫F.当月移動出庫金額)) "
-		            agstrSQL = agstrSQL & " + SUM(CONVERT(money,G_在庫F.当月生産入庫金額))"
-					''agstrSQL = agstrSQL & " - SUM(CONVERT(money,G_在庫F.当月移動出庫金額)) "
-					agstrSQL = agstrSQL & " - SUM((" & apstrTouZan & ") * G_在庫F.当月末最終仕入単価) "
-					agstrSQL = agstrSQL & " AS 分子"
+					xSql = xSql & ",  SUM(G_在庫F.前月末棚卸数 * G_在庫F." & apstrFieldSnm & ") "
+					xSql = xSql & " + SUM(CONVERT(money,G_在庫F.当月仕入入庫金額)) "
+					xSql = xSql & " + SUM(CONVERT(money,G_在庫F.当月本部移動入庫金額)) "
+					xSql = xSql & " + SUM(CONVERT(money,G_在庫F.当月移動入庫金額)) "
+					xSql = xSql & " - SUM(CONVERT(money,G_在庫F.当月移動出庫金額)) "
+		            xSql = xSql & " + SUM(CONVERT(money,G_在庫F.当月生産入庫金額))"
+					xSql = xSql & " - SUM((" & apstrTouZan & ") * G_在庫F.当月末最終仕入単価) "
+					xSql = xSql & " AS 分子"
 						 
-					agstrSQL = agstrSQL & ",  SUM(CONVERT(money,G_在庫F.前月末棚卸数)) "
-					agstrSQL = agstrSQL & " + SUM(CONVERT(money,G_在庫F.当月仕入入庫数))"
-					agstrSQL = agstrSQL & " + SUM(CONVERT(money,G_在庫F.当月移動入庫数)) "
-					agstrSQL = agstrSQL & " - SUM(CONVERT(money,G_在庫F.当月移動出庫数)) "
-					agstrSQL = agstrSQL & " - SUM(" & apstrTouZan & ")"
-					agstrSQL = agstrSQL & " AS 分母"
+					xSql = xSql & ",  SUM(CONVERT(money,G_在庫F.前月末棚卸数)) "
+					xSql = xSql & " + SUM(CONVERT(money,G_在庫F.当月仕入入庫数))"
+					xSql = xSql & " + SUM(CONVERT(money,G_在庫F.当月移動入庫数)) "
+					xSql = xSql & " - SUM(CONVERT(money,G_在庫F.当月移動出庫数)) "
+					xSql = xSql & " - SUM(" & apstrTouZan & ")"
+					xSql = xSql & " AS 分母"
 					
 				Else					'翌月
-					agstrSQL = agstrSQL & ",  SUM((" & apstrTouZan & ") *  G_在庫F.当月末最終仕入単価)"
-					agstrSQL = agstrSQL & " + SUM(CONVERT(money,G_在庫F.翌月仕入入庫金額)) "
-					agstrSQL = agstrSQL & " + SUM(CONVERT(money,G_在庫F.翌月本部移動入庫金額))"
-					agstrSQL = agstrSQL & " + SUM(CONVERT(money,G_在庫F.翌月移動入庫金額)) "
-					agstrSQL = agstrSQL & " - SUM(CONVERT(money,G_在庫F.翌月移動出庫金額))"
-		            agstrSQL = agstrSQL & " + SUM(CONVERT(money,G_在庫F.翌月生産入庫金額))"
-					agstrSQL = agstrSQL & " - SUM((" & apstrYokuZan & ") * G_在庫F.翌月末最終仕入単価)"
-					agstrSQL = agstrSQL & " AS 分子"
+					xSql = xSql & ",  SUM((" & apstrTouZan & ") *  G_在庫F.当月末最終仕入単価)"
+					xSql = xSql & " + SUM(CONVERT(money,G_在庫F.翌月仕入入庫金額)) "
+					xSql = xSql & " + SUM(CONVERT(money,G_在庫F.翌月本部移動入庫金額))"
+					xSql = xSql & " + SUM(CONVERT(money,G_在庫F.翌月移動入庫金額)) "
+					xSql = xSql & " - SUM(CONVERT(money,G_在庫F.翌月移動出庫金額))"
+		            xSql = xSql & " + SUM(CONVERT(money,G_在庫F.翌月生産入庫金額))"
+					xSql = xSql & " - SUM((" & apstrYokuZan & ") * G_在庫F.翌月末最終仕入単価)"
+					xSql = xSql & " AS 分子"
 					
-					agstrSQL = agstrSQL & ",  SUM(" & apstrTouZan & ") "
-					agstrSQL = agstrSQL & " + SUM(CONVERT(money,G_在庫F.翌月仕入入庫数)) "
-					agstrSQL = agstrSQL & " + SUM(CONVERT(money,G_在庫F.翌月本部移動入庫数))"
-					agstrSQL = agstrSQL & " + SUM(CONVERT(money,G_在庫F.翌月移動入庫数)) "
-					agstrSQL = agstrSQL & " - SUM(CONVERT(money,G_在庫F.翌月移動出庫数)) "
-					agstrSQL = agstrSQL & " - SUM(" & apstrYokuZan & ")"
-					agstrSQL = agstrSQL & " AS 分母"
+					xSql = xSql & ",  SUM(" & apstrTouZan & ") "
+					xSql = xSql & " + SUM(CONVERT(money,G_在庫F.翌月仕入入庫数)) "
+					xSql = xSql & " + SUM(CONVERT(money,G_在庫F.翌月本部移動入庫数))"
+					xSql = xSql & " + SUM(CONVERT(money,G_在庫F.翌月移動入庫数)) "
+					xSql = xSql & " - SUM(CONVERT(money,G_在庫F.翌月移動出庫数)) "
+					xSql = xSql & " - SUM(" & apstrYokuZan & ")"
+					xSql = xSql & " AS 分母"
 					
 				End If
                 '当月末最終仕入出庫単価の計算式で分母が0の場合にこちらの単価を表示
 			    select case agintNengetuFlg
 			    case 1		'当月			
-				    agstrSQL = agstrSQL & ",SUM(G_在庫F.当月末最終仕入単価)" 
+				    xSql = xSql & ",SUM(G_在庫F.当月末最終仕入単価)" 
 			    case 2		'翌月
-				    agstrSQL = agstrSQL & ",SUM(G_在庫F.翌月末最終仕入単価)"
+				    xSql = xSql & ",SUM(G_在庫F.翌月末最終仕入単価)"
 			    case 3		'締年月なし
 				    If aplngIdx = 0 Then	'当月
-					    agstrSQL = agstrSQL & ",SUM(G_在庫F.当月末最終仕入単価)" 
+					    xSql = xSql & ",SUM(G_在庫F.当月末最終仕入単価)" 
 				    Else					'翌月
-					    agstrSQL = agstrSQL & ",SUM(G_在庫F.翌月末最終仕入単価)"
+					    xSql = xSql & ",SUM(G_在庫F.翌月末最終仕入単価)"
 				    End If				
 			    end select
-			    agstrSQL = agstrSQL & " AS 最終仕入単価"
+			    xSql = xSql & " AS 最終仕入単価"
 			End Select
 			
-			agstrSQL = agstrSQL & ",SUM(G_在庫F." & apstrFieldNM & "売上出庫数)   AS 売上出庫数"
-			agstrSQL = agstrSQL & ",SUM(G_在庫F." & apstrFieldNM & "売上出庫金額) AS 売上出庫金額"
-			agstrSQL = agstrSQL & ",SUM(G_在庫F." & apstrFieldNM & "入力出庫数)   AS 出庫入力数"
-			agstrSQL = agstrSQL & ",SUM(G_在庫F." & apstrFieldNM & "入力出庫金額) AS 出庫入力金額"
-			agstrSQL = agstrSQL & ",SUM(G_在庫F." & apstrFieldNM & "食材廃棄数 + G_在庫F." & apstrFieldNM & "ﾒﾆｭｰ廃棄数)            AS 廃棄入力数"
-			agstrSQL = agstrSQL & ",SUM(G_在庫F." & apstrFieldNM & "食材廃棄金額) + SUM(G_在庫F." & apstrFieldNM & "ﾒﾆｭｰ廃棄金額)   AS 廃棄入力金額"
-			agstrSQL = agstrSQL & ",  SUM(G_在庫F." & apstrFieldNM & "売上出庫数) + SUM(G_在庫F." & apstrFieldNM & "入力出庫数)"
-			agstrSQL = agstrSQL & " + SUM(G_在庫F." & apstrFieldNM & "食材廃棄数) + SUM(G_在庫F." & apstrFieldNM & "ﾒﾆｭｰ廃棄数)"
-			agstrSQL = agstrSQL & " + SUM(G_在庫F." & apstrFieldNM & "生産出庫数) AS 出庫数計数"
-			agstrSQL = agstrSQL & ",  SUM(G_在庫F." & apstrFieldNM & "売上出庫金額) + SUM(G_在庫F." & apstrFieldNM & "入力出庫金額)"
-			agstrSQL = agstrSQL & " + SUM(G_在庫F." & apstrFieldNM & "食材廃棄金額) + SUM(G_在庫F." & apstrFieldNM & "ﾒﾆｭｰ廃棄金額)"
-			agstrSQL = agstrSQL & " + SUM(G_在庫F." & apstrFieldNM & "生産出庫金額) AS 出庫数計金額"
-			agstrSQL = agstrSQL & ",  SUM(G_在庫F." & apstrFieldNM & "売上出庫数) + SUM(G_在庫F." & apstrFieldNM & "入力出庫数)"
-			agstrSQL = agstrSQL & " + SUM(G_在庫F." & apstrFieldNM & "食材廃棄数) + SUM(G_在庫F." & apstrFieldNM & "ﾒﾆｭｰ廃棄数) "
-			agstrSQL = agstrSQL & " + SUM(G_在庫F." & apstrFieldNM & "生産出庫数) + SUM(G_在庫F." & apstrFieldNM & "棚卸出庫数) AS 実棚出庫数"
+			xSql = xSql & ",SUM(G_在庫F." & apstrFieldNM & "売上出庫数)   AS 売上出庫数"
+			xSql = xSql & ",SUM(G_在庫F." & apstrFieldNM & "売上出庫金額) AS 売上出庫金額"
+			xSql = xSql & ",SUM(G_在庫F." & apstrFieldNM & "入力出庫数)   AS 出庫入力数"
+			xSql = xSql & ",SUM(G_在庫F." & apstrFieldNM & "入力出庫金額) AS 出庫入力金額"
+			xSql = xSql & ",SUM(G_在庫F." & apstrFieldNM & "食材廃棄数 + G_在庫F." & apstrFieldNM & "ﾒﾆｭｰ廃棄数)            AS 廃棄入力数"
+			xSql = xSql & ",SUM(G_在庫F." & apstrFieldNM & "食材廃棄金額) + SUM(G_在庫F." & apstrFieldNM & "ﾒﾆｭｰ廃棄金額)   AS 廃棄入力金額"
+			xSql = xSql & ",  SUM(G_在庫F." & apstrFieldNM & "売上出庫数) + SUM(G_在庫F." & apstrFieldNM & "入力出庫数)"
+			xSql = xSql & " + SUM(G_在庫F." & apstrFieldNM & "食材廃棄数) + SUM(G_在庫F." & apstrFieldNM & "ﾒﾆｭｰ廃棄数)"
+			xSql = xSql & " + SUM(G_在庫F." & apstrFieldNM & "生産出庫数) AS 出庫数計数"
+			xSql = xSql & ",  SUM(G_在庫F." & apstrFieldNM & "売上出庫金額) + SUM(G_在庫F." & apstrFieldNM & "入力出庫金額)"
+			xSql = xSql & " + SUM(G_在庫F." & apstrFieldNM & "食材廃棄金額) + SUM(G_在庫F." & apstrFieldNM & "ﾒﾆｭｰ廃棄金額)"
+			xSql = xSql & " + SUM(G_在庫F." & apstrFieldNM & "生産出庫金額) AS 出庫数計金額"
+			xSql = xSql & ",  SUM(G_在庫F." & apstrFieldNM & "売上出庫数) + SUM(G_在庫F." & apstrFieldNM & "入力出庫数)"
+			xSql = xSql & " + SUM(G_在庫F." & apstrFieldNM & "食材廃棄数) + SUM(G_在庫F." & apstrFieldNM & "ﾒﾆｭｰ廃棄数) "
+			xSql = xSql & " + SUM(G_在庫F." & apstrFieldNM & "生産出庫数) + SUM(G_在庫F." & apstrFieldNM & "棚卸出庫数) AS 実棚出庫数"
 			
 			'実棚出庫金額
 			select case agintNengetuFlg
 			case 1		'当月			
-				agstrSQL = agstrSQL & ",SUM(G_在庫F.前月末棚卸数 * G_在庫F." & apstrFieldSnm & ")"			
+				xSql = xSql & ",SUM(G_在庫F.前月末棚卸数 * G_在庫F." & apstrFieldSnm & ")"			
 			case 2		'翌月
-				agstrSQL = agstrSQL & ",SUM((" & apstrTouZan & ") * G_在庫F.当月末最終仕入単価)"
+				xSql = xSql & ",SUM((" & apstrTouZan & ") * G_在庫F.当月末最終仕入単価)"
 			case 3		'締年月なし
 				If aplngIdx = 0 Then	'当月
-					agstrSQL = agstrSQL & ",SUM(G_在庫F.前月末棚卸数 * G_在庫F." & apstrFieldSnm & ")"
+					xSql = xSql & ",SUM(G_在庫F.前月末棚卸数 * G_在庫F." & apstrFieldSnm & ")"
 				Else					'翌月
-					agstrSQL = agstrSQL & ",SUM((" & apstrTouZan & ") * G_在庫F.当月末最終仕入単価)"
+					xSql = xSql & ",SUM((" & apstrTouZan & ") * G_在庫F.当月末最終仕入単価)"
 				End If				
 			end select
 			
-			agstrSQL = agstrSQL & " + SUM(G_在庫F." & apstrFieldNM & "仕入入庫金額)"
-			agstrSQL = agstrSQL & " + SUM(G_在庫F." & apstrFieldNM & "本部移動入庫金額) "
-			agstrSQL = agstrSQL & " + SUM(G_在庫F." & apstrFieldNM & "移動入庫金額)"
-			agstrSQL = agstrSQL & " - SUM(G_在庫F." & apstrFieldNM & "移動出庫金額) "
+			xSql = xSql & " + SUM(G_在庫F." & apstrFieldNM & "仕入入庫金額)"
+			xSql = xSql & " + SUM(G_在庫F." & apstrFieldNM & "本部移動入庫金額) "
+			xSql = xSql & " + SUM(G_在庫F." & apstrFieldNM & "移動入庫金額)"
+			xSql = xSql & " - SUM(G_在庫F." & apstrFieldNM & "移動出庫金額) "
 			select case agintNengetuFlg
 			case 1		'当月			
-				agstrSQL = agstrSQL & " - SUM((" & apstrTouZan & ") *  G_在庫F.当月末最終仕入単価)" 
+				xSql = xSql & " - SUM((" & apstrTouZan & ") *  G_在庫F.当月末最終仕入単価)" 
 			case 2		'翌月
-				agstrSQL = agstrSQL & " - SUM((" & apstrYokuZan & ") * G_在庫F.翌月末最終仕入単価)"
+				xSql = xSql & " - SUM((" & apstrYokuZan & ") * G_在庫F.翌月末最終仕入単価)"
 			case 3		'締年月なし
 				If aplngIdx = 0 Then	'当月
-					agstrSQL = agstrSQL & " - SUM((" & apstrTouZan & ") *  G_在庫F.当月末最終仕入単価)" 
+					xSql = xSql & " - SUM((" & apstrTouZan & ") *  G_在庫F.当月末最終仕入単価)" 
 				Else					'翌月
-					agstrSQL = agstrSQL & " - SUM((" & apstrYokuZan & ") * G_在庫F.翌月末最終仕入単価)"
+					xSql = xSql & " - SUM((" & apstrYokuZan & ") * G_在庫F.翌月末最終仕入単価)"
 				End If				
 			end select
-			agstrSQL = agstrSQL & " AS 実棚出庫金額"
+			xSql = xSql & " AS 実棚出庫金額"
 			'出庫差異の考え方を変更!!
-			'agstrSQL = agstrSQL & ",SUM(G_在庫F." & apstrFieldNM & "棚卸出庫数) AS 出庫差異数"
-			agstrSQL = agstrSQL & ",CASE WHEN CONVERT(numeric,ISNULL(MAX(M_企業食材.ロス管理対象区分),1)) = 1 THEN"
-			agstrSQL = agstrSQL & " SUM(G_在庫F." & apstrFieldNM & "棚卸出庫数 + G_在庫F." & apstrFieldNM & "食材廃棄数 + G_在庫F." & apstrFieldNM & "ﾒﾆｭｰ廃棄数)"
-			agstrSQL = agstrSQL & " ELSE SUM(G_在庫F." & apstrFieldNM & "食材廃棄数 + G_在庫F." & apstrFieldNM & "ﾒﾆｭｰ廃棄数)"
-			agstrSQL = agstrSQL & " END AS 出庫差異数"
+			'xSql = xSql & ",SUM(G_在庫F." & apstrFieldNM & "棚卸出庫数) AS 出庫差異数"
+			xSql = xSql & ",CASE WHEN CONVERT(numeric,ISNULL(MAX(M_企業食材.ロス管理対象区分),1)) = 1 THEN"
+			xSql = xSql & " SUM(G_在庫F." & apstrFieldNM & "棚卸出庫数 + G_在庫F." & apstrFieldNM & "食材廃棄数 + G_在庫F." & apstrFieldNM & "ﾒﾆｭｰ廃棄数)"
+			xSql = xSql & " ELSE SUM(G_在庫F." & apstrFieldNM & "食材廃棄数 + G_在庫F." & apstrFieldNM & "ﾒﾆｭｰ廃棄数)"
+			xSql = xSql & " END AS 出庫差異数"
 			
 			'出庫差異金額
 			Select Case agintNengetuFlg
 			Case 1		'当月			
-				agstrSQL = agstrSQL & ",SUM(G_在庫F.前月末棚卸数 * G_在庫F." & apstrFieldSnm & ")"			
+				xSql = xSql & ",SUM(G_在庫F.前月末棚卸数 * G_在庫F." & apstrFieldSnm & ")"			
 			Case 2		'翌月
-				agstrSQL = agstrSQL & ",SUM((" & apstrTouZan & ") * G_在庫F.当月末最終仕入単価)"
+				xSql = xSql & ",SUM((" & apstrTouZan & ") * G_在庫F.当月末最終仕入単価)"
 			Case 3		'締年月なし
 				If aplngIdx = 0 Then	'当月
-					agstrSQL = agstrSQL & ",SUM(G_在庫F.前月末棚卸数 * G_在庫F." & apstrFieldSnm & ")"
+					xSql = xSql & ",SUM(G_在庫F.前月末棚卸数 * G_在庫F." & apstrFieldSnm & ")"
 				Else					'翌月
-					agstrSQL = agstrSQL & ",SUM((" & apstrTouZan & ") * G_在庫F.当月末最終仕入単価)"
+					xSql = xSql & ",SUM((" & apstrTouZan & ") * G_在庫F.当月末最終仕入単価)"
 				End If				
 			End Select
 
-			agstrSQL = agstrSQL & " + SUM(G_在庫F." & apstrFieldNM & "仕入入庫金額)"
-			agstrSQL = agstrSQL & " + SUM(G_在庫F." & apstrFieldNM & "本部移動入庫金額) "
-			agstrSQL = agstrSQL & " + SUM(G_在庫F." & apstrFieldNM & "移動入庫金額)"
-			agstrSQL = agstrSQL & " + SUM(G_在庫F." & apstrFieldNM & "生産入庫金額)"
-			agstrSQL = agstrSQL & " - SUM(G_在庫F." & apstrFieldNM & "移動出庫金額) "
-			agstrSQL = agstrSQL & " - SUM(G_在庫F." & apstrFieldNM & "売上出庫金額)"
-			agstrSQL = agstrSQL & " - SUM(G_在庫F." & apstrFieldNM & "生産出庫金額) "
-			agstrSQL = agstrSQL & " - SUM(G_在庫F." & apstrFieldNM & "入力出庫金額) "
-			'出庫差異の考え方を変更!!
-			'agstrSQL = agstrSQL & " - SUM(G_在庫F." & apstrFieldNM & "ﾒﾆｭｰ廃棄金額)"
-			'agstrSQL = agstrSQL & " - SUM(G_在庫F." & apstrFieldNM & "食材廃棄金額)"
+			xSql = xSql & " + SUM(G_在庫F." & apstrFieldNM & "仕入入庫金額)"
+			xSql = xSql & " + SUM(G_在庫F." & apstrFieldNM & "本部移動入庫金額) "
+			xSql = xSql & " + SUM(G_在庫F." & apstrFieldNM & "移動入庫金額)"
+			xSql = xSql & " + SUM(G_在庫F." & apstrFieldNM & "生産入庫金額)"
+			xSql = xSql & " - SUM(G_在庫F." & apstrFieldNM & "移動出庫金額) "
+			xSql = xSql & " - SUM(G_在庫F." & apstrFieldNM & "売上出庫金額)"
+			xSql = xSql & " - SUM(G_在庫F." & apstrFieldNM & "生産出庫金額) "
+			xSql = xSql & " - SUM(G_在庫F." & apstrFieldNM & "入力出庫金額) "
 
 			Select Case agintNengetuFlg
 			Case 1		'当月			
-				agstrSQL = agstrSQL & " - SUM((" & apstrTouZan & ") * G_在庫F.当月末最終仕入単価)" 
+				xSql = xSql & " - SUM((" & apstrTouZan & ") * G_在庫F.当月末最終仕入単価)" 
 			Case 2		'翌月
-				agstrSQL = agstrSQL & " - SUM((" & apstrYokuZan & ") * G_在庫F.翌月末最終仕入単価)"
+				xSql = xSql & " - SUM((" & apstrYokuZan & ") * G_在庫F.翌月末最終仕入単価)"
 			Case 3		'締年月なし
 				If aplngIdx = 0 Then	'当月
-					agstrSQL = agstrSQL & " - SUM((" & apstrTouZan & ") * G_在庫F.当月末最終仕入単価)" 
+					xSql = xSql & " - SUM((" & apstrTouZan & ") * G_在庫F.当月末最終仕入単価)" 
 				Else					'翌月
-					agstrSQL = agstrSQL & " - SUM((" & apstrYokuZan & ") * G_在庫F.翌月末最終仕入単価)"
+					xSql = xSql & " - SUM((" & apstrYokuZan & ") * G_在庫F.翌月末最終仕入単価)"
 				End If				
 			End Select
-			agstrSQL = agstrSQL & " AS 出庫差異金額"
+			xSql = xSql & " AS 出庫差異金額"
 					
 		    '半製品の場合を考慮
-		    'agstrSQL = agstrSQL & ",CASE WHEN VM_企業店舗食材.新仕入先開始日 > '" & agstrGetumatu & "' THEN VM_企業店舗食材.単価単位 ELSE VM_企業店舗食材.新単価単位 END AS 単価単位"
-		    agstrSQL = agstrSQL & " ,CASE WHEN VM_企業店舗食材.半製品区分=1 THEN M_企業食材.本部在庫単位 ELSE ("
-		    agstrSQL = agstrSQL & "  CASE WHEN VM_企業店舗食材.新仕入先開始日 > '" & agstrGetumatu & "' THEN VM_企業店舗食材.単価単位 ELSE VM_企業店舗食材.新単価単位 END) END AS 単価単位"
+		    xSql = xSql & " ,CASE WHEN VM_企業店舗食材.半製品区分=1 THEN M_企業食材.本部在庫単位 ELSE ("
+		    xSql = xSql & "  CASE WHEN VM_企業店舗食材.新仕入先開始日 > '" & agstrGetumatu & "' THEN VM_企業店舗食材.単価単位 ELSE VM_企業店舗食材.新単価単位 END) END AS 単価単位"
 
 
 			select case agintNengetuFlg
 			case 1		'当月			
-				agstrSQL = agstrSQL & ",SUM(G_在庫F.当月生産出庫数)" 
+				xSql = xSql & ",SUM(G_在庫F.当月生産出庫数)" 
 			case 2		'翌月
-				agstrSQL = agstrSQL & ",SUM(G_在庫F.翌月生産出庫数)"
+				xSql = xSql & ",SUM(G_在庫F.翌月生産出庫数)"
 			case 3		'締年月なし
 				If aplngIdx = 0 Then	'当月
-					agstrSQL = agstrSQL & ",SUM(G_在庫F.当月生産出庫数)" 
+					xSql = xSql & ",SUM(G_在庫F.当月生産出庫数)" 
 				Else					'翌月
-					agstrSQL = agstrSQL & ",SUM(G_在庫F.翌月生産出庫数)"
+					xSql = xSql & ",SUM(G_在庫F.翌月生産出庫数)"
 				End If				
 			end select
-			agstrSQL = agstrSQL & " AS 生産出庫数"
+			xSql = xSql & " AS 生産出庫数"
 
 			select case agintNengetuFlg
 			case 1		'当月			
-				agstrSQL = agstrSQL & ",SUM(G_在庫F.当月生産出庫金額)" 
+				xSql = xSql & ",SUM(G_在庫F.当月生産出庫金額)" 
 			case 2		'翌月
-				agstrSQL = agstrSQL & ",SUM(G_在庫F.翌月生産出庫金額)"
+				xSql = xSql & ",SUM(G_在庫F.翌月生産出庫金額)"
 			case 3		'締年月なし
 				If aplngIdx = 0 Then	'当月
-					agstrSQL = agstrSQL & ",SUM(G_在庫F.当月生産出庫金額)" 
+					xSql = xSql & ",SUM(G_在庫F.当月生産出庫金額)" 
 				Else					'翌月
-					agstrSQL = agstrSQL & ",SUM(G_在庫F.翌月生産出庫金額)"
+					xSql = xSql & ",SUM(G_在庫F.翌月生産出庫金額)"
 				End If				
 			end select
-			agstrSQL = agstrSQL & " AS 生産出庫金額"
+			xSql = xSql & " AS 生産出庫金額"
 
-			agstrSQL = agstrSQL & ",CONVERT(numeric,ISNULL(MAX(M_企業食材.ロス管理対象区分),1)) AS ﾛｽ管理対象区分"
+			xSql = xSql & ",CONVERT(numeric,ISNULL(MAX(M_企業食材.ロス管理対象区分),1)) AS ﾛｽ管理対象区分"
 
-			agstrSQL = agstrSQL & " FROM G_在庫F "
+			xSql = xSql & " FROM G_在庫F "
 			
 			If agintKensakuJyouken = 1 Then
-				agstrSQL = agstrSQL & " LEFT JOIN M_部門 ON "
-				agstrSQL = agstrSQL & "               G_在庫F.企業CD = M_部門.企業CD "
-				agstrSQL = agstrSQL & "           AND G_在庫F.店舗CD = M_部門.店舗CD "
-				agstrSQL = agstrSQL & "           AND G_在庫F.部門CD = M_部門.部門CD "
+				xSql = xSql & " LEFT JOIN M_部門 ON "
+				xSql = xSql & "               G_在庫F.企業CD = M_部門.企業CD "
+				xSql = xSql & "           AND G_在庫F.店舗CD = M_部門.店舗CD "
+				xSql = xSql & "           AND G_在庫F.部門CD = M_部門.部門CD "
 			End If
 			
-			agstrSQL = agstrSQL & " LEFT JOIN VM_企業店舗食材 "
-			agstrSQL = agstrSQL & " LEFT JOIN M_大分類 ON "
-			agstrSQL = agstrSQL & "               VM_企業店舗食材.企業CD = M_大分類.企業CD "
-			agstrSQL = agstrSQL & "           AND VM_企業店舗食材.大分類CD = M_大分類.大分類CD "
-			agstrSQL = agstrSQL & " LEFT JOIN M_中分類 ON "
-			agstrSQL = agstrSQL & "               VM_企業店舗食材.企業CD = M_中分類.企業CD "
-			agstrSQL = agstrSQL & "           AND VM_企業店舗食材.大分類CD = M_中分類.大分類CD "
-			agstrSQL = agstrSQL & "           AND VM_企業店舗食材.中分類CD = M_中分類.中分類CD ON "
-			agstrSQL = agstrSQL & "               G_在庫F.企業CD = VM_企業店舗食材.企業CD "
-			agstrSQL = agstrSQL & "           AND G_在庫F.店舗CD = VM_企業店舗食材.店舗CD "
-			agstrSQL = agstrSQL & "           AND G_在庫F.企業食材CD = VM_企業店舗食材.企業食材CD "
-			agstrSQL = agstrSQL & " LEFT JOIN M_店舗 ON "
-			agstrSQL = agstrSQL & "               M_店舗.企業CD = G_在庫F.企業CD "
-			agstrSQL = agstrSQL & "           AND M_店舗.店舗CD = G_在庫F.店舗CD "
-			agstrSQL = agstrSQL & " LEFT JOIN M_企業食材 ON "
-			agstrSQL = agstrSQL & "               M_企業食材.企業CD     = G_在庫F.企業CD "
-			agstrSQL = agstrSQL & "           AND M_企業食材.企業食材CD = G_在庫F.企業食材CD "
+			xSql = xSql & " LEFT JOIN VM_企業店舗食材 "
+			xSql = xSql & " LEFT JOIN M_大分類 ON "
+			xSql = xSql & "               VM_企業店舗食材.企業CD = M_大分類.企業CD "
+			xSql = xSql & "           AND VM_企業店舗食材.大分類CD = M_大分類.大分類CD "
+			xSql = xSql & " LEFT JOIN M_中分類 ON "
+			xSql = xSql & "               VM_企業店舗食材.企業CD = M_中分類.企業CD "
+			xSql = xSql & "           AND VM_企業店舗食材.大分類CD = M_中分類.大分類CD "
+			xSql = xSql & "           AND VM_企業店舗食材.中分類CD = M_中分類.中分類CD ON "
+			xSql = xSql & "               G_在庫F.企業CD = VM_企業店舗食材.企業CD "
+			xSql = xSql & "           AND G_在庫F.店舗CD = VM_企業店舗食材.店舗CD "
+			xSql = xSql & "           AND G_在庫F.企業食材CD = VM_企業店舗食材.企業食材CD "
+			xSql = xSql & " LEFT JOIN M_店舗 ON "
+			xSql = xSql & "               M_店舗.企業CD = G_在庫F.企業CD "
+			xSql = xSql & "           AND M_店舗.店舗CD = G_在庫F.店舗CD "
+			xSql = xSql & " LEFT JOIN M_企業食材 ON "
+			xSql = xSql & "               M_企業食材.企業CD     = G_在庫F.企業CD "
+			xSql = xSql & "           AND M_企業食材.企業食材CD = G_在庫F.企業食材CD "
 
-			agstrSQL = agstrSQL & " WHERE "
+			xSql = xSql & " WHERE "
 			
 			Select Case agstrProcID
 			Case "0"	'通常機能
-				agstrSQL = agstrSQL & "     G_在庫F.企業CD = " & agintLogonKigyoCd
-				agstrSQL = agstrSQL & " AND G_在庫F.店舗CD IN (" & agstrKigyoTenpoCSV & ")"
+				xSql = xSql & "     G_在庫F.企業CD = " & agintLogonKigyoCd
+				xSql = xSql & " AND G_在庫F.店舗CD IN (" & agstrKigyoTenpoCSV & ")"
 			Case "1"	'ｼﾞｰ機能
-				agstrSQL = agstrSQL & "       RIGHT('000000'+ CONVERT(VARCHAR,G_在庫F.企業CD),8)"			
-				agstrSQL = agstrSQL & "     + RIGHT('000'+ CONVERT(varchar,G_在庫F.店舗CD),4) IN (" & agstrKigyoTenpoCSV & ")"
+				xSql = xSql & "       RIGHT('000000'+ CONVERT(VARCHAR,G_在庫F.企業CD),8)"			
+				xSql = xSql & "     + RIGHT('000'+ CONVERT(varchar,G_在庫F.店舗CD),4) IN (" & agstrKigyoTenpoCSV & ")"
 				If aglngKigyoCd <> "0" Then
-					agstrSQL = agstrSQL & " AND G_在庫F.企業CD = " & aglngKigyoCd
+					xSql = xSql & " AND G_在庫F.企業CD = " & aglngKigyoCd
 				End If
 			Case "2"	'ｻﾞｰ機能
-				agstrSQL = agstrSQL & "       RIGHT('000000'+ CONVERT(VARCHAR,G_在庫F.企業CD),8)"			
-				agstrSQL = agstrSQL & "     + RIGHT('000'+ CONVERT(VARCHAR,G_在庫F.店舗CD),4) IN (" & agstrKigyoTenpoCSV & ")"
+				xSql = xSql & "       RIGHT('000000'+ CONVERT(VARCHAR,G_在庫F.企業CD),8)"			
+				xSql = xSql & "     + RIGHT('000'+ CONVERT(VARCHAR,G_在庫F.店舗CD),4) IN (" & agstrKigyoTenpoCSV & ")"
 				If aglngKigyoCd <> "0" Then
-					agstrSQL = agstrSQL & " AND G_在庫F.企業CD = " & aglngKigyoCd
+					xSql = xSql & " AND G_在庫F.企業CD = " & aglngKigyoCd
 				End If
 			Case "3"	'SVR機能
-				agstrSQL = agstrSQL & "       RIGHT('000000'+ CONVERT(VARCHAR,G_在庫F.企業CD),8)"			
-				agstrSQL = agstrSQL & "     + RIGHT('000'+ CONVERT(VARCHAR,G_在庫F.店舗CD),4) IN (" & agstrKigyoTenpoCSV & ")"
-				agstrSQL = agstrSQL & " AND G_在庫F.企業CD = " & aglngKigyoCd
+				xSql = xSql & "       RIGHT('000000'+ CONVERT(VARCHAR,G_在庫F.企業CD),8)"			
+				xSql = xSql & "     + RIGHT('000'+ CONVERT(VARCHAR,G_在庫F.店舗CD),4) IN (" & agstrKigyoTenpoCSV & ")"
+				xSql = xSql & " AND G_在庫F.企業CD = " & aglngKigyoCd
 			End Select
 			
 			'部門コード
 			If aglngBumonCd <> "NOSELECT" Then
-			    agstrSQL = agstrSQL & " AND G_在庫F.部門CD=" & aglngBumonCd
+			    xSql = xSql & " AND G_在庫F.部門CD=" & aglngBumonCd
 			Else
-				agstrSQL = agstrSQL & " AND G_在庫F.部門CD >= 0"
+				xSql = xSql & " AND G_在庫F.部門CD >= 0"
 			End If
 			'大分類コード
 			If aglngDaiBunruiCd <> "NOSELECT" Then
-			    agstrSQL = agstrSQL & " AND VM_企業店舗食材.大分類CD = " & aglngDaiBunruiCd
+			    xSql = xSql & " AND VM_企業店舗食材.大分類CD = " & aglngDaiBunruiCd
 			End If
 			'中分類コード
 			If aglngTyuuBunruiCd <> "NOSELECT" Then
-			    agstrSQL = agstrSQL & " AND VM_企業店舗食材.中分類CD = " & aglngTyuuBunruiCd
+			    xSql = xSql & " AND VM_企業店舗食材.中分類CD = " & aglngTyuuBunruiCd
 			End If
 			'在庫ｺﾝﾄﾛｰﾙﾏｽﾀなしの場合
 			If agintNengetuFlg = 3 Then
-				agstrSQL = agstrSQL & " AND G_在庫F.年月 = '" & apstrYM & "'"
+				xSql = xSql & " AND G_在庫F.年月 = '" & apstrYM & "'"
 			End If
-			'管理対象外の食材は含まない ↓最後のwhere句に移動
- 			'agstrSQL = agstrSQL & " AND M_企業食材.ロス管理対象区分 <> 0 "
-
+			
+			If vstrHanseihinKbn <> "" Then
+				xSql = xSql & " AND VM_企業店舗食材.半製品区分 = " & vstrHanseihinKbn
+			End If
+			
 			'グループ集計--------------------------------
-			agstrSQl = agstrSQL & " GROUP BY G_在庫F.企業CD"
-			agstrSQl = agstrSQL & ",VM_企業店舗食材.企業名称"
-			agstrSQl = agstrSQL & ",G_在庫F.店舗CD"
-			agstrSQl = agstrSQL & ",M_店舗.店舗名称"
+			xSql = xSql & " GROUP BY G_在庫F.企業CD"
+			xSql = xSql & ",VM_企業店舗食材.企業名称"
+			xSql = xSql & ",G_在庫F.店舗CD"
+			xSql = xSql & ",M_店舗.店舗名称"
 			If agintKensakuJyouken = 1 Then
-				agstrSQl = agstrSQL & ",G_在庫F.部門CD"
-				agstrSQl = agstrSQL & ",M_部門.部門名称"
+				xSql = xSql & ",G_在庫F.部門CD"
+				xSql = xSql & ",M_部門.部門名称"
 			End If
-			agstrSQl = agstrSQL & ",VM_企業店舗食材.大分類CD"
-			agstrSQl = agstrSQL & ",M_大分類.大分類名称"
-			agstrSQl = agstrSQL & ",VM_企業店舗食材.中分類CD"
-			agstrSQl = agstrSQL & ",M_中分類.中分類名称"
-			agstrSQl = agstrSQL & ",G_在庫F.企業食材CD"
-			agstrSQl = agstrSQL & ",VM_企業店舗食材.企業食材名称"
-			agstrSQl = agstrSQL & ",VM_企業店舗食材.新仕入先開始日"
-			agstrSQl = agstrSQL & ",VM_企業店舗食材.新単価単位"
-			agstrSQl = agstrSQL & ",VM_企業店舗食材.単価単位"
-			agstrSQl = agstrSQL & ",VM_企業店舗食材.半製品区分"
-			agstrSQl = agstrSQL & ",M_企業食材.本部在庫単位"
+			xSql = xSql & ",VM_企業店舗食材.大分類CD"
+			xSql = xSql & ",M_大分類.大分類名称"
+			xSql = xSql & ",VM_企業店舗食材.中分類CD"
+			xSql = xSql & ",M_中分類.中分類名称"
+			xSql = xSql & ",G_在庫F.企業食材CD"
+			xSql = xSql & ",VM_企業店舗食材.企業食材名称"
+			xSql = xSql & ",VM_企業店舗食材.新仕入先開始日"
+			xSql = xSql & ",VM_企業店舗食材.新単価単位"
+			xSql = xSql & ",VM_企業店舗食材.単価単位"
+			xSql = xSql & ",VM_企業店舗食材.半製品区分"
+			xSql = xSql & ",M_企業食材.本部在庫単位"
 			'-------------------------------------------
 
-			agstrSQl = agstrSQL & ") AS TableAAA ON"
-			agstrSQl = agstrSQL & "     TableAAA.単価単位 = M_単位.単位CD "
-			'棚ロスありきの考えを変更
-			'agstrSQl = agstrSQL & " WHERE TableAAA.出庫数計金額 <> 0 "
-			'agstrSQl = agstrSQL & "   AND TableAAA.出庫差異金額 <> 0 "
-			agstrSQl = agstrSQL & " WHERE (TableAAA.ﾛｽ管理対象区分 = 2 AND TableAAA.廃棄入力金額 <> 0) "
-			'agstrSQl = agstrSQL & "    OR (TableAAA.ﾛｽ管理対象区分=1 AND ((TableAAA.出庫数計金額 <> 0 AND TableAAA.出庫差異金額 <> 0) OR (TableAAA.廃棄入力金額 <> 0))) "
-            agstrSQl = agstrSQL & "    OR (TableAAA.ﾛｽ管理対象区分=1 AND ((TableAAA.実棚出庫金額 <> 0 AND TableAAA.出庫差異金額 <> 0) OR (TableAAA.廃棄入力金額 <> 0))) "
+			xSql = xSql & ") AS TableAAA ON"
+			xSql = xSql & "     TableAAA.単価単位 = M_単位.単位CD "
+			xSql = xSql & " WHERE (TableAAA.ﾛｽ管理対象区分 = 2 AND TableAAA.廃棄入力金額 <> 0) "
+            xSql = xSql & "    OR (TableAAA.ﾛｽ管理対象区分=1 AND ((TableAAA.実棚出庫金額 <> 0 AND TableAAA.出庫差異金額 <> 0) OR (TableAAA.廃棄入力金額 <> 0))) "
 
 			If agintNengetuFlg <> 3 Then
 				Exit For
 			Else
 				If aplngIdx = 1 Then
-					agstrSQl = agstrSQL & " ) AS Tablebbb "
+					xSql = xSql & " ) AS Tablebbb "
 					'在庫ｺﾝﾄﾛｰﾙﾏｽﾀなしの場合のグループ集計--------------------------------
-					agstrSQl = agstrSQL & " GROUP BY 企業CD"
-					agstrSQl = agstrSQL & "         ,店舗CD"
-					agstrSQl = agstrSQL & "         ,店舗名称"
-'					agstrSQl = agstrSQL & "         ,企業名称"
-					agstrSQl = agstrSQL & "         ,部門CD"
-					agstrSQl = agstrSQL & "         ,部門名称"
-					agstrSQl = agstrSQL & "         ,大分類CD"
-					agstrSQl = agstrSQL & "         ,大分類名称"
-					agstrSQl = agstrSQL & "         ,中分類CD"
-					agstrSQl = agstrSQL & "         ,中分類名称"
-					agstrSQl = agstrSQL & "         ,企業食材CD"
-					agstrSQl = agstrSQL & "         ,企業食材名称"
-					agstrSQl = agstrSQL & "         ,単位名称"
+					xSql = xSql & " GROUP BY 企業CD"
+					xSql = xSql & "         ,店舗CD"
+					xSql = xSql & "         ,店舗名称"
+'					xSql = xSql & "         ,企業名称"
+					xSql = xSql & "         ,部門CD"
+					xSql = xSql & "         ,部門名称"
+					xSql = xSql & "         ,大分類CD"
+					xSql = xSql & "         ,大分類名称"
+					xSql = xSql & "         ,中分類CD"
+					xSql = xSql & "         ,中分類名称"
+					xSql = xSql & "         ,企業食材CD"
+					xSql = xSql & "         ,企業食材名称"
+					xSql = xSql & "         ,単位名称"
 					'-------------------------------------------
 				End If
 			End If
 	    Next
-
-	    If agintKensakuJyouken = 0 Then
-			agstrSQL = agstrSQL & " ORDER BY 店舗CD"
-			agstrSQl = agstrSQL & "         ,大分類CD"
-			agstrSQl = agstrSQL & "         ,中分類CD"
-			agstrSQl = agstrSQL & "         ,企業食材CD "
-		Else
-			agstrSQL = agstrSQL & " ORDER BY 店舗CD"
-			agstrSQl = agstrSQL & "         ,部門CD"
-			agstrSQl = agstrSQL & "         ,大分類CD"
-			agstrSQl = agstrSQL & "         ,中分類CD"
-			agstrSQl = agstrSQL & "         ,企業食材CD "
-		End If
+		
     End If
 
-    afCrtSQL = agstrSQL
+    afCrtSQL = xSql
 	
 end Function
 
@@ -1216,7 +1201,7 @@ Function afCreateWkData()
 	xSql = xSql & ",ﾛｽ管理対象区分"
 	xSql = xSql & ",単位名称"
 	xSql = xSql & ")"
-	xSql = xSql & agstrSQL
+	xSql = xSql & agstrSql
 	
 	objConn.execute xSql,xCnt
 	If err <> 0 Then
@@ -1242,7 +1227,6 @@ Function afUpdateWorkDataDisplayName()
 '*  備考		:
 '*				: 2010/03/23 Rev10.4.16 SVF対応 by oisi
 '************************************************************************
-	Dim xSqlCommon
 	Dim xSql
 	Dim xstrJoinSql
 	Dim xstrItemKigyoCD_L
