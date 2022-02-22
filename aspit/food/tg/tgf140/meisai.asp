@@ -7,7 +7,8 @@
 '*  備考        : 
 '*  更新履歴    : Rev 13.7.29 アイビー向け開発のためggf140より分割し作成 by 江崎
 '*  更新履歴    : Rev 13.11.29 絞込条件追加、実棚卸数表示 by 酒匂
-'*  更新履歴    : Rev 14.5.19 洗い替え金額でない数値で表示するように変更(アイビー暫定) by 山村 
+'*  更新履歴    : Rev 14.5.19 洗い替え金額でない数値で表示するように変更(アイビー暫定) by 山村
+'*              : Rev 22.2.21  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
 '************************************************************************
 %>
 <%
@@ -702,7 +703,6 @@ Sub asMakeSql(apstrSQL, apintTankaKbn, apstrHanseihinKbn)
 		apstrMonth = "当月"
 		call asMakeSql_Select(apstrSQL_slct,apintShimeFlg,agstrTaisyoYM,apstrLastMonth,apstrMonth, apintTankaKbn, apstrHanseihinKbn)
 		apstrSQL = apstrSQL_slct
-		'apstrSQL = apstrSQL & " ORDER BY "
 	else
 		apstrTblNm = "G_在庫F"
 		'当月／翌月情報のどちらを参照するか？
