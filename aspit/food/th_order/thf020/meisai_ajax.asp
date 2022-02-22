@@ -2260,7 +2260,7 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork(ByVal vcurKakeritsu)
         xSql = xSql & "      î≠íçé“,"
         xSql = xSql & "      ê”îCé“,"
         xSql = xSql & "      è¨ï™ÇØçsî‘çÜ"
-        xSql = xSql & " FROM H_î≠íçF "
+        xSql = xSql & " FROM H_î≠íçF WITH(INDEX(IDX_H_î≠íçF1)) "
         xSql = xSql & "WHERE "
         xSql = xSql & "      H_î≠íçF.äÈã∆CD = ? "
         xSql = xSql & "  AND H_î≠íçF.ìXï‹CD = ? "
