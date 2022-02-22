@@ -14,11 +14,12 @@
 '*  機能概要		: フレーム
 '*  備考			:
 '*  更新履歴　　	: 2004/07/26 Rev 4.7.26 FC対応  by 山村
+'*                  : Rev 22.2.22 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by tamura
 '************************************************************************
 %>
 
 <html>
-<!--Revision 4.7.26 2004/07/26 -->
+<!--Revision 22.2.22 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
