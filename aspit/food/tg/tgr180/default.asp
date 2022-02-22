@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 13.7.18 default.asp -->
+<!-- Rev 22.2.21 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 初期アクセスファイル
 '*  備考        : 
 '*  更新履歴    : Rev 13.7.18 アイビー向け開発のためggr180より分割し作成 by 江崎
+'*              : Rev 22.2.21  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
 '************************************************************************
 
 '************************************************************************
@@ -17,7 +18,7 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../../common/include.asp"-->
 
 <html>
-<!-- Revision 12.5.23 -->
+<!-- Revision 22.2.21 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
