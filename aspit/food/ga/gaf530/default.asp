@@ -57,8 +57,8 @@ Sub asMain()
 		</frameset>
 		<!--ﾌﾟﾚﾋﾞｭｰ部分のファイル指定(上中)-->
 		<frame name="fraNUll" src="../null.asp" scrolling="no" marginheight="0px" marginwidth="0px">
-		<frameset rows="54px,*" frameborder="no" border="0" framespacing="0" cols="*">
-			<frame name="fraMidashi" src="../null.asp" scrolling="auto" marginwidth="5px" noresize>
+		<frameset rows="69px,*" frameborder="no" border="0" framespacing="0" cols="*">
+			<frame name="fraMidashi" src="../null.asp" noresize>
 			<frame name="fraMeisai" scrolling="auto" src="../null.asp" marginheight="0px" marginwidth="5px">	
 		</frameset>	
 	</frameset>
