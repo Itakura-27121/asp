@@ -9,6 +9,7 @@
 '*               : Rev 15.10.21 No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*               : Rev 17.7.3  No.17_015 【タイムアウト・内部エラー改善⑩】棚卸記入表(s-667) By 藤本
 '*               : Rev 18.2.22 vbs_vbscript_zaikoshokai.aspより移植 By 矢俣
+'*               : Rev 22.2.21  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
 '************************************************************************
 %>
 
@@ -44,7 +45,8 @@ Function cfCalcRironZan(ByVal vSessionId, ByVal vCreateDate, ByVal vServerName, 
 '*            : vLogName       ：ログファイル名
 '*            : vDebugFlg      ：デバッグフラグ
 '*  戻り値    : True:正常終了、False:異常終了
-'*  備考      : 在庫データの集計結果を『WTG_在庫照会_実績』テーブルに登録する
+'*  備考      : この関数はtgr190から呼ばれる。
+'*            : 在庫データの集計結果を『WTG_在庫照会_実績』テーブルに登録する
 '*            : この関数を呼び出す前に以下のワークテーブルに計算対象の食材・店舗部門を登録しておくこと
 '*            :   ・WTG_在庫照会_食材     ⇒ キー項目の登録必須
 '*            :   ・WTG_在庫照会_店舗部門 ⇒ キー項目+店舗区分の登録必須
@@ -114,10 +116,6 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
 '*            :   ・WTG_在庫照会_食材     ⇒ キー項目の登録必須
 '*            :   ・WTG_在庫照会_店舗部門 ⇒ キー項目+店舗区分の登録必須
 '*            : 対象日月度のG_在庫FまたはG_在庫履歴Fが存在しない店舗部門・食材の場合は実績データは作成されない
-'*  更新履歴  : Rev 15.4.8 新規作成 by 鈴木
-'*            : Rev 15.10.21 No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
-'*            : Rev 17.7.3  No.17_015 【タイムアウト・内部エラー改善⑩】棚卸記入表(s-667)(使用インデックスの変更) By 藤本
-'*            : Rev 18.2.22 No.17_082 「vTenpoCode」を追加　タイムアウトエラー改善 (s-814) By 矢俣
 '************************************************************************
     Dim xParameterList
     Dim xSql
@@ -135,6 +133,7 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
     Dim xintKeihiKamokuKbn      '経費科目在庫計上区分(0:計上しない、1:計上する)
     Dim xintTankaKeisanKbn      '単価計算区分(0:最終仕入単価、1:月別総平均単価、2:マスタ単価)
     Dim xintTankaKeisanKbn2     '単価計算区分2(0:部門単位、1:店舗単位)
+    Dim xintTankaKeisanKbn_Han  '単価計算区分_半製品(1:食材の設定に準拠する、2:マスタ単価)
     
     '月度・日付情報
     Dim xTargetMonth                        '対象期間月度
@@ -167,6 +166,7 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
     xSql = xSql & "     , M_在庫ｺﾝﾄﾛｰﾙ.経費科目在庫計上区分"
     xSql = xSql & "     , M_在庫ｺﾝﾄﾛｰﾙ.単価計算区分"
     xSql = xSql & "     , M_在庫ｺﾝﾄﾛｰﾙ.単価計算区分2"
+    xSql = xSql & "     , M_在庫ｺﾝﾄﾛｰﾙ.単価計算区分_半製品"
     xSql = xSql & "     , CASE WHEN                                         ? <= VG_企業在庫管理期間.前月終了日 THEN 1"
     xSql = xSql & "            WHEN ? >= VG_企業在庫管理期間.当月開始日 AND ? <= VG_企業在庫管理期間.当月終了日 THEN 2"
     xSql = xSql & "            WHEN ? >= VG_企業在庫管理期間.翌月開始日 AND ? <= VG_企業在庫管理期間.翌月終了日 THEN 3"
@@ -199,8 +199,9 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
         xintKeihiKamokuKbn      = CInt(xTempTbl(3, 0))
         xintTankaKeisanKbn      = CInt(xTempTbl(4, 0))
         xintTankaKeisanKbn2     = CInt(xTempTbl(5, 0))
+        xintTankaKeisanKbn_Han  = CInt(xTempTbl(6, 0))
         '在庫管理月度区分
-        xintGatsdoKbn           = CInt(xTempTbl(6, 0))
+        xintGatsdoKbn           = CInt(xTempTbl(7, 0))
         If xintGatsdoKbn = 0 Then
             '在庫管理対象期間よりも未来の場合はエラー
             Set xParameterList = Nothing
@@ -320,7 +321,8 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
         xSql = xSql & ", 0 AS 科目CD"
         xSql = xSql & ", 0 AS 経費区分"
     End If
-    '単価取得SQLを生成
+    
+    '★単価取得SQLを生成★
     xstrTanka = ""
     Select Case xintGatsdoKbn
         Case 1
@@ -420,7 +422,12 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
     Else
         xstrTanka = " IsNull(" & xstrTanka & ", IsNull(" & cfGetMasterTankaSQL("店舗使用食材", xParameterList, vTargetDateFrom) & ", 0) ) "
     End If
+    If xintTankaKeisanKbn <> 2 And xintTankaKeisanKbn_Han = 2 Then
+    	'通常食材と半製品で単価計算区部が異なる
+    	xstrTanka = " CASE WHEN 店舗使用食材.半製品区分 = 0 THEN " & xstrTanka & " ELSE IsNull(" & cfGetMasterTankaSQL("店舗使用食材", xParameterList, vTargetDateFrom) & ", 0)  END "
+    End If
     xSql = xSql & "," & xstrTanka & " AS 単価"
+    
     '指定期間前理論在庫数・金額
     If xblnCalcFlg_MaeRiron Then
         xSql = xSql & ", 0 AS 指定期間前理論在庫数"
