@@ -28,11 +28,12 @@
 '*              : Rev 14.7.2   No.13_023 アメイズ発注支援再構築・対応  by 吉村
 '*              : Rev 14.10.20 ログインユーザーがアメイズの場合、月別総平均単価の計算方法をアメイズ仕様に変更 by 佐藤
 '*              : Rev 14.11.07 ログインユーザーがアメイズの場合、翌月棚卸単価計算時の不具合を修正 by 佐藤
+'*              : Rev 22.2.21  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
 '************************************************************************
 
 Dim apintErrCd				'エラーコード
 Dim aplngTenpoCd			'ﾛｸﾞｵﾝ店舗CD
-Dim apstrSessionID			'SESSIONID
+Dim apstrAspitID			'ASPITID
 Dim apstrSysDate			'システム日付(帳票作成日付)
 Dim apintTenpoKbn			'店舗区分(0:店舗ログイン,1:本部ログイン)
 Dim apstrKitenDay			'基点日
@@ -88,12 +89,13 @@ Dim apstrSelectBumonCd		'明細表示対象部門CD
 
 
 '■在庫コントロールマスタ値
-Dim apintTankaTani		'単価単位使用区分(1:使用、2:使用(棚卸単位優先))
-Dim apintKeihiKbn		'経費科目在庫計上区分(0:計上しない、1:計上する)
-Dim apintTankaCalcKbn	'単価計算区分(0:最終仕入単価、1:月別総平均単価)
-Dim apstrShimeYM		'締年月
-Dim apblnIsShimeZumi	'True:在庫締済、False:在庫締前
-Dim apblnIsShimeZumiZen	'True:在庫締済、False:在庫締前（前回棚卸日）
+Dim apintTankaTani				'単価単位使用区分(1:使用、2:使用(棚卸単位優先))
+Dim apintKeihiKbn				'経費科目在庫計上区分(0:計上しない、1:計上する)
+Dim apintTankaCalcKbn			'単価計算区分(0:最終仕入単価、1:月別総平均単価)
+Dim apintTankaCalcKbn_Hanseihin	'単価計算区分_半製品(1:食材の設定に準拠する、2:マスタ単価)
+Dim apstrShimeYM				'締年月
+Dim apblnIsShimeZumi			'True:在庫締済、False:在庫締前
+Dim apblnIsShimeZumiZen			'True:在庫締済、False:在庫締前（前回棚卸日）
 
 Dim apstrZaikoShimeYM_next_end   '在庫締め年月の翌月の月度終了日
 
@@ -145,7 +147,7 @@ Dim apstrSql			'データ抽出SQL
 	' セッション/システム値を取得、変数初期化
 	'----------------------------------------------
 	'
-	apstrSessionID    = Session.SessionID
+	apstrAspitID      = SESSION("AspitID")
 	apstrSysDate      = cfSetDatetime()
 	aplngTenpoCd      = Trim(CStr(Session("wk_BrcCD")))			'店舗CD
 	
@@ -384,8 +386,21 @@ Dim xTempDate
 			'----------------------------------------------
 			' ワークテーブルのデータ作成
 			'----------------------------------------------
-			If Not(afMakeWk_Meisai(xlngLoopKigyoCd, xstrLoopTenpoCd, xstrKessanD, xintGetudoFlg)) Then
-				Call asErrEnd()
+			If apintTankaCalcKbn <> "2" And apintTankaCalcKbn_Hanseihin = "2" Then
+				'通常食材と半製品で単価計算区分を変更
+				'①通常食材
+				If Not afMakeWk_Meisai(xlngLoopKigyoCd, xstrLoopTenpoCd, xstrKessanD, xintGetudoFlg, apintTankaCalcKbn, "0") Then
+					Call asErrEnd()
+				End If
+				'②半製品
+				If Not afMakeWk_Meisai(xlngLoopKigyoCd, xstrLoopTenpoCd, xstrKessanD, xintGetudoFlg, "2", "1") Then
+					Call asErrEnd()
+				End If
+			Else
+				'通常食材と半製品で単価計算区分は同一
+				If Not afMakeWk_Meisai(xlngLoopKigyoCd, xstrLoopTenpoCd, xstrKessanD, xintGetudoFlg, apintTankaCalcKbn, "") Then
+					Call asErrEnd()
+				End If
 			End If
 			
 		Next
@@ -652,6 +667,7 @@ Dim xParameterList
 	xSql = xSql & ",経費科目在庫計上区分"
 	xSql = xSql & ",単価計算区分"
 	xSql = xSql & ",締年月"
+	xSql = xSql & ",単価計算区分_半製品"
 	xSql = xSql & " FROM M_在庫ｺﾝﾄﾛｰﾙ "
 	xSql = xSql & " WHERE 企業CD = ? "
 	Call xParameterList.AddNumeric(pKigyoCd, 8, 0)
@@ -660,17 +676,18 @@ Dim xParameterList
 	Set xParameterList = Nothing
 	
 	If (apintResult = SQL_SUCCESS) Then
-		apintTankaTani		= Cint(xSelectList(0,0))	'単価単位使用区分(1:使用、2:使用(棚卸単位優先))
-		apintKeihiKbn		= Cint(xSelectList(1,0))	'経費科目在庫計上区分(0:計上しない、1:計上する)
-		apintTankaCalcKbn	= Cint(xSelectList(2,0))	'単価計算区分(0:最終仕入単価、1:月別総平均単価)
-		apstrShimeYM		= CStr(xSelectList(3,0))	'締年月
+		apintTankaTani				= Cint(xSelectList(0,0))	'単価単位使用区分(1:使用、2:使用(棚卸単位優先))
+		apintKeihiKbn				= Cint(xSelectList(1,0))	'経費科目在庫計上区分(0:計上しない、1:計上する)
+		apintTankaCalcKbn			= Cint(xSelectList(2,0))	'単価計算区分(0:最終仕入単価、1:月別総平均単価)
+		apstrShimeYM				= CStr(xSelectList(3,0))	'締年月
+		apintTankaCalcKbn_Hanseihin	= Cint(xSelectList(4,0))	'単価計算区分_半製品(1:食材の設定に準拠する、2:マスタ単価)
 		afGetZaikoCtlM = True
 	End If
 	
 End Function
 
 
-Function afMakeWk_Meisai(ByVal pKigyoCd, ByVal pTenpoCd, ByVal vstrKessanD, ByVal vintGetudoFlg)
+Function afMakeWk_Meisai(ByVal pKigyoCd, ByVal pTenpoCd, ByVal vstrKessanD, ByVal vintGetudoFlg, ByVal vintTankaCalcKbn, ByVal vstrHanseihinKbn)
 '************************************************************************
 '*  関数名      : Function afMakeWk_Meisai()
 '*  機能概要    : ワークテーブル作成
@@ -678,12 +695,10 @@ Function afMakeWk_Meisai(ByVal pKigyoCd, ByVal pTenpoCd, ByVal vstrKessanD, ByVa
 '*              : ByVal pTenpoCd:店舗コード
 '*              : ByVal vstrKessanD:決算日
 '*              : ByVal vintGetudoFlg:月度フラグ
+'*              : ByVal vintTankaCalcKbn:単価計算区分
+'*              : ByVal vstrHanseihinKbn:半製品区分
 '*  戻り値      : True:成功 False:失敗
 '*  備考        : 
-'*  更新履歴    : Rev 13.7.4   新規作成 by 佐藤
-'*              : Rev 14.7.2   No.13_023 アメイズ発注支援再構築・対応  by 吉村
-'*              : Rev 14.10.20 ログインユーザーがアメイズの場合、月別総平均単価の計算方法をアメイズ仕様に変更 by 佐藤
-'*              : Rev 14.11.7  ログインユーザーがアメイズの場合、翌月棚卸単価計算時の不具合を修正 by 佐藤
 '************************************************************************
 Dim xZenTanaYM		'前回棚卸日の年月
 Dim xKonTanaYM		'今回棚卸日の年月
@@ -716,7 +731,7 @@ Dim xObjArgument
 	Set xParameterList = New ParameterList
 	xSql = ""
 	xSql = xSql & "INSERT INTO SVG_棚卸分析比較表 "
-	xSql = xSql & "(SESSIONID"
+	xSql = xSql & "(AspitID"
 	xSql = xSql & ",作成日時"
 	xSql = xSql & ",企業CD"
 	xSql = xSql & ",企業CDL"
@@ -756,7 +771,7 @@ Dim xObjArgument
 	xSql = xSql & ",今回棚卸未入力"
 	
 	'◆ログイン企業がアメイズ and 単価計算区分＝月別総平均単価の場合
-    If (aplngLogonKigyoCd = P_CON_KIGYOCD_AMAZE) and (apintTankaCalcKbn = 1) Then
+    If (aplngLogonKigyoCd = P_CON_KIGYOCD_AMAZE) and (vintTankaCalcKbn = 1) Then
 	    xSql = xSql & ",前回単価マスタ単価フラグ"
 	    xSql = xSql & ",今回単価マスタ単価フラグ"
 	End If
@@ -764,8 +779,8 @@ Dim xObjArgument
 	
 	xSql = xSql & ") "
 	xSql = xSql & "SELECT"
-	xSql = xSql & " ? AS SESSIONID"
-	Call xParameterList.AddVarchar(apstrSessionID, 20)
+	xSql = xSql & " ? AS AspitID"
+	Call xParameterList.AddVarchar(apstrAspitID, 60)
 	xSql = xSql & ",? AS 作成日時"
 	Call xParameterList.AddVarchar(apstrSysDate, 19)
 	xSql = xSql & ",BASE_TABLE.企業CD"
@@ -810,7 +825,7 @@ Dim xObjArgument
 	xSql = xSql & ",BASE_TABLE.今回棚卸未入力"
 
     '◆ログイン企業がアメイズ and 単価計算区分＝月別総平均単価の場合
-    If (aplngLogonKigyoCd = P_CON_KIGYOCD_AMAZE) and (apintTankaCalcKbn = 1) Then
+    If (aplngLogonKigyoCd = P_CON_KIGYOCD_AMAZE) and (vintTankaCalcKbn = 1) Then
 	    xSql = xSql & ",BASE_TABLE.前回単価マスタ単価フラグ"
 	    xSql = xSql & ",BASE_TABLE.今回単価マスタ単価フラグ"
     End If
@@ -857,7 +872,7 @@ Dim xObjArgument
 	xSql = xSql & ",CASE WHEN TMP_今回棚卸.棚卸数 IS NULL THEN 1 ELSE 0 END AS 今回棚卸未入力"
 	
 	'前回単価・今回単価（詳細設計書の補足資料参照）
-	Select Case apintTankaCalcKbn
+	Select Case vintTankaCalcKbn
 	Case 0	'単価計算区分＝最終仕入単価
 		xSql = xSql & ",ROUND(CASE"
 		xSql = xSql & " WHEN ? < GZ.年月"
@@ -1617,7 +1632,7 @@ Dim xObjArgument
 	xSql = xSql & " AND 在庫履歴_今回.[企業食材CD] = GZ.[企業食材CD]"
 	xSql = xSql & " AND 在庫履歴_今回.[年月] = ?"
 	Call xParameterList.AddVarchar(xKonTanaYM, 7)	'今回棚卸日の年月
-	If apintTankaCalcKbn = 1 Then	'単価計算区分＝月別総平均単価
+	If vintTankaCalcKbn = 1 Then	'単価計算区分＝月別総平均単価
 		'【G_在庫履歴F(在庫履歴_前回前月)】
 		xSql = xSql & " LEFT JOIN [G_在庫履歴F] AS 在庫履歴_前回前月 WITH(NOLOCK)"
 		xSql = xSql & " ON 在庫履歴_前回前月.[企業CD] = GZ.[企業CD]"
@@ -1729,6 +1744,11 @@ Dim xObjArgument
 		Call xParameterList.AddVarchar("%" & aplngShokuzaiNm & "%", 52)
 	End If
 	
+	'半製品区分
+	If vstrHanseihinKbn <> "" Then
+		xSql = xSql & " AND MK.半製品区分 = " & vstrHanseihinKbn
+	End If
+	
 	'○GROUP BY句
     xSql = xSql & " GROUP BY"
 	xSql = xSql & " GZ.企業CD"
@@ -1782,7 +1802,7 @@ Dim xObjArgument
 	End If
 	
 	'◆ログイン企業がアメイズ and 単価計算区分＝月別総平均単価の場合
-    If (aplngLogonKigyoCd = P_CON_KIGYOCD_AMAZE) and (apintTankaCalcKbn = 1) Then
+    If (aplngLogonKigyoCd = P_CON_KIGYOCD_AMAZE) and (vintTankaCalcKbn = 1) Then
  		xSql = xSql & ",MK.半製品区分"
  		xSql = xSql & ",MK.半製品原価"
     End If
@@ -1813,9 +1833,14 @@ Dim xObjArgument
 		Exit Function
 	End If
 	
+	'食材⇒半製品の順にデータ登録する場合、食材登録時はここまでで一旦終了し、半製品の登録時に以降の処理を実施
+	If vstrHanseihinKbn = "0" Then
+		afMakeWk_Meisai = True
+		Exit Function
+	End If
 	
 	'◆ログイン企業がアメイズ and 単価計算区分＝月別総平均単価の場合
-	If (aplngLogonKigyoCd = P_CON_KIGYOCD_AMAZE) And (apintTankaCalcKbn = 1) Then
+	If (aplngLogonKigyoCd = P_CON_KIGYOCD_AMAZE) And (vintTankaCalcKbn = 1) Then
 	 
         '共通SQL関数用オブジェクト生成
         Set xObjArgument = New Argument_TenpoShiyoShokuzai	 
@@ -1847,11 +1872,11 @@ Dim xObjArgument
 	        Call xParameterList.AddVarchar(apstrZaikoShimeYM_next_end, 10)
 	    End If
 	    
-	    xSql = xSql & " WHERE [SESSIONID] = ?"
+	    xSql = xSql & " WHERE [AspitID] = ?"
 	    xSql = xSql & " AND [作成日時] = ?"
 	    xSql = xSql & " AND SVG_棚卸分析比較表.[企業CD] = ?"
 	    xSql = xSql & " AND SVG_棚卸分析比較表.[今回単価マスタ単価フラグ] = 1"
-	    Call xParameterList.AddVarchar(apstrSessionID, 20)
+	    Call xParameterList.AddVarchar(apstrAspitID, 60)
 	    Call xParameterList.AddVarchar(apstrSysDate, 19)
 	    Call xParameterList.AddNumeric(pKigyoCd, 8, 0)
 	    
@@ -1889,12 +1914,12 @@ Dim xObjArgument
 	        Call xParameterList.AddVarchar(apstrZaikoShimeYM_next_end, 10)
 	    End If	    
 	    
-	    xSql = xSql & " WHERE [SESSIONID] = ?"
+	    xSql = xSql & " WHERE [AspitID] = ?"
 	    xSql = xSql & " AND [作成日時] = ?"
 	    xSql = xSql & " AND SVG_棚卸分析比較表.[企業CD] = ?"
 	    xSql = xSql & " AND SVG_棚卸分析比較表.[前回単価マスタ単価フラグ] = 1"	    
 
-	    Call xParameterList.AddVarchar(apstrSessionID, 20)
+	    Call xParameterList.AddVarchar(apstrAspitID, 60)
 	    Call xParameterList.AddVarchar(apstrSysDate, 19)
 	    Call xParameterList.AddNumeric(pKigyoCd, 8, 0)
 	    
@@ -1910,7 +1935,7 @@ Dim xObjArgument
 	    xSql = ""
 	    xSql = xSql & "UPDATE [SVG_棚卸分析比較表] SET "
 	    xSql = xSql & " [実際使用金額] = ROUND(前回単価 * 前回棚卸数, 0) + 対象期間入荷金額 - ROUND(今回単価 * 今回棚卸数, 0) "
-	    xSql = xSql & " WHERE [SESSIONID] = ?"
+	    xSql = xSql & " WHERE [AspitID] = ?"
 	    xSql = xSql & " AND [作成日時] = ?"
 	    xSql = xSql & " AND SVG_棚卸分析比較表.[企業CD] = ?"
 	    xSql = xSql & " AND (SVG_棚卸分析比較表.[今回単価マスタ単価フラグ] = 1 or SVG_棚卸分析比較表.[前回単価マスタ単価フラグ] = 1)"	    
@@ -1936,7 +1961,7 @@ Dim xObjArgument
 	xSql = xSql & ",[改ページキー] = TMP.改ページキー"
 	xSql = xSql & " FROM"
 	xSql = xSql & "(SELECT"
-	xSql = xSql & " [SESSIONID]"
+	xSql = xSql & " [AspitID]"
 	xSql = xSql & ",[作成日時]"
 	xSql = xSql & ",[企業CD]"
 	xSql = xSql & ",[店舗CD]"
@@ -1951,7 +1976,7 @@ Dim xObjArgument
 	End If
 	xSql = xSql & ",RANK() OVER "
 	xSql = xSql & "(PARTITION BY"
-	xSql = xSql & " [SESSIONID]"
+	xSql = xSql & " [AspitID]"
 	xSql = xSql & ",[作成日時]"
 	xSql = xSql & ",[企業CD]"
 	xSql = xSql & ",[店舗CD]"
@@ -1972,13 +1997,13 @@ Dim xObjArgument
 	End Select
 	xSql = xSql & ") AS 明細カウント"
 	xSql = xSql & " FROM [SVG_棚卸分析比較表]"
-	xSql = xSql & " WHERE [SESSIONID] = ?"
+	xSql = xSql & " WHERE [AspitID] = ?"
 	xSql = xSql & " AND [作成日時] = ?"
 	xSql = xSql & " AND [大分類計フラグ] = 0"
 	xSql = xSql & " AND [中分類計フラグ] = 0"
 	xSql = xSql & " AND [合計フラグ] = 0"
 	xSql = xSql & ") AS TMP"
-	xSql = xSql & " WHERE TMP.[SESSIONID] = [SVG_棚卸分析比較表].[SESSIONID]"
+	xSql = xSql & " WHERE TMP.[AspitID] = [SVG_棚卸分析比較表].[AspitID]"
 	xSql = xSql & " AND TMP.[作成日時] = [SVG_棚卸分析比較表].[作成日時]"
 	xSql = xSql & " AND TMP.[企業CD] = [SVG_棚卸分析比較表].[企業CD]"
 	xSql = xSql & " AND TMP.[店舗CD] = [SVG_棚卸分析比較表].[店舗CD]"
@@ -1986,7 +2011,7 @@ Dim xObjArgument
 	xSql = xSql & " AND TMP.[大分類CD] = [SVG_棚卸分析比較表].[大分類CD]"
 	xSql = xSql & " AND TMP.[中分類CD] = [SVG_棚卸分析比較表].[中分類CD]"
 	xSql = xSql & " AND TMP.[企業食材CD] = [SVG_棚卸分析比較表].[企業食材CD]"
-	Call xParameterList.AddVarchar(apstrSessionID, 20)
+	Call xParameterList.AddVarchar(apstrAspitID, 60)
 	Call xParameterList.AddVarchar(apstrSysDate, 19)
 	
 	'UPDATE実行
@@ -2062,7 +2087,7 @@ Dim xRcdCount
 	Set xParameterList = New ParameterList
 	xSql = ""
 	xSql = xSql & "INSERT INTO SVG_棚卸分析比較表 "
-	xSql = xSql & "(SESSIONID"
+	xSql = xSql & "(AspitID"
 	xSql = xSql & ",作成日時"
 	xSql = xSql & ",企業CD"
 	xSql = xSql & ",企業CDL"
@@ -2097,7 +2122,7 @@ Dim xRcdCount
 	
 	'○SELECT句
 	xSql = xSql & "SELECT"
-	xSql = xSql & " SESSIONID "
+	xSql = xSql & " AspitID "
 	xSql = xSql & ",作成日時"
 	xSql = xSql & ",企業CD"
 	xSql = xSql & ",企業CDL"
@@ -2162,17 +2187,17 @@ Dim xRcdCount
 	xSql = xSql & " FROM SVG_棚卸分析比較表 WITH (NOLOCK)"
 	
 	'○WHERE句
-	xSql = xSql & " WHERE SESSIONID = ?"
+	xSql = xSql & " WHERE AspitID = ?"
 	xSql = xSql & " AND 作成日時 = ?"
 	xSql = xSql & " AND 中分類計フラグ = 0"
 	xSql = xSql & " AND 大分類計フラグ = 0"
 	xSql = xSql & " AND 合計フラグ = 0"
-	Call xParameterList.AddVarchar(apstrSessionID, 20)
+	Call xParameterList.AddVarchar(apstrAspitID, 60)
 	Call xParameterList.AddVarchar(apstrSysDate, 19)
 	
 	'○GROUP BY句
 	xSql = xSql & " GROUP BY"
-	xSql = xSql & " SESSIONID "
+	xSql = xSql & " AspitID "
 	xSql = xSql & ",作成日時"
 	xSql = xSql & ",企業CD"
 	xSql = xSql & ",企業CDL"
@@ -2235,9 +2260,9 @@ Dim xParameterList
 	xSql = xSql & ",企業CD"
 	xSql = xSql & ",RIGHT('00000000' + CAST(企業CD AS VARCHAR), 8) + RIGHT('0000' + CAST(店舗CD AS VARCHAR), 4) AS VAL"
 	xSql = xSql & " FROM SVG_棚卸分析比較表 WITH(NOLOCK)"
-	xSql = xSql & " WHERE SESSIONID = ?"
+	xSql = xSql & " WHERE AspitID = ?"
 	xSql = xSql & " AND 作成日時 = ?"
-	Call xParameterList.AddVarchar(apstrSessionID, 20)
+	Call xParameterList.AddVarchar(apstrAspitID, 60)
 	Call xParameterList.AddVarchar(apstrSysDate, 19)
 	xSql = xSql & " GROUP BY"
 	xSql = xSql & " 企業CD"
@@ -2287,10 +2312,10 @@ Dim xParameterList
 	xSql = xSql & " 部門CD"
 	xSql = xSql & ",ISNULL(部門名称,'未設定') AS 部門名称"
 	xSql = xSql & " FROM SVG_棚卸分析比較表 WITH(NOLOCK)"
-	xSql = xSql & " WHERE SESSIONID = ?"
+	xSql = xSql & " WHERE AspitID = ?"
 	xSql = xSql & " AND 作成日時 = ?"
     xSql = xSql & " AND CONVERT(NUMERIC,RIGHT('00000000' + CONVERT(Varchar,企業CD), 8) + RIGHT('0000' + CONVERT(Varchar,店舗CD), 4)) = ?"
-	Call xParameterList.AddVarchar(apstrSessionID, 20)
+	Call xParameterList.AddVarchar(apstrAspitID, 60)
 	Call xParameterList.AddVarchar(apstrSysDate, 19)
 	Call xParameterList.AddVarchar(apstrSelectTenpoCd, 12)
 	xSql = xSql & " GROUP BY 部門CD,部門名称"
@@ -2396,9 +2421,9 @@ Function afGetWorkDataList()
 	xSql = xSql & ",前回棚卸未入力"
 	xSql = xSql & ",今回棚卸未入力"
 	xSql = xSql & " FROM SVG_棚卸分析比較表 WITH(NOLOCK)"
-	xSql = xSql & " WHERE SESSIONID = ?"
+	xSql = xSql & " WHERE AspitID = ?"
 	xSql = xSql & " AND 作成日時 = ?"
-	Call xParameterList.AddVarchar(apstrSessionID, 20)
+	Call xParameterList.AddVarchar(apstrAspitID, 60)
 	Call xParameterList.AddVarchar(apstrSysDate, 19)
 	If apintAddJyoken = 1 Then
 		xSql = xSql & " AND CONVERT(NUMERIC,RIGHT('00000000' + CONVERT(Varchar,企業CD), 8) + RIGHT('0000' + CONVERT(Varchar,店舗CD), 4)) = ?"
@@ -2462,7 +2487,7 @@ Function afCreateReportSql()
 	xSql = xSql & "SELECT"
 	xSql = xSql & " *"
 	xSql = xSql & " FROM SVG_棚卸分析比較表 WITH(NOLOCK)"
-	xSql = xSql & " WHERE SESSIONID = '" & apstrSessionID & "'"
+	xSql = xSql & " WHERE AspitID = '" & apstrAspitID & "'"
 	xSql = xSql & " AND 作成日時 = '" & apstrSysDate & "'"
 	If apintAddJyoken = 1 Then
 		xSql = xSql & " AND CONVERT(NUMERIC,RIGHT('00000000' + CONVERT(Varchar,企業CD), 8) + RIGHT('0000' + CONVERT(Varchar,店舗CD), 4)) = '" & apstrSelectTenpoCd & "'"

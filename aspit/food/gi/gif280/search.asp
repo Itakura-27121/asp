@@ -16,6 +16,7 @@
 '*  更新履歴　　　: 2007/12/11 Rev 7.12.11 新規作成 by 田村
 '*  更新履歴	  : 2009/06/15 Rev 9.6.15 PF2次フェーズ by 片平
 '*                : Rev 22.1.25 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）・No1 by 川上
+'*                : Rev 22.2.15 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by 横尾
 '************************************************************************
 %>
 <html>	
@@ -598,12 +599,13 @@ Dim xIdx
 		if apstrPrcID<>"GIF283" then
 %>
 					<br>
-					<input type="button" align="center" value="店舗検索" style="HEIGHT: 23px; WIDTH: 80px" name="btnSearchTenpo" onclick="csOpenTenpoSubWinS_multiChk('frmSearch.selTenpo',<%=aplngKigyoCd%>,'<%=apstrStartDate%>',0,0)">
+					<input type="button" align="center" value="店舗検索" style="HEIGHT: 23px; WIDTH: 80px" name="btnSearchTenpo" onclick="csOpenTenpoSubWinS_multiChk('frmSearch.selTenpo',<%=aplngKigyoCd%>,'<%=apstrStartDate%>',0,0,'','undefined',4)">
 <%
+'SVRの時動作がおかしい場合あり。暫定対応。
 		else
 %>	
 					<br>
-					<input type="button" align="center" value="店舗検索" style="HEIGHT: 23px; WIDTH: 80px" name="btnSearchTenpo" onclick="csOpenTenpoSubWinS_multiChk('frmSearch.selTenpo',<%=aplngKigyoCd%>,'<%=apstrStartDate%>',0,3)">
+					<input type="button" align="center" value="店舗検索" style="HEIGHT: 23px; WIDTH: 80px" name="btnSearchTenpo" onclick="csOpenTenpoSubWinS_multiChk('frmSearch.selTenpo',<%=aplngKigyoCd%>,'<%=apstrStartDate%>',0,3,'','undefined',4)">
 <%
 		end if
 '2009/06/15:ADD-end by katahira

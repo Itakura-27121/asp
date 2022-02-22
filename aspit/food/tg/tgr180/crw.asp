@@ -6,6 +6,7 @@
 '*  機能概要    : 帳票出力
 '*  備考        : 
 '*  更新履歴    : Rev 13.7.18 アイビー向け開発のためggr180より分割し作成 by 江崎
+'*              : Rev 22.2.21  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
 '************************************************************************
 %>
 <%
@@ -58,6 +59,7 @@ function ajPrevOn(){
     Dim agstrNengetu						'検索年月度
     Dim agstrShime							'在庫締年月
     Dim agintKeisanKbn						'単価計算区分
+    Dim agintKeisanKbn_Hanseihin			'単価計算区分_半製品
     Dim agstrTankaField						'使用単価フィールド名
     Dim agintGetudoFlg
     Dim agintNendoFlg
@@ -141,7 +143,8 @@ Dim xKigyoData()
 			Else
 				agstrShime = xKigyoData(5,0)			'締年月
 			End If
-
+			agintKeisanKbn_Hanseihin = xKigyoData(6,0)		'単価計算区分_半製品
+			
 			agintNengetuFlg = 0
 			If agstrMZaikoFlg = 0 then
 				If agstrShime >= agstrNengetu then
@@ -162,7 +165,18 @@ Dim xKigyoData()
 				Select Case apintidx
 				Case 0
 					'食材データ登録
-					agstrError =  afInsSyokuzai(agintFlg)
+					If agintKeisanKbn = "0" And agintKeisanKbn_Hanseihin = "2" Then
+						'通常食材と半製品で単価計算区分を変更
+						'①通常食材
+						agstrError = afInsSyokuzai(agintFlg, agintKeisanKbn, "0")
+						'②半製品
+						If agstrError Then
+							agstrError = afInsSyokuzai(agintFlg, "2", "1")
+						End If
+					Else
+						'通常食材と半製品で単価計算区分は同一
+						agstrError = afInsSyokuzai(agintFlg, agintKeisanKbn, "")
+					End If
 				Case 1
 					'メニューデータ登録
 					agstrError = afInsMenu()
@@ -313,12 +327,10 @@ End Function
 Function afGetKigyo(xpArray())
 '************************************************************************
 '*  関数名　　: Function afGetKigyo(xpArray) 
-'*  版数　　　: 001
 '*  機能概要　: 企業情報取得
 '*  引数　　　: xpArray()
 '*  戻り値　　: True:成功、False:失敗
 '*  備考　　　:
-'*  更新履歴　: 2004/08/27 Ver 001 版数を001とする  by 山村
 '************************************************************************
 	Dim xIdx
 	Dim xSql
@@ -334,6 +346,7 @@ Function afGetKigyo(xpArray())
 	xSql = xSql & "     , 月度ﾌﾗｸﾞ"
 	xSql = xSql & "     , 単価計算区分"
 	xSql = xSql & "     , 締年月"
+	xSql = xSql & "     , 単価計算区分_半製品"
 	xSql = xSql & "  FROM M_企業"
 	xSql = xSql & "  LEFT JOIN"
 	xSql = xSql & "       M_店舗"
@@ -404,45 +417,16 @@ Dim Temp
 	
 End Function
 
-Function afGetTanka()
-'************************************************************************
-'*  関数名　　: Function afGetTanka() 
-'*  版数　　　: 001
-'*  機能概要　: 在庫単価計算区分取得
-'*  引数　　　: apintFlg:0=存在チェック,1=データ取得
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: 2002/02/21 Ver 001 版数を001とする  by 宮城
-'************************************************************************
-	
-	afGetTanka = false
-	
-	agstrSQL = "SELECT 単価計算区分"
-	agstrSQL = "  FROM M_在庫ｺﾝﾄﾛｰﾙ"
-	agstrSQL = " WHERE 企業CD = " & aglngKigyoCd
-	Select Case cfGetSearchData(agstrSQL,agintKeisanKbn,False)
-	case SQL_NG
-		Call csOutputLogTxt(err.number, "afGetTanka(crw.asp):" & err.Description & "【SQL】" & agstrSQL, "Error", SESSION("PROCID"))
-		Call asErrorHTML(SQL_NG)
-		exit function
-	case SQL_DATA_NONE
-		Call asErrorHTML(2)
-		exit function
-	end select
-	
-	afGetTanka = true
-End Function
 
-Function afInsSyokuzai(apintFlg)
+Function afInsSyokuzai(apintFlg, apintKeisanKbn, apstrHanseihinKbn)
 '************************************************************************
 '*  関数名　　: Function afInsSyokuzai() 
-'*  版数　　　: 001
 '*  機能概要　: 食材データ作成
 '*  引数　　　: apintFlg:0=存在チェック,1=データ取得
+'*            : apintKeisanKbn
+'*            : apstrHanseihinKbn
 '*  戻り値　　: 無し
 '*  備考　　　:
-'*  更新履歴　: 2002/02/21 Ver 001 版数を001とする  by 宮城
-'*            : Rev 12.5.23 ﾒﾆｭｰCD型・桁数変更対応 by tamura
 '************************************************************************
     Dim aplngIdx            'ループカウンタ
     Dim apblnWork           'ワーク 
@@ -485,7 +469,7 @@ Function afInsSyokuzai(apintFlg)
 	agstrSQL = agstrSQL & " )"
 		
     If apintFlg = 0 then
-		If agintKeisanKbn = "0" then
+		If apintKeisanKbn = "0" then
 			apstrFieldNM = "当月末最終仕入出庫単価"
 		Else
 			apstrFieldNM = "当月末月別総平均単価"
@@ -554,7 +538,6 @@ Function afInsSyokuzai(apintFlg)
 		agstrSQL = agstrSQL & ",SUM(G_在庫履歴F.当月食材廃棄数 + G_在庫履歴F.当月ﾒﾆｭｰ廃棄数) AS 廃棄出庫数"
 		agstrSQl = agstrSQL & ",SUM((G_在庫履歴F.当月食材廃棄数 + G_在庫履歴F.当月ﾒﾆｭｰ廃棄数) * G_在庫履歴F." & apstrFieldNM & ") AS 廃棄入力金額"
 		'半製品の場合を考慮
-		'agstrSQL = agstrSQL & ",CASE WHEN VM_企業店舗食材.新仕入先開始日 > '" & agstrGetumatu & "' THEN VM_企業店舗食材.単価単位 ELSE VM_企業店舗食材.新単価単位 END AS 単価単位"
 		agstrSQL = agstrSQL & ",CASE WHEN VM_企業店舗食材.半製品区分=1 THEN M_企業食材.本部在庫単位 ELSE ("
 		agstrSQL = agstrSQL & "CASE WHEN VM_企業店舗食材.新仕入先開始日 > '" & agstrGetumatu & "' THEN VM_企業店舗食材.単価単位 ELSE VM_企業店舗食材.新単価単位 END) END AS 単価単位"
 	
@@ -565,8 +548,6 @@ Function afInsSyokuzai(apintFlg)
 		agstrSQl = agstrSQL & " + SUM(G_在庫履歴F.当月ﾒﾆｭｰ廃棄数) "
 		agstrSQl = agstrSQL & " + SUM(G_在庫履歴F.当月生産出庫数) "
 		agstrSQl = agstrSQL & " + SUM(G_在庫履歴F.当月棚卸出庫数) AS 実棚出庫数"
-		'出庫差異の考え方を変更!!
-		'agstrSQL = agstrSQL & ",SUM(G_在庫履歴F.当月棚卸出庫数) AS 出庫差異数"
 		agstrSQL = agstrSQL & ", CASE WHEN ISNULL(MAX(M_企業食材.ロス管理対象区分),1) = 1 THEN SUM(G_在庫履歴F.当月棚卸出庫数 + G_在庫履歴F.当月食材廃棄数 + G_在庫履歴F.当月ﾒﾆｭｰ廃棄数)"
 		agstrSQL = agstrSQL & " ELSE SUM(G_在庫履歴F.当月食材廃棄数 + G_在庫履歴F.当月ﾒﾆｭｰ廃棄数) END AS 出庫差異数"
 
@@ -636,10 +617,12 @@ Function afInsSyokuzai(apintFlg)
         If agstrNengetu <> "" then
             agstrSQL = agstrSQL & " AND G_在庫履歴F.年月 = '" & agstrNengetu & "' "
         End If
-        '半製品は表示対象外とする ←半製品もﾛｽ管理対象であれば出す
-        'agstrSQL = agstrSQL & " AND VM_企業店舗食材.半製品区分 = 0"
-        '管理対象外の食材は含まない ↓最後のwhere句に移動
- 		'agstrSQL = agstrSQL & " AND M_企業食材.ロス管理対象区分 <> 0 "
+		
+		'半製品
+		If apstrHanseihinKbn <> "" Then
+			agstrSQl = agstrSQL & " AND VM_企業店舗食材.半製品区分 = " & apstrHanseihinKbn
+		End If
+		
 
         'グループ集計--------------------------------
         agstrSQl = agstrSQL & " GROUP BY G_在庫履歴F.企業CD"
@@ -788,7 +771,6 @@ Function afInsSyokuzai(apintFlg)
 			agstrSQL = agstrSQL & ",SUM(G_在庫F." & apstrFieldNM & "入力出庫数) AS 入力出庫数"
 			agstrSQL = agstrSQL & ",SUM(G_在庫F." & apstrFieldNM & "食材廃棄数 + G_在庫F." & apstrFieldNM & "ﾒﾆｭｰ廃棄数) AS 廃棄出庫数"
 			'半製品の場合を考慮
-			'agstrSQL = agstrSQL & ",CASE WHEN VM_企業店舗食材.新仕入先開始日 > '" & agstrGetumatu & "' THEN VM_企業店舗食材.単価単位 ELSE VM_企業店舗食材.新単価単位 END AS 単価単位"
 			agstrSQL = agstrSQL & ",CASE WHEN VM_企業店舗食材.半製品区分=1 THEN M_企業食材.本部在庫単位 ELSE ("
 			agstrSQL = agstrSQL & "CASE WHEN VM_企業店舗食材.新仕入先開始日 > '" & agstrGetumatu & "' THEN VM_企業店舗食材.単価単位 ELSE VM_企業店舗食材.新単価単位 END) END AS 単価単位"
 			
@@ -891,10 +873,11 @@ Function afInsSyokuzai(apintFlg)
 			If agintNengetuFlg = 3 then
 				agstrSQL = agstrSQL & " AND G_在庫F.年月 = '" & apstrYM & "'"
 			End If
-	        '半製品は表示対象外とする ←半製品もﾛｽ管理対象であれば出す
-			'agstrSQL = agstrSQL & " AND VM_企業店舗食材.半製品区分 = 0"
-			'管理対象外の食材は含まない ↓最後のwhere句に移動
- 			'agstrSQL = agstrSQL & " AND M_企業食材.ロス管理対象区分 <> 0 "
+			
+			'半製品
+			If apstrHanseihinKbn <> "" Then
+				agstrSQl = agstrSQL & " AND VM_企業店舗食材.半製品区分 = " & apstrHanseihinKbn
+			End If
 
 			'グループ集計--------------------------------
 			agstrSQL = agstrSQL & " GROUP BY "
@@ -920,9 +903,6 @@ Function afInsSyokuzai(apintFlg)
 
 			agstrSQL = agstrSQL & ") AS TableAAA ON"
 			agstrSQL = agstrSQL & "     TableAAA.単価単位 = M_単位.単位CD "
-			'棚ロスありきの考えを変更
-			'agstrSQL = agstrSQL & " WHERE TableAAA.実棚出庫数 <> 0 "
-			'agstrSQL = agstrSQL & "   AND TableAAA.出庫差異数 <> 0 "
 			agstrSQl = agstrSQL & " WHERE (TableAAA.ﾛｽ管理対象区分 = 2 AND TableAAA.廃棄出庫数 <> 0) "
 			agstrSQl = agstrSQL & "    OR (TableAAA.ﾛｽ管理対象区分=1 AND ((TableAAA.実棚出庫数 <> 0 AND TableAAA.出庫差異数 <> 0) OR (TableAAA.廃棄出庫数 <> 0))) "
 

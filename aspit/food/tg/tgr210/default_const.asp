@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 15.2.4 新規作成 by 藤本
 '*              : Rev 21.10.26 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
+'*              : Rev 22.2.18  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
 '************************************************************************
 
 '【ポータルシステムID】
@@ -118,6 +119,10 @@ Const P_CON_BUNRUI_BETSU_TANA_KUBUN_LOCATION        = 2     'ロケーション単位
 
 '【取得DB カラム】
 Const P_CON_COL_TANAOROSHI_JISSHI_YMD  = 0
+
+'【単価計算区分_半製品】
+Const P_CON_TANKA_CALC_KUBUN_HAN_NORMAL             = 1     '食材の設定に準拠する
+Const P_CON_TANKA_CALC_KUBUN_HAN_MASTER             = 2     'マスタ単価
 
 'aparrMeisaiSelListTbl（明細部セレクトリスト用配列）
 Const P_CON_COL_SEL_KIGYO_CODE   = 0

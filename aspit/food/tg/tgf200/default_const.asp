@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 18.11.14 No.18_006 “¯ˆêHÞ‚Ì’I‰µ“ü—Í“¯ŽžXV(s-784) by Îì
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9‘Î‰ž‚Ì‚½‚ß‚Ì‰üCis-1031j by ì‘º
 '*              : Rev 21.3.31  No.227 ’I‰µ“ü—Íƒ^ƒCƒ€ƒAƒEƒgƒGƒ‰[‚Ì‰ü‘Pis-1099j by ¼”ö
+'*              : Rev 22.2.18  No.240 ’I‰µ“ü—Í‚É‚¨‚¯‚é”¼»•i‚Ì•]‰¿’P‰¿Ž©“®XVis-1100j by —é–Ø
 '************************************************************************
 
 'yƒ|[ƒ^ƒ‹ƒVƒXƒeƒ€IDz
@@ -165,6 +166,10 @@ Const P_CON_WEEK_TANA_EXEC_KUBUN_WEEKLY             = 2     '—j“úŽw’è‚·‚éi”CˆÓ
 'M_ÝŒÉºÝÄÛ°Ù.’I‰µ“ú’¼‹ß•\Ž¦‹æ•ª
 Const P_CON_DEFAULT_TANA_DAY_KUBUN_PREV_DAY_BEFORE  = 0     '‘O“úˆÈ‘O‚Ì’¼‹ß
 Const P_CON_DEFAULT_TANA_DAY_KUBUN_TODAY_BEFORE     = 1     '“–“ú‚ðŠÜ‚Þ’¼‹ß
+
+'M_ÝŒÉºÝÄÛ°Ù.’P‰¿ŒvŽZ‹æ•ª_”¼»•i
+Const P_CON_TANKA_CALC_KUBUN_HAN_NORMAL          = 1     'HÞ‚ÌÝ’è‚É€‹’‚·‚é
+Const P_CON_TANKA_CALC_KUBUN_HAN_MASTER          = 2     'ƒ}ƒXƒ^’P‰¿
 
 'yResultCode’lz
 Const P_CON_RESULT_CODE_ZAIKO_SHIME_WORK_IN_PROCESSING  = 1001  '"yyyy”NmmŒŽ“x‚ÌÝŒÉ’÷‚ßˆ—’†‚Å‚·B<br>ŽžŠÔ‚ð‚¨‚¢‚ÄÄ“xŽÀs‚µ‚Ä‚­‚¾‚³‚¢B"

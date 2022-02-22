@@ -44,6 +44,7 @@ Response.Clear()
 '*              : Rev 19.8.5   検索実行時の件数取得不具合修正(help-4016) by 末永
 '*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '*              : Rev 21.12.16 【保守対応】No.315 棚卸入力タイムアウト対応（help-7219） by tamura
+'*              : Rev 22.2.18  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
 '************************************************************************
     
     '--------------------------------------------------------
@@ -2571,6 +2572,10 @@ Function afInsertWork_UpdateTanka_MeisaiSearch()
     Call xParameterList.AddNumeric(apintTenpoCd, 4, 0)      '店舗CD:Numeric(4, 0)
     xSql = xSql & " AND [WG_棚卸入力2015].[企業CD] = TMP.[企業CD]"
     xSql = xSql & " AND [WG_棚卸入力2015].[企業食材CD] = TMP.[企業食材CD]"
+    If apobjZaikoCtl.intTankaCalcKubun_Han = P_CON_TANKA_CALC_KUBUN_HAN_MASTER Then
+        '半製品の単価計算区分が"マスタ単価"の場合、半製品は単価更新の対象外とする
+        xSql = xSql & " AND [WG_棚卸入力2015].[半製品区分] = 0"
+    End If
     xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
     'UPDATE実行
     Call csMonitorLog("kensakuLoad_meisai.asp", "afInsertWork_UpdateTanka_MeisaiSearch")

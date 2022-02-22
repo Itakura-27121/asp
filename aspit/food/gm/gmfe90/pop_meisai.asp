@@ -6,6 +6,14 @@
 %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <!--#INCLUDE FILE="../../common/putlog.asp" -->
+<%
+'************************************************************************
+'*  ファイル名  : pop_meisai.asp
+'*  機能概要    : メニューマスタの明細表示
+'*  備考        :
+'*  更新履歴    : Rev 22.2.17 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by 横尾
+'************************************************************************
+%>
 <html>
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
@@ -879,146 +887,147 @@ Dim agintDate_E					'終了日付(日)
 		</td>
 	</tr>
 </table>
-<!--見出し-->
+
 <table ALIGN="left" WIDTH="890px" BORDER="1" CELLSPACING="1" CELLPADDING="2" bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>" 
 		bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
-	<tr HEIGHT="25px" BGCOLOR="<% = MASTER_TABLE_TITLE %>">
-		<td WIDTH="50px" rowspan="2">&nbsp;&nbsp;&nbsp;&nbsp;</td>
-		<td WIDTH="60px" rowspan="2" ALIGN="center"><font color="white">コード</font></td>
-		<td WIDTH="160px" rowspan="2" ALIGN="center"><font color="white"><%=xKomokuName%></font></td>
-		<td WIDTH="100px" ALIGN="center"><font color="white">識別番号</font></td>
-		<td WIDTH="350px" ALIGN="center"><font color="white">チラシ名称</font></td>
-		<td WIDTH="170px" ALIGN="center"><font color="white">配布区分</font></td>
-	</tr>
-	<tr HEIGHT="25px" BGCOLOR="<% = MASTER_TABLE_TITLE %>">
-		<td WIDTH="450px" ALIGN="center" colspan="2"><font color="white">期&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;間</font></td>
-		<td WIDTH="170px" ALIGN="center"><font color="white">表示優先順位</font></td>
-	</tr>
+    <!--見出し-->
+    <thead>
+	    <tr HEIGHT="25px" BGCOLOR="<% = MASTER_TABLE_TITLE %>">
+		    <td WIDTH="50px" rowspan="2">&nbsp;&nbsp;&nbsp;&nbsp;</td>
+		    <td WIDTH="60px" rowspan="2" ALIGN="center"><font color="white">コード</font></td>
+		    <td WIDTH="160px" rowspan="2" ALIGN="center"><font color="white"><%=xKomokuName%></font></td>
+		    <td WIDTH="100px" ALIGN="center"><font color="white">識別番号</font></td>
+		    <td WIDTH="350px" ALIGN="center"><font color="white">チラシ名称</font></td>
+		    <td WIDTH="170px" ALIGN="center"><font color="white">配布区分</font></td>
+	    </tr>
+	    <tr HEIGHT="25px" BGCOLOR="<% = MASTER_TABLE_TITLE %>">
+		    <td WIDTH="450px" ALIGN="center" colspan="2"><font color="white">期&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;間</font></td>
+		    <td WIDTH="170px" ALIGN="center"><font color="white">表示優先順位</font></td>
+	    </tr>
+    </thead>
+    <!--明細-->
+    <tbody>
+        <% for xIdx = 0 to aglngTotalWorkData-1 %>
+	    <tr BGCOLOR="<% = MASTER_TABLE_FIELD %>">
+		    <td width="50px" align="center" rowspan="2">
+			    <input type="button" name="delete<%=xIdx%>" value="削除" onclick="if (afChkFKakunin(<%=aglngTotalWorkData%>)){afClkDeleteBtn(<%=agstrGetWorkData(0,xIdx)%>)}">
+		    </td>
+		    <td WIDTH="60px" ALIGN="right" rowspan="2">
+			    <%=agstrGetWorkData(0,xIdx)%>&nbsp;
+			    <input type="hidden" name="hidGTCd<%=xIdx%>" value="<%=agstrGetWorkData(0,xIdx)%>">
+		    </td>
+		    <td WIDTH="160px" rowspan="2">
+			    &nbsp;<%=agstrGetWorkData(1,xIdx)%>			
+			    <input type="hidden" name="hidGTCdName<%=xIdx%>" value="<%=agstrGetWorkData(1,xIdx)%>">
+		    </td>
+		    <td WIDTH="100px">
+			    <input type="text" style="width:98%;text-align:right;" name="txtSikibetuCD<%=xIdx%>" value="<%=agstrGetWorkData(2,xIdx)%>" size="12" maxlength="8" onchange="hidSikibetuCD<%=xIdx%>.value=this.value">
+			    <input type="hidden" name="hidSikibetuCD<%=xIdx%>" value="<%=agstrGetWorkData(2,xIdx)%>">
+		    </td>
+		    <td WIDTH="350px">
+			    <input type="text" style="width:98%;" name="txtSikibetuNm<%=xIdx%>" value="<%=agstrGetWorkData(3,xIdx)%>" onchange="hidSikibetuNm<%=xIdx%>.value=this.value">
+			    <input type="hidden" name="hidSikibetuNm<%=xIdx%>" value="<%=agstrGetWorkData(3,xIdx)%>">			
+		    </td>
+		    <td WIDTH="170px">
+			    <%  '初期ﾁｪｯｸ対象セット
+				    if agstrGetWorkData(4,xIdx)="0" then
+					    xChek1 = "checked"
+					    xChek2 = ""
+				    else
+					    xChek1 = ""
+					    xChek2 = "checked"	
+				    end if
+			    %>
+			    <input type="radio" name="rdoHaihuKbn<%=xIdx%>" value="0" <%=xChek1%> onclick="hidHaihuKbn<%=xIdx%>.value=this.value">配布する&nbsp;
+			    <input type="radio" name="rdoHaihuKbn<%=xIdx%>" value="1" <%=xChek2%> onclick="hidHaihuKbn<%=xIdx%>.value=this.value">配布しない
+			    <input type="hidden" name="hidHaihuKbn<%=xIdx%>" value="<%=agstrGetWorkData(4,xIdx)%>">						
+		    </td>		
+	    </tr>
+	    <tr BGCOLOR="<% = MASTER_TABLE_FIELD %>">
+		    <td WIDTH="450px" colspan="2">
+			    <%  '期間from-toをセット
+				    agintYear_S=cint(left(agstrGetWorkData(6,xIdx),4))
+				    agintMonth_S=cint(mid(agstrGetWorkData(6,xIdx),6,2))
+				    agintDate_S=cint(right(agstrGetWorkData(6,xIdx),2))
+				    agintYear_E=cint(left(agstrGetWorkData(7,xIdx),4))
+				    agintMonth_E=cint(mid(agstrGetWorkData(7,xIdx),6,2))
+				    agintDate_E=cint(right(agstrGetWorkData(7,xIdx),2))
+			    %>
+			    <input type="text" name="txtYear_S<%=xIdx%>" value="<%=agintYear_S%>" maxlength="4" style="text-align:right; HEIGHT: 20px; WIDTH: 40px" maxlength="4">年&nbsp;
+			    <select name="selMonth_S<%=xIdx%>" style="HEIGHT: 22px; WIDTH: 40px">
+				    <option value=""></option>
+				    <% for xIdx2 = 1 to 12	%>
+					    <% if (xIdx2 = cint(agintMonth_S)) then %>
+						    <option value="<%=xIdx2%>" selected><%=xIdx2%></option>
+					    <%else%>
+						    <option value="<%=xIdx2%>"><%=xIdx2%></option>
+					    <% end if %>		
+				    <% next %>
+			    </select>&nbsp;月&nbsp;
+			    <select name="selDate_S<%=xIdx%>" style="HEIGHT: 22px; WIDTH: 40px">
+				    <option value=""></option>
+				    <% for xIdx2 = 1 to 31	%>
+					    <% if (xIdx2 = cint(agintDate_S)) then %>
+						    <option value="<%=xIdx2%>" selected><%=xIdx2%></option>
+					    <%else%>
+						    <option value="<%=xIdx2%>"><%=xIdx2%></option>
+					    <% end if %>		
+				    <% next %>
+			    </select>&nbsp;日&nbsp;&nbsp;～&nbsp;&nbsp;
+			    <% if cint(agintMonth_E)<>99 then	%>
+			    <input type="text" name="txtYear_E<%=xIdx%>" value="<%=agintYear_E%>" maxlength="4" style="text-align:right; HEIGHT: 20px; WIDTH: 40px" maxlength="4">年&nbsp;
+			    <select name="selMonth_E<%=xIdx%>" style="HEIGHT: 22px; WIDTH: 40px">
+				    <option value=""></option>
+				    <% for xIdx2 = 1 to 12	%>
+					    <% if (xIdx2 = cint(agintMonth_E)) then %>
+						    <option value="<%=xIdx2%>" selected><%=xIdx2%></option>
+					    <%else%>
+						    <option value="<%=xIdx2%>"><%=xIdx2%></option>
+					    <% end if %>		
+				    <% next %>
+			    </select>&nbsp;月&nbsp;
+			    <select name="selDate_E<%=xIdx%>" style="HEIGHT: 22px; WIDTH: 40px">
+				    <option value=""></option>
+				    <% for xIdx2 = 1 to 31	%>
+					    <% if (xIdx2 = cint(agintDate_E)) then %>
+						    <option value="<%=xIdx2%>" selected><%=xIdx2%></option>
+					    <%else%>
+						    <option value="<%=xIdx2%>"><%=xIdx2%></option>
+					    <% end if %>		
+				    <% next %>
+			    </select>&nbsp;日		
+			    <% else	%>
+			    <input type="text" name="txtYear_E<%=xIdx%>" value="" maxlength="4" style="text-align:right; HEIGHT: 20px; WIDTH: 40px">年&nbsp;
+			    <select name="selMonth_E<%=xIdx%>" style="HEIGHT: 22px; WIDTH: 40px">
+				    <option value=""></option>
+				    <% for xIdx2 = 1 to 12	%>
+					    <option value="<%=xIdx2%>"><%=xIdx2%></option>
+				    <% next %>
+			    </select>&nbsp;月&nbsp;
+			    <select name="selDate_E<%=xIdx%>" style="HEIGHT: 22px; WIDTH: 40px">
+				    <option value=""></option>
+				    <% for xIdx2 = 1 to 31	%>
+					    <option value="<%=xIdx2%>"><%=xIdx2%></option>
+				    <% next %>							
+			    </select>&nbsp;日	
+			    <% end if	%>			
+		    </td>
+		    <td WIDTH="170px">
+			    <%	'優先順位9999の場合はNull表示
+				    if agstrGetWorkData(5,xIdx) = "9999" then
+					    xOrderby = ""
+				    else
+					    xOrderby = agstrGetWorkData(5,xIdx)
+				    end if
+			    %>
+			    <input type="text" name="txtOrderby<%=xIdx%>" value="<%=xOrderby%>" size="12" maxlength="4" onchange="hidOrderby<%=xIdx%>.value=this.value" style="text-align:right;">
+			    <input type="hidden" name="hidOrderby<%=xIdx%>" value="<%=agstrGetWorkData(5,xIdx)%>">			
+		    </td>
+	    </tr>
+	    <% next %>
+    </tbody>
 </table>
-<!--明細-->
-<div style="overflow-y: auto;width:100%;height:430px; position:absolute; left: 5px; top: 100px;">
-<table ALIGN="left" WIDTH="890px" BORDER="1" CELLSPACING="1" CELLPADDING="2" bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>" 
-		bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
-	<% for xIdx = 0 to aglngTotalWorkData-1 %>
-	<tr BGCOLOR="<% = MASTER_TABLE_FIELD %>">
-		<td width="50px" align="center" rowspan="2">
-			<input type="button" name="delete<%=xIdx%>" value="削除" onclick="if (afChkFKakunin(<%=aglngTotalWorkData%>)){afClkDeleteBtn(<%=agstrGetWorkData(0,xIdx)%>)}">
-		</td>
-		<td WIDTH="60px" ALIGN="right" rowspan="2">
-			<%=agstrGetWorkData(0,xIdx)%>&nbsp;
-			<input type="hidden" name="hidGTCd<%=xIdx%>" value="<%=agstrGetWorkData(0,xIdx)%>">
-		</td>
-		<td WIDTH="160px" rowspan="2">
-			&nbsp;<%=agstrGetWorkData(1,xIdx)%>			
-			<input type="hidden" name="hidGTCdName<%=xIdx%>" value="<%=agstrGetWorkData(1,xIdx)%>">
-		</td>
-		<td WIDTH="100px">
-			<input type="text" style="width:98%;text-align:right;" name="txtSikibetuCD<%=xIdx%>" value="<%=agstrGetWorkData(2,xIdx)%>" size="12" maxlength="8" onchange="hidSikibetuCD<%=xIdx%>.value=this.value">
-			<input type="hidden" name="hidSikibetuCD<%=xIdx%>" value="<%=agstrGetWorkData(2,xIdx)%>">
-		</td>
-		<td WIDTH="350px">
-			<input type="text" style="width:98%;" name="txtSikibetuNm<%=xIdx%>" value="<%=agstrGetWorkData(3,xIdx)%>" onchange="hidSikibetuNm<%=xIdx%>.value=this.value">
-			<input type="hidden" name="hidSikibetuNm<%=xIdx%>" value="<%=agstrGetWorkData(3,xIdx)%>">			
-		</td>
-		<td WIDTH="170px">
-			<%  '初期ﾁｪｯｸ対象セット
-				if agstrGetWorkData(4,xIdx)="0" then
-					xChek1 = "checked"
-					xChek2 = ""
-				else
-					xChek1 = ""
-					xChek2 = "checked"	
-				end if
-			%>
-			<input type="radio" name="rdoHaihuKbn<%=xIdx%>" value="0" <%=xChek1%> onclick="hidHaihuKbn<%=xIdx%>.value=this.value">配布する&nbsp;
-			<input type="radio" name="rdoHaihuKbn<%=xIdx%>" value="1" <%=xChek2%> onclick="hidHaihuKbn<%=xIdx%>.value=this.value">配布しない
-			<input type="hidden" name="hidHaihuKbn<%=xIdx%>" value="<%=agstrGetWorkData(4,xIdx)%>">						
-		</td>		
-	</tr>
-	<tr BGCOLOR="<% = MASTER_TABLE_FIELD %>">
-		<td WIDTH="450px" colspan="2">
-			<%  '期間from-toをセット
-				agintYear_S=cint(left(agstrGetWorkData(6,xIdx),4))
-				agintMonth_S=cint(mid(agstrGetWorkData(6,xIdx),6,2))
-				agintDate_S=cint(right(agstrGetWorkData(6,xIdx),2))
-				agintYear_E=cint(left(agstrGetWorkData(7,xIdx),4))
-				agintMonth_E=cint(mid(agstrGetWorkData(7,xIdx),6,2))
-				agintDate_E=cint(right(agstrGetWorkData(7,xIdx),2))
-			%>
-			<input type="text" name="txtYear_S<%=xIdx%>" value="<%=agintYear_S%>" maxlength="4" style="text-align:right; HEIGHT: 20px; WIDTH: 40px" maxlength="4">年&nbsp;
-			<select name="selMonth_S<%=xIdx%>" style="HEIGHT: 22px; WIDTH: 40px">
-				<option value=""></option>
-				<% for xIdx2 = 1 to 12	%>
-					<% if (xIdx2 = cint(agintMonth_S)) then %>
-						<option value="<%=xIdx2%>" selected><%=xIdx2%></option>
-					<%else%>
-						<option value="<%=xIdx2%>"><%=xIdx2%></option>
-					<% end if %>		
-				<% next %>
-			</select>&nbsp;月&nbsp;
-			<select name="selDate_S<%=xIdx%>" style="HEIGHT: 22px; WIDTH: 40px">
-				<option value=""></option>
-				<% for xIdx2 = 1 to 31	%>
-					<% if (xIdx2 = cint(agintDate_S)) then %>
-						<option value="<%=xIdx2%>" selected><%=xIdx2%></option>
-					<%else%>
-						<option value="<%=xIdx2%>"><%=xIdx2%></option>
-					<% end if %>		
-				<% next %>
-			</select>&nbsp;日&nbsp;&nbsp;～&nbsp;&nbsp;
-			<% if cint(agintMonth_E)<>99 then	%>
-			<input type="text" name="txtYear_E<%=xIdx%>" value="<%=agintYear_E%>" maxlength="4" style="text-align:right; HEIGHT: 20px; WIDTH: 40px" maxlength="4">年&nbsp;
-			<select name="selMonth_E<%=xIdx%>" style="HEIGHT: 22px; WIDTH: 40px">
-				<option value=""></option>
-				<% for xIdx2 = 1 to 12	%>
-					<% if (xIdx2 = cint(agintMonth_E)) then %>
-						<option value="<%=xIdx2%>" selected><%=xIdx2%></option>
-					<%else%>
-						<option value="<%=xIdx2%>"><%=xIdx2%></option>
-					<% end if %>		
-				<% next %>
-			</select>&nbsp;月&nbsp;
-			<select name="selDate_E<%=xIdx%>" style="HEIGHT: 22px; WIDTH: 40px">
-				<option value=""></option>
-				<% for xIdx2 = 1 to 31	%>
-					<% if (xIdx2 = cint(agintDate_E)) then %>
-						<option value="<%=xIdx2%>" selected><%=xIdx2%></option>
-					<%else%>
-						<option value="<%=xIdx2%>"><%=xIdx2%></option>
-					<% end if %>		
-				<% next %>
-			</select>&nbsp;日		
-			<% else	%>
-			<input type="text" name="txtYear_E<%=xIdx%>" value="" maxlength="4" style="text-align:right; HEIGHT: 20px; WIDTH: 40px">年&nbsp;
-			<select name="selMonth_E<%=xIdx%>" style="HEIGHT: 22px; WIDTH: 40px">
-				<option value=""></option>
-				<% for xIdx2 = 1 to 12	%>
-					<option value="<%=xIdx2%>"><%=xIdx2%></option>
-				<% next %>
-			</select>&nbsp;月&nbsp;
-			<select name="selDate_E<%=xIdx%>" style="HEIGHT: 22px; WIDTH: 40px">
-				<option value=""></option>
-				<% for xIdx2 = 1 to 31	%>
-					<option value="<%=xIdx2%>"><%=xIdx2%></option>
-				<% next %>							
-			</select>&nbsp;日	
-			<% end if	%>			
-		</td>
-		<td WIDTH="170px">
-			<%	'優先順位9999の場合はNull表示
-				if agstrGetWorkData(5,xIdx) = "9999" then
-					xOrderby = ""
-				else
-					xOrderby = agstrGetWorkData(5,xIdx)
-				end if
-			%>
-			<input type="text" name="txtOrderby<%=xIdx%>" value="<%=xOrderby%>" size="12" maxlength="4" onchange="hidOrderby<%=xIdx%>.value=this.value" style="text-align:right;">
-			<input type="hidden" name="hidOrderby<%=xIdx%>" value="<%=agstrGetWorkData(5,xIdx)%>">			
-		</td>
-	</tr>
-	<% next %>
-</table>
-</div>		
+	
 	<input type="hidden" name="hidSetteiTaisyo" value="<%=Request("hidSetteiTaisyo")%>">
 	<input type="hidden" name="hidDateTime" value="<%=agstrWKDateTime%>">
 	<input type="hidden" name="hidDelGTCode">

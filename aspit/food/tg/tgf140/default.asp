@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 13.7.29 アイビー向け開発のためggf140より分割し作成 by 江崎
 '*  更新履歴    : Rev 13.11.29 絞込条件追加、実棚卸数表示 by 酒匂
 '*  更新履歴    : Rev 14.05.19 洗い替え単価を使用しないように変更 by 山村
+'*              : Rev 22.2.21  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
 '************************************************************************
 
 '************************************************************************
@@ -19,7 +20,7 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../../common/include.asp"-->
 
 <html>
-<!-- Revision 14.05.19 -->
+<!-- Revision 22.2.21 -->
 <head>
 	<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 	<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

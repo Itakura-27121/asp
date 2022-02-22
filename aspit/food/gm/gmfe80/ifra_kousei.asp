@@ -18,6 +18,7 @@
 '*              : 2009/08/06 Ver 9.8.6  一列目の売価、原価が入っていない場合、税区分の表示が正常にされないバグ修正 by M.Iiduka
 '*              : Rev 19.6.18  No.18_055  宅配システム軽減税率対応(s-888)  by 力久
 '*              : Rev 22.1.4   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'*              : Rev 22.2.17 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by 横尾
 '************************************************************************
 %>
 <HTML>
@@ -702,7 +703,7 @@ function onClickSetteiButton(vNumber,xKoumokuNm2,xKoumokuNm3,xKoumokuNm4) {
 -->
 </script>
 <html>
-	<body bgcolor="<%=MASTER_TABLE_FIELD%>" onload="asHeightSet();<%if agintPhase = 0 or agintPhase = 1 then%>parent.asSetMenu('<%=agstrMenuCdSub%>');<%end if%><%if agintPhase = 4 then%>asSetSubMenu(<%=agintSubMenuCnt%>,'<%=agstrSubMenuData%>','<%=agstrSubMenuDataNum%>','<%=Request("hidSubMenuNum")%>','<%=Request("hidSubMenuAllCnt")%>');<%end if%>asCopyDataSet('<%=Request("strCopy")%>');">
+	<body style="width:max-content;" bgcolor="<%=MASTER_TABLE_FIELD%>" onload="asHeightSet();<%if agintPhase = 0 or agintPhase = 1 then%>parent.asSetMenu('<%=agstrMenuCdSub%>');<%end if%><%if agintPhase = 4 then%>asSetSubMenu(<%=agintSubMenuCnt%>,'<%=agstrSubMenuData%>','<%=agstrSubMenuDataNum%>','<%=Request("hidSubMenuNum")%>','<%=Request("hidSubMenuAllCnt")%>');<%end if%>asCopyDataSet('<%=Request("strCopy")%>');">
 	<table ALIGN="left" BORDER="1" CELLSPACING="0" CELLPADDING="1" bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>" bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
         <% if agintCount1 = 0 and agintCount2 = 0 then %>
 			<input type="hidden" name="hidSetteiCd10" id="hidSetteiCd10" value="">

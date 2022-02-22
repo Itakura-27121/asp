@@ -7,6 +7,7 @@
 '*  備考　　　　　:
 '*  更新履歴　	  : 2007/10/18 Rev 001 新規作成  by 田村
 '*  更新履歴　	  : 2009/06/25 Rev 9.6.25 PF2次フェーズ対応(配布区分/優先順位追加)  by 土井
+'*                : Rev 22.2.17 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by 横尾
 '************************************************************************
 %>
 <%
@@ -581,7 +582,7 @@ Dim agintPageSosu	'ページ総数
 			<font color="white">件数：</font>
 			<font color="white"><strong><% = aglngTotalData %></strong></font>
 			<font color="white">件（
-				<select name="selPage" style="HEIGHT: 22px; WIDTH: 40px" onchange="MovePage(this.value);">
+				<select name="selPage" style="HEIGHT: 22px; WIDTH: 55px" onchange="MovePage(this.value);">
 				<% for xIdx=1 to agintPageSosu %>
 					<% if (xIdx = cint(agintPage)) then %>
 						<option value="<%=xIdx%>" selected><%=xIdx%></option>

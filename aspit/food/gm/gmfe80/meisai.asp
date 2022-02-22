@@ -27,6 +27,7 @@
 '*              : 2009/06/01 Ver 9.6.1  予約日＜開始日、予約日>終了日チェック追加  by 土井
 '*              : Rev 19.6.18  No.18_055  宅配システム軽減税率対応(s-888)  by 力久
 '*              : Rev 22.1.4   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'*              : Rev 22.2.17 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by 横尾
 '************************************************************************
 Const NAME_MAXLENGTH = "40"		
 
@@ -1538,7 +1539,7 @@ Dim apstrEnable
 			<INPUT type="hidden" name="hidPhase" value="<%=agintPhase%>">
 			<table WIDTH="725px" ALIGN="center" BORDER="1" CELLSPACING="0" CELLPADDING="1" bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>" bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
 			<tr HEIGHT="26px">
-				<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ﾒﾆｭｰCD</font></td>
+				<td width="118px;" bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ﾒﾆｭｰCD</font></td>
 				<td noWrap bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">&nbsp;<label id="lblMenu"></label>
 					<input type="hidden" name="txtMenuCd" value="<%=agintMenuCd%>"></td></tr>
 <%
@@ -1698,7 +1699,7 @@ xListTaxSelectBox(1, 1) = "標準"
     
 %>
 	<tr HEIGHT="26px">
-		<td bgcolor="<% = MASTER_TABLE_TITLE %>" WIDTH="100px"><font color="white">ﾒﾆｭｰ名称</font></td>
+		<td bgcolor="<% = MASTER_TABLE_TITLE %>" WIDTH="114px"><font color="white">ﾒﾆｭｰ名称</font></td>
 		<td NOWRAP bgcolor="<% = MASTER_TABLE_FIELD %>">
 		   <INPUT type="text" name="txtMenuNm" value="<%=agstrMenuNm%>" style="HEIGHT: 22px; WIDTH: 550px" maxlength="<%=NAME_MAXLENGTH%>">
 		</td>
@@ -1765,7 +1766,7 @@ xListTaxSelectBox(1, 1) = "標準"
 		<td NOWRAP bgcolor="<% = MASTER_TABLE_TITLE %>" rowspan="2">
 			<font color="white">商品情報</font></td>
 		<td NOWRAP align="left" bgcolor="<% = MASTER_TABLE_FIELD %>">
-		<textarea name="txtItemData" cols="20" rows="3" align="left" wrap="soft" style="WIDTH: 550px"><%=agstrShouhin%></textarea>
+		<textarea name="txtItemData" cols="20" rows="3" align="left" wrap="soft" style="WIDTH: 550px;resize: none;"><%=agstrShouhin%></textarea>
 		</td>
 	</tr>
 	<tr><td NOWRAP align="left" bgcolor="<% = MASTER_TABLE_FIELD %>">&nbsp※改行の文字数は２で数えます</td></tr>

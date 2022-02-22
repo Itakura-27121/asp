@@ -15,6 +15,7 @@
 '*  機能概要　　　: 未使用店舗を表示
 '*  備考　　　:
 '*  更新履歴  : 2007/10/08 Ver 7.10.1 新規作成  by Iiduka
+'*            : Rev 22.2.17 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by 横尾
 '************************************************************************
 %>
 <HTML>
@@ -284,7 +285,7 @@ var xColomn;
 				<% = agstrMenu(4,xIdx) %>
 				</td>
 				<td NOWRAP bgcolor="<% = MASTER_TABLE_SUBFIELD %>" align="center" width="100px">
-				<input type="button" name="btnSettei0" value="全選択" style="HEIGHT: 20px; WIDTH: 80px" onclick="asSelect(1,<%=agstrMenu(3,xIdx)%>)">
+				<input type="button" name="btnSettei0" value="全選択" style="HEIGHT: 20px; WIDTH: 80px" onclick="asSelect(1,<%=agstrMenu(3,xIdx)%>)"><br />
 				<input type="button" name="btnSettei1" value="全選択解除" style="HEIGHT: 20px; WIDTH: 80px" onclick="asSelect(0,<%=agstrMenu(3,xIdx)%>)">
 				</td>
 			</tr>
