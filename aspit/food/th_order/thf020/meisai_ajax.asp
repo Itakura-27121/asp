@@ -55,6 +55,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 21.8.5   No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾
 '*              : Rev 21.9.3   No.261 発注支援機能の強化（s-1122） by 鈴木
 '*              : Rev 21.12.9  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
+'*              : Rev 22.2.18  No.318 レスポンス改善対応（s-1144） by 西野
 '************************************************************************
 	'■変数宣言
 	Dim apProcessingResult	                                    '処理結果(P_CON_AJAX_RESULT_～～が格納される)
@@ -2180,12 +2181,122 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork(ByVal vcurKakeritsu)
         End If
     End If
 
-
-
     xParameterList.Clear()
 
     '前回発注量更新(前回発注日 又は 前回実績 を表示する場合のみ)
     If (apZenkaiHatchuBiHyojiFlag = True) Or (apZenkaiHatchuRyoHyojiFlag = True) Then
+        
+       'SQL構築（H_発注Fをワークに投入）
+        xSql = ""
+        xSql = xSql & "INSERT INTO WH_発注F_前回発注( "
+        xSql = xSql & "      作成日時,"
+        xSql = xSql & "      AspitID,"
+        xSql = xSql & "      ID,"
+        xSql = xSql & "      企業CD,"
+        xSql = xSql & "      店舗CD,"
+        xSql = xSql & "      部門CD,"
+        xSql = xSql & "      仕入先CD,"
+        xSql = xSql & "      営業所CD,"
+        xSql = xSql & "      二次店仕入先CD,"
+        xSql = xSql & "      本部配送部門CD,"
+        xSql = xSql & "      発注日,"
+        xSql = xSql & "      納品日,"
+        xSql = xSql & "      企業伝票番号,"
+        xSql = xSql & "      仕入先伝票番号,"
+        xSql = xSql & "      科目CD,"
+        xSql = xSql & "      企業食材CD,"
+        xSql = xSql & "      発注数量,"
+        xSql = xSql & "      発注金額,"
+        xSql = xSql & "      発注締ﾌﾗｸﾞ,"
+        xSql = xSql & "      締日時,"
+        xSql = xSql & "      伝票発行区分,"
+        xSql = xSql & "      摘要CD,"
+        xSql = xSql & "      摘要文言,"
+        xSql = xSql & "      ﾕｰｻﾞID,"
+        xSql = xSql & "      更新日付,"
+        xSql = xSql & "      配送ﾊﾟﾀｰﾝCD,"
+        xSql = xSql & "      発注書兼納品書番号,"
+        xSql = xSql & "      実施日,"
+        xSql = xSql & "      食種名,"
+        xSql = xSql & "      提供時間CD,"
+        xSql = xSql & "      料理名,"
+        xSql = xSql & "      発注者,"
+        xSql = xSql & "      責任者,"
+        xSql = xSql & "      小分け行番号) "
+        xSql = xSql & "SELECT" 
+        xSql = xSql & "      ? AS 作成日時, "
+        Call xParameterList.AddVarchar(apstrCreateDateTime, 19) '作成日時:Varchar(19)
+        xSql = xSql & "      ? AS AspitID, "
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60)
+        xSql = xSql & "      ID,"
+        xSql = xSql & "      企業CD,"
+        xSql = xSql & "      店舗CD,"
+        xSql = xSql & "      部門CD,"
+        xSql = xSql & "      仕入先CD,"
+        xSql = xSql & "      営業所CD,"
+        xSql = xSql & "      二次店仕入先CD,"
+        xSql = xSql & "      本部配送部門CD,"
+        xSql = xSql & "      発注日,"
+        xSql = xSql & "      納品日,"
+        xSql = xSql & "      企業伝票番号,"
+        xSql = xSql & "      仕入先伝票番号,"
+        xSql = xSql & "      科目CD,"
+        xSql = xSql & "      企業食材CD,"
+        xSql = xSql & "      発注数量,"
+        xSql = xSql & "      発注金額,"
+        xSql = xSql & "      発注締ﾌﾗｸﾞ,"
+        xSql = xSql & "      締日時,"
+        xSql = xSql & "      伝票発行区分,"
+        xSql = xSql & "      摘要CD,"
+        xSql = xSql & "      摘要文言,"
+        xSql = xSql & "      ﾕｰｻﾞID,"
+        xSql = xSql & "      更新日付,"
+        xSql = xSql & "      配送ﾊﾟﾀｰﾝCD,"
+        xSql = xSql & "      発注書兼納品書番号,"
+        xSql = xSql & "      実施日,"
+        xSql = xSql & "      食種名,"
+        xSql = xSql & "      提供時間CD,"
+        xSql = xSql & "      料理名,"
+        xSql = xSql & "      発注者,"
+        xSql = xSql & "      責任者,"
+        xSql = xSql & "      小分け行番号"
+        xSql = xSql & " FROM H_発注F "
+        xSql = xSql & "WHERE "
+        xSql = xSql & "      H_発注F.企業CD = ? "
+        xSql = xSql & "  AND H_発注F.店舗CD = ? "
+        Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)           '企業CD
+        Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)         '店舗CD
+        If Request("intZenBumonFlag") = 0 Then
+            xSql = xSql & "    AND H_発注F.部門CD = ? "
+            Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0)     '部門CD
+        End If
+        xSql = xSql & "  AND H_発注F.発注締ﾌﾗｸﾞ = 1 "
+        xSql = xSql & "  AND EXISTS("
+        xSql = xSql & "      SELECT * FROM WH_発注入力更新2014"
+        xSql = xSql & "       WHERE 作成日時 = ? " 
+        xSql = xSql & "         AND AspitID  = ? "
+        Call xParameterList.AddVarchar(apstrCreateDateTime, 19) '作成日時:Varchar(19)
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60)
+        xSql = xSql & "         AND H_発注F.企業CD=WH_発注入力更新2014.企業CD"
+        xSql = xSql & "         AND H_発注F.店舗CD=WH_発注入力更新2014.店舗CD"
+        xSql = xSql & "         AND H_発注F.部門CD=WH_発注入力更新2014.部門CD"
+        xSql = xSql & "         AND H_発注F.科目CD = CASE WHEN WH_発注入力更新2014.指定科目CD = WH_発注入力更新2014.科目CD THEN 0 ELSE WH_発注入力更新2014.指定科目CD END"
+        xSql = xSql & "         AND H_発注F.企業食材CD = WH_発注入力更新2014.食材CD"
+        xSql = xSql & "         AND H_発注F.本部配送部門CD = WH_発注入力更新2014.配送部門CD"
+        xSql = xSql & "         AND H_発注F.配送ﾊﾟﾀｰﾝCD = WH_発注入力更新2014.配送ﾊﾟﾀｰﾝCD"
+        xSql = xSql & "         )"
+        xSql = xSql & " OPTION(RECOMPILE) "
+        
+        Call csSQLMonitorLog("meisai_ajax.asp", "afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork", xSql, xParameterList)
+        
+        xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xTempCnt, "afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork(meisai_ajax.asp)", apstrLogName, apblnConst_DebugMode)
+        If xResultCode <> SQL_SUCCESS Then
+            apProcessingResult = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+            Set xParameterList = Nothing
+            Exit Function
+        End If 
+       xParameterList.Clear()   
+ 
         'SQL構築（まず前回発注日を更新）
         xSql = ""
         xSql = xSql & "UPDATE WH_発注入力更新2014  "
@@ -2204,7 +2315,11 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork(ByVal vcurKakeritsu)
         xSql = xSql & "        ,配送ﾊﾟﾀｰﾝCD"
         xSql = xSql & "        ,発注締ﾌﾗｸﾞ"
         xSql = xSql & "        ,MAX(発注日) AS 前回発注日"
-        xSql = xSql & "    FROM H_発注F WITH(NOLOCK)"
+        xSql = xSql & "    FROM WH_発注F_前回発注 WITH(NOLOCK)"
+        xSql = xSql & "   WHERE 作成日時= ? " 
+        xSql = xSql & "     AND AspitID = ? "
+        Call xParameterList.AddVarchar(apstrCreateDateTime, 19) '作成日時:Varchar(19)
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60)
         xSql = xSql & "    GROUP BY"
         xSql = xSql & "         企業CD"
         xSql = xSql & "        ,店舗CD"
@@ -2247,8 +2362,7 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork(ByVal vcurKakeritsu)
             apProcessingResult = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
             Set xParameterList = Nothing
             Exit Function
-        End If
-        
+        End If     
         
         xParameterList.Clear()
         'SQL構築（次に前回実績を更新）
@@ -2270,7 +2384,12 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork(ByVal vcurKakeritsu)
         xSql = xSql & "            , 発注締ﾌﾗｸﾞ "
         xSql = xSql & "            , 発注日        AS 前回発注日 "
         xSql = xSql & "            , SUM(発注数量) AS 前回発注数量  "
-        xSql = xSql & "        FROM H_発注F WITH(NOLOCK) "
+        xSql = xSql & "         FROM WH_発注F_前回発注 WITH(NOLOCK)"
+        xSql = xSql & "        WHERE 作成日時= ? " 
+        xSql = xSql & "          AND AspitID = ? "
+        Call xParameterList.AddVarchar(apstrCreateDateTime, 19) '作成日時:Varchar(19)
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60)
+
         xSql = xSql & "        GROUP BY "
         xSql = xSql & "            企業CD "
         xSql = xSql & "            , 店舗CD "
