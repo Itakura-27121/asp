@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*  　　　　    : Rev 16.05.09 No.16_009 棚卸入力検索条件(半製品）追加 by 江崎
 '*  　　　　    : Rev 16.05.30 No.16_007 ホンダ開発(病院給食) 備考追加 by 佐藤
 '*              : Rev 19.9.4 No.19_018  月末棚卸を行う際の未来日チェックに関する改修の件(s-958) by 田中(瑞)
+'*              : Rev 22.2.22 No.240  棚卸入力における半製品の評価単価自動更新（s-1100） by 川上
 '************************************************************************
 
 '【デバッグモードフラグ】
@@ -57,7 +58,8 @@ Dim apintchkTargetTankaAraigae                  '単価洗い替え対象
 Dim apintTanaorosiSyokuzaiMethod                '棚卸未入力食材の管理方法
 Dim apintKeihiKamokuMethod                      '経費科目在庫計上区分
 Dim apintTankaCalcUnitMethod                    '単価計算単位
-Dim apintTankaCalcKubunMethod                   '単価計算区分
+Dim apintTankaCalcKubunMethod                   '単価計算区分(食材)
+Dim apintTankaCalcKubunHanSeihinMethod          '単価計算区分(半製品)
 Dim apintTankaCalcDetailMethod                  '単価計算詳細（引継期間）
 Dim apintTanaorosiImplementUnitMethod           '棚卸実施単位
 Dim apintTanaorosiImplementKubunMethod          '棚卸実施区分

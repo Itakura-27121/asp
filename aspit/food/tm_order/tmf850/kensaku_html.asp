@@ -16,6 +16,7 @@ Sub asCreateHtml_Zaiko()
 '*  　　　　    : Rev 16.05.30 No.16_007 ホンダ開発(病院給食) 備考追加 by 佐藤
 '*              : Rev 18.6.27 【ASPIT要望】項目の文言変更（help-2554） by 末永
 '*              : Rev 19.9.4 No.19_018  月末棚卸を行う際の未来日チェックに関する改修の件(s-958) by 田中(瑞)
+'*              : Rev 22.2.22 No.240  棚卸入力における半製品の評価単価自動更新（s-1100） by 川上
 '************************************************************************
     Dim xIdx
     xIdx = 0
@@ -169,7 +170,7 @@ Sub asCreateHtml_Zaiko()
     </tr>
     <tr>
         <td class="cell_header" colspan="2">
-            単価計算区分
+            単価計算区分(食材)
         </td>
         <td class="cell_field" colspan="1">
             <div id="idTankaCalcKubunMethod" class="left">
@@ -192,6 +193,29 @@ Sub asCreateHtml_Zaiko()
                  id="intTankaCalcKubunMethod_<% cwStr(G_CON_TANKA_MASTER_VALUE) %>"
                  value="<% cwStr(G_CON_TANKA_MASTER_VALUE) %>"
                  <% cwStr(cfCompareToChecked(apintTankaCalcKubunMethod, G_CON_TANKA_MASTER_VALUE)) %>
+                 />マスタ単価
+            </label>
+            </div>
+        </td>
+    </tr>
+    <tr>
+        <td class="cell_header" colspan="2">
+            単価計算区分(半製品)
+        </td>
+        <td class="cell_field" colspan="1">
+            <div id="idTankaCalcKubunHanSeihinMethod" class="left">
+            <label for="intTankaCalcKubunHanSeihinMethod_<% cwStr(G_CON_TANKA_HANSEIHIN_SYOKUZAI_VALUE) %>">
+                <input type="radio" name="intTankaCalcKubunHanSeihinMethod"
+                 id="intTankaCalcKubunHanSeihinMethod_<% cwStr(G_CON_TANKA_HANSEIHIN_SYOKUZAI_VALUE) %>"
+                 value="<% cwStr(G_CON_TANKA_HANSEIHIN_SYOKUZAI_VALUE) %>"
+                 <% cwStr(cfCompareToChecked(apintTankaCalcKubunHanSeihinMethod, G_CON_TANKA_HANSEIHIN_SYOKUZAI_VALUE)) %>
+                 />食材の設定に準拠する
+            </label>
+            <label for="intTankaCalcKubunHanSeihinMethod_<% cwStr(G_CON_TANKA_HANSEIHIN_MASTER_VALUE) %>">
+                <input type="radio" name="intTankaCalcKubunHanSeihinMethod"
+                 id="intTankaCalcKubunHanSeihinMethod_<% cwStr(G_CON_TANKA_HANSEIHIN_MASTER_VALUE) %>"
+                 value="<% cwStr(G_CON_TANKA_HANSEIHIN_MASTER_VALUE) %>"
+                 <% cwStr(cfCompareToChecked(apintTankaCalcKubunHanSeihinMethod, G_CON_TANKA_HANSEIHIN_MASTER_VALUE)) %>
                  />マスタ単価
             </label>
             </div>
