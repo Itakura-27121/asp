@@ -19,10 +19,12 @@ Response.Clear()
 '*  　　　　    : Rev 16.05.30 No.16_007 ホンダ開発(病院給食) 備考追加 by 佐藤
 '*              : Rev 17.9.25  【保守対応】旧→新在庫への切替時タイムアウトエラー改善(help-1542) by 末永
 '*              : Rev 19.9.4 No.19_018  月末棚卸を行う際の未来日チェックに関する改修の件(s-958) by 田中(瑞)
+'*              : Rev 22.2.22 No.240  棚卸入力における半製品の評価単価自動更新（s-1100） by 川上
 '************************************************************************
-    Dim UpdateFlg                       '登録(更新)判定用flg
-    Dim xCurTankaCalcKubunMethod        '単価計算区分(既存設定)
-    Dim xCurDataTransferflg             'データ移行済みフラグ(既存設定)
+    Dim UpdateFlg                           '登録(更新)判定用flg
+    Dim xCurTankaCalcKubunMethod            '単価計算区分(既存設定)
+    Dim xCurTankaCalcKubunHanSeihinMethod   '単価計算区分_半製品(既存設定)
+    Dim xCurDataTransferflg                 'データ移行済みフラグ(既存設定)
 
     UpdateFlg = 0
 
@@ -47,6 +49,7 @@ Response.Clear()
     apintKeihiKamokuMethod                      = apRequestDataMap.GetStr("intKeihiKamokuMethod")
     apintTankaCalcUnitMethod                    = apRequestDataMap.GetStr("intTankaCalcUnitMethod")
     apintTankaCalcKubunMethod                   = apRequestDataMap.GetStr("intTankaCalcKubunMethod")
+    apintTankaCalcKubunHanSeihinMethod          = apRequestDataMap.GetStr("intTankaCalcKubunHanSeihinMethod")
     apintTankaCalcDetailMethod                  = apRequestDataMap.GetStr("intTankaCalcDetailMethod")
     apintTankaCalcDetailMethodMonth             = apRequestDataMap.GetStr("intTankaCalcDetailMethodMonth")
     apintTanaorosiImplementUnitMethod           = apRequestDataMap.GetStr("intTanaorosiImplementUnitMethod")
@@ -301,6 +304,7 @@ Sub asValidate_Exist_ForInsert()
     xSql = xSql & "  [M_在庫ｺﾝﾄﾛｰﾙ].[企業CD] "
     xSql = xSql & " ,[M_在庫ｺﾝﾄﾛｰﾙ].[単価計算区分] "
     xSql = xSql & " ,[M_在庫ｺﾝﾄﾛｰﾙ].[ﾃﾞｰﾀ移行済ﾌﾗｸﾞ] "
+    xSql = xSql & " ,[M_在庫ｺﾝﾄﾛｰﾙ].[単価計算区分_半製品] "
     xSql = xSql & " FROM [M_在庫ｺﾝﾄﾛｰﾙ] "
     xSql = xSql & " WHERE [M_在庫ｺﾝﾄﾛｰﾙ].[企業CD] = ?"
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)
@@ -315,8 +319,9 @@ Sub asValidate_Exist_ForInsert()
         '既存あり
         apintErrorCode = G_CON_RESULT_CODE_DUPLICATE
         UpdateFlg = 1        
-        xCurTankaCalcKubunMethod     = CLng(xTempTbl(1,0))
-        xCurDataTransferflg          = CLng(xTempTbl(2,0))
+        xCurTankaCalcKubunMethod             = CLng(xTempTbl(1,0))
+        xCurDataTransferflg                  = CLng(xTempTbl(2,0))
+        xCurTankaCalcKubunHanSeihinMethod    = CLng(xTempTbl(3,0))
     End Select
 
     Set xParameterList = Nothing
@@ -387,6 +392,7 @@ Sub asInsertTable()
     xSql = xSql & " ,半製品区分制御機能使用ﾌﾗｸﾞ "
     xSql = xSql & " ,備考表示ﾌﾗｸﾞ "
     xSql = xSql & " ,当月末棚卸未来日許可ﾌﾗｸﾞ "
+    xSql = xSql & " ,単価計算区分_半製品 "
    	xSql = xSql & "	,ユーザID " 
    	xSql = xSql & "	,更新日付) " 
    	xSql = xSql & "VALUES( "
@@ -468,6 +474,8 @@ Sub asInsertTable()
    	xSql = xSql & "					,? " 
     Call xParameterList.AddNumeric(apintTanaorosiEndMonthFutureDayPermission, 1, 0)
    	xSql = xSql & "					,? " 
+   	Call xParameterList.AddNumeric(apintTankaCalcKubunHanSeihinMethod, 1, 0)
+   	xSql = xSql & "					,? "
 	Call xParameterList.AddVarchar(apstrLogonUserId, 8)
    	xSql = xSql & "					,?) " 
    	Call xParameterList.AddVarchar(xstrSysDate, 19)
@@ -592,6 +600,8 @@ Function afUpdateTable()
     Call xParameterList.AddNumeric(apintBikoDispMethod, 1, 0)
     xSql = xSql & "	,当月末棚卸未来日許可ﾌﾗｸﾞ = ? " 
     Call xParameterList.AddNumeric(apintTanaorosiEndMonthFutureDayPermission, 1, 0)
+    xSql = xSql & " ,単価計算区分_半製品 = ? "
+    Call xParameterList.AddNumeric(apintTankaCalcKubunHanSeihinMethod, 1, 0)
    	xSql = xSql & " ,ユーザID = ? "
 	Call xParameterList.AddVarchar(apstrLogonUserId, 8)
    	xSql = xSql & "	,更新日付 = ? " 
@@ -640,9 +650,13 @@ Function afUpdateGZaikoRirekiTable()
     xSql = ""
     xSql = xSql & " SELECT "
     xSql = xSql & " 年月"
+    xSql = xSql & " ,半製品区分"
     xSql = xSql & " FROM G_在庫履歴F WITH(NOLOCK, INDEX(ID_G_在庫履歴F))"
+    xSql = xSql & " LEFT JOIN M_企業食材 WITH(NOLOCK)"
+    xSql = xSql & "        ON G_在庫履歴F.企業CD = M_企業食材.企業CD"
+    xSql = xSql & "       AND G_在庫履歴F.企業食材CD = M_企業食材.企業食材CD"
     xSql = xSql & " WHERE G_在庫履歴F.企業CD = ?"
-    xSql = xSql & " GROUP BY 年月"
+    xSql = xSql & " GROUP BY 年月, 半製品区分"
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)
     
     Select Case cfMkArraySearchData_Param(xSql, xParameterList, xTempCnt, xTempTbl, "afUpdateGZaikoRirekiTable(kensakuAjax_update.asp)", apstrLogName, apblnConst_DebugMode)
@@ -654,30 +668,33 @@ Function afUpdateGZaikoRirekiTable()
         'OK
     Case Else
         For xIdx = 0 To CLng(UBound(xTempTbl,2))
-            xParameterList.Clear()
 
-   	        xSql = ""
-   	        xSql = xSql & "UPDATE G_在庫履歴F SET "
-            If xCurTankaCalcKubunMethod = 0 Then
-       	        xSql = xSql & "  当月末棚卸単価 = 当月末最終仕入単価 "
-            End If
-            If xCurTankaCalcKubunMethod = 1 Then
-       	        xSql = xSql & "  当月末棚卸単価 = CASE WHEN 当月末月別総平均単価 >= 0 THEN 当月末月別総平均単価 ELSE 当月末最終仕入単価 END "
-            End If
-            xSql = xSql & " WHERE G_在庫履歴F.年月 = ?"
-            xSql = xSql & "   AND G_在庫履歴F.企業CD = ?"
-            Call xParameterList.AddVarChar(xTempTbl(0,xIdx), 7)
-            Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)
+            if xTempTbl(1,xIdx) <> "1" Or xCurTankaCalcKubunHanSeihinMethod <> 2 Then
+                xParameterList.Clear()
 
-	        If Not(cfExecSql_Param(xSql, xParameterList, xRcdCount, "afUpdateGZaikoRirekiTable(kensakuAjax_update)", apstrLogName, apblnConst_DebugMode)) Then
-		        'DBアクセスエラー
-		        call csInsLog_Param(P_CON_INS_UPD_DEL,xSql,xParameterList,0)
-		        Set xParameterList = Nothing   
-	            apintErrorCode = SQL_NG
-		        Exit Function
-	        End If
+   	            xSql = ""
+   	            xSql = xSql & "UPDATE G_在庫履歴F SET "
+                If xCurTankaCalcKubunMethod = 0 Then
+       	            xSql = xSql & "  当月末棚卸単価 = 当月末最終仕入単価 "
+                End If
+                If xCurTankaCalcKubunMethod = 1 Then
+       	            xSql = xSql & "  当月末棚卸単価 = CASE WHEN 当月末月別総平均単価 >= 0 THEN 当月末月別総平均単価 ELSE 当月末最終仕入単価 END "
+                End If
+                xSql = xSql & " WHERE G_在庫履歴F.年月 = ?"
+                xSql = xSql & "   AND G_在庫履歴F.企業CD = ?"
+                Call xParameterList.AddVarChar(xTempTbl(0,xIdx), 7)
+                Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)
+
+	            If Not(cfExecSql_Param(xSql, xParameterList, xRcdCount, "afUpdateGZaikoRirekiTable(kensakuAjax_update)", apstrLogName, apblnConst_DebugMode)) Then
+		            'DBアクセスエラー
+		            call csInsLog_Param(P_CON_INS_UPD_DEL,xSql,xParameterList,0)
+		            Set xParameterList = Nothing   
+	                apintErrorCode = SQL_NG
+		            Exit Function
+	            End If
 	
-	        call csInsLog_Param(P_CON_INS_UPD_DEL,xSql,xParameterList,xRcdCount)
+	            call csInsLog_Param(P_CON_INS_UPD_DEL,xSql,xParameterList,xRcdCount)
+            End If
         
         Next 
 

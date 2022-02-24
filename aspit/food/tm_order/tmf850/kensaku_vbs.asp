@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*  　　　　    : Rev 16.05.09 No.16_009 棚卸入力検索条件(半製品）追加 by 江崎
 '*  　　　　    : Rev 16.05.30 No.16_007 ホンダ開発(病院給食) 備考追加 by 佐藤
 '*              : Rev 19.9.4 No.19_018  月末棚卸を行う際の未来日チェックに関する改修の件(s-958) by 田中(瑞)
+'*              : Rev 22.2.22 No.240  棚卸入力における半製品の評価単価自動更新（s-1100） by 川上
 '************************************************************************
 Dim xShimeYM                        '締年月(M_在庫ｺﾝﾄﾛｰﾙ)
 
@@ -33,6 +34,7 @@ Sub asInitialize_Zaiko()
     apintKeihiKamokuMethod                  = G_CON_KEIJO_VALUE
     apintTankaCalcUnitMethod                = G_CON_TANKA_BUMON_VALUE
     apintTankaCalcKubunMethod               = G_CON_TANKA_LAST_SHIIRE_VALUE
+    apintTankaCalcKubunHanSeihinMethod      = G_CON_TANKA_HANSEIHIN_SYOKUZAI_VALUE
     apintTankaCalcDetailMethod              = G_CON_TANKA_NOSET_VALUE
     apintTanaorosiImplementUnitMethod       = G_CON_TANAOROSI_IMPUNIT_BUMON_VALUE
     apintTanaorosiImplementKubunMethod      = G_CON_TANAOROSI_IMPKUBUN_SHOKUZAI_VALUE
@@ -194,6 +196,7 @@ Function afGetZaikoContorol()
     xSql = xSql & "    ,[M_在庫ｺﾝﾄﾛｰﾙ].[半製品区分制御機能使用ﾌﾗｸﾞ]"
     xSql = xSql & "    ,[M_在庫ｺﾝﾄﾛｰﾙ].[備考表示ﾌﾗｸﾞ]"
     xSql = xSql & "    ,[M_在庫ｺﾝﾄﾛｰﾙ].[当月末棚卸未来日許可ﾌﾗｸﾞ]"
+    xSql = xSql & "    ,[M_在庫ｺﾝﾄﾛｰﾙ].[単価計算区分_半製品]"
     xSql = xSql & " FROM [M_在庫ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
     xSql = xSql & " WHERE [M_在庫ｺﾝﾄﾛｰﾙ].[企業CD] = ?"
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)
@@ -433,6 +436,9 @@ Sub asSetZaikoDisp(ByRef aparrMZaikoTbl)
 
     '単価計算区分
     apintTankaCalcKubunMethod = aparrMZaikoTbl(5, 0)
+
+    '単価計算区分_半製品
+    apintTankaCalcKubunHanSeihinMethod = aparrMZaikoTbl(39, 0)
 
     '単価計算詳細(引継期間)
     If (CLng(aparrMZaikoTbl(6, 0)) = 0) Then
