@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*  　　　　    : Rev 16.05.09 No.16_009 棚卸入力検索条件(半製品）追加 by 江崎
 '*  　　　　    : Rev 16.05.30 No.16_007 ホンダ開発(病院給食) 備考追加 by 佐藤
 '*              : Rev 19.9.4 No.19_018  月末棚卸を行う際の未来日チェックに関する改修の件(s-958) by 田中(瑞)
+'*              : Rev 22.2.22 No.240  棚卸入力における半製品の評価単価自動更新（s-1100） by 川上
 '************************************************************************
 
 
@@ -349,6 +350,7 @@ function asUpdate_Mzaiko() {
 	   , intKeihiKamokuMethod   		           : $("input[name=intKeihiKamokuMethod]:checked").val()
 	   , intTankaCalcUnitMethod   		           : $("input[name=intTankaCalcUnitMethod]:checked").val()
 	   , intTankaCalcKubunMethod   		           : $("input[name=intTankaCalcKubunMethod]:checked").val()
+	   , intTankaCalcKubunHanSeihinMethod   	   : $("input[name=intTankaCalcKubunHanSeihinMethod]:checked").val()
 	   , intTankaCalcDetailMethod   	           : $("input[name=intTankaCalcDetailMethod]:checked").val()
 	   , intTankaCalcDetailMethodMonth	           : $("#intTankaCalcDetailMonthNm option:selected").text()
 	   , intTanaorosiImplementUnitMethod           : $("input[name=intTanaorosiImplementUnitMethod]:checked").val()
