@@ -1,5 +1,5 @@
 <%@ Language=VBScript %>
-<!-- Rev 20.8.17 -->
+<!-- Rev 22.2.22 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -35,6 +35,7 @@
 '*              : Rev 17.12.20 No.17_075 発注締状況表示機能の改修(s-796) by 吉村み
 '*              : Rev 18.9.20  No.18_014 ポータル改善対応 by 鈴木
 '*              : Rev 20.8.17  No.33 【インテック様案件】メニュー刷新に伴うリダイレクト処理追加（s-982） by 鈴木
+'*              : Rev22.2.22 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by tamura
 '************************************************************************
 %>
 <html>
@@ -191,6 +192,7 @@ sub asKobetsuHtml
 '*  機能概要　　　: 画面分割（個別メニュー使用時）
 '*  備考　　　　　: 
 '*  更新履歴　　　: 2007/08/31 Rev 7.8.31 新規作成  by 大庭
+'*          　　　: Rev22.2.22 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by tamura
 '************************************************************************
     'TOP画面でメニュー指定での遷移の場合、セッションに保持しているメニューIDを上書き
     If Trim(CStr(Request("MenuId"))) <> "" Then
@@ -199,7 +201,7 @@ sub asKobetsuHtml
 %>
 	<frameset rows="135,*,45" BORDER="1" frameborder="1" frameborder="YES" border="0" framespacing="0" rows="*">
   		<frame name="hed" src="<%=agstrFraTop%>" scrolling="no"  marginheight="0px" marginwidth="0px">
-		<frameset cols="160,*" BORDER="1" frameborder="1">
+		<frameset cols="180,*" BORDER="1" frameborder="1">
 			<frame name="contents" src="<%=agstrFraContents%>?hidFraMenu=<%=agstrFraMenu%>" target="main" marginheight="0px" marginwidth="0px"  scrolling=auto>
   			<frame name="main" src="null.asp" marginheight="5px" marginwidth="5px">
   		</frameset>
