@@ -771,7 +771,7 @@ Dim xObjArgument
 	xSql = xSql & ",今回棚卸未入力"
 	
 	'◆ログイン企業がアメイズ and 単価計算区分＝月別総平均単価の場合
-    If (aplngLogonKigyoCd = P_CON_KIGYOCD_AMAZE) and (vintTankaCalcKbn = 1) Then
+    If (aplngLogonKigyoCd = P_CON_KIGYOCD_AMAZE) and (vintTankaCalcKbn <> 0) Then
 	    xSql = xSql & ",前回単価マスタ単価フラグ"
 	    xSql = xSql & ",今回単価マスタ単価フラグ"
 	End If
@@ -825,7 +825,7 @@ Dim xObjArgument
 	xSql = xSql & ",BASE_TABLE.今回棚卸未入力"
 
     '◆ログイン企業がアメイズ and 単価計算区分＝月別総平均単価の場合
-    If (aplngLogonKigyoCd = P_CON_KIGYOCD_AMAZE) and (vintTankaCalcKbn = 1) Then
+    If (aplngLogonKigyoCd = P_CON_KIGYOCD_AMAZE) and (vintTankaCalcKbn <> 0) Then
 	    xSql = xSql & ",BASE_TABLE.前回単価マスタ単価フラグ"
 	    xSql = xSql & ",BASE_TABLE.今回単価マスタ単価フラグ"
     End If
@@ -1632,7 +1632,7 @@ Dim xObjArgument
 	xSql = xSql & " AND 在庫履歴_今回.[企業食材CD] = GZ.[企業食材CD]"
 	xSql = xSql & " AND 在庫履歴_今回.[年月] = ?"
 	Call xParameterList.AddVarchar(xKonTanaYM, 7)	'今回棚卸日の年月
-	If vintTankaCalcKbn = 1 Then	'単価計算区分＝月別総平均単価
+	If vintTankaCalcKbn <> 0 Then	'単価計算区分＝月別総平均単価
 		'【G_在庫履歴F(在庫履歴_前回前月)】
 		xSql = xSql & " LEFT JOIN [G_在庫履歴F] AS 在庫履歴_前回前月 WITH(NOLOCK)"
 		xSql = xSql & " ON 在庫履歴_前回前月.[企業CD] = GZ.[企業CD]"
@@ -1802,7 +1802,7 @@ Dim xObjArgument
 	End If
 	
 	'◆ログイン企業がアメイズ and 単価計算区分＝月別総平均単価の場合
-    If (aplngLogonKigyoCd = P_CON_KIGYOCD_AMAZE) and (vintTankaCalcKbn = 1) Then
+    If (aplngLogonKigyoCd = P_CON_KIGYOCD_AMAZE) and (vintTankaCalcKbn <> 0) Then
  		xSql = xSql & ",MK.半製品区分"
  		xSql = xSql & ",MK.半製品原価"
     End If
@@ -1840,7 +1840,7 @@ Dim xObjArgument
 	End If
 	
 	'◆ログイン企業がアメイズ and 単価計算区分＝月別総平均単価の場合
-	If (aplngLogonKigyoCd = P_CON_KIGYOCD_AMAZE) And (vintTankaCalcKbn = 1) Then
+	If (aplngLogonKigyoCd = P_CON_KIGYOCD_AMAZE) And (vintTankaCalcKbn <> 0) Then
 	 
         '共通SQL関数用オブジェクト生成
         Set xObjArgument = New Argument_TenpoShiyoShokuzai	 
