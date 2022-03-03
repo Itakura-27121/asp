@@ -13,6 +13,7 @@ Response.Charset = "Shift_JIS"
 '*                  : Rev 19.9.12  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 白水
 '*                  : Rev 20.12.25 No.219 【保守】携帯の検品画面に本部単価合計が表示されている by 松尾
 '*                  : Rev 21.6.25  No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
+'*                  : Rev 22.3.3   No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by tamura
 '************************************************************************
 
 
@@ -1551,6 +1552,7 @@ Function afInsertPatternData(ByVal vPatternCd)
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 13.7.22  新規作成 by 佐藤
+'*                  : Rev 22.3.3   No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by tamura
 '************************************************************************
 Dim xRecCnt
 Dim xResultCode
@@ -1616,8 +1618,8 @@ Dim xParameterList
 	xStr = xStr & ", ? "  '<DLﾌｧｲﾙ名, varchar(30),>
 	Call xParameterList.AddVarchar(Request("txtDLFileName"), 30)
 	
-	xStr = xStr & ", ? " '<対象Viewﾃｰﾌﾞﾙ名, varchar(30),>
-	Call xParameterList.AddVarchar(Request("hidViewName"), 30)
+	xStr = xStr & ", ? " '<対象Viewﾃｰﾌﾞﾙ名, varchar(50),>
+	Call xParameterList.AddVarchar(Request("hidViewName"), 50)
 	
 	xStr = xStr & ", ? " '<店舗日付件数制御, numeric(8,0),>
 	Call xParameterList.AddNumeric(Request("hidTenpoDateCntControl"), 8, 0)

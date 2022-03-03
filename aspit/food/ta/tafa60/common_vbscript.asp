@@ -63,6 +63,7 @@ Function afGetSanshoKikan(ByVal vlngKigyoCd, ByVal vstrDLViewName, _
 '*  　　　      : SQL_NG                         : 失敗
 '*  備考        : 
 '*  更新履歴    : Rev 17.2.3   No.16_071 売上データダウンロード検索条件制御 by 江崎
+'*              : Rev 22.3.3   No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by tamura
 '************************************************************************
 Dim xIndex
 Dim xIndex_Table
@@ -173,7 +174,7 @@ Dim xCompShuDate                '開始週比較用(週コードを取得する日付)
     xSql = xSql & "                                                        ﾃｰﾌﾞﾙ名"
     xSql = xSql & "                                                   FROM MNT_DLﾊﾟﾀｰﾝ_参照期間取得"
     xSql = xSql & "                                                  WHERE 対象Viewﾃｰﾌﾞﾙ名 = ?"
-    Call xParameterList.AddVarchar(vstrDLViewName, 30)
+    Call xParameterList.AddVarchar(vstrDLViewName, 50)
     xSql = xSql & "                                               )"
     xSql = xSql & "         AND ISNULL(ﾃｰﾌﾞﾙ保存企業別期間管理.参照期間, ﾃｰﾌﾞﾙ保存期間管理.参照期間) <> 0"
 
