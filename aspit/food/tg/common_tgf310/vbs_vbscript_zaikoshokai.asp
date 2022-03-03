@@ -397,11 +397,11 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
     If xstrTanka = "" Then
         xstrTanka = " IsNull(" & cfGetMasterTankaSQL("店舗使用食材", xParameterList, vTargetDateFrom) & ", 0) "
     Else
-        xstrTanka = " IsNull(" & xstrTanka & ", IsNull(" & cfGetMasterTankaSQL("店舗使用食材", xParameterList, vTargetDateFrom) & ", 0) ) "
-    End If
-    If xintTankaKeisanKbn <> 2 And xintTankaKeisanKbn_Han = 2 Then
-    	'通常食材と半製品で単価計算区部が異なる
-    	xstrTanka = " CASE WHEN 店舗使用食材.半製品区分 = 0 THEN " & xstrTanka & " ELSE IsNull(" & cfGetMasterTankaSQL("店舗使用食材", xParameterList, vTargetDateFrom) & ", 0)  END "
+        If xintTankaKeisanKbn <> 2 And xintTankaKeisanKbn_Han = 2 Then
+            xstrTanka = " CASE WHEN 店舗使用食材.半製品区分 = 0 THEN IsNull(" & xstrTanka & ", IsNull(" & cfGetMasterTankaSQL("店舗使用食材", xParameterList, vTargetDateFrom) & ", 0) ) ELSE IsNull(" & cfGetMasterTankaSQL("店舗使用食材", xParameterList, vTargetDateFrom) & ", 0)  END "
+        Else
+            xstrTanka = " IsNull(" & xstrTanka & ", IsNull(" & cfGetMasterTankaSQL("店舗使用食材", xParameterList, vTargetDateFrom) & ", 0) ) "
+        End If
     End If
     xSql = xSql & "," & xstrTanka & " AS 単価"
     
