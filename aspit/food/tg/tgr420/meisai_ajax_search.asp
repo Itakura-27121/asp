@@ -902,7 +902,7 @@ Dim xObjArgument
 		Call xParameterList.AddVarchar(xKonTanaYM, 7)	'今回棚卸日の年月
 
 		
-	Case 1	'単価計算区分＝月別総平均単価
+	Case Else	'単価計算区分＝月別総平均単価
 	    
 	    '＜前回単価＞
         If (aplngLogonKigyoCd = P_CON_KIGYOCD_AMAZE) Then
