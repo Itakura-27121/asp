@@ -355,7 +355,7 @@ Function afChkExist()
 		'①通常食材
 		agstrSql = agstrSql & afCrtSQL(apintFlg, agintKeisanKbn, "0")
 		'②半製品
-		apstrSql = apstrSql & " UNION ALL "
+		agstrSql = agstrSql & " UNION ALL "
 		agstrSql = agstrSql & afCrtSQL(apintFlg, "2", "1")
 	Else
 		'通常食材と半製品で単価計算区分は同一
