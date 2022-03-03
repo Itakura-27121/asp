@@ -417,11 +417,12 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
             End Select
             
     End Select
+    '注意：cfGetMasterTankaSQLのCALLは１回だけにすること（パラーメータ指定の回数が変わるため）
     If xstrTanka = "" Then
         xstrTanka = " IsNull(" & cfGetMasterTankaSQL("店舗使用食材", xParameterList, vTargetDateFrom) & ", 0) "
     Else
         If xintTankaKeisanKbn <> 2 And xintTankaKeisanKbn_Han = 2 Then
-            xstrTanka = " CASE WHEN 店舗使用食材.半製品区分 = 0 THEN IsNull(" & xstrTanka & ", IsNull(" & cfGetMasterTankaSQL("店舗使用食材", xParameterList, vTargetDateFrom) & ", 0) ) ELSE IsNull(" & cfGetMasterTankaSQL("店舗使用食材", xParameterList, vTargetDateFrom) & ", 0)  END "
+            xstrTanka = " IsNull(CASE WHEN 店舗使用食材.半製品区分 = 0 THEN " & xstrTanka & " ELSE NULL END, IsNull(" & cfGetMasterTankaSQL("店舗使用食材", xParameterList, vTargetDateFrom) & ", 0) )"
         Else
             xstrTanka = " IsNull(" & xstrTanka & ", IsNull(" & cfGetMasterTankaSQL("店舗使用食材", xParameterList, vTargetDateFrom) & ", 0) ) "
         End If
