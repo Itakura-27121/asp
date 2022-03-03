@@ -366,7 +366,7 @@ Sub asMeisaiHTML()
 	If agintTankaKbn = "0" And agintTankaKbn_Hanseihin = "2" Then
 		'通常食材と半製品で単価計算区分を変更
 		'①通常食材
-		cCall asMakeSql(xtempSQL, agintTankaKbn, "0")
+		Call asMakeSql(xtempSQL, agintTankaKbn, "0")
 		apstrSql = apstrSql & xtempSQL
 		'②半製品
 		Call asMakeSql(xtempSQL, "2", "1")
