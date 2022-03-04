@@ -153,12 +153,13 @@ Sub Main()
 	if agKobetsuMenuFlg = 1 then
 		Call asKobetsuHtml
 	else
-		'call asEditHtml
-		xRedirectUrl = LOAD_MAPPATH_2 & "/portal/menu/index"
-		xRedirectUrl = xRedirectUrl & "?hidMenuType=" & Session("WK_ComType")
-		xRedirectUrl = xRedirectUrl & "&MenuId=" & Request("MenuId")
-		Response.Redirect(xRedirectUrl)
-		Exit Sub
+		'【TODO】PHPメニュー画面の準備完了後、こちらに変更
+		call asEditHtml
+		'xRedirectUrl = LOAD_MAPPATH_2 & "/portal/menu/index"
+		'xRedirectUrl = xRedirectUrl & "?hidMenuType=" & Session("WK_ComType")
+		'xRedirectUrl = xRedirectUrl & "&MenuId=" & Request("MenuId")
+		'Response.Redirect(xRedirectUrl)
+		'Exit Sub
 	end if
 	'9.9.9 edit end
 end sub
