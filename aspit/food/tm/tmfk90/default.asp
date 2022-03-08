@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 17.2.20 default.asp -->
+<!-- Rev 22.2.22 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 「備考マスタ」・初期アクセスファイル(通常ログイン)
 '*  備考        : 
 '*  更新履歴    : Rev 17.2.20 新規作成 by酒匂
+'*              : Rev 22.2.22 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by tamura
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tmfk90/include_default.asp"-->
