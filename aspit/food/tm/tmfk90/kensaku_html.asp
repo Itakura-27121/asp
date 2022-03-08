@@ -10,6 +10,7 @@ Sub asCreateHtml_Kensaku()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 17.2.20 新規作成 by酒匂
+'*              : Rev 22.2.22 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by tamura
 '************************************************************************
     Dim xIdx
 %>
@@ -39,7 +40,7 @@ Sub asCreateHtml_Kensaku()
     <tr>
         <td class="cell_header_search TenpoSearchAreaOpenerSecond" width="120px">
             店舗
-            <img src="<% cwStr(G_CON_IMG_ICON_SEARCH_ICON) %>" width="40px" height="20px" style="vertical-align: middle;">
+            <img src="<% cwStr(G_CON_IMG_ICON_SEARCH_GLASS) %>" class="img_button TenpoSearchAreaOpener"  width="20px" height="20px" style="vertical-align: middle;">
             <input type="hidden" class="Id_SelectBox" value="lngTenpo" />
             <input type="hidden" class="LayerTop"  value="" />
             <input type="hidden" class="LayerLeft" value="350" />
