@@ -22,6 +22,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 14.9.18   No.14_024 国分(受発注) 複数店舗選択時、店舗毎にヘッダを出力 by 末永
 '*              : Rev 15.4.23   No.14_048 国分受発注４次 Include対応 by 藤本
 '*              : Rev 17.1.6    No.16_073 国分直送システム利用部署追加対応 by 江崎
+'*              : Rev 22.3.18   No.318 レスポンス改善対応（s-1144） by 川上
 '************************************************************************
 	'■変数宣言
 	Dim apblnFromKakutei
@@ -148,8 +149,12 @@ Sub asMain_HacchuKakuteiHistory()
 	xSql = xSql & ",[L_仕入先発注_発注手動確定].[確定実行順]"
 	
 	Select Case cfMkArraySearchData_Param(xSql, xParameterList, aplngRecordCnt, aparrRecordTbl, "asMain_HacchuKakuteiHistory(hacchuKakuteiHistory_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
-	Case SQL_NG
-		apintResultCode = G_CON_RESULT_CODE_NG
+    Case SQL_NG
+        If xDBResult.IsSystemRetryPossible() Then
+            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            apintResultCode = G_CON_RESULT_CODE_NG
+        End If
 	Case SQL_DATA_NONE
 		Erase aparrRecordTbl
 		aplngRecordCnt = 0

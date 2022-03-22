@@ -57,6 +57,7 @@ Sub asInitialize_Meisai()
 '*  備考        :
 '*  更新履歴    : Rev 14.4.3    No.12_012 国分(受発注) 新規作成 by 吉村
 '*              : Rev 15.4.23   No.14_048 国分受発注４次 食材コード指定順への対応 by 藤本
+'*              : Rev 22.3.18   No.318 レスポンス改善対応（s-1144） by 川上
 '************************************************************************
 	Dim xDate
 	Dim xIdx
@@ -2550,8 +2551,12 @@ Function afLockTable_HacchuData(ByVal vlngHacchusakiShiiresakiCd, ByRef rstrLast
 	Call xParameterList.AddVarchar(apstrHacchuMotoDenpyoNo, 18)			'発注元受信伝票番号, varchar(18)
 	
 	Select Case cfGetSearchData_Param(xSql, xParameterList, rstrLastUpdateDate, "afLockTable_HacchuData(meisai_vbs.asp)", apstrLogName, apblnConst_DebugMode)
-	Case SQL_NG, SQL_DATA_NONE
-		apintResultCode = G_CON_RESULT_CODE_NG
+    Case SQL_NG, SQL_DATA_NONE
+        If xDBResult.IsSystemRetryPossible() Then
+            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            apintResultCode = G_CON_RESULT_CODE_NG
+        End If
 		Set xParameterList = Nothing
 		Exit Function
 	Case Else
@@ -2607,8 +2612,13 @@ Function afLockTable_HacchuBikou(ByVal vlngHacchusakiShiiresakiCd, ByRef rstrLas
 	Call xParameterList.AddVarchar(apstrHacchuMotoDenpyoNo, 18)			'発注元受信伝票番号, varchar(18)
 	
 	Select Case cfGetSearchData_Param(xSql, xParameterList, rstrLastUpdateDate, "afLockTable_HacchuBikou(meisai_vbs.asp)", apstrLogName, apblnConst_DebugMode)
-	Case SQL_NG, SQL_DATA_NONE
-		apintResultCode = G_CON_RESULT_CODE_NG
+	'TODO
+    Case SQL_NG, SQL_DATA_NONE
+        If xDBResult.IsSystemRetryPossible() Then
+            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            apintResultCode = G_CON_RESULT_CODE_NG
+        End If
 		Set xParameterList = Nothing
 		Exit Function
 	Case Else
@@ -3031,7 +3041,7 @@ Function afExistShiiresakiKuradashi(ByVal vlngHacchusakiShiiresakiCd)
 	Call xParameterList.AddVarchar(apstrUpdateDate, 19)					'更新日付, varchar(19)
 	
 	afExistShiiresakiKuradashi = cfIsExistData_Param(xSql, xParameterList, "afExistShiiresakiKuradashi(meisai_vbs.asp)", apstrLogName, apblnConst_DebugMode)
-	Set xParameterList = Nothing
+    Set xParameterList = Nothing
 	
 End Function
 
@@ -3525,7 +3535,11 @@ Function afUpdateWorkDataList()
 	
 	'UPDATE実行
 	If Not cfExecSql_Param(xSql, xParameterList, xTemp, "afGetWorkDataList(meisai_vbs.asp)", apstrLogName, apblnConst_DebugMode) Then
-		apintResultCode = G_CON_RESULT_CODE_NG
+		If xDBResult.IsSystemRetryPossible() Then
+            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            apintResultCode = G_CON_RESULT_CODE_NG
+        End If
 		Set xParameterList = Nothing
 		Exit Function
 	End If
