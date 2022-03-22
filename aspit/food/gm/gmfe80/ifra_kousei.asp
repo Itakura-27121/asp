@@ -19,6 +19,7 @@
 '*              : Rev 19.6.18  No.18_055  宅配システム軽減税率対応(s-888)  by 力久
 '*              : Rev 22.1.4   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '*              : Rev 22.2.17 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by 横尾
+'*              : Rev 22.2.17 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by tamura
 '************************************************************************
 %>
 <HTML>
@@ -489,6 +490,7 @@ sub asCreateHTML()
 '*  更新履歴    : 2007/10/02 Ver 7.10.1 新規作成  by Iiduka
 '*              : Rev 19.6.18  No.18_055  宅配システム軽減税率対応(s-888)  by 力久
 '*              : Rev 22.1.4   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'*              : Rev 22.2.17 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by tamura
 '************************************************************************
 Dim xIdx
 Dim xIdx2
@@ -850,7 +852,7 @@ function onClickSetteiButton(vNumber,xKoumokuNm2,xKoumokuNm3,xKoumokuNm4) {
 			<td NOWRAP bgcolor="<% = MASTER_TABLE_TITLE %>" align="left">
 				<font color="white">原価率</font></td>
 			<% if agintCount1 = 0 and agintCount2 = 0 then %>
-				<input type="hidden" name="hidGenkaRitsu0" value="">
+				<input type="hidden" name="hidGenkaRitsu0" id="hidGenkaRitsu0" value="">
 				<% 
 				if agstrMenuKakaku2(2,0) <> "" then
 					agstrMenuKakaku2(2,0)=agstrMenuKakaku2(2,0) & "%"
@@ -954,7 +956,7 @@ function onClickSetteiButton(vNumber,xKoumokuNm2,xKoumokuNm3,xKoumokuNm4) {
 			<td NOWRAP bgcolor="<% = MASTER_TABLE_TITLE %>" align="left">
 				<font color="white">新原価率</font></td>
 			<% if agintCount1 = 0 and agintCount2 = 0 then %>
-				<input type="hidden" name="hidNewGenkaRitsu0" value="">
+				<input type="hidden" name="hidNewGenkaRitsu0" id="hidNewGenkaRitsu0" value="">
 				<%
 				if agstrMenuKakaku2(6,0) <> "" then
 					agstrMenuKakaku2(6,0)=agstrMenuKakaku2(6,0) & "%"
