@@ -45,6 +45,7 @@ Response.Clear()
 '*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '*              : Rev 21.12.16 【保守対応】No.315 棚卸入力タイムアウト対応（help-7219） by tamura
 '*              : Rev 22.2.18  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
+'*              : Rev 22.3.24  No.318 レスポンス向上対応（s-1144） by tamura
 '************************************************************************
     
     '--------------------------------------------------------
@@ -356,6 +357,7 @@ Function afCheckOtherSession()
 '*  更新履歴    : Rev 18.11.14 No.18_006 同一食材の棚卸入力同時更新(s-784) by 石川
 '*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '*              : Rev 21.10.22 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
+'*              : Rev 22.3.24  No.318 レスポンス向上対応（s-1144） by tamura
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -376,7 +378,7 @@ Function afCheckOtherSession()
     Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60))
     xSql = xSql & "   AND EXISTS"
     xSql = xSql & "      (SELECT *"
-    xSql = xSql & "         FROM [WG_棚卸入力2015] AS OTHER"
+    xSql = xSql & "         FROM [WG_棚卸入力2015] AS OTHER WITH(NOLOCK)"
     xSql = xSql & "        WHERE OTHER.[作成日時]               > dateadd(MINUTE, " & -P_CON_TIME_RANGE_MINUTES & ", MY.[作成日時])"
     xSql = xSql & "          AND OTHER.[AspitID]                <> MY.[AspitID]"
     xSql = xSql & "          AND OTHER.[企業CD]                 = MY.[企業CD]"
