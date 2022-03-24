@@ -1,0 +1,146 @@
+<html lang="ja">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=x-sjis">
+	<meta http-equiv="Pragma" CONTENT="no-cache">
+	<meta http-equiv="Expires" CONTENT="-1">
+</head>
+
+<script type="text/javascript">
+
+function jSsoSubmit(jAction){
+	frmSfsso.action=jAction;
+	frmSfsso.submit();
+}
+
+</script>
+
+<body>
+
+<b>SSOログオン先</b>
+<table border="1">
+<tr>
+	<td colspan="4" style="background-color:#e6e6fa">社内環境</td>
+</tr>
+<tr>
+	<td class="tdcss-title-p">ローカルPC</td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://localhost/aspit/food/ta/sso.asp');" value="売上管理"></td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://localhost/aspit/safetyfood/sf/sso.asp');" value="食の安心"></td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://localhost/aspit/food/tn/sso.asp');" value="仕入先間発注"></td>
+</tr>
+<tr>
+	<td class="tdcss-title-p">開発環境</td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://aspitapdev2012/aspit/food/ta/sso.asp');" value="売上管理"></td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://aspitapdev2012/aspit/safetyfood/sf/sso.asp');" value="食の安心"></td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://aspitapdev2012/aspit/food/tn/sso.asp');" value="仕入先間発注"></td>
+</tr>
+<tr>
+	<td class="tdcss-title-p">結合環境</td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://aspitap2012/aspit/food/ta/sso.asp');" value="売上管理"></td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://aspitap2012/aspit/safetyfood/sf/sso.asp');" value="食の安心"></td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://aspitap2012/aspit/food/tn/sso.asp');" value="仕入先間発注"></td>
+</tr>
+<tr>
+	<td class="tdcss-title-p">2012検証環境</td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://aspitap2012/aspit/food/ta/sso.asp');" value="売上管理"></td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://aspitap2012/aspit/safetyfood/sf/sso.asp');" value="食の安心"></td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://aspitap2012/aspit/food/tn/sso.asp');" value="仕入先間発注"></td>
+</tr>
+<tr>
+	<td colspan="4" style="background-color:#ff7f50">本番環境</td>
+</tr>
+<tr>
+	<td class="tdcss-title-p">本番環境</td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('https://www.f-aspit.com/aspit/food/ta/sso.asp');" value="売上管理"></td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('https://www.f-aspit.com/aspit/safetyfood/sf/sso.asp');" value="食の安心"></td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('https://www.f-aspit.com/aspit/food/tn/sso.asp');" value="仕入先間発注"></td>
+</tr>
+<tr>
+	<td class="tdcss-title-p">本番環境(1号機)</td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://10.7.184.3:8001/aspit/food/ta/sso.asp');" value="売上管理"></td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://10.7.184.3:8001/aspit/safetyfood/sf/sso.asp');" value="食の安心"></td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://10.7.184.3:8001/aspit/food/tn/sso.asp');" value="仕入先間発注"></td>
+</tr>
+<tr>
+	<td class="tdcss-title-p">本番環境(2号機)</td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://10.7.184.4:8001/aspit/food/ta/sso.asp');" value="売上管理"></td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://10.7.184.4:8001/aspit/safetyfood/sf/sso.asp');" value="食の安心"></td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://10.7.184.4:8001/aspit/food/tn/sso.asp');" value="仕入先間発注"></td>
+</tr>
+<tr>
+	<td class="tdcss-title-p">本番環境(3号機)</td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://10.7.184.5:8001/aspit/food/ta/sso.asp');" value="売上管理"></td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://10.7.184.5:8001/aspit/safetyfood/sf/sso.asp');" value="食の安心"></td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://10.7.184.5:8001/aspit/food/tn/sso.asp');" value="仕入先間発注"></td>
+</tr>
+<tr>
+	<td class="tdcss-title-p">デモ環境</td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://demo.f-aspit.com/aspit_demo/food/ta/sso.asp');" value="売上管理"></td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://demo.f-aspit.com/aspit_demo/safetyfood/sf/sso.asp');" value="食の安心"></td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://demo.f-aspit.com/aspit_demo/food/tn/sso.asp');" value="仕入先間発注"></td>
+</tr>
+<tr>
+	<td class="tdcss-title-p">テスト環境</td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('https://test.f-aspit.com/aspit_test/food/ta/sso.asp');" value="売上管理"></td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('https://test.f-aspit.com/aspit_test/safetyfood/sf/sso.asp');" value="食の安心"></td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('https://test.f-aspit.com/aspit_test/food/tn/sso.asp');" value="仕入先間発注"></td>
+</tr>
+<!--
+<tr>
+	<td class="tdcss-title-p">本番環境(テストページ)</td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('https://www.f-aspit.com/aspit/food/ta/sso.asp');" value="売上管理"></td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('https://www.f-aspit.com/aspit/safetyfood/sf_test/sso.asp');" value="食の安心"></td>
+</tr>
+<tr>
+	<td class="tdcss-title-p">本番環境(テストページ・1号機)</td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://10.7.184.3:8001/aspit/food/ta/sso.asp');" value="売上管理"></td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://10.7.184.3:8001/aspit/safetyfood/sf_test/sso.asp');" value="食の安心"></td>
+</tr>
+<tr>
+	<td class="tdcss-title-p">本番環境(テストページ・2号機)</td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://10.7.184.4:8001/aspit/food/ta/sso.asp');" value="売上管理"></td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://10.7.184.4:8001/aspit/safetyfood/sf_test/sso.asp');" value="食の安心"></td>
+</tr>
+<tr>
+	<td class="tdcss-title-p">本番環境(テストページ・3号機)</td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://10.7.184.5:8001/aspit/food/ta/sso.asp');" value="売上管理"></td>
+	<td><input class="btncss-normal" type="button" onclick="jSsoSubmit('http://10.7.184.5:8001/aspit/safetyfood/sf_test/sso.asp');" value="食の安心"></td>
+</tr>
+-->
+</table>
+
+
+<form method="post" action="http://aspitweb/aspit/safetyfood/sf/sso.asp" name="frmSfsso" target="_blank">
+	<b>SSOユーザ情報</b>
+	<table border="1">
+	<tr>
+		<td>ssoKigyokbn</td>
+		<td><input type="text" name="ssoKigyokbn" value="2"></td>
+		<td>2:仕入先、3:企業、6:メーカー</td>
+	</tr>
+	<tr>
+		<td>ssoKigyoCd</td>
+		<td><input type="text" name="ssoKigyoCd" value="10102905"></td>
+		<td>仕入先CD or 企業CD or メーカーCD</td>
+	</tr>
+	<tr>
+		<td>ssoUserIDHenkan</td>
+		<td><input type="text" name="ssoUserIDHenkan" value="1"></td>
+		<td>0:ユーザ変換しない、1:ユーザ変換する</td>
+	</tr>
+	<tr>
+		<td>ssoUserID</td>
+		<td><input type="text" name="ssoUserID" value="N0Q0057"></td>
+		<td>SSOログオンユーザID</td>
+	</tr>
+	<tr>
+		<td>ssoUrlKbn</td>
+		<td><input type="text" name="ssoUrlKbn" value=""></td>
+		<td>SSO特殊遷移先</td>
+	</tr>
+	<table>
+	<input type="hidden" name="job" value="1">
+</form>
+
+
+</body>
+</html>
