@@ -2519,6 +2519,8 @@ Function afLockTable_HacchuData(ByVal vlngHacchusakiShiiresakiCd, ByRef rstrLast
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
+    Dim xIdx
+    Dim xDBResult
 	
 	afLockTable_HacchuData = False
 	
@@ -2550,21 +2552,41 @@ Function afLockTable_HacchuData(ByVal vlngHacchusakiShiiresakiCd, ByRef rstrLast
 	Call xParameterList.AddNumeric(vlngHacchusakiShiiresakiCd, 8, 0)	'発注先仕入先CD:Numeric(8, 0)
 	Call xParameterList.AddVarchar(apstrHacchuMotoDenpyoNo, 18)			'発注元受信伝票番号, varchar(18)
 	
-	Select Case cfGetSearchData_Param(xSql, xParameterList, rstrLastUpdateDate, "afLockTable_HacchuData(meisai_vbs.asp)", apstrLogName, apblnConst_DebugMode)
-    Case SQL_NG, SQL_DATA_NONE
-        If xDBResult.IsSystemRetryPossible() Then
-            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-        Else
+    'TODO
+    For xIdx = 0 To 2
+		If xIdx > 0 Then
+			'5秒WAIT
+			Set objBASP = Server.CreateObject("BASP21")
+			objBASP.Sleep 5
+			Set objBASP = Nothing
+			Call csOutputLogTxt(0, "afLockTable_HacchuData(meisai_vbs.asp):リトライ開始[" & xIdx & "]回目", "Error", SESSION("PROCID"))
+		End If
+	    Select Case cfGetSearchData_Param(xSql, xParameterList, rstrLastUpdateDate, "afLockTable_HacchuData(meisai_vbs.asp)", apstrLogName, apblnConst_DebugMode)
+        Case SQL_NG
+            If xDBResult.IsSystemRetryPossible() Then
+                'リトライ数オーバーの場合 ⇒ 処理エラー終了
+				If xIdx >= 3 Then
+					Call csOutputLogTxt(0, "afLockTable_HacchuData(meisai_vbs.asp):リトライ可能数オーバー", "Error", SESSION("PROCID"))
+					Exit Function
+				End If
+            Else
+                apintResultCode = G_CON_RESULT_CODE_NG
+                Exit For
+            End If
+            
+        Case SQL_DATA_NONE
             apintResultCode = G_CON_RESULT_CODE_NG
-        End If
-		Set xParameterList = Nothing
-		Exit Function
-	Case Else
-		'SQL_SUCCESS
-		rstrLastUpdateDate = cfTryCStr(rstrLastUpdateDate)
-	End Select
-	Set xParameterList = Nothing
-	
+            Exit For
+
+
+	    Case Else
+		    'SQL_SUCCESS
+		    rstrLastUpdateDate = cfTryCStr(rstrLastUpdateDate)
+            Exit For
+	    End Select 
+	Next 
+
+    Set xParameterList = Nothing
 	afLockTable_HacchuData = True
 	
 End Function
@@ -2581,6 +2603,8 @@ Function afLockTable_HacchuBikou(ByVal vlngHacchusakiShiiresakiCd, ByRef rstrLas
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
+    Dim xIdx
+    Dim xDBResult
 	
 	afLockTable_HacchuBikou = False
 	
@@ -2611,22 +2635,41 @@ Function afLockTable_HacchuBikou(ByVal vlngHacchusakiShiiresakiCd, ByRef rstrLas
 	Call xParameterList.AddNumeric(vlngHacchusakiShiiresakiCd, 8, 0)	'発注先仕入先CD:Numeric(8, 0)
 	Call xParameterList.AddVarchar(apstrHacchuMotoDenpyoNo, 18)			'発注元受信伝票番号, varchar(18)
 	
-	Select Case cfGetSearchData_Param(xSql, xParameterList, rstrLastUpdateDate, "afLockTable_HacchuBikou(meisai_vbs.asp)", apstrLogName, apblnConst_DebugMode)
-	'TODO
-    Case SQL_NG, SQL_DATA_NONE
-        If xDBResult.IsSystemRetryPossible() Then
-            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-        Else
+    'TODO
+    For xIdx = 0 To 2
+		If xIdx > 0 Then
+			'5秒WAIT
+			Set objBASP = Server.CreateObject("BASP21")
+			objBASP.Sleep 5
+			Set objBASP = Nothing
+			Call csOutputLogTxt(0, "afLockTable_HacchuBikou(meisai_vbs.asp):リトライ開始[" & xIdx & "]回目", "Error", SESSION("PROCID"))
+		End If
+	    Select Case cfGetSearchData_Param(xSql, xParameterList, rstrLastUpdateDate, "afLockTable_HacchuBikou(meisai_vbs.asp)", apstrLogName, apblnConst_DebugMode)
+        Case SQL_NG
+            If xDBResult.IsSystemRetryPossible() Then
+                'リトライ数オーバーの場合 ⇒ 処理エラー終了
+				If xIdx >= 3 Then
+					Call csOutputLogTxt(0, "afLockTable_HacchuBikou(meisai_vbs.asp):リトライ可能数オーバー", "Error", SESSION("PROCID"))
+					Exit Function
+				End If
+            Else
+                apintResultCode = G_CON_RESULT_CODE_NG
+                Exit For
+            End If
+            
+        Case SQL_DATA_NONE
             apintResultCode = G_CON_RESULT_CODE_NG
-        End If
-		Set xParameterList = Nothing
-		Exit Function
-	Case Else
-		'SQL_SUCCESS
-		rstrLastUpdateDate = cfTryCStr(rstrLastUpdateDate)
-	End Select
-	Set xParameterList = Nothing
-	
+            Exit For
+
+
+	    Case Else
+		    'SQL_SUCCESS
+		    rstrLastUpdateDate = cfTryCStr(rstrLastUpdateDate)
+            Exit For
+	    End Select   
+	Next 
+
+    Set xParameterList = Nothing
 	afLockTable_HacchuBikou = True
 	
 End Function
@@ -3040,6 +3083,7 @@ Function afExistShiiresakiKuradashi(ByVal vlngHacchusakiShiiresakiCd)
 	Call xParameterList.AddVarchar(apstrLogonUserId, 8)					'ﾕｰｻﾞID, varchar(8)
 	Call xParameterList.AddVarchar(apstrUpdateDate, 19)					'更新日付, varchar(19)
 	
+    'TODO
 	afExistShiiresakiKuradashi = cfIsExistData_Param(xSql, xParameterList, "afExistShiiresakiKuradashi(meisai_vbs.asp)", apstrLogName, apblnConst_DebugMode)
     Set xParameterList = Nothing
 	
@@ -3534,6 +3578,8 @@ Function afUpdateWorkDataList()
 	xSql = xSql & " AND TMP.[発注先仕入先CD] = [WTN_発注代行入力_明細].[発注先仕入先CD]"
 	
 	'UPDATE実行
+    'TODO
+    'For xIdx = 0 To 2
 	If Not cfExecSql_Param(xSql, xParameterList, xTemp, "afGetWorkDataList(meisai_vbs.asp)", apstrLogName, apblnConst_DebugMode) Then
 		If xDBResult.IsSystemRetryPossible() Then
             apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
@@ -3543,6 +3589,7 @@ Function afUpdateWorkDataList()
 		Set xParameterList = Nothing
 		Exit Function
 	End If
+    'Next
 	xParameterList.Clear()
 	
 	afUpdateWorkDataList = True
