@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 14.4.3    No.12_012 国分(受発注) 新規作成 by 吉村
 '*  更新履歴    : Rev 14.9.18   No.14_024 国分(受発注) 表示順に「企業食材コード」を追加 by 末永
 '*              : Rev 15.4.23   No.14_048 国分受発注４次 表示順に「食材コード指定順」を追加 by 藤本
+'*              : Rev 22.3.18   No.318 レスポンス改善対応（s-1144） by 川上
 '************************************************************************
 
 '【デバッグモードフラグ】
@@ -182,4 +183,8 @@ Const P_CON_IMG_CMD_HACCHU_KAKUTEI_ICHIRAN	= "../tnf000/images/HacchuKakuteiIchi
 Const P_CON_IMG_CMD_HACCHU_KAKUTEI_HISTORY	= "../tnf000/images/HacchuKakuteiHistory.gif"	'発注確定履歴
 Const P_CON_IMG_BTN_SYUSEI                  = "../tnf000/images/syusei.gif"			        '修正
 Const P_CON_IMG_BTN_SYUSEI_ON               = "../tnf000/images/syusei_on.gif"		        '修正on
+
+'リトライ処理
+Const P_CON_MAX_RETRY_COUNT = 3     'リトライ上限数
+Const P_CON_RETRY_SLEEP_TIME = 5    'リトライ前の待機時間(秒)
 %>

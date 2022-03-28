@@ -22,6 +22,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 14.9.18   No.14_024 国分(受発注) 複数店舗選択時、店舗毎にヘッダを出力 by 末永
 '*              : Rev 15.4.23   No.14_048 国分受発注４次 Include対応 by 藤本
 '*              : Rev 17.1.6    No.16_073 国分直送システム利用部署追加対応 by 江崎
+'*              : Rev 22.3.18   No.318 レスポンス改善対応（s-1144） by 川上
 '************************************************************************
 	'■変数宣言
 	Dim apblnFromKakutei
@@ -91,6 +92,9 @@ Sub asMain_HacchuKakuteiHistory()
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
+    Dim xIdx
+    Dim objBASP
+    Dim xResultCode
 	
 	Set xParameterList = New ParameterList
 	'SQL文
@@ -147,17 +151,41 @@ Sub asMain_HacchuKakuteiHistory()
 	xSql = xSql & ",[L_仕入先発注_発注手動確定].[納品先店舗CD]"
 	xSql = xSql & ",[L_仕入先発注_発注手動確定].[確定実行順]"
 	
-	Select Case cfMkArraySearchData_Param(xSql, xParameterList, aplngRecordCnt, aparrRecordTbl, "asMain_HacchuKakuteiHistory(hacchuKakuteiHistory_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
-	Case SQL_NG
-		apintResultCode = G_CON_RESULT_CODE_NG
-	Case SQL_DATA_NONE
-		Erase aparrRecordTbl
-		aplngRecordCnt = 0
-		apintResultCode = G_CON_RESULT_CODE_NO_DATA
-	Case Else
-		'SQL_SUCCESS
-	End Select
-	Set xParameterList = Nothing
+    For xIdx = 0 To P_CON_MAX_RETRY_COUNT
+		If xIdx > 0 Then
+			'数秒待機してリトライ
+			Set objBASP = Server.CreateObject("BASP21")
+			objBASP.Sleep P_CON_RETRY_SLEEP_TIME
+			Set objBASP = Nothing
+			Call csOutputLogTxt(0, "asMain_HacchuKakuteiHistory(hacchuKakuteiHistory_ajax_search.asp):リトライ開始[" & xIdx & "]回目", "Error", apstrLogName)
+		End If
+	    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, aplngRecordCnt, aparrRecordTbl, "asMain_HacchuKakuteiHistory(hacchuKakuteiHistory_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
+    	Select Case xResultCode
+        Case SQL_SUCCESS
+            Exit For
+        
+        Case SQL_DATA_NONE
+            Erase aparrRecordTbl
+			aplngRecordCnt = 0
+			apintResultCode = G_CON_RESULT_CODE_NO_DATA
+            Exit For
+
+	    Case Else
+		   If cfSystemRetryPossible(xResultCode) Then
+                'リトライ数オーバーの場合 ⇒ 処理エラー終了
+				If xIdx >= P_CON_MAX_RETRY_COUNT Then
+					Call csOutputLogTxt(0, "asMain_HacchuKakuteiHistory(hacchuKakuteiHistory_ajax_search.asp):リトライ可能数オーバー", "Error", apstrLogName)
+					apintResultCode = G_CON_RESULT_CODE_NG
+					Exit For
+				End If
+            Else
+                apintResultCode = G_CON_RESULT_CODE_NG
+                Exit For
+            End If 
+	    End Select 
+	Next 
+
+    Set xParameterList = Nothing
 	
 End Sub
 
