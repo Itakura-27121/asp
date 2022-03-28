@@ -151,13 +151,13 @@ Sub asMain_HacchuKakuteiHistory()
 	xSql = xSql & ",[L_仕入先発注_発注手動確定].[納品先店舗CD]"
 	xSql = xSql & ",[L_仕入先発注_発注手動確定].[確定実行順]"
 	
-    For xIdx = 0 To 3
+    For xIdx = 0 To P_CON_MAX_RETRY_COUNT
 		If xIdx > 0 Then
-			'5秒WAIT
+			'数秒待機してリトライ
 			Set objBASP = Server.CreateObject("BASP21")
-			objBASP.Sleep 5
+			objBASP.Sleep P_CON_RETRY_SLEEP_TIME
 			Set objBASP = Nothing
-			Call csOutputLogTxt(0, "asMain_HacchuKakuteiHistory(hacchuKakuteiHistory_ajax_search.asp):リトライ開始[" & xIdx & "]回目", "Error", SESSION("PROCID"))
+			Call csOutputLogTxt(0, "asMain_HacchuKakuteiHistory(hacchuKakuteiHistory_ajax_search.asp):リトライ開始[" & xIdx & "]回目", "Error", apstrLogName)
 		End If
 	    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, aplngRecordCnt, aparrRecordTbl, "asMain_HacchuKakuteiHistory(hacchuKakuteiHistory_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
     	Select Case xResultCode
@@ -173,8 +173,8 @@ Sub asMain_HacchuKakuteiHistory()
 	    Case Else
 		   If cfSystemRetryPossible(xResultCode) Then
                 'リトライ数オーバーの場合 ⇒ 処理エラー終了
-				If xIdx >= 3 Then
-					Call csOutputLogTxt(0, "asMain_HacchuKakuteiHistory(hacchuKakuteiHistory_ajax_search.asp):リトライ可能数オーバー", "Error", SESSION("PROCID"))
+				If xIdx >= P_CON_MAX_RETRY_COUNT Then
+					Call csOutputLogTxt(0, "asMain_HacchuKakuteiHistory(hacchuKakuteiHistory_ajax_search.asp):リトライ可能数オーバー", "Error", apstrLogName)
 					apintResultCode = G_CON_RESULT_CODE_NG
 					Exit For
 				End If
