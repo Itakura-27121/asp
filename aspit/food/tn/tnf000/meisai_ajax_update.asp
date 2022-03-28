@@ -18,7 +18,6 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 14.4.3    No.12_012 国分(受発注) 新規作成 by 吉村
 '*              : Rev 15.4.23   No.14_048 国分受発注４次 Include対応 by 藤本
-'*              : Rev 22.3.18   No.318 レスポンス改善対応（s-1144） by 川上
 '************************************************************************
 	'■変数宣言
 	Dim aplngShiiresakiCnt				'更新対象仕入先件数
@@ -278,11 +277,6 @@ Function afUpdateTable(ByVal vIdx)
 		'倉出発注の存在チェック
 		Select Case afExistShiiresakiKuradashi(xlngHacchusakiShiiresakiCd)
 		Case SQL_NG
-			If xDBResult.IsSystemRetryPossible() Then
-            	apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-        	Else
-            	apintResultCode = G_CON_RESULT_CODE_NG
-        	End If
 		Case SQL_DATA_NONE
 		Case Else
 			apblnExistShiiresakiKuradashi = True

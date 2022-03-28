@@ -92,6 +92,9 @@ Sub asMain_HacchuKakuteiHistory()
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
+    Dim xIdx
+    Dim objBASP
+    Dim xResultCode
 	
 	Set xParameterList = New ParameterList
 	'SQL文
@@ -148,21 +151,41 @@ Sub asMain_HacchuKakuteiHistory()
 	xSql = xSql & ",[L_仕入先発注_発注手動確定].[納品先店舗CD]"
 	xSql = xSql & ",[L_仕入先発注_発注手動確定].[確定実行順]"
 	
-	Select Case cfMkArraySearchData_Param(xSql, xParameterList, aplngRecordCnt, aparrRecordTbl, "asMain_HacchuKakuteiHistory(hacchuKakuteiHistory_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
-    Case SQL_NG
-        If xDBResult.IsSystemRetryPossible() Then
-            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-        Else
-            apintResultCode = G_CON_RESULT_CODE_NG
-        End If
-	Case SQL_DATA_NONE
-		Erase aparrRecordTbl
-		aplngRecordCnt = 0
-		apintResultCode = G_CON_RESULT_CODE_NO_DATA
-	Case Else
-		'SQL_SUCCESS
-	End Select
-	Set xParameterList = Nothing
+    For xIdx = 0 To 3
+		If xIdx > 0 Then
+			'5秒WAIT
+			Set objBASP = Server.CreateObject("BASP21")
+			objBASP.Sleep 5
+			Set objBASP = Nothing
+			Call csOutputLogTxt(0, "asMain_HacchuKakuteiHistory(hacchuKakuteiHistory_ajax_search.asp):リトライ開始[" & xIdx & "]回目", "Error", SESSION("PROCID"))
+		End If
+	    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, aplngRecordCnt, aparrRecordTbl, "asMain_HacchuKakuteiHistory(hacchuKakuteiHistory_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
+    	Select Case xResultCode
+        Case SQL_SUCCESS
+            Exit For
+        
+        Case SQL_DATA_NONE
+            Erase aparrRecordTbl
+			aplngRecordCnt = 0
+			apintResultCode = G_CON_RESULT_CODE_NO_DATA
+            Exit For
+
+	    Case Else
+		   If cfSystemRetryPossible(xResultCode) Then
+                'リトライ数オーバーの場合 ⇒ 処理エラー終了
+				If xIdx >= 3 Then
+					Call csOutputLogTxt(0, "asMain_HacchuKakuteiHistory(hacchuKakuteiHistory_ajax_search.asp):リトライ可能数オーバー", "Error", SESSION("PROCID"))
+					apintResultCode = G_CON_RESULT_CODE_NG
+					Exit For
+				End If
+            Else
+                apintResultCode = G_CON_RESULT_CODE_NG
+                Exit For
+            End If 
+	    End Select 
+	Next 
+
+    Set xParameterList = Nothing
 	
 End Sub
 
