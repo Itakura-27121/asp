@@ -186,5 +186,5 @@ Const P_CON_IMG_BTN_SYUSEI_ON               = "../tnf000/images/syusei_on.gif"		
 
 'リトライ処理
 Const P_CON_MAX_RETRY_COUNT = 3     'リトライ上限数
-Const P_CON_RETRY_SLEEP_TIME = 5    'リトライ前の待機時間
+Const P_CON_RETRY_SLEEP_TIME = 5    'リトライ前の待機時間(秒)
 %>
