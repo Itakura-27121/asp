@@ -3107,9 +3107,11 @@ Function afExistShiiresakiKuradashi(ByVal vlngHacchusakiShiiresakiCd)
                 'リトライ数オーバーの場合 ⇒ 処理エラー終了
 				If xIdx >= P_CON_MAX_RETRY_COUNT Then
 					Call csOutputLogTxt(0, "afExistShiiresakiKuradashi(meisai_vbs.asp):リトライ可能数オーバー", "Error", apstrLogName)
-					Exit For
+					afExistShiiresakiKuradashi = SQL_NG
+                    Exit For
 				End If
             Else
+                afExistShiiresakiKuradashi = SQL_NG
                 Exit For
             End If 
 	    End Select 
