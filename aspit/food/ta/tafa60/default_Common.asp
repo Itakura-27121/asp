@@ -111,7 +111,7 @@ Const P_CON_CALC_JISSHI_KUBUN_AFTER_GROUPING  = 2 '集計後に計算(比率等)
 
 '---実行履歴画面にて使用---
 '出力件数規定
-Const P_CON_MAX_OUTPUT	= "300,000"
+Const P_CON_MAX_OUTPUT	= "400,000"
 
 '■変数宣言(毎回共通)
 Dim apstrSessionId			'セッションID
