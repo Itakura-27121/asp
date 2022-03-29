@@ -360,6 +360,7 @@ On error Resume Next
         xSql = xSql & "        ) AS S_”„ã“`•[HF "
         xSql = xSql & "     ON S_Žd“ü“`•[HF.Šé‹ÆCD=S_”„ã“`•[HF.Šé‹ÆCD"
         xSql = xSql & "     AND S_Žd“ü“`•[HF.Šé‹Æ“`•[”Ô†=S_”„ã“`•[HF.Šé‹Æ“`•[”Ô†"
+        xSql = xSql & "     AND S_Žd“ü“`•[HF.¸ŽZŽd“ü“ú<>S_”„ã“`•[HF.”„ã“ú"
 
     	xSql = xSql & "     LEFT JOIN M_Šé‹ÆŽd“üæ AS M_Šé‹ÆŽd“üæ_”„ã“`•[ WITH (NOLOCK) "
         xSql = xSql & "     ON S_”„ã“`•[HF.Šé‹ÆCD = M_Šé‹ÆŽd“üæ_”„ã“`•[.Šé‹ÆCD"
@@ -501,8 +502,8 @@ On error Resume Next
         xSql = xSql & "        ) AS S_”„ã“`•[HF"
         xSql = xSql & "         ON S_Žd“ü“`•[HF.Šé‹ÆCD=S_”„ã“`•[HF.Šé‹ÆCD"
         xSql = xSql & "         AND S_Žd“ü“`•[HF.Šé‹Æ“`•[”Ô†=S_”„ã“`•[HF.Šé‹Æ“`•[”Ô†"
-        
-    
+        xSql = xSql & "         AND S_Žd“ü“`•[HF.¸ŽZŽd“ü“ú<>S_”„ã“`•[HF.”„ã“ú"
+
         xSql = xSql & "         LEFT JOIN M_Šé‹ÆŽd“üæ AS M_Šé‹ÆŽd“üæ_”„ã“`•[ WITH (NOLOCK) "
         xSql = xSql & "         ON S_”„ã“`•[HF.Šé‹ÆCD = M_Šé‹ÆŽd“üæ_”„ã“`•[.Šé‹ÆCD "
         xSql = xSql & "         AND S_”„ã“`•[HF.Žd“üæCD = M_Šé‹ÆŽd“üæ_”„ã“`•[.Žd“üæCD"   
