@@ -3627,11 +3627,7 @@ Function afUpdateWorkDataList()
 	        afUpdateWorkDataList = True
             Exit For
         
-        Case SQL_DATA_NONE
-            apintResultCode = G_CON_RESULT_CODE_NG
-            Exit For
-
-	    Case Else
+        Case Else
 		   If cfSystemRetryPossible(xResultCode) Then
                 'リトライ数オーバーの場合 ⇒ 処理エラー終了
 				If xIdx >= P_CON_MAX_RETRY_COUNT Then
