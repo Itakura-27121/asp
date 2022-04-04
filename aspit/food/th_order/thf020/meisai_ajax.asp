@@ -1089,7 +1089,20 @@ Function afInsertWH_HatchuNyuryokuKoshin2014(ByVal vArrShokuzaiData,ByVal vHaiso
         Set xParameterList = Nothing
         Exit Function
     End If
-    
+
+    xParameterList.Clear
+    xSql = ""
+    xSql = xSql & "DELETE FROM WH_発注F_前回発注"
+    xSql = xSql & " WHERE 作成日時 = ?"
+    xSql = xSql & " AND AspitID = ?"
+    Call xParameterList.AddVarchar(apstrCreateDateTime, 19)                             '作成日時
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)                              'AspitID
+    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xTempCnt, "afInsertWH_HatchuNyuryokuKoshin2014(meisai_ajax.asp)", apstrLogName,apblnConst_DebugMode)
+    If xResultCode <> SQL_SUCCESS Then
+        apProcessingResult = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = Nothing
+        Exit Function
+    End If
     
     '配送OKの配送パターン単位でループ
     For xIdx_HaisoPattern = 0 To Ubound(vHaisoPatternList_HaisoOK,2)
