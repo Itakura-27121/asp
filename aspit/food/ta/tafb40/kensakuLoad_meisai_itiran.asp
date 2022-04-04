@@ -16,6 +16,7 @@ Response.Clear()
 '*  XV—š—ğ    : Rev 15.1.19 V‹Kì¬ by ]è
 '*              : Rev 19.2.1   No.17_088 ‹Î‘Ó‘å‰üCPJ_2Ÿis-682j ‹Î‘Ó2018‘Î‰ by ‹g‘º
 '*              : Rev 19.3.29  No.18_057 BeBloom—v–]‘Î‰(s-900) ƒe[ƒuƒ‹ƒwƒbƒ_ŒÅ’è by ‹g‘º
+'*              : Rev 22.4.4  No.355 y•Ûç‘Î‰z‰c‹ÆƒRƒƒ“ƒgÆ‰ï‚Å•\¦“X•Ü‚ª‚¨‚©‚µ‚¢•s‹ï‡(help-7651) by ¼”ö
 '************************************************************************
 Dim xTenpoArray
     
@@ -47,12 +48,9 @@ Dim xTenpoArray
         apdateTaishoKikanTo         = apRequestDataMap.GetStr("dateTaishoKikanTo")
         apintCommentState           = apRequestDataMap.GetInt("intCommentState", P_CON_COMMENT_ALL)
         xTenpoArray = Split(apintTenpoIndex, ",")
-        '‘I‘ğ–³‚µ‚ªŠÜ‚Ü‚ê‚éê‡
-        If xTenpoArray(0) = "0" Then
-            If apblnIsTenpo Then
-                '“X•Ü‹N“®‚Ìê‡‚ÍA‰{——“X•Ü‚Ì‚İ
-                apintTenpoIndex             = apRequestDataMap.GetStr("hidAllTenpo")
-            End If
+        If apblnIsTenpo Then
+            '“X•Ü‹N“®‚Ìê‡‚ÍA‰{——“X•Ü‚Ì‚İ
+            apintTenpoIndex             = apRequestDataMap.GetStr("hidAllTenpo")
         End If
     Else
         apintSearchContent          = apRequestDataMap.GetInt("hidSearchContent", P_CON_SEARCH_CONTENT_ITIRAN)

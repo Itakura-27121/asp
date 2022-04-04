@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 検索画面のVBScript
 '*  備考        : 
 '*  更新履歴    : Rev 15.1.19 新規作成 by 江崎
+'*              : Rev 22.4.4  No.355 【保守対応】営業コメント照会で表示店舗がおかしい不具合(help-7651) by 松尾
 '************************************************************************
 
 Sub asInitialize_Kensaku()
@@ -330,7 +331,7 @@ Function afGetTenpoOrder()
 
             Select Case cfMkArraySearchData_Param(xSql, xParameterList, xTempCnt, xTemp, "afGetTenpoOrder11(kensaku_vbs.asp)", apstrLogName, apblnConst_DebugMode)
             Case SQL_SUCCESS
-                apintDefaultTenpoIndex  = apintDefaultTenpoIndex & CInt(xTemp(0, 0))
+                apintDefaultTenpoIndex  = CInt(xTemp(0, 0))
 			    apintDefaultChikuCd     = apintDefaultChikuCd & Right("00000000" & xTemp(3, 0), 8) & Right("0000" & xTemp(1, 0), 4)
 			    apintDefaultGyotaiCd    = apintDefaultGyotaiCd & Right("00000000" & xTemp(3, 0), 8) & Right("0000" & xTemp(2, 0), 4)
             Case ELSE

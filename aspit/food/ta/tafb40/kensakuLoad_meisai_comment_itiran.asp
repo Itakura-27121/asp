@@ -14,6 +14,7 @@ Response.Clear()
 '*  機能概要    : 検索処理時のajax処理(コメント一覧)
 '*  備考        : 
 '*  更新履歴    : Rev 19.3.29  No.18_057 BeBloom要望対応(s-900)  by 松尾み
+'*              : Rev 22.4.4  No.355 【保守対応】営業コメント照会で表示店舗がおかしい不具合(help-7651) by 松尾
 '************************************************************************
     Dim xTenpoArray
     Const IDX_COMMENT_SETTING_1            = 0
@@ -51,12 +52,9 @@ Response.Clear()
         apdateTaishoKikanTo         = apRequestDataMap.GetStr("dateTaishoKikanTo")
         apintCommentInput           = apRequestDataMap.GetInt("intCommentInput", P_CON_COMMENT_EXIST)
         xTenpoArray = Split(apintTenpoIndex, ",")
-        '選択無しが含まれる場合
-        If xTenpoArray(0) = "0" Then
-            If apblnIsTenpo Then
-                '店舗起動の場合は、閲覧店舗のみ
-                apintTenpoIndex             = apRequestDataMap.GetStr("hidAllTenpo")
-            End If
+        If apblnIsTenpo Then
+            '店舗起動の場合は、閲覧店舗のみ
+            apintTenpoIndex             = apRequestDataMap.GetStr("hidAllTenpo")
         End If
     Else
         apintSearchContent          = apRequestDataMap.GetInt("hidSearchContent", P_CON_SEARCH_CONTENT_ITIRAN)

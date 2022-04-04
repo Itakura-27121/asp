@@ -14,6 +14,7 @@ Response.Clear()
 '*  機能概要    : 検索処理時のajax処理(実績項目集計)
 '*  備考        : 
 '*  更新履歴    : Rev 15.1.19 新規作成 by 江崎
+'*              : Rev 22.4.4  No.355 【保守対応】営業コメント照会で表示店舗がおかしい不具合(help-7651) by 松尾
 '************************************************************************
  Dim xTenpoArray
    
@@ -62,12 +63,9 @@ Response.Clear()
         Case P_CON_OUTPUT_KUBUN_TENPO
         '店舗別
             xTenpoArray = Split(apintTenpoIndex, ",")
-            '選択無しが含まれる場合
-            If xTenpoArray(0) = "0" Then
-                If apblnIsTenpo Then
-                    '店舗起動の場合は、閲覧店舗のみ
-                    apintTenpoIndex             = apRequestDataMap.GetStr("hidAllTenpo")
-                End If
+            If apblnIsTenpo Then
+                '店舗起動の場合は、閲覧店舗のみ
+                apintTenpoIndex             = apRequestDataMap.GetStr("hidAllTenpo")
             End If
         'Case P_CON_OUTPUT_KUBUN_KEI
         '総合計
