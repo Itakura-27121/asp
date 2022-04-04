@@ -280,7 +280,7 @@ On error Resume Next
 		xSql = xSql & "     , ''"
 		xSql = xSql & "     , IsNull(S_Žd“ü“`•[HF.“X•ÜCD,S_”„ã“`•[HF.“X•ÜCD)"
 		xSql = xSql & "     , M_“X•Ü.“X•Ü–¼Ì"
-		xSql = xSql & "     , IsNull(S_Žd“ü“`•[HF.¸ŽZŽd“ü“ú,S_”„ã“`•[HF.”„ã“ú)"
+		xSql = xSql & "     , IsNull(S_”„ã“`•[HF.”„ã“ú,S_Žd“ü“`•[HF.¸ŽZŽd“ü“ú)"
 		xSql = xSql & "     , CASE WHEN S_Žd“ü“`•[HF.¸ŽZŽd“ü“ú Is Null THEN '9999/99/99' ELSE IsNull(S_”„ã“`•[HF.”„ã“ú,'9999/99/99') END"
 		xSql = xSql & "     , 0"
 		xSql = xSql & "     , IsNull(S_Žd“ü“`•[HF.Šé‹Æ“`•[”Ô†,S_”„ã“`•[HF.Šé‹Æ“`•[”Ô†)"
@@ -347,7 +347,6 @@ On error Resume Next
 
         xSql = xSql & "           ON S_Žd“ü“`•[HF.Šé‹ÆCD = S_”„ã“`•[HF.Šé‹ÆCD"
         xSql = xSql & "           AND S_Žd“ü“`•[HF.Šé‹Æ“`•[”Ô† = S_”„ã“`•[HF.Šé‹Æ“`•[”Ô†"      
-        xSql = xSql & "           AND S_Žd“ü“`•[HF.¸ŽZŽd“ü“ú = S_”„ã“`•[HF.”„ã“ú"
 
         xSql = xSql & "       LEFT JOIN M_Šé‹ÆŽd“üæ WITH (NOLOCK)  "     
         xSql = xSql & "           ON IsNull(S_Žd“ü“`•[HF.Šé‹ÆCD,S_”„ã“`•[HF.Šé‹ÆCD)  = M_Šé‹ÆŽd“üæ.Šé‹ÆCD "       
@@ -393,7 +392,7 @@ On error Resume Next
 		xSql = xSql & "     , ''"
 		xSql = xSql & "     , IsNull(S_Žd“ü“`•[HF.“X•ÜCD,S_”„ã“`•[HF.“X•ÜCD)"
 		xSql = xSql & "     , M_“X•Ü.“X•Ü–¼Ì"
-		xSql = xSql & "     , IsNull(S_Žd“ü“`•[HF.¸ŽZŽd“ü“ú,S_”„ã“`•[HF.”„ã“ú)"
+		xSql = xSql & "     , IsNull(S_”„ã“`•[HF.”„ã“ú,S_Žd“ü“`•[HF.¸ŽZŽd“ü“ú)"
 		xSql = xSql & "     , CASE WHEN S_Žd“ü“`•[HF.¸ŽZŽd“ü“ú Is Null THEN '9999/99/99' ELSE IsNull(S_”„ã“`•[HF.”„ã“ú,'9999/99/99') END"
 		xSql = xSql & "     , 0"
 		xSql = xSql & "     , IsNull(S_Žd“ü“`•[HF.Šé‹Æ“`•[”Ô†,S_”„ã“`•[HF.Šé‹Æ“`•[”Ô†)"
@@ -460,7 +459,6 @@ On error Resume Next
         xSql = xSql & "        ) AS S_”„ã“`•[HF"
         xSql = xSql & "           ON S_Žd“ü“`•[HF.Šé‹ÆCD = S_”„ã“`•[HF.Šé‹ÆCD"
         xSql = xSql & "           AND S_Žd“ü“`•[HF.Šé‹Æ“`•[”Ô† = S_”„ã“`•[HF.Šé‹Æ“`•[”Ô†"      
-        xSql = xSql & "           AND S_Žd“ü“`•[HF.¸ŽZŽd“ü“ú = S_”„ã“`•[HF.”„ã“ú"
     
         xSql = xSql & "       LEFT JOIN M_Šé‹ÆŽd“üæ WITH (NOLOCK)  "     
         xSql = xSql & "           ON IsNull(S_Žd“ü“`•[HF.Šé‹ÆCD,S_”„ã“`•[HF.Šé‹ÆCD)  = M_Šé‹ÆŽd“üæ.Šé‹ÆCD "       
@@ -525,14 +523,12 @@ On error Resume Next
 '*********************************** add-start Ver002 By —é–Ø ‹àŠz•\Ž¦‹æ•ª‚ÌØ‘Ö‹@”\’Ç‰Á
 	If CStr(Request("rdoDispMoneyKbn")) = "1" Then
 		'“X•Ü’P‰¿•\Ž¦‚Ìê‡AŽg—p‚·‚é—ñ–¼‚ð“X•Ü’P‰¿‚Ì‚à‚Ì‚É•ÏX
-		xSql = Replace(xSql, "HF.“`•[‡Œv‹àŠz", "HF.“X•Ü“`•[‡Œv‹àŠz")
-		xSql = Replace(xSql, "HF.“`•[ŠOÅÁ”ïÅ‹àŠz", "HF.“X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz")
-		xSql = Replace(xSql, "MF.Žd“ü’P‰¿", "MF.“X•ÜŽd“ü’P‰¿")
-		xSql = Replace(xSql, "MF.Žd“ü‹àŠz", "MF.“X•ÜŽd“ü‹àŠz")
-		xSql = Replace(xSql, "MF.”„ã’P‰¿", "MF.“X•Ü”„ã’P‰¿")
-		xSql = Replace(xSql, "MF.”„ã‹àŠz", "MF.“X•Ü”„ã‹àŠz")
-		xSql = Replace(xSql, "“`•[HF.“`•[‹àŠz_“àÅž"      , "“`•[HF.“X•Ü“`•[‹àŠz_“àÅž")
-		xSql = Replace(xSql, "“`•[HF.“`•[‹àŠz_ŠOÅÁ”ïÅ"  , "“`•[HF.“X•Ü“`•[‹àŠz_ŠOÅÁ”ïÅ")
+		xSql = Replace(xSql, "“`•[MF.Žd“ü’P‰¿", "“`•[MF.“X•ÜŽd“ü’P‰¿")
+		xSql = Replace(xSql, "“`•[MF.Žd“ü‹àŠz", "“`•[MF.“X•ÜŽd“ü‹àŠz")
+		xSql = Replace(xSql, "“`•[MF.”„ã’P‰¿", "“`•[MF.“X•Ü”„ã’P‰¿")
+    	xSql = Replace(xSql, "“`•[MF.”„ã‹àŠz", "“`•[MF.“X•Ü”„ã‹àŠz")
+    	xSql = Replace(xSql, "“`•[HF.“`•[‹àŠz_“àÅž"      , "“`•[HF.“X•Ü“`•[‹àŠz_“àÅž")      '“`•[‡Œv‹àŠz
+		xSql = Replace(xSql, "“`•[HF.“`•[‹àŠz_ŠOÅÁ”ïÅ"  , "“`•[HF.“X•Ü“`•[‹àŠz_ŠOÅÁ”ïÅ")  '“`•[ŠOÅÁ”ïÅ‹àŠz
 		xSql = Replace(xSql, "“`•[HF.“`•[‹àŠz_Å”²"        , "“`•[HF.“X•Ü“`•[‹àŠz_Å”²")
 		xSql = Replace(xSql, "“`•[HF.“`•[‹àŠz_Á”ïÅ"      , "“`•[HF.“X•Ü“`•[‹àŠz_Á”ïÅ")
 	End If
