@@ -52,7 +52,7 @@ Sub asMain()
 		<FRAME name="fraCommandPop" scrolling="no" src="pop_command.asp" marginheight="5px" marginwidth="5px">
 	</FRAMESET>
 	<!--明細部分のファイル指定(下)-->
-	<FRAME name="fraMeisaiPop" scrolling="no" src="../null.asp" marginheight="5px" marginwidth="5px">
+	<FRAME name="fraMeisaiPop" scrolling="auto" src="../null.asp" marginheight="5px" marginwidth="5px">
 </FRAMESET>
 
 <!--フレームが使用できないブラウザでの処理-->
