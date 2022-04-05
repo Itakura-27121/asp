@@ -120,7 +120,7 @@ Sub asCreateDownloadResponse()
     'HTTPレスポンスの生成
     Response.Clear()
     Response.ContentType = "application/octet-stream"
-    Response.AddHeader "Content-disposition", "attachment; filename=""" & apstrFileName & """"
+    Response.AddHeader "Content-disposition", "attachment; filename=" & apstrFileName 
 
     'ファイルデータをバイナリで読み込み
     xBinaryData = objBASP.BinaryRead(apstrFilePath)
