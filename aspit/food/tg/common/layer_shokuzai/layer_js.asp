@@ -539,6 +539,8 @@ function afAjax_ReloadSyokuzaiSearchMeisai() {
     var xDataMap = {  
                       strFurikaeMotoTenpoCd		        : $("#" + "<% cwStr(vMotoTenpo) %>").val()
                     , strFurikaeMotoBumonCd		        : $("#" + "<% cwStr(vMotoBumon) %>").val()
+                    , strFurikaeSakiTenpoCd		        : $("#" + "<% cwStr(vSakiTenpo) %>").val()
+                    , strFurikaeSakiBumonCd		        : $("#" + "<% cwStr(vSakiBumon) %>").val()
                     , strFurikaebi				        : xstrFurikaebi
                     , strFurikaeYM				        : xstrFurikaeYM
                     
@@ -732,6 +734,8 @@ function asPageMove(vObj) {
     var xDataMap = {  
                       strFurikaeMotoTenpoCd  : $("#" + "<% = vMotoTenpo %>").val()
                     , strFurikaeMotoBumonCd  : $("#" + "<% = vMotoBumon %>").val() //’Ç‰Á
+                    , strFurikaeSakiTenpoCd  : $("#" + "<% = vSakiTenpo %>").val()
+                    , strFurikaeSakiBumonCd  : $("#" + "<% = vSakiBumon %>").val()
                     , strFurikaebi           : xstrFurikaebi
                     
                     , shokuzaiCd_kbn         : $("#idSearchShokuzaiKubun").val()
