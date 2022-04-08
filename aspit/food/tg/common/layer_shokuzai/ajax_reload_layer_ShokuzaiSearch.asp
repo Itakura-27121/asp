@@ -39,6 +39,7 @@
 '*              : Rev 15.8.5   ページ遷移時、検索条件で指定の値が無効になる不具合対応 by 高木
 '*              : Rev 15.10.21 No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*				: Rev 16.3.2   No.15_068 配送部門の振替伝票制御 by 江崎
+'*				: Rev 22.4.8   No.224 在庫棚卸管理システムにおける本部単価関連項目の表示改修（s-1098）by 横尾
 '************************************************************************
 
 '**************************************************************
@@ -60,6 +61,10 @@
 	Const G_CON_MEISAI_SYOKUZAI_VALUES		= 2	'-- 複数指定
 	Const G_CON_MEISAI_SYOKUZAI_FRONTMATCH	= 3	'-- 前方一致
 	Const G_CON_MEISAI_SYOKUZAI_FANGE		= 4	'-- 範囲指定
+
+    '-- M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ
+    Const G_CON_FURIKAE_HONBUTANKA_HYOUJI_NOT_SEIGYO = 0  '本部単価の表示制御無し　
+    Const G_CON_FURIKAE_HONBUTANKA_HYOUJI_SEIGYO     = 1  '本部単価の表示制御有り
 
 	Dim objBASP
 	Dim xIdx
@@ -221,9 +226,8 @@ Sub asMain()
 	' 振替機能本部単価表示制御済の単価を表示させるかどうかを判断する　
 	' 振替元店舗を基準に単価を表示させていたが、振替元が本部⇒振替先が店舗だった場合に、店舗に本部単価が表示されていた為
 	'----------------------------------------------	
-    If cint(afGetGenkoFurikaeTankaHyoujiFlg())=0 Then
+    If cint(afGetFurikaeHonbuTankaHyoujiFlg())=G_CON_FURIKAE_HONBUTANKA_HYOUJI_SEIGYO Then
 
-    Else
         afGetTenpoFCKbn()
                 
         '----------------------------------------------
@@ -258,7 +262,7 @@ Sub asMain()
 	xSql = xSql & " ,CASE WHEN [SYOKUZAI].発注配送部門CD = 0 THEN CASE WHEN [SYOKUZAI].半製品区分=1 THEN [M_振替単位].[単位名称] ELSE [M_単位].[単位名称] END ELSE [M_振替単位].[単位名称] END "
 	xSql = xSql & " ,IsNull( WTS_振替伝票MF_食材.行番号,0) 選択済フラグ"
 	' FROM 
-    If cint(afGetGenkoFurikaeTankaHyoujiFlg())=0 Then
+    If cint(afGetFurikaeHonbuTankaHyoujiFlg())=G_CON_FURIKAE_HONBUTANKA_HYOUJI_NOT_SEIGYO Then
         xSql = xSql & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS SYOKUZAI "
     Else
     	xSql = xSql & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(xlngLogonKigyoCd,xlngTenpoCd,xObjArgument) & ") AS SYOKUZAI "
@@ -602,9 +606,9 @@ End Function
 
 <%
 
-Function afGetGenkoFurikaeTankaHyoujiFlg()
+Function afGetFurikaeHonbuTankaHyoujiFlg()
 '************************************************************************
-'*  関数名      : Function afGetGenkoFurikaeTankaHyoujiFlg
+'*  関数名      : Function afGetFurikaeHonbuTankaHyoujiFlg
 '*  機能概要    : M_在庫コントロール.振替機能本部単価表示制御ﾌﾗｸﾞを取得
 '*  引数        : 
 '*  戻り値      : 
@@ -629,12 +633,12 @@ Function afGetGenkoFurikaeTankaHyoujiFlg()
 	xSql = xSql & " WHERE [M_在庫ｺﾝﾄﾛｰﾙ].[企業CD] = ?"
 	Call xParameterList.AddNumeric(xlngLogonKigyoCd, 8, 0)
 
-    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "afGetGenkoFurikaeTankaHyoujiFlg(ajax_reload_layer_ShokuzaiSearch.asp)", "layer_shokuzai", False)
+    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "afGetFurikaeHonbuTankaHyoujiFlg(ajax_reload_layer_ShokuzaiSearch.asp)", "layer_shokuzai", False)
     Select Case xResultCode
     Case SQL_SUCCESS
-		afGetGenkoFurikaeTankaHyoujiFlg = xTempTbl(0,0) 
+		afGetFurikaeHonbuTankaHyoujiFlg = xTempTbl(0,0) 
     Case SQL_DATA_NONE
-	    Call csOutputSqlLogError_Param("afGetGenkoFurikaeTankaHyoujiFlg(ajax_reload_layer_ShokuzaiSearch.asp):SQL_DATA_NONE", xSql, xParameterList)
+	    Call csOutputSqlLogError_Param("afGetFurikaeHonbuTankaHyoujiFlg(ajax_reload_layer_ShokuzaiSearch.asp):SQL_DATA_NONE", xSql, xParameterList)
         xintResult = P_CON_MEISAI_KENSAKU_ERROR
         Set xParameterList = New ParameterList
         Exit Function
@@ -679,7 +683,7 @@ Function afGetTenpoFCKbn()
 	
     xSql = "SELECT "
 	xSql = xSql & " [M_店舗].[店舗区分],[M_店舗].[FC区分]"
-	xSql = xSql & " FROM [M_店舗]"
+	xSql = xSql & " FROM [M_店舗] WITH(NOLOCK)"
 	xSql = xSql & " WHERE [M_店舗].[企業CD] = ?"
 	Call xParameterList.AddNumeric(xlngLogonKigyoCd, 8, 0)
     xSql = xSql & " AND [M_店舗].[店舗CD] IN (?,?)"
@@ -691,9 +695,7 @@ Function afGetTenpoFCKbn()
     xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "afGetTenpoFCKbn(ajax_reload_layer_ShokuzaiSearch.asp)", "layer_shokuzai", False)
     Select Case xResultCode
     Case SQL_SUCCESS
-            
-   ' call csWriteErrorLog("ajax_reload_layer_ShokuzaiSearch.asp","振替元店舗CD★" & xstrFurikaeMotoTenpoCd & "振替先店舗CD★" & xstrFurikaeSakiTenpoCd )
-    
+                
         If cint(xstrFurikaeMotoTenpoCd) <= cint(xstrFurikaeSakiTenpoCd) Then
             If cint(xstrFurikaeMotoTenpoCd) = cint(xstrFurikaeSakiTenpoCd) Then
                 xstrFurikaeMotoTenpoKbn = xTempTbl(0,0) 
@@ -712,7 +714,6 @@ Function afGetTenpoFCKbn()
             xstrFurikaeMotoTenpoFCKbn = xTempTbl(1,1) 
             xstrFurikaeSakiTenpoFCKbn = xTempTbl(0,1)  
         End If
-        'TODO
 
     Case SQL_DATA_NONE
 	    Call csOutputSqlLogError_Param("afGetTenpoFCKbn(ajax_reload_layer_ShokuzaiSearch.asp):SQL_DATA_NONE", xSql, xParameterList)
