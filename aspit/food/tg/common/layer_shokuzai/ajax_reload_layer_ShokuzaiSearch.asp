@@ -218,14 +218,14 @@ Sub asMain()
 	End If
 
     '----------------------------------------------
-	' 現行の単価表示方法(振替元店舗の使用単価) または改修後の単価表示方法(振替先店舗の使用単価)を表示させるかを判断する
+	' 振替機能本部単価表示制御済の単価を表示させるかどうかを判断する　
+	' 振替元店舗を基準に単価を表示させていたが、振替元が本部⇒振替先が店舗だった場合に、店舗に本部単価が表示されていた為
 	'----------------------------------------------	
-    If cint(afGetGenkoFurikaeTankaHyoujiFlg())=1 Then
-        afGetTenpoFCKbn()
-        'call csWriteErrorLog("ajax_reload_layer_ShokuzaiSearch.asp","振替元店舗区分★" & xstrFurikaeMotoTenpoKbn & "振替元店舗FC区分★" & xstrFurikaeMotoTenpoFCKbn)
-        'call csWriteErrorLog("ajax_reload_layer_ShokuzaiSearch.asp","振替先店舗区分★" & xstrFurikaeSakiTenpoKbn & "振替先店舗FC区分★" & xstrFurikaeSakiTenpoFCKbn)
+    If cint(afGetGenkoFurikaeTankaHyoujiFlg())=0 Then
 
-        
+    Else
+        afGetTenpoFCKbn()
+                
         '----------------------------------------------
 	    ' 振替元店舗 または 振替先店舗の単価どちらを利用するか判断する
 	    '----------------------------------------------	
@@ -241,8 +241,6 @@ Sub asMain()
         Else
             xlngTenpoCd = xstrFurikaeSakiTenpoCd
         End If
-
- 
 
     
     End If
@@ -260,7 +258,11 @@ Sub asMain()
 	xSql = xSql & " ,CASE WHEN [SYOKUZAI].発注配送部門CD = 0 THEN CASE WHEN [SYOKUZAI].半製品区分=1 THEN [M_振替単位].[単位名称] ELSE [M_単位].[単位名称] END ELSE [M_振替単位].[単位名称] END "
 	xSql = xSql & " ,IsNull( WTS_振替伝票MF_食材.行番号,0) 選択済フラグ"
 	' FROM 
-	xSql = xSql & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(xlngLogonKigyoCd,xlngTenpoCd,xObjArgument) & ") AS SYOKUZAI "
+    If cint(afGetGenkoFurikaeTankaHyoujiFlg())=0 Then
+        xSql = xSql & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS SYOKUZAI "
+    Else
+    	xSql = xSql & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(xlngLogonKigyoCd,xlngTenpoCd,xObjArgument) & ") AS SYOKUZAI "
+    End If
 	xSql = xSql & " LEFT JOIN M_単位"
 	xSql = xSql &   " ON SYOKUZAI.単価単位 = M_単位.単位CD " 
 	xSql = xSql & " LEFT JOIN M_単位 AS M_振替単位"
@@ -623,7 +625,7 @@ Function afGetGenkoFurikaeTankaHyoujiFlg()
 	
     xSql = "SELECT "
 	xSql = xSql & "  [M_在庫ｺﾝﾄﾛｰﾙ].[振替機能本部単価表示制御ﾌﾗｸﾞ]"
-	xSql = xSql & " FROM [M_在庫ｺﾝﾄﾛｰﾙ]"
+	xSql = xSql & " FROM [M_在庫ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
 	xSql = xSql & " WHERE [M_在庫ｺﾝﾄﾛｰﾙ].[企業CD] = ?"
 	Call xParameterList.AddNumeric(xlngLogonKigyoCd, 8, 0)
 
