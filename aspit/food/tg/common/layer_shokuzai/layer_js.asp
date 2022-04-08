@@ -21,6 +21,7 @@ Sub csCreateJavascriptHtml_ShokuzaiSearchLayer(ByVal vMotoTenpo, ByVal vSakiTenp
 '*              : Rev 15.8.5   ページ遷移時、検索条件で指定の値が無効になる不具合対応 by 高木
 '*				: Rev 16.3.2   No.15_068 配送部門の振替伝票制御 by 江崎
 '*              : Rev 20.10.1  No.191 help-5956 振替伝票のマイナス数量・単価入力を不可とする対応 by 西野
+'*				: Rev 22.4.8   No.224 在庫棚卸管理システムにおける本部単価関連項目の表示改修（s-1098）by 横尾
 '************************************************************************
 %>
 
@@ -539,6 +540,8 @@ function afAjax_ReloadSyokuzaiSearchMeisai() {
     var xDataMap = {  
                       strFurikaeMotoTenpoCd		        : $("#" + "<% cwStr(vMotoTenpo) %>").val()
                     , strFurikaeMotoBumonCd		        : $("#" + "<% cwStr(vMotoBumon) %>").val()
+                    , strFurikaeSakiTenpoCd		        : $("#" + "<% cwStr(vSakiTenpo) %>").val()
+                    , strFurikaeSakiBumonCd		        : $("#" + "<% cwStr(vSakiBumon) %>").val()
                     , strFurikaebi				        : xstrFurikaebi
                     , strFurikaeYM				        : xstrFurikaeYM
                     
@@ -732,6 +735,8 @@ function asPageMove(vObj) {
     var xDataMap = {  
                       strFurikaeMotoTenpoCd  : $("#" + "<% = vMotoTenpo %>").val()
                     , strFurikaeMotoBumonCd  : $("#" + "<% = vMotoBumon %>").val() //追加
+                    , strFurikaeSakiTenpoCd  : $("#" + "<% = vSakiTenpo %>").val()
+                    , strFurikaeSakiBumonCd  : $("#" + "<% = vSakiBumon %>").val()
                     , strFurikaebi           : xstrFurikaebi
                     
                     , shokuzaiCd_kbn         : $("#idSearchShokuzaiKubun").val()
