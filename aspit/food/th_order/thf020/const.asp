@@ -19,6 +19,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.5.24  No.18_015 ŒyŒ¸Å—¦‘Î‰(s-57) - ‡Aó”­’F“ü—Í‹@”\ by ‹g‘º‚İ
 '*              : Rev 21.9.3   No.261 ”­’x‰‡‹@”\‚Ì‹­‰»is-1122j by —é–Ø
 '*              : Rev 22.2.1   No.247 ASPIT”­’”ƒŠ|E‹Î‘ÓEƒVƒtƒg‹@”\‚Ìƒ}ƒ‹ƒ`ƒuƒ‰ƒEƒU‘Î‰i—Dæ“xF‚jis-1114jENo21&23 by ‹g‘º
+'*              : Rev 22.4.7   No.321 ”­’x‰‡‹@”\‚Ì‹­‰»is-1149j by ìã
 '************************************************************************
 
 'y‰æ–Ê•ÊŒÅ—Lî•ñ‚ÌSpecificInfoƒIƒuƒWƒFƒNƒgz
@@ -80,6 +81,7 @@ Dim apintHatchuTanaoroshiDifDayCnt_Fact         '”­’’I‰µ·ˆÙ“ú”iÀÛ‚Ì·ˆÙ“ú
 Dim apintHatchuSupportCompositeKubun            '”­’x‰‡•¡‡İ’è‹æ•ªi0:—˜—p‚µ‚È‚¢A1:—˜—p‚·‚éj
 Dim apintHatchuSupportCalculateKubun            '”­’x‰‡ŒvZ‹æ•ªi0:’I‰µ”QÆA1:İŒÉ”QÆj
 Dim apintHatchuSupportFloorFlag                 '”­’x‰‡•û®_”­’“_”­’•û®_¬”ˆÈ‰ºØãƒtƒ‰ƒOi0:¬”ˆÈ‰º‚QˆÊ‚ğØã‚°A1:¬”ˆÈ‰º‚PˆÊ‚ğØã‚°j
+Dim apintHatchuSupportYouhiKubun                '”­’x‰‡•û®_”­’“_”­’•û®_”­’—v”Û”»’è‹æ•ªi1F¬””­’‚µ‚È‚¢HŞ‚Í—˜_İŒÉ”‚Ì¬”‘æ‚PˆÊˆÈ‰º‚ğØÌ‚ÄA2F—˜_İŒÉ”‚Ì¬”‘æ‚QˆÊˆÈ‰º‚ğØÌ‚Äj
 
 
 'y“X•Ü‹æ•ªz

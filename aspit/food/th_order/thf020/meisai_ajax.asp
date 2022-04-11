@@ -56,6 +56,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 21.9.3   No.261 発注支援機能の強化（s-1122） by 鈴木
 '*              : Rev 21.12.9  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '*              : Rev 22.2.18  No.318 レスポンス改善対応（s-1144） by 西野
+'*              : Rev 22.4.7   No.321 発注支援機能の強化（s-1149） by 川上
 '************************************************************************
 	'■変数宣言
 	Dim apProcessingResult	                                    '処理結果(P_CON_AJAX_RESULT_～～が格納される)
@@ -160,6 +161,7 @@ Response.Charset = "Shift_JIS"
     apintHatchuSupportCompositeKubun = cfRequestToCLng("intHatchuSupportCompositeKubun", 0)
     apintHatchuSupportCalculateKubun = cfRequestToCLng("intHatchuSupportCalculateKubun", 0)
     apintHatchuSupportFloorFlag = cfRequestToCLng("intHatchuSupportFloorFlag", 1)
+    apintHatchuSupportYouhiKubun = cfRequestToCLng("intHatchuSupportYouhiKubun", 1)
     apstrTanaoroshiDate = cfRequestToCStr("strTanaoroshiDate")
     apstrUriageShukkoDate = cfRequestToCStr("strUriageShukkoDate")
     apintHatchuAmountPatternKubun = cfRequestToCLng("intHatchuAmountPatternKubun", P_CON_HATCHU_AMOUNT_PATTERN_KUBUN_NONE) 
@@ -2595,10 +2597,14 @@ Function afUpdateHatchuSupportColumn()
     If apintHatchuSupportFloorFlag = 1 Then
         xSql = xSql & "      , FLOOR(TMP_在庫.[理論在庫数]) AS 理論在庫数 "
     Else
-        xSql = xSql & "      , CASE WHEN IsNull(小数発注, 0) = 1 "
-        xSql = xSql & "             THEN [dbo].[fn_金額計算_小数端数処理](TMP_在庫.[理論在庫数], 2, 0) "
-        xSql = xSql & "             ELSE FLOOR(TMP_在庫.[理論在庫数]) "
-        xSql = xSql & "         END AS 理論在庫数 "
+        If apintHatchuSupportYouhiKubun = 2 Then
+            xSql = xSql & "      , [dbo].[fn_金額計算_小数端数処理](TMP_在庫.[理論在庫数], 2, 0) AS 理論在庫数 "
+        Else
+            xSql = xSql & "      , CASE WHEN IsNull(小数発注, 0) = 1 "
+            xSql = xSql & "             THEN [dbo].[fn_金額計算_小数端数処理](TMP_在庫.[理論在庫数], 2, 0) "
+            xSql = xSql & "             ELSE FLOOR(TMP_在庫.[理論在庫数]) "
+            xSql = xSql & "         END AS 理論在庫数 "
+        End If
     End If
     
     xSql = xSql & "    FROM [WH_発注入力更新2014] AS TMP_発注入力 WITH(NOLOCK)"

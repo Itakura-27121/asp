@@ -27,6 +27,7 @@ Sub asInitialize_Meisai()
 '*              : Rev 17.4.24  No.17_010 【タイムアウト・内部エラー改善①、③】エラー改善を実施 by 吉村
 '*              : Rev 19.6.18  No.19_007  イートアンド新受発注対応 by 松尾
 '*              : Rev 21.9.3   No.261 発注支援機能の強化（s-1122） by 鈴木
+'*              : Rev 22.4.7   No.321 発注支援機能の強化（s-1149） by 川上
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -904,6 +905,7 @@ Function afGetHatchuSupportFlag()
     xSql = xSql & "      ,[発注支援複合設定区分] "
     xSql = xSql & "      ,[発注支援計算区分] "
     xSql = xSql & "      ,[発注支援方式_発注点発注方式_小数以下切上フラグ] "
+    xSql = xSql & "      ,[発注支援方式_発注点発注方式_発注要否判定区分] "
     xSql = xSql & "  FROM [M_発注ｺﾝﾄﾛｰﾙ]"
     xSql = xSql & " WHERE [M_発注ｺﾝﾄﾛｰﾙ].[企業CD] = ?"
     
@@ -916,6 +918,7 @@ Function afGetHatchuSupportFlag()
         apintHatchuSupportCompositeKubun = CInt(xTmpArr(1, 0))
         apintHatchuSupportCalculateKubun = CInt(xTmpArr(2, 0))
         apintHatchuSupportFloorFlag      = CInt(xTmpArr(3, 0))
+        apintHatchuSupportYouhiKubun     = CInt(xTmpArr(4, 0))
         If Not apUseHatchuSupportFlag Then
             Set xParameterList = Nothing
             afGetHatchuSupportFlag = True
