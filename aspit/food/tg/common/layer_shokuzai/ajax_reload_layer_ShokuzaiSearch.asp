@@ -228,25 +228,24 @@ Sub asMain()
 	'----------------------------------------------	
     If cint(afGetFurikaeHonbuTankaHyoujiFlg())=G_CON_FURIKAE_HONBUTANKA_HYOUJI_SEIGYO Then
 
-        afGetTenpoFCKbn()
-                
+
         '----------------------------------------------
 	    ' U‘ÖŒ³“X•Ü ‚Ü‚½‚Í U‘Öæ“X•Ü‚Ì’P‰¿‚Ç‚¿‚ç‚ğ—˜—p‚·‚é‚©”»’f‚·‚é
-	    '----------------------------------------------	
+	    '----------------------------------------------	    
+        afGetTenpoFCKbn xstrFurikaeMotoTenpoCd,1
+        afGetTenpoFCKbn xstrFurikaeSakiTenpoCd,2
+                
         'U‘ÖŒ³‚ª“X•Ü’P‰¿‚ğ—˜—p ¦“X•Ü‹æ•ª <> 1(–{•”) ‚©‚Â FC‹æ•ª = 1(“X•Ü’P‰¿‚ğ—˜—p‚·‚é)
         If cint(xstrFurikaeMotoTenpoKbn) <> 1 And cint(xstrFurikaeMotoTenpoFCKbn) = 1 Then
             xlngTenpoCd = xstrFurikaeMotoTenpoCd
-        Else
-            xlngTenpoCd = xstrFurikaeSakiTenpoCd
-        End If
+        
         'U‘ÖŒ³AU‘Öæ‹¤‚É–{•”’P‰¿‚ğ—˜—p ¦“X•Ü‹æ•ª = 1(–{•”) ‚Ü‚½‚Í FC‹æ•ª = 0(“X•Ü’P‰¿‚ğ—˜—p‚µ‚È‚¢)	
-        If (cint(xstrFurikaeMotoTenpoKbn) = 1 Or cint(xstrFurikaeMotoTenpoFCKbn) = 0) And (cint(xstrFurikaeSakiTenpoKbn) = 1 Or cint(xstrFurikaeSakiTenpoFCKbn) = 0) Then
+        ElseIf (cint(xstrFurikaeMotoTenpoKbn) = 1 Or cint(xstrFurikaeMotoTenpoFCKbn) = 0) And (cint(xstrFurikaeSakiTenpoKbn) = 1 Or cint(xstrFurikaeSakiTenpoFCKbn) = 0) Then
             xlngTenpoCd = xstrFurikaeMotoTenpoCd
         Else
             xlngTenpoCd = xstrFurikaeSakiTenpoCd
         End If
 
-    
     End If
 
 	xSql = ""	
@@ -639,12 +638,12 @@ Function afGetFurikaeHonbuTankaHyoujiFlg()
 		afGetFurikaeHonbuTankaHyoujiFlg = xTempTbl(0,0) 
     Case SQL_DATA_NONE
 	    Call csOutputSqlLogError_Param("afGetFurikaeHonbuTankaHyoujiFlg(ajax_reload_layer_ShokuzaiSearch.asp):SQL_DATA_NONE", xSql, xParameterList)
-        xintResult = P_CON_MEISAI_KENSAKU_ERROR
+        xintResult = G_CON_RESULT_CODE_NG
         Set xParameterList = New ParameterList
         Exit Function
     Case Else
         'SQL_NG
-        xintResult = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, P_CON_MEISAI_KENSAKU_ERROR)
+        xintResult = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
         Set xParameterList = New ParameterList
         Exit Function
     End Select
@@ -660,11 +659,12 @@ End Function
  
 <%
 
-Function afGetTenpoFCKbn()
+Function afGetTenpoFCKbn(ByVal xTenpoCd, ByVal xMotoSaki)
 '************************************************************************
 '*  ŠÖ”–¼      : Function afGetTenpoFCKbn
 '*  ‹@”\ŠT—v    : U‘ÖŒ³EU‘Öæ‚Ì“X•Ü‚Ì“X•Ü‹æ•ªAFC‹æ•ª(“X•Ü’P‰¿‚Ìg—p—L–³)‚ğæ“¾
-'*  ˆø”        : 
+'*  ˆø”        : ByVal xTenpoCd  :  “X•ÜCD
+'*		        : ByVal xMotoSaki :  1FU‘ÖŒ³A2FU‘Öæ
 '*  –ß‚è’l      : 
 '*  ”õl        :
 '*  XV—š—ğ	: Rev 22.4.7 V‹Kì¬ by ‰¡”ö
@@ -685,34 +685,21 @@ Function afGetTenpoFCKbn()
 	xSql = xSql & " [M_“X•Ü].[“X•Ü‹æ•ª],[M_“X•Ü].[FC‹æ•ª]"
 	xSql = xSql & " FROM [M_“X•Ü] WITH(NOLOCK)"
 	xSql = xSql & " WHERE [M_“X•Ü].[Šé‹ÆCD] = ?"
-	Call xParameterList.AddNumeric(xlngLogonKigyoCd, 8, 0)
-    xSql = xSql & " AND [M_“X•Ü].[“X•ÜCD] IN (?,?)"
-   Call xParameterList.AddNumeric(xstrFurikaeMotoTenpoCd, 4, 0)  'U‘ÖŒ³“X•ÜCD
-   Call xParameterList.AddNumeric(xstrFurikaeSakiTenpoCd, 4, 0)  'U‘Öæ“X•ÜCD
-    xSql = xSql & " ORDER BY [M_“X•Ü].[“X•ÜCD] ASC"
+	Call xParameterList.AddNumeric(xlngLogonKigyoCd, 8, 0) 'Šé‹ÆCD
+    xSql = xSql & " AND [M_“X•Ü].[“X•ÜCD] IN (?)"
+   Call xParameterList.AddNumeric(xTenpoCd, 4, 0)          '“X•ÜCD
 
 
     xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "afGetTenpoFCKbn(ajax_reload_layer_ShokuzaiSearch.asp)", "layer_shokuzai", False)
     Select Case xResultCode
     Case SQL_SUCCESS
                 
-        If cint(xstrFurikaeMotoTenpoCd) <= cint(xstrFurikaeSakiTenpoCd) Then
-            If cint(xstrFurikaeMotoTenpoCd) = cint(xstrFurikaeSakiTenpoCd) Then
-                xstrFurikaeMotoTenpoKbn = xTempTbl(0,0) 
-    	        xstrFurikaeSakiTenpoKbn = xTempTbl(0,0) 
-                xstrFurikaeMotoTenpoFCKbn = xstrFurikaeMotoTenpoKbn
-                xstrFurikaeSakiTenpoFCKbn = xstrFurikaeSakiTenpoKbn 
-            Else
-		        xstrFurikaeMotoTenpoKbn = xTempTbl(0,0) 
-    	        xstrFurikaeSakiTenpoKbn = xTempTbl(1,0) 
-                xstrFurikaeMotoTenpoFCKbn = xTempTbl(0,1) 
-                xstrFurikaeSakiTenpoFCKbn = xTempTbl(1,1)
-            End If 
+        If xMotoSaki=1 Then
+            xstrFurikaeMotoTenpoKbn = xTempTbl(0,0) 
+            xstrFurikaeMotoTenpoFCKbn = xTempTbl(1,0)
         Else
-            xstrFurikaeMotoTenpoKbn = xTempTbl(1,0) 
-    	    xstrFurikaeSakiTenpoKbn = xTempTbl(0,0)
-            xstrFurikaeMotoTenpoFCKbn = xTempTbl(1,1) 
-            xstrFurikaeSakiTenpoFCKbn = xTempTbl(0,1)  
+    	    xstrFurikaeSakiTenpoKbn = xTempTbl(0,0) 
+            xstrFurikaeSakiTenpoFCKbn = xTempTbl(1,0)  
         End If
 
     Case SQL_DATA_NONE
