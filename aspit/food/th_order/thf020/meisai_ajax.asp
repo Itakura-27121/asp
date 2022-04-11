@@ -2535,7 +2535,8 @@ Function afUpdateHatchuSupportColumn()
     Dim xTempCnt
     Dim xIdx
     Dim xResultCode
-    Dim xCalculateColName
+    Dim xCalculateColName_1
+    Dim xCalculateColName_2
     Dim xCalculateSqlParts
     Dim xHatchuSoteibi
     xHatchuSoteibi = cfFormatDateYMD(Request("strHatchuSoteibi"))
@@ -2551,14 +2552,12 @@ Function afUpdateHatchuSupportColumn()
     xSql = xSql & "UPDATE [WH_発注入力更新2014] "
     xSql = xSql & "SET"
     '自動計算分
-    xCalculateColName = cfIIf(apintHatchuSupportCalculateKubun = 1, "wk_自動計算.[理論在庫数]", "wk_自動計算.[棚卸数]")
+    xCalculateColName_1 = cfIIf(apintHatchuSupportCalculateKubun = 1, "wk_自動計算.[理論在庫数_発注要否判定用]", "wk_自動計算.[棚卸数]")
+    xCalculateColName_2 = cfIIf(apintHatchuSupportCalculateKubun = 1, "wk_自動計算.[理論在庫数_発注数計算用]", "wk_自動計算.[棚卸数]")
     xSql = xSql & "   [WH_発注入力更新2014].[自動計算分] = CASE "
-    xSql = xSql & "    WHEN Wk_自動計算.[発注点] >= " & xCalculateColName & " "
+    xSql = xSql & "    WHEN Wk_自動計算.[発注点] >= " & xCalculateColName_1 & " "
     xSql = xSql & "    THEN CASE WHEN Wk_自動計算.[発注支援計算方法] = 3 Or Wk_自動計算.[発注支援計算方法] = 6 "
-    xSql = xSql & "              THEN CASE WHEN IsNull(小数発注, 0) = 1 "
-    xSql = xSql & "                        THEN Wk_自動計算.[適正在庫数] - " & xCalculateColName & " "
-    xSql = xSql & "                        ELSE Wk_自動計算.[適正在庫数] - FLOOR(" & xCalculateColName & ") "
-    xSql = xSql & "                        END"
+    xSql = xSql & "              THEN Wk_自動計算.[適正在庫数] - " & xCalculateColName_2 & " "
     xSql = xSql & "              WHEN Wk_自動計算.[発注支援計算方法] = 4 "
     xSql = xSql & "              THEN Wk_自動計算.[定量数] "
     xSql = xSql & "              ELSE 0 "
@@ -2584,7 +2583,7 @@ Function afUpdateHatchuSupportColumn()
     '定量数
     xSql = xSql & "  ,[WH_発注入力更新2014].[定量数] = Wk_自動計算.[定量数] "
     '発注当日理論在庫
-    xSql = xSql & "  ,[WH_発注入力更新2014].[発注当日理論在庫] = wk_自動計算.[理論在庫数] "
+    xSql = xSql & "  ,[WH_発注入力更新2014].[発注当日理論在庫] = wk_自動計算.[理論在庫数_発注要否判定用] "
     
     xSql = xSql & "FROM [WH_発注入力更新2014] "
     '===Wk_自動計算===
@@ -2598,16 +2597,21 @@ Function afUpdateHatchuSupportColumn()
     xSql = xSql & "      , IsNull(TMP_食材管理設定.[発注定量], 0) AS 定量数"
     xSql = xSql & "      , TMP_棚卸.[棚卸数] "
     If apintHatchuSupportFloorFlag = 1 Then
-        xSql = xSql & "      , FLOOR(TMP_在庫.[理論在庫数]) AS 理論在庫数 "
+        xSql = xSql & "      , FLOOR(TMP_在庫.[理論在庫数]) AS 理論在庫数_発注要否判定用 "
+        xSql = xSql & "      , FLOOR(TMP_在庫.[理論在庫数]) AS 理論在庫数_発注数計算用 "
     Else
         If apintHatchuSupportYouhiKubun = 2 Then
-            xSql = xSql & "      , [dbo].[fn_金額計算_小数端数処理](TMP_在庫.[理論在庫数], 2, 0) AS 理論在庫数 "
+            xSql = xSql & "      , [dbo].[fn_金額計算_小数端数処理](TMP_在庫.[理論在庫数], 2, 0) AS 理論在庫数_発注要否判定用 "
         Else
             xSql = xSql & "      , CASE WHEN IsNull(小数発注, 0) = 1 "
             xSql = xSql & "             THEN [dbo].[fn_金額計算_小数端数処理](TMP_在庫.[理論在庫数], 2, 0) "
             xSql = xSql & "             ELSE FLOOR(TMP_在庫.[理論在庫数]) "
-            xSql = xSql & "         END AS 理論在庫数 "
+            xSql = xSql & "         END AS 理論在庫数_発注要否判定用 "
         End If
+        xSql = xSql & "      , CASE WHEN IsNull(小数発注, 0) = 1 "
+        xSql = xSql & "             THEN [dbo].[fn_金額計算_小数端数処理](TMP_在庫.[理論在庫数], 2, 0) "
+        xSql = xSql & "             ELSE FLOOR(TMP_在庫.[理論在庫数]) "
+        xSql = xSql & "         END AS 理論在庫数_発注数計算用 "
     End If
     
     xSql = xSql & "    FROM [WH_発注入力更新2014] AS TMP_発注入力 WITH(NOLOCK)"
@@ -2905,9 +2909,9 @@ Function afUpdateHatchuSupportColumn()
     xSql = xSql & "UPDATE [WH_発注入力更新2014] "
     xSql = xSql & "SET"
     '発注量
-    xCalculateColName = cfIIf(apintHatchuSupportCalculateKubun = 1, "[WH_発注入力更新2014].[発注当日理論在庫]", "[WH_発注入力更新2014].[在庫数]")
+    xCalculateColName_1 = cfIIf(apintHatchuSupportCalculateKubun = 1, "[WH_発注入力更新2014].[発注当日理論在庫]", "[WH_発注入力更新2014].[在庫数]")
     xSql = xSql & "   [WH_発注入力更新2014].[発注量] = CASE "
-    xSql = xSql & "    WHEN [WH_発注入力更新2014].[発注点] >= " & xCalculateColName & " "
+    xSql = xSql & "    WHEN [WH_発注入力更新2014].[発注点] >= " & xCalculateColName_1 & " "
     If apintHatchuSupportFloorFlag = 1 Then
         xSql = xSql & "    THEN " & xTempHacchuSuCeiled_1
     Else
@@ -2920,7 +2924,7 @@ Function afUpdateHatchuSupportColumn()
     xSql = xSql & "    END "
     '金額
     xSql = xSql & "  ,[WH_発注入力更新2014].[金額] = CASE "
-    xSql = xSql & "    WHEN [WH_発注入力更新2014].[発注点] >= " & xCalculateColName & " "
+    xSql = xSql & "    WHEN [WH_発注入力更新2014].[発注点] >= " & xCalculateColName_1 & " "
     If apintHatchuSupportFloorFlag = 1 Then
         xSql = xSql & "    THEN ROUND(" & xTempHacchuSuCeiled_1 & " * [WH_発注入力更新2014].[入数] * [WH_発注入力更新2014].[単価] + 0.49, 0) "
     Else
@@ -2937,7 +2941,7 @@ Function afUpdateHatchuSupportColumn()
     xSql = xSql & "  AND [WH_発注入力更新2014].[企業CD] = ? "
     xSql = xSql & "  AND [WH_発注入力更新2014].[店舗CD] = ? "
     xSql = xSql & "  AND [WH_発注入力更新2014].[部門CD] = ? "
-    xSql = xSql & "  AND " & xCalculateColName & " IS NOT NULL "
+    xSql = xSql & "  AND " & xCalculateColName_1 & " IS NOT NULL "
     xSql = xSql & "  AND [WH_発注入力更新2014].[発注方法] <> '' "
     If Not apblnOverwriteFlag Then
         xSql = xSql & "  AND [WH_発注入力更新2014].[検索時発注量] = 0 "
