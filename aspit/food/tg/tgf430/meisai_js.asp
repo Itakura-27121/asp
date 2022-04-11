@@ -16,6 +16,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 20.10.1  No.191 help-5956 振替伝票のマイナス数量・単価入力を不可とする対応 by 西野
 '*              : Rev 21.1.25  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
+'*				: Rev 22.4.11   No.224 在庫棚卸管理システムにおける本部単価関連項目の表示改修（s-1098）by 横尾
 '************************************************************************
 Dim xShime
 	
@@ -863,7 +864,28 @@ function afChangeMotoTenpoSelector(){
 '************************************************************************
 %>
 function afChangeSakiTenpoSelector(){
-	afGetTenpoCd_ajax($('#idFurikaeSakiTenpoSelector').val(), 2)
+   
+   //変更前店舗CD
+   afGetTenpoFCKbn_ajax($('#idFurikaeSakiTenpoSelector_TenpoCd').val(), 1)
+   //変更後店舗CD
+   afGetTenpoFCKbn_ajax($('#idFurikaeSakiTenpoSelector').val(), 2)
+
+   
+    //変更前と単価計算方法が変わっていないか判断
+    if($('#idFurikaeHonbuTankaHyoujiFlg').val() == "<%= G_CON_FURIKAE_HONBUTANKA_HYOUJI_SEIGYO %>"){
+
+        if( $('#idHenkouMotoTenpoSelector_TenpoKbn').val() != $('#idFurikaeSakiTenpoSelector_TenpoKbn').val() &&
+            $('#idFurikaeMotoTenpoSelector_FCKbn').val() != $('#idFurikaeSakiTenpoSelector_FCKbn').val() ){
+            afDeleteWT($("input[name=rdoNyuryokuHouhou]:checked").val());
+            $("[name='rdoNyuryokuHouhou']").removeAttr("disabled");
+            $("#idFurikaeDenpyouMeisai_syokuzai tr.meisai").remove();
+            $("#idFurikaeDenpyouMeisai_MenuTbl tr.meisai").remove();
+            afDeleteWT(3);
+        }
+
+    }
+    afGetTenpoCd_ajax($('#idFurikaeSakiTenpoSelector').val(), 2)
+
 }
 
 <%
@@ -1742,7 +1764,71 @@ function afGetTenpoCd_ajax(vTenpoCd, vMotoSaki) {
 	});
 
 }
-        
+ 
+<%
+'************************************************************************
+'*	JS関数名    : afGetTenpoFCKbn_ajax
+'*	機能概要    : 店舗区分、FC区分再取得(ajax)
+'*	引数        : vTenpoCd:店舗CD
+'*	備考        : 無し
+'*  更新履歴	: Rev 13.11.19 新規作成 by yamamura
+'*              : Rev 14.6.13  引継パラメータ変更(店舗Idx→店舗CD) by 福岡
+'*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'************************************************************************
+%>
+function afGetTenpoFCKbn_ajax(vTenpoCd,vMotoSaki) {
+
+    if(vTenpoCd == ""){
+        return
+    }
+    var xLoadDiv;
+    
+    if (vMotoSaki == 1) {
+        xLoadDiv = "#idDivHenkouMotoTenpoSelector_TenpoKbn"
+    } else {
+        xLoadDiv = "#idDivHenkouSakiTenpoSelector_TenpoKbn"
+    }
+
+    // ⇒ここで「afAjaxSearch_EscapeSJIS」でのエスケープが必要なのは日本語文字列です
+    // ⇒英数字のみの項目をエスケープするべきではありません
+    var xDataMap = {
+        strTenpoCd             : vTenpoCd
+      , strMotoSaki            : vMotoSaki
+
+    }
+
+    csAspitLoad({
+        selector   : xLoadDiv
+        ,name       : "afGetTenpoFCKbn_ajax"
+        ,procid     : "<%=SESSION("PROCID")%>"
+        ,url        : "../tgf430/ajax_Get_FurikaeHonbuTankaSeigyoInfo.asp"
+        ,data       : xDataMap
+        ,success    : function(text, status) { // 正常系処理
+            switch (text) {
+                case 'err':	// エラー
+                    afShowMessage("<%= MSG_ERR057%>");
+                    break;
+                case 'timeout':	// タイムアウト
+                    afShowMessage("<%= MSG_ERR001%>");
+                    break;
+                case 'data_none':	// 検索データ無し
+                    afShowMessage("<%= MSG_INF007%>");
+                    break;
+                default:	// 正常終了
+              
+            }
+        }
+        ,error      : function(text, status) { // 通信タイムアウト時処理
+            // ajaxエラー
+            afShowMessage("<%= MSG_ERR057%>");
+        }
+        ,complete   : function(text, status) { // 共通後処理
+        }
+    });
+
+}
+
+
 <%
 '************************************************************************
 '*	JS関数名    : afTargetShokuzaiSentakuMethod

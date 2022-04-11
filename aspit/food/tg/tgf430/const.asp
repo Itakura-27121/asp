@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴	: Rev 13.11.19 新規作成 by 成尾
 '*				: Rev 15.2.11 在庫照会からの遷移機能追加 by 末永
 '*				: Rev 16.3.2   No.15_068 配送部門の振替伝票制御 by 江崎
+'*				: Rev 22.4.11   No.224 在庫棚卸管理システムにおける本部単価関連項目の表示改修（s-1098）by 横
 '************************************************************************
 
 '【デバッグモードフラグ】
@@ -89,6 +90,10 @@ Const P_CON_HANSEIHIN_KBN_HANSEIHIN		= 2
 Const P_CON_HACCHUU_SHIIRE_SHOKUZAI_TORIATSUKAICHUU = 0
 Const P_CON_HACCHUU_SHIIRE_SHOKUZAI_ALL				= 1
 Const P_CON_HACCHUU_SHIIRE_SHOKUZAI_SHUURYOU		= 2
+
+'--M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ
+Const G_CON_FURIKAE_HONBUTANKA_HYOUJI_NOT_SEIGYO = 0  '本部単価の表示制御無し　
+Const G_CON_FURIKAE_HONBUTANKA_HYOUJI_SEIGYO     = 1  '本部単価の表示制御有り
 
 
 '【数値設定】
