@@ -865,26 +865,10 @@ function afChangeMotoTenpoSelector(){
 %>
 function afChangeSakiTenpoSelector(){
    
-   //変更前店舗CD
-   afGetTenpoFCKbn_ajax($('#idFurikaeSakiTenpoSelector_TenpoCd').val(), 1)
-   //変更後店舗CD
-   afGetTenpoFCKbn_ajax($('#idFurikaeSakiTenpoSelector').val(), 2)
+   //変更前店舗CDの店舗区分、FC区分を取得
+   afGetHenkouMotoTenpoFCKbn_ajax($('#idFurikaeSakiTenpoSelector_TenpoCd').val(), 1)
 
-   
-    //変更前と単価計算方法が変わっていないか判断
-    if($('#idFurikaeHonbuTankaHyoujiFlg').val() == "<%= G_CON_FURIKAE_HONBUTANKA_HYOUJI_SEIGYO %>"){
-
-        if( $('#idHenkouMotoTenpoSelector_TenpoKbn').val() != $('#idFurikaeSakiTenpoSelector_TenpoKbn').val() &&
-            $('#idFurikaeMotoTenpoSelector_FCKbn').val() != $('#idFurikaeSakiTenpoSelector_FCKbn').val() ){
-            afDeleteWT($("input[name=rdoNyuryokuHouhou]:checked").val());
-            $("[name='rdoNyuryokuHouhou']").removeAttr("disabled");
-            $("#idFurikaeDenpyouMeisai_syokuzai tr.meisai").remove();
-            $("#idFurikaeDenpyouMeisai_MenuTbl tr.meisai").remove();
-            afDeleteWT(3);
-        }
-
-    }
-    afGetTenpoCd_ajax($('#idFurikaeSakiTenpoSelector').val(), 2)
+   afGetTenpoCd_ajax($('#idFurikaeSakiTenpoSelector').val(), 2)
 
 }
 
@@ -1767,27 +1751,19 @@ function afGetTenpoCd_ajax(vTenpoCd, vMotoSaki) {
  
 <%
 '************************************************************************
-'*	JS関数名    : afGetTenpoFCKbn_ajax
-'*	機能概要    : 店舗区分、FC区分再取得(ajax)
-'*	引数        : vTenpoCd:店舗CD
+'*	JS関数名    : afGetHenkouMotoTenpoFCKbn_ajax
+'*	機能概要    : 変更元店舗区分、FC区分再取得(ajax)
+'*  引数        : xTenpoCd  :  店舗CD
+'*		        : xMotoSaki :  1：変更元、2：変更先
 '*	備考        : 無し
-'*  更新履歴	: Rev 13.11.19 新規作成 by yamamura
-'*              : Rev 14.6.13  引継パラメータ変更(店舗Idx→店舗CD) by 福岡
-'*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*  更新履歴	: Rev 22.4.11 新規作成 by 横尾
 '************************************************************************
 %>
-function afGetTenpoFCKbn_ajax(vTenpoCd,vMotoSaki) {
+function afGetHenkouMotoTenpoFCKbn_ajax(vTenpoCd,vMotoSaki) {
 
     if(vTenpoCd == ""){
         return
-    }
-    var xLoadDiv;
-    
-    if (vMotoSaki == 1) {
-        xLoadDiv = "#idDivHenkouMotoTenpoSelector_TenpoKbn"
-    } else {
-        xLoadDiv = "#idDivHenkouSakiTenpoSelector_TenpoKbn"
-    }
+    } 
 
     // ⇒ここで「afAjaxSearch_EscapeSJIS」でのエスケープが必要なのは日本語文字列です
     // ⇒英数字のみの項目をエスケープするべきではありません
@@ -1798,8 +1774,8 @@ function afGetTenpoFCKbn_ajax(vTenpoCd,vMotoSaki) {
     }
 
     csAspitLoad({
-        selector   : xLoadDiv
-        ,name       : "afGetTenpoFCKbn_ajax"
+        selector   : "#idDivHenkouMotoTenpoSelector_TenpoKbn"
+        ,name       : "afGetHenkouMotoTenpoFCKbn_ajax"
         ,procid     : "<%=SESSION("PROCID")%>"
         ,url        : "../tgf430/ajax_Get_FurikaeHonbuTankaSeigyoInfo.asp"
         ,data       : xDataMap
@@ -1823,8 +1799,81 @@ function afGetTenpoFCKbn_ajax(vTenpoCd,vMotoSaki) {
             afShowMessage("<%= MSG_ERR057%>");
         }
         ,complete   : function(text, status) { // 共通後処理
+
+            //変更後店舗CDの店舗区分、FC区分を取得
+            afGetHenkouSakiTenpoFCKbn_ajax($('#idFurikaeSakiTenpoSelector').val(), 2)        
         }
     });
+
+    }
+
+    <%
+'************************************************************************
+'*	JS関数名    : afGetHenkouSakiTenpoFCKbn_ajax
+'*	機能概要    : 変更先店舗区分、FC区分再取得(ajax)
+'*  引数        : xTenpoCd  :  店舗CD
+'*		        : xMotoSaki :  1：変更元、2：変更先
+'*	備考        : 無し
+'*  更新履歴	: Rev 22.4.11 新規作成 by 横尾
+'************************************************************************
+%>
+function afGetHenkouSakiTenpoFCKbn_ajax(vTenpoCd,vMotoSaki) {
+
+    if(vTenpoCd == ""){
+        return
+    }
+  
+    // ⇒ここで「afAjaxSearch_EscapeSJIS」でのエスケープが必要なのは日本語文字列です
+    // ⇒英数字のみの項目をエスケープするべきではありません
+    var xDataMap = {
+        strTenpoCd             : vTenpoCd
+      , strMotoSaki            : vMotoSaki
+
+    }
+
+    csAspitLoad({
+        selector   : "#idDivHenkouSakiTenpoSelector_TenpoKbn"
+        ,name       : "afGetHenkouSakiTenpoFCKbn_ajax"
+        ,procid     : "<%=SESSION("PROCID")%>"
+        ,url        : "../tgf430/ajax_Get_FurikaeHonbuTankaSeigyoInfo.asp"
+        ,data       : xDataMap
+        ,success    : function(text, status) { // 正常系処理
+            switch (text) {
+                case 'err':	// エラー
+                    afShowMessage("<%= MSG_ERR057%>");
+                    break;
+                case 'timeout':	// タイムアウト
+                    afShowMessage("<%= MSG_ERR001%>");
+                    break;
+                case 'data_none':	// 検索データ無し
+                    afShowMessage("<%= MSG_INF007%>");
+                    break;
+                default:	// 正常終了
+              
+            }
+        }
+        ,error      : function(text, status) { // 通信タイムアウト時処理
+            // ajaxエラー
+            afShowMessage("<%= MSG_ERR057%>");
+        }
+        ,complete   : function(text, status) { // 共通後処理
+
+            //変更元と単価計算方法が変わっていないか判断
+            if($('#idFurikaeHonbuTankaHyoujiFlg').val() == "<%= G_CON_FURIKAE_HONBUTANKA_HYOUJI_SEIGYO %>"){
+                
+                //変わっていたら食材行をクリア
+                if( $('#idHenkouMotoTenpoSelector_TenpoKbn').val() != $('#idFurikaeSakiTenpoSelector_TenpoKbn').val() &&
+                $('#idFurikaeMotoTenpoSelector_FCKbn').val() != $('#idFurikaeSakiTenpoSelector_FCKbn').val() ){
+                    afDeleteWT($("input[name=rdoNyuryokuHouhou]:checked").val());
+                    $("[name='rdoNyuryokuHouhou']").removeAttr("disabled");
+                    $("#idFurikaeDenpyouMeisai_syokuzai tr.meisai").remove();
+                    $("#idFurikaeDenpyouMeisai_MenuTbl tr.meisai").remove();
+                    afDeleteWT(3);
+                }
+
+             }
+        }
+});
 
 }
 
