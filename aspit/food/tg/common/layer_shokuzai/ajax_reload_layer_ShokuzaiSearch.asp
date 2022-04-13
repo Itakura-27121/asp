@@ -686,7 +686,7 @@ Function afGetTenpoFCKbn(ByVal xTenpoCd, ByVal xMotoSaki)
 	xSql = xSql & " FROM [M_“X•Ü] WITH(NOLOCK)"
 	xSql = xSql & " WHERE [M_“X•Ü].[Šé‹ÆCD] = ?"
 	Call xParameterList.AddNumeric(xlngLogonKigyoCd, 8, 0) 'Šé‹ÆCD
-    xSql = xSql & " AND [M_“X•Ü].[“X•ÜCD] IN (?)"
+    xSql = xSql & " AND [M_“X•Ü].[“X•ÜCD] = ?"
    Call xParameterList.AddNumeric(xTenpoCd, 4, 0)          '“X•ÜCD
 
 
