@@ -21,7 +21,7 @@
 
 <!--#INCLUDE FILE="../common_tgf310/ajax_execute_Furikae.asp"-->
 <!--#INCLUDE FILE="../common_tgf310/vbs_vbscript_furikae.asp"-->
-<!--#INCLUDE FILE="../../common_t/vbs_sql_shokuzai.asp"-->
+<!--#INCLUDE FILE="../../common_t/vbs_sql_tenposhokuzai.asp"-->
 
 <%
 '************************************************************************
@@ -317,12 +317,18 @@ Dim aglngKigyoCd		'ˆøŒpŠé‹ÆƒR[ƒh
 
 Dim aglngMotoTenpoCd	'U‘ÖŒ³“X•ÜƒR[ƒh
 Dim agintMotoTenpoKbn	'U‘ÖŒ³“X•Ü‹æ•ª
+Dim agintMotoFCKbn	    'U‘ÖŒ³FC‹æ•ª
 Dim aglngMotoBumonCd	'U‘ÖŒ³•”–åƒR[ƒh
+
+Dim aglngSakiTenpoCd	'U‘Öæ“X•ÜƒR[ƒh
+Dim agintSakiTenpoKbn	'U‘Öæ“X•Ü‹æ•ª
+Dim agintSakiFCKbn	    'U‘ÖæFC‹æ•ª
+
 Dim aglngSakiChikuCd	'U‘Öæ’n‹æCD
 Dim aglngSakiGyotaiCd	'U‘Öæ‹Æ‘ÔCD
-Dim aglngSakiTenpoCd    'U‘Öæ“X•ÜCD
 Dim aglngSakiBumonCd    'U‘Öæ•”–åCD
 
+Dim aglngTenpoCd        '“X•ÜƒR[ƒh
 
 Dim aglngKamokuCd		'‰È–ÚCD
 
@@ -385,6 +391,7 @@ Dim aglngMeisaiCnt          '–¾×s”
 Dim agintKKZKKubun          'Œo”ï‰È–ÚÝŒÉŒvã‹æ•ª
 Dim agintTKKubun2           '’P‰¿ŒvŽZ‹æ•ª2
 Dim aglngHaisoPattern       '”z‘—ÊßÀ°ÝCD
+Dim aglngFurikaeTankaHyoujiSeigyoFlg   'U‘Ö‹@”\–{•”’P‰¿•\Ž¦§ŒäÌ×¸Þ
 
 Dim agintStartxDenpyouNo    '¡‰ñŠJŽn“`•[”Ô†
 
@@ -612,7 +619,7 @@ function afGetShimeNengatsu()
     afGetShimeNengatsu = false
     
     'Rev 13.11.01 Œo”ï‰È–ÚÝŒÉŒvã‹æ•ªE’P‰¿ŒvŽZ‹æ•ª2‚ð’Ç‰Á by minenaga
-    apstrSQL = "SELECT ’÷”NŒŽ,Œo”ï‰È–ÚÝŒÉŒvã‹æ•ª,’P‰¿ŒvŽZ‹æ•ª2 FROM M_ÝŒÉºÝÄÛ°Ù WHERE Šé‹ÆCD=" & aglngKigyoCd
+    apstrSQL = "SELECT ’÷”NŒŽ,Œo”ï‰È–ÚÝŒÉŒvã‹æ•ª,’P‰¿ŒvŽZ‹æ•ª2,U‘Ö‹@”\–{•”’P‰¿•\Ž¦§ŒäÌ×¸Þ FROM M_ÝŒÉºÝÄÛ°Ù WHERE Šé‹ÆCD=" & aglngKigyoCd
     'apstrSQL = "SELECT ’÷”NŒŽ FROM M_ÝŒÉºÝÄÛ°Ù WHERE Šé‹ÆCD=" & aglngKigyoCd
 
     select case cfMkArraySearchData(apstrSQL,apintKensu,apstrData,false)
@@ -663,7 +670,7 @@ function afGetShimeNengatsu()
 	'Rev 13.11.01 ’Ç‰Á by minenaga
 	agintKKZKKubun = Cint(apstrData(1,0))         'Œo”ï‰È–ÚÝŒÉŒvã‹æ•ª
     agintTKKubun2  = Cint(apstrData(2,0))         '’P‰¿ŒvŽZ‹æ•ª2
-
+    aglngFurikaeTankaHyoujiSeigyoFlg = Cint(apstrData(3,0))  'U‘Ö‹@”\–{•”’P‰¿•\Ž¦§ŒäÌ×¸Þ
 
     afGetShimeNengatsu = true
 
@@ -943,6 +950,32 @@ On Error Resume next
         exit function
     end if
 
+        '----------------------------------------------
+	' U‘Ö‹@”\–{•”’P‰¿•\Ž¦§ŒäÏ‚Ì’P‰¿‚ð•\Ž¦‚³‚¹‚é‚©‚Ç‚¤‚©‚ð”»’f‚·‚é@
+	' U‘Öæ“X•Ü‚ðŠî€‚É’P‰¿‚ð•\Ž¦‚³‚¹‚Ä‚¢‚½‚ªAU‘ÖŒ³‚ª–{•”ËU‘Öæ‚ª“X•Ü‚¾‚Á‚½ê‡‚ÉA“X•Ü’P‰¿‚ª•\Ž¦‚³‚ê‚Ä‚¢‚½ˆ×
+	'----------------------------------------------	
+    If cint(aglngFurikaeTankaHyoujiSeigyoFlg)=1 Then
+
+        '----------------------------------------------
+	    ' U‘ÖŒ³“X•Ü ‚Ü‚½‚Í U‘Öæ“X•Ü‚Ì’P‰¿‚Ç‚¿‚ç‚ð—˜—p‚·‚é‚©”»’f‚·‚é
+	    '----------------------------------------------	    
+        afGetTenpoFCKbn aglngMotoTenpoCd,1
+        afGetTenpoFCKbn aglngSakiTenpoCd,2
+                
+        'U‘ÖŒ³‚ª“X•Ü’P‰¿‚ð—˜—p ¦“X•Ü‹æ•ª <> 1(–{•”) ‚©‚Â FC‹æ•ª = 1(“X•Ü’P‰¿‚ð—˜—p‚·‚é)
+        If cint(agintMotoTenpoKbn) <> 1 And cint(agintMotoFCKbn) = 1 Then
+            aglngTenpoCd = aglngMotoTenpoCd
+        
+        'U‘ÖŒ³AU‘Öæ‹¤‚É–{•”’P‰¿‚ð—˜—p ¦“X•Ü‹æ•ª = 1(–{•”) ‚Ü‚½‚Í FC‹æ•ª = 0(“X•Ü’P‰¿‚ð—˜—p‚µ‚È‚¢)	
+        ElseIf (cint(agintMotoTenpoKbn) = 1 Or cint(agintMotoFCKbn) = 0) And (cint(agintSakiTenpoKbn) = 1 Or cint(agintSakiFCKbn) = 0) Then
+            aglngTenpoCd = aglngMotoTenpoCd
+        Else
+            aglngTenpoCd = aglngSakiTenpoCd
+        End If
+
+    End If
+
+
     'ƒ[ƒNƒe[ƒuƒ‹‚Éƒf[ƒ^’Ç‰Á
     'G_U‘ÖF‚æ‚èŽæ“¾ Ë V‹K‹y‚Ñ•ÏXU‘ÖŠm’èF‰È–ÚCD‚ª–¢Žw’è‚ðl—¶
     apstrSQL = ""
@@ -1058,7 +1091,8 @@ On Error Resume next
     apstrSQL = apstrSQL & ", " & aglngHaisoPattern
     apstrSQL = apstrSQL & ", 0 U‘Ö“`•[”Ô† "
 
-    apstrSQL = apstrSQL & "  FROM (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) 
+'TODO •ªŠòˆ—’Ç‰Á
+    apstrSQL = apstrSQL & "  FROM (" & cfGetSubQuery_TenpoShiyoShokuzai(aglngKigyoCd,aglngTenpoCd,xObjArgument) 
     apstrSQL = apstrSQL & "       ) AS SYOKUZAI "
 
     apstrSQL = apstrSQL & "  LEFT JOIN"
@@ -2445,3 +2479,66 @@ Function afGetZaikoShimeJyokyo(ByRef vZaikoShimeJyokyoYM, ByRef vZaikoShimeJyoky
 End Function
 
 %>
+
+<%
+
+Function afGetTenpoFCKbn(ByVal xTenpoCd, ByVal xMotoSaki)
+'************************************************************************
+'*  ŠÖ”–¼      : Function afGetTenpoFCKbn
+'*  ‹@”\ŠT—v    : U‘ÖŒ³EU‘Öæ‚Ì“X•Ü‚Ì“X•Ü‹æ•ªAFC‹æ•ª(“X•Ü’P‰¿‚ÌŽg—p—L–³)‚ðŽæ“¾
+'*  ˆø”        : ByVal xTenpoCd  :  “X•ÜCD
+'*		        : ByVal xMotoSaki :  1FU‘ÖŒ³A2FU‘Öæ
+'*  –ß‚è’l      : 
+'*  ”õl        :
+'*  XV—š—ð	: Rev 22.4.7 V‹Kì¬ by ‰¡”ö
+'************************************************************************
+	'----------------------------------------------
+	'@ƒZƒbƒVƒ‡ƒ“/ƒVƒXƒeƒ€’l/‰Šú’l‚ðŽæ“¾
+	'----------------------------------------------
+
+    Dim xSql
+	Dim xParameterList
+	Dim xTempCnt
+	Dim xTempTbl()
+    Dim xResultCode
+	
+	Set xParameterList = New ParameterList
+	
+    xSql = "SELECT "
+	xSql = xSql & " [M_“X•Ü].[“X•Ü‹æ•ª],[M_“X•Ü].[FC‹æ•ª]"
+	xSql = xSql & " FROM [M_“X•Ü] WITH(NOLOCK)"
+	xSql = xSql & " WHERE [M_“X•Ü].[Šé‹ÆCD] = ?"
+	Call xParameterList.AddNumeric(xlngLogonKigyoCd, 8, 0) 'Šé‹ÆCD
+    xSql = xSql & " AND [M_“X•Ü].[“X•ÜCD] = ?"
+   Call xParameterList.AddNumeric(xTenpoCd, 4, 0)          '“X•ÜCD
+
+
+    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "afGetTenpoFCKbn(meisai.asp)", "tgf310", False)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+                
+        If xMotoSaki=1 Then
+            agintMotoTenpoKbn = xTempTbl(0,0) 
+            agintMotoFCKbn = xTempTbl(1,0)
+        Else
+    	    agintSakiTenpoKbn = xTempTbl(0,0) 
+            agintSakiFCKbn = xTempTbl(1,0)  
+        End If
+
+    Case SQL_DATA_NONE
+	     call asErrorHTML(4)
+        Set xParameterList = New ParameterList
+        Exit Function
+    Case Else
+        'SQL_NG
+        call csOutputLogTxt(err.number, "afGetTenpoFCKbn(meisai.asp):" & err.Description & "ySQLz" & xSql, "Error", "tgf310")
+        call asErrorHTML(99)
+        Set xParameterList = New ParameterList
+        Exit Function
+    End Select
+
+	Set xParameterList = Nothing
+    
+End Function
+
+ %>
