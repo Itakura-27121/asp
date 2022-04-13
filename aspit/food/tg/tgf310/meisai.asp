@@ -311,6 +311,8 @@ Dim agvalTblData()		'ŒŸõŒ‹‰Êƒf[ƒ^
 Dim agvalTblCnt			'ŒŸõŒ‹‰Êƒf[ƒ^
 Dim agstrSQL			'SQL•¶
 Dim agintI				'Ù°Ìß¶³İÀ
+Dim xIdx				'Ù°Ìß¶³İÀ
+
 
 Dim agstrUserId			'Õ°»Ş°ID
 Dim aglngKigyoCd		'ˆøŒpŠé‹ÆƒR[ƒh
@@ -321,6 +323,7 @@ Dim agintMotoFCKbn	    'U‘ÖŒ³FC‹æ•ª
 Dim aglngMotoBumonCd	'U‘ÖŒ³•”–åƒR[ƒh
 
 Dim aglngSakiTenpoCd	'U‘Öæ“X•ÜƒR[ƒh
+Dim aglngSakiTenpoCdList	'U‘Öæ“X•ÜƒR[ƒh
 Dim agintSakiTenpoKbn	'U‘Öæ“X•Ü‹æ•ª
 Dim agintSakiFCKbn	    'U‘ÖæFC‹æ•ª
 
@@ -421,7 +424,9 @@ Sub Main()
 '*  XV—š—ğ@: 2006/02/15 Ver 001 ”Å”‚ğ001‚Æ‚·‚é  toho‘åX
 '************************************************************************
 	
-	'ƒZƒbƒVƒ‡ƒ“ƒ`ƒFƒbƒN
+    Dim tenpoList
+    
+    'ƒZƒbƒVƒ‡ƒ“ƒ`ƒFƒbƒN
 	if not cfSessionChk then exit sub
 
 	'DBÚ‘±
@@ -446,7 +451,13 @@ Sub Main()
 	aglngMotoBumonCd= Request("selMotoBumon")		'U‘ÖŒ³•”–åƒR[ƒh
 	aglngSakiChikuCd= Request("selSakiChiku")		'U‘Öæ’n‹æCD
 	aglngSakiGyotaiCd= Request("selSakiGyotai")		'U‘Öæ‹Æ‘ÔCD
-	aglngSakiTenpoCd= Request("selSakiTenpo")		'U‘Öæ“X•ÜCD
+
+
+    tenpoList = Request("selSakiTenpo")
+
+                 call csWriteErrorLog("meisai.asp","™œc" & VarType(aglngSakiTenpoCdList) )
+
+	aglngSakiTenpoCdList = Split(tenpoList, ",")		'U‘Öæ“X•ÜCD
 	aglngSakiBumonCd= Request("selSakiBumon")		'U‘Öæ•”–åCD
 
 	aglngKamokuCd	=Request("selKamoku")			'‰È–ÚCD
@@ -509,7 +520,9 @@ Sub Main()
         end if
         if Not(afGetSyokuzaiInfo) then exit sub
         'ƒ[ƒNì¬
-        if afCreateWkData() = false then exit sub
+    for xIdx = 0  To UBound(aglngSakiTenpoCdList)
+        if afCreateWkData(aglngSakiTenpoCdList(xIdx)) = false then exit sub
+    next
     end if
 
 	select case cstr(Request("hidPhase"))
@@ -898,7 +911,7 @@ end function
 %>
  
 <%
-function afCreateWkData()
+function afCreateWkData(Byval xSakiTenpoCd)
 '************************************************************************
 '*  ŠÖ”–¼@@: function afCreateWkData()
 '*  ”Å”@@@: 001
@@ -960,18 +973,30 @@ On Error Resume next
 	    ' U‘ÖŒ³“X•Ü ‚Ü‚½‚Í U‘Öæ“X•Ü‚Ì’P‰¿‚Ç‚¿‚ç‚ğ—˜—p‚·‚é‚©”»’f‚·‚é
 	    '----------------------------------------------	    
         afGetTenpoFCKbn aglngMotoTenpoCd,1
-        afGetTenpoFCKbn aglngSakiTenpoCd,2
+        afGetTenpoFCKbn xSakiTenpoCd,2
+
+         call csWriteErrorLog("meisai.asp","U‘ÖŒ³“X•ÜCDš" & aglngMotoTenpoCd & "U‘Öæ“X•ÜCDš" & xSakiTenpoCd)
+         call csWriteErrorLog("meisai.asp","U‘ÖŒ³“X•Ü‹æ•ªš" & agintMotoTenpoKbn & "U‘Öæ“X•Ü‹æ•ªš" & agintSakiTenpoKbn)
+         call csWriteErrorLog("meisai.asp","U‘ÖŒ³FC‹æ•ªš" & agintMotoFCKbn & "U‘ÖæFC‹æ•ªš" & agintSakiFCKbn)
+
+
                 
         'U‘ÖŒ³‚ª“X•Ü’P‰¿‚ğ—˜—p ¦“X•Ü‹æ•ª <> 1(–{•”) ‚©‚Â FC‹æ•ª = 1(“X•Ü’P‰¿‚ğ—˜—p‚·‚é)
         If cint(agintMotoTenpoKbn) <> 1 And cint(agintMotoFCKbn) = 1 Then
             aglngTenpoCd = aglngMotoTenpoCd
-        
+            xSakiTenpoCd = aglngMotoTenpoCd
+
         'U‘ÖŒ³AU‘Öæ‹¤‚É–{•”’P‰¿‚ğ—˜—p ¦“X•Ü‹æ•ª = 1(–{•”) ‚Ü‚½‚Í FC‹æ•ª = 0(“X•Ü’P‰¿‚ğ—˜—p‚µ‚È‚¢)	
         ElseIf (cint(agintMotoTenpoKbn) = 1 Or cint(agintMotoFCKbn) = 0) And (cint(agintSakiTenpoKbn) = 1 Or cint(agintSakiFCKbn) = 0) Then
             aglngTenpoCd = aglngMotoTenpoCd
+            xSakiTenpoCd = aglngMotoTenpoCd
+
         Else
-            aglngTenpoCd = aglngSakiTenpoCd
+            aglngTenpoCd = xSakiTenpoCd
+            aglngMotoTenpoCd = xSakiTenpoCd
+
         End If
+
 
     End If
 
@@ -1187,9 +1212,9 @@ On Error Resume next
     if left(aglngSakiGyotaiCd,1) <> "N" and aglngSakiGyotaiCd <> "" and ISNULL(aglngSakiGyotaiCd) = false then
         apstrSQL = apstrSQL & "           AND M_“X•Ü.‹Æ‘ÔCD IN (" & aglngSakiGyotaiCd & ") "
     end if
-    if left(aglngSakiTenpoCd,1) <> "N" and aglngSakiTenpoCd <> "" and ISNULL(aglngSakiTenpoCd) = false then
-        apstrSQL = apstrSQL & "           AND G_U‘ÖF.U‘Öæ“X•ÜCD IN (" & aglngSakiTenpoCd & ") "
-    end if
+  '  if left(xSakiTenpoCd,1) <> "N" and xSakiTenpoCd <> "" and ISNULL(xSakiTenpoCd) = false then
+       apstrSQL = apstrSQL & "           AND G_U‘ÖF.U‘Öæ“X•ÜCD IN (" & tenpoList & ") "
+   ' end if
     if left(aglngSakiBumonCd,1) <> "N" and aglngSakiBumonCd <> "" and ISNULL(aglngSakiBumonCd) = false then
         apstrSQL = apstrSQL & "           AND G_U‘ÖF.U‘Öæ•”–åCD IN (" & aglngSakiBumonCd & ") "
     end if
@@ -1243,9 +1268,9 @@ On Error Resume next
     if left(aglngSakiGyotaiCd,1) <> "N" and aglngSakiGyotaiCd <> "" and ISNULL(aglngSakiGyotaiCd) = false then
         apstrSQL = apstrSQL & "           AND M_“X•Ü.‹Æ‘ÔCD IN (" & aglngSakiGyotaiCd & ") "
     end if
-    if left(aglngSakiTenpoCd,1) <> "N" and aglngSakiTenpoCd <> "" and ISNULL(aglngSakiTenpoCd) = false then
-        apstrSQL = apstrSQL & "           AND G_“ü‰×—\’èF.“X•ÜCD IN (" & aglngSakiTenpoCd & ") "
-    end if
+   ' if left(xSakiTenpoCd,1) <> "N" and xSakiTenpoCd <> "" and ISNULL(xSakiTenpoCd) = false then
+        apstrSQL = apstrSQL & "           AND G_“ü‰×—\’èF.“X•ÜCD IN (" & tenpoList & ") "
+   ' end if
     if left(aglngSakiBumonCd,1) <> "N" and aglngSakiBumonCd <> "" and ISNULL(aglngSakiBumonCd) = false then
         apstrSQL = apstrSQL & "           AND G_“ü‰×—\’èF.•”–åCD IN (" & aglngSakiBumonCd & ") "
     end if
@@ -1294,6 +1319,8 @@ On Error Resume next
     apstrSQL = apstrSQL & "   AND NOT ([SYOKUZAI].[ƒƒXŠÇ—‘ÎÛ‹æ•ª] = 0 AND [SYOKUZAI].[”¼»•i‹æ•ª] = 1 )"
     apstrSQL = apstrSQL & "   AND [SYOKUZAI].[ŠJn“ú] <= '" & agstrFurikaebi & "'"
     apstrSQL = apstrSQL & "   AND [SYOKUZAI].[I—¹“ú] > '" & agstrFurikaebi & "'"
+
+         call csWriteErrorLog("HŞmeisai.asp",apstrSQL)
 
     'Às
     objConn.EXECUTE apstrSQL
@@ -2508,7 +2535,7 @@ Function afGetTenpoFCKbn(ByVal xTenpoCd, ByVal xMotoSaki)
 	xSql = xSql & " [M_“X•Ü].[“X•Ü‹æ•ª],[M_“X•Ü].[FC‹æ•ª]"
 	xSql = xSql & " FROM [M_“X•Ü] WITH(NOLOCK)"
 	xSql = xSql & " WHERE [M_“X•Ü].[Šé‹ÆCD] = ?"
-	Call xParameterList.AddNumeric(xlngLogonKigyoCd, 8, 0) 'Šé‹ÆCD
+	Call xParameterList.AddNumeric(aglngKigyoCd, 8, 0) 'Šé‹ÆCD
     xSql = xSql & " AND [M_“X•Ü].[“X•ÜCD] = ?"
    Call xParameterList.AddNumeric(xTenpoCd, 4, 0)          '“X•ÜCD
 
