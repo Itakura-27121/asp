@@ -16,6 +16,7 @@ Response.Clear()
 '*  更新履歴    : Rev 16.2.8 新規作成 by 八太
 '*              : Rev 18.10.16 No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
 '*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
+'*              : Rev 22.4.13  【保守対応】No.360 タイムアウトエラーの頻発 by 松尾
 '************************************************************************
     
     '--------------------------------------------------------
@@ -2782,7 +2783,8 @@ Function afUpdateWork_OrderBook()
     xSql = xSql & "    EXISTS ( "
     xSql = xSql & "      SELECT * FROM M_業態ｵｰﾀﾞﾌﾞｯｸ WITH (NOLOCK) "
     xSql = xSql & "      WHERE "
-    xSql = xSql & "        M_業態ｵｰﾀﾞﾌﾞｯｸ.企業CD = WM_食材設定状況確認.企業CD "
+    xSql = xSql & "        M_業態ｵｰﾀﾞﾌﾞｯｸ.企業CD = ? "
+    Call xParameterList.AddNumeric(aplngWorkKigyoCd, 8, 0)	'企業CD, numeric(8, 0)
     xSql = xSql & "        AND M_業態ｵｰﾀﾞﾌﾞｯｸ.業態CD = WM_食材設定状況確認.業態CD "
     xSql = xSql & "        AND M_業態ｵｰﾀﾞﾌﾞｯｸ.食材CD = WM_食材設定状況確認.企業食材CD "
     xSql = xSql & "    ) "
@@ -2790,7 +2792,8 @@ Function afUpdateWork_OrderBook()
         xSql = xSql & "    OR EXISTS ( "
         xSql = xSql & "      SELECT * FROM M_ｵｰﾀﾞﾌﾞｯｸ WITH (NOLOCK) "
         xSql = xSql & "      WHERE "
-        xSql = xSql & "        M_ｵｰﾀﾞﾌﾞｯｸ.企業CD = WM_食材設定状況確認.企業CD "
+        xSql = xSql & "        M_ｵｰﾀﾞﾌﾞｯｸ.企業CD = ? "
+        Call xParameterList.AddNumeric(aplngWorkKigyoCd, 8, 0)	'企業CD, numeric(8, 0)
         xSql = xSql & "        AND M_ｵｰﾀﾞﾌﾞｯｸ.店舗CD = WM_食材設定状況確認.店舗CD "
         xSql = xSql & "        AND M_ｵｰﾀﾞﾌﾞｯｸ.食材CD = WM_食材設定状況確認.企業食材CD "
         xSql = xSql & "    ) "
