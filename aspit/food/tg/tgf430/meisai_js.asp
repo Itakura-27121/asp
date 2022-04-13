@@ -1862,8 +1862,8 @@ function afGetHenkouSakiTenpoFCKbn_ajax(vTenpoCd,vMotoSaki) {
             if($('#idFurikaeHonbuTankaHyoujiFlg').val() == "<%= G_CON_FURIKAE_HONBUTANKA_HYOUJI_SEIGYO %>"){
                 
                 //変わっていたら食材行をクリア
-                if( $('#idHenkouMotoTenpoSelector_TenpoKbn').val() != $('#idFurikaeSakiTenpoSelector_TenpoKbn').val() &&
-                $('#idFurikaeMotoTenpoSelector_FCKbn').val() != $('#idFurikaeSakiTenpoSelector_FCKbn').val() ){
+                if( $('#idHenkouMotoTenpoSelector_TenpoKbn').val() != $('#idHenkouSakiTenpoSelector_TenpoKbn').val() &&
+                $('#idHenkouMotoTenpoSelector_FCKbn').val() != $('#idHenkouSakiTenpoSelector_FCKbn').val() ){
                     afDeleteWT($("input[name=rdoNyuryokuHouhou]:checked").val());
                     $("[name='rdoNyuryokuHouhou']").removeAttr("disabled");
                     $("#idFurikaeDenpyouMeisai_syokuzai tr.meisai").remove();
