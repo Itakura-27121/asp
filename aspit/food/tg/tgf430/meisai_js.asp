@@ -16,6 +16,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 20.10.1  No.191 help-5956 振替伝票のマイナス数量・単価入力を不可とする対応 by 西野
 '*              : Rev 21.1.25  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
+'*				: Rev 22.4.11   No.224 在庫棚卸管理システムにおける本部単価関連項目の表示改修（s-1098）by 横尾
 '************************************************************************
 Dim xShime
 	
@@ -863,7 +864,17 @@ function afChangeMotoTenpoSelector(){
 '************************************************************************
 %>
 function afChangeSakiTenpoSelector(){
-	afGetTenpoCd_ajax($('#idFurikaeSakiTenpoSelector').val(), 2)
+   
+    //変わっていたら食材行をクリア
+   
+        afDeleteWT($("input[name=rdoNyuryokuHouhou]:checked").val());
+        $("[name='rdoNyuryokuHouhou']").removeAttr("disabled");
+        $("#idFurikaeDenpyouMeisai_syokuzai tr.meisai").remove();
+        $("#idFurikaeDenpyouMeisai_MenuTbl tr.meisai").remove();
+        afDeleteWT(3);
+
+   afGetTenpoCd_ajax($('#idFurikaeSakiTenpoSelector').val(), 2)
+
 }
 
 <%
@@ -1742,7 +1753,7 @@ function afGetTenpoCd_ajax(vTenpoCd, vMotoSaki) {
 	});
 
 }
-        
+
 <%
 '************************************************************************
 '*	JS関数名    : afTargetShokuzaiSentakuMethod
