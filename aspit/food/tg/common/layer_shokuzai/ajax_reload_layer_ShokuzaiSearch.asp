@@ -25,10 +25,8 @@
 <!--#INCLUDE FILE="../../../../food/common_t/selectbox_param/tenpo/TenpoSearch_js.asp"-->
 <!--#INCLUDE FILE="../../../../food/common_t/selectbox_param/shiiresaki/ShiiresakiSearch.asp"-->
 <!--#INCLUDE FILE="../../common/vbs_vbscript.asp"-->
-<!--#INCLUDE FILE="../../../../food/common/putlog.asp"-->
 
-
-<!--#INCLUDE FILE="../../../common_t/vbs_sql_tenposhokuzai.asp"-->
+<!--#INCLUDE FILE="../../../common_t/vbs_sql_shokuzai.asp"-->
 <%
 '************************************************************************
 '*  ƒtƒ@ƒCƒ‹–¼	: ajax_reload_layer_ShokuzaiSearch.asp
@@ -39,7 +37,6 @@
 '*              : Rev 15.8.5   ƒy[ƒW‘JˆÚŽžAŒŸõðŒ‚ÅŽw’è‚Ì’l‚ª–³Œø‚É‚È‚é•s‹ï‡‘Î‰ž by ‚–Ø
 '*              : Rev 15.10.21 No.15_050 ƒGƒ‰[ŒŸ’mA‘€ìƒƒOŽæ“¾ V‹KŠÖ”“±“ü by ––‰i
 '*				: Rev 16.3.2   No.15_068 ”z‘—•”–å‚ÌU‘Ö“`•[§Œä by ]è
-'*				: Rev 22.4.8   No.224 ÝŒÉ’I‰µŠÇ—ƒVƒXƒeƒ€‚É‚¨‚¯‚é–{•”’P‰¿ŠÖ˜A€–Ú‚Ì•\Ž¦‰üCis-1098jby ‰¡”ö
 '************************************************************************
 
 '**************************************************************
@@ -61,10 +58,6 @@
 	Const G_CON_MEISAI_SYOKUZAI_VALUES		= 2	'-- •¡”Žw’è
 	Const G_CON_MEISAI_SYOKUZAI_FRONTMATCH	= 3	'-- ‘O•ûˆê’v
 	Const G_CON_MEISAI_SYOKUZAI_FANGE		= 4	'-- ”ÍˆÍŽw’è
-
-    '-- M_ÝŒÉºÝÄÛ°Ù.U‘Ö‹@”\–{•”’P‰¿•\Ž¦§ŒäÌ×¸Þ
-    Const G_CON_FURIKAE_HONBUTANKA_HYOUJI_NOT_SEIGYO = 0  '–{•”’P‰¿‚Ì•\Ž¦§Œä–³‚µ@
-    Const G_CON_FURIKAE_HONBUTANKA_HYOUJI_SEIGYO     = 1  '–{•”’P‰¿‚Ì•\Ž¦§Œä—L‚è
 
 	Dim objBASP
 	Dim xIdx
@@ -89,12 +82,6 @@
 	Dim xlngLogonKigyoCd                'ƒƒOƒCƒ“Šé‹ÆCD
 	Dim xstrFurikaeMotoTenpoCd          'U‘ÖŒ³“X•ÜCD
 	Dim xstrFurikaeMotoBumonCd          'U‘ÖŒ³•”–åCD
-    Dim xstrFurikaeSakiTenpoCd          'U‘Öæ“X•ÜCD
-	Dim xstrFurikaeSakiBumonCd          'U‘Öæ•”–åCD
-    Dim xstrFurikaeMotoTenpoKbn         'U‘ÖŒ³“X•Ü‹æ•ª
-    Dim xstrFurikaeMotoTenpoFCKbn       'U‘ÖŒ³“X•ÜFC‹æ•ª
-    Dim xstrFurikaeSakiTenpoKbn         'U‘Öæ“X•Ü‹æ•ª
-    Dim xstrFurikaeSakiTenpoFCKbn       'U‘Öæ“X•ÜFC‹æ•ª
     Dim xintHaisouFurikaeShokuzaiFlg    '”z‘—•”–åU‘ÖHÞ§Œäƒtƒ‰ƒO
     Dim xlngLogonTenpoCd                'ƒƒOƒCƒ““X•ÜCD
 	
@@ -147,8 +134,6 @@
  
     xstrFurikaeMotoTenpoCd       = cfRequestToCStr("strFurikaeMotoTenpoCd")
     xstrFurikaeMotoBumonCd       = cfRequestToCStr("strFurikaeMotoBumonCd")
-    xstrFurikaeSakiTenpoCd       = cfRequestToCStr("strFurikaeSakiTenpoCd")
-    xstrFurikaeSakiBumonCd       = cfRequestToCStr("strFurikaeSakiBumonCd")
     xstrFurikaebi                = cfRequestToCStrWithBASP("strFurikaebi", objBASP)
     
     xintShokuzaiCd_kbn           = cfRequestToCLng("shokuzaiCd_kbn", 0)
@@ -222,32 +207,6 @@ Sub asMain()
 		Exit Sub
 	End If
 
-    '----------------------------------------------
-	' U‘Ö‹@”\–{•”’P‰¿•\Ž¦§ŒäÏ‚Ì’P‰¿‚ð•\Ž¦‚³‚¹‚é‚©‚Ç‚¤‚©‚ð”»’f‚·‚é@
-	' U‘ÖŒ³“X•Ü‚ðŠî€‚É’P‰¿‚ð•\Ž¦‚³‚¹‚Ä‚¢‚½‚ªAU‘ÖŒ³‚ª–{•”ËU‘Öæ‚ª“X•Ü‚¾‚Á‚½ê‡‚ÉA“X•Ü‚É–{•”’P‰¿‚ª•\Ž¦‚³‚ê‚Ä‚¢‚½ˆ×
-	'----------------------------------------------	
-    If cint(afGetFurikaeHonbuTankaHyoujiFlg())=G_CON_FURIKAE_HONBUTANKA_HYOUJI_SEIGYO Then
-
-
-        '----------------------------------------------
-	    ' U‘ÖŒ³“X•Ü ‚Ü‚½‚Í U‘Öæ“X•Ü‚Ì’P‰¿‚Ç‚¿‚ç‚ð—˜—p‚·‚é‚©”»’f‚·‚é
-	    '----------------------------------------------	    
-        afGetTenpoFCKbn xstrFurikaeMotoTenpoCd,1
-        afGetTenpoFCKbn xstrFurikaeSakiTenpoCd,2
-                
-        'U‘ÖŒ³‚ª“X•Ü’P‰¿‚ð—˜—p ¦“X•Ü‹æ•ª <> 1(–{•”) ‚©‚Â FC‹æ•ª = 1(“X•Ü’P‰¿‚ð—˜—p‚·‚é)
-        If cint(xstrFurikaeMotoTenpoKbn) <> 1 And cint(xstrFurikaeMotoTenpoFCKbn) = 1 Then
-            xlngTenpoCd = xstrFurikaeMotoTenpoCd
-        
-        'U‘ÖŒ³AU‘Öæ‹¤‚É–{•”’P‰¿‚ð—˜—p ¦“X•Ü‹æ•ª = 1(–{•”) ‚Ü‚½‚Í FC‹æ•ª = 0(“X•Ü’P‰¿‚ð—˜—p‚µ‚È‚¢)	
-        ElseIf (cint(xstrFurikaeMotoTenpoKbn) = 1 Or cint(xstrFurikaeMotoTenpoFCKbn) = 0) And (cint(xstrFurikaeSakiTenpoKbn) = 1 Or cint(xstrFurikaeSakiTenpoFCKbn) = 0) Then
-            xlngTenpoCd = xstrFurikaeMotoTenpoCd
-        Else
-            xlngTenpoCd = xstrFurikaeSakiTenpoCd
-        End If
-
-    End If
-
 	xSql = ""	
 	' SELECT
 	xSql = xSql & " SELECT DISTINCT"
@@ -261,11 +220,7 @@ Sub asMain()
 	xSql = xSql & " ,CASE WHEN [SYOKUZAI].”­’”z‘—•”–åCD = 0 THEN CASE WHEN [SYOKUZAI].”¼»•i‹æ•ª=1 THEN [M_U‘Ö’PˆÊ].[’PˆÊ–¼Ì] ELSE [M_’PˆÊ].[’PˆÊ–¼Ì] END ELSE [M_U‘Ö’PˆÊ].[’PˆÊ–¼Ì] END "
 	xSql = xSql & " ,IsNull( WTS_U‘Ö“`•[MF_HÞ.s”Ô†,0) ‘I‘ðÏƒtƒ‰ƒO"
 	' FROM 
-    If cint(afGetFurikaeHonbuTankaHyoujiFlg())=G_CON_FURIKAE_HONBUTANKA_HYOUJI_NOT_SEIGYO Then
-        xSql = xSql & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS SYOKUZAI "
-    Else
-    	xSql = xSql & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(xlngLogonKigyoCd,xlngTenpoCd,xObjArgument) & ") AS SYOKUZAI "
-    End If
+	xSql = xSql & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS SYOKUZAI "
 	xSql = xSql & " LEFT JOIN M_’PˆÊ"
 	xSql = xSql &   " ON SYOKUZAI.’P‰¿’PˆÊ = M_’PˆÊ.’PˆÊCD " 
 	xSql = xSql & " LEFT JOIN M_’PˆÊ AS M_U‘Ö’PˆÊ"
@@ -602,120 +557,4 @@ End Function
 
 
  %>
-
-<%
-
-Function afGetFurikaeHonbuTankaHyoujiFlg()
-'************************************************************************
-'*  ŠÖ”–¼      : Function afGetFurikaeHonbuTankaHyoujiFlg
-'*  ‹@”\ŠT—v    : M_ÝŒÉƒRƒ“ƒgƒ[ƒ‹.U‘Ö‹@”\–{•”’P‰¿•\Ž¦§ŒäÌ×¸Þ‚ðŽæ“¾
-'*  ˆø”        : 
-'*  –ß‚è’l      : 
-'*  ”õl        :
-'*  XV—š—ð	: Rev 22.4.7 V‹Kì¬ by ‰¡”ö
-'************************************************************************
-	'----------------------------------------------
-	'@ƒZƒbƒVƒ‡ƒ“/ƒVƒXƒeƒ€’l/‰Šú’l‚ðŽæ“¾
-	'----------------------------------------------
-
-    Dim xSql
-	Dim xParameterList
-	Dim xTempCnt
-	Dim xTempTbl()
-    Dim xResultCode
-	
-	Set xParameterList = New ParameterList
-	
-    xSql = "SELECT "
-	xSql = xSql & "  [M_ÝŒÉºÝÄÛ°Ù].[U‘Ö‹@”\–{•”’P‰¿•\Ž¦§ŒäÌ×¸Þ]"
-	xSql = xSql & " FROM [M_ÝŒÉºÝÄÛ°Ù] WITH(NOLOCK)"
-	xSql = xSql & " WHERE [M_ÝŒÉºÝÄÛ°Ù].[Šé‹ÆCD] = ?"
-	Call xParameterList.AddNumeric(xlngLogonKigyoCd, 8, 0)
-
-    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "afGetFurikaeHonbuTankaHyoujiFlg(ajax_reload_layer_ShokuzaiSearch.asp)", "layer_shokuzai", False)
-    Select Case xResultCode
-    Case SQL_SUCCESS
-		afGetFurikaeHonbuTankaHyoujiFlg = xTempTbl(0,0) 
-    Case SQL_DATA_NONE
-	    Call csOutputSqlLogError_Param("afGetFurikaeHonbuTankaHyoujiFlg(ajax_reload_layer_ShokuzaiSearch.asp):SQL_DATA_NONE", xSql, xParameterList)
-        xintResult = G_CON_RESULT_CODE_NG
-        Set xParameterList = New ParameterList
-        Exit Function
-    Case Else
-        'SQL_NG
-        xintResult = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
-        Set xParameterList = New ParameterList
-        Exit Function
-    End Select
-
-	Set xParameterList = Nothing
-    
-End Function
-
- %>
  
-
-
- 
-<%
-
-Function afGetTenpoFCKbn(ByVal xTenpoCd, ByVal xMotoSaki)
-'************************************************************************
-'*  ŠÖ”–¼      : Function afGetTenpoFCKbn
-'*  ‹@”\ŠT—v    : U‘ÖŒ³EU‘Öæ‚Ì“X•Ü‚Ì“X•Ü‹æ•ªAFC‹æ•ª(“X•Ü’P‰¿‚ÌŽg—p—L–³)‚ðŽæ“¾
-'*  ˆø”        : ByVal xTenpoCd  :  “X•ÜCD
-'*		        : ByVal xMotoSaki :  1FU‘ÖŒ³A2FU‘Öæ
-'*  –ß‚è’l      : 
-'*  ”õl        :
-'*  XV—š—ð	: Rev 22.4.7 V‹Kì¬ by ‰¡”ö
-'************************************************************************
-	'----------------------------------------------
-	'@ƒZƒbƒVƒ‡ƒ“/ƒVƒXƒeƒ€’l/‰Šú’l‚ðŽæ“¾
-	'----------------------------------------------
-
-    Dim xSql
-	Dim xParameterList
-	Dim xTempCnt
-	Dim xTempTbl()
-    Dim xResultCode
-	
-	Set xParameterList = New ParameterList
-	
-    xSql = "SELECT "
-	xSql = xSql & " [M_“X•Ü].[“X•Ü‹æ•ª],[M_“X•Ü].[FC‹æ•ª]"
-	xSql = xSql & " FROM [M_“X•Ü] WITH(NOLOCK)"
-	xSql = xSql & " WHERE [M_“X•Ü].[Šé‹ÆCD] = ?"
-	Call xParameterList.AddNumeric(xlngLogonKigyoCd, 8, 0) 'Šé‹ÆCD
-    xSql = xSql & " AND [M_“X•Ü].[“X•ÜCD] = ?"
-   Call xParameterList.AddNumeric(xTenpoCd, 4, 0)          '“X•ÜCD
-
-
-    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "afGetTenpoFCKbn(ajax_reload_layer_ShokuzaiSearch.asp)", "layer_shokuzai", False)
-    Select Case xResultCode
-    Case SQL_SUCCESS
-                
-        If xMotoSaki=1 Then
-            xstrFurikaeMotoTenpoKbn = xTempTbl(0,0) 
-            xstrFurikaeMotoTenpoFCKbn = xTempTbl(1,0)
-        Else
-    	    xstrFurikaeSakiTenpoKbn = xTempTbl(0,0) 
-            xstrFurikaeSakiTenpoFCKbn = xTempTbl(1,0)  
-        End If
-
-    Case SQL_DATA_NONE
-	    Call csOutputSqlLogError_Param("afGetTenpoFCKbn(ajax_reload_layer_ShokuzaiSearch.asp):SQL_DATA_NONE", xSql, xParameterList)
-        xintResult = P_CON_MEISAI_KENSAKU_ERROR
-        Set xParameterList = New ParameterList
-        Exit Function
-    Case Else
-        'SQL_NG
-        xintResult = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, P_CON_MEISAI_KENSAKU_ERROR)
-        Set xParameterList = New ParameterList
-        Exit Function
-    End Select
-
-	Set xParameterList = Nothing
-    
-End Function
-
- %>
