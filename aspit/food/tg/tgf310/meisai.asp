@@ -950,46 +950,6 @@ On Error Resume next
         exit function
     end if
 
-        '----------------------------------------------
-	' 振替機能本部単価表示制御済の単価を表示させるかどうかを判断する　
-	' 振替先店舗を基準に単価を表示させていたが、振替元が本部⇒振替先が店舗だった場合に、店舗単価が表示されていた為
-	'----------------------------------------------	
-    If cint(aglngFurikaeTankaHyoujiSeigyoFlg)=1 Then
-
-        '----------------------------------------------
-	    ' 振替元店舗 または 振替先店舗の単価どちらを利用するか判断する
-	    '----------------------------------------------	    
-        afGetTenpoFCKbn aglngMotoTenpoCd,1
-        afGetTenpoFCKbn aglngSakiTenpoCd,2
-
-         call csWriteErrorLog("meisai.asp","振替元店舗CD★" & aglngMotoTenpoCd & "振替先店舗CD★" & aglngSakiTenpoCd)
-         call csWriteErrorLog("meisai.asp","振替元店舗区分★" & agintMotoTenpoKbn & "振替先店舗区分★" & agintSakiTenpoKbn)
-         call csWriteErrorLog("meisai.asp","振替元FC区分★" & agintMotoFCKbn & "振替先FC区分★" & agintSakiFCKbn)
-
-
-                
-        '振替元が店舗単価を利用 ※店舗区分 <> 1(本部) かつ FC区分 = 1(店舗単価を利用する)
-        If cint(agintMotoTenpoKbn) <> 1 And cint(agintMotoFCKbn) = 1 Then
-            aglngTenpoCd = aglngMotoTenpoCd
-       '     aglngSakiTenpoCd = aglngMotoTenpoCd
-
-        '振替元、振替先共に本部単価を利用 ※店舗区分 = 1(本部) または FC区分 = 0(店舗単価を利用しない)	
-        ElseIf (cint(agintMotoTenpoKbn) = 1 Or cint(agintMotoFCKbn) = 0) And (cint(agintSakiTenpoKbn) = 1 Or cint(agintSakiFCKbn) = 0) Then
-            aglngTenpoCd = aglngMotoTenpoCd
-        '    aglngSakiTenpoCd = aglngMotoTenpoCd
-
-        Else
-            aglngTenpoCd = aglngSakiTenpoCd
-    '        aglngMotoTenpoCd = aglngSakiTenpoCd
-
-        End If
-
-
-    End If
-
-    'aglngMotoTenpoCd = 3
-    'aglngSakiTenpoCd = 1
-    
     'ワークテーブルにデータ追加
     'G_振替Fより取得 ⇒ 新規及び変更振替確定：科目CDが未指定を考慮
     apstrSQL = ""
@@ -1058,11 +1018,11 @@ On Error Resume next
     apstrSQL = apstrSQL & "              THEN G_振替F.振替数量 "
     apstrSQL = apstrSQL & "              ELSE G_入荷予定F.発注数量 END "
     apstrSQL = apstrSQL & "         , 0)"
-   ' apstrSQL = apstrSQL & ", IsNull(G_入荷予定F.発注単価,IsNull(G_振替F.振替単価,"
+    apstrSQL = apstrSQL & ", IsNull(G_入荷予定F.発注単価,IsNull(G_振替F.振替単価,"
     if cint(agintMotoTenpoKbn)=2 then
-     	apstrSQL = apstrSQL & " ," & cfGetSqlJissekiTanka(agstrFurikaebi,0,1) & " AS [単価]"
+        apstrSQL = apstrSQL & cfGetSqlJissekiTanka(agstrFurikaebi,0,1) & ")) AS [単価]"
     else
-		apstrSQL = apstrSQL & " ," & cfGetSqlJissekiTanka(agstrFurikaebi,1,1) & " AS [単価]"
+        apstrSQL = apstrSQL & cfGetSqlJissekiTanka(agstrFurikaebi,1,1) & ")) AS [単価]"
     end if
     apstrSQL = apstrSQL & ", ISNULL(CASE WHEN G_入荷予定F.発注金額 IS NULL "
     apstrSQL = apstrSQL & "              THEN G_振替F.振替金額 "
@@ -1106,7 +1066,7 @@ On Error Resume next
     apstrSQL = apstrSQL & ", 0 振替伝票番号 "
 
 'TODO 分岐処理追加
-    apstrSQL = apstrSQL & "  FROM (" & cfGetSubQuery_TenpoShiyoShokuzai(aglngKigyoCd,3,xObjArgument) 
+    apstrSQL = apstrSQL & "  FROM (" & cfGetSubQuery_TenpoShiyoShokuzai(aglngKigyoCd,aglngMotoTenpoCd,xObjArgument) 
     apstrSQL = apstrSQL & "       ) AS SYOKUZAI "
 
     apstrSQL = apstrSQL & "  LEFT JOIN"
@@ -1303,14 +1263,13 @@ On Error Resume next
     ' WHERE
     apstrSQL = apstrSQL & " WHERE [SYOKUZAI].[企業CD] = " & aglngKigyoCd
     apstrSQL = apstrSQL & "   AND [SYOKUZAI].[企業食材CD] = '" & aglngShokuzaiCd & "'"
-  '  apstrSQL = apstrSQL & "   AND [SYOKUZAI].[店舗CD] = '" & aglngSakiTenpoCd & "'"
     apstrSQL = apstrSQL & "   AND [SYOKUZAI].[取扱開始日] <= '" & agstrFurikaebi & "'"
     apstrSQL = apstrSQL & "   AND [SYOKUZAI].[取扱終了日] > '" & agstrFurikaebi & "'"
     apstrSQL = apstrSQL & "   AND NOT ([SYOKUZAI].[ロス管理対象区分] = 0 AND [SYOKUZAI].[半製品区分] = 1 )"
     apstrSQL = apstrSQL & "   AND [SYOKUZAI].[開始日] <= '" & agstrFurikaebi & "'"
     apstrSQL = apstrSQL & "   AND [SYOKUZAI].[終了日] > '" & agstrFurikaebi & "'"
 
-         call csWriteErrorLog("食材振替meisai.asp",apstrSQL)
+call csWriteErrorLog("食材SQL☆",apstrSQL)
 
     '実行
     objConn.EXECUTE apstrSQL
@@ -1320,12 +1279,114 @@ On Error Resume next
         call asErrorHTML(99)
         exit function
     end if
+       
+       
+      afUpdateTanka()
+
 
     afCreateWkData = true
 
 end function
 %>
 
+<%
+function afUpdateTanka()
+'************************************************************************
+'*  関数名　　: function afUpdateTanka()
+'*  版数　　　: 001
+'*  機能概要　: ワーク作成
+'*  引数　　　: 無し
+'*  戻り値　　: True:正常終了,False:異常終了
+'*  備考　　　:
+'*  更新履歴　: 2006/02/17 Ver 001 版数を001とする  by toho大森
+'*            : 2010/06/04 Rev 10.6.4 単価設定機能追加対応:ﾛｸﾞ出力機能追加 by宮本
+'*            : Rev 13.11.01 配送ﾊﾟﾀｰﾝ追加・在庫ファイル更新判定追加 by minenaga
+'*            : Rev 15.11.6 仕入先切替された食材検索時の不具合修正 by 末永
+'************************************************************************
+    Dim apobjCommand       'ｺﾏﾝﾄﾞ
+    Dim apstrSQL           'SQL文
+    Dim strGetsudo         '月度
+
+    Dim xObjArgument
+    '共通SQL関数用オブジェクト生成
+    Set xObjArgument = New Argument_TenpoShiyoShokuzai
+    
+    xObjArgument.Select_KigyoItem = True
+    xObjArgument.Select_ShiiresakiItem = True
+
+On Error Resume next
+
+   ' afUpdateTanka=false
+
+   '----------------------------------------------
+	' 振替機能本部単価表示制御済の単価を表示させるかどうかを判断する　
+	' 振替先店舗を基準に単価を表示させていたが、振替元が本部⇒振替先が店舗だった場合に、店舗単価が表示されていた為
+	'----------------------------------------------	
+    If cint(aglngFurikaeTankaHyoujiSeigyoFlg)=1 Then
+
+        '----------------------------------------------
+	    ' 振替元店舗 または 振替先店舗の単価どちらを利用するか判断する
+	    '----------------------------------------------	    
+        afGetTenpoFCKbn aglngMotoTenpoCd,1
+        afGetTenpoFCKbn aglngSakiTenpoCd,2
+                
+        '振替元が店舗単価を利用 ※店舗区分 <> 1(本部) かつ FC区分 = 1(店舗単価を利用する)
+        If cint(agintMotoTenpoKbn) <> 1 And cint(agintMotoFCKbn) = 1 Then
+
+        '振替元、振替先共に本部単価を利用 ※店舗区分 = 1(本部) または FC区分 = 0(店舗単価を利用しない)	
+        ElseIf (cint(agintMotoTenpoKbn) = 1 Or cint(agintMotoFCKbn) = 0) And (cint(agintSakiTenpoKbn) = 1 Or cint(agintSakiFCKbn) = 0) Then
+           
+          Else
+     exit Function
+
+
+        End If
+
+
+    End If
+    
+
+    apstrSQL = "UPDATE WG_食材振替一括入力 SET "
+	apstrSQL = apstrSQL & " 単価 = (SELECT"
+    if cint(agintMotoTenpoKbn)=2 then
+        apstrSQL = apstrSQL & "(" & cfGetSqlJissekiTanka(agstrFurikaebi,0,1) & ") AS [単価]"
+    else
+        apstrSQL = apstrSQL & "(" & cfGetSqlJissekiTanka(agstrFurikaebi,1,1) & ") AS [単価]"
+    end if
+    	apstrSQL = apstrSQL & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(aglngKigyoCd,aglngMotoTenpoCd,xObjArgument) & ") AS SYOKUZAI "
+    	' WHERE
+	apstrSQL = apstrSQL & " WHERE"
+	apstrSQL = apstrSQL & "     [SYOKUZAI].[企業CD] = " & aglngKigyoCd
+    apstrSQL = apstrSQL & " AND [SYOKUZAI].[企業食材CD] = " & aglngShokuzaiCd
+	apstrSQL = apstrSQL & " AND [SYOKUZAI].[店舗CD] = " & aglngMotoTenpoCd
+	apstrSQL = apstrSQL & " AND [SYOKUZAI].[開始日] <= '" & agstrFurikaebi & "'"
+	apstrSQL = apstrSQL & " AND [SYOKUZAI].[終了日] > '" & agstrFurikaebi & "'"
+	apstrSQL = apstrSQL & " AND NOT ("
+	apstrSQL = apstrSQL & "      [SYOKUZAI].[ロス管理対象区分] = 0 AND "
+	apstrSQL = apstrSQL & "      [SYOKUZAI].[半製品区分] = 1 "
+	apstrSQL = apstrSQL & "          ))"
+
+		    		    
+	apstrSQL = apstrSQL & " WHERE SESSIONID = '" & agstrSessionID & "'"
+	apstrSQL = apstrSQL & "  AND  作成日時 = '" & agstrSysDate & "'"
+    apstrSQL = apstrSQL & "  AND  企業CD = " & aglngKigyoCd
+    apstrSQL = apstrSQL & "  AND  企業食材CD = " &  aglngShokuzaiCd
+    apstrSQL = apstrSQL & "  AND  振替元店舗CD = " &  aglngMotoTenpoCd
+	apstrSQL = apstrSQL & "  AND  振替先店舗CD = " &  aglngSakiTenpoCd
+
+    '実行
+    objConn.EXECUTE apstrSQL
+    'エラー
+    if err<>0 then
+        Call csOutputLogTxt(err.number, "afUpdateTanka(meisai.asp):" & err.Description & "【SQL】" & apstrSQL, "Error", "tgf310")
+        call asErrorHTML(99)
+        exit function
+    end if
+
+  '  afUpdateTanka = true
+	
+end function
+%>
 <%
 Sub asEditHTML()
 '************************************************************************
