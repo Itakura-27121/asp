@@ -12,7 +12,6 @@ Sub asCreateHtml_Meisai()
 '*              : Rev 14.6.13  引継パラメータ変更(店舗Idx→店舗CD) by 福岡
 '*              : Rev 15.1.14  データ修正不可時食材表示機能追加(不具合対応) by tamura
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
-'*				: Rev 22.4.11   No.224 在庫棚卸管理システムにおける本部単価関連項目の表示改修（s-1098）by 横尾
 '************************************************************************
 	Dim xIdx
 	
@@ -122,31 +121,6 @@ Call asCreateHtml_Common_Message
 <Div id="idDivFurikaeMotoTenpoSelector_TenpoCd" style="display:none"><input type="hidden" id="idFurikaeMotoTenpoSelector_TenpoCd" value="<%=xMotoTenpoCd%>"></div>
 <!--店舗CD (振替先)-->
 <Div id="idDivFurikaeSakiTenpoSelector_TenpoCd" style="display:none"><input type="hidden" id="idFurikaeSakiTenpoSelector_TenpoCd" value="<%=xSakiTenpoCd%>"></div>
-
-
-<!--振替先店舗変更時、判定用-->
-<Div id="idDivHenkouMotoTenpoSelector_TenpoKbn" style="display:none">
-    <!--店舗区分 (変更元)-->
-    <input type="hidden" id="idHenkouMotoTenpoSelector_TenpoKbn">
-    <!--FC区分 (変更元)-->
-    <input type="hidden" id="idHenkouMotoTenpoSelector_FCKbn">
-    <!--M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ(変更元)-->
-    <input type="hidden" id="idFurikaeHonbuTankaHyoujiFlg">
-
-</div>
-
-<Div id="idDivHenkouSakiTenpoSelector_TenpoKbn" style="display:none">
-    <!--店舗区分 (変更先)-->
-    <input type="hidden" id="idHenkouSakiTenpoSelector_TenpoKbn">
-    <!--FC区分 (変更先)-->
-    <input type="hidden" id="idHenkouSakiTenpoSelector_FCKbn">
-    <!--M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ(変更先)-->
-    <input type="hidden" id="idFurikaeHonbuTankaHyoujiFlg">
-</div>
-
-
-
-
 
 <!-- 【tgf430】▼Div④振替伝票明細(ヘッダ部)▼<br> -->
 <div id="idFurikaeDenpyouMeisai" class="FurikaeDenpyouMeisai" style="height:auto; width:900px;">
