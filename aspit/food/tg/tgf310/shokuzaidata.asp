@@ -344,9 +344,9 @@ Sub asEditHTML()
 	<tr><td>
         
   <% if aglngFurikaeTankaHyoujiSeigyoFlg = 0 then %>
-	<form action="meisai.asp" method="POST" name="frmShokuzai" target="fraMeisai" onsubmit="return false">
+	<form action="meisai_SeigyoFlag_Off.asp" method="POST" name="frmShokuzai" target="fraMeisai" onsubmit="return false">
   <% else %>
-    <form action="meisai_tenpo_shokuzai.asp" method="POST" name="frmShokuzai" target="fraMeisai" onsubmit="return false">
+    <form action="meisai_SeigyoFlag_On.asp" method="POST" name="frmShokuzai" target="fraMeisai" onsubmit="return false">
   <% end if %>
 	<!--Œ©o‚µE–¾×•”-->
 	<table ALIGN="center" BORDER="1" CELLSPACING="1" CELLPADDING="1" width="700px" bordercolor="<% = GG_TABLE_BORDERCOLOR %>" bordercolordark="<% = GG_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = GG_TABLE_BORDERCOLORLIGHT %>">
@@ -429,9 +429,9 @@ Sub asNullHTML()
 %>
 <body onLoad="frmShokuzai.submit();">
   <% if aglngFurikaeTankaHyoujiSeigyoFlg = 0 then %>
-	<form action="meisai.asp" method="POST" name="frmShokuzai" target="fraMeisai" onsubmit="return false">
+	<form action="meisai_SeigyoFlag_Off.asp" method="POST" name="frmShokuzai" target="fraMeisai" onsubmit="return false">
   <% else %>
-    <form action="meisai_tenpo_shokuzai.asp" method="POST" name="frmShokuzai" target="fraMeisai" onsubmit="return false">
+    <form action="meisai_SeigyoFlag_On.asp" method="POST" name="frmShokuzai" target="fraMeisai" onsubmit="return false">
   <% end if %>
 		<input type="hidden" name="hidMsg" value="<%=agstrMsg%>">	<!--´×°Ò¯¾°¼Þ-->	    
 		<input type="hidden" name="selKensu" value="<%=Request("selKensu")%>">			<!--•\Ž¦Œ”-->
