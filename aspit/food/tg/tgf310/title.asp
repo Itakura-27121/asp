@@ -33,10 +33,10 @@
 	{
 
         if(apTankaSeigyoFlg == 0){
-            url = '../subwin/tanka/entry.asp?cgstrKaishibi=' + apstrKaishibi
+            url = '../subwin/tanka/entry_SeigyoFlag_Off.asp?cgstrKaishibi=' + apstrKaishibi
         }
         else{
-            url = '../subwin/tanka/entry_tenpo_shokuzai.asp?cgstrKaishibi=' + apstrKaishibi
+            url = '../subwin/tanka/entry_SeigyoFlag_On.asp?cgstrKaishibi=' + apstrKaishibi
         }
 		url = url + '&cgstrTenpoCd=' + apstrTenpoCd + '&cgstrBumonCd=' + apstrBumonCd 	
 		url = url + '&cgstrSyokuzaiCd=' + apstrSyokuzaiCd + '&cgstrHuriKbn=' + apnumHuriKbn
