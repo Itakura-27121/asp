@@ -34,6 +34,7 @@
 '*              : Rev 14.11.12 共通処理修正に対応 by 鈴木
 '*              : Rev 14.12.2  include漏れ対応 by 末永
 '*              : Rev 21.1.25  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
+'*				: Rev 22.4.18   No.224 在庫棚卸管理システムにおける本部単価関連項目の表示改修（s-1098）by 横尾
 '************************************************************************
 %>
 <html>
@@ -329,6 +330,8 @@ Dim aglngSakiGyotaiCd	'振替先業態CD
 Dim aglngSakiBumonCd    '振替先部門CD
 
 Dim aglngTenpoCd        '店舗コード
+Dim aglngSakiTenpoCdArrayList        '振替先店舗コード配列
+Dim aglngSakiTenpoCdAllArrayList()   '全振替先店舗コード配列
 
 Dim aglngKamokuCd		'科目CD
 
@@ -449,6 +452,8 @@ Sub Main()
 	aglngSakiTenpoCd= Request("selSakiTenpo")		'振替先店舗CD
 	aglngSakiBumonCd= Request("selSakiBumon")		'振替先部門CD
 
+    aglngSakiTenpoCdArrayList = Split(aglngSakiTenpoCd, ", ")		'振替先店舗CD
+
 	aglngKamokuCd	=Request("selKamoku")			'科目CD
 	aglngShiireCd	= Request("hidShiireCd")		'仕入先コード
 	aglngShokuzaiCd = Request("hidShokuzaiCd")		'食材コード
@@ -507,7 +512,8 @@ Sub Main()
 			Call asErrorHTML(20)
             exit sub
         end if
-        if Not(afGetSyokuzaiInfo) then exit sub
+        if Not(afGetSyokuzaiInfo) then exit sub  
+         afGetSTenpo()
         'ワーク作成
         if afCreateWkData() = false then exit sub
     end if
@@ -916,6 +922,7 @@ function afCreateWkData()
     Dim strGetsudo         '月度
 
     Dim xObjArgument
+    Dim xIdx
 
 On Error Resume next
 
@@ -1269,7 +1276,6 @@ On Error Resume next
     apstrSQL = apstrSQL & "   AND [SYOKUZAI].[開始日] <= '" & agstrFurikaebi & "'"
     apstrSQL = apstrSQL & "   AND [SYOKUZAI].[終了日] > '" & agstrFurikaebi & "'"
 
-call csWriteErrorLog("食材SQL☆",apstrSQL)
 
     '実行
     objConn.EXECUTE apstrSQL
@@ -1280,8 +1286,18 @@ call csWriteErrorLog("食材SQL☆",apstrSQL)
         exit function
     end if
        
-       
-      afUpdateTanka()
+    '振替先店舗に選択無しが選択されている場合 
+    if aglngSakiTenpoCdArrayList(0) ="NOSELECT" then
+        for xIdx =0 to ubound(aglngSakiTenpoCdAllArrayList)
+           afUpdateTanka(aglngSakiTenpoCdAllArrayList(xIdx))
+        next
+
+    else    
+        for xIdx =0 to ubound(aglngSakiTenpoCdArrayList)
+            afUpdateTanka(aglngSakiTenpoCdArrayList(xIdx))
+        next
+
+    end if
 
 
     afCreateWkData = true
@@ -1290,7 +1306,7 @@ end function
 %>
 
 <%
-function afUpdateTanka()
+function afUpdateTanka(Byval xSakiTenpoCd)
 '************************************************************************
 '*  関数名　　: function afUpdateTanka()
 '*  版数　　　: 001
@@ -1316,7 +1332,6 @@ function afUpdateTanka()
 
 On Error Resume next
 
-   ' afUpdateTanka=false
 
    '----------------------------------------------
 	' 振替機能本部単価表示制御済の単価を表示させるかどうかを判断する　
@@ -1328,7 +1343,7 @@ On Error Resume next
 	    ' 振替元店舗 または 振替先店舗の単価どちらを利用するか判断する
 	    '----------------------------------------------	    
         afGetTenpoFCKbn aglngMotoTenpoCd,1
-        afGetTenpoFCKbn aglngSakiTenpoCd,2
+        afGetTenpoFCKbn xSakiTenpoCd,2
                 
         '振替元が店舗単価を利用 ※店舗区分 <> 1(本部) かつ FC区分 = 1(店舗単価を利用する)
         If cint(agintMotoTenpoKbn) <> 1 And cint(agintMotoFCKbn) = 1 Then
@@ -1336,8 +1351,8 @@ On Error Resume next
         '振替元、振替先共に本部単価を利用 ※店舗区分 = 1(本部) または FC区分 = 0(店舗単価を利用しない)	
         ElseIf (cint(agintMotoTenpoKbn) = 1 Or cint(agintMotoFCKbn) = 0) And (cint(agintSakiTenpoKbn) = 1 Or cint(agintSakiFCKbn) = 0) Then
            
-          Else
-     exit Function
+        Else
+            exit Function
 
 
         End If
@@ -1347,14 +1362,43 @@ On Error Resume next
     
 
     apstrSQL = "UPDATE WG_食材振替一括入力 SET "
-	apstrSQL = apstrSQL & " 単価 = (SELECT"
+	apstrSQL = apstrSQL & " 振替単価 = (SELECT"
     if cint(agintMotoTenpoKbn)=2 then
-        apstrSQL = apstrSQL & "(" & cfGetSqlJissekiTanka(agstrFurikaebi,0,1) & ") AS [単価]"
+        apstrSQL = apstrSQL & "(" & cfGetSqlJissekiTanka(agstrFurikaebi,0,1) & ")"
     else
-        apstrSQL = apstrSQL & "(" & cfGetSqlJissekiTanka(agstrFurikaebi,1,1) & ") AS [単価]"
+        apstrSQL = apstrSQL & "(" & cfGetSqlJissekiTanka(agstrFurikaebi,1,1) & ")"
     end if
+
     	apstrSQL = apstrSQL & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(aglngKigyoCd,aglngMotoTenpoCd,xObjArgument) & ") AS SYOKUZAI "
-    	' WHERE
+    
+    apstrSQL = apstrSQL & " LEFT JOIN M_単位"
+	apstrSQL = apstrSQL &   " ON SYOKUZAI.単価単位 = M_単位.単位CD " 
+	apstrSQL = apstrSQL & " LEFT JOIN M_単位 AS M_振替単位"
+	apstrSQL = apstrSQL &   " ON SYOKUZAI.本部在庫単位 = M_振替単位.単位CD " 
+
+	apstrSQL = apstrSQL & " LEFT JOIN"
+	apstrSQL = apstrSQL &      " (SELECT "
+	apstrSQL = apstrSQL &        "  CASE WHEN 年月 = dbo.fn_GetGetsudo('" & agstrFurikaebi & "',決算日,月度ﾌﾗｸﾞ) THEN 当月末本部最終仕入単価 ELSE 翌月末本部最終仕入単価 END as 本部単価"
+	apstrSQL = apstrSQL &        " ,CASE WHEN 年月 = dbo.fn_GetGetsudo('" & agstrFurikaebi & "',決算日,月度ﾌﾗｸﾞ) THEN 当月末最終仕入単価 ELSE 翌月末最終仕入単価 END as 店舗単価"
+	apstrSQL = apstrSQL &        " ,M_企業.企業CD,店舗CD,部門CD,企業食材CD FROM G_在庫F "
+	apstrSQL = apstrSQL & "		  LEFT JOIN M_企業"
+	apstrSQL = apstrSQL & "		  ON M_企業.企業CD = G_在庫F.企業CD"
+	apstrSQL = apstrSQL &      " WHERE G_在庫F.企業CD = " & aglngKigyoCd & " AND 店舗CD = " & aglngMotoTenpoCd 
+	if cfTryCLng(aglngMotoBumonCd,-1)=-1 then
+		apstrSQL = apstrSQL &      " AND 部門CD = 0"
+	else
+		apstrSQL = apstrSQL &      " AND 部門CD = " & aglngMotoBumonCd
+	end if
+	apstrSQL = apstrSQL & ") as WK"
+	apstrSQL = apstrSQL & " ON SYOKUZAI.企業CD =  WK.企業CD "
+	apstrSQL = apstrSQL & " AND SYOKUZAI.店舗CD =  WK.店舗CD "
+	apstrSQL = apstrSQL & " AND SYOKUZAI.企業食材CD =  WK.企業食材CD "
+
+	apstrSQL = apstrSQL & " LEFT JOIN (SELECT * FROM WTS_振替伝票MF_食材 WHERE SESSIONID = '" & agstrSessionID & "' AND 作成日時 = '" & agstrSysDate & "') AS  WTS_振替伝票MF_食材"
+	apstrSQL = apstrSQL & " ON SYOKUZAI.企業CD = WTS_振替伝票MF_食材.企業CD"
+	apstrSQL = apstrSQL & " AND SYOKUZAI.企業食材CD = WTS_振替伝票MF_食材.企業食材CD"
+
+    ' WHERE
 	apstrSQL = apstrSQL & " WHERE"
 	apstrSQL = apstrSQL & "     [SYOKUZAI].[企業CD] = " & aglngKigyoCd
     apstrSQL = apstrSQL & " AND [SYOKUZAI].[企業食材CD] = " & aglngShokuzaiCd
@@ -1365,14 +1409,15 @@ On Error Resume next
 	apstrSQL = apstrSQL & "      [SYOKUZAI].[ロス管理対象区分] = 0 AND "
 	apstrSQL = apstrSQL & "      [SYOKUZAI].[半製品区分] = 1 "
 	apstrSQL = apstrSQL & "          ))"
-
-		    		    
+    
+    apstrSQL = apstrSQL & " ,本部最終仕入単価 = 振替単価"
+	    		    
 	apstrSQL = apstrSQL & " WHERE SESSIONID = '" & agstrSessionID & "'"
 	apstrSQL = apstrSQL & "  AND  作成日時 = '" & agstrSysDate & "'"
     apstrSQL = apstrSQL & "  AND  企業CD = " & aglngKigyoCd
     apstrSQL = apstrSQL & "  AND  企業食材CD = " &  aglngShokuzaiCd
     apstrSQL = apstrSQL & "  AND  振替元店舗CD = " &  aglngMotoTenpoCd
-	apstrSQL = apstrSQL & "  AND  振替先店舗CD = " &  aglngSakiTenpoCd
+	apstrSQL = apstrSQL & "  AND  振替先店舗CD = " &  xSakiTenpoCd
 
     '実行
     objConn.EXECUTE apstrSQL
@@ -1383,7 +1428,6 @@ On Error Resume next
         exit function
     end if
 
-  '  afUpdateTanka = true
 	
 end function
 %>
@@ -2620,3 +2664,66 @@ Function afGetTenpoFCKbn(ByVal xTenpoCd, ByVal xMotoSaki)
 End Function
 
  %>
+
+<%
+function afGetSTenpo()
+'************************************************************************
+'*  関数名　　: function afGetSTenpo() 
+'*  版数　　　: 001
+'*  機能概要　: 検索条件の店舗データ取得
+'*  引数　　　: 無し
+'*  備考　　　:
+'*  更新履歴　: Rev 22.4.18 新規作成 by 横尾
+'************************************************************************
+     Dim xSql
+	Dim xParameterList
+	Dim xTempCnt
+	Dim xTempTbl()
+    Dim xResultCode
+    Dim aglngComType
+    Dim xIdx
+
+ 	Set xParameterList = New ParameterList
+
+    aglngComType = Session("wk_ComType")	'利用者区分(仕入先:2 本部:3 店舗:4)
+	
+	'店舗マスタからデータ取得
+	xSql = "SELECT 店舗CD "
+	xSql = xSql & " FROM M_店舗 "
+	xSql = xSql & " WHERE 企業CD = ?" 
+   	Call xParameterList.AddNumeric(aglngKigyoCd, 8, 0) '企業CD
+
+	if aglngComType = 4 then	'利用者区分：4(店舗)の場合は当該店舗を除外
+		xSql = xSql & " AND	店舗CD <>  ?"
+     Call xParameterList.AddNumeric(xTenpoCd, 4, 0)          '店舗CD
+	end if
+	xSql = xSql & " ORDER BY 店舗CD"
+
+	xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "afGetSTenpo(meisai.asp)", "tgf310", False)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+
+    ReDim Preserve aglngSakiTenpoCdAllArrayList(xTempCnt-1)
+
+       for xIdx = 0 to xTempCnt-1
+
+           aglngSakiTenpoCdAllArrayList(xIdx) = xTempTbl(0,xIdx)
+       next
+
+    Case SQL_DATA_NONE
+	     call asErrorHTML(4)
+        Set xParameterList = New ParameterList
+        Exit Function
+    Case Else
+        'SQL_NG
+        call csOutputLogTxt(err.number, "afGetSTenpo(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error", "tgf310")
+        call asErrorHTML(99)
+        Set xParameterList = New ParameterList
+        Exit Function
+    End Select
+
+	Set xParameterList = Nothing
+	
+	
+End function
+%>
