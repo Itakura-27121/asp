@@ -14,6 +14,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: 2006/02/15 Ver 001 版数を001とする  toho大森
 '*                : 2010/06/04 Rev 10.6.4 単価設定機能追加対応 by宮本
+'*				  : Rev 22.4.18   No.224 在庫棚卸管理システムにおける本部単価関連項目の表示改修（s-1098）by 横尾
 '************************************************************************
 %>
 <html>
@@ -28,10 +29,15 @@
 
 	var SubWin
     //単価設定へのｳｲﾝﾄﾞｳの制御
-    function asOpenWin(apstrKaishibi,apstrTenpoCd,apstrBumonCd,apstrSyokuzaiCd,apnumHuriKbn,apnumRowCnt,apnumTanka)
-    {
+    function asOpenWin(apstrKaishibi,apstrTenpoCd,apstrBumonCd,apstrSyokuzaiCd,apnumHuriKbn,apnumRowCnt,apnumTanka,apTankaSeigyoFlg)
+	{
 
-    	url = '../subwin/tanka/entry.asp?cgstrKaishibi=' + apstrKaishibi
+        if(apTankaSeigyoFlg == 0){
+            url = '../subwin/tanka/entry.asp?cgstrKaishibi=' + apstrKaishibi
+        }
+        else{
+            url = '../subwin/tanka/entry_tenpo_shokuzai.asp?cgstrKaishibi=' + apstrKaishibi
+        }
 		url = url + '&cgstrTenpoCd=' + apstrTenpoCd + '&cgstrBumonCd=' + apstrBumonCd 	
 		url = url + '&cgstrSyokuzaiCd=' + apstrSyokuzaiCd + '&cgstrHuriKbn=' + apnumHuriKbn
 	 	url = url + '&cgstrRowCnt=' + apnumRowCnt + '&cgstrTanka=' + apnumTanka;
