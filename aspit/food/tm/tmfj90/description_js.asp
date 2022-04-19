@@ -2066,27 +2066,10 @@ function asSetMenuNameAll(vObj)
                 <%'結果メッセージ表示'%>
                 var xResult = $.parseJSON(text);
                 if (xResult.intResultCode == <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>) {
-                    <%'キー値が変数でばらせないので、直接記載'%>
-                    $("#idLabelMenuName_0").text(xResult.strResultMenuName0);
-                    $("#idLabelMenuName_1").text(xResult.strResultMenuName1);
-                    $("#idLabelMenuName_2").text(xResult.strResultMenuName2);
-                    $("#idLabelMenuName_3").text(xResult.strResultMenuName3);
-                    $("#idLabelMenuName_4").text(xResult.strResultMenuName4);
-                    $("#idLabelMenuName_5").text(xResult.strResultMenuName5);
-                    $("#idLabelMenuName_6").text(xResult.strResultMenuName6);
-                    $("#idLabelMenuName_7").text(xResult.strResultMenuName7);
-                    $("#idLabelMenuName_8").text(xResult.strResultMenuName8);
-                    $("#idLabelMenuName_9").text(xResult.strResultMenuName9);
-                    $("#idLabelMenuName_10").text(xResult.strResultMenuName10);
-                    $("#idLabelMenuName_11").text(xResult.strResultMenuName11);
-                    $("#idLabelMenuName_12").text(xResult.strResultMenuName12);
-                    $("#idLabelMenuName_13").text(xResult.strResultMenuName13);
-                    $("#idLabelMenuName_14").text(xResult.strResultMenuName14);
-                    $("#idLabelMenuName_15").text(xResult.strResultMenuName15);
-                    $("#idLabelMenuName_16").text(xResult.strResultMenuName16);
-                    $("#idLabelMenuName_17").text(xResult.strResultMenuName17);
-                    $("#idLabelMenuName_18").text(xResult.strResultMenuName18);
-                    $("#idLabelMenuName_19").text(xResult.strResultMenuName19);
+                    for (var vIdxx = 0; vIdxx <  <%=P_CON_MAX_AT_PATTERN%>; vIdxx++) {
+                        var vResultMenuName = eval("xResult.strResultMenuName" + vIdxx);
+                        $("#idLabelMenuName_" + vIdxx).text(vResultMenuName);
+                    }
 
                     <%'レイヤ内Divをクリア'%>
                     $("#divMain_Insert").show();
