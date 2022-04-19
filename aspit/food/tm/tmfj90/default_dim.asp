@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : モジュールグローバル変数の宣言
 '*  備考        : 定数はconst.asp
 '*  更新履歴    : Rev 15.01.27 新規作成 by八太
+'*              : Rev 22.4.18 No.362 営業コメント入力設定マスタ明細増対応（help-7651） by 川上
 '************************************************************************
 
 
@@ -83,8 +84,10 @@ Dim apstrSelectedTenpo          '検索時の店舗選択対象（文字列、,区切りで来る）
 Dim apstrSelectedGyotaiName     '検索時の業態選択対象名（文字列）
 Dim apstrSelectedTenpoName      '検索時の店舗選択対象名（文字列、,区切りで来る）
 
-Dim apdateDisplayDateFrom(10)
-Dim apdateDisplayDateTo(10)
+Dim apdateDisplayDateFrom() 
+ReDim apdateDisplayDateFrom(P_CON_MAX_AT_PATTERN) 
+Dim apdateDisplayDateTo() 
+ReDim apdateDisplayDateTo(P_CON_MAX_AT_PATTERN)   
 
 Dim apSelectedGyotai
 Dim apSelectedGyotaiName
