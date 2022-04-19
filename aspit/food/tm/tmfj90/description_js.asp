@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 15.01.27 新規作成 by八太
 '*              : Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'*              : Rev 22.4.18 No.362 営業コメント入力設定マスタ明細増対応（help-7651） by 川上
 '************************************************************************
 
 
@@ -1111,9 +1112,9 @@ function afValidateInput_Insert() {
 
         var $xIntInputOrder;
         $xIntInputOrder = xObjOrderby.val();
-        if (($xIntInputOrder >= 1 && $xIntInputOrder <= 10 ) || ($xIntInputOrder == "")) {
+        if (($xIntInputOrder >= 1 && $xIntInputOrder <= <%= P_CON_MAX_AT_PATTERN %> ) || ($xIntInputOrder == "")) {
         }else{
-            alert("表示順は、1～10を入力してください");
+            alert("表示順は、1～" + <%= P_CON_MAX_AT_PATTERN %> + "を入力してください");
             xObjOrderby.focus();
             return false;
         }
@@ -2076,6 +2077,16 @@ function asSetMenuNameAll(vObj)
                     $("#idLabelMenuName_7").text(xResult.strResultMenuName7);
                     $("#idLabelMenuName_8").text(xResult.strResultMenuName8);
                     $("#idLabelMenuName_9").text(xResult.strResultMenuName9);
+                    $("#idLabelMenuName_10").text(xResult.strResultMenuName10);
+                    $("#idLabelMenuName_11").text(xResult.strResultMenuName11);
+                    $("#idLabelMenuName_12").text(xResult.strResultMenuName12);
+                    $("#idLabelMenuName_13").text(xResult.strResultMenuName13);
+                    $("#idLabelMenuName_14").text(xResult.strResultMenuName14);
+                    $("#idLabelMenuName_15").text(xResult.strResultMenuName15);
+                    $("#idLabelMenuName_16").text(xResult.strResultMenuName16);
+                    $("#idLabelMenuName_17").text(xResult.strResultMenuName17);
+                    $("#idLabelMenuName_18").text(xResult.strResultMenuName18);
+                    $("#idLabelMenuName_19").text(xResult.strResultMenuName19);
 
                     <%'レイヤ内Divをクリア'%>
                     $("#divMain_Insert").show();

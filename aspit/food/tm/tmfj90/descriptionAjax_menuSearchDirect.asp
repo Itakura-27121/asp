@@ -14,6 +14,7 @@ Response.Clear()
 '*  機能概要    : 検索ウィンドウを介さずに、直接メニュー名を取得する
 '*  備考        : 
 '*  更新履歴    : Rev YY.M.D 新規作成 by----
+'*              : Rev 22.4.18 No.362 営業コメント入力設定マスタ明細増対応（help-7651） by 川上
 '************************************************************************
     
     Const IDX_MENU_CD    = 0
@@ -54,8 +55,10 @@ Response.Clear()
 
     Dim apintMaxPage            '総ページ数
     
-    Dim apTblMenuCode(10)
-    Dim apTblMenuName(10)
+    Dim apTblMenuCode()
+    ReDim apTblMenuCode(P_CON_MAX_AT_PATTERN) 
+    Dim apTblMenuName()
+    ReDim apTblMenuName(P_CON_MAX_AT_PATTERN) 
     
     '--------------------------------------------------------
     ' セッションチェック

@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 15.01.27 新規作成 by八太
 '*              : Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'*              : Rev 22.4.18 No.362 営業コメント入力設定マスタ明細増対応（help-7651） by 川上
 '************************************************************************
 
 
@@ -278,8 +279,8 @@ aparrSelectBunruiID(2) = "2"
 aparrSelectBunruiID(3) = "3"
 aparrSelectBunruiID(4) = "4"
 
-'明細グループの１パターンにおける表示行数（10）
-Const P_CON_MAX_AT_PATTERN               = 10 '１０行を表示最大とする
+'明細グループの１パターンにおける表示行数（20）
+Const P_CON_MAX_AT_PATTERN               = 20 '２０行を表示最大とする
 
 '明細グループの登録時独自ステータス
 Const P_CON_DUPLICATE_DAYS               = 101  '別パターンと日付が重複
