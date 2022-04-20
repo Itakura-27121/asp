@@ -23,7 +23,7 @@
 
 <%
 '************************************************************************
-'*  ƒtƒ@ƒCƒ‹–¼  : meisai_tenpo_shokuzai.asp
+'*  ƒtƒ@ƒCƒ‹–¼  : meisai_common.asp
 '*  ‹@”\ŠT—v    : HŞU‘ÖˆêŠ‡“ü—Í‚Ì–¾×‰æ–Ê‚ğì¬
 '*  ”õl        : M_İŒÉºİÄÛ°Ù.U‘Ö‹@”\–{•”’P‰¿•\¦§ŒäÌ×¸Ş = 0(§Œä–³‚µ)‚Ìê‡‚ÉŒÄ‚Ño‚³‚ê‚é
 '*  XV—š—ğ    : 2006/02/15 Ver 001 ”Å”‚ğ001‚Æ‚·‚é  toho‘åX
@@ -443,7 +443,7 @@ function afGetKessanbi()
         exit function
     case SQL_NG
     'ƒGƒ‰[
-		Call csOutputLogTxt(err.number, "afGetKessanbi(meisai_tenpo_shokuzai.asp):" & err.Description & "ySQLz" & apstrSQL, "Error", "tgf310")
+		Call csOutputLogTxt(err.number, "afGetKessanbi(meisai_common.asp):" & err.Description & "ySQLz" & apstrSQL, "Error", "tgf310")
         call asErrorHTML(99)
         exit function
     end select
@@ -494,7 +494,7 @@ function afGetShimeNengatsu()
         afGetShimeNengatsu = true
         exit function
     case SQL_NG
-		Call csOutputLogTxt(err.number, "afGetShimeNengatsu(meisai.asp):" & err.Description & "ySQLz" & apstrSQL, "Error", "tgf310")
+		Call csOutputLogTxt(err.number, "afGetShimeNengatsu(meisai_common.asp):" & err.Description & "ySQLz" & apstrSQL, "Error", "tgf310")
         call asErrorHTML(99)
         exit function
     end select
@@ -625,7 +625,7 @@ function afSetFurikaeKbn()
         exit function
     case SQL_NG
     'ƒGƒ‰[
-		Call csOutputLogTxt(err.number, "afSetFurikaeKbn(meisai_tenpo_shokuzai.asp):" & err.Description & "ySQLz" & apstrSQL, "Error", "tgf310")
+		Call csOutputLogTxt(err.number, "afSetFurikaeKbn(meisai_common.asp):" & err.Description & "ySQLz" & apstrSQL, "Error", "tgf310")
         call asErrorHTML(99)
         exit function
     end select
@@ -703,7 +703,7 @@ Dim xCnt
         exit function
     case SQL_NG
     'ƒGƒ‰[
-		Call csOutputLogTxt(err.number, "afGetSyokuzaiInfo(meisai_tenpo_shokuzai.asp):" & err.Description & "ySQLz" & xSql, "Error", "tgf310")
+		Call csOutputLogTxt(err.number, "afGetSyokuzaiInfo(meisai_common.asp):" & err.Description & "ySQLz" & xSql, "Error", "tgf310")
         call asErrorHTML(99)
         exit function
     end select
@@ -882,7 +882,7 @@ on error resume next
             case SQL_NG
             'ƒGƒ‰[
 		        objConn.RollbackTrans		'Û°ÙÊŞ¯¸
-		        Call csOutputLogTxt(err.number, "afWkKoushin(meisai_tenpo_shokuzai.asp):" & err.Description & "ySQLz" & xSql, "Error", "tgf310")
+		        Call csOutputLogTxt(err.number, "afWkKoushin(meisai_common.asp):" & err.Description & "ySQLz" & xSql, "Error", "tgf310")
                 call asErrorHTML(99)
                 exit function
         end select
@@ -994,7 +994,7 @@ on error resume next
             '´×°Áª¯¸
             if err <> 0 then
 	            objConn.RollbackTrans	'Û°ÙÊŞ¯¸
-	            Call csOutputLogTxt(err.number, "afWkKoushin(meisai_tenpo_shokuzai.asp):" & err.Description & "ySQLz" & xSql, "Error", "tgf310")
+	            Call csOutputLogTxt(err.number, "afWkKoushin(meisai_common.asp):" & err.Description & "ySQLz" & xSql, "Error", "tgf310")
 	            call asErrorHTML(99)
 	            exit function
             end if
@@ -1040,7 +1040,7 @@ on error resume next
 		    '´×°Áª¯¸
 		    if err <> 0 then
 			    objConn.RollbackTrans	'Û°ÙÊŞ¯¸
-			    Call csOutputLogTxt(err.number, "afWkKoushin(meisai_tenpo_shokuzai.asp):" & err.Description & "ySQLz" & xSql, "Error", "tgf310")
+			    Call csOutputLogTxt(err.number, "afWkKoushin(meisai_common.asp):" & err.Description & "ySQLz" & xSql, "Error", "tgf310")
 			    call asErrorHTML(99)
 			    exit function
 		    end if
@@ -1107,7 +1107,7 @@ on error resume next
     case SQL_NG
     'ƒGƒ‰[
 		objConn.RollbackTrans		'Û°ÙÊŞ¯¸
-		Call csOutputLogTxt(err.number, "afExecUpdate(meisai_tenpo_shokuzai.asp):" & err.Description & "ySQLz" & apstrSQL, "Error", "tgf310")
+		Call csOutputLogTxt(err.number, "afExecUpdate(meisai_common.asp):" & err.Description & "ySQLz" & apstrSQL, "Error", "tgf310")
         'call asErrorHTML(99)
         xStat = "SQL_NG"
         exit function
@@ -1170,7 +1170,7 @@ on error resume next
             '´×°Áª¯¸
             if err <> 0 then
                 objConn.RollbackTrans	'Û°ÙÊŞ¯¸
-                Call csOutputLogTxt(err.number, "afExecUpdate(meisai_tenpo_shokuzai.asp):" & err.Description & "ySQLz" & xSql, "Error", "tgf310")
+                Call csOutputLogTxt(err.number, "afExecUpdate(meisai_common.asp):" & err.Description & "ySQLz" & xSql, "Error", "tgf310")
                 call asErrorHTML(99)
                 exit function
             end if
@@ -1218,7 +1218,7 @@ on error resume next
 		Exit Function
 	End If
 	If (apstrZaikoShimeJyokyoYM <> xstrZaikoShimeJyokyoYM) Or (apstrZaikoShimeJyokyoStatus <> xstrZaikoShimeJyokyoStatus) Then
-		Call csOutputLogTxt(err.number, "Main(meisai_tenpo_shokuzai.asp):İŒÉ’÷ˆ—’†‚Ì‚½‚ßXVˆ—‚ğs‚¦‚Ü‚¹‚ñ‚Å‚µ‚½BŠÔ‚ğ‚¨‚¢‚ÄÄ“xÀs‚µ‚Ä‚­‚¾‚³‚¢B", "Error", "tgf310")
+		Call csOutputLogTxt(err.number, "Main(meisai_common.asp):İŒÉ’÷ˆ—’†‚Ì‚½‚ßXVˆ—‚ğs‚¦‚Ü‚¹‚ñ‚Å‚µ‚½BŠÔ‚ğ‚¨‚¢‚ÄÄ“xÀs‚µ‚Ä‚­‚¾‚³‚¢B", "Error", "tgf310")
 		objConn.RollbackTrans	'Û°ÙÊŞ¯¸
 		Call asErrorHTML(21)
 		Exit Function
@@ -1484,7 +1484,7 @@ Function afGetZaikoShimeJyokyo(ByRef vZaikoShimeJyokyoYM, ByRef vZaikoShimeJyoky
 			exit function
 		Case SQL_NG
 			'ƒGƒ‰[
-			Call csOutputLogTxt(err.number, "afGetZaikoShimeJyokyo(meisai_tenpo_shokuzai.asp):" & err.Description & "ySQLz" & xSql, "Error", "tgf310")
+			Call csOutputLogTxt(err.number, "afGetZaikoShimeJyokyo(meisai_common.asp):" & err.Description & "ySQLz" & xSql, "Error", "tgf310")
 			call asErrorHTML(99)
 			exit function
 	End Select

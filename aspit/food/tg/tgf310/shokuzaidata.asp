@@ -537,7 +537,7 @@ function afGetFurikaeTankaHyoujiSeigyoFlg()
 '************************************************************************
 	Dim apstrSQL                'SQL文
 	Dim apintKensu				'件数
-	Dim apstrData()				'決算ﾃﾞｰﾀ
+	Dim apstrData()
 
     
     apstrSQL = "SELECT 振替機能本部単価表示制御ﾌﾗｸﾞ FROM M_在庫ｺﾝﾄﾛｰﾙ WITH (NOLOCK) WHERE 企業CD=" & Session("Wk_ComCD")
