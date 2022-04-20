@@ -259,7 +259,7 @@ On Error Resume next
     apstrSQL = apstrSQL & ", ”z‘—ÊßÀ°İCD"
     apstrSQL = apstrSQL & ", U‘Ö“`•[”Ô†"
     apstrSQL = apstrSQL & ", U‘ÖÏ‚İƒf[ƒ^‘¶İƒtƒ‰ƒO"	
-    apstrSQL = apstrSQL & ", ’P‰¿Šî€“X•Ü‹æ•ª"
+    apstrSQL = apstrSQL & ", ’P‰¿Šî€“X•Ü‹æ•ª"	        '1:U‘ÖŒ³“X•Ü‚Ì’P‰¿‚ğŠî€ 2:U‘Öæ“X•Ü‚Ì’P‰¿‚ğŠî€	
     apstrSQL = apstrSQL & ") "
     apstrSQL = apstrSQL & "SELECT '" & agstrSessionID & "'"
     apstrSQL = apstrSQL & ", '" & agstrSysDate & "'"
