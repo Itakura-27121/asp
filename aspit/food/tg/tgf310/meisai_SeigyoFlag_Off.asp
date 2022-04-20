@@ -258,8 +258,8 @@ On Error Resume next
     apstrSQL = apstrSQL & ", 入荷ID"
     apstrSQL = apstrSQL & ", 配送ﾊﾟﾀｰﾝCD"
     apstrSQL = apstrSQL & ", 振替伝票番号"
-    apstrSQL = apstrSQL & ", 振替済みデータ存在ﾌﾗｸﾞ"	
-    apstrSQL = apstrSQL & ", 単価基準店舗区分"
+    apstrSQL = apstrSQL & ", 振替済みデータ存在フラグ"	
+    apstrSQL = apstrSQL & ", 単価基準店舗区分"	        '1:振替元店舗の単価を基準 2:振替先店舗の単価を基準	
     apstrSQL = apstrSQL & ") "
     apstrSQL = apstrSQL & "SELECT '" & agstrSessionID & "'"
     apstrSQL = apstrSQL & ", '" & agstrSysDate & "'"

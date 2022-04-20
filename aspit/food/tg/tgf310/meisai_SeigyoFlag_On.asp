@@ -256,8 +256,8 @@ On Error Resume next
     apstrSQL = apstrSQL & ", “ü‰×ID"
     apstrSQL = apstrSQL & ", ”z‘—ÊßÀ°İCD"
     apstrSQL = apstrSQL & ", U‘Ö“`•[”Ô†"	
-    apstrSQL = apstrSQL & ", U‘ÖÏ‚İƒf[ƒ^‘¶İÌ×¸Ş"	
-    apstrSQL = apstrSQL & ", ’P‰¿Šî€“X•Ü‹æ•ª"	
+    apstrSQL = apstrSQL & ", U‘ÖÏ‚İƒf[ƒ^‘¶İƒtƒ‰ƒO"	
+    apstrSQL = apstrSQL & ", ’P‰¿Šî€“X•Ü‹æ•ª"	        '1:U‘ÖŒ³“X•Ü‚Ì’P‰¿‚ğŠî€ 2:U‘Öæ“X•Ü‚Ì’P‰¿‚ğŠî€	
     apstrSQL = apstrSQL & ") "
     apstrSQL = apstrSQL & "SELECT '" & agstrSessionID & "'"
     apstrSQL = apstrSQL & ", '" & agstrSysDate & "'"
@@ -839,13 +839,14 @@ Dim xOnload
 				
 				<input type="hidden" name="hidTankaSettei" value="<% = FormatNumber(agvalTblData(7,agintI),2,-1,0,-1) %>"></td>	<!--’P‰¿İ’è—p-->
 			<td width="10%" align="right">
+                 
+                <!--WG_HŞU‘ÖˆêŠ‡“ü—Í.’P‰¿Šî€“X•Ü‹æ•ª( agvalTblData(18,agintI) )‚É‚æ‚Á‚Ä’P‰¿İ’èƒŒƒCƒ„‚É“n‚·“X•ÜCDA•”–åCD‚ğ•Ï‚¦‚é-->
 			    <a href="JavaScript:if(frmMeisai.hidTankaSettei.length>1){
                                         if(<% = agvalTblData(18,agintI) %> == 1){
                                             parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agvalTblData(2,agintI)%>','<% = agvalTblData(4,agintI) %>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>');
                                         }
                                         else{
-                                            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agvalTblData(19,agintI)%>','<% = agvalTblData(20,agintI) %>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>');
-
+                                            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>');
                                         }
                                     }
 									else{
@@ -853,7 +854,7 @@ Dim xOnload
 										    parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agvalTblData(2,agintI)%>','<% = agvalTblData(4,agintI) %>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei.value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>');
                                         }
                                         else{
-                    					    parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agvalTblData(19,agintI)%>','<% = agvalTblData(20,agintI) %>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei.value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>');
+                    					    parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei.value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>');
                                         }
                                     }
 										">
@@ -1008,8 +1009,6 @@ Dim xSql
 	xSql = xSql & ",MAX(WG_HŞU‘ÖˆêŠ‡“ü—Í.U‘Ö“`•[”Ô†) "
 	xSql = xSql & ",ISNULL(MAX(WK_U‘ÖÏ”—Ê.U‘Ö”—Ê),0) "
     xSql = xSql & ",WG_HŞU‘ÖˆêŠ‡“ü—Í.’P‰¿Šî€“X•Ü‹æ•ª"
-    xSql = xSql & ",WG_HŞU‘ÖˆêŠ‡“ü—Í.U‘ÖŒ³“X•ÜCD"
-    xSql = xSql & ",WG_HŞU‘ÖˆêŠ‡“ü—Í.U‘ÖŒ³•”–åCD"
 	xSql = xSql & " FROM WG_HŞU‘ÖˆêŠ‡“ü—Í "
 	xSql = xSql & "LEFT JOIN ( "
 	xSql = xSql & "  SELECT SUM(U‘Ö”—Ê) ”Œv,SUM(U‘Ö‹àŠz) ‹àŒv,SESSIONID,ì¬“ú "
@@ -1108,8 +1107,6 @@ Dim xSql
 	xSql = xSql & ",WG_HŞU‘ÖˆêŠ‡“ü—Í.U‘Öæ•”–åCD"
 	xSql = xSql & ",WG_HŞU‘ÖˆêŠ‡“ü—Í.U‘Öæ•”–å–¼Ì "
     xSql = xSql & ",WG_HŞU‘ÖˆêŠ‡“ü—Í.’P‰¿Šî€“X•Ü‹æ•ª "
-    xSql = xSql & ",WG_HŞU‘ÖˆêŠ‡“ü—Í.U‘ÖŒ³“X•ÜCD "
-    xSql = xSql & ",WG_HŞU‘ÖˆêŠ‡“ü—Í.U‘ÖŒ³•”–åCD "
 
 	xSql = xSql & "ORDER BY "
 	select case aglngSort
