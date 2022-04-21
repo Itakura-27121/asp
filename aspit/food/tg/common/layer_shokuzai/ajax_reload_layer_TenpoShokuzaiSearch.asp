@@ -519,7 +519,7 @@ End Sub
 
 <%
 
-Function afGetTenpo(ByRef rTenpoCd, ByRef rTenpoNm, ByRef rTenpoKbn, ByRef rTenpoIndex)
+Function afGetTenpo(ByRef rTenpoCd, ByRef rTenpoNm, ByRef rTenpoKbn, ByVal rTenpoIndex)
 '************************************************************************
 '*  ŠÖ”–¼      : Function afGetTenpo
 '*  ‹@”\ŠT—v    : “X•Ü–¼Ì‚ğæ“¾
