@@ -658,7 +658,7 @@ On Error Resume next
     ' WHERE
 	apstrSQL = apstrSQL & " WHERE"
 	apstrSQL = apstrSQL & "     [SYOKUZAI].[企業CD] = " & aglngKigyoCd
-    apstrSQL = apstrSQL & " AND [SYOKUZAI].[企業食材CD] = " & aglngShokuzaiCd
+    apstrSQL = apstrSQL & " AND [SYOKUZAI].[企業食材CD] = '" & aglngShokuzaiCd & "'"
 	apstrSQL = apstrSQL & " AND [SYOKUZAI].[店舗CD] = " & aglngMotoTenpoCd
 	apstrSQL = apstrSQL & " AND [SYOKUZAI].[開始日] <= '" & agstrFurikaebi & "'"
 	apstrSQL = apstrSQL & " AND [SYOKUZAI].[終了日] > '" & agstrFurikaebi & "'"
@@ -673,7 +673,7 @@ On Error Resume next
 	apstrSQL = apstrSQL & " WHERE SESSIONID = '" & agstrSessionID & "'"
 	apstrSQL = apstrSQL & "  AND  作成日時 = '" & agstrSysDate & "'"
     apstrSQL = apstrSQL & "  AND  企業CD = " & aglngKigyoCd
-    apstrSQL = apstrSQL & "  AND  企業食材CD = " &  aglngShokuzaiCd
+    apstrSQL = apstrSQL & "  AND  企業食材CD = '" & aglngShokuzaiCd & "'"
     apstrSQL = apstrSQL & "  AND  振替元店舗CD = " &  aglngMotoTenpoCd
 	apstrSQL = apstrSQL & "  AND  振替先店舗CD = " &  xSakiTenpoCd
 
