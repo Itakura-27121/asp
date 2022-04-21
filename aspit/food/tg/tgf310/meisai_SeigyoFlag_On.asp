@@ -556,13 +556,23 @@ On Error Resume next
        
     '振替先店舗に選択無しが選択されている場合 
     if aglngSakiTenpoCdArrayList(0) ="NOSELECT" then
-        for xIdx =0 to ubound(aglngSakiTenpoCdAllArrayList)
-           afUpdateTanka(aglngSakiTenpoCdAllArrayList(xIdx))
+        for xIdx =0 to ubound(aglngSakiTenpoCdAllArrayList)        
+            'エラー
+            if Not(afUpdateTanka(aglngSakiTenpoCdAllArrayList(xIdx))) then
+                Call csOutputLogTxt(err.number, "afCreateWkData(meisai_SeigyoFlag_On.asp):" & err.Description & "【SQL】" & apstrSQL, "Error", "tgf310")
+                call asErrorHTML(99)
+                exit function
+            end if
         next
 
     else    
-        for xIdx =0 to ubound(aglngSakiTenpoCdArrayList)
-            afUpdateTanka(aglngSakiTenpoCdArrayList(xIdx))
+        for xIdx =0 to ubound(aglngSakiTenpoCdArrayList)      
+            'エラー
+            if Not(afUpdateTanka(aglngSakiTenpoCdArrayList(xIdx))) then
+                Call csOutputLogTxt(err.number, "afCreateWkData(meisai_SeigyoFlag_On.asp):" & err.Description & "【SQL】" & apstrSQL, "Error", "tgf310")
+                call asErrorHTML(99)
+                exit function
+            end if
         next
 
     end if
@@ -578,14 +588,11 @@ function afUpdateTanka(Byval xSakiTenpoCd)
 '************************************************************************
 '*  関数名　　: function afUpdateTanka()
 '*  版数　　　: 001
-'*  機能概要　: ワーク作成
-'*  引数　　　: 無し
+'*  機能概要　: 単価更新処理
+'*  引数　　　: Byval xSakiTenpoCd :振替先店舗CD
 '*  戻り値　　: True:正常終了,False:異常終了
 '*  備考　　　:
-'*  更新履歴　: 2006/02/17 Ver 001 版数を001とする  by toho大森
-'*            : 2010/06/04 Rev 10.6.4 単価設定機能追加対応:ﾛｸﾞ出力機能追加 by宮本
-'*            : Rev 13.11.01 配送ﾊﾟﾀｰﾝ追加・在庫ファイル更新判定追加 by minenaga
-'*            : Rev 15.11.6 仕入先切替された食材検索時の不具合修正 by 末永
+'*  更新履歴  : Rev 22.4.18 新規作成 by 横尾
 '************************************************************************
     Dim apobjCommand       'ｺﾏﾝﾄﾞ
     Dim apstrSQL           'SQL文
@@ -597,6 +604,8 @@ function afUpdateTanka(Byval xSakiTenpoCd)
     
     xObjArgument.Select_KigyoItem = True
     xObjArgument.Select_ShiiresakiItem = True
+
+   afUpdateTanka = false
 
 On Error Resume next
 
@@ -613,6 +622,7 @@ On Error Resume next
         ElseIf (cint(agintMotoTenpoKbn) = 1 Or cint(agintMotoFCKbn) = 0) And (cint(agintSakiTenpoKbn) = 1 Or cint(agintSakiFCKbn) = 0) Then
            
         Else
+            afUpdateTanka = true
             exit Function
 
         End If
@@ -685,6 +695,8 @@ On Error Resume next
         call asErrorHTML(99)
         exit function
     end if
+
+   afUpdateTanka = true
 
 	
 end function
