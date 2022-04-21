@@ -15,6 +15,8 @@
 '*  備考        : M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 1(制御有り)の場合に呼び出される
 '*  更新履歴    : Rev 22.4.18 新規作成 by 横尾
 '************************************************************************
+Dim UpdataTankaErrFlg  'True:エラーなし False:エラーあり
+
 %>
 
 
@@ -547,26 +549,34 @@ On Error Resume next
 
     '実行
     objConn.EXECUTE apstrSQL
-    'エラー
-    if err<>0 then
-        Call csOutputLogTxt(err.number, "afCreateWkData(meisai_SeigyoFlag_On.asp):" & err.Description & "【SQL】" & apstrSQL, "Error", "tgf310")
-        call asErrorHTML(99)
-        exit function
-    end if
-       
+
     '振替先店舗に選択無しが選択されている場合 
     if aglngSakiTenpoCdArrayList(0) ="NOSELECT" then
         for xIdx =0 to ubound(aglngSakiTenpoCdAllArrayList)
            afUpdateTanka(aglngSakiTenpoCdAllArrayList(xIdx))
+            
+            'エラー
+            if err<>0 or Not(UpdataTankaErrFlg) then
+                Call csOutputLogTxt(err.number, "afCreateWkData(meisai_SeigyoFlag_On.asp):" & err.Description & "【SQL】" & apstrSQL, "Error", "tgf310")
+                call asErrorHTML(99)
+                exit function
+            end if
         next
 
     else    
         for xIdx =0 to ubound(aglngSakiTenpoCdArrayList)
             afUpdateTanka(aglngSakiTenpoCdArrayList(xIdx))
+            
+            'エラー
+            if err<>0 or Not(UpdataTankaErrFlg) then
+                Call csOutputLogTxt(err.number, "afCreateWkData(meisai_SeigyoFlag_On.asp):" & err.Description & "【SQL】" & apstrSQL, "Error", "tgf310")
+                call asErrorHTML(99)
+                exit function
+            end if
         next
 
     end if
-
+   
 
     afCreateWkData = true
 
@@ -598,6 +608,8 @@ function afUpdateTanka(Byval xSakiTenpoCd)
     xObjArgument.Select_KigyoItem = True
     xObjArgument.Select_ShiiresakiItem = True
 
+   UpdataTankaErrFlg = false
+
 On Error Resume next
 
         '----------------------------------------------
@@ -613,6 +625,7 @@ On Error Resume next
         ElseIf (cint(agintMotoTenpoKbn) = 1 Or cint(agintMotoFCKbn) = 0) And (cint(agintSakiTenpoKbn) = 1 Or cint(agintSakiFCKbn) = 0) Then
            
         Else
+            UpdataTankaErrFlg = true
             exit Function
 
         End If
@@ -685,6 +698,8 @@ On Error Resume next
         call asErrorHTML(99)
         exit function
     end if
+
+   UpdataTankaErrFlg = true
 
 	
 end function
