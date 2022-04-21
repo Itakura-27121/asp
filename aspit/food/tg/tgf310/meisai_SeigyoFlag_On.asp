@@ -549,14 +549,20 @@ On Error Resume next
 
     'é¿çs
     objConn.EXECUTE apstrSQL
-
+    'ÉGÉâÅ[
+    if err<>0 then
+        Call csOutputLogTxt(err.number, "afCreateWkData(meisai_SeigyoFlag_On.asp):" & err.Description & "ÅySQLÅz" & apstrSQL, "Error", "tgf310")
+        call asErrorHTML(99)
+        exit function
+    end if
+       
     'êUë÷êÊìXï‹Ç…ëIëñ≥ÇµÇ™ëIëÇ≥ÇÍÇƒÇ¢ÇÈèÍçá 
     if aglngSakiTenpoCdArrayList(0) ="NOSELECT" then
         for xIdx =0 to ubound(aglngSakiTenpoCdAllArrayList)
            afUpdateTanka(aglngSakiTenpoCdAllArrayList(xIdx))
             
             'ÉGÉâÅ[
-            if err<>0 or Not(UpdataTankaErrFlg) then
+            if Not(UpdataTankaErrFlg) then
                 Call csOutputLogTxt(err.number, "afCreateWkData(meisai_SeigyoFlag_On.asp):" & err.Description & "ÅySQLÅz" & apstrSQL, "Error", "tgf310")
                 call asErrorHTML(99)
                 exit function
@@ -568,7 +574,7 @@ On Error Resume next
             afUpdateTanka(aglngSakiTenpoCdArrayList(xIdx))
             
             'ÉGÉâÅ[
-            if err<>0 or Not(UpdataTankaErrFlg) then
+            if Not(UpdataTankaErrFlg) then
                 Call csOutputLogTxt(err.number, "afCreateWkData(meisai_SeigyoFlag_On.asp):" & err.Description & "ÅySQLÅz" & apstrSQL, "Error", "tgf310")
                 call asErrorHTML(99)
                 exit function
@@ -576,7 +582,7 @@ On Error Resume next
         next
 
     end if
-   
+
 
     afCreateWkData = true
 
