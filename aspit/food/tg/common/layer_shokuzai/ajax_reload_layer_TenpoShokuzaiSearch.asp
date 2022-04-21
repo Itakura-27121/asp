@@ -79,9 +79,9 @@
 	Dim xintMaxCount			        '1ƒy[ƒWÅ‘å•\¦Œ”
 	
 	Dim xlngLogonKigyoCd                'ƒƒOƒCƒ“Šé‹ÆCD
-	Dim xstrFurikaeMotoTenpoCd          'U‘ÖŒ³“X•ÜCD
+	Dim xMotoTenpoIndex                 'U‘ÖŒ³“X•ÜCD•\¦‡
 	Dim xstrFurikaeMotoBumonCd          'U‘ÖŒ³•”–åCD
-    Dim xstrFurikaeSakiTenpoCd          'U‘Öæ“X•ÜCD
+    Dim xSakiTenpoIndex                 'U‘Öæ“X•ÜCD•\¦‡
 	Dim xstrFurikaeSakiBumonCd          'U‘Öæ•”–åCD
     Dim xstrFurikaeMotoTenpoKbn         'U‘ÖŒ³“X•Ü‹æ•ª
     Dim xstrFurikaeMotoTenpoFCKbn       'U‘ÖŒ³“X•ÜFC‹æ•ª
@@ -91,6 +91,9 @@
     Dim xlngLogonTenpoCd                'ƒƒOƒCƒ““X•ÜCD
 	
 	Dim xlngTenpoCd
+    Dim xlngMotoTenpoCd
+	Dim xlngSakiTenpoCd
+
 	Dim xstrTenpoNm
 	Dim xstrTenpoKbn
 	
@@ -137,9 +140,9 @@
     xlngRcdNumber                = cfRequestToCLng("lngRcdNumber", 0)	
     xintMaxCount                 = cfRequestToCLng("intMaxCount", 0)
  
-    xstrFurikaeMotoTenpoCd       = cfRequestToCStr("strFurikaeMotoTenpoCd")
+    xMotoTenpoIndex              = cfRequestToCStr("strFurikaeMotoTenpoCd")
     xstrFurikaeMotoBumonCd       = cfRequestToCStr("strFurikaeMotoBumonCd")
-    xstrFurikaeSakiTenpoCd       = cfRequestToCStr("strFurikaeSakiTenpoCd")
+    xSakiTenpoIndex              = cfRequestToCStr("strFurikaeSakiTenpoCd")
     xstrFurikaeSakiBumonCd       = cfRequestToCStr("strFurikaeSakiBumonCd")
     xstrFurikaebi                = cfRequestToCStrWithBASP("strFurikaebi", objBASP)
     
@@ -210,25 +213,30 @@ Sub asMain()
     '----------------------------------------------
 	' “X•Ü–¼Ìæ“¾
 	'----------------------------------------------				
-	If Not(afGetTenpo(xlngTenpoCd, xstrTenpoNm, xstrTenpoKbn)) Then 
+	If Not(afGetTenpo(xlngMotoTenpoCd, xstrTenpoNm, xstrTenpoKbn, xMotoTenpoIndex)) Then 
+		Exit Sub
+	End If
+
+    If Not(afGetTenpo(xlngSakiTenpoCd, xstrTenpoNm, xstrTenpoKbn, xSakiTenpoIndex)) Then 
 		Exit Sub
 	End If
 
     '----------------------------------------------
 	' U‘ÖŒ³“X•Ü ‚Ü‚½‚Í U‘Öæ“X•Ü‚Ì’P‰¿‚Ç‚¿‚ç‚ğ—˜—p‚·‚é‚©”»’f‚·‚é
-	'----------------------------------------------	    
-    afGetTenpoFCKbn xstrFurikaeMotoTenpoCd,1
-    afGetTenpoFCKbn xstrFurikaeSakiTenpoCd,2
+	'----------------------------------------------	       
+    afGetTenpoFCKbn xlngMotoTenpoCd,1
+    afGetTenpoFCKbn xlngSakiTenpoCd,2
+
                 
     'U‘ÖŒ³‚ª“X•Ü’P‰¿‚ğ—˜—p ¦“X•Ü‹æ•ª <> 1(–{•”) ‚©‚Â FC‹æ•ª = 1(“X•Ü’P‰¿‚ğ—˜—p‚·‚é)
     If cint(xstrFurikaeMotoTenpoKbn) <> 1 And cint(xstrFurikaeMotoTenpoFCKbn) = 1 Then
-        xlngTenpoCd = xstrFurikaeMotoTenpoCd
+        xlngTenpoCd = xlngMotoTenpoCd
         
     'U‘ÖŒ³AU‘Öæ‹¤‚É–{•”’P‰¿‚ğ—˜—p ¦“X•Ü‹æ•ª = 1(–{•”) ‚Ü‚½‚Í FC‹æ•ª = 0(“X•Ü’P‰¿‚ğ—˜—p‚µ‚È‚¢)	
     ElseIf (cint(xstrFurikaeMotoTenpoKbn) = 1 Or cint(xstrFurikaeMotoTenpoFCKbn) = 0) And (cint(xstrFurikaeSakiTenpoKbn) = 1 Or cint(xstrFurikaeSakiTenpoFCKbn) = 0) Then
-        xlngTenpoCd = xstrFurikaeMotoTenpoCd
+        xlngTenpoCd = xlngMotoTenpoCd
     Else
-        xlngTenpoCd = xstrFurikaeSakiTenpoCd
+        xlngTenpoCd = xlngSakiTenpoCd
     End If
 
 
@@ -511,12 +519,13 @@ End Sub
 
 <%
 
-Function afGetTenpo(ByRef rTenpoCd, ByRef rTenpoNm, ByRef rTenpoKbn)
+Function afGetTenpo(ByRef rTenpoCd, ByRef rTenpoNm, ByRef rTenpoKbn, ByVal rTenpoIndex)
 '************************************************************************
 '*  ŠÖ”–¼      : Function afGetTenpo
 '*  ‹@”\ŠT—v    : “X•Ü–¼Ì‚ğæ“¾
 '*  ˆø”        : ByRef rTenpoCd  : ‘I‘ğ“X•ÜCD(OUT)
 '*		        : ByRef rTenpoNm  : ‘I‘ğ“X•Ü–¼Ì(OUT)
+'*		        : ByRef rTenpoIndex  : ‘I‘ğ“X•Ü•\¦‡(IN)
 '*  –ß‚è’l      : True:³íAFalse:ˆÙí
 '*  ”õl        :
 '*  XV—š—ğ	: Rev 22.4.15  V‹Kì¬ by ‰¡”ö
@@ -551,7 +560,7 @@ Function afGetTenpo(ByRef rTenpoCd, ByRef rTenpoNm, ByRef rTenpoKbn)
 	xSql = xSql & " FROM [M_“X•Ü] WITH (NOLOCK)"	
 	xSql = xSql & " WHERE EXISTS "
 	xSql = xSql & "(SELECT * FROM ("
-	xSql = xSql & cfGetSelectedTenpoSubQuery_Param(xintFcMode, xlngLogonKigyoCd, xstrLogonUserId, xintTenpoKbn, xstrKitenDay, "0", xstrFurikaeMotoTenpoCd, xParameterList)
+	xSql = xSql & cfGetSelectedTenpoSubQuery_Param(xintFcMode, xlngLogonKigyoCd, xstrLogonUserId, xintTenpoKbn, xstrKitenDay, "0", rTenpoIndex, xParameterList)
 	xSql = xSql & ") AS WK_“X•Ü"
 	xSql = xSql & " WHERE WK_“X•Ü.Šé‹ÆCD = [M_“X•Ü].[Šé‹ÆCD]"
 	xSql = xSql & " AND WK_“X•Ü.“X•ÜCD = [M_“X•Ü].[“X•ÜCD]"
