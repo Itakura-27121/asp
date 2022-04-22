@@ -433,6 +433,96 @@ End Function
 %>
 
 <%
+Function cfGetSqlJissekiTankaTenpoKakaku(ByVal vDate, ByVal vYusenTanka)
+'************************************************************************
+'*  関数名　　: Function cfGetSqlJissekiTankaTenpoKakaku 
+'*  版数　　　: 001
+'*  機能概要　: 単価取得(店舗価格マスタの値を反映)
+'*  引数　　　: vDate      ： 処理日
+'*  　　　　　: vYusenTanka： 0 (マスタ単価優先)  / 1 (在庫単価優先)
+'*  戻り値　　: 単価取得SQL (SELECT部)
+'*  備考　　　:
+'*  更新履歴　: Rev 22.4.21 新規作成 by 横尾
+'************************************************************************
+	Dim xSql				'SQL文字列
+	
+	If vYusenTanka = 1 Then	'在庫優先の場合→G_在庫Fの最終仕入単価優先
+		xSql = xSql & " (CASE WHEN WK.店舗単価 IS NULL THEN "
+	End If
+       xSql = xSql & "ISNULL(CASE SYOKUZAI.[半製品区分]"
+        xSql = xSql & " WHEN 0"
+        xSql = xSql & " THEN"
+        xSql = xSql & "  CASE WHEN SYOKUZAI.[配送部門CD] = 0"
+        xSql = xSql & "  THEN SYOKUZAI.[店舗売価]"
+        xSql = xSql & "  ELSE"
+        xSql = xSql & "   CASE WHEN SYOKUZAI.[新振替単価開始日] <= '" & vDate & "'"
+        xSql = xSql & "   THEN"
+        xSql = xSql & "    CASE SYOKUZAI.[新振替単価適用区分]"
+        xSql = xSql & "    WHEN 0 THEN ROUND(SYOKUZAI.[店舗売価] * (1 + SYOKUZAI.[新振替単価] * 0.01), 2)"
+        xSql = xSql & "    WHEN 1 THEN SYOKUZAI.[店舗売価] + SYOKUZAI.[新振替単価]"
+        xSql = xSql & "    WHEN 2 THEN SYOKUZAI.[新振替単価]"
+        xSql = xSql & "    END"
+        xSql = xSql & "   ELSE"
+        xSql = xSql & "    CASE SYOKUZAI.[振替単価適用区分]"
+        xSql = xSql & "    WHEN 0 THEN ROUND(SYOKUZAI.[店舗売価] * (1 + SYOKUZAI.[振替単価] * 0.01), 2)"
+        xSql = xSql & "    WHEN 1 THEN SYOKUZAI.[店舗売価] + SYOKUZAI.[振替単価]"
+        xSql = xSql & "    WHEN 2 THEN SYOKUZAI.[振替単価]"
+        xSql = xSql & "    END"
+        xSql = xSql & "   END"
+        xSql = xSql & "  END"
+        xSql = xSql & " WHEN 1"
+        xSql = xSql & " THEN"
+        xSql = xSql & "  CASE WHEN SYOKUZAI.[新半製品開始日] <= '" & vDate & "'"
+        xSql = xSql & "  THEN"
+        xSql = xSql & "   CASE WHEN SYOKUZAI.[配送部門CD] = 0"
+        xSql = xSql & "   THEN SYOKUZAI.[新半製品原価]"
+        xSql = xSql & "   ELSE"
+        xSql = xSql & "    CASE WHEN SYOKUZAI.[新振替単価開始日] <= '" & vDate & "'"
+        xSql = xSql & "    THEN"
+        xSql = xSql & "     CASE SYOKUZAI.[新振替単価適用区分]"
+        xSql = xSql & "     WHEN 0 THEN ROUND(SYOKUZAI.[新半製品原価] * (1 + SYOKUZAI.[新振替単価] * 0.01), 2)"
+        xSql = xSql & "     WHEN 1 THEN SYOKUZAI.[新半製品原価] + SYOKUZAI.[新振替単価]"
+        xSql = xSql & "     WHEN 2 THEN SYOKUZAI.[新振替単価]"
+        xSql = xSql & "     END"
+        xSql = xSql & "    ELSE"
+        xSql = xSql & "     CASE SYOKUZAI.[振替単価適用区分]"
+        xSql = xSql & "     WHEN 0 THEN ROUND(SYOKUZAI.[新半製品原価] * (1 + SYOKUZAI.[振替単価] * 0.01), 2)"
+        xSql = xSql & "     WHEN 1 THEN SYOKUZAI.[新半製品原価] + SYOKUZAI.[振替単価]"
+        xSql = xSql & "     WHEN 2 THEN SYOKUZAI.[振替単価]"
+        xSql = xSql & "     END"
+        xSql = xSql & "    END"
+        xSql = xSql & "   END"
+        xSql = xSql & "  ELSE"
+        xSql = xSql & "   CASE WHEN SYOKUZAI.[配送部門CD] = 0"
+        xSql = xSql & "   THEN SYOKUZAI.[半製品原価]"
+        xSql = xSql & "   ELSE"
+        xSql = xSql & "    CASE WHEN SYOKUZAI.[新振替単価開始日] <= '" & vDate & "'"
+        xSql = xSql & "    THEN"
+        xSql = xSql & "     CASE SYOKUZAI.[新振替単価適用区分]"
+        xSql = xSql & "     WHEN 0 THEN ROUND(SYOKUZAI.[半製品原価] * (1 + SYOKUZAI.[新振替単価] * 0.01), 2)"
+        xSql = xSql & "     WHEN 1 THEN SYOKUZAI.[半製品原価] + SYOKUZAI.[新振替単価]"
+        xSql = xSql & "     WHEN 2 THEN SYOKUZAI.[新振替単価]"
+        xSql = xSql & "     END"
+        xSql = xSql & "    ELSE"
+        xSql = xSql & "     CASE SYOKUZAI.[振替単価適用区分]"
+        xSql = xSql & "     WHEN 0 THEN ROUND(SYOKUZAI.[半製品原価] * (1 + SYOKUZAI.[振替単価] * 0.01), 2)"
+        xSql = xSql & "     WHEN 1 THEN SYOKUZAI.[半製品原価] + SYOKUZAI.[振替単価]"
+        xSql = xSql & "     WHEN 2 THEN SYOKUZAI.[振替単価]"
+        xSql = xSql & "     END"
+        xSql = xSql & "    END"
+        xSql = xSql & "   END"
+        xSql = xSql & "  END"
+        xSql = xSql & " END, 0)"
+
+	If vYusenTanka = 1 Then	'在庫優先の場合→G_在庫Fの最終仕入単価優先
+		xSql = xSql & " ELSE WK.店舗単価 END) "
+	End If
+	
+	cfGetSqlJissekiTankaTenpoKakaku = xSql
+End Function
+%>
+
+<%
 Function cfCreateObjRecipeDll()
 '************************************************************************
 '*  関数名　　: Function cfCreateObjRecipeDll() 

@@ -836,10 +836,20 @@ function asReDisplay(vDataMap) {
 	// ajaxWait画像を表示
     afAjaxWaitShow()
     asDebugShowMap(vDataMap);
+
+    //M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ= 0 制御しない
+    if($("#idFurikaeHonbuTankaFlg").val() == "0"){
+        var xUrl= "../common/layer_shokuzai/ajax_reload_layer_ShokuzaiSearch.asp"
+    }
+        //M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ= 1 制御する
+    else{
+        var xUrl= "../common/layer_shokuzai/ajax_reload_layer_TenpoShokuzaiSearch.asp"
+    }
+
     csAspitLoad({
         selector   : "#idSyokuzaiSearchLayerMeisai"
         ,name       : "afAjax_ReloadSyokuzaiSearchMeisai"
-        ,url        : "../common/layer_shokuzai/ajax_reload_layer_ShokuzaiSearch.asp"
+        ,url        : xUrl
         ,data       : vDataMap
         ,procid     : "<% cwStr(SESSION("PROCID")) %>"
         ,success    : function(text, status) { // 正常系処理
