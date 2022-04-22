@@ -63,6 +63,7 @@ function afEditTable()
 
     xObjArgument.Select_KigyoItem = True
     xObjArgument.Select_ShiiresakiItem = True
+    xObjArgument.Select_BaikaItem = True
 
 	'DB接続
 	call cfConnectDatabase
@@ -75,9 +76,9 @@ function afEditTable()
 	    apstrSQL = apstrSQL & " ,[SYOKUZAI].[企業食材名称]"
 	    apstrSQL = apstrSQL & " ,[M_単位].[単位名称]"
 	    if cint(agintTenpoKbn)=2 then
-    	    apstrSQL = apstrSQL & " ," & cfGetSqlJissekiTanka(agstrKaishibi,0,1) & " AS [単価]"
+    	    apstrSQL = apstrSQL & " ," & cfGetSqlJissekiTankaTenpoKakaku(agstrKaishibi,0) & " AS [単価]"
         else
-		    apstrSQL = apstrSQL & " ," & cfGetSqlJissekiTanka(agstrKaishibi,1,1) & " AS [単価]"
+		    apstrSQL = apstrSQL & " ," & cfGetSqlJissekiTankaTenpoKakaku(agstrKaishibi,1) & " AS [単価]"
 	    end if
 		apstrSQL = apstrSQL & ",0,0,0"
 	    apstrSQL = apstrSQL & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(Session("wk_ComCD"),agstrTenpoCd,xObjArgument) & ") AS SYOKUZAI "
