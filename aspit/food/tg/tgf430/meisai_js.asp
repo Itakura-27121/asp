@@ -1681,7 +1681,7 @@ function afGetTenpoKnb_ajax(vTenpoCd) {
                 default:	// ³íI—¹
                     // –¾×Div‚ğ•\¦‰»
                     if ($('#idFurikaeMotoTenpoSelector_TenpoKbn').val()=="2"){
-                        $("#idTdHaisoPtnSelector").css("display","block");
+                        $("#idTdHaisoPtnSelector").css("display","");
                     }else{
                         $("#idTdHaisoPtnSelector").css("display","none");
                     }
