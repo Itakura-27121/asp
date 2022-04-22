@@ -93,6 +93,7 @@
 	Dim xlngTenpoCd
     Dim xlngMotoTenpoCd
 	Dim xlngSakiTenpoCd
+    Dim xlngBumonCd
 
 	Dim xstrTenpoNm
 	Dim xstrTenpoKbn
@@ -231,12 +232,17 @@ Sub asMain()
     '振替元が店舗単価を利用 ※店舗区分 <> 1(本部) かつ FC区分 = 1(店舗単価を利用する)
     If cint(xstrFurikaeMotoTenpoKbn) <> 1 And cint(xstrFurikaeMotoTenpoFCKbn) = 1 Then
         xlngTenpoCd = xlngMotoTenpoCd
+        xlngBumonCd = xstrFurikaeMotoBumonCd
         
     '振替元、振替先共に本部単価を利用 ※店舗区分 = 1(本部) または FC区分 = 0(店舗単価を利用しない)	
     ElseIf (cint(xstrFurikaeMotoTenpoKbn) = 1 Or cint(xstrFurikaeMotoTenpoFCKbn) = 0) And (cint(xstrFurikaeSakiTenpoKbn) = 1 Or cint(xstrFurikaeSakiTenpoFCKbn) = 0) Then
         xlngTenpoCd = xlngMotoTenpoCd
+        xlngBumonCd = xstrFurikaeMotoBumonCd
+
     Else
         xlngTenpoCd = xlngSakiTenpoCd
+        xlngBumonCd = xstrFurikaeSakiBumonCd
+
     End If
 
 
@@ -269,10 +275,10 @@ Sub asMain()
 	xSql = xSql & "		  LEFT JOIN M_企業"
 	xSql = xSql & "		  ON M_企業.企業CD = G_在庫F.企業CD"
 	xSql = xSql &      " WHERE G_在庫F.企業CD = " & xlngLogonKigyoCd & " AND 店舗CD = " & xlngTenpoCd 
-	if cfTryCLng(xstrFurikaeMotoBumonCd,-1)=-1 then
+	if cfTryCLng(xlngBumonCd,-1)=-1 then
 		xSql = xSql &      " AND 部門CD = 0"
 	else
-		xSql = xSql &      " AND 部門CD = " & xstrFurikaeMotoBumonCd
+		xSql = xSql &      " AND 部門CD = " & xlngBumonCd
 	end if
 	xSql = xSql & ") as WK"
 	xSql = xSql & " ON SYOKUZAI.企業CD =  WK.企業CD "
