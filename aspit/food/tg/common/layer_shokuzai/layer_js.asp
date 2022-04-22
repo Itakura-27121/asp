@@ -1,4 +1,4 @@
-<!-- Rev 20.10.1 layer_js.asp -->
+<!-- Rev 22.4.8 layer_js.asp -->
 <%
 Response.Charset = "Shift_JIS"
 %>

@@ -12,6 +12,7 @@ Sub asCreateHtml_Meisai()
 '*              : Rev 14.6.13  引継パラメータ変更(店舗Idx→店舗CD) by 福岡
 '*              : Rev 15.1.14  データ修正不可時食材表示機能追加(不具合対応) by tamura
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*				: Rev 22.4.22   No.224 在庫棚卸管理システムにおける本部単価関連項目の表示改修（s-1098）by 横尾
 '************************************************************************
 	Dim xIdx
 	
@@ -59,7 +60,7 @@ Sub asCreateHtml_Meisai()
   
 	If xFurikaeDenpyouHFCnt <> 0 Then
 		if CLng(xFurikaeDenpyouHFTbl(17,0))=2 then
-			xDisplay="block"
+			xDisplay=""
 		else  
 			xDisplay="none"
 		end if
