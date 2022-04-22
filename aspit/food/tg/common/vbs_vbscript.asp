@@ -450,11 +450,15 @@ Function cfGetSqlJissekiTankaTenpoKakaku(ByVal vDate, ByVal vYusenTanka)
 	If vYusenTanka = 1 Then	'在庫優先の場合→G_在庫Fの最終仕入単価優先
 		xSql = xSql & " (CASE WHEN WK.店舗単価 IS NULL THEN "
 	End If
+
        xSql = xSql & "ISNULL(CASE SYOKUZAI.[半製品区分]"
+        '半製品区分が0：食材の場合
         xSql = xSql & " WHEN 0"
         xSql = xSql & " THEN"
-        xSql = xSql & "  CASE WHEN SYOKUZAI.[配送部門CD] = 0 AND SYOKUZAI.[配送区分] = 0"
+        xSql = xSql & "  CASE WHEN SYOKUZAI.[発注配送部門CD] = 0 AND SYOKUZAI.[配送区分] = 0"
         xSql = xSql & "  THEN SYOKUZAI.[店舗売価]"
+
+        '半製品区分が1：半製品の場合
         xSql = xSql & "  ELSE"
         xSql = xSql & "   CASE WHEN SYOKUZAI.[新振替単価開始日] <= '" & vDate & "'"
         xSql = xSql & "   THEN"
