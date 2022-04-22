@@ -13,6 +13,7 @@
 '*  				: Rev 14.12.16 レシピＤＬ利用に切り戻し by 鈴木
 '*  				: Rev 15.2.19 在庫締処理中チェックの追加 by 末永
 '*                  : Rev 15.10.22 No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*			    	: Rev 22.4.22   No.224 在庫棚卸管理システムにおける本部単価関連項目の表示改修（s-1098）by 横尾
 '************************************************************************
 %>
 
@@ -452,7 +453,7 @@ Function cfGetSqlJissekiTankaTenpoKakaku(ByVal vDate, ByVal vYusenTanka)
        xSql = xSql & "ISNULL(CASE SYOKUZAI.[半製品区分]"
         xSql = xSql & " WHEN 0"
         xSql = xSql & " THEN"
-        xSql = xSql & "  CASE WHEN SYOKUZAI.[配送部門CD] = 0"
+        xSql = xSql & "  CASE WHEN SYOKUZAI.[配送部門CD] = 0 AND SYOKUZAI.[配送区分] = 0"
         xSql = xSql & "  THEN SYOKUZAI.[店舗売価]"
         xSql = xSql & "  ELSE"
         xSql = xSql & "   CASE WHEN SYOKUZAI.[新振替単価開始日] <= '" & vDate & "'"
