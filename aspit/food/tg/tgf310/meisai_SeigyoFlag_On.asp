@@ -198,6 +198,7 @@ On Error Resume next
     
     xObjArgument.Select_KigyoItem = True
     xObjArgument.Select_ShiiresakiItem = True
+    xObjArgument.Select_BaikaItem = True
 
     'U‘Ö“ú‚ÌŒ“x‚Ìæ“¾
     call csGetGetudo(agstrFurikaebi,agstrKessanbi,agintGetsudoFlg,strGetsudo)
@@ -290,9 +291,9 @@ On Error Resume next
     apstrSQL = apstrSQL & "         , 0)"
     apstrSQL = apstrSQL & ", IsNull(G_“ü‰×—\’èF.”­’’P‰¿,IsNull(G_U‘ÖF.U‘Ö’P‰¿,"
     if cint(agintMotoTenpoKbn)=2 then
-        apstrSQL = apstrSQL & cfGetSqlJissekiTanka(agstrFurikaebi,0,1) & ")) AS [’P‰¿]"
+        apstrSQL = apstrSQL & cfGetSqlJissekiTankaTenpoKakaku(agstrFurikaebi,0) & ")) AS [’P‰¿]"
     else
-        apstrSQL = apstrSQL & cfGetSqlJissekiTanka(agstrFurikaebi,1,1) & ")) AS [’P‰¿]"
+        apstrSQL = apstrSQL & cfGetSqlJissekiTankaTenpoKakaku(agstrFurikaebi,1) & ")) AS [’P‰¿]"
     end if
     apstrSQL = apstrSQL & ", ISNULL(CASE WHEN G_“ü‰×—\’èF.”­’‹àŠz IS NULL "
     apstrSQL = apstrSQL & "              THEN G_U‘ÖF.U‘Ö‹àŠz "
@@ -307,9 +308,9 @@ On Error Resume next
     apstrSQL = apstrSQL & ", IsNull(G_“ü‰×—\’èF.”­’“ú,G_U‘ÖF.”­’“ú)"
     apstrSQL = apstrSQL & ", IsNull(G_“ü‰×—\’èF.”­’’P‰¿,IsNull(G_U‘ÖF.U‘Ö’P‰¿,"
     if cint(agintMotoTenpoKbn)=2 then
-        apstrSQL = apstrSQL & cfGetSqlJissekiTanka(agstrFurikaebi,0,1) & "))"
+        apstrSQL = apstrSQL & cfGetSqlJissekiTankaTenpoKakaku(agstrFurikaebi,0) & "))"
     else
-        apstrSQL = apstrSQL & cfGetSqlJissekiTanka(agstrFurikaebi,1,1) & "))"
+        apstrSQL = apstrSQL & cfGetSqlJissekiTankaTenpoKakaku(agstrFurikaebi,1) & "))"
     end if
     apstrSQL = apstrSQL & ", ISNULL(CASE WHEN G_“ü‰×—\’èF.U‘ÖID IS NULL "
     apstrSQL = apstrSQL & "              THEN G_U‘ÖF.ID "
@@ -601,9 +602,10 @@ function afUpdateTanka(Byval xSakiTenpoCd)
     Dim xObjArgument
     '‹¤’ÊSQLŠÖ”—pƒIƒuƒWƒFƒNƒg¶¬
     Set xObjArgument = New Argument_TenpoShiyoShokuzai
-    
+
     xObjArgument.Select_KigyoItem = True
     xObjArgument.Select_ShiiresakiItem = True
+    xObjArgument.Select_BaikaItem = True
 
    afUpdateTanka = false
 
@@ -631,9 +633,9 @@ On Error Resume next
     apstrSQL = "UPDATE WG_HŞU‘ÖˆêŠ‡“ü—Í SET "
 	apstrSQL = apstrSQL & " U‘Ö’P‰¿ = (SELECT"
     if cint(agintMotoTenpoKbn)=2 then
-        apstrSQL = apstrSQL & "(" & cfGetSqlJissekiTanka(agstrFurikaebi,0,1) & ")"
+        apstrSQL = apstrSQL & "(" & cfGetSqlJissekiTankaTenpoKakaku(agstrFurikaebi,0) & ")"
     else
-        apstrSQL = apstrSQL & "(" & cfGetSqlJissekiTanka(agstrFurikaebi,1,1) & ")"
+        apstrSQL = apstrSQL & "(" & cfGetSqlJissekiTankaTenpoKakaku(agstrFurikaebi,1) & ")"
     end if
 
     	apstrSQL = apstrSQL & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(aglngKigyoCd,aglngMotoTenpoCd,xObjArgument) & ") AS SYOKUZAI "
@@ -1244,10 +1246,6 @@ function afGetSTenpo()
 	xSql = xSql & " WHERE Šé‹ÆCD = ?" 
    	Call xParameterList.AddNumeric(aglngKigyoCd, 8, 0) 'Šé‹ÆCD
 
-	if aglngComType = 4 then	'—˜—pÒ‹æ•ªF4(“X•Ü)‚Ìê‡‚Í“–ŠY“X•Ü‚ğœŠO
-		xSql = xSql & " AND	“X•ÜCD <>  ?"
-     Call xParameterList.AddNumeric(xTenpoCd, 4, 0)          '“X•ÜCD
-	end if
 	xSql = xSql & " ORDER BY “X•ÜCD"
 
 	xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "afGetSTenpo(meisai_SeigyoFlag_On.asp)", "tgf310", False)
