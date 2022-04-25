@@ -600,7 +600,7 @@ function afUpdateTanka(Byval xSakiTenpoCd)
     Dim apobjCommand       'ｺﾏﾝﾄﾞ
     Dim apstrSQL           'SQL文
     Dim strGetsudo         '月度
-    Dim aglngTenpoCd
+    Dim aplngTenpoCd
 
     Dim xObjArgument
     '共通SQL関数用オブジェクト生成
@@ -622,15 +622,15 @@ On Error Resume next
                 
         '振替元が店舗単価を利用 ※店舗区分 <> 1(本部) かつ FC区分 = 1(店舗単価を利用する)
         If cint(agintMotoTenpoKbn) <> 1 And cint(agintMotoFCKbn) = 1 Then
-            aglngTenpoCd = aglngMotoTenpoCd
+            aplngTenpoCd = aglngMotoTenpoCd
 
         '振替元、振替先共に本部単価を利用 ※店舗区分 = 1(本部) または FC区分 = 0(店舗単価を利用しない)	
         ElseIf (cint(agintMotoTenpoKbn) = 1 Or cint(agintMotoFCKbn) = 0) And (cint(agintSakiTenpoKbn) = 1 Or cint(agintSakiFCKbn) = 0) Then
-            aglngTenpoCd = aglngMotoTenpoCd
+            aplngTenpoCd = aglngMotoTenpoCd
 
             '振替元が本部単価を利用　かつ　配送区分設定あり ※店舗区分 = 1(本部) かつ 配送部門CD != 0
             If (cint(agintMotoTenpoKbn) = 1 And Not(cint(agintHaisouBumonCd)) = 0) Then                
-                aglngTenpoCd = cint(agintHaisouBumonCd)
+                aplngTenpoCd = cint(agintHaisouBumonCd)
             End If
 
         Else
@@ -662,7 +662,7 @@ On Error Resume next
         apstrSQL = apstrSQL & ", 2 AS 単価基準店舗区分"
     End If    		    
 
-    	apstrSQL = apstrSQL & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(aglngKigyoCd,aglngTenpoCd,xObjArgument) & ") AS SYOKUZAI "
+    	apstrSQL = apstrSQL & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(aglngKigyoCd,aplngTenpoCd,xObjArgument) & ") AS SYOKUZAI "
     
     apstrSQL = apstrSQL & " LEFT JOIN M_単位"
 	apstrSQL = apstrSQL &   " ON SYOKUZAI.単価単位 = M_単位.単位CD " 
@@ -676,7 +676,7 @@ On Error Resume next
 	apstrSQL = apstrSQL &        " ,M_企業.企業CD,店舗CD,部門CD,企業食材CD FROM G_在庫F "
 	apstrSQL = apstrSQL & "		  LEFT JOIN M_企業"
 	apstrSQL = apstrSQL & "		  ON M_企業.企業CD = G_在庫F.企業CD"
-	apstrSQL = apstrSQL &      " WHERE G_在庫F.企業CD = " & aglngKigyoCd & " AND 店舗CD = " & aglngTenpoCd 
+	apstrSQL = apstrSQL &      " WHERE G_在庫F.企業CD = " & aglngKigyoCd & " AND 店舗CD = " & aplngTenpoCd 
 	if cfTryCLng(aglngMotoBumonCd,-1)=-1 then
 		apstrSQL = apstrSQL &      " AND 部門CD = 0"
 	else
@@ -695,7 +695,7 @@ On Error Resume next
 	apstrSQL = apstrSQL & " WHERE"
 	apstrSQL = apstrSQL & "     [SYOKUZAI].[企業CD] = " & aglngKigyoCd
     apstrSQL = apstrSQL & " AND [SYOKUZAI].[企業食材CD] = '" & aglngShokuzaiCd & "'"
-	apstrSQL = apstrSQL & " AND [SYOKUZAI].[店舗CD] = " & aglngTenpoCd
+	apstrSQL = apstrSQL & " AND [SYOKUZAI].[店舗CD] = " & aplngTenpoCd
 	apstrSQL = apstrSQL & " AND [SYOKUZAI].[開始日] <= '" & agstrFurikaebi & "'"
 	apstrSQL = apstrSQL & " AND [SYOKUZAI].[終了日] > '" & agstrFurikaebi & "'"
 	apstrSQL = apstrSQL & " AND NOT ("
@@ -878,24 +878,24 @@ Dim xOnload
                 <!--WG_食材振替一括入力.単価基準店舗区分( agvalTblData(18,agintI) )によって単価設定レイヤに渡す店舗CD、部門CDを変える-->
 			    <a href="JavaScript:if(frmMeisai.hidTankaSettei.length>1){
                                         if(<% = agvalTblData(18,agintI) %> == 1){
-                                            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agvalTblData(2,agintI)%>','<% = agvalTblData(4,agintI) %>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>');
+                                            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agvalTblData(2,agintI)%>','<% = agvalTblData(4,agintI) %>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
                                         }
                                         else if(<% = agvalTblData(18,agintI) %> == 2){
-                                            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>');
+                                            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
                                         }
                                         else{
-                                            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agintHaisouBumonCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>');
+                                            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','<%=agintHaisouBumonCd%>');
                                         }
                                     }
 									else{
                                         if(<% = agvalTblData(18,agintI) %> == 1){
-										    parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agvalTblData(2,agintI)%>','<% = agvalTblData(4,agintI) %>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei.value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>');
+										    parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agvalTblData(2,agintI)%>','<% = agvalTblData(4,agintI) %>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei.value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
                                         }
                                         else if(<% = agvalTblData(18,agintI) %> == 2){
-                                            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>');
+                                            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
                                         }
                                         else{
-                    					    parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agintHaisouBumonCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei.value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>');
+                    					    parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei.value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','<%=agintHaisouBumonCd%>');
                                         }
                                     }
 										">

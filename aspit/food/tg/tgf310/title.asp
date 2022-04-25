@@ -29,7 +29,7 @@
 
 	var SubWin
     //íPâøê›íËÇ÷ÇÃ≥≤›ƒﬁ≥ÇÃêßå‰
-    function asOpenWin(apstrKaishibi,apstrTenpoCd,apstrBumonCd,apstrSyokuzaiCd,apnumHuriKbn,apnumRowCnt,apnumTanka,apTankaSeigyoFlg)
+    function asOpenWin(apstrKaishibi,apstrTenpoCd,apstrBumonCd,apstrSyokuzaiCd,apnumHuriKbn,apnumRowCnt,apnumTanka,apTankaSeigyoFlg,apHaisouTenpoCd)
 	{
 
         if(apTankaSeigyoFlg == 0){
@@ -37,6 +37,7 @@
         }
         else{
             url = '../subwin/tanka/entry_SeigyoFlag_On.asp?cgstrKaishibi=' + apstrKaishibi
+            url = url + '&cgstrHaisouTenpoCd=' + apHaisouTenpoCd
         }
 		url = url + '&cgstrTenpoCd=' + apstrTenpoCd + '&cgstrBumonCd=' + apstrBumonCd 	
 		url = url + '&cgstrSyokuzaiCd=' + apstrSyokuzaiCd + '&cgstrHuriKbn=' + apnumHuriKbn
