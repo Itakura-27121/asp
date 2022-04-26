@@ -769,7 +769,43 @@ Dim xOnload
 '™™™@Satus•\Ž¦@™™™™
 
 %>
-	
+<script language="JavaScript">
+    //WG_HÞU‘ÖˆêŠ‡“ü—Í.’P‰¿Šî€“X•Ü‹æ•ª( agvalTblData(18,agintI) )‚É‚æ‚Á‚Ä’P‰¿Ý’èƒŒƒCƒ„‚É“n‚·“X•ÜCDA•”–åCD‚ð•Ï‚¦‚é
+    function setTenpoBumonCd(agintI){
+
+        if(frmMeisai.hidTankaSettei.length>1){
+
+            if(<%= agvalTblData(18,agintI) %> == 1){
+                parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agvalTblData(2,agintI)%>','<% = agvalTblData(4,agintI) %>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'',agintI,frmMeisai.hidTankaSettei[agintI].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
+                console.log("1");
+
+            }
+            else if(<%= agvalTblData(18,agintI) %> == 2){
+                parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'',agintI,frmMeisai.hidTankaSettei[agintI].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
+                console.log("2");
+
+            }
+            else{
+                parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'',agintI,frmMeisai.hidTankaSettei[agintI].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','<%=agintHaisouBumonCd%>');
+                console.log(<%= agvalTblData(18,agintI) %>);
+                console.log("3");
+
+            }
+        }
+        else{
+            if(<%= agvalTblData(18,agintI) %> == 1){
+                parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agvalTblData(2,agintI)%>','<% = agvalTblData(4,agintI) %>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'',agintI,frmMeisai.hidTankaSettei.value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
+            }
+            else if(<%= agvalTblData(18,agintI) %> == 2){
+                parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'',agintI,frmMeisai.hidTankaSettei[agintI].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
+            }
+            else{
+                parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'',agintI,frmMeisai.hidTankaSettei.value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','<%=agintHaisouBumonCd%>');
+            }
+        }
+    }
+    //-->
+</script>
 <body OnLoad="CommandRedrawOK();ajSetKei();">
 	
 	<table width="925px" border="0" height="100%" align="center">
@@ -981,35 +1017,6 @@ function ajSetKei(){
 	cfFormatNumber(frmMeisai.hidSuKei,15,3,1,false);
 	parent.fraShokuzai.idSukei.innerText=cfChgNumToStr(frmMeisai.hidSuKei.value,1);
 	parent.fraShokuzai.idKinkei.innerText=cfChgNumToStr(frmMeisai.hidKinkei.value,1);
-}
-
-
-//WG_HÞU‘ÖˆêŠ‡“ü—Í.’P‰¿Šî€“X•Ü‹æ•ª( agvalTblData(18,agintI) )‚É‚æ‚Á‚Ä’P‰¿Ý’èƒŒƒCƒ„‚É“n‚·“X•ÜCDA•”–åCD‚ð•Ï‚¦‚é
-function setTenpoBumonCd(agintI){
-
-
-    if(frmMeisai.hidTankaSettei.length>1){
-        if(<%= agvalTblData(18,agintI) %> == 1){
-            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agvalTblData(2,agintI)%>','<% = agvalTblData(4,agintI) %>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'',agintI,frmMeisai.hidTankaSettei[agintI].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
-        }
-        else if(<%= agvalTblData(18,agintI) %> == 2){
-            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'',agintI,frmMeisai.hidTankaSettei[agintI].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
-        }
-        else{
-            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'',agintI,frmMeisai.hidTankaSettei[agintI].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','<%=agintHaisouBumonCd%>');
-        }
-    }
-    else{
-        if(<%= agvalTblData(18,agintI) %> == 1){
-            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agvalTblData(2,agintI)%>','<% = agvalTblData(4,agintI) %>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'',agintI,frmMeisai.hidTankaSettei.value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
-        }
-        else if(<%= agvalTblData(18,agintI) %> == 2){
-            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'',agintI,frmMeisai.hidTankaSettei[agintI].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
-        }
-        else{
-            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'',agintI,frmMeisai.hidTankaSettei.value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','<%=agintHaisouBumonCd%>');
-        }
-    }
 }
 //-->
 </script>
