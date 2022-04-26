@@ -15,6 +15,8 @@
 '*  備考        : M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 1(制御有り)の場合に呼び出される
 '*  更新履歴    : Rev 22.4.18 新規作成 by 横尾
 '************************************************************************
+Dim agintHaisouBumonCd
+
 %>
 
 
@@ -71,6 +73,7 @@ Sub Main()
 	aglngGyoshokuCd	= Request("hidGyoshokuCd")		'業者食材コード
 	apWkTime        = Request("hidWkTime")
 	apHaisoCd       = Request("selHaiso")
+    agintHaisouBumonCd = 0							'配送部門CD
 
     aglngFurikaeTankaHyoujiSeigyoFlg = 1
 	if apWkTime="" then
@@ -598,6 +601,7 @@ function afUpdateTanka(Byval xSakiTenpoCd)
     Dim apobjCommand       'ｺﾏﾝﾄﾞ
     Dim apstrSQL           'SQL文
     Dim strGetsudo         '月度
+    Dim aplngTenpoCd       '単価基準店舗
 
     Dim xObjArgument
     '共通SQL関数用オブジェクト生成
@@ -617,28 +621,47 @@ On Error Resume next
         afGetTenpoFCKbn aglngMotoTenpoCd,1
         afGetTenpoFCKbn xSakiTenpoCd,2
                 
+        aplngTenpoCd = aglngMotoTenpoCd
+
         '振替元が店舗単価を利用 ※店舗区分 <> 1(本部) かつ FC区分 = 1(店舗単価を利用する)
         If cint(agintMotoTenpoKbn) <> 1 And cint(agintMotoFCKbn) = 1 Then
 
         '振替元、振替先共に本部単価を利用 ※店舗区分 = 1(本部) または FC区分 = 0(店舗単価を利用しない)	
         ElseIf (cint(agintMotoTenpoKbn) = 1 Or cint(agintMotoFCKbn) = 0) And (cint(agintSakiTenpoKbn) = 1 Or cint(agintSakiFCKbn) = 0) Then
-           
+
+            '振替元が本部単価を利用　かつ　配送区分設定あり ※店舗区分 = 1(本部) かつ 配送部門CD != 0
+            If (cint(agintMotoTenpoKbn) = 1 And Not(cint(agintHaisouBumonCd)) = 0) Then                
+                aplngTenpoCd = cint(agintHaisouBumonCd)
+            End If
+
         Else
             afUpdateTanka = true
             exit Function
 
         End If
-   
+         
 
     apstrSQL = "UPDATE WG_食材振替一括入力 SET "
-	apstrSQL = apstrSQL & " 振替単価 = (SELECT"
+	apstrSQL = apstrSQL & " 振替単価 = WG.振替単価"
+    apstrSQL = apstrSQL & " ,本部最終仕入単価 = WG.振替単価"
+	apstrSQL = apstrSQL & " ,単価基準店舗区分 = WG.単価基準店舗区分"
+
+    apstrSQL = apstrSQL & " FROM (SELECT"
     if cint(agintMotoTenpoKbn)=2 then
-        apstrSQL = apstrSQL & "(" & cfGetSqlJissekiTankaTenpoKakaku(agstrFurikaebi,0) & ")"
+        apstrSQL = apstrSQL & " (" & cfGetSqlJissekiTankaTenpoKakaku(agstrFurikaebi,0) & ") AS 振替単価"
     else
-        apstrSQL = apstrSQL & "(" & cfGetSqlJissekiTankaTenpoKakaku(agstrFurikaebi,1) & ")"
+        apstrSQL = apstrSQL & " (" & cfGetSqlJissekiTankaTenpoKakaku(agstrFurikaebi,1) & ") AS 振替単価"
     end if
 
-    	apstrSQL = apstrSQL & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(aglngKigyoCd,aglngMotoTenpoCd,xObjArgument) & ") AS SYOKUZAI "
+    '振替元が本部単価を利用　かつ　配送区分設定あり かつ 配送区分あり食材
+     If (cint(agintMotoTenpoKbn) = 1 And Not(cint(agintHaisouBumonCd)) = 0) Then 
+        apstrSQL = apstrSQL & ", CASE WHEN SYOKUZAI.[配送区分] <> 0"
+        apstrSQL = apstrSQL & "  THEN 3 ELSE 2 END AS 単価基準店舗区分"  
+    Else
+        apstrSQL = apstrSQL & ", 2 AS 単価基準店舗区分"
+    End If    		    
+
+    	apstrSQL = apstrSQL & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(aglngKigyoCd,aplngTenpoCd,xObjArgument) & ") AS SYOKUZAI "
     
     apstrSQL = apstrSQL & " LEFT JOIN M_単位"
 	apstrSQL = apstrSQL &   " ON SYOKUZAI.単価単位 = M_単位.単位CD " 
@@ -652,7 +675,7 @@ On Error Resume next
 	apstrSQL = apstrSQL &        " ,M_企業.企業CD,店舗CD,部門CD,企業食材CD FROM G_在庫F "
 	apstrSQL = apstrSQL & "		  LEFT JOIN M_企業"
 	apstrSQL = apstrSQL & "		  ON M_企業.企業CD = G_在庫F.企業CD"
-	apstrSQL = apstrSQL &      " WHERE G_在庫F.企業CD = " & aglngKigyoCd & " AND 店舗CD = " & aglngMotoTenpoCd 
+	apstrSQL = apstrSQL &      " WHERE G_在庫F.企業CD = " & aglngKigyoCd & " AND 店舗CD = " & aplngTenpoCd 
 	if cfTryCLng(aglngMotoBumonCd,-1)=-1 then
 		apstrSQL = apstrSQL &      " AND 部門CD = 0"
 	else
@@ -671,17 +694,14 @@ On Error Resume next
 	apstrSQL = apstrSQL & " WHERE"
 	apstrSQL = apstrSQL & "     [SYOKUZAI].[企業CD] = " & aglngKigyoCd
     apstrSQL = apstrSQL & " AND [SYOKUZAI].[企業食材CD] = '" & aglngShokuzaiCd & "'"
-	apstrSQL = apstrSQL & " AND [SYOKUZAI].[店舗CD] = " & aglngMotoTenpoCd
+	apstrSQL = apstrSQL & " AND [SYOKUZAI].[店舗CD] = " & aplngTenpoCd
 	apstrSQL = apstrSQL & " AND [SYOKUZAI].[開始日] <= '" & agstrFurikaebi & "'"
 	apstrSQL = apstrSQL & " AND [SYOKUZAI].[終了日] > '" & agstrFurikaebi & "'"
 	apstrSQL = apstrSQL & " AND NOT ("
 	apstrSQL = apstrSQL & "      [SYOKUZAI].[ロス管理対象区分] = 0 AND "
 	apstrSQL = apstrSQL & "      [SYOKUZAI].[半製品区分] = 1 "
-	apstrSQL = apstrSQL & "          ))"
-    
-    apstrSQL = apstrSQL & " ,本部最終仕入単価 = 振替単価"
-    apstrSQL = apstrSQL & ", 単価基準店舗区分 = 2"
-    		    
+	apstrSQL = apstrSQL & "          )) AS WG"
+        
 	apstrSQL = apstrSQL & " WHERE SESSIONID = '" & agstrSessionID & "'"
 	apstrSQL = apstrSQL & "  AND  作成日時 = '" & agstrSysDate & "'"
     apstrSQL = apstrSQL & "  AND  企業CD = " & aglngKigyoCd
@@ -857,18 +877,24 @@ Dim xOnload
                 <!--WG_食材振替一括入力.単価基準店舗区分( agvalTblData(18,agintI) )によって単価設定レイヤに渡す店舗CD、部門CDを変える-->
 			    <a href="JavaScript:if(frmMeisai.hidTankaSettei.length>1){
                                         if(<% = agvalTblData(18,agintI) %> == 1){
-                                            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agvalTblData(2,agintI)%>','<% = agvalTblData(4,agintI) %>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>');
+                                            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agvalTblData(2,agintI)%>','<% = agvalTblData(4,agintI) %>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
+                                        }
+                                        else if(<% = agvalTblData(18,agintI) %> == 2){
+                                            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
                                         }
                                         else{
-                                            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>');
+                                            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','<%=agintHaisouBumonCd%>');
                                         }
                                     }
 									else{
                                         if(<% = agvalTblData(18,agintI) %> == 1){
-										    parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agvalTblData(2,agintI)%>','<% = agvalTblData(4,agintI) %>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei.value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>');
+										    parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agvalTblData(2,agintI)%>','<% = agvalTblData(4,agintI) %>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei.value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
+                                        }
+                                        else if(<% = agvalTblData(18,agintI) %> == 2){
+                                            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
                                         }
                                         else{
-                    					    parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei.value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>');
+                    					    parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei.value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','<%=agintHaisouBumonCd%>');
                                         }
                                     }
 										">
@@ -1180,8 +1206,11 @@ Function afGetTenpoFCKbn(ByVal xTenpoCd, ByVal xMotoSaki)
 	Set xParameterList = New ParameterList
 	
     xSql = "SELECT "
-	xSql = xSql & " [M_店舗].[店舗区分],[M_店舗].[FC区分]"
+	xSql = xSql & " [M_店舗].[店舗区分],[M_店舗].[FC区分],[M_配送店舗設定].[配送部門CD]"
 	xSql = xSql & " FROM [M_店舗] WITH(NOLOCK)"
+    xSql = xSql & " LEFT JOIN [M_配送店舗設定] WITH(NOLOCK)"
+    xSql = xSql & " ON [M_配送店舗設定].[企業CD] = [M_店舗].[企業CD]"
+    xSql = xSql & " AND [M_配送店舗設定].[店舗CD] = [M_店舗].[店舗CD]"
 	xSql = xSql & " WHERE [M_店舗].[企業CD] = ?"
 	Call xParameterList.AddNumeric(aglngKigyoCd, 8, 0) '企業CD
     xSql = xSql & " AND [M_店舗].[店舗CD] = ?"
@@ -1193,8 +1222,15 @@ Function afGetTenpoFCKbn(ByVal xTenpoCd, ByVal xMotoSaki)
     Case SQL_SUCCESS
                 
         If xMotoSaki=1 Then
+            
             agintMotoTenpoKbn = xTempTbl(0,0) 
             agintMotoFCKbn = xTempTbl(1,0)
+            
+            '振替元が本部単価を利用　かつ　配送区分設定あり ※店舗区分 = 1(本部) かつ 配送部門CD != 0
+            If (cint(agintMotoTenpoKbn) = 1 And Not(cint(xTempTbl(2,0))) = 0) Then         
+                agintHaisouBumonCd = xTempTbl(2,0)
+
+            End if
         Else
     	    agintSakiTenpoKbn = xTempTbl(0,0) 
             agintSakiFCKbn = xTempTbl(1,0)  
