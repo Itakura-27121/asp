@@ -89,6 +89,8 @@
     Dim xstrFurikaeSakiTenpoFCKbn       'U‘Öæ“X•ÜFC‹æ•ª
     Dim xintHaisouFurikaeShokuzaiFlg    '”z‘—•”–åU‘ÖHŞ§Œäƒtƒ‰ƒO
     Dim xlngLogonTenpoCd                'ƒƒOƒCƒ““X•ÜCD
+    Dim xintHaisouBumonCd               '”z‘—•”–åCD
+	xintHaisouBumonCd = 0
 	
 	Dim xlngTenpoCd
     Dim xlngMotoTenpoCd
@@ -238,6 +240,11 @@ Sub asMain()
     ElseIf (cint(xstrFurikaeMotoTenpoKbn) = 1 Or cint(xstrFurikaeMotoTenpoFCKbn) = 0) And (cint(xstrFurikaeSakiTenpoKbn) = 1 Or cint(xstrFurikaeSakiTenpoFCKbn) = 0) Then
         xlngTenpoCd = xlngMotoTenpoCd
         xlngBumonCd = xstrFurikaeMotoBumonCd
+
+            'U‘ÖŒ³‚ª–{•”’P‰¿‚ğ—˜—p@‚©‚Â@”z‘—‹æ•ªİ’è‚ ‚è ¦“X•Ü‹æ•ª = 1(–{•”) ‚©‚Â ”z‘—•”–åCD != 0
+            If (cint(xstrFurikaeMotoTenpoKbn) = 1 And Not(cint(xintHaisouBumonCd)) = 0) Then                
+                xlngTenpoCd = cint(xintHaisouBumonCd)
+            End If
 
     Else
         xlngTenpoCd = xlngSakiTenpoCd
@@ -622,8 +629,11 @@ Function afGetTenpoFCKbn(ByVal xTenpoCd, ByVal xMotoSaki)
 	Set xParameterList = New ParameterList
 	
     xSql = "SELECT "
-	xSql = xSql & " [M_“X•Ü].[“X•Ü‹æ•ª],[M_“X•Ü].[FC‹æ•ª]"
+	xSql = xSql & " [M_“X•Ü].[“X•Ü‹æ•ª],[M_“X•Ü].[FC‹æ•ª],[M_”z‘—“X•Üİ’è].[”z‘—•”–åCD]"
 	xSql = xSql & " FROM [M_“X•Ü] WITH(NOLOCK)"
+    xSql = xSql & " LEFT JOIN [M_”z‘—“X•Üİ’è] WITH(NOLOCK)"
+    xSql = xSql & " ON [M_”z‘—“X•Üİ’è].[Šé‹ÆCD] = [M_“X•Ü].[Šé‹ÆCD]"
+    xSql = xSql & " AND [M_”z‘—“X•Üİ’è].[“X•ÜCD] = [M_“X•Ü].[“X•ÜCD]"
 	xSql = xSql & " WHERE [M_“X•Ü].[Šé‹ÆCD] = ?"
 	Call xParameterList.AddNumeric(xlngLogonKigyoCd, 8, 0) 'Šé‹ÆCD
     xSql = xSql & " AND [M_“X•Ü].[“X•ÜCD] = ?"
@@ -635,8 +645,15 @@ Function afGetTenpoFCKbn(ByVal xTenpoCd, ByVal xMotoSaki)
     Case SQL_SUCCESS
                 
         If xMotoSaki=1 Then
+
             xstrFurikaeMotoTenpoKbn = xTempTbl(0,0) 
             xstrFurikaeMotoTenpoFCKbn = xTempTbl(1,0)
+            
+            'U‘ÖŒ³‚ª–{•”’P‰¿‚ğ—˜—p@‚©‚Â@”z‘—‹æ•ªİ’è‚ ‚è ¦“X•Ü‹æ•ª = 1(–{•”) ‚©‚Â ”z‘—•”–åCD != 0
+            If (cint(xstrFurikaeMotoTenpoKbn) = 1 And Not(cint(xTempTbl(2,0))) = 0) Then         
+                xintHaisouBumonCd = xTempTbl(2,0) 
+            End if
+            
         Else
     	    xstrFurikaeSakiTenpoKbn = xTempTbl(0,0) 
             xstrFurikaeSakiTenpoFCKbn = xTempTbl(1,0)  
