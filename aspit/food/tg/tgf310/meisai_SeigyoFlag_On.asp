@@ -73,6 +73,7 @@ Sub Main()
 	aglngGyoshokuCd	= Request("hidGyoshokuCd")		'業者食材コード
 	apWkTime        = Request("hidWkTime")
 	apHaisoCd       = Request("selHaiso")
+    agintHaisouBumonCd = 0							'配送部門CD
 
     aglngFurikaeTankaHyoujiSeigyoFlg = 1
 	if apWkTime="" then
@@ -769,43 +770,7 @@ Dim xOnload
 '☆☆☆　Satus表示　☆☆☆☆
 
 %>
-<script language="JavaScript">
-    //WG_食材振替一括入力.単価基準店舗区分( agvalTblData(18,agintI) )によって単価設定レイヤに渡す店舗CD、部門CDを変える
-    function setTenpoBumonCd(agintI){
-
-        if(frmMeisai.hidTankaSettei.length>1){
-
-            if(<%= agvalTblData(18,agintI) %> == 1){
-                parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agvalTblData(2,agintI)%>','<% = agvalTblData(4,agintI) %>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'',agintI,frmMeisai.hidTankaSettei[agintI].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
-                console.log("1");
-
-            }
-            else if(<%= agvalTblData(18,agintI) %> == 2){
-                parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'',agintI,frmMeisai.hidTankaSettei[agintI].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
-                console.log("2");
-
-            }
-            else{
-                parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'',agintI,frmMeisai.hidTankaSettei[agintI].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','<%=agintHaisouBumonCd%>');
-                console.log(<%= agvalTblData(18,agintI) %>);
-                console.log("3");
-
-            }
-        }
-        else{
-            if(<%= agvalTblData(18,agintI) %> == 1){
-                parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agvalTblData(2,agintI)%>','<% = agvalTblData(4,agintI) %>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'',agintI,frmMeisai.hidTankaSettei.value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
-            }
-            else if(<%= agvalTblData(18,agintI) %> == 2){
-                parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'',agintI,frmMeisai.hidTankaSettei[agintI].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
-            }
-            else{
-                parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'',agintI,frmMeisai.hidTankaSettei.value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','<%=agintHaisouBumonCd%>');
-            }
-        }
-    }
-    //-->
-</script>
+	
 <body OnLoad="CommandRedrawOK();ajSetKei();">
 	
 	<table width="925px" border="0" height="100%" align="center">
@@ -907,9 +872,33 @@ Dim xOnload
 				 <td width="10%" align="right"><% = agvalTblData(17,agintI) %></td>			<!--振替済数量-->
 				
 				<input type="hidden" name="hidTankaSettei" value="<% = FormatNumber(agvalTblData(7,agintI),2,-1,0,-1) %>"></td>	<!--単価設定用-->
-			<td width="10%" align="right">               
-                <a href="JavaScript:setTenpoBumonCd(<%=agintI%>)">
-			    <span id="spnTanka">
+			<td width="10%" align="right">
+                 
+                <!--WG_食材振替一括入力.単価基準店舗区分( agvalTblData(18,agintI) )によって単価設定レイヤに渡す店舗CD、部門CDを変える-->
+			    <a href="JavaScript:if(frmMeisai.hidTankaSettei.length>1){
+                                        if(<% = agvalTblData(18,agintI) %> == 1){
+                                            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agvalTblData(2,agintI)%>','<% = agvalTblData(4,agintI) %>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
+                                        }
+                                        else if(<% = agvalTblData(18,agintI) %> == 2){
+                                            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
+                                        }
+                                        else{
+                                            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','<%=agintHaisouBumonCd%>');
+                                        }
+                                    }
+									else{
+                                        if(<% = agvalTblData(18,agintI) %> == 1){
+										    parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agvalTblData(2,agintI)%>','<% = agvalTblData(4,agintI) %>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei.value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
+                                        }
+                                        else if(<% = agvalTblData(18,agintI) %> == 2){
+                                            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
+                                        }
+                                        else{
+                    					    parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei.value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','<%=agintHaisouBumonCd%>');
+                                        }
+                                    }
+										">
+				<span id="spnTanka">
 				<% = FormatNumber(agvalTblData(7,agintI),2,-1,0,-1) %>
 				</span><br></td>
 				</a>
@@ -1234,13 +1223,13 @@ Function afGetTenpoFCKbn(ByVal xTenpoCd, ByVal xMotoSaki)
                 
         If xMotoSaki=1 Then
             
-            agintHaisouBumonCd = 0
             agintMotoTenpoKbn = xTempTbl(0,0) 
             agintMotoFCKbn = xTempTbl(1,0)
             
             '振替元が本部単価を利用　かつ　配送区分設定あり ※店舗区分 = 1(本部) かつ 配送部門CD != 0
             If (cint(agintMotoTenpoKbn) = 1 And Not(cint(xTempTbl(2,0))) = 0) Then         
-                agintHaisouBumonCd = xTempTbl(2,0) 
+                agintHaisouBumonCd = xTempTbl(2,0)
+
             End if
         Else
     	    agintSakiTenpoKbn = xTempTbl(0,0) 
