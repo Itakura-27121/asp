@@ -40,6 +40,10 @@ function afEditTable()
 	agstrSyokuzaiCd = Request.QueryString("cgstrSyokuzaiCd")
     '配送店舗CD
     agstrHaisouTenpoCd = Request.QueryString("cgstrHaisouTenpoCd")
+    if not(cint(agstrHaisouTenpoCd) = 0) then
+        agstrTenpoCd = agstrHaisouTenpoCd
+    end if
+
 	'振替区分
 	if Request.QueryString("cgstrHuriKbn") <> "" then
 		apintHuriKbn = cint(Request.QueryString("cgstrHuriKbn"))
@@ -84,22 +88,14 @@ function afEditTable()
 		    apstrSQL = apstrSQL & " ," & cfGetSqlJissekiTankaTenpoKakaku(agstrKaishibi,1) & " AS [単価]"
 	    end if
 		apstrSQL = apstrSQL & ",0,0,0"
-        if cint(agstrHaisouTenpoCd) = 0 then
-	        apstrSQL = apstrSQL & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(Session("wk_ComCD"),agstrTenpoCd,xObjArgument) & ") AS SYOKUZAI "
-	    else
-    	    apstrSQL = apstrSQL & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(Session("wk_ComCD"),agstrHaisouTenpoCd,xObjArgument) & ") AS SYOKUZAI "
-        end if  
+	    apstrSQL = apstrSQL & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(Session("wk_ComCD"),agstrTenpoCd,xObjArgument) & ") AS SYOKUZAI " 
         apstrSQL = apstrSQL & " LEFT JOIN"
 	    apstrSQL = apstrSQL &      " (SELECT "
 	    apstrSQL = apstrSQL &        "  CASE WHEN 年月='" & agstrTaisyoYM & "' THEN 当月末本部最終仕入単価 ELSE 翌月末本部最終仕入単価 END as 本部単価"
 	    apstrSQL = apstrSQL &        " ,CASE WHEN 年月='" & agstrTaisyoYM & "' THEN 当月末最終仕入単価 ELSE 翌月末最終仕入単価 END as 店舗単価"
 	    apstrSQL = apstrSQL &        " ,企業CD,店舗CD,部門CD,企業食材CD FROM G_在庫F "
 	    apstrSQL = apstrSQL &      " WHERE 企業CD = " & Session("wk_ComCD") 
-        if cint(agstrHaisouTenpoCd) = 0 then
-	        apstrSQL = apstrSQL &      " AND 店舗CD = " & agstrTenpoCd 
-	    else
-    	    apstrSQL = apstrSQL &      " AND 店舗CD = " & agstrHaisouTenpoCd 
-        end if    
+        apstrSQL = apstrSQL &      " AND 店舗CD = " & agstrTenpoCd   
         apstrSQL = apstrSQL &      " AND 部門CD = " & apstrBumonCd
 	    apstrSQL = apstrSQL & ") as WK"
 	    apstrSQL = apstrSQL & " ON SYOKUZAI.企業CD =  WK.企業CD "
@@ -109,11 +105,7 @@ function afEditTable()
 	    apstrSQL = apstrSQL &   " ON SYOKUZAI.単価単位 = M_単位.単位CD " 
 	    apstrSQL = apstrSQL & " WHERE"
 	    apstrSQL = apstrSQL & " [SYOKUZAI].[企業CD] = " & Session("wk_ComCD")
-        if cint(agstrHaisouTenpoCd) = 0 then
-	        apstrSQL = apstrSQL & " AND [SYOKUZAI].[店舗CD] = " & agstrTenpoCd
-    	else
-    	    apstrSQL = apstrSQL & " AND [SYOKUZAI].[店舗CD] = " & agstrHaisouTenpoCd
-        end if    
+	    apstrSQL = apstrSQL & " AND [SYOKUZAI].[店舗CD] = " & agstrTenpoCd   
 	    apstrSQL = apstrSQL & " AND [SYOKUZAI].[企業食材CD] = '" & agstrSyokuzaiCd & "'"
 	    apstrSQL = apstrSQL & " AND [SYOKUZAI].[取扱開始日] <= '" & agstrKaishibi & "'"
 	    apstrSQL = apstrSQL & " AND [SYOKUZAI].[取扱終了日] > '" & agstrKaishibi & "'"
