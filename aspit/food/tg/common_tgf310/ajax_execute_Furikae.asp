@@ -34,6 +34,7 @@ Dim afintGatsudoFlg
 '*              : Rev 13.11.06 引数追加 By 成尾
 '*              : Rev 15.8.3   振替伝票番号のCintでオーバーフローするバグ修正 By 鈴木
 '*              : Rev 15.8.6   新規登録時、振替数量が全て０の場合の振替データの不整合対応 by 高木
+'*				: Rev 22.4.26   No.224 在庫棚卸管理システムにおける本部単価関連項目の表示改修（s-1098）by 横尾
 '************************************************************************
 Function asExecute_Furikae(ByVal mKamoku,ByVal mTenpo,ByVal mBumon,ByVal sKamoku,ByVal sTenpo,ByVal sBumon, ByVal fNowTime, Byval fFurikaeDay , ByVal fValue, ByVal fBiko, ByVal fDenpyoNumber, ByVal fTableKubun, ByRef rStat, ByRef rDenpyouNo)
 
@@ -884,12 +885,15 @@ End Function
 %>
 
 <%
-function afUpdate(ByVal xSql, ByRef rStat)
+function afUpdate(ByVal xSql, ByRef rStat, Byval xFurikaeSeigyoFlag)
 '************************************************************************
 '*  関数名　　: function afUpdate()
 '*  版数　　　: 001
 '*  機能概要　: 更新
-'*  引数　　　: 無し
+'*  引数　　　: xSql  :登録用SQL
+'*      　　　: rStat :ステータス
+'*      　　　: xFurikaeSeigyoFlag 0:M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 0(制御無し)
+'*      　　　:                    1:M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 1(制御有り)
 '*  戻り値　　: True:正常終了,False:異常終了
 '*  備考　　　:
 '*  更新履歴　: 2006/02/27 Ver 001 版数を001とする  toho大森
@@ -1292,8 +1296,16 @@ function afUpdate(ByVal xSql, ByRef rStat)
             apstrSQL = " SELECT "
 	        apstrSQL = apstrSQL & cfGetSqlJissekiTanka(xTouSyoniti,1,1) & " AS 当月初日,"          ''当月末最終仕入単価
 			apstrSQL = apstrSQL & cfGetSqlJissekiTanka(agstrFurikaebi,1,1) & " AS 振替日 "
-			apstrSQL = apstrSQL & "  FROM (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument)
-			apstrSQL = apstrSQL & " ) AS SYOKUZAI "
+            
+            'M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 0(制御無し)の場合
+            if xFurikaeSeigyoFlag = 0 then
+			    apstrSQL = apstrSQL & "  FROM (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument)
+			else
+                xObjArgument.Select_BaikaItem = True
+			    apstrSQL = apstrSQL & "  FROM (" & cfGetSubQuery_TenpoShiyoShokuzai(aglngKigyoCd,aglngMotoTenpoCd,xObjArgument)
+            end if
+            
+            apstrSQL = apstrSQL & " ) AS SYOKUZAI "
 			apstrSQL = apstrSQL & "  LEFT JOIN"
 			apstrSQL = apstrSQL & "       (SELECT TOP 1 CASE WHEN 年月='" & strFurikaeGetsudo & "' THEN 当月末本部最終仕入単価 ELSE 翌月末本部最終仕入単価 END as 本部単価"
 			apstrSQL = apstrSQL & "             , CASE WHEN 年月='" & strFurikaeGetsudo & "' THEN 当月末最終仕入単価 ELSE 翌月末最終仕入単価 END as 店舗単価"
@@ -1781,11 +1793,20 @@ function afUpdate(ByVal xSql, ByRef rStat)
 
             xObjArgument2.Select_KigyoItem = True
             xObjArgument2.Select_ShiiresakiItem = True
-
+            xObjArgument2.Select_BaikaItem = True
+            
             apstrSQL = " SELECT "
 	        apstrSQL = apstrSQL & cfGetSqlJissekiTanka(xTouSyoniti,1,1) & " AS 当月初日,"          ''当月末最終仕入単価
 			apstrSQL = apstrSQL & cfGetSqlJissekiTanka(agstrFurikaebi,1,1) & " AS 振替日 "
-			apstrSQL = apstrSQL & "  FROM (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument2)
+
+            'M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 0(制御無し)の場合
+            if xFurikaeSeigyoFlag = 0 then
+			    apstrSQL = apstrSQL & "  FROM (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument2)
+			else
+                xObjArgument2.Select_BaikaItem = True
+			    apstrSQL = apstrSQL & "  FROM (" & cfGetSubQuery_TenpoShiyoShokuzai(aglngKigyoCd,aglngMotoTenpoCd,xObjArgument2)
+            end if
+
 			apstrSQL = apstrSQL & " ) AS SYOKUZAI "
 			apstrSQL = apstrSQL & "  LEFT JOIN"
 			apstrSQL = apstrSQL & "       (SELECT TOP 1 CASE WHEN 年月='" & strFurikaeGetsudo & "' THEN 当月末本部最終仕入単価 ELSE 翌月末本部最終仕入単価 END as 本部単価"
