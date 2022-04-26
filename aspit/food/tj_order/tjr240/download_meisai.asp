@@ -19,6 +19,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 14.9.4 新規作成 by森川
 '*              : Rev 14.10.22 MonitorLog出力 by 西野
 '*              : Rev 18.8.29  【保守対応】数量表示不具合対応(help-2978 s-886) by tamura
+'*              : Rev 22.4.26  【保守対応】受注予定CSVファイル名について(help-7611) by 井上
 '************************************************************************
 	'■定数宣言
 	Const X_CON_DLKOUMOKU_HEADERNAME        = 0     'ﾍｯﾀﾞ項目名
@@ -545,7 +546,7 @@ On Error Resume Next
 		Call csOutputSqlLog_Param(err.number, err.Description, "afCreateDownloadResponse(download_meisai.asp)", xSql, xParameterList, "Error", apstrLogName, True)
 		Response.Clear()
 		Response.ContentType = "application/octet-stream"
-		Response.AddHeader "Content-disposition", "attachment; filename=""" & CSV_FILENAME & """"
+		Response.AddHeader "Content-disposition", "attachment; filename=" & CSV_FILENAME
 		Response.Write "データ取得エラー"
 		Exit Function
 	End If
@@ -556,7 +557,7 @@ On Error Resume Next
 	'--------------------------------------------------------
 	Response.Clear()
 	Response.ContentType = "application/octet-stream"
-	Response.AddHeader "Content-disposition", "attachment; filename=""" & CSV_FILENAME & """"
+    Response.AddHeader "Content-disposition", "attachment; filename=" & CSV_FILENAME
 	Response.Write xHeader & vbCrLf
 	If objRS.EOF Then
 		'データ無し
