@@ -1063,11 +1063,12 @@ End function
 
 <% 
 
-Function afExecUpdate()
+Function afExecUpdate(ByVal xFurikaeSeigyoFlag)
 '************************************************************************
 '*  関数名　　: function afExecUpdate() 
 '*  機能概要　: 更新処理
-'*  引数　　　: 無し
+'*  引数　　　: xFurikaeSeigyoFlag 0:M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 0(制御無し)
+'*      　　　:                    1:M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 1(制御有り)
 '*  戻り値　　: True 成功, False 失敗
 '*  備考　　　:
 '*  更新履歴　: Rev 13.11.01 新規作成 by minenaga
@@ -1184,7 +1185,7 @@ on error resume next
 	xStat = ""
     apstrSQL=""
     apstrSQL = afSetUpdateSql(1)
-    If Not afUpdate(apstrSQL, xStat) Then
+    If Not afUpdate(apstrSQL, xStat, xFurikaeSeigyoFlag) Then
         
         Select Case xStat
             Case "SQL_NG"

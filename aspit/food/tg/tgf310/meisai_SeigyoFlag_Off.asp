@@ -151,7 +151,7 @@ Sub Main()
         If afSetTaisyouHanni() = False Then Exit Sub
 
 		if afWkKoushin then
-		    if Not(afExecUpdate) then exit sub
+		    if Not(afExecUpdate(0)) then exit sub
 			call asErrorHTML(2)
 		end if
 	case else
