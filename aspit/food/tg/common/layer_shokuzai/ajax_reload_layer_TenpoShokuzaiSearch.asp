@@ -90,7 +90,7 @@
     Dim xintHaisouFurikaeShokuzaiFlg    '配送部門振替食材制御フラグ
     Dim xlngLogonTenpoCd                'ログイン店舗CD
     Dim xintHaisouBumonCd               '配送部門CD
-	xintHaisouBumonCd = 0
+	
 	
 	Dim xlngTenpoCd
     Dim xlngMotoTenpoCd
@@ -213,6 +213,8 @@ Sub asMain()
 '*  備考        : 
 '*  更新履歴	: Rev 22.4.15  新規作成 by 横尾
 '************************************************************************
+    xintHaisouBumonCd = 0
+
     '----------------------------------------------
 	' 店舗名称取得
 	'----------------------------------------------				
@@ -239,12 +241,7 @@ Sub asMain()
     '振替元、振替先共に本部単価を利用 ※店舗区分 = 1(本部) または FC区分 = 0(店舗単価を利用しない)	
     ElseIf (cint(xstrFurikaeMotoTenpoKbn) = 1 Or cint(xstrFurikaeMotoTenpoFCKbn) = 0) And (cint(xstrFurikaeSakiTenpoKbn) = 1 Or cint(xstrFurikaeSakiTenpoFCKbn) = 0) Then
         xlngTenpoCd = xlngMotoTenpoCd
-        xlngBumonCd = xstrFurikaeMotoBumonCd
-
-            '振替元が本部単価を利用　かつ　配送区分設定あり ※店舗区分 = 1(本部) かつ 配送部門CD != 0
-            If (cint(xstrFurikaeMotoTenpoKbn) = 1 And Not(cint(xintHaisouBumonCd)) = 0) Then                
-                xlngTenpoCd = cint(xintHaisouBumonCd)
-            End If
+        xlngBumonCd = xstrFurikaeMotoBumonCd       
 
     Else
         xlngTenpoCd = xlngSakiTenpoCd
@@ -267,7 +264,10 @@ Sub asMain()
 
 	xSql = xSql & " ,CASE WHEN [SYOKUZAI].発注配送部門CD = 0 THEN CASE WHEN [SYOKUZAI].半製品区分=1 THEN [M_振替単位].[単位名称] ELSE [M_単位].[単位名称] END ELSE [M_振替単位].[単位名称] END "
 	xSql = xSql & " ,IsNull( WTS_振替伝票MF_食材.行番号,0) 選択済フラグ"
-	' FROM 
+    xSql = xSql & " ,[SYOKUZAI].[発注配送部門CD]"
+	xSql = xSql & " ,[SYOKUZAI].[配送区分]" 
+    
+    ' FROM 
     xSql = xSql & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(xlngLogonKigyoCd,xlngTenpoCd,xObjArgument) & ") AS SYOKUZAI "
 	xSql = xSql & " LEFT JOIN M_単位"
 	xSql = xSql &   " ON SYOKUZAI.単価単位 = M_単位.単位CD " 
@@ -387,6 +387,8 @@ Sub asMain()
         'SQL_NG
 		xintResult = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
     End Select
+
+    afSetHaisouShokuzaiTanka
 
 End Sub
 
@@ -649,9 +651,14 @@ Function afGetTenpoFCKbn(ByVal xTenpoCd, ByVal xMotoSaki)
             xstrFurikaeMotoTenpoKbn = xTempTbl(0,0) 
             xstrFurikaeMotoTenpoFCKbn = xTempTbl(1,0)
             
-            '振替元が本部単価を利用　かつ　配送区分設定あり ※店舗区分 = 1(本部) かつ 配送部門CD != 0
-            If (cint(xstrFurikaeMotoTenpoKbn) = 1 And Not(cint(xTempTbl(2,0))) = 0) Then         
-                xintHaisouBumonCd = xTempTbl(2,0) 
+            '振替元が本部単価を利用 配送部門CDを取得
+            If cint(xstrFurikaeMotoTenpoKbn) = 1 Then  
+
+                If ISNULL(xTempTbl(2,0)) = true Then
+                    xintHaisouBumonCd = 0
+                Else
+                    xintHaisouBumonCd = cint(xTempTbl(2,0))
+                End if 
             End if
             
         Else
@@ -676,4 +683,104 @@ Function afGetTenpoFCKbn(ByVal xTenpoCd, ByVal xMotoSaki)
 End Function
 
  %>
+
+<%
+Function afSetHaisouShokuzaiTanka()
+'************************************************************************
+'*  関数名　　: function afSetHaisouShokuzaiTanka() 
+'*  版数　　　: 001
+'*  機能概要　: 振替元が本部単価を利用　かつ　配送区分設定ありの食材の単価を配送店舗単価に設定
+'*  引数　　　: なし
+'*  戻り値    : なし
+'*  備考　　　:
+'*  更新履歴　: Rev 22.4.27 新規作成 by 横尾
+'************************************************************************
+    Dim xSql
+	Dim xTempCnt
+	Dim xTempTbl()
+    Dim xResultCode
+    Dim xObjArgument
+    Dim xIdx
+
+    '共通SQL関数用オブジェクト生成
+    Set xObjArgument = New Argument_TenpoShiyoShokuzai
+    
+    xObjArgument.Select_KigyoItem = True
+    xObjArgument.Select_ShiiresakiItem = True
+    xObjArgument.Select_BaikaItem = True
+
+    For xIdx = 0 To UBound(xShokuzaiSearchTbl,2)
+
+        '振替元が本部単価を利用　かつ　配送区分設定あり ※店舗区分 = 1(本部) かつ 配送部門CD != 0
+        If (cint(xstrFurikaeMotoTenpoKbn) = 1 And Not(xintHaisouBumonCd = 0)) Then                
+            If Not(cint(xShokuzaiSearchTbl(5,xIdx)) = 0) And Not(cint(xShokuzaiSearchTbl(6,xIdx)) = 0) then
+	
+                xSql = "SELECT"
+                if cint(xstrTenpoKbn)=2 then
+                    xSql = xSql & cfGetSqlJissekiTankaTenpoKakaku(xstrFurikaebi,0) & " AS [単価]"
+                 else
+		            xSql = xSql & cfGetSqlJissekiTankaTenpoKakaku(xstrFurikaebi,1) & " AS [単価]"
+	            end if   
+                xSql = xSql & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(xlngLogonKigyoCd,xintHaisouBumonCd,xObjArgument) & ") AS SYOKUZAI "
+	            xSql = xSql & " LEFT JOIN M_単位"
+	            xSql = xSql &   " ON SYOKUZAI.単価単位 = M_単位.単位CD " 
+	            xSql = xSql & " LEFT JOIN M_単位 AS M_振替単位"
+	            xSql = xSql &   " ON SYOKUZAI.本部在庫単位 = M_振替単位.単位CD " 
+
+	            xSql = xSql & " LEFT JOIN"
+	            xSql = xSql &      " (SELECT "
+	            xSql = xSql &        "  CASE WHEN 年月 = dbo.fn_GetGetsudo('" & xstrFurikaebi & "',決算日,月度ﾌﾗｸﾞ) THEN 当月末本部最終仕入単価 ELSE 翌月末本部最終仕入単価 END as 本部単価"
+	            xSql = xSql &        " ,CASE WHEN 年月 = dbo.fn_GetGetsudo('" & xstrFurikaebi & "',決算日,月度ﾌﾗｸﾞ) THEN 当月末最終仕入単価 ELSE 翌月末最終仕入単価 END as 店舗単価"
+	            xSql = xSql &        " ,M_企業.企業CD,店舗CD,部門CD,企業食材CD FROM G_在庫F "
+	            xSql = xSql & "		  LEFT JOIN M_企業"
+	            xSql = xSql & "		  ON M_企業.企業CD = G_在庫F.企業CD"
+	            xSql = xSql &      " WHERE G_在庫F.企業CD = " & xlngLogonKigyoCd & " AND 店舗CD = " & xintHaisouBumonCd 
+	            if cfTryCLng(xlngBumonCd,-1)=-1 then
+		            xSql = xSql &      " AND 部門CD = 0"
+	            else
+		            xSql = xSql &      " AND 部門CD = " & xlngBumonCd
+	            end if
+	            xSql = xSql & ") as WK"
+	            xSql = xSql & " ON SYOKUZAI.企業CD =  WK.企業CD "
+	            xSql = xSql & " AND SYOKUZAI.店舗CD =  WK.店舗CD "
+	            xSql = xSql & " AND SYOKUZAI.企業食材CD =  WK.企業食材CD "
+
+	            xSql = xSql & " LEFT JOIN (SELECT * FROM WTS_振替伝票MF_食材 WHERE SESSIONID = '" & Session.SessionID & "' AND 作成日時 = '" & xstrStartUpDateTime & "') AS  WTS_振替伝票MF_食材"
+	            xSql = xSql & " ON SYOKUZAI.企業CD = WTS_振替伝票MF_食材.企業CD"
+	            xSql = xSql & " AND SYOKUZAI.企業食材CD = WTS_振替伝票MF_食材.企業食材CD"
+
+	            ' WHERE
+	            xSql = xSql & " WHERE"
+	            xSql = xSql & " [SYOKUZAI].[企業CD] = " & xlngLogonKigyoCd
+                xSql = xSql & " AND [SYOKUZAI].[企業食材CD] = '" & xShokuzaiSearchTbl(0,xIdx) & "'"
+	            xSql = xSql & " AND [SYOKUZAI].[店舗CD] = " & xintHaisouBumonCd
+	            xSql = xSql & " AND [SYOKUZAI].[開始日] <= '" & xstrFurikaebi & "'"
+	            xSql = xSql & " AND [SYOKUZAI].[終了日] > '" & xstrFurikaebi & "'"
+	            xSql = xSql & " AND NOT ("
+	            xSql = xSql & "      [SYOKUZAI].[ロス管理対象区分] = 0 AND "
+	            xSql = xSql & "      [SYOKUZAI].[半製品区分] = 1 "
+	            xSql = xSql & "     )"
+
+                xResultCode = cfMkArraySearchData(xSql,xTempCnt,xTempTbl,false)
+                Select Case xResultCode
+                Case SQL_SUCCESS
+
+                        xShokuzaiSearchTbl(2,xIdx) = xTempTbl(0,0)
+
+                Case SQL_DATA_NONE
+	                 call asErrorHTML(4)
+                    Exit Function
+                Case Else
+                    'SQL_NG
+                    call csOutputLogTxt(err.number, "afGetSTenpo(meisai_SeigyoFlag_On.asp):" & err.Description & "【SQL】" & xSql, "Error", "tgf310")
+                    call asErrorHTML(99)
+                    Exit Function
+                End Select
+	    
+            End If
+        End If
+    next
+
+End Function
+%>
 

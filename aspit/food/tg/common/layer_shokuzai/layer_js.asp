@@ -120,7 +120,7 @@ $(function(){
 //*************************************************************************************************************
 function afShokuzaiSentakuMethod(vObj){
 	// 件数チェック
-	if(xShokuzaiAddArray.length + Number($("#idhidShokuzaiCount").val()) >= 99){
+    if(Number($("#idShokuzaiMeisaiGyoCount").val()) >= 99){
 		alert("最大数99件既に追加しています");
 		return false;
 	}
@@ -162,6 +162,10 @@ function afShokuzaiSentakuMethod(vObj){
             if (data[0] == "SUCCESS"){ 
                 vObj.attr("src","<%= G_CON_IMG_BTN_SUB_NOADDTION %>");
                 xShokuzaiAddArray.push(xShokuzaiCd);
+                
+   				//食材行数をカウント
+                $("#idShokuzaiMeisaiGyoCount").val(Number($("#idShokuzaiMeisaiGyoCount").val()) + Number(1));
+                
                 $("[name='rdoNyuryokuHouhou']").attr("disabled", "disabled");
                 var xHtml = "<tr class='meisai'>";
                 xHtml = xHtml + "<td class='cell_field' id='MeisaiSyokuzaiCode_" + xIdx + "'>" + xShokuzaiCd +  "</td>";

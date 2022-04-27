@@ -657,6 +657,8 @@ Call asCreateHtml_Common_Message
 		        <% End If %>
 		        <input type="hidden" id="idhidMenuShokuzaiCount" value="<%=xTempShokuzaiInfoCnt %>" />
 		        <input type="hidden" id="idhidShokuzaiCount" value="<%=xRecShokuzaiCnt %>" />
+            	<input type="hidden" id="idShokuzaiMeisaiGyoCount" value="1" />
+
             </table>
             <table width="100%">
 		        <tr>
