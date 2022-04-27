@@ -688,7 +688,6 @@ End Function
 Function afSetHaisouShokuzaiTanka()
 '************************************************************************
 '*  関数名　　: function afSetHaisouShokuzaiTanka() 
-'*  版数　　　: 001
 '*  機能概要　: 振替元が本部単価を利用　かつ　配送区分設定ありの食材の単価を配送店舗単価に設定
 '*  引数　　　: なし
 '*  戻り値    : なし
