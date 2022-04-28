@@ -224,6 +224,7 @@ $(function(){
 	    asChangeNyuryokuHouhouMethod();
 	    afDeleteWT($("input[name=rdoNyuryokuHouhou]:checked").val());
 	    <%' WTS_U‘Ö“`•[MF_ÒÆ­°‚ÌƒfƒŠ[ƒg %>
+	    $("#idShokuzaiMeisaiGyoCount").val(1);
 	    afDeleteWT(3);
 	    });
     
@@ -825,6 +826,7 @@ function afChangeMotoTenpoSelector(){
         $("[name='rdoNyuryokuHouhou']").removeAttr("disabled");
         $("#idFurikaeDenpyouMeisai_syokuzai tr.meisai").remove();
         $("#idFurikaeDenpyouMeisai_MenuTbl tr.meisai").remove();
+        $("#idShokuzaiMeisaiGyoCount").val(1);
         afDeleteWT(3);
         }
     $("#idFirstFlg").val(1);
@@ -872,6 +874,7 @@ function afChangeSakiTenpoSelector(){
         $("#idFurikaeDenpyouMeisai_syokuzai tr.meisai").remove();
         $("#idFurikaeDenpyouMeisai_MenuTbl tr.meisai").remove();
         afDeleteWT(3);
+        $("#idShokuzaiMeisaiGyoCount").val(1);
 
    afGetTenpoCd_ajax($('#idFurikaeSakiTenpoSelector').val(), 2)
 
@@ -942,6 +945,7 @@ function afChangeFurikaeDay(){
 	$("#idFurikaeDenpyouMeisai_syokuzai tr.meisai").remove();
 	$("#idFurikaeDenpyouMeisai_MenuTbl tr.meisai").remove();
 	afDeleteWT(3);
+	$("#idShokuzaiMeisaiGyoCount").val(1);
 	afGetYoubiFrom();
 }
 

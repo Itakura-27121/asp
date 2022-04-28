@@ -27,7 +27,7 @@
 <!--#INCLUDE FILE="../../common/vbs_vbscript.asp"-->
 <!--#INCLUDE FILE="../../../../food/common/putlog.asp"-->
 
-<!--#INCLUDE FILE="../../../common_t/vbs_sql_tenposhokuzai.asp"-->
+<!--#INCLUDE FILE="../../../common_t/vbs_sql_shokuzai.asp"-->
 <%
 '************************************************************************
 '*  ファイル名	: ajax_reload_layer_TenpoShokuzaiSearch.asp
@@ -90,7 +90,7 @@
     Dim xintHaisouFurikaeShokuzaiFlg    '配送部門振替食材制御フラグ
     Dim xlngLogonTenpoCd                'ログイン店舗CD
     Dim xintHaisouBumonCd               '配送部門CD
-	xintHaisouBumonCd = 0
+	
 	
 	Dim xlngTenpoCd
     Dim xlngMotoTenpoCd
@@ -213,6 +213,8 @@ Sub asMain()
 '*  備考        : 
 '*  更新履歴	: Rev 22.4.15  新規作成 by 横尾
 '************************************************************************
+    xintHaisouBumonCd = 0
+
     '----------------------------------------------
 	' 店舗名称取得
 	'----------------------------------------------				
@@ -239,12 +241,7 @@ Sub asMain()
     '振替元、振替先共に本部単価を利用 ※店舗区分 = 1(本部) または FC区分 = 0(店舗単価を利用しない)	
     ElseIf (cint(xstrFurikaeMotoTenpoKbn) = 1 Or cint(xstrFurikaeMotoTenpoFCKbn) = 0) And (cint(xstrFurikaeSakiTenpoKbn) = 1 Or cint(xstrFurikaeSakiTenpoFCKbn) = 0) Then
         xlngTenpoCd = xlngMotoTenpoCd
-        xlngBumonCd = xstrFurikaeMotoBumonCd
-
-            '振替元が本部単価を利用　かつ　配送区分設定あり ※店舗区分 = 1(本部) かつ 配送部門CD != 0
-            If (cint(xstrFurikaeMotoTenpoKbn) = 1 And Not(cint(xintHaisouBumonCd)) = 0) Then                
-                xlngTenpoCd = cint(xintHaisouBumonCd)
-            End If
+        xlngBumonCd = xstrFurikaeMotoBumonCd       
 
     Else
         xlngTenpoCd = xlngSakiTenpoCd
@@ -267,8 +264,11 @@ Sub asMain()
 
 	xSql = xSql & " ,CASE WHEN [SYOKUZAI].発注配送部門CD = 0 THEN CASE WHEN [SYOKUZAI].半製品区分=1 THEN [M_振替単位].[単位名称] ELSE [M_単位].[単位名称] END ELSE [M_振替単位].[単位名称] END "
 	xSql = xSql & " ,IsNull( WTS_振替伝票MF_食材.行番号,0) 選択済フラグ"
-	' FROM 
-    xSql = xSql & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(xlngLogonKigyoCd,xlngTenpoCd,xObjArgument) & ") AS SYOKUZAI "
+    xSql = xSql & " ,[SYOKUZAI].[発注配送部門CD]"
+	xSql = xSql & " ,[SYOKUZAI].[配送区分]" 
+    
+    ' FROM 
+    xSql = xSql & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS SYOKUZAI "
 	xSql = xSql & " LEFT JOIN M_単位"
 	xSql = xSql &   " ON SYOKUZAI.単価単位 = M_単位.単位CD " 
 	xSql = xSql & " LEFT JOIN M_単位 AS M_振替単位"
@@ -299,7 +299,19 @@ Sub asMain()
 	' WHERE
 	xSql = xSql & " WHERE"
 	xSql = xSql & " [SYOKUZAI].[企業CD] = " & xlngLogonKigyoCd
-	xSql = xSql & " AND [SYOKUZAI].[店舗CD] = " & xlngTenpoCd
+   '振替元、振替先共に本部単価を利用 ※店舗区分 = 1(本部) または FC区分 = 0(店舗単価を利用しない)	
+    If (cint(xstrFurikaeMotoTenpoKbn) = 1 Or cint(xstrFurikaeMotoTenpoFCKbn) = 0) And (cint(xstrFurikaeSakiTenpoKbn) = 1 Or cint(xstrFurikaeSakiTenpoFCKbn) = 0) Then
+
+          '振替元が本部単価を利用　かつ　配送区分設定あり ※店舗区分 = 1(本部) かつ 配送部門CD != 0
+        If cint(xstrFurikaeMotoTenpoKbn) = 1 And Not(xintHaisouBumonCd = 0) Then                
+    	    xSql = xSql & " AND [SYOKUZAI].[店舗CD] = CASE WHEN (SYOKUZAI.[発注配送部門CD] = 0 AND SYOKUZAI.[配送区分] = 0) THEN " & xlngTenpoCd & " ELSE " & xintHaisouBumonCd & " END"
+        Else
+            xSql = xSql & " AND [SYOKUZAI].[店舗CD] = " & xlngTenpoCd 
+        End If 
+     Else
+        xSql = xSql & " AND [SYOKUZAI].[店舗CD] = " & xlngTenpoCd 
+     End If    
+
 	'開始終了は加味しない 2014/4/8
 	'xSql = xSql & " AND [SYOKUZAI].[取扱開始日] <= '" & xstrFurikaebi & "'"
 	'xSql = xSql & " AND [SYOKUZAI].[取扱終了日] > '" & xstrFurikaebi & "'"
@@ -649,9 +661,14 @@ Function afGetTenpoFCKbn(ByVal xTenpoCd, ByVal xMotoSaki)
             xstrFurikaeMotoTenpoKbn = xTempTbl(0,0) 
             xstrFurikaeMotoTenpoFCKbn = xTempTbl(1,0)
             
-            '振替元が本部単価を利用　かつ　配送区分設定あり ※店舗区分 = 1(本部) かつ 配送部門CD != 0
-            If (cint(xstrFurikaeMotoTenpoKbn) = 1 And Not(cint(xTempTbl(2,0))) = 0) Then         
-                xintHaisouBumonCd = xTempTbl(2,0) 
+            '振替元が本部単価を利用 配送部門CDを取得
+            If cint(xstrFurikaeMotoTenpoKbn) = 1 Then  
+
+                If ISNULL(xTempTbl(2,0)) = true Then
+                    xintHaisouBumonCd = 0
+                Else
+                    xintHaisouBumonCd = cint(xTempTbl(2,0))
+                End if 
             End if
             
         Else
