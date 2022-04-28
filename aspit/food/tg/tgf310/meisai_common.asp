@@ -951,7 +951,7 @@ on error resume next
                 xSql = xSql & ",振替日"
                 xSql = xSql & ",ﾋﾟｯｷﾝｸﾞ日"
                 xSql = xSql & ",発注日 "
-                xSql = xSql & ",本部最終仕入単価"
+                xSql = xSql & "," & xTanka(xIdx) & " 本部最終仕入単価"
                 xSql = xSql & ",0 振替ID "
                 xSql = xSql & ",管理番号"
                 xSql = xSql & ",納品日"
