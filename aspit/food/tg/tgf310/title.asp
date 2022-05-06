@@ -31,17 +31,11 @@
     //íPâøê›íËÇ÷ÇÃ≥≤›ƒﬁ≥ÇÃêßå‰
     function asOpenWin(apstrKaishibi,apstrTenpoCd,apstrBumonCd,apstrSyokuzaiCd,apnumHuriKbn,apnumRowCnt,apnumTanka,apTankaSeigyoFlg,apHaisouTenpoCd)
 	{
-
-        if(apTankaSeigyoFlg == 0){
-            url = '../subwin/tanka/entry_SeigyoFlag_Off.asp?cgstrKaishibi=' + apstrKaishibi
-        }
-        else{
-            url = '../subwin/tanka/entry_SeigyoFlag_On.asp?cgstrKaishibi=' + apstrKaishibi
-            url = url + '&cgstrHaisouTenpoCd=' + apHaisouTenpoCd
-        }
+        url = '../subwin/tanka/entry.asp?cgstrKaishibi=' + apstrKaishibi
 		url = url + '&cgstrTenpoCd=' + apstrTenpoCd + '&cgstrBumonCd=' + apstrBumonCd 	
 		url = url + '&cgstrSyokuzaiCd=' + apstrSyokuzaiCd + '&cgstrHuriKbn=' + apnumHuriKbn
-	 	url = url + '&cgstrRowCnt=' + apnumRowCnt + '&cgstrTanka=' + apnumTanka;
+		url = url + '&cgstrRowCnt=' + apnumRowCnt + '&cgstrTanka=' + apnumTanka
+		url = url + '&cgstrTankaSeigyoFlg=' + apTankaSeigyoFlg + '&cgstrHaisouTenpoCd=' + apHaisouTenpoCd; 
        SubWin = window.open(url, 
     		"SubWin3", 
     		"toolbar=no,width=250,height=150,location=no,directories=no,status=yes,menubar=no,scrollbars=no,resizable=no");

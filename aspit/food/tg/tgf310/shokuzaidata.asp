@@ -17,7 +17,6 @@
 '*  更新履歴　　　: 2006/02/15 Ver 001 版数を001とする  toho大森
 '*                : 2010/06/04 Rev 10.6.4 単価設定機能追加対応:ﾛｸﾞ出力機能追加 by宮本
 '*                : Rev 13.11.01 配送ﾊﾟﾀｰﾝ追加・在庫ファイル更新判定追加 by minenaga
-'*			  　  : Rev 22.4.18   No.224 在庫棚卸管理システムにおける本部単価関連項目の表示改修（s-1098）by 横尾
 '************************************************************************
 %>
 <html>
@@ -69,8 +68,6 @@ Dim agstrDataTbl3()		'保存配列
 Dim agintDataCnt3		'保存配列・件数
 Dim agstrSql			'SQL文
 Dim agstrMsg			'エラーメッセージ
-Dim aglngFurikaeTankaHyoujiSeigyoFlg  '振替機能本部単価表示制御ﾌﾗｸﾞ
-
 
 	'メイン
 	call Main
@@ -119,8 +116,6 @@ Sub Main()
 
 '# Rev 13.11.01 配送ﾊﾟﾀｰﾝ追加 by minenaga
 	aglngHaisoPattern = Clng(Request("selHaisoPattern"))    ''基本配送のとき0が入る
-
-    call afGetFurikaeTankaHyoujiSeigyoFlg
 
 	call afGetShokuzai
 	
@@ -342,12 +337,8 @@ Sub asEditHTML()
 	
 	<table align="center" height="100%" width="100%">
 	<tr><td>
-        
-  <% if aglngFurikaeTankaHyoujiSeigyoFlg = 0 then %>
-	<form action="meisai_SeigyoFlag_Off.asp" method="POST" name="frmShokuzai" target="fraMeisai" onsubmit="return false">
-  <% else %>
-    <form action="meisai_SeigyoFlag_On.asp" method="POST" name="frmShokuzai" target="fraMeisai" onsubmit="return false">
-  <% end if %>
+	<form action="meisai.asp" method="POST" name="frmShokuzai" target="fraMeisai" onsubmit="return false">
+
 	<!--見出し・明細部-->
 	<table ALIGN="center" BORDER="1" CELLSPACING="1" CELLPADDING="1" width="700px" bordercolor="<% = GG_TABLE_BORDERCOLOR %>" bordercolordark="<% = GG_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = GG_TABLE_BORDERCOLORLIGHT %>">
 		<tr bgcolor="<% = GG_TABLE_TITLE %>" height="15px">
@@ -428,11 +419,7 @@ Sub asNullHTML()
 'HTML作成
 %>
 <body onLoad="frmShokuzai.submit();">
-  <% if aglngFurikaeTankaHyoujiSeigyoFlg = 0 then %>
-	<form action="meisai_SeigyoFlag_Off.asp" method="POST" name="frmShokuzai" target="fraMeisai" onsubmit="return false">
-  <% else %>
-    <form action="meisai_SeigyoFlag_On.asp" method="POST" name="frmShokuzai" target="fraMeisai" onsubmit="return false">
-  <% end if %>
+	<form action="meisai.asp" method="POST" name="frmShokuzai" target="fraMeisai" onsubmit="return false">
 		<input type="hidden" name="hidMsg" value="<%=agstrMsg%>">	<!--ｴﾗｰﾒｯｾｰｼﾞ-->	    
 		<input type="hidden" name="selKensu" value="<%=Request("selKensu")%>">			<!--表示件数-->
 	</form>
@@ -522,37 +509,4 @@ Dim xSql
     afGetKamokuCd = True
 
 End Function
-%>
-
-<%
-function afGetFurikaeTankaHyoujiSeigyoFlg()
-'************************************************************************
-'*  関数名　　: function afGetFurikaeTankaHyoujiSeigyoFlg()
-'*  版数　　　: 001
-'*  機能概要　: M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞの取得
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: Rev 22.4.18 新規作成 by 横尾
-'************************************************************************
-	Dim apstrSQL                'SQL文
-	Dim apintKensu				'件数
-	Dim apstrData()
-
-    
-    apstrSQL = "SELECT 振替機能本部単価表示制御ﾌﾗｸﾞ FROM M_在庫ｺﾝﾄﾛｰﾙ WITH (NOLOCK) WHERE 企業CD=" & Session("Wk_ComCD")
-
-    select case cfMkArraySearchData(apstrSQL,apintKensu,apstrData,True)
-
-    case SQL_SUCCESS
-    	aglngFurikaeTankaHyoujiSeigyoFlg = Cint(apstrData(0,0))
-    case SQL_DATA_NONE     
-        exit function
-    case SQL_NG
-		Call csOutputLogTxt(err.number, "afGetFurikaeTankaHyoujiSeigyoFlg(shokuzai.asp):" & err.Description & "【SQL】" & apstrSQL, "Error", "tgf310")
-        exit function
-    end select
-
-
-end function
 %>
