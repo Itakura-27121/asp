@@ -31,14 +31,13 @@
 '************************************************************************
 '*  ファイル名	: ajax_reload_layer_ShokuzaiSearch.asp
 '*  機能概要	: 食材検索レイヤーの再読込み
-'*  	        : M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 0(制御無し)の場合に呼び出される食材レイヤ
 '*  備考		:
 '*  更新履歴	: Rev 15.2.11  新規作成 by 末永
 '*              : Rev 15.7.2   棚卸実施単位が部門単位の場合で部門が空行場合の対応(不具合対応) by tamura
 '*              : Rev 15.8.5   ページ遷移時、検索条件で指定の値が無効になる不具合対応 by 高木
 '*              : Rev 15.10.21 No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*				: Rev 16.3.2   No.15_068 配送部門の振替伝票制御 by 江崎
-'*  更新履歴	: Rev 22.4.15  No.224 在庫棚卸管理システムにおける本部単価関連項目の表示改修（s-1098）by 横尾
+'*          	: Rev 22.4.15  No.224 在庫棚卸管理システムにおける本部単価関連項目の表示改修（s-1098）by 横尾
 '************************************************************************
 
 '**************************************************************
@@ -82,12 +81,25 @@
 	Dim xintMaxCount			        '1ページ最大表示件数
 	
 	Dim xlngLogonKigyoCd                'ログイン企業CD
-	Dim xstrFurikaeMotoTenpoCd          '振替元店舗CD
+	Dim xMotoTenpoIndex                 '振替元店舗CD表示順
 	Dim xstrFurikaeMotoBumonCd          '振替元部門CD
+    Dim xSakiTenpoIndex                 '振替先店舗CD表示順
+	Dim xstrFurikaeSakiBumonCd          '振替先部門CD
+    Dim xstrFurikaeMotoTenpoKbn         '振替元店舗区分
+    Dim xstrFurikaeMotoTenpoFCKbn       '振替元店舗FC区分
+    Dim xstrFurikaeSakiTenpoKbn         '振替先店舗区分
+    Dim xstrFurikaeSakiTenpoFCKbn       '振替先店舗FC区分
     Dim xintHaisouFurikaeShokuzaiFlg    '配送部門振替食材制御フラグ
     Dim xlngLogonTenpoCd                'ログイン店舗CD
+    Dim xintHaisouBumonCd               '配送部門CD
+    Dim xintFurikaeTankaHyoujiSeigyoFlg '振替機能本部単価表示制御ﾌﾗｸﾞ
+
+	
 	
 	Dim xlngTenpoCd
+    Dim xlngMotoTenpoCd
+	Dim xlngSakiTenpoCd
+    Dim xlngBumonCd
 	Dim xstrTenpoNm
 	Dim xstrTenpoKbn
 	
@@ -134,8 +146,10 @@
     xlngRcdNumber                = cfRequestToCLng("lngRcdNumber", 0)	
     xintMaxCount                 = cfRequestToCLng("intMaxCount", 0)
  
-    xstrFurikaeMotoTenpoCd       = cfRequestToCStr("strFurikaeMotoTenpoCd")
+    xMotoTenpoIndex              = cfRequestToCStr("strFurikaeMotoTenpoCd")
     xstrFurikaeMotoBumonCd       = cfRequestToCStr("strFurikaeMotoBumonCd")
+    xSakiTenpoIndex              = cfRequestToCStr("strFurikaeSakiTenpoCd")
+    xstrFurikaeSakiBumonCd       = cfRequestToCStr("strFurikaeSakiBumonCd")
     xstrFurikaebi                = cfRequestToCStrWithBASP("strFurikaebi", objBASP)
     
     xintShokuzaiCd_kbn           = cfRequestToCLng("shokuzaiCd_kbn", 0)
@@ -202,27 +216,77 @@ Sub asMain()
 '*  備考        : 
 '*  更新履歴	: Rev 15.10.21 No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '************************************************************************
+    xintHaisouBumonCd = 0
+    
+
     '----------------------------------------------
 	' 店舗名称取得
 	'----------------------------------------------				
-	If Not(afGetTenpo(xlngTenpoCd, xstrTenpoNm, xstrTenpoKbn)) Then 
+	If Not(afGetTenpo(xlngMotoTenpoCd, xstrTenpoNm, xstrTenpoKbn, xMotoTenpoIndex)) Then 
 		Exit Sub
 	End If
+
+    If Not(afGetTenpo(xlngSakiTenpoCd, xstrTenpoNm, xstrTenpoKbn, xSakiTenpoIndex)) Then 
+		Exit Sub
+	End If
+    
+    'M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞの取得
+    If afGetFurikaeTankaHyoujiSeigyoFlg() = false then exit sub
+
+    xlngTenpoCd = xlngMotoTenpoCd
+    xlngBumonCd = xstrFurikaeMotoBumonCd
+
+    'M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 1(制御あり)の場合
+    If xintFurikaeTankaHyoujiSeigyoFlg = 1 then    
+     
+        '----------------------------------------------
+	    ' 振替元店舗 または 振替先店舗の単価どちらを利用するか判断する
+	    '----------------------------------------------	       
+        afGetTenpoFCKbn xlngMotoTenpoCd,1
+        afGetTenpoFCKbn xlngSakiTenpoCd,2
+            
+        '振替元が店舗単価を利用 ※店舗区分 <> 1(本部) かつ FC区分 = 1(店舗単価を利用する)
+        If cint(xstrFurikaeMotoTenpoKbn) <> 1 And cint(xstrFurikaeMotoTenpoFCKbn) = 1 Then
+            xlngTenpoCd = xlngMotoTenpoCd
+            xlngBumonCd = xstrFurikaeMotoBumonCd
+        
+        '振替元、振替先共に本部単価を利用 ※店舗区分 = 1(本部) または FC区分 = 0(店舗単価を利用しない)	
+        ElseIf (cint(xstrFurikaeMotoTenpoKbn) = 1 Or cint(xstrFurikaeMotoTenpoFCKbn) = 0) And (cint(xstrFurikaeSakiTenpoKbn) = 1 Or cint(xstrFurikaeSakiTenpoFCKbn) = 0) Then
+            xlngTenpoCd = xlngMotoTenpoCd
+            xlngBumonCd = xstrFurikaeMotoBumonCd       
+
+        Else
+            xlngTenpoCd = xlngSakiTenpoCd
+            xlngBumonCd = xstrFurikaeSakiBumonCd
+
+        End If
+    End If
 
 	xSql = ""	
 	' SELECT
 	xSql = xSql & " SELECT DISTINCT"
 	xSql = xSql & "  [SYOKUZAI].[企業食材CD]"
 	xSql = xSql & " ,[SYOKUZAI].[企業食材名称]" 
-	if cint(xstrTenpoKbn)=2 then
-    	xSql = xSql & " ," & cfGetSqlJissekiTanka(xstrFurikaebi,0,1) & " AS [単価]"
+
+    'M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 0(制御なし)の場合
+	If xintFurikaeTankaHyoujiSeigyoFlg = 0 then     
+	    if cint(xstrTenpoKbn)=2 then
+    	    xSql = xSql & " ," & cfGetSqlJissekiTanka(xstrFurikaebi,0,1) & " AS [単価]"
+        else
+		    xSql = xSql & " ," & cfGetSqlJissekiTanka(xstrFurikaebi,1,1) & " AS [単価]"
+	    end if
+    'M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 1(制御あり)の場合    
     else
-		xSql = xSql & " ," & cfGetSqlJissekiTanka(xstrFurikaebi,1,1) & " AS [単価]"
-	end if
+	    if cint(xstrTenpoKbn)=2 then
+            xSql = xSql & " ," & cfGetSqlJissekiTankaTenpoKakaku(xstrFurikaebi,0) & " AS [単価]"
+        else
+		    xSql = xSql & " ," & cfGetSqlJissekiTankaTenpoKakaku(xstrFurikaebi,1) & " AS [単価]"
+	    end if
+    end if
 	xSql = xSql & " ,CASE WHEN [SYOKUZAI].発注配送部門CD = 0 THEN CASE WHEN [SYOKUZAI].半製品区分=1 THEN [M_振替単位].[単位名称] ELSE [M_単位].[単位名称] END ELSE [M_振替単位].[単位名称] END "
 	xSql = xSql & " ,IsNull( WTS_振替伝票MF_食材.行番号,0) 選択済フラグ"
-	' FROM 
-	xSql = xSql & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS SYOKUZAI "
+    ' FROM 
+    xSql = xSql & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS SYOKUZAI "
 	xSql = xSql & " LEFT JOIN M_単位"
 	xSql = xSql &   " ON SYOKUZAI.単価単位 = M_単位.単位CD " 
 	xSql = xSql & " LEFT JOIN M_単位 AS M_振替単位"
@@ -236,10 +300,10 @@ Sub asMain()
 	xSql = xSql & "		  LEFT JOIN M_企業"
 	xSql = xSql & "		  ON M_企業.企業CD = G_在庫F.企業CD"
 	xSql = xSql &      " WHERE G_在庫F.企業CD = " & xlngLogonKigyoCd & " AND 店舗CD = " & xlngTenpoCd 
-	if cfTryCLng(xstrFurikaeMotoBumonCd,-1)=-1 then
+	if cfTryCLng(xlngBumonCd,-1)=-1 then
 		xSql = xSql &      " AND 部門CD = 0"
 	else
-		xSql = xSql &      " AND 部門CD = " & xstrFurikaeMotoBumonCd
+		xSql = xSql &      " AND 部門CD = " & xlngBumonCd
 	end if
 	xSql = xSql & ") as WK"
 	xSql = xSql & " ON SYOKUZAI.企業CD =  WK.企業CD "
@@ -253,7 +317,30 @@ Sub asMain()
 	' WHERE
 	xSql = xSql & " WHERE"
 	xSql = xSql & " [SYOKUZAI].[企業CD] = " & xlngLogonKigyoCd
-	xSql = xSql & " AND [SYOKUZAI].[店舗CD] = " & xlngTenpoCd
+  
+    'M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 0(制御なし)の場合
+  	If xintFurikaeTankaHyoujiSeigyoFlg = 0 then     
+        xSql = xSql & " AND [SYOKUZAI].[店舗CD] = " & xlngTenpoCd
+     
+    'M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 1(制御あり)の場合    
+    Else
+
+        '振替元、振替先共に本部単価を利用 ※店舗区分 = 1(本部) または FC区分 = 0(店舗単価を利用しない)	
+        If (cint(xstrFurikaeMotoTenpoKbn) = 1 Or cint(xstrFurikaeMotoTenpoFCKbn) = 0) And (cint(xstrFurikaeSakiTenpoKbn) = 1 Or cint(xstrFurikaeSakiTenpoFCKbn) = 0) Then
+
+            '振替元が本部単価を利用　かつ　配送区分設定あり ※店舗区分 = 1(本部) かつ 配送部門CD != 0
+            If cint(xstrFurikaeMotoTenpoKbn) = 1 And Not(xintHaisouBumonCd = 0) Then                
+    	        xSql = xSql & " AND [SYOKUZAI].[店舗CD] = CASE WHEN (SYOKUZAI.[発注配送部門CD] = 0 AND SYOKUZAI.[配送区分] = 0) THEN " & xlngTenpoCd & " ELSE " & xintHaisouBumonCd & " END"
+            Else
+                xSql = xSql & " AND [SYOKUZAI].[店舗CD] = " & xlngTenpoCd 
+            End If 
+         Else
+            xSql = xSql & " AND [SYOKUZAI].[店舗CD] = " & xlngTenpoCd 
+         End If 
+    
+    
+     End If
+    
 	'開始終了は加味しない 2014/4/8
 	'xSql = xSql & " AND [SYOKUZAI].[取扱開始日] <= '" & xstrFurikaebi & "'"
 	'xSql = xSql & " AND [SYOKUZAI].[取扱終了日] > '" & xstrFurikaebi & "'"
@@ -490,16 +577,18 @@ End Sub
 
 <%
 
-Function afGetTenpo(ByRef rTenpoCd, ByRef rTenpoNm, ByRef rTenpoKbn)
+Function afGetTenpo(ByRef rTenpoCd, ByRef rTenpoNm, ByRef rTenpoKbn, ByVal rTenpoIndex)
 '************************************************************************
 '*  関数名      : Function afGetTenpo
 '*  機能概要    : 店舗名称を取得
 '*  引数        : ByRef rTenpoCd  : 選択店舗CD(OUT)
 '*		        : ByRef rTenpoNm  : 選択店舗名称(OUT)
+'*		        : ByRef rTenpoIndex  : 選択店舗表示順(IN)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴	: Rev 15.2.11 新規作成 by 末永
 '*          	: Rev 15.10.21 No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*          	: Rev 22.4.15  No.224 在庫棚卸管理システムにおける本部単価関連項目の表示改修（s-1098）by 横尾
 '************************************************************************
 	'----------------------------------------------
 	'　セッション/システム値/初期値を取得
@@ -531,7 +620,7 @@ Function afGetTenpo(ByRef rTenpoCd, ByRef rTenpoNm, ByRef rTenpoKbn)
 	xSql = xSql & " FROM [M_店舗] WITH (NOLOCK)"	
 	xSql = xSql & " WHERE EXISTS "
 	xSql = xSql & "(SELECT * FROM ("
-	xSql = xSql & cfGetSelectedTenpoSubQuery_Param(xintFcMode, xlngLogonKigyoCd, xstrLogonUserId, xintTenpoKbn, xstrKitenDay, "0", xstrFurikaeMotoTenpoCd, xParameterList)
+	xSql = xSql & cfGetSelectedTenpoSubQuery_Param(xintFcMode, xlngLogonKigyoCd, xstrLogonUserId, xintTenpoKbn, xstrKitenDay, "0", rTenpoIndex, xParameterList)
 	xSql = xSql & ") AS WK_店舗"
 	xSql = xSql & " WHERE WK_店舗.企業CD = [M_店舗].[企業CD]"
 	xSql = xSql & " AND WK_店舗.店舗CD = [M_店舗].[店舗CD]"
@@ -560,3 +649,129 @@ End Function
 
  %>
  
+<%
+
+Function afGetTenpoFCKbn(ByVal xTenpoCd, ByVal xMotoSaki)
+'************************************************************************
+'*  関数名      : Function afGetTenpoFCKbn
+'*  機能概要    : 振替元・振替先の店舗の店舗区分、FC区分(店舗単価の使用有無)を取得
+'*  引数        : ByVal xTenpoCd  :  店舗CD
+'*		        : ByVal xMotoSaki :  1：振替元、2：振替先
+'*  戻り値      : 
+'*  備考        :
+'*  更新履歴	: Rev 22.4.7 新規作成 by 横尾
+'************************************************************************
+	'----------------------------------------------
+	'　セッション/システム値/初期値を取得
+	'----------------------------------------------
+
+    Dim xSql
+	Dim xParameterList
+	Dim xTempCnt
+	Dim xTempTbl()
+    Dim xResultCode
+	
+	Set xParameterList = New ParameterList
+	
+    xSql = "SELECT "
+	xSql = xSql & " [M_店舗].[店舗区分],[M_店舗].[FC区分],[M_配送店舗設定].[配送部門CD]"
+	xSql = xSql & " FROM [M_店舗] WITH(NOLOCK)"
+    xSql = xSql & " LEFT JOIN [M_配送店舗設定] WITH(NOLOCK)"
+    xSql = xSql & " ON [M_配送店舗設定].[企業CD] = [M_店舗].[企業CD]"
+    xSql = xSql & " AND [M_配送店舗設定].[店舗CD] = [M_店舗].[店舗CD]"
+	xSql = xSql & " WHERE [M_店舗].[企業CD] = ?"
+	Call xParameterList.AddNumeric(xlngLogonKigyoCd, 8, 0) '企業CD
+    xSql = xSql & " AND [M_店舗].[店舗CD] = ?"
+   Call xParameterList.AddNumeric(xTenpoCd, 4, 0)          '店舗CD
+
+
+    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "afGetTenpoFCKbn(ajax_reload_layer_ShokuzaiSearch.asp)", "layer_shokuzai", False)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+                
+        If xMotoSaki=1 Then
+
+            xstrFurikaeMotoTenpoKbn = xTempTbl(0,0) 
+            xstrFurikaeMotoTenpoFCKbn = xTempTbl(1,0)
+            
+            '振替元が本部単価を利用 配送部門CDを取得
+            If cint(xstrFurikaeMotoTenpoKbn) = 1 Then  
+
+                If ISNULL(xTempTbl(2,0)) = true Then
+                    xintHaisouBumonCd = 0
+                Else
+                    xintHaisouBumonCd = cint(xTempTbl(2,0))
+                End if 
+            End if
+            
+        Else
+    	    xstrFurikaeSakiTenpoKbn = xTempTbl(0,0) 
+            xstrFurikaeSakiTenpoFCKbn = xTempTbl(1,0)  
+        End If
+
+    Case SQL_DATA_NONE
+	    Call csOutputSqlLogError_Param("afGetTenpoFCKbn(ajax_reload_layer_ShokuzaiSearch.asp):SQL_DATA_NONE", xSql, xParameterList)
+        xintResult = G_CON_RESULT_CODE_NG
+        Set xParameterList = New ParameterList
+        Exit Function
+    Case Else
+        'SQL_NG
+        xintResult = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = New ParameterList
+        Exit Function
+    End Select
+
+	Set xParameterList = Nothing
+    
+End Function
+
+ %>
+<%
+function afGetFurikaeTankaHyoujiSeigyoFlg()
+'************************************************************************
+'*  関数名　　: function afGetFurikaeTankaHyoujiSeigyoFlg()
+'*  版数　　　: 001
+'*  機能概要　: M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞの取得
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: Rev 22.4.18 新規作成 by 横尾
+'************************************************************************
+
+    Dim xSql
+	Dim xParameterList
+	Dim xTempCnt
+	Dim xTempTbl()
+    Dim xResultCode
+	
+    afGetFurikaeTankaHyoujiSeigyoFlg = false
+
+	Set xParameterList = New ParameterList
+	
+    xSql = "SELECT 振替機能本部単価表示制御ﾌﾗｸﾞ FROM M_在庫ｺﾝﾄﾛｰﾙ WITH (NOLOCK) WHERE 企業CD = ?" 
+	Call xParameterList.AddNumeric(xlngLogonKigyoCd, 8, 0) '企業CD
+
+    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "afGetTenpoFCKbn(ajax_reload_layer_ShokuzaiSearch.asp)", "layer_shokuzai", False)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+                   
+        xintFurikaeTankaHyoujiSeigyoFlg = Cint(xTempTbl(0,0))
+
+    Case SQL_DATA_NONE
+	    Call csOutputSqlLogError_Param("afGetTenpoFCKbn(ajax_reload_layer_ShokuzaiSearch.asp):SQL_DATA_NONE", xSql, xParameterList)
+        xintResult = G_CON_RESULT_CODE_NG
+        Set xParameterList = New ParameterList
+        Exit Function
+    Case Else
+        'SQL_NG
+        xintResult = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = New ParameterList
+        Exit Function
+    End Select
+
+	Set xParameterList = Nothing
+
+    afGetFurikaeTankaHyoujiSeigyoFlg = true
+
+end function
+%>

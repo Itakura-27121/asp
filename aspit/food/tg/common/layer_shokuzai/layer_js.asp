@@ -90,10 +90,7 @@ $(function(){
 				return false;
 			}			        
 	        afAjaxWaitShow();
-
-	        //振替機能本部単価表示制御済の単価を表示させるかどうかを判断する　
-	        //振替元店舗を基準に単価を表示させていたが、振替元が本部⇒振替先が店舗だった場合に、店舗に本部単価が表示されていた為
-			afGetFurikaeHonbuTankaSeigyoFlg();
+	        afAjax_ReloadSyokuzaiSearchMeisai();
 	    });
 
 
@@ -569,21 +566,10 @@ function afAjax_ReloadSyokuzaiSearchMeisai() {
 		            , strMethod           		        : "asPageMove"
                     }
 
-
-    //M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ= 0 制御しない
-    if($("#idFurikaeHonbuTankaFlg").val() == "0"){
-        var xUrl= "../common/layer_shokuzai/ajax_reload_layer_ShokuzaiSearch.asp"
-    }
-    //M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ= 1 制御する
-    else{
-        var xUrl= "../common/layer_shokuzai/ajax_reload_layer_TenpoShokuzaiSearch.asp"
-    }
-
-
     csAspitLoad({
         selector   : "#idSyokuzaiSearchLayerMeisai"
         ,name       : "afAjax_ReloadSyokuzaiSearchMeisai"
-        ,url        : xUrl
+        ,url        : "../common/layer_shokuzai/ajax_reload_layer_ShokuzaiSearch.asp"
         ,data       : xDataMap
         ,procid     : "<% cwStr(SESSION("PROCID")) %>"
         ,success    : function(text, status) { // 正常系処理
@@ -628,50 +614,6 @@ function afAjax_ReloadSyokuzaiSearchMeisai() {
 
 }
 
-<%
-'************************************************************************
-'*	JS関数名    : afGetFurikaeHonbuTankaSeigyoFlg
-'*	機能概要    : 振替機能本部単価表示制御ﾌﾗｸﾞ取得(ajax)
-'*	備考        : 無し
-'*  更新履歴	: Rev 22.4.11 新規作成 by 横尾
-'************************************************************************
- %>
-    function afGetFurikaeHonbuTankaSeigyoFlg() {
-
-        var xDataMap = {  }
-
-        csAspitLoad({
-            selector   : "#idDivFurikaeHonbuTankaFlg"
-            ,name       : "afGetFurikaeHonbuTankaSeigyoFlg"
-            ,data       : xDataMap
-            ,procid     : "<% cwStr(SESSION("PROCID")) %>"
-            ,url        : "../common/layer_shokuzai/ajax_Get_FurikaeHonbuTankaSeigyoInfo.asp"
-            ,success    : function(text, status) { // 正常系処理
-                switch (text) {
-                    case 'err':	// エラー
-                        afShowMessage("<%= MSG_ERR057%>");
-                        break;
-                    case 'timeout':	// タイムアウト
-                        afShowMessage("<%= MSG_ERR001%>");
-                        break;
-                    case 'data_none':	// 検索データ無し
-                        afShowMessage("<%= MSG_INF007%>");
-                        break;
-                    default:	// 正常終了
-              
-                }
-            }
-            ,error      : function(text, status) { // 通信タイムアウト時処理
-                // ajaxエラー
-                afShowMessage("<%= MSG_ERR057%>");
-            }
-            ,complete   : function(text, status) { // 共通後処理
-                afAjax_ReloadSyokuzaiSearchMeisai();
-
-            }
-    });
-
-    }
 <%
 '************************************************************************
 '*	JS関数名    : afDisplayShokuzaiKensakuLayer
@@ -840,20 +782,10 @@ function asReDisplay(vDataMap) {
 	// ajaxWait画像を表示
     afAjaxWaitShow()
     asDebugShowMap(vDataMap);
-
-    //M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ= 0 制御しない
-    if($("#idFurikaeHonbuTankaFlg").val() == "0"){
-        var xUrl= "../common/layer_shokuzai/ajax_reload_layer_ShokuzaiSearch.asp"
-    }
-        //M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ= 1 制御する
-    else{
-        var xUrl= "../common/layer_shokuzai/ajax_reload_layer_TenpoShokuzaiSearch.asp"
-    }
-
     csAspitLoad({
         selector   : "#idSyokuzaiSearchLayerMeisai"
         ,name       : "afAjax_ReloadSyokuzaiSearchMeisai"
-        ,url        : xUrl
+        ,url        : "../common/layer_shokuzai/ajax_reload_layer_ShokuzaiSearch.asp"
         ,data       : vDataMap
         ,procid     : "<% cwStr(SESSION("PROCID")) %>"
         ,success    : function(text, status) { // 正常系処理

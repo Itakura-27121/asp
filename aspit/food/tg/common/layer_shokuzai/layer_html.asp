@@ -1,4 +1,4 @@
-<!-- Rev 22.4.15 layer_html.asp -->
+<!-- Rev 15.2.11 layer_html.asp -->
 <%
 Response.Charset = "Shift_JIS"
 %>
@@ -10,7 +10,6 @@ Sub csCreateHtml_SyokuzaiSearchLayer(vintSelKensu)
 '*  引数		: vintSelKensu : 表示件数
 '*  備考		:
 '*  更新履歴	: Rev 15.2.11 新規作成 by 末永
-'*				: Rev 22.4.15 No.224 在庫棚卸管理システムにおける本部単価関連項目の表示改修（s-1098）by 横尾
 '************************************************************************
 	'【検索条件区分値】
 	'--半製品区分
@@ -33,10 +32,6 @@ Sub csCreateHtml_SyokuzaiSearchLayer(vintSelKensu)
 	Dim xSecond
 
 %>
-
-<div id="idDivFurikaeHonbuTankaFlg" style="display:none">
-   <input type="hidden" id="idFurikaeHonbuTankaFlg"/>
-</div>
 <div id="idSyokuzaiSearchLayer" class="PopupWrapper" style="width: 900px;">
 	<img src="<% = G_CON_IMG_BTN_CLOSE_LAYER %>" alt="閉じる" class="img_button img_right PopupCloser">
 	<div class="divTitleBox1">
