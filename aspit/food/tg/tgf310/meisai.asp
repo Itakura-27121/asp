@@ -23,7 +23,7 @@
 
 <%
 '************************************************************************
-'*  ファイル名  : meisai_common.asp
+'*  ファイル名  : meisai.asp
 '*  機能概要    : 食材振替一括入力の明細画面を作成
 '*  備考        : M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 0(制御無し)の場合に呼び出される
 '*  更新履歴    : 2006/02/15 Ver 001 版数を001とする  toho大森
@@ -550,7 +550,7 @@ Sub Main()
 		'在庫締状況チェック（締年月取得前）
 		If afGetZaikoShimeJyokyo(apstrZaikoShimeJyokyoYM, apstrZaikoShimeJyokyoStatus) = False Then Exit Sub
 		If apstrZaikoShimeJyokyoStatus = "1" Then
-			Call csOutputLogTxt(err.number, "Main(meisai_SeigyoFlag_Off.asp):在庫締処理中のため更新処理を行えませんでした。時間をおいて再度実行してください。", "Error", "tgf310")
+			Call csOutputLogTxt(err.number, "Main(meisai.asp):在庫締処理中のため更新処理を行えませんでした。時間をおいて再度実行してください。", "Error", "tgf310")
 			Call asErrorHTML(21)
 			Exit Sub
 		End If
@@ -600,7 +600,7 @@ function afGetKessanbi()
         exit function
     case SQL_NG
     'エラー
-		Call csOutputLogTxt(err.number, "afGetKessanbi(meisai_common.asp):" & err.Description & "【SQL】" & apstrSQL, "Error", "tgf310")
+		Call csOutputLogTxt(err.number, "afGetKessanbi(meisai.asp):" & err.Description & "【SQL】" & apstrSQL, "Error", "tgf310")
         call asErrorHTML(99)
         exit function
     end select
@@ -651,7 +651,7 @@ function afGetShimeNengatsu()
         afGetShimeNengatsu = true
         exit function
     case SQL_NG
-		Call csOutputLogTxt(err.number, "afGetShimeNengatsu(meisai_common.asp):" & err.Description & "【SQL】" & apstrSQL, "Error", "tgf310")
+		Call csOutputLogTxt(err.number, "afGetShimeNengatsu(meisai.asp):" & err.Description & "【SQL】" & apstrSQL, "Error", "tgf310")
         call asErrorHTML(99)
         exit function
     end select
@@ -782,7 +782,7 @@ function afSetFurikaeKbn()
         exit function
     case SQL_NG
     'エラー
-		Call csOutputLogTxt(err.number, "afSetFurikaeKbn(meisai_common.asp):" & err.Description & "【SQL】" & apstrSQL, "Error", "tgf310")
+		Call csOutputLogTxt(err.number, "afSetFurikaeKbn(meisai.asp):" & err.Description & "【SQL】" & apstrSQL, "Error", "tgf310")
         call asErrorHTML(99)
         exit function
     end select
@@ -860,7 +860,7 @@ Dim xCnt
         exit function
     case SQL_NG
     'エラー
-		Call csOutputLogTxt(err.number, "afGetSyokuzaiInfo(meisai_common.asp):" & err.Description & "【SQL】" & xSql, "Error", "tgf310")
+		Call csOutputLogTxt(err.number, "afGetSyokuzaiInfo(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error", "tgf310")
         call asErrorHTML(99)
         exit function
     end select
@@ -1039,7 +1039,7 @@ on error resume next
             case SQL_NG
             'エラー
 		        objConn.RollbackTrans		'ﾛｰﾙﾊﾞｯｸ
-		        Call csOutputLogTxt(err.number, "afWkKoushin(meisai_common.asp):" & err.Description & "【SQL】" & xSql, "Error", "tgf310")
+		        Call csOutputLogTxt(err.number, "afWkKoushin(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error", "tgf310")
                 call asErrorHTML(99)
                 exit function
         end select
@@ -1151,7 +1151,7 @@ on error resume next
             'ｴﾗｰﾁｪｯｸ
             if err <> 0 then
 	            objConn.RollbackTrans	'ﾛｰﾙﾊﾞｯｸ
-	            Call csOutputLogTxt(err.number, "afWkKoushin(meisai_common.asp):" & err.Description & "【SQL】" & xSql, "Error", "tgf310")
+	            Call csOutputLogTxt(err.number, "afWkKoushin(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error", "tgf310")
 	            call asErrorHTML(99)
 	            exit function
             end if
@@ -1197,7 +1197,7 @@ on error resume next
 		    'ｴﾗｰﾁｪｯｸ
 		    if err <> 0 then
 			    objConn.RollbackTrans	'ﾛｰﾙﾊﾞｯｸ
-			    Call csOutputLogTxt(err.number, "afWkKoushin(meisai_common.asp):" & err.Description & "【SQL】" & xSql, "Error", "tgf310")
+			    Call csOutputLogTxt(err.number, "afWkKoushin(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error", "tgf310")
 			    call asErrorHTML(99)
 			    exit function
 		    end if
@@ -1265,7 +1265,7 @@ on error resume next
     case SQL_NG
     'エラー
 		objConn.RollbackTrans		'ﾛｰﾙﾊﾞｯｸ
-		Call csOutputLogTxt(err.number, "afExecUpdate(meisai_common.asp):" & err.Description & "【SQL】" & apstrSQL, "Error", "tgf310")
+		Call csOutputLogTxt(err.number, "afExecUpdate(meisai.asp):" & err.Description & "【SQL】" & apstrSQL, "Error", "tgf310")
         'call asErrorHTML(99)
         xStat = "SQL_NG"
         exit function
@@ -1328,7 +1328,7 @@ on error resume next
             'ｴﾗｰﾁｪｯｸ
             if err <> 0 then
                 objConn.RollbackTrans	'ﾛｰﾙﾊﾞｯｸ
-                Call csOutputLogTxt(err.number, "afExecUpdate(meisai_common.asp):" & err.Description & "【SQL】" & xSql, "Error", "tgf310")
+                Call csOutputLogTxt(err.number, "afExecUpdate(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error", "tgf310")
                 call asErrorHTML(99)
                 exit function
             end if
@@ -1376,7 +1376,7 @@ on error resume next
 		Exit Function
 	End If
 	If (apstrZaikoShimeJyokyoYM <> xstrZaikoShimeJyokyoYM) Or (apstrZaikoShimeJyokyoStatus <> xstrZaikoShimeJyokyoStatus) Then
-		Call csOutputLogTxt(err.number, "Main(meisai_common.asp):在庫締処理中のため更新処理を行えませんでした。時間をおいて再度実行してください。", "Error", "tgf310")
+		Call csOutputLogTxt(err.number, "Main(meisai.asp):在庫締処理中のため更新処理を行えませんでした。時間をおいて再度実行してください。", "Error", "tgf310")
 		objConn.RollbackTrans	'ﾛｰﾙﾊﾞｯｸ
 		Call asErrorHTML(21)
 		Exit Function
@@ -1642,7 +1642,7 @@ Function afGetZaikoShimeJyokyo(ByRef vZaikoShimeJyokyoYM, ByRef vZaikoShimeJyoky
 			exit function
 		Case SQL_NG
 			'エラー
-			Call csOutputLogTxt(err.number, "afGetZaikoShimeJyokyo(meisai_common.asp):" & err.Description & "【SQL】" & xSql, "Error", "tgf310")
+			Call csOutputLogTxt(err.number, "afGetZaikoShimeJyokyo(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error", "tgf310")
 			call asErrorHTML(99)
 			exit function
 	End Select
@@ -1683,7 +1683,7 @@ function afGetFurikaeTankaHyoujiSeigyoFlg()
     case SQL_DATA_NONE     
         exit function
     case SQL_NG
-		Call csOutputLogTxt(err.number, "afGetFurikaeTankaHyoujiSeigyoFlg(shokuzai.asp):" & err.Description & "【SQL】" & apstrSQL, "Error", "tgf310")
+		Call csOutputLogTxt(err.number, "afGetFurikaeTankaHyoujiSeigyoFlg(meisai.asp):" & err.Description & "【SQL】" & apstrSQL, "Error", "tgf310")
         exit function
     end select
 
@@ -2991,14 +2991,14 @@ function afGetFurikaeTankaHyoujiSeigyoFlg()
     xSql = "SELECT 振替機能本部単価表示制御ﾌﾗｸﾞ FROM M_在庫ｺﾝﾄﾛｰﾙ WITH (NOLOCK) WHERE 企業CD = ?" 
 	Call xParameterList.AddNumeric(aglngKigyoCd, 8, 0) '企業CD
 
-    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "afGetTenpoFCKbn(ajax_reload_layer_ShokuzaiSearch.asp)", "layer_shokuzai", False)
+    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "afGetTenpoFCKbn(meisai.asp)", "layer_shokuzai", False)
     Select Case xResultCode
     Case SQL_SUCCESS
                    
         aglngFurikaeTankaHyoujiSeigyoFlg = Cint(xTempTbl(0,0))
 
     Case SQL_DATA_NONE
-	    Call csOutputSqlLogError_Param("afGetTenpoFCKbn(ajax_reload_layer_ShokuzaiSearch.asp):SQL_DATA_NONE", xSql, xParameterList)
+	    Call csOutputSqlLogError_Param("afGetFurikaeTankaHyoujiSeigyoFlg(meisai.asp):SQL_DATA_NONE", xSql, xParameterList)
         xintResult = G_CON_RESULT_CODE_NG
         Set xParameterList = New ParameterList
         Exit Function

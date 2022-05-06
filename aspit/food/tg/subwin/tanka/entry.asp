@@ -1,7 +1,7 @@
 <!-- Revision 22.4.18 -->
 <%
 '************************************************************************
-'*  ƒtƒ@ƒCƒ‹–¼  : entry_common.asp
+'*  ƒtƒ@ƒCƒ‹–¼  : entry.asp
 '*  ‹@”\ŠT—v    : ’P‰¿Ý’è‰æ–Ê‚ð•\Ž¦
 '*  ”õl        : 
 '*  XV—š—ð    : 2010/06/01 Rev 10.6.1 V‹Kì¬ by‹{–{
@@ -236,7 +236,7 @@ function afGetHiduke()
 	case SQL_SUCCESS
 	case SQL_NG
 	'ƒGƒ‰[
-		call csOutputLogTxt(Err.Number,"afGetHiduke(entry_common.asp):" & Err.Description, "ySQLz" & apstrSql, " tanka")
+		call csOutputLogTxt(Err.Number,"afGetHiduke(entry.asp):" & Err.Description, "ySQLz" & apstrSql, " tanka")
 		call asErrorHTML()
 		exit function
 	case SQL_DATA_NONE
@@ -282,7 +282,7 @@ function afGetTenpoKbn()
 	case SQL_SUCCESS
 	case SQL_NG
 	'ƒGƒ‰[
-		call csOutputLogTxt(Err.Number,"afGetTenpoKbn(entry_common.asp):" & Err.Description, "ySQLz" & xstrSql, " tanka")
+		call csOutputLogTxt(Err.Number,"afGetTenpoKbn(entry.asp):" & Err.Description, "ySQLz" & xstrSql, " tanka")
 		call asErrorHTML()
 		exit function
 	case SQL_DATA_NONE
@@ -732,7 +732,7 @@ function afEditTable()
 	Select Case cfMkArraySearchData(apstrSQL,agintTotalData,agvalTblData,true)
 	case SQL_NG
 	'´×°
-		call csOutputLogTxt(Err.Number,"asEditTable(entry_SeigyoFlag_On.asp):" & Err.Description, "ySQLz" & apstrSQL, " tanka")
+		call csOutputLogTxt(Err.Number,"asEditTable(entry.asp):" & Err.Description, "ySQLz" & apstrSQL, " tanka")
 		call asErrorHTML
 		exit function		
 	case SQL_SUCCESS
