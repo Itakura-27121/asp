@@ -17,6 +17,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*              : Rev 20.10.1  No.191 help-5956 振替伝票のマイナス数量・単価入力を不可とする対応 by 西野
 '*              : Rev 21.1.25  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
 '*				: Rev 22.4.11   No.224 在庫棚卸管理システムにおける本部単価関連項目の表示改修（s-1098）by 横尾
+'*              : Rev 22.5.9   No.369 振替伝票0更新対応(help-7763) by 吉村
 '************************************************************************
 Dim xShime
 	
@@ -1301,7 +1302,8 @@ function asSyokuzaiHyoujiCheckInput(vCheckKbn,vObjNm,vIdx){
 '*  引数		: なし
 '*  備考		: 
 '*  更新履歴	: Rev 13.11.19 新規作成 by 成尾
-'*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 22.5.9   No.369 振替伝票0更新対応(help-7763) by 吉村
 '************************************************************************
 %>
 function afShokuzaiWtUpdateMethod(){
@@ -1326,7 +1328,7 @@ function afShokuzaiWtUpdateMethod(){
 	    xstrDataList_GyouBangou.push($("#MeisaiSyokuzaiGyouBangou_"+ i).val());
 	    xstrDataList_Tanka.push($("#idMeisaiSyokuzaiTanka_"+ i).val());
 	    xstrDataList_FurikaeSuryo.push($("#idMeisaiSyokuzaiFurikaeSuryou_"+ i).val());
-	    var Kingaku = $("#MeisaiSyokuzaiKingaku_"+ i).text().replace(/,/g,"");
+	    var Kingaku = $("#MeisaiSyokuzaiKingaku_"+ i).text().trim().replace(/,/g,"");
 	    xstrDataList_Kingaku.push(Kingaku);
 	    xstrDataList_Tekiyou.push($("#idMeisaiSyokuzaiTekiyou_"+ i).val());
     });
