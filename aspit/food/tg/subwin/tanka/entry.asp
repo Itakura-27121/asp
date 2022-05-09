@@ -78,6 +78,7 @@ function afEditTable()
 	dim apstrSQL				'SQLï∂äiî[ïœêî	
     Dim xObjArgument
     Dim agstrHaisouTenpoCd
+    Dim apTankaSeigyoFlg
 
 	afEditTable = False
 
@@ -125,6 +126,8 @@ function afEditTable()
 
     xObjArgument.Select_KigyoItem = True
     xObjArgument.Select_ShiiresakiItem = True
+    xObjArgument.Select_BaikaItem = True
+
 
 	'DBê⁄ë±
 	call cfConnectDatabase
