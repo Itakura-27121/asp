@@ -952,6 +952,8 @@ On Error Resume next
     
     xObjArgument.Select_KigyoItem = True
     xObjArgument.Select_ShiiresakiItem = True
+    xObjArgument.Select_BaikaItem = True
+
 
     'U‘Ö“ú‚ÌŒ“x‚Ìæ“¾
     call csGetGetudo(agstrFurikaebi,agstrKessanbi,agintGetsudoFlg,strGetsudo)
@@ -2895,6 +2897,7 @@ Function afIsHaisouShokuzai(Byval xTenpoCd)
     xObjArgument.Select_KigyoItem = True
     xObjArgument.Select_ShiiresakiItem = True
     xObjArgument.Select_BaikaItem = True
+
 
 	xSql = "SELECT SYOKUZAI.[”­’”z‘—•”–åCD],SYOKUZAI.[”z‘—‹æ•ª]"
 
