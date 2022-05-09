@@ -1493,6 +1493,7 @@ On Error Resume next
     apstrSQL = apstrSQL & "  AND  企業食材CD = '" & aglngShokuzaiCd & "'"
     apstrSQL = apstrSQL & "  AND  振替元店舗CD = " &  aglngMotoTenpoCd
 	apstrSQL = apstrSQL & "  AND  振替先店舗CD = " &  xSakiTenpoCd
+	apstrSQL = apstrSQL & "  AND  振替済みデータ存在フラグ = 0" 
 
     '実行
     objConn.EXECUTE apstrSQL
