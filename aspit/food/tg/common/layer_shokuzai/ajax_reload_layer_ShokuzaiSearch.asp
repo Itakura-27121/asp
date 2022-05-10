@@ -81,9 +81,7 @@
 	Dim xintMaxCount			        '1ページ最大表示件数
 	
 	Dim xlngLogonKigyoCd                'ログイン企業CD
-	Dim xMotoTenpoIndex                 '振替元店舗CD表示順
 	Dim xstrFurikaeMotoBumonCd          '振替元部門CD
-    Dim xSakiTenpoIndex                 '振替先店舗CD表示順
 	Dim xstrFurikaeSakiBumonCd          '振替先部門CD
     Dim xstrFurikaeMotoTenpoKbn         '振替元店舗区分
     Dim xstrFurikaeMotoTenpoFCKbn       '振替元店舗FC区分
@@ -101,8 +99,6 @@
 	Dim xlngSakiTenpoCd
     Dim xlngBumonCd
     Dim xlngTenpoKbn
-	Dim xstrTenpoNm
-	Dim xstrTenpoKbn
 	
 	'-- 検索条件情報
 	Dim xstrFurikaebi                   '振替日
@@ -147,9 +143,7 @@
     xlngRcdNumber                = cfRequestToCLng("lngRcdNumber", 0)	
     xintMaxCount                 = cfRequestToCLng("intMaxCount", 0)
  
-    xMotoTenpoIndex              = cfRequestToCStr("strFurikaeMotoTenpoCd")
     xstrFurikaeMotoBumonCd       = cfRequestToCStr("strFurikaeMotoBumonCd")
-    xSakiTenpoIndex              = cfRequestToCStr("strFurikaeSakiTenpoCd")
     xstrFurikaeSakiBumonCd       = cfRequestToCStr("strFurikaeSakiBumonCd")
     xstrFurikaebi                = cfRequestToCStrWithBASP("strFurikaebi", objBASP)
     
@@ -218,19 +212,7 @@ Sub asMain()
 '*  更新履歴	: Rev 15.10.21 No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '************************************************************************
     xintHaisouBumonCd = 0
-    
-
-    '----------------------------------------------
-	' 店舗名称取得
-	'----------------------------------------------				
-	If Not(afGetTenpo(xlngMotoTenpoCd, xstrTenpoNm, xstrTenpoKbn, xMotoTenpoIndex)) Then 
-		Exit Sub
-	End If
-
-    If Not(afGetTenpo(xlngSakiTenpoCd, xstrTenpoNm, xstrTenpoKbn, xSakiTenpoIndex)) Then 
-		Exit Sub
-	End If
-    
+        
     'M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞの取得
     If afGetFurikaeTankaHyoujiSeigyoFlg() = false then exit sub
 
@@ -582,80 +564,6 @@ Sub asCreateHtml_Shokuzai_Search_Header()
 <%
 End Sub
 %>
-
-<%
-
-Function afGetTenpo(ByRef rTenpoCd, ByRef rTenpoNm, ByRef rTenpoKbn, ByVal rTenpoIndex)
-'************************************************************************
-'*  関数名      : Function afGetTenpo
-'*  機能概要    : 店舗名称を取得
-'*  引数        : ByRef rTenpoCd  : 選択店舗CD(OUT)
-'*		        : ByRef rTenpoNm  : 選択店舗名称(OUT)
-'*		        : ByRef rTenpoIndex  : 選択店舗表示順(IN)
-'*  戻り値      : True:正常時、False:異常時
-'*  備考        :
-'*  更新履歴	: Rev 15.2.11 新規作成 by 末永
-'*          	: Rev 15.10.21 No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
-'*          	: Rev 22.4.15  No.224 在庫棚卸管理システムにおける本部単価関連項目の表示改修（s-1098）by 横尾
-'************************************************************************
-	'----------------------------------------------
-	'　セッション/システム値/初期値を取得
-	'----------------------------------------------
-
-	Dim xintFcMode
-	Dim xstrLogonUserId
-	Dim xstrKitenDay
-	Dim xintTenpoKbn
-	Dim xSql
-	Dim xParameterList
-	Dim xTempCnt
-	Dim xTempTbl()	
-    Dim xResultCode
-
-	xintFcMode	= G_CON_FC_MODE_NORMAL
-	xlngLogonKigyoCd = cfTryCLng(Trim(Session("wk_ComCd")), 0)
-	xstrLogonUserId = Trim(Session("LogonId"))
-	xintTenpoKbn = G_CON_TENPO_KBN_ALL
-	
-	afGetTenpo = False
-	
-	Set xParameterList = New ParameterList
-	
-	xSql = "SELECT "
-	xSql = xSql & "  [店舗CD]"
-	xSql = xSql & " ,[店舗名称]"
-	xSql = xSql & " ,[店舗区分]"
-	xSql = xSql & " FROM [M_店舗] WITH (NOLOCK)"	
-	xSql = xSql & " WHERE EXISTS "
-	xSql = xSql & "(SELECT * FROM ("
-	xSql = xSql & cfGetSelectedTenpoSubQuery_Param(xintFcMode, xlngLogonKigyoCd, xstrLogonUserId, xintTenpoKbn, xstrKitenDay, "0", rTenpoIndex, xParameterList)
-	xSql = xSql & ") AS WK_店舗"
-	xSql = xSql & " WHERE WK_店舗.企業CD = [M_店舗].[企業CD]"
-	xSql = xSql & " AND WK_店舗.店舗CD = [M_店舗].[店舗CD]"
-	xSql = xSql & ")"
-	
-    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "afGetTenpo(default_vbs.asp)", "layer_shokuzai", False)
-    Select Case xResultCode
-    Case SQL_SUCCESS
-		'SQL_SUCCESS
-		rTenpoCd	= xTempTbl(0,0)
-		rTenpoNm	= xTempTbl(1,0)
-		rTenpoKbn	= xTempTbl(2,0)
-		
-		afGetTenpo = True
-    Case SQL_DATA_NONE
-        xintResult = G_CON_RESULT_CODE_NG
-    Case Else
-        'SQL_NG
-        xintResult = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
-    End Select
-
-	Set xParameterList = Nothing
-	
-End Function
-
-
- %>
  
 <%
 
