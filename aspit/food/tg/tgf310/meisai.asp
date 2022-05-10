@@ -1050,7 +1050,7 @@ On Error Resume next
         if cint(agintMotoTenpoKbn)=2 then
             apstrSQL = apstrSQL & cfGetSqlJissekiTanka(agstrKaishibi,0,1) & ")) AS [単価]"
         else
-            apstrSQL = apstrSQL & cfGetSqlJissekiTanka(agstrKaishibi,0,1) & ")) AS [単価]"
+            apstrSQL = apstrSQL & cfGetSqlJissekiTanka(agstrKaishibi,1,1) & ")) AS [単価]"
         end if
     'M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 1(制御あり)の場合
      else
@@ -1400,6 +1400,9 @@ On Error Resume next
         afGetTenpoFCKbn xSakiTenpoCd,2
                 
         aplngTenpoCd = aglngMotoTenpoCd
+        aplngBumonCd = aglngMotoBumonCd
+        aplngTenpoKbn = agintMotoTenpoKbn
+
         xtankaKijunKbn = 2
        
         '振替元が店舗単価を利用 ※店舗区分 <> 1(本部) かつ FC区分 = 1(店舗単価を利用する)
@@ -1417,8 +1420,10 @@ On Error Resume next
             End If
 
         Else
-            afUpdateTanka = true
-            exit Function
+            aplngTenpoCd = xSakiTenpoCd
+            aplngBumonCd = aglngSakiBumonCd
+            aplngTenpoKbn = agintSakiTenpoKbn
+
 
         End If
          
@@ -1431,14 +1436,14 @@ On Error Resume next
     apstrSQL = apstrSQL & " FROM (SELECT"
     'M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 0(制御なし)の場合
     if aglngFurikaeTankaHyoujiSeigyoFlg = 0 then 
-        if cint(agintMotoTenpoKbn)=2 then
+        if cint(aplngTenpoKbn)=2 then
             apstrSQL = apstrSQL & " (" & cfGetSqlJissekiTanka(agstrFurikaebi,0,1) & ") AS 振替単価"
         else
             apstrSQL = apstrSQL & " (" & cfGetSqlJissekiTanka(agstrFurikaebi,1,1) & ") AS 振替単価"
         end if
     'M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 1(制御あり)の場合
      else
-        if cint(agintMotoTenpoKbn)=2 then
+        if cint(aplngTenpoKbn)=2 then
             apstrSQL = apstrSQL & " (" & cfGetSqlJissekiTankaTenpoKakaku(agstrFurikaebi,0) & ") AS 振替単価"
         else
             apstrSQL = apstrSQL & " (" & cfGetSqlJissekiTankaTenpoKakaku(agstrFurikaebi,1) & ") AS 振替単価"
@@ -1461,10 +1466,10 @@ On Error Resume next
 	apstrSQL = apstrSQL & "		  LEFT JOIN M_企業"
 	apstrSQL = apstrSQL & "		  ON M_企業.企業CD = G_在庫F.企業CD"
 	apstrSQL = apstrSQL &      " WHERE G_在庫F.企業CD = " & aglngKigyoCd & " AND 店舗CD = " & aplngTenpoCd 
-	if cfTryCLng(aglngMotoBumonCd,-1)=-1 then
+	if cfTryCLng(aplngBumonCd,-1)=-1 or aplngBumonCd="NOSELECT" then
 		apstrSQL = apstrSQL &      " AND 部門CD = 0"
 	else
-		apstrSQL = apstrSQL &      " AND 部門CD = " & aglngMotoBumonCd
+		apstrSQL = apstrSQL &      " AND 部門CD IN (" & aplngBumonCd & ")"
 	end if
 	apstrSQL = apstrSQL & ") as WK"
 	apstrSQL = apstrSQL & " ON SYOKUZAI.企業CD =  WK.企業CD "
