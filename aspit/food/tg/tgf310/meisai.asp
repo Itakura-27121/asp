@@ -26,7 +26,7 @@
 '************************************************************************
 '*  ファイル名  : meisai.asp
 '*  機能概要    : 食材振替一括入力の明細画面を作成
-'*  備考        : M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 0(制御無し)の場合に呼び出される
+'*  備考        : 
 '*  更新履歴    : 2006/02/15 Ver 001 版数を001とする  toho大森
 '*              : 2010/06/04 Rev 10.6.4 単価設定機能追加対応 by宮本
 '*              : Rev 13.11.01 配送ﾊﾟﾀｰﾝ追加・在庫ファイル更新判定追加 by minenaga
@@ -1434,21 +1434,12 @@ On Error Resume next
 	apstrSQL = apstrSQL & " ,単価基準店舗区分 = WG.単価基準店舗区分"
 
     apstrSQL = apstrSQL & " FROM (SELECT"
-    'M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 0(制御なし)の場合
-    if aglngFurikaeTankaHyoujiSeigyoFlg = 0 then 
-        if cint(aplngTenpoKbn)=2 then
-            apstrSQL = apstrSQL & " (" & cfGetSqlJissekiTanka(agstrFurikaebi,0,1) & ") AS 振替単価"
-        else
-            apstrSQL = apstrSQL & " (" & cfGetSqlJissekiTanka(agstrFurikaebi,1,1) & ") AS 振替単価"
-        end if
-    'M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 1(制御あり)の場合
-     else
-        if cint(aplngTenpoKbn)=2 then
-            apstrSQL = apstrSQL & " (" & cfGetSqlJissekiTankaTenpoKakaku(agstrFurikaebi,0) & ") AS 振替単価"
-        else
-            apstrSQL = apstrSQL & " (" & cfGetSqlJissekiTankaTenpoKakaku(agstrFurikaebi,1) & ") AS 振替単価"
-	    end if
-     end if
+
+    if cint(aplngTenpoKbn)=2 then
+        apstrSQL = apstrSQL & " (" & cfGetSqlJissekiTankaTenpoKakaku(agstrFurikaebi,0) & ") AS 振替単価"
+    else
+        apstrSQL = apstrSQL & " (" & cfGetSqlJissekiTankaTenpoKakaku(agstrFurikaebi,1) & ") AS 振替単価"
+	end if
 
         apstrSQL = apstrSQL & ", " & xtankaKijunKbn & "AS 単価基準店舗区分"
     	apstrSQL = apstrSQL & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS SYOKUZAI "
@@ -2706,41 +2697,7 @@ Function afGetZaikoShimeJyokyo(ByRef vZaikoShimeJyokyoYM, ByRef vZaikoShimeJyoky
 End Function
 
 %>
-<%
-function afGetFurikaeTankaHyoujiSeigyoFlg()
-'************************************************************************
-'*  関数名　　: function afGetFurikaeTankaHyoujiSeigyoFlg()
-'*  版数　　　: 001
-'*  機能概要　: M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞの取得
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: Rev 22.4.18 新規作成 by 横尾
-'************************************************************************
-	Dim apstrSQL                'SQL文
-	Dim apintKensu				'件数
-	Dim apstrData()
 
-    afGetFurikaeTankaHyoujiSeigyoFlg = false
-
-    apstrSQL = "SELECT 振替機能本部単価表示制御ﾌﾗｸﾞ FROM M_在庫ｺﾝﾄﾛｰﾙ WITH (NOLOCK) WHERE 企業CD=" & Session("Wk_ComCD")
-
-    select case cfMkArraySearchData(apstrSQL,apintKensu,apstrData,True)
-
-    case SQL_SUCCESS
-    	aglngFurikaeTankaHyoujiSeigyoFlg = Cint(apstrData(0,0))
-
-    case SQL_DATA_NONE     
-        exit function
-    case SQL_NG
-		Call csOutputLogTxt(err.number, "afGetFurikaeTankaHyoujiSeigyoFlg(meisai.asp):" & err.Description & "【SQL】" & apstrSQL, "Error", "tgf310")
-        exit function
-    end select
-
-    afGetFurikaeTankaHyoujiSeigyoFlg = true
-
-end function
-%>
 <%
 
 Function afGetTenpoFCKbn(ByVal xTenpoCd, ByVal xMotoSaki)
