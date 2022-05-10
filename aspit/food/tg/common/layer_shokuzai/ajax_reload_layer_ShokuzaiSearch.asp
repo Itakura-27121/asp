@@ -631,8 +631,6 @@ Function afGetTenpoCd(ByRef rTenpoCd, ByVal rTenpoIndex)
     Case SQL_SUCCESS
 		'SQL_SUCCESS
 		rTenpoCd	= xTempTbl(0,0)
-		rTenpoNm	= xTempTbl(1,0)
-		rTenpoKbn	= xTempTbl(2,0)
 		
 		afGetTenpoCd = True
     Case SQL_DATA_NONE
