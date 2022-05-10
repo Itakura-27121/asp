@@ -100,6 +100,7 @@
     Dim xlngMotoTenpoCd
 	Dim xlngSakiTenpoCd
     Dim xlngBumonCd
+    Dim xlngTenpoKbn
 	Dim xstrTenpoNm
 	Dim xstrTenpoKbn
 	
@@ -235,6 +236,8 @@ Sub asMain()
 
     xlngTenpoCd = xlngMotoTenpoCd
     xlngBumonCd = xstrFurikaeMotoBumonCd
+    xlngTenpoKbn = xstrFurikaeMotoTenpoKbn
+
 
     'M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 1(制御あり)の場合
     If xintFurikaeTankaHyoujiSeigyoFlg = 1 then    
@@ -249,15 +252,20 @@ Sub asMain()
         If cint(xstrFurikaeMotoTenpoKbn) <> 1 And cint(xstrFurikaeMotoTenpoFCKbn) = 1 Then
             xlngTenpoCd = xlngMotoTenpoCd
             xlngBumonCd = xstrFurikaeMotoBumonCd
-        
+            xlngTenpoKbn = xstrFurikaeMotoTenpoKbn
+
         '振替元、振替先共に本部単価を利用 ※店舗区分 = 1(本部) または FC区分 = 0(店舗単価を利用しない)	
         ElseIf (cint(xstrFurikaeMotoTenpoKbn) = 1 Or cint(xstrFurikaeMotoTenpoFCKbn) = 0) And (cint(xstrFurikaeSakiTenpoKbn) = 1 Or cint(xstrFurikaeSakiTenpoFCKbn) = 0) Then
+            
+ 
             xlngTenpoCd = xlngMotoTenpoCd
-            xlngBumonCd = xstrFurikaeMotoBumonCd       
+            xlngBumonCd = xstrFurikaeMotoBumonCd         
+            xlngTenpoKbn = xstrFurikaeMotoTenpoKbn
 
         Else
             xlngTenpoCd = xlngSakiTenpoCd
             xlngBumonCd = xstrFurikaeSakiBumonCd
+            xlngTenpoKbn = xstrFurikaeSakiTenpoKbn
 
         End If
     End If
@@ -270,14 +278,14 @@ Sub asMain()
 
     'M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 0(制御なし)の場合
 	If xintFurikaeTankaHyoujiSeigyoFlg = 0 then     
-	    if cint(xstrTenpoKbn)=2 then
+	    if cint(xlngTenpoKbn)=2 then
     	    xSql = xSql & " ," & cfGetSqlJissekiTanka(xstrFurikaebi,0,1) & " AS [単価]"
         else
 		    xSql = xSql & " ," & cfGetSqlJissekiTanka(xstrFurikaebi,1,1) & " AS [単価]"
 	    end if
     'M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 1(制御あり)の場合    
     else
-	    if cint(xstrTenpoKbn)=2 then
+	    if cint(xlngTenpoKbn)=2 then
             xSql = xSql & " ," & cfGetSqlJissekiTankaTenpoKakaku(xstrFurikaebi,0) & " AS [単価]"
         else
 		    xSql = xSql & " ," & cfGetSqlJissekiTankaTenpoKakaku(xstrFurikaebi,1) & " AS [単価]"
