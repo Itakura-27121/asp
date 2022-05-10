@@ -458,7 +458,6 @@ Function cfGetSqlJissekiTankaTenpoKakaku(ByVal vDate, ByVal vYusenTanka)
         xSql = xSql & "  CASE WHEN SYOKUZAI.[発注配送部門CD] = 0 AND SYOKUZAI.[配送区分] = 0"
         xSql = xSql & "  THEN SYOKUZAI.[店舗売価]"
 
-        '半製品区分が1：半製品の場合
         xSql = xSql & "  ELSE"
         xSql = xSql & "   CASE WHEN SYOKUZAI.[新振替単価開始日] <= '" & vDate & "'"
         xSql = xSql & "   THEN"
@@ -475,6 +474,8 @@ Function cfGetSqlJissekiTankaTenpoKakaku(ByVal vDate, ByVal vYusenTanka)
         xSql = xSql & "    END"
         xSql = xSql & "   END"
         xSql = xSql & "  END"
+
+        '半製品区分が1：半製品の場合
         xSql = xSql & " WHEN 1"
         xSql = xSql & " THEN"
         xSql = xSql & "  CASE WHEN SYOKUZAI.[新半製品開始日] <= '" & vDate & "'"
