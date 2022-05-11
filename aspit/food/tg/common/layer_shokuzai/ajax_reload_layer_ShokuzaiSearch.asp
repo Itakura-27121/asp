@@ -749,7 +749,7 @@ function afGetFurikaeTankaHyoujiSeigyoFlg()
     xSql = "SELECT 振替機能本部単価表示制御ﾌﾗｸﾞ FROM M_在庫ｺﾝﾄﾛｰﾙ WITH (NOLOCK) WHERE 企業CD = ?" 
 	Call xParameterList.AddNumeric(xlngLogonKigyoCd, 8, 0) '企業CD
 
-    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "afGetTenpoFCKbn(default_vbs.asp)", "layer_shokuzai", False)
+    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "afGetFurikaeTankaHyoujiSeigyoFlg(ajax_reload_layer_ShokuzaiSearch.asp)", "layer_shokuzai", False)
     Select Case xResultCode
     Case SQL_SUCCESS
                    
