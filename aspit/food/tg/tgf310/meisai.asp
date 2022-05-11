@@ -1403,7 +1403,7 @@ On Error Resume next
         aplngBumonCd = aglngMotoBumonCd
         aplngTenpoKbn = agintMotoTenpoKbn
 
-        xtankaKijunKbn = 2
+        xtankaKijunKbn = 1
        
         'êUë÷å≥Ç™ìXï‹íPâøÇóòóp Å¶ìXï‹ãÊï™ <> 1(ñ{ïî) Ç©Ç¬ FCãÊï™ = 1(ìXï‹íPâøÇóòópÇ∑ÇÈ)
         If cint(agintMotoTenpoKbn) <> 1 And cint(agintMotoFCKbn) = 1 Then
@@ -1415,6 +1415,7 @@ On Error Resume next
             If (cint(agintMotoTenpoKbn) = 1 And Not(agintHaisouBumonCd = 0)) Then                
                  If afIsHaisouShokuzai(aplngTenpoCd) = true then   
                     aplngTenpoCd = agintHaisouBumonCd
+                    aplngTenpoKbn = 2
                     xtankaKijunKbn = 3
                  End If
             End If
@@ -1423,7 +1424,7 @@ On Error Resume next
             aplngTenpoCd = xSakiTenpoCd
             aplngBumonCd = aglngSakiBumonCd
             aplngTenpoKbn = agintSakiTenpoKbn
-
+            xtankaKijunKbn = 2
 
         End If
          
@@ -1659,10 +1660,10 @@ Dim xOnload
                 <!--WG_êHçﬁêUë÷àÍäáì¸óÕ.íPâøäÓèÄìXï‹ãÊï™( agvalTblData(18,agintI) )Ç…ÇÊÇ¡ÇƒíPâøê›íËÉåÉCÉÑÇ…ìnÇ∑ìXï‹CDÅAïîñÂCDÇïœÇ¶ÇÈ-->
 			    <a href="JavaScript:if(frmMeisai.hidTankaSettei.length>1){
                                         if(<% = agvalTblData(18,agintI) %> == 1){
-                                            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agvalTblData(2,agintI)%>','<% = agvalTblData(4,agintI) %>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
+                                            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
                                         }
                                         else if(<% = agvalTblData(18,agintI) %> == 2){
-                                            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
+                                            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agvalTblData(2,agintI)%>','<% = agvalTblData(4,agintI) %>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
                                         }
                                         else{
                                             parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','<%=agintHaisouBumonCd%>');
@@ -1670,10 +1671,10 @@ Dim xOnload
                                     }
 									else{
                                         if(<% = agvalTblData(18,agintI) %> == 1){
-										    parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agvalTblData(2,agintI)%>','<% = agvalTblData(4,agintI) %>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei.value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
+										    parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei.value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
                                         }
                                         else if(<% = agvalTblData(18,agintI) %> == 2){
-                                            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
+                                            parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agvalTblData(2,agintI)%>','<% = agvalTblData(4,agintI) %>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei.value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
                                         }
                                         else{
                     					    parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei.value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','<%=agintHaisouBumonCd%>');
