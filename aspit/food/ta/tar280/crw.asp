@@ -23,6 +23,7 @@ Dim bHeaderAdded
 '*  				: Rev 13.1.24  No.12_043 虎コーポレーション 出力種類のパターン追加 by 吉村
 '*                  : Rev 15.4.16  対象期間の日付範囲指定を追加  by 森川
 '*                  : Rev 21.5.24  No.175 FC機能の強化  by 倉元
+'*                  : Rev 22.5.11 【保守対応】V2A9-365 店舗別日次予実表にシフトで入力した予算が反映されない不具合対応  by 西野
 '************************************************************************
 %>
 
@@ -1510,7 +1511,7 @@ On Error Resume Next
 		xSql = xSql & "                  AND E_人員配置F.店舗CD = M_店舗.店舗CD"
 		xSql = xSql & "                INNER JOIN M_社員"
 		xSql = xSql & "                   ON E_人員配置F.企業CD = M_社員.企業CD"
-		xSql = xSql & "                  AND E_人員配置F.店舗CD = M_社員.店舗CD"
+		xSql = xSql & "                  AND E_人員配置F.店舗CD = CASE WHEN E_人員配置F.年月日 < M_社員.新店舗開始日 THEN M_社員.店舗CD ELSE M_社員.新店舗CD END "
 		xSql = xSql & "                  AND E_人員配置F.社員CD = M_社員.社員CD"
 		xSql = xSql &                  xWhereJIN
 		xSql = xSql & "                  AND M_社員.社員区分 = 0 "
@@ -1527,7 +1528,7 @@ On Error Resume Next
 		xSql = xSql & "                  AND E_人員配置F.店舗CD = M_店舗.店舗CD"
 		xSql = xSql & "                INNER JOIN M_社員"
 		xSql = xSql & "                   ON E_人員配置F.企業CD = M_社員.企業CD"
-		xSql = xSql & "                  AND E_人員配置F.店舗CD = M_社員.店舗CD"
+		xSql = xSql & "                  AND E_人員配置F.店舗CD = CASE WHEN E_人員配置F.年月日 < M_社員.新店舗開始日 THEN M_社員.店舗CD ELSE M_社員.新店舗CD END "
 		xSql = xSql & "                  AND E_人員配置F.社員CD = M_社員.社員CD"
 		xSql = xSql &                   xWhereJIN
 		xSql = xSql & "                  AND M_社員.社員区分 > 0 "
@@ -2433,7 +2434,7 @@ On Error Resume Next
 			xSql = xSql & "                          AND E_人員配置F.店舗CD = M_店舗.店舗CD"
 			xSql = xSql & "                        INNER JOIN M_社員"
 			xSql = xSql & "                           ON E_人員配置F.企業CD = M_社員.企業CD"
-			xSql = xSql & "                          AND E_人員配置F.店舗CD = M_社員.店舗CD"
+			xSql = xSql & "                          AND E_人員配置F.店舗CD = CASE WHEN E_人員配置F.年月日 < M_社員.新店舗開始日 THEN M_社員.店舗CD ELSE M_社員.新店舗CD END "
 			xSql = xSql & "                          AND E_人員配置F.社員CD = M_社員.社員CD"
 			xSql = xSql &                          xWhereJIN
 			xSql = xSql &                          xSubWhereJIN
@@ -2451,7 +2452,7 @@ On Error Resume Next
 			xSql = xSql & "                          AND E_人員配置F.店舗CD = M_店舗.店舗CD"
 			xSql = xSql & "                        INNER JOIN M_社員"
 			xSql = xSql & "                           ON E_人員配置F.企業CD = M_社員.企業CD"
-			xSql = xSql & "                          AND E_人員配置F.店舗CD = M_社員.店舗CD"
+			xSql = xSql & "                          AND E_人員配置F.店舗CD = CASE WHEN E_人員配置F.年月日 < M_社員.新店舗開始日 THEN M_社員.店舗CD ELSE M_社員.新店舗CD END "
 			xSql = xSql & "                          AND E_人員配置F.社員CD = M_社員.社員CD"
 			xSql = xSql &                          xWhereJIN
 			xSql = xSql &                          xSubWhereJIN
