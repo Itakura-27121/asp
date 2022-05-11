@@ -331,7 +331,7 @@ Sub asMain()
 
             '振替元が本部単価を利用　かつ　配送区分設定あり ※店舗区分 = 1(本部) かつ 配送部門CD != 0
             If cint(xstrFurikaeMotoTenpoKbn) = 1 And Not(xintHaisouBumonCd = 0) Then          
-                '店舗単位の発注部門CDは見るが、食材単位の発注部門CDは見ない
+                '店舗単位の発注配送部門CDは見るが、食材単位の発注配送部門CDは見ない
     	        xSql = xSql & " AND [SYOKUZAI].[店舗CD] = CASE WHEN SYOKUZAI.[配送区分] = 0 THEN " & xlngTenpoCd & " ELSE " & xintHaisouBumonCd & " END"
             Else
                 xSql = xSql & " AND [SYOKUZAI].[店舗CD] = " & xlngTenpoCd 
