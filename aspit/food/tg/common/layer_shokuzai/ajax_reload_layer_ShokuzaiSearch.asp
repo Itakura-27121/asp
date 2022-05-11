@@ -331,7 +331,7 @@ Sub asMain()
 
             '振替元が本部単価を利用　かつ　配送区分設定あり ※店舗区分 = 1(本部) かつ 配送部門CD != 0
             If cint(xstrFurikaeMotoTenpoKbn) = 1 And Not(xintHaisouBumonCd = 0) Then                
-    	        xSql = xSql & " AND [SYOKUZAI].[店舗CD] = CASE WHEN (SYOKUZAI.[発注配送部門CD] = 0 AND SYOKUZAI.[配送区分] = 0) THEN " & xlngTenpoCd & " ELSE " & xintHaisouBumonCd & " END"
+    	        xSql = xSql & " AND [SYOKUZAI].[店舗CD] = CASE WHEN SYOKUZAI.[配送区分] = 0 THEN " & xlngTenpoCd & " ELSE " & xintHaisouBumonCd & " END"
             Else
                 xSql = xSql & " AND [SYOKUZAI].[店舗CD] = " & xlngTenpoCd 
             End If 
@@ -626,7 +626,7 @@ Function afGetTenpoCd(ByRef rTenpoCd, ByVal rTenpoIndex)
 	xSql = xSql & " AND WK_店舗.店舗CD = [M_店舗].[店舗CD]"
 	xSql = xSql & ")"
 	
-    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "afGetTenpoCd(default_vbs.asp)", "layer_shokuzai", False)
+    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "afGetTenpoCd(ajax_reload_layer_ShokuzaiSearch.asp)", "layer_shokuzai", False)
     Select Case xResultCode
     Case SQL_SUCCESS
 		'SQL_SUCCESS
