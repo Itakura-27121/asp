@@ -147,14 +147,9 @@ function afEditTable()
         else
 		    apstrSQL = apstrSQL & " ," & cfGetSqlJissekiTanka(agstrKaishibi,1,1) & " AS [単価]"
 	    end if
-     
-    'M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 1(制御あり)の場合
+	 'M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 1(制御あり)の場合
      else
-        if cint(agintTenpoKbn)=2 then
-    	    apstrSQL = apstrSQL & " ," & cfGetSqlJissekiTankaTenpoKakaku(agstrKaishibi,0) & " AS [単価]"
-        else
-		    apstrSQL = apstrSQL & " ," & cfGetSqlJissekiTankaTenpoKakaku(agstrKaishibi,1) & " AS [単価]"
-	    end if
+    	apstrSQL = apstrSQL & " ," & cfGetSqlJissekiTankaTenpoKakaku(agstrKaishibi,0) & " AS [単価]"
     end if
 		apstrSQL = apstrSQL & ",0,0,0"
 	    apstrSQL = apstrSQL & " FROM  (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS SYOKUZAI "
