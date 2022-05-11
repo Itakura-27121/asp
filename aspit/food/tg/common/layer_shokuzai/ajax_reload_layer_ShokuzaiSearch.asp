@@ -100,8 +100,7 @@
     Dim xlngMotoTenpoCd
 	Dim xlngSakiTenpoCd
     Dim xlngBumonCd
-	Dim xstrTenpoNm
-	Dim xstrTenpoKbn
+    Dim xlngTenpoKbn
 	
 	'-- 検索条件情報
 	Dim xstrFurikaebi                   '振替日
@@ -220,21 +219,18 @@ Sub asMain()
     
 
     '----------------------------------------------
-	' 店舗名称取得
+	' 店舗Indexを店舗CDに変換する
 	'----------------------------------------------				
-	If Not(afGetTenpo(xlngMotoTenpoCd, xstrTenpoNm, xstrTenpoKbn, xMotoTenpoIndex)) Then 
+	If Not(afGetTenpoCd(xlngMotoTenpoCd, xMotoTenpoIndex)) Then 
 		Exit Sub
 	End If
 
-    If Not(afGetTenpo(xlngSakiTenpoCd, xstrTenpoNm, xstrTenpoKbn, xSakiTenpoIndex)) Then 
+    If Not(afGetTenpoCd(xlngSakiTenpoCd, xSakiTenpoIndex)) Then 
 		Exit Sub
 	End If
     
     'M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞの取得
     If afGetFurikaeTankaHyoujiSeigyoFlg() = false then exit sub
-
-    xlngTenpoCd = xlngMotoTenpoCd
-    xlngBumonCd = xstrFurikaeMotoBumonCd
 
     'M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 1(制御あり)の場合
     If xintFurikaeTankaHyoujiSeigyoFlg = 1 then    
@@ -249,15 +245,20 @@ Sub asMain()
         If cint(xstrFurikaeMotoTenpoKbn) <> 1 And cint(xstrFurikaeMotoTenpoFCKbn) = 1 Then
             xlngTenpoCd = xlngMotoTenpoCd
             xlngBumonCd = xstrFurikaeMotoBumonCd
-        
+            xlngTenpoKbn = xstrFurikaeMotoTenpoKbn
+
         '振替元、振替先共に本部単価を利用 ※店舗区分 = 1(本部) または FC区分 = 0(店舗単価を利用しない)	
         ElseIf (cint(xstrFurikaeMotoTenpoKbn) = 1 Or cint(xstrFurikaeMotoTenpoFCKbn) = 0) And (cint(xstrFurikaeSakiTenpoKbn) = 1 Or cint(xstrFurikaeSakiTenpoFCKbn) = 0) Then
+            
+ 
             xlngTenpoCd = xlngMotoTenpoCd
-            xlngBumonCd = xstrFurikaeMotoBumonCd       
+            xlngBumonCd = xstrFurikaeMotoBumonCd         
+            xlngTenpoKbn = xstrFurikaeMotoTenpoKbn
 
         Else
             xlngTenpoCd = xlngSakiTenpoCd
             xlngBumonCd = xstrFurikaeSakiBumonCd
+            xlngTenpoKbn = xstrFurikaeSakiTenpoKbn
 
         End If
     End If
@@ -270,14 +271,14 @@ Sub asMain()
 
     'M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 0(制御なし)の場合
 	If xintFurikaeTankaHyoujiSeigyoFlg = 0 then     
-	    if cint(xstrTenpoKbn)=2 then
+	    if cint(xlngTenpoKbn)=2 then
     	    xSql = xSql & " ," & cfGetSqlJissekiTanka(xstrFurikaebi,0,1) & " AS [単価]"
         else
 		    xSql = xSql & " ," & cfGetSqlJissekiTanka(xstrFurikaebi,1,1) & " AS [単価]"
 	    end if
     'M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 1(制御あり)の場合    
     else
-	    if cint(xstrTenpoKbn)=2 then
+	    if cint(xlngTenpoKbn)=2 then
             xSql = xSql & " ," & cfGetSqlJissekiTankaTenpoKakaku(xstrFurikaebi,0) & " AS [単価]"
         else
 		    xSql = xSql & " ," & cfGetSqlJissekiTankaTenpoKakaku(xstrFurikaebi,1) & " AS [単価]"
@@ -577,13 +578,12 @@ End Sub
 
 <%
 
-Function afGetTenpo(ByRef rTenpoCd, ByRef rTenpoNm, ByRef rTenpoKbn, ByVal rTenpoIndex)
+Function afGetTenpoCd(ByRef rTenpoCd, ByVal rTenpoIndex)
 '************************************************************************
-'*  関数名      : Function afGetTenpo
-'*  機能概要    : 店舗名称を取得
+'*  関数名      : Function afGetTenpoCd
+'*  機能概要    : 店舗Indexを店舗CDに変換する
 '*  引数        : ByRef rTenpoCd  : 選択店舗CD(OUT)
-'*		        : ByRef rTenpoNm  : 選択店舗名称(OUT)
-'*		        : ByRef rTenpoIndex  : 選択店舗表示順(IN)
+'*		        : ByVal rTenpoIndex  : 選択店舗表示順(IN)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴	: Rev 15.2.11 新規作成 by 末永
@@ -609,7 +609,7 @@ Function afGetTenpo(ByRef rTenpoCd, ByRef rTenpoNm, ByRef rTenpoKbn, ByVal rTenp
 	xstrLogonUserId = Trim(Session("LogonId"))
 	xintTenpoKbn = G_CON_TENPO_KBN_ALL
 	
-	afGetTenpo = False
+	afGetTenpoCd = False
 	
 	Set xParameterList = New ParameterList
 	
@@ -626,15 +626,13 @@ Function afGetTenpo(ByRef rTenpoCd, ByRef rTenpoNm, ByRef rTenpoKbn, ByVal rTenp
 	xSql = xSql & " AND WK_店舗.店舗CD = [M_店舗].[店舗CD]"
 	xSql = xSql & ")"
 	
-    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "afGetTenpo(default_vbs.asp)", "layer_shokuzai", False)
+    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "afGetTenpoCd(default_vbs.asp)", "layer_shokuzai", False)
     Select Case xResultCode
     Case SQL_SUCCESS
 		'SQL_SUCCESS
 		rTenpoCd	= xTempTbl(0,0)
-		rTenpoNm	= xTempTbl(1,0)
-		rTenpoKbn	= xTempTbl(2,0)
 		
-		afGetTenpo = True
+		afGetTenpoCd = True
     Case SQL_DATA_NONE
         xintResult = G_CON_RESULT_CODE_NG
     Case Else
@@ -751,7 +749,7 @@ function afGetFurikaeTankaHyoujiSeigyoFlg()
     xSql = "SELECT 振替機能本部単価表示制御ﾌﾗｸﾞ FROM M_在庫ｺﾝﾄﾛｰﾙ WITH (NOLOCK) WHERE 企業CD = ?" 
 	Call xParameterList.AddNumeric(xlngLogonKigyoCd, 8, 0) '企業CD
 
-    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "afGetTenpoFCKbn(ajax_reload_layer_ShokuzaiSearch.asp)", "layer_shokuzai", False)
+    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "afGetFurikaeTankaHyoujiSeigyoFlg(ajax_reload_layer_ShokuzaiSearch.asp)", "layer_shokuzai", False)
     Select Case xResultCode
     Case SQL_SUCCESS
                    
