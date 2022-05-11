@@ -5,6 +5,7 @@
 '*  機能概要　　　: 更新画面部JavaScript関数
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 12.12.6 新規作成 by 神田
+'*                : Rev 22.5.10 【保守対応】no344_aspit管理画面のedgechromeブラウザ対応  by 川上
 '************************************************************************
 %>
 
@@ -249,9 +250,9 @@ function afCheckInputKingakuSingle(vElement){
 	//カンマをはずす
 	if (cfValidateComma(vElement)==false){return false;}
 	//数値チェック
-	if (cfValidateIsNumeric2(vElement, 8, 0)==false){return false;}
+	if (cfValidateIsNumeric2(vElement, 8, 0)==false){vElement.value = '';return false;}
 	//マイナスチェック
-	if (cfValidateMinus(vElement)==false){return false;}
+	if (cfValidateMinus(vElement)==false){vElement.value = '';return false;}
 //カンマ編集する
 	vElement.value = cfNumericToCommaString(vElement.value);
 
@@ -276,11 +277,11 @@ function afCheckInputAmountAll(){
 function afCheckInputAmountSingle(vElement){
 //入力チェック
 	//カンマをはずす
-	if (cfValidateComma(vElement)==false){return false;}
+    if (cfValidateComma(vElement)==false){return false;}
 	//数値チェック
-	if (cfValidateIsNumeric2(vElement, 6, 0)==false){return false;}
+	if (cfValidateIsNumeric2(vElement, 6, 0)==false){vElement.value = '';return false;}
 	//マイナスチェック
-	if (cfValidateMinus(vElement)==false){return false;}
+	if (cfValidateMinus(vElement)==false){vElement.value = '';return false;}
 //カンマ編集する
 	vElement.value = cfNumericToCommaString(vElement.value);
 
