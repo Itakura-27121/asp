@@ -626,7 +626,7 @@ Function afGetTenpoCd(ByRef rTenpoCd, ByVal rTenpoIndex)
 	xSql = xSql & " AND WK_ìXï‹.ìXï‹CD = [M_ìXï‹].[ìXï‹CD]"
 	xSql = xSql & ")"
 	
-    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "afGetTenpoCd(meisai.asp)", "layer_shokuzai", False)
+    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "afGetTenpoCd(default_vbs.asp)", "layer_shokuzai", False)
     Select Case xResultCode
     Case SQL_SUCCESS
 		'SQL_SUCCESS
@@ -749,7 +749,7 @@ function afGetFurikaeTankaHyoujiSeigyoFlg()
     xSql = "SELECT êUë÷ã@î\ñ{ïîíPâøï\é¶êßå‰Ã◊∏ﬁ FROM M_ç›å…∫›ƒ€∞Ÿ WITH (NOLOCK) WHERE äÈã∆CD = ?" 
 	Call xParameterList.AddNumeric(xlngLogonKigyoCd, 8, 0) 'äÈã∆CD
 
-    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "afGetTenpoFCKbn(ajax_reload_layer_ShokuzaiSearch.asp)", "layer_shokuzai", False)
+    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, xTempCnt, xTempTbl, "afGetTenpoFCKbn(default_vbs.asp)", "layer_shokuzai", False)
     Select Case xResultCode
     Case SQL_SUCCESS
                    
