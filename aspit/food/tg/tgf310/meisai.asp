@@ -1656,8 +1656,19 @@ Dim xOnload
 				
 				<input type="hidden" name="hidTankaSettei" value="<% = FormatNumber(agvalTblData(7,agintI),2,-1,0,-1) %>"></td>	<!--単価設定用-->
 			<td width="10%" align="right">
-                 
-                <!--WG_食材振替一括入力.単価基準店舗区分( agvalTblData(18,agintI) )によって単価設定レイヤに渡す店舗CD、部門CDを変える-->
+                
+         <!--M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 0(制御なし)の場合 -->
+         <% if aglngFurikaeTankaHyoujiSeigyoFlg = 0 then %>
+      
+                <a href="JavaScript:if(frmMeisai.hidTankaSettei.length>1){
+										parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agvalTblData(2,agintI)%>','<% = agvalTblData(4,agintI) %>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');}
+									else{
+										parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=agvalTblData(2,agintI)%>','<% = agvalTblData(4,agintI) %>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei.value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');}
+										">
+
+         <!--M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 1(制御あり)の場合 -->
+         <% else %> 
+                        <!--WG_食材振替一括入力.単価基準店舗区分( agvalTblData(18,agintI) )によって単価設定レイヤに渡す店舗CD、部門CDを変える-->
 			    <a href="JavaScript:if(frmMeisai.hidTankaSettei.length>1){
                                         if(<% = agvalTblData(18,agintI) %> == 1){
                                             parent.fraTitle.asOpenWin('<%=agstrFurikaebi%>','<%=aglngMotoTenpoCd%>','<% =aglngMotoBumonCd%>',parent.fraShokuzai.frmShokuzai.hidShokuzaiCd.value,'','<%=agintI%>',frmMeisai.hidTankaSettei[<%=agintI%>].value,'<%=aglngFurikaeTankaHyoujiSeigyoFlg%>','0');
@@ -1681,6 +1692,8 @@ Dim xOnload
                                         }
                                     }
 										">
+
+          <% end if %>
 				<span id="spnTanka">
 				<% = FormatNumber(agvalTblData(7,agintI),2,-1,0,-1) %>
 				</span><br></td>
