@@ -20,10 +20,11 @@
 '*              : 2007/11/30 Rev7.11.30 取扱終了日を過ぎた食材が検索される不具合に対応 by 安倍
 '*              : Rev 12.6.15 発注ログ出力 by 鈴木
 '*              : Rev 12.11.1 バグ修正(操作ログ出力関数でエラークリアされるため位置変更) by tamura
+'*              : Rev 22.5.11 【保守対応】V2A9-374_卸在庫の画面遷移について(help-7811)  by 川上
 '************************************************************************
 %>
 <html>
-<!-- Revision 12.11.1 -->
+<!-- Revision 22.5.11 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

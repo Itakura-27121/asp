@@ -12,6 +12,7 @@
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/01/17 Ver 001 版数を001とする  by 大谷
+'*                : Rev 22.5.11 【保守対応】V2A9-374_卸在庫の画面遷移について(help-7811)  by 川上
 '************************************************************************
 %>
 
@@ -24,25 +25,30 @@
 <!--
 //ブラウザの戻るボタンを無効化
 history.forward();
+    
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
 
 //コマンドボタン動作処理
 function imgKensaku1(){
-	if (imgKensaku.disabled==false){
+    if (afIsEnabled(document.imgKensaku)) {
 	imgKensaku.src="../images/kensakukaishi_on.gif";}
 }
 	
 function imgKensaku2(){
-	if (imgKensaku.disabled==false){
+    if (afIsEnabled(document.imgKensaku)) {
 	imgKensaku.src="../images/kensakukaishi.gif";}
 }
 
 function imgKoushin1(){
-	if (imgKoushin.disabled==false){
+    if (afIsEnabled(document.imgKoushin)) {
 		document.imgKoushin.src="../images/koushin_on.gif";}
 }
 	
 function imgKoushin2(){
-	if (imgKoushin.disabled==false){
+    if (afIsEnabled(document.imgKoushin)) {
 		document.imgKoushin.src="../images/koushin.gif";}
 }
 	

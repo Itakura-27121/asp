@@ -14,6 +14,7 @@
 '*  更新履歴　　　: 2001/01/17 Ver 001 版数を001とする  by 大谷
 '*  更新履歴　　　: 2001/04/17 Ver 002 METAﾀｸﾞの位置変更  by 林田
 '*  更新履歴　　　: 2005/07/21 Rev 5.7.21 科目指定対応,表示順,表示件数  by 山村
+'*                : Rev 22.5.11 【保守対応】V2A9-374_卸在庫の画面遷移について(help-7811)  by 川上
 '************************************************************************
 %>
 
@@ -45,9 +46,13 @@ function afShokuzaiChk(){
 		}	
 		parent.fraCommand.imgKensaku.src="../images/kensakukaishi_disable.gif";
 		parent.fraCommand.imgKoushin.src="../images/koushin_disable.gif";
-		parent.fraCommand.imgKensaku.disabled=true;
-		parent.fraCommand.imgKoushin.disabled=true;
+		parent.fraCommand.document.imgKensaku.setAttribute("disabled", true);
+		parent.fraCommand.document.imgKoushin.setAttribute("disabled", true);
 		frmKensaku.submit();
+        
+	    //disabledを解除
+		parent.fraCommand.document.imgKensaku.removeAttribute("disabled");
+		parent.fraCommand.document.imgKoushin.removeAttribute("disabled");
 		
 	}
 }
@@ -96,7 +101,7 @@ function asSetKensu()
 	var jchkNo
 	jchkNo = csGetCookie("DefaultKensu");
 	if (jchkNo==""){jchkNo=10}
-	frmKensaku.selKensu.value=jchkNo;	
+	frmKensaku.selKensu.value=jchkNo;
 }
 //-->
 
