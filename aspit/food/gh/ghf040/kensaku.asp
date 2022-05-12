@@ -31,30 +31,28 @@ history.forward();
 
 //食材の未選択チェック
 function afShokuzaiChk(){
-
-	if (parent.fraKensaku.document.frmKensaku.hidShokuzaiCd.value == "") {
-		alert("食材を選択してください");
-		return false;
-	}else{
-		//日付の妥当性チェック
-		<% csChkDate "document.frmKensaku.Taisho_Year","document.frmKensaku.Taisho_Month","document.frmKensaku.Taisho_Day" %>
-		frmKensaku.hidKamokuNm.value=frmKensaku.selKamoku[frmKensaku.selKamoku.selectedIndex].text;
-		if (frmKensaku.selKamoku.value!=0){
-			if (confirm("科目 【" + frmKensaku.hidKamokuNm.value + "】 が指定されていますが、よろしいですか？")==false){
-				return false;
-			}
-		}	
-		parent.fraCommand.imgKensaku.src="../images/kensakukaishi_disable.gif";
-		parent.fraCommand.imgKoushin.src="../images/koushin_disable.gif";
-		parent.fraCommand.document.imgKensaku.setAttribute("disabled", true);
-		parent.fraCommand.document.imgKoushin.setAttribute("disabled", true);
-		frmKensaku.submit();
+    if (parent.fraCommand.afIsEnabled(parent.fraCommand.document.imgKensaku)==true){
+	    if (parent.fraKensaku.document.frmKensaku.hidShokuzaiCd.value == "") {
+		    alert("食材を選択してください");
+		    return false;
+	    }else{
+		    //日付の妥当性チェック
+		    <% csChkDate "document.frmKensaku.Taisho_Year","document.frmKensaku.Taisho_Month","document.frmKensaku.Taisho_Day" %>
+		    frmKensaku.hidKamokuNm.value=frmKensaku.selKamoku[frmKensaku.selKamoku.selectedIndex].text;
+		    if (frmKensaku.selKamoku.value!=0){
+			    if (confirm("科目 【" + frmKensaku.hidKamokuNm.value + "】 が指定されていますが、よろしいですか？")==false){
+				    return false;
+			    }
+		    }	
+		    parent.fraCommand.imgKensaku.src="../images/kensakukaishi_disable.gif";
+		    parent.fraCommand.imgKoushin.src="../images/koushin_disable.gif";
+		    parent.fraCommand.document.imgKensaku.setAttribute("disabled", true);
+		    parent.fraCommand.document.imgKoushin.setAttribute("disabled", true);
+		    frmKensaku.submit();
         
-	    //disabledを解除
-		parent.fraCommand.document.imgKensaku.removeAttribute("disabled");
-		parent.fraCommand.document.imgKoushin.removeAttribute("disabled");
-		
-	}
+	    }
+    }
+
 }
 
 
@@ -62,7 +60,7 @@ function afShokuzaiChk(){
 function afGetYoubi()
 {
 	<% csGetDayname "document.frmKensaku.Taisho_Year","document.frmKensaku.Taisho_Month","document.frmKensaku.Taisho_Day","YoubiFrom" %>
-	return true;
+    return true;
 }
 
 

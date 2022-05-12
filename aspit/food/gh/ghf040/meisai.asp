@@ -19,6 +19,7 @@
 '*              : Rev 12.6.15 発注ログ出力 by 鈴木
 '*              : Rev 12.11.1 バグ修正(操作ログ出力関数でエラークリアされるため位置変更) by tamura
 '*              : Rev 14.2.12 新受発注対応（配送パターンCD追加）by 土井
+'*              : Rev 22.5.11 【保守対応】V2A9-374_卸在庫の画面遷移について(help-7811)  by 川上
 '************************************************************************
 	Dim agvalTblData()		'検索結果データ
 	Dim agvalTblCnt			'検索結果データ
@@ -107,16 +108,16 @@ function CommandRedrawOK()
 {
 	parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
 	parent.fraCommand.imgKoushin.src="../images/koushin.gif";
-	parent.fraCommand.imgKensaku.disabled=false;
-	parent.fraCommand.imgKoushin.disabled=false;
+	parent.fraCommand.document.imgKensaku.removeAttribute("disabled");
+	parent.fraCommand.document.imgKoushin.removeAttribute("disabled");
 }
 //検索実行後のコマンド画面の変更処理(検索データ無し)
 function CommandRedrawNone()
 {
 	parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
 	parent.fraCommand.imgKoushin.src="../images/koushin_disable.gif";
-	parent.fraCommand.imgKensaku.disabled=false;
-	parent.fraCommand.imgKoushin.disabled=true;
+	parent.fraCommand.document.imgKensaku.removeAttribute("disabled");
+	parent.fraCommand.document.imgKoushin.setAttribute("disabled", true);
 }
 
 //指定ページへ移動
@@ -405,32 +406,36 @@ Dim xOnload
 //更新前チェック
 function ChkKoushin()
 {	
-	var idx;
-	if (frmMeisai.txtHacchuryo.length>1){
-		for (idx=0; idx<frmMeisai.txtHacchuryo.length; idx++){
-			<% csIsNumeric2 "frmMeisai.txtHacchuryo[idx]","7","1" %>
-			//金額桁チェック
-			if (frmMeisai.hidKingaku[idx].value > 9999999){
-				alert("金額桁数が制限を超えています");
-				frmMeisai.txtHacchuryo[idx].focus();
-				return false;}
-			if (frmMeisai.txtHacchuryo[idx].value<0){
-				alert("発注量はマイナス入力できません");
-				frmMeisai.txtHacchuryo[idx].focus();
-				return false;}
-		}
-	}else{
-		<% csIsNumeric2 "frmMeisai.txtHacchuryo","7","1" %>
-		if (frmMeisai.hidKingaku.value > 9999999){
-			alert("金額桁数が制限を超えています");
-			frmMeisai.hidKingaku.focus();
-			return false;}
-			if (frmMeisai.txtHacchuryo.value<0){
-				alert("発注量はマイナス入力できません");
-				frmMeisai.txtHacchuryo.focus();
-				return false;}
-	}
-	return true;
+    if (parent.fraCommand.afIsEnabled(parent.fraCommand.document.imgKensaku)==true){
+
+        var idx;
+        if (frmMeisai.txtHacchuryo.length>1){
+            for (idx=0; idx<frmMeisai.txtHacchuryo.length; idx++){
+                <% csIsNumeric2 "frmMeisai.txtHacchuryo[idx]","7","1" %>
+                //金額桁チェック
+                if (frmMeisai.hidKingaku[idx].value > 9999999){
+                    alert("金額桁数が制限を超えています");
+                    frmMeisai.txtHacchuryo[idx].focus();
+                    return false;}
+                if (frmMeisai.txtHacchuryo[idx].value<0){
+                    alert("発注量はマイナス入力できません");
+                    frmMeisai.txtHacchuryo[idx].focus();
+                    return false;}
+            }
+        }else{
+            <% csIsNumeric2 "frmMeisai.txtHacchuryo","7","1" %>
+            if (frmMeisai.hidKingaku.value > 9999999){
+                alert("金額桁数が制限を超えています");
+                frmMeisai.hidKingaku.focus();
+                return false;}
+            if (frmMeisai.txtHacchuryo.value<0){
+                alert("発注量はマイナス入力できません");
+                frmMeisai.txtHacchuryo.focus();
+                return false;}
+        }
+        parent.fraCommand.document.imgKoushin.setAttribute("disabled", true);
+        return true;
+    }
 }
 
 function ajSetKei(){
