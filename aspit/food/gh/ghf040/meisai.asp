@@ -436,6 +436,7 @@ function ChkKoushin()
         parent.fraCommand.document.imgKoushin.setAttribute("disabled", true);
         return true;
     }
+    return false;
 }
 
 function ajSetKei(){

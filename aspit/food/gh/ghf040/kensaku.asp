@@ -31,7 +31,7 @@ history.forward();
 
 //食材の未選択チェック
 function afShokuzaiChk(){
-    if (parent.fraCommand.afIsEnabled(parent.fraCommand.document.imgKensaku)==true){
+    if (parent.fraCommand.afIsEnabled(parent.fraCommand.document.imgKensaku)){
 	    if (parent.fraKensaku.document.frmKensaku.hidShokuzaiCd.value == "") {
 		    alert("食材を選択してください");
 		    return false;
