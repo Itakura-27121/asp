@@ -232,8 +232,16 @@ Sub asMain()
     'M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞの取得
     If afGetFurikaeTankaHyoujiSeigyoFlg() = false then exit sub
 
+    'M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 0(制御なし)の場合
+    If xintFurikaeTankaHyoujiSeigyoFlg = 0 then   
+     
+        afGetTenpoFCKbn xlngMotoTenpoCd,1
+        xlngTenpoCd = xlngMotoTenpoCd
+        xlngBumonCd = xstrFurikaeMotoBumonCd
+        xlngTenpoKbn = xstrFurikaeMotoTenpoKbn
+
     'M_在庫ｺﾝﾄﾛｰﾙ.振替機能本部単価表示制御ﾌﾗｸﾞ = 1(制御あり)の場合
-    If xintFurikaeTankaHyoujiSeigyoFlg = 1 then    
+    Else    
      
         '----------------------------------------------
 	    ' 振替元店舗 または 振替先店舗の単価どちらを利用するか判断する
