@@ -4,6 +4,7 @@
 '*  機能概要　　　: 明細画面JavaScript関数
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 12.12.19 新規作成 by 井上
+'*                : Rev 22.5.10 【保守対応】V2A9-373_小口現金伝票入力の挙動について(help-7636)  by 川上
 '************************************************************************
 
 Sub asCreateMeisaiJavascript()
@@ -58,12 +59,12 @@ Sub asCreateMeisaiJavascript()
 	}
 	//数値チェック
 	if (cfValidateIsNumeric2(vElement, 6, 0)==false){
-	  vElement.value = jBack;
+	  vElement.value = "";
 	  return false;
 	}
 	//マイナスチェック
 	if (cfValidateMinus(vElement)==false){
-	  vElement.value = jBack;
+	  vElement.value = "";
 	  return false;
 	}
 	if (vid!=-1){
