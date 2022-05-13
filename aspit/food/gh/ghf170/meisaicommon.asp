@@ -700,7 +700,7 @@ case 5
 case 9
 '表示データ無し
 %>
-<body OnLoad="CommandRedrawKoushinOK();idStatus.innerText=''">
+<body OnLoad="CommandRedrawKoushinOK();idStatus.innerText='';parent.fraCommand.asWinClose();">
 	<table BORDER="0" CELLSPACING="0" CELLPADDING="0" align="center" height="90%" width="100%">
 	<tr align="center"><td NOWRAP align="center">
 	<font color="red"><strong>検索データはありませんでした</strong></font>
