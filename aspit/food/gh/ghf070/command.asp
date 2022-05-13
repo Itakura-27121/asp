@@ -12,6 +12,7 @@
 '*  機能概要　　　: コマンド画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/01/17 Ver 001 版数を001とする  by 大谷
+'*                : Rev 22.5.11 【保守対応】V2A9-374_卸在庫の画面遷移について(help-7811)  by 川上
 '************************************************************************
 %>
 
@@ -25,24 +26,29 @@
 //ブラウザの戻るボタンを無効化
 history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function imgKensaku1(){
-	if (imgKensaku.disabled==false){
+    if (afIsEnabled(document.imgKensaku)) {
 	imgKensaku.src="../images/kensakukaishi_on.gif";}
 }
 	
 function imgKensaku2(){
-	if (imgKensaku.disabled==false){
+    if (afIsEnabled(document.imgKensaku)) {
 	imgKensaku.src="../images/kensakukaishi.gif";}
 }
 
 function imgKoushin1(){
-	if (imgKoushin.disabled==false){
+    if (afIsEnabled(document.imgKoushin)) {
 		document.imgKoushin.src="../images/koushin_on.gif";}
 }
 	
 function imgKoushin2(){
-	if (imgKoushin.disabled==false){
+    if (afIsEnabled(document.imgKoushin)) {
 		document.imgKoushin.src="../images/koushin.gif";}
 }
 	
@@ -64,6 +70,18 @@ function afAskEnd(){
 	return true;
 }
 
+//更新押下時の処理
+function afKoushinOnclick(){
+    if (parent.fraCommand.afIsEnabled(parent.fraCommand.document.imgKoushin)){
+        if (parent.fraMeisai.ChkKoushin()){
+            parent.fraMeisai.frmMeisai.hidPhase.value=9;
+            parent.fraMeisai.frmMeisai.submit();
+        }
+    }else{
+        return false;
+    }
+}
+
 //-->
 </script>
 </head>
@@ -81,7 +99,7 @@ function afAskEnd(){
 		<!--更新ボタン(使用可)-->
 		<tr><td align="center" NOWRAP>
 		<a href="command.asp#" target="_self" onMouseOver="imgKoushin1()" onMouseOut="imgKoushin2()">
-		<img SRC="../images/koushin_disable.gif" name="imgKoushin" alt="更新" disabled onclick="if (parent.fraMeisai.ChkKoushin()){parent.fraMeisai.frmMeisai.hidPhase.value=9;parent.fraMeisai.frmMeisai.submit();}" border="0" WIDTH="90" HEIGHT="18"></a></td>
+		<img SRC="../images/koushin_disable.gif" name="imgKoushin" alt="更新" disabled onclick="afKoushinOnclick()" border="0" WIDTH="90" HEIGHT="18"></a></td>
 		</tr>
 		<!--ﾒﾆｭｰに戻るボタン(使用可)-->
 		<tr><td align="center" NOWRAP>

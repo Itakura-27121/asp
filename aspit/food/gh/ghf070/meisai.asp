@@ -20,6 +20,7 @@
 '*              : 2009/03/05 Rev 9.3.5 半製品を選択時のバグ修正 by M.Iiduka
 '*              : Rev 12.6.26 発注ログ出力 by 鈴木
 '*              : Rev 12.11.1 バグ修正(操作ログ出力関数でエラークリアされるため位置変更) by tamura
+'*              : Rev 22.5.11 【保守対応】V2A9-374_卸在庫の画面遷移について(help-7811)  by 川上
 '************************************************************************
 %>
 <html>
@@ -74,16 +75,16 @@ function CommandRedrawOK()
 {
 	parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
 	parent.fraCommand.imgKoushin.src="../images/koushin.gif";
-	parent.fraCommand.imgKensaku.disabled=false;
-	parent.fraCommand.imgKoushin.disabled=false;
+	parent.fraCommand.document.imgKensaku.removeAttribute("disabled");
+	parent.fraCommand.document.imgKoushin.removeAttribute("disabled");
 }
 //検索実行後のコマンド画面の変更処理(検索データ無し)
 function CommandRedrawNone()
 {
 	parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif";
 	parent.fraCommand.imgKoushin.src="../images/koushin_disable.gif";
-	parent.fraCommand.imgKensaku.disabled=false;
-	parent.fraCommand.imgKoushin.disabled=true;
+	parent.fraCommand.document.imgKensaku.removeAttribute("disabled");
+	parent.fraCommand.document.imgKoushin.setAttribute("disabled", true);
 }
 
 //指定ページへ移動
@@ -431,6 +432,7 @@ function ChkKoushin()
 				frmMeisai.txtHacchuryo.focus();
 				return false;}
 	}
+	parent.fraCommand.document.imgKoushin.setAttribute("disabled", true);
 	return true;
 }
 
