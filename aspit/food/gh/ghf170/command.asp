@@ -29,41 +29,46 @@ Dim apTitleNm
 <script Language="JavaScript">
 <!--
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function imgKensaku1(){
-	if (imgKensaku.disabled==false){
+    if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/kensakukaishi_on.gif";}
 }
 function imgKensaku2(){
-	if (imgKensaku.disabled==false){
+    if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/kensakukaishi.gif";}
 }
 function imgKoushinzumiKensaku1() {
-	if(imgKoushinzumiKensaku.disabled == false) {
+    if (afIsEnabled(document.imgKoushinzumiKensaku)) {
 		document.imgKoushinzumiKensaku.src = "../images/hacchuzumi_on.gif";
 //		document.imgKoushinzumiKensaku.src = "../images/koushinzumi_on.gif";
 	}
 }
 function imgKoushinzumiKensaku2() {
-	if(imgKoushinzumiKensaku.disabled == false) {
+    if (afIsEnabled(document.imgKoushinzumiKensaku)) {
 		document.imgKoushinzumiKensaku.src = "../images/hacchuzumi.gif";
 //		document.imgKoushinzumiKensaku.src = "../images/koushinzumi.gif";
 	}
 }
 function imgHacchuzumiKensaku1(){
-	if (imgHacchuzumiKensaku.disabled==false){
+    if (afIsEnabled(document.imgHacchuzumiKensaku)) {
 		document.imgHacchuzumiKensaku.src="../images/hacchuzumi_on.gif";}
 }
 function imgHacchuzumiKensaku2(){
-	if (imgHacchuzumiKensaku.disabled==false){
+    if (afIsEnabled(document.imgHacchuzumiKensaku)) {
 		document.imgHacchuzumiKensaku.src="../images/hacchuzumi.gif";}
 }
 function imgKoushin1(){
-	if (imgKoushin.disabled==false){
+    if (afIsEnabled(document.imgKoushin)) {
 		document.imgKoushin.src="../images/koushin_on.gif";}
 }
 function imgKoushin2(){
-	if (imgKoushin.disabled==false){
+    if (afIsEnabled(document.imgKoushin)) {
 		document.imgKoushin.src="../images/koushin.gif";}
 }
 function imgJokyoichiran1(){
@@ -201,27 +206,27 @@ function KensakuKaishi(xWhich)
 			return false;
 		}
 	}
-	document.imgKensaku.disabled=true;
+	document.imgKensaku.setAttribute("disabled", true);
 	document.imgKensaku.src="../images/kensakukaishi_disable.gif";
-	document.imgKoushinzumiKensaku.disabled=true;
+	document.imgKoushinzumiKensaku.setAttribute("disabled", true);
 	document.imgKoushinzumiKensaku.src="../images/hacchuzumi_disable.gif";
 //	document.imgKoushinzumiKensaku.src="../images/koushinzumi_disable.gif";
-	document.imgHacchuzumiKensaku.disabled=true;
+	document.imgHacchuzumiKensaku.setAttribute("disabled", true);
 	document.imgHacchuzumiKensaku.src="../images/hacchuzumi_disable.gif";
-	document.imgKoushin.disabled=true;
+	document.imgKoushin.setAttribute("disabled", true);
 	document.imgKoushin.src="../images/koushin_disable.gif";
 }
 //データ更新開始
 function KoushinKaishi()
 {
-	document.imgKensaku.disabled=true;
+	document.imgKensaku.setAttribute("disabled", true);
 	document.imgKensaku.src="../images/kensakukaishi_disable.gif";
-	document.imgKoushinzumiKensaku.disabled=true;
+	document.imgKoushinzumiKensaku.setAttribute("disabled", true);
 	document.imgKoushinzumiKensaku.src="../images/hacchuzumi_disable.gif";
 //	document.imgKoushinzumiKensaku.src="../images/koushinzumi_disable.gif";
-	document.imgHacchuzumiKensaku.disabled=true;
+	document.imgHacchuzumiKensaku.setAttribute("disabled", true);
 	document.imgHacchuzumiKensaku.src="../images/hacchuzumi_disable.gif";
-	document.imgKoushin.disabled=true;
+	document.imgKoushin.setAttribute("disabled", true);
 	document.imgKoushin.src="../images/koushin_disable.gif";
 	parent.fraTitle.idInputJoken.innerHTML = "";
 	parent.fraTitle.frmKensaku.hidUpdFlg.value=0;
