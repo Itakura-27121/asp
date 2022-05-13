@@ -77,8 +77,6 @@ function afKoushinOnclick(){
             parent.fraMeisai.frmMeisai.hidPhase.value=9;
             parent.fraMeisai.frmMeisai.submit();
         }
-    }else{
-        return false;
     }
 }
 
