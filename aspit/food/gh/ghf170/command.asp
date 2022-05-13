@@ -14,6 +14,7 @@
 '*  備考　　　　　:
 '*  更新履歴		 : 2004/03/17 Ver 001 版数を001とする  by 山村
 '*  更新履歴      : 2007/08/08 Rev 7.8.8 発注済検索機能変更対応 by 安倍
+'*                : Rev 22.5.11 【保守対応】V2A9-374_卸在庫の画面遷移について(help-7811)  by 川上
 '************************************************************************
 Dim apTitleNm
 
@@ -181,15 +182,19 @@ function KensakuKaishi(xWhich)
 			parent.fraKensaku.document.frmKensaku.hidWkTime.value="";
 			parent.fraKensaku.document.frmKensaku.hidUpdFlg.value=0
 		}
-		//待ち画面ウインドウ表示
-		showModelessDialog("../wait.asp",window,"status:no;dialogWidth:600px;dialogHeight:40px;help:no;scroll:no;edge:sunken;unadorned:yes;");
+	    //待ち画面ウインドウ表示
+		var xTop = window.screenY + ((window.outerHeight - 50) / 2);
+		var xLeft = window.screenX + ((window.outerWidth - 600) / 2);
+		window.open("../wait.asp", "", "width=600,height=50,top=" + xTop + ",left=" + xLeft);
 		parent.fraKensaku.document.frmKensaku.submit();
 	}else{
 		if (parent.fraList.ChkKoushin()){
 			parent.fraList.document.frmKoushin.hidPhase.value=3;
 			parent.fraList.document.frmKoushin.action="meisai.asp";
-			//待ち画面ウインドウ表示
-			showModelessDialog("../wait.asp",window,"status:no;dialogWidth:600px;dialogHeight:40px;help:no;scroll:no;edge:sunken;unadorned:yes;");
+		    //待ち画面ウインドウ表示
+			var xTop = window.screenY + ((window.outerHeight - 50) / 2);
+			var xLeft = window.screenX + ((window.outerWidth - 600) / 2);
+			window.open("../wait.asp", "", "width=600,height=50,top=" + xTop + ",left=" + xLeft);
 			parent.fraList.document.frmKoushin.submit();}
 		else{
 			return false;
@@ -231,6 +236,11 @@ function AskNoKoushin()
 		}
 	}
 	return true;
+}
+//TODO待ち画面ウィンドウ閉じる
+function asWinClose() {
+    console.log("test");
+    window.close();
 }
 history.forward();	//ブラウザの戻るボタンを無効化
 //-->
