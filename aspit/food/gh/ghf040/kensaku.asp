@@ -51,6 +51,8 @@ function afShokuzaiChk(){
 		    frmKensaku.submit();
         
 	    }
+    }else{
+        return false;
     }
 
 }

@@ -70,6 +70,19 @@ function afAskEnd(){
 	return true;
 }
 
+//更新押下時の処理
+function afKoushinOnclick(){
+    if (parent.fraCommand.afIsEnabled(parent.fraCommand.document.imgKoushin)){
+        if (parent.fraMeisai.ChkKoushin()){
+            parent.fraMeisai.frmMeisai.hidPhase.value=9;
+            parent.fraMeisai.frmMeisai.submit();
+        }
+    }else{
+        return false;
+    }
+}
+
+
 //-->
 </script>
 </head>
@@ -89,7 +102,7 @@ function afAskEnd(){
 		<tr><td align="center" NOWRAP>
 		<a href="#" target="_self" onMouseOver="imgKoushin1()" onMouseOut="imgKoushin2()">
 		<img SRC="../images/koushin_disable.gif" name="imgKoushin" alt="更新" disabled
-		onclick="if (parent.fraMeisai.ChkKoushin()){parent.fraMeisai.frmMeisai.hidPhase.value=9;parent.fraMeisai.frmMeisai.submit();}" border="0" WIDTH="90" HEIGHT="18"></a></td>
+		onclick="afKoushinOnclick();" border="0" WIDTH="90" HEIGHT="18"></a></td>
 		</tr>
 		<!--ﾒﾆｭｰに戻るボタン(使用可)-->
 		<tr><td align="center" NOWRAP>

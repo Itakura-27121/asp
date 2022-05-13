@@ -406,8 +406,6 @@ Dim xOnload
 //更新前チェック
 function ChkKoushin()
 {	
-    if (parent.fraCommand.afIsEnabled(parent.fraCommand.document.imgKensaku)==true){
-
         var idx;
         if (frmMeisai.txtHacchuryo.length>1){
             for (idx=0; idx<frmMeisai.txtHacchuryo.length; idx++){
@@ -435,8 +433,6 @@ function ChkKoushin()
         }
         parent.fraCommand.document.imgKoushin.setAttribute("disabled", true);
         return true;
-    }
-    return false;
 }
 
 function ajSetKei(){
