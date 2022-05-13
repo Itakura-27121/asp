@@ -14,6 +14,7 @@
 '*  更新履歴　　　: 2001/01/17 Ver 001 版数を001とする  by 大谷
 '*  更新履歴　　　: 2001/04/17 Ver 002 METAﾀｸﾞの位置変更  by 林田
 '*  更新履歴　　　: 2005/07/21 Rev 5.7.21 科目指定対応,表示順,表示件数  by 山村
+'*                : Rev 22.5.11 【保守対応】V2A9-374_卸在庫の画面遷移について(help-7811)  by 川上
 '************************************************************************
 %>
 
@@ -30,26 +31,30 @@ history.forward();
 
 //食材の未選択チェック
 function afShokuzaiChk(){
+    if (parent.fraCommand.afIsEnabled(parent.fraCommand.document.imgKensaku)){
+	    if (parent.fraKensaku.document.frmKensaku.hidShokuzaiCd.value == "") {
+		    alert("食材を選択してください");
+		    return false;
+	    }else{
+		    //日付の妥当性チェック
+		    <% csChkDate "document.frmKensaku.Taisho_Year","document.frmKensaku.Taisho_Month","document.frmKensaku.Taisho_Day" %>
+		    frmKensaku.hidKamokuNm.value=frmKensaku.selKamoku[frmKensaku.selKamoku.selectedIndex].text;
+		    if (frmKensaku.selKamoku.value!=0){
+			    if (confirm("科目 【" + frmKensaku.hidKamokuNm.value + "】 が指定されていますが、よろしいですか？")==false){
+				    return false;
+			    }
+		    }	
+		    parent.fraCommand.imgKensaku.src="../images/kensakukaishi_disable.gif";
+		    parent.fraCommand.imgKoushin.src="../images/koushin_disable.gif";
+		    parent.fraCommand.document.imgKensaku.setAttribute("disabled", true);
+		    parent.fraCommand.document.imgKoushin.setAttribute("disabled", true);
+		    frmKensaku.submit();
+        
+	    }
+    }else{
+        return false;
+    }
 
-	if (parent.fraKensaku.document.frmKensaku.hidShokuzaiCd.value == "") {
-		alert("食材を選択してください");
-		return false;
-	}else{
-		//日付の妥当性チェック
-		<% csChkDate "document.frmKensaku.Taisho_Year","document.frmKensaku.Taisho_Month","document.frmKensaku.Taisho_Day" %>
-		frmKensaku.hidKamokuNm.value=frmKensaku.selKamoku[frmKensaku.selKamoku.selectedIndex].text;
-		if (frmKensaku.selKamoku.value!=0){
-			if (confirm("科目 【" + frmKensaku.hidKamokuNm.value + "】 が指定されていますが、よろしいですか？")==false){
-				return false;
-			}
-		}	
-		parent.fraCommand.imgKensaku.src="../images/kensakukaishi_disable.gif";
-		parent.fraCommand.imgKoushin.src="../images/koushin_disable.gif";
-		parent.fraCommand.imgKensaku.disabled=true;
-		parent.fraCommand.imgKoushin.disabled=true;
-		frmKensaku.submit();
-		
-	}
 }
 
 
@@ -57,7 +62,7 @@ function afShokuzaiChk(){
 function afGetYoubi()
 {
 	<% csGetDayname "document.frmKensaku.Taisho_Year","document.frmKensaku.Taisho_Month","document.frmKensaku.Taisho_Day","YoubiFrom" %>
-	return true;
+    return true;
 }
 
 
@@ -96,7 +101,7 @@ function asSetKensu()
 	var jchkNo
 	jchkNo = csGetCookie("DefaultKensu");
 	if (jchkNo==""){jchkNo=10}
-	frmKensaku.selKensu.value=jchkNo;	
+	frmKensaku.selKensu.value=jchkNo;
 }
 //-->
 
