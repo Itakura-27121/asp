@@ -98,6 +98,7 @@ function afAskEnd()
 	return true;
 }
 //検索開始
+var dialogWin;
 function KensakuKaishi(xWhich)
 {
 	if (parent.fraKensaku.frmKensaku.selKamoku.value!=0){
@@ -185,7 +186,7 @@ function KensakuKaishi(xWhich)
 	    //待ち画面ウインドウ表示
 		var xTop = window.screenY + ((window.outerHeight - 50) / 2);
 		var xLeft = window.screenX + ((window.outerWidth - 600) / 2);
-		window.open("../wait.asp", "", "width=600,height=50,top=" + xTop + ",left=" + xLeft);
+		dialogWin = window.open("../wait.asp", "", "width=600,height=50,top=" + xTop + ",left=" + xLeft);
 		parent.fraKensaku.document.frmKensaku.submit();
 	}else{
 		if (parent.fraList.ChkKoushin()){
@@ -194,7 +195,7 @@ function KensakuKaishi(xWhich)
 		    //待ち画面ウインドウ表示
 			var xTop = window.screenY + ((window.outerHeight - 50) / 2);
 			var xLeft = window.screenX + ((window.outerWidth - 600) / 2);
-			window.open("../wait.asp", "", "width=600,height=50,top=" + xTop + ",left=" + xLeft);
+			dialogWin = window.open("../wait.asp", "", "width=600,height=50,top=" + xTop + ",left=" + xLeft);
 			parent.fraList.document.frmKoushin.submit();}
 		else{
 			return false;
@@ -239,8 +240,9 @@ function AskNoKoushin()
 }
 //TODO待ち画面ウィンドウ閉じる
 function asWinClose() {
-    console.log("test");
-    window.close();
+    if (dialogWin && dialogWin.close) {
+        dialogWin.close();
+    }
 }
 history.forward();	//ブラウザの戻るボタンを無効化
 //-->
