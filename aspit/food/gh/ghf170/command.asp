@@ -106,6 +106,15 @@ function afAskEnd()
 var dialogWin;
 function KensakuKaishi(xWhich)
 {
+
+    if(xWhich == 0) {
+        if (afIsEnabled(document.imgKensaku)==false) {return false;}
+    }else if(xWhich == 1) {
+        if (afIsEnabled(document.imgHacchuzumiKensaku)==false) {return false;}
+    }else{
+        if (afIsEnabled(document.imgKoushinzumiKensaku)==false) {return false;}
+    }
+
 	if (parent.fraKensaku.frmKensaku.selKamoku.value!=0){
 		if (confirm("科目 【" + parent.fraKensaku.frmKensaku.selKamoku[parent.fraKensaku.frmKensaku.selKamoku.selectedIndex].text + "】 が指定されていますが、よろしいですか？")==false){
 			return false;
@@ -216,6 +225,14 @@ function KensakuKaishi(xWhich)
 	document.imgKoushin.setAttribute("disabled", true);
 	document.imgKoushin.src="../images/koushin_disable.gif";
 }
+
+//「更新」押下時処理
+function afKoushinOnclick(){
+    if (afIsEnabled(document.imgKoushin)) {
+        if(parent.fraList.ChkKoushin()){KoushinKaishi();}
+    }
+}
+
 //データ更新開始
 function KoushinKaishi()
 {
@@ -273,7 +290,7 @@ history.forward();	//ブラウザの戻るボタンを無効化
 	<!--更新ボタン(使用可)-->
 	<tr><td align="center" NOWRAP>
 		<a href="#" target="_self" onMouseOver="imgKoushin1()" onMouseOut="imgKoushin2()">
-		<img SRC="../images/koushin.gif" name="imgKoushin" alt="更新" onclick="if(parent.fraList.ChkKoushin()){KoushinKaishi();}" border="0" WIDTH="90" HEIGHT="18"></a></td></tr>
+		<img SRC="../images/koushin.gif" name="imgKoushin" alt="更新" onclick="afKoushinOnclick();" border="0" WIDTH="90" HEIGHT="18"></a></td></tr>
 <%
 	else
 %>
