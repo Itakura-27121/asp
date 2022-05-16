@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 22.2.18 default.asp -->
+<!-- Rev 22.5.13 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -19,6 +19,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 18.9.12 No.18_037 レスポンス改善(s-867) By 松尾
 '*              : Rev 21.10.26 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '*              : Rev 22.2.18  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
+'*              : Rev 22.5.13  V2A9-375 棚卸一覧表 企業単位と店舗単位の相違について（help-7817） by 鈴木
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tgr210/include_default.asp"-->

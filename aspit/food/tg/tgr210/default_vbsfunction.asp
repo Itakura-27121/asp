@@ -12,6 +12,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 18.2.22 No.17_082 未検品一覧、棚卸一覧表、棚卸記入表のタイムアウトエラー改善 (s-814) By 矢俣
 '*              : Rev 18.9.12 No.18_037 レスポンス改善(s-867) By 松尾
 '*              : Rev 22.2.18  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
+'*              : Rev 22.5.13  V2A9-375 棚卸一覧表 企業単位と店舗単位の相違について（help-7817） by 鈴木
 '************************************************************************
 
 Function afGetMessage(ByVal vErrorCode)
@@ -2856,9 +2857,11 @@ Function afUpdateWork_RowNumber()
 		xSql = xSql & "  , [SVG_棚卸一覧表2015].[中分類CD]"
 	End If
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[企業食材CD] "
+    xSql = xSql & "    , [SVG_棚卸一覧表2015].[規格] "
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[棚卸数] "
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[棚卸金額] "
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[変換倍率] "
+    xSql = xSql & "    , [SVG_棚卸一覧表2015].[棚卸単価] "
     xSql = xSql & "    , [SVG_棚卸一覧表2015].[単位CD] "
     xSql = xSql & "    ,ROW_NUMBER() OVER "
     xSql = xSql & "    ( PARTITION BY "
@@ -2896,9 +2899,11 @@ Function afUpdateWork_RowNumber()
 		xSql = xSql & "   AND TMP.[中分類CD] = [SVG_棚卸一覧表2015].[中分類CD]"
 	End If
     xSql = xSql & " AND TMP.[企業食材CD] = [SVG_棚卸一覧表2015].[企業食材CD]"
-    xSql = xSql & " AND TMP.[棚卸数]     = [SVG_棚卸一覧表2015].[棚卸数] "
+    xSql = xSql & " AND TMP.[規格] = [SVG_棚卸一覧表2015].[規格]"
+    xSql = xSql & " AND TMP.[棚卸数] = [SVG_棚卸一覧表2015].[棚卸数] "
     xSql = xSql & " AND TMP.[棚卸金額] = [SVG_棚卸一覧表2015].[棚卸金額]"
     xSql = xSql & " AND TMP.[変換倍率] = [SVG_棚卸一覧表2015].[変換倍率]"
+    xSql = xSql & " AND TMP.[棚卸単価] = [SVG_棚卸一覧表2015].[棚卸単価]"
     xSql = xSql & " AND TMP.[単位CD] = [SVG_棚卸一覧表2015].[単位CD]"
 
 	Call csMonitorLog("default_vbsfunction.asp", "  afUpdateWork_RowNumber( IN)")
