@@ -6,6 +6,7 @@
 '*  更新履歴    : 2004/03/16 新規登録 by 山村
 '*              : 2007/06/26 Rev7.6.26 ログ出力追加 by 安倍
 '*              : Rev 12.6.14 発注ログ出力機能追加 by 鈴木
+'*              : Rev 22.5.11 【保守対応】V2A9-374_卸在庫の画面遷移について(help-7811)  by 川上
 '************************************************************************
 
 '共通変数宣言
@@ -700,7 +701,7 @@ case 5
 case 9
 '表示データ無し
 %>
-<body OnLoad="CommandRedrawKoushinOK();idStatus.innerText=''">
+<body OnLoad="CommandRedrawKoushinOK();idStatus.innerText='';parent.fraCommand.asWinClose();">
 	<table BORDER="0" CELLSPACING="0" CELLPADDING="0" align="center" height="90%" width="100%">
 	<tr align="center"><td NOWRAP align="center">
 	<font color="red"><strong>検索データはありませんでした</strong></font>

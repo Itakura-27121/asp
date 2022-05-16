@@ -14,6 +14,7 @@
 '*  備考　　　　　:
 '*  更新履歴		 : 2004/03/17 Ver 001 版数を001とする  by 山村
 '*  更新履歴      : 2007/08/08 Rev 7.8.8 発注済検索機能変更対応 by 安倍
+'*                : Rev 22.5.11 【保守対応】V2A9-374_卸在庫の画面遷移について(help-7811)  by 川上
 '************************************************************************
 Dim apTitleNm
 
@@ -28,41 +29,46 @@ Dim apTitleNm
 <script Language="JavaScript">
 <!--
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //コマンドボタン動作処理
 function imgKensaku1(){
-	if (imgKensaku.disabled==false){
+    if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/kensakukaishi_on.gif";}
 }
 function imgKensaku2(){
-	if (imgKensaku.disabled==false){
+    if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/kensakukaishi.gif";}
 }
 function imgKoushinzumiKensaku1() {
-	if(imgKoushinzumiKensaku.disabled == false) {
+    if (afIsEnabled(document.imgKoushinzumiKensaku)) {
 		document.imgKoushinzumiKensaku.src = "../images/hacchuzumi_on.gif";
 //		document.imgKoushinzumiKensaku.src = "../images/koushinzumi_on.gif";
 	}
 }
 function imgKoushinzumiKensaku2() {
-	if(imgKoushinzumiKensaku.disabled == false) {
+    if (afIsEnabled(document.imgKoushinzumiKensaku)) {
 		document.imgKoushinzumiKensaku.src = "../images/hacchuzumi.gif";
 //		document.imgKoushinzumiKensaku.src = "../images/koushinzumi.gif";
 	}
 }
 function imgHacchuzumiKensaku1(){
-	if (imgHacchuzumiKensaku.disabled==false){
+    if (afIsEnabled(document.imgHacchuzumiKensaku)) {
 		document.imgHacchuzumiKensaku.src="../images/hacchuzumi_on.gif";}
 }
 function imgHacchuzumiKensaku2(){
-	if (imgHacchuzumiKensaku.disabled==false){
+    if (afIsEnabled(document.imgHacchuzumiKensaku)) {
 		document.imgHacchuzumiKensaku.src="../images/hacchuzumi.gif";}
 }
 function imgKoushin1(){
-	if (imgKoushin.disabled==false){
+    if (afIsEnabled(document.imgKoushin)) {
 		document.imgKoushin.src="../images/koushin_on.gif";}
 }
 function imgKoushin2(){
-	if (imgKoushin.disabled==false){
+    if (afIsEnabled(document.imgKoushin)) {
 		document.imgKoushin.src="../images/koushin.gif";}
 }
 function imgJokyoichiran1(){
@@ -97,8 +103,18 @@ function afAskEnd()
 	return true;
 }
 //検索開始
+var dialogWin;
 function KensakuKaishi(xWhich)
 {
+
+    if(xWhich == 0) {
+        if (afIsEnabled(document.imgKensaku)==false) {return false;}
+    }else if(xWhich == 1) {
+        if (afIsEnabled(document.imgHacchuzumiKensaku)==false) {return false;}
+    }else{
+        if (afIsEnabled(document.imgKoushinzumiKensaku)==false) {return false;}
+    }
+
 	if (parent.fraKensaku.frmKensaku.selKamoku.value!=0){
 		if (confirm("科目 【" + parent.fraKensaku.frmKensaku.selKamoku[parent.fraKensaku.frmKensaku.selKamoku.selectedIndex].text + "】 が指定されていますが、よろしいですか？")==false){
 			return false;
@@ -181,41 +197,53 @@ function KensakuKaishi(xWhich)
 			parent.fraKensaku.document.frmKensaku.hidWkTime.value="";
 			parent.fraKensaku.document.frmKensaku.hidUpdFlg.value=0
 		}
-		//待ち画面ウインドウ表示
-		showModelessDialog("../wait.asp",window,"status:no;dialogWidth:600px;dialogHeight:40px;help:no;scroll:no;edge:sunken;unadorned:yes;");
+	    //待ち画面ウインドウ表示
+		var xTop = window.screenY + ((window.outerHeight - 50) / 2);
+		var xLeft = window.screenX + ((window.outerWidth - 600) / 2);
+		dialogWin = window.open("../wait.asp", "", "width=600,height=50,top=" + xTop + ",left=" + xLeft);
 		parent.fraKensaku.document.frmKensaku.submit();
 	}else{
 		if (parent.fraList.ChkKoushin()){
 			parent.fraList.document.frmKoushin.hidPhase.value=3;
 			parent.fraList.document.frmKoushin.action="meisai.asp";
-			//待ち画面ウインドウ表示
-			showModelessDialog("../wait.asp",window,"status:no;dialogWidth:600px;dialogHeight:40px;help:no;scroll:no;edge:sunken;unadorned:yes;");
+		    //待ち画面ウインドウ表示
+			var xTop = window.screenY + ((window.outerHeight - 50) / 2);
+			var xLeft = window.screenX + ((window.outerWidth - 600) / 2);
+			dialogWin = window.open("../wait.asp", "", "width=600,height=50,top=" + xTop + ",left=" + xLeft);
 			parent.fraList.document.frmKoushin.submit();}
 		else{
 			return false;
 		}
 	}
-	document.imgKensaku.disabled=true;
+	document.imgKensaku.setAttribute("disabled", true);
 	document.imgKensaku.src="../images/kensakukaishi_disable.gif";
-	document.imgKoushinzumiKensaku.disabled=true;
+	document.imgKoushinzumiKensaku.setAttribute("disabled", true);
 	document.imgKoushinzumiKensaku.src="../images/hacchuzumi_disable.gif";
 //	document.imgKoushinzumiKensaku.src="../images/koushinzumi_disable.gif";
-	document.imgHacchuzumiKensaku.disabled=true;
+	document.imgHacchuzumiKensaku.setAttribute("disabled", true);
 	document.imgHacchuzumiKensaku.src="../images/hacchuzumi_disable.gif";
-	document.imgKoushin.disabled=true;
+	document.imgKoushin.setAttribute("disabled", true);
 	document.imgKoushin.src="../images/koushin_disable.gif";
 }
+
+//「更新」押下時処理
+function afKoushinOnclick(){
+    if (afIsEnabled(document.imgKoushin)) {
+        if(parent.fraList.ChkKoushin()){KoushinKaishi();}
+    }
+}
+
 //データ更新開始
 function KoushinKaishi()
 {
-	document.imgKensaku.disabled=true;
+	document.imgKensaku.setAttribute("disabled", true);
 	document.imgKensaku.src="../images/kensakukaishi_disable.gif";
-	document.imgKoushinzumiKensaku.disabled=true;
+	document.imgKoushinzumiKensaku.setAttribute("disabled", true);
 	document.imgKoushinzumiKensaku.src="../images/hacchuzumi_disable.gif";
 //	document.imgKoushinzumiKensaku.src="../images/koushinzumi_disable.gif";
-	document.imgHacchuzumiKensaku.disabled=true;
+	document.imgHacchuzumiKensaku.setAttribute("disabled", true);
 	document.imgHacchuzumiKensaku.src="../images/hacchuzumi_disable.gif";
-	document.imgKoushin.disabled=true;
+	document.imgKoushin.setAttribute("disabled", true);
 	document.imgKoushin.src="../images/koushin_disable.gif";
 	parent.fraTitle.idInputJoken.innerHTML = "";
 	parent.fraTitle.frmKensaku.hidUpdFlg.value=0;
@@ -231,6 +259,12 @@ function AskNoKoushin()
 		}
 	}
 	return true;
+}
+//TODO待ち画面ウィンドウ閉じる
+function asWinClose() {
+    if (dialogWin && dialogWin.close) {
+        dialogWin.close();
+    }
 }
 history.forward();	//ブラウザの戻るボタンを無効化
 //-->
@@ -256,7 +290,7 @@ history.forward();	//ブラウザの戻るボタンを無効化
 	<!--更新ボタン(使用可)-->
 	<tr><td align="center" NOWRAP>
 		<a href="#" target="_self" onMouseOver="imgKoushin1()" onMouseOut="imgKoushin2()">
-		<img SRC="../images/koushin.gif" name="imgKoushin" alt="更新" onclick="if(parent.fraList.ChkKoushin()){KoushinKaishi();}" border="0" WIDTH="90" HEIGHT="18"></a></td></tr>
+		<img SRC="../images/koushin.gif" name="imgKoushin" alt="更新" onclick="afKoushinOnclick();" border="0" WIDTH="90" HEIGHT="18"></a></td></tr>
 <%
 	else
 %>

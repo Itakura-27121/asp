@@ -20,6 +20,7 @@
 '*  更新履歴    : 2004/03/10 Ver 001 版数を001とする  by 山村
 '*              : 2007/06/26 Rev7.6.26 ログ出力追加 by 安倍
 '*              : Rev 12.6.14 発注ログ出力機能追加 by 鈴木
+'*              : Rev 22.5.11 【保守対応】V2A9-374_卸在庫の画面遷移について(help-7811)  by 川上
 '************************************************************************
 %><html>
 <head>
@@ -367,7 +368,7 @@ function ajDisable(bMode)
 </script>
 </head>
 
-<body OnLoad="idStatus.innerText='';CommandRedrawKoushinOK();document.frmKoushin.txtHacchuryo0.focus();setWkTime();">
+<body OnLoad="idStatus.innerText='';CommandRedrawKoushinOK();document.frmKoushin.txtHacchuryo0.focus();setWkTime();parent.fraCommand.asWinClose();">
 	<div id="Layer_Top" style="position:absolute; width:100%; height:25px; z-index:2;top: 0px;left:3px;">
 	<form action="javascript:void(0);" method="post" name="frmKoushin" target="_self">
 	<table WIDTH="98%" ALIGN="left" height="<%=xHeight%>" BORDER="0" CELLSPACING="0" CELLPADDING="0" background="../../common/images/gh.gif">
