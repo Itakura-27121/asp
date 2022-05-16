@@ -18,6 +18,7 @@
 '*  ”õl		:
 '*  XV—š—ð	: 2010/10/05 Rev 10.10.5 ”Å”‚ð001‚Æ‚·‚é by “yˆä
 '*  XV—š—ð    : 2011/06/15 Rev 11.6.15 CKÝŒÉ‘Î‰ž  by _“c
+'*              : Rev 22.5.11 y•ÛŽç‘Î‰žzV2A9-374_‰µÝŒÉ‚Ì‰æ–Ê‘JˆÚ‚É‚Â‚¢‚Ä(help-7811)  by ìã
 '************************************************************************
 %>
 <html>
@@ -811,9 +812,9 @@ next
 
 <script language="javascript">
 <!--
-	parent.fraCommand.document.imgKensaku.disabled=false;
+	parent.fraCommand.document.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.document.imgKensaku.src="../images/kensakukaishi.gif";
-	parent.fraCommand.document.imgModoru.disabled=false;
+	parent.fraCommand.document.imgModoru.removeAttribute("disabled");
 	parent.fraCommand.document.imgModoru.src="../images/playback.gif";
 //-->
 </script>
@@ -887,9 +888,9 @@ Dim apstrMsg
 
 <script language="javascript">
 <!--
-	parent.fraCommand.document.imgKensaku.disabled=false;
+	parent.fraCommand.document.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.document.imgKensaku.src="../images/kensakukaishi.gif";
-	parent.fraCommand.document.imgModoru.disabled=false;
+	parent.fraCommand.document.imgModoru.removeAttribute("disabled");
 	parent.fraCommand.document.imgModoru.src="../images/playback.gif";
 //-->
 </script>

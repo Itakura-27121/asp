@@ -14,6 +14,7 @@
 '*  備考　　　　	:
 '*  更新履歴		: 2010/10/05 Rev 10.10.5 版数を001とする  by 土井
 '*  更新履歴		: 2011/06/15 Rev 11.6.15 CK在庫対応  by 神田
+'*                  : Rev 22.5.11 【保守対応】V2A9-374_卸在庫の画面遷移について(help-7811)  by 川上
 '************************************************************************
 %>
 <html>
@@ -114,9 +115,9 @@ function asjSetCookie()
 function asSetDisabled(intKubun)
 {
 	if (intKubun == 0) {
-		document.frmKensaku.selNyusyukkoKubun.disabled = false;
+		document.frmKensaku.selNyusyukkoKubun.removeAttribute("disabled");
 	} else {
-		document.frmKensaku.selNyusyukkoKubun.disabled = true;	
+		document.frmKensaku.selNyusyukkoKubun.setAttribute("disabled", true);
 	}
 }
 
