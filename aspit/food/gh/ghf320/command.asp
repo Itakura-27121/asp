@@ -206,7 +206,7 @@ function afDisable()
 //	imgModoru.setAttribute("disabled", true);
 }
 
-//「検索」押下時の処理
+//「検索」押下時の連打対応
 function afKensakuOnclick(intKubun){
     if (afIsEnabled(document.imgKensaku)) {
         if(parent.fraKensaku.afInputChk()){afKensaku(intKubun);}

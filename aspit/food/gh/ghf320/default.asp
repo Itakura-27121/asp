@@ -36,6 +36,48 @@
 </script>
 <title>在庫照会</title>
 </head>
+<style>
+#containerTitle {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: calc(100% - 774px);
+	height: 300px;
+    overflow: hidden;
+}
+#containerKensaku {
+	position: absolute;
+	top: 0;
+	right: 122px;
+	width: 650px;
+	height: 300px;
+    overflow: hidden;
+}
+#containerCommand {
+	position: absolute;
+	top: 0;
+	right: 0;
+	width: 120px;
+	height: 300px;
+    overflow: hidden;
+}
+#containerMeisai {
+	position: absolute;
+	bottom: 0;
+    left: 0;
+	width: calc(100% - 2px);
+	height: calc(100% - 302px);
+    overflow: hidden;
+}
+iframe {
+    position:relative;
+	border-left: 1px solid gray;
+	border-right: 1px solid gray;
+	height: 100%;
+	width: 100%;
+    overflow: hidden;
+}
+</style>
 
 <%
 	Dim xPrm	'引継ぎﾊﾟﾗﾒｰﾀｰ
@@ -70,18 +112,34 @@ if Request("hidDefaultHyojiFlg") = "" then
 		xRow = "235px"
 	End If
 	%>
-	<frameset cols="*" frameborder="YES" border="1" framespacing="1" rows="<%= xRow %>,*">
-		<frameset rows="*" frameborder="YES" border="1" framespacing="1" cols="*,635px,120px">
-			<!--タイトル部分のファイル指定(上右)-->
-			<frame name="fraTitle" scrolling="no" src="title.asp" marginheight=5px marginwidth=5px>
-			<!--検索部分のファイル指定(上中)-->
-			<frame name="fraKensaku" scrolling="no" src="kensaku.asp" marginheight=5px marginwidth=5px>
-			<!--コマンドボタン部分のファイル指定(上左)-->
-			<frame name="fraCommand" scrolling="no" src="command.asp" marginheight=5px marginwidth=5px>
-		</frameset>
-		<!--入力部分のファイル指定(下)-->
-		<frame name="fraMeisai" scrolling="auto" src="../null_zaiko.asp" marginheight=15px marginwidth=5px>
-	</frameset>
+<!--元々の	<frameset cols="*" frameborder="YES" border="1" framespacing="1" rows="<%= xRow %>,*">
+<!--      		<frameset rows="*" frameborder="YES" border="1" framespacing="1" cols="*,635px,120px">
+<!--      			<!--タイトル部分のファイル指定(上右)-->
+<!--    			<frame name="fraTitle" scrolling="no" src="title.asp" marginheight=5px marginwidth=5px>
+<!--      			<!--検索部分のファイル指定(上中)-->
+<!--	    		<frame name="fraKensaku" scrolling="no" src="kensaku.asp" marginheight=5px marginwidth=5px>
+<!--	    		<!--コマンドボタン部分のファイル指定(上左)-->
+<!--	       		<frame name="fraCommand" scrolling="no" src="command.asp" marginheight=5px marginwidth=5px>
+<!--	    	</frameset>
+<!--	    	<!--入力部分のファイル指定(下)-->
+<!--	    	<frame name="fraMeisai" scrolling="auto" src="../null_zaiko.asp" marginheight=15px marginwidth=5px>
+<!--	    </frameset>-->
+    <div id="containerTitle">
+        <!--タイトル部分のファイル指定(上右)-->
+        <iframe name="fraTitle" src="title.asp"></iframe>
+    </div>
+    <div id="containerKensaku">
+        <!--検索部分のファイル指定(上中)-->
+        <iframe name="fraKensaku" src="kensaku.asp"></iframe>
+    </div>
+    <div id="containerCommand">
+        <!--コマンドボタン部分のファイル指定(上左)-->
+        <iframe name="fraCommand" src="command.asp"></iframe>
+    </div>
+    <div id="containerMeisai">
+        <!--入力部分のファイル指定(下)-->
+        <iframe name="fraMeisai" src="../null_zaiko.asp"></iframe>
+    </div>
 
 <%
 '在庫照会入出庫明細画面初期表示時（在庫照会画面からの遷移）
