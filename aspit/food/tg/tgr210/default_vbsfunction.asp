@@ -2857,7 +2857,6 @@ Function afUpdateWork_RowNumber()
 		xSql = xSql & "  , [SVG_’I‰µˆê——•\2015].[’†•ª—ÞCD]"
 	End If
     xSql = xSql & "    , [SVG_’I‰µˆê——•\2015].[Šé‹ÆHÞCD] "
-    xSql = xSql & "    , [SVG_’I‰µˆê——•\2015].[‹KŠi] "
     xSql = xSql & "    , [SVG_’I‰µˆê——•\2015].[’I‰µ”] "
     xSql = xSql & "    , [SVG_’I‰µˆê——•\2015].[’I‰µ‹àŠz] "
     xSql = xSql & "    , [SVG_’I‰µˆê——•\2015].[•ÏŠ·”{—¦] "
@@ -2899,7 +2898,6 @@ Function afUpdateWork_RowNumber()
 		xSql = xSql & "   AND TMP.[’†•ª—ÞCD] = [SVG_’I‰µˆê——•\2015].[’†•ª—ÞCD]"
 	End If
     xSql = xSql & " AND TMP.[Šé‹ÆHÞCD] = [SVG_’I‰µˆê——•\2015].[Šé‹ÆHÞCD]"
-    xSql = xSql & " AND TMP.[‹KŠi] = [SVG_’I‰µˆê——•\2015].[‹KŠi]"
     xSql = xSql & " AND TMP.[’I‰µ”] = [SVG_’I‰µˆê——•\2015].[’I‰µ”] "
     xSql = xSql & " AND TMP.[’I‰µ‹àŠz] = [SVG_’I‰µˆê——•\2015].[’I‰µ‹àŠz]"
     xSql = xSql & " AND TMP.[•ÏŠ·”{—¦] = [SVG_’I‰µˆê——•\2015].[•ÏŠ·”{—¦]"
