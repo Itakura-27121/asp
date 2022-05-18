@@ -67,10 +67,10 @@ function afSend_Kubun(apKubun)
 	document.frmSearch.radKubun.value = apKubun;
 	//食材別選択時、配送部門毎店舗毎は選択不可
 	if(apKubun==0){
-		document.frmSearch.radPage(1).removeAttribute("disabled");
+		document.frmSearch.radPage[1].removeAttribute("disabled");
 	}else{
-		document.frmSearch.radPage(0).checked = true;
-		document.frmSearch.radPage(1).setAttribute("disabled", true);
+		document.frmSearch.radPage[0].checked = true;
+		document.frmSearch.radPage[1].setAttribute("disabled", true);
 	}
 }
 //選択した改ページ区分のデータを取得
@@ -128,10 +128,10 @@ function asjGetCookie()
 	frmSearch.radKubun[xradKubun].checked = true
 	
 	if(xradKubun==0){
-		document.frmSearch.radPage(1).removeAttribute("disabled");
+		document.frmSearch.radPage[1].removeAttribute("disabled");
 	}else{
-		document.frmSearch.radPage(0).checked = true;
-		document.frmSearch.radPage(1).setAttribute("disabled", true);
+		document.frmSearch.radPage[0].checked = true;
+		document.frmSearch.radPage[1].setAttribute("disabled", true);
 	}
 	
 	// 改ページ
