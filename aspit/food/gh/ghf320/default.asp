@@ -36,13 +36,23 @@
 </script>
 <title>在庫照会</title>
 </head>
+<%
+'縦幅の設定
+If Cstr(SESSION("wk_ComType")) <> CON_SIIRE Then
+	'本部・店舗ﾛｸﾞｲﾝ
+	xRow = "265px"
+Else
+	'仕入先ﾛｸﾞｲﾝ
+	xRow = "235px"
+End If
+%>
 <style>
 #containerTitle {
 	position: absolute;
 	top: 0;
 	left: 0;
 	width: calc(100% - 774px);
-	height: 300px;
+	height: <%= xRow %>;
     overflow: hidden;
 }
 #containerKensaku {
@@ -50,7 +60,7 @@
 	top: 0;
 	right: 122px;
 	width: 650px;
-	height: 300px;
+	height: <%= xRow %>;
     overflow: hidden;
 }
 #containerCommand {
@@ -58,7 +68,7 @@
 	top: 0;
 	right: 0;
 	width: 120px;
-	height: 300px;
+	height: <%= xRow %>;
     overflow: hidden;
 }
 #containerMeisai {
@@ -66,8 +76,11 @@
 	bottom: 0;
     left: 0;
 	width: calc(100% - 2px);
-	height: calc(100% - 302px);
+	height: calc(100% - <%= xRow %>);
     overflow: hidden;
+}
+#fraNyushukkoParent {
+	height: 155px;
 }
 iframe {
     position:relative;
@@ -102,15 +115,6 @@ Sub asMain()
 <%
 '在庫照会画面初期表示時
 if Request("hidDefaultHyojiFlg") = "" then
-	
-	'縦幅の設定
-	If Cstr(SESSION("wk_ComType")) <> CON_SIIRE Then
-		'本部・店舗ﾛｸﾞｲﾝ
-		xRow = "265px"
-	Else
-		'仕入先ﾛｸﾞｲﾝ
-		xRow = "235px"
-	End If
 	%>
 <!--元々の	<frameset cols="*" frameborder="YES" border="1" framespacing="1" rows="<%= xRow %>,*">
 <!--      		<frameset rows="*" frameborder="YES" border="1" framespacing="1" cols="*,635px,120px">
@@ -124,21 +128,25 @@ if Request("hidDefaultHyojiFlg") = "" then
 <!--	    	<!--入力部分のファイル指定(下)-->
 <!--	    	<frame name="fraMeisai" scrolling="auto" src="../null_zaiko.asp" marginheight=15px marginwidth=5px>
 <!--	    </frameset>-->
-    <div id="containerTitle">
-        <!--タイトル部分のファイル指定(上右)-->
-        <iframe name="fraTitle" src="title.asp"></iframe>
-    </div>
-    <div id="containerKensaku">
-        <!--検索部分のファイル指定(上中)-->
-        <iframe name="fraKensaku" src="kensaku.asp"></iframe>
-    </div>
-    <div id="containerCommand">
-        <!--コマンドボタン部分のファイル指定(上左)-->
-        <iframe name="fraCommand" src="command.asp"></iframe>
-    </div>
-    <div id="containerMeisai">
-        <!--入力部分のファイル指定(下)-->
-        <iframe name="fraMeisai" src="../null_zaiko.asp"></iframe>
+    <div>
+        <div>
+            <div id="containerTitle">
+                <!--タイトル部分のファイル指定(上右)-->
+                <iframe name="fraTitle" src="title.asp"></iframe>
+            </div>
+            <div id="containerKensaku">
+                <!--検索部分のファイル指定(上中)-->
+                <iframe name="fraKensaku" src="kensaku.asp"></iframe>
+            </div>
+            <div id="containerCommand">
+                <!--コマンドボタン部分のファイル指定(上左)-->
+                <iframe name="fraCommand" src="command.asp"></iframe>
+            </div>
+        </div>
+        <div id="containerMeisai">
+            <!--入力部分のファイル指定(下)-->
+            <iframe name="fraMeisai" src="../null_zaiko.asp"></iframe>
+        </div>
     </div>
 
 <%
@@ -174,23 +182,42 @@ elseif Request("hidDefaultHyojiFlg") = "0" then
 		<input type="hidden" name="hidRcdNumber"       value="<%=Request("hidRcdNumber")%>">
 	</form>
 
-	<frameset cols="*" frameborder="YES" border="1" framespacing="1" rows="155px,*" id="fraNyushukkoParent"
-	 onload="frmDefault.submit();">
-		<frameset rows="*" frameborder="YES" border="1" framespacing="1" cols="*,595px,120px">
-			<!--タイトル部分のファイル指定(上右)-->
-			<frame name="fraTitle" scrolling="no" src="title.asp" marginheight=5px marginwidth=5px>
-			<!--検索部分のファイル指定(上中)-->
-			<frame name="fraKensaku" scrolling="no" src="../null_zaiko.asp" marginheight=5px marginwidth=5px>
-			<!--コマンドボタン部分のファイル指定(上左)-->
-			<!--<frame name="fraCommand" scrolling="no" src="command.asp?<%=xPrm%>&hidCommandHyojiFlg=0&hidKensakuFlg=1" marginheight=5px marginwidth=5px>-->
-			<frame name="fraCommand" scrolling="no" src="../null_zaiko.asp" marginheight=5px marginwidth=5px>
-		</frameset>
-		<!--入力部分のファイル指定(下)-->
-		<!--<frame name="fraMeisai" scrolling="aute" src="meisai_nyusyukko.asp?<%=xPrm%>" marginheight=15px marginwidth=5px>-->
-		<frame name="fraMeisai" scrolling="aute" src="../null_zaiko.asp" marginheight=15px marginwidth=5px>
-	</frameset>
-
-
+<!--	<frameset cols="*" frameborder="YES" border="1" framespacing="1" rows="155px,*" id="fraNyushukkoParent"
+<!--	 onload="frmDefault.submit();">
+<!--		<frameset rows="*" frameborder="YES" border="1" framespacing="1" cols="*,595px,120px">
+<!--			<!--タイトル部分のファイル指定(上右)-->
+<!--			<frame name="fraTitle" scrolling="no" src="title.asp" marginheight=5px marginwidth=5px>
+<!--			<!--検索部分のファイル指定(上中)-->
+<!--			<frame name="fraKensaku" scrolling="no" src="../null_zaiko.asp" marginheight=5px marginwidth=5px>
+<!--			<!--コマンドボタン部分のファイル指定(上左)-->
+<!--			<!--<frame name="fraCommand" scrolling="no" src="command.asp?<%=xPrm%>&hidCommandHyojiFlg=0&hidKensakuFlg=1" marginheight=5px marginwidth=5px>-->
+<!--			<frame name="fraCommand" scrolling="no" src="../null_zaiko.asp" marginheight=5px marginwidth=5px>
+<!--		</frameset>
+<!--		<!--入力部分のファイル指定(下)-->
+<!--		<!--<frame name="fraMeisai" scrolling="aute" src="meisai_nyusyukko.asp?<%=xPrm%>" marginheight=15px marginwidth=5px>-->
+<!--		<frame name="fraMeisai" scrolling="aute" src="../null_zaiko.asp" marginheight=15px marginwidth=5px>
+<!--	</frameset>
+-->
+    <div>
+        <div>
+            <div id="containerTitle">
+                <!--タイトル部分のファイル指定(上右)-->
+                <iframe name="fraTitle" src="title.asp"></iframe>
+            </div>
+            <div id="containerKensaku">
+                <!--検索部分のファイル指定(上中)-->
+                <iframe name="fraKensaku" src="../null_zaiko.asp"></iframe>
+            </div>
+            <div id="containerCommand">
+                <!--コマンドボタン部分のファイル指定(上左)-->
+                <iframe name="fraCommand" src="../null_zaiko.asp"></iframe>
+            </div>
+        </div>
+        <div id="containerMeisai">
+            <!--入力部分のファイル指定(下)-->
+            <iframe name="fraMeisai" src="../null_zaiko.asp"></iframe>
+        </div>
+    </div>
 	
 <%
 '在庫照会出荷情報明細画面初期表示時（在庫照会入出庫明細画面からの遷移）
@@ -256,15 +283,6 @@ elseif Request("hidDefaultHyojiFlg") = "1" then
 <%
 '在庫照会画面表示時（在庫照会入出庫明細画面からの戻り）
 elseif Request("hidDefaultHyojiFlg") = "10" then
-
-		'縦幅の設定
-		If Cstr(SESSION("wk_ComType")) <> CON_SIIRE Then
-			'本部・店舗ﾛｸﾞｲﾝ
-			xRow = "265px"
-		Else
-			'仕入先ﾛｸﾞｲﾝ
-			xRow = "235px"
-		End If
 	%>
 	<!--※URLに引数だと、項目に"&"が入っている場合があるため、hidden項目に変更※ Rev 11.6.15 -->
 	<form name="frmDefault" action="kensaku.asp?hidCookieFlg=1" target="fraKensaku" method="post" onsubmit="return false">
