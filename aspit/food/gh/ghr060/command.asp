@@ -8,6 +8,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/03/12 Ver 001 版数を001とする  by 田中
 '*                : 2010/03/25 Rev 10.3.25 帳票設定修正 by 田中
+'*                : Rev 22.5.11 【保守対応】V2A9-374_卸在庫の画面遷移について(help-7811)  by 川上
 '************************************************************************
 %>
 <%
@@ -26,21 +27,28 @@
 <!--
 
 //ブラウザの戻るボタンを無効化
-	history.forward();
+    history.forward();
+
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
 	
 //コマンドボタン動作処理
 function preview1(){
-	if (document.preview.disabled==false){
+    if (afIsEnabled(document.preview)) {
 		document.preview.src="../images/preview_on.gif";}
 }
 function preview2(){
-	if (document.preview.disabled==false){
+    if (afIsEnabled(document.preview)) {
 		document.preview.src="../images/preview.gif";}
 }function download1(){
-	if (download.disabled==false){document.download.src="../images/download_on.gif";}
+    if (afIsEnabled(document.download)) {
+        document.download.src="../images/download_on.gif";}
 }
 function download2(){
-	if (download.disabled==false){document.download.src="../images/download.gif";}
+    if (afIsEnabled(document.download)) {
+        document.download.src="../images/download.gif";}
 }
 function afMenuimg1()
 {
@@ -59,6 +67,19 @@ function afTopimg2()
 document.imgTop.src="../images/top.gif";
 }
 
+//「プレビュー」連打対応
+function afPreviewOnclick(){
+    if (afIsEnabled(document.preview)) {
+        if (afShiteiChk())if (parent.fraList.afSelect_TikuM()==true && parent.fraList.afSelect_TenpoM()==true){afPreview();}
+    }
+}
+//「ダウンロード」連打対応
+function afDownloadOnclick(){
+    if (afIsEnabled(document.download)) {
+        if (afShiteiChk())if (parent.fraList.afSelect_TikuM()==true && parent.fraList.afSelect_TenpoM()==true){afDownload();}
+    }
+}
+
 function afShiteiChk()
 {
 	//指定日妥当チェック
@@ -69,9 +90,9 @@ function afShiteiChk()
 }
 function afPreview()
 {
-	document.preview.disabled=true;
+	document.preview.setAttribute("disabled", true);
 	document.preview.src="../images/preview_disable.gif";
-	document.download.disabled=true;
+	document.download.setAttribute("disabled", true);
 	document.download.src="../images/download_disable.gif";
 	
 	parent.fraList.asjSetCookie();
@@ -110,14 +131,14 @@ function afAskEnd()
 			<!--プレビューボタン(使用可)-->
 			<td NOWRAP ALIGN="center"><a href="#" target="_self" onMouseOver="preview1()" onMouseOut="preview2()">
 			<img SRC="../images/preview.gif" name="preview" alt="プレビュー"
-			 onclick="if (afShiteiChk())if (parent.fraList.afSelect_TikuM()==true && parent.fraList.afSelect_TenpoM()==true){afPreview();}" border="0" WIDTH="90" HEIGHT="18"></td></a>
+			 onclick="afPreviewOnclick();" border="0" WIDTH="90" HEIGHT="18"></td></a>
 		</tr>
 		<!--ダウンロードボタン(使用可)-->
 		<tr>
 			<td NOWRAP ALIGN="center">
 			<a href="#" target="_self" onMouseOver="download1()" onMouseOut="download2()">
 			<img src="../images/download.gif" name="download" alt="ダウンロード"
-			 onclick="if (afShiteiChk())if (parent.fraList.afSelect_TikuM()==true && parent.fraList.afSelect_TenpoM()==true){afDownload();}" border="0" WIDTH="90" HEIGHT="18"></td></a>
+			 onclick="afDownloadOnclick();" border="0" WIDTH="90" HEIGHT="18"></td></a>
 		</tr>		
 		<tr>
 		    <!--ﾒﾆｭｰに戻るボタン(使用可)-->

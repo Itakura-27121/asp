@@ -12,6 +12,7 @@
 '*  　　　　		 : 2005/04/27 Ver 004 科目追加対応  by toho大森
 '*                   : 2010/03/25 Rev 10.3.25 閉店店舗非表示対応 by 田中
 '*                   : 2012/10/16 Rev 12.10.16 出力区分「食材別(店舗明細無)追加、CSVDL機能追加 by 酒匂
+'*                   : Rev 22.5.11 【保守対応】V2A9-374_卸在庫の画面遷移について(help-7811)  by 川上
 '************************************************************************
 %>
 <%
@@ -66,10 +67,10 @@ function afSend_Kubun(apKubun)
 	document.frmSearch.radKubun.value = apKubun;
 	//食材別選択時、配送部門毎店舗毎は選択不可
 	if(apKubun==0){
-		document.frmSearch.radPage(1).disabled = false;
+		document.frmSearch.radPage(1).removeAttribute("disabled");
 	}else{
 		document.frmSearch.radPage(0).checked = true;
-		document.frmSearch.radPage(1).disabled = true;
+		document.frmSearch.radPage(1).setAttribute("disabled", true);
 	}
 }
 //選択した改ページ区分のデータを取得
@@ -127,10 +128,10 @@ function asjGetCookie()
 	frmSearch.radKubun[xradKubun].checked = true
 	
 	if(xradKubun==0){
-		document.frmSearch.radPage(1).disabled = false;
+		document.frmSearch.radPage(1).removeAttribute("disabled");
 	}else{
 		document.frmSearch.radPage(0).checked = true;
-		document.frmSearch.radPage(1).disabled = true;
+		document.frmSearch.radPage(1).setAttribute("disabled", true);
 	}
 	
 	// 改ページ

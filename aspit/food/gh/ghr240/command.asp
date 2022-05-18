@@ -7,6 +7,7 @@
 '*  機能概要　　　: 本部受注照会のコマンドボタン部
 '*  備考　　　　　:
 '*  更新履歴　　　: 2005/10/14 Ver 001 版数を001とする  by toho大森
+'*                : Rev 22.5.11 【保守対応】V2A9-374_卸在庫の画面遷移について(help-7811)  by 川上
 '************************************************************************
 %>
 <%
@@ -25,15 +26,20 @@
 <!--
 
 //ブラウザの戻るボタンを無効化
-	history.forward();
+    history.forward();
+
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
 	
 //コマンドボタン動作処理
 function preview1(){
-	if (document.preview.disabled==false){
+    if (afIsEnabled(document.preview)){
 		document.preview.src="../images/preview_on.gif";}
 }
 function preview2(){
-	if (document.preview.disabled==false){
+    if (afIsEnabled(document.preview)){
 		document.preview.src="../images/preview.gif";}
 }
 function afMenuimg1()
@@ -51,6 +57,14 @@ document.imgTop.src="../images/top_on.gif";
 function afTopimg2()
 {
 document.imgTop.src="../images/top.gif";
+}
+
+//「プレビュー」ボタンの連打対応
+function afPreviewOnclick(){
+    if (afIsEnabled(document.preview)) {
+        parent.fraList.asSetCookie();
+        if (afShiteiChk())if (parent.fraList.afSelect_TikuM()==true && parent.fraList.afSelect_TenpoM()==true){afPreview();}
+    }
 }
 
 function afShiteiChk()
@@ -111,7 +125,7 @@ function afShiteiChk()
 }
 function afPreview()
 {
-	document.preview.disabled=true;
+    document.preview.setAttribute("disabled", true);
 	document.preview.src="../images/preview_disable.gif";
 //	parent.fraList.frmSearch.action='crw.asp?hidPage='+ csGetCookie('hidPage') + '&hidDate=' + csGetCookie('hidDate') + '&hidTime=' + csGetCookie('hidTime');
 	parent.fraList.frmSearch.submit();
@@ -144,7 +158,7 @@ Call csSetCookie
 				<img SRC="../images/preview_disable.gif" name="preview" alt="プレビュー" border="0" WIDTH="90" HEIGHT="18"></td>
 <%			else	%>
 				<td NOWRAP ALIGN="center"><a href="command.asp#" target="_self" onMouseOver="preview1()" onMouseOut="preview2()">
-				<img SRC="../images/preview.gif" name="preview" alt="プレビュー" onclick="parent.fraList.asSetCookie();if (afShiteiChk())if (parent.fraList.afSelect_TikuM()==true &amp;&amp; parent.fraList.afSelect_TenpoM()==true){afPreview();}" border="0" WIDTH="90" HEIGHT="18"></td></a>
+				<img SRC="../images/preview.gif" name="preview" alt="プレビュー" onclick="afPreviewOnclick();" border="0" WIDTH="90" HEIGHT="18"></td></a>
 <%			end if	%>
 		</tr>
 		<tr>
