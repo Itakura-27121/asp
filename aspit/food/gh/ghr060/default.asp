@@ -14,6 +14,7 @@
 '*                   : 2008/07/30 Rev 8.7.30 ”—ÊË”­’‚µ‚½”—Ê‚ð•\Ž¦‚·‚é‚æ‚¤C³ by M.Iiduka
 '*                   : 2010/03/25 Rev 10.3.25 •Â“X“X•Ü”ñ•\Ž¦‘Î‰žA’ •[SVF‰»‘Î‰ž by “c’†
 '*                   : 2012/10/16 Rev 12.10.16 o—Í‹æ•ªuHÞ•Ê(“X•Ü–¾×–³)’Ç‰ÁACSVDL‹@”\’Ç‰Á by Žð“õ
+'*                   : Rev 22.5.11 y•ÛŽç‘Î‰žzV2A9-374_‰µÝŒÉ‚Ì‰æ–Ê‘JˆÚ‚É‚Â‚¢‚Ä(help-7811)  by ìã
 '************************************************************************
 %>
 <%
@@ -24,7 +25,7 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 
 <html>
-<!-- Revision 12.10.16 -->
+<!-- Revision 22.5.11 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
