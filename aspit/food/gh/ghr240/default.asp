@@ -52,8 +52,8 @@ Sub asMain()
 	if not cfSessionChk then exit sub
 	
 	%>
-	<frameset rows="230px,*" frameborder="YES" border="1" framespacing="1" cols="*">
-		<frameset cols="*,565px,100px" frameborder="YES" border="1" framespacing="1" rows="*">
+	<frameset rows="240px,*" frameborder="YES" border="1" framespacing="1" cols="*">
+		<frameset cols="*,575px,100px" frameborder="YES" border="1" framespacing="1" rows="*">
 			<!--タイトル部分のファイル指定(上左)-->
 			<frame name="fraTitle" scrolling="no" src="title.asp" marginheight="5px" marginwidth="5px">
 			<!--検索部分のファイル指定(上中)-->
