@@ -18,6 +18,7 @@
 '*  備考		:
 '*  更新履歴	: 2010/10/05 Rev 10.10.5 版数を001とする by 土井
 '*  更新履歴    : 2011/06/15 Rev 11.6.15 CK在庫対応  by 神田
+'*              : Rev 22.5.11 【保守対応】V2A9-374_卸在庫の画面遷移について(help-7811)  by 川上
 '************************************************************************
 %>
 <html>
@@ -561,7 +562,7 @@ Dim xShoumiKigenText
 'HTML作成
 %>
 <!--入出庫明細情報表示-->
-<div align="center" style="height:100%;overflow-y:auto;">
+<div align="center" style="max-height:calc(100% - 2px);overflow-y:auto;">
 <table align="center" border="1" cellspacing="1" cellpadding="2" bordercolor="<%=ZAIKO_TABLE_BORDERCOLOR%>" bordercolordark="<%=ZAIKO_TABLE_BORDERCOLORDARK%>" bordercolorlight="<%=ZAIKO_TABLE_BORDERCOLORLIGHT%>">
 <tr height="22px">
 	<td nowrap width="35px"  align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">No</font></td>
@@ -811,9 +812,9 @@ next
 
 <script language="javascript">
 <!--
-	parent.fraCommand.document.imgKensaku.disabled=false;
+	parent.fraCommand.document.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.document.imgKensaku.src="../images/kensakukaishi.gif";
-	parent.fraCommand.document.imgModoru.disabled=false;
+	parent.fraCommand.document.imgModoru.removeAttribute("disabled");
 	parent.fraCommand.document.imgModoru.src="../images/playback.gif";
 //-->
 </script>
@@ -887,9 +888,9 @@ Dim apstrMsg
 
 <script language="javascript">
 <!--
-	parent.fraCommand.document.imgKensaku.disabled=false;
+	parent.fraCommand.document.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.document.imgKensaku.src="../images/kensakukaishi.gif";
-	parent.fraCommand.document.imgModoru.disabled=false;
+	parent.fraCommand.document.imgModoru.removeAttribute("disabled");
 	parent.fraCommand.document.imgModoru.src="../images/playback.gif";
 //-->
 </script>

@@ -16,6 +16,7 @@
 '*  機能概要	: 出荷明細画面
 '*  備考		:
 '*  更新履歴	: 2010/10/05 Rev 10.10.5 版数を001とする by 土井
+'*              : Rev 22.5.11 【保守対応】V2A9-374_卸在庫の画面遷移について(help-7811)  by 川上
 '************************************************************************
 %>
 <html>
@@ -293,13 +294,13 @@ Dim xShoumiKigen
 <body onload="" onunload="">
 <center>
 <!--前画面選択情報表示-->
-<table width="970px"><tr><td>
+<table style="width:970px"><tr><td>
 <table align="center" border="1" cellspacing="1" cellpadding="2" bordercolor="<%=ZAIKO_TABLE_BORDERCOLOR%>" bordercolordark="<%=ZAIKO_TABLE_BORDERCOLORDARK%>" bordercolorlight="<%=ZAIKO_TABLE_BORDERCOLORLIGHT%>">
 <tr height="22px">
-	<td nowrap width="200px" align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">営業所名称</font></td>
-	<td nowrap width="130px" align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">食材コード</font></td>
-	<td nowrap width="440px" align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">食材名称</font></td>
-	<td nowrap width="200px" align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">規格</font></td>
+	<td nowrap style="width:250px" align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">営業所名称</font></td>
+	<td nowrap style="width:130px" align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">食材コード</font></td>
+	<td nowrap style="width:440px" align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">食材名称</font></td>
+	<td nowrap style="width:200px" align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">規格</font></td>
 </tr>
 <tr height="22px">
 	<td align="left"  bgcolor="<%=ZAIKO_TABLE_FIELD%>">&nbsp;<%=Request("hidEigyosyoNm")%></td>	
@@ -315,17 +316,17 @@ Dim xShoumiKigen
 </table>
 <table align="center" border="1" cellspacing="1" cellpadding="2" bordercolor="<%=ZAIKO_TABLE_BORDERCOLOR%>" bordercolordark="<%=ZAIKO_TABLE_BORDERCOLORDARK%>" bordercolorlight="<%=ZAIKO_TABLE_BORDERCOLORLIGHT%>">
 <tr height="22px">
-	<td nowrap width="90px"  align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">理論在庫数</font></td>
-	<td nowrap width="150px" align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">ロット番号</font></td>
-	<td nowrap width="70px"  align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">入出庫日</font></td>
-	<td nowrap width="70px"  align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">賞味期限</font></td>
-	<td nowrap width="90px"  align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">入庫数</font></td>
-	<td nowrap width="90px"  align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">入庫予定数</font></td>
-	<td nowrap width="90px"  align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">入庫未確定数</font></td>
-	<td nowrap width="90px"  align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">出庫確定数</font></td>
-	<td nowrap width="90px"  align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">出庫予定数</font></td>
-	<td nowrap width="50px"  align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">単位</font></td>
-	<td nowrap width="90px"  align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">入出庫区分</font></td>
+	<td nowrap style="width:90px"  align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">理論在庫数</font></td>
+	<td nowrap style="width:150px" align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">ロット番号</font></td>
+	<td nowrap style="width:70px"  align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">入出庫日</font></td>
+	<td nowrap style="width:70px"  align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">賞味期限</font></td>
+	<td nowrap style="width:90px"  align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">入庫数</font></td>
+	<td nowrap style="width:90px"  align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">入庫予定数</font></td>
+	<td nowrap style="width:90px"  align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">入庫未確定数</font></td>
+	<td nowrap style="width:90px"  align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">出庫確定数</font></td>
+	<td nowrap style="width:90px"  align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">出庫予定数</font></td>
+	<td nowrap style="width:50px"  align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">単位</font></td>
+	<td nowrap style="width:90px"  align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">入出庫区分</font></td>
 </tr>
 <tr height="22px">
 	<td align="right"  bgcolor="<%=ZAIKO_TABLE_FIELD%>">&nbsp;<%=formatnumber(Request("hidRironZaikoSu"),3,true,false,true)%></td>	
@@ -434,9 +435,9 @@ next
 
 <script language="javascript">
 <!--
-	parent.fraCommand.document.imgKensaku.disabled=false;
+	parent.fraCommand.document.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.document.imgKensaku.src="../images/kensakukaishi.gif";
-	parent.fraCommand.document.imgModoru.disabled=false;
+	parent.fraCommand.document.imgModoru.removeAttribute("disabled");
 	parent.fraCommand.document.imgModoru.src="../images/playback.gif";
 //-->
 </script>
@@ -487,9 +488,9 @@ Dim apstrMsg
 
 <script language="javascript">
 <!--
-	parent.fraCommand.document.imgKensaku.disabled=false;
+	parent.fraCommand.document.imgKensaku.removeAttribute("disabled");
 	parent.fraCommand.document.imgKensaku.src="../images/kensakukaishi.gif";
-	parent.fraCommand.document.imgModoru.disabled=false;
+	parent.fraCommand.document.imgModoru.removeAttribute("disabled");
 	parent.fraCommand.document.imgModoru.src="../images/playback.gif";
 //-->
 </script>

@@ -14,6 +14,7 @@
 '*  備考　　　　	:
 '*  更新履歴		: 2010/10/05 Rev 10.10.5 版数を001とする  by 土井
 '*  更新履歴		: 2011/06/15 Rev 11.6.15 CK在庫対応  by 神田
+'*                  : Rev 22.5.11 【保守対応】V2A9-374_卸在庫の画面遷移について(help-7811)  by 川上
 '************************************************************************
 %>
 <html>
@@ -479,17 +480,17 @@ Dim xTenpoCd
 	
 <!--HTML本文開始-->
 <% 	if cstr(SESSION("wk_ComType")) <> CON_SIIRE then	%>
-<body onload="asjGetCookie(<%=Request("hidCookieFlg")%>);<%=xChgSelEigyosyo%>;asjGetCookie(<%=Request("hidCookieFlg")%>);<%=xCommand%>;" onunload="asWindowClose();" style="margin:0px; padding:0px;">
+<body onload="asjGetCookie(<%=Request("hidCookieFlg")%>);<%=xChgSelEigyosyo%>;asjGetCookie(<%=Request("hidCookieFlg")%>);<%=xCommand%>;" onunload="asWindowClose();" style="margin:5px; padding:0px;">
 <%	else	%>
-<body onload="asjGetCookie(<%=Request("hidCookieFlg")%>);<%=xCommand%>;" onunload="asWindowClose();" style="margin:0px; padding:0px;">
+<body onload="asjGetCookie(<%=Request("hidCookieFlg")%>);<%=xCommand%>;" onunload="asWindowClose();" style="margin:5px; padding:0px;">
 <%	end if	%>
 <%'*****カレンダーページ*******************************************%>
-<div id="divCalenderBack" align="center" style="z-index:2; position:absolute; top:0px; left:0px; margin:0px; padding:0px; width:100%;height:auto; display:none; filter:alpha(opacity=50); background-color:white;" onclick="csCloseCalender();">&nbsp;
+<div id="divCalenderBack" align="center" style="z-index:2; position:absolute; top:0px; left:0px; padding:0px; width:100%;height:auto; display:none; filter:alpha(opacity=50); background-color:white;" onclick="csCloseCalender();">&nbsp;
 </div>
 <div id="divCalender" height="100%" align="center" style="display:none; width:350px; z-index:3;position:absolute; top:0px; background-color:white;">
 </div>
 
-<div id="divMain" style="margin:5px;">
+<div id="divMain">
 <form action="meisai.asp" method="POST" name="frmKensaku" onsubmit="return false" target="fraMeisai">
 
 	<!--検索条件ヘッダ-->

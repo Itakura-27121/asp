@@ -15,6 +15,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: 2010/10/05 Rev 10.10.5 版数を001とする  by 土井
 '*  更新履歴      : 2011/06/15 Rev 11.6.15 CK在庫対応  by 神田
+'*                : Rev 22.5.11 【保守対応】V2A9-374_卸在庫の画面遷移について(help-7811)  by 川上
 '************************************************************************
 %>
 <html>
@@ -26,18 +27,23 @@
 <script language="JavaScript">
 <!--
 //ブラウザの戻るボタンを無効化
-history.forward();
+    history.forward();
+
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
 
 //コマンドボタン動作処理
 function afKensakuimg1()
 {
-	if(document.imgKensaku.disabled == false){
+    if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/kensakukaishi_on.gif";
 	}
 }
 function afKensakuimg2()
 {
-	if(document.imgKensaku.disabled == false){
+    if (afIsEnabled(document.imgKensaku)) {
 		document.imgKensaku.src="../images/kensakukaishi.gif";
 	}
 }
@@ -59,13 +65,13 @@ document.imgTop.src="../images/top.gif";
 }
 function afModoruimg1()
 {
-	if(document.imgModoru.disabled == false){
+    if (afIsEnabled(document.imgModoru)) {
 		document.imgModoru.src="../images/playback_on.gif";
 	}
 }
 function afModoruimg2()
 {
-	if(document.imgModoru.disabled == false){
+    if (afIsEnabled(document.imgModoru)) {
 		document.imgModoru.src="../images/playback.gif";
 	}
 }
@@ -75,7 +81,7 @@ function afKensaku(intKubun)
 {	
 	//ボタン制御
 	document.imgKensaku.src="../images/kensakukaishi_disable.gif";
-	document.imgKensaku.disabled=true;
+	document.imgKensaku.setAttribute("disabled", true);
 	
 	//ｸｯｷｰ保存
 	parent.fraKensaku.asjSetCookie();
@@ -102,9 +108,10 @@ function afKensaku(intKubun)
 		parent.fraKensaku.document.frmKensaku.submit();
 
 	} else if (intKubun == '2') {
-		//入出庫明細検索用
+	    //入出庫明細検索用
+	    document.imgKensaku.setAttribute("disabled", true);
 		document.imgModoru.src="../images/playback_disable.gif";
-		document.imgModoru.disabled=true;
+		document.imgModoru.setAttribute("disabled", true);
 		parent.fraKensaku.document.frmKensaku.hidUpFlg.value = '';
 		parent.fraKensaku.document.frmKensaku.action = "meisai_nyusyukko.asp"
 		parent.fraKensaku.document.frmKensaku.target = "fraMeisai"
@@ -113,16 +120,17 @@ function afKensaku(intKubun)
 	} else if (intKubun == '3') {
 		//入出庫明細検索用
 		document.imgModoru.src="../images/playback_disable.gif";
-		document.imgModoru.disabled=true;
+		document.imgModoru.setAttribute("disabled", true);
 		parent.fraKensaku.document.frmKensaku.hidUpFlg.value = '';
 		parent.fraKensaku.document.frmKensaku.action = "meisai_nyusyukko.asp"
 		parent.fraKensaku.document.frmKensaku.target = "fraMeisai"
 		parent.fraKensaku.document.frmKensaku.submit();
 
 	} else if (intKubun == '4') {
-		//出荷明細検索用
+	    //出荷明細検索用
+	    document.imgKensaku.setAttribute("disabled", true);
 		document.imgModoru.src="../images/playback_disable.gif";
-		document.imgModoru.disabled=true;
+		document.imgModoru.setAttribute("disabled", true);
 		parent.fraKensaku.document.frmKensaku.action = "meisai_syukka.asp"
 		parent.fraKensaku.document.frmKensaku.target = "fraMeisai"
 		parent.fraKensaku.document.frmKensaku.submit();
@@ -130,7 +138,7 @@ function afKensaku(intKubun)
 	} else {
 		//出荷明細検索用
 		document.imgModoru.src="../images/playback_disable.gif";
-		document.imgModoru.disabled=true;
+		document.imgModoru.setAttribute("disabled", true);
 		parent.fraKensaku.document.frmKensaku.action = "meisai_syukka.asp"
 		parent.fraKensaku.document.frmKensaku.target = "fraMeisai"
 		parent.fraKensaku.document.frmKensaku.submit();
@@ -142,7 +150,7 @@ function afKensaku2(intKubun)
 {	
 	//ボタン制御
 	document.imgKensaku.src="../images/kensakukaishi_disable.gif";
-	document.imgKensaku.disabled=true;
+	document.imgKensaku.setAttribute("disabled", true);
 	
 	//明細画面呼び出し
 	if (intKubun == '0') {
@@ -160,7 +168,7 @@ function afKensaku2(intKubun)
 	} else if (intKubun == '2') {
 		//入出庫明細検索用
 		document.imgModoru.src="../images/playback_disable.gif";
-		document.imgModoru.disabled=true;
+		document.imgModoru.setAttribute("disabled", true);
 		parent.fraKensaku.document.frmKensaku.action = "meisai_nyusyukko.asp"
 		parent.fraKensaku.document.frmKensaku.target = "fraMeisai"
 		parent.fraKensaku.document.frmKensaku.submit();
@@ -168,7 +176,7 @@ function afKensaku2(intKubun)
 	} else if (intKubun == '3') {
 		//入出庫明細検索用
 		document.imgModoru.src="../images/playback_disable.gif";
-		document.imgModoru.disabled=true;
+		document.imgModoru.setAttribute("disabled", true);
 		parent.fraKensaku.document.frmKensaku.action = "meisai_nyusyukko.asp"
 		parent.fraKensaku.document.frmKensaku.target = "fraMeisai"
 		parent.fraKensaku.document.frmKensaku.submit();
@@ -176,7 +184,7 @@ function afKensaku2(intKubun)
 	} else if (intKubun == '4') {
 		//出荷明細検索用
 		document.imgModoru.src="../images/playback_disable.gif";
-		document.imgModoru.disabled=true;
+		document.imgModoru.setAttribute("disabled", true);
 		parent.fraKensaku.document.frmKensaku.action = "meisai_syukka.asp"
 		parent.fraKensaku.document.frmKensaku.target = "fraMeisai"
 		parent.fraKensaku.document.frmKensaku.submit();
@@ -184,7 +192,7 @@ function afKensaku2(intKubun)
 	} else {
 		//出荷明細検索用
 		document.imgModoru.src="../images/playback_disable.gif";
-		document.imgModoru.disabled=true;
+		document.imgModoru.setAttribute("disabled", true);
 		parent.fraKensaku.document.frmKensaku.action = "meisai_syukka.asp"
 		parent.fraKensaku.document.frmKensaku.target = "fraMeisai"
 		parent.fraKensaku.document.frmKensaku.submit();
@@ -195,9 +203,16 @@ function afKensaku2(intKubun)
 function afDisable()
 {
 	imgKensaku.src="../images/kensakukaishi_disable.gif"
-	imgKensaku.disabled=true;
+	imgKensaku.setAttribute("disabled", true);
 //	imgModoru.src="../images/playback_disable.gif"
-//	imgModoru.disabled=true;
+//	imgModoru.setAttribute("disabled", true);
+}
+
+//「検索」押下時の連打対応
+function afKensakuOnclick(intKubun){
+    if (afIsEnabled(document.imgKensaku)) {
+        if(parent.fraKensaku.afInputChk()){afKensaku(intKubun);}
+    }
 }
 
 function afAskEnd(intAlertKubun)
@@ -253,7 +268,7 @@ Dim intKubun
 				<!--検索ボタン(使用可)-->
 				<td nowrap align="center">
 				<a href="#" target="_self" onMouseOver="afKensakuimg1()" onMouseOut="afKensakuimg2()">
-				<img src="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="if(parent.fraKensaku.afInputChk()){afKensaku(<%=intKubun%>);}" border="0" width="90px" height="18px"></td></a></tr>
+				<img src="../images/kensakukaishi.gif" name="imgKensaku" alt="検索" onclick="afKensakuOnclick(<%=intKubun%>);" border="0" width="90px" height="18px"></td></a></tr>
 		<%	if Request("hidCommandHyojiFlg") = "0" then	%>
 			<tr>
 				<!-- 前画面へ戻る -->

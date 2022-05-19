@@ -14,6 +14,7 @@
 '*  備考　　　　	:
 '*  更新履歴		: 2010/10/05 Rev 10.10.5 版数を001とする  by 土井
 '*  更新履歴		: 2011/06/15 Rev 11.6.15 CK在庫対応  by 神田
+'*                  : Rev 22.5.11 【保守対応】V2A9-374_卸在庫の画面遷移について(help-7811)  by 川上
 '************************************************************************
 %>
 <html>
@@ -68,24 +69,6 @@ function asjGetCookie(intCookieFlg)
 function asjSetCookie()
 {
 
-}
-
-//ｶﾚﾝﾀﾞｰ呼出時frame高さを変更する関数
-function asSetParentFrameRow(vFlg){
-
-	if (vFlg == true){
-		//高さを変更
-		parent.document.getElementById("fraSyukkaParent").rows = "190px,*";
-	}else{
-		//高さを戻す
-		parent.document.getElementById("fraSyukkaParent").rows = "130px,*";
-	}
-}
-
-//ｶﾚﾝﾀﾞｰ閉じた後処理
-function asAfterCloseCalender(){
-
-	asSetParentFrameRow(false);
 }
 
 //-->
@@ -153,12 +136,12 @@ Dim xCommand
 <!--HTML本文開始-->
 <body onload="<%=xCommand%>;" style="margin:0px; padding:0px;">
 <%'*****カレンダーページ*******************************************%>
-<div id="divCalenderBack" align="center" style="z-index:2; position:absolute; top:0px; left:0px; margin:0px; padding:0px; width:100%;height:auto; display:none; filter:alpha(opacity=50); background-color:white;" onclick="csCloseCalender();">&nbsp;
+<div id="divCalenderBack" align="center" style="z-index:2; position:absolute; top:0px; left:0px; padding:0px; width:100%;height:auto; display:none; filter:alpha(opacity=50); background-color:white;" onclick="csCloseCalender();">&nbsp;
 </div>
 <div id="divCalender" height="100%" align="center" style="display:none; width:350px; z-index:3;position:absolute; top:0px; background-color:white;">
 </div>
 
-<div id="divMain" style="margin:5px;">
+<div id="divMain">
 <form action="meisai_syukka.asp" method="POST" name="frmKensaku" onsubmit="return false" target="fraMeisai">
 	<br>
 	<!--検索条件ヘッダ-->
@@ -336,9 +319,7 @@ Dim xDayTo
 		next	%>
 	</select>&nbsp;日&nbsp;
 	<img src="../images/calender.gif" valign="middle" class="point imgCalender" alt="カレンダーを表示します" width="15" height="14"
-	 onclick="asSetParentFrameRow(true);
-	          csSetCalender('selYear_From3','selMonth_From3','selDay_From3','出荷期間(From)',null,null,'<%= Year(Now)-1 %>','<%= Year(Now)+1 %>');
-	          csSetCloseCalender(asAfterCloseCalender);">
+	 onclick="csSetCalender('selYear_From3','selMonth_From3','selDay_From3','出荷期間(From)',null,null,'<%= Year(Now)-1 %>','<%= Year(Now)+1 %>');">
 	&nbsp;～<br>
 
 	<!--終了年セット-->
@@ -375,9 +356,7 @@ Dim xDayTo
 		next	%>
 	</select>&nbsp;日&nbsp;
 	<img src="../images/calender.gif" valign="middle" class="point imgCalender" alt="カレンダーを表示します" width="15" height="14"
-	 onclick="asSetParentFrameRow(true);
-	          csSetCalender('selYear_To3','selMonth_To3','selDay_To3','出荷期間(To)',null,null,'<%= Year(Now)-1 %>','<%= Year(Now)+1 %>');
-	          csSetCloseCalender(asAfterCloseCalender);">
+	 onclick="csSetCalender('selYear_To3','selMonth_To3','selDay_To3','出荷期間(To)',null,null,'<%= Year(Now)-1 %>','<%= Year(Now)+1 %>');">
 <%
 End Sub
 %>
