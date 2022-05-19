@@ -82,7 +82,6 @@ function afKensaku(intKubun)
 	//ボタン制御
 	document.imgKensaku.src="../images/kensakukaishi_disable.gif";
 	document.imgKensaku.setAttribute("disabled", true);
-	console.log("afKensaku");
 	
 	//ｸｯｷｰ保存
 	parent.fraKensaku.asjSetCookie();
@@ -152,7 +151,6 @@ function afKensaku2(intKubun)
 	//ボタン制御
 	document.imgKensaku.src="../images/kensakukaishi_disable.gif";
 	document.imgKensaku.setAttribute("disabled", true);
-	console.log("afKensaku2");
 	
 	//明細画面呼び出し
 	if (intKubun == '0') {
@@ -212,7 +210,6 @@ function afDisable()
 
 //「検索」押下時の連打対応
 function afKensakuOnclick(intKubun){
-    console.log(afIsEnabled(document.imgKensaku));
     if (afIsEnabled(document.imgKensaku)) {
         if(parent.fraKensaku.afInputChk()){afKensaku(intKubun);}
     }
