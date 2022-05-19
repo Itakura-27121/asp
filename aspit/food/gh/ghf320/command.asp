@@ -82,6 +82,7 @@ function afKensaku(intKubun)
 	//ボタン制御
 	document.imgKensaku.src="../images/kensakukaishi_disable.gif";
 	document.imgKensaku.setAttribute("disabled", true);
+	console.log("afKensaku");
 	
 	//ｸｯｷｰ保存
 	parent.fraKensaku.asjSetCookie();
@@ -108,7 +109,8 @@ function afKensaku(intKubun)
 		parent.fraKensaku.document.frmKensaku.submit();
 
 	} else if (intKubun == '2') {
-		//入出庫明細検索用
+	    //入出庫明細検索用
+	    document.imgKensaku.setAttribute("disabled", true);
 		document.imgModoru.src="../images/playback_disable.gif";
 		document.imgModoru.setAttribute("disabled", true);
 		parent.fraKensaku.document.frmKensaku.hidUpFlg.value = '';
@@ -126,7 +128,8 @@ function afKensaku(intKubun)
 		parent.fraKensaku.document.frmKensaku.submit();
 
 	} else if (intKubun == '4') {
-		//出荷明細検索用
+	    //出荷明細検索用
+	    document.imgKensaku.setAttribute("disabled", true);
 		document.imgModoru.src="../images/playback_disable.gif";
 		document.imgModoru.setAttribute("disabled", true);
 		parent.fraKensaku.document.frmKensaku.action = "meisai_syukka.asp"
@@ -149,6 +152,7 @@ function afKensaku2(intKubun)
 	//ボタン制御
 	document.imgKensaku.src="../images/kensakukaishi_disable.gif";
 	document.imgKensaku.setAttribute("disabled", true);
+	console.log("afKensaku2");
 	
 	//明細画面呼び出し
 	if (intKubun == '0') {
@@ -208,6 +212,7 @@ function afDisable()
 
 //「検索」押下時の連打対応
 function afKensakuOnclick(intKubun){
+    console.log(afIsEnabled(document.imgKensaku));
     if (afIsEnabled(document.imgKensaku)) {
         if(parent.fraKensaku.afInputChk()){afKensaku(intKubun);}
     }

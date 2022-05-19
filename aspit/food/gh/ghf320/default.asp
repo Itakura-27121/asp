@@ -37,6 +37,9 @@
 <title>在庫照会</title>
 </head>
 <%
+
+Dim xRow	'縦幅の設定
+
 '縦幅の設定
 If Cstr(SESSION("wk_ComType")) <> CON_SIIRE Then
 	'本部・店舗ﾛｸﾞｲﾝ
@@ -153,7 +156,6 @@ iframe {
 
 <%
 	Dim xPrm	'引継ぎﾊﾟﾗﾒｰﾀｰ
-	Dim xRow	'縦幅の設定
 	
 	SESSION("PROCID") = "GHF320"	
 	
@@ -183,7 +185,7 @@ if Request("hidDefaultHyojiFlg") = "" then
             </div>
             <div id="containerKensaku">
                 <!--検索部分のファイル指定(上中)-->
-                <iframe name="fraKensaku" src="kensaku.asp"></iframe>
+                <iframe name="fraKensaku" src="kensaku.asp" scrolling="no"></iframe>
             </div>
             <div id="containerCommand">
                 <!--コマンドボタン部分のファイル指定(上左)-->
@@ -237,7 +239,7 @@ elseif Request("hidDefaultHyojiFlg") = "0" then
             </div>
             <div id="containerNyushukkoKensaku">
                 <!--検索部分のファイル指定(上中)-->
-                <iframe name="fraKensaku" src="../null_zaiko.asp"></iframe>
+                <iframe name="fraKensaku" src="../null_zaiko.asp" scrolling="no"></iframe>
             </div>
             <div id="containerNyushukkoCommand">
                 <!--コマンドボタン部分のファイル指定(上左)-->
@@ -306,7 +308,7 @@ elseif Request("hidDefaultHyojiFlg") = "1" then
             </div>
             <div id="containerSyukkaKensaku">
                 <!--検索部分のファイル指定(上中)-->
-                <iframe name="fraKensaku" src="../null_zaiko.asp"></iframe>
+                <iframe name="fraKensaku" src="../null_zaiko.asp" scrolling="no"></iframe>
             </div>
             <div id="containerSyukkaCommand">
                 <!--コマンドボタン部分のファイル指定(上左)-->
@@ -350,7 +352,7 @@ elseif Request("hidDefaultHyojiFlg") = "10" then
             </div>
             <div id="containerKensaku">
                 <!--検索部分のファイル指定(上中)-->
-                <iframe name="fraKensaku" src="../null_zaiko.asp"></iframe>
+                <iframe name="fraKensaku" src="../null_zaiko.asp" scrolling="no"></iframe>
             </div>
             <div id="containerCommand">
                 <!--コマンドボタン部分のファイル指定(上左)-->
@@ -407,7 +409,7 @@ elseif Request("hidDefaultHyojiFlg") = "11" then
             </div>
             <div id="containerNyushukkoKensaku">
                 <!--検索部分のファイル指定(上中)-->
-                <iframe name="fraKensaku" src="../null_zaiko.asp"></iframe>
+                <iframe name="fraKensaku" src="../null_zaiko.asp" scrolling="no"></iframe>
             </div>
             <div id="containerNyushukkoCommand">
                 <!--コマンドボタン部分のファイル指定(上左)-->
