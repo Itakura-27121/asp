@@ -562,7 +562,7 @@ Dim xShoumiKigenText
 'HTMLì¬
 %>
 <!--“üoŒÉ–¾×î•ñ•\Ž¦-->
-<div align="center" style="height:100%;overflow-y:auto;">
+<div align="center" style="max-height:calc(100% - 2px);overflow-y:auto;">
 <table align="center" border="1" cellspacing="1" cellpadding="2" bordercolor="<%=ZAIKO_TABLE_BORDERCOLOR%>" bordercolordark="<%=ZAIKO_TABLE_BORDERCOLORDARK%>" bordercolorlight="<%=ZAIKO_TABLE_BORDERCOLORLIGHT%>">
 <tr height="22px">
 	<td nowrap width="35px"  align="center" bgcolor="<%=ZAIKO_TABLE_TITLE%>"><font color="white">No</font></td>

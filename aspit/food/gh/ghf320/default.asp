@@ -51,7 +51,7 @@ End If
 	position: absolute;
 	top: 0;
 	left: 0;
-	width: calc(100% - 755px);
+	width: calc(100% - 765px);
 	height: <%= xRow %>;
     overflow: hidden;
 }
@@ -59,7 +59,7 @@ End If
 	position: absolute;
 	top: 0;
 	right: 120px;
-	width: 635px;
+	width: 645px;
 	height: <%= xRow %>;
     overflow: hidden;
 }
@@ -77,22 +77,22 @@ End If
     left: 0;
     width: 100%;
 	height: calc(100% - <%= xRow %>);
-    overflow: auto;
+    overflow: hidden;
 }
 #containerNyushukkoTitle {
 	position: absolute;
 	top: 0;
 	left: 0;
-	width: calc(100% - 715px);
-	height: 155px;
+	width: calc(100% - 725px);
+	height: 190px;
     overflow: hidden;
 }
 #containerNyushukkoKensaku {
 	position: absolute;
 	top: 0;
 	right: 120px;
-	width: 595px;
-	height: 155px;
+	width: 605px;
+	height: 190px;
     overflow: hidden;
 }
 #containerNyushukkoCommand {
@@ -100,7 +100,7 @@ End If
 	top: 0;
 	right: 0;
 	width: 120px;
-	height: 155px;
+	height: 190px;
     overflow: hidden;
 }
 #containerNyushukkoMeisai {
@@ -108,15 +108,15 @@ End If
 	bottom: 0;
     left: 0;
 	width: 100%;
-	height: calc(100% - 155px);
-    overflow: auto;
+	height: calc(100% - 190px);
+    overflow: hidden;
 }
 #containerSyukkaTitle {
 	position: absolute;
 	top: 0;
 	left: 0;
 	width: calc(100% - 660px);
-	height: 130px;
+	height: 190px;
     overflow: hidden;
 }
 #containerSyukkaKensaku {
@@ -124,7 +124,7 @@ End If
 	top: 0;
 	right: 120px;
 	width: 540px;
-	height: 130px;
+	height: 190px;
     overflow: hidden;
 }
 #containerSyukkaCommand {
@@ -132,23 +132,22 @@ End If
 	top: 0;
 	right: 0;
 	width: 120px;
-	height: 130px;
+	height: 190px;
     overflow: hidden;
 }
 #containerSyukkaMeisai {
 	position: absolute;
 	bottom: 0;
     left: 0;
-	width: calc(100% - 2px);
-	height: calc(100% - 130px);
-    overflow: auto;
+	width: 100%;
+	height: calc(100% - 190px);
+    overflow: hidden;
 }
 iframe {
 	border: 1px solid gray;
 	height: 100%;
 	width: 100%;
     box-sizing : border-box;
-    overflow: hidden;
 }
 </style>
 
@@ -176,18 +175,6 @@ Sub asMain()
 '在庫照会画面初期表示時
 if Request("hidDefaultHyojiFlg") = "" then
 	%>
-<!--元々の	<frameset cols="*" frameborder="YES" border="1" framespacing="1" rows="<%= xRow %>,*">
-<!--      		<frameset rows="*" frameborder="YES" border="1" framespacing="1" cols="*,635px,120px">
-<!--      			<!--タイトル部分のファイル指定(上右)-->
-<!--    			<frame name="fraTitle" scrolling="no" src="title.asp" marginheight=5px marginwidth=5px>
-<!--      			<!--検索部分のファイル指定(上中)-->
-<!--	    		<frame name="fraKensaku" scrolling="no" src="kensaku.asp" marginheight=5px marginwidth=5px>
-<!--	    		<!--コマンドボタン部分のファイル指定(上左)-->
-<!--	       		<frame name="fraCommand" scrolling="no" src="command.asp" marginheight=5px marginwidth=5px>
-<!--	    	</frameset>
-<!--	    	<!--入力部分のファイル指定(下)-->
-<!--	    	<frame name="fraMeisai" scrolling="auto" src="../null_zaiko.asp" marginheight=15px marginwidth=5px>
-<!--	    </frameset>-->
     <div>
         <div>
             <div id="containerTitle">
@@ -242,22 +229,6 @@ elseif Request("hidDefaultHyojiFlg") = "0" then
 		<input type="hidden" name="hidRcdNumber"       value="<%=Request("hidRcdNumber")%>">
 	</form>
 
-<!--	<frameset cols="*" frameborder="YES" border="1" framespacing="1" rows="155px,*" id="fraNyushukkoParent"
-<!--	 onload="frmDefault.submit();">
-<!--		<frameset rows="*" frameborder="YES" border="1" framespacing="1" cols="*,595px,120px">
-<!--			<!--タイトル部分のファイル指定(上右)-->
-<!--			<frame name="fraTitle" scrolling="no" src="title.asp" marginheight=5px marginwidth=5px>
-<!--			<!--検索部分のファイル指定(上中)-->
-<!--			<frame name="fraKensaku" scrolling="no" src="../null_zaiko.asp" marginheight=5px marginwidth=5px>
-<!--			<!--コマンドボタン部分のファイル指定(上左)-->
-<!--			<!--<frame name="fraCommand" scrolling="no" src="command.asp?<%=xPrm%>&hidCommandHyojiFlg=0&hidKensakuFlg=1" marginheight=5px marginwidth=5px>-->
-<!--			<frame name="fraCommand" scrolling="no" src="../null_zaiko.asp" marginheight=5px marginwidth=5px>
-<!--		</frameset>
-<!--		<!--入力部分のファイル指定(下)-->
-<!--		<!--<frame name="fraMeisai" scrolling="aute" src="meisai_nyusyukko.asp?<%=xPrm%>" marginheight=15px marginwidth=5px>-->
-<!--		<frame name="fraMeisai" scrolling="aute" src="../null_zaiko.asp" marginheight=15px marginwidth=5px>
-<!--	</frameset>
--->
     <div id="fraNyushukkoParent">
         <div>
             <div id="containerNyushukkoTitle">
@@ -327,21 +298,6 @@ elseif Request("hidDefaultHyojiFlg") = "1" then
 		<input type="hidden" name="hidRcdNumber"        value="<%=Request("hidRcdNumber")%>">
 	</form>
 
-<!--	<frameset cols="*" frameborder="YES" border="1" framespacing="1" rows="130px,*" id="fraSyukkaParent"
-<!--	 onload="frmDefault.submit();">
-<!--		<frameset rows="*" frameborder="YES" border="1" framespacing="1" cols="*,540px,120px">
-<!--			<!--タイトル部分のファイル指定(上右)-->
-<!--			<frame name="fraTitle" scrolling="no" src="title.asp" marginheight=5px marginwidth=5px>
-<!--			<!--検索部分のファイル指定(上中)-->
-<!--			<frame name="fraKensaku" scrolling="no" src="../null_zaiko.asp" marginheight=5px marginwidth=5px>
-<!--			<!--コマンドボタン部分のファイル指定(上左)-->
-<!--			<!--<frame name="fraCommand" scrolling="no" src="command.asp?<%=xPrm%>&hidCommandHyojiFlg=1&hidKensakuFlg=1" marginheight=5px marginwidth=5px>-->
-<!--			<frame name="fraCommand" scrolling="no" src="../null_zaiko.asp" marginheight=5px marginwidth=5px>
-<!--		</frameset>
-<!--		<!--入力部分のファイル指定(下)-->
-<!--		<!--<frame name="fraMeisai" scrolling="aute" src="meisai_syukka.asp?hidUpFlg=0&<%=xPrm%>" marginheight=15px marginwidth=5px>-->
-<!--		<frame name="fraMeisai" scrolling="aute" src="../null_zaiko.asp" marginheight=15px marginwidth=5px>
-<!--	</frameset>-->
     <div id="fraSyukkaParent">
         <div>
             <div id="containerSyukkaTitle">
@@ -386,21 +342,6 @@ elseif Request("hidDefaultHyojiFlg") = "10" then
 		<input type="hidden" name="hidRcdNumber"       value="<%=Request("hidRcdNumber")%>">
 	</form>
 
-<!--	<frameset cols="*" frameborder="YES" border="1" framespacing="1" rows="<%= xRow %>,*"
-<!--	 onload="frmDefault.submit();">
-<!--		<frameset rows="*" frameborder="YES" border="1" framespacing="1" cols="*,635px,120px">
-<!--			<!--タイトル部分のファイル指定(上右)-->
-<!--			<frame name="fraTitle" scrolling="no" src="title.asp" marginheight=5px marginwidth=5px>
-<!--			<!--検索部分のファイル指定(上中)-->
-<!--			<frame name="fraKensaku" scrolling="no" src="../null_zaiko.asp" marginheight=5px marginwidth=5px>
-<!--			<!--コマンドボタン部分のファイル指定(上左)-->
-<!--			<!--<frame name="fraCommand" scrolling="no" src="command.asp?<%=xPrm%>&hidKensakuFlg=1" marginheight=5px marginwidth=5px>-->
-<!--			<frame name="fraCommand" scrolling="no" src="../null_zaiko.asp" marginheight=5px marginwidth=5px>
-<!--		</frameset>
-<!--		<!--入力部分のファイル指定(下)-->
-<!--		<!--<frame name="fraMeisai" scrolling="aute" src="meisai.asp?hidUpFlg=0&<%=xPrm%>" marginheight=15px marginwidth=5px>-->
-<!--		<frame name="fraMeisai" scrolling="aute" src="../null_zaiko.asp" marginheight=15px marginwidth=5px>
-<!--	</frameset>-->
     <div>
         <div>
             <div id="containerTitle">
@@ -458,21 +399,6 @@ elseif Request("hidDefaultHyojiFlg") = "11" then
 		<input type="hidden" name="hidRcdNumber"       value="<%=Request("hidRcdNumber")%>">
 	</form>
 
-<!--	<frameset cols="*" frameborder="YES" border="1" framespacing="1" rows="155px,*" id="fraNyushukkoParent"
-<!--	 onload="frmDefault.submit();">
-<!--		<frameset rows="*" frameborder="YES" border="1" framespacing="1" cols="*,595px,120px">
-<!--			<!--タイトル部分のファイル指定(上右)-->
-<!--			<frame name="fraTitle" scrolling="no" src="title.asp" marginheight=5px marginwidth=5px>
-<!--			<!--検索部分のファイル指定(上中)-->
-<!--			<frame name="fraKensaku" scrolling="no" src="../null_zaiko.asp" marginheight=5px marginwidth=5px>
-<!--			<!--コマンドボタン部分のファイル指定(上左)-->
-<!--			<!--<frame name="fraCommand" scrolling="no" src="command.asp?<%=xPrm%>&hidCommandHyojiFlg=0&hidKensakuFlg=1" marginheight=5px marginwidth=5px>-->
-<!--			<frame name="fraCommand" scrolling="no" src="../null_zaiko.asp" marginheight=5px marginwidth=5px>
-<!--		</frameset>
-<!--		<!--入力部分のファイル指定(下)-->
-<!--		<!--<frame name="fraMeisai" scrolling="aute" src="meisai_nyusyukko.asp?hidUpFlg=0&<%=xPrm%>" marginheight=15px marginwidth=5px>-->
-<!--		<frame name="fraMeisai" scrolling="aute" src="../null_zaiko.asp" marginheight=15px marginwidth=5px>
-<!--	</frameset>-->
     <div id="fraNyushukkoParent">
         <div>
             <div id="containerNyushukkoTitle">
