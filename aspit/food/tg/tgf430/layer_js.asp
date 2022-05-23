@@ -1,4 +1,4 @@
-<!-- Rev 20.10.1 layer_js.asp -->
+<!-- layer_js.asp -->
 <%
 Response.Charset = "Shift_JIS"
 %>
@@ -13,6 +13,7 @@ Sub asCreateJavascriptHtml_SearchLayer()
 '*            　: Rev 14.5.21 レシピ展開DLLオブジェクト作成処理変更 by 福岡
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 20.10.1  No.191 help-5956 振替伝票のマイナス数量・単価入力を不可とする対応 by 西野
+'*              : Rev 22.5.9   V2A9-369 振替伝票0更新対応(help-7763) by 吉村
 '************************************************************************
 %>
 
@@ -101,6 +102,7 @@ $(function(){
 '*  備考		: 
 '*  更新履歴	: Rev 13.11.19 新規作成 by 成尾
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 22.5.9   V2A9-369 振替伝票0更新対応(help-7763) by 吉村
 '************************************************************************
 %>
 function afMenuShokuzaiSentakuMethod(vObj){
@@ -163,9 +165,9 @@ function afMenuShokuzaiSentakuMethod(vObj){
                     xMenuAddArray.push(xMenuCd);
                     $("[name='rdoNyuryokuHouhou']").attr("disabled", "disabled");
                     // 最新の明細行数を取得
-                    var xlen = $("#idFurikaeDenpyouMeisai_MenuTbl tbody").children().length;
-                    xIdx = xlen - 2;
-                    var xGyouBangou = xlen - 1;
+                    var xlen = $("#idFurikaeDenpyouMeisai_MenuTbl tbody").children("tr.meisai").length;
+                    xIdx = xlen;
+                    var xGyouBangou = xlen + 1;
                     //追加行のHTMLを生成
                     var xHtml = "<tr class='meisai'>";
                     xHtml = xHtml + "<td class='cell_field'"                            + " id='MeisaiMenuCode_"          + xIdx + "' name='" + xIdx + "'>" + xMenuCd + "</td>";
