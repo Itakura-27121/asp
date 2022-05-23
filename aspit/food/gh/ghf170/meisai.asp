@@ -371,7 +371,7 @@ function ajDisable(bMode)
 <body OnLoad="idStatus.innerText='';CommandRedrawKoushinOK();document.frmKoushin.txtHacchuryo0.focus();setWkTime();parent.fraCommand.asWinClose();">
 	<div id="Layer_Top" style="position:absolute; width:100%; height:25px; z-index:2;top: 0px;left:3px;">
 	<form action="javascript:void(0);" method="post" name="frmKoushin" target="_self">
-	<table WIDTH="98%" ALIGN="left" height="<%=xHeight%>" BORDER="0" CELLSPACING="0" CELLPADDING="0" background="../../common/images/gh.gif">
+	<table style="margin: auto;" width="800px" height="<%=xHeight%>" BORDER="0" CELLSPACING="0" CELLPADDING="0" background="../../common/images/gh.gif">
 	<tr height="28px" valign="bottom">
 		<td NOWRAP align="center" width="2%"><input type="hidden" name="hidPageHoukou" value="0"></td>
 		<!--データ更新フォーム-->
@@ -397,7 +397,7 @@ function ajDisable(bMode)
 	end select
 %>
 		<!-- ボタン表示(ボタン全使用可) -->
-		<td width="16%" align="right"><%=xButtonBack%></td>
+		<td width="100px" align="right"><%=xButtonBack%></td>
 		<td NOWRAP align="center" width="45%">
 			<table align="center" border="1" cellPadding="0" cellSpacing="0" width="100%">
 			<tr><td NOWRAP bgcolor="<% = ORDER_TABLE_TITLE %>" height="21px" align="center">
@@ -416,7 +416,7 @@ function ajDisable(bMode)
 				<font color="white"> / <% = (clng(aglngRecCnt)+clng(agintHyojiKensu)-1)\clng(agintHyojiKensu) %>ページ）
 				</font></td></tr>
 			</table></td>
-		<td align="left"><%=xButtonNext%></td></tr>
+		<td width="100px" align="left"><%=xButtonNext%></td></tr>
 <%
 	if cint(agDispSize)=1 then
 %>		</table></div>	<%
