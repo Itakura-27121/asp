@@ -1,4 +1,9 @@
 <%
+'************************************************************************
+'*  ファイル名  : htmlcommon.asp
+'*  備考        : 新規作成時点でリビジョン記載が無かったため途中から記載している
+'*  更新履歴    : Rev 22.5.11 【保守対応】V2A9-374_卸在庫の画面遷移について(help-7811)  by 川上
+'************************************************************************
 Sub asDispCommHTML()
 Dim apstrColor		'行色
 Dim xRow			'行ｲﾝﾃﾞｯｸｽ
@@ -131,7 +136,7 @@ Const CON_SYOKUCD = 16		'食材ｺｰﾄﾞ
 	<table BORDER="0"><TR height="24px"><td></td></tr></table>
 <%	end if
 %>
-	<table BORDER="1" width="<%=aplngTotalPx%>px" CELLSPACING="1" CELLPADDING="0" bordercolor="<% = ORDER_TABLE_BORDERCOLOR %>" 
+	<table style="margin: auto;" BORDER="1" width="<%=aplngTotalPx%>px" CELLSPACING="1" CELLPADDING="0" bordercolor="<% = ORDER_TABLE_BORDERCOLOR %>" 
 	 bordercolordark="<% = ORDER_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = ORDER_TABLE_BORDERCOLORLIGHT %>">
 	<tr bgcolor="<% = ORDER_TABLE_TITLE %>" height="18px" >
 <%	For xIdx = 0 To 23 %>
@@ -169,7 +174,7 @@ Const CON_SYOKUCD = 16		'食材ｺｰﾄﾞ
 	<div id="Layer_Bottom" style="position:absolute; width:100%; height:100%; overflow: auto;z-index:1; top: 0px; left:3px;">
 	<table BORDER="0"><TR height="46px"><td></td></tr></table>
 <%	end if	%>
-	<table BORDER="1" width="<%=aplngTotalPx%>px" CELLSPACING="1" CELLPADDING="0" bordercolor="<% = ORDER_TABLE_BORDERCOLOR %>" 
+	<table style="margin: auto;" BORDER="1" width="<%=aplngTotalPx%>px" CELLSPACING="1" CELLPADDING="0" bordercolor="<% = ORDER_TABLE_BORDERCOLOR %>" 
 	 bordercolordark="<% = ORDER_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = ORDER_TABLE_BORDERCOLORLIGHT %>">
 
 <%	'明細データ表示
@@ -272,7 +277,7 @@ Const CON_SYOKUCD = 16		'食材ｺｰﾄﾞ
 	<input type="hidden" name="selShiiresaki" value="<% = Request("selShiiresaki") %>">
 	<input type="hidden" name="selDaibunrui" value="<% = aglngDaibunruiCd %>">
 	<input type="hidden" name="selKensu" value="<%=request("selKensu")%>">
---	<input type="hidden" name="rdoSort" value="<%=Request("rdoSort")%>">
+	<input type="hidden" name="rdoSort" value="<%=Request("rdoSort")%>">
 	<input type="hidden" name="txtSyokuzaiNm" value="<%=agstrSyokzaiNm%>">
 	<input type="hidden" name="txtFromCd" value="<%=agFromCd%>">
 	<input type="hidden" name="txtToCd" value="<%=agToCd%>">
