@@ -1,0 +1,18 @@
+<div style="width:800px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「全銀フォーマット手数料区分」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		会計連携ダウンロード画面で全銀フォーマット010総合振込を出力する際に振込金額の計算で使用します。<br>
+		手数料の負担先を設定します。<br>
+		　当方負担：企業負担の場合に指定します。仕入金額(税込)が振込金額になります。(初期値)<br>
+		　先方負担：仕入先負担の場合に指定します。仕入金額(税込)から先方負担の手数料を差し引いた金額が振込金額になります。
+	</div>
+</div>
