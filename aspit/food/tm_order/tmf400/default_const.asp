@@ -14,6 +14,7 @@ Response.Charset = "Shift_JIS"
 '*        @@@: Rev 17.9.5   No.17_020 ”­’’÷•s³ƒf[ƒ^–hŽ~Š®‘S‘Î‰ž(s-14) by ‹g‘º‚Ý
 '*        @@@: Rev 18.11.21 No.18_041 HÞƒ}ƒXƒ^ŠÖ˜A‹@”\‰üC(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by “¡–{
 '*        @@@: Rev 19.3.27 No.18_015 ŒyŒ¸Å—¦‘Î‰ž(s-57) by “¡–{
+'*              : Rev 22.5.26 V2A9-300 ƒtƒ@[ƒ€ƒoƒ“ƒLƒ“ƒO‘Î‰žis-1133j by ìã
 '************************************************************************
 
 'yƒ|[ƒ^ƒ‹ƒVƒXƒeƒ€IDz
@@ -106,12 +107,14 @@ P_CON_MIN_YEAR = (Year(Now)-2)
 P_CON_MAX_YEAR = (Year(Now)+1)
 
 'y•\Ž¦Œ”ƒŠƒXƒgz
-Dim aparrMaxCount(4)
+Dim aparrMaxCount(6)
 aparrMaxCount(0) = 5
 aparrMaxCount(1) = 10
 aparrMaxCount(2) = 15
 aparrMaxCount(3) = 20
 aparrMaxCount(4) = 25
+aparrMaxCount(5) = 50
+aparrMaxCount(6) = 100
 
 'yŠé‹ÆŽd“üæÝ’èƒŒƒCƒ„z
     'ƒ^ƒuØ‚è‘Ö‚¦
@@ -198,6 +201,7 @@ Const P_CON_COL_SHOKUZAI_SHONIN_ROUTE_SETTING_KUBUN   = 70  'HÞ³”Fƒ‹[ƒgŽg—p—
 Const P_CON_COL_INVOICE_REGISTRATION_NUMBER    = 78  '“KŠi¿‹‘”­sŽ–‹ÆŽÒ“o˜^”Ô†
 Const P_CON_COL_KIGYO_INVOICE_SHIIRESAKI_TOUROKU_NUMBER = 86     'Šé‹Æ”­s“KŠi¿‹‘_Žd“üæ“o˜^”Ô†
 Const P_CON_COL_KIGYO_INVOICE_MESSAGE                   = 87     'Šé‹Æ”­s“KŠi¿‹‘_Šm”FƒƒbƒZ[ƒW
+Const P_CON_COL_ZENGIN_FORMAT_TESURYO_KUBUN             = 97     '‘S‹âƒtƒH[ƒ}ƒbƒgŽè”—¿‹æ•ª
 
 'ZŠ„–ßÝ’èƒ^ƒu
 Const P_CON_COL_REBATE_SETTINGS_USE_KUBUN    = 58           'Š„–ßÝ’èŽg—p‹æ•ª
@@ -430,6 +434,10 @@ Const P_CON_SHOKUZAI_KENSAKU_SHOKUCHI   = 0
 Const P_CON_SHOKUZAI_KENSAKU_CENTER_FEE_NORMAL  = 1
 Const P_CON_SHOKUZAI_KENSAKU_CENTER_FEE_KEIGEN  = 2
 Const P_CON_SHOKUZAI_KENSAKU_CENTER_FEE_HIKAZEI = 3
+
+'‘S‹âƒtƒH[ƒ}ƒbƒgŽè”—¿‹æ•ª
+Const P_CON_ZENGIN_FORMAT_TESURYO_KUBUN_TOHO = 1    '“–•û•‰’S
+Const P_CON_ZENGIN_FORMAT_TESURYO_KUBUN_SENPOU = 2  'æ•û•‰’S
 
 'yŒ‹‰ÊƒR[ƒhz
 Const P_CON_RESULT_CODE_MISHIME_HACCHU_DATA_EXIST = 101     'Œ©’÷‚ß”­’ƒf[ƒ^‚ª‘¶Ý‚·‚é

@@ -21,6 +21,7 @@ Response.Clear()
 '*              : Rev 17.3.23  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) by 力久
 '*        　　　: Rev 18.11.21 No.18_041 食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 藤本
 '*        　　　: Rev 19.3.27 No.18_015 軽減税率対応(s-57) by 藤本
+'*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '************************************************************************
     
     '--------------------------------------------------------
@@ -278,6 +279,7 @@ Function afGetKigyoShiiresakiInfoList()
     xSql = xSql & " , WK_食材.標準税率食材存在フラグ"     '94
     xSql = xSql & " , WK_食材.軽減税率食材存在フラグ "    '95
     xSql = xSql & " , WK_食材.非課税食材存在フラグ "      '96
+    xSql = xSql & " , ISNULL([M_企業仕入先].[全銀フォーマット手数料区分],1) AS 全銀フォーマット手数料区分 " '97
 
     xSql = xSql & " FROM [M_仕入先] WITH(NOLOCK)"
     xSql = xSql & " INNER JOIN [M_企業選択] WITH(NOLOCK) "
@@ -1347,6 +1349,21 @@ Dim xintShokuchiToriatukaiKubun
             </td>
             <td class="cell_field" nowrap>
                 <input type="text" id="strKigyoTekikakuSeikyusho_Message" maxlength="100" style="width:400px;" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_MESSAGE,0)) %>" />
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_ZenginFormatTesuryoKubun')">
+                  全銀フォーマット手数料区分
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <input type="radio" id="rdoZenginFormatTesuryoKubun_<% cwStr(P_CON_ZENGIN_FORMAT_TESURYO_KUBUN_TOHO) %>" name="rdoShiiresakiUseShokuzaiSettingKubun" 
+                 value="<% cwStr(P_CON_ZENGIN_FORMAT_TESURYO_KUBUN_TOHO) %>" <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_ZENGIN_FORMAT_TESURYO_KUBUN,0), P_CON_ZENGIN_FORMAT_TESURYO_KUBUN_TOHO)) %> />
+                <label for="rdoZenginFormatTesuryoKubun_<% cwStr(P_CON_ZENGIN_FORMAT_TESURYO_KUBUN_TOHO) %>">当方負担</label>
+                <input type="radio" id="rdoZenginFormatTesuryoKubun_<% cwStr(P_CON_ZENGIN_FORMAT_TESURYO_KUBUN_SENPOU) %>" name="rdoShiiresakiUseShokuzaiSettingKubun"
+                value="<% cwStr(P_CON_ZENGIN_FORMAT_TESURYO_KUBUN_SENPOU) %>" <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_ZENGIN_FORMAT_TESURYO_KUBUN,0), P_CON_ZENGIN_FORMAT_TESURYO_KUBUN_SENPOU)) %> />
+                <label for="rdoZenginFormatTesuryoKubun_<% cwStr(P_CON_ZENGIN_FORMAT_TESURYO_KUBUN_SENPOU) %>">先方負担</label>                
             </td>
         </tr>
     </table>

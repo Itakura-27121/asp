@@ -12,6 +12,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 17.3.23  No.16_074 æˆøİ’èƒ}ƒXƒ^‚Ì‰üC‚¨‚æ‚Ñd“üæƒ‚ƒWƒ…[ƒ‹‚Ö‚Ì•W€•\¦(s-554) by —Í‹v
 '*        @@@: Rev 18.11.21 No.18_041 HŞƒ}ƒXƒ^ŠÖ˜A‹@”\‰üC(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by “¡–{
 '*        @@@: Rev 19.3.27  No.18_015 ŒyŒ¸Å—¦‘Î‰(s-57) by “¡–{
+'*              : Rev 22.5.26 V2A9-300 ƒtƒ@[ƒ€ƒoƒ“ƒLƒ“ƒO‘Î‰is-1133j by ìã
 '************************************************************************
 
 'yƒfƒoƒbƒOƒ‚[ƒhƒtƒ‰ƒOz
@@ -131,6 +132,7 @@ Dim aplngInvoiceRegistrationNumberOutputKubun   '“KŠi¿‹‘”­s–‹ÆÒ“o˜^”Ô†o—
 Dim apstrInvoice_ShiiresakiRegistrationNumber   'Šé‹Æ”­s“KŠi¿‹‘ d“üæ“o˜^”Ô†
 Dim apblnDisplay_Invoice_ShiiresakiRegistrationNumber   'Šé‹Æ”­s“KŠi¿‹‘ d“üæ“o˜^”Ô† ƒeƒLƒXƒgƒ{ƒbƒNƒX•\¦ƒtƒ‰ƒO(”ñ•\¦€–Ú‚Å‚ ‚ê‚ÎXV‚µ‚È‚¢)
 Dim apstrInvoice_Message                   'Šé‹Æ”­s“KŠi¿‹‘ Šm”FƒƒbƒZ[ƒW
+Dim aplngZenginFormatTesuryoKubun	       '‘S‹âƒtƒH[ƒ}ƒbƒgè”—¿‹æ•ª
 Dim aplngRebateSettingsUseKubun	            'Š„–ßİ’èg—p‹æ•ª
 Dim aplngRebateKingakuTaxRateKubun          'Š„–ß‹àŠzÅ—¦‹æ•ª
 Dim aplngRebateDenpyoCreateKubun            'Š„–ß“`•[ì¬‹æ•ª
