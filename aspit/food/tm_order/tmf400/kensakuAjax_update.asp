@@ -22,6 +22,7 @@ Response.Clear()
 '*        　　　: Rev 17.9.5   No.17_020 発注締不正データ防止完全対応(s-14) by 吉村み
 '*        　　　: Rev 18.11.21 No.18_041 食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 藤本
 '*        　　　: Rev 19.3.27 No.18_015 軽減税率対応(s-57) by 藤本
+'*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '************************************************************************
     
     '--------------------------------------------------------
@@ -84,6 +85,7 @@ Response.Clear()
     apblnDisplay_Invoice_ShiiresakiRegistrationNumber = (apRequestDataMap.GetLng("hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber", 0) = 1)
     apstrInvoice_ShiiresakiRegistrationNumber  = G_CON_CHAR_REGISTRATION_NUMBER_INITIAL & apRequestDataMap.GetStrNullToDefault("strKigyoTekikakuSeikyusho_ShiiresakiTourokuNumber","")
     apstrInvoice_Message                  = apRequestDataMap.GetStrNullToDefault("strKigyoTekikakuSeikyusho_Message","")
+    aplngZenginFormatTesuryoKubun         = apRequestDataMap.GetLng("rdoZenginFormatTesuryoKubun",P_CON_ZENGIN_FORMAT_TESURYO_KUBUN_TOHO)
     aplngRebateSettingsUseKubun             = apRequestDataMap.GetLng("lngRebateSettingsUseKubun",P_CON_REBATE_SETTINGS_USE_KUBUN_OFF)
     aplngRebateKingakuTaxRateKubun          = apRequestDataMap.GetLng("lngRebateKingakuTaxrateKubun", P_CON_REBATE_KINGAKU_TAXRATE_KUBUN_STANDARD)
     aplngRebateDenpyoCreateKubun            = apRequestDataMap.GetLng("lngRebateDenpyoCreateKubun", P_CON_REBATE_DENPYO_CREATE_KUBUN_OFF)
@@ -639,6 +641,7 @@ Function afInsertTable_KigyoShiiresaki()
     End If
 
     xSql = xSql & ",[企業発行適格請求書_確認メッセージ]"
+    xSql = xSql & ",[全銀フォーマット手数料区分]"
     xSql = xSql & ",[ﾕｰｻﾞID] "
     xSql = xSql & ",[更新日付] "
     xSql = xSql & ") VALUES ( "
@@ -738,6 +741,8 @@ Function afInsertTable_KigyoShiiresaki()
 
     xSql = xSql & " ,? "
     Call xParameterList.AddVarchar(apstrInvoice_Message, 100)     '企業発行適格請求書_確認メッセージ , varchar(100)
+    xSql = xSql & " ,? "
+    Call xParameterList.AddNumeric(aplngZenginFormatTesuryoKubun, 1, 0) '全銀フォーマット手数料区分 , numeric(1,0)
     xSql = xSql & " ,? "
     Call xParameterList.AddVarchar(apstrLogonUserId,8)                      'ﾕｰｻﾞID           , varchar(8)
     xSql = xSql & " ,? "
@@ -1041,6 +1046,9 @@ Function afUpdateTable_KigyoShiiresaki()
 
     xSql = xSql & ",[企業発行適格請求書_確認メッセージ] = ? "
     Call xParameterList.AddVarchar(apstrInvoice_Message, 100)     '企業発行適格請求書_確認メッセージ , varchar(100)
+    
+    xSql = xSql & ",[全銀フォーマット手数料区分] = ?  "
+    Call xParameterList.AddNumeric(aplngZenginFormatTesuryoKubun, 1, 0) '全銀フォーマット手数料区分 , numeric(1,0)
 
     xSql = xSql & ",[ﾕｰｻﾞID] = ?  "
     Call xParameterList.AddVarchar(apstrLogonUserId,8)                      'ﾕｰｻﾞID           , varchar(8)
