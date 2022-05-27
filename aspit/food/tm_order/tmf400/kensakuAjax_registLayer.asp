@@ -1358,10 +1358,10 @@ Dim xintShokuchiToriatukaiKubun
                 </span>
             </td>
             <td class="cell_field" nowrap>
-                <input type="radio" id="rdoZenginFormatTesuryoKubun_<% cwStr(P_CON_ZENGIN_FORMAT_TESURYO_KUBUN_TOHO) %>" name="rdoShiiresakiUseShokuzaiSettingKubun" 
+                <input type="radio" id="rdoZenginFormatTesuryoKubun_<% cwStr(P_CON_ZENGIN_FORMAT_TESURYO_KUBUN_TOHO) %>" name="rdoZenginFormatTesuryoKubun" 
                  value="<% cwStr(P_CON_ZENGIN_FORMAT_TESURYO_KUBUN_TOHO) %>" <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_ZENGIN_FORMAT_TESURYO_KUBUN,0), P_CON_ZENGIN_FORMAT_TESURYO_KUBUN_TOHO)) %> />
                 <label for="rdoZenginFormatTesuryoKubun_<% cwStr(P_CON_ZENGIN_FORMAT_TESURYO_KUBUN_TOHO) %>">“–•û•‰’S</label>
-                <input type="radio" id="rdoZenginFormatTesuryoKubun_<% cwStr(P_CON_ZENGIN_FORMAT_TESURYO_KUBUN_SENPOU) %>" name="rdoShiiresakiUseShokuzaiSettingKubun"
+                <input type="radio" id="rdoZenginFormatTesuryoKubun_<% cwStr(P_CON_ZENGIN_FORMAT_TESURYO_KUBUN_SENPOU) %>" name="rdoZenginFormatTesuryoKubun"
                 value="<% cwStr(P_CON_ZENGIN_FORMAT_TESURYO_KUBUN_SENPOU) %>" <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_ZENGIN_FORMAT_TESURYO_KUBUN,0), P_CON_ZENGIN_FORMAT_TESURYO_KUBUN_SENPOU)) %> />
                 <label for="rdoZenginFormatTesuryoKubun_<% cwStr(P_CON_ZENGIN_FORMAT_TESURYO_KUBUN_SENPOU) %>">æ•û•‰’S</label>                
             </td>
