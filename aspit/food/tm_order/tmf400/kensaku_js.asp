@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 17.3.23  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) by 力久
 '*        　　　: Rev 18.11.21 No.18_041 食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 藤本
 '*        　　　: Rev 19.3.27  No.18_015 軽減税率対応(s-57) by 藤本
+'*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '************************************************************************
 
 
@@ -805,6 +806,9 @@ function asInitialize_Setting(vResetFlg) {
             if ($("#strKigyoTekikakuSeikyusho_Message").val() !== cfConfirmClosePopup.strKigyoTekikakuSeikyusho_Message) {
                 xFlgModify = true;
             }
+            if ($("input[name=rdoZenginFormatTesuryoKubun]:checked").val() !== cfConfirmClosePopup.rdoZenginFormatTesuryoKubun) {
+                xFlgModify = true;
+            }
             if ($("input[name=lngRebateSettingsUseKubun]:checked").val() !== cfConfirmClosePopup.lngRebateSettingsUseKubun) {
                 xFlgModify = true;
             }
@@ -898,6 +902,7 @@ function asInitialize_Setting(vResetFlg) {
         cfConfirmClosePopup.lngTekikakuSeikyushoJigyoshaNumberOutputKubun = $("input[name=lngTekikakuSeikyushoJigyoshaNumberOutputKubun]:checked").val();
         cfConfirmClosePopup.strKigyoTekikakuSeikyusho_ShiiresakiTourokuNumber = $("#strKigyoTekikakuSeikyusho_ShiiresakiTourokuNumber").val();
         cfConfirmClosePopup.strKigyoTekikakuSeikyusho_Message = $("#strKigyoTekikakuSeikyusho_Message").val();
+        cfConfirmClosePopup.rdoZenginFormatTesuryoKubun = $("input[name=rdoZenginFormatTesuryoKubun]:checked").val();
         cfConfirmClosePopup.lngRebateSettingsUseKubun = $("input[name=lngRebateSettingsUseKubun]:checked").val();
         cfConfirmClosePopup.lngRebateKingakuTaxrateKubun = $("input[name=lngRebateKingakuTaxrateKubun]:checked").val();
         cfConfirmClosePopup.lngRebateDenpyoCreateKubun = $("input[name=lngRebateDenpyoCreateKubun]:checked").val();
