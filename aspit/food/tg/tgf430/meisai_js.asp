@@ -1418,10 +1418,10 @@ function afMenuWtUpdateMethod(){
 	        xstrDataList_FurikaeSuryo.push($("#idMeisaiMenuFurikaeSuryou_"+ i).val());
 	    }
 	    //xstrDataList_FurikaeSuryo.push($("#idMeisaiMenuFurikaeSuryou_"+ i).val());
-	    xstrDataList_Baika.push($("#MeisaiMenuBaika_"+ i).text().replace(/,/g,""));
-	    xstrDataList_BaikaKingaku.push($("#MeisaiMenuBaikaKingaku_"+ i).text().replace(/,/g,""));
-	    xstrDataList_Genka.push($("#MeisaiMenuGenka_"+ i).text().replace(/,/g,""));
-	    xstrDataList_GenkaKingaku.push($("#MeisaiMenuGenkaKingaku_"+ i).text().replace(/,/g,""));
+	    xstrDataList_Baika.push($("#MeisaiMenuBaika_"+ i).text().trim().replace(/,/g,""));
+	    xstrDataList_BaikaKingaku.push($("#MeisaiMenuBaikaKingaku_"+ i).text().trim().replace(/,/g,""));
+	    xstrDataList_Genka.push($("#MeisaiMenuGenka_"+ i).text().trim().replace(/,/g,""));
+	    xstrDataList_GenkaKingaku.push($("#MeisaiMenuGenkaKingaku_"+ i).text().trim().replace(/,/g,""));
     });
     
     
