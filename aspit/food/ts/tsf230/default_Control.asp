@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*	機能概要		: 会計連携ダウンロード：初期画面
 '*	備考			: 
 '*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
+'*                  : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '************************************************************************
 Dim xDispMode
 Dim xIsExist
@@ -38,11 +39,17 @@ ElseIf xDispMode = "1" Or (xDispMode = "9" And Not(xIsExist)) Then
 	%>
 	<!--#INCLUDE FILE="../tsf230/pattern_default.asp"-->
 	<%
-Else
+ElseIf xDispMode = "2" Or (xDispMode = "9" And Not(xIsExist)) Then
 	'会計連携変換表設定
 	apstrTitle = "会計連携変換表設定"
 	%>
 	<!--#INCLUDE FILE="../tsf230/convert_default.asp"-->
+	<%
+Else
+	'先方負担手数料設定
+	apstrTitle = "先方負担手数料設定"
+	%>
+	<!--#INCLUDE FILE="../tsf230/SenpouHutanTesuryoSettei_default.asp"-->
 	<%
 End If
 

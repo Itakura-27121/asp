@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*	備考			:
 '*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
 '*					: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*                  : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '************************************************************************
 %>
 <div class="divImageBox">
@@ -14,6 +15,7 @@ Response.Charset = "Shift_JIS"
 	<img src="<% = G_CON_IMG_CMD_INPUT_JYOKEN %>" id="imgConfig" alt="条件設定" class="img_left img_button" onclick="frmReload.hidDispMode.value=0;frmReload.submit();" />
 	<img src="<% = G_CON_IMG_CMD_PATTERN_CONFIG %>" id="imgPatternConfig" alt="パターン設定" class="img_left img_button" onclick="frmReload.hidDispMode.value=1;frmReload.submit();" />
 	<img src="<% = G_CON_IMG_CMD_CONVERT_CONFIG %>" id="imgConvertConfig" alt="変換表設定" class="img_left img_button" onclick="frmReload.hidDispMode.value=2;frmReload.submit();" />
+	<img src="<% = G_CON_IMG_CMD_SENPOU_HUTAN_TESURYO_SETTEI %>" id="SenpouHutanTesuryoSettei" alt="先方負担手数料設定" class="img_left img_button" onclick="frmReload.hidDispMode.value=3;frmReload.submit();" />
 	<%'【右側】%>
 	<% Call csCommonCommandButton("会計連携ダウンロード", Trim(Cstr(Request("hidStartMode"))), SYS_PORTAL_ID_SHIIRE) %>
 	<%If Trim(Session("wk_ComType")) <> CON_TENPO Then%>

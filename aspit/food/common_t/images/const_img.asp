@@ -1,4 +1,4 @@
-<!-- Rev 21.10.13 const_img.asp -->
+<!-- Rev 22.5.26 const_img.asp -->
 <%
 '************************************************************************
 '*  ファイル名  : const_img.asp
@@ -6,6 +6,7 @@
 '*  備考        : このファイルの更新時は今後更新履歴は書かない。
 '*              : ★１行目のリビジョンのみ更新する
 '*  更新履歴    : Rev 14.10.30 新規作成 vbs_const.asp から分離 吉村
+'*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '************************************************************************
 '★★★ 注意事項 ★★★
 ' ファイル名・定数名の命名時はすでにあるものを参考にすること
@@ -447,6 +448,7 @@ Const G_CON_IMG_CMD_SHOHIN_INFO					= "../../../food/common_t/images/command/Sho
 Const G_CON_IMG_CMD_ITF_INFO					= "../../../food/common_t/images/command/ITFInfo.gif"					'コマンドの『ITF情報』ボタン
 Const G_CON_IMG_CMD_PATTERN_CONFIG				= "../../../food/common_t/images/command/PatternConfig.gif"				'コマンドの『パターン設定』ボタン
 Const G_CON_IMG_CMD_CONVERT_CONFIG				= "../../../food/common_t/images/command/ConvertConfig.gif"				'コマンドの『変換表設定』ボタン
+Const G_CON_IMG_CMD_SENPOU_HUTAN_TESURYO_SETTEI = "../../../food/common_t/images/command/SenpouHutanTesuryoSettei.gif"	'コマンドの『先方負担手数料設定』ボタン
 Const G_CON_IMG_CMD_ORDERS_RECEIVED_BY_STORE	= "../../../food/common_t/images/command/OrdersReceivedByStore.gif"		'コマンドの『店舗別受注状況』ボタン
 Const G_CON_IMG_CMD_CHECK_BY_STORE				= "../../../food/common_t/images/command/CheckByStore.gif"				'コマンドの『店舗確認』ボタン
 Const G_CON_IMG_CMD_ALLUPDATE					= "../../../food/common_t/images/command/AllUpdate.gif"					'コマンドの『強制更新』ボタン
