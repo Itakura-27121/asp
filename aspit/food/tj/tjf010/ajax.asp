@@ -153,7 +153,13 @@ Const P_CON_COL_HACCHU_KBN_TAISHO   = 24		'発注区分対象
 				End If
 			end if			
 	End Select
-
+	
+	'【20220530保守調査用ここから】
+	If Session("wk_ComCD") = "5100511" Or Session("wk_ComCD") = "15104141" Or Session("wk_ComCD") = "13102275" Then
+		Call afInsertWork_hosyu()
+	End If
+	'【20220530保守調査用ここまで】
+	
 	'■■■■■■■■■■■■■■
 	'■ワークから抽出
 	'■■■■■■■■■■■■■■
@@ -781,6 +787,63 @@ End Function
 %>
 
 <%
+'【20220530保守調査用ここから】
+Function afInsertWork_hosyu()
+'************************************************************************
+'*  関数名		: Function afInsertWork_hosyu
+'*  機能概要	: ワーク作成（保守調査用）
+'*  引数		: 無し
+'*  戻り値		: True:成功 False:失敗
+'*  備考		: 保守調査用の一時的な実装
+'*  更新履歴	: Rev 22.5.30  V2A9-382 締時間後に受注データがひとつだけ確認できなかった件(help-7863) by 松尾
+'************************************************************************
+	Dim xSql
+
+On Error Resume Next
+	
+	'常に正常終了とする（戻り値見てないけど）
+	afInsertWork_hosyu = True 
+
+    Select Case Cint(Request("Phase"))
+		Case P_CON_PHASE_SEARCH
+			'SQL作成（DELETE）
+	        xSql = ""
+	        xSql = xSql & " DELETE FROM WJ_受注照会_調査用"
+	        xSql = xSql & "  WHERE SESSIONID = '" & Session.SessionID & "'"
+	        xSql = xSql & "    AND 作成日時 = '" & apstrSysDate & "'"
+	        'SQL実行
+	        objConn.execute xSql
+	
+	        'SQL作成（INSERT）
+	        xSql = ""
+	        xSql = xSql & " INSERT INTO WJ_受注照会_調査用"
+	        xSql = xSql & " SELECT * FROM WJ_受注照会 WHERE SESSIONID = '" & Session.SessionID & "'"
+	        xSql = xSql & "                             AND 作成日時 = '" & apstrSysDate & "'"
+            'SQL実行
+	        objConn.execute xSql
+		Case P_CON_PHASE_PREVIEW, P_CON_PHASE_SELECTPDF, P_CON_PHASE_HYOUJI
+			'SQL作成（DELETE）
+	        xSql = ""
+	        xSql = xSql & " DELETE FROM SVJ_受注照会_調査用"
+	        xSql = xSql & "  WHERE SESSIONID = '" & Session.SessionID & "'"
+	        xSql = xSql & "    AND 作成日時 = '" & apstrSysDate & "'"
+	        'SQL実行
+	        objConn.execute xSql
+	
+	        'SQL作成（INSERT）
+	        xSql = ""
+	        xSql = xSql & " INSERT INTO SVJ_受注照会_調査用"
+	        xSql = xSql & " SELECT * FROM SVJ_受注照会 WHERE SESSIONID = '" & Session.SessionID & "'"
+	        xSql = xSql & "                              AND 作成日時 = '" & apstrSysDate & "'"
+	        'SQL実行
+	        objConn.execute xSql
+	End Select
+
+End Function
+'【20220530保守調査用ここまで】
+%>
+
+<%
 Function afGetMeisaiData()
 '************************************************************************
 '*  関数名		: afGetMeisaiData
@@ -1050,7 +1113,13 @@ On Error Resume Next
 
 	'アクションログ作成
 	Call asPutActionLog("検索実行：データ抽出",xSql)
-
+	
+	'【20220530保守調査用ここから】
+	If Session("wk_ComCD") = "5100511" Or Session("wk_ComCD") = "15104141" Or Session("wk_ComCD") = "13102275" Then
+		Call csOutputLogTxt(-1, "【調査用】" & xSql, "Error", "tjf010調査用")
+	End If
+	'【20220530保守調査用ここまで】
+	
 	'SQL実行
 	Select Case cfMkArraySearchData(xSql, apLngMeisaiDataCount, apArrMeisaiData, False)
 		Case SQL_NG
@@ -5133,6 +5202,12 @@ Dim xIdx
 
 	'アクションログ作成
 	Call asPutActionLog("受注内容表示：データ抽出",xSql)
+
+    '【20220530保守調査用ここから】
+	If Session("wk_ComCD") = "5100511" Or Session("wk_ComCD") = "15104141" Or Session("wk_ComCD") = "13102275" Then
+		Call csOutputLogTxt(-1, "【調査用】" & xSql, "Error", "tjf010調査用")
+	End If
+	'【20220530保守調査用ここまで】
 
 	'SQL実行
 	Select Case cfMkArraySearchData(xSql, apLngMeisaiDataCount, apArrMeisaiData, False)
