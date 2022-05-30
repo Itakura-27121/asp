@@ -26,7 +26,7 @@ Dim apSenpouHutanTesuryoSetteiKbnCnt			'M_会計連携変換区分表データ件数
 		Call asErrorLogTxt(apstrDetail)
 	End If
 
-	apstrSubTitle = cfGetSubTitle(P_CON_SUB_TITLE_ID, P_CON_SUB_TITLE_NO, P_CON_LOG_NAME, apblnDegugMode)	
+	apstrSubTitle = cfGetSubTitle(P_CON_SUB_TITLE_ID, P_CON_SUB_TITLE_NO_1, P_CON_LOG_NAME, apblnDegugMode)	
 
 	Call cfCloseDatabase	
 

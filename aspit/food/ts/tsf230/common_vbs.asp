@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*					: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
 '*					: Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
 '*                  : Rev 19.2.21  変換表設定レイヤのレイアウトが崩れている部分を修正(help-3384) by 末永
+'*                  : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '************************************************************************
 '■定数宣言
 Const P_CON_LOG_NAME = "tsf230"
@@ -19,6 +20,7 @@ Const P_CON_MAX_COUNT_DEFAULT = 10 '定期出力実行履歴最大表示件数
 '【サブタイトル】
 Const P_CON_SUB_TITLE_ID = 18007
 Const P_CON_SUB_TITLE_NO = 0
+Const P_CON_SUB_TITLE_NO_1 = 1    '先方負担手数料設定画面
 
 Const P_CON_KBN_KEIHI_ALL = 9
 Const P_CON_KBN_KEIHI_KEIHIKAMOKU = 1
