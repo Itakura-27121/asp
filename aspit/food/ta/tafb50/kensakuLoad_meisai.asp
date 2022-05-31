@@ -141,7 +141,7 @@ Sub asAjaxMain()
     Else
         If apstrDateKikan = P_CON_DATE_KIKAN_SINGLE Then
             agSearchDateFrom = apdateUpdateDateFrom
-            agSearchDateTo = apdateUpdateDateto
+            agSearchDateTo = apdateUpdateDateFrom
         Else
             agSearchDateFrom = apdateUpdateDateFrom
             agSearchDateTo = apdateUpdateDateTo
@@ -1068,7 +1068,7 @@ Sub asCreateHtml_MeisaiSearch_KensakuJouken()
         If apstrDateKikan = P_CON_DATE_KIKAN_SINGLE or Left(apdateUpdateDateFrom,7) = Left(apdateUpdateDateTo,7) Then
             agstrHeader = Left(cfFormatDateNengappi(agSearchDateFrom), 8) & "度　　"
         Else
-            agstrHeader = Left(cfFormatDateNengappi(agSearchDateFrom), 8) & "度 ～ " & Left(cfFormatDateNengappi(agSearchDateFrom), 8) & "度　　"
+            agstrHeader = Left(cfFormatDateNengappi(agSearchDateFrom), 8) & "度 ～ " & Left(cfFormatDateNengappi(agSearchDateTo), 8) & "度　　"
         End If
         agstrHeader = agstrHeader & cfFormatDateNengappi(agSearchDateFrom) & afGetWeekDay(agSearchDateFrom) & " ～ " & cfFormatDateNengappi(agSearchDateTo) & afGetWeekDay(agSearchDateTo)
     Else
