@@ -1160,6 +1160,7 @@ Dim xIdx
 	xJoinSql = xJoinSql & " 	  , W_店舗食材情報TBL.仕入先CD "
 	xJoinSql = xJoinSql & "       , W_店舗食材情報TBL.規格  "
 	xJoinSql = xJoinSql & " 	  , 1 AS 業態店舗食材数 "
+	xJoinSql = xJoinSql & " 	  , W_店舗食材情報TBL.取扱終了日 "
 	xJoinSql = xJoinSql & "     FROM "
 	xJoinSql = xJoinSql & "       (SELECT "
 	xJoinSql = xJoinSql & " 			VM_店舗使用食材一覧.企業CD "
