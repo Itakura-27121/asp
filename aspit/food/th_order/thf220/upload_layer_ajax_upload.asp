@@ -23,6 +23,7 @@
 '*  更新履歴    : Rev 14.4.2   新規作成 by 田坂
 '*              : Rev 15.4.21  No.15_001 カクヤス発注ファイルアップロード対応 by 安田.
 '*              : Rev 15.10.5   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 22.6.2   V2A9-385 発注アップロードの送信エラー対応(help-7902) by 横尾
 '************************************************************************
     Dim apstrFileName       '送信ファイル名
     Dim apintMailSend       'メール送信(0:送信しない、1:送信する)
@@ -159,10 +160,14 @@ Function afGetFileName
 	'ファイルパス取得
     xstrFilePath   = apobjBASP.FormFileName(apBarray,"nameFilePath")
 	If xstrFilePath <> "" Then
+        'IEの場合
 		If InstrRev(xstrFilePath, "\") <> 0 Then
 			If xstrFilePath <> Mid(xstrFilePath, InstrRev(xstrFilePath, "\")) Then
 				apstrFileName = Mid(xstrFilePath, InstrRev(xstrFilePath, "\") + 1)
 			End If
+        'Chrome、Edgeの場合
+        Else
+            apstrFileName = xstrFilePath
 		End If
 
 		'エラー検出
