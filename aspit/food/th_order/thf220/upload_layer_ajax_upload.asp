@@ -160,14 +160,14 @@ Function afGetFileName
 	'ファイルパス取得
     xstrFilePath   = apobjBASP.FormFileName(apBarray,"nameFilePath")
 	If xstrFilePath <> "" Then
-        'IEの場合
+		'IEの場合
 		If InstrRev(xstrFilePath, "\") <> 0 Then
 			If xstrFilePath <> Mid(xstrFilePath, InstrRev(xstrFilePath, "\")) Then
 				apstrFileName = Mid(xstrFilePath, InstrRev(xstrFilePath, "\") + 1)
 			End If
-        'Chrome、Edgeの場合
-        Else
-            apstrFileName = xstrFilePath
+		'Chrome、Edgeの場合
+		Else
+			apstrFileName = xstrFilePath
 		End If
 
 		'エラー検出
