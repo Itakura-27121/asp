@@ -6,6 +6,7 @@
 '*  備考        : 
 '*  更新履歴    : Rev 18.1.23 No.17_084 売上日報、金種入力対応(s-812) 新規作成 by 吉村み
 '*              : Rev 19.8.9  No.18_015 軽減税率対応⑥売上管理 by 廣瀬
+'*              : Rev 22.6.3   V2A9-386 売上日報入力の入力欄移動でEnterキーが使えない件（help-7873） by 松尾
 '************************************************************************
 
 %>
@@ -1173,6 +1174,11 @@ Sub asMeisaiJavaScript()
         return true;
     }
     
+    //Enter押下でフォーカス移動
+    function afEnterToTab(vObject){
+        var xNextTabIndex = vObject.tabIndex + 1;
+        $("[tabindex=" + xNextTabIndex + "]").focus().select();
+    }
     //-->
 </script>
 <%
