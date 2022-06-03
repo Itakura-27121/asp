@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.10.29 No.19_035  ios12,android9対応(s-978)  by 川浪
 '*              : Rev 20.4.13  No.121 支払明細入力の支払内訳名称が消える不具合の改修の件（s-1056） by 廣瀬
 '*              : Rev 21.6.4   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
+'*              : Rev 22.6.3   V2A9-386 売上日報入力の入力欄移動でEnterキーが使えない件（help-7873） by 松尾
 '************************************************************************
 '■定数宣言
 const P_CON_INDEX_START		= 3		'--- 実績ﾃﾞｰﾀ取得開始ｲﾝﾃﾞｯｸｽ
@@ -1179,6 +1180,17 @@ Dim xsql
 	
 end function
 
+Function afIncrement(ByRef vIndex)
+'************************************************************************
+'*  関数名      : Function afIncrement
+'*  機能概要    : インクリメント（TabIndex付番用）
+'*  引数        : vIndex ※参照渡し
+'*  戻り値　　　: vIndexに 1 加算した値
+'************************************************************************
+	vIndex = vIndex + 1
+	afIncrement = vIndex
+End Function
+
 sub asMeisaiHTML
 '************************************************************************
 '*  関数名　　: function asMeisaiHTML() 
@@ -1206,6 +1218,9 @@ dim apintIndex
 Dim xYear
 Dim xMonth
 Dim xDay
+
+Dim xTabIndex
+xTabIndex = 0
 
 	'■入力区分で売上日報情報の表示件数制御
 	select case apintInputKbn
@@ -1380,7 +1395,7 @@ Dim xDay
                     <% if cfEqDeviceType(G_CON_DEVICE_PC) then %>
 					    <input type="text" name="txtKaisu<%= xIdx %>"	class="txtNum11" maxlength="7"	
 					     onchange="afKeisanKaisu(<%= xIdx %>, <%= apvalTblDataMeisaiMst(1,xIdx + xIdxTanpin) %>, <%= apintInputKbn %>);"
-					     onKeyDown="if(event.keyCode==13){event.keyCode=9};"
+					     onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>"
 					     value="<%= cfKanmaformat(apvalTblDataMeisai(0,xIdx + xIdxTanpin)) %>">
                     <% else %>
                         <div class="clearfix">
@@ -1394,9 +1409,9 @@ Dim xDay
 					<input type="text" name="txtKingaku<%= xIdx %>" class="txtNum11" maxlength="11" 
 					 onchange="afKeisanKingaku(<%= xIdx %>, <%= apvalTblDataMeisaiMst(1,xIdx + xIdxTanpin) %>, <%= apintInputKbn %>);" 
 		             <% if xIdx < ubound(apvalTblDataMeisaiMst,2) - xIdxTanpin then %>
-					     onKeyDown="if(event.keyCode==13){event.keyCode=9};"
+					     onKeyDown="if(event.keyCode==13){afEnterToTab(this)};"
 		             <% end if %>
-                     value="<%= cfKanmaformat(apvalTblDataMeisai(1,xIdx + xIdxTanpin)) %>">
+                     value="<%= cfKanmaformat(apvalTblDataMeisai(1,xIdx + xIdxTanpin)) %>" tabindex="<%= (afIncrement(xTabIndex)) %>">
                     <% else %>
                         <div class="clearfix">
                         <div id="lblKingaku<%= xIdx %>" class="numberArea" style="width:82px"><%= cfKanmaformat(apvalTblDataMeisai(1,xIdx + xIdxTanpin)) %></div>

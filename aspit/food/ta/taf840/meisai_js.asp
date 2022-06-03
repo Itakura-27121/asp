@@ -6,6 +6,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　  : Rev 11.7.13 新規作成　by takaki
 '*                : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
+'*                : Rev 22.6.3   V2A9-386 売上日報入力の入力欄移動でEnterキーが使えない件（help-7873） by 松尾
 '************************************************************************
 %>
 
@@ -476,6 +477,12 @@ function afPluschk(vObject){
 		return false;
 	}
 	return true;
+}
+
+//Enter押下でフォーカス移動
+function afEnterToTab(vObject){
+    var xNextTabIndex = vObject.tabIndex + 1;
+    $("[tabindex=" + xNextTabIndex + "]").focus().select();
 }
 -->
 </script>
