@@ -25,6 +25,7 @@
 '*				  : 2014/06/18 Rev 14.4.24 食の安心１次不具合対応 by 鶴田
 '*                : Rev 19.12.3  No.19_036  食の安心改修(s-971) by 川浪
 '*                : Rev 21.7.16  【保守対応】 No.269 商品情報が登録できない(help-6895) by 鈴木
+'*                : Rev 22.6.3   No.278 食の安心情報サービス　アレルゲン項目追加対応（s-1128） by 鈴木
 '************************************************************************
 %>
 <html>
@@ -69,7 +70,7 @@ history.forward();
 	Dim agstrWkTble			'登録ﾃｰﾌﾞﾙ名
 	Dim agstrInputData()	'登録中ﾃﾞｰﾀ
 	Dim agstrMessage		'ﾒｯｾｰｼﾞ
-	Dim agTableName(15)
+	Dim agTableName(16)
 	Dim agMsgFlg			'更新完了後のﾒｯｾｰｼﾞﾎﾞｯｸｽ表示ﾌﾗｸﾞ
 	Dim agstrErrMstKbn(100)	'ｴﾗｰﾏｽﾀ区分
 	Dim agstrErrKomoku(100)	'ｴﾗｰ項目名
@@ -79,7 +80,7 @@ history.forward();
 	Dim agstrCtgry0Cnt
 	Dim agJishaKubun		'自社登録商品区分
 	Dim agHissuKoumoku()	'必須設定項目
-	Dim agRirekiTableName(15)	'履歴ﾃｰﾌﾞﾙ名
+	Dim agRirekiTableName(16)	'履歴ﾃｰﾌﾞﾙ名
 	Dim agMastCtgryId		'ﾏｽﾀ識別CD
 	Dim agKosin
 	Dim agSinkiFlg
@@ -124,6 +125,7 @@ history.forward();
 	agTableName(13) = "M_FDBASPIT使用期間"
 	agTableName(14) = "M_FDBﾒｰｶｰ登録商品_IN"
 	agTableName(15) = "M_FDB公開商品設定"
+	agTableName(16) = "M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用"
 
 	agRirekiTableName(0) = "M_履歴_FDB商品情報_商品基本他"
 	agRirekiTableName(1) = "M_履歴_FDB商品情報_ｱﾚﾙｹﾞﾝ他"
@@ -141,6 +143,7 @@ history.forward();
 	agRirekiTableName(13) = "M_履歴_FDBASPIT使用期間"
 	agRirekiTableName(14) = "M_履歴_FDBﾒｰｶｰ登録商品"
 	agRirekiTableName(15) = "M_履歴_FDB公開商品設定"
+	agRirekiTableName(16) = "M_履歴_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用"
 
 	Redim agHissuKoumoku(-1)
 	
@@ -684,13 +687,15 @@ Dim xIdx
 	objConn.BeginTrans
 	Call xDebugLog("meisai.asp","afReadDataUpdate",0,"","","","") '★★★デバッグログ
 	
-	for xIdx = 0 to 13
+	for xIdx = 0 to 14
 		xSql = "UPDATE W" & agTableName(xIdx) & " SET "
 		xSql = xSql & "SESSIONID='" & Session.SessionID & "', "
 		xSql = xSql & "作成日時='" & agstrWkTime & "' "
 		xSql = xSql & "WHERE SESSIONID='" & xSessionID2 & "' "
 		xSql = xSql & "AND 作成日時='" & xDateTime2 & "' "
-		xSql = xSql & "AND 業者CD=" & xGyosyaCD2 & " "
+		If xIdx <> 14 Then
+			xSql = xSql & "AND 業者CD=" & xGyosyaCD2 & " "
+		End If
 		xSql = xSql & "AND メーカーコード='" & xMakerCD2 & "' "
 		xSql = xSql & "AND メーカープライベートコード='" & xMakerPvCD2 & "' "
 		xSql = xSql & "AND 共通商品コード='" & xShohinCD2 & "' "
@@ -704,26 +709,7 @@ Dim xIdx
 			exit function
 		end if
 	next
-	'2014/06/18 Add Start
-		xSql = "UPDATE W" & agTableName(14) & " SET "
-		xSql = xSql & "SESSIONID='" & Session.SessionID & "', "
-		xSql = xSql & "作成日時='" & agstrWkTime & "' "
-		xSql = xSql & "WHERE SESSIONID='" & xSessionID2 & "' "
-		xSql = xSql & "AND 作成日時='" & xDateTime2 & "' "
-'		xSql = xSql & "AND 業者CD=" & xGyosyaCD2 & " "
-		xSql = xSql & "AND メーカーコード='" & xMakerCD2 & "' "
-		xSql = xSql & "AND メーカープライベートコード='" & xMakerPvCD2 & "' "
-		xSql = xSql & "AND 共通商品コード='" & xShohinCD2 & "' "
-		Call xDebugLog("meisai.asp","afReadDataUpdate",3,xMakerCD2,xMakerPvCD2,xShohinCD2,xSql) '★★★デバッグログ
-		objConn.execute xSql
-		if err<>0 then
-			objConn.RollbackTrans
-			call csOutputLogTxt(err.number, "afReadDataUpdate(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error","fmf020")
-			call asDisplayMsg(99)
-			Call xDebugLog("meisai.asp","afReadDataUpdate",2,xMakerCD,xMakerPvCD,xShohinCD,xSql) '★★★デバッグログ
-			exit function
-		end if
-	'2014/06/18 Add End	
+
 	objConn.CommitTrans
 	Call xDebugLog("meisai.asp","afReadDataUpdate",1,"","","","") '★★★デバッグログ
 
@@ -822,38 +808,69 @@ Dim xIdx
 	end if
 	
 	'各FDBマスタに登録 TMP⇒WK
-	for xIdx = 0 to 13
-				
-		xSql = "INSERT INTO W" & agTableName(xIdx) & " "
+	for xIdx = 0 to 15
 		
-		if xIdx = 0 then '商品基本他
-			if agblTblFlg=1 then
-				xSql = xSql & " SELECT '" & session.SessionID & "','" & agstrWkTime & "'," & Request("hyojiFlg") & ",企業CD,"
+		If (xIdx <> 14) And (xIdx <> 15) Then
+			xSql = "INSERT INTO W" & agTableName(xIdx) & " "
+			
+			if xIdx = 0 then '商品基本他
+				if agblTblFlg=1 then
+					xSql = xSql & " SELECT '" & session.SessionID & "','" & agstrWkTime & "'," & Request("hyojiFlg") & ",企業CD,"
+				else
+					xSql = xSql & " SELECT '" & session.SessionID & "','" & agstrWkTime & "'," & Request("hyojiFlg") & ",業者CD,"
+				end if
 			else
-				xSql = xSql & " SELECT '" & session.SessionID & "','" & agstrWkTime & "'," & Request("hyojiFlg") & ",業者CD,"
+				if agblTblFlg=1 then
+					xSql = xSql & " SELECT '" & session.SessionID & "','" & agstrWkTime & "',企業CD,"
+				else
+					xSql = xSql & " SELECT '" & session.SessionID & "','" & agstrWkTime & "',業者CD,"
+				end if
 			end if
-		else
-			if agblTblFlg=1 then
-				xSql = xSql & " SELECT '" & session.SessionID & "','" & agstrWkTime & "',企業CD,"
+			
+			xSql = xSql & afSqlColumn(xIdx) 'SQL項目部作成
+			'ﾕｰｻﾞID、更新日時
+			if agKanrenUserID<>"" then
+				xSql = xSql & "'" & agKanrenUserID & "', '" & agstrWkTime & "' "
 			else
-				xSql = xSql & " SELECT '" & session.SessionID & "','" & agstrWkTime & "',業者CD,"
+				xSql = xSql & "'" & Session("LogonID") & "', '" & agstrWkTime & "' "
 			end if
-		end if
+			If xIdx = "1" Then
+				'アレルゲンの場合のみ末尾に特定ユーザ項目
+				xSql = xSql & ",[アレルギー物質：アーモンド] "
+			End If
+			xSql = xSql & "FROM " & Replace(agTableName(xIdx),"M_","TMP_") & " "
+			xSql = xSql & "WHERE 作成日時='" & xDateTime2 & "' "
+			xSql = xSql & "AND 業者CD=" & xGyosyaCD2 & " "
+			xSql = xSql & "AND 企業CD=" & xKigyoCD2 & " "
+			xSql = xSql & "AND メーカーコード='" & xMakerCD2 & "' "
+			xSql = xSql & "AND メーカープライベートコード='" & xMakerPvCD2 & "' "
+			xSql = xSql & "AND 共通商品コード='" & xShohinCD2 & "' "
+			
+		Else
+			
+			xSql = "INSERT INTO W" & agTableName(xIdx) & " "
+			xSql = xSql & " SELECT '" & session.SessionID & "','" & agstrWkTime & "',"
+			
+			xSql = xSql & afSqlColumn(xIdx) 'SQL項目部作成
+			'ﾕｰｻﾞID、更新日時
+			if agKanrenUserID<>"" then
+				xSql = xSql & "'" & agKanrenUserID & "', '" & agstrWkTime & "' "
+			else
+				xSql = xSql & "'" & Session("LogonID") & "', '" & agstrWkTime & "' "
+			end if
+			xSql = xSql & "FROM " & Replace(agTableName(xIdx),"M_","TMP_") & " "
+			xSql = xSql & "WHERE 作成日時='" & xDateTime2 & "' "
+			xSql = xSql & "AND メーカーコード='" & xMakerCD2 & "' "
+			xSql = xSql & "AND メーカープライベートコード='" & xMakerPvCD2 & "' "
+			xSql = xSql & "AND 共通商品コード='" & xShohinCD2 & "' "
+			if xIdx<>14 then
+				xSql = xSql & " AND 業者CD = " & xGyosyaCD2 & " AND 企業CD =" & xKigyoCD2
+			else
+				xSql = xSql & " AND ASPITﾒｰｶｰCD=" & agAspitMakerCD
+			end if
+			
+		End If
 		
-		xSql = xSql & afSqlColumn(xIdx) 'SQL項目部作成
-		'ﾕｰｻﾞID、更新日時
-		if agKanrenUserID<>"" then
-			xSql = xSql & "'" & agKanrenUserID & "', '" & agstrWkTime & "' "
-		else
-			xSql = xSql & "'" & Session("LogonID") & "', '" & agstrWkTime & "' "
-		end if
-		xSql = xSql & "FROM " & Replace(agTableName(xIdx),"M_","TMP_") & " "
-		xSql = xSql & "WHERE 作成日時='" & xDateTime2 & "' "
-		xSql = xSql & "AND 業者CD=" & xGyosyaCD2 & " "
-		xSql = xSql & "AND 企業CD=" & xKigyoCD2 & " "
-		xSql = xSql & "AND メーカーコード='" & xMakerCD2 & "' "
-		xSql = xSql & "AND メーカープライベートコード='" & xMakerPvCD2 & "' "
-		xSql = xSql & "AND 共通商品コード='" & xShohinCD2 & "' "
 		Call xDebugLog("meisai.asp","afReadHozonDataInsert",3,xMakerCD2,xMakerPvCD2,xShohinCD2,xSql) '★★★デバッグログ
 		objConn.execute xSql
 		if err<>0 then
@@ -863,39 +880,7 @@ Dim xIdx
 			Call xDebugLog("meisai.asp","afReadHozonDataInsert",2,xMakerCD2,xMakerPvCD2,xShohinCD2,xSql) '★★★デバッグログ
 			exit function
 		end if
-	next
-	for xIdx = 14 to 15
-	
-		xSql = "INSERT INTO W" & agTableName(xIdx) & " "
-		xSql = xSql & " SELECT '" & session.SessionID & "','" & agstrWkTime & "',"
 		
-		xSql = xSql & afSqlColumn(xIdx) 'SQL項目部作成
-		'ﾕｰｻﾞID、更新日時
-		if agKanrenUserID<>"" then
-			xSql = xSql & "'" & agKanrenUserID & "', '" & agstrWkTime & "' "
-		else
-			xSql = xSql & "'" & Session("LogonID") & "', '" & agstrWkTime & "' "
-		end if
-		xSql = xSql & "FROM " & Replace(agTableName(xIdx),"M_","TMP_") & " "
-		xSql = xSql & "WHERE 作成日時='" & xDateTime2 & "' "
-		xSql = xSql & "AND メーカーコード='" & xMakerCD2 & "' "
-		xSql = xSql & "AND メーカープライベートコード='" & xMakerPvCD2 & "' "
-		xSql = xSql & "AND 共通商品コード='" & xShohinCD2 & "' "
-		if xIdx<>14 then
-			xSql = xSql & " AND 業者CD = " & xGyosyaCD2 & " AND 企業CD =" & xKigyoCD2
-		else
-			xSql = xSql & " AND ASPITﾒｰｶｰCD=" & agAspitMakerCD
-		end if
-
-		Call xDebugLog("meisai.asp","afReadHozonDataInsert",3,xMakerCD2,xMakerPvCD2,xShohinCD2,xSql) '★★★デバッグログ
-		objConn.execute xSql
-		if err<>0 then
-			objConn.RollbackTrans
-			call csOutputLogTxt(err.number, "afReadHozonDataInsert(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error","fmf020")
-			call asDisplayMsg(99)
-			Call xDebugLog("meisai.asp","afReadHozonDataInsert",2,xMakerCD2,xMakerPvCD2,xShohinCD2,xSql) '★★★デバッグログ
-			exit function
-		end if
 	next
 	
 	objConn.CommitTrans
@@ -1267,6 +1252,21 @@ Dim xTableName
 			xSql = xSql & " AND M_FDB商品情報_商品基本他_企業.メーカーコード = '" & Request("makerCd") & "'"
 			xSql = xSql & " AND M_FDB商品情報_商品基本他_企業.メーカープライベートコード = '" & Request("makerPrvCd") & "'"
 			xSql = xSql & " AND M_FDB商品情報_商品基本他_企業.共通商品コード = '" & Request("cmGoodsCd") & "'"
+		ElseIf agstrWkTble = "M_FDB商品情報_アレルゲン他" Then
+			xSql = xSql & " FROM M_FDB商品情報_商品基本他_企業 LEFT JOIN " & agstrWkTble & "_企業"
+			xSql = xSql & " ON (M_FDB商品情報_商品基本他_企業.メーカーコード = " & agstrWkTble & "_企業.メーカーコード"
+			xSql = xSql & " AND M_FDB商品情報_商品基本他_企業.メーカープライベートコード = " & agstrWkTble & "_企業.メーカープライベートコード"
+			xSql = xSql & " AND M_FDB商品情報_商品基本他_企業.共通商品コード = " & agstrWkTble & "_企業.共通商品コード"
+			xSql = xSql & " AND M_FDB商品情報_商品基本他_企業.企業CD = " & agstrWkTble & "_企業.企業CD)"
+			xSql = xSql & " LEFT JOIN M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用_企業"
+			xSql = xSql & " ON (M_FDB商品情報_商品基本他_企業.メーカーコード = M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用_企業.メーカーコード"
+			xSql = xSql & " AND M_FDB商品情報_商品基本他_企業.メーカープライベートコード = M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用_企業.メーカープライベートコード"
+			xSql = xSql & " AND M_FDB商品情報_商品基本他_企業.共通商品コード = M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用_企業.共通商品コード"
+			xSql = xSql & " AND M_FDB商品情報_商品基本他_企業.企業CD = M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用_企業.企業CD)"
+			xSql = xSql & " WHERE M_FDB商品情報_商品基本他_企業.企業CD = " & SESSION("wk_ComCD")
+			xSql = xSql & " AND M_FDB商品情報_商品基本他_企業.メーカーコード = '" & Request("makerCd") & "'"
+			xSql = xSql & " AND M_FDB商品情報_商品基本他_企業.メーカープライベートコード = '" & Request("makerPrvCd") & "'"
+			xSql = xSql & " AND M_FDB商品情報_商品基本他_企業.共通商品コード = '" & Request("cmGoodsCd") & "'"
 		elseif agMastCtgryId = 0 then
 			xSql = xSql & " FROM M_FDB商品情報_商品基本他_企業 LEFT JOIN " & agstrWkTble & "_企業"
 			xSql = xSql & " ON (M_FDB商品情報_商品基本他_企業.メーカーコード = " & agstrWkTble & "_企業.メーカーコード"
@@ -1319,6 +1319,21 @@ Dim xTableName
 			xSql = xSql & " AND M_FDB商品情報_商品基本他.メーカープライベートコード = M_FDB商品情報_品質詳細2.メーカープライベートコード"
 			xSql = xSql & " AND M_FDB商品情報_商品基本他.共通商品コード = M_FDB商品情報_品質詳細2.共通商品コード"
 			xSql = xSql & " AND M_FDB商品情報_商品基本他.業者CD = M_FDB商品情報_品質詳細2.業者CD)"
+			xSql = xSql & " WHERE M_FDB商品情報_商品基本他.業者CD = " & Request("gyosyaCd")
+			xSql = xSql & " AND M_FDB商品情報_商品基本他.メーカーコード = '" & Request("makerCd") & "'"
+			xSql = xSql & " AND M_FDB商品情報_商品基本他.メーカープライベートコード = '" & Request("makerPrvCd") & "'"
+			xSql = xSql & " AND M_FDB商品情報_商品基本他.共通商品コード = '" & Request("cmGoodsCd") & "'"
+		ElseIf agstrWkTble = "M_FDB商品情報_アレルゲン他" Then
+			xSql = xSql & " FROM M_FDB商品情報_商品基本他 LEFT JOIN " & agstrWkTble
+			xSql = xSql & " ON (M_FDB商品情報_商品基本他.メーカーコード = " & agstrWkTble & ".メーカーコード"
+			xSql = xSql & " AND M_FDB商品情報_商品基本他.メーカープライベートコード = " & agstrWkTble & ".メーカープライベートコード"
+			xSql = xSql & " AND M_FDB商品情報_商品基本他.共通商品コード = " & agstrWkTble & ".共通商品コード"
+			xSql = xSql & " AND M_FDB商品情報_商品基本他.業者CD = " & agstrWkTble & ".業者CD)"
+			xSql = xSql & " LEFT JOIN M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用"
+			xSql = xSql & " ON (M_FDB商品情報_商品基本他.メーカーコード = M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.メーカーコード"
+			xSql = xSql & " AND M_FDB商品情報_商品基本他.メーカープライベートコード = M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.メーカープライベートコード"
+			xSql = xSql & " AND M_FDB商品情報_商品基本他.共通商品コード = M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.共通商品コード"
+			xSql = xSql & " AND M_FDB商品情報_商品基本他.業者CD = M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.業者CD)"
 			xSql = xSql & " WHERE M_FDB商品情報_商品基本他.業者CD = " & Request("gyosyaCd")
 			xSql = xSql & " AND M_FDB商品情報_商品基本他.メーカーコード = '" & Request("makerCd") & "'"
 			xSql = xSql & " AND M_FDB商品情報_商品基本他.メーカープライベートコード = '" & Request("makerPrvCd") & "'"
@@ -1799,7 +1814,7 @@ Dim xIdx
 						end if
 						
 						xSql = xSql & "'" & agstrMakerCd& "'," & "'" & agstrMakerPrvCd & "'," & "'" & agstrCmGoodsCd & "'"		
-
+						
 						'ﾕｰｻﾞID、更新日時
 						if agKanrenUserID<>"" then
 							xSql = xSql & ", '" & agKanrenUserID & "', '" & agstrWkTime & "')"
@@ -1820,18 +1835,30 @@ Dim xIdx
 				end if
 			case SQL_SUCCESS	'データ有り
 					xSql = "INSERT INTO W" & agTableName(xIdx) & " "
+					xSql = xSql & "SELECT '" & Session.SessionID & "','" & agstrWkTime & "'"
+					if agTableName(xIdx) = agTableName(0) then 'M_FDB商品情報_商品基本他
+						xSql = xSql & "," & agstrHyojiFlg
+					end if
+					xSql = xSql & ", *"
+					If xIdx = 1 Then
+						'特定ユーザ項目を付加
+						xSql = xSql & ", (SELECT [アレルギー物質：アーモンド]"
+						if agblTblFlg=1 then
+							xSql = xSql & "     FROM M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用_企業 AS M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用"
+							xSql = xSql & "    WHERE M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.企業CD = " & agTableName(xIdx) & ".企業CD"
+						else
+							xSql = xSql & "     FROM M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用"
+							xSql = xSql & "    WHERE M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.業者CD = " & agTableName(xIdx) & ".業者CD"
+						End If
+						xSql = xSql & "      AND M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.メーカーコード = " & agTableName(xIdx) & ".メーカーコード"
+						xSql = xSql & "      AND M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.メーカープライベートコード = " & agTableName(xIdx) & ".メーカープライベートコード"
+						xSql = xSql & "      AND M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.共通商品コード = " & agTableName(xIdx) & ".共通商品コード"
+						xSql = xSql & "  )"
+					End If
 					if agblTblFlg=1 then
-						if agTableName(xIdx) = agTableName(0) then 'M_FDB商品情報_商品基本他
-							xSql = xSql & "SELECT '" & Session.SessionID & "','" & agstrWkTime & "'," & agstrHyojiFlg & ", * FROM " & agTableName(xIdx) & "_企業"
-						else
-							xSql = xSql & "SELECT '" & Session.SessionID & "','" & agstrWkTime & "', * FROM " & agTableName(xIdx) & "_企業"
-						end if
+						xSql = xSql & "  FROM " & agTableName(xIdx) & "_企業 AS " & agTableName(xIdx)
 					else
-						if agTableName(xIdx) = agTableName(0) then 'M_FDB商品情報_商品基本他
-							xSql = xSql & "SELECT '" & Session.SessionID & "','" & agstrWkTime & "'," & agstrHyojiFlg & ", * FROM " & agTableName(xIdx)
-						else
-							xSql = xSql & "SELECT '" & Session.SessionID & "','" & agstrWkTime & "', * FROM " & agTableName(xIdx)
-						end if
+						xSql = xSql & "  FROM " & agTableName(xIdx)
 					end if
 					if xIdx<>14 then
 						if xIdx <> 15 then
@@ -1953,7 +1980,7 @@ Dim xIdx
 		end if
 		
 	end select
-
+	
 	xSql = "INSERT INTO WM_FDB画像情報 "
 	xSql = xSql & "SELECT '" & Session.SessionID & "','" & agstrWkTime & "',"
 	if agblTblFlg=1 then
@@ -2112,10 +2139,13 @@ Dim xNewCreateDate
 		else
 			xSql = xSql & "'" & Session("LogonID") & "', '" & agstrWkTime & "'"
 		end if
+		If xIdx = 1 Then
+			'アレルゲンのみ末尾に特定ﾕｰｻﾞ項目
+			xSql = xSql & ",[アレルギー物質：アーモンド]"
+		End If
 		xSql = xSql & " FROM " & xTableFrom
 		xSql = xSql & " WHERE SESSIONID = '" & Session.SessionID & "'"
 		xSql = xSql & " AND 作成日時 = '" & Request("hidOldWkTime") & "'"
-'2014/05/29 Add Start
 		if xIdx = 10 then
 			xSql = xSql & "AND ITFコード <> '' "
 		end if
@@ -2123,7 +2153,6 @@ Dim xNewCreateDate
 		if xIdx = 11 then
 			xSql = xSql & "AND 内訳商品のメーカープライベートコード <> '' "
 		end if
-'2014/05/29 Add End
 
 		call xDebugLog("meisai.asp","afInsertWorkTtoWorkT",3,agstrMakerCd,agstrMakerPrvCd,agstrCmGoodsCd,xSql) '★★★デバッグログ
 		objConn.execute xSql
@@ -2222,9 +2251,7 @@ Dim xSql
 		xSql = xSql & "[商品名・長], [商品名・短], [商品カナ名・長], [商品カナ名・短], レシート名, [ブランド名（漢字）], "         
 		xSql = xSql & "[ブランド名（カナ）], [サブブランド名（漢字）], 商品グループ, 変更内容, [IF/DB登録許可区分], "
 		xSql = xSql & "[ﾚｺｰﾄﾞ連番],[登録・更新・削除区分],"
-'2014/05/08 Add Start
 		xSql = xSql & "荷姿規格,"
-'2014/05/08 Add End
 	case 1 'WM_FDB商品情報_ｱﾚﾙｹﾞﾝ他
 		xSql = xSql & "メーカーコード,メーカープライベートコード,共通商品コード,"
 		xSql = xSql & "[アレルギー物質：小麦], [アレルギー物質：そば], [アレルギー物質：卵], [アレルギー物質：乳], "                
@@ -2235,9 +2262,7 @@ Dim xSql
 		xSql = xSql & "[アレルギー物質：豚肉], [アレルギー物質：まつたけ], [アレルギー物質：もも], [アレルギー物質：やまいも], "    
 		xSql = xSql & "[アレルギー物質：りんご], [アレルギー物質：ゼラチン], [アレルギー物質：バナナ], [アレルギー物質：魚介類], "  
 		xSql = xSql & "主原料の遺伝子組み換え区分, 主原料の遺伝子組み換え表示の有無, 主原料の遺伝子組み換え義務表示, "              
-'2014/05/08 Add Start
-		xSql = xSql & "[アレルギー物質：カシューナッツ],[アレルギー物質：ごま], "
-'2014/05/08 Add End
+		xSql = xSql & "[アレルギー物質：カシューナッツ],[アレルギー物質：ごま]," 
 	case 2 'WM_FDB商品情報_価格他
 		xSql = xSql & "メーカーコード,メーカープライベートコード,共通商品コード,"
 		xSql = xSql & "ユニット容量, ユニット単位コード, 消費税区分, 消費税率, [tax agency code], メーカー希望小売価格区分, "    
@@ -2307,9 +2332,7 @@ Dim xSql
 		xSql = xSql & "加工者住所, 消費者問い合わせ先, 品質情報作成承認日, 品質保持剤の有無, [有機・特定栽培表示], "              
 		xSql = xSql & "[警告・ＰＬ対応表示], 病者用食品, [妊産婦、授乳婦用調製粉乳], 乳幼児用調製粉乳, "                          
 		xSql = xSql & "[えん下困難者用食品（高齢者用食品）], 特定保健用食品, 栄養機能食品, 特別用途食品等の商品コメント, "        
-'2014/05/08 Add Start
 		xSql = xSql & "米トレーサビリティ対象区分,"
-'2014/05/08 Add End
 	case 8 'WM_FDB商品情報_品質詳細
 		xSql = xSql & "メーカーコード,メーカープライベートコード,共通商品コード,"
 		xSql = xSql & "製造者のＰＬ保険加入内容, 製造工場のアレルゲンコンタミ注意喚起, 販売者のＰＬ保険加入内容, "                
@@ -2480,7 +2503,32 @@ Dim xSousaDate
 			exit function
 		end if
 	next
-
+	
+	'特定ﾕｰｻﾞ
+	if CStr(Request("hidTmpReadFlg")) = "0" then
+		if agblTblFlg = 1 then
+			xSql = "DELETE FROM " & agTableName(16) & "_企業"
+			xSql = xSql & " WHERE 企業CD=" & agstrGyosyaCd & " "
+		else
+			xSql = "DELETE FROM " & agTableName(16)
+			xSql = xSql & " WHERE 業者CD=" & agstrGyosyaCd & " "
+		end if		
+		xSql = xSql & " AND メーカーコード='" & Request("wkMakerCd") & "'"
+		xSql = xSql & " AND メーカープライベートコード='" & Request("wkMakerPrvCd") & "'"
+		xSql = xSql & " AND 共通商品コード='" & Request("wkCmGoodsCd") & "'"
+		call xDebugLog("meisai.asp","afDeleteMasterT",3,Request("wkMakerCd"),Request("wkMakerPrvCd"),Request("wkCmGoodsCd"),xSql) '★★★デバッグログ
+		objConn.execute xSql
+		'L_ﾛｸﾞに登録
+		call csInsLog(0,xSql,1,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+		if err<>0 then
+			objConn.RollbackTrans
+			call csOutputLogTxt(err.number, "afDeleteMasterT(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error","fmf020")
+			call asDisplayMsg(99)
+			call xDebugLog("meisai.asp","afDeleteMasterT",2,Request("wkMakerCd"),Request("wkMakerPrvCd"),Request("wkCmGoodsCd"),xSql) '★★★デバッグログ
+			exit function
+		end if
+	end if
+	
 	'FDBﾒｰｶｰ商品情報
 	if cstr(SESSION("wk_ComType")) = CON_MAKERKBN or agKanrenUserID<>"" then
 	
