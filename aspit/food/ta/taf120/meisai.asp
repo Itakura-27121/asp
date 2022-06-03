@@ -6,6 +6,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 11.7.20 新規作成 by 神田
 '*                : Rev 15.8.26 内税消費税の減算を削除  by 樋野
+'*                : Rev 22.6.3   V2A9-386 売上日報入力の入力欄移動でEnterキーが使えない件（help-7873） by 松尾
 '************************************************************************
 %>
 
@@ -542,19 +543,40 @@ End Function
 %>
 
 <%
+Function afIncrement(ByRef vIndex)
+'************************************************************************
+'*  関数名    : Function afIncrement
+'*  機能概要  : インクリメント（TabIndex付番用）
+'*  引数      : vIndex ※参照渡し
+'*  戻り値    : vIndexに 1 加算した値
+'************************************************************************
+	vIndex = vIndex + 1
+	afIncrement = vIndex
+End Function
+
 Sub asMakeMeisaiHtml()
 '************************************************************************
 '*  関数名　　　: Sub asMakeMeisaiHtml()
 '*  機能概要　　: 明細を表示
 '*  引数　　　　: 無し
-'*  備考　　　　: 
+'*  備考　　　　:
 '*  更新履歴　　: Rev 11.7.20 新規作成 by 神田
 '************************************************************************
 Dim xIdx
 Dim xCount
+'精算時間⇒オーダー時間の順序でtabindexを付番したいので、別々に管理する
+Dim xSeisanTabIndex
+Dim xOrderTabIndex
 	
-	'初期化
-	xCount = 0
+'初期化
+xCount = 0
+xSeisanTabIndex = 0
+xOrderTabIndex = 0
+For	xIdx = 5 To 52 
+	If apstrUriKihonData(xIdx,0) <> "0" Then
+		xOrderTabIndex = xOrderTabIndex + 3
+	End If
+Next
 
 %>
 
@@ -650,7 +672,7 @@ Dim xCount
 			<%If apblnIsInputable Then%>
 			<input type=text maxlength=7 class="txtNum7 txt_right" name="txtSkumi<%=xCount%>" value="<%= apstrTimeData(2,xIdx) %>"
 			       onchange="afSkumi();"
-			       onKeyDown="if(event.keyCode==13){event.keyCode=9};"></input>
+			       onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xSeisanTabIndex) %>"></input>
 			<%Else%>
 			<input type="hidden" name="txtSkumi<%=xCount%>" value="<%= apstrTimeData(2,xIdx) %>">
 			<%= afKanmaformat(apstrTimeData(2,xIdx)) %>
@@ -661,7 +683,7 @@ Dim xCount
 			<%If apblnIsInputable Then%>
 			<input type=text maxlength=7 class="txtNum7 txt_right" name="txtSkyaku<%=xCount%>" value="<%= apstrTimeData(3,xIdx) %>"
 			       onchange="if (afSkyaku(<%=xCount%>)){afSkyakuTan();}"
-			       onKeyDown="if(event.keyCode==13){event.keyCode=9};"></input>
+			       onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xSeisanTabIndex) %>"></input>
 			<%Else%>
 			<input type="hidden" name="txtSkyaku<%=xCount%>" value="<%= apstrTimeData(3,xIdx) %>">
 			<%= afKanmaformat(apstrTimeData(3,xIdx)) %>
@@ -672,7 +694,7 @@ Dim xCount
 			<%If apblnIsInputable Then%>
 			<input type=text maxlength=11 class="txtNum11 txt_right" name="txtSkin<%=xCount%>" value="<%= apstrTimeData(4,xIdx) %>"
 			       onchange="if (afSkyaku(<%=xCount%>)){afSkyakuTan();}" 
-			       onKeyDown="if(event.keyCode==13){if(frmMeisai.txtSkumi<%=xCount+1%>!=undefined){txtSkumi<%=xCount+1%>.focus();txtSkumi<%=xCount+1%>.select();}else{txtOkumi0.focus();txtOkumi0.select();}};"></input>
+			       onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xSeisanTabIndex) %>"></input>
 			<%Else%>
 			<input type="hidden" name="txtSkin<%=xCount%>" value="<%= apstrTimeData(4,xIdx) %>">
 			<%= afKanmaformat(apstrTimeData(4,xIdx)) %>
@@ -687,7 +709,7 @@ Dim xCount
 			<%If apblnIsInputable Then%>
 			<input type=text maxlength=7 class="txtNum7 txt_right" name="txtOkumi<%=xCount%>" value="<%= apstrTimeData(6,xIdx) %>"
 			       onchange="afOkumi();"
-			       onKeyDown="if(event.keyCode==13){event.keyCode=9};"></input>
+			       onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xOrderTabIndex) %>"></input>
 			<%Else%>
 			<input type="hidden" name="txtOkumi<%=xCount%>" value="<%= apstrTimeData(6,xIdx) %>">
 			<%= afKanmaformat(apstrTimeData(6,xIdx)) %>
@@ -698,7 +720,7 @@ Dim xCount
 			<%If apblnIsInputable Then%>
 			<input type=text maxlength=7 class="txtNum7 txt_right" name="txtOkyaku<%=xCount%>" value="<%= apstrTimeData(7,xIdx) %>"
 			       onchange="if (afOkyaku(<%=xCount%>)){afOkyakuTan();}"
-			       onKeyDown="if(event.keyCode==13){event.keyCode=9};"></input>
+			       onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xOrderTabIndex) %>"></input>
 			<%Else%>
 			<input type="hidden" name="txtOkyaku<%=xCount%>" value="<%= apstrTimeData(7,xIdx) %>">
 			<%= afKanmaformat(apstrTimeData(7,xIdx)) %>
@@ -709,7 +731,7 @@ Dim xCount
 			<%If apblnIsInputable Then%>
 			<input type=text maxlength=11 class="txtNum11 txt_right" name="txtOkin<%=xCount%>" value="<%= apstrTimeData(8,xIdx) %>"
 			       onchange="if (afOkyaku(<%=xCount%>)){afOkyakuTan();}"
-			       onKeyDown="if(event.keyCode==13){if(frmMeisai.txtOkumi<%=xCount+1%>!=undefined){txtOkumi<%=xCount+1%>.focus();txtOkumi<%=xCount+1%>.select();}};"></input>
+			       onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xOrderTabIndex) %>"></input>
 			<%Else%>
 			<input type="hidden" name="txtOkin<%=xCount%>" value="<%= apstrTimeData(8,xIdx) %>">
 			<%= afKanmaformat(apstrTimeData(8,xIdx)) %>
