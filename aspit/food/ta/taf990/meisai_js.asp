@@ -6,6 +6,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 13.3.25 新規作成 by 田坂
 '*                : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*                : Rev 22.6.3   V2A9-386 売上日報入力の入力欄移動でEnterキーが使えない件（help-7873） by 松尾
 '************************************************************************
 Dim xIdx
 Sub asMeisaiJavaScript()
@@ -223,6 +224,11 @@ function asjLoadMeisai(vUriagebi,vFukushaFlg){
 }
 // loadMeisaiコールバック
 function cfLoadMeisai_CallBack(text, status) {
+    var xTabIndex = 1;
+    //tabindex付番
+    $("#idFrmMeisai").find("input:text").each(function() {
+        $(this).attr("tabindex", xTabIndex++);
+    });
     //複写日変更後の処理
     afAfterChangeFukushabi();
 }

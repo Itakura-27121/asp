@@ -17,6 +17,7 @@ Function afMeisaiMain()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 13.3.25 新規作成 by 田坂
+'*              : Rev 22.6.3   V2A9-386 売上日報入力の入力欄移動でEnterキーが使えない件（help-7873） by 松尾
 '************************************************************************
 
 	afMeisaiMain = False
@@ -522,7 +523,7 @@ Sub asMakeMeisaiHtml()
 <br>
 
 <!-- 入力部 -->
-<form name="frmMeisai" method="post" action="default.asp" target="_self" onsubmit="return false">
+<form id="idFrmMeisai" name="frmMeisai" method="post" action="default.asp" target="_self" onsubmit="return false">
     <table align="center" border="0" cellspacing="0" cellpadding="0" width="100%">
 	    <table class="tbl_radius tbl_border">
         	<colgroup>
@@ -586,7 +587,7 @@ Sub asMakeMeisaiHtml()
 		        <td nowrap class="cell_header cell_left">廃棄金額</td>
 		        <td nowrap class="cell_field cell_right">
 			        <input type="text" name="txtHaikiKingaku" maxlength="11" class="txtNum11 CanmaFormat" value="<%=apObjA_EigyouNippouNyuryokuHF.HaikiKingaku %>"
-			         onkeydown="if(event.keyCode==13){event.keyCode=9};"/>&nbsp;&nbsp;円
+			         onkeydown="if(event.keyCode==13){afEnterToTab(this)};"/>&nbsp;&nbsp;円
 		        </td>
 	        </tr>
             <!--計画TR時間-->
@@ -594,7 +595,7 @@ Sub asMakeMeisaiHtml()
 		        <td nowrap class="cell_header cell_left">計画TR時間</td>
 		        <td nowrap class="cell_field cell_right">
 			        <input type="text" name="txtKeikakuTRjikan" maxlength="6" class="txtNum6 CanmaFormat" value="<%=apObjA_EigyouNippouNyuryokuHF.KeikakuTRjikan %>"
-			         onkeydown="if(event.keyCode==13){event.keyCode=9};"/>&nbsp;&nbsp;Ｈ
+			         onkeydown="if(event.keyCode==13){afEnterToTab(this)};"/>&nbsp;&nbsp;Ｈ
 		        </td>
 	        </tr>
             <!--TR時間-->
@@ -602,7 +603,7 @@ Sub asMakeMeisaiHtml()
 		        <td nowrap class="cell_header cell_left">TR時間</td>
 		        <td nowrap class="cell_field cell_right">
 			        <input type="text" name="txtTRjikan" maxlength="6" class="txtNum6 CanmaFormat" value="<%=apObjA_EigyouNippouNyuryokuHF.TRjikan %>"
-			         onkeydown="if(event.keyCode==13){event.keyCode=9};"/>&nbsp;&nbsp;Ｈ
+			         onkeydown="if(event.keyCode==13){afEnterToTab(this)};"/>&nbsp;&nbsp;Ｈ
 		        </td>
 	        </tr>
         </table>
@@ -683,7 +684,7 @@ Sub asMakeMeisaiHtml()
                 <!--今回メーター-->
 		        <td nowrap class="cell_field cell_left">
 			        <input type="text" name="txtDenkiMeter" id="idDenkiMeter" class="CalcDenki txtNum13 CanmaFormat" maxlength="13" value="<%=apObjA_EigyouNippouNyuryokuHF.DenkiMeter %>"
-			         onkeydown="if(event.keyCode==13){event.keyCode=9};"/>&nbsp;&nbsp;Kw
+			         onkeydown="if(event.keyCode==13){afEnterToTab(this)};"/>&nbsp;&nbsp;Kw
 		        </td>
                 <!--使用量-->
 		        <td nowrap class="cell_field cell_right">
@@ -693,7 +694,7 @@ Sub asMakeMeisaiHtml()
                 <!--単価-->
 		        <td nowrap class="cell_field cell_right">
 			        <input type="text" name="txtDenkiTanka" id="idDenkiTanka" class="CalcDenki txtNum10 CanmaFormat" maxlength="10" value="<%=apObjA_EigyouNippouNyuryokuHF.DenkiTanka %>"
-			         onkeydown="if(event.keyCode==13){event.keyCode=9};"/>&nbsp;&nbsp;円
+			         onkeydown="if(event.keyCode==13){afEnterToTab(this)};"/>&nbsp;&nbsp;円
 		        </td>
                 <!--金額-->
 		        <td nowrap class="cell_field cell_right">
@@ -711,7 +712,7 @@ Sub asMakeMeisaiHtml()
                 <!--今回メーター-->
 		        <td nowrap class="cell_field cell_left">
 			        <input type="text" name="txtGasMeter" id="idGasMeter" class="CalcGas txtNum13 CanmaFormat" maxlength="13" value="<%=apObjA_EigyouNippouNyuryokuHF.GasMeter %>"
-			         onkeydown="if(event.keyCode==13){event.keyCode=9};"/>&nbsp;&nbsp;m
+			         onkeydown="if(event.keyCode==13){afEnterToTab(this)};"/>&nbsp;&nbsp;m
 		        </td>
                 <!--使用量-->
 		        <td nowrap class="cell_field cell_right">
@@ -721,7 +722,7 @@ Sub asMakeMeisaiHtml()
                 <!--単価-->
 		        <td nowrap class="cell_field cell_right">
 			        <input type="text" name="txtGasTanka" id="idGasTanka" class="CalcGas txtNum10 CanmaFormat" maxlength="10" value="<%=apObjA_EigyouNippouNyuryokuHF.GasTanka %>"
-			         onkeydown="if(event.keyCode==13){event.keyCode=9};"/>&nbsp;&nbsp;円
+			         onkeydown="if(event.keyCode==13){afEnterToTab(this)};"/>&nbsp;&nbsp;円
 		        </td>
                 <!--金額-->
 		        <td nowrap class="cell_field cell_right">
@@ -739,7 +740,7 @@ Sub asMakeMeisaiHtml()
                 <!--今回メーター-->
 		        <td nowrap class="cell_field cell_left">
 			        <input type="text" name="txtSuidouMeter" id="idSuidouMeter" class="CalcSuidou txtNum13 CanmaFormat" maxlength="13" value="<%=apObjA_EigyouNippouNyuryokuHF.SuidouMeter %>"
-			         onkeydown="if(event.keyCode==13){event.keyCode=9};"/>&nbsp;&nbsp;m
+			         onkeydown="if(event.keyCode==13){afEnterToTab(this)};"/>&nbsp;&nbsp;m
 		        </td>
                 <!--使用量-->
 		        <td nowrap class="cell_field cell_right">
@@ -749,7 +750,7 @@ Sub asMakeMeisaiHtml()
                 <!--単価-->
 		        <td nowrap class="cell_field cell_right">
 			        <input type="text" name="txtSuidouTanka" id="idSuidouTanka" class="CalcSuidou txtNum10 CanmaFormat" maxlength="10" value="<%=apObjA_EigyouNippouNyuryokuHF.SuidouTanka %>"
-			         onkeydown="if(event.keyCode==13){event.keyCode=9};"/>&nbsp;&nbsp;円
+			         onkeydown="if(event.keyCode==13){afEnterToTab(this)};"/>&nbsp;&nbsp;円
 		        </td>
                 <!--金額-->
 		        <td nowrap class="cell_field cell_right">
@@ -765,7 +766,7 @@ Sub asMakeMeisaiHtml()
 	        <tr>
 		        <td nowrap class="cell_header cell_left">特殊行事</td>
 		        <td nowrap class="cell_field cell_right" width="100%">
-			        <input type="text" name="txtTokushuGyouji" maxlength="100" class="txt_100per" onkeydown="if(event.keyCode==13){event.keyCode=9};" value="<%=apObjA_EigyouNippouNyuryokuHF.TokushGyouji %>" />
+			        <input type="text" name="txtTokushuGyouji" maxlength="100" class="txt_100per" onkeydown="if(event.keyCode==13){afEnterToTab(this)};" value="<%=apObjA_EigyouNippouNyuryokuHF.TokushGyouji %>" />
 		        </td>
 	        </tr>
         </table>

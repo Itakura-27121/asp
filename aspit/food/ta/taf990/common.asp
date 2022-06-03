@@ -5,6 +5,7 @@
 '*  機能概要　: 共通処理
 '*  備考　　　:
 '*  更新履歴　: Rev.13.3.25 新規作成 by 田坂
+'*            : Rev 22.6.3   V2A9-386 売上日報入力の入力欄移動でEnterキーが使えない件（help-7873） by 松尾
 '************************************************************************
 '************************************************************************
 ' 定数定義
@@ -98,6 +99,13 @@ End Sub
         vObjct.value = cfChgStrToNum(vObjct.value);
 
         return true;
+    }
+    
+    //Enter押下でフォーカス移動
+    function afEnterToTab(vObject){
+        var xNextTabIndex = vObject.tabIndex + 1;
+        $(vObject).change();
+        $("[tabindex=" + xNextTabIndex + "]").focus().select();
     }
 //-->
 </script>
