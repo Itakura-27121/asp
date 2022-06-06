@@ -13,6 +13,7 @@ Sub asCreateHtml_Meisai()
 '*              : Rev 14.8.25  直近納品日不具合対応 by安田
 '*              : Rev 14.9.9   商品情報表示レイヤの共通処理化 by 末永
 '*              : Rev 21.12.1  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No22 by 吉村
+'*              : Rev 22.6.6   V2A9-388 マルチ発注入力の発注分類表示について（help-7521） by 松尾
 '************************************************************************
 	Dim xIdx
 	Dim xChuBunrui_Disp		'中分類表示関係
@@ -214,7 +215,7 @@ Sub asCreateHtml_Meisai()
 	            <input type="hidden" aspitignore="true" id="idOrderBunruiSelector_IdTenpoSelect"      value="idTenpoSelector">
 	            <input type="hidden" aspitignore="true" id="idOrderBunruiSelector_IdBumonSelect"      value="intBumonCD">
 	            <input type="hidden" aspitignore="true" id="idOrderBunruiSelector_IdShiiresakiSelect" value="idShiiresakiSelector">
-	            <input type="hidden" aspitignore="true" id="idOrderBunruiSelector_TenpoCD"            value="">
+	            <input type="hidden" aspitignore="true" id="idOrderBunruiSelector_TenpoCD"            value="<%= cfIIf(apstrwkComType = CON_TENPO, aplngLogonTempoCd, "") %>">
 	            <input type="hidden" aspitignore="true" id="idOrderBunruiSelector_BumonCD"            value="">
 	            <input type="hidden" aspitignore="true" id="idOrderBunruiSelector_ShiiresakiCD"       value="0">
 	            <input type="hidden" aspitignore="true" id="idOrderBunruiSelector_KiteiYusenFlag"     value="1">
