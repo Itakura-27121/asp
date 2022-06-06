@@ -10,6 +10,7 @@
 '*              : Rev 19.5.27 No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 松尾み
 '*              : Rev 19.8.27 NEC連携での金券反映に関して（s-964）　の対応追記 by 白水
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*              : Rev 22.6.3   V2A9-386 売上日報入力の入力欄移動でEnterキーが使えない件（help-7873） by 松尾
 '************************************************************************
 
 %>
@@ -344,6 +345,12 @@ Sub asMeisaiJavaScript()
             $("#lbl" + vObjct.id.substring(3)).text(cfNumericToCommaString(vObjct.value));
         }
         return true;
+    }
+    
+    //Enter押下でフォーカス移動
+    function afEnterToTab(vObject){
+        var xNextTabIndex = vObject.tabIndex + 1;
+        $("[tabindex=" + xNextTabIndex + "]").focus().select();
     }
 
     <%'

@@ -23,6 +23,7 @@ Response.Charset = "Shift_JIS"
 '*  備考　　　:
 '*  更新履歴　: Rev.13.3.25 新規作成 by 田坂
 '*            : Rev 14.10.21 includeファイルの変更  by 末永
+'*            : Rev 22.6.3   V2A9-386 売上日報入力の入力欄移動でEnterキーが使えない件（help-7873） by 松尾
 '************************************************************************
 
 	'セッションチェック
@@ -288,17 +289,17 @@ Dim xPrevDate
                     <!--フェアー商品-->
 		            <td nowrap class="cell_field cell_center">
 			            <input type="text" name="txtFearShouhinMei<%=xIdx%>" maxlength="50" class="txt_100per" value="<%=apObjA_EigyouNippouNyuryokuMF_Fear(xIdx).Shouhinmei %>"
-			             onkeydown="if(event.keyCode==13){event.keyCode=9};"/>
+			             onkeydown="if(event.keyCode==13){afEnterToTab(this)};"/>
 		            </td>
                     <!--売価(税抜)-->
 		            <td nowrap class="cell_field cell_center">
 			            <input type="text" name="txtFearBaika<%=xIdx%>" id="idFearBaika_<%=xIdx%>" maxlength="7" class="txtNum7 CalcUriageKingaku CalcGenkaRitu CanmaFormat" value="<%=apObjA_EigyouNippouNyuryokuMF_Fear(xIdx).ZeinukiBaika %>"
-			             onkeydown="if(event.keyCode==13){event.keyCode=9};"/>&nbsp;&nbsp;円
+			             onkeydown="if(event.keyCode==13){afEnterToTab(this)};"/>&nbsp;&nbsp;円
 		            </td>
                     <!--出数-->
 		            <td nowrap class="cell_field cell_center">
 			            <input type="text" name="txtFearShutuSu<%=xIdx%>" id="idFearShutuSu_<%=xIdx%>" class="txtNum7 CalcUriageKingaku CanmaFormat" maxlength="7" value="<%=apObjA_EigyouNippouNyuryokuMF_Fear(xIdx).Shussu %>"
-			             onkeydown="if(event.keyCode==13){event.keyCode=9};"/>
+			             onkeydown="if(event.keyCode==13){afEnterToTab(this)};"/>
 		            </td>
                     <!--売上金額-->
 		            <td nowrap class="cell_field cell_right">
@@ -308,7 +309,7 @@ Dim xPrevDate
                     <!--原価-->
 		            <td nowrap class="cell_field cell_center">
 			            <input type="text" name="txtFearGenka<%=xIdx%>" id="idFearGenka_<%=xIdx%>" class="txtNum10 CalcGenkaRitu CanmaFormat" maxlength="10" value="<%=apObjA_EigyouNippouNyuryokuMF_Fear(xIdx).Genka %>"
-			             onkeydown="if(event.keyCode==13){event.keyCode=9};"/>&nbsp;&nbsp;円
+			             onkeydown="if(event.keyCode==13){afEnterToTab(this)};"/>&nbsp;&nbsp;円
 		            </td>
                     <!--売上割合-->
 		            <td nowrap class="cell_field cell_right">
@@ -347,17 +348,17 @@ Dim xPrevDate
                     <!--商品-->
 		            <td nowrap class="cell_field cell_center">
 			            <input type="text" name="txtShouhinMei<%=xIdx%>" maxlength="50" class="txt_100per" value="<%=apObjA_EigyouNippouNyuryokuMF(xIdx).Shouhinmei %>"
-			             onkeydown="if(event.keyCode==13){event.keyCode=9};"/>
+			             onkeydown="if(event.keyCode==13){afEnterToTab(this)};"/>
 		            </td>
                     <!--売価(税抜)-->
 		            <td nowrap class="cell_field cell_center">
 			            <input type="text" name="txtBaika<%=xIdx%>" id="idBaika_<%=xIdx%>" maxlength="7" class="txtNum7 CalcUriageKingaku CalcGenkaRitu CanmaFormat" value="<%=apObjA_EigyouNippouNyuryokuMF(xIdx).ZeinukiBaika %>"
-			             onkeydown="if(event.keyCode==13){event.keyCode=9};"/>&nbsp;&nbsp;円
+			             onkeydown="if(event.keyCode==13){afEnterToTab(this)};"/>&nbsp;&nbsp;円
 		            </td>
                     <!--出数-->
 		            <td nowrap class="cell_field cell_center">
 			            <input type="text" name="txtShutuSu<%=xIdx%>" id="idShutuSu_<%=xIdx%>" maxlength="7" class="txtNum7 CalcUriageKingaku CanmaFormat" value="<%=apObjA_EigyouNippouNyuryokuMF(xIdx).Shussu %>"
-			             onkeydown="if(event.keyCode==13){event.keyCode=9};"/>
+			             onkeydown="if(event.keyCode==13){afEnterToTab(this)};"/>
 		            </td>
                     <!--売上金額-->
 		            <td nowrap class="cell_field cell_right">
@@ -367,7 +368,7 @@ Dim xPrevDate
                     <!--原価-->
 		            <td nowrap class="cell_field cell_center">
 			            <input type="text" name="txtGenka<%=xIdx%>" id="idGenka_<%=xIdx%>" class="txtNum10 CalcGenkaRitu CanmaFormat" maxlength="10" value="<%=apObjA_EigyouNippouNyuryokuMF(xIdx).Genka %>"
-			             onkeydown="if(event.keyCode==13){event.keyCode=9};"/>&nbsp;&nbsp;円
+			             onkeydown="if(event.keyCode==13){afEnterToTab(this)};"/>&nbsp;&nbsp;円
 		            </td>
                     <!--売上割合-->
 		            <td nowrap class="cell_field cell_right">

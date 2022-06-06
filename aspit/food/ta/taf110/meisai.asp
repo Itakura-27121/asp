@@ -12,6 +12,7 @@
 '*              : Rev 19.8.27 NECòAågÇ≈ÇÃã‡åîîΩâfÇ…ä÷ÇµÇƒÅis-964ÅjÅ@ÇÃëŒâûí«ãL by îíêÖ
 '*              : Rev 19.10.29 No.19_035  ios12,android9ëŒâû(s-978)  by êÏòQ
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9ëŒâûÇÃÇΩÇﬂÇÃâ¸èCÅis-1031Åj by êÏë∫
+'*              : Rev 22.6.3   V2A9-386 îÑè„ì˙ïÒì¸óÕÇÃì¸óÕóìà⁄ìÆÇ≈EnterÉLÅ[Ç™égÇ¶Ç»Ç¢åèÅihelp-7873Åj by èºîˆ
 '************************************************************************
 %>
 
@@ -1413,6 +1414,17 @@ End Function
 %>
 
 <%
+Function afIncrement(ByRef rIndex)
+'************************************************************************
+'*  ä÷êîñº      : Function afIncrement
+'*  ã@î\äTóv    : ÉCÉìÉNÉäÉÅÉìÉgÅiTabIndexïtî‘ópÅj
+'*  à¯êî        : rIndex Å¶éQè∆ìnÇµ
+'*  ñﬂÇËílÅ@Å@Å@: rIndexÇ… 1 â¡éZÇµÇΩíl
+'************************************************************************
+	rIndex = rIndex + 1
+	afIncrement = rIndex
+End Function
+
 Sub asMakeMeisaiHtml()
 '************************************************************************
 '*  ä÷êîñº      : Sub asMakeMeisaiHtml()
@@ -1429,6 +1441,8 @@ Sub asMakeMeisaiHtml()
 '************************************************************************
 Dim xWeatherArray
 Dim xIdx
+Dim xTabIndex
+xTabIndex = 0
 
 	'ìVåÛÇÃæ⁄∏ƒŒﬁØ∏ΩópîzóÒ
 	Redim xWeatherArray(2,5)
@@ -1517,7 +1531,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtSouuri" maxlength=11 class="txtNum11" value="<%=apstrTblData(8,0)%>"
 			 onchange="afSetUriage(<%=apintHasuu%>);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -1534,7 +1548,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtWaribikiKumi" maxlength=7 class="txtNum7" value="<%=apstrTblData(9,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ëg&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ëg&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ëg</div>
@@ -1547,7 +1561,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtWaribiki" maxlength=11 class="txtNum11" value="<%=apstrTblData(10,0)%>"
 			 onchange="afSetUriage(<%=apintHasuu%>);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -1564,7 +1578,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtNebikiKumi" maxlength=7 class="txtNum7" value="<%=apstrTblData(11,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ëg&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ëg&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ëg</div>
@@ -1577,7 +1591,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtNebiki" maxlength=11 class="txtNum11" value="<%=apstrTblData(12,0)%>"
 			 onchange="afSetUriage(<%=apintHasuu%>);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -1594,7 +1608,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtHansokuKumi" maxlength=7 class="txtNum7" value="<%=apstrTblData(13,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ñá&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ñá&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ñá</div>
@@ -1607,7 +1621,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtHansoku" maxlength=11 class="txtNum11" value="<%=apstrTblData(14,0)%>"
 			 onchange="afSetUriage(<%=apintHasuu%>);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -1637,7 +1651,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtService" maxlength=11 class="txtNum11" value="<%=apstrTblData(15,0)%>"
 			 onchange="afSetUriage(<%=apintHasuu%>);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -1671,7 +1685,7 @@ Dim xIdx
                 <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 		            <input type=text name="txtSoto" maxlength=11 class="txtNum11" value="<%=apstrTblData(17,0)%>"
 		             onchange="afCanmaFormat(this);"
-		             onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+		             onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
                 <% Else %>
 		            <div class="clearfix">
 		            	<div class="textTani">â~</div>
@@ -1690,7 +1704,7 @@ Dim xIdx
                 <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
                 <input type=text name="txtSotoStandard" maxlength=11 class="txtNum11" value="<%=apstrTblData(70,0)%>"
 	    	    	 onchange="afSetReducedTaxRateItemGoukei(document.frmMeisai.txtSotoStandard, document.frmMeisai.txtSotoReduce, lblSotoGoukei, document.frmMeisai.txtSoto);"
-	    	    	 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+	    	    	 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
                 <% Else %>
                     <div class="clearfix">
 		            	<div class="textTani">â~</div>
@@ -1707,7 +1721,7 @@ Dim xIdx
                 <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
                 <input type=text name="txtSotoReduce" maxlength=11 class="txtNum11" value="<%=apstrTblData(71,0)%>"
 	    	    	 onchange="afSetReducedTaxRateItemGoukei(document.frmMeisai.txtSotoStandard, document.frmMeisai.txtSotoReduce, lblSotoGoukei, document.frmMeisai.txtSoto);"
-	    	    	 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+	    	    	 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
                 <% Else %>
                     <div class="clearfix">
 		            	<div class="textTani">â~</div>
@@ -1730,7 +1744,7 @@ Dim xIdx
                 <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			        <input type=text name="txtUchi" maxlength=11 class="txtNum11" value="<%=apstrTblData(18,0)%>"
 			         onchange="afCanmaFormat(this);"
-			         onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			         onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
                 <% Else %>
 			        <div class="clearfix">
 			        	<div class="textTani">â~</div>
@@ -1749,7 +1763,7 @@ Dim xIdx
                 <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
                 <input type=text name="txtUchiStandard" maxlength=11 class="txtNum11" value="<%=apstrTblData(72,0)%>"
 	    	    	 onchange="afSetReducedTaxRateItemGoukei(document.frmMeisai.txtUchiStandard, document.frmMeisai.txtUchiReduce, lblUchiGoukei, document.frmMeisai.txtUchi);"
-	    	    	 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+	    	    	 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
                 <% Else %>
                     <div class="clearfix">
 		            	<div class="textTani">â~</div>
@@ -1766,7 +1780,7 @@ Dim xIdx
                 <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
                 <input type=text name="txtUchiReduce" maxlength=11 class="txtNum11" value="<%=apstrTblData(73,0)%>"
 	    	    	 onchange="afSetReducedTaxRateItemGoukei(document.frmMeisai.txtUchiStandard, document.frmMeisai.txtUchiReduce, lblUchiGoukei, document.frmMeisai.txtUchi);"
-	    	    	 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+	    	    	 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
                 <% Else %>
                     <div class="clearfix">
 		            	<div class="textTani">â~</div>
@@ -1785,7 +1799,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtHika" maxlength=11 class="txtNum11" value="<%=apstrTblData(19,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -1807,7 +1821,7 @@ Dim xIdx
                 <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 		            <input type=text name="txtSyouhi" maxlength=11 class="txtNum11" value="<%=apstrTblData(20,0)%>"
 		             onchange="afSetGoukei();"
-		             onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+		             onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
                 <% Else %>
 		            <div class="clearfix">
 		            	<div class="textTani">â~</div>
@@ -1826,7 +1840,7 @@ Dim xIdx
                 <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
                 <input type=text name="txtSyouhiStandard" maxlength=11 class="txtNum11" value="<%=apstrTblData(74,0)%>"
 	    	    	 onchange="afSetReducedTaxRateItemGoukei(document.frmMeisai.txtSyouhiStandard, document.frmMeisai.txtSyouhiReduce, lblSyouhiGoukei, document.frmMeisai.txtSyouhi);afSetGoukei();"
-	    	    	 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+	    	    	 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
                 <% Else %>
                     <div class="clearfix">
 		            	<div class="textTani">â~</div>
@@ -1843,7 +1857,7 @@ Dim xIdx
                 <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
                 <input type=text name="txtSyouhiReduce" maxlength=11 class="txtNum11" value="<%=apstrTblData(75,0)%>"
 	    	    	 onchange="afSetReducedTaxRateItemGoukei(document.frmMeisai.txtSyouhiStandard, document.frmMeisai.txtSyouhiReduce, lblSyouhiGoukei, document.frmMeisai.txtSyouhi);afSetGoukei();"
-	    	    	 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+	    	    	 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
                 <% Else %>
                     <div class="clearfix">
 		            	<div class="textTani">â~</div>
@@ -1866,7 +1880,7 @@ Dim xIdx
                 <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 		        <input type=text name="txtUchiSyouhi" maxlength=11 class="txtNum11" value="<%=apstrTblData(21,0)%>"
 		         onchange="afSetGoukei();"
-		         onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+		         onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
                 <% Else %>
 		            <div class="clearfix">
 		            	<div class="textTani">â~</div>
@@ -1885,7 +1899,7 @@ Dim xIdx
                 <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
                 <input type=text name="txtUchiSyouhiStandard" maxlength=11 class="txtNum11" value="<%=apstrTblData(76,0)%>"
 	    	    	 onchange="afSetReducedTaxRateItemGoukei(document.frmMeisai.txtUchiSyouhiStandard, document.frmMeisai.txtUchiSyouhiReduce, lblUchiSyouhiGoukei, document.frmMeisai.txtUchiSyouhi);"
-	    	    	 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+	    	    	 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
                 <% Else %>
                     <div class="clearfix">
 		            	<div class="textTani">â~</div>
@@ -1902,7 +1916,7 @@ Dim xIdx
                 <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
                 <input type=text name="txtUchiSyouhiReduce" maxlength=11 class="txtNum11" value="<%=apstrTblData(77,0)%>"
 	    	    	 onchange="afSetReducedTaxRateItemGoukei(document.frmMeisai.txtUchiSyouhiStandard, document.frmMeisai.txtUchiSyouhiReduce, lblUchiSyouhiGoukei, document.frmMeisai.txtUchiSyouhi);"
-	    	    	 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+	    	    	 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
                 <% Else %>
                     <div class="clearfix">
 		            	<div class="textTani">â~</div>
@@ -1921,7 +1935,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtNewaribikiZei" maxlength=11 class="txtNum11" value="<%=apstrTblData(67,0)%>"
 			 onchange="afSetGoukei();"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -1946,7 +1960,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtKumi" maxlength=7 class="txtNum7" value="<%=apstrTblData(22,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ëg&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ëg&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ëg</div>
@@ -1964,7 +1978,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtKyaku" maxlength=7 class="txtNum7" value="<%=apstrTblData(23,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ñº&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ñº&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ñº</div>
@@ -1988,7 +2002,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtGenkumi" maxlength=7 class="txtNum7" value="<%=apstrTblData(24,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -2001,7 +2015,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtGen" maxlength=11 class="txtNum11" value="<%=apstrTblData(25,0)%>"
 			 onchange="afGenkin();"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2018,7 +2032,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtCrekumi" maxlength=7 class="txtNum7" value="<%=apstrTblData(26,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -2031,7 +2045,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtCre" maxlength=11 class="txtNum11" value="<%=apstrTblData(27,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2048,7 +2062,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtKinkumi" maxlength=7 class="txtNum7" value="<%=apstrTblData(28,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -2061,7 +2075,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtKin" maxlength=11 class="txtNum11" value="<%=apstrTblData(29,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2079,7 +2093,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtCTAkumi" maxlength=7 class="txtNum7" value="<%=apstrTblData(30,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -2092,7 +2106,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtCTA" maxlength=11 class="txtNum11" value="<%=apstrTblData(31,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2110,7 +2124,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtCTNkumi" maxlength=7 class="txtNum7" value="<%=apstrTblData(32,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -2123,7 +2137,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtCTN" maxlength=11 class="txtNum11" value="<%=apstrTblData(33,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2140,7 +2154,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtKakekumi" maxlength=7 class="txtNum7" value="<%=apstrTblData(34,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -2153,7 +2167,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtKake" maxlength=11 class="txtNum11" value="<%=apstrTblData(35,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2170,7 +2184,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtHasukumi" maxlength=7 class="txtNum7" value="<%=apstrTblData(36,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -2183,7 +2197,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtHasu" maxlength=11 class="txtNum11" value="<%=apstrTblData(37,0)%>"
 			 onchange="afSetUriage(<%=apintHasuu%>);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2210,7 +2224,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtHandyken" maxlength=7 class="txtNum7" value="<%=apstrTbl2Data(6,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -2223,7 +2237,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtHandy" maxlength=11 class="txtNum11" value="<%=apstrTbl2Data(7,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2244,7 +2258,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtTeiken" maxlength=7 class="txtNum7" value="<%=apstrTblData(40,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -2257,7 +2271,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtTei" maxlength=11 class="txtNum11" value="<%=apstrTblData(41,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2278,7 +2292,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtBeforeKaikeiken" maxlength=7 class="txtNum7" value="<%=apstrTbl2Data(8,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -2291,7 +2305,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtBeforeKaikei" maxlength=11 class="txtNum11" value="<%=apstrTbl2Data(9,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2312,7 +2326,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtModoken" maxlength=7 class="txtNum7" value="<%=apstrTblData(38,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -2325,7 +2339,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtModo" maxlength=11 class="txtNum11" value="<%=apstrTblData(39,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2343,7 +2357,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtJyunbi" maxlength=11 class="txtNum11" value="<%=apstrTblData(42,0)%>"
 			 onchange="afSetRiron();"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2368,7 +2382,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtNyuken" maxlength=7 class="txtNum7" value="<%=apstrTblData(43,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -2381,7 +2395,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtNyu" maxlength=11 class="txtNum11" value="<%=apstrTblData(44,0)%>"
 			 onchange="afSetRiron();"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2398,7 +2412,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtSyuken" maxlength=7 class="txtNum7" value="<%=apstrTblData(45,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -2411,7 +2425,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtSyu" maxlength=11 class="txtNum11" value="<%=apstrTblData(46,0)%>"
 			 onchange="afSetRiron();"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2428,7 +2442,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtHenken" maxlength=7 class="txtNum7" value="<%=apstrTblData(47,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -2441,7 +2455,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtHen" maxlength=11 class="txtNum11" value="<%=apstrTblData(48,0)%>"
 			 onchange="afSetRiron();"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2467,7 +2481,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtRejiZan" maxlength=11 class="txtNum11" value="<%=apstrTblData(49,0)%>"
 			 onchange="afSetNyukin();"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2485,7 +2499,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text id="txtKabu" name="txtKabu" maxlength=11 class="txtNum11" value="<%=apstrTblData(52,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2520,7 +2534,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtShiireJ" maxlength=11 class="txtNum11" value="<%=apstrTblData(53,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2538,7 +2552,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtShiire" maxlength=11 class="txtNum11" value="<%=apstrTblData(54,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2556,7 +2570,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtKuri" maxlength=11 class="txtNum11" value="<%=apstrTblData(55,0)%>"
 			 onchange="afSetNyukin();"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2574,7 +2588,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtTuri" maxlength=11 class="txtNum11" value="<%=apstrTblData(51,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2592,7 +2606,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtGinnyu" maxlength=11 class="txtNum11" value="<%=apstrTblData(50,0)%>"
 			 onchange="afSetNyukin();"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2648,7 +2662,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txt10000" maxlength=4 class="txtNum5" value="<%=apstrTblData(57,0)%>"
 			 onchange="afSetKinsyu(document.frmMeisai.txt10000,txt10000KG,10000);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ñá&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ñá&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ñá</div>
@@ -2668,7 +2682,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txt5000" maxlength=4 class="txtNum5" value="<%=apstrTblData(58,0)%>"
 			 onchange="afSetKinsyu(document.frmMeisai.txt5000,txt5000KG,5000);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ñá&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ñá&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ñá</div>
@@ -2688,7 +2702,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txt2000" maxlength=4 class="txtNum5" value="<%=apstrTblData(59,0)%>"
 			 onchange="afSetKinsyu(document.frmMeisai.txt2000,txt2000KG,2000);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ñá&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ñá&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ñá</div>
@@ -2708,7 +2722,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txt1000" maxlength=4 class="txtNum5" value="<%=apstrTblData(60,0)%>"
 			 onchange="afSetKinsyu(document.frmMeisai.txt1000,txt1000KG,1000);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ñá&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ñá&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ñá</div>
@@ -2728,7 +2742,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txt500" maxlength=4 class="txtNum5" value="<%=apstrTblData(61,0)%>"
 			 onchange="afSetKinsyu(document.frmMeisai.txt500,txt500KG,500);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ñá&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ñá&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ñá</div>
@@ -2748,7 +2762,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txt100" maxlength=4 class="txtNum5" value="<%=apstrTblData(62,0)%>"
 			 onchange="afSetKinsyu(document.frmMeisai.txt100,txt100KG,100);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ñá&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ñá&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ñá</div>
@@ -2768,7 +2782,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txt50" maxlength=4 class="txtNum5" value="<%=apstrTblData(63,0)%>"
 			 onchange="afSetKinsyu(document.frmMeisai.txt50,txt50KG,50);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ñá&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ñá&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ñá</div>
@@ -2788,7 +2802,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txt10" maxlength=4 class="txtNum5" value="<%=apstrTblData(64,0)%>"
 			 onchange="afSetKinsyu(document.frmMeisai.txt10,txt10KG,10);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ñá&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ñá&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ñá</div>
@@ -2808,7 +2822,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txt5" maxlength=4 class="txtNum5" value="<%=apstrTblData(65,0)%>"
 			 onchange="afSetKinsyu(document.frmMeisai.txt5,txt5KG,5);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ñá&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ñá&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ñá</div>
@@ -2828,7 +2842,7 @@ Dim xIdx
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txt1" maxlength=5 class="txtNum6" value="<%=apstrTblData(66,0)%>"
 			 onchange="afSetKinsyu(document.frmMeisai.txt1,txt1KG,1);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ñá&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ñá&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ñá</div>
@@ -2878,7 +2892,7 @@ If apintTicketMstFlg = 0 Then%>
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtTM<%=xIdx%>" maxlength=7 class="txtNum7" value="<%=apstrTicketData(3,xIdx)%>"
 			 onchange="afCanmaFormat(document.frmMeisai.txtTM<%=xIdx%>);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;âÒ&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;âÒ&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">âÒ</div>
@@ -2892,7 +2906,7 @@ If apintTicketMstFlg = 0 Then%>
 			<input type=text name="txtTK<%=xIdx%>" maxlength=11 class="txtNum11" value="<%=apstrTicketData(4,xIdx)%>"
 			 onchange="if(afCanmaFormat(document.frmMeisai.txtTK<%=xIdx%>)){afTicketSum()};"
 	<%'If xIdx <> Ubound(apstrTicketData,2) Then%>
-			onKeyDown="if(event.keyCode==13){event.keyCode=9};"
+			onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>"
 	<%'End If%>
 			 >
 			&nbsp;â~&nbsp;
@@ -2944,7 +2958,7 @@ End If%>
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtHansokuTaishoUriage" maxlength="11" class="txtNum11" value="<%=apstrTbl2Data(3,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xTabIndex) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2962,7 +2976,7 @@ End If%>
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtTatekaeKin" maxlength="11" class="txtNum11" value="<%=apstrTbl2Data(4,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xTabIndex) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2979,7 +2993,7 @@ End If%>
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtRyoshushoHakkouKingaku" maxlength="11" class="txtNum11" value="<%=apstrTbl2Data(5,0)%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xTabIndex) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>

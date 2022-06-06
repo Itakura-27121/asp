@@ -6,6 +6,7 @@
 '*  機能概要　　　: 明細画面用JavaScript
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 11.7.20 新規作成 by 神田
+'*                : Rev 22.6.3   V2A9-386 売上日報入力の入力欄移動でEnterキーが使えない件（help-7873） by 松尾
 '************************************************************************
 %>
 
@@ -324,6 +325,12 @@ var jObject;
 	}
 
 	return true;
+}
+
+//Enter押下でフォーカス移動
+function afEnterToTab(vObject){
+    var xNextTabIndex = vObject.tabIndex + 1;
+    $("[tabindex=" + xNextTabIndex + "]").focus().select();
 }
 
 //-->

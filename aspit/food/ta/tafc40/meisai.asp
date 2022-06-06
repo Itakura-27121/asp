@@ -8,6 +8,7 @@
 '*              : Rev 19.8.9   No.18_015 åyå∏ê≈ó¶ëŒâûáEîÑè„ä«óù by úAê£
 '*              : Rev 19.10.30 No.19_035  ios12,android9ëŒâû(s-978)  by êÏòQ
 '*              : Rev 20.5.20  No.151 ì˙ïÒéñëOì¸óÕÇÃåvéZçÄñ⁄ÇÃìoò^ílÇèCê≥(help-5574) by ãgë∫Ç›
+'*              : Rev 22.6.3   V2A9-386 îÑè„ì˙ïÒì¸óÕÇÃì¸óÕóìà⁄ìÆÇ≈EnterÉLÅ[Ç™égÇ¶Ç»Ç¢åèÅihelp-7873Åj by èºîˆ
 '************************************************************************
 
 Function afMeisaiMain()
@@ -1330,6 +1331,17 @@ Dim xParameterList
 
 End Function
 
+Function afIncrement(ByRef rIndex)
+'************************************************************************
+'*  ä÷êîñº      : Function afIncrement
+'*  ã@î\äTóv    : ÉCÉìÉNÉäÉÅÉìÉgÅiTabIndexïtî‘ópÅj
+'*  à¯êî        : rIndex Å¶éQè∆ìnÇµ
+'*  ñﬂÇËílÅ@Å@Å@: rIndexÇ… 1 â¡éZÇµÇΩíl
+'************************************************************************
+	rIndex = rIndex + 1
+	afIncrement = rIndex
+End Function
+
 Sub asMakeMeisaiHtml()
 '************************************************************************
 '*  ä÷êîñº      : Sub asMakeMeisaiHtml()
@@ -1345,6 +1357,8 @@ Dim xIdx
 Dim xstrMessage
 Dim xstrSeniGamenURL
 Dim xstrSeniGamenLinkName
+Dim xTabIndex
+xTabIndex = 0
 
 	'ìVåÛÇÃæ⁄∏ƒŒﬁØ∏ΩópîzóÒ
 	Redim xWeatherArray(2,5)
@@ -1474,7 +1488,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtSouuri" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_SOU_URI,0))%>"
 			 onchange="afSetUriage(<%cwStr(apintHasuu)%>);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~<% = cfIIf(cfEqDeviceType(G_CON_DEVICE_PC),"<br>","") %></div>
@@ -1491,7 +1505,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtWaribikiKumi" maxlength=7 class="txtNum7" value="<%cwStr(apstrTblData(P_CON_WARIBIKI_KENSU,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ëg&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ëg&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ëg</div>
@@ -1504,7 +1518,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtWaribiki" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_WARIBIKI_KINGAKU,0))%>"
 			 onchange="afSetUriage(<%cwStr(apintHasuu)%>);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -1521,7 +1535,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtNebikiKumi" maxlength=7 class="txtNum7" value="<%cwStr(apstrTblData(P_CON_NEBIKI_KENSU,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ëg&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ëg&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ëg</div>
@@ -1534,7 +1548,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtNebiki" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_NEBIKI_KINGAKU,0))%>"
 			 onchange="afSetUriage(<%cwStr(apintHasuu)%>);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -1551,7 +1565,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtHansokuKumi" maxlength=7 class="txtNum7" value="<%cwStr(apstrTblData(P_CON_HANSOKU_KENSU,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ñá&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ñá&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ñá</div>
@@ -1564,7 +1578,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtHansoku" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_HANSOKU_KINGAKU,0))%>"
 			 onchange="afSetUriage(<%cwStr(apintHasuu)%>);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -1594,7 +1608,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtService" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_SERVICE,0))%>"
              onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -1613,10 +1627,10 @@ Dim xstrSeniGamenLinkName
 			<input type=text name="txtJyunuri" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_JUN_URI,0))%>"
                 <% If apintReducedTaxRateFlg Then %>
 			        onchange="afSetGoukeiReduced();"
-			        onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			        onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
                 <% Else %>
 			        onchange="afSetGoukei();"
-			        onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			        onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
                 <% End If %>
 			<% Else %>
 			<div class="clearfix">
@@ -1638,7 +1652,7 @@ Dim xstrSeniGamenLinkName
                 <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
                     <input type="text" name="txtSoto" maxlength="11" class="txtNum11" value="<%cwStr(apstrTblData(P_CON_SOTO_ZEI_TAISHO,0))%>"
                         onchange="afCanmaFormat(this);"
-                        onkeydown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+                        onkeydown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
                 <% Else %>
                     <div class="clearfix">
                         <div class="textTani">â~</div>
@@ -1657,7 +1671,7 @@ Dim xstrSeniGamenLinkName
             <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
             <input type="text" name="txtSotoStandard" maxlength="11" class="txtNum11" value="<%cwStr(apstrTblData(P_CON_SOTO_ZEI_TAISHO_STANDARD,0))%>"
                 onchange="afSetSumSoto();"
-                onkeydown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+                onkeydown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
             <div class="clearfix">
                 <div class="textTani">â~</div>
@@ -1675,7 +1689,7 @@ Dim xstrSeniGamenLinkName
             <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
             <input type="text" name="txtSotoReduced" maxlength="11" class="txtNum11" value="<%cwStr(apstrTblData(P_CON_SOTO_ZEI_TAISHO_REDUCED,0))%>"
                 onchange="afSetSumSoto();"
-                onkeydown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+                onkeydown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
             <div class="clearfix">
                 <div class="textTani">â~</div>
@@ -1696,7 +1710,7 @@ Dim xstrSeniGamenLinkName
                 <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
                     <input type="text" name="txtUchi" maxlength="11" class="txtNum11" value="<%cwStr(apstrTblData(P_CON_UCHI_ZEI_TAISHO,0))%>"
                         onchange="afCanmaFormat(this);"
-                        onkeydown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+                        onkeydown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
                 <% Else %>
                     <div class="clearfix">
                         <div class="textTani">â~</div>
@@ -1715,7 +1729,7 @@ Dim xstrSeniGamenLinkName
             <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
             <input type="text" name="txtUchiStandard" maxlength="11" class="txtNum11" value="<%cwStr(apstrTblData(P_CON_UCHI_ZEI_TAISHO_STANDARD,0))%>"
                 onchange="afSetSumUchi();"
-                onkeydown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+                onkeydown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
             <div class="clearfix">
                 <div class="textTani">â~</div>
@@ -1733,7 +1747,7 @@ Dim xstrSeniGamenLinkName
             <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
             <input type="text" name="txtUchiReduced" maxlength="11" class="txtNum11" value="<%cwStr(apstrTblData(P_CON_UCHI_ZEI_TAISHO_REDUCED,0))%>"
                 onchange="afSetSumUchi();"
-                onkeydown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+                onkeydown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
             <div class="clearfix">
                 <div class="textTani">â~</div>
@@ -1751,7 +1765,7 @@ Dim xstrSeniGamenLinkName
             <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
             <input type="text" name="txtHika" maxlength="11" class="txtNum11" value="<%cwStr(apstrTblData(P_CON_HI_KAZEI_TAISHO,0))%>"
                 onchange="afCanmaFormat(this);"
-                onkeydown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+                onkeydown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 		<% Else %>
             <div class="clearfix">
                 <div class="textTani">â~</div>
@@ -1773,7 +1787,7 @@ Dim xstrSeniGamenLinkName
                 <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
                     <input type="text" name="txtSyouhi" maxlength="11" class="txtNum11" value="<%cwStr(apstrTblData(P_CON_SHOHIZEI,0))%>"
                         onchange="afSetGoukei();"
-                        onkeydown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+                        onkeydown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
                 <% Else %>
                     <div class="clearfix">
                         <div class="textTani">â~</div>
@@ -1792,7 +1806,7 @@ Dim xstrSeniGamenLinkName
             <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
             <input type="text" name="txtSyouhiStandard" maxlength="11" class="txtNum11" value="<%cwStr(apstrTblData(P_CON_SHOHIZEI_STANDARD,0))%>"
                 onchange="afSetSumSyouhi();"
-                onkeydown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+                onkeydown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
             <div class="clearfix">
                 <div class="textTani">â~</div>
@@ -1810,7 +1824,7 @@ Dim xstrSeniGamenLinkName
             <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
             <input type="text" name="txtSyouhiReduced" maxlength="11" class="txtNum11" value="<%cwStr(apstrTblData(P_CON_SHOHIZEI_REDUCED,0))%>"
                 onchange="afSetSumSyouhi();"
-                onkeydown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+                onkeydown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
             <div class="clearfix">
                 <div class="textTani">â~</div>
@@ -1831,7 +1845,7 @@ Dim xstrSeniGamenLinkName
                 <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
                         <input type="text" name="txtUchiSyouhi" maxlength="11" class="txtNum11" value="<%cwStr(apstrTblData(P_CON_UCHI_ZEI_SHOHIZEI,0))%>"
                             onchange="afCanmaFormat(this);"
-                            onkeydown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+                            onkeydown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
                 <% Else %>
                     <div class="clearfix">
                         <div class="textTani">â~</div>
@@ -1850,7 +1864,7 @@ Dim xstrSeniGamenLinkName
             <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
             <input type="text" name="txtUchiSyouhiStandard" maxlength="11" class="txtNum11" value="<%cwStr(apstrTblData(P_CON_UCHI_ZEI_SHOHIZEI_STANDARD,0))%>"
                 onchange="afSetSumUchiSyouhi();"
-                onkeydown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+                onkeydown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
             <div class="clearfix">
                 <div class="textTani">â~</div>
@@ -1868,7 +1882,7 @@ Dim xstrSeniGamenLinkName
             <% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
             <input type="text" name="txtUchiSyouhiReduced" maxlength="11" class="txtNum11" value="<%cwStr(apstrTblData(P_CON_UCHI_ZEI_SHOHIZEI_REDUCED,0))%>"
                 onchange="afSetSumUchiSyouhi();"
-                onkeydown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+                onkeydown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
             <div class="clearfix">
                 <div class="textTani">â~</div>
@@ -1886,7 +1900,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtNewaribikiZei" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_NEWARI_ZEI,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -1911,7 +1925,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtKumi" maxlength=7 class="txtNum7" value="<%cwStr(apstrTblData(P_CON_KUMI_SUU,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ëg&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ëg&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ëg</div>
@@ -1929,7 +1943,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtKyaku" maxlength=7 class="txtNum7" value="<%cwStr(apstrTblData(P_CON_KYAKU_SUU,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ñº&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ñº&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ñº</div>
@@ -1953,7 +1967,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtGenkumi" maxlength=7 class="txtNum7" value="<%cwStr(apstrTblData(P_CON_GENKIN_URI_KENSU,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -1966,7 +1980,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtGen" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_GENKIN__URI_KINGAKU,0))%>"
 			 onchange="afGenkin();"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -1983,7 +1997,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtCrekumi" maxlength=7 class="txtNum7" value="<%cwStr(apstrTblData(P_CON_CREDIT_URI_KENSU,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -1996,7 +2010,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtCre" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_CREDIT_URI_KINGAKU,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2013,7 +2027,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtKinkumi" maxlength=7 class="txtNum7" value="<%cwStr(apstrTblData(P_CON_KIN_KEN_URI_KENSU,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -2026,7 +2040,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtKin" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_KIN_KEN_URI_KINGAKU,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2044,7 +2058,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtCTAkumi" maxlength=7 class="txtNum7" value="<%cwStr(apstrTblData(P_CON_COUPON_ARI_KENSU,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -2057,7 +2071,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtCTA" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_COUPON_ARI_KINGAKU,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2075,7 +2089,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtCTNkumi" maxlength=7 class="txtNum7" value="<%cwStr(apstrTblData(P_CON_COUPON_NASI_KENSU,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -2088,7 +2102,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtCTN" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_COUPON_NASI_KINGAKU,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2105,7 +2119,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtKakekumi" maxlength=7 class="txtNum7" value="<%cwStr(apstrTblData(P_CON_KAKE_URI_KENSU,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -2118,7 +2132,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtKake" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_KAKE_URI_KINGAKU,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2135,7 +2149,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtHasukumi" maxlength=7 class="txtNum7" value="<%cwStr(apstrTblData(P_CON_HASUU_NEBIKI_KENSU,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -2148,7 +2162,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtHasu" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_HASUU_NEBIKI_KINGAKU,0))%>"
 			 onchange="afSetUriage(<%cwStr(apintHasuu)%>);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2175,7 +2189,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtHandyken" maxlength=7 class="txtNum7" value="<%cwStr(apstrTbl2Data(P_CON_HANDY_KENSU_2,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -2188,7 +2202,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtHandy" maxlength=11 class="txtNum11" value="<%cwStr(apstrTbl2Data(P_CON_HANDY_KINGAKU_2,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2209,7 +2223,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtTeiken" maxlength=7 class="txtNum7" value="<%cwStr(apstrTblData(P_CON_TEISEI_KENSU,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -2222,7 +2236,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtTei" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_TEISEI_KINGAKU,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2243,7 +2257,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtBeforeKaikeiken" maxlength=7 class="txtNum7" value="<%cwStr(apstrTbl2Data(P_CON_TORIKESI_KENSU_2,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -2256,7 +2270,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtBeforeKaikei" maxlength=11 class="txtNum11" value="<%cwStr(apstrTbl2Data(P_CON_TORIKESI_KINGAKU_2,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2277,7 +2291,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtModoken" maxlength=7 class="txtNum7" value="<%cwStr(apstrTblData(P_CON_MODOSI_KENSU,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -2290,7 +2304,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtModo" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_MODOSI_KINGAKU,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2308,7 +2322,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtJyunbi" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_JUNBI_KIN,0))%>"
 			 onchange="afSetRiron();"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2333,7 +2347,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtNyuken" maxlength=7 class="txtNum7" value="<%cwStr(apstrTblData(P_CON_NYUKIN_KENSU,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -2346,7 +2360,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtNyu" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_NYUKIN_KINGAKU,0))%>"
 			 onchange="afSetRiron();"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2363,7 +2377,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtSyuken" maxlength=7 class="txtNum7" value="<%cwStr(apstrTblData(P_CON_SHUKKIN_KENSU,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -2376,7 +2390,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtSyu" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_SHUKKIN_KINGAKU,0))%>"
 			 onchange="afSetRiron();"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2393,7 +2407,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtHenken" maxlength=7 class="txtNum7" value="<%cwStr(apstrTblData(P_CON_HENKIN_KENSU,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;åè&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;åè&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">åè</div>
@@ -2406,7 +2420,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtHen" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_HENKIN_KINGAKU,0))%>"
 			 onchange="afSetRiron();"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2432,7 +2446,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtRejiZan" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_REJI_ZANDAKA,0))%>"
 			 onchange="afSetNyukin();"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2450,7 +2464,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtKabu" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_KABUSOKU,0))%>"
              onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2485,7 +2499,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtShiireJ" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_SHIIRE_JUNBI_KIN,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2503,7 +2517,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtShiire" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_SHIIRE_KIN,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2521,7 +2535,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtKuri" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_KURIKOSI_JUNBI_KIN,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2539,7 +2553,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtTuri" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_TURISEN_GAKU,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2557,7 +2571,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtGinnyu" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_GINKOU_NYUKIN_GAKU,0))%>"
 			 onchange="afSetNyukin();"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2575,7 +2589,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtNyukabu" maxlength=11 class="txtNum11" value="<%cwStr(apstrTblData(P_CON_NYUKIN_GO_KABUSOKU,0))%>"
              onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2623,7 +2637,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txt10000" maxlength=4 class="txtNum5" value="<%cwStr(apstrTblData(P_CON_KINSHU_10000,0))%>"
 			 onchange="afSetKinsyu(document.frmMeisai.txt10000,txt10000KG,10000);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ñá&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ñá&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ñá</div>
@@ -2643,7 +2657,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txt5000" maxlength=4 class="txtNum5" value="<%cwStr(apstrTblData(P_CON_KINSHU_5000,0))%>"
 			 onchange="afSetKinsyu(document.frmMeisai.txt5000,txt5000KG,5000);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ñá&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ñá&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ñá</div>
@@ -2663,7 +2677,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txt2000" maxlength=4 class="txtNum5" value="<%cwStr(apstrTblData(P_CON_KINSHU_2000,0))%>"
 			 onchange="afSetKinsyu(document.frmMeisai.txt2000,txt2000KG,2000);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ñá&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ñá&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ñá</div>
@@ -2683,7 +2697,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txt1000" maxlength=4 class="txtNum5" value="<%cwStr(apstrTblData(P_CON_KINSHU_1000,0))%>"
 			 onchange="afSetKinsyu(document.frmMeisai.txt1000,txt1000KG,1000);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ñá&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ñá&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ñá</div>
@@ -2703,7 +2717,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txt500" maxlength=4 class="txtNum5" value="<%cwStr(apstrTblData(P_CON_KINSHU_500,0))%>"
 			 onchange="afSetKinsyu(document.frmMeisai.txt500,txt500KG,500);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ñá&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ñá&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ñá</div>
@@ -2723,7 +2737,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txt100" maxlength=4 class="txtNum5" value="<%cwStr(apstrTblData(P_CON_KINSHU_100,0))%>"
 			 onchange="afSetKinsyu(document.frmMeisai.txt100,txt100KG,100);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ñá&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ñá&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ñá</div>
@@ -2743,7 +2757,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txt50" maxlength=4 class="txtNum5" value="<%cwStr(apstrTblData(P_CON_KINSHU_50,0))%>"
 			 onchange="afSetKinsyu(document.frmMeisai.txt50,txt50KG,50);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ñá&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ñá&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ñá</div>
@@ -2763,7 +2777,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txt10" maxlength=4 class="txtNum5" value="<%cwStr(apstrTblData(P_CON_KINSHU_10,0))%>"
 			 onchange="afSetKinsyu(document.frmMeisai.txt10,txt10KG,10);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ñá&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ñá&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ñá</div>
@@ -2783,7 +2797,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txt5" maxlength=4 class="txtNum5" value="<%cwStr(apstrTblData(P_CON_KINSHU_5,0))%>"
 			 onchange="afSetKinsyu(document.frmMeisai.txt5,txt5KG,5);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ñá&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ñá&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ñá</div>
@@ -2803,7 +2817,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txt1" maxlength=5 class="txtNum6" value="<%cwStr(apstrTblData(P_CON_KINSHU_1,0))%>"
 			 onchange="afSetKinsyu(document.frmMeisai.txt1,txt1KG,1);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;ñá&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;ñá&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">ñá</div>
@@ -2845,7 +2859,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtHansokuTaishoUriage" maxlength="11" class="txtNum11" value="<%cwStr(apstrTbl2Data(P_CON_HANSOKU_TAISHO_URI_2,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2863,7 +2877,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtTatekaeKin" maxlength="11" class="txtNum11" value="<%cwStr(apstrTbl2Data(P_CON_TATEKAE_KIN_2,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="if(event.keyCode==13){event.keyCode=9};">&nbsp;â~&nbsp;
+			 onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
@@ -2880,7 +2894,7 @@ Dim xstrSeniGamenLinkName
 			<% If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
 			<input type=text name="txtRyoshushoHakkouKingaku" maxlength="11" class="txtNum11" value="<%cwStr(apstrTbl2Data(P_CON_RYOSHUSHO_KINGAKU_2,0))%>"
 			 onchange="afCanmaFormat(this);"
-			 onKeyDown="">&nbsp;â~&nbsp;
+			 onKeyDown="" tabindex="<%= (afIncrement(xTabIndex)) %>">&nbsp;â~&nbsp;
 			<% Else %>
 			<div class="clearfix">
 				<div class="textTani">â~</div>
