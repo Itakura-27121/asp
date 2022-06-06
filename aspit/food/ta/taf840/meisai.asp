@@ -1,4 +1,3 @@
-<!-- Rev 19.10.29 meisai.asp -->
 <%
 Response.Charset = "Shift_JIS"
 
@@ -1180,15 +1179,15 @@ Dim xsql
 	
 end function
 
-Function afIncrement(ByRef vIndex)
+Function afIncrement(ByRef rIndex)
 '************************************************************************
 '*  関数名      : Function afIncrement
 '*  機能概要    : インクリメント（TabIndex付番用）
-'*  引数        : vIndex ※参照渡し
-'*  戻り値　　　: vIndexに 1 加算した値
+'*  引数        : rIndex ※参照渡し
+'*  戻り値　　　: rIndexに 1 加算した値
 '************************************************************************
-	vIndex = vIndex + 1
-	afIncrement = vIndex
+	rIndex = rIndex + 1
+	afIncrement = rIndex
 End Function
 
 sub asMeisaiHTML
