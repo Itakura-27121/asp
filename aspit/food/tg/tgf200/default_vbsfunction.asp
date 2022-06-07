@@ -17,6 +17,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.9.10 No.19_018  月末棚卸を行う際の未来日チェックに関する改修の件(s-958) by 田中(瑞)
 '*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '*              : Rev 22.2.18  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
+'*              : Rev 22.6.7   V2A9-390 棚卸入力画面 金額が開くたびに変わる(help-7937) by 鈴木
 '************************************************************************
 
 Function afGetMessage(ByVal vErrorCode)
@@ -552,12 +553,6 @@ Function afUpdateWorkFromWGChukanTanaoroshi_MeisaiSearch(ByVal vIsFirst)
 '*  備考        : False時のapintResultCode
 '*              : G_CON_RESULT_CODE_NG_RETRY_POSSIBLE:異常時（リトライ可能）
 '*              : G_CON_RESULT_CODE_NG               :異常時
-'*  更新履歴    : Rev 15.2.4   No.14_045 新在庫棚卸管理システム 新規作成 by 吉村
-'*              : Rev 15.9.15  No.15_050 エラー検知、操作ログ取得 新API対応 by 吉村
-'*              : Rev 16.10.3  DBタイムアウト対応 by 末永
-'*              : Rev 19.8.5   検索実行時の件数取得不具合修正(help-4016) by 末永
-'*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
-'*              : Rev 21.10.22 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -581,7 +576,7 @@ Function afUpdateWorkFromWGChukanTanaoroshi_MeisaiSearch(ByVal vIsFirst)
     xSql = xSql & ",[作成日時]"
     xSql = xSql & ",[企業CD]"
     xSql = xSql & ",[企業食材CD]"
-    xSql = xSql & ",SUM([棚卸数] / [変換倍率]) AS 棚卸数"
+    xSql = xSql & ",ROUND(SUM([棚卸数] / [変換倍率]), 3) AS 棚卸数"
     xSql = xSql & " FROM [WG_中間棚卸2015]"
     xSql = xSql & " WHERE [作成日時] = ?"
     xSql = xSql & " AND [AspitID] = ?"

@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 22.3.24 default.asp -->
+<!-- Rev 22.6.7 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -51,6 +51,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 21.12.16 【保守対応】No.315 棚卸入力タイムアウト対応（help-7219） by tamura
 '*              : Rev 22.2.18  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
 '*              : Rev 22.3.24  No.318 レスポンス向上対応（s-1144） by tamura
+'*              : Rev 22.6.7   V2A9-390 棚卸入力画面 金額が開くたびに変わる(help-7937) by 鈴木
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tgf200/include_default.asp"-->
