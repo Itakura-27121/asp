@@ -10,10 +10,10 @@
 <%
 '************************************************************************
 '*  ファイル名　  : pop.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: 項目名ﾎﾟｯﾌﾟｱｯﾌﾟｳｨﾝﾄﾞｳを表示
 '*  備考　　　　　: 
 '*  更新履歴　    : 2009.11.4 Rev 9.11.4 　　新規作成 by 池松
+'*                : Rev 22.6.8   No.278 食の安心情報サービス　アレルゲン項目追加対応（s-1128）by 横尾
 '************************************************************************
 	Dim apRenban
 
@@ -63,7 +63,18 @@ Sub asEditHTML()
 	xSql = ""
 	xSql = xSql & "SELECT 項目名"
 	xSql = xSql & "     , 注釈_ﾎﾟｯﾌﾟｱｯﾌﾟ"
-	xSql = xSql & "  FROM M_FDBﾏｽﾀ項目名管理 "
+    xSql = xSql & "  FROM (SELECT *"
+	xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理 "
+	xSql = xSql & "         UNION ALL "
+	xSql = xSql & "        SELECT *"
+	xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理_特定ﾕｰｻﾞ専用 "
+	xSql = xSql & "         WHERE EXISTS"
+	xSql = xSql & "               (SELECT *"
+	xSql = xSql & "                  FROM MNT_FDB特定ﾕｰｻﾞ"
+	xSql = xSql & "                 WHERE 利用者区分 = " & CStr(SESSION("wk_ComType"))
+	xSql = xSql & "                   AND 企業CD = " & CStr(SESSION("wk_ComCD"))
+	xSql = xSql & "               )"
+	xSql = xSql & "       ) AS M_FDBﾏｽﾀ項目名管理"
 	xSql = xSql & " WHERE ﾏｽﾀ識別CD = " & CInt(Request("SelID"))
 	xSql = xSql & "   AND 項目連番 = " & CInt(apRenban)
 	'SQL実行
