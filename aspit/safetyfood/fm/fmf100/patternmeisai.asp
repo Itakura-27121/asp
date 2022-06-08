@@ -9,6 +9,7 @@
 '*              : 2010/07/12 Rev 10.7.12 検索条件をhiddenとして追加　by 神田
 '*              : 2014/07/02 Rev 14.7.02 食の安心２次対応　by 樋野
 '*              : Rev 22.1.12  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 22.6.8   No.278 食の安心情報サービス　アレルゲン項目追加対応（s-1128）by 横尾
 '************************************************************************
 '************************************************************************
 ' INCLUDE 
@@ -271,7 +272,18 @@ on error resume next
 			xSql = xSql	&	" ,	CASE WHEN (注釈_ポップアップ = '' OR 注釈_ポップアップ IS NULL) THEN 0 ELSE 1 END AS 注釈ポップアップフラグ "
 			xSql = xSql	&	" ,	CASE WHEN M_FDB商品情報条件設定_パターン明細.表示順 IS NULL THEN 0 ELSE M_FDB商品情報条件設定_パターン明細.表示順 END AS DL表示順"
 			xSql = xSql	&	" ,	1 AS 商品情報ﾌﾗｸﾞ"
-			xSql = xSql	&	" FROM M_FDBマスタ項目名管理 "
+            xSql = xSql & "  FROM (SELECT *"
+	        xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理 "
+	        xSql = xSql & "         UNION ALL "
+	        xSql = xSql & "        SELECT *"
+	        xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理_特定ﾕｰｻﾞ専用 "
+	        xSql = xSql & "         WHERE EXISTS"
+	        xSql = xSql & "               (SELECT *"
+	        xSql = xSql & "                  FROM MNT_FDB特定ﾕｰｻﾞ"
+	        xSql = xSql & "                 WHERE 利用者区分 = " & CStr(SESSION("wk_ComType"))
+	        xSql = xSql & "                   AND 企業CD = " & CStr(SESSION("wk_ComCD"))
+	        xSql = xSql & "               )"
+	        xSql = xSql & "       ) AS M_FDBﾏｽﾀ項目名管理"	
 			xSql = xSql	&	" LEFT JOIN M_FDB商品情報条件設定_パターン明細 "
 			xSql = xSql	&	" ON  M_FDBマスタ項目名管理.マスタ識別CD = M_FDB商品情報条件設定_パターン明細.マスタ識別CD "
 			xSql = xSql	&	" AND M_FDBマスタ項目名管理.項目連番     = M_FDB商品情報条件設定_パターン明細.項目連番 "	
@@ -387,7 +399,18 @@ on error resume next
 		END IF
 		xSql = xSql	&	" AS DL表示順 "
 		xSql = xSql	&	", 1 AS 商品情報ﾌﾗｸﾞ "
-		xSql = xSql	&	" FROM M_FDBマスタ項目名管理 "
+            xSql = xSql & "  FROM (SELECT *"
+	        xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理 "
+	        xSql = xSql & "         UNION ALL "
+	        xSql = xSql & "        SELECT *"
+	        xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理_特定ﾕｰｻﾞ専用 "
+	        xSql = xSql & "         WHERE EXISTS"
+	        xSql = xSql & "               (SELECT *"
+	        xSql = xSql & "                  FROM MNT_FDB特定ﾕｰｻﾞ"
+	        xSql = xSql & "                 WHERE 利用者区分 = " & CStr(SESSION("wk_ComType"))
+	        xSql = xSql & "                   AND 企業CD = " & CStr(SESSION("wk_ComCD"))
+	        xSql = xSql & "               )"
+	        xSql = xSql & "       ) AS M_FDBﾏｽﾀ項目名管理"	
 							
 		'■食材情報を追加■
 		xSql = xSql &	" UNION ALL"
