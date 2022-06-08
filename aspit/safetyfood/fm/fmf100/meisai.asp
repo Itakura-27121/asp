@@ -8,6 +8,7 @@
 '*  更新履歴    : Rev 9.11.4   新規作成  by Seike
 '*              : Rev 10.7.12  hidden項目追加　by 神田
 '*              : Rev 22.1.12  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 22.6.8   V2A9-278 食の安心情報サービス　アレルゲン項目追加対応（s-1128）by 横尾
 '************************************************************************
 '************************************************************************
 ' INCLUDE 
@@ -307,7 +308,18 @@ function afMakeWkHissu
 			xSql = xSql	&	" ,	CASE WHEN M_FDB商品情報条件設定_必須項目.項目連番 IS NULL THEN 0 ELSE 1 END AS 選択フラグ"
 			xSql = xSql	&	" ,	CASE WHEN (注釈_ポップアップ = '' OR 注釈_ポップアップ IS NULL) THEN 0 ELSE 1 END AS 注釈ポップアップフラグ"
 			xSql = xSql	&	" ,	0 AS 照会フラグ"
-			xSql = xSql	&	" FROM M_FDBマスタ項目名管理 "
+            xSql = xSql & "  FROM (SELECT *"
+	        xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理 "
+	        xSql = xSql & "         UNION ALL "
+	        xSql = xSql & "        SELECT *"
+	        xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理_特定ﾕｰｻﾞ専用 "
+	        xSql = xSql & "         WHERE EXISTS"
+	        xSql = xSql & "               (SELECT *"
+	        xSql = xSql & "                  FROM MNT_FDB特定ﾕｰｻﾞ"
+	        xSql = xSql & "                 WHERE 利用者区分 = " & CStr(SESSION("wk_ComType"))
+	        xSql = xSql & "                   AND 企業CD = " & CStr(SESSION("wk_ComCD"))
+	        xSql = xSql & "               )"
+	        xSql = xSql & "       ) AS M_FDBﾏｽﾀ項目名管理"			
 			xSql = xSql	&	" LEFT JOIN M_FDB商品情報条件設定_必須項目 "
 			xSql = xSql	&	" ON  M_FDB商品情報条件設定_必須項目.マスタ識別CD = M_FDBマスタ項目名管理.マスタ識別CD "
 			xSql = xSql	&	" AND M_FDB商品情報条件設定_必須項目.項目連番 = M_FDBマスタ項目名管理.項目連番 "
@@ -343,7 +355,18 @@ function afMakeWkHissu
 			xSql = xSql	&	" ,	0 AS 選択フラグ"
 			xSql = xSql	&	" ,	CASE WHEN (注釈_ポップアップ = '' OR 注釈_ポップアップ IS NULL) THEN 0 ELSE 1 END AS 注釈ポップアップフラグ"
 			xSql = xSql	&	" ,	0 AS 照会フラグ"
-			xSql = xSql	&	" FROM M_FDBマスタ項目名管理 "
+            xSql = xSql & "  FROM (SELECT *"
+	        xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理 "
+	        xSql = xSql & "         UNION ALL "
+	        xSql = xSql & "        SELECT *"
+	        xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理_特定ﾕｰｻﾞ専用 "
+	        xSql = xSql & "         WHERE EXISTS"
+	        xSql = xSql & "               (SELECT *"
+	        xSql = xSql & "                  FROM MNT_FDB特定ﾕｰｻﾞ"
+	        xSql = xSql & "                 WHERE 利用者区分 = " & CStr(SESSION("wk_ComType"))
+	        xSql = xSql & "                   AND 企業CD = " & CStr(SESSION("wk_ComCD"))
+	        xSql = xSql & "               )"
+	        xSql = xSql & "       ) AS M_FDBﾏｽﾀ項目名管理"	
 			objConn.execute xSQL
 		end if
 		If ERR.NUMBER = 0 Then
@@ -975,7 +998,18 @@ function afMakeWkHikoukai
 			
 			xSql = xSql	&	" ,	CASE WHEN (注釈_ポップアップ = '' OR 注釈_ポップアップ IS NULL) THEN 0 ELSE 1 END AS 注釈ポップアップフラグ"
 			xSql = xSql	&	" ,	0 AS 照会フラグ"
-			xSql = xSql	&	" FROM M_FDBマスタ項目名管理 "
+            xSql = xSql & "  FROM (SELECT *"
+	        xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理 "
+	        xSql = xSql & "         UNION ALL "
+	        xSql = xSql & "        SELECT *"
+	        xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理_特定ﾕｰｻﾞ専用 "
+	        xSql = xSql & "         WHERE EXISTS"
+	        xSql = xSql & "               (SELECT *"
+	        xSql = xSql & "                  FROM MNT_FDB特定ﾕｰｻﾞ"
+	        xSql = xSql & "                 WHERE 利用者区分 = " & CStr(SESSION("wk_ComType"))
+	        xSql = xSql & "                   AND 企業CD = " & CStr(SESSION("wk_ComCD"))
+	        xSql = xSql & "               )"
+	        xSql = xSql & "       ) AS M_FDBﾏｽﾀ項目名管理"
 			xSql = xSql	&	" LEFT JOIN M_FDB商品情報条件設定_非公開項目 "
 			xSql = xSql	&	" ON  M_FDB商品情報条件設定_非公開項目.マスタ識別CD = M_FDBマスタ項目名管理.マスタ識別CD "
 			xSql = xSql	&	" AND M_FDB商品情報条件設定_非公開項目.項目連番 = M_FDBマスタ項目名管理.項目連番 "
@@ -1020,7 +1054,19 @@ function afMakeWkHikoukai
 			xSql = xSql	&	" ,	0 AS 選択フラグ"
 			xSql = xSql	&	" ,	CASE WHEN (注釈_ポップアップ = '' OR 注釈_ポップアップ IS NULL) THEN 0 ELSE 1 END AS 注釈ポップアップフラグ"
 			xSql = xSql	&	" ,	0 AS 照会フラグ"
-			xSql = xSql	&	" FROM M_FDBマスタ項目名管理 "
+            xSql = xSql & "  FROM (SELECT *"
+	        xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理 "
+	        xSql = xSql & "         UNION ALL "
+	        xSql = xSql & "        SELECT *"
+	        xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理_特定ﾕｰｻﾞ専用 "
+	        xSql = xSql & "         WHERE EXISTS"
+	        xSql = xSql & "               (SELECT *"
+	        xSql = xSql & "                  FROM MNT_FDB特定ﾕｰｻﾞ"
+	        xSql = xSql & "                 WHERE 利用者区分 = " & CStr(SESSION("wk_ComType"))
+	        xSql = xSql & "                   AND 企業CD = " & CStr(SESSION("wk_ComCD"))
+	        xSql = xSql & "               )"
+	        xSql = xSql & "       ) AS M_FDBﾏｽﾀ項目名管理"			
+        
 			objConn.execute xSQL
 		end if
 		If ERR.NUMBER = 0 Then

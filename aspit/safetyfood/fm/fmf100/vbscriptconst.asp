@@ -7,6 +7,7 @@
 '*              : 2010/07/12 Rev 10.7.12 食材マスタ情報追加　by 神田
 '*              : 2014/07/02 Rev 14.7.02 食の安心２次対応　by 樋野
 '*              : Rev 22.1.17  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 22.6.8   V2A9-278 食の安心情報サービス　アレルゲン項目追加対応（s-1128）by 横尾
 '************************************************************************
 '■■■■■■■■■■■■■■■■■■■■■■■
 '■					Const部					 ■
@@ -351,9 +352,19 @@ Sub afSetHyoziKoumoku(ByVal xItemtbl,ByVal xITFtbl,ByVal xNaiyakutbl,ByVal xImgf
 			xSql = xSql	&	" SET		表示ﾌﾗｸﾞ		=	CASE WHEN TBL_表示項目.ﾏｽﾀ識別CD IS NOT NULL THEN 1 ELSE 0 END "
 			xSql = xSql	&	" FROM		" & xShoriTbl		
 			xSql = xSql	&	" LEFT JOIN		"
-			xSql = xSql	&	"		(	SELECT	"
-			xSql = xSql	&	"			ﾏｽﾀ識別CD,項目連番	"
-			xSql = xSql	&	" FROM		M_FDBﾏｽﾀ項目名管理	(nolock)	"
+			xSql = xSql	&	"(SELECT　ﾏｽﾀ識別CD,項目連番	"
+            xSql = xSql &   "   FROM (SELECT *"
+	        xSql = xSql &   "         FROM M_FDBﾏｽﾀ項目名管理 (nolock) "
+	        xSql = xSql &   "         UNION ALL "
+	        xSql = xSql &   "         SELECT *"
+	        xSql = xSql &   "         FROM M_FDBﾏｽﾀ項目名管理_特定ﾕｰｻﾞ専用 (nolock) "
+	        xSql = xSql &   "         WHERE EXISTS"
+	        xSql = xSql &   "               (SELECT *"
+	        xSql = xSql &   "                  FROM MNT_FDB特定ﾕｰｻﾞ"
+	        xSql = xSql &   "                 WHERE 利用者区分 = " & CStr(SESSION("wk_ComType"))
+	        xSql = xSql &   "                   AND 企業CD = " & CStr(SESSION("wk_ComCD"))
+	        xSql = xSql &   "               )"
+	        xSql = xSql &   "         ) AS M_FDBﾏｽﾀ項目名管理"		
 			'where付け
 			xSql = xSql	&	" WHERE		ﾏｽﾀ識別CD = ﾏｽﾀ識別CD "
 			'メインカテゴリ
