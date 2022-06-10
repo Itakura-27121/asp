@@ -39,6 +39,7 @@
 '*              : Rev 19.1.25  No.18_058 食の安心の改善要件(s-902)ｱﾚﾙｹﾞﾝ情報に*:後日登録を追加 by 酒匂
 '*              : Rev 20.11.16 No.165 食の安心情報サービスへのアレルゲン一覧表の機能追加（s-1037） by 鈴木
 '*              : Rev 22.1.13  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 22.6.10  V2A9-278 食の安心情報サービス　アレルゲン項目追加対応（s-1128）by 横尾
 '************************************************************************
 %>
 <html>
@@ -630,9 +631,20 @@ On Error Resume Next
 
 	'アレルゲンマスタからデータ取得	
 	xSql = ""
-	xSql = xSql & "SELECT アレルゲンID"
-	xSql = xSql & "     , アレルゲン名称"
-	xSql = xSql & "  FROM M_FDBアレルゲン"
+	xSql = xSql & "SELECT ｱﾚﾙｹﾞﾝID"
+	xSql = xSql & "     , ｱﾚﾙｹﾞﾝ名称"
+    xSql = xSql & "  FROM (SELECT *"
+	xSql = xSql & "          FROM M_FDBｱﾚﾙｹﾞﾝ "
+	xSql = xSql & "         UNION ALL "
+	xSql = xSql & "        SELECT *"
+	xSql = xSql & "          FROM M_FDBｱﾚﾙｹﾞﾝ_特定ﾕｰｻﾞ専用 "
+	xSql = xSql & "         WHERE EXISTS"
+	xSql = xSql & "               (SELECT *"
+	xSql = xSql & "                  FROM MNT_FDB特定ﾕｰｻﾞ"
+	xSql = xSql & "                 WHERE 利用者区分 = " & CStr(SESSION("wk_ComType"))
+	xSql = xSql & "                   AND 企業CD = " & CStr(SESSION("wk_ComCD"))
+	xSql = xSql & "               )"
+	xSql = xSql & "       ) AS M_FDBｱﾚﾙｹﾞﾝ"
 	xSql = xSql & " ORDER BY 表示順"
 	'SQL実行
 	Select Case cfMkArraySearchData(xSql,apintAllergenCnt,apstrAllergenTbl, False)
@@ -671,8 +683,19 @@ On Error Resume Next
 	xSql = xSql & "     , M_FDBマスタコードリスト.コード名称"
 	xSql = xSql & "  FROM M_FDBマスタコードリスト"
 	xSql = xSql & " INNER JOIN"
-	xSql = xSql & "       M_FDBマスタ項目名管理 "
-	xSql = xSql & "    ON M_FDBマスタコードリスト.ﾏｽﾀ識別CD = M_FDBマスタ項目名管理.ﾏｽﾀ識別CD"
+    xSql = xSql & "   (SELECT *"
+	xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理 WITH(NOLOCK) "
+	xSql = xSql & "         UNION ALL "
+	xSql = xSql & "        SELECT *"
+	xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理_特定ﾕｰｻﾞ専用 WITH(NOLOCK) "
+	xSql = xSql & "         WHERE EXISTS"
+	xSql = xSql & "               (SELECT *"
+	xSql = xSql & "                  FROM MNT_FDB特定ﾕｰｻﾞ WITH(NOLOCK)"
+	xSql = xSql & "                 WHERE 利用者区分 = " & CStr(SESSION("wk_ComType"))
+	xSql = xSql & "                   AND 企業CD = " & CStr(SESSION("wk_ComCD"))
+	xSql = xSql & "               )"
+	xSql = xSql & "    ) AS M_FDBﾏｽﾀ項目名管理"	
+    xSql = xSql & "    ON M_FDBマスタコードリスト.ﾏｽﾀ識別CD = M_FDBマスタ項目名管理.ﾏｽﾀ識別CD"
 	xSql = xSql & "   AND M_FDBマスタコードリスト.項目連番  = M_FDBマスタ項目名管理.項目連番"
 	xSql = xSql & "  LEFT JOIN"
 	xSql = xSql & "       M_FDBマスタコードリスト優先順位"

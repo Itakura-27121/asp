@@ -11,10 +11,10 @@
 <%
 '************************************************************************
 '*  ファイル名　  : popKakunin.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: 必須項目確認ポップアップウィンドウ
 '*  備考　　　　　: 
 '*  更新履歴　    : 2009/11/09 Rev 9.11.09 新規作成  by 鈴木 
+'*                : Rev 22.6.10  V2A9-278 食の安心情報サービス　アレルゲン項目追加対応（s-1128）by 横尾
 '************************************************************************
 %>
 <html>
@@ -350,7 +350,18 @@ On Error Resume Next
 	xSql = xSql & "     , CASE WHEN M_FDBﾏｽﾀ項目名管理.注釈_ﾎﾟｯﾌﾟｱｯﾌﾟ Is Not Null AND M_FDBﾏｽﾀ項目名管理.注釈_ﾎﾟｯﾌﾟｱｯﾌﾟ <> ''"
 	xSql = xSql & "            THEN 1 ELSE 0 END"
 	xSql = xSql & "     , 1"
-	xSql = xSql & "  FROM M_FDBﾏｽﾀ項目名管理 WITH(NOLOCK)"
+    xSql = xSql & "  FROM (SELECT *"
+	xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理 WITH(NOLOCK) "
+	xSql = xSql & "         UNION ALL "
+	xSql = xSql & "        SELECT *"
+	xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理_特定ﾕｰｻﾞ専用 WITH(NOLOCK) "
+	xSql = xSql & "         WHERE EXISTS"
+	xSql = xSql & "               (SELECT *"
+	xSql = xSql & "                  FROM MNT_FDB特定ﾕｰｻﾞ WITH(NOLOCK)"
+	xSql = xSql & "                 WHERE 利用者区分 = " & CStr(SESSION("wk_ComType"))
+	xSql = xSql & "                   AND 企業CD = " & CStr(SESSION("wk_ComCD"))
+	xSql = xSql & "               )"
+	xSql = xSql & "       ) AS M_FDBﾏｽﾀ項目名管理"
 	xSql = xSql & "  LEFT JOIN"
 	xSql = xSql & "       (SELECT DISTINCT"
 	xSql = xSql & "               ﾏｽﾀ識別CD"
@@ -378,7 +389,18 @@ On Error Resume Next
 	xSql = xSql & "     , CASE WHEN M_FDBﾏｽﾀ項目名管理.注釈_ﾎﾟｯﾌﾟｱｯﾌﾟ Is Not Null AND M_FDBﾏｽﾀ項目名管理.注釈_ﾎﾟｯﾌﾟｱｯﾌﾟ <> ''"
 	xSql = xSql & "            THEN 1 ELSE 0 END"
 	xSql = xSql & "     , 1"
-	xSql = xSql & "  FROM M_FDBﾏｽﾀ項目名管理 WITH(NOLOCK)"
+    xSql = xSql & "  FROM (SELECT *"
+	xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理 WITH(NOLOCK) "
+	xSql = xSql & "         UNION ALL "
+	xSql = xSql & "        SELECT *"
+	xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理_特定ﾕｰｻﾞ専用 WITH(NOLOCK) "
+	xSql = xSql & "         WHERE EXISTS"
+	xSql = xSql & "               (SELECT *"
+	xSql = xSql & "                  FROM MNT_FDB特定ﾕｰｻﾞ WITH(NOLOCK)"
+	xSql = xSql & "                 WHERE 利用者区分 = " & CStr(SESSION("wk_ComType"))
+	xSql = xSql & "                   AND 企業CD = " & CStr(SESSION("wk_ComCD"))
+	xSql = xSql & "               )"
+	xSql = xSql & "       ) AS M_FDBﾏｽﾀ項目名管理"
 	xSql = xSql & " WHERE M_FDBﾏｽﾀ項目名管理.ﾏｽﾀ識別CD = 0"
 	xSql = xSql & "   AND M_FDBﾏｽﾀ項目名管理.項目名 IN (" & xstrDisplayItemNameCsv & ")"
 	'SQL実行	

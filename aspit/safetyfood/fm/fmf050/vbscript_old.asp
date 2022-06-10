@@ -6,11 +6,11 @@
 <%
 '************************************************************************
 '*  ファイル名	: vbscript.asp
-'*  版数		: 001
 '*  機能概要	: 商品データ照会での使用関数をモジュール化
 '*  備考		:
 '*  更新履歴	: 2009/11/09 Rev 9.11.9   新規作成 by 鈴木
 '*				: 2010/10/18 Rev 10.10.18 検索条件SQL作成を外部関数化を追加 by 鈴木
+'*              : Rev 22.6.10  V2A9-278 食の安心情報サービス　アレルゲン項目追加対応（s-1128）by 横尾
 '************************************************************************
 	
 	'■ 定数宣言
@@ -1267,7 +1267,18 @@ On Error Resume Next
 		xSql = xSql & "     , IsNull(M_FDBﾏｽﾀ項目名管理.未入力値, ' ')"
 		xSql = xSql & "  FROM WM_FDB商品情報条件設定_項目設定 WITH(NOLOCK)"
 		xSql = xSql & "  LEFT JOIN"
-		xSql = xSql & "       M_FDBﾏｽﾀ項目名管理"
+        xSql = xSql & "   (SELECT *"
+	    xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理 WITH(NOLOCK) "
+	    xSql = xSql & "         UNION ALL "
+	    xSql = xSql & "        SELECT *"
+	    xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理_特定ﾕｰｻﾞ専用 WITH(NOLOCK) "
+	    xSql = xSql & "         WHERE EXISTS"
+	    xSql = xSql & "               (SELECT *"
+	    xSql = xSql & "                  FROM MNT_FDB特定ﾕｰｻﾞ WITH(NOLOCK)"
+	    xSql = xSql & "                 WHERE 利用者区分 = " & CStr(SESSION("wk_ComType"))
+	    xSql = xSql & "                   AND 企業CD = " & CStr(SESSION("wk_ComCD"))
+	    xSql = xSql & "               )"
+	    xSql = xSql & "    ) AS M_FDBﾏｽﾀ項目名管理"	
 		xSql = xSql & "    ON WM_FDB商品情報条件設定_項目設定.ﾏｽﾀ識別CD  = M_FDBﾏｽﾀ項目名管理.ﾏｽﾀ識別CD"
 		xSql = xSql & "   AND WM_FDB商品情報条件設定_項目設定.項目連番   = M_FDBﾏｽﾀ項目名管理.項目連番"
 		xSql = xSql & " WHERE WM_FDB商品情報条件設定_項目設定.SESSIONID  = '" & Session.SessionID & "'"
@@ -1294,7 +1305,18 @@ On Error Resume Next
 				xSql = xSql & "     , IsNull(M_FDBﾏｽﾀ項目名管理.未入力値, ' ')"
 				xSql = xSql & "  FROM M_FDB商品情報条件設定_必須項目 WITH(NOLOCK)"
 				xSql = xSql & "  LEFT JOIN"
-				xSql = xSql & "       M_FDBﾏｽﾀ項目名管理"
+                xSql = xSql & "   (SELECT *"
+	            xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理 WITH(NOLOCK) "
+	            xSql = xSql & "         UNION ALL "
+	            xSql = xSql & "        SELECT *"
+	            xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理_特定ﾕｰｻﾞ専用 WITH(NOLOCK) "
+	            xSql = xSql & "         WHERE EXISTS"
+	            xSql = xSql & "               (SELECT *"
+	            xSql = xSql & "                  FROM MNT_FDB特定ﾕｰｻﾞ WITH(NOLOCK)"
+	            xSql = xSql & "                 WHERE 利用者区分 = " & CStr(SESSION("wk_ComType"))
+	            xSql = xSql & "                   AND 企業CD = " & CStr(SESSION("wk_ComCD"))
+	            xSql = xSql & "               )"
+	            xSql = xSql & "    ) AS M_FDBﾏｽﾀ項目名管理"	
 				xSql = xSql & "    ON M_FDB商品情報条件設定_必須項目.ﾏｽﾀ識別CD  = M_FDBﾏｽﾀ項目名管理.ﾏｽﾀ識別CD"
 				xSql = xSql & "   AND M_FDB商品情報条件設定_必須項目.項目連番   = M_FDBﾏｽﾀ項目名管理.項目連番"
 				xSql = xSql & " WHERE M_FDB商品情報条件設定_必須項目.企業区分 = " & xintAiteKbn
@@ -1345,7 +1367,18 @@ On Error Resume Next
 		xSql = xSql & "     , IsNull(M_FDBﾏｽﾀ項目名管理.未入力値, ' ')"
 		xSql = xSql & "  FROM M_FDB商品情報条件設定_必須項目 WITH(NOLOCK)"
 		xSql = xSql & "  LEFT JOIN"
-		xSql = xSql & "       M_FDBﾏｽﾀ項目名管理 WITH(NOLOCK)"
+        xSql = xSql & "   (SELECT *"
+	    xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理 WITH(NOLOCK) "
+	    xSql = xSql & "         UNION ALL "
+	    xSql = xSql & "        SELECT *"
+	    xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理_特定ﾕｰｻﾞ専用 WITH(NOLOCK) "
+	    xSql = xSql & "         WHERE EXISTS"
+	    xSql = xSql & "               (SELECT *"
+	    xSql = xSql & "                  FROM MNT_FDB特定ﾕｰｻﾞ WITH(NOLOCK)"
+	    xSql = xSql & "                 WHERE 利用者区分 = " & CStr(SESSION("wk_ComType"))
+	    xSql = xSql & "                   AND 企業CD = " & CStr(SESSION("wk_ComCD"))
+	    xSql = xSql & "               )"
+	    xSql = xSql & "    ) AS M_FDBﾏｽﾀ項目名管理"	
 		xSql = xSql & "    ON M_FDB商品情報条件設定_必須項目.ﾏｽﾀ識別CD  = M_FDBﾏｽﾀ項目名管理.ﾏｽﾀ識別CD"
 		xSql = xSql & "   AND M_FDB商品情報条件設定_必須項目.項目連番   = M_FDBﾏｽﾀ項目名管理.項目連番"
 		If Trim(CStr(Session("wk_ComType"))) <> "4" Then
@@ -1731,7 +1764,7 @@ Function afGetSqlJoinSearchFdbInfo(vintKigyoFlg)
 '************************************************************************
 	Dim xSql
 	Dim xIdx
-	Dim xarrFdbTable(11)
+	Dim xarrFdbTable(12)
 	xarrFdbTable(0)  = "M_FDB商品情報_ｱﾚﾙｹﾞﾝ他"
 	xarrFdbTable(1)  = "M_FDB商品情報_価格他"
 	xarrFdbTable(2)  = "M_FDB商品情報_品質詳細"
@@ -1744,7 +1777,7 @@ Function afGetSqlJoinSearchFdbInfo(vintKigyoFlg)
 	xarrFdbTable(9)  = "M_FDBITF情報"
 	xarrFdbTable(10) = "M_FDB内訳情報"
 	xarrFdbTable(11) = "M_FDB画像情報"
-	
+    xarrFdbTable(12) = "M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用"
 	afGetSqlJoinSearchFdbInfo = ""
 	
 	xSql = ""
@@ -1764,6 +1797,14 @@ Function afGetSqlJoinSearchFdbInfo(vintKigyoFlg)
 		xSql = xSql & "   AND M_FDB商品情報_商品基本他.メーカーコード             = " & xarrFdbTable(xIdx) & ".メーカーコード "
 		xSql = xSql & "   AND M_FDB商品情報_商品基本他.メーカープライベートコード = " & xarrFdbTable(xIdx) & ".メーカープライベートコード "
 		xSql = xSql & "   AND M_FDB商品情報_商品基本他.共通商品コード             = " & xarrFdbTable(xIdx) & ".共通商品コード "
+	    If xIdx = 12 Then
+            xSql = xSql	& "   AND EXISTS"
+	        xSql = xSql	& "     (SELECT *"
+	        xSql = xSql	& "      FROM MNT_FDB特定ﾕｰｻﾞ WITH(NOLOCK)"
+	        xSql = xSql	& "      WHERE 利用者区分 = " & CStr(SESSION("wk_ComType"))
+	        xSql = xSql	& "      AND 企業CD = " & CStr(SESSION("wk_ComCD"))
+	        xSql = xSql	& "      )"	
+        End If
 	Next
 	
 	afGetSqlJoinSearchFdbInfo = xSql
@@ -2208,7 +2249,18 @@ Function afGetSearchSql_GensanCu(vstrSelCode, vstrInputText, vstrNoneCheck, xbln
 			xSqlTemp = xSqlTemp & "SELECT M_FDBマスタコードリスト.コード値"
 			xSqlTemp = xSqlTemp & "  FROM M_FDBマスタコードリスト"
 			xSqlTemp = xSqlTemp & " INNER JOIN"
-			xSqlTemp = xSqlTemp & "       M_FDBマスタ項目名管理 "
+            xSqlTemp = xSqlTemp & "   (SELECT *"
+	        xSqlTemp = xSqlTemp & "          FROM M_FDBﾏｽﾀ項目名管理 WITH(NOLOCK) "
+	        xSqlTemp = xSqlTemp & "         UNION ALL "
+	        xSqlTemp = xSqlTemp & "        SELECT *"
+	        xSqlTemp = xSqlTemp & "          FROM M_FDBﾏｽﾀ項目名管理_特定ﾕｰｻﾞ専用 WITH(NOLOCK) "
+	        xSqlTemp = xSqlTemp & "         WHERE EXISTS"
+	        xSqlTemp = xSqlTemp & "               (SELECT *"
+	        xSqlTemp = xSqlTemp & "                  FROM MNT_FDB特定ﾕｰｻﾞ WITH(NOLOCK)"
+	        xSqlTemp = xSqlTemp & "                 WHERE 利用者区分 = " & CStr(SESSION("wk_ComType"))
+	        xSqlTemp = xSqlTemp & "                   AND 企業CD = " & CStr(SESSION("wk_ComCD"))
+	        xSqlTemp = xSqlTemp & "               )"
+	        xSqlTemp = xSqlTemp & "    ) AS M_FDBﾏｽﾀ項目名管理"		
 			xSqlTemp = xSqlTemp & "    ON M_FDBマスタコードリスト.ﾏｽﾀ識別CD = M_FDBマスタ項目名管理.ﾏｽﾀ識別CD"
 			xSqlTemp = xSqlTemp & "   AND M_FDBマスタコードリスト.項目連番  = M_FDBマスタ項目名管理.項目連番"
 			xSqlTemp = xSqlTemp & " WHERE M_FDBマスタ項目名管理.項目名 = '原産国コード' "

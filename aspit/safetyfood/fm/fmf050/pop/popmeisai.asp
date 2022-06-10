@@ -17,6 +17,7 @@
 '*          　　　: 2009/05/28 Ver 9.5.18 食材10件ごとに改ページ、新規食材追加対応 by 鈴木
 '*          　　　: 2009/11/09 Ver 9.11.9 商品情報管理区分･取扱終了日を食材の検索条件に追加 by 鈴木
 '*                : Rev 20.11.16 No.165 食の安心情報サービスへのアレルゲン一覧表の機能追加（s-1037） by 鈴木
+'*                : Rev 22.6.10  V2A9-278 食の安心情報サービス　アレルゲン項目追加対応（s-1128）by 横尾
 '************************************************************************
 %>
 
@@ -302,6 +303,18 @@ Function afGetShokuzaiData()
 	xSql = xSql & "   AND M_FDB商品情報_商品基本他.メーカーコード = M_FDB商品情報_ｱﾚﾙｹﾞﾝ他.メーカーコード "
 	xSql = xSql & "   AND M_FDB商品情報_商品基本他.メーカープライベートコード = M_FDB商品情報_ｱﾚﾙｹﾞﾝ他.メーカープライベートコード "
 	xSql = xSql & "   AND M_FDB商品情報_商品基本他.共通商品コード = M_FDB商品情報_ｱﾚﾙｹﾞﾝ他.共通商品コード "
+	xSql = xSql & "  LEFT JOIN"
+	xSql = xSql & "       M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用 "
+	xSql = xSql & "    ON M_FDB商品情報_商品基本他.業者CD = M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.業者CD "
+	xSql = xSql & "   AND M_FDB商品情報_商品基本他.メーカーコード = M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.メーカーコード "
+	xSql = xSql & "   AND M_FDB商品情報_商品基本他.メーカープライベートコード = M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.メーカープライベートコード "
+	xSql = xSql & "   AND M_FDB商品情報_商品基本他.共通商品コード = M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.共通商品コード "
+	xSql = xSql	& "   AND EXISTS"
+	xSql = xSql	& "     (SELECT *"
+	xSql = xSql	& "      FROM MNT_FDB特定ﾕｰｻﾞ WITH(NOLOCK)"
+	xSql = xSql	& "      WHERE 利用者区分 = " & CStr(SESSION("wk_ComType"))
+	xSql = xSql	& "      AND 企業CD = " & CStr(SESSION("wk_ComCD"))
+	xSql = xSql	& "      )"	
 	xSql = xSql & "  LEFT JOIN"
 	xSql = xSql & "       M_FDB商品情報_表示1"
 	xSql = xSql & "    ON M_FDB商品情報_商品基本他.業者CD = M_FDB商品情報_表示1.業者CD "
