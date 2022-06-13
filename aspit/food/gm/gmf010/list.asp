@@ -12,6 +12,7 @@
 '*                  : 2011/06/17 Ver 11.6.17 変更申請追加 by T.Yamamura
 '*                  : Rev 12.7.12 FTP食材マスタのCSVフォーマット対応(ﾗｼﾞｵﾎﾞﾀﾝﾗﾍﾞﾙ選択可対応) by tamura
 '*                  : Rev 17.1.18  レスポンス対応（銀行・銀行支店セレクトをajaxにて処理）WITH(NOLOCK)追加 by 酒匂
+'*                  : Rev 22.6.13　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 %>
 <%
@@ -349,7 +350,7 @@ Sub asKekkaTbl()
 		<!--企業CD-->
 		<td align="right" width="40px"><a href="javascript:asDataSend(<% = agstrTblData(0,aglngCnt) %>);frmMeisai.submit();"><% = agstrTblData(0,aglngCnt) %></a></td>
 		<!--企業名称-->
-		<td width="170px">&nbsp;<a href="javascript:asDataSend(<% = agstrTblData(0,aglngCnt) %>);frmMeisai.submit();"><% = agstrTblData(1,aglngCnt) %></a></td>
+		<td width="170px" style="word-break: break-all;">&nbsp;<a href="javascript:asDataSend(<% = agstrTblData(0,aglngCnt) %>);frmMeisai.submit();"><% = agstrTblData(1,aglngCnt) %></a></td>
 		<!--申請-->
 		<td align="center" width="40px"><label><font color="#ff0000"><% = agstrTblData(2,aglngCnt) %></font></label></td>
 	</tr>
