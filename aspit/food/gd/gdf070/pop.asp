@@ -10,11 +10,11 @@
 <%
 '************************************************************************
 '*  ファイル名　  : pop.asp
-'*  版数　　　　　: 002
-'*  機能概要　　　: ﾀﾞｳｳﾝﾛｰﾄﾞ
+'*  機能概要　　　: ﾀﾞｳﾝﾛｰﾄﾞ
 '*  備考　　　　　:
 '*  更新履歴　　　: 2006/06/20 Ver 001 版数を001とする  by 山村
 '*                : 2017/04/06 Ver 17.4.6 DL件数チェック追加 by 樋野
+'*          　    : Rev 22.6.13  V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153）by 横尾
 '************************************************************************
 %>
 <html>
@@ -473,7 +473,7 @@ Dim xMsg
 Dim xMetaHTML
 	
 	
-	xMetaHTML = "<META HTTP-EQUIV=Refresh CONTENT=10;URL=pop.asp?hidPhase=1&txtFile=" & apstrFileNm & "&hidWkTime=" & Replace(apstrWkTime," ","-") & ";>"
+	xMetaHTML = "<META HTTP-EQUIV=Refresh CONTENT=10;URL=pop.asp?hidPhase=1&txtFile=" & apstrFileNm & "&hidWkTime=" & Replace(apstrWkTime," ","-") & ">"
 	xMsg = "<b><marquee>＜只今、圧縮データ作成中です。しばらくお待ち下さい。＞</marquee></b>"
 	
 %>	
