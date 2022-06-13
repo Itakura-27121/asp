@@ -15,6 +15,7 @@
 '*              : Rev 15.7.22 No.15_024 請求業務改善対応 by 森川
 '*              : Rev 15.8.19 No.15_024 請求業務改善(二次) 検索条件追加、請求マスタ履歴保持対応 by 森川
 '*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
+'*              : Rev 22.6.13  V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153）by 横尾
 '************************************************************************
 %>
 <html>
@@ -106,10 +107,7 @@ function asWindowChk()
 
 function afFrmInfo(xFlg)
 {
-	imgHakko.setAttribute("disabled", true);
-	imgHakko.src="images/hakko_disable.gif";
-	imgSaihakko.setAttribute("disabled", true);
-	imgSaihakko.src="images/saihakko_disable.gif";
+    asDisableButtons();
 
 	asWindowChk();
 
@@ -131,9 +129,9 @@ function afFrmInfo(xFlg)
 		var autoWithdraw;
 		var bankTransfer;
 		
-		if (parent.fraKensaku.document.frmKensaku.rdoKbn(0).checked == true){
+		if (parent.fraKensaku.document.frmKensaku.rdoKbn[0].checked == true){
 			kubun = 3;			
-		}else if (parent.fraKensaku.document.frmKensaku.rdoKbn(1).checked == true){
+		}else if (parent.fraKensaku.document.frmKensaku.rdoKbn[1].checked == true){
 			kubun = 2;
 		}else{
 		    kubun = 6;
@@ -141,11 +139,11 @@ function afFrmInfo(xFlg)
 		
 		ymf = parent.fraKensaku.document.frmKensaku.TaishoFrom_Month.value;
 		ymt = parent.fraKensaku.document.frmKensaku.TaishoTo_Month.value;
-		if (parent.fraKensaku.document.frmKensaku.rdoYusenzyuni(0).checked == true){
+		if (parent.fraKensaku.document.frmKensaku.rdoYusenzyuni[0].checked == true){
 			yusen = 3;			
-		}else if (parent.fraKensaku.document.frmKensaku.rdoYusenzyuni(1).checked == true){
+		}else if (parent.fraKensaku.document.frmKensaku.rdoYusenzyuni[1].checked == true){
 			yusen = 2;
-		}else if (parent.fraKensaku.document.frmKensaku.rdoYusenzyuni(2).checked == true){
+		}else if (parent.fraKensaku.document.frmKensaku.rdoYusenzyuni[2].checked == true){
 			yusen = 1;
 		}else{
 		    yusen = 0;
@@ -237,6 +235,40 @@ function afFrmInfo(xFlg)
 	}
 }
 
+//発行ボタン押下時
+function asOnClickHakko()
+{
+    if(parent.fraKensaku.afTaisyobiChk()){
+        if (afIsEnabled(document.imgHakko)) {
+      
+            asDisableButtons();
+            afFrmInfo(0);
+
+        }
+    }
+    
+}
+//再発行ボタン押下時
+function asOnClickSaiHakko()
+{
+    if(parent.fraKensaku.afTaisyobiChk()){
+        if (afIsEnabled(document.imgSaihakko)) {
+      
+            asDisableButtons();
+            afFrmInfo(1);
+
+        }
+    }
+    
+}
+//発行・再発行ボタン無効化
+function asDisableButtons()
+{
+    imgHakko.setAttribute("disabled", true);
+    imgHakko.src="images/hakko_disable.gif";
+    imgSaihakko.setAttribute("disabled", true);
+    imgSaihakko.src="images/saihakko_disable.gif";
+}
 -->
 </script>
 </head>
@@ -253,13 +285,13 @@ function afFrmInfo(xFlg)
 		<tr>
 			<td align="center" NOWRAP>
 				<a href="command.asp#" target="_self" onMouseOver="imgHakko1()" onMouseOut="imgHakko2()">
-					<img SRC="images/Hakko.gif" name="imgHakko" alt="発行" onclick="if(parent.fraKensaku.afTaisyobiChk()){afFrmInfo(0);}" border="0" WIDTH="90" HEIGHT="18"></a></td>
+					<img SRC="images/Hakko.gif" name="imgHakko" alt="発行" onclick="asOnClickHakko()" border="0" WIDTH="90" HEIGHT="18"></a></td>
 		</tr>
 		<!--再発行ボタン(使用可)-->
 		<tr>
 			<td align="center" NOWRAP>
 				<a href="command.asp#" target="_self" onMouseOver="imgSaihakko1()" onMouseOut="imgSaihakko2()">
-					<img SRC="images/saihakko.gif" name="imgSaihakko" alt="再発行" onclick="if(parent.fraKensaku.afTaisyobiChk()){afFrmInfo(1);}" border="0" WIDTH="90" HEIGHT="18"></a></td>
+					<img SRC="images/saihakko.gif" name="imgSaihakko" alt="再発行" onclick="asOnClickSaiHakko()" border="0" WIDTH="90" HEIGHT="18"></a></td>
 		</tr>
 		<!--ﾒﾆｭｰに戻るボタン(使用可)-->
 		<tr>
