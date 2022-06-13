@@ -19,6 +19,7 @@
 '*              : Rev 15.7.22 No.15_024 請求業務改善対応 by 森川
 '*              : Rev 15.8.19 No.15_024 請求業務改善(二次) 検索条件追加、請求マスタ履歴保持対応 by 森川
 '*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
+'*              : Rev 22.6.13  V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153）by 横尾
 '************************************************************************
 
     Dim apintErrCd		'エラーコード
@@ -1175,7 +1176,7 @@ function Sentakukaisyo()
 		document.frmIchiran.elements["chkSentaku"].checked = false;
 	}else{
 		for (i=0; i<<% = ubound(agvalTblData,2) + 1%>; i++){
-		document.frmIchiran.elements["chkSentaku"](i).checked = false;}
+		document.frmIchiran.elements["chkSentaku"][i].checked = false;}
 	}
 }
 //全選択
@@ -1185,7 +1186,7 @@ function Sentaku()
 		document.frmIchiran.elements["chkSentaku"].checked = true;
 	}else{
 		for (i=0; i<<% = ubound(agvalTblData,2) + 1%>; i++){
-		document.frmIchiran.elements["chkSentaku"](i).checked = true;}
+		document.frmIchiran.elements["chkSentaku"][i].checked = true;}
 	}
 }
 //-->

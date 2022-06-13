@@ -17,6 +17,7 @@
 '*				: 2009/04/24 Rev 9.4.24 アスピット請求改善 by 田中
 '*              : Rev 15.7.22 No.15_024 請求業務改善対応 by 森川
 '*				: Rev 15.8.19 No.15_024 請求業務改善(二次) 検索条件追加、請求マスタ履歴保持対応 by 森川
+'*              : Rev 22.6.13  V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153）by 横尾
 '************************************************************************
 	'変数宣言
 	Dim apintErrCd	'エラー処理コード
@@ -377,9 +378,9 @@ Sub asMakeHTML()
 				<font color="white">コード</font>
 			</td>
 			<td nowrap bgcolor="<%= GD_TABLE_FIELD %>">
-				<input type="text" name="txtFrom" style="width:63px;" maxlength="8" style="text-align:right">
+				<input type="text" name="txtFrom" style="width:70px;" maxlength="8" style="text-align:right">
 				～
-				<input type="text" name="txtTo" style="width:63px;" maxlength="8" style="text-align:right">
+				<input type="text" name="txtTo" style="width:70px;" maxlength="8" style="text-align:right">
 			</td>
 		</tr>
 		<tr>
@@ -426,7 +427,7 @@ Sub asMakeHTML()
                 <br />
                 
                 &nbsp;
-                <input type="text" id="idMstChangeKikanFrom_Y" name="MstChangeKikanFrom_Year" style="width:34px;text-align:right;ime-mode:disabled;" maxlength="4" value="<%=Left(xstrMstChangeKikanF,4) %>" onchange="afGetYoubi_F()">
+                <input type="text" id="idMstChangeKikanFrom_Y" name="MstChangeKikanFrom_Year" style="width:40px;text-align:right;ime-mode:disabled;" maxlength="4" value="<%=Left(xstrMstChangeKikanF,4) %>" onchange="afGetYoubi_F()">
 				年
 				<select size="1" id="idMstChangeKikanFrom_M" name="MstChangeKikanFrom_Month" style="width:40px" onchange="afGetYoubi_F()">
 				    <%For xIdx = 1 To  12%>
@@ -444,7 +445,7 @@ Sub asMakeHTML()
                 <img src="<%=X_CON_CALENDER_PATH %>" style="vertical-align:middle; width:15px; height:16px; cursor:pointer;"  alt="カレンダーを表示します"
                  onclick="csSetCalender('idMstChangeKikanFrom_Y','idMstChangeKikanFrom_M','idMstChangeKikanFrom_D','請求マスタ変更期間(From)',<%=xstrMstChangeKikanF %>,afGetYoubi_F,'1900','2999',0,200);">
                 &nbsp;～
-				<input type="text" id="idMstChangeKikanTo_Y" name="MstChangeKikanTo_Year" style="width:34px;text-align:right;ime-mode:disabled;" maxlength="4" value="<%=Left(xstrMstChangeKikanT,4) %>" onchange="afGetYoubi_T()">
+				<input type="text" id="idMstChangeKikanTo_Y" name="MstChangeKikanTo_Year" style="width:40px;text-align:right;ime-mode:disabled;" maxlength="4" value="<%=Left(xstrMstChangeKikanT,4) %>" onchange="afGetYoubi_T()">
 				年
 				<select size="1" id="idMstChangeKikanTo_M" name="MstChangeKikanTo_Month" style="width:40px" onchange="afGetYoubi_T()">
 				    <%For xIdx = 1 To  12%>
