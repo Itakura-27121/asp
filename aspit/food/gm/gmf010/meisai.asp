@@ -48,6 +48,7 @@
 '*                  : Rev 17.12.12 No.17_002 電子帳簿保存(s-559) by 矢俣
 '*                  : Rev 18.10.29 No.18_041 食材マスタ関連機能改修 by松尾み
 '*                  : Rev 19.3.13 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号追加 by田原
+'*                  : Rev 22.6.13　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 %>
 <html>
@@ -2340,7 +2341,7 @@ apstrSelected(aglngZeiHasuusyori)="selected"
 		<tr height="27px">
 			<td nowrap><font color="white">仕入最終伝票番号</font></td>
 <%	if agintPhase=0 or agintPhase=1 or agintPhase=7 then
-%>			<td nowrap width="80px" align="right">
+%>			<td nowrap width="80px" align="right" style="padding-right: 320px;">
 				<% = aglngShiireSaisyuNo %>
 				<input type="hidden" name="txtShiireSaisyuNo" value="<% = aglngShiireSaisyuNo %>">
 			</td></tr>
@@ -2365,7 +2366,7 @@ apstrSelected(aglngZeiHasuusyori)="selected"
 		<tr height="27px">
 			<td nowrap><font color="white">支払最終伝票番号</font></td>
 <%	if agintPhase=0 or agintPhase=1 or agintPhase=7 then
-%>			<td nowrap width="80px" align="right">
+%>			<td nowrap width="80px" align="right" style="padding-right: 320px;">
 				<% = aglngShiharaiSaisyuNo %>
 				<input type="hidden" name="txtShiharaiSaisyuNo" value="<% = aglngShiharaiSaisyuNo %>">
 			</td></tr>
@@ -2401,7 +2402,7 @@ apstrSelected(aglngZeiHasuusyori)="selected"
 		<tr height="27px">
 			<td nowrap><font color="white">売掛最終伝票番号</font></td>
 <%	if agintPhase=0 or agintPhase=1 or agintPhase=7 then
-%>			<td nowrap width="80px" align="right">
+%>			<td nowrap width="80px" align="right" style="padding-right: 320px;">
 				<% = aglngUrikakeSaisyuNo %>
 				<input type="hidden" name="txtUrikakeSaisyuNo" value="<% = aglngUrikakeSaisyuNo %>">
 			</td></tr>
