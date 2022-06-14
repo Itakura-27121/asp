@@ -25,6 +25,7 @@ Response.Clear()
 '*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '*              : Rev 21.11.2  No.215 スマレジとの売上連携対応（s-1091） by 西野
 '*              : Rev 21.12.23 No.197 Okage株式会社との新規連携（s-1084）by 西野
+'*              : Rev 22.6.14　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 
     Dim apstrMkdirPath      'mkdir を行った対象パス（実際に作ったときのみ設定）
@@ -11384,7 +11385,7 @@ Sub asCreateHtml_UriageKubun()
                 <tr>
                     <td class="cell_header" style="width:45px ;text-align:center;">No</td>
                     <td class="cell_header" style="width:250px;text-align:center;">名称</td>
-                    <td class="cell_header" style="width:500px;text-align:center;">売上区分</td>
+                    <td class="cell_header" style="width:550px;text-align:center;">売上区分</td>
                     <%
                     If xlngTicketUse = 1 Then
                     %>
