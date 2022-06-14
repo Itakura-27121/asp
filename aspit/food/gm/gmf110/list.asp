@@ -10,6 +10,7 @@
 '*				  : 2001/04/17 Ver 002 METAﾀｸﾞの位置変更　by 林田
 '*                : 2011/05/18 Rev 11.5.18 ユーザー項目変更申請対応 by 江崎
 '*                : Rev 17.3.2  レスポンス対応（銀行・銀行支店セレクトをajaxにて処理）WITH(NOLOCK)追加 by 酒匂
+'*                : Rev 22.6.14　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 %>
 <%
@@ -404,7 +405,7 @@ Sub asKekkaTbl()
 			<!--仕入先CD-->
 			<td width=65px align=right><a href="javascript:asDataSend(<% = agstrTblData(0,aglngCnt_i) %>);frmMeisai.submit();"><% = agstrTblData(0,aglngCnt_i) %></a></td>
 			<!--仕入先名称-->
-			<td width=165px><a href="javascript:asDataSend(<% = agstrTblData(0,aglngCnt_i) %>);frmMeisai.submit();"><% = agstrTblData(1,aglngCnt_i) %></a></td>
+			<td style="word-break: break-all; width:165px;"><a href="javascript:asDataSend(<% = agstrTblData(0,aglngCnt_i) %>);frmMeisai.submit();"><% = agstrTblData(1,aglngCnt_i) %></a></td>
 			<!--申請-->
 			<td width=50px align=center><font color="red"><% = agstrTblData(2,aglngCnt_i) %></font></td>
 		</tr>
