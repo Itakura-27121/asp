@@ -10,6 +10,7 @@ Sub asCreateHtml_Kensaku()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 15.01.28 新規作成 by 田中
+'*              : Rev 22.6.14　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
     Dim xIdx
 %>
@@ -32,7 +33,7 @@ Sub asCreateHtml_Kensaku()
         <td class="cell_header">
             表示件数
         </td>
-        <td class="cell_field" colspan="1">
+        <td class="cell_field" colspan="2">
             <select id="intDisplayCount" class="selNum3">
             <% For xIdx = 0 To UBound(aparrMaxCount) %>
                 <option value="<% cwStr(aparrMaxCount(xIdx)) %>" <% cwStr(cfCompareToSelected(apintDisplayCount, aparrMaxCount(xIdx))) %>><% cwStr(aparrMaxCount(xIdx)) %></option>

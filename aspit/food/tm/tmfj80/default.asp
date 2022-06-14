@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 16.9.12 default.asp -->
+<!-- Rev 22.6.14 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 15.1.28  新規作成 by 田中
 '*              : Rev 16.9.12  仕入実績DLの定期出力にてエラーとなるバグ対応 by 高木
+'*              : Rev 22.6.14　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tmfj80/include_default.asp"-->
