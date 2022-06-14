@@ -6,6 +6,7 @@
 '*  ?@?\?T?v?@?@?@: ????~?a?E?d?\?|
 '*  ?o?l?@?@?@?@?@:
 '*  ?X?V???d?@?@?@: 2001/02/02 Ver 001 ?A???d001?A??E?e  by ????
+'*                : Rev 22.6.14　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 %>
 <%
@@ -269,6 +270,7 @@ Sub asShinkiHTML()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/02/02 Ver 001 版数を001とする  by 山本
+'*            : Rev 22.6.14　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 'HTML作成
 	call asHTML_HEADDER
@@ -288,11 +290,11 @@ Sub asShinkiHTML()
 				<tr>
 					<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">単位名称</font></td>
 					<td noWrap width="245px" bgcolor="<% = MASTER_TABLE_FIELD %>">
-						<input name="hidTaniNm" value="<% = agstrTaniNm %>" style="HEIGHT: 22px; WIDTH: 100px" maxlength="4">
+						<input name="hidTaniNm" value="<% = agstrTaniNm %>" style="HEIGHT: 22px; WIDTH: 100px" maxlength="8">
 						<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>    
 					<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">単位ｶﾅ名称</font></td>
 					<td noWrap width="245px" bgcolor="<% = MASTER_TABLE_FIELD %>">
-						<input name="hidTaniKanaNm" value="<% = agstrTaniKanaNm %>" style="HEIGHT: 22px; WIDTH: 80px" maxlength="4">
+						<input name="hidTaniKanaNm" value="<% = agstrTaniKanaNm %>" style="HEIGHT: 22px; WIDTH: 80px" maxlength="8">
 						<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>    
 				</table>
 				<p>
