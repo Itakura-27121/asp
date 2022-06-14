@@ -24,6 +24,8 @@ Sub asCreateSenpouHutanTesuryoSetteiJavascript()
 	Call csFuncChkLength()
 	'全角のチェックを行う
 	Call csFuncChkZenkaku()
+    '全角→半角へ
+    Call csFuncToHankaku()
 
 %>
 $(function() {
@@ -126,6 +128,7 @@ function asjAddRow() {
 	xClone.find(".txtKijunHurikomiKingaku").attr("name","txtKijunHurikomiKingaku_"+xAddCount);
 	xClone.find(".txtKijunHurikomiKingaku").attr("id","txtKijunHurikomiKingaku_"+xAddCount);
 	xClone.find(".txtKijunHurikomiKingaku").val("");
+    xClone.find(".txtKijunHurikomiKingaku").data("index", xAddCount);
     xClone.find(".lblKijunHurikomiKingakuTo").removeAttr("disabled");
 	xClone.find(".lblKijunHurikomiKingakuTo").attr("name","lblKijunHurikomiKingakuTo_"+xAddCount);
 	xClone.find(".lblKijunHurikomiKingakuTo").attr("id","lblKijunHurikomiKingakuTo_"+xAddCount);
@@ -154,12 +157,6 @@ function asjAddRow() {
 	xClone.find(".txtBunsyoTakou").attr("name","txtBunsyoTakou_"+xAddCount);
 	xClone.find(".txtBunsyoTakou").attr("id","txtBunsyoTakou_"+xAddCount);
 	xClone.find(".txtBunsyoTakou").val("0");
-    xClone.find(".hidIndex").removeAttr("disabled");
-	xClone.find(".hidIndex").attr("name","hidIndex_"+xAddCount);
-	xClone.find(".hidIndex").attr("id","hidIndex_"+xAddCount);
-	xClone.find(".hidIndex").val(xAddCount);
-	xClone.find(".hoge").val(xAddCount);
-
 	$("#tbodySenpouHutanTesuryoSetteiDefine").append(xClone);
 	$("#hidAddCount").val($("#hidAddCount").val() - 0 + 1);
 }
@@ -172,18 +169,14 @@ function asjAddRow() {
 '*	備考			:
 '*	更新履歴		: Rev 22.5.26  新規作成 by 川上
 '************************************************************************
-'    if (afDeleteCanma(vObjct)==false){return false;}
-'        if (cfEqDeviceType(G_CON_DEVICE_PC)) {
-'            vObjct.value = cfChgNumToStr(vObjct.value , 1);
-'        } else {
-'            $("#lbl" + vObjct.id.substring(3)).text(cfNumericToCommaString(vObjct.value));
-'        }
 %>
-function afCanmaFormat(vObjct){
-
-        vObjct.value = cfChgNumToStr(vObjct.value , 1);
-
+function afCanmaFormat(vObject){
+        <%'全角→半角へ %>
+        csFuncToHankaku(vObject);
+        <%'カンマ処理 %>
+        vObject.value = cfChgNumToStr(vObject.value , 1);
 }
+
 <%
 '************************************************************************
 '*	Javascript関数名: afToOutput
@@ -194,12 +187,12 @@ function afCanmaFormat(vObjct){
 '*	更新履歴		: Rev 22.5.26  新規作成 by 川上
 '************************************************************************
 %>
-function afToOutput(vObjct,vIdx){
-    xIdx = vIdx - 1;
-    if(vObjct.value.length > 0){
-        document.getElementById("lblKijunHurikomiKingakuTo_" + xIdx).innerText = vObjct.value + '未満';
+function afToOutput(vObject){
+    var dataIndex = $(vObject).data("index") -1;
+    if(vObject.value.length > 0 ){
+        document.getElementById("lblKijunHurikomiKingakuTo_" + dataIndex).innerText = vObject.value + '未満';
     }else {
-        document.getElementById("lblKijunHurikomiKingakuTo_" + xIdx).innerText = vObjct.value;
+        document.getElementById("lblKijunHurikomiKingakuTo_" + dataIndex).innerText = vObject.value;
     }
 }
 <%

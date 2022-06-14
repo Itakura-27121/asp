@@ -115,7 +115,6 @@ Sub asCreateSenpouHutanTesuryoSetteiHtml_Main()
 '************************************************************************
 Dim xSelectCount
 Dim xIdx
-Dim xIndex
 %>
 <form action="default.asp" method="post" name="frmMain" onsubmit="return false">
     <div id="div3" style="margin-bottom: 20px; margin-top: 20px;">
@@ -125,7 +124,7 @@ Dim xIndex
 				ç≈í·éxï•ã‡äz
 			</td>
 			<td class="cell_field" >
-				<input type="text" name="" style="width:200px;margin-top:5px;margin-bottom:5px;" maxlength="10" value="TODO" onchange="afCanmaFormat(this);" />
+				<input type="text" name="" class="txt_right" style="width:200px;margin-top:5px;margin-bottom:5px;" maxlength="10" value="0" onchange="afCanmaFormat(this);" />
 			</td>
         </tbody>
 		</table>
@@ -150,9 +149,9 @@ Dim xIndex
                 <div class="kingaku-cell-container">
                     <span>
                         <%If xIdx = 0 Then%>
-				            <input type="text" name="txtKijunHurikomiKingaku_<% = xIdx %>" id="txtKijunHurikomiKingaku_0" value="1" class="txt_right" style="width:95px;" maxlength="10" onchange="afCanmaFormat(this);"/>
+				            <input type="text" name="txtKijunHurikomiKingaku_<% = xIdx %>" id="txtKijunHurikomiKingaku_0" value="1" class="txt_right" data-index="<% = xIdx %>" style="width:95px;" maxlength="10" onchange="afCanmaFormat(this);"/>
 				        <%Else%>
-				            <input type="text" name="txtKijunHurikomiKingaku_<% = xIdx %>" id="txtKijunHurikomiKingaku_<% = xIdx %>" value="" class="txt_right" style="width:95px;" maxlength="10" onchange="afCanmaFormat(this); afToOutput(this,<% = xIdx %>)"/>
+				            <input type="text" name="txtKijunHurikomiKingaku_<% = xIdx %>" id="txtKijunHurikomiKingaku_<% = xIdx %>" value="" class="txt_right" data-index="<% = xIdx %>" style="width:95px;" maxlength="10" onchange="afCanmaFormat(this); afToOutput(this)"/>
                         <%End If%>
                         <span id="lblKijunHurikomiKingakuFrom_<% = xIdx %>">à»è„</span>
                     </span>
@@ -177,13 +176,9 @@ Dim xIndex
             <td class="cell_field cell_center">
 				<input type="text" name="txtBunsyoTakou_<% = xIdx %>" id="txtBunsyoTakou_<% = xIdx %>" value="0" class="txt_100per txt_right" maxlength="10" onchange="afCanmaFormat(this);" />
 			</td>
-            <td>
-			<input type="hidden" name="hidIndex_<% = xIdx %>" id="hidIndex_<% = xIdx %>" value="<% = xIdx %>" />
-            </td>
 		</tr>
 <%
 		Next
-		
 		xSelectCount = 1
 %>
 		</tbody>
@@ -199,7 +194,7 @@ Dim xIndex
 		<td class="cell_field">
             <div class="kingaku-cell-container">
                 <span>
-			        <input type="text" value="" maxlength="10" class="txt_right txtKijunHurikomiKingaku" style="width:95px;" onchange="afCanmaFormat(this);afToOutput(this,hidIndex_TODO.value)" disabled />
+			        <input type="text" value="" maxlength="10" class="txt_right txtKijunHurikomiKingaku" data-index="" style="width:95px;" onchange="afCanmaFormat(this);afToOutput(this)" disabled />
                     <span>à»è„</span>
                 </span>
                 <span class="lblKijunHurikomiKingakuTo"></span>
@@ -216,9 +211,7 @@ Dim xIndex
 			<input type="text" value="" maxlength="10" class="txt_100per txt_right txtBunsyoDoukou" onchange="afCanmaFormat(this);" disabled />
 		</td><td class="cell_field">
 			<input type="text" value="" maxlength="10" class="txt_100per txt_right txtBunsyoTakou" onchange="afCanmaFormat(this);" disabled />
-		</td><td>
-            <input type="hidden" class="hidIndex" disabled />
-        </td>
+		</td>
 	</tr>
 	</tbody>
 	</table>
