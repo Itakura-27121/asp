@@ -1622,6 +1622,9 @@ function afChgKingaku(apCtlNm,apidNm,apKingaku)
 			apidNm.innerText=apCtlNm.value;
 		}
 	}
+	else{
+	    apCtlNm.value=0;
+	}
 }
 
 //Allカンマ編集(onload時、入力リセットボタン押下時)
