@@ -33,7 +33,8 @@
 '*              : Rev 17.10.20 【保守対応】店舗ログイン時の内部エラー対応（help-1402） by 力久
 '*              : Rev 19.8.2   No.19_019 売上日報支払内訳の名称の不具合の件 by tamura
 '*              : Rev 19.08.29 No.18_015 軽減税率対応(s-57)  by 白水
-'*　            : Rev 21.6.14   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
+'*              : Rev 21.6.14   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
+'*              : Rev 22.6.15  V2A9-391 NECモバイル　売上日報差額の件（help-7928） by 鈴木
 '************************************************************************
 'hidPhase = 0：検索実行
 'hidPhase = 1：プレビュー
@@ -2499,12 +2500,12 @@ Dim xTenpoMSQL			'絞込み店舗マスタSQL
 		    agstrSql2 = agstrSql2 & "      AND " & apstrUriageF & ".売上年月 = " & apstrUriageMF & ".売上年月 "
 	    End If
     	agstrSql2 = agstrSql2 & "         LEFT JOIN " & apstrUriageMF2_Sub
-	    agstrSql2 = agstrSql2 & "           ON " & apstrUriageF2 & ".企業CD = " & apstrUriageMF2 & ".企業CD "
-	    agstrSql2 = agstrSql2 & "          AND " & apstrUriageF2 & ".店舗CD = " & apstrUriageMF2 & ".店舗CD "
+	    agstrSql2 = agstrSql2 & "           ON " & apstrUriageF & ".企業CD = " & apstrUriageMF2 & ".企業CD "
+	    agstrSql2 = agstrSql2 & "          AND " & apstrUriageF & ".店舗CD = " & apstrUriageMF2 & ".店舗CD "
 	    If CLng(agintJyoken) = 3 Then
-		    agstrSql2 = agstrSql2 & "      AND " & apstrUriageF2 & ".売上日 = " & apstrUriageMF2 & ".売上日 "
+		    agstrSql2 = agstrSql2 & "      AND " & apstrUriageF & ".売上日 = " & apstrUriageMF2 & ".売上日 "
 	    Else
-		    agstrSql2 = agstrSql2 & "      AND " & apstrUriageF2 & ".売上年月 = " & apstrUriageMF2 & ".売上年月 "
+		    agstrSql2 = agstrSql2 & "      AND " & apstrUriageF & ".売上年月 = " & apstrUriageMF2 & ".売上年月 "
 	    End If
 	    If agintJyoken = 3 Then
 		    agstrSql2 = agstrSql2 & "    INNER JOIN " & xTenpoMSQL
