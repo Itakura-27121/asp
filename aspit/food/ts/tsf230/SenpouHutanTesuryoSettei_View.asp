@@ -88,6 +88,7 @@ Call csIncludeCommonCssHtmlHeader()
 </body>
 <%  Call asCreateJavascriptHtml_Common() %>
 <%  Call cfChgNumToStr()  %>
+<%  Call cfChgStrToNum()  %>
 <%	Call csIncludeCommonJavascriptHtmlHeader_FixKeyCookie() %>
 <script type="text/javascript" src="../../common/javascript/ecl.js"></script>
 <script type="text/javascript" language="JavaScript">
@@ -179,6 +180,7 @@ Dim xIdx
 		</tr>
 <%
 		Next
+		
 		xSelectCount = 1
 %>
 		</tbody>
@@ -225,10 +227,6 @@ Dim xIdx
 	Call csSessionCheck_hiddenHtml()
 %>
 </form>
-
-<% 'yPOPUPzæ•û•‰’SŽè”—¿Ý’è‰æ–Ê %>
-<div id="divSenpouHutanTesuryoSetteiDetailArea" class="PopupWrapper divSenpouHutanTesuryoSetteiDetailArea">
-</div>
 
 <%
 End Sub

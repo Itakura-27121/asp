@@ -63,54 +63,46 @@ function asjUpdate() {
 '************************************************************************
 %>
 function asjCheckUpdate() {
-	var xSenpouHutanTesuryoSetteiKbnArray = new Array();
-	var xIdx;
+    var xIdx;
+    var beforeValue=0; <%'一個前の値 %>
+    var blankIndex=-1; <%'空白行のINDEX %>
+
+    <%'基準振込金額FROMの1行目は'1'であること %>
+    if($("#txtKijunHurikomiKingaku_0").val() != '1'){
+        alert('基準振込金額は1から設定してください。');
+        $("#txtKijunHurikomiKingaku_0").focus();
+        return false;
+    }
+    
+    for (xIdx = 0; xIdx < $("#hidAddCount").val(); xIdx++) {
+	    <%'空白チェック %>
+	    if($("#txtKijunHurikomiKingaku_" + xIdx).val() === ''){
+	    		blankIndex = xIdx;
+	    }else {
+	    	if(blankIndex > -1){
+	    		alert('基準振込金額を詰めて設定してください。');
+                $("#txtKijunHurikomiKingaku_" + xIdx).focus();
+	    		return false;
+	    	}
+			<%'大小チェック %>
+			if(Number( $("#txtKijunHurikomiKingaku_" + xIdx).val().replace(/,/, '') ) <= beforeValue){
+				alert('基準振込金額を昇順で設定してください。');
+                $("#txtKijunHurikomiKingaku_" + xIdx).focus();
+		    	return false;
+			}
+			beforeValue = Number( $("#txtKijunHurikomiKingaku_" + xIdx).val().replace(/,/, '') );
+		}
+	}
 	
-	for (xIdx = 0; xIdx < $("#hidSelectCount").val(); xIdx++) {
-		<%'変換区分名のSQLチェック・長さチェック%>
-		if (!csFuncChkSQL($("#txtSenpouHutanTesuryoSetteiKbnName_" + xIdx).get()[0])) {
-			return false;
-		}
-		if (!csFuncChkLength($("#txtSenpouHutanTesuryoSetteiKbnName_" + xIdx).get()[0], 30)) {
-			return false;
-		}
-		xSenpouHutanTesuryoSetteiKbnArray.push($("#hidSenpouHutanTesuryoSetteiKbn_" + xIdx).val());
+	if(blankIndex > -1){
+		if(confirm('基準振込金額が未入力の行は設定されませんが、更新してもよろしいですか？') == false ){
+        $("#txtKijunHurikomiKingaku_" + blankIndex).focus();
+		return false;
+        }
 	}
-	for (xIdx = 0; xIdx < $("#hidAddCount").val(); xIdx++) {
-		<%'変換区分のSQLチェック・全角チェック%>
-		if (!csFuncChkSQL($("#txtAddSenpouHutanTesuryoSetteiKbn_" + xIdx).get()[0])) {
-			return false;
-		}
-		if (!csFuncChkZenkaku($("#txtAddSenpouHutanTesuryoSetteiKbn_" + xIdx).get()[0])) {
-			return false;
-		}
-		<%'変換区分名のSQLチェック・長さチェック%>
-		if (!csFuncChkSQL($("#txtAddSenpouHutanTesuryoSetteiKbnName_" + xIdx).get()[0])) {
-			return false;
-		}
-		if (!csFuncChkLength($("#txtAddSenpouHutanTesuryoSetteiKbnName_" + xIdx).get()[0], 30)) {
-			return false;
-		}
-		if ($("#txtAddSenpouHutanTesuryoSetteiKbnName_" + xIdx).val().length > 0) {
-			<%'変換区分の必須チェック%>
-			if (!csFuncIsBlank($("#txtAddSenpouHutanTesuryoSetteiKbn_" + xIdx).get()[0], "変換区分")) {
-				return false;
-			}
-		}
-		if ($("#txtAddSenpouHutanTesuryoSetteiKbn_" + xIdx).val().length > 0) {
-			<%'変換区分の重複チェック%>
-			for (i in xSenpouHutanTesuryoSetteiKbnArray) {
-				if ($("#txtAddSenpouHutanTesuryoSetteiKbn_" + xIdx).val() == xSenpouHutanTesuryoSetteiKbnArray[i]) {
-					<%'変換区分が重複しています。%>
-					alert(cfReplaceMessage(MSG_ERR016, "変換区分"));
-					$("#txtAddSenpouHutanTesuryoSetteiKbn_" + xIdx).get()[0].focus();
-					return false;
-				}
-			}
-			xSenpouHutanTesuryoSetteiKbnArray.push($("#txtAddSenpouHutanTesuryoSetteiKbn_" + xIdx).val());
-		}
-	}
-	return true;
+    
+    return true;
+
 }
 <%
 '************************************************************************
@@ -171,10 +163,17 @@ function asjAddRow() {
 '************************************************************************
 %>
 function afCanmaFormat(vObject){
+        <%'入力時に付けたカンマは削除 %>
+        vObject.value = vObject.value.replace(/,/, '');
         <%'全角→半角へ %>
         csFuncToHankaku(vObject);
-        <%'カンマ処理 %>
-        vObject.value = cfChgNumToStr(vObject.value , 1);
+        <%'数値チェック %>
+        if(csIsNumeric2(vObject.name,10,0)){
+            <%'カンマ処理 %>
+            vObject.value = cfChgNumToStr(vObject.value , 1);
+        }else {
+            vObject.value = '';
+        }
 }
 
 <%
