@@ -59,7 +59,10 @@ function csExecute(xFlg,wTime)
 			document.frmSyuturyoku.hidPhase.value="998";
 			break;
 		case 999:	//データベースエラー
-			document.frmSyuturyoku.hidPhase.value="999";
+		    document.frmSyuturyoku.hidPhase.value="999";
+	    default:
+	        document.frmSyuturyoku.hidPhase.value="3";
+
 	}
 		document.frmSyuturyoku.submit();
 }
@@ -165,7 +168,9 @@ Sub Main()
 		apWkTime = Format(now,"yyyy/mm/dd") & " " & Format(now,"hh:nn:ss")
 	End If	
 
-	'処理分岐
+    		Call csOutputLogTxt(err.number, "afInsWork(list.asp):" & Request("hidPhase") , "Error","gdf090")
+   
+   '処理分岐
 	Select Case Request("hidPhase")
 		Case "0"	'▼初回表示▼
 			
@@ -212,7 +217,6 @@ Sub Main()
 			exit sub
 			
 	End Select
-	
 
 
 End Sub
@@ -324,14 +328,19 @@ function afGetSyoriData()
 	xRate=xTemp(0,0)
 %>
 <body>
-<% if CInt(xRate) < 100 then
-%>
+
 <script language="JavaScript">
 <!--
-//
-ajCommandNo();
+    //
+    console.log("表示" + "<%=CInt(xRate)%>" + "%");
+    document.frmSyuturyoku.hidPhase.value="3";
+
+    ajCommandNo();
+
+
 -->
 </script>
+
 	<meta HTTP-EQUIV="Refresh" CONTENT="5;URL=list.asp?hidPhase=3&hidWkTime=<%=apWkTime%>">
 	<table WIDTH="100%" height="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0">
 	<tr height="100%" valign="middle">
@@ -356,15 +365,29 @@ ajCommandNo();
 			</form></td>
 	</tr>
 	</table>
-<% else %>
+
+<% if CInt(xRate) < 100 then %>
 <script language="JavaScript">
 <!--
-//
-csExecute(<%=xRate%>,"<%=apWkTime%>");
-ajCommandOk();
--->
+    //
+    document.frmSyuturyoku.hidPhase.value="3";
+
+    -->
+</script>
+<% else%>
+<script language="JavaScript">
+<!--
+    //
+    document.frmSyuturyoku.hidPhase.value="2";
+
+    -->
 </script>
 <% end if%>
+
+
+
+
+
 </body>
 <%	
 	afGetSyoriData=SQL_SUCCESS
