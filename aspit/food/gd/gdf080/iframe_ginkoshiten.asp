@@ -7,6 +7,14 @@
 %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
+<%
+'************************************************************************
+'*  ファイル名  : iframe_ginkoshiten.asp
+'*  機能概要    : 支払銀行支店を表示
+'*  備考        :
+'*  更新履歴    : Rev 22.6.15  V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153）by 横尾
+'************************************************************************
+%>
 <html>
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
@@ -83,10 +91,10 @@ Sub asCreateHTML()
 	Dim xIdx
 	Dim xDisabled
 
-	If CStr(Request("hidJidouKbn")) = "1" Then
-		xDisabled = " "
+	If aglngGinkoCd = 0 Then
+			xDisabled = " disabled "
 	Else
-		xDisabled = " disabled "
+			xDisabled = " "
 	End If
 %>
 <script language="JavaScript">
