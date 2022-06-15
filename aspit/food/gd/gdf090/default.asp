@@ -14,11 +14,12 @@
 '*  備考		:
 '*  更新履歴　　: 2009/05/18 Rev 9.5.18 新規作成 by 大庭
 '*      　      : 2012/05/07 Rev 12.5.7 請求書番号の文字型対応 by 土井
+'*              : Rev 22.6.15  V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153）by 横尾
 '************************************************************************
 %>
 
 <html>
-<!-- Revision 12.5.7 -->
+<!-- Revision 22.6.15 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
