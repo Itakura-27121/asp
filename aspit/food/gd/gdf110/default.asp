@@ -9,15 +9,15 @@
 <%
 '************************************************************************
 '*  ファイル名	: default.asp
-'*  版数		: 001
 '*  機能概要	: フレーム分割
 '*  備考		:
 '*  更新履歴　　: 2011/09/14 Rev 11.9.14 新規作成 by 東嶋
+'*              : Rev 22.6.13  V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153）by 横尾
 '************************************************************************
 %>
 
 <html>
-<!-- Revision 11.9.14 -->
+<!-- Revision 22.6.13 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

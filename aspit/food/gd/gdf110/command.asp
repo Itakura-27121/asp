@@ -10,10 +10,10 @@
 <%
 '************************************************************************
 '*  ファイル名	: command.asp
-'*  版数		: 001
 '*  機能概要	: コマンド画面表示
 '*  備考		:
 '*  更新履歴　　: 2011/09/14 Rev 11.9.14 新規作成 by 東嶋
+'*              : Rev 22.6.13  V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153）by 横尾
 '************************************************************************
 %>
 
@@ -28,16 +28,22 @@
 //ブラウザの戻るボタンを無効化
 history.forward();
 
+//ボタンが有効か否かの判定
+function afIsEnabled(obj) {
+    return obj.hasAttribute ? (obj.hasAttribute("disabled") == false) : (obj.disabled == false);
+}
+
 //検索ボタン押下時
 
 
-//実行ボタン押下時
+//ダウンロードボタン押下時
 function ajDounload(){
-	imgDounload.disabled=true;
-	imgDounload.src="../images/download_disable.gif"
-	parent.fraSearch.frmSearch.submit();
-	
-	//alert("ｺｰﾄﾞには数値を入力してください");
+    
+    if (afIsEnabled(document.imgDounload)) {
+        imgDounload.setAttribute("disabled", true);
+        imgDounload.src="../images/download_disable.gif"
+        parent.fraSearch.frmSearch.submit();
+    }
 
 }
 
@@ -51,10 +57,33 @@ function asSetCookie(jKensu){
 	csSetCookie("DefaultKensu",jKensu);
 }
 //コマンドボタン動作処理
-function asjMouseEvent(vImg,vNm){
-	if (vImg.disabled==false){
-		vImg.src="../images/" + vNm + ".gif"
-	}
+function imgDounload1()
+{
+    if (afIsEnabled(document.imgDounload)) {
+        document.imgDounload.src="../images/download_on.gif";
+    }
+}
+function imgDounload2()
+{
+    if (afIsEnabled(document.imgDounload)) {
+        document.imgDounload.src="../images/download.gif";
+    }
+}
+function imgMenu1()
+{
+    document.imgMenu.src="../images/menu_on.gif";
+}
+function imgMenu2()
+{
+    document.imgMenu.src="../images/menu.gif";
+}
+function imgTop1()
+{
+    document.imgTop.src="../images/top_on.gif";
+}
+function imgTop2()
+{
+    document.imgTop.src="../images/top.gif";
 }
 
 function afCommandOK(){
@@ -78,44 +107,23 @@ call csSetCookie
 		<!--コマンドボタン-->
 		<table width="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0">
 		<tr>
-<%	'HTML文作成
-
-	select case Request("hidCommandPhase")
-	Case "8"
-	'検索後表示
-%>
-
-			<!--実行ボタン(使用不可)-->
-			<!--検索ボタン(使用不可)-->
+			<!--ダウンロードボタン(使用可)-->
 			<td NOWRAP ALIGN="center">
-			<a href="javascript:void(0)" target="_self" 
-			   onMouseOver="asjMouseEvent(imgDounload,'download_disable')" onMouseOut="asjMouseEvent(imgDounload,'download_disable')">
-				<img SRC="../images/download_disable.gif" name="imgDounload" alt="ﾀﾞｳﾝﾛｰﾄﾞ" onclick="ajDounload();" border="0" WIDTH="90" HEIGHT="18"></td></a></tr>
+			<a href="javascript:void(0)" target="_self"
+               onMouseOver="imgDounload1()" onMouseOut="imgDounload2()">
+			<img SRC="../images/download.gif" name="imgDounload" alt="ﾀﾞｳﾝﾛｰﾄﾞ" onclick="ajDounload();" border="0" WIDTH="90" HEIGHT="18"></td></a></tr>
 
-
-<%
-	case else
-%>
-			<!--実行ボタン(使用可)-->
-			<!--検索ボタン(使用可)-->
-			<td NOWRAP ALIGN="center">
-			<a href="javascript:void(0)" target="_self" 
-			   onMouseOver="asjMouseEvent(imgDounload,'download_on')" onMouseOut="asjMouseEvent(imgDounload,'download')">
-				<img SRC="../images/download.gif" name="imgDounload" alt="ﾀﾞｳﾝﾛｰﾄﾞ" onclick="ajDounload();" border="0" WIDTH="90" HEIGHT="18"></td></a></tr>
-<%
-	end select
-%>
 		<tr>
 		    <!--ﾒﾆｭｰに戻るボタン(使用可)-->
 			<td NOWRAP ALIGN="center">
 			<a href="javascript:void(0)" target="_self" 
-			   onMouseOver="asjMouseEvent(imgMenu,'menu_on')" onMouseOut="asjMouseEvent(imgMenu,'menu')">
+			   onMouseOver="imgMenu1()" onMouseOut="imgMenu2()">
 			<img SRC="../images/menu.gif" name="imgMenu" alt="ﾒﾆｭｰに戻る" onclick="if(askEnd()){frmMenu.submit();}" border="0" WIDTH="90" HEIGHT="18"></a></td></tr>
 		<tr>
 		    <!--ﾛｸﾞｲﾝ画面に戻るボタン(使用可)-->
 			<td NOWRAP ALIGN="center">
 			<a href="javascript:void(0)" target="_self" 
-			   onMouseOver="asjMouseEvent(imgTop,'top_on')" onMouseOut="asjMouseEvent(imgTop,'top')">
+			   onMouseOver="imgTop1()" onMouseOut="imgTop2()">
 			<img SRC="../images/top.gif" name="imgTop" alt="topに戻る" onclick="if(askEnd()){frmLogin.submit();}" border="0" WIDTH="90" HEIGHT="18"></a></td></tr>
 		</table>
 		</td></tr>
