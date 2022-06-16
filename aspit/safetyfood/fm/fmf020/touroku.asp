@@ -17,6 +17,7 @@
 '*  更新履歴    : 2010/06/29 Rev 10.6.29 食の安心改善対応（meisai⇒tourokuへ一部移行） by M.Iiduka
 '*              : 2010/08/23 Rev 10.8.23 食の安心改善対応（食材マスタ遷移機能追加他） by M.Iiduka
 '*              : Rev 22.1.13  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 22.6.3   No.278 食の安心情報サービス　アレルゲン項目追加対応（s-1128） by 鈴木
 '************************************************************************
 %>
 <html>
@@ -57,7 +58,7 @@ history.forward();
 	Dim agstrWkTble			'登録ﾃｰﾌﾞﾙ名
 	Dim agstrInputData()	'登録中ﾃﾞｰﾀ
 	Dim agstrMessage		'ﾒｯｾｰｼﾞ
-	Dim agTableName(15)
+	Dim agTableName(16)
 	Dim agMsgFlg			'更新完了後のﾒｯｾｰｼﾞﾎﾞｯｸｽ表示ﾌﾗｸﾞ
 	Dim agstrErrMstKbn(100)	'ｴﾗｰﾏｽﾀ区分
 	Dim agstrErrKomoku(100)	'ｴﾗｰ項目名
@@ -68,7 +69,7 @@ history.forward();
 	Dim agJishaKubun		'自社登録商品区分
 	Dim agHissuKoumoku()	'必須設定項目
 	Dim agHissDataCnt		'必須項目配列数
-	Dim agRirekiTableName(15)	'履歴ﾃｰﾌﾞﾙ名
+	Dim agRirekiTableName(16)	'履歴ﾃｰﾌﾞﾙ名
     Dim agstrColumunNameDetail(17)      '品質詳細テーブルの項目名
     Dim agstrColumunNameITF(96)         'ITFテーブルの項目名
     Dim agstrColumunNameUchiwake(11)    '内訳テーブルの項目名
@@ -112,6 +113,7 @@ history.forward();
 	agTableName(13) = "M_FDBASPIT使用期間"
 	agTableName(14) = "M_FDBﾒｰｶｰ登録商品_IN"
 	agTableName(15) = "M_FDB公開商品設定"
+	agTableName(16) = "M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用"
 
 	agRirekiTableName(0) = "M_履歴_FDB商品情報_商品基本他"
 	agRirekiTableName(1) = "M_履歴_FDB商品情報_ｱﾚﾙｹﾞﾝ他"
@@ -129,6 +131,7 @@ history.forward();
 	agRirekiTableName(13) = "M_履歴_FDBASPIT使用期間"
 	agRirekiTableName(14) = "M_履歴_FDBﾒｰｶｰ登録商品"
 	agRirekiTableName(15) = "M_履歴_FDB公開商品設定"
+	agRirekiTableName(16) = "M_履歴_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用"
 
     '品質詳細の項目名
     agstrColumunNameDetail(0) = "[企業CD]"

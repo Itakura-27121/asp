@@ -13,7 +13,8 @@
 '*  版数　　　　　: 001
 '*  機能概要　　　: 項目名ﾎﾟｯﾌﾟｱｯﾌﾟｳｨﾝﾄﾞｳを表示
 '*  備考　　　　　: 
-'*  更新履歴　    : 2008/12/18  新規作成  by 土井 
+'*  更新履歴　    : 2008/12/18  新規作成  by 土井
+'*                : Rev 22.6.3   No.278 食の安心情報サービス　アレルゲン項目追加対応（s-1128） by 鈴木
 '************************************************************************
 Dim apRenban
 'Rev 9.11.4 hashimoto---s
@@ -47,12 +48,10 @@ end sub
 sub asEditHTML()
 '************************************************************************
 '*  関数名　　: asEditHTML() 
-'*  版数　　　: 001
 '*  機能概要　: 画面表示
 '*  引数　　　: なし
 '*  戻り値　　: 無し
 '*  備考　　　:
-'*  更新履歴　: 2008/11/04 Rev 8.11.04 新規作成  by 土井 
 '************************************************************************
 Dim xSql		'SQL
 Dim xResult		'検索結果
@@ -62,11 +61,8 @@ Dim xKomokuException
 Dim xKomoku()
 
 	xSql = "SELECT 項目名, 注釈_ﾎﾟｯﾌﾟｱｯﾌﾟ "
-	xSql = xSql & "FROM M_FDBﾏｽﾀ項目名管理 "
-	'Rev 9.11.4 hashimoto---s
-	'xSql = xSql & "WHERE ﾏｽﾀ識別CD = " & cint(SESSION("SelectID")) & " AND 項目連番 = " & cint(apRenban)
+	xSql = xSql & "FROM (SELECT * FROM M_FDBﾏｽﾀ項目名管理 UNION ALL SELECT * FROM M_FDBﾏｽﾀ項目名管理_特定ﾕｰｻﾞ専用) AS M_FDBﾏｽﾀ項目名管理 "
 	xSql = xSql & "WHERE ﾏｽﾀ識別CD = " & cint(apSelectId) & " AND 項目連番 = " & cint(apRenban)
-	'Rev 9.11.4 hashimoto---e
 
 	xResult = cfMkArraySearchData(xSql,xTemp,xKomoku,true)
 	select case xResult
