@@ -10,6 +10,7 @@
 '*              : Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
 '*              : Rev 19.9.18  No.18_015 軽減税率対応(s-57) 注意メッセージ追加 by 岩武
 '*              : Rev 21.12.2  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No26 by 吉村
+'*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '************************************************************************
 Response.Charset = "Shift_JIS"
 
@@ -24,6 +25,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
 '*              : Rev 19.9.18  No.18_015 軽減税率対応(s-57) 注意メッセージ追加 by 岩武
 '*              : Rev 21.12.2  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No26 by 吉村
+'*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '************************************************************************
 Sub asCreateDLjyokenHtml()
 
@@ -322,6 +324,8 @@ Dim xDay
 <%		'--- ﾊﾟﾀｰﾝ区分
 %>		<input type="hidden" name="hidDLpatternKbn_<%= Right("0000000" & aparrJyoken_DLPatternTbl(4, xIdx),8) & Right("000" & aparrJyoken_DLPatternTbl(0, xIdx),4)%>"
 		 value="<%= aparrJyoken_DLPatternTbl(3, xIdx)%>" />
+        <input type="hidden" name="hidTaisyoKikanKbn_<%= Right("0000000" & aparrJyoken_DLPatternTbl(4, xIdx),8) & Right("000" & aparrJyoken_DLPatternTbl(0, xIdx),4)%>" 
+         value="<%= aparrJyoken_DLPatternTbl(6, xIdx)%>"/>
 <%
 		Next
 	End If

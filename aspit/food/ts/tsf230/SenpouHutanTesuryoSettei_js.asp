@@ -2,356 +2,198 @@
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
-'*	ファイル名		: SenpouHutanTesuryoSettei_js.asp
-'*	機能概要		: 会計連携ダウンロード：先方負担手数料設定JavaScript
-'*	備考			: 
-'*	更新履歴		: Rev 22.5.26  新規作成 by 川上
+'*    ファイル名        : SenpouHutanTesuryoSettei_js.asp
+'*    機能概要        : 会計連携ダウンロード：先方負担手数料設定JavaScript
+'*    備考            : 
+'*    更新履歴        : Rev 22.5.26  新規作成 by 川上
 '************************************************************************
 
 Sub asCreateSenpouHutanTesuryoSetteiJavascript()
 '************************************************************************
-'*	関数名			: Sub asCreateSenpouHutanTesuryoSetteiJavascript
-'*	機能概要		: 先方負担手数料設定のJavaScript定義
-'*	引数			: なし
-'*	備考			:
-'*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
+'*    関数名            : Sub asCreateSenpouHutanTesuryoSetteiJavascript
+'*    機能概要        : 先方負担手数料設定のJavaScript定義
+'*    引数            : なし
+'*    備考            :
+'*    更新履歴        : Rev 22.5.26  新規作成 by 川上
 '************************************************************************
-	'ブランクチェック及びSQL文チェック
-	Call csFuncIsBlank()
-	'SQL文チェック
-	Call csFuncChkSQL()
-	'文字数をカウント(全角は2文字)
-	Call csFuncChkLength()
-	'全角のチェックを行う
-	Call csFuncChkZenkaku()
+    'ブランクチェック及びSQL文チェック
+    Call csFuncIsBlank()
+    'SQL文チェック
+    Call csFuncChkSQL()
+    '文字数をカウント(全角は2文字)
+    Call csFuncChkLength()
+    '全角のチェックを行う
+    Call csFuncChkZenkaku()
+    '全角→半角へ
+    Call csFuncToHankaku()
+
 %>
 $(function() {
-	// 更新ボタン押下時処理
-	$("#imgUpdate").click(function(){
-		asjUpdate();
-	});
-	// 削除ボタン押下時処理
-	$("#imgDelete").click(function(){
-		asjDelete();
-	});
+    // 更新ボタン押下時処理
+    $("#imgUpdate").click(function(){
+        asjUpdate();
+    });
 })
 <%
 '************************************************************************
-'*	Javascript関数名: asjUpdate
-'*	機能概要		: 更新処理呼び出し
-'*	引数			: なし
-'*	備考			:
-'*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
+'*    Javascript関数名: asjUpdate
+'*    機能概要        : 更新処理呼び出し
+'*    引数            : なし
+'*    備考            :
+'*    更新履歴        : Rev 22.5.26  新規作成 by 川上
 '************************************************************************
 %>
 function asjUpdate() {
-	if (!asjCheckUpdate()) {
-		return false;
-	}
-	
-	frmMain.hidShoriMode.value = 1;
-	frmMain.submit();
-	return true;
+    if (!asjCheckUpdate()) {
+        return false;
+    }
+    
+    frmMain.hidShoriMode.value = 1;
+    frmMain.submit();
+    return true;
 }
 <%
 '************************************************************************
-'*	Javascript関数名: asjCheckUpdate
-'*	機能概要		: 更新処理呼び出し前チェック処理
-'*	引数			: なし
-'*	戻り値			: チェック結果
-'*	備考			:
-'*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
+'*    Javascript関数名: asjCheckUpdate
+'*    機能概要        : 更新処理呼び出し前チェック処理
+'*    引数            : なし
+'*    戻り値            : チェック結果
+'*    備考            :
+'*    更新履歴        : Rev 22.5.26  新規作成 by 川上
 '************************************************************************
 %>
 function asjCheckUpdate() {
-	var xSenpouHutanTesuryoSetteiKbnArray = new Array();
-	var xIdx;
-	
-	for (xIdx = 0; xIdx < $("#hidSelectCount").val(); xIdx++) {
-		<%'変換区分名のSQLチェック・長さチェック%>
-		if (!csFuncChkSQL($("#txtSenpouHutanTesuryoSetteiKbnName_" + xIdx).get()[0])) {
-			return false;
-		}
-		if (!csFuncChkLength($("#txtSenpouHutanTesuryoSetteiKbnName_" + xIdx).get()[0], 30)) {
-			return false;
-		}
-		xSenpouHutanTesuryoSetteiKbnArray.push($("#hidSenpouHutanTesuryoSetteiKbn_" + xIdx).val());
-	}
-	for (xIdx = 0; xIdx < $("#hidAddCount").val(); xIdx++) {
-		<%'変換区分のSQLチェック・全角チェック%>
-		if (!csFuncChkSQL($("#txtAddSenpouHutanTesuryoSetteiKbn_" + xIdx).get()[0])) {
-			return false;
-		}
-		if (!csFuncChkZenkaku($("#txtAddSenpouHutanTesuryoSetteiKbn_" + xIdx).get()[0])) {
-			return false;
-		}
-		<%'変換区分名のSQLチェック・長さチェック%>
-		if (!csFuncChkSQL($("#txtAddSenpouHutanTesuryoSetteiKbnName_" + xIdx).get()[0])) {
-			return false;
-		}
-		if (!csFuncChkLength($("#txtAddSenpouHutanTesuryoSetteiKbnName_" + xIdx).get()[0], 30)) {
-			return false;
-		}
-		if ($("#txtAddSenpouHutanTesuryoSetteiKbnName_" + xIdx).val().length > 0) {
-			<%'変換区分の必須チェック%>
-			if (!csFuncIsBlank($("#txtAddSenpouHutanTesuryoSetteiKbn_" + xIdx).get()[0], "変換区分")) {
-				return false;
-			}
-		}
-		if ($("#txtAddSenpouHutanTesuryoSetteiKbn_" + xIdx).val().length > 0) {
-			<%'変換区分の重複チェック%>
-			for (i in xSenpouHutanTesuryoSetteiKbnArray) {
-				if ($("#txtAddSenpouHutanTesuryoSetteiKbn_" + xIdx).val() == xSenpouHutanTesuryoSetteiKbnArray[i]) {
-					<%'変換区分が重複しています。%>
-					alert(cfReplaceMessage(MSG_ERR016, "変換区分"));
-					$("#txtAddSenpouHutanTesuryoSetteiKbn_" + xIdx).get()[0].focus();
-					return false;
-				}
-			}
-			xSenpouHutanTesuryoSetteiKbnArray.push($("#txtAddSenpouHutanTesuryoSetteiKbn_" + xIdx).val());
-		}
-	}
-	return true;
+    var xIdx;
+    var beforeValue=0; <%'一個前の値 %>
+    var blankIndex=-1; <%'空白行のINDEX %>
+    var xAddCount = $("#hidAddCount").val() - 0;
+
+    <%'基準振込金額FROMの1行目は'1'であること %>
+    if($("#txtKijunHurikomiKingaku_0").val() != '1'){
+        alert('基準振込金額は1から設定してください。');
+        $("#txtKijunHurikomiKingaku_0").focus();
+        return false;
+    }
+    
+    for (xIdx = 0; xIdx < xAddCount; xIdx++) {
+        <%'空白チェック %>
+        if($("#txtKijunHurikomiKingaku_" + xIdx).val() === ''){
+                blankIndex = xIdx;
+        }else {
+            if(blankIndex > -1){
+                alert('基準振込金額を詰めて設定してください。');
+                $("#txtKijunHurikomiKingaku_" + xIdx).focus();
+                return false;
+            }
+            <%'大小チェック %>
+            if(Number( $("#txtKijunHurikomiKingaku_" + xIdx).val().replace(/,/, '') ) <= beforeValue){
+                alert('基準振込金額を昇順で設定してください。');
+                $("#txtKijunHurikomiKingaku_" + xIdx).focus();
+                return false;
+            }
+            beforeValue = Number( $("#txtKijunHurikomiKingaku_" + xIdx).val().replace(/,/, '') );
+        }
+    }
+    
+    if(blankIndex > -1){
+        if(confirm('基準振込金額が未入力の行は設定されませんが、更新してもよろしいですか？') == false ){
+        $("#txtKijunHurikomiKingaku_" + blankIndex).focus();
+        return false;
+        }
+    }
+    
+    return true;
+
 }
 <%
 '************************************************************************
-'*	Javascript関数名: asjDelete
-'*	機能概要		: 削除処理呼び出し
-'*	引数			: なし
-'*	備考			:
-'*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
-'************************************************************************
-%>
-function asjDelete() {
-	var xIdx;
-	var xNoCheck = true;
-	var xDelChecks = document.getElementsByName("chkDelete");
-	
-	for (xIdx = 0; xIdx < xDelChecks.length; xIdx++) {
-		if (xDelChecks[xIdx].checked) {
-			xNoCheck = false;
-		}
-	}
-	if (xNoCheck) {
-		<%'削除する場合、チェックボックスに１つ以上チェックしてください%>
-		alert(MSG_ERR008);
-		return false;
-	}
-	
-	frmMain.hidShoriMode.value = 2;
-	frmMain.submit();
-	return true;
-}
-<%
-'************************************************************************
-'*	Javascript関数名: asjAddRow
-'*	機能概要		: 行追加処理呼び出し
-'*	引数			: なし
-'*	備考			:
-'*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
+'*    Javascript関数名: asjAddRow
+'*    機能概要        : 行追加処理呼び出し
+'*    引数            : なし
+'*    備考            :
+'*    更新履歴        : Rev 22.5.26  新規作成 by 川上
 '************************************************************************
 %>
 function asjAddRow() {
-	var xAddCount = $("#hidAddCount").val() - 0;
-	var xClone = $("#tbodyAddBase > *").clone();
-	xClone.find(".txtSenpouHutanTesuryoSetteiKbn").removeAttr("disabled");
-	xClone.find(".txtSenpouHutanTesuryoSetteiKbn").attr("name","txtAddSenpouHutanTesuryoSetteiKbn_"+xAddCount);
-	xClone.find(".txtSenpouHutanTesuryoSetteiKbn").attr("id","txtAddSenpouHutanTesuryoSetteiKbn_"+xAddCount);
-	xClone.find(".txtSenpouHutanTesuryoSetteiKbn").val("");
-	xClone.find(".txtSenpouHutanTesuryoSetteiKbnName").removeAttr("disabled");
-	xClone.find(".txtSenpouHutanTesuryoSetteiKbnName").attr("name","txtAddSenpouHutanTesuryoSetteiKbnName_"+xAddCount);
-	xClone.find(".txtSenpouHutanTesuryoSetteiKbnName").attr("id","txtAddSenpouHutanTesuryoSetteiKbnName_"+xAddCount);
-	xClone.find(".txtSenpouHutanTesuryoSetteiKbnName").val("");
-	xClone.find(".forLinkText").click(function(){asjOpenDetail(xAddCount, true);});
-	xClone.find(".idDetailList").attr("id","idAddDetailList_"+xAddCount);
-	$("#tbodySenpouHutanTesuryoSetteiDefine").append(xClone);
-	$("#hidAddCount").val($("#hidAddCount").val() - 0 + 1);
+    var xAddCount = $("#hidAddCount").val() - 0;
+    var xClone = $("#tbodyAddBase > *").clone();
+    xClone.find(".txtKijunHurikomiKingaku").removeAttr("disabled");
+    xClone.find(".txtKijunHurikomiKingaku").attr("name","txtKijunHurikomiKingaku_"+xAddCount);
+    xClone.find(".txtKijunHurikomiKingaku").attr("id","txtKijunHurikomiKingaku_"+xAddCount);
+    xClone.find(".txtKijunHurikomiKingaku").val("");
+    xClone.find(".txtKijunHurikomiKingaku").data("index", xAddCount);
+    xClone.find(".lblKijunHurikomiKingakuTo").removeAttr("disabled");
+    xClone.find(".lblKijunHurikomiKingakuTo").attr("name","lblKijunHurikomiKingakuTo_"+xAddCount);
+    xClone.find(".lblKijunHurikomiKingakuTo").attr("id","lblKijunHurikomiKingakuTo_"+xAddCount);
+    xClone.find(".lblKijunHurikomiKingakuTo").val("");
+    xClone.find(".txtDenshinDouten").removeAttr("disabled");
+    xClone.find(".txtDenshinDouten").attr("name","txtDenshinDouten_"+xAddCount);
+    xClone.find(".txtDenshinDouten").attr("id","txtDenshinDouten_"+xAddCount);
+    xClone.find(".txtDenshinDouten").val("0");
+    xClone.find(".txtDenshinDoukou").removeAttr("disabled");
+    xClone.find(".txtDenshinDoukou").attr("name","txtDenshinDoukou_"+xAddCount);
+    xClone.find(".txtDenshinDoukou").attr("id","txtDenshinDoukou_"+xAddCount);
+    xClone.find(".txtDenshinDoukou").val("0");
+    xClone.find(".txtDenshinTakou").removeAttr("disabled");
+    xClone.find(".txtDenshinTakou").attr("name","txtDenshinTakou_"+xAddCount);
+    xClone.find(".txtDenshinTakou").attr("id","txtDenshinTakou_"+xAddCount);
+    xClone.find(".txtDenshinTakou").val("0");
+    xClone.find(".txtBunsyoDouten").removeAttr("disabled");
+    xClone.find(".txtBunsyoDouten").attr("name","txtBunsyoDouten_"+xAddCount);
+    xClone.find(".txtBunsyoDouten").attr("id","txtBunsyoDouten_"+xAddCount);
+    xClone.find(".txtBunsyoDouten").val("0");
+    xClone.find(".txtBunsyoDoukou").removeAttr("disabled");
+    xClone.find(".txtBunsyoDoukou").attr("name","txtBunsyoDoukou_"+xAddCount);
+    xClone.find(".txtBunsyoDoukou").attr("id","txtBunsyoDoukou_"+xAddCount);
+    xClone.find(".txtBunsyoDoukou").val("0");
+    xClone.find(".txtBunsyoTakou").removeAttr("disabled");
+    xClone.find(".txtBunsyoTakou").attr("name","txtBunsyoTakou_"+xAddCount);
+    xClone.find(".txtBunsyoTakou").attr("id","txtBunsyoTakou_"+xAddCount);
+    xClone.find(".txtBunsyoTakou").val("0");
+    $("#tbodySenpouHutanTesuryoSetteiDefine").append(xClone);
+    $("#hidAddCount").val($("#hidAddCount").val() - 0 + 1);
 }
 <%
 '************************************************************************
-'*	Javascript関数名: asjOpenDetail
-'*	機能概要		: 先方負担手数料設定画面の呼び出し
-'*	引数			: xRowIndex：行INDEX
-'*					: xAddFlg：追加行の場合true
-'*	備考			:
-'*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
+'*    Javascript関数名: afCanmaFormat
+'*    機能概要        : 入力値のカンマ編集処理
+'*    引数            : 入力値
+'*    戻り値            : 編集結果
+'*    備考            :
+'*    更新履歴        : Rev 22.5.26  新規作成 by 川上
 '************************************************************************
 %>
-function asjOpenDetail(xRowIndex, xAddFlg) {
-	var xSenpouHutanTesuryoSetteiKbn;
-	var xSenpouHutanTesuryoSetteiKbnName;
-	if (xAddFlg) {
-		xSenpouHutanTesuryoSetteiKbn = $("#txtAddSenpouHutanTesuryoSetteiKbn_" + xRowIndex).val();
-		xSenpouHutanTesuryoSetteiKbnName = $("#txtAddSenpouHutanTesuryoSetteiKbnName_" + xRowIndex).val();
-	} else {
-		xSenpouHutanTesuryoSetteiKbn = $("#hidSenpouHutanTesuryoSetteiKbn_" + xRowIndex).val();
-		xSenpouHutanTesuryoSetteiKbnName = $("#txtSenpouHutanTesuryoSetteiKbnName_" + xRowIndex).val();
-	}
-	$("#divSenpouHutanTesuryoSetteiDetailArea").html("");
-	
-	// ajax設定
-	$.ajaxSetup({timeout:10000, type:"GET"});
-	
-	// 先方負担手数料設定画面読込み開始
-	$("#divSenpouHutanTesuryoSetteiDetailArea").load
-		( "../tsf230/SenpouHutanTesuryoSettei_sub_Control.asp"
-		 , { ShoriMode		: 0
-			,SenpouHutanTesuryoSetteiKbn		: EscapeSJIS(xSenpouHutanTesuryoSetteiKbn)
-			,SenpouHutanTesuryoSetteiKbnName	: EscapeSJIS(xSenpouHutanTesuryoSetteiKbnName)
-			,RowIndex		: xRowIndex
-			,AddFlg			: xAddFlg
-		   }
-		 , function(text, status) {
-		 	cfOpenPopup("divSenpouHutanTesuryoSetteiDetailArea");
-		   }
-		);
+function afCanmaFormat(vObject){
+        <%'入力時に付けたカンマは削除 %>
+        vObject.value = vObject.value.replace(/,/, '');
+        <%'全角→半角へ %>
+        csFuncToHankaku(vObject);
+        <%'数値チェック %>
+        if(csIsNumeric2(vObject.name,10,0)){
+            <%'カンマ処理 %>
+            vObject.value = cfChgNumToStr(vObject.value , 1);
+        }else {
+            vObject.value = '';
+        }
 }
+
 <%
 '************************************************************************
-'*	Javascript関数名: asjAddRowSub
-'*	機能概要		: 行追加処理呼び出し(変換表設定画面)
-'*	引数			: なし
-'*	備考			:
-'*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
+'*    Javascript関数名: afToOutput
+'*    機能概要        : 基準振込金額Toに設定
+'*    引数            : 入力値
+'*    戻り値            : 
+'*    備考            :
+'*    更新履歴        : Rev 22.5.26  新規作成 by 川上
 '************************************************************************
 %>
-function asjAddRowSub() {
-	var xAddCount = $("#hidAddCountSub").val() - 0;
-	var xClone = $("#tbodyAddBaseSub > *").clone();
-	xClone.find(".txtConverSubAspitCode").attr("id","txtAddConverSubAspitCode_"+xAddCount);
-	xClone.find(".txtConverSubAspitCode").val("");
-	xClone.find(".txtConverSubKaikeiCode").attr("id","txtAddConverSubKaikeiCode_"+xAddCount);
-	xClone.find(".txtConverSubKaikeiCode").val("");
-	$("#tbodySenpouHutanTesuryoSetteiSub").append(xClone);
-	$("#hidAddCountSub").val($("#hidAddCountSub").val() - 0 + 1);
-}
-<%
-'************************************************************************
-'*	Javascript関数名: asjSaveSub
-'*	機能概要		: 保存処理呼び出し
-'*	引数			: なし
-'*	備考			:
-'*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
-'************************************************************************
-%>
-function asjSaveSub() {
-	if (!asjCheckSaveSub()) {
-		return;
-	}
-	var xRowIndex = $("#hidRowIndex").val();
-	var xAddFlg = $("#hidAddFlg").val();
-	var xTargetCountSub = 0;
-	var xAspitCodeArray = new Array();
-	var xKaikeiCodeArray = new Array();
-	var xDeleteCheckArray = new Array();
-	var xIdx;
-	
-	for (xIdx = 0; xIdx < $("#hidSelectCountSub").val(); xIdx++) {
-		xAspitCodeArray.push($("#hidConverSubAspitCode_" + xIdx).val());
-		xKaikeiCodeArray.push($("#txtConverSubKaikeiCode_" + xIdx).val());
-		if ($("#chkConverSubDelete_" + xIdx).is(":checked")) {
-			xDeleteCheckArray.push("1");
-		} else {
-			xDeleteCheckArray.push("0");
-		}
-		xTargetCountSub++;
-	}
-	for (xIdx = 0; xIdx < $("#hidAddCountSub").val(); xIdx++) {
-		if ($("#txtAddConverSubAspitCode_" + xIdx).val() != "") {
-			xAspitCodeArray.push($("#txtAddConverSubAspitCode_" + xIdx).val());
-			xKaikeiCodeArray.push($("#txtAddConverSubKaikeiCode_" + xIdx).val());
-			xDeleteCheckArray.push("0");
-			xTargetCountSub++;
-		}
-	}
-	
-	// ajax設定
-	$.ajaxSetup({timeout:10000, type:"GET"});
-	
-	// 先方負担手数料設定画面読込み開始
-	$("#divSenpouHutanTesuryoSetteiDetailArea").load
-		( "../tsf230/SenpouHutanTesuryoSettei_sub_Control.asp"
-		 , { ShoriMode		: 1
-			,SenpouHutanTesuryoSetteiKbn		: EscapeSJIS($("#hidSenpouHutanTesuryoSetteiKbn").val())
-			,SenpouHutanTesuryoSetteiKbnName	: EscapeSJIS($("#hidSenpouHutanTesuryoSetteiKbnName").val())
-			,RowIndex		: xRowIndex
-			,AddFlg			: xAddFlg
-			,TargetCountSub	: xTargetCountSub
-			,AspitCode		: EscapeSJIS(xAspitCodeArray.join("\t") + "\t.dummy")
-			,KaikeiCode		: EscapeSJIS(xKaikeiCodeArray.join("\t") + "\t.dummy")
-			,DeleteCheck	: xDeleteCheckArray.join("\t")
-		   }
-		 , function(text, status) {
-			 	if (status != "success") {
-					alert(text);
-			 	}
-		 	var xResultCount	= $(text).find("#hidResultCount").val();
-		 	if (xResultCount >= 0) {
-			 	$("#idLinkText_" + xRowIndex).html("明細設定(" + xResultCount + "件)");
-		 	}
-		 	//setTimeout("cfClosePopup()", 3000);
-		   }
-		);
-}
-<%
-'************************************************************************
-'*	Javascript関数名: asjCheckSaveSub
-'*	機能概要		: 保存処理呼び出し前チェック処理
-'*	引数			: なし
-'*	戻り値			: チェック結果
-'*	備考			:
-'*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
-'************************************************************************
-%>
-function asjCheckSaveSub() {
-	var xAspitCodeArray = new Array();
-	var xIdx;
-	
-	for (xIdx = 0; xIdx < $("#hidSelectCountSub").val(); xIdx++) {
-		<%'会計側コードのSQLチェック・長さチェック%>
-		if (!csFuncChkSQL($("#txtConverSubKaikeiCode_" + xIdx).get()[0])) {
-			return false;
-		}
-		if (!csFuncChkLength($("#txtConverSubKaikeiCode_" + xIdx).get()[0], 30)) {
-			return false;
-		}
-		xAspitCodeArray.push($("#hidConverSubAspitCode_" + xIdx).val());
-	}
-	for (xIdx = 0; xIdx < $("#hidAddCountSub").val(); xIdx++) {
-		<%'ASPITコードのSQLチェック・長さチェック%>
-		if (!csFuncChkSQL($("#txtAddConverSubAspitCode_" + xIdx).get()[0])) {
-			return false;
-		}
-		if (!csFuncChkLength($("#txtAddConverSubAspitCode_" + xIdx).get()[0], 30)) {
-			return false;
-		}
-		<%'会計側コードのSQLチェック・長さチェック%>
-		if (!csFuncChkSQL($("#txtAddConverSubKaikeiCode_" + xIdx).get()[0])) {
-			return false;
-		}
-		if (!csFuncChkLength($("#txtAddConverSubKaikeiCode_" + xIdx).get()[0], 30)) {
-			return false;
-		}
-		if ($("#txtAddConverSubKaikeiCode_" + xIdx).val().length > 0) {
-			<%'ASPITコードの必須チェック%>
-			if (!csFuncIsBlank($("#txtAddConverSubAspitCode_" + xIdx).get()[0], "ASPITコード")) {
-				return false;
-			}
-		}
-		if ($("#txtAddConverSubAspitCode_" + xIdx).val().length > 0) {
-			<%'ASPITコードの重複チェック%>
-			for (i in xAspitCodeArray) {
-				if ($("#txtAddConverSubAspitCode_" + xIdx).val() == xAspitCodeArray[i]) {
-					<%'ASPITコードが重複しています。%>
-					alert(cfReplaceMessage(MSG_ERR016, "ASPITコード"));
-					$("#txtAddConverSubAspitCode_" + xIdx).get()[0].focus();
-					return false;
-				}
-			}
-			xAspitCodeArray.push($("#txtAddConverSubAspitCode_" + xIdx).val());
-		}
-	}
-	return true;
+function afToOutput(vObject){
+    var dataIndex = $(vObject).data("index") -1;
+    if(vObject.value.length > 0 ){
+        document.getElementById("lblKijunHurikomiKingakuTo_" + dataIndex).innerText = vObject.value + '未満';
+    }else {
+        document.getElementById("lblKijunHurikomiKingakuTo_" + dataIndex).innerText = vObject.value;
+    }
 }
 <%
 End Sub
