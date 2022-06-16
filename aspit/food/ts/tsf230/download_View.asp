@@ -4,14 +4,15 @@ Response.Charset = "Shift_JIS"
 
 Sub asCreateDownloadHtml()
 '************************************************************************
-'*  ファイル名	: Sub asCreateDownloadHtml
-'*  版数		: 001
-'*  機能概要	: ダウンロードの処理画面作成
-'*  備考		:
-'*  更新履歴　　: Rev 11.11.4  新規作成 by 高木
-'*				: Rev 15.6.18  定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*  ファイル名  : Sub asCreateDownloadHtml
+'*  版数        : 001
+'*  機能概要    : ダウンロードの処理画面作成
+'*  備考        :
+'*  更新履歴    : Rev 11.11.4  新規作成 by 高木
+'*              : Rev 15.6.18  定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
 '*              : Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
 '*              : Rev 19.9.18  No.18_015 軽減税率対応(s-57) パターン名拡張 by 岩武
+'*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '************************************************************************
 Dim xRowspan
 	
@@ -145,10 +146,11 @@ End If
 </form>
 
 <form name="frmFileDownload" target="_self" method="POST" action="../tsf230/download_fileDL.asp">
-	<input type="hidden" id="hidSessionId"     name="hidSessionId"    value="<%= Session.SessionID%>">
-	<input type="hidden" id="hidWorkDateTime"  name="hidWorkDateTime" value="<%= agstrDownload_CreateDate%>">
-	<input type="hidden" id="hidShoriMode"     name="hidShoriMode"    value="1">
-	<input type="hidden" id="hidPatternCd"	   name="hidPatternCd"	  value="<%= Right(Request("selDLPattern"),4) %>">
+    <input type="hidden" id="hidSessionId"     name="hidSessionId"    value="<%= Session.SessionID%>">
+    <input type="hidden" id="hidWorkDateTime"  name="hidWorkDateTime" value="<%= agstrDownload_CreateDate%>">
+    <input type="hidden" id="hidServerName"  name="hidServerName" value="<%= agstrDownload_ServerName%>">
+    <input type="hidden" id="hidShoriMode"     name="hidShoriMode"    value="1">
+    <input type="hidden" id="hidPatternCd"     name="hidPatternCd"    value="<%= Right(Request("selDLPattern"),4) %>">
 </form>
 
 <script type="text/javascript">

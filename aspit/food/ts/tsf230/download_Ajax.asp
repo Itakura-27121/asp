@@ -15,19 +15,23 @@
 '*  更新履歴    : 2011/05/12 Ver 001 版数を001とする by 鈴木
 '*              : Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
 '*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '************************************************************************
-	Dim xSql
-	Dim objBASP
-	Dim xTempCnt
-	Dim xTempTbl()
-	Dim xstrSessionId
-	Dim xstrCreateDate
-	
-	'引継値取得
-	Set objBASP = Server.CreateObject("BASP21")
-	xstrSessionId  = Trim(CStr(Request("hidSessionId")))
-	xstrCreateDate = objBASP.Base64(Trim(CStr(Request("hidCreateDate"))), 5)
-	Set objBASP = Nothing
+    Dim xSql
+    Dim objBASP
+    Dim xTempCnt
+    Dim xTempTbl()
+    Dim xstrSessionId
+    Dim xstrCreateDate
+    Dim xstrServerName
+    
+    
+    '引継値取得
+    Set objBASP = Server.CreateObject("BASP21")
+    xstrSessionId   = Trim(CStr(Request("hidSessionId")))
+    xstrCreateDate  = objBASP.Base64(Trim(CStr(Request("hidCreateDate"))), 5)
+    xstrServerName  = Trim(CStr(Request("hidServerName")))
+    Set objBASP = Nothing
 	
 	'表示店舗リスト取得
 	xSql = ""
@@ -48,6 +52,23 @@
 			Response.End()
 	End Select
 	
+    'TODO処理率が995の場合、不足項目を取得
+'    xSql = ""
+'    xSql = xSql & "SELECT TODO"  '取引情報で不足している項目
+'    xSql = xSql & "     , TODO"  '変換区分で不足している項目
+'    xSql = xSql & "  FROM WS_会計連携DL_取引情報"
+'    xSql = xSql & " WHERE SESSIONID = '" & xstrSessionId & "'"
+'    xSql = xSql & "   AND 作成日時 = '" & xstrCreateDate & "'"
+'    xSql = xSql & "   AND サーバー名 = '" & xstrServerName & "'"
+'    'SQL実行
+'    Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, True)
+'        Case SQL_NG
+'            Call csOutputLogTxt(err.number, "(download_Ajax.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))    
+'            Response.End()
+'        Case SQL_DATA_NONE
+'            Response.End()
+'    End Select
+    
 	'HTML作成
 	Response.Clear()
 	Response.ContentType = "text/html"
@@ -61,26 +82,34 @@
 	</td>
 	<td class="cell_field"  style="width:*">
 <%
-	Select Case CLng(Trim(CStr(xTempTbl(0, 0))))
-		Case 0		'処理中
+    Select Case CLng(Trim(CStr(xTempTbl(0, 0))))
+        Case 0      '処理中
 %>
-		<span id="spanStatusMessage" style="color:blue;"><marquee scrollamount="10">～現在データ出力中～　処理終了までしばらくお待ち下さい</marquee></span>
+        <span id="spanStatusMessage" style="color:blue;"><marquee scrollamount="10">～現在データ出力中～　処理終了までしばらくお待ち下さい</marquee></span>
 <%
-		Case 997	'出力件数オーバー
+        Case 995    '項目不足
 %>
-		<span id="spanStatusMessage" style="color:blue;">出力件数が多すぎます。絞込条件を再入力してください</span>
+        <span id="spanStatusMessage" style="color:blue;">TODOﾌｧｲﾙ名に登録のあるメッセージ内容を表示</span>
 <%
-		Case 998	'対象データ無し
+        Case 996    '買掛締
 %>
-		<span id="spanStatusMessage" style="color:blue;">対象データは存在しませんでした</span>
+        <span id="spanStatusMessage" style="color:blue;">買掛締め済みの期間を指定してください。</span>
 <%
-		Case 999	'エラー
+        Case 997    '出力件数オーバー
 %>
-		<span id="spanStatusMessage" style="color:red;"><%= MSG_ERR001%></span>
+        <span id="spanStatusMessage" style="color:blue;">出力件数が多すぎます。絞込条件を再入力してください</span>
 <%
-		Case 100	'処理成功
+        Case 998    '対象データ無し
 %>
-		<span id="spanStatusMessage" style="color:red;">ダウンロードファイルの抽出が完了しました。<br>下のリンクを右クリックして「<% = cfGetSaveCommandName() %>」を選択して下さい。 </span>
+        <span id="spanStatusMessage" style="color:blue;">対象データは存在しませんでした</span>
+<%
+        Case 999    'エラー
+%>
+        <span id="spanStatusMessage" style="color:red;"><%= MSG_ERR001%></span>
+<%
+        Case 100    '処理成功
+%>
+        <span id="spanStatusMessage" style="color:red;">ダウンロードファイルの抽出が完了しました。<br>下のリンクを右クリックして「<% = cfGetSaveCommandName() %>」を選択して下さい。 </span>
 	</td>
 </tr>
 <tr>
