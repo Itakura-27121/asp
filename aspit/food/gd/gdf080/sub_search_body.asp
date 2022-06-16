@@ -1,7 +1,20 @@
 <%@ Language=VBScript %><% Option Explicit %>
+<%
+
+'************************************************************************
+' INCLUDE 
+'************************************************************************
+%>
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <!--#INCLUDE FILE="../../common/putlog.asp" -->
-
+<%
+'************************************************************************
+'*  ファイル名  : sub_search_body.asp
+'*  機能概要    : 企業検索画面（body）を表示
+'*  備考        :
+'*  更新履歴    : Rev 22.6.15  V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153）by 横尾
+'************************************************************************
+%>
 <HTML>
 <HEAD>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
@@ -158,7 +171,15 @@ Sub asEditTable()
 
 		'WHERE
 		apstrSQL = apstrSQL & " WHERE M_企業選択.仕入先CD=" & Request.QueryString("selKigyo")
-
+        if apintKigyo_From <>"" then
+		    apstrSQL = apstrSQL & " AND M_企業選択.企業CD >=" & apintKigyo_From
+	    end if
+        if apintKigyo_To <>"" then
+		    apstrSQL = apstrSQL & " AND M_企業選択.企業CD <=" & apintKigyo_To
+	    end if	
+	    if apstrKigyo_Nm <> "" then
+		    apstrSQL = apstrSQL & " AND M_企業.企業名称 like '%" & apstrKigyo_Nm & "%'"
+	    end if
 	
 	end if
 

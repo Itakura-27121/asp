@@ -11,10 +11,10 @@
 <%
 '************************************************************************
 '*  ファイル名	: pop.asp
-'*  版数		: 001
 '*  機能概要	: 調整金額入力
 '*  備考		:
 '*  更新履歴　  : 2009/05/18 Rev 9.5.18 新規作成 by 大庭
+'*              : Rev 22.6.14  V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153）by 横尾
 '************************************************************************
 %>
 
@@ -369,14 +369,10 @@ function ajKeisan(){
 
 //更新ボタン押下時
 function ajSubmit(){
-	var xWkKingaku;
 	for (jIdx=0;jIdx<10;jIdx++){
-		xWkKingaku = frmUpdate.txtChosei[jIdx].value
-		frmUpdate.txtChosei[jIdx].value=cfChgStrToNum(frmUpdate.txtChosei[jIdx].value);
-		if (csFuncIsNumeric2(frmUpdate.txtChosei[jIdx],7,0)==false){
-			frmUpdate.txtChosei[jIdx].value=xWkKingaku;
-			return false;
-		}
+		
+		<% csIsNumeric2 "frmUpdate.txtChosei[jIdx]","7","3" %>
+
 		if(frmUpdate.txtChosei[jIdx].value != 0) {
 			// 調整金額が設定されている場合は調整項目名は必須とする
 			if(frmUpdate.txtChoseiNm[jIdx].value.length == 0) {
