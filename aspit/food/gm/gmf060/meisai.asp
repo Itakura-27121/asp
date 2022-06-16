@@ -25,6 +25,7 @@
 '*                : Rev 15.04.14 "店舗名称"における禁則文字種の追加 by 藤本
 '*                : Rev 16.4.4   No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 佐藤
 '*                : Rev 17.3.30 No.17_008 会員様個人情報の名称(企業・店舗・仕入先・営業所・メーカー)自動変更機能（s-54） by チュン
+'*                : Rev 22.6.14　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 %>
 <%
@@ -1159,7 +1160,7 @@ Dim TenpoKanaSinClor
 	<tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">自社管理店舗ｺｰﾄﾞ</font></td>
 		<td noWrap bgcolor="<% = MASTER_TABLE_FIELD %>">
-			<input name="hidJisyaCd" style="HEIGHT: 22px; WIDTH: 100px; text-align:right" value="<%=aglngJisyaCd%>" maxlength="10"></td></tr> 
+			<input name="hidJisyaCd" style="HEIGHT: 22px; WIDTH: 100px; text-align:right" value="<%=aglngJisyaCd%>" maxlength="10" type="search"></td></tr> 
 
     <%  '申請反映済ﾌﾗｸﾞが0 つまり、申請有りであれば表示
         if (agintReflectUpdatedFlg = "0" Or agintReflectUpdatedFlg = "2") And agstrTenpoNmSin <> "" And (StrComp(agstrTenpoNmSin,agstrTenpoNm) <> 0) And agintPhase <> 4 then %>
@@ -1179,7 +1180,7 @@ Dim TenpoKanaSinClor
 	<tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">店舗名称</font></td>
 		<td noWrap bgcolor="<% = MASTER_TABLE_FIELD %>">
-			<input name="hidTenpoNm" style="HEIGHT: 22px; WIDTH: 160px" value="<%=agstrTenpoNm%>" maxlength="30">
+			<input name="hidTenpoNm" style="HEIGHT: 22px; WIDTH: 160px" value="<%=agstrTenpoNm%>" maxlength="30" type="search">
 			<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>
 
     <% if (agintReflectUpdatedFlg = "0" Or agintReflectUpdatedFlg = "2") And agstrTenpoKanaSin <> "" And (StrComp(agstrTenpoKanaSin,agstrTenpoKana) <> 0) And agintPhase <> 4 then%>
@@ -1197,7 +1198,7 @@ Dim TenpoKanaSinClor
 	<tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">店舗ｶﾅ名称</font></td>
 		<td noWrap bgcolor="<% = MASTER_TABLE_FIELD %>">
-			<input name="hidTenpoKana" style="HEIGHT: 22px; WIDTH: 160px" value="<%=agstrTenpoKana%>" maxlength="30">
+			<input name="hidTenpoKana" style="HEIGHT: 22px; WIDTH: 160px" value="<%=agstrTenpoKana%>" maxlength="30" type="search">
 			<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr> 
 	<tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">組織上位名称</font></td>
@@ -1239,7 +1240,7 @@ Dim TenpoKanaSinClor
 	<tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">店長名</font></td>
 		<td noWrap bgcolor="<% = MASTER_TABLE_FIELD %>">
-			<input name="hidTentyou" style="HEIGHT: 22px; WIDTH: 130px" value="<%=agstrTenchoNm%>" maxlength="20">
+			<input name="hidTentyou" style="HEIGHT: 22px; WIDTH: 130px" value="<%=agstrTenchoNm%>" maxlength="20" type="search">
 			<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr> 
 	<tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">所在地郵便番号</font></td>
@@ -1249,25 +1250,25 @@ Dim TenpoKanaSinClor
 	<tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">所在地1</font></td>
 		<td noWrap bgcolor="<% = MASTER_TABLE_FIELD %>">
-			<input name="hidSyozai1" style="HEIGHT: 22px; WIDTH: 270px" value="<%=agstrAddress1Nm%>" maxlength="50">
+			<input name="hidSyozai1" style="HEIGHT: 22px; WIDTH: 270px" value="<%=agstrAddress1Nm%>" maxlength="50" type="search">
 			<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr> 
 	<tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">所在地2</font></td>
 		<td noWrap bgcolor="<% = MASTER_TABLE_FIELD %>">
-			<input name="hidSyozai2" style="HEIGHT: 22px; WIDTH: 270px" value="<%=agstrAddress2Nm%>" maxlength="50"></td></tr> 
+			<input name="hidSyozai2" style="HEIGHT: 22px; WIDTH: 270px" value="<%=agstrAddress2Nm%>" maxlength="50" type="search"></td></tr> 
 	<tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">電話番号</font></td>
 		<td noWrap bgcolor="<% = MASTER_TABLE_FIELD %>">
-			<input name="hidDenNo" style="HEIGHT: 22px; WIDTH: 120px" value="<%=agstrTelNo%>" maxlength="13">
+			<input name="hidDenNo" style="HEIGHT: 22px; WIDTH: 120px" value="<%=agstrTelNo%>" maxlength="13" type="search">
 			<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17">(例) 999-999-9999</td></tr> 
 	<tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">FAX番号</font></td>
 		<td noWrap bgcolor="<% = MASTER_TABLE_FIELD %>">
-			<input name="hidFaxNo" style="HEIGHT: 22px; WIDTH: 120px" value="<%=agstrFaxNo%>" maxlength="13">(例) 999-999-9999</td></tr> 
+			<input name="hidFaxNo" style="HEIGHT: 22px; WIDTH: 120px" value="<%=agstrFaxNo%>" maxlength="13" type="search">(例) 999-999-9999</td></tr> 
 	<tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ﾒｰﾙｱﾄﾞﾚｽ</font></td>
 		<td noWrap bgcolor="<% = MASTER_TABLE_FIELD %>">
-			<input name="hidMail" style="HEIGHT: 22px; WIDTH: 270px" value="<%=agstrMail%>" maxlength="50"></td></tr> 
+			<input name="hidMail" style="HEIGHT: 22px; WIDTH: 270px" value="<%=agstrMail%>" maxlength="50" type="search"></td></tr> 
 	<tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">坪数</font></td>
 		<td noWrap bgcolor="<% = MASTER_TABLE_FIELD %>">
@@ -1461,19 +1462,19 @@ Dim TenpoKanaSinClor
 	<tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">【緊急】FAX</font></td>
 		<td noWrap bgcolor="<% = MASTER_TABLE_FIELD %>">
-			<input name="hidEmFaxNo" style="HEIGHT: 22px; WIDTH: 130px" value="<%=agstrEmFaxNo%>" maxlength="13">(例) 999-999-9999</td></tr> 			
+			<input name="hidEmFaxNo" style="HEIGHT: 22px; WIDTH: 130px" value="<%=agstrEmFaxNo%>" maxlength="13" type="search">(例) 999-999-9999</td></tr> 			
 	<tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">【緊急】担当窓口</font></td>
 		<td noWrap bgcolor="<% = MASTER_TABLE_FIELD %>">
-			<input name="hidEmTanto" style="HEIGHT: 22px; WIDTH: 200px" value="<%=agstrEmTantou%>" maxlength="100">(氏名)</td></tr> 
+			<input name="hidEmTanto" style="HEIGHT: 22px; WIDTH: 200px" value="<%=agstrEmTantou%>" maxlength="100" type="search">(氏名)</td></tr> 
 	<tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">【緊急】電話番号</font></td>
 		<td noWrap bgcolor="<% = MASTER_TABLE_FIELD %>">
-			<input name="hidEmTelNo" style="HEIGHT: 22px; WIDTH: 130px" value="<%=agstrEmTelNo%>" maxlength="13">(例) 999-999-9999</td></tr> 
+			<input name="hidEmTelNo" style="HEIGHT: 22px; WIDTH: 130px" value="<%=agstrEmTelNo%>" maxlength="13" type="search">(例) 999-999-9999</td></tr> 
 	<tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">【緊急】ﾒｰﾙｱﾄﾞﾚｽ</font></td>
 		<td noWrap bgcolor="<% = MASTER_TABLE_FIELD %>">
-			<input name="hidEmMail" style="HEIGHT: 22px; WIDTH: 270px" value="<%=agstrEmMail%>" maxlength="50">
+			<input name="hidEmMail" style="HEIGHT: 22px; WIDTH: 270px" value="<%=agstrEmMail%>" maxlength="50" type="search">
 		</td></tr>
 
 		<input type="hidden" name="hidHanei" value="<%= agintHanei %>">

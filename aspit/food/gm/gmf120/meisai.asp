@@ -30,6 +30,7 @@ Const NAME_MAXLENGTH = "50"
 '*                : Rev 17.3.30 No.17_008 会員様個人情報の名称(企業・店舗・仕入先・営業所・メーカー)自動変更機能（s-54） by チュン
 '*                : Rev 17.6.6 【保守対応】受注データサーバーパスの初期値不具合修正 by 末永
 '*                : Rev 18.7.20 No.18_040  営業所マスタのデータサーバパス初期値変更(s-700) by 末永
+'*                : Rev 22.6.14　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 Const CON_DEBUG="Debug"
     
@@ -460,14 +461,14 @@ function afSetimg()
 var apstrHTML
 var apstrHTML2
 	if (frmKakunin.selHattyuList.value==3){
-		apstrHTML =	"<input name='txtHattyuFax1' value='" + frmKakunin.txtHattyuFax1.value + "' style='HEIGHT: 22px; WIDTH: 120px' maxlength='13'>"
+		apstrHTML =	"<input name='txtHattyuFax1' value='" + frmKakunin.txtHattyuFax1.value + "' style='HEIGHT: 22px; WIDTH: 120px' maxlength='13' type='search'>"
 					+ "<img src='../../common/images/necessary.gif'>(例) 999-999-9999";
-		apstrHTML2 =	"<input name='txtHattyuFax2' value='" + frmKakunin.txtHattyuFax2.value + "' style='HEIGHT: 22px; WIDTH: 120px' maxlength='13'>"
+		apstrHTML2 =	"<input name='txtHattyuFax2' value='" + frmKakunin.txtHattyuFax2.value + "' style='HEIGHT: 22px; WIDTH: 120px' maxlength='13' type='search'>"
 					+ "<img src='../../common/images/necessary.gif'>(例) 999-999-9999";}
 	else{
-		apstrHTML =	"<input name='txtHattyuFax1' value='" + frmKakunin.txtHattyuFax1.value + "' style='HEIGHT: 22px; WIDTH: 120px' maxlength='13'>"
+	    apstrHTML =	"<input name='txtHattyuFax1' value='" + frmKakunin.txtHattyuFax1.value + "' style='HEIGHT: 22px; WIDTH: 120px' maxlength='13' type='search'>"
 					+ " (例) 999-999-9999";
-		apstrHTML2 =	"<input name='txtHattyuFax2' value='" + frmKakunin.txtHattyuFax2.value + "' style='HEIGHT: 22px; WIDTH: 120px' maxlength='13'>"
+	    apstrHTML2 =	"<input name='txtHattyuFax2' value='" + frmKakunin.txtHattyuFax2.value + "' style='HEIGHT: 22px; WIDTH: 120px' maxlength='13' type='search'>"
 					+ " (例) 999-999-9999";}
 	hattyuFax1.innerHTML=apstrHTML;
 	hattyuFax2.innerHTML=apstrHTML2;
@@ -898,7 +899,7 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		  <tr>
 		    <td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">営業所名称</font></td>
 		    <td nowrap bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtEigyosyoNm" value="<% = objRS("営業所名称") %>" style="HEIGHT: 22px; WIDTH: 160px" maxlength="30">
+				<input name="txtEigyosyoNm" value="<% = objRS("営業所名称") %>" style="HEIGHT: 22px; WIDTH: 160px" maxlength="30" type="search">
 				<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>
 		<%
 		  '--- 申請有りであれば表示
@@ -923,7 +924,7 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		  <tr>
 		    <td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">営業所カナ名称</font></td>
 		    <td nowrap bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtEigyosyoKana" value="<% = objRS("営業所カナ名称") %>" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20">
+				<input name="txtEigyosyoKana" value="<% = objRS("営業所カナ名称") %>" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20" type="search">
 			    <img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>
 		<%
 		  '--- 申請有りであれば表示
@@ -948,12 +949,12 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		  <tr>
 		    <td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">営業所略称</font></td>
 		    <td nowrap bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtEigyosyoRyaku" value="<% = objRS("営業所略称") %>" style="HEIGHT: 22px; WIDTH: 160px" maxlength="30">
+				<input name="txtEigyosyoRyaku" value="<% = objRS("営業所略称") %>" style="HEIGHT: 22px; WIDTH: 160px" maxlength="30" type="search">
 			    <img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>
 		  <tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">代表者名</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtDaihyoNm" value="<% = objRS("代表者名") %>" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20">
+				<input name="txtDaihyoNm" value="<% = objRS("代表者名") %>" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20" type="search">
 			    <img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>
 		  <tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">所在地郵便番号</font></td>
@@ -963,52 +964,52 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		  <tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">所在地１</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAddress1Nm" value="<% = objRS("所在地１") %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+				<input name="txtAddress1Nm" value="<% = objRS("所在地１") %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type="search">
 				<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>
 		  <tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">所在地２</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAddress2Nm" value="<% = objRS("所在地２") %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+				<input name="txtAddress2Nm" value="<% = objRS("所在地２") %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type="search">
 			</td></tr>       
 		  <tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">電話番号</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtTelNo" value="<% = objRS("電話番号") %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13">
+				<input name="txtTelNo" value="<% = objRS("電話番号") %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13" type="search">
 				<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17">(例) 999-999-9999</td></tr>
 		  <tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">FAX番号</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtFaxNo" value="<% = objRS("FAX番号") %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13">
+				<input name="txtFaxNo" value="<% = objRS("FAX番号") %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13" type="search">
 				(例) 999-999-9999</td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ASP担当窓口</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAspTantou" value="<% = objRS("ASP担当窓口") %>" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20">
+				<input name="txtAspTantou" value="<% = objRS("ASP担当窓口") %>" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20" type="search">
 				<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17">(氏名)</td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ASP担当窓口連絡先</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAspRenrakusaki" value="<% = objRS("ASP担当窓口連絡先") %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13">
+				<input name="txtAspRenrakusaki" value="<% = objRS("ASP担当窓口連絡先") %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13" type="search">
 				<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17">(例) 999-999-9999</td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ASP担当窓口ﾒｰﾙｱﾄﾞﾚｽ</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAspMail" value="<% = objRS("ASP担当窓口ﾒｰﾙｱﾄﾞﾚｽ") %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+				<input name="txtAspMail" value="<% = objRS("ASP担当窓口ﾒｰﾙｱﾄﾞﾚｽ") %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type="search">
 				<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ASP担当窓口副窓口</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAspSubTantou" value="<% = objRS("ASP担当窓口副窓口") %>" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20">(氏名)
+				<input name="txtAspSubTantou" value="<% = objRS("ASP担当窓口副窓口") %>" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20" type="search">(氏名)
 			</td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ASP担当窓口副窓口連絡先</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAspSubRenrakusaki" value="<% = objRS("ASP担当窓口副窓口連絡先") %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13">(例) 999-999-9999
+				<input name="txtAspSubRenrakusaki" value="<% = objRS("ASP担当窓口副窓口連絡先") %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13" type="search">(例) 999-999-9999
 			</td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ASP担当窓口副窓口ﾒｰﾙｱﾄﾞﾚｽ</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAspSubMail" value="<% = objRS("ASP担当窓口副窓口ﾒｰﾙｱﾄﾞﾚｽ") %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+				<input name="txtAspSubMail" value="<% = objRS("ASP担当窓口副窓口ﾒｰﾙｱﾄﾞﾚｽ") %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type="search">
 			</td></tr>
 			<td height="26px" bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">発注区分</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
@@ -1057,12 +1058,12 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">発注FAX番号1</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" id="hattyuFax1" colspan="2">
-				<input name="txtHattyuFax1" value="<% = objRS("発注FAX番号1") %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13">
+				<input name="txtHattyuFax1" value="<% = objRS("発注FAX番号1") %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13" type="search">
 				(例) 999-999-9999</td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">発注FAX番号2</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" id="hattyuFax2" colspan="2">
-				<input name="txtHattyuFax2" value="<% = objRS("発注FAX番号2") %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13">
+				<input name="txtHattyuFax2" value="<% = objRS("発注FAX番号2") %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13" type="search">
 				(例) 999-999-9999</td></tr>
 	    <tr height="26px">
 		    <td bgcolor=<%cwStr(MASTER_TABLE_TITLE) %>><font color="white">ファイル出力先区分</font></td>
@@ -1080,7 +1081,7 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		<tr height="26px"> 
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">受注データローカルパス</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtJyutyulocal" value="<% = objRS("受注ﾃﾞｰﾀﾛｰｶﾙﾊﾟｽ") %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+				<input name="txtJyutyulocal" value="<% = objRS("受注ﾃﾞｰﾀﾛｰｶﾙﾊﾟｽ") %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type='search'>
 				<input name="txtJyutyusv" type="hidden" value="<% = objRS("受注ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ") %>"></td></tr>
 		<tr height="26px">
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">出庫データサーバーパス</font></td>
@@ -1091,7 +1092,7 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		<tr height="26px">
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">出庫データローカルパス</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtSyukkolocal" value="<% = objRS("出庫ﾃﾞｰﾀﾛｰｶﾙﾊﾟｽ") %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+				<input name="txtSyukkolocal" value="<% = objRS("出庫ﾃﾞｰﾀﾛｰｶﾙﾊﾟｽ") %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type='search'>
 				<input name="txtSyukkosv" value="<% = objRS("出庫ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ") %>" type="hidden"></td></tr>
 <!--2003/01/29 ADD_S-->
 		<tr height="26px">
@@ -1103,7 +1104,7 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		<tr height="26px">
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">食材データローカルパス</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtSyokuzailocal" value="<% = objRS("食材ﾃﾞｰﾀﾛｰｶﾙﾊﾟｽ") %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+				<input name="txtSyokuzailocal" value="<% = objRS("食材ﾃﾞｰﾀﾛｰｶﾙﾊﾟｽ") %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type='search'>
 				<input name="txtSyokuzaisv" value="<% = objRS("食材ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ") %>" type="hidden"></td></tr>
 <!--2003/01/29 ADD_E-->
 	  <%'■緊急連絡先情報%>
@@ -1113,22 +1114,22 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		<tr height="27px">
 		  <td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">【緊急】FAX</font></td>
 		  <td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-		  	<input name="txtFaxNo_Kinkyu" value="<% = objRS("緊急FAX") %>" style="HEIGHT: 22px; WIDTH: 130px" maxlength="13">(例) 999-999-9999</td>
+		  	<input name="txtFaxNo_Kinkyu" value="<% = objRS("緊急FAX") %>" style="HEIGHT: 22px; WIDTH: 130px" maxlength="13" type="search">(例) 999-999-9999</td>
 		</tr>
 		<tr height="27px">
 		  <td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">【緊急】担当窓口</font></td>
 		  <td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-		  	<input name="txtTantou_Kinkyu" value="<% = objRS("緊急担当窓口") %>" style="HEIGHT: 22px; WIDTH: 200px" maxlength="100">(氏名)</td>
+		  	<input name="txtTantou_Kinkyu" value="<% = objRS("緊急担当窓口") %>" style="HEIGHT: 22px; WIDTH: 200px" maxlength="100" type="search">(氏名)</td>
 		</tr>
 		<tr height="27px">
 		  <td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">【緊急】電話番号</font></td>
 		  <td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-		  	<input name="txtTelNo_Kinkyu" value="<% = objRS("緊急電話番号") %>" style="HEIGHT: 22px; WIDTH: 130px" maxlength="13">(例) 999-999-9999</td>
+		  	<input name="txtTelNo_Kinkyu" value="<% = objRS("緊急電話番号") %>" style="HEIGHT: 22px; WIDTH: 130px" maxlength="13" type="search">(例) 999-999-9999</td>
 		</tr>
 		<tr height="27px">
 		  <td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">【緊急】ﾒｰﾙｱﾄﾞﾚｽ</font></td>
 		  <td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-		  	<input name="txtMail_Kinkyu" value="<% = objRS("緊急ﾒｰﾙｱﾄﾞﾚｽ") %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+		  	<input name="txtMail_Kinkyu" value="<% = objRS("緊急ﾒｰﾙｱﾄﾞﾚｽ") %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type="search">
 		  </td>
 		</tr>
 		
@@ -1563,28 +1564,28 @@ Sub asShinkiHTML()
 	  <tr>
 	    <td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">営業所コード</font></td>
 	    <td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-			<input name="txtEigyosyoCd" style="text-align:right" style="HEIGHT: 22px; WIDTH: 40px" maxlength="3" onblur="asPathSet();">
+			<input name="txtEigyosyoCd" style="text-align:right" style="HEIGHT: 22px; WIDTH: 40px" maxlength="3"onblur="asPathSet();">
 			<input type="hidden" name="hidtxtEigyosyoCd" value="">
 			<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr> 
 	  <tr>
 	    <td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">営業所名称</font></td>
 	    <td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-			<input name="txtEigyosyoNm" style="HEIGHT: 22px; WIDTH: 160px" maxlength="30">
+			<input name="txtEigyosyoNm" style="HEIGHT: 22px; WIDTH: 160px" maxlength="30" type="search" >
 			<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>
 	  <tr>
 	    <td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">営業所カナ名称</font></td>
 	    <td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-			<input name="txtEigyosyoKana" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20">
+			<input name="txtEigyosyoKana" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20" type="search">
 			<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>
 	  <tr>
 	    <td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">営業所略称</font></td>
 	    <td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-			<input name="txtEigyosyoRyaku" style="HEIGHT: 22px; WIDTH: 160px" maxlength="30">
+			<input name="txtEigyosyoRyaku" style="HEIGHT: 22px; WIDTH: 160px" maxlength="30" type="search">
 			<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>
 	  <tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">代表者名</font></td>
 		<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-			<input name="txtDaihyoNm" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20">
+			<input name="txtDaihyoNm" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20" type="search">
 			<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>
 	  <tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">所在地郵便番号</font></td>
@@ -1594,52 +1595,52 @@ Sub asShinkiHTML()
 	  <tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">所在地１</font></td>
 		<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-			<input name="txtAddress1Nm" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+			<input name="txtAddress1Nm" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type="search">
 			<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>
 	  <tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">所在地２</font></td>
 		<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-			<input name="txtAddress2Nm" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+			<input name="txtAddress2Nm" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type="search">
 			</td></tr>
 	  <tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">電話番号</font></td>
 		<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-			<input name="txtTelNo" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13">
+			<input name="txtTelNo" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13" type="search">
 			<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17">(例) 999-999-9999</td></tr>
 	  <tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">FAX番号</font></td>
 		<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-			<input name="txtFaxNo" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13">
+			<input name="txtFaxNo" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13" type="search">
 			(例) 999-999-9999</td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ASP担当窓口</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAspTantou" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20">
+				<input name="txtAspTantou" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20" type="search">
 				<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17">(氏名)</td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ASP担当窓口連絡先</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAspRenrakusaki" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13">
+				<input name="txtAspRenrakusaki" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13" type="search">
 				<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17">(例) 999-999-9999</td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ASP担当窓口ﾒｰﾙｱﾄﾞﾚｽ</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAspMail" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+				<input name="txtAspMail" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type="search">
 				<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ASP担当窓口副窓口</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAspSubTantou" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20">(氏名)
+				<input name="txtAspSubTantou" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20" type="search">(氏名)
 			</td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ASP担当窓口副窓口連絡先</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAspSubRenrakusaki" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13">(例) 999-999-9999
+				<input name="txtAspSubRenrakusaki" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13" type="search">(例) 999-999-9999
 			</td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ASP担当窓口副窓口ﾒｰﾙｱﾄﾞﾚｽ</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAspSubMail" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+				<input name="txtAspSubMail" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type="search">
 			</td></tr>
 	  <tr>
 		<td height="26px" bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">発注区分</font></td>
@@ -1689,12 +1690,12 @@ Sub asShinkiHTML()
 	  <tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">発注FAX番号1</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" id="hattyuFax1" colspan="2">
-				<input name="txtHattyuFax1" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13">
+				<input name="txtHattyuFax1" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13" type="search">
 				(例) 999-999-9999</td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">発注FAX番号2</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" id="hattyuFax2" colspan="2">
-				<input name="txtHattyuFax2" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13">
+				<input name="txtHattyuFax2" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13" type="search">
 				(例) 999-999-9999</td></tr>
 	    <tr height="26px">
 		    <td bgcolor=<%cwStr(MASTER_TABLE_TITLE) %>><font color="white">ファイル出力先区分</font></td>
@@ -1712,7 +1713,7 @@ Sub asShinkiHTML()
 		<tr height="26px">
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">受注データローカルパス</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtJyutyulocal" value="<% = agstrJyutyulocal %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+				<input name="txtJyutyulocal" value="<% = agstrJyutyulocal %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type='search'>
 				<input name="txtJyutyusv" type="hidden" value="<% = agstrJyutyusv %>"></td></tr>
 		<tr height="26px">
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">出庫データサーバーパス</font></td>
@@ -1723,7 +1724,7 @@ Sub asShinkiHTML()
 		<tr height="26px">
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">出庫データローカルパス</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtSyukkolocal" value="<% = agstrSyukkolocal %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+				<input name="txtSyukkolocal" value="<% = agstrSyukkolocal %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type='search'>
 				<input name="txtSyukkosv" value="<% = agstrSyukkosv %>" type="hidden"></td></tr>
 <!--2003/01/29 ADD_S-->
 		<tr height="26px">
@@ -1735,7 +1736,7 @@ Sub asShinkiHTML()
 		<tr height="26px">
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">食材データローカルパス</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtSyokuzailocal" value="<% = agstrSyokuzailocal %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+				<input name="txtSyokuzailocal" value="<% = agstrSyokuzailocal %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type='search'>
 				<input name="txtSyokuzaisv" value="<% = agstrSyokuzaisv %>" type="hidden"></td></tr>
 <!--2003/01/29 ADD_E-->
 	  <%'■緊急連絡先情報%>
@@ -1745,22 +1746,22 @@ Sub asShinkiHTML()
 		<tr height="27px">
 		  <td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">【緊急】FAX</font></td>
 		  <td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-		  	<input name="txtFaxNo_Kinkyu" style="HEIGHT: 22px; WIDTH: 130px" maxlength="13">(例) 999-999-9999</td>
+		  	<input name="txtFaxNo_Kinkyu" style="HEIGHT: 22px; WIDTH: 130px" maxlength="13" type="search">(例) 999-999-9999</td>
 		</tr>
 		<tr height="27px">
 		  <td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">【緊急】担当窓口</font></td>
 		  <td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-		  	<input name="txtTantou_Kinkyu" style="HEIGHT: 22px; WIDTH: 200px" maxlength="100">(氏名)</td>
+		  	<input name="txtTantou_Kinkyu" style="HEIGHT: 22px; WIDTH: 200px" maxlength="100" type="search">(氏名)</td>
 		</tr>
 		<tr height="27px">
 		  <td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">【緊急】電話番号</font></td>
 		  <td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-		  	<input name="txtTelNo_Kinkyu" style="HEIGHT: 22px; WIDTH: 130px" maxlength="13">(例) 999-999-9999</td>
+		  	<input name="txtTelNo_Kinkyu" style="HEIGHT: 22px; WIDTH: 130px" maxlength="13" type="search">(例) 999-999-9999</td>
 		</tr>
 		<tr height="27px">
 		  <td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">【緊急】ﾒｰﾙｱﾄﾞﾚｽ</font></td>
 		  <td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-		  	<input name="txtMail_Kinkyu" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+		  	<input name="txtMail_Kinkyu" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type="search">
 		  </td>
 		</tr>
 		
@@ -2614,77 +2615,77 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		  <tr>
 		    <td height="26px" bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">営業所名称</font></td>
 		    <td nowrap bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtEigyosyoNm" value="<% = agstrEigyosyoNm %>" style="HEIGHT: 22px; WIDTH: 160px" maxlength="30">
+				<input name="txtEigyosyoNm" value="<% = agstrEigyosyoNm %>" style="HEIGHT: 22px; WIDTH: 160px" maxlength="30" type="search">
 				<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>
 		  <tr>
 		    <td height="26px" bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">営業所カナ名称</font></td>
 		    <td nowrap bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtEigyosyoKana" value="<% = agstrEigyosyoKana %>" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20">
+				<input name="txtEigyosyoKana" value="<% = agstrEigyosyoKana %>" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20" type="search">
 				<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>
 		  <tr>
 		    <td height="26px" bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">営業所略称</font></td>
 		    <td nowrap bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtEigyosyoRyaku" value="<% = agstrEigyosyoRyaku %>" style="HEIGHT: 22px; WIDTH: 160px" maxlength="30">
+				<input name="txtEigyosyoRyaku" value="<% = agstrEigyosyoRyaku %>" style="HEIGHT: 22px; WIDTH: 160px" maxlength="30" type="search">
 				<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>
 		  <tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">代表者名</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtDaihyoNm" value="<% = agstrDaihyoNm %>" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20">
+				<input name="txtDaihyoNm" value="<% = agstrDaihyoNm %>" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20" type="search">
 				<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>
 		  <tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">所在地郵便番号</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtPostNo" value="<% = agstrPostNo %>" style="HEIGHT: 22px; WIDTH: 80px" maxlength="8">
+				<input name="txtPostNo" value="<% = agstrPostNo %>" style="HEIGHT: 22px; WIDTH: 80px" maxlength="8" type="search">
 				<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17">(例) 999-9999</td></tr>
 		  <tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">所在地１</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAddress1Nm" value="<% = agstrAddress1Nm %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+				<input name="txtAddress1Nm" value="<% = agstrAddress1Nm %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type="search">
 				<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>
 		  <tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">所在地２</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAddress2Nm" value="<% = agstrAddress2Nm %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+				<input name="txtAddress2Nm" value="<% = agstrAddress2Nm %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type="search">
 			</td></tr>       
 		  <tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">電話番号</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtTelNo" value="<% = agstrTelNo %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13">
+				<input name="txtTelNo" value="<% = agstrTelNo %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13" type="search">
 				<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17">(例) 999-999-9999</td></tr>
 		  <tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">FAX番号</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtFaxNo" value="<% = agstrFaxNo %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13">
+				<input name="txtFaxNo" value="<% = agstrFaxNo %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13" type="search">
 				(例) 999-999-9999</td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ASP担当窓口</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAspTantou" value="<% = agstrAspTantou %>" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20">
+				<input name="txtAspTantou" value="<% = agstrAspTantou %>" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20" type="search">
 				<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17">(氏名)</td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ASP担当窓口連絡先</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAspRenrakusaki" value="<% = agstrAspRenrakusaki %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13">
+				<input name="txtAspRenrakusaki" value="<% = agstrAspRenrakusaki %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13" type="search">
 				<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17">(例) 999-999-9999</td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ASP担当窓口ﾒｰﾙｱﾄﾞﾚｽ</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAspMail" value="<% = agstrAspMail %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+				<input name="txtAspMail" value="<% = agstrAspMail %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type="search">
 				<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ASP担当窓口副窓口</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAspSubTantou" value="<% = agstrAspSubTantou %>" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20">(氏名)
+				<input name="txtAspSubTantou" value="<% = agstrAspSubTantou %>" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20" type="search">(氏名)
 			</td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ASP担当窓口副窓口連絡先</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAspSubRenrakusaki" value="<% = agstrAspSubRenrakusaki %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13">(例) 999-999-9999
+				<input name="txtAspSubRenrakusaki" value="<% = agstrAspSubRenrakusaki %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13" type="search">(例) 999-999-9999
 			</td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ASP担当窓口副窓口ﾒｰﾙｱﾄﾞﾚｽ</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAspSubMail" value="<% = agstrAspSubMail %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+				<input name="txtAspSubMail" value="<% = agstrAspSubMail %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type="search">
 			</td></tr>
 		<tr>
 			<td height="26px" bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">発注区分</font></td>
@@ -2734,12 +2735,12 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">発注FAX番号1</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" id="hattyuFax1" colspan="2">
-				<input name="txtHattyuFax1" value="<% = aglngHattyuFax1 %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13">
+				<input name="txtHattyuFax1" value="<% = aglngHattyuFax1 %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13" type="search">
 				(例) 999-999-9999</td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">発注FAX番号2</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" id="hattyuFax2" colspan="2">
-				<input name="txtHattyuFax2" value="<% = aglngHattyuFax2 %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13">
+				<input name="txtHattyuFax2" value="<% = aglngHattyuFax2 %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13" type="search">
 				(例) 999-999-9999</td></tr>
 	    <tr height="26px">
 		    <td bgcolor=<%cwStr(MASTER_TABLE_TITLE) %>><font color="white">ファイル出力先区分</font></td>
@@ -2757,7 +2758,7 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		<tr height="26px">
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">受注データローカルパス</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtJyutyulocal" value="<% = agstrJyutyulocal %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+				<input name="txtJyutyulocal" value="<% = agstrJyutyulocal %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type='search'>
 				<input name="txtJyutyusv" type="hidden" value="<% = agstrJyutyusv %>"></td></tr>
 		<tr height="26px">
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">出庫データサーバーパス</font></td>
@@ -2768,7 +2769,7 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		<tr height="26px">
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">出庫データローカルパス</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtSyukkolocal" value="<% = agstrSyukkolocal %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+				<input name="txtSyukkolocal" value="<% = agstrSyukkolocal %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50"  type='search'>
 				<input name="txtSyukkosv" value="<% = agstrSyukkosv %>" type="hidden"></td></tr>
 <!--2003/01/29 ADD_S-->
 		<tr height="26px">
@@ -2780,7 +2781,7 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		<tr height="26px">
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">食材データローカルパス</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtSyokuzailocal" value="<% = agstrSyokuzailocal %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+				<input name="txtSyokuzailocal" value="<% = agstrSyokuzailocal %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type='search'>
 				<input name="txtSyokuzaisv" value="<% = agstrSyokuzaisv %>" type="hidden"></td></tr>
 <!--2003/01/29 ADD_E-->
 	  <%'■緊急連絡先情報%>
@@ -2790,23 +2791,23 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		<tr height="27px">
 		  <td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">【緊急】FAX</font></td>
 		  <td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-		  	<input name="txtFaxNo_Kinkyu" value="<% = agstrFaxNo_Kinkyu %>" style="HEIGHT: 22px; WIDTH: 130px" maxlength="13">(例) 999-999-9999</td>
+		  	<input name="txtFaxNo_Kinkyu" value="<% = agstrFaxNo_Kinkyu %>" style="HEIGHT: 22px; WIDTH: 130px" maxlength="13" type="search">(例) 999-999-9999</td>
 		</tr>
 		<tr height="27px">
 		  <td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">【緊急】担当窓口</font></td>
 		  <td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-		  	<input name="txtTantou_Kinkyu" value="<% = agstrTantou_Kinkyu %>" style="HEIGHT: 22px; WIDTH: 200px" maxlength="100">(氏名)
+		  	<input name="txtTantou_Kinkyu" value="<% = agstrTantou_Kinkyu %>" style="HEIGHT: 22px; WIDTH: 200px" maxlength="100" type="search">(氏名)
 		  </td>
 		</tr>
 		<tr height="27px">
 		  <td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">【緊急】電話番号</font></td>
 		  <td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-		  	<input name="txtTelNo_Kinkyu" value="<% = agstrTelNo_Kinkyu %>" style="HEIGHT: 22px; WIDTH: 130px" maxlength="13">(例) 999-999-9999</td>
+		  	<input name="txtTelNo_Kinkyu" value="<% = agstrTelNo_Kinkyu %>" style="HEIGHT: 22px; WIDTH: 130px" maxlength="13" type="search">(例) 999-999-9999</td>
 		</tr>
 		<tr height="27px">
 		  <td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">【緊急】ﾒｰﾙｱﾄﾞﾚｽ</font></td>
 		  <td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-		  	<input name="txtMail_Kinkyu" value="<% = agstrMail_Kinkyu %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+		  	<input name="txtMail_Kinkyu" value="<% = agstrMail_Kinkyu %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type="search">
 		  </td>
 		</tr>
 
@@ -3107,18 +3108,18 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		</td>
 	    <td nowrap bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
 			<label><font color="<%=xFontColor2%>">&nbsp;<% = agstrEigyosyoRyaku_Shinsei %></font></label>
-			<input type="hidden" name="hidEigyosyoRyaku_Shinsei" value="<% = agstrEigyosyoRyaku_Shinsei %>">
+			<input type="hidden" name="hidEigyosyoRyaku_Shinsei" value="<% = agstrEigyosyoRyaku_Shinsei %>" type='search'>
 	  </tr>
 	<%end if%>
 	  <tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">営業所略称</font></td>
 		<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-			<input name="txtEigyosyoRyaku" value="<% =agstrEigyosyoRyaku %>" style="HEIGHT: 22px; WIDTH: 160px" maxlength="30">
+			<input name="txtEigyosyoRyaku" value="<% =agstrEigyosyoRyaku %>" style="HEIGHT: 22px; WIDTH: 160px" maxlength="30" type='search'>
 			<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>
 	  <tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">代表者名</font></td>
 		<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-			<input name="txtDaihyoNm" value="<% = agstrDaihyoNm %>" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20">
+			<input name="txtDaihyoNm" value="<% = agstrDaihyoNm %>" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20" type='search'>
 			<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>
 	  <tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">所在地郵便番号</font></td>
@@ -3128,52 +3129,52 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 	  <tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">所在地１</font></td>
 		<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-			<input name="txtAddress1Nm" value="<% = agstrAddress1Nm %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+			<input name="txtAddress1Nm" value="<% = agstrAddress1Nm %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type='search'>
 			<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>
 	  <tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">所在地２</font></td>
 		<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-			<input name="txtAddress2Nm" value="<% = agstrAddress2Nm %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+			<input name="txtAddress2Nm" value="<% = agstrAddress2Nm %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type='search'>
 			</td></tr>
 	  <tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">電話番号</font></td>
 		<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-			<input name="txtTelNo" value="<% = agstrTelNo %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13">
+			<input name="txtTelNo" value="<% = agstrTelNo %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13" type='search'>
 			<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17">(例) 999-999-9999</td></tr>
 	  <tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">FAX番号</font></td>
 		<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-			<input name="txtFaxNo" value="<% = agstrFaxNo%>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13">
+			<input name="txtFaxNo" value="<% = agstrFaxNo%>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13" type='search'>
 			(例) 999-999-9999</td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ASP担当窓口</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAspTantou" value="<% = agstrAspTantou %>" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20">
+				<input name="txtAspTantou" value="<% = agstrAspTantou %>" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20" type='search'>
 				<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17">(氏名)</td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ASP担当窓口連絡先</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAspRenrakusaki" value="<% = agstrAspRenrakusaki %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13">
+				<input name="txtAspRenrakusaki" value="<% = agstrAspRenrakusaki %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13" type='search'>
 				<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17">(例) 999-999-9999</td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ASP担当窓口ﾒｰﾙｱﾄﾞﾚｽ</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAspMail" value="<% = agstrAspMail %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+				<input name="txtAspMail" value="<% = agstrAspMail %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type='search'>
 				<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ASP担当窓口副窓口</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAspSubTantou" value="<% = agstrAspSubTantou %>" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20">(氏名)
+				<input name="txtAspSubTantou" value="<% = agstrAspSubTantou %>" style="HEIGHT: 22px; WIDTH: 150px" maxlength="20" type='search'>(氏名)
 			</td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ASP担当窓口副窓口連絡先</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAspSubRenrakusaki" value="<% = agstrAspSubRenrakusaki %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13">(例) 999-999-9999
+				<input name="txtAspSubRenrakusaki" value="<% = agstrAspSubRenrakusaki %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13" type='search'>(例) 999-999-9999
 			</td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ASP担当窓口副窓口ﾒｰﾙｱﾄﾞﾚｽ</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtAspSubMail" value="<% = agstrAspSubMail %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+				<input name="txtAspSubMail" value="<% = agstrAspSubMail %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type='search'>
 			</td></tr>
 	  <tr>
 		 <td height="26px" bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">発注区分</font></td>
@@ -3223,12 +3224,12 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">発注FAX番号1</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" id="hattyuFax1" colspan="2">
-				<input name="txtHattyuFax1" value="<% = aglngHattyuFax1 %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13">
+				<input name="txtHattyuFax1" value="<% = aglngHattyuFax1 %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13" type='search'>
 				(例) 999-999-9999</td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">発注FAX番号2</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" id="hattyuFax2" colspan="2">
-				<input name="txtHattyuFax2" value="<% = aglngHattyuFax2 %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13">
+				<input name="txtHattyuFax2" value="<% = aglngHattyuFax2 %>" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13" type='search'>
 				(例) 999-999-9999</td></tr>	 
 	    <tr height="26px">
 		    <td bgcolor=<%cwStr(MASTER_TABLE_TITLE) %>><font color="white">ファイル出力先区分</font></td>
@@ -3246,7 +3247,7 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		<tr height="26px">
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">受注データローカルパス</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtJyutyulocal" value="<% = agstrJyutyulocal %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+				<input name="txtJyutyulocal" value="<% = agstrJyutyulocal %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type='search'>
 				<input name="txtJyutyusv" type="hidden" value="<% = agstrJyutyusv %>"></td></tr>
 		<tr height="26px">
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">出庫データサーバーパス</font></td>
@@ -3257,7 +3258,7 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		<tr height="26px">
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">出庫データローカルパス</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtSyukkolocal" value="<% = agstrSyukkolocal %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+				<input name="txtSyukkolocal" value="<% = agstrSyukkolocal %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type='search'>
 				<input name="txtSyukkosv" value="<% = agstrSyukkosv %>" type="hidden"></td></tr>
 <!--2003/01/29 ADD_S-->
 		<tr height="26px">
@@ -3269,7 +3270,7 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		<tr height="26px">
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">食材データローカルパス</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<input name="txtSyokuzailocal" value="<% = agstrSyokuzailocal %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+				<input name="txtSyokuzailocal" value="<% = agstrSyokuzailocal %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type='search'>
 				<input name="txtSyokuzaisv" value="<% = agstrSyokuzaisv %>" type="hidden"></td></tr>
 <!--2003/01/29 ADD_E-->
 	  <%'■緊急連絡先情報%>
@@ -3279,23 +3280,23 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		<tr height="27px">
 		  <td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">【緊急】FAX</font></td>
 		  <td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-		  	<input name="txtFaxNo_Kinkyu" value="<% = agstrFaxNo_Kinkyu %>" style="HEIGHT: 22px; WIDTH: 130px" maxlength="13">(例) 999-999-9999</td>
+		  	<input name="txtFaxNo_Kinkyu" value="<% = agstrFaxNo_Kinkyu %>" style="HEIGHT: 22px; WIDTH: 130px" maxlength="13" type='search'>(例) 999-999-9999</td>
 		</tr>
 		<tr height="27px">
 		  <td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">【緊急】担当窓口</font></td>
 		  <td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-		  	<input name="txtTantou_Kinkyu" value="<% = agstrTantou_Kinkyu %>" style="HEIGHT: 22px; WIDTH: 200px" maxlength="100">(氏名)
+		  	<input name="txtTantou_Kinkyu" value="<% = agstrTantou_Kinkyu %>" style="HEIGHT: 22px; WIDTH: 200px" maxlength="100" type='search'>(氏名)
 		  </td>
 		</tr>
 		<tr height="27px">
 		  <td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">【緊急】電話番号</font></td>
 		  <td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-		  	<input name="txtTelNo_Kinkyu" value="<% = agstrTelNo_Kinkyu %>" style="HEIGHT: 22px; WIDTH: 130px" maxlength="13">(例) 999-999-9999</td>
+		  	<input name="txtTelNo_Kinkyu" value="<% = agstrTelNo_Kinkyu %>" style="HEIGHT: 22px; WIDTH: 130px" maxlength="13" type='search'>(例) 999-999-9999</td>
 		</tr>
 		<tr height="27px">
 		  <td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">【緊急】ﾒｰﾙｱﾄﾞﾚｽ</font></td>
 		  <td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-		  	<input name="txtMail_Kinkyu" value="<% = agstrMail_Kinkyu %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50">
+		  	<input name="txtMail_Kinkyu" value="<% = agstrMail_Kinkyu %>" style="HEIGHT: 22px; WIDTH: 270px" maxlength="50" type='search'>
 		  </td>
 		</tr>
 		<input type="hidden" name="hidHattyuNm">

@@ -231,11 +231,11 @@ Dim apstrEnable
 				<tr>
 					<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">単位名称</font></td>
 					<td noWrap width="245px" bgcolor="<% = MASTER_TABLE_FIELD %>">
-						<input name="hidTaniNm" value="<% = agstrTaniNm %>" style="HEIGHT: 22px; WIDTH: 100px" maxlength="4">
+						<input name="hidTaniNm" value="<% = agstrTaniNm %>" style="HEIGHT: 22px; WIDTH: 100px" maxlength="8" type="search">
 						<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>    
 					<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">単位ｶﾅ名称</font></td>
 					<td noWrap width="245px" bgcolor="<% = MASTER_TABLE_FIELD %>">
-						<input name="hidTaniKanaNm" value="<% = agstrTaniKanaNm %>" style="HEIGHT: 22px; WIDTH: 80px" maxlength="4">
+						<input name="hidTaniKanaNm" value="<% = agstrTaniKanaNm %>" style="HEIGHT: 22px; WIDTH: 80px" maxlength="8">
 						<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>    
 				</table>
 				<p>
@@ -290,7 +290,7 @@ Sub asShinkiHTML()
 				<tr>
 					<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">単位名称</font></td>
 					<td noWrap width="245px" bgcolor="<% = MASTER_TABLE_FIELD %>">
-						<input name="hidTaniNm" value="<% = agstrTaniNm %>" style="HEIGHT: 22px; WIDTH: 100px" maxlength="8">
+						<input name="hidTaniNm" value="<% = agstrTaniNm %>" style="HEIGHT: 22px; WIDTH: 100px" maxlength="8" type="search">
 						<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>    
 					<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">単位ｶﾅ名称</font></td>
 					<td noWrap width="245px" bgcolor="<% = MASTER_TABLE_FIELD %>">

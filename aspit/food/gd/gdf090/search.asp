@@ -15,6 +15,7 @@
 '*  機能概要		: 検索条件表示
 '*  備考			:
 '*  更新履歴　　	: 2009/05/18 Rev 9.5.18 新規作成 by 大庭
+'*                  : Rev 22.6.16　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 %>
 
@@ -124,7 +125,7 @@ Sub asEditHTML()
 					</select>件</td>
 				<td NOWRAP bgcolor="<% = GD_TABLE_TITLE %>" width="50px">
 					<font color="white">ｺｰﾄﾞ</font></td>
-				<td noWrap bgcolor="<% = GD_TABLE_FIELD %>" width="240px" >
+				<td noWrap bgcolor="<% = GD_TABLE_FIELD %>" width="200px" >
 					<input type="text" name="txtCdF" style="WIDTH:80px" maxlength="8">～
 					<input type="text" name="txtCdT" style="WIDTH:80px" maxlength="8"></td>
 				<td noWrap bgcolor="<% = GD_TABLE_FIELD %>" rowspan="3" align="center" valign="middle">

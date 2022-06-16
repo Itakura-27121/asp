@@ -1753,7 +1753,7 @@ function afSendFtpData()
 		</tr>
 		
 <%
-	elseif agintKanriPattern = 2 then	'管理パターン：トーホー
+	elseif agintKanriPattern = 1 then	'管理パターン：トーホー
 %>		<tr height="27px">
 			<td>
 				<font color="white">FTPパス</font>

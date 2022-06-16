@@ -13,6 +13,7 @@
 '*  機能概要　　　: パートナー支払情報マスタの検索画面を作成
 '*  備考　　　　　:
 '*  更新履歴　　　: 2009/05/14 Ver 001 版数を001とする  by katahira
+'*                : Rev 22.6.15　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 %>
 
@@ -289,7 +290,7 @@ Dim xFont
 	<table width="260px" align="center" border="1" cellspacing="1" cellpadding="1" bordercolor="<% = GD_TABLE_BORDERCOLOR %>" bordercolordark="<% = GD_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = GD_TABLE_BORDERCOLORLIGHT %>">
 	<tr>
 		<td width="21%" height="15px" align="center" bgcolor="<% = GD_TABLE_TITLE %>"><font color="white">コード</font></td>
-		<td width="62%" height="15px" align="center" bgcolor="<% = GD_TABLE_TITLE %>"><font color="white">パートナー名称</font></td>
+		<td width="62%" height="15px" align="center" bgcolor="<% = GD_TABLE_TITLE %>"><font color="white" style="word-break: break-all;">パートナー名称</font></td>
 	</tr>
 	<%
 	aglngCnt = 0
