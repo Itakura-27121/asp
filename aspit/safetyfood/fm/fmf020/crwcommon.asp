@@ -2923,8 +2923,8 @@ Dim xSousaDate
 				'一応チェックのため
 				if ubound(xMastData) = ubound(xWKData) then
 					for xIdx=0 to ubound(xMastData)
-						if not isNull(xMastData(xIdx)) and not isNull(xWKData(xIdx)) then
-							if cstr(xMastData(xIdx))<>cstr(xWKData(xIdx)) then
+						if not isNull(xMastData(xIdx, 0)) and not isNull(xWKData(xIdx, 0)) then
+							if cstr(xMastData(xIdx, 0))<>cstr(xWKData(xIdx, 0)) then
 								xInsertFlg = true
 								exit for
 							end if
