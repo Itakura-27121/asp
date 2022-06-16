@@ -201,6 +201,7 @@ Sub asKekkaTbl(apsqlJoui,apsqlKai)
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2003/03/31 Ver 001 版数を001とする  by toho大森
+'*            : Rev 22.6.15　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 	Dim apstrParam
 
@@ -245,7 +246,7 @@ Sub asKekkaTbl(apsqlJoui,apsqlKai)
 
 	%>
 
-	<BODY onload="csChgSecondListValue(frmSearch.selBrcCD,frmSearch.selComCD.selectedIndex,null,false,true,valTenpo,txtTenpo,cntTenpo,null,true);frmSearch.selBrcCD[0].selected=false;">
+	<BODY onload="csChgSecondListValue(frmSearch.selBrcCD,frmSearch.selComCD.selectedIndex,null,false,true,valTenpo,txtTenpo,cntTenpo,null,true);frmSearch.selBrcCD[0].selected=true;">
 	<table WIDTH="70%" ALIGN="center" BORDER="1" CELLSPACING="1" CELLPADDING="2" bordercolor=<% = PURCHASE_TABLE_BORDERCOLOR %> 
 	 bordercolordark=<% = PURCHASE_TABLE_BORDERCOLORDARK %> bordercolorlight=<% = PURCHASE_TABLE_BORDERCOLORLIGHT %>>
 		<form name="frmSearch" method="post" action="SessionSet.asp" target="_parent">

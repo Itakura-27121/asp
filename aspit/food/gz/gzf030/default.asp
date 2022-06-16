@@ -14,11 +14,12 @@
 '*  更新履歴　　　: 2003/03/31 Ver 001 版数を001とする  by toho大森
 '*  更新履歴　　　: 2010/11/15 Ver 002 配送店舗を絞り込んだ場合のバグ修正  by 山村
 '*                : Rev 18.7.23  No.18_014 ポータル機能強化 ポータルURLを定数に置換 by 鈴木
+'*                : Rev 22.6.15　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 %>
 
 <html>
-<!-- Revision 18.7.23 -->
+<!-- Rev 22.6.15 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

@@ -19,7 +19,7 @@
 '*              : Rev 15.7.22 No.15_024 請求業務改善対応 by 森川
 '*              : Rev 15.8.19 No.15_024 請求業務改善(二次) 検索条件追加、請求マスタ履歴保持対応 by 森川
 '*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
-'*              : Rev 22.6.13  V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153）by 横尾
+'*              : Rev 22.6.16  V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153）by 横尾
 '************************************************************************
 
     Dim apintErrCd		'エラーコード
@@ -1197,7 +1197,7 @@ function Sentaku()
 	<td>
 		<!--データ更新フォーム-->
 		<form action="meisai.asp" method="post" name="frmIchiran" target="fraMeisai" onsubmit="return false">
-			<div id="Layer_Top" style="position:relative; width:100%; height:100%; z-index:2;top: 0px;left:0px;">
+			<div id="Layer_Top" style="position:absolute; width:100%; height:100%; z-index:2;top: 0px;left:0px;">
 				<table WIDTH="100%" ALIGN="left" BORDER="0" CELLSPACING="1" CELLPADDING="0">
 				<tr height="28px" valign="bottom">
 					<!-- ボタン表示(ボタン全使用可) -->

@@ -12,6 +12,7 @@
 '*  機能概要　　　: 初期画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2009/04/08 Ver 001 版数を001とする  by 片平
+'*                : Rev 22.6.15　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 
 	SESSION("PROCID") = "GMFG30"
@@ -26,7 +27,7 @@ Sub asMain()
 	'セッションチェック
 	if not cfSessionChk then exit sub
 	%>
-<!-- Revision 9.4.8 -->	
+<!-- Rev 22.6.15 -->	
 	<html>
 	<head>
 	<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">

@@ -14,6 +14,7 @@
 '*  機能概要　　　: ﾀﾞｳｳﾝﾛｰﾄﾞ項目選択
 '*  備考　　　　　:
 '*  更新履歴　　　: 2006/06/20 Ver 001 版数を001とする  by 山村
+'*                : Rev 22.6.16　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 %>
 <html>
@@ -276,7 +277,7 @@ Dim xSumIdx
 	<table WIDTH="300px" ALIGN="left" BORDER="0" CELLSPACING="2" CELLPADDING="2">
 	<tr height="23px" align="center" nowrap>
 		<td align="right">ファイル名：
-			<input type="text" name="txtFile" value="<%=apstrFileNm%>">.csv
+			<input type="text" name="txtFile" value="<%=apstrFileNm%>"style="width:120px">.csv
 			<input type="button" name="btnDL" value="ダウンロード" onclick="ajDownload();"></td></tr>
 	<tr height="23px" align="center" nowrap>
 		<td align="right">

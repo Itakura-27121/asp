@@ -22,6 +22,7 @@
 '*              : Rev 15.8.19  No.15_024 請求業務改善(二次)対応 調整金額入力画面の請求書名の取得方法変更  by 森川
 '*              : Rev 17.2.27  当月請求金額の計算ﾁｪｯｸ処理追加 by 末永
 '*              : Rev 19.10.3  No.18_015 軽減税率対応(s-57)  by 吉村
+'*              : Rev 22.6.15　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 'デバッグログ用
 agblnDebugMode = False
@@ -36,6 +37,7 @@ agstrLogName = "gdf020"
 <link rel="StyleSheet" type="text/css" href="<% = GD_STYLESHEET %>">
 <title>請求金額内訳入力</title>
 <script Language="JavaScript">
+resizeTo(680,900);
 <!--
 //ブラウザの戻るボタンを無効化
 history.forward();

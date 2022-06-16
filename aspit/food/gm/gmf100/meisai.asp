@@ -7,6 +7,7 @@
 '*  ?o?l?@?@?@?@?@:
 '*  ?X?V???d?@?@?@: 2001/02/02 Ver 001 ?A???d001?A??E?e  by ?c??
 '*  　　　　    　: 2012/01/26 Rev 12.1.26 銀行情報での検索機能(検索部)、銀行CD指定補助機能(明細部)追加 by 酒匂
+'*                : Rev 22.6.14　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 %>
 <%
@@ -286,7 +287,7 @@ Dim apstrEnable
 				<tr>
 				    <td width="80px" height="26px" bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">支店名称</font></td>
 				    <td nowrap bgcolor="<% = MASTER_TABLE_FIELD %>">
-						<input name="hidGinkoshitenNm" value="<% = agstrGinkoshitenNm %>" style="HEIGHT: 22px; WIDTH: 260px" maxlength="50">
+						<input name="hidGinkoshitenNm" value="<% = agstrGinkoshitenNm %>" style="HEIGHT: 22px; WIDTH: 260px" maxlength="50" type="search">
 						<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>    				
 				</table>
 				<p>
@@ -367,7 +368,7 @@ Sub asShinkiHTML()
 				<tr>
 					<td width="80px" bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">支店名称</font></td>
 					<td nowrap width="375px" bgcolor="<% = MASTER_TABLE_FIELD %>">
-						<input name="hidGinkoshitenNm" style="HEIGHT: 22px; WIDTH: 260px" value="<%=agstrGinkoshitenNm%>" maxlength="50">
+						<input name="hidGinkoshitenNm" style="HEIGHT: 22px; WIDTH: 260px" value="<%=agstrGinkoshitenNm%>" maxlength="50" type="search">
 						<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>                                         
 				</table>
 				<p>

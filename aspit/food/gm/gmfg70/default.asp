@@ -13,6 +13,7 @@
 '*  備考          :
 '*  更新履歴      : 2009/10/27 Ver 001 版数を001とする  by Seike
 '*                : 2014/2/17 INSERT文の修正 by 鈴木
+'*                : Rev 22.6.15　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 
 	SESSION("PROCID") = "GMFG70"
@@ -31,7 +32,7 @@ Sub asMain()
 	Call csCheckUseFunction(SESSION("PROCID"))
 	
 	%>
-<!-- Revision 14.2.17 -->
+<!-- Rev 22.6.15 -->
 <html>
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">

@@ -21,6 +21,7 @@
 '*  機能概要　　　: 仕入先選択マスタの検索画面を作成
 '*  備考　　　　　:
 '*  更新履歴　　　: 2009/10/27 Ver 001 版数を001とする  by Seike
+'*                : Rev 22.6.15　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 
 	Dim aglngFrom			'検索範囲From
@@ -57,9 +58,9 @@ Sub asMain()
 			//数値チェック(From)
 			if (csFuncIsNumeric(document.frmSearch.txtFrom)==false){return false;}
 			//全角から半角へ変更(To)
-			if (csFuncToHankaku(document.frmSearch.txtFrom)==false){return false;}
+			if (csFuncToHankaku(document.frmSearch.txtTo)==false){return false;}
 			//数値チェック(To)
-			if (csFuncIsNumeric(document.frmSearch.txtFrom)==false){return false;}
+			if (csFuncIsNumeric(document.frmSearch.txtTo)==false){return false;}
 			//大小比較チェック
 			if (csFuncNumcompare(document.frmSearch.txtFrom,document.frmSearch.txtTo)==false){return false;}
 			//名称検索SQLチェック
