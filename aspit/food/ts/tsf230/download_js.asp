@@ -81,7 +81,6 @@ Sub asCreateDLJyokenJavascript()
 
     //『検索条件』ラジオ変更時処理関数
     function afOnClickSearchJyoken(vObj) {
-        window.console.log('関数');
         if ($(vObj).val() == 1) {
             //--- 月度
             $("#idTargetKikanArea_Start_Day").hide();
