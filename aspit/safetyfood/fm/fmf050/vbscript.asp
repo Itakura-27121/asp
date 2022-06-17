@@ -1851,11 +1851,24 @@ Function afGetSqlJoinSearchFdbInfo(vintKigyoFlg)
 		End If
 		xSql = xSql & "   AND M_FDB商品情報_商品基本他.メーカーコード             = " & xarrFdbTable(xIdx) & ".メーカーコード "
 		xSql = xSql & "   AND M_FDB商品情報_商品基本他.メーカープライベートコード = " & xarrFdbTable(xIdx) & ".メーカープライベートコード "
-		xSql = xSql & "   AND M_FDB商品情報_商品基本他.共通商品コード             = " & xarrFdbTable(xIdx) & ".共通商品コード "
-		If xIdx = 12 Then
-			xSql = xSql & "   AND " & xarrFdbTable(xIdx) & ".画像区分 = 'G01' "
-		End If
-        If xIdx = 13 Then
+		xSql = xSql & "   AND M_FDB商品情報_商品基本他.共通商品コード             = " & xarrFdbTable(xIdx) & ".共通商品コード "	
+
+        If xIdx = 0 Then
+		    xSql = xSql & "  LEFT JOIN"
+            If vintKigyoFlg <> 1 Then
+			    '卸/ﾒｰｶｰ登録
+			    xSql = xSql & " M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用 WITH(NOLOCK) "
+			    xSql = xSql & " ON M_FDB商品情報_商品基本他.業者CD = M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.業者CD "
+                
+            Else
+			    '企業登録
+                xSql = xSql & " M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用_企業 M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用 WITH(NOLOCK) "
+			    xSql = xSql & " ON M_FDB商品情報_商品基本他.企業CD = M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用_企業.企業CD "
+
+            End If
+            xSql = xSql & "   AND M_FDB商品情報_商品基本他.メーカーコード             = M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.メーカーコード "
+		    xSql = xSql & "   AND M_FDB商品情報_商品基本他.メーカープライベートコード = M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.メーカープライベートコード "
+		    xSql = xSql & "   AND M_FDB商品情報_商品基本他.共通商品コード             = M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.共通商品コード "
             xSql = xSql	& "   AND EXISTS"
 	        xSql = xSql	& "     (SELECT *"
 	        xSql = xSql	& "      FROM MNT_FDB特定ﾕｰｻﾞ WITH(NOLOCK)"
@@ -1863,6 +1876,10 @@ Function afGetSqlJoinSearchFdbInfo(vintKigyoFlg)
 	        xSql = xSql	& "      AND 企業CD = " & CStr(SESSION("wk_ComCD"))
 	        xSql = xSql	& "      )"	
         End If
+
+        If xIdx = 12 Then
+			xSql = xSql & "   AND " & xarrFdbTable(xIdx) & ".画像区分 = 'G01' "
+		End If
 	Next
 	
 	afGetSqlJoinSearchFdbInfo = xSql
@@ -2569,12 +2586,9 @@ Function afGetSearchSql_Allergen(vstrSearcKubun, vstrCheckedCsv, vstrChkContami)
 			'アレルゲン検索条件が『未入力』の場合、Nullデータも含む
 			xSqlTemp = xSqlTemp & "(   M_FDB商品情報_ｱﾚﾙｹﾞﾝ他.[アレルギー物質：" & P_CON_SEARCH_REPLACE & "] = '0'"
 			xSqlTemp = xSqlTemp & " OR M_FDB商品情報_ｱﾚﾙｹﾞﾝ他.[アレルギー物質：" & P_CON_SEARCH_REPLACE & "] Is Null"
-    		xSqlTemp = xSqlTemp & " OR M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.[アレルギー物質：" & P_CON_SEARCH_REPLACE & "] = '0'"
-    		xSqlTemp = xSqlTemp & " OR M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.[アレルギー物質：" & P_CON_SEARCH_REPLACE & "] Is Null"
 			xSqlTemp = xSqlTemp & ")"
         Else
-			xSqlTemp = xSqlTemp & "(   M_FDB商品情報_ｱﾚﾙｹﾞﾝ他.[アレルギー物質：" & P_CON_SEARCH_REPLACE & "] = '" & vstrSearcKubun & "'"
-    		xSqlTemp = xSqlTemp & " OR M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.[アレルギー物質：" & P_CON_SEARCH_REPLACE & "] = '" & vstrSearcKubun & "'"
+			xSqlTemp = xSqlTemp & "( M_FDB商品情報_ｱﾚﾙｹﾞﾝ他.[アレルギー物質：" & P_CON_SEARCH_REPLACE & "] = '" & vstrSearcKubun & "'"
 			xSqlTemp = xSqlTemp & ")"
         End If
 		If vstrSearcKubun = "2" Then
