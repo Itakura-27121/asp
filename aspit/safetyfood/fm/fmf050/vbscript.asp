@@ -1863,7 +1863,7 @@ Function afGetSqlJoinSearchFdbInfo(vintKigyoFlg)
             Else
 			    '企業登録
                 xSql = xSql & " M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用_企業 M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用 WITH(NOLOCK) "
-			    xSql = xSql & " ON M_FDB商品情報_商品基本他.企業CD = M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用_企業.企業CD "
+			    xSql = xSql & " ON M_FDB商品情報_商品基本他.企業CD = M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.企業CD "
 
             End If
             xSql = xSql & "   AND M_FDB商品情報_商品基本他.メーカーコード             = M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.メーカーコード "
