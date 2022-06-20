@@ -32,6 +32,7 @@
 '*                  : Rev 19.1.4  【保守対応】WEB請求お知らせメールの文言変更 by tamura
 '*                  : Rev 19.4.5 【保守対応】請求処理済正常化対応 by tamura
 '*                  : Rev 20.1.10 No.76【保守】請求処理操作ログ追加 by 西野
+'*                  : Rev 22.6.20　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 %>
 
@@ -3507,39 +3508,39 @@ Sub asEditHTMLSIIRE()
 %>
 					<TR height="20px" valign="bottom">
 						<TD NOWRAP align="left" width="100%" colspan="4">
-							<TABLE WIDTH="1130px" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor="<% = GD_TABLE_BORDERCOLOR %>" bordercolordark="<% = GD_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = GD_TABLE_BORDERCOLORLIGHT %>">
+							<TABLE style="margin-right:20px; table-layout:fixed; WIDTH:1313px;" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor="<% = GD_TABLE_BORDERCOLOR %>" bordercolordark="<% = GD_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = GD_TABLE_BORDERCOLORLIGHT %>overflow:auto;overflow-x:hidden;z-index:1; top:0px; left:0px;" >
 							<TR height="20px" bgcolor="<% = GD_TABLE_TITLE %>">
-								<TD NOWRAP WIDTH="3%" align="center">
+								<TD NOWRAP WIDTH="40px" align="center">
 									<FONT color="white">発行</FONT></TD>
-								<TD NOWRAP WIDTH="3%" align="center">
+								<TD NOWRAP WIDTH="40px" align="center">
 									<FONT color="white">処理</FONT></TD>
-								<TD NOWRAP WIDTH="7%" align="center">
+								<TD NOWRAP WIDTH="85px" align="center">
 									<FONT color="white">請求書番号</FONT></TD>
-								<TD NOWRAP WIDTH="7%" align="center">
+								<TD NOWRAP WIDTH="85px" align="center">
 									<FONT color="white">仕入先ｺｰﾄﾞ</FONT></TD>
-								<TD NOWRAP WIDTH="7%" align="center">
+								<TD NOWRAP WIDTH="85px" align="center">
 									<FONT color="white">仕入先名称</FONT></TD>
-								<TD NOWRAP WIDTH="6%" align="center">
+								<TD NOWRAP WIDTH="70px" align="center">
 									<FONT color="white">企業ｺｰﾄﾞ</FONT></TD>
-								<TD NOWRAP WIDTH="14%" align="center">
+								<TD NOWRAP WIDTH="165px" align="center">
 									<FONT color="white">取引企業略称</FONT></TD>
-								<TD NOWRAP WIDTH="5%" align="center">
+								<TD NOWRAP WIDTH="85px" align="center">
 									<FONT color="white">買掛締</FONT></TD>
-								<TD NOWRAP WIDTH="6%" align="center">
+								<TD NOWRAP WIDTH="85px" align="center">
 									<FONT color="white">前月再集計</FONT></TD>
-								<TD NOWRAP WIDTH="6%" align="center">
+								<TD NOWRAP WIDTH="85px" align="center">
 									<FONT color="white">検品済金額</FONT></TD>
-								<TD NOWRAP WIDTH="6%" align="center">
+								<TD NOWRAP WIDTH="85px" align="center">
 									<FONT color="white">未検品金額</FONT></TD>
-								<TD NOWRAP WIDTH="6%" align="center">
+								<TD NOWRAP WIDTH="70px" align="center">
 									<FONT color="white">売掛差額</FONT></TD>
-								<TD NOWRAP WIDTH="6%" align="center">
+								<TD NOWRAP WIDTH="70px" align="center">
 									<FONT color="white">合計金額</FONT></TD>
-								<TD NOWRAP WIDTH="5%" align="center">
+								<TD NOWRAP WIDTH="70px" align="center">
 									<FONT color="white">商品数</FONT></TD>
-								<TD NOWRAP WIDTH="6%" align="center">
+								<TD NOWRAP WIDTH="85px" align="center">
 									<FONT color="white">請求金額</FONT></TD>
-								<TD NOWRAP WIDTH="7%" align="center">
+								<TD NOWRAP WIDTH="95px" align="center">
 									<FONT color="white">WEB発行確定</FONT></TD>
 							</TR>
 							</TABLE>
@@ -3551,8 +3552,26 @@ Sub asEditHTMLSIIRE()
 		</TR>
 		<TR>
 			<TD>
-				<DIV id="Layer_Bottom" style="position:relative; width:100%; height:100%; overflow:auto;overflow-x:hidden;z-index:1; top:0px; left:0px;">
-					<TABLE style="margin-right:20px;" WIDTH="1130px" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor="<% = GD_TABLE_BORDERCOLOR %>" bordercolordark="<% = GD_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = GD_TABLE_BORDERCOLORLIGHT %>">
+				<DIV id="Layer_Bottom" style="position:relative; width:100%; height:100%;">
+					<TABLE style="margin-right:20px; table-layout:fixed; WIDTH:1310px;" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor="<% = GD_TABLE_BORDERCOLOR %>" bordercolordark="<% = GD_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = GD_TABLE_BORDERCOLORLIGHT %>">
+                    <colgroup>
+                    <col style="width:44px;">
+                    <col style="width:44px;">
+                    <col style="width:89px;">
+                    <col style="width:89px;">
+                    <col style="width:89px;">
+                    <col style="width:74px;">
+                    <col style="width:169px;">
+                    <col style="width:89px;">
+                    <col style="width:89px;">
+                    <col style="width:89px;">
+                    <col style="width:89px;">
+                    <col style="width:74px;">
+                    <col style="width:74px;">
+                    <col style="width:74px;">
+                    <col style="width:89px;">
+                    <col style="width:99px;">
+                    </colgroup>
 <%
 	'取得データごとに表示
 	Dim xintFlgKaikakejike
@@ -3600,9 +3619,9 @@ Sub asEditHTMLSIIRE()
 		If CCur(apListDat(2,xIdx))=0 Then
 			'■仕入先単位情報
 %>
-					<TR height="23px" bgcolor="<% = xColor %>">
+					<TR height="40px" bgcolor="<% = xColor %>">
 						<%'====発行====%>
-						<TD NOWRAP WIDTH="3%" align="center">
+						<TD NOWRAP WIDTH="40px" align="center">
 <%
 			If CInt(apListDat(13,xIdx))=1 Then
 				Response.Write "済"
@@ -3612,7 +3631,7 @@ Sub asEditHTMLSIIRE()
 %>
 						</TD>
 						<%'====処理====%>
-						<TD NOWRAP WIDTH="3%" align="center">
+						<TD NOWRAP WIDTH="40px" align="center">
 <%
 			If apListDat(12,xIdx)>apMonth Then	
 				If CInt(apListDat(13,xIdx))=1 Then
@@ -3639,9 +3658,9 @@ Sub asEditHTMLSIIRE()
 			<%End If%>			
 						</TD>
 						<%'====請求書番号====%>
-						<TD WIDTH="7%" align="right"><%=xSeikyusyo%></TD>
+						<TD WIDTH="85px" align="right"><%=xSeikyusyo%></TD>
 						<%'====仕入先ｺｰﾄﾞ====%>
-						<TD WIDTH="7%" align="right"><%=apListDat(0,xIdx)%>
+						<TD WIDTH="85px" align="right"><%=apListDat(0,xIdx)%>
 							<INPUT type="hidden" name="hidKigyo" value="<%=apListDat(0,xIdx)%>">
 			<%If Trim(CStr(apListDat(14, xIdx))) <> "" Then%>
 							<INPUT type="hidden" name="hidSeikyu" value="<%=apListDat(14, xIdx)%>"></TD>
@@ -3649,27 +3668,27 @@ Sub asEditHTMLSIIRE()
 							<INPUT type="hidden" name="hidSeikyu" value="0"></TD>
 			<%End If%>
 						<%'====仕入先名称====%>
-						<TD WIDTH="32%" align="left" colspan="4"><%=apListDat(1,xIdx)%></TD>
+						<TD WIDTH="420px" align="left" colspan="4"><%=apListDat(1,xIdx)%></TD>
 						<%'====前月再集計====%>
-						<TD WIDTH="6%" align="center">&nbsp;</TD>
+						<TD WIDTH="85px" align="center">&nbsp;</TD>
 						<%'====検品済金額====%>
-						<TD WIDTH="6%" align="right"><%=FormatNumber(apListDat(5,xIdx),0,-1,0,-1)%></TD>
+						<TD WIDTH="85px" align="right"><%=FormatNumber(apListDat(5,xIdx),0,-1,0,-1)%></TD>
 						<%'====未検品金額====%>
-						<TD WIDTH="6%" align="right"><%=FormatNumber(apListDat(6,xIdx),0,-1,0,-1)%></TD>
+						<TD WIDTH="85px" align="right"><%=FormatNumber(apListDat(6,xIdx),0,-1,0,-1)%></TD>
 						<%'====売掛差額====%>
-						<TD WIDTH="6%" align="right"><%=FormatNumber(apListDat(8,xIdx),0,-1,0,-1)%></TD>
+						<TD WIDTH="70px" align="right"><%=FormatNumber(apListDat(8,xIdx),0,-1,0,-1)%></TD>
 						<%'====合計金額====%>
-						<TD WIDTH="6%" align="right"><%=FormatNumber(apListDat(7,xIdx),0,-1,0,-1)%></TD>
+						<TD WIDTH="70px" align="right"><%=FormatNumber(apListDat(7,xIdx),0,-1,0,-1)%></TD>
 						<%'====商品数====%>
-						<TD WIDTH="5%" align="right"><%=FormatNumber(apListDat(15,xIdx),0,-1,0,-1)%></TD>
+						<TD WIDTH="70px" align="right"><%=FormatNumber(apListDat(15,xIdx),0,-1,0,-1)%></TD>
 						<%'====請求金額====%>
 			<%if xMoney <> "" then
 			  else
 				xMoney = "&nbsp;"
 			  end if%>	
-						<TD WIDTH="6%" align="right"><%=xMoney%></TD>
+						<TD WIDTH="85px" align="right"><%=xMoney%></TD>
 						<%'====WEB発行確定====%>
-						<TD WIDTH="7%" align="center">
+						<TD WIDTH="95px" align="center">
 
 <%
 		If apListDat(14,xIdx) <> "" And Not IsNull(apListDat(14,xIdx)) Then
@@ -3709,15 +3728,15 @@ Sub asEditHTMLSIIRE()
 				xChecked="&nbsp;"
 			End if	%>
 					<TR height="23px" bgcolor="Lavender">
-						<TD NOWRAP WIDTH="27%" align="center" colspan="5"><%=xChecked%></TD>
+						<TD WIDTH="355px" align="center" colspan="5"><%=xChecked%></TD>
 						<%'====企業ｺｰﾄﾞ====%>
-						<TD WIDTH="6%" align="right"><%=apListDat(2,xIdx)%></TD>
+						<TD WIDTH="70px" align="right"><%=apListDat(2,xIdx)%></TD>
 						<%'====取引先企業略称====%>
-						<TD WIDTH="14%" align="left"><%=apListDat(3,xIdx)%></TD>
+						<TD WIDTH="165px" align="left"><%=apListDat(3,xIdx)%></TD>
 						<%'====買掛締====%>
-						<TD WIDTH="5%" align="center"><%=apListDat(4,xIdx)%></TD>
+						<TD WIDTH="85px" align="center"><%=apListDat(4,xIdx)%></TD>
 						<%'====前月再集計====%>
-						<TD WIDTH="6%" align="center">
+						<TD WIDTH="85px" align="center">
 						<%If CInt(apListDat(17,xIdx)) = 0 Then%>
 							<%'再集計ﾌﾗｸﾞが"0"の場合、前月再集計は不可%>
 							<INPUT type="checkbox" name="chkZengetsu" value="<%=apListDat(0,xIdx) & "|" & apListDat(2,xIdx) %>" disabled>
@@ -3727,20 +3746,20 @@ Sub asEditHTMLSIIRE()
 							<INPUT type="hidden" name="hidZengetsuKey" value="<%=apListDat(0,xIdx) & "|" & apListDat(2,xIdx) %>">
 						</TD>
 						<%'====検品済金額====%>
-						<TD WIDTH="6%" align="right"><%=FormatNumber(apListDat(5,xIdx),0,-1,0,-1)%></TD>
+						<TD WIDTH="85px" align="right"><%=FormatNumber(apListDat(5,xIdx),0,-1,0,-1)%></TD>
 						<%'====未検品金額====%>
-						<TD WIDTH="6%" align="right"><%=FormatNumber(apListDat(6,xIdx),0,-1,0,-1)%></TD>
+						<TD WIDTH="85px" align="right"><%=FormatNumber(apListDat(6,xIdx),0,-1,0,-1)%></TD>
 						<%'====売掛差額====%>
-						<TD WIDTH="6%" align="right"><%=FormatNumber(apListDat(8,xIdx),0,-1,0,-1)%></TD>
+						<TD WIDTH="70px" align="right"><%=FormatNumber(apListDat(8,xIdx),0,-1,0,-1)%></TD>
 						<%'====合計金額====%>
-						<TD WIDTH="6%" align="right"><%=FormatNumber(apListDat(7,xIdx),0,-1,0,-1)%></TD>
-						<TD WIDTH="5%" align="right">&nbsp;</TD>
-						<TD WIDTH="6%" align="right">&nbsp;</TD>
-						<TD WIDTH="7%" align="center">&nbsp;</TD>
+						<TD WIDTH="70px" align="right"><%=FormatNumber(apListDat(7,xIdx),0,-1,0,-1)%></TD>
+						<TD WIDTH="70px" align="right">&nbsp;</TD>
+						<TD WIDTH="85px" align="right">&nbsp;</TD>
+						<TD WIDTH="95px" align="center">&nbsp;</TD>
 					</TR>
 		<%End if%>
 	<%Next%>
-					</TABLE>
+                        </TABLE>
 				</DIV>
 			</TD>
 		</TR>
