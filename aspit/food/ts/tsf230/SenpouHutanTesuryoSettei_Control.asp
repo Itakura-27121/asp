@@ -34,7 +34,7 @@ Dim xIdx2
     xStr = xStr & ",[•¶‘“¯“X]"          '5
     xStr = xStr & ",[•¶‘“¯s]"          '6
     xStr = xStr & ",[•¶‘‘¼s]"          '7
-    xStr = xStr & " FROM [M_æ•û•‰’Sè”—¿]"
+    xStr = xStr & " FROM [M_æ•û•‰’Sè”—¿] WITH(NOLOCK)"
     xStr = xStr & " WHERE [Šé‹ÆCD]=" & Session("WK_ComCd")
     xStr = xStr & " ORDER BY [Šî€UŠzFROM]"
     Call asOutputDebugModeSqlLogTxt("afGetSenpouHutanTesuryoSetteiData(SenpouHutanTesuryoSettei_Control.asp)", xStr)
