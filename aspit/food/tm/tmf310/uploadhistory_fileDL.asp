@@ -107,7 +107,7 @@ Sub asFileDownloadResponse(xFileName, xFilePath)
 	'HTTPÉåÉXÉ|ÉìÉXÇÃê∂ê¨
 	Response.Clear()
 	Response.ContentType = "application/octet-stream"
-    Response.AddHeader "Content-disposition", "attachment; filename=" & CSV_FILENAME
+    Response.AddHeader "Content-disposition", "attachment; filename=" & xFileName
 	Response.BinaryWrite objBASP.BinaryRead(xFilePath)
 	Set objBASP = Nothing
 	Response.End()
