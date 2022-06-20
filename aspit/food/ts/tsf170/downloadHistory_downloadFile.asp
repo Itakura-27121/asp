@@ -17,6 +17,7 @@
 '*  備考        : 
 '*  更新履歴    : Rev 14.12.3  新規作成 by 末永
 '*              : Rev 16.6.15   No.16_007 ホンダ開発(#208) バグ修正 by 吉村
+'*              : Rev 22.6.20　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 	'■変数宣言
 	Dim apstrPatternCd  'ﾊﾟﾀｰﾝCD
@@ -127,7 +128,7 @@ Sub asCreateDownloadResponse()
     'HTTPレスポンスの生成
     Response.Clear()
     Response.ContentType = "application/octet-stream"
-    Response.AddHeader "Content-disposition", "attachment; filename=""" & apstrFileName & """"
+    Response.AddHeader "Content-disposition", "attachment; filename=" & CSV_FILENAME
     Response.BinaryWrite objBASP.BinaryRead(apstrFilePath)
     Set objBASP = Nothing
     Response.End()

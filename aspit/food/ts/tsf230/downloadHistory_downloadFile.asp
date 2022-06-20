@@ -16,6 +16,7 @@
 '*  機能概要    : アップロード履歴レイヤのファイルダウンロード処理
 '*  備考        : 
 '*				: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*              : Rev 22.6.20　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 	'■変数宣言
 	Dim apstrPatternCd
@@ -125,7 +126,7 @@ Sub asCreateDownloadResponse()
 	'HTTPレスポンスの生成
 	Response.Clear()
 	Response.ContentType = "application/octet-stream"
-	Response.AddHeader "Content-disposition", "attachment; filename=""" & apstrFileName & """"
+	Response.AddHeader "Content-disposition", "attachment; filename=" & CSV_FILENAME
 	Response.BinaryWrite objBASP.BinaryRead(apstrFilePath & "\" & apstrMotoFileName)
 	Set objBASP = Nothing
 	Response.End()

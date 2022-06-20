@@ -17,6 +17,7 @@
 '*  更新履歴    : Rev 16.6.15   No.16_007 ホンダ開発(#208) 新規作成 by 吉村
 '*              : Rev 17.2.16   IIS規定のバッファ以上の容量をDLできるよう修正、その他細かな部分を修正 by 末永
 '*              : Rev 18.9.12   No.17_064 仕入実績ダウンロードのファイル自動圧縮処理追加(s-779) by 鈴木
+'*              : Rev 22.6.20　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 Dim apstrShoriId        '処理ID
 Dim apstrFileName       'ファイル名
@@ -132,7 +133,7 @@ Sub asCreateDownloadResponse()
     'HTTPレスポンスの生成
     Response.Clear()
     Response.ContentType = "application/octet-stream"
-    Response.AddHeader "Content-disposition", "attachment; filename=""" & apstrFileName & """"
+    Response.AddHeader "Content-disposition", "attachment; filename=" & CSV_FILENAME
     'ファイルデータをバイナリで読み込み
     xBinaryData = objBASP.BinaryRead(apstrFilePath)
 

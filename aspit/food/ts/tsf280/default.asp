@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 21.12.20 default.asp -->
+<!-- Rev 22.6.20 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -12,6 +12,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 18.1.5 【保守対応】変換表設定更新時のJavascriptエラー対応 by 末永
 '*              : Rev 19.6.7 No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 21.12.20 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
+'*              : Rev 22.6.20　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tsf280/include_default.asp"-->
