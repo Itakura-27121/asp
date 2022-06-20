@@ -44,7 +44,7 @@
 		'HTTPレスポンスの生成
 		Response.Clear()
 		Response.ContentType = "application/octet-stream"
-		Response.AddHeader "Content-disposition", "attachment; filename=" & CSV_FILENAME
+		Response.AddHeader "Content-disposition", "attachment; filename=" & P_CON_CSV_FILENAME
 		Response.Write "企業CD,業態CD,業態名称,発注分類CD,発注分類名称,企業食材CD,企業食材名称,規格,優先順位,更新ﾌﾗｸﾞ,更新ﾌﾗｸﾞ名称" & vbCrLf
 		
 		Response.End()
@@ -143,7 +143,7 @@ On Error Resume Next
 	'--------------------------------------------------------
 	Response.Clear()
 	Response.ContentType = "application/octet-stream"
-	Response.AddHeader "Content-disposition", "attachment; filename=" & CSV_FILENAME
+	Response.AddHeader "Content-disposition", "attachment; filename=" & P_CON_CSV_FILENAME
 	If xintHacchuBunruiTani = P_CON_HACCHU_BUNRUI_TANI_GYOTAI Then
 		Response.Write "企業CD,業態CD,業態名称,発注分類CD,発注分類名称,企業食材CD,企業食材名称,規格,優先順位,更新ﾌﾗｸﾞ,更新ﾌﾗｸﾞ名称" & vbCrLf
 	Else

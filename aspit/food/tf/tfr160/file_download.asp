@@ -28,7 +28,7 @@ Dim xpstrHeadder(1,7)	'Í¯ÀŞ°î•ñ
 	Response.Clear()
 	Response.ContentType = "application/x-download"
 
-    Response.AddHeader "Content-disposition", "attachment; filename=" & CSV_FILENAME
+    Response.AddHeader "Content-disposition", "attachment; filename=" & Trim(CStr(Request("hidDownloadFileName")))
 	
 	'Í¯ÀŞ°î•ñ‚ğİ’è
 	xpstrHeadder(0, 0)="“X•Ü–¼"
