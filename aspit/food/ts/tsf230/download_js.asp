@@ -133,19 +133,19 @@ Sub asCreateDLJyokenJavascript()
         if(jTaisyoKikanKbn == 1){
             //月度のみ使用可
             $("#rdoSearchJyoken_1").removeAttr("disabled");
-            $(xObj).val('1');
+            $(xObj).val([1]);
             $("#rdoSearchJyoken_2").attr('disabled', true);
         }else if(jTaisyoKikanKbn == 2){
             //日付のみ使用可
             $("#rdoSearchJyoken_2").removeAttr("disabled");
-            $(xObj).val('2');
+            $(xObj).val([2]);
             $("#rdoSearchJyoken_1").attr('disabled', true);
         }else {
             $("#rdoSearchJyoken_1").removeAttr("disabled");
             $("#rdoSearchJyoken_2").removeAttr("disabled");
         }
 
-        afOnClickSearchJyoken(xObj);
+        $("*[name=rdoSearchJyoken]:checked").trigger("click");
         asSetDLPatternAjax(xDLPatternCd);
     }
 

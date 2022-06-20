@@ -29,6 +29,18 @@ Sub asCreateSenpouHutanTesuryoSetteiJavascript()
 
 %>
 $(function() {
+    var xSelectCount = $("#hidSelectCount").val();
+    afCanmaFormat($("#txtSaiteiShiharaiKingaku"));
+    for (xIdx = 0; xIdx < xSelectCount; xIdx++) {
+        afCanmaFormat($("#txtKijunHurikomiKingaku_" + xIdx));
+        afCanmaFormat($("#txtDenshinDouten_" + xIdx));
+        afCanmaFormat($("#txtDenshinDoukou_" + xIdx));
+        afCanmaFormat($("#txtDenshinTakou_" + xIdx));
+        afCanmaFormat($("#txtBunsyoDouten_" + xIdx));
+        afCanmaFormat($("#txtBunsyoDoukou_" + xIdx));
+        afCanmaFormat($("#txtBunsyoTakou_" + xIdx));
+        afToOutput($("#txtKijunHurikomiKingaku_" + xIdx));
+    }
     // 更新ボタン押下時処理
     $("#imgUpdate").click(function(){
         asjUpdate();
@@ -47,7 +59,6 @@ function asjUpdate() {
     if (!asjCheckUpdate()) {
         return false;
     }
-    
     frmMain.hidShoriMode.value = 1;
     frmMain.submit();
     return true;
@@ -158,22 +169,23 @@ function asjAddRow() {
 '*    Javascript関数名: afCanmaFormat
 '*    機能概要        : 入力値のカンマ編集処理
 '*    引数            : 入力値
-'*    戻り値            : 編集結果
+'*    戻り値          : 編集結果
 '*    備考            :
 '*    更新履歴        : Rev 22.5.26  新規作成 by 川上
 '************************************************************************
 %>
 function afCanmaFormat(vObject){
+        var xId = vObject.prop("id");
         <%'入力時に付けたカンマは削除 %>
-        vObject.value = vObject.value.replace(/,/, '');
+        vObject.val(vObject.val().replace(/,/, ''));
         <%'全角→半角へ %>
-        csFuncToHankaku(vObject);
+        csFuncToHankaku(vObject.get(0));
         <%'数値チェック %>
-        if(csIsNumeric2(vObject.name,10,0)){
+        if(csIsNumeric2(xId,10,0)){
             <%'カンマ処理 %>
-            vObject.value = cfChgNumToStr(vObject.value , 1);
+            vObject.val(cfChgNumToStr(vObject.val(), 1));
         }else {
-            vObject.value = '';
+            vObject.val('') ;
         }
 }
 
@@ -182,18 +194,18 @@ function afCanmaFormat(vObject){
 '*    Javascript関数名: afToOutput
 '*    機能概要        : 基準振込金額Toに設定
 '*    引数            : 入力値
-'*    戻り値            : 
+'*    戻り値          : 
 '*    備考            :
 '*    更新履歴        : Rev 22.5.26  新規作成 by 川上
 '************************************************************************
 %>
 function afToOutput(vObject){
-    var dataIndex = $(vObject).data("index") -1;
-    if(vObject.value.length > 0 ){
-        document.getElementById("lblKijunHurikomiKingakuTo_" + dataIndex).innerText = vObject.value + '未満';
-    }else {
-        document.getElementById("lblKijunHurikomiKingakuTo_" + dataIndex).innerText = vObject.value;
+    var dataIndex = vObject.data("index") -1;
+    var xValue = vObject.val();
+    if (xValue.length > 0) {
+        xValue = xValue + '未満';
     }
+    $("#lblKijunHurikomiKingakuTo_" + dataIndex).text(xValue);
 }
 <%
 End Sub
