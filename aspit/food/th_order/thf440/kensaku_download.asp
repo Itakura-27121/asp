@@ -14,6 +14,7 @@ Response.Clear()
 '*  機能概要    : ダウンロード用ファイル(submit)
 '*  備考        : 
 '*  更新履歴    : Rev 16.5.16 新規作成 by 藤本
+'*              : Rev 22.6.20　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
     
     '--------------------------------------------------------
@@ -150,7 +151,7 @@ Sub asCreateDownloadResponse(ByVal vstrFileName, ByVal vstrFilePath)
     'HTTPレスポンスの生成
     Response.Clear()
     Response.ContentType = "application/octet-stream"
-    Response.AddHeader "Content-disposition", "attachment; filename=""" & vstrFileName & """"
+    Response.AddHeader "Content-disposition", "attachment; filename=" & CSV_FILENAME
     Response.BinaryWrite objBASP.BinaryRead(vstrFilePath)
     Set objBASP = Nothing
     Response.End()

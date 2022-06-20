@@ -16,6 +16,7 @@
 '*  備考        : 
 '*  更新履歴	: Rev 16.10.24  新規作成 by 藤本
 '*              : Rev 17.10.12 No.17_063 エラー改善_出荷確定一覧、勤怠データダウンロード、発注状況一覧(s-789) by 吉村み
+'*              : Rev 22.6.20　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 Dim apstrShoriId        '処理ID
 Dim apstrFileName       'ファイル名
@@ -190,7 +191,7 @@ Sub asCreateDownloadResponse()
     'HTTPレスポンスの生成
     Response.Clear()
     Response.ContentType = "application/octet-stream"
-    Response.AddHeader "Content-disposition", "attachment; filename=""" & apstrFileName & """"
+    Response.AddHeader "Content-disposition", "attachment; filename=" & CSV_FILENAME
 
     'ファイルデータをバイナリで読み込み
     xBinaryData = objBASP.BinaryRead(apstrFilePath)

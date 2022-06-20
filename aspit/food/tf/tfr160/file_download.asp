@@ -13,6 +13,7 @@
 '*	機能概要		: ダウンロード処理を行なう
 '*	備考			:
 '*  更新履歴　　　  : Rev 12.12.10 新規作成 by 井上
+'*                  : Rev 22.6.20　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 Dim xstrCsv    
 Dim xintIdx_c
@@ -27,7 +28,7 @@ Dim xpstrHeadder(1,7)	'ﾍｯﾀﾞｰ情報
 	Response.Clear()
 	Response.ContentType = "application/x-download"
 
-	Response.AddHeader "Content-disposition", "attachment; filename=""" & Trim(CStr(Request("hidDownloadFileName"))) & """"
+    Response.AddHeader "Content-disposition", "attachment; filename=" & CSV_FILENAME
 	
 	'ﾍｯﾀﾞｰ情報を設定
 	xpstrHeadder(0, 0)="店舗名"

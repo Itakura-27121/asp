@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*					: Rev 15.11.13 No15-053 勤怠強制更新 by 力久
 '*                  : Rev 16.3.29  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
 '*                  : Rev 18.12.18 No.17_088 勤怠大改修PJ_2次 by 力久
+'*                  : Rev 22.6.20　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 
 
@@ -479,7 +480,7 @@ On Error Resume Next    'Require for Download ダイレクトダウンロードのため必要
     '--------------------------------------------------------
     Response.Clear()
     Response.ContentType = "application/octet-stream"
-    Response.AddHeader "Content-disposition", "attachment; filename=""" & CSV_FILENAME & """"
+    Response.AddHeader "Content-disposition", "attachment; filename=" & CSV_FILENAME
     Response.Write xSqlSelectColumn & vbCrLf
     xDLRecordCnt = 0
     If objRS.EOF Then

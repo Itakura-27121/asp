@@ -17,6 +17,7 @@
 '*  機能概要　　　: 添付ファイルのダウンロード処理
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev13.5.30 新規作成 by tamura
+'*                : Rev 22.6.20　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 	'■変数宣言
 	Dim xSql
@@ -121,7 +122,7 @@ Sub asFileDownloadResponse(xFileName, xFilePath)
 	'HTTPレスポンスの生成
 	Response.Clear()
 	Response.ContentType = "application/octet-stream"
-	Response.AddHeader "Content-disposition", "attachment; filename=""" & xFileName & """"
+    Response.AddHeader "Content-disposition", "attachment; filename=" & CSV_FILENAME
 	Response.BinaryWrite objBASP.BinaryRead(xFilePath)
 	Set objBASP = Nothing
 End Sub
