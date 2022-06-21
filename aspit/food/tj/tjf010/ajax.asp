@@ -155,7 +155,7 @@ Const P_CON_COL_HACCHU_KBN_TAISHO   = 24		'発注区分対象
 	End Select
 	
 	'【20220530保守調査用ここから】
-	If Session("wk_ComCD") = "5100511" Or Session("wk_ComCD") = "15104141" Or Session("wk_ComCD") = "13102275" Then
+	If Session("wk_ComCD") = "5100511" Or Session("wk_ComCD") = "15104141" Or Session("wk_ComCD") = "13102275" Or Session("wk_ComCD") = "20104953" Then
 		Call afInsertWork_hosyu()
 	End If
 	'【20220530保守調査用ここまで】
@@ -1138,7 +1138,7 @@ On Error Resume Next
 	Call asPutActionLog("検索実行：データ抽出",xSql)
 	
 	'【20220530保守調査用ここから】
-	If Session("wk_ComCD") = "5100511" Or Session("wk_ComCD") = "15104141" Or Session("wk_ComCD") = "13102275" Then
+	If Session("wk_ComCD") = "5100511" Or Session("wk_ComCD") = "15104141" Or Session("wk_ComCD") = "13102275" Or Session("wk_ComCD") = "20104953" Then
 		Call csOutputLogTxt(-1, "【調査用】" & xSql, "Error", "tjf010調査用")
 	End If
 	'【20220530保守調査用ここまで】
@@ -5227,7 +5227,7 @@ Dim xIdx
 	Call asPutActionLog("受注内容表示：データ抽出",xSql)
 
     '【20220530保守調査用ここから】
-	If Session("wk_ComCD") = "5100511" Or Session("wk_ComCD") = "15104141" Or Session("wk_ComCD") = "13102275" Then
+	If Session("wk_ComCD") = "5100511" Or Session("wk_ComCD") = "15104141" Or Session("wk_ComCD") = "13102275" Or Session("wk_ComCD") = "20104953" Then
 		Call csOutputLogTxt(-1, "【調査用】" & xSql, "Error", "tjf010調査用")
 	End If
 	'【20220530保守調査用ここまで】
