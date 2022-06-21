@@ -102,7 +102,7 @@ function asjCheckUpdate() {
                 $("#txtKijunHurikomiKingaku_" + xIdx).focus();
                 return false;
             }
-            beforeValue = Number( $("#txtKijunHurikomiKingaku_" + xIdx).val().replace(/,/, '') );
+            beforeValue = Number( $("#txtKijunHurikomiKingaku_" + xIdx).val().replace(/,/g, '') );
         }
     }
     

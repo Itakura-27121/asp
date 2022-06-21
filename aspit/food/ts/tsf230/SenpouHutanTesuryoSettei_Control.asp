@@ -86,6 +86,9 @@ Dim xBunsyoDoukou
 Dim xBunsyoTakou 
 Dim xRecCnt
 Dim xIdx
+Dim xParameterList
+Dim xStr
+Dim xDBResult
 
     afUpdateSenpouHutanTesuryoSetteiData = False
     
@@ -112,22 +115,24 @@ On Error Resume Next
     End If
     
     For xIdx = 0 To CLng(Request("hidSelectCount"))
-        xKijunHurikomiKingakuFrom = CStr(Replace(Request("txtKijunHurikomiKingaku_" & xIdx),",",""))
+        xKijunHurikomiKingakuFrom = Replace(Request("txtKijunHurikomiKingaku_" & xIdx),",","")
         If xKijunHurikomiKingakuFrom = "" Then
            Exit For
         End If
-        If CStr(Request("txtKijunHurikomiKingaku_" & xIdx +1)) = "" Then
+        If Request("txtKijunHurikomiKingaku_" & xIdx +1) = "" Then
            xKijunHurikomiKingakuTo = "9999999999"
         ELSE
-            xKijunHurikomiKingakuTo = CStr(Replace(Request("txtKijunHurikomiKingaku_" & xIdx)-1,",",""))
+            xKijunHurikomiKingakuTo = Replace(Request("txtKijunHurikomiKingaku_" & xIdx)-1,",","")
         End If
-        xSaiteiShiharaiKingaku = CStr(Replace(Request("txtSaiteiShiharaiKingaku"),",",""))
-        xDenshinDouten = CStr(Replace(Request("txtDenshinDouten_" & xIdx),",",""))
-        xDenshinDoukou = CStr(Replace(Request("txtDenshinDoukou_" & xIdx),",",""))
-        xDenshinTakou = CStr(Replace(Request("txtDenshinTakou_" & xIdx),",",""))
-        xBunsyoDouten = CStr(Replace(Request("txtBunsyoDouten_" & xIdx),",",""))
-        xBunsyoDoukou = CStr(Replace(Request("txtBunsyoDoukou_" & xIdx),",",""))
-        xBunsyoTakou = CStr(Replace(Request("txtBunsyoTakou_" & xIdx),",",""))
+        xSaiteiShiharaiKingaku = Replace(Request("txtSaiteiShiharaiKingaku"),",","")
+        xDenshinDouten = Replace(Request("txtDenshinDouten_" & xIdx),",","")
+        xDenshinDoukou = Replace(Request("txtDenshinDoukou_" & xIdx),",","")
+        xDenshinTakou = Replace(Request("txtDenshinTakou_" & xIdx),",","")
+        xBunsyoDouten = Replace(Request("txtBunsyoDouten_" & xIdx),",","")
+        xBunsyoDoukou = Replace(Request("txtBunsyoDoukou_" & xIdx),",","")
+        xBunsyoTakou = Replace(Request("txtBunsyoTakou_" & xIdx),",","")
+        
+        Set xParameterList = New ParameterList
         
         'SQLï∂
         xStr = "INSERT INTO [M_êÊï˚ïâíSéËêîóø]"
@@ -144,33 +149,63 @@ On Error Resume Next
         xStr = xStr & ",[’∞ªﬁID]"
         xStr = xStr & ",[çXêVì˙ït])"
         xStr = xStr & " VALUES "
-        xStr = xStr & "(" & Session("WK_ComCd")
-        xStr = xStr & ",'" & xKijunHurikomiKingakuFrom & "'"
-        xStr = xStr & ",'" & xKijunHurikomiKingakuTo & "'"
-        xStr = xStr & ",'" & xSaiteiShiharaiKingaku & "'"
-        xStr = xStr & ",'" & xDenshinDouten & "'"
-        xStr = xStr & ",'" & xDenshinDoukou & "'"
-        xStr = xStr & ",'" & xDenshinTakou & "'"
-        xStr = xStr & ",'" & xBunsyoDouten & "'"
-        xStr = xStr & ",'" & xBunsyoDoukou & "'"
-        xStr = xStr & ",'" & xBunsyoTakou & "'"
-        xStr = xStr & ",'" & SESSION("LogonID") & "'"
-        xStr = xStr & ",'" & cfSetDateTime() & "')"
+
+        xStr = xStr & "( ? "
+        Call xParameterList.AddNumeric(Session("WK_ComCd"), 8, 0)
+                    
+        xStr = xStr & ", ? "
+        Call xParameterList.AddNumeric(xKijunHurikomiKingakuFrom, 10, 0)
+
+        xStr = xStr & ", ? "
+        Call xParameterList.AddNumeric(xKijunHurikomiKingakuTo, 10, 0)
+                    
+        xStr = xStr & ", ? "
+        Call xParameterList.AddNumeric(xSaiteiShiharaiKingaku, 10, 0)
+                                
+        xStr = xStr & ", ? "
+        Call xParameterList.AddNumeric(xDenshinDouten, 10, 0)
+                                
+        xStr = xStr & ", ? "
+        Call xParameterList.AddNumeric(xDenshinDoukou, 10, 0)
+                                
+        xStr = xStr & ", ? "
+        Call xParameterList.AddNumeric(xDenshinTakou, 10, 0)
+                                
+        xStr = xStr & ", ? "
+        Call xParameterList.AddNumeric(xBunsyoDouten, 10, 0)
+                                
+        xStr = xStr & ", ? "
+        Call xParameterList.AddNumeric(xBunsyoDoukou, 10, 0)
+                                
+        xStr = xStr & ", ? "
+        Call xParameterList.AddNumeric(xBunsyoTakou, 10, 0)
+                                
+        xStr = xStr & ", ? "
+        Call xParameterList.AddVarchar(SESSION("LogonID"), 8)
+                    
+        xStr = xStr & ", ? ) "
+        Call xParameterList.AddVarchar(cfSetDateTime(), 19) 
+        
+        
         Call asOutputDebugModeSqlLogTxt("afUpdateSenpouHutanTesuryoSetteiData(SenpouHutanTesuryoSettei_Control.asp)", xStr)
         
         'INSERTé¿çs
-        objConn.execute xStr, xRecCnt
-        
-        If err<>0 Then
-            'DBÉGÉâÅ[î≠ê∂éû
+        Set xDBResult = cfExecuteSql(xStr, xParameterList, "afUpdateSenpouHutanTesuryoSetteiData(SenpouHutanTesuryoSettei_Control.asp)")
+        Select Case xDBResult.Code
+        Case SQL_SUCCESS
+            Call csInsLog(1, xStr, xRecCnt, err.number, err.Description, False)
+        Case Else
+            'SQL_NG
             Call csInsLog(1, xStr, 0, err.number, err.Description, False)
             apstrMessage = MSG_ERR001
             apstrDetail = "afUpdateSenpouHutanTesuryoSetteiData(SenpouHutanTesuryoSettei_Control.asp):" & err.Description & "ÅySQLÅz" & xStr
             Call asErrorLogTxt(apstrDetail)
+            Set xParameterList = Nothing
             Exit Function
-        Else
-            Call csInsLog(1, xStr, xRecCnt, err.number, err.Description, False)
-        End If
+        End Select
+
+        Set xParameterList = Nothing 
+        
     Next
     
     afUpdateSenpouHutanTesuryoSetteiData = True
