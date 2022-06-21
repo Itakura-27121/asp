@@ -3508,7 +3508,7 @@ Sub asEditHTMLSIIRE()
 %>
 					<TR height="20px" valign="bottom">
 						<TD NOWRAP align="left" width="100%" colspan="4">
-							<TABLE style="margin-right:20px; table-layout:fixed; WIDTH:1313px;" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor="<% = GD_TABLE_BORDERCOLOR %>" bordercolordark="<% = GD_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = GD_TABLE_BORDERCOLORLIGHT %>overflow:auto;overflow-x:hidden;z-index:1; top:0px; left:0px;" >
+							<TABLE style="margin-right:20px; table-layout:fixed; WIDTH:1383px;" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor="<% = GD_TABLE_BORDERCOLOR %>" bordercolordark="<% = GD_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = GD_TABLE_BORDERCOLORLIGHT %>overflow:auto;overflow-x:hidden;z-index:1; top:0px; left:0px;" >
 							<TR height="20px" bgcolor="<% = GD_TABLE_TITLE %>">
 								<TD NOWRAP WIDTH="40px" align="center">
 									<FONT color="white">î≠çs</FONT></TD>
