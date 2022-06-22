@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev22.6.20 default.asp -->
+<!-- Rev17.12.19 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -9,7 +9,6 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 16.5.16 新規作成 by 藤本
 '*              : Rev 17.12.19 【保守対応】検索条件にて翌年を選択できない部分を修正（help-1951） by 末永
-'*              : Rev 22.6.20　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../thf440/include_default.asp"-->
