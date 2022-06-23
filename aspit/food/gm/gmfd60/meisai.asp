@@ -781,7 +781,6 @@ Const ChangeCOL = "orange"
 	<%end if%>
 	<%'£by Seike	end£%>
 	<table ALIGN="center" WIDTH="950px" ALIGN="left" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor="<%=MASTER_TABLE_BORDERCOLOR%>" bordercolordark="<%=MASTER_TABLE_BORDERCOLORDARK%>" bordercolorlight="<%=MASTER_TABLE_BORDERCOLORLIGHT%>">
-	<div id="Layer_Top" style="position:absolute;width:950px; height:22px; z-index:1; left:5px; top: 55px;overflow: hidden;">
 	<tr height="22px" bgcolor="<%=MASTER_TABLE_TITLE%>">
 		<%'¥Rev 9.12.8	add¥%>
 		<%if apFoodInfoUserflg = "1" then%>
@@ -870,7 +869,6 @@ Const ChangeCOL = "orange"
 	<%	
 	next
 	%>
-	</div>
 	</table>
 	<br><br>
 		<input type="hidden" name="selHyoujiKensuList" value="<%=apintKensu%>">
