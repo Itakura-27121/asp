@@ -29,6 +29,8 @@ Response.Clear()
     Dim agSearchDateFrom
     Dim agSearchDateTo
     Dim agKigyoCD
+    Dim agGetsudoFrom
+    Dim agGetsudoTo
 
     '--------------------------------------------------------
     ' セッションチェック
@@ -1067,9 +1069,12 @@ Sub asCreateHtml_MeisaiSearch_KensakuJouken()
         agstrHeader = agstrHeader & cfFormatDateNengappi(agSearchDateFrom) & afGetWeekDay(agSearchDateFrom) & " ～ " & cfFormatDateNengappi(agSearchDateTo) & afGetWeekDay(agSearchDateTo)
     ElseIf apstrDateType = P_CON_DATE_TYPE_GATSUDO Then
         If apstrDateKikan = P_CON_DATE_KIKAN_SINGLE or Left(apdateUpdateDateFrom,7) = Left(apdateUpdateDateTo,7) Then
-            agstrHeader = Left(cfFormatDateNengappi(agSearchDateFrom), 8) & "度　　"
+            agGetsudoFrom = Left(apdateUpdateDateFrom,8)&"01"
+            agstrHeader = Left(cfFormatDateNengappi(agGetsudoFrom), 8) & "度　　"
         Else
-            agstrHeader = Left(cfFormatDateNengappi(agSearchDateFrom), 8) & "度 ～ " & Left(cfFormatDateNengappi(agSearchDateTo), 8) & "度　　"
+            agGetsudoFrom = Left(apdateUpdateDateFrom,8)&"01"
+            agGetsudoTo = Left(apdateUpdateDateTo, 8)&"01"
+            agstrHeader = Left(cfFormatDateNengappi(agGetsudoFrom), 8) & "度 ～ " & Left(cfFormatDateNengappi(agGetsudoTo), 8) & "度　　"
         End If
         agstrHeader = agstrHeader & cfFormatDateNengappi(agSearchDateFrom) & afGetWeekDay(agSearchDateFrom) & " ～ " & cfFormatDateNengappi(agSearchDateTo) & afGetWeekDay(agSearchDateTo)
     Else
