@@ -19,6 +19,7 @@
 '*			　　　: 2009/12/8 Rev 9.12.8 カロリー計算の補助機能を付加	by Seike
 '*              　: Rev 15.9.18 不具合対応(afGetSqlJoinTableFdbToFoodの関数に引数追加) by tamura
 '*              　: Rev 17.3.17 仕入先CD違いの同食材表示時の不具合対応／タイムアウトエラー改善対応 by 土井
+'*                : Rev 22.6.23 V2A9-393 カロリーマスタ　カーソルが入らない(help-7969) by 大隈
 '************************************************************************
 	Dim apintKensu				'検索結果の1ページ表示件数
 	Dim apintSerchHoukou		'検索方向
@@ -780,7 +781,7 @@ Const ChangeCOL = "orange"
 	<%end if%>
 	<%'▲by Seike	end▲%>
 	<table ALIGN="center" WIDTH="950px" ALIGN="left" BORDER="1" CELLSPACING="1" CELLPADDING="1" bordercolor="<%=MASTER_TABLE_BORDERCOLOR%>" bordercolordark="<%=MASTER_TABLE_BORDERCOLORDARK%>" bordercolorlight="<%=MASTER_TABLE_BORDERCOLORLIGHT%>">
-	<div id="Layer_Top" style="position:absolute;width:950px; height:50px; z-index:1; left:5px; top: 55px;overflow: hidden;">
+	<div id="Layer_Top" style="position:absolute;width:950px; height:22px; z-index:1; left:5px; top: 55px;overflow: hidden;">
 	<tr height="22px" bgcolor="<%=MASTER_TABLE_TITLE%>">
 		<%'▼Rev 9.12.8	add▼%>
 		<%if apFoodInfoUserflg = "1" then%>
