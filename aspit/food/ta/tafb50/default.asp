@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 21.11.18 default.asp -->
+<!-- Rev 22.6.20 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.8.23  No.18_015 軽減税率対応⑥売上管理 by 廣瀬
 '*              : Rev 20.3.3   No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031）by 藤本
 '*              : Rev 21.11.18 No.215 スマレジとの売上連携対応（s-1091） by 鈴木
+'*              : Rev 22.6.22  V2A9-392【保守対応】取消レシート照会で検索実行時エラーとなる不具合（help-7690） by 大隈
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tafb50/include_default.asp"-->

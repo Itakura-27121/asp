@@ -14,6 +14,7 @@ Response.Clear()
 '*  機能概要    : 検索処理時のajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.4 新規作成 by 力久
+'*              : Rev 22.6.22  V2A9-392【保守対応】取消レシート照会で検索実行時エラーとなる不具合（help-7690） by 大隈
 '************************************************************************
     
     '---------------------------------------------------
@@ -28,6 +29,8 @@ Response.Clear()
     Dim agSearchDateFrom
     Dim agSearchDateTo
     Dim agKigyoCD
+    Dim agGetsudoFrom
+    Dim agGetsudoTo
 
     '--------------------------------------------------------
     ' セッションチェック
@@ -1066,9 +1069,12 @@ Sub asCreateHtml_MeisaiSearch_KensakuJouken()
         agstrHeader = agstrHeader & cfFormatDateNengappi(agSearchDateFrom) & afGetWeekDay(agSearchDateFrom) & " ～ " & cfFormatDateNengappi(agSearchDateTo) & afGetWeekDay(agSearchDateTo)
     ElseIf apstrDateType = P_CON_DATE_TYPE_GATSUDO Then
         If apstrDateKikan = P_CON_DATE_KIKAN_SINGLE or Left(apdateUpdateDateFrom,7) = Left(apdateUpdateDateTo,7) Then
-            agstrHeader = Left(cfFormatDateNengappi(apdateUpdateDateFrom), 8) & "度　　"
+            agGetsudoFrom = Left(apdateUpdateDateFrom,8)&"01"
+            agstrHeader = Left(cfFormatDateNengappi(agGetsudoFrom), 8) & "度　　"
         Else
-            agstrHeader = Left(cfFormatDateNengappi(apdateUpdateDateFrom), 8) & "度 ～ " & Left(cfFormatDateNengappi(apdateUpdateDateTo), 8) & "度　　"
+            agGetsudoFrom = Left(apdateUpdateDateFrom,8)&"01"
+            agGetsudoTo = Left(apdateUpdateDateTo, 8)&"01"
+            agstrHeader = Left(cfFormatDateNengappi(agGetsudoFrom), 8) & "度 ～ " & Left(cfFormatDateNengappi(agGetsudoTo), 8) & "度　　"
         End If
         agstrHeader = agstrHeader & cfFormatDateNengappi(agSearchDateFrom) & afGetWeekDay(agSearchDateFrom) & " ～ " & cfFormatDateNengappi(agSearchDateTo) & afGetWeekDay(agSearchDateTo)
     Else
