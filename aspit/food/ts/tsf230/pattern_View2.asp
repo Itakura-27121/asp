@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*					: Rev 12.4.6   [DL前実行ｽﾄｱﾄﾞ名]追加 by 田坂
 '*					: Rev 12.4.27  [ﾍｯﾀﾞﾃﾞｰﾀ有無区分]、[ﾍｯﾀﾞﾃﾞｰﾀ区分]、[固定出力区分]追加 by 吉村
 '*                  : Rev 19.9.18  No.18_015 軽減税率対応(s-57) パターン名拡張 by 岩武
+'*                  : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '************************************************************************
 
 Sub asCreatePatternHtml_2()
@@ -56,6 +57,7 @@ Dim xDetailIsSummary	'[WM_会計連携DLﾊﾟﾀｰﾝ詳細].[集計対象]
 Dim xDetailIsHeaderData	'[WM_会計連携DLﾊﾟﾀｰﾝ詳細].[ﾍｯﾀﾞﾃﾞｰﾀ区分]
 Dim xDetailColFixType	'[WM_会計連携DLﾊﾟﾀｰﾝ詳細].[固定出力区分]
 Dim xDetailFormatTarget	'[WM_会計連携DLﾊﾟﾀｰﾝ詳細].[ﾌｫｰﾏｯﾄ対象]
+Dim xDetailFurikomiShiteiKbn  '[WM_会計連携DLﾊﾟﾀｰﾝ詳細].[振込指定区分]
 
 Dim xDetailHasuDispKbn	'[WM_給与連携DLﾊﾟﾀｰﾝ詳細].[端数処理表示区分]
 Dim xDetailHasuKetasu	'[WM_給与連携DLﾊﾟﾀｰﾝ詳細].[端数処理桁数]
@@ -351,6 +353,7 @@ Dim xTsvFlg '選択したパターンの出力形式がTsvかどうか
 			xDetailStrFormat5	= apPatternDetailListTbl(56, xIdx)
 			xDetailGyoStratNum	= apPatternDetailListTbl(57, xIdx)
 			xDetailGyoAddStep	= apPatternDetailListTbl(58, xIdx)
+            xDetailFurikomiShiteiKbn = apPatternDetailListTbl(59, xIdx)
 			Select Case CInt(xDetailIsHeaderData)
 			Case 4
 				xClassName = "rowFileHeader"
@@ -439,6 +442,8 @@ Dim xTsvFlg '選択したパターンの出力形式がTsvかどうか
 					<input type="hidden" name="hidStrFormat5_<% = xIdx %>" id="hidStrFormat5_<% = xIdx %>" value="<% = xDetailStrFormat5 %>" />
 					<input type="hidden" name="txtGyoStartNum_<% = xIdx %>" id="txtGyoStartNum_<% = xIdx %>" value="<% = xDetailGyoStratNum %>"/>
 					<input type="hidden" name="txtGyoAddStep_<% = xIdx %>" id="txtGyoAddStep_<% = xIdx %>" value="<% = xDetailGyoAddStep %>"/>
+					
+                    <input type="hidden" name="selFurikomiShiteiKbn_<% = xIdx %>" id="selFurikomiShiteiKbn_<% = xIdx %>" value="<% = xDetailFurikomiShiteiKbn %>"/>
 				</td>
 			</tr>
 <%

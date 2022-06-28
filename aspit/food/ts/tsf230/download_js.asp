@@ -527,6 +527,7 @@ Sub asCreateDownloadJavascript()
             (  "../tsf230/download_Ajax.asp"
                 , {  hidSessionId   : <%= agstrDownload_SessionId%>
                 , hidCreateDate     : EscapeSJIS('<%= agstrDownload_CreateDate%>')
+                , hidServerName     : EscapeSJIS('<%= agstrDownload_ServerName%>')
 
                 , hidSearchJyoken   : frmDownLoad.hidSearchJyoken.value
                 , hidTargetKikan    : frmDownLoad.hidTargetKikan.value

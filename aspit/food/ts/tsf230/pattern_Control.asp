@@ -13,6 +13,7 @@ Response.Charset = "Shift_JIS"
 '*                  : Rev 19.9.18  No.18_015 軽減税率対応(s-57) パターン名拡張 by 岩武
 '*                  : Rev 19.11.28 No.26 会計連携ダウンロードタイムアウトエラーの改善（s-1011） by 松尾
 '*                  : Rev 21.6.25  No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
+'*                  : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '************************************************************************
 
 
@@ -389,104 +390,105 @@ End Function
 
 Function afGetWorkPatternDetailList(ByRef rListTbl(), ByRef rListCnt)
 '************************************************************************
-'*	関数名			: Function afGetWorkPatternDetailList
-'*	機能概要		: パターン詳細リストワークの取得処理
-'*	引数			: ByRef rListTbl：リストデータ(OUT)
-'*					: ByRef rListCnt：検索結果レコード数(OUT)
-'*	戻り値			: True:正常時、False:異常時
-'*	備考			:
-'*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
-'*					: Rev 12.4.27  [ﾍｯﾀﾞﾃﾞｰﾀ区分]、[固定出力区分]追加 by 吉村
-'*					: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*  関数名          : Function afGetWorkPatternDetailList
+'*  機能概要        : パターン詳細リストワークの取得処理
+'*  引数            : ByRef rListTbl：リストデータ(OUT)
+'*                  : ByRef rListCnt：検索結果レコード数(OUT)
+'*  戻り値          : True:正常時、False:異常時
+'*  備考            :
+'*  更新履歴        : Rev 11.11.4  新規作成 by 吉村
+'*                  : Rev 12.4.27  [ﾍｯﾀﾞﾃﾞｰﾀ区分]、[固定出力区分]追加 by 吉村
+'*                  : Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
 '************************************************************************
-	
-	afGetWorkPatternDetailList = False
-	
-	'SQL文
-	xStr = "SELECT"
-	xStr = xStr & " [項目CD]"
-	xStr = xStr & ",[wk項目順]"
-	xStr = xStr & ",[ﾍｯﾀﾞ項目名]"
-	xStr = xStr & ",[対象View項目名]"
-	xStr = xStr & ",[項目型]"
-	xStr = xStr & ",[固定出力内容]"
-	xStr = xStr & ",[出力桁数]"
-	xStr = xStr & ",[出力小数点桁数]"
-	xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ]"
-	xStr = xStr & ",[変換区分]"
-	xStr = xStr & ",[集計対象]"
-	xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ区分]"
-	xStr = xStr & ",[固定出力区分]"
-	xStr = xStr & ",[ﾌｫｰﾏｯﾄ対象]"
-	xStr = xStr & ",[端数処理表示ﾌﾗｸﾞ]"
-	xStr = xStr & ",[端数処理桁数]"
-	xStr = xStr & ",[端数処理区分]"
-	xStr = xStr & ",[ｿｰﾄ優先順]"
-	xStr = xStr & ",[ｿｰﾄ方法]"
-	xStr = xStr & ",[計算View項目名1]"
-	xStr = xStr & ",[計算View項目名2]"
-	xStr = xStr & ",[計算View項目名3]"
-	xStr = xStr & ",[計算View項目名4]"
-	xStr = xStr & ",[計算View項目名5]"
-	xStr = xStr & ",[計算演算子1]"
-	xStr = xStr & ",[計算演算子2]"
-	xStr = xStr & ",[計算演算子3]"
-	xStr = xStr & ",[計算演算子4]"
-	xStr = xStr & ",[左括弧1]"
-	xStr = xStr & ",[左括弧2]"
-	xStr = xStr & ",[左括弧3]"
-	xStr = xStr & ",[左括弧4]"
-	xStr = xStr & ",[右括弧2]"
-	xStr = xStr & ",[右括弧3]"
-	xStr = xStr & ",[右括弧4]"
-	xStr = xStr & ",[右括弧5]"
-	xStr = xStr & ",[計算入力値1]"
-	xStr = xStr & ",[計算入力値2]"
-	xStr = xStr & ",[計算入力値3]"
-	xStr = xStr & ",[計算入力値4]"
-	xStr = xStr & ",[計算入力値5]"
-	xStr = xStr & ",[計算式]"
-	xStr = xStr & ",[文字列View項目名1]"
-	xStr = xStr & ",[文字列View項目名2]"
-	xStr = xStr & ",[文字列View項目名3]"
-	xStr = xStr & ",[文字列View項目名4]"
-	xStr = xStr & ",[文字列View項目名5]"
-	xStr = xStr & ",[文字列入力値1]"
-	xStr = xStr & ",[文字列入力値2]"
-	xStr = xStr & ",[文字列入力値3]"
-	xStr = xStr & ",[文字列入力値4]"
-	xStr = xStr & ",[文字列入力値5]"
-	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ1]"
-	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ2]"
-	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ3]"
-	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ4]"
-	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ5]"
-	xStr = xStr & ",[行番号開始番号]"
-	xStr = xStr & ",[行番号加算ステップ]"
-	xStr = xStr & " FROM"
-	xStr = xStr & " [WM_会計連携DLﾊﾟﾀｰﾝ詳細]"
-	xStr = xStr & " WHERE [SESSIONID] = '" & apstrSessionId & "'"
-	xStr = xStr & "   AND [作成日時] = '" & apstrCreateDate & "'"
-	xStr = xStr & "	  AND [サーバー名] = '" & apstrServerName & "'"
-	xStr = xStr & "   AND [企業CD] = " & Request("hidKigyoCd")
-	xStr = xStr & "   AND [ﾊﾟﾀｰﾝCD] = " & Request("hidPatternCd")
-	Call asOutputDebugModeSqlLogTxt("afGetWorkPatternDetailList(pattern_Control.asp)", xStr)
-	
-	Select Case cfMkArraySearchData(xStr, rListCnt, rListTbl, False)
-	Case SQL_NG
-		apstrMessage = MSG_ERR001
-		apstrDetail = "afGetWorkPatternDetailList(pattern_Control.asp):" & err.Description & "【SQL】" & xStr
-		Call asErrorLogTxt(apstrDetail)
-		Exit Function
-	Case SQL_DATA_NONE
-		Erase rListTbl
-		rListCnt = 0
-	Case Else
-		'SQL_SUCCESS
-	End Select
-	
-	afGetWorkPatternDetailList = True
-	
+    
+    afGetWorkPatternDetailList = False
+    
+    'SQL文
+    xStr = "SELECT"
+    xStr = xStr & " [項目CD]"
+    xStr = xStr & ",[wk項目順]"
+    xStr = xStr & ",[ﾍｯﾀﾞ項目名]"
+    xStr = xStr & ",[対象View項目名]"
+    xStr = xStr & ",[項目型]"
+    xStr = xStr & ",[固定出力内容]"
+    xStr = xStr & ",[出力桁数]"
+    xStr = xStr & ",[出力小数点桁数]"
+    xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ]"
+    xStr = xStr & ",[変換区分]"
+    xStr = xStr & ",[集計対象]"
+    xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ区分]"
+    xStr = xStr & ",[固定出力区分]"
+    xStr = xStr & ",[ﾌｫｰﾏｯﾄ対象]"
+    xStr = xStr & ",[端数処理表示ﾌﾗｸﾞ]"
+    xStr = xStr & ",[端数処理桁数]"
+    xStr = xStr & ",[端数処理区分]"
+    xStr = xStr & ",[ｿｰﾄ優先順]"
+    xStr = xStr & ",[ｿｰﾄ方法]"
+    xStr = xStr & ",[計算View項目名1]"
+    xStr = xStr & ",[計算View項目名2]"
+    xStr = xStr & ",[計算View項目名3]"
+    xStr = xStr & ",[計算View項目名4]"
+    xStr = xStr & ",[計算View項目名5]"
+    xStr = xStr & ",[計算演算子1]"
+    xStr = xStr & ",[計算演算子2]"
+    xStr = xStr & ",[計算演算子3]"
+    xStr = xStr & ",[計算演算子4]"
+    xStr = xStr & ",[左括弧1]"
+    xStr = xStr & ",[左括弧2]"
+    xStr = xStr & ",[左括弧3]"
+    xStr = xStr & ",[左括弧4]"
+    xStr = xStr & ",[右括弧2]"
+    xStr = xStr & ",[右括弧3]"
+    xStr = xStr & ",[右括弧4]"
+    xStr = xStr & ",[右括弧5]"
+    xStr = xStr & ",[計算入力値1]"
+    xStr = xStr & ",[計算入力値2]"
+    xStr = xStr & ",[計算入力値3]"
+    xStr = xStr & ",[計算入力値4]"
+    xStr = xStr & ",[計算入力値5]"
+    xStr = xStr & ",[計算式]"
+    xStr = xStr & ",[文字列View項目名1]"
+    xStr = xStr & ",[文字列View項目名2]"
+    xStr = xStr & ",[文字列View項目名3]"
+    xStr = xStr & ",[文字列View項目名4]"
+    xStr = xStr & ",[文字列View項目名5]"
+    xStr = xStr & ",[文字列入力値1]"
+    xStr = xStr & ",[文字列入力値2]"
+    xStr = xStr & ",[文字列入力値3]"
+    xStr = xStr & ",[文字列入力値4]"
+    xStr = xStr & ",[文字列入力値5]"
+    xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ1]"
+    xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ2]"
+    xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ3]"
+    xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ4]"
+    xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ5]"
+    xStr = xStr & ",[行番号開始番号]"
+    xStr = xStr & ",[行番号加算ステップ]"
+    xStr = xStr & ",[振込指定区分]"
+    xStr = xStr & " FROM"
+    xStr = xStr & " [WM_会計連携DLﾊﾟﾀｰﾝ詳細]"
+    xStr = xStr & " WHERE [SESSIONID] = '" & apstrSessionId & "'"
+    xStr = xStr & "   AND [作成日時] = '" & apstrCreateDate & "'"
+    xStr = xStr & "   AND [サーバー名] = '" & apstrServerName & "'"
+    xStr = xStr & "   AND [企業CD] = " & Request("hidKigyoCd")
+    xStr = xStr & "   AND [ﾊﾟﾀｰﾝCD] = " & Request("hidPatternCd")
+    Call asOutputDebugModeSqlLogTxt("afGetWorkPatternDetailList(pattern_Control.asp)", xStr)
+    
+    Select Case cfMkArraySearchData(xStr, rListCnt, rListTbl, False)
+    Case SQL_NG
+        apstrMessage = MSG_ERR001
+        apstrDetail = "afGetWorkPatternDetailList(pattern_Control.asp):" & err.Description & "【SQL】" & xStr
+        Call asErrorLogTxt(apstrDetail)
+        Exit Function
+    Case SQL_DATA_NONE
+        Erase rListTbl
+        rListCnt = 0
+    Case Else
+        'SQL_SUCCESS
+    End Select
+    
+    afGetWorkPatternDetailList = True
+    
 End Function
 
 
@@ -536,179 +538,181 @@ End Function
 
 Function afMakeWorkPatternDetailList()
 '************************************************************************
-'*	関数名			: Function afMakeWorkPatternDetailList
-'*	機能概要		: パターン詳細リストワークの作成処理
-'*	引数			: 無し
-'*	戻り値			: True:正常時、False:異常時
-'*	備考			:
-'*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
-'*					: Rev 12.4.27  [ﾍｯﾀﾞﾃﾞｰﾀ区分]、[固定出力区分]追加 by 吉村
-'*					: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*  関数名          : Function afMakeWorkPatternDetailList
+'*  機能概要        : パターン詳細リストワークの作成処理
+'*  引数            : 無し
+'*  戻り値          : True:正常時、False:異常時
+'*  備考            :
+'*  更新履歴        : Rev 11.11.4  新規作成 by 吉村
+'*                  : Rev 12.4.27  [ﾍｯﾀﾞﾃﾞｰﾀ区分]、[固定出力区分]追加 by 吉村
+'*                  : Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
 '************************************************************************
 Dim xValue
 Dim xRecCnt
 Dim xIdx
-	
-	afMakeWorkPatternDetailList = False
-	
+    
+    afMakeWorkPatternDetailList = False
+    
 'エラー時も次のステップへ進む
 On Error Resume Next
-	
-	'SQL文
-	xStr = "INSERT INTO [WM_会計連携DLﾊﾟﾀｰﾝ詳細]"
-	xStr = xStr & "([SESSIONID]"
-	xStr = xStr & ",[作成日時]"
-	xStr = xStr & ",[サーバー名]"
-	xStr = xStr & ",[企業CD]"
-	xStr = xStr & ",[ﾊﾟﾀｰﾝCD]"
-	xStr = xStr & ",[項目CD]"
-	xStr = xStr & ",[wk項目順]"
-	xStr = xStr & ",[ﾍｯﾀﾞ項目名]"
-	xStr = xStr & ",[対象View項目名]"
-	xStr = xStr & ",[項目型]"
-	xStr = xStr & ",[固定出力内容]"
-	xStr = xStr & ",[出力桁数]"
-	xStr = xStr & ",[出力小数点桁数]"
-	xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ]"
-	xStr = xStr & ",[変換区分]"
-	xStr = xStr & ",[集計対象]"
-	xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ区分]"
-	xStr = xStr & ",[固定出力区分]"
-	xStr = xStr & ",[ﾌｫｰﾏｯﾄ対象]"
-	xStr = xStr & ",[端数処理表示ﾌﾗｸﾞ]"
-	xStr = xStr & ",[端数処理桁数]"
-	xStr = xStr & ",[端数処理区分]"
-	xStr = xStr & ",[ｿｰﾄ優先順]"
-	xStr = xStr & ",[ｿｰﾄ方法]"
-	xStr = xStr & ",[計算View項目名1]"
-	xStr = xStr & ",[計算View項目名2]"
-	xStr = xStr & ",[計算View項目名3]"
-	xStr = xStr & ",[計算View項目名4]"
-	xStr = xStr & ",[計算View項目名5]"
-	xStr = xStr & ",[計算演算子1]"
-	xStr = xStr & ",[計算演算子2]"
-	xStr = xStr & ",[計算演算子3]"
-	xStr = xStr & ",[計算演算子4]"
-	xStr = xStr & ",[左括弧1]"
-	xStr = xStr & ",[左括弧2]"
-	xStr = xStr & ",[左括弧3]"
-	xStr = xStr & ",[左括弧4]"
-	xStr = xStr & ",[右括弧2]"
-	xStr = xStr & ",[右括弧3]"
-	xStr = xStr & ",[右括弧4]"
-	xStr = xStr & ",[右括弧5]"
-	xStr = xStr & ",[計算入力値1]"
-	xStr = xStr & ",[計算入力値2]"
-	xStr = xStr & ",[計算入力値3]"
-	xStr = xStr & ",[計算入力値4]"
-	xStr = xStr & ",[計算入力値5]"
-	xStr = xStr & ",[計算式]"
-	xStr = xStr & ",[文字列View項目名1]"
-	xStr = xStr & ",[文字列View項目名2]"
-	xStr = xStr & ",[文字列View項目名3]"
-	xStr = xStr & ",[文字列View項目名4]"
-	xStr = xStr & ",[文字列View項目名5]"
-	xStr = xStr & ",[文字列入力値1]"
-	xStr = xStr & ",[文字列入力値2]"
-	xStr = xStr & ",[文字列入力値3]"
-	xStr = xStr & ",[文字列入力値4]"
-	xStr = xStr & ",[文字列入力値5]"
-	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ1]"
-	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ2]"
-	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ3]"
-	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ4]"
-	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ5]"
-	xStr = xStr & ",[行番号開始番号]"
-	xStr = xStr & ",[行番号加算ステップ]"
-	xStr = xStr & ")"
-	xStr = xStr & "SELECT"
-	xStr = xStr & " '" & apstrSessionId & "'"
-	xStr = xStr & ",'" & apstrCreateDate & "'"
-	xStr = xStr & ",'" & apstrServerName & "'"
-	xStr = xStr & ",[M_会計連携DLﾊﾟﾀｰﾝ詳細].[企業CD]"
-	xStr = xStr & ",[M_会計連携DLﾊﾟﾀｰﾝ詳細].[ﾊﾟﾀｰﾝCD]"
-	xStr = xStr & ",[項目CD]"
-	xStr = xStr & ",RANK() OVER (PARTITION BY [ﾍｯﾀﾞﾃﾞｰﾀ区分] ORDER BY [ﾍｯﾀﾞﾃﾞｰﾀ区分] DESC,[項目CD]) 項目順"
-	xStr = xStr & ",[ﾍｯﾀﾞ項目名]"
-	xStr = xStr & ",[対象View項目名]"
-	xStr = xStr & ",[M_会計連携DLﾊﾟﾀｰﾝ詳細].[項目型]"
-	xStr = xStr & ",[固定出力内容]"
-	xStr = xStr & ",[出力桁数]"
-	xStr = xStr & ",[出力小数点桁数]"
-	xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ]"
-	xStr = xStr & ",[変換区分]"
-	xStr = xStr & ",[集計対象]"
-	xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ区分]"
-	xStr = xStr & ",[固定出力区分]"
-	xStr = xStr & ",CASE WHEN [M_DL項目設定].[項目型] = 2 THEN 1 ELSE 0 END AS [ﾌｫｰﾏｯﾄ対象]"
-	xStr = xStr & ",[端数処理表示ﾌﾗｸﾞ]"
-	xStr = xStr & ",[端数処理桁数]"
-	xStr = xStr & ",[端数処理区分]"
-	xStr = xStr & ",[ｿｰﾄ優先順]"
-	xStr = xStr & ",[ｿｰﾄ方法]"
-	xStr = xStr & ",[計算View項目名1]"
-	xStr = xStr & ",[計算View項目名2]"
-	xStr = xStr & ",[計算View項目名3]"
-	xStr = xStr & ",[計算View項目名4]"
-	xStr = xStr & ",[計算View項目名5]"
-	xStr = xStr & ",[計算演算子1]"
-	xStr = xStr & ",[計算演算子2]"
-	xStr = xStr & ",[計算演算子3]"
-	xStr = xStr & ",[計算演算子4]"
-	xStr = xStr & ",[左括弧1]"
-	xStr = xStr & ",[左括弧2]"
-	xStr = xStr & ",[左括弧3]"
-	xStr = xStr & ",[左括弧4]"
-	xStr = xStr & ",[右括弧2]"
-	xStr = xStr & ",[右括弧3]"
-	xStr = xStr & ",[右括弧4]"
-	xStr = xStr & ",[右括弧5]"
-	xStr = xStr & ",[計算入力値1]"
-	xStr = xStr & ",[計算入力値2]"
-	xStr = xStr & ",[計算入力値3]"
-	xStr = xStr & ",[計算入力値4]"
-	xStr = xStr & ",[計算入力値5]"
-	xStr = xStr & ",[計算式]"
-	xStr = xStr & ",[文字列View項目名1]"
-	xStr = xStr & ",[文字列View項目名2]"
-	xStr = xStr & ",[文字列View項目名3]"
-	xStr = xStr & ",[文字列View項目名4]"
-	xStr = xStr & ",[文字列View項目名5]"
-	xStr = xStr & ",[文字列入力値1]"
-	xStr = xStr & ",[文字列入力値2]"
-	xStr = xStr & ",[文字列入力値3]"
-	xStr = xStr & ",[文字列入力値4]"
-	xStr = xStr & ",[文字列入力値5]"
-	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ1]"
-	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ2]"
-	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ3]"
-	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ4]"
-	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ5]"
-	xStr = xStr & ",[行番号開始番号]"
-	xStr = xStr & ",[行番号加算ステップ]"
-	xStr = xStr & " FROM [M_会計連携DLﾊﾟﾀｰﾝ詳細]"
-	xStr = xStr & " LEFT JOIN [M_会計連携DLﾊﾟﾀｰﾝ]"
-	xStr = xStr & " ON [M_会計連携DLﾊﾟﾀｰﾝ].[企業CD] = [M_会計連携DLﾊﾟﾀｰﾝ詳細].[企業CD]"
-	xStr = xStr & " AND [M_会計連携DLﾊﾟﾀｰﾝ].[ﾊﾟﾀｰﾝCD] = [M_会計連携DLﾊﾟﾀｰﾝ詳細].[ﾊﾟﾀｰﾝCD]"
-	xStr = xStr & " LEFT JOIN [M_DL項目設定]"
-	xStr = xStr & " ON [M_DL項目設定].[ﾃｰﾌﾞﾙ名] = [M_会計連携DLﾊﾟﾀｰﾝ].[対象Viewﾃｰﾌﾞﾙ名]"
-	xStr = xStr & " AND [M_DL項目設定].[項目名] = [M_会計連携DLﾊﾟﾀｰﾝ詳細].[対象View項目名]"
-	xStr = xStr & " WHERE [M_会計連携DLﾊﾟﾀｰﾝ詳細].[企業CD] = " & Request("hidKigyoCd")
-	xStr = xStr & " AND [M_会計連携DLﾊﾟﾀｰﾝ詳細].[ﾊﾟﾀｰﾝCD] = " & Request("hidPatternCd")
-	Call asOutputDebugModeSqlLogTxt("afMakeWorkPatternDetailList(pattern_Control.asp)", xStr)
-	
-	'INSERT実行
-	objConn.execute xStr, xRecCnt
-	
-	If err<>0 Then
-		'DBエラー発生時
-		apstrMessage = MSG_ERR001
-		apstrDetail = "afUpdatePatternData(pattern_Control.asp):" & err.Description & "【SQL】" & xStr
-		Call asErrorLogTxt(apstrDetail)
-		Exit Function
-	End If
-	afMakeWorkPatternDetailList = True
-	
+    
+    'SQL文
+    xStr = "INSERT INTO [WM_会計連携DLﾊﾟﾀｰﾝ詳細]"
+    xStr = xStr & "([SESSIONID]"
+    xStr = xStr & ",[作成日時]"
+    xStr = xStr & ",[サーバー名]"
+    xStr = xStr & ",[企業CD]"
+    xStr = xStr & ",[ﾊﾟﾀｰﾝCD]"
+    xStr = xStr & ",[項目CD]"
+    xStr = xStr & ",[wk項目順]"
+    xStr = xStr & ",[ﾍｯﾀﾞ項目名]"
+    xStr = xStr & ",[対象View項目名]"
+    xStr = xStr & ",[項目型]"
+    xStr = xStr & ",[固定出力内容]"
+    xStr = xStr & ",[出力桁数]"
+    xStr = xStr & ",[出力小数点桁数]"
+    xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ]"
+    xStr = xStr & ",[変換区分]"
+    xStr = xStr & ",[集計対象]"
+    xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ区分]"
+    xStr = xStr & ",[固定出力区分]"
+    xStr = xStr & ",[ﾌｫｰﾏｯﾄ対象]"
+    xStr = xStr & ",[端数処理表示ﾌﾗｸﾞ]"
+    xStr = xStr & ",[端数処理桁数]"
+    xStr = xStr & ",[端数処理区分]"
+    xStr = xStr & ",[ｿｰﾄ優先順]"
+    xStr = xStr & ",[ｿｰﾄ方法]"
+    xStr = xStr & ",[計算View項目名1]"
+    xStr = xStr & ",[計算View項目名2]"
+    xStr = xStr & ",[計算View項目名3]"
+    xStr = xStr & ",[計算View項目名4]"
+    xStr = xStr & ",[計算View項目名5]"
+    xStr = xStr & ",[計算演算子1]"
+    xStr = xStr & ",[計算演算子2]"
+    xStr = xStr & ",[計算演算子3]"
+    xStr = xStr & ",[計算演算子4]"
+    xStr = xStr & ",[左括弧1]"
+    xStr = xStr & ",[左括弧2]"
+    xStr = xStr & ",[左括弧3]"
+    xStr = xStr & ",[左括弧4]"
+    xStr = xStr & ",[右括弧2]"
+    xStr = xStr & ",[右括弧3]"
+    xStr = xStr & ",[右括弧4]"
+    xStr = xStr & ",[右括弧5]"
+    xStr = xStr & ",[計算入力値1]"
+    xStr = xStr & ",[計算入力値2]"
+    xStr = xStr & ",[計算入力値3]"
+    xStr = xStr & ",[計算入力値4]"
+    xStr = xStr & ",[計算入力値5]"
+    xStr = xStr & ",[計算式]"
+    xStr = xStr & ",[文字列View項目名1]"
+    xStr = xStr & ",[文字列View項目名2]"
+    xStr = xStr & ",[文字列View項目名3]"
+    xStr = xStr & ",[文字列View項目名4]"
+    xStr = xStr & ",[文字列View項目名5]"
+    xStr = xStr & ",[文字列入力値1]"
+    xStr = xStr & ",[文字列入力値2]"
+    xStr = xStr & ",[文字列入力値3]"
+    xStr = xStr & ",[文字列入力値4]"
+    xStr = xStr & ",[文字列入力値5]"
+    xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ1]"
+    xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ2]"
+    xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ3]"
+    xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ4]"
+    xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ5]"
+    xStr = xStr & ",[行番号開始番号]"
+    xStr = xStr & ",[行番号加算ステップ]"
+    xStr = xStr & ",[振込指定区分]"
+    xStr = xStr & ")"
+    xStr = xStr & "SELECT"
+    xStr = xStr & " '" & apstrSessionId & "'"
+    xStr = xStr & ",'" & apstrCreateDate & "'"
+    xStr = xStr & ",'" & apstrServerName & "'"
+    xStr = xStr & ",[M_会計連携DLﾊﾟﾀｰﾝ詳細].[企業CD]"
+    xStr = xStr & ",[M_会計連携DLﾊﾟﾀｰﾝ詳細].[ﾊﾟﾀｰﾝCD]"
+    xStr = xStr & ",[項目CD]"
+    xStr = xStr & ",RANK() OVER (PARTITION BY [ﾍｯﾀﾞﾃﾞｰﾀ区分] ORDER BY [ﾍｯﾀﾞﾃﾞｰﾀ区分] DESC,[項目CD]) 項目順"
+    xStr = xStr & ",[ﾍｯﾀﾞ項目名]"
+    xStr = xStr & ",[対象View項目名]"
+    xStr = xStr & ",[M_会計連携DLﾊﾟﾀｰﾝ詳細].[項目型]"
+    xStr = xStr & ",[固定出力内容]"
+    xStr = xStr & ",[出力桁数]"
+    xStr = xStr & ",[出力小数点桁数]"
+    xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ]"
+    xStr = xStr & ",[変換区分]"
+    xStr = xStr & ",[集計対象]"
+    xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ区分]"
+    xStr = xStr & ",[固定出力区分]"
+    xStr = xStr & ",CASE WHEN [M_DL項目設定].[項目型] = 2 THEN 1 ELSE 0 END AS [ﾌｫｰﾏｯﾄ対象]"
+    xStr = xStr & ",[端数処理表示ﾌﾗｸﾞ]"
+    xStr = xStr & ",[端数処理桁数]"
+    xStr = xStr & ",[端数処理区分]"
+    xStr = xStr & ",[ｿｰﾄ優先順]"
+    xStr = xStr & ",[ｿｰﾄ方法]"
+    xStr = xStr & ",[計算View項目名1]"
+    xStr = xStr & ",[計算View項目名2]"
+    xStr = xStr & ",[計算View項目名3]"
+    xStr = xStr & ",[計算View項目名4]"
+    xStr = xStr & ",[計算View項目名5]"
+    xStr = xStr & ",[計算演算子1]"
+    xStr = xStr & ",[計算演算子2]"
+    xStr = xStr & ",[計算演算子3]"
+    xStr = xStr & ",[計算演算子4]"
+    xStr = xStr & ",[左括弧1]"
+    xStr = xStr & ",[左括弧2]"
+    xStr = xStr & ",[左括弧3]"
+    xStr = xStr & ",[左括弧4]"
+    xStr = xStr & ",[右括弧2]"
+    xStr = xStr & ",[右括弧3]"
+    xStr = xStr & ",[右括弧4]"
+    xStr = xStr & ",[右括弧5]"
+    xStr = xStr & ",[計算入力値1]"
+    xStr = xStr & ",[計算入力値2]"
+    xStr = xStr & ",[計算入力値3]"
+    xStr = xStr & ",[計算入力値4]"
+    xStr = xStr & ",[計算入力値5]"
+    xStr = xStr & ",[計算式]"
+    xStr = xStr & ",[文字列View項目名1]"
+    xStr = xStr & ",[文字列View項目名2]"
+    xStr = xStr & ",[文字列View項目名3]"
+    xStr = xStr & ",[文字列View項目名4]"
+    xStr = xStr & ",[文字列View項目名5]"
+    xStr = xStr & ",[文字列入力値1]"
+    xStr = xStr & ",[文字列入力値2]"
+    xStr = xStr & ",[文字列入力値3]"
+    xStr = xStr & ",[文字列入力値4]"
+    xStr = xStr & ",[文字列入力値5]"
+    xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ1]"
+    xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ2]"
+    xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ3]"
+    xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ4]"
+    xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ5]"
+    xStr = xStr & ",[行番号開始番号]"
+    xStr = xStr & ",[行番号加算ステップ]"
+    xStr = xStr & ",[振込指定区分]"
+    xStr = xStr & " FROM [M_会計連携DLﾊﾟﾀｰﾝ詳細]"
+    xStr = xStr & " LEFT JOIN [M_会計連携DLﾊﾟﾀｰﾝ]"
+    xStr = xStr & " ON [M_会計連携DLﾊﾟﾀｰﾝ].[企業CD] = [M_会計連携DLﾊﾟﾀｰﾝ詳細].[企業CD]"
+    xStr = xStr & " AND [M_会計連携DLﾊﾟﾀｰﾝ].[ﾊﾟﾀｰﾝCD] = [M_会計連携DLﾊﾟﾀｰﾝ詳細].[ﾊﾟﾀｰﾝCD]"
+    xStr = xStr & " LEFT JOIN [M_DL項目設定]"
+    xStr = xStr & " ON [M_DL項目設定].[ﾃｰﾌﾞﾙ名] = [M_会計連携DLﾊﾟﾀｰﾝ].[対象Viewﾃｰﾌﾞﾙ名]"
+    xStr = xStr & " AND [M_DL項目設定].[項目名] = [M_会計連携DLﾊﾟﾀｰﾝ詳細].[対象View項目名]"
+    xStr = xStr & " WHERE [M_会計連携DLﾊﾟﾀｰﾝ詳細].[企業CD] = " & Request("hidKigyoCd")
+    xStr = xStr & " AND [M_会計連携DLﾊﾟﾀｰﾝ詳細].[ﾊﾟﾀｰﾝCD] = " & Request("hidPatternCd")
+    Call asOutputDebugModeSqlLogTxt("afMakeWorkPatternDetailList(pattern_Control.asp)", xStr)
+    
+    'INSERT実行
+    objConn.execute xStr, xRecCnt
+    
+    If err<>0 Then
+        'DBエラー発生時
+        apstrMessage = MSG_ERR001
+        apstrDetail = "afUpdatePatternData(pattern_Control.asp):" & err.Description & "【SQL】" & xStr
+        Call asErrorLogTxt(apstrDetail)
+        Exit Function
+    End If
+    afMakeWorkPatternDetailList = True
+    
 End Function
 
 Function afUpdateWorkPatternDetailList()
@@ -745,268 +749,272 @@ Dim xIdx
 	
 'エラー時も次のステップへ進む
 On Error Resume Next
-	
-	If CLng(Request("hidPatternDetailListCnt")) > 0 Then
-		For xIdx = 0 To CLng(Request("hidPatternDetailListCnt")) - 1
-			
-			If Request("hidMeisaiDeleted_" & xIdx) = "1" Then
-				'削除する
-				
-				'SQL文
-				xStr = "DELETE FROM [WM_会計連携DLﾊﾟﾀｰﾝ詳細]"
-				xStr = xStr & " WHERE [SESSIONID] = '" & apstrSessionId & "'"
-				xStr = xStr & "   AND [作成日時] = '" & apstrCreateDate & "'"
-				xStr = xStr & "   AND [サーバー名] = '" & apstrServerName & "'"
-				xStr = xStr & "   AND [企業CD] = " & Request("hidKigyoCd")
-				xStr = xStr & "   AND [ﾊﾟﾀｰﾝCD] = " & Request("hidPatternCd")
-				xStr = xStr & "   AND [項目CD] = " & Request("hidColCd_" & xIdx)
-				Call asOutputDebugModeSqlLogTxt("afUpdateWorkPatternDetailList(pattern_Control.asp)", xStr)
-				
-				'DELETE実行
-				objConn.execute xStr, xRecCnt
-				
-				If err<>0 Then
-					'DBエラー発生時
-					apstrMessage = MSG_ERR001
-					apstrDetail = "afUpdateWorkPatternDetailList(pattern_Control.asp):" & err.Description & "【SQL】" & xStr
-					Call asErrorLogTxt(apstrDetail)
-					Exit Function
-				End If
-			Else
-				'更新する
-				If IsNumeric(Request("txtOrder_" & xIdx)) Then
-					xSortOrder = Request("txtOrder_" & xIdx)
-				Else
-					xSortOrder = 9999.99
-				End If
-				xHeadColName = cfCheckNullToDefault(Request("txtHeadColName_" & xIdx), "'" & Request("txtHeadColName_" & xIdx) & "'", "NULL")
-				xColType = cfNullToZero(Request("selColType_" & xIdx))
+    
+    If CLng(Request("hidPatternDetailListCnt")) > 0 Then
+        For xIdx = 0 To CLng(Request("hidPatternDetailListCnt")) - 1
+            
+            If Request("hidMeisaiDeleted_" & xIdx) = "1" Then
+                '削除する
+                
+                'SQL文
+                xStr = "DELETE FROM [WM_会計連携DLﾊﾟﾀｰﾝ詳細]"
+                xStr = xStr & " WHERE [SESSIONID] = '" & apstrSessionId & "'"
+                xStr = xStr & "   AND [作成日時] = '" & apstrCreateDate & "'"
+                xStr = xStr & "   AND [サーバー名] = '" & apstrServerName & "'"
+                xStr = xStr & "   AND [企業CD] = " & Request("hidKigyoCd")
+                xStr = xStr & "   AND [ﾊﾟﾀｰﾝCD] = " & Request("hidPatternCd")
+                xStr = xStr & "   AND [項目CD] = " & Request("hidColCd_" & xIdx)
+                Call asOutputDebugModeSqlLogTxt("afUpdateWorkPatternDetailList(pattern_Control.asp)", xStr)
+                
+                'DELETE実行
+                objConn.execute xStr, xRecCnt
+                
+                If err<>0 Then
+                    'DBエラー発生時
+                    apstrMessage = MSG_ERR001
+                    apstrDetail = "afUpdateWorkPatternDetailList(pattern_Control.asp):" & err.Description & "【SQL】" & xStr
+                    Call asErrorLogTxt(apstrDetail)
+                    Exit Function
+                End If
+            Else
+                '更新する
+                If IsNumeric(Request("txtOrder_" & xIdx)) Then
+                    xSortOrder = Request("txtOrder_" & xIdx)
+                Else
+                    xSortOrder = 9999.99
+                End If
+                xHeadColName = cfCheckNullToDefault(Request("txtHeadColName_" & xIdx), "'" & Request("txtHeadColName_" & xIdx) & "'", "NULL")
+                xColType = cfNullToZero(Request("selColType_" & xIdx))
 
-				xConvertKbn = cfCheckNullToDefault(Request("selConvertKbn_" & xIdx), "'" & Request("selConvertKbn_" & xIdx) & "'", "NULL")
-				xIsHeaderData = cfNullToDefault(Request("hidIsHeaderData_" & xIdx), 0)
-				xColFixType = cfNullToDefault(Request("selColFixType_" & xIdx), cfNullToDefault(Request("hidColFixType_" & xIdx),"NULL"))
-				xColFixValue = cfIIf(xColFixType = "NULL", "''", "'" & Request("txtColFixValue_" & xIdx) & "'")
-				xHasuFlg = cfNullToDefault(Request("hidHasuDispKbn_" & xIdx),0)
-				xHasuKeta = cfNullToDefault(Request("selHasuKetasu_" & xIdx),0)
-				xHasuKbn = cfNullToDefault(Request("selHasuShoriKbn_" & xIdx),0)
-				xSortJun = cfNullToZero(Request("txtSortJun_" & xIdx))
-				xSortKbn = cfNullToZero(Request("selSortKbn_" & xIdx))
-				xGyoStartNum = cfNullToDefault(Request("txtGyoStartNum_" & xIdx),"NULL")
-				xGyoStep = cfNullToDefault(Request("txtGyoAddStep_" & xIdx),"NULL")
-				'SQL文
-				xStr = "UPDATE [WM_会計連携DLﾊﾟﾀｰﾝ詳細] SET"
-				xStr = xStr & " [wk項目順] = " & xSortOrder
-				xStr = xStr & ",[ﾍｯﾀﾞ項目名] = " & xHeadColName
-				xStr = xStr & ",[項目型] = " & xColType
-				xStr = xStr & ",[固定出力内容] = " & xColFixValue
-				xStr = xStr & ",[出力桁数] = " & cfNullToZero(Request("txtColLength_" & xIdx))
-				xStr = xStr & ",[出力小数点桁数] = " & cfNullToZero(Request("txtColScale_" & xIdx))
-				xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ] = " & cfNullToZero(Request("selColFormat_" & xIdx))
-				xStr = xStr & ",[変換区分] = " & xConvertKbn
-				xStr = xStr & ",[集計対象] = " & cfNullToDefault(Request("chkIsSummary_" & xIdx), 0)
-				xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ区分] = " & xIsHeaderData
-				xStr = xStr & ",[固定出力区分] = " & xColFixType
-				xStr = xStr & ",[端数処理表示ﾌﾗｸﾞ] = " & xHasuFlg
-				xStr = xStr & ",[端数処理桁数] = " & xHasuKeta
-				xStr = xStr & ",[端数処理区分] = " & xHasuKbn
-				xStr = xStr & ",[ｿｰﾄ優先順] = " & xSortJun
-				xStr = xStr & ",[ｿｰﾄ方法] = " & xSortKbn
-				xStr = xStr & ",[行番号開始番号] = " & xGyoStartNum
-				xStr = xStr & ",[行番号加算ステップ] = " & xGyoStep
-				xStr = xStr & ",[計算View項目名1] = '" & Request("hidCalcName1_" & xIdx) & "'"
-				xStr = xStr & ",[計算View項目名2] = '" & Request("hidCalcName2_" & xIdx) & "'"
-				xStr = xStr & ",[計算View項目名3] = '" & Request("hidCalcName3_" & xIdx) & "'"
-				xStr = xStr & ",[計算View項目名4] = '" & Request("hidCalcName4_" & xIdx) & "'"
-				xStr = xStr & ",[計算View項目名5] = '" & Request("hidCalcName5_" & xIdx) & "'"
-				xStr = xStr & ",[計算演算子1] = " & cfNullToDefault(Request("hidOperater1_" & xIdx),NULL)
-				xStr = xStr & ",[計算演算子2] = " & cfNullToDefault(Request("hidOperater2_" & xIdx),NULL)
-				xStr = xStr & ",[計算演算子3] = " & cfNullToDefault(Request("hidOperater3_" & xIdx),NULL)
-				xStr = xStr & ",[計算演算子4] = " & cfNullToDefault(Request("hidOperater4_" & xIdx),NULL)
-				xStr = xStr & ",[左括弧1] = " & cfNullToDefault(Request("hidLeftKakko1_" & xIdx),NULL)
-				xStr = xStr & ",[左括弧2] = " & cfNullToDefault(Request("hidLeftKakko2_" & xIdx),NULL)
-				xStr = xStr & ",[左括弧3] = " & cfNullToDefault(Request("hidLeftKakko3_" & xIdx),NULL)
-				xStr = xStr & ",[左括弧4] = " & cfNullToDefault(Request("hidLeftKakko4_" & xIdx),NULL)
-				xStr = xStr & ",[右括弧2] = " & cfNullToDefault(Request("hidRightKakko2_" & xIdx),NULL)
-				xStr = xStr & ",[右括弧3] = " & cfNullToDefault(Request("hidRightKakko3_" & xIdx),NULL)
-				xStr = xStr & ",[右括弧4] = " & cfNullToDefault(Request("hidRightKakko4_" & xIdx),NULL)
-				xStr = xStr & ",[右括弧5] = " & cfNullToDefault(Request("hidRightKakko5_" & xIdx),NULL)
-				xStr = xStr & ",[計算入力値1] = " & cfNullToDefault(Request("hidCalcInput1_" & xIdx),NULL)
-				xStr = xStr & ",[計算入力値2] = " & cfNullToDefault(Request("hidCalcInput2_" & xIdx),NULL)
-				xStr = xStr & ",[計算入力値3] = " & cfNullToDefault(Request("hidCalcInput3_" & xIdx),NULL)
-				xStr = xStr & ",[計算入力値4] = " & cfNullToDefault(Request("hidCalcInput4_" & xIdx),NULL)
-				xStr = xStr & ",[計算入力値5] = " & cfNullToDefault(Request("hidCalcInput5_" & xIdx),NULL)
-				xStr = xStr & ",[計算式] = '" & Request("hidFormula_" & xIdx) & "'"
-				xStr = xStr & ",[文字列View項目名1] = '" & Request("hidStrName1_" & xIdx) & "'"
-				xStr = xStr & ",[文字列View項目名2] = '" & Request("hidStrName2_" & xIdx) & "'"
-				xStr = xStr & ",[文字列View項目名3] = '" & Request("hidStrName3_" & xIdx) & "'"
-				xStr = xStr & ",[文字列View項目名4] = '" & Request("hidStrName4_" & xIdx) & "'"
-				xStr = xStr & ",[文字列View項目名5] = '" & Request("hidStrName5_" & xIdx) & "'"
-				xStr = xStr & ",[文字列入力値1] = '" & Request("hidStrInput1_" & xIdx) & "'"
-				xStr = xStr & ",[文字列入力値2] = '" & Request("hidStrInput2_" & xIdx) & "'"
-				xStr = xStr & ",[文字列入力値3] = '" & Request("hidStrInput3_" & xIdx) & "'"
-				xStr = xStr & ",[文字列入力値4] = '" & Request("hidStrInput4_" & xIdx) & "'"
-				xStr = xStr & ",[文字列入力値5] = '" & Request("hidStrInput5_" & xIdx) & "'"
-				xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ1] = " & cfNullToDefault(Request("hidStrFormat1_" & xIdx),NULL)
-				xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ2] = " & cfNullToDefault(Request("hidStrFormat2_" & xIdx),NULL)
-				xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ3] = " & cfNullToDefault(Request("hidStrFormat3_" & xIdx),NULL)
-				xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ4] = " & cfNullToDefault(Request("hidStrFormat4_" & xIdx),NULL)
-				xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ5] = " & cfNullToDefault(Request("hidStrFormat5_" & xIdx),NULL)
-				xStr = xStr & " WHERE [SESSIONID] = '" & apstrSessionId & "'"
-				xStr = xStr & "   AND [作成日時] = '" & apstrCreateDate & "'"
-				xStr = xStr & "   AND [サーバー名] = '" & apstrServerName & "'"
-				xStr = xStr & "   AND [企業CD] = " & Request("hidKigyoCd")
-				xStr = xStr & "   AND [ﾊﾟﾀｰﾝCD] = " & Request("hidPatternCd")
-				xStr = xStr & "   AND [項目CD] = " & Request("hidColCd_" & xIdx)
-				Call asOutputDebugModeSqlLogTxt("afUpdateWorkPatternDetailList(pattern_Control.asp)", xStr)
-				
-				'UPDATE実行
-				objConn.execute xStr, xRecCnt
-				
-				If err<>0 Then
-					'DBエラー発生時
-					apstrMessage = MSG_ERR001
-					apstrDetail = "afUpdateWorkPatternDetailList(pattern_Control.asp):" & err.Description & "【SQL】" & xStr
-					Call asErrorLogTxt(apstrDetail)
-					Exit Function
-				End If
-			End If
-		Next
-	End If
-	
-	If CLng(Request("hidAddCount")) > 0 Then
-		For xIdx = 0 To CLng(Request("hidAddCount")) - 1
-			xViewColName = Request("hidAddViewColName_" & xIdx)
-			If Not(IsEmpty(xViewColName)) And Not(IsNull(xViewColName)) Then
-				xColType = cfNullToZero(Request("hidAddColType_" & xIdx))
+                xConvertKbn = cfCheckNullToDefault(Request("selConvertKbn_" & xIdx), "'" & Request("selConvertKbn_" & xIdx) & "'", "NULL")
+                xIsHeaderData = cfNullToDefault(Request("hidIsHeaderData_" & xIdx), 0)
+                xColFixType = cfNullToDefault(Request("selColFixType_" & xIdx), cfNullToDefault(Request("hidColFixType_" & xIdx),"NULL"))
+                xColFixValue = cfIIf(xColFixType = "NULL", "''", "'" & Request("txtColFixValue_" & xIdx) & "'")
+                xHasuFlg = cfNullToDefault(Request("hidHasuDispKbn_" & xIdx),0)
+                xHasuKeta = cfNullToDefault(Request("selHasuKetasu_" & xIdx),0)
+                xHasuKbn = cfNullToDefault(Request("selHasuShoriKbn_" & xIdx),0)
+                xSortJun = cfNullToZero(Request("txtSortJun_" & xIdx))
+                xSortKbn = cfNullToZero(Request("selSortKbn_" & xIdx))
+                xGyoStartNum = cfNullToDefault(Request("txtGyoStartNum_" & xIdx),"NULL")
+                xGyoStep = cfNullToDefault(Request("txtGyoAddStep_" & xIdx),"NULL")
+                'SQL文
+                xStr = "UPDATE [WM_会計連携DLﾊﾟﾀｰﾝ詳細] SET"
+                xStr = xStr & " [wk項目順] = " & xSortOrder
+                xStr = xStr & ",[ﾍｯﾀﾞ項目名] = " & xHeadColName
+                xStr = xStr & ",[項目型] = " & xColType
+                xStr = xStr & ",[固定出力内容] = " & xColFixValue
+                xStr = xStr & ",[出力桁数] = " & cfNullToZero(Request("txtColLength_" & xIdx))
+                xStr = xStr & ",[出力小数点桁数] = " & cfNullToZero(Request("txtColScale_" & xIdx))
+                xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ] = " & cfNullToZero(Request("selColFormat_" & xIdx))
+                xStr = xStr & ",[変換区分] = " & xConvertKbn
+                xStr = xStr & ",[集計対象] = " & cfNullToDefault(Request("chkIsSummary_" & xIdx), 0)
+                xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ区分] = " & xIsHeaderData
+                xStr = xStr & ",[固定出力区分] = " & xColFixType
+                xStr = xStr & ",[端数処理表示ﾌﾗｸﾞ] = " & xHasuFlg
+                xStr = xStr & ",[端数処理桁数] = " & xHasuKeta
+                xStr = xStr & ",[端数処理区分] = " & xHasuKbn
+                xStr = xStr & ",[ｿｰﾄ優先順] = " & xSortJun
+                xStr = xStr & ",[ｿｰﾄ方法] = " & xSortKbn
+                xStr = xStr & ",[行番号開始番号] = " & xGyoStartNum
+                xStr = xStr & ",[行番号加算ステップ] = " & xGyoStep
+                xStr = xStr & ",[計算View項目名1] = '" & Request("hidCalcName1_" & xIdx) & "'"
+                xStr = xStr & ",[計算View項目名2] = '" & Request("hidCalcName2_" & xIdx) & "'"
+                xStr = xStr & ",[計算View項目名3] = '" & Request("hidCalcName3_" & xIdx) & "'"
+                xStr = xStr & ",[計算View項目名4] = '" & Request("hidCalcName4_" & xIdx) & "'"
+                xStr = xStr & ",[計算View項目名5] = '" & Request("hidCalcName5_" & xIdx) & "'"
+                xStr = xStr & ",[計算演算子1] = " & cfNullToDefault(Request("hidOperater1_" & xIdx),NULL)
+                xStr = xStr & ",[計算演算子2] = " & cfNullToDefault(Request("hidOperater2_" & xIdx),NULL)
+                xStr = xStr & ",[計算演算子3] = " & cfNullToDefault(Request("hidOperater3_" & xIdx),NULL)
+                xStr = xStr & ",[計算演算子4] = " & cfNullToDefault(Request("hidOperater4_" & xIdx),NULL)
+                xStr = xStr & ",[左括弧1] = " & cfNullToDefault(Request("hidLeftKakko1_" & xIdx),NULL)
+                xStr = xStr & ",[左括弧2] = " & cfNullToDefault(Request("hidLeftKakko2_" & xIdx),NULL)
+                xStr = xStr & ",[左括弧3] = " & cfNullToDefault(Request("hidLeftKakko3_" & xIdx),NULL)
+                xStr = xStr & ",[左括弧4] = " & cfNullToDefault(Request("hidLeftKakko4_" & xIdx),NULL)
+                xStr = xStr & ",[右括弧2] = " & cfNullToDefault(Request("hidRightKakko2_" & xIdx),NULL)
+                xStr = xStr & ",[右括弧3] = " & cfNullToDefault(Request("hidRightKakko3_" & xIdx),NULL)
+                xStr = xStr & ",[右括弧4] = " & cfNullToDefault(Request("hidRightKakko4_" & xIdx),NULL)
+                xStr = xStr & ",[右括弧5] = " & cfNullToDefault(Request("hidRightKakko5_" & xIdx),NULL)
+                xStr = xStr & ",[計算入力値1] = " & cfNullToDefault(Request("hidCalcInput1_" & xIdx),NULL)
+                xStr = xStr & ",[計算入力値2] = " & cfNullToDefault(Request("hidCalcInput2_" & xIdx),NULL)
+                xStr = xStr & ",[計算入力値3] = " & cfNullToDefault(Request("hidCalcInput3_" & xIdx),NULL)
+                xStr = xStr & ",[計算入力値4] = " & cfNullToDefault(Request("hidCalcInput4_" & xIdx),NULL)
+                xStr = xStr & ",[計算入力値5] = " & cfNullToDefault(Request("hidCalcInput5_" & xIdx),NULL)
+                xStr = xStr & ",[計算式] = '" & Request("hidFormula_" & xIdx) & "'"
+                xStr = xStr & ",[文字列View項目名1] = '" & Request("hidStrName1_" & xIdx) & "'"
+                xStr = xStr & ",[文字列View項目名2] = '" & Request("hidStrName2_" & xIdx) & "'"
+                xStr = xStr & ",[文字列View項目名3] = '" & Request("hidStrName3_" & xIdx) & "'"
+                xStr = xStr & ",[文字列View項目名4] = '" & Request("hidStrName4_" & xIdx) & "'"
+                xStr = xStr & ",[文字列View項目名5] = '" & Request("hidStrName5_" & xIdx) & "'"
+                xStr = xStr & ",[文字列入力値1] = '" & Request("hidStrInput1_" & xIdx) & "'"
+                xStr = xStr & ",[文字列入力値2] = '" & Request("hidStrInput2_" & xIdx) & "'"
+                xStr = xStr & ",[文字列入力値3] = '" & Request("hidStrInput3_" & xIdx) & "'"
+                xStr = xStr & ",[文字列入力値4] = '" & Request("hidStrInput4_" & xIdx) & "'"
+                xStr = xStr & ",[文字列入力値5] = '" & Request("hidStrInput5_" & xIdx) & "'"
+                xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ1] = " & cfNullToDefault(Request("hidStrFormat1_" & xIdx),NULL)
+                xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ2] = " & cfNullToDefault(Request("hidStrFormat2_" & xIdx),NULL)
+                xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ3] = " & cfNullToDefault(Request("hidStrFormat3_" & xIdx),NULL)
+                xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ4] = " & cfNullToDefault(Request("hidStrFormat4_" & xIdx),NULL)
+                xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ5] = " & cfNullToDefault(Request("hidStrFormat5_" & xIdx),NULL)
+                xStr = xStr & ",[振込指定区分] = " & cfNullToZero(Request("selFurikomiShiteiKbn_" & xIdx))
+                xStr = xStr & " WHERE [SESSIONID] = '" & apstrSessionId & "'"
+                xStr = xStr & "   AND [作成日時] = '" & apstrCreateDate & "'"
+                xStr = xStr & "   AND [サーバー名] = '" & apstrServerName & "'"
+                xStr = xStr & "   AND [企業CD] = " & Request("hidKigyoCd")
+                xStr = xStr & "   AND [ﾊﾟﾀｰﾝCD] = " & Request("hidPatternCd")
+                xStr = xStr & "   AND [項目CD] = " & Request("hidColCd_" & xIdx)
+                Call asOutputDebugModeSqlLogTxt("afUpdateWorkPatternDetailList(pattern_Control.asp)", xStr)
+                
+                'UPDATE実行
+                objConn.execute xStr, xRecCnt
+                
+                If err<>0 Then
+                    'DBエラー発生時
+                    apstrMessage = MSG_ERR001
+                    apstrDetail = "afUpdateWorkPatternDetailList(pattern_Control.asp):" & err.Description & "【SQL】" & xStr
+                    Call asErrorLogTxt(apstrDetail)
+                    Exit Function
+                End If
+            End If
+        Next
+    End If
+    
+    If CLng(Request("hidAddCount")) > 0 Then
+        For xIdx = 0 To CLng(Request("hidAddCount")) - 1
+            xViewColName = Request("hidAddViewColName_" & xIdx)
+            If Not(IsEmpty(xViewColName)) And Not(IsNull(xViewColName)) Then
+                xColType = cfNullToZero(Request("hidAddColType_" & xIdx))
 
-				xColFormatTarget = cfNullToZero(Request("hidAddFormatTarget_" & xIdx))
-				xIsHeaderData = cfNullToDefault(Request("hidAddIsHeaderData_" & xIdx), 0)
-				xColFixType = cfNullToDefault(Request("hidAddColFixType_" & xIdx),"NULL")
-				xColFixValue = cfIIf(xColFixType="NULL", "''", "''")
-				xHasuFlg = cfNullToDefault(Request("hidHasuDispKbn_" & xIdx),0)
-				xHasuKeta = cfNullToDefault(Request("txtHasuKetasu_" & xIdx),0)
-				xHasuKbn = cfNullToDefault(Request("txtHasuShoriKbn_" & xIdx),0)
-				xSortJun = cfNullToDefault(Request("txtSortJun_" & xIdx),"NULL")
-				xSortKbn = cfNullToDefault(Request("selSortKbn_" & xIdx),"NULL")
-				xGyoStartNum = cfNullToDefault(Request("txtGyoStepNum_" & xIdx),0)
-				xGyoStep = cfNullToDefault(Request("txtGyoAddStep_" & xIdx),0)
-				If IsNumeric(Request("txtAddOrder_" & xIdx)) Then
-					xSortOrder = Request("txtAddOrder_" & xIdx)
-				Else
-					xSortOrder = 999
-				End If
-				
-				'SQL文
-				xStr = "INSERT INTO [WM_会計連携DLﾊﾟﾀｰﾝ詳細]"
-				xStr = xStr & "([SESSIONID]"
-				xStr = xStr & ",[作成日時]"
-				xStr = xStr & ",[サーバー名]"
-				xStr = xStr & ",[企業CD]"
-				xStr = xStr & ",[ﾊﾟﾀｰﾝCD]"
-				xStr = xStr & ",[項目CD]"
-				xStr = xStr & ",[wk項目順]"
-				xStr = xStr & ",[ﾍｯﾀﾞ項目名]"
-				xStr = xStr & ",[対象View項目名]"
-				xStr = xStr & ",[項目型]"
-				xStr = xStr & ",[固定出力内容]"
-				xStr = xStr & ",[出力桁数]"
-				xStr = xStr & ",[出力小数点桁数]"
-				xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ]"
-				xStr = xStr & ",[変換区分]"
-				xStr = xStr & ",[集計対象]"
-				xStr = xStr & ",[ﾌｫｰﾏｯﾄ対象]"
-				xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ区分]"
-				xStr = xStr & ",[固定出力区分]"
-				xStr = xStr & ",[ｿｰﾄ優先順]"
-				xStr = xStr & ",[ｿｰﾄ方法]"
-				xStr = xStr & ")"
-				xStr = xStr & "VALUES"
-				xStr = xStr & "('" & apstrSessionId & "'"	'<SESSIONID, varchar(20),>
-				xStr = xStr & ",'" & apstrCreateDate & "'"	'<作成日時, varchar(19),>
-				xStr = xStr & ",'" & apstrServerName & "'"	'<サーバー名, varchar(20)>
-				xStr = xStr & "," & Request("hidKigyoCd")	'<企業CD, numeric(8,0),>
-				xStr = xStr & "," & Request("hidPatternCd")	'<ﾊﾟﾀｰﾝCD, numeric(4,0),>
-				xStr = xStr & "," & (-1 - xIdx)				'<項目CD, numeric(3,0),>
-				xStr = xStr & "," & xSortOrder				'<wk項目順, numeric(6,2),>
-				xStr = xStr & ",NULL"						'<ﾍｯﾀﾞ項目名, varchar(30),>
-				xStr = xStr & ",'" & xViewColName & "'"		'<対象View項目名, varchar(30),>
-				xStr = xStr & "," & xColType				'<項目型, numeric(1,0),>
-				xStr = xStr & "," & xColFixValue			'<固定出力内容, varchar(30),>
-				xStr = xStr & ",0"							'<出力桁数, numeric(4,0),>
-				xStr = xStr & ",0"							'<出力小数点桁数, numeric(1,0),>
-				xStr = xStr & ",0"							'<出力ﾌｫｰﾏｯﾄ, numeric(2,0),>
-				xStr = xStr & ",NULL"						'<変換区分, varchar(4),>
-				xStr = xStr & ",0"							'<集計対象, numeric(1,0),>
-				xStr = xStr & "," & xColFormatTarget		'<ﾌｫｰﾏｯﾄ対象, numeric(1,0),>
-				xStr = xStr & "," & xIsHeaderData			'<ﾍｯﾀﾞﾃﾞｰﾀ区分, numeric(1,0),>
-				xStr = xStr & "," & xColFixType				'<固定出力区分, numeric(2,0),>
-				xStr = xStr & ",0"							'<ｿｰﾄ優先順, numeric(3,0),>
-				xStr = xStr & ",0"							'<ｿｰﾄ方法, numeric(1,0),>
-				xStr = xStr & ")"
-				Call asOutputDebugModeSqlLogTxt("afUpdateWorkPatternDetailList(pattern_Control.asp)", xStr)
-				
-				'INSERT実行
-				objConn.execute xStr, xRecCnt
-				
-				If err<>0 Then
-					'DBエラー発生時
-					apstrMessage = MSG_ERR001
-					apstrDetail = "afUpdateWorkPatternDetailList(pattern_Control.asp):" & err.Description & "【SQL】" & xStr
-					Call asErrorLogTxt(apstrDetail)
-					Exit Function
-				End If
-			End If
-		Next
-	End If
-	
-	'ソートする
-	'SQL文
-	xStr = "UPDATE [WM_会計連携DLﾊﾟﾀｰﾝ詳細] SET"
-	xStr = xStr & " [項目CD] = TMP.項目順"
-	xStr = xStr & ",[wk項目順] = TMP.ﾍｯﾀﾞ項目順"
-	xStr = xStr & " FROM"
-	xStr = xStr & " ("
-	xStr = xStr & "SELECT"
-	xStr = xStr & " RANK() OVER (PARTITION BY [ﾍｯﾀﾞﾃﾞｰﾀ区分] ORDER BY [ﾍｯﾀﾞﾃﾞｰﾀ区分] DESC,[wk項目順],[対象View項目名],[項目CD]) ﾍｯﾀﾞ項目順"
-	xStr = xStr & ",RANK() OVER (ORDER BY [ﾍｯﾀﾞﾃﾞｰﾀ区分] DESC,[wk項目順],[対象View項目名],[項目CD]) 項目順"
-	xStr = xStr & ",[SESSIONID]"
-	xStr = xStr & ",[作成日時]"
-	xStr = xStr & ",[企業CD]"
-	xStr = xStr & ",[ﾊﾟﾀｰﾝCD]"
-	xStr = xStr & ",[項目CD]"
-	xStr = xStr & ",[wk項目順]"
-	xStr = xStr & ",[サーバー名]"
-	xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ区分]"
-	xStr = xStr & " FROM [WM_会計連携DLﾊﾟﾀｰﾝ詳細]"
-	xStr = xStr & " WHERE [SESSIONID] = '" & apstrSessionId & "'"
-	xStr = xStr & " AND [作成日時] = '" & apstrCreateDate & "'"
-	xStr = xStr & " AND [サーバー名] = '" & apstrServerName & "'"
-	xStr = xStr & " AND [企業CD] = " & Request("hidKigyoCd")
-	xStr = xStr & " AND [ﾊﾟﾀｰﾝCD] = " & Request("hidPatternCd")
-	xStr = xStr & ") AS TMP"
-	xStr = xStr & " WHERE [WM_会計連携DLﾊﾟﾀｰﾝ詳細].[SESSIONID] = TMP.[SESSIONID]"
-	xStr = xStr & " AND [WM_会計連携DLﾊﾟﾀｰﾝ詳細].[作成日時] = TMP.[作成日時]"
-	xStr = xStr & " AND [WM_会計連携DLﾊﾟﾀｰﾝ詳細].[企業CD] = TMP.[企業CD]"
-	xStr = xStr & " AND [WM_会計連携DLﾊﾟﾀｰﾝ詳細].[ﾊﾟﾀｰﾝCD] = TMP.[ﾊﾟﾀｰﾝCD]"
-	xStr = xStr & " AND [WM_会計連携DLﾊﾟﾀｰﾝ詳細].[項目CD] = TMP.[項目CD]"
-	xStr = xStr & " AND [WM_会計連携DLﾊﾟﾀｰﾝ詳細].[wk項目順] = TMP.[wk項目順]"
-	xStr = xStr & " AND [WM_会計連携DLﾊﾟﾀｰﾝ詳細].[サーバー名] = TMP.[サーバー名]"
-	xStr = xStr & " AND [WM_会計連携DLﾊﾟﾀｰﾝ詳細].[ﾍｯﾀﾞﾃﾞｰﾀ区分] = TMP.[ﾍｯﾀﾞﾃﾞｰﾀ区分] "
-	Call asOutputDebugModeSqlLogTxt("afUpdateWorkPatternDetailList(pattern_Control.asp)", xStr)
-	
-	'UPDATE実行
-	objConn.execute xStr, xRecCnt
-	
-	If err<>0 Then
-		'DBエラー発生時
-		apstrMessage = MSG_ERR001
-		apstrDetail = "afUpdateWorkPatternDetailList(pattern_Control.asp):" & err.Description & "【SQL】" & xStr
-		Call asErrorLogTxt(apstrDetail)
-		Exit Function
-	End If
-	
-	afUpdateWorkPatternDetailList = True
-	
+                xColFormatTarget = cfNullToZero(Request("hidAddFormatTarget_" & xIdx))
+                xIsHeaderData = cfNullToDefault(Request("hidAddIsHeaderData_" & xIdx), 0)
+                xColFixType = cfNullToDefault(Request("hidAddColFixType_" & xIdx),"NULL")
+                xColFixValue = cfIIf(xColFixType="NULL", "''", "''")
+                xHasuFlg = cfNullToDefault(Request("hidHasuDispKbn_" & xIdx),0)
+                xHasuKeta = cfNullToDefault(Request("txtHasuKetasu_" & xIdx),0)
+                xHasuKbn = cfNullToDefault(Request("txtHasuShoriKbn_" & xIdx),0)
+                xSortJun = cfNullToDefault(Request("txtSortJun_" & xIdx),"NULL")
+                xSortKbn = cfNullToDefault(Request("selSortKbn_" & xIdx),"NULL")
+                xGyoStartNum = cfNullToDefault(Request("txtGyoStepNum_" & xIdx),0)
+                xGyoStep = cfNullToDefault(Request("txtGyoAddStep_" & xIdx),0)
+                xFurikomiShiteiKbn = cfNullToZero(Request("selFurikomiShiteiKbn_" & xIdx))
+                If IsNumeric(Request("txtAddOrder_" & xIdx)) Then
+                    xSortOrder = Request("txtAddOrder_" & xIdx)
+                Else
+                    xSortOrder = 999
+                End If
+                
+                'SQL文
+                xStr = "INSERT INTO [WM_会計連携DLﾊﾟﾀｰﾝ詳細]"
+                xStr = xStr & "([SESSIONID]"
+                xStr = xStr & ",[作成日時]"
+                xStr = xStr & ",[サーバー名]"
+                xStr = xStr & ",[企業CD]"
+                xStr = xStr & ",[ﾊﾟﾀｰﾝCD]"
+                xStr = xStr & ",[項目CD]"
+                xStr = xStr & ",[wk項目順]"
+                xStr = xStr & ",[ﾍｯﾀﾞ項目名]"
+                xStr = xStr & ",[対象View項目名]"
+                xStr = xStr & ",[項目型]"
+                xStr = xStr & ",[固定出力内容]"
+                xStr = xStr & ",[出力桁数]"
+                xStr = xStr & ",[出力小数点桁数]"
+                xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ]"
+                xStr = xStr & ",[変換区分]"
+                xStr = xStr & ",[集計対象]"
+                xStr = xStr & ",[ﾌｫｰﾏｯﾄ対象]"
+                xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ区分]"
+                xStr = xStr & ",[固定出力区分]"
+                xStr = xStr & ",[ｿｰﾄ優先順]"
+                xStr = xStr & ",[ｿｰﾄ方法]"
+                xStr = xStr & ",[振込指定区分]"
+                xStr = xStr & ")"
+                xStr = xStr & "VALUES"
+                xStr = xStr & "('" & apstrSessionId & "'"   '<SESSIONID, varchar(20),>
+                xStr = xStr & ",'" & apstrCreateDate & "'"  '<作成日時, varchar(19),>
+                xStr = xStr & ",'" & apstrServerName & "'"  '<サーバー名, varchar(20)>
+                xStr = xStr & "," & Request("hidKigyoCd")   '<企業CD, numeric(8,0),>
+                xStr = xStr & "," & Request("hidPatternCd") '<ﾊﾟﾀｰﾝCD, numeric(4,0),>
+                xStr = xStr & "," & (-1 - xIdx)             '<項目CD, numeric(3,0),>
+                xStr = xStr & "," & xSortOrder              '<wk項目順, numeric(6,2),>
+                xStr = xStr & ",NULL"                       '<ﾍｯﾀﾞ項目名, varchar(30),>
+                xStr = xStr & ",'" & xViewColName & "'"     '<対象View項目名, varchar(30),>
+                xStr = xStr & "," & xColType                '<項目型, numeric(1,0),>
+                xStr = xStr & "," & xColFixValue            '<固定出力内容, varchar(30),>
+                xStr = xStr & ",0"                          '<出力桁数, numeric(4,0),>
+                xStr = xStr & ",0"                          '<出力小数点桁数, numeric(1,0),>
+                xStr = xStr & ",0"                          '<出力ﾌｫｰﾏｯﾄ, numeric(2,0),>
+                xStr = xStr & ",NULL"                       '<変換区分, varchar(4),>
+                xStr = xStr & ",0"                          '<集計対象, numeric(1,0),>
+                xStr = xStr & "," & xColFormatTarget        '<ﾌｫｰﾏｯﾄ対象, numeric(1,0),>
+                xStr = xStr & "," & xIsHeaderData           '<ﾍｯﾀﾞﾃﾞｰﾀ区分, numeric(1,0),>
+                xStr = xStr & "," & xColFixType             '<固定出力区分, numeric(2,0),>
+                xStr = xStr & ",0"                          '<ｿｰﾄ優先順, numeric(3,0),>
+                xStr = xStr & ",0"                          '<ｿｰﾄ方法, numeric(1,0),>
+                xStr = xStr & "," & xFurikomiShiteiKbn      '<振込指定区分, numeric(1,0),>
+                xStr = xStr & ")"
+                Call asOutputDebugModeSqlLogTxt("afUpdateWorkPatternDetailList(pattern_Control.asp)", xStr)
+                
+                'INSERT実行
+                objConn.execute xStr, xRecCnt
+                
+                If err<>0 Then
+                    'DBエラー発生時
+                    apstrMessage = MSG_ERR001
+                    apstrDetail = "afUpdateWorkPatternDetailList(pattern_Control.asp):" & err.Description & "【SQL】" & xStr
+                    Call asErrorLogTxt(apstrDetail)
+                    Exit Function
+                End If
+            End If
+        Next
+    End If
+    
+    'ソートする
+    'SQL文
+    xStr = "UPDATE [WM_会計連携DLﾊﾟﾀｰﾝ詳細] SET"
+    xStr = xStr & " [項目CD] = TMP.項目順"
+    xStr = xStr & ",[wk項目順] = TMP.ﾍｯﾀﾞ項目順"
+    xStr = xStr & " FROM"
+    xStr = xStr & " ("
+    xStr = xStr & "SELECT"
+    xStr = xStr & " RANK() OVER (PARTITION BY [ﾍｯﾀﾞﾃﾞｰﾀ区分] ORDER BY [ﾍｯﾀﾞﾃﾞｰﾀ区分] DESC,[wk項目順],[対象View項目名],[項目CD]) ﾍｯﾀﾞ項目順"
+    xStr = xStr & ",RANK() OVER (ORDER BY [ﾍｯﾀﾞﾃﾞｰﾀ区分] DESC,[wk項目順],[対象View項目名],[項目CD]) 項目順"
+    xStr = xStr & ",[SESSIONID]"
+    xStr = xStr & ",[作成日時]"
+    xStr = xStr & ",[企業CD]"
+    xStr = xStr & ",[ﾊﾟﾀｰﾝCD]"
+    xStr = xStr & ",[項目CD]"
+    xStr = xStr & ",[wk項目順]"
+    xStr = xStr & ",[サーバー名]"
+    xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ区分]"
+    xStr = xStr & " FROM [WM_会計連携DLﾊﾟﾀｰﾝ詳細]"
+    xStr = xStr & " WHERE [SESSIONID] = '" & apstrSessionId & "'"
+    xStr = xStr & " AND [作成日時] = '" & apstrCreateDate & "'"
+    xStr = xStr & " AND [サーバー名] = '" & apstrServerName & "'"
+    xStr = xStr & " AND [企業CD] = " & Request("hidKigyoCd")
+    xStr = xStr & " AND [ﾊﾟﾀｰﾝCD] = " & Request("hidPatternCd")
+    xStr = xStr & ") AS TMP"
+    xStr = xStr & " WHERE [WM_会計連携DLﾊﾟﾀｰﾝ詳細].[SESSIONID] = TMP.[SESSIONID]"
+    xStr = xStr & " AND [WM_会計連携DLﾊﾟﾀｰﾝ詳細].[作成日時] = TMP.[作成日時]"
+    xStr = xStr & " AND [WM_会計連携DLﾊﾟﾀｰﾝ詳細].[企業CD] = TMP.[企業CD]"
+    xStr = xStr & " AND [WM_会計連携DLﾊﾟﾀｰﾝ詳細].[ﾊﾟﾀｰﾝCD] = TMP.[ﾊﾟﾀｰﾝCD]"
+    xStr = xStr & " AND [WM_会計連携DLﾊﾟﾀｰﾝ詳細].[項目CD] = TMP.[項目CD]"
+    xStr = xStr & " AND [WM_会計連携DLﾊﾟﾀｰﾝ詳細].[wk項目順] = TMP.[wk項目順]"
+    xStr = xStr & " AND [WM_会計連携DLﾊﾟﾀｰﾝ詳細].[サーバー名] = TMP.[サーバー名]"
+    xStr = xStr & " AND [WM_会計連携DLﾊﾟﾀｰﾝ詳細].[ﾍｯﾀﾞﾃﾞｰﾀ区分] = TMP.[ﾍｯﾀﾞﾃﾞｰﾀ区分] "
+    Call asOutputDebugModeSqlLogTxt("afUpdateWorkPatternDetailList(pattern_Control.asp)", xStr)
+    
+    'UPDATE実行
+    objConn.execute xStr, xRecCnt
+    
+    If err<>0 Then
+        'DBエラー発生時
+        apstrMessage = MSG_ERR001
+        apstrDetail = "afUpdateWorkPatternDetailList(pattern_Control.asp):" & err.Description & "【SQL】" & xStr
+        Call asErrorLogTxt(apstrDetail)
+        Exit Function
+    End If
+    
+    afUpdateWorkPatternDetailList = True
+    
 End Function
 
 
@@ -2207,144 +2215,146 @@ On Error Resume Next
 	xParameterList.Clear()
 
 
-	'M_会計連携DLﾊﾟﾀｰﾝ詳細
-	xStr = "INSERT INTO [M_会計連携DLﾊﾟﾀｰﾝ詳細]"
-	xStr = xStr & "("
-	xStr = xStr & "[企業CD]"
-	xStr = xStr & ",[ﾊﾟﾀｰﾝCD]"
-	xStr = xStr & ",[項目CD]"
-	xStr = xStr & ",[ﾍｯﾀﾞ項目名]"
-	xStr = xStr & ",[対象View項目名]"
-	xStr = xStr & ",[項目型]"
-	xStr = xStr & ",[固定出力内容]"
-	xStr = xStr & ",[出力桁数]"
-	xStr = xStr & ",[出力小数点桁数]"
-	xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ]"
-	xStr = xStr & ",[変換区分]"
-	xStr = xStr & ",[集計対象]"
-	xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ区分]"
-	xStr = xStr & ",[固定出力区分]"
-	xStr = xStr & ",[端数処理表示ﾌﾗｸﾞ]"
-	xStr = xStr & ",[端数処理桁数]"
-	xStr = xStr & ",[端数処理区分]"
-	xStr = xStr & ",[ｿｰﾄ優先順]"
-	xStr = xStr & ",[ｿｰﾄ方法]"
-	xStr = xStr & ",[計算View項目名1]"
-	xStr = xStr & ",[計算View項目名2]"
-	xStr = xStr & ",[計算View項目名3]"
-	xStr = xStr & ",[計算View項目名4]"
-	xStr = xStr & ",[計算View項目名5]"
-	xStr = xStr & ",[計算演算子1]"
-	xStr = xStr & ",[計算演算子2]"
-	xStr = xStr & ",[計算演算子3]"
-	xStr = xStr & ",[計算演算子4]"
-	xStr = xStr & ",[左括弧1]"
-	xStr = xStr & ",[左括弧2]"
-	xStr = xStr & ",[左括弧3]"
-	xStr = xStr & ",[左括弧4]"
-	xStr = xStr & ",[右括弧2]"
-	xStr = xStr & ",[右括弧3]"
-	xStr = xStr & ",[右括弧4]"
-	xStr = xStr & ",[右括弧5]"
-	xStr = xStr & ",[計算入力値1]"
-	xStr = xStr & ",[計算入力値2]"
-	xStr = xStr & ",[計算入力値3]"
-	xStr = xStr & ",[計算入力値4]"
-	xStr = xStr & ",[計算入力値5]"
-	xStr = xStr & ",[計算式]"
-	xStr = xStr & ",[文字列View項目名1]"
-	xStr = xStr & ",[文字列View項目名2]"
-	xStr = xStr & ",[文字列View項目名3]"
-	xStr = xStr & ",[文字列View項目名4]"
-	xStr = xStr & ",[文字列View項目名5]"
-	xStr = xStr & ",[文字列入力値1]"
-	xStr = xStr & ",[文字列入力値2]"
-	xStr = xStr & ",[文字列入力値3]"
-	xStr = xStr & ",[文字列入力値4]"
-	xStr = xStr & ",[文字列入力値5]"
-	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ1]"
-	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ2]"
-	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ3]"
-	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ4]"
-	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ5]"
-	xStr = xStr & ",[行番号開始番号]"
-	xStr = xStr & ",[行番号加算ステップ]"
-	xStr = xStr & ",[ﾕｰｻﾞID]"
-	xStr = xStr & ",[更新日付]"
-	xStr = xStr & ")"
-	xStr = xStr & "SELECT"
-	xStr = xStr & " " & Session("WK_ComCd")
-	xStr = xStr & "," & vPatternCd
-	xStr = xStr & ",[項目CD]"
-	xStr = xStr & ",[ﾍｯﾀﾞ項目名]"
-	xStr = xStr & ",[対象View項目名]"
-	xStr = xStr & ",[項目型]"
-	xStr = xStr & ",[固定出力内容]"
-	xStr = xStr & ",[出力桁数]"
-	xStr = xStr & ",[出力小数点桁数]"
-	xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ]"
-	xStr = xStr & ",[変換区分]"
-	xStr = xStr & ",[集計対象]"
-	xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ区分]"
-	xStr = xStr & ",[固定出力区分]"
-	xStr = xStr & ",[端数処理表示ﾌﾗｸﾞ]"
-	xStr = xStr & ",[端数処理桁数]"
-	xStr = xStr & ",[端数処理区分]"
-	xStr = xStr & ",[ｿｰﾄ優先順]"
-	xStr = xStr & ",[ｿｰﾄ方法]"
-	xStr = xStr & ",[計算View項目名1]"
-	xStr = xStr & ",[計算View項目名2]"
-	xStr = xStr & ",[計算View項目名3]"
-	xStr = xStr & ",[計算View項目名4]"
-	xStr = xStr & ",[計算View項目名5]"
-	xStr = xStr & ",[計算演算子1]"
-	xStr = xStr & ",[計算演算子2]"
-	xStr = xStr & ",[計算演算子3]"
-	xStr = xStr & ",[計算演算子4]"
-	xStr = xStr & ",[左括弧1]"
-	xStr = xStr & ",[左括弧2]"
-	xStr = xStr & ",[左括弧3]"
-	xStr = xStr & ",[左括弧4]"
-	xStr = xStr & ",[右括弧2]"
-	xStr = xStr & ",[右括弧3]"
-	xStr = xStr & ",[右括弧4]"
-	xStr = xStr & ",[右括弧5]"
-	xStr = xStr & ",[計算入力値1]"
-	xStr = xStr & ",[計算入力値2]"
-	xStr = xStr & ",[計算入力値3]"
-	xStr = xStr & ",[計算入力値4]"
-	xStr = xStr & ",[計算入力値5]"
-	xStr = xStr & ",[計算式]"
-	xStr = xStr & ",[文字列View項目名1]"
-	xStr = xStr & ",[文字列View項目名2]"
-	xStr = xStr & ",[文字列View項目名3]"
-	xStr = xStr & ",[文字列View項目名4]"
-	xStr = xStr & ",[文字列View項目名5]"
-	xStr = xStr & ",[文字列入力値1]"
-	xStr = xStr & ",[文字列入力値2]"
-	xStr = xStr & ",[文字列入力値3]"
-	xStr = xStr & ",[文字列入力値4]"
-	xStr = xStr & ",[文字列入力値5]"
-	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ1]"
-	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ2]"
-	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ3]"
-	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ4]"
-	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ5]"
-	xStr = xStr & ",[行番号開始番号]"
-	xStr = xStr & ",[行番号加算ステップ]"
-	xStr = xStr & ",'" & SESSION("LogonID") & "'"
-	xStr = xStr & ",'" & xCreateDate & "'"
-	xStr = xStr & " FROM"
-	xStr = xStr & " [WM_会計連携DLﾊﾟﾀｰﾝ詳細]"
-	xStr = xStr & " WHERE [SESSIONID] = '" & apstrSessionId & "'"
-	xStr = xStr & "   AND [作成日時] = '" & apstrCreateDate & "'"
-	xStr = xStr & "	  AND [サーバー名] = '" & apstrServerName & "'"
+    'M_会計連携DLﾊﾟﾀｰﾝ詳細
+    xStr = "INSERT INTO [M_会計連携DLﾊﾟﾀｰﾝ詳細]"
+    xStr = xStr & "("
+    xStr = xStr & "[企業CD]"
+    xStr = xStr & ",[ﾊﾟﾀｰﾝCD]"
+    xStr = xStr & ",[項目CD]"
+    xStr = xStr & ",[ﾍｯﾀﾞ項目名]"
+    xStr = xStr & ",[対象View項目名]"
+    xStr = xStr & ",[項目型]"
+    xStr = xStr & ",[固定出力内容]"
+    xStr = xStr & ",[出力桁数]"
+    xStr = xStr & ",[出力小数点桁数]"
+    xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ]"
+    xStr = xStr & ",[変換区分]"
+    xStr = xStr & ",[集計対象]"
+    xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ区分]"
+    xStr = xStr & ",[固定出力区分]"
+    xStr = xStr & ",[端数処理表示ﾌﾗｸﾞ]"
+    xStr = xStr & ",[端数処理桁数]"
+    xStr = xStr & ",[端数処理区分]"
+    xStr = xStr & ",[ｿｰﾄ優先順]"
+    xStr = xStr & ",[ｿｰﾄ方法]"
+    xStr = xStr & ",[計算View項目名1]"
+    xStr = xStr & ",[計算View項目名2]"
+    xStr = xStr & ",[計算View項目名3]"
+    xStr = xStr & ",[計算View項目名4]"
+    xStr = xStr & ",[計算View項目名5]"
+    xStr = xStr & ",[計算演算子1]"
+    xStr = xStr & ",[計算演算子2]"
+    xStr = xStr & ",[計算演算子3]"
+    xStr = xStr & ",[計算演算子4]"
+    xStr = xStr & ",[左括弧1]"
+    xStr = xStr & ",[左括弧2]"
+    xStr = xStr & ",[左括弧3]"
+    xStr = xStr & ",[左括弧4]"
+    xStr = xStr & ",[右括弧2]"
+    xStr = xStr & ",[右括弧3]"
+    xStr = xStr & ",[右括弧4]"
+    xStr = xStr & ",[右括弧5]"
+    xStr = xStr & ",[計算入力値1]"
+    xStr = xStr & ",[計算入力値2]"
+    xStr = xStr & ",[計算入力値3]"
+    xStr = xStr & ",[計算入力値4]"
+    xStr = xStr & ",[計算入力値5]"
+    xStr = xStr & ",[計算式]"
+    xStr = xStr & ",[文字列View項目名1]"
+    xStr = xStr & ",[文字列View項目名2]"
+    xStr = xStr & ",[文字列View項目名3]"
+    xStr = xStr & ",[文字列View項目名4]"
+    xStr = xStr & ",[文字列View項目名5]"
+    xStr = xStr & ",[文字列入力値1]"
+    xStr = xStr & ",[文字列入力値2]"
+    xStr = xStr & ",[文字列入力値3]"
+    xStr = xStr & ",[文字列入力値4]"
+    xStr = xStr & ",[文字列入力値5]"
+    xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ1]"
+    xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ2]"
+    xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ3]"
+    xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ4]"
+    xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ5]"
+    xStr = xStr & ",[行番号開始番号]"
+    xStr = xStr & ",[行番号加算ステップ]"
+    xStr = xStr & ",[振込指定区分]"
+    xStr = xStr & ",[ﾕｰｻﾞID]"
+    xStr = xStr & ",[更新日付]"
+    xStr = xStr & ")"
+    xStr = xStr & "SELECT"
+    xStr = xStr & " " & Session("WK_ComCd")
+    xStr = xStr & "," & vPatternCd
+    xStr = xStr & ",[項目CD]"
+    xStr = xStr & ",[ﾍｯﾀﾞ項目名]"
+    xStr = xStr & ",[対象View項目名]"
+    xStr = xStr & ",[項目型]"
+    xStr = xStr & ",[固定出力内容]"
+    xStr = xStr & ",[出力桁数]"
+    xStr = xStr & ",[出力小数点桁数]"
+    xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ]"
+    xStr = xStr & ",[変換区分]"
+    xStr = xStr & ",[集計対象]"
+    xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ区分]"
+    xStr = xStr & ",[固定出力区分]"
+    xStr = xStr & ",[端数処理表示ﾌﾗｸﾞ]"
+    xStr = xStr & ",[端数処理桁数]"
+    xStr = xStr & ",[端数処理区分]"
+    xStr = xStr & ",[ｿｰﾄ優先順]"
+    xStr = xStr & ",[ｿｰﾄ方法]"
+    xStr = xStr & ",[計算View項目名1]"
+    xStr = xStr & ",[計算View項目名2]"
+    xStr = xStr & ",[計算View項目名3]"
+    xStr = xStr & ",[計算View項目名4]"
+    xStr = xStr & ",[計算View項目名5]"
+    xStr = xStr & ",[計算演算子1]"
+    xStr = xStr & ",[計算演算子2]"
+    xStr = xStr & ",[計算演算子3]"
+    xStr = xStr & ",[計算演算子4]"
+    xStr = xStr & ",[左括弧1]"
+    xStr = xStr & ",[左括弧2]"
+    xStr = xStr & ",[左括弧3]"
+    xStr = xStr & ",[左括弧4]"
+    xStr = xStr & ",[右括弧2]"
+    xStr = xStr & ",[右括弧3]"
+    xStr = xStr & ",[右括弧4]"
+    xStr = xStr & ",[右括弧5]"
+    xStr = xStr & ",[計算入力値1]"
+    xStr = xStr & ",[計算入力値2]"
+    xStr = xStr & ",[計算入力値3]"
+    xStr = xStr & ",[計算入力値4]"
+    xStr = xStr & ",[計算入力値5]"
+    xStr = xStr & ",[計算式]"
+    xStr = xStr & ",[文字列View項目名1]"
+    xStr = xStr & ",[文字列View項目名2]"
+    xStr = xStr & ",[文字列View項目名3]"
+    xStr = xStr & ",[文字列View項目名4]"
+    xStr = xStr & ",[文字列View項目名5]"
+    xStr = xStr & ",[文字列入力値1]"
+    xStr = xStr & ",[文字列入力値2]"
+    xStr = xStr & ",[文字列入力値3]"
+    xStr = xStr & ",[文字列入力値4]"
+    xStr = xStr & ",[文字列入力値5]"
+    xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ1]"
+    xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ2]"
+    xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ3]"
+    xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ4]"
+    xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ5]"
+    xStr = xStr & ",[行番号開始番号]"
+    xStr = xStr & ",[行番号加算ステップ]"
+    xStr = xStr & ",[振込指定区分]"
+    xStr = xStr & ",'" & SESSION("LogonID") & "'"
+    xStr = xStr & ",'" & xCreateDate & "'"
+    xStr = xStr & " FROM"
+    xStr = xStr & " [WM_会計連携DLﾊﾟﾀｰﾝ詳細]"
+    xStr = xStr & " WHERE [SESSIONID] = '" & apstrSessionId & "'"
+    xStr = xStr & "   AND [作成日時] = '" & apstrCreateDate & "'"
+    xStr = xStr & "   AND [サーバー名] = '" & apstrServerName & "'"
 
-	'INSERT実行
+    'INSERT実行
     If Not cfExecSql_Param(xStr, xParameterList, xRecCnt, "afDeletePatternSearchData(download_save_Ajax.asp)", P_CON_LOG_NAME, apblnDegugMode) Then
-		apstrMessage = MSG_ERR001
-	    Set xParameterList = Nothing
-	    Exit Function
+        apstrMessage = MSG_ERR001
+        Set xParameterList = Nothing
+        Exit Function
     End If
 
 	xParameterList.Clear()
@@ -2375,7 +2385,7 @@ On Error Resume Next
 	xStr = xStr & " [WS_会計連携DL抽出条件]"
 	xStr = xStr & " WHERE [SESSIONID] = '" & apstrSessionId & "'"
 	xStr = xStr & "   AND [作成日時] = '" & apstrCreateDate & "'"
-	xStr = xStr & "	  AND [サーバー名] = '" & apstrServerName & "'"
+	xStr = xStr & "   AND [サーバー名] = '" & apstrServerName & "'"
 
 		'INSERT実行
     If Not cfExecSql_Param(xStr, xParameterList, xRecCnt, "afDeletePatternSearchData(download_save_Ajax.asp)", P_CON_LOG_NAME, apblnDegugMode) Then
@@ -2426,7 +2436,7 @@ On Error Resume Next
 		xStr = xStr & " [WM_会計連携DLﾊﾟﾀｰﾝ定期出力設定]"
 		xStr = xStr & " WHERE [SESSIONID] = '" & apstrSessionId & "'"
 		xStr = xStr & "   AND [作成日時] = '" & apstrCreateDate & "'"
-		xStr = xStr & "	  AND [サーバー名] = '" & apstrServerName & "'"
+		xStr = xStr & "   AND [サーバー名] = '" & apstrServerName & "'"
 
 		'INSERT実行
 		If Not cfExecSql_Param(xStr, xParameterList, xRecCnt, "afDeletePatternSearchData(download_save_Ajax.asp)", P_CON_LOG_NAME, apblnDegugMode) Then
@@ -2457,7 +2467,7 @@ On Error Resume Next
 	xStr = xStr & " [WS_会計連携DL対象仕入先]"
 	xStr = xStr & " WHERE [SESSIONID] = '" & apstrSessionId & "'"
 	xStr = xStr & "   AND [作成日時] = '" & apstrCreateDate & "'"
-	xStr = xStr & "	  AND [サーバー名] = '" & apstrServerName & "'"	
+	xStr = xStr & "   AND [サーバー名] = '" & apstrServerName & "'"	
 
 	'INSERT実行
     If Not cfExecSql_Param(xStr, xParameterList, xRecCnt, "afDeletePatternSearchData(download_save_Ajax.asp)", P_CON_LOG_NAME, apblnDegugMode) Then
@@ -2487,7 +2497,7 @@ On Error Resume Next
 	xStr = xStr & " [WS_会計連携DL対象FC企業]"
 	xStr = xStr & " WHERE [SESSIONID] = '" & apstrSessionId & "'"
 	xStr = xStr & "   AND [作成日時] = '" & apstrCreateDate & "'"
-	xStr = xStr & "	  AND [サーバー名] = '" & apstrServerName & "'"	
+	xStr = xStr & "   AND [サーバー名] = '" & apstrServerName & "'"	
 
 	'INSERT実行
     If Not cfExecSql_Param(xStr, xParameterList, xRecCnt, "afDeletePatternSearchData(download_save_Ajax.asp)", P_CON_LOG_NAME, apblnDegugMode) Then
@@ -2519,7 +2529,7 @@ On Error Resume Next
 	xStr = xStr & " [WS_会計連携DL対象店舗]"
 	xStr = xStr & " WHERE [SESSIONID] = '" & apstrSessionId & "'"
 	xStr = xStr & "   AND [作成日時] = '" & apstrCreateDate & "'"
-	xStr = xStr & "	  AND [サーバー名] = '" & apstrServerName & "'"	
+	xStr = xStr & "   AND [サーバー名] = '" & apstrServerName & "'"	
 
 	'INSERT実行
     If Not cfExecSql_Param(xStr, xParameterList, xRecCnt, "afDeletePatternSearchData(download_save_Ajax.asp)", P_CON_LOG_NAME, apblnDegugMode) Then

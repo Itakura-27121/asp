@@ -24,7 +24,10 @@
     Dim xstrSessionId
     Dim xstrCreateDate
     Dim xstrServerName
-    
+    Dim xShoriritsu
+    Dim xMessage_995
+    Dim xIdx
+    Dim xKoumoku
     
     '引継値取得
     Set objBASP = Server.CreateObject("BASP21")
@@ -32,64 +35,203 @@
     xstrCreateDate  = objBASP.Base64(Trim(CStr(Request("hidCreateDate"))), 5)
     xstrServerName  = Trim(CStr(Request("hidServerName")))
     Set objBASP = Nothing
-	
-	'表示店舗リスト取得
-	xSql = ""
-	xSql = xSql & "SELECT 処理率"
-	xSql = xSql & "     , ﾌｧｲﾙ名"
-	xSql = xSql & "     , 保存先ﾊﾟｽ"
-	xSql = xSql & "  FROM WT_処理状況2"
-	xSql = xSql & " WHERE SESSIONID = '" & xstrSessionId & "'"
-	xSql = xSql & "   AND 作成日時 = '" & xstrCreateDate & "'"
-	'SQL実行
-	Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, True)
-		Case SQL_NG
-			Call csOutputLogTxt(err.number, "(download_Ajax.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))	
-			Response.End()
-		Case SQL_DATA_NONE
-			'ありえないけど一応
-			Call csOutputLogTxt(0, "(download_Ajax.asp):処理状況ワークが削除された【SQL】" & xSql, "Error", Session("PROCID"))	
-			Response.End()
-	End Select
-	
-    'TODO処理率が995の場合、不足項目を取得
-'    xSql = ""
-'    xSql = xSql & "SELECT TODO"  '取引情報で不足している項目
-'    xSql = xSql & "     , TODO"  '変換区分で不足している項目
-'    xSql = xSql & "  FROM WS_会計連携DL_取引情報"
-'    xSql = xSql & " WHERE SESSIONID = '" & xstrSessionId & "'"
-'    xSql = xSql & "   AND 作成日時 = '" & xstrCreateDate & "'"
-'    xSql = xSql & "   AND サーバー名 = '" & xstrServerName & "'"
-'    'SQL実行
-'    Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, True)
-'        Case SQL_NG
-'            Call csOutputLogTxt(err.number, "(download_Ajax.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))    
-'            Response.End()
-'        Case SQL_DATA_NONE
-'            Response.End()
-'    End Select
     
-	'HTML作成
-	Response.Clear()
-	Response.ContentType = "text/html"
-	Response.Charset = "Shift_JIS"
+    '表示店舗リスト取得
+    xSql = ""
+    xSql = xSql & "SELECT 処理率"
+    xSql = xSql & "     , ﾌｧｲﾙ名"
+    xSql = xSql & "     , 保存先ﾊﾟｽ"
+    xSql = xSql & "  FROM WT_処理状況2 WITH(NOLOCK)"
+    xSql = xSql & " WHERE SESSIONID = '" & xstrSessionId & "'"
+    xSql = xSql & "   AND 作成日時 = '" & xstrCreateDate & "'"
+    'SQL実行
+    Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, True)
+        Case SQL_NG
+            Call csOutputLogTxt(err.number, "(download_Ajax.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))    
+            Response.End()
+        Case SQL_DATA_NONE
+            'ありえないけど一応
+            Call csOutputLogTxt(0, "(download_Ajax.asp):処理状況ワークが削除された【SQL】" & xSql, "Error", Session("PROCID"))  
+            Response.End()
+    End Select
+    
+    xShoriritsu = CLng(Trim(CStr(xTempTbl(0, 0))))
+    xMessage_995 = ""
+    
+    If xShoriritsu = 995 Then
+        'TODO処理率が995の場合、不足項目を取得
+        '◎取引情報で不足している項目を取得
+        xSql = ""
+        xSql = xSql & "  SELECT 仕入先略称"
+        xSql = xSql & "    FROM WS_会計連携DL_全銀フォーマット_取引情報 WITH(NOLOCK)"
+        xSql = xSql & "   WHERE 作成日時 = '" & xstrCreateDate & "'"
+        xSql = xSql & "     AND SESSIONID = '" & xstrSessionId & "'"
+        xSql = xSql & "     AND サーバー名 = '" & xstrServerName & "'"
+        xSql = xSql & "     AND データ取得元区分 = 0"
+        xSql = xSql & "     AND 被仕向銀行番号 = 0"
+        xSql = xSql & "GROUP BY 仕入先CD,仕入先略称"
+        'SQL実行
+        Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, True)
+            Case SQL_NG
+                Call csOutputLogTxt(err.number, "(download_Ajax.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))    
+                Response.End()
+            Case SQL_SUCCESS
+                For xIdx = 0 To xTempCnt -1
+                    xMessage_995 = xMessage_995 & "仕入先" & xTempTbl(xIdx,0) & "の取引銀行情報を設定してください。 <br>"
+                Next
+            End Select
+
+        '◎変換区分で不足している項目を取得(被仕向銀行番号)
+        xSql = ""
+        xSql = xSql & "    SELECT 仕入先略称"
+        xSql = xSql & "         , 営業所名称"
+        xSql = xSql & "      FROM WS_会計連携DL_全銀フォーマット_取引情報 WITH(NOLOCK)"
+        xSql = xSql & "     WHERE 作成日時 = '" & xstrCreateDate & "'"
+        xSql = xSql & "       AND SESSIONID = '" & xstrSessionId & "'"
+        xSql = xSql & "       AND サーバー名 = '" & xstrServerName & "'"
+        xSql = xSql & "       AND データ取得元区分 = 1"
+        xSql = xSql & "       AND 被仕向銀行番号 = 0"
+        xSql = xSql & "  GROUP BY 仕入先CD, 仕入先営業所CD, 仕入先略称, 営業所名称"
+        'SQL実行
+        Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, True)
+            Case SQL_NG
+                Call csOutputLogTxt(err.number, "(download_Ajax.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))    
+                Response.End()
+            Case SQL_SUCCESS
+                xSql = ""
+                xSql = xSql & "    SELECT 表示項目名"
+                xSql = xSql & "      FROM MNT_全銀フォーマット必須項目 WITH(NOLOCK)"
+                xSql = xSql & "     WHERE 項目名 = '被仕向銀行番号'"
+                Select Case cfGetSearchData(xSql, xKoumoku, true)
+                    Case SQL_NG
+                        Call csOutputLogTxt(err.number, "(download_Ajax.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))    
+                        Response.End()
+                    Case SQL_SUCCESS
+                        For xIdx = 0 To xTempCnt -1
+                            xMessage_995 = xMessage_995 & "仕入先" & xTempTbl(xIdx,0) & "営業所" & xTempTbl(xIdx,1) & "の" & xKoumoku & "を設定してください。<br>"
+                        Next
+                End Select
+        End Select    
+        '◎変換区分で不足している項目を取得(被仕向支店番号)
+        xSql = ""
+        xSql = xSql & "    SELECT 仕入先略称"
+        xSql = xSql & "         , 営業所名称"
+        xSql = xSql & "      FROM WS_会計連携DL_全銀フォーマット_取引情報 WITH(NOLOCK)"
+        xSql = xSql & "     WHERE 作成日時 = '" & xstrCreateDate & "'"
+        xSql = xSql & "       AND SESSIONID = '" & xstrSessionId & "'"
+        xSql = xSql & "       AND サーバー名 = '" & xstrServerName & "'"
+        xSql = xSql & "       AND データ取得元区分 = 1"
+        xSql = xSql & "       AND 被仕向支店番号 = 0"
+        xSql = xSql & "  GROUP BY 仕入先CD, 仕入先営業所CD, 仕入先略称, 営業所名称"
+        'SQL実行
+        Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, True)
+            Case SQL_NG
+                Call csOutputLogTxt(err.number, "(download_Ajax.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))    
+                Response.End()
+            Case SQL_SUCCESS
+                xSql = ""
+                xSql = xSql & "    SELECT 表示項目名"
+                xSql = xSql & "      FROM MNT_全銀フォーマット必須項目 WITH(NOLOCK)"
+                xSql = xSql & "     WHERE 項目名 = '被仕向支店番号'"
+                Select Case cfGetSearchData(xSql, xKoumoku, true)
+                    Case SQL_NG
+                        Call csOutputLogTxt(err.number, "(download_Ajax.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))    
+                        Response.End()
+                    Case SQL_SUCCESS
+                        For xIdx = 0 To xTempCnt -1
+                            xMessage_995 = xMessage_995 & "仕入先" & xTempTbl(xIdx,0) & "営業所" & xTempTbl(xIdx,1) & "の" & xKoumoku & "を設定してください。<br>"
+                        Next
+                End Select
+        End Select    
+        '◎変換区分で不足している項目を取得(口座番号)
+        xSql = ""
+        xSql = xSql & "    SELECT 仕入先略称"
+        xSql = xSql & "         , 営業所名称"
+        xSql = xSql & "      FROM WS_会計連携DL_全銀フォーマット_取引情報 WITH(NOLOCK)"
+        xSql = xSql & "     WHERE 作成日時 = '" & xstrCreateDate & "'"
+        xSql = xSql & "       AND SESSIONID = '" & xstrSessionId & "'"
+        xSql = xSql & "       AND サーバー名 = '" & xstrServerName & "'"
+        xSql = xSql & "       AND データ取得元区分 = 1"
+        xSql = xSql & "       AND 口座番号 = ''"
+        xSql = xSql & "  GROUP BY 仕入先CD, 仕入先営業所CD, 仕入先略称, 営業所名称"
+        'SQL実行
+        Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, True)
+            Case SQL_NG
+                Call csOutputLogTxt(err.number, "(download_Ajax.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))    
+                Response.End()
+            Case SQL_SUCCESS
+                xSql = ""
+                xSql = xSql & "    SELECT 表示項目名"
+                xSql = xSql & "      FROM MNT_全銀フォーマット必須項目 WITH(NOLOCK)"
+                xSql = xSql & "     WHERE 項目名 = '口座番号'"
+                Select Case cfGetSearchData(xSql, xKoumoku, true)
+                    Case SQL_NG
+                        Call csOutputLogTxt(err.number, "(download_Ajax.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))    
+                        Response.End()
+                    Case SQL_SUCCESS
+                        For xIdx = 0 To xTempCnt -1
+                            xMessage_995 = xMessage_995 & "仕入先" & xTempTbl(xIdx,0) & "営業所" & xTempTbl(xIdx,1) & "の" & xKoumoku & "を設定してください。<br>"
+                        Next
+                End Select
+        End Select
+        '◎変換区分で不足している項目を取得(受取人名)
+        xSql = ""
+        xSql = xSql & "    SELECT 仕入先略称"
+        xSql = xSql & "         , 営業所名称"
+        xSql = xSql & "      FROM WS_会計連携DL_全銀フォーマット_取引情報 WITH(NOLOCK)"
+        xSql = xSql & "     WHERE 作成日時 = '" & xstrCreateDate & "'"
+        xSql = xSql & "       AND SESSIONID = '" & xstrSessionId & "'"
+        xSql = xSql & "       AND サーバー名 = '" & xstrServerName & "'"
+        xSql = xSql & "       AND データ取得元区分 = 1"
+        xSql = xSql & "       AND 受取人名 = ''"
+        xSql = xSql & "  GROUP BY 仕入先CD, 仕入先営業所CD, 仕入先略称, 営業所名称"
+        'SQL実行
+        Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, True)
+            Case SQL_NG
+                Call csOutputLogTxt(err.number, "(download_Ajax.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))    
+                Response.End()
+            Case SQL_SUCCESS
+                xSql = ""
+                xSql = xSql & "    SELECT 表示項目名"
+                xSql = xSql & "      FROM MNT_全銀フォーマット必須項目 WITH(NOLOCK)"
+                xSql = xSql & "     WHERE 項目名 = '受取人名'"
+                Select Case cfGetSearchData(xSql, xKoumoku, true)
+                    Case SQL_NG
+                        Call csOutputLogTxt(err.number, "(download_Ajax.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))    
+                        Response.End()
+                    Case SQL_SUCCESS
+                        For xIdx = 0 To xTempCnt -1
+                            xMessage_995 = xMessage_995 & "仕入先" & xTempTbl(xIdx,0) & "営業所" & xTempTbl(xIdx,1) & "の" & xKoumoku & "を設定してください。<br>"
+                        Next
+                End Select
+        End Select        
+        If xMessage_995 = "" Then
+            xShoriritsu = 999
+        End If
+
+    End If
+    
+    'HTML作成
+    Response.Clear()
+    Response.ContentType = "text/html"
+    Response.Charset = "Shift_JIS"
 
 %>
 <table class="tbl_radius tbl_border" style="width:100%">
 <tr>
-	<td class="cell_header" style="width:22%"  nowrap>
-		進捗状況
-	</td>
-	<td class="cell_field"  style="width:*">
+    <td class="cell_header" style="width:22%"  nowrap>
+        進捗状況
+    </td>
+    <td class="cell_field"  style="width:*">
 <%
-    Select Case CLng(Trim(CStr(xTempTbl(0, 0))))
+    Select Case xShoriritsu
         Case 0      '処理中
 %>
         <span id="spanStatusMessage" style="color:blue;"><marquee scrollamount="10">～現在データ出力中～　処理終了までしばらくお待ち下さい</marquee></span>
 <%
         Case 995    '項目不足
 %>
-        <span id="spanStatusMessage" style="color:blue;">TODOﾌｧｲﾙ名に登録のあるメッセージ内容を表示</span>
+        <span id="spanStatusMessage" style="color:blue;"><%= xMessage_995 %></span>
 <%
         Case 996    '買掛締
 %>
@@ -110,19 +252,19 @@
         Case 100    '処理成功
 %>
         <span id="spanStatusMessage" style="color:red;">ダウンロードファイルの抽出が完了しました。<br>下のリンクを右クリックして「<% = cfGetSaveCommandName() %>」を選択して下さい。 </span>
-	</td>
+    </td>
 </tr>
 <tr>
-	<td class="cell_header" nowrap>
-		ダウンロードファイル
-	</td>
-	<td class="cell_field">
-		<a onclick="cfDownloadFile();return false;" href="/tempcab/<%= Split(Trim(CStr(xTempTbl(2, 0))), "\")(2)%>/<%= Trim(CStr(xTempTbl(1, 0)))%>" >
-		<%= Trim(CStr(xTempTbl(1, 0)))%>
-		</a>
+    <td class="cell_header" nowrap>
+        ダウンロードファイル
+    </td>
+    <td class="cell_field">
+        <a onclick="cfDownloadFile();return false;" href="/tempcab/<%= Split(Trim(CStr(xTempTbl(2, 0))), "\")(2)%>/<%= Trim(CStr(xTempTbl(1, 0)))%>" >
+        <%= Trim(CStr(xTempTbl(1, 0)))%>
+        </a>
 <%
-	End Select
+    End Select
 %>
-	</td>
+    </td>
 </tr>
 </table>

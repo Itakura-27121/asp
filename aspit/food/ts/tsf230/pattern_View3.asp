@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*					: Rev 12.4.27  [ﾍｯﾀﾞﾃﾞｰﾀ有無区分]、[ﾍｯﾀﾞﾃﾞｰﾀ区分]、[固定出力区分]追加 by 吉村
 '*					: Rev 12.5.9  yymmdd(和暦)フォーマットに対応（商奉行対応） by 吉村
 '*					: Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
+'*                  : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '************************************************************************
 
 Sub asCreatePatternHtml_3()
@@ -58,6 +59,7 @@ Dim xDetailIsSummary	'[WM_会計連携DLﾊﾟﾀｰﾝ詳細].[集計対象]
 Dim xDetailIsHeaderData	'[WM_会計連携DLﾊﾟﾀｰﾝ詳細].[ﾍｯﾀﾞﾃﾞｰﾀ区分]
 Dim xDetailColFixType	'[WM_会計連携DLﾊﾟﾀｰﾝ詳細].[固定出力区分]
 Dim xDetailFormatTarget	'[WM_会計連携DLﾊﾟﾀｰﾝ詳細].[ﾌｫｰﾏｯﾄ対象]
+Dim xDetailFurikomiShiteiKbn  '[WM_会計連携DLﾊﾟﾀｰﾝ詳細].[振込指定区分]
 
 Dim xDetailHasuDispKbn	'[WM_給与連携DLﾊﾟﾀｰﾝ詳細].[端数処理表示区分]
 Dim xDetailHasuKetasu	'[WM_給与連携DLﾊﾟﾀｰﾝ詳細].[端数処理桁数]
@@ -296,6 +298,9 @@ For Each lineType in types
 			<td width="80px" class="cell_header cell_center" nowrap>計算式</td>
 			<td width="80px" class="cell_header cell_center" nowrap>文字列結合</td>
 			<td width="85px" class="cell_header cell_center" nowrap>ソート順</td>
+            <%  If InStr(xViewName, "全銀" ) > 0 Then %>
+                <td width="85px" class="cell_header cell_center" nowrap>振込指定区分</td>
+            <%  End If %>
 			<td width="26px" class="cell_header cell_center" nowrap>選択</td>
 		</tr>
 <%
@@ -360,6 +365,7 @@ For Each lineType in types
 			xDetailStrFormat5	 = apPatternDetailListTbl(56, xIdx)
 			xDetailGyoStratNum	 = apPatternDetailListTbl(57, xIdx)
 			xDetailGyoAddStep	 = apPatternDetailListTbl(58, xIdx)
+            xDetailFurikomiShiteiKbn = apPatternDetailListTbl(59, xIdx)
 			
             If Not IsNull(xDetailColFixType) Then
 			    If CStr(xDetailColFixType) = P_CON_DL_FIX_TYPE_KBN_TARGET_PERIOD_LAST_DAY Then
@@ -587,6 +593,16 @@ For Each lineType in types
 				</select>
 				<% End If %>
 			</td>
+            <%  If InStr(xViewName, "全銀" ) > 0 Then %>
+                <td class="cell_field" nowrap>
+                    <% If xDetailColFixType = "13" Then %>
+                        <select id="selFurikomiShiteiKbn_<% = xIdx %>" name="selFurikomiShiteiKbn_<% = xIdx %>">
+                            <option value="1" <% = cfCompareToSelected(xDetailFurikomiShiteiKbn, 1)%>>電信</option>
+                            <option value="2" <% = cfCompareToSelected(xDetailFurikomiShiteiKbn, 2)%>>文書</option>
+                        </select>
+                    <% End If %>
+                </td>
+            <% End If %>
 			<td class="cell_field cell_button" nowrap>
 				<img src="<% = G_CON_IMG_BTN_SUB_REMOVE %>" alt="解除" class="img_button"
 				 onclick="asjDeletePatternMeisai(<% = xIdx %>);" />
