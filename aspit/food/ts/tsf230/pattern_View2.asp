@@ -353,7 +353,7 @@ Dim xTsvFlg '選択したパターンの出力形式がTsvかどうか
 			xDetailStrFormat5	= apPatternDetailListTbl(56, xIdx)
 			xDetailGyoStratNum	= apPatternDetailListTbl(57, xIdx)
 			xDetailGyoAddStep	= apPatternDetailListTbl(58, xIdx)
-			xDetailFurikomiShiteiKbn = apPatternDetailListTbl(59, xIdx)
+            xDetailFurikomiShiteiKbn = apPatternDetailListTbl(59, xIdx)
 			Select Case CInt(xDetailIsHeaderData)
 			Case 4
 				xClassName = "rowFileHeader"
@@ -443,7 +443,7 @@ Dim xTsvFlg '選択したパターンの出力形式がTsvかどうか
 					<input type="hidden" name="txtGyoStartNum_<% = xIdx %>" id="txtGyoStartNum_<% = xIdx %>" value="<% = xDetailGyoStratNum %>"/>
 					<input type="hidden" name="txtGyoAddStep_<% = xIdx %>" id="txtGyoAddStep_<% = xIdx %>" value="<% = xDetailGyoAddStep %>"/>
 					
-					<input type="hidden" name="selFurikomiShiteiKbn_<% = xIdx %>" id="selFurikomiShiteiKbn_<% = xIdx %>" value="<% = xDetailFurikomiShiteiKbn %>"/>
+                    <input type="hidden" name="selFurikomiShiteiKbn_<% = xIdx %>" id="selFurikomiShiteiKbn_<% = xIdx %>" value="<% = xDetailFurikomiShiteiKbn %>"/>
 				</td>
 			</tr>
 <%

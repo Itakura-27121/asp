@@ -365,7 +365,7 @@ For Each lineType in types
 			xDetailStrFormat5	 = apPatternDetailListTbl(56, xIdx)
 			xDetailGyoStratNum	 = apPatternDetailListTbl(57, xIdx)
 			xDetailGyoAddStep	 = apPatternDetailListTbl(58, xIdx)
-			xDetailFurikomiShiteiKbn = apPatternDetailListTbl(59, xIdx)
+            xDetailFurikomiShiteiKbn = apPatternDetailListTbl(59, xIdx)
 			
             If Not IsNull(xDetailColFixType) Then
 			    If CStr(xDetailColFixType) = P_CON_DL_FIX_TYPE_KBN_TARGET_PERIOD_LAST_DAY Then
