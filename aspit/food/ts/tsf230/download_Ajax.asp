@@ -24,7 +24,7 @@
     Dim xstrSessionId
     Dim xstrCreateDate
     Dim xstrServerName
-    Dim xShoriritsu
+    Dim xProcessingRate
     Dim xMessage_995
     Dim xIdx
     Dim xKoumoku
@@ -55,21 +55,21 @@
             Response.End()
     End Select
     
-    xShoriritsu = CLng(Trim(CStr(xTempTbl(0, 0))))
+    xProcessingRate = CLng(Trim(CStr(xTempTbl(0, 0))))
     xMessage_995 = ""
     
-    If xShoriritsu = 995 Then
+    If xProcessingRate = 995 Then
         'TODO処理率が995の場合、不足項目を取得
         '◎取引情報で不足している項目を取得
         xSql = ""
-        xSql = xSql & "  SELECT 仕入先略称"
-        xSql = xSql & "    FROM WS_会計連携DL_全銀フォーマット_取引情報 WITH(NOLOCK)"
-        xSql = xSql & "   WHERE 作成日時 = '" & xstrCreateDate & "'"
-        xSql = xSql & "     AND SESSIONID = '" & xstrSessionId & "'"
-        xSql = xSql & "     AND サーバー名 = '" & xstrServerName & "'"
-        xSql = xSql & "     AND データ取得元区分 = 0"
-        xSql = xSql & "     AND 被仕向銀行番号 = 0"
-        xSql = xSql & "GROUP BY 仕入先CD,仕入先略称"
+        xSql = xSql & "    SELECT 仕入先略称"
+        xSql = xSql & "      FROM WS_会計連携DL_全銀フォーマット_取引情報 WITH(NOLOCK)"
+        xSql = xSql & "     WHERE 作成日時 = '" & xstrCreateDate & "'"
+        xSql = xSql & "       AND SESSIONID = '" & xstrSessionId & "'"
+        xSql = xSql & "       AND サーバー名 = '" & xstrServerName & "'"
+        xSql = xSql & "       AND データ取得元区分 = 0"
+        xSql = xSql & "       AND 被仕向銀行番号 = 0"
+        xSql = xSql & "  GROUP BY 仕入先CD,仕入先略称"
         'SQL実行
         Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, True)
             Case SQL_NG
@@ -79,7 +79,7 @@
                 For xIdx = 0 To xTempCnt -1
                     xMessage_995 = xMessage_995 & "仕入先" & xTempTbl(xIdx,0) & "の取引銀行情報を設定してください。 <br>"
                 Next
-            End Select
+        End Select
 
         '◎変換区分で不足している項目を取得(被仕向銀行番号)
         xSql = ""
@@ -206,7 +206,7 @@
                 End Select
         End Select        
         If xMessage_995 = "" Then
-            xShoriritsu = 999
+            xProcessingRate = 999
         End If
 
     End If
@@ -224,7 +224,7 @@
     </td>
     <td class="cell_field"  style="width:*">
 <%
-    Select Case xShoriritsu
+    Select Case xProcessingRate
         Case 0      '処理中
 %>
         <span id="spanStatusMessage" style="color:blue;"><marquee scrollamount="10">～現在データ出力中～　処理終了までしばらくお待ち下さい</marquee></span>
