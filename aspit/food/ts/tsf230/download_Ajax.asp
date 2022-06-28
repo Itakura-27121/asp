@@ -77,7 +77,7 @@
                 Response.End()
             Case SQL_SUCCESS
                 For xIdx = 0 To xTempCnt -1
-                    xMessage_995 = xMessage_995 & "仕入先" & xTempTbl(xIdx,0) & "の取引設定を設定してください。 <br>"
+                    xMessage_995 = xMessage_995 & "仕入先" & xTempTbl(xIdx,0) & "の取引銀行情報を設定してください。 <br>"
                 Next
             End Select
 
