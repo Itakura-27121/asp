@@ -463,11 +463,12 @@ Function afGetWorkPatternDetailList(ByRef rListTbl(), ByRef rListCnt)
 	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ5]"
 	xStr = xStr & ",[行番号開始番号]"
 	xStr = xStr & ",[行番号加算ステップ]"
+	xStr = xStr & ",[振込指定区分]"
 	xStr = xStr & " FROM"
 	xStr = xStr & " [WM_会計連携DLﾊﾟﾀｰﾝ詳細]"
 	xStr = xStr & " WHERE [SESSIONID] = '" & apstrSessionId & "'"
 	xStr = xStr & "   AND [作成日時] = '" & apstrCreateDate & "'"
-	xStr = xStr & "	  AND [サーバー名] = '" & apstrServerName & "'"
+	xStr = xStr & "   AND [サーバー名] = '" & apstrServerName & "'"
 	xStr = xStr & "   AND [企業CD] = " & Request("hidKigyoCd")
 	xStr = xStr & "   AND [ﾊﾟﾀｰﾝCD] = " & Request("hidPatternCd")
 	Call asOutputDebugModeSqlLogTxt("afGetWorkPatternDetailList(pattern_Control.asp)", xStr)
@@ -620,6 +621,7 @@ On Error Resume Next
 	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ5]"
 	xStr = xStr & ",[行番号開始番号]"
 	xStr = xStr & ",[行番号加算ステップ]"
+	xStr = xStr & ",[振込指定区分]"
 	xStr = xStr & ")"
 	xStr = xStr & "SELECT"
 	xStr = xStr & " '" & apstrSessionId & "'"
@@ -686,6 +688,7 @@ On Error Resume Next
 	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ5]"
 	xStr = xStr & ",[行番号開始番号]"
 	xStr = xStr & ",[行番号加算ステップ]"
+	xStr = xStr & ",[振込指定区分]"
 	xStr = xStr & " FROM [M_会計連携DLﾊﾟﾀｰﾝ詳細]"
 	xStr = xStr & " LEFT JOIN [M_会計連携DLﾊﾟﾀｰﾝ]"
 	xStr = xStr & " ON [M_会計連携DLﾊﾟﾀｰﾝ].[企業CD] = [M_会計連携DLﾊﾟﾀｰﾝ詳細].[企業CD]"
@@ -851,6 +854,7 @@ On Error Resume Next
 				xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ3] = " & cfNullToDefault(Request("hidStrFormat3_" & xIdx),NULL)
 				xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ4] = " & cfNullToDefault(Request("hidStrFormat4_" & xIdx),NULL)
 				xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ5] = " & cfNullToDefault(Request("hidStrFormat5_" & xIdx),NULL)
+				xStr = xStr & ",[振込指定区分] = " & cfNullToZero(Request("selFurikomiShiteiKbn_" & xIdx))
 				xStr = xStr & " WHERE [SESSIONID] = '" & apstrSessionId & "'"
 				xStr = xStr & "   AND [作成日時] = '" & apstrCreateDate & "'"
 				xStr = xStr & "   AND [サーバー名] = '" & apstrServerName & "'"
@@ -890,6 +894,7 @@ On Error Resume Next
 				xSortKbn = cfNullToDefault(Request("selSortKbn_" & xIdx),"NULL")
 				xGyoStartNum = cfNullToDefault(Request("txtGyoStepNum_" & xIdx),0)
 				xGyoStep = cfNullToDefault(Request("txtGyoAddStep_" & xIdx),0)
+				xFurikomiShiteiKbn = cfNullToZero(Request("selFurikomiShiteiKbn_" & xIdx))
 				If IsNumeric(Request("txtAddOrder_" & xIdx)) Then
 					xSortOrder = Request("txtAddOrder_" & xIdx)
 				Else
@@ -919,6 +924,7 @@ On Error Resume Next
 				xStr = xStr & ",[固定出力区分]"
 				xStr = xStr & ",[ｿｰﾄ優先順]"
 				xStr = xStr & ",[ｿｰﾄ方法]"
+				xStr = xStr & ",[振込指定区分]"
 				xStr = xStr & ")"
 				xStr = xStr & "VALUES"
 				xStr = xStr & "('" & apstrSessionId & "'"	'<SESSIONID, varchar(20),>
@@ -942,6 +948,7 @@ On Error Resume Next
 				xStr = xStr & "," & xColFixType				'<固定出力区分, numeric(2,0),>
 				xStr = xStr & ",0"							'<ｿｰﾄ優先順, numeric(3,0),>
 				xStr = xStr & ",0"							'<ｿｰﾄ方法, numeric(1,0),>
+				xStr = xStr & "," & xFurikomiShiteiKbn 		'<振込指定区分, numeric(1,0),>
 				xStr = xStr & ")"
 				Call asOutputDebugModeSqlLogTxt("afUpdateWorkPatternDetailList(pattern_Control.asp)", xStr)
 				
@@ -2269,6 +2276,7 @@ On Error Resume Next
 	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ5]"
 	xStr = xStr & ",[行番号開始番号]"
 	xStr = xStr & ",[行番号加算ステップ]"
+	xStr = xStr & ",[振込指定区分]"
 	xStr = xStr & ",[ﾕｰｻﾞID]"
 	xStr = xStr & ",[更新日付]"
 	xStr = xStr & ")"
@@ -2332,13 +2340,14 @@ On Error Resume Next
 	xStr = xStr & ",[文字列ﾌｫｰﾏｯﾄ5]"
 	xStr = xStr & ",[行番号開始番号]"
 	xStr = xStr & ",[行番号加算ステップ]"
+	xStr = xStr & ",[振込指定区分]"
 	xStr = xStr & ",'" & SESSION("LogonID") & "'"
 	xStr = xStr & ",'" & xCreateDate & "'"
 	xStr = xStr & " FROM"
 	xStr = xStr & " [WM_会計連携DLﾊﾟﾀｰﾝ詳細]"
 	xStr = xStr & " WHERE [SESSIONID] = '" & apstrSessionId & "'"
 	xStr = xStr & "   AND [作成日時] = '" & apstrCreateDate & "'"
-	xStr = xStr & "	  AND [サーバー名] = '" & apstrServerName & "'"
+	xStr = xStr & "   AND [サーバー名] = '" & apstrServerName & "'"
 
 	'INSERT実行
     If Not cfExecSql_Param(xStr, xParameterList, xRecCnt, "afDeletePatternSearchData(download_save_Ajax.asp)", P_CON_LOG_NAME, apblnDegugMode) Then
@@ -2375,7 +2384,7 @@ On Error Resume Next
 	xStr = xStr & " [WS_会計連携DL抽出条件]"
 	xStr = xStr & " WHERE [SESSIONID] = '" & apstrSessionId & "'"
 	xStr = xStr & "   AND [作成日時] = '" & apstrCreateDate & "'"
-	xStr = xStr & "	  AND [サーバー名] = '" & apstrServerName & "'"
+	xStr = xStr & "   AND [サーバー名] = '" & apstrServerName & "'"
 
 		'INSERT実行
     If Not cfExecSql_Param(xStr, xParameterList, xRecCnt, "afDeletePatternSearchData(download_save_Ajax.asp)", P_CON_LOG_NAME, apblnDegugMode) Then
@@ -2426,7 +2435,7 @@ On Error Resume Next
 		xStr = xStr & " [WM_会計連携DLﾊﾟﾀｰﾝ定期出力設定]"
 		xStr = xStr & " WHERE [SESSIONID] = '" & apstrSessionId & "'"
 		xStr = xStr & "   AND [作成日時] = '" & apstrCreateDate & "'"
-		xStr = xStr & "	  AND [サーバー名] = '" & apstrServerName & "'"
+		xStr = xStr & "   AND [サーバー名] = '" & apstrServerName & "'"
 
 		'INSERT実行
 		If Not cfExecSql_Param(xStr, xParameterList, xRecCnt, "afDeletePatternSearchData(download_save_Ajax.asp)", P_CON_LOG_NAME, apblnDegugMode) Then
@@ -2457,7 +2466,7 @@ On Error Resume Next
 	xStr = xStr & " [WS_会計連携DL対象仕入先]"
 	xStr = xStr & " WHERE [SESSIONID] = '" & apstrSessionId & "'"
 	xStr = xStr & "   AND [作成日時] = '" & apstrCreateDate & "'"
-	xStr = xStr & "	  AND [サーバー名] = '" & apstrServerName & "'"	
+	xStr = xStr & "   AND [サーバー名] = '" & apstrServerName & "'"	
 
 	'INSERT実行
     If Not cfExecSql_Param(xStr, xParameterList, xRecCnt, "afDeletePatternSearchData(download_save_Ajax.asp)", P_CON_LOG_NAME, apblnDegugMode) Then
@@ -2487,7 +2496,7 @@ On Error Resume Next
 	xStr = xStr & " [WS_会計連携DL対象FC企業]"
 	xStr = xStr & " WHERE [SESSIONID] = '" & apstrSessionId & "'"
 	xStr = xStr & "   AND [作成日時] = '" & apstrCreateDate & "'"
-	xStr = xStr & "	  AND [サーバー名] = '" & apstrServerName & "'"	
+	xStr = xStr & "   AND [サーバー名] = '" & apstrServerName & "'"	
 
 	'INSERT実行
     If Not cfExecSql_Param(xStr, xParameterList, xRecCnt, "afDeletePatternSearchData(download_save_Ajax.asp)", P_CON_LOG_NAME, apblnDegugMode) Then
@@ -2519,7 +2528,7 @@ On Error Resume Next
 	xStr = xStr & " [WS_会計連携DL対象店舗]"
 	xStr = xStr & " WHERE [SESSIONID] = '" & apstrSessionId & "'"
 	xStr = xStr & "   AND [作成日時] = '" & apstrCreateDate & "'"
-	xStr = xStr & "	  AND [サーバー名] = '" & apstrServerName & "'"	
+	xStr = xStr & "   AND [サーバー名] = '" & apstrServerName & "'"	
 
 	'INSERT実行
     If Not cfExecSql_Param(xStr, xParameterList, xRecCnt, "afDeletePatternSearchData(download_save_Ajax.asp)", P_CON_LOG_NAME, apblnDegugMode) Then
