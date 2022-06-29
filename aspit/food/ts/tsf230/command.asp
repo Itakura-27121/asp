@@ -15,8 +15,10 @@ Response.Charset = "Shift_JIS"
 	<img src="<% = G_CON_IMG_CMD_INPUT_JYOKEN %>" id="imgConfig" alt="条件設定" class="img_left img_button" onclick="frmReload.hidDispMode.value=0;frmReload.submit();" />
 	<img src="<% = G_CON_IMG_CMD_PATTERN_CONFIG %>" id="imgPatternConfig" alt="パターン設定" class="img_left img_button" onclick="frmReload.hidDispMode.value=1;frmReload.submit();" />
 	<img src="<% = G_CON_IMG_CMD_CONVERT_CONFIG %>" id="imgConvertConfig" alt="変換表設定" class="img_left img_button" onclick="frmReload.hidDispMode.value=2;frmReload.submit();" />
-	<img src="<% = G_CON_IMG_CMD_SENPOU_HUTAN_TESURYO_SETTEI %>" id="SenpouHutanTesuryoSettei" alt="先方負担手数料設定" class="img_left img_button" onclick="frmReload.hidDispMode.value=3;frmReload.submit();" />
-	<%'【右側】%>
+    <%If Right(Session("PROCID"), 1) <> "1" Then%>
+        <img src="<% = G_CON_IMG_CMD_SENPOU_HUTAN_TESURYO_SETTEI %>" id="SenpouHutanTesuryoSettei" alt="先方負担手数料設定" class="img_left img_button" onclick="frmReload.hidDispMode.value=3;frmReload.submit();" />
+    <%End If%>
+    <%'【右側】%>
 	<% Call csCommonCommandButton("会計連携ダウンロード", Trim(Cstr(Request("hidStartMode"))), SYS_PORTAL_ID_SHIIRE) %>
 	<%If Trim(Session("wk_ComType")) <> CON_TENPO Then%>
 	<img class="img_right img_button CommandButton" id="imgCmdUpdateHistory"	alt="定期出力実行履歴"	title="定期出力実行履歴"	src="<%= G_CON_IMG_CMD_INTERVAL_DOWNLOAD_HISTORY %>" onclick="asOpenPopupUploadHistoryLayer();" />
