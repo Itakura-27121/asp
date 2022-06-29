@@ -24,7 +24,7 @@
     Dim xstrServerName
     Dim xProcessingRate
     Dim xMessage_995
-    Dim xFilePath
+    Dim xFileUrl 
     Dim xFileName
    
    '引継値取得
@@ -51,7 +51,7 @@
     '--------------------------------------------------
     ' 処理率取得
     '--------------------------------------------------
-    Call afGetProcessingRate(xstrSessionId, xstrCreateDate, xstrServerName, xProcessingRate, xMessage_995, xFilePath, xFileName)
+    Call afGetProcessingRate(xstrSessionId, xstrCreateDate, xstrServerName, xProcessingRate, xMessage_995, xFileUrl, xFileName)
     
     '--------------------------------------------------
     ' DB接続解除
@@ -61,10 +61,10 @@
     '--------------------------------------------------
     ' HTML作成
     '--------------------------------------------------
-    Call asCreateHtml(xProcessingRate, xMessage_995, xFilePath, xFileName)
+    Call asCreateHtml(xProcessingRate, xMessage_995, xFileUrl, xFileName)
 
 
-Function afGetProcessingRate(ByVal vSessionId, ByVal vCreateDate, ByVal vServerName, ByRef rProcessingRate, ByRef rMessage_995, ByRef rFilePath, ByRef rFileName)
+Function afGetProcessingRate(ByVal vSessionId, ByVal vCreateDate, ByVal vServerName, ByRef rProcessingRate, ByRef rMessage_995, ByRef rFileUrl, ByRef rFileName)
 '************************************************************************
 '*  関数名      : Function afGetProcessingRate
 '*  機能概要    : 処理率取得処理
@@ -73,7 +73,7 @@ Function afGetProcessingRate(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
 '*              : ByVal vServerName：サーバー名
 '*  戻り値      : ByRef rProcessingRate：処理率
 '*              : ByRef rMessage_995：処理率995の場合の出力メッセージ
-'*              : ByRef rFilePath：ダウンロードファイルの保存パス
+'*              : ByRef rFileUrl：ダウンロードファイルURL
 '*              : ByRef rFileName：ダウンロードファイル名
 '*  備考        :
 '*  更新履歴    : Rev 22.5.26  新規作成 by 川上
@@ -106,10 +106,16 @@ Function afGetProcessingRate(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
     End Select
     
     rProcessingRate = CLng(Trim(CStr(xTempTbl(0, 0))))
-    rFileName = xTempTbl(1, 0)
-    rFilePath = xTempTbl(2, 0)
+
+    If rProcessingRate = 100 Then
+        rFileName = Trim(CStr(xTempTbl(1, 0)))
+        rFileUrl  = "/tempcab/" & Split(Trim(CStr(xTempTbl(2, 0))), "\")(2) & "/" & rFileName
+    Else
+        rFileName = ""
+        rFileUrl  = ""
+    End If
+
     rMessage_995 = ""
-    
     If rProcessingRate = 995 Then
         'TODO処理率が995の場合、不足項目を取得
         '◎取引情報で不足している項目を取得
@@ -266,13 +272,13 @@ Function afGetProcessingRate(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
 
 End Function
 
-Sub asCreateHtml(ByVal vProcessingRate, ByVal vMessage_995, ByVal vFilePath, ByVal vFileName)
+Sub asCreateHtml(ByVal vProcessingRate, ByVal vMessage_995, ByVal vFileUrl, ByVal vFileName)
 '************************************************************************
 '*  関数名      : Function asCreateHtml()
 '*  機能概要    : HTMLを作成する
 '*  引数        : ByVal vProcessingRate : 処理率
 '*  　　        : ByVal vMessage_995 : 処理率995の場合の出力メッセージ
-'*  　　        : ByVal vFilePath : ダウンロードファイルの保存パス
+'*  　　        : ByVal vFileUrl  : ダウンロードファイルURL
 '*  　　        : ByVal vFileName : ダウンロードファイル名
 '*  備考        : 
 '*  更新履歴    : Rev 22.5.26  新規作成 by 川上
@@ -325,7 +331,7 @@ Sub asCreateHtml(ByVal vProcessingRate, ByVal vMessage_995, ByVal vFilePath, ByV
         ダウンロードファイル
     </td>
     <td class="cell_field">
-        <a onclick="cfDownloadFile();return false;" href="/tempcab/<%= Split(Trim(CStr(vFilePath)), "\")(2)%>/<%= Trim(CStr(vFileName))%>" >
+        <a onclick="cfDownloadFile();return false;" href="<%= vFileUrl %>" >
         <%= Trim(CStr(vFileName))%>
         </a>
 <%
