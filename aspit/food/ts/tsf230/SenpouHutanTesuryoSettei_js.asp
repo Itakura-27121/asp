@@ -180,6 +180,8 @@ function afCanmaFormat(vObject){
         vObject.val(vObject.val().replace(/,/, ''));
         <%'全角→半角へ %>
         csFuncToHankaku(vObject.get(0));
+        <%'マイナス値チェック %>
+        cfValidateMinus_ById(xId);
         <%'数値チェック %>
         if(csIsNumeric2(xId,10,0)){
             <%'カンマ処理 %>
