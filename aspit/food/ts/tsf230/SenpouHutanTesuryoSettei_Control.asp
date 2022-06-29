@@ -122,7 +122,7 @@ On Error Resume Next
         If Request("txtKijunHurikomiKingaku_" & xIdx +1) = "" Then
            xKijunHurikomiKingakuTo = "9999999999"
         ELSE
-            xKijunHurikomiKingakuTo = Replace(Request("txtKijunHurikomiKingaku_" & xIdx)-1,",","")
+            xKijunHurikomiKingakuTo = Replace(Request("txtKijunHurikomiKingaku_" & xIdx +1)-1,",","")
         End If
         xSaiteiShiharaiKingaku = Replace(Request("txtSaiteiShiharaiKingaku"),",","")
         xDenshinDouten = Replace(Request("txtDenshinDouten_" & xIdx),",","")
