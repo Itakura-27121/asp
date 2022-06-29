@@ -2,27 +2,29 @@
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
-'*	ファイル名		: pattern_View2.asp
-'*	機能概要		: 会計連携ダウンロード：会計連携パターン設定HTML(項目選択画面)
-'*	備考			: 
-'*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
-'*					: Rev 12.4.6   [DL前実行ｽﾄｱﾄﾞ名]追加 by 田坂
-'*					: Rev 12.4.27  [ﾍｯﾀﾞﾃﾞｰﾀ有無区分]、[ﾍｯﾀﾞﾃﾞｰﾀ区分]、[固定出力区分]追加 by 吉村
-'*                  : Rev 19.9.18  No.18_015 軽減税率対応(s-57) パターン名拡張 by 岩武
-'*                  : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
+'*  ファイル名  : pattern_View2.asp
+'*  機能概要    : 会計連携ダウンロード：会計連携パターン設定HTML(項目選択画面)
+'*  備考        : 
+'*  更新履歴    : Rev 11.11.4  新規作成 by 吉村
+'*              : Rev 12.4.6   [DL前実行ｽﾄｱﾄﾞ名]追加 by 田坂
+'*              : Rev 12.4.27  [ﾍｯﾀﾞﾃﾞｰﾀ有無区分]、[ﾍｯﾀﾞﾃﾞｰﾀ区分]、[固定出力区分]追加 by 吉村
+'*              : Rev 19.9.18  No.18_015 軽減税率対応(s-57) パターン名拡張 by 岩武
+'*              : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 川上
+'*              : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 吉村
 '************************************************************************
 
 Sub asCreatePatternHtml_2()
 '************************************************************************
-'*	関数名			: Sub asCreatePatternHtml_2
-'*	機能概要		: 会計連携パターン設定(項目選択画面)の処理画面作成
-'*	引数			: なし
-'*	備考			:
-'*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
-'*					: Rev 12.4.6   [DL前実行ｽﾄｱﾄﾞ名]追加 by 田坂
-'*					: Rev 12.4.27  [ﾍｯﾀﾞﾃﾞｰﾀ有無区分]、[ﾍｯﾀﾞﾃﾞｰﾀ区分]、[固定出力区分]追加 by 吉村
-'*					: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
-'*                  : Rev 19.9.18  No.18_015 軽減税率対応(s-57) パターン名拡張 by 岩武
+'*  関数名      : Sub asCreatePatternHtml_2
+'*  機能概要    : 会計連携パターン設定(項目選択画面)の処理画面作成
+'*  引数        : なし
+'*  備考        :
+'*  更新履歴    : Rev 11.11.4  新規作成 by 吉村
+'*              : Rev 12.4.6   [DL前実行ｽﾄｱﾄﾞ名]追加 by 田坂
+'*              : Rev 12.4.27  [ﾍｯﾀﾞﾃﾞｰﾀ有無区分]、[ﾍｯﾀﾞﾃﾞｰﾀ区分]、[固定出力区分]追加 by 吉村
+'*              : Rev 15.6.18  定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*              : Rev 19.9.18  No.18_015 軽減税率対応(s-57) パターン名拡張 by 岩武
+'*              : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 吉村
 '************************************************************************
 Dim xType				'[M_会計連携DLﾊﾟﾀｰﾝ].[区分]
 Dim xDLPatternName		'[M_会計連携DLﾊﾟﾀｰﾝ].[ﾊﾟﾀｰﾝ名称]
@@ -225,13 +227,16 @@ Dim xTsvFlg '選択したパターンの出力形式がTsvかどうか
 	<%	If CInt(xExistHeaderData) > 0 Then %>
 	<div id="divPhase" class="clearfix" style="width: 800px; margin-bottom:5px;">
 		<div style="font-size: 18pt; float:left; margin-top:4px; margin-left:12px;">設定内容：</div>
-		<%	If CInt(xExistHeaderData) = 3 Then %>
+		<%	If CInt(xExistHeaderData) = 3 Or CInt(xExistHeaderData) = 4 Then %>
 		<img id="imgSelectFileHeader" src="<% = G_CON_IMG_BTN_FILE_HEADER_OFF %>" alt="ファイルヘッダ" class="img_button" onclick="asjChangeHeaderData(4)" />
 		<%	End If %>
 		<img id="imgSelectDataHeader" src="<% = G_CON_IMG_BTN_DATA_HEADER_OFF %>" alt="伝票ヘッダ" class="img_button" onclick="asjChangeHeaderData(1)" />
 		<img id="imgSelectDataMeisai" src="<% = G_CON_IMG_BTN_DATA_MEISAI_OFF %>" alt="明細" class="img_button" onclick="asjChangeHeaderData(0)" />
-		<%	If CInt(xExistHeaderData) = 3 Then %>
+		<%	If CInt(xExistHeaderData) = 3 Or CInt(xExistHeaderData) = 4 Then %>
 		<img id="imgSelectFileFooter" src="<% = G_CON_IMG_BTN_FILE_FOOTER_OFF %>" alt="ファイルフッタ" class="img_button" onclick="asjChangeHeaderData(-4)" />
+		<%	End If %>
+		<%	If CInt(xExistHeaderData) = 4 Then %>
+		<img id="imgSelectFileEnd" src="<% = G_CON_IMG_BTN_FILE_END_OFF %>" alt="ファイルエンド" class="img_button" onclick="asjChangeHeaderData(-5)" />
 		<%	End If %>
 	</div>
 	<%	End If %>
@@ -253,6 +258,8 @@ Dim xTsvFlg '選択したパターンの出力形式がTsvかどうか
 				xClassName = "rowFileHeader"
 			Case -4
 				xClassName = "rowFileFooter"
+			Case -5
+				xClassName = "rowFileEnd"
 			Case 1
 				xClassName = "rowDataHeader"
 			Case 2
@@ -359,6 +366,8 @@ Dim xTsvFlg '選択したパターンの出力形式がTsvかどうか
 				xClassName = "rowFileHeader"
 			Case -4
 				xClassName = "rowFileFooter"
+			Case -5
+				xClassName = "rowFileEnd"
 			Case 1
 				xClassName = "rowDataHeader"
 			Case 0
@@ -384,7 +393,7 @@ Dim xTsvFlg '選択したパターンの出力形式がTsvかどうか
 					<input type="hidden" name="selColType_<% = xIdx %>" id="selColType_<% = xIdx %>" value="<% = xDetailColType %>" />
 					<input type="hidden" name="txtColLength_<% = xIdx %>" id="txtColLength_<% = xIdx %>" value="<% = xDetailColLength %>" />
 					<input type="hidden" name="txtColScale_<% = xIdx %>" id="txtColScale_<% = xIdx %>" value="<% = xDetailColScale %>" />
-<%			If xDetailViewColName <> "ダミー項目" And CInt(xDetailIsHeaderData) <> 4 And CInt(xDetailIsHeaderData) <> -4 Then %>
+<%			If xDetailViewColName <> "ダミー項目" And CInt(xDetailIsHeaderData) <> 4 And CInt(xDetailIsHeaderData) <> -4 And CInt(xDetailIsHeaderData) <> -5 Then %>
 					<input type="hidden" name="hidColFixFlg_<% = xIdx %>" id="hidColFixFlg_<% = xIdx %>" value="0" />
 <%			Else %>
 					<input type="hidden" name="hidColFixFlg_<% = xIdx %>" id="hidColFixFlg_<% = xIdx %>" value="1" />

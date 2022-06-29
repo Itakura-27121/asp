@@ -2,24 +2,26 @@
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
-'*	ファイル名		: pattern_js.asp
-'*	機能概要		: 会計連携ダウンロード：会計連携パターン設定JavaScript
-'*	備考			: 
-'*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
-'*					: Rev 12.4.27  [ﾍｯﾀﾞﾃﾞｰﾀ有無区分]、[ﾍｯﾀﾞﾃﾞｰﾀ区分]、[固定出力区分]追加 by 吉村
-'*					: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
-'*					: Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
-'*                  : Rev 19.9.18  No.18_015 軽減税率対応(s-57) パターン名拡張、ボタン押下不可制御を追加 by 岩武
+'*  ファイル名  : pattern_js.asp
+'*  機能概要    : 会計連携ダウンロード：会計連携パターン設定JavaScript
+'*  備考        : 
+'*  更新履歴    : Rev 11.11.4  新規作成 by 吉村
+'*              : Rev 12.4.27  [ﾍｯﾀﾞﾃﾞｰﾀ有無区分]、[ﾍｯﾀﾞﾃﾞｰﾀ区分]、[固定出力区分]追加 by 吉村
+'*              : Rev 15.6.18  定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*              : Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
+'*              : Rev 19.9.18  No.18_015 軽減税率対応(s-57) パターン名拡張、ボタン押下不可制御を追加 by 岩武
+'*              : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 吉村
 '************************************************************************
 
 Sub asCreatePatternJavascript(ByVal vStep)
 '************************************************************************
-'*	関数名			: Sub asCreatePatternJavascript
-'*	機能概要		: 会計連携パターン設定のJavaScript定義
-'*	引数			: ByVal vStep：ステップ1～5の区分
-'*	備考			:
-'*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
-'*					: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*  関数名      : Sub asCreatePatternJavascript
+'*  機能概要    : 会計連携パターン設定のJavaScript定義
+'*  引数        : ByVal vStep：ステップ1～5の区分
+'*  備考        :
+'*  更新履歴    : Rev 11.11.4  新規作成 by 吉村
+'*              : Rev 15.6.18  定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*              : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 吉村
 '************************************************************************
 	'ブランクチェック及びSQL文チェック
 	Call csFuncIsBlank()
@@ -117,12 +119,13 @@ $(function(){
 })
 <%
 '************************************************************************
-'*	Javascript関数名: asjChangeHeaderData
-'*	機能概要		: 選択中のﾍｯﾀﾞﾃﾞｰﾀ区分に応じた表示切替
-'*	引数			: xValue:4(ファイルヘッダ),1(伝票ヘッダ),0(明細),-4(ファイルフッタ)
-'*	戻り値			: なし
-'*	備考			:
-'*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
+'*  関数名      : asjChangeHeaderData
+'*  機能概要    : 選択中のﾍｯﾀﾞﾃﾞｰﾀ区分に応じた表示切替
+'*  引数        : xValue:4(ファイルヘッダ),1(伝票ヘッダ),0(明細),-4(ファイルフッタ),-5(ファイルエンド)
+'*  戻り値      : なし
+'*  備考        :
+'*  更新履歴    : Rev 11.11.4  新規作成 by 吉村
+'*              : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 吉村
 '************************************************************************
 %>
 function asjChangeHeaderData(xValue) {
@@ -155,54 +158,47 @@ function asjChangeHeaderData(xValue) {
 	$("#imgSelectDataHeader").attr("src", "<% = G_CON_IMG_BTN_DATA_HEADER_OFF %>");
 	$("#imgSelectDataMeisai").attr("src", "<% = G_CON_IMG_BTN_DATA_MEISAI_OFF %>");
 	$("#imgSelectFileFooter").attr("src", "<% = G_CON_IMG_BTN_FILE_FOOTER_OFF %>");
+	$("#imgSelectFileEnd").attr("src", "<% = G_CON_IMG_BTN_FILE_END_OFF %>");
 
 	var elum = $("#Koumoku");
 	if (elum[0] != undefined) {
 		elum[0].className = "txtNum4 txtOrder_" + xValue; 	
 	}
 
+    $(".rowFileHeader, .rowData, .rowDataHeader, .rowDataMeisai, .rowFileFooter, .rowFileEnd").hide()
 	switch (xValue) {
 	case 4:
 		$(".rowFileHeader").show();
-		$(".rowData").hide();
-		$(".rowDataHeader").hide();
-		$(".rowDataMeisai").hide();
-		$(".rowFileFooter").hide();
 		$("#imgSelectFileHeader").attr("src", "<% = G_CON_IMG_BTN_FILE_HEADER_ON %>");
 		break;
 	case 1:
-		$(".rowFileHeader").hide();
 		$(".rowData").show();
 		$(".rowDataHeader").show();
-		$(".rowDataMeisai").hide();
-		$(".rowFileFooter").hide();
 		$("#imgSelectDataHeader").attr("src", "<% = G_CON_IMG_BTN_DATA_HEADER_ON %>");
 		break;
 	case 0:
-		$(".rowFileHeader").hide();
 		$(".rowData").show();
-		$(".rowDataHeader").hide();
 		$(".rowDataMeisai").show();
-		$(".rowFileFooter").hide();
 		$("#imgSelectDataMeisai").attr("src", "<% = G_CON_IMG_BTN_DATA_MEISAI_ON %>");
 		break;
 	case -4:
-		$(".rowFileHeader").hide();
-		$(".rowData").hide();
-		$(".rowDataHeader").hide();
-		$(".rowDataMeisai").hide();
 		$(".rowFileFooter").show();
 		$("#imgSelectFileFooter").attr("src", "<% = G_CON_IMG_BTN_FILE_FOOTER_ON %>");
+		break;
+	case -5:
+		$(".rowFileEnd").show();
+		$("#imgSelectFileEnd").attr("src", "<% = G_CON_IMG_BTN_FILE_END_ON %>");
 		break;
 	}
 }
 <%
 '************************************************************************
-'*	Javascript関数名: asjChoiceColumn
-'*	機能概要		: 追加ボタン押下時の処理
-'*	引数			: vIdx：選択元項目INDEX
-'*	備考			:
-'*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
+'*  関数名      : asjChoiceColumn
+'*  機能概要    : 追加ボタン押下時の処理
+'*  引数        : vIdx：選択元項目INDEX
+'*  備考        :
+'*  更新履歴    : Rev 11.11.4  新規作成 by 吉村
+'*              : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 吉村
 '************************************************************************
 %>
 function asjChoiceColumn(vIdx) {
@@ -230,6 +226,9 @@ function asjChoiceColumn(vIdx) {
 		break;
 	case -4:
 		xClone.addClass("rowFileFooter");
+		break;
+	case -5:
+		xClone.addClass("rowFileEnd");
 		break;
 	}
 	<%'項目順%>

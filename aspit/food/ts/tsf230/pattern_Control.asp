@@ -2,31 +2,33 @@
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
-'*	ファイル名		: pattern_Control.asp
-'*	機能概要		: 会計連携ダウンロード：会計連携パターン設定のコントロール
-'*	備考			: 
-'*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
-'*					: Rev 12.4.6   [DL前実行ｽﾄｱﾄﾞ名]追加 by 田坂
-'*					: Rev 12.4.27  [ﾍｯﾀﾞﾃﾞｰﾀ有無区分]、[ﾍｯﾀﾞﾃﾞｰﾀ区分]、[固定出力区分]追加 by 吉村
-'*					: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
-'*					: Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
-'*                  : Rev 19.9.18  No.18_015 軽減税率対応(s-57) パターン名拡張 by 岩武
-'*                  : Rev 19.11.28 No.26 会計連携ダウンロードタイムアウトエラーの改善（s-1011） by 松尾
-'*                  : Rev 21.6.25  No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
-'*                  : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
+'*  ファイル名  : pattern_Control.asp
+'*  機能概要    : 会計連携ダウンロード：会計連携パターン設定のコントロール
+'*  備考        : 
+'*  更新履歴    : Rev 11.11.4  新規作成 by 吉村
+'*              : Rev 12.4.6   [DL前実行ｽﾄｱﾄﾞ名]追加 by 田坂
+'*              : Rev 12.4.27  [ﾍｯﾀﾞﾃﾞｰﾀ有無区分]、[ﾍｯﾀﾞﾃﾞｰﾀ区分]、[固定出力区分]追加 by 吉村
+'*              : Rev 15.6.18  定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*              : Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
+'*              : Rev 19.9.18  No.18_015 軽減税率対応(s-57) パターン名拡張 by 岩武
+'*              : Rev 19.11.28 No.26 会計連携ダウンロードタイムアウトエラーの改善（s-1011） by 松尾
+'*              : Rev 21.6.25  No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
+'*              : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 川上
+'*              : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 吉村
 '************************************************************************
 
 
 Function afGetPatternList(ByRef rListTbl(), ByRef rListCnt)
 '************************************************************************
-'*	関数名			: Function afGetPatternList
-'*	機能概要		: パターンリストの取得処理
-'*	引数			: ByRef rListTbl：リストデータ(OUT)
-'*					: ByRef rListCnt：検索結果レコード数(OUT)
-'*	戻り値			: True:正常時、False:異常時
-'*	備考			:
-'*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
-'*					: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*  関数名      : Function afGetPatternList
+'*  機能概要    : パターンリストの取得処理
+'*  引数        : ByRef rListTbl：リストデータ(OUT)
+'*              : ByRef rListCnt：検索結果レコード数(OUT)
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 11.11.4  新規作成 by 吉村
+'*              : Rev 15.6.18  定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*              : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 吉村
 '************************************************************************
 	
 	afGetPatternList = False
@@ -42,6 +44,7 @@ Function afGetPatternList(ByRef rListTbl(), ByRef rListCnt)
 	xStr = xStr & " WHEN 0 THEN '明細のみ'"
 	xStr = xStr & " WHEN 1 THEN '伝票ヘッダ＋明細'"
 	xStr = xStr & " WHEN 3 THEN 'ファイルヘッダ＋伝票ヘッダ＋明細＋ファイルフッタ'"
+	xStr = xStr & " WHEN 4 THEN '全銀固有形式(ファイルエンドあり)'"
 	xStr = xStr & " END"
 	xStr = xStr & ",M_会計連携DLﾊﾟﾀｰﾝ.説明"
 	xStr = xStr & ",M_会計連携DLﾊﾟﾀｰﾝ.ﾕｰｻﾞID"
@@ -145,26 +148,27 @@ End Function
 
 Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName, ByVal vExistHeaderData)
 '************************************************************************
-'*	関数名			: Function afGetColumnMotoList
-'*	機能概要		: 選択元項目リストの取得処理
-'*	引数			: ByRef rListTbl：リストデータ(OUT)
-'*					: ByRef rListCnt：検索結果レコード数(OUT)
-'*					: ByVal vViewName：ビュー名(IN)
-'*					: ByVal vExistHeaderData：ﾍｯﾀﾞﾃﾞｰﾀ有無区分(IN)
-'*	戻り値			: True:正常時、False:異常時
-'*	備考			:
-'*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
-'*					: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
-'*					: Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
-'*                  : Rev 19.11.28 No.26 会計連携ダウンロードタイムアウトエラーの改善（s-1011） by 松尾
-'*                  : Rev 21.6.25  No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
+'*  関数名      : Function afGetColumnMotoList
+'*  機能概要    : 選択元項目リストの取得処理
+'*  引数        : ByRef rListTbl：リストデータ(OUT)
+'*              : ByRef rListCnt：検索結果レコード数(OUT)
+'*              : ByVal vViewName：ビュー名(IN)
+'*              : ByVal vExistHeaderData：ﾍｯﾀﾞﾃﾞｰﾀ有無区分(IN)
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 11.11.4  新規作成 by 吉村
+'*              : Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*              : Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
+'*              : Rev 19.11.28 No.26 会計連携ダウンロードタイムアウトエラーの改善（s-1011） by 松尾
+'*              : Rev 21.6.25  No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
+'*              : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 吉村
 '************************************************************************
 
 	afGetColumnMotoList = False
 	
 	'SQL文
 	xStr = ""
-	If CInt(vExistHeaderData) = 3 Then
+	If CInt(vExistHeaderData) = 3 Or CInt(vExistHeaderData) = 4 Then
 		xStr = xStr & "SELECT"
 		xStr = xStr & " 0 AS 固定値区分"
 		xStr = xStr & ",'ファイルヘッダ' AS 項目名"
@@ -319,7 +323,7 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName, 
 	xStr = xStr & ",0 AS 出力桁数"
 	xStr = xStr & ",0 AS 出力小数点桁数"
 	xStr = xStr & ",0 AS 端数処理表示ﾌﾗｸﾞ"
-	If CInt(vExistHeaderData) = 3 Then
+	If CInt(vExistHeaderData) = 3 Or CInt(vExistHeaderData) = 4 Then
 		xStr = xStr & " UNION"
 		xStr = xStr & " "
 		xStr = xStr & "SELECT"
@@ -330,6 +334,21 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName, 
 		xStr = xStr & ",0 AS ﾌｫｰﾏｯﾄ対象"
 		xStr = xStr & ",-4 AS 項目区分"
 		xStr = xStr & ",11 AS ソート用区分"
+		xStr = xStr & ",0 AS 出力桁数"
+		xStr = xStr & ",0 AS 出力小数点桁数"
+		xStr = xStr & ",0 AS 端数処理表示ﾌﾗｸﾞ"
+	End If
+	If CInt(vExistHeaderData) = 4 Then
+		xStr = xStr & " UNION"
+		xStr = xStr & " "
+		xStr = xStr & "SELECT"
+		xStr = xStr & " 0 AS 固定値区分"
+		xStr = xStr & ",'ファイルエンド' AS 項目名"
+		xStr = xStr & ",1 AS 項目型"
+		xStr = xStr & ",0 AS column_id"
+		xStr = xStr & ",0 AS ﾌｫｰﾏｯﾄ対象"
+		xStr = xStr & ",-5 AS 項目区分"
+		xStr = xStr & ",19 AS ソート用区分"
 		xStr = xStr & ",0 AS 出力桁数"
 		xStr = xStr & ",0 AS 出力小数点桁数"
 		xStr = xStr & ",0 AS 端数処理表示ﾌﾗｸﾞ"
@@ -888,20 +907,13 @@ On Error Resume Next
                 xIsHeaderData = cfNullToDefault(Request("hidAddIsHeaderData_" & xIdx), 0)
                 xColFixType = cfNullToDefault(Request("hidAddColFixType_" & xIdx),"NULL")
                 xColFixValue = cfIIf(xColFixType="NULL", "''", "''")
-                xHasuFlg = cfNullToDefault(Request("hidHasuDispKbn_" & xIdx),0)
-                xHasuKeta = cfNullToDefault(Request("txtHasuKetasu_" & xIdx),0)
-                xHasuKbn = cfNullToDefault(Request("txtHasuShoriKbn_" & xIdx),0)
-                xSortJun = cfNullToDefault(Request("txtSortJun_" & xIdx),"NULL")
-                xSortKbn = cfNullToDefault(Request("selSortKbn_" & xIdx),"NULL")
-                xGyoStartNum = cfNullToDefault(Request("txtGyoStepNum_" & xIdx),0)
-                xGyoStep = cfNullToDefault(Request("txtGyoAddStep_" & xIdx),0)
-                xFurikomiShiteiKbn = cfNullToZero(Request("selFurikomiShiteiKbn_" & xIdx))
                 If IsNumeric(Request("txtAddOrder_" & xIdx)) Then
                     xSortOrder = Request("txtAddOrder_" & xIdx)
                 Else
                     xSortOrder = 999
                 End If
                 
+                'ステップ2での追加をINSERT(※大半の項目はステップ3で設定なので、大半の項目はデフォルト値でINSERT)
                 'SQL文
                 xStr = "INSERT INTO [WM_会計連携DLﾊﾟﾀｰﾝ詳細]"
                 xStr = xStr & "([SESSIONID]"
@@ -925,7 +937,6 @@ On Error Resume Next
                 xStr = xStr & ",[固定出力区分]"
                 xStr = xStr & ",[ｿｰﾄ優先順]"
                 xStr = xStr & ",[ｿｰﾄ方法]"
-                xStr = xStr & ",[振込指定区分]"
                 xStr = xStr & ")"
                 xStr = xStr & "VALUES"
                 xStr = xStr & "('" & apstrSessionId & "'"   '<SESSIONID, varchar(20),>
@@ -949,7 +960,6 @@ On Error Resume Next
                 xStr = xStr & "," & xColFixType             '<固定出力区分, numeric(2,0),>
                 xStr = xStr & ",0"                          '<ｿｰﾄ優先順, numeric(3,0),>
                 xStr = xStr & ",0"                          '<ｿｰﾄ方法, numeric(1,0),>
-                xStr = xStr & "," & xFurikomiShiteiKbn      '<振込指定区分, numeric(1,0),>
                 xStr = xStr & ")"
                 Call asOutputDebugModeSqlLogTxt("afUpdateWorkPatternDetailList(pattern_Control.asp)", xStr)
                 
