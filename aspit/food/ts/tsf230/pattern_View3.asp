@@ -429,17 +429,20 @@ For Each lineType in types
 			</td>
 			<%	If lineType = 4 Or lineType = -4 Or lineType = -5 Then %>
 			<td class="cell_field" colspan="2" nowrap>
-				<select name="selColFixType_<% = xIdx %>" id="selColFixType_<% = xIdx %>" class="sel_100per">
-					<option value="0" <% = cfCompareToSelected(xDetailColFixType, 0) %>>固定値</option>
-					<%	If lineType = 4 Or lineType = -4 Then %>
-					<option value="1" <% = cfCompareToSelected(xDetailColFixType, 1) %>>データ処理日付</option>
-					<option value="2" <% = cfCompareToSelected(xDetailColFixType, 2) %>>データ処理時間</option>
-					<option value="3" <% = cfCompareToSelected(xDetailColFixType, 3) %>>企業コード</option>
-					<%	End If %>
-					<%	If lineType = -4 Then %>
-					<option value="4" <% = cfCompareToSelected(xDetailColFixType, 4) %>>レコード件数</option>
-					<%	End If %>
-				</select>
+                <select name="selColFixType_<% = xIdx %>" id="selColFixType_<% = xIdx %>" class="sel_100per">
+                    <option value="0" <% = cfCompareToSelected(xDetailColFixType, 0) %>>固定値</option>
+                    <%  If lineType = 4 Or lineType = -4 Then %>
+                    <option value="1" <% = cfCompareToSelected(xDetailColFixType, 1) %>>データ処理日付</option>
+                    <option value="2" <% = cfCompareToSelected(xDetailColFixType, 2) %>>データ処理時間</option>
+                    <option value="3" <% = cfCompareToSelected(xDetailColFixType, 3) %>>企業コード</option>
+                    <%  End If %>
+                    <%  If lineType = -4 Then %>
+                    <option value="4" <% = cfCompareToSelected(xDetailColFixType, 4) %>>レコード件数</option>
+                        <%  If InStr(xViewName, "全銀" ) > 0 Then %>
+                        <option value="5" <% = cfCompareToSelected(xDetailColFixType, 5) %>>合計金額</option>
+                        <%  End If %>
+                    <%  End If %>
+                </select>
 			</td>
 			<%	Else %>
 			<td class="cell_field" nowrap>

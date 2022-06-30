@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
 '*              : Rev 19.9.18  No.18_015 軽減税率対応(s-57) パターン名拡張、ボタン押下不可制御を追加 by 岩武
 '*              : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 吉村
+'*              : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 川上
 '************************************************************************
 
 Sub asCreatePatternJavascript(ByVal vStep)
@@ -1969,6 +1970,7 @@ function asjGoStep5() {
 '*                  :       実施する    : 1
 '*	備考			:
 '*					: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*                  : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 川上
 '************************************************************************
 %>
 function asChangeOutputMode(vVal) {
@@ -1996,7 +1998,11 @@ function asChangeOutputMode(vVal) {
 		$("#idSelDay_From").prop("disabled",false);
 		$("#idSelDay_To").prop("disabled",false);
 		$("input[name=rdoOutputSpan]").prop("disabled",false);
-		$("input[name=rdoChushutsuKbn]").prop("disabled",false);
+		$("#rdoChushutsuKbn_2").prop("disabled",false);
+        if (!$("input[name=hidViewName]").val().match("全銀")) {
+            $("#rdoChushutsuKbn_1").prop("disabled",false);
+            $("#rdoChushutsuKbn_3").prop("disabled",false);
+        }
 		$("input[name=rdoEmptyFileKbn]").prop("disabled",false);
 		$("input[name=rdoFileConfig]").prop("disabled",false);
 
@@ -2026,6 +2032,7 @@ function asChangeOutputMode(vVal) {
 '*                  :       毎日    : 2
 '*	備考			:
 '*					: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*                  : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 川上
 '************************************************************************
 %>
 function asChangeOutputSpan(vVal) {
@@ -2033,7 +2040,9 @@ function asChangeOutputSpan(vVal) {
 	switch (vVal) {
 	case "1":
 		$("#selOutputSpan_Date").prop("disabled",false);
-		$("#rdoChushutsuKbn_3").prop("disabled",false);	
+		if (!$("input[name=hidViewName]").val().match("全銀")) {
+            $("#rdoChushutsuKbn_3").prop("disabled",false); 
+        }
 		break;
 	case "2":
 		$("#selOutputSpan_Date").prop("disabled",true);
