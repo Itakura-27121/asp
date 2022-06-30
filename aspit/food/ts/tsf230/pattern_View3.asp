@@ -2,29 +2,31 @@
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
-'*	ファイル名		: pattern_View3.asp
-'*	機能概要		: 会計連携ダウンロード：会計連携パターン設定HTML(詳細設定画面)
-'*	備考			: 
-'*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
-'*					: Rev 12.4.6   [DL前実行ｽﾄｱﾄﾞ名]追加 by 田坂
-'*					: Rev 12.4.27  [ﾍｯﾀﾞﾃﾞｰﾀ有無区分]、[ﾍｯﾀﾞﾃﾞｰﾀ区分]、[固定出力区分]追加 by 吉村
-'*					: Rev 12.5.9  yymmdd(和暦)フォーマットに対応（商奉行対応） by 吉村
-'*					: Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
-'*                  : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
+'*  ファイル名  : pattern_View3.asp
+'*  機能概要    : 会計連携ダウンロード：会計連携パターン設定HTML(詳細設定画面)
+'*  備考        : 
+'*  更新履歴    : Rev 11.11.4  新規作成 by 吉村
+'*              : Rev 12.4.6   [DL前実行ｽﾄｱﾄﾞ名]追加 by 田坂
+'*              : Rev 12.4.27  [ﾍｯﾀﾞﾃﾞｰﾀ有無区分]、[ﾍｯﾀﾞﾃﾞｰﾀ区分]、[固定出力区分]追加 by 吉村
+'*              : Rev 12.5.9   yymmdd(和暦)フォーマットに対応（商奉行対応） by 吉村
+'*              : Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
+'*              : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 川上
+'*              : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 吉村
 '************************************************************************
 
 Sub asCreatePatternHtml_3()
 '************************************************************************
-'*	関数名			: Sub asCreatePatternHtml_3
-'*	機能概要		: 会計連携パターン設定(詳細設定画面)の処理画面作成
-'*	引数			: なし
-'*	備考			:
-'*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
-'*					: Rev 12.4.6   [DL前実行ｽﾄｱﾄﾞ名]追加 by 田坂
-'*					: Rev 12.4.27  [ﾍｯﾀﾞﾃﾞｰﾀ有無区分]、[ﾍｯﾀﾞﾃﾞｰﾀ区分]、[固定出力区分]追加 by 吉村
-'*					: Rev 12.5.9  yymmdd(和暦)フォーマットに対応（商奉行対応） by 吉村
-'*					: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
-'*					: Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
+'*  関数名      : Sub asCreatePatternHtml_3
+'*  機能概要    : 会計連携パターン設定(詳細設定画面)の処理画面作成
+'*  引数        : なし
+'*  備考        :
+'*  更新履歴    : Rev 11.11.4  新規作成 by 吉村
+'*              : Rev 12.4.6   [DL前実行ｽﾄｱﾄﾞ名]追加 by 田坂
+'*              : Rev 12.4.27  [ﾍｯﾀﾞﾃﾞｰﾀ有無区分]、[ﾍｯﾀﾞﾃﾞｰﾀ区分]、[固定出力区分]追加 by 吉村
+'*              : Rev 12.5.9   yymmdd(和暦)フォーマットに対応（商奉行対応） by 吉村
+'*              : Rev 15.6.18  定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*              : Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
+'*              : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 吉村
 '************************************************************************
 Dim xType				'[M_会計連携DLﾊﾟﾀｰﾝ].[区分]
 Dim xDLPatternName		'[M_会計連携DLﾊﾟﾀｰﾝ].[ﾊﾟﾀｰﾝ名称]
@@ -267,6 +269,13 @@ ElseIf CInt(xExistHeaderData) = 3 Then
 	types(1) = 1
 	types(2) = 0
 	types(3) = -4
+ElseIf CInt(xExistHeaderData) = 4 Then
+	ReDim types(4)
+	types(0) = 4
+	types(1) = 1
+	types(2) = 0
+	types(3) = -4
+	types(4) = -5
 Else
 	ReDim types(0)
 	types(0) = 0
@@ -284,6 +293,8 @@ For Each lineType in types
 			<td width="100px" class="cell_header cell_center" colspan="2" nowrap>ヘッダ変換区分</td>
 			<%	ElseIf lineType = -4 Then %>
 			<td width="100px" class="cell_header cell_center" colspan="2" nowrap>フッタ変換区分</td>
+			<%	ElseIf lineType = -5 Then %>
+			<td width="100px" class="cell_header cell_center" colspan="2" nowrap>エンド変換区分</td>
 			<%	Else %>
 			<td width="100px" class="cell_header cell_center" nowrap>変換区分</td>
 			<td class="cell_header cell_center" nowrap>集計区分</td>
@@ -399,6 +410,8 @@ For Each lineType in types
 						Response.Write "ファイルヘッダ"
 					Case -4
 						Response.Write "ファイルフッタ"
+					Case -5
+						Response.Write "ファイルエンド"
 					Case Else
 						Response.Write "伝票明細"
 					End Select
@@ -414,13 +427,15 @@ For Each lineType in types
 				<% = xDetailViewColName %>
 				<input type="hidden" name="hidViewColName_<% = xIdx %>" id="hidViewColName_<% = xIdx %>" value="<% = xDetailViewColName %>" />
 			</td>
-			<%	If lineType = 4 Or lineType = -4 Then %>
+			<%	If lineType = 4 Or lineType = -4 Or lineType = -5 Then %>
 			<td class="cell_field" colspan="2" nowrap>
 				<select name="selColFixType_<% = xIdx %>" id="selColFixType_<% = xIdx %>" class="sel_100per">
 					<option value="0" <% = cfCompareToSelected(xDetailColFixType, 0) %>>固定値</option>
+					<%	If lineType = 4 Or lineType = -4 Then %>
 					<option value="1" <% = cfCompareToSelected(xDetailColFixType, 1) %>>データ処理日付</option>
 					<option value="2" <% = cfCompareToSelected(xDetailColFixType, 2) %>>データ処理時間</option>
 					<option value="3" <% = cfCompareToSelected(xDetailColFixType, 3) %>>企業コード</option>
+					<%	End If %>
 					<%	If lineType = -4 Then %>
 					<option value="4" <% = cfCompareToSelected(xDetailColFixType, 4) %>>レコード件数</option>
 					<%	End If %>
@@ -489,7 +504,7 @@ For Each lineType in types
 				<% End If %>
 			</td>
 			<td class="cell_field" nowrap>
-<%			If xDetailViewColName <> "ダミー項目" And CInt(xDetailIsHeaderData) <> 4 And CInt(xDetailIsHeaderData) <> -4 Then %>
+<%			If xDetailViewColName <> "ダミー項目" And CInt(xDetailIsHeaderData) <> 4 And CInt(xDetailIsHeaderData) <> -4 And CInt(xDetailIsHeaderData) <> -5 Then %>
 				<input type="hidden" name="hidColFixFlg_<% = xIdx %>" id="hidColFixFlg_<% = xIdx %>" value="0" />
 				&nbsp;
 <%			Else %>
