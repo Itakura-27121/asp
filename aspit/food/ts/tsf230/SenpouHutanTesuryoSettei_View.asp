@@ -181,7 +181,7 @@ Dim xIdx
 <%      
         Next
         
-        xSelectCount = apSenpouHutanTesuryoSetteiCnt + 1
+        xSelectCount = apSenpouHutanTesuryoSetteiCnt 
         
 %>
         </tbody>
@@ -220,8 +220,8 @@ Dim xIdx
     </table>
     <input type="hidden" name="hidDispMode" value="3">
     <input type="hidden" name="hidShoriMode" value="0">
-    <input type="hidden" id="hidSelectCount" name="hidSelectCount" value="<% = xSelectCount %>" />
-    <input type="hidden" id="hidAddCount" name="hidAddCount" value="<% = xSelectCount %>" />
+    <input type="hiddena" id="hidSelectCount" name="hidSelectCount" value="<% = xSelectCount %>" />
+    <input type="hiddena" id="hidAddCount" name="hidAddCount" value="<% = xSelectCount + 1 %>" />
 
 <%
     'セッションチェック用hidden項目
