@@ -95,6 +95,7 @@ function asjCheckUpdate() {
             if(blankIndex > -1){
                 alert('基準振込金額を詰めて設定してください。');
                 $("#txtKijunHurikomiKingaku_" + xIdx).focus();
+                $("#hidSelectCount").val(xAddCount);
                 return false;
             }
             <%'大小チェック %>
