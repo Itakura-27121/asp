@@ -31,7 +31,7 @@ Sub asCreateSenpouHutanTesuryoSetteiJavascript()
 $(function() {
     var xSelectCount = $("#hidSelectCount").val();
     afCanmaFormat($("#txtSaiteiShiharaiKingaku"));
-    for (xIdx = 0; xIdx < xSelectCount; xIdx++) {
+    for (xIdx = 0; xIdx <= xSelectCount; xIdx++) {
         afCanmaFormat($("#txtKijunHurikomiKingaku_" + xIdx));
         afCanmaFormat($("#txtDenshinDouten_" + xIdx));
         afCanmaFormat($("#txtDenshinDoukou_" + xIdx));
@@ -90,10 +90,12 @@ function asjCheckUpdate() {
         <%'空白チェック %>
         if($("#txtKijunHurikomiKingaku_" + xIdx).val() === ''){
                 blankIndex = xIdx;
+                $("#hidSelectCount").val($("#hidSelectCount").val() - 0 - 1);
         }else {
             if(blankIndex > -1){
                 alert('基準振込金額を詰めて設定してください。');
                 $("#txtKijunHurikomiKingaku_" + xIdx).focus();
+                $("#hidSelectCount").val(xAddCount);
                 return false;
             }
             <%'大小チェック %>
@@ -109,6 +111,7 @@ function asjCheckUpdate() {
     if(blankIndex > -1){
         if(confirm('基準振込金額が未入力の行は設定されませんが、更新してもよろしいですか？') == false ){
         $("#txtKijunHurikomiKingaku_" + blankIndex).focus();
+        $("#hidSelectCount").val(xAddCount);
         return false;
         }
     }
@@ -162,6 +165,7 @@ function asjAddRow() {
     xClone.find(".txtBunsyoTakou").attr("id","txtBunsyoTakou_"+xAddCount);
     xClone.find(".txtBunsyoTakou").val("0");
     $("#tbodySenpouHutanTesuryoSetteiDefine").append(xClone);
+    $("#hidSelectCount").val($("#hidSelectCount").val() - 0 + 1);
     $("#hidAddCount").val($("#hidAddCount").val() - 0 + 1);
 }
 <%
