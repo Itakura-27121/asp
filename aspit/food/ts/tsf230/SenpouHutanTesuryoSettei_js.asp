@@ -185,13 +185,19 @@ function afCanmaFormat(vObject){
         <%'全角→半角へ %>
         csFuncToHankaku(vObject.get(0));
         <%'マイナス値チェック %>
-        cfValidateMinus_ById(xId);
+        if(cfValidateMinus_ById(xId) == false){
+            vObject.val('');
+        }
         <%'数値チェック %>
         if(csIsNumeric2(xId,10,0)){
             <%'カンマ処理 %>
             vObject.val(cfChgNumToStr(vObject.val(), 1));
         }else {
-            vObject.val('') ;
+            vObject.val('');
+        }
+        <%'テキストボックスが空の場合は0にする %>
+        if(vObject.val() == ''){
+            vObject.val('0');
         }
 }
 
