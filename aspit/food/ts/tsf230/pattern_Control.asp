@@ -1329,12 +1329,13 @@ End Function
 
 Function afInsertPatternInfoWorkData()
 '************************************************************************
-'*	関数名			: Function afInsertPatternInfoWorkData
-'*	機能概要		: パターン情報のワークテーブル登録処理(マスタから)
-'*	引数			: なし
-'*	戻り値			: True:正常時、False:異常時
-'*	備考			:
-'*	更新履歴		: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*  関数名          : Function afInsertPatternInfoWorkData
+'*  機能概要        : パターン情報のワークテーブル登録処理(マスタから)
+'*  引数            : なし
+'*  戻り値          : True:正常時、False:異常時
+'*  備考            :
+'*  更新履歴        : Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*                  : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '************************************************************************
     Dim xParameterList
     Dim xRcdCount
@@ -1351,7 +1352,7 @@ Function afInsertPatternInfoWorkData()
     xStr = xStr & ",[作成日時]"
     xStr = xStr & ",[サーバー名]"
     xStr = xStr & ",[ﾊﾟﾀｰﾝCD]"
-	xStr = xStr & ",[区分]"
+    xStr = xStr & ",[区分]"
     xStr = xStr & ",[機能区分]"
     xStr = xStr & ",[企業CD]"
     xStr = xStr & ",[店舗CD]"
@@ -1361,59 +1362,61 @@ Function afInsertPatternInfoWorkData()
     xStr = xStr & ",[ﾍｯﾀﾞ出力有無]"
     xStr = xStr & ",[DL対象]"
     xStr = xStr & ",[対象Viewﾃｰﾌﾞﾙ名]"
-	xStr = xStr & ",[ﾊﾟﾀｰﾝ名称]"
-	xStr = xStr & ",[DLﾌｧｲﾙ名]"
-	xStr = xStr & ",[説明]"
-	xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ有無区分]"
-	xStr = xStr & ",[経費区分表示ﾌﾗｸﾞ]"
-	xStr = xStr & ",[仕入先表示ﾌﾗｸﾞ]"
-	xStr = xStr & ",[FC企業表示ﾌﾗｸﾞ]"
-	xStr = xStr & ",[店舗表示ﾌﾗｸﾞ]"
-	xStr = xStr & ",[会計ｿﾌﾄCD]"
-	xStr = xStr & ",[DL前実行ｽﾄｱﾄﾞ名]"
-	xStr = xStr & ")"
+    xStr = xStr & ",[ﾊﾟﾀｰﾝ名称]"
+    xStr = xStr & ",[DLﾌｧｲﾙ名]"
+    xStr = xStr & ",[説明]"
+    xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ有無区分]"
+    xStr = xStr & ",[経費区分表示ﾌﾗｸﾞ]"
+    xStr = xStr & ",[仕入先表示ﾌﾗｸﾞ]"
+    xStr = xStr & ",[FC企業表示ﾌﾗｸﾞ]"
+    xStr = xStr & ",[店舗表示ﾌﾗｸﾞ]"
+    xStr = xStr & ",[会計ｿﾌﾄCD]"
+    xStr = xStr & ",[DL前実行ｽﾄｱﾄﾞ名]"
+    xStr = xStr & ",[対象期間制御区分]"
+    xStr = xStr & ")"
     xStr = xStr & " SELECT "
- 	xStr = xStr & " ?"
-	xStr = xStr & ",?"
-	xStr = xStr & ",?"
-	Call xParameterList.AddVarchar(apstrSessionId,20)	'SESSIONID
-	Call xParameterList.AddVarchar(apstrCreateDate,19)	'作成日時
-	Call xParameterList.AddVarchar(apstrServerName,20)	'サーバー名  
-	xStr = xStr & ",[ﾊﾟﾀｰﾝCD]"
-	xStr = xStr & ",[区分]"
+    xStr = xStr & " ?"
     xStr = xStr & ",?"
-	Call xParameterList.AddNumeric(Right(Session("PROCID"),1),1,0)	'機能区分
     xStr = xStr & ",?"
-	Call xParameterList.AddNumeric(Session("wk_ComCD"),8,0)		'企業CD
+    Call xParameterList.AddVarchar(apstrSessionId,20)   'SESSIONID
+    Call xParameterList.AddVarchar(apstrCreateDate,19)  '作成日時
+    Call xParameterList.AddVarchar(apstrServerName,20)  'サーバー名  
+    xStr = xStr & ",[ﾊﾟﾀｰﾝCD]"
+    xStr = xStr & ",[区分]"
+    xStr = xStr & ",?"
+    Call xParameterList.AddNumeric(Right(Session("PROCID"),1),1,0)  '機能区分
+    xStr = xStr & ",?"
+    Call xParameterList.AddNumeric(Session("wk_ComCD"),8,0)     '企業CD
     xStr = xStr & ",[店舗CD]"
     xStr = xStr & ",[特定ﾕｰｻﾞID]"
     xStr = xStr & ",[出力形式]"
     xStr = xStr & ",[圧縮形式]"
     xStr = xStr & ",[ﾍｯﾀﾞ出力有無]"
     xStr = xStr & ",[DL対象]"
-	xStr = xStr & ",[対象Viewﾃｰﾌﾞﾙ名]"
-	xStr = xStr & ",[ﾊﾟﾀｰﾝ名称]"
-	xStr = xStr & ",[DLﾌｧｲﾙ名]"
-	xStr = xStr & ",[説明]"
-	xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ有無区分]"
-	xStr = xStr & ",[経費区分表示ﾌﾗｸﾞ]"
-	xStr = xStr & ",[仕入先表示ﾌﾗｸﾞ]"
-	xStr = xStr & ",[FC企業表示ﾌﾗｸﾞ]"
-	xStr = xStr & ",[店舗表示ﾌﾗｸﾞ]"
-	xStr = xStr & ",[会計ｿﾌﾄCD]"
-	xStr = xStr & ",[DL前実行ｽﾄｱﾄﾞ名]"
-	xStr = xStr & " FROM [M_会計連携DLﾊﾟﾀｰﾝ] WITH(NOLOCK)"
-	xStr = xStr & " WHERE 企業CD = ?"
-	xStr = xStr & " AND ﾊﾟﾀｰﾝCD = ?"
+    xStr = xStr & ",[対象Viewﾃｰﾌﾞﾙ名]"
+    xStr = xStr & ",[ﾊﾟﾀｰﾝ名称]"
+    xStr = xStr & ",[DLﾌｧｲﾙ名]"
+    xStr = xStr & ",[説明]"
+    xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ有無区分]"
+    xStr = xStr & ",[経費区分表示ﾌﾗｸﾞ]"
+    xStr = xStr & ",[仕入先表示ﾌﾗｸﾞ]"
+    xStr = xStr & ",[FC企業表示ﾌﾗｸﾞ]"
+    xStr = xStr & ",[店舗表示ﾌﾗｸﾞ]"
+    xStr = xStr & ",[会計ｿﾌﾄCD]"
+    xStr = xStr & ",[DL前実行ｽﾄｱﾄﾞ名]"
+    xStr = xStr & ",[対象期間制御区分]"
+    xStr = xStr & " FROM [M_会計連携DLﾊﾟﾀｰﾝ] WITH(NOLOCK)"
+    xStr = xStr & " WHERE 企業CD = ?"
+    xStr = xStr & " AND ﾊﾟﾀｰﾝCD = ?"
 
-	Call xParameterList.AddNumeric(Request("hidKigyoCd"),8,0)			'ﾛｸﾞｲﾝ企業CD
-	Call xParameterList.AddNumeric(apintPatternCd,5,0)					'ﾊﾟﾀｰﾝCD
+    Call xParameterList.AddNumeric(Request("hidKigyoCd"),8,0)           'ﾛｸﾞｲﾝ企業CD
+    Call xParameterList.AddNumeric(apintPatternCd,5,0)                  'ﾊﾟﾀｰﾝCD
 
     'INSERT実行
     If Not cfExecSql_Param(xStr, xParameterList, xRcdCount, "afInsertPatternInfoWorkData(pattern_Control.asp)", P_CON_LOG_NAME, apblnDegugMode) Then
-		apstrMessage = MSG_ERR001
-		Set xParameterList = Nothing
-	    Exit Function
+        apstrMessage = MSG_ERR001
+        Set xParameterList = Nothing
+        Exit Function
     End If
     xParameterList.Clear()
   
@@ -2126,15 +2129,16 @@ End Function
 
 Function afInsertPatternData(ByVal vPatternCd)
 '************************************************************************
-'*	関数名			: Function afInsertPatternData
-'*	機能概要		: 各会計連携DLﾊﾟﾀｰﾝデータの追加処理
-'*	引数			: ByVal vPatternCd：ﾊﾟﾀｰﾝCD(IN)
-'*	戻り値			: True:正常時、False:異常時
-'*	備考			:
-'*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
-'*					: Rev 12.4.6   [DL前実行ｽﾄｱﾄﾞ名]追加 by 田坂
-'*					: Rev 12.4.27  [ﾍｯﾀﾞﾃﾞｰﾀ有無区分]追加 by 吉村
-'*					: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*  関数名          : Function afInsertPatternData
+'*  機能概要        : 各会計連携DLﾊﾟﾀｰﾝデータの追加処理
+'*  引数            : ByVal vPatternCd：ﾊﾟﾀｰﾝCD(IN)
+'*  戻り値          : True:正常時、False:異常時
+'*  備考            :
+'*  更新履歴        : Rev 11.11.4  新規作成 by 吉村
+'*                  : Rev 12.4.6   [DL前実行ｽﾄｱﾄﾞ名]追加 by 田坂
+'*                  : Rev 12.4.27  [ﾍｯﾀﾞﾃﾞｰﾀ有無区分]追加 by 吉村
+'*                  : Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*                  : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '************************************************************************
 Dim xIsSummary
 Dim xOutputTani
@@ -2145,84 +2149,86 @@ Dim xParameterList
 
 'エラー時も次のステップへ進む
 On Error Resume Next
-		
-	afInsertPatternData = False
-	
-	xCreateDate = cfSetDateTime()
+        
+    afInsertPatternData = False
+    
+    xCreateDate = cfSetDateTime()
 
 
-	Set xParameterList = New ParameterList
-	'M_会計連携DLﾊﾟﾀｰﾝ
-	xStr = "INSERT INTO [M_会計連携DLﾊﾟﾀｰﾝ]"
-	xStr = xStr & "([企業CD]"
-	xStr = xStr & ",[ﾊﾟﾀｰﾝCD]"
-	xStr = xStr & ",[区分]"
-	xStr = xStr & ",[ﾊﾟﾀｰﾝ名称]"
-	xStr = xStr & ",[出力形式]"
-	xStr = xStr & ",[ﾍｯﾀﾞ出力有無]"
-	xStr = xStr & ",[会計ｿﾌﾄCD]"
-	xStr = xStr & ",[DLﾌｧｲﾙ名]"
-	xStr = xStr & ",[対象Viewﾃｰﾌﾞﾙ名]"
-	xStr = xStr & ",[伝票集計]"
-	xStr = xStr & ",[計上日集計]"
-	xStr = xStr & ",[DL前実行ｽﾄｱﾄﾞ名]"
-	xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ有無区分]"
-	xStr = xStr & ",[圧縮形式]"
-	xStr = xStr & ",[DL対象]"
-	xStr = xStr & ",[店舗CD]"
-	xStr = xStr & ",[特定ﾕｰｻﾞID]"
-	xStr = xStr & ",[説明]"
-	xStr = xStr & ",[経費区分表示ﾌﾗｸﾞ]"
-	xStr = xStr & ",[仕入先表示ﾌﾗｸﾞ]"
-	xStr = xStr & ",[FC企業表示ﾌﾗｸﾞ]"
-	xStr = xStr & ",[店舗表示ﾌﾗｸﾞ]"
-	xStr = xStr & ",[機能区分]"
-	xStr = xStr & ",[表示順]"
-	xStr = xStr & ",[伝票ヘッダ出力位置区分]"
-	xStr = xStr & ",[ﾕｰｻﾞID]"
-	xStr = xStr & ",[更新日付])"
-	xStr = xStr & "SELECT"
-	xStr = xStr & " " & Session("WK_ComCd")
-	xStr = xStr & "," & vPatternCd
-	xStr = xStr & ",[区分]"
-	xStr = xStr & ",[ﾊﾟﾀｰﾝ名称]"
-	xStr = xStr & ",[出力形式]"
-	xStr = xStr & ",[ﾍｯﾀﾞ出力有無]"
-	xStr = xStr & ",[会計ｿﾌﾄCD]"
-	xStr = xStr & ",[DLﾌｧｲﾙ名]"
-	xStr = xStr & ",[対象Viewﾃｰﾌﾞﾙ名]"
-	xStr = xStr & ",[伝票集計]"
-	xStr = xStr & ",[計上日集計]"
-	xStr = xStr & ",[DL前実行ｽﾄｱﾄﾞ名]"
-	xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ有無区分]"
-	xStr = xStr & ",[圧縮形式]"
-	xStr = xStr & ",[DL対象]"
-	xStr = xStr & ",[店舗CD]"
-	xStr = xStr & ",[特定ﾕｰｻﾞID]"
-	xStr = xStr & ",[説明]"
-	xStr = xStr & ",[経費区分表示ﾌﾗｸﾞ]"
-	xStr = xStr & ",[仕入先表示ﾌﾗｸﾞ]"
-	xStr = xStr & ",[FC企業表示ﾌﾗｸﾞ]"
-	xStr = xStr & ",[店舗表示ﾌﾗｸﾞ]"
-	xStr = xStr & ",[機能区分]"
-	xStr = xStr & ",0"
-	xStr = xStr & ",1"
-	xStr = xStr & ",'" & SESSION("LogonID") & "'"
-	xStr = xStr & ",'" & xCreateDate & "'"
-	xStr = xStr & " FROM"
-	xStr = xStr & " [WM_会計連携DLﾊﾟﾀｰﾝ]"
-	xStr = xStr & " WHERE [SESSIONID] = '" & apstrSessionId & "'"
-	xStr = xStr & "   AND [作成日時] = '" & apstrCreateDate & "'"
-	xStr = xStr & "   AND [サーバー名] = '" & apstrServerName & "'"
-	
-	'INSERT実行
+    Set xParameterList = New ParameterList
+    'M_会計連携DLﾊﾟﾀｰﾝ
+    xStr = "INSERT INTO [M_会計連携DLﾊﾟﾀｰﾝ]"
+    xStr = xStr & "([企業CD]"
+    xStr = xStr & ",[ﾊﾟﾀｰﾝCD]"
+    xStr = xStr & ",[区分]"
+    xStr = xStr & ",[ﾊﾟﾀｰﾝ名称]"
+    xStr = xStr & ",[出力形式]"
+    xStr = xStr & ",[ﾍｯﾀﾞ出力有無]"
+    xStr = xStr & ",[会計ｿﾌﾄCD]"
+    xStr = xStr & ",[DLﾌｧｲﾙ名]"
+    xStr = xStr & ",[対象Viewﾃｰﾌﾞﾙ名]"
+    xStr = xStr & ",[伝票集計]"
+    xStr = xStr & ",[計上日集計]"
+    xStr = xStr & ",[DL前実行ｽﾄｱﾄﾞ名]"
+    xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ有無区分]"
+    xStr = xStr & ",[圧縮形式]"
+    xStr = xStr & ",[DL対象]"
+    xStr = xStr & ",[店舗CD]"
+    xStr = xStr & ",[特定ﾕｰｻﾞID]"
+    xStr = xStr & ",[説明]"
+    xStr = xStr & ",[経費区分表示ﾌﾗｸﾞ]"
+    xStr = xStr & ",[仕入先表示ﾌﾗｸﾞ]"
+    xStr = xStr & ",[FC企業表示ﾌﾗｸﾞ]"
+    xStr = xStr & ",[店舗表示ﾌﾗｸﾞ]"
+    xStr = xStr & ",[機能区分]"
+    xStr = xStr & ",[表示順]"
+    xStr = xStr & ",[伝票ヘッダ出力位置区分]"
+    xStr = xStr & ",[対象期間制御区分]"
+    xStr = xStr & ",[ﾕｰｻﾞID]"
+    xStr = xStr & ",[更新日付])"
+    xStr = xStr & "SELECT"
+    xStr = xStr & " " & Session("WK_ComCd")
+    xStr = xStr & "," & vPatternCd
+    xStr = xStr & ",[区分]"
+    xStr = xStr & ",[ﾊﾟﾀｰﾝ名称]"
+    xStr = xStr & ",[出力形式]"
+    xStr = xStr & ",[ﾍｯﾀﾞ出力有無]"
+    xStr = xStr & ",[会計ｿﾌﾄCD]"
+    xStr = xStr & ",[DLﾌｧｲﾙ名]"
+    xStr = xStr & ",[対象Viewﾃｰﾌﾞﾙ名]"
+    xStr = xStr & ",[伝票集計]"
+    xStr = xStr & ",[計上日集計]"
+    xStr = xStr & ",[DL前実行ｽﾄｱﾄﾞ名]"
+    xStr = xStr & ",[ﾍｯﾀﾞﾃﾞｰﾀ有無区分]"
+    xStr = xStr & ",[圧縮形式]"
+    xStr = xStr & ",[DL対象]"
+    xStr = xStr & ",[店舗CD]"
+    xStr = xStr & ",[特定ﾕｰｻﾞID]"
+    xStr = xStr & ",[説明]"
+    xStr = xStr & ",[経費区分表示ﾌﾗｸﾞ]"
+    xStr = xStr & ",[仕入先表示ﾌﾗｸﾞ]"
+    xStr = xStr & ",[FC企業表示ﾌﾗｸﾞ]"
+    xStr = xStr & ",[店舗表示ﾌﾗｸﾞ]"
+    xStr = xStr & ",[機能区分]"
+    xStr = xStr & ",0"
+    xStr = xStr & ",1"
+    xStr = xStr & ",[対象期間制御区分]"
+    xStr = xStr & ",'" & SESSION("LogonID") & "'"
+    xStr = xStr & ",'" & xCreateDate & "'"
+    xStr = xStr & " FROM"
+    xStr = xStr & " [WM_会計連携DLﾊﾟﾀｰﾝ]"
+    xStr = xStr & " WHERE [SESSIONID] = '" & apstrSessionId & "'"
+    xStr = xStr & "   AND [作成日時] = '" & apstrCreateDate & "'"
+    xStr = xStr & "   AND [サーバー名] = '" & apstrServerName & "'"
+    
+    'INSERT実行
     If Not cfExecSql_Param(xStr, xParameterList, xRecCnt, "afDeletePatternSearchData(download_save_Ajax.asp)", P_CON_LOG_NAME, apblnDegugMode) Then
-		apstrMessage = MSG_ERR001
-	    Set xParameterList = Nothing
-	    Exit Function
+        apstrMessage = MSG_ERR001
+        Set xParameterList = Nothing
+        Exit Function
     End If
 
-	xParameterList.Clear()
+    xParameterList.Clear()
 
 
     'M_会計連携DLﾊﾟﾀｰﾝ詳細
