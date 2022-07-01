@@ -82,7 +82,11 @@ Function afGetProcessingRate(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
     Dim xTempCnt
     Dim xTempTbl()
     Dim xIdx
+    Dim xKoumokuCnt
+    Dim xKoumokuList()
     Dim xKoumoku
+    Dim xBreakKey
+    Dim xShiireSaki
     
     '--------------------------------------------------
     '表示店舗リスト取得
@@ -116,8 +120,10 @@ Function afGetProcessingRate(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
     End If
 
     rMessage_995 = ""
+    xKoumoku     = ""
+    xBreakKey    = ""
+    xShiireSaki  = ""
     If rProcessingRate = 995 Then
-        'TODO処理率が995の場合、不足項目を取得
         '◎取引情報で不足している項目を取得
         xSql = ""
         xSql = xSql & "    SELECT 仕入先略称"
@@ -125,9 +131,99 @@ Function afGetProcessingRate(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
         xSql = xSql & "     WHERE 作成日時 = '" & vCreateDate & "'"
         xSql = xSql & "       AND SESSIONID = '" & vSessionId & "'"
         xSql = xSql & "       AND サーバー名 = '" & vServerName & "'"
-        xSql = xSql & "       AND データ取得元区分 = 0"
-        xSql = xSql & "       AND 被仕向銀行番号 = 0"
+        xSql = xSql & "       AND エラー区分 = 1"
         xSql = xSql & "  GROUP BY 仕入先CD,仕入先略称"
+        'SQL実行
+        Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, False)
+            Case SQL_NG
+                Call csOutputLogTxt(err.number, "(download_Ajax.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))    
+            Case SQL_SUCCESS
+                For xIdx = 0 To xTempCnt -1
+                    rMessage_995 = rMessage_995 & "仕入先" & xTempTbl(0,xIdx) & "の取引銀行情報を設定してください。 <br>"
+                Next
+        End Select
+
+        '◎変換区分で不足している項目を取得
+        xSql = ""
+        xSql = xSql & "    SELECT 仕入先略称"
+        xSql = xSql & "         , 営業所名称"
+        xSql = xSql & "         , 被仕向銀行番号"
+        xSql = xSql & "         , 被仕向支店番号"
+        xSql = xSql & "         , 預金種目"
+        xSql = xSql & "         , 口座番号"
+        xSql = xSql & "         , 受取人名"
+        xSql = xSql & "      FROM WS_会計連携DL_全銀フォーマット_取引情報 WITH(NOLOCK)"
+        xSql = xSql & "     WHERE 作成日時 = '" & vCreateDate & "'"
+        xSql = xSql & "       AND SESSIONID = '" & vSessionId & "'"
+        xSql = xSql & "       AND サーバー名 = '" & vServerName & "'"
+        xSql = xSql & "       AND エラー区分 = 2"
+        xSql = xSql & "  GROUP BY 仕入先CD, 仕入先営業所CD, 仕入先略称, 営業所名称, 被仕向銀行番号, 被仕向支店番号, 預金種目, 口座番号, 受取人名"
+        'SQL実行
+        Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, False)
+            Case SQL_NG
+                Call csOutputLogTxt(err.number, "(download_Ajax.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))    
+            Case SQL_SUCCESS
+                '必須項目の表示項目名を取得
+                xSql = ""
+                xSql = xSql & " SELECT 項目名"
+                xSql = xSql & "   FROM MNT_全銀フォーマット必須項目 WITH(NOLOCK)"
+                'SQL実行
+                Select Case cfMkArraySearchData(xSql, xKoumokuCnt, xKoumokuList, False)
+                    Case SQL_NG
+                        Call csOutputLogTxt(err.number, "(download_Ajax.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))
+                    Case SQL_SUCCESS
+                        'メッセージを作成
+                        For xIdx = 0 To xTempCnt -1
+                            If IsNull(xTempTbl(2,xIdx)) Then
+                                xKoumoku =  xKoumokuList(0,0)
+                            End If
+                            If IsNull(xTempTbl(3,xIdx)) Then
+                                If xKoumoku = "" Then
+                                    xKoumoku = xKoumokuList(0,1)
+                                Else 
+                                    xKoumoku = xKoumoku & "、" & xKoumokuList(0,1)
+                                End If
+                            End If
+                            If IsNull(xTempTbl(4,xIdx)) Then
+                                If xKoumoku = "" Then
+                                    xKoumoku = xKoumokuList(0,2)
+                                Else 
+                                    xKoumoku = xKoumoku & "、" & xKoumokuList(0,2)
+                                End If
+                            End If
+                            If IsNull(xTempTbl(5,xIdx)) Then
+                                If xKoumoku = "" Then
+                                    xKoumoku = xKoumokuList(0,3)
+                                Else 
+                                    xKoumoku = xKoumoku & "、" & xKoumokuList(0,3)
+                                End If
+                            End If
+                            If IsNull(xTempTbl(6,xIdx)) Then
+                                If xKoumoku = "" Then
+                                    xKoumoku = xKoumokuList(0,4)
+                                Else 
+                                    xKoumoku = xKoumoku & "、" & xKoumokuList(0,4)
+                                End If
+                            End If
+                            rMessage_995 = rMessage_995 & "仕入先" & xTempTbl(0,xIdx) & "営業所" & xTempTbl(1,xIdx) & "の" & xKoumoku & "を設定してください。<br>"
+                        Next
+                End Select
+        End Select
+    
+        '◎同一振込先で全銀フォーマット指定区分違いの仕入先を取得
+        xSql = ""
+        xSql = xSql & "SELECT DISTINCT Convert(varchar, [被仕向銀行番号])"
+        xSql = xSql & "                + '_' + Convert(varchar, [被仕向支店番号])"
+        xSql = xSql & "                + '_' + Convert(varchar, [預金種目])"
+        xSql = xSql & "                + '_' + [口座番号]"
+        xSql = xSql & "                + '_' + [受取人名] AS ブレイクキー"
+        xSql = xSql & "              , 仕入先CD"
+        xSql = xSql & "              , 仕入先略称"
+        xSql = xSql & "           FROM WS_会計連携DL_全銀フォーマット_取引情報 WITH(NOLOCK)"
+        xSql = xSql & "          WHERE 作成日時 = '" & vCreateDate & "'"
+        xSql = xSql & "            AND SESSIONID = '" & vSessionId & "'"
+        xSql = xSql & "            AND サーバー名 = '" & vServerName & "'"
+        xSql = xSql & "            AND エラー区分 = 3"
         'SQL実行
         Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, False)
             Case SQL_NG
@@ -135,134 +231,25 @@ Function afGetProcessingRate(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
                 Response.End()
             Case SQL_SUCCESS
                 For xIdx = 0 To xTempCnt -1
-                    rMessage_995 = rMessage_995 & "仕入先" & xTempTbl(xIdx,0) & "の取引銀行情報を設定してください。 <br>"
+                    If xBreakKey = "" Then
+                        xBreakKey = xTempTbl(0,0)
+                    End If
+                    If xBreakKey = xTempTbl(0,xIdx) Then
+                        If xIdx = 0 Then
+                            xShiireSaki = "仕入先" & xTempTbl(2,xIdx) 
+                        Else
+                            xShiireSaki = xShiireSaki & "と仕入先" & xTempTbl(2,xIdx) 
+                        End If
+                    Else 
+                        '振込先毎にメッセージ作成
+                        rMessage_995 = rMessage_995 & xShiireSaki & "が同一振込先ですが、全銀フォーマット手数料区分が一致していません。<br>"
+                        xShiireSaki = ""
+                        xBreakKey = xTempTbl(0,xIdx)
+                    End If
                 Next
-        End Select
-
-        '◎変換区分で不足している項目を取得(被仕向銀行番号)
-        xSql = ""
-        xSql = xSql & "    SELECT 仕入先略称"
-        xSql = xSql & "         , 営業所名称"
-        xSql = xSql & "      FROM WS_会計連携DL_全銀フォーマット_取引情報 WITH(NOLOCK)"
-        xSql = xSql & "     WHERE 作成日時 = '" & vCreateDate & "'"
-        xSql = xSql & "       AND SESSIONID = '" & vSessionId & "'"
-        xSql = xSql & "       AND サーバー名 = '" & vServerName & "'"
-        xSql = xSql & "       AND データ取得元区分 = 1"
-        xSql = xSql & "       AND 被仕向銀行番号 = 0"
-        xSql = xSql & "  GROUP BY 仕入先CD, 仕入先営業所CD, 仕入先略称, 営業所名称"
-        'SQL実行
-        Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, False)
-            Case SQL_NG
-                Call csOutputLogTxt(err.number, "(download_Ajax.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))    
-                Response.End()
-            Case SQL_SUCCESS
-                xSql = ""
-                xSql = xSql & "    SELECT 表示項目名"
-                xSql = xSql & "      FROM MNT_全銀フォーマット必須項目 WITH(NOLOCK)"
-                xSql = xSql & "     WHERE 項目名 = '被仕向銀行番号'"
-                Select Case cfGetSearchData(xSql, xKoumoku, False)
-                    Case SQL_NG
-                        Call csOutputLogTxt(err.number, "(download_Ajax.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))    
-                        Response.End()
-                    Case SQL_SUCCESS
-                        For xIdx = 0 To xTempCnt -1
-                            rMessage_995 = rMessage_995 & "仕入先" & xTempTbl(xIdx,0) & "営業所" & xTempTbl(xIdx,1) & "の" & xKoumoku & "を設定してください。<br>"
-                        Next
-                End Select
+                rMessage_995 = rMessage_995 & xShiireSaki & "が同一振込先ですが、全銀フォーマット手数料区分が一致していません。<br>"
         End Select    
-        '◎変換区分で不足している項目を取得(被仕向支店番号)
-        xSql = ""
-        xSql = xSql & "    SELECT 仕入先略称"
-        xSql = xSql & "         , 営業所名称"
-        xSql = xSql & "      FROM WS_会計連携DL_全銀フォーマット_取引情報 WITH(NOLOCK)"
-        xSql = xSql & "     WHERE 作成日時 = '" & vCreateDate & "'"
-        xSql = xSql & "       AND SESSIONID = '" & vSessionId & "'"
-        xSql = xSql & "       AND サーバー名 = '" & vServerName & "'"
-        xSql = xSql & "       AND データ取得元区分 = 1"
-        xSql = xSql & "       AND 被仕向支店番号 = 0"
-        xSql = xSql & "  GROUP BY 仕入先CD, 仕入先営業所CD, 仕入先略称, 営業所名称"
-        'SQL実行
-        Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, False)
-            Case SQL_NG
-                Call csOutputLogTxt(err.number, "(download_Ajax.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))    
-                Response.End()
-            Case SQL_SUCCESS
-                xSql = ""
-                xSql = xSql & "    SELECT 表示項目名"
-                xSql = xSql & "      FROM MNT_全銀フォーマット必須項目 WITH(NOLOCK)"
-                xSql = xSql & "     WHERE 項目名 = '被仕向支店番号'"
-                Select Case cfGetSearchData(xSql, xKoumoku, False)
-                    Case SQL_NG
-                        Call csOutputLogTxt(err.number, "(download_Ajax.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))    
-                        Response.End()
-                    Case SQL_SUCCESS
-                        For xIdx = 0 To xTempCnt -1
-                            rMessage_995 = rMessage_995 & "仕入先" & xTempTbl(xIdx,0) & "営業所" & xTempTbl(xIdx,1) & "の" & xKoumoku & "を設定してください。<br>"
-                        Next
-                End Select
-        End Select    
-        '◎変換区分で不足している項目を取得(口座番号)
-        xSql = ""
-        xSql = xSql & "    SELECT 仕入先略称"
-        xSql = xSql & "         , 営業所名称"
-        xSql = xSql & "      FROM WS_会計連携DL_全銀フォーマット_取引情報 WITH(NOLOCK)"
-        xSql = xSql & "     WHERE 作成日時 = '" & vCreateDate & "'"
-        xSql = xSql & "       AND SESSIONID = '" & vSessionId & "'"
-        xSql = xSql & "       AND サーバー名 = '" & vServerName & "'"
-        xSql = xSql & "       AND データ取得元区分 = 1"
-        xSql = xSql & "       AND 口座番号 = ''"
-        xSql = xSql & "  GROUP BY 仕入先CD, 仕入先営業所CD, 仕入先略称, 営業所名称"
-        'SQL実行
-        Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, False)
-            Case SQL_NG
-                Call csOutputLogTxt(err.number, "(download_Ajax.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))    
-                Response.End()
-            Case SQL_SUCCESS
-                xSql = ""
-                xSql = xSql & "    SELECT 表示項目名"
-                xSql = xSql & "      FROM MNT_全銀フォーマット必須項目 WITH(NOLOCK)"
-                xSql = xSql & "     WHERE 項目名 = '口座番号'"
-                Select Case cfGetSearchData(xSql, xKoumoku, False)
-                    Case SQL_NG
-                        Call csOutputLogTxt(err.number, "(download_Ajax.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))    
-                        Response.End()
-                    Case SQL_SUCCESS
-                        For xIdx = 0 To xTempCnt -1
-                            rMessage_995 = rMessage_995 & "仕入先" & xTempTbl(xIdx,0) & "営業所" & xTempTbl(xIdx,1) & "の" & xKoumoku & "を設定してください。<br>"
-                        Next
-                End Select
-        End Select
-        '◎変換区分で不足している項目を取得(受取人名)
-        xSql = ""
-        xSql = xSql & "    SELECT 仕入先略称"
-        xSql = xSql & "         , 営業所名称"
-        xSql = xSql & "      FROM WS_会計連携DL_全銀フォーマット_取引情報 WITH(NOLOCK)"
-        xSql = xSql & "     WHERE 作成日時 = '" & vCreateDate & "'"
-        xSql = xSql & "       AND SESSIONID = '" & vSessionId & "'"
-        xSql = xSql & "       AND サーバー名 = '" & vServerName & "'"
-        xSql = xSql & "       AND データ取得元区分 = 1"
-        xSql = xSql & "       AND 受取人名 = ''"
-        xSql = xSql & "  GROUP BY 仕入先CD, 仕入先営業所CD, 仕入先略称, 営業所名称"
-        'SQL実行
-        Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, False)
-            Case SQL_NG
-                Call csOutputLogTxt(err.number, "(download_Ajax.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))    
-                Response.End()
-            Case SQL_SUCCESS
-                xSql = ""
-                xSql = xSql & "    SELECT 表示項目名"
-                xSql = xSql & "      FROM MNT_全銀フォーマット必須項目 WITH(NOLOCK)"
-                xSql = xSql & "     WHERE 項目名 = '受取人名'"
-                Select Case cfGetSearchData(xSql, xKoumoku, False)
-                    Case SQL_NG
-                        Call csOutputLogTxt(err.number, "(download_Ajax.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))    
-                        Response.End()
-                    Case SQL_SUCCESS
-                        For xIdx = 0 To xTempCnt -1
-                            rMessage_995 = rMessage_995 & "仕入先" & xTempTbl(xIdx,0) & "営業所" & xTempTbl(xIdx,1) & "の" & xKoumoku & "を設定してください。<br>"
-                        Next
-                End Select
-        End Select        
+    
         If rMessage_995 = "" Then
             rProcessingRate = 999
         End If
