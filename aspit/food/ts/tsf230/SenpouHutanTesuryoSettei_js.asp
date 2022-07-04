@@ -195,9 +195,11 @@ function afCanmaFormat(vObject){
         }else {
             vObject.val('');
         }
-        <%'テキストボックスが空の場合は0にする %>
-        if(vObject.val() == ''){
-            vObject.val('0');
+        if (!vObject.prop("name").startsWith('txtKijunHurikomiKingaku_')){
+            <%'基準振込金額以外の入力欄が空の場合は0にする %>
+            if(vObject.val() == ''){
+                vObject.val('0');
+            }
         }
 }
 

@@ -439,7 +439,7 @@ For Each lineType in types
                     <%  If lineType = -4 Then %>
                     <option value="4" <% = cfCompareToSelected(xDetailColFixType, 4) %>>レコード件数</option>
                         <%  If InStr(xViewName, "全銀" ) > 0 Then %>
-                        <option value="5" <% = cfCompareToSelected(xDetailColFixType, 5) %>>合計金額</option>
+                        <option value="5" <% = cfCompareToSelected(xDetailColFixType, 5) %>>合計金額(振込指定区分適用)</option>
                         <%  End If %>
                     <%  End If %>
                 </select>
