@@ -2721,4 +2721,16 @@ Function afCompareToDisabled(vValue1, vValue2)
 	afCompareToDisabled = cfIIf(CStr(vValue1) = CStr(vValue2), "disabled", "")
 End Function
 
+Function afZenginDisabled(vViewName)
+'************************************************************************
+'*  関数名      : Function cfCompareToChecked
+'*  機能概要    : 二つの値を比較して"disabled"または""を返却する
+'*              : ラジオボタン、チェックボックス用です
+'*  引数        : vViewName:対象Viewﾃｰﾌﾞﾙ名
+'*  戻り値      : "disabled"または""
+'*  備考        :
+'*	更新履歴	: Rev 22.5.26  V2A9-300 新規作成 by 川上
+'************************************************************************
+	afZenginDisabled = cfIIf( InStr(CStr(vViewName),"全銀") > 0, "disabled", "")
+End Function
 %>

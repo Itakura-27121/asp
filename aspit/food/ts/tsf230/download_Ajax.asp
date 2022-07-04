@@ -76,7 +76,7 @@ Function afGetProcessingRate(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
 '*              : ByRef rFileUrl：ダウンロードファイルURL
 '*              : ByRef rFileName：ダウンロードファイル名
 '*  備考        :
-'*  更新履歴    : Rev 22.5.26  新規作成 by 川上
+'*  更新履歴    : Rev 22.5.26  V2A9-300 新規作成 by 川上
 '************************************************************************
     Dim xSql
     Dim xTempCnt
@@ -268,7 +268,7 @@ Sub asCreateHtml(ByVal vProcessingRate, ByVal vMessage_995, ByVal vFileUrl, ByVa
 '*  　　        : ByVal vFileUrl  : ダウンロードファイルURL
 '*  　　        : ByVal vFileName : ダウンロードファイル名
 '*  備考        : 
-'*  更新履歴    : Rev 22.5.26  新規作成 by 川上
+'*  更新履歴    : Rev 22.5.26  V2A9-300 新規作成 by 川上
 '************************************************************************
 
     'HTML作成

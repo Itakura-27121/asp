@@ -5,7 +5,7 @@ Response.Charset = "Shift_JIS"
 '*    ファイル名        : SenpouHutanTesuryoSettei_js.asp
 '*    機能概要        : 会計連携ダウンロード：先方負担手数料設定JavaScript
 '*    備考            : 
-'*    更新履歴        : Rev 22.5.26  新規作成 by 川上
+'*    更新履歴        : Rev 22.5.26  V2A9-300 新規作成 by 川上
 '************************************************************************
 
 Sub asCreateSenpouHutanTesuryoSetteiJavascript()
@@ -14,7 +14,7 @@ Sub asCreateSenpouHutanTesuryoSetteiJavascript()
 '*    機能概要        : 先方負担手数料設定のJavaScript定義
 '*    引数            : なし
 '*    備考            :
-'*    更新履歴        : Rev 22.5.26  新規作成 by 川上
+'*    更新履歴        : Rev 22.5.26  V2A9-300 新規作成 by 川上
 '************************************************************************
     'ブランクチェック及びSQL文チェック
     Call csFuncIsBlank()
@@ -52,7 +52,7 @@ $(function() {
 '*    機能概要        : 更新処理呼び出し
 '*    引数            : なし
 '*    備考            :
-'*    更新履歴        : Rev 22.5.26  新規作成 by 川上
+'*    更新履歴        : Rev 22.5.26  V2A9-300 新規作成 by 川上
 '************************************************************************
 %>
 function asjUpdate() {
@@ -70,7 +70,7 @@ function asjUpdate() {
 '*    引数            : なし
 '*    戻り値            : チェック結果
 '*    備考            :
-'*    更新履歴        : Rev 22.5.26  新規作成 by 川上
+'*    更新履歴        : Rev 22.5.26  V2A9-300 新規作成 by 川上
 '************************************************************************
 %>
 function asjCheckUpdate() {
@@ -125,7 +125,7 @@ function asjCheckUpdate() {
 '*    機能概要        : 行追加処理呼び出し
 '*    引数            : なし
 '*    備考            :
-'*    更新履歴        : Rev 22.5.26  新規作成 by 川上
+'*    更新履歴        : Rev 22.5.26  V2A9-300 新規作成 by 川上
 '************************************************************************
 %>
 function asjAddRow() {
@@ -175,7 +175,7 @@ function asjAddRow() {
 '*    引数            : 入力値
 '*    戻り値          : 編集結果
 '*    備考            :
-'*    更新履歴        : Rev 22.5.26  新規作成 by 川上
+'*    更新履歴        : Rev 22.5.26  V2A9-300 新規作成 by 川上
 '************************************************************************
 %>
 function afCanmaFormat(vObject){
@@ -195,9 +195,11 @@ function afCanmaFormat(vObject){
         }else {
             vObject.val('');
         }
-        <%'テキストボックスが空の場合は0にする %>
-        if(vObject.val() == ''){
-            vObject.val('0');
+        if (!vObject.prop("name").startsWith('txtKijunHurikomiKingaku_')){
+            <%'基準振込金額以外の入力欄が空の場合は0にする %>
+            if(vObject.val() == ''){
+                vObject.val('0');
+            }
         }
 }
 
@@ -208,7 +210,7 @@ function afCanmaFormat(vObject){
 '*    引数            : 入力値
 '*    戻り値          : 
 '*    備考            :
-'*    更新履歴        : Rev 22.5.26  新規作成 by 川上
+'*    更新履歴        : Rev 22.5.26  V2A9-300 新規作成 by 川上
 '************************************************************************
 %>
 function afToOutput(vObject){

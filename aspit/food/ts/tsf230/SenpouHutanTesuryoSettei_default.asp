@@ -13,7 +13,7 @@ Response.Charset = "Shift_JIS"
 '*  ファイル名      : SenpouHutanTesuryoSettei_default.asp
 '*  機能概要        : 会計連携ダウンロード：先方負担手数料設定
 '*  備考            : 
-'*  更新履歴        : Rev 22.5.26  新規作成 by 川上
+'*  更新履歴        : Rev 22.5.26  V2A9-300 新規作成 by 川上
 '************************************************************************
 Dim apSenpouHutanTesuryoSetteiTbl()      'M_会計連携変換区分表データ
 Dim apSenpouHutanTesuryoSetteiCnt        'M_会計連携変換区分表データ件数
@@ -48,7 +48,7 @@ Sub asMainLogic_SenpouHutanTesuryoSetteiInitialize()
 '*  機能概要        : 初期表示時の処理
 '*  引数            : 無し
 '*  備考            :
-'*  更新履歴        : Rev 22.5.26  新規作成 by 川上
+'*  更新履歴        : Rev 22.5.26  V2A9-300 新規作成 by 川上
 '************************************************************************
     
     'DB接続
@@ -77,7 +77,7 @@ Sub asMainLogic_SenpouHutanTesuryoSetteiUpdate()
 '*  機能概要        : 更新時の処理
 '*  引数            : 無し
 '*  備考            :
-'*  更新履歴        : Rev 22.5.26  新規作成 by 川上
+'*  更新履歴        : Rev 22.5.26  V2A9-300 新規作成 by 川上
 '************************************************************************
     
     'DB接続

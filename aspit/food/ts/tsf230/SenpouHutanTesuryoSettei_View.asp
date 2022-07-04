@@ -5,7 +5,7 @@ Response.Charset = "Shift_JIS"
 '*    ファイル名        : SenpouHutanTesuryoSettei_View.asp
 '*    機能概要        : 会計連携ダウンロード：先方負担手数料設定HTML
 '*    備考            : 
-'*    更新履歴        : Rev 22.5.26  新規作成 by 川上
+'*    更新履歴        : Rev 22.5.26  V2A9-300 新規作成 by 川上
 '************************************************************************
 
 Sub asCreateSenpouHutanTesuryoSetteiHtml()
@@ -14,7 +14,7 @@ Sub asCreateSenpouHutanTesuryoSetteiHtml()
 '*    機能概要        : 先方負担手数料設定の処理画面作成
 '*    引数            : なし
 '*    備考            :
-'*    更新履歴        : Rev 22.5.26  新規作成 by 川上
+'*    更新履歴        : Rev 22.5.26  V2A9-300 新規作成 by 川上
 '************************************************************************
 %>
 <html>
@@ -112,7 +112,7 @@ Sub asCreateSenpouHutanTesuryoSetteiHtml_Main()
 '*    機能概要        : 先方負担手数料設定のHTMLメイン部分
 '*    引数            : なし
 '*    備考            :
-'*    更新履歴        : Rev 22.5.26  新規作成 by 川上
+'*    更新履歴        : Rev 22.5.26  V2A9-300 新規作成 by 川上
 '************************************************************************
 Dim xSelectCount
 Dim xIdx

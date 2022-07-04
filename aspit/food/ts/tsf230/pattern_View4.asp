@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*	機能概要		: 会計連携ダウンロード：会計連携パターン設定HTML(定期出力設定画面)
 '*	備考			: 
 '*					: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*                  : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 川上
 '************************************************************************
 
 Sub asCreatePatternHtml_4()
@@ -197,8 +198,8 @@ Dim xIvyPatternCdTbl
 					<% If xShiiresakiDispFlg = "1" Then %>
 					<label><input type="radio" id="rdoChushutsuKbn_2" name="rdoChushutsuKbn" value="2" <% =cfCompareToChecked(2,xChushutsuKbn)%> &nbsp; <% =afCompareToDisabled(0,xDLOutput)%>/>買掛締済分</label>
 					<% End If %>
-					<label><input type="radio" id="rdoChushutsuKbn_1" name="rdoChushutsuKbn" value="1" <% =cfCompareToChecked(1,xChushutsuKbn)%> &nbsp; <% =afCompareToDisabled(0,xDLOutput)%>/>在庫締済分</label>  					
-					<label><input type="radio" id="rdoChushutsuKbn_3" name="rdoChushutsuKbn" value="3" <% =cfCompareToChecked(3,xChushutsuKbn)%> &nbsp; <% =afCompareToDisabled(0,xDLOutput)%>/>日付指定</label>		
+					<label><input type="radio" id="rdoChushutsuKbn_1" name="rdoChushutsuKbn" value="1" <% =cfCompareToChecked(1,xChushutsuKbn)%> &nbsp; <% =afCompareToDisabled(0,xDLOutput)%> <%= afZenginDisabled(xViewName)%>/>在庫締済分</label>  					
+					<label><input type="radio" id="rdoChushutsuKbn_3" name="rdoChushutsuKbn" value="3" <% =cfCompareToChecked(3,xChushutsuKbn)%> &nbsp; <% =afCompareToDisabled(0,xDLOutput)%> <%= afZenginDisabled(xViewName)%>/>日付指定</label>		
 				</td>			
 			</tr>
 			<tr>
