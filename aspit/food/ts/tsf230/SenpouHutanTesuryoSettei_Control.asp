@@ -5,7 +5,7 @@ Response.Charset = "Shift_JIS"
 '*  ファイル名      : SenpouHutanTesuryoSettei_Control.asp
 '*  機能概要        : 会計連携ダウンロード：先方負担手数料設定のコントロール
 '*  備考            : 
-'*  更新履歴        : Rev 22.5.26  新規作成 by 川上
+'*  更新履歴        : Rev 22.5.26  V2A9-300 新規作成 by 川上
 '************************************************************************
 
 
@@ -17,7 +17,7 @@ Function afGetSenpouHutanTesuryoSetteiData(ByRef rListTbl(), ByRef rListCnt)
 '*                  : ByRef rListCnt：検索結果レコード数(OUT)
 '*  戻り値          : True:正常時、False:異常時
 '*  備考            :
-'*  更新履歴        : Rev 22.5.26  新規作成 by 川上
+'*  更新履歴        : Rev 22.5.26  V2A9-300 新規作成 by 川上
 '************************************************************************
 Dim xIdx1
 Dim xIdx2
@@ -73,7 +73,7 @@ Function afUpdateSenpouHutanTesuryoSetteiData()
 '*  引数            : 無し
 '*  戻り値          : True:正常時、False:異常時
 '*  備考            :
-'*  更新履歴        : Rev 22.5.26  新規作成 by 川上
+'*  更新履歴        : Rev 22.5.26  V2A9-300 新規作成 by 川上
 '************************************************************************
 Dim xKijunHurikomiKingakuFrom 
 Dim xKijunHurikomiKingakuTo 
