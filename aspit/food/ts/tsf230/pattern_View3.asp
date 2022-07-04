@@ -290,13 +290,13 @@ For Each lineType in types
 			<td width="160px" class="cell_header cell_center" nowrap>ヘッダ項目名</td>
 			<td width="180px" class="cell_header cell_center" nowrap>項目名</td>
 			<%	If lineType = 4 Then %>
-			<td width="100px" class="cell_header cell_center" colspan="2" nowrap>ヘッダ変換区分</td>
+			<td width="130px" class="cell_header cell_center" colspan="2" nowrap>ヘッダ変換区分</td>
 			<%	ElseIf lineType = -4 Then %>
-			<td width="100px" class="cell_header cell_center" colspan="2" nowrap>フッタ変換区分</td>
+			<td width="130px" class="cell_header cell_center" colspan="2" nowrap>フッタ変換区分</td>
 			<%	ElseIf lineType = -5 Then %>
-			<td width="100px" class="cell_header cell_center" colspan="2" nowrap>エンド変換区分</td>
+			<td width="130px" class="cell_header cell_center" colspan="2" nowrap>エンド変換区分</td>
 			<%	Else %>
-			<td width="100px" class="cell_header cell_center" nowrap>変換区分</td>
+			<td width="130px" class="cell_header cell_center" nowrap>変換区分</td>
 			<td class="cell_header cell_center" nowrap>集計区分</td>
 			<%	End If %>
 			<td width="60px" class="cell_header cell_center" nowrap>型</td>
