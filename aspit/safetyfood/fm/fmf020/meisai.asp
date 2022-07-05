@@ -687,15 +687,13 @@ Dim xIdx
 	objConn.BeginTrans
 	Call xDebugLog("meisai.asp","afReadDataUpdate",0,"","","","") '★★★デバッグログ
 	
-	for xIdx = 0 to 14
+	for xIdx = 0 to 13
 		xSql = "UPDATE W" & agTableName(xIdx) & " SET "
 		xSql = xSql & "SESSIONID='" & Session.SessionID & "', "
 		xSql = xSql & "作成日時='" & agstrWkTime & "' "
 		xSql = xSql & "WHERE SESSIONID='" & xSessionID2 & "' "
 		xSql = xSql & "AND 作成日時='" & xDateTime2 & "' "
-		If xIdx <> 14 Then
-			xSql = xSql & "AND 業者CD=" & xGyosyaCD2 & " "
-		End If
+		xSql = xSql & "AND 業者CD=" & xGyosyaCD2 & " "
 		xSql = xSql & "AND メーカーコード='" & xMakerCD2 & "' "
 		xSql = xSql & "AND メーカープライベートコード='" & xMakerPvCD2 & "' "
 		xSql = xSql & "AND 共通商品コード='" & xShohinCD2 & "' "
@@ -709,7 +707,26 @@ Dim xIdx
 			exit function
 		end if
 	next
-
+	'2014/06/18 Add Start
+		xSql = "UPDATE W" & agTableName(14) & " SET "
+		xSql = xSql & "SESSIONID='" & Session.SessionID & "', "
+		xSql = xSql & "作成日時='" & agstrWkTime & "' "
+		xSql = xSql & "WHERE SESSIONID='" & xSessionID2 & "' "
+		xSql = xSql & "AND 作成日時='" & xDateTime2 & "' "
+'		xSql = xSql & "AND 業者CD=" & xGyosyaCD2 & " "
+		xSql = xSql & "AND メーカーコード='" & xMakerCD2 & "' "
+		xSql = xSql & "AND メーカープライベートコード='" & xMakerPvCD2 & "' "
+		xSql = xSql & "AND 共通商品コード='" & xShohinCD2 & "' "
+		Call xDebugLog("meisai.asp","afReadDataUpdate",3,xMakerCD2,xMakerPvCD2,xShohinCD2,xSql) '★★★デバッグログ
+		objConn.execute xSql
+		if err<>0 then
+			objConn.RollbackTrans
+			call csOutputLogTxt(err.number, "afReadDataUpdate(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error","fmf020")
+			call asDisplayMsg(99)
+			Call xDebugLog("meisai.asp","afReadDataUpdate",2,xMakerCD,xMakerPvCD,xShohinCD,xSql) '★★★デバッグログ
+			exit function
+		end if
+	'2014/06/18 Add End	
 	objConn.CommitTrans
 	Call xDebugLog("meisai.asp","afReadDataUpdate",1,"","","","") '★★★デバッグログ
 
