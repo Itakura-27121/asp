@@ -612,7 +612,7 @@ For Each lineType in types
 			</td>
             <%  If InStr(xViewName, "ëSã‚" ) > 0 Then %>
                 <td class="cell_field" nowrap>
-                    <% If xDetailColFixType = "13" Then %>
+                    <% If xDetailFurikomiShiteiKbn > "0" Then %>
                         <select id="selFurikomiShiteiKbn_<% = xIdx %>" name="selFurikomiShiteiKbn_<% = xIdx %>">
                             <option value="1" <% = cfCompareToSelected(xDetailFurikomiShiteiKbn, 1)%>>ìdêM</option>
                             <option value="2" <% = cfCompareToSelected(xDetailFurikomiShiteiKbn, 2)%>>ï∂èë</option>
