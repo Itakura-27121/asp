@@ -227,7 +227,7 @@ Dim xTsvFlg '選択したパターンの出力形式がTsvかどうか
 	<%	If CInt(xExistHeaderData) > 0 Then %>
 	<div id="divPhase" class="clearfix" style="width: 800px; margin-bottom:5px;">
 		<div style="font-size: 18pt; float:left; margin-top:4px; margin-left:12px;">設定内容：</div>
-		<%	If CInt(xExistHeaderData) = 3 Or CInt(xExistHeaderData) = 4 Then %>
+		<%	If CInt(xExistHeaderData) = 3 Then %>
 		<img id="imgSelectFileHeader" src="<% = G_CON_IMG_BTN_FILE_HEADER_OFF %>" alt="ファイルヘッダ" class="img_button" onclick="asjChangeHeaderData(4)" />
 		<%	End If %>
 		<img id="imgSelectDataHeader" src="<% = G_CON_IMG_BTN_DATA_HEADER_OFF %>" alt="伝票ヘッダ" class="img_button" onclick="asjChangeHeaderData(1)" />

@@ -270,12 +270,11 @@ ElseIf CInt(xExistHeaderData) = 3 Then
 	types(2) = 0
 	types(3) = -4
 ElseIf CInt(xExistHeaderData) = 4 Then
-	ReDim types(4)
-	types(0) = 4
-	types(1) = 1
-	types(2) = 0
-	types(3) = -4
-	types(4) = -5
+	ReDim types(3)
+	types(0) = 1
+	types(1) = 0
+	types(2) = -4
+	types(3) = -5
 Else
 	ReDim types(0)
 	types(0) = 0
