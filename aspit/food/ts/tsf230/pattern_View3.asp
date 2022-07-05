@@ -270,12 +270,11 @@ ElseIf CInt(xExistHeaderData) = 3 Then
 	types(2) = 0
 	types(3) = -4
 ElseIf CInt(xExistHeaderData) = 4 Then
-	ReDim types(4)
-	types(0) = 4
-	types(1) = 1
-	types(2) = 0
-	types(3) = -4
-	types(4) = -5
+	ReDim types(3)
+	types(0) = 1
+	types(1) = 0
+	types(2) = -4
+	types(3) = -5
 Else
 	ReDim types(0)
 	types(0) = 0
@@ -613,7 +612,7 @@ For Each lineType in types
 			</td>
             <%  If InStr(xViewName, "ëSã‚" ) > 0 Then %>
                 <td class="cell_field" nowrap>
-                    <% If xDetailColFixType = "13" Then %>
+                    <% If xDetailFurikomiShiteiKbn > "0" Then %>
                         <select id="selFurikomiShiteiKbn_<% = xIdx %>" name="selFurikomiShiteiKbn_<% = xIdx %>">
                             <option value="1" <% = cfCompareToSelected(xDetailFurikomiShiteiKbn, 1)%>>ìdêM</option>
                             <option value="2" <% = cfCompareToSelected(xDetailFurikomiShiteiKbn, 2)%>>ï∂èë</option>
