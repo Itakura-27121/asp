@@ -1,4 +1,4 @@
-<!-- kensaku.asp Rev 20.1.20 -->
+<!-- kensaku.asp Rev 22.7.7 -->
 
 <%
 '************************************************************************
@@ -13,6 +13,7 @@
 '*                : Rev 19.08.29 No.18_015 軽減税率対応(s-57)  by 白水
 '*                : Rev 19.10.29 No.19_035  ios12,android9対応(s-978)  by 川浪
 '*                : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*                : Rev 22.7.7  V2A9-301 ios15-ipados15対応　by 村山
 '************************************************************************
 %>
 
@@ -949,7 +950,7 @@ Sub asMakeHtml_Kensaku_mobile()
 <br>
 	<!-- リセットボタン -->
 	<img src="<%=G_CON_IMG_BTN_SUB_RESET%>" align="right" style="cursor:pointer;" alt="入力リセット"
-	 onclick="frmKensaku.reset();afInnerHTML('<%=apintHizuke%>');asjSetHizuke('<%=apintKikan%>');">
+	 onclick="frmKensaku.reset();afGetYoubi();">
 <br>
 <br>
 <!--</div>-->
