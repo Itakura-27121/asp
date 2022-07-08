@@ -389,6 +389,7 @@ Sub asCreateHtml_Meisai_Shohin()
 		<%Next%>
 		<% Else %>
 		<%'‰æ‘œ‚È‚µ%>
+		<div class="scroll-wrapper" style="overflow-x: scroll;">
 		<table class="tbl_radius tbl_shadow tbl_border">
 		<tr>
 			<td nowrap class="cell_header cell_center">&nbsp;</td>
@@ -590,6 +591,7 @@ Sub asCreateHtml_Meisai_Shohin()
 		</tr>
 		<%Next%>
 		</table>
+		</div>
 		<% End If %>
 	</div>
 </div>
