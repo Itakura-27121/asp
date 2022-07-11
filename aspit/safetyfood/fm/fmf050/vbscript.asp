@@ -2636,16 +2636,43 @@ Function afGetSearchSql_Allergen(vstrSearcKubun, vstrCheckedCsv, vstrChkContami)
 	Dim xSql
 	Dim xSqlTemp
 	Dim xSqlSearchA
+	Dim xSqlSearchB
 	Dim xSqlSearchC
 	
 	'SQL文を生成
 	xSql = ""
 	xSqlTemp = ""
 	xSqlSearchA = ""
+	xSqlSearchB = ""
 	xSqlSearchC = ""
 	If (vstrSearcKubun <> "") And (vstrCheckedCsv <> "") Then
-		'★ 通常条件
+		'★ 通常条件(アーモンド)
 		xSqlTemp = ""
+			
+		If Instr(vstrCheckedCsv, "アーモンド") > 0 Then 
+			vstrCheckedCsv = Replace(vstrCheckedCsv, "アーモンド", "")
+			
+			If vstrSearcKubun = "0" Then
+				'アレルゲン検索条件が『未入力』の場合、Nullデータも含む
+				xSqlTemp = xSqlTemp & "(   M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.[アレルギー物質：" & P_CON_SEARCH_REPLACE & "] = '0'"
+				xSqlTemp = xSqlTemp & " OR M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.[アレルギー物質：" & P_CON_SEARCH_REPLACE & "] Is Null"
+				xSqlTemp = xSqlTemp & ")"
+			Else
+				xSqlTemp = xSqlTemp & "( M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.[アレルギー物質：" & P_CON_SEARCH_REPLACE & "] = '" & vstrSearcKubun & "'"
+				xSqlTemp = xSqlTemp & ")"
+			End If
+			
+			If vstrSearcKubun = "2" Then
+				xSqlSearchA = afGetMultiSerchSql("アーモンド", xSqlTemp, P_CON_SEARCH_KUBUN_AND)
+			Else
+				xSqlSearchA = afGetMultiSerchSql("アーモンド", xSqlTemp, P_CON_SEARCH_KUBUN_OR)
+			End If
+	        
+		End If
+				
+		'★ 通常条件(アーモンド以外)
+		xSqlTemp = ""
+		
 		If vstrSearcKubun = "0" Then
 			'アレルゲン検索条件が『未入力』の場合、Nullデータも含む
 			xSqlTemp = xSqlTemp & "(   M_FDB商品情報_ｱﾚﾙｹﾞﾝ他.[アレルギー物質：" & P_CON_SEARCH_REPLACE & "] = '0'"
@@ -2656,9 +2683,9 @@ Function afGetSearchSql_Allergen(vstrSearcKubun, vstrCheckedCsv, vstrChkContami)
 			xSqlTemp = xSqlTemp & ")"
         End If
 		If vstrSearcKubun = "2" Then
-			xSqlSearchA = afGetMultiSerchSql(vstrCheckedCsv, xSqlTemp, P_CON_SEARCH_KUBUN_AND)
+			xSqlSearchB = afGetMultiSerchSql(vstrCheckedCsv, xSqlTemp, P_CON_SEARCH_KUBUN_AND)
 		Else
-			xSqlSearchA = afGetMultiSerchSql(vstrCheckedCsv, xSqlTemp, P_CON_SEARCH_KUBUN_OR)
+			xSqlSearchB = afGetMultiSerchSql(vstrCheckedCsv, xSqlTemp, P_CON_SEARCH_KUBUN_OR)
 		End If
 		
 		'★ コンタミ注意喚起条件
@@ -2670,12 +2697,27 @@ Function afGetSearchSql_Allergen(vstrSearcKubun, vstrCheckedCsv, vstrChkContami)
 		End If
 		
 		'SQL文を結合
-		If (xSqlSearchA <> "") And (xSqlSearchC <> "") Then
+		If (xSqlSearchA <> "") And (xSqlSearchB <> "") And (xSqlSearchC <> "") Then
+			xSql = xSql & " AND (( " & xSqlSearchA & " ) OR ( " & xSqlSearchB & " ) OR ( " & xSqlSearchC & " )) "
+			
+		ElseIf (xSqlSearchA <> "") And (xSqlSearchB <> "") And (xSqlSearchC = "") Then
+			xSql = xSql & " AND (( " & xSqlSearchA & " ) OR ( " & xSqlSearchB & " )) "
+			
+		ElseIf (xSqlSearchA <> "") And (xSqlSearchB = "") And (xSqlSearchC <> "") Then
 			xSql = xSql & " AND (( " & xSqlSearchA & " ) OR ( " & xSqlSearchC & " )) "
-		ElseIf (xSqlSearchA = "") And (xSqlSearchC <> "") Then
-			xSql = xSql & " AND ( " & xSqlSearchC & " ) "
-		ElseIf (xSqlSearchA <> "") And (xSqlSearchC = "") Then
+			
+		ElseIf (xSqlSearchA = "") And (xSqlSearchB <> "") And (xSqlSearchC <> "") Then
+			xSql = xSql & " AND (( " & xSqlSearchB & " ) OR ( " & xSqlSearchC & " )) "
+						
+		ElseIf (xSqlSearchA <> "") And (xSqlSearchB = "") And (xSqlSearchC = "") Then
 			xSql = xSql & " AND ( " & xSqlSearchA & " ) "
+			
+		ElseIf (xSqlSearchA = "") And (xSqlSearchB <> "") And (xSqlSearchC = "") Then
+			xSql = xSql & " AND ( " & xSqlSearchB & " ) "
+		
+		ElseIf (xSqlSearchA = "") And (xSqlSearchB = "") And (xSqlSearchC <> "") Then
+			xSql = xSql & " AND ( " & xSqlSearchC & " ) "
+			
 		End If
 		
 	End If
