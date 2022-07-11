@@ -5195,7 +5195,7 @@ Dim xSousaDate
 	next
 	
 	'⑮商品情報関連
-	if SESSION("PROCID")="FMF025" and Request("GCd")<>"" then
+	if SESSION("PROCID")="FMF025" and Request("GCd")<>"" and Trim(CStr(Request("GCd")))<>"0" then
 		xSql = "SELECT * FROM M_FDB商品関連_企業"
 		xSql = xSql & " WHERE 業者CD = " & Request("GCd")
 		xSql = xSql & " AND 企業CD = " & SESSION("Wk_ComCd")
