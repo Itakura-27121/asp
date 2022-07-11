@@ -173,7 +173,9 @@ function asjChangeHeaderData(xValue) {
 		$("#imgSelectFileHeader").attr("src", "<% = G_CON_IMG_BTN_FILE_HEADER_ON %>");
 		break;
 	case 1:
-		$(".rowData").show();
+		if (!$("input[name=hidViewName]").val().match("‘S‹â")) {
+			$(".rowData").show();
+		}
 		$(".rowDataHeader").show();
 		$("#imgSelectDataHeader").attr("src", "<% = G_CON_IMG_BTN_DATA_HEADER_ON %>");
 		break;
