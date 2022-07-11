@@ -2636,16 +2636,43 @@ Function afGetSearchSql_Allergen(vstrSearcKubun, vstrCheckedCsv, vstrChkContami)
 	Dim xSql
 	Dim xSqlTemp
 	Dim xSqlSearchA
+	Dim xSqlSearchB
 	Dim xSqlSearchC
 	
 	'SQL文を生成
 	xSql = ""
 	xSqlTemp = ""
 	xSqlSearchA = ""
+	xSqlSearchB = ""
 	xSqlSearchC = ""
 	If (vstrSearcKubun <> "") And (vstrCheckedCsv <> "") Then
-		'★ 通常条件
+		'★ 通常条件(アーモンド)
 		xSqlTemp = ""
+			
+		If Instr(vstrCheckedCsv, "アーモンド") > 0 Then 
+			vstrCheckedCsv = Replace(vstrCheckedCsv, "アーモンド", "")
+			
+			If vstrSearcKubun = "0" Then
+				'アレルゲン検索条件が『未入力』の場合、Nullデータも含む
+				xSqlTemp = xSqlTemp & "(   M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.[アレルギー物質：" & P_CON_SEARCH_REPLACE & "] = '0'"
+				xSqlTemp = xSqlTemp & " OR M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.[アレルギー物質：" & P_CON_SEARCH_REPLACE & "] Is Null"
+				xSqlTemp = xSqlTemp & ")"
+			Else
+				xSqlTemp = xSqlTemp & "( M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用.[アレルギー物質：" & P_CON_SEARCH_REPLACE & "] = '" & vstrSearcKubun & "'"
+				xSqlTemp = xSqlTemp & ")"
+			End If
+			
+			If vstrSearcKubun = "2" Then
+				xSqlSearchA = afGetMultiSerchSql("アーモンド", xSqlTemp, P_CON_SEARCH_KUBUN_AND)
+			Else
+				xSqlSearchA = afGetMultiSerchSql("アーモンド", xSqlTemp, P_CON_SEARCH_KUBUN_OR)
+			End If
+	        
+		End If
+				
+		'★ 通常条件(アーモンド以外)
+		xSqlTemp = ""
+		
 		If vstrSearcKubun = "0" Then
 			'アレルゲン検索条件が『未入力』の場合、Nullデータも含む
 			xSqlTemp = xSqlTemp & "(   M_FDB商品情報_ｱﾚﾙｹﾞﾝ他.[アレルギー物質：" & P_CON_SEARCH_REPLACE & "] = '0'"
@@ -2656,9 +2683,9 @@ Function afGetSearchSql_Allergen(vstrSearcKubun, vstrCheckedCsv, vstrChkContami)
 			xSqlTemp = xSqlTemp & ")"
         End If
 		If vstrSearcKubun = "2" Then
-			xSqlSearchA = afGetMultiSerchSql(vstrCheckedCsv, xSqlTemp, P_CON_SEARCH_KUBUN_AND)
+			xSqlSearchB = afGetMultiSerchSql(vstrCheckedCsv, xSqlTemp, P_CON_SEARCH_KUBUN_AND)
 		Else
-			xSqlSearchA = afGetMultiSerchSql(vstrCheckedCsv, xSqlTemp, P_CON_SEARCH_KUBUN_OR)
+			xSqlSearchB = afGetMultiSerchSql(vstrCheckedCsv, xSqlTemp, P_CON_SEARCH_KUBUN_OR)
 		End If
 		
 		'★ コンタミ注意喚起条件
@@ -2670,12 +2697,27 @@ Function afGetSearchSql_Allergen(vstrSearcKubun, vstrCheckedCsv, vstrChkContami)
 		End If
 		
 		'SQL文を結合
-		If (xSqlSearchA <> "") And (xSqlSearchC <> "") Then
+		If (xSqlSearchA <> "") And (xSqlSearchB <> "") And (xSqlSearchC <> "") Then
+			xSql = xSql & " AND (( " & xSqlSearchA & " ) OR ( " & xSqlSearchB & " ) OR ( " & xSqlSearchC & " )) "
+			
+		ElseIf (xSqlSearchA <> "") And (xSqlSearchB <> "") And (xSqlSearchC = "") Then
+			xSql = xSql & " AND (( " & xSqlSearchA & " ) OR ( " & xSqlSearchB & " )) "
+			
+		ElseIf (xSqlSearchA <> "") And (xSqlSearchB = "") And (xSqlSearchC <> "") Then
 			xSql = xSql & " AND (( " & xSqlSearchA & " ) OR ( " & xSqlSearchC & " )) "
-		ElseIf (xSqlSearchA = "") And (xSqlSearchC <> "") Then
-			xSql = xSql & " AND ( " & xSqlSearchC & " ) "
-		ElseIf (xSqlSearchA <> "") And (xSqlSearchC = "") Then
+			
+		ElseIf (xSqlSearchA = "") And (xSqlSearchB <> "") And (xSqlSearchC <> "") Then
+			xSql = xSql & " AND (( " & xSqlSearchB & " ) OR ( " & xSqlSearchC & " )) "
+						
+		ElseIf (xSqlSearchA <> "") And (xSqlSearchB = "") And (xSqlSearchC = "") Then
 			xSql = xSql & " AND ( " & xSqlSearchA & " ) "
+			
+		ElseIf (xSqlSearchA = "") And (xSqlSearchB <> "") And (xSqlSearchC = "") Then
+			xSql = xSql & " AND ( " & xSqlSearchB & " ) "
+		
+		ElseIf (xSqlSearchA = "") And (xSqlSearchB = "") And (xSqlSearchC <> "") Then
+			xSql = xSql & " AND ( " & xSqlSearchC & " ) "
+			
 		End If
 		
 	End If
@@ -2759,18 +2801,7 @@ Function afGetSearchSql_GensanCu(vstrSelCode, vstrInputText, vstrNoneCheck)
 			xSqlTemp = xSqlTemp & "SELECT M_FDBマスタコードリスト.コード値"
 			xSqlTemp = xSqlTemp & "  FROM M_FDBマスタコードリスト"
 			xSqlTemp = xSqlTemp & " INNER JOIN"
-            xSqlTemp = xSqlTemp & "   (SELECT *"
-	        xSqlTemp = xSqlTemp & "          FROM M_FDBﾏｽﾀ項目名管理 WITH(NOLOCK) "
-	        xSqlTemp = xSqlTemp & "         UNION ALL "
-	        xSqlTemp = xSqlTemp & "        SELECT *"
-	        xSqlTemp = xSqlTemp & "          FROM M_FDBﾏｽﾀ項目名管理_特定ﾕｰｻﾞ専用 WITH(NOLOCK) "
-	        xSqlTemp = xSqlTemp & "         WHERE EXISTS"
-	        xSqlTemp = xSqlTemp & "               (SELECT *"
-	        xSqlTemp = xSqlTemp & "                  FROM MNT_FDB特定ﾕｰｻﾞ WITH(NOLOCK)"
-	        xSqlTemp = xSqlTemp & "                 WHERE 利用者区分 = " & CStr(SESSION("wk_ComType"))
-	        xSqlTemp = xSqlTemp & "                   AND 企業CD = " & CStr(SESSION("wk_ComCD"))
-	        xSqlTemp = xSqlTemp & "               )"
-	        xSqlTemp = xSqlTemp & "    ) AS M_FDBﾏｽﾀ項目名管理"	
+			xSqlTemp = xSqlTemp & "       M_FDBマスタ項目名管理 "
 			xSqlTemp = xSqlTemp & "    ON M_FDBマスタコードリスト.ﾏｽﾀ識別CD = M_FDBマスタ項目名管理.ﾏｽﾀ識別CD"
 			xSqlTemp = xSqlTemp & "   AND M_FDBマスタコードリスト.項目連番  = M_FDBマスタ項目名管理.項目連番"
 			xSqlTemp = xSqlTemp & " WHERE M_FDBマスタ項目名管理.項目名 = '原産国コード' "
