@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 22.6.14 default.asp -->   
+<!-- Rev 22.7.8 default.asp -->   
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -26,6 +26,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 21.11.2  No.215 スマレジとの売上連携対応（s-1091） by 西野
 '*              : Rev 21.12.23 No.197 Okage株式会社との新規連携（s-1084）by 西野
 '*              : Rev 22.6.13　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
+'*              : Rev 22.7.8  V2A9-395 売上データ取込設定複写時に機種名の設定がない場合チェックを省く(help-7979) by 川上
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tmfk10/include_default.asp"-->

@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
 '*              : Rev 17.11.21 No.17_067 TEC_POS サーバ優先時の仕様変更(s-721) by 吉村み
 '*              : Rev 21.11.2  No.215 スマレジとの売上連携対応（s-1091） by 西野
+'*              : Rev 22.7.8  V2A9-395 売上データ取込設定複写時に機種名の設定がない場合チェックを省く(help-7979) by 川上
 '************************************************************************
 
 
@@ -1154,9 +1155,10 @@ function afValidateCopyAtOneTimeLayer_Commit(){
     }
 
     <% 'POS機種名が空白にならないようチェック（コピー元が「空白」で、選択が「変更なし」の場合をはじく）' %>
+    <% 'POS端末登録がない場合は機種名が空白でも可 %>
     if ($("#PosNameCopyFrom").val() == "") {
         for (xIdx = 0; xIdx < $("#idListRowCount").val() - 0; xIdx++) {
-            if ( $("#idCheckCopyTo_" + xIdx).prop("checked") && $("#idSelectPosRechoice_" + xIdx).val() == "" ){
+            if ( $("#idCheckCopyTo_" + xIdx).prop("checked") && $("#idSelectPosRechoice_" + xIdx).val() == "" && $("#idSelectPosRechoice_" + xIdx).children().length > 1){
                 alert("機種名を選択してください");
                 $("#idSelectPosRechoice_" + xIdx).focus();
                 return false;
