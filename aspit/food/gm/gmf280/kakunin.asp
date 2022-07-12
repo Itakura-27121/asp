@@ -120,11 +120,17 @@ Sub asEditHTML()
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">“∆≠∞∏ﬁŸ∞ÃﬂñºèÃ</font></td>
 			<td noWrap width="260px" height="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">&nbsp;<label><% = Request("hidGroupNm") %></label>
 				<input type="hidden" name="hidGroupNm" value="<% = Request("hidGroupNm") %>"></td></tr>
+        <tr>
+			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">îÃîÑÉ`ÉÉÉlÉã</font></td>
+			<td noWrap width="260px" height="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">&nbsp;<label><% = Request("hidMgHanbaichNm") %></label>
+				<input type="hidden" name="hidMgHanbaichCd" value="<% = Request("hidMgHanbaichCd") %>"></td></tr>
+
 	</table>
 	<p>
 	<table align="center" border="0" cellPadding="0" cellSpacing="2" width="350px">
 		<td NOWRAP align="center">
-			<input type="button" value="<% = agstrButtonNm %>" style="HEIGHT: 25px; WIDTH: 110px" onclick="frmKoushin.hidPhase.value=<% = Request("hidPhase") %>;frmKoushin.submit();" id="button1" name="btnKakunin"></td>
+			<input type="button" value="<% = agstrButtonNm %>" style="HEIGHT: 25px; WIDTH: 110px" onclick="if(frmKoushin.hidMgHanbaichCd.value == 'NOSELECT'){frmKoushin.hidMgHanbaichCd.value='null';};
+                                                                                                           frmKoushin.hidPhase.value=<% = Request("hidPhase") %>;frmKoushin.submit();" id="button1" name="btnKakunin"></td>
 		<td NOWRAP align="center">
 			<input type="submit" value="ñﬂÇÈ" style="HEIGHT: 25px; WIDTH: 110px" id="button2" name="subReturn"></td>
 	</table>
@@ -182,6 +188,7 @@ on error resume next
 					<input type="hidden" name="selGyotaiCd" value="<% = Request("selGyotaiCd") %>">
 					<input type="hidden" name="txtGroupCd" value="<% = Request("txtGroupCd") %>">
 					<input type="hidden" name="hidGroupNm" value="<% = Request("hidGroupNm") %>">
+                    <input type="hidden" name="hidMgHanbaichCd" value="<% = Request("hidMgHanbaichCd") %>">
 					<input type="submit" value="ñﬂÇÈ" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="reset1">
 				</form>
 				</center>
