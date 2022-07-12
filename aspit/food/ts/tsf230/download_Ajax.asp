@@ -165,8 +165,10 @@ Function afGetProcessingRate(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
             Case SQL_SUCCESS
                 '必須項目の表示項目名を取得
                 xSql = ""
-                xSql = xSql & " SELECT 項目名"
-                xSql = xSql & "   FROM MNT_全銀フォーマット必須項目 WITH(NOLOCK)"
+                xSql = xSql & "   SELECT 項目名"
+                xSql = xSql & "     FROM MNT_全銀フォーマット必須項目 WITH(NOLOCK)"
+                xSql = xSql & "    WHERE 項目区分 BETWEEN 1 AND 5 "
+                xSql = xSql & " ORDER BY 項目区分 "
                 'SQL実行
                 Select Case cfMkArraySearchData(xSql, xKoumokuCnt, xKoumokuList, False)
                     Case SQL_NG
