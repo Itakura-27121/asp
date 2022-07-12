@@ -184,42 +184,16 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName, 
 		xStr = xStr & " "
 	End If
 	xStr = xStr & "SELECT"
-	xStr = xStr & " NULL AS 固定値区分"
-	xStr = xStr & ",sys.columns.name AS 項目名"
-	xStr = xStr & ",(CASE sys.columns.system_type_id WHEN 60 THEN 0 WHEN 108 THEN 0 ELSE 1 END) AS 項目型" '型情報詳細はsys.types参照
-	xStr = xStr & ",sys.columns.column_id"
-	xStr = xStr & ",CASE WHEN M_DL項目設定.項目型 = 2 THEN 1 ELSE 0 END AS ﾌｫｰﾏｯﾄ対象"
-	xStr = xStr & ",1 AS 項目区分"
-	xStr = xStr & ",9 AS ソート用区分"
-	xStr = xStr & ",M_会計連携DLﾊﾟﾀｰﾝ詳細.出力桁数"
-	xStr = xStr & ",M_会計連携DLﾊﾟﾀｰﾝ詳細.出力小数点桁数"
-	xStr = xStr & ",M_会計連携DLﾊﾟﾀｰﾝ詳細.端数処理表示ﾌﾗｸﾞ"
-	xStr = xStr & " FROM sys.columns"
-	xStr = xStr & " LEFT JOIN sys.objects"
-	xStr = xStr & " ON sys.objects.object_id = sys.columns.object_id"
-	xStr = xStr & " LEFT JOIN M_DL項目設定"
-	xStr = xStr & " ON M_DL項目設定.ﾃｰﾌﾞﾙ名 = sys.objects.name"
-	xStr = xStr & " AND M_DL項目設定.項目名 = sys.columns.name"
-	xStr = xStr & " LEFT JOIN M_会計連携DLﾊﾟﾀｰﾝ詳細"
-	xStr = xStr & " ON M_会計連携DLﾊﾟﾀｰﾝ詳細.対象View項目名 = sys.columns.name"	
-	xStr = xStr & " AND M_会計連携DLﾊﾟﾀｰﾝ詳細.ﾊﾟﾀｰﾝCD IN "
-	xStr = xStr & " ( SELECT ﾊﾟﾀｰﾝCD FROM M_会計連携DLﾊﾟﾀｰﾝ "
-	xStr = xStr & "		WHERE M_会計連携DLﾊﾟﾀｰﾝ.対象Viewﾃｰﾌﾞﾙ名 = '" & vViewName & "'" 
-	xStr = xStr & "		AND M_会計連携DLﾊﾟﾀｰﾝ.機能区分 = 9) "
-	xStr = xStr & "	AND M_会計連携DLﾊﾟﾀｰﾝ詳細.企業CD = " & Session("wk_ComCd")
-	xStr = xStr & " WHERE sys.objects.name = '" & vViewName & "ﾍｯﾀﾞ'"
-	xStr = xStr & "   AND sys.columns.name <> '作成日時'"
-	xStr = xStr & "   AND sys.columns.name <> 'SESSIONID'"
-	xStr = xStr & "   AND sys.columns.name <> 'サーバー名'"
-	xStr = xStr & " UNION"
-	xStr = xStr & " "
-	xStr = xStr & "SELECT"
 	xStr = xStr & " 0 AS 固定値区分"
 	xStr = xStr & ",'ダミー項目' AS 項目名"
 	xStr = xStr & ",1 AS 項目型"
 	xStr = xStr & ",0 AS column_id"
 	xStr = xStr & ",0 AS ﾌｫｰﾏｯﾄ対象"
-	xStr = xStr & ",0 AS 項目区分"
+	If CInt(vExistHeaderData) = 4 Then
+		xStr = xStr & ",2 AS 項目区分"
+	Else
+		xStr = xStr & ",0 AS 項目区分"
+	End If
 	xStr = xStr & ",2 AS ソート用区分"
 	xStr = xStr & ",0 AS 出力桁数"
 	xStr = xStr & ",0 AS 出力小数点桁数"
@@ -232,7 +206,11 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName, 
 	xStr = xStr & ",0 AS 項目型"
 	xStr = xStr & ",0 AS column_id"
 	xStr = xStr & ",0 AS ﾌｫｰﾏｯﾄ対象"
-	xStr = xStr & ",0 AS 項目区分"
+	If CInt(vExistHeaderData) = 4 Then
+		xStr = xStr & ",2 AS 項目区分"
+	Else
+		xStr = xStr & ",0 AS 項目区分"
+	End If
 	xStr = xStr & ",3 AS ソート用区分"
 	xStr = xStr & ",0 AS 出力桁数"
 	xStr = xStr & ",0 AS 出力小数点桁数"
@@ -245,7 +223,11 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName, 
 	xStr = xStr & ",1 AS 項目型"
 	xStr = xStr & ",0 AS column_id"
 	xStr = xStr & ",0 AS ﾌｫｰﾏｯﾄ対象"
-	xStr = xStr & ",0 AS 項目区分"
+	If CInt(vExistHeaderData) = 4 Then
+		xStr = xStr & ",2 AS 項目区分"
+	Else
+		xStr = xStr & ",0 AS 項目区分"
+	End If
 	xStr = xStr & ",4 AS ソート用区分"
 	xStr = xStr & ",0 AS 出力桁数"
 	xStr = xStr & ",0 AS 出力小数点桁数"
@@ -258,7 +240,11 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName, 
 	xStr = xStr & ",1 AS 項目型"
 	xStr = xStr & ",0 AS column_id"
 	xStr = xStr & ",0 AS ﾌｫｰﾏｯﾄ対象"
-	xStr = xStr & ",0 AS 項目区分"
+	If CInt(vExistHeaderData) = 4 Then
+		xStr = xStr & ",2 AS 項目区分"
+	Else
+		xStr = xStr & ",0 AS 項目区分"
+	End If
 	xStr = xStr & ",5 AS ソート用区分"
 	xStr = xStr & ",0 AS 出力桁数"
 	xStr = xStr & ",0 AS 出力小数点桁数"
@@ -312,7 +298,11 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName, 
 	xStr = xStr & ",(CASE sys.columns.system_type_id WHEN 60 THEN 0 WHEN 108 THEN 0 ELSE 1 END) AS 項目型" '型情報詳細はsys.types参照
 	xStr = xStr & ",sys.columns.column_id"
 	xStr = xStr & ",CASE WHEN M_DL項目設定.項目型 = 2 THEN 1 ELSE 0 END AS ﾌｫｰﾏｯﾄ対象"
-	xStr = xStr & ",0 AS 項目区分"
+	If CInt(vExistHeaderData) = 4 Then
+		xStr = xStr & ",2 AS 項目区分"
+	Else
+		xStr = xStr & ",0 AS 項目区分"
+	End If
 	xStr = xStr & ",9 AS ソート用区分"
 	xStr = xStr & ",M_会計連携DLﾊﾟﾀｰﾝ詳細.出力桁数"
 	xStr = xStr & ",M_会計連携DLﾊﾟﾀｰﾝ詳細.出力小数点桁数"
@@ -348,7 +338,11 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName, 
 	xStr = xStr & ",1 AS 項目型"
 	xStr = xStr & ",0 AS column_id"
 	xStr = xStr & ",0 AS ﾌｫｰﾏｯﾄ対象"
-	xStr = xStr & ",0 AS 項目区分"
+	If CInt(vExistHeaderData) = 4 Then
+		xStr = xStr & ",2 AS 項目区分"
+	Else
+		xStr = xStr & ",0 AS 項目区分"
+	End If
 	xStr = xStr & ",10 AS ソート用区分"
 	xStr = xStr & ",0 AS 出力桁数"
 	xStr = xStr & ",0 AS 出力小数点桁数"
@@ -382,6 +376,36 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName, 
 		xStr = xStr & ",0 AS 出力桁数"
 		xStr = xStr & ",0 AS 出力小数点桁数"
 		xStr = xStr & ",0 AS 端数処理表示ﾌﾗｸﾞ"
+		xStr = xStr & " UNION"
+		xStr = xStr & " "
+		xStr = xStr & "SELECT"
+		xStr = xStr & " NULL AS 固定値区分"
+		xStr = xStr & ",sys.columns.name AS 項目名"
+		xStr = xStr & ",(CASE sys.columns.system_type_id WHEN 60 THEN 0 WHEN 108 THEN 0 ELSE 1 END) AS 項目型" '型情報詳細はsys.types参照
+		xStr = xStr & ",sys.columns.column_id"
+		xStr = xStr & ",CASE WHEN M_DL項目設定.項目型 = 2 THEN 1 ELSE 0 END AS ﾌｫｰﾏｯﾄ対象"
+		xStr = xStr & ",1 AS 項目区分"
+		xStr = xStr & ",9 AS ソート用区分"
+		xStr = xStr & ",M_会計連携DLﾊﾟﾀｰﾝ詳細.出力桁数"
+		xStr = xStr & ",M_会計連携DLﾊﾟﾀｰﾝ詳細.出力小数点桁数"
+		xStr = xStr & ",M_会計連携DLﾊﾟﾀｰﾝ詳細.端数処理表示ﾌﾗｸﾞ"
+		xStr = xStr & " FROM sys.columns"
+		xStr = xStr & " LEFT JOIN sys.objects"
+		xStr = xStr & " ON sys.objects.object_id = sys.columns.object_id"
+		xStr = xStr & " LEFT JOIN M_DL項目設定"
+		xStr = xStr & " ON M_DL項目設定.ﾃｰﾌﾞﾙ名 = sys.objects.name"
+		xStr = xStr & " AND M_DL項目設定.項目名 = sys.columns.name"
+		xStr = xStr & " LEFT JOIN M_会計連携DLﾊﾟﾀｰﾝ詳細"
+		xStr = xStr & " ON M_会計連携DLﾊﾟﾀｰﾝ詳細.対象View項目名 = sys.columns.name"	
+		xStr = xStr & " AND M_会計連携DLﾊﾟﾀｰﾝ詳細.ﾊﾟﾀｰﾝCD IN "
+		xStr = xStr & " ( SELECT ﾊﾟﾀｰﾝCD FROM M_会計連携DLﾊﾟﾀｰﾝ "
+		xStr = xStr & "		WHERE M_会計連携DLﾊﾟﾀｰﾝ.対象Viewﾃｰﾌﾞﾙ名 = '" & vViewName & "'" 
+		xStr = xStr & "		AND M_会計連携DLﾊﾟﾀｰﾝ.機能区分 = 9) "
+		xStr = xStr & "	AND M_会計連携DLﾊﾟﾀｰﾝ詳細.企業CD = " & Session("wk_ComCd")
+		xStr = xStr & " WHERE sys.objects.name = '" & vViewName & "ﾍｯﾀﾞ'"
+		xStr = xStr & "   AND sys.columns.name <> '作成日時'"
+		xStr = xStr & "   AND sys.columns.name <> 'SESSIONID'"
+		xStr = xStr & "   AND sys.columns.name <> 'サーバー名'"
 	End If
 	xStr = xStr & ""
 	xStr = xStr & " ORDER BY ソート用区分, column_id"
