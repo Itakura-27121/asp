@@ -105,21 +105,23 @@ Sub asCreateResultHTML_MeisaiSearch()
 <tr>
     <td id="cellMeisaiSPTable_TopLeft" style="vertical-align:bottom;">
         <!-- ¶ã -->
-        <div class="clearfix" style="display:flex; flex-direction: column;align-items: end">
-            <table class="tblPatternTable right">
-            <tbody id="tbodyPatternHeader">
-            <%
-            Call asCreateHTML_MeisaiSearch_PattenHeader()
-            %>
-            </tbody>
-            </table>
-            <table class="tblMeisaiLeft right">
-            <tbody>
-            <%
-            Call asCreateHTML_MeisaiSearch_JugyoinHeader()
-            %>
-            </tbody>
-            </table>
+        <div class="clearfix">
+            <div style="display:flex; flex-direction: column;align-items: end">
+                <table class="tblPatternTable right">
+                <tbody id="tbodyPatternHeader">
+                <%
+                Call asCreateHTML_MeisaiSearch_PattenHeader()
+                %>
+                </tbody>
+                </table>
+                <table class="tblMeisaiLeft right">
+                <tbody>
+                <%
+                Call asCreateHTML_MeisaiSearch_JugyoinHeader()
+                %>
+                </tbody>
+                </table>
+            </div>
         </div>
     </td>
     <td id="cellMeisaiSPTable_TopRight" style="vertical-align:bottom;">
