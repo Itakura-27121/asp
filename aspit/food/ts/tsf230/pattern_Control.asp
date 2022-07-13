@@ -189,11 +189,7 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName, 
 	xStr = xStr & ",1 AS 項目型"
 	xStr = xStr & ",0 AS column_id"
 	xStr = xStr & ",0 AS ﾌｫｰﾏｯﾄ対象"
-	If CInt(vExistHeaderData) = 4 Then
-		xStr = xStr & ",2 AS 項目区分"
-	Else
-		xStr = xStr & ",0 AS 項目区分"
-	End If
+	xStr = xStr & ",0 AS 項目区分"
 	xStr = xStr & ",2 AS ソート用区分"
 	xStr = xStr & ",0 AS 出力桁数"
 	xStr = xStr & ",0 AS 出力小数点桁数"
@@ -206,11 +202,7 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName, 
 	xStr = xStr & ",0 AS 項目型"
 	xStr = xStr & ",0 AS column_id"
 	xStr = xStr & ",0 AS ﾌｫｰﾏｯﾄ対象"
-	If CInt(vExistHeaderData) = 4 Then
-		xStr = xStr & ",2 AS 項目区分"
-	Else
-		xStr = xStr & ",0 AS 項目区分"
-	End If
+	xStr = xStr & ",0 AS 項目区分"
 	xStr = xStr & ",3 AS ソート用区分"
 	xStr = xStr & ",0 AS 出力桁数"
 	xStr = xStr & ",0 AS 出力小数点桁数"
@@ -223,11 +215,7 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName, 
 	xStr = xStr & ",1 AS 項目型"
 	xStr = xStr & ",0 AS column_id"
 	xStr = xStr & ",0 AS ﾌｫｰﾏｯﾄ対象"
-	If CInt(vExistHeaderData) = 4 Then
-		xStr = xStr & ",2 AS 項目区分"
-	Else
-		xStr = xStr & ",0 AS 項目区分"
-	End If
+	xStr = xStr & ",0 AS 項目区分"
 	xStr = xStr & ",4 AS ソート用区分"
 	xStr = xStr & ",0 AS 出力桁数"
 	xStr = xStr & ",0 AS 出力小数点桁数"
@@ -240,11 +228,7 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName, 
 	xStr = xStr & ",1 AS 項目型"
 	xStr = xStr & ",0 AS column_id"
 	xStr = xStr & ",0 AS ﾌｫｰﾏｯﾄ対象"
-	If CInt(vExistHeaderData) = 4 Then
-		xStr = xStr & ",2 AS 項目区分"
-	Else
-		xStr = xStr & ",0 AS 項目区分"
-	End If
+	xStr = xStr & ",0 AS 項目区分"
 	xStr = xStr & ",5 AS ソート用区分"
 	xStr = xStr & ",0 AS 出力桁数"
 	xStr = xStr & ",0 AS 出力小数点桁数"
@@ -338,11 +322,7 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName, 
 	xStr = xStr & ",1 AS 項目型"
 	xStr = xStr & ",0 AS column_id"
 	xStr = xStr & ",0 AS ﾌｫｰﾏｯﾄ対象"
-	If CInt(vExistHeaderData) = 4 Then
-		xStr = xStr & ",2 AS 項目区分"
-	Else
-		xStr = xStr & ",0 AS 項目区分"
-	End If
+	xStr = xStr & ",0 AS 項目区分"
 	xStr = xStr & ",10 AS ソート用区分"
 	xStr = xStr & ",0 AS 出力桁数"
 	xStr = xStr & ",0 AS 出力小数点桁数"
