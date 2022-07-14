@@ -26,6 +26,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 15.6.5 No.15_020 食材管理設定項目追加 対応 by 藤本
 '*              : Rev 19.6.10 No.19_007  イートアンド新受発注対応_発注支援（s-898）by 白水
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*              : Rev 22.7.14  V2A9-410 【保守対応】食材管理設定マスタのタイムアウトエラーについて by 松尾
 '************************************************************************
     Dim apstrKitenDay           '基点日
     Dim apTenpoMeisho           '店舗名称
@@ -993,6 +994,10 @@ Function afInsertWork_MeisaiSearch()
     End If
 
 	'INSERT実行
+	If aplngLogonKigyoCd = 73440271 Then
+		'【20220714：help-8118の暫定対応】タイムアウト秒数を180秒に変更
+		xParameterList.CommandTimeout = 180
+	End If
 	If Not cfExecSql_Param(xSql, xParameterList, xRcdCount, "afInsertWork_MeisaiSearch(meisai_ajax_search.asp)", apstrLogName, apblnConst_DebugMode) Then
 		apintResultCode = G_CON_RESULT_CODE_NG
 		Set xParameterList = Nothing
