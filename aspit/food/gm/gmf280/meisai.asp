@@ -13,6 +13,7 @@
 '*  機能概要　　　: メニューグループマスタの明細表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/01/10 Ver 001 版数を001とする  by 山村
+'*                : Rev 22.7.14 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水       
 '************************************************************************
 Const NAME_MAXLENGTH = "30"		
 
@@ -141,12 +142,12 @@ Sub asGetHanbaichData()
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
-'*  更新履歴　: 2001/02/28 Ver 001 版数を001とする  by 白水
+'*  更新履歴　: Rev 22.7.14 版数を001とする  by 白水
 '************************************************************************
 
     
 	'SQL文
-	xStr = "SELECT 販売チャネルCD,販売チャネル名称 FROM M_販売チャネル WHERE 企業CD = " & aglngKigyoCd 
+	xStr = "SELECT 販売チャネルCD,販売チャネル名称 FROM M_販売チャネル with(nolock) WHERE 企業CD = " & aglngKigyoCd 
 	xStr = xStr & " ORDER BY 販売チャネルCD"
 
 	'検索データの取得
@@ -172,6 +173,7 @@ Sub asGetMeisai()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/03/14 Ver 001 版数を001とする  by 山村
+'*            : Rev 22.7.14 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水       
 '************************************************************************
 
 on error resume next
@@ -239,6 +241,7 @@ Sub asMeisaiHTML()
 '*  備考　　　:
 '*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
 '*　　　　　　: 2001/02/28 Ver 002 複写登録ﾎﾞﾀﾝ追加 by 山村
+'*            : Rev 22.7.14 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水       
 '************************************************************************
 Dim apstrEnable
 	
@@ -331,6 +334,7 @@ Sub asShinkiHTML()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
+'*            : Rev 22.7.14 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水       
 '************************************************************************
 'HTML作成
 
@@ -407,7 +411,7 @@ Sub asShinkiHTML()
                                                                                                       frmKakunin.hidMgHanbaichCd.value=frmKakunin.selHanbaichCd.value;
                                                                                                       frmKakunin.hidMgHanbaichNm.value=frmKakunin.selHanbaichCd[frmKakunin.selHanbaichCd.selectedIndex].text;
                                                                                                       frmKakunin.hidGyotaiNm.value=frmKakunin.selGyotaiCd[frmKakunin.selGyotaiCd.selectedIndex].text;
-    if (ChkShinki()){frmKakunin.submit();}" id="button1" name="btnTouroku"></td>
+                                                                                                      if (ChkShinki()){frmKakunin.submit();}" id="button1" name="btnTouroku"></td>
 					<td NOWRAP align="center">
 					    <input type="reset" value="入力リセット" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="resReset"></td></tr>
 				</table>
@@ -429,6 +433,7 @@ Sub asKoushinHTML()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
+'*            : Rev 22.7.14 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水       
 '************************************************************************
 	dim xTemp
 on error resume next
@@ -553,6 +558,7 @@ Sub asTourokuHTML()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
+'*            : Rev 22.7.14 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水       
 '************************************************************************
 	dim xTemp
 on error resume next
@@ -652,6 +658,7 @@ Sub asDisplayMsg(apintMsgCd)
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/03/13 Ver 001 版数を001とする  by 山村
+'*            : Rev 22.7.14 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水       
 '************************************************************************
 Dim apstrMsg
 

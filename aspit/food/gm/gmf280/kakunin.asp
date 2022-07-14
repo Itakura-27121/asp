@@ -7,6 +7,7 @@
 '*  機能概要　　　: M_ﾒﾆｭｰｸﾞﾙｰﾌﾟのデータ更新を確認
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/01/10 Ver 001 版数を001とする  by 山村
+'*                : 2022/07/13 Ver 002 項目「販売チャネル」を追加  by 白水       
 '************************************************************************
 %>
 <%
@@ -81,7 +82,7 @@ Sub Main()
 				<p><center><font color="red" size="4">以下の内容で更新しますか？</font></center>
 				<input type="hidden" name="hidPhase" value="1">
 		<%
-		agstrButtonNm = "更新"
+	    agstrButtonNm = "更新"
 	End select
 	call asEditHTML
 End sub
@@ -97,6 +98,7 @@ Sub asEditHTML()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
+'*            : 2022/07/13 Ver 002 項目「販売チャネル」を追加  by 白水       
 '************************************************************************
 
 	Dim agblnResultFlg      '検索結果フラグ
@@ -129,7 +131,7 @@ Sub asEditHTML()
 	<p>
 	<table align="center" border="0" cellPadding="0" cellSpacing="2" width="350px">
 		<td NOWRAP align="center">
-			<input type="button" value="<% = agstrButtonNm %>" style="HEIGHT: 25px; WIDTH: 110px" onclick="if(frmKoushin.hidMgHanbaichCd.value == 'NOSELECT'){frmKoushin.hidMgHanbaichCd.value='null';};
+			<input type="button" value="<% = agstrButtonNm %>" style="HEIGHT: 25px; WIDTH: 110px" onclick="if(frmKoushin.hidMgHanbaichCd.value == 'NOSELECT'){frmKoushin.hidMgHanbaichCd.value=0;};
                                                                                                            frmKoushin.hidPhase.value=<% = Request("hidPhase") %>;frmKoushin.submit();" id="button1" name="btnKakunin"></td>
 		<td NOWRAP align="center">
 			<input type="submit" value="戻る" style="HEIGHT: 25px; WIDTH: 110px" id="button2" name="subReturn"></td>
@@ -153,6 +155,7 @@ function afTourokuChk()
 '*  戻り値　　: True 成功, False 失敗
 '*  備考　　　:
 '*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
+'*            : 2022/07/13 Ver 002 項目「販売チャネル」を追加  by 白水       
 '************************************************************************
 
 on error resume next
