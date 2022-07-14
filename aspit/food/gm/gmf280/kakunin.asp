@@ -7,6 +7,7 @@
 '*  機能概要　　　: M_ﾒﾆｭｰｸﾞﾙｰﾌﾟのデータ更新を確認
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/01/10 Ver 001 版数を001とする  by 山村
+'*                : Rev 22.7.14 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水         
 '************************************************************************
 %>
 <%
@@ -81,7 +82,7 @@ Sub Main()
 				<p><center><font color="red" size="4">以下の内容で更新しますか？</font></center>
 				<input type="hidden" name="hidPhase" value="1">
 		<%
-		agstrButtonNm = "更新"
+	    agstrButtonNm = "更新"
 	End select
 	call asEditHTML
 End sub
@@ -97,6 +98,7 @@ Sub asEditHTML()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
+'*            : Rev 22.7.14 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水         
 '************************************************************************
 
 	Dim agblnResultFlg      '検索結果フラグ
@@ -120,11 +122,17 @@ Sub asEditHTML()
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ﾒﾆｭｰｸﾞﾙｰﾌﾟ名称</font></td>
 			<td noWrap width="260px" height="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">&nbsp;<label><% = Request("hidGroupNm") %></label>
 				<input type="hidden" name="hidGroupNm" value="<% = Request("hidGroupNm") %>"></td></tr>
+        <tr>
+			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">販売チャネル</font></td>
+			<td noWrap width="260px" height="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">&nbsp;<label><% = Request("hidMgHanbaichNm") %></label>
+				<input type="hidden" name="hidMgHanbaichCd" value="<% = Request("hidMgHanbaichCd") %>"></td></tr>
+
 	</table>
 	<p>
 	<table align="center" border="0" cellPadding="0" cellSpacing="2" width="350px">
 		<td NOWRAP align="center">
-			<input type="button" value="<% = agstrButtonNm %>" style="HEIGHT: 25px; WIDTH: 110px" onclick="frmKoushin.hidPhase.value=<% = Request("hidPhase") %>;frmKoushin.submit();" id="button1" name="btnKakunin"></td>
+			<input type="button" value="<% = agstrButtonNm %>" style="HEIGHT: 25px; WIDTH: 110px" onclick="if(frmKoushin.hidMgHanbaichCd.value == 'NOSELECT'){frmKoushin.hidMgHanbaichCd.value=0;};
+                                                                                                           frmKoushin.hidPhase.value=<% = Request("hidPhase") %>;frmKoushin.submit();" id="button1" name="btnKakunin"></td>
 		<td NOWRAP align="center">
 			<input type="submit" value="戻る" style="HEIGHT: 25px; WIDTH: 110px" id="button2" name="subReturn"></td>
 	</table>
@@ -147,6 +155,7 @@ function afTourokuChk()
 '*  戻り値　　: True 成功, False 失敗
 '*  備考　　　:
 '*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
+'*            : Rev 22.7.14 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水        
 '************************************************************************
 
 on error resume next
@@ -182,6 +191,7 @@ on error resume next
 					<input type="hidden" name="selGyotaiCd" value="<% = Request("selGyotaiCd") %>">
 					<input type="hidden" name="txtGroupCd" value="<% = Request("txtGroupCd") %>">
 					<input type="hidden" name="hidGroupNm" value="<% = Request("hidGroupNm") %>">
+                    <input type="hidden" name="hidMgHanbaichCd" value="<% = Request("hidMgHanbaichCd") %>">
 					<input type="submit" value="戻る" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="reset1">
 				</form>
 				</center>
