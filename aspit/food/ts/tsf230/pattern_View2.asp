@@ -183,7 +183,7 @@ Dim xTsvFlg '選択したパターンの出力形式がTsvかどうか
 	Select Case CInt(xExistHeaderData)
 	Case 3
 		xHeaderData = 4
-	Case 1
+	Case 1, 4
 		xHeaderData = 1
 	Case Else
 		xHeaderData = 0

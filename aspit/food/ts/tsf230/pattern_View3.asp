@@ -216,8 +216,8 @@ Dim xTsvFlg
 		<tr>
 			<td class="cell_header">出力単位</td>
 			<td class="cell_field" colspan="4">
-				<label><input type="radio" name="rdoOutSummaryType" value="1" <% = cfCompareToChecked(xOutSummaryType, 1) %> />伝票単位</label>
-				<label><input type="radio" name="rdoOutSummaryType" value="2" <% = cfCompareToChecked(xOutSummaryType, 2) %> />計上日集計</label>
+				<label><input type="radio" name="rdoOutSummaryType" value="1" <% = cfCompareToChecked(xOutSummaryType, 1) %> <%= afZenginDisabled(xViewName)%>/>伝票単位</label>
+				<label><input type="radio" name="rdoOutSummaryType" value="2" <% = cfCompareToChecked(xOutSummaryType, 2) %> <%= afZenginDisabled(xViewName)%>/>計上日集計</label>
 				<label><input type="radio" name="rdoOutSummaryType" value="3" <% = cfCompareToChecked(xOutSummaryType, 3) %> />期間集計</label>
 			</td>
 		</tr>
