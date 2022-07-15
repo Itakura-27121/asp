@@ -6,6 +6,9 @@
 '************************************************************************	
 %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
+<!--#INCLUDE FILE="../../common/putlog.asp"-->
+<!--#INCLUDE FILE="../common/getChannel.asp"-->
+
 <%
 '************************************************************************
 '*  ファイル名　  : meisai.asp
@@ -134,36 +137,6 @@ end Sub
 %>
 
 <%
-Sub asGetHanbaichData()
-'************************************************************************
-'*  関数名　　: asGetHanbaichData
-'*  版数　　　: 001
-'*  機能概要　: M_販売チャネル　データ取得
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　:
-'*  更新履歴　: Rev 22.7.14 版数を001とする  by 白水
-'************************************************************************
-
-    
-	'SQL文
-	xStr = "SELECT 販売チャネルCD,販売チャネル名称 FROM M_販売チャネル with(nolock) WHERE 企業CD = " & aglngKigyoCd 
-	xStr = xStr & " ORDER BY 販売チャネルCD"
-
-	'検索データの取得
-	agblnHanbaichResultFlg = cfMkArraySearchData(xStr,agintHanbaichTotalData,agstrHanbaichData,True)
-		
-	select case agblnHanbaichResultFlg
-	case SQL_NG
-	'Dbエラー時処理
-		call asDisplayMsg(99)
-		exit sub
-	end select
-
-end Sub
-%>
-
-<%
 Sub asGetMeisai()
 '************************************************************************
 '*  関数名　　: asGetMeisai
@@ -252,7 +225,10 @@ Dim apstrEnable
 	end if	
     
     'M_販売チャネル　データ取得
-    call asGetHanbaichData
+    Select Case cfGetHanbaichData
+	Case SQL_NG
+		Exit Sub
+	End Select
 
 
 	'HTML作成
@@ -358,7 +334,10 @@ Sub asShinkiHTML()
 	end select
 
     'M_販売チャネル　データ取得
-    call asGetHanbaichData
+    Select Case cfGetHanbaichData
+	Case SQL_NG
+		Exit Sub
+	End Select
 
 	call asHTML_HEADDER
 
