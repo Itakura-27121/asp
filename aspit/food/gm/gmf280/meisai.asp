@@ -225,11 +225,9 @@ Dim apstrEnable
 	end if	
     
     'M_販売チャネル　データ取得
-    Select Case cfGetHanbaichData
-	Case SQL_NG
-		Exit Sub
-	End Select
-
+    if cfGetHanbaichData = false then
+    exit sub
+    end if
 
 	'HTML作成
 	call asHTML_HEADDER
@@ -334,10 +332,9 @@ Sub asShinkiHTML()
 	end select
 
     'M_販売チャネル　データ取得
-    Select Case cfGetHanbaichData
-	Case SQL_NG
-		Exit Sub
-	End Select
+    if cfGetHanbaichData = false then
+    exit sub
+    end if
 
 	call asHTML_HEADDER
 
