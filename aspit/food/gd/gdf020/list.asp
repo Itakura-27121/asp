@@ -32,6 +32,7 @@
 '*                  : Rev 19.1.4  【保守対応】WEB請求お知らせメールの文言変更 by tamura
 '*                  : Rev 19.4.5 【保守対応】請求処理済正常化対応 by tamura
 '*                  : Rev 20.1.10 No.76【保守】請求処理操作ログ追加 by 西野
+'*                  : Rev 20.8.4 【保守対応】タイムアウト対応 タイムアウト時間変更(help-5844) by tamura
 '*                  : Rev 22.6.20　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 %>
@@ -122,7 +123,9 @@ function ajCommandNo()
 	Const P_CON_SIGNATURE3 = "**  お問い合わせにつきましては、"
 	Const P_CON_SIGNATURE4 = "**  株式会社アスピット"
 	Const P_CON_SIGNATURE5 = "**  aspit.ml@f-aspit.com　までお問い合わせ下さい"
-
+	
+	Server.ScriptTimeout=600
+	
 	'ﾒｲﾝ
 	Call Main
 	
