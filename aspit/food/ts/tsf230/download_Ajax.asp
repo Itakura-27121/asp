@@ -208,6 +208,7 @@ Function afGetProcessingRate(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
                                 End If
                             End If
                             rMessage_995 = rMessage_995 & "仕入先" & xTempTbl(0,xIdx) & "営業所" & xTempTbl(1,xIdx) & "の" & xKoumoku & "を設定してください。<br>"
+                            xKoumoku = ""
                         Next
                 End Select
         End Select
@@ -236,20 +237,23 @@ Function afGetProcessingRate(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
                     If xBreakKey = "" Then
                         xBreakKey = xTempTbl(0,0)
                     End If
-                    If xBreakKey = xTempTbl(0,xIdx) Then
-                        If xIdx = 0 Then
+                    If xBreakKey <> xTempTbl(0,xIdx) Then
+                        '振込先毎にメッセージ作成
+                        rMessage_995 = rMessage_995 & xShiireSaki & "が同一振込先ですが、全銀フォーマット手数料区分が一致していません。<br>"
+                        xShiireSaki = "仕入先" & xTempTbl(2,xIdx) 
+                        xBreakKey = xTempTbl(0,xIdx)
+                    Else 
+                        If xShiireSaki = "" Then
                             xShiireSaki = "仕入先" & xTempTbl(2,xIdx) 
                         Else
                             xShiireSaki = xShiireSaki & "と仕入先" & xTempTbl(2,xIdx) 
                         End If
-                    Else 
-                        '振込先毎にメッセージ作成
-                        rMessage_995 = rMessage_995 & xShiireSaki & "が同一振込先ですが、全銀フォーマット手数料区分が一致していません。<br>"
-                        xShiireSaki = ""
-                        xBreakKey = xTempTbl(0,xIdx)
                     End If
                 Next
-                rMessage_995 = rMessage_995 & xShiireSaki & "が同一振込先ですが、全銀フォーマット手数料区分が一致していません。<br>"
+                '振込先毎にメッセージ作成
+                If xShiireSaki <> "" Then
+                    rMessage_995 = rMessage_995 & xShiireSaki & "が同一振込先ですが、全銀フォーマット手数料区分が一致していません。<br>"
+                End If
         End Select    
     
         If rMessage_995 = "" Then
