@@ -6604,19 +6604,23 @@ Dim noCheckCnt
 	xSql = xSql & "SELECT 項目名"
 	xSql = xSql & "  FROM (SELECT *"
 	xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理 "
+	xSql = xSql & "         WHERE 登録ﾃｰﾌﾞﾙ名 = 'M_FDB商品情報_アレルゲン他' "
+	xSql = xSql & "           AND 表示順 BETWEEN 177 and 197 "
+	xSql = xSql & "           AND ｶﾃｺﾞﾘｰCD = '6' "
 	xSql = xSql & "         UNION ALL "
 	xSql = xSql & "        SELECT *"
 	xSql = xSql & "          FROM M_FDBﾏｽﾀ項目名管理_特定ﾕｰｻﾞ専用 "
-	xSql = xSql & "         WHERE EXISTS"
+	xSql = xSql & "         WHERE 登録ﾃｰﾌﾞﾙ名 = 'M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用' "
+	xSql = xSql & "           AND 表示順 = 176 "
+	xSql = xSql & "           AND ｶﾃｺﾞﾘｰCD = '6' "
+	xSql = xSql & "           AND EXISTS"
 	xSql = xSql & "               (SELECT *"
 	xSql = xSql & "                  FROM MNT_FDB特定ﾕｰｻﾞ"
 	xSql = xSql & "                 WHERE 利用者区分 = " & CStr(SESSION("wk_ComType"))
 	xSql = xSql & "                   AND 企業CD = " & CStr(SESSION("wk_ComCD"))
 	xSql = xSql & "               )"
 	xSql = xSql & "       ) AS M_FDBﾏｽﾀ項目名管理"
-	xSql = xSql & " WHERE 登録ﾃｰﾌﾞﾙ名 = 'M_FDB商品情報_アレルゲン他' "
-	xSql = xSql & "   AND 表示順 BETWEEN 177 and 197 "
-	xSql = xSql & "   AND ｶﾃｺﾞﾘｰCD = '6' "
+	
 	xSql = xSql & " ORDER BY 表示順"
 	select case cfMkArraySearchData(xSql,xTemp,xData,false)
 	case SQL_NG
