@@ -7,6 +7,7 @@
 %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
+<!--#INCLUDE FILE="../common/getChannel.asp"-->
 <%
 '************************************************************************
 '*  ファイル名　  : meisai.asp
@@ -14,7 +15,8 @@
 '*  機能概要　　　: メニュー部門マスタの明細表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/01/10 Ver 001 版数を001とする  by 山村
-'				  : Rev 13.7.18 部門追加対応(アイビー) by 森川
+'*				  : Rev 13.7.18 部門追加対応(アイビー) by 森川
+'*                : Rev 22.7.15 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 
 Const NAME_MAXLENGTH = "30"		
@@ -28,6 +30,8 @@ Const NAME_MAXLENGTH = "30"
 	Dim agintBumonxCnt		'検索データ総数
 	Dim agblnResultFlg		'検索結果
 	Dim aglngKigyoCd		'企業コード
+    Dim agstrHanbaichData()	        '検索結果データ(販売チャネル)
+	Dim agintHanbaichTotalData		'検索データ総数(販売チャネル)
 
 	'ﾌｨｰﾙﾄﾞ用変数
 	Dim agintGyotaiCd		'業態CD
@@ -39,6 +43,8 @@ Const NAME_MAXLENGTH = "30"
 	Dim agintBumonxCd		'部門CD		
 	Dim agstrBumonxNm		'部門名称
 	dim apintRecCont
+	Dim agintHanbaichCd	  '販売チャネルCD
+    Dim agintHanbaichNm   '販売チャネル名称
 	
 	Dim agblnBumonxDp		'部門ｾﾚｸﾄﾎﾞｯｸｽ表示判別
 	'メイン
@@ -62,7 +68,9 @@ sub asMain()
 	agintGroupNm = Request("hidGroupNm")	'ﾒﾆｭｰｸﾞﾙｰﾌﾟ名称
 	agintBumonxCd = Request("selBumonxCd")	'部門CD
 	agstrBumonxNm = Request("hidBumonxNm")	'部門名称
-	
+	agintHanbaichCd = Request("hidHanbaichCd")	    '販売チャネルCD
+    agintHanbaichNm = Request("agintHanbaichNm")	'販売チャネル名称
+
 	'フェイズ設定
 	apintPhase = Request("hidPhase")
 
@@ -105,6 +113,7 @@ Sub asHTML_HEADDER()
 '*  備考　　　:
 '*  更新履歴　: 2001/02/28 Ver 001 版数を001とする  by 山村
 '*            : Rev 13.7.18 部門追加対応(アイビー) by 森川
+'*            : Rev 22.7.15 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 
 %>
@@ -150,6 +159,8 @@ Sub asHTML_HEADDER()
 	function ClickTouroku()
 	{
 	frmKakunin.hidPhase.value=8;
+	frmKakunin.hidHanbaichCd.value=frmKakunin.selHanbaichCd.value;
+	frmKakunin.hidHanbaichNm.value=frmKakunin.selHanbaichCd[frmKakunin.selHanbaichCd.selectedIndex].text;
 	frmKakunin.hidGyotaiNm.value=frmKakunin.selGyotaiCd[frmKakunin.selGyotaiCd.selectedIndex].text;
 	frmKakunin.hidGroupNm.value=frmKakunin.selGroupCd[frmKakunin.selGroupCd.selectedIndex].text;
 	//部門ｾﾚｸﾄﾎﾞｯｸｽ表示時処理
@@ -162,6 +173,8 @@ Sub asHTML_HEADDER()
 	function ClickKoushin()
 	{
 	frmKakunin.hidPhase.value=9;
+	frmKakunin.hidHanbaichCd.value=frmKakunin.selHanbaichCd.value;
+	frmKakunin.hidHanbaichNm.value=frmKakunin.selHanbaichCd[frmKakunin.selHanbaichCd.selectedIndex].text;
 	frmKakunin.hidGroupNm.value=frmKakunin.selGroupCd[frmKakunin.selGroupCd.selectedIndex].text;
 	//部門ｾﾚｸﾄﾎﾞｯｸｽ表示時処理
 	<% if agblnBumonxDp = True then %>
@@ -173,6 +186,8 @@ Sub asHTML_HEADDER()
 	function ClickDelete()
 	{
 	frmKakunin.hidPhase.value=7;
+	frmKakunin.hidHanbaichCd.value=frmKakunin.selHanbaichCd.value;
+	frmKakunin.hidHanbaichNm.value=frmKakunin.selHanbaichCd[frmKakunin.selHanbaichCd.selectedIndex].text;
 	frmKakunin.hidGroupNm.value=frmKakunin.selGroupCd[frmKakunin.selGroupCd.selectedIndex].text;
 	<% if agblnBumonxDp = True then %>
 		frmKakunin.hidBumonxNm.value=frmKakunin.selBumonxCd[frmKakunin.selBumonxCd.selectedIndex].text;
@@ -185,6 +200,7 @@ Sub asHTML_HEADDER()
 	<%
 end Sub
 %>
+
 <%
 Sub asGetMeisai()
 '************************************************************************
@@ -196,6 +212,7 @@ Sub asGetMeisai()
 '*  備考　　　:
 '*  更新履歴　: 2001/03/14 Ver 001 版数を001とする  by 山村
 '*            : Rev 13.7.18 部門追加対応(アイビー) by 森川
+'*            : Rev 22.7.15 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 dim xTemp
 
@@ -227,7 +244,7 @@ on error resume next
 	objRS.close
 
 	'SQL文作成
-	xStr ="SELECT M_業態.業態CD, M_業態.業態名称, M_ﾒﾆｭｰ部門.ﾒﾆｭｰ部門CD, M_ﾒﾆｭｰ部門.ﾒﾆｭｰ部門名称,M_ﾒﾆｭｰ部門.ﾒﾆｭｰｸﾞﾙｰﾌﾟCD"
+	xStr ="SELECT M_業態.業態CD, M_業態.業態名称, M_ﾒﾆｭｰ部門.ﾒﾆｭｰ部門CD, M_ﾒﾆｭｰ部門.ﾒﾆｭｰ部門名称,M_ﾒﾆｭｰ部門.ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,M_ﾒﾆｭｰ部門.販売チャネルCD"
 	xStr = xStr & " FROM M_ﾒﾆｭｰ部門,M_業態"
 	xStr = xStr & " WHERE M_ﾒﾆｭｰ部門.業態CD = M_業態.業態CD AND M_ﾒﾆｭｰ部門.企業CD = M_業態.企業CD " 
 	xStr = xStr & " AND M_ﾒﾆｭｰ部門.企業CD = " & aglngKigyoCd & " AND M_ﾒﾆｭｰ部門.業態CD = " & agintGyotaiCd  & " AND M_ﾒﾆｭｰ部門.ﾒﾆｭｰ部門CD = " & agintBumonCd
@@ -247,7 +264,7 @@ on error resume next
 			agintBumonCd = objRS("ﾒﾆｭｰ部門CD")
 			agstrBumonNm = objRS("ﾒﾆｭｰ部門名称")
 			agintGroupCd = objRS("ﾒﾆｭｰｸﾞﾙｰﾌﾟCD")
-			
+			agintHanbaichCd = objRS("販売チャネルCD")
 
 			objRS.close
 			'データベース接続解除
@@ -294,7 +311,8 @@ Sub asMeisaiHTML()
 '*  備考　　　:
 '*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
 '*　　　　　　: 2001/02/28 Ver 002 複写登録ﾎﾞﾀﾝ追加 by 山村
-'*            : Rev 13.7.18 部門追加対応(アイビー) by 森川
+'*            : Rev 13.7.18 部門追加対応(アイビー) by 森川 
+'*            : Rev 22.7.15 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 Dim apstrEnable
 	
@@ -367,6 +385,10 @@ Dim apstrEnable
 		end select
 	end if
 
+    'M_販売チャネル　データ取得
+    if cfGetHanbaichData(aglngKigyoCd,agintHanbaichTotalData,agstrHanbaichData) = false then
+    exit sub
+    end if
 
 	'HTML作成
 	call asHTML_HEADDER
@@ -405,6 +427,18 @@ Dim apstrEnable
 %>
 						</select>
 						<input type="hidden" name="hidGroupNm"></td></tr>
+				<tr>  
+					<td width="110px" bgcolor="<% = MASTER_TABLE_TITLE %>">
+						<font color="white">販売チャネル</font></td>
+					<td noWrap width="260px" HEIGHT="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">
+						<select size="1" id="HanbaichList" name="selHanbaichCd" style="WIDTH:215px">
+<%
+					call csMakeList(agstrHanbaichData,0,1,agintHanbaichCd,true,agintHanbaichTotalData)
+%>
+						</select>
+                        <input type="hidden" name="hidHanbaichNm" value="<%= agintHanbaichNm %>">
+                        <input type="hidden" name="hidHanbaichCd" value="<%= agintHanbaichCd %>">
+						</td></tr>        
 
 				<% if agblnBumonxDp = True then %>
 				
@@ -454,6 +488,7 @@ Sub asShinkiHTML()
 '*  備考　　　:
 '*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
 '*            : Rev 13.7.18 部門追加対応(アイビー) by 森川
+'*            : Rev 22.7.15 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 'HTML作成
 
@@ -524,6 +559,11 @@ Sub asShinkiHTML()
 	call csMoveArray(agstrGroupData,cgintSecond)					'配列セット(ﾒﾆｭｰｸﾞﾙｰﾌﾟ)
 	call csMakeSecondArray(agblnResultFlg,agintGyotaiCnt,0,2,0,1)	'Java配列セット
 	call csChgSecondListValue
+    
+    'M_販売チャネル　データ取得
+    if cfGetHanbaichData(aglngKigyoCd,agintHanbaichTotalData,agstrHanbaichData) = false then
+    exit sub
+    end if
 
 	call asHTML_HEADDER
 
@@ -562,6 +602,18 @@ Sub asShinkiHTML()
 						<select size="1" id="GroupList" name="selGroupCd" style="WIDTH:215px">
 						</select>
 						<input type="hidden" name="hidGroupNm"></td></tr>
+                <tr>
+					<td width="80px" bgcolor="<% = MASTER_TABLE_TITLE %>">
+						<font color="white">販売チャネル</font></td>
+					<td noWrap width="260px" HEIGHT="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">
+						<select size="1" id="HanbaichList" name="selHanbaichCd" style="WIDTH:215px">
+<%
+					call csMakeList(agstrHanbaichData,0,1,agintHanbaichCd,true,agintHanbaichTotalData)
+%>
+						</select>
+                        <input type="hidden" name="hidHanbaichNm" value="<%= agintHanbaichNm %>">
+                        <input type="hidden" name="hidHanbaichCd" value="<%= agintHanbaichCd %>">
+                    </td></tr>
 
 				<% if agblnBumonxDp = True then %>
 				<tr>  
@@ -604,6 +656,7 @@ Sub asKoushinHTML()
 '*  備考　　　:
 '*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
 '*            : Rev 13.7.18 部門追加対応(アイビー) by 森川
+'*            : Rev 22.7.15 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 	dim xTemp
 
@@ -637,7 +690,7 @@ on error resume next
 	end if
 
 	'SQL文作成
-	xStr ="SELECT ﾒﾆｭｰ部門名称,ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,ﾕｰｻﾞID,更新日付 FROM M_ﾒﾆｭｰ部門"
+	xStr ="SELECT ﾒﾆｭｰ部門名称,ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,販売チャネルCD,ﾕｰｻﾞID,更新日付 FROM M_ﾒﾆｭｰ部門"
 	xStr = xStr & " WHERE 企業CD = " & aglngKigyoCd & " AND 業態CD = " & agintGyotaiCd  & " AND ﾒﾆｭｰ部門CD = " & agintBumonCd
 
 	objRS.Open xStr,objConn,3,3
@@ -654,7 +707,8 @@ on error resume next
 			'データ更新
 			'objRS("ﾒﾆｭｰ部門名称") = agstrBumonNm
 			'objRS("ﾒﾆｭｰｸﾞﾙｰﾌﾟCD") = agintGroupCd 
-			'objRS("ﾕｰｻﾞID") = Session("LogonID")
+			'objRS("販売チャネルCD") = agintHanbaichCd
+    		'objRS("ﾕｰｻﾞID") = Session("LogonID")
 			'objRS("更新日付") = cfSetDatetime() 
 			'objRS.Update 
 			
@@ -663,6 +717,7 @@ on error resume next
 			xStr = " UPDATE M_ﾒﾆｭｰ部門 SET" & _
 				   " ﾒﾆｭｰ部門名称 = '" & agstrBumonNm & "'" & _
 				   ",ﾒﾆｭｰｸﾞﾙｰﾌﾟCD = " & agintGroupCd & _
+				   ",販売チャネルCD = " & agintHanbaichCd & _
 				   ",ﾕｰｻﾞID = '" & Session("LogonID") & "'" & _
 				   ",更新日付 = '" & cfSetDatetime() & "'" & _
 				   " WHERE 企業CD = " & aglngKigyoCd & _
@@ -815,6 +870,7 @@ Sub asTourokuHTML()
 '*  備考　　　:
 '*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
 '*            : Rev 13.7.18 部門追加対応(アイビー) by 森川
+'*            : Rev 22.7.15 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 	dim xTemp
 
@@ -868,7 +924,7 @@ on error resume next
 	
 	objRS.Close
 	
-	xStr ="SELECT 企業CD,業態CD,ﾒﾆｭｰ部門CD,ﾒﾆｭｰ部門名称,ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,ﾕｰｻﾞID,更新日付 FROM M_ﾒﾆｭｰ部門"
+	xStr ="SELECT 企業CD,業態CD,ﾒﾆｭｰ部門CD,ﾒﾆｭｰ部門名称,ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,販売チャネルCD,ﾕｰｻﾞID,更新日付 FROM M_ﾒﾆｭｰ部門"
 
 	objRS.Open xStr,objConn,3,3
 	
@@ -884,6 +940,7 @@ on error resume next
 		'objRS("ﾒﾆｭｰ部門CD") = agintBumonCd
 		'objRS("ﾒﾆｭｰ部門名称") = agstrBumonNm
 		'objRS("ﾒﾆｭｰｸﾞﾙｰﾌﾟCD") = agintGroupCd 
+        'objRS("販売チャネルCD") = agintHanbaichCd
 		'objRS("ﾕｰｻﾞID") = Session("LogonID")
 		'objRS("更新日付") = cfSetDatetime() 
 		'objRS.Update
@@ -892,9 +949,9 @@ on error resume next
 		objConn.BeginTrans	'トランザクション開始
 		
 		xStr=" INSERT INTO M_ﾒﾆｭｰ部門 (企業CD,業態CD,ﾒﾆｭｰ部門CD,ﾒﾆｭｰ部門名称," & _
-			 " ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,ﾕｰｻﾞID,更新日付) VALUES ( " & aglngKigyoCd & _
+			 " ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,販売チャネルCD,ﾕｰｻﾞID,更新日付) VALUES ( " & aglngKigyoCd & _
 			 "," & agintGyotaiCd & "," & agintBumonCd & ",'" & agstrBumonNm & "'" & _
-			 ",'" & agintGroupCd & "','" & Session("LogonID") & "'" & _
+			 ",'" & agintGroupCd & "'," & agintHanbaichCd & ",'" & Session("LogonID") & "'" & _
 			 ",'" & cfSetDatetime() & "'" & ")"
 		
 		'SQL実行
@@ -977,6 +1034,7 @@ Sub asDisplayMsg(apintMsgCd)
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/03/13 Ver 001 版数を001とする  by 山村
+'*            : Rev 22.7.15 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 Dim apstrMsg
 
@@ -1021,6 +1079,7 @@ Dim apstrMsg
 					<input type="hidden" name="txtBumonCd" value="<% = agintBumonCd %>">
 					<input type="hidden" name="selGyotaiCd" value="<% = agintGyotaiCd %>">
 					<input type="hidden" name="hidBumonNm" value="<% = agstrBumonNm %>">
+                    <input type="hidden" name="hidHanbaichCd" value="<% = agintHanbaichCd %>">
 					<input type="submit" value="戻る" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="reset1"></form>
 <%
 	end if
