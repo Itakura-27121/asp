@@ -124,14 +124,14 @@ Sub asEditHTML()
 				<input type="hidden" name="hidGroupNm" value="<% = Request("hidGroupNm") %>"></td></tr>
         <tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">”Ì”„ƒ`ƒƒƒlƒ‹</font></td>
-			<td noWrap width="260px" height="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">&nbsp;<label><% = Request("hidMgHanbaichNm") %></label>
-				<input type="hidden" name="hidMgHanbaichCd" value="<% = Request("hidMgHanbaichCd") %>"></td></tr>
+			<td noWrap width="260px" height="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">&nbsp;<label><% = Request("hidHanbaichNm") %></label>
+				<input type="hidden" name="hidHanbaichCd" value="<% = Request("hidHanbaichCd") %>"></td></tr>
 
 	</table>
 	<p>
 	<table align="center" border="0" cellPadding="0" cellSpacing="2" width="350px">
 		<td NOWRAP align="center">
-			<input type="button" value="<% = agstrButtonNm %>" style="HEIGHT: 25px; WIDTH: 110px" onclick="if(frmKoushin.hidMgHanbaichCd.value == 'NOSELECT'){frmKoushin.hidMgHanbaichCd.value=0;};
+			<input type="button" value="<% = agstrButtonNm %>" style="HEIGHT: 25px; WIDTH: 110px" onclick="if(frmKoushin.hidHanbaichCd.value == 'NOSELECT'){frmKoushin.hidHanbaichCd.value=0;};
                                                                                                            frmKoushin.hidPhase.value=<% = Request("hidPhase") %>;frmKoushin.submit();" id="button1" name="btnKakunin"></td>
 		<td NOWRAP align="center">
 			<input type="submit" value="–ß‚é" style="HEIGHT: 25px; WIDTH: 110px" id="button2" name="subReturn"></td>
@@ -191,7 +191,7 @@ on error resume next
 					<input type="hidden" name="selGyotaiCd" value="<% = Request("selGyotaiCd") %>">
 					<input type="hidden" name="txtGroupCd" value="<% = Request("txtGroupCd") %>">
 					<input type="hidden" name="hidGroupNm" value="<% = Request("hidGroupNm") %>">
-                    <input type="hidden" name="hidMgHanbaichCd" value="<% = Request("hidMgHanbaichCd") %>">
+                    <input type="hidden" name="hidHanbaichCd" value="<% = Request("hidHanbaichCd") %>">
 					<input type="submit" value="–ß‚é" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="reset1">
 				</form>
 				</center>

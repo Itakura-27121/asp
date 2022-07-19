@@ -18,15 +18,18 @@ Function cfGetHanbaichData()
 '*  更新履歴　: Rev 22.7.14 版数を001とする  by 白水
 '************************************************************************
 
+	cfGetHanbaichData = False
+
     Dim xStr				'SQL文
-	
+
 	'SQL文
 	xStr = "SELECT 販売チャネルCD,販売チャネル名称 FROM M_販売チャネル with(nolock) WHERE 企業CD = " & aglngKigyoCd 
 	xStr = xStr & " ORDER BY 販売チャネルCD"
 
 	'SQL実行
 	Select Case cfMkArraySearchData(xStr,agintHanbaichTotalData,agstrHanbaichData,True)
-	Case SQL_SUCCESS
+	
+    Case SQL_SUCCESS,SQL_DATA_NONE
         cfGetHanbaichData = True
 	Case SQL_NG
         cfGetHanbaichData = False
