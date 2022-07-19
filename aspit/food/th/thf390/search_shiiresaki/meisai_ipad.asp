@@ -15,6 +15,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要		: 明細画面を作成(ipad用)
 '*  備考			:
 '*  更新履歴	    : 2012/10/22 新規作成 by tamura
+'*                  : 2022/7/7  V2A9-301 iOS15・iPadOS15対応(s-1139) by 村山
 '************************************************************************
 	Dim apSearchShiiresaki_Result
 	
