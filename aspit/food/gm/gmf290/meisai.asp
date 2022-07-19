@@ -32,7 +32,6 @@ Const NAME_MAXLENGTH = "30"
 	Dim aglngKigyoCd		'企業コード
     Dim agstrHanbaichData()	        '検索結果データ(販売チャネル)
 	Dim agintHanbaichTotalData		'検索データ総数(販売チャネル)
-    Dim agblnHanbaichResultFlg		'検索結果(販売チャネル)
 
 	'ﾌｨｰﾙﾄﾞ用変数
 	Dim agintGyotaiCd		'業態CD
@@ -44,8 +43,8 @@ Const NAME_MAXLENGTH = "30"
 	Dim agintBumonxCd		'部門CD		
 	Dim agstrBumonxNm		'部門名称
 	dim apintRecCont
-	Dim agintMgHanbaichCd	'販売チャネルCD(M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ)
-    Dim agintMgHanbaichNm   '販売チャネル名称
+	Dim agintHanbaichCd	  '販売チャネルCD
+    Dim agintHanbaichNm   '販売チャネル名称
 	
 	Dim agblnBumonxDp		'部門ｾﾚｸﾄﾎﾞｯｸｽ表示判別
 	'メイン
@@ -69,8 +68,8 @@ sub asMain()
 	agintGroupNm = Request("hidGroupNm")	'ﾒﾆｭｰｸﾞﾙｰﾌﾟ名称
 	agintBumonxCd = Request("selBumonxCd")	'部門CD
 	agstrBumonxNm = Request("hidBumonxNm")	'部門名称
-	agintMgHanbaichCd = Request("hidMgHanbaichCd")	    '販売チャネルCD(M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ)
-    agintMgHanbaichNm = Request("agintMgHanbaichNm")	'販売チャネル名称
+	agintHanbaichCd = Request("hidHanbaichCd")	    '販売チャネルCD
+    agintHanbaichNm = Request("agintHanbaichNm")	'販売チャネル名称
 
 	'フェイズ設定
 	apintPhase = Request("hidPhase")
@@ -160,8 +159,8 @@ Sub asHTML_HEADDER()
 	function ClickTouroku()
 	{
 	frmKakunin.hidPhase.value=8;
-	frmKakunin.hidMgHanbaichCd.value=frmKakunin.selHanbaichCd.value;
-	frmKakunin.hidMgHanbaichNm.value=frmKakunin.selHanbaichCd[frmKakunin.selHanbaichCd.selectedIndex].text;
+	frmKakunin.hidHanbaichCd.value=frmKakunin.selHanbaichCd.value;
+	frmKakunin.hidHanbaichNm.value=frmKakunin.selHanbaichCd[frmKakunin.selHanbaichCd.selectedIndex].text;
 	frmKakunin.hidGyotaiNm.value=frmKakunin.selGyotaiCd[frmKakunin.selGyotaiCd.selectedIndex].text;
 	frmKakunin.hidGroupNm.value=frmKakunin.selGroupCd[frmKakunin.selGroupCd.selectedIndex].text;
 	//部門ｾﾚｸﾄﾎﾞｯｸｽ表示時処理
@@ -174,8 +173,8 @@ Sub asHTML_HEADDER()
 	function ClickKoushin()
 	{
 	frmKakunin.hidPhase.value=9;
-	frmKakunin.hidMgHanbaichCd.value=frmKakunin.selHanbaichCd.value;
-	frmKakunin.hidMgHanbaichNm.value=frmKakunin.selHanbaichCd[frmKakunin.selHanbaichCd.selectedIndex].text;
+	frmKakunin.hidHanbaichCd.value=frmKakunin.selHanbaichCd.value;
+	frmKakunin.hidHanbaichNm.value=frmKakunin.selHanbaichCd[frmKakunin.selHanbaichCd.selectedIndex].text;
 	frmKakunin.hidGroupNm.value=frmKakunin.selGroupCd[frmKakunin.selGroupCd.selectedIndex].text;
 	//部門ｾﾚｸﾄﾎﾞｯｸｽ表示時処理
 	<% if agblnBumonxDp = True then %>
@@ -187,8 +186,8 @@ Sub asHTML_HEADDER()
 	function ClickDelete()
 	{
 	frmKakunin.hidPhase.value=7;
-	frmKakunin.hidMgHanbaichCd.value=frmKakunin.selHanbaichCd.value;
-	frmKakunin.hidMgHanbaichNm.value=frmKakunin.selHanbaichCd[frmKakunin.selHanbaichCd.selectedIndex].text;
+	frmKakunin.hidHanbaichCd.value=frmKakunin.selHanbaichCd.value;
+	frmKakunin.hidHanbaichNm.value=frmKakunin.selHanbaichCd[frmKakunin.selHanbaichCd.selectedIndex].text;
 	frmKakunin.hidGroupNm.value=frmKakunin.selGroupCd[frmKakunin.selGroupCd.selectedIndex].text;
 	<% if agblnBumonxDp = True then %>
 		frmKakunin.hidBumonxNm.value=frmKakunin.selBumonxCd[frmKakunin.selBumonxCd.selectedIndex].text;
@@ -265,7 +264,7 @@ on error resume next
 			agintBumonCd = objRS("ﾒﾆｭｰ部門CD")
 			agstrBumonNm = objRS("ﾒﾆｭｰ部門名称")
 			agintGroupCd = objRS("ﾒﾆｭｰｸﾞﾙｰﾌﾟCD")
-			agintMgHanbaichCd = objRS("販売チャネルCD")
+			agintHanbaichCd = objRS("販売チャネルCD")
 
 			objRS.close
 			'データベース接続解除
@@ -387,7 +386,7 @@ Dim apstrEnable
 	end if
 
     'M_販売チャネル　データ取得
-    if cfGetHanbaichData = false then
+    if cfGetHanbaichData(aglngKigyoCd,agintHanbaichTotalData,agstrHanbaichData) = false then
     exit sub
     end if
 
@@ -434,11 +433,11 @@ Dim apstrEnable
 					<td noWrap width="260px" HEIGHT="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">
 						<select size="1" id="HanbaichList" name="selHanbaichCd" style="WIDTH:215px">
 <%
-					call csMakeList(agstrHanbaichData,0,1,agintMgHanbaichCd,true,agintHanbaichTotalData)
+					call csMakeList(agstrHanbaichData,0,1,agintHanbaichCd,true,agintHanbaichTotalData)
 %>
 						</select>
-                        <input type="hidden" name="hidMgHanbaichNm" value="<%= agintMgHanbaichNm %>">
-                        <input type="hidden" name="hidMgHanbaichCd" value="<%= agintMgHanbaichCd %>">
+                        <input type="hidden" name="hidHanbaichNm" value="<%= agintHanbaichNm %>">
+                        <input type="hidden" name="hidHanbaichCd" value="<%= agintHanbaichCd %>">
 						</td></tr>        
 
 				<% if agblnBumonxDp = True then %>
@@ -562,7 +561,7 @@ Sub asShinkiHTML()
 	call csChgSecondListValue
     
     'M_販売チャネル　データ取得
-    if cfGetHanbaichData = false then
+    if cfGetHanbaichData(aglngKigyoCd,agintHanbaichTotalData,agstrHanbaichData) = false then
     exit sub
     end if
 
@@ -609,11 +608,11 @@ Sub asShinkiHTML()
 					<td noWrap width="260px" HEIGHT="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">
 						<select size="1" id="HanbaichList" name="selHanbaichCd" style="WIDTH:215px">
 <%
-					call csMakeList(agstrHanbaichData,0,1,agintMgHanbaichCd,true,agintHanbaichTotalData)
+					call csMakeList(agstrHanbaichData,0,1,agintHanbaichCd,true,agintHanbaichTotalData)
 %>
 						</select>
-                        <input type="hidden" name="hidMgHanbaichNm" value="<%= agintMgHanbaichNm %>">
-                        <input type="hidden" name="hidMgHanbaichCd" value="<%= agintMgHanbaichCd %>">
+                        <input type="hidden" name="hidHanbaichNm" value="<%= agintHanbaichNm %>">
+                        <input type="hidden" name="hidHanbaichCd" value="<%= agintHanbaichCd %>">
                     </td></tr>
 
 				<% if agblnBumonxDp = True then %>
@@ -708,7 +707,7 @@ on error resume next
 			'データ更新
 			'objRS("ﾒﾆｭｰ部門名称") = agstrBumonNm
 			'objRS("ﾒﾆｭｰｸﾞﾙｰﾌﾟCD") = agintGroupCd 
-			'objRS("販売チャネルCD") = agintMgHanbaichCd
+			'objRS("販売チャネルCD") = agintHanbaichCd
     		'objRS("ﾕｰｻﾞID") = Session("LogonID")
 			'objRS("更新日付") = cfSetDatetime() 
 			'objRS.Update 
@@ -718,7 +717,7 @@ on error resume next
 			xStr = " UPDATE M_ﾒﾆｭｰ部門 SET" & _
 				   " ﾒﾆｭｰ部門名称 = '" & agstrBumonNm & "'" & _
 				   ",ﾒﾆｭｰｸﾞﾙｰﾌﾟCD = " & agintGroupCd & _
-				   ",販売チャネルCD = " & agintMgHanbaichCd & _
+				   ",販売チャネルCD = " & agintHanbaichCd & _
 				   ",ﾕｰｻﾞID = '" & Session("LogonID") & "'" & _
 				   ",更新日付 = '" & cfSetDatetime() & "'" & _
 				   " WHERE 企業CD = " & aglngKigyoCd & _
@@ -941,7 +940,7 @@ on error resume next
 		'objRS("ﾒﾆｭｰ部門CD") = agintBumonCd
 		'objRS("ﾒﾆｭｰ部門名称") = agstrBumonNm
 		'objRS("ﾒﾆｭｰｸﾞﾙｰﾌﾟCD") = agintGroupCd 
-        'objRS("販売チャネルCD") = agintMgHanbaichCd
+        'objRS("販売チャネルCD") = agintHanbaichCd
 		'objRS("ﾕｰｻﾞID") = Session("LogonID")
 		'objRS("更新日付") = cfSetDatetime() 
 		'objRS.Update
@@ -952,7 +951,7 @@ on error resume next
 		xStr=" INSERT INTO M_ﾒﾆｭｰ部門 (企業CD,業態CD,ﾒﾆｭｰ部門CD,ﾒﾆｭｰ部門名称," & _
 			 " ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,販売チャネルCD,ﾕｰｻﾞID,更新日付) VALUES ( " & aglngKigyoCd & _
 			 "," & agintGyotaiCd & "," & agintBumonCd & ",'" & agstrBumonNm & "'" & _
-			 ",'" & agintGroupCd & "'," & agintMgHanbaichCd & ",'" & Session("LogonID") & "'" & _
+			 ",'" & agintGroupCd & "'," & agintHanbaichCd & ",'" & Session("LogonID") & "'" & _
 			 ",'" & cfSetDatetime() & "'" & ")"
 		
 		'SQL実行
@@ -1080,7 +1079,7 @@ Dim apstrMsg
 					<input type="hidden" name="txtBumonCd" value="<% = agintBumonCd %>">
 					<input type="hidden" name="selGyotaiCd" value="<% = agintGyotaiCd %>">
 					<input type="hidden" name="hidBumonNm" value="<% = agstrBumonNm %>">
-                    <input type="hidden" name="hidMgHanbaichCd" value="<% = agintMgHanbaichCd %>">
+                    <input type="hidden" name="hidHanbaichCd" value="<% = agintHanbaichCd %>">
 					<input type="submit" value="戻る" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="reset1"></form>
 <%
 	end if

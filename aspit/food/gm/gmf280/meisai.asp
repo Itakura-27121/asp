@@ -224,7 +224,7 @@ Dim apstrEnable
 	end if	
     
     'M_販売チャネル　データ取得
-    if cfGetHanbaichData = false then
+    if cfGetHanbaichData(aglngKigyoCd,agintHanbaichTotalData,agstrHanbaichData) = false then
     exit sub
     end if
 
@@ -331,7 +331,7 @@ Sub asShinkiHTML()
 	end select
 
     'M_販売チャネル　データ取得
-    if cfGetHanbaichData = false then
+    if cfGetHanbaichData(aglngKigyoCd,agintHanbaichTotalData,agstrHanbaichData) = false then
     exit sub
     end if
 
