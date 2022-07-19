@@ -12,6 +12,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*  更新履歴    : Rev 15.1.6 新規作成  by 藤本
 '*              : Rev 18.4.17 No.18_011  棚卸数の原価への反映と食材管理マスタの改修(s-833)  by 矢俣
 '*              : Rev 19.6.10 No.19_007  イートアンド新受発注対応_発注支援（s-898）by 白水
+'*              : Rev 22.7.14  V2A9-410 【保守対応】食材管理設定マスタのタイムアウトエラーについて by 松尾
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -545,7 +546,7 @@ function asMeisaiSearch() {
 	$("#divMeisai").html("");
 	
 	<%' Ajax実行 '%>
-	$.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
+	$.ajaxSetup({timeout:<%= cfIIf(aplngLogonKigyoCd = 73440271, 600000, P_CON_AJAX_TIMEOUT)%>, type:"POST"});
 	$("#divMeisai").load
 		(  "../tmfj70/meisai_ajax_search.asp"
 		  , xDataMap
@@ -890,7 +891,7 @@ function asReDisplay_MeisaiSearch(vObj) {
 	
 	<%' Ajax実行 '%>
 	asConsoleLog("Ajax実行");
-	$.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
+	$.ajaxSetup({timeout:<%= cfIIf(aplngLogonKigyoCd = 73440271, 600000, P_CON_AJAX_TIMEOUT)%>, type:"POST"});
 	$("#divMeisai").load
 		(  "../tmfj70/meisai_ajax_search.asp"
 		  , xDataMap
