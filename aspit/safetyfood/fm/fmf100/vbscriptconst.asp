@@ -1577,10 +1577,10 @@ xHyouzijunTbl = split(Request("txtHyouzijun"),",")
 	xSql = xSql	&	" ORDER BY "
 	if Request("hidShoriTblflg") ="2" then
 	    xSql = xSql	&	" 選択フラグ desc,DL表示順 asc , 常時表示フラグ asc"
-	    xSql = xSql	&	" , マスタ識別CD asc ,表示順 asc "
+	    xSql = xSql	&	" , マスタ識別CD asc ,表示順 asc,項目連番 "
 	else
 	    xSql = xSql	&	" 選択フラグ desc,DL表示順 asc , 常時表示フラグ asc"
-	    xSql = xSql	&	" , マスタ識別CD asc ,表示順 asc "
+	    xSql = xSql	&	" , マスタ識別CD asc ,表示順 asc,項目連番 "
 	end if
 	apstrResult = cfMkArraySearchData(xSQL,xSelectItemCnt,xSelectItemTbl,false)
 	xSql =""
