@@ -2,12 +2,13 @@
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
-'*	ファイル名		: kensaku_js.asp
-'*	機能概要		: 環境設定画面
-'*	備考			: 
-'*	更新履歴		: Rev 11.7.8  新規作成 by 吉村
-'*                  : Rev 18.7.11  No.18_011 棚卸数の原価への反映と食材管理マスタの改修(s-833)・Ajaxタイムアウト無しに修正 by 吉村
-'*                  : Rev 19.9.6   No.19_010  営業日報売上と、メニューグループの差異解消(s-891) by 川村
+'*  ファイル名  : kensaku_js.asp
+'*  機能概要    : 環境設定画面
+'*  備考        : 
+'*  更新履歴    : Rev 11.7.8  新規作成 by 吉村
+'*              : Rev 18.7.11  No.18_011 棚卸数の原価への反映と食材管理マスタの改修(s-833)・Ajaxタイムアウト無しに修正 by 吉村
+'*              : Rev 19.9.6   No.19_010  営業日報売上と、メニューグループの差異解消(s-891) by 川村
+'*              : Rev 22.7.19  V2A9-306 売上日報入力の機能追加 by 吉村
 '************************************************************************
 
 Sub asMake_JavaScript()
@@ -156,32 +157,35 @@ var xTempoList;
 					xSelKigyo,
 					xTempoList,
 					$("#selTemplate").val(),
-					"")
+					"", "")
 	return true;
 }
 <%
 '************************************************************************
-'*	Javascript関数名: asjDLAjax_Start
-'*	機能概要		: ダウンロード非同期通信開始処理
-'*	引数			: xCreateDate 作成日時
-'*					: xTargetDate 対象日
-'*					: xFcMode FCﾓｰﾄﾞ(0:通常 1:ｼﾞｰ本部 2:ｻﾞｰ本部 3:SVR本部)
-'*					: xSelKigyo 企業選択
-'*					: xTenpoList 店舗選択
-'*					: xTemplateId ﾃﾝﾌﾟﾚｰﾄID
-'*					: xFilePath 出力ﾌｧｲﾙパス
-'*	備考			:
-'*	更新履歴		: Rev 11.7.8  新規作成 by 吉村
-'*                  : Rev 18.7.11  No.18_011 棚卸数の原価への反映と食材管理マスタの改修(s-833)・Ajaxタイムアウト無しに修正 by 吉村
+'*  JS関数名    : asjDLAjax_Start
+'*  機能概要    : ダウンロード非同期通信開始処理
+'*  引数        : xCreateDate 作成日時
+'*              : xTargetDate 対象日
+'*              : xFcMode FCﾓｰﾄﾞ(0:通常 1:ｼﾞｰ本部 2:ｻﾞｰ本部 3:SVR本部)
+'*              : xSelKigyo 企業選択
+'*              : xTenpoList 店舗選択
+'*              : xTemplateId ﾃﾝﾌﾟﾚｰﾄID
+'*              : xFilePath 出力ﾌｧｲﾙパス
+'*              : xShoriId 処理ID(日報内訳・明細時のみ)
+'*  備考        :
+'*  更新履歴    : Rev 11.7.8  新規作成 by 吉村
+'*              : Rev 18.7.11  No.18_011 棚卸数の原価への反映と食材管理マスタの改修(s-833)・Ajaxタイムアウト無しに修正 by 吉村
+'*              : Rev 22.7.19  V2A9-306 売上日報入力の機能追加 by 吉村
 '************************************************************************
 %>
-function asjDLAjax_Start(xCreateDate, xTargetDate, xFcMode, xSelKigyo, xTenpoList, xTemplateId, xFilePath) {
+function asjDLAjax_Start(xCreateDate, xTargetDate, xFcMode, xSelKigyo, xTenpoList, xTemplateId, xFilePath, xShoriId) {
 	<%'ajax設定%>
 	$.ajaxSetup({timeout:0, type:"GET"});
 	<%'ajax処理開始%>
 	$("#divMeisaiBlock").load
 		(  "../tar820/status.asp #divResult"
 		 , {
+		   ShoriId		: xShoriId,
 		   CreateDate	: xCreateDate,
 		   TargetDate	: xTargetDate,
 		   FcMode		: xFcMode,
@@ -197,12 +201,13 @@ function asjDLAjax_Start(xCreateDate, xTargetDate, xFcMode, xSelKigyo, xTenpoLis
 
 <%
 '************************************************************************
-'*	Javascript関数名: asjDLAjax_CallBack
-'*	機能概要		: ダウンロード非同期通信終了時処理(loadのコールバック)
-'*	引数			: text 応答テキスト
-'*					: status 結果ステータス
-'*	備考			:
-'*	更新履歴		: Rev 11.7.8  新規作成 by 吉村
+'*  JS関数名    : asjDLAjax_CallBack
+'*  機能概要    : ダウンロード非同期通信終了時処理(loadのコールバック)
+'*  引数        : text 応答テキスト
+'*              : status 結果ステータス
+'*  備考        :
+'*  更新履歴    : Rev 11.7.8  新規作成 by 吉村
+'*              : Rev 22.7.19  V2A9-306 売上日報入力の機能追加 by 吉村
 '************************************************************************
 %>
 function asjDLAjax_CallBack(text, status) {
@@ -221,7 +226,10 @@ function asjDLAjax_CallBack(text, status) {
 			var xTenpoList	= $(text).find("#hidTenpoList").val();
 			var xTemplateId	= $(text).find("#hidTemplateId").val();
 			var xFilePath	= $(text).find("#hidFilePath").val();
-			setTimeout("asjDLAjax_Start('"+xCreateDate+"', '"+xTargetDate+"', "+xFcMode+", '"+xSelKigyo+"', '"+xTenpoList+"', "+xTemplateId+", '"+xFilePath+"')", xInterval);
+			var xShoriId	= $(text).find("#hidShoriId").val();
+			setTimeout(function() {
+			    asjDLAjax_Start(xCreateDate, xTargetDate, xFcMode, xSelKigyo, xTenpoList, xTemplateId, xFilePath, xShoriId);
+			}, xInterval);
 			return;
 		}
 		var xFileName = $(text).find("#hidFileName").val();
@@ -234,6 +242,7 @@ function asjDLAjax_CallBack(text, status) {
 	} else {
 		// 非同期通信に失敗しました
 		alert(MSG_ERR010);
+		window.console.log(text);
 		<% If apblnDegugMode Then Response.Write "$(""#divDebugBlock"").html(text);" End If %>
 	}
 	// Wait画像非表示
