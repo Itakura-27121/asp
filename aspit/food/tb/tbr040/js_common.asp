@@ -316,6 +316,7 @@ function afSearch(vPhase)
 //Ø¾¯ÄÎŞÀİ
 function asjReset() {
     document.frmKensaku.reset();
+	asjGetCookie();
     $("#idBushoSelector").val($("#idBushoSelector>option:first").val());
 }
 //ŒŸõğŒ‚ğhidden€–Ú‚ÉƒZƒbƒg

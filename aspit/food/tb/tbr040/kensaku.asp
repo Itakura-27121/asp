@@ -1,4 +1,4 @@
-<!-- kensaku.asp Rev 22.7.7 -->
+<!-- kensaku.asp Rev 15.9.3 -->
 
 <%
 '************************************************************************
@@ -13,7 +13,6 @@
 '*  　　　　　　: Rev 14.11.11 勤怠４次改修　人件費警告の条件追加  by 樋野
 '*	            : Rev 15.8.28  自動チェックツールの判定箇所を修正 by 力久
 '*  　　　　　　: Rev 15.9.3   №15_035 店舗ごとに部署作成・時間表記対応 by 福岡
-'*  　　　　　　: Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
 '************************************************************************
 %>
 
@@ -465,7 +464,6 @@ Sub asMakeHtml_Kensaku()
 '*  			: Rev 12.7.2   配送店舗表示 by 西野
 '*  　　　　　　: Rev 14.11.11 勤怠４次改修　人件費警告の条件追加  by 樋野
 '*	            : Rev 15.8.28  自動チェックツールの判定箇所を修正 by 力久
-'*  　　　　　　: Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
 '************************************************************************
 Dim xIdx		'カウンタ
 Dim xKigyoTitle	'企業名ﾀｲﾄﾙ
@@ -793,7 +791,7 @@ Dim xYearTo		'年To
 	</table>
 <br>
 	<!-- リセットボタン -->
-	<img src="<%=G_CON_IMG_BTN_SUB_RESET%>" class="img_button img_right" alt="入力リセット" onclick="asjReset();asjGetCookie();asSetKensakuDisplayOnLoad();">
+	<img src="<%=G_CON_IMG_BTN_SUB_RESET%>" class="img_button img_right" alt="入力リセット" onclick="asjReset();asSetKensakuDisplayOnLoad();">
 <br>
 </div>
 
