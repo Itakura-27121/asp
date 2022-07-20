@@ -12,6 +12,7 @@ Sub asCreateHtml_Meisai()
 '*  更新履歴    : Rev 15.1.6 新規作成  by 藤本
 '*              : Rev 18.4.17 No.18_011  棚卸数の原価への反映と食材管理マスタの改修(s-833)  by 矢俣
 '*              : Rev 19.6.10 No.19_007  イートアンド新受発注対応_発注支援（s-898）by 白水
+'*              : Rev 22.7.20 V2A9-411 食材管理設定マスタ仕入先表示改修 by 大隈
 '************************************************************************
 	Dim xIdx
 %>
@@ -140,7 +141,7 @@ Sub asCreateHtml_Meisai()
 			</select>
 		    <input type="hidden"  aspitignore="true" id="idShiiresakiSelector_InitValue"	        value="0">
 			<input type="hidden"  aspitignore="true" id="idShiiresakiSelector_ValueType"	        value="0">
-			<input type="hidden"  aspitignore="true" id="idShiiresakiSelector_ExcludeAutoKenpinKubun" 	value="1">
+			<input type="hidden"  aspitignore="true" id="idShiiresakiSelector_ExcludeAutoKenpinKubun" 	value="0">
             <input type="hidden"  aspitignore="true" id="idShiiresakiSelector_NoSelectLabelType"    value="<% = G_CON_NOSELECT_LABEL_TYPE_EVERY_SHIIRESAKI %>">
         </td>	
 	</tr>
@@ -160,7 +161,7 @@ Sub asCreateHtml_Meisai()
             <%End If%>
 		    <input type="hidden"  aspitignore="true" id="idShiiresakiSelector_tenpo_InitValue"	        value="0">
 			<input type="hidden"  aspitignore="true" id="idShiiresakiSelector_tenpo_ValueType"	        value="0">
-			<input type="hidden"  aspitignore="true" id="idShiiresakiSelector_tenpo_ExcludeAutoKenpinKubun" 	value="1">
+			<input type="hidden"  aspitignore="true" id="idShiiresakiSelector_tenpo_ExcludeAutoKenpinKubun" 	value="0">
             <input type="hidden"  aspitignore="true" id="idShiiresakiSelector_tenpo_NoSelectLabelType"  value="<% = G_CON_NOSELECT_LABEL_TYPE_EVERY_SHIIRESAKI %>">
         </td>	
 	</tr>

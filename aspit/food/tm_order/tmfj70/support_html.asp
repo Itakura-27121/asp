@@ -11,6 +11,7 @@ Sub asCreateHtml_Support()
 '*  備考        : tmfi50をもとに新規作成 (tmfj70が標準。tmfi50はアメイズ専用)
 '*  更新履歴    : Rev 15.1.6 新規作成  by 藤本
 '*              : Rev 15.6.5 No.15_020 食材管理設定項目追加 対応 by 藤本
+'*              : Rev 22.7.20 V2A9-411 食材管理設定マスタ仕入先表示改修 by 大隈
 '************************************************************************
 Dim xIdx
 
@@ -291,7 +292,7 @@ Call asCreateHtml_Common_Message
 		        </select>
 	            <input type="hidden" id="idShiiresakiSelector_InitValue"	        value="0">
 		        <input type="hidden" id="idShiiresakiSelector_ValueType"	        value="0">
-		        <input type="hidden" id="idShiiresakiSelector_ExcludeAutoKenpinKubun" 	value="1">
+		        <input type="hidden" id="idShiiresakiSelector_ExcludeAutoKenpinKubun" 	value="0">
             </td>	
         </tr>
         <tr>
