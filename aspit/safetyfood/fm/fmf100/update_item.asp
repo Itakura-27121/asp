@@ -16,6 +16,7 @@
 '*              : 2010/07/12 Rev 10.7.12 検索条件をhidden項目として追加　by 神田
 '*              : 2014/07/02 Rev 14.7.02 食の安心２次対応　by 樋野
 '*              : Rev 22.1.12  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 22.6.8   V2A9-278 食の安心情報サービス　アレルゲン項目追加対応（s-1128）by tamura
 '************************************************************************
 %>
 <html>
@@ -627,7 +628,7 @@ sub asUpdateKoumokuselect()
 	else
 		xSql = xSql	&	" 常時表示フラグ DESC "
 	end if
-	xSql = xSql	&	" , マスタ識別CD ASC ,項目連番 ASC "
+	xSql = xSql	&	" , マスタ識別CD ASC,表示順 ,項目連番 ASC "
 
 	apstrResult = cfMkArraySearchData(xSQL,xSelectItemCnt,xSelectItemTbl,false)
 End Sub
@@ -691,7 +692,7 @@ Sub asAllSentaku()
 	end select
 	xSql =			" Select	項目連番,マスタ識別CD,表示順"
 	if Request("hidShoriTblflg") ="2" then
-		xSql = xSql	&	",Row_Number() over (order by 常時表示フラグ desc ,商品情報ﾌﾗｸﾞ,マスタ識別CD,表示順) "
+		xSql = xSql	&	",Row_Number() over (order by 常時表示フラグ desc ,商品情報ﾌﾗｸﾞ,マスタ識別CD,表示順,項目連番) "
 		xSql = xSql	&	",商品情報ﾌﾗｸﾞ "
 	end if
 	xSql = xSql	&	" from		" & xShoriTbl
@@ -707,7 +708,7 @@ Sub asAllSentaku()
 		xSql = xSql	&	" and		照会フラグ		= 0 "
 	end if
 	if Request("hidShoriTblflg") ="2" then
-	    xSql = xSql	&	" order by 常時表示フラグ desc ,商品情報ﾌﾗｸﾞ ,マスタ識別CD,表示順 "
+	    xSql = xSql	&	" order by 常時表示フラグ desc ,商品情報ﾌﾗｸﾞ ,マスタ識別CD,表示順,項目連番 "
 	end if
 		
 	apstrResult = cfMkArraySearchData(xSQL,xHyouziItemCnt,xHyouziItemTbl,false)
