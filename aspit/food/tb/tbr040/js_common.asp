@@ -1,4 +1,4 @@
-<!-- js_common.asp Rev 14.11.11 -->
+<!-- js_common.asp Rev 22.7.7 -->
 
 <%
 '************************************************************************
@@ -482,7 +482,7 @@ function asSetKensakuDisplayOnLoad(){
 
 
 	//管理区分の表示非表示制御
-	asjDispSelectKanri(document.frmKensaku.hidKanriKbn.value);
+	asjDispSelectKanri(0);
 
 	//帳票出力フォーマットの表示非表示制御
 	asjDispSelectPdfFormat(document.frmKensaku.selPdfFormat.value);
