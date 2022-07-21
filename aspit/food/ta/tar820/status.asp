@@ -143,7 +143,7 @@ Sub asMain()
             End If
             If Not(xExist) Then
                 'レコードなし
-                apcurProgress = 900
+                apcurProgress = 998
                 Call cfCloseDatabase
                 Call asResponseResult()
                 Exit Sub
@@ -1229,6 +1229,9 @@ Dim xPreviewScript
 		If apstrMessage = "" And apcurProgress > 100 Then
             If apintProgramType = 1 Then
                 Select Case apcurProgress
+                Case 998    'StatusCode.NoData
+                    '検索ﾃﾞｰﾀはありませんでした
+                    apstrMessage = MSG_ERR024
                 Case 999    'StatusCode.NG
                     '処理がタイムアウトになりました<br>時間をおいて再度実行してください
                     apstrMessage = MSG_ERR001
