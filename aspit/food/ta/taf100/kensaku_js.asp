@@ -304,7 +304,6 @@ function asReset_ForSmartPhone(xJyoken){
 	if(frmKensaku.hidTenpoKbn.value != 0){
 		xJyoken = afSetRdoJyokenWithCookie();
 	}
-	xJyoken = afSetRdoJyokenWithCookie();
 	afInnerHTML_ForSmartPhone(xJyoken);
 	if (xJyoken == 3){
 		afGetYoubi();
