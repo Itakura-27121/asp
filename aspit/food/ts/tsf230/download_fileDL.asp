@@ -15,6 +15,7 @@
 '*  機能概要　　　: ファイルのダウンロードダイアログを開く
 '*  備考　　　　　:
 '*  更新履歴	  : Rev11.11.25 新規作成 by 高木
+'*                : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 川上
 '************************************************************************
 	'■変数宣言
 	Dim xSql
@@ -86,7 +87,7 @@ Sub asFileDownloadResponse(xFileName, xFilePath)
 	'HTMLレスポンスの生成
 	Response.Clear()
 	Response.ContentType = "application/octet-stream"
-	Response.AddHeader "Content-disposition", "attachment; filename=""" & xFileName & """"
+	Response.AddHeader "Content-disposition", "attachment; filename=" & xFileName
 	Response.BinaryWrite objBASP.BinaryRead(xFilePath)
 	Set objBASP = Nothing
 	Response.End()
