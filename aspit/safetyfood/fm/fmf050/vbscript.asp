@@ -629,7 +629,10 @@ On Error Resume Next
 		'ワークから必須項目一覧を取得
 		xSql = ""
 		xSql = xSql & "SELECT DISTINCT"
-		xSql = xSql & "       M_FDBﾏｽﾀ項目名管理.登録ﾃｰﾌﾞﾙ名 + '.[' + M_FDBﾏｽﾀ項目名管理.項目名 + ']'"
+		xSql = xSql & "       CASE WHEN M_FDBﾏｽﾀ項目名管理.登録ﾃｰﾌﾞﾙ名='M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用'"
+        xSql = xSql & "            THEN 'M_FDB商品情報_ｱﾚﾙｹﾞﾝ他'"
+        xSql = xSql & "            ELSE M_FDBﾏｽﾀ項目名管理.登録ﾃｰﾌﾞﾙ名 END "
+        xSql = xSql & "    + '.[' + M_FDBﾏｽﾀ項目名管理.項目名 + ']'"
 		xSql = xSql & "     , M_FDBﾏｽﾀ項目名管理.ﾏｽﾀ識別CD"
 		xSql = xSql & "     , M_FDBﾏｽﾀ項目名管理.項目連番"
 		xSql = xSql & "     , M_FDBﾏｽﾀ項目名管理.型区分"
@@ -667,8 +670,12 @@ On Error Resume Next
 			Case SQL_DATA_NONE
 				'データ無しの場合、ワークが未作成なので指定取引先のマスタから取得
 				xSql = ""
-				xSql = xSql & "SELECT DISTINCT M_FDBﾏｽﾀ項目名管理.登録ﾃｰﾌﾞﾙ名 + '.[' + M_FDBﾏｽﾀ項目名管理.項目名 + ']'"
-				xSql = xSql & "     , M_FDBﾏｽﾀ項目名管理.ﾏｽﾀ識別CD"
+		        xSql = xSql & "SELECT DISTINCT"
+		        xSql = xSql & "       CASE WHEN M_FDBﾏｽﾀ項目名管理.登録ﾃｰﾌﾞﾙ名='M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用'"
+                xSql = xSql & "            THEN 'M_FDB商品情報_ｱﾚﾙｹﾞﾝ他'"
+                xSql = xSql & "            ELSE M_FDBﾏｽﾀ項目名管理.登録ﾃｰﾌﾞﾙ名 END "
+                xSql = xSql & "    + '.[' + M_FDBﾏｽﾀ項目名管理.項目名 + ']'"				
+                xSql = xSql & "     , M_FDBﾏｽﾀ項目名管理.ﾏｽﾀ識別CD"
 				xSql = xSql & "     , M_FDBﾏｽﾀ項目名管理.項目連番"
 				xSql = xSql & "     , M_FDBﾏｽﾀ項目名管理.型区分"
 				xSql = xSql & "     , IsNull(M_FDBﾏｽﾀ項目名管理.未入力値, ' ')"
@@ -729,8 +736,12 @@ On Error Resume Next
 		'　自社の必須項目を利用する場合
 		'----------------------------------------------
 		xSql = ""
-		xSql = xSql & "SELECT DISTINCT M_FDBﾏｽﾀ項目名管理.登録ﾃｰﾌﾞﾙ名 + '.[' + M_FDBﾏｽﾀ項目名管理.項目名 + ']'"
-		xSql = xSql & "     , M_FDBﾏｽﾀ項目名管理.ﾏｽﾀ識別CD"
+		xSql = xSql & "SELECT DISTINCT"
+		xSql = xSql & "       CASE WHEN M_FDBﾏｽﾀ項目名管理.登録ﾃｰﾌﾞﾙ名='M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用'"
+        xSql = xSql & "            THEN 'M_FDB商品情報_ｱﾚﾙｹﾞﾝ他'"
+        xSql = xSql & "            ELSE M_FDBﾏｽﾀ項目名管理.登録ﾃｰﾌﾞﾙ名 END "
+        xSql = xSql & "    + '.[' + M_FDBﾏｽﾀ項目名管理.項目名 + ']'"
+    	xSql = xSql & "     , M_FDBﾏｽﾀ項目名管理.ﾏｽﾀ識別CD"
 		xSql = xSql & "     , M_FDBﾏｽﾀ項目名管理.項目連番"
 		xSql = xSql & "     , M_FDBﾏｽﾀ項目名管理.型区分"
 		xSql = xSql & "     , IsNull(M_FDBﾏｽﾀ項目名管理.未入力値, ' ')"
