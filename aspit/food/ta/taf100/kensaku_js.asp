@@ -1,4 +1,4 @@
-<!-- Rev 11.6.2 kensaku_js.asp -->
+<!-- Rev 22.7.7 kensaku_js.asp -->
 
 <%
 '************************************************************************
@@ -23,6 +23,7 @@ Sub asCreate_KensakuJavascript()
 '*  		    :             (カレンダーも同様)
 '*  		    :             (バグ修正)検索押下時、検索条件開く/閉じる制御不具合
 '*  		    :             を修正。
+'*  		    : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -124,7 +125,9 @@ function asjSetCookieKensakuData(){
 //リセット押下時
 function asReset(xJyoken){
 	document.frmKensaku.reset();
-	xJyoken = afSetRdoJyokenWithCookie();
+	if(frmKensaku.hidTenpoKbn.value != 0){
+		xJyoken = afSetRdoJyokenWithCookie();
+	}
 	afInnerHTML(xJyoken);
 	if (xJyoken == 3){
 		afGetYoubi();
@@ -298,6 +301,9 @@ function afGetYoubi()
 //リセット押下時
 function asReset_ForSmartPhone(xJyoken){
 	document.frmKensaku.reset();
+	if(frmKensaku.hidTenpoKbn.value != 0){
+		xJyoken = afSetRdoJyokenWithCookie();
+	}
 	xJyoken = afSetRdoJyokenWithCookie();
 	afInnerHTML_ForSmartPhone(xJyoken);
 	if (xJyoken == 3){
