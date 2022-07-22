@@ -816,14 +816,14 @@ Function afInsertWork_MeisaiSearch()
             'ループ一回目（業態データを取得時）
 		    If( xFukugoTenpoCount = 0 )Then
                 'M_食材管理設定に選択店舗かつ同じ食材CDが存在した場合、取得しない
-                xStrTenpoAndGyotaiShiborikomi = xStrTenpoAndGyotaiShiborikomi & "     AND NOT EXISTS ( SELECT * FROM M_食材管理設定 AS TEMP WHERE M_食材管理設定.企業CD = TEMP.企業CD AND M_食材管理設定.企業食材CD = TEMP.企業食材CD "
+                xStrTenpoAndGyotaiShiborikomi = xStrTenpoAndGyotaiShiborikomi & "     AND NOT EXISTS ( SELECT * FROM M_食材管理設定 AS TEMP WHERE TEMP.企業CD = WK_食材一覧.企業CD AND TEMP.企業食材CD = WK_食材一覧.企業食材CD "
 		        xStrTenpoAndGyotaiShiborikomi = xStrTenpoAndGyotaiShiborikomi & "                                                AND TEMP.発注点数量ﾊﾟﾀｰﾝCD = M_発注点数量ﾊﾟﾀｰﾝ.発注点数量ﾊﾟﾀｰﾝCD "  
 		        xStrTenpoAndGyotaiShiborikomi = xStrTenpoAndGyotaiShiborikomi & "                                                AND TEMP.店舗CD = ? ) "  
 		        Call xParameterList.AddNumeric(apTenpoCd, 4, 0)	                '店舗CD
                 'M_食材管理設定に存在する業態設定済みのデータのみ取得する
-                xStrTenpoAndGyotaiShiborikomi = xStrTenpoAndGyotaiShiborikomi & "     AND EXISTS ( SELECT * FROM M_食材管理設定 AS TEMP WHERE M_食材管理設定.企業CD = TEMP.企業CD AND M_食材管理設定.企業食材CD = TEMP.企業食材CD "
+                xStrTenpoAndGyotaiShiborikomi = xStrTenpoAndGyotaiShiborikomi & "     AND EXISTS ( SELECT * FROM M_食材管理設定 AS TEMP WHERE TEMP.企業CD = WK_食材一覧.企業CD AND TEMP.企業食材CD = WK_食材一覧.企業食材CD "
 		        xStrTenpoAndGyotaiShiborikomi = xStrTenpoAndGyotaiShiborikomi & "                                            AND TEMP.発注点数量ﾊﾟﾀｰﾝCD = M_発注点数量ﾊﾟﾀｰﾝ.発注点数量ﾊﾟﾀｰﾝCD "  
-		        xStrTenpoAndGyotaiShiborikomi = xStrTenpoAndGyotaiShiborikomi & "                                            AND M_食材管理設定.業態CD = TEMP.業態CD ) "  
+		        xStrTenpoAndGyotaiShiborikomi = xStrTenpoAndGyotaiShiborikomi & "                                            AND TEMP.業態CD = WK_食材一覧.業態CD ) "  
 			End If
         End If
    Else
