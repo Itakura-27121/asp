@@ -865,9 +865,9 @@ Dim xDBResult
     Case SQL_DATA_NONE
         xParameterList.Clear()
         
-        'A_“ú•Ê”„ãF‚ª–³‚­‚Ä‚àF_¬ŒûŒ»‹ào‹àF‚ª‚ ‚ê‚Î‹–—e
+        'A_“ú•Ê”„ãF‚ª–³‚­‚Ä‚àA_‰c‹Æ“ú•ñ“à–ó–¾×‚ª‚ ‚ê‚Î‹–—e
         xSql = ""
-        xSql = xSql & "SELECT * FROM [F_¬ŒûŒ»‹ào‹àF] WITH(NOLOCK)"
+        xSql = xSql & "SELECT * FROM [A_‰c‹Æ“ú•ñ“à–ó–¾×] WITH(NOLOCK)"
         If CStr(SESSION("wk_ComType")) = CON_TENPO Then
             xSql = xSql & " WHERE [Šé‹ÆCD] = ?"
             xSql = xSql & " AND [“X•ÜCD] = ?"
@@ -878,8 +878,8 @@ Dim xDBResult
             xSql = xSql & "(SELECT * FROM ("
             xSql = xSql & cfGetTenpoSelectSqlSubQuery_Param(apintParam_FcMode, apstrLogonKigyoCd, apstrLogonUserId, xParameterList)
             xSql = xSql & ") AS TMP_“X•Ü"
-            xSql = xSql & " WHERE TMP_“X•Ü.Šé‹ÆCD = [F_¬ŒûŒ»‹ào‹àF].[Šé‹ÆCD]"
-            xSql = xSql & " AND TMP_“X•Ü.“X•ÜCD = [F_¬ŒûŒ»‹ào‹àF].[“X•ÜCD]"
+            xSql = xSql & " WHERE TMP_“X•Ü.Šé‹ÆCD = [A_‰c‹Æ“ú•ñ“à–ó–¾×].[Šé‹ÆCD]"
+            xSql = xSql & " AND TMP_“X•Ü.“X•ÜCD = [A_‰c‹Æ“ú•ñ“à–ó–¾×].[“X•ÜCD]"
             If apstrParam_TenpoList <> "0" Then
                 xSql = xSql & " AND TMP_“X•Ü.•\¦‡ IN (?"
                 Call xParameterList.AddNumeric(xArray(0), 4, 0)
@@ -900,8 +900,50 @@ Dim xDBResult
             'OK
             rExist = True
         Case SQL_DATA_NONE
-            afExistsMasterAndRecord = True
-            Exit Function
+            xParameterList.Clear()
+            
+            'A_“ú•Ê”„ãF‚àA_‰c‹Æ“ú•ñ“à–ó–¾×‚à–³‚­‚Ä‚àF_¬ŒûŒ»‹ào‹àF‚ª‚ ‚ê‚Î‹–—e
+            xSql = ""
+            xSql = xSql & "SELECT * FROM [F_¬ŒûŒ»‹ào‹àF] WITH(NOLOCK)"
+            If CStr(SESSION("wk_ComType")) = CON_TENPO Then
+                xSql = xSql & " WHERE [Šé‹ÆCD] = ?"
+                xSql = xSql & " AND [“X•ÜCD] = ?"
+                Call xParameterList.AddNumeric(SESSION("wk_ComCD"), 8, 0)
+                Call xParameterList.AddNumeric(SESSION("wk_BrcCD"), 4, 0)
+            Else
+                xSql = xSql & " WHERE EXISTS "
+                xSql = xSql & "(SELECT * FROM ("
+                xSql = xSql & cfGetTenpoSelectSqlSubQuery_Param(apintParam_FcMode, apstrLogonKigyoCd, apstrLogonUserId, xParameterList)
+                xSql = xSql & ") AS TMP_“X•Ü"
+                xSql = xSql & " WHERE TMP_“X•Ü.Šé‹ÆCD = [F_¬ŒûŒ»‹ào‹àF].[Šé‹ÆCD]"
+                xSql = xSql & " AND TMP_“X•Ü.“X•ÜCD = [F_¬ŒûŒ»‹ào‹àF].[“X•ÜCD]"
+                If apstrParam_TenpoList <> "0" Then
+                    xSql = xSql & " AND TMP_“X•Ü.•\¦‡ IN (?"
+                    Call xParameterList.AddNumeric(xArray(0), 4, 0)
+                    For xIdx = 1 To Ubound(xArray)
+                        xSql = xSql & ",?"
+                        Call xParameterList.AddNumeric(xArray(xIdx), 4, 0)
+                    Next
+                    xSql = xSql & ")"
+                End If
+                xSql = xSql & ")"
+            End If
+            xSql = xSql & " AND [”NŒ“ú] = ?"
+            Call xParameterList.AddVarchar(apstrParam_TargetDate, 10)
+            
+            Set xDBResult = cfIsExistData(xSql, xParameterList, "afExistsMasterAndRecord(status.asp)")
+            Select Case xDBResult.Code
+            Case SQL_SUCCESS
+                'OK
+                rExist = True
+            Case SQL_DATA_NONE
+                afExistsMasterAndRecord = True
+                Exit Function
+            Case Else
+                apstrMessage = MSG_ERR001
+                apstrDetail = "afExistsMasterAndRecord(status.asp):" & err.Description & "ySQLz" & xSql
+                Exit Function
+            End Select
         Case Else
             apstrMessage = MSG_ERR001
             apstrDetail = "afExistsMasterAndRecord(status.asp):" & err.Description & "ySQLz" & xSql
