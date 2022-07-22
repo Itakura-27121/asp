@@ -1044,6 +1044,39 @@ Dim xIdx
     xParameterList.Clear()
     
     '--------------------------------------------------
+    ' [W_バッチ連携抽出条件]と[W_バッチ連携抽出条件_選択店舗]の事前削除
+    '--------------------------------------------------
+    'SQL文
+    xSql = "DELETE FROM [W_バッチ連携抽出条件] WHERE [作成日時] = ? AND [AspitID] = ?"
+    Call xParameterList.AddVarchar(apstrParam_CreateDate, 26)   '<作成日時, varchar(26),>
+    Call xParameterList.AddVarchar(SESSION("AspitId"), 60)      '<AspitID, nvarchar(60),>
+    'DELETE実行
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertLogAndWorkForTAPD30(status.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+    Case Else
+        'SQL_NG
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    xParameterList.Clear()
+    
+    'SQL文
+    xSql = "DELETE FROM [W_バッチ連携抽出条件_選択店舗] WHERE [作成日時] = ? AND [AspitID] = ?"
+    Call xParameterList.AddVarchar(apstrParam_CreateDate, 26)   '<作成日時, varchar(26),>
+    Call xParameterList.AddVarchar(SESSION("AspitId"), 60)      '<AspitID, nvarchar(60),>
+    'DELETE実行
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertLogAndWorkForTAPD30(status.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+    Case Else
+        'SQL_NG
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    xParameterList.Clear()
+    
+    '--------------------------------------------------
     ' [W_バッチ連携抽出条件]へ登録
     '--------------------------------------------------
     xOption = ""
