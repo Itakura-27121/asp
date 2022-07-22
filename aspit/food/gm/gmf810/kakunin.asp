@@ -13,6 +13,7 @@
 '*  機能概要　　　: M_店舗ﾒﾆｭｰ部門のデータ更新を確認
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/12/20 Ver 001 版数を001とする  by 大谷
+'*                : Rev 22.7.19 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 %>
 
@@ -99,6 +100,7 @@ Sub asEditHTML()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/12/20 Ver 001 版数を001とする  by 大谷
+'*            : Rev 22.7.19 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 
 	Dim agblnResultFlg      '検索結果フラグ
@@ -126,11 +128,16 @@ Sub asEditHTML()
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ﾒﾆｭｰｸﾞﾙｰﾌﾟ名称</font></td>
 			<td noWrap width="260px" height="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">&nbsp;<label><% = Request("hidGroupNm") %></label>
 			<input type="hidden" name="selGroupCd" value="<% = Request("selGroupCd") %>"></td></tr>
+		<tr>
+			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">販売チャネル</font></td>
+			<td noWrap width="260px" height="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">&nbsp;<label><% = Request("hidHanbaichNm") %></label>
+			<input type="hidden" name="hidHanbaichCd" value="<% = Request("hidHanbaichCd") %>"></td></tr>
 	</table>
 	<p>
 	<table align="center" border="0" cellPadding="0" cellSpacing="2" width="350px">
 		<td NOWRAP align="center">
-			<input type="button" value="<% = agstrButtonNm %>" style="HEIGHT: 25px; WIDTH: 110px" onclick="frmKoushin.hidPhase.value=<% = Request("hidPhase") %>;frmKoushin.submit();" id="button1" name="btnKakunin"></td>
+			<input type="button" value="<% = agstrButtonNm %>" style="HEIGHT: 25px; WIDTH: 110px" onclick="if(frmKoushin.hidHanbaichCd.value == 'NOSELECT'){frmKoushin.hidHanbaichCd.value=0;};
+                                                                                                           frmKoushin.hidPhase.value=<% = Request("hidPhase") %>;frmKoushin.submit();" id="button1" name="btnKakunin"></td>
 		<td NOWRAP align="center">
 			<input type="submit" value="戻る" style="HEIGHT: 25px; WIDTH: 110px" id="button2" name="subReturn"></td>
 	</table>
@@ -152,6 +159,7 @@ function afTourokuChk()
 '*  戻り値　　: True 成功, False 失敗
 '*  備考　　　:
 '*  更新履歴　: 2001/12/20 Ver 001 版数を001とする  by 大谷
+'*            : Rev 22.7.19 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 
 on error resume next
@@ -188,6 +196,7 @@ on error resume next
 					<input type="hidden" name="txtBumonCd" value="<% = Request("txtBumonCd") %>">
 					<input type="hidden" name="hidBumonNm" value="<% = Request("hidBumonNm") %>">
 					<input type="hidden" name="selGroupCd" value="<% = Request("selGroupCd") %>">
+                    <input type="hidden" name="hidHanbaichCd" value="<% = Request("hidHanbaichCd") %>">
 					<input type="submit" value="戻る" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="reset1">
 				</form>
 				</center>
