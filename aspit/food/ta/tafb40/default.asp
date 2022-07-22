@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 22.4.4 default.asp -->
+<!-- Rev 22.7.7 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -14,6 +14,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.3.29  No.18_057 BeBloom要望対応(s-900) by 松尾み
 '*              : Rev 19.3.29  No.18_057 BeBloom要望対応(s-900) 「スクロール用アイコン」対応 by 吉村
 '*              : Rev 22.4.4  No.355 【保守対応】営業コメント照会で表示店舗がおかしい不具合(help-7651) by 松尾
+'*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tafb40/include_default.asp"-->
