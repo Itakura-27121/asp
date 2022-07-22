@@ -11,6 +11,7 @@ Sub asCreateJavascriptHtml_Comment()
 '*  備考        : 
 '*  更新履歴    : Rev 13.12.4 新規作成 by tamura
 '*              : Rev 15.8.27  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 吉村
+'*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
 '************************************************************************
 %>
 
@@ -71,7 +72,6 @@ $(function(){
 		 			}
 		 		}else{
 		 			$("#hidCloseConfirmFlag").val(1);
-		 			return false;
 		 		}
 	 		}
 	 		funcOriginal();
