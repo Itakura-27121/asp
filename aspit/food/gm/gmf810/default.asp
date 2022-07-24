@@ -8,6 +8,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/12/20 Ver 001 版数を001とする  by 大谷
 '*  更新履歴　　　: 2002/10/15 Rev 1.0.1 ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀと店舗ﾏｽﾀの紐付け修正  by 宮城
+'*                : Rev 22.7.19 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 %>
 <%
@@ -18,7 +19,7 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 
 <html>
-<!-- Revision 1.0.1 2002/10/15 -->
+<!-- Revision  22.7.19 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
