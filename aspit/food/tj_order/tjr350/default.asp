@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 17.4.5 default.asp -->
+<!-- Rev 22.7.22 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 16.9.2 新規作成 by 藤本
 '*              : Rev 17.4.5 文言修正　プレビュー/DLボタン修正 by 力久
+'*              : Rev 22.7.22 V2A9-344 ASPIT管理画面のEdge・Chromeブラウザ対応・No27 by 川上
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tjr350/include_default.asp"-->

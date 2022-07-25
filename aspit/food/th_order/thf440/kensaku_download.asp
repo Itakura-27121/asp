@@ -14,6 +14,7 @@ Response.Clear()
 '*  機能概要    : ダウンロード用ファイル(submit)
 '*  備考        : 
 '*  更新履歴    : Rev 16.5.16 新規作成 by 藤本
+'*              : Rev 22.7.22 V2A9-344 ASPIT管理画面のEdge・Chromeブラウザ対応・No27 by 川上
 '************************************************************************
     
     '--------------------------------------------------------
@@ -150,7 +151,7 @@ Sub asCreateDownloadResponse(ByVal vstrFileName, ByVal vstrFilePath)
     'HTTPレスポンスの生成
     Response.Clear()
     Response.ContentType = "application/octet-stream"
-    Response.AddHeader "Content-disposition", "attachment; filename=""" & vstrFileName & """"
+    Response.AddHeader "Content-disposition", "attachment; filename=" & vstrFileName
     Response.BinaryWrite objBASP.BinaryRead(vstrFilePath)
     Set objBASP = Nothing
     Response.End()

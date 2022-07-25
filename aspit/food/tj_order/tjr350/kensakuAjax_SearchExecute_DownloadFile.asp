@@ -12,6 +12,7 @@
 '*  機能概要    : ダウンロード実行履歴レイヤのファイルダウンロード処理
 '*  備考        : 
 '*  更新履歴    : Rev 16.9.2 新規作成 by 藤本
+'*              : Rev 22.7.22 V2A9-344 ASPIT管理画面のEdge・Chromeブラウザ対応・No27 by 川上
 '************************************************************************
 Dim apstrShoriId        '処理ID
 Dim apstrFileName       'ファイル名
@@ -122,7 +123,7 @@ Sub asCreateDownloadResponse()
     'HTTPレスポンスの生成
     Response.Clear()
     Response.ContentType = "application/octet-stream"
-    Response.AddHeader "Content-disposition", "attachment; filename=""" & apstrFileName & """"
+    Response.AddHeader "Content-disposition", "attachment; filename=" & apstrFileName
 
     'ファイルデータをバイナリで読み込み
     xBinaryData = objBASP.BinaryRead(apstrFilePath)

@@ -138,7 +138,7 @@ Sub Main
     Response.Expires = 0
     Response.Buffer = TRUE
     Response.Clear
-	Response.AddHeader "Content-disposition", "attachment; filename=""" & DlFileNm & """"
+	Response.AddHeader "Content-disposition", "attachment; filename=" & DlFileNm
 	Response.AddHeader "Content-Type", "text/http; charset=iso-8859-1"
 	Response.ContentType = "application/x-download"
 	

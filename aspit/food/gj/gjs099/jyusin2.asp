@@ -39,6 +39,7 @@ Const OpenFileForAppending = 8
 '*  更新履歴　　　: 2001/02/26 Ver 001 版数を001とする  by 白石
 '*                : Rev 16.10.13 No.16_044 SFTPでのデータ連携 by 力久
 '*                : Rev 21.10.20 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No6 by 吉村
+'*                : Rev 22.7.22 V2A9-344 ASPIT管理画面のEdge・Chromeブラウザ対応・No27 by 川上
 '************************************************************************
 %>
 <%
@@ -278,7 +279,7 @@ Sub Main
     Response.Expires = 0
     Response.Buffer = TRUE
     Response.Clear
-	Response.AddHeader "Content-disposition", "attachment; filename=""" & DlFileNm & """"
+	Response.AddHeader "Content-disposition", "attachment; filename=" & DlFileNm
 	Response.AddHeader "Content-Type", "text/http; charset=iso-8859-1"
 	Response.ContentType = "application/x-download"
 	'ファイルOPEN
