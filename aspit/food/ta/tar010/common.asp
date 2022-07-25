@@ -1,4 +1,4 @@
-<!-- common.asp Rev 20.1.20 -->
+<!-- common.asp Rev 22.7.7 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -18,6 +18,7 @@
 '*  備考　　　　　:
 '*  更新履歴　	  : Rev 11.6.16 新規作成 by T.Yamamura
 '*                : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*                : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
 '************************************************************************
 Dim xTitleStyle
 Dim xKensakuStyle
@@ -71,6 +72,9 @@ Call asCreateJavascriptMeisai()
 Call csIncludeTenpoSelectHeader()
 Call csIncludeTenpoSearchHeader()
 Call csIncludeKigyoSelectHeader()
+
+'*** 詳細分析レイヤ表示用ﾌﾟﾛｼｰｼﾞｬ ***
+Call csIncludeDetailAnalyzeJavascriptHtmlHeader()
 %>
 <title>売上日報</title>
 </head>
