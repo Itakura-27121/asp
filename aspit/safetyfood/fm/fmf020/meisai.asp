@@ -1174,7 +1174,8 @@ Dim xTableName
 	'ﾜｰｸからﾃﾞｰﾀ取得
 	For xIdx = 0 to ubound(agstrCtgryData,2)
 		Dim xItem
-		If agstrCtgryData(16, xIdx) = "M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_特定ﾕｰｻﾞ専用" Then
+		If InStr(agstrCtgryData(16, xIdx), "M_FDB商品情報_アレルゲン他") > 0 _
+			Or InStr(agstrCtgryData(16, xIdx), "M_FDB商品情報_ｱﾚﾙｹﾞﾝ他") > 0 Then
 			xItem = "IsNull([" & agstrCtgryData(1,xIdx) & "], 0)"
 		Else
 			xItem = "[" & agstrCtgryData(1,xIdx) & "]"
