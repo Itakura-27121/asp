@@ -1172,51 +1172,52 @@ Dim xTableName
 	end if
 	
 	'ﾜｰｸからﾃﾞｰﾀ取得
-	if agblTblFlg = 1 then
-		if agMastCtgryId = 0 AND agstrWkTble <> "M_FDB商品情報_商品基本他" then
-		'商品情報で基本以外のﾃｰﾌﾞﾙは表示項目と実ﾃｰﾌﾞﾙの項目が異なるため処理を分ける
-			for xIdx = 0 to ubound(agstrCtgryData,2)
+	For xIdx = 0 to ubound(agstrCtgryData,2)
+		Dim xItem
+		If InStr(agstrCtgryData(16, xIdx), "M_FDB商品情報_アレルゲン他") > 0 _
+			Or InStr(agstrCtgryData(16, xIdx), "M_FDB商品情報_ｱﾚﾙｹﾞﾝ他") > 0 Then
+			xItem = "IsNull([" & agstrCtgryData(1,xIdx) & "], 0)"
+		Else
+			xItem = "[" & agstrCtgryData(1,xIdx) & "]"
+		End If
+		if agblTblFlg = 1 then
+			if agMastCtgryId = 0 AND agstrWkTble <> "M_FDB商品情報_商品基本他" then
+				'商品情報で基本以外のﾃｰﾌﾞﾙは表示項目と実ﾃｰﾌﾞﾙの項目が異なるため処理を分ける
 				select case xIdx
 				case 0
-					xSql = "SELECT M_FDB商品情報_商品基本他_企業.[" & agstrCtgryData(1,xIdx) & "]"
+					xSql = "SELECT M_FDB商品情報_商品基本他_企業." & xItem
 				case 1,2,3
-					xSql = xSql & ", M_FDB商品情報_商品基本他_企業.[" & agstrCtgryData(1,xIdx)	& "]"				
+					xSql = xSql & ", M_FDB商品情報_商品基本他_企業." & xItem
 				case else
-					xSql = xSql & ", [" & agstrCtgryData(1,xIdx)	& "]"
-				end select	
-			next			
-		else
-			for xIdx = 0 to ubound(agstrCtgryData,2)
+					xSql = xSql & ", " & xItem
+				end select
+			else
 				if xIdx = 0 then
-					xSql = "SELECT [" & agstrCtgryData(1,xIdx) & "]"	
+					xSql = "SELECT " & xItem
 				else
-					xSql = xSql & ", [" & agstrCtgryData(1,xIdx)	& "]"
-				end if	
-			next
-		end if	
-	else 
-		if agMastCtgryId = 0 AND agstrWkTble <> "M_FDB商品情報_商品基本他" then
-		'商品情報で基本以外のﾃｰﾌﾞﾙは表示項目と実ﾃｰﾌﾞﾙの項目が異なるため処理を分ける
-			for xIdx = 0 to ubound(agstrCtgryData,2)
+					xSql = xSql & ", " & xItem
+				end if
+			end if	
+		else 
+			if agMastCtgryId = 0 AND agstrWkTble <> "M_FDB商品情報_商品基本他" then
+				'商品情報で基本以外のﾃｰﾌﾞﾙは表示項目と実ﾃｰﾌﾞﾙの項目が異なるため処理を分ける
 				select case xIdx
 				case 0
-					xSql = "SELECT M_FDB商品情報_商品基本他.[" & agstrCtgryData(1,xIdx) & "]"
+					xSql = "SELECT M_FDB商品情報_商品基本他." & xItem
 				case 1,2,3
-					xSql = xSql & ", M_FDB商品情報_商品基本他.[" & agstrCtgryData(1,xIdx)	& "]"				
+					xSql = xSql & ", M_FDB商品情報_商品基本他." & xItem
 				case else
-					xSql = xSql & ", [" & agstrCtgryData(1,xIdx)	& "]"
-				end select	
-			next			
-		else
-			for xIdx = 0 to ubound(agstrCtgryData,2)
+					xSql = xSql & ", " & xItem
+				end select
+			else
 				if xIdx = 0 then
-					xSql = "SELECT [" & agstrCtgryData(1,xIdx) & "]"	
+					xSql = "SELECT " & xItem
 				else
-					xSql = xSql & ", [" & agstrCtgryData(1,xIdx)	& "]"
-				end if	
-			next
+					xSql = xSql & ", " & xItem
+				end if
+			end if
 		end if
-	end if
+	Next
 	
 	'画像などはあとで
 	if agMastCtgryId = 0 then
