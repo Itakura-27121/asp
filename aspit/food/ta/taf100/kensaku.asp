@@ -1,4 +1,4 @@
-<!-- Rev 20.5.20 kesaku.asp -->
+<!-- Rev 22.7.7 kesaku.asp -->
 <%
 Response.Charset = "Shift_JIS"
 
@@ -565,6 +565,7 @@ sub asKensakuHTML_ForSmartPhone()
 '*  引数　　　	: 無し
 '*  備考　　　	:
 '*  更新履歴　　: Rev 11.6.2 新規作成　by takaki
+'*  		   : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
 '************************************************************************
 dim apintIdx
 dim xradJyoken
@@ -610,7 +611,7 @@ Dim xYearMax
 			<input type="radio" name="rdoJyoken" value="3" onclick="afInnerHTML_ForSmartPhone(2);" <%= cfCompareToChecked(xradJyoken, 3)%>><label for>店舗</label>
 		</td></tr>
 <%	else	%>
-		<input type="hidden" name="hidJyoken" value="3">
+		<input type="hidden" name="rdoJyoken" value="3">
 <%	end if	%>		
     
     <tr>
