@@ -36,15 +36,12 @@ $(function () {
 //リセット処理
 function afReset(){
 	document.frmSearch.reset();
-	//afLoadBumonSelect();
-	cfLoadShiiresakiSelect();
+
 	//表示件数セット
 	asSetKensu();
 	if($("#hidBackFlg").val() == 1){
 		$("#idHacchuBunruiSelector").val($("#syokiSelBunrui").val());
 	}
-    //曜日リセット
-	afGetYoubi();
 }
 //初期処理
 function afInitialProcess(){
@@ -53,7 +50,6 @@ function afInitialProcess(){
 	//日付セット処理
     asjSetImgUpdateDisplay(0);
 	$("#idTenpoSelector").change(function(){
-		//afLoadBumonSelect();
 		cfLoadShiiresakiSelect();
 	})
 	$("#idBumonSelector").change(function(){
