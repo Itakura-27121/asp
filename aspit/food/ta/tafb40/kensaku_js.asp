@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.3.29  No.18_057 BeBloom要望対応(s-900) ドキュメントモード：Edge対応及び、テーブルヘッダ固定 by 吉村
 '*              : Rev 19.3.29  No.18_057 BeBloom要望対応(s-900)  by 松尾み
 '*              : Rev 19.3.29  No.18_057 BeBloom要望対応(s-900) 「スクロール用アイコン」対応 by 吉村
+'*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
 '************************************************************************
 
 
@@ -188,6 +189,7 @@ $(function(){
 '*  備考        : 
 '*  更新履歴    : Rev 15.1.19 新規作成 by 江崎
 '*              : Rev 19.3.29  No.18_057 BeBloom要望対応(s-900)  by 松尾み
+'*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
 '************************************************************************
 %>
 function asInitialize(vResetFlg) {
@@ -204,13 +206,16 @@ function asInitialize(vResetFlg) {
         var xReplaceChiku = "<% cwStr(apintKensakuChiku) %>"
         xReplaceChiku = xReplaceChiku.replace(/a/g, ",");
         var arrayChiku = xReplaceChiku.split(",");
-        $('#intChiku').val(arrayChiku);
+        if(arrayChiku != ""){
+            $('#intChiku').val(arrayChiku);
+        }
 
         var xReplaceGyotai = "<% cwStr(apintKensakuGyotai) %>"
         xReplaceGyotai = xReplaceGyotai.replace(/a/g, ",");
         var arrayGyotai = xReplaceGyotai.split(",");
-        $('#intGyotai').val(arrayGyotai);
-
+        if(arrayGyotai != ""){
+            $('#intGyotai').val(arrayGyotai);
+        }
     }
     <% If apintPopupMode <> "1" Or (apintPopupMode = "1" And (apstrMoveFrom = "tafb40" Or apstrMoveFrom = "tafb43")) Then %>
         <%'クッキー値の適用 '%>$('input[name="checkbox"]').prop("checked",true);
