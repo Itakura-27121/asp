@@ -9,6 +9,7 @@
 '*              : Rev 14.2.14  棚卸未実施、発注数不正チェック機能追加 by tamura
 '*              : Rev 14.7.2   確認処理の追加対応 by 吉村
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by 村山
 '************************************************************************
 
 Sub asJavaScript_PC()
@@ -20,6 +21,7 @@ Sub asJavaScript_PC()
 '*  備考        :
 '*  更新履歴    : Rev 12.10.22  新規作成 by tamura
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by 村山
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -34,13 +36,15 @@ $(function () {
 //リセット処理
 function afReset(){
 	document.frmSearch.reset();
-	afLoadBumonSelect();
+	//afLoadBumonSelect();
 	cfLoadShiiresakiSelect();
 	//表示件数セット
 	asSetKensu();
 	if($("#hidBackFlg").val() == 1){
 		$("#idHacchuBunruiSelector").val($("#syokiSelBunrui").val());
-	}	
+	}
+    //曜日リセット
+	afGetYoubi();
 }
 //初期処理
 function afInitialProcess(){
@@ -49,7 +53,7 @@ function afInitialProcess(){
 	//日付セット処理
     asjSetImgUpdateDisplay(0);
 	$("#idTenpoSelector").change(function(){
-		afLoadBumonSelect();
+		//afLoadBumonSelect();
 		cfLoadShiiresakiSelect();
 	})
 	$("#idBumonSelector").change(function(){
@@ -64,7 +68,12 @@ function afInitialProcess(){
 	asSetKensu();
 	if($("#hidBackFlg").val() == 1){
 		$("#idHacchuBunruiSelector").val($("#syokiSelBunrui").val());
-	}	
+	}
+    //曜日と仕入先セット
+	window.addEventListener('load', function(){
+	    afGetYoubi();
+	    cfLoadShiiresakiSelect();
+	});
 }
 //-->
 </script>
@@ -82,6 +91,7 @@ Sub asJavaScript_iPadiPhone()
 '*  戻り値      : 無し
 '*  備考        :
 '*  更新履歴    : Rev 12.10.22  新規作成 by tamura
+    '*          : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by 村山
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -142,7 +152,7 @@ function afiPadiPhoneReset(){
 	$("#idSelMonthReferenceTo").val($("#hidMonthReferenceTo").val());
 	$("#idSelDayReferenceTo").val($("#hidDayReferenceTo").val());
 	
-	$(hidBumonSelectProcessEnd$("#hidYearCalculationFrom").val());
+	$("#idSelBumonSelectProcessEnd").val($("#hidYearCalculationFrom").val());
 	$("#idSelMonthCalculationFrom").val($("#hidMonthCalculationFrom").val());
 	$("#idSelDayCalculationFrom").val($("#hidDayCalculationFrom").val());
 	$("#idSelYearCalculationTo").val($("#hidYearCalculationTo").val());
