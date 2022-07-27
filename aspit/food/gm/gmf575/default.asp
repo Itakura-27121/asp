@@ -24,10 +24,11 @@
 '*  更新履歴	　: 2013/07/16 Rev 13.7.16 原価・桁数変更対応 by 原田
 '*  更新履歴      : Rev 17.7.6 No.17_035  店舗メニューマスタ削除機能の本部利用可(s-693) by 藤本
 '*                : Rev 19.9.2   No.18_015 軽減税率対応⑥売上管理 by 廣瀬
+'*                : Rev 22.7.22  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水       
 '************************************************************************
 %>
 <html>
-<!--Rev 17.7.6-->
+<!--Rev 22.7.22-->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
