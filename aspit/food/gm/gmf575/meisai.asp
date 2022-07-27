@@ -6,6 +6,8 @@
 '************************************************************************	
 %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
+<!--#INCLUDE FILE="../../common/putlog.asp"-->
+<!--#INCLUDE FILE="../common/getChannel.asp"-->
 <%
 '************************************************************************
 '*  ファイル名　  : meisai.asp
@@ -17,6 +19,7 @@
 '*  更新履歴　　　: 2012/04/18 Rev 12.4.18 ﾒﾆｭｰCD型・桁数変更対応 by tamura
 '*                : Rev 17.7.6   No.17_035  店舗メニューマスタ削除機能の本部利用可(s-693) by 藤本
 '*                : Rev 19.9.2   No.18_015 軽減税率対応⑥売上管理 by 廣瀬
+'*                : Rev 22.7.22  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水       
 '************************************************************************
 Const NAME_MAXLENGTH = "50"
 
@@ -30,6 +33,8 @@ Const NAME_MAXLENGTH = "50"
 	Dim agintBumonCnt		'検索データ総数
 	Dim agblnResultFlg		'検索結果
 	Dim aglngKigyoCd		'企業コード
+	Dim agstrHanbaichData()	        '検索結果データ(販売チャネル)
+	Dim agintHanbaichTotalData		'検索データ総数(販売チャネル)
 
 	'ﾌｨｰﾙﾄﾞ用変数
 	Dim aglngTenpoCd			'店舗CD
@@ -65,6 +70,9 @@ Const NAME_MAXLENGTH = "50"
 	Dim apstrMenuBunruiArray2()	'選択用配列
 	Dim apstrMenuBunruiArrayCnt1'検索データ総数
 	Dim apstrMenuBunruiArrayCnt2'検索データ総数
+	Dim agintHanbaichCd	    '販売チャネルCD
+    Dim agintHanbaichNm         '販売チャネル名称
+    Dim agintHouzaidai          '包材代
 	
 	Dim agstrEndYear
 	Dim agstrEndMonth
@@ -128,6 +136,10 @@ sub asMain()
 	agintZeiKubn = Request("selZeiKubnOld")			'消費税区分
 	agintZeiRitsuKubn = Request("radZeiRitsuKubnOld")	'消費税率区分
 	apintBunruiSetteiKbnCd = Request("radKeyKubn")	'分類設定区分
+	agintHanbaichCd = Request("hidHanbaichCd")	    '販売チャネルCD
+    agintHanbaichNm = Request("agintHanbaichNm")	'販売チャネル名称
+    agintHouzaidai = Request("txtHouzaidai")	    '包材代
+	if agintHouzaidai = "" then agintHouzaidai = 0
 	
 	if apintBunruiSetteiKbnCd = "1" Then
 		apStrMenuBunruiCd1 = Request("selBunruiList11")	'ﾒﾆｭｰ分類1
@@ -551,9 +563,16 @@ dim xIdx
 					document.frmKakunin.txtGenkaRateNew.focus();
 					return false;}	
 		}
+	    //包材代数値・桁数チェック
+		if (csFuncIsCode(document.frmKakunin.txtHouzaidai,0)==false){return false};
+		if (Number(document.frmKakunin.txtHouzaidai.value)>99999999 || Number(document.frmKakunin.txtHouzaidai.value)<0){
+		    alert("包材代は0～99999999の範囲内で入力してください");
+		    document.frmKakunin.txtHouzaidai.focus();
+		    return false;
+		}
 		return true;
 	}
-	
+
 	function afToHankaku()
 	{
 		<% csToHankaku "document.frmKakunin.txtGenkaOld" %>
@@ -564,6 +583,7 @@ dim xIdx
 		<% csToHankaku "document.frmKakunin.txtHachuReadNew" %>
 		<% csToHankaku "document.frmKakunin.txtBaikaNew" %>
 		<% csToHankaku "document.frmKakunin.txtGenkaRateNew" %>
+        <% csToHankaku "document.frmKakunin.txtHouzaidai" %>
 	}
 	
 	//新規登録＆複写登録データチェック
@@ -878,7 +898,7 @@ on error resume next
 	'SQL文作成
 	xStr ="SELECT M_店舗.店舗CD, M_店舗.店舗名称,ﾒﾆｭｰCD," 
 	xStr = xStr & "ﾒﾆｭｰ名称,ﾒﾆｭｰ部門CD,売価,原価,原価率,発注ﾘｰﾄﾞﾀｲﾑ,消費税区分,消費税率区分,"
-	xStr = xStr & "終了日,予約日,新予約日,"
+	xStr = xStr & "終了日,予約日,新予約日,販売チャネルCD,包材代,"
 	xStr = xStr & "新ﾒﾆｭｰ名称,"
 	xStr = xStr & "CASE WHEN 新ﾒﾆｭｰ部門CD IS NULL THEN 9999999999 ELSE 新ﾒﾆｭｰ部門CD END as 新ﾒﾆｭｰ部門CD,"
 	xStr = xStr & "CASE WHEN 新売価 IS NULL THEN 9999999999 ELSE 新売価 END as 新売価,"
@@ -919,6 +939,8 @@ on error resume next
 			agintHachuReadTime = objRS("発注ﾘｰﾄﾞﾀｲﾑ")'発注ﾘｰﾄﾞﾀｲﾑ
 			agintZeiKubn = objRS("消費税区分")		'消費税区分
 			agintZeiRitsuKubn = objRS("消費税率区分")	'消費税率区分
+			agintHanbaichCd = objRS("販売チャネルCD")
+            agintHouzaidai = objRS("包材代")	
 			
 			agstrMenuNmNew = objRS("新ﾒﾆｭｰ名称")
 			agintBumonCdNew = objRS("新ﾒﾆｭｰ部門CD")
@@ -1034,6 +1056,12 @@ Sub asMeisaiHTML()
 		exit sub
 	end select
 
+    'M_販売チャネル　データ取得
+    if cfGetHanbaichData(aglngKigyoCd,agintHanbaichTotalData,agstrHanbaichData) = false then
+    exit sub
+    end if
+
+
 	'HTML作成
 	call asHTML_HEADDER
 
@@ -1064,16 +1092,25 @@ Sub asMeisaiHTML()
 			<table align="center" border="0" cellPadding="1" cellSpacing="1" width="370px" HEIGHT="26px">
 				<td align="center">
 					<input type="button" value="更新" name="btnKoushin" style="HEIGHT: 25px; WIDTH: 110px"  
-					id="button1" name="btnKoushin" onclick="afUpdateFunction();frmKakunin.hidPhase.value=9;afSendNm();if (ChkKakunin()){frmKakunin.submit();}"></td>
+					id="button1" name="btnKoushin" onclick="afUpdateFunction();
+                                                            frmKakunin.hidHanbaichCd.value=frmKakunin.selHanbaichCd.value;
+                                                            frmKakunin.hidHanbaichNm.value=frmKakunin.selHanbaichCd[frmKakunin.selHanbaichCd.selectedIndex].text;
+                                                            frmKakunin.hidPhase.value=9;afSendNm();if (ChkKakunin()){frmKakunin.submit();}"></td>
 				<td align="center">
 					<input type="button" value="入力リセット" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="resReset" onclick="reset();setImage();"></td>
 				<td align="center">
 					<input type="button" value="削除" style="HEIGHT: 25px; WIDTH: 110px" 
-					onclick="frmKakunin.hidPhase.value=7;afSendNm();frmKakunin.submit();" 
+					onclick="frmKakunin.hidPhase.value=7;
+                             frmKakunin.hidHanbaichCd.value=frmKakunin.selHanbaichCd.value;
+                             frmKakunin.hidHanbaichNm.value=frmKakunin.selHanbaichCd[frmKakunin.selHanbaichCd.selectedIndex].text;
+                             afSendNm();frmKakunin.submit();" 
 					id="button2" name="btnDelete" ></td>
 				<td align="center">
 					<input type="button" value="複写登録" style="HEIGHT: 25px; WIDTH: 110px" 
-					onclick="afUpdateFunction();frmKakunin.action='meisai.asp';frmKakunin.hidPhase.value=4;frmKakunin.submit();" id="button2" name="btnCopyAdd"></td></tr>
+					onclick="afUpdateFunction();
+                             frmKakunin.hidHanbaichCd.value=frmKakunin.selHanbaichCd.value;
+                             frmKakunin.hidHanbaichNm.value=frmKakunin.selHanbaichCd[frmKakunin.selHanbaichCd.selectedIndex].text;
+                             frmKakunin.action='meisai.asp';frmKakunin.hidPhase.value=4;frmKakunin.submit();" id="button2" name="btnCopyAdd"></td></tr>
 			</table>
 		</form>
 		<form action="command.asp" method="post" name="frmCommand" target="fraCommand" onsubmit="return false">
@@ -1170,6 +1207,11 @@ Sub asShinkiHTML()
 		exit sub
 	end select
 	
+    'M_販売チャネル　データ取得
+    if cfGetHanbaichData(aglngKigyoCd,agintHanbaichTotalData,agstrHanbaichData) = false then
+    exit sub
+    end if
+
 	'HTML作成
 	call asHTML_HEADDER
 	
@@ -1219,6 +1261,8 @@ Sub asShinkiHTML()
 					<td NOWRAP align="center">
 						<input type="button" value="登録" style="HEIGHT: 25px; WIDTH: 110px" 
 						onclick="frmKakunin.hidPhase.value=8;
+                                 frmKakunin.hidHanbaichCd.value=frmKakunin.selHanbaichCd.value;
+                                 frmKakunin.hidHanbaichNm.value=frmKakunin.selHanbaichCd[frmKakunin.selHanbaichCd.selectedIndex].text;
 								 frmKakunin.hidTenpoNm.value=frmKakunin.selTenpoCd[frmKakunin.selTenpoCd.selectedIndex].text;
 							     afSendNm();if (ChkShinki()){frmKakunin.submit();}" id="button1" name="btnTouroku"></td>
 					<td NOWRAP align="center">
@@ -1352,6 +1396,29 @@ Dim xZeiRitsuKubnNewChecked(1)
 <%	
 	call csMultiList(apstrMenuBunruiArray2, 0, 1, apStrMenuBunruiCd2_Common, "共通に準ずる", apstrMenuBunruiArrayCnt2)
 %>				</select>
+			</td>
+		</tr>
+		<tr>
+			<td bgcolor="<% = MASTER_TABLE_TITLE %>">
+				<font color="white">販売チャネル</font>
+			</td>
+			<td colspan = "2" noWrap HEIGHT="20px" bgcolor="<% = MASTER_TABLE_FIELD %>">
+				<select size="1" id="HanbaichList" name="selHanbaichCd" style="WIDTH:215px">
+<%
+	            call csMakeList(agstrHanbaichData,0,1,agintHanbaichCd,true,agintHanbaichTotalData)
+%>				
+				</select>
+                <input type="hidden" name="hidHanbaichNm" value="<%= agintHanbaichNm %>">
+                <input type="hidden" name="hidHanbaichCd" value="<%= agintHanbaichCd %>">
+			</td>
+		</tr>
+		<tr>
+			<td bgcolor="<% = MASTER_TABLE_TITLE %>">
+				<font color="white">包材代</font>
+			</td>
+			<td colspan = "2" noWrap HEIGHT="20px" bgcolor="<% = MASTER_TABLE_FIELD %>">
+                <input name="txtHouzaidai" value="<% = agintHouzaidai %>" style="HEIGHT: 22px; WIDTH: 80px;text-align:right" maxlength="8" onblur="afToHankaku();
+                                                                                                                                                   if(frmKakunin.txtHouzaidai.value == ''){frmKakunin.txtHouzaidai.value=0;};">
 			</td>
 		</tr>
 		<tr>
@@ -1696,14 +1763,14 @@ on error resume next
 	xStr=" INSERT INTO M_店舗ﾒﾆｭｰ (企業CD,店舗CD,業態CD,ﾒﾆｭｰCD," & _
 		 " ﾒﾆｭｰ名称,ﾒﾆｭｰ部門CD,売価,原価,原価率,発注ﾘｰﾄﾞﾀｲﾑ,消費税区分,消費税率区分,終了日," & _
 		 " 予約日,新予約日,新ﾒﾆｭｰ名称,新ﾒﾆｭｰ部門CD,新売価,新原価,新原価率," & _
-		 " 新発注ﾘｰﾄﾞﾀｲﾑ,新消費税区分,新消費税率区分," & _
+		 " 新発注ﾘｰﾄﾞﾀｲﾑ,新消費税区分,新消費税率区分,販売チャネルCD,包材代," & _
 		 " ﾕｰｻﾞID,更新日付) VALUES ( " & aglngKigyoCd & "," & aglngTenpoCd & _
 		 "," & Gyotai & ",'" & agintMenuCd & "','" & agstrMenuNm & "'" & _
 		 "," & agintBumonCd & "," & agintBaika & "," & aglngGenka & "," & agcurGenkaRate & _
 		 "," & agintHachuReadTime & "," & agintZeiKubn & "," & agintZeiRitsuKubn & ",'" & xEndDate & "','" & xOldDate  & _
 		 "','" & xNewDate  & "','" & agstrMenuNmNew & "'," & agintBumonCdNew & _
 		 "," & agintBaikaNew & "," & aglngGenkaNew & "," & agcurGenkaRateNew & _
-		 "," & agintHachuReadTimeNew & "," & agintZeiKubnNew & "," & agintZeiRitsuKubnNew & _
+		 "," & agintHachuReadTimeNew & "," & agintZeiKubnNew & "," & agintZeiRitsuKubnNew & "," & agintHanbaichCd & "," & agintHouzaidai &_
 		 ",'" & Session("LogonID") & "'" & _
 		 ",'" & cfSetDatetime() & "'" & ")"
 		 
@@ -1786,7 +1853,9 @@ on error resume next
 				   ",原価率 = " & agcurGenkaRate & _
 				   ",発注ﾘｰﾄﾞﾀｲﾑ = " & agintHachuReadTime & _
 				   ",消費税区分 = " & agintZeiKubn & _	
-				   ",消費税率区分 = " & agintZeiRitsuKubn & _				   
+				   ",消費税率区分 = " & agintZeiRitsuKubn & _
+				   ",販売チャネルCD = " & agintHanbaichCd & _
+				   ",包材代 = " & agintHouzaidai & _
 				   ",終了日 = '" & xEndDate & "'" & _
 				   ",予約日 = '" & xOldDate & "'" & _
 				   ",新予約日 = '" & xNewDate & "'" & _
@@ -2788,6 +2857,7 @@ Dim apstrMsg
 					<input type="hidden" name="hidMenuNm" value="<% = agstrMenuNm %>">
 					<input type="hidden" name="apstrMenuBunruiArray1" value="<% = apstrMenuBunruiArray1 %>">
 					<input type="hidden" name="apstrMenuBunruiArray2" value="<% = apstrMenuBunruiArray2 %>">
+                    <input type="hidden" name="hidHanbaichCd" value="<% = agintHanbaichCd %>">
 					<input type="submit" value="戻る" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="reset1"></form>
 			<%
 			end if
