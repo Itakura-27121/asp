@@ -1418,7 +1418,7 @@ Dim xZeiRitsuKubnNewChecked(1)
 			</td>
 			<td colspan = "2" noWrap HEIGHT="20px" bgcolor="<% = MASTER_TABLE_FIELD %>">
                 <input name="txtHouzaidai" value="<% = agintHouzaidai %>" style="HEIGHT: 22px; WIDTH: 80px;text-align:right" maxlength="8" onblur="afToHankaku();
-                                                                                                                                                   if(frmKakunin.txtHouzaidai.value == ''){frmKakunin.txtHouzaidai.value=0;};">
+                                                                                                                                                   if(frmKakunin.txtHouzaidai.value == '' || Number(frmKakunin.txtHouzaidai.value) == 0){frmKakunin.txtHouzaidai.value=0;};">
 			</td>
 		</tr>
 		<tr>
