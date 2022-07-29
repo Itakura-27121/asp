@@ -10,6 +10,7 @@
 '*              : Rev 14.7.2   確認処理の追加対応 by 吉村
 '*              : Rev 15.1.5   No.14_040 新受発注対応 by 安田
 '*              : Rev 17.1.26  No.16_055 iOS10対応(ダブルタップやピンチ操作での拡大操作を禁止) by 藤本
+'*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by 村山
 '************************************************************************
 
 Sub asJavaScript_PC()
@@ -79,6 +80,7 @@ Sub asJavaScript_iPadiPhone()
 '*  更新履歴    : Rev 12.10.22  新規作成 by tamura
 '*              : Rev 15.1.5    No.14_040 新受発注対応 by 安田
 '*              : Rev 17.1.26  No.16_055 iOS10対応(ダブルタップやピンチ操作での拡大操作を禁止) by 藤本
+'*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by 村山
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -119,6 +121,7 @@ $(function () {
 	}, false);
 })
 function afiPadiPhoneReset(){
+    document.frmSearch.reset();
 	if($("#hidBackFlg").val() == 1){
 		$("#hidTanaoroshibiSetNG").val(1);
 	}
@@ -145,7 +148,7 @@ function afiPadiPhoneReset(){
 	$("#idSelMonthReferenceTo").val($("#hidMonthReferenceTo").val());
 	$("#idSelDayReferenceTo").val($("#hidDayReferenceTo").val());
 	
-	$(hidBumonSelectProcessEnd$("#hidYearCalculationFrom").val());
+	$("#idSelBumonSelectProcessEnd").val($("#hidYearCalculationFrom").val());
 	$("#idSelMonthCalculationFrom").val($("#hidMonthCalculationFrom").val());
 	$("#idSelDayCalculationFrom").val($("#hidDayCalculationFrom").val());
 	$("#idSelYearCalculationTo").val($("#hidYearCalculationTo").val());
