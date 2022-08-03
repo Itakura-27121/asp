@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 21.12.3 default.asp -->
+<!-- Rev 22.7.22 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -21,6 +21,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.10.31 No.19_039 仕入先側のオーダーブックのアップロードについて(s-1004) by 廣瀬
 '*              : Rev 21.11.02 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3 by 吉村
 '*              : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No33&34 by 吉村
+'*              : Rev 22.7.22 V2A9-344 ASPIT管理画面のEdge・Chromeブラウザ対応・No27 by 川上
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../../../food/common_t/include_core.asp"-->

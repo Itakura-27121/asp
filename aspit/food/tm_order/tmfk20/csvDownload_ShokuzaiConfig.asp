@@ -12,6 +12,7 @@
 '*  機能概要	: 食材設定のCSVダウンロード処理
 '*  備考		: 
 '*  更新履歴    : Rev 16.2.8 新規作成 by 八太
+'*              : Rev 22.7.22 V2A9-344 ASPIT管理画面のEdge・Chromeブラウザ対応・No27 by 川上
 '************************************************************************
     Const P_CON_UNIT_COUNT = 1000
 	Dim xlngOutputDataCount
@@ -54,7 +55,7 @@
 	'--------------------------------------------------------
 	Response.Clear()
 	Response.ContentType = "application/octet-stream"
-	Response.AddHeader "Content-disposition", "attachment; filename=""" & P_CON_CSV_FILENAME & """"
+	Response.AddHeader "Content-disposition", "attachment; filename=" & P_CON_CSV_FILENAME
 
     Call asWriteHeader(vbCrLf)
     For xIdx = 0 To (xlngOutputDataCount / P_CON_UNIT_COUNT) 

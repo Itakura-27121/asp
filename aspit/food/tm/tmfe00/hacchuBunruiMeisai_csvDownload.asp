@@ -14,6 +14,7 @@
 '*  機能概要	: 発注分類明細画面のCSVダウンロード処理
 '*  備考		: 
 '*  更新履歴    : Rev 13.6.3   No.13_002 アイビー向け開発 新規作成 by 吉村
+'*              : Rev 22.7.22 V2A9-344 ASPIT管理画面のEdge・Chromeブラウザ対応・No27 by 川上
 '************************************************************************
 	Dim xintHacchuBunruiTani	'発注分類設定単位
 	Dim xstrShoriId				'処理ID
@@ -142,7 +143,7 @@ On Error Resume Next
 	'--------------------------------------------------------
 	Response.Clear()
 	Response.ContentType = "application/octet-stream"
-	Response.AddHeader "Content-disposition", "attachment; filename=""" & P_CON_CSV_FILENAME & """"
+	Response.AddHeader "Content-disposition", "attachment; filename=" & P_CON_CSV_FILENAME
 	If xintHacchuBunruiTani = P_CON_HACCHU_BUNRUI_TANI_GYOTAI Then
 		Response.Write "企業CD,業態CD,業態名称,発注分類CD,発注分類名称,企業食材CD,企業食材名称,規格,優先順位,更新ﾌﾗｸﾞ,更新ﾌﾗｸﾞ名称" & vbCrLf
 	Else

@@ -30,6 +30,7 @@
 '*              : Rev 16.7.5   No.16_034 レスポンス改善(仕入訂正等) by 田坂
 '*  　　　　    : Rev 16.8.16  No.16_041 オーダーブックダウンロード機能追加（出力順) by 力久
 '*              : Rev 17.10.27 【保守対応】40MB以上のデータダウンロード時に一部のデータが取得出来ない不具合対応 by 末永
+'*              : Rev 22.7.22 V2A9-344 ASPIT管理画面のEdge・Chromeブラウザ対応・No27 by 川上
 '************************************************************************
 	'■変数宣言
 	Dim apResult            '処理結果
@@ -211,7 +212,7 @@ On Error Resume Next
 	'--------------------------------------------------------
 	Response.Clear()
 	Response.ContentType = "application/octet-stream"
-	Response.AddHeader "Content-disposition", "attachment; filename=""" & CSV_FILENAME & """"
+	Response.AddHeader "Content-disposition", "attachment; filename=" & CSV_FILENAME
 	Response.Write xHeader & vbCrLf
 	If objRS.EOF Then
 		'データ無し
