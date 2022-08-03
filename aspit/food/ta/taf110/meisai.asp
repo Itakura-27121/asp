@@ -13,6 +13,7 @@
 '*              : Rev 19.10.29 No.19_035  ios12,android9対応(s-978)  by 川浪
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '*              : Rev 22.6.3   V2A9-386 売上日報入力の入力欄移動でEnterキーが使えない件（help-7873） by 松尾
+'*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
 '************************************************************************
 %>
 
@@ -1438,6 +1439,7 @@ Sub asMakeMeisaiHtml()
 '*              : Rev 19.8.27 NEC連携での金券反映に関して（s-964）　の対応追記 by 白水
 '*              : Rev 19.10.29 No.19_035  ios12,android9対応(s-978)  by 川浪
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
 '************************************************************************
 Dim xWeatherArray
 Dim xIdx
@@ -3048,10 +3050,11 @@ End If%>
 	asChangeKensakuDisplay("off");
 
 	<%If Cstr(apintInputControl) = 1 Then%>
-		//TextBoxを入力不可に
-		$("#divMeisai").find('input[type="text"]').each(function(){
-			$(this).attr("readonly","readonly");
+		//数値入力用オブジェクト呼び出し用idを削除
+		$("#divMeisai").find('.numberArea').each(function(){
+			$(this).removeAttr('id');
 			$(this).css("border","none");
+			$(this).css("box-shadow","none");
 			$(this).css("background-color","transparent");
 		});
 		//更新ﾎﾞﾀﾝを使用不可に
