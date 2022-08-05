@@ -80,7 +80,7 @@ Sub asCreateMeisaiJavascript()
 	  if(xLinkURL=='2') {		//“ú•Ê‘JˆÚ
       $("#frmSearch").attr("action","../taf260/default.asp");
 	  }
-      /* Œ»İg‚í‚ê‚Ä‚¢‚È‚¢
+      /* taf264‚Í”p~‹@”\‚É(2022/07/07)
 	  if(xLinkURL=='3') {		//“ú•Ê’lˆø‘JˆÚ
       $("#frmSearch").attr("action","../taf264/default.asp");
 	  }
