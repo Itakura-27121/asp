@@ -5,6 +5,7 @@
 '*  備考        :
 '*  更新履歴    : Rev 11.6.10 新規作成 by 橋本
 '*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11&21&23 by 吉村
+'*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by 村山
 '************************************************************************
 
 Sub asCreateMeisaiJavascript()
@@ -15,6 +16,7 @@ Sub asCreateMeisaiJavascript()
 '*  備考        :
 '*  更新履歴    : Rev 11.6.10 新規作成 by 橋本
 '*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11&21&23 by 吉村
+'*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by 村山
 '************************************************************************
 	Call cfChgStrToNum
   Call cfChgNumToStr
@@ -78,9 +80,11 @@ Sub asCreateMeisaiJavascript()
 	  if(xLinkURL=='2') {		//日別遷移
       $("#frmSearch").attr("action","../taf260/default.asp");
 	  }
+      /* 現在使われていない
 	  if(xLinkURL=='3') {		//日別値引遷移
       $("#frmSearch").attr("action","../taf264/default.asp");
 	  }
+      */
       $("input[name='hidSearchDispFlg']").val("1");
       $("input[name='hidPhase']").val("TAF270");
       $("#frmSearch").submit();

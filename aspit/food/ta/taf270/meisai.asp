@@ -1,4 +1,4 @@
-<!-- meisai.asp Rev 11.6.10 -->
+<!-- meisai.asp Rev 22.7.7 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -11,6 +11,7 @@
 '*  機能概要      : 
 '*  備考          :
 '*  更新履歴      : Rev 11.6.10 新規作成 by 橋本
+'*                : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by 村山
 '************************************************************************
 Dim apArrDataTbl()        'データ保存配列
 Dim apArrMeisaiTbl()      'データ保存配列(明細)
@@ -107,6 +108,7 @@ Function afGetM_Data()
 '*  戻り値   : SQL_SUCCESS:データ取得,SQL_DATA_NONE:データ無し,SQL_NG:エラー
 '*  備考     :
 '*  更新履歴 : Rev 11.6.10 新規作成 by 橋本
+'*           : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by 村山
 '************************************************************************
   Dim xIntIdx             '添字
   Dim xIntIdy             '添字
@@ -202,11 +204,14 @@ Function afGetM_Data()
 	Else
 		apstrHibetuLinkFlg = "2"
 	End if
-	If Not cfCheckUseFunction_t("TAF264", False) Then		'日別予算入力(値引)
-		apstrHibetuLinkFlg = "1"
-	Else
-		apstrHibetuLinkFlg = "3"
-	End if
+    
+    'taf264は廃止機能に(2022/07/07)
+
+	'If Not cfCheckUseFunction_t("TAF264", False) Then		'日別予算入力(値引)
+		'apstrHibetuLinkFlg = "1"
+	'Else
+		'apstrHibetuLinkFlg = "3"
+	'End if
   
 End Function
 
