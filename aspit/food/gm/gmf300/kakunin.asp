@@ -896,7 +896,7 @@ on error resume next
 					<input type="hidden" name="selZeiKbnNew" value="<% = Request("selZeiKbnNew") %>">
 					<input type="hidden" name="radZeiRitsuKbnNew" value="<% = Request("radZeiRitsuKbnNew") %>">
                     <input type="hidden" name="hidHanbaichCd" value="<% = Request("hidHanbaichCd") %>">
-                    <input type="hidden" name="hidHouzaidai" value="<% = Request("hidHouzaidai") %>">
+                    <input type="hidden" name="txtHouzaidai" value="<% = Request("txtHouzaidai") %>">
 					
 					<input type ="hidden" name="hidEndYear" value="<%=request("hidEndYear")%>">
 					<input type ="hidden" name="hidEndMonth" value="<%=request("hidEndMonth")%>">
