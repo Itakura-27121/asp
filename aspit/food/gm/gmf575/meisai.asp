@@ -849,7 +849,20 @@ dim xIdx
 		document.frmKakunin.btnKakunin2.disabled=true;
 		}
 	}		
-		
+
+	function afSpaceChk(txtBox)
+	{
+	    var xValue=txtBox.value;
+	    //半角全角スペースを削除
+	    while(xValue.search("[ 　]")!=-1){
+	        xValue=xValue.replace(" ", "").replace("　", "");
+	    }
+	    txtBox.value = xValue;
+	    
+	    //空の場合、0を返す
+	    if(xValue == ''){txtBox.value=0;}
+	}
+
 	//-->
 	</script>
 <%
@@ -1418,7 +1431,7 @@ Dim xZeiRitsuKubnNewChecked(1)
 			</td>
 			<td colspan = "2" noWrap HEIGHT="20px" bgcolor="<% = MASTER_TABLE_FIELD %>">
                 <input name="txtHouzaidai" value="<% = agintHouzaidai %>" style="HEIGHT: 22px; WIDTH: 80px;text-align:right" maxlength="8" onblur="afToHankaku();
-                                                                                                                                                   if(frmKakunin.txtHouzaidai.value == ''){frmKakunin.txtHouzaidai.value=0;};">
+                                                                                                                                                   afSpaceChk(frmKakunin.txtHouzaidai);">
 			</td>
 		</tr>
 		<tr>

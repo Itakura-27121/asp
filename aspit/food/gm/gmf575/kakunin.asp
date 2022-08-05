@@ -944,7 +944,7 @@ Dim apstrMsg
 				<input type="hidden" name="hidRecipePriceRitu" value="<% = Request("hidRecipePriceRitu") %>">
 				<input type="hidden" name="hidRecipePriceRituNew" value="<% = Request("hidRecipePriceRituNew") %>">
                 <input type="hidden" name="hidHanbaichCd" value="<% = Request("hidHanbaichCd") %>">
-                <input type="hidden" name="hidHouzaidai" value="<% = Request("hidHouzaidai") %>">
+                <input type="hidden" name="txtHouzaidai" value="<% = Request("txtHouzaidai") %>">
 				
 				<input type="hidden" name="hidMenuNmOld" value="<% = Request("hidMenuNmOld") %>">
 				<input type="hidden" name="txtHachuReadOld" value="<% = Request("txtHachuReadOld") %>">
