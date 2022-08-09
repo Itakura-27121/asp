@@ -1560,6 +1560,7 @@ Sub asCreateHtml_MeisaiSearch_Result()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.20  No.15_021 生産管理(ベーカリー店舗内向け) 新規作成 by 吉村
+'*          　  : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
 '************************************************************************
     Const DIFF_JIKANTAI_USE         = -1
     Const DIFF_TOTAL_SEISAN_AMOUNT  = 1
@@ -1689,7 +1690,7 @@ Sub asCreateHtml_MeisaiSearch_Result()
             件
         </td>
         <% If apblnShowKeikakuWarn Then %>
-        <td width="520px" class="cell_left" style="padding-left: 10px">
+        <td width="560px" class="cell_left" style="padding-left: 10px">
             <div class="forMessage" style="margin-top: 5px;">
                 ※計画値を初期表示しています。表示データは更新ボタンを押下するまで反映されません。<br>
                 （必要に応じて、数量の修正を行ってください）
