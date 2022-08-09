@@ -118,6 +118,8 @@ ul, ol, li {
 	border:solid 2px darkgray;
 	text-align:center;
 	vertical-align:middle;
+	max-width: 100%;
+	box-sizing: border-box;
 }
 
 
