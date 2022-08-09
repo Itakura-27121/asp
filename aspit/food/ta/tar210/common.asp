@@ -66,7 +66,7 @@ Sub asMain()
 		<% Call asKensakuMain() %>
 	</div>
 	<%'–¾×•”%>
-	<div id="divMeisai" style="width:840px;">
+	<div id="divMeisai" style="width:890px;">
 	</div>
 
 	<%'–¾×•”(PDFo—ÍÛ°ÄŞ—p)%>
