@@ -1,4 +1,4 @@
-<!-- Rev 21.12.20 vbs_const.asp -->
+<!-- Rev 22.7.7 vbs_const.asp -->
 <%
 '************************************************************************
 '*  ファイル名  : vbs_const.asp
@@ -34,6 +34,7 @@
 '*              : Rev 21.7.14  【保守対応】2021年の特例措置祝日対応(help-6890) by tamura
 '*              : Rev 21.10.27 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-1-1,3-1-2,3-2,7 ss_common.css更新対応 by 吉村
 '*              : Rev 21.12.20 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
+'*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
 '************************************************************************
 
 'ポータルのシステムID
@@ -301,7 +302,7 @@ Dim INPUT_NUMBER_CSS	'数値入力用
 		COMMON_CSS		  = "../../../food/common_t/ss_common_tablet.css?Rev=20.1.20"
     ElseIf cfEqDeviceType(G_CON_DEVICE_IPHONE) Then
 		'iPhone
-		COMMON_CSS		  = "../../../food/common_t/ss_common_smartphone.css?Rev=20.2.5"
+		COMMON_CSS		  = "../../../food/common_t/ss_common_smartphone.css?Rev=22.7.7"
 		COMMON_SEARCH_CSS = "../../../food/common_t/ss_common_search_smartphone.css"
     ElseIf cfEqDeviceType(G_CON_DEVICE_ANDROID) Then
         'Android
@@ -310,7 +311,7 @@ Dim INPUT_NUMBER_CSS	'数値入力用
 			COMMON_CSS		  = "../../../food/common_t/ss_common_tablet.css?Rev=20.1.20"
         Else
 			'スマートフォン
-			COMMON_CSS		  = "../../../food/common_t/ss_common_smartphone.css?Rev=20.2.5"
+			COMMON_CSS		  = "../../../food/common_t/ss_common_smartphone.css?Rev=22.7.7"
 			COMMON_SEARCH_CSS = "../../../food/common_t/ss_common_search_smartphone.css"
         End If
 	End If
