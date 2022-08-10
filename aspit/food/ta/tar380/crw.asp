@@ -26,6 +26,7 @@
 '*                 :              構成比が正しく出力されない不具合対応 by tamura
 '*                 : Rev 15.12.10 出力パターン２ 時間別の場合、Toの時間まで含まれてしまうバグ修正 by tamura
 '*                 : Rev 16.5.23  [No.16_011] 検索条件制御(売上一部機能) by 江崎
+'*                 : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
 '************************************************************************
 
 'ログイン情報
@@ -3488,6 +3489,7 @@ Sub asMakeMeisaiHTML()
 '*  更新履歴　: Rev 11.7.4 新規作成 by 池松
 '*            : Rev 15.6.4 <colgroup>廃止 by 田中
 '*            : Rev 15.7.29 粗利等の合計が絶対値の合計となっている不具合対応 by tamura
+'*            : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
 '************************************************************************
 Dim xRankA
 Dim xRankB
@@ -3565,15 +3567,12 @@ Dim xTotalGenRitsu
 
 <!-- リンク表示 -->
 <%  If xDispPageLink = "display:block;" Then %>
-		<table><tr>
 <%		For xIdx = 0 To Ubound(apstrTotalData, 2)  %>
-			<td nowrap>
-			  <a href="#<%=apstrTotalData(P_CON_COL_TOTAL_TIMECD, xIdx)%>">
-			    <%=apstrTotalData(P_CON_COL_TOTAL_TIMEZONE, xIdx)%></a>
-			</td>
-			<td>&nbsp;&nbsp;&nbsp;&nbsp;</td>
-<%		Next %>
-		</tr></table>	
+	<a href="#<%=apstrTotalData(P_CON_COL_TOTAL_TIMECD, xIdx)%>">
+	<%=apstrTotalData(P_CON_COL_TOTAL_TIMEZONE, xIdx)%></a>
+	&nbsp;&nbsp;&nbsp;&nbsp;
+	<% if (xIdx + 1) Mod 5 = 0 Then %> <br> <% End If %>
+<%		Next %>	
 <%	End If %>
 
 <!-- 明細部 -->
@@ -3608,7 +3607,7 @@ Dim xTotalGenRitsu
 		<tr>
 	      <td width="165px" colspan="2">■時間帯</td>
 	      <td width="685px" colspan="9">：&nbsp;&nbsp;<%=apstrTotalData(P_CON_COL_TOTAL_TIMEZONE, xColTimeIdx)%></td>
-	      <td width="115px" colspan="2" nowrap>
+	      <td width="150px" colspan="2" nowrap>
 	        <a href="#page_top" style="<%=xDispPageLink%>">▲ページ先頭へ戻る</a>
 	      </td>
 	    </tr>
