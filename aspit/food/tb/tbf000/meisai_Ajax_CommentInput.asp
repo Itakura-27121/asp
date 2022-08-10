@@ -20,6 +20,7 @@
 '*				: Rev 15.8.28 コメント入力改修 by 末永
 '*				: Rev 16.10.6 No.16_050 売上カレンダーコメント入力数の拡大対応 by 力久
 '*				: Rev 21.7.30 【保守対応】 No.239 食材マスタで更新エラーとなる不具合(help-6614) by 松尾
+'*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
 '************************************************************************
 %>
 <!-- Rev 16.10.6 meisai_Ajax_CommentInput.asp -->
@@ -245,7 +246,7 @@
             <%If apblnTenpoFlag = True Then%>
             <tr>
                 <td>
-                    現在全角 <span id="idCommentInputWordsCountSum"></span>文字（最大全角300文字） ※改行は全角１文字としてｶｳﾝﾄします。
+                    現在全角 <span id="idCommentInputWordsCountSum"></span>文字（最大全角300文字） <br>※改行は全角１文字としてｶｳﾝﾄします。
                 </td>
             </tr>
             <%End If%>
@@ -292,7 +293,7 @@
             <%If apblnHonbuFlag = True Then%>
             <tr>
                 <td>
-                    現在全角 <span id="idCommentInputWordsCountSum"></span>文字（最大全角300文字） ※改行は全角１文字としてｶｳﾝﾄします。
+                    現在全角 <span id="idCommentInputWordsCountSum"></span>文字（最大全角300文字） <br>※改行は全角１文字としてｶｳﾝﾄします。
                 </td>
             </tr>
             <%End If%>
