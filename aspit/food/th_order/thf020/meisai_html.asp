@@ -18,6 +18,7 @@ Sub asCreateHtml_Meisai()
 '*              : Rev 17.4.24  No.17_010 【タイムアウト・内部エラー改善①、③】部門セレクトも初期表示時の待ち合わせ対応に設定 by 吉村
 '*              : Rev 21.9.3   No.261 発注支援機能の強化（s-1122） by 鈴木
 '*              : Rev 22.4.7   No.321 発注支援機能の強化（s-1149） by 川上
+'*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
 '************************************************************************
 	Dim xIdx
     Dim xColSpan
@@ -131,7 +132,7 @@ Sub asCreateHtml_Meisai()
                         xWidth3 = "style=&quot;width:15%;&quot;"
                         xWidth4 = "style=&quot;width:50%;&quot;"
                     Else
-                        xWidth1 = "style=&quot;width:30%;&quot;"
+                        xWidth1 = "style=&quot;width:30%;&quot;width:30%;&quot;"
                         xWidth2 = ""
                         xWidth3 = ""
                         xWidth4 = ""
