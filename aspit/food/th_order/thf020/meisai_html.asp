@@ -132,7 +132,7 @@ Sub asCreateHtml_Meisai()
                         xWidth3 = "style=&quot;width:15%;&quot;"
                         xWidth4 = "style=&quot;width:50%;&quot;"
                     Else
-                        xWidth1 = "style=&quot;width:30%;&quot;width:30%;&quot;"
+                        xWidth1 = "style=&quot;width:30%;&quot;min-width:80px;&quot;"
                         xWidth2 = ""
                         xWidth3 = ""
                         xWidth4 = ""
