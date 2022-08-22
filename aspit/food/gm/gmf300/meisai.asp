@@ -849,6 +849,20 @@ function asWindowClose()
 		subWin.close();
 	}
 }	
+
+function afSpaceChk(txtBox)
+{
+    var xValue=txtBox.value;
+    //半角全角スペースを削除
+    while(xValue.search("[ 　]")!=-1){
+        xValue=xValue.replace(" ", "").replace("　", "");
+    }
+    txtBox.value = xValue;
+	    
+    //空の場合、0を返す
+    if(xValue == ''){txtBox.value=0;}
+}
+
 	//-->
 	</script>
 <%
@@ -1505,7 +1519,7 @@ Dim xZeiRitsuKbnNewChecked(1)
 				<font color="white">包材代</font></td>
 			<td noWrap bgcolor="<% = MASTER_TABLE_FIELD %>"colspan="2">
 			    <input name="txtHouzaidai" value="<% = agintHouzaidai %>" style="HEIGHT: 22px; WIDTH: 80px;text-align:right" maxlength="8" onblur="afToHankaku();
-                                                                                                                                                   if(frmKakunin.txtHouzaidai.value == ''){frmKakunin.txtHouzaidai.value=0;};">
+                                                                                                                                                   afSpaceChk(frmKakunin.txtHouzaidai);">
             </td></tr>
 		<tr HEIGHT="26px">
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">終了日</font>
@@ -2528,6 +2542,7 @@ Dim apstrMsg
 					<input type="hidden" name="selGyotaiCd" value="<% = agintGyotaiCd %>">
 					<input type="hidden" name="hidMenuNm" value="<% = agstrMenuNm %>">
                     <input type="hidden" name="hidHanbaichCd" value="<% = agintHanbaichCd %>">
+                    <input type="hidden" name="txtHouzaidai" value="<% = agintHouzaidai %>">
 					<input type="submit" value="戻る" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="reset1"></form>
 <%
 	end if
