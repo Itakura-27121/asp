@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : コマンド部
 '*  備考        : 
 '*  更新履歴    :  Rev 15.1.6 新規作成  by 藤本
+'*              :  Rev 22.8.16 V2A9-352 食材管理設定マスタへのDL/UL機能の追加 by 大隈
 '************************************************************************
 %>
 <div class="divImageBox divImageBox_th">
@@ -21,6 +22,9 @@ Response.Charset = "Shift_JIS"
 	<img class="img_right img_button CommandButton" name="imgCmdUpdate"		alt="更新"  title="更新"	src="<%= G_CON_IMG_CMD_UPDATE %>">
 	<img class="img_right img_button CommandButton" name="imgCmdUpdate_Jisseki"		alt="更新"  title="更新"	src="<%= G_CON_IMG_CMD_UPDATE %>">
 	<img class="img_right img_button CommandButton" name="imgCmdSupportCancel"	alt="マスタ作成支援中止"  title="マスタ作成支援中止"    src="<% = G_CON_IMG_CMD_MSTSUPPORTCANCEL %>">
+	<img class="img_right img_button CommandButton" name="imgCmdUploadHistory"  alt="UL履歴"     src="<%= G_CON_IMG_CMD_UPLOAD_HISTORY%>">
+	<img class="img_right img_button CommandButton" name="imgCmdUpload"        alt="アップロード" src="<%= G_CON_IMG_CMD_UPLOAD%>">
+	<img class="img_right img_button CommandButton" name="imgDownload" alt="ダウンロード" src="<%= G_CON_IMG_CMD_DOWNLOAD %>">
 	<img class="img_right img_button CommandButton" name="imgCmdBack"     alt="戻る" src="<%= G_CON_IMG_CMD_BACK_TO_PREURL %>">
 
 </div>

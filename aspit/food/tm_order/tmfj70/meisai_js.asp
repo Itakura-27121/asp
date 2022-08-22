@@ -13,6 +13,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*              : Rev 18.4.17 No.18_011  棚卸数の原価への反映と食材管理マスタの改修(s-833)  by 矢俣
 '*              : Rev 19.6.10 No.19_007  イートアンド新受発注対応_発注支援（s-898）by 白水
 '*              : Rev 22.7.14  V2A9-410 【保守対応】食材管理設定マスタのタイムアウトエラーについて by 松尾
+'*				: Rev 22.8.17 V2A9-352 食材管理設定マスタへのDL/UL機能の追加 by大隈 
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -223,6 +224,9 @@ function asInitialize(vResetFlg) {
 		<%'コマンドボタンの表示制御 '%>
 		$("img[name=imgCmdSearch]").show();
 		$("img[name=imgCmdSupport]").show();
+		$("img[name=imgCmdUploadHistory]").show();
+		$("img[name=imgCmdUpload]").show();
+		$("img[name=imgDownload]").show();
 
 		<%'コマンド部の横幅調整 '%>
 		csSetCommandWidth();
