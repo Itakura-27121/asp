@@ -39,6 +39,7 @@
 	If Not cfValidateSessionConnection() Then
 		Err.Raise 9999, , "Session Timeout"
 	End If
+    Call csOutputLogTxt(-1, "【調査用】" & "出力したい内容", "Error", "調査用")
 	
 	'--------------------------------------------------
 	' DB接続

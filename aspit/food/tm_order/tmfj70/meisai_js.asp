@@ -154,6 +154,13 @@ $(function(){
 					asInitialize(true);
 				}
 				break;
+		    case "imgCmdUpload": <%' 『アップロード』（コマンド）'%>
+		        asUpload(0);
+		        break;
+			
+		    case "imgCmdUploadHistory": <%' 『アップロード履歴』（コマンド）'%>
+		        asUploadHistoryDirect();
+		        break;
 		}
 		
 		<%'全画像ボタンのDisabled解除 '%>
@@ -516,7 +523,7 @@ function selHacchuShienKbnChange(vObjValue){
 '*              : Rev 19.6.10 No.19_007  イートアンド新受発注対応_発注支援（s-898）by 白水
 '************************************************************************
 %>
-function asMeisaiSearch() {
+function asMeisaiSearch(flag) {
 
 	<%' 明細Div・コマンドボタンを非表示 '%>
 	$("#divMeisai").hide();
