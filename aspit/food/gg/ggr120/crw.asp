@@ -32,6 +32,7 @@ Dim iWhichRpt
 '*              : Rev 16.2.18  プレビュー時タイムアウト対応(A_日別ﾒﾆｭｰF、G_出庫F temp対応) by tamura
 '*              : Rev 16.5.23  [No.16_011] 検索条件制御(売上一部機能) by 江崎
 '*              : Rev 22.1.4 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 井上
+'*              : Rev 22.8.23 V2A9-421 【保守対応】売上出庫一覧で食材の表記が2行になる（help-8028） by 鈴木
 '************************************************************************
 %>
 
@@ -436,15 +437,10 @@ End Function
 function afOpenRpt()
 '************************************************************************
 '*  関数名　　: function afOpenRpt() 
-'*  版数　　　: 001
 '*  機能概要　: ﾚﾎﾟｰﾄ表示
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
-'*  更新履歴　: 2002/01/10 Ver 001 版数を001とする  by 高松
-'*  更新履歴　: 2010/04/26 Rev 10.4.26 ｼﾞｰ、ｻﾞｰ、SVR対応、SVF化対応 by 宮本
-'*            : Rev 12.5.23 ﾒﾆｭｰCD型・桁数変更対応 by tamura
-'*            : Rev 15.12.17 プレビュー時タイムアウト対応(ワーク作成時に大分類の絞込みを行わない。SELECT時に絞り込み) by tamura
 '************************************************************************
 Dim apstrSql			'SQL文
 Dim xobjSvf				'帳票エンジン
@@ -482,7 +478,7 @@ Dim xobjSvf				'帳票エンジン
 		apstrSql = apstrSql & " GROUP BY 店舗CD,店舗名称,部門CD,部門名称,ﾒﾆｭｰCD,企業食材CD,企業食材名称," 
 		apstrSql = apstrSql & "          単位名称,売価,原価," 
 		apstrSql = apstrSql & "          企業CD,企業CDL,企業名称L,企業名称R,売上日" 
-		apstrSql = apstrSql & " ORDER BY 企業CD,店舗CD,部門CD,ﾒﾆｭｰCD,売価,企業食材CD"
+		apstrSql = apstrSql & " ORDER BY 企業CD,店舗CD,部門CD,ﾒﾆｭｰCD,売価,原価,企業食材CD"
 	else                               '【食材別】
 		apstrSql = apstrSql & ",大分類CD"
 		apstrSql = apstrSql & ",大分類名称"
