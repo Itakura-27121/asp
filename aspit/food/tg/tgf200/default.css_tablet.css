@@ -201,6 +201,8 @@ input.btnPageChange {
     height          : 40px;
     background-color: gray;
     visibility      : hidden;
+    color: black;
+    -webkit-appearance: none;
 }
 
 /***********************************************************************
