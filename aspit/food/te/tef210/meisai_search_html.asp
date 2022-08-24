@@ -105,7 +105,7 @@ Sub asCreateResultHTML_MeisaiSearch()
 <tr>
     <td id="cellMeisaiSPTable_TopLeft" style="vertical-align:bottom;">
         <!-- ¶ã -->
-        <div style="display:flex;flex-direction:column;align-items:end">
+        <div style="display:flex;flex-direction:column;align-items:flex-end">
             <table class="tblPatternTable">
             <tbody id="tbodyPatternHeader">
             <%
