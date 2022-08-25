@@ -381,8 +381,40 @@ Sub asCreateHtml_Meisai()
 	<input type="hidden" aspitignore="true" id="idSelect_Common_Func_EscapeSJIS"   value="afAjaxSearch_EscapeSJIS" />
 </div>
 </form>
-
-
+    <%'CSVダウンロード用%>
+  <form name="frmRecipeDownload" id="frmRecipeDownload" action="../tmfj70/meisai_ajax_search.asp" method="POST" target="_self" onsubmit="return false">
+    <input type="hidden" id="strLogName"                name="strLogName"               >
+    <input type="hidden" id="Hidden1"                name="intDisplayCount"               >
+    <input type="hidden" id="rdoSetteiTanni"                name="rdoSetteiTanni"               >
+    <input type="hidden" id="Hidden2"                name="idTenpoSelector"               >
+    <input type="hidden" id="Hidden3"                name="idGyotaiSelector"               >
+    <input type="hidden" id="Hidden4"                name="idHacchuBunruiSelector_Gyotai"               >
+    <input type="hidden" id="Hidden5"                name="idHacchuBunruiSelector_Tenpo"               >
+    <input type="hidden" id="Hidden6"                name="idShiiresakiSelector"               >
+    <input type="hidden" id="Hidden7"                name="idShiiresakiSelector_tenpo"               >
+    <input type="hidden" id="Hidden8"                name="idDaiBunruiSelector"               >
+    <input type="hidden" id="Hidden9"                name="idChuBunruiSelector"               >
+    <input type="hidden" id="rdoToriatukaiShokuzai"                name="rdoToriatukaiShokuzai"               >
+    <input type="hidden" id="Hidden10"                name="strCodeFrom"               >
+    <input type="hidden" id="Hidden11"                name="strCode"               >
+    <input type="hidden" id="Hidden12"                name="strCodeTemp"               >
+    <input type="hidden" id="Hidden13"                name="strCodeTo"               >
+    <input type="hidden" id="intShiteiMethod"                name="intShiteiMethod"               >
+    <input type="hidden" id="Hidden14"                name="strShokuzaiMeisho"               >
+    <input type="hidden" id="rdoSettei"                name="rdoSettei"               >
+    <input type="hidden" id="Hidden15"                name="selHacchuShienKbn"               >
+    <input type="hidden" id="Hidden16"                name="selHacchuSuryouPattern"               >
+    <input type="hidden" id="Hidden17"                name="intHacchuTenSuryouPatternCnt"               >
+    <input type="hidden" id="Hidden18"                name="idTenpoMeisho"               >
+    <input type="hidden" id="Hidden19"                name="idGyotaiMeisho"               >
+    <input type="hidden" id="Hidden20"                name="idShiiresakiMeisho"               >
+    <input type="hidden" id="Hidden21"                name="idHattyuBunruiMeisho"               >
+    <input type="hidden" id="Hidden22"                name="idToriatukaiShokuzaiMeisho"               >
+    <input type="hidden" id="Hidden23"                name="idDaiBunruiMeisho"               >
+    <input type="hidden" id="Hidden24"                name="idChuBunruiMeisho"               >
+    <input type="hidden" id="Hidden25"                name="idHacchutenSuryouPattern"               >
+    <input type="hidden" id="Hidden26"                name="idHacchuShienFukugouSetteiKubun"               >
+</form>
 <%
 '--------------------------------------------------
 ' メッセージ表示部

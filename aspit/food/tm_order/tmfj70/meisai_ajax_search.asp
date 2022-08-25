@@ -129,7 +129,11 @@ Response.Charset = "Shift_JIS"
 	'--------------------------------------------------
 	' メイン処理
 	'--------------------------------------------------
-	Call asMain_MeisaiSearch()
+	If (vIsSearch){
+        Call asMain_MeisaiSearch()
+    }else{
+        Call asCsvDownlod()
+    }
 	
 	'--------------------------------------------------
 	' DB接続解除
@@ -2385,7 +2389,121 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
 <%
 End Sub
 
+Sub asCsvDownload()
 
+'************************************************************************
+'*  関数名　　: Sub asCsvDownload()
+'*  機能概要　: データ取得処理を実行
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　: 
+'*  更新履歴  : Rev 22.8.21 新規作成 by大隈
+'************************************************************************
+    
+    agResult = false
+    xListCnt = -1
+	
+    '--------------------------------------------------
+    ' 表示データを取得(レコードセット)
+    '--------------------------------------------------
+    If Not afSelectMeisai_Data() Then
+        Exit Sub
+    End If
+
+    '--------------------------------------------------
+    ' 出力件数のチェック
+    '--------------------------------------------------
+    If Cbool(Request("hidExecuteChk")) Then
+        Exit Sub
+    End If
+    If xListCnt=0 Then
+        Exit Sub
+    End If
+    '最大件数オーバー
+    If xListCnt > P_CON_CSVOUTPUT_MAXRECORDS Then
+        Exit Sub
+    End If
+
+    '--------------------------------------------------
+    ' ダウンロードデータを取得
+    '--------------------------------------------------
+    If Not afSet_DownLoadFile() Then Exit Sub
+
+    agResult = True
+End Sub
+%>
+
+<%
+Function afSet_DownLoadFile()
+'************************************************************************
+'*	関数名		: afSet_DownLoadFile 
+'*	機能概要	: ﾀﾞｳﾝﾛｰﾄﾞﾌｧｲﾙの取得
+'*	引数		: 無し
+'*	備考		:
+'*  更新履歴  : Rev 22.8.21 新規作成 by大隈
+'************************************************************************
+    Dim xHed
+    Dim xIdx
+    Dim xCol
+	Dim xBuf
+	Dim xSub
+	xBuf = ""
+	xSub = ""
+
+    afSet_DownLoadFile = false 
+
+    'ﾀﾞｳﾝﾛｰﾄﾞ
+	Response.Expires = 0
+	Response.Buffer = true
+	Response.Clear
+	'HTTPヘッダ
+	Response.AddHeader "Content-Disposition","filename=shokuzaiSetting.csv"
+	Response.AddHeader "Content-Type", "text/csv; charset=x-sjis"
+	Response.ContentType = "application/x-download"
+
+    '--------------------------------------------------
+    ' 出力
+    '--------------------------------------------------
+	'ヘッダ部データ取得
+    xHed = "企業CD,企業名称,業態CD,業態名称,店舗CD,店舗名称,企業食材CD,企業食材名称,規格,発注支援計算方法,発注定量,単価単位,発注入数,単価,発注単位,発注点数量ﾊﾟﾀｰﾝCD,発注点数量ﾊﾟﾀｰﾝ名称,発注点,適正在庫数,発注定量_単価単位"
+  
+    'ヘッダ出力
+    Response.Write xHed
+    Response.Write VbNewLine
+
+    For xCol = 0 To UBound(xListTbl, 2) 
+        xBuf = ""
+        xBuf = xBuf & xListTbl(0, xCol) & ","
+        xBuf = xBuf & xListTbl(1, xCol) & ","
+        xBuf = xBuf & xListTbl(2, xCol) & ","
+        xBuf = xBuf & xListTbl(3, xCol) & ","
+        xBuf = xBuf & xListTbl(4, xCol) & ","
+        xBuf = xBuf & xListTbl(5, xCol) & ","
+        xBuf = xBuf & xListTbl(6, xCol) & ","
+        xBuf = xBuf & xListTbl(7, xCol) & ","
+        xBuf = xBuf & xListTbl(8, xCol) & ","
+        xBuf = xBuf & xListTbl(9, xCol) & ","
+        xBuf = xBuf & xListTbl(10, xCol) & ","
+        xBuf = xBuf & xListTbl(11, xCol) & ","
+        xBuf = xBuf & xListTbl(12, xCol) & ","
+        xBuf = xBuf & xListTbl(13, xCol) & ","
+        xBuf = xBuf & xListTbl(14, xCol) & ","
+        xBuf = xBuf & xListTbl(15, xCol) & ","
+        xBuf = xBuf & xListTbl(16, xCol) & ","
+        xBuf = xBuf & xListTbl(17, xCol) & ","
+        xBuf = xBuf & xListTbl(18, xCol) & ","
+        xBuf = xBuf & xListTbl(19, xCol)
+
+        Response.Write xBuf
+        Response.Write VbNewLine
+    Next
+    
+    Response.flush
+    afSet_DownLoadFile = true 
+     	
+End Function
+%>
+<%
 Function afCalcRowspan(ByVal vIdx)
 '************************************************************************
 '*  関数名      : Sub afCalcRowspan()

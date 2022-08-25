@@ -112,8 +112,23 @@ $(function(){
 				<%'クッキー値保存 '%>
 				apKensakuParameter.saveCookie();
 				<%'検索実行 '%>
-				asMeisaiSearch();
+				asMeisaiSearch(true);
 				break;
+		    case "imgCmdDownload":	<%'『ダウンロード』（コマンド） '%>
+			
+                <%'一番上にスクロールさせる '%>
+                $(window).scrollTop(0);
+				
+		        <%'入力検索条件を検証する '%>
+				if (!afValidateInput()) {
+				    break;
+				}
+				
+		        <%'クッキー値保存 '%>
+				apKensakuParameter.saveCookie();
+		        <%'ダウンロード実行 '%>
+				asMeisaiSearch(false);
+		        break;
 
 			case "imgCmdSupport":	<%'『マスタ作成支援』（コマンド） '%>
 			    <%'処理モードをセット '%>
@@ -161,6 +176,7 @@ $(function(){
 		    case "imgCmdUploadHistory": <%' 『アップロード履歴』（コマンド）'%>
 		        asUploadHistoryDirect();
 		        break;
+
 		}
 		
 		<%'全画像ボタンのDisabled解除 '%>
@@ -464,7 +480,28 @@ function rdoSetteiTanniChange(vObjValue,vObjName){
 	}
 }
 
-
+<%
+'************************************************************************
+'*	JS関数名    : asCsvDownload_CallBack
+'*	機能概要    : CSVダウンロード
+'*	引数        : xCount：件数　xStatus：結果
+'*	備考        : 
+'*  更新履歴    : Rev 22.8.23 新規作成 by 大隈
+'***************************************************f*********************
+%>
+function asCSVDownload_CallBack(xCount, xStatus) {
+    if (Number(xCount) < 0) {
+        alert("ダウンロード処理でエラーが発生しました。");
+        } else if (Number(xCount) == 0) {
+            alert("ダウンロードデータはありませんでした。");
+            } else if (Number(xCount) > "<%= P_CON_CSVOUTPUT_MAXRECORDS %>") {
+                alert("対象が多すぎます。検索条件を追加して下さい。");
+            } else {
+                $("#divMeisai").show();
+                frmRecipeDownload.submit();
+            }
+            afAjaxWaitHide();
+      }
 
 <%'
 '************************************************************************
@@ -523,7 +560,7 @@ function selHacchuShienKbnChange(vObjValue){
 '*              : Rev 19.6.10 No.19_007  イートアンド新受発注対応_発注支援（s-898）by 白水
 '************************************************************************
 %>
-function asMeisaiSearch(flag) {
+function asMeisaiSearch(vIsSearch) {
 
 	<%' 明細Div・コマンドボタンを非表示 '%>
 	$("#divMeisai").hide();
@@ -552,18 +589,36 @@ function asMeisaiSearch(flag) {
 	<%'パラメータ取得 '%>
 	var xDataMap = apKensakuParameter.getDataMap();
 	asDebugShowMap(xDataMap, "asMeisaiSearch")
+	for (xKey in vMap) {
+	    if (xFlg) {
+	        xMsg += xKey + " : " + vMap[xKey]
+	        xFlg = false;
+	    } else {
+	        xMsg += "\n, " + xKey + " : " + vMap[xKey]
+	    }
+	}
+
+	if (vIsSearch){
+
+	    <%' 明細Divをクリア '%>
+        $("#divMeisai").html("");
 	
-	<%' 明細Divをクリア '%>
-	$("#divMeisai").html("");
-	
-	<%' Ajax実行 '%>
-	$.ajaxSetup({timeout:<%= cfIIf(aplngLogonKigyoCd = 73440271, 600000, P_CON_AJAX_TIMEOUT)%>, type:"POST"});
+	    <%' Ajax実行 '%>
+        $.ajaxSetup({timeout:<%= cfIIf(aplngLogonKigyoCd = 73440271, 600000, P_CON_AJAX_TIMEOUT)%>, type:"POST"});
 	$("#divMeisai").load
-		(  "../tmfj70/meisai_ajax_search.asp"
-		  , xDataMap
-		  , function(text, status) {asMeisaiSearch_CallBack(text, status);}
-		);
-}
+            (  "../tmfj70/meisai_ajax_search.asp"
+              , xDataMap
+              , function(text, status) {asMeisaiSearch_CallBack(text, status);}
+            );
+	}else{
+	    $.ajax
+ ({
+     url      :  "../tmfj70/meisai_ajax_search.asp"
+  , data     :xDataMap
+  , success  :function(text, status) {asMeisaiDownload_CallBack(text, status);}
+ });
+	}
+
 function asMeisaiSearch_CallBack(text, status) {
 	<%' セッション切れチェック '%>
 	if (!csSessionCheck_Ajax(text)) {return;}
