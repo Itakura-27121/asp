@@ -121,11 +121,11 @@ $(function () {
 	}, false);
 })
 function afiPadiPhoneReset(){
-    document.frmSearch.reset();
 	if($("#hidBackFlg").val() == 1){
 		$("#hidTanaoroshibiSetNG").val(1);
 	}
 	$("#idTenpoSelector").val($("#hidTenpo").val());
+	document.frmSearch.reset();
 	//初期表示ﾌﾗｸﾞがfalseとなっているので、再読み込みさせる。 ipadはなぜかtrueのままとなっている。
 	agBumonSelect_InitFlag = true;
 	agShiiresakiSelect_InitFlag = true;
