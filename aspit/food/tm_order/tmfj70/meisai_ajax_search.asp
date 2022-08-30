@@ -2552,6 +2552,8 @@ xSql = xSql & "    INNER JOIN "
 xSql = xSql & "        M_店舗 "
 xSql = xSql & "    ON  WM_食材管理設定2014.企業CD = M_店舗.企業CD "
 xSql = xSql & "　　AND WM_食材管理設定2014.店舗CD = M_店舗.店舗CD "
+xSql = xSql & " WHERE WM_食材管理設定2014.企業CD = ? "
+	Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)  
 
     Select Case xResultCode
     Case SQL_SUCCESS
