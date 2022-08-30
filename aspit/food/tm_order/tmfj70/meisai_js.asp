@@ -114,7 +114,7 @@ $(function(){
 				<%'検索実行 '%>
 				asMeisaiSearch(true);
 				break;
-		    case "imgCmdDownload":	<%'『ダウンロード』（コマンド） '%>
+		    case "imgDownload":	<%'『ダウンロード』（コマンド） '%>
 			
                 <%'一番上にスクロールさせる '%>
                 $(window).scrollTop(0);
@@ -498,7 +498,7 @@ function asCSVDownload_CallBack(xCount, xStatus) {
                 alert("対象が多すぎます。検索条件を追加して下さい。");
             } else {
                 $("#divMeisai").show();
-                frmRecipeDownload.submit();
+                frmCsvDownload.submit();
             }
             afAjaxWaitHide();
       }
@@ -589,13 +589,8 @@ function asMeisaiSearch(vIsSearch) {
 	<%'パラメータ取得 '%>
 	var xDataMap = apKensakuParameter.getDataMap();
 	asDebugShowMap(xDataMap, "asMeisaiSearch")
-	for (xKey in vMap) {
-	    if (xFlg) {
-	        xMsg += xKey + " : " + vMap[xKey]
-	        xFlg = false;
-	    } else {
-	        xMsg += "\n, " + xKey + " : " + vMap[xKey]
-	    }
+	for (name in xDataMap) {
+	    $("#idCsvDownload_"+name).val(xDataMap[name]);
 	}
 
 	if (vIsSearch){
@@ -618,7 +613,7 @@ function asMeisaiSearch(vIsSearch) {
   , success  :function(text, status) {asMeisaiDownload_CallBack(text, status);}
  });
 	}
-
+    }
 function asMeisaiSearch_CallBack(text, status) {
 	<%' セッション切れチェック '%>
 	if (!csSessionCheck_Ajax(text)) {return;}

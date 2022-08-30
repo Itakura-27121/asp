@@ -13,6 +13,7 @@ Sub asCreateHtml_Meisai()
 '*              : Rev 18.4.17 No.18_011  棚卸数の原価への反映と食材管理マスタの改修(s-833)  by 矢俣
 '*              : Rev 19.6.10 No.19_007  イートアンド新受発注対応_発注支援（s-898）by 白水
 '*              : Rev 22.7.20 V2A9-411 食材管理設定マスタ仕入先表示改修 by 大隈
+'*				: Rev 22.8.17 V2A9-352 食材管理設定マスタへのDL/UL機能の追加 by大隈 
 '************************************************************************
 	Dim xIdx
 %>
@@ -382,38 +383,38 @@ Sub asCreateHtml_Meisai()
 </div>
 </form>
     <%'CSVダウンロード用%>
-  <form name="frmRecipeDownload" id="frmRecipeDownload" action="../tmfj70/meisai_ajax_search.asp" method="POST" target="_self" onsubmit="return false">
-    <input type="hidden" id="strLogName"                name="strLogName"               >
-    <input type="hidden" id="Hidden1"                name="intDisplayCount"               >
-    <input type="hidden" id="rdoSetteiTanni"                name="rdoSetteiTanni"               >
-    <input type="hidden" id="Hidden2"                name="idTenpoSelector"               >
-    <input type="hidden" id="Hidden3"                name="idGyotaiSelector"               >
-    <input type="hidden" id="Hidden4"                name="idHacchuBunruiSelector_Gyotai"               >
-    <input type="hidden" id="Hidden5"                name="idHacchuBunruiSelector_Tenpo"               >
-    <input type="hidden" id="Hidden6"                name="idShiiresakiSelector"               >
-    <input type="hidden" id="Hidden7"                name="idShiiresakiSelector_tenpo"               >
-    <input type="hidden" id="Hidden8"                name="idDaiBunruiSelector"               >
-    <input type="hidden" id="Hidden9"                name="idChuBunruiSelector"               >
-    <input type="hidden" id="rdoToriatukaiShokuzai"                name="rdoToriatukaiShokuzai"               >
-    <input type="hidden" id="Hidden10"                name="strCodeFrom"               >
-    <input type="hidden" id="Hidden11"                name="strCode"               >
-    <input type="hidden" id="Hidden12"                name="strCodeTemp"               >
-    <input type="hidden" id="Hidden13"                name="strCodeTo"               >
-    <input type="hidden" id="intShiteiMethod"                name="intShiteiMethod"               >
-    <input type="hidden" id="Hidden14"                name="strShokuzaiMeisho"               >
-    <input type="hidden" id="rdoSettei"                name="rdoSettei"               >
-    <input type="hidden" id="Hidden15"                name="selHacchuShienKbn"               >
-    <input type="hidden" id="Hidden16"                name="selHacchuSuryouPattern"               >
-    <input type="hidden" id="Hidden17"                name="intHacchuTenSuryouPatternCnt"               >
-    <input type="hidden" id="Hidden18"                name="idTenpoMeisho"               >
-    <input type="hidden" id="Hidden19"                name="idGyotaiMeisho"               >
-    <input type="hidden" id="Hidden20"                name="idShiiresakiMeisho"               >
-    <input type="hidden" id="Hidden21"                name="idHattyuBunruiMeisho"               >
-    <input type="hidden" id="Hidden22"                name="idToriatukaiShokuzaiMeisho"               >
-    <input type="hidden" id="Hidden23"                name="idDaiBunruiMeisho"               >
-    <input type="hidden" id="Hidden24"                name="idChuBunruiMeisho"               >
-    <input type="hidden" id="Hidden25"                name="idHacchutenSuryouPattern"               >
-    <input type="hidden" id="Hidden26"                name="idHacchuShienFukugouSetteiKubun"               >
+  <form name="frmCsvDownload" id="frmCsvDownload" action="../tmfj70/meisai_ajax_search.asp" method="POST" target="_self" onsubmit="return false">
+    <input type="hidden" id="idCsvDownload_strLogName"                name="strLogName"               >
+    <input type="hidden" id="idCsvDownload_intDisplayCount"                name="intDisplayCount"               >
+    <input type="hidden" id="idCsvDownload_rdoSetteiTanni"                name="rdoSetteiTanni"               >
+    <input type="hidden" id="idCsvDownload_idTenpoSelector"                name="idTenpoSelector"               >
+    <input type="hidden" id="idCsvDownload_idGyotaiSelector"                name="idGyotaiSelector"               >
+    <input type="hidden" id="idCsvDownload_idHacchuBunruiSelector_Gyotai"                name="idHacchuBunruiSelector_Gyotai"               >
+    <input type="hidden" id="idCsvDownload_idHacchuBunruiSelector_Tenpo"                name="idHacchuBunruiSelector_Tenpo"               >
+    <input type="hidden" id="idCsvDownload_idShiiresakiSelector"                name="idShiiresakiSelector"               >
+    <input type="hidden" id="idCsvDownload_idShiiresakiSelector_tenpo"                name="idShiiresakiSelector_tenpo"               >
+    <input type="hidden" id="idCsvDownload_idDaiBunruiSelector"                name="idDaiBunruiSelector"               >
+    <input type="hidden" id="idCsvDownload_idChuBunruiSelector"                name="idChuBunruiSelector"               >
+    <input type="hidden" id="idCsvDownload_rdoToriatukaiShokuzai"                name="rdoToriatukaiShokuzai"               >
+    <input type="hidden" id="idCsvDownload_strCodeFrom"                name="strCodeFrom"               >
+    <input type="hidden" id="idCsvDownload_strCode"                name="strCode"               >
+    <input type="hidden" id="idCsvDownload_strCodeTemp"                name="strCodeTemp"               >
+    <input type="hidden" id="idCsvDownload_strCodeTo"                name="strCodeTo"               >
+    <input type="hidden" id="idCsvDownload_intShiteiMethod"                name="intShiteiMethod"               >
+    <input type="hidden" id="idCsvDownload_strShokuzaiMeisho"                name="strShokuzaiMeisho"               >
+    <input type="hidden" id="idCsvDownload_rdoSettei"                name="rdoSettei"               >
+    <input type="hidden" id="idCsvDownload_selHacchuShienKbn"                name="selHacchuShienKbn"               >
+    <input type="hidden" id="idCsvDownload_selHacchuSuryouPattern"                name="selHacchuSuryouPattern"               >
+    <input type="hidden" id="idCsvDownload_intHacchuTenSuryouPatternCnt"                name="intHacchuTenSuryouPatternCnt"               >
+    <input type="hidden" id="idCsvDownload_idTenpoMeisho"                name="idTenpoMeisho"               >
+    <input type="hidden" id="idCsvDownload_idGyotaiMeisho"                name="idGyotaiMeisho"               >
+    <input type="hidden" id="idCsvDownload_idShiiresakiMeisho"                name="idShiiresakiMeisho"               >
+    <input type="hidden" id="idCsvDownload_idHattyuBunruiMeisho"                name="idHattyuBunruiMeisho"               >
+    <input type="hidden" id="idCsvDownload_idToriatukaiShokuzaiMeisho"                name="idToriatukaiShokuzaiMeisho"               >
+    <input type="hidden" id="idCsvDownload_idDaiBunruiMeisho"                name="idDaiBunruiMeisho"               >
+    <input type="hidden" id="idCsvDownload_idChuBunruiMeisho"                name="idChuBunruiMeisho"               >
+    <input type="hidden" id="idCsvDownload_idHacchutenSuryouPattern"                name="idHacchutenSuryouPattern"               >
+    <input type="hidden" id="idCsvDownload_idHacchuShienFukugouSetteiKubun"                name="idHacchuShienFukugouSetteiKubun"               >
 </form>
 <%
 '--------------------------------------------------
