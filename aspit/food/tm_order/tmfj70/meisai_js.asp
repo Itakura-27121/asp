@@ -610,7 +610,7 @@ function asMeisaiSearch(vIsSearch) {
  ({
      url      :  "../tmfj70/meisai_ajax_search.asp"
   , data     :xDataMap
-  , success  :function(text, status) {asMeisaiDownload_CallBack(text, status);}
+  , success  :function(text, status) {asCsvDownload_CallBack(text, status);}
  });
 	}
     }

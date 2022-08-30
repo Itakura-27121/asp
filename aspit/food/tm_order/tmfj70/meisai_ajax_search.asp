@@ -2504,6 +2504,7 @@ Function afSet_DownLoadFile()
 End Function
 %>
 <%
+Function afSelectCsvData()
 '************************************************************************
 '*  関数名      : afSelectCsvData
 '*  機能概要    : DBからCSVダウンロードデータ抽出
