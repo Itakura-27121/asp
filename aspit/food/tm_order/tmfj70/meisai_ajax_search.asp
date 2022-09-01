@@ -133,11 +133,11 @@ Response.Charset = "Shift_JIS"
 	'--------------------------------------------------
 	If     apParameter =1 Then
         Call asMain_MeisaiSearch()
-    ElseIf asParameter =2 Then
+    ElseIf apParameter =2 Then
         Call asMain_MeisaiSearch()
-    ElseIf asParameter =3 Then
+    ElseIf apParameter =3 Then
         Call asCsvDownload()
-   End If
+    End If
 	
 	'--------------------------------------------------
 	' DB接続解除
@@ -148,6 +148,7 @@ Response.Charset = "Shift_JIS"
 	'--------------------------------------------------------
 	' 返却データ作成
 	'--------------------------------------------------------
+    If apParameter =1 Then
     Select Case apintResultCode
     Case G_CON_RESULT_CODE_SUCCESSFUL
 		Call asCreateHtml_MeisaiSearch()
@@ -156,6 +157,19 @@ Response.Charset = "Shift_JIS"
 		Call asCreateHtml_MeisaiSearch_Error()
     End Select
 	Set apRequestDataMap = Nothing
+    END If
+	'--------------------------------------------------------
+	' エラー処理
+	'--------------------------------------------------------
+    If apParameter =3 Then
+    	Response.Clear()
+	If agResult = false Then
+        'ダウンロード可否判定用に件数を戻す
+        Response.Write xListCnt
+    End If
+    End If
+    
+	Response.end
 	
 Sub asMain_MeisaiSearch()
 '************************************************************************
