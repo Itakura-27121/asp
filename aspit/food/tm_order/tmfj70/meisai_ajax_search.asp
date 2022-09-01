@@ -1816,7 +1816,6 @@ Response.Charset = "Shift_JIS"
 <input type="hidden" id="strSourceId" />
 <input type="hidden" id="idTenpoSelector"		value="<% = aplngSelTenpoCd %>" />
 <input type="hidden" id="idGyotaiSelector"		value="<% = aplngSelGyotaiCd %>" />
-<input type="hidden" id="para"	
 
 <%'ŒŸõðŒ•\Ž¦—p%>
 <input type="hidden" id="idTenpoMeisho"         value="<% = apTenpoMeisho%>" />
