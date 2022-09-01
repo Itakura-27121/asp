@@ -489,7 +489,7 @@ function rdoSetteiTanniChange(vObjValue,vObjName){
 '*  更新履歴    : Rev 22.8.23 新規作成 by 大隈
 '***************************************************f*********************
 %>
-function asCSVDownload_CallBack(xCount, xStatus) {
+function asCsvDownload_CallBack(xCount, xStatus) {
     if (Number(xCount) < 0) {
         alert("ダウンロード処理でエラーが発生しました。");
         } else if (Number(xCount) == 0) {
@@ -500,6 +500,7 @@ function asCSVDownload_CallBack(xCount, xStatus) {
                 $("#divMeisai").show();
                 frmCsvDownload.submit();
             }
+    xDataMap.idParameter = '3';
             afAjaxWaitHide();
       }
 
@@ -597,7 +598,7 @@ function asMeisaiSearch(vIsSearch) {
 
 	    <%' 明細Divをクリア '%>
         $("#divMeisai").html("");
-	
+	    xDataMap.idParameter = '1';
 	    <%' Ajax実行 '%>
         $.ajaxSetup({timeout:<%= cfIIf(aplngLogonKigyoCd = 73440271, 600000, P_CON_AJAX_TIMEOUT)%>, type:"POST"});
 	$("#divMeisai").load
@@ -606,6 +607,7 @@ function asMeisaiSearch(vIsSearch) {
               , function(text, status) {asMeisaiSearch_CallBack(text, status);}
             );
 	}else{
+	    xDataMap.idParameter = '2';
 	    $.ajax
  ({
      url      :  "../tmfj70/meisai_ajax_search.asp"

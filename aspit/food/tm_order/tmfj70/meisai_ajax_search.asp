@@ -49,7 +49,7 @@ Response.Charset = "Shift_JIS"
     Dim apintShienKubun_Ikkatu  '発注支援方式 一括設定
     Dim apintTeiryouNyuryokuTanni   '定量入力単位(1:単価単位 2:発注単位)
     Dim apTmpHacchuKubunCode        '発注支援方式判定用
-	
+	Dim apParameter 
 	'--------------------------------------------------------
 	' セッションチェック
 	'--------------------------------------------------------
@@ -71,7 +71,7 @@ Response.Charset = "Shift_JIS"
     apHacchutenSuryouPatternCd 			= apRequestDataMap.GetInt("hidHacchuSuryouPattern",apRequestDataMap.GetInt("selHacchuSuryouPattern",0))
     apHacchuTenSuryouPatternCnt			= apRequestDataMap.GetInt("intHacchuTenSuryouPatternCnt",0)
     apHacchutenSuryouPatternMeisho		= apRequestDataMap.GetStr("idHacchutenSuryouPattern")
-    
+    apParameter                         = apRequestDataMap.GetStr("idParameter")
     apintSetteiTanni			= apRequestDataMap.GetLng("hidSetteiTanni",apRequestDataMap.GetLng("rdoSetteiTanni",P_CON_RDO_SETTEITANNI_TENPO))
     
     If( Cstr(Session("Wk_ComType")) = CON_HONBU )Then
@@ -131,9 +131,13 @@ Response.Charset = "Shift_JIS"
 	'--------------------------------------------------
 	' メイン処理
 	'--------------------------------------------------
-	
+	If     apParameter =1 Then
         Call asMain_MeisaiSearch()
-   
+    ElseIf asParameter =2 Then
+        Call asMain_MeisaiSearch()
+    ElseIf asParameter =3 Then
+        Call asCsvDownload()
+   End If
 	
 	'--------------------------------------------------
 	' DB接続解除
@@ -1812,6 +1816,7 @@ Response.Charset = "Shift_JIS"
 <input type="hidden" id="strSourceId" />
 <input type="hidden" id="idTenpoSelector"		value="<% = aplngSelTenpoCd %>" />
 <input type="hidden" id="idGyotaiSelector"		value="<% = aplngSelGyotaiCd %>" />
+<input type="hidden" id="para"	
 
 <%'検索条件表示用%>
 <input type="hidden" id="idTenpoMeisho"         value="<% = apTenpoMeisho%>" />
