@@ -164,6 +164,21 @@ function asConsoleLog(vMessage) {
 }
 
 // -->
+/*
+'************************************************************************
+'*  JS関数名    : asShowMessage
+'*  機能概要    : 指定メッセージを表示する
+'*  引数        : vMessage : 指定メッセージ
+'*  備考        : ajaxWait画像を非表示に
+'*  更新履歴    : ----------
+'************************************************************************
+*/
+function asShowMessage(vMessage) {
+    $("#spanJyokenMessage").html(vMessage);
+    $("#idCommonMessageBlock").show();
+    afAjaxWaitHide();
+}
+
 </script>
 <%
 	'--------------------------------------------------
@@ -188,4 +203,6 @@ function asConsoleLog(vMessage) {
 	End If
 	
 End Sub
+
+
 %>

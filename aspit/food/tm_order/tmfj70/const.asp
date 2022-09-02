@@ -233,4 +233,16 @@ Const P_CON_FUKUSHASAKI_INSERT = 1
 
 'CSV出力可能最大件数
 Const P_CON_CSVOUTPUT_MAXRECORDS = 60000
+
+
+'【処理モード】
+Const P_CON_SHORI_MODE_KENSAKU          = 1    '検索画面
+Const P_CON_SHORI_MODE_DOWNLOAD_HISTORY = 2    'アップロード履歴ファイルのダウンロード処理
+Const P_CON_SHORI_MODE_DOWNLOAD_DATA    = 3    'ダウンロードの準備データを実際にダウンロードする処理
+
+
+'【結果コード】
+Const P_CON_RESULT_CODE_KIGYO_MASTER_NONE           = 101       '企業マスタが登録されていません。
+Const P_CON_RESULT_CODE_TENPO_MASTER_NONE           = 102       '店舗マスタが登録されていません。
+
 %>

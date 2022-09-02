@@ -152,4 +152,38 @@ Function afGetKessanDayGatsudoFlg(ByRef rintKessanDay, ByRef rintGatsudoFlg)
 	Set xParameterList = Nothing
 	
 End Function
+
+Function afGetMessage(ByVal vErrorCode)
+'************************************************************************
+'*  関数名      : Function afGetMessage
+'*  機能概要    : エラーメッセージを取得
+'*  引数        : ByVal vErrorCode : エラーコード(IN)
+'*  戻り値      : エラーメッセージ
+'*  備考        :
+'*  更新履歴    : Rev YY.M.D 新規作成 by----
+'************************************************************************
+    Dim xMessage
+    
+    Select Case vErrorCode
+    Case G_CON_RESULT_CODE_SUCCESSFUL
+        xMessage = ""
+    Case G_CON_RESULT_CODE_NO_DATA
+        xMessage = "アップロード履歴はありません。"
+    Case P_CON_RESULT_CODE_KIGYO_MASTER_NONE
+        '"企業マスタが登録されていません。"
+        xMessage = Replace(MSG_INF005, "{0}", "企業")
+    Case P_CON_RESULT_CODE_TENPO_MASTER_NONE
+        '"店舗マスタが登録されていません。"
+        xMessage = Replace(MSG_INF005, "{0}", "店舗")
+    Case G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        '"現在アクセスが集中しているか、処理に時間がかかっている可能性があります。<br>大変申し訳ありませんが、 しばらく時間をあけてから再度実行してください。<br>※検索条件がある場合は項目を絞り込んでから再度実行してください。"
+        xMessage = MSG_ERR001
+    Case Else
+        '"内部的なエラーが発生しているため<br>データベースサーバーに接続できません。<br>大変申し訳ありませんが、しばらく時間をあけて頂くか<br>ヘルプデスク（0120-453-016）までご連絡ください。"
+        xMessage = MSG_ERR057
+    End Select
+    
+    afGetMessage = xMessage
+    
+End Function
 %>

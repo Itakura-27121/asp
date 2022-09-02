@@ -382,40 +382,7 @@ Sub asCreateHtml_Meisai()
 	<input type="hidden" aspitignore="true" id="idSelect_Common_Func_EscapeSJIS"   value="afAjaxSearch_EscapeSJIS" />
 </div>
 </form>
-    <%'CSVダウンロード用%>
-  <form name="frmCsvDownload" id="frmCsvDownload" action="../tmfj70/meisai_ajax_search.asp" method="POST" target="_self" onsubmit="return false">
-    <input type="hidden" id="idCsvDownload_strLogName"                name="strLogName"               >
-    <input type="hidden" id="idCsvDownload_intDisplayCount"                name="intDisplayCount"               >
-    <input type="hidden" id="idCsvDownload_rdoSetteiTanni"                name="rdoSetteiTanni"               >
-    <input type="hidden" id="idCsvDownload_idTenpoSelector"                name="idTenpoSelector"               >
-    <input type="hidden" id="idCsvDownload_idGyotaiSelector"                name="idGyotaiSelector"               >
-    <input type="hidden" id="idCsvDownload_idHacchuBunruiSelector_Gyotai"                name="idHacchuBunruiSelector_Gyotai"               >
-    <input type="hidden" id="idCsvDownload_idHacchuBunruiSelector_Tenpo"                name="idHacchuBunruiSelector_Tenpo"               >
-    <input type="hidden" id="idCsvDownload_idShiiresakiSelector"                name="idShiiresakiSelector"               >
-    <input type="hidden" id="idCsvDownload_idShiiresakiSelector_tenpo"                name="idShiiresakiSelector_tenpo"               >
-    <input type="hidden" id="idCsvDownload_idDaiBunruiSelector"                name="idDaiBunruiSelector"               >
-    <input type="hidden" id="idCsvDownload_idChuBunruiSelector"                name="idChuBunruiSelector"               >
-    <input type="hidden" id="idCsvDownload_rdoToriatukaiShokuzai"                name="rdoToriatukaiShokuzai"               >
-    <input type="hidden" id="idCsvDownload_strCodeFrom"                name="strCodeFrom"               >
-    <input type="hidden" id="idCsvDownload_strCode"                name="strCode"               >
-    <input type="hidden" id="idCsvDownload_strCodeTemp"                name="strCodeTemp"               >
-    <input type="hidden" id="idCsvDownload_strCodeTo"                name="strCodeTo"               >
-    <input type="hidden" id="idCsvDownload_intShiteiMethod"                name="intShiteiMethod"               >
-    <input type="hidden" id="idCsvDownload_strShokuzaiMeisho"                name="strShokuzaiMeisho"               >
-    <input type="hidden" id="idCsvDownload_rdoSettei"                name="rdoSettei"               >
-    <input type="hidden" id="idCsvDownload_selHacchuShienKbn"                name="selHacchuShienKbn"               >
-    <input type="hidden" id="idCsvDownload_selHacchuSuryouPattern"                name="selHacchuSuryouPattern"               >
-    <input type="hidden" id="idCsvDownload_intHacchuTenSuryouPatternCnt"                name="intHacchuTenSuryouPatternCnt"               >
-    <input type="hidden" id="idCsvDownload_idTenpoMeisho"                name="idTenpoMeisho"               >
-    <input type="hidden" id="idCsvDownload_idGyotaiMeisho"                name="idGyotaiMeisho"               >
-    <input type="hidden" id="idCsvDownload_idShiiresakiMeisho"                name="idShiiresakiMeisho"               >
-    <input type="hidden" id="idCsvDownload_idHattyuBunruiMeisho"                name="idHattyuBunruiMeisho"               >
-    <input type="hidden" id="idCsvDownload_idToriatukaiShokuzaiMeisho"                name="idToriatukaiShokuzaiMeisho"               >
-    <input type="hidden" id="idCsvDownload_idDaiBunruiMeisho"                name="idDaiBunruiMeisho"               >
-    <input type="hidden" id="idCsvDownload_idChuBunruiMeisho"                name="idChuBunruiMeisho"               >
-    <input type="hidden" id="idCsvDownload_idHacchutenSuryouPattern"                name="idHacchutenSuryouPattern"               >
-    <input type="hidden" id="idCsvDownload_idHacchuShienFukugouSetteiKubun"                name="idHacchuShienFukugouSetteiKubun"               >
-</form>
+
 <%
 '--------------------------------------------------
 ' メッセージ表示部

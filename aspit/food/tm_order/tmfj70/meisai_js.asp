@@ -116,18 +116,19 @@ $(function(){
 				break;
 		    case "imgDownload":	<%'『ダウンロード』（コマンド） '%>
 			
-                <%'一番上にスクロールさせる '%>
-                $(window).scrollTop(0);
-				
+            <%'一番上にスクロールさせる '%>
+            $(window).scrollTop(0);
+            
 		        <%'入力検索条件を検証する '%>
-				if (!afValidateInput()) {
-				    break;
-				}
-				
+                if (!afValidateInput()) {
+                    break;
+                }
+            
 		        <%'クッキー値保存 '%>
-				apKensakuParameter.saveCookie();
-		        <%'ダウンロード実行 '%>
-				asMeisaiSearch(false);
+                apKensakuParameter.saveCookie();
+            
+		        <%'ダウンロード準備'%>
+                asPrepareDownload();
 		        break;
 
 			case "imgCmdSupport":	<%'『マスタ作成支援』（コマンド） '%>
@@ -479,30 +480,68 @@ function rdoSetteiTanniChange(vObjValue,vObjName){
 		break;
 	}
 }
-
-<%
-'************************************************************************
-'*	JS関数名    : asCsvDownload_CallBack
-'*	機能概要    : CSVダウンロード
-'*	引数        : xCount：件数　xStatus：結果
-'*	備考        : 
-'*  更新履歴    : Rev 22.8.23 新規作成 by 大隈
-'***************************************************f*********************
-%>
-function asCsvDownload_CallBack(xCount, xStatus) {
-    if (Number(xCount) < 0) {
-        alert("ダウンロード処理でエラーが発生しました。");
-        } else if (Number(xCount) == 0) {
-            alert("ダウンロードデータはありませんでした。");
-            } else if (Number(xCount) > "<%= P_CON_CSVOUTPUT_MAXRECORDS %>") {
-                alert("対象が多すぎます。検索条件を追加して下さい。");
-            } else {
-                $("#divMeisai").show();
-                frmCsvDownload.submit();
-            }
-    xDataMap.idParameter = '3';
-            afAjaxWaitHide();
-      }
+    
+<%'
+		'************************************************************************
+		'*  JS関数名    : asPrepareDownload
+		'*  機能概要    : ダウンロード準備(ajax)
+		'*  引数        : 無し
+		'*  備考        : 無し
+		'*  更新履歴    : Rev YY.M.D 新規作成 by----
+		'************************************************************************
+        %>
+        function asPrepareDownload() {
+            <%' 明細Divを非表示 '%>
+            $("#divMeisai").hide();
+            <%' ajaxWait画像を表示 '%>
+            afAjaxWaitShow()
+            <%'パラメータ取得 '%>
+            var xDataMap = apKensakuParameter.getDataMap();
+            asDebugShowMap(xDataMap, "asPrepareDownload")
+            <%' 明細Divをクリア '%>
+            $("#divMeisai").html("");
+            <%' Ajax実行 '%>
+            csAspitLoad({
+                selector   : "#divMeisai"
+                ,name       : "asPrepareDownload"
+                ,url        : "../tmfj70/download_ajax_search.asp"
+                ,data       : xDataMap
+                ,success    : function(responseText, textStatus, jqXHR) { // 正常系処理
+                    switch ($("#hidPrepareDownloadResult").val() - 0) {
+                        case <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>:
+                            <%'明細Divを表示 '%>
+                            $("#divMeisai").show();
+                            break;
+                        case <% cwStr(G_CON_RESULT_CODE_NO_DATA) %>:
+                            <%' データ無し '%>
+                            asShowMessage("<% Response.Write MSG_INF007 %>");
+                            break;
+                        case <% cwStr(G_CON_RESULT_CODE_NG_RETRY_POSSIBLE) %>:
+                            <%' エラー（リトライ可能） '%>
+                            asShowMessage("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG_RETRY_POSSIBLE) %>");
+                            break;
+                        default:
+                            <%' エラー '%>
+                            asShowMessage("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG) %>");
+                            break;
+                    }
+                }
+                ,error      : function (responseText, textStatus, jqXHR) { // Ajaxエラー時処理
+                    <%' ajaxエラー '%>
+                    asShowMessage("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG) %>");
+                    <%If agblnDebugMode Then%>
+                    <%'エラー内容を明細部に表示 '%>
+                    $("#divMeisai").html(responseText);
+                    $("#divMeisai").show();
+                    <%End If%>
+                    }
+                ,complete   : function(responseText, textStatus, jqXHR) { // 共通後処理
+                    <%' 検索条件入力部非表示化・ajaxWait画面非表示化 '%>
+                    asToggleDivKensaku(false);
+                    afAjaxWaitHide();
+                }
+            });
+        }
 
 <%'
 '************************************************************************

@@ -12,7 +12,6 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../../../food/common_t/vbs_multidevice.asp"-->
 <!--#INCLUDE FILE="../tmfj70/const.asp"-->
 <!--#INCLUDE FILE="../tmfj70/meisai_vbs.asp"-->
-<!--#INCLUDE FILE="../tmfj70/meisai_html.asp"-->
 <!--#INCLUDE FILE="../../common_t/vbs_sql_shokuzai.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/vbs_html.asp"-->			<% '共通HTML定義ファイル %>
 <!--#INCLUDE FILE="../../../food/common_t/vbs_vbscript_view.asp"-->	<% 'VBScript標準関数ファイル（HTML用機能） %>
@@ -28,7 +27,6 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.6.10 No.19_007  イートアンド新受発注対応_発注支援（s-898）by 白水
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '*              : Rev 22.7.14  V2A9-410 【保守対応】食材管理設定マスタのタイムアウトエラーについて by 松尾
-'*				: Rev 22.8.26 V2A9-352 食材管理設定マスタへのDL/UL機能の追加 by大隈 
 '************************************************************************
     Dim apstrKitenDay           '基点日
     Dim apTenpoMeisho           '店舗名称
@@ -49,7 +47,7 @@ Response.Charset = "Shift_JIS"
     Dim apintShienKubun_Ikkatu  '発注支援方式 一括設定
     Dim apintTeiryouNyuryokuTanni   '定量入力単位(1:単価単位 2:発注単位)
     Dim apTmpHacchuKubunCode        '発注支援方式判定用
-	Dim apParameter 
+	
 	'--------------------------------------------------------
 	' セッションチェック
 	'--------------------------------------------------------
@@ -71,7 +69,7 @@ Response.Charset = "Shift_JIS"
     apHacchutenSuryouPatternCd 			= apRequestDataMap.GetInt("hidHacchuSuryouPattern",apRequestDataMap.GetInt("selHacchuSuryouPattern",0))
     apHacchuTenSuryouPatternCnt			= apRequestDataMap.GetInt("intHacchuTenSuryouPatternCnt",0)
     apHacchutenSuryouPatternMeisho		= apRequestDataMap.GetStr("idHacchutenSuryouPattern")
-    apParameter                         = apRequestDataMap.GetStr("idParameter")
+    
     apintSetteiTanni			= apRequestDataMap.GetLng("hidSetteiTanni",apRequestDataMap.GetLng("rdoSetteiTanni",P_CON_RDO_SETTEITANNI_TENPO))
     
     If( Cstr(Session("Wk_ComType")) = CON_HONBU )Then
@@ -131,13 +129,7 @@ Response.Charset = "Shift_JIS"
 	'--------------------------------------------------
 	' メイン処理
 	'--------------------------------------------------
-	If     apParameter =1 Then
-        Call asMain_MeisaiSearch()
-    ElseIf apParameter =2 Then
-        Call asMain_MeisaiSearch()
-    ElseIf apParameter =3 Then
-        Call asCsvDownload()
-    End If
+	Call asMain_MeisaiSearch()
 	
 	'--------------------------------------------------
 	' DB接続解除
@@ -148,7 +140,6 @@ Response.Charset = "Shift_JIS"
 	'--------------------------------------------------------
 	' 返却データ作成
 	'--------------------------------------------------------
-    If apParameter =1 Then
     Select Case apintResultCode
     Case G_CON_RESULT_CODE_SUCCESSFUL
 		Call asCreateHtml_MeisaiSearch()
@@ -157,19 +148,6 @@ Response.Charset = "Shift_JIS"
 		Call asCreateHtml_MeisaiSearch_Error()
     End Select
 	Set apRequestDataMap = Nothing
-    END If
-	'--------------------------------------------------------
-	' エラー処理
-	'--------------------------------------------------------
-    If apParameter =3 Then
-    	Response.Clear()
-	If agResult = false Then
-        'ダウンロード可否判定用に件数を戻す
-        Response.Write xListCnt
-    End If
-    End If
-    
-	Response.end
 	
 Sub asMain_MeisaiSearch()
 '************************************************************************
@@ -2407,215 +2385,7 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
 <%
 End Sub
 
-Sub asCsvDownload()
 
-'************************************************************************
-'*  関数名　　: Sub asCsvDownload()
-'*  機能概要　: データ取得処理を実行
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　: 
-'*  更新履歴  : Rev 22.8.22 新規作成 by大隈
-'************************************************************************
-    
-    agResult = false
-    xListCnt = -1
-	
-    '--------------------------------------------------
-    ' 表示データを取得(レコードセット)
-    '--------------------------------------------------
-    If Not afSelectMeisai_Data() Then
-        Exit Sub
-    End If
-
-    '--------------------------------------------------
-    ' 出力件数のチェック
-    '--------------------------------------------------
-    If Cbool(Request("hidExecuteChk")) Then
-        Exit Sub
-    End If
-    If xListCnt=0 Then
-        Exit Sub
-    End If
-    '最大件数オーバー
-    If xListCnt > P_CON_CSVOUTPUT_MAXRECORDS Then
-        Exit Sub
-    End If
-
-    '--------------------------------------------------
-    ' ダウンロードデータを取得
-    '--------------------------------------------------
-    If Not afSet_DownLoadFile() Then Exit Sub
-
-    agResult = True
-End Sub
-%>
-
-<%
-Function afSet_DownLoadFile()
-'************************************************************************
-'*	関数名		: afSet_DownLoadFile 
-'*	機能概要	: ﾀﾞｳﾝﾛｰﾄﾞﾌｧｲﾙの取得
-'*	引数		: 無し
-'*	備考		:
-'*  更新履歴  : Rev 22.8.22 新規作成 by大隈
-'************************************************************************
-    Dim xHed
-    Dim xIdx
-    Dim xCol
-	Dim xBuf
-	Dim xSub
-	xBuf = ""
-	xSub = ""
-
-    afSet_DownLoadFile = false 
-
-    'ﾀﾞｳﾝﾛｰﾄﾞ
-	Response.Expires = 0
-	Response.Buffer = true
-	Response.Clear
-	'HTTPヘッダ
-	Response.AddHeader "Content-Disposition","filename=shokuzaiSetting.csv"
-	Response.AddHeader "Content-Type", "text/csv; charset=x-sjis"
-	Response.ContentType = "application/x-download"
-
-    '--------------------------------------------------
-    ' 出力
-    '--------------------------------------------------
-	'ヘッダ部データ取得
-    xHed = "企業CD,企業名称,業態CD,業態名称,店舗CD,店舗名称,企業食材CD,企業食材名称,規格,発注支援計算方法,発注定量,単価単位,発注入数,単価,発注単位,発注点数量ﾊﾟﾀｰﾝCD,発注点数量ﾊﾟﾀｰﾝ名称,発注点,適正在庫数,発注定量_単価単位"
-  
-    'ヘッダ出力
-    Response.Write xHed
-    Response.Write VbNewLine
-
-    For xCol = 0 To UBound(xListTbl, 2) 
-        xBuf = ""
-        xBuf = xBuf & xListTbl(0, xCol) & ","
-        xBuf = xBuf & xListTbl(1, xCol) & ","
-        xBuf = xBuf & xListTbl(2, xCol) & ","
-        xBuf = xBuf & xListTbl(3, xCol) & ","
-        xBuf = xBuf & xListTbl(4, xCol) & ","
-        xBuf = xBuf & xListTbl(5, xCol) & ","
-        xBuf = xBuf & xListTbl(6, xCol) & ","
-        xBuf = xBuf & xListTbl(7, xCol) & ","
-        xBuf = xBuf & xListTbl(8, xCol) & ","
-        xBuf = xBuf & xListTbl(9, xCol) & ","
-        xBuf = xBuf & xListTbl(10, xCol) & ","
-        xBuf = xBuf & xListTbl(11, xCol) & ","
-        xBuf = xBuf & xListTbl(12, xCol) & ","
-        xBuf = xBuf & xListTbl(13, xCol) & ","
-        xBuf = xBuf & xListTbl(14, xCol) & ","
-        xBuf = xBuf & xListTbl(15, xCol) & ","
-        xBuf = xBuf & xListTbl(16, xCol) & ","
-        xBuf = xBuf & xListTbl(17, xCol) & ","
-        xBuf = xBuf & xListTbl(18, xCol) & ","
-        xBuf = xBuf & xListTbl(19, xCol)
-
-        Response.Write xBuf
-        Response.Write VbNewLine
-    Next
-    
-    Response.flush
-    afSet_DownLoadFile = true 
-     	
-End Function
-%>
-<%
-Function afSelectCsvData()
-'************************************************************************
-'*  関数名      : afSelectCsvData
-'*  機能概要    : DBからCSVダウンロードデータ抽出
-'*  引数        : 無し
-'*  戻り値      : 無し
-'*	備考		: 本関数に修正が発生した場合、以下にも修正が必要になる場合があります。
-'*  更新履歴    : Rev 22.8.26 V2A9-352 食材管理設定マスタへのDL/UL機能の追加 by大隈 
-'************************************************************************
-    Dim xIdx
-    Dim xSql
-    Dim xResultCode
-    Dim xParameterList
-    Set xParameterList = New ParameterList
-    xSql = ""
-xSql = xSql & " SELECT "
-xSql = xSql & "    WM_食材管理設定2014.企業CD, "
-xSql = xSql & "    M_企業.企業名称, "
-xSql = xSql & "    WM_食材管理設定2014.業態CD, "
-xSql = xSql & "    業態名称, "
-xSql = xSql & "    WM_食材管理設定2014.店舗CD, "
-xSql = xSql & "    店舗名称, "
-xSql = xSql & "    企業食材CD, "
-xSql = xSql & "    企業食材名称, "
-xSql = xSql & "    規格, "
-xSql = xSql & "    発注支援計算方法, "
-xSql = xSql & "    発注定量, "
-xSql = xSql & "    単価単位, "
-xSql = xSql & "    発注入数, "
-xSql = xSql & "    単価, "
-xSql = xSql & "    発注単位, "
-xSql = xSql & "    発注点数量ﾊﾟﾀｰﾝCD, "
-xSql = xSql & "    発注点数量ﾊﾟﾀｰﾝ名称, "
-xSql = xSql & "    発注点, "
-xSql = xSql & "    適正在庫数, "
-xSql = xSql & "    発注定量_単価単位 "
-xSql = xSql & " FROM "
-xSql = xSql & "    WM_食材管理設定2014 "
-xSql = xSql & "    INNER JOIN "
-xSql = xSql & "        M_企業 "
-xSql = xSql & "    ON  WM_食材管理設定2014.企業CD = M_企業.企業CD "
-xSql = xSql & "    INNER JOIN "
-xSql = xSql & "        M_業態 "
-xSql = xSql & "    ON  WM_食材管理設定2014.企業CD = M_業態.企業CD "
-xSql = xSql & "    AND WM_食材管理設定2014.業態CD = M_業態.業態CD "
-xSql = xSql & "    INNER JOIN "
-xSql = xSql & "        M_店舗 "
-xSql = xSql & "    ON  WM_食材管理設定2014.企業CD = M_店舗.企業CD "
-xSql = xSql & "　　AND WM_食材管理設定2014.店舗CD = M_店舗.店舗CD "
-xSql = xSql & " WHERE WM_食材管理設定2014.企業CD = ? "
-	Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)  
-
-    Select Case xResultCode
-    Case SQL_SUCCESS
-        afSelectMeisai_SHORI_MODE_HANSEIHIN = True
-    Case SQL_DATA_NONE
-        afSelectMeisai_SHORI_MODE_HANSEIHIN = True
-    Case Else
-        'SQL_NG
-        If cfSystemRetryPossible(xResultCode) Then
-            apintDefault_ErrCd = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-        Else
-            apintDefault_ErrCd = 99
-        End If
-    End Select
-
-    Set xParameterList = Nothing
-
-End Function
-%>
-<%
-Function afConvertVarcharCSV(csv)
-'************************************************************************
-'*  関数名　　: Sub afConvertVarcharCSV()
-'*  機能概要　: CSVをシングルコーテション書式に変換
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　: 
-'*  更新履歴  : Rev 22.8.17 V2A9-352 食材管理設定マスタへのDL/UL機能の追加 by大隈 
-
-'************************************************************************
-    afConvertVarcharCSV = ""
-    Dim xValue
-    xValue = Split(csv,",")
-    Dim i 
-    For i = 0 To UBound(xValue)
-        afConvertVarcharCSV = afConvertVarcharCSV + "'" + xValue(i) + "',"
-    Next 
-    If i <> 0 then
-        afConvertVarcharCSV = Left(afConvertVarcharCSV,Len(afConvertVarcharCSV)-1)
-    End If
-End Function
-%>
-<%
 Function afCalcRowspan(ByVal vIdx)
 '************************************************************************
 '*  関数名      : Sub afCalcRowspan()
