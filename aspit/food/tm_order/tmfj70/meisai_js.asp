@@ -632,9 +632,6 @@ function asMeisaiSearch(vIsSearch) {
 	for (name in xDataMap) {
 	    $("#idCsvDownload_"+name).val(xDataMap[name]);
 	}
-
-	if (vIsSearch){
-
 	    <%' 明細Divをクリア '%>
         $("#divMeisai").html("");
 	    xDataMap.idParameter = '1';
@@ -645,16 +642,9 @@ function asMeisaiSearch(vIsSearch) {
               , xDataMap
               , function(text, status) {asMeisaiSearch_CallBack(text, status);}
             );
-	}else{
-	    xDataMap.idParameter = '2';
-	    $.ajax
- ({
-     url      :  "../tmfj70/meisai_ajax_search.asp"
-  , data     :xDataMap
-  , success  :function(text, status) {asCsvDownload_CallBack(text, status);}
- });
+	
 	}
-    }
+    
 function asMeisaiSearch_CallBack(text, status) {
 	<%' セッション切れチェック '%>
 	if (!csSessionCheck_Ajax(text)) {return;}

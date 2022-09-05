@@ -233,6 +233,8 @@ Const P_CON_FUKUSHASAKI_INSERT = 1
 
 'CSV出力可能最大件数
 Const P_CON_CSVOUTPUT_MAXRECORDS = 60000
+    'レシピダウンロード可否判定チェック用
+Const P_CON_CSVDL_CHECK = true
 
 
 '【処理モード】

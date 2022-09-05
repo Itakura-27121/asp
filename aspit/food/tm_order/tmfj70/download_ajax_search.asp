@@ -6,17 +6,16 @@ Response.Charset = "Shift_JIS"
 ' INCLUDE 
 '************************************************************************
 %>
-
+<!--#INCLUDE FILE="../../../food/common_t/vbs_vbscript_sub.asp"-->
+<!--#INCLUDE FILE="../defaultConnection.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/include_core.asp"-->
 <!--#INCLUDE FILE="../defaultConnection.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/vbs_multidevice.asp"-->
 <!--#INCLUDE FILE="../tmfj70/const.asp"-->
 <!--#INCLUDE FILE="../tmfj70/meisai_vbs.asp"-->
 <!--#INCLUDE FILE="../../common_t/vbs_sql_shokuzai.asp"-->
-<!--#INCLUDE FILE="../../../food/common_t/vbs_html.asp"-->
-<% '共通HTML定義ファイル %>
-<!--#INCLUDE FILE="../../../food/common_t/vbs_vbscript_view.asp"-->
-<% 'VBScript標準関数ファイル（HTML用機能） %>
+<!--#INCLUDE FILE="../../../food/common_t/vbs_html.asp"--><% '共通HTML定義ファイル %>
+<!--#INCLUDE FILE="../../../food/common_t/vbs_vbscript_view.asp"--><% 'VBScript標準関数ファイル（HTML用機能） %>
 <!--#INCLUDE FILE="../../../food/common_t/vbs_vbscript_sub.asp"-->
 <!--#INCLUDE FILE="../../common_t/selectbox_param/common.asp"-->
 <%
@@ -107,6 +106,20 @@ Response.Charset = "Shift_JIS"
 	apstrName			        = apRequestDataMap.GetStr("strShokuzaiMeisho")
 	apintSettei	                = apRequestDataMap.GetInt("rdoSettei", P_CON_RDO_SETTEI_ZENKEN)
 
+        '発注支援複合設定区分が１(ON)かつ店舗単位の場合、業態設定を取得
+	If(apHacchuShienFukugouSetteiKubun = 1 AND apintSetteiTanni = P_CON_RDO_SETTEITANNI_TENPO) Then
+        apintGyotaiSettei	                = apRequestDataMap.GetInt("rdoGyotaiSettei", P_CON_RDO_SETTEI_ZENKEN)
+    End If
+    
+    apintDisplayCount			= apRequestDataMap.GetInt("intDisplayCount", P_CON_MAX_COUNT_DEFAULT)
+	apstrWorkCreateDate			= apRequestDataMap.GetStrNullToDefault("strWorkCreateDate", cfSetDatetime())
+	apintCurrentPage			= apRequestDataMap.GetInt("intCurrentPage", 1)
+	apstrSourceId				= apRequestDataMap.GetStr("strSourceId")
+	apintShienKubun_Ikkatu		= apRequestDataMap.GetInt("intShienKubun_Ikkatu", 9)
+    apintTeiryouNyuryokuTanni	= apRequestDataMap.GetInt("hidTeiryoNyuryokuTanni",apRequestDataMap.GetInt("rdoTeiryoNyuryokuTanni", 0))
+
+	apintResultCode             = G_CON_RESULT_CODE_SUCCESSFUL
+
 	'--------------------------------------------------
 	' DB接続
 	'--------------------------------------------------
@@ -158,29 +171,59 @@ Sub asMain_DownloadSearch()
 		    Exit Sub
 	    End If
     End If
+        '発注支援複合設定区分=1（ON）かつ、設定単位=店舗単位の時
+    If( apHacchuShienFukugouSetteiKubun = 1 AND apintSetteiTanni = P_CON_RDO_SETTEITANNI_TENPO )Then
+        '業態CDを取得
+	    If Not afGetGyotaiCode() Then
+	        Exit Sub
+	    End If
+    End If
+	
+	If apstrSourceId = "" Then
+
+    	'--------------------------------------------------------
+		' 発注点発注方式かつ発注点ﾊﾟﾀｰﾝが1件もない場合、処理を抜ける
+		'--------------------------------------------------------
+		If( apintHacchuShienKbn = P_CON_SEL_HACCHU_SHIEN_HACCHUTEN AND apHacchuTenSuryouPatternCnt <= 0 )Then
+			apintResultCode = P_CON_RESULT_CODE_NO_PATTERN
+			Exit Sub
+		End If
 		
-	'--------------------------------------------------------
-	' ワークテーブル内のデータ事前削除
-	'--------------------------------------------------------
-	If Not afDeleteWork_MeisaiSearch() Then
-		Exit Sub
+		'--------------------------------------------------------
+		' ワークテーブル内のデータ事前削除
+		'--------------------------------------------------------
+		If Not afDeleteWork_MeisaiSearch() Then
+			Exit Sub
+		End If
+		
+		'--------------------------------------------------------
+		' 検索結果を全てワークテーブルに登録
+		'--------------------------------------------------------
+		If Not afInsertWork_MeisaiSearch() Then
+			Exit Sub
+		End If
+	Else		
+		'--------------------------------------------------------
+		' 画面の内容をワークテーブルに反映
+		'--------------------------------------------------------
+		If Not afUpdateWork_Input() Then
+			Exit Sub
+		End If
 	End If
 	
 	'--------------------------------------------------------
-	' 検索結果を全てワークテーブルに登録
+	' M_発注支援基本設定を取得
 	'--------------------------------------------------------
-	If Not afInsertWork_MeisaiSearch() Then
-		Exit Sub
+	If apstrSourceId = "" Then
+	    If Not afGetM_HattyuShienKihonSettei() Then
+		    Exit Sub
+	    End If
+	Else
+        apKijunNissu = apRequestDataMap.GetStr("KijunNissu")
+        apKijunUriageKingaku = apRequestDataMap.GetStr("KijunUriageKingaku")
 	End If
-	    		
+
 	'--------------------------------------------------------
-	' 画面の内容をワークテーブルに反映
-	'--------------------------------------------------------
-	If Not afUpdateWork_Input() Then
-		Exit Sub
-	End If
-	
-    '--------------------------------------------------------
 	' 明細表示用データを取得
 	'--------------------------------------------------------
 	If Not afGetWorkDataList() Then
@@ -190,27 +233,27 @@ Sub asMain_DownloadSearch()
 	If apstrSourceId = "" And aplngDataCount = 0 Then
 		apintResultCode = G_CON_RESULT_CODE_NO_DATA
 	End If
-
+	
     '--------------------------------------------------
     ' 出力件数のチェック
     '--------------------------------------------------
-     If Cbool(Request("hidExecuteChk")) Then
-     Exit Sub
-      End If
-     If xListCnt=0 Then
-     Exit Sub
-     End If
-     '最大件数オーバー
-      If xListCnt > P_CON_CSVOUTPUT_MAXRECORDS Then
-      Exit Sub
-      End If
-
+    If Cbool(Request("hidExecuteChk")) Then
+        Exit Sub
+    End If
+    If xListCnt=0 Then
+        Exit Sub
+    End If
+    '最大件数オーバー
+    If xListCnt > P_CON_CSVOUTPUT_MAXRECORDS Then
+        Exit Sub
+    End If
      '--------------------------------------------------
      ' ダウンロードデータを取得
      '--------------------------------------------------
      If Not afSet_DownLoadFile() Then Exit Sub
           agResult = True
      End Sub
+
 
 Function afGetGyotaiCode()
 '************************************************************************
@@ -240,7 +283,7 @@ Function afGetGyotaiCode()
 	Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0) '企業CD
 	Call xParameterList.AddNumeric(apTenpoCd, 4, 0)		    '店舗CD
 
-	Select Case cfMkArraySearchData_Param(xSql, xParameterList, xlngRecordCnt, xarrRecordTbl, "afGetGyotaiCode(meisai_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
+	Select Case cfMkArraySearchData_Param(xSql, xParameterList, xlngRecordCnt, xarrRecordTbl, "afGetGyotaiCode(download_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
 	Case SQL_NG,SQL_DATA_NONE
 		apintResultCode = G_CON_RESULT_CODE_NG
 		Set xParameterList = Nothing
@@ -284,7 +327,7 @@ Function afGetTenpoMeisho()
 	Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0) '企業CD
 	Call xParameterList.AddNumeric(apTenpoCd, 4, 0)		    '店舗CD
 
-	Select Case cfMkArraySearchData_Param(xSql, xParameterList, xlngRecordCnt, xarrRecordTbl, "afGetTenpoMeisho(meisai_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
+	Select Case cfMkArraySearchData_Param(xSql, xParameterList, xlngRecordCnt, xarrRecordTbl, "afGetTenpoMeisho(download_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
 	Case SQL_NG,SQL_DATA_NONE
 		apintResultCode = G_CON_RESULT_CODE_NG
 		Set xParameterList = Nothing
@@ -299,6 +342,50 @@ Function afGetTenpoMeisho()
 	afGetTenpoMeisho = True
 	
 End Function
+
+Function afIsExistHacchutenPatternCode()
+'************************************************************************
+'*  関数名      : Sub afIsExistHacchutenPatternCode()
+'*  機能概要    : 発注点数量パターン データ取得
+'*  引数        : 無し
+'*  備考        : apHacchuTenSuryouPatternCnt , apHacchuTenSuryouPatternTbl にそれぞれデータ格納
+'*  更新履歴    : Rev 15.1.6 新規作成 by 藤本
+'************************************************************************
+Dim xSql
+Dim xParameterList
+	
+	afGetHacchuTenSuryouPattern = False
+	
+	Set xParameterList = New ParameterList
+	
+	'SQL文
+	xSql = ""
+	xSql = xSql & " SELECT "
+	xSql = xSql & "     企業CD "
+	xSql = xSql & "    ,発注点数量ﾊﾟﾀｰﾝCD "
+	xSql = xSql & "    ,発注点数量ﾊﾟﾀｰﾝ名称 "
+	xSql = xSql & " FROM M_発注点数量パターン "
+	xSql = xSql & " WHERE 企業CD = ? "
+	Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)     '企業CD
+	
+	Select Case cfMkArraySearchData_Param(xSql, xParameterList, apHacchuTenSuryouPatternCnt, apHacchuTenSuryouPatternTbl, "afGetHacchuTenSuryouPattern(meisai_vbs.asp)", apstrLogName, apblnConst_DebugMode)
+	Case SQL_NG
+		apintResultCode = G_CON_RESULT_CODE_NG
+		Set xParameterList = Nothing
+		Exit Function
+	Case SQL_DATA_NONE
+		apintResultCode = G_CON_RESULT_CODE_NO_DATA
+		Set xParameterList = Nothing
+		Exit Function
+	Case Else
+		'SQL_SUCCESS
+	End Select
+
+    Set xParameterList = Nothing
+    
+	afGetHacchuTenSuryouPattern = True
+End Function
+
 Function afDeleteWork_MeisaiSearch()
 '************************************************************************
 '*  関数名      : Function afDeleteWork_MeisaiSearch
@@ -926,7 +1013,7 @@ Function afInsertWork_MeisaiSearch()
 		Server.ScriptTimeout=600
 		xParameterList.CommandTimeout = 600
 	End If
-	If Not cfExecSql_Param(xSql, xParameterList, xRcdCount, "afInsertWork_MeisaiSearch(meisai_ajax_search.asp)", apstrLogName, apblnConst_DebugMode) Then
+	If Not cfExecSql_Param(xSql, xParameterList, xRcdCount, "afInsertWork_MeisaiSearch(download_ajax_search.asp)", apstrLogName, apblnConst_DebugMode) Then
 		apintResultCode = G_CON_RESULT_CODE_NG
 		Set xParameterList = Nothing
 		Exit Function
@@ -954,7 +1041,7 @@ Function afUpdateWork_Input()
 	afUpdateWork_Input = False
 	
 	xlngRecordCnt = apRequestDataMap.GetLng("lngRecordCnt", 0)
-	Call csOutputLogDebug("afUpdateWork_Input(meisai_ajax_search.asp)", err.Description & ":xlngRecordCnt=" & xlngRecordCnt, apblnConst_DebugMode)
+	Call csOutputLogDebug("afUpdateWork_Input(download_ajax_search.asp)", err.Description & ":xlngRecordCnt=" & xlngRecordCnt, apblnConst_DebugMode)
 	If xlngRecordCnt > 0 Then
 		For xIdx = 0 To xlngRecordCnt - 1
 			If Not afUpdateWork_Input_Sub(xIdx) Then
@@ -1094,7 +1181,7 @@ Function afUpdateWork_Input_Sub(ByVal vIdx)
 	xSql = xSql & " AND [発注点数量ﾊﾟﾀｰﾝCD] = ?"
 	Call xParameterList.AddNumeric(xstrPatternCd, 4 , 0)		'発注点数量ﾊﾟﾀｰﾝCD, numeric(4 , 0)
 	'UPDATE実行
-	If Not cfExecSql_Param(xSql, xParameterList, xRcdCount, "afUpdateWork_Input_Sub(meisai_ajax_search.asp)", apstrLogName, apblnConst_DebugMode) Then
+	If Not cfExecSql_Param(xSql, xParameterList, xRcdCount, "afUpdateWork_Input_Sub(downlord_ajax_search.asp)", apstrLogName, apblnConst_DebugMode) Then
 		apintResultCode = G_CON_RESULT_CODE_NG
 		Set xParameterList = Nothing
 		Exit Function
@@ -1105,6 +1192,128 @@ Function afUpdateWork_Input_Sub(ByVal vIdx)
 	afUpdateWork_Input_Sub = True
 	
 End Function
+
+Function afUpdateWork_Input_ShienKubun_Ikkatu()
+'************************************************************************
+'*  関数名      : Function afUpdateWork_Input_ShienKubun_Ikkatu
+'*  機能概要    : 一括反映ボタン押下時の一括セレクト値の反映
+'*  引数        : 
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 15.1.6 新規作成  by 藤本
+'*              : Rev 19.6.10 No.19_007  イートアンド新受発注対応_発注支援（s-898）by 白水
+'************************************************************************
+	Dim xParameterList
+	Dim xSql
+	Dim xRcdCount
+	
+	afUpdateWork_Input_ShienKubun_Ikkatu = False
+  	
+	
+	Set xParameterList = New ParameterList
+	
+	'SQL文
+	xSql = ""
+	xSql = xSql & "UPDATE [WM_食材管理設定2014] SET"
+	xSql = xSql & " [発注支援計算方法] = ? "
+	Call xParameterList.AddNumeric(apintShienKubun_Ikkatu, 1, 0)	            '発注支援計算方法, numeric(1, 0)
+
+	If( apintShienKubun_Ikkatu = P_CON_SHIEN_KUBUN_TEKISEI_HACCHUTEN_NASHI )Then
+		xSql = xSql & " , [適正在庫数] = [発注点] " 
+	End If
+
+    If( apHacchuShienFukugouSetteiKubun = 1 AND apintSetteiTanni = P_CON_RDO_SETTEITANNI_TENPO )Then
+        xSql = xSql & "   , [明細変更ﾌﾗｸﾞ] = CASE WHEN [店舗CD] <> 0 THEN 1 ELSE 0 END "
+    End If
+	xSql = xSql & " WHERE [SESSIONID] = ?"
+	xSql = xSql & " AND [作成日時] = ?"
+	Call xParameterList.AddVarchar(Session.SessionID, 20)	'SESSIONID, varchar(20)
+	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)	'作成日時, varchar(19)
+	'UPDATE実行
+	If Not cfExecSql_Param(xSql, xParameterList, xRcdCount, "afUpdateWork_RowNumber(download_ajax_search.asp)", apstrLogName, apblnConst_DebugMode) Then
+		apintResultCode = G_CON_RESULT_CODE_NG
+		Set xParameterList = Nothing
+		Exit Function
+	End If
+	xParameterList.Clear()
+	
+	afUpdateWork_Input_ShienKubun_Ikkatu = True
+	
+End Function
+
+
+Function afGetM_HattyuShienKihonSettei()
+'************************************************************************
+'*  関数名      : Function afGetM_HattyuShienKihonSettei
+'*  機能概要    : M_発注支援基本設定を取得
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 15.1.6 新規作成  by 藤本
+'************************************************************************
+	Dim xSql
+	Dim xParameterList
+	Dim xlngRecordCnt			'表示レコード件数
+	Dim xarrRecordTbl()			'表示レコード配列
+
+	afGetM_HattyuShienKihonSettei = False
+	
+	Set xParameterList = New ParameterList
+	'SQL文
+    xSql = ""
+    xSql = xSql & "SELECT "
+    xSql = xSql & "      TOP 1 *  "
+    xSql = xSql & "FROM ( "
+    xSql = xSql & "        SELECT "
+    xSql = xSql & "              M_発注支援基本設定.基準日数 "
+    xSql = xSql & "            , M_発注支援基本設定.基準売上金額 "
+    xSql = xSql & "            , 0 AS 優先順位  "
+    xSql = xSql & "        FROM M_発注支援基本設定  "
+    xSql = xSql & "        WHERE "
+    xSql = xSql & "            M_発注支援基本設定.企業CD = ? "
+	xSql = xSql & "            AND M_発注支援基本設定.店舗CD = ? "
+	Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0) '企業CD
+	Call xParameterList.AddNumeric(apTenpoCd, 4, 0)		    '店舗CD
+    xSql = xSql & "        UNION ALL  "
+    xSql = xSql & "        SELECT "
+    xSql = xSql & "              M_発注支援基本設定.基準日数 "
+    xSql = xSql & "            , M_発注支援基本設定.基準売上金額 "
+    xSql = xSql & "            , 1 AS 優先順位  "
+    xSql = xSql & "        FROM M_発注支援基本設定  "
+    xSql = xSql & "        WHERE "
+    xSql = xSql & "            M_発注支援基本設定.企業CD = ? "
+	Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)		'企業CD, numeric(8, 0)
+	xSql = xSql & "            AND M_発注支援基本設定.店舗CD = 0 "
+    xSql = xSql & "        UNION ALL  "
+    xSql = xSql & "        SELECT "
+    If apintHacchuShienKbn = P_CON_SEL_HACCHU_SHIEN_SYUKAN Then
+        xSql = xSql & "              7 "
+    Else
+        xSql = xSql & "              1 "
+    End If
+    xSql = xSql & "            , NULL "
+    xSql = xSql & "            , 2 AS 優先順位 "
+    xSql = xSql & "    ) AS TEMP  "
+    xSql = xSql & "ORDER BY "
+    xSql = xSql & "    優先順位 "
+
+	Select Case cfMkArraySearchData_Param(xSql, xParameterList, xlngRecordCnt, xarrRecordTbl, "afGetM_HattyuShienKihonSettei(download_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
+	Case SQL_NG,SQL_DATA_NONE
+		apintResultCode = G_CON_RESULT_CODE_NG
+		Set xParameterList = Nothing
+		Exit Function
+	Case Else
+		'SQL_SUCCESS
+        apKijunNissu = xarrRecordTbl(0, 0)
+        apKijunUriageKingaku = xarrRecordTbl(1, 0)
+	End Select
+	
+	Set xParameterList = Nothing
+	
+	afGetM_HattyuShienKihonSettei = True
+	
+End Function
+
 Function afGetWorkDataList()
 '************************************************************************
 '*  関数名      : Function afGetWorkDataList
@@ -1141,7 +1350,7 @@ Function afGetWorkDataList()
 	Call xParameterList.AddVarchar(Session.SessionID, 20)	'SESSIONID, varchar(20)
 	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)	'作成日時, varchar(19)
 	
-	Select Case cfGetSearchData_Param(xSql, xParameterList, xTemp, "afGetWorkDataList(meisai_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
+	Select Case cfGetSearchData_Param(xSql, xParameterList, xTemp, "afGetWorkDataList(download_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
 	Case SQL_NG, SQL_DATA_NONE
 		apintResultCode = G_CON_RESULT_CODE_NG
 		Set xParameterList = Nothing
@@ -1198,7 +1407,7 @@ Function afGetWorkDataList()
 	Call xParameterList.AddNumeric(xlngRecordFrom, 6, 0)	'行番号, numeric(6, 0)
 	Call xParameterList.AddNumeric(xlngRecordTo, 6, 0)		'行番号, numeric(6, 0)
 	
-	Select Case cfMkArraySearchData_Param(xSql, xParameterList, aplngRecordCnt, aparrRecordTbl, "afGetWorkDataList(meisai_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
+	Select Case cfMkArraySearchData_Param(xSql, xParameterList, aplngRecordCnt, aparrRecordTbl, "afGetWorkDataList(download_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
 	Case SQL_NG
 		apintResultCode = G_CON_RESULT_CODE_NG
 		Set xParameterList = Nothing
@@ -1214,6 +1423,83 @@ Function afGetWorkDataList()
 	
 End Function
 
+Function afFormatDecimal(ByVal vcurRate, ByVal vintDec)
+'************************************************************************
+'*  関数名      : Function afFormatDecimal()
+'*  機能概要    : 小数桁数指定のフォーマット処理
+'*  引数        : ByVal vcurRate : 率
+'*              : ByVal vintDec  : 小数部桁数
+'*  戻り値      : 率のフォーマット済み文字列
+'*  備考        : 
+'*  更新履歴    : Rev 15.1.6 新規作成  by 藤本
+'************************************************************************
+    If IsNull(vcurRate) or (vcurRate = "") Then
+        afFormatDecimal = ""
+    Else
+        afFormatDecimal = FormatNumber(vcurRate, vintDec, -1, 0, 0)
+    End If
+	
+End Function
+
+Function afGetSqlGyosyaOrKigyoForTenpo(ByVal vstrGyosyaVal, ByVal vstrKigyoVal)
+'************************************************************************
+'*  関数名      : Function afGetSqlGyosyaOrKigyoForTenpo()
+'*  機能概要    : 条件により業者食材情報もしくは企業食材情報を
+'*                取得するSQLを作成(店舗設定用)
+'*  引数        : ByVal vstrGyosyaVal : 業者食材情報の項目名
+'*              : ByVal vstrKigyoVal  : 企業食材情報の項目名
+'*  戻り値      : SQL文字列
+'*  備考        : 
+'*  更新履歴    : Rev 15.3.20 新規作成  by 福岡
+'************************************************************************
+    Dim xSql
+    
+    xSql = ""
+    xSql = xSql & " CASE WHEN [WK_食材一覧].[配送部門CD] = 0 THEN "
+    xSql = xSql & "     CASE WHEN [WK_食材一覧].[配送区分] = 0 THEN "
+    xSql = xSql & "     " & vstrGyosyaVal
+    xSql = xSql & "     ELSE "
+    xSql = xSql & "         CASE WHEN ISNULL([M_配送店舗設定].[配送部門CD], 0) = 0 THEN "
+    xSql = xSql & "         " & vstrGyosyaVal
+    xSql = xSql & "         ELSE "
+    xSql = xSql & "         " & vstrKigyoVal
+    xSql = xSql & "         END "
+    xSql = xSql & "     END "
+    xSql = xSql & " ELSE "
+    xSql = xSql & "     CASE WHEN [WK_食材一覧].[配送部門CD] = [WK_食材一覧].[店舗CD] THEN "
+    xSql = xSql & "     " & vstrGyosyaVal
+    xSql = xSql & "     ELSE "
+    xSql = xSql & "     " & vstrKigyoVal
+    xSql = xSql & "     END "
+    xSql = xSql & " END "
+
+    afGetSqlGyosyaOrKigyoForTenpo = xSql
+
+End Function
+
+Function afGetSqlGyosyaOrKigyoForGyotai(ByVal vstrGyosyaVal, ByVal vstrKigyoVal)
+'************************************************************************
+'*  関数名      : Function afGetSqlGyosyaOrKigyoForGyotai()
+'*  機能概要    : 条件により業者食材情報もしくは企業食材情報を
+'*                取得するSQLを作成(業態設定用)
+'*  引数        : ByVal vstrGyosyaVal : 業者食材情報の項目名
+'*              : ByVal vstrKigyoVal  : 企業食材情報の項目名
+'*  戻り値      : SQL文字列
+'*  備考        : 
+'*  更新履歴    : Rev 15.3.20 新規作成  by 福岡
+'************************************************************************
+    Dim xSql
+    
+    xSql = ""
+    xSql = xSql & " CASE WHEN [WK_食材一覧].[配送区分] = 0 THEN "
+    xSql = xSql & " " & vstrGyosyaVal
+    xSql = xSql & " ELSE "
+    xSql = xSql & " " & vstrKigyoVal
+    xSql = xSql & " END "
+
+    afGetSqlGyosyaOrKigyoForGyotai = xSql
+
+End Function
 
 Function afSet_DownLoadFile()
 '************************************************************************
@@ -1282,6 +1568,27 @@ Function afSet_DownLoadFile()
     Response.flush
     afSet_DownLoadFile = true 
      	
+End Function
+
+Function afConvertVarcharCSV(csv)
+'************************************************************************
+'*  関数名　　: Sub afConvertVarcharCSV()
+'*  機能概要　: CSVをシングルコーテション書式に変換
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　: 
+'*  更新履歴  : Rev 17.5.25 新規作成 by ishikawa
+'************************************************************************
+    afConvertVarcharCSV = ""
+    Dim xValue
+    xValue = Split(csv,",")
+    Dim i 
+    For i = 0 To UBound(xValue)
+        afConvertVarcharCSV = afConvertVarcharCSV + "'" + xValue(i) + "',"
+    Next 
+    If i <> 0 then
+        afConvertVarcharCSV = Left(afConvertVarcharCSV,Len(afConvertVarcharCSV)-1)
+    End If
 End Function
 
 Sub asCreateHtml_PrepareDownload()
