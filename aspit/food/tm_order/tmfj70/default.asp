@@ -101,9 +101,8 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../tmfj70/pattern_html.asp"-->
 <!--#INCLUDE FILE="../tmfj70/pattern_js.asp"-->
 <!--#INCLUDE FILE="../tmfj70/pattern_vbs.asp"-->
-
 <!--#INCLUDE FILE="../tmfj70/downloadData_vbs.asp"-->
-
+<!--#INCLUDE FILE="../tmfj70/downloadHistory_vbs.asp"-->
 <!--#INCLUDE FILE="../../../food/tg/common/calender/tg_calender_js.asp"-->
 
 
