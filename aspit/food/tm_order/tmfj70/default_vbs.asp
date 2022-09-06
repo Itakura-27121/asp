@@ -32,6 +32,7 @@ Sub asInitialize_Default()
 '*  引数        : 無し
 '*  備考        : tmfi50をもとに新規作成 (tmfj70が標準。tmfi50はアメイズ専用)
 '*  更新履歴    : Rev 15.1.6 新規作成  by 藤本
+'*              :  Rev 22.8.16 V2A9-352 食材管理設定マスタへのDL/UL機能の追加 by 大隈
 '************************************************************************
 	
 	
@@ -70,12 +71,14 @@ Sub asInitialize_Default()
 	If cfConnectDatabase Then
 		'表示タイトル設定
 		Select Case apintDefault_ShoriMode
-			Case P_CON_SHORI_MODE_MEISAI,P_CON_SHORI_MODE_FUKUSHA_COMPLETE,P_CON_SHORI_MODE_JISSEKI_COMPLETE
+			Case P_CON_SHORI_MODE_MEISAI,P_CON_SHORI_MODE_FUKUSHA_COMPLETE,P_CON_SHORI_MODE_JISSEKI_COMPLETE,P_CON_SHORI_MODE_DOWNLOAD_DATA
 				apstrTitle = "食材管理設定マスタ"
 			Case P_CON_SHORI_MODE_SUPPORT
 				apstrTitle = "食材管理設定マスタ(マスタ作成支援)"
 			Case P_CON_SHORI_MODE_PATTERN_NAME
 				apstrTitle = "発注点数量パターン設定"
+            Case P_CON_SHORI_MODE_DOWNLOAD_HISTORY
+                apstrTitle = "アップロード履歴"
 		End Select
 		apstrSubTitle = cfGetSubTitle(P_CON_SUB_TITLE_ID, P_CON_SUB_TITLE_NO, apstrLogName, apblnConst_DebugMode)
 		
@@ -89,7 +92,12 @@ Sub asInitialize_Default()
 				asInitialize_Support()
 			Case P_CON_SHORI_MODE_PATTERN_NAME
 				asInitialize_Pattern()
-
+            Case P_CON_SHORI_MODE_DOWNLOAD_HISTORY
+                'アップロード履歴ファイルのダウンロード処理を実行(※ダウンロード成功時はこのまま結果返却まで終了する)
+                asExecute_DownloadHistory()        
+            Case P_CON_SHORI_MODE_DOWNLOAD_DATA
+                'ダウンロードの準備データを実際にダウンロード実行(※ダウンロード成功時はこのまま結果返却まで終了する)
+                asExecute_DownloadData()
 			
 			'※処理モードが増えた場合はCase句を増やしてください
 			'※処理モードが減った場合はCase句を減らしてください
@@ -151,5 +159,39 @@ Function afGetKessanDayGatsudoFlg(ByRef rintKessanDay, ByRef rintGatsudoFlg)
 	End Select
 	Set xParameterList = Nothing
 	
+End Function
+
+Function afGetMessage(ByVal vErrorCode)
+'************************************************************************
+'*  関数名      : Function afGetMessage
+'*  機能概要    : エラーメッセージを取得
+'*  引数        : ByVal vErrorCode : エラーコード(IN)
+'*  戻り値      : エラーメッセージ
+'*  備考        :
+'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'************************************************************************
+    Dim xMessage
+    
+    Select Case vErrorCode
+    Case G_CON_RESULT_CODE_SUCCESSFUL
+        xMessage = ""
+    Case G_CON_RESULT_CODE_NO_DATA
+        xMessage = "アップロード履歴はありません。"
+    Case P_CON_RESULT_CODE_KIGYO_MASTER_NONE
+        '"企業マスタが登録されていません。"
+        xMessage = Replace(MSG_INF005, "{0}", "企業")
+    Case P_CON_RESULT_CODE_TENPO_MASTER_NONE
+        '"店舗マスタが登録されていません。"
+        xMessage = Replace(MSG_INF005, "{0}", "店舗")
+    Case G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        '"現在アクセスが集中しているか、処理に時間がかかっている可能性があります。<br>大変申し訳ありませんが、 しばらく時間をあけてから再度実行してください。<br>※検索条件がある場合は項目を絞り込んでから再度実行してください。"
+        xMessage = MSG_ERR001
+    Case Else
+        '"内部的なエラーが発生しているため<br>データベースサーバーに接続できません。<br>大変申し訳ありませんが、しばらく時間をあけて頂くか<br>ヘルプデスク（0120-453-016）までご連絡ください。"
+        xMessage = MSG_ERR057
+    End Select
+    
+    afGetMessage = xMessage
+    
 End Function
 %>

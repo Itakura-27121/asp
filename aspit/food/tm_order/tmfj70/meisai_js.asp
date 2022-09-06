@@ -13,6 +13,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*              : Rev 18.4.17 No.18_011  棚卸数の原価への反映と食材管理マスタの改修(s-833)  by 矢俣
 '*              : Rev 19.6.10 No.19_007  イートアンド新受発注対応_発注支援（s-898）by 白水
 '*              : Rev 22.7.14  V2A9-410 【保守対応】食材管理設定マスタのタイムアウトエラーについて by 松尾
+'*				: Rev 22.8.17 V2A9-352 食材管理設定マスタへのDL/UL機能の追加 by大隈 
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -67,7 +68,24 @@ var apUpdateDateFrom;
 var apUpdateDateTo;
 var apSetteiTanni;
 
-$(function(){
+    $(function(){
+        <%
+        '---------------------------------------------------'
+        ' パラメータ用変数初期化処理                        '
+        ' （使い方はjs_common.jsを参照）                    '
+        '---------------------------------------------------'
+        %>
+        <%'ParameterObj取得'%>
+        apKensakuParameter = cfCreateParameterObj("frmKensaku");
+        apKensakuParameter.addCookieDef("lngDisplayCount");
+        apMeisaiParameter = cfCreateParameterObj();
+        <%'DateObj取得'%>
+        apUpdateDateFrom = cfCreateDateObj("dateUpdateDateFrom", "更新日付(From)");
+        apUpdateDateFrom.minYear = "<% cwStr(P_CON_MIN_YEAR) %>";
+        apUpdateDateFrom.maxYear = "<% cwStr(P_CON_MAX_YEAR) %>";
+        apUpdateDateTo = cfCreateDateObj("dateUpdateDateTo", "更新日付(To)");
+        apUpdateDateTo.minYear = "<% cwStr(P_CON_MIN_YEAR) %>";
+        apUpdateDateTo.maxYear = "<% cwStr(P_CON_MAX_YEAR) %>";
     //ログオンユーザによって設定単位を設定する
     if($("input[name=hidSessionCheck_wkComType]").val() == "<%=CON_TENPO%>"){
         apSetteiTanni = "<% = P_CON_RDO_SETTEITANNI_TENPO %>";
@@ -111,8 +129,24 @@ $(function(){
 				<%'クッキー値保存 '%>
 				apKensakuParameter.saveCookie();
 				<%'検索実行 '%>
-				asMeisaiSearch();
+				asMeisaiSearch(true);
 				break;
+		    case "imgDownload":	<%'『ダウンロード』（コマンド） '%>
+			
+            <%'一番上にスクロールさせる '%>
+            $(window).scrollTop(0);
+            
+		        <%'入力検索条件を検証する '%>
+                if (!afValidateInput()) {
+                    break;
+                }
+            
+		        <%'クッキー値保存 '%>
+                apKensakuParameter.saveCookie();
+            
+		        <%'ダウンロード準備'%>
+                asPrepareDownload();
+		        break;
 
 			case "imgCmdSupport":	<%'『マスタ作成支援』（コマンド） '%>
 			    <%'処理モードをセット '%>
@@ -153,6 +187,22 @@ $(function(){
 					asInitialize(true);
 				}
 				break;
+		    case "imgCmdUpload": <%' 『アップロード』（コマンド）'%>
+                <%'一番上にスクロールさせる '%>
+                $(window).scrollTop(0);
+            
+		        <%'アップロードレイヤ表示'%>
+                asOpenPopupUploadLayer();
+		        break;
+			
+		    case "imgCmdUploadHistory": <%' 『アップロード履歴』（コマンド）'%>
+		        <%'一番上にスクロールさせる '%>
+                $(window).scrollTop(0);
+            
+		        <%'アップロード履歴レイヤ表示'%>
+                asOpenPopupUploadHistoryLayer();
+		        break;
+
 		}
 		
 		<%'全画像ボタンのDisabled解除 '%>
@@ -223,6 +273,9 @@ function asInitialize(vResetFlg) {
 		<%'コマンドボタンの表示制御 '%>
 		$("img[name=imgCmdSearch]").show();
 		$("img[name=imgCmdSupport]").show();
+		$("img[name=imgCmdUploadHistory]").show();
+		$("img[name=imgCmdUpload]").show();
+		$("img[name=imgDownload]").show();
 
 		<%'コマンド部の横幅調整 '%>
 		csSetCommandWidth();
@@ -454,6 +507,182 @@ function rdoSetteiTanniChange(vObjValue,vObjName){
 }
 
 
+<%'
+'************************************************************************
+'*  JS関数名    : asChangePrototypeCodeShiteiMethod
+'*  機能概要    : コード・指定方法の変更時処理
+'*  引数        : 無し
+'*  備考        : 無し
+'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'************************************************************************
+%>
+        function asChangePrototypeCodeShiteiMethod() {
+            var xPrototypeCodeShiteiMethod = $("#idPrototypeCodeShiteiMethod input[name=lngPrototypeCodeShiteiMethod]:checked").val();
+            switch (xPrototypeCodeShiteiMethod) {
+                case "<% cwStr(G_CON_SHITEI_METHOD_VALUE) %>":
+                case "<% cwStr(G_CON_SHITEI_METHOD_PREFIX_SEARCH) %>":
+                    //値指定 or 前方一致
+                    $("#strPrototypeCodeFrom").prop("disabled", false).removeClass("txtDisabled");
+                    $("#strPrototypeCodeTo").prop("disabled", true).addClass("txtDisabled");
+                    $("#strPrototypeCode").prop("disabled", true).addClass("txtDisabled");
+                    $("#idPrototypeCodeTextArea").hide();
+                    $("#idPrototypeCodeText").show();
+                    break;
+                case "<% cwStr(G_CON_SHITEI_METHOD_MULTIPLE) %>":
+                    //複数指定
+                    $("#strPrototypeCodeFrom").prop("disabled", true).addClass("txtDisabled");
+                    $("#strPrototypeCodeTo").prop("disabled", true).addClass("txtDisabled");
+                    $("#strPrototypeCode").prop("disabled", false).removeClass("txtDisabled");
+                    $("#idPrototypeCodeText").hide();
+                    $("#idPrototypeCodeTextArea").show();
+                    break;
+                case "<% cwStr(G_CON_SHITEI_METHOD_RANGE) %>":
+                    //範囲指定
+                    $("#strPrototypeCodeFrom").prop("disabled", false).removeClass("txtDisabled");
+                    $("#strPrototypeCodeTo").prop("disabled", false).removeClass("txtDisabled");
+                    $("#strPrototypeCode").prop("disabled", true).addClass("txtDisabled");
+                    $("#idPrototypeCodeTextArea").hide();
+                    $("#idPrototypeCodeText").show();
+                    break;
+            }
+        }
+<%'
+'************************************************************************
+'*  JS関数名    : asPrepareDownload
+'*  機能概要    : ダウンロード準備(ajax)
+'*  引数        : 無し
+'*  備考        : 無し
+'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'************************************************************************
+        %>
+        function asPrepareDownload() {
+            <%' 明細Divを非表示 '%>
+            $("#divMeisai").hide();
+            <%' ajaxWait画像を表示 '%>
+            afAjaxWaitShow()
+            <%'パラメータ取得 '%>
+            var xDataMap = apKensakuParameter.getDataMap();
+            asDebugShowMap(xDataMap, "asPrepareDownload")
+            <%' 明細Divをクリア '%>
+            $("#divMeisai").html("");
+            <%' Ajax実行 '%>
+            csAspitLoad({
+                selector   : "#divMeisai"
+                ,name       : "asPrepareDownload"
+                ,url        : "../tmfj70/download_ajax_search.asp"
+                ,data       : xDataMap
+                ,success    : function(responseText, textStatus, jqXHR) { // 正常系処理
+                    switch ($("#hidPrepareDownloadResult").val() - 0) {
+                        case <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>:
+                            <%'明細Divを表示 '%>
+                            $("#divMeisai").show();
+                            frmDownloadData.submit();
+                            break;
+                        case <% cwStr(G_CON_RESULT_CODE_NO_DATA) %>:
+                            <%' データ無し '%>
+                            asShowMessage("<% Response.Write MSG_INF007 %>");
+                            break;
+                        case <% cwStr(G_CON_RESULT_CODE_NG_RETRY_POSSIBLE) %>:
+                            <%' エラー（リトライ可能） '%>
+                            asShowMessage("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG_RETRY_POSSIBLE) %>");
+                            break;
+                        default:
+                            <%' エラー '%>
+                            asShowMessage("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG) %>");
+                            break;
+                    }
+                }
+                ,error      : function (responseText, textStatus, jqXHR) { // Ajaxエラー時処理
+                    <%' ajaxエラー '%>
+                    asShowMessage("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG) %>");
+                    <%If agblnDebugMode Then%>
+                    <%'エラー内容を明細部に表示 '%>
+                    $("#divMeisai").html(responseText);
+                    $("#divMeisai").show();
+                    <%End If%>
+                    }
+                ,complete   : function(responseText, textStatus, jqXHR) { // 共通後処理
+                    <%' 検索条件入力部非表示化・ajaxWait画面非表示化 '%>
+                    asToggleDivKensaku(false);
+                    afAjaxWaitHide();
+                }
+            });
+        }
+<%'
+'************************************************************************
+'*  JS関数名    : asOpenPopupUploadLayer
+'*  機能概要    : アップロードレイヤ表示(ajax)
+'*  引数        : 無し
+'*  備考        : 無し
+'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'************************************************************************
+%>
+        function asOpenPopupUploadLayer() {
+            <%'レイヤを非表示化'%>
+            $("#divUploadLayer").hide();
+            $("#divUploadHistoryLayer").hide();
+            <%' 明細Divをクリア '%>
+            $("#divMeisai").html("");
+            <%' フォームの設定 '%>
+            document.uploadFrame.location = "kensakuIFrame.asp?strLogName=<% cwStr(apstrLogName) %>";
+            <%' レイヤーを表示 '%>
+            afShowLayer("divUploadLayer");
+        }
+
+<%'
+'************************************************************************
+'*  JS関数名    : asOpenPopupUploadHistoryLayer
+'*  機能概要    : アップロード履歴レイヤ表示(ajax)
+'*  引数        : vstrShoriId : 処理ID
+'*  備考        : 無し
+'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'************************************************************************
+        %>
+        function asOpenPopupUploadHistoryLayer(vstrShoriId) {
+            var xstrShoriId = vstrShoriId ? vstrShoriId : "0";
+            <%'レイヤを非表示化'%>
+            $("#divUploadLayer").hide();
+            $("#divUploadHistoryLayer").hide();
+            <%' ajaxWait画像を表示 '%>
+            afAjaxWaitShow()
+            <%'パラメータ取得 '%>
+            var xDataMap = {
+                strLogName : "<% cwStr(apstrLogName) %>"
+                ,strShoriId : vstrShoriId
+            }
+            <%' 明細Divをクリア '%>
+            $("#divMeisai").html("");
+            <%' Ajax実行 '%>
+            csAspitLoad({
+                selector   : "#idUploadHistoryLayerMeisai"
+                ,name       : "asOpenPopupUploadHistoryLayer"
+                ,url        : "../tmfj70/kensakuLoad_uploadHistoryLayer.asp"
+                ,data       : xDataMap
+                ,success    : function(responseText, textStatus, jqXHR) { // 正常系処理
+                    <%' レイヤーを表示 '%>
+                    afShowLayer("divUploadHistoryLayer");
+                    var xReloadShoriId = $("#hidUploadHistoryLayer_ReloadShoriId").val();
+                    if (xReloadShoriId != "0") {
+                        <%' 5秒後にリロード '%>
+                        setTimeout(function(){asOpenPopupUploadHistoryLayer(xReloadShoriId);}, 5000);
+                    }
+                }
+                ,error      : function(responseText, textStatus, jqXHR) { // Ajaxエラー時処理
+                    <%' ajaxエラー '%>
+                    afShowMessage("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG) %>");
+                    <%If agblnDebugMode Then%>
+                    <%'エラー内容を明細部に表示 '%>
+                    $("#divMeisai").html(responseText);
+                    $("#divMeisai").show();
+                    <%End If%>
+                    }
+                ,complete   : function(responseText, textStatus, jqXHR) { // 共通後処理
+                    <%' ajaxWait画面非表示化 '%>
+                    afAjaxWaitHide();
+                }
+            });
+
+        }
 
 <%'
 '************************************************************************
@@ -512,7 +741,7 @@ function selHacchuShienKbnChange(vObjValue){
 '*              : Rev 19.6.10 No.19_007  イートアンド新受発注対応_発注支援（s-898）by 白水
 '************************************************************************
 %>
-function asMeisaiSearch() {
+function asMeisaiSearch(vIsSearch) {
 
 	<%' 明細Div・コマンドボタンを非表示 '%>
 	$("#divMeisai").hide();
@@ -541,18 +770,22 @@ function asMeisaiSearch() {
 	<%'パラメータ取得 '%>
 	var xDataMap = apKensakuParameter.getDataMap();
 	asDebugShowMap(xDataMap, "asMeisaiSearch")
-	
-	<%' 明細Divをクリア '%>
-	$("#divMeisai").html("");
-	
-	<%' Ajax実行 '%>
-	$.ajaxSetup({timeout:<%= cfIIf(aplngLogonKigyoCd = 73440271, 600000, P_CON_AJAX_TIMEOUT)%>, type:"POST"});
+	for (name in xDataMap) {
+	    $("#idCsvDownload_"+name).val(xDataMap[name]);
+	}
+	    <%' 明細Divをクリア '%>
+        $("#divMeisai").html("");
+	    xDataMap.idParameter = '1';
+	    <%' Ajax実行 '%>
+        $.ajaxSetup({timeout:<%= cfIIf(aplngLogonKigyoCd = 73440271, 600000, P_CON_AJAX_TIMEOUT)%>, type:"POST"});
 	$("#divMeisai").load
-		(  "../tmfj70/meisai_ajax_search.asp"
-		  , xDataMap
-		  , function(text, status) {asMeisaiSearch_CallBack(text, status);}
-		);
-}
+            (  "../tmfj70/meisai_ajax_search.asp"
+              , xDataMap
+              , function(text, status) {asMeisaiSearch_CallBack(text, status);}
+            );
+	
+	}
+    
 function asMeisaiSearch_CallBack(text, status) {
 	<%' セッション切れチェック '%>
 	if (!csSessionCheck_Ajax(text)) {return;}

@@ -13,6 +13,7 @@ Sub asCreateHtml_Meisai()
 '*              : Rev 18.4.17 No.18_011  棚卸数の原価への反映と食材管理マスタの改修(s-833)  by 矢俣
 '*              : Rev 19.6.10 No.19_007  イートアンド新受発注対応_発注支援（s-898）by 白水
 '*              : Rev 22.7.20 V2A9-411 食材管理設定マスタ仕入先表示改修 by 大隈
+'*				: Rev 22.8.17 V2A9-352 食材管理設定マスタへのDL/UL機能の追加 by大隈 
 '************************************************************************
 	Dim xIdx
 %>
@@ -22,11 +23,7 @@ Sub asCreateHtml_Meisai()
 ' 検索条件入力部
 '--------------------------------------------------
 %>
-<%
-'--------------------------------------------------
-' 検索条件入力部
-'--------------------------------------------------
-%>
+
 
 <form id="frmKensaku" name="frmKensaku">
 <div id="divKensaku" class="divKensakuFrame" style="height:auto; width:750px">
@@ -382,7 +379,6 @@ Sub asCreateHtml_Meisai()
 </div>
 </form>
 
-
 <%
 '--------------------------------------------------
 ' メッセージ表示部
@@ -397,7 +393,6 @@ Call asCreateHtml_Common_Message
 %>
 <div id="divMeisai" style="height:auto;">
 </div>
-
 
 <%
 '--------------------------------------------------
@@ -420,7 +415,57 @@ Call csCreateShiiresakiSearchLayerHtml_Param(False)
 Call csCreateDaiBunruiSearchLayerHtml_Param(False)
 '中分類検索レイヤー用
 Call csCreateChuBunruiSearchLayerHtml_Param(False)
+' アップロードレイヤ・アップロード履歴レイヤ
+Call asCreateHtml_KensakuUploadLayer()
+Call asCreateHtml_KensakuUploadHistoryLayer()
 %>
+
+<%
+End Sub
+
+Sub asCreateHtml_KensakuUploadLayer()
+'************************************************************************
+'*  関数名      : Sub asCreateHtml_KensakuUploadLayer()
+'*  機能概要    : アップロードレイヤのHTMLを出力する
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'************************************************************************
+%>
+<div id="divUploadLayer" class="PopupWrapper">
+    <img src="<% cwStr(G_CON_IMG_BTN_CLOSE_LAYER) %>" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+    <div class="divTitleBox1">
+        <div class="divTitleBox2">
+            <div class="divTitleBox3">アップロード</div>
+        </div>
+    </div>
+    <div id="idUploadLayerMeisai" style="margin-top: 10px;">
+        <iframe name="uploadFrame" scrolling="no" frameborder="0" width="100%" height="70px" marginheight="0" marginwidth="0" framespacing="0"></iframe>
+    </div>
+</div>
+
+<%
+End Sub
+
+Sub asCreateHtml_KensakuUploadHistoryLayer()
+'************************************************************************
+'*  関数名      : Sub asCreateHtml_KensakuUploadHistoryLayer()
+'*  機能概要    : アップロード履歴レイヤのHTMLを出力する
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'************************************************************************
+%>
+<div id="divUploadHistoryLayer" class="PopupWrapper">
+    <img src="<% cwStr(G_CON_IMG_BTN_CLOSE_LAYER) %>" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+    <div class="divTitleBox1">
+        <div class="divTitleBox2">
+            <div class="divTitleBox3">アップロード履歴</div>
+        </div>
+    </div>
+    <div id="idUploadHistoryLayerMeisai" style="margin-top: 10px;">
+    </div>
+</div>
 
 <%
 End Sub

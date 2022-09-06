@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 15.1.6 新規作成  by 藤本
 '*              : Rev 18.4.17 No.18_011  棚卸数の原価への反映と食材管理マスタの改修(s-833)  by 矢俣
 '*              : Rev 19.6.10 No.19_007  イートアンド新受発注対応_発注支援（s-898）by 白水
+'*              :  Rev 22.8.16 V2A9-352 食材管理設定マスタへのDL/UL機能の追加 by 大隈
 '************************************************************************
 
 '【デバッグモードフラグ】
@@ -84,6 +85,8 @@ Const P_CON_SHORI_MODE_SUPPORT	        = 2	'マスタ作成支援
 Const P_CON_SHORI_MODE_FUKUSHA_COMPLETE = 3	'複写更新完了
 Const P_CON_SHORI_MODE_JISSEKI_COMPLETE = 4	'実績更新完了
 Const P_CON_SHORI_MODE_PATTERN_NAME     = 5	'ﾊﾟﾀｰﾝ名称設定
+Const P_CON_SHORI_MODE_DOWNLOAD_HISTORY = 7    'アップロード履歴ファイルのダウンロード処理
+Const P_CON_SHORI_MODE_DOWNLOAD_DATA    = 8    'ダウンロードの準備データを実際にダウンロードする処理
 
 '【更新】
 Const P_CON_UPDATE_PHASE_CHECK	 = 1	'チェック
@@ -230,5 +233,20 @@ Const P_CON_CHECKBOX_ALL_NOCHECK = 2  '全選択解除
 ' 【複写実行時のDelete-Insertの判断で使用するﾌﾗｸﾞ】
 Const P_CON_FUKUSHAMOTO_DELETE = 0
 Const P_CON_FUKUSHASAKI_INSERT = 1
+
+'CSV出力可能最大件数
+Const P_CON_CSVOUTPUT_MAXRECORDS = 60000
+    'ダウンロード可否判定チェック用
+Const P_CON_CSVDL_CHECK = true
+Dim apstrShoriId
+Dim apHistoryDBResult           'アップロード履歴表示用のDBResult
+Dim apstrSystemCss
+Dim apstrProgramCss
+Dim apPostedData
+Dim apstrExecuteTime
+Dim aplngLogonTenpoCd
+'【結果コード】
+Const P_CON_RESULT_CODE_KIGYO_MASTER_NONE           = 101       '企業マスタが登録されていません。
+Const P_CON_RESULT_CODE_TENPO_MASTER_NONE           = 102       '店舗マスタが登録されていません。
 
 %>
