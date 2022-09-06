@@ -3051,6 +3051,11 @@ End If%>
 
 	<%If Cstr(apintInputControl) = 1 Then%>
 		//数値入力用オブジェクト呼び出し用idを削除
+		$("#divMeisai").find('input[type="text"]').each(function(){
+			$(this).attr("readonly","readonly");
+			$(this).css("border","none");
+			$(this).css("background-color","transparent");
+		});
 		$("#divMeisai").find('.numberArea').each(function(){
 			$(this).removeAttr('id');
 			$(this).css("border","none");
