@@ -36,7 +36,6 @@ Sub asCreateHtml_Default()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 15.1.6 新規作成  by 藤本
-'*              : Rev 22.8.17 V2A9-352 食材管理設定マスタへのDL/UL機能の追加 by大隈
 '************************************************************************
 Dim xDivHeaderWidth
 Dim xDivCommandClass
@@ -128,32 +127,6 @@ Call csCommonDivHtmlSecond()
 </div>
 <img id="imgAjaxWait" src="<%= G_CON_IMG_ICON_AJAX_WAIT%>">
 <div id="idAjaxWaitBlock">&nbsp;</div>
-
-
-<%'アップロードレイヤー%>
-<div id="idUploadFrame" class="PopupWrapper divFrameClass divUploadLayer" style="width:600px">
-	<div id="idUploadLayerTitle">
-		<img src="<% = G_CON_IMG_BTN_CLOSE_LAYER %>" alt="閉じる" class="PopupCloser img_right img_button"/>
-		<div class="divTitleBox1">
-			<div class="divTitleBox2">
-				<div class="divTitleBox3">アップロード</div>
-			</div>
-		</div>
-	</div>
-	<div id="idUploadLayer" style="padding:20 0 0 0;">
-	</div>
-</div>
-
-<%'アップロード履歴レイヤー%>
-<div id="idUploadHistoryFrame" class="PopupWrapper divFrameClass" style="width:850px">
-	<div id="idUploadHistoryLayerTitle" class="common_search_div_title">
-		<div class="common_search_divArrow" style="float: left;">&gt;&gt;</div>
-		<div style="float: left;">アップロード履歴</div>
-		<img src="<% = G_CON_IMG_BTN_CLOSE_LAYER %>" id="imgULDLSubClose" alt="閉じる" class="PopupCloser img_right img_button" />
-	</div>
-	<div id="idUploadHistoryLayer" style="padding:10 20 20 20;">
-	</div>
-</div>
 
 <%
 '--------------------------------------------------

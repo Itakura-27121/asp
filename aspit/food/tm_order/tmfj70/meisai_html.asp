@@ -23,11 +23,7 @@ Sub asCreateHtml_Meisai()
 ' 検索条件入力部
 '--------------------------------------------------
 %>
-<%
-'--------------------------------------------------
-' 検索条件入力部
-'--------------------------------------------------
-%>
+
 
 <form id="frmKensaku" name="frmKensaku">
 <div id="divKensaku" class="divKensakuFrame" style="height:auto; width:750px">
@@ -398,30 +394,6 @@ Call asCreateHtml_Common_Message
 <div id="divMeisai" style="height:auto;">
 </div>
 
-
-<div id="divUploadLayer" class="PopupWrapper">
-    <img src="<% cwStr(G_CON_IMG_BTN_CLOSE_LAYER) %>" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
-    <div class="divTitleBox1">
-        <div class="divTitleBox2">
-            <div class="divTitleBox3">アップロード</div>
-        </div>
-    </div>
-    <div id="idUploadLayerMeisai" style="margin-top: 10px;">
-        <iframe name="uploadFrame" scrolling="no" frameborder="0" width="100%" height="70px" marginheight="0" marginwidth="0" framespacing="0"></iframe>
-    </div>
-</div>
-
-<div id="divUploadHistoryLayer" class="PopupWrapper">
-    <img src="<% cwStr(G_CON_IMG_BTN_CLOSE_LAYER) %>" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
-    <div class="divTitleBox1">
-        <div class="divTitleBox2">
-            <div class="divTitleBox3">アップロード履歴</div>
-        </div>
-    </div>
-    <div id="idUploadHistoryLayerMeisai" style="margin-top: 10px;">
-    </div>
-</div>
-
 <%
 '--------------------------------------------------
 ' レイヤー
@@ -460,14 +432,14 @@ Sub asCreateHtml_KensakuUploadLayer()
 '*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
 '************************************************************************
 %>
-<div id="div1" class="PopupWrapper">
+<div id="divUploadLayer" class="PopupWrapper">
     <img src="<% cwStr(G_CON_IMG_BTN_CLOSE_LAYER) %>" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
     <div class="divTitleBox1">
         <div class="divTitleBox2">
             <div class="divTitleBox3">アップロード</div>
         </div>
     </div>
-    <div id="Div2" style="margin-top: 10px;">
+    <div id="idUploadLayerMeisai" style="margin-top: 100px;">
         <iframe name="uploadFrame" scrolling="no" frameborder="0" width="100%" height="70px" marginheight="0" marginwidth="0" framespacing="0"></iframe>
     </div>
 </div>
@@ -484,18 +456,17 @@ Sub asCreateHtml_KensakuUploadHistoryLayer()
 '*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
 '************************************************************************
 %>
-<div id="div3" class="PopupWrapper">
+<div id="divUploadHistoryLayer" class="PopupWrapper">
     <img src="<% cwStr(G_CON_IMG_BTN_CLOSE_LAYER) %>" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
     <div class="divTitleBox1">
         <div class="divTitleBox2">
             <div class="divTitleBox3">アップロード履歴</div>
         </div>
     </div>
-    <div id="Div4" style="margin-top: 10px;">
+    <div id="idUploadHistoryLayerMeisai" style="margin-top: 10px;">
     </div>
 </div>
 
 <%
 End Sub
-%>
 %>

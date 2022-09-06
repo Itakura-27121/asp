@@ -203,6 +203,4 @@ function asShowMessage(vMessage) {
 	End If
 	
 End Sub
-
-
 %>

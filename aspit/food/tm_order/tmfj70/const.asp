@@ -239,6 +239,8 @@ Const P_CON_CSVOUTPUT_MAXRECORDS = 60000
 Const P_CON_CSVDL_CHECK = true
 Dim apstrShoriId
 Dim apHistoryDBResult           'アップロード履歴表示用のDBResult
+Dim apstrSystemCss
+Dim apstrProgramCss
 '【結果コード】
 Const P_CON_RESULT_CODE_KIGYO_MASTER_NONE           = 101       '企業マスタが登録されていません。
 Const P_CON_RESULT_CODE_TENPO_MASTER_NONE           = 102       '店舗マスタが登録されていません。
