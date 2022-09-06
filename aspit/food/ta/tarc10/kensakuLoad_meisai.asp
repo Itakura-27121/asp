@@ -897,6 +897,7 @@ Sub asCreateHtml_MeisaiSearch_TableHeader(ByVal vIdx)
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 17.2.22 No.16_083 TECPOS 客層別売上集信対応 新規作成 by 吉村み
+'              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
 '************************************************************************************
     Dim xLabel  '項目のラベル    
     xLabel = "客　　　　層"    
@@ -930,11 +931,6 @@ Sub asCreateHtml_MeisaiSearch_TableHeader(ByVal vIdx)
             xDispPageLink = "display:block;"
         End If
     End Select
-
-    '※タブレットのとき「▲ページ先頭へ戻る」は非表示
-    If cfEqDeviceType(G_CON_DEVICE_TABLET) Then
-        xDispPageLink = "display:none;"
-    End If
 %>
 <table style="width:940px;margin-top:10px;">
 	<tr>
