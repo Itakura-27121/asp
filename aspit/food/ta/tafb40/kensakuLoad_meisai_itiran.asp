@@ -17,6 +17,7 @@ Response.Clear()
 '*              : Rev 19.2.1   No.17_088 勤怠大改修PJ_2次（s-682） 勤怠2018対応 by 吉村
 '*              : Rev 19.3.29  No.18_057 BeBloom要望対応(s-900) テーブルヘッダ固定 by 吉村
 '*              : Rev 22.4.4  No.355 【保守対応】営業コメント照会で表示店舗がおかしい不具合(help-7651) by 松尾
+'*              : Rev 22.7.7  No.301_ios15-ipados15対応  スクロール時に列サイズがずれる不具合 by 村山
 '************************************************************************
 Dim xTenpoArray
     
@@ -1290,16 +1291,17 @@ Sub asCreateHtml_MeisaiSearch_Result()
 '*  備考        : 
 '*  更新履歴    : Rev 15.1.19 新規作成 by 江崎
 '*              : Rev 19.3.29  No.18_057 BeBloom要望対応(s-900) テーブルヘッダ固定 by 吉村
+'*              : Rev 22.7.7  No.301_ios15-ipados15対応  スクロール時に列サイズがずれる不具合 by 村山
 '************************************************************************
     Dim xIdx
     Dim xStyle
     Dim xFixedHead
     
     If apintSearchCondition = P_CON_SEARCH_CONDITION_URIAGE Then
-        xStyle = "width:1200px"
+        xStyle = "width:990px"
         xFixedHead = "rows: 3; cols: 2; body-header-id:commandContainer; box-shadow:0 0 0 0;"
     Else
-        xStyle = "width:1000px"
+        xStyle = "width:680px"
         xFixedHead = "rows: 3; cols: 1; body-header-id:commandContainer; box-shadow:0 0 0 0;"
     End If
 %>
