@@ -170,7 +170,7 @@ function asConsoleLog(vMessage) {
 '*  機能概要    : 指定メッセージを表示する
 '*  引数        : vMessage : 指定メッセージ
 '*  備考        : ajaxWait画像を非表示に
-'*  更新履歴    : ----------
+'*  更新履歴    : Rev 22.8.16 新規追加 by 大隈
 '************************************************************************
 */
 function asShowMessage(vMessage) {

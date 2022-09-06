@@ -11,6 +11,9 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../tmfj70/default_vbs.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/include_core.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/vbs_multidevice.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/vbs_vbscript_view.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/vbs_html.asp"-->
+<!--#INCLUDE FILE="../../common_t/selectbox_param/common.asp"-->
 <!--#INCLUDE FILE="../defaultConnection.asp"-->
 
 <%
@@ -216,7 +219,8 @@ Function afInsertLogTable(ByVal vstrFileName, ByRef rstrShoriId)
     Dim xSql
     Dim xParameterList
     Dim xDBResult
-    
+    Dim apTenpoCd 
+    apTenpoCd = cfGetTenpoCd_Param(G_CON_FC_MODE_NORMAL, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, aplngLogonKigyoCd, aplngSelTenpoCd, apblnConst_DebugMode)
     afInsertLogTable = False
     
     Set xParameterList = New ParameterList
@@ -226,16 +230,25 @@ Function afInsertLogTable(ByVal vstrFileName, ByRef rstrShoriId)
     xSql = xSql & "([実行日時]"
     xSql = xSql & ",[ProgramId]"
     xSql = xSql & ",[実行ﾕｰｻﾞID]"
+    xSql = xSql & ",[ログオン利用者区分]"
+    xSql = xSql & ",[作業ユーザ企業CD]"
+    xSql = xSql & ",[作業ユーザ店舗CD]"
     xSql = xSql & ",[処理ｽﾃｰﾀｽ]"
-    xSql = xSql & ",[処理対象ﾌｧｲﾙ名]"
+    xSql = xSql & ",[ファイル名]"
     xSql = xSql & ")"
     xSql = xSql & " VALUES"
     xSql = xSql & "(?"
     Call xParameterList.AddVarchar(apstrExecuteTime, 19)            '実行日時:Varchar(19)
     xSql = xSql & ",?"
-    Call xParameterList.AddVarchar(apstrLogName, 6)            'ProgramId:Varchar(19)
+    Call xParameterList.AddVarchar(Trim(Session(apstrLogName)), 6)            'ProgramId:Varchar(19)
     xSql = xSql & ",?"
     Call xParameterList.AddVarchar(apstrLogonUserId, 8)             '実行ﾕｰｻﾞID:Varchar(8)
+    xSql = xSql & ",?"
+    Call xParameterList.AddNumeric(apstrComType, 4, 0)
+    xSql = xSql & ",?"
+    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)
+    xSql = xSql & ",?"
+    Call xParameterList.AddNumeric(apTenpoCd, 4, 0)
     xSql = xSql & ",?"
     Call xParameterList.AddNumeric(0, 3, 0)                         '処理ｽﾃｰﾀｽ:Numeric(3, 0)
     xSql = xSql & ",?"
@@ -292,7 +305,7 @@ Function afExecuteBatch(ByVal vstrFilePath, ByVal vstrShoriId)
     
     'Dummy.exe (指定ﾌｧｲﾙﾊﾟｽ) (処理ID) (SessionID)
     xExe = ""
-    xExe = xExe & SERVER_EXEPATH & "\prototype.exe"
+    xExe = xExe & SERVER_EXEPATH & "\BATCH\TMPJ70\TMPJ70.exe"
     xExe = xExe & " """ & vstrFilePath & """"
     xExe = xExe & " """ & vstrShoriId & """"
     xExe = xExe & " """ & Session.SessionID & """"

@@ -60,8 +60,8 @@ Sub asCreateHtml_Upload()
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<link rel="StyleSheet" type="text/css" href="<% cwStr(apstrSystemCss) %>">
-<link rel="StyleSheet" type="text/css" href="<% cwStr(apstrProgramCss) %>">
+<link rel="StyleSheet" type="text/css" href="<%= TM_CSS %>">
+<link rel="StyleSheet" type="text/css" href="../tmfj70/program.css?20150130a">
 <!--[if lte IE 9]>
 <link rel="StyleSheet" type="text/css" href="<% cwStr(COMMON_LTE_IE9_CSS) %>">
 <![endif]-->

@@ -439,7 +439,7 @@ Sub asCreateHtml_KensakuUploadLayer()
             <div class="divTitleBox3">アップロード</div>
         </div>
     </div>
-    <div id="idUploadLayerMeisai" style="margin-top: 100px;">
+    <div id="idUploadLayerMeisai" style="margin-top: 10px;">
         <iframe name="uploadFrame" scrolling="no" frameborder="0" width="100%" height="70px" marginheight="0" marginwidth="0" framespacing="0"></iframe>
     </div>
 </div>

@@ -11,7 +11,10 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../tmfj70/default_vbs.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/include_core.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/vbs_multidevice.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/vbs_vbscript_view.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/vbs_html.asp"-->
 <!--#INCLUDE FILE="../defaultConnection.asp"-->
+
 <%
 Response.Clear()
 '************************************************************************
@@ -73,21 +76,22 @@ Sub asAjaxMain()
     apstrLogName				= apRequestDataMap.GetStr("strLogName")
     'SQL文
     xSql = ""
-    xSql = xSql & "SELECT TOP 100"
-    xSql = xSql & " [処理ID]"           '0
-    xSql = xSql & ",[実行日時]"         '1
-    xSql = xSql & ",[実行ユーザID]"       '2
-    xSql = xSql & ",[処理ｽﾃｰﾀｽ]"        '3
-    xSql = xSql & ",[対象件数]"         '4
-    xSql = xSql & ",[処理件数]"         '5
-    xSql = xSql & ",[ｴﾗｰ件数]"          '6
-    xSql = xSql & ",[ファイル名]"   '7
-    xSql = xSql & ",[バックアップファイルパス]"   '8
-    xSql = xSql & ",ISNULL([エラーファイルパス], '') AS ｴﾗｰﾌｧｲﾙ名"   '1
-    xSql = xSql & " FROM [L_ｱｯﾌﾟﾛｰﾄﾞﾛｸﾞF] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [ProgramId] = ?"
-    xSql = xSql & " ORDER BY [実行日時] DESC"
-    Call xParameterList.AddVarchar(Trim(Session(apstrLogName)), 6) 
+    xSql = xSql & "SELECT TOP 100 "
+    xSql = xSql & "[処理ID] "
+    xSql = xSql & ",[実行日時] "
+    xSql = xSql & ",[実行ユーザID] "
+    xSql = xSql & ",[処理ｽﾃｰﾀｽ] "
+    xSql = xSql & ",[対象件数] "
+    xSql = xSql & ",[処理件数]"  
+    xSql = xSql & ",[ｴﾗｰ件数] "
+    xSql = xSql & ",[ファイル名] "
+    xSql = xSql & ",[バックアップファイルパス] "
+    xSql = xSql & ",ISNULL([エラーファイルパス], '') AS ｴﾗｰﾌｧｲﾙ名 "
+    xSql = xSql & "FROM L_ｱｯﾌﾟﾛｰﾄﾞﾛｸﾞF WITH(NOLOCK) "
+    xSql = xSql & "WHERE [ProgramId] = ? "
+    Call xParameterList.AddVarchar(Trim(Session(apstrLogName)), 6)
+    xSql = xSql & "ORDER BY [実行日時] DESC "
+
     
     Set apHistoryDBResult = cfSelectArrayData(xSql, xParameterList, "asAjaxMain(kensakuLoad_uploadHistoryLayer.asp)")
     Select Case apHistoryDBResult.Code
@@ -197,14 +201,13 @@ Sub asCreateHtml_UploadHistory_TableField(ByVal vIdx)
     Const IDX_SHORI_ID          = 0
     Const IDX_EXECUTE_DATETIME  = 1
     Const IDX_EXECUTE_USERID    = 2
-    Const IDX_COM_CD            = 3
-    Const IDX_SHORI_STATUS      = 4
-    Const IDX_TARGET_COUNT      = 5
-    Const IDX_EXECUTE_COUNT     = 6
-    Const IDX_ERROR_COUNT       = 7
-    Const IDX_TARGET_FILE_NAME  = 8
-    Const IDX_BACKUP_FILE_NAME  = 9
-    Const IDX_ERROR_FILE_NAME   = 10
+    Const IDX_SHORI_STATUS      = 3
+    Const IDX_TARGET_COUNT      = 4
+    Const IDX_EXECUTE_COUNT     = 5
+    Const IDX_ERROR_COUNT       = 6
+    Const IDX_TARGET_FILE_NAME  = 7
+    Const IDX_BACKUP_FILE_NAME  = 8
+    Const IDX_ERROR_FILE_NAME   = 9
     Dim xShoriId
     Dim xlngStatus
     Dim xExistBackup
