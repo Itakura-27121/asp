@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 17.2.22 default.asp -->
+<!-- Rev 22.7.7 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************************
@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 「時間別客層売上」・初期アクセスファイル(通常ログイン)
 '*  備考        : 
 '*  更新履歴    : Rev 17.2.22 No.16_083 TECPOS 客層別売上集信対応 新規作成 by 吉村み
+'              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
 '************************************************************************************
 %>
 <!--#INCLUDE FILE="../tarc10/include_default.asp"-->
