@@ -399,6 +399,29 @@ Call asCreateHtml_Common_Message
 </div>
 
 
+<div id="divUploadLayer" class="PopupWrapper">
+    <img src="<% cwStr(G_CON_IMG_BTN_CLOSE_LAYER) %>" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+    <div class="divTitleBox1">
+        <div class="divTitleBox2">
+            <div class="divTitleBox3">アップロード</div>
+        </div>
+    </div>
+    <div id="idUploadLayerMeisai" style="margin-top: 10px;">
+        <iframe name="uploadFrame" scrolling="no" frameborder="0" width="100%" height="70px" marginheight="0" marginwidth="0" framespacing="0"></iframe>
+    </div>
+</div>
+
+<div id="divUploadHistoryLayer" class="PopupWrapper">
+    <img src="<% cwStr(G_CON_IMG_BTN_CLOSE_LAYER) %>" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+    <div class="divTitleBox1">
+        <div class="divTitleBox2">
+            <div class="divTitleBox3">アップロード履歴</div>
+        </div>
+    </div>
+    <div id="idUploadHistoryLayerMeisai" style="margin-top: 10px;">
+    </div>
+</div>
+
 <%
 '--------------------------------------------------
 ' レイヤー
@@ -420,8 +443,59 @@ Call csCreateShiiresakiSearchLayerHtml_Param(False)
 Call csCreateDaiBunruiSearchLayerHtml_Param(False)
 '中分類検索レイヤー用
 Call csCreateChuBunruiSearchLayerHtml_Param(False)
+' アップロードレイヤ・アップロード履歴レイヤ
+Call asCreateHtml_KensakuUploadLayer()
+Call asCreateHtml_KensakuUploadHistoryLayer()
 %>
 
 <%
 End Sub
+
+Sub asCreateHtml_KensakuUploadLayer()
+'************************************************************************
+'*  関数名      : Sub asCreateHtml_KensakuUploadLayer()
+'*  機能概要    : アップロードレイヤのHTMLを出力する
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'************************************************************************
+%>
+<div id="div1" class="PopupWrapper">
+    <img src="<% cwStr(G_CON_IMG_BTN_CLOSE_LAYER) %>" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+    <div class="divTitleBox1">
+        <div class="divTitleBox2">
+            <div class="divTitleBox3">アップロード</div>
+        </div>
+    </div>
+    <div id="Div2" style="margin-top: 10px;">
+        <iframe name="uploadFrame" scrolling="no" frameborder="0" width="100%" height="70px" marginheight="0" marginwidth="0" framespacing="0"></iframe>
+    </div>
+</div>
+
+<%
+End Sub
+
+Sub asCreateHtml_KensakuUploadHistoryLayer()
+'************************************************************************
+'*  関数名      : Sub asCreateHtml_KensakuUploadHistoryLayer()
+'*  機能概要    : アップロード履歴レイヤのHTMLを出力する
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'************************************************************************
+%>
+<div id="div3" class="PopupWrapper">
+    <img src="<% cwStr(G_CON_IMG_BTN_CLOSE_LAYER) %>" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+    <div class="divTitleBox1">
+        <div class="divTitleBox2">
+            <div class="divTitleBox3">アップロード履歴</div>
+        </div>
+    </div>
+    <div id="Div4" style="margin-top: 10px;">
+    </div>
+</div>
+
+<%
+End Sub
+%>
 %>

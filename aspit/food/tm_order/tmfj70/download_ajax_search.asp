@@ -6,10 +6,8 @@ Response.Charset = "Shift_JIS"
 ' INCLUDE 
 '************************************************************************
 %>
-<!--#INCLUDE FILE="../../../food/common_t/vbs_vbscript_sub.asp"-->
 <!--#INCLUDE FILE="../defaultConnection.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/include_core.asp"-->
-<!--#INCLUDE FILE="../defaultConnection.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/vbs_multidevice.asp"-->
 <!--#INCLUDE FILE="../tmfj70/const.asp"-->
 <!--#INCLUDE FILE="../tmfj70/meisai_vbs.asp"-->
@@ -44,8 +42,6 @@ Response.Charset = "Shift_JIS"
     Dim apintShienKubun_Ikkatu  '発注支援方式 一括設定
     Dim apintTeiryouNyuryokuTanni   '定量入力単位(1:単価単位 2:発注単位)
     Dim apTmpHacchuKubunCode        '発注支援方式判定用
-	Dim agResult			    '処理結果(True:正常 False:異常)
-
     Dim searchResult
     Dim xListCnt
     Dim xListTbl()
@@ -106,7 +102,7 @@ Response.Charset = "Shift_JIS"
 	apstrName			        = apRequestDataMap.GetStr("strShokuzaiMeisho")
 	apintSettei	                = apRequestDataMap.GetInt("rdoSettei", P_CON_RDO_SETTEI_ZENKEN)
 
-        '発注支援複合設定区分が１(ON)かつ店舗単位の場合、業態設定を取得
+    '発注支援複合設定区分が１(ON)かつ店舗単位の場合、業態設定を取得
 	If(apHacchuShienFukugouSetteiKubun = 1 AND apintSetteiTanni = P_CON_RDO_SETTEITANNI_TENPO) Then
         apintGyotaiSettei	                = apRequestDataMap.GetInt("rdoGyotaiSettei", P_CON_RDO_SETTEI_ZENKEN)
     End If
@@ -119,6 +115,7 @@ Response.Charset = "Shift_JIS"
     apintTeiryouNyuryokuTanni	= apRequestDataMap.GetInt("hidTeiryoNyuryokuTanni",apRequestDataMap.GetInt("rdoTeiryoNyuryokuTanni", 0))
 
 	apintResultCode             = G_CON_RESULT_CODE_SUCCESSFUL
+
 
 	'--------------------------------------------------
 	' DB接続
@@ -136,29 +133,29 @@ Response.Charset = "Shift_JIS"
 	' DB接続解除
 	'--------------------------------------------------
 	Call cfCloseDatabase
-
+	
+	
 	'--------------------------------------------------------
-	' エラー処理
+	' 返却データ作成
 	'--------------------------------------------------------
-	Response.Clear()
-	If agResult = false Then
-        'ダウンロード可否判定用に件数を戻す
-        Response.Write xListCnt
-    End If
-    
-	Response.end
-
+    Select Case apintResultCode
+    Case G_CON_RESULT_CODE_SUCCESSFUL
+		Call asCreateHtml_PrepareDownload()
+    Case Else
+	    Response.Clear()
+		Call asCreateHtml_PrepareDownload_Error()
+    End Select
+	Set apRequestDataMap = Nothing
+	
 Sub asMain_DownloadSearch()
 '************************************************************************
 '*  関数名      : Sub asMain_DownloadSearch()
 '*  機能概要    : メイン処理
 '*  引数        : 無し
 '*  備考        : 
-'*  更新履歴    : Rev 22.9.2 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
 '************************************************************************
-	agResult = false
-    xListCnt = -1
-    
+	
     If Cstr(Session("Wk_ComType")) = CON_HONBU Then
         '選択店舗表示順から店舗CDを取得する
         apTenpoCd = cfGetTenpoCd_Param(G_CON_FC_MODE_NORMAL, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, aplngLogonKigyoCd, aplngSelTenpoCd, apblnConst_DebugMode)
@@ -171,7 +168,8 @@ Sub asMain_DownloadSearch()
 		    Exit Sub
 	    End If
     End If
-        '発注支援複合設定区分=1（ON）かつ、設定単位=店舗単位の時
+
+    '発注支援複合設定区分=1（ON）かつ、設定単位=店舗単位の時
     If( apHacchuShienFukugouSetteiKubun = 1 AND apintSetteiTanni = P_CON_RDO_SETTEITANNI_TENPO )Then
         '業態CDを取得
 	    If Not afGetGyotaiCode() Then
@@ -180,8 +178,7 @@ Sub asMain_DownloadSearch()
     End If
 	
 	If apstrSourceId = "" Then
-
-    	'--------------------------------------------------------
+		'--------------------------------------------------------
 		' 発注点発注方式かつ発注点ﾊﾟﾀｰﾝが1件もない場合、処理を抜ける
 		'--------------------------------------------------------
 		If( apintHacchuShienKbn = P_CON_SEL_HACCHU_SHIEN_HACCHUTEN AND apHacchuTenSuryouPatternCnt <= 0 )Then
@@ -234,26 +231,7 @@ Sub asMain_DownloadSearch()
 		apintResultCode = G_CON_RESULT_CODE_NO_DATA
 	End If
 	
-    '--------------------------------------------------
-    ' 出力件数のチェック
-    '--------------------------------------------------
-    If Cbool(Request("hidExecuteChk")) Then
-        Exit Sub
-    End If
-    If xListCnt=0 Then
-        Exit Sub
-    End If
-    '最大件数オーバー
-    If xListCnt > P_CON_CSVOUTPUT_MAXRECORDS Then
-        Exit Sub
-    End If
-     '--------------------------------------------------
-     ' ダウンロードデータを取得
-     '--------------------------------------------------
-     If Not afSet_DownLoadFile() Then Exit Sub
-          agResult = True
-     End Sub
-
+End Sub
 
 Function afGetGyotaiCode()
 '************************************************************************
@@ -262,7 +240,7 @@ Function afGetGyotaiCode()
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
-'*  更新履歴    : Rev 22.9.2 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -306,7 +284,7 @@ Function afGetTenpoMeisho()
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
-'*  更新履歴    : Rev 22.9.2 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -342,6 +320,8 @@ Function afGetTenpoMeisho()
 	afGetTenpoMeisho = True
 	
 End Function
+
+
 
 Function afIsExistHacchutenPatternCode()
 '************************************************************************
@@ -386,6 +366,8 @@ Dim xParameterList
 	afGetHacchuTenSuryouPattern = True
 End Function
 
+
+
 Function afDeleteWork_MeisaiSearch()
 '************************************************************************
 '*  関数名      : Function afDeleteWork_MeisaiSearch
@@ -393,7 +375,7 @@ Function afDeleteWork_MeisaiSearch()
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
-'*  更新履歴    : Rev 22.9.2 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -429,7 +411,7 @@ Function afInsertWork_MeisaiSearch()
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
-'*  更新履歴    : Rev 22.9.2 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -1033,7 +1015,7 @@ Function afUpdateWork_Input()
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
-'*  更新履歴    : Rev 22.9.2 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
 '************************************************************************
 	Dim xlngRecordCnt
 	Dim xIdx
@@ -1071,7 +1053,7 @@ Function afUpdateWork_Input_Sub(ByVal vIdx)
 '*  引数        : ByVal vIdx : 行INDEX
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
-'*  更新履歴    : Rev 22.9.2 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
 '************************************************************************
     Dim xstrShokuzaiCd
     Dim xstrPatternCd
@@ -1192,6 +1174,7 @@ Function afUpdateWork_Input_Sub(ByVal vIdx)
 	afUpdateWork_Input_Sub = True
 	
 End Function
+
 
 Function afUpdateWork_Input_ShienKubun_Ikkatu()
 '************************************************************************
@@ -1501,95 +1484,6 @@ Function afGetSqlGyosyaOrKigyoForGyotai(ByVal vstrGyosyaVal, ByVal vstrKigyoVal)
 
 End Function
 
-Function afSet_DownLoadFile()
-'************************************************************************
-'*	関数名		: afSet_DownLoadFile 
-'*	機能概要	: ﾀﾞｳﾝﾛｰﾄﾞﾌｧｲﾙの取得
-'*	引数		: 無し
-'*	備考		:
-'*  更新履歴  : Rev 22.8.22 新規作成 by大隈
-'************************************************************************
-    Dim xHed
-    Dim xIdx
-    Dim xCol
-	Dim xBuf
-	Dim xSub
-	xBuf = ""
-	xSub = ""
-
-    afSet_DownLoadFile = false 
-
-    'ﾀﾞｳﾝﾛｰﾄﾞ
-	Response.Expires = 0
-	Response.Buffer = true
-	Response.Clear
-	'HTTPヘッダ
-	Response.AddHeader "Content-Disposition","filename=shokuzaiSetting.csv"
-	Response.AddHeader "Content-Type", "text/csv; charset=x-sjis"
-	Response.ContentType = "application/x-download"
-
-    '--------------------------------------------------
-    ' 出力
-    '--------------------------------------------------
-	'ヘッダ部データ取得
-    xHed = "企業CD,企業名称,業態CD,業態名称,店舗CD,店舗名称,企業食材CD,企業食材名称,規格,発注支援計算方法,発注定量,単価単位,発注入数,単価,発注単位,発注点数量ﾊﾟﾀｰﾝCD,発注点数量ﾊﾟﾀｰﾝ名称,発注点,適正在庫数,発注定量_単価単位"
-  
-    'ヘッダ出力
-    Response.Write xHed
-    Response.Write VbNewLine
-
-    For xCol = 0 To UBound(xListTbl, 2) 
-        xBuf = ""
-        xBuf = xBuf & xListTbl(0, xCol) & ","
-        xBuf = xBuf & xListTbl(1, xCol) & ","
-        xBuf = xBuf & xListTbl(2, xCol) & ","
-        xBuf = xBuf & xListTbl(3, xCol) & ","
-        xBuf = xBuf & xListTbl(4, xCol) & ","
-        xBuf = xBuf & xListTbl(5, xCol) & ","
-        xBuf = xBuf & xListTbl(6, xCol) & ","
-        xBuf = xBuf & xListTbl(7, xCol) & ","
-        xBuf = xBuf & xListTbl(8, xCol) & ","
-        xBuf = xBuf & xListTbl(9, xCol) & ","
-        xBuf = xBuf & xListTbl(10, xCol) & ","
-        xBuf = xBuf & xListTbl(11, xCol) & ","
-        xBuf = xBuf & xListTbl(12, xCol) & ","
-        xBuf = xBuf & xListTbl(13, xCol) & ","
-        xBuf = xBuf & xListTbl(14, xCol) & ","
-        xBuf = xBuf & xListTbl(15, xCol) & ","
-        xBuf = xBuf & xListTbl(16, xCol) & ","
-        xBuf = xBuf & xListTbl(17, xCol) & ","
-        xBuf = xBuf & xListTbl(18, xCol) & ","
-        xBuf = xBuf & xListTbl(19, xCol)
-
-        Response.Write xBuf
-        Response.Write VbNewLine
-    Next
-    
-    Response.flush
-    afSet_DownLoadFile = true 
-     	
-End Function
-
-Function afConvertVarcharCSV(csv)
-'************************************************************************
-'*  関数名　　: Sub afConvertVarcharCSV()
-'*  機能概要　: CSVをシングルコーテション書式に変換
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
-'*  備考　　　: 
-'*  更新履歴  : Rev 17.5.25 新規作成 by ishikawa
-'************************************************************************
-    afConvertVarcharCSV = ""
-    Dim xValue
-    xValue = Split(csv,",")
-    Dim i 
-    For i = 0 To UBound(xValue)
-        afConvertVarcharCSV = afConvertVarcharCSV + "'" + xValue(i) + "',"
-    Next 
-    If i <> 0 then
-        afConvertVarcharCSV = Left(afConvertVarcharCSV,Len(afConvertVarcharCSV)-1)
-    End If
-End Function
 
 Sub asCreateHtml_PrepareDownload()
 '************************************************************************
@@ -1597,16 +1491,16 @@ Sub asCreateHtml_PrepareDownload()
 '*  機能概要    : 検索処理結果HTMLを出力する
 '*  引数        : 無し
 '*  備考        : 
-'*  更新履歴    : Rev YY.M.D 新規作成 by----
+'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
 '************************************************************************
     %>
-    <input type="hidden" id="hidPrepareDownloadResult" value="<% cwStr(aplngResultCode) %>" />
+    <input type="hidden" id="hidPrepareDownloadResult" value="<% cwStr(apintResultCode) %>" />
     <%'ファイルダウンロード用フォーム%>
     <form name="frmDownloadData" action="./default.asp" method="post" onsubmit="return false">
     <%'セッションチェック用hidden項目%>
     <%Call csSessionCheck_hiddenHtml()%>
     <input type="hidden" id="hidShoriMode" name="hidShoriMode" value="<% cwStr(P_CON_SHORI_MODE_DOWNLOAD_DATA) %>">
-    <input type="hidden" name="strLogName"        value="<% cwStr(agstrLogName) %>" />
+    <input type="hidden" name="strLogName"        value="<% cwStr(apstrLogName) %>" />
     <input type="hidden" name="strWorkCreateDate" value="<% cwStr(apstrWorkCreateDate) %>" />
 </form>
 
@@ -1619,14 +1513,14 @@ Sub asCreateHtml_PrepareDownload_Error()
 '*  機能概要    : エラー時の検索処理結果HTMLを出力する
 '*  引数        : 無し
 '*  備考        : 
-'*  更新履歴    : Rev YY.M.D 新規作成 by----
+'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
 '************************************************************************
     
     Response.Clear()
     Response.ContentType = "text/html"
     Response.Charset = "Shift_JIS"
 %>
-<input type="hidden" id="Hidden1" value="<% cwStr(aplngResultCode) %>" />
+<input type="hidden" id="Hidden1" value="<% cwStr(apintResultCode) %>" />
 <%  
 End Sub
 %>

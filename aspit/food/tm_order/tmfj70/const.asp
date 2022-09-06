@@ -84,6 +84,8 @@ Const P_CON_SHORI_MODE_SUPPORT	        = 2	'マスタ作成支援
 Const P_CON_SHORI_MODE_FUKUSHA_COMPLETE = 3	'複写更新完了
 Const P_CON_SHORI_MODE_JISSEKI_COMPLETE = 4	'実績更新完了
 Const P_CON_SHORI_MODE_PATTERN_NAME     = 5	'ﾊﾟﾀｰﾝ名称設定
+Const P_CON_SHORI_MODE_DOWNLOAD_HISTORY = 7    'アップロード履歴ファイルのダウンロード処理
+Const P_CON_SHORI_MODE_DOWNLOAD_DATA    = 8    'ダウンロードの準備データを実際にダウンロードする処理
 
 '【更新】
 Const P_CON_UPDATE_PHASE_CHECK	 = 1	'チェック
@@ -233,16 +235,10 @@ Const P_CON_FUKUSHASAKI_INSERT = 1
 
 'CSV出力可能最大件数
 Const P_CON_CSVOUTPUT_MAXRECORDS = 60000
-    'レシピダウンロード可否判定チェック用
+    'ダウンロード可否判定チェック用
 Const P_CON_CSVDL_CHECK = true
-
-
-'【処理モード】
-Const P_CON_SHORI_MODE_KENSAKU          = 1    '検索画面
-Const P_CON_SHORI_MODE_DOWNLOAD_HISTORY = 2    'アップロード履歴ファイルのダウンロード処理
-Const P_CON_SHORI_MODE_DOWNLOAD_DATA    = 3    'ダウンロードの準備データを実際にダウンロードする処理
-
-
+Dim apstrShoriId
+Dim apHistoryDBResult           'アップロード履歴表示用のDBResult
 '【結果コード】
 Const P_CON_RESULT_CODE_KIGYO_MASTER_NONE           = 101       '企業マスタが登録されていません。
 Const P_CON_RESULT_CODE_TENPO_MASTER_NONE           = 102       '店舗マスタが登録されていません。

@@ -70,12 +70,14 @@ Sub asInitialize_Default()
 	If cfConnectDatabase Then
 		'表示タイトル設定
 		Select Case apintDefault_ShoriMode
-			Case P_CON_SHORI_MODE_MEISAI,P_CON_SHORI_MODE_FUKUSHA_COMPLETE,P_CON_SHORI_MODE_JISSEKI_COMPLETE
+			Case P_CON_SHORI_MODE_MEISAI,P_CON_SHORI_MODE_FUKUSHA_COMPLETE,P_CON_SHORI_MODE_JISSEKI_COMPLETE,P_CON_SHORI_MODE_DOWNLOAD_DATA
 				apstrTitle = "食材管理設定マスタ"
 			Case P_CON_SHORI_MODE_SUPPORT
 				apstrTitle = "食材管理設定マスタ(マスタ作成支援)"
 			Case P_CON_SHORI_MODE_PATTERN_NAME
 				apstrTitle = "発注点数量パターン設定"
+            Case P_CON_SHORI_MODE_DOWNLOAD_HISTORY
+                apstrTitle = "アップロード履歴"
 		End Select
 		apstrSubTitle = cfGetSubTitle(P_CON_SUB_TITLE_ID, P_CON_SUB_TITLE_NO, apstrLogName, apblnConst_DebugMode)
 		
@@ -89,7 +91,12 @@ Sub asInitialize_Default()
 				asInitialize_Support()
 			Case P_CON_SHORI_MODE_PATTERN_NAME
 				asInitialize_Pattern()
-
+            Case P_CON_SHORI_MODE_DOWNLOAD_HISTORY
+                'アップロード履歴ファイルのダウンロード処理を実行(※ダウンロード成功時はこのまま結果返却まで終了する)
+                asExecute_DownloadHistory()        
+            Case P_CON_SHORI_MODE_DOWNLOAD_DATA
+                'ダウンロードの準備データを実際にダウンロード実行(※ダウンロード成功時はこのまま結果返却まで終了する)
+                asExecute_DownloadData()
 			
 			'※処理モードが増えた場合はCase句を増やしてください
 			'※処理モードが減った場合はCase句を減らしてください
@@ -160,7 +167,7 @@ Function afGetMessage(ByVal vErrorCode)
 '*  引数        : ByVal vErrorCode : エラーコード(IN)
 '*  戻り値      : エラーメッセージ
 '*  備考        :
-'*  更新履歴    : Rev YY.M.D 新規作成 by----
+'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
 '************************************************************************
     Dim xMessage
     

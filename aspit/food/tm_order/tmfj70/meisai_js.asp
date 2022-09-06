@@ -68,7 +68,24 @@ var apUpdateDateFrom;
 var apUpdateDateTo;
 var apSetteiTanni;
 
-$(function(){
+    $(function(){
+        <%
+        '---------------------------------------------------'
+        ' パラメータ用変数初期化処理                        '
+        ' （使い方はjs_common.jsを参照）                    '
+        '---------------------------------------------------'
+        %>
+        <%'ParameterObj取得'%>
+        apKensakuParameter = cfCreateParameterObj("frmKensaku");
+        apKensakuParameter.addCookieDef("lngDisplayCount");
+        apMeisaiParameter = cfCreateParameterObj();
+        <%'DateObj取得'%>
+        apUpdateDateFrom = cfCreateDateObj("dateUpdateDateFrom", "更新日付(From)");
+        apUpdateDateFrom.minYear = "<% cwStr(P_CON_MIN_YEAR) %>";
+        apUpdateDateFrom.maxYear = "<% cwStr(P_CON_MAX_YEAR) %>";
+        apUpdateDateTo = cfCreateDateObj("dateUpdateDateTo", "更新日付(To)");
+        apUpdateDateTo.minYear = "<% cwStr(P_CON_MIN_YEAR) %>";
+        apUpdateDateTo.maxYear = "<% cwStr(P_CON_MAX_YEAR) %>";
     //ログオンユーザによって設定単位を設定する
     if($("input[name=hidSessionCheck_wkComType]").val() == "<%=CON_TENPO%>"){
         apSetteiTanni = "<% = P_CON_RDO_SETTEITANNI_TENPO %>";
@@ -171,11 +188,19 @@ $(function(){
 				}
 				break;
 		    case "imgCmdUpload": <%' 『アップロード』（コマンド）'%>
-		        asUpload(0);
+                <%'一番上にスクロールさせる '%>
+                $(window).scrollTop(0);
+            
+		        <%'アップロードレイヤ表示'%>
+                asOpenPopupUploadLayer();
 		        break;
 			
 		    case "imgCmdUploadHistory": <%' 『アップロード履歴』（コマンド）'%>
-		        asUploadHistoryDirect();
+		        <%'一番上にスクロールさせる '%>
+                $(window).scrollTop(0);
+            
+		        <%'アップロード履歴レイヤ表示'%>
+                asOpenPopupUploadHistoryLayer();
 		        break;
 
 		}
@@ -480,15 +505,55 @@ function rdoSetteiTanniChange(vObjValue,vObjName){
 		break;
 	}
 }
-    
+
+
 <%'
-		'************************************************************************
-		'*  JS関数名    : asPrepareDownload
-		'*  機能概要    : ダウンロード準備(ajax)
-		'*  引数        : 無し
-		'*  備考        : 無し
-		'*  更新履歴    : Rev YY.M.D 新規作成 by----
-		'************************************************************************
+'************************************************************************
+'*  JS関数名    : asChangePrototypeCodeShiteiMethod
+'*  機能概要    : コード・指定方法の変更時処理
+'*  引数        : 無し
+'*  備考        : 無し
+'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'************************************************************************
+%>
+        function asChangePrototypeCodeShiteiMethod() {
+            var xPrototypeCodeShiteiMethod = $("#idPrototypeCodeShiteiMethod input[name=lngPrototypeCodeShiteiMethod]:checked").val();
+            switch (xPrototypeCodeShiteiMethod) {
+                case "<% cwStr(G_CON_SHITEI_METHOD_VALUE) %>":
+                case "<% cwStr(G_CON_SHITEI_METHOD_PREFIX_SEARCH) %>":
+                    //値指定 or 前方一致
+                    $("#strPrototypeCodeFrom").prop("disabled", false).removeClass("txtDisabled");
+                    $("#strPrototypeCodeTo").prop("disabled", true).addClass("txtDisabled");
+                    $("#strPrototypeCode").prop("disabled", true).addClass("txtDisabled");
+                    $("#idPrototypeCodeTextArea").hide();
+                    $("#idPrototypeCodeText").show();
+                    break;
+                case "<% cwStr(G_CON_SHITEI_METHOD_MULTIPLE) %>":
+                    //複数指定
+                    $("#strPrototypeCodeFrom").prop("disabled", true).addClass("txtDisabled");
+                    $("#strPrototypeCodeTo").prop("disabled", true).addClass("txtDisabled");
+                    $("#strPrototypeCode").prop("disabled", false).removeClass("txtDisabled");
+                    $("#idPrototypeCodeText").hide();
+                    $("#idPrototypeCodeTextArea").show();
+                    break;
+                case "<% cwStr(G_CON_SHITEI_METHOD_RANGE) %>":
+                    //範囲指定
+                    $("#strPrototypeCodeFrom").prop("disabled", false).removeClass("txtDisabled");
+                    $("#strPrototypeCodeTo").prop("disabled", false).removeClass("txtDisabled");
+                    $("#strPrototypeCode").prop("disabled", true).addClass("txtDisabled");
+                    $("#idPrototypeCodeTextArea").hide();
+                    $("#idPrototypeCodeText").show();
+                    break;
+            }
+        }
+<%'
+'************************************************************************
+'*  JS関数名    : asPrepareDownload
+'*  機能概要    : ダウンロード準備(ajax)
+'*  引数        : 無し
+'*  備考        : 無し
+'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'************************************************************************
         %>
         function asPrepareDownload() {
             <%' 明細Divを非表示 '%>
@@ -511,6 +576,7 @@ function rdoSetteiTanniChange(vObjValue,vObjName){
                         case <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>:
                             <%'明細Divを表示 '%>
                             $("#divMeisai").show();
+                            frmDownloadData.submit();
                             break;
                         case <% cwStr(G_CON_RESULT_CODE_NO_DATA) %>:
                             <%' データ無し '%>
@@ -541,6 +607,81 @@ function rdoSetteiTanniChange(vObjValue,vObjName){
                     afAjaxWaitHide();
                 }
             });
+        }
+<%'
+'************************************************************************
+'*  JS関数名    : asOpenPopupUploadLayer
+'*  機能概要    : アップロードレイヤ表示(ajax)
+'*  引数        : 無し
+'*  備考        : 無し
+'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'************************************************************************
+%>
+        function asOpenPopupUploadLayer() {
+            <%'レイヤを非表示化'%>
+            $("#divUploadLayer").hide();
+            $("#divUploadHistoryLayer").hide();
+            <%' 明細Divをクリア '%>
+            $("#divMeisai").html("");
+            <%' フォームの設定 '%>
+            document.uploadFrame.location = "kensakuIFrame.asp?strLogName=<% cwStr(apstrLogName) %>";
+            <%' レイヤーを表示 '%>
+            afShowLayer("divUploadLayer");
+        }
+
+<%'
+'************************************************************************
+'*  JS関数名    : asOpenPopupUploadHistoryLayer
+'*  機能概要    : アップロード履歴レイヤ表示(ajax)
+'*  引数        : vstrShoriId : 処理ID
+'*  備考        : 無し
+'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'************************************************************************
+        %>
+        function asOpenPopupUploadHistoryLayer(vstrShoriId) {
+            var xstrShoriId = vstrShoriId ? vstrShoriId : "0";
+            <%'レイヤを非表示化'%>
+            $("#divUploadLayer").hide();
+            $("#divUploadHistoryLayer").hide();
+            <%' ajaxWait画像を表示 '%>
+            afAjaxWaitShow()
+            <%'パラメータ取得 '%>
+            var xDataMap = {
+                strLogName : "<% cwStr(apstrLogName) %>"
+                ,strShoriId : vstrShoriId
+            }
+            <%' 明細Divをクリア '%>
+            $("#divMeisai").html("");
+            <%' Ajax実行 '%>
+            csAspitLoad({
+                selector   : "#idUploadHistoryLayerMeisai"
+                ,name       : "asOpenPopupUploadHistoryLayer"
+                ,url        : "../tmfj70/kensakuLoad_uploadHistoryLayer.asp"
+                ,data       : xDataMap
+                ,success    : function(responseText, textStatus, jqXHR) { // 正常系処理
+                    <%' レイヤーを表示 '%>
+                    afShowLayer("divUploadHistoryLayer");
+                    var xReloadShoriId = $("#hidUploadHistoryLayer_ReloadShoriId").val();
+                    if (xReloadShoriId != "0") {
+                        <%' 5秒後にリロード '%>
+                        setTimeout(function(){asOpenPopupUploadHistoryLayer(xReloadShoriId);}, 5000);
+                    }
+                }
+                ,error      : function(responseText, textStatus, jqXHR) { // Ajaxエラー時処理
+                    <%' ajaxエラー '%>
+                    afShowMessage("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG) %>");
+                    <%If agblnDebugMode Then%>
+                    <%'エラー内容を明細部に表示 '%>
+                    $("#divMeisai").html(responseText);
+                    $("#divMeisai").show();
+                    <%End If%>
+                    }
+                ,complete   : function(responseText, textStatus, jqXHR) { // 共通後処理
+                    <%' ajaxWait画面非表示化 '%>
+                    afAjaxWaitHide();
+                }
+            });
+
         }
 
 <%'

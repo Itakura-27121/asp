@@ -23,11 +23,11 @@ Response.Charset = "Shift_JIS"
 	Dim apstrWorkCreateDate			'ワーク作成日時
 	Dim apstrUpdateDate				'更新日付
 	Dim aplngDataCount				'データ件数
+	Dim apRequestDataMap
 	Dim aplngRecordCnt				'表示レコード件数
 	Dim aparrRecordTbl()			'表示レコード配列
 	Dim apintCurrentPage			'現在ページ
 	Dim apstrSourceId				'イベント起動元ID
-	Dim apRequestDataMap
 
 '--tmfj70用	
 	Dim aplngSelTenpoCd			'--- 店舗選択
