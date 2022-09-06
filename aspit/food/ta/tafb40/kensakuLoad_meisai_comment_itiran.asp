@@ -15,6 +15,7 @@ Response.Clear()
 '*  備考        : 
 '*  更新履歴    : Rev 19.3.29  No.18_057 BeBloom要望対応(s-900)  by 松尾み
 '*              : Rev 22.4.4  No.355 【保守対応】営業コメント照会で表示店舗がおかしい不具合(help-7651) by 松尾
+'*              : Rev 22.7.7  No.301_ios15-ipados15対応  スクロール時に列サイズがずれる不具合 by 村山
 '************************************************************************
     Dim xTenpoArray
     Const IDX_COMMENT_SETTING_1            = 0
@@ -955,6 +956,7 @@ Sub asCreateHtml_MeisaiSearch_Result()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 19.3.29  No.18_057 BeBloom要望対応(s-900)  by 松尾み
+'*              : Rev 22.7.7  No.301_ios15-ipados15対応  スクロール時に列サイズがずれる不具合 by 村山
 '************************************************************************
     Dim xIdx
     Dim xStyle
@@ -970,10 +972,10 @@ Sub asCreateHtml_MeisaiSearch_Result()
         Next
     End If
     If apintTaishoKikan = P_CON_TAISHO_KIKAN_VALUE Then
-        xStyle = "width:" & 990 + (xColCount * 335) & "px"
+        xStyle = "width:" & 625 + (xColCount * 335) & "px"
         xFixedHead = "rows: 2; cols: 7; body-header-id:commandContainer; box-shadow:0 0 0 0;"
     Else
-        xStyle = "width:" & 830 + (xColCount * 335) & "px"
+        xStyle = "width:" & 496 + (xColCount * 335) & "px"
         xFixedHead = "rows: 2; cols: 6; body-header-id:commandContainer; box-shadow:0 0 0 0;"
     End If
 %>
