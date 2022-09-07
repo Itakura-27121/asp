@@ -59,7 +59,7 @@ End Sub
 Function afGetFileInfo(ByVal vlngFileType, ByVal vstrShoriId, ByRef rstrFileName, ByRef rstrFilePath)
 '************************************************************************
 '*  関数名      : Function afGetFileInfo
-'*  機能概要    : 決算日と月度ﾌﾗｸﾞを取得
+'*  機能概要    : ファイル名を取得
 '*  引数        : ByVal vlngFileType : ファイルタイプ(IN)
 '*              : ByVal vstrShoriId  : 処理ID(IN)
 '*              : ByRef rstrFileName : ファイル名(OUT)
@@ -77,9 +77,9 @@ Function afGetFileInfo(ByVal vlngFileType, ByVal vstrShoriId, ByRef rstrFileName
     Set xParameterList = New ParameterList
     'SQL文
 	xSql = ""
-	xSql = xSql & "SELECT 送信ﾌｧｲﾙ名"
+	xSql = xSql & "SELECT ファイル名"
 	If xstrFileKubun = "1" Then
-		xSql = xSql & "     , ﾊﾞｯｸｱｯﾌﾟﾌｧｲﾙ名"
+		xSql = xSql & "     , バックアップファイルパス"
 	Else
 		xSql = xSql & "     , ｴﾗｰﾌｧｲﾙ名"
 	End If
@@ -123,7 +123,7 @@ On Error Resume Next 'Require For BinaryReadWrite : ダウンロードの為に必要
     'HTTPレスポンスの生成
     Response.Clear()
     Response.ContentType = "application/octet-stream"
-    Response.AddHeader "Content-disposition", "attachment; filename=""" & vstrFileName & """"
+    Response.AddHeader "Content-disposition", "attachment; filename= " & vstrFileName
     Response.BinaryWrite objBASP.BinaryRead(vstrFilePath)
     If err <> 0 Then
         Call csWriteErrorLog("asCreateResponse_DownloadHistory(downloadHistory_vbs.asp)", "ダウンロードレスポンス作成エラー:" & err.Description)

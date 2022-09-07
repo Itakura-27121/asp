@@ -249,8 +249,7 @@ Function afInsertLogTable(ByVal vstrFileName, ByRef rstrShoriId)
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)
     xSql = xSql & ",?"
     Call xParameterList.AddNumeric(apTenpoCd, 4, 0)
-    xSql = xSql & ",?"
-    Call xParameterList.AddNumeric(0, 3, 0)                         'ˆ—½Ã°À½:Numeric(3, 0)
+    xSql = xSql & ",'0'"                        'ˆ—½Ã°À½
     xSql = xSql & ",?"
     Call xParameterList.AddVarchar(vstrFileName, 200)               'ˆ—‘ÎÛÌ§²Ù–¼:Varchar(200)
     xSql = xSql & ")"

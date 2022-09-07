@@ -133,7 +133,7 @@ On Error Resume Next    'Require for Download ダイレクトダウンロードのため必要
     '--------------------------------------------------------
     Response.Clear()
     Response.ContentType = "application/octet-stream"
-    Response.AddHeader "Content-disposition", "attachment; filename=""" & CSV_FILENAME & """"
+    Response.AddHeader "Content-disposition", "attachment; filename= " & CSV_FILENAME
     Response.Write "企業CD,企業名称,業態CD,業態名称,店舗CD,店舗名称,企業食材CD,企業食材名称,規格,発注支援計算方法,発注定量,単価単位,発注入数,単価,発注単位,発注点数量ﾊﾟﾀｰﾝCD,発注点数量ﾊﾟﾀｰﾝ名称,発注点,適正在庫数,発注定量_単価単位" & vbCrLf
     If objRS.EOF Then
         'データ無し
