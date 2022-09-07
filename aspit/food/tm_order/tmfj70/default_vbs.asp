@@ -168,7 +168,7 @@ Function afGetMessage(ByVal vErrorCode)
 '*  引数        : ByVal vErrorCode : エラーコード(IN)
 '*  戻り値      : エラーメッセージ
 '*  備考        :
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
     Dim xMessage
     

@@ -5,7 +5,7 @@ Response.Charset = "Shift_JIS"
 '*  ファイル名  : downloadHistory_vbs.asp
 '*  機能概要    : アップロード履歴ファイルのダウンロード処理のVBScript
 '*  備考        : 
-'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.6 V2A9-352 新規作成  by 大隈
 '************************************************************************
 
 Sub asExecute_DownloadHistory()
@@ -14,7 +14,7 @@ Sub asExecute_DownloadHistory()
 '*  機能概要    : アップロード履歴ファイルのダウンロード処理
 '*  引数        : 無し
 '*  備考        :
-'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.6 V2A9-352 新規作成  by 大隈
 '************************************************************************
     Dim aplngFileType
     Dim apstrFileName
@@ -66,7 +66,7 @@ Function afGetFileInfo(ByVal vlngFileType, ByVal vstrShoriId, ByRef rstrFileName
 '*              : ByRef rstrFilePath : ファイルパス(OUT)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
-'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.6 V2A9-352 新規作成  by 大隈
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -112,7 +112,7 @@ Sub asCreateResponse_DownloadHistory(ByVal vstrFileName, ByVal vstrFilePath)
 '*  引数        : ByVal vstrFileName : ダウンロードファイル名
 '*              : ByVal vstrFilePath : ダウンロードファイルパス
 '*  備考        : ファイルに直リンクせずダウンロードさせる方法
-'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.6 V2A9-352 新規作成  by 大隈
 '************************************************************************
     Dim objBASP
     Call csWriteDebugLog("asCreateResponse_DownloadHistory(downloadHistory_vbs.asp)", "ファイル名＝" & vstrFileName & " ／ ファイルパス＝" & vstrFilePath)

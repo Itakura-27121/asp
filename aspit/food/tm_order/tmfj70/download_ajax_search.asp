@@ -21,7 +21,7 @@ Response.Charset = "Shift_JIS"
 '*  ファイル名  : download_ajax_search.asp
 '*  機能概要    : 検索処理時のajax処理
 '*  備考        : meisai_ajax_search.aspを参考に作成
-'*  更新履歴    : Rev 22.9.1 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.1 V2A9-352 新規作成  by 大隈
 '************************************************************************
     Dim apstrKitenDay           '基点日
     Dim apTenpoMeisho           '店舗名称
@@ -153,7 +153,7 @@ Sub asMain_DownloadSearch()
 '*  機能概要    : メイン処理
 '*  引数        : 無し
 '*  備考        : 
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
 	
     If Cstr(Session("Wk_ComType")) = CON_HONBU Then
@@ -240,7 +240,7 @@ Function afGetGyotaiCode()
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -284,7 +284,7 @@ Function afGetTenpoMeisho()
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -375,7 +375,7 @@ Function afDeleteWork_MeisaiSearch()
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -411,7 +411,7 @@ Function afInsertWork_MeisaiSearch()
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -1015,7 +1015,7 @@ Function afUpdateWork_Input()
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
 	Dim xlngRecordCnt
 	Dim xIdx
@@ -1053,7 +1053,7 @@ Function afUpdateWork_Input_Sub(ByVal vIdx)
 '*  引数        : ByVal vIdx : 行INDEX
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
     Dim xstrShokuzaiCd
     Dim xstrPatternCd
@@ -1491,7 +1491,7 @@ Sub asCreateHtml_PrepareDownload()
 '*  機能概要    : 検索処理結果HTMLを出力する
 '*  引数        : 無し
 '*  備考        : 
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
     %>
     <input type="hidden" id="hidPrepareDownloadResult" value="<% cwStr(apintResultCode) %>" />
@@ -1513,7 +1513,7 @@ Sub asCreateHtml_PrepareDownload_Error()
 '*  機能概要    : エラー時の検索処理結果HTMLを出力する
 '*  引数        : 無し
 '*  備考        : 
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
     
     Response.Clear()

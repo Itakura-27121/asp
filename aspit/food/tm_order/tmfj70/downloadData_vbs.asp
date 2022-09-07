@@ -5,7 +5,7 @@ Response.Charset = "Shift_JIS"
 '*  ファイル名  : downloadData_vbs.asp
 '*  機能概要    : ダウンロードの準備データを実際にダウンロードする処理のVBScript
 '*  備考        : 
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
 
 Sub asExecute_DownloadData()
@@ -14,7 +14,7 @@ Sub asExecute_DownloadData()
 '*  機能概要    : ダウンロードの準備データを実際にダウンロードする処理
 '*  引数        : 無し
 '*  備考        :
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
     
     Call csWriteDebugLog("asExecute_DownloadData(downloadData_vbs.asp)", "ダウンロード処理")
@@ -52,7 +52,7 @@ Sub asCreateResponse_DownloadData()
 '*  機能概要    : メイン処理（ダウンロードレスポンスの作成）
 '*  引数        : 無し
 '*  備考        : 変数への一時保存なしにダウンロードするサンプル
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
     Const CSV_FILENAME = "shokuzaiSetting.csv"
     Dim objBASP
@@ -157,7 +157,7 @@ Function afReaLine(ByVal vColCount, ByVal vstrLineEnd)
 '*  引数        : ByVal vstrLineEnd : 行末文字（vbCrLf か vbLf を想定）
 '*  戻り値      : CSV文字列（行末改行アリ）
 '*  備考        : グローバル変数objRSを利用
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
     Dim xCol
     Dim xBuf

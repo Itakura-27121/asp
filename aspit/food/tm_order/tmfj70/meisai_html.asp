@@ -429,7 +429,7 @@ Sub asCreateHtml_KensakuUploadLayer()
 '*  機能概要    : アップロードレイヤのHTMLを出力する
 '*  引数        : 無し
 '*  備考        : 
-'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.6 V2A9-352 新規作成  by 大隈
 '************************************************************************
 %>
 <div id="divUploadLayer" class="PopupWrapper">
@@ -453,7 +453,7 @@ Sub asCreateHtml_KensakuUploadHistoryLayer()
 '*  機能概要    : アップロード履歴レイヤのHTMLを出力する
 '*  引数        : 無し
 '*  備考        : 
-'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.6 V2A9-352 新規作成  by 大隈
 '************************************************************************
 %>
 <div id="divUploadHistoryLayer" class="PopupWrapper">

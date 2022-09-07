@@ -513,7 +513,7 @@ function rdoSetteiTanniChange(vObjValue,vObjName){
 '*  機能概要    : コード・指定方法の変更時処理
 '*  引数        : 無し
 '*  備考        : 無し
-'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.6 V2A9-352 新規作成  by 大隈
 '************************************************************************
 %>
         function asChangePrototypeCodeShiteiMethod() {
@@ -552,7 +552,7 @@ function rdoSetteiTanniChange(vObjValue,vObjName){
 '*  機能概要    : ダウンロード準備(ajax)
 '*  引数        : 無し
 '*  備考        : 無し
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
         %>
         function asPrepareDownload() {
@@ -614,7 +614,7 @@ function rdoSetteiTanniChange(vObjValue,vObjName){
 '*  機能概要    : アップロードレイヤ表示(ajax)
 '*  引数        : 無し
 '*  備考        : 無し
-'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.6 V2A9-352 新規作成  by 大隈
 '************************************************************************
 %>
         function asOpenPopupUploadLayer() {
@@ -635,7 +635,7 @@ function rdoSetteiTanniChange(vObjValue,vObjName){
 '*  機能概要    : アップロード履歴レイヤ表示(ajax)
 '*  引数        : vstrShoriId : 処理ID
 '*  備考        : 無し
-'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.6 V2A9-352 新規作成  by 大隈
 '************************************************************************
         %>
         function asOpenPopupUploadHistoryLayer(vstrShoriId) {
