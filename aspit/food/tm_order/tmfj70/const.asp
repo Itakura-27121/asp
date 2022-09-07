@@ -240,8 +240,6 @@ Const P_CON_CSVOUTPUT_MAXRECORDS = 60000
 Const P_CON_CSVDL_CHECK = true
 Dim apstrShoriId
 Dim apHistoryDBResult           'アップロード履歴表示用のDBResult
-Dim apstrSystemCss
-Dim apstrProgramCss
 Dim apPostedData
 Dim apstrExecuteTime
 Dim aplngLogonTenpoCd

@@ -19,9 +19,9 @@ Response.Charset = "Shift_JIS"
 <%
 '************************************************************************
 '*  ファイル名  : download_ajax_search.asp
-'*  機能概要    : 検索処理時のajax処理
+'*  機能概要    : ダウンロード処理時のajax処理
 '*  備考        : meisai_ajax_search.aspを参考に作成
-'*  更新履歴    : Rev 22.9.1 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.1 V2A9-352 新規作成  by 大隈
 '************************************************************************
     Dim apstrKitenDay           '基点日
     Dim apTenpoMeisho           '店舗名称
@@ -153,7 +153,7 @@ Sub asMain_DownloadSearch()
 '*  機能概要    : メイン処理
 '*  引数        : 無し
 '*  備考        : 
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
 	
     If Cstr(Session("Wk_ComType")) = CON_HONBU Then
@@ -177,7 +177,6 @@ Sub asMain_DownloadSearch()
 	    End If
     End If
 	
-	If apstrSourceId = "" Then
 		'--------------------------------------------------------
 		' 発注点発注方式かつ発注点ﾊﾟﾀｰﾝが1件もない場合、処理を抜ける
 		'--------------------------------------------------------
@@ -199,14 +198,14 @@ Sub asMain_DownloadSearch()
 		If Not afInsertWork_MeisaiSearch() Then
 			Exit Sub
 		End If
-	Else		
+	
 		'--------------------------------------------------------
 		' 画面の内容をワークテーブルに反映
 		'--------------------------------------------------------
 		If Not afUpdateWork_Input() Then
 			Exit Sub
 		End If
-	End If
+
 	
 	'--------------------------------------------------------
 	' M_発注支援基本設定を取得
@@ -240,7 +239,7 @@ Function afGetGyotaiCode()
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -284,7 +283,7 @@ Function afGetTenpoMeisho()
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -375,7 +374,7 @@ Function afDeleteWork_MeisaiSearch()
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -411,7 +410,7 @@ Function afInsertWork_MeisaiSearch()
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -1015,7 +1014,7 @@ Function afUpdateWork_Input()
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
 	Dim xlngRecordCnt
 	Dim xIdx
@@ -1053,7 +1052,7 @@ Function afUpdateWork_Input_Sub(ByVal vIdx)
 '*  引数        : ByVal vIdx : 行INDEX
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
     Dim xstrShokuzaiCd
     Dim xstrPatternCd
@@ -1346,40 +1345,26 @@ Function afGetWorkDataList()
 	
 	'SQL文(表示用リスト取得)
 	xSql = ""
-    xSql = xSql & " SELECT "
-    xSql = xSql & "    WM_食材管理設定2014.企業CD, "
-    xSql = xSql & "    M_企業.企業名称, "
-    xSql = xSql & "    WM_食材管理設定2014.業態CD, "
-    xSql = xSql & "    業態名称, "
-    xSql = xSql & "    WM_食材管理設定2014.店舗CD, "
-    xSql = xSql & "    店舗名称, "
-    xSql = xSql & "    企業食材CD, "
-    xSql = xSql & "    企業食材名称, "
-    xSql = xSql & "    規格, "
-    xSql = xSql & "    発注支援計算方法, "
-    xSql = xSql & "    発注定量, "
-    xSql = xSql & "    単価単位, "
-    xSql = xSql & "    発注入数, "
-    xSql = xSql & "    単価, "
-    xSql = xSql & "    発注単位, "
-    xSql = xSql & "    発注点数量ﾊﾟﾀｰﾝCD, "
-    xSql = xSql & "    発注点数量ﾊﾟﾀｰﾝ名称, "
-    xSql = xSql & "    発注点, "
-    xSql = xSql & "    適正在庫数, "
-    xSql = xSql & "    発注定量_単価単位 "
-    xSql = xSql & " FROM "
-    xSql = xSql & "    WM_食材管理設定2014  WITH(NOLOCK)"
-    xSql = xSql & "    INNER JOIN "
-    xSql = xSql & "        M_企業 "
-    xSql = xSql & "    ON  WM_食材管理設定2014.企業CD = M_企業.企業CD "
-    xSql = xSql & "    INNER JOIN "
-    xSql = xSql & "        M_業態 "
-    xSql = xSql & "    ON  WM_食材管理設定2014.企業CD = M_業態.企業CD "
-    xSql = xSql & "    AND WM_食材管理設定2014.業態CD = M_業態.業態CD "
-    xSql = xSql & "    INNER JOIN "
-    xSql = xSql & "        M_店舗 "
-    xSql = xSql & "    ON  WM_食材管理設定2014.企業CD = M_店舗.企業CD "
-    xSql = xSql & "　　AND WM_食材管理設定2014.店舗CD = M_店舗.店舗CD "
+	xSql = xSql & "SELECT"
+	xSql = xSql & " [企業食材CD]"			'0
+	xSql = xSql & ",[企業食材名称]"			'1
+	xSql = xSql & ",[規格]"			        '2
+	xSql = xSql & ",[発注支援計算方法]"		'3
+	xSql = xSql & ",[発注定量]"			    '4
+	xSql = xSql & ",[単価単位]"	            '5
+	xSql = xSql & ",[発注入数]"	            '6
+	xSql = xSql & ",[発注単位]"	            '7
+	xSql = xSql & ",[店舗CD]"	            '8
+	xSql = xSql & ",[発注点数量ﾊﾟﾀｰﾝCD]"	'9
+	xSql = xSql & ",[発注点数量ﾊﾟﾀｰﾝ名称] " '10
+	xSql = xSql & ",ISNULL([発注点],0) "    '11
+	xSql = xSql & ",ISNULL([適正在庫数],0) " '12
+	xSql = xSql & ",[発注定量_単価単位] "    '13
+	xSql = xSql & ",[他発注点数量ﾊﾟﾀｰﾝ有無] " '14
+    xSql = xSql & ",[単価] "                  '15
+	xSql = xSql & ",[業態CD] "	              '16
+	xSql = xSql & ",[明細変更ﾌﾗｸﾞ] "	      '17
+	xSql = xSql & " FROM [WM_食材管理設定2014] WITH(NOLOCK)"
 	
 	xSql = xSql & " WHERE [SESSIONID] = ?"
 	xSql = xSql & " AND [作成日時] = ?"
@@ -1390,7 +1375,7 @@ Function afGetWorkDataList()
 	Call xParameterList.AddNumeric(xlngRecordFrom, 6, 0)	'行番号, numeric(6, 0)
 	Call xParameterList.AddNumeric(xlngRecordTo, 6, 0)		'行番号, numeric(6, 0)
 	
-	Select Case cfMkArraySearchData_Param(xSql, xParameterList, aplngRecordCnt, aparrRecordTbl, "afGetWorkDataList(download_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
+	Select Case cfMkArraySearchData_Param(xSql, xParameterList, aplngRecordCnt, aparrRecordTbl, "afGetWorkDataList(meisai_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
 	Case SQL_NG
 		apintResultCode = G_CON_RESULT_CODE_NG
 		Set xParameterList = Nothing
@@ -1491,7 +1476,7 @@ Sub asCreateHtml_PrepareDownload()
 '*  機能概要    : 検索処理結果HTMLを出力する
 '*  引数        : 無し
 '*  備考        : 
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
     %>
     <input type="hidden" id="hidPrepareDownloadResult" value="<% cwStr(apintResultCode) %>" />
@@ -1513,7 +1498,7 @@ Sub asCreateHtml_PrepareDownload_Error()
 '*  機能概要    : エラー時の検索処理結果HTMLを出力する
 '*  引数        : 無し
 '*  備考        : 
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
     
     Response.Clear()

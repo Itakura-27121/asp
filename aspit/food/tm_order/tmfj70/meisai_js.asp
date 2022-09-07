@@ -129,7 +129,7 @@ var apSetteiTanni;
 				<%'クッキー値保存 '%>
 				apKensakuParameter.saveCookie();
 				<%'検索実行 '%>
-				asMeisaiSearch(true);
+				asMeisaiSearch();
 				break;
 		    case "imgDownload":	<%'『ダウンロード』（コマンド） '%>
 			
@@ -507,52 +507,14 @@ function rdoSetteiTanniChange(vObjValue,vObjName){
 }
 
 
-<%'
-'************************************************************************
-'*  JS関数名    : asChangePrototypeCodeShiteiMethod
-'*  機能概要    : コード・指定方法の変更時処理
-'*  引数        : 無し
-'*  備考        : 無し
-'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
-'************************************************************************
-%>
-        function asChangePrototypeCodeShiteiMethod() {
-            var xPrototypeCodeShiteiMethod = $("#idPrototypeCodeShiteiMethod input[name=lngPrototypeCodeShiteiMethod]:checked").val();
-            switch (xPrototypeCodeShiteiMethod) {
-                case "<% cwStr(G_CON_SHITEI_METHOD_VALUE) %>":
-                case "<% cwStr(G_CON_SHITEI_METHOD_PREFIX_SEARCH) %>":
-                    //値指定 or 前方一致
-                    $("#strPrototypeCodeFrom").prop("disabled", false).removeClass("txtDisabled");
-                    $("#strPrototypeCodeTo").prop("disabled", true).addClass("txtDisabled");
-                    $("#strPrototypeCode").prop("disabled", true).addClass("txtDisabled");
-                    $("#idPrototypeCodeTextArea").hide();
-                    $("#idPrototypeCodeText").show();
-                    break;
-                case "<% cwStr(G_CON_SHITEI_METHOD_MULTIPLE) %>":
-                    //複数指定
-                    $("#strPrototypeCodeFrom").prop("disabled", true).addClass("txtDisabled");
-                    $("#strPrototypeCodeTo").prop("disabled", true).addClass("txtDisabled");
-                    $("#strPrototypeCode").prop("disabled", false).removeClass("txtDisabled");
-                    $("#idPrototypeCodeText").hide();
-                    $("#idPrototypeCodeTextArea").show();
-                    break;
-                case "<% cwStr(G_CON_SHITEI_METHOD_RANGE) %>":
-                    //範囲指定
-                    $("#strPrototypeCodeFrom").prop("disabled", false).removeClass("txtDisabled");
-                    $("#strPrototypeCodeTo").prop("disabled", false).removeClass("txtDisabled");
-                    $("#strPrototypeCode").prop("disabled", true).addClass("txtDisabled");
-                    $("#idPrototypeCodeTextArea").hide();
-                    $("#idPrototypeCodeText").show();
-                    break;
-            }
-        }
+
 <%'
 '************************************************************************
 '*  JS関数名    : asPrepareDownload
 '*  機能概要    : ダウンロード準備(ajax)
 '*  引数        : 無し
 '*  備考        : 無し
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
         %>
         function asPrepareDownload() {
@@ -574,8 +536,6 @@ function rdoSetteiTanniChange(vObjValue,vObjName){
                 ,success    : function(responseText, textStatus, jqXHR) { // 正常系処理
                     switch ($("#hidPrepareDownloadResult").val() - 0) {
                         case <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>:
-                            <%'明細Divを表示 '%>
-                            $("#divMeisai").show();
                             frmDownloadData.submit();
                             break;
                         case <% cwStr(G_CON_RESULT_CODE_NO_DATA) %>:
@@ -614,7 +574,7 @@ function rdoSetteiTanniChange(vObjValue,vObjName){
 '*  機能概要    : アップロードレイヤ表示(ajax)
 '*  引数        : 無し
 '*  備考        : 無し
-'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.6 V2A9-352 新規作成  by 大隈
 '************************************************************************
 %>
         function asOpenPopupUploadLayer() {
@@ -635,7 +595,7 @@ function rdoSetteiTanniChange(vObjValue,vObjName){
 '*  機能概要    : アップロード履歴レイヤ表示(ajax)
 '*  引数        : vstrShoriId : 処理ID
 '*  備考        : 無し
-'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.6 V2A9-352 新規作成  by 大隈
 '************************************************************************
         %>
         function asOpenPopupUploadHistoryLayer(vstrShoriId) {
@@ -741,7 +701,7 @@ function selHacchuShienKbnChange(vObjValue){
 '*              : Rev 19.6.10 No.19_007  イートアンド新受発注対応_発注支援（s-898）by 白水
 '************************************************************************
 %>
-function asMeisaiSearch(vIsSearch) {
+function asMeisaiSearch() {
 
 	<%' 明細Div・コマンドボタンを非表示 '%>
 	$("#divMeisai").hide();
@@ -770,9 +730,6 @@ function asMeisaiSearch(vIsSearch) {
 	<%'パラメータ取得 '%>
 	var xDataMap = apKensakuParameter.getDataMap();
 	asDebugShowMap(xDataMap, "asMeisaiSearch")
-	for (name in xDataMap) {
-	    $("#idCsvDownload_"+name).val(xDataMap[name]);
-	}
 	    <%' 明細Divをクリア '%>
         $("#divMeisai").html("");
 	    xDataMap.idParameter = '1';

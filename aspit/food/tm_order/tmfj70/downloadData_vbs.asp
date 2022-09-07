@@ -5,7 +5,7 @@ Response.Charset = "Shift_JIS"
 '*  ファイル名  : downloadData_vbs.asp
 '*  機能概要    : ダウンロードの準備データを実際にダウンロードする処理のVBScript
 '*  備考        : 
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
 
 Sub asExecute_DownloadData()
@@ -14,7 +14,7 @@ Sub asExecute_DownloadData()
 '*  機能概要    : ダウンロードの準備データを実際にダウンロードする処理
 '*  引数        : 無し
 '*  備考        :
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
     
     Call csWriteDebugLog("asExecute_DownloadData(downloadData_vbs.asp)", "ダウンロード処理")
@@ -52,7 +52,7 @@ Sub asCreateResponse_DownloadData()
 '*  機能概要    : メイン処理（ダウンロードレスポンスの作成）
 '*  引数        : 無し
 '*  備考        : 変数への一時保存なしにダウンロードするサンプル
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
     Const CSV_FILENAME = "shokuzaiSetting.csv"
     Dim objBASP
@@ -89,14 +89,14 @@ Sub asCreateResponse_DownloadData()
     xSql = xSql & "    発注定量_単価単位 "
     xSql = xSql & " FROM "
     xSql = xSql & "    WM_食材管理設定2014  WITH(NOLOCK)"
-    xSql = xSql & "    INNER JOIN "
+    xSql = xSql & "    LEFT JOIN "
     xSql = xSql & "        M_企業 "
     xSql = xSql & "    ON  WM_食材管理設定2014.企業CD = M_企業.企業CD "
-    xSql = xSql & "    INNER JOIN "
+    xSql = xSql & "    LEFT JOIN "
     xSql = xSql & "        M_業態 "
     xSql = xSql & "    ON  WM_食材管理設定2014.企業CD = M_業態.企業CD "
     xSql = xSql & "    AND WM_食材管理設定2014.業態CD = M_業態.業態CD "
-    xSql = xSql & "    INNER JOIN "
+    xSql = xSql & "    LEFT JOIN "
     xSql = xSql & "        M_店舗 "
     xSql = xSql & "    ON  WM_食材管理設定2014.企業CD = M_店舗.企業CD "
     xSql = xSql & "　　AND WM_食材管理設定2014.店舗CD = M_店舗.店舗CD "
@@ -133,7 +133,7 @@ On Error Resume Next    'Require for Download ダイレクトダウンロードのため必要
     '--------------------------------------------------------
     Response.Clear()
     Response.ContentType = "application/octet-stream"
-    Response.AddHeader "Content-disposition", "attachment; filename=""" & CSV_FILENAME & """"
+    Response.AddHeader "Content-disposition", "attachment; filename= " & CSV_FILENAME
     Response.Write "企業CD,企業名称,業態CD,業態名称,店舗CD,店舗名称,企業食材CD,企業食材名称,規格,発注支援計算方法,発注定量,単価単位,発注入数,単価,発注単位,発注点数量ﾊﾟﾀｰﾝCD,発注点数量ﾊﾟﾀｰﾝ名称,発注点,適正在庫数,発注定量_単価単位" & vbCrLf
     If objRS.EOF Then
         'データ無し
@@ -157,7 +157,7 @@ Function afReaLine(ByVal vColCount, ByVal vstrLineEnd)
 '*  引数        : ByVal vstrLineEnd : 行末文字（vbCrLf か vbLf を想定）
 '*  戻り値      : CSV文字列（行末改行アリ）
 '*  備考        : グローバル変数objRSを利用
-'*  更新履歴    : Rev 22.9.5 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
 '************************************************************************
     Dim xCol
     Dim xBuf

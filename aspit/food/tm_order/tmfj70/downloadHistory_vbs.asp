@@ -5,7 +5,7 @@ Response.Charset = "Shift_JIS"
 '*  ファイル名  : downloadHistory_vbs.asp
 '*  機能概要    : アップロード履歴ファイルのダウンロード処理のVBScript
 '*  備考        : 
-'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.6 V2A9-352 新規作成  by 大隈
 '************************************************************************
 
 Sub asExecute_DownloadHistory()
@@ -14,7 +14,7 @@ Sub asExecute_DownloadHistory()
 '*  機能概要    : アップロード履歴ファイルのダウンロード処理
 '*  引数        : 無し
 '*  備考        :
-'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.6 V2A9-352 新規作成  by 大隈
 '************************************************************************
     Dim aplngFileType
     Dim apstrFileName
@@ -59,14 +59,14 @@ End Sub
 Function afGetFileInfo(ByVal vlngFileType, ByVal vstrShoriId, ByRef rstrFileName, ByRef rstrFilePath)
 '************************************************************************
 '*  関数名      : Function afGetFileInfo
-'*  機能概要    : 決算日と月度ﾌﾗｸﾞを取得
+'*  機能概要    : ファイル名を取得
 '*  引数        : ByVal vlngFileType : ファイルタイプ(IN)
 '*              : ByVal vstrShoriId  : 処理ID(IN)
 '*              : ByRef rstrFileName : ファイル名(OUT)
 '*              : ByRef rstrFilePath : ファイルパス(OUT)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
-'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.6 V2A9-352 新規作成  by 大隈
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -77,9 +77,9 @@ Function afGetFileInfo(ByVal vlngFileType, ByVal vstrShoriId, ByRef rstrFileName
     Set xParameterList = New ParameterList
     'SQL文
 	xSql = ""
-	xSql = xSql & "SELECT 送信ﾌｧｲﾙ名"
+	xSql = xSql & "SELECT ファイル名"
 	If xstrFileKubun = "1" Then
-		xSql = xSql & "     , ﾊﾞｯｸｱｯﾌﾟﾌｧｲﾙ名"
+		xSql = xSql & "     , バックアップファイルパス"
 	Else
 		xSql = xSql & "     , ｴﾗｰﾌｧｲﾙ名"
 	End If
@@ -112,7 +112,7 @@ Sub asCreateResponse_DownloadHistory(ByVal vstrFileName, ByVal vstrFilePath)
 '*  引数        : ByVal vstrFileName : ダウンロードファイル名
 '*              : ByVal vstrFilePath : ダウンロードファイルパス
 '*  備考        : ファイルに直リンクせずダウンロードさせる方法
-'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.6 V2A9-352 新規作成  by 大隈
 '************************************************************************
     Dim objBASP
     Call csWriteDebugLog("asCreateResponse_DownloadHistory(downloadHistory_vbs.asp)", "ファイル名＝" & vstrFileName & " ／ ファイルパス＝" & vstrFilePath)
@@ -123,7 +123,7 @@ On Error Resume Next 'Require For BinaryReadWrite : ダウンロードの為に必要
     'HTTPレスポンスの生成
     Response.Clear()
     Response.ContentType = "application/octet-stream"
-    Response.AddHeader "Content-disposition", "attachment; filename=""" & vstrFileName & """"
+    Response.AddHeader "Content-disposition", "attachment; filename= " & vstrFileName
     Response.BinaryWrite objBASP.BinaryRead(vstrFilePath)
     If err <> 0 Then
         Call csWriteErrorLog("asCreateResponse_DownloadHistory(downloadHistory_vbs.asp)", "ダウンロードレスポンス作成エラー:" & err.Description)

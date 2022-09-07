@@ -23,7 +23,7 @@ Response.Clear()
 '*  機能概要    : アップロード処理のファイルアップロード開始処理
 '*  備考        : レイヤ内インラインフレームのファイル
 '*              : アップロードの処理では、通常のRequestを使用できないことに注意
-'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.6 V2A9-352 新規作成  by 大隈
 '************************************************************************
     
     '--------------------------------------------------------
@@ -56,7 +56,7 @@ Sub asUploadMain()
 '*  機能概要    : メイン処理
 '*  引数        : 無し
 '*  備考        : 
-'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.6 V2A9-352 新規作成  by 大隈
 '************************************************************************
     Dim xstrWorkPath     '作業フォルダパス
     Dim xstrFileName     'アップロードファイル名
@@ -88,7 +88,7 @@ Sub asUploadMain()
     '--------------------------------------------------
     'DB接続
     If cfConnectDatabase Then
-        If Not afInsertLogTable(xstrFileName, apstrShoriId) Then
+        If Not afInsertLogTable(xstrFileName, apstrShoriId, xstrFilePath) Then
             apintResultCode  = G_CON_RESULT_CODE_NG
             Exit Sub
         End If
@@ -120,7 +120,7 @@ Function afGetStrFormData(ByVal vPostedData, ByVal vName)
 '*              : ByVal vName       : Request名(IN)
 '*  戻り値      : Request値
 '*  備考        :
-'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.6 V2A9-352 新規作成  by 大隈
 '************************************************************************
     Dim objBASP
     On Error Resume Next
@@ -140,13 +140,12 @@ Function afSaveUploadFile(ByVal vPostedData, ByVal vstrWorkPath, ByRef rstrFileN
 '*              : ByRef rstrFilePath : アップロードファイルパス(OUT)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : <input type="file" name="uploadFile1">でアップロードされたファイルの保存
-'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.6 V2A9-352 新規作成  by 大隈
 '************************************************************************
     Const X_CON_FORM_NAME = "uploadFile1"
     Dim objFSO
     Dim objBASP
     Dim xWriteLen
-    
     afSaveUploadFile = False
     
 On Error Resume Next
@@ -206,7 +205,7 @@ On Error Resume Next
 End Function
 
 
-Function afInsertLogTable(ByVal vstrFileName, ByRef rstrShoriId)
+Function afInsertLogTable(ByVal vstrFileName,ByRef rstrShoriId,ByRef xstrFilePath)
 '************************************************************************
 '*  関数名      : Function afInsertLogTable
 '*  機能概要    : テーブル登録処理
@@ -214,15 +213,16 @@ Function afInsertLogTable(ByVal vstrFileName, ByRef rstrShoriId)
 '*              : ByRef rstrShoriId  : 処理ID(OUT)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
-'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.6 V2A9-352 新規作成  by 大隈
 '************************************************************************
     Dim xSql
     Dim xParameterList
     Dim xDBResult
     Dim apTenpoCd 
+
     apTenpoCd = cfGetTenpoCd_Param(G_CON_FC_MODE_NORMAL, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, aplngLogonKigyoCd, aplngSelTenpoCd, apblnConst_DebugMode)
     afInsertLogTable = False
-    
+
     Set xParameterList = New ParameterList
     'SQL文
     xSql = ""
@@ -235,6 +235,7 @@ Function afInsertLogTable(ByVal vstrFileName, ByRef rstrShoriId)
     xSql = xSql & ",[作業ユーザ店舗CD]"
     xSql = xSql & ",[処理ｽﾃｰﾀｽ]"
     xSql = xSql & ",[ファイル名]"
+    xSql = xSql & ",[処理対象ファイルパス]"
     xSql = xSql & ")"
     xSql = xSql & " VALUES"
     xSql = xSql & "(?"
@@ -249,10 +250,11 @@ Function afInsertLogTable(ByVal vstrFileName, ByRef rstrShoriId)
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)
     xSql = xSql & ",?"
     Call xParameterList.AddNumeric(apTenpoCd, 4, 0)
+    xSql = xSql & ",'0'"                        '処理ｽﾃｰﾀｽ
     xSql = xSql & ",?"
-    Call xParameterList.AddNumeric(0, 3, 0)                         '処理ｽﾃｰﾀｽ:Numeric(3, 0)
+    Call xParameterList.AddVarchar(vstrFileName, 200)               'ファイル名:Varchar(200)
     xSql = xSql & ",?"
-    Call xParameterList.AddVarchar(vstrFileName, 200)               '処理対象ﾌｧｲﾙ名:Varchar(200)
+    Call xParameterList.AddVarchar(xstrFilePath, 200)
     xSql = xSql & ")"
     
     'INSERT実行
@@ -296,7 +298,7 @@ Function afExecuteBatch(ByVal vstrFilePath, ByVal vstrShoriId)
 '*              : ByVal vstrShoriId  : 処理ID(IN)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : 
-'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.6 V2A9-352 新規作成  by 大隈
 '************************************************************************
     Dim xExe        '実行するバッチコマンドのフルパス＋引数
     Dim xWshShell   'WScript.Shellオブジェクト
@@ -306,9 +308,7 @@ Function afExecuteBatch(ByVal vstrFilePath, ByVal vstrShoriId)
     'Dummy.exe (指定ﾌｧｲﾙﾊﾟｽ) (処理ID) (SessionID)
     xExe = ""
     xExe = xExe & SERVER_EXEPATH & "\BATCH\TMPJ70\TMPJ70.exe"
-    xExe = xExe & " """ & vstrFilePath & """"
     xExe = xExe & " """ & vstrShoriId & """"
-    xExe = xExe & " """ & Session.SessionID & """"
     
 On Error Resume Next 'Require For ExecuteBatch : バッチ起動の為に必要
     
@@ -332,7 +332,7 @@ Sub asCreateHtml_Upload()
 '*  機能概要    : アップロード処理後画面を作成する
 '*  引数        : 無し
 '*  備考        : 
-'*  更新履歴    : Rev 22.9.6 新規作成  by 大隈
+'*  更新履歴    : Rev 22.9.6 V2A9-352 新規作成  by 大隈
 '************************************************************************
     'インラインフレーム内HTMLを作成
 %>
