@@ -60,7 +60,7 @@ Sub asCreateHtml_Upload()
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<link rel="StyleSheet" type="text/css" href="<%= TM_CSS %>">
+<link rel="StyleSheet" type="text/css" href="<%= TA_CSS%>">
 <link rel="StyleSheet" type="text/css" href="../tmfj70/program.css?20150130a">
 <!--[if lte IE 9]>
 <link rel="StyleSheet" type="text/css" href="<% cwStr(COMMON_LTE_IE9_CSS) %>">
@@ -78,7 +78,7 @@ Sub asCreateHtml_Upload()
             <tr>
                 <td class="cell_header cell_center" width="120px">送信ファイル</td>
                 <td class="cell_field cell_left">
-                    <input type="file" name="uploadFile1" id="uploadFile1" style="width:340px; background-color:white;" onKeyPress="return false;">
+                    <input type="file" name="uploadFile1" id="uploadFile1" style="width:300px;" onKeyPress="return false;">
                 </td>
             </tr>
             </table>
@@ -125,8 +125,15 @@ function asUploadStart() {
 		$("#uploadFile1").prop("disabled", false);
 		return;
 	}
-	$("#uploadFile1").prop("disabled", false);
-	frmUpload.submit();
+	if ($("#uploadFile1").prop("files")[0].name == "shokuzaiSetting.csv"){
+	    $("#uploadFile1").prop("disabled", false);
+	    frmUpload.submit();
+	}else{alert("ファイル名がshokuzaiSetting.csvではありません！");
+	    $("img.img_button").show();
+	    $("#uploadFile1").prop("disabled", false);
+	    return;
+	}
+
 }
 // -->
 </script>

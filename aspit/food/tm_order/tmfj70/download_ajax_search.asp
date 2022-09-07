@@ -1345,40 +1345,26 @@ Function afGetWorkDataList()
 	
 	'SQL文(表示用リスト取得)
 	xSql = ""
-    xSql = xSql & " SELECT "
-    xSql = xSql & "    WM_食材管理設定2014.企業CD, "
-    xSql = xSql & "    M_企業.企業名称, "
-    xSql = xSql & "    WM_食材管理設定2014.業態CD, "
-    xSql = xSql & "    業態名称, "
-    xSql = xSql & "    WM_食材管理設定2014.店舗CD, "
-    xSql = xSql & "    店舗名称, "
-    xSql = xSql & "    企業食材CD, "
-    xSql = xSql & "    企業食材名称, "
-    xSql = xSql & "    規格, "
-    xSql = xSql & "    発注支援計算方法, "
-    xSql = xSql & "    発注定量, "
-    xSql = xSql & "    単価単位, "
-    xSql = xSql & "    発注入数, "
-    xSql = xSql & "    単価, "
-    xSql = xSql & "    発注単位, "
-    xSql = xSql & "    発注点数量ﾊﾟﾀｰﾝCD, "
-    xSql = xSql & "    発注点数量ﾊﾟﾀｰﾝ名称, "
-    xSql = xSql & "    発注点, "
-    xSql = xSql & "    適正在庫数, "
-    xSql = xSql & "    発注定量_単価単位 "
-    xSql = xSql & " FROM "
-    xSql = xSql & "    WM_食材管理設定2014  WITH(NOLOCK)"
-    xSql = xSql & "    INNER JOIN "
-    xSql = xSql & "        M_企業 "
-    xSql = xSql & "    ON  WM_食材管理設定2014.企業CD = M_企業.企業CD "
-    xSql = xSql & "    INNER JOIN "
-    xSql = xSql & "        M_業態 "
-    xSql = xSql & "    ON  WM_食材管理設定2014.企業CD = M_業態.企業CD "
-    xSql = xSql & "    AND WM_食材管理設定2014.業態CD = M_業態.業態CD "
-    xSql = xSql & "    INNER JOIN "
-    xSql = xSql & "        M_店舗 "
-    xSql = xSql & "    ON  WM_食材管理設定2014.企業CD = M_店舗.企業CD "
-    xSql = xSql & "　　AND WM_食材管理設定2014.店舗CD = M_店舗.店舗CD "
+	xSql = xSql & "SELECT"
+	xSql = xSql & " [企業食材CD]"			'0
+	xSql = xSql & ",[企業食材名称]"			'1
+	xSql = xSql & ",[規格]"			        '2
+	xSql = xSql & ",[発注支援計算方法]"		'3
+	xSql = xSql & ",[発注定量]"			    '4
+	xSql = xSql & ",[単価単位]"	            '5
+	xSql = xSql & ",[発注入数]"	            '6
+	xSql = xSql & ",[発注単位]"	            '7
+	xSql = xSql & ",[店舗CD]"	            '8
+	xSql = xSql & ",[発注点数量ﾊﾟﾀｰﾝCD]"	'9
+	xSql = xSql & ",[発注点数量ﾊﾟﾀｰﾝ名称] " '10
+	xSql = xSql & ",ISNULL([発注点],0) "    '11
+	xSql = xSql & ",ISNULL([適正在庫数],0) " '12
+	xSql = xSql & ",[発注定量_単価単位] "    '13
+	xSql = xSql & ",[他発注点数量ﾊﾟﾀｰﾝ有無] " '14
+    xSql = xSql & ",[単価] "                  '15
+	xSql = xSql & ",[業態CD] "	              '16
+	xSql = xSql & ",[明細変更ﾌﾗｸﾞ] "	      '17
+	xSql = xSql & " FROM [WM_食材管理設定2014] WITH(NOLOCK)"
 	
 	xSql = xSql & " WHERE [SESSIONID] = ?"
 	xSql = xSql & " AND [作成日時] = ?"
@@ -1389,7 +1375,7 @@ Function afGetWorkDataList()
 	Call xParameterList.AddNumeric(xlngRecordFrom, 6, 0)	'行番号, numeric(6, 0)
 	Call xParameterList.AddNumeric(xlngRecordTo, 6, 0)		'行番号, numeric(6, 0)
 	
-	Select Case cfMkArraySearchData_Param(xSql, xParameterList, aplngRecordCnt, aparrRecordTbl, "afGetWorkDataList(download_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
+	Select Case cfMkArraySearchData_Param(xSql, xParameterList, aplngRecordCnt, aparrRecordTbl, "afGetWorkDataList(meisai_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
 	Case SQL_NG
 		apintResultCode = G_CON_RESULT_CODE_NG
 		Set xParameterList = Nothing

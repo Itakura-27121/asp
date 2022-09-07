@@ -434,13 +434,13 @@ Sub asCreateHtml_KensakuUploadLayer()
 %>
 <div id="divUploadLayer" class="PopupWrapper">
     <img src="<% cwStr(G_CON_IMG_BTN_CLOSE_LAYER) %>" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
-    <div class="divTitleBox1">
-        <div class="divTitleBox2">
+    <div class="divTitleBox1 divTitleBox1_ta">
+        <div class="divTitleBox2 divTitleBox2_ta">
             <div class="divTitleBox3">アップロード</div>
         </div>
     </div>
     <div id="idUploadLayerMeisai" style="margin-top: 10px;">
-        <iframe name="uploadFrame" scrolling="no" frameborder="0" width="100%" height="70px" marginheight="0" marginwidth="0" framespacing="0"></iframe>
+        <iframe name="uploadFrame" scrolling="no" frameborder="0" width="100%" height="100px" marginheight="0" marginwidth="0" framespacing="0"></iframe>
     </div>
 </div>
 
@@ -458,8 +458,8 @@ Sub asCreateHtml_KensakuUploadHistoryLayer()
 %>
 <div id="divUploadHistoryLayer" class="PopupWrapper">
     <img src="<% cwStr(G_CON_IMG_BTN_CLOSE_LAYER) %>" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
-    <div class="divTitleBox1">
-        <div class="divTitleBox2">
+    <div class="divTitleBox1 divTitleBox1_ta">
+        <div class="divTitleBox2 divTitleBox2_ta">
             <div class="divTitleBox3">アップロード履歴</div>
         </div>
     </div>

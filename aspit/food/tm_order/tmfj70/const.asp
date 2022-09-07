@@ -242,6 +242,8 @@ Dim apstrShoriId
 Dim apHistoryDBResult           'アップロード履歴表示用のDBResult
 Dim apstrSystemCss
 Dim apstrProgramCss
+    apstrSystemCss = TA_CSS 
+    apstrProgramCss = "../tmfj70/program.css"
 Dim apPostedData
 Dim apstrExecuteTime
 Dim aplngLogonTenpoCd

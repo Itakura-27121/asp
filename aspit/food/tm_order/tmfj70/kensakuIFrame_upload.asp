@@ -88,7 +88,7 @@ Sub asUploadMain()
     '--------------------------------------------------
     'DB接続
     If cfConnectDatabase Then
-        If Not afInsertLogTable(xstrFileName, apstrShoriId) Then
+        If Not afInsertLogTable(xstrFileName, apstrShoriId, xstrFilePath) Then
             apintResultCode  = G_CON_RESULT_CODE_NG
             Exit Sub
         End If
@@ -146,7 +146,6 @@ Function afSaveUploadFile(ByVal vPostedData, ByVal vstrWorkPath, ByRef rstrFileN
     Dim objFSO
     Dim objBASP
     Dim xWriteLen
-    
     afSaveUploadFile = False
     
 On Error Resume Next
@@ -206,7 +205,7 @@ On Error Resume Next
 End Function
 
 
-Function afInsertLogTable(ByVal vstrFileName, ByRef rstrShoriId)
+Function afInsertLogTable(ByVal vstrFileName,ByRef rstrShoriId,ByRef xstrFilePath)
 '************************************************************************
 '*  関数名      : Function afInsertLogTable
 '*  機能概要    : テーブル登録処理
@@ -220,9 +219,10 @@ Function afInsertLogTable(ByVal vstrFileName, ByRef rstrShoriId)
     Dim xParameterList
     Dim xDBResult
     Dim apTenpoCd 
+
     apTenpoCd = cfGetTenpoCd_Param(G_CON_FC_MODE_NORMAL, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, aplngLogonKigyoCd, aplngSelTenpoCd, apblnConst_DebugMode)
     afInsertLogTable = False
-    
+
     Set xParameterList = New ParameterList
     'SQL文
     xSql = ""
@@ -235,6 +235,7 @@ Function afInsertLogTable(ByVal vstrFileName, ByRef rstrShoriId)
     xSql = xSql & ",[作業ユーザ店舗CD]"
     xSql = xSql & ",[処理ｽﾃｰﾀｽ]"
     xSql = xSql & ",[ファイル名]"
+    xSql = xSql & ",[処理対象ファイルパス]"
     xSql = xSql & ")"
     xSql = xSql & " VALUES"
     xSql = xSql & "(?"
@@ -251,7 +252,9 @@ Function afInsertLogTable(ByVal vstrFileName, ByRef rstrShoriId)
     Call xParameterList.AddNumeric(apTenpoCd, 4, 0)
     xSql = xSql & ",'0'"                        '処理ｽﾃｰﾀｽ
     xSql = xSql & ",?"
-    Call xParameterList.AddVarchar(vstrFileName, 200)               '処理対象ﾌｧｲﾙ名:Varchar(200)
+    Call xParameterList.AddVarchar(vstrFileName, 200)               'ファイル名:Varchar(200)
+    xSql = xSql & ",?"
+    Call xParameterList.AddVarchar(xstrFilePath, 200)
     xSql = xSql & ")"
     
     'INSERT実行
@@ -305,9 +308,7 @@ Function afExecuteBatch(ByVal vstrFilePath, ByVal vstrShoriId)
     'Dummy.exe (指定ﾌｧｲﾙﾊﾟｽ) (処理ID) (SessionID)
     xExe = ""
     xExe = xExe & SERVER_EXEPATH & "\BATCH\TMPJ70\TMPJ70.exe"
-    xExe = xExe & " """ & vstrFilePath & """"
     xExe = xExe & " """ & vstrShoriId & """"
-    xExe = xExe & " """ & Session.SessionID & """"
     
 On Error Resume Next 'Require For ExecuteBatch : バッチ起動の為に必要
     

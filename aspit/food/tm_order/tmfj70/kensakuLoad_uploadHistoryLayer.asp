@@ -12,6 +12,7 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../../../food/common_t/include_core.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/vbs_multidevice.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/vbs_vbscript_view.asp"-->
+<!--#INCLUDE FILE="../../common_t/selectbox_param/common.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/vbs_html.asp"-->
 <!--#INCLUDE FILE="../defaultConnection.asp"-->
 
@@ -71,7 +72,9 @@ Sub asAjaxMain()
 '************************************************************************
     Dim xSql
     Dim xParameterList
-    
+    Dim apTenpoCd 
+
+    apTenpoCd = cfGetTenpoCd_Param(G_CON_FC_MODE_NORMAL, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, aplngLogonKigyoCd, aplngSelTenpoCd, apblnConst_DebugMode)
     Set xParameterList = New ParameterList
     apstrLogName				= apRequestDataMap.GetStr("strLogName")
     'SQL文
@@ -90,6 +93,12 @@ Sub asAjaxMain()
     xSql = xSql & "FROM L_ｱｯﾌﾟﾛｰﾄﾞﾛｸﾞF WITH(NOLOCK) "
     xSql = xSql & "WHERE [ProgramId] = ? "
     Call xParameterList.AddVarchar(Trim(Session(apstrLogName)), 6)
+    xSql = xSql & "AND [作業ユーザ企業CD] = ? "
+    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)
+    xSql = xSql & "AND [作業ユーザ店舗CD] = ? "
+    Call xParameterList.AddNumeric(apTenpoCd, 4, 0)
+    xSql = xSql & "AND [ログオン利用者区分] = ? "
+        Call xParameterList.AddNumeric(apstrComType, 4, 0)
     xSql = xSql & "ORDER BY [実行日時] DESC "
 
     
@@ -181,9 +190,9 @@ Sub asCreateHtml_UploadHistory_TableHeader()
     <td class="sub_cell_header cell_center" width="130px" nowrap>実行日時</td>
     <td class="sub_cell_header cell_center" width="75px" nowrap>実行ﾕｰｻﾞID</td>
     <td class="sub_cell_header cell_center" width="90px" nowrap>処理ｽﾃｰﾀｽ</td>
-    <td class="sub_cell_header cell_center" width="95px" nowrap>対象件数</td>
-    <td class="sub_cell_header cell_center" width="95px" nowrap>処理件数</td>
-    <td class="sub_cell_header cell_center" width="100px" nowrap>ｴﾗｰ件数</td>
+    <td class="sub_cell_header cell_center" width="95px" nowrap>対象食材数</td>
+    <td class="sub_cell_header cell_center" width="95px" nowrap>処理食材数</td>
+    <td class="sub_cell_header cell_center" width="100px" nowrap>ｴﾗｰ食材件数</td>
     <td class="sub_cell_header cell_center" width="70px" nowrap>ｴﾗｰ情報</td>
 </tr>
 <%
