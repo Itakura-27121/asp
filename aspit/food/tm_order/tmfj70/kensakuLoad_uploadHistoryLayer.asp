@@ -288,9 +288,9 @@ Function afGetStatusName(ByVal vlngStatus)
         Select Case vlngStatus
         Case 100
             afGetStatusName = "³íI—¹"
-        Case 101
+        Case 994
             afGetStatusName = "<span style='color:red'>´×°ÃŞ°À‚ ‚è</span>"
-        Case 102
+        Case 995
             afGetStatusName = "<span style='color:red'>Ì«°Ï¯Ä´×°</span>"
         Case Else
             afGetStatusName = "<span style='color:red'>ˆÙíI—¹</span>"
