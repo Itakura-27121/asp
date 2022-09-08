@@ -79,21 +79,23 @@ Function afGetFileInfo(ByVal vlngFileType, ByVal vstrShoriId, ByRef rstrFileName
     Set xParameterList = New ParameterList
     'SQL文
 	xSql = ""
-	xSql = xSql & "SELECT ファイル名"
-	If xstrFileKubun = "1" Then
-		xSql = xSql & "     , バックアップファイルパス"
-	Else
-		xSql = xSql & "     , エラーファイルパス"
+	xSql = xSql & "SELECT"
+	 If vlngFileType = 2 Then
+        xSql = xSql & "[ファイル名]"
+        xSql = xSql & ",[エラーファイルパス]"
+    Else
+        xSql = xSql & " [ファイル名]"
+        xSql = xSql & ",[バックアップファイルパス]"
 	End If
 	xSql = xSql & "  FROM L_ｱｯﾌﾟﾛｰﾄﾞﾛｸﾞF"
-	xSql = xSql & " WHERE 処理ID = " & apstrShoriId 
+	xSql = xSql & " WHERE 処理ID = ?"
 	Call xParameterList.AddNumeric(apstrShoriId , 32, 0)
-    
+
     Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afGetFileInfo(downloadHistory_vbs.asp)")
     Select Case xDBResult.Code
     Case SQL_SUCCESS
         rstrFileName = Trim(CStr(xDBResult.RecordTbl(0, 0)))
-        rstrFilePath = Server.MapPath(G_CON_ALIAS_FILE_BACKUP) & "\" & Trim(CStr(xDBResult.RecordTbl(1, 0)))
+        rstrFilePath = Trim(CStr(xDBResult.RecordTbl(1, 0)))
         afGetFileInfo = True
     Case SQL_DATA_NONE
         Call csWriteErrorLog("afGetFileInfo(downloadHistory_vbs.asp)", "処理対象取得エラー")
@@ -120,7 +122,6 @@ Sub asCreateResponse_DownloadHistory(ByVal vstrFileName, ByVal vstrFilePath)
     Call csWriteDebugLog("asCreateResponse_DownloadHistory(downloadHistory_vbs.asp)", "ファイル名＝" & vstrFileName & " ／ ファイルパス＝" & vstrFilePath)
 
 On Error Resume Next 'Require For BinaryReadWrite : ダウンロードの為に必要
-
     Set objBASP = Server.CreateObject("BASP21")
     'HTTPレスポンスの生成
     Response.Clear()
