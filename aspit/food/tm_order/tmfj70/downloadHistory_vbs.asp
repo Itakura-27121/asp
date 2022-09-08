@@ -95,7 +95,7 @@ Function afGetFileInfo(ByVal vlngFileType, ByVal vstrShoriId, ByRef rstrFileName
     Select Case xDBResult.Code
     Case SQL_SUCCESS
         rstrFileName = Trim(CStr(xDBResult.RecordTbl(0, 0)))
-        rstrFilePath =  Trim(CStr(xDBResult.RecordTbl(1, 0)))
+        rstrFilePath = Trim(CStr(xDBResult.RecordTbl(1, 0)))
         afGetFileInfo = True
     Case SQL_DATA_NONE
         Call csWriteErrorLog("afGetFileInfo(downloadHistory_vbs.asp)", "処理対象取得エラー")
@@ -129,7 +129,7 @@ On Error Resume Next 'Require For BinaryReadWrite : ダウンロードの為に必要
     Response.AddHeader "Content-disposition", "attachment; filename= " & vstrFileName
     Response.BinaryWrite objBASP.BinaryRead(vstrFilePath)
     If err <> 0 Then
-        Call csWriteErrorLog("asCreateResponse_DownloadHistory(downloadHistory_vbs.asp)", vstrFilePath & "ダウンロードレスポンス作成エラー:" & err.Description)
+        Call csWriteErrorLog("asCreateResponse_DownloadHistory(downloadHistory_vbs.asp)", "ダウンロードレスポンス作成エラー:" & err.Description)
     End If
     Set objBASP = Nothing
 End Sub
