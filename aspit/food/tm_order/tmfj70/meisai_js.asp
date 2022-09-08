@@ -644,6 +644,22 @@ function rdoSetteiTanniChange(vObjValue,vObjName){
 
         }
 
+<%
+'************************************************************************
+'*  JS関数名    : asDownloadHistoryFile
+'*  機能概要    : アップロード履歴ファイルのダウンロード
+'*  引数        : vShoriId  : 処理ID
+'*              : vFileType : ファイル種別(1:バックアップファイル、2:エラーファイル)
+'*  備考        : 無し
+'*  更新履歴    : Rev YY.M.D 新規作成 by----
+'************************************************************************
+%>
+function asDownloadHistoryFile(vShoriId, vFileType) {
+    $("#hidUploadHistoryLayer_DownloadFile_ShoriId").val(vShoriId);
+    $("#hidUploadHistoryLayer_DownloadFile_FileType").val(vFileType);
+    frmUploadHistoryLayer_DownloadFile.submit();
+}
+
 <%'
 '************************************************************************
 '*  JS関数名    : selHacchuShienKbnChange

@@ -19,6 +19,7 @@ Sub asExecute_DownloadHistory()
     Dim aplngFileType
     Dim apstrFileName
     Dim apstrFilePath
+    Dim xstrFileKubun
     
     Call csWriteDebugLog("asExecute_DownloadHistory(downloadHistory_vbs.asp)", "履歴ダウンロード処理")
     
@@ -30,12 +31,13 @@ Sub asExecute_DownloadHistory()
     apstrShoriId    = apRequestDataMap.GetStr("strShoriId")
     aplngFileType   = apRequestDataMap.GetLng("lngFileType", 1)
     apintResultCode  = G_CON_RESULT_CODE_SUCCESSFUL
+    xstrFileKubun = Trim(CStr(Request("hidFileKubun")))
     Call csWriteDebugLog("asExecute_DownloadHistory(downloadHistory_vbs.asp)", "apstrShoriId＝" & apstrShoriId & "，aplngFileType＝" & aplngFileType)
     
     '--------------------------------------------------
     ' ファイル情報取得処理
     '--------------------------------------------------
-    If Not afGetFileInfo(aplngFileType, apstrShoriId, apstrFileName, apstrFilePath) Then
+    If Not afGetFileInfo(aplngFileType, apstrShoriId, apstrFileName, apstrFilePath, xstrFileKubun) Then
         Exit Sub
     End If
     
@@ -56,7 +58,7 @@ Sub asExecute_DownloadHistory()
     
 End Sub
 
-Function afGetFileInfo(ByVal vlngFileType, ByVal vstrShoriId, ByRef rstrFileName, ByRef rstrFilePath)
+Function afGetFileInfo(ByVal vlngFileType, ByVal vstrShoriId, ByRef rstrFileName, ByRef rstrFilePath, ByRef xstrFileKubun)
 '************************************************************************
 '*  関数名      : Function afGetFileInfo
 '*  機能概要    : ファイル名を取得
@@ -81,11 +83,11 @@ Function afGetFileInfo(ByVal vlngFileType, ByVal vstrShoriId, ByRef rstrFileName
 	If xstrFileKubun = "1" Then
 		xSql = xSql & "     , バックアップファイルパス"
 	Else
-		xSql = xSql & "     , ｴﾗｰﾌｧｲﾙ名"
+		xSql = xSql & "     , エラーファイルパス"
 	End If
 	xSql = xSql & "  FROM L_ｱｯﾌﾟﾛｰﾄﾞﾛｸﾞF"
-	xSql = xSql & " WHERE 処理ID = " & xstrShoriID
-	Call xParameterList.AddNumeric(xstrShoriID, 32, 0)
+	xSql = xSql & " WHERE 処理ID = " & apstrShoriId 
+	Call xParameterList.AddNumeric(apstrShoriId , 32, 0)
     
     Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afGetFileInfo(downloadHistory_vbs.asp)")
     Select Case xDBResult.Code
