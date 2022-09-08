@@ -241,7 +241,7 @@ Function afInsertLogTable(ByVal vstrFileName,ByRef rstrShoriId,ByRef xstrFilePat
     xSql = xSql & "(?"
     Call xParameterList.AddVarchar(apstrExecuteTime, 19)            'é¿çsì˙éû:Varchar(19)
     xSql = xSql & ",?"
-    Call xParameterList.AddVarchar(Trim(Session(apstrLogName)), 6)            'ProgramId:Varchar(19)
+    Call xParameterList.AddVarchar(apstrLogName, 6)            'ProgramId:Varchar(19)
     xSql = xSql & ",?"
     Call xParameterList.AddVarchar(apstrLogonUserId, 8)             'é¿çs’∞ªﬁID:Varchar(8)
     xSql = xSql & ",?"

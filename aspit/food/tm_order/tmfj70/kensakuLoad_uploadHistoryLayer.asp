@@ -92,7 +92,7 @@ Sub asAjaxMain()
     xSql = xSql & ",ISNULL([エラーファイルパス], '') AS ｴﾗｰﾌｧｲﾙ名 "
     xSql = xSql & "FROM L_ｱｯﾌﾟﾛｰﾄﾞﾛｸﾞF WITH(NOLOCK) "
     xSql = xSql & "WHERE [ProgramId] = ? "
-    Call xParameterList.AddVarchar(Trim(Session(apstrLogName)), 6)
+    Call xParameterList.AddVarchar(apstrLogName, 6)
     xSql = xSql & "AND [作業ユーザ企業CD] = ? "
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)
     xSql = xSql & "AND [作業ユーザ店舗CD] = ? "
@@ -141,6 +141,7 @@ Sub asCreateHtml_UploadHistory()
                 If CLng(apHistoryDBResult.RecordTbl(IDX_SHORI_STATUS, xIdx)) < 100 Then
                     '指定された[処理ID]の[処理ｽﾃｰﾀｽ]が100未満（処理中）ならば要リロード
                     xReloadFlg = True
+                Else xReloadFlg = False
                 End If
             End If
         Next

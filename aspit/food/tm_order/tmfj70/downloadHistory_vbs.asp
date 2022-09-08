@@ -80,14 +80,16 @@ Function afGetFileInfo(ByVal vlngFileType, ByVal vstrShoriId, ByRef rstrFileName
     'SQL文
 	xSql = ""
 	xSql = xSql & "SELECT ファイル名"
-	If xstrFileKubun = "1" Then
+	 If vlngFileType = 2 Then
 		xSql = xSql & "     , バックアップファイルパス"
 	Else
 		xSql = xSql & "     , エラーファイルパス"
 	End If
 	xSql = xSql & "  FROM L_ｱｯﾌﾟﾛｰﾄﾞﾛｸﾞF"
-	xSql = xSql & " WHERE 処理ID = " & apstrShoriId 
+	xSql = xSql & " WHERE 処理ID = ?"
 	Call xParameterList.AddNumeric(apstrShoriId , 32, 0)
+        xSql = xSql & " AND ProgramId =?"
+    Call xParameterList.AddVarchar(apstrLogName, 6)
     
     Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afGetFileInfo(downloadHistory_vbs.asp)")
     Select Case xDBResult.Code
@@ -120,7 +122,6 @@ Sub asCreateResponse_DownloadHistory(ByVal vstrFileName, ByVal vstrFilePath)
     Call csWriteDebugLog("asCreateResponse_DownloadHistory(downloadHistory_vbs.asp)", "ファイル名＝" & vstrFileName & " ／ ファイルパス＝" & vstrFilePath)
 
 On Error Resume Next 'Require For BinaryReadWrite : ダウンロードの為に必要
-
     Set objBASP = Server.CreateObject("BASP21")
     'HTTPレスポンスの生成
     Response.Clear()
@@ -128,7 +129,7 @@ On Error Resume Next 'Require For BinaryReadWrite : ダウンロードの為に必要
     Response.AddHeader "Content-disposition", "attachment; filename= " & vstrFileName
     Response.BinaryWrite objBASP.BinaryRead(vstrFilePath)
     If err <> 0 Then
-        Call csWriteErrorLog("asCreateResponse_DownloadHistory(downloadHistory_vbs.asp)", "ダウンロードレスポンス作成エラー:" & err.Description)
+        Call csWriteErrorLog("asCreateResponse_DownloadHistory(downloadHistory_vbs.asp)", vstrFileName &"ダウンロードレスポンス作成エラー:" & err.Description)
     End If
     Set objBASP = Nothing
 End Sub
