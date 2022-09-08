@@ -89,7 +89,7 @@ Sub asCreateResponse_DownloadData()
     xSql = xSql & "    発注定量_単価単位 "
     xSql = xSql & " FROM "
     xSql = xSql & "    WM_食材管理設定2014  WITH(NOLOCK)"
-    xSql = xSql & "    LEFT JOIN "
+    xSql = xSql & "    INNER JOIN "
     xSql = xSql & "        M_企業 "
     xSql = xSql & "    ON  WM_食材管理設定2014.企業CD = M_企業.企業CD "
     xSql = xSql & "    LEFT JOIN "
