@@ -76,7 +76,6 @@ Sub asAjaxMain()
     Dim xIdx
 	Dim xFilePath
     Dim xFso
-    Const IDX_FILENAME           = 7
     Const IDX_BACKUPPFILEPATH    = 8
     Const IDX_ERRORFILEPATH      = 9
 
