@@ -35,7 +35,7 @@ Sub asExecute_DownloadHistory()
     '--------------------------------------------------
     ' ƒtƒ@ƒCƒ‹î•ñæ“¾ˆ—
     '--------------------------------------------------
-    If Not afGetFileInfo(aplngFileType, apstrShoriId, apstrFileName, apstrFilePath, xstrFileKubun) Then
+    If Not afGetFileInfo(aplngFileType, apstrShoriId, apstrFileName, apstrFilePath) Then
         Exit Sub
     End If
     
