@@ -19,7 +19,6 @@ Sub asExecute_DownloadHistory()
     Dim aplngFileType
     Dim apstrFileName
     Dim apstrFilePath
-    Dim xstrFileKubun
     
     Call csWriteDebugLog("asExecute_DownloadHistory(downloadHistory_vbs.asp)", "履歴ダウンロード処理")
     
@@ -31,7 +30,6 @@ Sub asExecute_DownloadHistory()
     apstrShoriId    = apRequestDataMap.GetStr("strShoriId")
     aplngFileType   = apRequestDataMap.GetLng("lngFileType", 1)
     apintResultCode  = G_CON_RESULT_CODE_SUCCESSFUL
-    xstrFileKubun = Trim(CStr(Request("hidFileKubun")))
     Call csWriteDebugLog("asExecute_DownloadHistory(downloadHistory_vbs.asp)", "apstrShoriId＝" & apstrShoriId & "，aplngFileType＝" & aplngFileType)
     
     '--------------------------------------------------
@@ -58,7 +56,7 @@ Sub asExecute_DownloadHistory()
     
 End Sub
 
-Function afGetFileInfo(ByVal vlngFileType, ByVal vstrShoriId, ByRef rstrFileName, ByRef rstrFilePath, ByRef xstrFileKubun)
+Function afGetFileInfo(ByVal vlngFileType, ByVal vstrShoriId, ByRef rstrFileName, ByRef rstrFilePath)
 '************************************************************************
 '*  関数名      : Function afGetFileInfo
 '*  機能概要    : ファイル名を取得
