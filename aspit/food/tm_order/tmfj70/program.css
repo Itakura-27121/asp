@@ -240,5 +240,7 @@ td.cell_title_month {
 	font-weight:bold;
 	font-size:20px;
 }
-
+.img_button{
+cursor:pointer
+}
 
