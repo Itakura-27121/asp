@@ -171,7 +171,6 @@ End If
     <input type="hidden" name="strLogName"  value="<% cwStr(apstrLogName) %>" />
     <input type="hidden" name="strShoriId"  id="hidUploadHistoryLayer_DownloadFile_ShoriId" />
     <input type="hidden" name="lngFileType" id="hidUploadHistoryLayer_DownloadFile_FileType" />
-    <input type="hidden" name="hidFileKubun"id="hidUploadHistoryLayer_DownloadFile_FileDownload_FileKubun">
 </form>
 <%
 End Sub
