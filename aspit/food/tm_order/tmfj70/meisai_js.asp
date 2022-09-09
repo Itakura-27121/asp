@@ -651,7 +651,7 @@ function rdoSetteiTanniChange(vObjValue,vObjName){
 '*  引数        : vShoriId  : 処理ID
 '*              : vFileType : ファイル種別(1:バックアップファイル、2:エラーファイル)
 '*  備考        : 無し
-'*  更新履歴    : Rev YY.M.D 新規作成 by----
+'*  更新履歴    :  Rev 22.9.8 V2A9-352 新規作成  by 大隈
 '************************************************************************
 %>
 function asDownloadHistoryFile(vShoriId, vFileType) {
