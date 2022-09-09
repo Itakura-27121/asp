@@ -1060,7 +1060,7 @@ function asChgKosinDisabled(apBool){
 		 bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>"
 		 bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>"
 		 bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
-		<colgroup width="140px" bgcolor="<% = MASTER_TABLE_TITLE %>"></colgroup>
+		<colgroup width="150px" bgcolor="<% = MASTER_TABLE_TITLE %>"></colgroup>
 		<colgroup bgcolor="<% = MASTER_TABLE_FIELD %>"></colgroup>
 		<tr height="27px">
 			<td>
@@ -1632,7 +1632,7 @@ function afSendFtpData()
 		 bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>"
 		 bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>"
 		 bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
-		<colgroup width="140px" bgcolor="<% = MASTER_TABLE_TITLE %>"></colgroup>
+		<colgroup width="150px" bgcolor="<% = MASTER_TABLE_TITLE %>"></colgroup>
 		<colgroup bgcolor="<% = MASTER_TABLE_FIELD %>" ></colgroup>
 		<tr height="27px">
 			<td>
