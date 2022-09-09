@@ -73,13 +73,19 @@ Sub asAjaxMain()
     Dim xSql
     Dim xParameterList
     Dim apTenpoCd 
+    Dim xIdx
+	Dim xFilePath
+    Dim xFso
+    Const IDX_FILENAME           = 7
+    Const IDX_BACKUPPFILEPATH    = 8
+    Const IDX_ERRORFILEPATH      = 9
 
     apTenpoCd = cfGetTenpoCd_Param(G_CON_FC_MODE_NORMAL, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, aplngLogonKigyoCd, aplngSelTenpoCd, apblnConst_DebugMode)
     Set xParameterList = New ParameterList
     apstrLogName				= apRequestDataMap.GetStr("strLogName")
     'SQL文
     xSql = ""
-    xSql = xSql & "SELECT TOP 100 "
+    xSql = xSql & "SELECT TOP 30 "
     xSql = xSql & "[処理ID] "
     xSql = xSql & ",[実行日時] "
     xSql = xSql & ",[実行ユーザID] "
@@ -105,6 +111,22 @@ Sub asAjaxMain()
     Set apHistoryDBResult = cfSelectArrayData(xSql, xParameterList, "asAjaxMain(kensakuLoad_uploadHistoryLayer.asp)")
     Select Case apHistoryDBResult.Code
     Case SQL_SUCCESS
+            On Error Resume Next
+		    Set xFso = CreateObject("Scripting.FileSystemObject")
+		    For xIdx = 0 To ubound(apHistoryDBResult.RecordTbl,2)
+		        If apHistoryDBResult.RecordTbl(IDX_BACKUPPFILEPATH,xIdx) <> "" then
+		            xFilePath = CStr(apHistoryDBResult.RecordTbl(IDX_BACKUPPFILEPATH,xIdx))
+		            If Not xFso.FileExists(xFilePath) Then
+		                apHistoryDBResult.RecordTbl(IDX_BACKUPPFILEPATH,xIdx) = ""
+		            End If
+		        End If
+		        If apHistoryDBResult.RecordTbl(IDX_ERRORFILEPATH,xIdx) <> "" then
+		            xFilePath = CStr(apHistoryDBResult.RecordTbll(IDX_ERRORFILEPATH,xIdx))
+		            If Not xFso.FileExists(xFilePath) Then
+		                apHistoryDBResult.RecordTbl(IDX_ERRORFILEPATH,xIdx) = ""
+		            End If
+		        End If
+            Next
     Case SQL_DATA_NONE
         apintResultCode  = G_CON_RESULT_CODE_NO_DATA
     Case Else
