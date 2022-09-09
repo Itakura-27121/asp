@@ -79,7 +79,7 @@ Function afGetFileInfo(ByVal vlngFileType, ByVal vstrShoriId, ByRef rstrFileName
 	xSql = ""
 	xSql = xSql & "SELECT"
 	 If vlngFileType = 2 Then
-        xSql = xSql & "[ファイル名]"
+        xSql = xSql & " 'err_' + [ファイル名]"
         xSql = xSql & ",[エラーファイルパス]"
     Else
         xSql = xSql & " [ファイル名]"
