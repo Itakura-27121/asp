@@ -130,7 +130,7 @@ Sub asCreateHtml_UploadHistory()
 '*  更新履歴    : Rev 22.9.6 V2A9-352 新規作成  by 大隈
 '************************************************************************
     Const IDX_SHORI_ID          = 0
-    Const IDX_SHORI_STATUS      = 4
+    Const IDX_SHORI_STATUS      = 3
     Dim xReloadFlg
     Dim xIdx
     
@@ -141,7 +141,6 @@ Sub asCreateHtml_UploadHistory()
                 If CLng(apHistoryDBResult.RecordTbl(IDX_SHORI_STATUS, xIdx)) < 100 Then
                     '指定された[処理ID]の[処理ｽﾃｰﾀｽ]が100未満（処理中）ならば要リロード
                     xReloadFlg = True
-                Else xReloadFlg = False
                 End If
             End If
         Next
