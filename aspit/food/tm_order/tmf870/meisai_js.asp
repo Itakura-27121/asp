@@ -1449,30 +1449,26 @@ function afHaisoInputCheck(){
 
     var xStrYoubi; //該当曜日記録用
     xStrYoubi = '';
-    var xCountFlg; //曜日の複数存在確認用
-    xCountFlg = false;
     var xCount; //複数の曜日が該当した場合に一番左のセレクトボックスにフォーカスをあてるための記録用
-    xCount = '';
+    xCount = -1;
 
-    for(xIdx = 0; xIdx < 7; xIdx++){
-
+    for (xIdx = 0; xIdx < 7; xIdx++) {
         //「当日」が選択されている
-        if(($("#idSelLeadTime_" + xIdx).val()) == 0) {
+        if (($("#idSelLeadTime_" + xIdx).val()) == 0){
             //締時間が「24:00～28:00」の時
-            if((xStrShimejikanList.indexOf($("#hidShimejikan_" + xIdx).val())) != -1){
+            if ((xStrShimejikanList.indexOf($("#hidShimejikan_" + xIdx).val())) != -1) {
                 //複数の曜日が該当した時
-                if(xCountFlg == true){
-                    xStrYoubi += 'と';
+                if (xCount > -1) {
+                    xStrYoubi += '、';
                 } else {
                     xCount = xIdx; //該当する中で一番左のセレクトボックスの場所
                 }
-                xCountFlg = true;
                 xStrYoubi += xStrYoubiList[xIdx];
             }
         }
     }
 
-    if (xStrYoubi != ''){
+    if (xCount > -1) {
         alert(xStrYoubi +  'の締時間が日付を跨いでいるため、受注日が納品日の翌日となります。設定を見直してください。');
         $("#idSelLeadTime_" + xCount).focus();//該当する曜日の中で一番左のセレクトボックスにフォーカスをあてる
         return false;
@@ -1612,6 +1608,40 @@ function afShimejikanInputCheck(){
         $("#idSelShimejikan_" + xIdx).focus();
         return false;
     }
+
+    var xStrShimejikanList	=　[];  //「24:00～28:00」の締時間
+    xStrShimejikanList = ['00:00','00:30','01:00','01:30','02:00','02:30','03:00','03:30','04:00'];
+
+    var xStrYoubiList = [];//リードタイムの曜日
+    xStrYoubiList = ['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'];
+
+    var xStrYoubi; //該当曜日記録用
+    xStrYoubi = '';
+    var xCount; //複数該当した場合に一番左のセレクトボックスにフォーカスをあてるための記録用
+    xCount = -1;
+
+    for (xIdx = 0; xIdx < 7; xIdx++) {
+        //「当日」が選択されている
+        //if (($("#idSelLeadTime_" + xIdx).val()) == 0){
+            //締時間が「24:00～28:00」の時
+        if ((xStrShimejikanList.indexOf($("#idSelShimejikan_" + xIdx).val())) != -1) {
+                //複数該当した時
+                if (xCount > -1) {
+                    xStrYoubi += '、';
+                } else {
+                    xCount = xIdx; //該当する中で一番左のセレクトボックスの場所
+                }
+                xStrYoubi += xStrYoubiList[xIdx];
+            }
+        //}
+    }
+
+    if (xCount > -1) {
+        alert(xStrYoubi +  'の締時間が日付を跨いでいるため、受注日が納品日の翌日となります。設定を見直してください。');
+        $("#idSelShimejikan_" + xCount).focus();//該当する中で一番左のセレクトボックスにフォーカスをあてる
+        return false;
+    }
+
     
     return xErrFlg;
 }
