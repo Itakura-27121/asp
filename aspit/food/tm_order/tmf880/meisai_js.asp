@@ -2112,6 +2112,46 @@ function asAjaxJuchuDateCheck(){
 		return false;
 	}
 	
+	<%'日付大小チェック(納品日=受注日かつ24:00～28:00→エラー) %>
+	
+	var xStrAlert;//アラート用文章
+	xStrAlert = "";
+	var xStrAlertDay;//アラート用（納品日+1日）    
+	xStrAlertDay = "";
+	var xStrAlertDayList;//年月日を年・月・日に分割した配列
+	var xStrShimejikanList	=　[];  //「24:00～28:00」の締時間
+	xStrShimejikanList = ['00:00','00:30','01:00','01:30', '02:00',
+        '02:30','03:00','03:30','04:00'];
+	var xStrSelectDay; //セレクトボックスの年月日をYY/MM/DD形式に
+	xStrSelectDay = $("#idSelKensakuYearFrom_JuchuAjax").val() + "/" +
+        $("#idSelKensakuMonthFrom_JuchuAjax").val()+ "/" +
+    + $("#idSelKensakuDayFrom_JuchuAjax").val();
+
+    //日付を+1日する共通関数が元は無かった時刻までくっつけて値を返すので
+    //今回邪魔な部分(00:00:00)を取り除く※方法は要相談
+	xStrAlertDay = cfDateAdd("d",1,xNouhinDate).replace(" 00:00:00", "");
+    
+    //納品日とセレクトした日付が同じ時
+	if (xNouhinDate == xStrSelectDay){
+	    //締時間が「24:00～28:00」の時
+	    if ((xStrShimejikanList.indexOf($("#idKensakuJuchuDate").val())) != -1) {
+	        //アラート用の年月日を年・月・日に分割
+	        xStrAlertDayList = xStrAlertDay.split('/');
+
+	        xStrAlert = "締時間が日付を跨いでいるため、受注日が納品日の翌日("
+	        xStrAlert += xStrAlertDayList[0];
+	        xStrAlert += "年";
+	        xStrAlert += xStrAlertDayList[1];
+	        xStrAlert += "月";
+	        xStrAlert += xStrAlertDayList[2];
+	        xStrAlert += "日)となります。設定を見直してください。";
+
+	        alert(xStrAlert);
+	        $("#idSelKensakuYearFrom_JuchuAjax").focus();
+	        return false;
+	    }
+	}
+
 	<%'締時間・変更チェック %>
 	if(asCheckExistShimeTime() == false){
 	    return false;
