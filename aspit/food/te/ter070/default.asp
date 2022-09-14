@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 21.8.20 -->
+<!-- Rev 22.7.7 -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -16,6 +16,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 16.1.13 tb/common → tb/common_old に変更（エラー検知ログ未対応のため）  by 土井
 '*              : Rev 16.3.31  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
 '*              : Rev 21.8.20  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
+'*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by 川上
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../ter070/include_default.asp"-->

@@ -243,9 +243,9 @@ function asjSetImgPdfSetDisplay(jFlg){
 		   ,tenpoKbn            : frmKensaku.hidTenpoKbn.value
 		   ,txtJyugyoin         : frmKensaku.txtJyugyoin.value 
 		   ,Kitenbi			    : frmKensaku.hidKitenbi.value 
-		   ,hidPage			    : csGetCookie('hidPage')
-		   ,hidDate				: csGetCookie('hidDate')
-		   ,hidTime			    : csGetCookie('hidTime')	   
+		   ,hidPage			    : csLoadCookie('hidPage')
+		   ,hidDate				: csLoadCookie('hidDate')
+		   ,hidTime			    : csLoadCookie('hidTime')
         }
          , function(text, status) {asjExecute_CallBack(text, status);}
         ); 
