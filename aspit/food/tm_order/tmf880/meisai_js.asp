@@ -30,6 +30,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*  更新履歴    : Rev 13.12.18 新規作成 by minenaga
 '*  更新履歴    : Rev 14.04.09 1or6週間ずらすボタン追加 by 佐藤
 '*              : Rev 21.12.23 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応（s-1103） by 吉村
+'*  　　　　    : Rev 22.9.14  No.339 配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -1995,6 +1996,7 @@ function asToggleClass(xId){
 '*	引数        : 無し
 '*	備考        : true:チェックOK、false:チェックNG
 '*  更新履歴    : Rev 13.11.21 新規作成 by minenaga
+'*  　　　　    : Rev 22.9.14 No.339 配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
  %>
 //Ajax先での検索時に実行
@@ -2120,7 +2122,7 @@ function asAjaxJuchuDateCheck(){
 	xStrAlertDay = "";
 	var xStrAlertDayList;//年月日を年・月・日に分割した配列
 	var xStrShimejikanList	=　[];  //「24:00～28:00」の締時間
-	xStrShimejikanList = ['00:00','00:30','01:00','01:30', '02:00',
+	xStrShimejikanList = ['emptyData','00:00','00:30','01:00','01:30', '02:00',
         '02:30','03:00','03:30','04:00'];
 	var xStrSelectDay; //セレクトボックスの年月日をYY/MM/DD形式に
 	xStrSelectDay = $("#idSelKensakuYearFrom_JuchuAjax").val() + "/" +
@@ -2147,7 +2149,7 @@ function asAjaxJuchuDateCheck(){
 	        xStrAlert += "日)となります。設定を見直してください。";
 
 	        alert(xStrAlert);
-	        $("#idSelKensakuYearFrom_JuchuAjax").focus();
+	        $("#idKensakuJuchuDate").focus();
 	        return false;
 	    }
 	}
