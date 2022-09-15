@@ -665,13 +665,13 @@ function asPreview(vObj) {
     $("#strSourceId").val(vObj.name);
     switch (vObj.name) {
     case "imgCmdPreview":    <%'プレビューボタン(コマンド)'%>
-	    <%'パラメータ取得 '%>
-	    var xDataMap = apKensakuParameter.getDataMap();
-	    asDebugShowMap(xDataMap, "asPreview")
-	    <%'帳票設定取得 '%>
+	    <%'帳票設定 '%>
 	    $("#hidPage").val(csLoadCookie('hidPage'));
 	    $("#hidDate").val(csLoadCookie('hidDate'));
 	    $("#hidTime").val(csLoadCookie('hidTime'));
+	    <%'パラメータ取得 '%>
+	    var xDataMap = apKensakuParameter.getDataMap();
+	    asDebugShowMap(xDataMap, "asPreview")
 	    <%' 明細Divをクリア '%>
 	    $("#divMeisai").html("");
         break;
