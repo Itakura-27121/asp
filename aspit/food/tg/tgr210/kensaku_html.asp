@@ -304,6 +304,11 @@ Sub asCreateHtml_Kensaku()
     <input type="hidden" id="idSelect_Common_Func_AjaxWaitShow" aspitignore="true" value="afAjaxWaitShow" />
     <input type="hidden" id="idSelect_Common_Func_AjaxWaitHide" aspitignore="true" value="afAjaxWaitHide" />
     <input type="hidden" id="idSelect_Common_Func_EscapeSJIS"   aspitignore="true" value="afAjaxSearch_EscapeSJIS" />
+    
+    <%'’ •[Ý’è€–Ú %>
+    <input type="hidden" id="hidPage" />
+    <input type="hidden" id="hidDate" />
+    <input type="hidden" id="hidTime" />
 </div>
 </form>
 

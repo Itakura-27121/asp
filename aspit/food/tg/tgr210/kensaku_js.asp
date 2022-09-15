@@ -668,6 +668,10 @@ function asPreview(vObj) {
 	    <%'パラメータ取得 '%>
 	    var xDataMap = apKensakuParameter.getDataMap();
 	    asDebugShowMap(xDataMap, "asPreview")
+	    <%'帳票設定取得 '%>
+	    $("#hidPage").val(csLoadCookie('hidPage'));
+	    $("#hidDate").val(csLoadCookie('hidDate'));
+	    $("#hidTime").val(csLoadCookie('hidTime'));
 	    <%' 明細Divをクリア '%>
 	    $("#divMeisai").html("");
         break;
