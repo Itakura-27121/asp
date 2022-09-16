@@ -376,6 +376,10 @@ End If
 	<input type="hidden" aspitignore="true" id="idSelect_Common_Func_AjaxWaitHide" value="afAjaxWaitHide" />
 	<input type="hidden" aspitignore="true" id="idSelect_Common_Func_EscapeSJIS"   value="afAjaxSearch_EscapeSJIS" />
 	
+	<%'’ •[Ý’è%>
+    <input type="hidden" id="hidPage" />
+    <input type="hidden" id="hidDate" />
+    <input type="hidden" id="hidTime" />
 </div>
 </form>
 
@@ -394,7 +398,6 @@ Call asCreateHtml_Common_Message
 %>
 <div id="divReport" class="nodisp">
 </div>
-
 
 <%
 '--------------------------------------------------

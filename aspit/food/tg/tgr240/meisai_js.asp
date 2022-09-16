@@ -985,6 +985,10 @@ function asPreview() {
 	afAjaxWaitShow()
 	<%' Ajax実行 '%>
 	$.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
+    <%'帳票設定 '%>
+    $("#hidPage").val(csLoadCookie('hidPage'));
+    $("#hidDate").val(csLoadCookie('hidDate'));
+    $("#hidTime").val(csLoadCookie('hidTime'));
 	<%'パラメータ取得 '%>
 	var xDataMap = apKensakuParameter.getDataMap();
 	asDebugShowMap(xDataMap, "asPreview")
