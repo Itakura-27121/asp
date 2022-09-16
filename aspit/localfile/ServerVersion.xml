@@ -1152,7 +1152,7 @@
     </program>
   </package>
   <package id="201" name="勤怠.Net2018(x86,x64)_顔認証無し">
-    <version>22.8.26</version>
+    <version>22.9.16</version>
     <program localfile="AZV100.exe">
       <serverfile>AZV100_19_3_8.TXT</serverfile>
       <version>19.3.8</version>
@@ -1219,7 +1219,7 @@
     </program>
   </package>
   <package id="202" name="FS87/勤怠.Net2018(x86,x64)_顔認証無し">
-    <version>22.6.14</version>
+    <version>22.9.16</version>
     <program localfile="AZV100.exe">
       <serverfile>AZV100_19_3_8.TXT</serverfile>
       <version>19.3.8</version>
@@ -1278,7 +1278,7 @@
     </program>
   </package>
   <package id="203" name="FS97/勤怠.Net2018(x86,x64)_顔認証無し">
-    <version>22.6.14</version>
+    <version>22.9.16</version>
     <program localfile="AZV100.exe">
       <serverfile>AZV100_19_3_8.TXT</serverfile>
       <version>19.3.8</version>
@@ -1341,7 +1341,7 @@
     </program>
   </package>
   <package id="204" name="CV40/勤怠.Net2018(x86,x64)_顔認証無し">
-    <version>22.6.14</version>
+    <version>22.9.16</version>
     <program localfile="AZV100.exe">
       <serverfile>AZV100_19_3_8.TXT</serverfile>
       <version>19.3.8</version>
@@ -1400,7 +1400,7 @@
     </program>
   </package>
   <package id="205" name="券売機/勤怠.Net2018(x86,x64)_顔認証無し">
-    <version>22.6.14</version>
+    <version>22.9.16</version>
     <program localfile="AZV100.exe">
       <serverfile>AZV100_19_3_8.TXT</serverfile>
       <version>19.3.8</version>
@@ -1459,7 +1459,7 @@
     </program>
   </package>
   <package id="207" name="BT4000/勤怠.Net2018(x86,x64)_顔認証無し">
-    <version>22.6.14</version>
+    <version>22.9.16</version>
     <program localfile="AZV100.exe">
       <serverfile>AZV100_19_3_8.TXT</serverfile>
       <version>19.3.8</version>
@@ -1526,7 +1526,7 @@
     </program>
   </package>
   <package id="208" name="FS1955/勤怠.Net2018(x86,x64)_顔認証無し">
-    <version>22.6.14</version>
+    <version>22.9.16</version>
     <program localfile="AZV100.exe">
       <serverfile>AZV100_19_3_8.TXT</serverfile>
       <version>19.3.8</version>
@@ -1589,7 +1589,7 @@
     </program>
   </package>
   <package id="209" name="ﾌｧｲﾙ送信・勤怠.Net2018(x86,x64)_顔認証無し">
-    <version>22.6.14</version>
+    <version>22.9.16</version>
     <program localfile="AZV100.exe">
       <serverfile>AZV100_19_3_8.TXT</serverfile>
       <version>19.3.8</version>
