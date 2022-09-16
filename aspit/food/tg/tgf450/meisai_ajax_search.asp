@@ -57,6 +57,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 21.1.22  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
 '*              : Rev 21.6.14  No.254 【保守対応】廃棄入力の検索時間（help-6798） by 鈴木
 '*              : Rev 22.2.2   No.262 廃棄入力、レシピメニューマスタ画面で不使用食材・半製品を非表示にしたい（s-1123） by 鈴木
+'*              : Rev 22.9.16  【保守対応】V2A9-434 廃棄入力でメニュー部門を指定すると出てこないメニューがある件（help-8398） by 松尾
 '************************************************************************
 	'■変数宣言
 	Dim xintList				'選択データの値（企業CD）
@@ -1070,7 +1071,9 @@ Dim xObjArgument
 		    xSql = xSql & " LEFT JOIN [M_店舗ﾒﾆｭｰ部門] AS WK_ﾒﾆｭｰ部門 WITH(NOLOCK)"
 		    xSql = xSql & " ON ([WK_ﾒﾆｭｰ].[企業CD] = [WK_ﾒﾆｭｰ部門].[企業CD] "
 		    xSql = xSql & " AND [WK_ﾒﾆｭｰ].[店舗CD] = [WK_ﾒﾆｭｰ部門].[店舗CD] "
-		    xSql = xSql & " AND [WK_ﾒﾆｭｰ部門].[ﾒﾆｭｰ部門CD] = [WK_ﾒﾆｭｰ].[ﾒﾆｭｰ部門CD])"
+		    xSql = xSql & " AND [WK_ﾒﾆｭｰ部門].[ﾒﾆｭｰ部門CD] = CASE WHEN [WK_ﾒﾆｭｰ].[新予約日] <= ? "
+            xSql = xSql & "                                       THEN [WK_ﾒﾆｭｰ].[新ﾒﾆｭｰ部門CD] ELSE [WK_ﾒﾆｭｰ].[ﾒﾆｭｰ部門CD] END) "
+            Call xParameterList.AddVarchar(xstrHaikiDate, 10)   	'選択廃棄日…Varchar(10, 0)
 		Else
 		    '店舗ﾒﾆｭｰが存在しない場合
 		    xSql = xSql & " LEFT JOIN [M_ﾒﾆｭｰ] AS WK_ﾒﾆｭｰ WITH(NOLOCK)"
@@ -1084,7 +1087,9 @@ Dim xObjArgument
 		    xSql = xSql & " LEFT JOIN [M_ﾒﾆｭｰ部門] AS WK_ﾒﾆｭｰ部門 WITH(NOLOCK)"
 		    xSql = xSql & " ON ([WK_ﾒﾆｭｰ部門].[企業CD] = [WK_ﾒﾆｭｰ].[企業CD] "
 		    xSql = xSql & " AND [WK_ﾒﾆｭｰ部門].[業態CD] = [WK_ﾒﾆｭｰ].[業態CD] "
-		    xSql = xSql & " AND [WK_ﾒﾆｭｰ部門].[ﾒﾆｭｰ部門CD] = [WK_ﾒﾆｭｰ].[ﾒﾆｭｰ部門CD])"
+		    xSql = xSql & " AND [WK_ﾒﾆｭｰ部門].[ﾒﾆｭｰ部門CD] = CASE WHEN [WK_ﾒﾆｭｰ].[新予約日] <= ? "
+            xSql = xSql & "                                       THEN [WK_ﾒﾆｭｰ].[新ﾒﾆｭｰ部門CD] ELSE [WK_ﾒﾆｭｰ].[ﾒﾆｭｰ部門CD] END) "
+            Call xParameterList.AddVarchar(xstrHaikiDate, 10)   	'選択廃棄日…Varchar(10, 0)
 		End If
 
 
