@@ -12,6 +12,7 @@ Sub asCreateHtml_Meisai()
 '*  更新履歴    : Rev 14.8.6 新規作成 by森川
 '*              : Rev 15.3.6 新在庫棚卸管理システム対応 by 森川
 '*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by 川上
 '************************************************************************
 	Dim xIdx
 %>
@@ -376,6 +377,10 @@ End If
 	<input type="hidden" aspitignore="true" id="idSelect_Common_Func_AjaxWaitHide" value="afAjaxWaitHide" />
 	<input type="hidden" aspitignore="true" id="idSelect_Common_Func_EscapeSJIS"   value="afAjaxSearch_EscapeSJIS" />
 	
+	<%'帳票設定%>
+    <input type="hidden" id="hidPage" />
+    <input type="hidden" id="hidDate" />
+    <input type="hidden" id="hidTime" />
 </div>
 </form>
 
@@ -394,7 +399,6 @@ Call asCreateHtml_Common_Message
 %>
 <div id="divReport" class="nodisp">
 </div>
-
 
 <%
 '--------------------------------------------------

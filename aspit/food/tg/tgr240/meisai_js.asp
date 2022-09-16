@@ -10,6 +10,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 14.8.6 新規作成 by森川
+'*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by 川上
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -985,6 +986,10 @@ function asPreview() {
 	afAjaxWaitShow()
 	<%' Ajax実行 '%>
 	$.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
+    <%'帳票設定 '%>
+    $("#hidPage").val(csLoadCookie('hidPage'));
+    $("#hidDate").val(csLoadCookie('hidDate'));
+    $("#hidTime").val(csLoadCookie('hidTime'));
 	<%'パラメータ取得 '%>
 	var xDataMap = apKensakuParameter.getDataMap();
 	asDebugShowMap(xDataMap, "asPreview")
