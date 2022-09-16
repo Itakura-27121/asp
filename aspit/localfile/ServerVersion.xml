@@ -1150,5 +1150,505 @@
       <serverfile>OpenCvSharpExtern_22_8_26.TXT</serverfile>
       <version>22.8.26</version>
     </program>
-  </package>  
+  </package>
+  <package id="201" name="勤怠.Net2018(x86,x64)_顔認証無し">
+    <version>22.8.26</version>
+    <program localfile="AZV100.exe">
+      <serverfile>AZV100_19_3_8.TXT</serverfile>
+      <version>19.3.8</version>
+    </program>
+    <program localfile="ABV040.exe">
+      <serverfile>abv040_19_3_9.TXT</serverfile>
+      <version>19.3.9</version>
+    </program>
+    <program localfile="ABV050.exe">
+      <serverfile>ABV050_19_3_9.TXT</serverfile>
+      <version>19.3.9</version>
+    </program>
+    <program localfile="ABV060.exe">
+      <serverfile>ABV060_22_9_16.TXT</serverfile>
+      <version>22.9.16</version>
+    </program>
+    <program localfile="ABV060.exe.config">
+      <serverfile>ABV060_CONFIG_22_9_16.TXT</serverfile>
+      <version>22.9.16</version>
+    </program>
+    <program localfile="ABV070.exe">
+      <serverfile>ABV070_18_7_23.TXT</serverfile>
+      <version>18.7.23</version>
+    </program>
+    <program localfile="ABV070.exe.config">
+      <serverfile>ABV070_CONFIG_18_7_23.TXT</serverfile>
+      <version>18.7.23</version>
+    </program>
+    <program localfile="AZV150.exe">
+      <serverfile>AZV150_19_3_8.TXT</serverfile>
+      <version>19.3.8</version>
+    </program>
+    <program localfile="AZV160.exe">
+      <serverfile>AZV160_14_2_5.TXT</serverfile>
+      <version>14.2.5</version>
+    </program>
+    <program localfile="BaseClassesLocal.dll">
+      <serverfile>BaseClassesLocal_21_3_12.TXT</serverfile>
+      <version>21.3.12</version>
+    </program>
+    <program localfile="CommonLibrarys.dll">
+      <serverfile>CommonLibrarys_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="DataStoreXml.dll">
+      <serverfile>DataStoreXml_21_3_12.TXT</serverfile>
+      <version>21.3.12</version>
+    </program>
+    <program localfile="Log.dll">
+      <serverfile>Log_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="Exceptions.dll">
+      <serverfile>Exceptions_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="Interop.SHDocVw.dll">
+      <serverfile>SHDocVw_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="Interop.JMNAPIXLib.dll">
+      <serverfile>JMNAPIXLib_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+  </package>
+  <package id="202" name="FS87/勤怠.Net2018(x86,x64)_顔認証無し">
+    <version>22.6.14</version>
+    <program localfile="AZV100.exe">
+      <serverfile>AZV100_19_3_8.TXT</serverfile>
+      <version>19.3.8</version>
+    </program>
+    <program localfile="ABV040.exe">
+      <serverfile>abv040_19_3_9.TXT</serverfile>
+      <version>19.3.9</version>
+    </program>
+    <program localfile="ABV050.exe">
+      <serverfile>ABV050_19_3_9.TXT</serverfile>
+      <version>19.3.9</version>
+    </program>
+    <program localfile="ABV060.exe">
+      <serverfile>ABV060_22_9_16.TXT</serverfile>
+      <version>22.9.16</version>
+    </program>
+    <program localfile="ABV060.exe.config">
+      <serverfile>ABV060_CONFIG_22_9_16.TXT</serverfile>
+      <version>22.9.16</version>
+    </program>
+    <program localfile="ABV070.exe">
+      <serverfile>ABV070_18_7_23.TXT</serverfile>
+      <version>18.7.23</version>
+    </program>
+    <program localfile="ABV070.exe.config">
+      <serverfile>ABV070_CONFIG_18_7_23.TXT</serverfile>
+      <version>18.7.23</version>
+    </program>
+    <program localfile="BaseClassesLocal.dll">
+      <serverfile>BaseClassesLocal_21_3_12.TXT</serverfile>
+      <version>21.3.12</version>
+    </program>
+    <program localfile="CommonLibrarys.dll">
+      <serverfile>CommonLibrarys_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="DataStoreXml.dll">
+      <serverfile>DataStoreXml_21_3_12.TXT</serverfile>
+      <version>21.3.12</version>
+    </program>
+    <program localfile="Log.dll">
+      <serverfile>Log_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="Exceptions.dll">
+      <serverfile>Exceptions_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="Interop.SHDocVw.dll">
+      <serverfile>SHDocVw_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="Interop.JMNAPIXLib.dll">
+      <serverfile>JMNAPIXLib_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+  </package>
+  <package id="203" name="FS97/勤怠.Net2018(x86,x64)_顔認証無し">
+    <version>22.6.14</version>
+    <program localfile="AZV100.exe">
+      <serverfile>AZV100_19_3_8.TXT</serverfile>
+      <version>19.3.8</version>
+    </program>
+    <program localfile="ABV040.exe">
+      <serverfile>abv040_19_3_9.TXT</serverfile>
+      <version>19.3.9</version>
+    </program>
+    <program localfile="ABV050.exe">
+      <serverfile>ABV050_19_3_9.TXT</serverfile>
+      <version>19.3.9</version>
+    </program>
+    <program localfile="ABV060.exe">
+      <serverfile>ABV060_22_9_16.TXT</serverfile>
+      <version>22.9.16</version>
+    </program>
+    <program localfile="ABV060.exe.config">
+      <serverfile>ABV060_CONFIG_22_9_16.TXT</serverfile>
+      <version>22.9.16</version>
+    </program>
+    <program localfile="ABV070.exe">
+      <serverfile>ABV070_18_7_23.TXT</serverfile>
+      <version>18.7.23</version>
+    </program>
+    <program localfile="ABV070.exe.config">
+      <serverfile>ABV070_CONFIG_18_7_23.TXT</serverfile>
+      <version>18.7.23</version>
+    </program>
+    <program localfile="BaseClassesLocal.dll">
+      <serverfile>BaseClassesLocal_21_3_12.TXT</serverfile>
+      <version>21.3.12</version>
+    </program>
+    <program localfile="CommonLibrarys.dll">
+      <serverfile>CommonLibrarys_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="DataStoreXml.dll">
+      <serverfile>DataStoreXml_21_3_12.TXT</serverfile>
+      <version>21.3.12</version>
+    </program>
+    <program localfile="Log.dll">
+      <serverfile>Log_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="Exceptions.dll">
+      <serverfile>Exceptions_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="Interop.SHDocVw.dll">
+      <serverfile>SHDocVw_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="Interop.JMNAPIXLib.dll">
+      <serverfile>JMNAPIXLib_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="aav090.exe">
+      <serverfile>aav090_14_3_19.TXT</serverfile>
+      <version>14.3.19</version>
+    </program>
+  </package>
+  <package id="204" name="CV40/勤怠.Net2018(x86,x64)_顔認証無し">
+    <version>22.6.14</version>
+    <program localfile="AZV100.exe">
+      <serverfile>AZV100_19_3_8.TXT</serverfile>
+      <version>19.3.8</version>
+    </program>
+    <program localfile="ABV040.exe">
+      <serverfile>abv040_19_3_9.TXT</serverfile>
+      <version>19.3.9</version>
+    </program>
+    <program localfile="ABV050.exe">
+      <serverfile>ABV050_19_3_9.TXT</serverfile>
+      <version>19.3.9</version>
+    </program>
+    <program localfile="ABV060.exe">
+      <serverfile>ABV060_22_9_16.TXT</serverfile>
+      <version>22.9.16</version>
+    </program>
+    <program localfile="ABV060.exe.config">
+      <serverfile>ABV060_CONFIG_22_9_16.TXT</serverfile>
+      <version>22.9.16</version>
+    </program>
+    <program localfile="ABV070.exe">
+      <serverfile>ABV070_18_7_23.TXT</serverfile>
+      <version>18.7.23</version>
+    </program>
+    <program localfile="ABV070.exe.config">
+      <serverfile>ABV070_CONFIG_18_7_23.TXT</serverfile>
+      <version>18.7.23</version>
+    </program>
+    <program localfile="BaseClassesLocal.dll">
+      <serverfile>BaseClassesLocal_21_3_12.TXT</serverfile>
+      <version>21.3.12</version>
+    </program>
+    <program localfile="CommonLibrarys.dll">
+      <serverfile>CommonLibrarys_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="DataStoreXml.dll">
+      <serverfile>DataStoreXml_21_3_12.TXT</serverfile>
+      <version>21.3.12</version>
+    </program>
+    <program localfile="Log.dll">
+      <serverfile>Log_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="Exceptions.dll">
+      <serverfile>Exceptions_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="Interop.SHDocVw.dll">
+      <serverfile>SHDocVw_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="Interop.JMNAPIXLib.dll">
+      <serverfile>JMNAPIXLib_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+  </package>
+  <package id="205" name="券売機/勤怠.Net2018(x86,x64)_顔認証無し">
+    <version>22.6.14</version>
+    <program localfile="AZV100.exe">
+      <serverfile>AZV100_19_3_8.TXT</serverfile>
+      <version>19.3.8</version>
+    </program>
+    <program localfile="ABV040.exe">
+      <serverfile>abv040_19_3_9.TXT</serverfile>
+      <version>19.3.9</version>
+    </program>
+    <program localfile="ABV050.exe">
+      <serverfile>ABV050_19_3_9.TXT</serverfile>
+      <version>19.3.9</version>
+    </program>
+    <program localfile="ABV060.exe">
+      <serverfile>ABV060_22_9_16.TXT</serverfile>
+      <version>22.9.16</version>
+    </program>
+    <program localfile="ABV060.exe.config">
+      <serverfile>ABV060_CONFIG_22_9_16.TXT</serverfile>
+      <version>22.9.16</version>
+    </program>
+    <program localfile="ABV070.exe">
+      <serverfile>ABV070_18_7_23.TXT</serverfile>
+      <version>18.7.23</version>
+    </program>
+    <program localfile="ABV070.exe.config">
+      <serverfile>ABV070_CONFIG_18_7_23.TXT</serverfile>
+      <version>18.7.23</version>
+    </program>
+    <program localfile="BaseClassesLocal.dll">
+      <serverfile>BaseClassesLocal_21_3_12.TXT</serverfile>
+      <version>21.3.12</version>
+    </program>
+    <program localfile="CommonLibrarys.dll">
+      <serverfile>CommonLibrarys_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="DataStoreXml.dll">
+      <serverfile>DataStoreXml_21_3_12.TXT</serverfile>
+      <version>21.3.12</version>
+    </program>
+    <program localfile="Log.dll">
+      <serverfile>Log_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="Exceptions.dll">
+      <serverfile>Exceptions_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="Interop.SHDocVw.dll">
+      <serverfile>SHDocVw_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="Interop.JMNAPIXLib.dll">
+      <serverfile>JMNAPIXLib_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+  </package>
+  <package id="207" name="BT4000/勤怠.Net2018(x86,x64)_顔認証無し">
+    <version>22.6.14</version>
+    <program localfile="AZV100.exe">
+      <serverfile>AZV100_19_3_8.TXT</serverfile>
+      <version>19.3.8</version>
+    </program>
+    <program localfile="ABV040.exe">
+      <serverfile>abv040_19_3_9.TXT</serverfile>
+      <version>19.3.9</version>
+    </program>
+    <program localfile="ABV050.exe">
+      <serverfile>ABV050_19_3_9.TXT</serverfile>
+      <version>19.3.9</version>
+    </program>
+    <program localfile="ABV060.exe">
+      <serverfile>ABV060_22_9_16.TXT</serverfile>
+      <version>22.9.16</version>
+    </program>
+    <program localfile="ABV060.exe.config">
+      <serverfile>ABV060_CONFIG_22_9_16.TXT</serverfile>
+      <version>22.9.16</version>
+    </program>
+    <program localfile="ABV070.exe">
+      <serverfile>ABV070_18_7_23.TXT</serverfile>
+      <version>18.7.23</version>
+    </program>
+    <program localfile="ABV070.exe.config">
+      <serverfile>ABV070_CONFIG_18_7_23.TXT</serverfile>
+      <version>18.7.23</version>
+    </program>
+    <program localfile="BaseClassesLocal.dll">
+      <serverfile>BaseClassesLocal_21_3_12.TXT</serverfile>
+      <version>21.3.12</version>
+    </program>
+    <program localfile="CommonLibrarys.dll">
+      <serverfile>CommonLibrarys_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="DataStoreXml.dll">
+      <serverfile>DataStoreXml_21_3_12.TXT</serverfile>
+      <version>21.3.12</version>
+    </program>
+    <program localfile="Log.dll">
+      <serverfile>Log_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="Exceptions.dll">
+      <serverfile>Exceptions_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="Interop.SHDocVw.dll">
+      <serverfile>SHDocVw_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="Interop.JMNAPIXLib.dll">
+      <serverfile>JMNAPIXLib_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="AAV020.exe">
+      <serverfile>AAV020_13_5_8.TXT</serverfile>
+      <version>13.5.8</version>
+    </program>
+    <program localfile="AZV120.exe">
+      <serverfile>AZV120_13_5_8.TXT</serverfile>
+      <version>13.5.8</version>
+    </program>
+  </package>
+  <package id="208" name="FS1955/勤怠.Net2018(x86,x64)_顔認証無し">
+    <version>22.6.14</version>
+    <program localfile="AZV100.exe">
+      <serverfile>AZV100_19_3_8.TXT</serverfile>
+      <version>19.3.8</version>
+    </program>
+    <program localfile="ABV040.exe">
+      <serverfile>abv040_19_3_9.TXT</serverfile>
+      <version>19.3.9</version>
+    </program>
+    <program localfile="ABV050.exe">
+      <serverfile>ABV050_19_3_9.TXT</serverfile>
+      <version>19.3.9</version>
+    </program>
+    <program localfile="ABV060.exe">
+      <serverfile>ABV060_22_9_16.TXT</serverfile>
+      <version>22.9.16</version>
+    </program>
+    <program localfile="ABV060.exe.config">
+      <serverfile>ABV060_CONFIG_22_9_16.TXT</serverfile>
+      <version>22.9.16</version>
+    </program>
+    <program localfile="ABV070.exe">
+      <serverfile>ABV070_18_7_23.TXT</serverfile>
+      <version>18.7.23</version>
+    </program>
+    <program localfile="ABV070.exe.config">
+      <serverfile>ABV070_CONFIG_18_7_23.TXT</serverfile>
+      <version>18.7.23</version>
+    </program>
+    <program localfile="BaseClassesLocal.dll">
+      <serverfile>BaseClassesLocal_21_3_12.TXT</serverfile>
+      <version>21.3.12</version>
+    </program>
+    <program localfile="CommonLibrarys.dll">
+      <serverfile>CommonLibrarys_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="DataStoreXml.dll">
+      <serverfile>DataStoreXml_21_3_12.TXT</serverfile>
+      <version>21.3.12</version>
+    </program>
+    <program localfile="Log.dll">
+      <serverfile>Log_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="Exceptions.dll">
+      <serverfile>Exceptions_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="Interop.SHDocVw.dll">
+      <serverfile>SHDocVw_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="Interop.JMNAPIXLib.dll">
+      <serverfile>JMNAPIXLib_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="AAV210.exe">
+      <serverfile>AAV210_12_7_20.TXT</serverfile>
+      <version>12.7.20</version>
+    </program>
+  </package>
+  <package id="209" name="ﾌｧｲﾙ送信・勤怠.Net2018(x86,x64)_顔認証無し">
+    <version>22.6.14</version>
+    <program localfile="AZV100.exe">
+      <serverfile>AZV100_19_3_8.TXT</serverfile>
+      <version>19.3.8</version>
+    </program>
+    <program localfile="ABV040.exe">
+      <serverfile>abv040_19_3_9.TXT</serverfile>
+      <version>19.3.9</version>
+    </program>
+    <program localfile="ABV050.exe">
+      <serverfile>ABV050_19_3_9.TXT</serverfile>
+      <version>19.3.9</version>
+    </program>
+    <program localfile="ABV060.exe">
+      <serverfile>ABV060_22_9_16.TXT</serverfile>
+      <version>22.9.16</version>
+    </program>
+    <program localfile="ABV060.exe.config">
+      <serverfile>ABV060_CONFIG_22_9_16.TXT</serverfile>
+      <version>22.9.16</version>
+    </program>
+    <program localfile="ABV070.exe">
+      <serverfile>ABV070_18_7_23.TXT</serverfile>
+      <version>18.7.23</version>
+    </program>
+    <program localfile="ABV070.exe.config">
+      <serverfile>ABV070_CONFIG_18_7_23.TXT</serverfile>
+      <version>18.7.23</version>
+    </program>
+    <program localfile="AZV130.exe">
+      <serverfile>AZV130_19_3_8.TXT</serverfile>
+      <version>19.3.8</version>
+    </program>
+    <program localfile="BaseClassesLocal.dll">
+      <serverfile>BaseClassesLocal_21_3_12.TXT</serverfile>
+      <version>21.3.12</version>
+    </program>
+    <program localfile="CommonLibrarys.dll">
+      <serverfile>CommonLibrarys_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="DataStoreXml.dll">
+      <serverfile>DataStoreXml_21_3_12.TXT</serverfile>
+      <version>21.3.12</version>
+    </program>
+    <program localfile="Log.dll">
+      <serverfile>Log_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="Exceptions.dll">
+      <serverfile>Exceptions_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="Interop.SHDocVw.dll">
+      <serverfile>SHDocVw_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+    <program localfile="Interop.JMNAPIXLib.dll">
+      <serverfile>JMNAPIXLib_19_3_4.TXT</serverfile>
+      <version>19.3.4</version>
+    </program>
+  </package>
 </List>
