@@ -1,0 +1,40 @@
+<%
+'***************************************************
+' Šé‹ÆHÞƒ}ƒXƒ^—p@’è”éŒ¾
+'***************************************************
+
+'ƒtƒF[ƒY—p’è”
+
+'‰æ–ÊƒtƒF[ƒY
+	'Šé‹ÆHÞ“o˜^
+	Const P_SKADD = 10			'V‹K“o˜^
+	Const P_CKADD = 11			'V‹K“o˜^·¬Ý¾Ù
+	Const P_FKADD = 12			'•¡ŽÊ“o˜^
+	Const P_UKUPD = 13			'XV
+	Const P_CKUPD = 14			'XV·¬Ý¾Ù
+	Const P_DKDEL = 15			'íœ
+	Const P_GNUPD = 16			'XV(‹ÆŽÒHÞ•ÏX•s‰Â)
+	Const P_CNUPD = 17			'XV·¬Ý¾Ù(‹ÆŽÒHÞ•ÏX•s‰Â)
+	
+	'‹ÆŽÒŠé‹ÆHÞ“o˜^
+	Const P_SGADD = 20			'V‹K“o˜^
+	Const P_CGADD = 21			'V‹K“o˜^·¬Ý¾Ù
+	Const P_UGUPD = 30			'XV
+	Const P_CGUPD = 31			'XV·¬Ý¾Ù
+	Const P_DGDEL = 32			'íœ
+	Const P_DGDSP = 33          '•\Ž¦
+	
+'ŽÀsƒtƒF[ƒY
+	'Šé‹ÆHÞ“o˜^
+	Const P_KADD = 50			'V‹K“o˜^
+	Const P_KUPD = 51			'XV
+	Const P_KDEL = 52			'íœ
+	Const P_CUPD = 53			'XV(‹ÆŽÒHÞ•ÏX•s‰Â)
+
+	'‹ÆŽÒŠé‹ÆHÞ“o˜^
+	Const P_GADD = 60			'V‹K“o˜^
+	Const P_GUPD = 61			'XV
+	Const P_GDEL = 62			'íœ
+	
+	Const P_ADEL = 52			'íœ
+%>
