@@ -19,7 +19,8 @@
 '*  更新履歴      : Rev 17.7.6     No.17_035  店舗メニューマスタ削除機能の本部利用可(s-693) by 藤本
 '*                : Rev 18.5.15  タイムアウトエラー改善(help-2489) by 末永
 '*                : Rev 19.9.2   No.18_015 軽減税率対応⑥売上管理 by 廣瀬
-'*                : Rev 22.7.20  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水       
+'*                : Rev 22.7.20  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水 
+'*                : Rev 22.9.21  V2A9-402 メニューマスタ画面における削除エラーの改修 by 大隈       
 '************************************************************************
 %>
 
@@ -220,6 +221,7 @@ Function afExistsMenuJisseki(vJissekiExistFlg)
 '*  戻り値　　: True : 成功    False : 失敗
 '*  備考　　　:
 '*  更新履歴  : Rev 17.7.6   新規作成(No.17_035 店舗メニューマスタ削除機能の本部利用可(s-693)) by 藤本
+'*            : Rev 22.9.21  V2A9-402 メニューマスタ画面における削除エラーの改修 by 大隈 
 '************************************************************************
 
     afExistsMenuJisseki = False
@@ -255,12 +257,6 @@ Function afExistsMenuJisseki(vJissekiExistFlg)
         End If
     End If
 
-    '・売上出庫実績存在チェック
-    If Not vJissekiExistFlg Then
-        If Not afGetFlg_ExistsShukko(aglngKigyoCd,aglngGyotaiCd,aglngMenuCd,vJissekiExistFlg) Then
-            Exit Function
-        End If
-    End If
 
     afExistsMenuJisseki = True
 End Function
@@ -527,71 +523,6 @@ Function afGetFlg_ExistsSeisanJisseki(vKigyoCode,vGyotaiCode,vMenuCode,rMenuExis
 	End Select
 
     afGetFlg_ExistsSeisanJisseki = True
-
-End Function
-
-
-Function afGetFlg_ExistsShukko(vKigyoCode,vGyotaiCode,vMenuCode,rMenuExistsFlg)
-'************************************************************************
-'*  関数名　　: afGetFlg_ExistsSeisanKeikaku
-'*  機能概要　: G_出庫Fに該当ﾒﾆｭｰが存在するかどうかのフラグを取得する
-'*  引数　　　: vKigyoCode : 企業CD
-'*      　　　: vGyotaiCode: 業態CD
-'*      　　　: vMenuCode  : ﾒﾆｭｰCD
-'*      　　　: [!!ByRef!!]rMenuExistsFlg : 実績存在ﾌﾗｸﾞ
-'*  戻り値　　: True:
-'*  備考　　　:
-'*  更新履歴  : Rev 17.7.6   新規作成(No.17_035 店舗メニューマスタ削除機能の本部利用可(s-693)) by 藤本
-'*            : Rev 18.5.15  タイムアウトエラー改善(help-2489) by 末永
-'************************************************************************
-    Dim xSql
-    Dim xTemp
-
-    afGetFlg_ExistsShukko = False
-
-    xSql = ""
-    xSql = xSql & " SELECT TOP 1 * "
-    xSql = xSql & "   FROM M_店舗 WITH(NOLOCK) "
-    xSql = xSql & "   INNER JOIN MT_店舗選択表示 WITH(NOLOCK) "
-    xSql = xSql & "      ON MT_店舗選択表示.表示企業CD = M_店舗.企業CD"
-    xSql = xSql & "     AND MT_店舗選択表示.表示店舗CD = M_店舗.店舗CD"
-    xSql = xSql & "     AND MT_店舗選択表示.表示切替日 >= '" & apstrKitenDay & "'"
-    xSql = xSql & "   INNER JOIN G_出庫F WITH(NOLOCK)"
-    xSql = xSql & "      ON M_店舗.企業CD = G_出庫F.企業CD"
-    xSql = xSql & "     AND M_店舗.店舗CD = G_出庫F.店舗CD"
-    xSql = xSql & "  WHERE M_店舗.企業CD = " & vKigyoCode
-    xSql = xSql & "    AND M_店舗.業態CD = " & vGyotaiCode
-    xSql = xSql & "    AND G_出庫F.ﾒﾆｭｰCD = '" & vMenuCode & "'"
-    xSql = xSql & "    AND G_出庫F.出庫区分 = 0 "  '0:売上出庫
-    xSql = xSql & "    AND NOT EXISTS ( "
-    xSql = xSql & "        SELECT * "
-    xSql = xSql & "          FROM M_店舗ﾒﾆｭｰ WITH(NOLOCK) "
-    xSql = xSql & "         WHERE M_店舗ﾒﾆｭｰ.企業CD = M_店舗.企業CD "
-    xSql = xSql & "           AND M_店舗ﾒﾆｭｰ.店舗CD = M_店舗.店舗CD "
-    xSql = xSql & "           AND EXISTS ( "
-    xSql = xSql & "               SELECT * "
-    xSql = xSql & "                 FROM M_店舗 WITH(NOLOCK) "
-    xSql = xSql & "                WHERE M_店舗.企業CD = M_店舗ﾒﾆｭｰ.企業CD"
-    xSql = xSql & "                  AND M_店舗.店舗CD = M_店舗ﾒﾆｭｰ.店舗CD"
-    xSql = xSql & "                  AND M_店舗.業態CD = " & vGyotaiCode
-    xSql = xSql & "           ) "
-    xSql = xSql & "   ) "
-
-
-	'検索データの取得
-	select case cfGetSearchData(xSql,xTemp,false)
-    Case SQL_SUCCESS
-            rMenuExistsFlg = True
-	Case SQL_DATA_NONE
-            rMenuExistsFlg = False
-	Case Else
-	'Dbエラー時処理
-		Call csOutputLogTxt(err.number, "Main(kakunin.asp):" & err.Description & "【SQL】" & xSql, "Error","gmf300")
-	    Call asErrorHTML
-		Exit Function
-	End Select
-
-    afGetFlg_ExistsShukko = True
 
 End Function
 
