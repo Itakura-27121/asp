@@ -18,6 +18,8 @@ Response.Clear()
 '*              : Rev 16.5.24  追加対応（Enter遷移追加・レイアウトの一部修正） by 吉村
 '*              : Rev 16.7.11  追加対応（生産管理対象外でも計画入力有りのメニューは入力可とする） by 吉村
 '*              : Rev 22.1.17  No.268 生産計画発注リスト出力条件の追加 by 鈴木
+'*          　  : Rev 22.7.7   V2A9-301 iOS15・iPadOS15対応(s-1139) by 中間
+'*              : Rev 22.7.7   V2A9-301 iOS15・iPadOS15対応(s-1139) 追加分 by 村山
 '************************************************************************
     
     '--------------------------------------------------------
@@ -1560,7 +1562,8 @@ Sub asCreateHtml_MeisaiSearch_Result()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.20  No.15_021 生産管理(ベーカリー店舗内向け) 新規作成 by 吉村
-'*          　  : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
+'*          　  : Rev 22.7.7   V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
+'*              : Rev 22.7.7   V2A9-301 iOS15・iPadOS15対応(s-1139) 追加分 by 村山
 '************************************************************************
     Const DIFF_JIKANTAI_USE         = -1
     Const DIFF_TOTAL_SEISAN_AMOUNT  = 1
@@ -1657,7 +1660,8 @@ Sub asCreateHtml_MeisaiSearch_Result()
             <img src="<% cwStr(G_CON_IMG_BTN_PAGE_PREV) %>" id="imgPagePrev_MeisaiSearch" class="img_button" style="visibility:<% cwStr(xVisibleBtnPrev) %>;" alt="前ページに戻る" title="前ページに戻る"
              onclick="asReDisplay_MeisaiSearch(this);" />
         </td>
-        <td width="140px" class="cell_right">
+        <td class="cell_right">
+            <style type="text/css"> p { white-space:nowrap;} </style><p>
             <select id="lngCurrentPage" class="selNum4" onfocus="this.prevValue=this.value;" onchange="asReDisplay_MeisaiSearch(this);">
             <% If apMeisaiDBResult.RecordCnt > 0 Then %>
             <%  For xIdx = 1 To xMaxPage %>
@@ -1667,10 +1671,12 @@ Sub asCreateHtml_MeisaiSearch_Result()
                 <option value="0" selected>0</option>
             <% End If %>
             </select>
-            /<% cwStr(xMaxPage) %>ページ
+            /<% cwStr(xMaxPage) %>ページ </p>
         </td>
         <td width="60px" class="cell_left">
+            <style type="text/css"> p { white-space:nowrap;} </style><p>
             （<% cwStr(aplngDataCount) %>件）
+                </p>
         </td>
         <td width="45px">
             <img src="<% cwStr(G_CON_IMG_BTN_PAGE_NEXT) %>" id="imgPageNext_MeisaiSearch" class="img_button" style="visibility:<% cwStr(xVisibleBtnNext) %>;" alt="次ページに進む" title="次ページに進む"
@@ -1681,16 +1687,17 @@ Sub asCreateHtml_MeisaiSearch_Result()
              onclick="asReDisplay_MeisaiSearch(this);" />
         </td>
         <td width="140px" class="cell_right" style="padding-right: 10px">
+            <style type="text/css"> p { white-space:nowrap;} </style><p>
             表示件数
             <select id="lngMeisaiDisplayCount" onfocus="this.prevValue=this.value;" onchange="asReDisplay_MeisaiSearch(this);">
             <% For xIdx = 0 To UBound(aparrMaxCount) %>
                 <option value="<% cwStr(aparrMaxCount(xIdx)) %>" <% cwStr(cfCompareToSelected(aplngDisplayCount, aparrMaxCount(xIdx))) %>><% cwStr(aparrMaxCount(xIdx)) %></option>
             <% Next %>
             </select>
-            件
+            件 </p>
         </td>
         <% If apblnShowKeikakuWarn Then %>
-        <td width="560px" class="cell_left" style="padding-left: 10px">
+        <td width="560px" height="45px" class="cell_left" style="padding-left: 10px">
             <div class="forMessage" style="margin-top: 5px;">
                 ※計画値を初期表示しています。表示データは更新ボタンを押下するまで反映されません。<br>
                 （必要に応じて、数量の修正を行ってください）
