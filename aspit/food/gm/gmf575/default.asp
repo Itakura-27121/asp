@@ -29,7 +29,7 @@
 '************************************************************************
 %>
 <html>
-<!--Rev 22.8.21-->
+<!--Rev 22.9.21-->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

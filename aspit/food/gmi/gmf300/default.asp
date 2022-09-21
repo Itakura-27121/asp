@@ -25,10 +25,11 @@
 '*                : Rev 18.5.15  ƒ^ƒCƒ€ƒAƒEƒgƒGƒ‰[‰ü‘P(help-2489) by ––‰i
 '*                : Rev 19.9.2   No.18_015 ŒyŒ¸Å—¦‘Î‰ž‡E”„ãŠÇ— by œA£
 '*                : Rev 19.10.17 No.18_015 ÄŒvŽZ‚ÌÁ”ïÅ—¦‹æ•ª‘Î‰ž by ”ª‘¾
+'*                : Rev 22.9.21  V2A9-402 ƒƒjƒ…[ƒ}ƒXƒ^‰æ–Ê‚É‚¨‚¯‚éíœƒGƒ‰[‚Ì‰üC by ‘åŒG 
 '************************************************************************
 %>
 <html>
-<!--Rev 19.10.17 -->
+<!--Rev 22.9.21 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
