@@ -1660,8 +1660,7 @@ Sub asCreateHtml_MeisaiSearch_Result()
             <img src="<% cwStr(G_CON_IMG_BTN_PAGE_PREV) %>" id="imgPagePrev_MeisaiSearch" class="img_button" style="visibility:<% cwStr(xVisibleBtnPrev) %>;" alt="前ページに戻る" title="前ページに戻る"
              onclick="asReDisplay_MeisaiSearch(this);" />
         </td>
-        <td class="cell_right">
-            <style type="text/css"> p { white-space:nowrap;} </style><p>
+        <td class="cell_right" ><p style="white-space:nowrap;">
             <select id="lngCurrentPage" class="selNum4" onfocus="this.prevValue=this.value;" onchange="asReDisplay_MeisaiSearch(this);">
             <% If apMeisaiDBResult.RecordCnt > 0 Then %>
             <%  For xIdx = 1 To xMaxPage %>
@@ -1670,13 +1669,11 @@ Sub asCreateHtml_MeisaiSearch_Result()
             <% Else %>
                 <option value="0" selected>0</option>
             <% End If %>
-            </select>
-            /<% cwStr(xMaxPage) %>ページ </p>
+            </select> 
+            /<% cwStr(xMaxPage) %>ページ</p>
         </td>
-        <td width="60px" class="cell_left">
-            <style type="text/css"> p { white-space:nowrap;} </style><p>
-            （<% cwStr(aplngDataCount) %>件）
-                </p>
+        <td width="60px" class="cell_left"><p style="white-space:nowrap;">
+            （<% cwStr(aplngDataCount) %>件）</p>
         </td>
         <td width="45px">
             <img src="<% cwStr(G_CON_IMG_BTN_PAGE_NEXT) %>" id="imgPageNext_MeisaiSearch" class="img_button" style="visibility:<% cwStr(xVisibleBtnNext) %>;" alt="次ページに進む" title="次ページに進む"
@@ -1686,18 +1683,17 @@ Sub asCreateHtml_MeisaiSearch_Result()
             <img src="<% cwStr(G_CON_IMG_BTN_PAGE_NEXT2) %>" id="imgPageNext2_MeisaiSearch" class="img_button" style="visibility:<% cwStr(xVisibleBtnNext) %>;" alt="最終ページに進む" title="最終ページに進む"
              onclick="asReDisplay_MeisaiSearch(this);" />
         </td>
-        <td width="140px" class="cell_right" style="padding-right: 10px">
-            <style type="text/css"> p { white-space:nowrap;} </style><p>
+        <td width="140px" class="cell_right" style="padding-right: 10px"><p style="white-space:nowrap;">
             表示件数
             <select id="lngMeisaiDisplayCount" onfocus="this.prevValue=this.value;" onchange="asReDisplay_MeisaiSearch(this);">
             <% For xIdx = 0 To UBound(aparrMaxCount) %>
                 <option value="<% cwStr(aparrMaxCount(xIdx)) %>" <% cwStr(cfCompareToSelected(aplngDisplayCount, aparrMaxCount(xIdx))) %>><% cwStr(aparrMaxCount(xIdx)) %></option>
             <% Next %>
             </select>
-            件 </p>
+            件</p>
         </td>
         <% If apblnShowKeikakuWarn Then %>
-        <td width="560px" height="45px" class="cell_left" style="padding-left: 10px">
+        <td width="560px" class="cell_left" style="padding-left: 10px">
             <div class="forMessage" style="margin-top: 5px;">
                 ※計画値を初期表示しています。表示データは更新ボタンを押下するまで反映されません。<br>
                 （必要に応じて、数量の修正を行ってください）
