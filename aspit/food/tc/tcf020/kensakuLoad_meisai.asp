@@ -19,7 +19,7 @@ Response.Clear()
 '*              : Rev 16.7.11  追加対応（生産管理対象外でも計画入力有りのメニューは入力可とする） by 吉村
 '*              : Rev 22.1.17  No.268 生産計画発注リスト出力条件の追加 by 鈴木
 '*          　  : Rev 22.7.7   V2A9-301 iOS15・iPadOS15対応(s-1139) by 中間
-'*              : Rev 22.7.7   V2A9-301 iOS15・iPadOS15対応(s-1139) 追加分 by 村山
+'*              : Rev 22.7.7   V2A9-301 iOS15・iPadOS15対応(s-1139) by 村山
 '************************************************************************
     
     '--------------------------------------------------------
@@ -1562,8 +1562,8 @@ Sub asCreateHtml_MeisaiSearch_Result()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.20  No.15_021 生産管理(ベーカリー店舗内向け) 新規作成 by 吉村
-'*          　  : Rev 22.7.7   V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
-'*              : Rev 22.7.7   V2A9-301 iOS15・iPadOS15対応(s-1139) 追加分 by 村山
+'*          　  : Rev 22.7.7   V2A9-301 iOS15・iPadOS15対応(s-1139) by 中間
+'*              : Rev 22.7.7   V2A9-301 iOS15・iPadOS15対応(s-1139) by 村山
 '************************************************************************
     Const DIFF_JIKANTAI_USE         = -1
     Const DIFF_TOTAL_SEISAN_AMOUNT  = 1
@@ -1660,7 +1660,7 @@ Sub asCreateHtml_MeisaiSearch_Result()
             <img src="<% cwStr(G_CON_IMG_BTN_PAGE_PREV) %>" id="imgPagePrev_MeisaiSearch" class="img_button" style="visibility:<% cwStr(xVisibleBtnPrev) %>;" alt="前ページに戻る" title="前ページに戻る"
              onclick="asReDisplay_MeisaiSearch(this);" />
         </td>
-        <td class="cell_right" style="white-space:nowrap;">
+        <td width="140px" class="cell_right" style="white-space:nowrap;">
             <select id="lngCurrentPage" class="selNum4" onfocus="this.prevValue=this.value;" onchange="asReDisplay_MeisaiSearch(this);">
             <% If apMeisaiDBResult.RecordCnt > 0 Then %>
             <%  For xIdx = 1 To xMaxPage %>
