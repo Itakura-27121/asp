@@ -1,12 +1,12 @@
-<!-- Rev 22.5.26 const_img.asp -->
+<!-- Rev 22.9.22 const_img.asp -->
 <%
 '************************************************************************
 '*  ファイル名  : const_img.asp
 '*  機能概要    : システム上で共通使用する画像のパスを全て定数宣言する
 '*  備考        : このファイルの更新時は今後更新履歴は書かない。
-'*              : ★１行目のリビジョンのみ更新する
+'*              : ★更新履歴の２行目以降は定期的に削除して差し替えること
 '*  更新履歴    : Rev 14.10.30 新規作成 vbs_const.asp から分離 吉村
-'*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
+'*              : Rev 22.9.22  V2A9-359 仕訳データダウンロード機能の追加（s-1157） by 吉村
 '************************************************************************
 '★★★ 注意事項 ★★★
 ' ファイル名・定数名の命名時はすでにあるものを参考にすること
@@ -581,6 +581,7 @@ Const G_CON_IMG_CMD_SEIKYUSHO                   = "../../../food/common_t/images
 Const G_CON_IMG_CMD_GOTO_URIAGE_UPLOAD			= "../../../food/common_t/images/command/GotoUriageUpload.gif"			'コマンドの『売上アップロード』ボタン
 Const G_CON_IMG_CMD_ORDERS_PROSPECTS			= "../../../food/common_t/images/command/JuchuYotei.gif"			    'コマンドの『受注予定照会』ボタン
 Const G_CON_IMG_CMD_ORDERS_INQUIRY			    = "../../../food/common_t/images/command/JuchuShokai.gif"			    'コマンドの『受注照会』ボタン
+Const G_CON_IMG_CMD_URI_KOG_GEN_SHIWAKE_CONFIG  = "../../../food/common_t/images/command/UriKogGenShiwakeConfig.gif"    'コマンドの『売上・小口現金仕訳設定』ボタン
 
 '↓定数命名違反
 Const G_CON_IMG_ICON_TMF_KYUJITSU						= "../../../food/common_t/images/button/tmfKyujitsu.gif"					'休日設定ボタン
