@@ -2,14 +2,15 @@
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
-'*	ファイル名		: common_vbs.asp
-'*	機能概要		: 会計連携ダウンロード：共通VBScript
-'*	備考			:
-'*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
-'*					: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
-'*					: Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
-'*                  : Rev 19.2.21  変換表設定レイヤのレイアウトが崩れている部分を修正(help-3384) by 末永
-'*                  : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
+'*  ファイル名  : common_vbs.asp
+'*  機能概要    : 会計連携ダウンロード：共通VBScript
+'*  備考        :
+'*  更新履歴    : Rev 11.11.4  新規作成 by 吉村
+'*              : Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*              : Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
+'*              : Rev 19.2.21  変換表設定レイヤのレイアウトが崩れている部分を修正(help-3384) by 末永
+'*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
+'*              : Rev 22.9.22  V2A9-359 仕訳データダウンロード機能の追加（s-1157） by 吉村
 '************************************************************************
 '■定数宣言
 Const P_CON_LOG_NAME = "tsf230"
@@ -21,10 +22,15 @@ Const P_CON_MAX_COUNT_DEFAULT = 10 '定期出力実行履歴最大表示件数
 Const P_CON_SUB_TITLE_ID = 18007
 Const P_CON_SUB_TITLE_NO = 0
 Const P_CON_SUB_TITLE_NO_1 = 1    '先方負担手数料設定画面
+Dim apintSubTitleNo
 
 Const P_CON_KBN_KEIHI_ALL = 9
 Const P_CON_KBN_KEIHI_KEIHIKAMOKU = 1
 Const P_CON_KBN_KEIHI_SHIIREKAMOKU = 0
+
+Const P_CON_FILTER_EXISTS     = 1   '設定済
+Const P_CON_FILTER_NOT_EXISTS = 0   '未設定
+Const P_CON_FILTER_ALL        = 9   '全て
 
 '--- ﾛｸﾞｲﾝ情報による表示DLﾊﾟﾀｰﾝ区分
 Const P_CON_DL_PATTERN_KBN_HONBU		= "1,3,11,13,30,31,32,50,51,52,53"	'--- 本部ﾛｸﾞｲﾝ

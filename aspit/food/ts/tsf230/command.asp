@@ -2,12 +2,13 @@
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
-'*	ファイル名		: command.asp
-'*	機能概要		: コマンド画面表示
-'*	備考			:
-'*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
-'*					: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
-'*                  : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
+'*  ファイル名  : command.asp
+'*  機能概要    : コマンド画面表示
+'*  備考        :
+'*  更新履歴    : Rev 11.11.4  新規作成 by 吉村
+'*              : Rev 15.6.18  定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*              : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 川上
+'*              : Rev 22.9.22  V2A9-359 仕訳データダウンロード機能の追加（s-1157） by 吉村
 '************************************************************************
 %>
 <div class="divImageBox">
@@ -17,6 +18,7 @@ Response.Charset = "Shift_JIS"
 	<img src="<% = G_CON_IMG_CMD_CONVERT_CONFIG %>" id="imgConvertConfig" alt="変換表設定" class="img_left img_button" onclick="frmReload.hidDispMode.value=2;frmReload.submit();" />
     <%If Right(Session("PROCID"), 1) <> "1" Then%>
         <img src="<% = G_CON_IMG_CMD_SENPOU_HUTAN_TESURYO_SETTEI %>" id="SenpouHutanTesuryoSettei" alt="先方負担手数料設定" class="img_left img_button" onclick="frmReload.hidDispMode.value=3;frmReload.submit();" />
+        <img src="<% = G_CON_IMG_CMD_URI_KOG_GEN_SHIWAKE_CONFIG %>" id="imgShiwakeConfig" alt="売上・小口現金仕訳設定" class="img_left img_button" onclick="frmReload.hidDispMode.value=4;frmReload.submit();" />
     <%End If%>
     <%'【右側】%>
 	<% Call csCommonCommandButton("会計連携ダウンロード", Trim(Cstr(Request("hidStartMode"))), SYS_PORTAL_ID_SHIIRE) %>
