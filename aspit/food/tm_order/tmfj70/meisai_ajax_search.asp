@@ -27,6 +27,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.6.10 No.19_007  イートアンド新受発注対応_発注支援（s-898）by 白水
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '*              : Rev 22.7.14  V2A9-410 【保守対応】食材管理設定マスタのタイムアウトエラーについて by 松尾
+'*              : Rev 22.9.27  V2A9-413 食材管理設定マスタのレスポンス向上対応（s-1182）  by 松尾
 '************************************************************************
     Dim apstrKitenDay           '基点日
     Dim apTenpoMeisho           '店舗名称
@@ -431,6 +432,7 @@ Function afInsertWork_MeisaiSearch()
     Dim xObjArgument
     
     Dim xStrTenpoAndGyotaiShiborikomi
+    Dim xSubWhereQueryForLoop
     Dim xStrHacchuShienHoushikiNumberList
 	
 	afInsertWork_MeisaiSearch = False
@@ -805,37 +807,33 @@ Function afInsertWork_MeisaiSearch()
         Call xParameterList.AddVarchar("%" & cfConvertToHanKana(apstrName) & "%", 52) '企業食材名称(ひらがな・カタカナを半角カタカナに変換)
     End If
     
+    'M_食材管理設定の発注支援区分のナンバーリスト
+	xStrHacchuShienHoushikiNumberList = cfIIF(apintHacchuShienKbn = P_CON_SEL_HACCHU_SHIEN_HACCHUTEN,"3,4,6,0","1,2,5,7,0")
     
     'M_食材管理設定の店舗と業態の絞り込み条件
     xStrTenpoAndGyotaiShiborikomi = ""
     If( apSetteiTanni = P_CON_RDO_SETTEITANNI_GYOTAI )Then
 		xStrTenpoAndGyotaiShiborikomi = xStrTenpoAndGyotaiShiborikomi & "        AND M_食材管理設定.業態CD = WK_食材一覧.業態CD"
 		xStrTenpoAndGyotaiShiborikomi = xStrTenpoAndGyotaiShiborikomi & "        AND M_食材管理設定.店舗CD = 0 "
-        '発注支援複合設定区分=1（ON）かつ、設定単位=店舗単位でループ処理の場合
-        If( xFukugoTenpoCountTo = 1)Then
-            'ループ一回目（業態データを取得時）
-		    If( xFukugoTenpoCount = 0 )Then
-                'M_食材管理設定に選択店舗かつ同じ食材CDが存在した場合、取得しない
-                xStrTenpoAndGyotaiShiborikomi = xStrTenpoAndGyotaiShiborikomi & "     AND NOT EXISTS ( SELECT * FROM M_食材管理設定 AS TEMP WHERE TEMP.企業CD = WK_食材一覧.企業CD AND TEMP.企業食材CD = WK_食材一覧.企業食材CD "
-		        xStrTenpoAndGyotaiShiborikomi = xStrTenpoAndGyotaiShiborikomi & "                                                AND TEMP.発注点数量ﾊﾟﾀｰﾝCD = M_発注点数量ﾊﾟﾀｰﾝ.発注点数量ﾊﾟﾀｰﾝCD "  
-		        xStrTenpoAndGyotaiShiborikomi = xStrTenpoAndGyotaiShiborikomi & "                                                AND TEMP.店舗CD = ? ) "  
-		        Call xParameterList.AddNumeric(apTenpoCd, 4, 0)	                '店舗CD
-                'M_食材管理設定に存在する業態設定済みのデータのみ取得する
-                xStrTenpoAndGyotaiShiborikomi = xStrTenpoAndGyotaiShiborikomi & "     AND EXISTS ( SELECT * FROM M_食材管理設定 AS TEMP WHERE TEMP.企業CD = WK_食材一覧.企業CD AND TEMP.企業食材CD = WK_食材一覧.企業食材CD "
-		        xStrTenpoAndGyotaiShiborikomi = xStrTenpoAndGyotaiShiborikomi & "                                            AND TEMP.発注点数量ﾊﾟﾀｰﾝCD = M_発注点数量ﾊﾟﾀｰﾝ.発注点数量ﾊﾟﾀｰﾝCD "  
-		        xStrTenpoAndGyotaiShiborikomi = xStrTenpoAndGyotaiShiborikomi & "                                            AND TEMP.業態CD = WK_食材一覧.業態CD ) "  
-			End If
-        End If
-   Else
+    Else
 		xStrTenpoAndGyotaiShiborikomi = xStrTenpoAndGyotaiShiborikomi & "        AND WK_食材一覧.店舗CD = M_食材管理設定.店舗CD"
 		xStrTenpoAndGyotaiShiborikomi = xStrTenpoAndGyotaiShiborikomi & "        AND M_食材管理設定.業態CD = 0 "
-   End If
+    End If
 
-
-	'M_食材管理設定の発注支援区分のナンバーリスト
-	xStrHacchuShienHoushikiNumberList = ""
-	xStrHacchuShienHoushikiNumberList = cfIIF(apintHacchuShienKbn = P_CON_SEL_HACCHU_SHIEN_HACCHUTEN,"3,4,6,0","1,2,5,7,0")
-	
+    'ループ一回目（業態データを取得時）の場合、業態設定は店舗設定が存在したら取得しないという考慮が必要なので、こちらの条件を使用する
+    xSubWhereQueryForLoop = ""
+    If( xFukugoTenpoCountTo = 1 And xFukugoTenpoCount = 0)Then
+        'M_食材管理設定に選択店舗かつ同じ食材CDが存在した場合、取得しない
+        xSubWhereQueryForLoop = xSubWhereQueryForLoop & " AND NOT EXISTS ( SELECT * FROM M_食材管理設定 AS TEMP WHERE TEMP.企業CD = WK_食材一覧.企業CD AND TEMP.企業食材CD = WK_食材一覧.企業食材CD "
+		xSubWhereQueryForLoop = xSubWhereQueryForLoop & "                  AND TEMP.発注点数量ﾊﾟﾀｰﾝCD = M_発注点数量ﾊﾟﾀｰﾝ.発注点数量ﾊﾟﾀｰﾝCD "  
+		xSubWhereQueryForLoop = xSubWhereQueryForLoop & "                  AND TEMP.業態CD = 0 AND TEMP.店舗CD = ? ) "  
+		Call xParameterList.AddNumeric(apTenpoCd, 4, 0)	                '店舗CD
+        'M_食材管理設定に存在する業態設定済みのデータのみ取得する
+        xSubWhereQueryForLoop = xSubWhereQueryForLoop & " AND EXISTS ( SELECT * FROM M_食材管理設定 AS TEMP WHERE TEMP.企業CD = WK_食材一覧.企業CD AND TEMP.企業食材CD = WK_食材一覧.企業食材CD "
+		xSubWhereQueryForLoop = xSubWhereQueryForLoop & "              AND TEMP.発注点数量ﾊﾟﾀｰﾝCD = M_発注点数量ﾊﾟﾀｰﾝ.発注点数量ﾊﾟﾀｰﾝCD "  
+		xSubWhereQueryForLoop = xSubWhereQueryForLoop & "              AND TEMP.業態CD = WK_食材一覧.業態CD AND TEMP.店舗CD = 0 "  
+        xSubWhereQueryForLoop = xSubWhereQueryForLoop & "              AND M_食材管理設定.発注支援計算方法 IN (" & xStrHacchuShienHoushikiNumberList & ")) "
+    End If
 
     apSettei = apintSettei
     '発注支援複合設定区分=1（ON）かつ、設定単位=店舗単位かつ業態設定が「設定済み」「全件」の場合
@@ -848,81 +846,78 @@ Function afInsertWork_MeisaiSearch()
     End If
     
     '設定
-    Select Case apSettei
-    Case P_CON_RDO_SETTEI_SETTEIZUMI '設定済
-			xSql = xSql & " AND EXISTS ( SELECT * FROM M_食材管理設定 WHERE M_食材管理設定.企業CD = WK_食材一覧.企業CD AND M_食材管理設定.企業食材CD = WK_食材一覧.企業食材CD "
-			xSql = xSql & xStrTenpoAndGyotaiShiborikomi
-            xSql = xSql & " AND M_食材管理設定.発注支援計算方法 IN (" & xStrHacchuShienHoushikiNumberList & ")) "
-            '発注支援複合設定区分=1（ON）かつ、設定単位=店舗単位の場合の場合
-            If( apHacchuShienFukugouSetteiKubun = 1 AND apintSetteiTanni = P_CON_RDO_SETTEITANNI_TENPO )Then
-                '店舗データを取得時
-		        If( xFukugoTenpoCountTo = 0)Then
-                     '業態設定
-                    Select Case apintGyotaiSettei
-                    Case P_CON_RDO_SETTEI_MISETTEI '未設定
-                        xSql = xSql & "     AND  NOT EXISTS ( SELECT * FROM M_食材管理設定 WHERE M_食材管理設定.企業CD = WK_食材一覧.企業CD AND M_食材管理設定.企業食材CD = WK_食材一覧.企業食材CD "
-		    	        xSql = xSql & xStrTenpoAndGyotaiShiborikomi
-			            xSql = xSql & "     AND M_食材管理設定.発注支援計算方法 NOT IN (" & xStrHacchuShienHoushikiNumberList & ",0) ) "
-                        xSql = xSql & "     AND [WK_食材一覧].企業食材CD NOT IN ( SELECT 企業食材CD FROM M_食材管理設定 WHERE M_食材管理設定.企業CD = WK_食材一覧.企業CD AND M_食材管理設定.企業食材CD = WK_食材一覧.企業食材CD "
-		                xSql = xSql & "                                            AND M_食材管理設定.業態CD = ?  "  
-		                Call xParameterList.AddNumeric(apGyotaiCode, 4, 0)	                '業態CD
-        			    xSql = xSql & "AND M_食材管理設定.企業食材CD IN( SELECT 企業食材CD FROM M_食材管理設定 WHERE M_食材管理設定.企業CD = WK_食材一覧.企業CD AND M_食材管理設定.企業食材CD = WK_食材一覧.企業食材CD "
-		                xSql = xSql & "                 AND M_食材管理設定.店舗CD = ? )) "  
-		                Call xParameterList.AddNumeric(apTenpoCd, 4, 0)	                '店舗CD
-                        xSql = xSql & "     AND WK_食材一覧.企業食材CD  IN ( SELECT 企業食材CD FROM M_食材管理設定 WHERE M_食材管理設定.企業CD = WK_食材一覧.企業CD AND M_食材管理設定.企業食材CD = WK_食材一覧.企業食材CD "
-		                xSql = xSql & "                 AND M_食材管理設定.店舗CD = ? ) "  
-		                Call xParameterList.AddNumeric(apTenpoCd, 4, 0)	                '店舗CD
-                    End Select
-                End If  
-		        If( xFukugoTenpoCount = 1 )Then
-                    '業態設定
-                    Select Case apintGyotaiSettei
-                    Case P_CON_RDO_SETTEI_SETTEIZUMI '設定済
-                        xSql = xSql & "     AND  WK_食材一覧.企業食材CD IN ( SELECT 企業食材CD FROM M_食材管理設定 WHERE M_食材管理設定.企業CD = WK_食材一覧.企業CD AND M_食材管理設定.企業食材CD = WK_食材一覧.企業食材CD "
-		                xSql = xSql & "                                            AND M_食材管理設定.業態CD = ? ) "  
-		                Call xParameterList.AddNumeric(apGyotaiCode, 4, 0)	                '業態CD
-                    End Select
+    If xSubWhereQueryForLoop <> "" Then
+        xSql = xSql & xSubWhereQueryForLoop
+    Else
+        Select Case apSettei
+        Case P_CON_RDO_SETTEI_SETTEIZUMI '設定済
+			    xSql = xSql & " AND EXISTS ( SELECT * FROM M_食材管理設定 WHERE M_食材管理設定.企業CD = WK_食材一覧.企業CD AND M_食材管理設定.企業食材CD = WK_食材一覧.企業食材CD "
+			    xSql = xSql & xStrTenpoAndGyotaiShiborikomi
+                xSql = xSql & " AND M_食材管理設定.発注支援計算方法 IN (" & xStrHacchuShienHoushikiNumberList & ")) "
+                '発注支援複合設定区分=1（ON）かつ、設定単位=店舗単位の場合の場合
+                If( apHacchuShienFukugouSetteiKubun = 1 AND apintSetteiTanni = P_CON_RDO_SETTEITANNI_TENPO )Then
+                    '店舗データを取得時
+		            If( xFukugoTenpoCountTo = 0)Then
+                         '業態設定
+                        Select Case apintGyotaiSettei
+                        Case P_CON_RDO_SETTEI_MISETTEI '未設定
+                            xSql = xSql & "     AND  NOT EXISTS ( SELECT * FROM M_食材管理設定 WHERE M_食材管理設定.企業CD = WK_食材一覧.企業CD AND M_食材管理設定.企業食材CD = WK_食材一覧.企業食材CD "
+		    	            xSql = xSql & xStrTenpoAndGyotaiShiborikomi
+			                xSql = xSql & "     AND M_食材管理設定.発注支援計算方法 NOT IN (" & xStrHacchuShienHoushikiNumberList & ",0) ) "
+                            xSql = xSql & "     AND [WK_食材一覧].企業食材CD NOT IN ( SELECT 企業食材CD FROM M_食材管理設定 WHERE M_食材管理設定.企業CD = WK_食材一覧.企業CD AND M_食材管理設定.企業食材CD = WK_食材一覧.企業食材CD "
+		                    xSql = xSql & "                                            AND M_食材管理設定.業態CD = ?  "  
+		                    Call xParameterList.AddNumeric(apGyotaiCode, 4, 0)	                '業態CD
+        			        xSql = xSql & "AND M_食材管理設定.企業食材CD IN( SELECT 企業食材CD FROM M_食材管理設定 WHERE M_食材管理設定.企業CD = WK_食材一覧.企業CD AND M_食材管理設定.企業食材CD = WK_食材一覧.企業食材CD "
+		                    xSql = xSql & "                 AND M_食材管理設定.店舗CD = ? )) "  
+		                    Call xParameterList.AddNumeric(apTenpoCd, 4, 0)	                '店舗CD
+                            xSql = xSql & "     AND WK_食材一覧.企業食材CD  IN ( SELECT 企業食材CD FROM M_食材管理設定 WHERE M_食材管理設定.企業CD = WK_食材一覧.企業CD AND M_食材管理設定.企業食材CD = WK_食材一覧.企業食材CD "
+		                    xSql = xSql & "                 AND M_食材管理設定.店舗CD = ? ) "  
+		                    Call xParameterList.AddNumeric(apTenpoCd, 4, 0)	                '店舗CD
+                        End Select
+                    End If  
+		            If( xFukugoTenpoCount = 1 )Then
+                        '業態設定
+                        Select Case apintGyotaiSettei
+                        Case P_CON_RDO_SETTEI_SETTEIZUMI '設定済
+                            xSql = xSql & "     AND  WK_食材一覧.企業食材CD IN ( SELECT 企業食材CD FROM M_食材管理設定 WHERE M_食材管理設定.企業CD = WK_食材一覧.企業CD AND M_食材管理設定.企業食材CD = WK_食材一覧.企業食材CD "
+		                    xSql = xSql & "                                            AND M_食材管理設定.業態CD = ? ) "  
+		                    Call xParameterList.AddNumeric(apGyotaiCode, 4, 0)	                '業態CD
+                        End Select
+                    End If
                 End If
-            End If
-    Case P_CON_RDO_SETTEI_MISETTEI '未設定
-			xSql = xSql & " AND NOT EXISTS ( SELECT * FROM M_食材管理設定 WHERE M_食材管理設定.企業CD = WK_食材一覧.企業CD AND M_食材管理設定.企業食材CD = WK_食材一覧.企業食材CD "
-			xSql = xSql & xStrTenpoAndGyotaiShiborikomi
-			xSql = xSql & " ) "
-            If( apHacchuShienFukugouSetteiKubun = 1 AND apintSetteiTanni = P_CON_RDO_SETTEITANNI_TENPO )Then
-                '店舗データを取得時
-		        If( xFukugoTenpoCountTo = 0)Then
-                     '業態設定
-                    Select Case apintGyotaiSettei
-                    Case P_CON_RDO_SETTEI_MISETTEI '未設定
-                        xSql = xSql & "     AND  NOT EXISTS ( SELECT * FROM M_食材管理設定 WHERE M_食材管理設定.企業CD = WK_食材一覧.企業CD AND M_食材管理設定.企業食材CD = WK_食材一覧.企業食材CD "
-		    	        xSql = xSql & xStrTenpoAndGyotaiShiborikomi
-			            xSql = xSql & "     AND M_食材管理設定.発注支援計算方法 NOT IN (" & xStrHacchuShienHoushikiNumberList & ",0) ) "
-                        xSql = xSql & "     AND (WK_食材一覧.企業食材CD NOT IN ( SELECT 企業食材CD FROM M_食材管理設定 WHERE M_食材管理設定.企業CD = WK_食材一覧.企業CD AND M_食材管理設定.企業食材CD = WK_食材一覧.企業食材CD "
-		                xSql = xSql & "                                            AND M_食材管理設定.業態CD = ?  "  
-		                Call xParameterList.AddNumeric(apGyotaiCode, 4, 0)	                '業態CD
-        			    xSql = xSql & "AND WK_食材一覧.企業食材CD NOT IN( SELECT 企業食材CD FROM M_食材管理設定 WHERE M_食材管理設定.企業CD = WK_食材一覧.企業CD AND M_食材管理設定.企業食材CD = WK_食材一覧.企業食材CD "
-		                xSql = xSql & "                 AND M_食材管理設定.店舗CD = ? ))) "  
-		                Call xParameterList.AddNumeric(apTenpoCd, 4, 0)	                '店舗CD
-                    End Select
-                End If  
-		        If( xFukugoTenpoCount = 1 )Then
-                    '業態設定
-                    Select Case apintGyotaiSettei
-                    Case P_CON_RDO_SETTEI_SETTEIZUMI '設定済
-                        xSql = xSql & "     AND WK_食材一覧.企業食材CD IN ( SELECT 企業食材CD FROM M_食材管理設定 WHERE M_食材管理設定.企業CD = WK_食材一覧.企業CD AND M_食材管理設定.企業食材CD = WK_食材一覧.企業食材CD "
-		                xSql = xSql & "                                            AND M_食材管理設定.業態CD = ? ) "  
-		                Call xParameterList.AddNumeric(apGyotaiCode, 4, 0)	                '業態CD
-                    End Select
+        Case P_CON_RDO_SETTEI_MISETTEI '未設定
+			    xSql = xSql & " AND NOT EXISTS ( SELECT * FROM M_食材管理設定 WHERE M_食材管理設定.企業CD = WK_食材一覧.企業CD AND M_食材管理設定.企業食材CD = WK_食材一覧.企業食材CD "
+			    xSql = xSql & xStrTenpoAndGyotaiShiborikomi
+			    xSql = xSql & " ) "
+                If( apHacchuShienFukugouSetteiKubun = 1 AND apintSetteiTanni = P_CON_RDO_SETTEITANNI_TENPO )Then
+                    '店舗データを取得時
+		            If( xFukugoTenpoCountTo = 0)Then
+                         '業態設定
+                        Select Case apintGyotaiSettei
+                        Case P_CON_RDO_SETTEI_MISETTEI '未設定
+                            xSql = xSql & "     AND  NOT EXISTS ( SELECT * FROM M_食材管理設定 WHERE M_食材管理設定.企業CD = WK_食材一覧.企業CD AND M_食材管理設定.企業食材CD = WK_食材一覧.企業食材CD "
+		    	            xSql = xSql & xStrTenpoAndGyotaiShiborikomi
+			                xSql = xSql & "     AND M_食材管理設定.発注支援計算方法 NOT IN (" & xStrHacchuShienHoushikiNumberList & ",0) ) "
+                            xSql = xSql & "     AND (WK_食材一覧.企業食材CD NOT IN ( SELECT 企業食材CD FROM M_食材管理設定 WHERE M_食材管理設定.企業CD = WK_食材一覧.企業CD AND M_食材管理設定.企業食材CD = WK_食材一覧.企業食材CD "
+		                    xSql = xSql & "                                            AND M_食材管理設定.業態CD = ?  "  
+		                    Call xParameterList.AddNumeric(apGyotaiCode, 4, 0)	                '業態CD
+        			        xSql = xSql & "AND WK_食材一覧.企業食材CD NOT IN( SELECT 企業食材CD FROM M_食材管理設定 WHERE M_食材管理設定.企業CD = WK_食材一覧.企業CD AND M_食材管理設定.企業食材CD = WK_食材一覧.企業食材CD "
+		                    xSql = xSql & "                 AND M_食材管理設定.店舗CD = ? ))) "  
+		                    Call xParameterList.AddNumeric(apTenpoCd, 4, 0)	                '店舗CD
+                        End Select
+                    End If  
+		            If( xFukugoTenpoCount = 1 )Then
+                        '業態設定
+                        Select Case apintGyotaiSettei
+                        Case P_CON_RDO_SETTEI_SETTEIZUMI '設定済
+                            xSql = xSql & "     AND WK_食材一覧.企業食材CD IN ( SELECT 企業食材CD FROM M_食材管理設定 WHERE M_食材管理設定.企業CD = WK_食材一覧.企業CD AND M_食材管理設定.企業食材CD = WK_食材一覧.企業食材CD "
+		                    xSql = xSql & "                                            AND M_食材管理設定.業態CD = ? ) "  
+		                    Call xParameterList.AddNumeric(apGyotaiCode, 4, 0)	                '業態CD
+                        End Select
+                    End If
                 End If
-            End If
-    Case P_CON_RDO_SETTEI_ZENKEN '全件
-            If( apHacchuShienFukugouSetteiKubun = 1 AND apintSetteiTanni = P_CON_RDO_SETTEITANNI_TENPO )Then
-                '業態データを取得時
-		        If( xFukugoTenpoCountTo = 1 AND xFukugoTenpoCount = 0)Then
-        			xSql = xSql & " AND EXISTS ( SELECT * FROM M_食材管理設定 WHERE M_食材管理設定.企業CD = WK_食材一覧.企業CD AND M_食材管理設定.企業食材CD = WK_食材一覧.企業食材CD "
-		        	xSql = xSql & xStrTenpoAndGyotaiShiborikomi
-                    xSql = xSql & " AND M_食材管理設定.発注支援計算方法 IN (" & xStrHacchuShienHoushikiNumberList & ")) "
-		        Else
+        Case P_CON_RDO_SETTEI_ZENKEN '全件
+                If( apHacchuShienFukugouSetteiKubun = 1 AND apintSetteiTanni = P_CON_RDO_SETTEITANNI_TENPO )Then
                     '業態設定
                     Select Case apintGyotaiSettei
                     Case P_CON_RDO_SETTEI_SETTEIZUMI '設定済
@@ -942,13 +937,13 @@ Function afInsertWork_MeisaiSearch()
 		    	        xSql = xSql & xStrTenpoAndGyotaiShiborikomi
 			            xSql = xSql & " AND M_食材管理設定.発注支援計算方法 NOT IN (" & xStrHacchuShienHoushikiNumberList & ",0) ) "
                     End Select
+                Else
+			        xSql = xSql & "AND NOT EXISTS ( SELECT * FROM M_食材管理設定 WHERE M_食材管理設定.企業CD = WK_食材一覧.企業CD AND M_食材管理設定.企業食材CD = WK_食材一覧.企業食材CD "
+			        xSql = xSql & xStrTenpoAndGyotaiShiborikomi
+			        xSql = xSql & " AND M_食材管理設定.発注支援計算方法 NOT IN (" & xStrHacchuShienHoushikiNumberList & ",0) ) "
                 End If
-            Else
-			    xSql = xSql & "AND NOT EXISTS ( SELECT * FROM M_食材管理設定 WHERE M_食材管理設定.企業CD = WK_食材一覧.企業CD AND M_食材管理設定.企業食材CD = WK_食材一覧.企業食材CD "
-			    xSql = xSql & xStrTenpoAndGyotaiShiborikomi
-			    xSql = xSql & " AND M_食材管理設定.発注支援計算方法 NOT IN (" & xStrHacchuShienHoushikiNumberList & ",0) ) "
-            End If
-    End Select
+        End Select
+    End If
     
     '発注点数量ﾊﾟﾀｰﾝﾘｽﾄ
     If(  apintHacchuShienKbn = P_CON_SEL_HACCHU_SHIEN_HACCHUTEN AND apHacchutenSuryouPatternCd <> 0 )Then
@@ -994,11 +989,6 @@ Function afInsertWork_MeisaiSearch()
     End If
 
 	'INSERT実行
-	If aplngLogonKigyoCd = 73440271 Then
-		'【20220714：help-8118の暫定対応】タイムアウト秒数を600秒に変更
-		Server.ScriptTimeout=600
-		xParameterList.CommandTimeout = 600
-	End If
 	If Not cfExecSql_Param(xSql, xParameterList, xRcdCount, "afInsertWork_MeisaiSearch(meisai_ajax_search.asp)", apstrLogName, apblnConst_DebugMode) Then
 		apintResultCode = G_CON_RESULT_CODE_NG
 		Set xParameterList = Nothing
