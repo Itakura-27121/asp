@@ -2500,21 +2500,15 @@ Dim xTenpoMSQL			'絞込み店舗マスタSQL
 	    Else
 		    agstrSql2 = agstrSql2 & "      AND " & apstrUriageF & ".売上年月 = " & apstrUriageMF2 & ".売上年月 "
 	    End If
-	    If agintJyoken = 3 Then
-		    agstrSql2 = agstrSql2 & "    INNER JOIN " & xTenpoMSQL
-		    agstrSql2 = agstrSql2 & "       ON A_日別売上F.企業CD = M_店舗.企業CD "
-		    agstrSql2 = agstrSql2 & "      AND A_日別売上F.店舗CD = M_店舗.店舗CD "
-	    End If
+		agstrSql2 = agstrSql2 & "    INNER JOIN " & xTenpoMSQL
+		agstrSql2 = agstrSql2 & "       ON " & apstrUriageF & ".企業CD = M_店舗.企業CD "
+		agstrSql2 = agstrSql2 & "      AND " & apstrUriageF & ".店舗CD = M_店舗.店舗CD "
 	    agstrSql2 = agstrSql2 & "        WHERE " & apstrUriageF & ".企業CD = " & aplngSelKigyoCd
 	    agstrSql2 = agstrSql2 &                apstrWhereDateRU
 	    agstrSql2 = agstrSql2 & "        GROUP BY " & apstrUriageF & ".企業CD "
 	    agstrSql2 = agstrSql2 & "               , " & apstrUriageF & ".店舗CD "
 	    agstrSql2 = agstrSql2 & "      ) AS WA_R売上F "
-	    '店舗マスタ
-	    agstrSql2 = agstrSql2 & " INNER JOIN " & xTenpoMSQL
-	    agstrSql2 = agstrSql2 & "    ON WA_R売上F.企業CD = M_店舗.企業CD " 
-	    agstrSql2 = agstrSql2 & "   AND WA_R売上F.店舗CD = M_店舗.店舗CD "
-        agstrSql2 = agstrSql2 & "      ) AS 更新対象 "
+        agstrSql2 = agstrSql2 & " ) AS 更新対象 "
         agstrSql2 = agstrSql2 & "   ON SVA_売上日報.SESSIONID = 更新対象.SESSIONID "
         agstrSql2 = agstrSql2 & "  AND SVA_売上日報.作成日時  = 更新対象.作成日時 "
         agstrSql2 = agstrSql2 & "  AND SVA_売上日報.企業CD    = 更新対象.企業CD "
