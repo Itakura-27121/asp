@@ -35,6 +35,7 @@
 '*              : Rev 19.08.29 No.18_015 軽減税率対応(s-57)  by 白水
 '*              : Rev 21.6.14   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '*              : Rev 22.6.15  V2A9-391 NECモバイル　売上日報差額の件（help-7928） by 鈴木
+'*              : Rev 22.9.27  【保守対応】V2A9-438 【売上日報】アクセス集中エラー(help-8202) by 松尾
 '************************************************************************
 'hidPhase = 0：検索実行
 'hidPhase = 1：プレビュー
@@ -1907,10 +1908,9 @@ Dim xTenpoMSQL			'絞込み店舗マスタSQL
 
         '◇ SELECT項目 ◇
         agstrSql2 = agstrSql2 & "'" & SESSION.SessionID & "' AS SESSIONID"
-        agstrSql2 = agstrSql2 & ",'" & pNow & "' AS 作成日時"
-        agstrSql2 = agstrSql2 & "," & apstrUriageF & ".企業CD "
-        agstrSql2 = agstrSql2 & "," & apstrUriageF & ".店舗CD "
-
+        agstrSql2 = agstrSql2 & " ,'" & pNow & "' AS 作成日時"
+        agstrSql2 = agstrSql2 & " , WA_R売上F.企業CD "
+        agstrSql2 = agstrSql2 & " , WA_R売上F.店舗CD "
         agstrSql2 = agstrSql2 & " , WA_R売上F.R総売上 "
 	    agstrSql2 = agstrSql2 & " , WA_R売上F.R割引件数 "
 	    agstrSql2 = agstrSql2 & " , WA_R売上F.R割引金額 "
@@ -2188,14 +2188,7 @@ Dim xTenpoMSQL			'絞込み店舗マスタSQL
 
         '◇ 抽出ファイル ◇
 	    '売上ファイル
-	    agstrSql2 = agstrSql2 & "  FROM " & apstrUriageF_Sub
-	    '店舗マスタ
-	    agstrSql2 = agstrSql2 & " INNER JOIN " & xTenpoMSQL
-	    agstrSql2 = agstrSql2 & "    ON " & apstrUriageF & ".企業CD = M_店舗.企業CD " 
-	    agstrSql2 = agstrSql2 & "   AND " & apstrUriageF & ".店舗CD = M_店舗.店舗CD "
-
-    	    '○ 売上ファイル ○
-	    agstrSql2 = agstrSql2 & "  LEFT JOIN "
+	    agstrSql2 = agstrSql2 & "  FROM "
 	    agstrSql2 = agstrSql2 & "      (SELECT " & apstrUriageF & ".企業CD "
 	    agstrSql2 = agstrSql2 & "            , " & apstrUriageF & ".店舗CD "
 	    agstrSql2 = agstrSql2 & "            , SUM(" & apstrUriageF & ".総売上) AS R総売上 "
@@ -2517,8 +2510,7 @@ Dim xTenpoMSQL			'絞込み店舗マスタSQL
 	    agstrSql2 = agstrSql2 & "        GROUP BY " & apstrUriageF & ".企業CD "
 	    agstrSql2 = agstrSql2 & "               , " & apstrUriageF & ".店舗CD "
 	    agstrSql2 = agstrSql2 & "      ) AS WA_R売上F "
-	    agstrSql2 = agstrSql2 & "    ON " & apstrUriageF & ".企業CD = WA_R売上F.企業CD "
-	    agstrSql2 = agstrSql2 & "   AND " & apstrUriageF & ".店舗CD = WA_R売上F.店舗CD) AS 更新対象 "
+        agstrSql2 = agstrSql2 & "      ) AS 更新対象 "
         agstrSql2 = agstrSql2 & "   ON SVA_売上日報.SESSIONID = 更新対象.SESSIONID "
         agstrSql2 = agstrSql2 & "  AND SVA_売上日報.作成日時  = 更新対象.作成日時 "
         agstrSql2 = agstrSql2 & "  AND SVA_売上日報.企業CD    = 更新対象.企業CD "
