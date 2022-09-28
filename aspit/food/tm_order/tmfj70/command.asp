@@ -22,8 +22,10 @@ Response.Charset = "Shift_JIS"
 	<img class="img_right img_button CommandButton" name="imgCmdUpdate"		alt="更新"  title="更新"	src="<%= G_CON_IMG_CMD_UPDATE %>">
 	<img class="img_right img_button CommandButton" name="imgCmdUpdate_Jisseki"		alt="更新"  title="更新"	src="<%= G_CON_IMG_CMD_UPDATE %>">
 	<img class="img_right img_button CommandButton" name="imgCmdSupportCancel"	alt="マスタ作成支援中止"  title="マスタ作成支援中止"    src="<% = G_CON_IMG_CMD_MSTSUPPORTCANCEL %>">
-	<img class="img_right img_button CommandButton" name="imgCmdUploadHistory"  alt="UL履歴"     src="<%= G_CON_IMG_CMD_UPLOAD_HISTORY%>">
-	<img class="img_right img_button CommandButton" name="imgCmdUpload"        alt="アップロード" src="<%= G_CON_IMG_CMD_UPLOAD%>">
+	<% If cfGetDeviceTypeWithoutOS() = G_CON_DEVICE_PC Then %>
+		<img class="img_right img_button CommandButton" name="imgCmdUploadHistory"  alt="UL履歴"     src="<%= G_CON_IMG_CMD_UPLOAD_HISTORY%>">
+		<img class="img_right img_button CommandButton" name="imgCmdUpload"        alt="アップロード" src="<%= G_CON_IMG_CMD_UPLOAD%>">
+	<% End If %>
 	<img class="img_right img_button CommandButton" name="imgDownload" alt="ダウンロード" src="<%= G_CON_IMG_CMD_DOWNLOAD %>">
 	<img class="img_right img_button CommandButton" name="imgCmdBack"     alt="戻る" src="<%= G_CON_IMG_CMD_BACK_TO_PREURL %>">
 

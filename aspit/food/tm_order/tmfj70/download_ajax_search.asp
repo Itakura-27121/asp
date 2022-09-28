@@ -537,7 +537,7 @@ Function afInsertWork_MeisaiSearch()
 	xSql = xSql & ",[WK_食材一覧].[企業食材CD]"
 	xSql = xSql & ",[WK_食材一覧].[企業食材名称]"
 	xSql = xSql & ",[WK_食材一覧].[規格]"
-	xSql = xSql & ",ISNULL(M_食材管理設定.発注支援計算方法, ISNULL( 食材発注支援計算方法 , 0 )) AS 発注支援計算方法"
+	xSql = xSql & ",ISNULL(M_食材管理設定.発注支援計算方法, 0 ) AS 発注支援計算方法"
 	xSql = xSql & ",ISNULL(M_食材管理設定.発注定量,0) AS 発注定量"
     If( apSetteiTanni = P_CON_RDO_SETTEITANNI_GYOTAI )Then
     	xSql = xSql & "," & afGetSqlGyosyaOrKigyoForGyotai("TEMP_単価単位.単位名称" , "TEMP_単価単位_本部.単位名称") & " AS 単価単位名称"
