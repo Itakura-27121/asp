@@ -15,6 +15,7 @@ Response.Charset = "Shift_JIS"
 	Dim apintHacchuBunruiMeisai_ExecRate		'処理率
 	Dim apstrHacchuBunruiMeisai_ShoriId			'処理ID
 	Dim apintHacchuBunruiMeisai_ObRegistStatus	'ＯＢ反映状態
+    Dim apintHacchuBunruiMeisai_ServerName      'サーバー名
 	Dim apintHacchuBunruiMeisai_ErrorMessage	'固有エラーメッセージ
 	
 Sub asInitialize_HacchuBunruiMeisai()
@@ -24,6 +25,7 @@ Sub asInitialize_HacchuBunruiMeisai()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 13.6.3   No.13_002 アイビー向け開発 新規作成 by 吉村
+'*              : Rev 22.9.28  V2A9-402　メニューマスタ画面における削除エラーの改修 by大隈
 '************************************************************************
 Dim xWshShell
 Dim xstrExe
@@ -47,6 +49,7 @@ Dim xstrExecDate
 	apintHacchuBunruiMeisai_ObRegistStatus	= cfRequestToCInt("hidObRegistStatus", P_CON_OB_REGIST_STATUS_NONE)
 	apintHacchuBunruiMeisai_ExecRate		= 0
 	apstrHacchuBunruiMeisai_ShoriId			= cfNullToDefault(cfRequestToCStr("hidShoriId"), "0")
+    apintHacchuBunruiMeisai_ServerName      = cfGetServerName()
 	apintHacchuBunruiMeisai_ErrorMessage	= ""
 	If apblnConst_DebugMode Then
 		Call csOutputLogDebug("asInitialize_HacchuBunruiMeisai(hacchuBunruiMeisai_vbs.asp)", "【RecipeUpdateDate】" & apstrSearch_RecipeUpdateDate, apblnConst_DebugMode)
@@ -116,6 +119,7 @@ Dim xstrExecDate
 		xstrExe = xstrExe & " """ & Session.SessionID & """"
 		xstrExe = xstrExe & " """ & apstrHacchuBunruiMeisai_CreateDate & """"
 		xstrExe = xstrExe & " """ & apstrLogonUserId & """"
+        xstrExe = xstrExe & " """ & apintHacchuBunruiMeisai_ServerName & """"
 		Call csOutputLogDebug("asInitialize_HacchuBunruiMeisai(hacchuBunruiMeisai_vbs.asp)", "【Exe】" & xstrExe, apblnConst_DebugMode)
 		On Error Resume Next
 		Set xWshShell = Server.CreateObject("WScript.Shell")
