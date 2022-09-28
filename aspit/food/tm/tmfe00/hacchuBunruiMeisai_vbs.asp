@@ -1,6 +1,13 @@
 <!-- hacchuBunruiMeisai_vbs.asp -->
 <%
 Response.Charset = "Shift_JIS"
+'************************************************************************
+' INCLUDE 
+'************************************************************************
+%>
+<!--#INCLUDE FILE="../../../food/common_t/include_core.asp"-->
+
+<%
 	
 	'¡•Ï”éŒ¾
 	Dim apstrHacchuBunruiMeisai_CreateDate		'ì¬“úŽž
@@ -15,6 +22,7 @@ Response.Charset = "Shift_JIS"
 	Dim apintHacchuBunruiMeisai_ExecRate		'ˆ——¦
 	Dim apstrHacchuBunruiMeisai_ShoriId			'ˆ—ID
 	Dim apintHacchuBunruiMeisai_ObRegistStatus	'‚n‚a”½‰fó‘Ô
+    Dim apintHacchuBunruiMeisai_ServerName      'ƒT[ƒo[–¼
 	Dim apintHacchuBunruiMeisai_ErrorMessage	'ŒÅ—LƒGƒ‰[ƒƒbƒZ[ƒW
 	
 Sub asInitialize_HacchuBunruiMeisai()
@@ -47,6 +55,7 @@ Dim xstrExecDate
 	apintHacchuBunruiMeisai_ObRegistStatus	= cfRequestToCInt("hidObRegistStatus", P_CON_OB_REGIST_STATUS_NONE)
 	apintHacchuBunruiMeisai_ExecRate		= 0
 	apstrHacchuBunruiMeisai_ShoriId			= cfNullToDefault(cfRequestToCStr("hidShoriId"), "0")
+    apintHacchuBunruiMeisai_ServerName      = cfGetServerName()
 	apintHacchuBunruiMeisai_ErrorMessage	= ""
 	If apblnConst_DebugMode Then
 		Call csOutputLogDebug("asInitialize_HacchuBunruiMeisai(hacchuBunruiMeisai_vbs.asp)", "yRecipeUpdateDatez" & apstrSearch_RecipeUpdateDate, apblnConst_DebugMode)
@@ -116,6 +125,7 @@ Dim xstrExecDate
 		xstrExe = xstrExe & " """ & Session.SessionID & """"
 		xstrExe = xstrExe & " """ & apstrHacchuBunruiMeisai_CreateDate & """"
 		xstrExe = xstrExe & " """ & apstrLogonUserId & """"
+        xstrExe = xstrExe & " """ & apintHacchuBunruiMeisai_ServerName & """"
 		Call csOutputLogDebug("asInitialize_HacchuBunruiMeisai(hacchuBunruiMeisai_vbs.asp)", "yExez" & xstrExe, apblnConst_DebugMode)
 		On Error Resume Next
 		Set xWshShell = Server.CreateObject("WScript.Shell")
