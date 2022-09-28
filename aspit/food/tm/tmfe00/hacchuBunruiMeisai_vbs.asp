@@ -1,13 +1,6 @@
 <!-- hacchuBunruiMeisai_vbs.asp -->
 <%
 Response.Charset = "Shift_JIS"
-'************************************************************************
-' INCLUDE 
-'************************************************************************
-%>
-<!--#INCLUDE FILE="../../../food/common_t/include_core.asp"-->
-
-<%
 	
 	'¡•Ï”éŒ¾
 	Dim apstrHacchuBunruiMeisai_CreateDate		'ì¬“úŽž
