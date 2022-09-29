@@ -273,10 +273,10 @@ function asInitialize(vResetFlg) {
 		<%'コマンドボタンの表示制御 '%>
 		$("img[name=imgCmdSearch]").show();
 		$("img[name=imgCmdSupport]").show();
-		$("img[name=imgDownload]").show();
 		<% If cfGetDeviceTypeWithoutOS() = G_CON_DEVICE_PC Then %>
 			$("img[name=imgCmdUploadHistory]").show();
-			$("img[name=imgCmdUpload]").show();
+		    $("img[name=imgCmdUpload]").show();
+		    $("img[name=imgDownload]").show();
 		<% End If %>
 		<%'コマンド部の横幅調整 '%>
 		csSetCommandWidth();

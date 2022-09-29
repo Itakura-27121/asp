@@ -25,8 +25,8 @@ Response.Charset = "Shift_JIS"
 	<% If cfGetDeviceTypeWithoutOS() = G_CON_DEVICE_PC Then %>
 		<img class="img_right img_button CommandButton" name="imgCmdUploadHistory"  alt="UL履歴"     src="<%= G_CON_IMG_CMD_UPLOAD_HISTORY%>">
 		<img class="img_right img_button CommandButton" name="imgCmdUpload"        alt="アップロード" src="<%= G_CON_IMG_CMD_UPLOAD%>">
-	<% End If %>
-	<img class="img_right img_button CommandButton" name="imgDownload" alt="ダウンロード" src="<%= G_CON_IMG_CMD_DOWNLOAD %>">
+	    <img class="img_right img_button CommandButton" name="imgDownload" alt="ダウンロード" src="<%= G_CON_IMG_CMD_DOWNLOAD %>">
+    <% End If %>
 	<img class="img_right img_button CommandButton" name="imgCmdBack"     alt="戻る" src="<%= G_CON_IMG_CMD_BACK_TO_PREURL %>">
 
 </div>
