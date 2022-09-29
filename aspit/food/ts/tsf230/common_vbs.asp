@@ -14,7 +14,7 @@ Response.Charset = "Shift_JIS"
 '************************************************************************
 '■定数宣言
 Const P_CON_LOG_NAME = "tsf230"
-Const P_CON_CSS_PATH = "../tsf230/tsf230.css?201902211500"
+Const P_CON_CSS_PATH = "../tsf230/tsf230.css?Rev=22.9.22a"
 Const P_CON_AJAX_TIMEOUT = 10000
 Const P_CON_MAX_COUNT_DEFAULT = 10 '定期出力実行履歴最大表示件数
 
@@ -31,6 +31,12 @@ Const P_CON_KBN_KEIHI_SHIIREKAMOKU = 0
 Const P_CON_FILTER_EXISTS     = 1   '設定済
 Const P_CON_FILTER_NOT_EXISTS = 0   '未設定
 Const P_CON_FILTER_ALL        = 9   '全て
+
+Const P_CON_OUTPUT_TYPE_MULTI = 0   '複合仕訳
+Const P_CON_OUTPUT_TYPE_SINGLE = 1  '単一仕訳
+
+Const P_CON_DATA_SOURCE_MEISAI = 0   '支払明細
+Const P_CON_DATA_SOURCE_TICKET = 1   'チケット
 
 '--- ﾛｸﾞｲﾝ情報による表示DLﾊﾟﾀｰﾝ区分
 Const P_CON_DL_PATTERN_KBN_HONBU		= "1,3,11,13,30,31,32,50,51,52,53"	'--- 本部ﾛｸﾞｲﾝ

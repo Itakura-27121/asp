@@ -1,9 +1,15 @@
 /************************************************************************
-'*	ファイル名		: tsf230.css
-'*	機能概要		: 会計連携ダウンロード固有スタイルシート
-'*	備考			:
-'*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
+'*  ファイル名  : tsf230.css
+'*  機能概要    : 会計連携ダウンロード固有スタイルシート
+'*  備考        :
+'*  更新履歴    : Rev 11.11.4  新規作成 by 吉村
+'*              : Rev 22.9.22  V2A9-359 仕訳データダウンロード機能の追加（s-1157） by 吉村
 '************************************************************************/
+.PopupBackgroundWrapper,
+.PopupBackgroundWrapperSecond,
+.PopupBackgroundWrapperThird {
+	position:fixed;
+}
 /*
  会計連携変換表設定画面(レイヤ)
 */
@@ -86,6 +92,137 @@ td.cell_button {
 	height:auto;
 	padding: 20px 20px 20px 20px;
 	text-align:left;
+}
+/*
+ 売上・小口現金仕訳設定
+*/
+#divRequestArea {
+	margin-top: 10px;
+	display: flex;
+	justify-content: center;
+	
+}
+
+#actionSearch {
+	width: 150px;
+	height: 40px;
+	padding: 3px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	line-height: 1.4em;
+	cursor: pointer;
+	color: white;
+	background-color: blue;
+	border: 1px solid blue;
+	border-radius: 3px;
+	font-size: 10.5pt;
+	font-weight: bold;
+}
+#actionSearch:hover {
+    opacity: 0.75;
+}
+
+#tblShiwakeConfig_TenpoList {
+	margin: 5px 15px;
+}
+
+#divShiwakeConfig_ConfigTargetContainer {
+	margin: 0 0 0 15px;
+	display: flex;
+	flex-direction: row;
+}
+
+#divShiwakeConfig_ConfigMeisaiContainer {
+	margin: 10px 0 0 15px;
+}
+
+#divShiwakeConfigLayerConfig {
+	background-color: white;
+	margin-top: auto;
+	margin-bottom: auto;
+	width: 820px;
+	height: auto;
+	left: 60px;
+}
+
+#divShiwakeConfig_LayerConfigGridContainer {
+	display: grid;
+	grid-template-rows: repeat(4, auto);
+	grid-template-columns: 1fr 1fr;
+	grid-template-areas:
+		" description description "
+		" baseSetting baseSetting "
+		" debitArea   creditArea  "
+		" buttonArea  buttonArea  ";
+	text-align: left;
+}
+
+#divShiwakeConfig_LayerConfigDescription {
+	grid-area: description;
+	padding: 5px;
+}
+#divShiwakeConfig_LayerConfigDescription input {
+	margin-bottom: 10px;
+}
+#divShiwakeConfig_LayerConfigDescriptionContent {
+	padding: 5px;
+}
+#divShiwakeConfig_LayerConfigDescriptionContent > div {
+	display: grid;
+	grid-template-rows: repeat(2, auto);
+	grid-template-columns: 1fr 1fr;
+	grid-template-areas:
+		" baseDesc  baseDesc   "
+		" debitDesc creditDesc ";
+}
+#divShiwakeConfig_LayerConfigDescriptionContent > div > table:nth-child(1) {
+	grid-area: baseDesc;
+}
+#divShiwakeConfig_LayerConfigDescriptionContent > div > table:nth-child(2) {
+	grid-area: debitDesc;
+}
+#divShiwakeConfig_LayerConfigDescriptionContent > div > table:nth-child(3) {
+	grid-area: creditDesc;
+}
+#divShiwakeConfig_LayerConfigDescriptionContent table {
+	margin: 0 10px;
+}
+#divShiwakeConfig_LayerConfigDescriptionContent table tbody tr td:first-child {
+	width: 100px;
+	vertical-align: middle;
+}
+
+#divShiwakeConfig_LayerConfigBaseSetting {
+	grid-area: baseSetting;
+	padding-bottom: 10px;
+}
+
+#divShiwakeConfig_LayerConfigDebitArea {
+	grid-area: debitArea;
+}
+
+#divShiwakeConfig_LayerConfigCreditArea {
+	grid-area: creditArea;
+}
+
+#divShiwakeConfig_LayerConfigButtonArea {
+	grid-area: buttonArea;
+	text-align: center;
+}
+
+#divShiwakeConfig_LayerConfigBaseSetting table,
+#divShiwakeConfig_LayerConfigDebitArea table,
+#divShiwakeConfig_LayerConfigCreditArea table {
+	margin: 0 10px;
+	width: calc(100% - 20px);
+}
+
+#divShiwakeConfig_LayerConfigBaseSetting table tbody tr td:first-child,
+#divShiwakeConfig_LayerConfigDebitArea table tbody tr td:first-child,
+#divShiwakeConfig_LayerConfigCreditArea table tbody tr td:first-child {
+	width: 100px;
+	vertical-align: middle;
 }
 
 /***********************************************************************

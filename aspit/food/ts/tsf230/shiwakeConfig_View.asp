@@ -3,7 +3,7 @@
 Response.Charset = "Shift_JIS"
 '************************************************************************
 '*  ファイル名  : shiwakeConfig_View.asp
-'*  機能概要    : 会計連携ダウンロード：売上・小口現金仕訳設定画面＆JavaScript
+'*  機能概要    : 会計連携ダウンロード：売上・小口現金仕訳設定画面
 '*  備考        : 
 '*  更新履歴    : Rev 22.9.22  V2A9-359 仕訳データダウンロード機能の追加（s-1157） by 吉村
 '************************************************************************
@@ -44,6 +44,9 @@ Call csIncludeCommonCssHtmlHeader()
     </div>
 </div>
 
+<div id="idCommonMessageBlock" style="display:none; margin-top:20px; margin-bottom:20px;">
+    <div class="forMessage" id="spanJyokenMessage" style="width:900px; text-align:center;"></div>
+</div>
 <div class="divMain">
 <%  Call asCreateShiwakeConfigHtml_Kensaku()%>
 </div>
@@ -61,8 +64,12 @@ Call csIncludeCommonCssHtmlHeader()
 <% Call csCreateTenpoSearchHtml()%>
 <input type="hidden" id="idSearch_Tenpo_LayerTop"  name="idSearch_Tenpo_LayerTop" value="50">
 <input type="hidden" id="idSearch_Tenpo_LayerLeft" name="idSearch_Tenpo_LayerLeft" value="50">
+<% '売上・小口現金仕訳設定 明細レイヤ %>
+<div id="divShiwakeConfigLayerConfig" class="PopupWrapperAtLevel"></div>
 <%'共通使用div読込み用%>
 <% Call csCommonDivHtml()%>
+<div id="idPopupBackgroundWrapperSecond" class="PopupBackgroundWrapperSecond">&nbsp;</div>
+<div id="idPopupBackgroundWrapperThird" class="PopupBackgroundWrapperThird">&nbsp;</div>
 
 </body>
 <%  Call asCreateJavascriptHtml_Common() %>
@@ -148,7 +155,7 @@ Sub asCreateShiwakeConfigHtml_Kensaku()
     </table>
     
     <div id="divRequestArea">
-        TODO：検索ボタン
+        <div id="actionSearch" onclick="asOnClickActionSearch()">検索</div>
     </div>
 </div>
 <!-- 各種ｾﾚｸﾄﾎﾞｯｸｽ用hidden項目 -->
@@ -163,55 +170,6 @@ Sub asCreateShiwakeConfigHtml_Kensaku()
 Call csSessionCheck_hiddenHtml()
 %>
 </form>
-<%
-End Sub
-
-
-Sub asCreateShiwakeConfigJavascriptHtml()
-'************************************************************************
-'*  関数名      : Sub asCreateShiwakeConfigJavascriptHtml
-'*  機能概要    : 売上・小口現金仕訳設定のJavaScript定義
-'*  引数        : 無し
-'*  備考        :
-'*  更新履歴    : Rev 22.9.22  V2A9-359 仕訳データダウンロード機能の追加（s-1157） by 吉村
-'************************************************************************
-%>
-
-//初期実行
-$(function() {
-    var intDisplayCount = csLoadCookie("DisplayCount", 10);
-    $("#intDisplayCount").val(intDisplayCount);
-});
-
-//検索時 ： csSaveCookie("DisplayCount", intDisplayCount);
-
-
-/**
- * 検索条件入力部の表示切替
- */
-function asChangeKensakuDisplay() {
-    asToggleDivKensaku($("#divKensaku").css("display") !== "block");
-}
-
-/**
- * 検索条件入力部の表示設定
- *
- * @param {boolean} vFlg : true:表示する、false:非表示にする
- */
-function asToggleDivKensaku(vFlg) {
-    $("#divKensaku").toggle(vFlg);
-    <%'画像を変更 '%>
-    if (vFlg) {
-        $("#idSearchLayer").attr("title","検索条件を閉じる")
-                           .attr("alt","検索条件を閉じる")
-                           .attr("src","<%=G_CON_IMG_BTN_CLOSE_SEARCH_LAYER_TH%>");
-                           
-    } else {
-        $("#idSearchLayer").attr("title","検索条件を開く")
-                           .attr("alt","検索条件を開く")
-                           .attr("src","<%=G_CON_IMG_BTN_OPEN_SEARCH_LAYER_TH%>");
-    }
-}
 <%
 End Sub
 %>
