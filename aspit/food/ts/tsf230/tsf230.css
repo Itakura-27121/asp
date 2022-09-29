@@ -100,9 +100,9 @@ td.cell_button {
 	margin-top: 10px;
 	display: flex;
 	justify-content: center;
-	
 }
 
+/* 検索ボタン */
 #actionSearch {
 	width: 150px;
 	height: 40px;
@@ -123,20 +123,82 @@ td.cell_button {
     opacity: 0.75;
 }
 
+/* 店舗一覧明細テーブル */
 #tblShiwakeConfig_TenpoList {
 	margin: 5px 15px;
 }
 
+/*
+ 売上・小口現金仕訳設定 設定一覧レイヤ
+*/
+#divShiwakeConfigLayerList {
+	background-color: white;
+	margin-top: auto;
+	margin-bottom: auto;
+	min-width: 820px;
+	height: auto;
+	left: 30px;
+}
+
 #divShiwakeConfig_ConfigTargetContainer {
-	margin: 0 0 0 15px;
+	margin: 0 15px;
 	display: flex;
 	flex-direction: row;
 }
 
-#divShiwakeConfig_ConfigMeisaiContainer {
-	margin: 10px 0 0 15px;
+#divShiwakeConfig_ConfigCheckAllButton {
+	margin: 10px 15px;
+	text-align: right;
 }
 
+#divShiwakeConfig_ConfigMeisaiContainer {
+	margin: 10px 15px;
+}
+
+#divShiwakeConfig_ConfigAddRowButton {
+	margin: 10px 15px;
+	text-align: left;
+}
+
+#divShiwakeConfig_ConfigDeleteButton {
+	margin: 10px 15px;
+	text-align: center;
+}
+
+/*
+ 売上・小口現金仕訳設定 設定複写レイヤ
+*/
+#divShiwakeConfigLayerCopy {
+	background-color: white;
+	margin-top: auto;
+	margin-bottom: auto;
+	width: 620px;
+	height: auto;
+	left: 60px;
+}
+
+#divShiwakeConfig_LayerCopyContainer {
+	display: flex;
+	justify-content: space-between;
+}
+
+#divShiwakeConfig_LayerCopyContainer > div:nth-child(2) {
+	line-height: 70px;
+}
+
+#divShiwakeConfig_LayerCopyContainer > div > table {
+	width: 260px;
+	margin: 10px 15px;
+}
+
+#divShiwakeConfig_LayerCopyButton {
+	margin: 10px 15px;
+	text-align: right;
+}
+
+/*
+ 売上・小口現金仕訳設定 設定編集レイヤ
+*/
 #divShiwakeConfigLayerConfig {
 	background-color: white;
 	margin-top: auto;

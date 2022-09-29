@@ -12,7 +12,7 @@
 <%
 '************************************************************************
 '*  ファイル名  : shiwakeConfig_loadConfig.asp
-'*  機能概要    : 売上・小口現金仕訳設定画面
+'*  機能概要    : 売上・小口現金仕訳設定 設定一覧レイヤ
 '*  備考        :
 '*  更新履歴    : Rev 22.9.22  V2A9-359 仕訳データダウンロード機能の追加（s-1157） by 吉村
 '************************************************************************
@@ -37,6 +37,12 @@ Dim xIdx
     Response.ContentType = "text/html"
     Response.Charset = "Shift_JIS"
 %>
+<div class="common_search_div_title">
+    <div class="common_search_divArrow" style="float: left;">&gt;&gt;</div>
+    <div style="float: left;">売上・小口現金仕訳設定（設定一覧）</div>
+    <img src="<% = G_CON_IMG_BTN_CLOSE_LAYER %>" alt="閉じる" class="PopupCloser img_right img_button" onclick="cfClosePopupAtLevel(1);" />
+    <div style="clear:both;"></div>
+</div>
 <div id="divShiwakeConfig_ConfigTargetContainer">
     <table id="tblShiwakeConfig_ConfigTarget" class="tbl_shadow tbl_border">
     <tr>
@@ -60,10 +66,13 @@ Dim xIdx
         </td>
     </tr>
     </table>
-    <img src="<% = G_CON_IMG_CMD_COPY %>" id="imgCopyConfig" alt="複写登録" class="img_left img_button"
-     onclick="onClickCopyConfig();" />
+    <img src="<% = G_CON_IMG_CMD_COPY %>" alt="複写登録" class="img_left img_button" onclick="onClickShiwakeConfig_Copy();" />
 </div>
 
+<div id="divShiwakeConfig_ConfigCheckAllButton">
+    <img src="<% = G_CON_IMG_BTN_SUB_SELECT_ALL %>" alt="全選択" class="img_button" onclick="onClickShiwakeConfig_CheckAll(true);" />
+    <img src="<% = G_CON_IMG_BTN_SUB_SELECT_ALL_CANCEL %>" alt="全選択解除" class="img_button" onclick="onClickShiwakeConfig_CheckAll(false);" />
+</div>
 <div id="divShiwakeConfig_ConfigMeisaiContainer">
     <table id="tblShiwakeConfig_ConfigMeisai" class="tbl_shadow tbl_border">
     <thead>
@@ -355,12 +364,18 @@ Dim xIdx
                 %>
             </td>
             <td class="cell_field cell_center">
-                <input type="checkbox">
+                <input type="checkbox" class="deleteFlag">
             </td>
         </tr>
         <% Next %>
     </tbody>
     </table>
+</div>
+<div id="divShiwakeConfig_ConfigAddRowButton">
+    <img src="<% = G_CON_IMG_BTN_SUB_ADD_ROW %>" alt="行追加" class="img_button" onclick="asLoadConfigLayer(0);" />
+</div>
+<div id="divShiwakeConfig_ConfigDeleteButton">
+    <img src="<% = G_CON_IMG_BTN_SUB_DELETE %>" alt="削除" class="img_button" onclick="onClickShiwakeConfig_Delete();" />
 </div>
 <%
 End Sub

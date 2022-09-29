@@ -64,7 +64,11 @@ Call csIncludeCommonCssHtmlHeader()
 <% Call csCreateTenpoSearchHtml()%>
 <input type="hidden" id="idSearch_Tenpo_LayerTop"  name="idSearch_Tenpo_LayerTop" value="50">
 <input type="hidden" id="idSearch_Tenpo_LayerLeft" name="idSearch_Tenpo_LayerLeft" value="50">
-<% '売上・小口現金仕訳設定 明細レイヤ %>
+<% '売上・小口現金仕訳設定 設定一覧レイヤ %>
+<div id="divShiwakeConfigLayerList" class="PopupWrapperAtLevel"></div>
+<% '売上・小口現金仕訳設定 設定複写レイヤ %>
+<div id="divShiwakeConfigLayerCopy" class="PopupWrapperAtLevel"></div>
+<% '売上・小口現金仕訳設定 設定編集レイヤ %>
 <div id="divShiwakeConfigLayerConfig" class="PopupWrapperAtLevel"></div>
 <%'共通使用div読込み用%>
 <% Call csCommonDivHtml()%>
