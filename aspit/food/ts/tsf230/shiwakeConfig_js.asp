@@ -103,7 +103,7 @@ function asOnClickActionSearch() {
 }
 
 /**
- * 売上・小口現金仕訳設定画面の読み込み処理
+ * 売上・小口現金仕訳設定 設定一覧レイヤの読み込み処理
  *
  * @param {number} vTenpoCode 店舗CD
  */
@@ -112,8 +112,9 @@ function asLoadConfig(vTenpoCode) {
     $.ajaxSetup({timeout:<% = P_CON_AJAX_TIMEOUT%>, type:"POST"});
     // 待ち合わせ画像を表示
     afAjaxWaitShow();
-    // 設定画面load
-    $("#divMeisai").load(
+    // 設定一覧レイヤload
+    $("#divShiwakeConfigLayerList").html("");
+    $("#divShiwakeConfigLayerList").load(
         "../tsf230/shiwakeConfig_loadConfig.asp",
         {
             intTenpoCode : vTenpoCode
@@ -124,12 +125,12 @@ function asLoadConfig(vTenpoCode) {
                 return;
             }
             if (status == "success") {
-                //検索条件を非表示
+                //Cookieを元にOutputType初期化
                 asToggleDivKensaku(false);
                 var intOutputType = csLoadCookie("OutputType", "<%=P_CON_OUTPUT_TYPE_MULTI%>");
                 $("#tblShiwakeConfig_ConfigTarget input[name='rdoOutputType']").val([intOutputType]);
-                //設定画面表示
-                $("#divMeisai").show();
+                //設定一覧レイヤ表示
+                cfOpenPopupAtLevel("divShiwakeConfigLayerList", 1);
             } else {
                 //エラー
                 afShowMessage("<%= MSG_ERR001%>");
@@ -151,12 +152,58 @@ function asLoadConfig(vTenpoCode) {
 /**
  * 複写登録ボタン押下処理
  */
-function onClickCopyConfig() {
-    alert("複写登録ボタン押下");
+function onClickShiwakeConfig_Copy() {
+    // ajax設定
+    $.ajaxSetup({timeout:<% = P_CON_AJAX_TIMEOUT%>, type:"POST"});
+    // 待ち合わせ画像を表示
+    afAjaxWaitShow();
+    // 設定編集レイヤload
+    $("#divShiwakeConfigLayerCopy").html("");
+    $("#divShiwakeConfigLayerCopy").load(
+        "../tsf230/shiwakeConfig_loadLayerCopy.asp",
+        {
+            intTenpoCode : 0
+        },
+        function(text, status) {
+            //セッション切れチェック
+            if (!csSessionCheck_Ajax(text)) {
+                return;
+            }
+            if (status == "success") {
+                //設定編集レイヤ表示
+                cfOpenPopupAtLevel("divShiwakeConfigLayerCopy", 2);
+            } else {
+                //エラー
+                afShowMessage("<%= MSG_ERR001%>");
+                if (window.console) {
+                    window.console.log(text);
+                }
+            }
+            //待ち合わせ画像を非表示化
+            afAjaxWaitHide();
+        }
+    );
 }
 
 /**
- * 売上・小口現金仕訳設定明細レイヤの読み込み処理
+ * 全選択ボタン・全選択解除ボタン押下処理
+ *
+ * @param {boolean} vFlag true:全選択、false:全選択解除
+ */
+function onClickShiwakeConfig_CheckAll(vFlag) {
+    $("#tblShiwakeConfig_ConfigMeisai input.deleteFlag").prop("checked", vFlag);
+}
+
+
+/**
+ * 削除ボタン押下処理
+ */
+function onClickShiwakeConfig_Delete() {
+    alert("削除ボタン押下");
+}
+
+/**
+ * 売上・小口現金仕訳設定 設定編集レイヤの読み込み処理
  *
  * @param {number} vKeyCode 主キーCD ※後日修正
  */
@@ -165,7 +212,7 @@ function asLoadConfigLayer(vKeyCode) {
     $.ajaxSetup({timeout:<% = P_CON_AJAX_TIMEOUT%>, type:"POST"});
     // 待ち合わせ画像を表示
     afAjaxWaitShow();
-    // 売上・小口現金仕訳設定明細レイヤload
+    // 設定編集レイヤload
     $("#divShiwakeConfigLayerConfig").html("");
     $("#divShiwakeConfigLayerConfig").load(
         "../tsf230/shiwakeConfig_loadLayerConfig.asp",
@@ -178,8 +225,8 @@ function asLoadConfigLayer(vKeyCode) {
                 return;
             }
             if (status == "success") {
-                //設定画面表示
-                cfOpenPopupAtLevel("divShiwakeConfigLayerConfig", 1);
+                //設定編集レイヤ表示
+                cfOpenPopupAtLevel("divShiwakeConfigLayerConfig", 2);
             } else {
                 //エラー
                 afShowMessage("<%= MSG_ERR001%>");
@@ -209,6 +256,13 @@ function toggleDescription() {
  */
 function onClickShiwakeConfig_Save() {
     alert("保存ボタン押下");
+}
+
+/**
+ * 複写の保存ボタン押下時の処理
+ */
+function onClickShiwakeConfig_CopySave() {
+    alert("複写の保存ボタン押下");
 }
 <%
 End Sub
