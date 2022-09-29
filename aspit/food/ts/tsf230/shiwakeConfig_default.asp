@@ -5,6 +5,7 @@
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tsf230/shiwakeConfig_View.asp"-->
+<!--#INCLUDE FILE="../tsf230/shiwakeConfig_js.asp"-->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -16,6 +17,7 @@ Response.Charset = "Shift_JIS"
     apintSubTitleNo = 2
     apintDefault_FcMode = CInt(Right(Session("PROCID") ,1))
     apintTenpoKbn = G_CON_TENPO_KBN_TENPO
+    apblnDegugMode = True
     
     'DBÚ‘±
     If Not(cfConnectDatabase) Then

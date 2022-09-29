@@ -1,0 +1,215 @@
+<!-- shiwakeConfig_js.asp -->
+<%
+Response.Charset = "Shift_JIS"
+'************************************************************************
+'*  ファイル名  : shiwakeConfig_js.asp
+'*  機能概要    : 会計連携ダウンロード：売上・小口現金仕訳設定画面JavaScript
+'*  備考        : 
+'*  更新履歴    : Rev 22.9.22  V2A9-359 仕訳データダウンロード機能の追加（s-1157） by 吉村
+'************************************************************************
+
+Sub asCreateShiwakeConfigJavascriptHtml()
+'************************************************************************
+'*  関数名      : Sub asCreateShiwakeConfigJavascriptHtml
+'*  機能概要    : 売上・小口現金仕訳設定のJavaScript定義
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev 22.9.22  V2A9-359 仕訳データダウンロード機能の追加（s-1157） by 吉村
+'************************************************************************
+%>
+
+//初期実行
+$(function() {
+    var intDisplayCount = csLoadCookie("DisplayCount", 10);
+    $("#intDisplayCount").val(intDisplayCount);
+});
+
+/**
+ * 検索条件入力部の表示切替
+ */
+function asChangeKensakuDisplay() {
+    asToggleDivKensaku($("#divKensaku").css("display") !== "block");
+}
+
+/**
+ * 検索条件入力部の表示設定
+ *
+ * @param {boolean} vFlg : true:表示する、false:非表示にする
+ */
+function asToggleDivKensaku(vFlg) {
+    $("#divKensaku").toggle(vFlg);
+    <%'画像を変更 '%>
+    if (vFlg) {
+        $("#idSearchLayer").attr("title","検索条件を閉じる")
+                           .attr("alt","検索条件を閉じる")
+                           .attr("src","<%=G_CON_IMG_BTN_CLOSE_SEARCH_LAYER_TH%>");
+                           
+    } else {
+        $("#idSearchLayer").attr("title","検索条件を開く")
+                           .attr("alt","検索条件を開く")
+                           .attr("src","<%=G_CON_IMG_BTN_OPEN_SEARCH_LAYER_TH%>");
+    }
+}
+
+/**
+ * 検索ボタン押下時の処理
+ *
+ * 店舗検索明細画面を読み込む。
+ */
+function asOnClickActionSearch() {
+    var xDisplayCount = $("#intDisplayCount").val();
+    var xTenpoList = $("#idTenpoSelector").val();
+    var xExistsFilter = $("#frmKensaku input[name='rdoExistsFilter']:checked").val();
+    // Cookie保存
+    csSaveCookie("DisplayCount", xDisplayCount);
+    // ajax設定
+    $.ajaxSetup({timeout:<% = P_CON_AJAX_TIMEOUT%>, type:"POST"});
+    // 待ち合わせ画像を表示
+    afAjaxWaitShow();
+    // 明細load
+    $("#divMeisai").load(
+        "../tsf230/shiwakeConfig_loadMeisai.asp",
+        {
+            intDisplayCount : xDisplayCount,
+            arrTenpoList    : xTenpoList,
+            intExistsFilter : xExistsFilter
+        },
+        function(text, status) {
+            //セッション切れチェック
+            if (!csSessionCheck_Ajax(text)) {
+                return;
+            }
+            if (status == "success") {
+                //検索条件を非表示
+                asToggleDivKensaku(false);
+                //明細部表示
+                $("#divMeisai").show();
+            } else {
+                //エラー
+                afShowMessage("<%= MSG_ERR001%>");
+                <%If apblnDegugMode Then%>
+                //エラー内容を明細部に表示
+                $("#divMeisai").html(text);
+                $("#divMeisai").show();
+                <%End If%>
+                if (window.console) {
+                    window.console.log(text);
+                }
+            }
+            //待ち合わせ画像を非表示化
+            afAjaxWaitHide();
+        }
+    );
+}
+
+/**
+ * 売上・小口現金仕訳設定画面の読み込み処理
+ *
+ * @param {number} vTenpoCode 店舗CD
+ */
+function asLoadConfig(vTenpoCode) {
+    // ajax設定
+    $.ajaxSetup({timeout:<% = P_CON_AJAX_TIMEOUT%>, type:"POST"});
+    // 待ち合わせ画像を表示
+    afAjaxWaitShow();
+    // 設定画面load
+    $("#divMeisai").load(
+        "../tsf230/shiwakeConfig_loadConfig.asp",
+        {
+            intTenpoCode : vTenpoCode
+        },
+        function(text, status) {
+            //セッション切れチェック
+            if (!csSessionCheck_Ajax(text)) {
+                return;
+            }
+            if (status == "success") {
+                //検索条件を非表示
+                asToggleDivKensaku(false);
+                var intOutputType = csLoadCookie("OutputType", "<%=P_CON_OUTPUT_TYPE_MULTI%>");
+                $("#tblShiwakeConfig_ConfigTarget input[name='rdoOutputType']").val([intOutputType]);
+                //設定画面表示
+                $("#divMeisai").show();
+            } else {
+                //エラー
+                afShowMessage("<%= MSG_ERR001%>");
+                <%If apblnDegugMode Then%>
+                //エラー内容を明細部に表示
+                $("#divMeisai").html(text);
+                $("#divMeisai").show();
+                <%End If%>
+                if (window.console) {
+                    window.console.log(text);
+                }
+            }
+            //待ち合わせ画像を非表示化
+            afAjaxWaitHide();
+        }
+    );
+}
+
+/**
+ * 複写登録ボタン押下処理
+ */
+function onClickCopyConfig() {
+    alert("複写登録ボタン押下");
+}
+
+/**
+ * 売上・小口現金仕訳設定明細レイヤの読み込み処理
+ *
+ * @param {number} vKeyCode 主キーCD ※後日修正
+ */
+function asLoadConfigLayer(vKeyCode) {
+    // ajax設定
+    $.ajaxSetup({timeout:<% = P_CON_AJAX_TIMEOUT%>, type:"POST"});
+    // 待ち合わせ画像を表示
+    afAjaxWaitShow();
+    // 売上・小口現金仕訳設定明細レイヤload
+    $("#divShiwakeConfigLayerConfig").html("");
+    $("#divShiwakeConfigLayerConfig").load(
+        "../tsf230/shiwakeConfig_loadLayerConfig.asp",
+        {
+            intTenpoCode : vKeyCode
+        },
+        function(text, status) {
+            //セッション切れチェック
+            if (!csSessionCheck_Ajax(text)) {
+                return;
+            }
+            if (status == "success") {
+                //設定画面表示
+                cfOpenPopupAtLevel("divShiwakeConfigLayerConfig", 1);
+            } else {
+                //エラー
+                afShowMessage("<%= MSG_ERR001%>");
+                if (window.console) {
+                    window.console.log(text);
+                }
+            }
+            //待ち合わせ画像を非表示化
+            afAjaxWaitHide();
+        }
+    );
+}
+
+/**
+ * 項目説明の開閉処理
+ */
+function toggleDescription() {
+    if ($("#divShiwakeConfig_LayerConfigDescriptionContent").toggle().is(":visible")) {
+        $("#btnShiwakeConfig_LayerConfigDescription").val("項目説明閉じる");
+    } else {
+        $("#btnShiwakeConfig_LayerConfigDescription").val("項目説明");
+    }
+}
+
+/**
+ * 保存ボタン押下時の処理
+ */
+function onClickShiwakeConfig_Save() {
+    alert("保存ボタン押下");
+}
+<%
+End Sub
+%>
