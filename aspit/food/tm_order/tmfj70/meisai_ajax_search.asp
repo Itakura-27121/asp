@@ -989,6 +989,11 @@ Function afInsertWork_MeisaiSearch()
     End If
 
 	'INSERT実行
+	If aplngLogonKigyoCd = 73440271 Then
+		'【20220714：help-8118の暫定対応】タイムアウト秒数を600秒に変更
+		Server.ScriptTimeout=600
+		xParameterList.CommandTimeout = 600
+	End If
 	If Not cfExecSql_Param(xSql, xParameterList, xRcdCount, "afInsertWork_MeisaiSearch(meisai_ajax_search.asp)", apstrLogName, apblnConst_DebugMode) Then
 		apintResultCode = G_CON_RESULT_CODE_NG
 		Set xParameterList = Nothing
