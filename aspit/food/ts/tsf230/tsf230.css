@@ -140,27 +140,27 @@ td.cell_button {
 	left: 30px;
 }
 
-#divShiwakeConfig_ConfigTargetContainer {
+#divShiwakeConfigLayer1ListHeaderContainer {
 	margin: 0 15px;
 	display: flex;
 	flex-direction: row;
 }
 
-#divShiwakeConfig_ConfigCheckAllButton {
+#divShiwakeConfigLayer1ListCheckAllButton {
 	margin: 10px 15px;
 	text-align: right;
 }
 
-#divShiwakeConfig_ConfigMeisaiContainer {
+#divShiwakeConfigLayer1ListMeisaiContainer {
 	margin: 10px 15px;
 }
 
-#divShiwakeConfig_ConfigAddRowButton {
+#divShiwakeConfigLayer1ListAddRowButton {
 	margin: 10px 15px;
 	text-align: left;
 }
 
-#divShiwakeConfig_ConfigSaveButton {
+#divShiwakeConfigLayer1ListSaveButton {
 	margin: 10px 15px;
 	text-align: center;
 }

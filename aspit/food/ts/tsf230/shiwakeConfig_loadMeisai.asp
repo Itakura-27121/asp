@@ -135,6 +135,7 @@ Sub asLoadMeisai()
         xSql = xSql & " AND d–óİ’è.[“X•ÜCD] = TMP.“X•ÜCD"
         xSql = xSql & ")"
     End If
+    xSql = xSql & " ORDER BY TMP.“X•ÜCD"
 
     Set apMeisaiDBResult = cfSelectPageData(xSql, xParameterList, "asLoadMeisai(shiwakeConfig_loadMeisai.asp)", aplngPageHoukou, apintDisplayCount, aplngRcdNumber)
     Select Case apMeisaiDBResult.Code
