@@ -1,0 +1,465 @@
+<%@ Language=VBScript %>
+<% Option Explicit %>
+<!-- shiwakeConfig_loadLayer1List.asp -->
+<%
+'************************************************************************
+' INCLUDE 
+'************************************************************************
+%>
+<!--#INCLUDE FILE="../../common_t/include_core.asp"-->
+<!--#INCLUDE FILE="../../common_t/vbs_vbscript_view.asp"-->	
+<!--#INCLUDE FILE="../tsf230/common_vbs.asp"-->
+<%
+'************************************************************************
+'*  ファイル名  : shiwakeConfig_loadLayer1List.asp
+'*  機能概要    : 売上・小口現金仕訳設定 設定一覧レイヤ
+'*  備考        :
+'*  更新履歴    : Rev 22.9.22  V2A9-359 仕訳データダウンロード機能の追加（s-1157） by 吉村
+'************************************************************************
+Dim aplngKigyoCode  '企業CD
+Dim aplngTenpoCode  '店舗CD
+Dim apRequestDataMap
+Dim apTaxRateStandard   '標準税率
+Dim apTaxRateReduced    '軽減税率
+Dim apHeaderDBResult
+Dim apMeisaiDBResult
+Dim aplngResultCode
+    
+    '--------------------------------------------------------
+    ' セッションチェック
+    '--------------------------------------------------------
+    If Not cfValidateSessionConnection() Then
+        Err.Raise 9999, , "Session Timeout"
+    End If
+    
+    
+    '--------------------------------------------------------
+    ' POSTされた値を取得
+    '--------------------------------------------------------
+    Set apRequestDataMap = New RequestDataMap
+    aplngKigyoCode  = cfTryCLng(Trim(Session("wk_ComCd")), 0)
+    aplngTenpoCode  = apRequestDataMap.GetLng("lngTenpoCode", 0)
+    agstrLogName    = SESSION("PROCID")
+    agblnDebugMode  = True
+    aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
+    Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer1List.asp):aplngKigyoCode=" & aplngKigyoCode, "Debug", agstrLogName)
+    Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer1List.asp):aplngTenpoCode=" & aplngTenpoCode, "Debug", agstrLogName)
+    
+    '--------------------------------------------------
+    ' メイン処理
+    '--------------------------------------------------
+    'DB接続
+    If cfConnectDatabase Then
+        '設定一覧データ取得
+        Call asLoadList()
+        
+        'DB接続解除
+        Call cfCloseDatabase
+    Else
+        'DB接続エラー
+        aplngResultCode = G_CON_RESULT_CODE_NG
+    End If
+    
+    
+    
+    '--------------------------------------------------
+    ' HTML作成
+    '--------------------------------------------------
+    Call asCreateHtml()
+    Set apRequestDataMap = Nothing
+
+Sub asLoadList()
+'************************************************************************
+'*  関数名      : Function asLoadMeisai()
+'*  機能概要    : 設定一覧データ取得処理
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 22.9.22  V2A9-359 仕訳データダウンロード機能の追加（s-1157） by 吉村
+'************************************************************************
+Dim xSql
+Dim xParameterList
+Dim xDBResult
+Dim xIdx
+    
+    Set xParameterList = New ParameterList
+    
+    'SQL文(税率取得)
+    xSql = ""
+    xSql = xSql & "SELECT"
+    xSql = xSql & " CONVERT(float, CASE WHEN [新消費税開始日] <= CONVERT(varchar, GETDATE(), 111) THEN [新消費税率] ELSE [旧消費税率] END) AS 標準税率"
+    xSql = xSql & ",CONVERT(float, CASE WHEN [新消費税開始日] <= CONVERT(varchar, GETDATE(), 111) THEN [新軽減税率] ELSE [旧軽減税率] END) AS 軽減税率"
+    xSql = xSql & " FROM [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
+    xSql = xSql & " WHERE [ID] = 1"
+    
+    'SQL実行
+    Set xDBResult = cfSelectArrayData(xSql, xParameterList, "asLoadList(shiwakeConfig_loadLayer1List.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        '成功（データあり）
+        apTaxRateStandard = CStr(xDBResult.RecordTbl(0, 0))
+        apTaxRateReduced = CStr(xDBResult.RecordTbl(1, 0))
+    Case Else
+        'DBエラー
+        aplngResultCode = G_CON_RESULT_CODE_NG
+        Set xParameterList = Nothing
+        Exit Sub
+    End Select
+    xParameterList.Clear()
+    
+    'SQL文(ヘッダ情報取得)
+    xSql = ""
+    If aplngTenpoCode = 0 Then
+        xSql = xSql & "SELECT"
+        xSql = xSql & " ISNULL(企業基本設定.[売上データ出力時仕訳区分], 0) AS 売上データ出力時仕訳区分"
+        xSql = xSql & ",ISNULL(企業基本設定.[諸口CD], 9999) AS 諸口CD"
+        xSql = xSql & ",'企業基本設定' AS 名称"
+        xSql = xSql & " FROM [M_企業] WITH(NOLOCK)"
+        xSql = xSql & " LEFT JOIN [M_会計連携売上小口現金仕訳設定] AS 企業基本設定 WITH(NOLOCK)"
+        xSql = xSql & " ON 企業基本設定.[企業CD] = [M_企業].[企業CD]"
+        xSql = xSql & " AND 企業基本設定.[店舗CD] = 0"
+        xSql = xSql & " WHERE [M_企業].[企業CD] = ?"
+        Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
+    Else
+        xSql = xSql & "SELECT"
+        xSql = xSql & " ISNULL(店舗設定.[売上データ出力時仕訳区分], ISNULL(企業基本設定.[売上データ出力時仕訳区分], 0)) AS 売上データ出力時仕訳区分"
+        xSql = xSql & ",ISNULL(店舗設定.[諸口CD], ISNULL(企業基本設定.[諸口CD], 9999)) AS 諸口CD"
+        xSql = xSql & ",[M_店舗].[店舗名称]"
+        xSql = xSql & " FROM [M_店舗] WITH(NOLOCK)"
+        xSql = xSql & " LEFT JOIN [M_会計連携売上小口現金仕訳設定] AS 企業基本設定 WITH(NOLOCK)"
+        xSql = xSql & " ON 企業基本設定.[企業CD] = [M_店舗].[企業CD]"
+        xSql = xSql & " AND 企業基本設定.[店舗CD] = 0"
+        xSql = xSql & " LEFT JOIN [M_会計連携売上小口現金仕訳設定] AS 店舗設定 WITH(NOLOCK)"
+        xSql = xSql & " ON 店舗設定.[企業CD] = [M_店舗].[企業CD]"
+        xSql = xSql & " AND 店舗設定.[店舗CD] = [M_店舗].[店舗CD]"
+        xSql = xSql & " WHERE [M_店舗].[企業CD] = ?"
+        xSql = xSql & " AND [M_店舗].[店舗CD] = ?"
+        Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
+        Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
+    End If
+    
+    'SQL実行
+    Set apHeaderDBResult = cfSelectArrayData(xSql, xParameterList, "asLoadList(shiwakeConfig_loadLayer1List.asp)")
+    Select Case apHeaderDBResult.Code
+    Case SQL_SUCCESS
+        '成功（データあり）
+    Case Else
+        'DBエラー
+        aplngResultCode = G_CON_RESULT_CODE_NG
+        Set xParameterList = Nothing
+        Exit Sub
+    End Select
+    xParameterList.Clear()
+    
+    'SQL文(明細情報取得)
+    xSql = ""
+    xSql = xSql & "SELECT"
+    xSql = xSql & " 明細.[行番号]"                      '0
+    xSql = xSql & ",明細.[明細区分]"                    '1
+    xSql = xSql & ",CASE [明細区分]"
+    xSql = xSql & " WHEN 1 THEN '現金'"
+    xSql = xSql & " WHEN 2 THEN 'クレジット'"
+    xSql = xSql & " WHEN 3 THEN '金券'"
+    xSql = xSql & " WHEN 4 THEN 'クーポン釣有'"
+    xSql = xSql & " WHEN 5 THEN 'クーポン釣無'"
+    xSql = xSql & " WHEN 6 THEN '掛売'"
+    xSql = xSql & " WHEN 7 THEN 'その他支払種別'"
+    xSql = xSql & " WHEN 8 THEN '小口現金科目'"
+    xSql = xSql & " WHEN 9 THEN '現金過不足'"
+    xSql = xSql & " END AS 明細区分名称"                '2
+    xSql = xSql & ",[金券クーポン釣有無の取得先]"       '3
+    xSql = xSql & ",[設定項目CD]"                       '4
+    xSql = xSql & ",CASE [明細区分]"
+    xSql = xSql & " WHEN 1 THEN 設定項目_売上区分.[支払項目名]"
+    xSql = xSql & " WHEN 2 THEN 設定項目_売上区分.[支払項目名]"
+    xSql = xSql & " WHEN 3 THEN (CASE WHEN [金券クーポン釣有無の取得先] = 2 THEN 設定項目_チケット.[名称] ELSE 設定項目_売上区分.[支払項目名] END)"
+    xSql = xSql & " WHEN 4 THEN (CASE WHEN [金券クーポン釣有無の取得先] = 2 THEN 設定項目_チケット.[名称] ELSE 設定項目_売上区分.[支払項目名] END)"
+    xSql = xSql & " WHEN 5 THEN (CASE WHEN [金券クーポン釣有無の取得先] = 2 THEN 設定項目_チケット.[名称] ELSE 設定項目_売上区分.[支払項目名] END)"
+    xSql = xSql & " WHEN 6 THEN 設定項目_売上区分.[支払項目名]"
+    xSql = xSql & " WHEN 7 THEN 設定項目_売上区分.[支払項目名]"
+    xSql = xSql & " WHEN 8 THEN 設定項目_小口現金科目.[科目名称]"
+    xSql = xSql & " WHEN 9 THEN '現金過不足'"
+    xSql = xSql & " END AS 設定項目名称"                '5
+    xSql = xSql & ",[借方_科目CD]"                      '6
+    xSql = xSql & ",借方科目_小口現金科目.[科目名称] AS 借方_科目名称"  '7
+    xSql = xSql & ",[借方_補助科目]"                    '8
+    xSql = xSql & ",CASE [借方_補助科目]"
+    xSql = xSql & " WHEN 1 THEN '自由入力'"
+    xSql = xSql & " WHEN 2 THEN '店舗名称'"
+    xSql = xSql & " WHEN 3 THEN '店舗名称 + 自由入力'"
+    xSql = xSql & " ELSE '空'"
+    xSql = xSql & " END AS 借方_補助科目名称"           '9
+    xSql = xSql & ",[借方_補助科目自由入力]"            '10
+    xSql = xSql & ",[借方_部門]"                        '11
+    xSql = xSql & ",CASE [借方_部門]"
+    xSql = xSql & " WHEN 1 THEN '店舗名称'"
+    xSql = xSql & " ELSE '空'"
+    xSql = xSql & " END AS 借方_部門名称"               '12
+    xSql = xSql & ",[借方_課区]"                        '13
+    xSql = xSql & ",CASE WHEN [明細区分] = 8 AND [借方_課区] <> 0"
+    xSql = xSql & " THEN 借方課区_小口現金科目.科目名称"
+    xSql = xSql & " ELSE '空'"
+    xSql = xSql & " END AS 借方_課区名称"               '14
+    xSql = xSql & ",[借方_税区分]"                      '15
+    xSql = xSql & ",CASE WHEN [明細区分] = 8"
+    xSql = xSql & " THEN (CASE [借方_税区分] WHEN 1 THEN '対象外' WHEN 2 THEN '10%' WHEN 3 THEN '8%(軽)' ELSE '空' END)"
+    xSql = xSql & " ELSE ''"
+    xSql = xSql & " END AS 借方_税区分区分名称"         '16
+    xSql = xSql & ",[借方_税区分名称]"                  '17
+    xSql = xSql & ",[貸方_科目CD]"                      '18
+    xSql = xSql & ",貸方科目_小口現金科目.[科目名称] AS 貸方_科目名称"  '19
+    xSql = xSql & ",[貸方_補助科目]"                    '20
+    xSql = xSql & ",CASE [貸方_補助科目]"
+    xSql = xSql & " WHEN 1 THEN '自由入力'"
+    xSql = xSql & " WHEN 2 THEN '店舗名称'"
+    xSql = xSql & " WHEN 3 THEN '店舗名称 + 自由入力'"
+    xSql = xSql & " ELSE '空'"
+    xSql = xSql & " END AS 貸方_補助科目名称"           '21
+    xSql = xSql & ",[貸方_補助科目自由入力]"            '22
+    xSql = xSql & ",[貸方_部門]"                        '23
+    xSql = xSql & ",CASE [貸方_部門]"
+    xSql = xSql & " WHEN 1 THEN '店舗名称'"
+    xSql = xSql & " ELSE '空'"
+    xSql = xSql & " END AS 貸方_部門名称"               '24
+    xSql = xSql & ",[貸方_課区]"                        '25
+    xSql = xSql & ",CASE WHEN [明細区分] = 8 AND [貸方_課区] <> 0"
+    xSql = xSql & " THEN 貸方課区_小口現金科目.科目名称"
+    xSql = xSql & " ELSE '空' END"
+    xSql = xSql & " AS 貸方_課区名称"                   '26
+    xSql = xSql & ",[貸方_税区分]"                      '27
+    xSql = xSql & ",CASE WHEN [明細区分] = 8"
+    xSql = xSql & " THEN (CASE [貸方_税区分] WHEN 1 THEN '対象外' WHEN 2 THEN '" & apTaxRateStandard & "%' WHEN 3 THEN '" & apTaxRateReduced & "%(軽)' ELSE '空' END)"
+    xSql = xSql & " ELSE '' END AS 貸方_税区分区分名称" '28
+    xSql = xSql & ",[貸方_税区分名称]"                  '29
+    xSql = xSql & " FROM [M_会計連携売上小口現金仕訳設定明細] AS 明細 WITH(NOLOCK)"
+    xSql = xSql & " LEFT JOIN [M_売上区分] AS 設定項目_売上区分 WITH(NOLOCK)"
+    xSql = xSql & " ON 設定項目_売上区分.[企業CD] = 明細.[企業CD]"
+    xSql = xSql & " AND 設定項目_売上区分.[店舗CD] = 明細.[店舗CD]"
+    xSql = xSql & " AND 設定項目_売上区分.[売上区分CD] = 明細.[設定項目CD]"
+    xSql = xSql & " LEFT JOIN [M_売上ﾁｹｯﾄ] AS 設定項目_チケット WITH(NOLOCK)"
+    xSql = xSql & " ON 設定項目_チケット.[企業CD] = 明細.[企業CD]"
+    xSql = xSql & " AND 設定項目_チケット.[ﾁｹｯﾄCD] = 明細.[設定項目CD]"
+    xSql = xSql & " LEFT JOIN [M_小口現金科目] AS 設定項目_小口現金科目 WITH(NOLOCK)"
+    xSql = xSql & " ON 設定項目_小口現金科目.[企業CD] = 明細.[企業CD]"
+    xSql = xSql & " AND 設定項目_小口現金科目.[科目CD] = 明細.[設定項目CD]"
+    xSql = xSql & " LEFT JOIN [M_小口現金科目] AS 借方科目_小口現金科目 WITH(NOLOCK)"
+    xSql = xSql & " ON 借方科目_小口現金科目.[企業CD] = 明細.[企業CD]"
+    xSql = xSql & " AND 借方科目_小口現金科目.[科目CD] = 明細.[借方_科目CD]"
+    xSql = xSql & " LEFT JOIN [M_小口現金科目] AS 借方課区_小口現金科目 WITH(NOLOCK)"
+    xSql = xSql & " ON 借方課区_小口現金科目.[企業CD] = 明細.[企業CD]"
+    xSql = xSql & " AND 借方課区_小口現金科目.[科目CD] = 明細.[借方_課区]"
+    xSql = xSql & " LEFT JOIN [M_小口現金科目] AS 貸方科目_小口現金科目 WITH(NOLOCK)"
+    xSql = xSql & " ON 貸方科目_小口現金科目.[企業CD] = 明細.[企業CD]"
+    xSql = xSql & " AND 貸方科目_小口現金科目.[科目CD] = 明細.[貸方_科目CD]"
+    xSql = xSql & " LEFT JOIN [M_小口現金科目] AS 貸方課区_小口現金科目 WITH(NOLOCK)"
+    xSql = xSql & " ON 貸方課区_小口現金科目.[企業CD] = 明細.[企業CD]"
+    xSql = xSql & " AND 貸方課区_小口現金科目.[科目CD] = 明細.[貸方_課区]"
+    xSql = xSql & " WHERE 明細.[企業CD] = @kigyoCode"
+    xSql = xSql & " AND 明細.[店舗CD] = @tenpoCode"
+    xSql = xSql & " ORDER BY 明細.[行番号]"
+    Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
+    Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
+    
+    'SQL実行
+    Set apMeisaiDBResult = cfSelectArrayData(xSql, xParameterList, "asLoadList(shiwakeConfig_loadLayer1List.asp)")
+    Select Case apMeisaiDBResult.Code
+    Case SQL_SUCCESS
+        '成功（データあり）
+    Case Else
+        'DBエラー
+        aplngResultCode = G_CON_RESULT_CODE_NG
+        Set xParameterList = Nothing
+        Exit Sub
+    End Select
+    Set xParameterList = Nothing
+
+End Sub
+
+
+Sub asCreateHtml()
+'************************************************************************
+'*  関数名      : Function asCreateHtml()
+'*  機能概要    : HTMLを作成する
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 22.9.22  V2A9-359 仕訳データダウンロード機能の追加（s-1157） by 吉村
+'************************************************************************
+Dim xIdx
+    'HTML作成
+    Response.Clear()
+    Response.ContentType = "text/html"
+    Response.Charset = "Shift_JIS"
+%>
+<div class="common_search_div_title">
+    <div class="common_search_divArrow" style="float: left;">&gt;&gt;</div>
+    <div style="float: left;">売上・小口現金仕訳設定（設定一覧）</div>
+    <img src="<% = G_CON_IMG_BTN_CLOSE_LAYER %>" alt="閉じる" class="PopupCloser img_right img_button" onclick="cfClosePopupAtLevel(1);" />
+    <div style="clear:both;"></div>
+</div>
+<input type="hidden" id="hidShiwakeConfigLayer1List_TenpoCode" value="<%= aplngTenpoCode %>">
+<div id="divShiwakeConfigLayer1ListHeaderContainer">
+    <table id="tblShiwakeConfigLayer1ListHeader" class="tbl_shadow tbl_border">
+    <tr>
+        <td class="cell_header cell_left" colspan="3">企業基本設定</td>
+    </tr>
+    <tr>
+        <td class="cell_header cell_left">売上データの出力</td>
+        <td class="cell_field cell_left">
+            <label for="rdoOutputType_<% cwStr(P_CON_OUTPUT_TYPE_MULTI) %>">
+                <input type="radio" name="rdoOutputType" id="rdoOutputType_<% cwStr(P_CON_OUTPUT_TYPE_MULTI) %>"
+                 value="<% cwStr(P_CON_OUTPUT_TYPE_MULTI) %>"
+                 <%= cfCompareToChecked(apHeaderDBResult.RecordTbl(0, 0), P_CON_OUTPUT_TYPE_MULTI) %> />複合仕訳
+            </label>
+            <label for="rdoOutputType_<% cwStr(P_CON_OUTPUT_TYPE_SINGLE) %>">
+                <input type="radio" name="rdoOutputType" id="rdoOutputType_<% cwStr(P_CON_OUTPUT_TYPE_SINGLE) %>"
+                 value="<% cwStr(P_CON_OUTPUT_TYPE_SINGLE) %>"
+                 <%= cfCompareToChecked(apHeaderDBResult.RecordTbl(0, 0), P_CON_OUTPUT_TYPE_SINGLE) %> />単一仕訳
+            </label>
+        </td>
+        <td class="cell_field cell_left">
+            諸口コード
+            <input type="text" id="txtShiwakeConfigLayer1ListShokuchiCode" maxlength="4" value="<%= apHeaderDBResult.RecordTbl(1, 0) %>" disabled />
+        </td>
+    </tr>
+    </table>
+    <% If apMeisaiDBResult.RecordCnt() > 0 Then %>
+    <img src="<% = G_CON_IMG_CMD_COPY %>" alt="複写登録" class="img_left img_button" onclick="onClickShiwakeConfig_Copy();" />
+    <% End If %>
+</div>
+
+<% If apMeisaiDBResult.RecordCnt() > 0 Then %>
+<div id="divShiwakeConfigLayer1ListCheckAllButton">
+    <img src="<% = G_CON_IMG_BTN_SUB_SELECT_ALL %>" alt="全選択" class="img_button" onclick="onClickShiwakeConfig_CheckAll(true);" />
+    <img src="<% = G_CON_IMG_BTN_SUB_SELECT_ALL_CANCEL %>" alt="全選択解除" class="img_button" onclick="onClickShiwakeConfig_CheckAll(false);" />
+</div>
+<% End If %>
+<div id="divShiwakeConfigLayer1ListMeisaiContainer">
+    <table id="tblShiwakeConfigLayer1ListMeisai" class="tbl_shadow tbl_border">
+    <thead>
+        <tr>
+            <td class="cell_header cell_center">明細区分</td>
+            <td class="cell_header cell_center" colspan="2">設定項目</td>
+            <td class="cell_header cell_center" colspan="2">借方科目</td>
+            <td class="cell_header cell_center">借方補助科目</td>
+            <td class="cell_header cell_center">借方補助科目<br>自由入力</td>
+            <td class="cell_header cell_center">部門</td>
+            <td class="cell_header cell_center" colspan="2">課区</td>
+            <td class="cell_header cell_center" colspan="2">税区分</td>
+            <td class="cell_header cell_center" colspan="2">貸方科目</td>
+            <td class="cell_header cell_center">貸方補助科目</td>
+            <td class="cell_header cell_center">貸方補助科目<br>自由入力</td>
+            <td class="cell_header cell_center">部門</td>
+            <td class="cell_header cell_center" colspan="2">課区</td>
+            <td class="cell_header cell_center">税区分</td>
+            <td class="cell_header cell_center">削除</td>
+        </tr>
+    </thead>
+    <% If apMeisaiDBResult.RecordCnt() > 0 Then %>
+    <tbody>
+        <% For xIdx = 0 To UBound(apMeisaiDBResult.RecordTbl, 2) %>
+        <tr>
+            <td class="cell_field cell_left">
+                <%'1:明細区分、2:明細区分名称 %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(2, xIdx)) %>
+            </td>
+            <td class="cell_field cell_right">
+                <%'4:設定項目CD %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(4, xIdx)) %>
+            </td>
+            <td class="cell_field cell_left">
+                <%'0:行番号、5:設定項目名称 %>
+                <span class="forLinkText" onclick="asLoadConfigLayer(<% cwStr(apMeisaiDBResult.RecordTbl(0, xIdx)) %>)">
+                <% cwStr(apMeisaiDBResult.RecordTbl(5, xIdx)) %>
+                </span>
+            </td>
+            <td class="cell_field cell_right">
+                <%'6:借方_科目CD %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(6, xIdx)) %>
+            </td>
+            <td class="cell_field cell_left">
+                <%'7:借方_科目名称 %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(7, xIdx)) %>
+            </td>
+            <td class="cell_field cell_left">
+                <%'8:借方_補助科目、9:借方_補助科目名称 %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(9, xIdx)) %>
+            </td>
+            <td class="cell_field cell_left">
+                <%'10:借方_補助科目自由入力 %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(10, xIdx)) %>
+            </td>
+            <td class="cell_field cell_left">
+                <%'11:借方_部門、12:借方_部門名称 %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(12, xIdx)) %>
+            </td>
+            <td class="cell_field cell_right">
+                <%'13:借方_課区 %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(13, xIdx)) %>
+            </td>
+            <td class="cell_field cell_left">
+                <%'14:借方_課区名称 %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(14, xIdx)) %>
+            </td>
+            <td class="cell_field cell_right">
+                <%'15:借方_税区分、16:借方_税区分区分名称 %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(16, xIdx)) %>
+            </td>
+            <td class="cell_field cell_left">
+                <%'17:借方_税区分名称 %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(17, xIdx)) %>
+            </td>
+            <td class="cell_field cell_right">
+                <%'18:貸方_科目CD %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(18, xIdx)) %>
+            </td>
+            <td class="cell_field cell_left">
+                <%'19:貸方_科目名称 %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(19, xIdx)) %>
+            </td>
+            <td class="cell_field cell_left">
+                <%'20:貸方_補助科目、21:貸方_補助科目名称 %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(21, xIdx)) %>
+            </td>
+            <td class="cell_field cell_left">
+                <%'22:貸方_補助科目自由入力 %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(22, xIdx)) %>
+            </td>
+            <td class="cell_field cell_left">
+                <%'23:貸方_部門、24:貸方_部門名称 %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(24, xIdx)) %>
+            </td>
+            <td class="cell_field cell_right">
+                <%'25:貸方_課区 %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(25, xIdx)) %>
+            </td>
+            <td class="cell_field cell_left">
+                <%'26:貸方_課区名称 %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(26, xIdx)) %>
+            </td>
+            <td class="cell_field cell_right">
+                <%'27:貸方_税区分、28:貸方_税区分区分名称 %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(28, xIdx)) %>
+            </td>
+            <td class="cell_field cell_left">
+                <%'29:貸方_税区分名称 %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(29, xIdx)) %>
+            </td>
+            <td class="cell_field cell_center">
+                <input type="checkbox" class="deleteFlag" data-row-number="<% cwStr(apMeisaiDBResult.RecordTbl(0, xIdx)) %>">
+            </td>
+        </tr>
+        <% Next %>
+    </tbody>
+    <% End If %>
+    </table>
+</div>
+<div id="divShiwakeConfigLayer1ListAddRowButton">
+    <img src="<% = G_CON_IMG_BTN_SUB_ADD_ROW %>" alt="行追加" class="img_button" onclick="asLoadConfigLayer(0);" />
+</div>
+<% If apMeisaiDBResult.RecordCnt() > 0 Then %>
+<div id="divShiwakeConfigLayer1ListSaveButton">
+    <img src="<% = G_CON_IMG_BTN_SUB_SAVE %>" alt="保存" class="img_button" onclick="onClickShiwakeConfig_ListSave();" />
+</div>
+<% End If %>
+<%
+End Sub
+%>

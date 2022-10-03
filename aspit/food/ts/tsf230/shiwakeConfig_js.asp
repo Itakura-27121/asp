@@ -202,7 +202,7 @@ function asLoadConfig(vTenpoCode) {
     // 設定一覧レイヤload
     $("#divShiwakeConfigLayerList").html("");
     $("#divShiwakeConfigLayerList").load(
-        "../tsf230/shiwakeConfig_loadConfig.asp",
+        "../tsf230/shiwakeConfig_loadLayer1List.asp",
         {
             intTenpoCode : vTenpoCode
         },
@@ -212,10 +212,7 @@ function asLoadConfig(vTenpoCode) {
                 return;
             }
             if (status == "success") {
-                //Cookieを元にOutputType初期化
                 asToggleDivKensaku(false);
-                var intOutputType = csLoadCookie("OutputType", "<%=P_CON_OUTPUT_TYPE_MULTI%>");
-                $("#tblShiwakeConfig_ConfigTarget input[name='rdoOutputType']").val([intOutputType]);
                 //設定一覧レイヤ表示
                 cfOpenPopupAtLevel("divShiwakeConfigLayerList", 1);
             } else {
@@ -278,7 +275,7 @@ function onClickShiwakeConfig_Copy() {
  * @param {boolean} vFlag true:全選択、false:全選択解除
  */
 function onClickShiwakeConfig_CheckAll(vFlag) {
-    $("#tblShiwakeConfig_ConfigMeisai input.deleteFlag").prop("checked", vFlag);
+    $("#tblShiwakeConfigLayer1ListMeisai input.deleteFlag").prop("checked", vFlag);
 }
 
 
