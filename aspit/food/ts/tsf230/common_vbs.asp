@@ -50,6 +50,16 @@ Const P_CON_DL_FIX_TYPE_KBN_TARGET_PERIOD_LAST_DAY = "9" '対象期間の最終日
 '「対象期間の最終日」使用ビュー名称
 Const P_CON_USE_KBN_TARGET_PERIOD_LAST_DAY_VIEW_NAME = "[VS_会計連携仕入明細データ], [VS_会計連携在庫データ]"
 
+'【表示件数リスト】
+Dim aparrMaxCount(6)
+aparrMaxCount(0) = 5
+aparrMaxCount(1) = 10
+aparrMaxCount(2) = 15
+aparrMaxCount(3) = 20
+aparrMaxCount(4) = 25
+aparrMaxCount(5) = 50
+aparrMaxCount(6) = 100
+
 '■変数宣言
 Dim apblnShowDownloadBtn	'ダウンロードボタン表示可否
 Dim apblnShowDeleteBtn		'削除ボタン表示可否

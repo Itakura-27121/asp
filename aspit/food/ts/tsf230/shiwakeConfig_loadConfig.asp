@@ -374,8 +374,8 @@ Dim xIdx
 <div id="divShiwakeConfig_ConfigAddRowButton">
     <img src="<% = G_CON_IMG_BTN_SUB_ADD_ROW %>" alt="s’Ç‰Á" class="img_button" onclick="asLoadConfigLayer(0);" />
 </div>
-<div id="divShiwakeConfig_ConfigDeleteButton">
-    <img src="<% = G_CON_IMG_BTN_SUB_DELETE %>" alt="íœ" class="img_button" onclick="onClickShiwakeConfig_Delete();" />
+<div id="divShiwakeConfig_ConfigSaveButton">
+    <img src="<% = G_CON_IMG_BTN_SUB_SAVE %>" alt="•Û‘¶" class="img_button" onclick="onClickShiwakeConfig_ListSave();" />
 </div>
 <%
 End Sub

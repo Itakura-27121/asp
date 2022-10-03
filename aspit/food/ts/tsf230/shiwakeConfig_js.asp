@@ -58,32 +58,119 @@ function asToggleDivKensaku(vFlg) {
  */
 function asOnClickActionSearch() {
     var xDisplayCount = $("#intDisplayCount").val();
-    var xTenpoList = $("#idTenpoSelector").val();
+    var xTenpoList = $("#idTenpoSelector").val() || [];
+    if (xTenpoList.length == 0) {
+        alert(cfReplaceMessage(MSG_ERR001, "店舗"));
+        $("#idTenpoSelector").focus();
+        return;
+    } else {
+        xTenpoList = xTenpoList.join(",");
+    }
     var xExistsFilter = $("#frmKensaku input[name='rdoExistsFilter']:checked").val();
+    var xKitenDay = $("#idSelect_Common_KitenDay").val();
     // Cookie保存
     csSaveCookie("DisplayCount", xDisplayCount);
+    // 送信データ
+    var xData = {
+        intDisplayCount : xDisplayCount,
+        arrTenpoList    : xTenpoList,
+        intExistsFilter : xExistsFilter,
+        strKitenDay     : xKitenDay
+    };
+    // 店舗検索明細画面読み込み
+    asLoadMeisai(xData);
+}
+
+/**
+ * 明細の画面遷移処理
+ *
+ * @param {object} vObj イベント発生元オブジェクト
+ */
+function asReDisplay_MeisaiSearch(vObj) {
+    var xDisplayCount = $("#selShiwakeConfig_MeisaiDisplayCount").val() - 0;
+    var xTenpoList = $("#hidShiwakeConfig_TenpoList").val();
+    var xExistsFilter = $("#hidShiwakeConfig_TenpoList").val();
+    var xKitenDay = $("#idSelect_Common_KitenDay").val();
+    var xRcdNumber;
+    var xPageHoukou;
+    if (vObj != undefined) {
+        switch (vObj.id) {
+        case "imgShiwakeConfig_MeisaiPagePrev2":    <%'先頭ページに戻る'%>
+            xPageHoukou = 2;
+            xRcdNumber = xDisplayCount;
+            break;
+        case "imgShiwakeConfig_MeisaiPagePrev":     <%'前ページに戻る'%>
+            xPageHoukou = 2;
+            xRcdNumber = $("#hidShiwakeConfig_MeisaiRcdNumber").val();
+            break;
+        case "selShiwakeConfig_MeisaiCurrentPage":  <%'指定ページへ移動'%>
+            xPageHoukou = 2;
+            xRcdNumber = xDisplayCount * ($("#selShiwakeConfig_MeisaiCurrentPage").val() - 0);
+            break;
+        case "imgShiwakeConfig_MeisaiPageNext":     <%'次ページに進む'%>
+            xPageHoukou = 1;
+            xRcdNumber = $("#hidShiwakeConfig_MeisaiRcdNumber").val();
+            break;
+        case "imgShiwakeConfig_MeisaiPageNext2":    <%'最終ページに進む'%>
+            xPageHoukou = 2;
+            xRcdNumber = xDisplayCount * ($("#hidShiwakeConfig_MeisaiMaxPage").val() - 0);
+            break;
+        case "selShiwakeConfig_MeisaiDisplayCount": <%'表示件数変更'%>
+            xPageHoukou = 2;
+            xRcdNumber = xDisplayCount;
+            break;
+        }
+    }
+    // 送信データ
+    var xData = {
+        intDisplayCount : xDisplayCount,
+        arrTenpoList    : xTenpoList,
+        intExistsFilter : xExistsFilter,
+        strKitenDay     : xKitenDay,
+        lngPageHoukou   : xPageHoukou,
+        lngRcdNumber    : xRcdNumber
+    };
+    // 店舗検索明細画面読み込み
+    asLoadMeisai(xData);
+}
+
+/**
+ * 店舗検索明細画面読み込み処理。
+ *
+ * @param {object} vData 送信データ
+ */
+function asLoadMeisai(vData) {
     // ajax設定
     $.ajaxSetup({timeout:<% = P_CON_AJAX_TIMEOUT%>, type:"POST"});
     // 待ち合わせ画像を表示
     afAjaxWaitShow();
     // 明細load
+    $("#divMeisai").hide();
     $("#divMeisai").load(
         "../tsf230/shiwakeConfig_loadMeisai.asp",
-        {
-            intDisplayCount : xDisplayCount,
-            arrTenpoList    : xTenpoList,
-            intExistsFilter : xExistsFilter
-        },
+        vData,
         function(text, status) {
             //セッション切れチェック
             if (!csSessionCheck_Ajax(text)) {
                 return;
             }
             if (status == "success") {
-                //検索条件を非表示
-                asToggleDivKensaku(false);
-                //明細部表示
-                $("#divMeisai").show();
+                switch ($("#hidShiwakeConfig_ResultCode").val() - 0) {
+                case <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>:
+                    //検索条件を非表示
+                    asToggleDivKensaku(false);
+                    //明細部表示
+                    $("#divMeisai").show();
+                    break;
+                case <% cwStr(G_CON_RESULT_CODE_NO_DATA) %>:
+                    //データ無し
+                    afShowMessage("<%= MSG_INF007 %>");
+                    break;
+                default:
+                    //エラー
+                    afShowMessage("<%= MSG_ERR001 %>");
+                    break;
+                }
             } else {
                 //エラー
                 afShowMessage("<%= MSG_ERR001%>");
@@ -196,10 +283,10 @@ function onClickShiwakeConfig_CheckAll(vFlag) {
 
 
 /**
- * 削除ボタン押下処理
+ * 設定一覧レイヤの保存ボタン押下処理
  */
-function onClickShiwakeConfig_Delete() {
-    alert("削除ボタン押下");
+function onClickShiwakeConfig_ListSave() {
+    alert("設定一覧レイヤの保存ボタン押下");
 }
 
 /**
@@ -252,10 +339,10 @@ function toggleDescription() {
 }
 
 /**
- * 保存ボタン押下時の処理
+ * 設定編集レイヤ(明細)の保存ボタン押下時の処理
  */
-function onClickShiwakeConfig_Save() {
-    alert("保存ボタン押下");
+function onClickShiwakeConfig_MeisaiSave() {
+    alert("明細の保存ボタン押下");
 }
 
 /**

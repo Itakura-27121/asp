@@ -257,7 +257,7 @@ Sub asCreateHtml()
         </table>
     </div>
     <div id="divShiwakeConfig_LayerConfigButtonArea">
-        <img src="<% = G_CON_IMG_BTN_SUB_SAVE %>" id="imgShiwakeConfig_Save" alt="•Û‘¶" class="img_button" onclick="onClickShiwakeConfig_Save();" />
+        <img src="<% = G_CON_IMG_BTN_SUB_SAVE %>" alt="•Û‘¶" class="img_button" onclick="onClickShiwakeConfig_MeisaiSave();" />
     </div>
 </div>
 <%

@@ -31,6 +31,8 @@ Response.Charset = "Shift_JIS"
     apstrSubTitle = cfGetSubTitle(P_CON_SUB_TITLE_ID, apintSubTitleNo, P_CON_LOG_NAME, apblnDegugMode)
     '•Â“X‹N“_“ú‚Ìæ“¾
     Call asGetKitenDay()
+    '“X•Üˆê——‚ğƒ[ƒN‚É“o˜^
+    Call cfCheckSelectBoxMaster_Param(apintDefault_FcMode, Session("wk_ComCd"), Session("LogonId"), apblnDegugMode)
     
     Call cfCloseDatabase
     
