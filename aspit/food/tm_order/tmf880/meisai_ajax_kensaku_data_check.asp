@@ -80,6 +80,9 @@
     Dim apListTblKigyoCnt
     apListTblKigyoCnt = 0
 
+    Dim xShimejikanList
+    
+    xShimejikanList = Array("24:00","24:30","25:00","25:30","26:00","26:30","27:00","27:30","28:00")
 	
 On Error Resume Next
 	Set objBASP = Server.CreateObject("BASP21")
@@ -195,6 +198,15 @@ On Error GoTo 0
 
     End If
 
+    Dim xStrShimejikan
+    xStrShimejikan = "," & apListTblShimejikan(0,0) & ","
+    xStrShimejikan = xStrShimejikan & apListTblShimejikan(1,0) & ","
+    xStrShimejikan = xStrShimejikan & apListTblShimejikan(2,0) & ","
+    xStrShimejikan = xStrShimejikan & apListTblShimejikan(3,0) & ","
+    xStrShimejikan = xStrShimejikan & apListTblShimejikan(4,0) & ","
+    xStrShimejikan = xStrShimejikan & apListTblShimejikan(5,0) & ","
+    xStrShimejikan = xStrShimejikan & apListTblShimejikan(6,0)
+
     'Call csOutputLogTxt(-1, "【テストです】"&apListTblShimejikan(0,0), "Error", "締時間調査用")
 
 	'--------------------------------------------------
@@ -207,7 +219,7 @@ On Error GoTo 0
 	' 返却データ作成
 	'--------------------------------------------------------
 	Response.Clear()
-	Response.Write(xExistFlag & "," & xShimeTime)
+	Response.Write(xExistFlag & "," & xShimeTime & xStrShimejikan)
     Response.End
 
 

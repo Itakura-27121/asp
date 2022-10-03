@@ -897,6 +897,7 @@ Call asCreateHtml_Common_Message
     </div>
     <div style="clear:both; float:left; width:400px; margin-top:-20px; margin-left:-5px;"><span class="Attention">※基本の締時間を使用する場合は、空白で設定してください。</span></div>
     <div style="clear:both; float:left; width:400px; margin-top:-6px; margin-left:-5px;"><span class="Attention">　　※締の対象納品日の最大日数は、4週間(28日)となっております。</span></div>
+
 </div><!-- idSet1 -->
 <%' 締時間設定 ##########################################################################################%>
 <div id="idSet2" class="PopupWrapperSecond" style="width:400px;">
@@ -1020,6 +1021,14 @@ Call asCreateHtml_Common_Message
 
 <input type="hidden" id="idhidUpDownJuchuDate" value="" />
 <input type="hidden" id="idhidUpdatedShimeTime" value="" />
+<input type="hidden" id="hidShimejikan1" value="tesuto" />
+<input type="hidden" id="hidShimejikan2" value="" />
+<input type="hidden" id="hidShimejikan3" value="" />
+<input type="hidden" id="hidShimejikan4" value="" />
+<input type="hidden" id="hidShimejikan5" value="" />
+<input type="hidden" id="hidShimejikan6" value="" />
+<input type="hidden" id="hidShimejikan7" value="" />
+
 <div class="nodisp">
     <img id="<%= afGetImgId(G_CON_IMG_ICON_TMF_KYUJITSU_GRAY) %>" src="<%=G_CON_IMG_ICON_TMF_KYUJITSU%>" />
     <img id="<%= afGetImgId(G_CON_IMG_ICON_TMF_KYUJITSU) %>" src="<%=G_CON_IMG_ICON_TMF_KYUJITSU_GRAY%>" />
