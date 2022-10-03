@@ -69,7 +69,17 @@
 	Dim apYear	'”N
     Dim apMonth	'ŒŽ
     Dim apDay	'“ú
-	
+
+
+    Dim apListTblShimejikan()
+    Dim apListTblTenpoCnt
+	apListTblTenpoCnt = 0
+
+    Dim apListTblEigyoshoCnt
+    apListTblEigyoshoCnt = 0
+    Dim apListTblKigyoCnt
+    apListTblKigyoCnt = 0
+
 	
 On Error Resume Next
 	Set objBASP = Server.CreateObject("BASP21")
@@ -171,9 +181,22 @@ On Error GoTo 0
 	    
 	end if
 	
-	
+    afTenpoShimejikanCheck()
+    'Call csOutputLogTxt(-1, "y“X•Üz"&afTenpoShimejikanCheck(), "Error", "’÷ŽžŠÔ’²¸—p")
 
-	
+    If (apListTblTenpoCnt = 0) Then
+        afEigyoshoShimejikanCheck()
+        'Call csOutputLogTxt(-1, "y‰c‹ÆŠz"&afEigyoshoShimejikanCheck(), "Error", "’÷ŽžŠÔ’²¸—p")
+
+        If (apListTblEigyoshoCnt = 0) Then
+            afKigyoShimejikanCheck()
+            'Call csOutputLogTxt(-1, "y–{•”z"&afKigyoShimejikanCheck(), "Error", "’÷ŽžŠÔ’²¸—p")
+        End If
+
+    End If
+
+    'Call csOutputLogTxt(-1, "yƒeƒXƒg‚Å‚·z"&apListTblShimejikan(0,0), "Error", "’÷ŽžŠÔ’²¸—p")
+
 	'--------------------------------------------------
 	' DBÚ‘±‰ðœ
 	'--------------------------------------------------
@@ -353,5 +376,224 @@ End If
 
 
 End Function
+
+'************************************************************************
+'*	ŠÖ”–¼      : afTenpoShimejikanCheck
+'*	‹@”\ŠT—v    : “X•Ü‚Ì’÷ŽžŠÔƒ`ƒFƒbƒN
+'*	ˆø”        : –³‚µ
+'*	”õl        : true:Žæ“¾OKAfalse:Žæ“¾NG
+'*  XV—š—ð    : Rev 22.10.3 V‹Kì¬ by ‘ºŽR
+'************************************************************************
+
+
+Function afTenpoShimejikanCheck()
+
+    Dim xSql
+    Dim xParameterList
+    Dim xRecCnt
+    Dim xIdx
+
+    afTenpoShimejikanCheck = False    '‰Šú’l‚ÅFalse
+    
+    Set xParameterList = New ParameterList
+
+    xSql = ""
+    xSql = xSql & " SELECT "
+
+    'xSql = xSql & "	 [Žd“üæCD] "
+    'xSql = xSql & "	,[Šé‹ÆCD] "
+    'xSql = xSql & "	,[‰c‹ÆŠCD] "
+    'xSql = xSql & "	,[“X•ÜCD] ,"
+    xSql = xSql & "	 MAX(CASE WHEN [”­’—j“ú] = 1 THEN [”­’’÷ŽžŠÔ] END) AS ’÷ŽžŠÔ1 "
+    xSql = xSql & "	,MAX(CASE WHEN [”­’—j“ú] = 2 THEN [”­’’÷ŽžŠÔ] END) AS ’÷ŽžŠÔ2 "
+    xSql = xSql & "	,MAX(CASE WHEN [”­’—j“ú] = 3 THEN [”­’’÷ŽžŠÔ] END) AS ’÷ŽžŠÔ3 "
+    xSql = xSql & "	,MAX(CASE WHEN [”­’—j“ú] = 4 THEN [”­’’÷ŽžŠÔ] END) AS ’÷ŽžŠÔ4 "
+    xSql = xSql & "	,MAX(CASE WHEN [”­’—j“ú] = 5 THEN [”­’’÷ŽžŠÔ] END) AS ’÷ŽžŠÔ5 "
+    xSql = xSql & "	,MAX(CASE WHEN [”­’—j“ú] = 6 THEN [”­’’÷ŽžŠÔ] END) AS ’÷ŽžŠÔ6 "
+    xSql = xSql & "	,MAX(CASE WHEN [”­’—j“ú] = 7 THEN [”­’’÷ŽžŠÔ] END) AS ’÷ŽžŠÔ7 "
+    xSql = xSql & "	FROM [M_”­’’÷ŽžŠÔ] WITH(NOLOCK) "
+
+    xSql = xSql & "	WHERE [Žd“üæCD] = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'Žd“üæCD:Numeric(8, 0)
+    xSql = xSql & "	AND   [Šé‹ÆCD] = ? "
+    Call xParameterList.AddNumeric(xReqKigyoCD, 8, 0)		        'Šé‹ÆCD:Numeric(8, 0)
+
+    If Not xReqTenpoCD = 0 Then
+        xSql = xSql & "	AND   [‰c‹ÆŠCD] = 0 "
+    Else
+        xSql = xSql & "	AND   [‰c‹ÆŠCD] = ? "
+        Call xParameterList.AddNumeric(xReqEigyoshoCD, 8, 0)		    '‰c‹ÆŠCD:Numeric(8, 0)
+    End If
+    
+    xSql = xSql & "	AND   [“X•ÜCD] = ? "
+    Call xParameterList.AddNumeric(xReqTenpoCD, 4, 0)               '“X•ÜCD:Numeric(4, 0)
+    xSql = xSql & "	AND   [”z‘—ÊßÀ°ÝCD] = ? "
+    Call xParameterList.AddNumeric(xReqHaisoCD, 8, 0)	            '”z‘—ƒpƒ^[ƒ“CD:Numeric(8, 0)
+    xSql = xSql & "	AND   [”­’“ú] = '9999/99/99' "
+    xSql = xSql & "	AND   [“–“ú”[•i‹æ•ª] = 0 "
+    xSql = xSql & "	GROUP BY "
+    xSql = xSql & "	[Žd“üæCD],[Šé‹ÆCD],[‰c‹ÆŠCD],[“X•ÜCD] "
+    
+    Select Case cfMkArraySearchData_Param(xSql, xParameterList, apListTblTenpoCnt, apListTblShimejikan, "afTenpoShimejikanCheck(meisai_ajax_kensaku_data_check.asp)", apstrLogName, apblnConst_DebugMode)
+	Case SQL_NG
+		Set xParameterList = Nothing
+		Exit Function
+	Case SQL_DATA_NONE
+		Set xParameterList = Nothing
+		Exit Function
+	Case Else
+		'SQL_SUCCESS
+		Set xParameterList = Nothing
+    End Select
+    
+    afTenpoShimejikanCheck = True
+
+End Function
+
+'************************************************************************
+'*	ŠÖ”–¼      : afEigyoshoShimejikanCheck
+'*	‹@”\ŠT—v    : ‰c‹ÆŠ‚Ì’÷ŽžŠÔƒ`ƒFƒbƒN
+'*	ˆø”        : –³‚µ
+'*	”õl        : true:Žæ“¾OKAfalse:Žæ“¾NG
+'*  XV—š—ð    : Rev 22.10.3 V‹Kì¬ by ‘ºŽR
+'************************************************************************
+
+Function afEigyoshoShimejikanCheck()
+
+    Dim xSql
+    Dim xParameterList
+    Dim xRecCnt
+    Dim xIdx
+
+    afEigyoshoShimejikanCheck = False    '‰Šú’l‚ÅFalse
+    
+    Set xParameterList = New ParameterList
+
+    xSql = ""
+    xSql = xSql & " SELECT "
+
+    'xSql = xSql & "	 [M_”­’’÷ŽžŠÔ].[Žd“üæCD] "
+    'xSql = xSql & "	,[M_”­’’÷ŽžŠÔ].[Šé‹ÆCD] "
+    'xSql = xSql & "	,[M_”­’’÷ŽžŠÔ].[‰c‹ÆŠCD] "
+    'xSql = xSql & "	,[M_”­’’÷ŽžŠÔ].[“X•ÜCD] ,"
+    xSql = xSql & "	 MAX(CASE WHEN [”­’—j“ú] = 1 THEN [”­’’÷ŽžŠÔ] END) AS ’÷ŽžŠÔ1 "
+    xSql = xSql & "	,MAX(CASE WHEN [”­’—j“ú] = 2 THEN [”­’’÷ŽžŠÔ] END) AS ’÷ŽžŠÔ2 "
+    xSql = xSql & "	,MAX(CASE WHEN [”­’—j“ú] = 3 THEN [”­’’÷ŽžŠÔ] END) AS ’÷ŽžŠÔ3 "
+    xSql = xSql & "	,MAX(CASE WHEN [”­’—j“ú] = 4 THEN [”­’’÷ŽžŠÔ] END) AS ’÷ŽžŠÔ4 "
+    xSql = xSql & "	,MAX(CASE WHEN [”­’—j“ú] = 5 THEN [”­’’÷ŽžŠÔ] END) AS ’÷ŽžŠÔ5 "
+    xSql = xSql & "	,MAX(CASE WHEN [”­’—j“ú] = 6 THEN [”­’’÷ŽžŠÔ] END) AS ’÷ŽžŠÔ6 "
+    xSql = xSql & "	,MAX(CASE WHEN [”­’—j“ú] = 7 THEN [”­’’÷ŽžŠÔ] END) AS ’÷ŽžŠÔ7 "
+    xSql = xSql & "	FROM [M_”­’’÷ŽžŠÔ] WITH(NOLOCK) "
+
+    xSql = xSql & " INNER JOIN "
+    xSql = xSql & " ( SELECT [Šé‹ÆCD] "
+    xSql = xSql & "        ,[Žd“üæCD]"
+    xSql = xSql & "        ,[‰c‹ÆŠCD]"
+    xSql = xSql & "   FROM [M_Žd“üæ‰c‹ÆŠÝ’è]"
+    xSql = xSql & "	  WHERE [Žd“üæCD] = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'Žd“üæCD:Numeric(8, 0)
+    xSql = xSql & "	  AND   [Šé‹ÆCD] = ? "
+    Call xParameterList.AddNumeric(xReqKigyoCD, 8, 0)		        'Šé‹ÆCD:Numeric(8, 0)
+    xSql = xSql & "	  AND   [“X•ÜCD] = ? "
+    Call xParameterList.AddNumeric(xReqTenpoCD, 4, 0)               '“X•ÜCD:Numeric(4, 0)
+    
+    xSql = xSql & " ) AS [M_Žd“üæ‰c‹ÆŠÝ’è] "
+    xSql = xSql & " ON  [M_Žd“üæ‰c‹ÆŠÝ’è].[Žd“üæCD] = [M_”­’’÷ŽžŠÔ].[Žd“üæCD]"
+    xSql = xSql & " AND [M_Žd“üæ‰c‹ÆŠÝ’è].[Šé‹ÆCD] = [M_”­’’÷ŽžŠÔ].[Šé‹ÆCD]"
+    xSql = xSql & " AND [M_Žd“üæ‰c‹ÆŠÝ’è].[‰c‹ÆŠCD] = [M_”­’’÷ŽžŠÔ].[‰c‹ÆŠCD]"
+
+    xSql = xSql & "	WHERE [M_”­’’÷ŽžŠÔ].[Žd“üæCD] = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'Žd“üæCD:Numeric(8, 0)
+    xSql = xSql & "	AND   [M_”­’’÷ŽžŠÔ].[Šé‹ÆCD] = ? "
+    Call xParameterList.AddNumeric(xReqKigyoCD, 8, 0)		        'Šé‹ÆCD:Numeric(8, 0)
+    xSql = xSql & "	AND   [”z‘—ÊßÀ°ÝCD] = ? "
+    Call xParameterList.AddNumeric(xReqHaisoCD, 8, 0)	            '”z‘—ƒpƒ^[ƒ“CD:Numeric(8, 0)
+    xSql = xSql & "	AND   [”­’“ú] = '9999/99/99' "
+    xSql = xSql & "	AND   [“–“ú”[•i‹æ•ª] = 0 "
+    xSql = xSql & "	GROUP BY "
+    xSql = xSql & "	 [M_”­’’÷ŽžŠÔ].[Žd“üæCD],[M_”­’’÷ŽžŠÔ].[Šé‹ÆCD] "
+    xSql = xSql & " ,[M_”­’’÷ŽžŠÔ].[‰c‹ÆŠCD],[M_”­’’÷ŽžŠÔ].[“X•ÜCD] "
+
+    Select Case cfMkArraySearchData_Param(xSql, xParameterList, apListTblEigyoshoCnt, apListTblShimejikan, "afEigyoshoShimejikanCheck(meisai_ajax_kensaku_data_check.asp)", apstrLogName, apblnConst_DebugMode)
+	Case SQL_NG
+		Set xParameterList = Nothing
+		Exit Function
+	Case SQL_DATA_NONE
+		Set xParameterList = Nothing
+		Exit Function
+	Case Else
+		'SQL_SUCCESS
+		Set xParameterList = Nothing
+    End Select
+    
+    afEigyoshoShimejikanCheck = True
+
+End Function
+
+'************************************************************************
+'*	ŠÖ”–¼      : afKigyoShimejikanCheck
+'*	‹@”\ŠT—v    : Šé‹Æ‚Ì’÷ŽžŠÔƒ`ƒFƒbƒN
+'*	ˆø”        : –³‚µ
+'*	”õl        : true:Žæ“¾OKAfalse:Žæ“¾NG
+'*  XV—š—ð    : Rev 22.10.3 V‹Kì¬ by ‘ºŽR
+'************************************************************************
+
+Function afKigyoShimejikanCheck()
+
+    Dim xSql
+    Dim xParameterList
+    Dim xRecCnt
+    Dim xIdx
+
+    afKigyoShimejikanCheck = False    '‰Šú’l‚ÅFalse
+    
+    Set xParameterList = New ParameterList
+
+    xSql = ""
+    xSql = xSql & " SELECT "
+
+    'xSql = xSql & "	 [Žd“üæCD] "
+    'xSql = xSql & "	,[Šé‹ÆCD] "
+    'xSql = xSql & "	,[‰c‹ÆŠCD] "
+    'xSql = xSql & "	,[“X•ÜCD] ,"
+    xSql = xSql & "	 MAX(CASE WHEN [”­’—j“ú] = 1 THEN [”­’’÷ŽžŠÔ] END) AS ’÷ŽžŠÔ1 "
+    xSql = xSql & "	,MAX(CASE WHEN [”­’—j“ú] = 2 THEN [”­’’÷ŽžŠÔ] END) AS ’÷ŽžŠÔ2 "
+    xSql = xSql & "	,MAX(CASE WHEN [”­’—j“ú] = 3 THEN [”­’’÷ŽžŠÔ] END) AS ’÷ŽžŠÔ3 "
+    xSql = xSql & "	,MAX(CASE WHEN [”­’—j“ú] = 4 THEN [”­’’÷ŽžŠÔ] END) AS ’÷ŽžŠÔ4 "
+    xSql = xSql & "	,MAX(CASE WHEN [”­’—j“ú] = 5 THEN [”­’’÷ŽžŠÔ] END) AS ’÷ŽžŠÔ5 "
+    xSql = xSql & "	,MAX(CASE WHEN [”­’—j“ú] = 6 THEN [”­’’÷ŽžŠÔ] END) AS ’÷ŽžŠÔ6 "
+    xSql = xSql & "	,MAX(CASE WHEN [”­’—j“ú] = 7 THEN [”­’’÷ŽžŠÔ] END) AS ’÷ŽžŠÔ7 "
+    xSql = xSql & "	FROM [M_”­’’÷ŽžŠÔ] WITH(NOLOCK) "
+
+    xSql = xSql & "	WHERE [Žd“üæCD] = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'Žd“üæCD:Numeric(8, 0)
+    xSql = xSql & "	AND   [Šé‹ÆCD] = ? "
+    Call xParameterList.AddNumeric(xReqKigyoCD, 8, 0)		        'Šé‹ÆCD:Numeric(8, 0)
+    xSql = xSql & "	AND   [‰c‹ÆŠCD] = 0 "
+    xSql = xSql & "	AND   [“X•ÜCD] = 0 "
+    xSql = xSql & "	AND   [”z‘—ÊßÀ°ÝCD] = ? "
+    Call xParameterList.AddNumeric(xReqHaisoCD, 8, 0)	            '”z‘—ƒpƒ^[ƒ“CD:Numeric(8, 0)
+    xSql = xSql & "	AND   [”­’“ú] = '9999/99/99' "
+    xSql = xSql & "	AND   [“–“ú”[•i‹æ•ª] = 0 "
+    xSql = xSql & "	GROUP BY "
+    xSql = xSql & "		[Žd“üæCD],[Šé‹ÆCD],[‰c‹ÆŠCD],[“X•ÜCD] "
+    
+    Select Case cfMkArraySearchData_Param(xSql, xParameterList, apListTblKigyoCnt, apListTblShimejikan, "afKigyoShimejikanCheck(meisai_ajax_kensaku_data_check.asp)", apstrLogName, apblnConst_DebugMode)
+	Case SQL_NG
+		Set xParameterList = Nothing
+		Exit Function
+	Case SQL_DATA_NONE
+		Set xParameterList = Nothing
+		Exit Function
+	Case Else
+		'SQL_SUCCESS
+		Set xParameterList = Nothing
+    End Select
+    
+    afKigyoShimejikanCheck = True
+
+End Function
+
+
 
 %>
