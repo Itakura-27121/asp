@@ -20,7 +20,7 @@
 Dim apintDisplayCount   '表示件数
 Dim apstrTenpoList      '店舗
 Dim apintExistsFilter   '設定
-Dim apstrKitenDay       '設定
+Dim apstrKitenDay       '閉店起点日
 Dim aplngPageHoukou     '初回(=0),次ページ処理(=1),前ページ処理(=0,1以外)
 Dim aplngRcdNumber      '検索開始レコード位置
 Dim apRequestDataMap
