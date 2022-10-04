@@ -69,7 +69,7 @@ Call csIncludeCommonCssHtmlHeader()
 <% '売上・小口現金仕訳設定 設定複写レイヤ %>
 <div id="divShiwakeConfigLayerCopy" class="PopupWrapperAtLevel"></div>
 <% '売上・小口現金仕訳設定 設定編集レイヤ %>
-<div id="divShiwakeConfigLayerConfig" class="PopupWrapperAtLevel"></div>
+<div id="divShiwakeConfigLayerEdit" class="PopupWrapperAtLevel"></div>
 <%'共通使用div読込み用%>
 <% Call csCommonDivHtml()%>
 <div id="idPopupBackgroundWrapperSecond" class="PopupBackgroundWrapperSecond">&nbsp;</div>

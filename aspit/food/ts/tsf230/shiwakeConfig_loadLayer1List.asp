@@ -169,13 +169,25 @@ Dim xIdx
     xSql = xSql & ",[金券クーポン釣有無の取得先]"       '3
     xSql = xSql & ",[設定項目CD]"                       '4
     xSql = xSql & ",CASE [明細区分]"
-    xSql = xSql & " WHEN 1 THEN 設定項目_売上区分.[支払項目名]"
-    xSql = xSql & " WHEN 2 THEN 設定項目_売上区分.[支払項目名]"
-    xSql = xSql & " WHEN 3 THEN (CASE WHEN [金券クーポン釣有無の取得先] = 2 THEN 設定項目_チケット.[名称] ELSE 設定項目_売上区分.[支払項目名] END)"
-    xSql = xSql & " WHEN 4 THEN (CASE WHEN [金券クーポン釣有無の取得先] = 2 THEN 設定項目_チケット.[名称] ELSE 設定項目_売上区分.[支払項目名] END)"
-    xSql = xSql & " WHEN 5 THEN (CASE WHEN [金券クーポン釣有無の取得先] = 2 THEN 設定項目_チケット.[名称] ELSE 設定項目_売上区分.[支払項目名] END)"
-    xSql = xSql & " WHEN 6 THEN 設定項目_売上区分.[支払項目名]"
-    xSql = xSql & " WHEN 7 THEN 設定項目_売上区分.[支払項目名]"
+    xSql = xSql & " WHEN 1 THEN ISNULL(設定項目_売上区分1.[支払項目名],ISNULL(設定項目_売上区分2.[支払項目名],ISNULL(設定項目_売上区分3.[支払項目名],設定項目_売上区分4.[支払項目名])))"
+    xSql = xSql & " WHEN 2 THEN ISNULL(設定項目_売上区分1.[支払項目名],ISNULL(設定項目_売上区分2.[支払項目名],ISNULL(設定項目_売上区分3.[支払項目名],設定項目_売上区分4.[支払項目名])))"
+    xSql = xSql & " WHEN 3 THEN"
+    xSql = xSql & " (CASE WHEN [金券クーポン釣有無の取得先] = 2"
+    xSql = xSql & " THEN 設定項目_チケット.[名称]"
+    xSql = xSql & " ELSE ISNULL(設定項目_売上区分1.[支払項目名],ISNULL(設定項目_売上区分2.[支払項目名],ISNULL(設定項目_売上区分3.[支払項目名],設定項目_売上区分4.[支払項目名])))"
+    xSql = xSql & " END)"
+    xSql = xSql & " WHEN 4 THEN"
+    xSql = xSql & " (CASE WHEN [金券クーポン釣有無の取得先] = 2"
+    xSql = xSql & " THEN 設定項目_チケット.[名称]"
+    xSql = xSql & " ELSE ISNULL(設定項目_売上区分1.[支払項目名],ISNULL(設定項目_売上区分2.[支払項目名],ISNULL(設定項目_売上区分3.[支払項目名],設定項目_売上区分4.[支払項目名])))"
+    xSql = xSql & " END)"
+    xSql = xSql & " WHEN 5 THEN"
+    xSql = xSql & " (CASE WHEN [金券クーポン釣有無の取得先] = 2"
+    xSql = xSql & " THEN 設定項目_チケット.[名称]"
+    xSql = xSql & " ELSE ISNULL(設定項目_売上区分1.[支払項目名],ISNULL(設定項目_売上区分2.[支払項目名],ISNULL(設定項目_売上区分3.[支払項目名],設定項目_売上区分4.[支払項目名])))"
+    xSql = xSql & " END)"
+    xSql = xSql & " WHEN 6 THEN ISNULL(設定項目_売上区分1.[支払項目名],ISNULL(設定項目_売上区分2.[支払項目名],ISNULL(設定項目_売上区分3.[支払項目名],設定項目_売上区分4.[支払項目名])))"
+    xSql = xSql & " WHEN 7 THEN ISNULL(設定項目_売上区分1.[支払項目名],ISNULL(設定項目_売上区分2.[支払項目名],ISNULL(設定項目_売上区分3.[支払項目名],設定項目_売上区分4.[支払項目名])))"
     xSql = xSql & " WHEN 8 THEN 設定項目_小口現金科目.[科目名称]"
     xSql = xSql & " WHEN 9 THEN '現金過不足'"
     xSql = xSql & " END AS 設定項目名称"                '5
@@ -231,10 +243,22 @@ Dim xIdx
     xSql = xSql & " ELSE '' END AS 貸方_税区分区分名称" '28
     xSql = xSql & ",[貸方_税区分名称]"                  '29
     xSql = xSql & " FROM [M_会計連携売上小口現金仕訳設定明細] AS 明細 WITH(NOLOCK)"
-    xSql = xSql & " LEFT JOIN [M_売上区分] AS 設定項目_売上区分 WITH(NOLOCK)"
-    xSql = xSql & " ON 設定項目_売上区分.[企業CD] = 明細.[企業CD]"
-    xSql = xSql & " AND 設定項目_売上区分.[店舗CD] = 明細.[店舗CD]"
-    xSql = xSql & " AND 設定項目_売上区分.[売上区分CD] = 明細.[設定項目CD]"
+    xSql = xSql & " LEFT JOIN [M_売上区分] AS 設定項目_売上区分1 WITH(NOLOCK)"
+    xSql = xSql & " ON 設定項目_売上区分1.[企業CD] = 明細.[企業CD]"
+    xSql = xSql & " AND 設定項目_売上区分1.[店舗CD] = 明細.[店舗CD]"
+    xSql = xSql & " AND 設定項目_売上区分1.[売上区分CD] = 明細.[設定項目CD]"
+    xSql = xSql & " LEFT JOIN [M_売上区分2] AS 設定項目_売上区分2 WITH(NOLOCK)"
+    xSql = xSql & " ON 設定項目_売上区分2.[企業CD] = 明細.[企業CD]"
+    xSql = xSql & " AND 設定項目_売上区分2.[店舗CD] = 明細.[店舗CD]"
+    xSql = xSql & " AND 設定項目_売上区分2.[売上区分CD] = 明細.[設定項目CD]"
+    xSql = xSql & " LEFT JOIN [M_売上区分] AS 設定項目_売上区分3 WITH(NOLOCK)"
+    xSql = xSql & " ON 設定項目_売上区分3.[企業CD] = 明細.[企業CD]"
+    xSql = xSql & " AND 設定項目_売上区分3.[店舗CD] = 0"
+    xSql = xSql & " AND 設定項目_売上区分3.[売上区分CD] = 明細.[設定項目CD]"
+    xSql = xSql & " LEFT JOIN [M_売上区分2] AS 設定項目_売上区分4 WITH(NOLOCK)"
+    xSql = xSql & " ON 設定項目_売上区分4.[企業CD] = 明細.[企業CD]"
+    xSql = xSql & " AND 設定項目_売上区分4.[店舗CD] = 0"
+    xSql = xSql & " AND 設定項目_売上区分4.[売上区分CD] = 明細.[設定項目CD]"
     xSql = xSql & " LEFT JOIN [M_売上ﾁｹｯﾄ] AS 設定項目_チケット WITH(NOLOCK)"
     xSql = xSql & " ON 設定項目_チケット.[企業CD] = 明細.[企業CD]"
     xSql = xSql & " AND 設定項目_チケット.[ﾁｹｯﾄCD] = 明細.[設定項目CD]"
@@ -253,8 +277,8 @@ Dim xIdx
     xSql = xSql & " LEFT JOIN [M_小口現金科目] AS 貸方課区_小口現金科目 WITH(NOLOCK)"
     xSql = xSql & " ON 貸方課区_小口現金科目.[企業CD] = 明細.[企業CD]"
     xSql = xSql & " AND 貸方課区_小口現金科目.[科目CD] = 明細.[貸方_課区]"
-    xSql = xSql & " WHERE 明細.[企業CD] = @kigyoCode"
-    xSql = xSql & " AND 明細.[店舗CD] = @tenpoCode"
+    xSql = xSql & " WHERE 明細.[企業CD] = ?"
+    xSql = xSql & " AND 明細.[店舗CD] = ?"
     xSql = xSql & " ORDER BY 明細.[行番号]"
     Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
     Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
@@ -264,6 +288,9 @@ Dim xIdx
     Select Case apMeisaiDBResult.Code
     Case SQL_SUCCESS
         '成功（データあり）
+    Case SQL_DATA_NONE
+        'データ無し
+        Call csOutputLogTxt(err.number, "asLoadList(shiwakeConfig_loadLayer1List.asp):apMeisaiDBResult.Code=データ無し", "Debug", agstrLogName)
     Case Else
         'DBエラー
         aplngResultCode = G_CON_RESULT_CODE_NG
@@ -367,7 +394,7 @@ Dim xIdx
             </td>
             <td class="cell_field cell_left">
                 <%'0:行番号、5:設定項目名称 %>
-                <span class="forLinkText" onclick="asLoadConfigLayer(<% cwStr(apMeisaiDBResult.RecordTbl(0, xIdx)) %>)">
+                <span class="forLinkText" onclick="asLoadLayerEdit(<% cwStr(apMeisaiDBResult.RecordTbl(0, xIdx)) %>)">
                 <% cwStr(apMeisaiDBResult.RecordTbl(5, xIdx)) %>
                 </span>
             </td>
@@ -453,7 +480,7 @@ Dim xIdx
     </table>
 </div>
 <div id="divShiwakeConfigLayer1ListAddRowButton">
-    <img src="<% = G_CON_IMG_BTN_SUB_ADD_ROW %>" alt="行追加" class="img_button" onclick="asLoadConfigLayer(0);" />
+    <img src="<% = G_CON_IMG_BTN_SUB_ADD_ROW %>" alt="行追加" class="img_button" onclick="asLoadLayerEdit(0);" />
 </div>
 <% If apMeisaiDBResult.RecordCnt() > 0 Then %>
 <div id="divShiwakeConfigLayer1ListSaveButton">

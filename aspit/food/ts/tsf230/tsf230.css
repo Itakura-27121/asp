@@ -199,7 +199,7 @@ td.cell_button {
 /*
  売上・小口現金仕訳設定 設定編集レイヤ
 */
-#divShiwakeConfigLayerConfig {
+#divShiwakeConfigLayerEdit {
 	background-color: white;
 	margin-top: auto;
 	margin-bottom: auto;
@@ -208,7 +208,7 @@ td.cell_button {
 	left: 60px;
 }
 
-#divShiwakeConfig_LayerConfigGridContainer {
+#divShiwakeConfigLayer2EditGridContainer {
 	display: grid;
 	grid-template-rows: repeat(4, auto);
 	grid-template-columns: 1fr 1fr;
@@ -220,17 +220,17 @@ td.cell_button {
 	text-align: left;
 }
 
-#divShiwakeConfig_LayerConfigDescription {
+#divShiwakeConfigLayer2EditDescription {
 	grid-area: description;
 	padding: 5px;
 }
-#divShiwakeConfig_LayerConfigDescription input {
+#divShiwakeConfigLayer2EditDescription input {
 	margin-bottom: 10px;
 }
-#divShiwakeConfig_LayerConfigDescriptionContent {
+#divShiwakeConfigLayer2EditDescriptionContent {
 	padding: 5px;
 }
-#divShiwakeConfig_LayerConfigDescriptionContent > div {
+#divShiwakeConfigLayer2EditDescriptionContent > div {
 	display: grid;
 	grid-template-rows: repeat(2, auto);
 	grid-template-columns: 1fr 1fr;
@@ -238,51 +238,51 @@ td.cell_button {
 		" baseDesc  baseDesc   "
 		" debitDesc creditDesc ";
 }
-#divShiwakeConfig_LayerConfigDescriptionContent > div > table:nth-child(1) {
+#divShiwakeConfigLayer2EditDescriptionContent > div > table:nth-child(1) {
 	grid-area: baseDesc;
 }
-#divShiwakeConfig_LayerConfigDescriptionContent > div > table:nth-child(2) {
+#divShiwakeConfigLayer2EditDescriptionContent > div > table:nth-child(2) {
 	grid-area: debitDesc;
 }
-#divShiwakeConfig_LayerConfigDescriptionContent > div > table:nth-child(3) {
+#divShiwakeConfigLayer2EditDescriptionContent > div > table:nth-child(3) {
 	grid-area: creditDesc;
 }
-#divShiwakeConfig_LayerConfigDescriptionContent table {
+#divShiwakeConfigLayer2EditDescriptionContent table {
 	margin: 0 10px;
 }
-#divShiwakeConfig_LayerConfigDescriptionContent table tbody tr td:first-child {
+#divShiwakeConfigLayer2EditDescriptionContent table tbody tr td:first-child {
 	width: 100px;
 	vertical-align: middle;
 }
 
-#divShiwakeConfig_LayerConfigBaseSetting {
+#divShiwakeConfigLayer2EditBaseSetting {
 	grid-area: baseSetting;
 	padding-bottom: 10px;
 }
 
-#divShiwakeConfig_LayerConfigDebitArea {
+#divShiwakeConfigLayer2EditDebitArea {
 	grid-area: debitArea;
 }
 
-#divShiwakeConfig_LayerConfigCreditArea {
+#divShiwakeConfigLayer2EditCreditArea {
 	grid-area: creditArea;
 }
 
-#divShiwakeConfig_LayerConfigButtonArea {
+#divShiwakeConfigLayer2EditButtonArea {
 	grid-area: buttonArea;
 	text-align: center;
 }
 
-#divShiwakeConfig_LayerConfigBaseSetting table,
-#divShiwakeConfig_LayerConfigDebitArea table,
-#divShiwakeConfig_LayerConfigCreditArea table {
+#divShiwakeConfigLayer2EditBaseSetting table,
+#divShiwakeConfigLayer2EditDebitArea table,
+#divShiwakeConfigLayer2EditCreditArea table {
 	margin: 0 10px;
 	width: calc(100% - 20px);
 }
 
-#divShiwakeConfig_LayerConfigBaseSetting table tbody tr td:first-child,
-#divShiwakeConfig_LayerConfigDebitArea table tbody tr td:first-child,
-#divShiwakeConfig_LayerConfigCreditArea table tbody tr td:first-child {
+#divShiwakeConfigLayer2EditBaseSetting table tbody tr td:first-child,
+#divShiwakeConfigLayer2EditDebitArea table tbody tr td:first-child,
+#divShiwakeConfigLayer2EditCreditArea table tbody tr td:first-child {
 	width: 100px;
 	vertical-align: middle;
 }
