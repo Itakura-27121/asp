@@ -194,7 +194,7 @@ function asLoadMeisai(vData) {
  *
  * @param {number} vTenpoCode 店舗CD
  */
-function asLoadConfig(vTenpoCode) {
+function asLoadLayerList(vTenpoCode) {
     // ajax設定
     $.ajaxSetup({timeout:<% = P_CON_AJAX_TIMEOUT%>, type:"POST"});
     // 待ち合わせ画像を表示
@@ -204,7 +204,7 @@ function asLoadConfig(vTenpoCode) {
     $("#divShiwakeConfigLayerList").load(
         "../tsf230/shiwakeConfig_loadLayer1List.asp",
         {
-            intTenpoCode : vTenpoCode
+            lngTenpoCode : vTenpoCode
         },
         function(text, status) {
             //セッション切れチェック
@@ -246,7 +246,7 @@ function onClickShiwakeConfig_Copy() {
     $("#divShiwakeConfigLayerCopy").load(
         "../tsf230/shiwakeConfig_loadLayerCopy.asp",
         {
-            intTenpoCode : 0
+            lngTenpoCode : 0
         },
         function(text, status) {
             //セッション切れチェック
@@ -289,19 +289,20 @@ function onClickShiwakeConfig_ListSave() {
 /**
  * 売上・小口現金仕訳設定 設定編集レイヤの読み込み処理
  *
- * @param {number} vKeyCode 主キーCD ※後日修正
+ * @param {number} vRowNumber 行番号 ※後日修正
  */
-function asLoadConfigLayer(vKeyCode) {
+function asLoadLayerEdit(vRowNumber) {
     // ajax設定
     $.ajaxSetup({timeout:<% = P_CON_AJAX_TIMEOUT%>, type:"POST"});
     // 待ち合わせ画像を表示
     afAjaxWaitShow();
     // 設定編集レイヤload
-    $("#divShiwakeConfigLayerConfig").html("");
-    $("#divShiwakeConfigLayerConfig").load(
-        "../tsf230/shiwakeConfig_loadLayerConfig.asp",
+    $("#divShiwakeConfigLayerEdit").html("");
+    $("#divShiwakeConfigLayerEdit").load(
+        "../tsf230/shiwakeConfig_loadLayer2Edit.asp",
         {
-            intTenpoCode : vKeyCode
+            lngTenpoCode    : $("#hidShiwakeConfigLayer1List_TenpoCode").val(),
+            lngRowNumber    : vRowNumber
         },
         function(text, status) {
             //セッション切れチェック
@@ -310,7 +311,7 @@ function asLoadConfigLayer(vKeyCode) {
             }
             if (status == "success") {
                 //設定編集レイヤ表示
-                cfOpenPopupAtLevel("divShiwakeConfigLayerConfig", 2);
+                cfOpenPopupAtLevel("divShiwakeConfigLayerEdit", 2);
             } else {
                 //エラー
                 afShowMessage("<%= MSG_ERR001%>");
@@ -328,11 +329,60 @@ function asLoadConfigLayer(vKeyCode) {
  * 項目説明の開閉処理
  */
 function toggleDescription() {
-    if ($("#divShiwakeConfig_LayerConfigDescriptionContent").toggle().is(":visible")) {
-        $("#btnShiwakeConfig_LayerConfigDescription").val("項目説明閉じる");
+    if ($("#divShiwakeConfigLayer2EditDescriptionContent").toggle().is(":visible")) {
+        $("#btnShiwakeConfigLayer2EditDescription").val("項目説明閉じる");
     } else {
-        $("#btnShiwakeConfig_LayerConfigDescription").val("項目説明");
+        $("#btnShiwakeConfigLayer2EditDescription").val("項目説明");
     }
+}
+
+/**
+ * 設定編集レイヤ(明細)の明細区分変更時の処理
+ */
+function asOnChangeMeisaiKubun() {
+    var xMeisaiKubun = $("#selShiwakeConfigLayer2Edit_MeisaiKubun").val() - 0;
+    //金券、クーポン釣有無の取得先＆設定項目
+    $("#tdShiwakeConfigLayer2Edit_SettingItem .setting-item").hide();
+    if (xMeisaiKubun === 3 || xMeisaiKubun === 4 || xMeisaiKubun === 5) {
+        $("#tdShiwakeConfigLayer2Edit_DataSource input[name='rdoDataSource']").prop("disabled", false);
+        asOnChangeDataSource();
+    } else {
+        $("#rdoShiwakeConfigLayer2Edit_DataSource input[name='rdoDataSource']").prop("disabled", true);
+        if (xMeisaiKubun === 9) {
+            $("#spanShiwakeConfigLayer2Edit_SettingItem9").show();
+        } else {
+            $("#selShiwakeConfigLayer2Edit_SettingItem" + xMeisaiKubun).show();
+        }
+    }
+    $("#selShiwakeConfigLayer2Edit_DebitKamoku,#spanShiwakeConfigLayer2Edit_DebitKamoku").hide();
+    if (xMeisaiKubun === 8) {
+        asOnChangeSettingItem8()
+        $("#spanShiwakeConfigLayer2Edit_DebitKamoku").show();
+    } else {
+        $("#selShiwakeConfigLayer2Edit_DebitKamoku").show();
+    }
+}
+
+/**
+ * 設定編集レイヤ(明細)の金券、クーポン釣有無の取得先変更時の処理
+ */
+function asOnChangeDataSource() {
+    var xMeisaiKubun = $("#selShiwakeConfigLayer2Edit_MeisaiKubun").val() - 0;
+    var xDataSource = $("#tdShiwakeConfigLayer2Edit_DataSource input[name='rdoDataSource']:checked").val() - 0;
+    //設定項目
+    $("#tdShiwakeConfigLayer2Edit_SettingItem .setting-item").hide();
+    if (xDataSource === 1) {
+        $("#selShiwakeConfigLayer2Edit_SettingItem0").show();
+    } else {
+        $("#selShiwakeConfigLayer2Edit_SettingItem" + xMeisaiKubun).show();
+    }
+}
+
+/**
+ * 設定編集レイヤ(明細)の選択項目（小口現金科目）の取得先変更時の処理
+ */
+function asOnChangeSettingItem8() {
+    $("#spanShiwakeConfigLayer2Edit_DebitKamoku").text($("#selShiwakeConfigLayer2Edit_SettingItem8 option:selected").text());
 }
 
 /**

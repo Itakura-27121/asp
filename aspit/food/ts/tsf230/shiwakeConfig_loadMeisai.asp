@@ -260,7 +260,7 @@ Const X_IDX_EXISTS     = 2  '設定有無
             <% cwStr(cfIIf(apMeisaiDBResult.RecordTbl(X_IDX_EXISTS, xIdx) = 1, "有", "")) %>
         </td>
         <td class="cell_header cell_left" colspan="2">
-            <span class="forLinkText" style="color: white;" onclick="asLoadConfig(0)">企業基本設定</span>
+            <span class="forLinkText" style="color: white;" onclick="asLoadLayerList(0)">企業基本設定</span>
         </td>
         <% Else %>
         <td class="cell_field cell_center">
@@ -270,7 +270,7 @@ Const X_IDX_EXISTS     = 2  '設定有無
             <% cwStr(apMeisaiDBResult.RecordTbl(X_IDX_TENPO_CODE, xIdx)) %>
         </td>
         <td class="cell_field cell_left">
-            <span class="forLinkText" onclick="asLoadConfig(<%= apMeisaiDBResult.RecordTbl(X_IDX_TENPO_CODE, xIdx) %>)"><% cwStr(apMeisaiDBResult.RecordTbl(X_IDX_TENPO_NAME, xIdx)) %></span>
+            <span class="forLinkText" onclick="asLoadLayerList(<%= apMeisaiDBResult.RecordTbl(X_IDX_TENPO_CODE, xIdx) %>)"><% cwStr(apMeisaiDBResult.RecordTbl(X_IDX_TENPO_NAME, xIdx)) %></span>
         </td>
         <% End If %>
     </tr>
