@@ -289,9 +289,11 @@ function onClickShiwakeConfig_ListSave() {
 /**
  * 売上・小口現金仕訳設定 設定編集レイヤの読み込み処理
  *
- * @param {number} vRowNumber 行番号 ※後日修正
+ * @param {number} vRowNumber   明細区分
+ * @param {number} vDataSource  金券クーポン釣有無の取得先
+ * @param {number} vSettingItem 設定項目CD
  */
-function asLoadLayerEdit(vRowNumber) {
+function asLoadLayerEdit(vMeisaiKubun, vDataSource, vSettingItem) {
     // ajax設定
     $.ajaxSetup({timeout:<% = P_CON_AJAX_TIMEOUT%>, type:"POST"});
     // 待ち合わせ画像を表示
@@ -301,8 +303,11 @@ function asLoadLayerEdit(vRowNumber) {
     $("#divShiwakeConfigLayerEdit").load(
         "../tsf230/shiwakeConfig_loadLayer2Edit.asp",
         {
+            intMethod       : vMeisaiKubun === 0 ? 0 : 1,
             lngTenpoCode    : $("#hidShiwakeConfigLayer1List_TenpoCode").val(),
-            lngRowNumber    : vRowNumber
+            intMeisaiKubun  : vMeisaiKubun,
+            intDataSource   : vDataSource,
+            lngSettingItem  : vSettingItem
         },
         function(text, status) {
             //セッション切れチェック
@@ -337,7 +342,7 @@ function toggleDescription() {
 }
 
 /**
- * 設定編集レイヤ(明細)の明細区分変更時の処理
+ * 設定編集レイヤ(明細)の「明細区分」変更時の処理
  */
 function asOnChangeMeisaiKubun() {
     var xMeisaiKubun = $("#selShiwakeConfigLayer2Edit_MeisaiKubun").val() - 0;
@@ -354,6 +359,7 @@ function asOnChangeMeisaiKubun() {
             $("#selShiwakeConfigLayer2Edit_SettingItem" + xMeisaiKubun).show();
         }
     }
+    //借方 科目
     $("#selShiwakeConfigLayer2Edit_DebitKamoku,#spanShiwakeConfigLayer2Edit_DebitKamoku").hide();
     if (xMeisaiKubun === 8) {
         asOnChangeSettingItem8()
@@ -361,10 +367,22 @@ function asOnChangeMeisaiKubun() {
     } else {
         $("#selShiwakeConfigLayer2Edit_DebitKamoku").show();
     }
+    //借方 課区
+    $("#selShiwakeConfigLayer2Edit_DebitKaku").prop("disabled", xMeisaiKubun !== 8);
+    //借方 税区分
+    $("#selShiwakeConfigLayer2Edit_DebitTaxKubun").prop("disabled", xMeisaiKubun !== 8);
+    //借方 税区分名称
+    $("#txtShiwakeConfigLayer2Edit_DebitTaxKubunName").prop("disabled", xMeisaiKubun !== 8);
+    //貸方 課区
+    $("#selShiwakeConfigLayer2Edit_CreditKaku").prop("disabled", xMeisaiKubun !== 8);
+    //貸方 税区分
+    $("#selShiwakeConfigLayer2Edit_CreditTaxKubun").prop("disabled", xMeisaiKubun !== 8);
+    //貸方 税区分名称
+    $("#txtShiwakeConfigLayer2Edit_CreditTaxKubunName").prop("disabled", xMeisaiKubun !== 8);
 }
 
 /**
- * 設定編集レイヤ(明細)の金券、クーポン釣有無の取得先変更時の処理
+ * 設定編集レイヤ(明細)の「金券、クーポン釣有無の取得先」変更時の処理
  */
 function asOnChangeDataSource() {
     var xMeisaiKubun = $("#selShiwakeConfigLayer2Edit_MeisaiKubun").val() - 0;
@@ -379,10 +397,34 @@ function asOnChangeDataSource() {
 }
 
 /**
- * 設定編集レイヤ(明細)の選択項目（小口現金科目）の取得先変更時の処理
+ * 設定編集レイヤ(明細)の「選択項目（小口現金科目）」変更時の処理
  */
 function asOnChangeSettingItem8() {
     $("#spanShiwakeConfigLayer2Edit_DebitKamoku").text($("#selShiwakeConfigLayer2Edit_SettingItem8 option:selected").text());
+}
+
+/**
+ * 設定編集レイヤ(明細)の「借方 補助科目」変更時の処理
+ */
+function asOnChangeDebitSubKamoku() {
+    var xDebitSubKamoku = $("#selShiwakeConfigLayer2Edit_DebitSubKamoku").val() - 0;
+    if (xDebitSubKamoku === 1 || xDebitSubKamoku === 3) {
+        $("#txtShiwakeConfigLayer2Edit_DebitSubKamokuText").prop("disabled", false);
+    } else {
+        $("#txtShiwakeConfigLayer2Edit_DebitSubKamokuText").prop("disabled", true);
+    }
+}
+
+/**
+ * 設定編集レイヤ(明細)の「貸方 補助科目」変更時の処理
+ */
+function asOnChangeCreditSubKamoku() {
+    var xCreditSubKamoku = $("#selShiwakeConfigLayer2Edit_CreditSubKamoku").val() - 0;
+    if (xCreditSubKamoku === 1 || xCreditSubKamoku === 3) {
+        $("#txtShiwakeConfigLayer2Edit_CreditSubKamokuText").prop("disabled", false);
+    } else {
+        $("#txtShiwakeConfigLayer2Edit_CreditSubKamokuText").prop("disabled", true);
+    }
 }
 
 /**
