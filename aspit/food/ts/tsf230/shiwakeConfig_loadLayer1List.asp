@@ -18,6 +18,7 @@
 '************************************************************************
 Dim aplngKigyoCode  '企業CD
 Dim aplngTenpoCode  '店舗CD
+Dim apstrTenpoName
 Dim apRequestDataMap
 Dim apTaxRateStandard   '標準税率
 Dim apTaxRateReduced    '軽減税率
@@ -106,6 +107,34 @@ Dim xIdx
     End Select
     xParameterList.Clear()
     
+    If aplngTenpoCode = 0 Then
+        apstrTenpoName = "企業基本設定"
+    Else
+        'SQL文(店舗名取得)
+        xSql = ""
+        xSql = xSql & "SELECT"
+        xSql = xSql & " [店舗名称]"
+        xSql = xSql & " FROM [M_店舗] WITH(NOLOCK)"
+        xSql = xSql & " WHERE [企業CD] = ?"
+        xSql = xSql & " AND [店舗CD] = ?"
+        Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
+        Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
+        
+        'SQL実行
+        Set xDBResult = cfSelectFirstData(xSql, xParameterList, "asLoadList(shiwakeConfig_loadLayer1List.asp)")
+        Select Case xDBResult.Code
+        Case SQL_SUCCESS
+            '成功（データあり）
+            apstrTenpoName = CStr(xDBResult.FirstData)
+        Case Else
+            'DBエラー
+            aplngResultCode = G_CON_RESULT_CODE_NG
+            Set xParameterList = Nothing
+            Exit Sub
+        End Select
+        xParameterList.Clear()
+    End If
+    
     'SQL文(ヘッダ情報取得)
     xSql = ""
     If aplngTenpoCode = 0 Then
@@ -153,8 +182,7 @@ Dim xIdx
     'SQL文(明細情報取得)
     xSql = ""
     xSql = xSql & "SELECT"
-    xSql = xSql & " 明細.[行番号]"                      '0
-    xSql = xSql & ",明細.[明細区分]"                    '1
+    xSql = xSql & " 明細.[明細区分]"                    '0
     xSql = xSql & ",CASE [明細区分]"
     xSql = xSql & " WHEN 1 THEN '現金'"
     xSql = xSql & " WHEN 2 THEN 'クレジット'"
@@ -165,9 +193,9 @@ Dim xIdx
     xSql = xSql & " WHEN 7 THEN 'その他支払種別'"
     xSql = xSql & " WHEN 8 THEN '小口現金科目'"
     xSql = xSql & " WHEN 9 THEN '現金過不足'"
-    xSql = xSql & " END AS 明細区分名称"                '2
-    xSql = xSql & ",[金券クーポン釣有無の取得先]"       '3
-    xSql = xSql & ",[設定項目CD]"                       '4
+    xSql = xSql & " END AS 明細区分名称"                '1
+    xSql = xSql & ",[金券クーポン釣有無の取得先]"       '2
+    xSql = xSql & ",[設定項目CD]"                       '3
     xSql = xSql & ",CASE [明細区分]"
     xSql = xSql & " WHEN 1 THEN ISNULL(設定項目_売上区分1.[支払項目名],ISNULL(設定項目_売上区分2.[支払項目名],ISNULL(設定項目_売上区分3.[支払項目名],設定項目_売上区分4.[支払項目名])))"
     xSql = xSql & " WHEN 2 THEN ISNULL(設定項目_売上区分1.[支払項目名],ISNULL(設定項目_売上区分2.[支払項目名],ISNULL(設定項目_売上区分3.[支払項目名],設定項目_売上区分4.[支払項目名])))"
@@ -190,58 +218,58 @@ Dim xIdx
     xSql = xSql & " WHEN 7 THEN ISNULL(設定項目_売上区分1.[支払項目名],ISNULL(設定項目_売上区分2.[支払項目名],ISNULL(設定項目_売上区分3.[支払項目名],設定項目_売上区分4.[支払項目名])))"
     xSql = xSql & " WHEN 8 THEN 設定項目_小口現金科目.[科目名称]"
     xSql = xSql & " WHEN 9 THEN '現金過不足'"
-    xSql = xSql & " END AS 設定項目名称"                '5
-    xSql = xSql & ",[借方_科目CD]"                      '6
-    xSql = xSql & ",借方科目_小口現金科目.[科目名称] AS 借方_科目名称"  '7
-    xSql = xSql & ",[借方_補助科目]"                    '8
+    xSql = xSql & " END AS 設定項目名称"                '4
+    xSql = xSql & ",[借方_科目CD]"                      '5
+    xSql = xSql & ",借方科目_小口現金科目.[科目名称] AS 借方_科目名称"  '6
+    xSql = xSql & ",[借方_補助科目]"                    '7
     xSql = xSql & ",CASE [借方_補助科目]"
     xSql = xSql & " WHEN 1 THEN '自由入力'"
     xSql = xSql & " WHEN 2 THEN '店舗名称'"
     xSql = xSql & " WHEN 3 THEN '店舗名称 + 自由入力'"
     xSql = xSql & " ELSE '空'"
-    xSql = xSql & " END AS 借方_補助科目名称"           '9
-    xSql = xSql & ",[借方_補助科目自由入力]"            '10
-    xSql = xSql & ",[借方_部門]"                        '11
+    xSql = xSql & " END AS 借方_補助科目名称"           '8
+    xSql = xSql & ",[借方_補助科目自由入力]"            '9
+    xSql = xSql & ",[借方_部門]"                        '10
     xSql = xSql & ",CASE [借方_部門]"
     xSql = xSql & " WHEN 1 THEN '店舗名称'"
     xSql = xSql & " ELSE '空'"
-    xSql = xSql & " END AS 借方_部門名称"               '12
-    xSql = xSql & ",[借方_課区]"                        '13
+    xSql = xSql & " END AS 借方_部門名称"               '11
+    xSql = xSql & ",[借方_課区]"                        '12
     xSql = xSql & ",CASE WHEN [明細区分] = 8 AND [借方_課区] <> 0"
     xSql = xSql & " THEN 借方課区_小口現金科目.科目名称"
     xSql = xSql & " ELSE '空'"
-    xSql = xSql & " END AS 借方_課区名称"               '14
-    xSql = xSql & ",[借方_税区分]"                      '15
+    xSql = xSql & " END AS 借方_課区名称"               '13
+    xSql = xSql & ",[借方_税区分]"                      '14
     xSql = xSql & ",CASE WHEN [明細区分] = 8"
     xSql = xSql & " THEN (CASE [借方_税区分] WHEN 1 THEN '対象外' WHEN 2 THEN '10%' WHEN 3 THEN '8%(軽)' ELSE '空' END)"
     xSql = xSql & " ELSE ''"
-    xSql = xSql & " END AS 借方_税区分区分名称"         '16
-    xSql = xSql & ",[借方_税区分名称]"                  '17
-    xSql = xSql & ",[貸方_科目CD]"                      '18
-    xSql = xSql & ",貸方科目_小口現金科目.[科目名称] AS 貸方_科目名称"  '19
-    xSql = xSql & ",[貸方_補助科目]"                    '20
+    xSql = xSql & " END AS 借方_税区分区分名称"         '15
+    xSql = xSql & ",[借方_税区分名称]"                  '16
+    xSql = xSql & ",[貸方_科目CD]"                      '17
+    xSql = xSql & ",貸方科目_小口現金科目.[科目名称] AS 貸方_科目名称"  '18
+    xSql = xSql & ",[貸方_補助科目]"                    '19
     xSql = xSql & ",CASE [貸方_補助科目]"
     xSql = xSql & " WHEN 1 THEN '自由入力'"
     xSql = xSql & " WHEN 2 THEN '店舗名称'"
     xSql = xSql & " WHEN 3 THEN '店舗名称 + 自由入力'"
     xSql = xSql & " ELSE '空'"
-    xSql = xSql & " END AS 貸方_補助科目名称"           '21
-    xSql = xSql & ",[貸方_補助科目自由入力]"            '22
-    xSql = xSql & ",[貸方_部門]"                        '23
+    xSql = xSql & " END AS 貸方_補助科目名称"           '20
+    xSql = xSql & ",[貸方_補助科目自由入力]"            '21
+    xSql = xSql & ",[貸方_部門]"                        '22
     xSql = xSql & ",CASE [貸方_部門]"
     xSql = xSql & " WHEN 1 THEN '店舗名称'"
     xSql = xSql & " ELSE '空'"
-    xSql = xSql & " END AS 貸方_部門名称"               '24
-    xSql = xSql & ",[貸方_課区]"                        '25
+    xSql = xSql & " END AS 貸方_部門名称"               '23
+    xSql = xSql & ",[貸方_課区]"                        '24
     xSql = xSql & ",CASE WHEN [明細区分] = 8 AND [貸方_課区] <> 0"
     xSql = xSql & " THEN 貸方課区_小口現金科目.科目名称"
     xSql = xSql & " ELSE '空' END"
-    xSql = xSql & " AS 貸方_課区名称"                   '26
-    xSql = xSql & ",[貸方_税区分]"                      '27
+    xSql = xSql & " AS 貸方_課区名称"                   '25
+    xSql = xSql & ",[貸方_税区分]"                      '26
     xSql = xSql & ",CASE WHEN [明細区分] = 8"
     xSql = xSql & " THEN (CASE [貸方_税区分] WHEN 1 THEN '対象外' WHEN 2 THEN '" & apTaxRateStandard & "%' WHEN 3 THEN '" & apTaxRateReduced & "%(軽)' ELSE '空' END)"
-    xSql = xSql & " ELSE '' END AS 貸方_税区分区分名称" '28
-    xSql = xSql & ",[貸方_税区分名称]"                  '29
+    xSql = xSql & " ELSE '' END AS 貸方_税区分区分名称" '27
+    xSql = xSql & ",[貸方_税区分名称]"                  '28
     xSql = xSql & " FROM [M_会計連携売上小口現金仕訳設定明細] AS 明細 WITH(NOLOCK)"
     xSql = xSql & " LEFT JOIN [M_売上区分] AS 設定項目_売上区分1 WITH(NOLOCK)"
     xSql = xSql & " ON 設定項目_売上区分1.[企業CD] = 明細.[企業CD]"
@@ -279,7 +307,10 @@ Dim xIdx
     xSql = xSql & " AND 貸方課区_小口現金科目.[科目CD] = 明細.[貸方_課区]"
     xSql = xSql & " WHERE 明細.[企業CD] = ?"
     xSql = xSql & " AND 明細.[店舗CD] = ?"
-    xSql = xSql & " ORDER BY 明細.[行番号]"
+    xSql = xSql & " ORDER BY"
+    xSql = xSql & " 明細.[明細区分]"
+    xSql = xSql & ",明細.[金券クーポン釣有無の取得先]"
+    xSql = xSql & ",明細.[設定項目CD]"
     Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
     Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
     
@@ -326,7 +357,7 @@ Dim xIdx
 <div id="divShiwakeConfigLayer1ListHeaderContainer">
     <table id="tblShiwakeConfigLayer1ListHeader" class="tbl_shadow tbl_border">
     <tr>
-        <td class="cell_header cell_left" colspan="3">企業基本設定</td>
+        <td class="cell_header cell_left" colspan="3"><% cwStr(apstrTenpoName) %></td>
     </tr>
     <tr>
         <td class="cell_header cell_left">売上データの出力</td>
@@ -385,93 +416,96 @@ Dim xIdx
         <% For xIdx = 0 To UBound(apMeisaiDBResult.RecordTbl, 2) %>
         <tr>
             <td class="cell_field cell_left">
-                <%'1:明細区分、2:明細区分名称 %>
-                <% cwStr(apMeisaiDBResult.RecordTbl(2, xIdx)) %>
+                <%'0:明細区分、1:明細区分名称 %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(1, xIdx)) %>
             </td>
             <td class="cell_field cell_right">
-                <%'4:設定項目CD %>
-                <% cwStr(apMeisaiDBResult.RecordTbl(4, xIdx)) %>
+                <%'2:金券クーポン釣有無の取得先、3:設定項目CD %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(3, xIdx)) %>
             </td>
             <td class="cell_field cell_left">
-                <%'0:行番号、5:設定項目名称 %>
-                <span class="forLinkText" onclick="asLoadLayerEdit(<% cwStr(apMeisaiDBResult.RecordTbl(0, xIdx)) %>)">
-                <% cwStr(apMeisaiDBResult.RecordTbl(5, xIdx)) %>
+                <%'0&2&3:主キー項目、4:設定項目名称 %>
+                <span class="forLinkText" onclick="asLoadLayerEdit(<% cwStr(apMeisaiDBResult.RecordTbl(0, xIdx)) %>,<% cwStr(apMeisaiDBResult.RecordTbl(2, xIdx)) %>,<% cwStr(apMeisaiDBResult.RecordTbl(3, xIdx)) %>)">
+                <% cwStr(apMeisaiDBResult.RecordTbl(4, xIdx)) %>
                 </span>
             </td>
             <td class="cell_field cell_right">
-                <%'6:借方_科目CD %>
+                <%'5:借方_科目CD %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(5, xIdx)) %>
+            </td>
+            <td class="cell_field cell_left">
+                <%'6:借方_科目名称 %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(6, xIdx)) %>
             </td>
             <td class="cell_field cell_left">
-                <%'7:借方_科目名称 %>
-                <% cwStr(apMeisaiDBResult.RecordTbl(7, xIdx)) %>
+                <%'7:借方_補助科目、8:借方_補助科目名称 %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(8, xIdx)) %>
             </td>
             <td class="cell_field cell_left">
-                <%'8:借方_補助科目、9:借方_補助科目名称 %>
+                <%'9:借方_補助科目自由入力 %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(9, xIdx)) %>
             </td>
             <td class="cell_field cell_left">
-                <%'10:借方_補助科目自由入力 %>
-                <% cwStr(apMeisaiDBResult.RecordTbl(10, xIdx)) %>
+                <%'10:借方_部門、11:借方_部門名称 %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(11, xIdx)) %>
             </td>
-            <td class="cell_field cell_left">
-                <%'11:借方_部門、12:借方_部門名称 %>
+            <td class="cell_field cell_right">
+                <%'12:借方_課区 %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(12, xIdx)) %>
             </td>
-            <td class="cell_field cell_right">
-                <%'13:借方_課区 %>
+            <td class="cell_field cell_left">
+                <%'13:借方_課区名称 %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(13, xIdx)) %>
             </td>
-            <td class="cell_field cell_left">
-                <%'14:借方_課区名称 %>
-                <% cwStr(apMeisaiDBResult.RecordTbl(14, xIdx)) %>
-            </td>
             <td class="cell_field cell_right">
-                <%'15:借方_税区分、16:借方_税区分区分名称 %>
+                <%'14:借方_税区分、15:借方_税区分区分名称 %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(15, xIdx)) %>
+            </td>
+            <td class="cell_field cell_left">
+                <%'16:借方_税区分名称 %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(16, xIdx)) %>
             </td>
-            <td class="cell_field cell_left">
-                <%'17:借方_税区分名称 %>
+            <td class="cell_field cell_right">
+                <%'17:貸方_科目CD %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(17, xIdx)) %>
             </td>
-            <td class="cell_field cell_right">
-                <%'18:貸方_科目CD %>
+            <td class="cell_field cell_left">
+                <%'18:貸方_科目名称 %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(18, xIdx)) %>
             </td>
             <td class="cell_field cell_left">
-                <%'19:貸方_科目名称 %>
-                <% cwStr(apMeisaiDBResult.RecordTbl(19, xIdx)) %>
+                <%'19:貸方_補助科目、20:貸方_補助科目名称 %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(20, xIdx)) %>
             </td>
             <td class="cell_field cell_left">
-                <%'20:貸方_補助科目、21:貸方_補助科目名称 %>
+                <%'21:貸方_補助科目自由入力 %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(21, xIdx)) %>
             </td>
             <td class="cell_field cell_left">
-                <%'22:貸方_補助科目自由入力 %>
-                <% cwStr(apMeisaiDBResult.RecordTbl(22, xIdx)) %>
+                <%'22:貸方_部門、23:貸方_部門名称 %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(23, xIdx)) %>
             </td>
-            <td class="cell_field cell_left">
-                <%'23:貸方_部門、24:貸方_部門名称 %>
+            <td class="cell_field cell_right">
+                <%'24:貸方_課区 %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(24, xIdx)) %>
             </td>
-            <td class="cell_field cell_right">
-                <%'25:貸方_課区 %>
+            <td class="cell_field cell_left">
+                <%'25:貸方_課区名称 %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(25, xIdx)) %>
             </td>
-            <td class="cell_field cell_left">
-                <%'26:貸方_課区名称 %>
-                <% cwStr(apMeisaiDBResult.RecordTbl(26, xIdx)) %>
-            </td>
             <td class="cell_field cell_right">
-                <%'27:貸方_税区分、28:貸方_税区分区分名称 %>
-                <% cwStr(apMeisaiDBResult.RecordTbl(28, xIdx)) %>
+                <%'26:貸方_税区分、27:貸方_税区分区分名称 %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(27, xIdx)) %>
             </td>
             <td class="cell_field cell_left">
                 <%'29:貸方_税区分名称 %>
-                <% cwStr(apMeisaiDBResult.RecordTbl(29, xIdx)) %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(28, xIdx)) %>
             </td>
             <td class="cell_field cell_center">
-                <input type="checkbox" class="deleteFlag" data-row-number="<% cwStr(apMeisaiDBResult.RecordTbl(0, xIdx)) %>">
+                <input type="checkbox" class="deleteFlag"
+                 data-meisai-kubun="<% cwStr(apMeisaiDBResult.RecordTbl(0, xIdx)) %>"
+                 data-data-source="<% cwStr(apMeisaiDBResult.RecordTbl(0, xIdx)) %>"
+                 data-setting-item="<% cwStr(apMeisaiDBResult.RecordTbl(0, xIdx)) %>" />
             </td>
         </tr>
         <% Next %>
