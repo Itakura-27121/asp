@@ -667,12 +667,8 @@ Function afCreateNohinbiSQL()
     xSql = xSql & " ELSE [TBL_納品日_企業].[納品日7] "
     xSql = xSql & " END "
     xSql = xSql & " END AS 納品日7 "
-    xSql = xSql & " FROM( "
-    xSql = xSql & " SELECT [仕入先CD] "
+
     xSql = xSql & " FROM [M_仕入先] "
-    xSql = xSql & " WHERE	[仕入先CD] = ? "
-    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
-    xSql = xSql & " ) AS [仕入先] "
 
     '企業設定
     xSql = xSql & " LEFT JOIN ( "
@@ -689,7 +685,7 @@ Function afCreateNohinbiSQL()
     xSql = xSql & " AND		[配送ﾊﾟﾀｰﾝCD] = ? "
     Call xParameterList.AddNumeric(xintHaisoCD, 5, 0)		        '配送パターンCD:Numeric(5, 0)
     xSql = xSql & " ) AS [TBL_納品日_企業] "
-    xSql = xSql & " ON [TBL_納品日_企業].[仕入先CD] = [仕入先].[仕入先CD] "
+    xSql = xSql & " ON [TBL_納品日_企業].[仕入先CD] = [M_仕入先].[仕入先CD] "
 
     '営業所設定
     xSql = xSql & " LEFT JOIN ( "
@@ -707,7 +703,7 @@ Function afCreateNohinbiSQL()
     xSql = xSql & " AND		[配送ﾊﾟﾀｰﾝCD] = ? "
     Call xParameterList.AddNumeric(xintHaisoCD, 5, 0)		        '配送パターンCD:Numeric(5, 0)
     xSql = xSql & " ) AS [TBL_納品日_営業所] "
-    xSql = xSql & " ON [TBL_納品日_営業所].[仕入先CD] = [仕入先].[仕入先CD] "
+    xSql = xSql & " ON [TBL_納品日_営業所].[仕入先CD] = [M_仕入先].[仕入先CD] "
 
     '店舗設定
     xSql = xSql & " LEFT JOIN ( "
@@ -725,7 +721,10 @@ Function afCreateNohinbiSQL()
     xSql = xSql & " AND		[配送ﾊﾟﾀｰﾝCD] = ? "
     Call xParameterList.AddNumeric(xintHaisoCD, 5, 0)		        '配送パターンCD:Numeric(5, 0)
     xSql = xSql & " ) AS [TBL_納品日_店舗] "
-    xSql = xSql & " ON [TBL_納品日_店舗].[仕入先CD] = [仕入先].[仕入先CD] "
+    xSql = xSql & " ON [TBL_納品日_店舗].[仕入先CD] = [M_仕入先].[仕入先CD] "
+
+    xSql = xSql & " WHERE [M_仕入先].[仕入先CD] = ?"
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
 
     Select Case cfMkArraySearchData_Param(xSql, xParameterList, apListTblNohinbiCnt, apListTblNohinbi, "afCreateNohinbiSQL(ShimejikanSettei_layer_ajax.asp)", apstrLogName, apblnConst_DebugMode)
     Case SQL_NG
