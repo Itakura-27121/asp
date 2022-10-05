@@ -182,15 +182,7 @@ Sub asHaisoSettei_layer_ajaxMain()
                 'SQLエラー時のみ処理中断(個別データ取得処理はデータなしだとエラーとなるため)
     	        Exit Sub
     	    End If
-        End if
-
-        '個別設定の納品日データ取得
-        If Not (afCreateNohinbiSQL()) Then
-            If xintKensaku = P_CON_MEISAI_RESULT_ERROR Then
-                'SQLエラー時のみ処理中断(個別データ取得処理はデータなしだとエラーとなるため)
-    	        Exit Sub
-    	    End If
-        End if
+        End If
         
         If apListTblKobetuCnt = 0 Then
             '通常配送設定がない場合はエラーとする
