@@ -478,12 +478,8 @@ Function afShimejikanCheck()
     xSql = xSql & " ,       MAX(CASE WHEN [発注曜日] = 5 THEN [発注締時間] END) AS 締時間5 "
     xSql = xSql & " ,       MAX(CASE WHEN [発注曜日] = 6 THEN [発注締時間] END) AS 締時間6 "
     xSql = xSql & " ,       MAX(CASE WHEN [発注曜日] = 7 THEN [発注締時間] END) AS 締時間7"
+    xSql = xSql & " ,       [M_発注締時間].[仕入先CD],[M_発注締時間].[企業CD]"
 
-    If (xReqEigyoshoCD <> 0) Then
-        xSql = xSql & " ,       [仕入先CD],[企業CD] "
-    Else
-        xSql = xSql & " ,       [M_仕入先営業所設定].[仕入先CD],[M_発注締時間].[企業CD]"
-    End If
     xSql = xSql & "     FROM [M_発注締時間] WITH(NOLOCK) "
 
     If (xReqEigyoshoCD <> 0) Then
@@ -499,7 +495,7 @@ Function afShimejikanCheck()
         xSql = xSql & "     AND   [発注日] = '9999/99/99'"
         xSql = xSql & "     AND   [当日納品区分] = 0"
         xSql = xSql & "     GROUP BY"
-        xSql = xSql & "         [仕入先CD],[企業CD] "
+        xSql = xSql & "         [M_発注締時間].[仕入先CD],[M_発注締時間].[企業CD] "
 
     Else
         xSql = xSql & "     INNER JOIN"
@@ -520,7 +516,7 @@ Function afShimejikanCheck()
         xSql = xSql & "     AND   [発注日] = '9999/99/99'"
         xSql = xSql & "     AND   [当日納品区分] = 0"
         xSql = xSql & "     GROUP BY"
-        xSql = xSql & "         [M_仕入先営業所設定].[仕入先CD],[M_発注締時間].[企業CD]"
+        xSql = xSql & "         [M_発注締時間].[仕入先CD],[M_仕入先営業所設定].[仕入先CD],[M_発注締時間].[企業CD]"
 
     End If
 
