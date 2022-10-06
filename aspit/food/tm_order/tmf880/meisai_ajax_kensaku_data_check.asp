@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 13.12.18 meisai_ajax_kensaku_data_check.asp -->
+<!-- Rev 22.9.29 meisai_ajax_kensaku_data_check.asp -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -26,6 +26,7 @@
 '*  機能概要    : 追加配送・締時間存在チェックを行うajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 13.12.18 新規作成 by minenaga
+'*  　　　　    : Rev 22.9.29  No.339 配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
 	'■変数宣言
 	Dim xintList				'選択データの値（企業CD）
@@ -69,7 +70,10 @@
 	Dim apYear	'年
     Dim apMonth	'月
     Dim apDay	'日
-	
+
+    Dim apListTblShimejikan()
+    Dim apListTblShimejikanCnt
+	apListTblShimejikanCnt = 0
 	
 On Error Resume Next
 	Set objBASP = Server.CreateObject("BASP21")
@@ -171,9 +175,17 @@ On Error GoTo 0
 	    
 	end if
 	
-	
+    afShimejikanCheck()
 
-	
+    Dim xStrShimejikan
+    xStrShimejikan = "," & apListTblShimejikan(0,0) & ","
+    xStrShimejikan = xStrShimejikan & apListTblShimejikan(1,0) & ","
+    xStrShimejikan = xStrShimejikan & apListTblShimejikan(2,0) & ","
+    xStrShimejikan = xStrShimejikan & apListTblShimejikan(3,0) & ","
+    xStrShimejikan = xStrShimejikan & apListTblShimejikan(4,0) & ","
+    xStrShimejikan = xStrShimejikan & apListTblShimejikan(5,0) & ","
+    xStrShimejikan = xStrShimejikan & apListTblShimejikan(6,0)
+
 	'--------------------------------------------------
 	' DB接続解除
 	'--------------------------------------------------
@@ -184,7 +196,7 @@ On Error GoTo 0
 	' 返却データ作成
 	'--------------------------------------------------------
 	Response.Clear()
-	Response.Write(xExistFlag & "," & xShimeTime)
+	Response.Write(xExistFlag & "," & xShimeTime & xStrShimejikan)
     Response.End
 
 
@@ -351,6 +363,210 @@ End If
     
     afUpdateCheckTime = True
 
+
+End Function
+
+'************************************************************************
+'*	関数名      : afShimejikanCheck
+'*	機能概要    : 締時間チェック
+'*	引数        : 無し
+'*	備考        : true:取得OK、false:取得NG
+'*  更新履歴    : Rev 22.9.29 新規作成 by 村山
+'************************************************************************
+
+
+Function afShimejikanCheck()
+
+    Dim xSql
+    Dim xParameterList
+    Dim xRecCnt
+    Dim xIdx
+
+    afShimejikanCheck = False    '初期値でFalse
+    
+    Set xParameterList = New ParameterList
+
+    xSql = ""
+    xSql = xSql & " SELECT "
+
+    xSql = xSql & "     CASE WHEN [店舗設定].[企業CD] IS NOT NULL "
+    xSql = xSql & "     THEN [店舗設定].[締時間1]"
+    xSql = xSql & "         ELSE CASE WHEN [営業所設定].[企業CD] IS NOT NULL"
+    xSql = xSql & "         THEN [営業所設定].[締時間1]"
+    xSql = xSql & "     ELSE [企業設定].[締時間1]"
+    xSql = xSql & "     END"
+    xSql = xSql & " END AS [締時間1] ,"
+    xSql = xSql & " CASE WHEN [店舗設定].[企業CD] IS NOT NULL "
+    xSql = xSql & "     THEN [店舗設定].[締時間2]"
+    xSql = xSql & "     ELSE CASE WHEN [営業所設定].[企業CD] IS NOT NULL"
+    xSql = xSql & "         THEN [営業所設定].[締時間2]"
+    xSql = xSql & "         ELSE [企業設定].[締時間2]"
+    xSql = xSql & "     END"
+    xSql = xSql & " END AS [締時間2] ,"
+    xSql = xSql & " CASE WHEN [店舗設定].[企業CD] IS NOT NULL "
+    xSql = xSql & "     THEN [店舗設定].[締時間3]"
+    xSql = xSql & "     ELSE CASE WHEN [営業所設定].[企業CD] IS NOT NULL"
+    xSql = xSql & "         THEN [営業所設定].[締時間3]"
+    xSql = xSql & "         ELSE [企業設定].[締時間3]"
+    xSql = xSql & "     END"
+    xSql = xSql & " END AS [締時間3] ,"
+    xSql = xSql & " CASE WHEN [店舗設定].[企業CD] IS NOT NULL "
+    xSql = xSql & "     THEN [店舗設定].[締時間4]"
+    xSql = xSql & "     ELSE CASE WHEN [営業所設定].[企業CD] IS NOT NULL"
+    xSql = xSql & "         THEN [営業所設定].[締時間4]"
+    xSql = xSql & "         ELSE [企業設定].[締時間4]"
+    xSql = xSql & "     END"
+    xSql = xSql & " END AS [締時間4] ,"
+    xSql = xSql & " CASE WHEN [店舗設定].[企業CD] IS NOT NULL "
+    xSql = xSql & "     THEN [店舗設定].[締時間5]"
+    xSql = xSql & "     ELSE CASE WHEN [営業所設定].[企業CD] IS NOT NULL"
+    xSql = xSql & "         THEN [営業所設定].[締時間5]"
+    xSql = xSql & "         ELSE [企業設定].[締時間5]"
+    xSql = xSql & "     END"
+    xSql = xSql & " END AS [締時間5] ,"
+    xSql = xSql & " CASE WHEN [店舗設定].[企業CD] IS NOT NULL "
+    xSql = xSql & "     THEN [店舗設定].[締時間6]"
+    xSql = xSql & "     ELSE CASE WHEN [営業所設定].[企業CD] IS NOT NULL"
+    xSql = xSql & "         THEN [営業所設定].[締時間6]"
+    xSql = xSql & "         ELSE [企業設定].[締時間6]"
+    xSql = xSql & "     END"
+    xSql = xSql & " END AS [締時間6] ,"
+    xSql = xSql & " CASE WHEN [店舗設定].[企業CD] IS NOT NULL "
+    xSql = xSql & "     THEN [店舗設定].[締時間7]"
+    xSql = xSql & "     ELSE CASE WHEN [営業所設定].[企業CD] IS NOT NULL"
+    xSql = xSql & "         THEN [営業所設定].[締時間7]"
+    xSql = xSql & "         ELSE [企業設定].[締時間7]"
+    xSql = xSql & "     END"
+    xSql = xSql & " END AS [締時間7]"
+
+    xSql = xSql & " FROM [M_仕入先]"
+    xSql = xSql & " LEFT JOIN ("
+
+    '企業設定
+    xSql = xSql & "     SELECT "
+    xSql = xSql & "         MAX(CASE WHEN [発注曜日] = 1 THEN [発注締時間] END) AS 締時間1"
+    xSql = xSql & " ,       MAX(CASE WHEN [発注曜日] = 2 THEN [発注締時間] END) AS 締時間2"
+    xSql = xSql & " ,       MAX(CASE WHEN [発注曜日] = 3 THEN [発注締時間] END) AS 締時間3"
+    xSql = xSql & " ,       MAX(CASE WHEN [発注曜日] = 4 THEN [発注締時間] END) AS 締時間4"
+    xSql = xSql & " ,       MAX(CASE WHEN [発注曜日] = 5 THEN [発注締時間] END) AS 締時間5"
+    xSql = xSql & " ,       MAX(CASE WHEN [発注曜日] = 6 THEN [発注締時間] END) AS 締時間6"
+    xSql = xSql & " ,       MAX(CASE WHEN [発注曜日] = 7 THEN [発注締時間] END) AS 締時間7"
+    xSql = xSql & " ,       [仕入先CD],[企業CD]"
+    xSql = xSql & "     FROM [M_発注締時間] WITH(NOLOCK)"
+    xSql = xSql & "     WHERE [仕入先CD] = ?"
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
+    xSql = xSql & "     AND   [企業CD] = ?"
+    Call xParameterList.AddNumeric(xReqKigyoCD, 8, 0)		        '企業CD:Numeric(8, 0)
+    xSql = xSql & "     AND   [営業所CD] = 0"
+    xSql = xSql & "     AND   [店舗CD] = 0"
+    xSql = xSql & "     AND   [配送ﾊﾟﾀｰﾝCD] = ?"
+    Call xParameterList.AddNumeric(xReqHaisoCD, 8, 0)	            '配送パターンCD:Numeric(8, 0)
+    xSql = xSql & "     AND   [発注日] = '9999/99/99'"
+    xSql = xSql & "     AND   [当日納品区分] = 0"
+    xSql = xSql & "     GROUP BY"
+    xSql = xSql & "         [仕入先CD],[企業CD]"
+    xSql = xSql & " ) AS [企業設定]"
+    xSql = xSql & " ON [M_仕入先].[仕入先CD] = [企業設定].[仕入先CD]"
+    xSql = xSql & " LEFT JOIN ("
+
+    '営業所設定
+    xSql = xSql & "     SELECT "
+    xSql = xSql & "         MAX(CASE WHEN [発注曜日] = 1 THEN [発注締時間] END) AS 締時間1 "
+    xSql = xSql & " ,       MAX(CASE WHEN [発注曜日] = 2 THEN [発注締時間] END) AS 締時間2 "
+    xSql = xSql & " ,       MAX(CASE WHEN [発注曜日] = 3 THEN [発注締時間] END) AS 締時間3 "
+    xSql = xSql & " ,       MAX(CASE WHEN [発注曜日] = 4 THEN [発注締時間] END) AS 締時間4 "
+    xSql = xSql & " ,       MAX(CASE WHEN [発注曜日] = 5 THEN [発注締時間] END) AS 締時間5 "
+    xSql = xSql & " ,       MAX(CASE WHEN [発注曜日] = 6 THEN [発注締時間] END) AS 締時間6 "
+    xSql = xSql & " ,       MAX(CASE WHEN [発注曜日] = 7 THEN [発注締時間] END) AS 締時間7"
+    xSql = xSql & " ,       [M_発注締時間].[仕入先CD],[M_発注締時間].[企業CD]"
+
+    xSql = xSql & "     FROM [M_発注締時間] WITH(NOLOCK) "
+
+    If (xReqEigyoshoCD <> 0) Then
+        xSql = xSql & "     WHERE [M_発注締時間].[仕入先CD] = ?"
+        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
+        xSql = xSql & "     AND   [M_発注締時間].[企業CD] = ?"
+        Call xParameterList.AddNumeric(xReqKigyoCD, 8, 0)		        '企業CD:Numeric(8, 0)
+        xSql = xSql & "     AND   [M_発注締時間].[営業所CD] = ?"
+        Call xParameterList.AddNumeric(xReqEigyoshoCD, 8, 0)            '営業所CD:Numeric(8, 0)
+        xSql = xSql & "     AND   [M_発注締時間].[店舗CD] = 0"
+        xSql = xSql & "     AND   [配送ﾊﾟﾀｰﾝCD] = ?"
+        Call xParameterList.AddNumeric(xReqHaisoCD, 8, 0)	            '配送パターンCD:Numeric(8, 0)
+        xSql = xSql & "     AND   [発注日] = '9999/99/99'"
+        xSql = xSql & "     AND   [当日納品区分] = 0"
+        xSql = xSql & "     GROUP BY"
+        xSql = xSql & "         [M_発注締時間].[仕入先CD],[M_発注締時間].[企業CD] "
+
+    Else
+        xSql = xSql & "     INNER JOIN"
+        xSql = xSql & "     [M_仕入先営業所設定]"
+        xSql = xSql & "     ON [M_仕入先営業所設定].[企業CD] = [M_発注締時間].[企業CD]"
+        xSql = xSql & "     AND [M_仕入先営業所設定].[仕入先CD] = [M_発注締時間].[仕入先CD]"
+        xSql = xSql & "     AND [M_仕入先営業所設定].[営業所CD] = [M_発注締時間].[営業所CD]"
+        xSql = xSql & "     WHERE [M_発注締時間].[仕入先CD] = ?"
+        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
+        xSql = xSql & "     AND   [M_発注締時間].[企業CD] = ?"
+        Call xParameterList.AddNumeric(xReqKigyoCD, 8, 0)		        '企業CD:Numeric(8, 0)
+        xSql = xSql & "     AND   [M_仕入先営業所設定].[店舗CD] = ?"
+        Call xParameterList.AddNumeric(xReqTenpoCD, 4, 0)               '店舗CD:Numeric(4, 0)
+        xSql = xSql & "     AND   [M_発注締時間].[営業所CD] <> 0"
+        xSql = xSql & "     AND	  [M_発注締時間].[店舗CD] = 0"
+        xSql = xSql & "     AND   [配送ﾊﾟﾀｰﾝCD] = ?"
+        Call xParameterList.AddNumeric(xReqHaisoCD, 8, 0)	            '配送パターンCD:Numeric(8, 0)
+        xSql = xSql & "     AND   [発注日] = '9999/99/99'"
+        xSql = xSql & "     AND   [当日納品区分] = 0"
+        xSql = xSql & "     GROUP BY"
+        xSql = xSql & "         [M_発注締時間].[仕入先CD],[M_仕入先営業所設定].[仕入先CD],[M_発注締時間].[企業CD]"
+
+    End If
+
+    xSql = xSql & " ) AS [営業所設定]"
+    xSql = xSql & " ON [M_仕入先].[仕入先CD] = [営業所設定].[仕入先CD]"
+    xSql = xSql & " LEFT JOIN ("
+
+    '店舗設定
+    xSql = xSql & "     SELECT "
+    xSql = xSql & "         MAX(CASE WHEN [発注曜日] = 1 THEN [発注締時間] END) AS 締時間1"
+    xSql = xSql & " ,       MAX(CASE WHEN [発注曜日] = 2 THEN [発注締時間] END) AS 締時間2"
+    xSql = xSql & " ,       MAX(CASE WHEN [発注曜日] = 3 THEN [発注締時間] END) AS 締時間3"
+    xSql = xSql & " ,       MAX(CASE WHEN [発注曜日] = 4 THEN [発注締時間] END) AS 締時間4"
+    xSql = xSql & " ,       MAX(CASE WHEN [発注曜日] = 5 THEN [発注締時間] END) AS 締時間5"
+    xSql = xSql & " ,       MAX(CASE WHEN [発注曜日] = 6 THEN [発注締時間] END) AS 締時間6"
+    xSql = xSql & " ,       MAX(CASE WHEN [発注曜日] = 7 THEN [発注締時間] END) AS 締時間7"
+    xSql = xSql & " ,       [仕入先CD],[企業CD]"
+    xSql = xSql & "     FROM [M_発注締時間] WITH(NOLOCK)"
+    xSql = xSql & "     WHERE [仕入先CD] = ?"
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
+    xSql = xSql & "     AND   [企業CD] = ?"
+    Call xParameterList.AddNumeric(xReqKigyoCD, 8, 0)		        '企業CD:Numeric(8, 0)
+    xSql = xSql & "     AND   [営業所CD] = 0"
+    xSql = xSql & "     AND   [店舗CD] = ?"
+    Call xParameterList.AddNumeric(xReqTenpoCD, 4, 0)               '店舗CD:Numeric(4, 0)
+    xSql = xSql & "     AND   [配送ﾊﾟﾀｰﾝCD] = ?"
+    Call xParameterList.AddNumeric(xReqHaisoCD, 8, 0)	            '配送パターンCD:Numeric(8, 0)
+    xSql = xSql & "     AND   [発注日] = '9999/99/99'"
+    xSql = xSql & "     AND   [当日納品区分] = 0"
+    xSql = xSql & "     GROUP BY"
+    xSql = xSql & "         [仕入先CD],[企業CD]"
+    xSql = xSql & " ) AS [店舗設定]"
+    xSql = xSql & " ON [M_仕入先].[仕入先CD] = [店舗設定].[仕入先CD]"
+
+    xSql = xSql & " WHERE	[M_仕入先].[仕入先CD] = ?"
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
+    
+    Select Case cfMkArraySearchData_Param(xSql, xParameterList, apListTblShimejikanCnt, apListTblShimejikan, "afShimejikanCheck(meisai_ajax_kensaku_data_check.asp)", apstrLogName, apblnConst_DebugMode)
+	Case SQL_NG
+		Set xParameterList = Nothing
+		Exit Function
+	Case SQL_DATA_NONE
+		Set xParameterList = Nothing
+		Exit Function
+	Case Else
+		'SQL_SUCCESS
+		Set xParameterList = Nothing
+    End Select
+    
+    afShimejikanCheck = True
 
 End Function
 
