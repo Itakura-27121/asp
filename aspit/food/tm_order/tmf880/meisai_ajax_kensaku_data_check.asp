@@ -478,41 +478,51 @@ Function afShimejikanCheck()
     xSql = xSql & " ,       MAX(CASE WHEN [発注曜日] = 5 THEN [発注締時間] END) AS 締時間5 "
     xSql = xSql & " ,       MAX(CASE WHEN [発注曜日] = 6 THEN [発注締時間] END) AS 締時間6 "
     xSql = xSql & " ,       MAX(CASE WHEN [発注曜日] = 7 THEN [発注締時間] END) AS 締時間7"
-    xSql = xSql & " ,       [M_仕入先営業所設定].[仕入先CD],[M_仕入先営業所設定].[企業CD]"
-    xSql = xSql & "     FROM [M_発注締時間] WITH(NOLOCK) "
-    xSql = xSql & "     LEFT JOIN ("
-
-    xSql = xSql & "         SELECT"
-    xSql = xSql & "             [仕入先CD],[企業CD],[店舗CD]"
-    xSql = xSql & "         FROM"
-    xSql = xSql & "             [M_仕入先営業所設定]"
-    xSql = xSql & "         WHERE   [仕入先CD] = ?"
-    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
-    xSql = xSql & "         AND     [企業CD] = ?"
-    Call xParameterList.AddNumeric(xReqKigyoCD, 8, 0)		        '企業CD:Numeric(8, 0)
-    xSql = xSql & "         AND     [店舗CD] = ?"
-    Call xParameterList.AddNumeric(xReqTenpoCD, 4, 0)               '店舗CD:Numeric(4, 0)
-    xSql = xSql & "     ) AS [M_仕入先営業所設定]"
-    xSql = xSql & "     ON  [M_仕入先営業所設定].[企業CD] = [M_発注締時間].[企業CD]"
-    xSql = xSql & "     AND [M_仕入先営業所設定].[仕入先CD] = [M_発注締時間].[仕入先CD]"
-    xSql = xSql & "     WHERE [M_発注締時間].[仕入先CD] = ?"
-    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
-    xSql = xSql & "     AND   [M_発注締時間].[企業CD] = ?"
-    Call xParameterList.AddNumeric(xReqKigyoCD, 8, 0)		        '企業CD:Numeric(8, 0)
 
     If (xReqEigyoshoCD <> 0) Then
-        xSql = xSql & " AND   [M_発注締時間].[営業所CD] = ?"
-        Call xParameterList.AddNumeric(xReqEigyoshoCD, 8, 0)		'営業所CD:Numeric(8, 0)
-    End IF
+        xSql = xSql & " ,       [仕入先CD],[企業CD] "
+    Else
+        xSql = xSql & " ,       [M_仕入先営業所設定].[仕入先CD],[M_仕入先営業所設定].[企業CD],[M_仕入先営業所設定].[営業所CD]"
+    End If
+    xSql = xSql & "     FROM [M_発注締時間] WITH(NOLOCK) "
 
-    xSql = xSql & "     AND   [M_発注締時間].[店舗CD] = 0"
-    xSql = xSql & "     AND   [配送ﾊﾟﾀｰﾝCD] = ?"
-    Call xParameterList.AddNumeric(xReqHaisoCD, 8, 0)	            '配送パターンCD:Numeric(8, 0)
-    xSql = xSql & "     AND   [発注日] = '9999/99/99'"
-    xSql = xSql & "     AND   [当日納品区分] = 0"
-    xSql = xSql & "     GROUP BY "
-    xSql = xSql & "         [M_仕入先営業所設定].[仕入先CD],[M_仕入先営業所設定].[企業CD]"
-    xSql = xSql & "        ,[M_発注締時間].[営業所CD],[M_発注締時間].[店舗CD]"
+    If (xReqEigyoshoCD <> 0) Then
+        xSql = xSql & "     WHERE [M_発注締時間].[仕入先CD] = ?"
+        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
+        xSql = xSql & "     AND   [M_発注締時間].[企業CD] = ?"
+        Call xParameterList.AddNumeric(xReqKigyoCD, 8, 0)		        '企業CD:Numeric(8, 0)
+        xSql = xSql & "     AND   [M_発注締時間].[営業所CD] <> 0"
+        xSql = xSql & "     AND   [M_発注締時間].[店舗CD] = 0"
+        xSql = xSql & "     AND   [配送ﾊﾟﾀｰﾝCD] = ?"
+        Call xParameterList.AddNumeric(xReqHaisoCD, 8, 0)	            '配送パターンCD:Numeric(8, 0)
+        xSql = xSql & "     AND   [発注日] = '9999/99/99'"
+        xSql = xSql & "     AND   [当日納品区分] = 0"
+        xSql = xSql & "     GROUP BY"
+        xSql = xSql & "         [仕入先CD],[企業CD] "
+
+    Else
+        xSql = xSql & "     LEFT JOIN"
+        xSql = xSql & "     [M_仕入先営業所設定]"
+        xSql = xSql & "     ON [M_仕入先営業所設定].[企業CD] = [M_発注締時間].[企業CD]"
+        xSql = xSql & "     AND [M_仕入先営業所設定].[仕入先CD] = [M_発注締時間].[仕入先CD]"
+        xSql = xSql & "     WHERE [M_発注締時間].[仕入先CD] = ?"
+        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
+        xSql = xSql & "     AND   [M_発注締時間].[企業CD] = ?"
+        Call xParameterList.AddNumeric(xReqKigyoCD, 8, 0)		        '企業CD:Numeric(8, 0)
+        xSql = xSql & "     AND   [M_仕入先営業所設定].[営業所CD] <> 0"
+        xSql = xSql & "     AND   [M_仕入先営業所設定].[店舗CD] = ?"
+        Call xParameterList.AddNumeric(xReqTenpoCD, 4, 0)               '店舗CD:Numeric(4, 0)
+        xSql = xSql & "     AND   [M_発注締時間].[営業所CD] <> 0"
+        xSql = xSql & "     AND	  [M_発注締時間].[店舗CD] = 0"
+        xSql = xSql & "     AND   [配送ﾊﾟﾀｰﾝCD] = ?"
+        Call xParameterList.AddNumeric(xReqHaisoCD, 8, 0)	            '配送パターンCD:Numeric(8, 0)
+        xSql = xSql & "     AND   [発注日] = '9999/99/99'"
+        xSql = xSql & "     AND   [当日納品区分] = 0"
+        xSql = xSql & "     GROUP BY"
+        xSql = xSql & "         [M_仕入先営業所設定].[仕入先CD],[M_仕入先営業所設定].[企業CD],[M_仕入先営業所設定].[営業所CD] "
+
+    End If
+
     xSql = xSql & " ) AS [営業所設定]"
     xSql = xSql & " ON [M_仕入先].[仕入先CD] = [営業所設定].[仕入先CD]"
     xSql = xSql & " LEFT JOIN ("

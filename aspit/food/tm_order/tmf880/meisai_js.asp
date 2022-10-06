@@ -30,7 +30,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*  更新履歴    : Rev 13.12.18 新規作成 by minenaga
 '*  更新履歴    : Rev 14.04.09 1or6週間ずらすボタン追加 by 佐藤
 '*              : Rev 21.12.23 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応（s-1103） by 吉村
-'*  　　　　    : Rev 22.9.14  No.339 配送締時間設定へのアラート機能追加 by 村山
+'*  　　　　    : Rev 22.9.29  No.339 配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -297,6 +297,7 @@ $(function(){
 	            res = true;
 	        }
 
+            //基本の締時間>納品日になる時はアラートを表示
 	        var xYoubiNumber = "";
 	        switch($("#idSendNohinBiWeekDay").val()) {
 	            case "日":
@@ -353,13 +354,11 @@ $(function(){
 	        xStrAlertDay = cfDateAdd("d",1,xNouhinDate).replace(" 00:00:00", "");
     
 	        //納品日とセレクトした日付が同じかつ締時間のセレクトが空白
-	        if (xNouhinDate == xStrSelectDay && ($("#idKensakuJuchuDate").val() == "emptyData")){
+	        if (xNouhinDate == xStrSelectDay && ($("#idKensakuJuchuDate").val() == "emptyData")){ 
 	            //締時間が「24:00～28:00」の時
 	            if ((xStrShimejikanList.indexOf($("#hidShimejikan"+ xYoubiNumber).val())) != -1) {
-	                console.log("テスト2");
 	                //アラート用の年月日を年・月・日に分割
 	                xStrAlertDayList = xStrAlertDay.split('/');
-
 	                xStrAlert = "締時間が日付を跨いでいるため、受注日が納品日の翌日("
 	                xStrAlert += xStrAlertDayList[0];
 	                xStrAlert += "年";
@@ -367,27 +366,17 @@ $(function(){
 	                xStrAlert += "月";
 	                xStrAlert += xStrAlertDayList[2];
 	                xStrAlert += "日)となります。設定を見直してください。";
-	                console.log("テスト3");
 	                alert(xStrAlert);
 	                $("#idKensakuJuchuDate").focus();
 	                res = false;
 	            }
 	        }
-
-
-
 	        
 	        if(res == true){
 	            asSetJuchuDate();
 	            funcOriginalSecond();
 	        }
-
 	    }  
-
-
-
-
-
         
 	});
 	$("#idKensakuShimeTimeSettingImg").live("click",function(){
