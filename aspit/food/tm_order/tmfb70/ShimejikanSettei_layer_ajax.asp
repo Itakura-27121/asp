@@ -26,6 +26,7 @@
 '*  更新履歴    : Rev 13.10.23 新規作成 by 内田
 '*              : Rev 14.6.4   追加配送設定機能追加 by 内田
 '*              : Rev 14.9.29  追加配送設定機能を追加(文言修正等) by 森川
+'*              : Rev 22.9.29  No.339_配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
 	'■変数宣言
 	Dim xintKensaku				'検索処理結果
@@ -47,6 +48,9 @@
 	Dim apListTblJyouiCnt       '上位情報件数
 	Dim apListTblKobetu()       '個別設定データ
 	Dim apListTblKobetuCnt      '個別設定データ件数
+
+    Dim apListTblNohinbi()      '納品日
+    Dim apListTblNohinbiCnt     '納品日データ件数
 	
 	Dim objBASP
 	Dim xSql
@@ -56,6 +60,8 @@
 	
 	apListTblJyouiCnt = 0
 	apListTblKobetuCnt = 0
+
+    apListTblNohinbiCnt = 0
 	
 	'POSTされた値を取得
 	'JavaScriptのAjax呼出時に「afAjaxSearch_EscapeSJIS」で変換した項目はobjBASPを使用する必要があります
@@ -168,6 +174,10 @@ Sub asHaisoSettei_layer_ajaxMain()
 	    Erase apListTblKobetu
 	    apListTblJyouiCnt = 0
 	    apListTblKobetuCnt = 0
+
+        Erase apListTblNohinbi
+	    apListTblNohinbiCnt = 0
+
     End if
 
     '上位データ取得
@@ -183,6 +193,11 @@ Sub asHaisoSettei_layer_ajaxMain()
         If Not (afCreateKobetuSQL()) Then 
             Exit Sub
         End if
+    End If
+
+    '納品日データ取得
+    If Not (afCreateNohinbiSQL()) Then
+            Exit Sub
     End If
 
 	xintKensaku = P_CON_MEISAI_RESULT_SUCCESS
@@ -428,6 +443,143 @@ Function afGetKihonData()
     
 End Function
 
+Function afCreateNohinbiSQL()
+'************************************************************************
+'*	関数名		: Function afCreateNohinbiSQL()
+'*	機能概要	: 納品日データ取得SQLの作成
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        : 無し
+'*  更新履歴    : Rev 22.9.29 新規作成 by 村山
+'************************************************************************
+	Dim xSql
+	Dim xParameterList
+
+	afCreateNohinbiSQL = False
+
+	Set xParameterList = New ParameterList
+	
+    '----------------------------------------------
+    '　納品日データ取得
+    '----------------------------------------------
+    xSql = ""
+
+    xSql = xSql & " SELECT"
+    xSql = xSql & " CASE WHEN [店舗設定].[企業CD] IS NOT NULL  "
+    xSql = xSql & "     THEN [店舗設定].[納品日1] "
+    xSql = xSql & "     ELSE CASE WHEN [地区設定].[企業CD] IS NOT NULL "
+    xSql = xSql & "         THEN [地区設定].[納品日1] "
+    xSql = xSql & "         ELSE [基本設定].[納品日1] "
+    xSql = xSql & "     END "
+    xSql = xSql & " END AS [納品日1] ,"
+    xSql = xSql & " CASE WHEN [店舗設定].[企業CD] IS NOT NULL  "
+    xSql = xSql & "     THEN [店舗設定].[納品日2] "
+    xSql = xSql & "     ELSE CASE WHEN [地区設定].[企業CD] IS NOT NULL "
+    xSql = xSql & "         THEN [地区設定].[納品日2] "
+    xSql = xSql & "         ELSE [基本設定].[納品日2] "
+    xSql = xSql & "     END "
+    xSql = xSql & " END AS [納品日2] ,"
+    xSql = xSql & " CASE WHEN [店舗設定].[企業CD] IS NOT NULL  "
+    xSql = xSql & "     THEN [店舗設定].[納品日3] "
+    xSql = xSql & "     ELSE CASE WHEN [地区設定].[企業CD] IS NOT NULL "
+    xSql = xSql & "         THEN [地区設定].[納品日3] "
+    xSql = xSql & "         ELSE [基本設定].[納品日3] "
+    xSql = xSql & "     END "
+    xSql = xSql & " END AS [納品日3] ,"
+    xSql = xSql & " CASE WHEN [店舗設定].[企業CD] IS NOT NULL  "
+    xSql = xSql & "     THEN [店舗設定].[納品日4] "
+    xSql = xSql & "     ELSE CASE WHEN [地区設定].[企業CD] IS NOT NULL "
+    xSql = xSql & "         THEN [地区設定].[納品日4] "
+    xSql = xSql & "         ELSE [基本設定].[納品日4] "
+    xSql = xSql & "     END "
+    xSql = xSql & " END AS [納品日4] ,"
+    xSql = xSql & " CASE WHEN [店舗設定].[企業CD] IS NOT NULL  "
+    xSql = xSql & "     THEN [店舗設定].[納品日5] "
+    xSql = xSql & "     ELSE CASE WHEN [地区設定].[企業CD] IS NOT NULL "
+    xSql = xSql & "         THEN [地区設定].[納品日5] "
+    xSql = xSql & "         ELSE [基本設定].[納品日5] "
+    xSql = xSql & "     END "
+    xSql = xSql & " END AS [納品日5] ,"
+    xSql = xSql & " CASE WHEN [店舗設定].[企業CD] IS NOT NULL  "
+    xSql = xSql & "     THEN [店舗設定].[納品日6] "
+    xSql = xSql & "     ELSE CASE WHEN [地区設定].[企業CD] IS NOT NULL "
+    xSql = xSql & "         THEN [地区設定].[納品日6] "
+    xSql = xSql & "         ELSE [基本設定].[納品日6] "
+    xSql = xSql & "     END "
+    xSql = xSql & " END AS [納品日6] ,"
+    xSql = xSql & " CASE WHEN [店舗設定].[企業CD] IS NOT NULL  "
+    xSql = xSql & "     THEN [店舗設定].[納品日7] "
+    xSql = xSql & "     ELSE CASE WHEN [地区設定].[企業CD] IS NOT NULL "
+    xSql = xSql & "         THEN [地区設定].[納品日7] "
+    xSql = xSql & "         ELSE [基本設定].[納品日7] "
+    xSql = xSql & "     END "
+    xSql = xSql & " END AS [納品日7]"
+    xSql = xSql & " FROM [M_配送ﾊﾟﾀｰﾝ]"
+
+    '店舗設定
+    xSql = xSql & " LEFT JOIN"
+    xSql = xSql & " (	SELECT"
+    xSql = xSql & " 	[企業CD],[納品日1],[納品日2],[納品日3],[納品日4],[納品日5],[納品日6],[納品日7]"
+    xSql = xSql & " 	FROM [M_配送部門用配送基本2014]"
+    xSql = xSql & " 	WHERE	[配送部門CD] = ?"
+    Call xParameterList.AddNumeric(xintBumonCD, 4, 0)		    '配送部門CD:Numeric(4, 0)
+    xSql = xSql & " 	AND		[M_配送部門用配送基本2014].[配送ﾊﾟﾀｰﾝCD] = ?"
+    Call xParameterList.AddNumeric(xintHaisoCD, 5, 0)		    '配送パターンCD:Numeric(5, 0)
+    xSql = xSql & " 	AND		[地区CD] = 0"
+    xSql = xSql & " 	AND		[店舗CD] = ?"
+    Call xParameterList.AddNumeric(xintTenpoCD, 4, 0)		    '店舗CD:Numeric(4, 0)
+    xSql = xSql & " ) AS [店舗設定]"
+    xSql = xSql & " ON [M_配送ﾊﾟﾀｰﾝ].[企業CD] = [店舗設定].[企業CD]"
+    '地区設定
+    xSql = xSql & " LEFT JOIN"
+    xSql = xSql & " (	SELECT"
+    xSql = xSql & " 	[企業CD],[納品日1],[納品日2],[納品日3],[納品日4],[納品日5],[納品日6],[納品日7]"
+    xSql = xSql & " 	FROM [M_配送部門用配送基本2014]"
+    xSql = xSql & " 	WHERE	[配送部門CD] = ?"
+    Call xParameterList.AddNumeric(xintBumonCD, 4, 0)		    '配送部門CD:Numeric(4, 0)
+    xSql = xSql & " 	AND		[M_配送部門用配送基本2014].[配送ﾊﾟﾀｰﾝCD] = ?"
+    Call xParameterList.AddNumeric(xintHaisoCD, 5, 0)		    '配送パターンCD:Numeric(5, 0)
+    xSql = xSql & " 	AND		[地区CD] = ?"
+    Call xParameterList.AddNumeric(xintJChikuCD, 4, 0)		    '地区CD:Numeric(4, 0)
+    xSql = xSql & " 	AND		[店舗CD] = 0"
+    xSql = xSql & " ) AS [地区設定]"
+    xSql = xSql & " ON [M_配送ﾊﾟﾀｰﾝ].[企業CD] = [地区設定].[企業CD]"
+    '基本設定
+    xSql = xSql & " LEFT JOIN"
+    xSql = xSql & " (	SELECT"
+    xSql = xSql & " 	[企業CD],[納品日1],[納品日2],[納品日3],[納品日4],[納品日5],[納品日6],[納品日7]"
+    xSql = xSql & " 	FROM [M_配送部門用配送基本2014]"
+    xSql = xSql & " 	WHERE	[配送部門CD] = ?"
+    Call xParameterList.AddNumeric(xintBumonCD, 4, 0)		    '配送部門CD:Numeric(4, 0)
+    xSql = xSql & " 	AND		[M_配送部門用配送基本2014].[配送ﾊﾟﾀｰﾝCD] = ?"
+    Call xParameterList.AddNumeric(xintHaisoCD, 5, 0)		    '配送パターンCD:Numeric(5, 0)
+    xSql = xSql & " 	AND		[地区CD] = 0"
+    xSql = xSql & " 	AND		[店舗CD] = 0"
+    xSql = xSql & " ) AS [基本設定]"
+    xSql = xSql & " ON [M_配送ﾊﾟﾀｰﾝ].[企業CD] = [基本設定].[企業CD]"
+    
+    xSql = xSql & " WHERE [M_配送ﾊﾟﾀｰﾝ].[企業CD] = ?"
+    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)	    '企業CD:Numeric(8, 0)
+
+    Select Case cfMkArraySearchData_Param(xSql, xParameterList, apListTblNohinbiCnt, apListTblNohinbi, "afCreateNohinbiSQL(ShimejikanSettei_layer_ajax.asp)", apstrLogName, apblnConst_DebugMode)
+    Case SQL_NG
+	    xintKensaku = P_CON_MEISAI_RESULT_ERROR
+        Exit Function
+    Case SQL_DATA_NONE
+	    xintKensaku = P_CON_MEISAI_RESULT_DATA_NONE
+        Exit Function
+    Case Else
+	    'SQL_SUCCESS
+    End Select
+        
+	Set xParameterList = Nothing
+
+	afCreateNohinbiSQL	= True
+
+End Function
+
+
+
 Sub asCreateHtml_HaisoSettei_layer()
 '************************************************************************
 '*  関数名      : Sub asCreateHtml_HaisoSettei_layer()
@@ -436,6 +588,7 @@ Sub asCreateHtml_HaisoSettei_layer()
 '*  備考        : 
 '*  更新履歴    : Rev 13.10.23 新規作成 by 内田
 '*              : Rev 14.6.4   追加配送設定機能追加 by 内田
+'*              : Rev 22.9.29  No.339_配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
     Dim xIdx
     Dim xWkVal
@@ -776,6 +929,15 @@ Sub asCreateHtml_HaisoSettei_layer()
     <input type="hidden" id="hidSTuikaHaisoKbn" value="<%= xintTuikaHaisoKbn%>">
 
 	<input type="hidden" id="hidSInputMeisaiModify"  name="hidSInputMeisaiModify" value="false" />
+
+        <!--納品日データ取得-->
+    <input type="hidden" id="hidNohinbiCheck_0" value="<%=apListTblNohinbi(0,0)%>"> 
+    <input type="hidden" id="hidNohinbiCheck_1" value="<%=apListTblNohinbi(1,0)%>">
+    <input type="hidden" id="hidNohinbiCheck_2" value="<%=apListTblNohinbi(2,0)%>">
+    <input type="hidden" id="hidNohinbiCheck_3" value="<%=apListTblNohinbi(3,0)%>">
+    <input type="hidden" id="hidNohinbiCheck_4" value="<%=apListTblNohinbi(4,0)%>">
+    <input type="hidden" id="hidNohinbiCheck_5" value="<%=apListTblNohinbi(5,0)%>">
+    <input type="hidden" id="hidNohinbiCheck_6" value="<%=apListTblNohinbi(6,0)%>">
 </form>
 
 <%
