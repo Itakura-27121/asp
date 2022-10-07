@@ -1628,7 +1628,7 @@ function afShimejikanInputCheck(){
     for(xIdx = 0; xIdx < 7; xIdx++){
 
         //u“–“úv‚ª‘I‘ð‚³‚ê‚Ä‚¢‚é
-        if(($("#hidNohinbiCheck_" + xIdx).val()) == 0) {
+        if(($("#hidNohinbiCheck_" + xIdx).val()) == "0") {
             //’÷ŽžŠÔ‚ªu24:00`28:00v‚ÌŽž
             if((xStrShimejikanList.indexOf($("#idSelShimejikan_" + xIdx).val())) != -1){
                 //•¡”‚Ì—j“ú‚ªŠY“–‚µ‚½Žž
