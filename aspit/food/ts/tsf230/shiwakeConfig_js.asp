@@ -524,6 +524,7 @@ function onClickShiwakeConfig_MeisaiSave() {
     xCreditKamokuCode = $("#selShiwakeConfigLayer2Edit_CreditKamoku").val() - 0;
     xCreditSubKamoku = $("#selShiwakeConfigLayer2Edit_CreditSubKamoku").val() - 0;
     if (xCreditSubKamoku === 1 || xCreditSubKamoku === 3) {
+        //補助科目自由入力：禁則チェック、カンマチェック、全角20文字チェック
         $obj = $("#txtShiwakeConfigLayer2Edit_CreditSubKamokuText");
         cfValidateSQL_jQueryObj($obj);
         cfValidateComma_jQueryObj($obj);
