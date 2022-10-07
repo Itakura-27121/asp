@@ -407,7 +407,7 @@ Dim xIdx
             <td class="cell_header cell_center">‘Ý•û•â•‰È–Ú<br>Ž©—R“ü—Í</td>
             <td class="cell_header cell_center">•”–å</td>
             <td class="cell_header cell_center" colspan="2">‰Û‹æ</td>
-            <td class="cell_header cell_center">Å‹æ•ª</td>
+            <td class="cell_header cell_center" colspan="2">Å‹æ•ª</td>
             <td class="cell_header cell_center">íœ</td>
         </tr>
     </thead>

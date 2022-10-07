@@ -16,10 +16,11 @@
 '*  備考        :
 '*  更新履歴    : Rev 22.9.22  V2A9-359 仕訳データダウンロード機能の追加（s-1157） by 吉村
 '************************************************************************
-Const P_CON_METHOD_NEW    = 0
+Const P_CON_METHOD_CREATE = 0
 Const P_CON_METHOD_SHOW   = 1
 Const P_CON_METHOD_INSERT = 2
 Const P_CON_METHOD_UPDATE = 3
+Const P_CON_METHOD_ERROR  = 99
 Dim apintMethod
 Dim aplngKigyoCode      '企業CD
 Dim aplngTenpoCode      '店舗CD
@@ -30,8 +31,11 @@ Dim apintDataSource     '金券、クーポン釣有無の取得先
 Dim apstrDataSourceName
 Dim aplngSettingItem    '設定項目
 Dim apstrSettingItemName
+Dim apintOutputType
+Dim aplngShokuchiCode
 Dim apRequestDataMap
 Dim aplngResultCode
+Dim apstrResultMessage
 Dim apTaxRateStandard   '標準税率
 Dim apTaxRateReduced    '軽減税率
 '借方項目
@@ -74,15 +78,34 @@ Dim apKoguchiGenkinDBResult '小口現金科目
     ' POSTされた値を取得
     '--------------------------------------------------------
     Set apRequestDataMap = New RequestDataMap
-    apintMethod      = apRequestDataMap.GetInt("intMethod", P_CON_METHOD_NEW)
+    apintMethod      = apRequestDataMap.GetInt("intMethod", P_CON_METHOD_CREATE)
     aplngKigyoCode   = cfTryCLng(Trim(Session("wk_ComCd")), 0)
     aplngTenpoCode   = apRequestDataMap.GetLng("lngTenpoCode", 0)
     apintMeisaiKubun = apRequestDataMap.GetInt("intMeisaiKubun", 0)
     apintDataSource  = apRequestDataMap.GetInt("intDataSource", 0)
     aplngSettingItem = apRequestDataMap.GetLng("lngSettingItem", 0)
+    If apintMethod = P_CON_METHOD_INSERT Or apintMethod = P_CON_METHOD_UPDATE Then
+        apintOutputType          = apRequestDataMap.GetInt("intOutputType", 0)
+        aplngShokuchiCode        = apRequestDataMap.GetLng("lngShokuchiCode", 0)
+        aplngDebitKamokuCode     = apRequestDataMap.GetLng("lngDebitKamokuCode", 0)
+        apintDebitSubKamoku      = apRequestDataMap.GetInt("intDebitSubKamoku", 0)
+        apstrDebitSubKamokuText  = apRequestDataMap.GetStr("strDebitSubKamokuText")
+        apintDebitBumon          = apRequestDataMap.GetInt("intDebitBumon", 0)
+        aplngDebitKaku           = apRequestDataMap.GetLng("lngDebitKaku", 0)
+        apintDebitTaxKubun       = apRequestDataMap.GetInt("intDebitTaxKubun", 0)
+        apstrDebitTaxKubunName   = apRequestDataMap.GetStr("strDebitTaxKubunName")
+        aplngCreditKamokuCode    = apRequestDataMap.GetLng("lngCreditKamokuCode", 0)
+        apintCreditSubKamoku     = apRequestDataMap.GetInt("intCreditSubKamoku", 0)
+        apstrCreditSubKamokuText = apRequestDataMap.GetStr("strCreditSubKamokuText")
+        apintCreditBumon         = apRequestDataMap.GetInt("intCreditBumon", 0)
+        aplngCreditKaku          = apRequestDataMap.GetLng("lngCreditKaku", 0)
+        apintCreditTaxKubun      = apRequestDataMap.GetInt("intCreditTaxKubun", 0)
+        apstrCreditTaxKubunName  = apRequestDataMap.GetStr("strCreditTaxKubunName")
+    End If
     agstrLogName    = SESSION("PROCID")
     agblnDebugMode  = True
     aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
+    apstrResultMessage = ""
     Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer2Edit.asp):apintMethod=" & apintMethod, "Debug", agstrLogName)
     Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer2Edit.asp):aplngKigyoCode=" & aplngKigyoCode, "Debug", agstrLogName)
     Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer2Edit.asp):aplngTenpoCode=" & aplngTenpoCode, "Debug", agstrLogName)
@@ -95,8 +118,28 @@ Dim apKoguchiGenkinDBResult '小口現金科目
     '--------------------------------------------------
     'DB接続
     If cfConnectDatabase Then
-        '設定編集データ取得
-        Call asLoadEdit()
+        If apintMethod = P_CON_METHOD_INSERT Then
+            '登録処理
+            objConn.BeginTrans
+            If afInsert() Then
+                objConn.CommitTrans
+            Else
+                objConn.RollbackTrans
+            End If
+        ElseIf apintMethod = P_CON_METHOD_UPDATE Then
+            '更新処理
+            objConn.BeginTrans
+            If afUpdate() Then
+                objConn.CommitTrans
+            Else
+                objConn.RollbackTrans
+            End If
+        End If
+        
+        If apintMethod = P_CON_METHOD_CREATE Or apintMethod = P_CON_METHOD_SHOW Then
+            '設定編集データ取得
+            Call asLoadEdit()
+        End If
         
         'DB接続解除
         Call cfCloseDatabase
@@ -106,22 +149,297 @@ Dim apKoguchiGenkinDBResult '小口現金科目
     End If
     
     
-    
     '--------------------------------------------------
     ' HTML作成
     '--------------------------------------------------
     Call asCreateHtml()
     Set apRequestDataMap = Nothing
 
+Function afInsert()
+'************************************************************************
+'*  関数名      : Function afInsert()
+'*  機能概要    : 登録処理
+'*  引数        : 無し
+'*  戻り値      : 処理成否
+'*  備考        : 
+'*  更新履歴    : Rev 22.9.22  V2A9-359 仕訳データダウンロード機能の追加（s-1157） by 吉村
+'************************************************************************
+Dim xUpdateDate
+Dim xSql
+Dim xParameterList
+Dim xDBResult
 
-    '--------------------------------------------------
-    ' HTML作成
-    '--------------------------------------------------
-    Call asCreateHtml()
+    
+    afInsert = False
+    
+    Set xParameterList = New ParameterList
+    
+    'SQL文(明細レコード重複チェック)
+    xSql = ""
+    xSql = xSql & "SELECT * FROM [M_会計連携売上小口現金仕訳設定明細] WITH(NOLOCK)"
+    xSql = xSql & " WHERE [企業CD] = ?"
+    xSql = xSql & " AND [店舗CD] = ?"
+    xSql = xSql & " AND [明細区分] = ?"
+    xSql = xSql & " AND [金券クーポン釣有無の取得先] = ?"
+    xSql = xSql & " AND [設定項目CD] = ?"
+    Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
+    Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
+    Call xParameterList.AddInteger(apintMeisaiKubun)
+    Call xParameterList.AddInteger(apintDataSource)
+    Call xParameterList.AddNumeric(aplngSettingItem, 4, 0)
+    'SQL実行
+    Set xDBResult = cfIsExistData(xSql, xParameterList, "afInsert(shiwakeConfig_loadLayer2Edit.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        'データあり・重複エラー
+        apstrResultMessage = "既に登録されている設定項目です。<br>明細区分・金券クーポン釣有無の取得先・設定項目の組み合わせを変更してください。"
+        apintMethod = P_CON_METHOD_CREATE
+        Set xParameterList = Nothing
+        Exit Function
+    Case SQL_DATA_NONE
+        '成功（データ無し）
+    Case Else
+        'DBエラー
+        aplngResultCode = G_CON_RESULT_CODE_NG
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    xParameterList.Clear()
+    
+    'SQL文(ヘッダレコード存在チェック)
+    xSql = ""
+    xSql = xSql & "SELECT * FROM [M_会計連携売上小口現金仕訳設定] WITH(NOLOCK)"
+    xSql = xSql & " WHERE [企業CD] = ?"
+    xSql = xSql & " AND [店舗CD] = ?"
+    Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
+    Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
+    'SQL実行
+    Set xDBResult = cfIsExistData(xSql, xParameterList, "afInsert(shiwakeConfig_loadLayer2Edit.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        '成功（データあり）
+    Case SQL_DATA_NONE
+        '成功（データ無し）
+    Case Else
+        'DBエラー
+        aplngResultCode = G_CON_RESULT_CODE_NG
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    xParameterList.Clear()
+    
+    xUpdateDate = cfSetDateTime()
+    
+    If xDBResult.Code = SQL_DATA_NONE Then
+        'SQL文(ヘッダレコード登録)
+        xSql = ""
+        xSql = xSql & "INSERT INTO [M_会計連携売上小口現金仕訳設定] ("
+        xSql = xSql & " [企業CD]"
+        xSql = xSql & ",[店舗CD]"
+        xSql = xSql & ",[売上データ出力時仕訳区分]"
+        xSql = xSql & ",[諸口CD]"
+        xSql = xSql & ",[ユーザID]"
+        xSql = xSql & ",[更新日付]"
+        xSql = xSql & ") VALUES ("
+        xSql = xSql & " ?"  '<企業CD, numeric(8,0),>
+        Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
+        xSql = xSql & ",?"  '<店舗CD, numeric(4,0),>
+        Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
+        xSql = xSql & ",?"  '<売上データ出力時仕訳区分, int,>
+        Call xParameterList.AddInteger(apintOutputType)
+        xSql = xSql & ",?"  '<諸口CD, numeric(4,0),>
+        Call xParameterList.AddNumeric(aplngShokuchiCode, 4, 0)
+        xSql = xSql & ",?"  '<ユーザID, varchar(8),>
+        Call xParameterList.AddVarchar(SESSION("LogonID"), 8)
+        xSql = xSql & ",?"  '<更新日付, varchar(19),>
+        Call xParameterList.AddVarchar(xUpdateDate, 19)
+        xSql = xSql & ")"
+        'SQL実行
+        Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsert(shiwakeConfig_loadLayer2Edit.asp)")
+        Select Case xDBResult.Code
+        Case SQL_SUCCESS
+            '成功
+        Case Else
+            'DBエラー
+            aplngResultCode = G_CON_RESULT_CODE_NG
+            Set xParameterList = Nothing
+            Exit Function
+        End Select
+        xParameterList.Clear()
+    End If
+    
+    'SQL文(明細レコード登録)
+    xSql = ""
+    xSql = xSql & "INSERT INTO [M_会計連携売上小口現金仕訳設定明細] ("
+    xSql = xSql & " [企業CD]"
+    xSql = xSql & ",[店舗CD]"
+    xSql = xSql & ",[明細区分]"
+    xSql = xSql & ",[金券クーポン釣有無の取得先]"
+    xSql = xSql & ",[設定項目CD]"
+    xSql = xSql & ",[借方_科目CD]"
+    xSql = xSql & ",[借方_補助科目]"
+    xSql = xSql & ",[借方_補助科目自由入力]"
+    xSql = xSql & ",[借方_部門]"
+    xSql = xSql & ",[借方_課区]"
+    xSql = xSql & ",[借方_税区分]"
+    xSql = xSql & ",[借方_税区分名称]"
+    xSql = xSql & ",[貸方_科目CD]"
+    xSql = xSql & ",[貸方_補助科目]"
+    xSql = xSql & ",[貸方_補助科目自由入力]"
+    xSql = xSql & ",[貸方_部門]"
+    xSql = xSql & ",[貸方_課区]"
+    xSql = xSql & ",[貸方_税区分]"
+    xSql = xSql & ",[貸方_税区分名称]"
+    xSql = xSql & ",[ユーザID]"
+    xSql = xSql & ",[更新日付]"
+    xSql = xSql & ") VALUES ("
+    xSql = xSql & " ?"  '<企業CD, numeric(8,0),>
+    Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
+    xSql = xSql & ",?"  '<店舗CD, numeric(4,0),>
+    Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
+    xSql = xSql & ",?"  '<明細区分, int,>
+    Call xParameterList.AddInteger(apintMeisaiKubun)
+    xSql = xSql & ",?"  '<金券クーポン釣有無の取得先, int,>
+    Call xParameterList.AddInteger(apintDataSource)
+    xSql = xSql & ",?"  '<設定項目CD, numeric(4,0),>
+    Call xParameterList.AddNumeric(aplngSettingItem, 4, 0)
+    xSql = xSql & ",?"  '<借方_科目CD, numeric(4,0),>
+    Call xParameterList.AddNumeric(aplngDebitKamokuCode, 4, 0)
+    xSql = xSql & ",?"  '<借方_補助科目, int,>
+    Call xParameterList.AddInteger(apintDebitSubKamoku)
+    xSql = xSql & ",?"  '<借方_補助科目自由入力, nvarchar(40),>
+    Call xParameterList.AddVarchar(apstrDebitSubKamokuText, 40)
+    xSql = xSql & ",?"  '<借方_部門, int,>
+    Call xParameterList.AddInteger(apintDebitBumon)
+    xSql = xSql & ",?"  '<借方_課区, numeric(4,0),>
+    Call xParameterList.AddNumeric(aplngDebitKaku, 4, 0)
+    xSql = xSql & ",?"  '<借方_税区分, int,>
+    Call xParameterList.AddInteger(apintDebitTaxKubun)
+    xSql = xSql & ",?"  '<借方_税区分名称, nvarchar(20),>
+    Call xParameterList.AddVarchar(apstrDebitTaxKubunName, 20)
+    xSql = xSql & ",?"  '<貸方_科目CD, numeric(4,0),>
+    Call xParameterList.AddNumeric(aplngCreditKamokuCode, 4, 0)
+    xSql = xSql & ",?"  '<貸方_補助科目, int,>
+    Call xParameterList.AddInteger(apintCreditSubKamoku)
+    xSql = xSql & ",?"  '<貸方_補助科目自由入力, nvarchar(40),>
+    Call xParameterList.AddVarchar(apstrCreditSubKamokuText, 40)
+    xSql = xSql & ",?"  '<貸方_部門, int,>
+    Call xParameterList.AddInteger(apintCreditBumon)
+    xSql = xSql & ",?"  '<貸方_課区, numeric(4,0),>
+    Call xParameterList.AddNumeric(aplngCreditKaku, 4, 0)
+    xSql = xSql & ",?"  '<貸方_税区分, int,>
+    Call xParameterList.AddInteger(apintCreditTaxKubun)
+    xSql = xSql & ",?"  '<貸方_税区分名称, nvarchar(20),>
+    Call xParameterList.AddVarchar(apstrCreditTaxKubunName, 20)
+    xSql = xSql & ",?"  '<ユーザID, varchar(8),>
+    Call xParameterList.AddVarchar(SESSION("LogonID"), 8)
+    xSql = xSql & ",?"  '<更新日付, varchar(19),>
+    Call xParameterList.AddVarchar(xUpdateDate, 19)
+    xSql = xSql & ")"
+    'SQL実行
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsert(shiwakeConfig_loadLayer2Edit.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        '成功
+    Case Else
+        'DBエラー
+        aplngResultCode = G_CON_RESULT_CODE_NG
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
+    
+    afInsert = True
+    apstrResultMessage = MSG_INF001
+    
+End Function
+
+Function afUpdate()
+'************************************************************************
+'*  関数名      : Function afUpdate()
+'*  機能概要    : 更新処理
+'*  引数        : 無し
+'*  戻り値      : 処理成否
+'*  備考        : 
+'*  更新履歴    : Rev 22.9.22  V2A9-359 仕訳データダウンロード機能の追加（s-1157） by 吉村
+'************************************************************************
+Dim xSql
+Dim xParameterList
+Dim xDBResult
+    
+    afUpdate = False
+    
+    Set xParameterList = New ParameterList
+    xSql = ""
+    xSql = xSql & "UPDATE [M_会計連携売上小口現金仕訳設定明細] SET"
+    xSql = xSql & " [借方_科目CD] = ?"           '<借方_科目CD, numeric(4,0),>
+    Call xParameterList.AddNumeric(aplngDebitKamokuCode, 4, 0)
+    xSql = xSql & ",[借方_補助科目] = ?"         '<借方_補助科目, int,>
+    Call xParameterList.AddInteger(apintDebitSubKamoku)
+    xSql = xSql & ",[借方_補助科目自由入力] = ?" '<借方_補助科目自由入力, nvarchar(40),>
+    Call xParameterList.AddVarchar(apstrDebitSubKamokuText, 40)
+    xSql = xSql & ",[借方_部門] = ?"             '<借方_部門, int,>
+    Call xParameterList.AddInteger(apintDebitBumon)
+    xSql = xSql & ",[借方_課区] = ?"             '<借方_課区, numeric(4,0),>
+    Call xParameterList.AddNumeric(aplngDebitKaku, 4, 0)
+    xSql = xSql & ",[借方_税区分] = ?"           '<借方_税区分, int,>
+    Call xParameterList.AddInteger(apintDebitTaxKubun)
+    xSql = xSql & ",[借方_税区分名称] = ?"       '<借方_税区分名称, nvarchar(20),>
+    Call xParameterList.AddVarchar(apstrDebitTaxKubunName, 20)
+    xSql = xSql & ",[貸方_科目CD] = ?"           '<貸方_科目CD, numeric(4,0),>
+    Call xParameterList.AddNumeric(aplngCreditKamokuCode, 4, 0)
+    xSql = xSql & ",[貸方_補助科目] = ?"         '<貸方_補助科目, int,>
+    Call xParameterList.AddInteger(apintCreditSubKamoku)
+    xSql = xSql & ",[貸方_補助科目自由入力] = ?" '<貸方_補助科目自由入力, nvarchar(40),>
+    Call xParameterList.AddVarchar(apstrCreditSubKamokuText, 40)
+    xSql = xSql & ",[貸方_部門] = ?"             '<貸方_部門, int,>
+    Call xParameterList.AddInteger(apintCreditBumon)
+    xSql = xSql & ",[貸方_課区] = ?"             '<貸方_課区, numeric(4,0),>
+    Call xParameterList.AddNumeric(aplngCreditKaku, 4, 0)
+    xSql = xSql & ",[貸方_税区分] = ?"           '<貸方_税区分, int,>
+    Call xParameterList.AddInteger(apintCreditTaxKubun)
+    xSql = xSql & ",[貸方_税区分名称] = ?"       '<貸方_税区分名称, nvarchar(20),>
+    Call xParameterList.AddVarchar(apstrCreditTaxKubunName, 20)
+    xSql = xSql & ",[ユーザID] = ?"              '<ユーザID, varchar(8),>
+    Call xParameterList.AddVarchar(SESSION("LogonID"), 8)
+    xSql = xSql & ",[更新日付] = ?"              '<更新日付, varchar(19),>
+    Call xParameterList.AddVarchar(cfSetDateTime(), 19)
+    xSql = xSql & " WHERE [企業CD] = ?"
+    xSql = xSql & " AND [店舗CD] = ?"
+    xSql = xSql & " AND [明細区分] = ?"
+    xSql = xSql & " AND [金券クーポン釣有無の取得先] = ?"
+    xSql = xSql & " AND [設定項目CD] = ?"
+    Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
+    Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
+    Call xParameterList.AddInteger(apintMeisaiKubun)
+    Call xParameterList.AddInteger(apintDataSource)
+    Call xParameterList.AddNumeric(aplngSettingItem, 4, 0)
+    'SQL実行
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afUpdate(shiwakeConfig_loadLayer2Edit.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        '成功
+        If xDBResult.RecordCnt = 0 Then
+            apstrResultMessage = MSG_INF023
+            Set xParameterList = Nothing
+            Exit Function
+        End If
+    Case Else
+        'DBエラー
+        aplngResultCode = G_CON_RESULT_CODE_NG
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
+    
+    afUpdate = True
+    apstrResultMessage = MSG_INF003
+    
+End Function
 
 Sub asLoadEdit()
 '************************************************************************
-'*  関数名      : Function asLoadEdit()
+'*  関数名      : Sub asLoadEdit()
 '*  機能概要    : 設定編集データ取得処理
 '*  引数        : 無し
 '*  備考        : 
@@ -185,7 +503,7 @@ Dim xIdx
         xParameterList.Clear()
     End If
     
-    If apintMethod = P_CON_METHOD_NEW Then
+    If apintMethod = P_CON_METHOD_CREATE Then
         '暫定の初期化
         apintMeisaiKubun = 1
         apintDataSource  = 0
@@ -306,6 +624,7 @@ Dim xIdx
         Case SQL_DATA_NONE
             'データ無し
             aplngResultCode = G_CON_RESULT_CODE_NO_DATA
+            apstrResultMessage = MSG_ERR002
             Set xParameterList = Nothing
             Exit Sub
         Case Else
@@ -317,7 +636,7 @@ Dim xIdx
         xParameterList.Clear()
     End If
     
-    If apintMethod = P_CON_METHOD_NEW Then
+    If apintMethod = P_CON_METHOD_CREATE Then
         'SQL文(明細区分リスト取得)
         xSql = ""
         xSql = xSql & "SELECT"
@@ -352,6 +671,7 @@ Dim xIdx
         Case Else
             'DBエラー
             aplngResultCode = G_CON_RESULT_CODE_NG
+            apstrResultMessage = MSG_ERR001
             Set xParameterList = Nothing
             Exit Sub
         End Select
@@ -438,6 +758,7 @@ Dim xIdx
                 Case Else
                     'DBエラー
                     aplngResultCode = G_CON_RESULT_CODE_NG
+                    apstrResultMessage = MSG_ERR001
                     Set xParameterList = Nothing
                     Exit Sub
                 End Select
@@ -451,6 +772,7 @@ Dim xIdx
                 Case Else
                     'DBエラー
                     aplngResultCode = G_CON_RESULT_CODE_NG
+                    apstrResultMessage = MSG_ERR001
                     Set xParameterList = Nothing
                     Exit Sub
                 End Select
@@ -464,6 +786,7 @@ Dim xIdx
                 Case Else
                     'DBエラー
                     aplngResultCode = G_CON_RESULT_CODE_NG
+                    apstrResultMessage = MSG_ERR001
                     Set xParameterList = Nothing
                     Exit Sub
                 End Select
@@ -477,6 +800,7 @@ Dim xIdx
                 Case Else
                     'DBエラー
                     aplngResultCode = G_CON_RESULT_CODE_NG
+                    apstrResultMessage = MSG_ERR001
                     Set xParameterList = Nothing
                     Exit Sub
                 End Select
@@ -490,6 +814,7 @@ Dim xIdx
                 Case Else
                     'DBエラー
                     aplngResultCode = G_CON_RESULT_CODE_NG
+                    apstrResultMessage = MSG_ERR001
                     Set xParameterList = Nothing
                     Exit Sub
                 End Select
@@ -503,6 +828,7 @@ Dim xIdx
                 Case Else
                     'DBエラー
                     aplngResultCode = G_CON_RESULT_CODE_NG
+                    apstrResultMessage = MSG_ERR001
                     Set xParameterList = Nothing
                     Exit Sub
                 End Select
@@ -516,6 +842,7 @@ Dim xIdx
                 Case Else
                     'DBエラー
                     aplngResultCode = G_CON_RESULT_CODE_NG
+                    apstrResultMessage = MSG_ERR001
                     Set xParameterList = Nothing
                     Exit Sub
                 End Select
@@ -544,6 +871,7 @@ Dim xIdx
         Case Else
             'DBエラー
             aplngResultCode = G_CON_RESULT_CODE_NG
+            apstrResultMessage = MSG_ERR001
             Set xParameterList = Nothing
             Exit Sub
         End Select
@@ -571,6 +899,7 @@ Dim xIdx
     Case Else
         'DBエラー
         aplngResultCode = G_CON_RESULT_CODE_NG
+        apstrResultMessage = MSG_ERR001
         Set xParameterList = Nothing
         Exit Sub
     End Select
@@ -580,7 +909,7 @@ End Sub
 
 Sub asCreateHtml()
 '************************************************************************
-'*  関数名      : Function asCreateHtml()
+'*  関数名      : Sub asCreateHtml()
 '*  機能概要    : HTMLを作成する
 '*  引数        : 無し
 '*  備考        : 
@@ -643,7 +972,16 @@ Dim xIdx
     <img src="<% = G_CON_IMG_BTN_CLOSE_LAYER %>" alt="閉じる" class="PopupCloser img_right img_button" onclick="cfClosePopupAtLevel(2);" />
     <div style="clear:both;"></div>
 </div>
+<% If apstrResultMessage <> "" Then %>
+<div id="divShiwakeConfigLayer2EditMessageBlock" style="margin-top:20px; margin-bottom:20px;">
+    <div class="forMessage" id="divShiwakeConfigLayer2EditMessage"><%= apstrResultMessage %></div>
+</div>
+<% End If %>
+<input type="hidden" id="hidShiwakeConfigLayer2Edit_Method" value="<%= apintMethod %>">
+<input type="hidden" id="hidShiwakeConfigLayer2Edit_ResultCode" value="<%= aplngResultCode %>">
+<% If aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL And (apintMethod = P_CON_METHOD_CREATE Or apintMethod = P_CON_METHOD_SHOW) Then %>
 <div id="divShiwakeConfigLayer2EditGridContainer">
+    <input type="hidden" id="hidShiwakeConfigLayer2Edit_TenpoCode" value="<%= aplngTenpoCode %>">
     <div id="divShiwakeConfigLayer2EditDescription">
         <div style="text-align: center">
             <input type="button" id="btnShiwakeConfigLayer2EditDescription" onclick="toggleDescription()" value="項目説明">
@@ -663,7 +1001,7 @@ Dim xIdx
                     明細区分
                 </td>
                 <td class="cell_field cell_left">
-                <% If apintMethod = P_CON_METHOD_NEW Then %>
+                <% If apintMethod = P_CON_METHOD_CREATE Then %>
                     <select id="selShiwakeConfigLayer2Edit_MeisaiKubun" class="sel_100per" onchange="asOnChangeMeisaiKubun()">
                     <% For xIdx = 0 To UBound(apMeisaiKubunDBResult.RecordTbl, 2) %>
                         <option value="<% cwStr(apMeisaiKubunDBResult.RecordTbl(0, xIdx)) %>" <% cwStr(cfCompareToSelected(apintMeisaiKubun, apMeisaiKubunDBResult.RecordTbl(0, xIdx))) %>>
@@ -682,7 +1020,7 @@ Dim xIdx
                     金券、クーポン釣<br>有無の取得先
                 </td>
                 <td class="cell_field cell_left" id="tdShiwakeConfigLayer2Edit_DataSource">
-                <% If apintMethod = P_CON_METHOD_NEW Then %>
+                <% If apintMethod = P_CON_METHOD_CREATE Then %>
                     <label for="rdoDataSource_<% cwStr(P_CON_DATA_SOURCE_MEISAI) %>">
                         <input type="radio" name="rdoDataSource" id="rdoDataSource_<% cwStr(P_CON_DATA_SOURCE_MEISAI) %>"
                          value="<% cwStr(P_CON_DATA_SOURCE_MEISAI) %>" <%= xDataSourceDisabled %>
@@ -706,7 +1044,7 @@ Dim xIdx
                     設定項目
                 </td>
                 <td class="cell_field cell_left" id="tdShiwakeConfigLayer2Edit_SettingItem">
-                <% If apintMethod = P_CON_METHOD_NEW Then %>
+                <% If apintMethod = P_CON_METHOD_CREATE Then %>
                     <select id="selShiwakeConfigLayer2Edit_SettingItem0" class="sel_100per setting-item" style="<%= xSettingItemDisplay(0) %>">
                     <% If apUriageTicketDBResult.Code = SQL_SUCCESS Then %>
                     <%  For xIdx = 0 To UBound(apUriageTicketDBResult.RecordTbl, 2) %>
@@ -774,7 +1112,7 @@ Dim xIdx
                     <span id="spanShiwakeConfigLayer2Edit_SettingItem9" class="setting-item" style="<%= xSettingItemDisplay(9) %>">現金過不足</span>
                 <% Else %>
                     <%= apstrSettingItemName %>
-                    <input type="hidden" id="hidShiwakeConfigLayer2Edit_SettingItem" value="<%= apintDataSource %>" />
+                    <input type="hidden" id="hidShiwakeConfigLayer2Edit_SettingItem" value="<%= aplngSettingItem %>" />
                 <% End If %>
                 </td>
             </tr>
@@ -823,7 +1161,7 @@ Dim xIdx
                     補助科目<br>自由入力
                 </td>
                 <td class="cell_field cell_left">
-                    <input type="text" id="txtShiwakeConfigLayer2Edit_DebitSubKamokuText" class="txt_100per" value="<% cwStr(apstrDebitSubKamokuText) %>"
+                    <input type="text" id="txtShiwakeConfigLayer2Edit_DebitSubKamokuText" class="txt_100per" maxlength="40" value="<% cwStr(apstrDebitSubKamokuText) %>"
                      <%= cfIIf(apintDebitSubKamoku = 1 Or apintDebitSubKamoku = 3, "", "disabled=""disabled""") %> />
                 </td>
             </tr>
@@ -877,7 +1215,7 @@ Dim xIdx
                     税区分名称
                 </td>
                 <td class="cell_field cell_left">
-                    <input type="text" id="txtShiwakeConfigLayer2Edit_DebitTaxKubunName" class="txt_100per" value="<% cwStr(apstrDebitTaxKubunName) %>"
+                    <input type="text" id="txtShiwakeConfigLayer2Edit_DebitTaxKubunName" class="txt_100per" maxlength="20" value="<% cwStr(apstrDebitTaxKubunName) %>"
                      <%= cfIIf(apintMeisaiKubun = 8, "", "disabled=""disabled""") %> />
                 </td>
             </tr>
@@ -895,7 +1233,7 @@ Dim xIdx
                     科目
                 </td>
                 <td class="cell_field cell_left">
-                    <select id="selShiwakeConfigLayer2Edit_CreditKamokuCode" class="sel_100per">
+                    <select id="selShiwakeConfigLayer2Edit_CreditKamoku" class="sel_100per">
                     <% If apKoguchiGenkinDBResult.Code = SQL_SUCCESS Then %>
                     <%  For xIdx = 0 To UBound(apKoguchiGenkinDBResult.RecordTbl, 2) %>
                         <option value="<% cwStr(apKoguchiGenkinDBResult.RecordTbl(0, xIdx)) %>" <% cwStr(cfCompareToSelected(aplngCreditKamokuCode, apKoguchiGenkinDBResult.RecordTbl(0, xIdx))) %>>
@@ -925,7 +1263,7 @@ Dim xIdx
                     補助科目<br>自由入力
                 </td>
                 <td class="cell_field cell_left">
-                    <input type="text" id="txtShiwakeConfigLayer2Edit_CreditSubKamokuText" class="txt_100per" value="<% cwStr(apstrCreditSubKamokuText) %>"
+                    <input type="text" id="txtShiwakeConfigLayer2Edit_CreditSubKamokuText" class="txt_100per" maxlength="40" value="<% cwStr(apstrCreditSubKamokuText) %>"
                      <%= cfIIf(apintCreditSubKamoku = 1 Or apintCreditSubKamoku = 3, "", "disabled=""disabled""") %> />
                 </td>
             </tr>
@@ -979,7 +1317,7 @@ Dim xIdx
                     税区分名称
                 </td>
                 <td class="cell_field cell_left">
-                    <input type="text" id="txtShiwakeConfigLayer2Edit_CreditTaxKubunName" class="txt_100per" value="<% cwStr(apstrCreditTaxKubunName) %>"
+                    <input type="text" id="txtShiwakeConfigLayer2Edit_CreditTaxKubunName" class="txt_100per" maxlength="20" value="<% cwStr(apstrCreditTaxKubunName) %>"
                      <%= cfIIf(apintMeisaiKubun = 8, "", "disabled=""disabled""") %> />
                 </td>
             </tr>
@@ -990,12 +1328,13 @@ Dim xIdx
         <img src="<% = G_CON_IMG_BTN_SUB_SAVE %>" alt="保存" class="img_button" onclick="onClickShiwakeConfig_MeisaiSave();" />
     </div>
 </div>
+<% End If %>
 <%
 End Sub
 
 Sub asCreateHtml_DescriptionContent()
 '************************************************************************
-'*  関数名      : Function asCreateHtml_DescriptionContent()
+'*  関数名      : Sub asCreateHtml_DescriptionContent()
 '*  機能概要    : 項目説明の内容のHTMLを作成する
 '*  引数        : 無し
 '*  備考        : 

@@ -17,11 +17,22 @@ Sub asCreateShiwakeConfigJavascriptHtml()
 '*  更新履歴    : Rev 22.9.22  V2A9-359 仕訳データダウンロード機能の追加（s-1157） by 吉村
 '************************************************************************
 %>
+var P_CON_OUTPUT_TYPE_MULTI = 0
+var P_CON_OUTPUT_TYPE_SINGLE = 1
+var P_CON_METHOD_CREATE = 0
+var P_CON_METHOD_SHOW   = 1
+var P_CON_METHOD_INSERT = 2
+var P_CON_METHOD_UPDATE = 3
 
 //初期実行
 $(function() {
     var intDisplayCount = csLoadCookie("DisplayCount", 10);
     $("#intDisplayCount").val(intDisplayCount);
+    // Ajaxエンコーディング用Javascriptの読み込み
+    var script_tag     = document.createElement("script");
+    script_tag.type    = "text/javascript";
+    script_tag.src     = "../../../food/common_t/js_ajax_escape.js";
+    $("body").append(script_tag);
 });
 
 /**
@@ -195,6 +206,10 @@ function asLoadMeisai(vData) {
  * @param {number} vTenpoCode 店舗CD
  */
 function asLoadLayerList(vTenpoCode) {
+    var xData = {
+        lngTenpoCode : vTenpoCode
+    };
+    window.console.log("asLoadLayerList()", xData);
     // ajax設定
     $.ajaxSetup({timeout:<% = P_CON_AJAX_TIMEOUT%>, type:"POST"});
     // 待ち合わせ画像を表示
@@ -203,9 +218,7 @@ function asLoadLayerList(vTenpoCode) {
     $("#divShiwakeConfigLayerList").html("");
     $("#divShiwakeConfigLayerList").load(
         "../tsf230/shiwakeConfig_loadLayer1List.asp",
-        {
-            lngTenpoCode : vTenpoCode
-        },
+        xData,
         function(text, status) {
             //セッション切れチェック
             if (!csSessionCheck_Ajax(text)) {
@@ -303,7 +316,7 @@ function asLoadLayerEdit(vMeisaiKubun, vDataSource, vSettingItem) {
     $("#divShiwakeConfigLayerEdit").load(
         "../tsf230/shiwakeConfig_loadLayer2Edit.asp",
         {
-            intMethod       : vMeisaiKubun === 0 ? 0 : 1,
+            intMethod       : vMeisaiKubun === 0 ? P_CON_METHOD_CREATE : P_CON_METHOD_SHOW,
             lngTenpoCode    : $("#hidShiwakeConfigLayer1List_TenpoCode").val(),
             intMeisaiKubun  : vMeisaiKubun,
             intDataSource   : vDataSource,
@@ -431,7 +444,166 @@ function asOnChangeCreditSubKamoku() {
  * 設定編集レイヤ(明細)の保存ボタン押下時の処理
  */
 function onClickShiwakeConfig_MeisaiSave() {
-    alert("明細の保存ボタン押下");
+    var xMethod = $("#hidShiwakeConfigLayer2Edit_Method").val() - 0;
+    var xSaveMethod = xMethod === P_CON_METHOD_CREATE ? P_CON_METHOD_INSERT : P_CON_METHOD_UPDATE;
+    var xTenpoCode = $("#hidShiwakeConfigLayer2Edit_TenpoCode").val() - 0;
+    var $obj;
+    //明細区分，金券、クーポン釣有無の取得先，設定項目
+    var xMeisaiKubun, xDataSource, xSettingItem;
+    if (xMethod === 0) {
+        var $meisaiKubun = $("#selShiwakeConfigLayer2Edit_MeisaiKubun");
+        xMeisaiKubun = $meisaiKubun.val() - 0;
+        xDataSource = $("#tdShiwakeConfigLayer2Edit_DataSource input[name='rdoDataSource']:checked").val() - 0;
+        if (xMeisaiKubun === 9) {
+            xSettingItem = 0;
+        } else {
+            if ((xMeisaiKubun === 3 || xMeisaiKubun === 4 || xMeisaiKubun === 5) && xDataSource === 1) {
+                $obj = $("#selShiwakeConfigLayer2Edit_SettingItem0");
+            } else {
+                $obj = $("#selShiwakeConfigLayer2Edit_SettingItem" + xMeisaiKubun);
+            }
+            if ($obj.children().length == 0) {
+                alert("選択項目が未選択です。明細区分を選びなおしてください。");
+                csFocus($meisaiKubun);
+                return;
+            }
+            xSettingItem = $obj.val() - 0;
+        }
+    } else {
+        xMeisaiKubun = $("#hidShiwakeConfigLayer2Edit_MeisaiKubun").val() - 0;
+        xDataSource = $("#hidShiwakeConfigLayer2Edit_DataSource").val() - 0;
+        xSettingItem = $("#hidShiwakeConfigLayer2Edit_SettingItem").val() - 0;
+    }
+    //売上データの出力，諸口コード
+    var xOutputType, xShokuchiCode;
+    xOutputType = $("#tblShiwakeConfigLayer1ListHeader input[name='rdoOutputType']:checked").val() - 0;
+    if (xOutputType === P_CON_OUTPUT_TYPE_SINGLE) {
+        xShokuchiCode = $("#txtShiwakeConfigLayer1ListShokuchiCode").val() - 0;
+    } else {
+        xShokuchiCode = 0;
+    }
+    //借方項目（科目CD，補助科目，補助科目自由入力，部門，課区，税区分，税区分名称）
+    var xDebitKamokuCode, xDebitSubKamoku, xDebitSubKamokuText, xDebitBumon, xDebitKaku, xDebitTaxKubun, xDebitTaxKubunName;
+    if (xMeisaiKubun === 8) {
+        xDebitKamokuCode = xSettingItem;
+    } else {
+        xDebitKamokuCode = $("#selShiwakeConfigLayer2Edit_DebitKamoku").val() - 0;
+    }
+    xDebitSubKamoku = $("#selShiwakeConfigLayer2Edit_DebitSubKamoku").val() - 0;
+    if (xDebitSubKamoku === 1 || xDebitSubKamoku === 3) {
+        //補助科目自由入力：禁則チェック、カンマチェック、全角20文字チェック
+        $obj = $("#txtShiwakeConfigLayer2Edit_DebitSubKamokuText");
+        cfValidateSQL_jQueryObj($obj);
+        cfValidateComma_jQueryObj($obj);
+        if (!cfValidateZenkakuLength_jQueryObj($obj, 40, "補助科目自由入力")) {
+            return;
+        }
+        xDebitSubKamokuText = $obj.val();
+    } else {
+        xDebitSubKamokuText = "";
+    }
+    xDebitBumon = $("#selShiwakeConfigLayer2Edit_DebitBumon").val() - 0;
+    if (xMeisaiKubun === 8) {
+        xDebitKaku = $("#selShiwakeConfigLayer2Edit_DebitKaku").val() - 0;
+        xDebitTaxKubun = $("#selShiwakeConfigLayer2Edit_DebitTaxKubun").val() - 0;
+        //税区分名称：禁則チェック、カンマチェック、全角20文字チェック
+        $obj = $("#txtShiwakeConfigLayer2Edit_DebitTaxKubunName");
+        cfValidateSQL_jQueryObj($obj);
+        cfValidateComma_jQueryObj($obj);
+        if (!cfValidateZenkakuLength_jQueryObj($obj, 20, "税区分名称")) {
+            return;
+        }
+        xDebitTaxKubunName = $obj.val();
+    } else {
+        xDebitKaku = 0;
+        xDebitTaxKubun = 0;
+        xDebitTaxKubunName = "";
+    }
+    //貸方項目（科目CD，補助科目，補助科目自由入力，部門，課区，税区分，税区分名称）
+    var xCreditKamokuCode, xCreditSubKamoku, xCreditSubKamokuText, xCreditBumon, xCreditKaku, xCreditTaxKubun, xCreditTaxKubunName;
+    xCreditKamokuCode = $("#selShiwakeConfigLayer2Edit_CreditKamoku").val() - 0;
+    xCreditSubKamoku = $("#selShiwakeConfigLayer2Edit_CreditSubKamoku").val() - 0;
+    if (xCreditSubKamoku === 1 || xCreditSubKamoku === 3) {
+        $obj = $("#txtShiwakeConfigLayer2Edit_CreditSubKamokuText");
+        cfValidateSQL_jQueryObj($obj);
+        cfValidateComma_jQueryObj($obj);
+        if (!cfValidateZenkakuLength_jQueryObj($obj, 40, "補助科目自由入力")) {
+            return;
+        }
+        xCreditSubKamokuText = $obj.val();
+    } else {
+        xCreditSubKamokuText = "";
+    }
+    xCreditBumon = $("#selShiwakeConfigLayer2Edit_CreditBumon").val() - 0;
+    if (xMeisaiKubun === 8) {
+        xCreditKaku = $("#selShiwakeConfigLayer2Edit_CreditKaku").val() - 0;
+        xCreditTaxKubun = $("#selShiwakeConfigLayer2Edit_CreditTaxKubun").val() - 0;
+        //税区分名称：禁則チェック、カンマチェック、全角20文字チェック
+        $obj = $("#txtShiwakeConfigLayer2Edit_CreditTaxKubunName");
+        cfValidateSQL_jQueryObj($obj);
+        cfValidateComma_jQueryObj($obj);
+        if (!cfValidateZenkakuLength_jQueryObj($obj, 20, "税区分名称")) {
+            return;
+        }
+        xCreditTaxKubunName = $obj.val();
+    } else {
+        xCreditKaku = 0;
+        xCreditTaxKubun = 0;
+        xCreditTaxKubunName = "";
+    }
+    //日本語文字列は「afAjaxSearch_EscapeSJIS」でエスケープ
+    var xData = {
+        intMethod       : xSaveMethod,
+        lngTenpoCode    : xTenpoCode,
+        intMeisaiKubun  : xMeisaiKubun,
+        intDataSource   : xDataSource,
+        lngSettingItem  : xSettingItem,
+        intOutputType   : xOutputType,
+        lngShokuchiCode : xShokuchiCode,
+        lngDebitKamokuCode    : xDebitKamokuCode,
+        intDebitSubKamoku     : xDebitSubKamoku,
+        strDebitSubKamokuText : afAjaxSearch_EscapeSJIS(xDebitSubKamokuText),
+        intDebitBumon         : xDebitBumon,
+        lngDebitKaku          : xDebitKaku,
+        intDebitTaxKubun      : xDebitTaxKubun,
+        strDebitTaxKubunName  : afAjaxSearch_EscapeSJIS(xDebitTaxKubunName),
+        lngCreditKamokuCode    : xCreditKamokuCode,
+        intCreditSubKamoku     : xCreditSubKamoku,
+        strCreditSubKamokuText : afAjaxSearch_EscapeSJIS(xCreditSubKamokuText),
+        intCreditBumon         : xCreditBumon,
+        lngCreditKaku          : xCreditKaku,
+        intCreditTaxKubun      : xCreditTaxKubun,
+        strCreditTaxKubunName  : afAjaxSearch_EscapeSJIS(xCreditTaxKubunName)
+    };
+    window.console.log("onClickShiwakeConfig_MeisaiSave()", xData);
+    // ajax設定
+    $.ajaxSetup({timeout:<% = P_CON_AJAX_TIMEOUT%>, type:"POST"});
+    // 待ち合わせ画像を表示
+    afAjaxWaitShow();
+    // 設定編集レイヤload
+    $("#divShiwakeConfigLayerEdit").load(
+        "../tsf230/shiwakeConfig_loadLayer2Edit.asp",
+        xData,
+        function(text, status) {
+            //セッション切れチェック
+            if (!csSessionCheck_Ajax(text)) {
+                return;
+            }
+            if (status !== "success") {
+                //エラー
+                afShowMessage("<%= MSG_ERR001%>");
+                if (window.console) {
+                    window.console.log(text);
+                }
+            }
+            if ($("#hidShiwakeConfigLayer2Edit_ResultCode").val() == <%=G_CON_RESULT_CODE_SUCCESSFUL%> && $("#hidShiwakeConfigLayer2Edit_Method").val() == xSaveMethod) {
+                asLoadLayerList(xTenpoCode);
+            } else {
+                //待ち合わせ画像を非表示化
+                afAjaxWaitHide();
+            }
+        }
+    );
 }
 
 /**
