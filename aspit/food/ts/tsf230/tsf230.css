@@ -17,8 +17,11 @@ html {
 	height: 100%;
 }
 body {
-	height: 100%;
+	height: calc(100% - 5px);
 	background: url(null) fixed;
+}
+div.divHeader {
+	width: calc(100% - 10px);
 }
 
 /*
@@ -135,7 +138,8 @@ td.cell_button {
 	background-color: white;
 	margin-top: auto;
 	margin-bottom: auto;
-	min-width: 820px;
+	min-width: 940px;
+	width: calc(100% - 80px);
 	height: auto;
 	left: 30px;
 }
@@ -153,6 +157,13 @@ td.cell_button {
 
 #divShiwakeConfigLayer1ListMeisaiContainer {
 	margin: 10px 15px;
+}
+
+#tblShiwakeConfigLayer1ListMeisai {
+	width: 100%;
+}
+#tblShiwakeConfigLayer1ListMeisai > thead > tr > td {
+	white-space: nowrap;
 }
 
 #divShiwakeConfigLayer1ListAddRowButton {
