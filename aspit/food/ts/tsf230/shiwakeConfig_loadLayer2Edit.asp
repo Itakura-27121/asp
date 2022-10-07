@@ -201,6 +201,7 @@ Dim xDBResult
     Case Else
         'DBエラー
         aplngResultCode = G_CON_RESULT_CODE_NG
+        apstrResultMessage = MSG_ERR001
         Set xParameterList = Nothing
         Exit Function
     End Select
@@ -223,6 +224,7 @@ Dim xDBResult
     Case Else
         'DBエラー
         aplngResultCode = G_CON_RESULT_CODE_NG
+        apstrResultMessage = MSG_ERR001
         Set xParameterList = Nothing
         Exit Function
     End Select
@@ -262,6 +264,7 @@ Dim xDBResult
         Case Else
             'DBエラー
             aplngResultCode = G_CON_RESULT_CODE_NG
+            apstrResultMessage = MSG_ERR001
             Set xParameterList = Nothing
             Exit Function
         End Select
@@ -344,6 +347,7 @@ Dim xDBResult
     Case Else
         'DBエラー
         aplngResultCode = G_CON_RESULT_CODE_NG
+        apstrResultMessage = MSG_ERR001
         Set xParameterList = Nothing
         Exit Function
     End Select
@@ -427,6 +431,7 @@ Dim xDBResult
     Case Else
         'DBエラー
         aplngResultCode = G_CON_RESULT_CODE_NG
+        apstrResultMessage = MSG_ERR001
         Set xParameterList = Nothing
         Exit Function
     End Select
@@ -497,6 +502,7 @@ Dim xIdx
         Case Else
             'DBエラー
             aplngResultCode = G_CON_RESULT_CODE_NG
+            apstrResultMessage = MSG_ERR001
             Set xParameterList = Nothing
             Exit Sub
         End Select
@@ -630,6 +636,7 @@ Dim xIdx
         Case Else
             'DBエラー
             aplngResultCode = G_CON_RESULT_CODE_NG
+            apstrResultMessage = MSG_ERR001
             Set xParameterList = Nothing
             Exit Sub
         End Select

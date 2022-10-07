@@ -19,6 +19,7 @@ Sub asCreateShiwakeConfigJavascriptHtml()
 %>
 var P_CON_OUTPUT_TYPE_MULTI = 0
 var P_CON_OUTPUT_TYPE_SINGLE = 1
+var P_CON_METHOD_LIST   = 0
 var P_CON_METHOD_CREATE = 0
 var P_CON_METHOD_SHOW   = 1
 var P_CON_METHOD_INSERT = 2
@@ -207,6 +208,7 @@ function asLoadMeisai(vData) {
  */
 function asLoadLayerList(vTenpoCode) {
     var xData = {
+        intMethod    : P_CON_METHOD_LIST,
         lngTenpoCode : vTenpoCode
     };
     window.console.log("asLoadLayerList()", xData);
@@ -244,6 +246,13 @@ function asLoadLayerList(vTenpoCode) {
             afAjaxWaitHide();
         }
     );
+}
+
+/**
+ * 設定一覧レイヤの「売上データの出力」変更時の処理
+ */
+function onChangeOutputType() {
+    $("#txtShiwakeConfigLayer1ListShokuchiCode").prop("disabled", $("#tblShiwakeConfigLayer1ListHeader input[name='rdoOutputType']:checked").val() == P_CON_OUTPUT_TYPE_MULTI);
 }
 
 /**
@@ -296,7 +305,68 @@ function onClickShiwakeConfig_CheckAll(vFlag) {
  * 設定一覧レイヤの保存ボタン押下処理
  */
 function onClickShiwakeConfig_ListSave() {
-    alert("設定一覧レイヤの保存ボタン押下");
+    var xSaveMethod = P_CON_METHOD_UPDATE;
+    var xTenpoCode = $("#hidShiwakeConfigLayer1List_TenpoCode").val() - 0;
+    var $deleteList = $("#tblShiwakeConfigLayer1ListMeisai input.deleteFlag:checked");
+    //売上データの出力，諸口コード
+    var xOutputType, xShokuchiCode;
+    xOutputType = $("#tblShiwakeConfigLayer1ListHeader input[name='rdoOutputType']:checked").val() - 0;
+    if (xOutputType === P_CON_OUTPUT_TYPE_SINGLE) {
+        xShokuchiCode = $("#txtShiwakeConfigLayer1ListShokuchiCode").val() - 0;
+    } else {
+        xShokuchiCode = 0;
+    }
+    //削除チェック
+    var xDeleteCount = $deleteList.length;
+    var xData = {
+        intMethod       : xSaveMethod,
+        lngTenpoCode    : xTenpoCode,
+        intOutputType   : xOutputType,
+        lngShokuchiCode : xShokuchiCode,
+        lngDeleteCount  : xDeleteCount,
+    }
+    if (xDeleteCount > 0) {
+        if (!confirm(MSG_COMF004)) {
+            return;
+        }
+        var xIdx = 0;
+        $deleteList.each(function() {
+            xData["intMeisaiKubun_" + xIdx] = $(this).data("meisai-kubun");
+            xData["intDataSource_" + xIdx] = $(this).data("data-source");
+            xData["lngSettingItem_" + xIdx] = $(this).data("setting-item");
+            xIdx++;
+        });
+    }
+    window.console.log("onClickShiwakeConfig_ListSave()", xData);
+    // ajax設定
+    $.ajaxSetup({timeout:<% = P_CON_AJAX_TIMEOUT%>, type:"POST"});
+    // 待ち合わせ画像を表示
+    afAjaxWaitShow();
+    // 設定一覧レイヤload
+    $("#divShiwakeConfigLayerList").load(
+        "../tsf230/shiwakeConfig_loadLayer1List.asp",
+        xData,
+        function(text, status) {
+            //セッション切れチェック
+            if (!csSessionCheck_Ajax(text)) {
+                return;
+            }
+            if (status !== "success") {
+                //エラー
+                afShowMessage("<%= MSG_ERR001%>");
+                <%If apblnDegugMode Then%>
+                //エラー内容を明細部に表示
+                $("#divMeisai").html(text);
+                $("#divMeisai").show();
+                <%End If%>
+                if (window.console) {
+                    window.console.log(text);
+                }
+            }
+            //待ち合わせ画像を非表示化
+            afAjaxWaitHide();
+        }
+    );
 }
 
 /**
@@ -463,7 +533,7 @@ function onClickShiwakeConfig_MeisaiSave() {
                 $obj = $("#selShiwakeConfigLayer2Edit_SettingItem" + xMeisaiKubun);
             }
             if ($obj.children().length == 0) {
-                alert("選択項目が未選択です。明細区分を選びなおしてください。");
+                alert("設定項目が未選択です。明細区分を選びなおしてください。");
                 csFocus($meisaiKubun);
                 return;
             }
