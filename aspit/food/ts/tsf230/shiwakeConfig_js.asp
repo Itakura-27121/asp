@@ -450,7 +450,7 @@ function onClickShiwakeConfig_MeisaiSave() {
     var $obj;
     //明細区分，金券、クーポン釣有無の取得先，設定項目
     var xMeisaiKubun, xDataSource, xSettingItem;
-    if (xMethod === 0) {
+    if (xMethod === P_CON_METHOD_CREATE) {
         var $meisaiKubun = $("#selShiwakeConfigLayer2Edit_MeisaiKubun");
         xMeisaiKubun = $meisaiKubun.val() - 0;
         xDataSource = $("#tdShiwakeConfigLayer2Edit_DataSource input[name='rdoDataSource']:checked").val() - 0;
