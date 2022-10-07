@@ -506,7 +506,7 @@ function onClickShiwakeConfig_MeisaiSave() {
     if (xMeisaiKubun === 8) {
         xDebitKaku = $("#selShiwakeConfigLayer2Edit_DebitKaku").val() - 0;
         xDebitTaxKubun = $("#selShiwakeConfigLayer2Edit_DebitTaxKubun").val() - 0;
-        //税区分名称：禁則チェック、カンマチェック、全角20文字チェック
+        //税区分名称：禁則チェック、カンマチェック、全角10文字チェック
         $obj = $("#txtShiwakeConfigLayer2Edit_DebitTaxKubunName");
         cfValidateSQL_jQueryObj($obj);
         cfValidateComma_jQueryObj($obj);
@@ -538,7 +538,7 @@ function onClickShiwakeConfig_MeisaiSave() {
     if (xMeisaiKubun === 8) {
         xCreditKaku = $("#selShiwakeConfigLayer2Edit_CreditKaku").val() - 0;
         xCreditTaxKubun = $("#selShiwakeConfigLayer2Edit_CreditTaxKubun").val() - 0;
-        //税区分名称：禁則チェック、カンマチェック、全角20文字チェック
+        //税区分名称：禁則チェック、カンマチェック、全角10文字チェック
         $obj = $("#txtShiwakeConfigLayer2Edit_CreditTaxKubunName");
         cfValidateSQL_jQueryObj($obj);
         cfValidateComma_jQueryObj($obj);
