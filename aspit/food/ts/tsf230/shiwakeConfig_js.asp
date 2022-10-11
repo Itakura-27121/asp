@@ -312,7 +312,18 @@ function onClickShiwakeConfig_ListSave() {
     var xOutputType, xShokuchiCode;
     xOutputType = $("#tblShiwakeConfigLayer1ListHeader input[name='rdoOutputType']:checked").val() - 0;
     if (xOutputType === P_CON_OUTPUT_TYPE_SINGLE) {
-        xShokuchiCode = $("#txtShiwakeConfigLayer1ListShokuchiCode").val() - 0;
+        //諸口コード：必須チェック、コードチェック、数値4桁チェック
+        var $obj = $("#txtShiwakeConfigLayer1ListShokuchiCode");
+        if (!cfValidateIsBlank_jQueryObj($obj, "諸口コード")) {
+            return;
+        }
+        if (!cfValidateIsCode_jQueryObj($obj, 1, "諸口コード")) {
+            return;
+        }
+        if (!cfValidateIsNumeric2_jQueryObj($obj, 4, 0, "諸口コード")) {
+            return;
+        }
+        xShokuchiCode = $obj.val() - 0;
     } else {
         xShokuchiCode = 0;
     }
@@ -377,6 +388,22 @@ function onClickShiwakeConfig_ListSave() {
  * @param {number} vSettingItem 設定項目CD
  */
 function asLoadLayerEdit(vMeisaiKubun, vDataSource, vSettingItem) {
+    var xMethod = vMeisaiKubun === 0 ? P_CON_METHOD_CREATE : P_CON_METHOD_SHOW;
+    if (xMethod === P_CON_METHOD_CREATE) {
+        if ($("#tblShiwakeConfigLayer1ListHeader input[name='rdoOutputType']:checked").val() - 0 === P_CON_OUTPUT_TYPE_SINGLE) {
+            //諸口コード：必須チェック、コードチェック、数値4桁チェック
+            var $obj = $("#txtShiwakeConfigLayer1ListShokuchiCode");
+            if (!cfValidateIsBlank_jQueryObj($obj, "諸口コード")) {
+                return;
+            }
+            if (!cfValidateIsCode_jQueryObj($obj, 1, "諸口コード")) {
+                return;
+            }
+            if (!cfValidateIsNumeric2_jQueryObj($obj, 4, 0, "諸口コード")) {
+                return;
+            }
+        }
+    }
     // ajax設定
     $.ajaxSetup({timeout:<% = P_CON_AJAX_TIMEOUT%>, type:"POST"});
     // 待ち合わせ画像を表示
@@ -386,7 +413,7 @@ function asLoadLayerEdit(vMeisaiKubun, vDataSource, vSettingItem) {
     $("#divShiwakeConfigLayerEdit").load(
         "../tsf230/shiwakeConfig_loadLayer2Edit.asp",
         {
-            intMethod       : vMeisaiKubun === 0 ? P_CON_METHOD_CREATE : P_CON_METHOD_SHOW,
+            intMethod       : xMethod,
             lngTenpoCode    : $("#hidShiwakeConfigLayer1List_TenpoCode").val(),
             intMeisaiKubun  : vMeisaiKubun,
             intDataSource   : vDataSource,
