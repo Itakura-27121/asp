@@ -139,13 +139,7 @@ Response.Charset = "Shift_JIS"
 	'--------------------------------------------------------
 	' 返却データ作成
 	'--------------------------------------------------------
-    Select Case apintResultCode
-    Case G_CON_RESULT_CODE_SUCCESSFUL
-		Call asCreateHtml_PrepareDownload()
-    Case Else
-	    Response.Clear()
-		Call asCreateHtml_PrepareDownload_Error()
-    End Select
+	Call asCreateHtml_PrepareDownload()
 	Set apRequestDataMap = Nothing
 	
 Sub asMain_DownloadSearch()
@@ -1467,32 +1461,16 @@ Sub asCreateHtml_PrepareDownload()
 '************************************************************************
     %>
     <input type="hidden" id="hidPrepareDownloadResult" value="<% cwStr(apintResultCode) %>" />
-    <%'ファイルダウンロード用フォーム%>
-    <form name="frmDownloadData" action="./default.asp" method="post" onsubmit="return false">
-    <%'セッションチェック用hidden項目%>
-    <%Call csSessionCheck_hiddenHtml()%>
-    <input type="hidden" id="hidShoriMode" name="hidShoriMode" value="<% cwStr(P_CON_SHORI_MODE_DOWNLOAD_DATA) %>">
-    <input type="hidden" name="strLogName"        value="<% cwStr(apstrLogName) %>" />
-    <input type="hidden" name="strWorkCreateDate" value="<% cwStr(apstrWorkCreateDate) %>" />
-</form>
-
+    <% If apintResultCode = G_CON_RESULT_CODE_SUCCESSFUL Then %>
+        <%'ファイルダウンロード用フォーム%>
+        <form name="frmDownloadData" action="./default.asp" method="post" onsubmit="return false">
+            <%'セッションチェック用hidden項目%>
+            <%Call csSessionCheck_hiddenHtml()%>
+            <input type="hidden" id="hidShoriMode" name="hidShoriMode" value="<% cwStr(P_CON_SHORI_MODE_DOWNLOAD_DATA) %>">
+            <input type="hidden" name="strLogName"        value="<% cwStr(apstrLogName) %>" />
+            <input type="hidden" name="strWorkCreateDate" value="<% cwStr(apstrWorkCreateDate) %>" />
+        </form>
+    <% End If %>
 <%
-End Sub
-
-Sub asCreateHtml_PrepareDownload_Error()
-'************************************************************************
-'*  関数名      : Sub asCreateHtml_PrepareDownload_Error()
-'*  機能概要    : エラー時の検索処理結果HTMLを出力する
-'*  引数        : 無し
-'*  備考        : 
-'*  更新履歴    : Rev 22.9.5 V2A9-352 新規作成  by 大隈
-'************************************************************************
-    
-    Response.Clear()
-    Response.ContentType = "text/html"
-    Response.Charset = "Shift_JIS"
-%>
-<input type="hidden" id="Hidden1" value="<% cwStr(apintResultCode) %>" />
-<%  
 End Sub
 %>
