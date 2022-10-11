@@ -115,7 +115,6 @@ Response.Charset = "Shift_JIS"
 	    '--------------------------------------------------
 	    ' XVˆ—
 	    '--------------------------------------------------
-    Call asGet_Shimejikan()
     	Call asMain_MeisaiUpdate()
     End If
     
