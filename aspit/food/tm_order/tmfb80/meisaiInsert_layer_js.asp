@@ -696,17 +696,18 @@ function asHaisoSetteiCheck(){
 	xStrAlertDay = cfDateAdd("d",1,xNouhinDate).replace(" 00:00:00", "");
 
 	xStrAlertDayList = xStrAlertDay.split('/');
-
-	xStrAlert = "締時間が日付を跨いでいるため、受注日が納品日の翌日("
-	xStrAlert += xStrAlertDayList[0];
-	xStrAlert += "年";
-	xStrAlert += xStrAlertDayList[1];
-	xStrAlert += "月";
-	xStrAlert += xStrAlertDayList[2];
-	xStrAlert += "日)となります。設定を見直してください。";
     
     //納品日とセレクトした日付が同じ時
 	if (xNouhinDate == xStrSelectDay){
+
+	    xStrAlert = "締時間が日付を跨いでいるため、受注日が納品日の翌日("
+	    xStrAlert += xStrAlertDayList[0];
+	    xStrAlert += "年";
+	    xStrAlert += xStrAlertDayList[1];
+	    xStrAlert += "月";
+	    xStrAlert += xStrAlertDayList[2];
+	    xStrAlert += "日)となります。設定を見直してください。";
+
 	    //締時間が「24:00～28:00」の時
 	    if ((xStrShimejikanList.indexOf($("#idKensakuHacchuShimejikan").val())) != -1) {
 	        //アラート用の年月日を年・月・日に分割
@@ -715,7 +716,7 @@ function asHaisoSetteiCheck(){
 	        return false;
 	    }
 
-	    //セレクトボックスが空白の時で基本の締時間が「24:00～28:00」の時
+	    //セレクトボックスが空白の時に基本の締時間が「24:00～28:00」の時
 	    if($("#idKensakuHacchuShimejikan").val() == ""){
 	        asGetKihonShimeTime();
 
@@ -826,7 +827,7 @@ function asGetKihonShimeTime(){
         data: xDataMap
     }).success(function(data) {
         var datas = data.split(",");
-        $("#hidShimejikanData").val(datas[1]);
+        $("#hidShimejikanData").val(datas[2]);
     }).error(function(data){
         afAjaxWaitHide();
     });
