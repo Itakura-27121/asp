@@ -101,10 +101,10 @@ function asOnClickActionSearch() {
 function asReDisplay_MeisaiSearch(vObj) {
     var xDisplayCount = $("#selShiwakeConfig_MeisaiDisplayCount").val() - 0;
     var xTenpoList = $("#hidShiwakeConfig_TenpoList").val();
-    var xExistsFilter = $("#hidShiwakeConfig_TenpoList").val();
+    var xExistsFilter = $("#hidShiwakeConfig_ExistsFilter").val();
     var xKitenDay = $("#idSelect_Common_KitenDay").val();
-    var xRcdNumber;
-    var xPageHoukou;
+    var xRcdNumber = xDisplayCount * ($("#selShiwakeConfig_MeisaiCurrentPage").val() - 0);
+    var xPageHoukou = 2;
     if (vObj != undefined) {
         switch (vObj.id) {
         case "imgShiwakeConfig_MeisaiPagePrev2":    <%'先頭ページに戻る'%>
@@ -259,6 +259,8 @@ function onChangeOutputType() {
  * 複写登録ボタン押下処理
  */
 function onClickShiwakeConfig_Copy() {
+    var xTenpoCode = $("#hidShiwakeConfigLayer1List_TenpoCode").val() - 0;
+    var xKitenDay = $("#idSelect_Common_KitenDay").val();
     // ajax設定
     $.ajaxSetup({timeout:<% = P_CON_AJAX_TIMEOUT%>, type:"POST"});
     // 待ち合わせ画像を表示
@@ -266,9 +268,11 @@ function onClickShiwakeConfig_Copy() {
     // 設定編集レイヤload
     $("#divShiwakeConfigLayerCopy").html("");
     $("#divShiwakeConfigLayerCopy").load(
-        "../tsf230/shiwakeConfig_loadLayerCopy.asp",
+        "../tsf230/shiwakeConfig_loadLayer2Copy.asp",
         {
-            lngTenpoCode : 0
+            intMethod    : P_CON_METHOD_SHOW,
+            lngTenpoCode : xTenpoCode,
+            strKitenDay  : xKitenDay
         },
         function(text, status) {
             //セッション切れチェック
@@ -374,8 +378,12 @@ function onClickShiwakeConfig_ListSave() {
                     window.console.log(text);
                 }
             }
-            //待ち合わせ画像を非表示化
-            afAjaxWaitHide();
+            if ($("#hidShiwakeConfigLayer1List_ResultCode").val() == <%=G_CON_RESULT_CODE_SUCCESSFUL%> && $("#hidShiwakeConfigLayer1List_Method").val() == xSaveMethod) {
+                asReDisplay_MeisaiSearch();
+            } else {
+                //待ち合わせ画像を非表示化
+                afAjaxWaitHide();
+            }
         }
     );
 }
@@ -695,6 +703,7 @@ function onClickShiwakeConfig_MeisaiSave() {
                 }
             }
             if ($("#hidShiwakeConfigLayer2Edit_ResultCode").val() == <%=G_CON_RESULT_CODE_SUCCESSFUL%> && $("#hidShiwakeConfigLayer2Edit_Method").val() == xSaveMethod) {
+                asReDisplay_MeisaiSearch();
                 asLoadLayerList(xTenpoCode);
             } else {
                 //待ち合わせ画像を非表示化
@@ -708,7 +717,43 @@ function onClickShiwakeConfig_MeisaiSave() {
  * 複写の保存ボタン押下時の処理
  */
 function onClickShiwakeConfig_CopySave() {
-    alert("複写の保存ボタン押下");
+    var xTenpoCode = $("#hidShiwakeConfigLayer1List_TenpoCode").val() - 0;
+    var xKitenDay = $("#idSelect_Common_KitenDay").val();
+    var xCopyToCode = $("#selShiwakeConfigLayer2Copy_CopyTo").val() - 0;
+    // ajax設定
+    $.ajaxSetup({timeout:<% = P_CON_AJAX_TIMEOUT%>, type:"POST"});
+    // 待ち合わせ画像を表示
+    afAjaxWaitShow();
+    // 設定編集レイヤload
+    $("#divShiwakeConfigLayerCopy").html("");
+    $("#divShiwakeConfigLayerCopy").load(
+        "../tsf230/shiwakeConfig_loadLayer2Copy.asp",
+        {
+            intMethod     : P_CON_METHOD_INSERT,
+            lngTenpoCode  : xTenpoCode,
+            strKitenDay   : xKitenDay,
+            lngCopyToCode : xCopyToCode
+        },
+        function(text, status) {
+            //セッション切れチェック
+            if (!csSessionCheck_Ajax(text)) {
+                return;
+            }
+            if (status !== "success") {
+                //エラー
+                afShowMessage("<%= MSG_ERR001%>");
+                if (window.console) {
+                    window.console.log(text);
+                }
+            }
+            if ($("#hidShiwakeConfigLayer2Copy_ResultCode").val() == <%=G_CON_RESULT_CODE_SUCCESSFUL%> && $("#hidShiwakeConfigLayer2Copy_Method").val() == P_CON_METHOD_INSERT) {
+                asReDisplay_MeisaiSearch();
+            } else {
+                //待ち合わせ画像を非表示化
+                afAjaxWaitHide();
+            }
+        }
+    );
 }
 <%
 End Sub
