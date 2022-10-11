@@ -519,18 +519,14 @@ function rdoSetteiTanniChange(vObjValue,vObjName){
 '************************************************************************
         %>
         function asPrepareDownload() {
-            <%' 明細Divを非表示 '%>
-            $("#divMeisai").hide();
             <%' ajaxWait画像を表示 '%>
             afAjaxWaitShow()
             <%'パラメータ取得 '%>
             var xDataMap = apKensakuParameter.getDataMap();
             asDebugShowMap(xDataMap, "asPrepareDownload")
-            <%' 明細Divをクリア '%>
-            $("#divMeisai").html("");
             <%' Ajax実行 '%>
             csAspitLoad({
-                selector   : "#divMeisai"
+                selector   : "#divDownload"
                 ,name       : "asPrepareDownload"
                 ,url        : "../tmfj70/download_ajax_search.asp"
                 ,data       : xDataMap
@@ -564,7 +560,6 @@ function rdoSetteiTanniChange(vObjValue,vObjName){
                     }
                 ,complete   : function(responseText, textStatus, jqXHR) { // 共通後処理
                     <%' 検索条件入力部非表示化・ajaxWait画面非表示化 '%>
-                    asToggleDivKensaku(false);
                     afAjaxWaitHide();
                 }
             });
