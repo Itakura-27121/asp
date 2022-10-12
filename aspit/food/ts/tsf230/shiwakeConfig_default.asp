@@ -17,7 +17,7 @@ Response.Charset = "Shift_JIS"
     apintSubTitleNo = 2
     apintDefault_FcMode = CInt(Right(Session("PROCID") ,1))
     apintTenpoKbn = G_CON_TENPO_KBN_TENPO
-    apblnDegugMode = True
+    'apblnDegugMode = True
     
     'DBê⁄ë±
     If Not(cfConnectDatabase) Then

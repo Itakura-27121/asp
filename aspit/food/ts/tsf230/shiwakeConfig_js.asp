@@ -256,46 +256,6 @@ function onChangeOutputType() {
 }
 
 /**
- * 複写登録ボタン押下処理
- */
-function onClickShiwakeConfig_Copy() {
-    var xTenpoCode = $("#hidShiwakeConfigLayer1List_TenpoCode").val() - 0;
-    var xKitenDay = $("#idSelect_Common_KitenDay").val();
-    // ajax設定
-    $.ajaxSetup({timeout:<% = P_CON_AJAX_TIMEOUT%>, type:"POST"});
-    // 待ち合わせ画像を表示
-    afAjaxWaitShow();
-    // 設定編集レイヤload
-    $("#divShiwakeConfigLayerCopy").html("");
-    $("#divShiwakeConfigLayerCopy").load(
-        "../tsf230/shiwakeConfig_loadLayer2Copy.asp",
-        {
-            intMethod    : P_CON_METHOD_SHOW,
-            lngTenpoCode : xTenpoCode,
-            strKitenDay  : xKitenDay
-        },
-        function(text, status) {
-            //セッション切れチェック
-            if (!csSessionCheck_Ajax(text)) {
-                return;
-            }
-            if (status == "success") {
-                //設定編集レイヤ表示
-                cfOpenPopupAtLevel("divShiwakeConfigLayerCopy", 2);
-            } else {
-                //エラー
-                afShowMessage("<%= MSG_ERR001%>");
-                if (window.console) {
-                    window.console.log(text);
-                }
-            }
-            //待ち合わせ画像を非表示化
-            afAjaxWaitHide();
-        }
-    );
-}
-
-/**
  * 全選択ボタン・全選択解除ボタン押下処理
  *
  * @param {boolean} vFlag true:全選択、false:全選択解除
@@ -355,6 +315,9 @@ function onClickShiwakeConfig_ListSave() {
     window.console.log("onClickShiwakeConfig_ListSave()", xData);
     // ajax設定
     $.ajaxSetup({timeout:<% = P_CON_AJAX_TIMEOUT%>, type:"POST"});
+    // メッセージをクリア
+    $("#divShiwakeConfigLayer1ListMessage").html("");
+    $("#divShiwakeConfigLayer1ListMessageBlock").hide();
     // 待ち合わせ画像を表示
     afAjaxWaitShow();
     // 設定一覧レイヤload
@@ -368,12 +331,9 @@ function onClickShiwakeConfig_ListSave() {
             }
             if (status !== "success") {
                 //エラー
-                afShowMessage("<%= MSG_ERR001%>");
-                <%If apblnDegugMode Then%>
-                //エラー内容を明細部に表示
-                $("#divMeisai").html(text);
-                $("#divMeisai").show();
-                <%End If%>
+                $("#divShiwakeConfigLayer1ListMessage").html("<%= MSG_ERR001%>");
+                $("#divShiwakeConfigLayer1ListMessageBlock").show();
+                $("#divShiwakeConfigLayerList .container").html("");
                 if (window.console) {
                     window.console.log(text);
                 }
@@ -414,6 +374,9 @@ function asLoadLayerEdit(vMeisaiKubun, vDataSource, vSettingItem) {
     }
     // ajax設定
     $.ajaxSetup({timeout:<% = P_CON_AJAX_TIMEOUT%>, type:"POST"});
+    // メッセージをクリア
+    $("#divShiwakeConfigLayer1ListMessage").html("");
+    $("#divShiwakeConfigLayer1ListMessageBlock").hide();
     // 待ち合わせ画像を表示
     afAjaxWaitShow();
     // 設定編集レイヤload
@@ -433,11 +396,22 @@ function asLoadLayerEdit(vMeisaiKubun, vDataSource, vSettingItem) {
                 return;
             }
             if (status == "success") {
-                //設定編集レイヤ表示
-                cfOpenPopupAtLevel("divShiwakeConfigLayerEdit", 2);
+                switch ($("#hidShiwakeConfigLayer2Edit_ResultCode").val() - 0) {
+                case <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>:
+                case <% cwStr(G_CON_RESULT_CODE_NO_DATA) %>:
+                    //設定編集レイヤ表示
+                    cfOpenPopupAtLevel("divShiwakeConfigLayerEdit", 2);
+                    break;
+                default:
+                    //エラー
+                    $("#divShiwakeConfigLayer1ListMessage").html("<%= MSG_ERR001%>");
+                    $("#divShiwakeConfigLayer1ListMessageBlock").show();
+                    break;
+                }
             } else {
                 //エラー
-                afShowMessage("<%= MSG_ERR001%>");
+                $("#divShiwakeConfigLayer1ListMessage").html("<%= MSG_ERR001%>");
+                $("#divShiwakeConfigLayer1ListMessageBlock").show();
                 if (window.console) {
                     window.console.log(text);
                 }
@@ -542,6 +516,30 @@ function asOnChangeCreditSubKamoku() {
         $("#txtShiwakeConfigLayer2Edit_CreditSubKamokuText").prop("disabled", false);
     } else {
         $("#txtShiwakeConfigLayer2Edit_CreditSubKamokuText").prop("disabled", true);
+    }
+}
+
+/**
+ * 設定編集レイヤ(明細)の「借方 税区分」変更時の処理
+ */
+function asOnChangeDebitTaxKubun() {
+    var $taxKubunName = $("#txtShiwakeConfigLayer2Edit_DebitTaxKubunName");
+    if ($taxKubunName.val() == "" || $taxKubunName.val() == $taxKubunName.data("name")) {
+        var xName = $("#selShiwakeConfigLayer2Edit_DebitTaxKubun > option:selected").data("name");
+        $taxKubunName.val(xName);
+        $taxKubunName.data("name", xName);
+    }
+}
+
+/**
+ * 設定編集レイヤ(明細)の「貸方 税区分」変更時の処理
+ */
+function asOnChangeCreditTaxKubun() {
+    var $taxKubunName = $("#txtShiwakeConfigLayer2Edit_CreditTaxKubunName");
+    if ($taxKubunName.val() == "" || $taxKubunName.val() == $taxKubunName.data("name")) {
+        var xName = $("#selShiwakeConfigLayer2Edit_CreditTaxKubun > option:selected").data("name");
+        $taxKubunName.val(xName);
+        $taxKubunName.data("name", xName);
     }
 }
 
@@ -684,6 +682,9 @@ function onClickShiwakeConfig_MeisaiSave() {
     window.console.log("onClickShiwakeConfig_MeisaiSave()", xData);
     // ajax設定
     $.ajaxSetup({timeout:<% = P_CON_AJAX_TIMEOUT%>, type:"POST"});
+    // メッセージをクリア
+    $("#divShiwakeConfigLayer2EditMessage").html("");
+    $("#divShiwakeConfigLayer2EditMessageBlock").hide();
     // 待ち合わせ画像を表示
     afAjaxWaitShow();
     // 設定編集レイヤload
@@ -697,7 +698,9 @@ function onClickShiwakeConfig_MeisaiSave() {
             }
             if (status !== "success") {
                 //エラー
-                afShowMessage("<%= MSG_ERR001%>");
+                $("#divShiwakeConfigLayer2EditMessage").html("<%= MSG_ERR001%>");
+                $("#divShiwakeConfigLayer2EditMessageBlock").show();
+                $("#divShiwakeConfigLayer2EditGridContainer").html("");
                 if (window.console) {
                     window.console.log(text);
                 }
@@ -714,6 +717,60 @@ function onClickShiwakeConfig_MeisaiSave() {
 }
 
 /**
+ * 複写登録ボタン押下処理
+ */
+function onClickShiwakeConfig_Copy() {
+    var xTenpoCode = $("#hidShiwakeConfigLayer1List_TenpoCode").val() - 0;
+    var xKitenDay = $("#idSelect_Common_KitenDay").val();
+    // ajax設定
+    $.ajaxSetup({timeout:<% = P_CON_AJAX_TIMEOUT%>, type:"POST"});
+    // メッセージをクリア
+    $("#divShiwakeConfigLayer1ListMessage").html("");
+    $("#divShiwakeConfigLayer1ListMessageBlock").hide();
+    // 待ち合わせ画像を表示
+    afAjaxWaitShow();
+    // 設定編集レイヤload
+    $("#divShiwakeConfigLayerCopy").html("");
+    $("#divShiwakeConfigLayerCopy").load(
+        "../tsf230/shiwakeConfig_loadLayer2Copy.asp",
+        {
+            intMethod    : P_CON_METHOD_SHOW,
+            lngTenpoCode : xTenpoCode,
+            strKitenDay  : xKitenDay
+        },
+        function(text, status) {
+            //セッション切れチェック
+            if (!csSessionCheck_Ajax(text)) {
+                return;
+            }
+            if (status == "success") {
+                switch ($("#hidShiwakeConfigLayer2Copy_ResultCode").val() - 0) {
+                case <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>:
+                case <% cwStr(G_CON_RESULT_CODE_NO_DATA) %>:
+                    //設定編集レイヤ表示
+                    cfOpenPopupAtLevel("divShiwakeConfigLayerCopy", 2);
+                    break;
+                default:
+                    //エラー
+                    $("#divShiwakeConfigLayer1ListMessage").html("<%= MSG_ERR001%>");
+                    $("#divShiwakeConfigLayer1ListMessageBlock").show();
+                    break;
+                }
+            } else {
+                //エラー
+                $("#divShiwakeConfigLayer1ListMessage").html("<%= MSG_ERR001%>");
+                $("#divShiwakeConfigLayer1ListMessageBlock").show();
+                if (window.console) {
+                    window.console.log(text);
+                }
+            }
+            //待ち合わせ画像を非表示化
+            afAjaxWaitHide();
+        }
+    );
+}
+
+/**
  * 複写の保存ボタン押下時の処理
  */
 function onClickShiwakeConfig_CopySave() {
@@ -722,10 +779,12 @@ function onClickShiwakeConfig_CopySave() {
     var xCopyToCode = $("#selShiwakeConfigLayer2Copy_CopyTo").val() - 0;
     // ajax設定
     $.ajaxSetup({timeout:<% = P_CON_AJAX_TIMEOUT%>, type:"POST"});
+    // メッセージをクリア
+    $("#divShiwakeConfigLayer2CopyMessage").html("");
+    $("#divShiwakeConfigLayer2CopyMessageBlock").hide();
     // 待ち合わせ画像を表示
     afAjaxWaitShow();
-    // 設定編集レイヤload
-    $("#divShiwakeConfigLayerCopy").html("");
+    // 設定複写レイヤload
     $("#divShiwakeConfigLayerCopy").load(
         "../tsf230/shiwakeConfig_loadLayer2Copy.asp",
         {
@@ -739,16 +798,21 @@ function onClickShiwakeConfig_CopySave() {
             if (!csSessionCheck_Ajax(text)) {
                 return;
             }
-            if (status !== "success") {
+            if (status == "success") {
+                if ($("#hidShiwakeConfigLayer2Copy_ResultCode").val() == <%=G_CON_RESULT_CODE_SUCCESSFUL%> && $("#hidShiwakeConfigLayer2Copy_Method").val() == P_CON_METHOD_INSERT) {
+                    asReDisplay_MeisaiSearch();
+                } else {
+                    //待ち合わせ画像を非表示化
+                    afAjaxWaitHide();
+                }
+            } else {
                 //エラー
-                afShowMessage("<%= MSG_ERR001%>");
+                $("#divShiwakeConfigLayer2CopyMessage").html("<%= MSG_ERR001%>");
+                $("#divShiwakeConfigLayer2CopyMessageBlock").show();
+                $("#divShiwakeConfigLayer2CopyContainer,#divShiwakeConfigLayer2CopyButton").html("");
                 if (window.console) {
                     window.console.log(text);
                 }
-            }
-            if ($("#hidShiwakeConfigLayer2Copy_ResultCode").val() == <%=G_CON_RESULT_CODE_SUCCESSFUL%> && $("#hidShiwakeConfigLayer2Copy_Method").val() == P_CON_METHOD_INSERT) {
-                asReDisplay_MeisaiSearch();
-            } else {
                 //待ち合わせ画像を非表示化
                 afAjaxWaitHide();
             }

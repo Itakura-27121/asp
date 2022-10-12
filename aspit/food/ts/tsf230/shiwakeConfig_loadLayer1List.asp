@@ -54,7 +54,7 @@ Dim apstrResultMessage
         aplngDeleteCount  = apRequestDataMap.GetLng("lngDeleteCount", 0)
     End If
     agstrLogName    = SESSION("PROCID")
-    agblnDebugMode  = True
+    'agblnDebugMode  = True
     aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
     apstrResultMessage = ""
     Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer1List.asp):apintMethod=" & apintMethod, "Debug", agstrLogName)
@@ -161,6 +161,7 @@ Dim xIdx
     Case Else
         'DBエラー
         aplngResultCode = G_CON_RESULT_CODE_NG
+        apstrResultMessage = MSG_ERR001
         Set xParameterList = Nothing
         Exit Function
     End Select
@@ -362,17 +363,17 @@ Dim xIdx
     xSql = xSql & " WHEN 1 THEN ISNULL(設定項目_売上区分1.[支払項目名],ISNULL(設定項目_売上区分2.[支払項目名],ISNULL(設定項目_売上区分3.[支払項目名],設定項目_売上区分4.[支払項目名])))"
     xSql = xSql & " WHEN 2 THEN ISNULL(設定項目_売上区分1.[支払項目名],ISNULL(設定項目_売上区分2.[支払項目名],ISNULL(設定項目_売上区分3.[支払項目名],設定項目_売上区分4.[支払項目名])))"
     xSql = xSql & " WHEN 3 THEN"
-    xSql = xSql & " (CASE WHEN [金券クーポン釣有無の取得先] = 2"
+    xSql = xSql & " (CASE WHEN [金券クーポン釣有無の取得先] = 1"
     xSql = xSql & " THEN 設定項目_チケット.[名称]"
     xSql = xSql & " ELSE ISNULL(設定項目_売上区分1.[支払項目名],ISNULL(設定項目_売上区分2.[支払項目名],ISNULL(設定項目_売上区分3.[支払項目名],設定項目_売上区分4.[支払項目名])))"
     xSql = xSql & " END)"
     xSql = xSql & " WHEN 4 THEN"
-    xSql = xSql & " (CASE WHEN [金券クーポン釣有無の取得先] = 2"
+    xSql = xSql & " (CASE WHEN [金券クーポン釣有無の取得先] = 1"
     xSql = xSql & " THEN 設定項目_チケット.[名称]"
     xSql = xSql & " ELSE ISNULL(設定項目_売上区分1.[支払項目名],ISNULL(設定項目_売上区分2.[支払項目名],ISNULL(設定項目_売上区分3.[支払項目名],設定項目_売上区分4.[支払項目名])))"
     xSql = xSql & " END)"
     xSql = xSql & " WHEN 5 THEN"
-    xSql = xSql & " (CASE WHEN [金券クーポン釣有無の取得先] = 2"
+    xSql = xSql & " (CASE WHEN [金券クーポン釣有無の取得先] = 1"
     xSql = xSql & " THEN 設定項目_チケット.[名称]"
     xSql = xSql & " ELSE ISNULL(設定項目_売上区分1.[支払項目名],ISNULL(設定項目_売上区分2.[支払項目名],ISNULL(設定項目_売上区分3.[支払項目名],設定項目_売上区分4.[支払項目名])))"
     xSql = xSql & " END)"
@@ -516,16 +517,14 @@ Dim xIdx
     <img src="<% = G_CON_IMG_BTN_CLOSE_LAYER %>" alt="閉じる" class="PopupCloser img_right img_button" onclick="cfClosePopupAtLevel(1);" />
     <div style="clear:both;"></div>
 </div>
-<% If apstrResultMessage <> "" Then %>
-<div id="divShiwakeConfigLayer1ListMessageBlock" style="margin-top:20px; margin-bottom:20px;">
+<div id="divShiwakeConfigLayer1ListMessageBlock" style="margin-top:20px; margin-bottom:20px;<%= cfIIf(apstrResultMessage = "", "display:none;", "") %>">
     <div class="forMessage" id="divShiwakeConfigLayer1ListMessage"><%= apstrResultMessage %></div>
 </div>
-<% End If %>
 <input type="hidden" id="hidShiwakeConfigLayer1List_Method" value="<%= apintMethod %>">
 <input type="hidden" id="hidShiwakeConfigLayer1List_ResultCode" value="<%= aplngResultCode %>">
 <input type="hidden" id="hidShiwakeConfigLayer1List_TenpoCode" value="<%= aplngTenpoCode %>">
 <% If aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL Then %>
-<div id="divShiwakeConfigLayer1ListHeaderContainer">
+<div id="divShiwakeConfigLayer1ListHeaderContainer" class="container">
     <table id="tblShiwakeConfigLayer1ListHeader" class="tbl_shadow tbl_border">
     <tr>
         <td class="cell_header cell_left" colspan="3"><% cwStr(apstrTenpoName) %></td>
@@ -557,12 +556,12 @@ Dim xIdx
 </div>
 
 <%  If apMeisaiDBResult.RecordCnt() > 0 Then %>
-<div id="divShiwakeConfigLayer1ListCheckAllButton">
+<div id="divShiwakeConfigLayer1ListCheckAllButton" class="container">
     <img src="<% = G_CON_IMG_BTN_SUB_SELECT_ALL %>" alt="全選択" class="img_button" onclick="onClickShiwakeConfig_CheckAll(true);" />
     <img src="<% = G_CON_IMG_BTN_SUB_SELECT_ALL_CANCEL %>" alt="全選択解除" class="img_button" onclick="onClickShiwakeConfig_CheckAll(false);" />
 </div>
 <%  End If %>
-<div id="divShiwakeConfigLayer1ListMeisaiContainer">
+<div id="divShiwakeConfigLayer1ListMeisaiContainer" class="container">
     <table id="tblShiwakeConfigLayer1ListMeisai" class="tbl_shadow tbl_border">
     <thead>
         <tr>
@@ -686,11 +685,11 @@ Dim xIdx
     <% End If %>
     </table>
 </div>
-<div id="divShiwakeConfigLayer1ListAddRowButton">
+<div id="divShiwakeConfigLayer1ListAddRowButton" class="container">
     <img src="<% = G_CON_IMG_BTN_SUB_ADD_ROW %>" alt="行追加" class="img_button" onclick="asLoadLayerEdit(0);" />
 </div>
 <%  If apMeisaiDBResult.RecordCnt() > 0 Then %>
-<div id="divShiwakeConfigLayer1ListSaveButton">
+<div id="divShiwakeConfigLayer1ListSaveButton" class="container">
     <img src="<% = G_CON_IMG_BTN_SUB_SAVE %>" alt="保存" class="img_button" onclick="onClickShiwakeConfig_ListSave();" />
 </div>
 <%  End If %>

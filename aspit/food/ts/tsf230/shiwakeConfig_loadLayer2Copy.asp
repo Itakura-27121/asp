@@ -50,7 +50,7 @@ Dim apstrResultMessage
         aplngCopyToCode = apRequestDataMap.GetLng("lngCopyToCode", 0)
     End If
     agstrLogName    = SESSION("PROCID")
-    agblnDebugMode  = True
+    'agblnDebugMode  = True
     aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
     apstrResultMessage = ""
     Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer2Copy.asp):apintMethod=" & apintMethod, "Debug", agstrLogName)
@@ -366,11 +366,9 @@ Dim xIdx
     <img src="<% = G_CON_IMG_BTN_CLOSE_LAYER %>" alt="•Â‚¶‚é" class="PopupCloser img_right img_button" onclick="cfClosePopupAtLevel(2);" />
     <div style="clear:both;"></div>
 </div>
-<% If apstrResultMessage <> "" Then %>
-<div id="divShiwakeConfigLayer2CopyMessageBlock" style="margin-top:20px; margin-bottom:20px;">
+<div id="divShiwakeConfigLayer2CopyMessageBlock" style="margin-top:20px; margin-bottom:20px;<%= cfIIf(apstrResultMessage = "", "display:none;", "") %>">
     <div class="forMessage" id="divShiwakeConfigLayer2CopyMessage"><%= apstrResultMessage %></div>
 </div>
-<% End If %>
 <input type="hidden" id="hidShiwakeConfigLayer2Copy_Method" value="<%= apintMethod %>">
 <input type="hidden" id="hidShiwakeConfigLayer2Copy_ResultCode" value="<%= aplngResultCode %>">
 <% If aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL And apintMethod = P_CON_METHOD_SHOW Then %>
