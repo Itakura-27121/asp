@@ -16,15 +16,22 @@
 '*  備考        :
 '*  更新履歴    : Rev 22.9.22  V2A9-359 仕訳データダウンロード機能の追加（s-1157） by 吉村
 '************************************************************************
+Const P_CON_METHOD_LIST   = 0
+Const P_CON_METHOD_UPDATE = 3
+Dim apintMethod
 Dim aplngKigyoCode  '企業CD
 Dim aplngTenpoCode  '店舗CD
 Dim apstrTenpoName
+Dim apintOutputType
+Dim aplngShokuchiCode
+Dim aplngDeleteCount
 Dim apRequestDataMap
 Dim apTaxRateStandard   '標準税率
 Dim apTaxRateReduced    '軽減税率
 Dim apHeaderDBResult
 Dim apMeisaiDBResult
 Dim aplngResultCode
+Dim apstrResultMessage
     
     '--------------------------------------------------------
     ' セッションチェック
@@ -38,11 +45,19 @@ Dim aplngResultCode
     ' POSTされた値を取得
     '--------------------------------------------------------
     Set apRequestDataMap = New RequestDataMap
+    apintMethod     = apRequestDataMap.GetInt("intMethod", P_CON_METHOD_LIST)
     aplngKigyoCode  = cfTryCLng(Trim(Session("wk_ComCd")), 0)
     aplngTenpoCode  = apRequestDataMap.GetLng("lngTenpoCode", 0)
+    If apintMethod = P_CON_METHOD_UPDATE Then
+        apintOutputType   = apRequestDataMap.GetInt("intOutputType", 0)
+        aplngShokuchiCode = apRequestDataMap.GetLng("lngShokuchiCode", 0)
+        aplngDeleteCount  = apRequestDataMap.GetLng("lngDeleteCount", 0)
+    End If
     agstrLogName    = SESSION("PROCID")
-    agblnDebugMode  = True
+    'agblnDebugMode  = True
     aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
+    apstrResultMessage = ""
+    Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer1List.asp):apintMethod=" & apintMethod, "Debug", agstrLogName)
     Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer1List.asp):aplngKigyoCode=" & aplngKigyoCode, "Debug", agstrLogName)
     Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer1List.asp):aplngTenpoCode=" & aplngTenpoCode, "Debug", agstrLogName)
     
@@ -51,6 +66,15 @@ Dim aplngResultCode
     '--------------------------------------------------
     'DB接続
     If cfConnectDatabase Then
+        If apintMethod = P_CON_METHOD_UPDATE Then
+            '更新処理
+            objConn.BeginTrans
+            If afUpdate() Then
+                objConn.CommitTrans
+            Else
+                objConn.RollbackTrans
+            End If
+        End If
         '設定一覧データ取得
         Call asLoadList()
         
@@ -62,12 +86,148 @@ Dim aplngResultCode
     End If
     
     
-    
     '--------------------------------------------------
     ' HTML作成
     '--------------------------------------------------
     Call asCreateHtml()
     Set apRequestDataMap = Nothing
+
+Function afUpdate()
+'************************************************************************
+'*  関数名      : Function afUpdate()
+'*  機能概要    : 更新処理
+'*  引数        : 無し
+'*  戻り値      : 処理成否
+'*  備考        : 
+'*  更新履歴    : Rev 22.9.22  V2A9-359 仕訳データダウンロード機能の追加（s-1157） by 吉村
+'************************************************************************
+Dim xSql
+Dim xParameterList
+Dim xDBResult
+Dim xIdx
+    
+    afUpdate = False
+    
+    Set xParameterList = New ParameterList
+    
+    'SQL文(ヘッダレコード更新・※UPDATEでよいはずだが念のためMERGE文)
+    xSql = ""
+    xSql = xSql & "MERGE INTO [M_会計連携売上小口現金仕訳設定] USING ("
+    xSql = xSql & "SELECT"
+    xSql = xSql & " ? AS [企業CD]"
+    Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
+    xSql = xSql & ",? AS [店舗CD]"
+    Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
+    xSql = xSql & ",? AS [売上データ出力時仕訳区分]"
+    Call xParameterList.AddInteger(apintOutputType)
+    xSql = xSql & ",? AS [諸口CD]"
+    Call xParameterList.AddNumeric(aplngShokuchiCode, 4, 0)
+    xSql = xSql & ",? AS [ユーザID]"
+    Call xParameterList.AddVarchar(SESSION("LogonID"), 8)
+    xSql = xSql & ",? AS [更新日付]"
+    Call xParameterList.AddVarchar(cfSetDateTime(), 19)
+    xSql = xSql & ") AS TMP"
+    xSql = xSql & " ON [M_会計連携売上小口現金仕訳設定].[企業CD] = TMP.[企業CD]"
+    xSql = xSql & " AND [M_会計連携売上小口現金仕訳設定].[店舗CD] = TMP.[店舗CD]"
+    xSql = xSql & " WHEN MATCHED"
+    xSql = xSql & " THEN"
+    xSql = xSql & " UPDATE SET"
+    xSql = xSql & " [売上データ出力時仕訳区分] = TMP.[売上データ出力時仕訳区分]"
+    xSql = xSql & ",[諸口CD] = TMP.[諸口CD]"
+    xSql = xSql & ",[ユーザID] = TMP.[ユーザID]"
+    xSql = xSql & ",[更新日付] = TMP.[更新日付]"
+    xSql = xSql & " WHEN NOT MATCHED"
+    xSql = xSql & " THEN"
+    xSql = xSql & " INSERT "
+    xSql = xSql & "([企業CD]"
+    xSql = xSql & ",[店舗CD]"
+    xSql = xSql & ",[売上データ出力時仕訳区分]"
+    xSql = xSql & ",[諸口CD]"
+    xSql = xSql & ",[ユーザID]"
+    xSql = xSql & ",[更新日付]"
+    xSql = xSql & ") VALUES "
+    xSql = xSql & "(TMP.[企業CD]"
+    xSql = xSql & ",TMP.[店舗CD]"
+    xSql = xSql & ",TMP.[売上データ出力時仕訳区分]"
+    xSql = xSql & ",TMP.[諸口CD]"
+    xSql = xSql & ",TMP.[ユーザID]"
+    xSql = xSql & ",TMP.[更新日付]"
+    xSql = xSql & ");"
+    'SQL実行
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afUpdate(shiwakeConfig_loadLayer1List.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        '成功
+    Case Else
+        'DBエラー
+        aplngResultCode = G_CON_RESULT_CODE_NG
+        apstrResultMessage = MSG_ERR001
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    xParameterList.Clear()
+    
+    If aplngDeleteCount > 0 Then
+        For xIdx = 0 To aplngDeleteCount - 1
+            'SQL文(明細レコード削除)
+            xSql = ""
+            xSql = xSql & "DELETE FROM [M_会計連携売上小口現金仕訳設定明細]"
+            xSql = xSql & " WHERE [企業CD] = ?"
+            xSql = xSql & " AND [店舗CD] = ?"
+            xSql = xSql & " AND [明細区分] = ?"
+            xSql = xSql & " AND [金券クーポン釣有無の取得先] = ?"
+            xSql = xSql & " AND [設定項目CD] = ?"
+            Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
+            Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
+            Call xParameterList.AddInteger(apRequestDataMap.GetInt("intMeisaiKubun_" & xIdx, 0))
+            Call xParameterList.AddInteger(apRequestDataMap.GetInt("intDataSource_" & xIdx, 0))
+            Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngSettingItem_" & xIdx, 0), 4, 0)
+            'SQL実行
+            Set xDBResult = cfExecuteSql(xSql, xParameterList, "afUpdate(shiwakeConfig_loadLayer1List.asp)")
+            Select Case xDBResult.Code
+            Case SQL_SUCCESS
+                '成功
+            Case Else
+                'DBエラー
+                aplngResultCode = G_CON_RESULT_CODE_NG
+                apstrResultMessage = MSG_ERR001
+                Set xParameterList = Nothing
+                Exit Function
+            End Select
+            xParameterList.Clear()
+        Next
+    End If
+    
+    'SQL文(明細レコードが０になった場合、ヘッダレコード削除)
+    xSql = ""
+    xSql = xSql & "DELETE FROM [M_会計連携売上小口現金仕訳設定]"
+    xSql = xSql & " WHERE [企業CD] = ?"
+    xSql = xSql & " AND [店舗CD] = ?"
+    xSql = xSql & " AND NOT EXISTS"
+    xSql = xSql & "(SELECT * FROM [M_会計連携売上小口現金仕訳設定明細]"
+    xSql = xSql & " WHERE [M_会計連携売上小口現金仕訳設定明細].[企業CD] = [M_会計連携売上小口現金仕訳設定].[企業CD]"
+    xSql = xSql & " AND [M_会計連携売上小口現金仕訳設定明細].[店舗CD] = [M_会計連携売上小口現金仕訳設定].[店舗CD]"
+    xSql = xSql & ")"
+    Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
+    Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
+    'SQL実行
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afUpdate(shiwakeConfig_loadLayer1List.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        '成功
+    Case Else
+        'DBエラー
+        aplngResultCode = G_CON_RESULT_CODE_NG
+        apstrResultMessage = MSG_ERR001
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
+    
+    afUpdate = True
+    apstrResultMessage = MSG_INF003
+    
+End Function
 
 Sub asLoadList()
 '************************************************************************
@@ -102,6 +262,7 @@ Dim xIdx
     Case Else
         'DBエラー
         aplngResultCode = G_CON_RESULT_CODE_NG
+        apstrResultMessage = MSG_ERR001
         Set xParameterList = Nothing
         Exit Sub
     End Select
@@ -129,6 +290,7 @@ Dim xIdx
         Case Else
             'DBエラー
             aplngResultCode = G_CON_RESULT_CODE_NG
+            apstrResultMessage = MSG_ERR001
             Set xParameterList = Nothing
             Exit Sub
         End Select
@@ -174,6 +336,7 @@ Dim xIdx
     Case Else
         'DBエラー
         aplngResultCode = G_CON_RESULT_CODE_NG
+        apstrResultMessage = MSG_ERR001
         Set xParameterList = Nothing
         Exit Sub
     End Select
@@ -200,17 +363,17 @@ Dim xIdx
     xSql = xSql & " WHEN 1 THEN ISNULL(設定項目_売上区分1.[支払項目名],ISNULL(設定項目_売上区分2.[支払項目名],ISNULL(設定項目_売上区分3.[支払項目名],設定項目_売上区分4.[支払項目名])))"
     xSql = xSql & " WHEN 2 THEN ISNULL(設定項目_売上区分1.[支払項目名],ISNULL(設定項目_売上区分2.[支払項目名],ISNULL(設定項目_売上区分3.[支払項目名],設定項目_売上区分4.[支払項目名])))"
     xSql = xSql & " WHEN 3 THEN"
-    xSql = xSql & " (CASE WHEN [金券クーポン釣有無の取得先] = 2"
+    xSql = xSql & " (CASE WHEN [金券クーポン釣有無の取得先] = 1"
     xSql = xSql & " THEN 設定項目_チケット.[名称]"
     xSql = xSql & " ELSE ISNULL(設定項目_売上区分1.[支払項目名],ISNULL(設定項目_売上区分2.[支払項目名],ISNULL(設定項目_売上区分3.[支払項目名],設定項目_売上区分4.[支払項目名])))"
     xSql = xSql & " END)"
     xSql = xSql & " WHEN 4 THEN"
-    xSql = xSql & " (CASE WHEN [金券クーポン釣有無の取得先] = 2"
+    xSql = xSql & " (CASE WHEN [金券クーポン釣有無の取得先] = 1"
     xSql = xSql & " THEN 設定項目_チケット.[名称]"
     xSql = xSql & " ELSE ISNULL(設定項目_売上区分1.[支払項目名],ISNULL(設定項目_売上区分2.[支払項目名],ISNULL(設定項目_売上区分3.[支払項目名],設定項目_売上区分4.[支払項目名])))"
     xSql = xSql & " END)"
     xSql = xSql & " WHEN 5 THEN"
-    xSql = xSql & " (CASE WHEN [金券クーポン釣有無の取得先] = 2"
+    xSql = xSql & " (CASE WHEN [金券クーポン釣有無の取得先] = 1"
     xSql = xSql & " THEN 設定項目_チケット.[名称]"
     xSql = xSql & " ELSE ISNULL(設定項目_売上区分1.[支払項目名],ISNULL(設定項目_売上区分2.[支払項目名],ISNULL(設定項目_売上区分3.[支払項目名],設定項目_売上区分4.[支払項目名])))"
     xSql = xSql & " END)"
@@ -325,6 +488,7 @@ Dim xIdx
     Case Else
         'DBエラー
         aplngResultCode = G_CON_RESULT_CODE_NG
+        apstrResultMessage = MSG_ERR001
         Set xParameterList = Nothing
         Exit Sub
     End Select
@@ -353,8 +517,14 @@ Dim xIdx
     <img src="<% = G_CON_IMG_BTN_CLOSE_LAYER %>" alt="閉じる" class="PopupCloser img_right img_button" onclick="cfClosePopupAtLevel(1);" />
     <div style="clear:both;"></div>
 </div>
+<div id="divShiwakeConfigLayer1ListMessageBlock" style="margin-top:20px; margin-bottom:20px;<%= cfIIf(apstrResultMessage = "", "display:none;", "") %>">
+    <div class="forMessage" id="divShiwakeConfigLayer1ListMessage"><%= apstrResultMessage %></div>
+</div>
+<input type="hidden" id="hidShiwakeConfigLayer1List_Method" value="<%= apintMethod %>">
+<input type="hidden" id="hidShiwakeConfigLayer1List_ResultCode" value="<%= aplngResultCode %>">
 <input type="hidden" id="hidShiwakeConfigLayer1List_TenpoCode" value="<%= aplngTenpoCode %>">
-<div id="divShiwakeConfigLayer1ListHeaderContainer">
+<% If aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL Then %>
+<div id="divShiwakeConfigLayer1ListHeaderContainer" class="container">
     <table id="tblShiwakeConfigLayer1ListHeader" class="tbl_shadow tbl_border">
     <tr>
         <td class="cell_header cell_left" colspan="3"><% cwStr(apstrTenpoName) %></td>
@@ -364,18 +534,19 @@ Dim xIdx
         <td class="cell_field cell_left">
             <label for="rdoOutputType_<% cwStr(P_CON_OUTPUT_TYPE_MULTI) %>">
                 <input type="radio" name="rdoOutputType" id="rdoOutputType_<% cwStr(P_CON_OUTPUT_TYPE_MULTI) %>"
-                 value="<% cwStr(P_CON_OUTPUT_TYPE_MULTI) %>"
+                 value="<% cwStr(P_CON_OUTPUT_TYPE_MULTI) %>" onchange="onChangeOutputType()"
                  <%= cfCompareToChecked(apHeaderDBResult.RecordTbl(0, 0), P_CON_OUTPUT_TYPE_MULTI) %> />複合仕訳
             </label>
             <label for="rdoOutputType_<% cwStr(P_CON_OUTPUT_TYPE_SINGLE) %>">
                 <input type="radio" name="rdoOutputType" id="rdoOutputType_<% cwStr(P_CON_OUTPUT_TYPE_SINGLE) %>"
-                 value="<% cwStr(P_CON_OUTPUT_TYPE_SINGLE) %>"
+                 value="<% cwStr(P_CON_OUTPUT_TYPE_SINGLE) %>" onchange="onChangeOutputType()"
                  <%= cfCompareToChecked(apHeaderDBResult.RecordTbl(0, 0), P_CON_OUTPUT_TYPE_SINGLE) %> />単一仕訳
             </label>
         </td>
         <td class="cell_field cell_left">
             諸口コード
-            <input type="text" id="txtShiwakeConfigLayer1ListShokuchiCode" maxlength="4" value="<%= apHeaderDBResult.RecordTbl(1, 0) %>" disabled />
+            <input type="text" id="txtShiwakeConfigLayer1ListShokuchiCode" maxlength="4" value="<%= apHeaderDBResult.RecordTbl(1, 0) %>" 
+             <%= cfIIf(apHeaderDBResult.RecordTbl(0, 0) = P_CON_OUTPUT_TYPE_SINGLE, "", "disabled=""disabled""") %> />
         </td>
     </tr>
     </table>
@@ -384,13 +555,13 @@ Dim xIdx
     <% End If %>
 </div>
 
-<% If apMeisaiDBResult.RecordCnt() > 0 Then %>
-<div id="divShiwakeConfigLayer1ListCheckAllButton">
+<%  If apMeisaiDBResult.RecordCnt() > 0 Then %>
+<div id="divShiwakeConfigLayer1ListCheckAllButton" class="container">
     <img src="<% = G_CON_IMG_BTN_SUB_SELECT_ALL %>" alt="全選択" class="img_button" onclick="onClickShiwakeConfig_CheckAll(true);" />
     <img src="<% = G_CON_IMG_BTN_SUB_SELECT_ALL_CANCEL %>" alt="全選択解除" class="img_button" onclick="onClickShiwakeConfig_CheckAll(false);" />
 </div>
-<% End If %>
-<div id="divShiwakeConfigLayer1ListMeisaiContainer">
+<%  End If %>
+<div id="divShiwakeConfigLayer1ListMeisaiContainer" class="container">
     <table id="tblShiwakeConfigLayer1ListMeisai" class="tbl_shadow tbl_border">
     <thead>
         <tr>
@@ -502,10 +673,11 @@ Dim xIdx
                 <% cwStr(apMeisaiDBResult.RecordTbl(28, xIdx)) %>
             </td>
             <td class="cell_field cell_center">
+                <%'0:明細区分、2:金券クーポン釣有無の取得先、3:設定項目CD %>
                 <input type="checkbox" class="deleteFlag"
                  data-meisai-kubun="<% cwStr(apMeisaiDBResult.RecordTbl(0, xIdx)) %>"
-                 data-data-source="<% cwStr(apMeisaiDBResult.RecordTbl(0, xIdx)) %>"
-                 data-setting-item="<% cwStr(apMeisaiDBResult.RecordTbl(0, xIdx)) %>" />
+                 data-data-source="<% cwStr(apMeisaiDBResult.RecordTbl(2, xIdx)) %>"
+                 data-setting-item="<% cwStr(apMeisaiDBResult.RecordTbl(3, xIdx)) %>" />
             </td>
         </tr>
         <% Next %>
@@ -513,13 +685,14 @@ Dim xIdx
     <% End If %>
     </table>
 </div>
-<div id="divShiwakeConfigLayer1ListAddRowButton">
+<div id="divShiwakeConfigLayer1ListAddRowButton" class="container">
     <img src="<% = G_CON_IMG_BTN_SUB_ADD_ROW %>" alt="行追加" class="img_button" onclick="asLoadLayerEdit(0);" />
 </div>
-<% If apMeisaiDBResult.RecordCnt() > 0 Then %>
-<div id="divShiwakeConfigLayer1ListSaveButton">
+<%  If apMeisaiDBResult.RecordCnt() > 0 Then %>
+<div id="divShiwakeConfigLayer1ListSaveButton" class="container">
     <img src="<% = G_CON_IMG_BTN_SUB_SAVE %>" alt="保存" class="img_button" onclick="onClickShiwakeConfig_ListSave();" />
 </div>
+<%  End If %>
 <% End If %>
 <%
 End Sub

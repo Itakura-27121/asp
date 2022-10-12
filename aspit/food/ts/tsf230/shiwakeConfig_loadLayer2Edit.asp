@@ -103,7 +103,7 @@ Dim apKoguchiGenkinDBResult '小口現金科目
         apstrCreditTaxKubunName  = apRequestDataMap.GetStr("strCreditTaxKubunName")
     End If
     agstrLogName    = SESSION("PROCID")
-    agblnDebugMode  = True
+    'agblnDebugMode  = True
     aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
     apstrResultMessage = ""
     Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer2Edit.asp):apintMethod=" & apintMethod, "Debug", agstrLogName)
@@ -201,6 +201,7 @@ Dim xDBResult
     Case Else
         'DBエラー
         aplngResultCode = G_CON_RESULT_CODE_NG
+        apstrResultMessage = MSG_ERR001
         Set xParameterList = Nothing
         Exit Function
     End Select
@@ -223,6 +224,7 @@ Dim xDBResult
     Case Else
         'DBエラー
         aplngResultCode = G_CON_RESULT_CODE_NG
+        apstrResultMessage = MSG_ERR001
         Set xParameterList = Nothing
         Exit Function
     End Select
@@ -262,6 +264,7 @@ Dim xDBResult
         Case Else
             'DBエラー
             aplngResultCode = G_CON_RESULT_CODE_NG
+            apstrResultMessage = MSG_ERR001
             Set xParameterList = Nothing
             Exit Function
         End Select
@@ -344,6 +347,7 @@ Dim xDBResult
     Case Else
         'DBエラー
         aplngResultCode = G_CON_RESULT_CODE_NG
+        apstrResultMessage = MSG_ERR001
         Set xParameterList = Nothing
         Exit Function
     End Select
@@ -427,6 +431,7 @@ Dim xDBResult
     Case Else
         'DBエラー
         aplngResultCode = G_CON_RESULT_CODE_NG
+        apstrResultMessage = MSG_ERR001
         Set xParameterList = Nothing
         Exit Function
     End Select
@@ -470,6 +475,7 @@ Dim xIdx
     Case Else
         'DBエラー
         aplngResultCode = G_CON_RESULT_CODE_NG
+        apstrResultMessage = MSG_ERR001
         Set xParameterList = Nothing
         Exit Sub
     End Select
@@ -497,6 +503,7 @@ Dim xIdx
         Case Else
             'DBエラー
             aplngResultCode = G_CON_RESULT_CODE_NG
+            apstrResultMessage = MSG_ERR001
             Set xParameterList = Nothing
             Exit Sub
         End Select
@@ -630,6 +637,7 @@ Dim xIdx
         Case Else
             'DBエラー
             aplngResultCode = G_CON_RESULT_CODE_NG
+            apstrResultMessage = MSG_ERR001
             Set xParameterList = Nothing
             Exit Sub
         End Select
@@ -924,6 +932,7 @@ Dim xSettingItem5Display
 Dim xSubKamokuTbl(3)
 Dim xBumonTbl(1)
 Dim xTaxKubun(3)
+Dim xTaxKubunName(3)
 Dim xSelected
 Dim xIdx
     '金券クーポン釣有無の取得先
@@ -960,6 +969,10 @@ Dim xIdx
     xTaxKubun(1) = "対象外"
     xTaxKubun(2) = apTaxRateStandard & "%"
     xTaxKubun(3) = apTaxRateReduced & "%(軽)"
+    xTaxKubunName(0) = ""
+    xTaxKubunName(1) = "対象外"
+    xTaxKubunName(2) = "課税" & apTaxRateStandard & "%"
+    xTaxKubunName(3) = "課税" & apTaxRateReduced & "%"
     
     'HTML作成
     Response.Clear()
@@ -972,11 +985,9 @@ Dim xIdx
     <img src="<% = G_CON_IMG_BTN_CLOSE_LAYER %>" alt="閉じる" class="PopupCloser img_right img_button" onclick="cfClosePopupAtLevel(2);" />
     <div style="clear:both;"></div>
 </div>
-<% If apstrResultMessage <> "" Then %>
-<div id="divShiwakeConfigLayer2EditMessageBlock" style="margin-top:20px; margin-bottom:20px;">
+<div id="divShiwakeConfigLayer2EditMessageBlock" style="margin-top:20px; margin-bottom:20px;<%= cfIIf(apstrResultMessage = "", "display:none;", "") %>">
     <div class="forMessage" id="divShiwakeConfigLayer2EditMessage"><%= apstrResultMessage %></div>
 </div>
-<% End If %>
 <input type="hidden" id="hidShiwakeConfigLayer2Edit_Method" value="<%= apintMethod %>">
 <input type="hidden" id="hidShiwakeConfigLayer2Edit_ResultCode" value="<%= aplngResultCode %>">
 <% If aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL And (apintMethod = P_CON_METHOD_CREATE Or apintMethod = P_CON_METHOD_SHOW) Then %>
@@ -1201,9 +1212,9 @@ Dim xIdx
                     税区分
                 </td>
                 <td class="cell_field cell_left">
-                    <select id="selShiwakeConfigLayer2Edit_DebitTaxKubun" class="sel_100per" <%= cfIIf(apintMeisaiKubun = 8, "", "disabled=""disabled""") %>>
+                    <select id="selShiwakeConfigLayer2Edit_DebitTaxKubun" class="sel_100per" onchange="asOnChangeDebitTaxKubun()" <%= cfIIf(apintMeisaiKubun = 8, "", "disabled=""disabled""") %>>
                     <% For xIdx = 0 To UBound(xTaxKubun) %>
-                        <option value="<% cwStr(xIdx) %>" <% cwStr(cfCompareToSelected(apintDebitTaxKubun, xIdx)) %>>
+                        <option value="<% cwStr(xIdx) %>" data-name="<% cwStr(xTaxKubunName(xIdx)) %>" <% cwStr(cfCompareToSelected(apintDebitTaxKubun, xIdx)) %>>
                             <% cwStr(xTaxKubun(xIdx)) %>
                         </option>
                     <% Next %>
@@ -1303,9 +1314,9 @@ Dim xIdx
                     税区分
                 </td>
                 <td class="cell_field cell_left">
-                    <select id="selShiwakeConfigLayer2Edit_CreditTaxKubun" class="sel_100per" <%= cfIIf(apintMeisaiKubun = 8, "", "disabled=""disabled""") %>>
+                    <select id="selShiwakeConfigLayer2Edit_CreditTaxKubun" class="sel_100per" onchange="asOnChangeCreditTaxKubun()" <%= cfIIf(apintMeisaiKubun = 8, "", "disabled=""disabled""") %>>
                     <% For xIdx = 0 To UBound(xTaxKubun) %>
-                        <option value="<% cwStr(xIdx) %>" <% cwStr(cfCompareToSelected(apintCreditTaxKubun, xIdx)) %>>
+                        <option value="<% cwStr(xIdx) %>" data-name="<% cwStr(xTaxKubunName(xIdx)) %>" <% cwStr(cfCompareToSelected(apintCreditTaxKubun, xIdx)) %>>
                             <% cwStr(xTaxKubun(xIdx)) %>
                         </option>
                     <% Next %>

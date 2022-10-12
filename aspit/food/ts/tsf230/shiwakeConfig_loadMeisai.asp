@@ -46,7 +46,7 @@ Dim aplngResultCode
     aplngPageHoukou     = apRequestDataMap.GetInt("lngPageHoukou", 0)
     aplngRcdNumber      = apRequestDataMap.GetLng("lngRcdNumber", 0)
     agstrLogName        = SESSION("PROCID")
-    agblnDebugMode      = True
+    'agblnDebugMode      = True
     aplngResultCode     = G_CON_RESULT_CODE_SUCCESSFUL
     Call csOutputLogTxt(err.number, "(shiwakeConfig_loadMeisai.asp):apintDisplayCount=" & apintDisplayCount, "Debug", agstrLogName)
     Call csOutputLogTxt(err.number, "(shiwakeConfig_loadMeisai.asp):apstrTenpoList=" & apstrTenpoList, "Debug", agstrLogName)

@@ -188,21 +188,21 @@ td.cell_button {
 	left: 60px;
 }
 
-#divShiwakeConfig_LayerCopyContainer {
+#divShiwakeConfigLayer2CopyContainer {
 	display: flex;
 	justify-content: space-between;
 }
 
-#divShiwakeConfig_LayerCopyContainer > div:nth-child(2) {
+#divShiwakeConfigLayer2CopyContainer > div:nth-child(2) {
 	line-height: 70px;
 }
 
-#divShiwakeConfig_LayerCopyContainer > div > table {
+#divShiwakeConfigLayer2CopyContainer > div > table {
 	width: 260px;
 	margin: 10px 15px;
 }
 
-#divShiwakeConfig_LayerCopyButton {
+#divShiwakeConfigLayer2CopyButton {
 	margin: 10px 15px;
 	text-align: right;
 }
