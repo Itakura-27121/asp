@@ -70,6 +70,8 @@ Call csIncludeCommonCssHtmlHeader()
 <div id="divShiwakeConfigLayerCopy" class="PopupWrapperAtLevel"></div>
 <% '売上・小口現金仕訳設定 設定編集レイヤ %>
 <div id="divShiwakeConfigLayerEdit" class="PopupWrapperAtLevel"></div>
+<% '定期出力実行履歴レイヤ %>
+<div id="idUploadHistoryLayer" class="PopupWrapper" style="width: 650px;"><img src="<% = G_CON_IMG_BTN_CLOSE_LAYER %>" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser"><div class="divTitleBox1"><div class="divTitleBox2"><div class="divTitleBox3">定期出力実行履歴</div></div></div><div id="idUploadHistoryLayerMeisai" style="margin-top: 10px;"></div></div>
 <%'共通使用div読込み用%>
 <% Call csCommonDivHtml()%>
 <div id="idPopupBackgroundWrapperSecond" class="PopupBackgroundWrapperSecond">&nbsp;</div>
