@@ -891,7 +891,7 @@ Dim xDBResult
             End If
             xSql = xSql & ")"
         End If
-        xSql = xSql & " AND [”NŒ“ú] = ?"
+        xSql = xSql & " AND [”„ã“ú] = ?"
         Call xParameterList.AddVarchar(apstrParam_TargetDate, 10)
         
         Set xDBResult = cfIsExistData(xSql, xParameterList, "afExistsMasterAndRecord(status.asp)")
