@@ -1263,12 +1263,13 @@ End Function
 
 Sub asResponseResult()
 '************************************************************************
-'*	関数名			: Sub asResponseResult
-'*	機能概要		: 終了処理
-'*	引数			: なし
-'*	備考			:
-'*	更新履歴		: Rev 11.7.8  新規作成 by 吉村
-'*                  : Rev 19.9.6   No.19_010  営業日報売上と、メニューグループの差異解消(s-891) by 川村
+'*  関数名      : Sub asResponseResult
+'*  機能概要    : 終了処理
+'*  引数        : なし
+'*  備考        :
+'*  更新履歴    : Rev 11.7.8  新規作成 by 吉村
+'*              : Rev 19.9.6   No.19_010  営業日報売上と、メニューグループの差異解消(s-891) by 川村
+'*              : Rev 22.7.19  V2A9-306 売上日報入力の機能追加 by 吉村
 '************************************************************************
 Dim objFSO
 Dim xFileName
@@ -1359,7 +1360,7 @@ Dim xPreviewScript
 	<input type="hidden" id="hidSelKigyo" value="<% = apstrParam_SelKigyo %>" />
 	<input type="hidden" id="hidTenpoList" value="<% = apstrParam_TenpoList %>" />
 	<input type="hidden" id="hidTemplateId" value="<% = apintParam_TemplateId %>" />
-	<input type="hidden" id="hidFilePath" value="<% = apstrParam_FilePath %>" />
+	<input type="hidden" id="hidFilePath" value="<% = Replace(apstrParam_FilePath,"\\","\") %>" />
 	<input type="hidden" id="hidFileName" value="<% = xFileName %>" />
 	<input type="hidden" id="hidShoriId" value="<% = apstrParam_ShoriId %>" />
 </div>
