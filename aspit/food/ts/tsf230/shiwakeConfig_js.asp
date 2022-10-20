@@ -24,7 +24,9 @@ var P_CON_METHOD_CREATE = 0
 var P_CON_METHOD_SHOW   = 1
 var P_CON_METHOD_INSERT = 2
 var P_CON_METHOD_UPDATE = 3
-var requireConfirm = false;
+var layerLevel = 0;
+var requireConfirm1 = false;
+var requireConfirm2 = false;
 
 //初期実行
 $(function() {
@@ -37,14 +39,34 @@ $(function() {
     $("body").append(script_tag);
     // 閉じる前の確認関連
     cfConfirmClosePopup = function() {
-        if (requireConfirm) {
-            return confirm(MSG_COMF010);
-        } else {
-            return true;
+        var flag = true;
+        switch (layerLevel) {
+        case 1:
+            if (requireConfirm1) {
+                flag = confirm(MSG_COMF010);
+            }
+            break;
+        case 2:
+            if (requireConfirm2) {
+                flag = confirm(MSG_COMF010);
+            }
+            break;
         }
+        if (flag) {
+            layerLevel--;
+        }
+        return flag;
     };
     cfPostOpenPopupAtLevel = function(vIdPopupLayer, vLayerLevel, vLayerTop, vLayerLeft) {
-        requireConfirm = false;
+        layerLevel = vLayerLevel;
+        switch (layerLevel) {
+        case 1:
+            requireConfirm1 = false;
+            break;
+        case 2:
+            requireConfirm2 = false;
+            break;
+        }
     };
 });
 
@@ -243,7 +265,7 @@ function asLoadLayerList(vTenpoCode) {
                 //設定一覧レイヤ表示
                 cfOpenPopupAtLevel("divShiwakeConfigLayerList", 1);
                 $("#divShiwakeConfigLayerList input, #divShiwakeConfigLayerList select").change(function() {
-                    requireConfirm = true;
+                    requireConfirm1 = true;
                 });
             } else {
                 //エラー
@@ -417,7 +439,7 @@ function asLoadLayerEdit(vMeisaiKubun, vDataSource, vSettingItem) {
                     //設定編集レイヤ表示
                     cfOpenPopupAtLevel("divShiwakeConfigLayerEdit", 2);
                     $("#divShiwakeConfigLayerEdit input, #divShiwakeConfigLayerEdit select").change(function() {
-                        requireConfirm = true;
+                        requireConfirm2 = true;
                     });
                     break;
                 default:
@@ -462,7 +484,7 @@ function asOnChangeMeisaiKubun() {
         $("#tdShiwakeConfigLayer2Edit_DataSource input[name='rdoDataSource']").prop("disabled", false);
         asOnChangeDataSource();
     } else {
-        $("#rdoShiwakeConfigLayer2Edit_DataSource input[name='rdoDataSource']").prop("disabled", true);
+        $("#tdShiwakeConfigLayer2Edit_DataSource input[name='rdoDataSource']").prop("disabled", true);
         if (xMeisaiKubun === 9) {
             $("#spanShiwakeConfigLayer2Edit_SettingItem9").show();
         } else {
@@ -747,7 +769,7 @@ function onClickShiwakeConfig_Copy() {
     $("#divShiwakeConfigLayer1ListMessageBlock").hide();
     // 待ち合わせ画像を表示
     afAjaxWaitShow();
-    // 設定編集レイヤload
+    // 設定複写レイヤload
     $("#divShiwakeConfigLayerCopy").html("");
     $("#divShiwakeConfigLayerCopy").load(
         "../tsf230/shiwakeConfig_loadLayer2Copy.asp",
@@ -765,10 +787,10 @@ function onClickShiwakeConfig_Copy() {
                 switch ($("#hidShiwakeConfigLayer2Copy_ResultCode").val() - 0) {
                 case <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>:
                 case <% cwStr(G_CON_RESULT_CODE_NO_DATA) %>:
-                    //設定編集レイヤ表示
+                    //設定複写レイヤ表示
                     cfOpenPopupAtLevel("divShiwakeConfigLayerCopy", 2);
                     $("#divShiwakeConfigLayerCopy select").change(function() {
-                        requireConfirm = true;
+                        requireConfirm2 = true;
                     });
                     break;
                 default:
