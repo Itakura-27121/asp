@@ -462,7 +462,7 @@ function asOnChangeMeisaiKubun() {
         $("#tdShiwakeConfigLayer2Edit_DataSource input[name='rdoDataSource']").prop("disabled", false);
         asOnChangeDataSource();
     } else {
-        $("#rdoShiwakeConfigLayer2Edit_DataSource input[name='rdoDataSource']").prop("disabled", true);
+        $("#tdShiwakeConfigLayer2Edit_DataSource input[name='rdoDataSource']").prop("disabled", true);
         if (xMeisaiKubun === 9) {
             $("#spanShiwakeConfigLayer2Edit_SettingItem9").show();
         } else {
