@@ -22,6 +22,7 @@
 '*  更新履歴      : Rev 17.7.6 No.17_035  店舗メニューマスタ削除機能の本部利用可(s-693) by 藤本
 '*                : Rev 19.9.2   No.18_015 軽減税率対応⑥売上管理 by 廣瀬
 '*                : Rev 19.10.17 No.18_015 再計算の消費税率区分対応 by 八太
+'*                : Rev 22.10.20 V2A9-439メニューマスタ（店舗メニューマスタ）の分類リストレイアウトくずれ/オーダブック作成支援のエラー改修 by大隈
 '************************************************************************
 Const NAME_MAXLENGTH = "50"		
 
@@ -778,23 +779,23 @@ function jfHanei(pKbn){
 function jfBunruiSet(){
 
 	if (frmKakunin.radBunrui[1].checked==true){
-		idGBunrui1.style.visibility="hidden";
+		idGBunrui1.style.visibility="collapse";
 		idGBunrui1.style.display="none";
-		idGBunrui2.style.visibility="hidden";
+		idGBunrui2.style.visibility="collapse";
 		idGBunrui2.style.display="none";	
 		idBunrui1.style.visibility="visible";	
-		idBunrui1.style.display="block";
+		idBunrui1.style.display="";
 		idBunrui2.style.visibility="visible";	
-		idBunrui2.style.display="block";			
+		idBunrui2.style.display="";			
 	}
 	else{
 		idGBunrui1.style.visibility="visible";
-		idGBunrui1.style.display="block";
+		idGBunrui1.style.display="";
 		idGBunrui2.style.visibility="visible";		
-		idGBunrui2.style.display="block";		
-		idBunrui1.style.visibility="hidden";
+		idGBunrui2.style.display="";		
+		idBunrui1.style.visibility="collapse";
 		idBunrui1.style.display="none";
-		idBunrui2.style.visibility="hidden";
+		idBunrui2.style.visibility="collapse";
 		idBunrui2.style.display="none";
 	}
 }

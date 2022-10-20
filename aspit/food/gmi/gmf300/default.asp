@@ -26,10 +26,11 @@
 '*                : Rev 19.9.2   No.18_015 軽減税率対応⑥売上管理 by 廣瀬
 '*                : Rev 19.10.17 No.18_015 再計算の消費税率区分対応 by 八太
 '*                : Rev 22.9.21  V2A9-402 メニューマスタ画面における削除エラーの改修 by 大隈 
+'*                : Rev 22.10.20 V2A9-439メニューマスタ（店舗メニューマスタ）の分類リストレイアウトくずれ/オーダブック作成支援のエラー改修 by大隈
 '************************************************************************
 %>
 <html>
-<!--Rev 22.9.21 -->
+<!--Rev 22.10.20 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

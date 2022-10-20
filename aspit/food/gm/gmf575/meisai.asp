@@ -19,7 +19,8 @@
 '*  更新履歴　　　: 2012/04/18 Rev 12.4.18 ﾒﾆｭｰCD型・桁数変更対応 by tamura
 '*                : Rev 17.7.6   No.17_035  店舗メニューマスタ削除機能の本部利用可(s-693) by 藤本
 '*                : Rev 19.9.2   No.18_015 軽減税率対応⑥売上管理 by 廣瀬
-'*                : Rev 22.7.22  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水       
+'*                : Rev 22.7.22  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
+'*                : Rev 22.10.20 V2A9-439メニューマスタ（店舗メニューマスタ）の分類リストレイアウトくずれ/オーダブック作成支援のエラー改修 by大隈       
 '************************************************************************
 Const NAME_MAXLENGTH = "50"
 
@@ -820,34 +821,34 @@ dim xIdx
 		divGenkaRate.innerHTML=Inner;
 		return true;
 	}
-	
+
 	function ajMenuKbn()//店舗・共通ボタン時
 	{
-		if (frmKakunin.radKeyKubn[1].checked==true){
-		idTenpoBunrui1.style.visibility="hidden";
-		idTenpoBunrui1.style.display="none";
-		idTenpoBunrui2.style.visibility="hidden";
-		idTenpoBunrui2.style.display="none";	
-		idKyoutuBunrui1.style.visibility="visible";	
-		idKyoutuBunrui1.style.display="block";
-		idKyoutuBunrui2.style.visibility="visible";	
-		idKyoutuBunrui2.style.display="block";
-		document.frmKakunin.btnKakunin1.disabled=false;
-		document.frmKakunin.btnKakunin2.disabled=false;
+	    if (frmKakunin.radKeyKubn[1].checked==true){
+	        idTenpoBunrui1.style.visibility="collapse";
+	        idTenpoBunrui1.style.display="none";
+	        idTenpoBunrui2.style.visibility="collapse";
+	        idTenpoBunrui2.style.display="none";	
+	        idKyoutuBunrui1.style.visibility="visible";	
+	        idKyoutuBunrui1.style.display="";
+	        idKyoutuBunrui2.style.visibility="visible";	
+	        idKyoutuBunrui2.style.display="";
+	        document.frmKakunin.btnKakunin1.disabled=false;
+	        document.frmKakunin.btnKakunin2.disabled=false;
 		
-		}
-		else{
-		idTenpoBunrui1.style.visibility="visible";
-		idTenpoBunrui1.style.display="block";
-		idTenpoBunrui2.style.visibility="visible";		
-		idTenpoBunrui2.style.display="block";		
-		idKyoutuBunrui1.style.visibility="hidden";
-		idKyoutuBunrui1.style.display="none";
-		idKyoutuBunrui2.style.visibility="hidden";
-		idKyoutuBunrui2.style.display="none";
-		document.frmKakunin.btnKakunin1.disabled=true;
-		document.frmKakunin.btnKakunin2.disabled=true;
-		}
+	    }
+	    else{
+	        idTenpoBunrui1.style.visibility="visible";
+	        idTenpoBunrui1.style.display="";
+	        idTenpoBunrui2.style.visibility="visible";		
+	        idTenpoBunrui2.style.display="";		
+	        idKyoutuBunrui1.style.visibility="collapse";
+	        idKyoutuBunrui1.style.display="none";
+	        idKyoutuBunrui2.style.visibility="collapse";
+	        idKyoutuBunrui2.style.display="none";
+	        document.frmKakunin.btnKakunin1.disabled=true;
+	        document.frmKakunin.btnKakunin2.disabled=true;
+	    }
 	}		
 
 	function afSpaceChk(txtBox)
