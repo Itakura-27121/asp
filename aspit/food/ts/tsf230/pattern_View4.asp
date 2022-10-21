@@ -2,20 +2,22 @@
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
-'*	ファイル名		: pattern_View4.asp
-'*	機能概要		: 会計連携ダウンロード：会計連携パターン設定HTML(定期出力設定画面)
-'*	備考			: 
-'*					: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
-'*                  : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 川上
+'*  ファイル名  : pattern_View4.asp
+'*  機能概要    : 会計連携ダウンロード：会計連携パターン設定HTML(定期出力設定画面)
+'*  備考        : 
+'*  更新履歴    : Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*              : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 川上
+'*              : Rev 22.9.22  V2A9-359 仕訳データダウンロード機能の追加（s-1157） by 吉村
 '************************************************************************
 
 Sub asCreatePatternHtml_4()
 '************************************************************************
-'*	関数名			: Sub asCreatePatternHtml_4
-'*	機能概要		: 会計連携パターン設定(定期出力設定画面)の処理画面作成
-'*	引数			: なし
-'*	備考			:
-'*					: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*  関数名      : Sub asCreatePatternHtml_4
+'*  機能概要    : 会計連携パターン設定(定期出力設定画面)の処理画面作成
+'*  引数        : なし
+'*  備考        :
+'*  更新履歴    : Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*              : Rev 22.9.22  V2A9-359 仕訳データダウンロード機能の追加（s-1157） by 吉村
 '************************************************************************
 Dim xType				'[M_会計連携DLﾊﾟﾀｰﾝ].[区分]
 Dim xDLPatternName		'[M_会計連携DLﾊﾟﾀｰﾝ].[ﾊﾟﾀｰﾝ名称]
@@ -48,6 +50,7 @@ Dim xZipFlg
 Dim xTsvFlg
 Dim xIvyFlg
 Dim xIvyPatternCdTbl
+Dim xIsDisabled
 
 	xType				= Request("hidType")
 	xDLPatternName		= Request("txtDLPatternName")
@@ -71,6 +74,12 @@ Dim xIvyPatternCdTbl
 		Call asMake_MessageHtml(apstrMessage)
 		Exit Sub
 	End If
+	
+    If InStr(xViewName, "売上小口現金仕訳") > 0 Then
+        xIsDisabled = True
+    Else
+        xIsDisabled = False
+    End If
 
 	If apOutputConfigListFlg <> 0 Then
 		'保存データ取得
@@ -139,8 +148,14 @@ Dim xIvyPatternCdTbl
                     定期出力
                 </td>
                 <td width="200px" class="cell_field">
+                <% If xIsDisabled Then %>
+				    <label><input type="radio" name="rdoDLOutputDummy" value="0" disabled checked/>実施しない</label>
+				    <label><input type="radio" name="rdoDLOutputDummy" value="1" disabled />実施する</label>
+				    <input type="radio" name="rdoDLOutput" value="0" checked style="display:none;" />
+                <% Else %>
 				    <label><input type="radio" name="rdoDLOutput" value="0" <% =cfCompareToChecked(0,xDLOutput)%>/>実施しない</label>
 				    <label><input type="radio" name="rdoDLOutput" value="1" <% =cfCompareToChecked(1,xDLOutput)%>/>実施する</label>                    
+                <% End If %>
                 </td>
             </tr>
         </table>
