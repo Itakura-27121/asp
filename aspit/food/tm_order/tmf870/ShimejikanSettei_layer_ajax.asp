@@ -598,6 +598,9 @@ Function afCreateNohinbiSQL()
 '*  更新履歴    : Rev 22.9.29 新規作成 by 村山
 '************************************************************************
 	Dim xSql
+    Dim xKigyoSql
+    Dim xEigyoshoSql
+
 	Dim xParameterList
 
 	afCreateNohinbiSQL = False
@@ -607,11 +610,46 @@ Function afCreateNohinbiSQL()
     '----------------------------------------------
     '　納品日データ取得
     '----------------------------------------------
+
+    '企業設定のLEFT JOIN文
+    xKigyoSql = ""
+
+    xKigyoSql = xKigyoSql & " LEFT JOIN ( "
+    xKigyoSql = xKigyoSql & "     SELECT "
+    xKigyoSql = xKigyoSql & "         [企業CD],[仕入先CD],[営業所CD],[店舗CD],[配送ﾊﾟﾀｰﾝCD], "
+    xKigyoSql = xKigyoSql & "         [納品日1],[納品日2],[納品日3],[納品日4],[納品日5],[納品日6],[納品日7] "
+    xKigyoSql = xKigyoSql & "	    FROM [M_配送基本2014" & xstrTuikaTblName & "] WITH(NOLOCK) "
+    xKigyoSql = xKigyoSql & "     WHERE	[仕入先CD] = ? "   
+    xKigyoSql = xKigyoSql & "     AND 	[企業CD] = ? "
+    xKigyoSql = xKigyoSql & "     AND	    [営業所CD] = 0 "
+    xKigyoSql = xKigyoSql & "     AND	    [店舗CD] = 0 "
+    xKigyoSql = xKigyoSql & "     AND	    [配送ﾊﾟﾀｰﾝCD] = ? "
+    xKigyoSql = xKigyoSql & " ) AS [TBL_納品日_企業] "
+    xKigyoSql = xKigyoSql & " ON [TBL_納品日_企業].[仕入先CD] = [M_仕入先].[仕入先CD] "
+
+    '営業所設定のLEFT JOIN文
+    xEigyoshoSql = ""
+
+    xEigyoshoSql = xEigyoshoSql & " LEFT JOIN ( "
+    xEigyoshoSql = xEigyoshoSql & "     SELECT "
+    xEigyoshoSql = xEigyoshoSql & "         [企業CD],[仕入先CD],[営業所CD],[店舗CD],[配送ﾊﾟﾀｰﾝCD], "
+    xEigyoshoSql = xEigyoshoSql & "         [納品日1],[納品日2],[納品日3],[納品日4],[納品日5],[納品日6],[納品日7] "
+    xEigyoshoSql = xEigyoshoSql & "	    FROM [M_配送基本2014" & xstrTuikaTblName & "] WITH(NOLOCK) "
+    xEigyoshoSql = xEigyoshoSql & "     WHERE	[仕入先CD] = ? "
+    xEigyoshoSql = xEigyoshoSql & "     AND		[企業CD] = ? "
+    xEigyoshoSql = xEigyoshoSql & "     AND		[営業所CD] = ? "
+    xEigyoshoSql = xEigyoshoSql & "     AND		[店舗CD] = 0 "
+    xEigyoshoSql = xEigyoshoSql & "     AND		[配送ﾊﾟﾀｰﾝCD] = ? "
+    xEigyoshoSql = xEigyoshoSql & " ) AS [TBL_納品日_営業所] "
+    xEigyoshoSql = xEigyoshoSql & " ON [TBL_納品日_営業所].[仕入先CD] = [M_仕入先].[仕入先CD] "
+
+    '納品日取得SQL
+
     xSql = ""
     xSql = xSql & "	SELECT "
 
     If (xintTenpoCD <> 0) Then
-        '店舗設定
+        '店舗設定(SELECT)
         xSql = xSql & " CASE WHEN [TBL_納品日_店舗].[企業CD] IS NOT NULL  "
         xSql = xSql & "     THEN [TBL_納品日_店舗].[納品日1] "
         xSql = xSql & "     ELSE CASE WHEN [TBL_納品日_営業所].[企業CD] IS NOT NULL "
@@ -663,7 +701,7 @@ Function afCreateNohinbiSQL()
         xSql = xSql & " END AS [納品日7] "
 
     ElseIf (xlngSEigyoshoCD <> 0) Then
-        '営業所設定
+        '営業所設定(SELECT)
         xSql = xSql & " CASE WHEN [TBL_納品日_営業所].[企業CD] IS NOT NULL "
         xSql = xSql & "     THEN [TBL_納品日_営業所].[納品日1] "
         xSql = xSql & "     ELSE [TBL_納品日_企業].[納品日1] "
@@ -694,7 +732,7 @@ Function afCreateNohinbiSQL()
         xSql = xSql & " END AS [納品日7] "
 
     Else
-        '企業設定
+        '企業設定(SELECT)
         xSql = xSql & " [TBL_納品日_企業].[納品日1] "
         xSql = xSql & ",[TBL_納品日_企業].[納品日2] "
         xSql = xSql & ",[TBL_納品日_企業].[納品日3] "
@@ -707,43 +745,8 @@ Function afCreateNohinbiSQL()
 
     xSql = xSql & " FROM [M_仕入先] "
 
-    '店舗設定
+    '店舗設定(LEFT JOIN)
     If (xintTenpoCD <> 0) Then
-
-        '企業設定
-        xSql = xSql & " LEFT JOIN ( "
-        xSql = xSql & "     SELECT "
-        xSql = xSql & "         [企業CD],[仕入先CD],[営業所CD],[店舗CD],[配送ﾊﾟﾀｰﾝCD], "
-        xSql = xSql & "         [納品日1],[納品日2],[納品日3],[納品日4],[納品日5],[納品日6],[納品日7] "
-        xSql = xSql & "	    FROM [M_配送基本2014" & xstrTuikaTblName & "] WITH(NOLOCK) "
-        xSql = xSql & "     WHERE	[仕入先CD] = ? "
-        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
-        xSql = xSql & "     AND 	[企業CD] = ? "
-        Call xParameterList.AddNumeric(xlngKigyoCD, 8, 0)		        '企業CD:Numeric(8, 0)
-        xSql = xSql & "     AND	    [営業所CD] = 0 "
-        xSql = xSql & "     AND	    [店舗CD] = 0 "
-        xSql = xSql & "     AND	    [配送ﾊﾟﾀｰﾝCD] = ? "
-        Call xParameterList.AddNumeric(xintHaisoCD, 5, 0)		        '配送パターンCD:Numeric(5, 0)
-        xSql = xSql & " ) AS [TBL_納品日_企業] "
-        xSql = xSql & " ON [TBL_納品日_企業].[仕入先CD] = [M_仕入先].[仕入先CD] "
-
-        '営業所設定
-        xSql = xSql & " LEFT JOIN ( "
-        xSql = xSql & "     SELECT "
-        xSql = xSql & "         [企業CD],[仕入先CD],[営業所CD],[店舗CD],[配送ﾊﾟﾀｰﾝCD], "
-        xSql = xSql & "         [納品日1],[納品日2],[納品日3],[納品日4],[納品日5],[納品日6],[納品日7] "
-        xSql = xSql & "	    FROM [M_配送基本2014" & xstrTuikaTblName & "] WITH(NOLOCK) "
-        xSql = xSql & "     WHERE	[仕入先CD] = ? "
-        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
-        xSql = xSql & "     AND		[企業CD] = ? "
-        Call xParameterList.AddNumeric(xlngKigyoCD, 8, 0)		        '企業CD:Numeric(8, 0)
-        xSql = xSql & "     AND		[営業所CD] = ? "
-        Call xParameterList.AddNumeric(xlngSEigyoshoCD, 4, 0)		    '営業所CD:Numeric(4, 0)
-        xSql = xSql & "     AND		[店舗CD] = 0 "
-        xSql = xSql & "     AND		[配送ﾊﾟﾀｰﾝCD] = ? "
-        Call xParameterList.AddNumeric(xintHaisoCD, 5, 0)		        '配送パターンCD:Numeric(5, 0)
-        xSql = xSql & " ) AS [TBL_納品日_営業所] "
-        xSql = xSql & " ON [TBL_納品日_営業所].[仕入先CD] = [M_仕入先].[仕入先CD] "
 
         '店舗設定
         xSql = xSql & " LEFT JOIN ( "
@@ -763,66 +766,49 @@ Function afCreateNohinbiSQL()
         xSql = xSql & " ) AS [TBL_納品日_店舗] "
         xSql = xSql & " ON [TBL_納品日_店舗].[仕入先CD] = [M_仕入先].[仕入先CD] "
 
-    '営業所設定
+        '営業所設定
+        xSql = xSql & xEigyoshoSql
+    
+        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
+        Call xParameterList.AddNumeric(xlngKigyoCD, 8, 0)		        '企業CD:Numeric(8, 0)
+        Call xParameterList.AddNumeric(xlngSEigyoshoCD, 4, 0)		    '営業所CD:Numeric(4, 0)
+        Call xParameterList.AddNumeric(xintHaisoCD, 5, 0)		        '配送パターンCD:Numeric(5, 0)
+
+        '企業設定
+        xSql = xSql & xKigyoSql
+
+        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
+        Call xParameterList.AddNumeric(xlngKigyoCD, 8, 0)		        '企業CD:Numeric(8, 0)
+        Call xParameterList.AddNumeric(xintHaisoCD, 5, 0)		        '配送パターンCD:Numeric(5, 0)
+
+    '営業所設定(LEFT JOIN)
     ElseIf (xlngSEigyoshoCD <> 0) Then
 
         '営業所設定
-        xSql = xSql & " LEFT JOIN ( "
-        xSql = xSql & "     SELECT "
-        xSql = xSql & "         [企業CD],[仕入先CD],[営業所CD],[店舗CD],[配送ﾊﾟﾀｰﾝCD], "
-        xSql = xSql & "         [納品日1],[納品日2],[納品日3],[納品日4],[納品日5],[納品日6],[納品日7] "
-        xSql = xSql & "	    FROM [M_配送基本2014" & xstrTuikaTblName & "] WITH(NOLOCK) "
-        xSql = xSql & "     WHERE	[仕入先CD] = ? "
+        xSql = xSql & xEigyoshoSql
+    
         Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
-        xSql = xSql & "     AND		[企業CD] = ? "
         Call xParameterList.AddNumeric(xlngKigyoCD, 8, 0)		        '企業CD:Numeric(8, 0)
-        xSql = xSql & "     AND		[営業所CD] = ? "
         Call xParameterList.AddNumeric(xlngSEigyoshoCD, 4, 0)		    '営業所CD:Numeric(4, 0)
-        xSql = xSql & "     AND		[店舗CD] = 0 "
-        xSql = xSql & "     AND		[配送ﾊﾟﾀｰﾝCD] = ? "
         Call xParameterList.AddNumeric(xintHaisoCD, 5, 0)		        '配送パターンCD:Numeric(5, 0)
-        xSql = xSql & " ) AS [TBL_納品日_営業所] "
-        xSql = xSql & " ON [TBL_納品日_営業所].[仕入先CD] = [M_仕入先].[仕入先CD] "
 
-        '店舗設定
-        xSql = xSql & " LEFT JOIN ( "
-        xSql = xSql & "     SELECT "
-        xSql = xSql & "         [企業CD],[仕入先CD],[営業所CD],[店舗CD],[配送ﾊﾟﾀｰﾝCD], "
-        xSql = xSql & "         [納品日1],[納品日2],[納品日3],[納品日4],[納品日5],[納品日6],[納品日7] "
-        xSql = xSql & "	    FROM [M_配送基本2014" & xstrTuikaTblName & "] WITH(NOLOCK) "
-        xSql = xSql & "     WHERE	[仕入先CD] = ? "
+        '企業設定
+        xSql = xSql & xKigyoSql
+
         Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
-        xSql = xSql & "     AND		[企業CD] = ? "
         Call xParameterList.AddNumeric(xlngKigyoCD, 8, 0)		        '企業CD:Numeric(8, 0)
-        xSql = xSql & "     AND		[営業所CD] = 0 "
-        xSql = xSql & "     AND		[店舗CD] = ? "
-        Call xParameterList.AddNumeric(xintTenpoCD, 4, 0)		        '店舗CD:Numeric(4, 0)
-        xSql = xSql & "     AND		[配送ﾊﾟﾀｰﾝCD] = ? "
         Call xParameterList.AddNumeric(xintHaisoCD, 5, 0)		        '配送パターンCD:Numeric(5, 0)
-        xSql = xSql & " ) AS [TBL_納品日_店舗] "
-        xSql = xSql & " ON [TBL_納品日_店舗].[仕入先CD] = [M_仕入先].[仕入先CD] "
 
-    '企業設定
+    '企業設定(LEFT JOIN)
     Else
 
-        xSql = xSql & " LEFT JOIN ( "
-        xSql = xSql & "     SELECT "
-        xSql = xSql & "         [企業CD],[仕入先CD],[営業所CD],[店舗CD],[配送ﾊﾟﾀｰﾝCD], "
-        xSql = xSql & "         [納品日1],[納品日2],[納品日3],[納品日4],[納品日5],[納品日6],[納品日7] "
-        xSql = xSql & "	    FROM [M_配送基本2014" & xstrTuikaTblName & "] WITH(NOLOCK) "
-        xSql = xSql & "     WHERE	[仕入先CD] = ? "
         Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
-        xSql = xSql & "     AND 	[企業CD] = ? "
         Call xParameterList.AddNumeric(xlngKigyoCD, 8, 0)		        '企業CD:Numeric(8, 0)
-        xSql = xSql & "     AND	    [営業所CD] = 0 "
-        xSql = xSql & "     AND	    [店舗CD] = 0 "
-        xSql = xSql & "     AND	    [配送ﾊﾟﾀｰﾝCD] = ? "
         Call xParameterList.AddNumeric(xintHaisoCD, 5, 0)		        '配送パターンCD:Numeric(5, 0)
-        xSql = xSql & " ) AS [TBL_納品日_企業] "
-        xSql = xSql & " ON [TBL_納品日_企業].[仕入先CD] = [M_仕入先].[仕入先CD] "
+
+        xSql = xSql & xKigyoSql
     
     End If
-
 
     xSql = xSql & " WHERE [M_仕入先].[仕入先CD] = ?"
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
