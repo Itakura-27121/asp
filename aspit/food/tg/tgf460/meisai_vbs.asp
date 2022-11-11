@@ -2164,6 +2164,7 @@ Function afGetZaikoShime(ByVal xDbOpenFlg)
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 14.10.22  新規作成 by 末永
+'*                  : Rev 22.11.11 【保守対応】V2A9-452 在庫DL アクセス集中エラー対応 by 西野
 '************************************************************************
 	Dim xParameterList
 	Dim xDate
@@ -2178,16 +2179,15 @@ Function afGetZaikoShime(ByVal xDbOpenFlg)
 	
 	Set xParameterList = New ParameterList 
 	xStr = " SELECT "
-	xStr = xStr & " MAX([年月]) "
-	xStr = xStr & " FROM [G_在庫履歴F]"
+	xStr = xStr & " LEFT(CONVERT(varchar, DATEADD(month, -1, MAX([年月]) + '/01'), 111), 7) "
+	xStr = xStr & " FROM [G_在庫F] WITH(NOLOCK) "
 	xStr = xStr & " WHERE 企業CD = ?"
 	Call xParameterList.AddNumeric(aplngLogonKigyoCd,8,0)		'ﾛｸﾞｵﾝ企業CD
 	
 	Select Case cfGetSearchData_Param(xStr, xParameterList, xDate, "afExistsPatternInfo(meisai_vbs.asp)", apstrLogName, apblnConst_DebugMode)
 	Case SQL_NG
-
 	Case SQL_DATA_NONE
-
+		afGetZaikoShime = xDate
 	Case Else
 		'SQL_SUCCESS
 		afGetZaikoShime = xDate
