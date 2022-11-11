@@ -2187,7 +2187,6 @@ Function afGetZaikoShime(ByVal xDbOpenFlg)
 	Select Case cfGetSearchData_Param(xStr, xParameterList, xDate, "afExistsPatternInfo(meisai_vbs.asp)", apstrLogName, apblnConst_DebugMode)
 	Case SQL_NG
 	Case SQL_DATA_NONE
-		afGetZaikoShime = xDate
 	Case Else
 		'SQL_SUCCESS
 		afGetZaikoShime = xDate
