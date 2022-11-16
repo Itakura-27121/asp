@@ -29,8 +29,8 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/02/08 Ver 001 版数を001とする  by 田中
 '*				  : 2001/03/07 Ver 002 項目追加 by　山村
-'*  更新履歴　　　: 2006/12/21 Rev 6.12.21 項目『受注ﾒｰﾙ受信設定』追加  by 山村
-'*  更新履歴　    : 2009/01/20 Rev 9.1.20 項目『FDB使用区分』『FDB担当窓口ﾒｰﾙｱﾄﾞﾚｽ』追加 by 大庭
+'*          　　　: 2006/12/21 Rev 6.12.21 項目『受注ﾒｰﾙ受信設定』追加  by 山村
+'*          　    : 2009/01/20 Rev 9.1.20 項目『FDB使用区分』『FDB担当窓口ﾒｰﾙｱﾄﾞﾚｽ』追加 by 大庭
 '*  　　　　　    : 2009/05/29 Rev 9.5.29 項目『ファイネット使用区分』追加 by 土井
 '*                : 2010/05/20 Rev 10.5.20 2003サーバ移行対応 by M.Iiduka
 '*                : 2011/05/18 Rev 11.5.18 ユーザー項目変更申請対応 by 江崎
@@ -42,6 +42,7 @@
 '*                : Rev 17.3.2  レスポンス対応（銀行・銀行支店セレクトをajaxにて処理）WITH(NOLOCK)追加 by 酒匂
 '*                : Rev 17.3.30 No.17_008 会員様個人情報の名称(企業・店舗・仕入先・営業所・メーカー)自動変更機能（s-54） by チュン
 '*                : Rev 19.3.14 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分追加 by田原
+'*                : Rev 22.6.14　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '************************************************************************
 Const CON_DEBUG="Debug"
 
@@ -1756,15 +1757,16 @@ Sub asCommonHTML(ByVal vMode)
 	<tr height="26px">
 		<td nowrap bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">自社開始伝票番号</font></td>
 		<td nowrap bgcolor="<% = MASTER_TABLE_FIELD %>">
-			<input name="txtKaishiNo" style="text-align:right" style="HEIGHT:22px;WIDTH:80px" maxlength="8" value="<%=aglngKaishiNo%>"><%=NECESSARY_HTML%></td></tr>		  
+			<input name="txtKaishiNo" style="text-align:right;HEIGHT:22px;WIDTH:80px" maxlength="8" value="<%=aglngKaishiNo%>"><%=NECESSARY_HTML%></td></tr>		  
 	<tr height="26px">
 		<td nowrap bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">自社終了伝票番号</font></td>
 		<td nowrap bgcolor="<% = MASTER_TABLE_FIELD %>">
-			<input name="txtSyuryoNo" style="text-align:right" style="HEIGHT:22px;WIDTH:80px" maxlength="8" value="<%=aglngSyuryoNo%>"><%=NECESSARY_HTML%></td></tr>
+			<input name="txtSyuryoNo" style="text-align:right;HEIGHT:22px;WIDTH:80px" maxlength="8" value="<%=aglngSyuryoNo%>"><%=NECESSARY_HTML%></td></tr>
 	<tr HEIGHT="26">
 		<td nowrap bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">自社最終伝票番号</font></td>
-		<td nowrap width="80px" bgcolor="<% = MASTER_TABLE_FIELD %>" align="right">
-			<input type="hidden" name="txtSaisyuNo" style="text-align:right" style="HEIGHT:22px;WIDTH:80px" maxlength="8" value="<% = aglngSaisyuNo %>"><%=aglngSaisyuNo%></td></tr>
+		<td nowrap width="80px" style="padding-right:360px;" bgcolor="<% = MASTER_TABLE_FIELD %>" align="right">
+            <% = aglngSaisyuNo %>
+			<input type="hidden" name="txtSaisyuNo" value="<% = aglngSaisyuNo %>"></td></tr>
 	<tr height="26px">
 		<td bgcolor=<%cwStr(MASTER_TABLE_TITLE) %>><font color="white">ファイル出力先区分</font></td>
 		<td nowrap bgcolor=<%cwStr(MASTER_TABLE_FIELD) %>>
