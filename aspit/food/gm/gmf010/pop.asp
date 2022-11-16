@@ -1056,7 +1056,7 @@ function asChgKosinDisabled(apBool){
 		<form action="pop.asp" method="post" name="frmFtpKanri" target="_self" onsubmit="return false">
 		<input type="hidden" name="hidFtpPhase" value="<% =apintNextPhase %>" >
 		<input type="hidden" name="hidKigyoCd" value="<% =request("hidKigyoCd")%>">
-		<table WIDTH="520px" ALIGN="center" BORDER="1" CELLSPACING="1" CELLPADDING="1"
+		<table WIDTH="540px" ALIGN="center" BORDER="1" CELLSPACING="1" CELLPADDING="1"
 		 bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>"
 		 bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>"
 		 bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
@@ -1628,7 +1628,7 @@ function afSendFtpData()
 		
 		<strong><font color="red"><%=apstrKakuninnMsg%></font></strong>
 		<p>
-		<table WIDTH="520px" ALIGN="center" BORDER="1" CELLSPACING="1" CELLPADDING="1"
+		<table WIDTH="540px" ALIGN="center" BORDER="1" CELLSPACING="1" CELLPADDING="1"
 		 bordercolor="<% = MASTER_TABLE_BORDERCOLOR %>"
 		 bordercolordark="<% = MASTER_TABLE_BORDERCOLORDARK %>"
 		 bordercolorlight="<% = MASTER_TABLE_BORDERCOLORLIGHT %>">
