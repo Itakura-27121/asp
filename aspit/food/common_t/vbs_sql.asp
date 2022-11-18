@@ -1,4 +1,4 @@
-<!-- Rev 16.2.25 vbs_sql.asp -->
+<!-- Rev 22.11.19 vbs_sql.asp -->
 <%
 '************************************************************************
 '*  モジュール名    : 共通SQL関数
@@ -16,6 +16,7 @@
 '*                  :   - cfGetTenpoHacchuSqlSubQuery()
 '*                  : Rev 15.2.5  「取扱終了日_在庫」項目追加 by 末永
 '*                  : Rev 16.2.25  No.15_015 食材ステータス管理 [M_業態別食材終了日設定]の追加に対応 By 吉村
+'*                  : Rev 22.11.19  V2A9-405 レスポンス向上対応 第1フェーズ By 白水
 '************************************************************************
 
 Function cfGetTenpoShiyoSyokuzaiSqlSubQuery()
@@ -868,6 +869,7 @@ Function cfGetJissekiDataSubQuery(xstrTableName, xstrTargetFrom, xstrTargetTo, x
 '*  戻値		: サブクエリSQL
 '*  備考		: 
 '*  更新履歴	: 2011/05/11 Ver 001 版数を001とする by 鈴木
+'*              : Rev 22.11.19  V2A9-405 レスポンス向上対応 第1フェーズ with(nolock)追加対応 By 白水
 '************************************************************************
 	Dim xIdx
 	Dim xSql
@@ -900,7 +902,7 @@ Function cfGetJissekiDataSubQuery(xstrTableName, xstrTargetFrom, xstrTargetTo, x
 		Case SQL_NG
 			Exit Function
 		Case SQL_DATA_NONE
-			cfGetJissekiDataSubQuery = xstrTableName
+			cfGetJissekiDataSubQuery = xstrTableName & " WITH(NOLOCK) "
 			Exit Function
 	End Select
 	
@@ -1028,7 +1030,7 @@ Function cfGetJissekiDataSubQuery(xstrTableName, xstrTargetFrom, xstrTargetTo, x
 	xSubQuery = ""
 	If (xFlgJissekiTbl = True) Then
 		xSubQuery = xSubQuery & "SELECT " & xstrTableName & ".*"
-		xSubQuery = xSubQuery & "  FROM " & xstrTableName
+		xSubQuery = xSubQuery & "  FROM " & xstrTableName & " WITH(NOLOCK) "
 		If Trim(xstrSqlWhere) = "" Then
 			xSubQuery = xSubQuery & " WHERE EXISTS (" & cfGetSelectedTenpoExistsSql(xintFcMode, xstrLogonKigyoCd, xstrLogonUserId, xintTenpoKbn, xstrSelectedKigyoCd, xstrSelectedTenpoIndex, xstrTableName)
 			xSubQuery = xSubQuery & "              )"
@@ -1043,7 +1045,7 @@ Function cfGetJissekiDataSubQuery(xstrTableName, xstrTargetFrom, xstrTargetTo, x
 	End If
 	If (xFlgBukupTbl = True) Then
 		xSubQuery = xSubQuery & "SELECT " & xKanriTbl(5, 0) & ".*"
-		xSubQuery = xSubQuery & "  FROM " & xKanriTbl(5, 0)
+		xSubQuery = xSubQuery & "  FROM " & xKanriTbl(5, 0) & " WITH(NOLOCK) "
 		If Trim(xstrSqlWhere) = "" Then
 			xSubQuery = xSubQuery & " WHERE EXISTS (" & cfGetSelectedTenpoExistsSql(xintFcMode, xstrLogonKigyoCd, xstrLogonUserId, xintTenpoKbn, xstrSelectedKigyoCd, xstrSelectedTenpoIndex, xKanriTbl(5, 0))
 			xSubQuery = xSubQuery & "              )"
