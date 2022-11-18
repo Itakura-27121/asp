@@ -799,8 +799,8 @@ Dim xDBResult
         xSql = xSql & "(SELECT * FROM ("
         xSql = xSql & cfGetTenpoSelectSqlSubQuery_Param(apintParam_FcMode, apstrLogonKigyoCd, apstrLogonUserId, xParameterList)
         xSql = xSql & ") AS TMP_“X•Ü"
-        xSql = xSql & " WHERE TMP_“X•Ü.Šé‹ÆCD = [M_‰c‹Æ“ú•ñ“à–óƒJƒeƒSƒŠ].[Šé‹ÆCD]"
-        xSql = xSql & " AND TMP_“X•Ü.“X•ÜCD = [M_‰c‹Æ“ú•ñ“à–óƒJƒeƒSƒŠ].[“X•ÜCD]"
+        xSql = xSql & " WHERE [M_‰c‹Æ“ú•ñ“à–óƒJƒeƒSƒŠ].Šé‹ÆCD = TMP_“X•Ü.[Šé‹ÆCD]"
+        xSql = xSql & " AND [M_‰c‹Æ“ú•ñ“à–óƒJƒeƒSƒŠ].“X•ÜCD IN (0, TMP_“X•Ü.[“X•ÜCD])"
         If apstrParam_TenpoList <> "0" Then
             xSql = xSql & " AND TMP_“X•Ü.•\¦‡ IN (?"
             Call xParameterList.AddNumeric(xArray(0), 4, 0)
