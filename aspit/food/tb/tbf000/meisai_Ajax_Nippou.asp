@@ -23,6 +23,7 @@
 '*  更新履歴	: Rev 12.9.4 新規作成　by 高木
 '*				: Rev 14.10.14 includeの見直し　by 江崎
 '*              : Rev 20.5.28  No.112  テストデータ作成自動化 by 力久
+'*              : Rev 22.11.19  V2A9-405 レスポンス向上対応 第1フェーズ with(nolock)追加対応 By 白水
 '************************************************************************
 %>
 <!-- Rev 20.5.28 meisai_Ajax_Nippou.asp -->
@@ -193,7 +194,7 @@
 			xSql = xSql & "		IsNull(Sum(IsNull(" & xTableNm & "." & xItemNm & ", 0)), 0)"
 			xSql = xSql & xSelectItems
 			'-- From
-			xSql = xSql & " FROM " & xTableNm
+			xSql = xSql & " FROM " & xTableNm & " WITH(NOLOCK) "
 			xSql = xSql & " INNER JOIN"
 			xSql = xSql & "       (" & cfGetSelectedTenpoSql(apstrFcMode, apstrLogonKigyoCd, apstrLogonUserId, 9, apstrSelKigyoCd, apstrTenpoIndexCsv)
 			xSql = xSql & "       ) WK_選択店舗"
