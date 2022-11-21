@@ -20,6 +20,7 @@
 '*              : Rev 14.10.17 ﾒﾆｭｰで食材追加時、企業食材であればM_企業仕入先を考慮する by 西野
 '*              : Rev 15.5.7   複数店舗指定での食材指定変更食材検索部の不具合修正 by tamura
 '*              : Rev 22.2.2   No.262 廃棄入力、レシピメニューマスタ画面で不使用食材・半製品を非表示にしたい（s-1123） by 鈴木
+'*              : Rev 22.11.21 【保守対応】【タイムアウトエラー】食材指定変更 暫定対応　help-8633 by 西野
 '************************************************************************
 	Dim apstrLogName			'ログ出力用名称
 	Dim apintDefault_ShoriMode
@@ -1173,8 +1174,8 @@ Dim xIdx
 	xJoinSql = xJoinSql & " 		  , VM_店舗使用食材一覧.仕入先CD "
 	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.規格  "
 	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.取扱終了日  "
-	xJoinSql = xJoinSql & " 	  FROM VM_店舗使用食材一覧  "
-	xJoinSql = xJoinSql & "  INNER JOIN M_企業仕入先 "
+	xJoinSql = xJoinSql & " 	  FROM VM_店舗使用食材一覧 WITH(NOLOCK) "
+	xJoinSql = xJoinSql & "  INNER LOOP JOIN M_企業仕入先 WITH(NOLOCK) "
 	xJoinSql = xJoinSql & "     ON      VM_店舗使用食材一覧.企業CD = M_企業仕入先.企業CD"
 	xJoinSql = xJoinSql & "    AND      VM_店舗使用食材一覧.仕入先CD = M_企業仕入先.仕入先CD"
 	xJoinSql = xJoinSql & " 	  WHERE VM_店舗使用食材一覧.企業CD = ? "
@@ -1196,7 +1197,7 @@ Dim xIdx
 	xJoinSql = xJoinSql & " 		  , 0 AS 仕入先CD	 "
 	xJoinSql = xJoinSql & " 	      , ISNULL(VM_店舗使用食材一覧.規格,'') AS 規格  "
 	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.半製品取扱終了日 AS 取扱終了日 "
-	xJoinSql = xJoinSql & " 	  FROM VM_店舗使用食材一覧  "
+	xJoinSql = xJoinSql & " 	  FROM VM_店舗使用食材一覧 WITH(NOLOCK) "
 	xJoinSql = xJoinSql & " 	  WHERE 企業CD = ? "
 	Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)			'企業CD
 	xJoinSql = xJoinSql & " 		AND 開始日 <= ? "
@@ -1226,8 +1227,8 @@ Dim xIdx
 	xJoinSql = xJoinSql & " 		  , 0 AS 仕入先CD "
 	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.規格  "
 	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.取扱終了日 "
-	xJoinSql = xJoinSql & " 	  FROM VM_店舗使用食材一覧  "
-	xJoinSql = xJoinSql & "  INNER JOIN M_企業仕入先 "
+	xJoinSql = xJoinSql & " 	  FROM VM_店舗使用食材一覧 WITH(NOLOCK) "
+	xJoinSql = xJoinSql & "  INNER JOIN M_企業仕入先 WITH(NOLOCK) "
 	xJoinSql = xJoinSql & "     ON      VM_店舗使用食材一覧.企業CD   = M_企業仕入先.企業CD"
 	xJoinSql = xJoinSql & "    AND      VM_店舗使用食材一覧.仕入先CD = M_企業仕入先.仕入先CD"
 	xJoinSql = xJoinSql & " 	  WHERE VM_店舗使用食材一覧.企業CD = ? "
@@ -1251,7 +1252,7 @@ Dim xIdx
 	xJoinSql = xJoinSql & " 		  , 0 AS 仕入先CD "
 	xJoinSql = xJoinSql & " 	      , ISNULL(VM_店舗使用食材一覧.規格 ,'') AS 規格 "
 	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.半製品取扱終了日 AS 取扱終了日 "
-	xJoinSql = xJoinSql & " 	  FROM VM_店舗使用食材一覧  "
+	xJoinSql = xJoinSql & " 	  FROM VM_店舗使用食材一覧 WITH(NOLOCK) "
 	xJoinSql = xJoinSql & " 	  WHERE 企業CD = ? "
 	Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)			'企業CD
 	xJoinSql = xJoinSql & " 		AND 開始日 <= ? "
@@ -1263,7 +1264,7 @@ Dim xIdx
 	xJoinSql = xJoinSql & " 		) "
 	xJoinSql = xJoinSql & " 		VM_店舗使用食材一覧 "
 	if apintGyotaiTenpoTransitionFlg = 0 then
-		xJoinSql = xJoinSql & " INNER JOIN MT_店舗選択表示 "
+		xJoinSql = xJoinSql & " INNER JOIN MT_店舗選択表示 WITH(NOLOCK) "
 		xJoinSql = xJoinSql & " ON VM_店舗使用食材一覧.企業CD = MT_店舗選択表示.表示企業CD "
 		xJoinSql = xJoinSql & " AND VM_店舗使用食材一覧.店舗CD = MT_店舗選択表示.表示店舗CD "
 		xJoinSql = xJoinSql & " AND 表示店舗区分 = 0 "
@@ -1325,8 +1326,8 @@ Dim xIdx
 	xJoinSql = xJoinSql & "           企業CD "
 	xJoinSql = xJoinSql & "           , COUNT(店舗CD) AS 店舗数 "
 	xJoinSql = xJoinSql & "         FROM "
-	xJoinSql = xJoinSql & "           M_店舗  "	
-	xJoinSql = xJoinSql & "          INNER JOIN MT_店舗選択表示 "
+	xJoinSql = xJoinSql & "           M_店舗 WITH(NOLOCK) "	
+	xJoinSql = xJoinSql & "          INNER JOIN MT_店舗選択表示 WITH(NOLOCK) "
 	xJoinSql = xJoinSql & "           ON M_店舗.企業CD = MT_店舗選択表示.表示企業CD "
 	xJoinSql = xJoinSql & "           AND M_店舗.店舗CD = MT_店舗選択表示.表示店舗CD  "
 	xJoinSql = xJoinSql & "           AND MT_店舗選択表示.表示店舗区分 = 0  "
