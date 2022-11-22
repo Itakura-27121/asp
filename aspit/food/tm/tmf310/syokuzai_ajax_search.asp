@@ -908,8 +908,8 @@ Dim xCnt
 	end if
 	
 	xSql = xSql & " ORDER BY 企業CD,業態CD,店舗CD "
-    'タイムアウト時間を60に変更
-    xParameterList.CommandTimeout = 60
+    'タイムアウト時間を120に変更
+    xParameterList.CommandTimeout = 120
     apSearchResult = cfMkArraySearchData_Param(xSql,xParameterList,xListCnt, xListTbl,"afGetWkGyotaiTenpoExistsData(syokuzai_ajax_search.asp):", apstrLogName, apblnConst_DebugMode)
 	
 	select case apSearchResult
