@@ -94,24 +94,25 @@ $(function(){
         
         <%'name属性からどの画像ボタンが押下されたかを判断 '%>
         var xName = $(this).attr("name");
+        var $xParentTr = $("#idList_" + $(this).data("idx"));
         switch (xName) {
         case "btnSampleHonbu":               <%'『サンプル(本部)』 '%>
-            asSamplePreview($(this).parent().parent().find("input.layoutCode").val(), false);
+            asSamplePreview($xParentTr.find("input.layoutCode").val(), false);
             break;
         case "btnSampleTenpo":               <%'『サンプル(店舗)』 '%>
-            asSamplePreview($(this).parent().parent().find("input.layoutCode").val(), true);
+            asSamplePreview($xParentTr.find("input.layoutCode").val(), true);
             break;
         case "btnEdit":                 <%'『編集』 '%>
-            asStartEditing($(this).parent().parent().find("input.layoutCode").val(), false);
+            asStartEditing($xParentTr.find("input.layoutCode").val(), false);
             break;
         case "btnCopy":                 <%'『複写』 '%>
-            asStartEditing($(this).parent().parent().find("input.layoutCode").val(), true);
+            asStartEditing($xParentTr.find("input.layoutCode").val(), true);
             break;
         case "btnDelete":               <%'『削除』 '%>
             if (!confirm(MSG_COMF004)) {
                 break;
             }
-            var xLayoutCode = $(this).parent().parent().find("input.layoutCode").val();
+            var xLayoutCode = $xParentTr.find("input.layoutCode").val();
             <%' 削除して一覧表示部の再表示 '%>
             asBackToList(xLayoutCode);
             break;
