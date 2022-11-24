@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*                  : Rev 18.6.20  No.18_019  売上データダウンロード項目追加の件(s-843) by 藤本
 '*	         		: Rev 18.8.1   No.18_034  売上データダウンロード項目追加の件②(s-853) by 松尾み 
 '*                  : Rev 20.6.18  No.119 【売上データダウンロード】FL管理用データの計算式に応援時間と人件費追加させる（s-1051）by 力久
+'*	             	: Rev 22.11.24  V2A9-372 クレジット会社別、金券別の売上データダウンロード機能追加（s-1163） by 中間
 '************************************************************************
 
 '************************************************************************
@@ -655,6 +656,7 @@ function asSet_HiddenToSel_CalcItem( vKomokuIdx , vCalcItemIdx , vIsExistLeftKak
 '*  更新履歴		: Rev 16.8.18  新規作成 by 藤本
 '*                  : Rev 18.6.20  No.18_019  売上データダウンロード項目追加の件(s-843) by 藤本
 '*                  : Rev 18.8.2   No.18_034 売上データダウンロード項目追加の件②(s-853) by 松尾み
+'*	             	: Rev 22.11.24  V2A9-372 クレジット会社別、金券別の売上データダウンロード機能追加（s-1163） by 中間
 '************************************************************************
 %>
 function asjCheckUpdate(vUpdate) {
@@ -839,7 +841,25 @@ var xVal2;
 				return false;
             }
         }
-		
+
+		<%'CD指定の必須チェック・数値チェック・負数チェック%>
+		xVal = $("#txtCdDes_" + xIdx).val();
+		if (xVal === "") {
+			alert("CD指定を入力してください。");
+			$("#txtCdDes_" + xIdx).get()[0].focus();
+			return false;
+		}
+		if ($("#txtCdDes_" + xIdx).length !== 0) {
+			if (!cfValidateIsNumeric2_ById("txtCdDes_" + xIdx, 8, 0)) {
+				return false;
+			}
+			if (xVal < 0) {
+				alert(MSG_ERR003_1);
+				$("#txtCdDes_" + xIdx).get()[0].focus();
+				return false;
+			}
+		}
+
 		<%'ソート順桁数の数値チェック・負数チェック（空白は許可）%>
 		xVal = $("#txtSort_" + xIdx).val();
 		if (xVal != "") {
