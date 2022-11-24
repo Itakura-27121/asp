@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 22.1.7 default.asp -->
+<!-- Rev 22.11.24 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 16.12.15 No.16_059 レシピPJ(調理工程表) 新規作成 by 吉村
 '*              : Rev 22.1.7   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 22.11.24 No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 松尾
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tmfk80/include_default.asp"-->
