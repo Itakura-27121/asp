@@ -3883,14 +3883,19 @@ Function afGetJissekiDataSubQuery(ByVal vTableName, ByVal vAlias, ByVal vKigyoCd
 '*  更新履歴　: Rev 12.1.31 新規作成 by 高木
 '************************************************************************
 Dim xSubQuery
+Dim xSubQueryTrim
 	
-	xSubQuery = cfGetJissekiDataSubQuery(xTableNm, apstrUriagebiF, apstrUriagebiT, Right(Trim(CStr(SESSION("PROCID"))), 1), Session("Wk_ComCd"), SESSION("LOGONID"), 0, vKigyoCd, Request("selTenpo"), "", False)
+	xSubQuery = cfGetJissekiDataSubQuery(vTableName, apstrUriagebiF, apstrUriagebiT, Right(Trim(CStr(SESSION("PROCID"))), 1), Session("Wk_ComCd"), SESSION("LOGONID"), 0, vKigyoCd, Request("selTenpo"), "", False)
 
-	if xSubQuery = vTableName or xSubQuery = "" then
-		afGetJissekiDataSubQuery = vTableName & " " & vAlias
+	'WITH(NOLOCK)を取り除きテーブル名のみにする
+    xSubQueryTrim = Trim(CStr(Replace(xSubQuery, " WITH(NOLOCK) ", "")))
+
+	if xSubQueryTrim = vTableName then
+		afGetJissekiDataSubQuery = xSubQueryTrim & " " & vAlias & " WITH(NOLOCK) "
 	else
 		afGetJissekiDataSubQuery = left(xSubQuery,instrrev(xSubQuery,vTableName)-1) & vAlias
 	end if
+        Call csOutputLogTxt("", "(crw.asp):【xSubQuery】" & xSql, "Debug", "")
 
 End Function
 %>

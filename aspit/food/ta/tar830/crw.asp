@@ -1543,11 +1543,15 @@ End Function
 '************************************************************************
 Function afGetJissekiDataSubQuery(ByVal vTableName,ByVal vAlias)
 	Dim xSubQuery
+    Dim xSubQueryTrim
 	
 	xSubQuery = cfGetJissekiDataSubQuery(vTableName, apstrReqDateFrom, apstrReqDateTo, apintFcKbn, aplngKigyoCd, apstrSvrUserId, 0, apstrSelKigyoCd, apstrTenpoData, "", False)
 
-	if xSubQuery = vTableName or xSubQuery = "" then
-		afGetJissekiDataSubQuery = vTableName & " " & vAlias
+	'WITH(NOLOCK)ÇéÊÇËèúÇ´ÉeÅ[ÉuÉãñºÇÃÇ›Ç…Ç∑ÇÈ
+    xSubQueryTrim = Trim(CStr(Replace(xSubQuery, " WITH(NOLOCK) ", "")))
+
+	if xSubQueryTrim = vTableName then
+		afGetJissekiDataSubQuery = xSubQueryTrim & " " & vAlias & " WITH(NOLOCK) "
 	else
 		afGetJissekiDataSubQuery = left(xSubQuery,instrrev(xSubQuery,vTableName)-1) & vAlias
 	end if
