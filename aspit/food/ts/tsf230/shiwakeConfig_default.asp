@@ -108,7 +108,7 @@ Dim xDBResult
         '成功（データあり）
         apstrMessage = ""
     Case SQL_DATA_NONE
-        '成功（データあり）
+        'データなし
         apstrMessage = Replace(MSG_INF005, "{0}", "小口現金科目")
     Case Else
         'DBエラー
