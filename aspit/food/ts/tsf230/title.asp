@@ -15,7 +15,7 @@ Dim apblnTitle_ButtonFlag   '検索条件表示切替ボタンの有無
 Dim apstrTitle_TableWidth   'タイトルの幅（検索領域+5pxくらい）
     apstrTitle_TableWidth = "655px"
     
-    If xDispMode = "4" Then
+    If xDispMode = "4" And apstrMessage = "" Then
         apblnTitle_ButtonFlag = True
     Else
         apblnTitle_ButtonFlag = False

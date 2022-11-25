@@ -48,7 +48,13 @@ Call csIncludeCommonCssHtmlHeader()
     <div class="forMessage" id="spanJyokenMessage" style="width:900px; text-align:center;"></div>
 </div>
 <div class="divMain">
-<%  Call asCreateShiwakeConfigHtml_Kensaku()%>
+<%
+    If apstrMessage = "" Then
+        Call asCreateShiwakeConfigHtml_Kensaku()
+    Else
+        Call asMake_MessageHtml(apstrMessage)
+    End If
+%>
 </div>
 <div id="divMeisai" style="display:none"></div>
 
