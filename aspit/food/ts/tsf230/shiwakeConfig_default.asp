@@ -34,6 +34,9 @@ Response.Charset = "Shift_JIS"
     '店舗一覧をワークに登録
     Call cfCheckSelectBoxMaster_Param(apintDefault_FcMode, Session("wk_ComCd"), Session("LogonId"), apblnDegugMode)
     
+    '小口現金科目マスタの存在チェック
+    Call afIsExistsKoguchiKamoku()
+    
     Call cfCloseDatabase
     
     'HTMLを作成
@@ -78,4 +81,41 @@ Sub asGetKitenDay()
     Set xParameterList = Nothing
     
 End Sub
+
+
+Function afIsExistsKoguchiKamoku()
+'************************************************************************
+'*  関数名      : Function afIsExistsKoguchiKamoku
+'*  機能概要    : 小口現金科目マスタの存在チェック
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 22.9.22  V2A9-359 仕訳データダウンロード機能の追加（s-1157） by 吉村
+'************************************************************************
+Dim xSql
+Dim xParameterList
+Dim xDBResult
+    
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = "SELECT * FROM [M_小口現金科目] WITH(NOLOCK) WHERE [企業CD] = ?"
+    Call xParameterList.AddNumeric(Session("wk_ComCd"), 8, 0)   '企業CD:Numeric(8, 0)
+    
+    'SQL実行
+    Set xDBResult = cfIsExistData(xSql, xParameterList, "afIsExistsKoguchiKamoku(shiwakeConfig_default.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        '成功（データあり）
+        apstrMessage = ""
+    Case SQL_DATA_NONE
+        '成功（データあり）
+        apstrMessage = Replace(MSG_INF005, "{0}", "小口現金科目")
+    Case Else
+        'DBエラー
+        apstrMessage = MSG_ERR001
+    End Select
+    Set xParameterList = Nothing
+    
+    afIsExistsKoguchiKamoku = True
+End Function
 %>
