@@ -12,6 +12,7 @@ Response.Charset = "Shift_JIS"
 '*            : Rev 19.9.4   No.18_051 売上データ取込設定（売上区分設定）に売上区分「現金」を項目追加(s-893) by 廣瀬
 '*            : Rev 21.6.10  No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '*            : Rev 21.9.8   No.283 値割引明細・支払内訳で設定のない売上区分が表示される(help-7039) by tamura
+'*            : Rev 22.11.25 V2A9-405 レスポンス向上対応 第1フェーズ by 白水
 '************************************************************************
 Dim rptServer
 Dim fName
@@ -1540,6 +1541,7 @@ End Function
 '*  戻り値　　: サブクエリ
 '*  備考　　　:
 '*  更新履歴　: Rev.11.7.13 新規作成 by 田坂
+'*            : Rev 22.11.25 V2A9-405 レスポンス向上対応 第1フェーズ by 白水
 '************************************************************************
 Function afGetJissekiDataSubQuery(ByVal vTableName,ByVal vAlias)
 	Dim xSubQuery
@@ -1548,7 +1550,7 @@ Function afGetJissekiDataSubQuery(ByVal vTableName,ByVal vAlias)
 	xSubQuery = cfGetJissekiDataSubQuery(vTableName, apstrReqDateFrom, apstrReqDateTo, apintFcKbn, aplngKigyoCd, apstrSvrUserId, 0, apstrSelKigyoCd, apstrTenpoData, "", False)
 
 	'WITH(NOLOCK)を取り除きテーブル名のみにする
-    xSubQueryTrim = Trim(CStr(Replace(xSubQuery, " WITH(NOLOCK) ", "")))
+    xSubQueryTrim = Trim(CStr(Replace(xSubQuery, "WITH(NOLOCK)", "")))
 
 	if xSubQueryTrim = vTableName then
 		afGetJissekiDataSubQuery = xSubQueryTrim & " " & vAlias & " WITH(NOLOCK) "

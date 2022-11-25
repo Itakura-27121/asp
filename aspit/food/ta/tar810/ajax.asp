@@ -20,6 +20,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴　: Rev.11.8.1 新規作成 by 田坂
 '*            : Rev 14.10.21 includeファイルの変更  by 末永
 '*			  : Rev 18.8.6 No.18_035  売上カレンダーと売上比較分析の対象曜日に祝日項目の追加(s-831) by 松尾み
+'*            : Rev 22.11.25 V2A9-405 レスポンス向上対応 第1フェーズ by 白水
 '************************************************************************
 '************************************************************************
 ' 定数
@@ -1704,6 +1705,7 @@ End Sub
 '*  戻り値　　: サブクエリ
 '*  備考　　　:
 '*  更新履歴　: Rev.11.8.5 新規作成 by 田坂
+'*            : Rev 22.11.25 V2A9-405 レスポンス向上対応 第1フェーズ by 白水
 '************************************************************************
 Function afGetJissekiDataSubQuery(ByVal vTableName,ByVal vAlias)
 	Dim xSubQuery
@@ -1712,7 +1714,7 @@ Function afGetJissekiDataSubQuery(ByVal vTableName,ByVal vAlias)
 	xSubQuery = cfGetJissekiDataSubQuery(vTableName, apstrReqDateFrom, apstrReqDateTo, apintFcKbn, aplngKigyoCd, apstrSvrUserId, 0, apstrSelKigyoCd, apstrTenpoData, "", False)
 
 	'WITH(NOLOCK)を取り除きテーブル名のみにする
-    xSubQueryTrim = Trim(CStr(Replace(xSubQuery, " WITH(NOLOCK) ", "")))
+    xSubQueryTrim = Trim(CStr(Replace(xSubQuery, "WITH(NOLOCK)", "")))
 
 	if xSubQueryTrim = vTableName then
 		afGetJissekiDataSubQuery = xSubQueryTrim & " " & vAlias & " WITH(NOLOCK) "

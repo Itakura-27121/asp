@@ -36,6 +36,7 @@
 '*              : Rev 21.6.14   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '*              : Rev 22.6.15  V2A9-391 NECモバイル　売上日報差額の件（help-7928） by 鈴木
 '*              : Rev 22.9.27  【保守対応】V2A9-438 【売上日報】アクセス集中エラー(help-8202) by 松尾
+'*              : Rev 22.11.25 V2A9-405 レスポンス向上対応 第1フェーズ by 白水
 '************************************************************************
 'hidPhase = 0：検索実行
 'hidPhase = 1：プレビュー
@@ -3881,6 +3882,7 @@ Function afGetJissekiDataSubQuery(ByVal vTableName, ByVal vAlias, ByVal vKigyoCd
 '*  戻り値　　: サブクエリ
 '*  備考　　　:
 '*  更新履歴　: Rev 12.1.31 新規作成 by 高木
+'*            : Rev 22.11.25 V2A9-405 レスポンス向上対応 第1フェーズ by 白水
 '************************************************************************
 Dim xSubQuery
 Dim xSubQueryTrim
@@ -3888,14 +3890,13 @@ Dim xSubQueryTrim
 	xSubQuery = cfGetJissekiDataSubQuery(vTableName, apstrUriagebiF, apstrUriagebiT, Right(Trim(CStr(SESSION("PROCID"))), 1), Session("Wk_ComCd"), SESSION("LOGONID"), 0, vKigyoCd, Request("selTenpo"), "", False)
 
 	'WITH(NOLOCK)を取り除きテーブル名のみにする
-    xSubQueryTrim = Trim(CStr(Replace(xSubQuery, " WITH(NOLOCK) ", "")))
+    xSubQueryTrim = Trim(CStr(Replace(xSubQuery, "WITH(NOLOCK)", "")))
 
 	if xSubQueryTrim = vTableName then
 		afGetJissekiDataSubQuery = xSubQueryTrim & " " & vAlias & " WITH(NOLOCK) "
 	else
 		afGetJissekiDataSubQuery = left(xSubQuery,instrrev(xSubQuery,vTableName)-1) & vAlias
 	end if
-        Call csOutputLogTxt("", "(crw.asp):【xSubQuery】" & xSql, "Debug", "")
 
 End Function
 %>
