@@ -522,7 +522,7 @@ function asOnChangeDataSource() {
     //ê›íËçÄñ⁄
     $("#tdShiwakeConfigLayer2Edit_SettingItem .setting-item").hide();
     if (xDataSource === 1) {
-        $("#selShiwakeConfigLayer2Edit_SettingItem0").show();
+        $("#selShiwakeConfigLayer2Edit_SettingItem" + (xMeisaiKubun + 7)).show();
     } else {
         $("#selShiwakeConfigLayer2Edit_SettingItem" + xMeisaiKubun).show();
     }
@@ -601,7 +601,7 @@ function onClickShiwakeConfig_MeisaiSave() {
             xSettingItem = 0;
         } else {
             if ((xMeisaiKubun === 3 || xMeisaiKubun === 4 || xMeisaiKubun === 5) && xDataSource === 1) {
-                $obj = $("#selShiwakeConfigLayer2Edit_SettingItem0");
+                $obj = $("#selShiwakeConfigLayer2Edit_SettingItem" + (xMeisaiKubun + 7));
             } else {
                 $obj = $("#selShiwakeConfigLayer2Edit_SettingItem" + xMeisaiKubun);
             }

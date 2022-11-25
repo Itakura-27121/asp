@@ -53,9 +53,11 @@ Dim apstrResultMessage
     'agblnDebugMode  = True
     aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
     apstrResultMessage = ""
-    Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer2Copy.asp):apintMethod=" & apintMethod, "Debug", agstrLogName)
-    Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer2Copy.asp):aplngKigyoCode=" & aplngKigyoCode, "Debug", agstrLogName)
-    Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer2Copy.asp):aplngTenpoCode=" & aplngTenpoCode, "Debug", agstrLogName)
+    If agblnDebugMode Then
+        Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer2Copy.asp):apintMethod=" & apintMethod, "Debug", agstrLogName)
+        Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer2Copy.asp):aplngKigyoCode=" & aplngKigyoCode, "Debug", agstrLogName)
+        Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer2Copy.asp):aplngTenpoCode=" & aplngTenpoCode, "Debug", agstrLogName)
+    End If
     
     '--------------------------------------------------
     ' ÉÅÉCÉìèàóù
