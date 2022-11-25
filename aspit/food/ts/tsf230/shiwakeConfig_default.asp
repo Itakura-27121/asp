@@ -16,7 +16,7 @@ Response.Charset = "Shift_JIS"
 '************************************************************************
     apintSubTitleNo = 2
     apintDefault_FcMode = CInt(Right(Session("PROCID") ,1))
-    apintTenpoKbn = G_CON_TENPO_KBN_TENPO
+    apintTenpoKbn = G_CON_TENPO_KBN_TENPO_HAISOU
     'apblnDegugMode = True
     
     'DBê⁄ë±

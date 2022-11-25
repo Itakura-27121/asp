@@ -568,17 +568,17 @@ Dim xIdx
         xSql = xSql & " AND [M_売上区分].[売上区分CD] = [M_会計連携売上小口現金仕訳設定明細].[設定項目CD]"
         xSql = xSql & "), ISNULL((SELECT [支払項目名] FROM [M_売上区分2] WITH(NOLOCK)"
         xSql = xSql & " WHERE [M_売上区分2].[企業CD] = [M_会計連携売上小口現金仕訳設定明細].[企業CD]"
-        xSql = xSql & " AND [M_売上区分2].[店舗CD] = 0"
+        xSql = xSql & " AND [M_売上区分2].[店舗CD] = [M_会計連携売上小口現金仕訳設定明細].[店舗CD]"
         xSql = xSql & " AND [M_売上区分2].[売上区分CD] = [M_会計連携売上小口現金仕訳設定明細].[設定項目CD]"
         xSql = xSql & "), ISNULL((SELECT [支払項目名] FROM [M_売上区分] WITH(NOLOCK)"
         xSql = xSql & " WHERE [M_売上区分].[企業CD] = [M_会計連携売上小口現金仕訳設定明細].[企業CD]"
-        xSql = xSql & " AND [M_売上区分].[店舗CD] = [M_会計連携売上小口現金仕訳設定明細].[店舗CD]"
+        xSql = xSql & " AND [M_売上区分].[店舗CD] = 0"
         xSql = xSql & " AND [M_売上区分].[売上区分CD] = [M_会計連携売上小口現金仕訳設定明細].[設定項目CD]"
-        xSql = xSql & "), (SELECT [支払項目名] FROM [M_売上区分2] WITH(NOLOCK)"
+        xSql = xSql & "), ISNULL((SELECT [支払項目名] FROM [M_売上区分2] WITH(NOLOCK)"
         xSql = xSql & " WHERE [M_売上区分2].[企業CD] = [M_会計連携売上小口現金仕訳設定明細].[企業CD]"
         xSql = xSql & " AND [M_売上区分2].[店舗CD] = 0"
         xSql = xSql & " AND [M_売上区分2].[売上区分CD] = [M_会計連携売上小口現金仕訳設定明細].[設定項目CD]"
-        xSql = xSql & "))))"
+        xSql = xSql & "), ''))))"
         xSql = xSql & " END AS 設定項目名"              '2
         xSql = xSql & ",[借方_科目CD]"                  '3
         xSql = xSql & ",[借方_補助科目]"                '4
@@ -1395,7 +1395,8 @@ Sub asCreateHtml_DescriptionContent()
                 現金、クレジット、掛売、その他の支払種別：現金、掛売、その他…売上区分マスタの売上区分が現金、クレジット、掛売、その他の登録内容<br>
                 金券、クーポン釣有、クーポン釣無の支払種別…金券、クーポン釣有無の取得先の選択内容により表示内容変わります<br>
                 小口現金科目…小口現金科目マスタの登録内容<br>
-                現金過不足…現金過不足（売上日報の過不足）
+                現金過不足…現金過不足（売上日報の過不足）<br>
+                過不足の金額が不足(マイナス)の場合、借方と貸方の科目が入れ替わります
             </td>
         </tr>
     </tbody>
