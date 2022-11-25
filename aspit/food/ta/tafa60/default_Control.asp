@@ -441,13 +441,7 @@ Dim xParameterList
     xStr = xStr & ",[M_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ詳細].[計算入力値6] "
 
     xStr = xStr & ",[M_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ詳細].[CD指定] "
-
-	xStr = xStr & ", CASE [対象View項目名]"
-	xStr = xStr & " WHEN 'クレジット会社CD指定_件数' THEN 1"
-	xStr = xStr & " WHEN 'クレジット会社CD指定_金額' THEN 2"
-	xStr = xStr & " WHEN 'チケットCD指定_件数' THEN 3"
-	xStr = xStr & " WHEN 'チケットCD指定_金額' THEN 4"
-	xStr = xStr & " ELSE 0 END"
+    xStr = xStr & ",[M_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ詳細].[CD指定区分] "
 
 	xStr = xStr & " FROM [M_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ詳細]"
 	
