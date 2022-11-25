@@ -48,9 +48,11 @@ Dim aplngResultCode
     agstrLogName        = SESSION("PROCID")
     'agblnDebugMode      = True
     aplngResultCode     = G_CON_RESULT_CODE_SUCCESSFUL
-    Call csOutputLogTxt(err.number, "(shiwakeConfig_loadMeisai.asp):apintDisplayCount=" & apintDisplayCount, "Debug", agstrLogName)
-    Call csOutputLogTxt(err.number, "(shiwakeConfig_loadMeisai.asp):apstrTenpoList=" & apstrTenpoList, "Debug", agstrLogName)
-    Call csOutputLogTxt(err.number, "(shiwakeConfig_loadMeisai.asp):apintExistsFilter=" & apintExistsFilter, "Debug", agstrLogName)
+    If agblnDebugMode Then
+        Call csOutputLogTxt(err.number, "(shiwakeConfig_loadMeisai.asp):apintDisplayCount=" & apintDisplayCount, "Debug", agstrLogName)
+        Call csOutputLogTxt(err.number, "(shiwakeConfig_loadMeisai.asp):apstrTenpoList=" & apstrTenpoList, "Debug", agstrLogName)
+        Call csOutputLogTxt(err.number, "(shiwakeConfig_loadMeisai.asp):apintExistsFilter=" & apintExistsFilter, "Debug", agstrLogName)
+    End If
     
     '--------------------------------------------------
     ' ÉÅÉCÉìèàóù
