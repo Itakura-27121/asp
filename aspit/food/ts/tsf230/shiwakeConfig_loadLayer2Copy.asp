@@ -321,7 +321,7 @@ Dim xIdx
     xSql = xSql & ",TMP_ìXï‹.ìXï‹CD"
     xSql = xSql & ",TMP_ìXï‹.ìXï‹ñºèÃ"
     xSql = xSql & " FROM ("
-    xSql = xSql & cfGetSelectedTenpoSubQuery_Param(0, Session("wk_ComCd"), Session("LogonId"), 0, apstrKitenDay, "0", "0", xParameterList)
+    xSql = xSql & cfGetSelectedTenpoSubQuery_Param(0, Session("wk_ComCd"), Session("LogonId"), G_CON_TENPO_KBN_TENPO_HAISOU, apstrKitenDay, "0", "0", xParameterList)
     xSql = xSql & ") AS TMP_ìXï‹"
     xSql = xSql & ") AS TMP"
     xSql = xSql & " WHERE NOT EXISTS "
