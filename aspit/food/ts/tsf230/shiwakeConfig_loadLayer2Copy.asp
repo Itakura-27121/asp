@@ -237,11 +237,29 @@ Dim xDBResult
     xSql = xSql & ",[貸方_税区分名称]"
     xSql = xSql & ",[ユーザID]"
     xSql = xSql & ",[更新日付]"
-    xSql = xSql & " FROM [M_会計連携売上小口現金仕訳設定明細]"
+    xSql = xSql & " FROM [M_会計連携売上小口現金仕訳設定明細] AS 明細"
     xSql = xSql & " WHERE [企業CD] = ?"
     xSql = xSql & " AND [店舗CD] = ?"
     Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
     Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
+    xSql = xSql & " AND ("
+    xSql = xSql & "(([明細区分] IN (1, 2, 6, 7) OR ([明細区分] IN (3, 4, 5) AND [金券クーポン釣有無の取得先] = 0))"
+    xSql = xSql & " AND "
+    xSql = xSql & "(EXISTS (SELECT * FROM [M_売上区分] WITH(NOLOCK) WHERE [M_売上区分].[企業CD] = 明細.[企業CD] AND [M_売上区分].[店舗CD] IN (0, ?) AND [M_売上区分].[売上区分CD] = 明細.[設定項目CD])"
+    Call xParameterList.AddNumeric(aplngCopyToCode, 4, 0)
+    xSql = xSql & " OR EXISTS (SELECT * FROM [M_売上区分2] WITH(NOLOCK) WHERE [M_売上区分2].[企業CD] = 明細.[企業CD] AND [M_売上区分2].[店舗CD] IN (0, ?) AND [M_売上区分2].[売上区分CD] = 明細.[設定項目CD])"
+    Call xParameterList.AddNumeric(aplngCopyToCode, 4, 0)
+    xSql = xSql & ")"
+    xSql = xSql & ")"
+    xSql = xSql & " OR "
+    xSql = xSql & "([明細区分] IN (3, 4, 5) AND [金券クーポン釣有無の取得先] = 1"
+    xSql = xSql & " AND EXISTS (SELECT * FROM [M_売上ﾁｹｯﾄ] WITH(NOLOCK) WHERE [M_売上ﾁｹｯﾄ].[企業CD] = 明細.[企業CD] AND [M_売上ﾁｹｯﾄ].[ﾁｹｯﾄCD] = 明細.[設定項目CD])"
+    xSql = xSql & ")"
+    xSql = xSql & " OR "
+    xSql = xSql & "([明細区分] = 8 AND EXISTS (SELECT * FROM [M_小口現金科目] WITH(NOLOCK) WHERE [M_小口現金科目].[企業CD] = 明細.[企業CD] AND [M_小口現金科目].[科目CD] = 明細.[設定項目CD]))"
+    xSql = xSql & " OR "
+    xSql = xSql & "[明細区分] = 9"
+    xSql = xSql & ")"
     'SQL実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsert(shiwakeConfig_loadLayer2Copy.asp)")
     Select Case xDBResult.Code
