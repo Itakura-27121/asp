@@ -908,8 +908,8 @@ Dim xCnt
 	end if
 	
 	xSql = xSql & " ORDER BY 企業CD,業態CD,店舗CD "
-    'タイムアウト時間を120に変更
-    xParameterList.CommandTimeout = 120
+    'タイムアウト時間を60に変更
+    xParameterList.CommandTimeout = 60
     apSearchResult = cfMkArraySearchData_Param(xSql,xParameterList,xListCnt, xListTbl,"afGetWkGyotaiTenpoExistsData(syokuzai_ajax_search.asp):", apstrLogName, apblnConst_DebugMode)
 	
 	select case apSearchResult
@@ -1175,8 +1175,8 @@ Dim xIdx
 	xJoinSql = xJoinSql & " 		  , VM_店舗使用食材一覧.仕入先CD "
 	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.規格  "
 	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.取扱終了日  "
-	xJoinSql = xJoinSql & " 	  FROM VM_店舗使用食材一覧 WITH(NOLOCK) "
-	xJoinSql = xJoinSql & "  INNER LOOP JOIN M_企業仕入先 WITH(NOLOCK) "
+	xJoinSql = xJoinSql & " 	  FROM VM_店舗使用食材一覧_2018 VM_店舗使用食材一覧 WITH(NOLOCK) "
+	xJoinSql = xJoinSql & "  INNER JOIN M_企業仕入先 WITH(NOLOCK) "
 	xJoinSql = xJoinSql & "     ON      VM_店舗使用食材一覧.企業CD = M_企業仕入先.企業CD"
 	xJoinSql = xJoinSql & "    AND      VM_店舗使用食材一覧.仕入先CD = M_企業仕入先.仕入先CD"
 	xJoinSql = xJoinSql & " 	  WHERE VM_店舗使用食材一覧.企業CD = ? "
@@ -1198,7 +1198,7 @@ Dim xIdx
 	xJoinSql = xJoinSql & " 		  , 0 AS 仕入先CD	 "
 	xJoinSql = xJoinSql & " 	      , ISNULL(VM_店舗使用食材一覧.規格,'') AS 規格  "
 	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.半製品取扱終了日 AS 取扱終了日 "
-	xJoinSql = xJoinSql & " 	  FROM VM_店舗使用食材一覧 WITH(NOLOCK) "
+	xJoinSql = xJoinSql & " 	  FROM VM_店舗使用食材一覧_2018 VM_店舗使用食材一覧 WITH(NOLOCK) "
 	xJoinSql = xJoinSql & " 	  WHERE 企業CD = ? "
 	Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)			'企業CD
 	xJoinSql = xJoinSql & " 		AND 開始日 <= ? "
@@ -1228,7 +1228,7 @@ Dim xIdx
 	xJoinSql = xJoinSql & " 		  , 0 AS 仕入先CD "
 	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.規格  "
 	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.取扱終了日 "
-	xJoinSql = xJoinSql & " 	  FROM VM_店舗使用食材一覧 WITH(NOLOCK) "
+	xJoinSql = xJoinSql & " 	  FROM VM_店舗使用食材一覧_2018 VM_店舗使用食材一覧 WITH(NOLOCK) "
 	xJoinSql = xJoinSql & "  INNER JOIN M_企業仕入先 WITH(NOLOCK) "
 	xJoinSql = xJoinSql & "     ON      VM_店舗使用食材一覧.企業CD   = M_企業仕入先.企業CD"
 	xJoinSql = xJoinSql & "    AND      VM_店舗使用食材一覧.仕入先CD = M_企業仕入先.仕入先CD"
@@ -1253,7 +1253,7 @@ Dim xIdx
 	xJoinSql = xJoinSql & " 		  , 0 AS 仕入先CD "
 	xJoinSql = xJoinSql & " 	      , ISNULL(VM_店舗使用食材一覧.規格 ,'') AS 規格 "
 	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.半製品取扱終了日 AS 取扱終了日 "
-	xJoinSql = xJoinSql & " 	  FROM VM_店舗使用食材一覧 WITH(NOLOCK) "
+	xJoinSql = xJoinSql & " 	  FROM VM_店舗使用食材一覧_2018 VM_店舗使用食材一覧  WITH(NOLOCK) "
 	xJoinSql = xJoinSql & " 	  WHERE 企業CD = ? "
 	Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)			'企業CD
 	xJoinSql = xJoinSql & " 		AND 開始日 <= ? "
