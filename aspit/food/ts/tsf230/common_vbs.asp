@@ -14,7 +14,7 @@ Response.Charset = "Shift_JIS"
 '************************************************************************
 '¡’è”éŒ¾
 Const P_CON_LOG_NAME = "tsf230"
-Const P_CON_CSS_PATH = "../tsf230/tsf230.css?Rev=22.9.22a"
+Const P_CON_CSS_PATH = "../tsf230/tsf230.css?Rev=22.9.22b"
 Const P_CON_AJAX_TIMEOUT = 10000
 Const P_CON_MAX_COUNT_DEFAULT = 10 '’èŠúo—ÍÀs—š—ğÅ‘å•\¦Œ”
 

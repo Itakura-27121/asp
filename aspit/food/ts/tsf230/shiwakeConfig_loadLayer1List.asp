@@ -596,7 +596,7 @@ Dim xIdx
                 <%'2:金券クーポン釣有無の取得先、3:設定項目CD %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(3, xIdx)) %>
             </td>
-            <td class="cell_field cell_left">
+            <td class="cell_field cell_left<%= cfIIf(IsNull(apMeisaiDBResult.RecordTbl(4, xIdx)), " cell_gray", "")%>">
                 <%'0&2&3:主キー項目、4:設定項目名称 %>
                 <span class="forLinkText" onclick="asLoadLayerEdit(<% cwStr(apMeisaiDBResult.RecordTbl(0, xIdx)) %>,<% cwStr(apMeisaiDBResult.RecordTbl(2, xIdx)) %>,<% cwStr(apMeisaiDBResult.RecordTbl(3, xIdx)) %>)">
                 <% cwStr(apMeisaiDBResult.RecordTbl(4, xIdx)) %>

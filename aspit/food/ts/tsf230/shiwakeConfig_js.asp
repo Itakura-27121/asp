@@ -842,6 +842,7 @@ function onClickShiwakeConfig_CopySave() {
                 return;
             }
             if (status == "success") {
+                requireConfirm2 = false;
                 if ($("#hidShiwakeConfigLayer2Copy_ResultCode").val() == <%=G_CON_RESULT_CODE_SUCCESSFUL%> && $("#hidShiwakeConfigLayer2Copy_Method").val() == P_CON_METHOD_INSERT) {
                     asReDisplay_MeisaiSearch();
                 } else {

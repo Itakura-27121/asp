@@ -166,6 +166,10 @@ td.cell_button {
 	white-space: nowrap;
 }
 
+#tblShiwakeConfigLayer1ListMeisai td.cell_field.cell_gray {
+	background:linear-gradient(to bottom, #C0C0C0, #999999);
+}
+
 #divShiwakeConfigLayer1ListAddRowButton {
 	margin: 10px 15px;
 	text-align: left;
