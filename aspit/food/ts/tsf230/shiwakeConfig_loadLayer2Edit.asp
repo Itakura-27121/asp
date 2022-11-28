@@ -105,7 +105,7 @@ Dim apKoguchiGenkinDBResult 'è¨å˚åªã‡â»ñ⁄
         apstrCreditTaxKubunName  = apRequestDataMap.GetStr("strCreditTaxKubunName")
     End If
     agstrLogName    = SESSION("PROCID")
-    agblnDebugMode  = True
+    'agblnDebugMode  = True
     aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
     apstrResultMessage = ""
     If agblnDebugMode Then
