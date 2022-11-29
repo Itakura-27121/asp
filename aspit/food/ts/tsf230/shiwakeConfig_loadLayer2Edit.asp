@@ -668,7 +668,8 @@ Dim xIdx
         xSql = xSql & "SELECT * FROM [M_会計連携売上小口現金仕訳設定明細] WITH(NOLOCK)"
         xSql = xSql & " WHERE [企業CD] = ?"
         xSql = xSql & " AND [店舗CD] = ?"
-        xSql = xSql & " AND [明細区分] = 9"
+        xSql = xSql & " AND [明細区分] IN (1, 9)"
+        xSql = xSql & " AND [明細区分] = TMP.値"
         xSql = xSql & ")"
         Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
         Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
