@@ -736,6 +736,8 @@ Const P_CON_SQL_PHASE_SYOKI  = 2			'初期画面用
 	else
 		apSearchResult = cfMkSearchTbl_Param(xSql,xParameterList,apintPageHoukou, apintHyojiKensu,aplngRecNum, xListCnt, xListTbl,"afGetSyokuzaiData(syokuzai_ajax_search.asp):Action2", apstrLogName, apblnConst_DebugMode)
 	end if
+	'タイムアウト時間を60に変更
+    xParameterList.CommandTimeout = 60
 	select case apSearchResult
 	case SQL_NG
 		Response.write("err")
@@ -908,8 +910,7 @@ Dim xCnt
 	end if
 	
 	xSql = xSql & " ORDER BY 企業CD,業態CD,店舗CD "
-    'タイムアウト時間を60に変更
-    xParameterList.CommandTimeout = 60
+
     apSearchResult = cfMkArraySearchData_Param(xSql,xParameterList,xListCnt, xListTbl,"afGetWkGyotaiTenpoExistsData(syokuzai_ajax_search.asp):", apstrLogName, apblnConst_DebugMode)
 	
 	select case apSearchResult
