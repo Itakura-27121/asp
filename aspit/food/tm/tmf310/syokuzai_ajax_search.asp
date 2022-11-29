@@ -20,7 +20,7 @@
 '*              : Rev 14.10.17 ﾒﾆｭｰで食材追加時、企業食材であればM_企業仕入先を考慮する by 西野
 '*              : Rev 15.5.7   複数店舗指定での食材指定変更食材検索部の不具合修正 by tamura
 '*              : Rev 22.2.2   No.262 廃棄入力、レシピメニューマスタ画面で不使用食材・半製品を非表示にしたい（s-1123） by 鈴木
-'*              : Rev 22.11.21 【保守対応】【タイムアウトエラー】食材指定変更 暫定対応  help-8633 by 西野
+'*              : Rev 22.11.21 V2A9-457【保守対応】【タイムアウトエラー】食材指定変更 暫定対応  help-8633 by 西野
 '************************************************************************
 	Dim apstrLogName			'ログ出力用名称
 	Dim apintDefault_ShoriMode
@@ -736,6 +736,8 @@ Const P_CON_SQL_PHASE_SYOKI  = 2			'初期画面用
 	else
 		apSearchResult = cfMkSearchTbl_Param(xSql,xParameterList,apintPageHoukou, apintHyojiKensu,aplngRecNum, xListCnt, xListTbl,"afGetSyokuzaiData(syokuzai_ajax_search.asp):Action2", apstrLogName, apblnConst_DebugMode)
 	end if
+	'タイムアウト時間を60に変更
+    xParameterList.CommandTimeout = 60
 	select case apSearchResult
 	case SQL_NG
 		Response.write("err")
@@ -908,8 +910,7 @@ Dim xCnt
 	end if
 	
 	xSql = xSql & " ORDER BY 企業CD,業態CD,店舗CD "
-    'タイムアウト時間を60に変更
-    xParameterList.CommandTimeout = 60
+
     apSearchResult = cfMkArraySearchData_Param(xSql,xParameterList,xListCnt, xListTbl,"afGetWkGyotaiTenpoExistsData(syokuzai_ajax_search.asp):", apstrLogName, apblnConst_DebugMode)
 	
 	select case apSearchResult
