@@ -439,6 +439,9 @@ function asLoadLayerEdit(vMeisaiKubun, vDataSource, vSettingItem) {
                     //ê›íËï“èWÉåÉCÉÑï\é¶
                     if (xMethod === P_CON_METHOD_CREATE) {
                         asOnChangeMeisaiKubun();
+                    } else {
+                        asOnChangeDebitTaxKubun();
+                        asOnChangeCreditTaxKubun();
                     }
                     cfOpenPopupAtLevel("divShiwakeConfigLayerEdit", 2);
                     $("#divShiwakeConfigLayerEdit input, #divShiwakeConfigLayerEdit select").change(function() {
