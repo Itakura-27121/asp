@@ -701,7 +701,7 @@ Dim xIdx
             xSql = xSql & " [”„ã‹æ•ªCD]"
             xSql = xSql & " FROM [M_”„ã‹æ•ª] WITH(NOLOCK)"
             xSql = xSql & " WHERE [Šé‹ÆCD] = ?"
-            xSql = xSql & " AND [“X•ÜCD] IN (0, ?)"
+            xSql = xSql & " AND [“X•ÜCD] = ?"
             xSql = xSql & " AND [”„ã‹æ•ª] = ?"
             Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
             Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
@@ -711,11 +711,33 @@ Dim xIdx
             xSql = xSql & " [”„ã‹æ•ªCD]"
             xSql = xSql & " FROM [M_”„ã‹æ•ª2] WITH(NOLOCK)"
             xSql = xSql & " WHERE [Šé‹ÆCD] = ?"
-            xSql = xSql & " AND [“X•ÜCD] IN (0, ?)"
+            xSql = xSql & " AND [“X•ÜCD] = ?"
             xSql = xSql & " AND [”„ã‹æ•ª] = ?"
             Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
             Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
             Call xParameterList.AddNumeric(xIdx, 1, 0)
+            xSql = xSql & " UNION"
+            xSql = xSql & " SELECT"
+            xSql = xSql & " [”„ã‹æ•ªCD]"
+            xSql = xSql & " FROM [M_”„ã‹æ•ª] WITH(NOLOCK)"
+            xSql = xSql & " WHERE [Šé‹ÆCD] = ?"
+            xSql = xSql & " AND [“X•ÜCD] = 0"
+            xSql = xSql & " AND [”„ã‹æ•ª] = ?"
+            xSql = xSql & " AND NOT EXISTS (SELECT * FROM [M_”„ã‹æ•ª] AS TMP WHERE TMP.[Šé‹ÆCD] = [M_”„ã‹æ•ª].[Šé‹ÆCD] AND TMP.[“X•ÜCD] = ?)"
+            Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
+            Call xParameterList.AddNumeric(xIdx, 1, 0)
+            Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
+            xSql = xSql & " UNION"
+            xSql = xSql & " SELECT"
+            xSql = xSql & " [”„ã‹æ•ªCD]"
+            xSql = xSql & " FROM [M_”„ã‹æ•ª2] WITH(NOLOCK)"
+            xSql = xSql & " WHERE [Šé‹ÆCD] = ?"
+            xSql = xSql & " AND [“X•ÜCD] = 0"
+            xSql = xSql & " AND [”„ã‹æ•ª] = ?"
+            xSql = xSql & " AND NOT EXISTS (SELECT * FROM [M_”„ã‹æ•ª2] AS TMP WHERE TMP.[Šé‹ÆCD] = [M_”„ã‹æ•ª2].[Šé‹ÆCD] AND TMP.[“X•ÜCD] = ?)"
+            Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
+            Call xParameterList.AddNumeric(xIdx, 1, 0)
+            Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
             xSql = xSql & ") AS TMP"
             xSql = xSql & " LEFT JOIN [M_”„ã‹æ•ª] AS ”„ã‹æ•ª1 WITH(NOLOCK)"
             xSql = xSql & " ON ”„ã‹æ•ª1.[Šé‹ÆCD] = ?"
