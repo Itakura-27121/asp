@@ -606,7 +606,7 @@ Dim xIdx
                 <%'5:ŽØ•û_‰È–ÚCD %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(5, xIdx)) %>
             </td>
-            <td class="cell_field cell_left">
+            <td class="cell_field cell_left<%= cfIIf(IsNull(apMeisaiDBResult.RecordTbl(6, xIdx)), " cell_gray", "")%>">
                 <%'6:ŽØ•û_‰È–Ú–¼Ì %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(6, xIdx)) %>
             </td>
@@ -626,7 +626,7 @@ Dim xIdx
                 <%'12:ŽØ•û_‰Û‹æ %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(12, xIdx)) %>
             </td>
-            <td class="cell_field cell_left">
+            <td class="cell_field cell_left<%= cfIIf(IsNull(apMeisaiDBResult.RecordTbl(13, xIdx)), " cell_gray", "")%>">
                 <%'13:ŽØ•û_‰Û‹æ–¼Ì %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(13, xIdx)) %>
             </td>
@@ -642,7 +642,7 @@ Dim xIdx
                 <%'17:‘Ý•û_‰È–ÚCD %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(17, xIdx)) %>
             </td>
-            <td class="cell_field cell_left">
+            <td class="cell_field cell_left<%= cfIIf(IsNull(apMeisaiDBResult.RecordTbl(18, xIdx)), " cell_gray", "")%>">
                 <%'18:‘Ý•û_‰È–Ú–¼Ì %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(18, xIdx)) %>
             </td>
@@ -662,7 +662,7 @@ Dim xIdx
                 <%'24:‘Ý•û_‰Û‹æ %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(24, xIdx)) %>
             </td>
-            <td class="cell_field cell_left">
+            <td class="cell_field cell_left<%= cfIIf(IsNull(apMeisaiDBResult.RecordTbl(25, xIdx)), " cell_gray", "")%>">
                 <%'25:‘Ý•û_‰Û‹æ–¼Ì %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(25, xIdx)) %>
             </td>
