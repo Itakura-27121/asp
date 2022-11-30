@@ -506,14 +506,12 @@ function asOnChangeMeisaiKubun() {
     $("#selShiwakeConfigLayer2Edit_DebitKaku").prop("disabled", xMeisaiKubun !== 8);
     //借方 税区分
     $("#selShiwakeConfigLayer2Edit_DebitTaxKubun").prop("disabled", xMeisaiKubun !== 8);
-    //借方 税区分名称
-    $("#txtShiwakeConfigLayer2Edit_DebitTaxKubunName").prop("disabled", xMeisaiKubun !== 8);
+    asOnChangeDebitTaxKubun();
     //貸方 課区
     $("#selShiwakeConfigLayer2Edit_CreditKaku").prop("disabled", xMeisaiKubun !== 8);
     //貸方 税区分
     $("#selShiwakeConfigLayer2Edit_CreditTaxKubun").prop("disabled", xMeisaiKubun !== 8);
-    //貸方 税区分名称
-    $("#txtShiwakeConfigLayer2Edit_CreditTaxKubunName").prop("disabled", xMeisaiKubun !== 8);
+    asOnChangeCreditTaxKubun();
 }
 
 /**
@@ -566,9 +564,12 @@ function asOnChangeCreditSubKamoku() {
  * 設定編集レイヤ(明細)の「借方 税区分」変更時の処理
  */
 function asOnChangeDebitTaxKubun() {
+    var xMeisaiKubun = $("#selShiwakeConfigLayer2Edit_MeisaiKubun").val() - 0;
+    var $taxKubun = $("#selShiwakeConfigLayer2Edit_DebitTaxKubun");
     var $taxKubunName = $("#txtShiwakeConfigLayer2Edit_DebitTaxKubunName");
+    $taxKubunName.prop("disabled", xMeisaiKubun !== 8 || $taxKubun.val() === "0");
     if ($taxKubunName.val() == "" || $taxKubunName.val() == $taxKubunName.data("name")) {
-        var xName = $("#selShiwakeConfigLayer2Edit_DebitTaxKubun > option:selected").data("name");
+        var xName = $taxKubun.find("option:selected").data("name");
         $taxKubunName.val(xName);
         $taxKubunName.data("name", xName);
     }
@@ -578,9 +579,12 @@ function asOnChangeDebitTaxKubun() {
  * 設定編集レイヤ(明細)の「貸方 税区分」変更時の処理
  */
 function asOnChangeCreditTaxKubun() {
+    var xMeisaiKubun = $("#selShiwakeConfigLayer2Edit_MeisaiKubun").val() - 0;
+    var $taxKubun = $("#selShiwakeConfigLayer2Edit_CreditTaxKubun");
     var $taxKubunName = $("#txtShiwakeConfigLayer2Edit_CreditTaxKubunName");
+    $taxKubunName.prop("disabled", xMeisaiKubun !== 8 || $taxKubun.val() === "0");
     if ($taxKubunName.val() == "" || $taxKubunName.val() == $taxKubunName.data("name")) {
-        var xName = $("#selShiwakeConfigLayer2Edit_CreditTaxKubun > option:selected").data("name");
+        var xName = $taxKubun.find("option:selected").data("name");
         $taxKubunName.val(xName);
         $taxKubunName.data("name", xName);
     }
@@ -652,14 +656,18 @@ function onClickShiwakeConfig_MeisaiSave() {
     if (xMeisaiKubun === 8) {
         xDebitKaku = $("#selShiwakeConfigLayer2Edit_DebitKaku").val() - 0;
         xDebitTaxKubun = $("#selShiwakeConfigLayer2Edit_DebitTaxKubun").val() - 0;
-        //税区分名称：禁則チェック、カンマチェック、全角10文字チェック
-        $obj = $("#txtShiwakeConfigLayer2Edit_DebitTaxKubunName");
-        cfValidateSQL_jQueryObj($obj);
-        cfValidateComma_jQueryObj($obj);
-        if (!cfValidateZenkakuLength_jQueryObj($obj, 20, "税区分名称")) {
-            return;
+        if (xDebitTaxKubun === 0) {
+            xDebitTaxKubunName = "";
+        } else {
+            //税区分名称：禁則チェック、カンマチェック、全角10文字チェック
+            $obj = $("#txtShiwakeConfigLayer2Edit_DebitTaxKubunName");
+            cfValidateSQL_jQueryObj($obj);
+            cfValidateComma_jQueryObj($obj);
+            if (!cfValidateZenkakuLength_jQueryObj($obj, 20, "税区分名称")) {
+                return;
+            }
+            xDebitTaxKubunName = $obj.val();
         }
-        xDebitTaxKubunName = $obj.val();
     } else {
         xDebitKaku = 0;
         xDebitTaxKubun = 0;
@@ -685,14 +693,18 @@ function onClickShiwakeConfig_MeisaiSave() {
     if (xMeisaiKubun === 8) {
         xCreditKaku = $("#selShiwakeConfigLayer2Edit_CreditKaku").val() - 0;
         xCreditTaxKubun = $("#selShiwakeConfigLayer2Edit_CreditTaxKubun").val() - 0;
-        //税区分名称：禁則チェック、カンマチェック、全角10文字チェック
-        $obj = $("#txtShiwakeConfigLayer2Edit_CreditTaxKubunName");
-        cfValidateSQL_jQueryObj($obj);
-        cfValidateComma_jQueryObj($obj);
-        if (!cfValidateZenkakuLength_jQueryObj($obj, 20, "税区分名称")) {
-            return;
+        if (xCreditTaxKubun === 0) {
+            xCreditTaxKubunName = "";
+        } else {
+            //税区分名称：禁則チェック、カンマチェック、全角10文字チェック
+            $obj = $("#txtShiwakeConfigLayer2Edit_CreditTaxKubunName");
+            cfValidateSQL_jQueryObj($obj);
+            cfValidateComma_jQueryObj($obj);
+            if (!cfValidateZenkakuLength_jQueryObj($obj, 20, "税区分名称")) {
+                return;
+            }
+            xCreditTaxKubunName = $obj.val();
         }
-        xCreditTaxKubunName = $obj.val();
     } else {
         xCreditKaku = 0;
         xCreditTaxKubun = 0;
