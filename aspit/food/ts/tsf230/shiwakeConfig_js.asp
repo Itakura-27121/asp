@@ -437,7 +437,9 @@ function asLoadLayerEdit(vMeisaiKubun, vDataSource, vSettingItem) {
                 case <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>:
                 case <% cwStr(G_CON_RESULT_CODE_NO_DATA) %>:
                     //ê›íËï“èWÉåÉCÉÑï\é¶
-                    asOnChangeMeisaiKubun();
+                    if (xMethod === P_CON_METHOD_CREATE) {
+                        asOnChangeMeisaiKubun();
+                    }
                     cfOpenPopupAtLevel("divShiwakeConfigLayerEdit", 2);
                     $("#divShiwakeConfigLayerEdit input, #divShiwakeConfigLayerEdit select").change(function() {
                         requireConfirm2 = true;

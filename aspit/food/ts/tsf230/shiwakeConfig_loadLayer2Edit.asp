@@ -522,14 +522,14 @@ Dim xIdx
         aplngDebitKamokuCode    = 0
         apintDebitSubKamoku     = 0
         apstrDebitSubKamokuText = ""
-        apintDebitBumon         = 0
+        apintDebitBumon         = 1
         aplngDebitKaku          = 0
         apintDebitTaxKubun      = 0
         apstrDebitTaxKubunName  = ""
         aplngCreditKamokuCode    = 0
         apintCreditSubKamoku     = 0
         apstrCreditSubKamokuText = ""
-        apintCreditBumon         = 0
+        apintCreditBumon         = 1
         aplngCreditKaku          = 0
         apintCreditTaxKubun      = 0
         apstrCreditTaxKubunName  = ""
@@ -1233,7 +1233,7 @@ Dim xIdx
                     <%  Next %>
                     <% End If %>
                     </select>
-                    <span id="spanShiwakeConfigLayer2Edit_DebitKamoku" style="<%= cfIIf(apintMeisaiKubun = 8, "", "display:none") %>"></span>
+                    <span id="spanShiwakeConfigLayer2Edit_DebitKamoku" style="<%= cfIIf(apintMeisaiKubun = 8, "", "display:none") %>"><% cwStr(cfIIf(apintMethod = P_CON_METHOD_SHOW And apintMeisaiKubun = 8, apstrSettingItemName, "")) %></span>
                 </td>
             </tr>
             <tr>
