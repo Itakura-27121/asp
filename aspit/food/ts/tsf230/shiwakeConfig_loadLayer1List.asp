@@ -406,7 +406,7 @@ Dim xIdx
     xSql = xSql & " END AS ŽØ•û_‰Û‹æ–¼Ì"               '13
     xSql = xSql & ",[ŽØ•û_Å‹æ•ª]"                      '14
     xSql = xSql & ",CASE WHEN [–¾×‹æ•ª] = 8"
-    xSql = xSql & " THEN (CASE [ŽØ•û_Å‹æ•ª] WHEN 1 THEN '‘ÎÛŠO' WHEN 2 THEN '10%' WHEN 3 THEN '8%(Œy)' ELSE '‹ó' END)"
+    xSql = xSql & " THEN (CASE [ŽØ•û_Å‹æ•ª] WHEN 1 THEN '‘ÎÛŠO' WHEN 2 THEN '" & apTaxRateStandard & "%' WHEN 3 THEN '" & apTaxRateReduced & "%(Œy)' ELSE '‹ó' END)"
     xSql = xSql & " ELSE ''"
     xSql = xSql & " END AS ŽØ•û_Å‹æ•ª‹æ•ª–¼Ì"         '15
     xSql = xSql & ",[ŽØ•û_Å‹æ•ª–¼Ì]"                  '16
