@@ -724,8 +724,10 @@ Dim xIdx
             xSql = xSql & " AND [“X•ÜCD] = 0"
             xSql = xSql & " AND [”„ã‹æ•ª] = ?"
             xSql = xSql & " AND NOT EXISTS (SELECT * FROM [M_”„ã‹æ•ª] AS TMP WHERE TMP.[Šé‹ÆCD] = [M_”„ã‹æ•ª].[Šé‹ÆCD] AND TMP.[“X•ÜCD] = ?)"
+            xSql = xSql & " AND NOT EXISTS (SELECT * FROM [M_”„ã‹æ•ª2] AS TMP WHERE TMP.[Šé‹ÆCD] = [M_”„ã‹æ•ª].[Šé‹ÆCD] AND TMP.[“X•ÜCD] = ?)"
             Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
             Call xParameterList.AddNumeric(xIdx, 1, 0)
+            Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
             Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
             xSql = xSql & " UNION"
             xSql = xSql & " SELECT"
@@ -734,9 +736,11 @@ Dim xIdx
             xSql = xSql & " WHERE [Šé‹ÆCD] = ?"
             xSql = xSql & " AND [“X•ÜCD] = 0"
             xSql = xSql & " AND [”„ã‹æ•ª] = ?"
+            xSql = xSql & " AND NOT EXISTS (SELECT * FROM [M_”„ã‹æ•ª] AS TMP WHERE TMP.[Šé‹ÆCD] = [M_”„ã‹æ•ª2].[Šé‹ÆCD] AND TMP.[“X•ÜCD] = ?)"
             xSql = xSql & " AND NOT EXISTS (SELECT * FROM [M_”„ã‹æ•ª2] AS TMP WHERE TMP.[Šé‹ÆCD] = [M_”„ã‹æ•ª2].[Šé‹ÆCD] AND TMP.[“X•ÜCD] = ?)"
             Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
             Call xParameterList.AddNumeric(xIdx, 1, 0)
+            Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
             Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
             xSql = xSql & ") AS TMP"
             xSql = xSql & " LEFT JOIN [M_”„ã‹æ•ª] AS ”„ã‹æ•ª1 WITH(NOLOCK)"
