@@ -567,7 +567,8 @@ function asOnChangeCreditSubKamoku() {
  * 設定編集レイヤ(明細)の「借方 税区分」変更時の処理
  */
 function asOnChangeDebitTaxKubun() {
-    var xMeisaiKubun = $("#selShiwakeConfigLayer2Edit_MeisaiKubun").val() - 0;
+    var xMethod = $("#hidShiwakeConfigLayer2Edit_Method").val() - 0;
+    var xMeisaiKubun = $((xMethod === P_CON_METHOD_CREATE) ? "#selShiwakeConfigLayer2Edit_MeisaiKubun" : "#hidShiwakeConfigLayer2Edit_MeisaiKubun").val() - 0;
     var $taxKubun = $("#selShiwakeConfigLayer2Edit_DebitTaxKubun");
     var $taxKubunName = $("#txtShiwakeConfigLayer2Edit_DebitTaxKubunName");
     $taxKubunName.prop("disabled", xMeisaiKubun !== 8 || $taxKubun.val() === "0");
@@ -582,7 +583,8 @@ function asOnChangeDebitTaxKubun() {
  * 設定編集レイヤ(明細)の「貸方 税区分」変更時の処理
  */
 function asOnChangeCreditTaxKubun() {
-    var xMeisaiKubun = $("#selShiwakeConfigLayer2Edit_MeisaiKubun").val() - 0;
+    var xMethod = $("#hidShiwakeConfigLayer2Edit_Method").val() - 0;
+    var xMeisaiKubun = $((xMethod === P_CON_METHOD_CREATE) ? "#selShiwakeConfigLayer2Edit_MeisaiKubun" : "#hidShiwakeConfigLayer2Edit_MeisaiKubun").val() - 0;
     var $taxKubun = $("#selShiwakeConfigLayer2Edit_CreditTaxKubun");
     var $taxKubunName = $("#txtShiwakeConfigLayer2Edit_CreditTaxKubunName");
     $taxKubunName.prop("disabled", xMeisaiKubun !== 8 || $taxKubun.val() === "0");
