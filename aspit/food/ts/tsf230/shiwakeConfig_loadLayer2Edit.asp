@@ -1554,8 +1554,8 @@ Sub asCreateHtml_DescriptionContent()
                 明細区分が小口現金科目の場合に選択可能となります<br>
                 空<br>
                 対象外<br>
-                10%<br>
-                8%(軽)
+                <% = apTaxRateStandard %>%<br>
+                <% = apTaxRateReduced %>%(軽)
             </td>
         </tr>
         <tr>
@@ -1563,7 +1563,7 @@ Sub asCreateHtml_DescriptionContent()
                 税区分<br>名称
             </td>
             <td class="cell_field cell_left">
-                税区分が10%または8%(軽)選択時入力可能となります<br>
+                税区分が<% = apTaxRateStandard %>%または<% = apTaxRateReduced %>%(軽)選択時入力可能となります<br>
                 全角10文字入力可能<br><br><br>
             </td>
         </tr>
@@ -1633,8 +1633,8 @@ Sub asCreateHtml_DescriptionContent()
                 明細区分が小口現金科目の場合に選択可能となります<br>
                 空<br>
                 対象外<br>
-                10%<br>
-                8%(軽)
+                <% = apTaxRateStandard %>%<br>
+                <% = apTaxRateReduced %>%(軽)
             </td>
         </tr>
         <tr>
@@ -1642,9 +1642,9 @@ Sub asCreateHtml_DescriptionContent()
                 税区分<br>名称
             </td>
             <td class="cell_field cell_left">
-                税区分が10%または8%(軽)選択時入力可能となります<br>
+                税区分が<% = apTaxRateStandard %>%または<% = apTaxRateReduced %>%(軽)選択時入力可能となります<br>
                 全角10文字入力可能<br>
-                ※明細区分が現金の場合、課税10% or 課税8%(軽)が表示されます
+                ※明細区分が現金の場合、課税<% = apTaxRateStandard %>% or 課税<% = apTaxRateReduced %>%(軽)が表示されます
             </td>
         </tr>
     </tbody>
