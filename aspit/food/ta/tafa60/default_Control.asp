@@ -219,7 +219,7 @@ Dim xResultCode
     xStr = xStr & " SELECT"
     xStr = xStr & " 0 AS 固定値区分"
     xStr = xStr & ",sys.columns.name AS 項目名"
-    xStr = xStr & ",(CASE sys.columns.system_type_id WHEN 60 THEN 0 WHEN 108 THEN 0 ELSE 1 END) AS 項目型" '型情報詳細はsys.types参照
+    xStr = xStr & ",(CASE sys.columns.system_type_id WHEN 56 THEN 0 WHEN 60 THEN 0 WHEN 108 THEN 0 ELSE 1 END) AS 項目型" '型情報詳細はsys.types参照
     xStr = xStr & ",sys.columns.column_id"
     xStr = xStr & ",M_DL項目設定.項目型 AS ﾌｫｰﾏｯﾄ対象"
 	xStr = xStr & ",3 AS ソート用"
