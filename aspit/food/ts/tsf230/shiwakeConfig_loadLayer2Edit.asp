@@ -66,7 +66,8 @@ Dim apUriageKubun7DBResult  '売上区分(その他支払種別)
 Dim apUriageTicket3DBResult  '売上チケット(金券)
 Dim apUriageTicket4DBResult  '売上チケット(クーポン釣有)
 Dim apUriageTicket5DBResult  '売上チケット(クーポン釣無)
-Dim apKoguchiGenkinDBResult '小口現金科目
+Dim apSettingItem8DBResult  '小口現金科目(設定項目用)
+Dim apKoguchiGenkinDBResult '小口現金科目(科目や課区用)
     
     '--------------------------------------------------------
     ' セッションチェック
@@ -968,6 +969,43 @@ Dim xIdx
             
             xParameterList.Clear()
         Next
+        
+        'SQL文(小口現金科目リスト取得)
+        xSql = ""
+        xSql = xSql & "SELECT"
+        xSql = xSql & " [科目CD]"
+        xSql = xSql & ",[科目名称]"
+        xSql = xSql & " FROM [M_小口現金科目] WITH(NOLOCK)"
+        xSql = xSql & " WHERE [企業CD] = ?"
+        Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
+        xSql = xSql & " AND NOT EXISTS ("
+        xSql = xSql & "SELECT * FROM [M_会計連携売上小口現金仕訳設定明細] WITH(NOLOCK)"
+        xSql = xSql & " WHERE [企業CD] = ?"
+        xSql = xSql & " AND [店舗CD] = ?"
+        xSql = xSql & " AND [明細区分] = 8"
+        Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
+        Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
+        xSql = xSql & " AND [設定項目CD] = [M_小口現金科目].[科目CD]"
+        xSql = xSql & ")"
+        xSql = xSql & " ORDER BY"
+        xSql = xSql & " [科目CD]"
+        
+        'SQL実行
+        Set apSettingItem8DBResult = cfSelectArrayData(xSql, xParameterList, "asLoadList(shiwakeConfig_loadLayer2Edit.asp)")
+        Select Case apSettingItem8DBResult.Code
+        Case SQL_SUCCESS
+            '成功（データあり）
+        Case SQL_DATA_NONE
+            'データ無し
+        Case Else
+            'DBエラー
+            aplngResultCode = G_CON_RESULT_CODE_NG
+            apstrResultMessage = MSG_ERR001
+            Set xParameterList = Nothing
+            Exit Sub
+        End Select
+        
+        xParameterList.Clear()
     End If
     
     'SQL文(小口現金科目リスト取得)
@@ -1191,9 +1229,9 @@ Dim xIdx
                     </select>
                     <select id="selShiwakeConfigLayer2Edit_SettingItem8" class="sel_100per setting-item" style="<%= xSettingItemDisplay(8) %>"
                      onchange="asOnChangeSettingItem8()">
-                    <% If apKoguchiGenkinDBResult.Code = SQL_SUCCESS Then %>
-                    <%  For xIdx = 0 To UBound(apKoguchiGenkinDBResult.RecordTbl, 2) %>
-                        <option value="<% cwStr(apKoguchiGenkinDBResult.RecordTbl(0, xIdx)) %>"><% cwStr(apKoguchiGenkinDBResult.RecordTbl(1, xIdx)) %></option>
+                    <% If apSettingItem8DBResult.Code = SQL_SUCCESS Then %>
+                    <%  For xIdx = 0 To UBound(apSettingItem8DBResult.RecordTbl, 2) %>
+                        <option value="<% cwStr(apSettingItem8DBResult.RecordTbl(0, xIdx)) %>"><% cwStr(apSettingItem8DBResult.RecordTbl(1, xIdx)) %></option>
                     <%  Next %>
                     <% End If %>
                     </select>
