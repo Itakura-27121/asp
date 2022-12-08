@@ -897,6 +897,7 @@ Dim xIdx
             xSql = xSql & ",[名称]"
             xSql = xSql & " FROM [M_売上ﾁｹｯﾄ] WITH(NOLOCK)"
             xSql = xSql & " WHERE [企業CD] = ?"
+            Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
             Select Case xIdx
             Case 0  '金券
                 xSql = xSql & " AND [ﾁｹｯﾄ区分] IN (0, 3)"
@@ -905,9 +906,19 @@ Dim xIdx
             Case 2  'クーポン釣無
                 xSql = xSql & " AND [ﾁｹｯﾄ区分] = 1"
             End Select
+            xSql = xSql & " AND NOT EXISTS ("
+            xSql = xSql & "SELECT * FROM [M_会計連携売上小口現金仕訳設定明細] WITH(NOLOCK)"
+            xSql = xSql & " WHERE [企業CD] = ?"
+            xSql = xSql & " AND [店舗CD] = ?"
+            xSql = xSql & " AND [明細区分] = ?"
+            Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
+            Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
+            Call xParameterList.AddInteger(xIdx + 3)
+            xSql = xSql & " AND [金券クーポン釣有無の取得先] = 1"
+            xSql = xSql & " AND [設定項目CD] = [M_売上ﾁｹｯﾄ].[ﾁｹｯﾄCD]"
+            xSql = xSql & ")"
             xSql = xSql & " ORDER BY"
             xSql = xSql & " [ﾁｹｯﾄCD]"
-            Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
             
             'SQL実行
             Select Case xIdx
