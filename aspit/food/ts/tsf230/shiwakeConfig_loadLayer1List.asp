@@ -507,7 +507,34 @@ Sub asCreateHtml()
 '*  備考        : 
 '*  更新履歴    : Rev 22.9.22  V2A9-359 仕訳データダウンロード機能の追加（s-1157） by 吉村
 '************************************************************************
+Dim xHasGray
 Dim xIdx
+
+    xHasGray = False
+    If apMeisaiDBResult.RecordCnt() > 0 Then
+        For xIdx = 0 To UBound(apMeisaiDBResult.RecordTbl, 2)
+            If IsNull(apMeisaiDBResult.RecordTbl(4, xIdx)) Then
+                xHasGray = True
+                Exit For
+            End If
+            If IsNull(apMeisaiDBResult.RecordTbl(6, xIdx)) Then
+                xHasGray = True
+                Exit For
+            End If
+            If IsNull(apMeisaiDBResult.RecordTbl(13, xIdx)) Then
+                xHasGray = True
+                Exit For
+            End If
+            If IsNull(apMeisaiDBResult.RecordTbl(18, xIdx)) Then
+                xHasGray = True
+                Exit For
+            End If
+            If IsNull(apMeisaiDBResult.RecordTbl(25, xIdx)) Then
+                xHasGray = True
+                Exit For
+            End If
+        Next
+    End If
     'HTML作成
     Response.Clear()
     Response.ContentType = "text/html"
@@ -554,6 +581,16 @@ Dim xIdx
     </table>
     <% If apMeisaiDBResult.RecordCnt() > 0 Then %>
     <img src="<% = G_CON_IMG_CMD_COPY %>" alt="複写登録" class="img_left img_button" onclick="onClickShiwakeConfig_Copy();" />
+    <% End If %>
+    <% If xHasGray Then %>
+    <table style="height: 26px; margin: auto 0 auto 50px;">
+    <tbody>
+        <tr>
+            <td style="width: 40px; background:linear-gradient(to bottom, #C0C0C0, #999999);"></td>
+            <td style="padding: 0 10px;">参照するマスタデータ無</td>
+        </tr>
+    </tbody>
+    </table>
     <% End If %>
 </div>
 
