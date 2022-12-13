@@ -16,6 +16,7 @@ Response.Clear()
 '*  備考        :
 '*  更新履歴    : Rev 11.10.24 新規作成 by 高木
 '*              : Rev 21.12.2  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No31 by 吉村
+'*              : Rev 22.12.13 V2A9-405 レスポンス向上対応 第1フェーズ By 白水
 '************************************************************************
 
 '************************************************************************
@@ -292,6 +293,7 @@ Function afGetTanka(vNowTanka,vNewTanka,vKijunDay)
 '*  戻り値　　: 成功時:true / 失敗時:false
 '*  備考　　　:
 '*  更新履歴　: Rev 11.10.25 新規作成  by 高木
+'*            : Rev 22.12.13 V2A9-405 レスポンス向上対応 第1フェーズ By 白水
 '************************************************************************
 	Dim xResult
 	Dim xSql
@@ -400,7 +402,7 @@ Function afGetTanka(vNowTanka,vNewTanka,vKijunDay)
 	xSql = xSql & "                     , VM_店舗使用食材一覧.店舗単価適用ﾌﾗｸﾞ"
 	xSql = xSql & "                     , VM_店舗使用食材一覧.開始日"
 	xSql = xSql & "                     , VM_店舗使用食材一覧.終了日"
-	xSql = xSql & "                  FROM  VM_店舗使用食材一覧"
+	xSql = xSql & "                  FROM  VM_店舗使用食材一覧 WITH(NOLOCK)"
 	xSql = xSql & "                 WHERE VM_店舗使用食材一覧.企業CD = " & apstrKigyoCd
 	xSql = xSql & "                   AND 店舗単価適用ﾌﾗｸﾞ = 1"
 	'--- 仕入先の単位指定ではない場合
@@ -443,7 +445,7 @@ Function afGetTanka(vNowTanka,vNewTanka,vKijunDay)
 	'****** 現情報JOIN ******
 	xSql = xSql & "          LEFT JOIN"
 	xSql = xSql & "               (SELECT *"
-	xSql = xSql & "                  FROM M_店舗仕入単価設定"
+	xSql = xSql & "                  FROM M_店舗仕入単価設定 WITH(NOLOCK)"
 	'--- FC/店舗
 	if (apintKakakuSetteiTaniFlg Mod 2) = 0 then 
 		xSql = xSql & "                 WHERE M_店舗仕入単価設定.FCｵｰﾅｰ企業CD = 0"
@@ -479,7 +481,7 @@ Function afGetTanka(vNowTanka,vNewTanka,vKijunDay)
 	'****** 新情報JOIN ******
 	xSql = xSql & "          LEFT JOIN"
 	xSql = xSql & "               (SELECT *"
-	xSql = xSql & "                  FROM M_店舗仕入単価設定"
+	xSql = xSql & "                  FROM M_店舗仕入単価設定 WITH(NOLOCK)"
 	'--- FC/店舗
 	if (apintKakakuSetteiTaniFlg Mod 2) = 0 then 
 		xSql = xSql & "                 WHERE M_店舗仕入単価設定.FCｵｰﾅｰ企業CD = 0"
@@ -514,12 +516,12 @@ Function afGetTanka(vNowTanka,vNewTanka,vKijunDay)
 	xSql = xSql & "           AND WK_マスタ.企業食材CD = WK_店舗仕入単価設定_食材_新.企業食材CD"
 	'****** その他JOIN ******	
 	xSql = xSql & "          LEFT JOIN"
-	xSql = xSql & "               M_店舗仕入単価端数設定 M_店舗仕入単価端数設定_FC"
+	xSql = xSql & "               M_店舗仕入単価端数設定 M_店舗仕入単価端数設定_FC WITH(NOLOCK)"
 	xSql = xSql & "            ON WK_マスタ.企業CD = M_店舗仕入単価端数設定_FC.企業CD"
 	xSql = xSql & "           AND WK_マスタ.FCｵｰﾅｰ企業CD = M_店舗仕入単価端数設定_FC.FCｵｰﾅｰ企業CD"
 	xSql = xSql & "           AND M_店舗仕入単価端数設定_FC.FCｵｰﾅｰ企業CD <> 0"
 	xSql = xSql & "          LEFT JOIN"
-	xSql = xSql & "               M_店舗仕入単価端数設定 M_店舗仕入単価端数設定_企業"
+	xSql = xSql & "               M_店舗仕入単価端数設定 M_店舗仕入単価端数設定_企業 WITH(NOLOCK)"
 	xSql = xSql & "            ON WK_マスタ.企業CD = M_店舗仕入単価端数設定_企業.企業CD"
 	xSql = xSql & "           AND M_店舗仕入単価端数設定_企業.FCｵｰﾅｰ企業CD = 0"
 	xSql = xSql & "       ) WK_食材"

@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 18.9.26 copy.asp -->
+<!-- Rev 22.12.13 copy.asp -->
 
 <%
 '************************************************************************
@@ -21,6 +21,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴　: Rev 11.10.15 新規作成 by 高木
 '*          　: Rev 13.10.11 複写元店舗ｺｰﾄﾞを引数に追加 by 土井
 '*            : Rev 18.9.26 【保守対応】タイムアウトエラー対応(help-3166) by tamura
+'*            : Rev 22.12.13 V2A9-405 レスポンス向上対応 第1フェーズ By 白水
 '************************************************************************
 
 '************************************************************************
@@ -217,6 +218,7 @@ Function afGetMotoKensuFc(ByRef rListTbl())
 '*	備考			:
 '*	更新履歴		: Rev 11.10.25  新規作成 by 吉村
 '*                  : Rev 18.9.26 【保守対応】タイムアウトエラー対応(help-3166) by tamura
+'*                  : Rev 22.12.13 V2A9-405 レスポンス向上対応 第1フェーズ By 白水
 '************************************************************************
 Dim xTempCnt
 	
@@ -236,19 +238,19 @@ Dim xTempCnt
 	xStr = xStr & "   " & apstrLogonKigyoCd & " AS 企業CD"
 	xStr = xStr & "  ,M_企業.企業CD AS FCｵｰﾅｰ企業CD"
 	xStr = xStr & "  ,M_企業.企業略称 AS FCｵｰﾅｰ企業名"
-	xStr = xStr & "  FROM M_企業"
+	xStr = xStr & "  FROM M_企業 WITH(NOLOCK)"
 	xStr = xStr & "  WHERE M_企業.企業CD = (" & CLng(RIGHT(apstrSelFCOwner, 8)) & ")"
 	xStr = xStr & " ) AS TMP"
 	xStr = xStr & " LEFT JOIN"
-	xStr = xStr & " (SELECT 企業CD,FCｵｰﾅｰ企業CD,COUNT('X') 現行仕入先登録件数 FROM M_店舗仕入単価設定"
+	xStr = xStr & " (SELECT 企業CD,FCｵｰﾅｰ企業CD,COUNT('X') 現行仕入先登録件数 FROM M_店舗仕入単価設定 WITH(NOLOCK)"
 	xStr = xStr & "  WHERE 仕入先CD <> 0"
 	xStr = xStr & "    AND 大分類CD = 0"
 	xStr = xStr & "    AND 企業食材CD = ''"
 	xStr = xStr & "    AND 開始日 = '0000/00/00'"
 	If apintChkToriatukai <> 1 Then
 		xStr = xStr & "    AND NOT EXISTS ("
-		xStr = xStr & "     SELECT 'X' FROM M_店舗仕入先選択"
-		xStr = xStr & "     LEFT JOIN M_店舗"
+		xStr = xStr & "     SELECT 'X' FROM M_店舗仕入先選択 WITH(NOLOCK)"
+		xStr = xStr & "     LEFT JOIN M_店舗 WITH(NOLOCK)"
 		xStr = xStr & "     ON M_店舗.企業CD = M_店舗仕入先選択.企業CD"
 		xStr = xStr & "     AND M_店舗.店舗CD = M_店舗仕入先選択.店舗CD"
 		xStr = xStr & "     WHERE M_店舗仕入先選択.企業CD = M_店舗仕入単価設定.企業CD"
@@ -260,7 +262,7 @@ Dim xTempCnt
 	xStr = xStr & "  GROUP BY 企業CD,FCｵｰﾅｰ企業CD"
 	xStr = xStr & " ) AS TMP1 ON TMP1.企業CD = TMP.企業CD AND TMP1.FCｵｰﾅｰ企業CD = TMP.FCｵｰﾅｰ企業CD"
 	xStr = xStr & " LEFT JOIN"
-	xStr = xStr & " (SELECT 企業CD,FCｵｰﾅｰ企業CD,COUNT('X') 現行仕入先大分類登録件数 FROM M_店舗仕入単価設定"
+	xStr = xStr & " (SELECT 企業CD,FCｵｰﾅｰ企業CD,COUNT('X') 現行仕入先大分類登録件数 FROM M_店舗仕入単価設定 WITH(NOLOCK)"
 	xStr = xStr & "  WHERE 仕入先CD <> 0"
 	xStr = xStr & "    AND 大分類CD <> 0"
 	xStr = xStr & "    AND 企業食材CD = ''"
@@ -272,14 +274,14 @@ Dim xTempCnt
 	Else
 		xStr = xStr & " LEFT JOIN"
 	End If
-	xStr = xStr & " (SELECT 企業CD,FCｵｰﾅｰ企業CD,COUNT('X') 現行仕入先食材登録件数 FROM M_店舗仕入単価設定"
+	xStr = xStr & " (SELECT 企業CD,FCｵｰﾅｰ企業CD,COUNT('X') 現行仕入先食材登録件数 FROM M_店舗仕入単価設定 WITH(NOLOCK)"
 	xStr = xStr & "  WHERE 仕入先CD <> 0"
 	xStr = xStr & "    AND 大分類CD = 0"
 	xStr = xStr & "    AND 企業食材CD <> ''"
 	xStr = xStr & "    AND 開始日 = '0000/00/00'"
 	If apintChkToriatukai <> 1 Then
 		xStr = xStr & "    AND EXISTS ("
-		xStr = xStr & "     SELECT 'X' FROM VM_店舗使用食材一覧"
+		xStr = xStr & "     SELECT 'X' FROM VM_店舗使用食材一覧 WITH(NOLOCK)"
 		xStr = xStr & "     WHERE VM_店舗使用食材一覧.企業CD = M_店舗仕入単価設定.企業CD"
 		xStr = xStr & "       AND VM_店舗使用食材一覧.仕入先CD = M_店舗仕入単価設定.仕入先CD"
 		xStr = xStr & "       AND VM_店舗使用食材一覧.FCｵｰﾅｰ企業CD = M_店舗仕入単価設定.FCｵｰﾅｰ企業CD"
@@ -292,7 +294,7 @@ Dim xTempCnt
 	xStr = xStr & "  GROUP BY 企業CD,FCｵｰﾅｰ企業CD"
 	xStr = xStr & " ) AS TMP3 ON TMP3.企業CD = TMP.企業CD AND TMP3.FCｵｰﾅｰ企業CD = TMP.FCｵｰﾅｰ企業CD"
 	xStr = xStr & " LEFT JOIN"
-	xStr = xStr & " (SELECT 企業CD,FCｵｰﾅｰ企業CD,COUNT('X') 現行大分類登録件数 FROM M_店舗仕入単価設定"
+	xStr = xStr & " (SELECT 企業CD,FCｵｰﾅｰ企業CD,COUNT('X') 現行大分類登録件数 FROM M_店舗仕入単価設定 WITH(NOLOCK)"
 	xStr = xStr & "  WHERE 仕入先CD = 0"
 	xStr = xStr & "    AND 大分類CD <> 0"
 	xStr = xStr & "    AND 企業食材CD = ''"
@@ -304,14 +306,14 @@ Dim xTempCnt
 	Else
 		xStr = xStr & " LEFT JOIN"
 	End If
-	xStr = xStr & " (SELECT 企業CD,FCｵｰﾅｰ企業CD,COUNT('X') 現行食材登録件数 FROM M_店舗仕入単価設定"
+	xStr = xStr & " (SELECT 企業CD,FCｵｰﾅｰ企業CD,COUNT('X') 現行食材登録件数 FROM M_店舗仕入単価設定 WITH(NOLOCK)"
 	xStr = xStr & "  WHERE 仕入先CD = 0"
 	xStr = xStr & "    AND 大分類CD = 0"
 	xStr = xStr & "    AND 企業食材CD <> ''"
 	xStr = xStr & "    AND 開始日 = '0000/00/00'"
 	If apintChkToriatukai <> 1 Then
 		xStr = xStr & "    AND EXISTS ("
-		xStr = xStr & "     SELECT 'X' FROM VM_店舗使用食材一覧"
+		xStr = xStr & "     SELECT 'X' FROM VM_店舗使用食材一覧 WITH(NOLOCK)"
 		xStr = xStr & "     WHERE VM_店舗使用食材一覧.企業CD = M_店舗仕入単価設定.企業CD"
 		'xStr = xStr & "       AND VM_店舗使用食材一覧.仕入先CD = M_店舗仕入単価設定.仕入先CD"
 		xStr = xStr & "       AND VM_店舗使用食材一覧.FCｵｰﾅｰ企業CD = M_店舗仕入単価設定.FCｵｰﾅｰ企業CD"
@@ -346,6 +348,7 @@ Function afGetMotoKensuTempo(ByRef rListTbl())
 '*	備考			:
 '*	更新履歴		: Rev 11.10.25  新規作成 by 吉村
 '*                  : Rev 18.9.26 【保守対応】タイムアウトエラー対応(help-3166) by tamura
+'*                  : Rev 22.12.13 V2A9-405 レスポンス向上対応 第1フェーズ By 白水
 '************************************************************************
 Dim xTempCnt
 	
@@ -365,19 +368,19 @@ Dim xTempCnt
 	xStr = xStr & "   " & apstrLogonKigyoCd & " AS 企業CD"
 	xStr = xStr & "  ,MT_店舗選択表示.表示店舗CD AS 店舗CD"
 	xStr = xStr & "  ,MT_店舗選択表示.表示名称 AS 店舗名称"
-	xStr = xStr & "  FROM MT_店舗選択表示"
+	xStr = xStr & "  FROM MT_店舗選択表示 WITH(NOLOCK)"
 	xStr = xStr & "  WHERE MT_店舗選択表示.表示企業CD = " & CLng(apstrLogonKigyoCd)
 	xStr = xStr & "  AND 表示順 = " & apstrSelTenpo
 	xStr = xStr & " ) AS TMP"
 	xStr = xStr & " LEFT JOIN"
-	xStr = xStr & " (SELECT 企業CD,店舗CD,COUNT('X') 現行仕入先登録件数 FROM M_店舗仕入単価設定"
+	xStr = xStr & " (SELECT 企業CD,店舗CD,COUNT('X') 現行仕入先登録件数 FROM M_店舗仕入単価設定 WITH(NOLOCK)"
 	xStr = xStr & "  WHERE 仕入先CD <> 0"
 	xStr = xStr & "    AND 大分類CD = 0"
 	xStr = xStr & "    AND 企業食材CD = ''"
 	xStr = xStr & "    AND 開始日 = '0000/00/00'"
 	If apintChkToriatukai <> 1 Then
 		xStr = xStr & "    AND NOT EXISTS ("
-		xStr = xStr & "     SELECT 'X' FROM M_店舗仕入先選択"
+		xStr = xStr & "     SELECT 'X' FROM M_店舗仕入先選択 WITH(NOLOCK)"
 		xStr = xStr & "     WHERE M_店舗仕入先選択.企業CD = M_店舗仕入単価設定.企業CD"
 		xStr = xStr & "       AND M_店舗仕入先選択.仕入先CD = M_店舗仕入単価設定.仕入先CD"
 		xStr = xStr & "       AND M_店舗仕入先選択.店舗CD = M_店舗仕入単価設定.店舗CD"
@@ -387,7 +390,7 @@ Dim xTempCnt
 	xStr = xStr & "  GROUP BY 企業CD,店舗CD"
 	xStr = xStr & " ) AS TMP1 ON TMP1.企業CD = TMP.企業CD AND TMP1.店舗CD = TMP.店舗CD"
 	xStr = xStr & " LEFT JOIN"
-	xStr = xStr & " (SELECT 企業CD,店舗CD,COUNT('X') 現行仕入先大分類登録件数 FROM M_店舗仕入単価設定"
+	xStr = xStr & " (SELECT 企業CD,店舗CD,COUNT('X') 現行仕入先大分類登録件数 FROM M_店舗仕入単価設定 WITH(NOLOCK)"
 	xStr = xStr & "  WHERE 仕入先CD <> 0"
 	xStr = xStr & "    AND 大分類CD <> 0"
 	xStr = xStr & "    AND 企業食材CD = ''"
@@ -399,14 +402,14 @@ Dim xTempCnt
 	Else
 		xStr = xStr & " LEFT JOIN"
 	End If
-	xStr = xStr & " (SELECT 企業CD,店舗CD,COUNT('X') 現行仕入先食材登録件数 FROM M_店舗仕入単価設定"
+	xStr = xStr & " (SELECT 企業CD,店舗CD,COUNT('X') 現行仕入先食材登録件数 FROM M_店舗仕入単価設定 WITH(NOLOCK)"
 	xStr = xStr & "  WHERE 仕入先CD <> 0"
 	xStr = xStr & "    AND 大分類CD = 0"
 	xStr = xStr & "    AND 企業食材CD <> ''"
 	xStr = xStr & "    AND 開始日 = '0000/00/00'"
 	If apintChkToriatukai <> 1 Then
 		xStr = xStr & "    AND EXISTS ("
-		xStr = xStr & "     SELECT 'X' FROM VM_店舗使用食材一覧"
+		xStr = xStr & "     SELECT 'X' FROM VM_店舗使用食材一覧 WITH(NOLOCK)"
 		xStr = xStr & "     WHERE VM_店舗使用食材一覧.企業CD = M_店舗仕入単価設定.企業CD"
 		xStr = xStr & "       AND VM_店舗使用食材一覧.仕入先CD = M_店舗仕入単価設定.仕入先CD"
 		xStr = xStr & "       AND VM_店舗使用食材一覧.店舗CD = M_店舗仕入単価設定.店舗CD"
@@ -419,7 +422,7 @@ Dim xTempCnt
 	xStr = xStr & "  GROUP BY 企業CD,店舗CD"
 	xStr = xStr & " ) AS TMP3 ON TMP3.企業CD = TMP.企業CD AND TMP3.店舗CD = TMP.店舗CD"
 	xStr = xStr & " LEFT JOIN"
-	xStr = xStr & " (SELECT 企業CD,店舗CD,COUNT('X') 現行大分類登録件数 FROM M_店舗仕入単価設定"
+	xStr = xStr & " (SELECT 企業CD,店舗CD,COUNT('X') 現行大分類登録件数 FROM M_店舗仕入単価設定 WITH(NOLOCK)"
 	xStr = xStr & "  WHERE 仕入先CD = 0"
 	xStr = xStr & "    AND 大分類CD <> 0"
 	xStr = xStr & "    AND 企業食材CD = ''"
@@ -431,14 +434,14 @@ Dim xTempCnt
 	Else
 		xStr = xStr & " LEFT JOIN"
 	End If
-	xStr = xStr & " (SELECT 企業CD,店舗CD,COUNT('X') 現行食材登録件数 FROM M_店舗仕入単価設定"
+	xStr = xStr & " (SELECT 企業CD,店舗CD,COUNT('X') 現行食材登録件数 FROM M_店舗仕入単価設定 WITH(NOLOCK)"
 	xStr = xStr & "  WHERE 仕入先CD = 0"
 	xStr = xStr & "    AND 大分類CD = 0"
 	xStr = xStr & "    AND 企業食材CD <> ''"
 	xStr = xStr & "    AND 開始日 = '0000/00/00'"
 	If apintChkToriatukai <> 1 Then
 		xStr = xStr & "    AND EXISTS ("
-		xStr = xStr & "     SELECT 'X' FROM VM_店舗使用食材一覧"
+		xStr = xStr & "     SELECT 'X' FROM VM_店舗使用食材一覧 WITH(NOLOCK)"
 		xStr = xStr & "     WHERE VM_店舗使用食材一覧.企業CD = M_店舗仕入単価設定.企業CD"
 		'xStr = xStr & "       AND VM_店舗使用食材一覧.仕入先CD = M_店舗仕入単価設定.仕入先CD"
 		xStr = xStr & "       AND VM_店舗使用食材一覧.店舗CD = M_店舗仕入単価設定.店舗CD"

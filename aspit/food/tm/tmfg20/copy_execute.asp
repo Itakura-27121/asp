@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev13.10.11 copy_execute.asp -->
+<!-- Rev22.12.13 copy_execute.asp -->
 
 <%
 '************************************************************************
@@ -17,6 +17,7 @@ Response.Charset = "Shift_JIS"
 '*  備考　　　:
 '*  更新履歴　: Rev11.10.15 新規作成 by 吉村
 '*          　: Rev13.10.11 複写元店舗ｺｰﾄﾞを引数に追加 by 土井
+'*            : Rev22.12.13 V2A9-405 レスポンス向上対応 第1フェーズ By 白水
 '************************************************************************
 
 '************************************************************************
@@ -189,6 +190,7 @@ Function afInsert_TenpoShiireTankaSettei(ByVal vMotoSetteiTani, ByVal vMotoFCOwn
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 11.10.25  新規作成 by 吉村
+'*                  : Rev 22.12.13 V2A9-405 レスポンス向上対応 第1フェーズ By 白水
 '************************************************************************
 Dim xRecCnt
 	
@@ -239,20 +241,20 @@ On Error Resume Next
 	xStr = xStr & ",[承認日付]"
 	xStr = xStr & ",'" & CStr(Session("LogonID")) & "'"
 	xStr = xStr & ",'" & cfSetDatetime() & "'"
-	xStr = xStr & " FROM [M_店舗仕入単価設定]"
+	xStr = xStr & " FROM [M_店舗仕入単価設定] WITH(NOLOCK)"
 	xStr = xStr & "  CROSS JOIN"
 	If vSetteiTani = 1 Then
 		xStr = xStr & " (SELECT"
 		xStr = xStr & "   企業CD AS 複写先FCｵｰﾅｰ企業CD"
 		xStr = xStr & "  ,0 AS 複写先店舗CD"
-		xStr = xStr & "  FROM M_企業"
+		xStr = xStr & "  FROM M_企業 WITH(NOLOCK)"
 		xStr = xStr & "  WHERE 企業CD IN (" & vCopyTarget & ")"
 		xStr = xStr & " ) AS TMP"
 	Else
 		xStr = xStr & " (SELECT"
 		xStr = xStr & "   0 AS 複写先FCｵｰﾅｰ企業CD"
 		xStr = xStr & "  ,店舗CD AS 複写先店舗CD"
-		xStr = xStr & "  FROM M_店舗"
+		xStr = xStr & "  FROM M_店舗 WITH(NOLOCK)"
 		xStr = xStr & "  WHERE 企業CD = " & apstrLogonKigyoCd
 		xStr = xStr & "  AND 店舗CD IN (" & vCopyTarget & ")"
 		xStr = xStr & " ) AS TMP"
@@ -269,9 +271,9 @@ On Error Resume Next
 	End If
 	If vChkToriatukai <> 1 Then
 		xStr = xStr & "  AND NOT EXISTS ("
-		xStr = xStr & "   SELECT 'X' FROM M_店舗仕入先選択"
+		xStr = xStr & "   SELECT 'X' FROM M_店舗仕入先選択 WITH(NOLOCK)"
 		If vSetteiTani = 1 Then
-			xStr = xStr & "   LEFT JOIN M_店舗"
+			xStr = xStr & "   LEFT JOIN M_店舗 WITH(NOLOCK)"
 			xStr = xStr & "   ON M_店舗.企業CD = M_店舗仕入先選択.企業CD"
 			xStr = xStr & "   AND M_店舗.店舗CD = M_店舗仕入先選択.店舗CD"
 		End If
@@ -288,7 +290,7 @@ On Error Resume Next
 		xStr = xStr & "     AND M_店舗仕入単価設定.企業食材CD = ''"
 		xStr = xStr & "  )"
 		xStr = xStr & "  AND NOT EXISTS ("
-		xStr = xStr & "   SELECT 'X' FROM VM_店舗使用食材一覧"
+		xStr = xStr & "   SELECT 'X' FROM VM_店舗使用食材一覧 WITH(NOLOCK)"
 		xStr = xStr & "   WHERE VM_店舗使用食材一覧.企業CD = M_店舗仕入単価設定.企業CD"
 		xStr = xStr & "     AND VM_店舗使用食材一覧.仕入先CD = M_店舗仕入単価設定.仕入先CD"
 		If vSetteiTani = 1 Then
@@ -305,7 +307,7 @@ On Error Resume Next
 		xStr = xStr & "     AND M_店舗仕入単価設定.企業食材CD <> ''"
 		xStr = xStr & "  )"
 		xStr = xStr & "  AND NOT EXISTS ("
-		xStr = xStr & "   SELECT 'X' FROM VM_店舗使用食材一覧"
+		xStr = xStr & "   SELECT 'X' FROM VM_店舗使用食材一覧 WITH(NOLOCK)"
 		xStr = xStr & "   WHERE VM_店舗使用食材一覧.企業CD = M_店舗仕入単価設定.企業CD"
 		xStr = xStr & "     AND VM_店舗使用食材一覧.仕入先CD = M_店舗仕入単価設定.仕入先CD"
 		If vSetteiTani = 1 Then
