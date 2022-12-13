@@ -1,4 +1,4 @@
-<!-- Rev 19.2.8 meisai.asp -->
+<!-- Rev 22.12.13 meisai.asp -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -13,6 +13,7 @@
 '*  備考		   :
 '*  更新履歴　　　 : Rev 11.10.5 新規作成 by 高木
 '*                 : Rev 19.2.8   No.19_003 店舗価格マスタ一覧表示の不具合対応(s-912) by tamura
+'*                 : Rev 22.12.13 V2A9-405 レスポンス向上対応 第1フェーズ By 白水
 '************************************************************************
 
 '************************************************************************
@@ -1045,6 +1046,7 @@ Function afCreateSQLMeisai_Syokuzai()
 '*  戻り値　　: 明細取得用SQL
 '*  備考　　　:
 '*  更新履歴　: Rev 11.10.26 新規作成  by 高木
+'*            : Rev 22.12.13 V2A9-405 レスポンス向上対応 第1フェーズ By 白水
 '************************************************************************
 Dim xSql
 Dim xIdx
@@ -1201,9 +1203,9 @@ Dim xIdx
 	xSql = xSql & "                     , VM_店舗使用食材一覧.店舗単価適用ﾌﾗｸﾞ"
 	xSql = xSql & "                     , VM_店舗使用食材一覧.開始日"
 	xSql = xSql & "                     , VM_店舗使用食材一覧.終了日"
-	xSql = xSql & "                  FROM VM_店舗使用食材一覧"
+	xSql = xSql & "                  FROM VM_店舗使用食材一覧 WITH(NOLOCK)"
 	xSql = xSql & "						  LEFT JOIN"
-	xSql = xSql & "						  M_店舗"
+	xSql = xSql & "						  M_店舗 WITH(NOLOCK)"
 	xSql = xSql & "						  ON"
 	xSql = xSql & "							  VM_店舗使用食材一覧.企業CD = M_店舗.企業CD"
 	xSql = xSql & "						  AND VM_店舗使用食材一覧.店舗CD = M_店舗.店舗CD"
@@ -1258,7 +1260,7 @@ Dim xIdx
 	'****** 現情報JOIN ******
 	xSql = xSql & "          LEFT JOIN"
 	xSql = xSql & "               (SELECT *"
-	xSql = xSql & "                  FROM M_店舗仕入単価設定"
+	xSql = xSql & "                  FROM M_店舗仕入単価設定 WITH(NOLOCK)"
 	'--- FC/店舗
 	if apintSetteiTani < 3 then 
 		xSql = xSql & "                 WHERE M_店舗仕入単価設定.FCｵｰﾅｰ企業CD <> 0"
@@ -1292,7 +1294,7 @@ Dim xIdx
 	'****** 新情報JOIN ******
 	xSql = xSql & "          LEFT JOIN"
 	xSql = xSql & "               (SELECT *"
-	xSql = xSql & "                  FROM M_店舗仕入単価設定"
+	xSql = xSql & "                  FROM M_店舗仕入単価設定 WITH(NOLOCK)"
 	'--- FC/店舗
 	if apintSetteiTani < 3 then 
 		xSql = xSql & "                 WHERE M_店舗仕入単価設定.FCｵｰﾅｰ企業CD <> 0"
@@ -1327,30 +1329,30 @@ Dim xIdx
 	'--- FC
 	if apintSetteiTani < 3 then
 		xSql = xSql & "          LEFT JOIN"
-		xSql = xSql & "               M_企業"
+		xSql = xSql & "               M_企業 WITH(NOLOCK)"
 		xSql = xSql & "            ON WK_マスタ.FCｵｰﾅｰ企業CD = M_企業.企業CD"
 	end if		
 	'--- 仕入先も単位指定の場合
 	If (apintSetteiTani Mod 2) = 0 Then
 		xSql = xSql & "          LEFT JOIN"
-		xSql = xSql & "               M_企業仕入先"
+		xSql = xSql & "               M_企業仕入先 WITH(NOLOCK)"
 		xSql = xSql & "            ON WK_マスタ.企業CD = M_企業仕入先.企業CD"
 		xSql = xSql & "           AND WK_マスタ.仕入先CD =M_企業仕入先.仕入先CD"
 	End If
 	'--- 大分類も単位指定の場合
 	If apintChkDaibunrui = 1 Then
 		xSql = xSql & "          LEFT JOIN"
-		xSql = xSql & "               M_大分類"
+		xSql = xSql & "               M_大分類 WITH(NOLOCK)"
 		xSql = xSql & "            ON WK_マスタ.企業CD = M_大分類.企業CD"
 		xSql = xSql & "           AND WK_マスタ.大分類CD = M_大分類.大分類CD"
 	end if
 	xSql = xSql & "          LEFT JOIN"
-	xSql = xSql & "               M_店舗仕入単価端数設定 M_店舗仕入単価端数設定_FC"
+	xSql = xSql & "               M_店舗仕入単価端数設定 M_店舗仕入単価端数設定_FC WITH(NOLOCK)"
 	xSql = xSql & "            ON WK_マスタ.企業CD = M_店舗仕入単価端数設定_FC.企業CD"
 	xSql = xSql & "           AND WK_マスタ.FCｵｰﾅｰ企業CD = M_店舗仕入単価端数設定_FC.FCｵｰﾅｰ企業CD"
 	xSql = xSql & "           AND M_店舗仕入単価端数設定_FC.FCｵｰﾅｰ企業CD <> 0"
 	xSql = xSql & "          LEFT JOIN"
-	xSql = xSql & "               M_店舗仕入単価端数設定 M_店舗仕入単価端数設定_企業"
+	xSql = xSql & "               M_店舗仕入単価端数設定 M_店舗仕入単価端数設定_企業 WITH(NOLOCK)"
 	xSql = xSql & "            ON WK_マスタ.企業CD = M_店舗仕入単価端数設定_企業.企業CD"
 	xSql = xSql & "           AND M_店舗仕入単価端数設定_企業.FCｵｰﾅｰ企業CD = 0"
 	'--- 価格設定
