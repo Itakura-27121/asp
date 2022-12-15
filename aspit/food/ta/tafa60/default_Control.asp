@@ -1401,6 +1401,7 @@ Dim xParameterList
 				xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ]"
 				xStr = xStr & ",[集計対象]"
 				xStr = xStr & ",[ﾌｫｰﾏｯﾄ対象]"
+				xStr = xStr & ",[CD指定]"
 				xStr = xStr & ",[CD指定区分])"
 				
 				xStr = xStr & "VALUES"
@@ -1448,6 +1449,8 @@ Dim xParameterList
 				xStr = xStr & ", ?" 
 				Call xParameterList.AddNumeric(xColFormatTarget, 1, 0)
 				
+				xStr = xStr & ", NULL" 
+
 				SELECT CASE xViewColName
 					CASE "クレジット会社CD指定_件数"
 						xStr = xStr & ",1)"
