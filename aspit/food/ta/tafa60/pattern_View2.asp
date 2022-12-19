@@ -40,6 +40,7 @@ Dim xDetailColScale		'[WM_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ詳細].[出力小数点桁数]
 Dim xDetailFormat		'[WM_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ詳細].[出力ﾌｫｰﾏｯﾄ]
 Dim xDetailIsSummary	'[WM_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ詳細].[集計対象]
 Dim xDetailFormatTarget	'[WM_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ詳細].[ﾌｫｰﾏｯﾄ対象]
+Dim xDetailCdDes		'[WM_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ詳細].[CD指定]
 Dim xIdx
 
 
@@ -172,6 +173,7 @@ Dim xIdx
 			xDetailFormat		 = apPatternDetailListTbl(9, xIdx)
 			xDetailIsSummary	 = apPatternDetailListTbl(10, xIdx)
 			xDetailFormatTarget	 = apPatternDetailListTbl(11, xIdx)
+			xDetailCdDes		 = apPatternDetailListTbl(47, xIdx)
 %>
 			<tr id="trPatternMeisai_<% = xIdx %>">
 				<td class="cell_field cell_center">
@@ -199,6 +201,7 @@ Dim xIdx
 					<input type="hidden" name="txtColLength_<% = xIdx %>" id="txtColLength_<% = xIdx %>" value="<% = xDetailColLength %>" />
 					<input type="hidden" name="txtColScale_<% = xIdx %>" id="txtColScale_<% = xIdx %>" value="<% = xDetailColScale %>" />
 					<input type="hidden" name="hidColFixType_<% = xIdx %>" id="hidColFixType_<% = xIdx %>" value="<% = xDetailColFixType %>" />
+					<input type="hidden" name="txtCdDes_<% = xIdx %>" id="txtCdDes_<% = xIdx %>" value="<% = xDetailCdDes %>" />
 <%			Select Case CLng(xDetailColFixType)
             Case P_CON_DETAIL_COL_FIX_TYPE_DB_VALUE , P_CON_DETAIL_COL_FIX_TYPE_CALC_VALUE   
             Case Else   '固定出力項目のみ%>

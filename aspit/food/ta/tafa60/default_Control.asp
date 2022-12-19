@@ -1124,6 +1124,7 @@ Dim xColType
 Dim xColFixType
 Dim xColFixValue
 Dim xColFormatTarget
+Dim xCdDes
 Dim xRecCnt
 Dim xIdx
 Dim xResultCode
@@ -1186,6 +1187,7 @@ Dim xParameterList
 				xColType = cfNullToZero(Request("selColType_" & xIdx))
 				xColFixType = cfNullToZero(Request("hidColFixType_" & xIdx))
 				xColFixValue = cfIIf(xColFixType = 0 Or xColFixType = 5, NULL, Request("txtColFixValue_" & xIdx))
+				xCdDes = cfCheckNullToDefault(Request("txtCdDes_" & xIdx),Request("txtCdDes_" & xIdx),NULL)
 
 				xParameterList.Clear()
 				
@@ -1329,6 +1331,9 @@ Dim xParameterList
     	
                     End If
                 End If
+
+				xStr = xStr & ",[CDŽw’è] = ? "
+				Call xParameterList.AddNumeric(xCdDes, 8, 0)
 
 				xStr = xStr & " WHERE [SESSIONID] = ? "
 				Call xParameterList.AddVarchar(apstrSessionId, 20)
