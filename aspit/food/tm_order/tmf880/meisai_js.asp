@@ -30,7 +30,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*  更新履歴    : Rev 13.12.18 新規作成 by minenaga
 '*  更新履歴    : Rev 14.04.09 1or6週間ずらすボタン追加 by 佐藤
 '*              : Rev 21.12.23 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応（s-1103） by 吉村
-'*  　　　　    : Rev 22.9.29  No.339 配送締時間設定へのアラート機能追加 by 村山
+'*  　　　　    : Rev 22.12.19  No.339 配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -116,10 +116,213 @@ $(function(){
                 //14.04.09 add
                 //警告確認用フラグ
 		        $("#hidSInputMeisaiModify").val('true');
+
+                //22.12.13 add
+
+                //画面表示の納品日のフォーマットを作成
+		        xStrNohinbi = $("#idSendNohinBi").val();
+		        xTestNohinbiList = xStrNohinbi.split('/');
+		        xNohinbiFormat = "";
+		        xNohinbiFormat += xTestNohinbiList[0];
+		        xNohinbiFormat += "年";
+		        xNohinbiFormat += xTestNohinbiList[1];
+		        xNohinbiFormat += "月";
+		        xNohinbiFormat += xTestNohinbiList[2];
+		        xNohinbiFormat += "日";
+		        xNohinbiFormat += "(" + $("#idSendNohinBiWeekDay").val() + ")";
+
+		        var xArrayTenpoJuchubi = [];
+		        //受注日(店舗)
+		        $(".cell_field_TE + .ZEN_T").each(function(i, o){
+		            xArrayTenpoJuchubi.push($(o).text());
+		        });
+
+		        var xArrayTenpoTime = [];
+		        var xArrayIdTenpo = [];
+                //締時間(店舗)
+		        $(".cell_field_TE + .ZEN_S").each(function(i, o){
+		            xArrayTenpoTime.push($(o).text());
+		            xArrayIdTenpo.push($(o).attr("id"));
+		        });
+
+		        var xArrayKigyoJuchubi = [];
+		        //受注日(企業)
+		        $(".cell_field_KI + .ZEN_T").not(".cell_field_TE").each(function(i, o){
+		            if($(o).css("display") != "none"){
+		                xArrayKigyoJuchubi.push($(o).text());
+		            }
+		        });
+
+		        var xArrayKigyoTime = [];
+		        var xArrayIdKigyo = [];
+		        //締時間(企業)
+		        $(".cell_field_KI + .ZEN_S").not(".cell_field_TE").each(function(i, o){
+		            if($(o).css("display") != "none"){
+		                xArrayKigyoTime.push($(o).text());
+		                xArrayIdKigyo.push($(o).attr("id"));
+		            }
+		        });
+
+		        var xArrayZenEigyoJuchubi = [];
+		        //受注日(全営業所)
+		        $(".cell_field_ZEN + .ZEN_T").not(".cell_field_TE").each(function(i, o){
+		            if($(o).css("display") != "none"){
+		                xArrayZenEigyoJuchubi.push($(o).text());
+		            }
+		        });
+
+		        var xArrayZenEigyoTime = [];
+		        var xArrayIdZenEigyo = [];
+		        //締時間(全営業所)
+		        $(".cell_field_ZEN + .ZEN_S").not(".cell_field_TE").each(function(i, o){
+		            if($(o).css("display") != "none"){
+		                xArrayZenEigyoTime.push($(o).text());
+		                xArrayIdZenEigyo.push($(o).attr("id"));
+		            }
+		        });
+
+		        var xArrayEigyoJuchubi = [];
+		        //受注日(営業所検索の全選択)
+		        $(".cell_field_EI + .ZEN_T").not(".cell_field_TE").each(function(i, o){
+		            if($(o).css("display") != "none"){
+		                xArrayEigyoJuchubi.push($(o).text());
+		            }
+		        });
+
+		        var xArrayEigyoTime = [];
+		        var xArrayIdEigyo = [];
+		        //締時間(営業所検索の全選択)
+		        $(".cell_field_EI + .ZEN_S").not(".cell_field_TE").each(function(i, o){
+		            if($(o).css("display") != "none"){
+		                xArrayEigyoTime.push($(o).text());
+		                xArrayIdEigyo.push($(o).attr("id"));
+		            }
+		        });
+
+                //アラート表示可否
+		        var xIsAlert = false;
+		        var xListEmptyID = [];
+
+		        //「24:00～28:00」の締時間照らし合わせ用
+		        var xStrShimejikanList = [];  
+		        xStrShimejikanList = ['24:00（00:00）','24:30（00:30）','25:00（00:00）','25:30（01:30）', '26:00（02:00）',
+                    '26:30（02:30）','27:00（03:00）','27:30（03:30）','28:00（04:00）'];
+
+                //店舗選択の締時間超過チェック
+		        xArrayTenpoJuchubi.forEach(function(elem, index) {
+		            if (elem = xNohinbiFormat) {
+		                if (xStrShimejikanList.indexOf(xArrayTenpoTime[index]) > -1) {
+		                    xIsAlert = true;
+		                } else if (xArrayTenpoTime[index] == "") {
+		                    xListEmptyID.push(xArrayIdTenpo[index]);
+		                }
+		            }
+		        });
+
+		        //企業選択の締時間超過チェック
+		        xArrayKigyoJuchubi.forEach(function(elem, index) {
+		            if (elem = xNohinbiFormat) {
+		                if (xStrShimejikanList.indexOf(xArrayKigyoTime[index]) > -1) {
+		                    xIsAlert = true;
+		                } else if (xArrayKigyoTime[index] == "") {
+		                    xListEmptyID.push(xArrayIdKigyo[index]);
+		                }
+		            }
+		        });
+
+		        //全営業所選択の締時間超過チェック
+		        xArrayZenEigyoJuchubi.forEach(function(elem, index) {
+		            if (elem = xNohinbiFormat) {
+		                if (xStrShimejikanList.indexOf(xArrayZenEigyoTime[index]) > -1) {
+		                    xIsAlert = true;
+		                } else if (xArrayZenEigyoTime[index] == "") {
+		                    xListEmptyID.push(xArrayIdZenEigyo[index]);
+		                }
+		            }
+		        });
+
+		        //営業所検索で全選択の場合の締時間超過チェック
+		        xArrayEigyoJuchubi.forEach(function(value, index) {
+		            if (value = xNohinbiFormat) {
+		                if (xStrShimejikanList.indexOf(xArrayEigyoTime[index]) > -1) {
+		                    xIsAlert = true;
+		                } else if (xArrayEigyoTime[index] == "") {
+		                    xListEmptyID.push(xArrayIdEigyo[index]);
+		                }
+		            }
+		        });
+
+                //「-」区切りで格納する一時的な配列
+		        var xStrDataList = [];
+                //営業所CD
+		        var xEigyoshoCD = "";
+                //企業CD
+		        var xKigyoCD = "";
+                //店舗CD
+		        var xTenpoCD = "";
+		        //納品日の曜日
+		        var xNohinbiYoubi = "";
+
+		        if (xListEmptyID.length > 0) {
+		            xListEmptyID.forEach(function(value, index) {
+		                xStrDataList = value.split("-");
+		                xEigyoshoCD += xStrDataList[1] + ",";
+		                xKigyoCD += xStrDataList[2] + ",";
+		                xTenpoCD += xStrDataList[3] + ",";
+		            });
+		            xEigyoshoCD = xEigyoshoCD.slice(0, -1);
+		            xKigyoCD = xKigyoCD.slice(0, -1);
+		            xTenpoCD = xTenpoCD.slice(0, -1);
+		        }
+
+		        switch($("#idSendNohinBiWeekDay").val()) {
+		            case "日":
+		                xNohinbiYoubi = 1;
+		                break;
+		            case "月":
+		                xNohinbiYoubi = 2;
+		                break;
+		            case "火":
+		                xNohinbiYoubi = 3;
+		                break;
+		            case "水":
+		                xNohinbiYoubi = 4;
+		                break;
+		            case "木":
+		                xNohinbiYoubi = 5;
+		                break;
+		            case "金":
+		                xNohinbiYoubi = 6;
+		                break;
+		            case "土":
+		                xNohinbiYoubi = 7;
+		                break;
+		            default:
+		        }
+
+		        //アラート文章作成
+		        xStrNohinbi = cfDateAdd("d",1,xStrNohinbi).replace(" 00:00:00", "");
+		        xStrDayList = xStrNohinbi.split("/");
+		        xStrAlert = "締時間が日付を跨いでいるため、受注日が納品日の翌日("
+		        xStrAlert += xStrDayList[0];
+		        xStrAlert += "年";
+		        xStrAlert += xStrDayList[1];
+		        xStrAlert += "月";
+		        xStrAlert += xStrDayList[2];
+		        xStrAlert += "日)となります。設定を見直してください。";
+
+		        if (xIsAlert == true) {
+		            alert(xStrAlert);
+		            break;
+		        }
 		    
 		        var res = confirm("更新します。よろしいですか？");
 		        if(res == true){
-		            afKensakuUpdate();
+		            afKensakuUpdate(xEigyoshoCD,xKigyoCD,xTenpoCD,xNohinbiYoubi);
+		            if ($("#hidExistShimejikan").val() == "1") {
+		                alert(xStrAlert);
+		                break;
+		            }
 		        }
 		        break;
 		    
@@ -295,81 +498,6 @@ $(function(){
 	            res = confirm("全企業の受注を受けることになりますが、\n よろしいですか？");
 	        }else{
 	            res = true;
-	        }
-
-            //基本の締時間>納品日になる時はアラートを表示
-	        var xYoubiNumber = "";
-	        switch($("#idSendNohinBiWeekDay").val()) {
-	            case "日":
-	                xYoubiNumber = 1;
-	                break;
-	            case "月":
-	                xYoubiNumber = 2;
-	                break;
-	            case "火":
-	                xYoubiNumber = 3;
-	                break;
-	            case "水":
-	                xYoubiNumber = 4;
-	                break;
-	            case "木":
-	                xYoubiNumber = 5;
-	                break;
-	            case "金":
-	                xYoubiNumber = 6;
-	                break;
-	            case "土":
-	                xYoubiNumber = 7;
-	                break;
-	            default:
-	        }
-
-	        var xStrShimejikanList = [];  //「24:00～28:00」の締時間
-	        xStrShimejikanList = ['00:00','00:30','01:00','01:30', '02:00',
-                '02:30','03:00','03:30','04:00'];
-
-	        var xNumberList = [];
-	        xNumberList = ['1','2','3','4','5','6','7','8','9'];
-	        var xStrSelectDay; //セレクトボックスの年月日をYY/MM/DD形式に
-	        xStrSelectDay = $("#idSelKensakuYearFrom_JuchuAjax").val() + "/" +
-                $("#idSelKensakuMonthFrom_JuchuAjax").val()+ "/";
-
-	        if ((xNumberList.indexOf($("#idSelKensakuDayFrom_JuchuAjax").val())) != -1) {
-	            xStrSelectDay = xStrSelectDay + "0" + $("#idSelKensakuDayFrom_JuchuAjax").val();
-	        } else {
-	            xStrSelectDay += $("#idSelKensakuDayFrom_JuchuAjax").val();
-	        }
-
-	        var xStrAlert;//アラート用文章
-	        xStrAlert = "";
-	        var xStrAlertDay;//アラート用（納品日+1日）    
-	        xStrAlertDay = "";
-	        var xStrAlertDayList;//年月日を年・月・日に分割した配列
-
-	        var xNouhinDate;
-	        xNouhinDate = $("#idSendNohinBi").val();
-
-	        //日付を+1日する
-	        //邪魔な部分(00:00:00)を取り除く
-	        xStrAlertDay = cfDateAdd("d",1,xNouhinDate).replace(" 00:00:00", "");
-    
-	        //納品日とセレクトした日付が同じかつ締時間のセレクトが空白
-	        if (xNouhinDate == xStrSelectDay && ($("#idKensakuJuchuDate").val() == "emptyData")){ 
-	            //締時間が「24:00～28:00」の時
-	            if ((xStrShimejikanList.indexOf($("#hidShimejikan"+ xYoubiNumber).val())) != -1) {
-	                //アラート用の年月日を年・月・日に分割
-	                xStrAlertDayList = xStrAlertDay.split('/');
-	                xStrAlert = "締時間が日付を跨いでいるため、受注日が納品日の翌日("
-	                xStrAlert += xStrAlertDayList[0];
-	                xStrAlert += "年";
-	                xStrAlert += xStrAlertDayList[1];
-	                xStrAlert += "月";
-	                xStrAlert += xStrAlertDayList[2];
-	                xStrAlert += "日)となります。設定を見直してください。";
-	                alert(xStrAlert);
-	                $("#idKensakuJuchuDate").focus();
-	                res = false;
-	            }
 	        }
 	        
 	        if(res == true){
@@ -2070,7 +2198,6 @@ function asToggleClass(xId){
 '*	引数        : 無し
 '*	備考        : true:チェックOK、false:チェックNG
 '*  更新履歴    : Rev 13.11.21 新規作成 by minenaga
-'*  　　　　    : Rev 22.9.14 No.339 配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
  %>
 //Ajax先での検索時に実行
@@ -2187,55 +2314,6 @@ function asAjaxJuchuDateCheck(){
         $("#idSelKensakuYearFrom_JuchuAjax").focus();
         return false;
     }
-	
-    <%'日付大小チェック(納品日=受注日かつ24:00～28:00→エラー) %>
-	
-    var xStrAlert;//アラート用文章
-    xStrAlert = "";
-    var xStrAlertDay;//アラート用（納品日+1日）    
-    xStrAlertDay = "";
-    var xStrAlertDayList;//年月日を年・月・日に分割した配列
-    var xStrShimejikanList = [];  //「24:00～28:00」の締時間
-    xStrShimejikanList = ['00:00','00:30','01:00','01:30', '02:00',
-        '02:30','03:00','03:30','04:00'];
-
-    var xNumberList = [];
-    xNumberList = ['1','2','3','4','5','6','7','8','9'];
-
-    var xStrSelectDay; //セレクトボックスの年月日をYY/MM/DD形式に
-    xStrSelectDay = $("#idSelKensakuYearFrom_JuchuAjax").val() + "/" +
-        $("#idSelKensakuMonthFrom_JuchuAjax").val()+ "/";
-
-    if ((xNumberList.indexOf($("#idSelKensakuDayFrom_JuchuAjax").val())) != -1) {
-        xStrSelectDay = xStrSelectDay + "0" + $("#idSelKensakuDayFrom_JuchuAjax").val();
-    } else {
-        xStrSelectDay += $("#idSelKensakuDayFrom_JuchuAjax").val();
-    }
-
-    //日付を+1日する共通関数が元は無かった時刻までくっつけて値を返すので
-    //今回邪魔な部分(00:00:00)を取り除く※方法は要相談
-	xStrAlertDay = cfDateAdd("d",1,xNouhinDate).replace(" 00:00:00", "");
-    
-    //納品日とセレクトした日付が同じ時
-	if (xNouhinDate == xStrSelectDay){
-	    //締時間が「24:00～28:00」の時
-	    if ((xStrShimejikanList.indexOf($("#idKensakuJuchuDate").val())) != -1) {
-	        //アラート用の年月日を年・月・日に分割
-	        xStrAlertDayList = xStrAlertDay.split('/');
-
-	        xStrAlert = "締時間が日付を跨いでいるため、受注日が納品日の翌日("
-	        xStrAlert += xStrAlertDayList[0];
-	        xStrAlert += "年";
-	        xStrAlert += xStrAlertDayList[1];
-	        xStrAlert += "月";
-	        xStrAlert += xStrAlertDayList[2];
-	        xStrAlert += "日)となります。設定を見直してください。";
-
-	        alert(xStrAlert);
-	        $("#idKensakuJuchuDate").focus();
-	        return false;
-	    }
-	}
 
 	<%'締時間・変更チェック %>
 	if(asCheckExistShimeTime() == false){
@@ -3122,6 +3200,8 @@ function asGetShimeTime(){
         $("#hidShimejikan6").val(datas[7]);
         $("#hidShimejikan7").val(datas[8]);
 
+        //console.log($("#hidShimejikan1").val());
+
         afAjaxWaitHide();
     }).error(function(data){
         afAjaxWaitHide();
@@ -3656,10 +3736,11 @@ function asToggleKensakuFromSettingBt_CallBack(text, status) {
 '*	引数        : 無し
 '*	備考        : 
 '*  更新履歴    : Rev 13.12.18 新規作成 by minenaga
+'*  　　　　    : Rev 22.12.19  No.339 配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
  %>
 //meisai_ajax_kensaku.asp 更新処理
-function afKensakuUpdate(){
+function afKensakuUpdate(xRefEigyoshoCD,xRefKigyoCD,xRefTenpoCD,xRefNohinbiYoubi){
 
     //配列でidを取得する(idKensakuUpdate-***-base)
     
@@ -3725,7 +3806,6 @@ function afKensakuUpdate(){
 	            yIdShimeTime  = "idKensaku-" + yIdArray[1] + "-" + yIdArray[2] + "-" + yIdArray[3] + "-" + yIdArray[4] + "-9";
 	            yIdDateNum    = "idKensaku-" + yIdArray[1] + "-" + yIdArray[2] + "-" + yIdArray[3] + "-" + yIdArray[4] + "-DateNumTenpo";
 	        }
-	        
 	        
 	        if(xSendEigyoshoCD == -1){
 	            <%'営業所扱い%>
@@ -3829,7 +3909,7 @@ function afKensakuUpdate(){
     // Ajax実行
 	$.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
 	// ⇒ここで「afAjaxSearch_EscapeSJIS」でのエスケープが必要なのは日本語文字列です
-	// ⇒英数字のみの項目をエスケープするべきではありません
+    // ⇒英数字のみの項目をエスケープするべきではありません
 
 	var xDataMap = {
 		  strLogName    : "<% = apstrLogName %>"
@@ -3846,14 +3926,35 @@ function afKensakuUpdate(){
 		,xDateNum       : xDateNum
 		//, xSettingID    : xSettingID
 		, xNowtime      : "<% = apstrSysDateTime %>"
+        ,xRefEigyoshoCD : xRefEigyoshoCD
+        ,xRefKigyoCD    : xRefKigyoCD
+        ,xRefTenpoCD    : xRefTenpoCD
+        ,xNohinbiYoubi  : xRefNohinbiYoubi
 	}
+
+	$.ajax({
+	    type: "POST",
+	    async: false,
+	    url: "../tmf880/meisai_ajax_kensaku_crud.asp",
+	    data: xDataMap
+	}).success(function(data) {
+	    if (data === "1") {
+	        $("#hidExistShimejikan").val(data);
+	    }
+	}).error(function(data){
+	    afAjaxWaitHide();
+	});
+
 	asDebugShowMap(xDataMap)
-	$("#idLayer3").load
-		(  "../tmf880/meisai_ajax_kensaku_crud.asp"
-		  , xDataMap
-		  , function(text, status) {
-		        afKensakuUpdate_CallBack(text, status);}
-		);
+
+	if ($("#hidExistShimejikan").val() === "0") {
+	    $("#idLayer3").load
+            (  "../tmf880/meisai_ajax_kensaku_crud.asp"
+            , xDataMap
+            , function(text, status) {
+                afKensakuUpdate_CallBack(text, status);}
+                );
+	}
 }
 
 //設定ボタンから実行(asOpenPopupMeisaiTestLayerAndKensaku()内で実行)
