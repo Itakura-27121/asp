@@ -174,7 +174,7 @@ on error resume next
 
 	'SQL文作成
 	xStr ="SELECT M_業態.業態CD, M_業態.業態名称, M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ.ﾒﾆｭｰｸﾞﾙｰﾌﾟCD, M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ.ﾒﾆｭｰｸﾞﾙｰﾌﾟ名称, M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ.販売チャネルCD "
-	xStr = xStr & " FROM VM_ﾒﾆｭｰｸﾞﾙｰﾌﾟ_項目追加 M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ,M_業態 "
+	xStr = xStr & " FROM VM_ﾒﾆｭｰｸﾞﾙｰﾌﾟ_項目追加 AS M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ,M_業態 "
 	xStr = xStr & " WHERE M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ.業態CD = M_業態.業態CD AND M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ.企業CD = M_業態.企業CD " 
 	xStr = xStr & " AND M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ.企業CD = " & aglngKigyoCd & " AND M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ.業態CD = " & agintGyotaiCd & " AND M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ.ﾒﾆｭｰｸﾞﾙｰﾌﾟCD = " & agintGroupCd
 
@@ -434,7 +434,7 @@ on error resume next
 	end if
 
 	'SQL文作成
-	xStr ="SELECT ﾒﾆｭｰｸﾞﾙｰﾌﾟ名称,販売チャネルCD,ﾕｰｻﾞID,更新日付 FROM VM_ﾒﾆｭｰｸﾞﾙｰﾌﾟ_項目追加 M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ"
+	xStr ="SELECT ﾒﾆｭｰｸﾞﾙｰﾌﾟ名称,販売チャネルCD,ﾕｰｻﾞID,更新日付 FROM VM_ﾒﾆｭｰｸﾞﾙｰﾌﾟ_項目追加"
 	xStr = xStr & " WHERE 企業CD = " & aglngKigyoCd & " AND 業態CD = " & agintGyotaiCd  & " AND ﾒﾆｭｰｸﾞﾙｰﾌﾟCD = " & agintGroupCd
 
 	objRS.Open xStr,objConn,3,3
@@ -613,7 +613,7 @@ on error resume next
 	end if
 
 	'データ重複チェック
-	xStr ="SELECT ﾒﾆｭｰｸﾞﾙｰﾌﾟCD FROM M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ_販売チャネル" 
+	xStr ="SELECT ﾒﾆｭｰｸﾞﾙｰﾌﾟCD FROM M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ" 
 	xStr = xStr & " WHERE 企業CD = " & aglngKigyoCd & " AND 業態CD = " & agintGyotaiCd  & " AND ﾒﾆｭｰｸﾞﾙｰﾌﾟCD = " & agintGroupCd
 
 	objRS.Open xStr,objConn
@@ -631,7 +631,7 @@ on error resume next
 	
 	objRS.Close
 	
-	xStr ="SELECT 企業CD,業態CD,ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,販売チャネルCD,ﾒﾆｭｰｸﾞﾙｰﾌﾟ名称,ﾕｰｻﾞID,更新日付 FROM M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ_販売チャネル"
+	xStr ="SELECT 企業CD,業態CD,ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,販売チャネルCD,ﾒﾆｭｰｸﾞﾙｰﾌﾟ名称,ﾕｰｻﾞID,更新日付 FROM VM_ﾒﾆｭｰｸﾞﾙｰﾌﾟ_項目追加"
 
     objRS.Open xStr,objConn,3,3
 
