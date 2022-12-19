@@ -126,10 +126,6 @@ Sub asMain()
         Call asResponseResult()
         Exit Sub
     End If
-    'Ì§²ÙÊß½æ“¾
-    If apstrParam_FilePath = "" Then
-        apstrParam_FilePath = afGetOutPutFilePath()
-    End If
     
     '‰Šúˆ—
     If apstrParam_CreateDate = "" Then
@@ -150,6 +146,10 @@ Sub asMain()
             End If
             
             apstrParam_CreateDate = cfSetDatetime()
+            'Ì§²ÙÊß½æ“¾
+            If apstrParam_FilePath = "" Then
+                apstrParam_FilePath = afGetOutPutFilePath()
+            End If
             xStartBatch = True
             If Not(afInsertLogAndWorkForTAPD30()) Then
                 apcurProgress = 500
@@ -174,6 +174,10 @@ Sub asMain()
             End If
             
             apstrParam_CreateDate = cfSetDatetime()
+            'Ì§²ÙÊß½æ“¾
+            If apstrParam_FilePath = "" Then
+                apstrParam_FilePath = afGetOutPutFilePath()
+            End If
             xStartBatch = True
             'WZ_ÊŞ¯Áˆ—Êß×Ò°À“o˜^
             If Not(afInsertBatchParam()) Then
@@ -1360,7 +1364,7 @@ Dim xPreviewScript
 	<input type="hidden" id="hidSelKigyo" value="<% = apstrParam_SelKigyo %>" />
 	<input type="hidden" id="hidTenpoList" value="<% = apstrParam_TenpoList %>" />
 	<input type="hidden" id="hidTemplateId" value="<% = apintParam_TemplateId %>" />
-	<input type="hidden" id="hidFilePath" value="<% = Replace(apstrParam_FilePath,"\\","\") %>" />
+	<input type="hidden" id="hidFilePath" value="<% = apstrParam_FilePath %>" />
 	<input type="hidden" id="hidFileName" value="<% = xFileName %>" />
 	<input type="hidden" id="hidShoriId" value="<% = apstrParam_ShoriId %>" />
 </div>
