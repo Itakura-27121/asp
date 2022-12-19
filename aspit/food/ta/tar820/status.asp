@@ -1364,7 +1364,7 @@ Dim xPreviewScript
 	<input type="hidden" id="hidSelKigyo" value="<% = apstrParam_SelKigyo %>" />
 	<input type="hidden" id="hidTenpoList" value="<% = apstrParam_TenpoList %>" />
 	<input type="hidden" id="hidTemplateId" value="<% = apintParam_TemplateId %>" />
-	<input type="hidden" id="hidFilePath" value="<% = apstrParam_FilePath %>" />
+	<input type="hidden" id="hidFilePath" value="<% = Replace(apstrParam_FilePath,"\\","\") %>" />
 	<input type="hidden" id="hidFileName" value="<% = xFileName %>" />
 	<input type="hidden" id="hidShoriId" value="<% = apstrParam_ShoriId %>" />
 </div>
