@@ -10,6 +10,7 @@ Sub asCreateHtml_Kensaku()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 16.12.15 No.16_059 レシピPJ(調理工程表) 新規作成 by 吉村
+'*              : Rev 22.11.24 No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 松尾
 '************************************************************************
 %>
 
@@ -158,19 +159,19 @@ Sub asCreateHtml_List()
             <div style="display: flex; justify-content: space-between;">
                 <div id="strLayoutName_<% cwStr(xIdx) %>" style="width: 342px; margin: 4px 0px;"><% cwStr(apLayoutListDBResult.RecordTbl(IDX_LAYOUT_NAME, xIdx)) %></div>
                 <div style="width: 195px;">
-                    <img id="btnSampleHonbu_<% cwStr(xIdx) %>" name="btnSampleHonbu" src="<% cwStr(G_CON_IMG_BTN_PREVIEW_SAMPLE_HONBU) %>" class="btnSample img_button"
+                    <img id="btnSampleHonbu_<% cwStr(xIdx) %>" data-idx="<% cwStr(xIdx) %>" name="btnSampleHonbu" src="<% cwStr(G_CON_IMG_BTN_PREVIEW_SAMPLE_HONBU) %>" class="btnSample img_button"
                      alt="サンプル(本部用)" title="サンプル(本部用)" />
-                    <img id="btnSampleTenpo_<% cwStr(xIdx) %>" name="btnSampleTenpo" src="<% cwStr(G_CON_IMG_BTN_PREVIEW_SAMPLE_TENPO) %>" class="btnSample img_button"
+                    <img id="btnSampleTenpo_<% cwStr(xIdx) %>" data-idx="<% cwStr(xIdx) %>" name="btnSampleTenpo" src="<% cwStr(G_CON_IMG_BTN_PREVIEW_SAMPLE_TENPO) %>" class="btnSample img_button"
                      alt="サンプル(店舗用)" title="サンプル(店舗用)" />
                 </div>
             </div>
         </td>
         <td class="cell_field">
-            <img id="btnEdit_<% cwStr(xIdx) %>" name="btnEdit" src="<% cwStr(G_CON_IMG_BTN_SUB_EDIT) %>" class="btnEdit img_button <% cwStr(cfIIf(xEditable, "", "img_hidden")) %>"
+            <img id="btnEdit_<% cwStr(xIdx) %>" data-idx="<% cwStr(xIdx) %>" name="btnEdit" src="<% cwStr(G_CON_IMG_BTN_SUB_EDIT) %>" class="btnEdit img_button <% cwStr(cfIIf(xEditable, "", "img_hidden")) %>"
              alt="編集" title="編集" />
-            <img id="btnCopy_<% cwStr(xIdx) %>" name="btnCopy" src="<% cwStr(G_CON_IMG_BTN_SUB_COPY) %>" class="btnCopy img_button"
+            <img id="btnCopy_<% cwStr(xIdx) %>" data-idx="<% cwStr(xIdx) %>" name="btnCopy" src="<% cwStr(G_CON_IMG_BTN_SUB_COPY) %>" class="btnCopy img_button"
              alt="複写" title="複写" />
-            <img id="btnDelete_<% cwStr(xIdx) %>" name="btnDelete" src="<% cwStr(G_CON_IMG_BTN_SUB_DELETE2) %>" class="btnDelete img_button <% cwStr(cfIIf(xDeletable, "", "img_hidden")) %>"
+            <img id="btnDelete_<% cwStr(xIdx) %>" data-idx="<% cwStr(xIdx) %>" name="btnDelete" src="<% cwStr(G_CON_IMG_BTN_SUB_DELETE2) %>" class="btnDelete img_button <% cwStr(cfIIf(xDeletable, "", "img_hidden")) %>"
              alt="削除" title="削除" />
         </td>
         <td class="cell_field cell_center">

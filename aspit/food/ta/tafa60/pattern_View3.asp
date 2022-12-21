@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*                  : Rev 18.6.20  No.18_019  売上データダウンロード項目追加の件(s-843) by 藤本
 '*                  : Rev 18.8.2   No.18_034 売上データダウンロード項目追加の件②(s-853) by 松尾み
 '*                  : Rev 20.6.18  No.119 【売上データダウンロード】FL管理用データの計算式に応援時間と人件費追加させる（s-1051）by 力久
+'*              	: Rev 22.11.24  V2A9-372 クレジット会社別、金券別の売上データダウンロード機能追加（s-1163） by 中間
 '*                  : Rev 22.12.21 V2A9-405 レスポンス向上対応（s-1180） by 白水
 '************************************************************************
 
@@ -22,6 +23,7 @@ Sub asCreatePatternHtml_3()
 '* 					: Rev 16.8.18  項目順の入力可能範囲を修正 by 藤本
 '*                  : Rev 18.6.20  No.18_019  売上データダウンロード項目追加の件(s-843) by 藤本
 '*                  : Rev 18.8.2   No.18_034 売上データダウンロード項目追加の件②(s-853) by 松尾み
+'*              	: Rev 22.11.24  V2A9-372 クレジット会社別、金券別の売上データダウンロード機能追加（s-1163） by 中間
 '*                  : Rev 22.12.21 V2A9-405 レスポンス向上対応（s-1180） by 白水
 '************************************************************************
 Dim xDLPatternName		'[M_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ].[ﾊﾟﾀｰﾝ名称]
@@ -83,6 +85,9 @@ Dim xDetailCalcInput3	'[WM_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ詳細].[計算入力値3]
 Dim xDetailCalcInput4	'[WM_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ詳細].[計算入力値4]
 Dim xDetailCalcInput5	'[WM_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ詳細].[計算入力値5]
 Dim xDetailCalcInput6	'[WM_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ詳細].[計算入力値6]
+
+Dim xDetailCdDes		'[WM_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ詳細].[CD指定]
+Dim xDetailCdDesKbn		'[WM_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ詳細].[CD指定区分]
 
 Dim xIdx
 Dim xIdx2
@@ -170,7 +175,7 @@ Dim xIdx2
 		</table>
 	</div>
 	<div id="divMeisaiBlock">
-		<table id="tblPatternMeisai" class="tbl_radius tbl_shadow tbl_border" style="margin-top: 20px;width:1650px;">
+		<table id="tblPatternMeisai" class="tbl_radius tbl_shadow tbl_border" style="margin-top: 20px;width:1760px;">
 		<tr>
 			<td class="common_search_cell_header cell_center" >項目順</td>
 			<td class="common_search_cell_header cell_center" >ヘッダ項目名</td>
@@ -184,6 +189,7 @@ Dim xIdx2
 			<td class="common_search_cell_header cell_center" >固定値</td>
 			<td class="common_search_cell_header cell_center" >フォーマット</td>
 			<td class="common_search_cell_header cell_center" >計算式</td>
+			<td class="common_search_cell_header cell_center" >CD指定</td>
 			<td class="common_search_cell_header cell_center" >ソート順</td>
 			<td class="common_search_cell_header cell_center" >選択</td>
 		</tr>
@@ -280,7 +286,10 @@ Dim xIdx2
 			xDetailCalcInput4	 = apPatternDetailListTbl(44, xIdx)
 			xDetailCalcInput5	 = apPatternDetailListTbl(45, xIdx)
             xDetailCalcInput6	 = apPatternDetailListTbl(46, xIdx)
-			
+
+            xDetailCdDes		 = apPatternDetailListTbl(47, xIdx)	' CD指定
+            xDetailCdDesKbn		 = apPatternDetailListTbl(48, xIdx)	' CD指定区分
+
 			If xOutputType = 1 Then
 				If xDetailColLength = 0 Then
 					xDetailColLength = NULL
@@ -452,6 +461,14 @@ Dim xIdx2
 				<input type="hidden" name="hidCalcInput4_<% = xIdx %>" id="hidCalcInput4_<% = xIdx %>" value="<% = xDetailCalcInput4 %>" />
 				<input type="hidden" name="hidCalcInput5_<% = xIdx %>" id="hidCalcInput5_<% = xIdx %>" value="<% = xDetailCalcInput5 %>" />
                 <input type="hidden" name="hidCalcInput6_<% = xIdx %>" id="hidCalcInput6_<% = xIdx %>" value="<% = xDetailCalcInput6 %>" />
+			</td>
+			<!-- CD指定 -->
+			<td class="cell_field">
+            <% If xDetailCdDesKbn = "0" Then %>
+				&nbsp;
+            <% Else %>
+				<input type="text" name="txtCdDes_<% = xIdx %>" id="txtCdDes_<% = xIdx %>" class="txtNum8" maxlength="8" value="<% = xDetailCdDes %>" />
+			<% End If %>
 			</td>
 			<!-- ソート順 -->
 			<td class="cell_field cell_button">

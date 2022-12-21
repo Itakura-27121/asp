@@ -63,8 +63,11 @@ Dim apUriageKubun4DBResult  '売上区分(クーポン釣有)
 Dim apUriageKubun5DBResult  '売上区分(クーポン釣無)
 Dim apUriageKubun6DBResult  '売上区分(掛売)
 Dim apUriageKubun7DBResult  '売上区分(その他支払種別)
-Dim apUriageTicketDBResult  '売上チケット
-Dim apKoguchiGenkinDBResult '小口現金科目
+Dim apUriageTicket3DBResult  '売上チケット(金券)
+Dim apUriageTicket4DBResult  '売上チケット(クーポン釣有)
+Dim apUriageTicket5DBResult  '売上チケット(クーポン釣無)
+Dim apSettingItem8DBResult  '小口現金科目(設定項目用)
+Dim apKoguchiGenkinDBResult '小口現金科目(科目や課区用)
     
     '--------------------------------------------------------
     ' セッションチェック
@@ -106,12 +109,14 @@ Dim apKoguchiGenkinDBResult '小口現金科目
     'agblnDebugMode  = True
     aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
     apstrResultMessage = ""
-    Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer2Edit.asp):apintMethod=" & apintMethod, "Debug", agstrLogName)
-    Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer2Edit.asp):aplngKigyoCode=" & aplngKigyoCode, "Debug", agstrLogName)
-    Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer2Edit.asp):aplngTenpoCode=" & aplngTenpoCode, "Debug", agstrLogName)
-    Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer2Edit.asp):apintMeisaiKubun=" & apintMeisaiKubun, "Debug", agstrLogName)
-    Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer2Edit.asp):apintDataSource=" & apintDataSource, "Debug", agstrLogName)
-    Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer2Edit.asp):aplngSettingItem=" & aplngSettingItem, "Debug", agstrLogName)
+    If agblnDebugMode Then
+        Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer2Edit.asp):apintMethod=" & apintMethod, "Debug", agstrLogName)
+        Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer2Edit.asp):aplngKigyoCode=" & aplngKigyoCode, "Debug", agstrLogName)
+        Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer2Edit.asp):aplngTenpoCode=" & aplngTenpoCode, "Debug", agstrLogName)
+        Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer2Edit.asp):apintMeisaiKubun=" & apintMeisaiKubun, "Debug", agstrLogName)
+        Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer2Edit.asp):apintDataSource=" & apintDataSource, "Debug", agstrLogName)
+        Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer2Edit.asp):aplngSettingItem=" & aplngSettingItem, "Debug", agstrLogName)
+    End If
     
     '--------------------------------------------------
     ' メイン処理
@@ -518,14 +523,14 @@ Dim xIdx
         aplngDebitKamokuCode    = 0
         apintDebitSubKamoku     = 0
         apstrDebitSubKamokuText = ""
-        apintDebitBumon         = 0
+        apintDebitBumon         = 1
         aplngDebitKaku          = 0
         apintDebitTaxKubun      = 0
         apstrDebitTaxKubunName  = ""
         aplngCreditKamokuCode    = 0
         apintCreditSubKamoku     = 0
         apstrCreditSubKamokuText = ""
-        apintCreditBumon         = 0
+        apintCreditBumon         = 1
         aplngCreditKaku          = 0
         apintCreditTaxKubun      = 0
         apstrCreditTaxKubunName  = ""
@@ -568,17 +573,17 @@ Dim xIdx
         xSql = xSql & " AND [M_売上区分].[売上区分CD] = [M_会計連携売上小口現金仕訳設定明細].[設定項目CD]"
         xSql = xSql & "), ISNULL((SELECT [支払項目名] FROM [M_売上区分2] WITH(NOLOCK)"
         xSql = xSql & " WHERE [M_売上区分2].[企業CD] = [M_会計連携売上小口現金仕訳設定明細].[企業CD]"
-        xSql = xSql & " AND [M_売上区分2].[店舗CD] = 0"
+        xSql = xSql & " AND [M_売上区分2].[店舗CD] = [M_会計連携売上小口現金仕訳設定明細].[店舗CD]"
         xSql = xSql & " AND [M_売上区分2].[売上区分CD] = [M_会計連携売上小口現金仕訳設定明細].[設定項目CD]"
         xSql = xSql & "), ISNULL((SELECT [支払項目名] FROM [M_売上区分] WITH(NOLOCK)"
         xSql = xSql & " WHERE [M_売上区分].[企業CD] = [M_会計連携売上小口現金仕訳設定明細].[企業CD]"
-        xSql = xSql & " AND [M_売上区分].[店舗CD] = [M_会計連携売上小口現金仕訳設定明細].[店舗CD]"
+        xSql = xSql & " AND [M_売上区分].[店舗CD] = 0"
         xSql = xSql & " AND [M_売上区分].[売上区分CD] = [M_会計連携売上小口現金仕訳設定明細].[設定項目CD]"
-        xSql = xSql & "), (SELECT [支払項目名] FROM [M_売上区分2] WITH(NOLOCK)"
+        xSql = xSql & "), ISNULL((SELECT [支払項目名] FROM [M_売上区分2] WITH(NOLOCK)"
         xSql = xSql & " WHERE [M_売上区分2].[企業CD] = [M_会計連携売上小口現金仕訳設定明細].[企業CD]"
         xSql = xSql & " AND [M_売上区分2].[店舗CD] = 0"
         xSql = xSql & " AND [M_売上区分2].[売上区分CD] = [M_会計連携売上小口現金仕訳設定明細].[設定項目CD]"
-        xSql = xSql & "))))"
+        xSql = xSql & "), ''))))"
         xSql = xSql & " END AS 設定項目名"              '2
         xSql = xSql & ",[借方_科目CD]"                  '3
         xSql = xSql & ",[借方_補助科目]"                '4
@@ -664,7 +669,8 @@ Dim xIdx
         xSql = xSql & "SELECT * FROM [M_会計連携売上小口現金仕訳設定明細] WITH(NOLOCK)"
         xSql = xSql & " WHERE [企業CD] = ?"
         xSql = xSql & " AND [店舗CD] = ?"
-        xSql = xSql & " AND [明細区分] = 9"
+        xSql = xSql & " AND [明細区分] IN (1, 9)"
+        xSql = xSql & " AND [明細区分] = TMP.値"
         xSql = xSql & ")"
         Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
         Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
@@ -696,7 +702,7 @@ Dim xIdx
             xSql = xSql & " [売上区分CD]"
             xSql = xSql & " FROM [M_売上区分] WITH(NOLOCK)"
             xSql = xSql & " WHERE [企業CD] = ?"
-            xSql = xSql & " AND [店舗CD] IN (0, ?)"
+            xSql = xSql & " AND [店舗CD] = ?"
             xSql = xSql & " AND [売上区分] = ?"
             Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
             Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
@@ -706,11 +712,37 @@ Dim xIdx
             xSql = xSql & " [売上区分CD]"
             xSql = xSql & " FROM [M_売上区分2] WITH(NOLOCK)"
             xSql = xSql & " WHERE [企業CD] = ?"
-            xSql = xSql & " AND [店舗CD] IN (0, ?)"
+            xSql = xSql & " AND [店舗CD] = ?"
             xSql = xSql & " AND [売上区分] = ?"
             Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
             Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
             Call xParameterList.AddNumeric(xIdx, 1, 0)
+            xSql = xSql & " UNION"
+            xSql = xSql & " SELECT"
+            xSql = xSql & " [売上区分CD]"
+            xSql = xSql & " FROM [M_売上区分] WITH(NOLOCK)"
+            xSql = xSql & " WHERE [企業CD] = ?"
+            xSql = xSql & " AND [店舗CD] = 0"
+            xSql = xSql & " AND [売上区分] = ?"
+            xSql = xSql & " AND NOT EXISTS (SELECT * FROM [M_売上区分] AS TMP WHERE TMP.[企業CD] = [M_売上区分].[企業CD] AND TMP.[店舗CD] = ?)"
+            xSql = xSql & " AND NOT EXISTS (SELECT * FROM [M_売上区分2] AS TMP WHERE TMP.[企業CD] = [M_売上区分].[企業CD] AND TMP.[店舗CD] = ?)"
+            Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
+            Call xParameterList.AddNumeric(xIdx, 1, 0)
+            Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
+            Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
+            xSql = xSql & " UNION"
+            xSql = xSql & " SELECT"
+            xSql = xSql & " [売上区分CD]"
+            xSql = xSql & " FROM [M_売上区分2] WITH(NOLOCK)"
+            xSql = xSql & " WHERE [企業CD] = ?"
+            xSql = xSql & " AND [店舗CD] = 0"
+            xSql = xSql & " AND [売上区分] = ?"
+            xSql = xSql & " AND NOT EXISTS (SELECT * FROM [M_売上区分] AS TMP WHERE TMP.[企業CD] = [M_売上区分2].[企業CD] AND TMP.[店舗CD] = ?)"
+            xSql = xSql & " AND NOT EXISTS (SELECT * FROM [M_売上区分2] AS TMP WHERE TMP.[企業CD] = [M_売上区分2].[企業CD] AND TMP.[店舗CD] = ?)"
+            Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
+            Call xParameterList.AddNumeric(xIdx, 1, 0)
+            Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
+            Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
             xSql = xSql & ") AS TMP"
             xSql = xSql & " LEFT JOIN [M_売上区分] AS 売上区分1 WITH(NOLOCK)"
             xSql = xSql & " ON 売上区分1.[企業CD] = ?"
@@ -859,19 +891,108 @@ Dim xIdx
         Next
         
         'SQL文(売上チケットリスト取得)
+        For xIdx = 0 To 2
+            xSql = ""
+            xSql = xSql & "SELECT"
+            xSql = xSql & " [ﾁｹｯﾄCD]"
+            xSql = xSql & ",[名称]"
+            xSql = xSql & " FROM [M_売上ﾁｹｯﾄ] WITH(NOLOCK)"
+            xSql = xSql & " WHERE [企業CD] = ?"
+            Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
+            Select Case xIdx
+            Case 0  '金券
+                xSql = xSql & " AND [ﾁｹｯﾄ区分] IN (0, 3)"
+            Case 1  'クーポン釣有
+                xSql = xSql & " AND [ﾁｹｯﾄ区分] = 2"
+            Case 2  'クーポン釣無
+                xSql = xSql & " AND [ﾁｹｯﾄ区分] = 1"
+            End Select
+            xSql = xSql & " AND NOT EXISTS ("
+            xSql = xSql & "SELECT * FROM [M_会計連携売上小口現金仕訳設定明細] WITH(NOLOCK)"
+            xSql = xSql & " WHERE [企業CD] = ?"
+            xSql = xSql & " AND [店舗CD] = ?"
+            xSql = xSql & " AND [明細区分] = ?"
+            Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
+            Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
+            Call xParameterList.AddInteger(xIdx + 3)
+            xSql = xSql & " AND [金券クーポン釣有無の取得先] = 1"
+            xSql = xSql & " AND [設定項目CD] = [M_売上ﾁｹｯﾄ].[ﾁｹｯﾄCD]"
+            xSql = xSql & ")"
+            xSql = xSql & " ORDER BY"
+            xSql = xSql & " [ﾁｹｯﾄCD]"
+            
+            'SQL実行
+            Select Case xIdx
+            Case 0  '金券
+                Set apUriageTicket3DBResult = cfSelectArrayData(xSql, xParameterList, "asLoadList(shiwakeConfig_loadLayer2Edit.asp)")
+                Select Case apUriageTicket3DBResult.Code
+                Case SQL_SUCCESS
+                    '成功（データあり）
+                Case SQL_DATA_NONE
+                    'データ無し
+                Case Else
+                    'DBエラー
+                    aplngResultCode = G_CON_RESULT_CODE_NG
+                    apstrResultMessage = MSG_ERR001
+                    Set xParameterList = Nothing
+                    Exit Sub
+                End Select
+            Case 1  'クーポン釣有
+                Set apUriageTicket4DBResult = cfSelectArrayData(xSql, xParameterList, "asLoadList(shiwakeConfig_loadLayer2Edit.asp)")
+                Select Case apUriageTicket4DBResult.Code
+                Case SQL_SUCCESS
+                    '成功（データあり）
+                Case SQL_DATA_NONE
+                    'データ無し
+                Case Else
+                    'DBエラー
+                    aplngResultCode = G_CON_RESULT_CODE_NG
+                    apstrResultMessage = MSG_ERR001
+                    Set xParameterList = Nothing
+                    Exit Sub
+                End Select
+            Case 2  'クーポン釣無
+                Set apUriageTicket5DBResult = cfSelectArrayData(xSql, xParameterList, "asLoadList(shiwakeConfig_loadLayer2Edit.asp)")
+                Select Case apUriageTicket5DBResult.Code
+                Case SQL_SUCCESS
+                    '成功（データあり）
+                Case SQL_DATA_NONE
+                    'データ無し
+                Case Else
+                    'DBエラー
+                    aplngResultCode = G_CON_RESULT_CODE_NG
+                    apstrResultMessage = MSG_ERR001
+                    Set xParameterList = Nothing
+                    Exit Sub
+                End Select
+            End Select
+            
+            xParameterList.Clear()
+        Next
+        
+        'SQL文(小口現金科目リスト取得)
         xSql = ""
         xSql = xSql & "SELECT"
-        xSql = xSql & " [ﾁｹｯﾄCD]"
-        xSql = xSql & ",[名称]"
-        xSql = xSql & " FROM [M_売上ﾁｹｯﾄ] WITH(NOLOCK)"
+        xSql = xSql & " [科目CD]"
+        xSql = xSql & ",[科目名称]"
+        xSql = xSql & " FROM [M_小口現金科目] WITH(NOLOCK)"
         xSql = xSql & " WHERE [企業CD] = ?"
-        xSql = xSql & " ORDER BY"
-        xSql = xSql & " [ﾁｹｯﾄCD]"
         Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
+        xSql = xSql & " AND NOT EXISTS ("
+        xSql = xSql & "SELECT * FROM [M_会計連携売上小口現金仕訳設定明細] WITH(NOLOCK)"
+        xSql = xSql & " WHERE [企業CD] = ?"
+        xSql = xSql & " AND [店舗CD] = ?"
+        xSql = xSql & " AND [明細区分] = 8"
+        Call xParameterList.AddNumeric(aplngKigyoCode, 8, 0)
+        Call xParameterList.AddNumeric(aplngTenpoCode, 4, 0)
+        xSql = xSql & " AND [設定項目CD] = [M_小口現金科目].[科目CD]"
+        xSql = xSql & ")"
+        xSql = xSql & " ORDER BY"
+        xSql = xSql & " [科目CD]"
         
         'SQL実行
-        Set apUriageTicketDBResult = cfSelectArrayData(xSql, xParameterList, "asLoadList(shiwakeConfig_loadLayer2Edit.asp)")
-        Select Case apUriageTicketDBResult.Code
+        Set apSettingItem8DBResult = cfSelectArrayData(xSql, xParameterList, "asLoadList(shiwakeConfig_loadLayer2Edit.asp)")
+        Select Case apSettingItem8DBResult.Code
         Case SQL_SUCCESS
             '成功（データあり）
         Case SQL_DATA_NONE
@@ -883,6 +1004,7 @@ Dim xIdx
             Set xParameterList = Nothing
             Exit Sub
         End Select
+        
         xParameterList.Clear()
     End If
     
@@ -924,7 +1046,7 @@ Sub asCreateHtml()
 '*  更新履歴    : Rev 22.9.22  V2A9-359 仕訳データダウンロード機能の追加（s-1157） by 吉村
 '************************************************************************
 Dim xDataSourceDisabled
-Dim xSettingItemDisplay(9)
+Dim xSettingItemDisplay(12)
 Dim xSettingItem2Display
 Dim xSettingItem3Display
 Dim xSettingItem4Display
@@ -943,13 +1065,13 @@ Dim xIdx
         xDataSourceDisabled = "disabled=""disabled"" "
     End Select
     '設定項目
-    For xIdx = 0 To 9
+    For xIdx = 0 To 12
         xSettingItemDisplay(xIdx) = "display:none"
     Next
     Select Case apintMeisaiKubun
     Case 3,4,5
         If apintDataSource = 1 Then
-            xSettingItemDisplay(0) = "display:inline-block"
+            xSettingItemDisplay(apintMeisaiKubun + 7) = "display:inline-block"
         Else
             xSettingItemDisplay(apintMeisaiKubun) = "display:inline-block"
         End If
@@ -1056,13 +1178,6 @@ Dim xIdx
                 </td>
                 <td class="cell_field cell_left" id="tdShiwakeConfigLayer2Edit_SettingItem">
                 <% If apintMethod = P_CON_METHOD_CREATE Then %>
-                    <select id="selShiwakeConfigLayer2Edit_SettingItem0" class="sel_100per setting-item" style="<%= xSettingItemDisplay(0) %>">
-                    <% If apUriageTicketDBResult.Code = SQL_SUCCESS Then %>
-                    <%  For xIdx = 0 To UBound(apUriageTicketDBResult.RecordTbl, 2) %>
-                        <option value="<% cwStr(apUriageTicketDBResult.RecordTbl(0, xIdx)) %>"><% cwStr(apUriageTicketDBResult.RecordTbl(1, xIdx)) %></option>
-                    <%  Next %>
-                    <% End If %>
-                    </select>
                     <select id="selShiwakeConfigLayer2Edit_SettingItem1" class="sel_100per setting-item" style="<%= xSettingItemDisplay(1) %>">
                     <% If apUriageKubun1DBResult.Code = SQL_SUCCESS Then %>
                     <%  For xIdx = 0 To UBound(apUriageKubun1DBResult.RecordTbl, 2) %>
@@ -1114,15 +1229,36 @@ Dim xIdx
                     </select>
                     <select id="selShiwakeConfigLayer2Edit_SettingItem8" class="sel_100per setting-item" style="<%= xSettingItemDisplay(8) %>"
                      onchange="asOnChangeSettingItem8()">
-                    <% If apKoguchiGenkinDBResult.Code = SQL_SUCCESS Then %>
-                    <%  For xIdx = 0 To UBound(apKoguchiGenkinDBResult.RecordTbl, 2) %>
-                        <option value="<% cwStr(apKoguchiGenkinDBResult.RecordTbl(0, xIdx)) %>"><% cwStr(apKoguchiGenkinDBResult.RecordTbl(1, xIdx)) %></option>
+                    <% If apSettingItem8DBResult.Code = SQL_SUCCESS Then %>
+                    <%  For xIdx = 0 To UBound(apSettingItem8DBResult.RecordTbl, 2) %>
+                        <option value="<% cwStr(apSettingItem8DBResult.RecordTbl(0, xIdx)) %>"><% cwStr(apSettingItem8DBResult.RecordTbl(1, xIdx)) %></option>
                     <%  Next %>
                     <% End If %>
                     </select>
                     <span id="spanShiwakeConfigLayer2Edit_SettingItem9" class="setting-item" style="<%= xSettingItemDisplay(9) %>">現金過不足</span>
+                    <select id="selShiwakeConfigLayer2Edit_SettingItem10" class="sel_100per setting-item" style="<%= xSettingItemDisplay(10) %>">
+                    <% If apUriageTicket3DBResult.Code = SQL_SUCCESS Then %>
+                    <%  For xIdx = 0 To UBound(apUriageTicket3DBResult.RecordTbl, 2) %>
+                        <option value="<% cwStr(apUriageTicket3DBResult.RecordTbl(0, xIdx)) %>"><% cwStr(apUriageTicket3DBResult.RecordTbl(1, xIdx)) %></option>
+                    <%  Next %>
+                    <% End If %>
+                    </select>
+                    <select id="selShiwakeConfigLayer2Edit_SettingItem11" class="sel_100per setting-item" style="<%= xSettingItemDisplay(11) %>">
+                    <% If apUriageTicket4DBResult.Code = SQL_SUCCESS Then %>
+                    <%  For xIdx = 0 To UBound(apUriageTicket4DBResult.RecordTbl, 2) %>
+                        <option value="<% cwStr(apUriageTicket4DBResult.RecordTbl(0, xIdx)) %>"><% cwStr(apUriageTicket4DBResult.RecordTbl(1, xIdx)) %></option>
+                    <%  Next %>
+                    <% End If %>
+                    </select>
+                    <select id="selShiwakeConfigLayer2Edit_SettingItem12" class="sel_100per setting-item" style="<%= xSettingItemDisplay(12) %>">
+                    <% If apUriageTicket5DBResult.Code = SQL_SUCCESS Then %>
+                    <%  For xIdx = 0 To UBound(apUriageTicket5DBResult.RecordTbl, 2) %>
+                        <option value="<% cwStr(apUriageTicket5DBResult.RecordTbl(0, xIdx)) %>"><% cwStr(apUriageTicket5DBResult.RecordTbl(1, xIdx)) %></option>
+                    <%  Next %>
+                    <% End If %>
+                    </select>
                 <% Else %>
-                    <%= apstrSettingItemName %>
+                    <% cwStr(apstrSettingItemName) %>
                     <input type="hidden" id="hidShiwakeConfigLayer2Edit_SettingItem" value="<%= aplngSettingItem %>" />
                 <% End If %>
                 </td>
@@ -1150,7 +1286,7 @@ Dim xIdx
                     <%  Next %>
                     <% End If %>
                     </select>
-                    <span id="spanShiwakeConfigLayer2Edit_DebitKamoku" style="<%= cfIIf(apintMeisaiKubun = 8, "", "display:none") %>"></span>
+                    <span id="spanShiwakeConfigLayer2Edit_DebitKamoku" style="<%= cfIIf(apintMeisaiKubun = 8, "", "display:none") %>"><% cwStr(cfIIf(apintMethod = P_CON_METHOD_SHOW And apintMeisaiKubun = 8, apstrSettingItemName, "")) %></span>
                 </td>
             </tr>
             <tr>
@@ -1395,7 +1531,8 @@ Sub asCreateHtml_DescriptionContent()
                 現金、クレジット、掛売、その他の支払種別：現金、掛売、その他…売上区分マスタの売上区分が現金、クレジット、掛売、その他の登録内容<br>
                 金券、クーポン釣有、クーポン釣無の支払種別…金券、クーポン釣有無の取得先の選択内容により表示内容変わります<br>
                 小口現金科目…小口現金科目マスタの登録内容<br>
-                現金過不足…現金過不足（売上日報の過不足）
+                現金過不足…現金過不足（売上日報の過不足）<br>
+                過不足の金額が不足(マイナス)の場合、借方と貸方の科目が入れ替わります
             </td>
         </tr>
     </tbody>
@@ -1466,8 +1603,8 @@ Sub asCreateHtml_DescriptionContent()
                 明細区分が小口現金科目の場合に選択可能となります<br>
                 空<br>
                 対象外<br>
-                10%<br>
-                8%(軽)
+                <% = apTaxRateStandard %>%<br>
+                <% = apTaxRateReduced %>%(軽)
             </td>
         </tr>
         <tr>
@@ -1475,7 +1612,7 @@ Sub asCreateHtml_DescriptionContent()
                 税区分<br>名称
             </td>
             <td class="cell_field cell_left">
-                税区分が10%または8%(軽)選択時入力可能となります<br>
+                税区分が<% = apTaxRateStandard %>%または<% = apTaxRateReduced %>%(軽)選択時入力可能となります<br>
                 全角10文字入力可能<br><br><br>
             </td>
         </tr>
@@ -1545,8 +1682,8 @@ Sub asCreateHtml_DescriptionContent()
                 明細区分が小口現金科目の場合に選択可能となります<br>
                 空<br>
                 対象外<br>
-                10%<br>
-                8%(軽)
+                <% = apTaxRateStandard %>%<br>
+                <% = apTaxRateReduced %>%(軽)
             </td>
         </tr>
         <tr>
@@ -1554,9 +1691,9 @@ Sub asCreateHtml_DescriptionContent()
                 税区分<br>名称
             </td>
             <td class="cell_field cell_left">
-                税区分が10%または8%(軽)選択時入力可能となります<br>
+                税区分が<% = apTaxRateStandard %>%または<% = apTaxRateReduced %>%(軽)選択時入力可能となります<br>
                 全角10文字入力可能<br>
-                ※明細区分が現金の場合、課税10% or 課税8%(軽)が表示されます
+                ※明細区分が現金の場合、課税<% = apTaxRateStandard %>% or 課税<% = apTaxRateReduced %>%(軽)が表示されます
             </td>
         </tr>
     </tbody>

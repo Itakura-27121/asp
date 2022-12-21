@@ -57,9 +57,11 @@ Dim apstrResultMessage
     'agblnDebugMode  = True
     aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
     apstrResultMessage = ""
-    Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer1List.asp):apintMethod=" & apintMethod, "Debug", agstrLogName)
-    Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer1List.asp):aplngKigyoCode=" & aplngKigyoCode, "Debug", agstrLogName)
-    Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer1List.asp):aplngTenpoCode=" & aplngTenpoCode, "Debug", agstrLogName)
+    If agblnDebugMode Then
+        Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer1List.asp):apintMethod=" & apintMethod, "Debug", agstrLogName)
+        Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer1List.asp):aplngKigyoCode=" & aplngKigyoCode, "Debug", agstrLogName)
+        Call csOutputLogTxt(err.number, "(shiwakeConfig_loadLayer1List.asp):aplngTenpoCode=" & aplngTenpoCode, "Debug", agstrLogName)
+    End If
     
     '--------------------------------------------------
     ' メイン処理
@@ -404,7 +406,7 @@ Dim xIdx
     xSql = xSql & " END AS 借方_課区名称"               '13
     xSql = xSql & ",[借方_税区分]"                      '14
     xSql = xSql & ",CASE WHEN [明細区分] = 8"
-    xSql = xSql & " THEN (CASE [借方_税区分] WHEN 1 THEN '対象外' WHEN 2 THEN '10%' WHEN 3 THEN '8%(軽)' ELSE '空' END)"
+    xSql = xSql & " THEN (CASE [借方_税区分] WHEN 1 THEN '対象外' WHEN 2 THEN '" & apTaxRateStandard & "%' WHEN 3 THEN '" & apTaxRateReduced & "%(軽)' ELSE '空' END)"
     xSql = xSql & " ELSE ''"
     xSql = xSql & " END AS 借方_税区分区分名称"         '15
     xSql = xSql & ",[借方_税区分名称]"                  '16
@@ -505,7 +507,34 @@ Sub asCreateHtml()
 '*  備考        : 
 '*  更新履歴    : Rev 22.9.22  V2A9-359 仕訳データダウンロード機能の追加（s-1157） by 吉村
 '************************************************************************
+Dim xHasGray
 Dim xIdx
+
+    xHasGray = False
+    If apMeisaiDBResult.RecordCnt() > 0 Then
+        For xIdx = 0 To UBound(apMeisaiDBResult.RecordTbl, 2)
+            If IsNull(apMeisaiDBResult.RecordTbl(4, xIdx)) Then
+                xHasGray = True
+                Exit For
+            End If
+            If IsNull(apMeisaiDBResult.RecordTbl(6, xIdx)) Then
+                xHasGray = True
+                Exit For
+            End If
+            If IsNull(apMeisaiDBResult.RecordTbl(13, xIdx)) Then
+                xHasGray = True
+                Exit For
+            End If
+            If IsNull(apMeisaiDBResult.RecordTbl(18, xIdx)) Then
+                xHasGray = True
+                Exit For
+            End If
+            If IsNull(apMeisaiDBResult.RecordTbl(25, xIdx)) Then
+                xHasGray = True
+                Exit For
+            End If
+        Next
+    End If
     'HTML作成
     Response.Clear()
     Response.ContentType = "text/html"
@@ -553,6 +582,16 @@ Dim xIdx
     <% If apMeisaiDBResult.RecordCnt() > 0 Then %>
     <img src="<% = G_CON_IMG_CMD_COPY %>" alt="複写登録" class="img_left img_button" onclick="onClickShiwakeConfig_Copy();" />
     <% End If %>
+    <% If xHasGray Then %>
+    <table style="height: 26px; margin: auto 0 auto 50px;">
+    <tbody>
+        <tr>
+            <td style="width: 40px; background:linear-gradient(to bottom, #C0C0C0, #999999);"></td>
+            <td style="padding: 0 10px;">参照するマスタデータ無</td>
+        </tr>
+    </tbody>
+    </table>
+    <% End If %>
 </div>
 
 <%  If apMeisaiDBResult.RecordCnt() > 0 Then %>
@@ -594,7 +633,7 @@ Dim xIdx
                 <%'2:金券クーポン釣有無の取得先、3:設定項目CD %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(3, xIdx)) %>
             </td>
-            <td class="cell_field cell_left">
+            <td class="cell_field cell_left<%= cfIIf(IsNull(apMeisaiDBResult.RecordTbl(4, xIdx)), " cell_gray", "")%>">
                 <%'0&2&3:主キー項目、4:設定項目名称 %>
                 <span class="forLinkText" onclick="asLoadLayerEdit(<% cwStr(apMeisaiDBResult.RecordTbl(0, xIdx)) %>,<% cwStr(apMeisaiDBResult.RecordTbl(2, xIdx)) %>,<% cwStr(apMeisaiDBResult.RecordTbl(3, xIdx)) %>)">
                 <% cwStr(apMeisaiDBResult.RecordTbl(4, xIdx)) %>
@@ -604,7 +643,7 @@ Dim xIdx
                 <%'5:借方_科目CD %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(5, xIdx)) %>
             </td>
-            <td class="cell_field cell_left">
+            <td class="cell_field cell_left<%= cfIIf(IsNull(apMeisaiDBResult.RecordTbl(6, xIdx)), " cell_gray", "")%>">
                 <%'6:借方_科目名称 %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(6, xIdx)) %>
             </td>
@@ -624,7 +663,7 @@ Dim xIdx
                 <%'12:借方_課区 %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(12, xIdx)) %>
             </td>
-            <td class="cell_field cell_left">
+            <td class="cell_field cell_left<%= cfIIf(IsNull(apMeisaiDBResult.RecordTbl(13, xIdx)), " cell_gray", "")%>">
                 <%'13:借方_課区名称 %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(13, xIdx)) %>
             </td>
@@ -640,7 +679,7 @@ Dim xIdx
                 <%'17:貸方_科目CD %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(17, xIdx)) %>
             </td>
-            <td class="cell_field cell_left">
+            <td class="cell_field cell_left<%= cfIIf(IsNull(apMeisaiDBResult.RecordTbl(18, xIdx)), " cell_gray", "")%>">
                 <%'18:貸方_科目名称 %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(18, xIdx)) %>
             </td>
@@ -660,7 +699,7 @@ Dim xIdx
                 <%'24:貸方_課区 %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(24, xIdx)) %>
             </td>
-            <td class="cell_field cell_left">
+            <td class="cell_field cell_left<%= cfIIf(IsNull(apMeisaiDBResult.RecordTbl(25, xIdx)), " cell_gray", "")%>">
                 <%'25:貸方_課区名称 %>
                 <% cwStr(apMeisaiDBResult.RecordTbl(25, xIdx)) %>
             </td>

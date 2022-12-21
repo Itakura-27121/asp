@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴		: Rev 13.7.22  新規作成 by 佐藤
 '*	         		: Rev 18.8.1   No.18_034  売上データダウンロード項目追加の件②(s-853) by 松尾み 
 '*                  : Rev 20.6.18  No.119 【売上データダウンロード】FL管理用データの計算式に応援時間と人件費追加させる（s-1051）by 力久
+'*	             	: Rev 22.11.24  V2A9-372 クレジット会社別、金券別の売上データダウンロード機能追加（s-1163） by 中間
 '************************************************************************
 
 Sub asCreatePatternHtml_2()
@@ -18,6 +19,7 @@ Sub asCreatePatternHtml_2()
 '*	備考			:
 '*	更新履歴		: Rev 13.7.22  新規作成 by 佐藤
 '* 					: Rev 16.8.18  項目順の入力可能範囲を修正 by 藤本
+'*	             	: Rev 22.11.24  V2A9-372 クレジット会社別、金券別の売上データダウンロード機能追加（s-1163） by 中間
 '************************************************************************
 Dim xDLPatternName		'[M_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ].[ﾊﾟﾀｰﾝ名称]
 Dim xOutputType			'[M_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ].[出力形式]
@@ -40,6 +42,7 @@ Dim xDetailColScale		'[WM_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ詳細].[出力小数点桁数]
 Dim xDetailFormat		'[WM_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ詳細].[出力ﾌｫｰﾏｯﾄ]
 Dim xDetailIsSummary	'[WM_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ詳細].[集計対象]
 Dim xDetailFormatTarget	'[WM_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ詳細].[ﾌｫｰﾏｯﾄ対象]
+Dim xDetailCdDes		'[WM_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ詳細].[CD指定]
 Dim xIdx
 
 
@@ -172,6 +175,7 @@ Dim xIdx
 			xDetailFormat		 = apPatternDetailListTbl(9, xIdx)
 			xDetailIsSummary	 = apPatternDetailListTbl(10, xIdx)
 			xDetailFormatTarget	 = apPatternDetailListTbl(11, xIdx)
+			xDetailCdDes		 = apPatternDetailListTbl(47, xIdx)
 %>
 			<tr id="trPatternMeisai_<% = xIdx %>">
 				<td class="cell_field cell_center">
@@ -199,6 +203,7 @@ Dim xIdx
 					<input type="hidden" name="txtColLength_<% = xIdx %>" id="txtColLength_<% = xIdx %>" value="<% = xDetailColLength %>" />
 					<input type="hidden" name="txtColScale_<% = xIdx %>" id="txtColScale_<% = xIdx %>" value="<% = xDetailColScale %>" />
 					<input type="hidden" name="hidColFixType_<% = xIdx %>" id="hidColFixType_<% = xIdx %>" value="<% = xDetailColFixType %>" />
+					<input type="hidden" name="txtCdDes_<% = xIdx %>" id="txtCdDes_<% = xIdx %>" value="<% = xDetailCdDes %>" />
 <%			Select Case CLng(xDetailColFixType)
             Case P_CON_DETAIL_COL_FIX_TYPE_DB_VALUE , P_CON_DETAIL_COL_FIX_TYPE_CALC_VALUE   
             Case Else   '固定出力項目のみ%>

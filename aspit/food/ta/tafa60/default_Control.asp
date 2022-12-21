@@ -14,6 +14,7 @@ Response.Charset = "Shift_JIS"
 '*                  : Rev 20.12.25 No.219 【保守】携帯の検品画面に本部単価合計が表示されている by 松尾
 '*                  : Rev 21.6.25  No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '*                  : Rev 22.3.3   No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by tamura
+'*	             	: Rev 22.11.24  V2A9-372 クレジット会社別、金券別の売上データダウンロード機能追加（s-1163） by 中間
 '************************************************************************
 
 
@@ -218,7 +219,7 @@ Dim xResultCode
     xStr = xStr & " SELECT"
     xStr = xStr & " 0 AS 固定値区分"
     xStr = xStr & ",sys.columns.name AS 項目名"
-    xStr = xStr & ",(CASE sys.columns.system_type_id WHEN 60 THEN 0 WHEN 108 THEN 0 ELSE 1 END) AS 項目型" '型情報詳細はsys.types参照
+    xStr = xStr & ",(CASE sys.columns.system_type_id WHEN 56 THEN 0 WHEN 60 THEN 0 WHEN 108 THEN 0 ELSE 1 END) AS 項目型" '型情報詳細はsys.types参照
     xStr = xStr & ",sys.columns.column_id"
     xStr = xStr & ",M_DL項目設定.項目型 AS ﾌｫｰﾏｯﾄ対象"
 	xStr = xStr & ",3 AS ソート用"
@@ -306,6 +307,7 @@ Function afMakeWorkPatternDetailList()
 '*	更新履歴		: Rev 13.7.22  新規作成 by 佐藤
 '*  				: Rev 16.8.18  計算式項目の追加,項目順の10倍表示 by 藤本
 '*                  : Rev 18.8.2   No.18_034 売上データダウンロード項目追加の件②(s-853) by 松尾み
+'*	             	: Rev 22.11.24  V2A9-372 クレジット会社別、金券別の売上データダウンロード機能追加（s-1163） by 中間
 '************************************************************************
 Dim xPatternKbn
 Dim xPatternKbnName
@@ -371,7 +373,9 @@ Dim xParameterList
 	xStr = xStr & ",[計算入力値3] "
 	xStr = xStr & ",[計算入力値4] "
     xStr = xStr & ",[計算入力値5] "
-	xStr = xStr & ",[計算入力値6]) "
+	xStr = xStr & ",[計算入力値6]"
+	xStr = xStr & ",[CD指定]"
+	xStr = xStr & ",[CD指定区分]) "
 	
 	xStr = xStr & "SELECT"
 	xStr = xStr & " ? "
@@ -435,7 +439,10 @@ Dim xParameterList
 	xStr = xStr & ",[M_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ詳細].[計算入力値4] "
 	xStr = xStr & ",[M_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ詳細].[計算入力値5] "
     xStr = xStr & ",[M_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ詳細].[計算入力値6] "
-	
+
+    xStr = xStr & ",[M_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ詳細].[CD指定] "
+    xStr = xStr & ",[M_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ詳細].[CD指定区分] "
+
 	xStr = xStr & " FROM [M_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ詳細]"
 	
 	xStr = xStr & " LEFT JOIN [M_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ]"
@@ -483,6 +490,7 @@ Function afGetWorkPatternDetailList(ByRef rListTbl(), ByRef rListCnt)
 '*	備考			:
 '*	更新履歴		: Rev 13.7.22  新規作成 by 佐藤
 '*                  : Rev 18.8.2   No.18_034 売上データダウンロード項目追加の件②(s-853) by 松尾み
+'*	             	: Rev 22.11.24 V2A9-372 クレジット会社別、金券別の売上データダウンロード機能追加（s-1163） by 中間
 '************************************************************************
 Dim xParameterList
 Dim xResultCode
@@ -541,6 +549,9 @@ Dim xResultCode
 	xStr = xStr & ",[計算入力値4] "
 	xStr = xStr & ",[計算入力値5] "
     xStr = xStr & ",[計算入力値6] "
+
+    xStr = xStr & ",[CD指定] "
+    xStr = xStr & ",[CD指定区分] "
 	
 	xStr = xStr & " FROM"
 	xStr = xStr & " [WM_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ詳細]"
@@ -834,6 +845,7 @@ Function afUpdateWorkPatternDetailList_Detail()
 '*          		: Rev 16.8.18  処理を分割し、更新すべき項目のみ更新するよう修正 by 藤本
 '*                  : Rev 18.6.20  No.18_019  売上データダウンロード項目追加の件(s-843) by 藤本
 '*                  : Rev 18.8.2   No.18_034 売上データダウンロード項目追加の件②(s-853) by 松尾み
+'*	             	: Rev 22.11.24  V2A9-372 クレジット会社別、金券別の売上データダウンロード機能追加（s-1163） by 中間
 '************************************************************************
 Dim xSortOrder
 Dim xHeadColName
@@ -1043,7 +1055,10 @@ Dim xParameterList
 
                 xStr = xStr & ",[計算入力値6] = ? "	
 			    Call xParameterList.AddNumeric(cfNullToDefault(Request("hidCalcInput6_" & xIdx), 0), 9, 2)
-    		
+
+                xStr = xStr & ",[CD指定] = ? "	
+			    Call xParameterList.AddNumeric(cfNullToDefault(Request("txtCdDes_" & xIdx), 0), 8, 0)
+
 				xStr = xStr & " WHERE [SESSIONID] = ? "
 				Call xParameterList.AddVarchar(apstrSessionId, 20)
 				
@@ -1100,6 +1115,7 @@ Function afUpdateWorkPatternDetailList_Summary()
 '*                  : Rev 18.6.20  No.18_019  売上データダウンロード項目追加の件(s-843) by 藤本
 '*                  : Rev 18.8.2   No.18_034 売上データダウンロード項目追加の件②(s-853) by 松尾み
 '*                  : Rev 19.9.12  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 白水
+'*           	  	: Rev 22.11.24  V2A9-372 クレジット会社別、金券別の売上データダウンロード機能追加（s-1163） by 中間
 '************************************************************************
 Dim xSortOrder
 Dim xHeadColName
@@ -1108,6 +1124,7 @@ Dim xColType
 Dim xColFixType
 Dim xColFixValue
 Dim xColFormatTarget
+Dim xCdDes
 Dim xRecCnt
 Dim xIdx
 Dim xResultCode
@@ -1170,6 +1187,7 @@ Dim xParameterList
 				xColType = cfNullToZero(Request("selColType_" & xIdx))
 				xColFixType = cfNullToZero(Request("hidColFixType_" & xIdx))
 				xColFixValue = cfIIf(xColFixType = 0 Or xColFixType = 5, NULL, Request("txtColFixValue_" & xIdx))
+				xCdDes = cfCheckNullToDefault(Request("txtCdDes_" & xIdx),Request("txtCdDes_" & xIdx),NULL)
 
 				xParameterList.Clear()
 				
@@ -1314,6 +1332,9 @@ Dim xParameterList
                     End If
                 End If
 
+				xStr = xStr & ",[CD指定] = ? "
+				Call xParameterList.AddNumeric(xCdDes, 8, 0)
+
 				xStr = xStr & " WHERE [SESSIONID] = ? "
 				Call xParameterList.AddVarchar(apstrSessionId, 20)
 				
@@ -1384,7 +1405,9 @@ Dim xParameterList
 				xStr = xStr & ",[出力小数点桁数]"
 				xStr = xStr & ",[出力ﾌｫｰﾏｯﾄ]"
 				xStr = xStr & ",[集計対象]"
-				xStr = xStr & ",[ﾌｫｰﾏｯﾄ対象])"
+				xStr = xStr & ",[ﾌｫｰﾏｯﾄ対象]"
+				xStr = xStr & ",[CD指定]"
+				xStr = xStr & ",[CD指定区分])"
 				
 				xStr = xStr & "VALUES"
 				xStr = xStr & "(? "
@@ -1428,9 +1451,24 @@ Dim xParameterList
 				xStr = xStr & ",0"							
 				xStr = xStr & ",0"							
 				xStr = xStr & ",0"							
-				xStr = xStr & ", ? )" 
+				xStr = xStr & ", ?" 
 				Call xParameterList.AddNumeric(xColFormatTarget, 1, 0)
 				
+				xStr = xStr & ", NULL" 
+
+				SELECT CASE xViewColName
+					CASE "クレジット会社CD指定_件数"
+						xStr = xStr & ",1)"
+					CASE "クレジット会社CD指定_金額"
+						xStr = xStr & ",2)"
+					CASE "チケットCD指定_件数"
+						xStr = xStr & ",3)"
+					CASE "チケットCD指定_金額"
+						xStr = xStr & ",4)"
+					CASE Else
+						xStr = xStr & ",0)"
+				End SELECT
+
 				'INSERT実行
 			    xResultCode = cfExecuteSql_CPT(xStr, xParameterList, xRecCnt, "afUpdateWorkPatternDetailList_Detail(default_Control.asp)", apstrPGID, apblnDebugMode)
 			    Select Case xResultCode
@@ -1662,6 +1700,7 @@ Function afInsertPatternDetailList(ByVal vPatternCd)
 '*	更新履歴		: Rev 13.7.22  新規作成 by 佐藤
 '*  				: Rev 16.8.18  計算式項目の追加 by 藤本
 '*                  : Rev 18.8.2   No.18_034 売上データダウンロード項目追加の件②(s-853) by 松尾み
+'*           	  	: Rev 22.11.24  V2A9-372 クレジット会社別、金券別の売上データダウンロード機能追加（s-1163） by 中間
 '************************************************************************
 Dim xSortOrder
 Dim xHeadColName
@@ -1726,6 +1765,9 @@ Dim xParameterList
     xStr = xStr & ",[計算入力値5] "
 	xStr = xStr & ",[計算入力値6] "
 
+    xStr = xStr & ",[CD指定] "
+	xStr = xStr & ",[CD指定区分] "
+
 	xStr = xStr & ",[ﾕｰｻﾞID]"
 	xStr = xStr & ",[更新日付]"
 	xStr = xStr & ")"
@@ -1782,6 +1824,9 @@ Dim xParameterList
     xStr = xStr & ",[計算入力値4] "
     xStr = xStr & ",[計算入力値5] "
     xStr = xStr & ",[計算入力値6] "
+
+    xStr = xStr & ",[CD指定] "
+	xStr = xStr & ",[CD指定区分] "
 	
 	xStr = xStr & ", ? "
 	Call xParameterList.AddVarchar(apstrLogonUserId, 8)

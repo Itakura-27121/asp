@@ -126,10 +126,6 @@ Sub asMain()
         Call asResponseResult()
         Exit Sub
     End If
-    'Ì§²ÙÊß½æ“¾
-    If apstrParam_FilePath = "" Then
-        apstrParam_FilePath = afGetOutPutFilePath()
-    End If
     
     '‰Šúˆ—
     If apstrParam_CreateDate = "" Then
@@ -150,6 +146,10 @@ Sub asMain()
             End If
             
             apstrParam_CreateDate = cfSetDatetime()
+            'Ì§²ÙÊß½æ“¾
+            If apstrParam_FilePath = "" Then
+                apstrParam_FilePath = afGetOutPutFilePath()
+            End If
             xStartBatch = True
             If Not(afInsertLogAndWorkForTAPD30()) Then
                 apcurProgress = 500
@@ -174,6 +174,10 @@ Sub asMain()
             End If
             
             apstrParam_CreateDate = cfSetDatetime()
+            'Ì§²ÙÊß½æ“¾
+            If apstrParam_FilePath = "" Then
+                apstrParam_FilePath = afGetOutPutFilePath()
+            End If
             xStartBatch = True
             'WZ_ÊŞ¯Áˆ—Êß×Ò°À“o˜^
             If Not(afInsertBatchParam()) Then
@@ -799,8 +803,8 @@ Dim xDBResult
         xSql = xSql & "(SELECT * FROM ("
         xSql = xSql & cfGetTenpoSelectSqlSubQuery_Param(apintParam_FcMode, apstrLogonKigyoCd, apstrLogonUserId, xParameterList)
         xSql = xSql & ") AS TMP_“X•Ü"
-        xSql = xSql & " WHERE TMP_“X•Ü.Šé‹ÆCD = [M_‰c‹Æ“ú•ñ“à–óƒJƒeƒSƒŠ].[Šé‹ÆCD]"
-        xSql = xSql & " AND TMP_“X•Ü.“X•ÜCD = [M_‰c‹Æ“ú•ñ“à–óƒJƒeƒSƒŠ].[“X•ÜCD]"
+        xSql = xSql & " WHERE [M_‰c‹Æ“ú•ñ“à–óƒJƒeƒSƒŠ].Šé‹ÆCD = TMP_“X•Ü.[Šé‹ÆCD]"
+        xSql = xSql & " AND [M_‰c‹Æ“ú•ñ“à–óƒJƒeƒSƒŠ].“X•ÜCD IN (0, TMP_“X•Ü.[“X•ÜCD])"
         If apstrParam_TenpoList <> "0" Then
             xSql = xSql & " AND TMP_“X•Ü.•\¦‡ IN (?"
             Call xParameterList.AddNumeric(xArray(0), 4, 0)

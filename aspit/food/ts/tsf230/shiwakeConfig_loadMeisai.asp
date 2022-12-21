@@ -48,9 +48,11 @@ Dim aplngResultCode
     agstrLogName        = SESSION("PROCID")
     'agblnDebugMode      = True
     aplngResultCode     = G_CON_RESULT_CODE_SUCCESSFUL
-    Call csOutputLogTxt(err.number, "(shiwakeConfig_loadMeisai.asp):apintDisplayCount=" & apintDisplayCount, "Debug", agstrLogName)
-    Call csOutputLogTxt(err.number, "(shiwakeConfig_loadMeisai.asp):apstrTenpoList=" & apstrTenpoList, "Debug", agstrLogName)
-    Call csOutputLogTxt(err.number, "(shiwakeConfig_loadMeisai.asp):apintExistsFilter=" & apintExistsFilter, "Debug", agstrLogName)
+    If agblnDebugMode Then
+        Call csOutputLogTxt(err.number, "(shiwakeConfig_loadMeisai.asp):apintDisplayCount=" & apintDisplayCount, "Debug", agstrLogName)
+        Call csOutputLogTxt(err.number, "(shiwakeConfig_loadMeisai.asp):apstrTenpoList=" & apstrTenpoList, "Debug", agstrLogName)
+        Call csOutputLogTxt(err.number, "(shiwakeConfig_loadMeisai.asp):apintExistsFilter=" & apintExistsFilter, "Debug", agstrLogName)
+    End If
     
     '--------------------------------------------------
     ' ÉÅÉCÉìèàóù
@@ -120,7 +122,7 @@ Sub asLoadMeisai()
     xSql = xSql & ",TMP_ìXï‹.ìXï‹CD"
     xSql = xSql & ",TMP_ìXï‹.ìXï‹ñºèÃ"
     xSql = xSql & " FROM ("
-    xSql = xSql & cfGetSelectedTenpoSubQuery_Param(0, Session("wk_ComCd"), Session("LogonId"), 0, apstrKitenDay, "0", apstrTenpoList, xParameterList)
+    xSql = xSql & cfGetSelectedTenpoSubQuery_Param(0, Session("wk_ComCd"), Session("LogonId"), G_CON_TENPO_KBN_TENPO_HAISOU, apstrKitenDay, "0", apstrTenpoList, xParameterList)
     xSql = xSql & ") AS TMP_ìXï‹"
     xSql = xSql & ") AS TMP"
     If apintExistsFilter <> P_CON_FILTER_ALL Then
