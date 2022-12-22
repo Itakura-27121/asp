@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*	         		: Rev 18.8.1   No.18_034  売上データダウンロード項目追加の件②(s-853) by 松尾み 
 '*                  : Rev 20.6.18  No.119 【売上データダウンロード】FL管理用データの計算式に応援時間と人件費追加させる（s-1051）by 力久
 '*	             	: Rev 22.11.24  V2A9-372 クレジット会社別、金券別の売上データダウンロード機能追加（s-1163） by 中間
+'*                  : Rev 22.12.21 V2A9-405 レスポンス向上対応（s-1180） by 白水
 '************************************************************************
 
 '************************************************************************
@@ -1334,6 +1335,23 @@ function asShowMessage(vMessage) {
 function asHideMessage() {
     $("#spanJyokenMessage").html("");
     $("#idCommonMessageBlock").hide();
+}
+<%'
+'************************************************************************
+'*	Javascript関数名: asCheckConvertKbn
+'*	機能概要		: 変換区分をチェックして集計の状態を変更する
+'*	引数			: vIdx：レコード識別子
+'*	備考			:
+'*	更新履歴		: Rev 22.12.21 V2A9-405 レスポンス向上対応（s-1180）新規作成 by 白水
+'************************************************************************
+%>
+function asCheckConvertKbn(vIdx) {
+    if ($("#selConvKbn_" + vIdx).val() == "") {
+        $("#chkIsSummary_" + vIdx).prop("disabled", false);
+    } else {
+        $("#chkIsSummary_" + vIdx).prop("checked", false)
+                                  .prop("disabled", true);
+    }
 }
 <%
 End Sub

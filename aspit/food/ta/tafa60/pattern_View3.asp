@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*                  : Rev 18.8.2   No.18_034 売上データダウンロード項目追加の件②(s-853) by 松尾み
 '*                  : Rev 20.6.18  No.119 【売上データダウンロード】FL管理用データの計算式に応援時間と人件費追加させる（s-1051）by 力久
 '*              	: Rev 22.11.24  V2A9-372 クレジット会社別、金券別の売上データダウンロード機能追加（s-1163） by 中間
+'*                  : Rev 22.12.21 V2A9-405 レスポンス向上対応（s-1180） by 白水
 '************************************************************************
 
 Sub asCreatePatternHtml_3()
@@ -23,6 +24,7 @@ Sub asCreatePatternHtml_3()
 '*                  : Rev 18.6.20  No.18_019  売上データダウンロード項目追加の件(s-843) by 藤本
 '*                  : Rev 18.8.2   No.18_034 売上データダウンロード項目追加の件②(s-853) by 松尾み
 '*              	: Rev 22.11.24  V2A9-372 クレジット会社別、金券別の売上データダウンロード機能追加（s-1163） by 中間
+'*                  : Rev 22.12.21 V2A9-405 レスポンス向上対応（s-1180） by 白水
 '************************************************************************
 Dim xDLPatternName		'[M_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ].[ﾊﾟﾀｰﾝ名称]
 Dim xOutputType			'[M_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ].[出力形式]
@@ -318,7 +320,7 @@ Dim xIdx2
 			<!-- 変換区分 -->
 			<td class="cell_field">
 			<% If xDetailColFixType = 0 Then %>
-				<select name="selConvKbn_<% = xIdx %>" id="selConvKbn_<% = xIdx %>">
+				<select name="selConvKbn_<% = xIdx %>" id="selConvKbn_<% = xIdx %>" onchange="asCheckConvertKbn(<% = xIdx %>);">
 					<option value="" <% = cfCompareToSelected(xDetailConvKbn, "") %>></option>				
 				<% For xIdx2 = 0 To apConvKbnListCnt - 1 %>
 					<option value="<% = apConvKbnListTbl(0, xIdx2) %>" <% = cfCompareToSelected(xDetailConvKbn, apConvKbnListTbl(0, xIdx2)) %>><% = apConvKbnListTbl(1, xIdx2) %></option>
