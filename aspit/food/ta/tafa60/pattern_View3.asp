@@ -337,7 +337,7 @@ Dim xIdx2
             <% Case P_CON_DETAIL_COL_FIX_TYPE_DB_VALUE  'DB出力項目%>
 				<label id="lblIsSummary_<% = xIdx %>">
 					<input type="checkbox" name="chkIsSummary_<% = xIdx %>" id="chkIsSummary_<% = xIdx %>"
-					 value="1" <% = cfCompareToChecked(xDetailIsSummary, 1) %> />集計
+					 value="1" <% = cfCompareToChecked(xDetailIsSummary, 1) %> <% If xDetailConvKbn <> "" Then %> disabled <% End If %> />集計
 				</label>
             <% Case Else %>
 				&nbsp;
