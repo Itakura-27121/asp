@@ -28,6 +28,7 @@
 '*              : Rev 14.12.25 レイヤーの上部に更新ボタンを追加 by 森川
 '*              : Rev 21.10.21 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '*              : Rev 21.12.23 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応（s-1103） by 吉村
+'*  　　　　    : Rev 22.12.19  No.339 配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
 	'■変数宣言
 	Dim xintList				'選択データの値（企業CD）
@@ -248,6 +249,12 @@
     '''締時間が24:00～28:00の場合のチェック
     Dim xShimejikanCheckList() ''チェックの結果を入れるための配列
     Dim i
+
+    '''納品日のチェック
+    Dim xLeadTimeCheckList() ''チェックの結果を入れるための配列
+
+    Dim xIsShimeTimeOver ''配送設定かつ基本の締時間が24:00～28:00
+    Dim xIsTouJistu      ''締時間設定かつリードタイムが当日
 	
 	'POSTされた値を取得
 	'JavaScriptのAjax呼出時に「afAjaxSearch_EscapeSJIS」で変換した項目はobjBASPを使用する必要があります
@@ -381,19 +388,23 @@ On Error GoTo 0
 	    xSetteiKubunClass = "class_kensaku_N"
 	end if
 
-    ''締時間が24:00～28:00の場合のチェック (22.12.19 -add)
+    ''配送設定で基本設定が24:00～28:00のチェック (22.12.19 -add)
 
     Redim Preserve xShimejikanCheckList(UBOUND(apvalTblData,2))   ''チェックの結果を入れるための配列        
-
-    Call csOutputLogTxt(-1, "【配列の要素数】" & UBOUND(apvalTblData,2), "Error", "調査用")
-    
 
     For i = 0 To UBOUND(apvalTblData,2) 
         If apvalTblData(2,i) <> "0" Then ''企業CDが0の場合はチェックを行わない
             xShimejikanCheckList(i) = afExistShimeTimeCheck(apvalTblData(0,i),apvalTblData(2,i),apvalTblData(4,i),apNohinbiWeekDay)
-            Call csOutputLogTxt(-1, "【配列の中身】:" & xShimejikanCheckList(i), "Error", "調査用")
         End If
     Next
+
+    ''締時間設定でリードタイムが24:00～28:00のチェック
+
+    Redim Preserve xLeadTimeCheckList(UBOUND(apvalTblData,2))   ''チェックの結果を入れるための配列 
+
+    For i = 0 To UBOUND(apvalTblData,2) 
+        xLeadTimeCheckList(i) = afTouJitsuLeadTimeCheck(apvalTblData(0,i),apvalTblData(2,i),apvalTblData(4,i),apNohinbiWeekDay)
+    Next     
 	
 	'--------------------------------------------------
 	' DB接続解除
@@ -1356,6 +1367,20 @@ End If
                 end select
             
             end if
+
+            ''締時間超過チェック
+            xIsShimeTimeOver = False
+            xIsTouJistu = False
+
+            If apintSetteiKubun = "1" Then
+                If xShimejikanCheckList(xIdx) = "1" Then
+                    xIsShimeTimeOver = True
+                End If
+            ElseIf apintSetteiKubun = "2" Then
+                If xLeadTimeCheckList(xIdx) = "1" Then
+                    xIsTouJistu = True
+                End If
+            End If
                 
             
             %>
@@ -1616,7 +1641,7 @@ End If
 				        <input type="hidden" id="idKensaku-<%=xSettingKigyoID%>-TenpoTextID" value="idKensaku-<%=xSettingTenpoID%>" />
 			        </td>
 			        <%'　店　%>
-			        <td class="<%=xBackClass_Tenpo%> <%=xTDClass_Tenpo %>">
+			        <td class="<%=xBackClass_Tenpo%> <%=xTDClass_Tenpo %> tenpoName">
 				        <img src="<%=xKImg_Tenpo%>" id="idKensaku-<%=xSettingID%>-4" class="<%=xKclass_Tenpo%>" name="Kyuuzitu" style="cursor:pointer; vertical-align: middle;" onclick="asSetLayerDisplay(this);" />
 				        <img src="<%=xTImg_Tenpo%>" id="idKensaku-<%=xSettingID%>-5" class="<%=xTclass_Tenpo%>" name="Haisou" style="cursor:pointer; vertical-align: middle;" onclick="asSetLayerDisplay(this);" />
 				        <img src="<%=xSImg_Tenpo%>" id="idKensaku-<%=xSettingID%>-6" class="<%=xSclass_Tenpo%>" name="Shime" style="cursor:pointer; vertical-align: middle;" onclick="asSetLayerDisplay(this);" />
@@ -1627,8 +1652,9 @@ End If
 			        </td>
 			        
 			        <td class="cell_center  <%=xSetteiKubunClass%> ZEN_Q <%=xBackClass_Tenpo_over%>" id="idKensaku-<%=xSettingID%>-7" name="idKensaku-<%=xSettingID%>-7" value="<%=xUpdateFlag_NON_ZEN_TENPO%>"><%=xstrK_Tenpo%></td>
-			        <td class="cell_center  <%=xSetteiKubunClass%> ZEN_T <%=xBackClass_Tenpo_over%>  <%If xShimejikanCheckList(xIdx) = "1" Then%>  shimeTime_Over<%End If%>" id="idKensaku-<%=xSettingID%>-8" name="idKensaku-<%=xSettingID%>-8" value="<%=xUpdateFlag_NON_ZEN_TENPO%>"><%=xstrJ_TenpoLabel%></td>
-			        <td class="cell_center  ZEN_S <%=xBackClass_Tenpo_over%>  <%If xShimejikanCheckList(xIdx) = "1" Then%>  shimeTime_Over<%End If%>" id="idKensaku-<%=xSettingID%>-9" name="idKensaku-<%=xSettingID%>-9" value="<%=xUpdateFlag_NON_ZEN_TENPO%>"><%=xstrS_TenpoLabel%></td>
+			        <td class="cell_center  <%=xSetteiKubunClass%> ZEN_T <%=xBackClass_Tenpo_over%>  tenpo_Juchubi " id="idKensaku-<%=xSettingID%>-8" name="idKensaku-<%=xSettingID%>-8" value="<%=xUpdateFlag_NON_ZEN_TENPO%>"><%=xstrJ_TenpoLabel%></td>
+			        <td class="cell_center  ZEN_S <%=xBackClass_Tenpo_over%>  tenpo_ShimeTime  <%If xIsShimeTimeOver = True Then%>  shimeTime_Over<%End If%>  <%If xIsTouJistu = True Then%>  shime_TouJitsu<%End If%>"
+                        id="idKensaku-<%=xSettingID%>-9"name="idKensaku-<%=xSettingID%>-9" value="<%=xUpdateFlag_NON_ZEN_TENPO%>"><%=xstrS_TenpoLabel%></td>
 			        
 			        <td class="<%=xSetteiKubunClass%> ZEN_Q <%=xBackClass_Kigyo_over%>" style="display:none;" id="idKensaku-<%=xSettingKigyoID%>-22" name="idKensaku-<%=xSettingKigyoID%>-22" value="<%=xUpdateFlag_Kigyo%>"><%=xstrK_Kigyo%></td>
 			        <td class="<%=xSetteiKubunClass%> ZEN_T <%=xBackClass_Kigyo_over%>" style="display:none;" id="idKensaku-<%=xSettingKigyoID%>-23" name="idKensaku-<%=xSettingKigyoID%>-23" value="<%=xUpdateFlag_Kigyo%>"><%=xstrJ_KigyoLabel%></td>
@@ -1822,7 +1848,7 @@ End If
                 <tr>
 			        <td class="<%=xBackClass_Kigyo%> <%=xTDClass_Kigyo %>" valign="top" value="<%=xUpdateFlag_Kigyo%>" name="<%=Trim(xTDClass_Kigyo) %>"></td><%'hidden%>
 			        <%'　店舗　%>
-			        <td class="<%=xBackClass_Tenpo%> <%=xTDClass_Tenpo %>">
+			        <td class="<%=xBackClass_Tenpo%> <%=xTDClass_Tenpo %> tenpoName">
 				        <img src="<%=xKImg_Tenpo %>" id="idKensaku-<%=xSettingID%>-4" class="<%=xKclass_Tenpo%>"  name="Kyuuzitu" style="cursor:pointer; vertical-align: middle;" onclick="asSetLayerDisplay(this);"  />
 				        <img src="<%=xTImg_Tenpo %>" id="idKensaku-<%=xSettingID%>-5" class="<%=xTclass_Tenpo%>"  name="Haisou" style="cursor:pointer; vertical-align: middle;" onclick="asSetLayerDisplay(this);"  />
 				        <img src="<%=xSImg_Tenpo %>" id="idKensaku-<%=xSettingID%>-6" class="<%=xSclass_Tenpo%>"  name="Shime" style="cursor:pointer; vertical-align: middle;" onclick="asSetLayerDisplay(this);"  />
@@ -1832,8 +1858,9 @@ End If
 				        <input type="hidden" id="idKensaku-<%=xSettingID%>-ZenKigyoTextID" value="idKensaku-<%=xSettingZenKigyoID%>" />
 			        </td>
 			        <td class="cell_center <%=xSetteiKubunClass%> ZEN_Q <%=xBackClass_Tenpo_over%>" id="idKensaku-<%=xSettingID%>-7" name="idKensaku-<%=xSettingID%>-7" value="<%=xUpdateFlag_Tenpo%>"><%=xstrK_Tenpo%></td>
-			        <td class="cell_center <%=xSetteiKubunClass%> ZEN_T  <%=xBackClass_Tenpo_over%>  <%If xShimejikanCheckList(xIdx) = "1" Then%>  shimeTime_Over<%End If%>" id="idKensaku-<%=xSettingID%>-8" name="idKensaku-<%=xSettingID%>-8" value="<%=xUpdateFlag_Tenpo%>"><%=xstrJ_TenpoLabel%></td>
-			        <td class="cell_center ZEN_S <%=xBackClass_Tenpo_over%>  <%If xShimejikanCheckList(xIdx) = "1" Then%>  shimeTime_Over<%End If%>" id="idKensaku-<%=xSettingID%>-9" name="idKensaku-<%=xSettingID%>-9" value="<%=xUpdateFlag_Tenpo%>"><%=xstrS_TenpoLabel%></td>
+			        <td class="cell_center <%=xSetteiKubunClass%> ZEN_T  <%=xBackClass_Tenpo_over%>  tenpo_Juchubi " id="idKensaku-<%=xSettingID%>-8" name="idKensaku-<%=xSettingID%>-8" value="<%=xUpdateFlag_Tenpo%>"><%=xstrJ_TenpoLabel%></td>
+			        <td class="cell_center ZEN_S <%=xBackClass_Tenpo_over%>  tenpo_ShimeTime  <%If xIsShimeTimeOver = True Then%>  shimeTime_Over<%End If%> <%If xIsTouJistu = True Then%>  shime_TouJitsu<%End If%>"
+                        id="idKensaku-<%=xSettingID%>-9" name="idKensaku-<%=xSettingID%>-9" value="<%=xUpdateFlag_Tenpo%>"><%=xstrS_TenpoLabel%></td>
 			        
 			        <td class="<%=xSetteiKubunClass%> ZEN_Q <%=xBackClass_Kigyo_over%>" style="display:none;" id="idKensaku-<%=xSettingKigyoID%>-22" name="idKensaku-<%=xSettingKigyoID%>-22" value="<%=xUpdateFlag_Kigyo%>"><%=xstrK_Kigyo%></td>
                     <td class="<%=xSetteiKubunClass%> ZEN_T <%=xBackClass_Kigyo_over%>" style="display:none;" id="idKensaku-<%=xSettingKigyoID%>-23" name="idKensaku-<%=xSettingKigyoID%>-23" value="<%=xUpdateFlag_Kigyo%>"><%=xstrJ_KigyoLabel%></td>
@@ -2760,10 +2787,10 @@ End Function
 '************************************************************************
 '*  関数名      : afExistShimeTimeCheck
 '*  機能概要    : 締時間基本設定が24:00～28:00のデータ存在チェック処理
-'*  引数        : ByVal vEigyoshoCD     : 画面の締時間のセレクトが空白となっている場合の営業所CD
-'*              : ByVal vKigyoCD        : 画面の締時間のセレクトが空白となっている場合の企業CD
-'*              : ByVal vTenpoCD        : 画面の締時間のセレクトが空白となっている場合の店舗CD
-'*              : ByVal vNohinbiYoubi　　　: 納品日の曜日
+'*  引数        : ByVal vEigyoshoCD     : 営業所CD
+'*              : ByVal vKigyoCD        : 企業CD
+'*              : ByVal vTenpoCD        : 店舗CD
+'*              : ByVal vNohinbiYoubi　 : 納品日の曜日
 '*	備考        : 1:存在する、0:存在しない
 '*  更新履歴    : Rev 22.12.19  No.339 配送締時間設定へのアラート機能追加 新規作成 by 村山
 '************************************************************************
@@ -2915,7 +2942,7 @@ Function afExistShimeTimeCheck(vEigyoshoCD, vKigyoCD, vTenpoCD, vNohinbiYoubi)
     xSql = xSql & " WHERE "
     xSql = xSql & "     [締時間] BETWEEN '00:00' AND '04:00' "
 
-    xResultCode = cfIsExistData_CPT(xSql,xParameterList,"afExistShimeTimeCheck(テスト)(meisai_ajax_kensaku_crud.asp)",apstrLogName,apblnConst_DebugMode)
+    xResultCode = cfIsExistData_CPT(xSql,xParameterList,"afExistShimeTimeCheck(meisai_ajax_kensaku.asp)",apstrLogName,apblnConst_DebugMode)
 
     Select Case xResultCode
     Case SQL_SUCCESS
@@ -2931,5 +2958,160 @@ Function afExistShimeTimeCheck(vEigyoshoCD, vKigyoCD, vTenpoCD, vNohinbiYoubi)
     
 End Function
 
+
+'************************************************************************
+'*	関数名		: afTouJitsuLeadTimeCheck()
+'*	機能概要	: リードタイムが当日であるかのチェック
+'*  引数        : ByVal vEigyoshoCD     : 営業所CD
+'*              : ByVal vKigyoCD        : 企業CD
+'*              : ByVal vTenpoCD        : 店舗CD
+'*              : ByVal vNohinbiYoubi　 : 納品日の曜日
+'*	備考        : 1:リードタイムが当日のレコードが存在する、0:存在しない
+'*  更新履歴    : Rev 22.12.19  No.339 配送締時間設定へのアラート機能追加 新規作成 by 村山
+'************************************************************************
+Function afTouJitsuLeadTimeCheck(vEigyoshoCD, vKigyoCD, vTenpoCD, vNohinbiYoubi)
+
+	Dim xSql
+	Dim xParameterList
+    Dim xResultCode
+	Set xParameterList = New ParameterList
+
+    Dim xNohinbiYoubi
+
+    afTouJitsuLeadTimeCheck = 0
+
+    xNohinbiYoubi = "X" '仮の数字
+
+    Select Case vNohinbiYoubi
+        
+    Case "日"
+        xNohinbiYoubi = "1"
+    	
+    Case "月"
+    	xNohinbiYoubi = "2"
+    
+    Case "火"
+    	xNohinbiYoubi = "3"
+    	
+    Case "水"
+    	xNohinbiYoubi = "4"
+    
+    Case "木"
+    	xNohinbiYoubi = "5"
+    	
+    Case "金"
+    	xNohinbiYoubi = "6"
+
+    Case "土"
+    	xNohinbiYoubi = "7"
+    	
+    Case Else
+    	xNohinbiYoubi = "X"
+    
+    End Select
+
+    xSql = ""
+
+    xSql = xSql & "	SELECT "
+    xSql = xSql & "     [納品日設定].[納品日] "
+
+    xSql = xSql & " FROM "
+    xSql = xSql & "     ( "
+    xSql = xSql & "         SELECT "
+    xSql = xSql & "             CASE "
+    xSql = xSql & "                 WHEN [店舗設定].[企業CD] IS NOT NULL "
+    xSql = xSql & "                     THEN [店舗設定].[納品日] "
+    xSql = xSql & "                 ELSE CASE "
+    xSql = xSql & "                     WHEN [営業所設定].[企業CD] IS NOT NULL "
+    xSql = xSql & "                         THEN [営業所設定].[納品日] "
+    xSql = xSql & "                     ELSE [企業設定].[納品日] "
+    xSql = xSql & "                     END "
+    xSql = xSql & "                 END AS [納品日] "
+    xSql = xSql & "         FROM "
+    xSql = xSql & "             [M_仕入先] "
+    xSql = xSql & "             LEFT JOIN ( "
+    xSql = xSql & "                 SELECT "
+    xSql = xSql & "                     [企業CD] "
+    xSql = xSql & "                     , [仕入先CD] "
+    xSql = xSql & "                     , [営業所CD] "
+    xSql = xSql & "                     , [店舗CD] "
+    xSql = xSql & "                     , [配送ﾊﾟﾀｰﾝCD] "
+    xSql = xSql & "                     , [納品日" & xNohinbiYoubi & "] AS [納品日] "
+    xSql = xSql & "                 FROM "
+    xSql = xSql & "                     [M_配送基本2014] WITH (NOLOCK) "
+    xSql = xSql & "                 WHERE "
+    xSql = xSql & "                     [仕入先CD] = ? "
+        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
+    xSql = xSql & "                     AND [企業CD] = ? "
+    Call xParameterList.AddNumeric(vKigyoCD, 8, 0)	                    '企業CD:Numeric(8, 0)
+    xSql = xSql & "                     AND [営業所CD] = 0 "
+    xSql = xSql & "                     AND [店舗CD] = ? "
+    Call xParameterList.AddNumeric(vTenpoCD, 8, 0)	                    '店舗CD:Numeric(8, 0)
+    xSql = xSql & "                     AND [配送ﾊﾟﾀｰﾝCD] = 0 "
+    xSql = xSql & "             ) AS [店舗設定] "
+    xSql = xSql & "                 ON [店舗設定].[仕入先CD] = [M_仕入先].[仕入先CD] "
+    xSql = xSql & "             LEFT JOIN ( "
+    xSql = xSql & "                 SELECT "
+    xSql = xSql & "                     [企業CD] "
+    xSql = xSql & "                     , [仕入先CD] "
+    xSql = xSql & "                     , [営業所CD] "
+    xSql = xSql & "                     , [店舗CD] "
+    xSql = xSql & "                     , [配送ﾊﾟﾀｰﾝCD] "
+    xSql = xSql & "                     , [納品日" & xNohinbiYoubi & "] AS [納品日] "
+    xSql = xSql & "                 FROM "
+    xSql = xSql & "                     [M_配送基本2014] WITH (NOLOCK) "
+    xSql = xSql & "                 WHERE "
+    xSql = xSql & "                     [仕入先CD] = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	    '仕入先CD:Numeric(8, 0)
+    xSql = xSql & "                     AND [企業CD] = ? "
+    Call xParameterList.AddNumeric(vKigyoCD, 8, 0)	                    '企業CD:Numeric(8, 0)
+    xSql = xSql & "                     AND [営業所CD] <> 0 "
+    xSql = xSql & "                     AND [店舗CD] = 0 "
+    xSql = xSql & "                     AND [配送ﾊﾟﾀｰﾝCD] = 0 "
+    xSql = xSql & "             ) AS [営業所設定] "
+    xSql = xSql & "                 ON [営業所設定].[仕入先CD] = [M_仕入先].[仕入先CD] "
+    xSql = xSql & "             LEFT JOIN ( "
+    xSql = xSql & "                 SELECT "
+    xSql = xSql & "                     [企業CD] "
+    xSql = xSql & "                     , [仕入先CD] "
+    xSql = xSql & "                     , [営業所CD] "
+    xSql = xSql & "                     , [店舗CD] "
+    xSql = xSql & "                     , [配送ﾊﾟﾀｰﾝCD] "
+    xSql = xSql & "                     , [納品日" & xNohinbiYoubi & "] AS [納品日] "
+    xSql = xSql & "                 FROM "
+    xSql = xSql & "                     [M_配送基本2014] WITH (NOLOCK) "
+    xSql = xSql & "                 WHERE "
+    xSql = xSql & "                     [仕入先CD] = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	    '仕入先CD:Numeric(8, 0)
+    xSql = xSql & "                     AND [企業CD] = ? "
+    Call xParameterList.AddNumeric(vKigyoCD, 8, 0)	                    '企業CD:Numeric(8, 0)
+    xSql = xSql & "                     AND [営業所CD] = 0 "
+    xSql = xSql & "                     AND [店舗CD] = 0 "
+    xSql = xSql & "                     AND [配送ﾊﾟﾀｰﾝCD] = 0 "
+    xSql = xSql & "             ) AS [企業設定] "
+    xSql = xSql & "                 ON [企業設定].[仕入先CD] = [M_仕入先].[仕入先CD] "
+    xSql = xSql & "         WHERE "
+    xSql = xSql & "             [M_仕入先].[仕入先CD] = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	    '仕入先CD:Numeric(8, 0)
+    xSql = xSql & "     ) AS [納品日設定] "
+
+    xSql = xSql & " WHERE "
+    xSql = xSql & "     [納品日設定].[納品日] = 0 "
+
+    xResultCode = cfIsExistData_CPT(xSql,xParameterList,"afTouJitsuLeadTimeCheck(meisai_ajax_kensaku.asp)",apstrLogName,apblnConst_DebugMode)
+
+    Select Case xResultCode
+    Case SQL_SUCCESS
+        afTouJitsuLeadTimeCheck = 1
+    Case SQL_DATA_NONE
+        afTouJitsuLeadTimeCheck = 0
+    Case Else
+        'SQL_NG
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing 
+
+End Function
 
 %>

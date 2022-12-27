@@ -2504,116 +2504,12 @@ function asCheckExistOverShimeTime(){
     var xIsAlert = false; //アラート表示フラグ
     var xStrAlert = ""; //返却用
 
-    var xArrayTenpoJuchubi = []; //店舗単体の受注日の配列
-    var xArrayKigyoJuchubi = []; //全営業所の受注を受ける場合の受注日の配列
-    var xArrayZenEigyoJuchubi = []; //全営業所全企業の受注を受ける場合の受注日の配列
-    var xArrayEigyoJuchubi = []; //全企業の受注を受ける場合の受注日(営業所検索)の配列
+    var xTenpoName = []; //店舗名
+    var xTenpoJuchubi = []; //受注日
+    var xHaisoTenpoShimeTime = []; //配送設定の締時間
+    var xShimeTenpoShimeTime = []; //締時間設定の締時間
 
-    var xArrayTenpoTime = []; //店舗単体の締時間の配列
-    var xArrayKigyoTime = []; //全営業所の受注を受ける場合の締時間の配列
-    var xArrayZenEigyoTime = []; //全営業所全企業の受注を受ける場合の締時間の配列
-    var xArrayEigyoTime = []; //全企業の受注を受ける場合の締時間(営業所検索)の配列
-
-    var xArrayOverTenpoTime = [];
-    var xArrayOverKigyoTime = [];
-    var xArrayOverZenEigyoTime = [];
-    var xArrayOverEigyoTime = [];
-
-    var xArrayOverTenpoJuchubi = [];
-    var xArrayOverKigyoJuchubi = [];
-    var xArrayOverZenEigyoJuchubi = [];
-    var xArrayOverEigyoJuchubi = [];
-    
-    //画面上でアラート表示可否の判断が可能な場合
-    
-    //店舗単体の受注日の配列を作成
-    $(".cell_field_TE" + ".ZEN_T").each(function(i, o){
-        xArrayTenpoJuchubi.push($(o).text());
-        //締時間超過の場合の受注日を配列に入れておく
-        if ($(o).hasClass("shimeTime_Over") === true){
-            xArrayOverTenpoJuchubi.push($(o).text());
-        }
-    });
-
-    //店舗単体の締時間の配列を作成
-    $(".cell_field_TE" + ".ZEN_S").each(function(i, o){
-        xArrayTenpoTime.push($(o).text());
-        //締時間超過の場合の締時間を配列に入れておく
-        if ($(o).hasClass("shimeTime_Over") === true){
-            xArrayOverTenpoTime.push($(o).text());
-        }
-    });
-
-    //全営業所の受注を受ける場合の受注日の配列を作成
-    $(".cell_field_KI" + ".ZEN_T").not(".cell_field_TE").each(function(i, o){
-        if($(o).css("display") != "none"){
-            xArrayKigyoJuchubi.push($(o).text());
-            //締時間超過の場合の受注日を配列に入れておく
-            if ($(o).hasClass("shimeTime_Over") === true){
-                xArrayOverKigyoJuchubi.push($(o).text());
-            }
-        }
-    });
-
-    //全営業所の受注を受ける場合の締時間の配列を作成
-    $(".cell_field_KI" + ".ZEN_S").not(".cell_field_TE").each(function(i, o){
-        if($(o).css("display") != "none"){
-            xArrayKigyoTime.push($(o).text());
-            //締時間超過の場合の締時間を配列に入れておく
-            if ($(o).hasClass("shimeTime_Over") === true){
-                xArrayOverKigyoTime.push($(o).text());
-            }
-        }
-    });
-
-    //全営業所全企業の受注を受ける場合の受注日の配列を作成
-    $(".cell_field_ZEN" + ".ZEN_T").not(".cell_field_TE").each(function(i, o){
-        if($(o).css("display") != "none"){
-            xArrayZenEigyoJuchubi.push($(o).text());
-            //締時間超過の場合の受注日を配列に入れておく
-            if ($(o).hasClass("shimeTime_Over") === true){
-                xArrayOverZenEigyoJuchubi.push($(o).text());
-            }
-        }
-    });
-
-    //全営業所全企業の受注を受ける場合の締時間の配列を作成
-    $(".cell_field_ZEN" + ".ZEN_S").not(".cell_field_TE").each(function(i, o){
-        if($(o).css("display") != "none"){
-            xArrayZenEigyoTime.push($(o).text());
-            //締時間超過の場合の締時間を配列に入れておく
-            if ($(o).hasClass("shimeTime_Over") === true){
-                xArrayOverZenEigyoTime.push($(o).text());
-            }
-        }
-    });
-
-    //全企業の受注を受ける場合の受注日(営業所検索)の配列を作成
-    $(".cell_field_EI" + ".ZEN_T").not(".cell_field_TE").each(function(i, o){
-        if($(o).css("display") != "none"){
-            xArrayEigyoJuchubi.push($(o).text());
-            //締時間超過の場合の受注日を配列に入れておく
-            if ($(o).hasClass("shimeTime_Over") === true){
-                xArrayOverEigyoJuchubi.push($(o).text());
-            }
-        }
-    });
-
-    //全企業の受注を受ける場合の締時間(営業所検索)の配列を作成
-    $(".cell_field_EI" + ".ZEN_S").not(".cell_field_TE").each(function(i, o){
-        if($(o).css("display") != "none"){
-            xArrayEigyoTime.push($(o).text());
-            //締時間超過の場合の締時間を配列に入れておく
-            if ($(o).hasClass("shimeTime_Over") === true){
-                xArrayOverEigyoTime.push($(o).text());
-            }
-        }
-    });
-
-    //「24:00～28:00」の締時間照らし合わせ用
-    var xStrShimejikanList = [];  
-    xStrShimejikanList = ['24:00（00:00）','24:30（00:30）','25:00（00:00）','25:30（01:30）', '26:00（02:00）',
-        '26:30（02:30）','27:00（03:00）','27:30（03:30）','28:00（04:00）'];
+    var xErrorIdx = []; //店舗名記録用
 
     //画面表示の納品日のフォーマットを作成
     var xStrNohinbi = $("#idSendNohinBi").val();
@@ -2627,63 +2523,51 @@ function asCheckExistOverShimeTime(){
     xNohinbiFormat += "日";
     xNohinbiFormat += "(" + $("#idSendNohinBiWeekDay").val() + ")";
 
-    //画面上だけで締時間超過の判断可能な場合
+    //「24:00～28:00」の締時間照らし合わせ用
+    var xStrShimejikanList = [];  
+    xStrShimejikanList = ['24:00（00:00）','24:30（00:30）','25:00（00:00）','25:30（01:30）', '26:00（02:00）',
+        '26:30（02:30）','27:00（03:00）','27:30（03:30）','28:00（04:00）'];
 
-    //店舗単体選択の締時間超過チェック
-    xArrayTenpoJuchubi.forEach(function(value, index) {
-        if (value === xNohinbiFormat && xStrShimejikanList.indexOf(xArrayTenpoTime[index]) > -1) {
-            xIsAlert = true;
+    //店舗名を取得
+    $(".tenpoName").each(function(i, o){
+        xTenpoName.push($(o).text().trim());
+    });
+
+    //受注日を取得
+    $(".tenpo_Juchubi").each(function(i, o){
+        xTenpoJuchubi.push($(o).text());
+    });
+
+    //締時間を取得
+    $(".tenpo_ShimeTime").each(function(i, o){
+        //【配送設定】締時間が空白 かつ 基本の締時間が24時以降の場合は1を入れておく
+        if ($(o).text() === "" && $(o).hasClass("shimeTime_Over") === true) {
+            xHaisoTenpoShimeTime.push("1");
+        } else {
+            xHaisoTenpoShimeTime.push($(o).text());
+        }
+
+        //【締時間設定】 締時間が24時以降 かつ リードタイムが当日の場合は2を入れておく
+        if (xStrShimejikanList.indexOf($(o).text()) && $(o).hasClass("shime_TouJitsu") === true) {
+            xShimeTenpoShimeTime.push("2");
+        } else {
+            xShimeTenpoShimeTime.push($(o).text());
         }
     });
 
-    //全企業の受注を受ける場合の締時間超過チェック
-    xArrayKigyoJuchubi.forEach(function(value, index) {
-        if (value === xNohinbiFormat && xStrShimejikanList.indexOf(xArrayKigyoTime[index]) > -1) {
+    //アラート表示判断(配送設定)
+    xHaisoTenpoShimeTime.forEach(function(value, index) {
+        if ((xStrShimejikanList.indexOf(value) > -1 && xTenpoJuchubi[index] === xNohinbiFormat) || (value === "1" && xTenpoJuchubi[index] === xNohinbiFormat)) {
             xIsAlert = true;
+            xErrorIdx.push(index); //アラート該当店舗
         }
     });
 
-    //全営業所全企業の受注を受ける場合の締時間超過チェック
-    xArrayZenEigyoJuchubi.forEach(function(value, index) {
-        if (value === xNohinbiFormat && xStrShimejikanList.indexOf(xArrayZenEigyoTime[index]) > -1) {
+    //アラート表示判断(締時間設定)
+    xShimeTenpoShimeTime.forEach(function(value, index) {
+        if (xStrShimejikanList.indexOf(value) > -1 && value === "2") {
             xIsAlert = true;
-        }
-    });
-
-    //全企業の受注を受ける場合(営業所検索)の締時間超過チェック
-    xArrayEigyoJuchubi.forEach(function(value, index) {
-        if (value === xNohinbiFormat && xStrShimejikanList.indexOf(xArrayEigyoTime[index]) > -1) {
-            xIsAlert = true;
-        }
-    });
-
-    //"当日"かつ"締時間の選択が無い"→締時間の基本設定が24:00～28:00の場合はアラートを表示
-
-    //店舗単体選択の締時間超過チェック
-    xArrayOverTenpoJuchubi.forEach(function(value, index) {
-        if (value === xNohinbiFormat && xArrayOverTenpoTime[index] === "") {
-            xIsAlert = true;
-        }
-    });
-
-    //全営業所全企業の受注を受ける場合の配下店舗の締時間超過チェック
-    xArrayOverKigyoJuchubi.forEach(function(value, index) {
-        if (value === xNohinbiFormat && xArrayOverKigyoTime[index] === "") {
-            xIsAlert = true;
-        }
-    });
-
-    //全営業所の受注を受ける場合の配下の店舗の締時間超過チェック
-    xArrayOverZenEigyoJuchubi.forEach(function(value, index) {
-        if (value === xNohinbiFormat && xArrayOverZenEigyoTime[index] === "") {
-            xIsAlert = true;
-        }
-    });
-
-    //全企業の受注を受ける場合(営業所検索)の締時間超過チェック
-    xArrayOverEigyoJuchubi.forEach(function(value, index) {
-        if (value === xNohinbiFormat && xArrayOverEigyoTime[index] === "") {
-            xIsAlert = true;
+            xErrorIdx.push(index); //アラート該当店舗
         }
     });
 
@@ -2691,7 +2575,15 @@ function asCheckExistOverShimeTime(){
         //アラート用文章作成
         xStrNohinbi = cfDateAdd("d",1,xStrNohinbi).replace(" 00:00:00", "");
         var xListNohinbiAdd1Day = xStrNohinbi.split("/");
-        xStrAlert = "締時間が日付を跨いでいるため、受注日が納品日の翌日("
+        var xIdx = 0;
+        xTenpoName.forEach(function(value, index) {
+            if (xErrorIdx.indexOf(index) > -1 && xIdx < 9) {
+                xStrAlert += xTenpoName[index];
+                xStrAlert += "\n";
+                xIdx ++;
+            }
+        });
+        xStrAlert += "の締時間が日付を跨いでいるため、受注日が納品日の翌日("
         xStrAlert += xListNohinbiAdd1Day[0];
         xStrAlert += "年";
         xStrAlert += xListNohinbiAdd1Day[1];
@@ -3210,16 +3102,6 @@ function asGetShimeTime(){
         }else{
             $("#idhidUpdatedShimeTime").val("emptyData");
         }
-
-        $("#hidShimejikan1").val(datas[2]);
-        $("#hidShimejikan2").val(datas[3]);
-        $("#hidShimejikan3").val(datas[4]);
-        $("#hidShimejikan4").val(datas[5]);
-        $("#hidShimejikan5").val(datas[6]);
-        $("#hidShimejikan6").val(datas[7]);
-        $("#hidShimejikan7").val(datas[8]);
-
-        //console.log($("#hidShimejikan1").val());
 
         afAjaxWaitHide();
     }).error(function(data){
