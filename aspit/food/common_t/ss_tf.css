@@ -8,6 +8,7 @@
 '*                  : Rev 12.12.13  cell_Shime_Endの追加 by 神田
 '*                  : Rev 13.10.29 divDescriptionFrameを追加 by 吉村
 '*                  : Rev 14.4.14  グラデーション記述の統一 by 吉村
+'*                  : Rev 22.12.22 V2A9-377 小口現金管理機能のFC対応 by 中間
 '************************************************************************/
 /*
  bodyの背景指定
@@ -30,14 +31,15 @@ div.divDescriptionFrame{
 
 /*
  セル属性クラス
-	cell_header     : 明細ヘッダ項目
-	cell_field      : 明細フィールド値項目
-	cell_field_odd  : 明細フィールド値項目(奇数行用)
-	cell_field_even : 明細フィールド値項目(偶数行用)
-	cell_field_sum1 : 明細フィールド値項目(小計行用)
-	cell_field_sum2 : 明細フィールド値項目(合計行用)
-	sub_cell_header : 明細ヘッダ項目（レイヤ用）
-	sub_cell_field  : 明細フィールド値項目（レイヤ用）
+	cell_header       : 明細ヘッダ項目
+	cell_break_level1 : 明細ブレイクヘッダ項目
+	cell_field        : 明細フィールド値項目
+	cell_field_odd    : 明細フィールド値項目(奇数行用)
+	cell_field_even   : 明細フィールド値項目(偶数行用)
+	cell_field_sum1   : 明細フィールド値項目(小計行用)
+	cell_field_sum2   : 明細フィールド値項目(合計行用)
+	sub_cell_header   : 明細ヘッダ項目（レイヤ用）
+	sub_cell_field    : 明細フィールド値項目（レイヤ用）
 	
 	※グラデーションについて
 	background:linear-gradient      : 今後の標準(IE10～)
@@ -54,6 +56,12 @@ div.divDescriptionFrame{
 	background:-moz-linear-gradient(#e2a471, #E46C0A);
 	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#e2a471,EndColorStr=#E46C0A)";
 	//filter:progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#e2a471,EndColorStr=#E46C0A);
+}
+
+.cell_break_level1 {
+	color: black;
+	border: 1px #bbbbbb solid;
+	background-color:#e6b9b8;
 }
 
 .cell_field {

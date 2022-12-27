@@ -4,6 +4,7 @@
 '*  機能概要　　　: 検索画面JavaScript関数
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 12.12.19 新規作成 by 井上
+'*              : Rev 22.12.22 V2A9-377 小口現金管理機能のFC対応 by 中間
 '************************************************************************
 
 Sub asCreateKensakuJavascript()
@@ -13,6 +14,7 @@ Sub asCreateKensakuJavascript()
 '*  引数　　　: 無し
 '*  備考　　　:
 '*  更新履歴　: Rev 12.12.19 新規作成 by 井上
+'*           : Rev 22.12.22 V2A9-377 小口現金管理機能のFC対応 by 中間
 '************************************************************************
 %>
   
@@ -45,9 +47,13 @@ Sub asCreateKensakuJavascript()
     asjChangeKensakuDisplay();
         
 	//店舗CDをｾｯﾄ
-	jTenpoCd = $("[name=selTenpoList]").val();
-	jTenpoCd = String(jTenpoCd);
-
+	if($("[name=selTenpo]")[0]){
+		jTenpoCd = $("[name=selTenpo]").val();
+		jTenpoCd = String(jTenpoCd);
+	}else{
+		jTenpoCd = $("[name=selTenpoList]").val();
+		jTenpoCd = String(jTenpoCd);
+	}
 	// Wait画像表示
 	$("#Ajax_divWait").show();
 	
@@ -60,6 +66,7 @@ Sub asCreateKensakuJavascript()
 	 selYear         : $("#idFromYear").val()
 	,selMonth        : $("#selMonth").val()
 	,selDay          : $("#selDate").val()
+	,selKigyo		 : $("#idKigyoSelector").val()
 	,sleTenpo        : jTenpoCd
 	,hidShimeDay     : $("#idhidShimeDay").val()
 	,hidGatsudoFlag  : $("#idhidGatsudoFlag").val()
