@@ -3637,7 +3637,6 @@ function asToggleKensakuFromSettingBt_CallBack(text, status) {
 '*	引数        : 無し
 '*	備考        : 
 '*  更新履歴    : Rev 13.12.18 新規作成 by minenaga
-'*  　　　　    : Rev 22.12.19  No.339 配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
  %>
 //meisai_ajax_kensaku.asp 更新処理
