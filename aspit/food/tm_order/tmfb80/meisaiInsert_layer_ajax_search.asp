@@ -2065,11 +2065,11 @@ Response.Charset = "Shift_JIS"
 <%End If %>
 <!--表示区分が「全て」の場合のみ店舗データ表示-->
 <%If apintHyojiKbn = P_CON_HYOJI_ALL Then %>
-                        <td class="cell_field_no_color <%=xTenpoBGColor %>"><img src="<%=xImgSrcTenpoKyujitu%>" id="<%=xBtnId %>_2_0" alt="休日" title="休日" name="<%=xTenpoBtnNameKyujitu %>" style="display:<%=xBtnDisp_Tenpo%> cursor:pointer; vertical-align: middle;" onclick="asSetLayerDisplay(this);" /> <img src="<%=xImgSrcTenpoHaiso%>" id="<%=xBtnId %>_2_1" alt="追加配送" title="追加配送" name="<%=xTenpoBtnNameHaiso %>" style="display:<%=xBtnDisp_Tenpo%> cursor:pointer; vertical-align: middle;" onclick="asSetLayerDisplay(this);" />&nbsp;&nbsp;<%=apListTblLayer(P_CON_COL_L_TENPO_NM, xIdx) %></td>
+                        <td class="cell_field_no_color <%=xTenpoBGColor%> TENPO_NAME "><img src="<%=xImgSrcTenpoKyujitu%>" id="<%=xBtnId %>_2_0" alt="休日" title="休日" name="<%=xTenpoBtnNameKyujitu %>" style="display:<%=xBtnDisp_Tenpo%> cursor:pointer; vertical-align: middle;" onclick="asSetLayerDisplay(this);" /> <img src="<%=xImgSrcTenpoHaiso%>" id="<%=xBtnId %>_2_1" alt="追加配送" title="追加配送" name="<%=xTenpoBtnNameHaiso %>" style="display:<%=xBtnDisp_Tenpo%> cursor:pointer; vertical-align: middle;" onclick="asSetLayerDisplay(this);" />&nbsp;&nbsp;<%=apListTblLayer(P_CON_COL_L_TENPO_NM, xIdx) %></td>
 <%End If %>
                     <td class="cell_field_no_color cell_center <%=xMeisaiBGColor %>"><%=xDispKyujituKbn %></td>
-                    <td class="cell_field_no_color cell_center <%=xMeisaiBGColor %>"><%=xDispHacchubi %></td>
-                    <td class="cell_field_no_color cell_center <%=xMeisaiBGColor %>"><%=xDispShimejikan %></td>
+                    <td class="cell_field_no_color cell_center <%=xMeisaiBGColor%> HACCHU_DATE "><%=xDispHacchubi %></td>
+                    <td class="cell_field_no_color cell_center <%=xMeisaiBGColor%> SHIME_TIME "><%=xDispShimejikan %></td>
                 </tr>
 <%End If %>
                 <%End If %>
@@ -2235,9 +2235,9 @@ Response.Charset = "Shift_JIS"
 <%End If %>
 <!--表示区分が「全て」の場合のみ店舗データ表示-->
 <%If apintHyojiKbn = P_CON_HYOJI_ALL Then %>
-                            <td class="cell_field_no_color <%=xTenpoBGColor %>"> <img src="<%=xImgSrcTenpoShimejikan%>" id="<%=xBtnId %>_2_9" alt="締時間" title="締時間" name="<%=xTenpoBtnNameShimejikan %>" style="display:<%=xBtnDisp_Tenpo%> cursor:pointer; vertical-align: middle;" onclick="asSetLayerDisplay(this);" />&nbsp;&nbsp;<%=apListTblLayer(P_CON_COL_L_TENPO_NM, xIdx) %></td>
+                            <td class="cell_field_no_color <%=xTenpoBGColor%> TENPO_NAME "> <img src="<%=xImgSrcTenpoShimejikan%>" id="<%=xBtnId %>_2_9" alt="締時間" title="締時間" name="<%=xTenpoBtnNameShimejikan %>" style="display:<%=xBtnDisp_Tenpo%> cursor:pointer; vertical-align: middle;" onclick="asSetLayerDisplay(this);" />&nbsp;&nbsp;<%=apListTblLayer(P_CON_COL_L_TENPO_NM, xIdx) %></td>
 <%End If %>
-                        <td class="cell_field_no_color cell_center <%=xMeisaiBGColor %>"><%=xDispShimejikan %></td>
+                        <td class="cell_field_no_color cell_center <%=xMeisaiBGColor%> SHIME_TIME "><%=xDispShimejikan %></td>
                     </tr>
 <%End If %>
             <%End If %>

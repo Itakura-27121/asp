@@ -285,7 +285,6 @@ xSysDay        = cfDay(cfSetDatetime())
     
     <input type="hidden" id="idKensakuHacchuDate-TempID" value="" />
     <input type="hidden" id="idhidUpdatedShimeTime" value="" />
-    <input type="hidden" id="hidShimejikanData" value="" />
 
     <div style="float:left; margin-left:10px; margin-top:10px; padding:0px;">
         <img name="idKensakuHacchuDateSettingImg" id="idKensakuHacchuDateSettingImg" class="" alt="Ý’è" title="Ý’è" src="<%=G_CON_IMG_BTN_SUB_SETTEI %>" onclick="asSetLayerDisplay(this);" style="cursor:pointer;">
