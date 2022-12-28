@@ -374,6 +374,8 @@ Sub asMakeMeisaiHTML()
 '*           : Rev 22.12.22 V2A9-377 小口現金管理機能のFC対応 by 中間
 '************************************************************************
 	'/** 変数宣言 **/
+	Dim xKigyoCode
+	Dim xKigyoName
 	Dim xCode
 	Dim xName
 	Dim xZenkaiDay
@@ -383,7 +385,7 @@ Sub asMakeMeisaiHTML()
 	Dim xHidNyukinKonkai
 	Dim xNyukingo
 	Dim xDataIdx		'--- ﾃﾞｰﾀのｲﾝﾃﾞｯｸｽ
-	Dim xKigyoName
+	Dim xSelKigyoCode
 	Dim xCodeCsv
 
 	'----------------------------------------------
@@ -434,7 +436,9 @@ Sub asMakeMeisaiHTML()
 	xCodeCsv = ""
 	
 	Do until xDataIdx > apintMeisaiDataCnt - 1
-	
+		
+		'--- 企業CD
+		xKigyoCode      = apstrMeisaiData(0, xDataIdx)
 		'--- 店舗CD
 		xCode           = cint(cfNullToZero(apstrMeisaiData(1, xDataIdx)))
 		'--- 店舗名
@@ -481,18 +485,29 @@ Sub asMakeMeisaiHTML()
 	    <td class="cell_field cell_center"><input type="text" id="idtxtKonkai_<%=xDataIdx%>" name="txtKonkai" class="txt_100per" 
 	        onblur="if (csjNyukinCheck(this,<%=xDataIdx%>)==true){asjSetKingaku(this,<%= xDataIdx %>);};" style="text-align: right;ime-mode: disabled;" maxlength="7" value="<%= xNyukinKonkai %>"></td>
 	    <td class="cell_field cell_right"><label id="idlblNyukingo_<%= xDataIdx %>" name="lblNyukingo"><%= xNyukingo %></label></td>
-		<input type="text" id="idhidKigyoCd_<%= xDataIdx %>"   name="hidKigyoCd_<%= xDataIdx %>"   value="<%= apstrMeisaiData(0, xDataIdx) %>">	    
-		<input type="text" id="idhidTenpoCd_<%= xDataIdx %>"   name="hidTenpoCd_<%= xDataIdx %>"   value="<%= xCode%>">	    
+		<input type="hidden" id="idhidKigyoCd_<%= xDataIdx %>"   name="hidKigyoCd_<%= xDataIdx %>"   value="<%= xKigyoCode %>">	    
+		<input type="hidden" id="idhidTenpoCd_<%= xDataIdx %>"   name="hidTenpoCd_<%= xDataIdx %>"   value="<%= xCode%>">	    
 		<input type="hidden" id="idhidNyukinmae_<%= xDataIdx %>" name="hidNyukinmae_<%= xDataIdx %>" value="<%= xNyukinmaeNoFormat%>">
 		<input type="hidden" id="idhidNyukin_<%= xDataIdx %>"    name="hidNyukin_<%= xDataIdx %>"    value="<%= xHidNyukinKonkai%>">
 		<input type="hidden" id="idhidNyukingo_<%= xDataIdx %>"  name="hidNyukingo"                  value="<%= xNyukingo%>">
 	  </tr>
 <%				
+
 		xDataIdx = xDataIdx + 1
-		If xDataIdx = 1 Then
-			xCodeCsv = xCode
+		If apstrSelKigyoCd <> 0	Then
+			If xDataIdx = 1 Then
+				xSelKigyoCode = xKigyoCode
+				xCodeCsv = xCode
+			Else
+				xCodeCsv = xCodeCsv & "," & xCode
+			End If
 		Else
-			xCodeCsv = xCodeCsv & "," & xCode
+			If xDataIdx = 1 Then
+				xSelKigyoCode = 0
+				xCodeCsv = Right("0000000" & xKigyoCode,8) & Right("000" & xCode,4)
+			Else
+				xCodeCsv = xCodeCsv & "," & Right("0000000" & xKigyoCode,8) & Right("000" & xCode,4)
+			End If
 		End If
 	Loop
 %>
@@ -507,10 +522,10 @@ Sub asMakeMeisaiHTML()
 	<input type="hidden" id="idhidselMeisaiDate"      name="selMeisaiDate"        value="<%= Right(apstrNyukinbi,2) %>">
 	<input type="hidden" id="idhidselMeisaiTenpoList" name="selMeisaiTenpoList"   value="<%= apstrSelTenpocsv %>">
 	<!-- ■更新処理用 -->
-	<input type="text" id="idhidNyukinbi"           name="hidNyukinbi"          value="<%= apstrNyukinbi %>">
-	<input type="text" id="idhidKigyoCd"         	name="hidKigyoCd"        	value="<%= apstrMeisaiData(0, 0) %>">
-	<input type="text" id="idhidTenpoCdCsv"         name="hidTenpoCdCsv"        value="<%= xCodeCsv %>">
-	<input type="text" id="idhidTenpoCnt"           name="hidTenpoCnt"          value="<%= xDataIdx %>">
+	<input type="hidden" id="idhidNyukinbi"           name="hidNyukinbi"          value="<%= apstrNyukinbi %>">
+	<input type="hidden" id="idhidSelKigyoCd"         name="hidSelKigyoCd"        value="<%= xSelKigyoCode %>">
+	<input type="hidden" id="idhidTenpoCdCsv"         name="hidTenpoCdCsv"        value="<%= xCodeCsv %>">
+	<input type="hidden" id="idhidTenpoCnt"           name="hidTenpoCnt"          value="<%= xDataIdx %>">
 	<%
 	'セッションチェック用hidden
     Call csSessionCheck_hiddenHtml()
