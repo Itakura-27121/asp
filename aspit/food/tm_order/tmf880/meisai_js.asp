@@ -119,7 +119,7 @@ $(function(){
 
                 //22.12.19 add
 		        //当日かつ締時間が24:00～28:00の場合はアラートを表示して戻る
-		        if (asCheckExistOverShimeTime() != "") {
+		        if (asCheckExistOverShimeTime() !== "") {
 		            alert(asCheckExistOverShimeTime());
 		            break;
 		        }
@@ -2565,7 +2565,7 @@ function asCheckExistOverShimeTime(){
 
     //アラート表示判断(締時間設定)
     xShimeTenpoShimeTime.forEach(function(value, index) {
-        if (xStrShimejikanList.indexOf(value) > -1 && value === "2") {
+        if (value === "2") {
             xIsAlert = true;
             xErrorIdx.push(index); //アラート該当店舗
         }
@@ -2577,7 +2577,7 @@ function asCheckExistOverShimeTime(){
         var xListNohinbiAdd1Day = xStrNohinbi.split("/");
         var xIdx = 0;
         xTenpoName.forEach(function(value, index) {
-            if (xErrorIdx.indexOf(index) > -1 && xIdx < 9) {
+            if (xErrorIdx.indexOf(index) > -1 && xIdx < 8) {
                 xStrAlert += xTenpoName[index];
                 xStrAlert += "\n";
                 xIdx ++;
