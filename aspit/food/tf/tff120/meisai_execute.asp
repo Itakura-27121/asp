@@ -33,7 +33,7 @@ Dim xIdx
 	afUpdate = False
 
 	'XVî•ñæ“¾
-	apstrUpdateKigyoCd = Trim(cstr(cfNullToDefault(Request("hidSelKigyoCd"),"")))
+	apstrUpdateKigyoCd = Trim(cstr(cfNullToDefault(Request("hidKigyoCd"),"")))
 	apstrUpdateTenpoCsv = Trim(cstr(cfNullToDefault(Request("hidTenpoCdCsv"),"")))
 	apstrUpdateNyukinbi = Trim(cstr(cfNullToDefault(Request("hidNyukinbi"),"")))
 	apintUpdateTenpoCnt = cint(cfNullToZero(Request("hidTenpoCnt")))
@@ -107,6 +107,10 @@ On Error Resume Next
 	xStr = xStr & "           ,M_“X•Ü.“X•ÜCD"
 	xStr = xStr & "           ,ISNULL(¬ŒûŒ»‹à’÷TBL.’÷”NŒ“ú,'0000/00/00') AS ’÷”NŒ“ú"
 	xStr = xStr & "       FROM M_“X•Ü WITH(NOLOCK)"
+	xStr = xSql & "       INNER JOIN (" & cfGetSelectedTenpoSubQuery(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrNyukinbi, apstrSelKigyoCd, apstrSelTenpocsv)
+	xStr = xSql & "            ) WK_‘I‘ğ“X•Ü"
+	xStr = xSql & "    ON M_“X•Ü.Šé‹ÆCD = WK_‘I‘ğ“X•Ü.Šé‹ÆCD"
+	xStr = xSql & "   AND M_“X•Ü.“X•ÜCD = WK_‘I‘ğ“X•Ü.“X•ÜCD"
 	xStr = xStr & "       LEFT JOIN"
 	xStr = xStr & "         (SELECT"
 	xStr = xStr & "                 Šé‹ÆCD"
@@ -123,11 +127,8 @@ On Error Resume Next
 	xStr = xStr & "      WHERE 1 = 1 " 
 	If apstrUpdateKigyoCd <> 0 Then
 		xStr = xStr & "        AND M_“X•Ü.Šé‹ÆCD = " & apstrUpdateKigyoCd
-		xStr = xStr & "        AND M_“X•Ü.“X•ÜCD IN (" & apstrUpdateTenpoCsv & ")"
-	Else
-		xSql = xSql & "        AND Convert(Numeric,  Right('0000000' + Convert(Varchar, M_‹Æ‘Ô.Šé‹ÆCD) ,8)"
-		xSql = xSql & "                            + Right('000' + Convert(Varchar, M_‹Æ‘Ô.‹Æ‘ÔCD), 4) ) IN (" & apstrUpdateTenpoCsv & ")"
 	End If
+		xStr = xStr & "        AND M_“X•Ü.“X•ÜCD IN (" & apstrUpdateTenpoCsv & ")"
 	xStr = xStr & "    ) WK_TBL"
 	xStr = xStr & " WHERE ’÷”NŒ“ú >= '" & apstrUpdateNyukinbi & "'"
 

@@ -146,13 +146,14 @@ Dim xSql
 	xSql = xSql & "            ) WK_‘I‘ð“X•Ü"
 	xSql = xSql & "    ON M_“X•Ü.Šé‹ÆCD = WK_‘I‘ð“X•Ü.Šé‹ÆCD"
 	xSql = xSql & "   AND M_“X•Ü.“X•ÜCD = WK_‘I‘ð“X•Ü.“X•ÜCD"
-	xSql = xSql & " WHERE M_“X•Ü.“X•ÜCD NOT IN "
+	xSql = xSql & " WHERE NOT EXISTS "
 	xSql = xSql & "	        (SELECT “X•ÜCD"
 	xSql = xSql & "	           FROM F_¬ŒûŒ»‹à’÷F WITH(NOLOCK)"
 	xSql = xSql & "           WHERE 1 = 1 "
 	If apstrSelKigyoCd <> 0 Then
 		xSql = xSql & "             AND Šé‹ÆCD = " & apstrSelKigyoCd
 	End If
+	xSql = xSql & "             AND M_“X•Ü.“X•ÜCD = F_¬ŒûŒ»‹à’÷F.“X•ÜCD "
 	xSql = xSql & "             AND ’÷”NŒŽ“ú >= '" & apstrNyukinbi & "'"
 	xSql = xSql & "	        )"
 	'’÷ó‘Ô‚É‚æ‚é•\Ž¦‘ÎÛ‚Ì“X•Ü”‚ÌŽæ“¾
@@ -165,13 +166,14 @@ Dim xSql
 	xSql = xSql & "            ) WK_‘I‘ð“X•Ü"
 	xSql = xSql & "    ON M_“X•Ü.Šé‹ÆCD = WK_‘I‘ð“X•Ü.Šé‹ÆCD"
 	xSql = xSql & "   AND M_“X•Ü.“X•ÜCD = WK_‘I‘ð“X•Ü.“X•ÜCD"
-	xSql = xSql & " WHERE M_“X•Ü.“X•ÜCD IN "
+	xSql = xSql & " WHERE EXISTS "
 	xSql = xSql & "	        (SELECT “X•ÜCD"
 	xSql = xSql & "	           FROM F_¬ŒûŒ»‹à’÷F WITH(NOLOCK)"
 	xSql = xSql & "           WHERE 1 = 1 "
 	If apstrSelKigyoCd <> 0 Then
 		xSql = xSql & "             AND Šé‹ÆCD = " & apstrSelKigyoCd
 	End If
+	xSql = xSql & "             AND M_“X•Ü.“X•ÜCD = F_¬ŒûŒ»‹à’÷F.“X•ÜCD "
 	xSql = xSql & "             AND ’÷”NŒŽ“ú >= '" & apstrNyukinbi & "'"
 	xSql = xSql & "	        )"
 	xSql = xSql & "	      ) WK_TBL"
@@ -333,13 +335,14 @@ Dim xSql
 	If apstrSelKigyoCd <> 0 Then
 		xSql = xSql & " AND M_“X•Ü.Šé‹ÆCD = " & apstrSelKigyoCd
 	End If
-	xSql = xSql & "   AND M_“X•Ü.“X•ÜCD NOT IN "
+	xSql = xSql & "   AND NOT EXISTS "
 	xSql = xSql & "	   (SELECT “X•ÜCD"
 	xSql = xSql & "	      FROM F_¬ŒûŒ»‹à’÷F WITH(NOLOCK)"
 	xSql = xSql & "      WHERE 1 = 1 "
 	If apstrSelKigyoCd <> 0 Then
 		xSql = xSql & "    AND Šé‹ÆCD = " & apstrSelKigyoCd
 	End If
+	xSql = xSql & "        AND M_“X•Ü.“X•ÜCD = F_¬ŒûŒ»‹à’÷F.“X•ÜCD "
 	xSql = xSql & "        AND ’÷”NŒŽ“ú >= '" & apstrNyukinbi & "'"
 	xSql = xSql & "	   )"
 	xSql = xSql & "	ORDER BY M_“X•Ü.Šé‹ÆCD"
@@ -375,7 +378,7 @@ Sub asMakeMeisaiHTML()
 '************************************************************************
 	'/** •Ï”éŒ¾ **/
 	Dim xKigyoCode
-	Dim xKigyoName
+	Dim xPreviousKigyoCode
 	Dim xCode
 	Dim xName
 	Dim xZenkaiDay
@@ -438,7 +441,7 @@ Sub asMakeMeisaiHTML()
 	Do until xDataIdx > apintMeisaiDataCnt - 1
 		
 		'--- Šé‹ÆCD
-		xKigyoCode      = apstrMeisaiData(0, xDataIdx)
+		xKigyoCode      = cstr(apstrMeisaiData(0, xDataIdx))
 		'--- “X•ÜCD
 		xCode           = cint(cfNullToZero(apstrMeisaiData(1, xDataIdx)))
 		'--- “X•Ü–¼
@@ -467,11 +470,11 @@ Sub asMakeMeisaiHTML()
 		xNyukingo       = FormatNumber(CCur(cfNullToZero(apstrMeisaiData(5, xDataIdx)) + cfNullToZero(apstrMeisaiData(6, xDataIdx))), 0)
 
 		If xDataIdx > 0 Then
-			xKigyoName = apstrMeisaiData(7, xDataIdx - 1)
+			xPreviousKigyoCode = cstr(apstrMeisaiData(0, xDataIdx - 1))
 		End If
 
 %>
-	  <% If apintFcMode = 1 AND apstrMeisaiData(7, xDataIdx) <> xKigyoName Then %>
+	  <% If apintFcMode = 1 AND xKigyoCode <> xPreviousKigyoCode Then %>
 	  <tr>
 	    <td class="cell_break_level1" colspan="7"><%= apstrMeisaiData(7, xDataIdx) %></td>
 	  </tr>
@@ -492,22 +495,11 @@ Sub asMakeMeisaiHTML()
 		<input type="hidden" id="idhidNyukingo_<%= xDataIdx %>"  name="hidNyukingo"                  value="<%= xNyukingo%>">
 	  </tr>
 <%				
-
 		xDataIdx = xDataIdx + 1
-		If apstrSelKigyoCd <> 0	Then
-			If xDataIdx = 1 Then
-				xSelKigyoCode = xKigyoCode
-				xCodeCsv = xCode
-			Else
-				xCodeCsv = xCodeCsv & "," & xCode
-			End If
+		If xDataIdx = 1 Then
+			xCodeCsv = xCode
 		Else
-			If xDataIdx = 1 Then
-				xSelKigyoCode = 0
-				xCodeCsv = Right("0000000" & xKigyoCode,8) & Right("000" & xCode,4)
-			Else
-				xCodeCsv = xCodeCsv & "," & Right("0000000" & xKigyoCode,8) & Right("000" & xCode,4)
-			End If
+			xCodeCsv = xCodeCsv & "," & xCode
 		End If
 	Loop
 %>
@@ -520,10 +512,11 @@ Sub asMakeMeisaiHTML()
 	<input type="hidden" id="idhidselMeisaiYear"      name="selMeisaiYear"        value="<%= Left(apstrNyukinbi,4) %>">
 	<input type="hidden" id="idhidselMeisaiMonth"     name="selMeisaiMonth"       value="<%= Mid(apstrNyukinbi,6,2) %>">
 	<input type="hidden" id="idhidselMeisaiDate"      name="selMeisaiDate"        value="<%= Right(apstrNyukinbi,2) %>">
+	<input type="hidden" id="idhidselMeisaiKigyoList" name="selMeisaiKigyoList"   value="<%= apstrSelKigyoCd %>">
 	<input type="hidden" id="idhidselMeisaiTenpoList" name="selMeisaiTenpoList"   value="<%= apstrSelTenpocsv %>">
 	<!-- ¡XVˆ——p -->
 	<input type="hidden" id="idhidNyukinbi"           name="hidNyukinbi"          value="<%= apstrNyukinbi %>">
-	<input type="hidden" id="idhidSelKigyoCd"         name="hidSelKigyoCd"        value="<%= xSelKigyoCode %>">
+	<input type="hidden" id="idhidKigyoCd"            name="hidKigyoCd"           value="<%= apstrSelKigyoCd %>">
 	<input type="hidden" id="idhidTenpoCdCsv"         name="hidTenpoCdCsv"        value="<%= xCodeCsv %>">
 	<input type="hidden" id="idhidTenpoCnt"           name="hidTenpoCnt"          value="<%= xDataIdx %>">
 	<%
