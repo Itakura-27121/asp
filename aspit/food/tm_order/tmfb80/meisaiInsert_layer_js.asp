@@ -10,6 +10,7 @@ Sub asCreateJavascriptHtml_MeisaiInsert_Layer()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 14.05.09 新規作成 by 内田
+'*  　　　　    : Rev 22.12.19  No.339 配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -359,12 +360,33 @@ function asCheckExistOverShimeTime(){
 
     //締時間を取得
     $(".SHIME_TIME").each(function(i, o){
-        xHaisoTenpoShimeTime.push($(o).text());
+        if ($(o).text() === "" && $(o).hasClass("SHIMETIME_OVER") === true) {
+            xHaisoTenpoShimeTime.push("1");
+        } else {
+            xHaisoTenpoShimeTime.push($(o).text());
+        }
+
+        
+        if (xStrShimejikanList.indexOf($(o).text()) > -1 && $(o).hasClass("SHIME_TOUJITSU") === true) {
+            console.log($(o).text());
+            xShimeTenpoShimeTime.push("2");
+        } else {
+            xHaisoTenpoShimeTime.push($(o).text());
+            console.log($(o).text());
+        }
     });
 
     //アラート表示判断(配送設定)
     xHaisoTenpoShimeTime.forEach(function(value, index) {
-        if (xStrShimejikanList.indexOf(value) > -1 && xTenpoJuchubi[index] === xNohinbi) {
+        if ((xStrShimejikanList.indexOf(value) > -1 && xTenpoJuchubi[index] === xNohinbi) || (value === "1" && xTenpoJuchubi[index] === xNohinbi)) {
+            xIsAlert = true;
+            xErrorIdx.push(index); //アラート該当店舗
+        }
+    });
+
+    //アラート表示判断(締時間設定)
+    xShimeTenpoShimeTime.forEach(function(value, index) {
+        if (value === "2") {
             xIsAlert = true;
             xErrorIdx.push(index); //アラート該当店舗
         }
@@ -376,7 +398,7 @@ function asCheckExistOverShimeTime(){
         var xListNohinbiAdd1Day = xNohinbi.split("/");
         var xIdx = 0;
         xTenpoName.forEach(function(value, index) {
-            if (xErrorIdx.indexOf(index) > -1 && xIdx < 9) {
+            if (xErrorIdx.indexOf(index) > -1 && xIdx < 8) {
                 xStrAlert += xTenpoName[index];
                 xStrAlert += "\n";
                 xIdx ++;
@@ -880,13 +902,14 @@ function asKyujituSetteiCheck(){
 '*  引数        : 無し
 '*  備考        : 無し
 '*  更新履歴    : Rev 14.05.09 新規作成 by 内田
+'*  　　　　    : Rev 22.12.19  No.339 配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
 %>
 function afKensakuUpdate() {
 
     //22.12.19 add
     //当日かつ締時間が24:00～28:00の場合はアラートを表示して戻る
-    if (asCheckExistOverShimeTime() != "") {
+    if (asCheckExistOverShimeTime() !== "") {
         alert(asCheckExistOverShimeTime());
         return false
     }
