@@ -478,13 +478,45 @@ on error resume next
     	    end if
 
     		'SQL文(M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ_販売チャネル)
-			xStr = " UPDATE M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ_販売チャネル SET" & _
-                   " 販売チャネルCD = " & agintHanbaichCd & _
-				   ",ﾕｰｻﾞID = '" & Session("LogonID") & "'" & _
-				   ",更新日付 = '" & cfSetDatetime() & "'" & _
-				   " WHERE 企業CD = " & aglngKigyoCd & _
-				   " AND 業態CD = " & agintGyotaiCd & _
-				   " AND ﾒﾆｭｰｸﾞﾙｰﾌﾟCD = " & agintGroupCd
+			xStr = " MERGE INTO M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ_販売チャネル AS A " & _
+                   "    USING " & _
+                   "    (SELECT " & _
+                   "         " & aglngKigyoCd & " AS 企業CD " & _
+                   "        ," & agintGyotaiCd & " AS 業態CD " & _
+                   "        ," & agintGroupCd & " AS ﾒﾆｭｰｸﾞﾙｰﾌﾟCD " & _
+                   "        ," & agintHanbaichCd & " AS 販売チャネルCD " & _
+                   "        ,'" & Session("LogonID") & "' AS ﾕｰｻﾞID "& _
+                   "        ,'" & cfSetDatetime() & "' AS 更新日付 " & _
+                   "    ) AS B " & _
+                   "    ON " & _
+                   "    ( " & _
+                   "       A.企業CD = B.企業CD " & _
+                   "       AND A.業態CD = B.業態CD " & _
+                   "       AND A.ﾒﾆｭｰｸﾞﾙｰﾌﾟCD = B.ﾒﾆｭｰｸﾞﾙｰﾌﾟCD " & _
+                   "    ) " & _
+                   "    WHEN MATCHED THEN " & _
+                   "        UPDATE SET " & _
+                   "             販売チャネルCD = B.販売チャネルCD " & _
+                   "            ,ﾕｰｻﾞID = B.ﾕｰｻﾞID " & _
+                   "            ,更新日付 = B.更新日付 " & _
+                   "    WHEN NOT MATCHED THEN " & _
+                   "        INSERT ( " & _
+                   "            企業CD " & _
+                   "            , 業態CD " & _
+                   "            , ﾒﾆｭｰｸﾞﾙｰﾌﾟCD " & _
+                   "            , 販売チャネルCD " & _
+                   "            , ﾕｰｻﾞID " & _
+                   "            , 更新日付 " & _
+                   "        ) " & _
+                   "        VALUES " & _
+                   "        ( " & _
+                   "             B.企業CD " & _
+                   "            ,B.業態CD " & _
+                   "            ,B.ﾒﾆｭｰｸﾞﾙｰﾌﾟCD " & _
+                   "            ,B.販売チャネルCD " & _
+                   "            ,B.ﾕｰｻﾞID " & _
+                   "            ,B.更新日付 " & _
+                   "        ); "
 
 			objConn.EXECUTE xStr,apintRecCont
 		
