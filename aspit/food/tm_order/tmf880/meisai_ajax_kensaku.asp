@@ -28,6 +28,7 @@
 '*              : Rev 14.12.25 ƒŒƒCƒ„[‚Ìã•”‚ÉXVƒ{ƒ^ƒ“‚ğ’Ç‰Á by Xì
 '*              : Rev 21.10.21 No.234 ASPITó’”„Š|‹@”\‚Ìƒ}ƒ‹ƒ`ƒuƒ‰ƒEƒUŒŸØ‘Î‰ by ‹g‘º
 '*              : Rev 21.12.23 No.234 ASPITó’”„Š|‹@”\‚Ìƒ}ƒ‹ƒ`ƒuƒ‰ƒEƒUŒŸØ‘Î‰is-1103j by ‹g‘º
+'*  @@@@    : Rev 22.12.19  No.339 ”z‘—’÷ŠÔİ’è‚Ö‚ÌƒAƒ‰[ƒg‹@”\’Ç‰Á by ‘ºR
 '************************************************************************
 	'¡•Ï”éŒ¾
 	Dim xintList				'‘I‘ğƒf[ƒ^‚Ì’liŠé‹ÆCDj
@@ -244,6 +245,8 @@
 	aplngOldEigyoShoCD = 9999999999
 	aplngOldKigyoCD    = 9999999999
 	aplngOldTenpoCD    = 9999999999
+
+    Dim xYoubiNumber
 	
 	'POST‚³‚ê‚½’l‚ğæ“¾
 	'JavaScript‚ÌAjaxŒÄo‚ÉuafAjaxSearch_EscapeSJISv‚Å•ÏŠ·‚µ‚½€–Ú‚ÍobjBASP‚ğg—p‚·‚é•K—v‚ª‚ ‚è‚Ü‚·
@@ -290,6 +293,7 @@ On Error Resume Next
     apstrNohinbiLabel = xReqYear & "”N" & xReqMonth & "Œ" & xReqDay & "“ú"
     
     apNohinbiWeekDay = apWeekDayName(Weekday(apstrNohinbi))
+    xYoubiNumber = afCreateYoubiNumber(apNohinbiWeekDay) 
     
     apstrSysDateTime = cfRequestToCStr("xNowtime")
     apstrSysDate     = Format(apstrSysDateTime, "YYYY/MM/DD")
@@ -375,8 +379,7 @@ On Error GoTo 0
 	    xSetteiKubunClass = ""
 	else
 	    xSetteiKubunClass = "class_kensaku_N"
-	end if
-	
+	end if    
 	
 	'--------------------------------------------------
 	' DBÚ‘±‰ğœ
@@ -559,7 +562,7 @@ End If
 	        </table>	    
 
 	<div id="divMeisaiFrame" style="overflow:auto; height:300px;width: 977px;">
-	<table border="1" style="width: 960px;">
+	<table id="idSettingTable" border="1" style="width: 960px;">
 	    
 	    <colgroup>
             <col width="288px" />
@@ -1599,7 +1602,7 @@ End If
 				        <input type="hidden" id="idKensaku-<%=xSettingKigyoID%>-TenpoTextID" value="idKensaku-<%=xSettingTenpoID%>" />
 			        </td>
 			        <%'@“X@%>
-			        <td class="<%=xBackClass_Tenpo%> <%=xTDClass_Tenpo %>">
+			        <td class="<%=xBackClass_Tenpo%> <%=xTDClass_Tenpo %> tenpoName">
 				        <img src="<%=xKImg_Tenpo%>" id="idKensaku-<%=xSettingID%>-4" class="<%=xKclass_Tenpo%>" name="Kyuuzitu" style="cursor:pointer; vertical-align: middle;" onclick="asSetLayerDisplay(this);" />
 				        <img src="<%=xTImg_Tenpo%>" id="idKensaku-<%=xSettingID%>-5" class="<%=xTclass_Tenpo%>" name="Haisou" style="cursor:pointer; vertical-align: middle;" onclick="asSetLayerDisplay(this);" />
 				        <img src="<%=xSImg_Tenpo%>" id="idKensaku-<%=xSettingID%>-6" class="<%=xSclass_Tenpo%>" name="Shime" style="cursor:pointer; vertical-align: middle;" onclick="asSetLayerDisplay(this);" />
@@ -1610,8 +1613,9 @@ End If
 			        </td>
 			        
 			        <td class="cell_center  <%=xSetteiKubunClass%> ZEN_Q <%=xBackClass_Tenpo_over%>" id="idKensaku-<%=xSettingID%>-7" name="idKensaku-<%=xSettingID%>-7" value="<%=xUpdateFlag_NON_ZEN_TENPO%>"><%=xstrK_Tenpo%></td>
-			        <td class="cell_center  <%=xSetteiKubunClass%> ZEN_T <%=xBackClass_Tenpo_over%>" id="idKensaku-<%=xSettingID%>-8" name="idKensaku-<%=xSettingID%>-8" value="<%=xUpdateFlag_NON_ZEN_TENPO%>"><%=xstrJ_TenpoLabel%></td>
-			        <td class="cell_center  ZEN_S <%=xBackClass_Tenpo_over%>" id="idKensaku-<%=xSettingID%>-9" name="idKensaku-<%=xSettingID%>-9" value="<%=xUpdateFlag_NON_ZEN_TENPO%>"><%=xstrS_TenpoLabel%></td>
+			        <td class="cell_center  <%=xSetteiKubunClass%> ZEN_T <%=xBackClass_Tenpo_over%>  tenpo_Juchubi " id="idKensaku-<%=xSettingID%>-8" name="idKensaku-<%=xSettingID%>-8" value="<%=xUpdateFlag_NON_ZEN_TENPO%>"><%=xstrJ_TenpoLabel%></td>
+			        <td class="cell_center  ZEN_S <%=xBackClass_Tenpo_over%>  tenpo_ShimeTime  <%If apvalTblData(18,xIdx) = 2 Then%>  shime_TouJitsu<%End If%>"
+                        id="idKensaku-<%=xSettingID%>-9"name="idKensaku-<%=xSettingID%>-9" value="<%=xUpdateFlag_NON_ZEN_TENPO%>"><%=xstrS_TenpoLabel%></td>
 			        
 			        <td class="<%=xSetteiKubunClass%> ZEN_Q <%=xBackClass_Kigyo_over%>" style="display:none;" id="idKensaku-<%=xSettingKigyoID%>-22" name="idKensaku-<%=xSettingKigyoID%>-22" value="<%=xUpdateFlag_Kigyo%>"><%=xstrK_Kigyo%></td>
 			        <td class="<%=xSetteiKubunClass%> ZEN_T <%=xBackClass_Kigyo_over%>" style="display:none;" id="idKensaku-<%=xSettingKigyoID%>-23" name="idKensaku-<%=xSettingKigyoID%>-23" value="<%=xUpdateFlag_Kigyo%>"><%=xstrJ_KigyoLabel%></td>
@@ -1805,7 +1809,7 @@ End If
                 <tr>
 			        <td class="<%=xBackClass_Kigyo%> <%=xTDClass_Kigyo %>" valign="top" value="<%=xUpdateFlag_Kigyo%>" name="<%=Trim(xTDClass_Kigyo) %>"></td><%'hidden%>
 			        <%'@“X•Ü@%>
-			        <td class="<%=xBackClass_Tenpo%> <%=xTDClass_Tenpo %>">
+			        <td class="<%=xBackClass_Tenpo%> <%=xTDClass_Tenpo %> tenpoName">
 				        <img src="<%=xKImg_Tenpo %>" id="idKensaku-<%=xSettingID%>-4" class="<%=xKclass_Tenpo%>"  name="Kyuuzitu" style="cursor:pointer; vertical-align: middle;" onclick="asSetLayerDisplay(this);"  />
 				        <img src="<%=xTImg_Tenpo %>" id="idKensaku-<%=xSettingID%>-5" class="<%=xTclass_Tenpo%>"  name="Haisou" style="cursor:pointer; vertical-align: middle;" onclick="asSetLayerDisplay(this);"  />
 				        <img src="<%=xSImg_Tenpo %>" id="idKensaku-<%=xSettingID%>-6" class="<%=xSclass_Tenpo%>"  name="Shime" style="cursor:pointer; vertical-align: middle;" onclick="asSetLayerDisplay(this);"  />
@@ -1815,8 +1819,9 @@ End If
 				        <input type="hidden" id="idKensaku-<%=xSettingID%>-ZenKigyoTextID" value="idKensaku-<%=xSettingZenKigyoID%>" />
 			        </td>
 			        <td class="cell_center <%=xSetteiKubunClass%> ZEN_Q <%=xBackClass_Tenpo_over%>" id="idKensaku-<%=xSettingID%>-7" name="idKensaku-<%=xSettingID%>-7" value="<%=xUpdateFlag_Tenpo%>"><%=xstrK_Tenpo%></td>
-			        <td class="cell_center <%=xSetteiKubunClass%> ZEN_T <%=xBackClass_Tenpo_over%>" id="idKensaku-<%=xSettingID%>-8" name="idKensaku-<%=xSettingID%>-8" value="<%=xUpdateFlag_Tenpo%>"><%=xstrJ_TenpoLabel%></td>
-			        <td class="cell_center ZEN_S <%=xBackClass_Tenpo_over%>" id="idKensaku-<%=xSettingID%>-9" name="idKensaku-<%=xSettingID%>-9" value="<%=xUpdateFlag_Tenpo%>"><%=xstrS_TenpoLabel%></td>
+			        <td class="cell_center <%=xSetteiKubunClass%> ZEN_T  <%=xBackClass_Tenpo_over%>  tenpo_Juchubi " id="idKensaku-<%=xSettingID%>-8" name="idKensaku-<%=xSettingID%>-8" value="<%=xUpdateFlag_Tenpo%>"><%=xstrJ_TenpoLabel%></td>
+			        <td class="cell_center ZEN_S <%=xBackClass_Tenpo_over%>  tenpo_ShimeTime   <%If apvalTblData(18,xIdx) = 1 Then%>  shimeTime_Over<%End If%>"
+                        id="idKensaku-<%=xSettingID%>-9" name="idKensaku-<%=xSettingID%>-9" value="<%=xUpdateFlag_Tenpo%>"><%=xstrS_TenpoLabel%></td>
 			        
 			        <td class="<%=xSetteiKubunClass%> ZEN_Q <%=xBackClass_Kigyo_over%>" style="display:none;" id="idKensaku-<%=xSettingKigyoID%>-22" name="idKensaku-<%=xSettingKigyoID%>-22" value="<%=xUpdateFlag_Kigyo%>"><%=xstrK_Kigyo%></td>
                     <td class="<%=xSetteiKubunClass%> ZEN_T <%=xBackClass_Kigyo_over%>" style="display:none;" id="idKensaku-<%=xSettingKigyoID%>-23" name="idKensaku-<%=xSettingKigyoID%>-23" value="<%=xUpdateFlag_Kigyo%>"><%=xstrJ_KigyoLabel%></td>
@@ -1980,7 +1985,31 @@ if apintSetteiKubun = 1 then
     xSql = xSql & " ‰c‹ÆŠŠé‹Æ’÷ŠÔ.”­’’÷ŠÔ AS ’÷ŠÔ_‰c‹ÆŠŠé‹Æ, "
     xSql = xSql & " ISNULL(“X•Ü”z‘—.‹x“ú‹æ•ª,5) AS ‹x“ú‹æ•ª_“X•Ü, "
     xSql = xSql & " “X•Ü”z‘—.”­’“ú AS ó’“ú_“X•Ü, "
-    xSql = xSql & " “X•Ü’÷ŠÔ.”­’’÷ŠÔ AS ’÷ŠÔ_“X•Ü "
+    xSql = xSql & " “X•Ü’÷ŠÔ.”­’’÷ŠÔ AS ’÷ŠÔ_“X•Ü, "
+
+    '(22.12.19 add)
+    xSql = xSql & "  CASE "
+    xSql = xSql & "     WHEN “X•Üİ’è_’÷ŠÔ.”­’’÷ŠÔ IS NOT NULL "
+    xSql = xSql & "         THEN CASE "
+    xSql = xSql & "         WHEN “X•Üİ’è_’÷ŠÔ.”­’’÷ŠÔ BETWEEN '00:00' AND '04:00' "
+    xSql = xSql & "             THEN 1 "
+    xSql = xSql & "         ELSE 0 "
+    xSql = xSql & "         END "
+    xSql = xSql & "     ELSE CASE "
+    xSql = xSql & "         WHEN ‰c‹ÆŠİ’è_’÷ŠÔ.”­’’÷ŠÔ IS NOT NULL "
+    xSql = xSql & "             THEN CASE "
+    xSql = xSql & "             WHEN ‰c‹ÆŠİ’è_’÷ŠÔ.”­’’÷ŠÔ BETWEEN '00:00' AND '04:00' "
+    xSql = xSql & "                 THEN 1 "
+    xSql = xSql & "             ELSE 0 "
+    xSql = xSql & "             END "
+    xSql = xSql & "         ELSE CASE "
+    xSql = xSql & "             WHEN Šé‹Æİ’è_’÷ŠÔ.”­’’÷ŠÔ BETWEEN '00:00' AND '04:00' "
+    xSql = xSql & "                 THEN 1 "
+    xSql = xSql & "             ELSE 0 "
+    xSql = xSql & "             END "
+    xSql = xSql & "         END "
+    xSql = xSql & "     END AS ’÷ŠÔİ’è "
+
     xSql = xSql & " FROM M_Šé‹Æ‘I‘ğ MKS "
     xSql = xSql & " INNER JOIN M_Šé‹Æ MK "
     xSql = xSql & " ON  MKS.Šé‹ÆCD = MK.Šé‹ÆCD "
@@ -2228,6 +2257,69 @@ if apintSetteiKubun = 1 then
     
     End If
 
+    xSql = xSql & "     LEFT JOIN ( "
+    xSql = xSql & "         SELECT "
+    xSql = xSql & "             MAX(CASE WHEN [”­’—j“ú] = " & xYoubiNumber & " THEN [”­’’÷ŠÔ] END) AS ”­’’÷ŠÔ "
+    xSql = xSql & "             , [d“üæCD] "
+    xSql = xSql & "             , [Šé‹ÆCD] "
+    xSql = xSql & "             , [“X•ÜCD] "
+    xSql = xSql & "         FROM "
+    xSql = xSql & "             [M_”­’’÷ŠÔ] WITH (NOLOCK) "
+    xSql = xSql & "         WHERE "
+    xSql = xSql & "             [‰c‹ÆŠCD] = 0 "
+    xSql = xSql & "             AND [”z‘—ÊßÀ°İCD] = 0 "
+    xSql = xSql & "             AND [”­’“ú] = '9999/99/99' "
+    xSql = xSql & "             AND [“–“ú”[•i‹æ•ª] = 0 "
+    xSql = xSql & "         GROUP BY "
+    xSql = xSql & "             [d“üæCD] "
+    xSql = xSql & "             , [Šé‹ÆCD] "
+    xSql = xSql & "             , “X•ÜCD "
+    xSql = xSql & "     ) AS [“X•Üİ’è_’÷ŠÔ] "
+    xSql = xSql & "         ON [MKS].[Šé‹ÆCD] = [“X•Üİ’è_’÷ŠÔ].[Šé‹ÆCD] "
+    xSql = xSql & "         AND [MKS].[d“üæCD] = [“X•Üİ’è_’÷ŠÔ].[d“üæCD] "
+    xSql = xSql & "         AND [MT].[“X•ÜCD] = [“X•Üİ’è_’÷ŠÔ].[“X•ÜCD] "
+    xSql = xSql & "     LEFT JOIN ( "
+    xSql = xSql & "         SELECT "
+    xSql = xSql & "             MAX(CASE WHEN [”­’—j“ú] = " & xYoubiNumber & " THEN [”­’’÷ŠÔ] END) AS ”­’’÷ŠÔ "
+    xSql = xSql & "             , [d“üæCD] "
+    xSql = xSql & "             , [Šé‹ÆCD] "
+    xSql = xSql & "             , [‰c‹ÆŠCD] "
+    xSql = xSql & "         FROM "
+    xSql = xSql & "             [M_”­’’÷ŠÔ] WITH (NOLOCK) "
+    xSql = xSql & "         WHERE "
+    xSql = xSql & "             [“X•ÜCD] = 0 "
+    xSql = xSql & "             AND [”z‘—ÊßÀ°İCD] = 0 "
+    xSql = xSql & "             AND [”­’“ú] = '9999/99/99' "
+    xSql = xSql & "             AND [“–“ú”[•i‹æ•ª] = 0 "
+    xSql = xSql & "         GROUP BY "
+    xSql = xSql & "             [d“üæCD] "
+    xSql = xSql & "             , [Šé‹ÆCD] "
+    xSql = xSql & "             , [‰c‹ÆŠCD] "
+    xSql = xSql & "     ) AS [‰c‹ÆŠİ’è_’÷ŠÔ] "
+    xSql = xSql & "         ON [MKS].[Šé‹ÆCD] = [‰c‹ÆŠİ’è_’÷ŠÔ].[Šé‹ÆCD] "
+    xSql = xSql & "         AND [MKS].[d“üæCD] = [‰c‹ÆŠİ’è_’÷ŠÔ].[d“üæCD] "
+    xSql = xSql & "         AND [MS].[‰c‹ÆŠCD] = [‰c‹ÆŠİ’è_’÷ŠÔ].[‰c‹ÆŠCD] "
+    xSql = xSql & "     LEFT JOIN ( "
+    xSql = xSql & "         SELECT "
+    xSql = xSql & "             MAX(CASE WHEN [”­’—j“ú] = " & xYoubiNumber & " THEN [”­’’÷ŠÔ] END) AS ”­’’÷ŠÔ "
+    xSql = xSql & "             , [d“üæCD] "
+    xSql = xSql & "             , [Šé‹ÆCD] "
+    xSql = xSql & "         FROM "
+    xSql = xSql & "             [M_”­’’÷ŠÔ] WITH (NOLOCK) "
+    xSql = xSql & "         WHERE "
+    xSql = xSql & "             [‰c‹ÆŠCD] = 0 "
+    xSql = xSql & "             AND [“X•ÜCD] = 0 "
+    xSql = xSql & "             AND [”z‘—ÊßÀ°İCD] = 0 "
+    xSql = xSql & "             AND [”­’“ú] = '9999/99/99' "
+    xSql = xSql & "             AND [“–“ú”[•i‹æ•ª] = 0 "
+    xSql = xSql & "         GROUP BY "
+    xSql = xSql & "             [d“üæCD] "
+    xSql = xSql & "             , [Šé‹ÆCD] "
+    xSql = xSql & "             , [‰c‹ÆŠCD] "
+    xSql = xSql & "     ) AS [Šé‹Æİ’è_’÷ŠÔ] "
+    xSql = xSql & "         ON [MKS].[Šé‹ÆCD] = [Šé‹Æİ’è_’÷ŠÔ].[Šé‹ÆCD] "
+    xSql = xSql & "         AND [MKS].[d“üæCD] = [Šé‹Æİ’è_’÷ŠÔ].[d“üæCD] "
+
     xSql = xSql & " WHERE "
     xSql = xSql & " MKS.d“üæCD = ? "
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)
@@ -2325,7 +2417,8 @@ if apintSetteiKubun = 1 then
     xSql = xSql & " NULL ’÷ŠÔ_‰c‹ÆŠŠé‹Æ, "
     xSql = xSql & " 5  ‹x“ú‹æ•ª_“X•Ü, "
     xSql = xSql & " NULL ”­’“ú_“X•Ü, "
-    xSql = xSql & " NULL ’÷ŠÔ_“X•Ü "
+    xSql = xSql & " NULL ’÷ŠÔ_“X•Ü, "
+    xSql = xSql & " 0 ’÷ŠÔİ’è "
     
     xSql = xSql & " FROM M_Šé‹Æ‘I‘ğ "
     xSql = xSql & "  "
@@ -2435,6 +2528,29 @@ if apintSetteiKubun = 2 then
     xSql = xSql & " CASE WHEN “X•Ü’÷ŠÔ.”­’’÷ŠÔ IS NULL THEN 5 ELSE 9 END AS ‹x“ú‹æ•ª_“X•Ü, "
     xSql = xSql & " “X•Ü’÷ŠÔ.”­’“ú AS ó’“ú_“X•Ü, "
     xSql = xSql & " “X•Ü’÷ŠÔ.”­’’÷ŠÔ AS ’÷ŠÔ_“X•Ü "
+
+    xSql = xSql & " , CASE "
+    xSql = xSql & "     WHEN “X•Üİ’è_”[•i“ú.”[•i“ú IS NOT NULL "
+    xSql = xSql & "         THEN CASE "
+    xSql = xSql & "         WHEN “X•Üİ’è_”[•i“ú.”[•i“ú = 0 "
+    xSql = xSql & "             THEN 2 "
+    xSql = xSql & "         ELSE 0 "
+    xSql = xSql & "         END "
+    xSql = xSql & "     ELSE CASE "
+    xSql = xSql & "         WHEN ‰c‹ÆŠİ’è_”[•i“ú.”[•i“ú IS NOT NULL "
+    xSql = xSql & "             THEN CASE "
+    xSql = xSql & "             WHEN ‰c‹ÆŠİ’è_”[•i“ú.”[•i“ú = 0 "
+    xSql = xSql & "                 THEN 2 "
+    xSql = xSql & "             ELSE 0 "
+    xSql = xSql & "             END "
+    xSql = xSql & "         ELSE CASE "
+    xSql = xSql & "             WHEN Šé‹Æİ’è_”[•i“ú.”[•i“ú = 0 "
+    xSql = xSql & "                 THEN 2 "
+    xSql = xSql & "             ELSE 0 "
+    xSql = xSql & "             END "
+    xSql = xSql & "         END "
+    xSql = xSql & "     END AS ”[•i“ú_“–“ú "
+
     xSql = xSql & " FROM M_Šé‹Æ‘I‘ğ MKS "
     xSql = xSql & " INNER JOIN M_Šé‹Æ MK "
     xSql = xSql & " ON  MKS.Šé‹ÆCD = MK.Šé‹ÆCD "
@@ -2574,6 +2690,53 @@ if apintSetteiKubun = 2 then
         xSql = xSql & "	LEFT JOIN [M_Šé‹ÆC³] WITH(NOLOCK) "
         xSql = xSql & "		ON  [MT].[Šé‹ÆCD] = [M_Šé‹ÆC³].[Šé‹ÆCD] "
     End If
+
+    xSql = xSql & "     LEFT JOIN ( "
+    xSql = xSql & "         SELECT "
+    xSql = xSql & "             Šé‹ÆCD "
+    xSql = xSql & "             , d“üæCD "
+    xSql = xSql & "             , “X•ÜCD "
+    xSql = xSql & "             , ”[•i“ú" & xYoubiNumber & " AS ”[•i“ú "
+    xSql = xSql & "         FROM "
+    xSql = xSql & "             [M_”z‘—Šî–{2014] WITH (NOLOCK) "
+    xSql = xSql & "         WHERE "
+    xSql = xSql & "             ‰c‹ÆŠCD = 0 "
+    xSql = xSql & "             AND ”z‘—ÊßÀ°İCD = 0 "
+    xSql = xSql & "     ) AS “X•Üİ’è_”[•i“ú "
+    xSql = xSql & "         ON MKS.Šé‹ÆCD = “X•Üİ’è_”[•i“ú.Šé‹ÆCD "
+    xSql = xSql & "         AND MKS.d“üæCD = “X•Üİ’è_”[•i“ú.d“üæCD "
+    xSql = xSql & "         AND MT.“X•ÜCD = “X•Üİ’è_”[•i“ú.“X•ÜCD "
+    xSql = xSql & "     LEFT JOIN ( "
+    xSql = xSql & "         SELECT "
+    xSql = xSql & "             Šé‹ÆCD "
+    xSql = xSql & "             , d“üæCD "
+    xSql = xSql & "             , ‰c‹ÆŠCD "
+    xSql = xSql & "             , ”[•i“ú" & xYoubiNumber & " AS ”[•i“ú "
+    xSql = xSql & "         FROM "
+    xSql = xSql & "             [M_”z‘—Šî–{2014] WITH (NOLOCK) "
+    xSql = xSql & "         WHERE "
+    xSql = xSql & "             ”z‘—ÊßÀ°İCD = 0 "
+    xSql = xSql & "             AND “X•ÜCD = 0 "
+    xSql = xSql & "     ) AS ‰c‹ÆŠİ’è_”[•i“ú "
+    xSql = xSql & "         ON MS.‰c‹ÆŠCD = ‰c‹ÆŠİ’è_”[•i“ú.‰c‹ÆŠCD "
+    xSql = xSql & "         AND MKS.Šé‹ÆCD = ‰c‹ÆŠİ’è_”[•i“ú.Šé‹ÆCD "
+    xSql = xSql & "         AND MKS.d“üæCD = ‰c‹ÆŠİ’è_”[•i“ú.d“üæCD "
+    xSql = xSql & "     LEFT JOIN ( "
+    xSql = xSql & "         SELECT "
+    xSql = xSql & "             Šé‹ÆCD "
+    xSql = xSql & "             , d“üæCD "
+    xSql = xSql & "             , ‰c‹ÆŠCD "
+    xSql = xSql & "             , ”[•i“ú" & xYoubiNumber & " AS ”[•i“ú "
+    xSql = xSql & "         FROM "
+    xSql = xSql & "             [M_”z‘—Šî–{2014] WITH (NOLOCK) "
+    xSql = xSql & "         WHERE "
+    xSql = xSql & "             ‰c‹ÆŠCD = 0 "
+    xSql = xSql & "             AND “X•ÜCD = 0 "
+    xSql = xSql & "             AND ”z‘—ÊßÀ°İCD = 0 "
+    xSql = xSql & "     ) AS Šé‹Æİ’è_”[•i“ú "
+    xSql = xSql & "         ON MKS.Šé‹ÆCD = Šé‹Æİ’è_”[•i“ú.Šé‹ÆCD "
+    xSql = xSql & "         AND MKS.d“üæCD = Šé‹Æİ’è_”[•i“ú.d“üæCD "
+
     
     xSql = xSql & " WHERE "
     xSql = xSql & " MKS.d“üæCD = ? "
@@ -2672,7 +2835,8 @@ if apintSetteiKubun = 2 then
     xSql = xSql & " NULL ’÷ŠÔ_‰c‹ÆŠŠé‹Æ, "
     xSql = xSql & " 5  ‹x“ú‹æ•ª_“X•Ü, "
     xSql = xSql & " NULL ”­’“ú_“X•Ü, "
-    xSql = xSql & " NULL ’÷ŠÔ_“X•Ü "
+    xSql = xSql & " NULL ’÷ŠÔ_“X•Ü, "
+    xSql = xSql & " 0 ”[•i“ú_“–“ú "
     xSql = xSql & " FROM M_Šé‹Æ‘I‘ğ "
     xSql = xSql & "  "
     '’÷ŠÔƒf[ƒ^
@@ -2735,5 +2899,41 @@ end if  ''----İ’è‹æ•ª=2
 
 End Function
 
+'************************************************************************
+'*  ŠÖ”–¼      : afCreateYoubiNumber
+'*  ‹@”\ŠT—v    : —j“ú‚ª‚Â”š‚ğ•Ô‚·
+'*  ˆø”        : ByVal vNohinbiYoubi@: ”[•i“ú‚Ì—j“ú
+'*	”õl        : –³‚µ
+'*  XV—š—ğ    : Rev 22.12.19  No.339 ”z‘—’÷ŠÔİ’è‚Ö‚ÌƒAƒ‰[ƒg‹@”\’Ç‰Á V‹Kì¬ by ‘ºR
+'************************************************************************
+Function afCreateYoubiNumber(vYoubi)
+
+    Dim xYoubi
+    afCreateYoubiNumber = "0"
+
+    Set xParameterList = New ParameterList
+
+    Select Case vYoubi    
+    Case "“ú"
+        xYoubi = "1" 	
+    Case "Œ"
+    	xYoubi = "2"
+    Case "‰Î"
+    	xYoubi = "3"
+    Case "…"
+    	xYoubi = "4"   
+    Case "–Ø"
+    	xYoubi = "5"	
+    Case "‹à"
+    	xYoubi = "6"
+    Case "“y"
+    	xYoubi = "7"
+    Case Else
+    	xYoubi = "0"
+    End Select
+
+    afCreateYoubiNumber = xYoubi
+
+End Function
 
 %>
