@@ -2529,17 +2529,18 @@ function asCheckExistOverShimeTime(){
         '26:30（02:30）','27:00（03:00）','27:30（03:30）','28:00（04:00）'];
 
     //店舗名を取得
-    $(".tenpoName").each(function(i, o){
+    $("#idSettingTable .tenpoName").each(function(i, o){
         xTenpoName.push($(o).text().trim());
     });
 
     //受注日を取得
-    $(".tenpo_Juchubi").each(function(i, o){
+    $("#idSettingTable .tenpo_Juchubi").each(function(i, o){
         xTenpoJuchubi.push($(o).text());
+        console.log($(o).text());
     });
 
     //締時間を取得
-    $(".tenpo_ShimeTime").each(function(i, o){
+    $("#idSettingTable .tenpo_ShimeTime").each(function(i, o){
         //【配送設定】締時間が空白 かつ 基本の締時間が24時以降の場合は1を入れておく
         if ($(o).text() === "" && $(o).hasClass("shimeTime_Over") === true) {
             xHaisoTenpoShimeTime.push("1");
