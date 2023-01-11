@@ -149,10 +149,7 @@ Dim xSql
 	xSql = xSql & " WHERE NOT EXISTS "
 	xSql = xSql & "	        (SELECT ìXï‹CD"
 	xSql = xSql & "	           FROM F_è¨å˚åªã‡í˜F WITH(NOLOCK)"
-	xSql = xSql & "           WHERE 1 = 1 "
-	If apstrSelKigyoCd <> 0 Then
-		xSql = xSql & "             AND äÈã∆CD = " & apstrSelKigyoCd
-	End If
+	xSql = xSql & "           WHERE M_ìXï‹.äÈã∆CD = F_è¨å˚åªã‡í˜F.äÈã∆CD "
 	xSql = xSql & "             AND M_ìXï‹.ìXï‹CD = F_è¨å˚åªã‡í˜F.ìXï‹CD "
 	xSql = xSql & "             AND í˜îNåéì˙ >= '" & apstrNyukinbi & "'"
 	xSql = xSql & "	        )"
@@ -169,10 +166,7 @@ Dim xSql
 	xSql = xSql & " WHERE EXISTS "
 	xSql = xSql & "	        (SELECT ìXï‹CD"
 	xSql = xSql & "	           FROM F_è¨å˚åªã‡í˜F WITH(NOLOCK)"
-	xSql = xSql & "           WHERE 1 = 1 "
-	If apstrSelKigyoCd <> 0 Then
-		xSql = xSql & "             AND äÈã∆CD = " & apstrSelKigyoCd
-	End If
+	xSql = xSql & "           WHERE M_ìXï‹.äÈã∆CD = F_è¨å˚åªã‡í˜F.äÈã∆CD "
 	xSql = xSql & "             AND M_ìXï‹.ìXï‹CD = F_è¨å˚åªã‡í˜F.ìXï‹CD "
 	xSql = xSql & "             AND í˜îNåéì˙ >= '" & apstrNyukinbi & "'"
 	xSql = xSql & "	        )"
@@ -338,10 +332,7 @@ Dim xSql
 	xSql = xSql & "   AND NOT EXISTS "
 	xSql = xSql & "	   (SELECT ìXï‹CD"
 	xSql = xSql & "	      FROM F_è¨å˚åªã‡í˜F WITH(NOLOCK)"
-	xSql = xSql & "      WHERE 1 = 1 "
-	If apstrSelKigyoCd <> 0 Then
-		xSql = xSql & "    AND äÈã∆CD = " & apstrSelKigyoCd
-	End If
+	xSql = xSql & "      WHERE M_ìXï‹.äÈã∆CD = F_è¨å˚åªã‡í˜F.äÈã∆CD "
 	xSql = xSql & "        AND M_ìXï‹.ìXï‹CD = F_è¨å˚åªã‡í˜F.ìXï‹CD "
 	xSql = xSql & "        AND í˜îNåéì˙ >= '" & apstrNyukinbi & "'"
 	xSql = xSql & "	   )"
