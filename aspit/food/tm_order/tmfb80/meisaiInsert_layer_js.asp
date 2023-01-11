@@ -349,24 +349,22 @@ function asCheckExistOverShimeTime(){
         '26:30（02:30）','27:00（03:00）','27:30（03:30）','28:00（04:00）'];
 
     //店舗名を取得
-    $(".TENPO_NAME").each(function(i, o){
+    $("#idSettingTable .TENPO_NAME").each(function(i, o){
         xTenpoName.push($(o).text().trim());
     });
 
     //受注日(発注日)を取得
-    $(".HACCHU_DATE").each(function(i, o){
+    $("#idSettingTable .HACCHU_DATE").each(function(i, o){
         xTenpoJuchubi.push($(o).text().slice( 0, -3 ));
     });
 
     //締時間を取得
-    $(".SHIME_TIME").each(function(i, o){
+    $("#idSettingTable .SHIME_TIME").each(function(i, o){
         if ($(o).text() === "" && $(o).hasClass("SHIMETIME_OVER") === true) {
             xHaisoTenpoShimeTime.push("1");
         } else {
             xHaisoTenpoShimeTime.push($(o).text());
-        }
-
-        
+        }       
         if (xStrShimejikanList.indexOf($(o).text()) > -1 && $(o).hasClass("SHIME_TOUJITSU") === true) {
             console.log($(o).text());
             xShimeTenpoShimeTime.push("2");
