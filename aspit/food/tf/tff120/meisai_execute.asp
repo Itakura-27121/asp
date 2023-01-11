@@ -7,8 +7,10 @@ Response.Charset = "Shift_JIS"
 '*  機能概要	: 明細画面の更新処理を実行
 '*  備考		:
 '*  更新履歴　　: Rev 12.12.19 新規作成　by 井上
+'*	           : Rev 22.12.22 V2A9-377 小口現金管理機能のFC対応 by 中間
 '************************************************************************
 '■変数宣言
+Dim apstrUpdateKigyoCd
 Dim apstrUpdateTenpoCsv
 Dim apstrUpdateNyukinbi
 Dim apintUpdateTenpoCnt
@@ -24,18 +26,20 @@ function afUpdate
 '*  引数　　　: 無し
 '*  備考　　　:
 '*  更新履歴　: Rev 12.12.19 新規作成　by 井上
+'*           : Rev 22.12.22 V2A9-377 小口現金管理機能のFC対応 by 中間
 '************************************************************************
 Dim xIdx
 
 	afUpdate = False
 
 	'更新情報取得
+	apstrUpdateKigyoCd = Trim(cstr(cfNullToDefault(Request("hidKigyoCd"),"")))
 	apstrUpdateTenpoCsv = Trim(cstr(cfNullToDefault(Request("hidTenpoCdCsv"),"")))
 	apstrUpdateNyukinbi = Trim(cstr(cfNullToDefault(Request("hidNyukinbi"),"")))
 	apintUpdateTenpoCnt = cint(cfNullToZero(Request("hidTenpoCnt")))
 
 	If apintUpdateTenpoCnt <> 0 Then
-		Redim apstrUpdateData(1, apintUpdateTenpoCnt - 1)
+		Redim apstrUpdateData(2, apintUpdateTenpoCnt - 1)
 		for xIdx = 0 to apintUpdateTenpoCnt - 1
 			apstrUpdateData(0, xIdx) = cint(cfNullToZero(Request("hidTenpoCd_" & xIdx)))
 			If Trim(cstr(cfNullToDefault(Request("hidNyukin_" & xIdx),""))) = "" Then
@@ -43,6 +47,7 @@ Dim xIdx
 			Else
 				apstrUpdateData(1, xIdx) = ccur(cfNullToZero(Request("hidNyukin_" & xIdx)))
 			End If
+			apstrUpdateData(2, xIdx) = cfNullToZero(Request("hidKigyoCd_" & xIdx))
 		next
 	end if
 
@@ -81,6 +86,7 @@ Function afShimeCheck()
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 12.12.19  新規作成 by 井上
+'*                 : Rev 22.12.22 V2A9-377 小口現金管理機能のFC対応 by 中間
 '************************************************************************
 Dim xintTempCnt
 Dim xarrTempTbl()
@@ -101,19 +107,28 @@ On Error Resume Next
 	xStr = xStr & "           ,M_店舗.店舗CD"
 	xStr = xStr & "           ,ISNULL(小口現金締TBL.締年月日,'0000/00/00') AS 締年月日"
 	xStr = xStr & "       FROM M_店舗 WITH(NOLOCK)"
+	xStr = xSql & "       INNER JOIN (" & cfGetSelectedTenpoSubQuery(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrNyukinbi, apstrSelKigyoCd, apstrSelTenpocsv)
+	xStr = xSql & "            ) WK_選択店舗"
+	xStr = xSql & "    ON M_店舗.企業CD = WK_選択店舗.企業CD"
+	xStr = xSql & "   AND M_店舗.店舗CD = WK_選択店舗.店舗CD"
 	xStr = xStr & "       LEFT JOIN"
 	xStr = xStr & "         (SELECT"
 	xStr = xStr & "                 企業CD"
 	xStr = xStr & "                ,店舗CD"
 	xStr = xStr & "                ,ISNULL(MAX(締年月日),'0000/00/00') AS 締年月日"
 	xStr = xStr & "            FROM F_小口現金締F WITH(NOLOCK)"
-	xStr = xStr & "           WHERE 企業CD = " & aplngLogonKigyoCd
+	If apstrUpdateKigyoCd <> 0 Then
+		xStr = xStr & "           WHERE 企業CD = " & apstrUpdateKigyoCd
+	End If
 	xStr = xStr & "           GROUP BY 企業CD,店舗CD"
 	xStr = xStr & "         ) 小口現金締TBL"
 	xStr = xStr & "         ON M_店舗.企業CD = 小口現金締TBL.企業CD"
 	xStr = xStr & "        AND M_店舗.店舗CD = 小口現金締TBL.店舗CD"
-	xStr = xStr & "      WHERE M_店舗.企業CD = " & aplngLogonKigyoCd
-	xStr = xStr & "        AND M_店舗.店舗CD IN (" & apstrUpdateTenpoCsv & ")"
+	xStr = xStr & "      WHERE 1 = 1 " 
+	If apstrUpdateKigyoCd <> 0 Then
+		xStr = xStr & "        AND M_店舗.企業CD = " & apstrUpdateKigyoCd
+	End If
+		xStr = xStr & "        AND M_店舗.店舗CD IN (" & apstrUpdateTenpoCsv & ")"
 	xStr = xStr & "    ) WK_TBL"
 	xStr = xStr & " WHERE 締年月日 >= '" & apstrUpdateNyukinbi & "'"
 
@@ -139,6 +154,7 @@ Function afUpdateData()
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 12.12.19  新規作成 by 井上
+'*                 : Rev 22.12.22 V2A9-377 小口現金管理機能のFC対応 by 中間
 '************************************************************************
 Dim xRecCnt
 Dim xErrNo
@@ -157,7 +173,7 @@ On Error Resume Next
 	'----------------------------------------------	
 	'SQL文
 	xStr = "SELECT 年月日 FROM F_小口現金入金F"
-	xStr = xStr & " WHERE 企業CD = " & aplngLogonKigyoCd
+	xStr = xStr & " WHERE 企業CD = " & apstrUpdateData(2, apintUpdateIdx)
 	xStr = xStr & "   AND 店舗CD = " & apstrUpdateData(0, apintUpdateIdx)
 	xStr = xStr & "   AND 年月日 = '" & apstrUpdateNyukinbi & "'"
 	
@@ -173,7 +189,7 @@ On Error Resume Next
 			xStr = xStr & " 金額 = " & apstrUpdateData(1, apintUpdateIdx)
 			xStr = xStr & ",ﾕｰｻﾞID = '" & apstrLogonUserId & "'"
 			xStr = xStr & ",更新日付 = '" & cfSetDatetime() & "'"
-			xStr = xStr & " WHERE 企業CD = " & aplngLogonKigyoCd
+			xStr = xStr & " WHERE 企業CD = " & apstrUpdateData(2, apintUpdateIdx)
 			xStr = xStr & "   AND 店舗CD = " & apstrUpdateData(0, apintUpdateIdx)
 			xStr = xStr & "   AND 年月日 = '" & apstrUpdateNyukinbi & "'"
 						
@@ -194,7 +210,7 @@ On Error Resume Next
 			xStr = xStr & ",ﾕｰｻﾞID"
 			xStr = xStr & ",更新日付"
 			xStr = xStr & ") VALUES ("
-			xStr = xStr & " " & aplngLogonKigyoCd
+			xStr = xStr & " " & apstrUpdateData(2, apintUpdateIdx)
 			xStr = xStr & "," & apstrUpdateData(0, apintUpdateIdx)
 			xStr = xStr & ",'" & apstrUpdateNyukinbi & "'"
 			xStr = xStr & "," & apstrUpdateData(1, apintUpdateIdx)

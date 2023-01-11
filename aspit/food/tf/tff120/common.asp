@@ -21,6 +21,7 @@
 '*  機能概要　　　: 共通処理
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 12.12.19 新規作成 by 井上
+'*               : Rev 22.12.22 V2A9-377 小口現金管理機能のFC対応 by 中間
 '************************************************************************
 %>
 
@@ -39,10 +40,6 @@ Dim aplngLogonKigyoCd
 Dim aplngTenpoCd
 Dim apintFcMode
 Dim apstrLogonUserId
-
-
-'SessionIDを設定
-Session("PROCID") = "TFF120"
 
 'セッションの値設定
 Call cfSessionSet
@@ -69,6 +66,7 @@ Sub asMainInit()
 '*  引数        : 
 '*  備考		:
 '*	更新履歴	: Rev 12.12.19 新規作成 by 井上
+'*           : Rev 22.12.22 V2A9-377 小口現金管理機能のFC対応 by 中間
 '************************************************************************
   Dim xTemp
   
@@ -118,6 +116,13 @@ Sub asMainInit()
   'セレクトボックス存在チェック用の基点日を取得
   Call csGetGetudoDate(apstrGetudo, apintShimeDay, apintGatsudoFlag, apstrKitenDay, xTemp)
 
+  '企業リストの存在ﾁｪｯｸ
+	If Not cfIsExsistKigyoList(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, 9, apstrKitenDay, False) Then
+		'企業リストが存在しません
+		apIntDefault_ErrCd = 2
+		Exit Sub	
+	End If
+
   '店舗リストの存在チェック
   If Not cfIsExsistTenpoList(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, 9, apstrKitenDay, False) Then
   	Call cfCloseDatabase
@@ -148,6 +153,7 @@ Sub asCreateDefaultHtml()
 '*  引数　　　　: 無し
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.12.19 新規作成 by 井上
+'*             : Rev 22.12.22 V2A9-377 小口現金管理機能のFC対応 by 中間
 '************************************************************************
 %>
 <html>
@@ -163,6 +169,7 @@ Sub asCreateDefaultHtml()
        Call csIncludeCommonJavascriptHtmlHeader()
        Call asCommandJavaScript()
        Call asCreateMeisaiJavascript()
+       Call csIncludeKigyoSelectHeader()
        Call csIncludeTenpoSelectHeader()
        Call csIncludeTenpoSearchHeader()
     %>

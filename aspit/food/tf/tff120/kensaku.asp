@@ -11,6 +11,7 @@
 '*  機能概要　　: 検索条件を表示
 '*  備考　　　　:
 '*  更新履歴　　: Rev 12.12.19 新規作成 by 井上
+'*             : Rev 22.12.22 V2A9-377 小口現金管理機能のFC対応 by 中間
 '************************************************************************
 
 '変数宣言
@@ -23,6 +24,7 @@ Dim apstrKitenDay       '基点日
 Dim apStrSelYear                '検索条件(年)
 Dim apStrSelMonth               '検索条件(月)
 Dim apStrSelDate                '検索条件(日)
+Dim apstrSelKigyoCsv            '検索条件(企業)
 Dim apstrSelTenpoCsv            '検索条件(店舗)
 
 Dim apStrSysDate                'システム日付
@@ -114,6 +116,13 @@ Sub asSetSearchCondition()
     apStrSelDate = Trim(cstr(cfNullToDefault(Request("selMeisaiDate"),"")))
   End If  
 
+  '検索条件(選択企業)
+  If Trim(cstr(cfNullToDefault(Request("selMeisaiKigyoList"),""))) = "" Then
+    apstrSelKigyoCsv = "0"
+  Else
+    apstrSelKigyoCsv = Trim(cstr(cfNullToDefault(Request("selMeisaiKigyoList"),"")))
+  End If
+
   '検索条件(選択店舗)
   If Trim(cstr(cfNullToDefault(Request("selMeisaiTenpoList"),""))) = "" Then
     apstrSelTenpoCsv = "0"
@@ -130,6 +139,7 @@ Sub asMakeKensakuHTML()
 '*  引数　　　: 無し
 '*  備考　　　:
 '*  更新履歴　: Rev 12.12.19 新規作成 by 井上
+'*           : Rev 22.12.22 V2A9-377 小口現金管理機能のFC対応 by 中間
 '************************************************************************
   '検索画面用Javascript作成
   Call asCreateKensakuJavascript()
@@ -171,6 +181,21 @@ Sub asMakeKensakuHTML()
           <img src="<%=G_CON_IMG_CALENDER%>" valign="middle" class="point imgCalender" alt="カレンダーを表示します" onclick="csSetCalender('idFromYear','selMonth','selDate','入金日','',asjGetYoubi,'<%= Cint(Left(apStrSysDate,4)) - 2 %>','<%= Cint(Left(apStrSysDate,4)) + 2%>',10,100);">
         </td>
       </tr>
+      
+      <% If CStr(SESSION("PROCID"))  = "TFF120" Then'本部・店舗%>
+            <input type="hidden" id="idKigyoSelector" name="selKigyo" value="<%= aplngLogonKigyoCd %>">
+      <% Else 'ｼﾞｰﾛｸﾞｲﾝ%>
+        <tr>
+          <td class='cell_header' nowrap>企業名</td>
+          <td class='cell_field'>
+            <select id="idKigyoSelector" name="selKigyo" class="sel_100per"></select>
+            <input type="hidden" id="idSelect_Kigyo_InitValue"    name="Select_Kigyo_InitValue"    value="<%= apstrSelKigyoCsv %>">
+            <input type="hidden" id="idSelect_Kigyo_FlagNoSelect" name="Select_Kigyo_FlagNoSelect" value="1">
+          </td>
+        </tr>
+      <% End If %>
+
+      <% If CStr(Session("wk_ComType")) <> CON_TENPO Then'店舗以外%>
       <tr>
         <td class="cell_header_search TenpoSearchAreaOpener">
           店舗名
@@ -178,11 +203,15 @@ Sub asMakeKensakuHTML()
         </td>
         <td class="cell_field tbl_border">
           <select id="idTenpoSelector" name="selTenpoList" class="sel_100per" multiple size="7">
-			<input type="hidden" id="idSelect_Tenpo_InitValue" name="Select_Tenpo_InitValue" value="<%= apstrSelTenpoCsv %>">
-			<input type="hidden" id="idSelect_Tenpo_FlagNoSelect" name="Select_Tenpo_FlagNoSelect" value="1">
+            <input type="hidden" id="idSelect_Tenpo_InitValue" name="Select_Tenpo_InitValue" value="<%= apstrSelTenpoCsv %>">
+            <input type="hidden" id="idSelect_Tenpo_FlagNoSelect" name="Select_Tenpo_FlagNoSelect" value="1">
           </select>
         </td>
       </tr>
+      <%	Else '店舗ﾛｸﾞｲﾝ %>
+        <input type="hidden" name="selTenpo" id="idTenpoSelector" value="<%= cfGetLogonTenpoIndex(apintFcMode, aplngLogonKigyoCd, aplngTenpoCd, apstrLogonUserId, True)%>">
+      <%	End If%>
+
 	  <tr>
 	    <td>
 	    </td>

@@ -14,6 +14,7 @@
 '*  機能概要	   : 明細表示
 '*  備考		   :
 '*  更新履歴　　　 : Rev 12.12.19 新規作成 by 井上
+'*	              : Rev 22.12.22 V2A9-377 小口現金管理機能のFC対応 by 中間
 '************************************************************************
 
 '************************************************************************
@@ -26,6 +27,7 @@ Dim apintFcMode         '(0:通常、1:ｼﾞｰ企業本部、2:ｻﾞｰ企業本部、3:SVR)
 Dim apstrLogonUserId	'ﾛｸﾞｵﾝﾕｰｻﾞID
 '検索引継項目
 Dim apstrNyukinbi       '入金日
+Dim apstrSelKigyoCd     '選択企業CD
 Dim apstrSelTenpocsv    '選択店舗
 Dim aparrSelTenpoCd()   '選択店舗CD
 Dim apintShimeDay       '締日
@@ -58,6 +60,7 @@ Sub asMain()
 '*  引数　　　: 無し
 '*  備考　　　:
 '*  更新履歴　: Rev 12.12.19 新規作成 by 井上
+'*           : Rev 22.12.22 V2A9-377 小口現金管理機能のFC対応 by 中間
 '************************************************************************
 
 	'セッションチェック
@@ -69,6 +72,7 @@ Sub asMain()
 	'　セッション値の取得
 	'----------------------------------------------
 	aplngLogonKigyoCd = CLng(Trim(CStr(Session("wk_ComCD"))))
+	apstrSelKigyoCd   = Trim(CStr(cfNullToDefault(Request("selKigyo"),"")))
     apintTenpoKbn	  = 9
 	apintFcMode       = CInt(Right(Session("PROCID"),1))
 	apstrLogonUserId  = Session("LOGONID")
@@ -112,6 +116,7 @@ Function afDispTenpoCheck()
 '*  戻り値　　: 成功時:true / 失敗時:false
 '*  備考　　　:
 '*  更新履歴　: Rev 12.12.19 新規作成  by 井上
+'*           : Rev 22.12.22 V2A9-377 小口現金管理機能のFC対応 by 中間
 '************************************************************************
 Dim xSql
 
@@ -127,7 +132,7 @@ Dim xSql
 	xSql = xSql & "       0 AS 取得区分"
 	xSql = xSql & "      ,count(M_店舗.店舗CD) AS 店舗数"
 	xSql = xSql & "  FROM M_店舗 WITH(NOLOCK)"
-	xSql = xSql & " INNER JOIN (" & cfGetSelectedTenpoSubQuery(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrNyukinbi, aplngLogonKigyoCd, apstrSelTenpocsv)
+	xSql = xSql & " INNER JOIN (" & cfGetSelectedTenpoSubQuery(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrNyukinbi, apstrSelKigyoCd, apstrSelTenpocsv)
 	xSql = xSql & "            ) WK_選択店舗"
 	xSql = xSql & "    ON M_店舗.企業CD = WK_選択店舗.企業CD"
 	xSql = xSql & "   AND M_店舗.店舗CD = WK_選択店舗.店舗CD"
@@ -137,14 +142,15 @@ Dim xSql
 	xSql = xSql & "       1 AS 取得区分"
 	xSql = xSql & "      ,count(M_店舗.店舗CD) AS 店舗数"
 	xSql = xSql & "  FROM M_店舗 WITH(NOLOCK)"
-	xSql = xSql & " INNER JOIN (" & cfGetSelectedTenpoSubQuery(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrNyukinbi, aplngLogonKigyoCd, apstrSelTenpocsv)
+	xSql = xSql & " INNER JOIN (" & cfGetSelectedTenpoSubQuery(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrNyukinbi, apstrSelKigyoCd, apstrSelTenpocsv)
 	xSql = xSql & "            ) WK_選択店舗"
 	xSql = xSql & "    ON M_店舗.企業CD = WK_選択店舗.企業CD"
 	xSql = xSql & "   AND M_店舗.店舗CD = WK_選択店舗.店舗CD"
-	xSql = xSql & " WHERE M_店舗.店舗CD NOT IN "
+	xSql = xSql & " WHERE NOT EXISTS "
 	xSql = xSql & "	        (SELECT 店舗CD"
 	xSql = xSql & "	           FROM F_小口現金締F WITH(NOLOCK)"
-	xSql = xSql & "           WHERE 企業CD = " & aplngLogonKigyoCd
+	xSql = xSql & "           WHERE M_店舗.企業CD = F_小口現金締F.企業CD "
+	xSql = xSql & "             AND M_店舗.店舗CD = F_小口現金締F.店舗CD "
 	xSql = xSql & "             AND 締年月日 >= '" & apstrNyukinbi & "'"
 	xSql = xSql & "	        )"
 	'締状態による表示対象の店舗数の取得
@@ -153,14 +159,15 @@ Dim xSql
 	xSql = xSql & "       2 AS 取得区分"
 	xSql = xSql & "      ,count(M_店舗.店舗CD) AS 店舗数"
 	xSql = xSql & "  FROM M_店舗 WITH(NOLOCK)"
-	xSql = xSql & " INNER JOIN (" & cfGetSelectedTenpoSubQuery(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrNyukinbi, aplngLogonKigyoCd, apstrSelTenpocsv)
+	xSql = xSql & " INNER JOIN (" & cfGetSelectedTenpoSubQuery(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrNyukinbi, apstrSelKigyoCd, apstrSelTenpocsv)
 	xSql = xSql & "            ) WK_選択店舗"
 	xSql = xSql & "    ON M_店舗.企業CD = WK_選択店舗.企業CD"
 	xSql = xSql & "   AND M_店舗.店舗CD = WK_選択店舗.店舗CD"
-	xSql = xSql & " WHERE M_店舗.店舗CD IN "
+	xSql = xSql & " WHERE EXISTS "
 	xSql = xSql & "	        (SELECT 店舗CD"
 	xSql = xSql & "	           FROM F_小口現金締F WITH(NOLOCK)"
-	xSql = xSql & "           WHERE 企業CD = " & aplngLogonKigyoCd
+	xSql = xSql & "           WHERE M_店舗.企業CD = F_小口現金締F.企業CD "
+	xSql = xSql & "             AND M_店舗.店舗CD = F_小口現金締F.店舗CD "
 	xSql = xSql & "             AND 締年月日 >= '" & apstrNyukinbi & "'"
 	xSql = xSql & "	        )"
 	xSql = xSql & "	      ) WK_TBL"
@@ -203,6 +210,7 @@ Function afGetData()
 '*  戻り値　　: 成功時:true / 失敗時:false
 '*  備考　　　:
 '*  更新履歴　: Rev 12.12.19 新規作成  by 井上
+'*           : Rev 22.12.22 V2A9-377 小口現金管理機能のFC対応 by 中間
 '************************************************************************
 Dim xSql
 
@@ -216,9 +224,10 @@ Dim xSql
 	xSql = xSql & "      ,ISNULL(前回入金日TBL.前回入金日,0) AS 前回入金日"
 	xSql = xSql & "      ,ISNULL(前回入金日TBL.前回入金額,'') AS 前回入金額"
 	xSql = xSql & "      ,ISNULL(当月残高TBL.当月残高,0) + ISNULL(入金TBL.金額,0) - ISNULL(出金TBL.金額,0)"
-	xSql = xSql & "      ,今回入金額TBL.金額 AS 今回入金額"	
+	xSql = xSql & "      ,今回入金額TBL.金額 AS 今回入金額"
+	xSql = xSql & "      ,M_企業.企業略称"	
 	xSql = xSql & "  FROM M_店舗 WITH(NOLOCK)"
-	xSql = xSql & " INNER JOIN (" & cfGetSelectedTenpoSubQuery(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrNyukinbi, aplngLogonKigyoCd, apstrSelTenpocsv)
+	xSql = xSql & " INNER JOIN (" & cfGetSelectedTenpoSubQuery(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrNyukinbi, apstrSelKigyoCd, apstrSelTenpocsv)
 	xSql = xSql & "            ) WK_選択店舗"
 	xSql = xSql & "    ON M_店舗.企業CD = WK_選択店舗.企業CD"
 	xSql = xSql & "   AND M_店舗.店舗CD = WK_選択店舗.店舗CD"
@@ -233,7 +242,10 @@ Dim xSql
 	xSql = xSql & "                AND B.店舗CD = A.店舗CD"
 	xSql = xSql & "                AND B.年月日 = MAX(A.年月日)) AS 前回入金額"
 	xSql = xSql & "       FROM F_小口現金入金F A WITH(NOLOCK)"
-	xSql = xSql & "      WHERE 企業CD = " & aplngLogonKigyoCd
+	xSql = xSql & "      WHERE 1 = 1 "
+	If apstrSelKigyoCd <> 0 Then
+		xSql = xSql & "        AND 企業CD = " & apstrSelKigyoCd
+	End If
 	xSql = xSql & "        AND 年月日 < '" & apstrNyukinbi & "'"
 	xSql = xSql & "      GROUP BY 企業CD,店舗CD"
 	xSql = xSql & "    ) 前回入金日TBL"
@@ -246,7 +258,10 @@ Dim xSql
 	xSql = xSql & "           ,A.店舗CD"
 	xSql = xSql & "           ,A.当月残高"
 	xSql = xSql & "       FROM F_小口現金締F A WITH(NOLOCK)"
-	xSql = xSql & "      WHERE A.企業CD = " & aplngLogonKigyoCd
+	xSql = xSql & "      WHERE 1 = 1 "
+	If apstrSelKigyoCd <> 0 Then
+		xSql = xSql & "        AND A.企業CD = " & apstrSelKigyoCd
+	End If
 	xSql = xSql & "        AND A.締年月日 = ("
 	xSql = xSql & "              SELECT MAX(B.締年月日) FROM F_小口現金締F B WITH(NOLOCK)"
 	xSql = xSql & "               WHERE B.企業CD = A.企業CD AND B.店舗CD = A.店舗CD"
@@ -260,7 +275,10 @@ Dim xSql
 	xSql = xSql & "           ,A.店舗CD"
 	xSql = xSql & "           ,SUM(A.金額) AS 金額"
 	xSql = xSql & "       FROM F_小口現金入金F A WITH(NOLOCK)"
-	xSql = xSql & "      WHERE A.企業CD = " & aplngLogonKigyoCd
+	xSql = xSql & "      WHERE 1 = 1 "
+	If apstrSelKigyoCd <> 0 Then
+		xSql = xSql & "        AND A.企業CD = " & apstrSelKigyoCd
+	End If
 	xSql = xSql & "        AND A.年月日 > ("
 	xSql = xSql & "              SELECT ISNULL(MAX(B.締年月日),'0000/00/00') FROM F_小口現金締F B WITH(NOLOCK)"
 	xSql = xSql & "               WHERE B.企業CD = A.企業CD AND B.店舗CD = A.店舗CD"
@@ -276,7 +294,10 @@ Dim xSql
 	xSql = xSql & "           ,A.店舗CD"
 	xSql = xSql & "           ,SUM(A.金額) AS 金額"
 	xSql = xSql & "       FROM F_小口現金出金F A WITH(NOLOCK)"
-	xSql = xSql & "      WHERE A.企業CD = " & aplngLogonKigyoCd
+	xSql = xSql & "      WHERE 1 = 1 "
+	If apstrSelKigyoCd <> 0 Then
+		xSql = xSql & "        AND A.企業CD = " & apstrSelKigyoCd
+	End If
 	xSql = xSql & "        AND A.年月日 > ("
 	xSql = xSql & "              SELECT ISNULL(MAX(B.締年月日),'0000/00/00') FROM F_小口現金締F B WITH(NOLOCK)"
 	xSql = xSql & "               WHERE B.企業CD = A.企業CD AND B.店舗CD = A.店舗CD"
@@ -293,16 +314,26 @@ Dim xSql
 	xSql = xSql & "           ,店舗CD"
 	xSql = xSql & "           ,金額"
 	xSql = xSql & "       FROM F_小口現金入金F WITH(NOLOCK)"
-	xSql = xSql & "      WHERE 企業CD = " & aplngLogonKigyoCd
+	xSql = xSql & "      WHERE 1 = 1 "
+	If apstrSelKigyoCd <> 0 Then
+		xSql = xSql & "        AND 企業CD = " & apstrSelKigyoCd
+	End If
 	xSql = xSql & "        AND 年月日 = '" & apstrNyukinbi & "'"
 	xSql = xSql & "    ) 今回入金額TBL"
 	xSql = xSql & "    ON M_店舗.企業CD = 今回入金額TBL.企業CD"
 	xSql = xSql & "   AND M_店舗.店舗CD = 今回入金額TBL.店舗CD"
-	xSql = xSql & " WHERE M_店舗.企業CD = " & aplngLogonKigyoCd
-	xSql = xSql & "   AND M_店舗.店舗CD NOT IN "
+	'企業名
+	xSql = xSql & " INNER JOIN M_企業 ON M_店舗.企業CD = M_企業.企業CD"
+	'検索条件
+	xSql = xSql & " WHERE 1 = 1 "
+	If apstrSelKigyoCd <> 0 Then
+		xSql = xSql & " AND M_店舗.企業CD = " & apstrSelKigyoCd
+	End If
+	xSql = xSql & "   AND NOT EXISTS "
 	xSql = xSql & "	   (SELECT 店舗CD"
 	xSql = xSql & "	      FROM F_小口現金締F WITH(NOLOCK)"
-	xSql = xSql & "      WHERE 企業CD = " & aplngLogonKigyoCd
+	xSql = xSql & "      WHERE M_店舗.企業CD = F_小口現金締F.企業CD "
+	xSql = xSql & "        AND M_店舗.店舗CD = F_小口現金締F.店舗CD "
 	xSql = xSql & "        AND 締年月日 >= '" & apstrNyukinbi & "'"
 	xSql = xSql & "	   )"
 	xSql = xSql & "	ORDER BY M_店舗.企業CD"
@@ -334,8 +365,11 @@ Sub asMakeMeisaiHTML()
 '*  引数　　　: 無し
 '*  備考　　　:
 '*  更新履歴　: Rev 12.12.19 新規作成 by 井上
+'*           : Rev 22.12.22 V2A9-377 小口現金管理機能のFC対応 by 中間
 '************************************************************************
 	'/** 変数宣言 **/
+	Dim xKigyoCode
+	Dim xPreviousKigyoCode
 	Dim xCode
 	Dim xName
 	Dim xZenkaiDay
@@ -345,6 +379,7 @@ Sub asMakeMeisaiHTML()
 	Dim xHidNyukinKonkai
 	Dim xNyukingo
 	Dim xDataIdx		'--- ﾃﾞｰﾀのｲﾝﾃﾞｯｸｽ
+	Dim xSelKigyoCode
 	Dim xCodeCsv
 
 	'----------------------------------------------
@@ -395,7 +430,9 @@ Sub asMakeMeisaiHTML()
 	xCodeCsv = ""
 	
 	Do until xDataIdx > apintMeisaiDataCnt - 1
-	
+		
+		'--- 企業CD
+		xKigyoCode      = cstr(apstrMeisaiData(0, xDataIdx))
 		'--- 店舗CD
 		xCode           = cint(cfNullToZero(apstrMeisaiData(1, xDataIdx)))
 		'--- 店舗名
@@ -422,8 +459,17 @@ Sub asMakeMeisaiHTML()
 		End If
 		'--- 入金後残高
 		xNyukingo       = FormatNumber(CCur(cfNullToZero(apstrMeisaiData(5, xDataIdx)) + cfNullToZero(apstrMeisaiData(6, xDataIdx))), 0)
-	
+
+		If xDataIdx > 0 Then
+			xPreviousKigyoCode = cstr(apstrMeisaiData(0, xDataIdx - 1))
+		End If
+
 %>
+	  <% If apintFcMode = 1 AND xKigyoCode <> xPreviousKigyoCode Then %>
+	  <tr>
+	    <td class="cell_break_level1" colspan="7"><%= apstrMeisaiData(7, xDataIdx) %></td>
+	  </tr>
+	  <% End If %>
 	  <tr id="divMeisai_<%= xDataIdx %>">
 	    <td class="cell_field cell_right"><%= xCode %></td>
 	    <td class="cell_field cell_left"><%= xName %></td>
@@ -433,6 +479,7 @@ Sub asMakeMeisaiHTML()
 	    <td class="cell_field cell_center"><input type="text" id="idtxtKonkai_<%=xDataIdx%>" name="txtKonkai" class="txt_100per" 
 	        onblur="if (csjNyukinCheck(this,<%=xDataIdx%>)==true){asjSetKingaku(this,<%= xDataIdx %>);};" style="text-align: right;ime-mode: disabled;" maxlength="7" value="<%= xNyukinKonkai %>"></td>
 	    <td class="cell_field cell_right"><label id="idlblNyukingo_<%= xDataIdx %>" name="lblNyukingo"><%= xNyukingo %></label></td>
+		<input type="hidden" id="idhidKigyoCd_<%= xDataIdx %>"   name="hidKigyoCd_<%= xDataIdx %>"   value="<%= xKigyoCode %>">	    
 		<input type="hidden" id="idhidTenpoCd_<%= xDataIdx %>"   name="hidTenpoCd_<%= xDataIdx %>"   value="<%= xCode%>">	    
 		<input type="hidden" id="idhidNyukinmae_<%= xDataIdx %>" name="hidNyukinmae_<%= xDataIdx %>" value="<%= xNyukinmaeNoFormat%>">
 		<input type="hidden" id="idhidNyukin_<%= xDataIdx %>"    name="hidNyukin_<%= xDataIdx %>"    value="<%= xHidNyukinKonkai%>">
@@ -447,6 +494,7 @@ Sub asMakeMeisaiHTML()
 		End If
 	Loop
 %>
+
 	</table>
 	
 <!-- 隠し項目作成 -->
@@ -455,9 +503,11 @@ Sub asMakeMeisaiHTML()
 	<input type="hidden" id="idhidselMeisaiYear"      name="selMeisaiYear"        value="<%= Left(apstrNyukinbi,4) %>">
 	<input type="hidden" id="idhidselMeisaiMonth"     name="selMeisaiMonth"       value="<%= Mid(apstrNyukinbi,6,2) %>">
 	<input type="hidden" id="idhidselMeisaiDate"      name="selMeisaiDate"        value="<%= Right(apstrNyukinbi,2) %>">
+	<input type="hidden" id="idhidselMeisaiKigyoList" name="selMeisaiKigyoList"   value="<%= apstrSelKigyoCd %>">
 	<input type="hidden" id="idhidselMeisaiTenpoList" name="selMeisaiTenpoList"   value="<%= apstrSelTenpocsv %>">
 	<!-- ■更新処理用 -->
 	<input type="hidden" id="idhidNyukinbi"           name="hidNyukinbi"          value="<%= apstrNyukinbi %>">
+	<input type="hidden" id="idhidKigyoCd"            name="hidKigyoCd"           value="<%= apstrSelKigyoCd %>">
 	<input type="hidden" id="idhidTenpoCdCsv"         name="hidTenpoCdCsv"        value="<%= xCodeCsv %>">
 	<input type="hidden" id="idhidTenpoCnt"           name="hidTenpoCnt"          value="<%= xDataIdx %>">
 	<%
@@ -514,7 +564,7 @@ Sub asMakeKensakuInfoHTML()
 		<% End If %>
 		</table>
 	</div>
-	
+
 <%
 End Sub
 %>
