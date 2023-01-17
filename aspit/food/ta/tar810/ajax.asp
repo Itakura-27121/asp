@@ -21,6 +21,7 @@ Response.Charset = "Shift_JIS"
 '*            : Rev 14.10.21 includeファイルの変更  by 末永
 '*			  : Rev 18.8.6 No.18_035  売上カレンダーと売上比較分析の対象曜日に祝日項目の追加(s-831) by 松尾み
 '*            : Rev 22.11.25 V2A9-405 レスポンス向上対応 第1フェーズ by 白水
+'*            : Rev 23.1.13 V2A9-345 売上比較分析機能の表示内容改修（s-1136）by メーダーヴィ
 '************************************************************************
 '************************************************************************
 ' 定数
@@ -47,6 +48,8 @@ Response.Charset = "Shift_JIS"
 	Dim apstrSvrUserId          'ﾛｸﾞｲﾝﾕｰｻﾞｰID
 	Dim apstrSelKigyoCd			'選択企業コード
 	Dim apstrTenpoData			'店舗選択
+
+    Dim apIntBunsekiKingaku     '分析金額【0:総売上+消費税 / 1:総売上 / 2:純売上+消費税 / 3:純売上】
 
 	'セッションチェック
 	If Not(cfSessionCheck_t) Then
@@ -136,7 +139,12 @@ Response.Charset = "Shift_JIS"
 	'　売上基本マスタの存在チェック
 	'----------------------------------------------
 	select case cint(Request("processing"))
-	case P_CON_PHASE_HIKAKU_JIKANTAI,P_CON_PHASE_HIKAKU_JIKAN
+	case P_CON_PHASE_HIKAKU_NIKKEI
+		If Not afGetBunsekiKingaku() Then
+			Call cfCloseDatabase
+			Response.End
+		End If
+    case P_CON_PHASE_HIKAKU_JIKANTAI,P_CON_PHASE_HIKAKU_JIKAN
 		If Not afCheckUriageKihonMaster() Then
 			Call cfCloseDatabase
 			Response.End
@@ -423,6 +431,7 @@ Sub asCreateHtml_Meisai()
     Dim xHoliday_UriageHikakuSettei		'祝日売上比較設定
 	Dim xHyoujijun		'表示順
 	Dim xTitle
+    Dim xBunsekiKingakuName '分析金額表示名称
 
 	'比較対象
 	Select Case Cint(Request("rdoHikakuTaishou"))
@@ -505,7 +514,7 @@ Sub asCreateHtml_Meisai()
 	Case P_CON_HIKAKUTAISHOU_TENPO
 		Select Case Cint(Request("rdoHyoujijun"))
 		Case P_CON_HYOUJIJUN_JUNURI
-			xHyoujijun = "純売（税込）"
+			xHyoujijun = "金額"
 		Case P_CON_HYOUJIJUN_YOSAN
 			xHyoujijun = "予算"
 		Case P_CON_HYOUJIJUN_KYAKUSU
@@ -536,6 +545,18 @@ Sub asCreateHtml_Meisai()
 	Case P_CON_PHASE_HIKAKU_MENU
 		xTitle = "メニュー"
 	End Select
+
+    '分析金額
+    select case Cint(apIntBunsekiKingaku)
+	case 0
+		xBunsekiKingakuName = "総売上(税込)" 
+	case 1
+		xBunsekiKingakuName = "総売上(税抜)"
+	case 2
+		xBunsekiKingakuName = "純売上(税込)"
+	case 3
+		xBunsekiKingakuName = "純売上(税抜)"
+	end select
 	
 %>
 <br />
@@ -574,7 +595,8 @@ Sub asCreateHtml_Meisai()
     </table>
 	<br/>
 	<span class="MinColor">　　　　　　</span>&nbsp;&nbsp;：&nbsp;&nbsp;各行の最小値&nbsp;&nbsp;&nbsp;&nbsp;
-	<span class="MaxColor">　　　　　　</span>&nbsp;&nbsp;：&nbsp;&nbsp;各行の最大値
+	<span class="MaxColor">　　　　　　</span>&nbsp;&nbsp;：&nbsp;&nbsp;各行の最大値&nbsp;&nbsp;&nbsp;&nbsp;
+    <span style="color:red;font-weight:bold;">&nbsp;&nbsp;&nbsp;&nbsp;※検索条件の金額は<%=xBunsekiKingakuName%>で表示しています。</span>
 </div>
 <br/>
 
@@ -748,7 +770,7 @@ Function afGetTitle(ByRef rHeader(),ByRef rHeaderCount)
 		xSql = xSql & "     , RIGHT ('0000000' + CONVERT(VARCHAR, M.企業CD), 8) + RIGHT ('000' + CONVERT(VARCHAR, M.店舗CD), 4) ヘッダキー"
 		xSql = xSql & "     , M.業態CD"
 		xSql = xSql & "     , M.地区CD"
-		xSql = xSql & "     , U2.純売上"
+		xSql = xSql & "     , U2.金額"
 		xSql = xSql & "     , U2.客数"
 		xSql = xSql & "     , Y2.予算"
 		xSql = xSql & "     , Y2.客数予算"
@@ -765,7 +787,7 @@ Function afGetTitle(ByRef rHeader(),ByRef rHeaderCount)
 		xSql = xSql & "     , M.店舗CD"
 		xSql = xSql & "     , M.業態CD"
 		xSql = xSql & "     , M.地区CD "
-		xSql = xSql & "     , U2.純売上 "
+		xSql = xSql & "     , U2.金額 "
 		xSql = xSql & "     , U2.客数 "
 		xSql = xSql & "     , Y2.予算"
 		xSql = xSql & "     , Y2.客数予算"
@@ -780,7 +802,7 @@ Function afGetTitle(ByRef rHeader(),ByRef rHeaderCount)
 		xSql = xSql & " ORDER BY"
 		select case cint(Request("rdoHyoujijun"))
 		case P_CON_HYOUJIJUN_JUNURI
-			xSql = xSql & "     U2.純売上 DESC,"
+			xSql = xSql & "     U2.金額 DESC,"
 		case P_CON_HYOUJIJUN_YOSAN
 			xSql = xSql & "     Y2.予算 DESC,"
 		case P_CON_HYOUJIJUN_KYAKUSU
@@ -818,7 +840,7 @@ Function afGetTitle(ByRef rHeader(),ByRef rHeaderCount)
 
 		xSql = xSql & " GROUP BY"
 		xSql = xSql & "     " & xTempcolumn
-		xSql = xSql & "     , U2.純売上 "
+		xSql = xSql & "     , U2.金額 "
 		xSql = xSql & "     , U2.客数 "
 		xSql = xSql & "     , Y2.予算"
 		xSql = xSql & "     , Y2.客数予算"
@@ -1024,7 +1046,7 @@ Function afMakeSql(ByRef rHeader(),ByRef rHeaderCount,ByVal vHikakuKoumoku)
 	case P_CON_PHASE_HIKAKU_MENU
 		xSql = xSql & "     , A.ﾒﾆｭｰ名称"
 	end select
-	xSql = xSql & "     , U2.純売上"
+	xSql = xSql & "     , U2.金額"
 	xSql = xSql & "     , U2.客数"
 	xSql = xSql & "     , Y2.予算"
 	xSql = xSql & "     , Y2.客数予算"
@@ -1155,7 +1177,22 @@ Function afMakeSql_Join()
 	xSql = xSql & "         SELECT"
 	xSql = xSql & "             U.企業CD"
 	xSql = xSql & "             , U." & xHikakuTaishou
-	xSql = xSql & "             , SUM(U.純売上) + SUM(U.消費税) 純売上 "
+ 
+    select case Cint(apIntBunsekiKingaku)
+    case 0
+	'総売上(税込)
+		xSql = xSql & "             , SUM(U.総売上) + SUM(U.消費税) AS 金額 "
+	case 1
+	'総売上(税抜)
+		xSql = xSql & "             , SUM(U.総売上)AS 金額 "
+	case 2
+	'純売上(税込)
+		xSql = xSql & "             , SUM(U.純売上) + SUM(U.消費税) AS 金額 "
+	case 3
+	'純売上(税抜)
+		xSql = xSql & "             , SUM(U.純売上) AS 金額 "
+	end select
+
 	xSql = xSql & "             , SUM(U.客数) 客数 "
 	xSql = xSql & "         FROM"
 	xSql = xSql & "             "  & afGetJissekiDataSubQuery("A_" & xMonthOrDay & "別売上F","U")
@@ -1425,10 +1462,10 @@ Function afMakeSql_Having()
 	Dim xSql
 
 	xSql = ""
-		
+
 	'純売
-	Call asMakeSql_Having_int(xSql,"U2.純売上","Junuri")
-	
+	Call asMakeSql_Having_int(xSql,"U2.金額","Junuri")
+
 	'予算
 	Call asMakeSql_Having_int(xSql,"Y2.予算","Yosan")
 
@@ -1775,5 +1812,37 @@ Function afCheckUriageKihonMaster
 	'正常終了
 	afCheckUriageKihonMaster = True
 
+End Function
+
+'************************************************************************
+'*  関数名　　: afGetBunsekiKingaku() 
+'*  機能概要　: 売上基本マスタの存在チェック
+'*  引数　　　: 無し
+'*  戻り値　　: True:成功、False:失敗
+'*  備考　　　:
+'*  更新履歴　: Rev11.9.5 新規作成 by 田坂
+'************************************************************************
+Function afGetBunsekiKingaku
+	Dim xSql
+
+	xSql = ""
+   	xSql = xSql & " SELECT 分析金額 FROM M_売上基本 WITH(NOLOCK)"
+	xSql = xSql & " WHERE 企業CD = " & Session("wk_ComCD")
+
+	'SQL実行
+     Select Case cfGetSearchData(xSql, apIntBunsekiKingaku , false)
+		Case SQL_NG
+            Call asOutputLogTxt("afGetBunsekiKingaku","crw.asp",xSql,"")
+            asErrorHTML(P_CON_ERR_DATABASE_ERROR)
+			Exit Function
+		Case SQL_DATA_NONE
+            'asErrorHTML(P_CON_ERR_URIAGE)
+    		'存在しない場合は、既存の純売上(税込)とする
+            apIntBunsekiKingaku = 2
+			Exit Function
+	End Select
+
+	'正常終了
+	afGetBunsekiKingaku = True
 End Function
 %>
