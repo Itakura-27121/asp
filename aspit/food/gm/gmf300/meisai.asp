@@ -962,7 +962,7 @@ on error resume next
 	'SQL文作成
 	xStr ="SELECT M_業態.業態CD, M_業態.業態名称, M_ﾒﾆｭｰ.ﾒﾆｭｰCD, M_ﾒﾆｭｰ.ﾒﾆｭｰ名称,M_ﾒﾆｭｰ.ﾒﾆｭｰ部門CD,M_ﾒﾆｭｰ.売価,M_ﾒﾆｭｰ.発注ﾘｰﾄﾞﾀｲﾑ, "
 	xStr = xStr & "ﾒﾆｭｰ名称,ﾒﾆｭｰ部門CD,売価,発注ﾘｰﾄﾞﾀｲﾑ,"
-	xStr = xStr & "原価,原価率,ABC区分,消費税区分,消費税率区分,販売チャネルCD,包材代,"
+	xStr = xStr & "原価,原価率,ABC区分,消費税区分,消費税率区分,ISNULL(M_ﾒﾆｭｰ.販売チャネルCD ,0) AS 販売チャネルCD,ISNULL(M_ﾒﾆｭｰ.包材代, 0) AS 包材代,"
 	xStr = xStr & "終了日,予約日,新予約日,"
 	xStr = xStr & "新ﾒﾆｭｰ名称,"
 	xStr = xStr & "CASE WHEN 新ﾒﾆｭｰ部門CD IS NULL THEN 9999999999 ELSE 新ﾒﾆｭｰ部門CD END as 新ﾒﾆｭｰ部門CD,"
@@ -973,7 +973,7 @@ on error resume next
 	xStr = xStr & "CASE WHEN 新ABC区分 IS NULL THEN 9999999999 ELSE 新ABC区分 END as 新ABC区分,"
 	xStr = xStr & "CASE WHEN 新消費税区分 IS NULL THEN 9999999999 ELSE 新消費税区分 END as 新消費税区分,"
 	xStr = xStr & "CASE WHEN 新消費税率区分 IS NULL THEN 9999999999 ELSE 新消費税率区分 END as 新消費税率区分 "
-	xStr = xStr & " FROM M_ﾒﾆｭｰ,M_業態"
+	xStr = xStr & " FROM VM_ﾒﾆｭｰ_項目追加 AS M_ﾒﾆｭｰ,M_業態"
 	xStr = xStr & " WHERE M_ﾒﾆｭｰ.業態CD = M_業態.業態CD AND M_ﾒﾆｭｰ.企業CD = M_業態.企業CD " 
 	xStr = xStr & " AND M_ﾒﾆｭｰ.企業CD = " & aglngKigyoCd & " AND M_ﾒﾆｭｰ.業態CD = " & agintGyotaiCd  & " AND M_ﾒﾆｭｰ.ﾒﾆｭｰCD = '" & agintMenuCd & "' "
 
@@ -2174,6 +2174,8 @@ on error resume next
 			'データがすでに削除さている時の処理
 			call asDisplayMsg(2)	
 		else
+    	    objConn.BeginTrans
+
 			if agintBaikaNew = "" then agintBaikaNew = "null"
 			if agintTimeNew = "" then agintTimeNew = "null"
 			if aglngGenkaNew = "" then aglngGenkaNew = "null"
@@ -2183,6 +2185,7 @@ on error resume next
 			if agintZeiKbnNew = "9999" or agintZeiKbnNew = "" then agintZeiKbnNew = "null"
 			if agintZeiRitsuKbnNew = "9999" or agintZeiRitsuKbnNew = "" then agintZeiRitsuKbnNew = "null"
 			
+        	'SQL文(M_ﾒﾆｭｰ)
 			xStr = " UPDATE M_ﾒﾆｭｰ SET" & _
 				   " ﾒﾆｭｰ名称 = '" & agstrMenuNm & "'" & _
 				   ",ﾒﾆｭｰ部門CD = " & agintBumonCd & _
@@ -2193,8 +2196,6 @@ on error resume next
 				   ",ABC区分 = " & agintABCKbn & _
 				   ",消費税区分 = " & agintZeiKbn & _
 				   ",消費税率区分 = " & agintZeiRitsuKbn & _
-				   ",販売チャネルCD = " & agintHanbaichCd & _
-				   ",包材代 = " & agintHouzaidai & _
 				   ",終了日 = '" & xEndDate & "'" & _
 				   ",予約日 = '" & xOldDate & "'" & _
 				   ",新予約日 = '" & xNewDate & "'" & _
@@ -2217,7 +2218,67 @@ on error resume next
 
 			'HTML作成
 			if err<>0 then
-			'ﾒｯｾｰｼﾞ表示
+				objConn.RollbackTrans
+                'ﾒｯｾｰｼﾞ表示
+				Call csOutputLogTxt(err.number, "asKoushinHTML(meisai.asp):" & err.Description & "【SQL】" & xStr, "Error","gmf300")
+				CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+				call asDisplayMsg(99)
+				exit sub
+			else
+				CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+			end if
+			
+
+        	'SQL文(M_ﾒﾆｭｰ_販売チャネル)
+			xStr = " MERGE INTO M_ﾒﾆｭｰ_販売チャネル AS A " & _
+                   "    USING " & _
+                   "    (SELECT " & _
+                   "         " & aglngKigyoCd & " AS 企業CD " & _
+                   "        ," & agintGyotaiCd & " AS 業態CD " & _
+                   "        ,'" & agintMenuCd & "' AS ﾒﾆｭｰCD " & _
+                   "        ," & agintHanbaichCd & " AS 販売チャネルCD " & _
+                   "        ," & agintHouzaidai & " AS 包材代 "  & _
+                   "        ,'" & Session("LogonID") & "' AS ﾕｰｻﾞID "& _
+                   "        ,'" & cfSetDatetime() & "' AS 更新日付 " & _
+                   "    ) AS B " & _
+                   "    ON " & _
+                   "    ( " & _
+                   "       A.企業CD = B.企業CD " & _
+                   "       AND A.業態CD = B.業態CD " & _
+                   "       AND A.ﾒﾆｭｰCD = B.ﾒﾆｭｰCD " & _
+                   "    ) " & _
+                   "    WHEN MATCHED THEN " & _
+                   "        UPDATE SET " & _
+                   "             販売チャネルCD = B.販売チャネルCD " & _
+                   "            ,包材代 = B.包材代 " & _
+                   "            ,ﾕｰｻﾞID = B.ﾕｰｻﾞID " & _
+                   "            ,更新日付 = B.更新日付 " & _
+                   "    WHEN NOT MATCHED THEN " & _
+                   "        INSERT ( " & _
+                   "            企業CD " & _
+                   "            , 業態CD " & _
+                   "            , ﾒﾆｭｰCD " & _
+                   "            , 販売チャネルCD " & _
+                   "            , 包材代 " & _
+                   "            , ﾕｰｻﾞID " & _
+                   "            , 更新日付 " & _
+                   "        ) " & _
+                   "        VALUES " & _
+                   "        ( " & _
+                   "             B.企業CD " & _
+                   "            ,B.業態CD " & _
+                   "            ,B.ﾒﾆｭｰCD " & _
+                   "            ,B.販売チャネルCD " & _
+                   "            ,B.包材代 " & _
+                   "            ,B.ﾕｰｻﾞID " & _
+                   "            ,B.更新日付 " & _
+                   "        ); "
+
+			objConn.EXECUTE xStr,apintRecCont
+		    		
+            if err<>0 then
+   		        objConn.RollbackTrans
+                'ﾒｯｾｰｼﾞ表示
 				Call csOutputLogTxt(err.number, "asKoushinHTML(meisai.asp):" & err.Description & "【SQL】" & xStr, "Error","gmf300")
 				CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 				call asDisplayMsg(99)
@@ -2229,6 +2290,8 @@ on error resume next
 			if Not(afInsMenuBunrui) then exit sub
 			
 			call asDisplayMsg(6)
+
+	        objConn.CommitTrans
 
 		end if
 	end if
@@ -2355,17 +2418,37 @@ Sub asDelHTML()
 Dim xTemp
 
 on error resume next
+    objConn.BeginTrans
 
-	'SQL文作成
+
+	'SQL文作成(M_ﾒﾆｭｰ)
 	xStr ="DELETE FROM M_ﾒﾆｭｰ WHERE 企業CD = " & aglngKigyoCd & " AND 業態CD = " & agintGyotaiCd & " AND ﾒﾆｭｰCD = '" & agintMenuCd & "' "
 
 	'データ削除
 	objConn.execute xStr,apintRecCont
 	
-	if err<>0 then
+    if err<>0 then
+   	    objConn.RollbackTrans
+		'ﾒｯｾｰｼﾞ表示
         Call csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,False)
 		Call csOutputLogTxt(err.number, "asDelHTML(meisai.asp):" & err.Description & "【SQL】" & xStr, "Error","gmf300")
-		call asDisplayMsg(9)
+		call asDisplayMsg(99)
+		Exit Sub
+	else
+		CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+	end if
+
+    'SQL文作成(M_ﾒﾆｭｰ_販売チャネル)
+	xStr ="DELETE FROM M_ﾒﾆｭｰ_販売チャネル WHERE 企業CD = " & aglngKigyoCd & " AND 業態CD = " & agintGyotaiCd & " AND ﾒﾆｭｰCD = '" & agintMenuCd & "' "
+
+	'データ削除
+	objConn.execute xStr,apintRecCont
+
+	if err<>0 then
+   	    objConn.RollbackTrans
+        Call csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,False)
+		Call csOutputLogTxt(err.number, "asDelHTML(meisai.asp):" & err.Description & "【SQL】" & xStr, "Error","gmf300")
+		call asDisplayMsg(99)
 		Exit Sub
 	Else
 	    Call csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,False)
@@ -2377,7 +2460,8 @@ on error resume next
     End If
 	
 	Call asDisplayMsg(5)
-	
+	objConn.CommitTrans
+
 End sub
 %>
 
@@ -2447,18 +2531,20 @@ on error resume next
 	if agintZeiKbnNew = "9999" or agintZeiKbnNew = "" then agintZeiKbnNew = "null"
 	if agintZeiRitsuKbnNew = "9999" or agintZeiRitsuKbnNew = "" then agintZeiRitsuKbnNew = "null"
 	
-	
-	xStr=" INSERT INTO M_ﾒﾆｭｰ (企業CD,業態CD,ﾒﾆｭｰCD,ﾒﾆｭｰCDX," & _
+	objConn.BeginTrans
+
+    'SQL文(M_ﾒﾆｭｰ)
+	xStr =" INSERT INTO M_ﾒﾆｭｰ (企業CD,業態CD,ﾒﾆｭｰCD,ﾒﾆｭｰCDX," & _
 		 " ﾒﾆｭｰ名称,ﾒﾆｭｰ部門CD,売価,発注ﾘｰﾄﾞﾀｲﾑ,原価,原価率,ABC区分,消費税区分,消費税率区分," & _
 		 " 終了日,予約日,新予約日," & _
-		 " 新ﾒﾆｭｰ名称,新ﾒﾆｭｰ部門CD,新売価,新発注ﾘｰﾄﾞﾀｲﾑ,新原価,新原価率,新ABC区分,新消費税区分,新消費税率区分,販売チャネルCD,包材代," & _
+		 " 新ﾒﾆｭｰ名称,新ﾒﾆｭｰ部門CD,新売価,新発注ﾘｰﾄﾞﾀｲﾑ,新原価,新原価率,新ABC区分,新消費税区分,新消費税率区分," & _
 		 " ﾕｰｻﾞID,更新日付) VALUES ( " & aglngKigyoCd & _
 		 "," & agintGyotaiCd & ",'" & agintMenuCd & "','" & agintMenuCd & "'" & _
 		 ",'" & agstrMenuNm & "'," & agintBumonCd & "," & agintBaika & "," & agintTime & _
 		 "," & aglngGenka & "," & agcurGenkaRate & "," & agintABCKbn & "," & agintZeiKbn & "," & agintZeiRitsuKbn &_
 		 ",'" & xEndDate & "','" & xOldDate & "','" & xNewDate & "'" & _
 		 ",'" & agstrMenuNmNew & "'," & agintBumonCdNew & "," & agintBaikaNew & "," & agintTimeNew & _
-		 "," & aglngGenkaNew & "," & agcurGenkaRateNew & "," & agintABCKbnNew & "," & agintZeiKbnNew & "," & agintZeiRitsuKbnNew & "," & agintHanbaichCd & "," & agintHouzaidai &_
+		 "," & aglngGenkaNew & "," & agcurGenkaRateNew & "," & agintABCKbnNew & "," & agintZeiKbnNew & "," & agintZeiRitsuKbnNew &_
 		 ",'" & Session("LogonID") & "'" & _
 		 ",'" & cfSetDatetime() & "'" & ")"
 		
@@ -2466,7 +2552,28 @@ on error resume next
 	objConn.EXECUTE xStr,apintRecCont
 	
 	if err<>0 then
-	'ﾒｯｾｰｼﾞ表示
+        objConn.RollbackTrans
+	   'ﾒｯｾｰｼﾞ表示
+		Call csOutputLogTxt(err.number, "asTourokuHTML(meisai.asp):" & err.Description & "【SQL】" & xStr, "Error","gmf300")
+		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+		call asDisplayMsg(99)
+		Exit Sub
+	else
+		CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+	end if
+
+    'SQL文作成(M_ﾒﾆｭｰ_販売チャネル)
+	xStr =" INSERT INTO M_ﾒﾆｭｰ_販売チャネル (企業CD,業態CD,ﾒﾆｭｰCD,販売チャネルCD,包材代,ﾕｰｻﾞID,更新日付) VALUES ( " & _
+		  aglngKigyoCd & "," & agintGyotaiCd & ",'" & agintMenuCd & "'," & agintHanbaichCd & "," & agintHouzaidai & _
+		 ",'" & Session("LogonID") & "'" & _
+		 ",'" & cfSetDatetime() & "'" & ")"
+
+	'SQL実行
+	objConn.EXECUTE xStr,apintRecCont
+
+	if err<>0 then
+        objConn.RollbackTrans
+	    'ﾒｯｾｰｼﾞ表示
 		Call csOutputLogTxt(err.number, "asTourokuHTML(meisai.asp):" & err.Description & "【SQL】" & xStr, "Error","gmf300")
 		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 		call asDisplayMsg(99)
@@ -2479,7 +2586,8 @@ on error resume next
 	If Not(afInsMenuBunrui) Then Exit Sub
 	
 	Call asDisplayMsg(4)
-	
+	objConn.CommitTrans
+
 End sub
 %>
 
