@@ -912,7 +912,7 @@ on error resume next
 	'SQL文作成
 	xStr ="SELECT M_店舗.店舗CD, M_店舗.店舗名称,ﾒﾆｭｰCD," 
 	xStr = xStr & "ﾒﾆｭｰ名称,ﾒﾆｭｰ部門CD,売価,原価,原価率,発注ﾘｰﾄﾞﾀｲﾑ,消費税区分,消費税率区分,"
-	xStr = xStr & "終了日,予約日,新予約日,販売チャネルCD,包材代,"
+	xStr = xStr & "終了日,予約日,新予約日,ISNULL(M_店舗ﾒﾆｭｰ.販売チャネルCD ,0) AS 販売チャネルCD,ISNULL(M_店舗ﾒﾆｭｰ.包材代, 0) AS 包材代,"
 	xStr = xStr & "新ﾒﾆｭｰ名称,"
 	xStr = xStr & "CASE WHEN 新ﾒﾆｭｰ部門CD IS NULL THEN 9999999999 ELSE 新ﾒﾆｭｰ部門CD END as 新ﾒﾆｭｰ部門CD,"
 	xStr = xStr & "CASE WHEN 新売価 IS NULL THEN 9999999999 ELSE 新売価 END as 新売価,"
@@ -924,7 +924,7 @@ on error resume next
 	xStr = xStr & "CASE WHEN 新予約日 = '9999/99/99' THEN 9999999999 ELSE 新発注ﾘｰﾄﾞﾀｲﾑ END as 新発注ﾘｰﾄﾞﾀｲﾑ, "
 	xStr = xStr & "isnull(新消費税区分,1) as 新消費税区分, "	
 	xStr = xStr & "isnull(新消費税率区分,1) as 新消費税率区分 "	
-	xStr = xStr & "FROM M_店舗ﾒﾆｭｰ,M_店舗 "
+	xStr = xStr & "FROM VM_店舗ﾒﾆｭｰ_項目追加 AS M_店舗ﾒﾆｭｰ,M_店舗 "
 	xStr = xStr & "WHERE M_店舗ﾒﾆｭｰ.店舗CD = M_店舗.店舗CD AND M_店舗ﾒﾆｭｰ.企業CD = M_店舗.企業CD " 
 	xStr = xStr & "AND M_店舗ﾒﾆｭｰ.企業CD = " & aglngKigyoCd & " AND M_店舗ﾒﾆｭｰ.店舗CD = " & aglngTenpoCd  & " AND M_店舗ﾒﾆｭｰ.ﾒﾆｭｰCD = '" & agintMenuCd & "' "
 
@@ -1777,17 +1777,17 @@ on error resume next
 	xStr=" INSERT INTO M_店舗ﾒﾆｭｰ (企業CD,店舗CD,業態CD,ﾒﾆｭｰCD," & _
 		 " ﾒﾆｭｰ名称,ﾒﾆｭｰ部門CD,売価,原価,原価率,発注ﾘｰﾄﾞﾀｲﾑ,消費税区分,消費税率区分,終了日," & _
 		 " 予約日,新予約日,新ﾒﾆｭｰ名称,新ﾒﾆｭｰ部門CD,新売価,新原価,新原価率," & _
-		 " 新発注ﾘｰﾄﾞﾀｲﾑ,新消費税区分,新消費税率区分,販売チャネルCD,包材代," & _
+		 " 新発注ﾘｰﾄﾞﾀｲﾑ,新消費税区分,新消費税率区分," & _
 		 " ﾕｰｻﾞID,更新日付) VALUES ( " & aglngKigyoCd & "," & aglngTenpoCd & _
 		 "," & Gyotai & ",'" & agintMenuCd & "','" & agstrMenuNm & "'" & _
 		 "," & agintBumonCd & "," & agintBaika & "," & aglngGenka & "," & agcurGenkaRate & _
 		 "," & agintHachuReadTime & "," & agintZeiKubn & "," & agintZeiRitsuKubn & ",'" & xEndDate & "','" & xOldDate  & _
 		 "','" & xNewDate  & "','" & agstrMenuNmNew & "'," & agintBumonCdNew & _
 		 "," & agintBaikaNew & "," & aglngGenkaNew & "," & agcurGenkaRateNew & _
-		 "," & agintHachuReadTimeNew & "," & agintZeiKubnNew & "," & agintZeiRitsuKubnNew & "," & agintHanbaichCd & "," & agintHouzaidai &_
+		 "," & agintHachuReadTimeNew & "," & agintZeiKubnNew & "," & agintZeiRitsuKubnNew &_
 		 ",'" & Session("LogonID") & "'" & _
 		 ",'" & cfSetDatetime() & "'" & ")"
-		 
+	 
 	'SQL実行
 	objConn.EXECUTE xStr,apintRecCont
 	
@@ -1797,6 +1797,73 @@ on error resume next
 		objConn.RollbackTrans
 		asHTMLComment(xStr)
 		call asDisplayMsg(9908)
+		Exit Sub
+	else
+		CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+	end if
+
+    'SQL文作成(M_店舗ﾒﾆｭｰ_販売チャネル)
+			xStr = " MERGE INTO M_店舗ﾒﾆｭｰ_販売チャネル AS A " & _
+                   "    USING " & _
+                   "    (SELECT " & _
+                   "         " & aglngKigyoCd & " AS 企業CD " & _
+                   "        ," & apGyotaiCd & " AS 業態CD " & _
+                   "        ," & aglngTenpoCd & " AS 店舗CD " & _
+                   "        ," & clng(right(agintBumonCd,4)) & " AS ﾒﾆｭｰ部門CD " & _
+                   "        ,'" & agintMenuCd & "' AS ﾒﾆｭｰCD " & _
+                   "        ," & agintHanbaichCd & " AS 販売チャネルCD " & _
+                   "        ," & agintHouzaidai & " AS 包材代 "  & _
+                   "        ,'" & Session("LogonID") & "' AS ﾕｰｻﾞID "& _
+                   "        ,'" & cfSetDatetime() & "' AS 更新日付 " & _
+                   "    ) AS B " & _
+                   "    ON " & _
+                   "    ( " & _
+                   "       A.企業CD = B.企業CD " & _
+                   "       AND A.業態CD = B.業態CD " & _
+                   "       AND A.店舗CD = B.店舗CD " & _
+                   "       AND A.ﾒﾆｭｰ部門CD = B.ﾒﾆｭｰ部門CD " & _
+                   "       AND A.ﾒﾆｭｰCD = B.ﾒﾆｭｰCD " & _
+                   "    ) " & _
+                   "    WHEN MATCHED THEN " & _
+                   "        UPDATE SET " & _
+                   "             販売チャネルCD = B.販売チャネルCD " & _
+                   "            ,包材代 = B.包材代 " & _
+                   "            ,ﾕｰｻﾞID = B.ﾕｰｻﾞID " & _
+                   "            ,更新日付 = B.更新日付 " & _
+                   "    WHEN NOT MATCHED THEN " & _
+                   "        INSERT ( " & _
+                   "            企業CD " & _
+                   "            , 業態CD " & _
+                   "            , 店舗CD " & _
+                   "            , ﾒﾆｭｰ部門CD " & _
+                   "            , ﾒﾆｭｰCD " & _
+                   "            , 販売チャネルCD " & _
+                   "            , 包材代 " & _
+                   "            , ﾕｰｻﾞID " & _
+                   "            , 更新日付 " & _
+                   "        ) " & _
+                   "        VALUES " & _
+                   "        ( " & _
+                   "             B.企業CD " & _
+                   "            ,B.業態CD " & _
+                   "            ,B.店舗CD " & _
+                   "            ,B.ﾒﾆｭｰ部門CD " & _
+                   "            ,B.ﾒﾆｭｰCD " & _
+                   "            ,B.販売チャネルCD " & _
+                   "            ,B.包材代 " & _
+                   "            ,B.ﾕｰｻﾞID " & _
+                   "            ,B.更新日付 " & _
+                   "        ); "
+
+	'SQL実行
+	objConn.EXECUTE xStr,apintRecCont
+    
+    if err<>0 then
+	'ﾒｯｾｰｼﾞ表示
+		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+		objConn.RollbackTrans
+		asHTMLComment(xStr)
+		call asDisplayMsg(9928)
 		Exit Sub
 	else
 		CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
@@ -1868,8 +1935,6 @@ on error resume next
 				   ",発注ﾘｰﾄﾞﾀｲﾑ = " & agintHachuReadTime & _
 				   ",消費税区分 = " & agintZeiKubn & _	
 				   ",消費税率区分 = " & agintZeiRitsuKubn & _
-				   ",販売チャネルCD = " & agintHanbaichCd & _
-				   ",包材代 = " & agintHouzaidai & _
 				   ",終了日 = '" & xEndDate & "'" & _
 				   ",予約日 = '" & xOldDate & "'" & _
 				   ",新予約日 = '" & xNewDate & "'" & _
@@ -1900,6 +1965,74 @@ on error resume next
 			else
 				CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 			end if
+            
+            'SQL文(M_店舗ﾒﾆｭｰ_販売チャネル)
+			xStr = " MERGE INTO M_店舗ﾒﾆｭｰ_販売チャネル AS A " & _
+                   "    USING " & _
+                   "    (SELECT " & _
+                   "         " & aglngKigyoCd & " AS 企業CD " & _
+                   "        ," & apGyotaiCd & " AS 業態CD " & _
+                   "        ," & aglngTenpoCd & " AS 店舗CD " & _
+                   "        ," & clng(right(agintBumonCd,4)) & " AS ﾒﾆｭｰ部門CD " & _
+                   "        ,'" & agintMenuCd & "' AS ﾒﾆｭｰCD " & _
+                   "        ," & agintHanbaichCd & " AS 販売チャネルCD " & _
+                   "        ," & agintHouzaidai & " AS 包材代 "  & _
+                   "        ,'" & Session("LogonID") & "' AS ﾕｰｻﾞID "& _
+                   "        ,'" & cfSetDatetime() & "' AS 更新日付 " & _
+                   "    ) AS B " & _
+                   "    ON " & _
+                   "    ( " & _
+                   "       A.企業CD = B.企業CD " & _
+                   "       AND A.業態CD = B.業態CD " & _
+                   "       AND A.店舗CD = B.店舗CD " & _
+                   "       AND A.ﾒﾆｭｰ部門CD = B.ﾒﾆｭｰ部門CD " & _
+                   "       AND A.ﾒﾆｭｰCD = B.ﾒﾆｭｰCD " & _
+                   "    ) " & _
+                   "    WHEN MATCHED THEN " & _
+                   "        UPDATE SET " & _
+                   "             販売チャネルCD = B.販売チャネルCD " & _
+                   "            ,包材代 = B.包材代 " & _
+                   "            ,ﾕｰｻﾞID = B.ﾕｰｻﾞID " & _
+                   "            ,更新日付 = B.更新日付 " & _
+                   "    WHEN NOT MATCHED THEN " & _
+                   "        INSERT ( " & _
+                   "            企業CD " & _
+                   "            , 業態CD " & _
+                   "            , 店舗CD " & _
+                   "            , ﾒﾆｭｰ部門CD " & _
+                   "            , ﾒﾆｭｰCD " & _
+                   "            , 販売チャネルCD " & _
+                   "            , 包材代 " & _
+                   "            , ﾕｰｻﾞID " & _
+                   "            , 更新日付 " & _
+                   "        ) " & _
+                   "        VALUES " & _
+                   "        ( " & _
+                   "             B.企業CD " & _
+                   "            ,B.業態CD " & _
+                   "            ,B.店舗CD " & _
+                   "            ,B.ﾒﾆｭｰ部門CD " & _
+                   "            ,B.ﾒﾆｭｰCD " & _
+                   "            ,B.販売チャネルCD " & _
+                   "            ,B.包材代 " & _
+                   "            ,B.ﾕｰｻﾞID " & _
+                   "            ,B.更新日付 " & _
+                   "        ); "
+
+			objConn.EXECUTE xStr,apintRecCont
+
+			'HTML作成
+			if err<>0 then
+			'ﾒｯｾｰｼﾞ表示
+				CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+				objConn.RollbackTrans
+				asHTMLComment(xStr)
+				call asDisplayMsg(9929)
+				Exit Sub
+			else
+				CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+			end if
+
 		end if
 	end if
 	
@@ -1930,7 +2063,7 @@ on error resume next
 
 	objConn.BeginTrans
 
-	'SQL文作成
+	'SQL文(M_店舗ﾒﾆｭｰ)
 	xStr = "DELETE FROM M_店舗ﾒﾆｭｰ" & _
 		   " WHERE 企業CD = " & aglngKigyoCd & _
 		   " AND 店舗CD = " & aglngTenpoCd & _
@@ -1943,6 +2076,24 @@ on error resume next
 		objConn.RollbackTrans
 		asHTMLComment(xStr)
 		call asDisplayMsg(9911)
+		Exit Sub
+	else
+		Call csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,False)
+	end if
+	
+	'SQL文(M_店舗ﾒﾆｭｰ_販売チャネル)
+	xStr = "DELETE FROM M_店舗ﾒﾆｭｰ_販売チャネル" & _
+		   " WHERE 企業CD = " & aglngKigyoCd & _
+		   " AND 店舗CD = " & aglngTenpoCd & _
+		   " AND ﾒﾆｭｰCD = '" & Request("txtMenuCd") & "' "
+
+	'データ削除
+	objConn.execute xStr,apintRecCont
+	if err<>0 then
+		Call csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,False)
+		objConn.RollbackTrans
+		asHTMLComment(xStr)
+		call asDisplayMsg(9930)
 		Exit Sub
 	else
 		Call csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,False)
