@@ -99,38 +99,11 @@ On Error Resume Next
 	
 	'SQL•¶
 	xStr = ""
-	xStr = xStr & "SELECT"
-	xStr = xStr & "       ’÷”NŒ“ú AS Å¬’÷”NŒ“ú"
-	xStr = xStr & "  FROM"
-	xStr = xStr & "    (SELECT"
-	xStr = xStr & "            M_“X•Ü.Šé‹ÆCD"
-	xStr = xStr & "           ,M_“X•Ü.“X•ÜCD"
-	xStr = xStr & "           ,ISNULL(¬ŒûŒ»‹à’÷TBL.’÷”NŒ“ú,'0000/00/00') AS ’÷”NŒ“ú"
-	xStr = xStr & "       FROM M_“X•Ü WITH(NOLOCK)"
-	xStr = xSql & "       INNER JOIN (" & cfGetSelectedTenpoSubQuery(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrNyukinbi, apstrSelKigyoCd, apstrSelTenpocsv)
-	xStr = xSql & "            ) WK_‘I‘ğ“X•Ü"
-	xStr = xSql & "    ON M_“X•Ü.Šé‹ÆCD = WK_‘I‘ğ“X•Ü.Šé‹ÆCD"
-	xStr = xSql & "   AND M_“X•Ü.“X•ÜCD = WK_‘I‘ğ“X•Ü.“X•ÜCD"
-	xStr = xStr & "       LEFT JOIN"
-	xStr = xStr & "         (SELECT"
-	xStr = xStr & "                 Šé‹ÆCD"
-	xStr = xStr & "                ,“X•ÜCD"
-	xStr = xStr & "                ,ISNULL(MAX(’÷”NŒ“ú),'0000/00/00') AS ’÷”NŒ“ú"
-	xStr = xStr & "            FROM F_¬ŒûŒ»‹à’÷F WITH(NOLOCK)"
-	If apstrUpdateKigyoCd <> 0 Then
-		xStr = xStr & "           WHERE Šé‹ÆCD = " & apstrUpdateKigyoCd
-	End If
-	xStr = xStr & "           GROUP BY Šé‹ÆCD,“X•ÜCD"
-	xStr = xStr & "         ) ¬ŒûŒ»‹à’÷TBL"
-	xStr = xStr & "         ON M_“X•Ü.Šé‹ÆCD = ¬ŒûŒ»‹à’÷TBL.Šé‹ÆCD"
-	xStr = xStr & "        AND M_“X•Ü.“X•ÜCD = ¬ŒûŒ»‹à’÷TBL.“X•ÜCD"
-	xStr = xStr & "      WHERE 1 = 1 " 
-	If apstrUpdateKigyoCd <> 0 Then
-		xStr = xStr & "        AND M_“X•Ü.Šé‹ÆCD = " & apstrUpdateKigyoCd
-	End If
-		xStr = xStr & "        AND M_“X•Ü.“X•ÜCD IN (" & apstrUpdateTenpoCsv & ")"
-	xStr = xStr & "    ) WK_TBL"
-	xStr = xStr & " WHERE ’÷”NŒ“ú >= '" & apstrUpdateNyukinbi & "'"
+	xStr = xStr & "SELECT TOP 1 *"
+	xStr = xStr & "FROM F_¬ŒûŒ»‹à’÷F WITH(NOLOCK)"
+
+	xStr = xStr & "WHERE RIGHT('00000000' + Convert(Varchar,Šé‹ÆCD), 8) + RIGHT('0000' + Convert(Varchar,“X•ÜCD), 4) IN (" & apstrUpdateTenpoCsv & ")"
+	xStr = xStr & " AND IsNull(’÷”NŒ“ú,'0000/00/00') >= '" & apstrUpdateNyukinbi & "'"
 
 	Select Case cfMkArraySearchData(xStr, xintTempCnt, xarrTempTbl, False)
 		Case SQL_NG
