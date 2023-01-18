@@ -483,7 +483,6 @@ Sub asMakeMeisaiHTML()
 	<input type="hidden" id="idhidselMeisaiTenpoList" name="selMeisaiTenpoList"   value="<%= apstrSelTenpocsv %>">
 	<!-- ¡XVˆ——p -->
 	<input type="hidden" id="idhidNyukinbi"           name="hidNyukinbi"          value="<%= apstrNyukinbi %>">
-	<input type="hidden" id="idhidKigyoCd"            name="hidKigyoCd"           value="<%= apstrSelKigyoCd %>">
 	<input type="hidden" id="idhidTenpoCdCsv"         name="hidTenpoCdCsv"        value="<%= xCodeCsv %>">
 	<input type="hidden" id="idhidTenpoCnt"           name="hidTenpoCnt"          value="<%= xDataIdx %>">
 	<%

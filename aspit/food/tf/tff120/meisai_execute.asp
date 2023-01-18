@@ -10,7 +10,6 @@ Response.Charset = "Shift_JIS"
 '*	           : Rev 22.12.22 V2A9-377 小口現金管理機能のFC対応 by 中間
 '************************************************************************
 '■変数宣言
-Dim apstrUpdateKigyoCd
 Dim apstrUpdateTenpoCsv
 Dim apstrUpdateNyukinbi
 Dim apintUpdateTenpoCnt
@@ -33,7 +32,6 @@ Dim xIdx
 	afUpdate = False
 
 	'更新情報取得
-	apstrUpdateKigyoCd = Trim(cstr(cfNullToDefault(Request("hidKigyoCd"),"")))
 	apstrUpdateTenpoCsv = Trim(cstr(cfNullToDefault(Request("hidTenpoCdCsv"),"")))
 	apstrUpdateNyukinbi = Trim(cstr(cfNullToDefault(Request("hidNyukinbi"),"")))
 	apintUpdateTenpoCnt = cint(cfNullToZero(Request("hidTenpoCnt")))
