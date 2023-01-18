@@ -338,7 +338,7 @@ function asCheckExistOverShimeTime(){
     var xHaisoTenpoShimeTime = []; //”z‘—Ý’è‚Ì’÷ŽžŠÔ
     var xShimeTenpoShimeTime = []; //’÷ŽžŠÔÝ’è‚Ì’÷ŽžŠÔ
 
-    var xErrorIdx = []; //“X•Ü–¼‹L˜^—p
+    var xErrorIdx = []; //ŠY“–“X•Ü–¼‹L˜^—p
 
     var xNohinbi = "";
     xNohinbi = $("#hidLayerShiteibi").val(); //YYYY/MM/DDŒ`Ž®‚Ì”[•i“ú
@@ -349,28 +349,26 @@ function asCheckExistOverShimeTime(){
         '26:30i02:30j','27:00i03:00j','27:30i03:30j','28:00i04:00j'];
 
     //“X•Ü–¼‚ðŽæ“¾
-    $("#idSettingTable .TENPO_NAME").each(function(i, o){
-        xTenpoName.push($(o).text().trim());
+    $("#idSettingTable .TENPO_NAME").each(function(index, object){
+        xTenpoName.push($(object).text().trim());
     });
 
     //Žó’“ú(”­’“ú)‚ðŽæ“¾
-    $("#idSettingTable .HACCHU_DATE").each(function(i, o){
-        xTenpoJuchubi.push($(o).text().slice( 0, -3 ));
+    $("#idSettingTable .HACCHU_DATE").each(function(index, object){
+        xTenpoJuchubi.push($(object).text().slice( 0, -3 ));
     });
 
     //’÷ŽžŠÔ‚ðŽæ“¾
-    $("#idSettingTable .SHIME_TIME").each(function(i, o){
-        if ($(o).text() === "" && $(o).hasClass("SHIMETIME_OVER") === true) {
+    $("#idSettingTable .SHIME_TIME").each(function(index, object){
+        if ($(object).text() === "" && $(object).hasClass("SHIMETIME_OVER") === true) {
             xHaisoTenpoShimeTime.push("1");
         } else {
-            xHaisoTenpoShimeTime.push($(o).text());
+            xHaisoTenpoShimeTime.push($(object).text());
         }       
-        if (xStrShimejikanList.indexOf($(o).text()) > -1 && $(o).hasClass("SHIME_TOUJITSU") === true) {
-            console.log($(o).text());
+        if (xStrShimejikanList.indexOf($(object).text()) > -1 && $(object).hasClass("SHIME_TOUJITSU") === true) {
             xShimeTenpoShimeTime.push("2");
         } else {
-            xHaisoTenpoShimeTime.push($(o).text());
-            console.log($(o).text());
+            xHaisoTenpoShimeTime.push($(object).text());
         }
     });
 
