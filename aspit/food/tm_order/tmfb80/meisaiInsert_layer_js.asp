@@ -903,7 +903,6 @@ function asKyujituSetteiCheck(){
 %>
 function afKensakuUpdate() {
 
-    //22.12.19 add
     //当日かつ締時間が24:00～28:00の場合はアラートを表示して戻る
     if (asCheckExistOverShimeTime() !== "") {
         alert(asCheckExistOverShimeTime());
