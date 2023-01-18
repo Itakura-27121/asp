@@ -99,7 +99,7 @@ On Error Resume Next
 	xStr = ""
 	xStr = xStr & "SELECT TOP 1 *"
 	xStr = xStr & "FROM F_¬ŒûŒ»‹à’÷F WITH(NOLOCK)"
-	xStr = xStr & "WHERE RIGHT('00000000' + Convert(Varchar,Šé‹ÆCD), 8) + RIGHT('0000' + Convert(Varchar,“X•ÜCD), 4) IN (" & apstrUpdateTenpoCsv & ")"
+	xStr = xStr & "WHERE RIGHT('00000000' + Convert(Varchar,Šé‹ÆCD), 8) + RIGHT('0000' + Convert(Varchar,“X•ÜCD), 4) IN ('" & Replace(apstrUpdateTenpoCsv , "," , "','") & "')"
 	xStr = xStr & " AND IsNull(’÷”NŒŽ“ú,'0000/00/00') >= '" & apstrUpdateNyukinbi & "'"
 
 	Select Case cfMkArraySearchData(xStr, xintTempCnt, xarrTempTbl, False)
