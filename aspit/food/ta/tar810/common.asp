@@ -7,6 +7,7 @@
 '*  備考　　　:
 '*  更新履歴　: Rev.11.8.1 新規作成 by 田坂
 '*            : Rev 18.8.6 No.18_035  売上カレンダーと売上比較分析の対象曜日に祝日項目の追加(s-831)
+'*            : Rev 23.1.13 V2A9-345 売上比較分析機能の表示内容改修（s-1136）by メーダーヴィ
 '************************************************************************
 '************************************************************************
 ' 定数定義
@@ -71,7 +72,7 @@ CONST P_CON_HIKAKUKOUMOKU_SETTEIKOUMOKU	= 1	'設定項目
 CONST P_CON_HIKAKUKOUMOKU_ZENKOUMOKU	= 2	'全項目
 
 '表示順
-CONST P_CON_HYOUJIJUN_JUNURI		= 1	'純売（税込）
+CONST P_CON_HYOUJIJUN_JUNURI		= 1	'純売（税込） 分析金額対応により「金額」
 CONST P_CON_HYOUJIJUN_YOSAN			= 2	'予算
 CONST P_CON_HYOUJIJUN_KYAKUSU		= 3	'客数
 CONST P_CON_HYOUJIJUN_KYAKUSUYOSAN	= 4	'客数予算
