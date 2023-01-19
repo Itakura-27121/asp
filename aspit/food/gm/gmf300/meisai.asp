@@ -2309,6 +2309,7 @@ Dim xBunrui
 Dim xIdx
 Dim xBunruiKbn
 Dim xKeyKbn		
+on error resume next
 
 	afInsMenuBunrui=false
 	
@@ -2381,6 +2382,7 @@ Function afDelMenuBunrui(ByVal vKeyKubun)
 '*  備考　　　:
 '*  更新履歴  : Rev 17.7.6 新規作成 ( No.17_035  店舗メニューマスタ削除機能の本部利用可(s-693) ) by 藤本
 '************************************************************************
+on error resume next
     afDelMenuBunrui = False
 
 	xStr = "DELETE FROM M_ﾒﾆｭｰ分類選択"
