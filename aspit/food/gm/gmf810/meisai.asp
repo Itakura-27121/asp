@@ -192,8 +192,8 @@ dim xTemp
 	objRS.close
 
 	'SQL文作成
-	xStr ="SELECT M_店舗.店舗CD, M_店舗.店舗名称, M_店舗ﾒﾆｭｰ部門.ﾒﾆｭｰ部門CD, M_店舗ﾒﾆｭｰ部門.ﾒﾆｭｰ部門名称,M_店舗ﾒﾆｭｰ部門.ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,M_店舗ﾒﾆｭｰ部門.販売チャネルCD"
-	xStr = xStr & " FROM M_店舗ﾒﾆｭｰ部門,M_店舗"
+	xStr ="SELECT M_店舗.店舗CD, M_店舗.店舗名称, M_店舗ﾒﾆｭｰ部門.ﾒﾆｭｰ部門CD, M_店舗ﾒﾆｭｰ部門.ﾒﾆｭｰ部門名称,M_店舗ﾒﾆｭｰ部門.ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,ISNULL(M_店舗ﾒﾆｭｰ部門.販売チャネルCD ,0) AS 販売チャネルCD"
+	xStr = xStr & " FROM VM_店舗ﾒﾆｭｰ部門_項目追加 AS M_店舗ﾒﾆｭｰ部門,M_店舗"
 	xStr = xStr & " WHERE M_店舗ﾒﾆｭｰ部門.店舗CD = M_店舗.店舗CD AND M_店舗ﾒﾆｭｰ部門.企業CD = M_店舗.企業CD " 
 	xStr = xStr & " AND M_店舗ﾒﾆｭｰ部門.企業CD = " & aglngKigyoCd & ""
 	xStr = xStr & " AND M_店舗ﾒﾆｭｰ部門.店舗CD = " & agintTenpoCd & " AND M_店舗ﾒﾆｭｰ部門.ﾒﾆｭｰ部門CD = " & agintBumonCd
@@ -540,7 +540,9 @@ Sub asKoushinHTML()
 		exit sub
 	end if
 
-	'SQL文作成
+    on error resume next
+	
+    'SQL文作成
 	xStr ="SELECT ﾒﾆｭｰｸﾞﾙｰﾌﾟCD FROM M_店舗ﾒﾆｭｰ部門"
 	xStr = xStr & " WHERE 企業CD = " & aglngKigyoCd & " AND 店舗CD = " & agintTenpoCd & " AND ﾒﾆｭｰ部門CD = " & agintBumonCd
 	objRS.Open xStr,objConn,3,3
@@ -552,11 +554,12 @@ Sub asKoushinHTML()
 			'データがすでに削除さている時の処理
 			call asDisplayMsg(2)	
 		else
-			'データ更新
+			objConn.BeginTrans	'トランザクション開始
+
+			'データ更新(M_店舗ﾒﾆｭｰ部門)
 			xStr = " UPDATE M_店舗ﾒﾆｭｰ部門 SET" & _
 				 " ﾒﾆｭｰ部門名称 = '" & agstrBumonNm & "'" & _
 				 ",ﾒﾆｭｰｸﾞﾙｰﾌﾟCD = " & agintGroupCd & _
-				 ",販売チャネルCD = " & agintHanbaichCd & _
 				 ",ﾕｰｻﾞID = '" & Session("LogonID") & "'" & _
 				 ",更新日付 = '" & cfSetDatetime() & "'" & _
 				 " WHERE 企業CD = " & aglngKigyoCd & _
@@ -570,9 +573,66 @@ Sub asKoushinHTML()
 			'ﾒｯｾｰｼﾞ表示
 				CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 				call asDisplayMsg(99)
+				objConn.RollbackTrans 'ロールバック
+                exit sub
+			else
+				CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+			end if
+
+    		'データ更新(M_店舗ﾒﾆｭｰ部門_販売チャネル)
+			xStr = " MERGE INTO M_店舗ﾒﾆｭｰ部門_販売チャネル AS A " & _
+                   "    USING " & _
+                   "    (SELECT " & _
+                   "         " & aglngKigyoCd & " AS 企業CD " & _
+                   "        ," & agintTenpoCd & " AS 店舗CD " & _
+                   "        ," & agintBumonCd & " AS ﾒﾆｭｰ部門CD " & _
+                   "        ," & agintHanbaichCd & " AS 販売チャネルCD " & _
+                   "        ,'" & Session("LogonID") & "' AS ﾕｰｻﾞID "& _
+                   "        ,'" & cfSetDatetime() & "' AS 更新日付 " & _
+                   "    ) AS B " & _
+                   "    ON " & _
+                   "    ( " & _
+                   "       A.企業CD = B.企業CD " & _
+                   "       AND A.店舗CD = B.店舗CD " & _
+                   "       AND A.ﾒﾆｭｰ部門CD = B.ﾒﾆｭｰ部門CD " & _
+                   "    ) " & _
+                   "    WHEN MATCHED THEN " & _
+                   "        UPDATE SET " & _
+                   "             販売チャネルCD = B.販売チャネルCD " & _
+                   "            ,ﾕｰｻﾞID = B.ﾕｰｻﾞID " & _
+                   "            ,更新日付 = B.更新日付 " & _
+                   "    WHEN NOT MATCHED THEN " & _
+                   "        INSERT ( " & _
+                   "            企業CD " & _
+                   "            , 店舗CD " & _
+                   "            , ﾒﾆｭｰ部門CD " & _
+                   "            , 販売チャネルCD " & _
+                   "            , ﾕｰｻﾞID " & _
+                   "            , 更新日付 " & _
+                   "        ) " & _
+                   "        VALUES " & _
+                   "        ( " & _
+                   "             B.企業CD " & _
+                   "            ,B.店舗CD " & _
+                   "            ,B.ﾒﾆｭｰ部門CD " & _
+                   "            ,B.販売チャネルCD " & _
+                   "            ,B.ﾕｰｻﾞID " & _
+                   "            ,B.更新日付 " & _
+                   "        ); "
+			
+			objConn.EXECUTE xStr,apintRecCont
+
+			'HTML作成
+			if err<>0 then
+			'ﾒｯｾｰｼﾞ表示
+				CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+				call asDisplayMsg(99)
+				objConn.RollbackTrans 'ロールバック
+                exit sub
 			else
 				CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 				call asDisplayMsg(6)
+    			objConn.CommitTrans 'コミット
 			end if
 		end if
 	end if
@@ -606,18 +666,37 @@ on error resume next
 		exit sub
 	end if
 
-	'SQL文作成
+	objConn.BeginTrans	'トランザクション開始
+    
+    'SQL文作成(M_店舗ﾒﾆｭｰ部門)
 	xStr ="DELETE FROM M_店舗ﾒﾆｭｰ部門 WHERE 企業CD = " & aglngKigyoCd & " AND 店舗CD = " & agintTenpoCd & " AND ﾒﾆｭｰ部門CD = " & agintBumonCd
 
 	'データ削除
 	objConn.execute xStr
 	
 	if err<>0 then
-		call asDisplayMsg(9)
-	else	
-		call asDisplayMsg(5)
+		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+		call asDisplayMsg(99)
+        objConn.RollbackTrans 'ロールバック
+        exit sub
 	end if
 	
+	'SQL文作成(M_店舗ﾒﾆｭｰ部門_販売チャネル)
+	xStr ="DELETE FROM M_店舗ﾒﾆｭｰ部門_販売チャネル WHERE 企業CD = " & aglngKigyoCd & " AND 店舗CD = " & agintTenpoCd & " AND ﾒﾆｭｰ部門CD = " & agintBumonCd
+
+	'データ削除
+	objConn.execute xStr
+	
+	if err<>0 then
+		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+		call asDisplayMsg(99)
+        objConn.RollbackTrans 'ロールバック
+        exit sub
+	else	
+		call asDisplayMsg(5)
+        objConn.CommitTrans 'コミット
+	end if
+
 	'データベース接続解除
 	call cfCloseDatabase
 	
@@ -686,19 +765,20 @@ on error resume next
 	
 	objRS.Close
 	
-	xStr ="SELECT 企業CD,店舗CD,ﾒﾆｭｰ部門CD,ﾒﾆｭｰ部門名称,ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,販売チャネルCD,ﾕｰｻﾞID,更新日付 FROM M_店舗ﾒﾆｭｰ部門"
+	xStr ="SELECT 企業CD,店舗CD,ﾒﾆｭｰ部門CD,ﾒﾆｭｰ部門名称,ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,ISNULL(販売チャネルCD ,0) AS 販売チャネルCD,ﾕｰｻﾞID,更新日付 FROM VM_店舗ﾒﾆｭｰ部門_項目追加"
 
 	objRS.Open xStr,objConn,3,3
 	
 	if err<>0 then
 		call asDisplayMsg(9)
 	else	
-
+	    objConn.BeginTrans	'トランザクション開始
 		
+        'SQL文作成(M_店舗ﾒﾆｭｰ部)
 		xStr=" INSERT INTO M_店舗ﾒﾆｭｰ部門 (企業CD,店舗CD,ﾒﾆｭｰ部門CD,ﾒﾆｭｰ部門名称," & _
-			 " ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,販売チャネルCD,ﾕｰｻﾞID,更新日付) VALUES ( " & aglngKigyoCd & _
+			 " ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,ﾕｰｻﾞID,更新日付) VALUES ( " & aglngKigyoCd & _
 			 "," & agintTenpoCd & "," & agintBumonCd & ",'" & agstrBumonNm & "'" & _
-			 ",'" & agintGroupCd & "'," & agintHanbaichCd & ",'" & Session("LogonID") & "'" & _
+			 ",'" & agintGroupCd & "'," & "'" & Session("LogonID") & "'" & _
 			 ",'" & cfSetDatetime() & "'" & ")"
 		
 		'SQL実行
@@ -708,11 +788,67 @@ on error resume next
 		'ﾒｯｾｰｼﾞ表示
 			CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 			call asDisplayMsg(99)
+            objConn.RollbackTrans 'ロールバック
+			exit sub
+		else
+			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+		end if
+
+        'SQL文作成(M_店舗ﾒﾆｭｰ部門_販売チャネル)
+		xStr = " MERGE INTO M_店舗ﾒﾆｭｰ部門_販売チャネル AS A " & _
+               "    USING " & _
+               "    (SELECT " & _
+               "         " & aglngKigyoCd & " AS 企業CD " & _
+               "        ," & agintTenpoCd & " AS 店舗CD " & _
+               "        ," & agintBumonCd & " AS ﾒﾆｭｰ部門CD " & _
+               "        ," & agintHanbaichCd & " AS 販売チャネルCD " & _
+               "        ,'" & Session("LogonID") & "' AS ﾕｰｻﾞID "& _
+               "        ,'" & cfSetDatetime() & "' AS 更新日付 " & _
+               "    ) AS B " & _
+               "    ON " & _
+               "    ( " & _
+               "       A.企業CD = B.企業CD " & _
+               "       AND A.店舗CD = B.店舗CD " & _
+               "       AND A.ﾒﾆｭｰ部門CD = B.ﾒﾆｭｰ部門CD " & _
+               "    ) " & _
+               "    WHEN MATCHED THEN " & _
+               "        UPDATE SET " & _
+               "             販売チャネルCD = B.販売チャネルCD " & _
+               "            ,ﾕｰｻﾞID = B.ﾕｰｻﾞID " & _
+               "            ,更新日付 = B.更新日付 " & _
+               "    WHEN NOT MATCHED THEN " & _
+               "        INSERT ( " & _
+               "            企業CD " & _
+               "            , 店舗CD " & _
+               "            , ﾒﾆｭｰ部門CD " & _
+               "            , 販売チャネルCD " & _
+               "            , ﾕｰｻﾞID " & _
+               "            , 更新日付 " & _
+               "        ) " & _
+               "        VALUES " & _
+               "        ( " & _
+               "             B.企業CD " & _
+               "            ,B.店舗CD " & _
+               "            ,B.ﾒﾆｭｰ部門CD " & _
+               "            ,B.販売チャネルCD " & _
+               "            ,B.ﾕｰｻﾞID " & _
+               "            ,B.更新日付 " & _
+               "        ); "
+		
+		'SQL実行
+		objConn.EXECUTE xStr,apintRecCont
+		
+		if err<>0 then
+		'ﾒｯｾｰｼﾞ表示
+			CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+			call asDisplayMsg(99)
+            objConn.RollbackTrans 'ロールバック
+			exit sub
 		else
 			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 			call asDisplayMsg(4)
+            objConn.CommitTrans 'コミット
 		end if
-
 	end if
 
 	'データベース接続解除
