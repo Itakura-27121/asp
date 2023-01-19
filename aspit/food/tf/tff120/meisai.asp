@@ -242,11 +242,7 @@ Dim xSql
 	xSql = xSql & "                AND B.店舗CD = A.店舗CD"
 	xSql = xSql & "                AND B.年月日 = MAX(A.年月日)) AS 前回入金額"
 	xSql = xSql & "       FROM F_小口現金入金F A WITH(NOLOCK)"
-	xSql = xSql & "      WHERE 1 = 1 "
-	If apstrSelKigyoCd <> 0 Then
-		xSql = xSql & "        AND 企業CD = " & apstrSelKigyoCd
-	End If
-	xSql = xSql & "        AND 年月日 < '" & apstrNyukinbi & "'"
+	xSql = xSql & "      WHERE 年月日 < '" & apstrNyukinbi & "'"
 	xSql = xSql & "      GROUP BY 企業CD,店舗CD"
 	xSql = xSql & "    ) 前回入金日TBL"
 	xSql = xSql & "    ON M_店舗.企業CD = 前回入金日TBL.企業CD"
@@ -258,11 +254,7 @@ Dim xSql
 	xSql = xSql & "           ,A.店舗CD"
 	xSql = xSql & "           ,A.当月残高"
 	xSql = xSql & "       FROM F_小口現金締F A WITH(NOLOCK)"
-	xSql = xSql & "      WHERE 1 = 1 "
-	If apstrSelKigyoCd <> 0 Then
-		xSql = xSql & "        AND A.企業CD = " & apstrSelKigyoCd
-	End If
-	xSql = xSql & "        AND A.締年月日 = ("
+	xSql = xSql & "      WHERE A.締年月日 = ("
 	xSql = xSql & "              SELECT MAX(B.締年月日) FROM F_小口現金締F B WITH(NOLOCK)"
 	xSql = xSql & "               WHERE B.企業CD = A.企業CD AND B.店舗CD = A.店舗CD"
 	xSql = xSql & "                         )"
@@ -275,11 +267,7 @@ Dim xSql
 	xSql = xSql & "           ,A.店舗CD"
 	xSql = xSql & "           ,SUM(A.金額) AS 金額"
 	xSql = xSql & "       FROM F_小口現金入金F A WITH(NOLOCK)"
-	xSql = xSql & "      WHERE 1 = 1 "
-	If apstrSelKigyoCd <> 0 Then
-		xSql = xSql & "        AND A.企業CD = " & apstrSelKigyoCd
-	End If
-	xSql = xSql & "        AND A.年月日 > ("
+	xSql = xSql & "      WHERE A.年月日 > ("
 	xSql = xSql & "              SELECT ISNULL(MAX(B.締年月日),'0000/00/00') FROM F_小口現金締F B WITH(NOLOCK)"
 	xSql = xSql & "               WHERE B.企業CD = A.企業CD AND B.店舗CD = A.店舗CD"
 	xSql = xSql & "                         )"
@@ -294,11 +282,7 @@ Dim xSql
 	xSql = xSql & "           ,A.店舗CD"
 	xSql = xSql & "           ,SUM(A.金額) AS 金額"
 	xSql = xSql & "       FROM F_小口現金出金F A WITH(NOLOCK)"
-	xSql = xSql & "      WHERE 1 = 1 "
-	If apstrSelKigyoCd <> 0 Then
-		xSql = xSql & "        AND A.企業CD = " & apstrSelKigyoCd
-	End If
-	xSql = xSql & "        AND A.年月日 > ("
+	xSql = xSql & "      WHERE A.年月日 > ("
 	xSql = xSql & "              SELECT ISNULL(MAX(B.締年月日),'0000/00/00') FROM F_小口現金締F B WITH(NOLOCK)"
 	xSql = xSql & "               WHERE B.企業CD = A.企業CD AND B.店舗CD = A.店舗CD"
 	xSql = xSql & "                         )"
@@ -314,22 +298,14 @@ Dim xSql
 	xSql = xSql & "           ,店舗CD"
 	xSql = xSql & "           ,金額"
 	xSql = xSql & "       FROM F_小口現金入金F WITH(NOLOCK)"
-	xSql = xSql & "      WHERE 1 = 1 "
-	If apstrSelKigyoCd <> 0 Then
-		xSql = xSql & "        AND 企業CD = " & apstrSelKigyoCd
-	End If
-	xSql = xSql & "        AND 年月日 = '" & apstrNyukinbi & "'"
+	xSql = xSql & "      WHERE 年月日 = '" & apstrNyukinbi & "'"
 	xSql = xSql & "    ) 今回入金額TBL"
 	xSql = xSql & "    ON M_店舗.企業CD = 今回入金額TBL.企業CD"
 	xSql = xSql & "   AND M_店舗.店舗CD = 今回入金額TBL.店舗CD"
 	'企業名
 	xSql = xSql & " INNER JOIN M_企業 ON M_店舗.企業CD = M_企業.企業CD"
 	'検索条件
-	xSql = xSql & " WHERE 1 = 1 "
-	If apstrSelKigyoCd <> 0 Then
-		xSql = xSql & " AND M_店舗.企業CD = " & apstrSelKigyoCd
-	End If
-	xSql = xSql & "   AND NOT EXISTS "
+	xSql = xSql & " WHERE NOT EXISTS "
 	xSql = xSql & "	   (SELECT 店舗CD"
 	xSql = xSql & "	      FROM F_小口現金締F WITH(NOLOCK)"
 	xSql = xSql & "      WHERE M_店舗.企業CD = F_小口現金締F.企業CD "
@@ -488,9 +464,9 @@ Sub asMakeMeisaiHTML()
 <%				
 		xDataIdx = xDataIdx + 1
 		If xDataIdx = 1 Then
-			xCodeCsv = xCode
+			xCodeCsv = Right("00000000" & xKigyoCode,8) & Right("0000" & xCode,4)
 		Else
-			xCodeCsv = xCodeCsv & "," & xCode
+			xCodeCsv = xCodeCsv & "," & Right("00000000" & xKigyoCode,8) & Right("0000" & xCode,4)
 		End If
 	Loop
 %>
@@ -507,7 +483,6 @@ Sub asMakeMeisaiHTML()
 	<input type="hidden" id="idhidselMeisaiTenpoList" name="selMeisaiTenpoList"   value="<%= apstrSelTenpocsv %>">
 	<!-- ■更新処理用 -->
 	<input type="hidden" id="idhidNyukinbi"           name="hidNyukinbi"          value="<%= apstrNyukinbi %>">
-	<input type="hidden" id="idhidKigyoCd"            name="hidKigyoCd"           value="<%= apstrSelKigyoCd %>">
 	<input type="hidden" id="idhidTenpoCdCsv"         name="hidTenpoCdCsv"        value="<%= xCodeCsv %>">
 	<input type="hidden" id="idhidTenpoCnt"           name="hidTenpoCnt"          value="<%= xDataIdx %>">
 	<%
