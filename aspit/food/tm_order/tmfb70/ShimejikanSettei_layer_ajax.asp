@@ -516,7 +516,7 @@ Function afCreateNohinbiSQL()
     xSql = xSql & "      END "
     xSql = xSql & "  END AS [î[ïiì˙7] "
 
-    xSql = xSql & " FROM [M_äÈã∆]"
+    xSql = xSql & " FROM [M_äÈã∆] WITH(NOLOCK) "
 
     'ìXï‹ê›íË
     xSql = xSql & " LEFT JOIN"
