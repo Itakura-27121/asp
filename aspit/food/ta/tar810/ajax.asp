@@ -139,17 +139,20 @@ Response.Charset = "Shift_JIS"
 	'　売上基本マスタの存在チェック
 	'----------------------------------------------
 	select case cint(Request("processing"))
-	case P_CON_PHASE_HIKAKU_NIKKEI
-		If Not afGetBunsekiKingaku() Then
-			Call cfCloseDatabase
-			Response.End
-		End If
     case P_CON_PHASE_HIKAKU_JIKANTAI,P_CON_PHASE_HIKAKU_JIKAN
 		If Not afCheckUriageKihonMaster() Then
 			Call cfCloseDatabase
 			Response.End
 		End If
 	end select
+
+    '----------------------------------------------
+	'　売上基本マスタの分析金額取得
+	'----------------------------------------------
+	If Not afGetBunsekiKingaku() Then
+		Call cfCloseDatabase
+		Response.End
+	End If
 
 	Select Case Cint(Request("processing"))
 	Case P_CON_PHASE_HIKAKU_NIKKEI,P_CON_PHASE_HIKAKU_JIKANTAI,P_CON_PHASE_HIKAKU_JIKAN,P_CON_PHASE_HIKAKU_BUMON,P_CON_PHASE_HIKAKU_MENU
@@ -1823,7 +1826,8 @@ End Function
 '*  更新履歴　: Rev 23.1.13 V2A9-345 売上比較分析機能の表示内容改修（s-1136）by メーダーヴィ
 '************************************************************************
 Function afGetBunsekiKingaku
-	Dim xSql
+	afGetBunsekiKingaku = false
+    Dim xSql
 
 	xSql = ""
    	xSql = xSql & " SELECT 分析金額 FROM M_売上基本 WITH(NOLOCK)"
@@ -1836,6 +1840,7 @@ Function afGetBunsekiKingaku
             asErrorHTML(P_CON_ERR_DATABASE_ERROR)
 			Exit Function
 		Case SQL_DATA_NONE
+            afGetBunsekiKingaku = True
             'asErrorHTML(P_CON_ERR_URIAGE)
     		'存在しない場合は、既存の純売上(税込)とする
             apIntBunsekiKingaku = 2
