@@ -141,18 +141,16 @@ Sub asEditHTML()
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ﾒﾆｭｰｸﾞﾙｰﾌﾟ名称</font></td>
 			<td noWrap width="260px" height="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">&nbsp;<label><% = Request("hidGroupNm") %></label>
 			<input type="hidden" name="selGroupCd" value="<% = Request("selGroupCd") %>"></td></tr>
-		<tr>
-			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">販売チャネル</font></td>
-			<td noWrap width="260px" height="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">&nbsp;<label><% = Request("hidHanbaichNm") %></label>
-			<input type="hidden" name="hidHanbaichCd" value="<% = Request("hidHanbaichCd") %>"></td></tr>
-
 	<% if agblnBumonxDp = True then %> 
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">部門</font></td>
 			<td noWrap width="260px" height="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">&nbsp;<label><% = Request("hidBumonxNm") %></label>
 			<input type="hidden" name="selBumonxCd" value="<% = Request("selBumonxCd") %>"></td></tr>
 	<% end if %>
-
+		<tr>
+			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">販売チャネル</font></td>
+			<td noWrap width="260px" height="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">&nbsp;<label><% = Request("hidHanbaichNm") %></label>
+			<input type="hidden" name="hidHanbaichCd" value="<% = Request("hidHanbaichCd") %>"></td></tr>
 	</table>
 	<p>
 	<table align="center" border="0" cellPadding="0" cellSpacing="2" width="350px">

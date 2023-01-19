@@ -427,19 +427,6 @@ Dim apstrEnable
 %>
 						</select>
 						<input type="hidden" name="hidGroupNm"></td></tr>
-				<tr>  
-					<td width="110px" bgcolor="<% = MASTER_TABLE_TITLE %>">
-						<font color="white">販売チャネル</font></td>
-					<td noWrap width="260px" HEIGHT="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">
-						<select size="1" id="HanbaichList" name="selHanbaichCd" style="WIDTH:215px">
-<%
-					call csMakeList(agstrHanbaichData,0,1,agintHanbaichCd,true,agintHanbaichTotalData)
-%>
-						</select>
-                        <input type="hidden" name="hidHanbaichNm" value="<%= agintHanbaichNm %>">
-                        <input type="hidden" name="hidHanbaichCd" value="<%= agintHanbaichCd %>">
-						</td></tr>        
-
 				<% if agblnBumonxDp = True then %>
 				
 					<tr>  
@@ -453,7 +440,18 @@ Dim apstrEnable
 							</select>
 							<input type="hidden" name="hidBumonxNm" value="<% = agstrBumonxNm %>"></td></tr>
 				<% end if %>	
-
+				<tr>  
+					<td width="110px" bgcolor="<% = MASTER_TABLE_TITLE %>">
+						<font color="white">販売チャネル</font></td>
+					<td noWrap width="260px" HEIGHT="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">
+						<select size="1" id="Select1" name="selHanbaichCd" style="WIDTH:215px">
+<%
+					call csMakeList(agstrHanbaichData,0,1,agintHanbaichCd,true,agintHanbaichTotalData)
+%>
+						</select>
+                        <input type="hidden" name="hidHanbaichNm" value="<%= agintHanbaichNm %>">
+                        <input type="hidden" name="hidHanbaichCd" value="<%= agintHanbaichCd %>">
+						</td></tr>        
 				</table>
 			<p>
 				<table align="center" border="0" cellPadding="0" cellSpacing="2" width="370px" HEIGHT="26px">
@@ -602,6 +600,17 @@ Sub asShinkiHTML()
 						<select size="1" id="GroupList" name="selGroupCd" style="WIDTH:215px">
 						</select>
 						<input type="hidden" name="hidGroupNm"></td></tr>
+				<% if agblnBumonxDp = True then %>
+				<tr>  
+					<td width="110px" bgcolor="<% = MASTER_TABLE_TITLE %>">
+						<font color="white">部門</font></td>
+					<td noWrap width="260px" HEIGHT="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">
+						<select size="1" id="BumonxList" name="selBumonxCd" style="WIDTH:215px">
+					
+				<% call csMakeList(agstrBumonxData,0,1,agintBumonxCd,false,agintBumonxCnt) %>
+						</select>
+						<input type="hidden" name="hidBumonxNm" value="<%= agstrBumonxNm %>"></td></tr>
+				<% end if %>
                 <tr>
 					<td width="80px" bgcolor="<% = MASTER_TABLE_TITLE %>">
 						<font color="white">販売チャネル</font></td>
@@ -614,19 +623,6 @@ Sub asShinkiHTML()
                         <input type="hidden" name="hidHanbaichNm" value="<%= agintHanbaichNm %>">
                         <input type="hidden" name="hidHanbaichCd" value="<%= agintHanbaichCd %>">
                     </td></tr>
-
-				<% if agblnBumonxDp = True then %>
-				<tr>  
-					<td width="110px" bgcolor="<% = MASTER_TABLE_TITLE %>">
-						<font color="white">部門</font></td>
-					<td noWrap width="260px" HEIGHT="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">
-						<select size="1" id="BumonxList" name="selBumonxCd" style="WIDTH:215px">
-					
-				<% call csMakeList(agstrBumonxData,0,1,agintBumonxCd,false,agintBumonxCnt) %>
-						</select>
-						<input type="hidden" name="hidBumonxNm" value="<%= agstrBumonxNm %>"></td></tr>
-				<% end if %>
-				
 				</table>
 			<p>
 				<table align="center" border="0" cellPadding="0" cellSpacing="2" width="350px" HEIGHT="26px">
