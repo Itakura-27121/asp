@@ -139,17 +139,20 @@ Response.Charset = "Shift_JIS"
 	'　売上基本マスタの存在チェック
 	'----------------------------------------------
 	select case cint(Request("processing"))
-	case P_CON_PHASE_HIKAKU_NIKKEI
-		If Not afGetBunsekiKingaku() Then
-			Call cfCloseDatabase
-			Response.End
-		End If
     case P_CON_PHASE_HIKAKU_JIKANTAI,P_CON_PHASE_HIKAKU_JIKAN
 		If Not afCheckUriageKihonMaster() Then
 			Call cfCloseDatabase
 			Response.End
 		End If
 	end select
+
+    '----------------------------------------------
+	'　売上基本マスタの分析金額取得
+	'----------------------------------------------
+	If Not afGetBunsekiKingaku() Then
+		Call cfCloseDatabase
+		Response.End
+	End If
 
 	Select Case Cint(Request("processing"))
 	Case P_CON_PHASE_HIKAKU_NIKKEI,P_CON_PHASE_HIKAKU_JIKANTAI,P_CON_PHASE_HIKAKU_JIKAN,P_CON_PHASE_HIKAKU_BUMON,P_CON_PHASE_HIKAKU_MENU
