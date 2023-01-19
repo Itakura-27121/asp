@@ -641,7 +641,7 @@ Function afCreateNohinbiSQL()
     xSql = xSql & "         ELSE [TBL_納品日_企業].[納品日7] END "
     xSql = xSql & "     END AS [納品日7] "
 
-    xSql = xSql & " FROM [M_仕入先] "
+    xSql = xSql & " FROM [M_仕入先] WITH(NOLOCK)"
 
     '店舗設定
     xSql = xSql & " LEFT JOIN ( "
