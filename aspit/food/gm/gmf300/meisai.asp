@@ -2287,7 +2287,10 @@ on error resume next
 				CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 			end if
 			
-			if Not(afInsMenuBunrui) then exit sub
+			if Not(afInsMenuBunrui) then
+   		        objConn.RollbackTrans
+                exit sub
+			end if
 			
 			call asDisplayMsg(6)
 
@@ -2456,6 +2459,7 @@ on error resume next
 		
 	'M_ÒÆ­°•ª—Ş‘I‘ğ íœ
     If Not afDelMenuBunrui(0) Then
+        objConn.RollbackTrans
         Exit Sub
     End If
 	
@@ -2583,7 +2587,10 @@ on error resume next
 	end if
 	
 	'M_ÒÆ­°•ª—Ş‘I‘ğ “o˜^
-	If Not(afInsMenuBunrui) Then Exit Sub
+	If Not(afInsMenuBunrui) Then 
+        objConn.RollbackTrans
+        Exit Sub
+	end if
 	
 	Call asDisplayMsg(4)
 	objConn.CommitTrans
