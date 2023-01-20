@@ -244,8 +244,8 @@ on error resume next
 	objRS.close
 
 	'SQL文作成
-	xStr ="SELECT M_業態.業態CD, M_業態.業態名称, M_ﾒﾆｭｰ部門.ﾒﾆｭｰ部門CD, M_ﾒﾆｭｰ部門.ﾒﾆｭｰ部門名称,M_ﾒﾆｭｰ部門.ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,M_ﾒﾆｭｰ部門.販売チャネルCD"
-	xStr = xStr & " FROM M_ﾒﾆｭｰ部門,M_業態"
+	xStr ="SELECT M_業態.業態CD, M_業態.業態名称, M_ﾒﾆｭｰ部門.ﾒﾆｭｰ部門CD, M_ﾒﾆｭｰ部門.ﾒﾆｭｰ部門名称,M_ﾒﾆｭｰ部門.ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,ISNULL(M_ﾒﾆｭｰ部門.販売チャネルCD ,0) AS 販売チャネルCD"
+	xStr = xStr & " FROM VM_ﾒﾆｭｰ部門_項目追加 AS M_ﾒﾆｭｰ部門,M_業態"
 	xStr = xStr & " WHERE M_ﾒﾆｭｰ部門.業態CD = M_業態.業態CD AND M_ﾒﾆｭｰ部門.企業CD = M_業態.企業CD " 
 	xStr = xStr & " AND M_ﾒﾆｭｰ部門.企業CD = " & aglngKigyoCd & " AND M_ﾒﾆｭｰ部門.業態CD = " & agintGyotaiCd  & " AND M_ﾒﾆｭｰ部門.ﾒﾆｭｰ部門CD = " & agintBumonCd
 
@@ -427,19 +427,6 @@ Dim apstrEnable
 %>
 						</select>
 						<input type="hidden" name="hidGroupNm"></td></tr>
-				<tr>  
-					<td width="110px" bgcolor="<% = MASTER_TABLE_TITLE %>">
-						<font color="white">販売チャネル</font></td>
-					<td noWrap width="260px" HEIGHT="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">
-						<select size="1" id="HanbaichList" name="selHanbaichCd" style="WIDTH:215px">
-<%
-					call csMakeList(agstrHanbaichData,0,1,agintHanbaichCd,true,agintHanbaichTotalData)
-%>
-						</select>
-                        <input type="hidden" name="hidHanbaichNm" value="<%= agintHanbaichNm %>">
-                        <input type="hidden" name="hidHanbaichCd" value="<%= agintHanbaichCd %>">
-						</td></tr>        
-
 				<% if agblnBumonxDp = True then %>
 				
 					<tr>  
@@ -453,7 +440,18 @@ Dim apstrEnable
 							</select>
 							<input type="hidden" name="hidBumonxNm" value="<% = agstrBumonxNm %>"></td></tr>
 				<% end if %>	
-
+				<tr>  
+					<td width="110px" bgcolor="<% = MASTER_TABLE_TITLE %>">
+						<font color="white">販売チャネル</font></td>
+					<td noWrap width="260px" HEIGHT="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">
+						<select size="1" id="Select1" name="selHanbaichCd" style="WIDTH:215px">
+<%
+					call csMakeList(agstrHanbaichData,0,1,agintHanbaichCd,true,agintHanbaichTotalData)
+%>
+						</select>
+                        <input type="hidden" name="hidHanbaichNm" value="<%= agintHanbaichNm %>">
+                        <input type="hidden" name="hidHanbaichCd" value="<%= agintHanbaichCd %>">
+						</td></tr>        
 				</table>
 			<p>
 				<table align="center" border="0" cellPadding="0" cellSpacing="2" width="370px" HEIGHT="26px">
@@ -602,6 +600,17 @@ Sub asShinkiHTML()
 						<select size="1" id="GroupList" name="selGroupCd" style="WIDTH:215px">
 						</select>
 						<input type="hidden" name="hidGroupNm"></td></tr>
+				<% if agblnBumonxDp = True then %>
+				<tr>  
+					<td width="110px" bgcolor="<% = MASTER_TABLE_TITLE %>">
+						<font color="white">部門</font></td>
+					<td noWrap width="260px" HEIGHT="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">
+						<select size="1" id="BumonxList" name="selBumonxCd" style="WIDTH:215px">
+					
+				<% call csMakeList(agstrBumonxData,0,1,agintBumonxCd,false,agintBumonxCnt) %>
+						</select>
+						<input type="hidden" name="hidBumonxNm" value="<%= agstrBumonxNm %>"></td></tr>
+				<% end if %>
                 <tr>
 					<td width="80px" bgcolor="<% = MASTER_TABLE_TITLE %>">
 						<font color="white">販売チャネル</font></td>
@@ -614,19 +623,6 @@ Sub asShinkiHTML()
                         <input type="hidden" name="hidHanbaichNm" value="<%= agintHanbaichNm %>">
                         <input type="hidden" name="hidHanbaichCd" value="<%= agintHanbaichCd %>">
                     </td></tr>
-
-				<% if agblnBumonxDp = True then %>
-				<tr>  
-					<td width="110px" bgcolor="<% = MASTER_TABLE_TITLE %>">
-						<font color="white">部門</font></td>
-					<td noWrap width="260px" HEIGHT="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">
-						<select size="1" id="BumonxList" name="selBumonxCd" style="WIDTH:215px">
-					
-				<% call csMakeList(agstrBumonxData,0,1,agintBumonxCd,false,agintBumonxCnt) %>
-						</select>
-						<input type="hidden" name="hidBumonxNm" value="<%= agstrBumonxNm %>"></td></tr>
-				<% end if %>
-				
 				</table>
 			<p>
 				<table align="center" border="0" cellPadding="0" cellSpacing="2" width="350px" HEIGHT="26px">
@@ -690,7 +686,7 @@ on error resume next
 	end if
 
 	'SQL文作成
-	xStr ="SELECT ﾒﾆｭｰ部門名称,ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,販売チャネルCD,ﾕｰｻﾞID,更新日付 FROM M_ﾒﾆｭｰ部門"
+	xStr ="SELECT ﾒﾆｭｰ部門名称,ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,ISNULL(販売チャネルCD ,0) AS 販売チャネルCD,ﾕｰｻﾞID,更新日付 FROM VM_ﾒﾆｭｰ部門_項目追加 "
 	xStr = xStr & " WHERE 企業CD = " & aglngKigyoCd & " AND 業態CD = " & agintGyotaiCd  & " AND ﾒﾆｭｰ部門CD = " & agintBumonCd
 
 	objRS.Open xStr,objConn,3,3
@@ -713,11 +709,11 @@ on error resume next
 			'objRS.Update 
 			
 			objConn.BeginTrans	'トランザクション開始
-			
+
+			'M_ﾒﾆｭｰ部門
 			xStr = " UPDATE M_ﾒﾆｭｰ部門 SET" & _
 				   " ﾒﾆｭｰ部門名称 = '" & agstrBumonNm & "'" & _
 				   ",ﾒﾆｭｰｸﾞﾙｰﾌﾟCD = " & agintGroupCd & _
-				   ",販売チャネルCD = " & agintHanbaichCd & _
 				   ",ﾕｰｻﾞID = '" & Session("LogonID") & "'" & _
 				   ",更新日付 = '" & cfSetDatetime() & "'" & _
 				   " WHERE 企業CD = " & aglngKigyoCd & _
@@ -737,6 +733,60 @@ on error resume next
 				CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 			end if
 			
+			'M_ﾒﾆｭｰ部門_販売チャネル
+			xStr = " MERGE INTO M_ﾒﾆｭｰ部門_販売チャネル AS A " & _
+                   "    USING " & _
+                   "    (SELECT " & _
+                   "         " & aglngKigyoCd & " AS 企業CD " & _
+                   "        ," & agintGyotaiCd & " AS 業態CD " & _
+                   "        ," & agintBumonCd & " AS ﾒﾆｭｰ部門CD " & _
+                   "        ," & agintHanbaichCd & " AS 販売チャネルCD " & _
+                   "        ,'" & Session("LogonID") & "' AS ﾕｰｻﾞID "& _
+                   "        ,'" & cfSetDatetime() & "' AS 更新日付 " & _
+                   "    ) AS B " & _
+                   "    ON " & _
+                   "    ( " & _
+                   "       A.企業CD = B.企業CD " & _
+                   "       AND A.業態CD = B.業態CD " & _
+                   "       AND A.ﾒﾆｭｰ部門CD = B.ﾒﾆｭｰ部門CD " & _
+                   "    ) " & _
+                   "    WHEN MATCHED THEN " & _
+                   "        UPDATE SET " & _
+                   "             販売チャネルCD = B.販売チャネルCD " & _
+                   "            ,ﾕｰｻﾞID = B.ﾕｰｻﾞID " & _
+                   "            ,更新日付 = B.更新日付 " & _
+                   "    WHEN NOT MATCHED THEN " & _
+                   "        INSERT ( " & _
+                   "            企業CD " & _
+                   "            , 業態CD " & _
+                   "            , ﾒﾆｭｰ部門CD " & _
+                   "            , 販売チャネルCD " & _
+                   "            , ﾕｰｻﾞID " & _
+                   "            , 更新日付 " & _
+                   "        ) " & _
+                   "        VALUES " & _
+                   "        ( " & _
+                   "             B.企業CD " & _
+                   "            ,B.業態CD " & _
+                   "            ,B.ﾒﾆｭｰ部門CD " & _
+                   "            ,B.販売チャネルCD " & _
+                   "            ,B.ﾕｰｻﾞID " & _
+                   "            ,B.更新日付 " & _
+                   "        ); "
+			
+			'SQL実行
+			objConn.EXECUTE xStr,apintRecCont
+			
+			'ログの発行
+			if err<>0 then
+				call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf290")
+				call asDisplayMsg(99)
+				objConn.RollbackTrans 'ロールバック
+				exit sub
+			else
+				CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+			end if
+
 			if agblnBumonxDp =True then
 				xStr =" DELETE FROM M_部門別売上設定"
 				xStr = xStr & " WHERE M_部門別売上設定.企業CD = " & aglngKigyoCd
@@ -816,7 +866,7 @@ on error resume next
 	
 	objConn.BeginTrans	'トランザクション開始
 
-	'SQL文作成
+	'SQL文作成(M_ﾒﾆｭｰ部門)
 	xStr ="DELETE FROM M_ﾒﾆｭｰ部門 WHERE 企業CD = " & aglngKigyoCd & " AND 業態CD = " & agintGyotaiCd & " AND ﾒﾆｭｰ部門CD = " & agintBumonCd
 
 	'データ削除
@@ -832,6 +882,21 @@ on error resume next
 		CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 	end if
 	
+	'SQL文作成(M_ﾒﾆｭｰ部門_販売チャネル)
+	xStr ="DELETE FROM M_ﾒﾆｭｰ部門_販売チャネル WHERE 企業CD = " & aglngKigyoCd & " AND 業態CD = " & agintGyotaiCd & " AND ﾒﾆｭｰ部門CD = " & agintBumonCd
+
+	'データ削除
+	objConn.EXECUTE xStr,apintRecCont
+	
+	'ログの発行
+	if err<>0 then
+		call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf290")
+		call asDisplayMsg(99)
+		objConn.RollbackTrans 'ロールバック
+		exit sub
+	else
+		CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+	end if
 	
 	xStr =" DELETE FROM M_部門別売上設定"
 	xStr = xStr & " WHERE M_部門別売上設定.企業CD = " & aglngKigyoCd
@@ -924,7 +989,7 @@ on error resume next
 	
 	objRS.Close
 	
-	xStr ="SELECT 企業CD,業態CD,ﾒﾆｭｰ部門CD,ﾒﾆｭｰ部門名称,ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,販売チャネルCD,ﾕｰｻﾞID,更新日付 FROM M_ﾒﾆｭｰ部門"
+	xStr ="SELECT 企業CD,業態CD,ﾒﾆｭｰ部門CD,ﾒﾆｭｰ部門名称,ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,ISNULL(販売チャネルCD ,0) AS 販売チャネルCD,ﾕｰｻﾞID,更新日付 FROM VM_ﾒﾆｭｰ部門_項目追加 M_ﾒﾆｭｰ部門"
 
 	objRS.Open xStr,objConn,3,3
 	
@@ -948,10 +1013,11 @@ on error resume next
 		
 		objConn.BeginTrans	'トランザクション開始
 		
+		'SQL実行(M_ﾒﾆｭｰ部門)
 		xStr=" INSERT INTO M_ﾒﾆｭｰ部門 (企業CD,業態CD,ﾒﾆｭｰ部門CD,ﾒﾆｭｰ部門名称," & _
-			 " ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,販売チャネルCD,ﾕｰｻﾞID,更新日付) VALUES ( " & aglngKigyoCd & _
+			 " ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,ﾕｰｻﾞID,更新日付) VALUES ( " & aglngKigyoCd & _
 			 "," & agintGyotaiCd & "," & agintBumonCd & ",'" & agstrBumonNm & "'" & _
-			 ",'" & agintGroupCd & "'," & agintHanbaichCd & ",'" & Session("LogonID") & "'" & _
+			 ",'" & agintGroupCd & "','" & Session("LogonID") & "'" & _
 			 ",'" & cfSetDatetime() & "'" & ")"
 		
 		'SQL実行
@@ -967,6 +1033,25 @@ on error resume next
 			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 		end if
 		
+		'SQL実行(M_ﾒﾆｭｰ部門_販売チャネル)
+		xStr=" INSERT INTO M_ﾒﾆｭｰ部門_販売チャネル (企業CD,業態CD,ﾒﾆｭｰ部門CD," & _
+			 " 販売チャネルCD,ﾕｰｻﾞID,更新日付) VALUES ( " & aglngKigyoCd & _
+			 "," & agintGyotaiCd & "," & agintBumonCd & _
+			 "," & agintHanbaichCd & ",'" & Session("LogonID") & "'" & _
+			 ",'" & cfSetDatetime() & "'" & ")"
+		
+		'SQL実行
+		objConn.EXECUTE xStr,apintRecCont
+		
+		'ログの発行
+		if err<>0 then
+			call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf290")
+			call asDisplayMsg(99)
+			objConn.RollbackTrans 'ロールバック
+			exit sub
+		else
+			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+		end if
 		
 		if agblnBumonxDp = True then
 			xStr =" DELETE FROM M_部門別売上設定"
