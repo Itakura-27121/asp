@@ -10,6 +10,7 @@
 '*  更新履歴      : Rev 17.7.6 No.17_035  店舗メニューマスタ削除機能の本部利用可(s-693) by 藤本
 '*                : Rev 19.9.2   No.18_015 軽減税率対応⑥売上管理 by 廣瀬
 '*                : Rev 22.9.21  V2A9-402 メニューマスタ画面における削除エラーの改修 by 大隈 
+'*                : Rev 23.1.20  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 %>
 <%
@@ -576,6 +577,7 @@ Sub asEditHTML()
 '*  更新履歴　: 2013/07/16		　 原価・桁数変更対応 by 原田
 '*            : Rev 17.7.6   No.17_035  店舗メニューマスタ削除機能の本部利用可(s-693) by 藤本
 '*            ; Rev 19.9.2   No.18_015 軽減税率対応⑥売上管理 by 廣瀬
+'*            : Rev 23.1.20  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 
 	Dim agblnResultFlg      '検索結果フラグ
@@ -615,6 +617,14 @@ Sub asEditHTML()
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ﾒﾆｭｰ分類2</font></td>
 		<td  height="26px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="4">&nbsp;<label><% = apStrMenuBunruiNm2 %></label>
 			<input type="hidden" name="selBunruiList21" value="<% = apStrBunruiValue2 %>"></td></tr>
+	<tr>
+		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">販売チャネル</font></td>
+		<td noWrap height="26px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="4">&nbsp;<label><% = Request("hidHanbaichNm") %></label>
+            <input type="hidden" name="hidHanbaichCd" value="<% = Request("hidHanbaichCd") %>"></td></tr>
+	<tr>
+		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">包材代</font></td>
+		<td noWrap height="26px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="4">&nbsp;<label><% = Request("txtHouzaidai") %></label>
+            <input type="hidden" name="txtHouzaidai" value="<% = Request("txtHouzaidai") %>"></td></tr>
 	<tr>
 		<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">終了日</font></td>
 		<td noWrap HEIGHT="26px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="4">
@@ -732,7 +742,8 @@ Sub asEditHTML()
 	<table align="center" border="0" cellPadding="1" cellSpacing="1" width="350px">
 	<tr>
 		<td NOWRAP align="center">
-			<input type="button" value="<% = agstrButtonNm %>" style="HEIGHT: 25px; WIDTH: 110px" onclick="frmKoushin.hidPhase.value=<% = Request("hidPhase") %>;frmKoushin.submit();" id="button1" name="btnKakunin"  <% = xExecuteButtonDisable %></td>
+			<input type="button" value="<% = agstrButtonNm %>" style="HEIGHT: 25px; WIDTH: 110px" onclick="if(frmKoushin.hidHanbaichCd.value == 'NOSELECT'){frmKoushin.hidHanbaichCd.value=0;};
+                                                                                                              frmKoushin.hidPhase.value=<% = Request("hidPhase") %>;frmKoushin.submit();" id="button1" name="btnKakunin"  <% = xExecuteButtonDisable %></td>
 		<td NOWRAP align="center">
 			<input type="submit" value="戻る" style="HEIGHT: 25px; WIDTH: 110px" id="button2" name="subReturn"></td></tr>
 	</table>
@@ -844,6 +855,7 @@ Sub asDisplayMsg(apintMsgCd)
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/09/13 Ver 001 版数を001とする  by 山村
+'*            : Rev 23.1.20  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 Dim apstrMsg
 
@@ -890,6 +902,8 @@ Dim apstrMsg
 				<input type="hidden" name="txtGenkaOld" value="<% = Request("txtGenkaOld") %>">
 				<input type="hidden" name="txtGenkaRateOld" value="<% = Request("txtGenkaRateOld") %>">
 				<input type="hidden" name="selZeiKubnOld" value="<% = Request("selZeiKubnOld") %>">
+                <input type="hidden" name="hidHanbaichCd" value="<% = Request("hidHanbaichCd") %>">
+                <input type="hidden" name="txtHouzaidai" value="<% = Request("txtHouzaidai") %>">
 				
 				<input type="hidden" name="hidMenuNmNew" value="<% = Request("hidMenuNmNew") %>">
 				<input type="hidden" name="txtHachuReadNew" value="<% = Request("txtHachuReadNew") %>">
