@@ -7,6 +7,7 @@
 '*  更新履歴　　　: Rev 11.7.20 新規作成 by 神田
 '*                : Rev 15.8.26 内税消費税の減算を削除  by 樋野
 '*                : Rev 22.6.3   V2A9-386 売上日報入力の入力欄移動でEnterキーが使えない件（help-7873） by 松尾
+'*                : Rev 23.1.20 V2A9-428 NECﾓﾊﾞｲﾙの時間別売上ｴﾗｰの対応（s-1193）by メーダーヴィ
 '************************************************************************
 %>
 
@@ -105,6 +106,7 @@ Dim xTbletc()
 	
 	'⑥見出し用に日報情報を取得(A_日別売上F)
 	If Not afGetNippouData() Then Exit Function
+    'If Not afCheck30MinData() Then Exit Function
 
 
 	'⑦入力制御要否を取得
@@ -242,8 +244,14 @@ Dim xCnt
 	xSql = xSql & "  M_売上基本.企業CD"
 	xSql = xSql & " ,M_売上基本.ABCﾗﾝｸ_A"
 	xSql = xSql & " ,M_売上基本.ABCﾗﾝｸ_B"
-	xSql = xSql & " ,IsNull(M_売上業態基本.出力時間区分,M_売上基本.出力時間区分)"
-	xSql = xSql & " ,IsNull(M_売上業態基本.分析時間単位,M_売上基本.分析時間単位)"
+	xSql = xSql & " ,IsNull(M_売上業態基本.出力時間区分,M_売上基本.出力時間区分) AS 出力時間区分"
+	xSql = xSql & " ,CASE WHEN EXISTS ("
+	xSql = xSql & "                     SELECT * FROM A_日別時間売上F"    
+	xSql = xSql & "                     WHERE 分= 30"    
+	xSql = xSql & "                     AND 企業CD = " & aplngKigyoCd
+    xSql = xSql & "                     AND 店舗CD = " & aplngSelTenpo
+    xSql = xSql & "                     AND 売上日 = '" & apstrSelUriage & "'"
+    xSql = xSql & "                     ) THEN 1 ELSE IsNull(M_売上業態基本.分析時間単位,M_売上基本.分析時間単位) END AS 分析時間単位"
 	For xIdx = 0 To 47
 		xSql = xSql & " ,IsNull(M_売上業態基本.出力順" & xIdx & ",M_売上基本.出力順" & xIdx & ")"
 	Next
