@@ -20,6 +20,7 @@
 '*                : Rev 18.5.15  タイムアウトエラー改善(help-2489) by 末永
 '*                : Rev 19.9.2   No.18_015 軽減税率対応⑥売上管理 by 廣瀬
 '*                : Rev 22.9.21  V2A9-402 メニューマスタ画面における削除エラーの改修 by 大隈 
+'*                : Rev 23.1.20  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水   
 '************************************************************************
 %>
 
@@ -540,6 +541,7 @@ Sub asEditHTML()
 '*  更新履歴　: 2013/07/16 原価・桁数変更対応 by 原田
 '*  更新履歴  : Rev 17.7.6     No.17_035  店舗メニューマスタ削除機能の本部利用可(s-693) by 藤本
 '*            ; Rev 19.9.2   No.18_015 軽減税率対応⑥売上管理 by 廣瀬
+'*            : Rev 23.1.20  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水   
 '************************************************************************
 Dim xSelBunrui			'分類設定区分
 Dim xZeiRitsuKbnOld     '消費税率区分
@@ -611,6 +613,16 @@ Dim xExecuteButtonDisable  '削除ボタンの活性/非活性
 		<tr height="26px">
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">ﾒﾆｭｰ分類2</font></td>
 			<td noWrap bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2"><label><% = apstrBunrui2 %></label></td></tr>
+		<tr height="26px">
+			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">販売チャネル</font></td>
+			<td noWrap bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">&nbsp;<label><% = Request("hidHanbaichNm") %></label>
+                <input type="hidden" name="hidHanbaichCd" value="<% = Request("hidHanbaichCd") %>">
+			</td></tr>
+		<tr height="26px">
+			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">包材代</font></td>
+			<td noWrap bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">&nbsp;<label><% = formatnumber(Request("txtHouzaidai"),0,-1,0,-1) %></label>
+                <input type="hidden" name="txtHouzaidai" value="<% = Request("txtHouzaidai") %>">
+			</td></tr>
 		<tr HEIGHT="26px">
 			<td width="100px" bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">終了日</font></td>
 			<td noWrap bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
@@ -722,7 +734,8 @@ Dim xExecuteButtonDisable  '削除ボタンの活性/非活性
 	<p>
 	<table align="center" border="0" cellPadding="0" cellSpacing="2" width="350px">
 		<td NOWRAP align="center">
-			<input type="button" value="<% = agstrButtonNm %>" style="HEIGHT: 25px; WIDTH: 110px" onclick="frmKoushin.hidPhase.value=<% = Request("hidPhase") %>;frmKoushin.submit();" id="button1" name="btnKakunin" <% = xExecuteButtonDisable %>>
+			<input type="button" value="<% = agstrButtonNm %>" style="HEIGHT: 25px; WIDTH: 110px" onclick="if(frmKoushin.hidHanbaichCd.value == 'NOSELECT'){frmKoushin.hidHanbaichCd.value=0;};
+                                                                                                           frmKoushin.hidPhase.value=<% = Request("hidPhase") %>;frmKoushin.submit();" id="button1" name="btnKakunin" <% = xExecuteButtonDisable %>>
             <input type="hidden" name="selMenuBunrui1" value="<% = Request("selMenuBunrui1") %>">
             <input type="hidden" name="selMenuBunrui2" value="<% = Request("selMenuBunrui2") %>">
             <input type="hidden" name="selMenuGBunrui1" value="<% = Request("selMenuGBunrui1") %>">
@@ -757,6 +770,7 @@ function afTourokuChk()
 '*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
 '*  更新履歴　: 2001/07/13 Ver 002 項目追加による修正  by 山村
 '*  更新履歴　: 2012/04/18 Rev 12.04.18 ﾒﾆｭｰCD型・桁数変更対応 by tamura
+'*            : Rev 23.1.20 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水   
 '************************************************************************
 
 on error resume next
@@ -811,6 +825,8 @@ on error resume next
 					<input type="hidden" name="selABCKbnNew" value="<% = Request("selABCKbnNew") %>">
 					<input type="hidden" name="selZeiKbnNew" value="<% = Request("selZeiKbnNew") %>">
 					<input type="hidden" name="radZeiRitsuKbnNew" value="<% = Request("radZeiRitsuKbnNew") %>">
+                    <input type="hidden" name="hidHanbaichCd" value="<% = Request("hidHanbaichCd") %>">
+                    <input type="hidden" name="txtHouzaidai" value="<% = Request("txtHouzaidai") %>">
 					
 					<input type ="hidden" name="hidEndYear" value="<%=request("hidEndYear")%>">
 					<input type ="hidden" name="hidEndMonth" value="<%=request("hidEndMonth")%>">
