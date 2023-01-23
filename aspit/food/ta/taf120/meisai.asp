@@ -25,6 +25,7 @@ Dim xIdx
 Dim xIdx_2
 Dim xTime
 Dim xTbletc()
+Dim xMindata
 
 	afMeisaiMain = False
 
@@ -223,6 +224,49 @@ Dim xData()
 End Function
 %>
 
+
+<%
+Function afCheck30MinData()
+'************************************************************************
+'*  関数名　　　: Function afCheck30MinData()
+'*  機能概要　　: A_日別時間売上Fの分データチェック
+'*  引数　　　　: 無し
+'*  戻り値　　　: True:成功 / False:失敗
+'*  備考　　　　: 
+'*  更新履歴　　: Rev 20.1.23 新規作成 by メーダーヴィ
+'************************************************************************
+Dim xSql
+Dim xCnt
+Dim xData()
+
+	afCheck30MinData = False
+
+	xSql = ""
+	xSql = xSql & "SELECT Count(分) FROM A_日別時間売上F"
+	xSql = xSql & "  WHERE 分= 30"
+    xSql = xSql & "  AND 企業CD = " & aplngKigyoCd
+    xSql = xSql & "  AND 店舗CD = " & aplngSelTenpo
+	xSql = xSql & "  AND 売上日 = '" & apstrSelUriage & "'"
+
+	Select Case cfMkArraySearchData(xSql, xCnt, xData, false)
+		Case SQL_NG
+		'ｴﾗｰ
+			Call csOutputLogTxt(err.number, "afCheck30MinData(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
+			apintErrCd = 99
+			Exit Function
+		Case SQL_DATA_NONE
+			apintErrCd = 99
+			Exit Function
+       ' Case SQL_SUCCESS
+		'	 xMindata = xData(0,0)
+    End Select
+
+	afCheck30MinData = True
+
+End Function
+%>
+
+
 <%
 Function afGetUriageKihon
 '************************************************************************
@@ -244,14 +288,14 @@ Dim xCnt
 	xSql = xSql & "  M_売上基本.企業CD"
 	xSql = xSql & " ,M_売上基本.ABCﾗﾝｸ_A"
 	xSql = xSql & " ,M_売上基本.ABCﾗﾝｸ_B"
-	xSql = xSql & " ,IsNull(M_売上業態基本.出力時間区分,M_売上基本.出力時間区分) AS 出力時間区分"
+	xSql = xSql & " ,IsNull(M_売上業態基本.出力時間区分,M_売上基本.出力時間区分)"
 	xSql = xSql & " ,CASE WHEN EXISTS ("
 	xSql = xSql & "                     SELECT * FROM A_日別時間売上F"    
 	xSql = xSql & "                     WHERE 分= 30"    
 	xSql = xSql & "                     AND 企業CD = " & aplngKigyoCd
     xSql = xSql & "                     AND 店舗CD = " & aplngSelTenpo
     xSql = xSql & "                     AND 売上日 = '" & apstrSelUriage & "'"
-    xSql = xSql & "                     ) THEN 1 ELSE IsNull(M_売上業態基本.分析時間単位,M_売上基本.分析時間単位) END AS 分析時間単位"
+    xSql = xSql & "                     ) THEN 1 ELSE IsNull(M_売上業態基本.分析時間単位,M_売上基本.分析時間単位) END"
 	For xIdx = 0 To 47
 		xSql = xSql & " ,IsNull(M_売上業態基本.出力順" & xIdx & ",M_売上基本.出力順" & xIdx & ")"
 	Next
