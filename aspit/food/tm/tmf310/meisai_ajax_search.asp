@@ -2980,7 +2980,13 @@ Dim xWhere
 	xSql = xSql & " GROUP BY M_‹Æ‘Ô.Šé‹ÆCD,M_‹Æ‘Ô.‹Æ‘ÔCD,M_‹Æ‘Ô.‹Æ‘Ô–¼Ì "
 	xSql = xSql & " ) M_‹Æ‘Ô "
 	
-	xSql = xSql & " LEFT JOIN M_ÒÆ­° as ÒÆ­°Ï½À "
+	xSql = xSql & " LEFT JOIN "
+	xSql = xSql & " (SELECT Šé‹ÆCD,‹Æ‘ÔCD,ÒÆ­°CD, "
+	xSql = xSql & "  CASE WHEN ? >= V—\–ñ“ú THEN VÒÆ­°•”–åCD ELSE ÒÆ­°•”–åCD END AS ÒÆ­°•”–åCD, "
+    Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'‘ÎÛ“ú
+	xSql = xSql & "  —\–ñ“ú,I—¹“ú"
+    xSql = xSql & " FROM M_ÒÆ­° "
+	xSql = xSql & " )as ÒÆ­°Ï½À "
 	xSql = xSql & " ON M_‹Æ‘Ô.Šé‹ÆCD=ÒÆ­°Ï½À.Šé‹ÆCD "
 	xSql = xSql & " AND M_‹Æ‘Ô.‹Æ‘ÔCD=ÒÆ­°Ï½À.‹Æ‘ÔCD "
 	xSql = xSql & afMeisaiSyokuzaiSqlWhere2(xParameterList,P_CON_GYOTAIMENU,"ÒÆ­°Ï½À",1)
