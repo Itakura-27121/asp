@@ -242,11 +242,11 @@ Dim xData()
 	afCheck30MinData = False
 
 	xSql = ""
-	xSql = xSql & "SELECT Count(分) FROM A_日別時間売上F"
-	xSql = xSql & "  WHERE 分= 30"
-    xSql = xSql & "  AND 企業CD = " & aplngKigyoCd
+	xSql = xSql & "SELECT TOP 1 * FROM A_日別時間売上F"
+    xSql = xSql & "  WHERE 企業CD = " & aplngKigyoCd
     xSql = xSql & "  AND 店舗CD = " & aplngSelTenpo
 	xSql = xSql & "  AND 売上日 = '" & apstrSelUriage & "'"
+	xSql = xSql & "  AND 分= 30"
 
 	Select Case cfMkArraySearchData(xSql, xCnt, xData, false)
 		Case SQL_NG
@@ -255,10 +255,7 @@ Dim xData()
 			apintErrCd = 99
 			Exit Function
 		Case SQL_DATA_NONE
-			apintErrCd = 99
 			Exit Function
-       ' Case SQL_SUCCESS
-		'	 xMindata = xData(0,0)
     End Select
 
 	afCheck30MinData = True
@@ -280,25 +277,45 @@ Function afGetUriageKihon
 Dim xSql
 Dim xIdx
 Dim xCnt
+Dim xExists30MinData
 
 	afGetUriageKihon = False
-
+	
+	'30分毎の実績データ存在チェック
+	xExists30MinData = afCheck30MinData()
+	'エラーの場合は処理終了
+	If xExists30MinData = False And apintErrCd = 99 Then Exit Function
+	
 	xSql = ""
 	xSql = xSql & " SELECT"
 	xSql = xSql & "  M_売上基本.企業CD"
 	xSql = xSql & " ,M_売上基本.ABCﾗﾝｸ_A"
 	xSql = xSql & " ,M_売上基本.ABCﾗﾝｸ_B"
 	xSql = xSql & " ,IsNull(M_売上業態基本.出力時間区分,M_売上基本.出力時間区分)"
-	xSql = xSql & " ,CASE WHEN EXISTS ("
-	xSql = xSql & "                     SELECT * FROM A_日別時間売上F"    
-	xSql = xSql & "                     WHERE 分= 30"    
-	xSql = xSql & "                     AND 企業CD = " & aplngKigyoCd
-    xSql = xSql & "                     AND 店舗CD = " & aplngSelTenpo
-    xSql = xSql & "                     AND 売上日 = '" & apstrSelUriage & "'"
-    xSql = xSql & "                     ) THEN 1 ELSE IsNull(M_売上業態基本.分析時間単位,M_売上基本.分析時間単位) END"
-	For xIdx = 0 To 47
-		xSql = xSql & " ,IsNull(M_売上業態基本.出力順" & xIdx & ",M_売上基本.出力順" & xIdx & ")"
-	Next
+	If xExists30MinData = True Then
+		'30分毎の実績データが存在する場合、分析単位は固定で時分単位
+		xSql = xSql & " ,1"
+		For xIdx = 0 To 47
+			xSql = xSql & " , CASE WHEN IsNull(M_売上業態基本.出力時間区分,M_売上基本.出力時間区分) = 1 "
+			'                      マスタ設定が時分単位であれば、そのままでＯＫ
+			xSql = xSql & "        THEN IsNull(M_売上業態基本.出力順" & xIdx & ",M_売上基本.出力順" & xIdx & ")"
+			'                      マスタ設定が時間単位であれば、出力順を時分単位の場合の設定に無理やり変換
+			If xIdx Mod 2 = 0 Then
+				'00分の場合、出力順×２－１
+				xSql = xSql & "        ELSE (IsNull(M_売上業態基本.出力順" & xIdx & ",M_売上基本.出力順" & xIdx & ") * 2) - 1"
+			Else
+				'30分の場合、一つ前の出力順×２
+				xSql = xSql & "        ELSE (IsNull(M_売上業態基本.出力順" & xIdx-1 & ",M_売上基本.出力順" & xIdx-1 & ") * 2)"
+			End If
+			xSql = xSql & "    END "
+		Next
+	Else
+		'上記以外の場合、マスタ設定を取得
+		xSql = xSql & " ,IsNull(M_売上業態基本.分析時間単位,M_売上基本.分析時間単位)"
+		For xIdx = 0 To 47
+			xSql = xSql & " ,IsNull(M_売上業態基本.出力順" & xIdx & ",M_売上基本.出力順" & xIdx & ")"
+		Next
+	End If
 	xSql = xSql & "   FROM M_売上基本"
 	xSql = xSql & "   LEFT JOIN ("
 	xSql = xSql & "              SELECT M_売上業態基本.* "
