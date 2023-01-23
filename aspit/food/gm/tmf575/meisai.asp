@@ -6,6 +6,8 @@
 '************************************************************************	
 %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
+<!--#INCLUDE FILE="../../common/putlog.asp"-->
+<!--#INCLUDE FILE="../common/getChannel.asp"-->
 <%
 '************************************************************************
 '*  ファイル名　  : meisai.asp
@@ -17,6 +19,7 @@
 '*                : 2012/05/10 Rev 12.5.10 ﾒﾆｭｰCD型・桁数変更対応 by tamura
 '*                : Rev 17.7.6   No.17_035  店舗メニューマスタ削除機能の本部利用可(s-693) by 豊永
 '*                : Rev 19.10.10 No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 廣瀬
+'*                : Rev 23.1.20  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 Const NAME_MAXLENGTH = "50"
 
@@ -30,6 +33,8 @@ Const NAME_MAXLENGTH = "50"
 	Dim agintBumonCnt		'検索データ総数
 	Dim agblnResultFlg		'検索結果
 	Dim aglngKigyoCd		'企業コード
+	Dim agstrHanbaichData()	        '検索結果データ(販売チャネル)
+	Dim agintHanbaichTotalData		'検索データ総数(販売チャネル)
 
 	'ﾌｨｰﾙﾄﾞ用変数
 	Dim aglngTenpoCd			'店舗CD
@@ -65,6 +70,9 @@ Const NAME_MAXLENGTH = "50"
 	Dim apstrMenuBunruiArray2()	'選択用配列
 	Dim apstrMenuBunruiArrayCnt1'検索データ総数
 	Dim apstrMenuBunruiArrayCnt2'検索データ総数
+	Dim agintHanbaichCd	    '販売チャネルCD
+    Dim agintHanbaichNm         '販売チャネル名称
+    Dim agintHouzaidai          '包材代
 	
 	Dim agstrEndYear
 	Dim agstrEndMonth
@@ -125,6 +133,10 @@ sub asMain()
 	agintZeiKubn = Request("selZeiKubnOld")			'消費税区分
     agintZeiRitsuKbn = Request("radZeiRitsuKbnOld") '消費税率区分
 	apintBunruiSetteiKbnCd = Request("radKeyKubn")	'分類設定区分
+	agintHanbaichCd = Request("hidHanbaichCd")	    '販売チャネルCD
+    agintHanbaichNm = Request("agintHanbaichNm")	'販売チャネル名称
+    agintHouzaidai = Request("txtHouzaidai")	    '包材代
+	if agintHouzaidai = "" then agintHouzaidai = 0
 	
 	if apintBunruiSetteiKbnCd = "1" Then
 		apStrMenuBunruiCd1 = Request("selBunruiList11")	'ﾒﾆｭｰ分類1
@@ -290,6 +302,7 @@ Sub asHTML_HEADDER()
 '*  更新履歴　: 2001/02/28 Ver 001 版数を001とする  by 山村
 '*  更新履歴　: 2001/07/13 Ver 002 項目追加による修正  by 山村
 '*            : 2012/05/10 Rev 12.5.10 ﾒﾆｭｰCD型・桁数変更対応 by tamura
+'*            : Rev 23.1.20  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 
 dim xIdx
@@ -542,6 +555,13 @@ dim xIdx
 					document.frmKakunin.txtGenkaRateNew.focus();
 					return false;}	
 		}
+	    //包材代数値・桁数チェック
+		if (csFuncIsCode(document.frmKakunin.txtHouzaidai,0)==false){return false};
+		if (Number(document.frmKakunin.txtHouzaidai.value)>99999999 || Number(document.frmKakunin.txtHouzaidai.value)<0){
+		    alert("包材代は0～99999999の範囲内で入力してください");
+		    document.frmKakunin.txtHouzaidai.focus();
+		    return false;
+		}
 		return true;
 	}
 	
@@ -555,7 +575,8 @@ dim xIdx
 		<% csToHankaku "document.frmKakunin.txtHachuReadNew" %>
 		<% csToHankaku "document.frmKakunin.txtBaikaNew" %>
 		<% csToHankaku "document.frmKakunin.txtGenkaRateNew" %>
-	}
+        <% csToHankaku "document.frmKakunin.txtHouzaidai" %>
+    }
 	
 	//新規登録＆複写登録データチェック
 	function ChkShinki()
@@ -812,7 +833,20 @@ dim xIdx
 		document.frmKakunin.btnKakunin2.disabled=true;
 		}
 	}		
-		
+	
+	function afSpaceChk(txtBox)
+	{
+	    var xValue=txtBox.value;
+	    //半角全角スペースを削除
+	    while(xValue.search("[ 　]")!=-1){
+	        xValue=xValue.replace(" ", "").replace("　", "");
+	    }
+	    txtBox.value = xValue;
+	    
+	    //空の場合、0を返す
+	    if(xValue == ''){txtBox.value=0;}
+	}
+
 	//-->
 	</script>
 <%
@@ -833,6 +867,7 @@ Sub asGetMeisai()
 '*            : 2012/05/10 Rev 12.5.10 ﾒﾆｭｰCD型・桁数変更対応 by tamura
 '*            : Rev 17.7.6 No.17_035  店舗メニューマスタ削除機能の本部利用可(s-693) by 豊永
 '*            : Rev 19.10.10 No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 廣瀬
+'*            : Rev 23.1.20  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 Dim xTemp
 on error resume next
@@ -861,7 +896,7 @@ on error resume next
 	'SQL文作成
 	xStr ="SELECT M_店舗.店舗CD, M_店舗.店舗名称,ﾒﾆｭｰCD," 
 	xStr = xStr & "ﾒﾆｭｰ名称,ﾒﾆｭｰ部門CD,売価,原価,原価率,発注ﾘｰﾄﾞﾀｲﾑ,消費税区分,消費税率区分,"
-	xStr = xStr & "終了日,予約日,新予約日,"
+	xStr = xStr & "終了日,予約日,新予約日,ISNULL(M_店舗ﾒﾆｭｰ.販売チャネルCD ,0) AS 販売チャネルCD,ISNULL(M_店舗ﾒﾆｭｰ.包材代, 0) AS 包材代,"
 	xStr = xStr & "新ﾒﾆｭｰ名称,"
 	xStr = xStr & "CASE WHEN 新ﾒﾆｭｰ部門CD IS NULL THEN 9999999999 ELSE 新ﾒﾆｭｰ部門CD END as 新ﾒﾆｭｰ部門CD,"
 	xStr = xStr & "CASE WHEN 新売価 IS NULL THEN 9999999999 ELSE 新売価 END as 新売価,"
@@ -873,7 +908,7 @@ on error resume next
 	xStr = xStr & "CASE WHEN 新予約日 = '9999/99/99' THEN 9999999999 ELSE 新発注ﾘｰﾄﾞﾀｲﾑ END as 新発注ﾘｰﾄﾞﾀｲﾑ, "
 	xStr = xStr & "isnull(新消費税区分,1) as 新消費税区分, "	
 	xStr = xStr & "isnull(新消費税率区分,1) as 新消費税率区分 "	
-	xStr = xStr & "FROM M_店舗ﾒﾆｭｰ,M_店舗 "
+	xStr = xStr & "FROM VM_店舗ﾒﾆｭｰ_項目追加 AS M_店舗ﾒﾆｭｰ,M_店舗 "
 	xStr = xStr & "WHERE M_店舗ﾒﾆｭｰ.店舗CD = M_店舗.店舗CD AND M_店舗ﾒﾆｭｰ.企業CD = M_店舗.企業CD " 
 	xStr = xStr & "AND M_店舗ﾒﾆｭｰ.企業CD = " & aglngKigyoCd & " AND M_店舗ﾒﾆｭｰ.店舗CD = " & aglngTenpoCd  & " AND M_店舗ﾒﾆｭｰ.ﾒﾆｭｰCD = '" & agintMenuCd & "'"
 
@@ -902,6 +937,8 @@ on error resume next
 			agintHachuReadTime = objRS("発注ﾘｰﾄﾞﾀｲﾑ")'発注ﾘｰﾄﾞﾀｲﾑ
 			agintZeiKubn = objRS("消費税区分")		'消費税区分
 			agintZeiRitsuKbn = objRS("消費税率区分")	'消費税率区分
+			agintHanbaichCd = objRS("販売チャネルCD")
+            agintHouzaidai = objRS("包材代")	
 			
 			agstrMenuNmNew = objRS("新ﾒﾆｭｰ名称")
 			agintBumonCdNew = objRS("新ﾒﾆｭｰ部門CD")
@@ -988,6 +1025,7 @@ Sub asMeisaiHTML()
 '*　　　　　　: 2001/02/28 Ver 002 複写登録ﾎﾞﾀﾝ追加 by 山村
 '*　　　　　　: 2002/01/11 Rev 1.1.1 店舗メニュー部門が存在しないときのバグ修正
 '*            : Rev 17.7.6 No.17_035  店舗メニューマスタ削除機能の本部利用可(s-693) by 豊永
+'*            : Rev 23.1.20  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 	
 	agstrDisable = ""
@@ -1016,6 +1054,11 @@ Sub asMeisaiHTML()
 		call asDisplayMsg(9904)
 		exit sub
 	end select
+
+    'M_販売チャネル　データ取得
+    if cfGetHanbaichData(aglngKigyoCd,agintHanbaichTotalData,agstrHanbaichData) = false then
+    exit sub
+    end if
 
 	'HTML作成
 	call asHTML_HEADDER
@@ -1046,16 +1089,25 @@ Sub asMeisaiHTML()
 			<table align="center" border="0" cellPadding="1" cellSpacing="1" width="370px" HEIGHT="26px">
 				<td align="center">
 					<input type="button" value="更新" name="btnKoushin" style="HEIGHT: 25px; WIDTH: 110px"  
-					id="button1" name="btnKoushin" onclick="afUpdateFunction();frmKakunin.hidPhase.value=9;afSendNm();if (ChkKakunin()){frmKakunin.submit();}"></td>
+					id="button1" name="btnKoushin" onclick="afUpdateFunction();frmKakunin.hidPhase.value=9;
+                                                            frmKakunin.hidHanbaichCd.value=frmKakunin.selHanbaichCd.value;
+                                                            frmKakunin.hidHanbaichNm.value=frmKakunin.selHanbaichCd[frmKakunin.selHanbaichCd.selectedIndex].text;
+                                                            afSendNm();if (ChkKakunin()){frmKakunin.submit();}"></td>
 				<td align="center">
 					<input type="button" value="入力リセット" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="resReset" onclick="reset();setImage();"></td>
 				<td align="center">
 					<input type="button" value="削除" style="HEIGHT: 25px; WIDTH: 110px" 
-					onclick="frmKakunin.hidPhase.value=7;afSendNm();frmKakunin.submit();" 
+					onclick="frmKakunin.hidPhase.value=7;
+                             frmKakunin.hidHanbaichCd.value=frmKakunin.selHanbaichCd.value;
+                             frmKakunin.hidHanbaichNm.value=frmKakunin.selHanbaichCd[frmKakunin.selHanbaichCd.selectedIndex].text;
+                             afSendNm();frmKakunin.submit();" 
 					id="button2" name="btnDelete" ></td>
 				<td align="center">
 					<input type="button" value="複写登録" style="HEIGHT: 25px; WIDTH: 110px" 
-					onclick="afUpdateFunction();frmKakunin.action='meisai.asp';frmKakunin.hidPhase.value=4;frmKakunin.submit();" id="button2" name="btnCopyAdd"></td></tr>
+					onclick="afUpdateFunction();
+                             frmKakunin.hidHanbaichCd.value=frmKakunin.selHanbaichCd.value;
+                             frmKakunin.hidHanbaichNm.value=frmKakunin.selHanbaichCd[frmKakunin.selHanbaichCd.selectedIndex].text;
+                             frmKakunin.action='meisai.asp';frmKakunin.hidPhase.value=4;frmKakunin.submit();" id="button2" name="btnCopyAdd"></td></tr>
 			</table>
 		</form>
 		<form action="command.asp" method="post" name="frmCommand" target="fraCommand" onsubmit="return false">
@@ -1092,6 +1144,7 @@ Sub asShinkiHTML()
 '*  備考　　　:
 '*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
 '*            : 2012/05/10 Rev 12.5.10 ﾒﾆｭｰCD型・桁数変更対応 by tamura
+'*            : Rev 23.1.20  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 'HTML作成
 
@@ -1152,6 +1205,12 @@ Sub asShinkiHTML()
 		exit sub
 	end select
 	
+    'M_販売チャネル　データ取得
+    if cfGetHanbaichData(aglngKigyoCd,agintHanbaichTotalData,agstrHanbaichData) = false then
+    exit sub
+    end if
+
+	'HTML作成
 	call asHTML_HEADDER
 	
 	cgstrSecondValueNm	= "valMenuBumon"							'ﾒﾆｭｰ部門リストボックスVALUE JAVA格納配列名
@@ -1200,7 +1259,9 @@ Sub asShinkiHTML()
 					<td NOWRAP align="center">
 						<input type="button" value="登録" style="HEIGHT: 25px; WIDTH: 110px" 
 						onclick="frmKakunin.hidPhase.value=8;
-								 frmKakunin.hidTenpoNm.value=frmKakunin.selTenpoCd[frmKakunin.selTenpoCd.selectedIndex].text;
+                                 frmKakunin.hidHanbaichCd.value=frmKakunin.selHanbaichCd.value;
+                                 frmKakunin.hidHanbaichNm.value=frmKakunin.selHanbaichCd[frmKakunin.selHanbaichCd.selectedIndex].text;
+                                 frmKakunin.hidTenpoNm.value=frmKakunin.selTenpoCd[frmKakunin.selTenpoCd.selectedIndex].text;
 							     afSendNm();if (ChkShinki()){frmKakunin.submit();}" id="button1" name="btnTouroku"></td>
 					<td NOWRAP align="center">
 						<input type="button" value="入力リセット" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="reset1" 
@@ -1247,6 +1308,7 @@ Sub asCommonHTML()
 '*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
 '*  更新履歴　: 2001/07/13 Ver 002 項目追加による修正  by 山村
 '*            : Rev 19.10.10 No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 廣瀬
+'*            : Rev 23.1.20  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 Dim apintIdx2
 Dim xIndex
@@ -1332,6 +1394,29 @@ Dim xZeiRitsuKbnNewChecked(1)
 <%	
 	call csMultiList(apstrMenuBunruiArray2, 0, 1, apStrMenuBunruiCd2_Common, "共通に準ずる", apstrMenuBunruiArrayCnt2)
 %>				</select>
+			</td>
+		</tr>
+		<tr>
+			<td bgcolor="<% = MASTER_TABLE_TITLE %>">
+				<font color="white">販売チャネル</font>
+			</td>
+			<td colspan = "2" noWrap HEIGHT="20px" bgcolor="<% = MASTER_TABLE_FIELD %>">
+				<select size="1" id="HanbaichList" name="selHanbaichCd" style="WIDTH:215px">
+<%
+	            call csMakeList(agstrHanbaichData,0,1,agintHanbaichCd,true,agintHanbaichTotalData)
+%>				
+				</select>
+                <input type="hidden" name="hidHanbaichNm" value="<%= agintHanbaichNm %>">
+                <input type="hidden" name="hidHanbaichCd" value="<%= agintHanbaichCd %>">
+			</td>
+		</tr>
+		<tr>
+			<td bgcolor="<% = MASTER_TABLE_TITLE %>">
+				<font color="white">包材代</font>
+			</td>
+			<td colspan = "2" noWrap HEIGHT="20px" bgcolor="<% = MASTER_TABLE_FIELD %>">
+                <input name="txtHouzaidai" value="<% = agintHouzaidai %>" style="HEIGHT: 22px; WIDTH: 80px;text-align:right" maxlength="8" onblur="afToHankaku();
+                                                                                                                                                   afSpaceChk(frmKakunin.txtHouzaidai);">
 			</td>
 		</tr>
 		<tr>
@@ -1616,6 +1701,7 @@ Sub asTourokuHTML()
 '*  更新履歴　: 2001/07/13 Ver 002 項目追加による修正  by 山村
 '*            : 2012/05/10 Rev 12.5.10 ﾒﾆｭｰCD型・桁数変更対応 by tamura
 '*            : Rev 19.10.10 No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 廣瀬
+'*            : Rev 23.1.20  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 Dim xTemp
 Dim Gyotai 
@@ -1697,6 +1783,73 @@ on error resume next
 		CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 	end if
 
+    'SQL文作成(M_店舗ﾒﾆｭｰ_販売チャネル)
+			xStr = " MERGE INTO M_店舗ﾒﾆｭｰ_販売チャネル AS A " & _
+                   "    USING " & _
+                   "    (SELECT " & _
+                   "         " & aglngKigyoCd & " AS 企業CD " & _
+                   "        ," & apGyotaiCd & " AS 業態CD " & _
+                   "        ," & aglngTenpoCd & " AS 店舗CD " & _
+                   "        ," & clng(right(agintBumonCd,4)) & " AS ﾒﾆｭｰ部門CD " & _
+                   "        ,'" & agintMenuCd & "' AS ﾒﾆｭｰCD " & _
+                   "        ," & agintHanbaichCd & " AS 販売チャネルCD " & _
+                   "        ," & agintHouzaidai & " AS 包材代 "  & _
+                   "        ,'" & Session("LogonID") & "' AS ﾕｰｻﾞID "& _
+                   "        ,'" & cfSetDatetime() & "' AS 更新日付 " & _
+                   "    ) AS B " & _
+                   "    ON " & _
+                   "    ( " & _
+                   "       A.企業CD = B.企業CD " & _
+                   "       AND A.業態CD = B.業態CD " & _
+                   "       AND A.店舗CD = B.店舗CD " & _
+                   "       AND A.ﾒﾆｭｰ部門CD = B.ﾒﾆｭｰ部門CD " & _
+                   "       AND A.ﾒﾆｭｰCD = B.ﾒﾆｭｰCD " & _
+                   "    ) " & _
+                   "    WHEN MATCHED THEN " & _
+                   "        UPDATE SET " & _
+                   "             販売チャネルCD = B.販売チャネルCD " & _
+                   "            ,包材代 = B.包材代 " & _
+                   "            ,ﾕｰｻﾞID = B.ﾕｰｻﾞID " & _
+                   "            ,更新日付 = B.更新日付 " & _
+                   "    WHEN NOT MATCHED THEN " & _
+                   "        INSERT ( " & _
+                   "            企業CD " & _
+                   "            , 業態CD " & _
+                   "            , 店舗CD " & _
+                   "            , ﾒﾆｭｰ部門CD " & _
+                   "            , ﾒﾆｭｰCD " & _
+                   "            , 販売チャネルCD " & _
+                   "            , 包材代 " & _
+                   "            , ﾕｰｻﾞID " & _
+                   "            , 更新日付 " & _
+                   "        ) " & _
+                   "        VALUES " & _
+                   "        ( " & _
+                   "             B.企業CD " & _
+                   "            ,B.業態CD " & _
+                   "            ,B.店舗CD " & _
+                   "            ,B.ﾒﾆｭｰ部門CD " & _
+                   "            ,B.ﾒﾆｭｰCD " & _
+                   "            ,B.販売チャネルCD " & _
+                   "            ,B.包材代 " & _
+                   "            ,B.ﾕｰｻﾞID " & _
+                   "            ,B.更新日付 " & _
+                   "        ); "
+
+	'SQL実行
+	objConn.EXECUTE xStr,apintRecCont
+    
+    if err<>0 then
+	'ﾒｯｾｰｼﾞ表示
+		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+		objConn.RollbackTrans
+		asHTMLComment(xStr)
+		call asDisplayMsg(9928)
+		Exit Sub
+	else
+		CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+	end if
+
 	Call AsKosin_MenuBunruiSentakuM(Gyotai)
 	
 	objConn.CommitTrans
@@ -1718,6 +1871,7 @@ Sub asKoushinHTML()
 '*  更新履歴　: 2001/07/13 Ver 002 項目追加による修正  by 山村
 '*            : 2012/05/10 Rev 12.5.10 ﾒﾆｭｰCD型・桁数変更対応 by tamura
 '*            : Rev 19.10.10 No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 廣瀬
+'*            : Rev 23.1.20  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 Dim xTemp
 
@@ -1793,6 +1947,73 @@ on error resume next
 			else
 				CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 			end if
+
+            'SQL文(M_店舗ﾒﾆｭｰ_販売チャネル)
+			xStr = " MERGE INTO M_店1舗ﾒﾆｭｰ_販売チャネル AS A " & _
+                   "    USING " & _
+                   "    (SELECT " & _
+                   "         " & aglngKigyoCd & " AS 企業CD " & _
+                   "        ," & apGyotaiCd & " AS 業態CD " & _
+                   "        ," & aglngTenpoCd & " AS 店舗CD " & _
+                   "        ," & clng(right(agintBumonCd,4)) & " AS ﾒﾆｭｰ部門CD " & _
+                   "        ,'" & agintMenuCd & "' AS ﾒﾆｭｰCD " & _
+                   "        ," & agintHanbaichCd & " AS 販売チャネルCD " & _
+                   "        ," & agintHouzaidai & " AS 包材代 "  & _
+                   "        ,'" & Session("LogonID") & "' AS ﾕｰｻﾞID "& _
+                   "        ,'" & cfSetDatetime() & "' AS 更新日付 " & _
+                   "    ) AS B " & _
+                   "    ON " & _
+                   "    ( " & _
+                   "       A.企業CD = B.企業CD " & _
+                   "       AND A.業態CD = B.業態CD " & _
+                   "       AND A.店舗CD = B.店舗CD " & _
+                   "       AND A.ﾒﾆｭｰ部門CD = B.ﾒﾆｭｰ部門CD " & _
+                   "       AND A.ﾒﾆｭｰCD = B.ﾒﾆｭｰCD " & _
+                   "    ) " & _
+                   "    WHEN MATCHED THEN " & _
+                   "        UPDATE SET " & _
+                   "             販売チャネルCD = B.販売チャネルCD " & _
+                   "            ,包材代 = B.包材代 " & _
+                   "            ,ﾕｰｻﾞID = B.ﾕｰｻﾞID " & _
+                   "            ,更新日付 = B.更新日付 " & _
+                   "    WHEN NOT MATCHED THEN " & _
+                   "        INSERT ( " & _
+                   "            企業CD " & _
+                   "            , 業態CD " & _
+                   "            , 店舗CD " & _
+                   "            , ﾒﾆｭｰ部門CD " & _
+                   "            , ﾒﾆｭｰCD " & _
+                   "            , 販売チャネルCD " & _
+                   "            , 包材代 " & _
+                   "            , ﾕｰｻﾞID " & _
+                   "            , 更新日付 " & _
+                   "        ) " & _
+                   "        VALUES " & _
+                   "        ( " & _
+                   "             B.企業CD " & _
+                   "            ,B.業態CD " & _
+                   "            ,B.店舗CD " & _
+                   "            ,B.ﾒﾆｭｰ部門CD " & _
+                   "            ,B.ﾒﾆｭｰCD " & _
+                   "            ,B.販売チャネルCD " & _
+                   "            ,B.包材代 " & _
+                   "            ,B.ﾕｰｻﾞID " & _
+                   "            ,B.更新日付 " & _
+                   "        ); "
+
+			objConn.EXECUTE xStr,apintRecCont
+
+			'HTML作成
+			if err<>0 then
+			'ﾒｯｾｰｼﾞ表示
+				CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+				objConn.RollbackTrans
+				asHTMLComment(xStr)
+				call asDisplayMsg(9929)
+				Exit Sub
+			else
+				CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+			end if
 		end if
 	end if
 	
@@ -1816,6 +2037,7 @@ Sub asDelHTML()
 '*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
 '*            : 2012/05/10 Rev 12.5.10 ﾒﾆｭｰCD型・桁数変更対応 by tamura
 '*            : Rev 17.7.6   No.17_035  店舗メニューマスタ削除機能の本部利用可(s-693) by 豊永
+'*            : Rev 23.1.20  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 dim xTemp
 dim objRS2
@@ -1823,7 +2045,7 @@ on error resume next
 
 	objConn.BeginTrans
 
-	'SQL文作成
+	'SQL文(M_店舗ﾒﾆｭｰ)
 	xStr = "DELETE FROM M_店舗ﾒﾆｭｰ" & _
 		   " WHERE 企業CD = " & aglngKigyoCd & _
 		   " AND 店舗CD = " & aglngTenpoCd & _
@@ -1840,7 +2062,25 @@ on error resume next
 	else	
 		Call csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,False)
 	end if
-	
+
+	'SQL文(M_店舗ﾒﾆｭｰ_販売チャネル)
+	xStr = "DELETE FROM M_店舗ﾒﾆｭｰ_販売チャネル" & _
+		   " WHERE 企業CD = " & aglngKigyoCd & _
+		   " AND 店舗CD = " & aglngTenpoCd & _
+		   " AND ﾒﾆｭｰCD = '" & Request("txtMenuCd") & "' "
+
+	'データ削除
+	objConn.execute xStr,apintRecCont
+	if err<>0 then
+		Call csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,False)
+		objConn.RollbackTrans
+		asHTMLComment(xStr)
+		call asDisplayMsg(9930)
+		Exit Sub
+	else
+		Call csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,False)
+	end if	
+
     xStr = " DELETE FROM M_ﾒﾆｭｰ分類選択 " & _
            " WHERE 企業CD = " & aglngKigyoCd & _
            " AND Key区分 = 1" & _
@@ -2711,6 +2951,7 @@ Sub asDisplayMsg(apintMsgCd)
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/03/13 Ver 001 版数を001とする  by 山村
+'*            : Rev 23.1.20  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 Dim apstrMsg
 
@@ -2763,6 +3004,7 @@ Dim apstrMsg
 					<input type="hidden" name="hidMenuNm" value="<% = agstrMenuNm %>">
 					<input type="hidden" name="apstrMenuBunruiArray1" value="<% = apstrMenuBunruiArray1 %>">
 					<input type="hidden" name="apstrMenuBunruiArray2" value="<% = apstrMenuBunruiArray2 %>">
+                    <input type="hidden" name="hidHanbaichCd" value="<% = agintHanbaichCd %>">
 					<input type="submit" value="戻る" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="reset1"></form>
 			<%
 			end if
