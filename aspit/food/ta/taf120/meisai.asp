@@ -296,7 +296,7 @@ Dim xExists30MinData
 		'30分毎の実績データが存在する場合、分析単位は固定で時分単位
 		xSql = xSql & " ,1"
 		For xIdx = 0 To 47
-			xSql = xSql & " , CASE WHEN IsNull(M_売上業態基本.出力時間区分,M_売上基本.出力時間区分) = 1 "
+			xSql = xSql & " , CASE WHEN IsNull(M_売上業態基本.分析時間単位,M_売上基本.分析時間単位) = 1 "
 			'                      マスタ設定が時分単位であれば、そのままでＯＫ
 			xSql = xSql & "        THEN IsNull(M_売上業態基本.出力順" & xIdx & ",M_売上基本.出力順" & xIdx & ")"
 			'                      マスタ設定が時間単位であれば、出力順を時分単位の場合の設定に無理やり変換
