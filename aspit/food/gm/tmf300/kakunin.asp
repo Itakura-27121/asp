@@ -735,7 +735,8 @@ Dim xExecuteButtonDisable  'íœƒ{ƒ^ƒ“‚ÌŠˆ«/”ñŠˆ«
 	<p>
 	<table align="center" border="0" cellPadding="0" cellSpacing="2" width="350px">
 		<td NOWRAP align="center">
-			<input type="button" value="<% = agstrButtonNm %>" style="HEIGHT: 25px; WIDTH: 110px" onclick="frmKoushin.hidPhase.value=<% = Request("hidPhase") %>;frmKoushin.submit();" id="button1" name="btnKakunin" <% = xExecuteButtonDisable %>>
+			<input type="button" value="<% = agstrButtonNm %>" style="HEIGHT: 25px; WIDTH: 110px" onclick="if(frmKoushin.hidHanbaichCd.value == 'NOSELECT'){frmKoushin.hidHanbaichCd.value=0;};
+                                                                                                           frmKoushin.hidPhase.value=<% = Request("hidPhase") %>;frmKoushin.submit();" id="button1" name="btnKakunin" <% = xExecuteButtonDisable %>>
             <input type="hidden" name="selMenuBunrui1" value="<% = Request("selMenuBunrui1") %>">
             <input type="hidden" name="selMenuBunrui2" value="<% = Request("selMenuBunrui2") %>">
             <input type="hidden" name="selMenuGBunrui1" value="<% = Request("selMenuGBunrui1") %>">
