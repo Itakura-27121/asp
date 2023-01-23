@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 22.11.21 default.asp -->
+<!-- Rev 23.1.23 default.asp -->
 <%
 '************************************************************************
 '*  ƒtƒ@ƒCƒ‹–¼  : default.asp
