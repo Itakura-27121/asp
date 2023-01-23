@@ -2980,7 +2980,13 @@ Dim xWhere
 	xSql = xSql & " GROUP BY M_業態.企業CD,M_業態.業態CD,M_業態.業態名称 "
 	xSql = xSql & " ) M_業態 "
 	
-	xSql = xSql & " LEFT JOIN M_ﾒﾆｭｰ as ﾒﾆｭｰﾏｽﾀ "
+	xSql = xSql & " LEFT JOIN "
+	xSql = xSql & " (SELECT 企業CD,業態CD,ﾒﾆｭｰCD, "
+	xSql = xSql & "  CASE WHEN ? >= 新予約日 THEN 新ﾒﾆｭｰ部門CD ELSE ﾒﾆｭｰ部門CD END AS ﾒﾆｭｰ部門CD, "
+    Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
+	xSql = xSql & "  予約日,終了日"
+    xSql = xSql & " FROM M_ﾒﾆｭｰ "
+	xSql = xSql & " )as ﾒﾆｭｰﾏｽﾀ "
 	xSql = xSql & " ON M_業態.企業CD=ﾒﾆｭｰﾏｽﾀ.企業CD "
 	xSql = xSql & " AND M_業態.業態CD=ﾒﾆｭｰﾏｽﾀ.業態CD "
 	xSql = xSql & afMeisaiSyokuzaiSqlWhere2(xParameterList,P_CON_GYOTAIMENU,"ﾒﾆｭｰﾏｽﾀ",1)
@@ -3055,7 +3061,13 @@ Dim xWhere
 	xSql = xSql & ",1 AS ﾒﾆｭｰ使用判断ﾌﾗｸﾞ"
 	xSql = xSql & " "
 	xSql = xSql & " FROM M_店舗 "
-	xSql = xSql & " LEFT JOIN M_店舗ﾒﾆｭｰ as ﾒﾆｭｰﾏｽﾀ "
+     xSql = xSql & " LEFT JOIN "
+	xSql = xSql & " (SELECT 企業CD,店舗CD,ﾒﾆｭｰCD, "
+	xSql = xSql & "  CASE WHEN ? >= 新予約日 THEN 新ﾒﾆｭｰ部門CD ELSE ﾒﾆｭｰ部門CD END AS ﾒﾆｭｰ部門CD, "
+    Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
+	xSql = xSql & "  予約日,終了日"
+    xSql = xSql & " FROM M_店舗ﾒﾆｭｰ "
+	xSql = xSql & " )as ﾒﾆｭｰﾏｽﾀ "
 	xSql = xSql & " ON M_店舗.企業CD = ﾒﾆｭｰﾏｽﾀ.企業CD "
 	xSql = xSql & " AND M_店舗.店舗CD = ﾒﾆｭｰﾏｽﾀ.店舗CD "
 	xSql = xSql & " INNER JOIN MT_店舗選択表示 "
