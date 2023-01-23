@@ -3061,7 +3061,15 @@ Dim xWhere
 	xSql = xSql & ",1 AS ÒÆ­°Žg—p”»’fÌ×¸Þ"
 	xSql = xSql & " "
 	xSql = xSql & " FROM M_“X•Ü "
-	xSql = xSql & " LEFT JOIN M_“X•ÜÒÆ­° as ÒÆ­°Ï½À "
+ 
+    xSql = xSql & " LEFT JOIN "
+	xSql = xSql & " (SELECT Šé‹ÆCD,“X•ÜCD,ÒÆ­°CD, "
+	xSql = xSql & "  CASE WHEN ? >= V—\–ñ“ú THEN VÒÆ­°•”–åCD ELSE ÒÆ­°•”–åCD END AS ÒÆ­°•”–åCD, "
+    Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'‘ÎÛ“ú
+	xSql = xSql & "  —\–ñ“ú,I—¹“ú"
+    xSql = xSql & " FROM M_“X•ÜÒÆ­° "
+	xSql = xSql & " )as ÒÆ­°Ï½À "
+
 	xSql = xSql & " ON M_“X•Ü.Šé‹ÆCD = ÒÆ­°Ï½À.Šé‹ÆCD "
 	xSql = xSql & " AND M_“X•Ü.“X•ÜCD = ÒÆ­°Ï½À.“X•ÜCD "
 	xSql = xSql & " INNER JOIN MT_“X•Ü‘I‘ð•\Ž¦ "
