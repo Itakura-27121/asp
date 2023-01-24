@@ -2263,7 +2263,7 @@ on error resume next
             if err<>0 then
    		        objConn.RollbackTrans
                 '“Øæ∞ºﬁï\é¶
-				Call csOutputLogTxt(err.number, "asKoushinHTML(meisai.asp):" & err.Description & "ÅySQLÅz" & xStr, "Error","gmf300")
+				Call csOutputLogTxt(err.number, "asKoushinHTML(meisai.asp):" & err.Description & "ÅySQLÅz" & xStr, "Error","tmf300")
 				CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 				call asDisplayMsg(99)
 				exit sub
@@ -2437,7 +2437,7 @@ on error resume next
 	if err<>0 then
    	    objConn.RollbackTrans
         Call csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,False)
-		Call csOutputLogTxt(err.number, "asDelHTML(meisai.asp):" & err.Description & "ÅySQLÅz" & xStr, "Error","gmf300")
+		Call csOutputLogTxt(err.number, "asDelHTML(meisai.asp):" & err.Description & "ÅySQLÅz" & xStr, "Error","tmf300")
 		call asDisplayMsg(99)
 		Exit Sub
 	Else
@@ -2567,7 +2567,7 @@ on error resume next
 	if err<>0 then
         objConn.RollbackTrans
 	    '“Øæ∞ºﬁï\é¶
-		Call csOutputLogTxt(err.number, "asTourokuHTML(meisai.asp):" & err.Description & "ÅySQLÅz" & xStr, "Error","gmf300")
+		Call csOutputLogTxt(err.number, "asTourokuHTML(meisai.asp):" & err.Description & "ÅySQLÅz" & xStr, "Error","tmf300")
 		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 		call asDisplayMsg(99)
 		Exit Sub
