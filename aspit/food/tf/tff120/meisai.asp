@@ -443,7 +443,7 @@ Sub asMakeMeisaiHTML()
 %>
 	  <% If apintFcMode = 1 AND xKigyoCode <> xPreviousKigyoCode Then %>
 	  <tr>
-	    <td class="cell_break_level1" colspan="7"><%= apstrMeisaiData(7, xDataIdx) %></td>
+	    <td class="cell_break_level1" colspan="7">Šé‹Æ–¼(R)@F<%= apstrMeisaiData(7, xDataIdx) %></td>
 	  </tr>
 	  <% End If %>
 	  <tr id="divMeisai_<%= xDataIdx %>">

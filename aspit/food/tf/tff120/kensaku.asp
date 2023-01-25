@@ -186,7 +186,7 @@ Sub asMakeKensakuHTML()
             <input type="hidden" id="idKigyoSelector" name="selKigyo" value="<%= aplngLogonKigyoCd %>">
       <% Else '¼Þ°Û¸Þ²Ý%>
         <tr>
-          <td class='cell_header' nowrap>Šé‹Æ–¼</td>
+          <td class='cell_header' nowrap>Šé‹Æ–¼(R)</td>
           <td class='cell_field'>
             <select id="idKigyoSelector" name="selKigyo" class="sel_100per"></select>
             <input type="hidden" id="idSelect_Kigyo_InitValue"    name="Select_Kigyo_InitValue"    value="<%= apstrSelKigyoCsv %>">
