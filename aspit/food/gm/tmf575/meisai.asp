@@ -1949,7 +1949,7 @@ on error resume next
 			end if
 
             'SQL文(M_店舗ﾒﾆｭｰ_販売チャネル)
-			xStr = " MERGE INTO M_店1舗ﾒﾆｭｰ_販売チャネル AS A " & _
+			xStr = " MERGE INTO M_店舗ﾒﾆｭｰ_販売チャネル AS A " & _
                    "    USING " & _
                    "    (SELECT " & _
                    "         " & aglngKigyoCd & " AS 企業CD " & _
