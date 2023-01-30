@@ -2550,7 +2550,9 @@ Function afUpdateWk_Meisai()
         xSql = xSql & "(SELECT"
         xSql = xSql & " G_振替F.企業CD"
         xSql = xSql & ",G_振替F.振替先店舗CD"
-        xSql = xSql & ",G_振替F.振替先部門CD"
+        If apblnOutputBumon Then
+            xSql = xSql & ",G_振替F.振替先部門CD"
+        End If
         xSql = xSql & ",G_振替F.企業食材CD"
         xSql = xSql & ",SUM(ISNULL("
         xSql = xSql & " CASE WHEN (CASE WHEN G_振替F.[振替日] >= [M_業者企業食材].[新消費税区分開始日] THEN [M_業者企業食材].[新消費税区分] ELSE [M_業者企業食材].[消費税区分] END) = 1"
@@ -2629,19 +2631,25 @@ Function afUpdateWk_Meisai()
         xSql = xSql & " GROUP BY"
         xSql = xSql & " G_振替F.企業CD"
         xSql = xSql & ",G_振替F.振替先店舗CD"
-        xSql = xSql & ",G_振替F.振替先部門CD"
+        If apblnOutputBumon Then
+            xSql = xSql & ",G_振替F.振替先部門CD"
+        End If
         xSql = xSql & ",G_振替F.企業食材CD"
         xSql = xSql & ") AS 振替入庫"
         xSql = xSql & " ON 振替入庫.[企業CD] = WORK.[企業CD]"
         xSql = xSql & " AND 振替入庫.[振替先店舗CD] = WORK.[店舗CD]"
-        xSql = xSql & " AND 振替入庫.[振替先部門CD] = WORK.[部門CD]"
+        If apblnOutputBumon Then
+            xSql = xSql & " AND 振替入庫.[振替先部門CD] = WORK.[部門CD]"
+        End If
         xSql = xSql & " AND 振替入庫.[企業食材CD] = WORK.[企業食材CD]"
         '振替出庫
         xSql = xSql & " LEFT JOIN "
         xSql = xSql & "(SELECT"
         xSql = xSql & " G_振替F.企業CD"
         xSql = xSql & ",G_振替F.振替元店舗CD"
-        xSql = xSql & ",G_振替F.振替元部門CD"
+        If apblnOutputBumon Then
+            xSql = xSql & ",G_振替F.振替元部門CD"
+        End If
         xSql = xSql & ",G_振替F.企業食材CD"
         xSql = xSql & ",SUM(ISNULL("
         xSql = xSql & " CASE WHEN (CASE WHEN G_振替F.[振替日] >= [M_業者企業食材].[新消費税区分開始日] THEN [M_業者企業食材].[新消費税区分] ELSE [M_業者企業食材].[消費税区分] END) = 1"
@@ -2727,12 +2735,16 @@ Function afUpdateWk_Meisai()
         xSql = xSql & " GROUP BY"
         xSql = xSql & " G_振替F.企業CD"
         xSql = xSql & ",G_振替F.振替元店舗CD"
-        xSql = xSql & ",G_振替F.振替元部門CD"
+        If apblnOutputBumon Then
+            xSql = xSql & ",G_振替F.振替元部門CD"
+        End If
         xSql = xSql & ",G_振替F.企業食材CD"
         xSql = xSql & ") AS 振替出庫 "
         xSql = xSql & " ON 振替出庫.[企業CD] = WORK.[企業CD]"
         xSql = xSql & " AND 振替出庫.[振替元店舗CD] = WORK.[店舗CD]"
-        xSql = xSql & " AND 振替出庫.[振替元部門CD] = WORK.[部門CD]"
+        If apblnOutputBumon Then
+            xSql = xSql & " AND 振替出庫.[振替元部門CD] = WORK.[部門CD]"
+        End If
         xSql = xSql & " AND 振替出庫.[企業食材CD] = WORK.[企業食材CD]"
         If apblnChkHaiki Then   '入出庫数量から廃棄数量を差し引く
             '食材廃棄
@@ -2740,7 +2752,9 @@ Function afUpdateWk_Meisai()
             xSql = xSql & "(SELECT"
             xSql = xSql & " [G_食材廃棄F].企業CD"
             xSql = xSql & ",[G_食材廃棄F].店舗CD"
-            xSql = xSql & ",[G_食材廃棄F].部門CD"
+            If apblnOutputBumon Then
+                xSql = xSql & ",[G_食材廃棄F].部門CD"
+            End If
             xSql = xSql & ",[G_食材廃棄F].企業食材CD"
             xSql = xSql & ",SUM(ISNULL("
             xSql = xSql & " CASE WHEN (CASE WHEN [G_食材廃棄F].[廃棄日] >= [M_業者企業食材].[新消費税区分開始日] THEN [M_業者企業食材].[新消費税区分] ELSE [M_業者企業食材].[消費税区分] END) = 1"
@@ -2801,12 +2815,16 @@ Function afUpdateWk_Meisai()
             xSql = xSql & " GROUP BY"
             xSql = xSql & " [G_食材廃棄F].企業CD"
             xSql = xSql & ",[G_食材廃棄F].店舗CD"
-            xSql = xSql & ",[G_食材廃棄F].部門CD"
+            If apblnOutputBumon Then
+                xSql = xSql & ",[G_食材廃棄F].部門CD"
+            End If
             xSql = xSql & ",[G_食材廃棄F].企業食材CD"
             xSql = xSql & ") AS 食材廃棄 "
             xSql = xSql & " ON 食材廃棄.[企業CD] = WORK.[企業CD]"
             xSql = xSql & " AND 食材廃棄.[店舗CD] = WORK.[店舗CD]"
-            xSql = xSql & " AND 食材廃棄.[部門CD] = WORK.[部門CD]"
+            If apblnOutputBumon Then
+                xSql = xSql & " AND 食材廃棄.[部門CD] = WORK.[部門CD]"
+            End If
             xSql = xSql & " AND 食材廃棄.[企業食材CD] = WORK.[企業食材CD]"
         End If
         xSql = xSql & " WHERE WORK.[作成日時] = ?"
