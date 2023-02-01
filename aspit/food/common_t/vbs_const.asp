@@ -1,4 +1,4 @@
-<!-- Rev 22.7.7 vbs_const.asp -->
+<!-- Rev 22.12.22 vbs_const.asp -->
 <%
 '************************************************************************
 '*  ファイル名  : vbs_const.asp
@@ -284,7 +284,7 @@ Dim INPUT_NUMBER_CSS	'数値入力用
 	TA_CSS				= "../../../food/common_t/ss_ta.css?Rev=14.4.14"				'売上管理機能用
 	TB_CSS				= "../../../food/common_t/ss_tb.css?Rev=14.4.14"				'勤怠機能用
 	TC_CSS				= "../../../food/common_t/ss_tc.css?Rev=16.5.24"				'生産管理用
-	TF_CSS				= "../../../food/common_t/ss_tf.css?Rev=14.4.14"				'小口現金機能用
+	TF_CSS				= "../../../food/common_t/ss_tf.css?Rev=22.12.22"				'小口現金機能用
 	TG_CSS				= "../../../food/common_t/ss_tg.css?Rev=15.3.11"				'在庫用
 	TH_CSS				= "../../../food/common_t/ss_th.css?Rev=14.4.14"				'発注用
 	TJ_CSS				= "../../../food/common_t/ss_tj.css?Rev=14.4.14"				'業者_受注管理用
