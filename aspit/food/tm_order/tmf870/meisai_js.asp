@@ -1658,48 +1658,75 @@ function afShimejikanInputCheck(){
 '*	引数        : 無し
 '*	備考        : 無し
 '*  更新履歴    : Rev 14.9.29 新規作成 by 森川
+'*              : Rev 23.2.2 No.339_配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
 %>
 function afHaisoDeleteConfirm(){
-    if ($("#hidTuikaHaisoKbn").val() == "<%=P_CON_TUIKA_HAISO %>" && $("#hidKubun").val() == "<%=P_CON_KBN_KIGYO %>" ){
-        //追加配送 AND 企業設定 の場合
-        //削除確認
-	    if (!confirm("上位設定に準拠します。よろしいですか？")) {
-		    return;
+
+    //個別設定削除時にリードタイム「当日」かつ 締時間「24:00～28:00」となる場合のチェック
+    var xIdx = 0;
+    var xShimejikanList = ['24:00 (00:00)','24:30 (00:30)','25:00 (01:00)','25:30 (01:30)',
+    '26:00 (02:00)','26:30 (02:30)','27:00 (03:00)','27:30 (03:30)','28:00 (04:00)'];
+
+    var xYoubiList = ['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'];
+    var xYoubiText = "";
+    var xCount = 0;
+
+    for (xIdx = 0; xIdx < 7; xIdx++) {
+        if(((xShimejikanList.indexOf($("#idlblShimejikan_" + xIdx).val())) !== -1) && ($("#hidJyouiLeadTime_" + xIdx).val() === "0")) {
+            xIsOverShimeTime = true;
+            if (xCount > 0) {
+                xYoubiText += "、";
+            }
+            xYoubiText += xYoubiList[xIdx];
+            xCount ++;
         }
-	    //締時間削除処理
-        afHaisoDelete();
-    }else{
+    }      
 
-	    // 一番上にScrollTopさせる
-	    $(window).scrollTop(0);
-	    // ajaxWait画像を表示
-	    afAjaxWaitShow();
+    if (xCount > 0) {
+        alert(xYoubiText +  'の締時間が日付を跨いでいるため、受注日が納品日の翌日となります。設定を見直してください。');  
+    } else {
 
-	    // Ajax実行
-	    $.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
+        if ($("#hidTuikaHaisoKbn").val() == "<%=P_CON_TUIKA_HAISO %>" && $("#hidKubun").val() == "<%=P_CON_KBN_KIGYO %>" ){
+            //追加配送 AND 企業設定 の場合
+            //削除確認
+            if (!confirm("上位設定に準拠します。よろしいですか？")) {
+                return;
+            }
+            //締時間削除処理
+            afHaisoDelete();
+        }else{
 
-	    var xDataMap = {
-		      strLogName        : "<% = apstrLogName %>"
-		    , strSysDateTime    : "<% = apstrSysDateTime %>"
-		    , intDelUpdFlg      : <%=P_CON_MODIFY_FLG_DELETE %>
-		    , intHaisoShimeKbn  : <%=P_CON_HAISOSHIME_KBN_HAISO %>
-		    , intTenpoKubun     : $("#hidKubun").val()
-		    , lngKigyoCD        : $("#hidKigyoCD").val()
-		    , lngSEigyoshoCD    : $("#hidSEigyoshoCD").val()
-		    , intTenpoCD        : $("#hidTenpoCD").val()
-		    , intHaisoCD        : $("#hidHaisoCD").val()
-		    , intIkomaeCnt      : $("#hidListTblIkomaeCnt").val()
-		    , intTuikaHaisoKbn  : $("#hidTuikaHaisoKbn").val()
-	    }
+            // 一番上にScrollTopさせる
+            $(window).scrollTop(0);
+            // ajaxWait画像を表示
+            afAjaxWaitShow();
 
-	    asDebugShowMap(xDataMap)
-	    $("#idHaisoSetteiLayerConfirm").load
-		    (  "../tmf870/meisai_Confirm_ajax.asp"
-		      , xDataMap
-		      , function(text, status) {asDeleteConfirm_CallBack(text, status, <%=P_CON_HAISOSHIME_KBN_HAISO %>);}
-		    );
-	}
+            // Ajax実行
+            $.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
+
+            var xDataMap = {
+                strLogName        : "<% = apstrLogName %>"
+                , strSysDateTime    : "<% = apstrSysDateTime %>"
+                , intDelUpdFlg      : <%=P_CON_MODIFY_FLG_DELETE %>
+                , intHaisoShimeKbn  : <%=P_CON_HAISOSHIME_KBN_HAISO %>
+                , intTenpoKubun     : $("#hidKubun").val()
+                , lngKigyoCD        : $("#hidKigyoCD").val()
+                , lngSEigyoshoCD    : $("#hidSEigyoshoCD").val()
+                , intTenpoCD        : $("#hidTenpoCD").val()
+                , intHaisoCD        : $("#hidHaisoCD").val()
+                , intIkomaeCnt      : $("#hidListTblIkomaeCnt").val()
+                , intTuikaHaisoKbn  : $("#hidTuikaHaisoKbn").val()
+            }
+
+            asDebugShowMap(xDataMap)
+            $("#idHaisoSetteiLayerConfirm").load
+                (  "../tmf870/meisai_Confirm_ajax.asp"
+                  , xDataMap
+                  , function(text, status) {asDeleteConfirm_CallBack(text, status, <%=P_CON_HAISOSHIME_KBN_HAISO %>);}
+                );
+        }
+    }
 }
 
 <%
