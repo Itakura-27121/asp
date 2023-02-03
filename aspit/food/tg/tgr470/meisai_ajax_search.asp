@@ -814,7 +814,6 @@ Dim xRcdCount
 Dim xIdx
 Dim xTmpArray
 Dim xTmpSql
-Dim xObjArgument
 
     afMakeWk_ShiireData = False
     
@@ -858,7 +857,7 @@ Dim xObjArgument
 	xSql = xSql & ",ISNULL(CASE WHEN SH.[伝票区分] <> 1 THEN SM.[店舗仕入金額] ELSE - 1 * SM.[店舗仕入金額] END,0) AS 店舗仕入金額"
     If apintTaxIncludedDisplay = 2 Then
         xSql = xSql & ",ISNULL(CASE WHEN SH.[伝票区分] = 1 THEN -1 ELSE 1 END * "
-        xSql = xSql & "(CASE WHEN (CASE WHEN SH.[精算仕入日] >= 店舗使用食材.新消費税区分開始日 THEN 店舗使用食材.新消費税区分 ELSE 店舗使用食材.消費税区分 END) = 1"
+        xSql = xSql & "(CASE WHEN (CASE WHEN SH.[精算仕入日] >= [M_業者企業食材].[新消費税区分開始日] THEN [M_業者企業食材].[新消費税区分] ELSE [M_業者企業食材].[消費税区分] END) = 1"
         xSql = xSql & " THEN dbo.fn_金額計算_整数端数処理(SM.[店舗税抜単価] * SM.[仕入数量], [M_企業仕入先].[合計端数桁数], [M_企業仕入先].[合計端数処理区分])"
         xSql = xSql & " ELSE SM.[店舗仕入金額]"
         xSql = xSql & " END), 0) AS 店舗仕入金額_出力用"
@@ -870,18 +869,13 @@ Dim xObjArgument
 	xSql = xSql & "  ON SH.[企業CD] = SM.[企業CD]"
 	xSql = xSql & " AND SH.[企業伝票番号] = SM.[企業伝票番号]"
     If apintTaxIncludedDisplay = 2 Then
-        Set xObjArgument = New Argument_TenpoShiyoShokuzai
-        xObjArgument.Select_ShiiresakiItem = True
-        xSql = xSql & " LEFT JOIN ( " & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS 店舗使用食材"
-        xSql = xSql & " ON 店舗使用食材.企業CD = SH.[企業CD]"
-        xSql = xSql & " AND 店舗使用食材.店舗CD = SH.[店舗CD]"
-        xSql = xSql & " AND 店舗使用食材.企業食材CD = SM.[企業食材CD]"
-        xSql = xSql & " AND 店舗使用食材.[開始日] <= SH.[精算仕入日]"
-        xSql = xSql & " AND 店舗使用食材.[終了日] > SH.[精算仕入日]"
+        xSql = xSql & " LEFT JOIN [M_業者企業食材] WITH(NOLOCK)"
+        xSql = xSql & " ON [M_業者企業食材].[企業CD] = SH.[企業CD]"
+        xSql = xSql & " AND [M_業者企業食材].[業者CD] = SH.[仕入先CD]"
+        xSql = xSql & " AND [M_業者企業食材].[業者食材CD] = SM.[業者食材CD]"
         xSql = xSql & " LEFT JOIN [M_企業仕入先] WITH(NOLOCK)"
         xSql = xSql & " ON [M_企業仕入先].[企業CD] = SH.[企業CD]"
-        xSql = xSql & " AND [M_企業仕入先].[仕入先CD] = 店舗使用食材.[仕入先CD]"
-        Set xObjArgument = Nothing
+        xSql = xSql & " AND [M_企業仕入先].[仕入先CD] = SH.[仕入先CD]"
     End If
 	'--検索条件の絞込用
 	xSql = xSql & " LEFT JOIN [M_企業食材] WITH (NOLOCK) "
