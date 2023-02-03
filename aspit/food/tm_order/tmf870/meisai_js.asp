@@ -1439,40 +1439,9 @@ function afHaisoInputCheck(){
         }
     }
      
-    //リードタイムを「当日」とした曜日の締時間を「24:00～28:00」に変更して更新しようとした場合、アラートを表示し、更新できないようにする。
+    //リードタイム「当日」かつ 締時間「24:00～28:00」の場合は更新できないようにする。
 
-    var xStrShimejikanList	=　[];  //「24:00～28:00」の締時間
-    xStrShimejikanList = ['24:00 (00:00)','24:30 (00:30)','25:00 (01:00)','25:30 (01:30)',
-        '26:00 (02:00)','26:30 (02:30)','27:00 (03:00)','27:30 (03:30)','28:00 (04:00)'];
-
-    var xStrYoubiList = [];//リードタイムの曜日
-    xStrYoubiList = ['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'];
-
-    var xStrYoubi; //該当曜日記録用
-    xStrYoubi = '';
-    var xCount; //複数の曜日が該当した場合に一番左のセレクトボックスにフォーカスをあてるための記録用
-    xCount = -1;
-
-    for(xIdx = 0; xIdx < 7; xIdx++){
-
-        //「当日」が選択されている
-        if(($("#idSelLeadTime_" + xIdx).val()) === "0") {
-            //締時間が「24:00～28:00」の時
-            if((xStrShimejikanList.indexOf($("#hidShimejikan_" + xIdx).val())) !== -1){
-                //複数の曜日が該当した時
-                if(xCount > -1){
-                    xStrYoubi += '、';
-                } else {
-                    xCount = xIdx; //該当する中で一番左のセレクトボックスの場所
-                }
-                xStrYoubi += xStrYoubiList[xIdx];
-            }
-        }
-    }
-
-    if (xCount > -1){
-        alert(xStrYoubi +  'の締時間が日付を跨いでいるため、受注日が納品日の翌日となります。設定を見直してください。');
-        $("#idSelLeadTime_" + xCount).focus();//該当する曜日の中で一番左のセレクトボックスにフォーカスをあてる
+    if (!afCheckShimeTimeConfirm(1,1,"#idSelLeadTime_","#hidShimejikan_","#idSelLeadTime_")) {
         return false;
     }
 }
@@ -1611,40 +1580,10 @@ function afShimejikanInputCheck(){
         $("#idSelShimejikan_" + xIdx).focus();
         return false;
     }
-    
-    //リードタイムを「当日」とした曜日の締時間を「24:00～28:00」に変更して更新しようとした場合、アラートを表示し、更新できないようにする。
 
-    var xStrShimejikanList	=　[];  //「24:00～28:00」の締時間
-    xStrShimejikanList = ['00:00','00:30','01:00','01:30','02:00','02:30','03:00','03:30','04:00'];
+    //リードタイム「当日」かつ 締時間「24:00～28:00」の場合は更新できないようにする。
 
-    var xStrYoubiList = [];//リードタイムの曜日
-    xStrYoubiList = ['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'];
-
-    var xStrYoubi; //該当曜日記録用
-    xStrYoubi = '';
-    var xCount; //複数の曜日が該当した場合に一番左のセレクトボックスにフォーカスをあてるための記録用
-    xCount = -1;
-
-    for(xIdx = 0; xIdx < 7; xIdx++){
-
-        //「当日」が選択されている
-        if(($("#hidNohinbiCheck_" + xIdx).val()) === "0") {
-            //締時間が「24:00～28:00」の時
-            if((xStrShimejikanList.indexOf($("#idSelShimejikan_" + xIdx).val())) !== -1){
-                //複数の曜日が該当した時
-                if(xCount > -1){
-                    xStrYoubi += '、';
-                } else {
-                    xCount = xIdx; //該当する中で一番左のセレクトボックスの場所
-                }
-                xStrYoubi += xStrYoubiList[xIdx];
-            }
-        }
-    }
-
-    if (xCount > -1){
-        alert(xStrYoubi +  'の締時間が日付を跨いでいるため、受注日が納品日の翌日となります。設定を見直してください。');
-        $("#idSelShimejikan_" + xCount).focus();//該当する曜日の中で一番左のセレクトボックスにフォーカスをあてる
+    if (!afCheckShimeTimeConfirm(2,1,"#hidNohinbiCheck_","#idSelShimejikan_","#idSelShimejikan_")) {
         return false;
     }
 
@@ -1658,48 +1597,53 @@ function afShimejikanInputCheck(){
 '*	引数        : 無し
 '*	備考        : 無し
 '*  更新履歴    : Rev 14.9.29 新規作成 by 森川
+'*              : Rev 22.9.29 No.339_配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
 %>
 function afHaisoDeleteConfirm(){
-    if ($("#hidTuikaHaisoKbn").val() == "<%=P_CON_TUIKA_HAISO %>" && $("#hidKubun").val() == "<%=P_CON_KBN_KIGYO %>" ){
-        //追加配送 AND 企業設定 の場合
-        //削除確認
-	    if (!confirm("上位設定に準拠します。よろしいですか？")) {
-		    return;
+
+    if (afCheckShimeTimeConfirm(1,2,"#hidJyouiLeadTime_","#idlblShimejikan_","")) {
+
+        if ($("#hidTuikaHaisoKbn").val() == "<%=P_CON_TUIKA_HAISO %>" && $("#hidKubun").val() == "<%=P_CON_KBN_KIGYO %>" ){
+            //追加配送 AND 企業設定 の場合
+            //削除確認
+            if (!confirm("上位設定に準拠します。よろしいですか？")) {
+                return;
+            }
+            //締時間削除処理
+            afHaisoDelete();
+        }else{
+
+            // 一番上にScrollTopさせる
+            $(window).scrollTop(0);
+            // ajaxWait画像を表示
+            afAjaxWaitShow();
+
+            // Ajax実行
+            $.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
+
+            var xDataMap = {
+                strLogName        : "<% = apstrLogName %>"
+                , strSysDateTime    : "<% = apstrSysDateTime %>"
+                , intDelUpdFlg      : <%=P_CON_MODIFY_FLG_DELETE %>
+                , intHaisoShimeKbn  : <%=P_CON_HAISOSHIME_KBN_HAISO %>
+                , intTenpoKubun     : $("#hidKubun").val()
+                , lngKigyoCD        : $("#hidKigyoCD").val()
+                , lngSEigyoshoCD    : $("#hidSEigyoshoCD").val()
+                , intTenpoCD        : $("#hidTenpoCD").val()
+                , intHaisoCD        : $("#hidHaisoCD").val()
+                , intIkomaeCnt      : $("#hidListTblIkomaeCnt").val()
+                , intTuikaHaisoKbn  : $("#hidTuikaHaisoKbn").val()
+            }
+
+            asDebugShowMap(xDataMap)
+            $("#idHaisoSetteiLayerConfirm").load
+                (  "../tmf870/meisai_Confirm_ajax.asp"
+                  , xDataMap
+                  , function(text, status) {asDeleteConfirm_CallBack(text, status, <%=P_CON_HAISOSHIME_KBN_HAISO %>);}
+                );
         }
-	    //締時間削除処理
-        afHaisoDelete();
-    }else{
-
-	    // 一番上にScrollTopさせる
-	    $(window).scrollTop(0);
-	    // ajaxWait画像を表示
-	    afAjaxWaitShow();
-
-	    // Ajax実行
-	    $.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
-
-	    var xDataMap = {
-		      strLogName        : "<% = apstrLogName %>"
-		    , strSysDateTime    : "<% = apstrSysDateTime %>"
-		    , intDelUpdFlg      : <%=P_CON_MODIFY_FLG_DELETE %>
-		    , intHaisoShimeKbn  : <%=P_CON_HAISOSHIME_KBN_HAISO %>
-		    , intTenpoKubun     : $("#hidKubun").val()
-		    , lngKigyoCD        : $("#hidKigyoCD").val()
-		    , lngSEigyoshoCD    : $("#hidSEigyoshoCD").val()
-		    , intTenpoCD        : $("#hidTenpoCD").val()
-		    , intHaisoCD        : $("#hidHaisoCD").val()
-		    , intIkomaeCnt      : $("#hidListTblIkomaeCnt").val()
-		    , intTuikaHaisoKbn  : $("#hidTuikaHaisoKbn").val()
-	    }
-
-	    asDebugShowMap(xDataMap)
-	    $("#idHaisoSetteiLayerConfirm").load
-		    (  "../tmf870/meisai_Confirm_ajax.asp"
-		      , xDataMap
-		      , function(text, status) {asDeleteConfirm_CallBack(text, status, <%=P_CON_HAISOSHIME_KBN_HAISO %>);}
-		    );
-	}
+    } 
 }
 
 <%
@@ -1711,45 +1655,49 @@ function afHaisoDeleteConfirm(){
 '*  更新履歴    : Rev 13.9.30 新規作成 by 内田
 '*              : Rev 14.5.19 追加配送設定機能追加 by 内田
 '*              : Rev 14.9.29 追加配送設定機能を追加(文言修正等) by 森川
+'*              : Rev 22.9.29 No.339_配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
 %>
 function afShimejikanDeleteConfirm(){
 
-    if ($("#hidSTuikaHaisoKbn").val() == "<%=P_CON_TUIKA_HAISO %>" && $("#hidSKubun").val() == <%=P_CON_KBN_KIGYO %>){
-        //追加配送 And 企業の場合
-        //削除確認
-        if (!confirm("上位の締時間設定が存在しない為、\nこの設定を削除すると発注入力済みのものが\n締められない可能性がありますが、よろしいでしょうか？")) {
-	        return;
-        }
-	    //締時間削除処理
-        afShimejikanDelete();
-    }else{
-        //通常配送 Or 企業以外の場合
-	    // ajaxWait画像を表示
-	    afAjaxWaitShow();
+    if (afCheckShimeTimeConfirm(2,2,"#hidNohinbiCheck_","#hidJyouiShimejikan_","")) {
 
-	    // Ajax実行
-	    $.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
+        if ($("#hidSTuikaHaisoKbn").val() == "<%=P_CON_TUIKA_HAISO %>" && $("#hidSKubun").val() == <%=P_CON_KBN_KIGYO %>){
+            //追加配送 And 企業の場合
+            //削除確認
+            if (!confirm("上位の締時間設定が存在しない為、\nこの設定を削除すると発注入力済みのものが\n締められない可能性がありますが、よろしいでしょうか？")) {
+	            return;
+            }
+	        //締時間削除処理
+            afShimejikanDelete();
+        }else{
+            //通常配送 Or 企業以外の場合
+	        // ajaxWait画像を表示
+	        afAjaxWaitShow();
 
-	    var xDataMap = {
-		      strLogName        : "<% = apstrLogName %>"
-		    , strSysDateTime    : "<% = apstrSysDateTime %>"
-		    , intDelUpdFlg      : <%=P_CON_MODIFY_FLG_DELETE %>
-		    , intHaisoShimeKbn  : <%=P_CON_HAISOSHIME_KBN_SHIMEJIKAN %>
-		    , intTenpoKubun     : $("#hidSKubun").val()
-		    , lngKigyoCD        : $("#hidSKigyoCD").val()
-		    , lngSEigyoshoCD    : $("#hidSSEigyoshoCD").val()
-		    , intTenpoCD        : $("#hidSTenpoCD").val()
-		    , intHaisoCD        : $("#hidSHaisoCD").val()
-		    , intTuikaHaisoKbn  : $("#hidSTuikaHaisoKbn").val()
-	    }
+	        // Ajax実行
+	        $.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
 
-	    asDebugShowMap(xDataMap)
-	    $("#idShimejikanSetteiLayerConfirm").load
-		    (  "../tmf870/meisai_Confirm_ajax.asp"
-		      , xDataMap
-		      , function(text, status) {asDeleteConfirm_CallBack(text, status, <%=P_CON_HAISOSHIME_KBN_SHIMEJIKAN %>);}
-		    );
+	        var xDataMap = {
+		          strLogName        : "<% = apstrLogName %>"
+		        , strSysDateTime    : "<% = apstrSysDateTime %>"
+		        , intDelUpdFlg      : <%=P_CON_MODIFY_FLG_DELETE %>
+		        , intHaisoShimeKbn  : <%=P_CON_HAISOSHIME_KBN_SHIMEJIKAN %>
+		        , intTenpoKubun     : $("#hidSKubun").val()
+		        , lngKigyoCD        : $("#hidSKigyoCD").val()
+		        , lngSEigyoshoCD    : $("#hidSSEigyoshoCD").val()
+		        , intTenpoCD        : $("#hidSTenpoCD").val()
+		        , intHaisoCD        : $("#hidSHaisoCD").val()
+		        , intTuikaHaisoKbn  : $("#hidSTuikaHaisoKbn").val()
+	        }
+
+	        asDebugShowMap(xDataMap)
+	        $("#idShimejikanSetteiLayerConfirm").load
+		        (  "../tmf870/meisai_Confirm_ajax.asp"
+		          , xDataMap
+		          , function(text, status) {asDeleteConfirm_CallBack(text, status, <%=P_CON_HAISOSHIME_KBN_SHIMEJIKAN %>);}
+		        );
+         }
     }
 }
 
@@ -2032,6 +1980,58 @@ function asSMeisaiModify(){
     return true;
 
 }
+
+<%
+'************************************************************************
+'*	JS関数名    : afCheckShimeTimeConfirm
+'*	機能概要    : リードタイムと締時間の組み合わせ確認
+'*	引数        : vHaisoKbn     : 1 = 配送設定 2 = 締時間設定
+'*              : vButtonKbn    : 1 = 更新ボタン 2 = 個別設定削除ボタン
+'*              : vLeadTime     : リードタイム(納品日)のidのプレフィックス
+'*              : vShimeTime    : 締時間のidのプレフィックス
+'*              : vFocusID      : フォーカス対象のセレクトボックスのidのプレフィックス
+'*	備考        : リードタイム「当日」かつ 締時間「24:00～28:00」となる場合のチェック
+'*  更新履歴    : Rev 22.9.29 新規作成 by 村山
+'************************************************************************
+%>
+function afCheckShimeTimeConfirm(vHaisoKbn,vButtonKbn,vLeadTime,vShimeTime,vFocusID) {
+
+    var xYoubiList = ['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'];
+    var xYoubiText = "";
+    var xCount = 0;
+    var xIdx = 0;
+    var xFocusNum = -1;
+    var xShimejikanList = [];
+
+    if (vHaisoKbn === 1) {
+        xShimejikanList.push('24:00 (00:00)','24:30 (00:30)','25:00 (01:00)','25:30 (01:30)','26:00 (02:00)','26:30 (02:30)','27:00 (03:00)','27:30 (03:30)','28:00 (04:00)');
+    } else {
+        xShimejikanList.push('00:00','00:30','01:00','01:30','02:00','02:30','03:00','03:30','04:00');
+    }
+
+    for (xIdx = 0; xIdx < 7; xIdx++) {
+        if(((xShimejikanList.indexOf($(vShimeTime + xIdx).val())) !== -1) && ($(vLeadTime + xIdx).val() === "0")) {
+            if (xCount > 0) {
+                xYoubiText += "、";
+            } else {
+                xFocusNum = xIdx;
+            }
+            xYoubiText += xYoubiList[xIdx];
+            xCount ++;
+        }
+    }   
+    
+    if (xCount > 0) {
+        alert(xYoubiText +  "の締時間が日付を跨いでいるため、受注日が納品日の翌日となります。設定を見直してください。");
+        if (vButtonKbn === 1) {
+            $(vFocusID + xFocusNum).focus();
+        }
+        return false;
+    }
+
+    return true;
+}
+
 // -->
 </script>
 <%
