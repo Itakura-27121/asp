@@ -1441,14 +1441,7 @@ function afHaisoInputCheck(){
      
     //リードタイム「当日」かつ 締時間「24:00～28:00」の場合は更新できないようにする。
 
-    var xLeadTimeID = ""
-    xLeadTimeID = "#idSelLeadTime_";
-    var xShimeTimeID = "";
-    xShimeTimeID = "#hidShimejikan_";
-    var xFocusID = "";
-    xFocusID = "#idSelLeadTime_";
-
-    if (!afCheckShimeTimeConfirm(1,1,xLeadTimeID,xShimeTimeID,xFocusID)) {
+    if (!afCheckShimeTimeConfirm(1,1,"#idSelLeadTime_","#hidShimejikan_","#idSelLeadTime_")) {
         return false;
     }
 }
@@ -1590,14 +1583,7 @@ function afShimejikanInputCheck(){
 
     //リードタイム「当日」かつ 締時間「24:00～28:00」の場合は更新できないようにする。
 
-    var xLeadTimeID = ""
-    xLeadTimeID = "#hidNohinbiCheck_";
-    var xShimeTimeID = "";
-    xShimeTimeID = "#idSelShimejikan_";
-    var xFocusID = "";
-    xFocusID = "#idSelShimejikan_";
-
-    if (!afCheckShimeTimeConfirm(2,1,xLeadTimeID,xShimeTimeID,xFocusID)) {
+    if (!afCheckShimeTimeConfirm(2,1,"#hidNohinbiCheck_","#idSelShimejikan_","#idSelShimejikan_")) {
         return false;
     }
 
@@ -1616,12 +1602,7 @@ function afShimejikanInputCheck(){
 %>
 function afHaisoDeleteConfirm(){
 
-    var xLeadTimeID = "";
-    xLeadTimeID = "#hidJyouiLeadTime_";
-    var xShimeTimeID = "";
-    xShimeTimeID = "#idlblShimejikan_";
-
-    if (afCheckShimeTimeConfirm(1,2,xLeadTimeID,xShimeTimeID,"")) {
+    if (afCheckShimeTimeConfirm(1,2,"#hidJyouiLeadTime_","#idlblShimejikan_","")) {
 
         if ($("#hidTuikaHaisoKbn").val() == "<%=P_CON_TUIKA_HAISO %>" && $("#hidKubun").val() == "<%=P_CON_KBN_KIGYO %>" ){
             //追加配送 AND 企業設定 の場合
@@ -1679,12 +1660,7 @@ function afHaisoDeleteConfirm(){
 %>
 function afShimejikanDeleteConfirm(){
 
-    var xLeadTimeID = "";
-    xLeadTimeID = "#hidNohinbiCheck_";
-    var xShimeTimeID = "";
-    xShimeTimeID = "#hidJyouiShimejikan_";
-
-    if (afCheckShimeTimeConfirm(2,2,xLeadTimeID,xShimeTimeID,"")) {
+    if (afCheckShimeTimeConfirm(2,2,"#hidNohinbiCheck_","#hidJyouiShimejikan_","")) {
 
         if ($("#hidSTuikaHaisoKbn").val() == "<%=P_CON_TUIKA_HAISO %>" && $("#hidSKubun").val() == <%=P_CON_KBN_KIGYO %>){
             //追加配送 And 企業の場合
@@ -2011,9 +1987,9 @@ function asSMeisaiModify(){
 '*	機能概要    : リードタイムと締時間の組み合わせ確認
 '*	引数        : vHaisoKbn     : 1 = 配送設定 2 = 締時間設定
 '*              : vButtonKbn    : 1 = 更新ボタン 2 = 個別設定削除ボタン
-'*              : vLeadTime     : リードタイム(納品日)のid名
-'*              : vShimeTime    : 締時間のid名
-'*              : vFocusID      : フォーカス対象のセレクトボックスのid名
+'*              : vLeadTime     : リードタイム(納品日)のidのプレフィックス
+'*              : vShimeTime    : 締時間のidのプレフィックス
+'*              : vFocusID      : フォーカス対象のセレクトボックスのidのプレフィックス
 '*	備考        : リードタイム「当日」かつ 締時間「24:00～28:00」となる場合のチェック
 '*  更新履歴    : Rev 22.9.29 新規作成 by 村山
 '************************************************************************
