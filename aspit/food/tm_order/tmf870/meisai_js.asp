@@ -1439,40 +1439,16 @@ function afHaisoInputCheck(){
         }
     }
      
-    //リードタイムを「当日」とした曜日の締時間を「24:00～28:00」に変更して更新しようとした場合、アラートを表示し、更新できないようにする。
+    //リードタイム「当日」かつ 締時間「24:00～28:00」の場合は更新できないようにする。
 
-    var xStrShimejikanList	=　[];  //「24:00～28:00」の締時間
-    xStrShimejikanList = ['24:00 (00:00)','24:30 (00:30)','25:00 (01:00)','25:30 (01:30)',
-        '26:00 (02:00)','26:30 (02:30)','27:00 (03:00)','27:30 (03:30)','28:00 (04:00)'];
+    var xLeadTimeID = ""
+    xLeadTimeID = "#idSelLeadTime_";
+    var xShimeTimeID = "";
+    xShimeTimeID = "#hidShimejikan_";
+    var xFocusID = "";
+    xFocusID = "#idSelLeadTime_";
 
-    var xStrYoubiList = [];//リードタイムの曜日
-    xStrYoubiList = ['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'];
-
-    var xStrYoubi; //該当曜日記録用
-    xStrYoubi = '';
-    var xCount; //複数の曜日が該当した場合に一番左のセレクトボックスにフォーカスをあてるための記録用
-    xCount = -1;
-
-    for(xIdx = 0; xIdx < 7; xIdx++){
-
-        //「当日」が選択されている
-        if(($("#idSelLeadTime_" + xIdx).val()) === "0") {
-            //締時間が「24:00～28:00」の時
-            if((xStrShimejikanList.indexOf($("#hidShimejikan_" + xIdx).val())) !== -1){
-                //複数の曜日が該当した時
-                if(xCount > -1){
-                    xStrYoubi += '、';
-                } else {
-                    xCount = xIdx; //該当する中で一番左のセレクトボックスの場所
-                }
-                xStrYoubi += xStrYoubiList[xIdx];
-            }
-        }
-    }
-
-    if (xCount > -1){
-        alert(xStrYoubi +  'の締時間が日付を跨いでいるため、受注日が納品日の翌日となります。設定を見直してください。');
-        $("#idSelLeadTime_" + xCount).focus();//該当する曜日の中で一番左のセレクトボックスにフォーカスをあてる
+    if (!afCheckDeleteConfirm(1,1,xLeadTimeID,xShimeTimeID,xFocusID)) {
         return false;
     }
 }
@@ -1611,40 +1587,17 @@ function afShimejikanInputCheck(){
         $("#idSelShimejikan_" + xIdx).focus();
         return false;
     }
-    
-    //リードタイムを「当日」とした曜日の締時間を「24:00～28:00」に変更して更新しようとした場合、アラートを表示し、更新できないようにする。
 
-    var xStrShimejikanList	=　[];  //「24:00～28:00」の締時間
-    xStrShimejikanList = ['00:00','00:30','01:00','01:30','02:00','02:30','03:00','03:30','04:00'];
+    //リードタイム「当日」かつ 締時間「24:00～28:00」の場合は更新できないようにする。
 
-    var xStrYoubiList = [];//リードタイムの曜日
-    xStrYoubiList = ['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'];
+    var xLeadTimeID = ""
+    xLeadTimeID = "#hidNohinbiCheck_";
+    var xShimeTimeID = "";
+    xShimeTimeID = "#idSelShimejikan_";
+    var xFocusID = "";
+    xFocusID = "#idSelShimejikan_";
 
-    var xStrYoubi; //該当曜日記録用
-    xStrYoubi = '';
-    var xCount; //複数の曜日が該当した場合に一番左のセレクトボックスにフォーカスをあてるための記録用
-    xCount = -1;
-
-    for(xIdx = 0; xIdx < 7; xIdx++){
-
-        //「当日」が選択されている
-        if(($("#hidNohinbiCheck_" + xIdx).val()) === "0") {
-            //締時間が「24:00～28:00」の時
-            if((xStrShimejikanList.indexOf($("#idSelShimejikan_" + xIdx).val())) !== -1){
-                //複数の曜日が該当した時
-                if(xCount > -1){
-                    xStrYoubi += '、';
-                } else {
-                    xCount = xIdx; //該当する中で一番左のセレクトボックスの場所
-                }
-                xStrYoubi += xStrYoubiList[xIdx];
-            }
-        }
-    }
-
-    if (xCount > -1){
-        alert(xStrYoubi +  'の締時間が日付を跨いでいるため、受注日が納品日の翌日となります。設定を見直してください。');
-        $("#idSelShimejikan_" + xCount).focus();//該当する曜日の中で一番左のセレクトボックスにフォーカスをあてる
+    if (!afCheckDeleteConfirm(2,1,xLeadTimeID,xShimeTimeID,xFocusID)) {
         return false;
     }
 
@@ -1663,7 +1616,12 @@ function afShimejikanInputCheck(){
 %>
 function afHaisoDeleteConfirm(){
 
-    if (afCheckDeleteConfirm() === true) {
+    var xLeadTimeID = "";
+    xLeadTimeID = "#hidJyouiLeadTime_";
+    var xShimeTimeID = "";
+    xShimeTimeID = "#idlblShimejikan_";
+
+    if (afCheckDeleteConfirm(1,2,xLeadTimeID,xShimeTimeID,"")) {
 
         if ($("#hidTuikaHaisoKbn").val() == "<%=P_CON_TUIKA_HAISO %>" && $("#hidKubun").val() == "<%=P_CON_KBN_KIGYO %>" ){
             //追加配送 AND 企業設定 の場合
@@ -1721,7 +1679,12 @@ function afHaisoDeleteConfirm(){
 %>
 function afShimejikanDeleteConfirm(){
 
-    if (afCheckDeleteConfirm() === true) {
+    var xLeadTimeID = "";
+    xLeadTimeID = "#hidNohinbiCheck_";
+    var xShimeTimeID = "";
+    xShimeTimeID = "#hidJyouiShimejikan_";
+
+    if (afCheckDeleteConfirm(2,2,xLeadTimeID,xShimeTimeID,"")) {
 
         if ($("#hidSTuikaHaisoKbn").val() == "<%=P_CON_TUIKA_HAISO %>" && $("#hidSKubun").val() == <%=P_CON_KBN_KIGYO %>){
             //追加配送 And 企業の場合
@@ -2045,29 +2008,37 @@ function asSMeisaiModify(){
 <%
 '************************************************************************
 '*	JS関数名    : afCheckDeleteConfirm
-'*	機能概要    : 個別設定削除時にリードタイムと締時間の組み合わせ確認
-'*	引数        : 無し
-'*	戻り値      : true:個別設定削除を行う false:行わない
-'*	備考        : 個別設定削除時にリードタイム「当日」かつ 締時間「24:00～28:00」となる場合のチェック
+'*	機能概要    : リードタイムと締時間の組み合わせ確認
+'*	引数        : vHaisoKbn     : 1 = 配送設定 2 = 締時間設定
+'*              : vButtonKbn    : 1 = 更新ボタン 2 = 個別設定削除ボタン
+'*              : vLeadTime     : リードタイム(納品日)のid名
+'*              : vShimeTime    : 締時間のid名
+'*              : vFocusID      : フォーカス対象のセレクトボックスのid名
+'*	備考        : リードタイム「当日」かつ 締時間「24:00～28:00」となる場合のチェック
 '*  更新履歴    : Rev 22.9.29 新規作成 by 村山
 '************************************************************************
 %>
-function afCheckDeleteConfirm() {
-
-    //検索条件：配送
-
-    var xIdx = 0;
-    var xShimejikanList1 = ['24:00 (00:00)','24:30 (00:30)','25:00 (01:00)','25:30 (01:30)',
-    '26:00 (02:00)','26:30 (02:30)','27:00 (03:00)','27:30 (03:30)','28:00 (04:00)'];
+function afCheckDeleteConfirm(vHaisoKbn,vButtonKbn,vLeadTime,vShimeTime,vFocusID) {
 
     var xYoubiList = ['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'];
     var xYoubiText = "";
     var xCount = 0;
+    var xIdx = 0;
+    var xFocusNum = -1;
+    var xShimejikanList = [];
+
+    if (vHaisoKbn === 1) {
+        xShimejikanList.push('24:00 (00:00)','24:30 (00:30)','25:00 (01:00)','25:30 (01:30)','26:00 (02:00)','26:30 (02:30)','27:00 (03:00)','27:30 (03:30)','28:00 (04:00)');
+    } else {
+        xShimejikanList.push('00:00','00:30','01:00','01:30','02:00','02:30','03:00','03:30','04:00');
+    }
 
     for (xIdx = 0; xIdx < 7; xIdx++) {
-        if(((xShimejikanList1.indexOf($("#idlblShimejikan_" + xIdx).val())) !== -1) && ($("#hidJyouiLeadTime_" + xIdx).val() === "0")) {
+        if(((xShimejikanList.indexOf($(vShimeTime + xIdx).val())) !== -1) && ($(vLeadTime + xIdx).val() === "0")) {
             if (xCount > 0) {
                 xYoubiText += "、";
+            } else {
+                xFocusNum = xIdx;
             }
             xYoubiText += xYoubiList[xIdx];
             xCount ++;
@@ -2075,30 +2046,12 @@ function afCheckDeleteConfirm() {
     }   
     
     if (xCount > 0) {
-        alert(xYoubiText +  "の締時間が日付を跨いでいるため、受注日が納品日の翌日となります。設定を見直してください。");  
-        return false;
-    }
-
-    //検索条件：締時間
-
-    var xShimejikanList2 = ['00:00','00:30','01:00','01:30','02:00','02:30','03:00','03:30','04:00'];
-    xYoubiText = "";
-    xCount = 0;
-
-    for (xIdx = 0; xIdx < 7; xIdx++) {
-        if(((xShimejikanList2.indexOf($("#hidJyouiShimejikan_" + xIdx).val())) !== -1) && ($("#hidNohinbiCheck_" + xIdx).val() === "0")) {
-            if (xCount > 0) {
-                xYoubiText += "、";
-            }
-            xYoubiText += xYoubiList[xIdx];
-            xCount ++;
-        }
-    }
-
-    if (xCount > 0) {
         alert(xYoubiText +  "の締時間が日付を跨いでいるため、受注日が納品日の翌日となります。設定を見直してください。");
+        if (vButtonKbn === 1) {
+            $(vFocusID + xFocusNum).focus();
+        }
         return false;
-    } 
+    }
 
     return true;
 }
