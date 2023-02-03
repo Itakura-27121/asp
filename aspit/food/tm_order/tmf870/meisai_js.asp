@@ -1674,7 +1674,6 @@ function afHaisoDeleteConfirm(){
 
     for (xIdx = 0; xIdx < 7; xIdx++) {
         if(((xShimejikanList.indexOf($("#idlblShimejikan_" + xIdx).val())) !== -1) && ($("#hidJyouiLeadTime_" + xIdx).val() === "0")) {
-            xIsOverShimeTime = true;
             if (xCount > 0) {
                 xYoubiText += "、";
             }
@@ -1738,45 +1737,69 @@ function afHaisoDeleteConfirm(){
 '*  更新履歴    : Rev 13.9.30 新規作成 by 内田
 '*              : Rev 14.5.19 追加配送設定機能追加 by 内田
 '*              : Rev 14.9.29 追加配送設定機能を追加(文言修正等) by 森川
+'*              : Rev 23.2.2 No.339_配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
 %>
 function afShimejikanDeleteConfirm(){
 
-    if ($("#hidSTuikaHaisoKbn").val() == "<%=P_CON_TUIKA_HAISO %>" && $("#hidSKubun").val() == <%=P_CON_KBN_KIGYO %>){
-        //追加配送 And 企業の場合
-        //削除確認
-        if (!confirm("上位の締時間設定が存在しない為、\nこの設定を削除すると発注入力済みのものが\n締められない可能性がありますが、よろしいでしょうか？")) {
-	        return;
+    //個別設定削除時にリードタイム「当日」かつ 締時間「24:00～28:00」となる場合のチェック
+    var xIdx = 0;
+    var xShimejikanList = ['00:00','00:30','01:00','01:30','02:00','02:30','03:00','03:30','04:00'];
+
+    var xYoubiList = ['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'];
+    var xYoubiText = "";
+    var xCount = 0;
+
+    for (xIdx = 0; xIdx < 7; xIdx++) {
+        if(((xShimejikanList.indexOf($("#hidJyouiShimejikan_" + xIdx).val())) !== -1) && ($("#hidNohinbiCheck_" + xIdx).val() === "0")) {
+            if (xCount > 0) {
+                xYoubiText += "、";
+            }
+            xYoubiText += xYoubiList[xIdx];
+            xCount ++;
         }
-	    //締時間削除処理
-        afShimejikanDelete();
-    }else{
-        //通常配送 Or 企業以外の場合
-	    // ajaxWait画像を表示
-	    afAjaxWaitShow();
+    }
 
-	    // Ajax実行
-	    $.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
+    if (xCount > 0) {
+        alert(xYoubiText +  'の締時間が日付を跨いでいるため、受注日が納品日の翌日となります。設定を見直してください。');  
+    } else {
 
-	    var xDataMap = {
-		      strLogName        : "<% = apstrLogName %>"
-		    , strSysDateTime    : "<% = apstrSysDateTime %>"
-		    , intDelUpdFlg      : <%=P_CON_MODIFY_FLG_DELETE %>
-		    , intHaisoShimeKbn  : <%=P_CON_HAISOSHIME_KBN_SHIMEJIKAN %>
-		    , intTenpoKubun     : $("#hidSKubun").val()
-		    , lngKigyoCD        : $("#hidSKigyoCD").val()
-		    , lngSEigyoshoCD    : $("#hidSSEigyoshoCD").val()
-		    , intTenpoCD        : $("#hidSTenpoCD").val()
-		    , intHaisoCD        : $("#hidSHaisoCD").val()
-		    , intTuikaHaisoKbn  : $("#hidSTuikaHaisoKbn").val()
-	    }
+        if ($("#hidSTuikaHaisoKbn").val() == "<%=P_CON_TUIKA_HAISO %>" && $("#hidSKubun").val() == <%=P_CON_KBN_KIGYO %>){
+            //追加配送 And 企業の場合
+            //削除確認
+            if (!confirm("上位の締時間設定が存在しない為、\nこの設定を削除すると発注入力済みのものが\n締められない可能性がありますが、よろしいでしょうか？")) {
+	            return;
+            }
+	        //締時間削除処理
+            afShimejikanDelete();
+        }else{
+            //通常配送 Or 企業以外の場合
+	        // ajaxWait画像を表示
+	        afAjaxWaitShow();
 
-	    asDebugShowMap(xDataMap)
-	    $("#idShimejikanSetteiLayerConfirm").load
-		    (  "../tmf870/meisai_Confirm_ajax.asp"
-		      , xDataMap
-		      , function(text, status) {asDeleteConfirm_CallBack(text, status, <%=P_CON_HAISOSHIME_KBN_SHIMEJIKAN %>);}
-		    );
+	        // Ajax実行
+	        $.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
+
+	        var xDataMap = {
+		          strLogName        : "<% = apstrLogName %>"
+		        , strSysDateTime    : "<% = apstrSysDateTime %>"
+		        , intDelUpdFlg      : <%=P_CON_MODIFY_FLG_DELETE %>
+		        , intHaisoShimeKbn  : <%=P_CON_HAISOSHIME_KBN_SHIMEJIKAN %>
+		        , intTenpoKubun     : $("#hidSKubun").val()
+		        , lngKigyoCD        : $("#hidSKigyoCD").val()
+		        , lngSEigyoshoCD    : $("#hidSSEigyoshoCD").val()
+		        , intTenpoCD        : $("#hidSTenpoCD").val()
+		        , intHaisoCD        : $("#hidSHaisoCD").val()
+		        , intTuikaHaisoKbn  : $("#hidSTuikaHaisoKbn").val()
+	        }
+
+	        asDebugShowMap(xDataMap)
+	        $("#idShimejikanSetteiLayerConfirm").load
+		        (  "../tmf870/meisai_Confirm_ajax.asp"
+		          , xDataMap
+		          , function(text, status) {asDeleteConfirm_CallBack(text, status, <%=P_CON_HAISOSHIME_KBN_SHIMEJIKAN %>);}
+		        );
+        }
     }
 }
 
