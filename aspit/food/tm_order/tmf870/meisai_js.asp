@@ -1448,7 +1448,7 @@ function afHaisoInputCheck(){
     var xFocusID = "";
     xFocusID = "#idSelLeadTime_";
 
-    if (!afCheckDeleteConfirm(1,1,xLeadTimeID,xShimeTimeID,xFocusID)) {
+    if (!afCheckShimeTimeConfirm(1,1,xLeadTimeID,xShimeTimeID,xFocusID)) {
         return false;
     }
 }
@@ -1597,7 +1597,7 @@ function afShimejikanInputCheck(){
     var xFocusID = "";
     xFocusID = "#idSelShimejikan_";
 
-    if (!afCheckDeleteConfirm(2,1,xLeadTimeID,xShimeTimeID,xFocusID)) {
+    if (!afCheckShimeTimeConfirm(2,1,xLeadTimeID,xShimeTimeID,xFocusID)) {
         return false;
     }
 
@@ -1621,7 +1621,7 @@ function afHaisoDeleteConfirm(){
     var xShimeTimeID = "";
     xShimeTimeID = "#idlblShimejikan_";
 
-    if (afCheckDeleteConfirm(1,2,xLeadTimeID,xShimeTimeID,"")) {
+    if (afCheckShimeTimeConfirm(1,2,xLeadTimeID,xShimeTimeID,"")) {
 
         if ($("#hidTuikaHaisoKbn").val() == "<%=P_CON_TUIKA_HAISO %>" && $("#hidKubun").val() == "<%=P_CON_KBN_KIGYO %>" ){
             //追加配送 AND 企業設定 の場合
@@ -1684,7 +1684,7 @@ function afShimejikanDeleteConfirm(){
     var xShimeTimeID = "";
     xShimeTimeID = "#hidJyouiShimejikan_";
 
-    if (afCheckDeleteConfirm(2,2,xLeadTimeID,xShimeTimeID,"")) {
+    if (afCheckShimeTimeConfirm(2,2,xLeadTimeID,xShimeTimeID,"")) {
 
         if ($("#hidSTuikaHaisoKbn").val() == "<%=P_CON_TUIKA_HAISO %>" && $("#hidSKubun").val() == <%=P_CON_KBN_KIGYO %>){
             //追加配送 And 企業の場合
@@ -2007,7 +2007,7 @@ function asSMeisaiModify(){
 
 <%
 '************************************************************************
-'*	JS関数名    : afCheckDeleteConfirm
+'*	JS関数名    : afCheckShimeTimeConfirm
 '*	機能概要    : リードタイムと締時間の組み合わせ確認
 '*	引数        : vHaisoKbn     : 1 = 配送設定 2 = 締時間設定
 '*              : vButtonKbn    : 1 = 更新ボタン 2 = 個別設定削除ボタン
@@ -2018,7 +2018,7 @@ function asSMeisaiModify(){
 '*  更新履歴    : Rev 22.9.29 新規作成 by 村山
 '************************************************************************
 %>
-function afCheckDeleteConfirm(vHaisoKbn,vButtonKbn,vLeadTime,vShimeTime,vFocusID) {
+function afCheckShimeTimeConfirm(vHaisoKbn,vButtonKbn,vLeadTime,vShimeTime,vFocusID) {
 
     var xYoubiList = ['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'];
     var xYoubiText = "";
