@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 「入出庫一覧」検索画面のVBScript
 '*  備考        : 
 '*  更新履歴    : Rev 15.2.19 新規作成 by末永
+'*              : Rev 23.2.1   V2A9-398 棚卸関連機能の改修（s-1172）※先行着手分 by 吉村
 '************************************************************************
 
 Sub asInitialize_NyuShukko()
@@ -62,6 +63,7 @@ Function afGetSqlNyuShukko(ByVal vMeisaiGyoKbn, ByVal vMeisaiValueKbn, ByVal vSh
 '*  戻り値      : SQL文字列
 '*  備考        :
 '*  更新履歴    : Rev 15.2.19 新規作成 by末永
+'*              : Rev 23.2.1   V2A9-398 棚卸関連機能の改修（s-1172）※先行着手分 by 吉村
 '************************************************************************
 	Dim xSql
 	Dim xWrapType
@@ -98,30 +100,30 @@ Function afGetSqlNyuShukko(ByVal vMeisaiGyoKbn, ByVal vMeisaiValueKbn, ByVal vSh
 		xSql = xSql & "		  , '' AS 部門名称"
 		xSql = xSql & "		  , 食材.単位"
 		If vShukeiFlg = 0 Then '集計なしの場合
-			xSql = xSql & "		 ,実績.単価"
+			xSql = xSql & "		 ,実績.単価_出力用 AS 単価"
 		Else
 			xSql = xSql & "		 ,0 AS 単価"
 		End If
 		If vMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_MONEY Or vMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_MONEY_ROUND Then
-			xSql = xSql & "		 ," & afWrapFunc("実績.指定期間前理論在庫金額",xWrapType) & " AS 指定期間前理論在庫計"
-			xSql = xSql & "		 ," & afWrapFunc("実績.仕入入庫金額",xWrapType) & " AS 仕入入庫計"
-			xSql = xSql & "		 ," & afWrapFunc("実績.振替入庫金額",xWrapType) & " AS 振替入庫計"
+			xSql = xSql & "		 ," & afWrapFunc("実績.指定期間前理論在庫金額_出力用",xWrapType) & " AS 指定期間前理論在庫計"
+			xSql = xSql & "		 ," & afWrapFunc("実績.仕入入庫金額_出力用",xWrapType) & " AS 仕入入庫計"
+			xSql = xSql & "		 ," & afWrapFunc("実績.振替入庫金額_出力用",xWrapType) & " AS 振替入庫計"
 			If vShukeiFlg = 0 Then
-				xSql = xSql & "		 ,CASE WHEN [M_企業食材].[半製品区分] = 0 THEN NULL ELSE " & afWrapFunc("実績.生産入庫金額",xWrapType) & " END AS 生産入庫計"
+				xSql = xSql & "		 ,CASE WHEN [M_企業食材].[半製品区分] = 0 THEN NULL ELSE " & afWrapFunc("実績.生産入庫金額_出力用",xWrapType) & " END AS 生産入庫計"
 			Else
-				xSql = xSql & "		 ,CASE WHEN MAX([M_企業食材].[半製品区分]) = 1 THEN " & afWrapFunc("実績.生産入庫金額",xWrapType) & " ELSE NULL END AS 生産入庫計"
+				xSql = xSql & "		 ,CASE WHEN MAX([M_企業食材].[半製品区分]) = 1 THEN " & afWrapFunc("実績.生産入庫金額_出力用",xWrapType) & " ELSE NULL END AS 生産入庫計"
 			End If
-			xSql = xSql & "		 ," & afWrapFunc("実績.振替出庫金額",xWrapType) & " AS 振替出庫計"
-			xSql = xSql & "		 ," & afWrapFunc("実績.売上出庫金額",xWrapType) & " AS 売上出庫計"
-			xSql = xSql & "		 ," & afWrapFunc("実績.生産出庫金額",xWrapType) & " AS 生産出庫計"
-			xSql = xSql & "		 ," & afWrapFunc("実績.廃棄出庫金額",xWrapType) & " AS 廃棄出庫計"
+			xSql = xSql & "		 ," & afWrapFunc("実績.振替出庫金額_出力用",xWrapType) & " AS 振替出庫計"
+			xSql = xSql & "		 ," & afWrapFunc("実績.売上出庫金額_出力用",xWrapType) & " AS 売上出庫計"
+			xSql = xSql & "		 ," & afWrapFunc("実績.生産出庫金額_出力用",xWrapType) & " AS 生産出庫計"
+			xSql = xSql & "		 ," & afWrapFunc("実績.廃棄出庫金額_出力用",xWrapType) & " AS 廃棄出庫計"
 			xSql = xSql & "		 ," & afWrapFunc(afGetSqlTanaoroshiShukkoKingaku,xWrapType) & "AS 棚卸出庫計"
 			If vShukeiFlg = 0 Then
-				xSql = xSql & "		 ," & afWrapFunc("実績.棚卸金額",xWrapType) & " AS 棚卸計"
+				xSql = xSql & "		 ," & afWrapFunc("実績.棚卸金額_出力用",xWrapType) & " AS 棚卸計"
 			Else
-				xSql = xSql & "		 ,CASE WHEN COUNT(CASE WHEN 棚卸金額 IS NULL THEN 1 END) > 0 THEN NULL ELSE " & afWrapFunc("実績.棚卸金額",xWrapType) & " END AS 棚卸計"
+				xSql = xSql & "		 ,CASE WHEN COUNT(CASE WHEN 棚卸金額_出力用 IS NULL THEN 1 END) > 0 THEN NULL ELSE " & afWrapFunc("実績.棚卸金額_出力用",xWrapType) & " END AS 棚卸計"
 			End If
-			xSql = xSql & "		 ," & afWrapFunc("実績.指定期間終了時理論在庫金額",xWrapType) & " AS 指定期間終了時理論在庫計"
+			xSql = xSql & "		 ," & afWrapFunc("実績.指定期間終了時理論在庫金額_出力用",xWrapType) & " AS 指定期間終了時理論在庫計"
 			xSql = xSql & "		 ,NULL AS 回転数"
 		Else
 			xSql = xSql & "		 ," & afWrapFunc("実績.指定期間前理論在庫数",xWrapType) & " AS 指定期間前理論在庫計"
@@ -213,31 +215,31 @@ Function afGetSqlNyuShukko(ByVal vMeisaiGyoKbn, ByVal vMeisaiValueKbn, ByVal vSh
 		
 		If vShukeiFlg = 0 Then '集計なしの場合
 			xSql = xSql & "		 , 食材.単位"
-			xSql = xSql & "		 , 実績.単価"
+			xSql = xSql & "		 , 実績.単価_出力用 AS 単価"
 		Else
 			xSql = xSql & "		 ,'' AS 単位"
 			xSql = xSql & "		 ,0 AS 単価"
 		End If
 		If vMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_MONEY Or vMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_MONEY_ROUND Then
-			xSql = xSql & "		 ," & afWrapFunc("実績.指定期間前理論在庫金額",xWrapType) & " AS 指定期間前理論在庫計"
-			xSql = xSql & "		 ," & afWrapFunc("実績.仕入入庫金額",xWrapType) & " AS 仕入入庫計"
-			xSql = xSql & "		 ," & afWrapFunc("実績.振替入庫金額",xWrapType) & " AS 振替入庫計"
+			xSql = xSql & "		 ," & afWrapFunc("実績.指定期間前理論在庫金額_出力用",xWrapType) & " AS 指定期間前理論在庫計"
+			xSql = xSql & "		 ," & afWrapFunc("実績.仕入入庫金額_出力用",xWrapType) & " AS 仕入入庫計"
+			xSql = xSql & "		 ," & afWrapFunc("実績.振替入庫金額_出力用",xWrapType) & " AS 振替入庫計"
 			If vShukeiFlg = 0 Then
-				xSql = xSql & "		 ,CASE WHEN [M_企業食材].[半製品区分] = 0 THEN NULL ELSE " & afWrapFunc("実績.生産入庫金額",xWrapType) & " END AS 生産入庫計"
+				xSql = xSql & "		 ,CASE WHEN [M_企業食材].[半製品区分] = 0 THEN NULL ELSE " & afWrapFunc("実績.生産入庫金額_出力用",xWrapType) & " END AS 生産入庫計"
 			Else
-				xSql = xSql & "		 ,CASE WHEN MAX([M_企業食材].[半製品区分]) = 1 THEN " & afWrapFunc("実績.生産入庫金額",xWrapType) & " ELSE NULL END AS 生産入庫計"
+				xSql = xSql & "		 ,CASE WHEN MAX([M_企業食材].[半製品区分]) = 1 THEN " & afWrapFunc("実績.生産入庫金額_出力用",xWrapType) & " ELSE NULL END AS 生産入庫計"
 			End If
-			xSql = xSql & "		 ," & afWrapFunc("実績.振替出庫金額",xWrapType) & " AS 振替出庫計"
-			xSql = xSql & "		 ," & afWrapFunc("実績.売上出庫金額",xWrapType) & " AS 売上出庫計"
-			xSql = xSql & "		 ," & afWrapFunc("実績.生産出庫金額",xWrapType) & " AS 生産出庫計"
-			xSql = xSql & "		 ," & afWrapFunc("実績.廃棄出庫金額",xWrapType) & " AS 廃棄出庫計"
+			xSql = xSql & "		 ," & afWrapFunc("実績.振替出庫金額_出力用",xWrapType) & " AS 振替出庫計"
+			xSql = xSql & "		 ," & afWrapFunc("実績.売上出庫金額_出力用",xWrapType) & " AS 売上出庫計"
+			xSql = xSql & "		 ," & afWrapFunc("実績.生産出庫金額_出力用",xWrapType) & " AS 生産出庫計"
+			xSql = xSql & "		 ," & afWrapFunc("実績.廃棄出庫金額_出力用",xWrapType) & " AS 廃棄出庫計"
 			xSql = xSql & "		 ," & afWrapFunc(afGetSqlTanaoroshiShukkoKingaku,xWrapType) & "AS 棚卸出庫計"
 			If vShukeiFlg = 0 Then
-				xSql = xSql & "		 ," & afWrapFunc("実績.棚卸金額",xWrapType) & " AS 棚卸計"
+				xSql = xSql & "		 ," & afWrapFunc("実績.棚卸金額_出力用",xWrapType) & " AS 棚卸計"
 			Else
-				xSql = xSql & "		 ,CASE WHEN COUNT(CASE WHEN 棚卸金額 IS NULL THEN 1 END) > 0 THEN NULL ELSE " & afWrapFunc("実績.棚卸金額",xWrapType) & " END AS 棚卸計"
+				xSql = xSql & "		 ,CASE WHEN COUNT(CASE WHEN 棚卸金額_出力用 IS NULL THEN 1 END) > 0 THEN NULL ELSE " & afWrapFunc("実績.棚卸金額_出力用",xWrapType) & " END AS 棚卸計"
 			End If
-			xSql = xSql & "		 ," & afWrapFunc("実績.指定期間終了時理論在庫金額",xWrapType) & " AS 指定期間終了時理論在庫計"
+			xSql = xSql & "		 ," & afWrapFunc("実績.指定期間終了時理論在庫金額_出力用",xWrapType) & " AS 指定期間終了時理論在庫計"
 			xSql = xSql & "		 ,NULL AS 回転数"
 		Else
 			xSql = xSql & "		 ," & afWrapFunc("実績.指定期間前理論在庫数",xWrapType) & " AS 指定期間前理論在庫計"
@@ -361,11 +363,12 @@ Function afGetSqlTanaoroshiShukkoKingaku()
 '*  戻り値      : Sql
 '*  備考        :
 '*  更新履歴    : Rev 15.2.19 新規作成 by末永
+'*              : Rev 23.2.1   V2A9-398 棚卸関連機能の改修（s-1172）※先行着手分 by 吉村
 '************************************************************************
 	Dim xSql
-	xSql = "CASE WHEN 実績.棚卸金額 IS NULL"
-	xSql = xSql & "			   THEN 実績.指定期間前理論在庫金額 + 実績.仕入入庫金額 + 実績.振替入庫金額 + 実績.生産入庫金額 - 実績.振替出庫金額 - 実績.売上出庫金額 - 実績.生産出庫金額 - 実績.廃棄出庫金額 - 実績.指定期間終了時理論在庫金額"
-	xSql = xSql & "			   ELSE 実績.指定期間終了時理論在庫金額 - 実績.棚卸金額"
+	xSql = "CASE WHEN 実績.棚卸金額_出力用 IS NULL"
+	xSql = xSql & "			   THEN 実績.指定期間前理論在庫金額_出力用 + 実績.仕入入庫金額_出力用 + 実績.振替入庫金額_出力用 + 実績.生産入庫金額_出力用 - 実績.振替出庫金額_出力用 - 実績.売上出庫金額_出力用 - 実績.生産出庫金額_出力用 - 実績.廃棄出庫金額_出力用 - 実績.指定期間終了時理論在庫金額_出力用"
+	xSql = xSql & "			   ELSE 実績.指定期間終了時理論在庫金額_出力用 - 実績.棚卸金額_出力用"
 	xSql = xSql & "		  END "
 
 	afGetSqlTanaoroshiShukkoKingaku = xSql 
