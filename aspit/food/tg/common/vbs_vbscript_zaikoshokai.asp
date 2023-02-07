@@ -9,6 +9,7 @@
 '*               : Rev 15.10.21 No.15_050 僄儔乕専抦丄憖嶌儘僌庢摼 怴婯娭悢摫擖 by 枛塱
 '*               : Rev 17.7.3  No.17_015 亂僞僀儉傾僂僩丒撪晹僄儔乕夵慞嘔亃扞壍婰擖昞(s-667) By 摗杮
 '*               : Rev 22.2.21  No.240 扞壍擖椡偵偍偗傞敿惢昳偺昡壙扨壙帺摦峏怴乮s-1100乯 by 楅栘
+'*               : Rev 23.2.1   V2A9-398 扞壍娭楢婡擻偺夵廋乮s-1172乯仸愭峴拝庤暘 by 媑懞
 '************************************************************************
 %>
 
@@ -111,6 +112,8 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
 '*            :   丒WTG_嵼屔徠夛_怘嵽     佀 僉乕崁栚偺搊榐昁恵
 '*            :   丒WTG_嵼屔徠夛_揦曑晹栧 佀 僉乕崁栚+揦曑嬫暘偺搊榐昁恵
 '*            : 懳徾擔寧搙偺G_嵼屔F傑偨偼G_嵼屔棜楌F偑懚嵼偟側偄揦曑晹栧丒怘嵽偺応崌偼幚愌僨乕僞偼嶌惉偝傟側偄
+'*  峏怴棜楌  : Rev ??.??.?? 丠丠丠
+'*            : Rev 23.2.1   V2A9-398 扞壍娭楢婡擻偺夵廋乮s-1172乯仸愭峴拝庤暘 by 媑懞
 '************************************************************************
     Dim xParameterList
     Dim xSql
@@ -129,6 +132,7 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
     Dim xintTankaKeisanKbn      '扨壙寁嶼嬫暘(0:嵟廔巇擖扨壙丄1:寧暿憤暯嬒扨壙丄2:儅僗僞扨壙)
     Dim xintTankaKeisanKbn2     '扨壙寁嶼嬫暘2(0:晹栧扨埵丄1:揦曑扨埵)
     Dim xintTankaKeisanKbn_Han  '扨壙寁嶼嬫暘_敿惢昳(1:怘嵽偺愝掕偵弨嫆偡傞丄2:儅僗僞扨壙)
+    Dim xintTaxIncludedDisplay  '惻崬怘嵽扨壙嬥妟昞帵嬫暘(1:惻崬偺傑傑昞帵 2:惻敳偵偟偰昞帵)
     
     '寧搙丒擔晅忣曬
     Dim xTargetMonth                        '懳徾婜娫寧搙
@@ -167,6 +171,7 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
     xSql = xSql & "            WHEN ? >= VG_婇嬈嵼屔娗棟婜娫.梻寧奐巒擔 AND ? <= VG_婇嬈嵼屔娗棟婜娫.梻寧廔椆擔 THEN 3"
     xSql = xSql & "            ELSE 0"
     xSql = xSql & "        END AS 嵼屔娗棟寧搙嬫暘"
+	xSql = xSql & "     , M_嵼屔狠嫩百.惻崬怘嵽扨壙嬥妟昞帵嬫暘"
     xSql = xSql & "  FROM M_婇嬈 WITH(NOLOCK)"
     xSql = xSql & " INNER JOIN M_嵼屔狠嫩百 WITH(NOLOCK)"
     xSql = xSql & "    ON M_嵼屔狠嫩百.婇嬈CD = M_婇嬈.婇嬈CD"
@@ -195,6 +200,7 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
         xintTankaKeisanKbn      = CInt(xTempTbl(4, 0))
         xintTankaKeisanKbn2     = CInt(xTempTbl(5, 0))
         xintTankaKeisanKbn_Han  = CInt(xTempTbl(6, 0))
+        xintTaxIncludedDisplay  = CInt(xTempTbl(8, 0))
         '嵼屔娗棟寧搙嬫暘
         xintGatsdoKbn           = CInt(xTempTbl(7, 0))
         If xintGatsdoKbn = 0 Then
@@ -296,6 +302,11 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
     xSql = xSql & ", [巜掕婜娫廔椆擔捈嬤扞壍悢]"
     xSql = xSql & ", [巜掕寧搙慜寧枛扞壍悢]"
     xSql = xSql & ", [巜掕寧搙慜寧枛扞壍嬥妟]"
+    xSql = xSql & ", [徚旓惻棪嬫暘]"
+    xSql = xSql & ", [徚旓惻嬫暘]"
+    xSql = xSql & ", [怴徚旓惻嬫暘]"
+    xSql = xSql & ", [怴徚旓惻嬫暘奐巒擔]"
+    xSql = xSql & ", [徚旓惻抂悢張棟嬫暘]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
     xSql = xSql & "  ? AS [SESSIONID]"
@@ -524,6 +535,11 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
         xSql = xSql & ", ROUND(TMP_嵼屔忣曬.慜寧枛扞壍悢, 3)   AS 巜掕寧搙慜寧枛扞壍悢"
         xSql = xSql & ", TMP_嵼屔忣曬.慜寧枛扞壍嬥妟 AS 巜掕寧搙慜寧枛扞壍嬥妟"
     End If
+    xSql = xSql & ", 揦曑巊梡怘嵽.[徚旓惻棪嬫暘]"
+    xSql = xSql & ", 揦曑巊梡怘嵽.[徚旓惻嬫暘]"
+    xSql = xSql & ", 揦曑巊梡怘嵽.[怴徚旓惻嬫暘]"
+    xSql = xSql & ", 揦曑巊梡怘嵽.[怴徚旓惻嬫暘奐巒擔]"
+    xSql = xSql & ", [M_婇嬈巇擖愭].[徚旓惻抂悢張棟嬫暘]"
     'FROM嬪
     If xintGatsdoKbn = 1 Then
         xSql = xSql & "  FROM [G_嵼屔棜楌F] AS TMP_嵼屔忣曬 WITH (NOLOCK, INDEX(PK_G_嵼屔棜楌F)) "
@@ -778,6 +794,10 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
     xSql = xSql & " AND 揦曑巊梡怘嵽.[廔椆擔] > ?"
     Call xParameterList.AddVarchar(vTargetDateFrom, 10)   '巜掕婜娫From擔: varchar(10)
     Call xParameterList.AddVarchar(vTargetDateFrom, 10)   '巜掕婜娫To擔  : varchar(10)
+    'LEFT JOIN [M_婇嬈巇擖愭]
+    xSql = xSql & " LEFT JOIN [M_婇嬈巇擖愭]"
+    xSql = xSql & " ON [M_婇嬈巇擖愭].[婇嬈CD] = 揦曑巊梡怘嵽.婇嬈CD"
+    xSql = xSql & " AND [M_婇嬈巇擖愭].[巇擖愭CD] = 揦曑巊梡怘嵽.巇擖愭CD"
     'WHERE嬪
     xSql = xSql & " WHERE [TMP_嵼屔忣曬].[婇嬈CD] = ?"
     Call xParameterList.AddNumeric(vKigyoCode, 8, 0)   '婇嬈CD, numeric(8,0)
@@ -1552,6 +1572,885 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
         End If
     End If
     
+    '-----------------------------------------------------
+    ' "乣_弌椡梡"崁栚偺峏怴
+    '-----------------------------------------------------
+    If xintTaxIncludedDisplay = 2 Then
+        ' 惻崬怘嵽扨壙嬥妟昞帵嬫暘亖2偺応崌丄撪惻怘嵽側傜偽惻敳寁嶼偡傞
+        xParameterList.Clear
+        xSql = ""
+        xSql = xSql & "UPDATE [WTG_嵼屔徠夛_幚愌] SET"
+        xSql = xSql & " [扨壙_弌椡梡] = TMP.扨壙_弌椡梡"
+        xSql = xSql & ",[巜掕婜娫慜棟榑嵼屔嬥妟_弌椡梡] = TMP.巜掕婜娫慜棟榑嵼屔嬥妟_弌椡梡"
+        xSql = xSql & ",[巇擖擖屔嬥妟_弌椡梡] = TMP.巇擖擖屔嬥妟_弌椡梡"
+        xSql = xSql & ",[怳懼擖屔嬥妟_弌椡梡] = TMP.怳懼擖屔嬥妟_弌椡梡"
+        xSql = xSql & ",[惗嶻擖屔嬥妟_弌椡梡] = TMP.惗嶻擖屔嬥妟_弌椡梡"
+        xSql = xSql & ",[怳懼弌屔嬥妟_弌椡梡] = TMP.怳懼弌屔嬥妟_弌椡梡"
+        xSql = xSql & ",[攧忋弌屔嬥妟_弌椡梡] = TMP.攧忋弌屔嬥妟_弌椡梡"
+        xSql = xSql & ",[惗嶻弌屔嬥妟_弌椡梡] = TMP.惗嶻弌屔嬥妟_弌椡梡"
+        xSql = xSql & ",[攑婞弌屔嬥妟_弌椡梡] = TMP.攑婞弌屔嬥妟_弌椡梡"
+        xSql = xSql & ",[扞壍嬥妟_弌椡梡] = TMP.扞壍嬥妟_弌椡梡"
+        xSql = xSql & ",[巜掕婜娫廔椆帪棟榑嵼屔嬥妟_弌椡梡] = TMP.巜掕婜娫廔椆帪棟榑嵼屔嬥妟_弌椡梡"
+        If xintGatsdoKbn = 3 Then
+            xSql = xSql & ",[巜掕寧搙慜寧枛扞壍嬥妟_弌椡梡] = ROUND([WTG_嵼屔徠夛_幚愌].[巜掕寧搙慜寧枛扞壍悢] * TMP.扨壙_弌椡梡, 0)"
+        Else
+            xSql = xSql & ",[巜掕寧搙慜寧枛扞壍嬥妟_弌椡梡] = TMP.巜掕寧搙慜寧枛扞壍嬥妟_弌椡梡"
+        End If
+        xSql = xSql & " FROM ("
+        xSql = xSql & "SELECT"
+        xSql = xSql & " [WTG_嵼屔徠夛_幚愌].[嶌惉擔帪]"
+        xSql = xSql & ",[WTG_嵼屔徠夛_幚愌].[SESSIONID]"
+        xSql = xSql & ",[WTG_嵼屔徠夛_幚愌].[僒乕僶乕柤]"
+        xSql = xSql & ",[WTG_嵼屔徠夛_幚愌].[婇嬈CD]"
+        xSql = xSql & ",[WTG_嵼屔徠夛_幚愌].[揦曑CD]"
+        xSql = xSql & ",[WTG_嵼屔徠夛_幚愌].[晹栧CD]"
+        xSql = xSql & ",[WTG_嵼屔徠夛_幚愌].[婇嬈怘嵽CD]"
+        xSql = xSql & ",CASE WHEN (CASE WHEN ? >= [怴徚旓惻嬫暘奐巒擔] THEN [怴徚旓惻嬫暘] ELSE [徚旓惻嬫暘] END) = 1"
+        xSql = xSql & " THEN dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([扨壙] * 100) / (100 + (CASE WHEN [徚旓惻棪嬫暘] = 1 THEN (CASE WHEN ? >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN ? >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 3, [徚旓惻抂悢張棟嬫暘])"
+        xSql = xSql & " ELSE [扨壙]"
+        xSql = xSql & " END AS 扨壙_弌椡梡"
+        Call xParameterList.AddVarchar(vTargetDateFrom, 10) '巜掕婜娫From擔 : varchar(10)
+        Call xParameterList.AddVarchar(vTargetDateFrom, 10) '巜掕婜娫From擔 : varchar(10)
+        Call xParameterList.AddVarchar(vTargetDateFrom, 10) '巜掕婜娫From擔 : varchar(10)
+        If xblnCalcFlg_MaeRiron Then
+            xSql = xSql & ",0 AS 巜掕婜娫慜棟榑嵼屔嬥妟_弌椡梡"
+        Else
+            xSql = xSql & ",CASE WHEN (CASE WHEN ? >= [怴徚旓惻嬫暘奐巒擔] THEN [怴徚旓惻嬫暘] ELSE [徚旓惻嬫暘] END) = 1"
+            xSql = xSql & " THEN CONVERT(numeric, ROUND(([巜掕婜娫慜棟榑嵼屔嬥妟] * 100) / (100 + (CASE WHEN [徚旓惻棪嬫暘] = 1 THEN (CASE WHEN ? >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN ? >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 0))"
+            xSql = xSql & " ELSE [巜掕婜娫慜棟榑嵼屔嬥妟]"
+            xSql = xSql & " END AS 巜掕婜娫慜棟榑嵼屔嬥妟_弌椡梡"
+            Call xParameterList.AddVarchar(xTargetMonthEndDate, 10) '寧搙廔椆擔 : varchar(10)
+            Call xParameterList.AddVarchar(xTargetMonthEndDate, 10) '寧搙廔椆擔 : varchar(10)
+            Call xParameterList.AddVarchar(xTargetMonthEndDate, 10) '寧搙廔椆擔 : varchar(10)
+        End If
+        If xblnCalcFlg_Jisseki Then
+            '暿搑惻敳嬥妟傪媮傔傞
+            xSql = xSql & ",0 AS [巇擖擖屔嬥妟_弌椡梡]"
+            xSql = xSql & ",0 AS [怳懼擖屔嬥妟_弌椡梡]"
+            xSql = xSql & ",0 AS [惗嶻擖屔嬥妟_弌椡梡]"
+            xSql = xSql & ",0 AS [怳懼弌屔嬥妟_弌椡梡]"
+            xSql = xSql & ",0 AS [攧忋弌屔嬥妟_弌椡梡]"
+            xSql = xSql & ",0 AS [惗嶻弌屔嬥妟_弌椡梡]"
+            xSql = xSql & ",0 AS [攑婞弌屔嬥妟_弌椡梡]"
+        Else
+            xSql = xSql & ",CASE WHEN (CASE WHEN ? >= [怴徚旓惻嬫暘奐巒擔] THEN [怴徚旓惻嬫暘] ELSE [徚旓惻嬫暘] END) = 1"
+            xSql = xSql & " THEN CONVERT(numeric, ROUND(([巇擖擖屔嬥妟] * 100) / (100 + (CASE WHEN [徚旓惻棪嬫暘] = 1 THEN (CASE WHEN ? >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN ? >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 0))"
+            xSql = xSql & " ELSE [巇擖擖屔嬥妟]"
+            xSql = xSql & " END AS 巇擖擖屔嬥妟_弌椡梡"
+            xSql = xSql & ",CASE WHEN (CASE WHEN ? >= [怴徚旓惻嬫暘奐巒擔] THEN [怴徚旓惻嬫暘] ELSE [徚旓惻嬫暘] END) = 1"
+            xSql = xSql & " THEN CONVERT(numeric, ROUND(([怳懼擖屔嬥妟] * 100) / (100 + (CASE WHEN [徚旓惻棪嬫暘] = 1 THEN (CASE WHEN ? >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN ? >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 0))"
+            xSql = xSql & " ELSE [怳懼擖屔嬥妟]"
+            xSql = xSql & " END AS 怳懼擖屔嬥妟_弌椡梡"
+            xSql = xSql & ",CASE WHEN (CASE WHEN ? >= [怴徚旓惻嬫暘奐巒擔] THEN [怴徚旓惻嬫暘] ELSE [徚旓惻嬫暘] END) = 1"
+            xSql = xSql & " THEN CONVERT(numeric, ROUND(([惗嶻擖屔嬥妟] * 100) / (100 + (CASE WHEN [徚旓惻棪嬫暘] = 1 THEN (CASE WHEN ? >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN ? >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 0))"
+            xSql = xSql & " ELSE [惗嶻擖屔嬥妟]"
+            xSql = xSql & " END AS 惗嶻擖屔嬥妟_弌椡梡"
+            xSql = xSql & ",CASE WHEN (CASE WHEN ? >= [怴徚旓惻嬫暘奐巒擔] THEN [怴徚旓惻嬫暘] ELSE [徚旓惻嬫暘] END) = 1"
+            xSql = xSql & " THEN CONVERT(numeric, ROUND(([怳懼弌屔嬥妟] * 100) / (100 + (CASE WHEN [徚旓惻棪嬫暘] = 1 THEN (CASE WHEN ? >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN ? >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 0))"
+            xSql = xSql & " ELSE [怳懼弌屔嬥妟]"
+            xSql = xSql & " END AS 怳懼弌屔嬥妟_弌椡梡"
+            xSql = xSql & ",CASE WHEN (CASE WHEN ? >= [怴徚旓惻嬫暘奐巒擔] THEN [怴徚旓惻嬫暘] ELSE [徚旓惻嬫暘] END) = 1"
+            xSql = xSql & " THEN CONVERT(numeric, ROUND(([攧忋弌屔嬥妟] * 100) / (100 + (CASE WHEN [徚旓惻棪嬫暘] = 1 THEN (CASE WHEN ? >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN ? >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 0))"
+            xSql = xSql & " ELSE [攧忋弌屔嬥妟]"
+            xSql = xSql & " END AS 攧忋弌屔嬥妟_弌椡梡"
+            xSql = xSql & ",CASE WHEN (CASE WHEN ? >= [怴徚旓惻嬫暘奐巒擔] THEN [怴徚旓惻嬫暘] ELSE [徚旓惻嬫暘] END) = 1"
+            xSql = xSql & " THEN CONVERT(numeric, ROUND(([惗嶻弌屔嬥妟] * 100) / (100 + (CASE WHEN [徚旓惻棪嬫暘] = 1 THEN (CASE WHEN ? >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN ? >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 0))"
+            xSql = xSql & " ELSE [惗嶻弌屔嬥妟]"
+            xSql = xSql & " END AS 惗嶻弌屔嬥妟_弌椡梡"
+            xSql = xSql & ",CASE WHEN (CASE WHEN ? >= [怴徚旓惻嬫暘奐巒擔] THEN [怴徚旓惻嬫暘] ELSE [徚旓惻嬫暘] END) = 1"
+            xSql = xSql & " THEN CONVERT(numeric, ROUND(([攑婞弌屔嬥妟] * 100) / (100 + (CASE WHEN [徚旓惻棪嬫暘] = 1 THEN (CASE WHEN ? >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN ? >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 0))"
+            xSql = xSql & " ELSE [攑婞弌屔嬥妟]"
+            xSql = xSql & " END AS 攑婞弌屔嬥妟_弌椡梡"
+            Dim xIdx
+            For xIdx = 1 To 7
+                Call xParameterList.AddVarchar(xTargetMonthEndDate, 10) '寧搙廔椆擔 : varchar(10)
+                Call xParameterList.AddVarchar(xTargetMonthEndDate, 10) '寧搙廔椆擔 : varchar(10)
+                Call xParameterList.AddVarchar(xTargetMonthEndDate, 10) '寧搙廔椆擔 : varchar(10)
+            Next
+        End If
+        If xblnCalcFlg_TanaMoney Then
+            '暿搑惻敳嬥妟傪媮傔傞
+            xSql = xSql & ",NULL AS [扞壍嬥妟_弌椡梡]"
+        Else
+            xSql = xSql & ",CASE WHEN (CASE WHEN TMP_巜掕婜娫廔椆擔扞壍.[擭寧擔] >= [怴徚旓惻嬫暘奐巒擔] THEN [怴徚旓惻嬫暘] ELSE [徚旓惻嬫暘] END) = 1"
+            xSql = xSql & " THEN ROUND(dbo.fn_嬥妟寁嶼_彫悢抂悢張棟((TMP_巜掕婜娫廔椆擔扞壍.[扞壍扨壙] * 100) / (100 + (CASE WHEN [徚旓惻棪嬫暘] = 1 THEN (CASE WHEN TMP_巜掕婜娫廔椆擔扞壍.[擭寧擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN TMP_巜掕婜娫廔椆擔扞壍.[擭寧擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 3, [徚旓惻抂悢張棟嬫暘]) * TMP_巜掕婜娫廔椆擔扞壍.[扞壍悢], 0)"
+            xSql = xSql & " ELSE [WTG_嵼屔徠夛_幚愌].[扞壍嬥妟]"
+            xSql = xSql & " END AS 扞壍嬥妟_弌椡梡"
+        End If
+        If xblnCalcFlg_AtoRiron Then
+            '暿搑惻敳嬥妟傪媮傔傞
+            xSql = xSql & ",0 AS [巜掕婜娫廔椆帪棟榑嵼屔嬥妟_弌椡梡]"
+        Else
+            xSql = xSql & ",CASE WHEN (CASE WHEN ? >= [怴徚旓惻嬫暘奐巒擔] THEN [怴徚旓惻嬫暘] ELSE [徚旓惻嬫暘] END) = 1"
+            xSql = xSql & " THEN CONVERT(numeric, ROUND(([巜掕婜娫廔椆帪棟榑嵼屔嬥妟] * 100) / (100 + (CASE WHEN [徚旓惻棪嬫暘] = 1 THEN (CASE WHEN ? >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN ? >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 0))"
+            xSql = xSql & " ELSE [巜掕婜娫廔椆帪棟榑嵼屔嬥妟]"
+            xSql = xSql & " END AS 巜掕婜娫廔椆帪棟榑嵼屔嬥妟_弌椡梡"
+            Call xParameterList.AddVarchar(xTargetMonthEndDate, 10) '寧搙廔椆擔 : varchar(10)
+            Call xParameterList.AddVarchar(xTargetMonthEndDate, 10) '寧搙廔椆擔 : varchar(10)
+            Call xParameterList.AddVarchar(xTargetMonthEndDate, 10) '寧搙廔椆擔 : varchar(10)
+        End If
+        If xintGatsdoKbn <> 3 Then
+            xSql = xSql & ",CASE WHEN (CASE WHEN ? >= [怴徚旓惻嬫暘奐巒擔] THEN [怴徚旓惻嬫暘] ELSE [徚旓惻嬫暘] END) = 1"
+            xSql = xSql & " THEN CONVERT(numeric, ROUND(([巜掕寧搙慜寧枛扞壍嬥妟] * 100) / (100 + (CASE WHEN [徚旓惻棪嬫暘] = 1 THEN (CASE WHEN ? >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN ? >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 0))"
+            xSql = xSql & " ELSE [巜掕寧搙慜寧枛扞壍嬥妟]"
+            xSql = xSql & " END AS 巜掕寧搙慜寧枛扞壍嬥妟_弌椡梡"
+            Call xParameterList.AddVarchar(xTargetMonthEndDate, 10) '寧搙廔椆擔 : varchar(10)
+            Call xParameterList.AddVarchar(xTargetMonthEndDate, 10) '寧搙廔椆擔 : varchar(10)
+            Call xParameterList.AddVarchar(xTargetMonthEndDate, 10) '寧搙廔椆擔 : varchar(10)
+        End If
+        xSql = xSql & " FROM [WTG_嵼屔徠夛_幚愌] WITH(NOLOCK)"
+        xSql = xSql & " LEFT JOIN [M_狠嫩百] WITH(NOLOCK)"
+        xSql = xSql & " ON [M_狠嫩百].[ID] = 1"
+        If Not(xblnCalcFlg_TanaMoney) Then
+            xSql = xSql & " LEFT JOIN G_扞壍F AS TMP_巜掕婜娫廔椆擔扞壍 WITH(NOLOCK)"
+            xSql = xSql & " ON TMP_巜掕婜娫廔椆擔扞壍.[婇嬈CD] = [WTG_嵼屔徠夛_幚愌].[婇嬈CD]"
+            xSql = xSql & " AND TMP_巜掕婜娫廔椆擔扞壍.[揦曑CD] = [WTG_嵼屔徠夛_幚愌].[揦曑CD]"
+            xSql = xSql & " AND TMP_巜掕婜娫廔椆擔扞壍.[晹栧CD] = [WTG_嵼屔徠夛_幚愌].[晹栧CD]"
+            xSql = xSql & " AND TMP_巜掕婜娫廔椆擔扞壍.[婇嬈怘嵽CD] = [WTG_嵼屔徠夛_幚愌].[婇嬈怘嵽CD]"
+            xSql = xSql & " AND TMP_巜掕婜娫廔椆擔扞壍.[擭寧擔] = ?"
+            Call xParameterList.AddVarchar(vTargetDateTo, 10)   '巜掕婜娫To, varchar(10)
+        End If
+        xSql = xSql & " WHERE [WTG_嵼屔徠夛_幚愌].[嶌惉擔帪] = ?"
+        xSql = xSql & " AND [WTG_嵼屔徠夛_幚愌].[SESSIONID] = ?"
+        xSql = xSql & " AND [WTG_嵼屔徠夛_幚愌].[僒乕僶乕柤] = ?"
+        Call xParameterList.AddVarchar(vCreateDate, 19)  '嶌惉擔帪   : varchar(19)
+        Call xParameterList.AddVarchar(vSessionId, 20)   'SESSIONID  : varchar(20)
+        Call xParameterList.AddVarchar(vServerName, 20)  '僒乕僶乕柤 : varchar(20)
+        xSql = xSql & ") AS TMP"
+        xSql = xSql & " WHERE [WTG_嵼屔徠夛_幚愌].[嶌惉擔帪] = TMP.[嶌惉擔帪]"
+        xSql = xSql & " AND [WTG_嵼屔徠夛_幚愌].[SESSIONID] = TMP.[SESSIONID]"
+        xSql = xSql & " AND [WTG_嵼屔徠夛_幚愌].[僒乕僶乕柤] = TMP.[僒乕僶乕柤]"
+        xSql = xSql & " AND [WTG_嵼屔徠夛_幚愌].[婇嬈CD] = TMP.[婇嬈CD]"
+        xSql = xSql & " AND [WTG_嵼屔徠夛_幚愌].[揦曑CD] = TMP.[揦曑CD]"
+        xSql = xSql & " AND [WTG_嵼屔徠夛_幚愌].[晹栧CD] = TMP.[晹栧CD]"
+        xSql = xSql & " AND [WTG_嵼屔徠夛_幚愌].[婇嬈怘嵽CD] = TMP.[婇嬈怘嵽CD]"
+        'UPDATE幚峴
+        xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "cfCalcRironZanRange(vbs_vbscript_zaikoshokai.asp)", vLogName, vDebugFlg)
+        If xResultCode <> SQL_SUCCESS Then
+            apblnRetryPossible_ZaikoShokai = cfSystemRetryPossible(xResultCode)
+            Set xParameterList = Nothing
+            Exit Function
+        End If
+        
+        '幚愌僥乕僽儖偺嶲徠
+        If xblnCalcFlg_Jisseki Or xblnCalcFlg_MaeRiron Or xblnCalcFlg_AtoRiron Then
+            '仠G_弌屔F偐傜僨乕僞庢摼
+            xParameterList.Clear
+            xTempTableName = "#temp_tgf480_UriSeiOUT"
+            xSql = ""
+            xSql = xSql & "SELECT * INTO " & xTempTableName
+            xSql = xSql & " FROM"
+            xSql = xSql & " (SELECT"
+            xSql = xSql & "       [G_弌屔F].[婇嬈CD]"
+            xSql = xSql & "     , [G_弌屔F].[揦曑CD]"
+            xSql = xSql & "     , [G_弌屔F].[晹栧CD]"
+            xSql = xSql & "     , [G_弌屔F].[婇嬈怘嵽CD]"
+            If xblnCalcFlg_Jisseki Then
+                xSql = xSql & " , SUM(CASE WHEN [G_弌屔F].[弌屔擔] >= ? AND [G_弌屔F].[弌屔嬫暘] = 0"
+                xSql = xSql & "       THEN (CASE WHEN (CASE WHEN [G_弌屔F].[弌屔擔] >= [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘奐巒擔] THEN [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘] ELSE [WTG_嵼屔徠夛_幚愌].[徚旓惻嬫暘] END) = 1 THEN ROUND(dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_弌屔F].[弌屔扨壙] * 100) / (100 + (CASE WHEN [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘] = 1 THEN (CASE WHEN [G_弌屔F].[弌屔擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN [G_弌屔F].[弌屔擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 3, [WTG_嵼屔徠夛_幚愌].[徚旓惻抂悢張棟嬫暘]) * [G_弌屔F].[弌屔悢検], 0) ELSE [G_弌屔F].[弌屔嬥妟] END)"
+                xSql = xSql & "       ELSE 0"
+                xSql = xSql & "       END) AS 嬥妟_攧忋"
+                xSql = xSql & " , SUM(CASE WHEN [G_弌屔F].[弌屔擔] >= ? AND [G_弌屔F].[弌屔嬫暘] = 2"
+                xSql = xSql & "       THEN (CASE WHEN (CASE WHEN [G_弌屔F].[弌屔擔] >= [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘奐巒擔] THEN [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘] ELSE [WTG_嵼屔徠夛_幚愌].[徚旓惻嬫暘] END) = 1 THEN ROUND(dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_弌屔F].[弌屔扨壙] * 100) / (100 + (CASE WHEN [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘] = 1 THEN (CASE WHEN [G_弌屔F].[弌屔擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN [G_弌屔F].[弌屔擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 3, [WTG_嵼屔徠夛_幚愌].[徚旓惻抂悢張棟嬫暘]) * [G_弌屔F].[弌屔悢検], 0) ELSE [G_弌屔F].[弌屔嬥妟] END)"
+                xSql = xSql & "       ELSE 0"
+                xSql = xSql & "       END) AS 嬥妟_惗嶻"
+                Call xParameterList.AddVarchar(vTargetDateFrom, 10)   '巜掕婜娫From擔 : varchar(10)
+                Call xParameterList.AddVarchar(vTargetDateFrom, 10)   '巜掕婜娫From擔 : varchar(10)
+            End If
+            If xblnCalcFlg_MaeRiron Then
+                xSql = xSql & " , SUM(CASE WHEN [G_弌屔F].[弌屔擔] > ISNULL([WTG_嵼屔徠夛_幚愌].[巜掕婜娫奐巒擔捈嬤扞壍擔], ?) AND [G_弌屔F].[弌屔擔] < ?"
+                xSql = xSql & "       THEN (CASE WHEN (CASE WHEN [G_弌屔F].[弌屔擔] >= [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘奐巒擔] THEN [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘] ELSE [WTG_嵼屔徠夛_幚愌].[徚旓惻嬫暘] END) = 1 THEN ROUND(dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_弌屔F].[弌屔扨壙] * 100) / (100 + (CASE WHEN [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘] = 1 THEN (CASE WHEN [G_弌屔F].[弌屔擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN [G_弌屔F].[弌屔擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 3, [WTG_嵼屔徠夛_幚愌].[徚旓惻抂悢張棟嬫暘]) * [G_弌屔F].[弌屔悢検], 0) ELSE [G_弌屔F].[弌屔嬥妟] END)"
+                xSql = xSql & "       ELSE 0"
+                xSql = xSql & "       END) AS 嬥妟_奐巒"
+                Call xParameterList.AddVarchar(xPreviousDate_TargetMonthStartDate, 10)  '巜掕婜娫慜寧搙嵟廔擔  : varchar(10)
+                Call xParameterList.AddVarchar(vTargetDateFrom, 10)                     '巜掕婜娫From擔        : varchar(10)
+            End If
+            If xblnCalcFlg_AtoRiron Then
+                xSql = xSql & " , SUM(CASE WHEN [G_弌屔F].[弌屔擔] > ISNULL([WTG_嵼屔徠夛_幚愌].[巜掕婜娫廔椆擔捈嬤扞壍擔], ?)"
+                xSql = xSql & "       THEN (CASE WHEN (CASE WHEN [G_弌屔F].[弌屔擔] >= [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘奐巒擔] THEN [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘] ELSE [WTG_嵼屔徠夛_幚愌].[徚旓惻嬫暘] END) = 1 THEN ROUND(dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_弌屔F].[弌屔扨壙] * 100) / (100 + (CASE WHEN [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘] = 1 THEN (CASE WHEN [G_弌屔F].[弌屔擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN [G_弌屔F].[弌屔擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 3, [WTG_嵼屔徠夛_幚愌].[徚旓惻抂悢張棟嬫暘]) * [G_弌屔F].[弌屔悢検], 0) ELSE [G_弌屔F].[弌屔嬥妟] END)"
+                xSql = xSql & "       ELSE 0"
+                xSql = xSql & "       END) AS 嬥妟_廔椆"
+                Call xParameterList.AddVarchar(xPreviousDate_TargetMonthStartDate, 10)  '巜掕婜娫慜寧搙嵟廔擔  : varchar(10)
+            End If
+            xSql = xSql & "  FROM [G_弌屔F] WITH(NOLOCK, INDEX(IDX_G_弌屔F3))"
+            xSql = xSql & " INNER JOIN [WTG_嵼屔徠夛_幚愌] WITH(NOLOCK)"
+            xSql = xSql & "    ON [WTG_嵼屔徠夛_幚愌].[嶌惉擔帪]   = ?"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[SESSIONID]  = ?"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[僒乕僶乕柤] = ?"
+            Call xParameterList.AddVarchar(vCreateDate, 19)  '嶌惉擔帪   : varchar(19)
+            Call xParameterList.AddVarchar(vSessionId, 20)   'SESSIONID  : varchar(20)
+            Call xParameterList.AddVarchar(vServerName, 20)  '僒乕僶乕柤 : varchar(20)
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[婇嬈CD] = [G_弌屔F].[婇嬈CD]"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[揦曑CD] = [G_弌屔F].[揦曑CD]"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[晹栧CD] = [G_弌屔F].[晹栧CD]"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[婇嬈怘嵽CD] = [G_弌屔F].[婇嬈怘嵽CD]"
+            xSql = xSql & "  LEFT JOIN [M_狠嫩百] WITH(NOLOCK)"
+            xSql = xSql & "    ON [M_狠嫩百].[ID] = 1"
+            xSql = xSql & " WHERE [G_弌屔F].[婇嬈CD] = ?"
+            xSql = xSql & "   AND [G_弌屔F].[弌屔擔] BETWEEN ? AND ?"
+            Call xParameterList.AddNumeric(vKigyoCode, 8, 0)           '婇嬈CD             : numeric(8,0)
+            Call xParameterList.AddVarchar(xTargetMonthStartDate, 10)  '巜掕婜娫寧搙奐巒擔 : varchar(10)
+            Call xParameterList.AddVarchar(vTargetDateTo, 10)          '巜掕婜娫To擔       : varchar(10)
+            xSql = xSql & " GROUP BY"
+            xSql = xSql & "       [G_弌屔F].[婇嬈CD]"
+            xSql = xSql & "     , [G_弌屔F].[揦曑CD]"
+            xSql = xSql & "     , [G_弌屔F].[晹栧CD]"
+            xSql = xSql & "     , [G_弌屔F].[婇嬈怘嵽CD]"
+            xSql = xSql & " ) WK"
+            xSql = xSql & " OPTION(RECOMPILE)"
+            xSql = xSql & ";"
+            xSql = xSql & "UPDATE [WTG_嵼屔徠夛_幚愌] "
+            xSql = xSql & " SET [徚旓惻棪嬫暘] = [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘]" '僟儈乕峏怴
+            If xblnCalcFlg_Jisseki Then
+                xSql = xSql & ",[攧忋弌屔嬥妟_弌椡梡] = ISNULL(TMP_攧忋惗嶻弌屔F.[嬥妟_攧忋],0)"
+                xSql = xSql & ",[惗嶻弌屔嬥妟_弌椡梡] = ISNULL(TMP_攧忋惗嶻弌屔F.[嬥妟_惗嶻],0)"
+            End If
+            If xblnCalcFlg_MaeRiron Then
+                xSql = xSql & ",[巜掕婜娫慜棟榑嵼屔嬥妟_弌椡梡] = [巜掕婜娫慜棟榑嵼屔嬥妟_弌椡梡] - ISNULL(TMP_攧忋惗嶻弌屔F.嬥妟_奐巒,0)"
+            End If
+            If xblnCalcFlg_AtoRiron Then
+                xSql = xSql & ",[巜掕婜娫廔椆帪棟榑嵼屔嬥妟_弌椡梡] = [巜掕婜娫廔椆帪棟榑嵼屔嬥妟_弌椡梡] - ISNULL(TMP_攧忋惗嶻弌屔F.嬥妟_廔椆,0)"
+            End If
+            xSql = xSql & "  FROM [WTG_嵼屔徠夛_幚愌]"
+            xSql = xSql & " INNER JOIN " & xTempTableName & " AS TMP_攧忋惗嶻弌屔F"
+            xSql = xSql & "    ON [TMP_攧忋惗嶻弌屔F].[婇嬈CD] = [WTG_嵼屔徠夛_幚愌].[婇嬈CD]"
+            xSql = xSql & "   AND [TMP_攧忋惗嶻弌屔F].[揦曑CD] = [WTG_嵼屔徠夛_幚愌].[揦曑CD]"
+            xSql = xSql & "   AND [TMP_攧忋惗嶻弌屔F].[晹栧CD] = [WTG_嵼屔徠夛_幚愌].[晹栧CD]"
+            xSql = xSql & "   AND [TMP_攧忋惗嶻弌屔F].[婇嬈怘嵽CD] = [WTG_嵼屔徠夛_幚愌].[婇嬈怘嵽CD]"
+            xSql = xSql & " WHERE [WTG_嵼屔徠夛_幚愌].[嶌惉擔帪] = ?"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[SESSIONID] = ?"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[僒乕僶乕柤] = ?"
+            Call xParameterList.AddVarchar(vCreateDate, 19)  '嶌惉擔帪   : varchar(19)
+            Call xParameterList.AddVarchar(vSessionId, 20)   'SESSIONID  : varchar(20)
+            Call xParameterList.AddVarchar(vServerName, 20)  '僒乕僶乕柤 : varchar(20)
+            xSql = xSql & " OPTION(RECOMPILE)"
+            xParameterList.CommandTimeout = G_CON_SQL_TIMEOUT_ZAIKOSHOKAI
+            'UPDATE幚峴
+            xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "cfCalcRironZanRange(vbs_vbscript_zaikoshokai.asp)", vLogName, vDebugFlg)
+            If xResultCode <> SQL_SUCCESS Then
+                apblnRetryPossible_ZaikoShokai = cfSystemRetryPossible(xResultCode)
+                Set xParameterList = Nothing
+                Exit Function
+            End If
+            
+            
+            '仠G_怳懼F偐傜僨乕僞庢摼  仸怳懼尦暘偺傒
+            xParameterList.Clear
+            xSql = ""
+            xSql = xSql & "UPDATE [WTG_嵼屔徠夛_幚愌] "
+            xSql = xSql & " SET [徚旓惻棪嬫暘] = [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘]" '僟儈乕峏怴
+            If xblnCalcFlg_Jisseki Then
+                xSql = xSql & ",[怳懼擖屔嬥妟_弌椡梡] = ISNULL(TMP_怳懼F.擖屔嬥妟,0)"
+                xSql = xSql & ",[怳懼弌屔嬥妟_弌椡梡] = ISNULL(TMP_怳懼F.弌屔嬥妟,0)"
+            End If
+            If xblnCalcFlg_MaeRiron Then
+                xSql = xSql & ",[巜掕婜娫慜棟榑嵼屔嬥妟_弌椡梡] = [巜掕婜娫慜棟榑嵼屔嬥妟_弌椡梡] + ISNULL(TMP_怳懼F.擖屔嬥妟_奐巒,0) - ISNULL(TMP_怳懼F.弌屔嬥妟_奐巒,0)"
+            End If
+            If xblnCalcFlg_AtoRiron Then
+                xSql = xSql & ",[巜掕婜娫廔椆帪棟榑嵼屔嬥妟_弌椡梡] = [巜掕婜娫廔椆帪棟榑嵼屔嬥妟_弌椡梡] + ISNULL(TMP_怳懼F.擖屔嬥妟_廔椆,0) - ISNULL(TMP_怳懼F.弌屔嬥妟_廔椆,0)"
+            End If
+            xSql = xSql & "  FROM [WTG_嵼屔徠夛_幚愌]"
+            xSql = xSql & " INNER JOIN ("
+            xSql = xSql & " SELECT"
+            xSql = xSql & "       [G_怳懼F].[婇嬈CD]"
+            xSql = xSql & "     , [G_怳懼F].[怳懼尦揦曑CD] AS 揦曑CD"
+            xSql = xSql & "     , [G_怳懼F].[怳懼尦晹栧CD] AS 晹栧CD"
+            xSql = xSql & "     , [G_怳懼F].[婇嬈怘嵽CD]"
+            If xblnCalcFlg_Jisseki Then
+                xSql = xSql & " , -1 * SUM(CASE WHEN (M_怳懼尦揦曑.揦曑嬫暘 =  0 AND M_怳懼愭揦曑.揦曑嬫暘 <> 0) AND G_怳懼F.怳懼擔 >= ?"
+                xSql = xSql & "            THEN (CASE WHEN (CASE WHEN [G_怳懼F].[怳懼擔] >= [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘奐巒擔] THEN [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘] ELSE [WTG_嵼屔徠夛_幚愌].[徚旓惻嬫暘] END) = 1 THEN ROUND(dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_怳懼F].[怳懼扨壙] * 100) / (100 + (CASE WHEN [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘] = 1 THEN (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 3, [WTG_嵼屔徠夛_幚愌].[徚旓惻抂悢張棟嬫暘]) * [G_怳懼F].[怳懼悢検], 0) ELSE [G_怳懼F].[怳懼嬥妟] END)"
+                xSql = xSql & "            ELSE 0"
+                xSql = xSql & "            END) AS 擖屔嬥妟"
+                Call xParameterList.AddVarchar(vTargetDateFrom, 10)   '巜掕婜娫From擔 : varchar(10)
+                xSql = xSql & " ,      SUM(CASE WHEN (M_怳懼尦揦曑.揦曑嬫暘 <> 0 OR  M_怳懼愭揦曑.揦曑嬫暘 =  0) AND G_怳懼F.怳懼擔 >= ?"
+                xSql = xSql & "            THEN (CASE WHEN (CASE WHEN [G_怳懼F].[怳懼擔] >= [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘奐巒擔] THEN [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘] ELSE [WTG_嵼屔徠夛_幚愌].[徚旓惻嬫暘] END) = 1 THEN ROUND(dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_怳懼F].[怳懼扨壙] * 100) / (100 + (CASE WHEN [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘] = 1 THEN (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 3, [WTG_嵼屔徠夛_幚愌].[徚旓惻抂悢張棟嬫暘]) * [G_怳懼F].[怳懼悢検], 0) ELSE [G_怳懼F].[怳懼嬥妟] END)"
+                xSql = xSql & "            ELSE 0"
+                xSql = xSql & "            END) AS 弌屔嬥妟"
+                Call xParameterList.AddVarchar(vTargetDateFrom, 10)   '巜掕婜娫From擔 : varchar(10)
+            End If
+            If xblnCalcFlg_MaeRiron Then
+                xSql = xSql & " , -1 * SUM(CASE WHEN (M_怳懼尦揦曑.揦曑嬫暘 =  0 AND M_怳懼愭揦曑.揦曑嬫暘 <> 0) AND [G_怳懼F].[怳懼擔] > ISNULL([WTG_嵼屔徠夛_幚愌].[巜掕婜娫奐巒擔捈嬤扞壍擔], ?) AND [G_怳懼F].[怳懼擔] < ?"
+                xSql = xSql & "            THEN (CASE WHEN (CASE WHEN [G_怳懼F].[怳懼擔] >= [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘奐巒擔] THEN [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘] ELSE [WTG_嵼屔徠夛_幚愌].[徚旓惻嬫暘] END) = 1 THEN ROUND(dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_怳懼F].[怳懼扨壙] * 100) / (100 + (CASE WHEN [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘] = 1 THEN (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 3, [WTG_嵼屔徠夛_幚愌].[徚旓惻抂悢張棟嬫暘]) * [G_怳懼F].[怳懼悢検], 0) ELSE [G_怳懼F].[怳懼嬥妟] END)"
+                xSql = xSql & "            ELSE 0"
+                xSql = xSql & "            END) AS 擖屔嬥妟_奐巒"
+                Call xParameterList.AddVarchar(xPreviousDate_TargetMonthStartDate, 10)  '巜掕婜娫慜寧搙嵟廔擔  : varchar(10)
+                Call xParameterList.AddVarchar(vTargetDateFrom, 10)                     '巜掕婜娫From擔        : varchar(10)
+                xSql = xSql & " ,      SUM(CASE WHEN (M_怳懼尦揦曑.揦曑嬫暘 <> 0 OR  M_怳懼愭揦曑.揦曑嬫暘 =  0) AND [G_怳懼F].[怳懼擔] > ISNULL([WTG_嵼屔徠夛_幚愌].[巜掕婜娫奐巒擔捈嬤扞壍擔], ?) AND [G_怳懼F].[怳懼擔] < ?"
+                xSql = xSql & "            THEN (CASE WHEN (CASE WHEN [G_怳懼F].[怳懼擔] >= [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘奐巒擔] THEN [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘] ELSE [WTG_嵼屔徠夛_幚愌].[徚旓惻嬫暘] END) = 1 THEN ROUND(dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_怳懼F].[怳懼扨壙] * 100) / (100 + (CASE WHEN [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘] = 1 THEN (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 3, [WTG_嵼屔徠夛_幚愌].[徚旓惻抂悢張棟嬫暘]) * [G_怳懼F].[怳懼悢検], 0) ELSE [G_怳懼F].[怳懼嬥妟] END)"
+                xSql = xSql & "            ELSE 0"
+                xSql = xSql & "            END) AS 弌屔嬥妟_奐巒"
+                Call xParameterList.AddVarchar(xPreviousDate_TargetMonthStartDate, 10)  '巜掕婜娫慜寧搙嵟廔擔  : varchar(10)
+                Call xParameterList.AddVarchar(vTargetDateFrom, 10)                     '巜掕婜娫From擔        : varchar(10)
+            End If
+            If xblnCalcFlg_AtoRiron Then
+                xSql = xSql & " , -1 * SUM(CASE WHEN (M_怳懼尦揦曑.揦曑嬫暘 =  0 AND M_怳懼愭揦曑.揦曑嬫暘 <> 0) AND [G_怳懼F].[怳懼擔] > ISNULL([WTG_嵼屔徠夛_幚愌].[巜掕婜娫廔椆擔捈嬤扞壍擔], ?)"
+                xSql = xSql & "            THEN (CASE WHEN (CASE WHEN [G_怳懼F].[怳懼擔] >= [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘奐巒擔] THEN [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘] ELSE [WTG_嵼屔徠夛_幚愌].[徚旓惻嬫暘] END) = 1 THEN ROUND(dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_怳懼F].[怳懼扨壙] * 100) / (100 + (CASE WHEN [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘] = 1 THEN (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 3, [WTG_嵼屔徠夛_幚愌].[徚旓惻抂悢張棟嬫暘]) * [G_怳懼F].[怳懼悢検], 0) ELSE [G_怳懼F].[怳懼嬥妟] END)"
+                xSql = xSql & "            ELSE 0"
+                xSql = xSql & "            END) AS 擖屔嬥妟_廔椆"
+                Call xParameterList.AddVarchar(xPreviousDate_TargetMonthStartDate, 10)  '巜掕婜娫慜寧搙嵟廔擔  : varchar(10)
+                xSql = xSql & " ,      SUM(CASE WHEN (M_怳懼尦揦曑.揦曑嬫暘 <> 0 OR  M_怳懼愭揦曑.揦曑嬫暘 =  0) AND [G_怳懼F].[怳懼擔] > ISNULL([WTG_嵼屔徠夛_幚愌].[巜掕婜娫廔椆擔捈嬤扞壍擔], ?)"
+                xSql = xSql & "            THEN (CASE WHEN (CASE WHEN [G_怳懼F].[怳懼擔] >= [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘奐巒擔] THEN [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘] ELSE [WTG_嵼屔徠夛_幚愌].[徚旓惻嬫暘] END) = 1 THEN ROUND(dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_怳懼F].[怳懼扨壙] * 100) / (100 + (CASE WHEN [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘] = 1 THEN (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 3, [WTG_嵼屔徠夛_幚愌].[徚旓惻抂悢張棟嬫暘]) * [G_怳懼F].[怳懼悢検], 0) ELSE [G_怳懼F].[怳懼嬥妟] END)"
+                xSql = xSql & "            ELSE 0"
+                xSql = xSql & "            END) AS 弌屔嬥妟_廔椆"
+                Call xParameterList.AddVarchar(xPreviousDate_TargetMonthStartDate, 10)  '巜掕婜娫慜寧搙嵟廔擔  : varchar(10)
+            End If
+            xSql = xSql & "  FROM [G_怳懼F] WITH (NOLOCK, INDEX(IDX_G_怳懼F7))"
+            xSql = xSql & " INNER JOIN [WTG_嵼屔徠夛_幚愌] WITH(NOLOCK)"
+            xSql = xSql & "    ON [WTG_嵼屔徠夛_幚愌].[嶌惉擔帪] = ?"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[SESSIONID] = ?"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[僒乕僶乕柤] = ?"
+            Call xParameterList.AddVarchar(vCreateDate, 19)  '嶌惉擔帪   : varchar(19)
+            Call xParameterList.AddVarchar(vSessionId, 20)   'SESSIONID  : varchar(20)
+            Call xParameterList.AddVarchar(vServerName, 20)  '僒乕僶乕柤 : varchar(20)
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[婇嬈CD] = [G_怳懼F].[婇嬈CD]"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[揦曑CD] = [G_怳懼F].[怳懼愭揦曑CD]"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[晹栧CD] = [G_怳懼F].[怳懼愭晹栧CD]"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[婇嬈怘嵽CD] = [G_怳懼F].[婇嬈怘嵽CD]"
+            xSql = xSql & "  LEFT JOIN [M_狠嫩百] WITH(NOLOCK)"
+            xSql = xSql & "    ON [M_狠嫩百].[ID] = 1"
+            xSql = xSql & "  LEFT JOIN M_揦曑 M_怳懼愭揦曑 WITH (NOLOCK)"
+            xSql = xSql & "    ON M_怳懼愭揦曑.婇嬈CD = G_怳懼F.婇嬈CD"
+            xSql = xSql & "   AND M_怳懼愭揦曑.揦曑CD = G_怳懼F.怳懼愭揦曑CD"
+            xSql = xSql & "  LEFT JOIN M_揦曑 M_怳懼尦揦曑 WITH (NOLOCK)"
+            xSql = xSql & "    ON M_怳懼尦揦曑.婇嬈CD = G_怳懼F.婇嬈CD"
+            xSql = xSql & "   AND M_怳懼尦揦曑.揦曑CD = G_怳懼F.怳懼尦揦曑CD"
+            If xintKeihiKamokuKbn = 0 Then
+                xSql = xSql & "  LEFT JOIN S_怳懼揱昜HF WITH (NOLOCK, INDEX(IDX_S_怳懼揱昜HF1)) "
+                xSql = xSql & "    ON S_怳懼揱昜HF.婇嬈CD = G_怳懼F.婇嬈CD"
+                xSql = xSql & "   AND S_怳懼揱昜HF.怳懼揱昜斣崋 = G_怳懼F.怳懼揱昜斣崋"
+                xSql = xSql & " INNER JOIN M_壢栚 WITH (NOLOCK, INDEX(IDX_M_壢栚1)) "
+                xSql = xSql & "    ON M_壢栚.婇嬈CD = G_怳懼F.婇嬈CD"
+                xSql = xSql & "   AND M_壢栚.壢栚CD = CASE WHEN S_怳懼揱昜HF.怳懼尦壢栚CD = 0 THEN WTG_嵼屔徠夛_幚愌.壢栚CD ELSE ISNULL(S_怳懼揱昜HF.怳懼尦壢栚CD, G_怳懼F.壢栚CD) END "
+                xSql = xSql & "   AND M_壢栚.宱旓嬫暘 <> 1"
+            End If
+            xSql = xSql & " WHERE G_怳懼F.婇嬈CD = ?"
+            xSql = xSql & "   AND G_怳懼F.怳懼擔 BETWEEN ? AND ?"
+            Call xParameterList.AddNumeric(vKigyoCode, 8, 0)           '婇嬈CD             : numeric(8,0)
+            Call xParameterList.AddVarchar(xTargetMonthStartDate, 10)  '巜掕婜娫寧搙奐巒擔 : varchar(10)
+            Call xParameterList.AddVarchar(vTargetDateTo, 10)          '巜掕婜娫To擔       : varchar(10)
+            xSql = xSql & " GROUP BY"
+            xSql = xSql & "       [G_怳懼F].[婇嬈CD]"
+            xSql = xSql & "     , [G_怳懼F].[怳懼尦揦曑CD]"
+            xSql = xSql & "     , [G_怳懼F].[怳懼尦晹栧CD]"
+            xSql = xSql & "     , [G_怳懼F].[婇嬈怘嵽CD]"
+            xSql = xSql & ") AS TMP_怳懼F"
+            xSql = xSql & "    ON [TMP_怳懼F].[婇嬈CD] = [WTG_嵼屔徠夛_幚愌].[婇嬈CD]"
+            xSql = xSql & "   AND [TMP_怳懼F].[揦曑CD] = [WTG_嵼屔徠夛_幚愌].[揦曑CD]"
+            xSql = xSql & "   AND [TMP_怳懼F].[晹栧CD] = [WTG_嵼屔徠夛_幚愌].[晹栧CD]"
+            xSql = xSql & "   AND [TMP_怳懼F].[婇嬈怘嵽CD] = [WTG_嵼屔徠夛_幚愌].[婇嬈怘嵽CD]"
+            xSql = xSql & " WHERE [WTG_嵼屔徠夛_幚愌].[嶌惉擔帪] = ?"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[SESSIONID] = ?"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[僒乕僶乕柤] = ?"
+            Call xParameterList.AddVarchar(vCreateDate, 19)  '嶌惉擔帪   : varchar(19)
+            Call xParameterList.AddVarchar(vSessionId, 20)   'SESSIONID  : varchar(20)
+            Call xParameterList.AddVarchar(vServerName, 20)  '僒乕僶乕柤 : varchar(20)
+            xSql = xSql & " OPTION(RECOMPILE)"
+            xParameterList.CommandTimeout = G_CON_SQL_TIMEOUT_ZAIKOSHOKAI
+            'UPDATE幚峴
+            xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "cfCalcRironZanRange(vbs_vbscript_zaikoshokai.asp)", vLogName, vDebugFlg)
+            If xResultCode <> SQL_SUCCESS Then
+                apblnRetryPossible_ZaikoShokai = cfSystemRetryPossible(xResultCode)
+                Set xParameterList = Nothing
+                Exit Function
+            End If
+            
+            
+            '仠G_怳懼F偐傜僨乕僞庢摼  仸怳懼愭暘偺傒
+            xParameterList.Clear
+            xSql = ""
+            xSql = xSql & "UPDATE [WTG_嵼屔徠夛_幚愌] "
+            xSql = xSql & " SET [徚旓惻棪嬫暘] = [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘]" '僟儈乕峏怴
+            If xblnCalcFlg_Jisseki Then
+                xSql = xSql & ",[怳懼擖屔嬥妟_弌椡梡] = [怳懼擖屔嬥妟_弌椡梡] + ISNULL(TMP_怳懼F.擖屔嬥妟,0)"
+                xSql = xSql & ",[怳懼弌屔嬥妟_弌椡梡] = [怳懼弌屔嬥妟_弌椡梡] + ISNULL(TMP_怳懼F.弌屔嬥妟,0)"
+            End If
+            If xblnCalcFlg_MaeRiron Then
+                xSql = xSql & ",[巜掕婜娫慜棟榑嵼屔嬥妟_弌椡梡] = [巜掕婜娫慜棟榑嵼屔嬥妟_弌椡梡] + ISNULL(TMP_怳懼F.擖屔嬥妟_奐巒,0) - ISNULL(TMP_怳懼F.弌屔嬥妟_奐巒,0)"
+            End If
+            If xblnCalcFlg_AtoRiron Then
+                xSql = xSql & ",[巜掕婜娫廔椆帪棟榑嵼屔嬥妟_弌椡梡] = [巜掕婜娫廔椆帪棟榑嵼屔嬥妟_弌椡梡] + ISNULL(TMP_怳懼F.擖屔嬥妟_廔椆,0) - ISNULL(TMP_怳懼F.弌屔嬥妟_廔椆,0)"
+            End If
+            xSql = xSql & "  FROM [WTG_嵼屔徠夛_幚愌]"
+            xSql = xSql & " INNER JOIN ("
+            xSql = xSql & " SELECT"
+            xSql = xSql & "       [G_怳懼F].[婇嬈CD]"
+            xSql = xSql & "     , [G_怳懼F].[怳懼愭揦曑CD] AS 揦曑CD"
+            xSql = xSql & "     , [G_怳懼F].[怳懼愭晹栧CD] AS 晹栧CD"
+            xSql = xSql & "     , [G_怳懼F].[婇嬈怘嵽CD]"
+            If xblnCalcFlg_Jisseki Then
+                xSql = xSql & " , -1 * SUM(CASE WHEN (M_怳懼尦揦曑.揦曑嬫暘 =  0 AND M_怳懼愭揦曑.揦曑嬫暘 <> 0) AND " & xSqlKamokuJyoken & " G_怳懼F.怳懼擔 >= ?"
+                xSql = xSql & "            THEN (CASE WHEN (CASE WHEN [G_怳懼F].[怳懼擔] >= [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘奐巒擔] THEN [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘] ELSE [WTG_嵼屔徠夛_幚愌].[徚旓惻嬫暘] END) = 1 THEN ROUND(dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_怳懼F].[怳懼扨壙] * 100) / (100 + (CASE WHEN [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘] = 1 THEN (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 3, [WTG_嵼屔徠夛_幚愌].[徚旓惻抂悢張棟嬫暘]) * [G_怳懼F].[怳懼悢検], 0) ELSE [G_怳懼F].[怳懼嬥妟] END)"
+                xSql = xSql & "            ELSE 0"
+                xSql = xSql & "            END) AS 弌屔嬥妟"
+                Call xParameterList.AddVarchar(vTargetDateFrom, 10)   '巜掕婜娫From擔 : varchar(10)
+                xSql = xSql & " ,      SUM(CASE WHEN (M_怳懼尦揦曑.揦曑嬫暘 <> 0 OR  M_怳懼愭揦曑.揦曑嬫暘 =  0) AND " & xSqlKamokuJyoken & " G_怳懼F.怳懼擔 >= ?"
+                xSql = xSql & "            THEN (CASE WHEN (CASE WHEN [G_怳懼F].[怳懼擔] >= [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘奐巒擔] THEN [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘] ELSE [WTG_嵼屔徠夛_幚愌].[徚旓惻嬫暘] END) = 1 THEN ROUND(dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_怳懼F].[怳懼扨壙] * 100) / (100 + (CASE WHEN [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘] = 1 THEN (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 3, [WTG_嵼屔徠夛_幚愌].[徚旓惻抂悢張棟嬫暘]) * [G_怳懼F].[怳懼悢検], 0) ELSE [G_怳懼F].[怳懼嬥妟] END)"
+                xSql = xSql & "            ELSE 0"
+                xSql = xSql & "            END) AS 擖屔嬥妟"
+                Call xParameterList.AddVarchar(vTargetDateFrom, 10)   '巜掕婜娫From擔 : varchar(10)
+            End If
+            If xblnCalcFlg_MaeRiron Then
+                xSql = xSql & " , -1 * SUM(CASE WHEN (M_怳懼尦揦曑.揦曑嬫暘 =  0 AND M_怳懼愭揦曑.揦曑嬫暘 <> 0) AND " & xSqlKamokuJyoken & " G_怳懼F.怳懼擔 > ISNULL(WTG_嵼屔徠夛_幚愌.巜掕婜娫奐巒擔捈嬤扞壍擔, ?) AND G_怳懼F.怳懼擔 < ?"
+                xSql = xSql & "            THEN (CASE WHEN (CASE WHEN [G_怳懼F].[怳懼擔] >= [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘奐巒擔] THEN [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘] ELSE [WTG_嵼屔徠夛_幚愌].[徚旓惻嬫暘] END) = 1 THEN ROUND(dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_怳懼F].[怳懼扨壙] * 100) / (100 + (CASE WHEN [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘] = 1 THEN (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 3, [WTG_嵼屔徠夛_幚愌].[徚旓惻抂悢張棟嬫暘]) * [G_怳懼F].[怳懼悢検], 0) ELSE [G_怳懼F].[怳懼嬥妟] END)"
+                xSql = xSql & "            ELSE 0"
+                xSql = xSql & "            END) AS 弌屔嬥妟_奐巒"
+                Call xParameterList.AddVarchar(xPreviousDate_TargetMonthStartDate, 10)  '巜掕婜娫慜寧搙嵟廔擔  : varchar(10)
+                Call xParameterList.AddVarchar(vTargetDateFrom, 10)                     '巜掕婜娫From擔        : varchar(10)
+                xSql = xSql & " ,      SUM(CASE WHEN (M_怳懼尦揦曑.揦曑嬫暘 <> 0 OR  M_怳懼愭揦曑.揦曑嬫暘 =  0) AND " & xSqlKamokuJyoken & " G_怳懼F.怳懼擔 > ISNULL(WTG_嵼屔徠夛_幚愌.巜掕婜娫奐巒擔捈嬤扞壍擔, ?) AND G_怳懼F.怳懼擔 < ?"
+                xSql = xSql & "            THEN (CASE WHEN (CASE WHEN [G_怳懼F].[怳懼擔] >= [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘奐巒擔] THEN [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘] ELSE [WTG_嵼屔徠夛_幚愌].[徚旓惻嬫暘] END) = 1 THEN ROUND(dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_怳懼F].[怳懼扨壙] * 100) / (100 + (CASE WHEN [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘] = 1 THEN (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 3, [WTG_嵼屔徠夛_幚愌].[徚旓惻抂悢張棟嬫暘]) * [G_怳懼F].[怳懼悢検], 0) ELSE [G_怳懼F].[怳懼嬥妟] END)"
+                xSql = xSql & "            ELSE 0"
+                xSql = xSql & "            END) AS 擖屔嬥妟_奐巒"
+                Call xParameterList.AddVarchar(xPreviousDate_TargetMonthStartDate, 10)  '巜掕婜娫慜寧搙嵟廔擔  : varchar(10)
+                Call xParameterList.AddVarchar(vTargetDateFrom, 10)                     '巜掕婜娫From擔        : varchar(10)
+            End If
+            If xblnCalcFlg_AtoRiron Then
+                xSql = xSql & " , -1 * SUM(CASE WHEN (M_怳懼尦揦曑.揦曑嬫暘 =  0 AND M_怳懼愭揦曑.揦曑嬫暘 <> 0) AND " & xSqlKamokuJyoken & " G_怳懼F.怳懼擔 > ISNULL(WTG_嵼屔徠夛_幚愌.巜掕婜娫廔椆擔捈嬤扞壍擔, ?)"
+                xSql = xSql & "            THEN (CASE WHEN (CASE WHEN [G_怳懼F].[怳懼擔] >= [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘奐巒擔] THEN [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘] ELSE [WTG_嵼屔徠夛_幚愌].[徚旓惻嬫暘] END) = 1 THEN ROUND(dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_怳懼F].[怳懼扨壙] * 100) / (100 + (CASE WHEN [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘] = 1 THEN (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 3, [WTG_嵼屔徠夛_幚愌].[徚旓惻抂悢張棟嬫暘]) * [G_怳懼F].[怳懼悢検], 0) ELSE [G_怳懼F].[怳懼嬥妟] END)"
+                xSql = xSql & "            ELSE 0"
+                xSql = xSql & "            END) AS 弌屔嬥妟_廔椆"
+                Call xParameterList.AddVarchar(xPreviousDate_TargetMonthStartDate, 10)  '巜掕婜娫慜寧搙嵟廔擔  : varchar(10)
+                xSql = xSql & " ,      SUM(CASE WHEN (M_怳懼尦揦曑.揦曑嬫暘 <> 0 OR  M_怳懼愭揦曑.揦曑嬫暘 =  0) AND " & xSqlKamokuJyoken & " G_怳懼F.怳懼擔 > ISNULL(WTG_嵼屔徠夛_幚愌.巜掕婜娫廔椆擔捈嬤扞壍擔, ?)"
+                xSql = xSql & "            THEN (CASE WHEN (CASE WHEN [G_怳懼F].[怳懼擔] >= [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘奐巒擔] THEN [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘] ELSE [WTG_嵼屔徠夛_幚愌].[徚旓惻嬫暘] END) = 1 THEN ROUND(dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_怳懼F].[怳懼扨壙] * 100) / (100 + (CASE WHEN [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘] = 1 THEN (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 3, [WTG_嵼屔徠夛_幚愌].[徚旓惻抂悢張棟嬫暘]) * [G_怳懼F].[怳懼悢検], 0) ELSE [G_怳懼F].[怳懼嬥妟] END)"
+                xSql = xSql & "            ELSE 0"
+                xSql = xSql & "            END) AS 擖屔嬥妟_廔椆"
+                Call xParameterList.AddVarchar(xPreviousDate_TargetMonthStartDate, 10)  '巜掕婜娫慜寧搙嵟廔擔  : varchar(10)
+            End If
+            xSql = xSql & "  FROM [G_怳懼F] WITH (NOLOCK, INDEX(IDX_G_怳懼F6))"
+            xSql = xSql & " INNER JOIN [WTG_嵼屔徠夛_幚愌] WITH(NOLOCK)"
+            xSql = xSql & "    ON [WTG_嵼屔徠夛_幚愌].[嶌惉擔帪] = ?"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[SESSIONID] = ?"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[僒乕僶乕柤] = ?"
+            Call xParameterList.AddVarchar(vCreateDate, 19)  '嶌惉擔帪   : varchar(19)
+            Call xParameterList.AddVarchar(vSessionId, 20)   'SESSIONID  : varchar(20)
+            Call xParameterList.AddVarchar(vServerName, 20)  '僒乕僶乕柤 : varchar(20)
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[婇嬈CD] = [G_怳懼F].[婇嬈CD]"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[揦曑CD] = [G_怳懼F].[怳懼愭揦曑CD]"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[晹栧CD] = [G_怳懼F].[怳懼愭晹栧CD]"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[婇嬈怘嵽CD] = [G_怳懼F].[婇嬈怘嵽CD]"
+            xSql = xSql & "  LEFT JOIN [M_狠嫩百] WITH(NOLOCK)"
+            xSql = xSql & "    ON [M_狠嫩百].[ID] = 1"
+            xSql = xSql & "  LEFT JOIN M_揦曑 M_怳懼愭揦曑 WITH (NOLOCK)"
+            xSql = xSql & "    ON M_怳懼愭揦曑.婇嬈CD = G_怳懼F.婇嬈CD"
+            xSql = xSql & "   AND M_怳懼愭揦曑.揦曑CD = G_怳懼F.怳懼愭揦曑CD"
+            xSql = xSql & "  LEFT JOIN M_揦曑 M_怳懼尦揦曑 WITH (NOLOCK)"
+            xSql = xSql & "    ON M_怳懼尦揦曑.婇嬈CD = G_怳懼F.婇嬈CD"
+            xSql = xSql & "   AND M_怳懼尦揦曑.揦曑CD = G_怳懼F.怳懼尦揦曑CD"
+            If xintKeihiKamokuKbn = 0 Then
+                xSql = xSql & " LEFT JOIN M_壢栚 WITH (NOLOCK, INDEX(IDX_M_壢栚1)) "
+                xSql = xSql & "   ON M_壢栚.婇嬈CD = G_怳懼F.婇嬈CD"
+                xSql = xSql & "  AND M_壢栚.壢栚CD = G_怳懼F.壢栚CD"
+            End If
+            xSql = xSql & " WHERE G_怳懼F.婇嬈CD = ?"
+            xSql = xSql & "   AND G_怳懼F.怳懼擔 BETWEEN ? AND ?"
+            Call xParameterList.AddNumeric(vKigyoCode, 8, 0)           '婇嬈CD             : numeric(8,0)
+            Call xParameterList.AddVarchar(xTargetMonthStartDate, 10)  '巜掕婜娫寧搙奐巒擔 : varchar(10)
+            Call xParameterList.AddVarchar(vTargetDateTo, 10)          '巜掕婜娫To擔       : varchar(10)
+            xSql = xSql & " GROUP BY"
+            xSql = xSql & "       [G_怳懼F].[婇嬈CD]"
+            xSql = xSql & "     , [G_怳懼F].[怳懼愭揦曑CD]"
+            xSql = xSql & "     , [G_怳懼F].[怳懼愭晹栧CD]"
+            xSql = xSql & "     , [G_怳懼F].[婇嬈怘嵽CD]"
+            xSql = xSql & ") AS TMP_怳懼F"
+            xSql = xSql & "    ON [TMP_怳懼F].[婇嬈CD] = [WTG_嵼屔徠夛_幚愌].[婇嬈CD]"
+            xSql = xSql & "   AND [TMP_怳懼F].[揦曑CD] = [WTG_嵼屔徠夛_幚愌].[揦曑CD]"
+            xSql = xSql & "   AND [TMP_怳懼F].[晹栧CD] = [WTG_嵼屔徠夛_幚愌].[晹栧CD]"
+            xSql = xSql & "   AND [TMP_怳懼F].[婇嬈怘嵽CD] = [WTG_嵼屔徠夛_幚愌].[婇嬈怘嵽CD]"
+            xSql = xSql & " WHERE [WTG_嵼屔徠夛_幚愌].[嶌惉擔帪] = ?"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[SESSIONID] = ?"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[僒乕僶乕柤] = ?"
+            Call xParameterList.AddVarchar(vCreateDate, 19)  '嶌惉擔帪   : varchar(19)
+            Call xParameterList.AddVarchar(vSessionId, 20)   'SESSIONID  : varchar(20)
+            Call xParameterList.AddVarchar(vServerName, 20)  '僒乕僶乕柤 : varchar(20)
+            xSql = xSql & " OPTION(RECOMPILE)"
+            xParameterList.CommandTimeout = G_CON_SQL_TIMEOUT_ZAIKOSHOKAI
+            'UPDATE幚峴
+            xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "cfCalcRironZanRange(vbs_vbscript_zaikoshokai.asp)", vLogName, vDebugFlg)
+            If xResultCode <> SQL_SUCCESS Then
+                apblnRetryPossible_ZaikoShokai = cfSystemRetryPossible(xResultCode)
+                Set xParameterList = Nothing
+                Exit Function
+            End If
+            
+            
+            '仠S_巇擖揱昜偐傜僨乕僞庢摼
+            xParameterList.Clear
+            xTempTableName = "#temp_tgf480_ShiireIN"
+            xStrSet = " SET "
+            xSql = ""
+            xSql = xSql & "SELECT * INTO " & xTempTableName
+            xSql = xSql & "  FROM"
+            xSql = xSql & " (SELECT"
+            xSql = xSql & "       [S_巇擖揱昜HF].[婇嬈CD]"
+            xSql = xSql & "     , [S_巇擖揱昜HF].[揦曑CD]"
+            xSql = xSql & "     , [S_巇擖揱昜HF].[晹栧CD]" 
+            xSql = xSql & "     , [S_巇擖揱昜MF].[婇嬈怘嵽CD]"
+            If xblnCalcFlg_Jisseki Then
+                xSql = xSql & " , SUM(CASE WHEN S_巇擖揱昜HF.惛嶼巇擖擔 >= ?"
+                xSql = xSql & "       THEN 學悢 * (CASE WHEN (CASE WHEN [S_巇擖揱昜HF].[惛嶼巇擖擔] >= [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘奐巒擔] THEN [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘] ELSE [WTG_嵼屔徠夛_幚愌].[徚旓惻嬫暘] END) = 1 THEN dbo.fn_嬥妟寁嶼_惍悢抂悢張棟([S_巇擖揱昜MF].[揦曑惻敳扨壙] * [S_巇擖揱昜MF].[巇擖悢検], [M_婇嬈巇擖愭].[崌寁抂悢寘悢], [M_婇嬈巇擖愭].[崌寁抂悢張棟嬫暘]) ELSE [S_巇擖揱昜MF].[揦曑巇擖嬥妟] END)"
+                xSql = xSql & "       ELSE 0"
+                xSql = xSql & "       END) AS 嬥妟"
+                Call xParameterList.AddVarchar(vTargetDateFrom, 10)   '巜掕婜娫From擔 : varchar(10)
+            End If
+            If xblnCalcFlg_MaeRiron Then
+                xSql = xSql & " , SUM(CASE WHEN S_巇擖揱昜HF.惛嶼巇擖擔 > ISNULL(WTG_嵼屔徠夛_幚愌.巜掕婜娫奐巒擔捈嬤扞壍擔, ?) AND S_巇擖揱昜HF.惛嶼巇擖擔 < ?"
+                xSql = xSql & "       THEN 學悢 * (CASE WHEN (CASE WHEN [S_巇擖揱昜HF].[惛嶼巇擖擔] >= [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘奐巒擔] THEN [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘] ELSE [WTG_嵼屔徠夛_幚愌].[徚旓惻嬫暘] END) = 1 THEN dbo.fn_嬥妟寁嶼_惍悢抂悢張棟([S_巇擖揱昜MF].[揦曑惻敳扨壙] * [S_巇擖揱昜MF].[巇擖悢検], [M_婇嬈巇擖愭].[崌寁抂悢寘悢], [M_婇嬈巇擖愭].[崌寁抂悢張棟嬫暘]) ELSE [S_巇擖揱昜MF].[揦曑巇擖嬥妟] END)"
+                xSql = xSql & "       ELSE 0"
+                xSql = xSql & "       END) AS 嬥妟_奐巒"
+                Call xParameterList.AddVarchar(xPreviousDate_TargetMonthStartDate, 10)  '巜掕婜娫慜寧搙嵟廔擔  : varchar(10)
+                Call xParameterList.AddVarchar(vTargetDateFrom, 10)                     '巜掕婜娫From擔        : varchar(10)
+            End If
+            If xblnCalcFlg_AtoRiron Then
+                xSql = xSql & " , SUM(CASE WHEN S_巇擖揱昜HF.惛嶼巇擖擔 > ISNULL(WTG_嵼屔徠夛_幚愌.巜掕婜娫廔椆擔捈嬤扞壍擔, ?)"
+                xSql = xSql & "       THEN 學悢 * (CASE WHEN (CASE WHEN [S_巇擖揱昜HF].[惛嶼巇擖擔] >= [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘奐巒擔] THEN [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘] ELSE [WTG_嵼屔徠夛_幚愌].[徚旓惻嬫暘] END) = 1 THEN dbo.fn_嬥妟寁嶼_惍悢抂悢張棟([S_巇擖揱昜MF].[揦曑惻敳扨壙] * [S_巇擖揱昜MF].[巇擖悢検], [M_婇嬈巇擖愭].[崌寁抂悢寘悢], [M_婇嬈巇擖愭].[崌寁抂悢張棟嬫暘]) ELSE [S_巇擖揱昜MF].[揦曑巇擖嬥妟] END)"
+                xSql = xSql & "       ELSE 0"
+                xSql = xSql & "       END) AS 嬥妟_廔椆"
+                Call xParameterList.AddVarchar(xPreviousDate_TargetMonthStartDate, 10)  '巜掕婜娫慜寧搙嵟廔擔  : varchar(10)
+            End If
+            xSql = xSql & "  FROM"
+            xSql = xSql & "     (SELECT"
+            xSql = xSql & "           S_巇擖揱昜HF.婇嬈CD"
+            xSql = xSql & "         , S_巇擖揱昜HF.揦曑CD"
+            xSql = xSql & "         , S_巇擖揱昜HF.晹栧CD"
+            xSql = xSql & "         , S_巇擖揱昜HF.惛嶼巇擖擔"
+            xSql = xSql & "         , S_巇擖揱昜HF.婇嬈揱昜斣崋"
+            xSql = xSql & "         , S_巇擖揱昜HF.巇擖愭CD"
+            xSql = xSql & "         , CASE WHEN S_巇擖揱昜HF.揱昜嬫暘 = 1 THEN -1 ELSE 1 END AS 學悢"
+            xSql = xSql & "      FROM S_巇擖揱昜HF WITH (NOLOCK, INDEX(IDX_S_巇擖揱昜HF8))"
+            xSql = xSql & "     INNER JOIN WTG_嵼屔徠夛_揦曑晹栧 WITH (NOLOCK)"
+            xSql = xSql & "        ON WTG_嵼屔徠夛_揦曑晹栧.嶌惉擔帪   = ?"
+            xSql = xSql & "       AND WTG_嵼屔徠夛_揦曑晹栧.SESSIONID  = ?"
+            xSql = xSql & "       AND WTG_嵼屔徠夛_揦曑晹栧.僒乕僶乕柤 = ?"
+            Call xParameterList.AddVarchar(vCreateDate, 19)  '嶌惉擔帪   : varchar(19)
+            Call xParameterList.AddVarchar(vSessionId, 20)   'SESSIONID  : varchar(20)
+            Call xParameterList.AddVarchar(vServerName, 20)  '僒乕僶乕柤 : varchar(20)
+            xSql = xSql & "       AND WTG_嵼屔徠夛_揦曑晹栧.婇嬈CD = S_巇擖揱昜HF.婇嬈CD"
+            xSql = xSql & "       AND WTG_嵼屔徠夛_揦曑晹栧.揦曑CD = S_巇擖揱昜HF.揦曑CD"
+            xSql = xSql & "       AND WTG_嵼屔徠夛_揦曑晹栧.晹栧CD = S_巇擖揱昜HF.晹栧CD"
+            If xintKeihiKamokuKbn = 0 Then
+                xSql = xSql & " INNER JOIN M_壢栚 WITH (NOLOCK, INDEX(IDX_M_壢栚1))"
+                xSql = xSql & "    ON M_壢栚.婇嬈CD   = S_巇擖揱昜HF.婇嬈CD"
+                xSql = xSql & "   AND M_壢栚.壢栚CD   = S_巇擖揱昜HF.壢栚CD"
+                xSql = xSql & "   AND M_壢栚.宱旓嬫暘 <> 1"
+            End If
+            xSql = xSql & "     WHERE S_巇擖揱昜HF.婇嬈CD = ? "
+            xSql = xSql & "       AND S_巇擖揱昜HF.惛嶼巇擖擔 between ? and ? "
+            Call xParameterList.AddNumeric(vKigyoCode, 8, 0)           '婇嬈CD             : numeric(8,0)
+            Call xParameterList.AddVarchar(xTargetMonthStartDate, 10)  '巜掕婜娫寧搙奐巒擔 : varchar(10)
+            Call xParameterList.AddVarchar(vTargetDateTo, 10)          '巜掕婜娫To擔       : varchar(10)
+            xSql = xSql & ") S_巇擖揱昜HF"
+            xSql = xSql & "  LEFT JOIN [S_巇擖揱昜MF] WITH (NOLOCK, INDEX(ID_2_S_巇擖揱昜MF))"
+            xSql = xSql & "    ON S_巇擖揱昜MF.婇嬈CD = S_巇擖揱昜HF.婇嬈CD"
+            xSql = xSql & "   AND S_巇擖揱昜MF.婇嬈揱昜斣崋 = S_巇擖揱昜HF.婇嬈揱昜斣崋"
+            xSql = xSql & " INNER JOIN WTG_嵼屔徠夛_怘嵽 WITH (NOLOCK)"
+            xSql = xSql & "    ON WTG_嵼屔徠夛_怘嵽.嶌惉擔帪   = ?"
+            xSql = xSql & "   AND WTG_嵼屔徠夛_怘嵽.SESSIONID  = ?"
+            xSql = xSql & "   AND WTG_嵼屔徠夛_怘嵽.僒乕僶乕柤 = ?"
+            Call xParameterList.AddVarchar(vCreateDate, 19)  '嶌惉擔帪   : varchar(19)
+            Call xParameterList.AddVarchar(vSessionId, 20)   'SESSIONID  : varchar(20)
+            Call xParameterList.AddVarchar(vServerName, 20)  '僒乕僶乕柤 : varchar(20)
+            xSql = xSql & "   AND WTG_嵼屔徠夛_怘嵽.婇嬈CD     = S_巇擖揱昜MF.婇嬈CD"
+            xSql = xSql & "   AND WTG_嵼屔徠夛_怘嵽.婇嬈怘嵽CD = S_巇擖揱昜MF.婇嬈怘嵽CD"
+            xSql = xSql & "  LEFT JOIN [WTG_嵼屔徠夛_幚愌] WITH(NOLOCK)"
+            xSql = xSql & "    ON [WTG_嵼屔徠夛_幚愌].[嶌惉擔帪]   = ?"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[SESSIONID]  = ?"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[僒乕僶乕柤] = ?"
+            Call xParameterList.AddVarchar(vCreateDate, 19)  '嶌惉擔帪   : varchar(19)
+            Call xParameterList.AddVarchar(vSessionId, 20)   'SESSIONID  : varchar(20)
+            Call xParameterList.AddVarchar(vServerName, 20)  '僒乕僶乕柤 : varchar(20)
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[婇嬈CD]     = [S_巇擖揱昜HF].[婇嬈CD]"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[揦曑CD]     = [S_巇擖揱昜HF].[揦曑CD]"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[晹栧CD]     = [S_巇擖揱昜HF].[晹栧CD]"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[婇嬈怘嵽CD] = [S_巇擖揱昜MF].[婇嬈怘嵽CD]"
+            xSql = xSql & "  LEFT JOIN [M_婇嬈巇擖愭] WITH(NOLOCK)"
+            xSql = xSql & "    ON [M_婇嬈巇擖愭].[婇嬈CD]   = [S_巇擖揱昜HF].[婇嬈CD]"
+            xSql = xSql & "   AND [M_婇嬈巇擖愭].[巇擖愭CD] = [S_巇擖揱昜HF].[巇擖愭CD]"
+            xSql = xSql & " GROUP BY"
+            xSql = xSql & "       [S_巇擖揱昜HF].[婇嬈CD]"
+            xSql = xSql & "     , [S_巇擖揱昜HF].[揦曑CD]"
+            xSql = xSql & "     , [S_巇擖揱昜HF].[晹栧CD]" 
+            xSql = xSql & "     , [S_巇擖揱昜MF].[婇嬈怘嵽CD]"
+            xSql = xSql & ") WK"
+            xSql = xSql & " OPTION(RECOMPILE)"
+            xSql = xSql & ";"
+            xSql = xSql & "UPDATE [WTG_嵼屔徠夛_幚愌]"
+            xSql = xSql & " SET [徚旓惻棪嬫暘] = [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘]" '僟儈乕峏怴
+            If xblnCalcFlg_Jisseki Then
+                xSql = xSql & ",[巇擖擖屔嬥妟_弌椡梡] = ISNULL(TMP_巇擖擖屔F.[嬥妟],0)"
+            End If
+            If xblnCalcFlg_MaeRiron Then
+                xSql = xSql & ",[巜掕婜娫慜棟榑嵼屔嬥妟_弌椡梡] = [巜掕婜娫慜棟榑嵼屔嬥妟_弌椡梡] + ISNULL(TMP_巇擖擖屔F.嬥妟_奐巒,0)"
+            End If
+            If xblnCalcFlg_AtoRiron Then
+                xSql = xSql & ",[巜掕婜娫廔椆帪棟榑嵼屔嬥妟_弌椡梡] = [巜掕婜娫廔椆帪棟榑嵼屔嬥妟_弌椡梡] + ISNULL(TMP_巇擖擖屔F.嬥妟_廔椆,0)"
+            End If
+            xSql = xSql & "  FROM [WTG_嵼屔徠夛_幚愌]"
+            xSql = xSql & " INNER JOIN " & xTempTableName & " AS TMP_巇擖擖屔F"
+            xSql = xSql & "    ON [TMP_巇擖擖屔F].[婇嬈CD] = [WTG_嵼屔徠夛_幚愌].[婇嬈CD]"
+            xSql = xSql & "   AND [TMP_巇擖擖屔F].[揦曑CD] = [WTG_嵼屔徠夛_幚愌].[揦曑CD]"
+            xSql = xSql & "   AND [TMP_巇擖擖屔F].[晹栧CD] = [WTG_嵼屔徠夛_幚愌].[晹栧CD]"
+            xSql = xSql & "   AND [TMP_巇擖擖屔F].[婇嬈怘嵽CD] = [WTG_嵼屔徠夛_幚愌].[婇嬈怘嵽CD]"
+            xSql = xSql & " WHERE [WTG_嵼屔徠夛_幚愌].[嶌惉擔帪]   = ?"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[SESSIONID]  = ?"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[僒乕僶乕柤] = ?"
+            Call xParameterList.AddVarchar(vCreateDate, 19)  '嶌惉擔帪   : varchar(19)
+            Call xParameterList.AddVarchar(vSessionId, 20)   'SESSIONID  : varchar(20)
+            Call xParameterList.AddVarchar(vServerName, 20)  '僒乕僶乕柤 : varchar(20)
+            xSql = xSql & " OPTION(RECOMPILE)"
+            xParameterList.CommandTimeout = G_CON_SQL_TIMEOUT_ZAIKOSHOKAI
+            'UPDATE幚峴
+            xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "cfCalcRironZanRange(vbs_vbscript_zaikoshokai.asp)", vLogName, vDebugFlg)
+            If xResultCode <> SQL_SUCCESS Then
+                apblnRetryPossible_ZaikoShokai = cfSystemRetryPossible(xResultCode)
+                Set xParameterList = Nothing
+                Exit Function
+            End If
+            
+            
+            '仠G_惗嶻擖屔F偐傜僨乕僞庢摼
+            xParameterList.Clear
+            xTempTableName = "#temp_tgf480_SeisanIN"
+            xSql = ""
+            xSql = xSql & "SELECT * INTO " & xTempTableName
+            xSql = xSql & "  FROM"
+            xSql = xSql & " (SELECT"
+            xSql = xSql & "       [G_惗嶻擖屔F].[婇嬈CD]"
+            xSql = xSql & "     , [G_惗嶻擖屔F].[揦曑CD]"
+            xSql = xSql & "     , [G_惗嶻擖屔F].[晹栧CD]"
+            xSql = xSql & "     , [G_惗嶻擖屔F].[婇嬈怘嵽CD]"
+            If xblnCalcFlg_Jisseki Then
+                xSql = xSql & " , SUM(CASE WHEN G_惗嶻擖屔F.惗嶻擔 >= ?"
+                xSql = xSql & "       THEN (CASE WHEN (CASE WHEN [G_惗嶻擖屔F].[惗嶻擔] >= [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘奐巒擔] THEN [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘] ELSE [WTG_嵼屔徠夛_幚愌].[徚旓惻嬫暘] END) = 1 THEN ROUND(dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_惗嶻擖屔F].[擖屔扨壙] * 100) / (100 + (CASE WHEN [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘] = 1 THEN (CASE WHEN [G_惗嶻擖屔F].[惗嶻擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN [G_惗嶻擖屔F].[惗嶻擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 3, [WTG_嵼屔徠夛_幚愌].[徚旓惻抂悢張棟嬫暘]) * [G_惗嶻擖屔F].[擖屔悢検], 0) ELSE [G_惗嶻擖屔F].[擖屔嬥妟] END)"
+                xSql = xSql & "       ELSE 0"
+                xSql = xSql & "       END) AS 嬥妟"
+                Call xParameterList.AddVarchar(vTargetDateFrom, 10)   '巜掕婜娫From擔 : varchar(10)
+            End If
+            If xblnCalcFlg_MaeRiron Then
+                xSql = xSql & " , SUM(CASE WHEN G_惗嶻擖屔F.惗嶻擔 > ISNULL(WTG_嵼屔徠夛_幚愌.巜掕婜娫奐巒擔捈嬤扞壍擔, ?) AND G_惗嶻擖屔F.惗嶻擔 < ?"
+                xSql = xSql & "       THEN (CASE WHEN (CASE WHEN [G_惗嶻擖屔F].[惗嶻擔] >= [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘奐巒擔] THEN [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘] ELSE [WTG_嵼屔徠夛_幚愌].[徚旓惻嬫暘] END) = 1 THEN ROUND(dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_惗嶻擖屔F].[擖屔扨壙] * 100) / (100 + (CASE WHEN [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘] = 1 THEN (CASE WHEN [G_惗嶻擖屔F].[惗嶻擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN [G_惗嶻擖屔F].[惗嶻擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 3, [WTG_嵼屔徠夛_幚愌].[徚旓惻抂悢張棟嬫暘]) * [G_惗嶻擖屔F].[擖屔悢検], 0) ELSE [G_惗嶻擖屔F].[擖屔嬥妟] END)"
+                xSql = xSql & "       ELSE 0"
+                xSql = xSql & "       END) AS 嬥妟_奐巒"
+                Call xParameterList.AddVarchar(xPreviousDate_TargetMonthStartDate, 10)  '巜掕婜娫慜寧搙嵟廔擔  : varchar(10)
+                Call xParameterList.AddVarchar(vTargetDateFrom, 10)                     '巜掕婜娫From擔        : varchar(10)
+            End If
+            If xblnCalcFlg_AtoRiron Then
+                xSql = xSql & " , SUM(CASE WHEN G_惗嶻擖屔F.惗嶻擔 > ISNULL(WTG_嵼屔徠夛_幚愌.巜掕婜娫廔椆擔捈嬤扞壍擔, ?)"
+                xSql = xSql & "       THEN (CASE WHEN (CASE WHEN [G_惗嶻擖屔F].[惗嶻擔] >= [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘奐巒擔] THEN [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘] ELSE [WTG_嵼屔徠夛_幚愌].[徚旓惻嬫暘] END) = 1 THEN ROUND(dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_惗嶻擖屔F].[擖屔扨壙] * 100) / (100 + (CASE WHEN [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘] = 1 THEN (CASE WHEN [G_惗嶻擖屔F].[惗嶻擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN [G_惗嶻擖屔F].[惗嶻擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 3, [WTG_嵼屔徠夛_幚愌].[徚旓惻抂悢張棟嬫暘]) * [G_惗嶻擖屔F].[擖屔悢検], 0) ELSE [G_惗嶻擖屔F].[擖屔嬥妟] END)"
+                xSql = xSql & "       ELSE 0"
+                xSql = xSql & "       END) AS 嬥妟_廔椆"
+                Call xParameterList.AddVarchar(xPreviousDate_TargetMonthStartDate, 10)  '巜掕婜娫慜寧搙嵟廔擔  : varchar(10)
+            End If
+            xSql = xSql & "  FROM [G_惗嶻擖屔F] WITH (NOLOCK, INDEX(IDX_G_惗嶻擖屔F1))"
+            xSql = xSql & " INNER JOIN [WTG_嵼屔徠夛_幚愌] WITH(NOLOCK)"
+            xSql = xSql & "    ON [WTG_嵼屔徠夛_幚愌].[嶌惉擔帪]   = ?"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[SESSIONID]  = ?"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[僒乕僶乕柤] = ?"
+            Call xParameterList.AddVarchar(vCreateDate, 19)  '嶌惉擔帪   : varchar(19)
+            Call xParameterList.AddVarchar(vSessionId, 20)   'SESSIONID  : varchar(20)
+            Call xParameterList.AddVarchar(vServerName, 20)  '僒乕僶乕柤 : varchar(20)
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[婇嬈CD] = [G_惗嶻擖屔F].[婇嬈CD]"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[揦曑CD] = [G_惗嶻擖屔F].[揦曑CD]"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[晹栧CD] = [G_惗嶻擖屔F].[晹栧CD]"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[婇嬈怘嵽CD] = [G_惗嶻擖屔F].[婇嬈怘嵽CD]"
+            xSql = xSql & "  LEFT JOIN [M_狠嫩百] WITH(NOLOCK)"
+            xSql = xSql & "    ON [M_狠嫩百].[ID] = 1"
+            xSql = xSql & " WHERE [G_惗嶻擖屔F].[婇嬈CD] = ?"
+            xSql = xSql & "   AND [G_惗嶻擖屔F].[惗嶻擔] BETWEEN ? AND ? "
+            Call xParameterList.AddNumeric(vKigyoCode, 8, 0)           '婇嬈CD             : numeric(8,0)
+            Call xParameterList.AddVarchar(xTargetMonthStartDate, 10)  '巜掕婜娫寧搙奐巒擔 : varchar(10)
+            Call xParameterList.AddVarchar(vTargetDateTo, 10)          '巜掕婜娫To擔       : varchar(10)
+            xSql = xSql & " GROUP BY"
+            xSql = xSql & "       [G_惗嶻擖屔F].[婇嬈CD]"
+            xSql = xSql & "     , [G_惗嶻擖屔F].[揦曑CD]"
+            xSql = xSql & "     , [G_惗嶻擖屔F].[晹栧CD]"
+            xSql = xSql & "     , [G_惗嶻擖屔F].[婇嬈怘嵽CD]"
+            xSql = xSql & ") WK"
+            xSql = xSql & " OPTION(RECOMPILE)"
+            xSql = xSql & ";"
+            xSql = xSql & "UPDATE [WTG_嵼屔徠夛_幚愌]"
+            xSql = xSql & " SET [徚旓惻棪嬫暘] = [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘]" '僟儈乕峏怴
+            If xblnCalcFlg_Jisseki Then
+                xSql = xSql & ",[惗嶻擖屔嬥妟_弌椡梡] = ISNULL(TMP_惗嶻擖屔F.[嬥妟],0)"
+            End If
+            If xblnCalcFlg_MaeRiron Then
+                xSql = xSql & ",[巜掕婜娫慜棟榑嵼屔嬥妟_弌椡梡] = [巜掕婜娫慜棟榑嵼屔嬥妟_弌椡梡] + ISNULL(TMP_惗嶻擖屔F.嬥妟_奐巒,0)"
+            End If
+            If xblnCalcFlg_AtoRiron Then
+                xSql = xSql & ",[巜掕婜娫廔椆帪棟榑嵼屔嬥妟_弌椡梡] = [巜掕婜娫廔椆帪棟榑嵼屔嬥妟_弌椡梡] + ISNULL(TMP_惗嶻擖屔F.嬥妟_廔椆,0)"
+            End If
+            xSql = xSql & "  FROM [WTG_嵼屔徠夛_幚愌]"
+            xSql = xSql & " INNER JOIN " & xTempTableName & " AS TMP_惗嶻擖屔F "
+            xSql = xSql & "    ON [TMP_惗嶻擖屔F].[婇嬈CD] = [WTG_嵼屔徠夛_幚愌].[婇嬈CD]"
+            xSql = xSql & "   AND [TMP_惗嶻擖屔F].[揦曑CD] = [WTG_嵼屔徠夛_幚愌].[揦曑CD]"
+            xSql = xSql & "   AND [TMP_惗嶻擖屔F].[晹栧CD] = [WTG_嵼屔徠夛_幚愌].[晹栧CD]"
+            xSql = xSql & "   AND [TMP_惗嶻擖屔F].[婇嬈怘嵽CD] = [WTG_嵼屔徠夛_幚愌].[婇嬈怘嵽CD]"
+            xSql = xSql & " WHERE [WTG_嵼屔徠夛_幚愌].[SESSIONID]  = ?"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[嶌惉擔帪]   = ?"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[僒乕僶乕柤] = ?"
+            Call xParameterList.AddVarchar(vSessionId, 20)   'SESSIONID  : varchar(20)
+            Call xParameterList.AddVarchar(vCreateDate, 19)  '嶌惉擔帪   : varchar(19)
+            Call xParameterList.AddVarchar(vServerName, 20)  '僒乕僶乕柤 : varchar(20)
+            xSql = xSql & " OPTION(RECOMPILE)"
+            xParameterList.CommandTimeout = G_CON_SQL_TIMEOUT_ZAIKOSHOKAI
+            'UPDATE幚峴
+            xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "cfCalcRironZanRange(vbs_vbscript_zaikoshokai.asp)", vLogName, vDebugFlg)
+            If xResultCode <> SQL_SUCCESS Then
+                apblnRetryPossible_ZaikoShokai = cfSystemRetryPossible(xResultCode)
+                Set xParameterList = Nothing
+                Exit Function
+            End If
+            
+            
+            '仠G_怘嵽攑婞F偐傜僨乕僞庢摼
+            xParameterList.Clear
+            xSql = ""
+            xSql = xSql & "UPDATE [WTG_嵼屔徠夛_幚愌]"
+            xSql = xSql & " SET [徚旓惻棪嬫暘] = [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘]" '僟儈乕峏怴
+            If xblnCalcFlg_Jisseki Then
+                xSql = xSql & ",[攑婞弌屔嬥妟_弌椡梡] = ISNULL(TMP_攑婞弌屔F.[嬥妟],0)"
+            End If
+            If xblnCalcFlg_MaeRiron Then
+                xSql = xSql & ",[巜掕婜娫慜棟榑嵼屔嬥妟_弌椡梡] = [巜掕婜娫慜棟榑嵼屔嬥妟_弌椡梡] - ISNULL(TMP_攑婞弌屔F.嬥妟_奐巒,0)"
+            End If
+            If xblnCalcFlg_AtoRiron Then
+                xSql = xSql & ",[巜掕婜娫廔椆帪棟榑嵼屔嬥妟_弌椡梡] = [巜掕婜娫廔椆帪棟榑嵼屔嬥妟_弌椡梡] - ISNULL(TMP_攑婞弌屔F.嬥妟_廔椆,0)"
+            End If
+            xSql = xSql & "  FROM [WTG_嵼屔徠夛_幚愌]"
+            xSql = xSql & " INNER JOIN ("
+            xSql = xSql & " SELECT"
+            xSql = xSql & "       [G_怘嵽攑婞F].[婇嬈CD]"
+            xSql = xSql & "     , [G_怘嵽攑婞F].[揦曑CD]"
+            xSql = xSql & "     , [G_怘嵽攑婞F].[晹栧CD]"
+            xSql = xSql & "     , [G_怘嵽攑婞F].[婇嬈怘嵽CD]"
+            If xblnCalcFlg_Jisseki Then
+                xSql = xSql & " , SUM(CASE WHEN G_怘嵽攑婞F.攑婞擔 >= ?"
+                xSql = xSql & "       THEN (CASE WHEN (CASE WHEN [G_怘嵽攑婞F].[攑婞擔] >= [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘奐巒擔] THEN [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘] ELSE [WTG_嵼屔徠夛_幚愌].[徚旓惻嬫暘] END) = 1 THEN ROUND(dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_怘嵽攑婞F].[攑婞扨壙] * 100) / (100 + (CASE WHEN [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘] = 1 THEN (CASE WHEN [G_怘嵽攑婞F].[攑婞擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN [G_怘嵽攑婞F].[攑婞擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 3, [WTG_嵼屔徠夛_幚愌].[徚旓惻抂悢張棟嬫暘]) * [G_怘嵽攑婞F].[攑婞悢検], 0) ELSE [G_怘嵽攑婞F].[攑婞嬥妟] END)"
+                xSql = xSql & "       ELSE 0"
+                xSql = xSql & "       END) AS 嬥妟"
+                Call xParameterList.AddVarchar(vTargetDateFrom, 10)   '巜掕婜娫From擔 : varchar(10)
+            End If
+            If xblnCalcFlg_MaeRiron Then
+                xSql = xSql & " , SUM(CASE WHEN G_怘嵽攑婞F.攑婞擔 > ISNULL(WTG_嵼屔徠夛_幚愌.巜掕婜娫奐巒擔捈嬤扞壍擔, ?) AND G_怘嵽攑婞F.攑婞擔 < ?"
+                xSql = xSql & "       THEN (CASE WHEN (CASE WHEN [G_怘嵽攑婞F].[攑婞擔] >= [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘奐巒擔] THEN [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘] ELSE [WTG_嵼屔徠夛_幚愌].[徚旓惻嬫暘] END) = 1 THEN ROUND(dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_怘嵽攑婞F].[攑婞扨壙] * 100) / (100 + (CASE WHEN [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘] = 1 THEN (CASE WHEN [G_怘嵽攑婞F].[攑婞擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN [G_怘嵽攑婞F].[攑婞擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 3, [WTG_嵼屔徠夛_幚愌].[徚旓惻抂悢張棟嬫暘]) * [G_怘嵽攑婞F].[攑婞悢検], 0) ELSE [G_怘嵽攑婞F].[攑婞嬥妟] END)"
+                xSql = xSql & "       ELSE 0"
+                xSql = xSql & "       END) AS 嬥妟_奐巒"
+                Call xParameterList.AddVarchar(xPreviousDate_TargetMonthStartDate, 10)  '巜掕婜娫慜寧搙嵟廔擔  : varchar(10)
+                Call xParameterList.AddVarchar(vTargetDateFrom, 10)                     '巜掕婜娫From擔        : varchar(10)
+            End If
+            If xblnCalcFlg_AtoRiron Then
+                xSql = xSql & " , SUM(CASE WHEN G_怘嵽攑婞F.攑婞擔 > ISNULL(WTG_嵼屔徠夛_幚愌.巜掕婜娫廔椆擔捈嬤扞壍擔, ?)"
+                xSql = xSql & "       THEN (CASE WHEN (CASE WHEN [G_怘嵽攑婞F].[攑婞擔] >= [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘奐巒擔] THEN [WTG_嵼屔徠夛_幚愌].[怴徚旓惻嬫暘] ELSE [WTG_嵼屔徠夛_幚愌].[徚旓惻嬫暘] END) = 1 THEN ROUND(dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_怘嵽攑婞F].[攑婞扨壙] * 100) / (100 + (CASE WHEN [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘] = 1 THEN (CASE WHEN [G_怘嵽攑婞F].[攑婞擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END) ELSE (CASE WHEN [G_怘嵽攑婞F].[攑婞擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END) END)), 3, [WTG_嵼屔徠夛_幚愌].[徚旓惻抂悢張棟嬫暘]) * [G_怘嵽攑婞F].[攑婞悢検], 0) ELSE [G_怘嵽攑婞F].[攑婞嬥妟] END)"
+                xSql = xSql & "       ELSE 0"
+                xSql = xSql & "       END) AS 嬥妟_廔椆"
+                Call xParameterList.AddVarchar(xPreviousDate_TargetMonthStartDate, 10)  '巜掕婜娫慜寧搙嵟廔擔  : varchar(10)
+            End If
+            xSql = xSql & "  FROM [G_怘嵽攑婞F] WITH(NOLOCK, INDEX(IDX_G_怘嵽攑婞F3))"
+            xSql = xSql & " INNER JOIN [WTG_嵼屔徠夛_幚愌] WITH(NOLOCK, INDEX(IDX_WTG_嵼屔徠夛_幚愌1))"
+            xSql = xSql & "    ON [WTG_嵼屔徠夛_幚愌].[嶌惉擔帪]   = ?"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[SESSIONID]  = ?"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[僒乕僶乕柤] = ?"
+            Call xParameterList.AddVarchar(vCreateDate, 19)  '嶌惉擔帪   : varchar(19)
+            Call xParameterList.AddVarchar(vSessionId, 20)   'SESSIONID  : varchar(20)
+            Call xParameterList.AddVarchar(vServerName, 20)  '僒乕僶乕柤 : varchar(20)
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[婇嬈CD] = [G_怘嵽攑婞F].[婇嬈CD]"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[揦曑CD] = [G_怘嵽攑婞F].[揦曑CD]"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[晹栧CD] = [G_怘嵽攑婞F].[晹栧CD]"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[婇嬈怘嵽CD] = [G_怘嵽攑婞F].[婇嬈怘嵽CD]"
+            xSql = xSql & "  LEFT JOIN [M_狠嫩百] WITH(NOLOCK)"
+            xSql = xSql & "    ON [M_狠嫩百].[ID] = 1"
+            xSql = xSql & " WHERE [G_怘嵽攑婞F].[婇嬈CD] = ?"
+            xSql = xSql & "   AND [G_怘嵽攑婞F].[攑婞擔] BETWEEN ? AND ?"
+            Call xParameterList.AddNumeric(vKigyoCode, 8, 0)           '婇嬈CD             : numeric(8,0)
+            Call xParameterList.AddVarchar(xTargetMonthStartDate, 10)  '巜掕婜娫寧搙奐巒擔 : varchar(10)
+            Call xParameterList.AddVarchar(vTargetDateTo, 10)          '巜掕婜娫To擔       : varchar(10)
+            xSql = xSql & " GROUP BY"
+            xSql = xSql & "       [G_怘嵽攑婞F].[婇嬈CD]"
+            xSql = xSql & "     , [G_怘嵽攑婞F].[揦曑CD]"
+            xSql = xSql & "     , [G_怘嵽攑婞F].[晹栧CD]"
+            xSql = xSql & "     , [G_怘嵽攑婞F].[婇嬈怘嵽CD]"
+            xSql = xSql & ") AS TMP_攑婞弌屔F "
+            xSql = xSql & "    ON [TMP_攑婞弌屔F].[婇嬈CD] = [WTG_嵼屔徠夛_幚愌].[婇嬈CD]"
+            xSql = xSql & "   AND [TMP_攑婞弌屔F].[揦曑CD] = [WTG_嵼屔徠夛_幚愌].[揦曑CD]"
+            xSql = xSql & "   AND [TMP_攑婞弌屔F].[晹栧CD] = [WTG_嵼屔徠夛_幚愌].[晹栧CD]"
+            xSql = xSql & "   AND [TMP_攑婞弌屔F].[婇嬈怘嵽CD] = [WTG_嵼屔徠夛_幚愌].[婇嬈怘嵽CD]"
+            xSql = xSql & " WHERE [WTG_嵼屔徠夛_幚愌].[嶌惉擔帪]   = ?"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[SESSIONID]  = ?"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[僒乕僶乕柤] = ?"
+            Call xParameterList.AddVarchar(vCreateDate, 19)  '嶌惉擔帪   : varchar(19)
+            Call xParameterList.AddVarchar(vSessionId, 20)   'SESSIONID  : varchar(20)
+            Call xParameterList.AddVarchar(vServerName, 20)  '僒乕僶乕柤 : varchar(20)
+            xSql = xSql & " OPTION(RECOMPILE)"
+            xParameterList.CommandTimeout = G_CON_SQL_TIMEOUT_ZAIKOSHOKAI
+            'UPDATE幚峴
+            xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "cfCalcRironZanRange(vbs_vbscript_zaikoshokai.asp)", vLogName, vDebugFlg)
+            If xResultCode <> SQL_SUCCESS Then
+                apblnRetryPossible_ZaikoShokai = cfSystemRetryPossible(xResultCode)
+                Set xParameterList = Nothing
+                Exit Function
+            End If
+        End If
+        
+        '仠棟榑嵼屔丄扞壍嬥妟峏怴
+        If xblnCalcFlg_MaeRiron Or xblnCalcFlg_AtoRiron Or xblnCalcFlg_TanaMoney Then
+            xParameterList.Clear
+            xSql = ""
+            xSql = xSql & "UPDATE [WTG_嵼屔徠夛_幚愌]"
+            xSql = xSql & " SET [徚旓惻棪嬫暘] = [WTG_嵼屔徠夛_幚愌].[徚旓惻棪嬫暘]" '僟儈乕峏怴
+            If xblnCalcFlg_TanaMoney Then
+                xSql = xSql & ",[扞壍嬥妟_弌椡梡] = ROUND(扞壍悢 * [扨壙_弌椡梡], 0)"
+            End If
+            If xblnCalcFlg_MaeRiron Then
+                xSql = xSql & ",[巜掕婜娫慜棟榑嵼屔嬥妟_弌椡梡] = [巜掕婜娫慜棟榑嵼屔嬥妟_弌椡梡] + IsNull(巜掕婜娫奐巒擔捈嬤扞壍悢 * [扨壙_弌椡梡], [巜掕寧搙慜寧枛扞壍嬥妟_弌椡梡])"
+            End If
+            If xblnCalcFlg_AtoRiron Then
+                xSql = xSql & ",[巜掕婜娫廔椆帪棟榑嵼屔嬥妟_弌椡梡] = [巜掕婜娫廔椆帪棟榑嵼屔嬥妟_弌椡梡] + IsNull(巜掕婜娫廔椆擔捈嬤扞壍悢 * [扨壙_弌椡梡], [巜掕寧搙慜寧枛扞壍嬥妟_弌椡梡])"
+            End If
+            xSql = xSql & " WHERE [WTG_嵼屔徠夛_幚愌].[嶌惉擔帪]   = ?"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[SESSIONID]  = ?"
+            xSql = xSql & "   AND [WTG_嵼屔徠夛_幚愌].[僒乕僶乕柤] = ?"
+            Call xParameterList.AddVarchar(vCreateDate, 19)  '嶌惉擔帪   : varchar(19)
+            Call xParameterList.AddVarchar(vSessionId, 20)   'SESSIONID  : varchar(20)
+            Call xParameterList.AddVarchar(vServerName, 20)  '僒乕僶乕柤 : varchar(20)
+            xSql = xSql & " OPTION(RECOMPILE)"
+            xParameterList.CommandTimeout = G_CON_SQL_TIMEOUT_ZAIKOSHOKAI
+            'UPDATE幚峴
+            xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "cfCalcRironZanRange(vbs_vbscript_zaikoshokai.asp)", vLogName, vDebugFlg)
+            If xResultCode <> SQL_SUCCESS Then
+                apblnRetryPossible_ZaikoShokai = cfSystemRetryPossible(xResultCode)
+                Set xParameterList = Nothing
+                Exit Function
+            End If
+        End If
+    Else
+        ' 惻崬怘嵽扨壙嬥妟昞帵嬫暘亖1偺応崌丄捠忢偲摨偠
+        xParameterList.Clear
+        xSql = ""
+        xSql = xSql & "UPDATE [WTG_嵼屔徠夛_幚愌] SET"
+        xSql = xSql & " [扨壙_弌椡梡] = [扨壙]"
+        xSql = xSql & ",[巜掕婜娫慜棟榑嵼屔嬥妟_弌椡梡] = [巜掕婜娫慜棟榑嵼屔嬥妟]"
+        xSql = xSql & ",[巇擖擖屔嬥妟_弌椡梡] = [巇擖擖屔嬥妟]"
+        xSql = xSql & ",[怳懼擖屔嬥妟_弌椡梡] = [怳懼擖屔嬥妟]"
+        xSql = xSql & ",[惗嶻擖屔嬥妟_弌椡梡] = [惗嶻擖屔嬥妟]"
+        xSql = xSql & ",[怳懼弌屔嬥妟_弌椡梡] = [怳懼弌屔嬥妟]"
+        xSql = xSql & ",[攧忋弌屔嬥妟_弌椡梡] = [攧忋弌屔嬥妟]"
+        xSql = xSql & ",[惗嶻弌屔嬥妟_弌椡梡] = [惗嶻弌屔嬥妟]"
+        xSql = xSql & ",[攑婞弌屔嬥妟_弌椡梡] = [攑婞弌屔嬥妟]"
+        xSql = xSql & ",[扞壍嬥妟_弌椡梡] = [扞壍嬥妟]"
+        xSql = xSql & ",[巜掕婜娫廔椆帪棟榑嵼屔嬥妟_弌椡梡] = [巜掕婜娫廔椆帪棟榑嵼屔嬥妟]"
+        xSql = xSql & " WHERE [WTG_嵼屔徠夛_幚愌].[嶌惉擔帪] = ?"
+        xSql = xSql & " AND [WTG_嵼屔徠夛_幚愌].[SESSIONID] = ?"
+        xSql = xSql & " AND [WTG_嵼屔徠夛_幚愌].[僒乕僶乕柤] = ?"
+        Call xParameterList.AddVarchar(vCreateDate, 19)  '嶌惉擔帪   : varchar(19)
+        Call xParameterList.AddVarchar(vSessionId, 20)   'SESSIONID  : varchar(20)
+        Call xParameterList.AddVarchar(vServerName, 20)  '僒乕僶乕柤 : varchar(20)
+        'INSERT幚峴
+        xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "cfCalcRironZanRange(vbs_vbscript_zaikoshokai.asp)", vLogName, vDebugFlg)
+        If xResultCode <> SQL_SUCCESS Then
+            apblnRetryPossible_ZaikoShokai = cfSystemRetryPossible(xResultCode)
+            Set xParameterList = Nothing
+            Exit Function
+        End If
+    End If
+    Set xParameterList = Nothing
     
     '惓忢廔椆
     cfCalcRironZanRange = True

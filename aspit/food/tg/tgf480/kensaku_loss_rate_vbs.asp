@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 15.2.19 新規作成 by末永
 '*              : Rev 16.12.26 ロス率マイナス表示対応 by 鈴木
+'*              : Rev 23.2.1   V2A9-398 棚卸関連機能の改修（s-1172）※先行着手分 by 吉村
 '************************************************************************
 
 
@@ -26,7 +27,7 @@ End Sub
 Function afGetSqlLossRate(ByVal vMeisaiGyoKbn, ByVal vMeisaiValueKbn, ByVal vShukeiFlg, ByVal vTenpoCd, ByVal vBumonCd, ByVal vShokuzaiCd _
 							, ByVal vHyojijun, ByVal vSortMode, ByVal vSortFlg, ByVal vSessionId, ByVal vCreateDate, ByVal vServerName, ByRef rParameterList)
 '************************************************************************
-'*  関数名      : Function afGetSqlNyuShukko
+'*  関数名      : Function afGetSqlLossRate
 '*  機能概要    : ロス率データ表示用のSQLを取得
 '*  引数        : ByVal vMeisaiGyoKbn	: 明細行区分 0:食材明細 1:店舗部門明細
 '*				: ByVal vMeisaiValueKbn	: 明細値区分 0:金額 1:数量
@@ -44,6 +45,7 @@ Function afGetSqlLossRate(ByVal vMeisaiGyoKbn, ByVal vMeisaiValueKbn, ByVal vShu
 '*  戻り値      : SQL文字列
 '*  備考        :
 '*  更新履歴    : Rev 15.2.19 新規作成 by末永
+'*              : Rev 23.2.1   V2A9-398 棚卸関連機能の改修（s-1172）※先行着手分 by 吉村
 '************************************************************************
 	Dim xSql
 	Dim xWrapType
@@ -78,7 +80,7 @@ Function afGetSqlLossRate(ByVal vMeisaiGyoKbn, ByVal vMeisaiValueKbn, ByVal vShu
 		xSql = xSql & "		  , 0 AS 部門名称"
 		If vMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_MONEY Or vMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_MONEY_ROUND Then
 			If vShukeiFlg = 0 Then '集計なしの場合
-				xSql = xSql & "  ,実績.単価"
+				xSql = xSql & "  ,実績.単価_出力用 AS 単価"
 			Else
 				xSql = xSql & "  ,0 AS 単価"
 			End If
@@ -87,11 +89,11 @@ Function afGetSqlLossRate(ByVal vMeisaiGyoKbn, ByVal vMeisaiValueKbn, ByVal vShu
 		End If
 		xSql = xSql & "		 ,食材.ロス管理対象区分"
 		If vMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_MONEY Or vMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_MONEY_ROUND Then
-			xSql = xSql & "		 ," & afWrapFunc("CASE WHEN 店舗部門.[店舗区分] = 2 THEN 実績.振替出庫金額 ELSE 実績.売上出庫金額 END",xWrapType) & " AS 売上出庫計"
-			xSql = xSql & "		 ," & afWrapFunc("実績.生産出庫金額",xWrapType) & " AS 生産出庫計"
-			xSql = xSql & "		 ," & afWrapFunc("実績.廃棄出庫金額",xWrapType) & " AS 廃棄出庫計"
+			xSql = xSql & "		 ," & afWrapFunc("CASE WHEN 店舗部門.[店舗区分] = 2 THEN 実績.振替出庫金額_出力用 ELSE 実績.売上出庫金額_出力用 END",xWrapType) & " AS 売上出庫計"
+			xSql = xSql & "		 ," & afWrapFunc("実績.生産出庫金額_出力用",xWrapType) & " AS 生産出庫計"
+			xSql = xSql & "		 ," & afWrapFunc("実績.廃棄出庫金額_出力用",xWrapType) & " AS 廃棄出庫計"
 			xSql = xSql & "		 ," & afWrapFunc(afGetSqlTanaoroshiShukkoKingaku,xWrapType) & "AS 棚卸出庫計"
-			xSql = xSql & "		 ," & afWrapFunc("CASE WHEN 店舗部門.[店舗区分] = 2 THEN 実績.振替出庫金額 ELSE 実績.売上出庫金額 END + 実績.生産出庫金額 + 実績.廃棄出庫金額 + " & afGetSqlTanaoroshiShukkoKingaku,xWrapType) & " AS 出庫計"
+			xSql = xSql & "		 ," & afWrapFunc("CASE WHEN 店舗部門.[店舗区分] = 2 THEN 実績.振替出庫金額_出力用 ELSE 実績.売上出庫金額_出力用 END + 実績.生産出庫金額_出力用 + 実績.廃棄出庫金額_出力用 + " & afGetSqlTanaoroshiShukkoKingaku,xWrapType) & " AS 出庫計"
 			xSql = xSql & "		 ," & afWrapFunc("WK_ロス計.ロス金額",xWrapType) & " AS ロス計"
 		Else
 			xSql = xSql & "		 ," & afWrapFunc("CASE WHEN 店舗部門.[店舗区分] = 2 THEN 実績.振替出庫数 ELSE 実績.売上出庫数 END",xWrapType) & " AS 売上出庫計"
@@ -129,9 +131,9 @@ Function afGetSqlLossRate(ByVal vMeisaiGyoKbn, ByVal vMeisaiValueKbn, ByVal vShu
 		xSql = xSql & "			,Sub実績.[企業食材CD] "
 		xSql = xSql & "			,CASE Sub食材.[ロス管理対象区分] "
 		xSql = xSql & "			WHEN 1 "
-		xSql = xSql & "			THEN Sub実績.廃棄出庫金額 + " & afGetSqlTanaoroshiShukkoKingaku
+		xSql = xSql & "			THEN Sub実績.廃棄出庫金額_出力用 + " & afGetSqlTanaoroshiShukkoKingaku
 		xSql = xSql & "			WHEN 2 "
-		xSql = xSql & "			THEN Sub実績.廃棄出庫金額 "
+		xSql = xSql & "			THEN Sub実績.廃棄出庫金額_出力用 "
 		xSql = xSql & "			END AS ロス金額"
 		xSql = xSql & "			,CASE Sub食材.[ロス管理対象区分] "
 		xSql = xSql & "			WHEN 1 "
@@ -227,10 +229,10 @@ Function afGetSqlLossRate(ByVal vMeisaiGyoKbn, ByVal vMeisaiValueKbn, ByVal vShu
 					xSql = xSql & "			," & afGetSqlLossRateFormula(vMeisaiValueKbn, xWrapType, xWrapType_NotRound, True)
 				Case P_CON_KBN_SORT_SHUKKO_COUNT
 					xSql = xSql & " ORDER BY 実績.企業CD "
-					xSql = xSql & "			," & afWrapFunc("CASE WHEN 店舗部門.[店舗区分] = 2 THEN 実績.振替出庫金額 ELSE 実績.売上出庫金額 END + 実績.生産出庫金額 + 実績.廃棄出庫金額 + " & afGetSqlTanaoroshiShukkoKingaku,xWrapType)
+					xSql = xSql & "			," & afWrapFunc("CASE WHEN 店舗部門.[店舗区分] = 2 THEN 実績.振替出庫金額_出力用 ELSE 実績.売上出庫金額_出力用 END + 実績.生産出庫金額_出力用 + 実績.廃棄出庫金額_出力用 + " & afGetSqlTanaoroshiShukkoKingaku,xWrapType)
 				Case P_CON_KBN_SORT_HAIKI_SHUKKO
 					xSql = xSql & " ORDER BY 実績.企業CD "
-					xSql = xSql & "			," & afWrapFunc("実績.廃棄出庫金額",xWrapType)
+					xSql = xSql & "			," & afWrapFunc("実績.廃棄出庫金額_出力用",xWrapType)
 				Case P_CON_KBN_SORT_TANAOROSHI_SHUKKO
 					xSql = xSql & " ORDER BY 実績.企業CD "
 					xSql = xSql & "		 ," & afWrapFunc(afGetSqlTanaoroshiShukkoKingaku,xWrapType)
@@ -271,7 +273,7 @@ Function afGetSqlLossRate(ByVal vMeisaiGyoKbn, ByVal vMeisaiValueKbn, ByVal vShu
 		xSql = xSql & "		 ,店舗部門.部門名称"
 		If vMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_MONEY Or vMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_MONEY_ROUND Then
 			If vShukeiFlg = 0 Then '集計なしの場合
-				xSql = xSql & "  ,実績.単価"
+				xSql = xSql & "  ,実績.単価_出力用 AS 単価"
 			Else
 				xSql = xSql & "  , 0 AS 単価"
 			End If
@@ -284,11 +286,11 @@ Function afGetSqlLossRate(ByVal vMeisaiGyoKbn, ByVal vMeisaiValueKbn, ByVal vShu
 		End If
 		xSql = xSql & "		 ,0 AS ロス管理対象区分"
 		If vMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_MONEY Or vMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_MONEY_ROUND Then
-			xSql = xSql & "		 ," & afWrapFunc("CASE WHEN 店舗部門.[店舗区分] = 2 THEN 実績.振替出庫金額 ELSE 実績.売上出庫金額 END",xWrapType) & " AS 売上出庫計"
+			xSql = xSql & "		 ," & afWrapFunc("CASE WHEN 店舗部門.[店舗区分] = 2 THEN 実績.振替出庫金額_出力用 ELSE 実績.売上出庫金額_出力用 END",xWrapType) & " AS 売上出庫計"
 			xSql = xSql & "		 ,NULL AS 生産出庫計"
-			xSql = xSql & "		 ," & afWrapFunc("実績.廃棄出庫金額",xWrapType) & " AS 廃棄出庫計"
+			xSql = xSql & "		 ," & afWrapFunc("実績.廃棄出庫金額_出力用",xWrapType) & " AS 廃棄出庫計"
 			xSql = xSql & "		 ," & afWrapFunc(afGetSqlTanaoroshiShukkoKingaku,xWrapType) & "AS 棚卸出庫計"
-			xSql = xSql & "		 ," & afWrapFunc("CASE WHEN 店舗部門.[店舗区分] = 2 THEN 実績.振替出庫金額 ELSE 実績.売上出庫金額 END + 実績.廃棄出庫金額 + " & afGetSqlTanaoroshiShukkoKingaku,xWrapType) & " AS 出庫計"
+			xSql = xSql & "		 ," & afWrapFunc("CASE WHEN 店舗部門.[店舗区分] = 2 THEN 実績.振替出庫金額_出力用 ELSE 実績.売上出庫金額_出力用 END + 実績.廃棄出庫金額_出力用 + " & afGetSqlTanaoroshiShukkoKingaku,xWrapType) & " AS 出庫計"
 			xSql = xSql & "		 ," & afWrapFunc("WK_ロス計.ロス金額",xWrapType) & " AS ロス計"
 		Else
 			xSql = xSql & "		 ," & afWrapFunc("CASE WHEN 店舗部門.[店舗区分] = 2 THEN 実績.振替出庫数 ELSE 実績.売上出庫数 END",xWrapType) & " AS 売上出庫計"
@@ -326,9 +328,9 @@ Function afGetSqlLossRate(ByVal vMeisaiGyoKbn, ByVal vMeisaiValueKbn, ByVal vShu
 		xSql = xSql & "			,Sub実績.[企業食材CD] "
 		xSql = xSql & "			,CASE Sub食材.[ロス管理対象区分] "
 		xSql = xSql & "			WHEN 1 "
-		xSql = xSql & "			THEN Sub実績.廃棄出庫金額 + " & afGetSqlTanaoroshiShukkoKingaku
+		xSql = xSql & "			THEN Sub実績.廃棄出庫金額_出力用 + " & afGetSqlTanaoroshiShukkoKingaku
 		xSql = xSql & "			WHEN 2 "
-		xSql = xSql & "			THEN Sub実績.廃棄出庫金額 "
+		xSql = xSql & "			THEN Sub実績.廃棄出庫金額_出力用 "
 		xSql = xSql & "			END AS ロス金額"
 		xSql = xSql & "			,CASE Sub食材.[ロス管理対象区分] "
 		xSql = xSql & "			WHEN 1 "
@@ -416,10 +418,10 @@ Function afGetSqlLossRate(ByVal vMeisaiGyoKbn, ByVal vMeisaiValueKbn, ByVal vShu
 					xSql = xSql & "			," & afGetSqlLossRateFormula(vMeisaiValueKbn, xWrapType, xWrapType_NotRound, False)
 				Case P_CON_KBN_SORT_SHUKKO_COUNT
 					xSql = xSql & " ORDER BY 実績.企業CD "
-					xSql = xSql & "		 ," & afWrapFunc("CASE WHEN 店舗部門.[店舗区分] = 2 THEN 実績.振替出庫金額 ELSE 実績.売上出庫金額 END + 実績.生産出庫金額 + 実績.廃棄出庫金額 + " & afGetSqlTanaoroshiShukkoSuu,xWrapType)	
+					xSql = xSql & "		 ," & afWrapFunc("CASE WHEN 店舗部門.[店舗区分] = 2 THEN 実績.振替出庫金額_出力用 ELSE 実績.売上出庫金額_出力用 END + 実績.生産出庫金額_出力用 + 実績.廃棄出庫金額_出力用 + " & afGetSqlTanaoroshiShukkoSuu,xWrapType)	
 				Case P_CON_KBN_SORT_HAIKI_SHUKKO
 					xSql = xSql & " ORDER BY 実績.企業CD "
-					xSql = xSql & "		 ," & afWrapFunc("実績.廃棄出庫金額",xWrapType)
+					xSql = xSql & "		 ," & afWrapFunc("実績.廃棄出庫金額_出力用",xWrapType)
 				Case P_CON_KBN_SORT_TANAOROSHI_SHUKKO
 					xSql = xSql & " ORDER BY 実績.企業CD "
 					xSql = xSql & "		 ," & afWrapFunc(afGetSqlTanaoroshiShukkoKingaku,xWrapType)
@@ -481,11 +483,12 @@ Function afGetSqlTanaoroshiShukkoKingaku()
 '*  戻り値      : Sql
 '*  備考        :
 '*  更新履歴    : Rev 15.2.19 新規作成 by末永
+'*              : Rev 23.2.1   V2A9-398 棚卸関連機能の改修（s-1172）※先行着手分 by 吉村
 '************************************************************************
 	Dim xSql
-	xSql = "CASE WHEN 棚卸金額 IS NULL"
-	xSql = xSql & "			   THEN 指定期間前理論在庫金額 + 仕入入庫金額 + 振替入庫金額 + 生産入庫金額 - 振替出庫金額 - 売上出庫金額 - 生産出庫金額 - 廃棄出庫金額 - 指定期間終了時理論在庫金額"
-	xSql = xSql & "			   ELSE 指定期間終了時理論在庫金額 - 棚卸金額"
+	xSql = "CASE WHEN 棚卸金額_出力用 IS NULL"
+	xSql = xSql & "			   THEN 指定期間前理論在庫金額_出力用 + 仕入入庫金額_出力用 + 振替入庫金額_出力用 + 生産入庫金額_出力用 - 振替出庫金額_出力用 - 売上出庫金額_出力用 - 生産出庫金額_出力用 - 廃棄出庫金額_出力用 - 指定期間終了時理論在庫金額_出力用"
+	xSql = xSql & "			   ELSE 指定期間終了時理論在庫金額_出力用 - 棚卸金額_出力用"
 	xSql = xSql & "		  END "
 
 	afGetSqlTanaoroshiShukkoKingaku = xSql 
@@ -503,15 +506,16 @@ Function afGetSqlLossRateFormula(ByVal vMeisaiValueKbn, ByVal vWrapType, ByVal v
 '*  戻り値      : Sql
 '*  備考        :
 '*  更新履歴    : Rev 16.12.26 新規作成 by 鈴木
+'*              : Rev 23.2.1   V2A9-398 棚卸関連機能の改修（s-1172）※先行着手分 by 吉村
 '************************************************************************
 	Dim xSql
     xSql = ""
     xSql = xSql & " CASE WHEN " & afWrapFunc("CASE WHEN 店舗部門.[店舗区分] = 2 THEN 実績.振替出庫{1} ELSE 実績.売上出庫{1} END {0} + 実績.廃棄出庫{1} + {2}", vWrapType_NotRound) & " <= 0"
 	If apintMinusLossRateFlg = 0 Then
-        xSql = xSql & "           OR ISNULL(" & afWrapFunc("WK_ロス計.ロス{1}", vWrapType_NotRound) & ",0) < 0"
+        xSql = xSql & "           OR ISNULL(" & afWrapFunc("WK_ロス計.{3}", vWrapType_NotRound) & ",0) < 0"
     End If    
     xSql = xSql & "	     THEN NULL"
-    xSql = xSql & "		 ELSE " & afWrapFunc("WK_ロス計.ロス{1}", vWrapType) & " / NULLIF(" & afWrapFunc("CASE WHEN 店舗部門.[店舗区分] = 2 THEN 実績.振替出庫{1} ELSE 実績.売上出庫{1} END {0} + 実績.廃棄出庫{1} + {2}", vWrapType) & ",0) * 100"
+    xSql = xSql & "		 ELSE " & afWrapFunc("WK_ロス計.{3}", vWrapType) & " / NULLIF(" & afWrapFunc("CASE WHEN 店舗部門.[店舗区分] = 2 THEN 実績.振替出庫{1} ELSE 実績.売上出庫{1} END {0} + 実績.廃棄出庫{1} + {2}", vWrapType) & ",0) * 100"
     xSql = xSql & "  END "
 	
     If vIncludeSeisanFlag Then
@@ -520,11 +524,13 @@ Function afGetSqlLossRateFormula(ByVal vMeisaiValueKbn, ByVal vWrapType, ByVal v
         xSql = Replace(xSql, "{0}", "")
     End If
     If vMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_MONEY Or vMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_MONEY_ROUND Then
-        xSql = Replace(xSql, "{1}", "金額")
+        xSql = Replace(xSql, "{1}", "金額_出力用")
         xSql = Replace(xSql, "{2}", afGetSqlTanaoroshiShukkoKingaku)
+        xSql = Replace(xSql, "{3}", "ロス金額")
     Else
         xSql = Replace(xSql, "{1}", "数")
         xSql = Replace(xSql, "{2}", afGetSqlTanaoroshiShukkoSuu)
+        xSql = Replace(xSql, "{3}", "ロス数")
     End If
 
 	afGetSqlLossRateFormula = xSql 
