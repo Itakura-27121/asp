@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 15.2.4 新規作成 by 藤本
 '*              : Rev 21.10.26 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '*              : Rev 22.2.18  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
+'*              : Rev 23.2.8 V2A9-398 棚卸関連機能の改修（先行着手分） By 村山
 '************************************************************************
 
 '【ポータルシステムID】
@@ -150,6 +151,8 @@ Const P_CON_COL_TANAOROSHI_KIN               = 24
 Const P_CON_COL_TANAOROSHI_GOKEI_KIN         = 30
 Const P_CON_COL_TANAOROSHI_JITTANA_GOKEI_KIN = 31
 Const P_CON_COL_KIGYO_NAME                   = 32
+Const P_CON_COL_SHUTSURYOKU_TANAOROSHI_KIN   = 34
+Const P_CON_COL_SHUTSURYOKU_JITTANA_KIN      = 35
 
 '【数値設定】
 'コード入力最大値
