@@ -4361,6 +4361,12 @@ on error resume next
 	    end if	
     End If
 
+    '☆  ﾌﾟﾛｼｰｼﾞｬ[PM_請求システム連携_請求階層1]を起動
+    if not afUpdateSeikyuKaiso1(3,aglngKigyoCd)  Then 
+        call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description , "Error", "gmf010")
+		exit sub
+	end if
+
     objConn.CommitTrans
 
 	'更新終了メッセージ表示
@@ -4475,6 +4481,66 @@ on error resume next
 	end if
 	
 	afUpdateKigyoS = true
+	
+End function
+%>
+
+<%
+function afUpdateSeikyuKaiso1(aglngKigyoCd)
+'************************************************************************
+'*  関数名      : function afUpdateSeikyuKaiso1()
+'*  機能概要    : データ更新(aspitdbext2012.aspit_seikyu.dbo.M_請求階層1)
+'*  引数        : 無し
+'*  戻り値      : True : 成功  ,  False : 失敗
+'*  備考        :
+'*  更新履歴    : 2023/02/07 Ver 001 新規作成 by メーダーヴィ
+'************************************************************************
+Dim apobjCommand		'ｺﾏﾝﾄﾞ
+    
+    On Error Resume Next
+	afUpdateSeikyuKaiso1=false
+
+	'DB接続
+	call cfConnectDatabase
+
+	'ｵﾌﾞｼﾞｪｸﾄ生成
+	Set apobjCommand = Server.CreateObject ("ADODB.Command")
+	
+	'M_請求階層1更新処理
+	With apobjCommand
+		'ｺﾈｸﾄ
+		Set .ActiveConnection = objConn
+		'TimeOut時間の設定
+		.CommandTimeout = SQL_TIMEOUT
+		'ｺﾏﾝﾄﾞﾀｲﾌﾟをｽﾄｱﾄﾞに設定
+		.CommandType = 4
+		'ｽﾄｱﾄﾞ名設定	
+		.CommandText = "PM_請求システム連携_請求階層1"
+		'ﾊﾟﾗﾒｰﾀ設定
+		.Parameters.Append .CreateParameter("Return_Value",3,4)				'結果戻り値
+		.Parameters.Append .CreateParameter("numUserKbn",,,1,3)		        '利用者区分
+		.Parameters.Append .CreateParameter("numKaisou1Cd",,,8,aglngKigyoCd) '企業CD
+		.Parameters.Append .CreateParameter("numInsertFlg",,,1,0)	        '登録フラグ
+		
+		Err.number = 0
+
+		'実行
+		.Execute
+		If Err.number <> 0 Then
+            call csOutputLogTxt(Err.Number, "afUpdateSeikyuKaiso1(meisai.asp):" & Err.Description , "Error", "gmf010")
+            'Call asDisplayMsg(99)
+            exit function
+		End If
+
+	End With
+
+	'ｵﾌﾞｼﾞｪｸﾄ解放
+	Set apobjCommand = Nothing
+	
+	'DB接続解除
+	call cfCloseDatabase
+
+    afUpdateSeikyuKaiso1=true
 	
 End function
 %>
