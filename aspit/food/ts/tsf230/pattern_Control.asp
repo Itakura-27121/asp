@@ -2767,4 +2767,17 @@ Function afZenginDisabled(vViewName)
 '************************************************************************
 	afZenginDisabled = cfIIf( InStr(CStr(vViewName),"全銀") > 0, "disabled", "")
 End Function
+
+Function afUriageMeisaiNippouDataDisabled(vViewName)
+'************************************************************************
+'*  関数名      : Function afUriageMeisaiNippouDataDisabled
+'*  機能概要    : VS_会計連携売上日報明細データの場合"disabled"または""を返却する
+'*              : ラジオボタン、チェックボックス用です
+'*  引数        : vViewName:対象Viewﾃｰﾌﾞﾙ名
+'*  戻り値      : "disabled"または""
+'*  備考        :
+'*	更新履歴	: Rev 23.1.11 V2A9-486 売上日報入力の機能追加リリース後対応 by tamura
+'************************************************************************
+	afUriageMeisaiNippouDataDisabled = cfIIf( vViewName = "VS_会計連携売上日報明細データ", "disabled", "")
+End Function
 %>

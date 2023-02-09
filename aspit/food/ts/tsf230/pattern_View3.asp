@@ -12,6 +12,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
 '*              : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 川上
 '*              : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 吉村
+'*              : Rev 23.1.11  V2A9-486 売上日報入力の機能追加リリース後対応 by tamura
 '************************************************************************
 
 Sub asCreatePatternHtml_3()
@@ -27,6 +28,7 @@ Sub asCreatePatternHtml_3()
 '*              : Rev 15.6.18  定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
 '*              : Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
 '*              : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 吉村
+'*              : Rev 23.1.11  V2A9-486 売上日報入力の機能追加リリース後対応 by tamura
 '************************************************************************
 Dim xType				'[M_会計連携DLﾊﾟﾀｰﾝ].[区分]
 Dim xDLPatternName		'[M_会計連携DLﾊﾟﾀｰﾝ].[ﾊﾟﾀｰﾝ名称]
@@ -212,12 +214,12 @@ Dim xTsvFlg
 				<input type="text" name="txtDLFileName" id="txtDLFileName" class="txt_100per" maxlength="50" value="<% = xDLFileName %>" />
 			</td>
 		</tr>
-<%	If xType = "1" Or xType = "2" Or xType = "3" Then %>
+<%	If xType = "1" Or xType = "2" Or xType = "3" Or (xViewName = "VS_会計連携売上日報明細データ") Then %>
 		<tr>
 			<td class="cell_header">出力単位</td>
 			<td class="cell_field" colspan="4">
-				<label><input type="radio" name="rdoOutSummaryType" value="1" <% = cfCompareToChecked(xOutSummaryType, 1) %> <%= afZenginDisabled(xViewName)%>/>伝票単位</label>
-				<label><input type="radio" name="rdoOutSummaryType" value="2" <% = cfCompareToChecked(xOutSummaryType, 2) %> <%= afZenginDisabled(xViewName)%>/>計上日集計</label>
+				<label><input type="radio" name="rdoOutSummaryType" value="1" <% = cfCompareToChecked(xOutSummaryType, 1) %> <%= afZenginDisabled(xViewName)%> <%= afUriageMeisaiNippouDataDisabled(xViewName)%>/>伝票単位</label>
+				<label><input type="radio" name="rdoOutSummaryType" value="2" <% = cfCompareToChecked(xOutSummaryType, 2) %> <%= afZenginDisabled(xViewName)%> <%= afUriageMeisaiNippouDataDisabled(xViewName)%>/>計上日集計</label>
 				<label><input type="radio" name="rdoOutSummaryType" value="3" <% = cfCompareToChecked(xOutSummaryType, 3) %> />期間集計</label>
 			</td>
 		</tr>
