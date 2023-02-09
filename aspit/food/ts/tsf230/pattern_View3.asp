@@ -214,13 +214,22 @@ Dim xTsvFlg
 				<input type="text" name="txtDLFileName" id="txtDLFileName" class="txt_100per" maxlength="50" value="<% = xDLFileName %>" />
 			</td>
 		</tr>
-<%	If xType = "1" Or xType = "2" Or xType = "3" Or (xViewName = "VS_会計連携売上日報明細データ") Then %>
+<%	If xType = "1" Or xType = "2" Or xType = "3" Then %>
 		<tr>
 			<td class="cell_header">出力単位</td>
 			<td class="cell_field" colspan="4">
-				<label><input type="radio" name="rdoOutSummaryType" value="1" <% = cfCompareToChecked(xOutSummaryType, 1) %> <%= afZenginDisabled(xViewName)%> <%= afUriageMeisaiNippouDataDisabled(xViewName)%>/>伝票単位</label>
-				<label><input type="radio" name="rdoOutSummaryType" value="2" <% = cfCompareToChecked(xOutSummaryType, 2) %> <%= afZenginDisabled(xViewName)%> <%= afUriageMeisaiNippouDataDisabled(xViewName)%>/>計上日集計</label>
+				<label><input type="radio" name="rdoOutSummaryType" value="1" <% = cfCompareToChecked(xOutSummaryType, 1) %> <%= afZenginDisabled(xViewName)%> />伝票単位</label>
+				<label><input type="radio" name="rdoOutSummaryType" value="2" <% = cfCompareToChecked(xOutSummaryType, 2) %> <%= afZenginDisabled(xViewName)%> />計上日集計</label>
 				<label><input type="radio" name="rdoOutSummaryType" value="3" <% = cfCompareToChecked(xOutSummaryType, 3) %> />期間集計</label>
+			</td>
+		</tr>
+<%	ElseIf xViewName = "VS_会計連携売上日報明細データ" Then '期間集計固定にする%>
+		<tr>
+			<td class="cell_header">出力単位</td>
+			<td class="cell_field" colspan="4">
+				<label><input type="radio" name="rdoOutSummaryType" value="1" disabled />伝票単位</label>
+				<label><input type="radio" name="rdoOutSummaryType" value="2" disabled />計上日集計</label>
+				<label><input type="radio" name="rdoOutSummaryType" value="3" checked  />期間集計</label>
 			</td>
 		</tr>
 <%	Else %>
