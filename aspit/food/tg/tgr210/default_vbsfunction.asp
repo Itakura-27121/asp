@@ -261,19 +261,11 @@ Function afInsertWork_MeisaiSearch()
 					Exit Function
 				End If
 				
-			End If
-			
-			
-	    	
+			End If    	
 		    
 		End If
 		
     Next
-
-    'SVG_扞壍堦棗昞2015偺[扞壍扨壙_弌椡梡][扞壍嬥妟_弌椡梡][幚扞壍嬥妟_弌椡梡]偺峏怴
-    If Not afUpdateWork_ShutsuryokuPrice() Then
-        Exit Function
-    End If
     
     afInsertWork_MeisaiSearch = True
     
@@ -3125,7 +3117,7 @@ End Function
 Function afUpdateWork_TanaoroshiGokei()
 '************************************************************************
 '*  娭悢柤      : Function afUpdateWork_TanaoroshiGokei
-'*  婡擻奣梫    : 乽崌寁梡扞壍嬥妟乿乽崌寁梡幚扞壍嬥妟乿乽扞壍嬥妟_弌椡梡乿乽幚扞壍嬥妟_弌椡梡乿傪峏怴
+'*  婡擻奣梫    : 乽崌寁梡扞壍嬥妟乿乽崌寁梡幚扞壍嬥妟乿傪峏怴
 '*  堷悢        : 柍偟
 '*  栠傝抣      : True:惓忢帪丄False:堎忢帪
 '*  旛峫        :
@@ -3142,11 +3134,11 @@ Function afUpdateWork_TanaoroshiGokei()
     
     Set xParameterList = New ParameterList
     
-    '乽崌寁梡扞壍嬥妟乿乽扞壍嬥妟_弌椡梡乿峏怴
+    '乽崌寁梡扞壍嬥妟乿峏怴
     xSql = ""
     xSql = xSql & "UPDATE [SVG_扞壍堦棗昞2015] SET"
     xSql = xSql & " [崌寁梡扞壍嬥妟] = CASE WHEN 峴斣崋 = 1 THEN TMP.崌寁扞壍嬥妟 ELSE 0 END "
-    xSql = xSql & ",[扞壍嬥妟_弌椡梡] = TMP.崌寁扞壍嬥妟_弌椡梡 "
+    xSql = xSql & ",[扞壍嬥妟_弌椡梡] = CASE WHEN 峴斣崋 = 1 THEN TMP.崌寁扞壍嬥妟_弌椡梡 ELSE 0 END "
     xSql = xSql & " FROM ( "
     xSql = xSql & "   SELECT "
     xSql = xSql & "      [SVG_扞壍堦棗昞2015].[嶌惉擔帪]"
@@ -3206,11 +3198,11 @@ Function afUpdateWork_TanaoroshiGokei()
 	Call csMonitorLog("default_vbsfunction.asp", "  afUpdateWork_TanaoroshiGokei(OUT) - TANAOROSHI - SUCCESS")
     
     xParameterList.Clear()
-    '乽崌寁梡幚扞壍嬥妟乿乽幚扞壍嬥妟_弌椡梡乿峏怴
+    '乽崌寁梡幚扞壍嬥妟乿峏怴
     xSql = ""
     xSql = xSql & "UPDATE [SVG_扞壍堦棗昞2015] SET"
     xSql = xSql & " [崌寁梡幚扞壍嬥妟] = CASE WHEN 峴斣崋 = 1 THEN TMP.崌寁幚扞壍嬥妟 ELSE 0 END "
-    xSql = xSql & ",[幚扞壍嬥妟_弌椡梡] = TMP.崌寁幚扞壍嬥妟_弌椡梡"
+    xSql = xSql & ",[幚扞壍嬥妟_弌椡梡] = CASE WHEN 峴斣崋 = 1 THEN TMP.崌寁幚扞壍嬥妟_弌椡梡 ELSE 0 END "
     xSql = xSql & " FROM ( "
     xSql = xSql & "   SELECT "
     xSql = xSql & "      [SVG_扞壍堦棗昞2015].[嶌惉擔帪]"
@@ -3318,9 +3310,9 @@ Dim xResultCode
 End Function
 
 
-Function afUpdateWork_ShutsuryokuPrice()
+Function afUpdateWork_OutputPrice()
 '************************************************************************
-'*  娭悢柤      : Function afUpdateWork_ShutsuryokuPrice
+'*  娭悢柤      : Function afUpdateWork_OutputPrice
 '*  婡擻奣梫    : SVG_扞壍堦棗昞2015偺[扞壍扨壙_弌椡梡][扞壍嬥妟_弌椡梡][幚扞壍嬥妟_弌椡梡]偺峏怴
 '*  堷悢        : 
 '*  栠傝抣      : True:惓忢帪丄False:堎忢帪
@@ -3333,59 +3325,15 @@ Function afUpdateWork_ShutsuryokuPrice()
     Dim xParameterList
     Dim xResultCode    
 
-    afUpdateWork_ShutsuryokuPrice = False
+    afUpdateWork_OutputPrice = False
     
     Set xParameterList = New ParameterList
 
     xSql = ""
     xSql = xSql & " UPDATE SVG_扞壍堦棗昞2015 "
-    xSql = xSql & " SET SVG_扞壍堦棗昞2015.[扞壍扨壙_弌椡梡] = "
-    xSql = xSql & "     CASE WHEN TMP.[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 AND "
-    xSql = xSql & "     (CASE WHEN ? >= TMP.[怴徚旓惻嬫暘奐巒擔] THEN ISNULL(TMP.[怴徚旓惻嬫暘], 0) ELSE ISNULL(TMP.[徚旓惻嬫暘], 0) END) = 1 THEN "
-    xSql = xSql & "         CASE WHEN ? >= TMP.[怴徚旓惻嬫暘奐巒擔] THEN "
-    xSql = xSql & "             dbo.fn_嬥妟寁嶼_彫悢抂悢張棟((TMP.[扞壍扨壙] * 100) / (100 + (CASE WHEN TMP.[徚旓惻棪嬫暘] = 0 THEN TMP.[怴寉尭惻棪] ELSE TMP.[怴徚旓惻棪] END)), 3, TMP.[徚旓惻抂悢張棟嬫暘]) "
-    xSql = xSql & "         ELSE "
-    xSql = xSql & "             dbo.fn_嬥妟寁嶼_彫悢抂悢張棟((TMP.[扞壍扨壙] * 100) / (100 + (CASE WHEN TMP.[徚旓惻棪嬫暘] = 0 THEN TMP.[媽寉尭惻棪] ELSE TMP.[媽徚旓惻棪] END)), 3, TMP.[徚旓惻抂悢張棟嬫暘]) "
-    xSql = xSql & "         END "
-    xSql = xSql & "     ELSE TMP.[扞壍扨壙]"
-    xSql = xSql & "     END "
-    Call xParameterList.AddVarchar(apstrdateTanaoroshiDate, 10)  '扞壍幚巤擔 ,varchar(10)
-    Call xParameterList.AddVarchar(apstrdateTanaoroshiDate, 10)  '扞壍幚巤擔 ,varchar(10)
-
-    xSql = xSql & "    ,SVG_扞壍堦棗昞2015.[扞壍嬥妟_弌椡梡] = "
-    xSql = xSql & "     ROUND( "
-    xSql = xSql & "         CASE WHEN TMP.[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 AND "
-    xSql = xSql & "         (CASE WHEN ? >= TMP.[怴徚旓惻嬫暘奐巒擔] THEN ISNULL(TMP.[怴徚旓惻嬫暘], 0) ELSE ISNULL(TMP.[徚旓惻嬫暘], 0) END) = 1 THEN "
-    xSql = xSql & "             CASE WHEN ? >= TMP.[怴徚旓惻嬫暘奐巒擔] THEN "
-    xSql = xSql & "                 dbo.fn_嬥妟寁嶼_彫悢抂悢張棟((TMP.[扞壍扨壙] * 100) / (100 + (CASE WHEN TMP.[徚旓惻棪嬫暘] = 0 THEN TMP.[怴寉尭惻棪] ELSE TMP.[怴徚旓惻棪] END)), 3, TMP.[徚旓惻抂悢張棟嬫暘]) "
-    xSql = xSql & "             ELSE "
-    xSql = xSql & "                 dbo.fn_嬥妟寁嶼_彫悢抂悢張棟((TMP.[扞壍扨壙] * 100) / (100 + (CASE WHEN TMP.[徚旓惻棪嬫暘] = 0 THEN TMP.[媽寉尭惻棪] ELSE TMP.[媽徚旓惻棪] END)), 3, TMP.[徚旓惻抂悢張棟嬫暘]) "
-    xSql = xSql & "             END "
-    xSql = xSql & "         ELSE TMP.[扞壍扨壙]"
-    xSql = xSql & "         END "
-    xSql = xSql & "         * TMP.[扞壍悢] "
-    xSql = xSql & "     , 0) "
-    Call xParameterList.AddVarchar(apstrdateTanaoroshiDate, 10)  '扞壍幚巤擔 ,varchar(10)
-    Call xParameterList.AddVarchar(apstrdateTanaoroshiDate, 10)  '扞壍幚巤擔 ,varchar(10)
-
-    xSql = xSql & "    ,SVG_扞壍堦棗昞2015.[幚扞壍嬥妟_弌椡梡] = "
-    xSql = xSql & "     CASE WHEN TMP.[棟榑抣套皋] = 1 THEN 0 "
-    xSql = xSql & "     ELSE "
-    xSql = xSql & "         ROUND( "
-    xSql = xSql & "             CASE WHEN TMP.[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 AND "
-    xSql = xSql & "             (CASE WHEN ? >= TMP.[怴徚旓惻嬫暘奐巒擔] THEN ISNULL(TMP.[怴徚旓惻嬫暘], 0) ELSE ISNULL(TMP.[徚旓惻嬫暘], 0) END) = 1 THEN "
-    xSql = xSql & "                 CASE WHEN ? >= TMP.[怴徚旓惻嬫暘奐巒擔] THEN "
-    xSql = xSql & "                     dbo.fn_嬥妟寁嶼_彫悢抂悢張棟((TMP.[扞壍扨壙] * 100) / (100 + (CASE WHEN TMP.[徚旓惻棪嬫暘] = 0 THEN TMP.[怴寉尭惻棪] ELSE TMP.[怴徚旓惻棪] END)), 3, TMP.[徚旓惻抂悢張棟嬫暘]) "
-    xSql = xSql & "                 ELSE "
-    xSql = xSql & "                     dbo.fn_嬥妟寁嶼_彫悢抂悢張棟((TMP.[扞壍扨壙] * 100) / (100 + (CASE WHEN TMP.[徚旓惻棪嬫暘] = 0 THEN TMP.[媽寉尭惻棪] ELSE TMP.[媽徚旓惻棪] END)), 3, TMP.[徚旓惻抂悢張棟嬫暘]) "
-    xSql = xSql & "                 END "
-    xSql = xSql & "             ELSE TMP.[扞壍扨壙]"
-    xSql = xSql & "             END "
-    xSql = xSql & "             * TMP.[扞壍悢] "
-    xSql = xSql & "         , 0) "
-    xSql = xSql & "     END "
-    Call xParameterList.AddVarchar(apstrdateTanaoroshiDate, 10)  '扞壍幚巤擔 ,varchar(10)
-    Call xParameterList.AddVarchar(apstrdateTanaoroshiDate, 10)  '扞壍幚巤擔 ,varchar(10)
+    xSql = xSql & " SET SVG_扞壍堦棗昞2015.[扞壍扨壙_弌椡梡] = TMP.[扞壍扨壙_弌椡梡]"
+    xSql = xSql & "    ,SVG_扞壍堦棗昞2015.[扞壍嬥妟_弌椡梡] = TMP.[扞壍嬥妟_弌椡梡]"
+    xSql = xSql & "    ,SVG_扞壍堦棗昞2015.[幚扞壍嬥妟_弌椡梡] = TMP.[幚扞壍嬥妟_弌椡梡]"
 
     xSql = xSql & " FROM "
     xSql = xSql & "     ( "
@@ -3396,27 +3344,56 @@ Function afUpdateWork_ShutsuryokuPrice()
     xSql = xSql & "             , SVG_扞壍堦棗昞2015.[揦曑CD] "
     xSql = xSql & "             , SVG_扞壍堦棗昞2015.[婇嬈怘嵽CD] "
     xSql = xSql & "             , SVG_扞壍堦棗昞2015.[扞壍幚巤擔] "
-    xSql = xSql & "             , SVG_扞壍堦棗昞2015.[扞壍悢] "
-    xSql = xSql & "             , SVG_扞壍堦棗昞2015.[棟榑抣套皋] "
-    xSql = xSql & "             , SVG_扞壍堦棗昞2015.[扞壍嬥妟] "
-    xSql = xSql & "             , SVG_扞壍堦棗昞2015.[幚扞壍嬥妟] "
-    xSql = xSql & "             , SVG_扞壍堦棗昞2015.[扞壍扨壙] "
-    xSql = xSql & "             , SVG_扞壍堦棗昞2015.[崌寁梡扞壍嬥妟] "
-    xSql = xSql & "             , SVG_扞壍堦棗昞2015.[崌寁梡幚扞壍嬥妟] "
 
-    xSql = xSql & "             , SVG_扞壍堦棗昞2015.[惻崬怘嵽扨壙嬥妟昞帵嬫暘] "
-    xSql = xSql & "             , SVG_扞壍堦棗昞2015.[怴徚旓惻嬫暘奐巒擔] "
-    xSql = xSql & "             , SVG_扞壍堦棗昞2015.[怴徚旓惻嬫暘] "
-    xSql = xSql & "             , SVG_扞壍堦棗昞2015.[徚旓惻嬫暘] "
-    xSql = xSql & "             , SVG_扞壍堦棗昞2015.[徚旓惻棪嬫暘] "
-    xSql = xSql & "             , SVG_扞壍堦棗昞2015.[徚旓惻抂悢張棟嬫暘] "
+    xSql = xSql & "             , CASE WHEN SVG_扞壍堦棗昞2015.[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 AND (CASE WHEN ? >= ISNULL(SVG_扞壍堦棗昞2015.[怴徚旓惻嬫暘奐巒擔], '9999/99/99') THEN ISNULL(SVG_扞壍堦棗昞2015.[怴徚旓惻嬫暘], 0) ELSE ISNULL(SVG_扞壍堦棗昞2015.[徚旓惻嬫暘], 0) END) = 1 THEN "
+    xSql = xSql & "                    CASE WHEN SVG_扞壍堦棗昞2015.[徚旓惻棪嬫暘] = 1 THEN"
+    xSql = xSql & "                       dbo.fn_嬥妟寁嶼_彫悢抂悢張棟((SVG_扞壍堦棗昞2015.[扞壍扨壙] * 100) / (100 + (CASE WHEN ? >= ISNULL(SVG_扞壍堦棗昞2015.[怴徚旓惻嬫暘奐巒擔], '9999/99/99') THEN M_狠嫩百.[怴徚旓惻棪] ELSE M_狠嫩百.[媽徚旓惻棪] END)), 3, SVG_扞壍堦棗昞2015.[徚旓惻抂悢張棟嬫暘]) "
+    xSql = xSql & "                    ELSE"
+    xSql = xSql & "                       dbo.fn_嬥妟寁嶼_彫悢抂悢張棟((SVG_扞壍堦棗昞2015.[扞壍扨壙] * 100) / (100 + (CASE WHEN ? >= ISNULL(SVG_扞壍堦棗昞2015.[怴徚旓惻嬫暘奐巒擔], '9999/99/99') THEN M_狠嫩百.[怴寉尭惻棪] ELSE M_狠嫩百.[媽寉尭惻棪] END)), 3, SVG_扞壍堦棗昞2015.[徚旓惻抂悢張棟嬫暘]) "
+    xSql = xSql & "                       END "
+    xSql = xSql & "                   ELSE SVG_扞壍堦棗昞2015.[扞壍扨壙] "
+    xSql = xSql & "                   END "
+    xSql = xSql & "               AS [扞壍扨壙_弌椡梡]"
 
-    xSql = xSql & "             , M_狠嫩百.[怴寉尭惻棪] "
-    xSql = xSql & "             , M_狠嫩百.[媽寉尭惻棪] "
-    xSql = xSql & "             , M_狠嫩百.[怴徚旓惻棪] "
-    xSql = xSql & "             , M_狠嫩百.[媽徚旓惻棪] "
+    Call xParameterList.AddVarchar(apstrdateTanaoroshiDate, 10)  '扞壍幚巤擔 ,varchar(10)
+    Call xParameterList.AddVarchar(apstrdateTanaoroshiDate, 10)  '扞壍幚巤擔 ,varchar(10)
+    Call xParameterList.AddVarchar(apstrdateTanaoroshiDate, 10)  '扞壍幚巤擔 ,varchar(10)
 
-    xSql = xSql & "         FROM "
+    xSql = xSql & "             , CASE WHEN SVG_扞壍堦棗昞2015.[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 AND (CASE WHEN ? >= ISNULL(SVG_扞壍堦棗昞2015.[怴徚旓惻嬫暘奐巒擔], '9999/99/99') THEN ISNULL(SVG_扞壍堦棗昞2015.[怴徚旓惻嬫暘], 0) ELSE ISNULL(SVG_扞壍堦棗昞2015.[徚旓惻嬫暘], 0) END) = 1 THEN "
+    xSql = xSql & "               ROUND ("    
+    xSql = xSql & "                    CASE WHEN SVG_扞壍堦棗昞2015.[徚旓惻棪嬫暘] = 1 THEN"
+    xSql = xSql & "                       dbo.fn_嬥妟寁嶼_彫悢抂悢張棟((SVG_扞壍堦棗昞2015.[扞壍扨壙] * 100) / (100 + (CASE WHEN ? >= ISNULL(SVG_扞壍堦棗昞2015.[怴徚旓惻嬫暘奐巒擔], '9999/99/99') THEN M_狠嫩百.[怴徚旓惻棪] ELSE M_狠嫩百.[媽徚旓惻棪] END)), 3, SVG_扞壍堦棗昞2015.[徚旓惻抂悢張棟嬫暘]) "
+    xSql = xSql & "                    ELSE"
+    xSql = xSql & "                       dbo.fn_嬥妟寁嶼_彫悢抂悢張棟((SVG_扞壍堦棗昞2015.[扞壍扨壙] * 100) / (100 + (CASE WHEN ? >= ISNULL(SVG_扞壍堦棗昞2015.[怴徚旓惻嬫暘奐巒擔], '9999/99/99') THEN M_狠嫩百.[怴寉尭惻棪] ELSE M_狠嫩百.[媽寉尭惻棪] END)), 3, SVG_扞壍堦棗昞2015.[徚旓惻抂悢張棟嬫暘]) "
+    xSql = xSql & "                       END "
+    xSql = xSql & "               * SVG_扞壍堦棗昞2015.[扞壍悢], 0)"
+    xSql = xSql & "                   ELSE SVG_扞壍堦棗昞2015.[扞壍嬥妟] "
+    xSql = xSql & "                   END "
+    xSql = xSql & "               AS [扞壍嬥妟_弌椡梡]"
+
+    Call xParameterList.AddVarchar(apstrdateTanaoroshiDate, 10)  '扞壍幚巤擔 ,varchar(10)
+    Call xParameterList.AddVarchar(apstrdateTanaoroshiDate, 10)  '扞壍幚巤擔 ,varchar(10)
+    Call xParameterList.AddVarchar(apstrdateTanaoroshiDate, 10)  '扞壍幚巤擔 ,varchar(10)
+
+    xSql = xSql & "             , CASE WHEN SVG_扞壍堦棗昞2015.[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 AND (CASE WHEN ? >= ISNULL(SVG_扞壍堦棗昞2015.[怴徚旓惻嬫暘奐巒擔], '9999/99/99') THEN ISNULL(SVG_扞壍堦棗昞2015.[怴徚旓惻嬫暘], 0) ELSE ISNULL(SVG_扞壍堦棗昞2015.[徚旓惻嬫暘], 0) END) = 1 THEN "
+    xSql = xSql & "               CASE WHEN SVG_扞壍堦棗昞2015.[棟榑抣套皋] = 1 THEN 0 ELSE"
+    xSql = xSql & "               ROUND ("    
+    xSql = xSql & "                  CASE WHEN SVG_扞壍堦棗昞2015.[徚旓惻棪嬫暘] = 1 THEN"
+    xSql = xSql & "                     dbo.fn_嬥妟寁嶼_彫悢抂悢張棟((SVG_扞壍堦棗昞2015.[扞壍扨壙] * 100) / (100 + (CASE WHEN ? >= ISNULL(SVG_扞壍堦棗昞2015.[怴徚旓惻嬫暘奐巒擔], '9999/99/99') THEN M_狠嫩百.[怴徚旓惻棪] ELSE M_狠嫩百.[媽徚旓惻棪] END)), 3, SVG_扞壍堦棗昞2015.[徚旓惻抂悢張棟嬫暘]) "
+    xSql = xSql & "                  ELSE"
+    xSql = xSql & "                     dbo.fn_嬥妟寁嶼_彫悢抂悢張棟((SVG_扞壍堦棗昞2015.[扞壍扨壙] * 100) / (100 + (CASE WHEN ? >= ISNULL(SVG_扞壍堦棗昞2015.[怴徚旓惻嬫暘奐巒擔], '9999/99/99') THEN M_狠嫩百.[怴寉尭惻棪] ELSE M_狠嫩百.[媽寉尭惻棪] END)), 3, SVG_扞壍堦棗昞2015.[徚旓惻抂悢張棟嬫暘]) "
+    xSql = xSql & "                  END "
+    xSql = xSql & "                 * SVG_扞壍堦棗昞2015.[扞壍悢], 0) "
+    xSql = xSql & "               END"
+    xSql = xSql & "               ELSE SVG_扞壍堦棗昞2015.[幚扞壍嬥妟] "
+    xSql = xSql & "               END "
+    xSql = xSql & "               AS [幚扞壍嬥妟_弌椡梡]"
+
+    Call xParameterList.AddVarchar(apstrdateTanaoroshiDate, 10)  '扞壍幚巤擔 ,varchar(10)
+    Call xParameterList.AddVarchar(apstrdateTanaoroshiDate, 10)  '扞壍幚巤擔 ,varchar(10)
+    Call xParameterList.AddVarchar(apstrdateTanaoroshiDate, 10)  '扞壍幚巤擔 ,varchar(10)
+
+    xSql = xSql & "         FROM "  
     xSql = xSql & "             SVG_扞壍堦棗昞2015 WITH (NOLOCK) "
 
     xSql = xSql & "             LEFT JOIN M_狠嫩百 WITH (NOLOCK) "
@@ -3434,11 +3411,12 @@ Function afUpdateWork_ShutsuryokuPrice()
     xSql = xSql & "     AND TMP.[AspitID] = SVG_扞壍堦棗昞2015.[AspitID] "
     xSql = xSql & "     AND TMP.[婇嬈CD] = SVG_扞壍堦棗昞2015.[婇嬈CD] "
     xSql = xSql & "     AND TMP.[婇嬈怘嵽CD] = SVG_扞壍堦棗昞2015.[婇嬈怘嵽CD] "
+    xSql = xSql & "     AND TMP.[扞壍幚巤擔] = SVG_扞壍堦棗昞2015.[扞壍幚巤擔] "
 
     xParameterList.CommandTimeout = 120
 
     'UPDATE幚峴
-    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xTempCount, "afUpdateWork_ShutsuryokuPrice(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
+    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xTempCount, "afUpdateWork_OutputPrice(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
     If xResultCode <> SQL_SUCCESS Then
         apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
         Set xParameterList = Nothing
@@ -3447,7 +3425,7 @@ Function afUpdateWork_ShutsuryokuPrice()
 
     Set xParameterList = Nothing
 
-    afUpdateWork_ShutsuryokuPrice = True
+    afUpdateWork_OutputPrice = True
 
 End Function
 
