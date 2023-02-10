@@ -10,6 +10,7 @@
 '*  更新履歴        : 2009/04/15 Ver 001 版数を001とする by 田中
 '*  更新履歴        : 2011/05/18 Rev 11.05.18 申請項目・緊急連絡先追加対応、お知らせ自動登録機能追加 by 佐藤
 '*                  : Rev 17.3.30 No.17_008 会員様個人情報の名称(企業・店舗・仕入先・営業所・メーカー)自動変更機能（s-54） by チュン
+'*                  : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
 '************************************************************************
 %>
 <%
@@ -1461,6 +1462,11 @@ on error resume next
 	
     objConn.CommitTrans
 
+    'PM_請求システム連携_請求階層1プロシージャ実行
+    If Not(afProcedureSeikyuKaiso1()) then
+        call asDisplayMsg(99)
+        exit sub
+	End If
 
     'お知らせ登録関数呼び出し
     if (agstrOshirase ="1") then
@@ -1477,6 +1483,48 @@ on error resume next
 	call cfCloseDatabase
 	
 End sub
+%>
+
+<%
+function afProcedureSeikyuKaiso1()
+'************************************************************************
+'*  関数名      : function afProcedureSeikyuKaiso1()
+'*  機能概要    : プロシージャ実行して(aspitdbext2012.aspit_seikyu.dbo.M_請求階層1)データ更新
+'*  引数        : 無し
+'*  戻り値      : True : 成功  ,  False : 失敗
+'*  備考        :
+'*  更新履歴    : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
+'************************************************************************
+	Dim xSql
+	Dim apstrDetail
+	Dim apstrMessage
+
+    afProcedureSeikyuKaiso1 = false
+
+    On Error Resume Next
+
+    'プロシージャを実行
+    xSql = ""
+	xSql = xSql & "EXEC [dbo].[PM_請求システム連携_請求階層1] "
+	xSql = xSql & " @numUserKbn=6"
+	xSql = xSql & ",@numKaisou1Cd=" &aglngAspitMakerCd 
+    xSql = xSql & ",@numInsertFlg=0"
+
+    'クエリ実行
+	objConn.execute xSql
+
+    'DBエラー発生時処理
+	If err<>0 Then
+		apstrMessage = MSG_ERR001
+		apstrDetail = "afProcedureSeikyuKaiso1(meisai.asp):" & err.Description & "【SQL】" & xSql
+		Call csOutputLogTxt(err.number, apstrDetail, "Error", Session("PROCID"))
+		apintErrCd = 99
+		Exit Function
+	End If
+
+    afProcedureSeikyuKaiso1 = true
+
+End function
 %>
 
 

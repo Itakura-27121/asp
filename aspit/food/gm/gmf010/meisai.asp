@@ -49,6 +49,7 @@
 '*                  : Rev 18.10.29 No.18_041 食材マスタ関連機能改修 by松尾み
 '*                  : Rev 19.3.13 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号追加 by田原
 '*                  : Rev 22.6.13　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
+'*                  : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
 '************************************************************************
 %>
 <html>
@@ -4363,6 +4364,12 @@ on error resume next
 
     objConn.CommitTrans
 
+    'PM_請求システム連携_請求階層1プロシージャ実行
+    If Not(afProcedureSeikyuKaiso1()) Then
+        call asDisplayMsg(99)
+        Exit sub
+	End If
+
 	'更新終了メッセージ表示
 	if agblnFolda=true then
 		call asDisplayMsg(26)
@@ -4476,6 +4483,48 @@ on error resume next
 	
 	afUpdateKigyoS = true
 	
+End function
+%>
+
+<%
+function afProcedureSeikyuKaiso1()
+'************************************************************************
+'*  関数名      : function afProcedureSeikyuKaiso1()
+'*  機能概要    : プロシージャ実行して(aspitdbext2012.aspit_seikyu.dbo.M_請求階層1)データ更新
+'*  引数        : 無し
+'*  戻り値      : True : 成功  ,  False : 失敗
+'*  備考        :
+'*  更新履歴    : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
+'************************************************************************
+	Dim xSql
+	Dim apstrDetail
+	Dim apstrMessage
+
+    afProcedureSeikyuKaiso1 = false
+
+    On Error Resume Next
+
+    'プロシージャを実行
+    xSql = ""
+	xSql = xSql & "EXEC [dbo].[PM_請求システム連携_請求階層1] "
+	xSql = xSql & " @numUserKbn=3"
+	xSql = xSql & ",@numKaisou1Cd=" &aglngKigyoCd 
+    xSql = xSql & ",@numInsertFlg=0"
+
+    'クエリ実行
+	objConn.execute xSql
+
+    'DBエラー発生時処理
+	If err<>0 Then
+		apstrMessage = MSG_ERR001
+		apstrDetail = "afProcedureSeikyuKaiso1(meisai.asp):" & err.Description & "【SQL】" & xSql
+		Call csOutputLogTxt(err.number, apstrDetail, "Error", Session("PROCID"))
+		apintErrCd = 99
+		Exit Function
+	End If
+
+    afProcedureSeikyuKaiso1 = true
+
 End function
 %>
 
