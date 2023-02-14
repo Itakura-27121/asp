@@ -572,7 +572,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_tablet(ByRef rIdx)
     <td class="<% = xFieldClass %> cell_right">
         <% awFormatTanka(aparrRecordTbl(IDX_OUTPUT_TANA_TANKA, rIdx + xRow - 1)) %>
         <input type="hidden" id="curConvertRate_<% cwStr(xRowNumber) %>_<% cwStr(xRowNumber2) %>" value="<% cwStr(aparrRecordTbl(IDX_CONVERT_RATE, rIdx + xRow - 1)) %>" />
-        <input type="hidden" id="curTanaTanka_<% cwStr(xRowNumber) %>_<% cwStr(xRowNumber2) %>" value="<% cwStr(aparrRecordTbl(IDX_OUTPUT_TANA_TANKA, rIdx + xRow - 1)) %>" />
+        <input type="hidden" id="curTanaTanka_<% cwStr(xRowNumber) %>_<% cwStr(xRowNumber2) %>" value="<% cwStr(aparrRecordTbl(IDX_TANA_TANKA, rIdx + xRow - 1)) %>" />
         <input type="hidden" id="curTanaKingaku_<% cwStr(xRowNumber) %>_<% cwStr(xRowNumber2) %>" value="<% cwStr(aparrRecordTbl(IDX_TANA_KINGAKU, rIdx + xRow - 1)) %>" />
     </td>
     <% If xRow = 1 Then %>
