@@ -46,6 +46,7 @@ Response.Clear()
 '*              : Rev 21.12.16 【保守対応】No.315 棚卸入力タイムアウト対応（help-7219） by tamura
 '*              : Rev 22.2.18  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
 '*              : Rev 22.3.24  No.318 レスポンス向上対応（s-1144） by tamura
+'*              : Rev 23.2.8   V2A9-398 棚卸関連機能の改修（先行着手分) by 村山
 '************************************************************************
     
     '--------------------------------------------------------
@@ -156,6 +157,7 @@ Sub asMain_MeisaiSearch()
 '*              : Rev 18.9.19 No.18_048  【ウオクニ様対応含】棚卸入力画面の発注分類表示制御(s-880) 新規作成 by 藤本
 '*              : Rev 18.11.14 No.18_006 同一食材の棚卸入力同時更新(s-784) by 石川
 '*              : Rev 19.7.9   No.19_014 棚棚卸入力Ｗボタン「部門＝未設定」時の仕様の件(s-963) by tamura
+'*              : Rev 23.2.8   V2A9-398 棚卸関連機能の改修（先行着手分) by 村山
 '************************************************************************
     Dim xblnValid
     Dim xTemp
@@ -277,6 +279,13 @@ Sub asMain_MeisaiSearch()
         ' 中間ワークテーブル（単位別レコード）を作成
         '--------------------------------------------------------
         If Not afInsertWGChukanTanaoroshi_MeisaiSearch() Then
+            Exit Sub
+        End If
+
+        '--------------------------------------------------------
+        ' 中間ワークテーブルの出力用の単価と金額を更新
+        '--------------------------------------------------------
+        If Not afUpdateWork_OutputPrice() Then
             Exit Sub
         End If
         
@@ -933,6 +942,7 @@ Function afInsertWork_InsertShokuzai_MeisaiSearch()
 '*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '*              : Rev 21.10.22 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '*              : Rev 21.12.16 【保守対応】No.315 棚卸入力タイムアウト対応（help-7219） by tamura
+'*              : Rev 23.2.8   V2A9-398 棚卸関連機能の改修（先行着手分) by 村山
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -1872,6 +1882,7 @@ Function afInsertWork_InsertShokuzai_MeisaiSearch()
     xSql = xSql & ",[前回棚卸金額] = TMP.[前回棚卸金額]"
     xSql = xSql & ",[直近棚卸日] = TMP.[直近棚卸日]"
     xSql = xSql & ",[直近棚卸数] = TMP.[直近棚卸数]"
+    xSql = xSql & ",[前回棚卸金額_出力用] = TMP.[出力用前回棚卸金額]"
     xSql = xSql & " FROM "
     xSql = xSql & "(SELECT"
     xSql = xSql & " [WG_棚卸入力2015].[作成日時]"
@@ -1888,6 +1899,22 @@ Function afInsertWork_InsertShokuzai_MeisaiSearch()
     xSql = xSql & ",前回棚卸.[棚卸金額] AS [前回棚卸金額]"
     xSql = xSql & ",ISNULL(直近棚卸.[年月日], [WG_棚卸入力2015].[直近棚卸日]) AS [直近棚卸日]"
     xSql = xSql & ",ISNULL(直近棚卸.[棚卸数], [WG_棚卸入力2015].[直近棚卸数]) AS [直近棚卸数]"
+    xSql = xSql & ",CASE "
+    xSql = xSql & "   WHEN M_在庫ｺﾝﾄﾛｰﾙ.[税込食材単価金額表示区分] = 2 AND "
+    xSql = xSql & "   ( CASE WHEN ? >= ISNULL(店舗使用食材.[新消費税区分開始日], '9999/99/99') "
+    xSql = xSql & "     THEN ISNULL(店舗使用食材.[新消費税区分], 0) "
+    xSql = xSql & "     ELSE ISNULL(店舗使用食材.[消費税区分], 0) "
+    xSql = xSql & "     END ) = 1 "
+    xSql = xSql & "   THEN ROUND( "
+    xSql = xSql & "       CASE WHEN 店舗使用食材.[消費税率区分] = 1 "
+    xSql = xSql & "       THEN dbo.fn_金額計算_小数端数処理( (前回棚卸.[棚卸単価] * 100) / ( 100 + ( CASE WHEN ? >= ISNULL(店舗使用食材.[新消費税区分開始日], '9999/99/99') THEN M_ｺﾝﾄﾛｰﾙ.[新消費税率] ELSE M_ｺﾝﾄﾛｰﾙ.[旧消費税率] END ) ), 3 , M_企業仕入先.[消費税端数処理区分] ) "
+    xSql = xSql & "       ELSE dbo.fn_金額計算_小数端数処理( (前回棚卸.[棚卸単価] * 100) / ( 100 + ( CASE WHEN ? >= ISNULL(店舗使用食材.[新消費税区分開始日], '9999/99/99') THEN M_ｺﾝﾄﾛｰﾙ.[新軽減税率] ELSE M_ｺﾝﾄﾛｰﾙ.[旧軽減税率] END ) ), 3, M_企業仕入先.[消費税端数処理区分] ) "
+    xSql = xSql & "       END * ISNULL(前回棚卸.[棚卸数], 0), 0 ) "
+    xSql = xSql & "   ELSE 前回棚卸.[棚卸金額] "
+    xSql = xSql & "   END AS 出力用前回棚卸金額 "
+    Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '年月日:Varchar(10) ※棚卸実施日
+    Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '年月日:Varchar(10) ※棚卸実施日
+    Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '年月日:Varchar(10) ※棚卸実施日
     xSql = xSql & " FROM [WG_棚卸入力2015] WITH(NOLOCK)"
     If apobjZaikoCtl.intTankaTaniUseKubun = P_CON_TANKA_TANI_USE_KUBUN_TANA_PRIORITY Then
         'M_棚卸単位変換
@@ -1938,6 +1965,22 @@ Function afInsertWork_InsertShokuzai_MeisaiSearch()
     Call xParameterList.AddVarchar(apstrShimeEndDate, 10)       '年月日:Varchar(10) ※締年月の月度終了日
     Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '年月日:Varchar(10) ※棚卸実施日
     xSql = xSql & ")"
+    Set xObjArgument = New Argument_TenpoShiyoShokuzai 
+    xObjArgument.Select_KigyoItem = False
+    xObjArgument.Select_ShiiresakiItem = True
+    xObjArgument.Select_BaikaItem = False
+    xSql = xSql & " LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(aplngKigyo,apintTenpoCd,xObjArgument) & ") AS 店舗使用食材"
+    xSql = xSql & "     ON 店舗使用食材.[企業CD] = [WG_棚卸入力2015].[企業CD]"
+    xSql = xSql & "     AND 店舗使用食材.[店舗CD] = [WG_棚卸入力2015].[店舗CD]"
+    xSql = xSql & "     AND 店舗使用食材.[企業食材CD] = [WG_棚卸入力2015].[企業食材CD]" 
+    Set xObjArgument = Nothing
+    xSql = xSql & " LEFT JOIN M_在庫ｺﾝﾄﾛｰﾙ "
+    xSql = xSql & "     ON M_在庫ｺﾝﾄﾛｰﾙ.[企業CD] = WG_棚卸入力2015.[企業CD] "
+    xSql = xSql & " LEFT JOIN M_企業仕入先 WITH (NOLOCK) "
+    xSql = xSql & "     ON WG_棚卸入力2015.[企業CD] = M_企業仕入先.[企業CD] "
+    xSql = xSql & "     AND 店舗使用食材.[仕入先CD] = M_企業仕入先.[仕入先CD] "
+    xSql = xSql & " LEFT JOIN M_ｺﾝﾄﾛｰﾙ WITH (NOLOCK) "
+    xSql = xSql & "     ON M_ｺﾝﾄﾛｰﾙ.[ID] = 1 "
     xSql = xSql & " WHERE [WG_棚卸入力2015].[作成日時] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[AspitID] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[企業CD] = ?"
@@ -4492,6 +4535,139 @@ Function afUpdateWGChukanTanaoroshiRowNumber2_MeisaiSearch()
 End Function
 
 
+Function afUpdateWork_OutputPrice()
+'************************************************************************
+'*  関数名      : Function afUpdateWork_OutputPrice
+'*  機能概要    : 中間ワークテーブルの出力用単価と金額を更新
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        : 
+'*  更新履歴    : Rev 23.2.8 V2A9-398 棚卸関連機能の改修（先行着手分） 新規作成 by 村山
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xResultCode
+    Dim xRcdCount
+    Dim xObjArgument
+    
+    afUpdateWork_OutputPrice = False
+    
+    Set xParameterList = New ParameterList
+    
+    'SQL文
+    xSql = ""
+    xSql = xSql & " UPDATE WG_中間棚卸2015 "
+    xSql = xSql & " SET [棚卸単価_出力用] = TMP.[出力用棚卸単価] "
+    xSql = xSql & "    ,[棚卸金額_出力用] = TMP.[出力用棚卸金額] "
+    xSql = xSql & " FROM ( "
+    xSql = xSql & "         SELECT "
+    xSql = xSql & "             WG_中間棚卸2015.作成日時 "
+    xSql = xSql & "             , WG_中間棚卸2015.AspitID "
+    xSql = xSql & "             , WG_中間棚卸2015.企業CD "
+    xSql = xSql & "             , WG_中間棚卸2015.企業食材CD "
+    
+    xSql = xSql & "             , CASE "
+    xSql = xSql & "                 WHEN M_在庫ｺﾝﾄﾛｰﾙ.[税込食材単価金額表示区分] = 2 AND "
+    xSql = xSql & "                 ( CASE WHEN ? >= ISNULL(店舗使用食材.[新消費税区分開始日], '9999/99/99') "
+    xSql = xSql & "                       THEN ISNULL(店舗使用食材.[新消費税区分], 0) "
+    xSql = xSql & "                       ELSE ISNULL(店舗使用食材.[消費税区分], 0) "
+    xSql = xSql & "                       END "
+    xSql = xSql & "                 ) = 1 "
+    xSql = xSql & "                 THEN CASE WHEN 店舗使用食材.[消費税率区分] = 1 "
+    xSql = xSql & "                      THEN dbo.fn_金額計算_小数端数処理( ( WG_中間棚卸2015.[棚卸単価] * 100) / "
+    xSql = xSql & "                          ( 100 + ( CASE WHEN ? >= ISNULL(店舗使用食材.[新消費税区分開始日], '9999/99/99') THEN M_ｺﾝﾄﾛｰﾙ.[新消費税率] ELSE M_ｺﾝﾄﾛｰﾙ.[旧消費税率] END ) ), 3, M_企業仕入先.[消費税端数処理区分] ) "
+    xSql = xSql & "                      ELSE dbo.fn_金額計算_小数端数処理( ( WG_中間棚卸2015.[棚卸単価] * 100) / "
+    xSql = xSql & "                          ( 100 + ( CASE WHEN ? >= ISNULL(店舗使用食材.[新消費税区分開始日], '9999/99/99') THEN M_ｺﾝﾄﾛｰﾙ.[新軽減税率] ELSE M_ｺﾝﾄﾛｰﾙ.[旧軽減税率] END ) ), 3, M_企業仕入先.[消費税端数処理区分] ) "
+    xSql = xSql & "                      END "
+    xSql = xSql & "                 ELSE WG_中間棚卸2015.[棚卸単価] "
+    xSql = xSql & "                 END AS 出力用棚卸単価 "
+
+    Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '年月日:Varchar(10) ※棚卸実施日
+    Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '年月日:Varchar(10) ※棚卸実施日
+    Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '年月日:Varchar(10) ※棚卸実施日
+
+    xSql = xSql & "             , CASE "
+    xSql = xSql & "                 WHEN M_在庫ｺﾝﾄﾛｰﾙ.[税込食材単価金額表示区分] = 2 AND "
+    xSql = xSql & "                 ( CASE WHEN ? >= ISNULL(店舗使用食材.[新消費税区分開始日], '9999/99/99') "
+    xSql = xSql & "                   THEN ISNULL(店舗使用食材.[新消費税区分], 0) "
+    xSql = xSql & "                   ELSE ISNULL(店舗使用食材.[消費税区分], 0) "
+    xSql = xSql & "                   END ) = 1 "
+    xSql = xSql & "                 THEN ROUND( "
+    xSql = xSql & "                     CASE WHEN 店舗使用食材.[消費税率区分] = 1 "
+    xSql = xSql & "                     THEN dbo.fn_金額計算_小数端数処理( (WG_中間棚卸2015.[棚卸単価] * 100) / "
+    xSql = xSql & "                         ( 100 + ( CASE WHEN ? >= ISNULL(店舗使用食材.[新消費税区分開始日], '9999/99/99') THEN M_ｺﾝﾄﾛｰﾙ.[新消費税率] ELSE M_ｺﾝﾄﾛｰﾙ.[旧消費税率] END ) ), 3, M_企業仕入先.[消費税端数処理区分] ) "
+    xSql = xSql & "                     ELSE dbo.fn_金額計算_小数端数処理( (WG_中間棚卸2015.[棚卸単価] * 100) / "
+    xSql = xSql & "                         ( 100 + ( CASE WHEN ? >= ISNULL(店舗使用食材.[新消費税区分開始日], '9999/99/99') THEN M_ｺﾝﾄﾛｰﾙ.[新軽減税率] ELSE M_ｺﾝﾄﾛｰﾙ.[旧軽減税率] END ) ), 3, M_企業仕入先.[消費税端数処理区分] ) "
+    xSql = xSql & "                     END * ISNULL(WG_中間棚卸2015.[棚卸数], 0), 0 ) "
+    xSql = xSql & "                 ELSE WG_中間棚卸2015.[計算列_棚卸金額] "
+    xSql = xSql & "                 END AS 出力用棚卸金額 "
+
+    Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '年月日:Varchar(10) ※棚卸実施日
+    Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '年月日:Varchar(10) ※棚卸実施日
+    Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '年月日:Varchar(10) ※棚卸実施日
+
+    xSql = xSql & "         FROM "
+    xSql = xSql & "             WG_中間棚卸2015 WITH (NOLOCK)"
+
+    xSql = xSql & "             LEFT JOIN WG_棚卸入力2015 WITH (NOLOCK)"
+    xSql = xSql & "             ON WG_棚卸入力2015.[作成日時] = WG_中間棚卸2015.[作成日時] "
+    xSql = xSql & "             AND WG_棚卸入力2015.[AspitID] = WG_中間棚卸2015.[AspitID] "
+    xSql = xSql & "             AND WG_棚卸入力2015.[企業CD] = WG_中間棚卸2015.[企業CD] "
+    xSql = xSql & "             AND WG_棚卸入力2015.[企業食材CD] = WG_中間棚卸2015.[企業食材CD] "
+
+    Set xObjArgument = New Argument_TenpoShiyoShokuzai 
+    xObjArgument.Select_ShiiresakiItem = True
+
+    xSql = xSql & "             LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(aplngKigyo,apintTenpoCd,xObjArgument) & ") AS 店舗使用食材"
+    xSql = xSql & "                 ON 店舗使用食材.[企業CD] = [WG_中間棚卸2015].[企業CD]"
+    xSql = xSql & "                 AND 店舗使用食材.[店舗CD] = [WG_棚卸入力2015].[店舗CD]"
+    xSql = xSql & "                 AND 店舗使用食材.[企業食材CD] = [WG_中間棚卸2015].[企業食材CD]"
+
+    Set xObjArgument = Nothing
+
+    xSql = xSql & "             LEFT JOIN M_在庫ｺﾝﾄﾛｰﾙ WITH (NOLOCK) "
+    xSql = xSql & "                 ON WG_中間棚卸2015.[企業CD] = M_在庫ｺﾝﾄﾛｰﾙ.[企業CD] "
+    xSql = xSql & "             LEFT JOIN M_企業仕入先 WITH (NOLOCK) "
+    xSql = xSql & "                 ON WG_中間棚卸2015.[企業CD] = M_企業仕入先.[企業CD] "
+    xSql = xSql & "                 AND 店舗使用食材.[仕入先CD] = M_企業仕入先.[仕入先CD] "
+    xSql = xSql & "             LEFT JOIN M_ｺﾝﾄﾛｰﾙ WITH (NOLOCK) "
+    xSql = xSql & "                 ON M_ｺﾝﾄﾛｰﾙ.[ID] = 1 "
+
+    xSql = xSql & "         WHERE "
+    xSql = xSql & "             WG_中間棚卸2015.[作成日時] = ? "
+    xSql = xSql & "             AND WG_中間棚卸2015.[AspitID] = ? "
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60)
+    xSql = xSql & "     ) AS TMP "
+
+    xSql = xSql & " WHERE "
+    xSql = xSql & "     WG_中間棚卸2015.[作成日時] = TMP.[作成日時] "
+    xSql = xSql & "     AND WG_中間棚卸2015.[AspitID] = TMP.[AspitID] "
+    xSql = xSql & "     AND WG_中間棚卸2015.[企業CD] = TMP.[企業CD] "
+    xSql = xSql & "     AND WG_中間棚卸2015.[企業食材CD] = TMP.[企業食材CD] "
+
+    xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
+    'UPDATE実行
+    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCount, "afUpdateWork_OutputPrice(kensakuLoad_meisai.asp)", apstrLogName, apblnConst_DebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+    Case Else
+        'SQL_NG
+        If cfSystemRetryPossible(xResultCode) Then
+            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            apintResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
+    
+    afUpdateWork_OutputPrice = True
+    
+End Function
+
+
 Function afUpdateWork_RowNumber()
 '************************************************************************
 '*  関数名      : Function afUpdateWork_RowNumber
@@ -4657,6 +4833,7 @@ Function afGetWorkDataList()
 '*              : Rev 19.8.5   検索実行時の件数取得不具合修正(help-4016) by 末永
 '*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '*              : Rev 21.10.22 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
+'*              : Rev 23.2.8   V2A9-398 棚卸関連機能の改修（先行着手分) by 村山
 '************************************************************************
     Dim xlngRecordFrom              '検索行番号開始
     Dim xlngRecordTo                '検索行番号終了
@@ -4787,6 +4964,7 @@ Function afGetWorkDataList()
     xSql = xSql & ",SUM(ROUND(ISNULL([WG_棚卸入力2015].[前回棚卸金額],0),0)) AS 前回棚卸金額"
     xSql = xSql & ",SUM(ROUND(ISNULL(今回表示対象.[計算列_棚卸金額],0),0)) AS 現在ページ表示金額"
     xSql = xSql & ",SUM(CASE WHEN [WG_棚卸入力2015].[年月日] > [WG_棚卸入力2015].[在庫取扱終了日] THEN 1 ELSE 0 END) AS 取扱終了件数"
+    xSql = xSql & ",SUM(ROUND(ISNULL([WG_棚卸入力2015].[前回棚卸金額_出力用],0),0)) AS 前回棚卸金額_出力用"
     xSql = xSql & " FROM [WG_棚卸入力2015] WITH(NOLOCK)"
     xSql = xSql & " LEFT JOIN [WG_棚卸入力2015] AS 今回表示対象 WITH(NOLOCK)"
     xSql = xSql & " ON 今回表示対象.[作成日時] = [WG_棚卸入力2015].[作成日時]"
@@ -4814,6 +4992,7 @@ Function afGetWorkDataList()
         apstrErrorCount         = CStr(cfIIf(apobjZaikoCtl.blnUseValidateError, xTempTbl(1, 0), 0))
         apcurKonTanaKingakuText = xTempTbl(2, 0)
         apcurZenTanaKingakuText = xTempTbl(3, 0)
+        apcurOutputZenTanaKingakuText = xTempTbl(6, 0)
         apcurKonTanaKingakuExceptCurrent = cfTryCCur(xTempTbl(2, 0), 0) - cfTryCCur(xTempTbl(4, 0), 0)
         If apstrSourceId = "" Then
             apblnExistsDiscontinued = (CLng(xTempTbl(5, 0)) > 0)
@@ -4923,6 +5102,8 @@ Function afGetWorkDataList()
     xSql = xSql & ",[M_中分類].[中分類名称]"                '29
     xSql = xSql & ",[WG_中間棚卸2015].[納品日]"             '30
     xSql = xSql & ",[WG_中間棚卸2015].[賞味期限]"           '31
+    xSql = xSql & ",[WG_中間棚卸2015].[棚卸単価_出力用]"    '32
+    xSql = xSql & ",ISNULL([WG_中間棚卸2015].[棚卸金額_出力用], 0) AS 棚卸金額_出力用"    '33
     xSql = xSql & " FROM [WG_棚卸入力2015] WITH(NOLOCK)"
     xSql = xSql & " LEFT JOIN [WG_中間棚卸2015] WITH(NOLOCK)"
     xSql = xSql & " ON [WG_中間棚卸2015].[作成日時] = [WG_棚卸入力2015].[作成日時]"
