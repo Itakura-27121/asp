@@ -26,6 +26,7 @@
 '*                : Rev 16.4.4   No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 佐藤
 '*                : Rev 17.3.30 No.17_008 会員様個人情報の名称(企業・店舗・仕入先・営業所・メーカー)自動変更機能（s-54） by チュン
 '*                : Rev 22.6.14　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
+'*                : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
 '************************************************************************
 %>
 <%
@@ -1827,9 +1828,11 @@ on error resume next
 		
 	end if
 
-   
-   
-       
+    'PM_請求システム連携_請求階層2プロシージャ実行
+    If Not(afProcedureSeikyuKaiso2()) Then
+        call asDisplayMsg(99)
+        Exit sub
+	End If
   
     '------------ ASPITからのお知らせを自動登録するにチェックが入っている場合、登録処理を実行 ------------
     If agstrJidoToroku <> "" then
@@ -2095,6 +2098,13 @@ on error resume next
        end if
     end if
 
+    'PM_請求システム連携_請求階層2プロシージャ実行
+    If Not(afProcedureSeikyuKaiso2()) Then
+        call asDisplayMsg(99)
+        Exit sub
+	End If
+
+
     '------------ ASPITからのお知らせを自動登録するにチェックが入っている場合、登録処理を実行 ------------
     If agstrJidoToroku <> "" then
         retAspit = aspitinfo(4,aglngKigyoCd,Session("WK_ComName"),aglngTenpoCd,agstrTenpoNm,agstrEmFaxNo,agstrEmTantou,agstrEmTelNo,agstrEmMail,1)
@@ -2119,6 +2129,50 @@ on error resume next
 
 End sub
 %>
+
+<%
+function afProcedureSeikyuKaiso2()
+'************************************************************************
+'*  関数名      : function afProcedureSeikyuKaiso2()
+'*  機能概要    : プロシージャ実行して(aspitdbext2012.aspit_seikyu.dbo.M_請求階層2)データ更新
+'*  引数        : 無し
+'*  戻り値      : True : 成功  ,  False : 失敗
+'*  備考        :
+'*  更新履歴    : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
+'************************************************************************
+	Dim xSql
+	Dim apstrDetail
+	Dim apstrMessage
+
+    afProcedureSeikyuKaiso2 = false
+
+    On Error Resume Next
+
+    'プロシージャを実行
+    xSql = ""
+	xSql = xSql & "EXEC [dbo].[PM_請求システム連携_請求階層2] "
+	xSql = xSql & " @numUserKbn=3"
+	xSql = xSql & ",@numKaisou1Cd=" &aglngKigyoCd 
+    xSql = xSql & ",@numKaisou2Cd=" &aglngTenpoCd 
+    xSql = xSql & ",@numInsertFlg=1"
+
+    'クエリ実行
+	objConn.execute xSql
+
+    'DBエラー発生時処理
+	If err<>0 Then
+		apstrMessage = MSG_ERR001
+		apstrDetail = "afProcedureSeikyuKaiso2(meisai.asp):" & err.Description & "【SQL】" & xSql
+		Call csOutputLogTxt(err.number, apstrDetail, "Error", Session("PROCID"))
+		apintErrCd = 99
+		Exit Function
+	End If
+
+    afProcedureSeikyuKaiso2 = true
+
+End function
+%>
+
 <%
 Sub asDelHTML()
 '************************************************************************
