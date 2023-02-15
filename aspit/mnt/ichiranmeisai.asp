@@ -20,6 +20,7 @@
 '*　　　　　　　　: Rev 11.8.9 Android端末対応(Includeするﾌｧｲﾙをcommon_t以下に変更) by 神田
 '*　　　　　　    : Rev 14.7.29  「CXDネクストSSO使用」項目追加　by 森川
 '*                : Rev 16.4.4  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 佐藤
+'*                : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '************************************************************************
 %>
 <html>
@@ -1010,6 +1011,7 @@ Sub asKekkaTbl()
 '*  備考　　　:
 '*  更新履歴　: 2009/04/16 Ver 001 版数を001とする  by 土井
 '*  　　　　　: 2009/09/01 Rev 9.9.1 　　 項目変更  by Seike
+'*            : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '************************************************************************
 Const IchiranHeadColor = "#ffcc00"					'一覧見出し行の背景色
 Const IchiranLineColor1 = "#fafad2"					'一覧行の背景色(偶数行)
@@ -1029,7 +1031,7 @@ Dim xChecked
 					<th width="150px" nowrap>店舗／営業所名称</th>
 					<th width="100px" nowrap>会員様コード</th>
 					<th width="100px" nowrap>ユーザ名</th>
-					<th width="170px" nowrap>メールアドレス</th>
+					<th width="*" nowrap>メールアドレス</th>
 				</tr>
 			</table>
 		</td>
@@ -1040,69 +1042,82 @@ Dim xChecked
 		<!--ﾀﾌﾞﾚｯﾄ・ｽﾏｰﾄﾌｫﾝ端末以外は、ｽｸﾛｰﾙさせる-->
 			<div style="height:100%;overflow-y:auto;">
 		<%End If%>
-				<table width="750px">
+				<table width="750px" style="table-layout: fixed">
 					<%
 					apintIndex = 0
 					Do until apintIndex> ubound(agvalTblData,2)
 						xChecked = ""
+						'1行ごとに色を変更(利用停止ﾕｰｻﾞ加味)
+						Dim xTrBgColor
+						if apintIndex mod 2 = 1 then
+							if agvalTblData(6,apintIndex) = "0" then
+								xTrBgColor = IchiranLineColor1
+							else
+								xTrBgColor = IchiranStopColor1
+							end if
+						else
+							if agvalTblData(6,apintIndex) = "0" then
+								xTrBgColor = IchiranLineColor2
+							else
+								xTrBgColor = IchiranStopColor2
+							end if
+						end if
 					%>
-						<!-- 1行ごとに色を変更(利用停止ﾕｰｻﾞ加味) -->
-						<% if apintIndex mod 2 = 1 then %>
-							<% if agvalTblData(6,apintIndex) = "0" then %>
-							<tr bgcolor="<%=IchiranLineColor1%>" height="22px">
-							<% else %>
-							<tr bgcolor="<%=IchiranStopColor1%>" height="22px">
-							<% end if %>
-						<% else %>
-							<% if agvalTblData(6,apintIndex) = "0" then %>
-							<tr bgcolor="<%=IchiranLineColor2%>" height="22px">
-							<% else %>
-							<tr bgcolor="<%=IchiranStopColor2%>" height="22px">
-							<% end if %>
-						<% end if %>
-							<!-- 表示対象別に処理 -->
-							<% if agHyojiTaisyo="0" then %>
-								<!-- 全て -->
-								<% if agvalTblData(6,apintIndex) = "0" then %>
-								<td width="30px" nowrap></td>
+						<tr bgcolor="<%=xTrBgColor%>" height="22px">
+							<td width="30px" align="center" style="word-break:break-all;">
+								<!-- 表示対象別に処理 -->
+								<% if agHyojiTaisyo="0" then %>
+									<!-- 全て -->
+									<% if agvalTblData(6,apintIndex) = "0" then %>
+									<% else %>
+									停
+									<% end if %>
 								<% else %>
-								<td width="30px" align="center" nowrap>停</td>
-								<% end if %>
-							<% else %>	 
-								<td width="30px" align="center" nowrap>
 									<input type="checkbox" name="RiyoChk" value="0" onclick="if (this.checked) {getElementsByName('RiyoChk')[<%=apintIndex%>].value='<%=agvalTblData(4,apintIndex)%>&amp;<%=agvalTblData(0,apintIndex)%>';} else {getElementsByName('RiyoChk')[<%=apintIndex%>].value='0'}">
-								</td>
-							<% end if %>
-							<td width="200px" nowrap style="word-break:break-all;"><%=agvalTblData(1,apintIndex)%></td>
-							<td width="150px" nowrap style="word-break:break-all;"><%=agvalTblData(3,apintIndex)%></td>
-							<td width="100px" nowrap style="word-break:break-all;"><a href="javascript:frmMeisai<%=apintIndex%>.submit();"><%=agvalTblData(4,apintIndex)%></td>
-							<td width="100px" nowrap style="word-break:break-all;"><%=agvalTblData(7,apintIndex)%></td>
-							<td width="170px" nowrap style="word-break:break-all;"><A href="mailto:<%=agvalTblData(8,apintIndex)%>"><%=agvalTblData(8,apintIndex)%></td>
-							<form action="meisai.asp" method="POST" name="frmMeisai<%=apintIndex%>" target="_parent">
-								<input type="hidden" name="hidUserID" value="<%=agvalTblData(4,apintIndex)%>">
-								<input type="hidden" name="hidKigyoCD" value="<%=agvalTblData(0,apintIndex)%>">
-								<input type="hidden" name="hidTenpoCD" value="<%=agvalTblData(2,apintIndex)%>">
-								<input type="hidden" name="hidSiyoKbn" value="<%=agvalTblData(6,apintIndex)%>">
-								<input type="hidden" name="hidEigyoTanto" value="<%=Request("hidEigyoTanto")%>">
-								<input type="hidden" name="hidKeyword" value="<%=Request("hidKeyword")%>">
-								<input type="hidden" name="hidHyojiTaisyo" value="<%=Request("hidHyojiTaisyo")%>">
-								<input type="hidden" name="hidSSentaku" value="<%=Request("hidSSentaku")%>">
-								<input type="hidden" name="hidKensakuJoken" value="<%=Request("hidKensakuJoken")%>">
-								<input type="hidden" name="hidSuperUser" value="<%=Request("hidSuperUser")%>">
-								<input type="hidden" name="hidSQL1" value="<%=Request("hidSQL1")%>">
-								<%'Rev9.9.1%>
-								<!--<input type="hidden" name="hidSQL2" value="<%=Request("hidSQL2")%>">-->
-								<!--Rev9.9.1-->
-								<input type="hidden" name="hidHyozikensu" value="<%=Request("hidHyozikensu")%>">
-								<input type="hidden" name="hidKensakuHoho" value="<%=Request("hidKensakuHoho")%>">
-								<input type="hidden" name="hidSGkigyo" value="<%=Request("hidSGkigyo")%>">
-								<input type="hidden" name="hidSTorihiki" value="<%=Request("hidSTorihiki")%>">
-								<input type="hidden" name="hidSMeka" value="<%=Request("hidSMeka")%>">			
-								<input type="hidden" name="hidSTenpo" value="<%=Request("hidSTenpo")%>">
-								<input type="hidden" name="hidSEigyo" value="<%=Request("hidSEigyo")%>">
-								<input type="hidden" name="hidSUser" value="<%=Request("hidSUser")%>">
-								<!--by Seike-->
-							</form> 
+								<% end if %>
+							</td>
+							<td width="200px" style="word-break:break-all;">
+							    <%'企業／取引先／メーカー名称'%>
+								<%=agvalTblData(1,apintIndex)%>
+							</td>
+							<td width="150px" style="word-break:break-all;">
+							    <%'店舗／営業所名称'%>
+								<%=agvalTblData(3,apintIndex)%>
+							</td>
+							<td width="100px" style="word-break:break-all;">
+							    <%'会員様コード'%>
+								<a href="javascript:frmMeisai<%=apintIndex%>.submit();"><%=agvalTblData(4,apintIndex)%>
+							</td>
+							<td width="100px" style="word-break:break-all;">
+							    <%'ユーザ名'%>
+								<%=agvalTblData(7,apintIndex)%>
+							</td>
+							<td width="*" style="word-break:break-all;">
+							    <%'メールアドレス'%>
+								<A href="mailto:<%=agvalTblData(8,apintIndex)%>"><%=agvalTblData(8,apintIndex)%>
+								<form action="meisai.asp" method="POST" name="frmMeisai<%=apintIndex%>" target="_parent">
+									<input type="hidden" name="hidUserID" value="<%=agvalTblData(4,apintIndex)%>">
+									<input type="hidden" name="hidKigyoCD" value="<%=agvalTblData(0,apintIndex)%>">
+									<input type="hidden" name="hidTenpoCD" value="<%=agvalTblData(2,apintIndex)%>">
+									<input type="hidden" name="hidSiyoKbn" value="<%=agvalTblData(6,apintIndex)%>">
+									<input type="hidden" name="hidEigyoTanto" value="<%=Request("hidEigyoTanto")%>">
+									<input type="hidden" name="hidKeyword" value="<%=Request("hidKeyword")%>">
+									<input type="hidden" name="hidHyojiTaisyo" value="<%=Request("hidHyojiTaisyo")%>">
+									<input type="hidden" name="hidSSentaku" value="<%=Request("hidSSentaku")%>">
+									<input type="hidden" name="hidKensakuJoken" value="<%=Request("hidKensakuJoken")%>">
+									<input type="hidden" name="hidSuperUser" value="<%=Request("hidSuperUser")%>">
+									<input type="hidden" name="hidSQL1" value="<%=Request("hidSQL1")%>">
+									<input type="hidden" name="hidHyozikensu" value="<%=Request("hidHyozikensu")%>">
+									<input type="hidden" name="hidKensakuHoho" value="<%=Request("hidKensakuHoho")%>">
+									<input type="hidden" name="hidSGkigyo" value="<%=Request("hidSGkigyo")%>">
+									<input type="hidden" name="hidSTorihiki" value="<%=Request("hidSTorihiki")%>">
+									<input type="hidden" name="hidSMeka" value="<%=Request("hidSMeka")%>">			
+									<input type="hidden" name="hidSTenpo" value="<%=Request("hidSTenpo")%>">
+									<input type="hidden" name="hidSEigyo" value="<%=Request("hidSEigyo")%>">
+									<input type="hidden" name="hidSUser" value="<%=Request("hidSUser")%>">
+									<!--by Seike-->
+								</form> 
+							</td>
 						</tr>
 						<%
 						apintIndex = apintIndex + 1
