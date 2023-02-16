@@ -101,6 +101,7 @@ Sub asMain()
 	agURL = agURL & "&hidSMeka=" & Request("hidSMeka")
 	agURL = agURL & "&hidSEigyo=" & Request("hidSEigyo")
 	agURL = agURL & "&hidSUser=" & Request("hidSUser")
+	agURL = agURL & "&hidSSeikyu=" & Request("hidSSeikyu")
 	'by Seike
 	
 %>
