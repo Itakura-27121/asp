@@ -1,4 +1,4 @@
-<!-- Rev 21.10.13 vbs_vbscript_core_database.asp -->
+<!-- Rev 23.2.15 vbs_vbscript_core_database.asp -->
 <%
 '************************************************************************
 '*  ファイル名  : vbs_vbscript_core_database.asp
@@ -15,6 +15,7 @@
 '*              :              タイムアウト:-2147217871 キー重複:-2147217873 削除(エラー内容からの文言判断のみとする)  by tamura
 '*              : Rev 16.3.18  cfTwoSqlToOneSqlを新規追加・cfExecuteTwoSqlは単なるショートカット関数に変更 by 吉村
 '*              : Rev 21.10.13 No.243 勤怠シフトアプリの開発 パラメータ化クエリとアドホッククエリ混在時にエラーが検出されるケースがあったので対処 by 吉村
+'*              : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '************************************************************************
 'グローバル定数のメモ（food/common/const.aspで定義）
 '○SQL実行結果
@@ -963,6 +964,7 @@ Sub csOutputErrorInfo(ByVal vPlaceName, ByVal vDBResult)
 '*              : ByVal vDBResult      : DBResultオブジェクト(IN)
 '*  備考        : 
 '*  更新履歴    : Rev 15.8.27  No.15_050 エラー検知、操作ログ取得 新規作成 by 吉村
+'*              : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '************************************************************************
     Dim xobjConn
     Dim xobjCommand
@@ -1035,7 +1037,7 @@ On Error Resume Next
     xSql = xSql & ",?"
     Call xParameterList.AddNumeric(cfNullToDefault(Session("WK_ComCD"), 0), 8, 0)   '企業CD, numeric(8,0)
     xSql = xSql & ",?"
-    Call xParameterList.AddNumeric(cfNullToDefault(Session("WK_BrcCD"), 0), 4, 0)   '店舗CD, numeric(4,0)
+    Call xParameterList.AddNumeric(cfNullToDefault(Session("WK_BrcCD"), 0), 8, 0)   '店舗CD, numeric(8,0)
     xSql = xSql & ")"
     If err <> 0 Then
         Call csWriteErrorLog(vPlaceName, "SQL構築エラー : " & Err.Description)
