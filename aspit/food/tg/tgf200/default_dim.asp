@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 18.9.19 No.18_048  【ウオクニ様対応含】棚卸入力画面の発注分類表示制御(s-880) 新規作成 by 藤本
 '*              : Rev 18.11.14 No.18_006 同一食材の棚卸入力同時更新(s-784) by 石川
 '*              : Rev 19.7.9   No.19_014 棚棚卸入力Ｗボタン「部門＝未設定」時の仕様の件(s-963) by tamura
+'*              : Rev 23.2.8   V2A9-398 棚卸関連機能の改修（先行着手分) by 村山
 '************************************************************************
 
 '【デバッグモードフラグ】
@@ -95,7 +96,8 @@ Dim apblnIsReadOnly             '明細部読取専用フラグ（True:読み取り専用）
 Dim apstrTenpoNameText          '検索条件店舗名テキスト
 Dim apstrBumonNameText          '検索条件部門名テキスト
 Dim apcurKonTanaKingakuText     '今回棚卸金額テキスト
-Dim apcurZenTanaKingakuText     '前回棚卸金額テキスト
+Dim apcurZenTanaKingakuText     '前回棚卸金額テキスト (23.2 apcurOutputZenTanaKingakuTextに切り替え)
+Dim apcurOutputZenTanaKingakuText   '出力用の前回棚卸金額テキスト
 Dim apdateZenTanaoroshiDate     '前回棚卸日
 Dim apcurKonTanaKingakuExceptCurrent    '今回棚卸金額-現在ページ表示金額
 Dim apstrWarningCount           '警告の件数
