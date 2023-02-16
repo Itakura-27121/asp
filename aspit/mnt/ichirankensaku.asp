@@ -17,6 +17,7 @@
 '*  　　　　　　  : 2009/09/01 Rev 9.9.1  項目追加  by Seike
 '*　　　　　　　　: 2011/01/26 Rev 11.1.26 iPad/iPhone対応を追加  by 神田
 '*                : Rev 18.7.23  No.18_014 ポータル機能強化 ポータルURLを定数に置換 by 鈴木
+'*                : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '************************************************************************
 %>
 <html>
@@ -103,6 +104,7 @@ Sub asHTML()
 '*  備考　　　:
 '*  更新履歴　: 2009/04/16 Ver 001 版数を001とする  by 土井
 '*  　　　　　: 2009/09/01 Rev 9.9.1  項目追加  by Seike
+'*            : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '************************************************************************
 Dim xIdx
 Dim xChk1
@@ -111,6 +113,7 @@ Dim xChk3
 Dim xChk4
 Dim xChk5
 Dim xChk6
+Dim xChk7
 
 	Call csGetCookie
 	Call csSetCookie
@@ -128,19 +131,15 @@ function asFuncIsBlank(txtBox)
 	}
 	txtBox.value=xValue
 	if (txtBox.value!=''){
-		if (document.frmIchiran.S_Gkigyo.checked == false){
-			if (document.frmIchiran.S_Torihiki.checked == false){
-				if (document.frmIchiran.S_Meka.checked == false){
-					if (document.frmIchiran.S_Tenpo.checked == false){
-						if (document.frmIchiran.S_Eigyo.checked == false){
-							if (document.frmIchiran.S_User.checked == false){
-								alert('キーワード入力時は、キーワード検索対象を選択してください。');
-								return false;
-							}
-						}
-					}
-				}
-			}
+		if ((document.frmIchiran.S_Gkigyo.checked == false)
+		 && (document.frmIchiran.S_Torihiki.checked == false)
+		 && (document.frmIchiran.S_Meka.checked == false)
+		 && (document.frmIchiran.S_Tenpo.checked == false)
+		 && (document.frmIchiran.S_Eigyo.checked == false)
+		 && (document.frmIchiran.S_User.checked == false)
+		 && (document.frmIchiran.S_Seikyu.checked == false)) {
+			alert('キーワード入力時は、キーワード検索対象を選択してください。');
+			return false;
 		}
 	}
 return true;
@@ -216,6 +215,10 @@ function afSetChkData(intNo, intSP)
 			document.frmIchiran.hidSEigyo.value = 0		
 		}	
 	}
+	//請求のみ利用
+	if (intNo == 7) {
+		document.frmIchiran.hidSSeikyu.value = (document.frmIchiran.S_Seikyu.checked) ? 1 : 0;
+	}
 	//ユーザ
 	if (intNo == 6) {
 		if (document.frmIchiran.S_User.checked == true) {
@@ -286,6 +289,7 @@ function asGetKensakuInfo(intSP){
 		document.frmUserAdd.hidSTenpo.value	=	document.frmIchiran.hidSTenpo.value
 		document.frmUserAdd.hidSEigyo.value		=	document.frmIchiran.hidSEigyo.value
 		document.frmUserAdd.hidSUser.value		=	document.frmIchiran.hidSUser.value
+		document.frmUserAdd.hidSSeikyu.value		=	document.frmIchiran.hidSSeikyu.value
 		document.frmUserAdd.hidHyojiTaisyo.value		=	document.frmIchiran.hidHyojiTaisyo.value
 		document.frmUserAdd.hidSSentaku.value		=	document.frmIchiran.hidSSentaku.value
 		document.frmUserAdd.hidKensakuJoken.value		=	document.frmIchiran.hidKensakuJoken.value
@@ -302,6 +306,7 @@ function asGetKensakuInfo(intSP){
 		document.frmKigyoEdit.hidSTenpo.value	=	document.frmIchiran.hidSTenpo.value
 		document.frmKigyoEdit.hidSEigyo.value		=	document.frmIchiran.hidSEigyo.value
 		document.frmKigyoEdit.hidSUser.value		=	document.frmIchiran.hidSUser.value
+		document.frmKigyoEdit.hidSSeikyu.value		=	document.frmIchiran.hidSSeikyu.value
 		document.frmKigyoEdit.hidHyojiTaisyo.value		=	document.frmIchiran.hidHyojiTaisyo.value
 		document.frmKigyoEdit.hidSSentaku.value		=	document.frmIchiran.hidSSentaku.value
 		document.frmKigyoEdit.hidKensakuJoken.value		=	document.frmIchiran.hidKensakuJoken.value
@@ -348,7 +353,6 @@ function csjKensakuChkSet(){
 							<input type="hidden" name="hidPhase" value="new">
 							<input type="hidden" name="hidEigyoTanto" value="<%=Request("hidEigyoTanto")%>">
 							<input type="hidden" name="hidKeyword" value="<%=Request("hidKeyword")%>">
-							<!--Rev9.9.1-->
 							<input type="hidden" name="hidHyozikensu" value="<%=Request("hidHyozikensu")%>">
 							<input type="hidden" name="hidKensakuHoho" value="<%=Request("hidKensakuHoho")%>">
 							<input type="hidden" name="hidSGkigyo" value="<%=Request("hidSGkigyo")%>">
@@ -357,7 +361,7 @@ function csjKensakuChkSet(){
 							<input type="hidden" name="hidSTenpo" value="<%=Request("hidSTenpo")%>">
 							<input type="hidden" name="hidSEigyo" value="<%=Request("hidSEigyo")%>">
 							<input type="hidden" name="hidSUser" value="<%=Request("hidSUser")%>">
-							<!--by Seike-->
+							<input type="hidden" name="hidSSeikyu" value="<%=Request("hidSSeikyu")%>">
 							<input type="hidden" name="hidHyojiTaisyo" value="<%=Request("hidHyojiTaisyo")%>">
 							<input type="hidden" name="hidSSentaku" value="<%=Request("hidSSentaku")%>">
 							<input type="hidden" name="hidKensakuJoken" value="<%=Request("hidKensakuJoken")%>">
@@ -376,7 +380,6 @@ function csjKensakuChkSet(){
 							<input type="hidden" name="hidPhase" value="new">
 							<input type="hidden" name="hidEigyoTanto" value="<%=Request("hidEigyoTanto")%>">
 							<input type="hidden" name="hidKeyword" value="<%=Request("hidKeyword")%>">
-							<!--Rev9.9.1-->
 							<input type="hidden" name="hidHyozikensu" value="<%=Request("hidHyozikensu")%>">
 							<input type="hidden" name="hidKensakuHoho" value="<%=Request("hidKensakuHoho")%>">
 							<input type="hidden" name="hidSGkigyo" value="<%=Request("hidSGkigyo")%>">
@@ -385,7 +388,7 @@ function csjKensakuChkSet(){
 							<input type="hidden" name="hidSTenpo" value="<%=Request("hidSTenpo")%>">
 							<input type="hidden" name="hidSEigyo" value="<%=Request("hidSEigyo")%>">
 							<input type="hidden" name="hidSUser" value="<%=Request("hidSUser")%>">
-							<!--by Seike-->
+							<input type="hidden" name="hidSSeikyu" value="<%=Request("hidSSeikyu")%>">
 							<input type="hidden" name="hidHyojiTaisyo" value="<%=Request("hidHyojiTaisyo")%>">
 							<input type="hidden" name="hidSSentaku" value="<%=Request("hidSSentaku")%>">
 							<input type="hidden" name="hidKensakuJoken" value="<%=Request("hidKensakuJoken")%>">
@@ -477,10 +480,14 @@ function csjKensakuChkSet(){
 							xChk2="checked"
 					end select
 					%>
-					<input type="radio" name="rdoJoken" value="0" onclick="afSetData5(0,<%=agSuperUserKbn%>)" <%=xChk1%>>
-						AND&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;			
-					<input type="radio" name="rdoJoken" value="1" onclick="afSetData5(1,<%=agSuperUserKbn%>)" <%=xChk2%>>
-						OR&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+					<label style="display: inline-block; padding-right: 10px;">
+						<input type="radio" name="rdoJoken" value="0" onclick="afSetData5(0,<%=agSuperUserKbn%>)" <%=xChk1%>>
+						AND
+					</label>
+					<label style="display: inline-block; padding-right: 10px;">
+						<input type="radio" name="rdoJoken" value="1" onclick="afSetData5(1,<%=agSuperUserKbn%>)" <%=xChk2%>>
+						OR
+					</label>
 				</td>
 			</tr>
 			<tr HEIGHT="25">
@@ -529,21 +536,44 @@ function csjKensakuChkSet(){
 					case else
 						xChk6 = ""
 				end select
+						
+				select case Trim(Request("hidSSeikyu"))
+					case "1" 
+						xChk7 = "checked"
+					case else
+						xChk7 = ""
+				end select
 				%>
 				<td>
-					<input type="checkbox" name="S_Gkigyo" value="0" onclick="afSetChkData(1,<%=agSuperUserKbn%>)" <%=xChk1%>>
-						外食企業&nbsp;
-					<input type="checkbox" name="S_Torihiki" value="0" onclick="afSetChkData(2,<%=agSuperUserKbn%>)" <%=xChk2%>>
-						取引先&nbsp;&nbsp;				
-					<input type="checkbox" name="S_Meka" value="0" onclick="afSetChkData(3,<%=agSuperUserKbn%>)" <%=xChk3%>>
-						メーカー&nbsp;
-					<input type="checkbox" name="S_Tenpo" value="0" onclick="afSetChkData(4,<%=agSuperUserKbn%>)" <%=xChk4%>>
-						店舗&nbsp;&nbsp;&nbsp;
-					<input type="checkbox" name="S_Eigyo" value="0" onclick="afSetChkData(5,<%=agSuperUserKbn%>)" <%=xChk5%>>
-						営業所&nbsp;&nbsp;
-					<input type="checkbox" name="S_User" value="0" onclick="afSetChkData(6,<%=agSuperUserKbn%>)" <%=xChk6%>>
-						ユーザ&nbsp;&nbsp;
-				</td>								
+					<label style="display: inline-block; width: 80px;">
+						<input type="checkbox" name="S_Gkigyo" value="0" onclick="afSetChkData(1,<%=agSuperUserKbn%>)" <%=xChk1%>>
+						外食企業
+					</label>
+					<label style="display: inline-block; width: 80px;">
+						<input type="checkbox" name="S_Torihiki" value="0" onclick="afSetChkData(2,<%=agSuperUserKbn%>)" <%=xChk2%>>
+						取引先
+					</label>
+					<label style="display: inline-block; width: 80px;">
+						<input type="checkbox" name="S_Meka" value="0" onclick="afSetChkData(3,<%=agSuperUserKbn%>)" <%=xChk3%>>
+						メーカー
+					</label>
+					<label style="display: inline-block; width: 80px;">
+						<input type="checkbox" name="S_Tenpo" value="0" onclick="afSetChkData(4,<%=agSuperUserKbn%>)" <%=xChk4%>>
+						店舗
+					</label>
+					<label style="display: inline-block; width: 80px;">
+						<input type="checkbox" name="S_Eigyo" value="0" onclick="afSetChkData(5,<%=agSuperUserKbn%>)" <%=xChk5%>>
+						営業所
+					</label>
+					<label style="display: inline-block; width: 100px;">
+						<input type="checkbox" name="S_Seikyu" value="0" onclick="afSetChkData(7,<%=agSuperUserKbn%>)" <%=xChk7%>>
+						請求のみ利用
+					</label>
+					<label style="display: inline-block; width: 80px;">
+						<input type="checkbox" name="S_User" value="0" onclick="afSetChkData(6,<%=agSuperUserKbn%>)" <%=xChk6%>>
+						ユーザ
+					</label>
+				</td>
 			</tr>
 			<tr HEIGHT="25">
 				<td nowrap width="18%" align="center" valign="middle">
@@ -566,12 +596,18 @@ function csjKensakuChkSet(){
 				end select
 				%>
 				<td>
-					<input type="radio" name="rdoTaisyo" value="0" onclick="afSetData3(0,<%=agSuperUserKbn%>)" <%=xChk1%>>
-						全て&nbsp;
-					<input type="radio" name="rdoTaisyo" value="1" onclick="afSetData3(1,<%=agSuperUserKbn%>)" <%=xChk2%>>
-						利用可能ユーザ&nbsp;
-					<input type="radio" name="rdoTaisyo" value="2" onclick="afSetData3(2,<%=agSuperUserKbn%>)" <%=xChk3%>>
-						利用停止中ユーザ					
+					<label style="display: inline-block; padding-right: 10px;">
+						<input type="radio" name="rdoTaisyo" value="0" onclick="afSetData3(0,<%=agSuperUserKbn%>)" <%=xChk1%>>
+						全て
+					</label>
+					<label style="display: inline-block; padding-right: 10px;">
+						<input type="radio" name="rdoTaisyo" value="1" onclick="afSetData3(1,<%=agSuperUserKbn%>)" <%=xChk2%>>
+						利用可能ユーザ
+					</label>
+					<label style="display: inline-block; padding-right: 10px;">
+						<input type="radio" name="rdoTaisyo" value="2" onclick="afSetData3(2,<%=agSuperUserKbn%>)" <%=xChk3%>>
+						利用停止中ユーザ
+					</label>
 				</td>
 			</tr>
 			<tr HEIGHT="25">
@@ -590,8 +626,10 @@ function csjKensakuChkSet(){
 					<table valign="middle">
 						<tr nowrap HEIGHT="50">
 							<td valign="middle">
-								<input type="checkbox" name="S_Sentaku" value="0" onclick="afSetChkData(7);" <%=xChk1%>>
-								検索結果から、さらに絞り込み検索&nbsp;&nbsp;&nbsp;&nbsp;
+								<label style="display: inline-block; padding-right: 20px;">
+									<input type="checkbox" name="S_Sentaku" value="0" onclick="afSetChkData(7);" <%=xChk1%>>
+									検索結果から、さらに絞り込み検索
+								</label>
 							</td>
 							<td valign="bottom">
 								<!--
@@ -609,7 +647,6 @@ function csjKensakuChkSet(){
 			</tr>
 			<input type="hidden" name="hidEigyoTanto" value="<%=Request("hidEigyoTanto")%>">
 			<input type="hidden" name="hidKeyword" value="<%=Request("hidKeyword")%>">
-			<!--Rev9.9.1-->
 			<input type="hidden" name="hidHyozikensu" value="<%=Request("hidHyozikensu")%>">
 			<input type="hidden" name="hidKensakuHoho" value="<%=Request("hidKensakuHoho")%>">
 			<input type="hidden" name="hidSGkigyo" value="<%=Request("hidSGkigyo")%>">
@@ -618,14 +655,12 @@ function csjKensakuChkSet(){
 			<input type="hidden" name="hidSTenpo" value="<%=Request("hidSTenpo")%>">
 			<input type="hidden" name="hidSEigyo" value="<%=Request("hidSEigyo")%>">
 			<input type="hidden" name="hidSUser" value="<%=Request("hidSUser")%>">
-			<!--by Seike-->
+			<input type="hidden" name="hidSSeikyu" value="<%=Request("hidSSeikyu")%>">
 			<input type="hidden" name="hidHyojiTaisyo" value="<%=Request("hidHyojiTaisyo")%>">
 			<input type="hidden" name="hidSSentaku" value="<%=Request("hidSSentaku")%>">
 			<input type="hidden" name="hidKensakuJoken" value="<%=Request("hidKensakuJoken")%>">
 			<input type="hidden" name="hidSuperUser" value="<%=Request("hidSuperUser")%>">
 			<input type="hidden" name="hidSQL1" value="<%=Request("hidSQL1")%>">
-			<%'Rev9.9.1%>
-			<!--<input type="hidden" name="hidSQL2" value="<%=Request("hidSQL2")%>">-->
 		</form>
 	</table>
 </body>
