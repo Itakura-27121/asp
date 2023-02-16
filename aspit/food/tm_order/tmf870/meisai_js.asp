@@ -1602,7 +1602,7 @@ function afShimejikanInputCheck(){
 %>
 function afHaisoDeleteConfirm(){
 
-    if (afCheckShimeTimeConfirm(1,2,"#hidJyouiLeadTime_","#idlblShimejikan_","")) {
+    if (afCheckShimeTimeConfirm(1,2,"#hidJyouiLeadTime_","#hidKeepShimeTime_","")) {
 
         if ($("#hidTuikaHaisoKbn").val() == "<%=P_CON_TUIKA_HAISO %>" && $("#hidKubun").val() == "<%=P_CON_KBN_KIGYO %>" ){
             //’Ç‰Á”z‘— AND Šé‹Æİ’è ‚Ìê‡
