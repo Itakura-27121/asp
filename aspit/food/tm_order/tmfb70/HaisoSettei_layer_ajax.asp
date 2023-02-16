@@ -1614,7 +1614,6 @@ Sub asCreateHtml_HaisoSettei_layer()
 	        End If
 	    %>
             <input type="hidden" id="hidShimejikan_<%=xIdx %>"  value="<%=xWkVal %>">
-            <input type="hidden" id="hidKeepShimejikan_<%=xIdx %>"  value="<%=xWkVal %>">
 	        <td class="sub_cell_field cell_center">
 		        <label id="idlblShimejikan_<%=xIdx %>" value="<%=xWkVal %>">
 		        <%If apListTblKobetuCnt > 0 Then %>

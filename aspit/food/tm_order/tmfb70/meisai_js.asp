@@ -1510,7 +1510,7 @@ function afShimejikanInputCheck(){
 %>
 function afHaisoDeleteConfirm(){
 
-    if (afCheckShimeTimeConfirm(1,2,"#hidJyouiLeadTime_","#hidKeepShimejikan_","")) {
+    if (afCheckShimeTimeConfirm(1,2,"#hidJyouiLeadTime_","#hidShimejikan_","")) {
         if ($("#hidTuikaHaisoKbn").val() == "<%=P_CON_TUIKA_HAISO %>" && $("#hidKubun").val() == <%=P_CON_KBN_KIHON %>){
             //追加配送 And 基本設定の場合
             //削除確認
