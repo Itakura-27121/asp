@@ -12,13 +12,14 @@
 '*                  : 2001/08/10 Ver 003 項目追加（年度・月度）による修正　by 大谷
 '*                  : 2004/01/29 Rev 4.1.28 項目追加による修正　by 山村
 '*                  : 2006/06/23 Ver 6.6.26 FTP詳細設定機能追加 by T.Yoshimura
-'*					: 2007/07/31 Rev 7.7.31 仕入データ抽出機能改善 by 田村
-'*					: 2009/10/22 Rev 9.10.22 項目[食の安心情報サービス使用区分][FDB加入区分]追加 by Seike
+'*                  : 2007/07/31 Rev 7.7.31 仕入データ抽出機能改善 by 田村
+'*                  : 2009/10/22 Rev 9.10.22 項目[食の安心情報サービス使用区分][FDB加入区分]追加 by Seike
 '*                  : Rev 12.7.12 FTP食材マスタのCSVフォーマット対応 by tamura
 '*                  : Rev 16.3.2 業態取扱終了設定項目追加 by 末永
 '*                  : Rev 17.12.12 No.17_002 電子帳簿保存(s-559) by 矢俣
 '*                  : Rev 18.10.29 No.18_041 食材マスタ関連機能改修 by松尾み
 '*                  : Rev 19.3.13 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号追加 by田原
+'*                  : Rev 23.2.17 V2A9-104 食材マスタ自動削除プログラム構築(s-859) by 川上
 '************************************************************************
 %>
 <%
@@ -709,6 +710,19 @@ Const INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO = "T"
             <input type="hidden" name="txtSeikyusyoHakkouZigyosyaNo" value="<% = Request("txtSeikyusyoHakkouZigyosyaNo") %>">
 		</td>
     </tr>
+    <tr height="27px">  
+        <td nowrap><font color="white">食材マスタ自動削除</font></td>
+        <td nowrap>
+            &nbsp;<label>
+<%              If CInt(afRequestToInt("radShokuzaiMasterJidouSakujo",0)) = 0 Then%>
+                    使用しない
+<%              Else %>
+                    使用する
+<%              End If %>
+            </label>
+            <input type="hidden" name="radShokuzaiMasterJidouSakujo" value="<% = Request("radShokuzaiMasterJidouSakujo") %>">
+        </td>
+    </tr>
 
 <%	' FTP管理区分が「する」の場合のみ表示
 	if CInt(aplngShiireKbn) = 1 then
@@ -1208,6 +1222,7 @@ function afKoushinChk()
             <input type="hidden" name="radHikiageShonin" value="<% = Request("radHikiageShonin") %>">
             <input type="hidden" name="radShokuzaiShoninCheck" value="<% = Request("radShokuzaiShoninCheck") %>">
             <input type="hidden" name="txtSeikyusyoHakkouZigyosyaNo" value="<% = Request("txtSeikyusyoHakkouZigyosyaNo") %>">
+            <input type="hidden" name="agintShokuzaiMasterJidouSakujo" value="<% = Request("agintShokuzaiMasterJidouSakujo") %>">
 			<input type="submit" value="戻る" style="HEIGHT: 25px; WIDTH: 100px" id="Submit1" name="subBack">
 		</form>
 		</center>

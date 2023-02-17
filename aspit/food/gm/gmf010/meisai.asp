@@ -32,9 +32,9 @@
 '*                  : 2006/06/26 Ver 6.6.26 仕入データ(FTP)作成区分のラベル変更
 '*                                          FTP詳細設定機能追加
 '*                                          FTP用ディレクトリ作成機能追加 by T.Yoshimura
-'*					: 2007/07/31 Rev 7.7.31 仕入データ抽出機能改善 by 田村
-'*					: 2008/06/04 Rev 8.6.4  FTPﾌｫﾙﾀﾞ作成部バグ修正 by 大庭
-'*				    : 2009/10/22 Rev 9.10.22 項目[食の安心情報サービス使用区分][FDB加入区分]追加 by Seike
+'*                  : 2007/07/31 Rev 7.7.31 仕入データ抽出機能改善 by 田村
+'*                  : 2008/06/04 Rev 8.6.4  FTPﾌｫﾙﾀﾞ作成部バグ修正 by 大庭
+'*                  : 2009/10/22 Rev 9.10.22 項目[食の安心情報サービス使用区分][FDB加入区分]追加 by Seike
 '*                  : 2010/05/20 Rev 10.5.20 2003サーバ移行対応 by M.Iiduka
 '*                  : 2010/12/01 Rev 10.12.1 請求マスタを更新しないように変更 by Yamamura
 '*                  : 2011/05/16 Rev 11.05.16 申請項目追加 by T.Yamamura
@@ -48,8 +48,9 @@
 '*                  : Rev 17.12.12 No.17_002 電子帳簿保存(s-559) by 矢俣
 '*                  : Rev 18.10.29 No.18_041 食材マスタ関連機能改修 by松尾み
 '*                  : Rev 19.3.13 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号追加 by田原
-'*                  : Rev 22.6.13　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
-'*                  : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
+'*                  : Rev 22.6.13 V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
+'*                  : Rev 23.2.7 V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
+'*                  : Rev 23.2.17 V2A9-104 食材マスタ自動削除プログラム構築(s-859) by 川上
 '************************************************************************
 %>
 <html>
@@ -246,6 +247,8 @@ Const INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO = "T"
     Dim aglngRouteCdCnt                  '2段階承認の食材承認ルートCD数
 
     Dim agstrSeikyusyoHakkouZigyosyaNo   '適格請求書発行事業者登録番号
+    
+    Dim agintShokuzaiMasterJidouSakujo   '食材マスタ自動削除(不要食材削除フラグ)
 
 	Dim agintPhase				'フェイズ
 	Dim agintHanei				'反映更新判定
@@ -431,6 +434,8 @@ sub asMain()
     agstrRouteDefaltNm              = Request("selShokuzaiShoninRouteSettingdefaultNm")    '食材承認ルート初期値名
 
     agstrSeikyusyoHakkouZigyosyaNo  = Request("txtSeikyusyoHakkouZigyosyaNo")              '適格請求書発行事業者登録番号
+    
+    agintShokuzaiMasterJidouSakujo  = cfRequestToCLng("radShokuzaiMasterJidouSakujo",1)    '食材マスタ自動削除(不要食材削除フラグ)
 	
 	select Case agintPhase
 	Case 0
@@ -496,6 +501,7 @@ on error resume next
            "M_企業_申請.企業名称 AS 企業名称申,M_企業_申請.企業略称 AS 企業略称申,M_企業_申請.企業カナ名称 AS 企業カナ名称申,M_企業_申請.企業CD AS 企業CD申請 " & _
            ",M_企業修正.電子帳簿利用区分,M_企業修正.電子帳簿利用帳票,M_企業修正.電子帳簿利用開始年月,M_企業修正.買掛残高管理 " & _    	  
            ",Isnull(買掛締.買掛締年月日,'0000/00/00') AS 買掛締年月日 " & _
+           ",M_企業修正.不要食材削除フラグ " & _ 
            ",M_企業修正.食材承認ルート設定使用段階,M_企業修正.食材承認確認機能_使用有無,M_企業修正.引上げ承認使用有無,M_企業修正.適格請求書発行事業者登録番号 " & _ 
            "from M_企業 WITH(NOLOCK)  " & _	
            "LEFT JOIN M_企業_申請 ON M_企業.企業CD = M_企業_申請.企業CD " & _
@@ -615,6 +621,8 @@ on error resume next
         agintHikiageShonin              = objRS("引上げ承認使用有無")
 
         agstrSeikyusyoHakkouZigyosyaNo  = Replace(objRS("適格請求書発行事業者登録番号"), INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO, "", 1, 1)
+        
+        agintShokuzaiMasterJidouSakujo  = objRS("不要食材削除フラグ")
          
 	end if
 	
@@ -2858,7 +2866,22 @@ apstrSelected(aglngZeiHasuusyori)="selected"
 				 style="HEIGHT: 22px; WIDTH: 115px" maxlength="13">
 			</td>
         </tr>
-		</table>
+        <tr height="27px">
+            <td nowrap><font color="white">食材マスタ自動削除</font></td>
+            <td nowrap>
+<%          
+            erase apstrSelected '配列削除
+            apstrSelected(agintShokuzaiMasterJidouSakujo)="checked"
+%>
+                <label>
+                    <input type="radio" name="radShokuzaiMasterJidouSakujo" class="radShokuzaiMasterJidouSakujo" id="radShokuzaiMasterJidouSakujo1" value="0" <%=apstrSelected(0)%>>使用しない
+                </label>
+                <label>
+                    <input type="radio" name="radShokuzaiMasterJidouSakujo" class="radShokuzaiMasterJidouSakujo" id="radShokuzaiMasterJidouSakujo2" value="1" <%=apstrSelected(1)%>>使用する
+                </label>
+            </td>
+        </tr>
+        </table>
 	</form>
 <script language="JavaScript">
     asChgDensiChoboRiyouSettei('<%=agstrKaikakejimeYMD%>')
@@ -4432,10 +4455,12 @@ on error resume next
 		xStr =			"INSERT INTO M_企業修正 (企業CD,勤怠修正区分,ﾒﾆｭｰ設定区分,仕入ﾃﾞｰﾀ作成区分,使用食材設定区分"
 		xStr =	xStr &	",食の安心情報サービス使用区分,FDB加入区分,終了店舗表示期間,業態取扱終了設定使用区分"
 		xStr =	xStr &	",電子帳簿利用区分,電子帳簿利用帳票,電子帳簿利用開始年月,買掛残高管理"
+		xStr =	xStr &	",不要食材削除フラグ"
         xStr =	xStr &	",食材承認ルート設定使用段階,食材承認確認機能_使用有無,引上げ承認使用有無,適格請求書発行事業者登録番号)"
 		xStr =	xStr &	"VALUES (" & aglngKigyoCd & ",0,0," & aglngShiireKbn  & "," & aglngSyokuzaiKbn
 		xStr =	xStr &	"," & agstrFoodInfo & "," & agstrFDBJoin & "," & agstrEndTenpoPeriod & "," & agstrGyotaiToriatsukai 
 		xStr =	xStr &	"," & agintDensiChoboRiyouSettei & "," & agintDensiChoboRiyou & ",'" & agstrDensiChoboRiyouNenGetsu & "'," & agintKaikakeZandakaKanri
+		xStr =	xStr &	"," & agintShokuzaiMasterJidouSakujo
         xStr =	xStr &	"," & agintShokuzaiShoninRouteSetting & "," & agintShokuzaiShoninCheck & "," & agintHikiageShonin
         If agstrSeikyusyoHakkouZigyosyaNo <> "" Then
             xStr =	xStr &	",'" & INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO & agstrSeikyusyoHakkouZigyosyaNo & "')"
@@ -4462,6 +4487,7 @@ on error resume next
             xStr =	xStr &	",電子帳簿利用開始年月 = '" & agstrDensiChoboRiyouNenGetsu & "'"
         End If
         xStr =	xStr &	",買掛残高管理 = " & agintKaikakeZandakaKanri
+        xStr =	xStr &	",不要食材削除フラグ = " & agintShokuzaiMasterJidouSakujo
         xStr =	xStr &	",食材承認ルート設定使用段階 = " & agintShokuzaiShoninRouteSetting
         xStr =	xStr &	",食材承認確認機能_使用有無 = " & agintShokuzaiShoninCheck
         xStr =	xStr &	",引上げ承認使用有無 = " & agintHikiageShonin
