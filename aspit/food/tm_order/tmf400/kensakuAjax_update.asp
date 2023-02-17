@@ -23,6 +23,7 @@ Response.Clear()
 '*        　　　: Rev 18.11.21 No.18_041 食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 藤本
 '*        　　　: Rev 19.3.27 No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
+'*              : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
 '************************************************************************
     
     '--------------------------------------------------------
@@ -153,6 +154,13 @@ Sub asAjaxMain()
         objConn.RollbackTrans
         Exit Sub
     End If
+
+    '--------------------------------------------------------
+    'PM_請求システム連携_請求書契約プロシージャ実行
+    '--------------------------------------------------------
+	If Not(afProcedureSeikyuKeiyaku()) Then      
+		Exit Sub
+	End If
         
 End Sub
 
@@ -330,6 +338,52 @@ Function afMain_Update()
     
 End Function
 
+Function afProcedureSeikyuKeiyaku()
+'************************************************************************
+'*  関数名      : function afProcedureSeikyuKeiyaku()
+'*  機能概要    : プロシージャ実行して(aspitdbext2012.aspit_seikyu.dbo.M_請求書契約)データ登録
+'*  引数        : 無し
+'*  戻り値      : True : 成功  ,  False : 失敗
+'*  備考        :
+'*  更新履歴    : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
+'************************************************************************
+	Dim xSql
+    Dim xParameterList
+    Dim xRcdCount
+    Dim xResultCode
+
+    afProcedureSeikyuKeiyaku = false
+    Set xParameterList = New ParameterList
+   
+    On Error Resume Next
+
+	'プロシージャを実行
+	xSql = ""
+	xSql = xSql & "EXEC [dbo].[PM_請求システム連携_請求書契約] "
+	xSql = xSql & " @numUserKbn=2"
+	xSql = xSql & ",@numKaisou1Cd= ?" 
+    Call xParameterList.AddNumeric(aplngShiiresakiCode, 8,0) '仕入先CD, numeric(8, 0)
+	xSql = xSql & ",@numUketoriUserKbn=3"  
+	xSql = xSql & ",@numUketoriKaisou1Cd= ?" 
+    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8,0)   '企業CD  , numeric(8, 0)
+	xSql = xSql & ",@numInsertFlg=1"
+
+   xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCount, "afProcedureSeikyuKeiyaku(kensakuAjax_update.asp)", apstrLogName, apblnConst_DebugMode)
+    If xResultCode <> SQL_SUCCESS Then
+        Call csInsLog_Param(1,xSql,xParameterList,0)
+        apintResultCode = G_CON_RESULT_CODE_NG
+        Set xParameterList = Nothing
+        Exit Function
+    End If
+    
+    Call csInsLog_Param(1,xSql,xParameterList,xRcdCount)
+
+    Set xParameterList = Nothing
+
+
+    afProcedureSeikyuKeiyaku = true
+
+End function
 
 
 Function afValidate_Exist_UpdateOtherUser()
