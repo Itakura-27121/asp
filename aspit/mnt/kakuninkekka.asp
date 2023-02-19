@@ -23,6 +23,7 @@
 '*  　　　　　　　: Rev 13.9.30  M_利用停止ユーザを加味した重複ﾁｪｯｸ処理追加　by 土井
 '*　　　　　　    : Rev 14.7.29  「CXDネクストSSO使用」項目追加　by 森川
 '*                : Rev 18.7.23  No.18_014 ポータル機能強化 ポータルURLを定数に置換 by 鈴木
+'*                : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '************************************************************************
 %>
 <html>
@@ -693,6 +694,7 @@ Sub asKakuninHTML(ByVal vintDatachkResult)
 '*  　　　　　: 2009/09/01 Rev 9.9.1 　　 項目追加  by Seike
 '*			  : 2010/09/02 Rev 10.9.2 URLチェック追加 by M.Iiduka
 '*　　　　　　: Rev 14.7.29  「CXDネクストSSO使用」項目追加　by 森川
+'*            : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '************************************************************************
 Dim xIdx
 Dim xSql
@@ -819,7 +821,7 @@ history.forward();
     </table>
     </td></tr>
 	<%
-    case CON_HONBU,CON_TENPO	'本部、店舗
+    case CON_HONBU,CON_TENPO,CON_SEIKYU_ONLY	'本部、店舗、請求のみ利用
     %>
     <tr><td>
 	<!-- 店舗名 -->
@@ -889,6 +891,7 @@ history.forward();
     </table>
     <input type="hidden" name="hidMail" value="<%=Trim(agstrMail)%>">
     </td></tr>
+<%If CStr(agstrRiyoCD) <> CON_SEIKYU_ONLY Then%>
     <tr><td>
 	<!-- IPアドレス -->
 	<table width="100%" cellspacing="5" border="0" align="center">
@@ -917,6 +920,7 @@ history.forward();
     </table>
     <input type="hidden" name="hidMymenu" value="<%=agintMymenu%>">
     </td></tr>
+<%End If%>
     <tr><td>
 	<!-- ログイン履歴 -->
     <table width="100%" cellspacing="5" border="0" align="center">
@@ -932,6 +936,7 @@ history.forward();
     </table>
     <input type="hidden" name="hidLoginrireki" value="<%=agintLoginrireki%>">
     </td></tr>
+<%If CStr(agstrRiyoCD) <> CON_SEIKYU_ONLY Then%>
 	<!-- Email公開 -->
 	<tr><td>
     <table width="100%" cellspacing="5" border="0" align="center">
@@ -947,7 +952,8 @@ history.forward();
     </table>
     <input type="hidden" name="hidEmailopen" value="<%=agintEmailopen%>">
     </td></tr>
-<%If CStr(agstrRiyoCD) <> CON_ASPIT and CStr(agstrRiyoCD) <> CON_SV Then	'管理者/SVR時はお客様情報更新使用不可%>
+<%End If%>
+<%If CStr(agstrRiyoCD) <> CON_ASPIT and CStr(agstrRiyoCD) <> CON_SV And CStr(agstrRiyoCD) <> CON_SEIKYU_ONLY Then	'管理者/SVR時はお客様情報更新使用不可%>
 <!--add sta Rev 10.11.8-->
 	<!-- お客様情報更新 -->
 	<tr><td>
@@ -969,6 +975,7 @@ history.forward();
     </td></tr>
 <!--add end Rev 10.11.8-->
 <%End If%>
+<%If CStr(agstrRiyoCD) <> CON_SEIKYU_ONLY Then%>
 	<!-- URLチェック -->
 	<tr><td>
 	<table width="100%" cellspacing="5" border="0" align="center">
@@ -984,6 +991,7 @@ history.forward();
     </table>
     <input type="hidden" name="hidUrlCheck" value="<%=Trim(agstrUrlCheck)%>">
     </td></tr>
+<%End If%>
 <%Select Case CStr(agstrRiyoCD) %>
 <%Case CON_HONBU, CON_TENPO
 '--*本部・店舗の場合は CXDNEXT社SSO関連の項目を表示する
@@ -1076,6 +1084,7 @@ history.forward();
 	<input type="hidden" name="hidSTenpo" value="<%=Request("hidSTenpo")%>">
 	<input type="hidden" name="hidSEigyo" value="<%=Request("hidSEigyo")%>">
 	<input type="hidden" name="hidSUser" value="<%=Request("hidSUser")%>">
+	<input type="hidden" name="hidSSeikyu" value="<%=Request("hidSSeikyu")%>">
     </td></tr>
 </form>
 	<tr>
@@ -1144,6 +1153,7 @@ history.forward();
 	<input type="hidden" name="hidSTenpo" value="<%=Request("hidSTenpo")%>">
 	<input type="hidden" name="hidSEigyo" value="<%=Request("hidSEigyo")%>">
 	<input type="hidden" name="hidSUser" value="<%=Request("hidSUser")%>">
+	<input type="hidden" name="hidSSeikyu" value="<%=Request("hidSSeikyu")%>">
 </form>
 </body>
 </html>
@@ -1162,6 +1172,7 @@ Sub asKekkaHTML(apMsgCD)
 '*  備考　　　:
 '*  更新履歴　: 2009/04/16 Ver 001 版数を001とする  by 土井
 '*  　　　　　: Rev 13.9.30  M_利用停止ユーザを加味した重複ﾁｪｯｸ処理追加　by 土井
+'*            : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '************************************************************************
 Dim xIdx
 %>
@@ -1223,7 +1234,6 @@ history.forward();
 			<input type="hidden" name="hidSuperUser" value="<%=Request("hidSuperUser")%>">
 			<input type="hidden" name="hidSQL1" value="<%=Request("hidSQL1")%>">
 			<input type="hidden" name="hidSQL2" value="<%=Request("hidSQL2")%>">
-			<!--Rev9.9.1-->
 			<input type="hidden" name="hidHyozikensu" value="<%=Request("hidHyozikensu")%>">
 			<input type="hidden" name="hidKensakuHoho" value="<%=Request("hidKensakuHoho")%>">
 			<input type="hidden" name="hidSGkigyo" value="<%=Request("hidSGkigyo")%>">
@@ -1232,7 +1242,7 @@ history.forward();
 			<input type="hidden" name="hidSTenpo" value="<%=Request("hidSTenpo")%>">
 			<input type="hidden" name="hidSEigyo" value="<%=Request("hidSEigyo")%>">
 			<input type="hidden" name="hidSUser" value="<%=Request("hidSUser")%>">
-			<!--by Seike-->
+			<input type="hidden" name="hidSSeikyu" value="<%=Request("hidSSeikyu")%>">
 			</form>
 		</tr>
 	</table>

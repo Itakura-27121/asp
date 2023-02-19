@@ -20,6 +20,7 @@
 '*　　　　　　　　: Rev 11.8.9 Android端末対応(Includeするﾌｧｲﾙをcommon_t以下に変更) by 神田
 '*　　　　　　    : Rev 14.7.29  「CXDネクストSSO使用」項目追加　by 森川
 '*                : Rev 16.4.4  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 佐藤
+'*                : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '************************************************************************
 %>
 <html>
@@ -173,6 +174,7 @@ Dim agTorihikiFlg		'引継ぎ取引先チェックフラグ
 Dim agMekaFlg			'引継ぎメーカチェックフラグ
 Dim agEigyoFlg			'引継ぎ営業所チェックフラグ
 Dim agUserFlg			'引継ぎユーザチェックフラグ
+Dim agSeikyuFlg			'引継ぎ'請求のみ利用'チェックフラグ
 '表示件数
 Dim agHyoziKensu
 '検索条件
@@ -247,6 +249,12 @@ Dim agstrSQL1			'検索結果SQL(M_ﾕｰｻﾞ用)
 		agUserFlg = 1
 	else
 		agUserFlg = 0
+	end if
+	'請求のみ利用
+	if Request("hidSSeikyu") = "1" then
+		agSeikyuFlg = 1
+	else
+		agSeikyuFlg = 0
 	end if
 	
 	'表示対象
@@ -330,6 +338,7 @@ Function afGetUserData()
 '*  備考　　　:
 '*  更新履歴　: 2009/04/16 Ver 001 版数を001とする  by 土井
 '*  　　　　　: 2009/09/01 Rev 9.9.1  検索条件追加  by Seike
+'*            : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '************************************************************************
 Dim xSql
 Dim xSql2
@@ -368,6 +377,17 @@ Dim xHoho
 	xWhereFlg = 0
 	
 	xSql = " Select * from ( "
+	'・企業CD
+	'・企業名称
+	'・店舗CD
+	'・店舗名称
+	'・ﾕｰｻﾞID
+	'・更新日付
+	'・停止ﾌﾗｸﾞ
+	'・ユーザ名
+	'・メールアドレス
+	'・利用者区分
+	'・SPﾕｰｻﾞ区分
 	
 	if agHyojiTaisyo <> "2" then
 		xSql = xSql & " SELECT M_ユーザ.企業CD,M_ユーザ.企業名称,M_ユーザ.店舗CD,M_ユーザ.店舗名称,M_ユーザ.ﾕｰｻﾞID,M_ユーザ.更新日付,0 as 停止ﾌﾗｸﾞ "
@@ -403,9 +423,9 @@ Dim xHoho
 		'ｷｰﾜｰﾄﾞ入力有り
 	if agKeyWord <> "" then
 	xOrflg=0
-		if agGkigyoFlg<>0 or agTorihikiFlg<>0 or agMekaFlg<>0 or agTenpoFlg<>0 or agEigyoFlg<>0 or agUserFlg<>0 then
+		if agGkigyoFlg<>0 or agTorihikiFlg<>0 or agMekaFlg<>0 or agTenpoFlg<>0 or agEigyoFlg<>0 or agUserFlg<>0 or agSeikyuFlg<>0 then
 			xSql = xSql & " AND ( "
-			if agGkigyoFlg<>0 then
+			if agGkigyoFlg<>0 then      '外食企業 →企業名称をキーワード検索 ＆ 利用者区分 IN (3:本部, 4:店舗)
 			xIdx=0
 				Do until xidx=xKeywordNumber
 					if trim(xKeywordTbl(xidx)) <> "" then
@@ -421,7 +441,7 @@ Dim xHoho
 				xOrflg=1
 			end if
 					
-			if agTorihikiFlg<>0 then
+			if agTorihikiFlg<>0 then    '取引先 →企業名称をキーワード検索 ＆ 利用者区分 = 2:仕入先
 				xIdx=0
 				if xOrflg=1 then
 					xSql = xSql & " or "
@@ -439,7 +459,7 @@ Dim xHoho
 				xSql = xSql & ") "
 				xOrflg=1
 			end if
-			if agMekaFlg<>0 then
+			if agMekaFlg<>0 then        'メーカー →企業名称をキーワード検索 ＆ 利用者区分 = 6:メーカー
 				xIdx=0
 				if xOrflg=1 then
 					xSql = xSql & " or "
@@ -457,7 +477,7 @@ Dim xHoho
 				xSql = xSql & ") "
 				xOrflg=1
 			end if
-			if agTenpoFlg<>0 then
+			if agTenpoFlg<>0 then       '店舗 →店舗名称をキーワード検索 ＆ 利用者区分 IN (3:本部, 4:店舗)
 				xIdx=0
 				if xOrflg=1 then
 					xSql = xSql & " or "
@@ -476,7 +496,7 @@ Dim xHoho
 				xSql = xSql & ") "
 				xOrflg=1
 			end if
-			if agEigyoFlg<>0 then
+			if agEigyoFlg<>0 then       '営業所 →店舗名称をキーワード検索 ＆ 利用者区分 = 2:仕入先
 				xIdx=0
 				if xOrflg=1 then
 					xSql = xSql & " or "
@@ -495,7 +515,27 @@ Dim xHoho
 				xSql = xSql & ") "
 				xOrflg=1
 			end if
-			if agUserFlg<>0 then
+			if agSeikyuFlg<>0 then       '請求のみ利用 →企業名称または店舗名称をキーワード検索 ＆ 利用者区分 = 7:請求のみ利用
+				xIdx=0
+				if xOrflg=1 then
+					xSql = xSql & " or "
+				end if
+
+				Do until xidx=xKeywordNumber
+					if trim(xKeywordTbl(xidx)) <> "" then
+						if xidx=0 then
+							xSql = xSql & " ("
+						else
+							xSql = xSql & xHoho
+						end if
+						xSql = xSql & "((W_ユーザ検索.企業名称 LIKE '%" & xKeywordTbl(xidx) & "%' escape '?' or W_ユーザ検索.店舗名称 LIKE '%" & xKeywordTbl(xidx) & "%' escape '?') and W_ユーザ検索.利用者区分 = 7) "
+					end if
+					xIdx=xIdx+1
+				loop
+				xSql = xSql & ") "
+				xOrflg=1
+			end if
+			if agUserFlg<>0 then       'ユーザ →ユーザ名またはユーザIDをキーワード検索
 				xIdx=0
 				if xOrflg=1 then
 					xSql = xSql & " or "
@@ -615,7 +655,7 @@ Dim xHoho
 		'ｷｰﾜｰﾄﾞ入力有り
 		if agKeyWord <> "" then
 			xOrflg=0
-			if agGkigyoFlg<>0 or agTorihikiFlg<>0 or agMekaFlg<>0 or agTenpoFlg<>0 or agEigyoFlg<>0 or agUserFlg<>0 then
+			if agGkigyoFlg<>0 or agTorihikiFlg<>0 or agMekaFlg<>0 or agTenpoFlg<>0 or agEigyoFlg<>0 or agUserFlg<>0 or agSeikyuFlg<>0 then
 				xSql = xSql & " AND ( "
 				'外食企業	
 				if agGkigyoFlg<>0 then
@@ -1010,6 +1050,7 @@ Sub asKekkaTbl()
 '*  備考　　　:
 '*  更新履歴　: 2009/04/16 Ver 001 版数を001とする  by 土井
 '*  　　　　　: 2009/09/01 Rev 9.9.1 　　 項目変更  by Seike
+'*            : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '************************************************************************
 Const IchiranHeadColor = "#ffcc00"					'一覧見出し行の背景色
 Const IchiranLineColor1 = "#fafad2"					'一覧行の背景色(偶数行)
@@ -1029,7 +1070,7 @@ Dim xChecked
 					<th width="150px" nowrap>店舗／営業所名称</th>
 					<th width="100px" nowrap>会員様コード</th>
 					<th width="100px" nowrap>ユーザ名</th>
-					<th width="170px" nowrap>メールアドレス</th>
+					<th width="*" nowrap>メールアドレス</th>
 				</tr>
 			</table>
 		</td>
@@ -1040,69 +1081,82 @@ Dim xChecked
 		<!--ﾀﾌﾞﾚｯﾄ・ｽﾏｰﾄﾌｫﾝ端末以外は、ｽｸﾛｰﾙさせる-->
 			<div style="height:100%;overflow-y:auto;">
 		<%End If%>
-				<table width="750px">
+				<table width="750px" style="table-layout: fixed">
 					<%
 					apintIndex = 0
 					Do until apintIndex> ubound(agvalTblData,2)
 						xChecked = ""
+						'1行ごとに色を変更(利用停止ﾕｰｻﾞ加味)
+						Dim xTrBgColor
+						if apintIndex mod 2 = 1 then
+							if agvalTblData(6,apintIndex) = "0" then
+								xTrBgColor = IchiranLineColor1
+							else
+								xTrBgColor = IchiranStopColor1
+							end if
+						else
+							if agvalTblData(6,apintIndex) = "0" then
+								xTrBgColor = IchiranLineColor2
+							else
+								xTrBgColor = IchiranStopColor2
+							end if
+						end if
 					%>
-						<!-- 1行ごとに色を変更(利用停止ﾕｰｻﾞ加味) -->
-						<% if apintIndex mod 2 = 1 then %>
-							<% if agvalTblData(6,apintIndex) = "0" then %>
-							<tr bgcolor="<%=IchiranLineColor1%>" height="22px">
-							<% else %>
-							<tr bgcolor="<%=IchiranStopColor1%>" height="22px">
-							<% end if %>
-						<% else %>
-							<% if agvalTblData(6,apintIndex) = "0" then %>
-							<tr bgcolor="<%=IchiranLineColor2%>" height="22px">
-							<% else %>
-							<tr bgcolor="<%=IchiranStopColor2%>" height="22px">
-							<% end if %>
-						<% end if %>
-							<!-- 表示対象別に処理 -->
-							<% if agHyojiTaisyo="0" then %>
-								<!-- 全て -->
-								<% if agvalTblData(6,apintIndex) = "0" then %>
-								<td width="30px" nowrap></td>
+						<tr bgcolor="<%=xTrBgColor%>" height="22px">
+							<td width="30px" align="center" style="word-break:break-all;">
+								<!-- 表示対象別に処理 -->
+								<% if agHyojiTaisyo="0" then %>
+									<!-- 全て -->
+									<% if agvalTblData(6,apintIndex) = "0" then %>
+									<% else %>
+									停
+									<% end if %>
 								<% else %>
-								<td width="30px" align="center" nowrap>停</td>
-								<% end if %>
-							<% else %>	 
-								<td width="30px" align="center" nowrap>
 									<input type="checkbox" name="RiyoChk" value="0" onclick="if (this.checked) {getElementsByName('RiyoChk')[<%=apintIndex%>].value='<%=agvalTblData(4,apintIndex)%>&amp;<%=agvalTblData(0,apintIndex)%>';} else {getElementsByName('RiyoChk')[<%=apintIndex%>].value='0'}">
-								</td>
-							<% end if %>
-							<td width="200px" nowrap style="word-break:break-all;"><%=agvalTblData(1,apintIndex)%></td>
-							<td width="150px" nowrap style="word-break:break-all;"><%=agvalTblData(3,apintIndex)%></td>
-							<td width="100px" nowrap style="word-break:break-all;"><a href="javascript:frmMeisai<%=apintIndex%>.submit();"><%=agvalTblData(4,apintIndex)%></td>
-							<td width="100px" nowrap style="word-break:break-all;"><%=agvalTblData(7,apintIndex)%></td>
-							<td width="170px" nowrap style="word-break:break-all;"><A href="mailto:<%=agvalTblData(8,apintIndex)%>"><%=agvalTblData(8,apintIndex)%></td>
-							<form action="meisai.asp" method="POST" name="frmMeisai<%=apintIndex%>" target="_parent">
-								<input type="hidden" name="hidUserID" value="<%=agvalTblData(4,apintIndex)%>">
-								<input type="hidden" name="hidKigyoCD" value="<%=agvalTblData(0,apintIndex)%>">
-								<input type="hidden" name="hidTenpoCD" value="<%=agvalTblData(2,apintIndex)%>">
-								<input type="hidden" name="hidSiyoKbn" value="<%=agvalTblData(6,apintIndex)%>">
-								<input type="hidden" name="hidEigyoTanto" value="<%=Request("hidEigyoTanto")%>">
-								<input type="hidden" name="hidKeyword" value="<%=Request("hidKeyword")%>">
-								<input type="hidden" name="hidHyojiTaisyo" value="<%=Request("hidHyojiTaisyo")%>">
-								<input type="hidden" name="hidSSentaku" value="<%=Request("hidSSentaku")%>">
-								<input type="hidden" name="hidKensakuJoken" value="<%=Request("hidKensakuJoken")%>">
-								<input type="hidden" name="hidSuperUser" value="<%=Request("hidSuperUser")%>">
-								<input type="hidden" name="hidSQL1" value="<%=Request("hidSQL1")%>">
-								<%'Rev9.9.1%>
-								<!--<input type="hidden" name="hidSQL2" value="<%=Request("hidSQL2")%>">-->
-								<!--Rev9.9.1-->
-								<input type="hidden" name="hidHyozikensu" value="<%=Request("hidHyozikensu")%>">
-								<input type="hidden" name="hidKensakuHoho" value="<%=Request("hidKensakuHoho")%>">
-								<input type="hidden" name="hidSGkigyo" value="<%=Request("hidSGkigyo")%>">
-								<input type="hidden" name="hidSTorihiki" value="<%=Request("hidSTorihiki")%>">
-								<input type="hidden" name="hidSMeka" value="<%=Request("hidSMeka")%>">			
-								<input type="hidden" name="hidSTenpo" value="<%=Request("hidSTenpo")%>">
-								<input type="hidden" name="hidSEigyo" value="<%=Request("hidSEigyo")%>">
-								<input type="hidden" name="hidSUser" value="<%=Request("hidSUser")%>">
-								<!--by Seike-->
-							</form> 
+								<% end if %>
+							</td>
+							<td width="200px" style="word-break:break-all;">
+							    <%'企業／取引先／メーカー名称'%>
+								<%=agvalTblData(1,apintIndex)%>
+							</td>
+							<td width="150px" style="word-break:break-all;">
+							    <%'店舗／営業所名称'%>
+								<%=agvalTblData(3,apintIndex)%>
+							</td>
+							<td width="100px" style="word-break:break-all;">
+							    <%'会員様コード'%>
+								<a href="javascript:frmMeisai<%=apintIndex%>.submit();"><%=agvalTblData(4,apintIndex)%>
+							</td>
+							<td width="100px" style="word-break:break-all;">
+							    <%'ユーザ名'%>
+								<%=agvalTblData(7,apintIndex)%>
+							</td>
+							<td width="*" style="word-break:break-all;">
+							    <%'メールアドレス'%>
+								<A href="mailto:<%=agvalTblData(8,apintIndex)%>"><%=agvalTblData(8,apintIndex)%>
+								<form action="meisai.asp" method="POST" name="frmMeisai<%=apintIndex%>" target="_parent">
+									<input type="hidden" name="hidUserID" value="<%=agvalTblData(4,apintIndex)%>">
+									<input type="hidden" name="hidKigyoCD" value="<%=agvalTblData(0,apintIndex)%>">
+									<input type="hidden" name="hidTenpoCD" value="<%=agvalTblData(2,apintIndex)%>">
+									<input type="hidden" name="hidSiyoKbn" value="<%=agvalTblData(6,apintIndex)%>">
+									<input type="hidden" name="hidEigyoTanto" value="<%=Request("hidEigyoTanto")%>">
+									<input type="hidden" name="hidKeyword" value="<%=Request("hidKeyword")%>">
+									<input type="hidden" name="hidHyojiTaisyo" value="<%=Request("hidHyojiTaisyo")%>">
+									<input type="hidden" name="hidSSentaku" value="<%=Request("hidSSentaku")%>">
+									<input type="hidden" name="hidKensakuJoken" value="<%=Request("hidKensakuJoken")%>">
+									<input type="hidden" name="hidSuperUser" value="<%=Request("hidSuperUser")%>">
+									<input type="hidden" name="hidSQL1" value="<%=Request("hidSQL1")%>">
+									<input type="hidden" name="hidHyozikensu" value="<%=Request("hidHyozikensu")%>">
+									<input type="hidden" name="hidKensakuHoho" value="<%=Request("hidKensakuHoho")%>">
+									<input type="hidden" name="hidSGkigyo" value="<%=Request("hidSGkigyo")%>">
+									<input type="hidden" name="hidSTorihiki" value="<%=Request("hidSTorihiki")%>">
+									<input type="hidden" name="hidSMeka" value="<%=Request("hidSMeka")%>">			
+									<input type="hidden" name="hidSTenpo" value="<%=Request("hidSTenpo")%>">
+									<input type="hidden" name="hidSEigyo" value="<%=Request("hidSEigyo")%>">
+									<input type="hidden" name="hidSUser" value="<%=Request("hidSUser")%>">
+									<input type="hidden" name="hidSSeikyu" value="<%=Request("hidSSeikyu")%>">
+								</form> 
+							</td>
 						</tr>
 						<%
 						apintIndex = apintIndex + 1
@@ -1131,6 +1185,7 @@ Sub asEditBack()
 '*  備考　　　:
 '*  更新履歴　: 2009/04/16 Ver 001 版数を001とする  by 土井
 '*  　　　　　: 2009/09/01 Rev 9.9.1 　　 項目追加  by Seike
+'*            : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '************************************************************************
 Dim xIdx
 
@@ -1151,8 +1206,8 @@ Dim xIdx
 		<input type="hidden" name="hidSTenpo" value="<%=agTenpoFlg%>">
 		<input type="hidden" name="hidSEigyo" value="<%=agEigyoFlg%>">
 		<input type="hidden" name="hidSUser" value="<%=agUserFlg%>">
+		<input type="hidden" name="hidSSeikyu" value="<%=agSeikyuFlg%>">
 		<input type="hidden" name="hidHyozikensu" value="<%=agHyoziKensu%>">
-		<!--by Seike-->
 		<input type="hidden" name="hidHyojiTaisyo" value="<%=agHyojiTaisyo%>">
 		<input type="hidden" name="hidSSentaku" value="<%=agShiborikomiFlg%>">
 		<input type="hidden" name="hidKensakuJoken">
@@ -1163,7 +1218,6 @@ Dim xIdx
 		<input type="hidden" name="hidUserChkCnt">		
 		<input type="hidden" name="hidUserUpdFlg">
 		<input type="hidden" name="hidSQL1" value="<%=agstrSQL1%>">
-		<!--<input type="hidden" name="hidSQL2" value="<%'=agstrSQL2%>">-->
 
 	</form>
 <%
@@ -1181,6 +1235,7 @@ Sub asEditNext()
 '*  備考　　　:
 '*  更新履歴　: 2009/04/16 Ver 001 版数を001とする  by 土井
 '*  　　　　　: 2009/09/01 Rev 9.9.1 　　 項目追加  by Seike
+'*            : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '************************************************************************
 Dim xIdx
 
@@ -1201,8 +1256,8 @@ Dim xIdx
 		<input type="hidden" name="hidSTenpo" value="<%=agTenpoFlg%>">
 		<input type="hidden" name="hidSEigyo" value="<%=agEigyoFlg%>">
 		<input type="hidden" name="hidSUser" value="<%=agUserFlg%>">
+		<input type="hidden" name="hidSSeikyu" value="<%=agSeikyuFlg%>">
 		<input type="hidden" name="hidHyozikensu" value="<%=agHyoziKensu%>">
-		<!--by Seike-->
 		<input type="hidden" name="hidHyojiTaisyo" value="<%=agHyojiTaisyo%>">
 		<input type="hidden" name="hidSSentaku" value="<%=agShiborikomiFlg%>">
 		<input type="hidden" name="hidKensakuJoken">
@@ -1213,7 +1268,6 @@ Dim xIdx
 		<input type="hidden" name="hidUserChkCnt">		
 		<input type="hidden" name="hidUserUpdFlg">
 		<input type="hidden" name="hidSQL1" value="<%=agstrSQL1%>">
-		<!--<input type="hidden" name="hidSQL2" value="<%'=agstrSQL2%>">-->
 
 	</form>
 <%
@@ -1231,6 +1285,7 @@ Sub asEditUserBtn()
 '*  備考　　　:
 '*  更新履歴　: 2009/04/16 Ver 001 版数を001とする  by 土井
 '*  　　　　　: 2009/09/01 Rev 9.9.1 　　 項目追加  by Seike
+'*            : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '************************************************************************
 Dim xIdx
 
@@ -1242,7 +1297,6 @@ Dim xIdx
 		<input type="hidden" name="selHyoujiKensuList" value="<%=Request("selHyoujiKensuList")%>">
 		<input type="hidden" name="hidEigyoTanto" value="<%=agEigyoTantoCD%>">
 		<input type="hidden" name="hidKeyword" value="<%=agKeyWord%>">
-		<!--Rev9.9.1-->
 		<input type="hidden" name="hidKensakuHoho" value="<%=agKensakuHoho%>">
 		<input type="hidden" name="hidSGkigyo" value="<%=agGkigyoFlg%>">
 		<input type="hidden" name="hidSTorihiki" value="<%=agTorihikiFlg%>">
@@ -1250,8 +1304,8 @@ Dim xIdx
 		<input type="hidden" name="hidSTenpo" value="<%=agTenpoFlg%>">
 		<input type="hidden" name="hidSEigyo" value="<%=agEigyoFlg%>">
 		<input type="hidden" name="hidSUser" value="<%=agUserFlg%>">
+		<input type="hidden" name="hidSSeikyu" value="<%=agSeikyuFlg%>">
 		<input type="hidden" name="hidHyozikensu" value="<%=agHyoziKensu%>">
-		<!--by seike-->
 		<input type="hidden" name="hidHyojiTaisyo" value="<%=agHyojiTaisyo%>">
 		<input type="hidden" name="hidSSentaku" value="<%=agShiborikomiFlg%>">
 		<input type="hidden" name="hidKensakuJoken">
@@ -1262,7 +1316,6 @@ Dim xIdx
 		<input type="hidden" name="hidUserChkCnt">		
 		<input type="hidden" name="hidUserUpdFlg">
 		<input type="hidden" name="hidSQL1" value="<%=agstrSQL1%>">
-		<!--<input type="hidden" name="hidSQL2" value="<%'=agstrSQL2%>">-->
 	</form>
 <%
 End Sub
