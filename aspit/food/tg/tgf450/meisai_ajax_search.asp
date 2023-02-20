@@ -58,6 +58,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 21.6.14  No.254 【保守対応】廃棄入力の検索時間（help-6798） by 鈴木
 '*              : Rev 22.2.2   No.262 廃棄入力、レシピメニューマスタ画面で不使用食材・半製品を非表示にしたい（s-1123） by 鈴木
 '*              : Rev 22.9.16  【保守対応】V2A9-434 廃棄入力でメニュー部門を指定すると出てこないメニューがある件（help-8398） by 松尾
+'*              : Rev 23.2.20   V2A9-104 食材マスタ自動削除プログラム構築 削除予定食材を非表示とする by 川上
 '************************************************************************
 	'■変数宣言
 	Dim xintList				'選択データの値（企業CD）
@@ -892,6 +893,7 @@ Function afCreateWK_Meisai_Search(vKigyoCd, vTenpoIndex)
 '*              : Rev 16.5.24  NOLOCKヒント追加 by 高木
 '*              : Rev 21.6.14  No.254 【保守対応】廃棄入力の検索時間（help-6798） タイムアウト秒数延長 by 鈴木
 '*              : Rev 21.10.27 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID削除 AspitID追加 by 横尾
+'*              : Rev 23.2.20   V2A9-104 食材マスタ自動削除プログラム構築 削除予定食材を非表示とする by 川上
 '************************************************************************
 Dim xSql
 Dim xParameterList
@@ -1588,6 +1590,13 @@ Dim xObjArgument
 			xSql = xSql & "                    OR ([WK_食材一覧].[配送部門CD] = 0 "
 			xSql = xSql & "                    AND [WK_食材一覧].[配送区分] = 0)))) "		
 		End If
+		'削除予定食材は除外
+        xSql = xSql & " AND EXISTS "
+        xSql = xSql & "(SELECT * FROM [M_企業食材]"
+        xSql = xSql & " WHERE [M_企業食材].[企業CD] = [WK_食材一覧].[企業CD]"
+        xSql = xSql & " AND [M_企業食材].[企業食材CD] = [WK_食材一覧].[企業食材CD]"
+        xSql = xSql & " AND ISNULL([M_企業食材].[削除予定日付], '9999/99/99') = '9999/99/99'"
+        xSql = xSql & ")"
 		'-- ◆対象食材
         If xintTaishoShokuzai = P_CON_TAISHO_SHOKUZAI_ALL Then
             '対象食材が「全て」
