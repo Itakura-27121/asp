@@ -4447,12 +4447,9 @@ on error resume next
     elseif agintDensiChoboRiyouSettei = 1 and agintDensiChoboRiyou = 1 then 
         agintKaikakeZandakaKanri = 1
     end if
-    '■Rev9,10.22   add-sta■
     if objRS.EOF then
         objRS.close
         'データなし
-        'xStr = "INSERT INTO M_企業修正 (企業CD,勤怠修正区分,ﾒﾆｭｰ設定区分,仕入ﾃﾞｰﾀ作成区分,使用食材設定区分) " & _
-        '       "VALUES (" & aglngKigyoCd & ",0,0," & aglngShiireKbn  & "," & aglngSyokuzaiKbn & ")"
         xStr =          "INSERT INTO M_企業修正 (企業CD,勤怠修正区分,ﾒﾆｭｰ設定区分,仕入ﾃﾞｰﾀ作成区分,使用食材設定区分"
         xStr =  xStr &  ",食の安心情報サービス使用区分,FDB加入区分,終了店舗表示期間,業態取扱終了設定使用区分"
         xStr =  xStr &  ",電子帳簿利用区分,電子帳簿利用帳票,電子帳簿利用開始年月,買掛残高管理"
@@ -4473,10 +4470,6 @@ on error resume next
     else
         objRS.close
         'データ更新
-        'xStr = " UPDATE M_企業修正 SET " & _
-        '      " 仕入ﾃﾞｰﾀ作成区分 = " & aglngShiireKbn & _
-        '      ",使用食材設定区分 = " & aglngSyokuzaiKbn & _
-        '      " WHERE 企業CD = " & aglngKigyoCd 
         xStr =          "UPDATE M_企業修正 SET "
         xStr =  xStr &  " 仕入ﾃﾞｰﾀ作成区分 = " & aglngShiireKbn
         xStr =  xStr &  ",使用食材設定区分 = " & aglngSyokuzaiKbn
