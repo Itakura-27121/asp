@@ -248,7 +248,7 @@ Const INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO = "T"
 
     Dim agstrSeikyusyoHakkouZigyosyaNo   '適格請求書発行事業者登録番号
     
-    Dim agintShokuzaiMasterJidouSakujo   '食材マスタ自動削除(不要食材削除フラグ)
+    Dim agintUnnecessaryShokuzaiDeleteFlag   '食材マスタ自動削除(不要食材削除フラグ)
 
 	Dim agintPhase				'フェイズ
 	Dim agintHanei				'反映更新判定
@@ -435,7 +435,7 @@ sub asMain()
 
     agstrSeikyusyoHakkouZigyosyaNo  = Request("txtSeikyusyoHakkouZigyosyaNo")              '適格請求書発行事業者登録番号
     
-    agintShokuzaiMasterJidouSakujo  = cfRequestToCLng("radShokuzaiMasterJidouSakujo",1)    '食材マスタ自動削除(不要食材削除フラグ)
+    agintUnnecessaryShokuzaiDeleteFlag  = cfRequestToCLng("radUnnecessaryShokuzaiDeleteFlag",1)    '食材マスタ自動削除(不要食材削除フラグ)
 	
 	select Case agintPhase
 	Case 0
@@ -501,8 +501,9 @@ on error resume next
            "M_企業_申請.企業名称 AS 企業名称申,M_企業_申請.企業略称 AS 企業略称申,M_企業_申請.企業カナ名称 AS 企業カナ名称申,M_企業_申請.企業CD AS 企業CD申請 " & _
            ",M_企業修正.電子帳簿利用区分,M_企業修正.電子帳簿利用帳票,M_企業修正.電子帳簿利用開始年月,M_企業修正.買掛残高管理 " & _    	  
            ",Isnull(買掛締.買掛締年月日,'0000/00/00') AS 買掛締年月日 " & _
-           ",M_企業修正.不要食材削除フラグ " & _ 
            ",M_企業修正.食材承認ルート設定使用段階,M_企業修正.食材承認確認機能_使用有無,M_企業修正.引上げ承認使用有無,M_企業修正.適格請求書発行事業者登録番号 " & _ 
+           ",M_企業修正.不要食材削除フラグ " & _ 
+           " " & _
            "from M_企業 WITH(NOLOCK)  " & _	
            "LEFT JOIN M_企業_申請 ON M_企業.企業CD = M_企業_申請.企業CD " & _
 	       "AND M_企業_申請.反映済フラグ = '0' " & _
@@ -622,7 +623,7 @@ on error resume next
 
         agstrSeikyusyoHakkouZigyosyaNo  = Replace(objRS("適格請求書発行事業者登録番号"), INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO, "", 1, 1)
         
-        agintShokuzaiMasterJidouSakujo  = objRS("不要食材削除フラグ")
+        agintUnnecessaryShokuzaiDeleteFlag  = objRS("不要食材削除フラグ")
          
 	end if
 	
@@ -2871,13 +2872,13 @@ apstrSelected(aglngZeiHasuusyori)="selected"
             <td nowrap>
 <%          
             erase apstrSelected '配列削除
-            apstrSelected(agintShokuzaiMasterJidouSakujo)="checked"
+            apstrSelected(agintUnnecessaryShokuzaiDeleteFlag)="checked"
 %>
                 <label>
-                    <input type="radio" name="radShokuzaiMasterJidouSakujo" class="radShokuzaiMasterJidouSakujo" id="radShokuzaiMasterJidouSakujo1" value="0" <%=apstrSelected(0)%>>使用しない
+                    <input type="radio" name="radUnnecessaryShokuzaiDeleteFlag" class="radUnnecessaryShokuzaiDeleteFlag" id="radUnnecessaryShokuzaiDeleteFlag1" value="0" <%=apstrSelected(0)%>>使用しない
                 </label>
                 <label>
-                    <input type="radio" name="radShokuzaiMasterJidouSakujo" class="radShokuzaiMasterJidouSakujo" id="radShokuzaiMasterJidouSakujo2" value="1" <%=apstrSelected(1)%>>使用する
+                    <input type="radio" name="radUnnecessaryShokuzaiDeleteFlag" class="radUnnecessaryShokuzaiDeleteFlag" id="radUnnecessaryShokuzaiDeleteFlag2" value="1" <%=apstrSelected(1)%>>使用する
                 </label>
             </td>
         </tr>
@@ -4446,59 +4447,61 @@ on error resume next
     elseif agintDensiChoboRiyouSettei = 1 and agintDensiChoboRiyou = 1 then 
         agintKaikakeZandakaKanri = 1
     end if
-	'■Rev9,10.22	add-sta■
-	if objRS.EOF then
-		objRS.close
-		'データなし
-		'xStr = "INSERT INTO M_企業修正 (企業CD,勤怠修正区分,ﾒﾆｭｰ設定区分,仕入ﾃﾞｰﾀ作成区分,使用食材設定区分) " & _
-		'       "VALUES (" & aglngKigyoCd & ",0,0," & aglngShiireKbn  & "," & aglngSyokuzaiKbn & ")"
-		xStr =			"INSERT INTO M_企業修正 (企業CD,勤怠修正区分,ﾒﾆｭｰ設定区分,仕入ﾃﾞｰﾀ作成区分,使用食材設定区分"
-		xStr =	xStr &	",食の安心情報サービス使用区分,FDB加入区分,終了店舗表示期間,業態取扱終了設定使用区分"
-		xStr =	xStr &	",電子帳簿利用区分,電子帳簿利用帳票,電子帳簿利用開始年月,買掛残高管理"
-		xStr =	xStr &	",不要食材削除フラグ"
-        xStr =	xStr &	",食材承認ルート設定使用段階,食材承認確認機能_使用有無,引上げ承認使用有無,適格請求書発行事業者登録番号)"
-		xStr =	xStr &	"VALUES (" & aglngKigyoCd & ",0,0," & aglngShiireKbn  & "," & aglngSyokuzaiKbn
-		xStr =	xStr &	"," & agstrFoodInfo & "," & agstrFDBJoin & "," & agstrEndTenpoPeriod & "," & agstrGyotaiToriatsukai 
-		xStr =	xStr &	"," & agintDensiChoboRiyouSettei & "," & agintDensiChoboRiyou & ",'" & agstrDensiChoboRiyouNenGetsu & "'," & agintKaikakeZandakaKanri
-		xStr =	xStr &	"," & agintShokuzaiMasterJidouSakujo
-        xStr =	xStr &	"," & agintShokuzaiShoninRouteSetting & "," & agintShokuzaiShoninCheck & "," & agintHikiageShonin
+    '■Rev9,10.22   add-sta■
+    if objRS.EOF then
+        objRS.close
+        'データなし
+        'xStr = "INSERT INTO M_企業修正 (企業CD,勤怠修正区分,ﾒﾆｭｰ設定区分,仕入ﾃﾞｰﾀ作成区分,使用食材設定区分) " & _
+        '       "VALUES (" & aglngKigyoCd & ",0,0," & aglngShiireKbn  & "," & aglngSyokuzaiKbn & ")"
+        xStr =          "INSERT INTO M_企業修正 (企業CD,勤怠修正区分,ﾒﾆｭｰ設定区分,仕入ﾃﾞｰﾀ作成区分,使用食材設定区分"
+        xStr =  xStr &  ",食の安心情報サービス使用区分,FDB加入区分,終了店舗表示期間,業態取扱終了設定使用区分"
+        xStr =  xStr &  ",電子帳簿利用区分,電子帳簿利用帳票,電子帳簿利用開始年月,買掛残高管理"
+        xStr =  xStr &  ",食材承認ルート設定使用段階,食材承認確認機能_使用有無,引上げ承認使用有無,適格請求書発行事業者登録番号"
+        xStr =  xStr &  ",不要食材削除フラグ"
+        xStr =  xStr &  ")"
+        xStr =  xStr &  "VALUES (" & aglngKigyoCd & ",0,0," & aglngShiireKbn  & "," & aglngSyokuzaiKbn
+        xStr =  xStr &  "," & agstrFoodInfo & "," & agstrFDBJoin & "," & agstrEndTenpoPeriod & "," & agstrGyotaiToriatsukai 
+        xStr =  xStr &  "," & agintDensiChoboRiyouSettei & "," & agintDensiChoboRiyou & ",'" & agstrDensiChoboRiyouNenGetsu & "'," & agintKaikakeZandakaKanri
+        xStr =  xStr &  "," & agintShokuzaiShoninRouteSetting & "," & agintShokuzaiShoninCheck & "," & agintHikiageShonin
         If agstrSeikyusyoHakkouZigyosyaNo <> "" Then
-            xStr =	xStr &	",'" & INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO & agstrSeikyusyoHakkouZigyosyaNo & "')"
+            xStr =  xStr &  ",'" & INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO & agstrSeikyusyoHakkouZigyosyaNo & "'"
         Else
-            xStr =	xStr &	",'')"
+            xStr =  xStr &  ",''"
         End If
-	else
-		objRS.close
-		'データ更新
-		'xStr = " UPDATE M_企業修正 SET " & _
-		'	   " 仕入ﾃﾞｰﾀ作成区分 = " & aglngShiireKbn & _
-		'	   ",使用食材設定区分 = " & aglngSyokuzaiKbn & _
-		'	   " WHERE 企業CD = " & aglngKigyoCd 
-		xStr =			"UPDATE M_企業修正 SET "
-		xStr =	xStr &	" 仕入ﾃﾞｰﾀ作成区分 = " & aglngShiireKbn
-		xStr =	xStr &	",使用食材設定区分 = " & aglngSyokuzaiKbn
-		xStr =	xStr &	",食の安心情報サービス使用区分 = " & agstrFoodInfo
-		xStr =	xStr &	",FDB加入区分 = " & agstrFDBJoin
-		xStr =	xStr &	",終了店舗表示期間 = " & agstrEndTenpoPeriod
-        xStr =	xStr &	",業態取扱終了設定使用区分 = " & agstrGyotaiToriatsukai
-        xStr =	xStr &	",電子帳簿利用区分 = " & agintDensiChoboRiyouSettei
+        xStr =  xStr &  "," & agintUnnecessaryShokuzaiDeleteFlag
+        xStr =  xStr &  ")"
+    else
+        objRS.close
+        'データ更新
+        'xStr = " UPDATE M_企業修正 SET " & _
+        '      " 仕入ﾃﾞｰﾀ作成区分 = " & aglngShiireKbn & _
+        '      ",使用食材設定区分 = " & aglngSyokuzaiKbn & _
+        '      " WHERE 企業CD = " & aglngKigyoCd 
+        xStr =          "UPDATE M_企業修正 SET "
+        xStr =  xStr &  " 仕入ﾃﾞｰﾀ作成区分 = " & aglngShiireKbn
+        xStr =  xStr &  ",使用食材設定区分 = " & aglngSyokuzaiKbn
+        xStr =  xStr &  ",食の安心情報サービス使用区分 = " & agstrFoodInfo
+        xStr =  xStr &  ",FDB加入区分 = " & agstrFDBJoin
+        xStr =  xStr &  ",終了店舗表示期間 = " & agstrEndTenpoPeriod
+        xStr =  xStr &  ",業態取扱終了設定使用区分 = " & agstrGyotaiToriatsukai
+        xStr =  xStr &  ",電子帳簿利用区分 = " & agintDensiChoboRiyouSettei
         If agintDensiChoboRiyouSettei = 1 Then
-            xStr =	xStr &	",電子帳簿利用帳票 = " & agintDensiChoboRiyou
-            xStr =	xStr &	",電子帳簿利用開始年月 = '" & agstrDensiChoboRiyouNenGetsu & "'"
+            xStr =  xStr &  ",電子帳簿利用帳票 = " & agintDensiChoboRiyou
+            xStr =  xStr &  ",電子帳簿利用開始年月 = '" & agstrDensiChoboRiyouNenGetsu & "'"
         End If
-        xStr =	xStr &	",買掛残高管理 = " & agintKaikakeZandakaKanri
-        xStr =	xStr &	",不要食材削除フラグ = " & agintShokuzaiMasterJidouSakujo
-        xStr =	xStr &	",食材承認ルート設定使用段階 = " & agintShokuzaiShoninRouteSetting
-        xStr =	xStr &	",食材承認確認機能_使用有無 = " & agintShokuzaiShoninCheck
-        xStr =	xStr &	",引上げ承認使用有無 = " & agintHikiageShonin
+        xStr =  xStr &  ",買掛残高管理 = " & agintKaikakeZandakaKanri
+        xStr =  xStr &  ",食材承認ルート設定使用段階 = " & agintShokuzaiShoninRouteSetting
+        xStr =  xStr &  ",食材承認確認機能_使用有無 = " & agintShokuzaiShoninCheck
+        xStr =  xStr &  ",引上げ承認使用有無 = " & agintHikiageShonin
         If agstrSeikyusyoHakkouZigyosyaNo <> "" Then
-            xStr =	xStr &	",適格請求書発行事業者登録番号 = '" & INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO & agstrSeikyusyoHakkouZigyosyaNo & "'"
+            xStr =  xStr &  ",適格請求書発行事業者登録番号 = '" & INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO & agstrSeikyusyoHakkouZigyosyaNo & "'"
         Else
-            xStr =	xStr &	",適格請求書発行事業者登録番号 = ''"
+            xStr =  xStr &  ",適格請求書発行事業者登録番号 = ''"
         End If
-		xStr =	xStr &	" WHERE 企業CD = " & aglngKigyoCd
-		
-	end if
+        xStr =  xStr &  ",不要食材削除フラグ = " & agintUnnecessaryShokuzaiDeleteFlag
+        xStr =  xStr &  " WHERE 企業CD = " & aglngKigyoCd
+        
+    end if
 	'■by Seike		add-end■
 	objConn.EXECUTE xStr,apintRecCont
 	

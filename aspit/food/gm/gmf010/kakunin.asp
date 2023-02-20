@@ -714,13 +714,13 @@ Const INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO = "T"
         <td nowrap><font color="white">食材マスタ自動削除</font></td>
         <td nowrap>
             &nbsp;<label>
-<%              If CInt(afRequestToInt("radShokuzaiMasterJidouSakujo",0)) = 0 Then%>
+<%              If CInt(afRequestToInt("radUnnecessaryShokuzaiDeleteFlag",0)) = 0 Then%>
                     使用しない
 <%              Else %>
                     使用する
 <%              End If %>
             </label>
-            <input type="hidden" name="radShokuzaiMasterJidouSakujo" value="<% = Request("radShokuzaiMasterJidouSakujo") %>">
+            <input type="hidden" name="radUnnecessaryShokuzaiDeleteFlag" value="<% = Request("radUnnecessaryShokuzaiDeleteFlag") %>">
         </td>
     </tr>
 
@@ -1222,7 +1222,6 @@ function afKoushinChk()
             <input type="hidden" name="radHikiageShonin" value="<% = Request("radHikiageShonin") %>">
             <input type="hidden" name="radShokuzaiShoninCheck" value="<% = Request("radShokuzaiShoninCheck") %>">
             <input type="hidden" name="txtSeikyusyoHakkouZigyosyaNo" value="<% = Request("txtSeikyusyoHakkouZigyosyaNo") %>">
-            <input type="hidden" name="agintShokuzaiMasterJidouSakujo" value="<% = Request("agintShokuzaiMasterJidouSakujo") %>">
 			<input type="submit" value="戻る" style="HEIGHT: 25px; WIDTH: 100px" id="Submit1" name="subBack">
 		</form>
 		</center>
