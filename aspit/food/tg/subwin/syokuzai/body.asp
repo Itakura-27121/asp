@@ -2,11 +2,12 @@
 <% Option Explicit %>
 <%
 '************************************************************************
-'*  ファイル名　　: body.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: 食材一覧画面を表示
-'*  備考　　　　　:
-'*  更新履歴　　　: 2006/02/28 Rev 1.0.0 版数を001とする by toho大森
+'*  ファイル名  : body.asp
+'*  版数        : 001
+'*  機能概要    : 食材一覧画面を表示
+'*  備考        :
+'*  更新履歴    : 2006/02/28 Rev 1.0.0 版数を001とする by toho大森
+'*              : Rev 23.2.20   V2A9-104 食材マスタ自動削除プログラム構築 削除予定食材を非表示とする by 川上
 '************************************************************************
 %>
 <%
@@ -115,6 +116,13 @@ Sub asEditTable()
 	apstrSQL = apstrSQL & "      [SYOKUZAI].[ロス管理対象区分] = 0 AND "
 	apstrSQL = apstrSQL & "      [SYOKUZAI].[半製品区分] = 1 "
 	apstrSQL = apstrSQL & "     )"
+	'削除予定食材は除外
+    apstrSQL = apstrSQL & " AND EXISTS "
+    apstrSQL = apstrSQL & "(SELECT * FROM [M_企業食材]"
+    apstrSQL = apstrSQL & " WHERE [M_企業食材].[企業CD] = [SYOKUZAI].[企業CD]"
+    apstrSQL = apstrSQL & " AND [M_企業食材].[企業食材CD] = [SYOKUZAI].[企業食材CD]"
+    apstrSQL = apstrSQL & " AND ISNULL([M_企業食材].[削除予定日付], '9999/99/99') = '9999/99/99'"
+    apstrSQL = apstrSQL & ")"
 	if (apintSyokuzai_From <> "") then	'企業食材CD FROM・TO
 		apstrSQL = apstrSQL & "AND [SYOKUZAI].[企業食材CD] >= '" & apintSyokuzai_From & "' "
 	end if
