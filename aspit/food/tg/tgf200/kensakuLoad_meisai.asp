@@ -47,6 +47,7 @@ Response.Clear()
 '*              : Rev 22.2.18  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
 '*              : Rev 22.3.24  No.318 レスポンス向上対応（s-1144） by tamura
 '*              : Rev 23.2.8   V2A9-398 棚卸関連機能の改修（先行着手分) by 村山
+'*              : Rev 23.2.20   V2A9-104 食材マスタ自動削除プログラム構築 削除予定食材を非表示とする by 川上
 '************************************************************************
     
     '--------------------------------------------------------
@@ -943,6 +944,7 @@ Function afInsertWork_InsertShokuzai_MeisaiSearch()
 '*              : Rev 21.10.22 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '*              : Rev 21.12.16 【保守対応】No.315 棚卸入力タイムアウト対応（help-7219） by tamura
 '*              : Rev 23.2.8   V2A9-398 棚卸関連機能の改修（先行着手分) by 村山
+'*              : Rev 23.2.20   V2A9-104 食材マスタ自動削除プログラム構築 削除予定食材を非表示とする by 川上
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -993,6 +995,13 @@ Function afInsertWork_InsertShokuzai_MeisaiSearch()
     xSql = xSql & " AND 店舗使用食材.[終了日] > ?"
     Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '開始日:Varchar(10) ※棚卸実施日
     Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '終了日:Varchar(10) ※棚卸実施日
+    '削除予定食材は除外
+    xSql = xSql & " AND EXISTS "
+    xSql = xSql & "(SELECT * FROM [M_企業食材]"
+    xSql = xSql & " WHERE [M_企業食材].[企業CD] = 店舗使用食材.[企業CD]"
+    xSql = xSql & " AND [M_企業食材].[企業食材CD] = 店舗使用食材.[企業食材CD]"
+    xSql = xSql & " AND ISNULL([M_企業食材].[削除予定日付], '9999/99/99') = '9999/99/99'"
+    xSql = xSql & ")"
     '検索条件：企業
     xSql = xSql & " AND 店舗使用食材.[企業CD] = ?"
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)            '企業CD:Numeric(8, 0)
