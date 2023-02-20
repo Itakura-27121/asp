@@ -27,6 +27,7 @@
 '*  更新履歴    : Rev 13.9.30 新規作成 by 内田
 '*              : Rev 14.5.19 追加配送設定機能追加 by 内田
 '*              : Rev 14.9.29 追加配送設定機能を追加(文言修正等) by 森川
+'*              : Rev 22.9.29 No.339 配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
 	'■変数宣言
 	Dim xintKensaku				'検索処理結果
@@ -58,6 +59,8 @@
     Dim apListTblShimejikanCnt  '締時間データ件数
 	Dim apListTblIkomae()       '移行前企業判定用
 	Dim apListTblIkomaeCnt      '移行前企業判定用件数
+    Dim apListTbl_HaikaShimeTimeCnt '配下締時間データ件数
+    Dim apListTbl_HaikaShimeTime()  '配下締時間データ
 	
 	Dim xstrSysDate
 	Dim objBASP
@@ -70,6 +73,7 @@
 	apListTbl_J_HoliDayCnt = 0
 	apListTblKobetuCnt = 0
 	apListTblHoliDayCnt = 0
+    apListTbl_HaikaShimeTimeCnt = 0
 	apintJyouiKubun = P_CON_KBN_JOUI_NONE
 	
 	'POSTされた値を取得
@@ -247,6 +251,13 @@ Sub asHaisoSettei_layer_ajaxMain()
         End if
     End If
     
+    '配下の締時間設定を取得
+    If xintTenpoCD = 0 Then
+        If Not afCreateHaikaShimeTimeSQL() Then
+            Exit Sub
+        End If
+    End If
+
     '比較対象のピッキング日存在チェック
     If apListTblIkomaeCnt > 0 Then
         '通常配送設定時は追加配送、追加配送設定時は通常配送のピッキング日を取得する
@@ -1271,6 +1282,157 @@ Function afCheckTujyoHaisoSQL()
 
 End Function
 
+
+Function afCreateHaikaShimeTimeSQL()
+'************************************************************************
+'*	関数名		: Function afCreateJyouiHolidayLayerSQL()
+'*	機能概要	: 配下締時間設定取得SQLの作成
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        : 無し
+'*  更新履歴    : Rev 22.9.29 新規作成 by 村山
+'************************************************************************
+	Dim xSql
+	Dim xParameterList
+    Dim xIdx
+
+	afCreateHaikaShimeTimeSQL = False
+
+	Set xParameterList = New ParameterList
+
+	xSql = ""
+    '営業所の配送設定レイヤーの配下取得
+    xSql = xSql & " SELECT "
+    xSql = xSql & "     ISNULL(MAX(TMP_店舗.締時間1), 0) "
+    xSql = xSql & "     , ISNULL(MAX(TMP_店舗.締時間2), 0) "
+    xSql = xSql & "     , ISNULL(MAX(TMP_店舗.締時間3), 0) "
+    xSql = xSql & "     , ISNULL(MAX(TMP_店舗.締時間4), 0) "
+    xSql = xSql & "     , ISNULL(MAX(TMP_店舗.締時間5), 0) "
+    xSql = xSql & "     , ISNULL(MAX(TMP_店舗.締時間6), 0) "
+    xSql = xSql & "     , ISNULL(MAX(TMP_店舗.締時間7), 0) "
+
+    '※企業の配送設定レイヤーを開いた際はSELECT句変更
+    If xlngSEigyoshoCD = 0 Then
+        If xintTenpoCD = 0 Then
+            xSql = ""
+            xSql = xSql & " SELECT "
+            For xIdx = 1 to 7
+                If xIdx > 1 Then
+                    xSql = xSql & " ,"
+                End If
+                xSql = xSql & " ISNULL( "
+                xSql = xSql & "     CASE WHEN MAX(TMP_店舗.締時間" & xIdx & ") IS NOT NULL "
+                xSql = xSql & "     THEN MAX(TMP_店舗.締時間" & xIdx & ") "
+                xSql = xSql & "     ELSE MAX(TMP_営業所.締時間" & xIdx & ") "
+                xSql = xSql & "     END "
+                xSql = xSql & " , 0) "
+            Next
+        End If
+    End If
+
+    xSql = xSql & " FROM "
+    xSql = xSql & "     ( "
+    xSql = xSql & "         SELECT "
+    For xIdx = 1 to 7
+        If xIdx > 1 Then
+            xSql = xSql & " ,"
+        End If
+        xSql = xSql & "     CASE WHEN MAX(CASE WHEN [発注曜日] = " & xIdx & " THEN [発注締時間] END) >= '00:00' "
+        xSql = xSql & "         AND '05:00' >= MAX(CASE WHEN [発注曜日] = " & xIdx & " THEN [発注締時間] END) "
+        xSql = xSql & "     THEN 1 "
+        xSql = xSql & "     ELSE 0 "
+        xSql = xSql & "     END AS [締時間" & xIdx & "]"
+    Next
+    xSql = xSql & "         , [M_発注締時間].企業CD "
+    xSql = xSql & "         , [M_発注締時間].仕入先CD "
+    xSql = xSql & "         FROM "
+    xSql = xSql & "             [M_発注締時間" & xstrTuikaTblName & "] WITH(NOLOCK) "
+    xSql = xSql & "             LEFT JOIN [M_仕入先営業所設定] WITH (NOLOCK) "
+    xSql = xSql & "                 ON [M_仕入先営業所設定].[企業CD] = [M_発注締時間].[企業CD] "
+    xSql = xSql & "                 AND [M_仕入先営業所設定].[仕入先CD] = [M_発注締時間].[仕入先CD] "
+    xSql = xSql & "                 AND [M_仕入先営業所設定].[店舗CD] = [M_発注締時間].[店舗CD] "
+    xSql = xSql & "         WHERE "
+    xSql = xSql & "             [M_発注締時間].[仕入先CD] = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
+    xSql = xSql & "             AND [M_発注締時間].[企業CD] = ? "
+    Call xParameterList.AddNumeric(xlngKigyoCD, 8, 0)		        '企業CD:Numeric(8, 0)
+    xSql = xSql & "             AND M_発注締時間.[店舗CD] <> 0 "
+    xSql = xSql & "             AND [M_発注締時間].[配送ﾊﾟﾀｰﾝCD] = ? "
+    Call xParameterList.AddNumeric(xintHaisoCD, 4, 0)		        '配送パターンCD:Numeric(4, 0)
+    xSql = xSql & "             AND [M_発注締時間].[発注日] = '9999/99/99' "
+    xSql = xSql & "             AND [M_発注締時間].[当日納品区分] = 0 "
+    If xlngSEigyoshoCD <> 0 Then
+        xSql = xSql & "             AND [M_仕入先営業所設定].[営業所CD] = ? "
+        Call xParameterList.AddNumeric(xlngSEigyoshoCD, 4, 0)		    '営業所CD:Numeric(4, 0)
+    End If
+    xSql = xSql & "         GROUP BY "
+    xSql = xSql & "             [M_発注締時間].[仕入先CD] "
+    xSql = xSql & "             , [M_発注締時間].[企業CD] "
+    xSql = xSql & "             , [M_発注締時間].[営業所CD] "
+    xSql = xSql & "             , [M_発注締時間].[発注締時間] "
+    xSql = xSql & "             , [M_発注締時間].[発注曜日] "
+    xSql = xSql & "             , [M_仕入先営業所設定].[営業所CD] "
+    xSql = xSql & "     ) AS TMP_店舗 "
+
+    '企業の配送設定レイヤーを開いた際のみ使用
+    If xlngSEigyoshoCD = 0 Then
+        If xintTenpoCD = 0 Then
+            xSql = xSql & " LEFT JOIN ( "
+            xSql = xSql & "     SELECT "
+            For xIdx = 1 to 7
+                If xIdx > 1 Then
+                    xSql = xSql & " ,"
+                End If
+                xSql = xSql & "     CASE "
+                xSql = xSql & "         WHEN MAX(CASE WHEN [発注曜日] = " & xIdx & " THEN [発注締時間] END) >= '00:00' "
+                xSql = xSql & "         AND '05:00' >= MAX(CASE WHEN [発注曜日] = " & xIdx & " THEN [発注締時間] END) "
+                xSql = xSql & "             THEN 1 "
+                xSql = xSql & "         ELSE 0 "
+                xSql = xSql & "         END AS [締時間" & xIdx & "]"
+            Next
+            xSql = xSql & "             , [M_発注締時間].[企業CD] "
+            xSql = xSql & "             , [M_発注締時間].[仕入先CD] "
+            xSql = xSql & "         FROM "
+            xSql = xSql & "             [M_発注締時間] WITH (NOLOCK) "
+            xSql = xSql & "             LEFT JOIN [M_仕入先営業所設定] WITH (NOLOCK) "
+            xSql = xSql & "                 ON [M_仕入先営業所設定].[企業CD] = [M_発注締時間].[企業CD] "
+            xSql = xSql & "                 AND [M_仕入先営業所設定].[仕入先CD] = [M_発注締時間].[仕入先CD] "
+            xSql = xSql & "         WHERE "
+            xSql = xSql & "             [M_発注締時間].[仕入先CD] = ? "
+            Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
+            xSql = xSql & "             AND [M_発注締時間].[企業CD] = ? "
+            Call xParameterList.AddNumeric(xlngKigyoCD, 8, 0)		        '企業CD:Numeric(8, 0)
+            xSql = xSql & "             AND M_発注締時間.[店舗CD] = 0 "
+            xSql = xSql & "             AND [M_発注締時間].[配送ﾊﾟﾀｰﾝCD] = ? "
+            Call xParameterList.AddNumeric(xintHaisoCD, 4, 0)		        '配送パターンCD:Numeric(4, 0)
+            xSql = xSql & "             AND [M_発注締時間].[発注日] = '9999/99/99' "
+            xSql = xSql & "             AND [M_発注締時間].[当日納品区分] = 0 "
+            xSql = xSql & "             AND [M_発注締時間].[営業所CD] <> 0 "
+            xSql = xSql & "         GROUP BY "
+            xSql = xSql & "             [M_発注締時間].[仕入先CD] "
+            xSql = xSql & "             , [M_発注締時間].[企業CD] "
+            xSql = xSql & "             , [M_発注締時間].[営業所CD] "
+            xSql = xSql & "             , [M_発注締時間].[発注締時間] "
+            xSql = xSql & "             , [M_発注締時間].[発注曜日] "
+            xSql = xSql & "     ) AS TMP_営業所 "
+            xSql = xSql & "         ON TMP_店舗.企業CD = TMP_営業所.企業CD "
+            xSql = xSql & "         AND TMP_店舗.仕入先CD = TMP_営業所.仕入先CD "
+        End If
+    End If
+
+    Select Case cfMkArraySearchData_Param(xSql, xParameterList, apListTbl_HaikaShimeTimeCnt, apListTbl_HaikaShimeTime, "afCreateHaikaShimeTimeSQL(HaisoSettei_layer_ajax.asp)", apstrLogName, apblnConst_DebugMode)
+    Case SQL_NG
+	    xintKensaku = P_CON_MEISAI_RESULT_ERROR
+        Exit Function
+    Case SQL_DATA_NONE
+            
+    Case Else
+	    'SQL_SUCCESS
+        afCreateHaikaShimeTimeSQL	= True
+        Exit Function
+    End Select
+End Function
+
 Sub asCreateHtml_HaisoSettei_layer()
 '************************************************************************
 '*  関数名      : Sub asCreateHtml_HaisoSettei_layer()
@@ -1862,6 +2024,9 @@ Sub asCreateHtml_HaisoSettei_layer()
 	        End If
 	    %>
             <input type="hidden" id="hidShimejikan_<%=xIdx %>"  value="<%=xWkVal %>">
+            <%If xintTenpoCD = 0 Then %>>
+                <input type="hidden" id="hidHaikaShimejikan_<%=xIdx + 1 %>"  value="<%=apListTbl_HaikaShimeTime(xIdx, 0)%>">
+            <%End If %>>
 	        <td class="sub_cell_field cell_center">
 		        <label id="idlblShimejikan_<%=xIdx %>" value="<%=xWkVal %>">
 		        <%If apListTblKobetuCnt > 0 Then %>

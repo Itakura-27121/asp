@@ -1438,12 +1438,17 @@ function afHaisoInputCheck(){
             return false;
         }
     }
-     
+
     //リードタイム「当日」かつ 締時間「24:00～28:00」の場合は更新できないようにする。
 
     if (!afCheckShimeTimeConfirm(1,1,"#idSelLeadTime_","#hidShimejikan_","#idSelLeadTime_")) {
         return false;
     }
+
+    if (!afCheckHaikaShimeTime("#idSelLeadTime_", "#hidHaikaShimejikan_")) {
+        return false;
+    }
+
 }
 
 
@@ -1602,7 +1607,7 @@ function afShimejikanInputCheck(){
 %>
 function afHaisoDeleteConfirm(){
 
-    if (afCheckShimeTimeConfirm(1,2,"#hidJyouiLeadTime_","#hidShimejikan_","")) {
+    if (afCheckShimeTimeConfirm(1,2,"#hidJyouiLeadTime_","#hidShimejikan_","") && afCheckHaikaShimeTime("#hidJyouiLeadTime_", "#hidHaikaShimejikan_")) {
 
         if ($("#hidTuikaHaisoKbn").val() == "<%=P_CON_TUIKA_HAISO %>" && $("#hidKubun").val() == "<%=P_CON_KBN_KIGYO %>" ){
             //追加配送 AND 企業設定 の場合
@@ -2026,6 +2031,46 @@ function afCheckShimeTimeConfirm(vHaisoKbn,vButtonKbn,vLeadTime,vShimeTime,vFocu
         if (vButtonKbn === 1) {
             $(vFocusID + xFocusNum).focus();
         }
+        return false;
+    }
+
+    return true;
+}
+
+<%
+'************************************************************************
+'*	JS関数名    : afCheckHaikaShimeTime
+'*	機能概要    : 上位リードタイムと配下締時間の組み合わせを確認する場合の処理
+'*	引数        : 無し
+'*              : vLeadTime     : リードタイム(納品日)のidのプレフィックス
+'*              : vShimeTime    : 締時間設定が24時以降かどうかのﾌﾗｸﾞのidのプレフィックス
+'*	備考        : 無し
+'*  更新履歴    : Rev 22.9.29 新規作成 by 村山
+'************************************************************************
+%>
+function afCheckHaikaShimeTime(vLeadTime, vShimeTime) {
+
+    var xYoubiList = ['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'];
+    var xYoubiText = "";
+    var xCount = 0;
+    var xIdx = 0;
+    var xFocusNum = -1;
+    var xShimejikanList = [];
+
+    for (xIdx = 0; xIdx < 7; xIdx++) {
+        if($(vShimeTime + xIdx).val() === "1" && $(vLeadTime + xIdx).val() === "0") {
+            if (xCount > 0) {
+                xYoubiText += "、";
+            } else {
+                xFocusNum = xIdx;
+            }
+            xYoubiText += xYoubiList[xIdx];
+            xCount ++;
+        }
+    }   
+    
+    if (xCount > 0) {
+        alert(xYoubiText +  "の締時間が日付を跨いでいるため、受注日が納品日の翌日となります。設定を見直してください。");
         return false;
     }
 
