@@ -698,23 +698,24 @@ on error resume next
 
 		objConn.EXECUTE xStr,apintRecCont
 
-    'PM_請求システム連携_請求階層3プロシージャ実行
-    If Not(afProcedureSeikyuKaiso3()) Then
-        call asDisplayMsg(99)
-        Exit sub
-	End If
-
 		'HTML作成
 		if err<>0 then
 		'ﾒｯｾｰｼﾞ表示
 			CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 			call asDisplayMsg(99)
-		else
-			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-			call asDisplayMsg(6)
 		end if
 	
 	end if
+
+    'PM_請求システム連携_請求階層3プロシージャ実行
+    If Not(afProcedureSeikyuKaiso3()) Then
+		Call asDisplayMsg(99)
+        Exit sub
+    else
+        CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+		call asDisplayMsg(6)
+	End If
+
 
 	'データベース接続解除
 	call cfCloseDatabase
@@ -898,21 +899,21 @@ on error resume next
 
 	objConn.EXECUTE xStr,apintRecCont
 
-    'PM_請求システム連携_請求階層3プロシージャ実行
-    If Not(afProcedureSeikyuKaiso3()) Then
-        call asDisplayMsg(99)
-        Exit sub
-	End If
-
 	'HTML作成
 	if err<>0 then
 	'ﾒｯｾｰｼﾞ表示
 		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 		call asDisplayMsg(99)
-	else
-		CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-		call asDisplayMsg(4)
 	end if
+
+    'PM_請求システム連携_請求階層3プロシージャ実行
+    If Not(afProcedureSeikyuKaiso3()) Then
+        call asDisplayMsg(99)
+        Exit sub
+    else
+        CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+		call asDisplayMsg(4)
+	End If
 	
 	'データベース接続解除
 	call cfCloseDatabase
