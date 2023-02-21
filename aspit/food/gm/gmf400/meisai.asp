@@ -25,7 +25,6 @@
 '*				  :                         発注締時間・店舗単価強制自動反映区分の非表示対応 by 佐藤
 '*				  : 2014/01/07 Rev 14.6.13 食材自動切換区分追加 by 江﨑
 '*                : Rev 16.4.4 No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
-'*                : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
 '************************************************************************
 %>
 
@@ -1057,60 +1056,10 @@ On Error Resume Next
 
 	objConn.CommitTrans
 
-	'PM_請求システム連携_請求書契約プロシージャ実行
-	If Not(afProcedureSeikyuKeiyaku()) Then
-		call asDisplayMsg(99)
-		Exit sub
-	End If
-
 	'データベース接続解除
 	call cfCloseDatabase
 	
 End sub
-%>
-
-<%
-function afProcedureSeikyuKeiyaku()
-'************************************************************************
-'*  関数名      : function afProcedureSeikyuKeiyaku()
-'*  機能概要    : プロシージャ実行して(aspitdbext2012.aspit_seikyu.dbo.M_請求書契約)データ登録
-'*  引数        : 無し
-'*  戻り値      : True : 成功  ,  False : 失敗
-'*  備考        :
-'*  更新履歴    : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
-'************************************************************************
-	Dim xSql
-	Dim apstrDetail
-	Dim apstrMessage
-
-    afProcedureSeikyuKeiyaku = false
-
-    On Error Resume Next
-
-	'プロシージャを実行
-	xSql = ""
-	xSql = xSql & "EXEC [dbo].[PM_請求システム連携_請求書契約] "
-	xSql = xSql & " @numUserKbn=2"
-	xSql = xSql & ",@numKaisou1Cd=" & Request("hidShiiresakiCd") 
-	xSql = xSql & ",@numUketoriUserKbn=3"  
-	xSql = xSql & ",@numUketoriKaisou1Cd=" & Request("hidKigyoCd")
-	xSql = xSql & ",@numInsertFlg=1"
-
-    'クエリ実行
-	objConn.execute xSql
-
-    'DBエラー発生時処理
-	If err<>0 Then
-		apstrMessage = MSG_ERR001
-		apstrDetail = "afProcedureSeikyuKeiyaku(meisai.asp):" & err.Description & "【SQL】" & xSql
-		Call csOutputLogTxt(err.number, apstrDetail, "Error", Session("PROCID"))
-		apintErrCd = 99
-		Exit Function
-	End If
-
-    afProcedureSeikyuKeiyaku = true
-
-End function
 %>
 
 <%
