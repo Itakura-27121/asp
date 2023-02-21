@@ -12,6 +12,7 @@
 '*                  : Rev 19.2.4 No.17_088 勤怠大改修PJ_2次（s-682） by 岩武
 '*                  : Rev 19.3.20 勤怠基本マスタ未登録時のバグ対応 by 岩武
 '*                  : Rev 21.5.18  No.175 FC機能の強化  by 倉元
+'*                  : Rev 23.2.21 【保守対応】help-9082 店舗別日時損益表が表示されない件に対応 by 田坂
 '************************************************************************
 %>
 Response.Charset = "Shift_JIS"
@@ -920,7 +921,7 @@ Dim xResultCode
 			xSql = xSql & "     INNER JOIN M_勤怠基本 WITH(NOLOCK)"
 			xSql = xSql & "     ON MAIN.企業CD = M_勤怠基本.企業CD"
 			xSql = xSql & "     AND M_勤怠基本.勤怠使用区分 = " & P_CON_KINTAI_USE_KUBUN_AFTER_2018
-			xSql = xSql & "     LEFT JOIN ( "
+			xSql = xSql & "     LEFT LOOP JOIN ( "
 			xSql = xSql & "                 SELECT "
 			xSql = xSql & "                        B_勤怠実績F.企業CD AS 企業CD "
 			xSql = xSql & "                       ,B_勤怠実績F.年月日 AS 年月日 "
@@ -1203,7 +1204,7 @@ Dim xResultCode
 			xSql = xSql & "                ,B_日別実働時間F.店舗CD "
 			xSql = xSql & "                ,B_日別実働時間F.部署CD "
 			xSql = xSql & "          ) AS MAIN "
-			xSql = xSql & "     LEFT JOIN ( "
+			xSql = xSql & "     LEFT LOOP JOIN ( "
 			xSql = xSql & "                 SELECT "
 			xSql = xSql & "                        B_勤怠実績F.企業CD AS 企業CD "
 			xSql = xSql & "                       ,B_勤怠実績F.店舗CD AS 店舗CD "
