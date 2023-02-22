@@ -18,6 +18,7 @@ Sub asCreateHtml_Meisai()
 '*  			: Rev 17.11.13 No.17_065 商品情報検索システム改修_2次 by 矢俣
 '*              : Rev 19.1.7  No.18_050 国分様商品情報検索機能改修(s-892) by 松尾み
 '*              : Rev 22.7.7   V2A9-301 iOS15・iPadOS15対応 by 中間
+'*              : Rev 23.2.22   V2A9-419 ios16-android12対応 by メーダーヴィ
 '************************************************************************	
 	
 	'-------------------------------------------------------
@@ -90,7 +91,7 @@ Dim xIdx
     <td class="cell_left" nowrap>
     	<input type="image" src="<%= G_CON_IMG_BTN_SUB_RETURN%>" alt="戻る" class="img_button">
     </td>
-    <td >
+    <td nowrap>
         (1つ前の条件入力画面に戻る)
     </td>
 	<td class="cell_right">
