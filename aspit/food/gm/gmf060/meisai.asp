@@ -2164,6 +2164,7 @@ function afProcedureSeikyuKaiso2()
 		apstrMessage = MSG_ERR001
 		apstrDetail = "afProcedureSeikyuKaiso2(meisai.asp):" & err.Description & "【SQL】" & xSql
 		Call csOutputLogTxt(err.number, apstrDetail, "Error", Session("PROCID"))
+        Call csInsErrLog(2, "請求システムマスタ連携_異常終了。[PM_請求システム連携_請求階層2]の再実行が必要です。【SQL】："& xSql)
 		apintErrCd = 99
 		Exit Function
 	End If
