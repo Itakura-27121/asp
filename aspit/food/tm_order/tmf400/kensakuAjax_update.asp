@@ -371,6 +371,7 @@ Function afProcedureSeikyuKeiyaku()
    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCount, "afProcedureSeikyuKeiyaku(kensakuAjax_update.asp)", apstrLogName, apblnConst_DebugMode)
     If xResultCode <> SQL_SUCCESS Then
         Call csInsLog_Param(1,xSql,xParameterList,0)
+        Call csInsErrLog(2, "請求システムマスタ連携_異常終了。[PM_請求システム連携_請求書契約]の再実行が必要です。【SQL】："& xSql)
         apintResultCode = G_CON_RESULT_CODE_NG
         Set xParameterList = Nothing
         Exit Function
