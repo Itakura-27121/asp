@@ -805,6 +805,7 @@ Function afInsertToSeikyuDB_1(ByVal vUserKbn)
 '*  XV—š—ğ    : Rev 23.2.15  V2A9-458 ¿‹ƒVƒXƒeƒ€ID”­sE•R•t‚¯‹@”\‚ÌŠJ”­is-1203j by ‹g‘º
 '************************************************************************
 Dim xSql
+Dim xMessage
 
     afInsertToSeikyuDB_1 = False
 
@@ -815,7 +816,9 @@ On Error Resume Next
     objConn.execute xSql
     If err <> 0 Then
         'ƒGƒ‰[
-        Call csOutputLogTxt(err.number, "afInsertToSeikyuDB_1(kakuninkekka.asp):" & err.Description & "ySQLz" & xSql, "Error","MNT")
+        xMessage = err.Description
+        Call csInsErrLog(2, xMessage & "ySQLz" & xSql)
+        Call csOutputLogTxt(err.number, "afInsertToSeikyuDB_1(kakuninkekka.asp):" & xMessage & "ySQLz" & xSql, "Error","MNT")
         Exit Function
     End If
 
@@ -832,6 +835,7 @@ Function afInsertToSeikyuDB_2(ByVal vUserKbn)
 '*  XV—š—ğ    : Rev 23.2.15  V2A9-458 ¿‹ƒVƒXƒeƒ€ID”­sE•R•t‚¯‹@”\‚ÌŠJ”­is-1203j by ‹g‘º
 '************************************************************************
 Dim xSql
+Dim xMessage
 
     afInsertToSeikyuDB_2 = False
 
@@ -842,7 +846,9 @@ On Error Resume Next
     objConn.execute xSql
     If err <> 0 Then
         'ƒGƒ‰[
-        Call csOutputLogTxt(err.number, "afInsertToSeikyuDB_2(kakuninkekka.asp):" & err.Description & "ySQLz" & xSql, "Error","MNT")
+        xMessage = err.Description
+        Call csInsErrLog(2, xMessage & "ySQLz" & xSql)
+        Call csOutputLogTxt(err.number, "afInsertToSeikyuDB_2(kakuninkekka.asp):" & xMessage & "ySQLz" & xSql, "Error","MNT")
         Exit Function
     End If
 
@@ -862,6 +868,7 @@ Dim xBumonCdCnt
 Dim xBumonCdTbl()
 Dim xSql
 Dim xIdx
+Dim xMessage
 
     afInsertToSeikyuDB_3Bumon = False
 
@@ -899,7 +906,9 @@ On Error Resume Next
             objConn.execute xSql
             If err <> 0 Then
                 'ƒGƒ‰[
-                Call csOutputLogTxt(err.number, "afInsertToSeikyuDB_3Bumon(kakuninkekka.asp):" & err.Description & "ySQLz" & xSql, "Error","MNT")
+                xMessage = err.Description
+                Call csInsErrLog(2, xMessage & "ySQLz" & xSql)
+                Call csOutputLogTxt(err.number, "afInsertToSeikyuDB_3Bumon(kakuninkekka.asp):" & xMessage & "ySQLz" & xSql, "Error","MNT")
                 Exit Function
             End If
         Next
@@ -921,6 +930,7 @@ Dim xShiiresakiCdCnt
 Dim xShiiresakiCdTbl()
 Dim xSql
 Dim xIdx
+Dim xMessage
 
     afInsertToSeikyuDB_Conract = False
 
@@ -961,7 +971,9 @@ On Error Resume Next
             objConn.execute xSql
             If err <> 0 Then
                 'ƒGƒ‰[
-                Call csOutputLogTxt(err.number, "afInsertToSeikyuDB_Conract(kakuninkekka.asp):" & err.Description & "ySQLz" & xSql, "Error","MNT")
+                xMessage = err.Description
+                Call csInsErrLog(2, xMessage & "ySQLz" & xSql)
+                Call csOutputLogTxt(err.number, "afInsertToSeikyuDB_Conract(kakuninkekka.asp):" & xMessage & "ySQLz" & xSql, "Error","MNT")
                 Exit Function
             End If
         Next
