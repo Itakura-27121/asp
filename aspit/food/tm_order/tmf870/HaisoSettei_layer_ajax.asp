@@ -68,7 +68,7 @@
 	Dim xParameterList
 	Dim xTemp()
 	Dim xIdx
-    Dim xCnt
+    Dim xSecIdx
     Dim xStrHaikaData
 
 	apListTblJyouiCnt = 0
@@ -1288,7 +1288,7 @@ End Function
 
 Function afCreateHaikaDataSQL()
 '************************************************************************
-'*	ŠÖ”–¼		: Function afCreateHaikaShimeTimeSQL()
+'*	ŠÖ”–¼		: Function afCreateHaikaDataSQL()
 '*	‹@”\ŠT—v	: ”z‰ºİ’èæ“¾SQL‚Ìì¬
 '*  ˆø”        : –³‚µ
 '*  –ß‚è’l      : True:³íAFalse:ˆÙí
@@ -1298,7 +1298,6 @@ Function afCreateHaikaDataSQL()
 	Dim xSql
 	Dim xParameterList
     Dim xIdx
-    Dim xCnt
 
 	afCreateHaikaDataSQL = False
 
@@ -1497,7 +1496,6 @@ Function afCreateHaikaDataSQL()
     xSql = xSql & " WHERE "
     xSql = xSql & "     [M_Šé‹Æd“üæ].[Šé‹ÆCD] = ? "
     Call xParameterList.AddNumeric(xlngKigyoCD, 8, 0)		        'Šé‹ÆCD:Numeric(8, 0)
-    xSql = xSql & "     AND [M_“X•Ü].[“X•ÜCD] <> 0 "
     xSql = xSql & "     AND [M_Šé‹Æd“üæ].[d“üæCD] = ? "
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'd“üæCD:Numeric(8, 0)
 
@@ -2301,14 +2299,17 @@ Sub asCreateHtml_HaisoSettei_layer()
     <!--”z‰º‚Ì“X•ÜE‰c‹ÆŠŠm”F—p-->
     <%If xintKubun <> P_CON_KBN_TENPO Then%>
         <%For xIdx = 0 to apListTbl_HaikaDataCnt - 1%>
-            <%For xCnt = 3 to 9 '”z‰º“X•Üor‰c‹ÆŠ‚Ì’÷ŠÔ %>
-                <input type="hidden" id="hidHaikaShimeTime_<%=xIdx + 1%>_<%=xCnt - 3 %>" value="<%=apListTbl_HaikaData(xCnt, xIdx) %>"/>
+            <% '”z‰º“X•Üor‰c‹ÆŠ‚Ì’÷ŠÔ (xSecIdx - 3 ‚Í1`7‚Æ‚È‚é)%>
+            <%For xSecIdx = P_CON_HAIKA_DATA_SHIMETIME_1 to P_CON_HAIKA_DATA_SHIMETIME_7 %>
+                <input type="hidden" id="hidHaikaShimeTime_<%=xIdx + 1%>_<%=xSecIdx - 3 %>" value="<%=apListTbl_HaikaData(xSecIdx, xIdx) %>"/>
             <%Next %>
-            <%For xCnt = 10 to 16 '”z‰º“X•Üor‰c‹ÆŠ‚Ì”[•i“ú %>
-                <input type="hidden" id="hidHaikaLeadTime_<%=xIdx + 1%>_<%=xCnt - 10 %>" value="<%=apListTbl_HaikaData(xCnt, xIdx) %>"/>
+            <% '”z‰º“X•Üor‰c‹ÆŠ‚Ì”[•i“ú (xSecIdx - 10 ‚Í1`7‚Æ‚È‚é)%>
+            <%For xSecIdx = P_CON_HAIKA_DATA_LEADTIME_1 to P_CON_HAIKA_DATA_LEADTIME_7 %>
+                <input type="hidden" id="hidHaikaLeadTime_<%=xIdx + 1%>_<%=xSecIdx - 10 %>" value="<%=apListTbl_HaikaData(xSecIdx, xIdx) %>"/>
             <%Next %>
 
             <%If xintKubun = P_CON_KBN_EIGYOSHO Then%>
+                <%'‰c‹ÆŠŒÂ•Êİ’èíœ‚É‚»‚Ì‰c‹ÆŠ‚Ì”z‰º‚Ì“X•Ü‚Å‚ ‚é‚©‚ğ”»’f‚·‚é‚½‚ß‚Ìƒtƒ‰ƒO %>
                 <input type="hidden" id="hidHaikaTenpoExistFlg_<%=xIdx + 1%>" value="<%=apListTbl_HaikaData(P_CON_HAIKA_HAISO_FLG, xIdx) %>"/>
             <%End If %>
 

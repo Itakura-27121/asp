@@ -138,9 +138,14 @@ Const P_CON_PICKING_SETTEI_NONE         = 0     'ピッキング設定無し
 Const P_CON_PICKING_SETTEI_EXIST        = 1     'ピッキング設定有り
 Const P_CON_PICKING_DATA_NONE           = 2     '対象データ無し（チェックは行わない）
 
+'配下店舗or営業所の締時間・納品日取得SQLのインデックス
+Const P_CON_HAIKA_DATA_SHIMETIME_1      = 3     '-- 締時間1
+Const P_CON_HAIKA_DATA_SHIMETIME_7      = 9     '-- 締時間7
+Const P_CON_HAIKA_DATA_LEADTIME_1       = 10    '-- 納品日1
+Const P_CON_HAIKA_DATA_LEADTIME_7       = 16    '-- 納品日7
+
 '営業所レイヤー選択時の配下店舗存在フラグ
-Const P_CON_HAIKA_HAISO_FLG             = 17    '配送検索時に店舗の上位営業所存在チェック
-Const P_CON_HAIKA_SHIMETIME_FLG         = 18    '締時間検索時に店舗の上位営業所存在チェック
+Const P_CON_HAIKA_TENPO_FLG             = 17    '営業所設定レイヤー使用時に店舗の上位営業所存在チェック
 
 '【列INDEX】
 '-- 明細結果一覧データ
