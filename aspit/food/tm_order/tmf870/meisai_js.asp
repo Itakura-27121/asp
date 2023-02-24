@@ -1619,7 +1619,7 @@ function afShimejikanInputCheck(){
 %>
 function afHaisoDeleteConfirm(){
 
-    if (afCheckShimeTimeConfirm(1,2,"#hidJyouiLeadTime_","#hidShimejikan_","") && afCheckShimeTimeConfirm(1,2,"#hidJyouiLeadTime_", "#hidHaikaShimejikan_","")) {
+    if (afCheckShimeTimeConfirm(1,2,"#hidJyouiLeadTime_","#hidShimejikan_","") && ($("#hidLayerKbn").val() === "2" && afCheckKobetsuDeleteEigyosho(1,"#hidJyouiLeadTime_","#hidHaikaShimeTime_"))) {
 
         if ($("#hidTuikaHaisoKbn").val() == "<%=P_CON_TUIKA_HAISO %>" && $("#hidKubun").val() == "<%=P_CON_KBN_KIGYO %>" ){
             //追加配送 AND 企業設定 の場合
@@ -1677,7 +1677,7 @@ function afHaisoDeleteConfirm(){
 %>
 function afShimejikanDeleteConfirm(){
 
-    if (afCheckShimeTimeConfirm(2,2,"#hidNohinbiCheck_","#hidJyouiShimejikan_","")) {
+    if (afCheckShimeTimeConfirm(2,2,"#hidNohinbiCheck_","#hidJyouiShimejikan_","") && ($("#hidLayerKbn").val() === "2" && afCheckKobetsuDeleteEigyosho(2,"#hidJyouiShimejikan_","#hidHaikaLeadTime_"))) {
 
         if ($("#hidSTuikaHaisoKbn").val() == "<%=P_CON_TUIKA_HAISO %>" && $("#hidSKubun").val() == <%=P_CON_KBN_KIGYO %>){
             //追加配送 And 企業の場合
@@ -2039,7 +2039,7 @@ function afCheckShimeTimeConfirm(vHaisoKbn,vButtonKbn,vLeadTime,vShimeTime,vFocu
     }   
     
     if (xCount > 0) {
-        alert(xYoubiText +  "の締時間が日付を跨いでいるため、受注日が納品日の翌日となります。設定を見直してください。");
+        alert(xYoubiText + "の締時間が日付を跨いでいるため、受注日が納品日の翌日となります。設定を見直してください。");
         if (vButtonKbn === 1) {
             $(vFocusID + xFocusNum).focus();
         }
@@ -2090,7 +2090,6 @@ function afCheckHaikaUpdate(vKensakuKbn, vLeadTime, vShimeTime) {
     }
 
     xErrorNumList.forEach(function(value, index) {
-        console.log(value);
         if (vKensakuKbn === 1) {
             if ($(vLeadTime + value).val() === "0" && xHaikaErrorFlg) {
                 if (xCount > 0) {
@@ -2127,6 +2126,76 @@ function afCheckHaikaUpdate(vKensakuKbn, vLeadTime, vShimeTime) {
     return true;
 }
 
+<%
+'************************************************************************
+'*	JS関数名    : afCheckKobetsuDeleteEigyosho
+'*	機能概要    : 営業所の個別設定削除時のアラートチェック
+'*	引数        : vHaisoKbn     : 1 = 配送設定 2 = 締時間設定
+'*              : vLeadTime     : リードタイム(納品日)のidのプレフィックス
+'*              : vShimeTime    : 締時間のidのプレフィックス
+'*	備考        : リードタイム「当日」かつ 締時間「24:00～28:00」となる場合のチェック
+'*  更新履歴    : Rev 22.9.29 新規作成 by 村山
+'************************************************************************
+%>
+function afCheckKobetsuDeleteEigyosho(vHaisoKbn,vJyouiID,vHaikaID) {
+
+    var xYoubiList = ['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'];
+    var xYoubiNumList = [];
+    var xYoubiText = "";
+    var xCount = 0;
+    var xIdx = 0;
+    var xFocusNum = -1;
+    var xShimejikanList = [];
+    xShimejikanList.push('24:00 (00:00)','24:30 (00:30)','25:00 (01:00)','25:30 (01:30)','26:00 (02:00)','26:30 (02:30)','27:00 (03:00)','27:30 (03:30)','28:00 (04:00)'
+                        ,'00:00','00:30','01:00','01:30','02:00','02:30','03:00','03:30','04:00');
+    var xErrorNumList = [];
+    var xRecordAmount = $("#hidHaikaTblCount").val(); //レコード数
+
+    if (vHaisoKbn === 1) {
+        for (xIdx = 1; xIdx <= xRecordAmount; xIdx++) {
+            if ($("#hidHaikaTenpoExistFlg_" + xIdx).val() === "1") {
+                xErrorNumList.push(xIdx);
+            }
+        }
+    }
+
+    xErrorNumList.forEach(function(value, index) {
+        if (vHaisoKbn === 1) {
+            for (xIdx = 0; xIdx < 7; xIdx++) {
+                if (xShimejikanList.indexOf($("#hidHaikaShimeTime_" + value + "_" + xIdx).val()) > -1 && $("#hidJyouiLeadTime_" + xIdx).val() === "0") {
+                    xYoubiNumList.push(xIdx);
+                }
+            }
+        } else {
+            for (xIdx = 0; xIdx < 7; xIdx++) {
+                if (xShimejikanList.indexOf($("#hidJyouiShimejikan_" + xIdx).val()) > -1 && $("#hidHaikaLeadTime_" + value + "_" + xIdx).val() === "0") {
+                    xYoubiNumList.push(xIdx);
+                }
+            }
+        }
+    });
+
+    //該当曜日の番号配列の重複数字を削除
+    xYoubiNumList = xYoubiNumList.filter(function (x, i, self) {
+        return self.indexOf(x) === i;
+    });
+
+    //アラート表示曜日のテキスト化
+    xYoubiNumList.forEach(function(value, index) {
+        if (xCount > 0) {
+            xYoubiText += "、";
+        } 
+        xYoubiText += xYoubiList[value];
+        xCount ++;
+    });
+    
+    if (xCount > 0) {
+        alert(xYoubiText + "の締時間が日付を跨いでいるため、受注日が納品日の翌日となります。設定を見直してください。");
+        return false;
+    }
+
+    return true;
+}
 
 
 

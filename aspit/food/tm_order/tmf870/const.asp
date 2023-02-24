@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 13.9.30 新規作成 by 内田
 '*              : Rev 14.5.19 追加配送設定機能追加 by 内田
 '*              : Rev 14.9.29 追加配送設定機能を追加(文言修正等) by 森川
+'*              : Rev 22.9.29 No.339 配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
 
 '【移行判定制御フラグ】
@@ -136,6 +137,10 @@ Const P_CON_MODIFY_FLG_DELETE           = 1     '個別設定削除処理
 Const P_CON_PICKING_SETTEI_NONE         = 0     'ピッキング設定無し
 Const P_CON_PICKING_SETTEI_EXIST        = 1     'ピッキング設定有り
 Const P_CON_PICKING_DATA_NONE           = 2     '対象データ無し（チェックは行わない）
+
+'営業所レイヤー選択時の配下店舗存在フラグ
+Const P_CON_HAIKA_HAISO_FLG             = 17    '配送検索時に店舗の上位営業所存在チェック
+Const P_CON_HAIKA_SHIMETIME_FLG         = 18    '締時間検索時に店舗の上位営業所存在チェック
 
 '【列INDEX】
 '-- 明細結果一覧データ

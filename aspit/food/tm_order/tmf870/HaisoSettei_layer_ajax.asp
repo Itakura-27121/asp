@@ -1306,9 +1306,9 @@ Function afCreateHaikaDataSQL()
 
     xSql = ""
     xSql = xSql & " SELECT "
-    xSql = xSql & "     [M_仕入先営業所設定].[企業CD] "
-    xSql = xSql & "     , [M_仕入先営業所設定].[仕入先CD] "
-    xSql = xSql & "     , [M_仕入先営業所設定].[店舗CD] "
+    xSql = xSql & "     [M_企業仕入先].[企業CD] "
+    xSql = xSql & "     , [M_企業仕入先].[仕入先CD] "
+    xSql = xSql & "     , [M_店舗].[店舗CD] "
     If xintKubun = P_CON_KBN_EIGYOSHO Then
         xSql = xSql & " , ISNULL(TMP_締時間_店舗.[締時間1], '99:99') "
         xSql = xSql & " , ISNULL(TMP_締時間_店舗.[締時間2], '99:99') "
@@ -1324,32 +1324,40 @@ Function afCreateHaikaDataSQL()
         xSql = xSql & " , ISNULL(TMP_納品日_店舗.[納品日5], 99) "
         xSql = xSql & " , ISNULL(TMP_納品日_店舗.[納品日6], 99) "
         xSql = xSql & " , ISNULL(TMP_納品日_店舗.[納品日7], 99) "
+        xSql = xSql & " , CASE WHEN [TMP_締時間_店舗].[営業所CD] IS NOT NULL "
+        xSql = xSql & "   THEN 1 "
+        xSql = xSql & "   ELSE 0 "
+        xSql = xSql & "   END AS 営業所配下店舗存在ﾌﾗｸﾞ_配送検索時 "
     End If
     If xintKubun = P_CON_KBN_KIGYO Then
         For xIdx = 1 to 7
             xSql = xSql & " , ISNULL( "
-            xSql = xSql & "     CASE WHEN TMP_締時間_営業所.[締時間" & xIdx & "] IS NOT NULL "
-            xSql = xSql & "     THEN TMP_締時間_営業所.[締時間" & xIdx & "] "
-            xSql = xSql & "     ELSE TMP_締時間_店舗.[締時間" & xIdx & "] "
+            xSql = xSql & "     CASE WHEN TMP_締時間_店舗.[営業所CD] IS NULL "
+            xSql = xSql & "     THEN TMP_締時間_店舗.[締時間" & xIdx & "] "
+            xSql = xSql & "     ELSE TMP_締時間_営業所.[締時間" & xIdx & "] "
             xSql = xSql & "     END , '99:99')"
             xSql = xSql & " AS [締時間" & xIdx & "] "
         Next
         For xIdx = 1 to 7
             xSql = xSql & " , ISNULL( "
-            xSql = xSql & "     CASE WHEN TMP_納品日_営業所.[納品日" & xIdx & "] IS NOT NULL "
-            xSql = xSql & "     THEN TMP_納品日_営業所.[納品日" & xIdx & "] "
-            xSql = xSql & "     ELSE TMP_納品日_店舗.[納品日" & xIdx & "] "
+            xSql = xSql & "     CASE WHEN TMP_納品日_店舗.[営業所CD] IS NULL "
+            xSql = xSql & "     THEN TMP_納品日_店舗.[納品日" & xIdx & "] "
+            xSql = xSql & "     ELSE TMP_納品日_営業所.[納品日" & xIdx & "] "
             xSql = xSql & "     END , '99')"
             xSql = xSql & " AS [納品日" & xIdx & "] "
         Next
     End If
     xSql = xSql & " FROM "
-    xSql = xSql & "     [M_仕入先営業所設定] WITH (NOLOCK) "
+    xSql = xSql & "     [M_企業仕入先] WITH (NOLOCK) "
+    xSql = xSql & "     INNER JOIN [M_店舗] WITH (NOLOCK) "
+    xSql = xSql & "         ON [M_企業仕入先].[企業CD] = [M_店舗].[企業CD] "
+
     '配下の店舗の締時間設定
     xSql = xSql & "     LEFT JOIN ( "
     xSql = xSql & "         SELECT "
     xSql = xSql & "             [M_発注締時間].[企業CD] "
     xSql = xSql & "             , [M_発注締時間].[仕入先CD] "
+    xSql = xSql & "             , [M_仕入先営業所設定].[営業所CD] "
     xSql = xSql & "             , [M_発注締時間].[店舗CD] "
     xSql = xSql & "             , MAX(CASE WHEN [発注曜日] = 1 THEN 発注締時間 END) AS [締時間1] "
     xSql = xSql & "             , MAX(CASE WHEN [発注曜日] = 2 THEN 発注締時間 END) AS [締時間2] "
@@ -1360,6 +1368,10 @@ Function afCreateHaikaDataSQL()
     xSql = xSql & "             , MAX(CASE WHEN [発注曜日] = 7 THEN 発注締時間 END) AS [締時間7] "
     xSql = xSql & "         FROM "
     xSql = xSql & "             [M_発注締時間" & xstrTuikaTblName & "] AS [M_発注締時間] WITH (NOLOCK) "
+    xSql = xSql & "             LEFT JOIN [M_仕入先営業所設定] WITH (NOLOCK) "
+    xSql = xSql & "                 ON [M_仕入先営業所設定].[企業CD] = [M_発注締時間].[企業CD] "
+    xSql = xSql & "                 AND [M_仕入先営業所設定].[仕入先CD] = [M_発注締時間].[仕入先CD] "
+    xSql = xSql & "                 AND [M_仕入先営業所設定].[店舗CD] = [M_発注締時間].[店舗CD] "
     xSql = xSql & "         WHERE "
     xSql = xSql & "             [M_発注締時間].[企業CD] = ? "
     Call xParameterList.AddNumeric(xlngKigyoCD, 8, 0)		        '企業CD:Numeric(8, 0)
@@ -1374,18 +1386,19 @@ Function afCreateHaikaDataSQL()
     xSql = xSql & "         GROUP BY "
     xSql = xSql & "             [M_発注締時間].[企業CD] "
     xSql = xSql & "             , [M_発注締時間].[仕入先CD] "
+    xSql = xSql & "             , [M_仕入先営業所設定].[営業所CD] "
     xSql = xSql & "             , [M_発注締時間].[店舗CD] "
     xSql = xSql & "     ) TMP_締時間_店舗 "
-    xSql = xSql & "         ON [TMP_締時間_店舗].[企業CD] = [M_仕入先営業所設定].[企業CD] "
-    xSql = xSql & "         AND [TMP_締時間_店舗].[仕入先CD] = [M_仕入先営業所設定].[仕入先CD] "
-    xSql = xSql & "         AND [TMP_締時間_店舗].[店舗CD] = [M_仕入先営業所設定].[店舗CD] "
+    xSql = xSql & "         ON [TMP_締時間_店舗].[企業CD] = [M_企業仕入先].[企業CD] "
+    xSql = xSql & "         AND [TMP_締時間_店舗].[仕入先CD] = [M_企業仕入先].[仕入先CD] "
+    xSql = xSql & "         AND [TMP_締時間_店舗].[店舗CD] = [M_店舗].[店舗CD] "
 
     '配下の店舗の納品日設定
     xSql = xSql & "     LEFT JOIN ( "
     xSql = xSql & "         SELECT "
     xSql = xSql & "             [M_配送基本2014].[企業CD] "
     xSql = xSql & "             , [M_配送基本2014].[仕入先CD] "
-    xSql = xSql & "             , [M_配送基本2014].[営業所CD] "
+    xSql = xSql & "             , [M_仕入先営業所設定].[営業所CD] "
     xSql = xSql & "             , [M_配送基本2014].[店舗CD] "
     xSql = xSql & "             , [M_配送基本2014].[配送ﾊﾟﾀｰﾝCD] "
     xSql = xSql & "             , [M_配送基本2014].[納品日1] AS 納品日1 "
@@ -1397,6 +1410,10 @@ Function afCreateHaikaDataSQL()
     xSql = xSql & "             , [M_配送基本2014].[納品日7] AS 納品日7 "
     xSql = xSql & "         FROM "
     xSql = xSql & "             [M_配送基本2014" & xstrTuikaTblName & "] AS [M_配送基本2014] WITH (NOLOCK) "
+    xSql = xSql & "             LEFT JOIN [M_仕入先営業所設定] WITH (NOLOCK) "
+    xSql = xSql & "                 ON [M_仕入先営業所設定].[企業CD] = [M_配送基本2014].[企業CD] "
+    xSql = xSql & "                 AND [M_仕入先営業所設定].[仕入先CD] = [M_配送基本2014].[仕入先CD] "
+    xSql = xSql & "                 AND [M_仕入先営業所設定].[店舗CD] = [M_配送基本2014].[店舗CD] "
     xSql = xSql & "         WHERE "
     xSql = xSql & "             [M_配送基本2014].[企業CD] = ? "
     Call xParameterList.AddNumeric(xlngKigyoCD, 8, 0)		        '企業CD:Numeric(8, 0)
@@ -1407,9 +1424,9 @@ Function afCreateHaikaDataSQL()
     xSql = xSql & "             AND [M_配送基本2014].[配送ﾊﾟﾀｰﾝCD] = ? "
     Call xParameterList.AddNumeric(xintHaisoCD, 4, 0)		        '配送パターンCD:Numeric(4, 0)
     xSql = xSql & "     ) TMP_納品日_店舗 "
-    xSql = xSql & "         ON [TMP_納品日_店舗].[企業CD] = [M_仕入先営業所設定].[企業CD] "
-    xSql = xSql & "         AND [TMP_納品日_店舗].[仕入先CD] = [M_仕入先営業所設定].[仕入先CD] "
-    xSql = xSql & "         AND [TMP_納品日_店舗].[店舗CD] = [M_仕入先営業所設定].[店舗CD] "
+    xSql = xSql & "         ON [TMP_納品日_店舗].[企業CD] = [M_企業仕入先].[企業CD] "
+    xSql = xSql & "         AND [TMP_納品日_店舗].[仕入先CD] = [M_企業仕入先].[仕入先CD] "
+    xSql = xSql & "         AND [TMP_納品日_店舗].[店舗CD] = [M_店舗].[店舗CD] "
 
 
     If xintKubun = P_CON_KBN_KIGYO Then
@@ -1444,8 +1461,8 @@ Function afCreateHaikaDataSQL()
         xSql = xSql & "             , [M_発注締時間].[仕入先CD] "
         xSql = xSql & "             , [M_発注締時間].[店舗CD] "
         xSql = xSql & "     ) TMP_締時間_営業所 "
-        xSql = xSql & "         ON [TMP_締時間_営業所].[企業CD] = [M_仕入先営業所設定].[企業CD] "
-        xSql = xSql & "         AND [TMP_締時間_営業所].[仕入先CD] = [M_仕入先営業所設定].[仕入先CD] "
+        xSql = xSql & "         ON [TMP_締時間_営業所].[企業CD] = [M_企業仕入先].[企業CD] "
+        xSql = xSql & "         AND [TMP_締時間_営業所].[仕入先CD] = [M_企業仕入先].[仕入先CD] "
         '配下の営業所の納品日設定
         xSql = xSql & "     LEFT JOIN ( "
         xSql = xSql & "         SELECT "
@@ -1473,15 +1490,15 @@ Function afCreateHaikaDataSQL()
         xSql = xSql & "             AND [M_配送基本2014].[配送ﾊﾟﾀｰﾝCD] = ? "
         Call xParameterList.AddNumeric(xintHaisoCD, 4, 0)		        '配送パターンCD:Numeric(4, 0)
         xSql = xSql & "     ) TMP_納品日_営業所 "
-        xSql = xSql & "         ON [TMP_納品日_営業所].[企業CD] = [M_仕入先営業所設定].[企業CD] "
-        xSql = xSql & "         AND [TMP_納品日_営業所].[仕入先CD] = [M_仕入先営業所設定].[仕入先CD] "     
+        xSql = xSql & "         ON [TMP_納品日_営業所].[企業CD] = [M_企業仕入先].[企業CD] "
+        xSql = xSql & "         AND [TMP_納品日_営業所].[仕入先CD] = [M_企業仕入先].[仕入先CD] "     
     End If
 
     xSql = xSql & " WHERE "
-    xSql = xSql & "     [M_仕入先営業所設定].[企業CD] = ? "
+    xSql = xSql & "     [M_企業仕入先].[企業CD] = ? "
     Call xParameterList.AddNumeric(xlngKigyoCD, 8, 0)		        '企業CD:Numeric(8, 0)
-    xSql = xSql & "     AND [M_仕入先営業所設定].[店舗CD] <> 0 "
-    xSql = xSql & "     AND [M_仕入先営業所設定].[仕入先CD] = ? "
+    xSql = xSql & "     AND [M_店舗].[店舗CD] <> 0 "
+    xSql = xSql & "     AND [M_企業仕入先].[仕入先CD] = ? "
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
 
     Select Case cfMkArraySearchData_Param(xSql, xParameterList, apListTbl_HaikaDataCnt, apListTbl_HaikaData, "afCreateHaikaDataSQL(HaisoSettei_layer_ajax.asp)", apstrLogName, apblnConst_DebugMode)
@@ -2290,6 +2307,11 @@ Sub asCreateHtml_HaisoSettei_layer()
             <%For xCnt = 10 to 16 '配下店舗or営業所の納品日 %>
                 <input type="hidden" id="hidHaikaLeadTime_<%=xIdx + 1%>_<%=xCnt - 10 %>" value="<%=apListTbl_HaikaData(xCnt, xIdx) %>"/>
             <%Next %>
+
+            <%If xintKubun = P_CON_KBN_EIGYOSHO Then%>
+                <input type="hidden" id="hidHaikaTenpoExistFlg_<%=xIdx + 1%>" value="<%=apListTbl_HaikaData(P_CON_HAIKA_HAISO_FLG, xIdx) %>"/>
+            <%End If %>
+
         <%Next%>
     <input type="hidden" id="hidHaikaTblCount" value="<%=apListTbl_HaikaDataCnt %>" />
     <%End If %>
