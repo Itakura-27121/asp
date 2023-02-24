@@ -91,7 +91,7 @@ Dim xIdx
     <td class="cell_left" nowrap>
     	<input type="image" src="<%= G_CON_IMG_BTN_SUB_RETURN%>" alt="–ß‚é" class="img_button">
     </td>
-    <td nowrap>
+    <td style="white-space: nowrap;">
         (1‚Â‘O‚ÌðŒ“ü—Í‰æ–Ê‚É–ß‚é)
     </td>
 	<td class="cell_right">
