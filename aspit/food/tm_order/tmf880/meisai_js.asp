@@ -2525,34 +2525,32 @@ function asCheckExistOverShimeTime(){
 
     //「24:00～28:00」の締時間照らし合わせ用
     var xStrShimejikanList = [];  
-    xStrShimejikanList = ['24:00（00:00）','24:30（00:30）','25:00（00:00）','25:30（01:30）', '26:00（02:00）',
+    xStrShimejikanList = ['24:00（00:00）','24:30（00:30）','25:00（01:00）','25:30（01:30）', '26:00（02:00）',
         '26:30（02:30）','27:00（03:00）','27:30（03:30）','28:00（04:00）'];
 
     //店舗名を取得
-    $("#idSettingTable .tenpoName").each(function(i, o){
-        xTenpoName.push($(o).text().trim());
+    $("#idSettingTable .tenpoName").each(function(i, object){
+        xTenpoName.push($(object).text().trim());
     });
 
     //受注日を取得
-    $("#idSettingTable .tenpo_Juchubi").each(function(i, o){
-        xTenpoJuchubi.push($(o).text());
-        console.log($(o).text());
+    $("#idSettingTable .tenpo_Juchubi").each(function(i, object){
+        xTenpoJuchubi.push($(object).text());
     });
 
     //締時間を取得
-    $("#idSettingTable .tenpo_ShimeTime").each(function(i, o){
+    $("#idSettingTable .tenpo_ShimeTime").each(function(i, object){
         //【配送設定】締時間が空白 かつ 基本の締時間が24時以降の場合は1を入れておく
-        if ($(o).text() === "" && $(o).hasClass("shimeTime_Over") === true) {
+        if ($(object).text() === "" && $(object).hasClass("shimeTime_Over") && asCheckExistsClass(object)) {
             xHaisoTenpoShimeTime.push("1");
         } else {
-            xHaisoTenpoShimeTime.push($(o).text());
+            xHaisoTenpoShimeTime.push($(object).text());
         }
-
         //【締時間設定】 締時間が24時以降 かつ リードタイムが当日の場合は2を入れておく
-        if (xStrShimejikanList.indexOf($(o).text()) && $(o).hasClass("shime_TouJitsu") === true) {
+        if (xStrShimejikanList.indexOf($(object).text()) > -1 && $(object).hasClass("shime_TouJitsu") && asCheckExistsClass(object)) {
             xShimeTenpoShimeTime.push("2");
         } else {
-            xShimeTenpoShimeTime.push($(o).text());
+            xShimeTenpoShimeTime.push($(object).text());
         }
     });
 
@@ -2594,6 +2592,22 @@ function asCheckExistOverShimeTime(){
     }
     return xStrAlert;
 
+}
+
+<%
+'************************************************************************
+'*	JS関数名    : asCheckExistsClass
+'*	機能概要    : オブジェクトがいずれかのクラスを持つかのチェック
+'*	引数        : vObject
+'*	備考        : 無し
+'*  更新履歴    : Rev 22.12.19 新規作成 by 村山
+'************************************************************************
+%>
+function asCheckExistsClass(vObject) {
+    if ($(vObject).hasClass("cell_field_ZEN") || $(vObject).hasClass("cell_field_KI") || $(vObject).hasClass("cell_field_EI") || $(vObject).hasClass("cell_field_TE")) {
+        return true;
+    }
+    return false;
 }
 
 
