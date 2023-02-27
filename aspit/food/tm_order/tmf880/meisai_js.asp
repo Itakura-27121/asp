@@ -119,8 +119,8 @@ $(function(){
 
                 //22.12.19 add
 		        //当日かつ締時間が24:00～28:00の場合はアラートを表示して戻る
-		        if (asCheckExistOverShimeTime() !== "") {
-		            alert(asCheckExistOverShimeTime());
+		        if (afCheckExistOverShimeTime() !== "") {
+		            alert(afCheckExistOverShimeTime());
 		            break;
 		        }
 		    
@@ -2491,7 +2491,7 @@ function asCheckUpdate(xIdArray, flag){
 
 <%
 '************************************************************************
-'*	JS関数名    : asCheckExistOverShimeTime
+'*	JS関数名    : afCheckExistOverShimeTime
 '*	機能概要    : 当日かつ締時間が24:00～28:00であった場合はアラート用文章を返却
 '*	引数        : 無し
 '*　戻り値      : xStrAlert
@@ -2499,7 +2499,7 @@ function asCheckUpdate(xIdArray, flag){
 '*  更新履歴    : Rev 22.12.19 新規作成 by 村山
 '************************************************************************
 %>
-function asCheckExistOverShimeTime(){
+function afCheckExistOverShimeTime(){
 
     var xIsAlert = false; //アラート表示フラグ
     var xStrAlert = ""; //返却用
@@ -2541,13 +2541,13 @@ function asCheckExistOverShimeTime(){
     //締時間を取得
     $("#idSettingTable .tenpo_ShimeTime").each(function(i, object){
         //【配送設定】締時間が空白 かつ 基本の締時間が24時以降の場合は1を入れておく
-        if ($(object).text() === "" && $(object).hasClass("shimeTime_Over") && asCheckSelectedShimeTime(object)) {
+        if ($(object).text() === "" && $(object).hasClass("shimeTime_Over") && afCheckSelectedShimeTime(object)) {
             xHaisoTenpoShimeTime.push("1");
         } else {
             xHaisoTenpoShimeTime.push($(object).text());
         }
         //【締時間設定】 締時間が24時以降 かつ リードタイムが当日の場合は2を入れておく
-        if (xStrShimejikanList.indexOf($(object).text()) > -1 && $(object).hasClass("shime_TouJitsu") && asCheckSelectedShimeTime(object)) {
+        if (xStrShimejikanList.indexOf($(object).text()) > -1 && $(object).hasClass("shime_TouJitsu") && afCheckSelectedShimeTime(object)) {
             xShimeTenpoShimeTime.push("2");
         } else {
             xShimeTenpoShimeTime.push($(object).text());
@@ -2596,14 +2596,14 @@ function asCheckExistOverShimeTime(){
 
 <%
 '************************************************************************
-'*	JS関数名    : asCheckSelectedShimeTime
+'*	JS関数名    : afCheckSelectedShimeTime
 '*	機能概要    : 明細上で締時間が選択済みのものであるかをチェックする
 '*	引数        : vObject : 明細上で締時間の列のオブジェクト
 '*	備考        : いずれかのクラスが付与されている状態であれば締時間が選択済みとなっている
 '*  更新履歴    : Rev 22.12.19 新規作成 by 村山
 '************************************************************************
 %>
-function asCheckSelectedShimeTime(vObject) {
+function afCheckSelectedShimeTime(vObject) {
     if ($(vObject).hasClass("cell_field_ZEN") || $(vObject).hasClass("cell_field_KI") || $(vObject).hasClass("cell_field_EI") || $(vObject).hasClass("cell_field_TE")) {
         return true;
     }
