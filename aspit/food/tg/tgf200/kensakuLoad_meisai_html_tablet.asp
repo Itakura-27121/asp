@@ -217,7 +217,7 @@ Sub asCreateHtml_MeisaiSearch_Result_tablet()
 %>
 <div class="clearfix" style="color: blue; margin: 5px 0px; width: 100%; font-size: 10pt">
     <span class="right forLinkText" style="margin-left: 50px;" onclick="cfShowDescription(this, 'TGF200_TanaKingakuTotal')">
-        ¡‰ñ’I‰µ‹àŠzF<span id="idTextKonTanaKingaku"><% awFormatKingaku(apcurKonTanaKingakuText) %></span>‰~
+        ¡‰ñ’I‰µ‹àŠzF<span id="idTextKonTanaKingaku"><% awFormatKingaku(apcurOutputKonTanaKingakuText) %></span>‰~
     </span>
     <span class="right forLinkText" style="margin-left: 50px;" onclick="cfShowDescription(this, 'TGF200_TanaKingakuTotal')">
         <% cwStr(cfIIf(apblnIsEndDate, "‘OŒ––’I‰µ‹àŠz", "‘O‰ñ’I‰µ‹àŠz")) %>F<span id="idTextZenTanaKingaku"><% awFormatKingaku(apcurOutputZenTanaKingakuText) %></span>‰~
@@ -572,8 +572,8 @@ Sub asCreateHtml_MeisaiSearch_TableField_tablet(ByRef rIdx)
     <td class="<% = xFieldClass %> cell_right">
         <% awFormatTanka(aparrRecordTbl(IDX_OUTPUT_TANA_TANKA, rIdx + xRow - 1)) %>
         <input type="hidden" id="curConvertRate_<% cwStr(xRowNumber) %>_<% cwStr(xRowNumber2) %>" value="<% cwStr(aparrRecordTbl(IDX_CONVERT_RATE, rIdx + xRow - 1)) %>" />
-        <input type="hidden" id="curTanaTanka_<% cwStr(xRowNumber) %>_<% cwStr(xRowNumber2) %>" value="<% cwStr(aparrRecordTbl(IDX_TANA_TANKA, rIdx + xRow - 1)) %>" />
-        <input type="hidden" id="curTanaKingaku_<% cwStr(xRowNumber) %>_<% cwStr(xRowNumber2) %>" value="<% cwStr(aparrRecordTbl(IDX_TANA_KINGAKU, rIdx + xRow - 1)) %>" />
+        <input type="hidden" id="curTanaTanka_<% cwStr(xRowNumber) %>_<% cwStr(xRowNumber2) %>" value="<% cwStr(aparrRecordTbl(IDX_OUTPUT_TANA_TANKA, rIdx + xRow - 1)) %>" />
+        <input type="hidden" id="curTanaKingaku_<% cwStr(xRowNumber) %>_<% cwStr(xRowNumber2) %>" value="<% cwStr(aparrRecordTbl(IDX_OUTPUT_TANA_KINGAKU, rIdx + xRow - 1)) %>" />
     </td>
     <% If xRow = 1 Then %>
     <td class="<% = xFieldClass %> cell_right" rowspan="<% cwStr(xRowSpan) %>">
