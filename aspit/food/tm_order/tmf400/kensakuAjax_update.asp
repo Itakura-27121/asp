@@ -158,10 +158,11 @@ Sub asAjaxMain()
     '--------------------------------------------------------
     'PM_請求システム連携_請求書契約プロシージャ実行
     '--------------------------------------------------------
-	If Not(afProcedureSeikyuKeiyaku()) Then      
-		Exit Sub
-	End If
-        
+    If not apblnExistMaster_KigyoShiiresaki Then
+	    If Not(afProcedureSeikyuKeiyaku()) Then      
+		    Exit Sub
+	    End If
+     End If  
 End Sub
 
 Function afPreTransLogic()
@@ -818,6 +819,7 @@ Function afInsertTable_KigyoShiiresaki()
     Set xParameterList = Nothing
 
     afInsertTable_KigyoShiiresaki = True
+
 End Function
 
 Function afInsertTable_CenterFee()
