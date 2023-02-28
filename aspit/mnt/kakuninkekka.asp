@@ -1125,6 +1125,12 @@ history.forward();
     </td></tr>
 	<%
     case CON_HONBU,CON_TENPO,CON_SEIKYU_ONLY	'–{•”A“X•ÜA¿‹‚Ì‚Ý—˜—p
+        Dim xTenpoCodeName
+        If CStr(agstrTenpoCD) > "" Then
+            xTenpoCodeName = "(" & agstrTenpoCD & ")&nbsp;" & agstrTenpoName
+        Else
+            xTenpoCodeName = "&nbsp;"
+        End If
     %>
     <tr><td>
 	<!-- “X•Ü–¼ -->
@@ -1132,7 +1138,7 @@ history.forward();
 		<tr>
         <td width="28%" align="right"><img Src="../image/midashi/tenpo.gif" WIDTH="73" HEIGHT="17"></td>
         <td width="2%"></td>
-	        <td width="70%">(<%=agstrTenpoCD%>)&nbsp;<%=agstrTenpoName%></td>
+	        <td width="70%"><%=xTenpoCodeName%></td>
         </tr>
     </table>
     </td></tr>

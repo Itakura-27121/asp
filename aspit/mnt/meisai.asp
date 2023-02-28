@@ -553,7 +553,7 @@ On Error Resume Next
 			
 		Case CON_SEIKYU_ONLY		'¿‹‚Ì‚Ý—˜—p
 		    '¿‹ŠK‘w1Žæ“¾
-			xSql = "SELECT [ŠK‘w1CD], 'i' + CONVERT(VARCHAR,[ŠK‘w1CD]) + 'j ' + [–¼Ì] FROM [M_¿‹ŠK‘w1] WITH(NOLOCK) ORDER BY 1"
+			xSql = "SELECT [ŠK‘w1CD], 'i' + CONVERT(VARCHAR,[ŠK‘w1CD]) + 'j ' + [–¼Ì] FROM [M_¿‹ŠK‘w1] WITH(NOLOCK) WHERE [—˜—pŽÒ‹æ•ª] = 7 ORDER BY 1"
 			agblnKigyoResultFlg = cfMkArraySearchData(xSql,agintKigyoCnt,agstrKigyoData,false)
 			Select Case agblnKigyoResultFlg
 			Case SQL_NG
@@ -562,7 +562,7 @@ On Error Resume Next
 				Exit Function		
 			End Select
 			'¿‹ŠK‘w2Žæ“¾
-			xSql = "SELECT [ŠK‘w1CD],[ŠK‘w2CD], 'i' + CONVERT(VARCHAR,[ŠK‘w2CD]) + 'j ' + [–¼Ì] FROM [M_¿‹ŠK‘w2] WITH(NOLOCK) ORDER BY 1, 2"
+			xSql = "SELECT [ŠK‘w1CD],[ŠK‘w2CD], 'i' + CONVERT(VARCHAR,[ŠK‘w2CD]) + 'j ' + [–¼Ì] FROM [M_¿‹ŠK‘w2] WITH(NOLOCK) WHERE [—˜—pŽÒ‹æ•ª] = 7 ORDER BY 1, 2"
 			agblnTenpoResultFlg = cfMkArraySearchData(xSql,agintTenpoCnt,agstrTenpoData,false)
 			Select Case agblnTenpoResultFlg
 			Case SQL_NG
@@ -2407,9 +2407,14 @@ function afChkNewData(apRiyoKbn,apMenuCnt)
 	}
 	if (apRiyoKbn==3 || apRiyoKbn==4 || apRiyoKbn==7) {		//–{•”A“X•ÜA¿‹‚Ì‚Ý—˜—p
 		if (frmNew.selTenpo.value=='NOSELECT') {
-			alert('“X•Ü‚ð‘I‘ð‚µ‚Ä‚­‚¾‚³‚¢B')
-			frmNew.selTenpo.focus()
-			return false;
+			if (apRiyoKbn==7) {		//¿‹‚Ì‚Ý—˜—p
+				document.frmNew.hidTenpoCD.value = 0;
+				document.frmNew.hidTenpoName.value = "";
+			} else {
+				alert('“X•Ü‚ð‘I‘ð‚µ‚Ä‚­‚¾‚³‚¢B')
+				frmNew.selTenpo.focus()
+				return false;
+			}
 		} else {
 			document.frmNew.hidTenpoCD.value = frmNew.selTenpo.value		
 			document.frmNew.hidTenpoName.value = frmNew.selTenpo.options[frmNew.selTenpo.selectedIndex].text
@@ -2712,7 +2717,7 @@ function afLoad(xTenpo,xRiyoCD)
 	if (xTenpo=='null') {
 		return false;
 	}
-	if (xRiyoCD=='1' || xRiyoCD>='5') {
+	if (xRiyoCD=='1' || xRiyoCD=='5' || xRiyoCD=='6') {
 		return false;
 	}
 	return true;
