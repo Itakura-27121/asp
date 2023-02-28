@@ -758,11 +758,14 @@ Dim xTemp
         If cfGetSearchData(xSql, xTemp, False) = SQL_DATA_NONE Then
             Select Case CStr(agstrRiyoCD)
             Case CON_SIIRE
-                'd“üæEd“üæ‰c‹ÆŠ‚ğ“o˜^
+                'd“üæEd“üæ‰c‹ÆŠEŠé‹Æd“üæ‚ğ“o˜^
                 If Not afInsertToSeikyuDB_1(CON_SIIRE) Then
                     Exit Function
                 End If
                 If Not afInsertToSeikyuDB_2(CON_SIIRE) Then
+                    Exit Function
+                End If
+                If Not afInsertToSeikyuDB_Conract(CON_SIIRE) Then
                     Exit Function
                 End If
             Case CON_HONBU,CON_TENPO
@@ -817,8 +820,8 @@ On Error Resume Next
     If err <> 0 Then
         'ƒGƒ‰[
         xMessage = err.Description
-        Call csInsErrLog(2, xMessage & "ySQLz" & xSql)
         Call csOutputLogTxt(err.number, "afInsertToSeikyuDB_1(kakuninkekka.asp):" & xMessage & "ySQLz" & xSql, "Error","MNT")
+        Call csInsErrLog(2, xMessage & "ySQLz" & xSql)
         Exit Function
     End If
 
@@ -834,22 +837,58 @@ Function afInsertToSeikyuDB_2(ByVal vUserKbn)
 '*  ”õl        : 
 '*  XV—š—ğ    : Rev 23.2.15  V2A9-458 ¿‹ƒVƒXƒeƒ€ID”­sE•R•t‚¯‹@”\‚ÌŠJ”­is-1203j by ‹g‘º
 '************************************************************************
+Dim xCodeCnt
+Dim xCodeTbl()
 Dim xSql
+Dim xIdx
 Dim xMessage
 
     afInsertToSeikyuDB_2 = False
 
+    '¿‹ŠK‘w2CDƒŠƒXƒgæ“¾
+    xSql = ""
+    Select Case vUserKbn
+    Case CON_SIIRE
+        xSql = xSql & "SELECT [‰c‹ÆŠCD] FROM [M_d“üæ‰c‹ÆŠ] WITH(NOLOCK)"
+        xSql = xSql & " WHERE [d“üæCD] = " & agstrKigyoCD
+        xSql = xSql & " AND NOT EXISTS "
+        xSql = xSql & "(SELECT * FROM [M_¿‹ŠK‘w2] WITH(NOLOCK)"
+        xSql = xSql & " WHERE [M_¿‹ŠK‘w2].[—˜—pÒ‹æ•ª] = " & vUserKbn
+        xSql = xSql & " AND [M_¿‹ŠK‘w2].[ŠK‘w1CD] = [M_d“üæ‰c‹ÆŠ].[d“üæCD]"
+        xSql = xSql & " AND [M_¿‹ŠK‘w2].[ŠK‘w2CD] = [M_d“üæ‰c‹ÆŠ].[‰c‹ÆŠCD]"
+        xSql = xSql & ")"
+    Case CON_HONBU
+        xSql = xSql & "SELECT [“X•ÜCD] FROM [M_“X•Ü] WITH(NOLOCK)"
+        xSql = xSql & " WHERE [Šé‹ÆCD] = " & agstrKigyoCD
+        xSql = xSql & " AND NOT EXISTS "
+        xSql = xSql & "(SELECT * FROM [M_¿‹ŠK‘w2] WITH(NOLOCK)"
+        xSql = xSql & " WHERE [M_¿‹ŠK‘w2].[—˜—pÒ‹æ•ª] = " & vUserKbn
+        xSql = xSql & " AND [M_¿‹ŠK‘w2].[ŠK‘w1CD] = [M_“X•Ü].[Šé‹ÆCD]"
+        xSql = xSql & " AND [M_¿‹ŠK‘w2].[ŠK‘w2CD] = [M_“X•Ü].[“X•ÜCD]"
+        xSql = xSql & ")"
+    End Select
+    Select Case cfMkArraySearchData(xSql, xCodeCnt, xCodeTbl, False)
+    Case SQL_NG
+        'ƒGƒ‰[
+        Call csOutputLogTxt(err.number, "afInsertToSeikyuDB_2(kakuninkekka.asp):" & err.Description & "ySQLz" & xSql, "Error","MNT")
+        Exit Function
+    End Select
+
 On Error Resume Next
 
-    'ƒvƒƒV[ƒWƒƒ‚ğÀsi[M_d“üæ‰c‹ÆŠ]/[M_“X•Ü]¨[M_¿‹ŠK‘w2]j
-    xSql = "EXEC [dbo].[PM_¿‹ƒVƒXƒeƒ€˜AŒg_¿‹ŠK‘w2] @numUserKbn=" & vUserKbn & ",@numKaisou1Cd=" & agstrKigyoCD & ",@numKaisou2Cd=" & agstrTenpoCD & ",@numInsertFlg=1"
-    objConn.execute xSql
-    If err <> 0 Then
-        'ƒGƒ‰[
-        xMessage = err.Description
-        Call csInsErrLog(2, xMessage & "ySQLz" & xSql)
-        Call csOutputLogTxt(err.number, "afInsertToSeikyuDB_2(kakuninkekka.asp):" & xMessage & "ySQLz" & xSql, "Error","MNT")
-        Exit Function
+    If xCodeCnt > 0 Then
+        For xIdx = 0 To (xCodeCnt - 1)
+            'ƒvƒƒV[ƒWƒƒ‚ğÀsi[M_d“üæ‰c‹ÆŠ]/[M_“X•Ü]¨[M_¿‹ŠK‘w2]j
+            xSql = "EXEC [dbo].[PM_¿‹ƒVƒXƒeƒ€˜AŒg_¿‹ŠK‘w2] @numUserKbn=" & vUserKbn & ",@numKaisou1Cd=" & agstrKigyoCD & ",@numKaisou2Cd=" & xCodeTbl(0,xIdx) & ",@numInsertFlg=1"
+            objConn.execute xSql
+            If err <> 0 Then
+                'ƒGƒ‰[
+                xMessage = err.Description
+                Call csOutputLogTxt(err.number, "afInsertToSeikyuDB_2(kakuninkekka.asp):" & xMessage & "ySQLz" & xSql, "Error","MNT")
+                Call csInsErrLog(2, xMessage & "ySQLz" & xSql)
+                Exit Function
+            End If
+        Next
     End If
 
     afInsertToSeikyuDB_2 = True
@@ -874,10 +913,8 @@ Dim xMessage
 
     '•”–åCDƒŠƒXƒgæ“¾
     xSql = ""
-    xSql = xSql & "SELECT [•”–åCD] FROM [M_•”–å] WITH(NOLOCK)"
+    xSql = xSql & "SELECT [“X•ÜCD],[•”–åCD] FROM [M_•”–å] WITH(NOLOCK)"
     xSql = xSql & " WHERE [Šé‹ÆCD] = " & agstrKigyoCD
-    xSql = xSql & " AND [“X•ÜCD] = " & agstrTenpoCD
-    xSql = xSql & " AND [I—¹“ú•t] > FORMAT(GETDATE(), 'yyyy/MM/dd')"
     xSql = xSql & " AND NOT EXISTS "
     xSql = xSql & "(SELECT * FROM [M_¿‹ŠK‘w3] WITH(NOLOCK)"
     xSql = xSql & " WHERE [M_¿‹ŠK‘w3].[—˜—pÒ‹æ•ª] = " & vUserKbn
@@ -900,15 +937,15 @@ On Error Resume Next
             xSql = "EXEC [dbo].[PM_¿‹ƒVƒXƒeƒ€˜AŒg_¿‹ŠK‘w3]"
             xSql = xSql & " @numUserKbn=" & vUserKbn
             xSql = xSql & ",@numKaisou1Cd=" & agstrKigyoCD
-            xSql = xSql & ",@numKaisou2Cd=" & agstrTenpoCD
-            xSql = xSql & ",@numKaisou3Cd=" & xBumonCdTbl(0,xIdx)
+            xSql = xSql & ",@numKaisou2Cd=" & xBumonCdTbl(0,xIdx)
+            xSql = xSql & ",@numKaisou3Cd=" & xBumonCdTbl(1,xIdx)
             xSql = xSql & ",@numInsertFlg=1"
             objConn.execute xSql
             If err <> 0 Then
                 'ƒGƒ‰[
                 xMessage = err.Description
-                Call csInsErrLog(2, xMessage & "ySQLz" & xSql)
                 Call csOutputLogTxt(err.number, "afInsertToSeikyuDB_3Bumon(kakuninkekka.asp):" & xMessage & "ySQLz" & xSql, "Error","MNT")
+                Call csInsErrLog(2, xMessage & "ySQLz" & xSql)
                 Exit Function
             End If
         Next
@@ -926,31 +963,42 @@ Function afInsertToSeikyuDB_Conract(ByVal vUserKbn)
 '*  ”õl        : 
 '*  XV—š—ğ    : Rev 23.2.15  V2A9-458 ¿‹ƒVƒXƒeƒ€ID”­sE•R•t‚¯‹@”\‚ÌŠJ”­is-1203j by ‹g‘º
 '************************************************************************
-Dim xShiiresakiCdCnt
-Dim xShiiresakiCdTbl()
+Dim xCodeCnt
+Dim xCodeTbl()
 Dim xSql
 Dim xIdx
 Dim xMessage
 
     afInsertToSeikyuDB_Conract = False
 
-    'd“üæCDƒŠƒXƒgæ“¾
+    'CDƒŠƒXƒgæ“¾
     xSql = ""
-    xSql = xSql & "SELECT [d“üæCD] FROM [M_Šé‹Æd“üæ] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [Šé‹ÆCD] = " & agstrKigyoCD
-    xSql = xSql & " AND EXISTS "
-    xSql = xSql & "(SELECT * FROM [M_¿‹ŠK‘w1] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [M_¿‹ŠK‘w1].[—˜—pÒ‹æ•ª] = 2"
-    xSql = xSql & " AND [M_¿‹ŠK‘w1].[ŠK‘w1CD] = [M_Šé‹Æd“üæ].[d“üæCD]"
-    xSql = xSql & ")"
+    Select Case vUserKbn
+    Case CON_SIIRE
+        xSql = xSql & "SELECT [Šé‹ÆCD] FROM [M_Šé‹Æd“üæ] WITH(NOLOCK)"
+        xSql = xSql & " WHERE [d“üæCD] = " & agstrKigyoCD
+        xSql = xSql & " AND EXISTS "
+        xSql = xSql & "(SELECT * FROM [M_¿‹ŠK‘w1] WITH(NOLOCK)"
+        xSql = xSql & " WHERE [M_¿‹ŠK‘w1].[—˜—pÒ‹æ•ª] = 3"
+        xSql = xSql & " AND [M_¿‹ŠK‘w1].[ŠK‘w1CD] = [M_Šé‹Æd“üæ].[Šé‹ÆCD]"
+        xSql = xSql & ")"
+    Case CON_HONBU
+        xSql = xSql & "SELECT [d“üæCD] FROM [M_Šé‹Æd“üæ] WITH(NOLOCK)"
+        xSql = xSql & " WHERE [Šé‹ÆCD] = " & agstrKigyoCD
+        xSql = xSql & " AND EXISTS "
+        xSql = xSql & "(SELECT * FROM [M_¿‹ŠK‘w1] WITH(NOLOCK)"
+        xSql = xSql & " WHERE [M_¿‹ŠK‘w1].[—˜—pÒ‹æ•ª] = 2"
+        xSql = xSql & " AND [M_¿‹ŠK‘w1].[ŠK‘w1CD] = [M_Šé‹Æd“üæ].[d“üæCD]"
+        xSql = xSql & ")"
+    End Select
     xSql = xSql & " AND NOT EXISTS "
     xSql = xSql & "(SELECT * FROM [M_¿‹‘Œ_–ñ] WITH(NOLOCK)"
     xSql = xSql & " WHERE [M_¿‹‘Œ_–ñ].[—˜—pÒ‹æ•ª] = 2"
     xSql = xSql & " AND [M_¿‹‘Œ_–ñ].[ŠK‘w1CD] = [M_Šé‹Æd“üæ].[d“üæCD]"
-    xSql = xSql & " AND [M_¿‹‘Œ_–ñ].[óææ—˜—pÒ‹æ•ª] = " & vUserKbn
+    xSql = xSql & " AND [M_¿‹‘Œ_–ñ].[óææ—˜—pÒ‹æ•ª] = 3"
     xSql = xSql & " AND [M_¿‹‘Œ_–ñ].[óææŠK‘w1CD] = [M_Šé‹Æd“üæ].[Šé‹ÆCD]"
     xSql = xSql & ")"
-    Select Case cfMkArraySearchData(xSql, xShiiresakiCdCnt, xShiiresakiCdTbl, False)
+    Select Case cfMkArraySearchData(xSql, xCodeCnt, xCodeTbl, False)
     Case SQL_NG
         'ƒGƒ‰[
         Call csOutputLogTxt(err.number, "afInsertToSeikyuDB_Conract(kakuninkekka.asp):" & err.Description & "ySQLz" & xSql, "Error","MNT")
@@ -959,21 +1007,31 @@ Dim xMessage
 
 On Error Resume Next
 
-    If xShiiresakiCdCnt > 0 Then
-        For xIdx = 0 To (xShiiresakiCdCnt - 1)
+    If xCodeCnt > 0 Then
+        For xIdx = 0 To (xCodeCnt - 1)
             'ƒvƒƒV[ƒWƒƒ‚ğÀsi[M_Šé‹Æd“üæ]¨[M_¿‹‘Œ_–ñ]j
             xSql = "EXEC [dbo].[PM_¿‹ƒVƒXƒeƒ€˜AŒg_¿‹‘Œ_–ñ]"
             xSql = xSql & " @numUserKbn=2"
-            xSql = xSql & ",@numKaisou1Cd=" & xShiiresakiCdTbl(0,xIdx) & ""
-            xSql = xSql & ",@numUketoriUserKbn=" & vUserKbn
-            xSql = xSql & ",@numUketoriKaisou1Cd=" & agstrKigyoCD & ""
+            Select Case vUserKbn
+            Case CON_SIIRE
+                xSql = xSql & ",@numKaisou1Cd=" & agstrKigyoCD
+            Case CON_HONBU
+                xSql = xSql & ",@numKaisou1Cd=" & xCodeTbl(0,xIdx)
+            End Select
+            xSql = xSql & ",@numUketoriUserKbn=3"
+            Select Case vUserKbn
+            Case CON_SIIRE
+                xSql = xSql & ",@numUketoriKaisou1Cd=" & xCodeTbl(0,xIdx)
+            Case CON_HONBU
+                xSql = xSql & ",@numUketoriKaisou1Cd=" & agstrKigyoCD
+            End Select
             xSql = xSql & ",@numInsertFlg=1"
             objConn.execute xSql
             If err <> 0 Then
                 'ƒGƒ‰[
                 xMessage = err.Description
-                Call csInsErrLog(2, xMessage & "ySQLz" & xSql)
                 Call csOutputLogTxt(err.number, "afInsertToSeikyuDB_Conract(kakuninkekka.asp):" & xMessage & "ySQLz" & xSql, "Error","MNT")
+                Call csInsErrLog(2, xMessage & "ySQLz" & xSql)
                 Exit Function
             End If
         Next
@@ -1126,7 +1184,7 @@ history.forward();
 	<%
     case CON_HONBU,CON_TENPO,CON_SEIKYU_ONLY	'–{•”A“X•ÜA¿‹‚Ì‚İ—˜—p
         Dim xTenpoCodeName
-        If CStr(agstrTenpoCD) > "" Then
+        If CStr(agstrTenpoCD) > "0" Then
             xTenpoCodeName = "(" & agstrTenpoCD & ")&nbsp;" & agstrTenpoName
         Else
             xTenpoCodeName = "&nbsp;"
