@@ -219,7 +219,7 @@ Sub asCreateHtml_MeisaiSearch_Result_smartp()
     </div>
     <div class="clearfix">
         <span class="right forLinkText" onclick="asShowDescription(this, 'TGF200_TanaKingakuTotal_smartphone')">
-            ç°âÒíIâµã‡äzÅF<span id="idTextKonTanaKingaku"><% awFormatKingaku(apcurKonTanaKingakuText) %></span>â~
+            ç°âÒíIâµã‡äzÅF<span id="idTextKonTanaKingaku"><% awFormatKingaku(apcurOutputKonTanaKingakuText) %></span>â~
         </span>
     </div>
 </div>
@@ -386,6 +386,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_smartp(ByRef rIdx)
     Const IDX_T_NYUKO_AMOUNT        = 24
     Const IDX_T_SHUKKO_AMOUNT       = 25
     Const IDX_OUTPUT_TANA_TANKA     = 32
+    Const IDX_OUTPUT_TANA_KINGAKU   = 33
     Dim xRowNumber
     Dim xRowNumber2
     Dim xRowSpan
@@ -524,8 +525,8 @@ Sub asCreateHtml_MeisaiSearch_TableField_smartp(ByRef rIdx)
         <td>
             Åmï]âøíPâøÅn<% awFormatTanka(aparrRecordTbl(IDX_OUTPUT_TANA_TANKA, rIdx + xRow - 1)) %>
             <input type="hidden" id="curConvertRate_<% cwStr(xRowNumber) %>_<% cwStr(xRowNumber2) %>" value="<% cwStr(aparrRecordTbl(IDX_CONVERT_RATE, rIdx + xRow - 1)) %>" />
-            <input type="hidden" id="curTanaTanka_<% cwStr(xRowNumber) %>_<% cwStr(xRowNumber2) %>" value="<% cwStr(aparrRecordTbl(IDX_TANA_TANKA, rIdx + xRow - 1)) %>" />
-            <input type="hidden" id="curTanaKingaku_<% cwStr(xRowNumber) %>_<% cwStr(xRowNumber2) %>" value="<% cwStr(aparrRecordTbl(IDX_TANA_KINGAKU, rIdx + xRow - 1)) %>" />
+            <input type="hidden" id="curTanaTanka_<% cwStr(xRowNumber) %>_<% cwStr(xRowNumber2) %>" value="<% cwStr(aparrRecordTbl(IDX_OUTPUT_TANA_TANKA, rIdx + xRow - 1)) %>" />
+            <input type="hidden" id="curTanaKingaku_<% cwStr(xRowNumber) %>_<% cwStr(xRowNumber2) %>" value="<% cwStr(aparrRecordTbl(IDX_OUTPUT_TANA_KINGAKU, rIdx + xRow - 1)) %>" />
         </td>
     </tr>
     <% If apblnShowSupportButton Then %>

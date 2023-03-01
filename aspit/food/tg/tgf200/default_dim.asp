@@ -95,8 +95,9 @@ Dim apstrShimeEndDate           '締年月の月度終了日
 Dim apblnIsReadOnly             '明細部読取専用フラグ（True:読み取り専用）
 Dim apstrTenpoNameText          '検索条件店舗名テキスト
 Dim apstrBumonNameText          '検索条件部門名テキスト
-Dim apcurKonTanaKingakuText     '今回棚卸金額テキスト
-Dim apcurZenTanaKingakuText     '前回棚卸金額テキスト (23.2 apcurOutputZenTanaKingakuTextに切り替え)
+Dim apcurKonTanaKingakuText     '今回棚卸金額テキスト (23.2～ apcurOutputKonTanaKingakuTextに切り替え)
+Dim apcurOutputKonTanaKingakuText   '出力用の今回棚卸金額テキスト
+Dim apcurZenTanaKingakuText     '前回棚卸金額テキスト (23.2～ apcurOutputZenTanaKingakuTextに切り替え)
 Dim apcurOutputZenTanaKingakuText   '出力用の前回棚卸金額テキスト
 Dim apdateZenTanaoroshiDate     '前回棚卸日
 Dim apcurKonTanaKingakuExceptCurrent    '今回棚卸金額-現在ページ表示金額
