@@ -8,6 +8,7 @@
 '*                : Rev 15.8.26 内税消費税の減算を削除  by 樋野
 '*                : Rev 22.6.3   V2A9-386 売上日報入力の入力欄移動でEnterキーが使えない件（help-7873） by 松尾
 '*                : Rev 23.1.20 V2A9-428 NECﾓﾊﾞｲﾙの時間別売上ｴﾗｰの対応（s-1193）by メーダーヴィ
+'*                : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 %>
 
@@ -739,8 +740,8 @@ Next
 		<%'積算時間 - 組数(txtSkumi*)%>
 		<td nowrap class="cell_field cell_right">
 			<%If apblnIsInputable Then%>
-			<input type=text maxlength=7 class="txtNum7 txt_right" name="txtSkumi<%=xCount%>" value="<%= apstrTimeData(2,xIdx) %>"
-			       onchange="afSkumi();"
+			<input type=text maxlength=7 class="txtNum7 txt_right" name="txtSkumi<%=xCount%>" id="txtSkumi<%=xCount%>" value="<%= apstrTimeData(2,xIdx) %>"
+			       onchange="afSkumi();" onBlur="afFormatCommaSkumi(<%=xCount%>);"
 			       onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xSeisanTabIndex) %>"></input>
 			<%Else%>
 			<input type="hidden" name="txtSkumi<%=xCount%>" value="<%= apstrTimeData(2,xIdx) %>">
@@ -751,7 +752,7 @@ Next
 		<td nowrap class="cell_field cell_right">
 			<%If apblnIsInputable Then%>
 			<input type=text maxlength=7 class="txtNum7 txt_right" name="txtSkyaku<%=xCount%>" value="<%= apstrTimeData(3,xIdx) %>"
-			       onchange="if (afSkyaku(<%=xCount%>)){afSkyakuTan();}"
+			       onchange="if (afSkyaku(<%=xCount%>)){afSkyakuTan();}" onBlur="afFormatCommaSkyaku(<%=xCount%>);"
 			       onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xSeisanTabIndex) %>"></input>
 			<%Else%>
 			<input type="hidden" name="txtSkyaku<%=xCount%>" value="<%= apstrTimeData(3,xIdx) %>">
@@ -762,7 +763,7 @@ Next
 		<td nowrap class="cell_field cell_right">
 			<%If apblnIsInputable Then%>
 			<input type=text maxlength=11 class="txtNum11 txt_right" name="txtSkin<%=xCount%>" value="<%= apstrTimeData(4,xIdx) %>"
-			       onchange="if (afSkyaku(<%=xCount%>)){afSkyakuTan();}" 
+			       onchange="if (afSkyaku(<%=xCount%>)){afSkyakuTan();}" onBlur="afFormatCommaSkin(<%=xCount%>);"
 			       onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xSeisanTabIndex) %>"></input>
 			<%Else%>
 			<input type="hidden" name="txtSkin<%=xCount%>" value="<%= apstrTimeData(4,xIdx) %>">
@@ -777,7 +778,7 @@ Next
 		<td nowrap class="cell_field cell_right">
 			<%If apblnIsInputable Then%>
 			<input type=text maxlength=7 class="txtNum7 txt_right" name="txtOkumi<%=xCount%>" value="<%= apstrTimeData(6,xIdx) %>"
-			       onchange="afOkumi();"
+			       onchange="afOkumi();"onBlur="afFormatCommaOkumi(<%=xCount%>);"
 			       onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xOrderTabIndex) %>"></input>
 			<%Else%>
 			<input type="hidden" name="txtOkumi<%=xCount%>" value="<%= apstrTimeData(6,xIdx) %>">
@@ -788,7 +789,7 @@ Next
 		<td nowrap class="cell_field cell_right">
 			<%If apblnIsInputable Then%>
 			<input type=text maxlength=7 class="txtNum7 txt_right" name="txtOkyaku<%=xCount%>" value="<%= apstrTimeData(7,xIdx) %>"
-			       onchange="if (afOkyaku(<%=xCount%>)){afOkyakuTan();}"
+			       onchange="if (afOkyaku(<%=xCount%>)){afOkyakuTan();}" onBlur="afFormatCommaOkyaku(<%=xCount%>);"
 			       onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xOrderTabIndex) %>"></input>
 			<%Else%>
 			<input type="hidden" name="txtOkyaku<%=xCount%>" value="<%= apstrTimeData(7,xIdx) %>">
@@ -799,7 +800,7 @@ Next
 		<td nowrap class="cell_field cell_right">
 			<%If apblnIsInputable Then%>
 			<input type=text maxlength=11 class="txtNum11 txt_right" name="txtOkin<%=xCount%>" value="<%= apstrTimeData(8,xIdx) %>"
-			       onchange="if (afOkyaku(<%=xCount%>)){afOkyakuTan();}"
+			       onchange="if (afOkyaku(<%=xCount%>)){afOkyakuTan();}" onBlur="afFormatCommaOkin(<%=xCount%>);"
 			       onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xOrderTabIndex) %>"></input>
 			<%Else%>
 			<input type="hidden" name="txtOkin<%=xCount%>" value="<%= apstrTimeData(8,xIdx) %>">

@@ -7,6 +7,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 11.7.20 新規作成 by 神田
 '*                : Rev 22.6.3   V2A9-386 売上日報入力の入力欄移動でEnterキーが使えない件（help-7873） by 松尾
+'*                : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 %>
 
@@ -75,6 +76,40 @@ var jValue;
 	return true;
 }
 
+function afFormatCommaSkumi(xRow){
+    var jObject;
+    var jval;
+
+    jObject=document.frmMeisai.elements['txtSkumi' + xRow];
+    jval = jObject.value.split(",").join("");
+    jObject.value = cfChgNumToStr(jval);
+    afSkumi();
+}
+
+function afFormatCommaSkyaku(xRow){
+    var jObject;
+    var jval;
+    
+    jObject=document.frmMeisai.elements['txtSkyaku' + xRow];
+    jval = jObject.value.split(",").join("");
+    jObject.value = cfChgNumToStr(jval);
+    afSkyaku(xRow)
+    afSkyakuTan()
+}
+       
+function afFormatCommaSkin(xRow){
+    var jObject;
+    var jval;
+    
+    jObject=document.frmMeisai.elements['txtSkin' + xRow];
+    jval = jObject.value.split(",").join("");
+    jObject.value = cfChgNumToStr(jval);
+    afSkyaku(xRow)
+    afSkyakuTan()
+}
+
+
+
 //S客単価の算出
 function afSkyaku(vIdx){
 
@@ -141,6 +176,38 @@ var jTankaKei;
 	if (jKyaku==0 || jKingaku==0){jTankaKei=0}
 	$("#midStan").html(jTankaKei);	//精算客単価計
 	return true;
+}
+
+function afFormatCommaOkumi(xRow){
+    var jObject;
+    var jval;
+    
+    jObject=document.frmMeisai.elements['txtOkumi' + xRow];
+    jval = jObject.value.split(",").join("");
+    jObject.value = cfChgNumToStr(jval);
+    afOkumi()
+}
+
+function afFormatCommaOkyaku(xRow){
+    var jObject;
+    var jval;
+    
+    jObject=document.frmMeisai.elements['txtOkyaku' + xRow];
+    jval = jObject.value.split(",").join("");
+    jObject.value = cfChgNumToStr(jval);
+    afOkyaku(xRow)
+    afOkyakuTan()
+}
+
+function afFormatCommaOkin(xRow){
+    var jObject;
+    var jval;
+    
+    jObject=document.frmMeisai.elements['txtOkin' + xRow];
+    jval = jObject.value.split(",").join("");
+    jObject.value = cfChgNumToStr(jval);
+    afOkyaku(xRow)
+    afOkyakuTan()
 }
 
 //O組数の合計値を算出
