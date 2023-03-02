@@ -1619,7 +1619,7 @@ function afShimejikanInputCheck(){
 %>
 function afHaisoDeleteConfirm(){
 
-    if (afCheckShimeTimeConfirm(1,2,"#hidJyouiLeadTime_","#hidShimejikan_","") && ($("#hidLayerKbn").val() === "2" && afCheckKobetsuDeleteEigyosho(1,"#hidJyouiLeadTime_","#hidHaikaShimeTime_"))) {
+    if (afCheckShimeTimeConfirm(1,2,"#hidJyouiLeadTime_","#hidShimejikan_","") && afCheckKobetsuDeleteEigyosho(1,"#hidJyouiLeadTime_","#hidHaikaShimeTime_")) {
 
         if ($("#hidTuikaHaisoKbn").val() == "<%=P_CON_TUIKA_HAISO %>" && $("#hidKubun").val() == "<%=P_CON_KBN_KIGYO %>" ){
             //’Ç‰Á”z‘— AND Šé‹Æİ’è ‚Ìê‡
@@ -1677,7 +1677,7 @@ function afHaisoDeleteConfirm(){
 %>
 function afShimejikanDeleteConfirm(){
 
-    if (afCheckShimeTimeConfirm(2,2,"#hidNohinbiCheck_","#hidJyouiShimejikan_","") && ($("#hidLayerKbn").val() === "2" && afCheckKobetsuDeleteEigyosho(2,"#hidJyouiShimejikan_","#hidHaikaLeadTime_"))) {
+    if (afCheckShimeTimeConfirm(2,2,"#hidNohinbiCheck_","#hidJyouiShimejikan_","") && afCheckKobetsuDeleteEigyosho(2,"#hidJyouiShimejikan_","#hidHaikaLeadTime_")) {
 
         if ($("#hidSTuikaHaisoKbn").val() == "<%=P_CON_TUIKA_HAISO %>" && $("#hidSKubun").val() == <%=P_CON_KBN_KIGYO %>){
             //’Ç‰Á”z‘— And Šé‹Æ‚Ìê‡
@@ -2138,6 +2138,10 @@ function afCheckHaikaUpdate(vKensakuKbn, vLeadTime, vShimeTime) {
 '************************************************************************
 %>
 function afCheckKobetsuDeleteEigyosho(vHaisoKbn,vJyouiID,vHaikaID) {
+
+    if ($("#hidLayerKbn").val() !== "2") {
+        return true;
+    }
 
     var xYoubiList = ['“ú—j“ú','Œ—j“ú','‰Î—j“ú','…—j“ú','–Ø—j“ú','‹à—j“ú','“y—j“ú'];
     var xYoubiNumList = [];
