@@ -1321,6 +1321,7 @@ Sub asCreateHtml_HaisoSettei_layer()
     <%Next%>
 
     <!--”z‰º‚Ì“X•ÜE‰c‹ÆŠŠm”F—p-->
+    <input type="hidden" id="hidLayerKbn" value="<%=xintKubun %>" />
     <%If xintKubun <> P_CON_KBN_TENPO Then%>
         <%For xIdx = 0 to apListTbl_HaikaDataCnt - 1%>
             <% '”z‰º“X•Üor‰c‹ÆŠ‚Ì’÷ŽžŠÔ (xSecIdx - 3 ‚Í1`7‚Æ‚È‚é)%>
@@ -1334,13 +1335,12 @@ Sub asCreateHtml_HaisoSettei_layer()
 
             <%If xintKubun = P_CON_KBN_EIGYOSHO Then%>
                 <%'‰c‹ÆŠŒÂ•ÊÝ’èíœŽž‚É‚»‚Ì‰c‹ÆŠ‚Ì”z‰º‚Ì“X•Ü‚Å‚ ‚é‚©‚ð”»’f‚·‚é‚½‚ß‚Ìƒtƒ‰ƒO %>
-                <input type="hidden" id="hidHaikaTenpoExistFlg_<%=xIdx + 1%>" value="<%=apListTbl_HaikaData(P_CON_HAIKA_HAISO_FLG, xIdx) %>"/>
+                <input type="hidden" id="hidHaikaTenpoExistFlg_<%=xIdx + 1%>" value="<%=apListTbl_HaikaData(P_CON_HAIKA_TENPO_FLG, xIdx) %>"/>
             <%End If %>
 
         <%Next%>
     <input type="hidden" id="hidHaikaTblCount" value="<%=apListTbl_HaikaDataCnt %>" />
     <%End If %>
-    <input type="hidden" id="hidLayerKbn" value="<%=xintKubun %>" />
     <input type="hidden" id="hidKensakuKbn" value="2" />
 
 </form>
