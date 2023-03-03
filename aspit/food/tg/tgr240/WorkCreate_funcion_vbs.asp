@@ -14,6 +14,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 15.9.2 実棚未入力の食材を集計値に含まない条件の場合も理論値で集計表示される不具合対応 by 高木
 '*              : Rev 18.2.28 No.18_007 棚卸集計表のタイムアウトエラー改善(s-825) by 西野
 '*              : Rev 22.2.18  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
+'*              : Rev 23.3.2 V2A9-398 棚卸関連機能の改修（先行着手分） by 村山
 '************************************************************************
 '■変数宣言（ワーク作成時に使用）
 'キー項目判断用
@@ -1099,12 +1100,10 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xParameterList.Clear()
 	xstrUpdColumn = ""
 	xstrUpdColumn = xstrUpdColumn & " UPD_TBL.[今回棚卸金額] = TMP.今回棚卸"
-    xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[今回棚卸金額_出力用] = TMP.今回棚卸_出力用"
 	xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[理論在庫使用ﾌﾗｸﾞ] = CASE WHEN ISNULL(UPD_TBL.[理論在庫使用ﾌﾗｸﾞ], 0) = 0 THEN ISNULL(TMP.理論値ﾌﾗｸﾞ, 0) ELSE UPD_TBL.[理論在庫使用ﾌﾗｸﾞ] END"
 	
     xstrRefColumn = ""
 	xstrRefColumn = xstrRefColumn & " SUM(TBL_今回棚卸.[棚卸金額]) AS 今回棚卸"
-    xstrRefColumn = xstrRefColumn & ",SUM(TBL_今回棚卸.[棚卸金額]) AS 今回棚卸_出力用"
 	xstrRefColumn = xstrRefColumn & ",MAX(TBL_今回棚卸.[理論値ﾌﾗｸﾞ]) AS 理論値ﾌﾗｸﾞ"
 	xstrJoinOn = ""
 	xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
@@ -1231,10 +1230,10 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xParameterList.Clear()
 	xstrUpdColumn = ""
 	xstrUpdColumn = xstrUpdColumn & " UPD_TBL.[仕入入庫金額] = TMP.仕入入庫金額"
-    xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[仕入入庫金額_出力用] = TMP.仕入入庫金額_出力用"
+    xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[仕入入庫金額_出力用] = TMP.仕入金額_出力用"
 	xstrRefColumn = ""
 	xstrRefColumn = xstrRefColumn & " SUM(IsNull(TBL_仕入入庫.[仕入金額],0)) AS 仕入入庫金額"
-    xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_仕入入庫.[仕入金額_出力用],0)) AS 仕入入庫金額_出力用"
+    xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_仕入入庫.[出力用仕入金額],0)) AS 仕入金額_出力用"
 	xstrJoinOn = ""
 	xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
 	xstrJoinOn = xstrJoinOn & " SELECT"
@@ -1246,18 +1245,13 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrJoinOn = xstrJoinOn & ",[S_仕入伝票MF].[企業食材CD]"
 	xstrJoinOn = xstrJoinOn & ",SUM(CASE WHEN TEMP_仕入伝票HF.[伝票区分] = 1 THEN -[S_仕入伝票MF].[店舗仕入金額]"
 	xstrJoinOn = xstrJoinOn & "          ELSE [S_仕入伝票MF].[店舗仕入金額] END) AS 仕入金額"
-    xstrJoinOn = xstrJoinOn & ",SUM( "
-    xstrJoinOn = xstrJoinOn & "   CASE WHEN TEMP_仕入伝票HF.[伝票区分] = 1 "
-    xstrJoinOn = xstrJoinOn & "     THEN - ( CASE WHEN [S_仕入伝票MF].[消費税区分] = 1 "
-    xstrJoinOn = xstrJoinOn & "              THEN ROUND([S_仕入伝票MF].[店舗税抜単価] * [S_仕入伝票MF].[仕入数量], 0) "
-    xstrJoinOn = xstrJoinOn & "              ELSE [S_仕入伝票MF].[店舗仕入金額] "
-    xstrJoinOn = xstrJoinOn & "              END    ) "
-    xstrJoinOn = xstrJoinOn & "     ELSE (  CASE WHEN [S_仕入伝票MF].[消費税区分] = 1 "
-    xstrJoinOn = xstrJoinOn & "             THEN ROUND([S_仕入伝票MF].[店舗税抜単価] * [S_仕入伝票MF].[仕入数量], 0) "
-    xstrJoinOn = xstrJoinOn & "             ELSE [S_仕入伝票MF].[店舗仕入金額] "
-    xstrJoinOn = xstrJoinOn & "             END     ) "
-    xstrJoinOn = xstrJoinOn & "     END "
-    xstrJoinOn = xstrJoinOn & " ) AS 仕入金額_出力用 "
+    xstrJoinOn = xstrJoinOn & ",SUM( ( CASE WHEN TEMP_仕入伝票HF.[伝票区分] = 1 THEN - 1 ELSE 1 END ) "
+    xstrJoinOn = xstrJoinOn & "       * "
+    xstrJoinOn = xstrJoinOn & "      ( CASE WHEN [S_仕入伝票MF].[消費税区分] = 1 "
+    xstrJoinOn = xstrJoinOn & "        THEN dbo.fn_金額計算_整数端数処理([S_仕入伝票MF].[店舗税抜単価] * [S_仕入伝票MF].[仕入数量],[M_企業仕入先].[合計端数桁数],[M_企業仕入先].[合計端数処理区分]) "
+    xstrJoinOn = xstrJoinOn & "        ELSE [S_仕入伝票MF].[店舗仕入金額] "
+    xstrJoinOn = xstrJoinOn & "        END )"
+    xstrJoinOn = xstrJoinOn & " ) AS 出力用仕入金額 "
 	xstrJoinOn = xstrJoinOn & " FROM ("
 	xstrJoinOn = xstrJoinOn & "     SELECT"
 	xstrJoinOn = xstrJoinOn & "      [S_仕入伝票HF].[企業CD]"
@@ -1294,6 +1288,8 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_大分類] WITH(NOLOCK)"
 	xstrJoinOn = xstrJoinOn & " ON [M_企業食材].[企業CD] = [M_大分類].[企業CD]"
 	xstrJoinOn = xstrJoinOn & " AND [M_企業食材].[大分類CD] = [M_大分類].[大分類CD]"
+    xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_企業仕入先] WITH (NOLOCK) "
+    xstrJoinOn = xstrJoinOn & " ON [M_企業仕入先].[企業CD] = TEMP_仕入伝票HF.[企業CD] "
 	If vintKeihiCheckKubun = 0 Then
 	    xstrJoinOn = xstrJoinOn & " WHERE [M_科目].[経費区分] <>" & P_CON_KAMOKU_KEIHIKUBUN_KEIHI
 	    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateSVGWorkTanaoroshiShukeihyo71")
@@ -1336,8 +1332,8 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrRefColumn = ""
 	xstrRefColumn = xstrRefColumn & " SUM(IsNull(TBL_振替入庫.[振替入庫金額],0)) AS 振替入庫金額"
 	xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_振替入庫.[振替出庫金額],0)) AS 振替出庫金額"
-    xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_振替入庫.[振替入庫金額_出力用],0)) AS 振替入庫金額_出力用"
-	xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_振替入庫.[振替出庫金額_出力用],0)) AS 振替出庫金額_出力用"
+    xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_振替入庫.[出力用振替入庫金額],0)) AS 振替入庫金額_出力用"
+	xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_振替入庫.[出力用振替出庫金額],0)) AS 振替出庫金額_出力用"
 	xstrJoinOn = ""
 	xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
 	xstrJoinOn = xstrJoinOn & " SELECT"
@@ -1366,7 +1362,7 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
     xstrJoinOn = xstrJoinOn & "                END "
     xstrJoinOn = xstrJoinOn & "            ELSE 0 "
     xstrJoinOn = xstrJoinOn & "            END "
-    xstrJoinOn = xstrJoinOn & "        ) AS 振替入庫金額_出力用 "
+    xstrJoinOn = xstrJoinOn & "        ) AS 出力用振替入庫金額 "
     xstrJoinOn = xstrJoinOn & ",-1 * SUM( "
     xstrJoinOn = xstrJoinOn & "        CASE WHEN [M_振替元店舗].[店舗区分] = 0 AND [M_振替先店舗].[店舗区分] <> 0 "
     xstrJoinOn = xstrJoinOn & "            THEN CASE WHEN [M_在庫ｺﾝﾄﾛｰﾙ].[税込食材単価金額表示区分] = 2 "
@@ -1384,7 +1380,7 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
     xstrJoinOn = xstrJoinOn & "                END "
     xstrJoinOn = xstrJoinOn & "            ELSE 0 "
     xstrJoinOn = xstrJoinOn & "            END "
-    xstrJoinOn = xstrJoinOn & " ) AS 振替出庫金額_出力用 "
+    xstrJoinOn = xstrJoinOn & " ) AS 出力用振替出庫金額 "
 	xstrJoinOn = xstrJoinOn & " FROM [G_振替F] WITH(NOLOCK)"
 	xstrJoinOn = xstrJoinOn & " INNER JOIN ("
 	xstrJoinOn = xstrJoinOn &   cfGetSelectedTenpoSubQuery_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, vlngKigyoCd, apintTenpoIndex, xParameterList)
@@ -1419,7 +1415,7 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
     xstrJoinOn = xstrJoinOn & " LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS 店舗使用食材"
     Set xObjArgument = Nothing
     xstrJoinOn = xstrJoinOn & "     ON 店舗使用食材.[企業CD] = [G_振替F].[企業CD]"
-    xstrJoinOn = xstrJoinOn & "     AND 店舗使用食材.[店舗CD] = [G_振替F].[振替元店舗CD]"
+    xstrJoinOn = xstrJoinOn & "     AND 店舗使用食材.[店舗CD] = [G_振替F].[振替先店舗CD]"
     xstrJoinOn = xstrJoinOn & "     AND 店舗使用食材.[企業食材CD] = [G_振替F].[企業食材CD]"
     xstrJoinOn = xstrJoinOn & "     AND 店舗使用食材.[開始日] <= [G_振替F].[振替日] "
     xstrJoinOn = xstrJoinOn & "     AND 店舗使用食材.[終了日] > [G_振替F].[振替日] "
@@ -1475,7 +1471,7 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
     xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[生産入庫金額_出力用] = TMP.生産入庫金額_出力用"
 	xstrRefColumn = ""
 	xstrRefColumn = xstrRefColumn & " SUM(IsNull(TBL_生産入庫.[生産入庫金額],0)) AS 生産入庫金額"
-    xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_生産入庫.[生産入庫金額_出力用],0)) AS 生産入庫金額_出力用"
+    xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_生産入庫.[出力用生産入庫金額],0)) AS 生産入庫金額_出力用"
 	xstrJoinOn = ""
 	xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
 	xstrJoinOn = xstrJoinOn & " SELECT"
@@ -1496,7 +1492,7 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
     xstrJoinOn = xstrJoinOn & "             END * [G_生産入庫F].[入庫数量], 0) "
     xstrJoinOn = xstrJoinOn & "     ELSE [G_生産入庫F].[入庫金額] "
     xstrJoinOn = xstrJoinOn & "     END "
-    xstrJoinOn = xstrJoinOn & " ) AS 生産入庫金額_出力用 "
+    xstrJoinOn = xstrJoinOn & " ) AS 出力用生産入庫金額 "
 	xstrJoinOn = xstrJoinOn & " FROM [G_生産入庫F] WITH(NOLOCK)"
     xstrJoinOn = xstrJoinOn & " INNER JOIN ("
     xstrJoinOn = xstrJoinOn &   cfGetSelectedTenpoSubQuery_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, vlngKigyoCd, apintTenpoIndex, xParameterList)
@@ -1571,8 +1567,8 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrRefColumn = ""
 	xstrRefColumn = xstrRefColumn & " SUM(IsNull(TBL_出庫.[売上出庫金額],0)) AS 売上出庫金額"
 	xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_出庫.[生産出庫金額],0)) AS 生産出庫金額"
-	xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_出庫.[売上出庫金額_出力用],0)) AS 売上出庫金額_出力用"
-	xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_出庫.[生産出庫金額_出力用],0)) AS 生産出庫金額_出力用"
+	xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_出庫.[出力用売上出庫金額],0)) AS 売上出庫金額_出力用"
+	xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_出庫.[出力用生産出庫金額],0)) AS 生産出庫金額_出力用"
 	xstrJoinOn = ""
 	xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
 	xstrJoinOn = xstrJoinOn & " SELECT"
@@ -1597,7 +1593,7 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
     xstrJoinOn = xstrJoinOn & "         END "
     xstrJoinOn = xstrJoinOn & "     ELSE 0 "
     xstrJoinOn = xstrJoinOn & "     END "
-    xstrJoinOn = xstrJoinOn & " ) AS 売上出庫金額_出力用 "
+    xstrJoinOn = xstrJoinOn & " ) AS 出力用売上出庫金額 "
     xstrJoinOn = xstrJoinOn & " , SUM( "
     xstrJoinOn = xstrJoinOn & "     CASE WHEN [G_出庫F].[出庫区分] = " & P_CON_SHUKKO_KUBUN_PURODUCE
     xstrJoinOn = xstrJoinOn & "     THEN CASE WHEN [M_在庫ｺﾝﾄﾛｰﾙ].[税込食材単価金額表示区分] = 2 "
@@ -1611,7 +1607,7 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
     xstrJoinOn = xstrJoinOn & "          END "
     xstrJoinOn = xstrJoinOn & "     ELSE 0 "
     xstrJoinOn = xstrJoinOn & "     END "
-    xstrJoinOn = xstrJoinOn & " ) AS 生産出庫金額_出力用 "
+    xstrJoinOn = xstrJoinOn & " ) AS 出力用生産出庫金額 "
 	xstrJoinOn = xstrJoinOn & " FROM [G_出庫F] WITH(NOLOCK)"
     xstrJoinOn = xstrJoinOn & " INNER JOIN ("
     xstrJoinOn = xstrJoinOn &   cfGetSelectedTenpoSubQuery_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, vlngKigyoCd, apintTenpoIndex, xParameterList)
@@ -1686,8 +1682,8 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrRefColumn = ""
 	xstrRefColumn = xstrRefColumn & " SUM(IsNull(TBL_振替出庫.[振替入庫金額],0)) AS 振替入庫金額"
 	xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_振替出庫.[振替出庫金額],0)) AS 振替出庫金額"
-    xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_振替出庫.[振替入庫金額_出力用],0)) AS 振替入庫金額_出力用"
-	xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_振替出庫.[振替出庫金額_出力用],0)) AS 振替出庫金額_出力用"
+    xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_振替出庫.[出力用振替入庫金額],0)) AS 振替入庫金額_出力用"
+	xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_振替出庫.[出力用振替出庫金額],0)) AS 振替出庫金額_出力用"
 	xstrJoinOn = ""
 	xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
 	xstrJoinOn = xstrJoinOn & " SELECT"
@@ -1714,7 +1710,7 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
     xstrJoinOn = xstrJoinOn & "             END * ISNULL(G_振替F.[振替数量], 0), 0 ) "
     xstrJoinOn = xstrJoinOn & "     ELSE ISNULL(G_振替F.[振替金額], 0) "
     xstrJoinOn = xstrJoinOn & "     END "
-    xstrJoinOn = xstrJoinOn & " ELSE 0 END) AS 振替入庫金額_出力用"
+    xstrJoinOn = xstrJoinOn & " ELSE 0 END) AS 出力用振替入庫金額"
 
     xstrJoinOn = xstrJoinOn & ",SUM(CASE WHEN [M_振替元店舗].[店舗区分] <> 0 OR [M_振替先店舗].[店舗区分] =  0 "
     xstrJoinOn = xstrJoinOn & "     THEN CASE WHEN M_在庫ｺﾝﾄﾛｰﾙ.[税込食材単価金額表示区分] = 2 "
@@ -1729,7 +1725,7 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
     xstrJoinOn = xstrJoinOn & "             END * ISNULL(G_振替F.[振替数量], 0), 0 ) "
     xstrJoinOn = xstrJoinOn & "         ELSE ISNULL(G_振替F.[振替金額], 0) "
     xstrJoinOn = xstrJoinOn & "     END "
-    xstrJoinOn = xstrJoinOn & " ELSE 0 END) AS 振替出庫金額_出力用"
+    xstrJoinOn = xstrJoinOn & " ELSE 0 END) AS 出力用振替出庫金額"
 
 	xstrJoinOn = xstrJoinOn & " FROM [G_振替F] WITH(NOLOCK)"
 	xstrJoinOn = xstrJoinOn & " INNER JOIN ("
@@ -1828,7 +1824,7 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
     xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[廃棄出庫金額_出力用] = TMP.廃棄出庫金額_出力用"
 	xstrRefColumn = ""
 	xstrRefColumn = xstrRefColumn & " SUM(IsNull(TBL_廃棄出庫.[廃棄金額],0)) AS 廃棄出庫金額"
-    xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_廃棄出庫.[廃棄金額_出力用],0)) AS 廃棄出庫金額_出力用"
+    xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_廃棄出庫.[出力用廃棄金額],0)) AS 廃棄出庫金額_出力用"
 	xstrJoinOn = ""
 	xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
 	xstrJoinOn = xstrJoinOn & " SELECT"
@@ -1857,7 +1853,7 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
     xstrJoinOn = xstrJoinOn & "           END * ISNULL(G_食材廃棄F.[廃棄数量], 0), 0 ) "
     xstrJoinOn = xstrJoinOn & "       ELSE ISNULL(G_食材廃棄F.[廃棄金額], 0) "
     xstrJoinOn = xstrJoinOn & "       END "
-    xstrJoinOn = xstrJoinOn & "     ) AS 廃棄金額_出力用"
+    xstrJoinOn = xstrJoinOn & "     ) AS 出力用廃棄金額"
 
 	xstrJoinOn = xstrJoinOn & " FROM [G_食材廃棄F] WITH(NOLOCK)"
     xstrJoinOn = xstrJoinOn & " INNER JOIN ("
@@ -2484,7 +2480,6 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
     Dim xstrZaikoShimeYM_next_end   '在庫締め年月の翌月の月度終了日
     Dim xSql_Tanaoroshi_ThisMonth   '当月棚卸数のSQL
     Dim xSql_Tanaoroshi_NextMonth   '翌月棚卸数のSQL
-    DIm xstrTanaoroshiExecYM
     
     '共通SQL関数用
     Dim xObjArgument
@@ -2496,8 +2491,6 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
     xstrZaikoShimeNextYM = Left(cfFormatDateYMD(DateAdd("m", 1, apTempShimeYM & "/01")), 7)
     '在庫締め年月の翌月の月度終了日
     Call csGetGetudoDate(Left(cfFormatDateYMD(DateAdd("m", 1, vstrLastShimeDate)), 7), apTempKessanDay, apTempGatsudoFlg, xTemp, xstrZaikoShimeYM_next_end)
-    '棚卸実施月度
-    xstrTanaoroshiExecYM = Left(vstrLastShimeDate,7)
     
     '棚卸数のSQLの作成
      xSql_Tanaoroshi_ThisMonth = ""
@@ -2522,22 +2515,9 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
         If vblnTheoreticalValueFlg Then
             '-- 実棚未入力食材を理論値で集計
             xSql = xSql & ",IsNull(TEMP_在庫履歴.[当月末棚卸金額], 0) AS 棚卸金額"
-            xSql = xSql & ",TMP_在庫履歴_出力用.[当月末棚卸金額] AS 棚卸金額_出力用"
         Else
             '--- 実棚未入力食材は0で集計
             xSql = xSql & ",IsNull([G_棚卸F].[棚卸金額], 0) AS 棚卸金額"
-            xSql = xSql & ",CASE WHEN M_在庫ｺﾝﾄﾛｰﾙ.[税込食材単価金額表示区分] = 2"
-            xSql = xSql & "     AND ( CASE WHEN G_棚卸F.[年月日] >= 店舗使用食材.[新消費税区分開始日]"
-            xSql = xSql & "         THEN ISNULL(店舗使用食材.[新消費税区分], 0) "
-            xSql = xSql & "         ELSE ISNULL(店舗使用食材.[消費税区分], 0) "
-            xSql = xSql & "         END ) = 1 "
-            xSql = xSql & " THEN ROUND( "
-            xSql = xSql & "     CASE WHEN 店舗使用食材.[消費税率区分] = 1 "
-            xSql = xSql & "     THEN dbo.fn_金額計算_小数端数処理( (G_棚卸F.[棚卸単価] * 100 ) / ( 100 + ( CASE WHEN G_棚卸F.[年月日] >= M_ｺﾝﾄﾛｰﾙ.[新消費税開始日] THEN M_ｺﾝﾄﾛｰﾙ.[新消費税率] ELSE M_ｺﾝﾄﾛｰﾙ.[旧消費税率] END ) ), 3, M_企業仕入先.[消費税端数処理区分] ) "
-            xSql = xSql & "     ELSE dbo.fn_金額計算_小数端数処理( (G_棚卸F.[棚卸単価] * 100 ) / ( 100 + ( CASE WHEN G_棚卸F.[年月日] >= M_ｺﾝﾄﾛｰﾙ.[新消費税開始日] THEN M_ｺﾝﾄﾛｰﾙ.[新軽減税率] ELSE M_ｺﾝﾄﾛｰﾙ.[旧軽減税率] END ) ), 3, M_企業仕入先.[消費税端数処理区分] ) "
-            xSql = xSql & "     END * ISNULL(G_棚卸F.[棚卸数], 0), 0 ) "
-            xSql = xSql & " ELSE ISNULL([G_棚卸F].[棚卸金額], 0) "
-            xSql = xSql & " END AS 棚卸金額_出力用 "
         End If
         Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreate_TanaoroshiInfoSubQuery3")
     Else
@@ -2553,7 +2533,6 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
             xSql = xSql & "      ELSE TEMP_在庫.[翌月末最終仕入単価] * " & xSql_Tanaoroshi_NextMonth & " END)"
             xSql = xSql & " ,0)"
             xSql = xSql & " AS 棚卸金額"
-            xSql = xSql & ", 0 AS 棚卸金額_出力用"
             Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreate_TanaoroshiInfoSubQuery4")
         Case P_CON_TANKA_CALC_ALL_AVERAGE
         '--*単価計算区分が【月別総平均単価】の場合
@@ -2598,7 +2577,6 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
 	        xSql = xSql & "    END)"
 	        xSql = xSql & "     ,0)"
 	        xSql = xSql & " AS 棚卸金額"
-            xSql = xSql & ", 0 AS 棚卸金額_出力用"
 	    
 	    Case P_CON_TANKA_CALC_MASTER
 	    '--*単価計算区分が【マスタ単価】の場合
@@ -2695,7 +2673,6 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
 		    xSql = xSql & "         ,0) * " & cfIIf(vstrTanaoroshiGatsudo > xstrZaikoShimeNextYM, xSql_Tanaoroshi_NextMonth, xSql_Tanaoroshi_ThisMonth)
 		    xSql = xSql & ",0)"
 		    xSql = xSql & " AS 棚卸金額"
-            xSql = xSql & ", 0 AS 棚卸金額_出力用"
             Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreate_TanaoroshiInfoSubQuery9")
         End Select
     End If
@@ -2711,7 +2688,7 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
     xSql = xSql & "  FROM (" & cfGetSelectedTenpoSubQuery_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, vlngKigyoCd, apintTenpoIndex, rParameterList)
 	xSql = xSql & "       ) AS WK_選択店舗"
     xSql = xSql & " INNER JOIN"
-    xSql = xSql & "       [VG_在庫] AS TEMP_在庫 WITH(NOLOCK)"
+    xSql = xSql & "       [VG_在庫_棚卸集計表用] AS TEMP_在庫 WITH(NOLOCK)"
 	xSql = xSql & "    ON WK_選択店舗.企業CD = [TEMP_在庫].[企業CD]"
 	xSql = xSql & "   AND WK_選択店舗.店舗CD = [TEMP_在庫].[店舗CD]"
 
@@ -2734,13 +2711,13 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
         '(月別総平均単価計算用のG_在庫情報)
         If apTempTankaCalcKubun_2 = P_CON_TANKA_CALC_2_TENPO Then
 	        '単価計算区分2=1(店舗単位)の場合
-	        xSql = xSql & " LEFT JOIN [VG_在庫_店舗単位] AS TEMP_在庫_単価 WITH(NOLOCK)"
+	        xSql = xSql & " LEFT JOIN [VG_在庫_店舗単位_棚卸集計表用] AS TEMP_在庫_単価 WITH(NOLOCK)"
 	        xSql = xSql & " ON TEMP_在庫_単価.企業CD = TEMP_在庫.企業CD"
 	        xSql = xSql & " AND TEMP_在庫_単価.企業食材CD = TEMP_在庫.企業食材CD"
 	        xSql = xSql & " AND TEMP_在庫_単価.店舗CD = TEMP_在庫.店舗CD"
 	    Else
 	        '単価計算区分2=0(部門単位)の場合
-	        xSql = xSql & " LEFT JOIN [VG_在庫] AS TEMP_在庫_単価 WITH(NOLOCK)"
+	        xSql = xSql & " LEFT JOIN [VG_在庫_棚卸集計表用] AS TEMP_在庫_単価 WITH(NOLOCK)"
 	        xSql = xSql & " ON TEMP_在庫_単価.企業CD = TEMP_在庫.企業CD"
 	        xSql = xSql & " AND TEMP_在庫_単価.企業食材CD = TEMP_在庫.企業食材CD"
 	        xSql = xSql & " AND TEMP_在庫_単価.店舗CD = TEMP_在庫.店舗CD"
@@ -2760,35 +2737,49 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
 	xSql = xSql & " AND [G_棚卸F].[年月日] = ?"
 	Call rParameterList.AddVarchar(vstrTanaoroshiDate, 10)
 
-    Set xObjArgument = New Argument_TenpoShiyoShokuzai 
-    xObjArgument.Select_ShiiresakiItem = True
-    xSql = xSql & " LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS 店舗使用食材"
-    Set xObjArgument = Nothing
-    xSql = xSql & "     ON 店舗使用食材.[企業CD] = [G_棚卸F].[企業CD]"
-    xSql = xSql & "     AND 店舗使用食材.[店舗CD] = [G_棚卸F].[店舗CD]"
-    xSql = xSql & "     AND 店舗使用食材.[企業食材CD] = [G_棚卸F].[企業食材CD]"
-    xSql = xSql & "     AND 店舗使用食材.[開始日] <= ? "
-    xSql = xSql & "     AND 店舗使用食材.[終了日] > ? "
-    Call rParameterList.AddVarchar(xstrTanaoroshiExecYM, 10)    '年月日:Varchar(10) ※棚卸実施年月
-    Call rParameterList.AddVarchar(xstrTanaoroshiExecYM, 10)    '年月日:Varchar(10) ※棚卸実施年月
-    xSql = xSql & " LEFT JOIN [M_在庫ｺﾝﾄﾛｰﾙ] WITH (NOLOCK) "
-    xSql = xSql & "     ON [M_在庫ｺﾝﾄﾛｰﾙ].[企業CD] = [G_棚卸F].[企業CD] "
-    xSql = xSql & " LEFT JOIN M_企業仕入先 WITH (NOLOCK) "
-    xSql = xSql & "     ON [M_企業仕入先].[企業CD] = [G_棚卸F].[企業CD] "
-    xSql = xSql & "     AND [M_企業仕入先].[仕入先CD] = 店舗使用食材.[仕入先CD] "
-    xSql = xSql & " LEFT JOIN [M_ｺﾝﾄﾛｰﾙ] WITH (NOLOCK) "
-    xSql = xSql & "     ON [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "	
 	
-	'==*在庫履歴情報のJoin【TEMP_在庫履歴】==
+	'==*在庫履歴情報のJoin【TEMP_在庫履歴】[VG_在庫DL_G_在庫履歴F]を参考に実装 ==
 	xSql = xSql & " LEFT JOIN ("
-	xSql = xSql & " SELECT"
-	xSql = xSql & " [G_在庫履歴F].[企業CD]"
-	xSql = xSql & ",[G_在庫履歴F].[店舗CD]"
-	xSql = xSql & ",[G_在庫履歴F].[部門CD]"
-	xSql = xSql & ",[G_在庫履歴F].[企業食材CD]"
-	xSql = xSql & ",[G_在庫履歴F].[当月末月別総平均単価]"
-	xSql = xSql & ",[G_在庫履歴F].[当月末棚卸金額]"
+    xSql = xSql & "     SELECT "
+    xSql = xSql & "         [G_在庫履歴F].[企業CD] "
+    xSql = xSql & "         , [G_在庫履歴F].[店舗CD] "
+    xSql = xSql & "         , [G_在庫履歴F].[部門CD] "
+    xSql = xSql & "         , [G_在庫履歴F].[企業食材CD] "
+    xSql = xSql & "         , CASE WHEN [M_在庫ｺﾝﾄﾛｰﾙ].[税込食材単価金額表示区分] = 2 "
+    xSql = xSql & "           THEN dbo.fn_在庫ダウンロード_食材在庫税抜金額 "
+    xSql = xSql & "            ( [G_在庫履歴F].[当月末棚卸金額] "
+    xSql = xSql & "             ,dbo.fn_Get月度終了日([G_在庫履歴F].[年月],[M_企業].[決算日],[M_企業].[月度ﾌﾗｸﾞ]) "
+    xSql = xSql & "             ,[VM_企業店舗食材].[新仕入先開始日] "
+    xSql = xSql & "             ,[VM_企業店舗食材].[消費税新区分開始日] "
+    xSql = xSql & "             ,[VM_企業店舗食材].[新消費税新区分開始日] "
+    xSql = xSql & "             ,[VM_企業店舗食材].[消費税区分] "
+    xSql = xSql & "             ,[VM_企業店舗食材].[新消費税区分] "
+    xSql = xSql & "             ,[VM_企業店舗食材].[消費税新区分] "
+    xSql = xSql & "             ,[VM_企業店舗食材].[新消費税新区分] "
+    xSql = xSql & "             ,[VM_企業店舗食材].[消費税率区分] "
+    xSql = xSql & "             ,[VM_企業店舗食材].[新消費税率区分] "
+    xSql = xSql & "             ,[M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] "
+    xSql = xSql & "             ,[M_ｺﾝﾄﾛｰﾙ].[旧消費税率] "
+    xSql = xSql & "             ,[M_ｺﾝﾄﾛｰﾙ].[新消費税率] "
+    xSql = xSql & "             ,[M_ｺﾝﾄﾛｰﾙ].[旧軽減税率] "
+    xSql = xSql & "             ,[M_ｺﾝﾄﾛｰﾙ].[新軽減税率] "
+    xSql = xSql & "             ) "
+    xSql = xSql & "           ELSE [G_在庫履歴F].[当月末棚卸金額] "
+    xSql = xSql & "           END AS [当月末棚卸金額] "
 	xSql = xSql & " FROM [G_在庫履歴F] WITH(NOLOCK)"
+    xSql = xSql & "     LEFT JOIN M_企業 WITH (NOLOCK) "
+    xSql = xSql & "         ON M_企業.企業CD = [G_在庫履歴F].[企業CD] "
+    xSql = xSql & "     LEFT JOIN [VM_企業店舗食材] "
+    xSql = xSql & "         ON [VM_企業店舗食材].[企業CD] = [G_在庫履歴F].[企業CD] "
+    xSql = xSql & "         AND [VM_企業店舗食材].[企業食材CD] = [G_在庫履歴F].[企業食材CD] "
+    xSql = xSql & "         AND [VM_企業店舗食材].[店舗CD] = [G_在庫履歴F].[店舗CD] "
+    xSql = xSql & "     LEFT JOIN [M_在庫ｺﾝﾄﾛｰﾙ] WITH (NOLOCK) "
+    xSql = xSql & "         ON [M_在庫ｺﾝﾄﾛｰﾙ].[企業CD] = [G_在庫履歴F].[企業CD] "
+    xSql = xSql & "     LEFT JOIN [M_企業仕入先] WITH (NOLOCK) "
+    xSql = xSql & "         ON [M_企業仕入先].[企業CD] = [G_在庫履歴F].[企業CD] "
+    xSql = xSql & "         AND [M_企業仕入先].[仕入先CD] = [VM_企業店舗食材].[仕入先CD] "
+    xSql = xSql & "     LEFT JOIN [M_ｺﾝﾄﾛｰﾙ] WITH (NOLOCK) "
+    xSql = xSql & "         ON [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
 	
 	xSql = xSql & " WHERE [G_在庫履歴F].[企業CD] =?"
 	Call rParameterList.AddNumeric(vlngKigyoCd, 8, 0)
@@ -2825,15 +2816,6 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
 	    Set xObjArgument = Nothing
 	    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreate_TanaoroshiInfoSubQuery12")
 	End If	
-
-    '==*税抜表示用の在庫履歴情報のJoin【VG_在庫DL_G_在庫履歴F】==
-    xSql = xSql & " LEFT JOIN VG_在庫DL_G_在庫履歴F AS TMP_在庫履歴_出力用"
-    xSql = xSql & "     ON TEMP_在庫.[企業CD] = TMP_在庫履歴_出力用.[企業CD] "
-    xSql = xSql & "     AND TEMP_在庫.[店舗CD] = TMP_在庫履歴_出力用.[店舗CD] "
-    xSql = xSql & "     AND TEMP_在庫.[部門CD] = TMP_在庫履歴_出力用.[部門CD] "
-    xSql = xSql & "     AND TEMP_在庫.[企業食材CD] = TMP_在庫履歴_出力用.[企業食材CD] "
-    xSql = xSql & "     AND TMP_在庫履歴_出力用.[年月] = ? "
-    Call rParameterList.AddVarchar(xstrTanaoroshiExecYM, 10)
     
     '==*WHERE句==
     xSql = xSql & " WHERE TEMP_在庫.[企業CD] = ?"
