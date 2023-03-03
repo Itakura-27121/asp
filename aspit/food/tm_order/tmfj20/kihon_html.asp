@@ -401,7 +401,7 @@ Call asCreateHtml_Common_Message
 				<%
 				Dim xintHacchuShienUriageShukkoMishoriKamiKubun
 				If aparrHatyuControlListCnt > 0 Then
-				    xintHacchuShienUriageShukkoMishoriKamiKubun = CInt(aparrHatyuControlList(P_CON_HACCHU_SHIEN_URIAGE_SHUKKO_MISHORI_KAMI_KUBUN,P_CON_FIRST_DATA))
+				    xintHacchuShienUriageShukkoMishoriKamiKubun = cfIIf(aparrHatyuControlList(P_CON_HACCHU_SHIEN_URIAGE_SHUKKO_MISHORI_KAMI_KUBUN,P_CON_FIRST_DATA), 1, 0)
 				Else
 				    xintHacchuShienUriageShukkoMishoriKamiKubun = 0
 				End If
