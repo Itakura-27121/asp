@@ -70,7 +70,7 @@ End Sub
 
     //数値チェック & カンマ編集　※入力チェックは行わない
     function afCanmaFormat(vObjct) {
-
+       
         if (afDeleteCanma(vObjct) == false) { return false; }
         vObjct.value = cfChgNumToStr(vObjct.value, 1);
         return true;
@@ -86,7 +86,7 @@ End Sub
     }
 
     function afDeleteCanma(vObjct) {
-
+        vObjct.value = vObjct.value.split(",").join("");
         //入力が無い場合、処理を抜ける
 	    if (vObjct.value == ''){
             return true;

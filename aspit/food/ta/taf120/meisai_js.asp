@@ -38,7 +38,8 @@ var J_CNT9 = 1000000000;
 
 //数値ﾁｪｯｸ & ｶﾝﾏ編集をはずす　※入力ﾁｪｯｸは行わない
 function afDeleteCanma(vObjct){
-
+    vObjct.value = vObjct.value.split(",").join("");
+    
 	//入力が無い場合、0をｾｯﾄ
 	if (vObjct.value == ''){vObjct.value = 0;}
 	//全角→半角へ
@@ -49,7 +50,6 @@ function afDeleteCanma(vObjct){
 
 	return true;
 }
-
 
 //S組数の合計値を算出
 function afSkumi(){
@@ -75,40 +75,6 @@ var jValue;
 	$("#midSkumi").html(jGoukei);		//精算組数合計
 	return true;
 }
-
-function afFormatCommaSkumi(xRow){
-    var jObject;
-    var jval;
-
-    jObject=document.frmMeisai.elements['txtSkumi' + xRow];
-    jval = jObject.value.split(",").join("");
-    jObject.value = cfChgNumToStr(jval);
-    afSkumi();
-}
-
-function afFormatCommaSkyaku(xRow){
-    var jObject;
-    var jval;
-    
-    jObject=document.frmMeisai.elements['txtSkyaku' + xRow];
-    jval = jObject.value.split(",").join("");
-    jObject.value = cfChgNumToStr(jval);
-    afSkyaku(xRow)
-    afSkyakuTan()
-}
-       
-function afFormatCommaSkin(xRow){
-    var jObject;
-    var jval;
-    
-    jObject=document.frmMeisai.elements['txtSkin' + xRow];
-    jval = jObject.value.split(",").join("");
-    jObject.value = cfChgNumToStr(jval);
-    afSkyaku(xRow)
-    afSkyakuTan()
-}
-
-
 
 //S客単価の算出
 function afSkyaku(vIdx){
@@ -176,38 +142,6 @@ var jTankaKei;
 	if (jKyaku==0 || jKingaku==0){jTankaKei=0}
 	$("#midStan").html(jTankaKei);	//精算客単価計
 	return true;
-}
-
-function afFormatCommaOkumi(xRow){
-    var jObject;
-    var jval;
-    
-    jObject=document.frmMeisai.elements['txtOkumi' + xRow];
-    jval = jObject.value.split(",").join("");
-    jObject.value = cfChgNumToStr(jval);
-    afOkumi()
-}
-
-function afFormatCommaOkyaku(xRow){
-    var jObject;
-    var jval;
-    
-    jObject=document.frmMeisai.elements['txtOkyaku' + xRow];
-    jval = jObject.value.split(",").join("");
-    jObject.value = cfChgNumToStr(jval);
-    afOkyaku(xRow)
-    afOkyakuTan()
-}
-
-function afFormatCommaOkin(xRow){
-    var jObject;
-    var jval;
-    
-    jObject=document.frmMeisai.elements['txtOkin' + xRow];
-    jval = jObject.value.split(",").join("");
-    jObject.value = cfChgNumToStr(jval);
-    afOkyaku(xRow)
-    afOkyakuTan()
 }
 
 //O組数の合計値を算出

@@ -320,7 +320,7 @@ Sub asMeisaiJavaScript()
 
     //数値ﾁｪｯｸ & ｶﾝﾏ編集をはずす　※入力ﾁｪｯｸは行わない
     function afDeleteCanma(vObject){
-
+        vObject.value = vObject.value.split(",").join("");
         //入力が無い場合、処理を抜ける
         if (afBlankCheck(vObject)==false){return true;}
 
@@ -365,7 +365,7 @@ Sub asMeisaiJavaScript()
     }	
 
     //値引後売上のｾｯﾄ
-    function afSetUriage(xHasu){	
+    function afSetUriage(xHasu){
 
         //各項目からｶﾝﾏ編集をはずす
         //総売上

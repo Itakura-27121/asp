@@ -323,7 +323,7 @@ Sub asMeisaiJavaScript()
 
     //数値ﾁｪｯｸ & ｶﾝﾏ編集をはずす　※入力ﾁｪｯｸは行わない
     function afDeleteCanma(vObjct){
-
+        vObjct.value = vObjct.value.split(",").join("");
         //入力が無い場合、0をｾｯﾄ
         if (vObjct.value == ''){vObjct.value = 0;}
         //全角→半角へ

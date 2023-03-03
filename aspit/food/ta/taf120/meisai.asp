@@ -741,7 +741,7 @@ Next
 		<td nowrap class="cell_field cell_right">
 			<%If apblnIsInputable Then%>
 			<input type=text maxlength=7 class="txtNum7 txt_right" name="txtSkumi<%=xCount%>" id="txtSkumi<%=xCount%>" value="<%= apstrTimeData(2,xIdx) %>"
-			       onchange="afSkumi();" onBlur="afFormatCommaSkumi(<%=xCount%>);"
+			       onchange="afSkumi();" 
 			       onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xSeisanTabIndex) %>"></input>
 			<%Else%>
 			<input type="hidden" name="txtSkumi<%=xCount%>" value="<%= apstrTimeData(2,xIdx) %>">
@@ -752,7 +752,7 @@ Next
 		<td nowrap class="cell_field cell_right">
 			<%If apblnIsInputable Then%>
 			<input type=text maxlength=7 class="txtNum7 txt_right" name="txtSkyaku<%=xCount%>" value="<%= apstrTimeData(3,xIdx) %>"
-			       onchange="if (afSkyaku(<%=xCount%>)){afSkyakuTan();}" onBlur="afFormatCommaSkyaku(<%=xCount%>);"
+			       onchange="if (afSkyaku(<%=xCount%>)){afSkyakuTan();}" 
 			       onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xSeisanTabIndex) %>"></input>
 			<%Else%>
 			<input type="hidden" name="txtSkyaku<%=xCount%>" value="<%= apstrTimeData(3,xIdx) %>">
@@ -763,7 +763,7 @@ Next
 		<td nowrap class="cell_field cell_right">
 			<%If apblnIsInputable Then%>
 			<input type=text maxlength=11 class="txtNum11 txt_right" name="txtSkin<%=xCount%>" value="<%= apstrTimeData(4,xIdx) %>"
-			       onchange="if (afSkyaku(<%=xCount%>)){afSkyakuTan();}" onBlur="afFormatCommaSkin(<%=xCount%>);"
+			       onchange="if (afSkyaku(<%=xCount%>)){afSkyakuTan();}" 
 			       onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xSeisanTabIndex) %>"></input>
 			<%Else%>
 			<input type="hidden" name="txtSkin<%=xCount%>" value="<%= apstrTimeData(4,xIdx) %>">
@@ -778,7 +778,7 @@ Next
 		<td nowrap class="cell_field cell_right">
 			<%If apblnIsInputable Then%>
 			<input type=text maxlength=7 class="txtNum7 txt_right" name="txtOkumi<%=xCount%>" value="<%= apstrTimeData(6,xIdx) %>"
-			       onchange="afOkumi();"onBlur="afFormatCommaOkumi(<%=xCount%>);"
+			       onchange="afOkumi();"
 			       onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xOrderTabIndex) %>"></input>
 			<%Else%>
 			<input type="hidden" name="txtOkumi<%=xCount%>" value="<%= apstrTimeData(6,xIdx) %>">
@@ -789,7 +789,7 @@ Next
 		<td nowrap class="cell_field cell_right">
 			<%If apblnIsInputable Then%>
 			<input type=text maxlength=7 class="txtNum7 txt_right" name="txtOkyaku<%=xCount%>" value="<%= apstrTimeData(7,xIdx) %>"
-			       onchange="if (afOkyaku(<%=xCount%>)){afOkyakuTan();}" onBlur="afFormatCommaOkyaku(<%=xCount%>);"
+			       onchange="if (afOkyaku(<%=xCount%>)){afOkyakuTan();}" 
 			       onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xOrderTabIndex) %>"></input>
 			<%Else%>
 			<input type="hidden" name="txtOkyaku<%=xCount%>" value="<%= apstrTimeData(7,xIdx) %>">
@@ -800,7 +800,7 @@ Next
 		<td nowrap class="cell_field cell_right">
 			<%If apblnIsInputable Then%>
 			<input type=text maxlength=11 class="txtNum11 txt_right" name="txtOkin<%=xCount%>" value="<%= apstrTimeData(8,xIdx) %>"
-			       onchange="if (afOkyaku(<%=xCount%>)){afOkyakuTan();}" onBlur="afFormatCommaOkin(<%=xCount%>);"
+			       onchange="if (afOkyaku(<%=xCount%>)){afOkyakuTan();}" 
 			       onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xOrderTabIndex) %>"></input>
 			<%Else%>
 			<input type="hidden" name="txtOkin<%=xCount%>" value="<%= apstrTimeData(8,xIdx) %>">
