@@ -12,6 +12,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 16.7.21  No.16_026 ƒŒƒXƒ|ƒ“ƒX‘Î‰ži‘OTŽÀÑjby “¡–{
 '*              : Rev 18.2.22  No.17_082 –¢ŒŸ•iˆê——A’I‰µˆê——•\A’I‰µ‹L“ü•\‚Ìƒ^ƒCƒ€ƒAƒEƒgƒGƒ‰[‰ü‘P (s-814) By –î–“
 '*              : Rev 21.8.27  No.261 ”­’Žx‰‡‹@”\‚Ì‹­‰»is-1122jBy ìã
+'*              : Rev 23.3.2   V2A9-447 ”­’Žx‰‡ƒVƒXƒeƒ€‚É‚¨‚¯‚é”­’“ü—ÍŽ©“®XV‹@”\is-1204j by ‹g‘º
 '************************************************************************
 
 'yƒfƒoƒbƒOƒ‚[ƒhƒtƒ‰ƒOz
@@ -198,8 +199,8 @@ Const P_CON_HACCHU_UL_RESULT_FILE_CREATE_RECORD	= 35	'”­’UL_XVŒ‹‰Êƒtƒ@ƒCƒ‹ì
 Const P_CON_SOFTMERIT_USE_FLG	= 36	'¿ÌÒØŽg—pÌ×¸Þ
 Const P_CON_MIKENPIN_JIDOU_KENSAKU_FLAG			= 37	'–¢ŒŸ•iŽ©“®ŒŸõƒtƒ‰ƒO
 
-Const P_CON_USER_ID    					= 38	'ƒ†[ƒUID
-Const P_CON_KOUSHIN_DAY   				= 39	'XV“ú•t
+Const P_CON_HACCHU_SHIEN_URIAGE_SHUKKO_MISHORI_KAMI_KUBUN	= 38	'”­’Žx‰‡”„ãoŒÉ–¢ˆ—‰Á–¡‹æ•ª
+
 
 
 'y”z—ñÅ‰‚Ìƒf[ƒ^z

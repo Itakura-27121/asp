@@ -1,0 +1,12 @@
+<div style="width:670px;min-height:80px;">
+	<input type="hidden" class="LayerHeight" value="120">
+    <img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
+    <div class="divTitleBox1 divTitleBox1_th">
+        <div class="divTitleBox2 divTitleBox2_th">
+            <div class="divTitleBox3">「発注支援売上出庫未処理加味区分」の説明</div>
+        </div>
+    </div>
+    <div class="divDescriptionFrame" style="margin-top: 10px; line-height:14px;">
+        発注支援の理論在庫数に売上出庫未処理のメニュー別売上データ（速報含む）を加味するかどうかを設定します。
+    </div>
+</div>
