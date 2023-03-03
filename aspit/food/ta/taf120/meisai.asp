@@ -8,7 +8,6 @@
 '*                : Rev 15.8.26 内税消費税の減算を削除  by 樋野
 '*                : Rev 22.6.3   V2A9-386 売上日報入力の入力欄移動でEnterキーが使えない件（help-7873） by 松尾
 '*                : Rev 23.1.20 V2A9-428 NECﾓﾊﾞｲﾙの時間別売上ｴﾗｰの対応（s-1193）by メーダーヴィ
-'*                : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 %>
 
@@ -740,7 +739,7 @@ Next
 		<%'積算時間 - 組数(txtSkumi*)%>
 		<td nowrap class="cell_field cell_right">
 			<%If apblnIsInputable Then%>
-			<input type=text maxlength=7 class="txtNum7 txt_right" name="txtSkumi<%=xCount%>" id="txtSkumi<%=xCount%>" value="<%= apstrTimeData(2,xIdx) %>"
+			<input type=text maxlength=7 class="txtNum7 txt_right" name="txtSkumi<%=xCount%>" value="<%= apstrTimeData(2,xIdx) %>"
 			       onchange="afSkumi();" 
 			       onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xSeisanTabIndex) %>"></input>
 			<%Else%>
