@@ -15,6 +15,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*              : Rev 15.9.3   №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*              : Rev 17.9.27  No.17_055 シフト休憩対応（s-759） 休憩時間入力対応 by 吉村
 '*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No14 by 吉村
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
     
     '--------------------------------------------------
@@ -1108,7 +1109,7 @@ function asResizeMeisai() {
         }
     }
     <%'全項目表示ボタンの位置調整'%>
-    var xDisplayAllTop = 35;
+    var xDisplayAllTop = 40;
     if (apMeisaiSearchResult.intExecKubun == <% = P_CON_EXEC_KUBUN_REFER %> || apMeisaiSearchResult.intExecKubun == <% = P_CON_EXEC_KUBUN_COPY %>) {
         xDisplayAllTop += 22;
     }
