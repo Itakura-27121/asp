@@ -2157,7 +2157,7 @@ function afCheckKobetsuDeleteEigyosho(vHaisoKbn,vJyouiID,vHaikaID) {
 
     if (vHaisoKbn === 1) {
         for (xIdx = 1; xIdx <= xRecordAmount; xIdx++) {
-            if ($("#hidHaikaTenpoExistFlg_" + xIdx).val() === "1") {
+            if ($("#hidHaikaTenpoExistFlg_" + xIdx).val() === "0") {
                 xErrorNumList.push(xIdx);
             }
         }
