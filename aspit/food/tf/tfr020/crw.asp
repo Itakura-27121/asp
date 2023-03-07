@@ -12,6 +12,7 @@
 '*          　      : Rev 19.2.4 No.17_088 勤怠大改修PJ_2次（s-682） by 岩武
 '*                  : Rev 19.3.20 勤怠基本マスタ未登録時のバグ対応 by 岩武
 '*                  : Rev 21.5.12 No.175 FC機能の強化 by 倉元
+'*                  : Rev 23.3.3  V2A9-502 日次損益表と勤怠一覧表（日別）の人件費が合わない不具合対応(help-8899) by 末永
 '************************************************************************
 %>
 Response.Charset = "Shift_JIS"
@@ -948,6 +949,7 @@ Function afInsertData(apstrDate, apstrDateDiff)
 '*  更新履歴　  : Rev 13.4.25 新規作成 by 佐藤
 '*          　  : Rev 17.8.9 日次損益表・店舗別日次損益表への振替原価反映(S-565) by 矢俣
 '*          　  : Rev 19.2.4 No.17_088 勤怠大改修PJ_2次（s-682） by 岩武
+'*              : Rev 23.3.6  V2A9-502 日次損益表と勤怠一覧表（日別）の人件費が合わない不具合対応(help-8899) by 末永
 '************************************************************************
 Dim apintidx
 Dim xCnt
@@ -1199,29 +1201,25 @@ Dim xDateT
 		agstrSQL = agstrSQL & "  FROM ("
 		If apstrKintaiUseKubun = P_CON_KINTAI_USE_KUBUN_BOTH Or apstrKintaiUseKubun = P_CON_KINTAI_USE_KUBUN_BEFORE_2018 Then
 			'勤怠2018以前
-			agstrSQL = agstrSQL & "SELECT B_日別実働時間F.企業CD"
-			agstrSQL = agstrSQL & "     , B_日別実働時間F.店舗CD"
-			agstrSQL = agstrSQL & "	    , B_日別実働時間F.年月日"
+			agstrSQL = agstrSQL & "SELECT TBL_勤怠.企業CD"
+			agstrSQL = agstrSQL & "     , TBL_勤怠.店舗CD"
+			agstrSQL = agstrSQL & "	    , TBL_勤怠.年月日"
 			agstrSQL = agstrSQL & "	    , (SUM(B_日別実働時間F.人件費)"
-			agstrSQL = agstrSQL & " + ISNULL(SUM(TBL_勤怠ｻﾌﾞ.月給人件費),0)"
+			agstrSQL = agstrSQL & " + ISNULL(SUM(TBL_勤怠.月給人件費),0)"
 			If apintKoutuuhi = 0 Then
 				'交通費含む
-				agstrSQL = agstrSQL & " + ISNULL(SUM(TBL_勤怠ｻﾌﾞ.交通費),0)"
-				agstrSQL = agstrSQL & " + ISNULL(SUM(TBL_勤怠ｻﾌﾞ.応援交通費),0)"
+				agstrSQL = agstrSQL & " + ISNULL(SUM(TBL_勤怠.交通費),0)"
+				agstrSQL = agstrSQL & " + ISNULL(SUM(TBL_勤怠.応援交通費),0)"
 				agstrSQL = agstrSQL & " + ISNULL(SUM(SUB_応援先.応援交通費),0)"
 			End If
 			If apintCountMoney = 0 Then
 				'ｶｳﾝﾄ金額含む
-				agstrSQL = agstrSQL & " + ISNULL(SUM(TBL_勤怠ｻﾌﾞ.ｶｳﾝﾄ金額1),0)"
-				agstrSQL = agstrSQL & " + ISNULL(SUM(TBL_勤怠ｻﾌﾞ.ｶｳﾝﾄ金額2),0)"
-				agstrSQL = agstrSQL & " + ISNULL(SUM(TBL_勤怠ｻﾌﾞ.ｶｳﾝﾄ金額3),0)"
+				agstrSQL = agstrSQL & " + ISNULL(SUM(TBL_勤怠.ｶｳﾝﾄ金額1),0)"
+				agstrSQL = agstrSQL & " + ISNULL(SUM(TBL_勤怠.ｶｳﾝﾄ金額2),0)"
+				agstrSQL = agstrSQL & " + ISNULL(SUM(TBL_勤怠.ｶｳﾝﾄ金額3),0)"
 			End If
 			agstrSQL = agstrSQL & "	      ) AS 人件費 "
-			agstrSQL = agstrSQL & "  FROM B_日別実働時間F WITH(NOLOCK)"
-			agstrSQL = agstrSQL & "  INNER JOIN M_勤怠基本 WITH(NOLOCK)"
-			agstrSQL = agstrSQL & "  ON B_日別実働時間F.企業CD = M_勤怠基本.企業CD"
-			agstrSQL = agstrSQL & "  AND M_勤怠基本.勤怠使用区分 = " & P_CON_KINTAI_USE_KUBUN_BEFORE_2018
-			agstrSQL = agstrSQL & "  LEFT JOIN"
+			agstrSQL = agstrSQL & "  FROM"
 			agstrSQL = agstrSQL & "       (SELECT B_勤怠F.企業CD"
 			agstrSQL = agstrSQL & "             , B_勤怠F.年月日"
 			agstrSQL = agstrSQL & "             , B_勤怠F.店舗CD"
@@ -1246,19 +1244,28 @@ Dim xDateT
 			agstrSQL = agstrSQL & "           AND B_勤怠F.社員CD = B_応援F.社員CD"
 			agstrSQL = agstrSQL & "           AND B_勤怠F.年月日 = B_応援F.年月日"
 			agstrSQL = agstrSQL & "           AND B_応援F.交通費支払元 = 0 "
+			agstrSQL = agstrSQL & "          INNER JOIN"
+			agstrSQL = agstrSQL & "               M_社員 WITH(NOLOCK)"
+			agstrSQL = agstrSQL & "            ON B_勤怠F.企業CD = M_社員.企業CD"
+			agstrSQL = agstrSQL & "           AND B_勤怠F.社員CD = M_社員.社員CD"
 			agstrSQL = agstrSQL & "         WHERE B_勤怠F.企業CD = " & agintKigyoCd
 			agstrSQL = agstrSQL & "           AND B_勤怠F.店舗CD IN (" & agstrTenpoData & ") "
-			agstrSQL = agstrSQL & "           AND B_勤怠F.年月日 = '" & apstrDate & "'"		
+			agstrSQL = agstrSQL & "           AND B_勤怠F.年月日 = '" & apstrDate & "'"
+			agstrSQL = agstrSQL & "           AND (B_勤怠F.勤務区分 <> 2 OR M_社員.給与区分 = 0) "
 			agstrSQL = agstrSQL & "         GROUP BY"
 			agstrSQL = agstrSQL & "               B_勤怠F.企業CD"
 			agstrSQL = agstrSQL & "             , B_勤怠F.年月日"
 			agstrSQL = agstrSQL & "             , B_勤怠F.店舗CD"
 			agstrSQL = agstrSQL & "             , B_勤怠F.部署CD"
-			agstrSQL = agstrSQL & "       ) AS TBL_勤怠ｻﾌﾞ"
-			agstrSQL = agstrSQL & "    ON B_日別実働時間F.企業CD = TBL_勤怠ｻﾌﾞ.企業CD"
-			agstrSQL = agstrSQL & "   AND B_日別実働時間F.店舗CD = TBL_勤怠ｻﾌﾞ.店舗CD"
-			agstrSQL = agstrSQL & "   AND B_日別実働時間F.年月日 = TBL_勤怠ｻﾌﾞ.年月日"
-			agstrSQL = agstrSQL & "   AND B_日別実働時間F.部署CD = TBL_勤怠ｻﾌﾞ.部署CD"
+			agstrSQL = agstrSQL & "       ) AS TBL_勤怠"
+			agstrSQL = agstrSQL & "  LEFT JOIN B_日別実働時間F WITH(NOLOCK)"
+			agstrSQL = agstrSQL & "    ON B_日別実働時間F.企業CD = TBL_勤怠.企業CD"
+			agstrSQL = agstrSQL & "   AND B_日別実働時間F.店舗CD = TBL_勤怠.店舗CD"
+			agstrSQL = agstrSQL & "   AND B_日別実働時間F.年月日 = TBL_勤怠.年月日"
+			agstrSQL = agstrSQL & "   AND B_日別実働時間F.部署CD = TBL_勤怠.部署CD"
+			agstrSQL = agstrSQL & "  INNER JOIN M_勤怠基本 WITH(NOLOCK)"
+			agstrSQL = agstrSQL & "  ON TBL_勤怠.企業CD = M_勤怠基本.企業CD"
+			agstrSQL = agstrSQL & "  AND M_勤怠基本.勤怠使用区分 = " & P_CON_KINTAI_USE_KUBUN_BEFORE_2018
 			'Rev 13.8.8 edit 交通費支払元店舗が複数存在した場合に人件費が複数計上されてしまうバグ対応
 			'--Start
 			'agstrSQL = agstrSQL & "  LEFT JOIN B_応援F SUB_応援先"
@@ -1269,28 +1276,28 @@ Dim xDateT
 			agstrSQL = agstrSQL & "        GROUP BY 企業CD, 店舗CD, 年月日, 部署CD"
 			agstrSQL = agstrSQL & "       ) SUB_応援先"
 			'--End
-			agstrSQL = agstrSQL & "    ON B_日別実働時間F.企業CD = SUB_応援先.企業CD"
-			agstrSQL = agstrSQL & "   AND B_日別実働時間F.店舗CD = SUB_応援先.店舗CD"
-			agstrSQL = agstrSQL & "   AND B_日別実働時間F.年月日 = SUB_応援先.年月日"
-			agstrSQL = agstrSQL & "   AND B_日別実働時間F.部署CD = SUB_応援先.部署CD"
+			agstrSQL = agstrSQL & "    ON TBL_勤怠.企業CD = SUB_応援先.企業CD"
+			agstrSQL = agstrSQL & "   AND TBL_勤怠.店舗CD = SUB_応援先.店舗CD"
+			agstrSQL = agstrSQL & "   AND TBL_勤怠.年月日 = SUB_応援先.年月日"
+			agstrSQL = agstrSQL & "   AND TBL_勤怠.部署CD = SUB_応援先.部署CD"
 			'Reb 13.8.8 edit
 			'agstrSQL = agstrSQL & "   AND SUB_応援先.交通費支払元 = 1 "
-			agstrSQL = agstrSQL & " WHERE B_日別実働時間F.企業CD = " & agintKigyoCd
-			agstrSQL = agstrSQL & "   AND B_日別実働時間F.店舗CD IN (" & agstrTenpoData & ") "
-			agstrSQL = agstrSQL & "   AND B_日別実働時間F.年月日 = '" & apstrDate & "'"
+			agstrSQL = agstrSQL & " WHERE TBL_勤怠.企業CD = " & agintKigyoCd
+			agstrSQL = agstrSQL & "   AND TBL_勤怠.店舗CD IN (" & agstrTenpoData & ") "
+			agstrSQL = agstrSQL & "   AND TBL_勤怠.年月日 = '" & apstrDate & "'"
 			agstrSQL = agstrSQL & " GROUP BY"
-			agstrSQL = agstrSQL & "       B_日別実働時間F.企業CD"
-			agstrSQL = agstrSQL & "     , B_日別実働時間F.店舗CD"
-			agstrSQL = agstrSQL & "     , B_日別実働時間F.年月日"
+			agstrSQL = agstrSQL & "       TBL_勤怠.企業CD"
+			agstrSQL = agstrSQL & "     , TBL_勤怠.店舗CD"
+			agstrSQL = agstrSQL & "     , TBL_勤怠.年月日"
 		End If
 		If apstrKintaiUseKubun = P_CON_KINTAI_USE_KUBUN_BOTH Then
 			agstrSQL = agstrSQL & " UNION ALL "
 		End If
 		If apstrKintaiUseKubun = P_CON_KINTAI_USE_KUBUN_BOTH Or apstrKintaiUseKubun = P_CON_KINTAI_USE_KUBUN_AFTER_2018 Then
 			'勤怠2018移行済み
-			agstrSQL = agstrSQL & "SELECT B_日別実働時間F.企業CD"
-			agstrSQL = agstrSQL & "     , B_日別実働時間F.店舗CD"
-			agstrSQL = agstrSQL & "	    , B_日別実働時間F.年月日"
+			agstrSQL = agstrSQL & "SELECT TBL_勤怠実績.企業CD"
+			agstrSQL = agstrSQL & "     , TBL_勤怠実績.店舗CD"
+			agstrSQL = agstrSQL & "	    , TBL_勤怠実績.年月日"
 			agstrSQL = agstrSQL & "	    , (SUM(B_日別実働時間F.人件費)"
 			agstrSQL = agstrSQL & " + ISNULL(SUM(TBL_勤怠実績.月給人件費),0)"
 			If apintKoutuuhi = 0 Then
@@ -1313,11 +1320,7 @@ Dim xDateT
 				agstrSQL = agstrSQL & " + ISNULL(SUM(SUB_応援ｶｳﾝﾄ金額.ｶｳﾝﾄ金額5),0)"
 			End If
 			agstrSQL = agstrSQL & "	      ) AS 人件費 "
-			agstrSQL = agstrSQL & "  FROM B_日別実働時間F WITH(NOLOCK)"
-			agstrSQL = agstrSQL & "  INNER JOIN M_勤怠基本 WITH(NOLOCK)"
-			agstrSQL = agstrSQL & "  ON B_日別実働時間F.企業CD = M_勤怠基本.企業CD"
-			agstrSQL = agstrSQL & "  AND M_勤怠基本.勤怠使用区分 = " & P_CON_KINTAI_USE_KUBUN_AFTER_2018
-			agstrSQL = agstrSQL & "  LEFT JOIN"
+			agstrSQL = agstrSQL & "  FROM"
 			agstrSQL = agstrSQL & "       (SELECT B_勤怠実績F.企業CD"
 			agstrSQL = agstrSQL & "             , B_勤怠実績F.年月日"
 			agstrSQL = agstrSQL & "             , B_勤怠実績F.店舗CD"
@@ -1342,29 +1345,38 @@ Dim xDateT
 			agstrSQL = agstrSQL & "            ON B_勤怠実績F.企業CD = B_勤怠ｻﾌﾞF.企業CD"
 			agstrSQL = agstrSQL & "           AND B_勤怠実績F.社員CD = B_勤怠ｻﾌﾞF.社員CD"
 			agstrSQL = agstrSQL & "           AND B_勤怠実績F.年月日 = B_勤怠ｻﾌﾞF.年月日"
+			agstrSQL = agstrSQL & "          INNER JOIN"
+			agstrSQL = agstrSQL & "               M_社員 WITH(NOLOCK)"
+			agstrSQL = agstrSQL & "            ON B_勤怠実績F.企業CD = M_社員.企業CD"
+			agstrSQL = agstrSQL & "           AND B_勤怠実績F.社員CD = M_社員.社員CD"
 			agstrSQL = agstrSQL & "         WHERE B_勤怠実績F.企業CD = " & agintKigyoCd
 			agstrSQL = agstrSQL & "           AND B_勤怠実績F.店舗CD IN (" & agstrTenpoData & ") "
 			agstrSQL = agstrSQL & "           AND B_勤怠実績F.年月日 = '" & apstrDate & "'"		
+			agstrSQL = agstrSQL & "           AND (B_勤怠実績F.勤務区分 <> 2 OR M_社員.給与区分 = 0) "
 			agstrSQL = agstrSQL & "         GROUP BY"
 			agstrSQL = agstrSQL & "               B_勤怠実績F.企業CD"
 			agstrSQL = agstrSQL & "             , B_勤怠実績F.年月日"
 			agstrSQL = agstrSQL & "             , B_勤怠実績F.店舗CD"
 			agstrSQL = agstrSQL & "             , B_勤怠実績F.部署CD"
 			agstrSQL = agstrSQL & "       ) AS TBL_勤怠実績"
+			agstrSQL = agstrSQL & "  LEFT JOIN B_日別実働時間F WITH(NOLOCK)"
 			agstrSQL = agstrSQL & "    ON B_日別実働時間F.企業CD = TBL_勤怠実績.企業CD"
 			agstrSQL = agstrSQL & "   AND B_日別実働時間F.店舗CD = TBL_勤怠実績.店舗CD"
 			agstrSQL = agstrSQL & "   AND B_日別実働時間F.年月日 = TBL_勤怠実績.年月日"
 			agstrSQL = agstrSQL & "   AND B_日別実働時間F.部署CD = TBL_勤怠実績.部署CD"
+			agstrSQL = agstrSQL & "  INNER JOIN M_勤怠基本 WITH(NOLOCK)"
+			agstrSQL = agstrSQL & "  ON TBL_勤怠実績.企業CD = M_勤怠基本.企業CD"
+			agstrSQL = agstrSQL & "  AND M_勤怠基本.勤怠使用区分 = " & P_CON_KINTAI_USE_KUBUN_AFTER_2018
 			agstrSQL = agstrSQL & "  LEFT JOIN ("
 			agstrSQL = agstrSQL & "       SELECT 企業CD, 店舗CD, 年月日, 部署CD, SUM(応援交通費) AS 応援交通費"
 			agstrSQL = agstrSQL & "         FROM B_応援実績F WITH(NOLOCK)"
 			agstrSQL = agstrSQL & "        WHERE 交通費支払元 = 1"
 			agstrSQL = agstrSQL & "        GROUP BY 企業CD, 店舗CD, 年月日, 部署CD"
 			agstrSQL = agstrSQL & "       ) SUB_応援先"
-			agstrSQL = agstrSQL & "    ON B_日別実働時間F.企業CD = SUB_応援先.企業CD"
-			agstrSQL = agstrSQL & "   AND B_日別実働時間F.店舗CD = SUB_応援先.店舗CD"
-			agstrSQL = agstrSQL & "   AND B_日別実働時間F.年月日 = SUB_応援先.年月日"
-			agstrSQL = agstrSQL & "   AND B_日別実働時間F.部署CD = SUB_応援先.部署CD"
+			agstrSQL = agstrSQL & "    ON TBL_勤怠実績.企業CD = SUB_応援先.企業CD"
+			agstrSQL = agstrSQL & "   AND TBL_勤怠実績.店舗CD = SUB_応援先.店舗CD"
+			agstrSQL = agstrSQL & "   AND TBL_勤怠実績.年月日 = SUB_応援先.年月日"
+			agstrSQL = agstrSQL & "   AND TBL_勤怠実績.部署CD = SUB_応援先.部署CD"
 			agstrSQL = agstrSQL & "  LEFT JOIN ("
 			agstrSQL = agstrSQL & "       SELECT 企業CD, 店舗CD, 年月日, 部署CD"
 			agstrSQL = agstrSQL & "            , SUM(ｶｳﾝﾄ金額1) AS ｶｳﾝﾄ金額1"
@@ -1375,17 +1387,17 @@ Dim xDateT
 			agstrSQL = agstrSQL & "         FROM B_応援実績F WITH(NOLOCK)"
 			agstrSQL = agstrSQL & "        GROUP BY 企業CD, 店舗CD, 年月日, 部署CD"
 			agstrSQL = agstrSQL & "       ) SUB_応援ｶｳﾝﾄ金額"
-			agstrSQL = agstrSQL & "    ON B_日別実働時間F.企業CD = SUB_応援ｶｳﾝﾄ金額.企業CD"
-			agstrSQL = agstrSQL & "   AND B_日別実働時間F.店舗CD = SUB_応援ｶｳﾝﾄ金額.店舗CD"
-			agstrSQL = agstrSQL & "   AND B_日別実働時間F.年月日 = SUB_応援ｶｳﾝﾄ金額.年月日"
-			agstrSQL = agstrSQL & "   AND B_日別実働時間F.部署CD = SUB_応援ｶｳﾝﾄ金額.部署CD"
-			agstrSQL = agstrSQL & " WHERE B_日別実働時間F.企業CD = " & agintKigyoCd
-			agstrSQL = agstrSQL & "   AND B_日別実働時間F.店舗CD IN (" & agstrTenpoData & ") "
-			agstrSQL = agstrSQL & "   AND B_日別実働時間F.年月日 = '" & apstrDate & "'"
+			agstrSQL = agstrSQL & "    ON TBL_勤怠実績.企業CD = SUB_応援ｶｳﾝﾄ金額.企業CD"
+			agstrSQL = agstrSQL & "   AND TBL_勤怠実績.店舗CD = SUB_応援ｶｳﾝﾄ金額.店舗CD"
+			agstrSQL = agstrSQL & "   AND TBL_勤怠実績.年月日 = SUB_応援ｶｳﾝﾄ金額.年月日"
+			agstrSQL = agstrSQL & "   AND TBL_勤怠実績.部署CD = SUB_応援ｶｳﾝﾄ金額.部署CD"
+			agstrSQL = agstrSQL & " WHERE TBL_勤怠実績.企業CD = " & agintKigyoCd
+			agstrSQL = agstrSQL & "   AND TBL_勤怠実績.店舗CD IN (" & agstrTenpoData & ") "
+			agstrSQL = agstrSQL & "   AND TBL_勤怠実績.年月日 = '" & apstrDate & "'"
 			agstrSQL = agstrSQL & " GROUP BY"
-			agstrSQL = agstrSQL & "       B_日別実働時間F.企業CD"
-			agstrSQL = agstrSQL & "     , B_日別実働時間F.店舗CD"
-			agstrSQL = agstrSQL & "     , B_日別実働時間F.年月日"
+			agstrSQL = agstrSQL & "       TBL_勤怠実績.企業CD"
+			agstrSQL = agstrSQL & "     , TBL_勤怠実績.店舗CD"
+			agstrSQL = agstrSQL & "     , TBL_勤怠実績.年月日"
 		End If
 		agstrSQL = agstrSQL & " ) TMP_人件費"
 		agstrSQL = agstrSQL & " GROUP BY"
