@@ -13,6 +13,7 @@ Sub asCreateHtml_Meisai()
 '*  　　　　    : Rev 15.8.11  No.15_035 店舗ごと部署作成・60進法表示対応 by 江崎
 '*            　: Rev 15.8.31 自動チェックツールの判定箇所を修正 by 力久
 '*              : Rev 15.10.6 部署管理単位が１つ以上店舗単位管理の場合、従業員検索の部署セレクトが店舗連動するように修正 by 西野
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 
 '--------------------------------------------------
@@ -283,6 +284,11 @@ Sub asCreateHtml_Meisai()
 	<input type="hidden" aspitignore="true" id="idSelect_Common_Func_AjaxWaitShow" value="afAjaxWaitShow" />
 	<input type="hidden" aspitignore="true" id="idSelect_Common_Func_AjaxWaitHide" value="afAjaxWaitHide" />
 	<input type="hidden" aspitignore="true" id="idSelect_Common_Func_EscapeSJIS"   value="afAjaxSearch_EscapeSJIS" />
+
+    <%'帳票設定項目 %>
+    <input type="hidden" id="hidPage" />
+    <input type="hidden" id="hidDate" />
+    <input type="hidden" id="hidTime" />
 </td></tr></table>
 </div>
 </form>
