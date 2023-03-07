@@ -2759,6 +2759,8 @@ Function afUpdateWork_OutputPrice()
     xSql = xSql & "     AND TMP.[Šé‹ÆCD] = SVG_’I‰µˆê——•\2015.[Šé‹ÆCD] "
     xSql = xSql & "     AND TMP.[Šé‹ÆHÞCD] = SVG_’I‰µˆê——•\2015.[Šé‹ÆHÞCD] "
     xSql = xSql & "     AND TMP.[’I‰µŽÀŽ{“ú] = SVG_’I‰µˆê——•\2015.[’I‰µŽÀŽ{“ú] "
+    xSql = xSql & "     AND TMP.[“X•ÜCD] = SVG_’I‰µˆê——•\2015.[“X•ÜCD] "
+
 
     xParameterList.CommandTimeout = 120
 
