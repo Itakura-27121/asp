@@ -1204,7 +1204,7 @@ Dim xDateT
 			agstrSQL = agstrSQL & "SELECT TBL_勤怠.企業CD"
 			agstrSQL = agstrSQL & "     , TBL_勤怠.店舗CD"
 			agstrSQL = agstrSQL & "	    , TBL_勤怠.年月日"
-			agstrSQL = agstrSQL & "	    , (SUM(B_日別実働時間F.人件費)"
+			agstrSQL = agstrSQL & "	    , (SUM(ISNULL(B_日別実働時間F.人件費,0))"
 			agstrSQL = agstrSQL & " + ISNULL(SUM(TBL_勤怠.月給人件費),0)"
 			If apintKoutuuhi = 0 Then
 				'交通費含む
@@ -1298,7 +1298,7 @@ Dim xDateT
 			agstrSQL = agstrSQL & "SELECT TBL_勤怠実績.企業CD"
 			agstrSQL = agstrSQL & "     , TBL_勤怠実績.店舗CD"
 			agstrSQL = agstrSQL & "	    , TBL_勤怠実績.年月日"
-			agstrSQL = agstrSQL & "	    , (SUM(B_日別実働時間F.人件費)"
+			agstrSQL = agstrSQL & "	    , (SUM(ISNULL(B_日別実働時間F.人件費,0))"
 			agstrSQL = agstrSQL & " + ISNULL(SUM(TBL_勤怠実績.月給人件費),0)"
 			If apintKoutuuhi = 0 Then
 				'交通費含む

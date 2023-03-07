@@ -831,7 +831,7 @@ Dim xResultCode
 			xSql = xSql & "          MAIN.企業CD AS 企業CD "
 			xSql = xSql & "         ,MAIN.店舗CD AS 店舗CD "
 			xSql = xSql & "         ,MAIN.年月日 AS 年月日 "
-			xSql = xSql & "         ,SUM(SUB.人件費) + SUM(ISNULL(MAIN.月給人件費,0)) "
+			xSql = xSql & "         ,SUM(ISNULL(SUB.人件費,0)) + SUM(ISNULL(MAIN.月給人件費,0)) "
 			If apstrKoutuuhi = 0 Then '交通費表示
 				xSql = xSql & "          + SUM(ISNULL(MAIN.交通費,0)) "
 				xSql = xSql & "          + SUM(ISNULL(MAIN.応援交通費,0)) + SUM(ISNULL(SUB_応援先.応援交通費,0)) "
@@ -912,7 +912,7 @@ Dim xResultCode
 			xSql = xSql & "          MAIN.企業CD AS 企業CD "
 			xSql = xSql & "         ,MAIN.店舗CD AS 店舗CD "
 			xSql = xSql & "         ,MAIN.年月日 AS 年月日 "
-			xSql = xSql & "         ,SUM(SUB.人件費) + SUM(ISNULL(MAIN.月給人件費,0)) "
+			xSql = xSql & "         ,SUM(ISNULL(SUB.人件費,0)) + SUM(ISNULL(MAIN.月給人件費,0)) "
 			If apstrKoutuuhi = 0 Then '交通費表示
 				xSql = xSql & "          + SUM(ISNULL(MAIN.交通費,0)) "
 				xSql = xSql & "          + SUM(ISNULL(MAIN.応援交通費,0)) + SUM(ISNULL(SUB_応援先.応援交通費,0)) "
@@ -1104,7 +1104,7 @@ Dim xResultCode
 			xSql = xSql & "   SELECT "
 			xSql = xSql & "          MAIN.企業CD AS 企業CD "
 			xSql = xSql & "         ,MAIN.店舗CD AS 店舗CD "
-			xSql = xSql & "         ,SUM(SUB.人件費) + SUM(ISNULL(MAIN.月給人件費,0)) "
+			xSql = xSql & "         ,SUM(ISNULL(SUB.人件費,0)) + SUM(ISNULL(MAIN.月給人件費,0)) "
 			If apstrKoutuuhi = 0 Then '交通費表示
 				xSql = xSql & "          + SUM(ISNULL(MAIN.交通費,0)) "
 				xSql = xSql & "          + SUM(ISNULL(MAIN.応援交通費,0)) + SUM(ISNULL(SUB_応援先.応援交通費,0)) "
@@ -1191,7 +1191,7 @@ Dim xResultCode
 			xSql = xSql & "   SELECT "
 			xSql = xSql & "          MAIN.企業CD AS 企業CD "
 			xSql = xSql & "         ,MAIN.店舗CD AS 店舗CD "
-			xSql = xSql & "         ,SUM(SUB.人件費) + SUM(ISNULL(MAIN.月給人件費,0)) "
+			xSql = xSql & "         ,SUM(ISNULL(SUB.人件費,0)) + SUM(ISNULL(MAIN.月給人件費,0)) "
 			If apstrKoutuuhi = 0 Then '交通費表示
 				xSql = xSql & "          + SUM(ISNULL(MAIN.交通費,0)) "
 				xSql = xSql & "          + SUM(ISNULL(MAIN.応援交通費,0)) + SUM(ISNULL(SUB_応援先.応援交通費,0)) "
