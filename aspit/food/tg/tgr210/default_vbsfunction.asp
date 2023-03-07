@@ -2651,8 +2651,12 @@ Function afUpdateWork_OutputPrice()
     xSql = xSql & "             , SVG_棚卸一覧表2015.[企業CD] "
     xSql = xSql & "             , SVG_棚卸一覧表2015.[店舗CD] "
     xSql = xSql & "             , SVG_棚卸一覧表2015.[企業食材CD] "
-    xSql = xSql & "             , SVG_棚卸一覧表2015.[棚卸実施日] "
-
+    xSql = xSql & "             , SVG_棚卸一覧表2015.[部門CD]"
+    xSql = xSql & "             , SVG_棚卸一覧表2015.[発注分類CD]"
+    If apintHyojijun = P_CON_HYOJIJUN_SHOKUZAI_DAI_CHU Then
+		xSql = xSql & "         , SVG_棚卸一覧表2015.[大分類CD]"
+		xSql = xSql & "         , SVG_棚卸一覧表2015.[中分類CD]"
+	End If
     xSql = xSql & "             , CASE WHEN SVG_棚卸一覧表2015.[税込食材単価金額表示区分] = 2 "
     xSql = xSql & "               AND ( CASE WHEN ? >= ISNULL(SVG_棚卸一覧表2015.[新消費税区分開始日], '9999/99/99') "
     xSql = xSql & "                     THEN ISNULL(SVG_棚卸一覧表2015.[新消費税区分], 0) "
@@ -2753,13 +2757,18 @@ Function afUpdateWork_OutputPrice()
     Call xParameterList.AddVarchar(SESSION("AspitID"), 60)          'AspitID:Nvarchar(60)
 
     xSql = xSql & "     ) TMP "
-    xSql = xSql & " WHERE "
-    xSql = xSql & "     TMP.[作成日時] = SVG_棚卸一覧表2015.[作成日時] "
-    xSql = xSql & "     AND TMP.[AspitID] = SVG_棚卸一覧表2015.[AspitID] "
-    xSql = xSql & "     AND TMP.[企業CD] = SVG_棚卸一覧表2015.[企業CD] "
-    xSql = xSql & "     AND TMP.[企業食材CD] = SVG_棚卸一覧表2015.[企業食材CD] "
-    xSql = xSql & "     AND TMP.[棚卸実施日] = SVG_棚卸一覧表2015.[棚卸実施日] "
-    xSql = xSql & "     AND TMP.[店舗CD] = SVG_棚卸一覧表2015.[店舗CD] "
+
+    xSql = xSql & " WHERE   TMP.[作成日時]   = SVG_棚卸一覧表2015.[作成日時]"
+    xSql = xSql & "     AND TMP.[AspitID]    = SVG_棚卸一覧表2015.[AspitID]"
+    xSql = xSql & "     AND TMP.[企業CD]     = SVG_棚卸一覧表2015.[企業CD]"
+    xSql = xSql & "     AND TMP.[店舗CD]     = SVG_棚卸一覧表2015.[店舗CD]"
+    xSql = xSql & "     AND TMP.[部門CD]     = SVG_棚卸一覧表2015.[部門CD]"
+    xSql = xSql & "     AND TMP.[発注分類CD] = SVG_棚卸一覧表2015.[発注分類CD]"
+    xSql = xSql & "     AND TMP.[企業食材CD] = SVG_棚卸一覧表2015.[企業食材CD]"
+	If apintHyojijun = P_CON_HYOJIJUN_SHOKUZAI_DAI_CHU Then
+		xSql = xSql & " AND TMP.[大分類CD]   = SVG_棚卸一覧表2015.[大分類CD]"
+		xSql = xSql & " AND TMP.[中分類CD]   = SVG_棚卸一覧表2015.[中分類CD]"
+	End If
 
 
     xParameterList.CommandTimeout = 120
