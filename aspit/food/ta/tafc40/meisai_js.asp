@@ -7,6 +7,7 @@
 '*  更新履歴    : Rev 18.1.23 No.17_084 売上日報、金種入力対応(s-812) 新規作成 by 吉村み
 '*              : Rev 19.8.9  No.18_015 軽減税率対応⑥売上管理 by 廣瀬
 '*              : Rev 22.6.3   V2A9-386 売上日報入力の入力欄移動でEnterキーが使えない件（help-7873） by 松尾
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 
 %>
@@ -320,7 +321,7 @@ Sub asMeisaiJavaScript()
 
     //数値ﾁｪｯｸ & ｶﾝﾏ編集をはずす　※入力ﾁｪｯｸは行わない
     function afDeleteCanma(vObject){
-
+        vObject.value = vObject.value.split(",").join("");
         //入力が無い場合、処理を抜ける
         if (afBlankCheck(vObject)==false){return true;}
 
@@ -365,7 +366,7 @@ Sub asMeisaiJavaScript()
     }	
 
     //値引後売上のｾｯﾄ
-    function afSetUriage(xHasu){	
+    function afSetUriage(xHasu){
 
         //各項目からｶﾝﾏ編集をはずす
         //総売上

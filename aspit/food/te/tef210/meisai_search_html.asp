@@ -13,6 +13,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 17.9.27  No.17_055 シフト休憩対応（s-759） 休憩時間入力対応 by 吉村
 '*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No14 by 吉村
 '*              : Rev 22.7.7   V2A9-301 ios15-ipados15対応 by 中間
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 
 
@@ -41,7 +42,7 @@ Sub asCreateResultHTML_MeisaiSearch()
 <%
         Case P_CON_EXEC_KUBUN_COPY
 %>
-<span style="color:red; display:inline-block; margin-bottom: 10px;">※複写先期間内に指定店舗(部署)に在籍していない従業員は、表示対象外となります。(退職された方、所属移動された方。複写元合計シフト人数にも退職者等は含みません。）</span>
+<span style="color:red; display:inline-block; margin-bottom: 10px; white-space:nowrap;">※複写先期間内に指定店舗(部署)に在籍していない従業員は、表示対象外となります。(退職された方、所属移動された方。複写元合計シフト人数にも退職者等は含みません。）</span>
 <%
         End Select
 %>

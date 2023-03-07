@@ -740,7 +740,7 @@ Next
 		<td nowrap class="cell_field cell_right">
 			<%If apblnIsInputable Then%>
 			<input type=text maxlength=7 class="txtNum7 txt_right" name="txtSkumi<%=xCount%>" value="<%= apstrTimeData(2,xIdx) %>"
-			       onchange="afSkumi();"
+			       onchange="afSkumi();" 
 			       onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xSeisanTabIndex) %>"></input>
 			<%Else%>
 			<input type="hidden" name="txtSkumi<%=xCount%>" value="<%= apstrTimeData(2,xIdx) %>">
@@ -751,7 +751,7 @@ Next
 		<td nowrap class="cell_field cell_right">
 			<%If apblnIsInputable Then%>
 			<input type=text maxlength=7 class="txtNum7 txt_right" name="txtSkyaku<%=xCount%>" value="<%= apstrTimeData(3,xIdx) %>"
-			       onchange="if (afSkyaku(<%=xCount%>)){afSkyakuTan();}"
+			       onchange="if (afSkyaku(<%=xCount%>)){afSkyakuTan();}" 
 			       onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xSeisanTabIndex) %>"></input>
 			<%Else%>
 			<input type="hidden" name="txtSkyaku<%=xCount%>" value="<%= apstrTimeData(3,xIdx) %>">
@@ -788,7 +788,7 @@ Next
 		<td nowrap class="cell_field cell_right">
 			<%If apblnIsInputable Then%>
 			<input type=text maxlength=7 class="txtNum7 txt_right" name="txtOkyaku<%=xCount%>" value="<%= apstrTimeData(7,xIdx) %>"
-			       onchange="if (afOkyaku(<%=xCount%>)){afOkyakuTan();}"
+			       onchange="if (afOkyaku(<%=xCount%>)){afOkyakuTan();}" 
 			       onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xOrderTabIndex) %>"></input>
 			<%Else%>
 			<input type="hidden" name="txtOkyaku<%=xCount%>" value="<%= apstrTimeData(7,xIdx) %>">
@@ -799,7 +799,7 @@ Next
 		<td nowrap class="cell_field cell_right">
 			<%If apblnIsInputable Then%>
 			<input type=text maxlength=11 class="txtNum11 txt_right" name="txtOkin<%=xCount%>" value="<%= apstrTimeData(8,xIdx) %>"
-			       onchange="if (afOkyaku(<%=xCount%>)){afOkyakuTan();}"
+			       onchange="if (afOkyaku(<%=xCount%>)){afOkyakuTan();}" 
 			       onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xOrderTabIndex) %>"></input>
 			<%Else%>
 			<input type="hidden" name="txtOkin<%=xCount%>" value="<%= apstrTimeData(8,xIdx) %>">

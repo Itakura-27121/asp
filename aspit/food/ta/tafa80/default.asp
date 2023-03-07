@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 14.10.21 default.asp -->
+<!-- Rev 23.2.28 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 14.2.24 総売/純売空入力可能対応 by tamura
 '*              : Rev 14.10.21 includeファイルの変更  by 末永
 '*              : Rev 19.8.22 No.18_015 軽減税率対応⑥売上管理 by 廣瀬
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 ' ⇒PCでしか使用しない機能の場合、vbs_multidevice.aspを削除してください
 ' ⇒共通セレクトボックス・検索レイヤーを使用しない場合、selectbox_paramを削除してください

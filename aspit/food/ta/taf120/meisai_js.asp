@@ -7,6 +7,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 11.7.20 新規作成 by 神田
 '*                : Rev 22.6.3   V2A9-386 売上日報入力の入力欄移動でEnterキーが使えない件（help-7873） by 松尾
+'*                : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 %>
 
@@ -37,7 +38,8 @@ var J_CNT9 = 1000000000;
 
 //数値ﾁｪｯｸ & ｶﾝﾏ編集をはずす　※入力ﾁｪｯｸは行わない
 function afDeleteCanma(vObjct){
-
+    vObjct.value = vObjct.value.split(",").join("");
+    
 	//入力が無い場合、0をｾｯﾄ
 	if (vObjct.value == ''){vObjct.value = 0;}
 	//全角→半角へ
@@ -48,7 +50,6 @@ function afDeleteCanma(vObjct){
 
 	return true;
 }
-
 
 //S組数の合計値を算出
 function afSkumi(){

@@ -1,4 +1,4 @@
-<!-- kensaku.asp Rev 22.7.7 -->
+<!-- kensaku.asp Rev 23.2.28 -->
 
 <%
 '************************************************************************
@@ -14,6 +14,7 @@
 '*                : Rev 19.10.29 No.19_035  ios12,android9対応(s-978)  by 川浪
 '*                : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '*                : Rev 22.7.7  V2A9-301 ios15-ipados15対応　by 村山
+'*                : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 %>
 
@@ -617,8 +618,9 @@ Sub asMakeHtml_Kensaku()
 				<label for="rdoMeisaijun_1">クレジット優先</label>
 		</td>
 	</tr>
-	<tr height="22px">
+	
 <% If Cstr(Session("Wk_ComType")) <> CON_TENPO Then %>
+    <tr height="22px">
 		<td nowrap class="common_search_cell_header">出力内容</td>
 		<td nowrap class="cell_field">
 			<input type="radio" value="0" name="rdoShuturyoku" id="rdoShuturyoku_0" <%= cfCompareToChecked(Cstr(apintShuturyoku), "0")%>>
@@ -628,10 +630,11 @@ Sub asMakeHtml_Kensaku()
 			<input type="radio" value="2" name="rdoShuturyoku" id="rdoShuturyoku_2" <%= cfCompareToChecked(Cstr(apintShuturyoku), "2")%>>
 				<label for="rdoShuturyoku_2">店舗明細＋総合計</label>
 		</td>
+    </tr>
 <% Else %>
 			<input type="hidden" name="rdoShuturyoku" value="0" id="rdoShuturyoku_1">
 <% End If %>
-	</tr>
+	
 	<tr height="22px">
 		<td nowrap class="common_search_cell_header">軽減税率表示</td>
 		<td nowrap class="cell_field">
