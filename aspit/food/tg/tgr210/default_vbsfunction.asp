@@ -2650,13 +2650,12 @@ Function afUpdateWork_OutputPrice()
     xSql = xSql & "             , SVG_棚卸一覧表2015.[AspitID] "
     xSql = xSql & "             , SVG_棚卸一覧表2015.[企業CD] "
     xSql = xSql & "             , SVG_棚卸一覧表2015.[店舗CD] "
-    xSql = xSql & "             , SVG_棚卸一覧表2015.[企業食材CD] "
     xSql = xSql & "             , SVG_棚卸一覧表2015.[部門CD]"
     xSql = xSql & "             , SVG_棚卸一覧表2015.[発注分類CD]"
-    If apintHyojijun = P_CON_HYOJIJUN_SHOKUZAI_DAI_CHU Then
-		xSql = xSql & "         , SVG_棚卸一覧表2015.[大分類CD]"
-		xSql = xSql & "         , SVG_棚卸一覧表2015.[中分類CD]"
-	End If
+    xSql = xSql & "             , SVG_棚卸一覧表2015.[企業食材CD]"
+    xSql = xSql & "             , SVG_棚卸一覧表2015.[棚卸単価]"
+    xSql = xSql & "             , SVG_棚卸一覧表2015.[単位CD]"
+    xSql = xSql & "             , SVG_棚卸一覧表2015.[変換倍率]"
     xSql = xSql & "             , CASE WHEN SVG_棚卸一覧表2015.[税込食材単価金額表示区分] = 2 "
     xSql = xSql & "               AND ( CASE WHEN ? >= ISNULL(SVG_棚卸一覧表2015.[新消費税区分開始日], '9999/99/99') "
     xSql = xSql & "                     THEN ISNULL(SVG_棚卸一覧表2015.[新消費税区分], 0) "
@@ -2765,11 +2764,9 @@ Function afUpdateWork_OutputPrice()
     xSql = xSql & "     AND TMP.[部門CD]     = SVG_棚卸一覧表2015.[部門CD]"
     xSql = xSql & "     AND TMP.[発注分類CD] = SVG_棚卸一覧表2015.[発注分類CD]"
     xSql = xSql & "     AND TMP.[企業食材CD] = SVG_棚卸一覧表2015.[企業食材CD]"
-	If apintHyojijun = P_CON_HYOJIJUN_SHOKUZAI_DAI_CHU Then
-		xSql = xSql & " AND TMP.[大分類CD]   = SVG_棚卸一覧表2015.[大分類CD]"
-		xSql = xSql & " AND TMP.[中分類CD]   = SVG_棚卸一覧表2015.[中分類CD]"
-	End If
-
+    xSql = xSql & "     AND TMP.[棚卸単価]   = SVG_棚卸一覧表2015.[棚卸単価]"
+    xSql = xSql & "     AND TMP.[単位CD]     = SVG_棚卸一覧表2015.[単位CD]"
+    xSql = xSql & "     AND TMP.[変換倍率]   = SVG_棚卸一覧表2015.[変換倍率]"
 
     xParameterList.CommandTimeout = 120
 
