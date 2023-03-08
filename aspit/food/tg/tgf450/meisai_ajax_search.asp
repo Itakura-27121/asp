@@ -1591,12 +1591,7 @@ Dim xObjArgument
 			xSql = xSql & "                    AND [WK_食材一覧].[配送区分] = 0)))) "		
 		End If
 		'削除予定食材は除外
-        xSql = xSql & " AND EXISTS "
-        xSql = xSql & "(SELECT * FROM [M_企業食材]"
-        xSql = xSql & " WHERE [M_企業食材].[企業CD] = [WK_食材一覧].[企業CD]"
-        xSql = xSql & " AND [M_企業食材].[企業食材CD] = [WK_食材一覧].[企業食材CD]"
-        xSql = xSql & " AND ISNULL([M_企業食材].[削除予定日付], '9999/99/99') = '9999/99/99'"
-        xSql = xSql & ")"
+		xSql = xSql & "     AND   [WK_食材一覧].[削除予定日付] = '9999/99/99'"
 		'-- ◆対象食材
         If xintTaishoShokuzai = P_CON_TAISHO_SHOKUZAI_ALL Then
             '対象食材が「全て」

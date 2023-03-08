@@ -117,12 +117,7 @@ Sub asEditTable()
 	apstrSQL = apstrSQL & "      [SYOKUZAI].[半製品区分] = 1 "
 	apstrSQL = apstrSQL & "     )"
 	'削除予定食材は除外
-    apstrSQL = apstrSQL & " AND EXISTS "
-    apstrSQL = apstrSQL & "(SELECT * FROM [M_企業食材]"
-    apstrSQL = apstrSQL & " WHERE [M_企業食材].[企業CD] = [SYOKUZAI].[企業CD]"
-    apstrSQL = apstrSQL & " AND [M_企業食材].[企業食材CD] = [SYOKUZAI].[企業食材CD]"
-    apstrSQL = apstrSQL & " AND ISNULL([M_企業食材].[削除予定日付], '9999/99/99') = '9999/99/99'"
-    apstrSQL = apstrSQL & ")"
+    apstrSQL = apstrSQL & " AND   [SYOKUZAI].[削除予定日付] = '9999/99/99'"
 	if (apintSyokuzai_From <> "") then	'企業食材CD FROM・TO
 		apstrSQL = apstrSQL & "AND [SYOKUZAI].[企業食材CD] >= '" & apintSyokuzai_From & "' "
 	end if
