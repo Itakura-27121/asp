@@ -596,7 +596,6 @@ End Function
 '*  更新履歴    : Rev 13.12.23 新規作成 by 田坂
 '*              : Rev 14.11.19  即受け追加発注対応 by森川
 '*              : Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
-'*              : Rev 23.3.3   V2A9-447 発注支援システムにおける発注入力自動更新機能（s-1204） by 吉村
 '************************************************************************
 Function afCreateWorkData()
     '【食材データ取得用】
@@ -776,12 +775,6 @@ Function afCreateWorkData()
     '（発注支援機能を使用する場合のみ）
     '-----------------------------------------------
     If apintHatchuAmountPatternCD <> 0 Then
-        If apintHacchuSupportUriageShukkoMishoriKamiKubun = 1 Then
-            '必要な場合レシピ展開実行
-            If Not afExpandRecipe() Then
-                Exit Function
-            End If
-        End If
         If Not afUpdateHatchuSupportColumn() Then
 		    Exit Function
 		End If
@@ -2524,143 +2517,6 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork(ByVal vcurKakeritsu)
 
     Set xParameterList = Nothing
     afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork = True
-
-End Function
-
-Function afExpandRecipe()
-'************************************************************************
-'*  関数名      : afExpandRecipe
-'*  機能概要    : 必要な場合レシピ展開を実行する
-'*  引数        : 無し
-'*  戻り値      : True ：正常、False：異常
-'*  備考        : 
-'*  更新履歴    : Rev 23.3.3   V2A9-447 発注支援システムにおける発注入力自動更新機能（s-1204） by 吉村
-'************************************************************************
-    Dim xSql
-    Dim xParameterList
-    Dim xResultCode
-    Dim xTempCnt
-    Dim xObjRecipe
-    Dim xResult
-
-    afExpandRecipe = False
-
-    Set xParameterList = New ParameterList
-    'SQL文(レシピ展開対象登録)
-    xSql = ""
-    xSql = xSql & "INSERT INTO [WM_ﾚｼﾋﾟ展開対象] "
-    xSql = xSql & "([SESSIONID]"
-    xSql = xSql & ",[作成日時]"
-    xSql = xSql & ",[企業CD]"
-    xSql = xSql & ",[業態CD]"
-    xSql = xSql & ",[店舗CD]"
-    xSql = xSql & ",[メニューCD]"
-    xSql = xSql & ",[メニュー区分]"
-    xSql = xSql & ",[事前登録フラグ]"
-    xSql = xSql & ") "
-    xSql = xSql & "SELECT"
-    xSql = xSql & " ? [SESSIONID]"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
-    xSql = xSql & ",? [作成日時]"
-    Call xParameterList.AddVarchar(apstrCreateDateTime, 19)             '作成日時
-    xSql = xSql & ",TMP.[企業CD]"
-    xSql = xSql & ",0 AS [業態CD]"
-    xSql = xSql & ",TMP.[店舗CD]"
-    xSql = xSql & ",TMP.[ﾒﾆｭｰCD]"
-    xSql = xSql & ",0 AS [メニュー区分]"
-    xSql = xSql & ",1 AS [事前登録フラグ]"
-    xSql = xSql & " FROM ("
-    xSql = xSql & "SELECT"
-    xSql = xSql & " レシピ.[企業CD]"
-    xSql = xSql & ",レシピ.[店舗CD]"
-    xSql = xSql & ",レシピ.[ﾒﾆｭｰCD]"
-    xSql = xSql & " FROM [M_店舗ﾚｼﾋﾟ] AS レシピ"
-    xSql = xSql & " WHERE レシピ.[企業CD] = ?"
-    xSql = xSql & " AND レシピ.[店舗CD] = ?"
-    xSql = xSql & " AND レシピ.[ﾒﾆｭｰ区分] = 0"
-    xSql = xSql & " AND レシピ.[新旧区分] IN (0, 2)"
-    Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)           '企業CD
-    Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)         '店舗CD
-    xSql = xSql & " AND NOT EXISTS ("
-    xSql = xSql & " SELECT * FROM [TMP_レシピ展開_メニュー]"
-    xSql = xSql & " WHERE [TMP_レシピ展開_メニュー].[企業CD] = レシピ.[企業CD]"
-    xSql = xSql & " AND [TMP_レシピ展開_メニュー].[店舗CD] = レシピ.[店舗CD]"
-    xSql = xSql & " AND [TMP_レシピ展開_メニュー].[ﾒﾆｭｰCD] = レシピ.[ﾒﾆｭｰCD]"
-    xSql = xSql & ")"
-    xSql = xSql & " UNION"
-    xSql = xSql & " SELECT"
-    xSql = xSql & " レシピ.[企業CD]"
-    xSql = xSql & ",[M_店舗].[店舗CD]"
-    xSql = xSql & ",レシピ.[ﾒﾆｭｰCD]"
-    xSql = xSql & " FROM [M_店舗] WITH(NOLOCK)"
-    xSql = xSql & " INNER JOIN [M_ﾚｼﾋﾟ] AS レシピ"
-    xSql = xSql & " ON レシピ.[企業CD] = [M_店舗].[企業CD]"
-    xSql = xSql & " AND レシピ.[業態CD] IN (0, [M_店舗].[業態CD])"
-    xSql = xSql & " AND レシピ.[ﾒﾆｭｰ区分] = 0"
-    xSql = xSql & " AND レシピ.[新旧区分] IN (0, 2)"
-    xSql = xSql & " WHERE [M_店舗].[企業CD] = ? "
-    xSql = xSql & " AND [M_店舗].[店舗CD] = ? "
-    Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)           '企業CD
-    Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)         '店舗CD
-    xSql = xSql & " AND NOT EXISTS ("
-    xSql = xSql & " SELECT * FROM [TMP_レシピ展開_メニュー]"
-    xSql = xSql & " WHERE [TMP_レシピ展開_メニュー].[企業CD] = [M_店舗].[企業CD]"
-    xSql = xSql & " AND [TMP_レシピ展開_メニュー].[店舗CD] = [M_店舗].[店舗CD]"
-    xSql = xSql & " AND [TMP_レシピ展開_メニュー].[ﾒﾆｭｰCD] = レシピ.[ﾒﾆｭｰCD]"
-    xSql = xSql & ")"
-    xSql = xSql & ") AS TMP"
-    xSql = xSql & " WHERE EXISTS ("
-    xSql = xSql & "SELECT * FROM [M_店舗ﾒﾆｭｰ] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [M_店舗ﾒﾆｭｰ].[企業CD] = TMP.[企業CD]"
-    xSql = xSql & " AND [M_店舗ﾒﾆｭｰ].[店舗CD] = TMP.[店舗CD]"
-    xSql = xSql & " AND [M_店舗ﾒﾆｭｰ].[ﾒﾆｭｰCD] = TMP.[ﾒﾆｭｰCD]"
-    xSql = xSql & ")"
-    xSql = xSql & " OR EXISTS ("
-    xSql = xSql & "SELECT * FROM [M_ﾒﾆｭｰ] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [M_ﾒﾆｭｰ].[企業CD] = TMP.[企業CD]"
-    xSql = xSql & " AND [M_ﾒﾆｭｰ].[業態CD] = (SELECT [業態CD] FROM [M_店舗] WITH(NOLOCK) WHERE [M_店舗].[企業CD] = TMP.[企業CD] AND [M_店舗].[店舗CD] = TMP.[店舗CD])"
-    xSql = xSql & " AND [M_ﾒﾆｭｰ].[ﾒﾆｭｰCD] = TMP.[ﾒﾆｭｰCD]"
-    xSql = xSql & " AND NOT EXISTS ("
-    xSql = xSql & "SELECT * FROM [M_店舗ﾒﾆｭｰ] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [M_店舗ﾒﾆｭｰ].[企業CD] = TMP.[企業CD]"
-    xSql = xSql & " AND [M_店舗ﾒﾆｭｰ].[店舗CD] = TMP.[店舗CD]"
-    xSql = xSql & ")"
-    xSql = xSql & ")"
-    
-    'INSERT実行
-    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xTempCnt, "afExpandRecipe(meisai_ajax.asp)", apstrLogName, apblnConst_DebugMode)
-    If xResultCode <> SQL_SUCCESS Then
-        apProcessingResult = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
-        Set xParameterList = Nothing
-        Exit Function
-    End If
-    Set xParameterList = Nothing
-    
-    If xTempCnt = 0 Then
-        afExpandRecipe = True
-        Exit Function
-    End If
-    
-    'レシピ展開実行
-    On Error Resume Next 'Require 'On Error Resume Next' for ExpandRecipe_Menu
-    Set xObjRecipe = Server.CreateObject(P_CON_COM_NAME_RECIPE)
-    If err <> 0 Then
-        Call csWriteErrorLog("afExpandRecipe(meisai_ajax.asp)", "【CreateObjectエラー】")
-        apProcessingResult = G_CON_RESULT_CODE_NG
-        Exit Function
-    End If
-    Call xObjRecipe.Initialize(DB_CONNECTSTRING_MSSQL)
-    
-    xResult = xObjRecipe.ExpandRecipe_Menu(Session.SessionID, apstrCreateDateTime, aplngLogonKigyoCd, "", Request("intTenpoCD"), "")
-    If err <> 0 Or xResult <> 0 Then
-        Call csWriteErrorLog("afExpandRecipe(meisai_ajax.asp)", "【レシピ展開エラー】")
-        apProcessingResult = G_CON_RESULT_CODE_NG
-        Exit Function
-    End If
-    Set xObjRecipe = Nothing
-    On Error GoTo 0
-
-    afExpandRecipe = True
 
 End Function
 
