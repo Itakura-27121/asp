@@ -486,8 +486,8 @@ Sub asCreateHtml_Meisai()
 	            </tr>
 	            <%If apUseHatchuSupportFlag Then%>
 	                <tr>
-	                    <td class="cell_header">
-			                発注点数量<br>パターン
+	                    <td class="cell_header" style="white-space:nowrap;">
+			                発注点数量パターン
 		                </td>
 		                <td <%=xColSpan%> class="cell_field">
 			                <select id="idHatchuAmountPatternSelector" name="selHatchuAmountPattern" style="width:200px" onchange="asChangeHatchuSupportDisplay();">
