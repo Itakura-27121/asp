@@ -1241,6 +1241,7 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrJoinOn = xstrJoinOn & ",TEMP_d“ü“`•[HF.[“X•ÜCD]"
 	xstrJoinOn = xstrJoinOn & ",[M_Šé‹ÆHŞ].[‘å•ª—ŞCD]"
 	xstrJoinOn = xstrJoinOn & ",TEMP_d“ü“`•[HF.[•”–åCD]"
+    xstrJoinOn = xstrJoinOn & ",TEMP_d“ü“`•[HF.[d“üæCD]"
 	xstrJoinOn = xstrJoinOn & ",[M_‘å•ª—Ş].[‰È–ÚCD]"
 	xstrJoinOn = xstrJoinOn & ",[S_d“ü“`•[MF].[Šé‹ÆHŞCD]"
 	xstrJoinOn = xstrJoinOn & ",SUM(CASE WHEN TEMP_d“ü“`•[HF.[“`•[‹æ•ª] = 1 THEN -[S_d“ü“`•[MF].[“X•Üd“ü‹àŠz]"
@@ -1258,6 +1259,7 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrJoinOn = xstrJoinOn & "     ,[S_d“ü“`•[HF].[Šé‹Æ“`•[”Ô†]"
 	xstrJoinOn = xstrJoinOn & "     ,[S_d“ü“`•[HF].[“X•ÜCD]"
 	xstrJoinOn = xstrJoinOn & "     ,[S_d“ü“`•[HF].[•”–åCD]"
+    xstrJoinOn = xstrJoinOn & "     ,[S_d“ü“`•[HF].[d“üæCD]"
 	xstrJoinOn = xstrJoinOn & "     ,[S_d“ü“`•[HF].[‰È–ÚCD]"
 	xstrJoinOn = xstrJoinOn & "     ,[S_d“ü“`•[HF].[¸Zd“ü“ú]"
 	xstrJoinOn = xstrJoinOn & "     ,[S_d“ü“`•[HF].[“`•[‹æ•ª]"
@@ -1289,7 +1291,8 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrJoinOn = xstrJoinOn & " ON [M_Šé‹ÆHŞ].[Šé‹ÆCD] = [M_‘å•ª—Ş].[Šé‹ÆCD]"
 	xstrJoinOn = xstrJoinOn & " AND [M_Šé‹ÆHŞ].[‘å•ª—ŞCD] = [M_‘å•ª—Ş].[‘å•ª—ŞCD]"
     xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_Šé‹Æd“üæ] WITH (NOLOCK) "
-    xstrJoinOn = xstrJoinOn & " ON [M_Šé‹Æd“üæ].[Šé‹ÆCD] = TEMP_d“ü“`•[HF.[Šé‹ÆCD] "
+    xstrJoinOn = xstrJoinOn & " ON [M_Šé‹Æd“üæ].[Šé‹ÆCD] = [TEMP_d“ü“`•[HF].[Šé‹ÆCD] "
+    xstrJoinOn = xstrJoinOn & " AND [M_Šé‹Æd“üæ].[d“üæCD] = [TEMP_d“ü“`•[HF].[d“üæCD] "
 	If vintKeihiCheckKubun = 0 Then
 	    xstrJoinOn = xstrJoinOn & " WHERE [M_‰È–Ú].[Œo”ï‹æ•ª] <>" & P_CON_KAMOKU_KEIHIKUBUN_KEIHI
 	    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateSVGWorkTanaoroshiShukeihyo71")
@@ -1299,6 +1302,7 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrJoinOn = xstrJoinOn & ",TEMP_d“ü“`•[HF.[“X•ÜCD]"
 	xstrJoinOn = xstrJoinOn & ",[M_Šé‹ÆHŞ].[‘å•ª—ŞCD]"
 	xstrJoinOn = xstrJoinOn & ",TEMP_d“ü“`•[HF.[•”–åCD]"
+    xstrJoinOn = xstrJoinOn & ",TEMP_d“ü“`•[HF.[d“üæCD] "
 	xstrJoinOn = xstrJoinOn & ",[M_‘å•ª—Ş].[‰È–ÚCD]"
 	xstrJoinOn = xstrJoinOn & ",[S_d“ü“`•[MF].[Šé‹ÆHŞCD]"
 	xstrJoinOn = xstrJoinOn & ") TBL_d“ü“üŒÉ"
