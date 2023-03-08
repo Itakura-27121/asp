@@ -597,6 +597,7 @@ Function afGetUserData2()
 '*  備考　　　:
 '*  更新履歴　: 2009/04/16 Ver 001 版数を001とする  by 土井
 '*  　　　　　: 2009/09/01 Rev 9.9.1  検索条件追加  by Seike
+'*            : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '************************************************************************
 Dim xSql
 Dim xSql2
@@ -657,7 +658,7 @@ Dim xHoho
 			xOrflg=0
 			if agGkigyoFlg<>0 or agTorihikiFlg<>0 or agMekaFlg<>0 or agTenpoFlg<>0 or agEigyoFlg<>0 or agUserFlg<>0 or agSeikyuFlg<>0 then
 				xSql = xSql & " AND ( "
-				'外食企業	
+				'外食企業 →企業名称をキーワード検索 ＆ 利用者区分 IN (3:本部, 4:店舗)
 				if agGkigyoFlg<>0 then
 					xIdx=0
 					Do until xidx=xKeywordNumber
@@ -673,7 +674,7 @@ Dim xHoho
 					xSql = xSql & ") "
 					xOrflg=1
 				end if
-				'取引先
+				'取引先 →企業名称をキーワード検索 ＆ 利用者区分 = 2:仕入先
 				if agTorihikiFlg<>0 then
 					xIdx=0
 					if xOrflg=1 then
@@ -692,7 +693,7 @@ Dim xHoho
 					xSql = xSql & ") "
 					xOrflg=1
 				end if
-				'メーカ
+				'メーカー →企業名称をキーワード検索 ＆ 利用者区分 = 6:メーカー
 				if agMekaFlg<>0 then
 					xIdx=0
 					if xOrflg=1 then
@@ -711,7 +712,7 @@ Dim xHoho
 					xSql = xSql & ") "
 					xOrflg=1
 				end if
-				'店舗
+				'店舗 →店舗名称をキーワード検索 ＆ 利用者区分 IN (3:本部, 4:店舗)
 				if agTenpoFlg<>0 then
 					xIdx=0
 					if xOrflg=1 then
@@ -730,7 +731,7 @@ Dim xHoho
 					xSql = xSql & ") "
 					xOrflg=1
 				end if
-				'営業
+				'営業所 →店舗名称をキーワード検索 ＆ 利用者区分 = 2:仕入先
 				if agEigyoFlg<>0 then
 					xIdx=0
 					if xOrflg=1 then
@@ -749,7 +750,27 @@ Dim xHoho
 					xSql = xSql & ") "
 					xOrflg=1
 				end if
-				'ユーザ
+				'請求のみ利用 →企業名称または店舗名称をキーワード検索 ＆ 利用者区分 = 7:請求のみ利用
+				if agSeikyuFlg<>0 then
+					xIdx=0
+					if xOrflg=1 then
+						xSql = xSql & " or "
+					end if
+					Do until xidx=xKeywordNumber
+						if trim(xKeywordTbl(xidx)) <> "" then
+							if xidx=0 then
+								xSql = xSql & " ("
+							else
+								xSql = xSql & xHoho
+							end if
+							xSql = xSql & "((W_ユーザ検索.企業名称 LIKE '%" & xKeywordTbl(xidx) & "%' escape '?' or W_ユーザ検索.店舗名称 LIKE '%" & xKeywordTbl(xidx) & "%' escape '?') and W_ユーザ検索.利用者区分 = 7) "
+						end if
+						xIdx=xIdx+1
+					loop
+					xSql = xSql & ") "
+					xOrflg=1
+				end if
+				'ユーザ →ユーザ名またはユーザIDをキーワード検索
 				if agUserFlg<>0 then
 					xIdx=0
 					if xOrflg=1 then
