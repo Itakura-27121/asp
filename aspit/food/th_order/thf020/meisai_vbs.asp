@@ -877,6 +877,7 @@ End Function
 '*              : Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 19.6.18  No.19_007  イートアンド新受発注対応 by 松尾
 '*              : Rev 21.9.3   項目『発注支援方式_発注点発注方式_小数以下切上フラグ』取得追加 by 鈴木
+'*              : Rev 23.3.3   V2A9-447 発注支援システムにおける発注入力自動更新機能（s-1204） by 吉村
 '************************************************************************
 Function afGetHatchuSupportFlag()
     Dim xSql
@@ -906,6 +907,7 @@ Function afGetHatchuSupportFlag()
     xSql = xSql & "      ,[発注支援計算区分] "
     xSql = xSql & "      ,[発注支援方式_発注点発注方式_小数以下切上フラグ] "
     xSql = xSql & "      ,[発注支援方式_発注点発注方式_発注要否判定区分] "
+    xSql = xSql & "      ,[発注支援売上出庫未処理加味有無] "
     xSql = xSql & "  FROM [M_発注ｺﾝﾄﾛｰﾙ]"
     xSql = xSql & " WHERE [M_発注ｺﾝﾄﾛｰﾙ].[企業CD] = ?"
     
@@ -919,6 +921,7 @@ Function afGetHatchuSupportFlag()
         apintHatchuSupportCalculateKubun = CInt(xTmpArr(2, 0))
         apintHatchuSupportFloorFlag      = CInt(xTmpArr(3, 0))
         apintHatchuSupportYouhiKubun     = CInt(xTmpArr(4, 0))
+        apintHacchuSupportUriageShukkoMishoriKamiKubun = cfIIf(xTmpArr(5, 0), 1, 0)
         If Not apUseHatchuSupportFlag Then
             Set xParameterList = Nothing
             afGetHatchuSupportFlag = True

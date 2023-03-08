@@ -397,7 +397,7 @@ Call asCreateHtml_Common_Message
 					”­’x‰‡”„ãoŒÉ–¢ˆ—‰Á–¡‹æ•ª
 				</span>
 			</td>
-			<td class="cell_field" style="padding: <%= cfIIf(apstrComType = CON_ASPIT, 3, 5) %>px;">
+			<td class="cell_field" style="padding: 3px;">
 				<%
 				Dim xintHacchuShienUriageShukkoMishoriKamiKubun
 				If aparrHatyuControlListCnt > 0 Then
@@ -406,18 +406,13 @@ Call asCreateHtml_Common_Message
 				    xintHacchuShienUriageShukkoMishoriKamiKubun = 0
 				End If
 				%>
-				<% If apstrComType = CON_ASPIT Then %>
 				<input type="radio" value="0" name="intHacchuShienUriageShukkoMishoriKamiKubun" id="intHacchuShienUriageShukkoMishoriKamiKubun_0" 
-					<% = cfCompareToChecked(xintHacchuShienUriageShukkoMishoriKamiKubun, 0) %>>
+					<% = cfCompareToChecked(xintHacchuShienUriageShukkoMishoriKamiKubun, 0) %> <%= cfIIf(apstrComType = CON_ASPIT, "", " disabled") %>>
 				<label for="intHacchuShienUriageShukkoMishoriKamiKubun_0">‰Á–¡‚µ‚È‚¢</label>
 				&nbsp;
 				<input type="radio" value="1" name="intHacchuShienUriageShukkoMishoriKamiKubun" id="intHacchuShienUriageShukkoMishoriKamiKubun_1" 
-					<% = cfCompareToChecked(xintHacchuShienUriageShukkoMishoriKamiKubun, 1) %>>
+					<% = cfCompareToChecked(xintHacchuShienUriageShukkoMishoriKamiKubun, 1) %> <%= cfIIf(apstrComType = CON_ASPIT, "", " disabled") %>>
 				<label for="intHacchuShienUriageShukkoMishoriKamiKubun_1">‰Á–¡‚·‚é</label>
-				<% Else %>
-				<input type="hidden" name="intHacchuShienUriageShukkoMishoriKamiKubun" value="<%= xintHacchuShienUriageShukkoMishoriKamiKubun %>">
-				<%= cfIIf(CStr(xintHacchuShienUriageShukkoMishoriKamiKubun) = "1", "‰Á–¡‚·‚é", "‰Á–¡‚µ‚È‚¢") %>
-				<% End If %>
 			</td>
 		</tr>
 		</table>
