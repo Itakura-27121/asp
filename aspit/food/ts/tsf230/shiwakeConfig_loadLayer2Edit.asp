@@ -1381,6 +1381,7 @@ Dim xIdx
                 </td>
                 <td class="cell_field cell_left">
                     <select id="selShiwakeConfigLayer2Edit_CreditKamoku" class="sel_100per">
+                        <option value="0" <% cwStr(cfCompareToSelected(aplngCreditKamokuCode, 0)) %>>‹ó</option>
                     <% If apKoguchiGenkinDBResult.Code = SQL_SUCCESS Then %>
                     <%  For xIdx = 0 To UBound(apKoguchiGenkinDBResult.RecordTbl, 2) %>
                         <option value="<% cwStr(apKoguchiGenkinDBResult.RecordTbl(0, xIdx)) %>" <% cwStr(cfCompareToSelected(aplngCreditKamokuCode, apKoguchiGenkinDBResult.RecordTbl(0, xIdx))) %>>
