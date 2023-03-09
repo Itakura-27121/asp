@@ -2690,7 +2690,7 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
     xSql = xSql & "  FROM (" & cfGetSelectedTenpoSubQuery_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, vlngKigyoCd, apintTenpoIndex, rParameterList)
 	xSql = xSql & "       ) AS WK_選択店舗"
     xSql = xSql & " INNER JOIN"
-    xSql = xSql & "       [VG_在庫_棚卸集計表用] AS TEMP_在庫 WITH(NOLOCK)"
+    xSql = xSql & "       [VG_在庫_棚卸集計表用] AS TEMP_在庫 WITH(NOLOCK)" '※Rev 23.3.2 [VG_在庫]→[VG_在庫_棚卸集計表用]に変更
 	xSql = xSql & "    ON WK_選択店舗.企業CD = [TEMP_在庫].[企業CD]"
 	xSql = xSql & "   AND WK_選択店舗.店舗CD = [TEMP_在庫].[店舗CD]"
 
@@ -2713,13 +2713,13 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
         '(月別総平均単価計算用のG_在庫情報)
         If apTempTankaCalcKubun_2 = P_CON_TANKA_CALC_2_TENPO Then
 	        '単価計算区分2=1(店舗単位)の場合
-	        xSql = xSql & " LEFT JOIN [VG_在庫_店舗単位_棚卸集計表用] AS TEMP_在庫_単価 WITH(NOLOCK)"
+	        xSql = xSql & " LEFT JOIN [VG_在庫_店舗単位_棚卸集計表用] AS TEMP_在庫_単価 WITH(NOLOCK)" '※Rev 23.3.2 [VG_在庫_店舗単位]→[VG_在庫_店舗単位_棚卸集計表用]に変更
 	        xSql = xSql & " ON TEMP_在庫_単価.企業CD = TEMP_在庫.企業CD"
 	        xSql = xSql & " AND TEMP_在庫_単価.企業食材CD = TEMP_在庫.企業食材CD"
 	        xSql = xSql & " AND TEMP_在庫_単価.店舗CD = TEMP_在庫.店舗CD"
 	    Else
 	        '単価計算区分2=0(部門単位)の場合
-	        xSql = xSql & " LEFT JOIN [VG_在庫_棚卸集計表用] AS TEMP_在庫_単価 WITH(NOLOCK)"
+	        xSql = xSql & " LEFT JOIN [VG_在庫_棚卸集計表用] AS TEMP_在庫_単価 WITH(NOLOCK)" '※Rev 23.3.2 [VG_在庫_店舗単位]→[VG_在庫_棚卸集計表用]に変更
 	        xSql = xSql & " ON TEMP_在庫_単価.企業CD = TEMP_在庫.企業CD"
 	        xSql = xSql & " AND TEMP_在庫_単価.企業食材CD = TEMP_在庫.企業食材CD"
 	        xSql = xSql & " AND TEMP_在庫_単価.店舗CD = TEMP_在庫.店舗CD"

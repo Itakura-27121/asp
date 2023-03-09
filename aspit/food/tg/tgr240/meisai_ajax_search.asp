@@ -389,7 +389,8 @@ Function afGetWorkDataList()
 '*  機能概要    : 明細表示用データを取得
 '*  引数        : 無し
 '*  戻り値      : True:成功 False:失敗
-'*  備考        : 
+'*  備考        : Rev 23.3.2 において各明細表示用データを「_出力用」項目に切り替え
+'*              : ※[今回棚卸金額][前回棚卸金額][前々回棚卸金額]に関しては切り替えをせずにそのままの項目に税抜区分を考慮した値がセットされている
 '*  更新履歴    : Rev 15.3.6 新規作成 by森川
 '*              : Rev 21.10.27 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '*              : Rev 23.3.2 V2A9-398 棚卸関連機能の改修（先行着手分） by 村山
@@ -406,7 +407,7 @@ Function afGetWorkDataList()
 	xSql = ""
 	xSql = xSql & "SELECT"
 	xSql = xSql & " [年月日]"
-	xSql = xSql & ",[今回棚卸金額]"
+	xSql = xSql & ",[今回棚卸金額]" 
 	xSql = xSql & ",[前回棚卸金額]"
 	xSql = xSql & ",[仕入入庫金額_出力用]"
 	xSql = xSql & ",[振替入庫金額_出力用]"
