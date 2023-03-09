@@ -407,7 +407,7 @@ Function afGetWorkDataList()
 	xSql = ""
 	xSql = xSql & "SELECT"
 	xSql = xSql & " [年月日]"
-	xSql = xSql & ",[今回棚卸金額]" 
+	xSql = xSql & ",[今回棚卸金額]"
 	xSql = xSql & ",[前回棚卸金額]"
 	xSql = xSql & ",[仕入入庫金額_出力用]"
 	xSql = xSql & ",[振替入庫金額_出力用]"
