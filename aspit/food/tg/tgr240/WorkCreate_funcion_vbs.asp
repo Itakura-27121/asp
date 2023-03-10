@@ -2483,6 +2483,9 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
     Dim xSql_Tanaoroshi_ThisMonth   '摉寧扞壍悢偺SQL
     Dim xSql_Tanaoroshi_NextMonth   '梻寧扞壍悢偺SQL
     
+    Dim ShokuzaiQueryJoinFlg        '惻敳昞帵敾抐張棟偵昁梫側怘嵽僒僽僋僄儕偺JOIN傪峴偆偐偺僼儔僌
+    ShokuzaiQueryJoinFlg = False
+    
     '嫟捠SQL娭悢梡
     Dim xObjArgument
     
@@ -2519,7 +2522,17 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
             xSql = xSql & ",IsNull(TEMP_嵼屔棜楌.[摉寧枛扞壍嬥妟], 0) AS 扞壍嬥妟"
         Else
             '--- 幚扞枹擖椡怘嵽偼0偱廤寁
-            xSql = xSql & ",IsNull([G_扞壍F].[扞壍嬥妟], 0) AS 扞壍嬥妟"
+            xSql = xSql & ",ISNULL("
+            xSql = xSql & " CASE WHEN [M_嵼屔狠嫩百].[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 "
+            xSql = xSql & "     AND ( CASE WHEN [G_扞壍F].[擭寧擔] >= 揦曑巊梡怘嵽.[怴徚旓惻嬫暘奐巒擔] THEN ISNULL(揦曑巊梡怘嵽.[怴徚旓惻嬫暘], 0) ELSE ISNULL(揦曑巊梡怘嵽.[徚旓惻嬫暘], 0) END ) = 1 "
+            xSql = xSql & "     THEN ROUND( "
+            xSql = xSql & "         CASE WHEN 揦曑巊梡怘嵽.[徚旓惻棪嬫暘] = 1 "
+            xSql = xSql & "         THEN dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_扞壍F].[扞壍扨壙] * 100) / (100 + (CASE WHEN [G_扞壍F].[擭寧擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END)), 3, [M_婇嬈巇擖愭].[徚旓惻抂悢張棟嬫暘]) "
+            xSql = xSql & "         ELSE dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_扞壍F].[扞壍扨壙] * 100) / (100 + (CASE WHEN [G_扞壍F].[擭寧擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END)), 3, [M_婇嬈巇擖愭].[徚旓惻抂悢張棟嬫暘]) "
+            xSql = xSql & "         END * [G_扞壍F].[扞壍悢], 0) "
+            xSql = xSql & " ELSE [G_扞壍F].[扞壍嬥妟] "
+            xSql = xSql & " END, 0 ) AS 扞壍嬥妟 "
+            ShokuzaiQueryJoinFlg = True
         End If
         Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreate_TanaoroshiInfoSubQuery3")
     Else
@@ -2739,6 +2752,25 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
 	xSql = xSql & " AND [G_扞壍F].[擭寧擔] = ?"
 	Call rParameterList.AddVarchar(vstrTanaoroshiDate, 10)
 
+    '==*[G_扞壍F].[扞壍嬥妟]偺惻敳昞帵敾抐傪峴偆帪偺傒JOIN==
+    If ShokuzaiQueryJoinFlg Then
+        Set xObjArgument = New Argument_TenpoShiyoShokuzai 
+        xObjArgument.Select_ShiiresakiItem = True
+        xSql = xSql & " LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS 揦曑巊梡怘嵽"
+        Set xObjArgument = Nothing
+        xSql = xSql & " ON 揦曑巊梡怘嵽.[婇嬈CD] = [G_扞壍F].[婇嬈CD]"
+        xSql = xSql & " AND 揦曑巊梡怘嵽.[揦曑CD] = [G_扞壍F].[揦曑CD]"
+        xSql = xSql & " AND 揦曑巊梡怘嵽.[婇嬈怘嵽CD] = [G_扞壍F].[婇嬈怘嵽CD]"
+        xSql = xSql & " AND 揦曑巊梡怘嵽.[奐巒擔] <= [G_扞壍F].[擭寧擔] "
+        xSql = xSql & " AND 揦曑巊梡怘嵽.[廔椆擔] > [G_扞壍F].[擭寧擔] "
+        xSql = xSql & " LEFT JOIN [M_嵼屔狠嫩百] WITH (NOLOCK) "
+        xSql = xSql & " ON [G_扞壍F].[婇嬈CD] = [M_嵼屔狠嫩百].[婇嬈CD] "
+        xSql = xSql & " LEFT JOIN [M_婇嬈巇擖愭] WITH (NOLOCK) "
+        xSql = xSql & " ON [G_扞壍F].[婇嬈CD] = [M_婇嬈巇擖愭].[婇嬈CD] "
+        xSql = xSql & " AND 揦曑巊梡怘嵽.[巇擖愭CD] = [M_婇嬈巇擖愭].[巇擖愭CD] "
+        xSql = xSql & " LEFT JOIN [M_狠嫩百] WITH (NOLOCK) "
+        xSql = xSql & " ON [M_狠嫩百].[ID] = 1 "
+    End If
 	
 	'==*嵼屔棜楌忣曬偺Join亂TEMP_嵼屔棜楌亃[VG_嵼屔DL_G_嵼屔棜楌F]傪嶲峫偵幚憰 ==
 	xSql = xSql & " LEFT JOIN ("
