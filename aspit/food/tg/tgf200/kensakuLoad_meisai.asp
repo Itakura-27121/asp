@@ -996,12 +996,7 @@ Function afInsertWork_InsertShokuzai_MeisaiSearch()
     Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '開始日:Varchar(10) ※棚卸実施日
     Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '終了日:Varchar(10) ※棚卸実施日
     '削除予定食材は除外
-    xSql = xSql & " AND EXISTS "
-    xSql = xSql & "(SELECT * FROM [M_企業食材]"
-    xSql = xSql & " WHERE [M_企業食材].[企業CD] = 店舗使用食材.[企業CD]"
-    xSql = xSql & " AND [M_企業食材].[企業食材CD] = 店舗使用食材.[企業食材CD]"
-    xSql = xSql & " AND ISNULL([M_企業食材].[削除予定日付], '9999/99/99') = '9999/99/99'"
-    xSql = xSql & ")"
+    xSql = xSql & " AND 店舗使用食材.[削除予定日付] = '9999/99/99'"
     '検索条件：企業
     xSql = xSql & " AND 店舗使用食材.[企業CD] = ?"
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)            '企業CD:Numeric(8, 0)
