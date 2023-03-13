@@ -5,6 +5,7 @@
 '*  備考        :
 '*  更新履歴    : Rev 11.7.5 新規作成 by 橋本
 '*              : Rev 16.3.25  No.16_006 InputNumber追加対応 by 吉村
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 
 Sub asCreateKensakuJavascript()
@@ -116,7 +117,7 @@ $(function () {
   function asjSearchReset()
   {
     //表示件数
-    $("#selKensu").val("10");
+    $("#selKensu").val($("#hidSelKensu").val());
     //売上日
     $("#idFromYear").val($("#hidResetYear").val());
     $("#selMonth").val($("#hidResetMonth").val());

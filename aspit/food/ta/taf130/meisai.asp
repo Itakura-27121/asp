@@ -35,6 +35,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 14.10.21 includeファイルの変更  by 末永
 '*              : Rev 16.3.25  No.16_006 InputNumber追加対応 by 吉村
 '*              : Rev 19.10.29 No.19_035  ios12,android9対応(s-978)  by 川浪
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 '定数宣言
 Const P_CON_TITLE = "売上メニュー別入力"
@@ -1206,16 +1207,16 @@ Sub asMakeMeisaiHTMLForSmartPhone()
     <table id="tblMeisai" class="tbl_radius tbl_shadow tbl_border" width="100%">
 
       <tr>
-        <td class="cell_header cell_center" style="white-space:nowrap; width:20%;">
+        <td class="cell_header cell_center" style="white-space:nowrap; width:18%;">
           ﾒﾆｭｰｺｰﾄﾞ
         </td>
         <td class="cell_header cell_center " style="width:25%;">
           ﾒﾆｭｰ名称
         </td>
-        <td class="cell_header cell_center" style="white-space:nowrap; width:20%;">
+        <td class="cell_header cell_center" style="white-space:nowrap; width:15%;">
           売価
         </td>
-        <td class="cell_header cell_center" style="white-space:nowrap;">
+        <td class="cell_header cell_center" style="white-space:nowrap; width:20%;">
           数量
         </td>
         <td class="cell_header cell_center" style="white-space:nowrap;">
@@ -1255,11 +1256,11 @@ Sub asMakeMeisaiHTMLForSmartPhone()
           <input type="hidden" name="txtSuryo<%= xIntIdx %>" value="<%= formatNumber(apArrMeisaiTbl(11,xIntIdx),0,-1,0,-1) %>">
         <% End If %>
         </td>
-        <td class="cell_field tbl_border cell_right" style="white-space:nowrap;">
-          <label id="labelBaikagaku<%=xIntIdx%>" style="display:block">
+        <td class="cell_field tbl_border cell_right" style="white-space:nowrap; ">
+          <label id="labelBaikagaku<%=xIntIdx%>" style="display:block; width:110%; float:right;">
             <%= formatnumber(apArrMeisaiTbl(14,xIntIdx),0,-1,0,-1) %>
           </label>
-            <div id="lblBaikagaku<%= xIntIdx %>" class="numberArea" style="float:right; width:90%; display:none;"><% cwStr(formatnumber(apArrMeisaiTbl(14,xIntIdx),0,-1,0,-1)) %></div>
+            <div id="lblBaikagaku<%= xIntIdx %>" class="numberArea" style="float:left; width:100%; display:none;"><% cwStr(formatnumber(apArrMeisaiTbl(14,xIntIdx),0,-1,0,-1)) %></div>
             <input type="hidden" id="txtBaikagaku<%= xIntIdx %>" name="txtBaikagaku<%= xIntIdx %>"  value="<% cwStr(apArrMeisaiTbl(14,xIntIdx)) %>" />
         </td>
       </tr>
