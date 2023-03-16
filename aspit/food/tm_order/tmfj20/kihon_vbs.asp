@@ -71,6 +71,7 @@ Sub asInitialize_Kihon()
 	xSql = xSql & " , ｿﾌﾒﾘ使用ﾌﾗｸﾞ"
 	xSql = xSql & " , 未検品一覧機能制御_本部ユーザ自動検索フラグ"
 	xSql = xSql & " , 発注支援売上出庫未処理加味有無"
+	xSql = xSql & " , 発注支援計算区分"
 	xSql = xSql & " FROM [M_発注ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
 	xSql = xSql & " WHERE [企業CD] = ?"
 		Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)			'企業CD:Numeric(8, 0)
