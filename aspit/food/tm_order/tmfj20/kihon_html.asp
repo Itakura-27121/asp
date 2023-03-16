@@ -391,6 +391,7 @@ Call asCreateHtml_Common_Message
 				<label for="chkShukanHituyouHacchu">週間必要数量発注方式</label>
 			</td>
 		</tr>
+		<% If CInt(aparrHatyuControlList(P_CON_HACCHU_SHIEN_CALCULATE_KUBUN,P_CON_FIRST_DATA)) = 1 Then '発注支援計算区分=1:在庫数参照の場合のみ表示 %>
 		<tr>
 			<td class="cell_header2">
 				<span class="spanDescriptionLink" onclick="cfShowDescription(this, 'HK_HacchuShienUriageShukkoMishoriKamiKubun')">
@@ -415,6 +416,7 @@ Call asCreateHtml_Common_Message
 				<label for="intHacchuShienUriageShukkoMishoriKamiKubun_1">加味する</label>
 			</td>
 		</tr>
+		<% End If %>
 		</table>
 		
 		<table style="margin-top:15px;width:100%;" class="tbl_radius tbl_shadow tbl_border">
