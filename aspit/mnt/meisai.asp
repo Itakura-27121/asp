@@ -553,7 +553,7 @@ On Error Resume Next
 			
 		Case CON_SEIKYU_ONLY		'請求のみ利用
 		    '請求階層1取得
-			xSql = "SELECT [階層1CD], '（' + CONVERT(VARCHAR,[階層1CD]) + '） ' + [名称] FROM [M_請求階層1] WITH(NOLOCK) ORDER BY 1"
+			xSql = "SELECT [階層1CD], '（' + CONVERT(VARCHAR,[階層1CD]) + '） ' + [名称] FROM [M_請求階層1] WITH(NOLOCK) WHERE [利用者区分] = 7 ORDER BY 1"
 			agblnKigyoResultFlg = cfMkArraySearchData(xSql,agintKigyoCnt,agstrKigyoData,false)
 			Select Case agblnKigyoResultFlg
 			Case SQL_NG
@@ -562,7 +562,7 @@ On Error Resume Next
 				Exit Function		
 			End Select
 			'請求階層2取得
-			xSql = "SELECT [階層1CD],[階層2CD], '（' + CONVERT(VARCHAR,[階層2CD]) + '） ' + [名称] FROM [M_請求階層2] WITH(NOLOCK) ORDER BY 1, 2"
+			xSql = "SELECT [階層1CD],[階層2CD], '（' + CONVERT(VARCHAR,[階層2CD]) + '） ' + [名称] FROM [M_請求階層2] WITH(NOLOCK) WHERE [利用者区分] = 7 ORDER BY 1, 2"
 			agblnTenpoResultFlg = cfMkArraySearchData(xSql,agintTenpoCnt,agstrTenpoData,false)
 			Select Case agblnTenpoResultFlg
 			Case SQL_NG
@@ -982,6 +982,7 @@ End Select
 		</table>
     </td>
 </tr>
+<%If CStr(agstrUserData(0,0)) <> CON_SEIKYU_ONLY Then%>
 <tr>
 	<td>
 		<!-- IPアドレス -->
@@ -1014,6 +1015,7 @@ End Select
 		</table>
     </td>
 </tr>
+<%End If%>
 <tr>
 	<td>
 		<!-- ﾛｸﾞｲﾝ履歴 -->
@@ -1032,6 +1034,7 @@ End Select
 		</table>
     </td>
 </tr>
+<%If CStr(agstrUserData(0,0)) <> CON_SEIKYU_ONLY Then%>
 <tr>
 	<td>
 		<!-- Email公開 -->
@@ -1050,7 +1053,8 @@ End Select
 		</table>
     </td>
 </tr>
-<%If CStr(agstrUserData(0,0)) <> CON_ASPIT and CStr(agstrUserData(0,0)) <> CON_SV Then	'管理者/SVR時はお客様情報更新使用不可%>
+<%End If%>
+<%If CStr(agstrUserData(0,0)) <> CON_ASPIT and CStr(agstrUserData(0,0)) <> CON_SV And CStr(agstrUserData(0,0)) <> CON_SEIKYU_ONLY Then	'管理者/SVR時はお客様情報更新使用不可%>
 <!--add sta Rev 10.11.8-->
 <tr>
 	<td>
@@ -1075,6 +1079,7 @@ End Select
 </tr>
 <!--add end Rev 10.11.8-->
 <%End If%>
+<%If CStr(agstrUserData(0,0)) <> CON_SEIKYU_ONLY Then%>
 <tr>
 	<td>
 		<!-- URLチェック -->
@@ -1091,6 +1096,7 @@ End Select
 		</table>
     </td>
 </tr>
+<%End If%>
 <%Select Case CStr(agstrUserData(0,0))%>
 <%Case CON_HONBU, CON_TENPO
 '--*本部・店舗の場合は CXDNEXT社SSO関連の項目を表示する
@@ -2401,9 +2407,14 @@ function afChkNewData(apRiyoKbn,apMenuCnt)
 	}
 	if (apRiyoKbn==3 || apRiyoKbn==4 || apRiyoKbn==7) {		//本部、店舗、請求のみ利用
 		if (frmNew.selTenpo.value=='NOSELECT') {
-			alert('店舗を選択してください。')
-			frmNew.selTenpo.focus()
-			return false;
+			if (apRiyoKbn==7) {		//請求のみ利用
+				document.frmNew.hidTenpoCD.value = 0;
+				document.frmNew.hidTenpoName.value = "";
+			} else {
+				alert('店舗を選択してください。')
+				frmNew.selTenpo.focus()
+				return false;
+			}
 		} else {
 			document.frmNew.hidTenpoCD.value = frmNew.selTenpo.value		
 			document.frmNew.hidTenpoName.value = frmNew.selTenpo.options[frmNew.selTenpo.selectedIndex].text
@@ -2706,7 +2717,7 @@ function afLoad(xTenpo,xRiyoCD)
 	if (xTenpo=='null') {
 		return false;
 	}
-	if (xRiyoCD=='1' || xRiyoCD>='5') {
+	if (xRiyoCD=='1' || xRiyoCD=='5' || xRiyoCD=='6') {
 		return false;
 	}
 	return true;

@@ -1614,7 +1614,7 @@ End If
 			        
 			        <td class="cell_center  <%=xSetteiKubunClass%> ZEN_Q <%=xBackClass_Tenpo_over%>" id="idKensaku-<%=xSettingID%>-7" name="idKensaku-<%=xSettingID%>-7" value="<%=xUpdateFlag_NON_ZEN_TENPO%>"><%=xstrK_Tenpo%></td>
 			        <td class="cell_center  <%=xSetteiKubunClass%> ZEN_T <%=xBackClass_Tenpo_over%>  tenpo_Juchubi " id="idKensaku-<%=xSettingID%>-8" name="idKensaku-<%=xSettingID%>-8" value="<%=xUpdateFlag_NON_ZEN_TENPO%>"><%=xstrJ_TenpoLabel%></td>
-			        <td class="cell_center  ZEN_S <%=xBackClass_Tenpo_over%>  tenpo_ShimeTime  <%If apvalTblData(18,xIdx) = 2 Then%>  shime_TouJitsu<%End If%>"
+			        <td class="cell_center  ZEN_S <%=xBackClass_Tenpo_over%>  tenpo_ShimeTime <%If apvalTblData(18,xIdx) = 1 Then%>  shimeTime_Over<%End If%> <%If apvalTblData(18,xIdx) = 2 Then%>  shime_TouJitsu<%End If%>"
                         id="idKensaku-<%=xSettingID%>-9"name="idKensaku-<%=xSettingID%>-9" value="<%=xUpdateFlag_NON_ZEN_TENPO%>"><%=xstrS_TenpoLabel%></td>
 			        
 			        <td class="<%=xSetteiKubunClass%> ZEN_Q <%=xBackClass_Kigyo_over%>" style="display:none;" id="idKensaku-<%=xSettingKigyoID%>-22" name="idKensaku-<%=xSettingKigyoID%>-22" value="<%=xUpdateFlag_Kigyo%>"><%=xstrK_Kigyo%></td>
@@ -1820,7 +1820,7 @@ End If
 			        </td>
 			        <td class="cell_center <%=xSetteiKubunClass%> ZEN_Q <%=xBackClass_Tenpo_over%>" id="idKensaku-<%=xSettingID%>-7" name="idKensaku-<%=xSettingID%>-7" value="<%=xUpdateFlag_Tenpo%>"><%=xstrK_Tenpo%></td>
 			        <td class="cell_center <%=xSetteiKubunClass%> ZEN_T  <%=xBackClass_Tenpo_over%>  tenpo_Juchubi " id="idKensaku-<%=xSettingID%>-8" name="idKensaku-<%=xSettingID%>-8" value="<%=xUpdateFlag_Tenpo%>"><%=xstrJ_TenpoLabel%></td>
-			        <td class="cell_center ZEN_S <%=xBackClass_Tenpo_over%>  tenpo_ShimeTime   <%If apvalTblData(18,xIdx) = 1 Then%>  shimeTime_Over<%End If%>"
+			        <td class="cell_center ZEN_S <%=xBackClass_Tenpo_over%>  tenpo_ShimeTime   <%If apvalTblData(18,xIdx) = 1 Then%>  shimeTime_Over<%End If%> <%If apvalTblData(18,xIdx) = 2 Then%>  shime_TouJitsu<%End If%>"
                         id="idKensaku-<%=xSettingID%>-9" name="idKensaku-<%=xSettingID%>-9" value="<%=xUpdateFlag_Tenpo%>"><%=xstrS_TenpoLabel%></td>
 			        
 			        <td class="<%=xSetteiKubunClass%> ZEN_Q <%=xBackClass_Kigyo_over%>" style="display:none;" id="idKensaku-<%=xSettingKigyoID%>-22" name="idKensaku-<%=xSettingKigyoID%>-22" value="<%=xUpdateFlag_Kigyo%>"><%=xstrK_Kigyo%></td>

@@ -15,6 +15,7 @@ Sub asCreateJavascriptHtml_Kihon()
 '*              : Rev 16.05.12 No.16_007 ホンダ開発対応 by 佐藤
 '*              : Rev 18.2.22  No.17_082 未検品一覧、棚卸一覧表、棚卸記入表のタイムアウトエラー改善 (s-814) By 矢俣
 '*              : Rev 21.8.27  No.261 発注支援機能の強化（s-1122）By 川上
+'*              : Rev 23.3.2   V2A9-447 発注支援システムにおける発注入力自動更新機能（s-1204） by 吉村
 '************************************************************************
 		
 	'共通使用DIV
@@ -120,6 +121,7 @@ $(function(){
 '*              : Rev 15.05.08 No.15_001 カクヤス対応 by 安田
 '*              : Rev 16.05.12 No.16_007 ホンダ開発対応 by 佐藤
 '*              : Rev 18.2.22  No.17_082 未検品一覧、棚卸一覧表、棚卸記入表のタイムアウトエラー改善 (s-814) By 矢俣
+'*              : Rev 23.3.2   V2A9-447 発注支援システムにおける発注入力自動更新機能（s-1204） by 吉村
 '************************************************************************
 %>
 function asMeisaiUpdate() {
@@ -195,6 +197,7 @@ function asMeisaiUpdate() {
 		  , strShukanHituyouHacchu				: $("#chkShukanHituyouHacchu").attr("checked")
 		  , intSoftMeritFlg      			    : xintSoftMeritFlg
 		  , intMikenpinJidouKensakuFlag      	: $("input[name=intMikenpinJidouKensakuFlag]:checked").val()
+		  , intHacchuShienUriageShukkoMishoriKamiKubun	: $("input[name=intHacchuShienUriageShukkoMishoriKamiKubun]:checked").val()
 	}
 
 	asDebugShowMap(xDataMap)

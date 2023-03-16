@@ -216,7 +216,7 @@ function afSetChkData(intNo, intSP)
 		}	
 	}
 	//請求のみ利用
-	if (intNo == 7) {
+	if (intNo == 8) {
 		document.frmIchiran.hidSSeikyu.value = (document.frmIchiran.S_Seikyu.checked) ? 1 : 0;
 	}
 	//ユーザ
@@ -565,8 +565,8 @@ function csjKensakuChkSet(){
 						<input type="checkbox" name="S_Eigyo" value="0" onclick="afSetChkData(5,<%=agSuperUserKbn%>)" <%=xChk5%>>
 						営業所
 					</label>
-					<label style="display: inline-block; width: 100px;">
-						<input type="checkbox" name="S_Seikyu" value="0" onclick="afSetChkData(7,<%=agSuperUserKbn%>)" <%=xChk7%>>
+					<label style="display: inline-block; width: auto; padding-right: 5px;">
+						<input type="checkbox" name="S_Seikyu" value="0" onclick="afSetChkData(8,<%=agSuperUserKbn%>)" <%=xChk7%>>
 						請求のみ利用
 					</label>
 					<label style="display: inline-block; width: 80px;">

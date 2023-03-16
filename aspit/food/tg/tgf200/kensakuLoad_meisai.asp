@@ -996,12 +996,7 @@ Function afInsertWork_InsertShokuzai_MeisaiSearch()
     Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    'ŠJŽn“ú:Varchar(10) ¦’I‰µŽÀŽ{“ú
     Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    'I—¹“ú:Varchar(10) ¦’I‰µŽÀŽ{“ú
     'íœ—\’èHÞ‚ÍœŠO
-    xSql = xSql & " AND EXISTS "
-    xSql = xSql & "(SELECT * FROM [M_Šé‹ÆHÞ]"
-    xSql = xSql & " WHERE [M_Šé‹ÆHÞ].[Šé‹ÆCD] = “X•ÜŽg—pHÞ.[Šé‹ÆCD]"
-    xSql = xSql & " AND [M_Šé‹ÆHÞ].[Šé‹ÆHÞCD] = “X•ÜŽg—pHÞ.[Šé‹ÆHÞCD]"
-    xSql = xSql & " AND ISNULL([M_Šé‹ÆHÞ].[íœ—\’è“ú•t], '9999/99/99') = '9999/99/99'"
-    xSql = xSql & ")"
+    xSql = xSql & " AND “X•ÜŽg—pHÞ.[íœ—\’è“ú•t] = '9999/99/99'"
     'ŒŸõðŒFŠé‹Æ
     xSql = xSql & " AND “X•ÜŽg—pHÞ.[Šé‹ÆCD] = ?"
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)            'Šé‹ÆCD:Numeric(8, 0)
@@ -1916,8 +1911,8 @@ Function afInsertWork_InsertShokuzai_MeisaiSearch()
     xSql = xSql & "     END ) = 1 "
     xSql = xSql & "   THEN ROUND( "
     xSql = xSql & "       CASE WHEN “X•ÜŽg—pHÞ.[Á”ïÅ—¦‹æ•ª] = 1 "
-    xSql = xSql & "       THEN dbo.fn_‹àŠzŒvŽZ_¬”’[”ˆ—( (‘O‰ñ’I‰µ.[’I‰µ’P‰¿] * 100) / ( 100 + ( CASE WHEN ‘O‰ñ’I‰µ.[”NŒŽ“ú] >= “X•ÜŽg—pHÞ.[VÁ”ïÅ‹æ•ªŠJŽn“ú] THEN M_ºÝÄÛ°Ù.[VÁ”ïÅ—¦] ELSE M_ºÝÄÛ°Ù.[‹ŒÁ”ïÅ—¦] END ) ), 3, M_Šé‹ÆŽd“üæ.[Á”ïÅ’[”ˆ—‹æ•ª] ) "
-    xSql = xSql & "       ELSE dbo.fn_‹àŠzŒvŽZ_¬”’[”ˆ—( (‘O‰ñ’I‰µ.[’I‰µ’P‰¿] * 100) / ( 100 + ( CASE WHEN ‘O‰ñ’I‰µ.[”NŒŽ“ú] >= “X•ÜŽg—pHÞ.[VÁ”ïÅ‹æ•ªŠJŽn“ú] THEN M_ºÝÄÛ°Ù.[VŒyŒ¸Å—¦] ELSE M_ºÝÄÛ°Ù.[‹ŒŒyŒ¸Å—¦] END ) ), 3, M_Šé‹ÆŽd“üæ.[Á”ïÅ’[”ˆ—‹æ•ª] ) "
+    xSql = xSql & "       THEN dbo.fn_‹àŠzŒvŽZ_¬”’[”ˆ—( (‘O‰ñ’I‰µ.[’I‰µ’P‰¿] * 100) / ( 100 + ( CASE WHEN ‘O‰ñ’I‰µ.[”NŒŽ“ú] >= M_ºÝÄÛ°Ù.[VÁ”ïÅŠJŽn“ú] THEN M_ºÝÄÛ°Ù.[VÁ”ïÅ—¦] ELSE M_ºÝÄÛ°Ù.[‹ŒÁ”ïÅ—¦] END ) ), 3, M_Šé‹ÆŽd“üæ.[Á”ïÅ’[”ˆ—‹æ•ª] ) "
+    xSql = xSql & "       ELSE dbo.fn_‹àŠzŒvŽZ_¬”’[”ˆ—( (‘O‰ñ’I‰µ.[’I‰µ’P‰¿] * 100) / ( 100 + ( CASE WHEN ‘O‰ñ’I‰µ.[”NŒŽ“ú] >= M_ºÝÄÛ°Ù.[VÁ”ïÅŠJŽn“ú] THEN M_ºÝÄÛ°Ù.[VŒyŒ¸Å—¦] ELSE M_ºÝÄÛ°Ù.[‹ŒŒyŒ¸Å—¦] END ) ), 3, M_Šé‹ÆŽd“üæ.[Á”ïÅ’[”ˆ—‹æ•ª] ) "
     xSql = xSql & "       END * ISNULL(‘O‰ñ’I‰µ.[’I‰µ”], 0), 0 ) "
     xSql = xSql & "   ELSE ‘O‰ñ’I‰µ.[’I‰µ‹àŠz] "
     xSql = xSql & "   END AS o—Í—p‘O‰ñ’I‰µ‹àŠz "
@@ -4571,10 +4566,10 @@ Function afUpdateWork_OutputPrice()
     xSql = xSql & "    ,[’I‰µ‹àŠz_o—Í—p] = TMP.[o—Í—p’I‰µ‹àŠz] "
     xSql = xSql & " FROM ( "
     xSql = xSql & "         SELECT "
-    xSql = xSql & "             WG_’†ŠÔ’I‰µ2015.ì¬“úŽž "
-    xSql = xSql & "             , WG_’†ŠÔ’I‰µ2015.AspitID "
-    xSql = xSql & "             , WG_’†ŠÔ’I‰µ2015.Šé‹ÆCD "
-    xSql = xSql & "             , WG_’†ŠÔ’I‰µ2015.Šé‹ÆHÞCD "  
+    xSql = xSql & "             WG_’†ŠÔ’I‰µ2015.[ì¬“úŽž] "
+    xSql = xSql & "             , WG_’†ŠÔ’I‰µ2015.[AspitID] "
+    xSql = xSql & "             , WG_’†ŠÔ’I‰µ2015.[Šé‹ÆCD] "
+    xSql = xSql & "             , WG_’†ŠÔ’I‰µ2015.[Šé‹ÆHÞCD] "  
     xSql = xSql & "             , CASE "
     xSql = xSql & "                 WHEN M_ÝŒÉºÝÄÛ°Ù.[ÅžHÞ’P‰¿‹àŠz•\Ž¦‹æ•ª] = 2 AND "
     xSql = xSql & "                 ( CASE WHEN ? >= “X•ÜŽg—pHÞ.[VÁ”ïÅ‹æ•ªŠJŽn“ú] "
@@ -4584,9 +4579,9 @@ Function afUpdateWork_OutputPrice()
     xSql = xSql & "                 ) = 1 "
     xSql = xSql & "                 THEN CASE WHEN “X•ÜŽg—pHÞ.[Á”ïÅ—¦‹æ•ª] = 1 "
     xSql = xSql & "                      THEN dbo.fn_‹àŠzŒvŽZ_¬”’[”ˆ—( ( WG_’†ŠÔ’I‰µ2015.[’I‰µ’P‰¿] * 100 ) / "
-    xSql = xSql & "                          ( 100 + ( CASE WHEN ? >= “X•ÜŽg—pHÞ.[VÁ”ïÅ‹æ•ªŠJŽn“ú] THEN M_ºÝÄÛ°Ù.[VÁ”ïÅ—¦] ELSE M_ºÝÄÛ°Ù.[‹ŒÁ”ïÅ—¦] END ) ), 3, M_Šé‹ÆŽd“üæ.[Á”ïÅ’[”ˆ—‹æ•ª] ) "
+    xSql = xSql & "                          ( 100 + ( CASE WHEN ? >= M_ºÝÄÛ°Ù.[VÁ”ïÅŠJŽn“ú] THEN M_ºÝÄÛ°Ù.[VÁ”ïÅ—¦] ELSE M_ºÝÄÛ°Ù.[‹ŒÁ”ïÅ—¦] END ) ), 3, M_Šé‹ÆŽd“üæ.[Á”ïÅ’[”ˆ—‹æ•ª] ) "
     xSql = xSql & "                      ELSE dbo.fn_‹àŠzŒvŽZ_¬”’[”ˆ—( ( WG_’†ŠÔ’I‰µ2015.[’I‰µ’P‰¿] * 100 ) / "
-    xSql = xSql & "                          ( 100 + ( CASE WHEN ? >= “X•ÜŽg—pHÞ.[VÁ”ïÅ‹æ•ªŠJŽn“ú] THEN M_ºÝÄÛ°Ù.[VŒyŒ¸Å—¦] ELSE M_ºÝÄÛ°Ù.[‹ŒŒyŒ¸Å—¦] END ) ), 3, M_Šé‹ÆŽd“üæ.[Á”ïÅ’[”ˆ—‹æ•ª] ) "
+    xSql = xSql & "                          ( 100 + ( CASE WHEN ? >= M_ºÝÄÛ°Ù.[VÁ”ïÅŠJŽn“ú] THEN M_ºÝÄÛ°Ù.[VŒyŒ¸Å—¦] ELSE M_ºÝÄÛ°Ù.[‹ŒŒyŒ¸Å—¦] END ) ), 3, M_Šé‹ÆŽd“üæ.[Á”ïÅ’[”ˆ—‹æ•ª] ) "
     xSql = xSql & "                      END "
     xSql = xSql & "                 ELSE WG_’†ŠÔ’I‰µ2015.[’I‰µ’P‰¿] "
     xSql = xSql & "                 END AS o—Í—p’I‰µ’P‰¿ "
@@ -4602,9 +4597,9 @@ Function afUpdateWork_OutputPrice()
     xSql = xSql & "                 THEN ROUND( "
     xSql = xSql & "                     CASE WHEN “X•ÜŽg—pHÞ.[Á”ïÅ—¦‹æ•ª] = 1 "
     xSql = xSql & "                     THEN dbo.fn_‹àŠzŒvŽZ_¬”’[”ˆ—( (WG_’†ŠÔ’I‰µ2015.[’I‰µ’P‰¿] * 100 ) / "
-    xSql = xSql & "                         ( 100 + ( CASE WHEN ? >= “X•ÜŽg—pHÞ.[VÁ”ïÅ‹æ•ªŠJŽn“ú] THEN M_ºÝÄÛ°Ù.[VÁ”ïÅ—¦] ELSE M_ºÝÄÛ°Ù.[‹ŒÁ”ïÅ—¦] END ) ), 3, M_Šé‹ÆŽd“üæ.[Á”ïÅ’[”ˆ—‹æ•ª] ) "
+    xSql = xSql & "                         ( 100 + ( CASE WHEN ? >= M_ºÝÄÛ°Ù.[VÁ”ïÅŠJŽn“ú] THEN M_ºÝÄÛ°Ù.[VÁ”ïÅ—¦] ELSE M_ºÝÄÛ°Ù.[‹ŒÁ”ïÅ—¦] END ) ), 3, M_Šé‹ÆŽd“üæ.[Á”ïÅ’[”ˆ—‹æ•ª] ) "
     xSql = xSql & "                     ELSE dbo.fn_‹àŠzŒvŽZ_¬”’[”ˆ—( (WG_’†ŠÔ’I‰µ2015.[’I‰µ’P‰¿] * 100 ) / "
-    xSql = xSql & "                         ( 100 + ( CASE WHEN ? >= “X•ÜŽg—pHÞ.[VÁ”ïÅ‹æ•ªŠJŽn“ú] THEN M_ºÝÄÛ°Ù.[VŒyŒ¸Å—¦] ELSE M_ºÝÄÛ°Ù.[‹ŒŒyŒ¸Å—¦] END ) ), 3, M_Šé‹ÆŽd“üæ.[Á”ïÅ’[”ˆ—‹æ•ª] ) "
+    xSql = xSql & "                         ( 100 + ( CASE WHEN ? >= M_ºÝÄÛ°Ù.[VÁ”ïÅŠJŽn“ú] THEN M_ºÝÄÛ°Ù.[VŒyŒ¸Å—¦] ELSE M_ºÝÄÛ°Ù.[‹ŒŒyŒ¸Å—¦] END ) ), 3, M_Šé‹ÆŽd“üæ.[Á”ïÅ’[”ˆ—‹æ•ª] ) "
     xSql = xSql & "                     END * ISNULL(WG_’†ŠÔ’I‰µ2015.[’I‰µ”], 0), 0 ) "
     xSql = xSql & "                 ELSE WG_’†ŠÔ’I‰µ2015.[ŒvŽZ—ñ_’I‰µ‹àŠz] "
     xSql = xSql & "                 END AS o—Í—p’I‰µ‹àŠz "
@@ -4967,6 +4962,7 @@ Function afGetWorkDataList()
     xSql = xSql & ",SUM(ROUND(ISNULL([WG_’I‰µ“ü—Í2015].[‘O‰ñ’I‰µ‹àŠz],0),0)) AS ‘O‰ñ’I‰µ‹àŠz"
     xSql = xSql & ",SUM(ROUND(ISNULL(¡‰ñ•\Ž¦‘ÎÛ.[ŒvŽZ—ñ_’I‰µ‹àŠz],0),0)) AS Œ»Ýƒy[ƒW•\Ž¦‹àŠz"
     xSql = xSql & ",SUM(CASE WHEN [WG_’I‰µ“ü—Í2015].[”NŒŽ“ú] > [WG_’I‰µ“ü—Í2015].[ÝŒÉŽæˆµI—¹“ú] THEN 1 ELSE 0 END) AS ŽæˆµI—¹Œ”"
+    xSql = xSql & ",SUM(ROUND(ISNULL([WG_’†ŠÔ’I‰µ2015].[’I‰µ‹àŠz_o—Í—p], 0), 0)) AS ¡‰ñ’I‰µ‹àŠz_o—Í—p "
     xSql = xSql & ",SUM(ROUND(ISNULL([WG_’I‰µ“ü—Í2015].[‘O‰ñ’I‰µ‹àŠz_o—Í—p],0),0)) AS ‘O‰ñ’I‰µ‹àŠz_o—Í—p"
     xSql = xSql & " FROM [WG_’I‰µ“ü—Í2015] WITH(NOLOCK)"
     xSql = xSql & " LEFT JOIN [WG_’I‰µ“ü—Í2015] AS ¡‰ñ•\Ž¦‘ÎÛ WITH(NOLOCK)"
@@ -4977,6 +4973,11 @@ Function afGetWorkDataList()
     xSql = xSql & " AND ¡‰ñ•\Ž¦‘ÎÛ.[s”Ô†] BETWEEN ? AND ?"
     Call xParameterList.AddNumeric(xlngRecordFrom, 5, 0)    's”Ô†, numeric(5, 0)
     Call xParameterList.AddNumeric(xlngRecordTo, 5, 0)      's”Ô†, numeric(5, 0)
+    xSql = xSql & " LEFT JOIN [WG_’†ŠÔ’I‰µ2015] WITH(NOLOCK) "
+    xSql = xSql & " ON [WG_’†ŠÔ’I‰µ2015].[ì¬“úŽž] = [WG_’I‰µ“ü—Í2015].[ì¬“úŽž] "
+    xSql = xSql & " AND [WG_’†ŠÔ’I‰µ2015].[AspitID] = [WG_’I‰µ“ü—Í2015].[AspitID] "
+    xSql = xSql & " AND [WG_’†ŠÔ’I‰µ2015].[Šé‹ÆCD] = [WG_’I‰µ“ü—Í2015].[Šé‹ÆCD] "
+    xSql = xSql & " AND [WG_’†ŠÔ’I‰µ2015].[Šé‹ÆHÞCD] = [WG_’I‰µ“ü—Í2015].[Šé‹ÆHÞCD] "
     xSql = xSql & " WHERE [WG_’I‰µ“ü—Í2015].[ì¬“úŽž] = ?"
     xSql = xSql & " AND [WG_’I‰µ“ü—Í2015].[AspitID] = ?"
     If apobjZaikoCtl.intTanaRironUseKubun = P_CON_TANA_RIRON_USE_KUBUN_RIRON Then
@@ -4995,7 +4996,8 @@ Function afGetWorkDataList()
         apstrErrorCount         = CStr(cfIIf(apobjZaikoCtl.blnUseValidateError, xTempTbl(1, 0), 0))
         apcurKonTanaKingakuText = xTempTbl(2, 0)
         apcurZenTanaKingakuText = xTempTbl(3, 0)
-        apcurOutputZenTanaKingakuText = xTempTbl(6, 0)
+        apcurOutputKonTanaKingakuText = xTempTbl(6, 0)
+        apcurOutputZenTanaKingakuText = xTempTbl(7, 0)
         apcurKonTanaKingakuExceptCurrent = cfTryCCur(xTempTbl(2, 0), 0) - cfTryCCur(xTempTbl(4, 0), 0)
         If apstrSourceId = "" Then
             apblnExistsDiscontinued = (CLng(xTempTbl(5, 0)) > 0)

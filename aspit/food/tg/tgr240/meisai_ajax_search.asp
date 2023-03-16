@@ -26,6 +26,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 明細表示処理のajax処理
 '*  備考        : ワークテーブルの作成関数は"WorkCreate_funcion_vbs.asp"に記載
 '*  更新履歴    : Rev 15.3.6 新在庫棚卸管理システム対応 新規作成 by 森川
+'*              : Rev 23.3.2 V2A9-398 棚卸関連機能の改修（先行着手分） by 村山
 '************************************************************************
 	'■変数宣言
 	Dim bHeaderAdded		'SendHTMLHeader内で使用するグローバル変数・
@@ -388,9 +389,11 @@ Function afGetWorkDataList()
 '*  機能概要    : 明細表示用データを取得
 '*  引数        : 無し
 '*  戻り値      : True:成功 False:失敗
-'*  備考        : 
+'*  備考        : Rev 23.3.2 において各明細表示用データを「_出力用」項目に切り替え
+'*              : ※[今回棚卸金額][前回棚卸金額][前々回棚卸金額]に関しては切り替えをせずにそのままの項目に税抜区分を考慮した値がセットされている
 '*  更新履歴    : Rev 15.3.6 新規作成 by森川
 '*              : Rev 21.10.27 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
+'*              : Rev 23.3.2 V2A9-398 棚卸関連機能の改修（先行着手分） by 村山
 '************************************************************************
     Dim xSql
 	Dim xParameterList
@@ -406,14 +409,14 @@ Function afGetWorkDataList()
 	xSql = xSql & " [年月日]"
 	xSql = xSql & ",[今回棚卸金額]"
 	xSql = xSql & ",[前回棚卸金額]"
-	xSql = xSql & ",[仕入入庫金額]"
-	xSql = xSql & ",[振替入庫金額]"
-	xSql = xSql & ",[売上出庫金額]"
-	xSql = xSql & ",[入力出庫金額]"
-	xSql = xSql & ",[振替出庫金額]"
-	xSql = xSql & ",[廃棄出庫金額]"
-	xSql = xSql & ",[生産入庫金額]"
-	xSql = xSql & ",[生産出庫金額]"
+	xSql = xSql & ",[仕入入庫金額_出力用]"
+	xSql = xSql & ",[振替入庫金額_出力用]"
+	xSql = xSql & ",[売上出庫金額_出力用]"
+	xSql = xSql & ",[入力出庫金額]" '現在不使用
+	xSql = xSql & ",[振替出庫金額_出力用]"
+	xSql = xSql & ",[廃棄出庫金額_出力用]"
+	xSql = xSql & ",[生産入庫金額_出力用]"
+	xSql = xSql & ",[生産出庫金額_出力用]"
 	xSql = xSql & ",[在庫締表示]"
 	xSql = xSql & ",[ｸﾞﾙｰﾌﾟﾍｯﾀﾞｰ1]"
 	xSql = xSql & ",[ｸﾞﾙｰﾌﾟﾍｯﾀﾞｰ2]"
@@ -425,10 +428,10 @@ Function afGetWorkDataList()
 	xSql = xSql & ",[棚卸計_企業]"
 	xSql = xSql & ",[棚卸計_ｸﾞﾙｰﾌﾟ1]"
 	xSql = xSql & ",[棚卸計_ｸﾞﾙｰﾌﾟ2]"
-	xSql = xSql & ",[計算列_理論在庫金額]"
-	xSql = xSql & ",[計算列_差異]"
-	xSql = xSql & ",[計算列_入庫金額]"
-	xSql = xSql & ",[計算列_使用金額]"
+	xSql = xSql & ",[計算列_理論在庫金額_出力用]"
+	xSql = xSql & ",[計算列_差異_出力用]"
+	xSql = xSql & ",[計算列_入庫金額_出力用]"
+	xSql = xSql & ",[計算列_使用金額_出力用]"
 	xSql = xSql & ",[今回棚卸日]"
 	xSql = xSql & ",[前回棚卸日]"
 	xSql = xSql & ",[前々回棚卸日]"

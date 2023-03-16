@@ -13,6 +13,7 @@
 '*                  : Rev 19.3.20 勤怠基本マスタ未登録時のバグ対応 by 岩武
 '*                  : Rev 21.5.18  No.175 FC機能の強化  by 倉元
 '*                  : Rev 23.2.21 【保守対応】help-9082 店舗別日時損益表が表示されない件に対応 by 田坂
+'*                  : Rev 23.3.6  V2A9-502 日次損益表と勤怠一覧表（日別）の人件費が合わない不具合対応(help-8899) by 末永
 '************************************************************************
 %>
 Response.Charset = "Shift_JIS"
@@ -512,6 +513,7 @@ Function afInsertWorkData(xKigyoCd, xRoundKbn)
 '*              : Rev 16.1.4   応援先交通費データが同一店舗、部署、月度内で複数日存在すると乗算されてしまうバグ対応 by tamura
 '*          　  : Rev 17.8.9 日次損益表・店舗別日次損益表への振替原価反映(S-565) by 矢俣
 '*              : Rev 19.2.4 No.17_088 勤怠大改修PJ_2次（s-682） by 岩武
+'*              : Rev 23.3.6  V2A9-502 日次損益表と勤怠一覧表（日別）の人件費が合わない不具合対応(help-8899) by 末永
 '************************************************************************
 Dim xSql
 Dim xCnt
@@ -829,20 +831,16 @@ Dim xResultCode
 			xSql = xSql & "          MAIN.企業CD AS 企業CD "
 			xSql = xSql & "         ,MAIN.店舗CD AS 店舗CD "
 			xSql = xSql & "         ,MAIN.年月日 AS 年月日 "
-			xSql = xSql & "         ,SUM(MAIN.人件費) + SUM(ISNULL(SUB.月給人件費,0)) "
+			xSql = xSql & "         ,SUM(ISNULL(SUB.人件費,0)) + SUM(ISNULL(MAIN.月給人件費,0)) "
 			If apstrKoutuuhi = 0 Then '交通費表示
-				xSql = xSql & "          + SUM(ISNULL(SUB.交通費,0)) "
-				xSql = xSql & "          + SUM(ISNULL(SUB.応援交通費,0)) + SUM(ISNULL(SUB_応援先.応援交通費,0)) "
+				xSql = xSql & "          + SUM(ISNULL(MAIN.交通費,0)) "
+				xSql = xSql & "          + SUM(ISNULL(MAIN.応援交通費,0)) + SUM(ISNULL(SUB_応援先.応援交通費,0)) "
 			End If
 			If apstrCountMoney = 0 Then 'カウント金額
-				xSql = xSql & "          + SUM(ISNULL(SUB.ｶｳﾝﾄ金額1,0)) + SUM(ISNULL(SUB.ｶｳﾝﾄ金額2,0)) + SUM(ISNULL(SUB.ｶｳﾝﾄ金額3,0)) "
+				xSql = xSql & "          + SUM(ISNULL(MAIN.ｶｳﾝﾄ金額1,0)) + SUM(ISNULL(MAIN.ｶｳﾝﾄ金額2,0)) + SUM(ISNULL(MAIN.ｶｳﾝﾄ金額3,0)) "
 			End If
 			xSql = xSql & "          AS 人件費 "
-			xSql = xSql & "     FROM B_日別実働時間F AS MAIN WITH(NOLOCK) "
-			xSql = xSql & "     INNER JOIN M_勤怠基本 WITH(NOLOCK)"
-			xSql = xSql & "     ON MAIN.企業CD = M_勤怠基本.企業CD"
-			xSql = xSql & "     AND M_勤怠基本.勤怠使用区分 = " & P_CON_KINTAI_USE_KUBUN_BEFORE_2018
-			xSql = xSql & "     LEFT JOIN ( "
+			xSql = xSql & "     FROM ( "
 			xSql = xSql & "                 SELECT "
 			xSql = xSql & "                        B_勤怠F.企業CD AS 企業CD "
 			xSql = xSql & "                       ,B_勤怠F.年月日 AS 年月日 "
@@ -864,16 +862,26 @@ Dim xResultCode
 			xSql = xSql & "                    AND B_勤怠F.社員CD = B_応援F.社員CD "
 			xSql = xSql & "                    AND B_勤怠F.年月日 = B_応援F.年月日 "
 			xSql = xSql & "                    AND B_応援F.交通費支払元 = 0 "
+			xSql = xSql & "                   INNER JOIN M_社員 WITH(NOLOCK) "
+			xSql = xSql & "                     ON B_勤怠F.企業CD = M_社員.企業CD"
+			xSql = xSql & "                    AND B_勤怠F.社員CD = M_社員.社員CD"
 			xSql = xSql & "                  WHERE B_勤怠F.企業CD =  " & xKigyoCd 
 			xSql = xSql & " 	               AND B_勤怠F.年月日 = '" & apstrTaisyoDate & "' "
+			' 勤怠2018以前の仕様により日給および時給の従業員は公休時の交通費が加算されておらず、仕様を一致させる必要があるため。
+			xSql = xSql & "                    AND (B_勤怠F.勤務区分 <> 2 OR M_社員.給与区分 = 0) "
 			xSql = xSql & "               GROUP BY B_勤怠F.企業CD "
 			xSql = xSql & "                       ,B_勤怠F.年月日 "
 			xSql = xSql & "                       ,B_勤怠F.店舗CD "
 			xSql = xSql & "                       ,B_勤怠F.部署CD "
-			xSql = xSql & "               ) AS SUB ON  "
-			xSql = xSql & "          MAIN.企業CD = SUB.企業CD  "
+			xSql = xSql & "               ) AS MAIN "
+			xSql = xSql & "     INNER JOIN M_勤怠基本 WITH(NOLOCK)"
+			xSql = xSql & "     ON MAIN.企業CD = M_勤怠基本.企業CD"
+			xSql = xSql & "     AND M_勤怠基本.勤怠使用区分 = " & P_CON_KINTAI_USE_KUBUN_BEFORE_2018
+			xSql = xSql & "     LEFT JOIN B_日別実働時間F AS SUB WITH(NOLOCK) "
+			xSql = xSql & "       ON MAIN.企業CD = SUB.企業CD  "
 			xSql = xSql & "      AND MAIN.店舗CD = SUB.店舗CD  "
 			xSql = xSql & "      AND MAIN.部署CD = SUB.部署CD  "
+			xSql = xSql & "      AND MAIN.年月日 = SUB.年月日  "
 			'Rev 13.8.8 edit 交通費支払元店舗が複数存在した場合に人件費が複数計上されてしまうバグ対応
 			'--Start
 			'xSql = xSql & "  LEFT JOIN B_応援F SUB_応援先 ON "
@@ -905,23 +913,20 @@ Dim xResultCode
 			xSql = xSql & "          MAIN.企業CD AS 企業CD "
 			xSql = xSql & "         ,MAIN.店舗CD AS 店舗CD "
 			xSql = xSql & "         ,MAIN.年月日 AS 年月日 "
-			xSql = xSql & "         ,SUM(MAIN.人件費) + SUM(ISNULL(SUB.月給人件費,0)) "
+			xSql = xSql & "         ,SUM(ISNULL(SUB.人件費,0)) + SUM(ISNULL(MAIN.月給人件費,0)) "
 			If apstrKoutuuhi = 0 Then '交通費表示
-				xSql = xSql & "          + SUM(ISNULL(SUB.交通費,0)) "
-				xSql = xSql & "          + SUM(ISNULL(SUB.応援交通費,0)) + SUM(ISNULL(SUB_応援先.応援交通費,0)) "
+				xSql = xSql & "          + SUM(ISNULL(MAIN.交通費,0)) "
+				xSql = xSql & "          + SUM(ISNULL(MAIN.応援交通費,0)) + SUM(ISNULL(SUB_応援先.応援交通費,0)) "
 			End If
 			If apstrCountMoney = 0 Then 'カウント金額
-				xSql = xSql & "          + SUM(ISNULL(SUB.ｶｳﾝﾄ金額1,0)) + SUM(ISNULL(SUB.ｶｳﾝﾄ金額2,0)) + SUM(ISNULL(SUB.ｶｳﾝﾄ金額3,0)) "
-				xSql = xSql & "          + SUM(ISNULL(SUB.ｶｳﾝﾄ金額4,0)) + SUM(ISNULL(SUB.ｶｳﾝﾄ金額5,0)) "
+				xSql = xSql & "          + SUM(ISNULL(MAIN.ｶｳﾝﾄ金額1,0)) + SUM(ISNULL(MAIN.ｶｳﾝﾄ金額2,0)) + SUM(ISNULL(MAIN.ｶｳﾝﾄ金額3,0)) "
+				xSql = xSql & "          + SUM(ISNULL(MAIN.ｶｳﾝﾄ金額4,0)) + SUM(ISNULL(MAIN.ｶｳﾝﾄ金額5,0)) "
 				xSql = xSql & "          + SUM(ISNULL(SUB_応援ｶｳﾝﾄ金額.ｶｳﾝﾄ金額1,0)) + SUM(ISNULL(SUB_応援ｶｳﾝﾄ金額.ｶｳﾝﾄ金額2,0)) + SUM(ISNULL(SUB_応援ｶｳﾝﾄ金額.ｶｳﾝﾄ金額3,0)) "
 				xSql = xSql & "          + SUM(ISNULL(SUB_応援ｶｳﾝﾄ金額.ｶｳﾝﾄ金額4,0)) + SUM(ISNULL(SUB_応援ｶｳﾝﾄ金額.ｶｳﾝﾄ金額5,0)) "
 			End If
 			xSql = xSql & "          AS 人件費 "
-			xSql = xSql & "     FROM B_日別実働時間F AS MAIN WITH(NOLOCK) "
-			xSql = xSql & "     INNER JOIN M_勤怠基本 WITH(NOLOCK)"
-			xSql = xSql & "     ON MAIN.企業CD = M_勤怠基本.企業CD"
-			xSql = xSql & "     AND M_勤怠基本.勤怠使用区分 = " & P_CON_KINTAI_USE_KUBUN_AFTER_2018
-			xSql = xSql & "     LEFT LOOP JOIN ( "
+
+			xSql = xSql & "     FROM ( "
 			xSql = xSql & "                 SELECT "
 			xSql = xSql & "                        B_勤怠実績F.企業CD AS 企業CD "
 			xSql = xSql & "                       ,B_勤怠実績F.年月日 AS 年月日 "
@@ -945,16 +950,26 @@ Dim xResultCode
 			xSql = xSql & "                     ON B_勤怠実績F.企業CD = B_勤怠ｻﾌﾞF.企業CD "
 			xSql = xSql & "                    AND B_勤怠実績F.社員CD = B_勤怠ｻﾌﾞF.社員CD "
 			xSql = xSql & "                    AND B_勤怠実績F.年月日 = B_勤怠ｻﾌﾞF.年月日 "
+			xSql = xSql & "                   INNER JOIN M_社員 WITH(NOLOCK) "
+			xSql = xSql & "                     ON B_勤怠実績F.企業CD = M_社員.企業CD"
+			xSql = xSql & "                    AND B_勤怠実績F.社員CD = M_社員.社員CD"
 			xSql = xSql & "                  WHERE B_勤怠実績F.企業CD =  " & xKigyoCd 
 			xSql = xSql & " 	               AND B_勤怠実績F.年月日 = '" & apstrTaisyoDate & "' "
+			' 勤怠2018機能の仕様により日給および時給の従業員は公休時の交通費が加算されておらず、仕様を一致させる必要があるため。
+			xSql = xSql & "                    AND (B_勤怠実績F.勤務区分 <> 2 OR M_社員.給与区分 = 0) "
 			xSql = xSql & "               GROUP BY B_勤怠実績F.企業CD "
 			xSql = xSql & "                       ,B_勤怠実績F.年月日 "
 			xSql = xSql & "                       ,B_勤怠実績F.店舗CD "
 			xSql = xSql & "                       ,B_勤怠実績F.部署CD "
-			xSql = xSql & "               ) AS SUB ON  "
-			xSql = xSql & "          MAIN.企業CD = SUB.企業CD  "
+			xSql = xSql & "               ) AS MAIN  "
+			xSql = xSql & "     INNER JOIN M_勤怠基本 WITH(NOLOCK)"
+			xSql = xSql & "     ON MAIN.企業CD = M_勤怠基本.企業CD"
+			xSql = xSql & "     AND M_勤怠基本.勤怠使用区分 = " & P_CON_KINTAI_USE_KUBUN_AFTER_2018
+			xSql = xSql & "     LEFT JOIN B_日別実働時間F AS SUB WITH(NOLOCK) "
+			xSql = xSql & "       ON MAIN.企業CD = SUB.企業CD  "
 			xSql = xSql & "      AND MAIN.店舗CD = SUB.店舗CD  "
 			xSql = xSql & "      AND MAIN.部署CD = SUB.部署CD  "
+			xSql = xSql & "      AND MAIN.年月日 = SUB.年月日  "
 			xSql = xSql & "  LEFT JOIN ("
 			xSql = xSql & "       SELECT 企業CD, 店舗CD, 年月日, 部署CD, SUM(応援交通費) AS 応援交通費"
 			xSql = xSql & "         FROM B_応援実績F"
@@ -1091,33 +1106,16 @@ Dim xResultCode
 			xSql = xSql & "   SELECT "
 			xSql = xSql & "          MAIN.企業CD AS 企業CD "
 			xSql = xSql & "         ,MAIN.店舗CD AS 店舗CD "
-			xSql = xSql & "         ,SUM(MAIN.人件費) + SUM(ISNULL(SUB.月給人件費,0)) "
+			xSql = xSql & "         ,SUM(ISNULL(SUB.人件費,0)) + SUM(ISNULL(MAIN.月給人件費,0)) "
 			If apstrKoutuuhi = 0 Then '交通費表示
-				xSql = xSql & "          + SUM(ISNULL(SUB.交通費,0)) "
-				xSql = xSql & "          + SUM(ISNULL(SUB.応援交通費,0)) + SUM(ISNULL(SUB_応援先.応援交通費,0)) "
+				xSql = xSql & "          + SUM(ISNULL(MAIN.交通費,0)) "
+				xSql = xSql & "          + SUM(ISNULL(MAIN.応援交通費,0)) + SUM(ISNULL(SUB_応援先.応援交通費,0)) "
 			End If
 			If apstrCountMoney = 0 Then 'カウント金額
-				xSql = xSql & "          + SUM(ISNULL(SUB.ｶｳﾝﾄ金額1,0)) + SUM(ISNULL(SUB.ｶｳﾝﾄ金額2,0)) + SUM(ISNULL(SUB.ｶｳﾝﾄ金額3,0)) "
+				xSql = xSql & "          + SUM(ISNULL(MAIN.ｶｳﾝﾄ金額1,0)) + SUM(ISNULL(MAIN.ｶｳﾝﾄ金額2,0)) + SUM(ISNULL(MAIN.ｶｳﾝﾄ金額3,0)) "
 			End If
 			xSql = xSql & "          AS 人件費累計 "
-			xSql = xSql & "     FROM "
-			xSql = xSql & "          ( "
-			xSql = xSql & "            SELECT "
-			xSql = xSql & "                   B_日別実働時間F.企業CD AS 企業CD "
-			xSql = xSql & "                  ,B_日別実働時間F.店舗CD AS 店舗CD "
-			xSql = xSql & "                  ,B_日別実働時間F.部署CD AS 部署CD "
-			xSql = xSql & "                  ,SUM( B_日別実働時間F.人件費 ) AS 人件費 "
-			xSql = xSql & "            FROM B_日別実働時間F "
-			xSql = xSql & "            INNER JOIN M_勤怠基本 WITH(NOLOCK)"
-			xSql = xSql & "            ON B_日別実働時間F.企業CD = M_勤怠基本.企業CD"
-			xSql = xSql & "            AND M_勤怠基本.勤怠使用区分 = " & P_CON_KINTAI_USE_KUBUN_BEFORE_2018
-			xSql = xSql & "           WHERE B_日別実働時間F.企業CD =  " & xKigyoCd
-			xSql = xSql & " 	        AND B_日別実働時間F.年月日 BETWEEN '" & apstrTaisyoDateFrom & "' AND '" & apstrTaisyoDate & "' "
-			xSql = xSql & "        GROUP BY B_日別実働時間F.企業CD "
-			xSql = xSql & "                ,B_日別実働時間F.店舗CD "
-			xSql = xSql & "                ,B_日別実働時間F.部署CD "
-			xSql = xSql & "          ) AS MAIN "
-			xSql = xSql & "     LEFT JOIN ( "
+			xSql = xSql & "     FROM ( "
 			xSql = xSql & "                 SELECT "
 			xSql = xSql & "                        B_勤怠F.企業CD AS 企業CD "
 			xSql = xSql & "                       ,B_勤怠F.店舗CD AS 店舗CD "
@@ -1138,13 +1136,34 @@ Dim xResultCode
 			xSql = xSql & "                    AND B_勤怠F.社員CD = B_応援F.社員CD "
 			xSql = xSql & "                    AND B_勤怠F.年月日 = B_応援F.年月日 "
 			xSql = xSql & "                    AND B_応援F.交通費支払元 = 0 "
+			xSql = xSql & "                   INNER JOIN M_社員 WITH(NOLOCK) "
+			xSql = xSql & "                     ON B_勤怠F.企業CD = M_社員.企業CD"
+			xSql = xSql & "                    AND B_勤怠F.社員CD = M_社員.社員CD"
 			xSql = xSql & "                  WHERE B_勤怠F.企業CD =  " & xKigyoCd 
 			xSql = xSql & " 	               AND B_勤怠F.年月日 BETWEEN '" & apstrTaisyoDateFrom & "' AND '" & apstrTaisyoDate & "' "
+			' 勤怠2018以前の仕様により日給および時給の従業員は公休時の交通費が加算されておらず、仕様を一致させる必要があるため。
+			xSql = xSql & "                    AND (B_勤怠F.勤務区分 <> 2 OR M_社員.給与区分 = 0) "
 			xSql = xSql & "               GROUP BY B_勤怠F.企業CD "
 			xSql = xSql & "                       ,B_勤怠F.店舗CD "
 			xSql = xSql & "                       ,B_勤怠F.部署CD "
-			xSql = xSql & "               ) AS SUB ON  "
-			xSql = xSql & "          MAIN.企業CD = SUB.企業CD  "
+			xSql = xSql & "               ) AS MAIN "
+			xSql = xSql & "        LEFT JOIN  ( "
+			xSql = xSql & "            SELECT "
+			xSql = xSql & "                   B_日別実働時間F.企業CD AS 企業CD "
+			xSql = xSql & "                  ,B_日別実働時間F.店舗CD AS 店舗CD "
+			xSql = xSql & "                  ,B_日別実働時間F.部署CD AS 部署CD "
+			xSql = xSql & "                  ,SUM( B_日別実働時間F.人件費 ) AS 人件費 "
+			xSql = xSql & "            FROM B_日別実働時間F "
+			xSql = xSql & "            INNER JOIN M_勤怠基本 WITH(NOLOCK)"
+			xSql = xSql & "            ON B_日別実働時間F.企業CD = M_勤怠基本.企業CD"
+			xSql = xSql & "            AND M_勤怠基本.勤怠使用区分 = " & P_CON_KINTAI_USE_KUBUN_BEFORE_2018
+			xSql = xSql & "           WHERE B_日別実働時間F.企業CD =  " & xKigyoCd
+			xSql = xSql & " 	        AND B_日別実働時間F.年月日 BETWEEN '" & apstrTaisyoDateFrom & "' AND '" & apstrTaisyoDate & "' "
+			xSql = xSql & "        GROUP BY B_日別実働時間F.企業CD "
+			xSql = xSql & "                ,B_日別実働時間F.店舗CD "
+			xSql = xSql & "                ,B_日別実働時間F.部署CD "
+			xSql = xSql & "          ) AS SUB "
+			xSql = xSql & "       ON MAIN.企業CD = SUB.企業CD  "
 			xSql = xSql & "      AND MAIN.店舗CD = SUB.店舗CD  "
 			xSql = xSql & "      AND MAIN.部署CD = SUB.部署CD  "
 			'Rev 13.8.8 edit 交通費支払元店舗が複数存在した場合に人件費が複数計上されてしまうバグ対応
@@ -1175,36 +1194,19 @@ Dim xResultCode
 			xSql = xSql & "   SELECT "
 			xSql = xSql & "          MAIN.企業CD AS 企業CD "
 			xSql = xSql & "         ,MAIN.店舗CD AS 店舗CD "
-			xSql = xSql & "         ,SUM(MAIN.人件費) + SUM(ISNULL(SUB.月給人件費,0)) "
+			xSql = xSql & "         ,SUM(ISNULL(SUB.人件費,0)) + SUM(ISNULL(MAIN.月給人件費,0)) "
 			If apstrKoutuuhi = 0 Then '交通費表示
-				xSql = xSql & "          + SUM(ISNULL(SUB.交通費,0)) "
-				xSql = xSql & "          + SUM(ISNULL(SUB.応援交通費,0)) + SUM(ISNULL(SUB_応援先.応援交通費,0)) "
+				xSql = xSql & "          + SUM(ISNULL(MAIN.交通費,0)) "
+				xSql = xSql & "          + SUM(ISNULL(MAIN.応援交通費,0)) + SUM(ISNULL(SUB_応援先.応援交通費,0)) "
 			End If
 			If apstrCountMoney = 0 Then 'カウント金額
-				xSql = xSql & "          + SUM(ISNULL(SUB.ｶｳﾝﾄ金額1,0)) + SUM(ISNULL(SUB.ｶｳﾝﾄ金額2,0)) + SUM(ISNULL(SUB.ｶｳﾝﾄ金額3,0)) "
-				xSql = xSql & "          + SUM(ISNULL(SUB.ｶｳﾝﾄ金額4,0)) + SUM(ISNULL(SUB.ｶｳﾝﾄ金額5,0)) "
+				xSql = xSql & "          + SUM(ISNULL(MAIN.ｶｳﾝﾄ金額1,0)) + SUM(ISNULL(MAIN.ｶｳﾝﾄ金額2,0)) + SUM(ISNULL(MAIN.ｶｳﾝﾄ金額3,0)) "
+				xSql = xSql & "          + SUM(ISNULL(MAIN.ｶｳﾝﾄ金額4,0)) + SUM(ISNULL(MAIN.ｶｳﾝﾄ金額5,0)) "
 				xSql = xSql & "          + SUM(ISNULL(SUB_応援ｶｳﾝﾄ金額.ｶｳﾝﾄ金額1,0)) + SUM(ISNULL(SUB_応援ｶｳﾝﾄ金額.ｶｳﾝﾄ金額2,0)) + SUM(ISNULL(SUB_応援ｶｳﾝﾄ金額.ｶｳﾝﾄ金額3,0)) "
 				xSql = xSql & "          + SUM(ISNULL(SUB_応援ｶｳﾝﾄ金額.ｶｳﾝﾄ金額4,0)) + SUM(ISNULL(SUB_応援ｶｳﾝﾄ金額.ｶｳﾝﾄ金額5,0)) "
 			End If
 			xSql = xSql & "          AS 人件費累計 "
-			xSql = xSql & "     FROM "
-			xSql = xSql & "          ( "
-			xSql = xSql & "            SELECT "
-			xSql = xSql & "                   B_日別実働時間F.企業CD AS 企業CD "
-			xSql = xSql & "                  ,B_日別実働時間F.店舗CD AS 店舗CD "
-			xSql = xSql & "                  ,B_日別実働時間F.部署CD AS 部署CD "
-			xSql = xSql & "                  ,SUM( B_日別実働時間F.人件費 ) AS 人件費 "
-			xSql = xSql & "            FROM B_日別実働時間F "
-			xSql = xSql & "            INNER JOIN M_勤怠基本 WITH(NOLOCK)"
-			xSql = xSql & "            ON B_日別実働時間F.企業CD = M_勤怠基本.企業CD"
-			xSql = xSql & "            AND M_勤怠基本.勤怠使用区分 = " & P_CON_KINTAI_USE_KUBUN_AFTER_2018
-			xSql = xSql & "           WHERE B_日別実働時間F.企業CD =  " & xKigyoCd
-			xSql = xSql & " 	        AND B_日別実働時間F.年月日 BETWEEN '" & apstrTaisyoDateFrom & "' AND '" & apstrTaisyoDate & "' "
-			xSql = xSql & "        GROUP BY B_日別実働時間F.企業CD "
-			xSql = xSql & "                ,B_日別実働時間F.店舗CD "
-			xSql = xSql & "                ,B_日別実働時間F.部署CD "
-			xSql = xSql & "          ) AS MAIN "
-			xSql = xSql & "     LEFT LOOP JOIN ( "
+			xSql = xSql & "     FROM ( "
 			xSql = xSql & "                 SELECT "
 			xSql = xSql & "                        B_勤怠実績F.企業CD AS 企業CD "
 			xSql = xSql & "                       ,B_勤怠実績F.店舗CD AS 店舗CD "
@@ -1227,13 +1229,34 @@ Dim xResultCode
 			xSql = xSql & "                     ON B_勤怠実績F.企業CD = B_勤怠ｻﾌﾞF.企業CD "
 			xSql = xSql & "                    AND B_勤怠実績F.社員CD = B_勤怠ｻﾌﾞF.社員CD "
 			xSql = xSql & "                    AND B_勤怠実績F.年月日 = B_勤怠ｻﾌﾞF.年月日 "
+			xSql = xSql & "                   INNER JOIN M_社員 WITH(NOLOCK) "
+			xSql = xSql & "                     ON B_勤怠実績F.企業CD = M_社員.企業CD"
+			xSql = xSql & "                    AND B_勤怠実績F.社員CD = M_社員.社員CD"
 			xSql = xSql & "                  WHERE B_勤怠実績F.企業CD =  " & xKigyoCd 
 			xSql = xSql & " 	               AND B_勤怠実績F.年月日 BETWEEN '" & apstrTaisyoDateFrom & "' AND '" & apstrTaisyoDate & "' "
+			' 勤怠2018機能の仕様により日給および時給の従業員は公休時の交通費が加算されておらず、仕様を一致させる必要があるため。
+			xSql = xSql & "                    AND (B_勤怠実績F.勤務区分 <> 2 OR M_社員.給与区分 = 0) "
 			xSql = xSql & "               GROUP BY B_勤怠実績F.企業CD "
 			xSql = xSql & "                       ,B_勤怠実績F.店舗CD "
 			xSql = xSql & "                       ,B_勤怠実績F.部署CD "
-			xSql = xSql & "               ) AS SUB ON  "
-			xSql = xSql & "          MAIN.企業CD = SUB.企業CD  "
+			xSql = xSql & "               ) AS MAIN  "
+			xSql = xSql & "        LEFT JOIN ( "
+			xSql = xSql & "            SELECT "
+			xSql = xSql & "                   B_日別実働時間F.企業CD AS 企業CD "
+			xSql = xSql & "                  ,B_日別実働時間F.店舗CD AS 店舗CD "
+			xSql = xSql & "                  ,B_日別実働時間F.部署CD AS 部署CD "
+			xSql = xSql & "                  ,SUM( B_日別実働時間F.人件費 ) AS 人件費 "
+			xSql = xSql & "            FROM B_日別実働時間F "
+			xSql = xSql & "            INNER JOIN M_勤怠基本 WITH(NOLOCK)"
+			xSql = xSql & "            ON B_日別実働時間F.企業CD = M_勤怠基本.企業CD"
+			xSql = xSql & "            AND M_勤怠基本.勤怠使用区分 = " & P_CON_KINTAI_USE_KUBUN_AFTER_2018
+			xSql = xSql & "           WHERE B_日別実働時間F.企業CD =  " & xKigyoCd
+			xSql = xSql & " 	        AND B_日別実働時間F.年月日 BETWEEN '" & apstrTaisyoDateFrom & "' AND '" & apstrTaisyoDate & "' "
+			xSql = xSql & "        GROUP BY B_日別実働時間F.企業CD "
+			xSql = xSql & "                ,B_日別実働時間F.店舗CD "
+			xSql = xSql & "                ,B_日別実働時間F.部署CD "
+			xSql = xSql & "          ) AS SUB "
+			xSql = xSql & "       ON MAIN.企業CD = SUB.企業CD  "
 			xSql = xSql & "      AND MAIN.店舗CD = SUB.店舗CD  "
 			xSql = xSql & "      AND MAIN.部署CD = SUB.部署CD  "
 			xSql = xSql & "  LEFT JOIN ("
