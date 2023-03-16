@@ -18,6 +18,7 @@ Response.Clear()
 '*              : Rev 16.4.1   フェーズ２・累計計算の修正 by 吉村
 '*              : Rev 16.5.24  追加対応（レイアウトの一部修正） by 吉村
 '*              : Rev 22.1.17  No.268 生産計画発注リスト出力条件の追加 by 鈴木
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
     
     '--------------------------------------------------------
@@ -1858,7 +1859,7 @@ Sub asCreateHtml_MenuMeisaiSearch_Result()
                 (<% cwStr(xTenpoCode) %>) <% cwStr(xTenpoName) %>
             </td>
             <% If apblnEditable Then %>
-            <td class="cell_header" width="100px" rowspan="2">
+            <td class="cell_header" width="100px" rowspan="2" style="white-space:nowrap;">
                 過去の計画/実績<br>値を反映する
             </td>
             <td class="cell_field" rowspan="2">

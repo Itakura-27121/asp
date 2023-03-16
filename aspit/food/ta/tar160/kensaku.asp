@@ -8,6 +8,7 @@
 '*  更新履歴　　　  : Rev 11.6.2 新規作成  by 池松
 '*  　　　　　　　　: Rev 13.1.18 直営FC別売上表示機能追加 by 神田
 '*                  : Rev 16.5.23  [No.16_011] 検索条件制御(売上一部機能) by 江崎
+'*                : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 %>
 <%
@@ -648,7 +649,7 @@ Dim xDivHeight
 	<tr>
 	<%'出力区分%>
 		<td class='common_search_cell_header' width='<%= P_CON_WIDTH_TD_CELL1 %>'>出力区分</td>
-		<td class='cell_field' width='<% = P_CON_WIDTH_TD_CELL2 %>' nowrap>
+		<td class='cell_field' width='<% = P_CON_WIDTH_TD_CELL2 %>' style="white-space:nowrap;">
 			<input type='radio' value='1' name='rdoTenpoTani' id='rdoTenpoTani_1' onclick='asKbnChange(0)' 
 				<% If apstrOutputKbn = 1 Then %> checked <% End If %>>
 			<label for='rdoTenpoTani_1'>地区別</label>
