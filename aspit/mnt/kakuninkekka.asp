@@ -752,6 +752,10 @@ Dim xTemp
 
     afInsertToSeikyuDB = False
 
+    If Not afInsertToSeikyuDB_UserRole() Then
+        Exit Function
+    End If
+
     Select Case CStr(agstrRiyoCD)
     Case CON_SIIRE,CON_HONBU,CON_TENPO,CON_MAKERKBN
         xSql = "SELECT [階層1CD] FROM [M_請求階層1] WITH(NOLOCK) WHERE [利用者区分] = " & agstrRiyoCD & " AND [階層1CD] = " & agstrKigyoCD
@@ -796,6 +800,56 @@ Dim xTemp
     End Select
 
     afInsertToSeikyuDB = True
+
+End Function
+
+Function afInsertToSeikyuDB_UserRole()
+'************************************************************************
+'*  関数名      : Function afInsertToSeikyuDB_UserRole()
+'*  機能概要    : 請求DBの[P_ﾕｰｻﾞ_ﾛｰﾙ設定]の呼び出し処理
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
+'************************************************************************
+Dim xSql
+Dim xMessage
+Dim xobjConn
+
+    afInsertToSeikyuDB_UserRole = False
+
+On Error Resume Next
+    '・DB接続
+    Set xobjConn = CreateObject("ADODB.Connection")
+    xobjConn.Provider = "SQLOLEDB"
+    xobjConn.ConnectionString = DB_CONNECTSTRING_MSSQL_SEIKYU
+    xobjConn.Open
+    If err <> 0 Then
+        'DB接続失敗
+        Call csOutputLogTxt(err.number, "afInsertToSeikyuDB_UserRole(kakuninkekka.asp):DB接続失敗:" & xMessage, "Error","MNT")
+        Exit Function
+    End If
+
+    'プロシージャを実行
+    xSql = "EXEC [dbo].[P_ﾕｰｻﾞ_ﾛｰﾙ設定]"
+    xSql = xSql & " @varUserID='" & agstrUserID & "'"
+    xSql = xSql & ",@numKaisou1Cd=" & agstrKigyoCD
+    xSql = xSql & ",@numKaisou2Cd=" & agstrTenpoCD
+    xSql = xSql & ",@varUpdateUserID='" & SESSION("LogonID") & "'"
+    'Call csOutputLogTxt(err.number, "afInsertToSeikyuDB_UserRole(kakuninkekka.asp):" & xMessage & "【SQL】" & xSql, "Debug","MNT")
+    xobjConn.execute xSql
+    If err <> 0 Then
+        'エラー
+        xMessage = err.Description
+        Call csOutputLogTxt(err.number, "afInsertToSeikyuDB_UserRole(kakuninkekka.asp):" & xMessage & "【SQL】" & xSql, "Error","MNT")
+        Call csInsErrLog(2, xMessage & "【SQL】" & xSql)
+        xobjConn.Close
+        Set xobjConn = Nothing
+        Exit Function
+    End If
+    xobjConn.Close
+    Set xobjConn = Nothing
+
+    afInsertToSeikyuDB_UserRole = True
 
 End Function
 
