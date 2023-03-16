@@ -13,7 +13,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*              : Rev 14.5.19 追加配送設定機能追加 by 内田
 '*              : Rev 14.9.29 追加配送設定機能を追加(文言修正) by 森川
 '*              : Rev 15.6.19 No.15_010 配送設定チェック改修 by 安田
-'*              : Rev 22.9.29 No.339_配送締時間設定へのアラート機能追加 by 村山
+'*              : Rev 23.3.6  No.339 配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -1247,7 +1247,6 @@ function afHaisoUpdate(){
             //移行前企業の場合は「-1(休み)」を設定しておく
             xstrPickDayList.push("-1");
         }
-
     }
 
     //特殊休日設定
@@ -1304,7 +1303,7 @@ function afHaisoUpdate(){
 '*              : Rev 14.5.19 追加配送設定機能追加 by 内田
 '*              : Rev 14.9.29 追加配送設定機能を追加(文言修正) by 森川
 '*              : Rev 15.6.19 No.15_010 配送設定チェック改修 by 安田
-'*              : Rev 22.9.29 No.339 配送締時間設定へのアラート機能追加 by 村山
+'*              : Rev 23.3.6  No.339 配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
 %>
 function afHaisoInputCheck(){
@@ -1440,19 +1439,15 @@ function afHaisoInputCheck(){
         }
     }
 
-    //リードタイム「当日」かつ 締時間「24:00～28:00」の場合は更新できないようにする。
-    if (!afCheckShimeTimeConfirm(1,1,"#idSelLeadTime_","#hidShimejikan_","#idSelLeadTime_")) {
+    //リードタイムと締時間の組み合わせチェック(レイヤー内)
+    if (afCheckUpdateButton_1(1,"#idSelLeadTime_","#hidShimejikan_")) {
         return false;
     }
 
-    //更新時に配下の店舗や営業所に配送の個別設定無しかつ締時間個別設定がある場合にリードタイムと締時間の組み合わせを確認する
-    //店舗設定レイヤー以外
-    if ($("#hidLayerKbn").val() !== "3") { 
-        if (!afCheckHaikaUpdate(1,"#idSelLeadTime_", "")) {
-            return false;
-        }
+    //リードタイムと締時間の組み合わせチェック(下位の店舗・営業所考慮)
+    if (afCheckUpdateButton_2(1,"#hidHaisoUpdateKobetuFlg_", "#idSelLeadTime_")) {
+        return false;
     }
-
 }
 
 
@@ -1549,7 +1544,7 @@ function asHaiso_ShimejikanUpdate_CallBack(text, status) {
 '*	引数        : 無し
 '*	備考        : 無し
 '*  更新履歴    : Rev 13.9.30 新規作成 by 内田
-'*              : Rev 22.9.29 No.339 配送締時間設定へのアラート機能追加 by 村山
+'*              : Rev 23.3.6  No.339 配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
 %>
 function afShimejikanInputCheck(){
@@ -1590,21 +1585,166 @@ function afShimejikanInputCheck(){
         return false;
     }
 
-    //リードタイム「当日」かつ 締時間「24:00～28:00」の場合は更新できないようにする。
-
-    if (!afCheckShimeTimeConfirm(2,1,"#hidNohinbiCheck_","#idSelShimejikan_","#idSelShimejikan_")) {
+    //リードタイムと締時間の組み合わせチェック(レイヤー内)
+    if (afCheckUpdateButton_1(2,"#hidLeadTime_","#idSelShimejikan_")) {
         return false;
     }
 
-    //更新時に配下の店舗や営業所に配送の個別設定無しかつ締時間個別設定がある場合にリードタイムと締時間の組み合わせを確認する
-    //店舗設定レイヤー以外
-    if ($("#hidLayerKbn").val() !== "3") {
-        if ( !afCheckHaikaUpdate(2,"", "#idSelShimejikan_")) {
-            return false;
+    //リードタイムと締時間の組み合わせチェック(下位の店舗・営業所考慮)
+    if (afCheckUpdateButton_2(2,"#hidShimejikanUpdateKobetuFlg_", "#idSelShimejikan_")) {
+        return false;
+    }
+    
+    return xErrFlg;
+}
+
+
+<%
+'************************************************************************
+'*	JS関数名    : afCheckUpdateButton_1
+'*	機能概要    : 更新ボタン押下時のリードタイムと締時間をチェックする
+'*	引数        : vKubun        : 1:配送設定 2:締時間設定
+'*	            : vLeadTime     : リードタイム(納品日)のidのプレフィックス
+'*              : vShimeTime    : 締時間のidのプレフィックス
+'*	備考        : レイヤー上のリードタイムが当日かつ締時間が24:00～28:00であればNGとなりアラートを表示
+'*              : trueで返却の場合はNGﾊﾟﾀｰﾝ
+'*  更新履歴    : Rev 23.3.6 新規作成 by 村山
+'************************************************************************
+%>
+function afCheckUpdateButton_1(vKubun, vLeadTime, vShimeTime) {
+
+    var xIdx = 0;
+    var xCount = 0;
+    var xFocusIdx = 0; //フォーカス対象のidのインデックス
+
+    var xYoubiList = ['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'];
+    var xYoubiText = ""; // 「〇曜日、〇曜日、～」のようなテキストが入る
+    
+    var xShimejikanList = [];
+    xShimejikanList.push('24:00 (00:00)','24:30 (00:30)','25:00 (01:00)','25:30 (01:30)','26:00 (02:00)','26:30 (02:30)','27:00 (03:00)','27:30 (03:30)','28:00 (04:00)'
+             ,'00:00','00:30','01:00','01:30','02:00','02:30','03:00','03:30','04:00');
+
+    for (xIdx = 0; xIdx <= 6; xIdx++) {
+        if ($(vLeadTime + xIdx).val() === "0" && xShimejikanList.indexOf($(vShimeTime + xIdx).val()) > -1) {
+            if (xCount > 0) {
+                xYoubiText += ",";
+            } else {
+                xFocusIdx = xIdx;
+            }
+            xYoubiText += xYoubiList[xIdx];
+            xCount ++;
         }
     }
 
-    return xErrFlg;
+    if (xCount > 0) {
+        alert(xYoubiText + "の締時間が日付を跨いでいるため、受注日が納品日の翌日となります。設定を見直してください。");
+        if (vKubun === 1) {
+            $(vLeadTime + xFocusIdx).focus();
+        } else {
+            $(vShimeTime + xFocusIdx).focus();
+        }
+        return true;
+    }
+
+    return false;
+}
+
+<%
+'************************************************************************
+'*	JS関数名    : afCheckUpdateButton_2
+'*	機能概要    : 更新ボタン押下時に下位の店舗・営業所に不正なリードタイムと締時間の組み合わせができていないかチェック
+'*	引数        : vKubun        : 1:配送設定 2:締時間設定
+'*	            : vErrorFlg     : アラート表示条件に該当可能性のある曜日のidプレフィックス
+'*              : vSelPrefix    : レイヤー上のセレクトボックスのidプレフィックス
+'*	備考        : リードタイムが当日かつ締時間が24:00～28:00の組み合わせが発生する場合はNGとなりアラートを表示
+'*  更新履歴    : Rev 23.3.6 新規作成 by 村山
+'************************************************************************
+%>
+function afCheckUpdateButton_2(vKubun, vErrorFlg, vSelPrefix) {
+
+    var xIdx = 0;
+    var xCount = 0;
+    var xYoubiList = ['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'];
+    var xYoubiText = "";
+    var xFocusIdx = 0;
+    var xShimejikanList = [];
+
+    xShimejikanList.push('24:00 (00:00)','24:30 (00:30)','25:00 (01:00)','25:30 (01:30)','26:00 (02:00)','26:30 (02:30)','27:00 (03:00)','27:30 (03:30)','28:00 (04:00)'
+                        ,'00:00','00:30','01:00','01:30','02:00','02:30','03:00','03:30','04:00');
+ 
+    if (vKubun === 1) {
+        //配送検索
+        for (xIdx = 0; xIdx <= 6; xIdx++) {
+            if ($(vSelPrefix + xIdx).val() === "0" && $(vErrorFlg + xIdx).val() === "1") {
+                if (xCount > 0) {
+                    xYoubiText += "、";
+                } else {
+                    xFocusIdx = xIdx;
+                }
+                xYoubiText += xYoubiList[xIdx];
+                xCount ++;
+            }
+        }
+    } else {
+        //締時間検索
+        for (xIdx = 0; xIdx <= 6; xIdx++) {
+            if (xShimejikanList.indexOf($(vSelPrefix + xIdx).val()) > -1 && $(vErrorFlg + xIdx).val() === "1") {
+                if (xCount > 0) {
+                    xYoubiText += "、";
+                } else {
+                    xFocusIdx = xIdx;
+                }
+                xYoubiText += xYoubiList[xIdx];
+                xCount ++;
+            }
+        }
+    }
+
+    if (xCount > 0) {
+        alert(xYoubiText + "の締時間が日付を跨いでいるため、受注日が納品日の翌日となります。設定を見直してください。");  
+        $(vSelPrefix + xFocusIdx).focus();   
+        return true;
+    }
+
+    return false;
+}
+
+<%
+'************************************************************************
+'*	JS関数名    : afCheckDeleteButton
+'*	機能概要    : 個別設定削除ボタン押下時に不正なリードタイムと締時間の組み合わせができていないかチェック
+'*	引数        : vFlgPrefix : アラートの条件を満たす曜日ごとのhidden値のidのプレフィックス
+'*	備考        : リードタイムが当日かつ締時間が24:00～28:00の組み合わせが発生する場合はNGとなりアラートを表示
+'*  更新履歴    : Rev 23.3.6 新規作成 by 村山
+'************************************************************************
+%>
+function afCheckDeleteButton(vFlgPrefix) {
+
+    var xIdx = 0;
+    var xCount = 0;
+    var xYoubiList = ['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'];
+    var xYoubiText = "";
+    var xFocusIdx = 0;
+    var xShimejikanList = [];
+
+    for (xIdx = 0; xIdx <= 6; xIdx++) {
+        if ($(vFlgPrefix + xIdx).val() === "1") {
+            if (xCount > 0) {
+                xYoubiText += "、";
+            } else {
+                xFocusIdx = xIdx;
+            }
+            xYoubiText += xYoubiList[xIdx];
+            xCount ++;
+        }
+    }
+
+    if (xCount > 0) {
+        alert(xYoubiText + "の締時間が日付を跨いでいるため、受注日が納品日の翌日となります。設定を見直してください。");  
+        return false;
+    }
+
+    return true;
 }
 
 <%
@@ -1614,12 +1754,12 @@ function afShimejikanInputCheck(){
 '*	引数        : 無し
 '*	備考        : 無し
 '*  更新履歴    : Rev 14.9.29 新規作成 by 森川
-'*              : Rev 22.9.29 No.339_配送締時間設定へのアラート機能追加 by 村山
+'*              : Rev 23.3.6  No.339 配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
 %>
 function afHaisoDeleteConfirm(){
 
-    if (afCheckShimeTimeConfirm(1,2,"#hidJyouiLeadTime_","#hidShimejikan_","") && afCheckKobetsuDeleteEigyosho(1,"#hidJyouiLeadTime_","#hidHaikaShimeTime_")) {
+    if (afCheckDeleteButton("#hidHaisoDeleteKobetuFlg_")) {
 
         if ($("#hidTuikaHaisoKbn").val() == "<%=P_CON_TUIKA_HAISO %>" && $("#hidKubun").val() == "<%=P_CON_KBN_KIGYO %>" ){
             //追加配送 AND 企業設定 の場合
@@ -1660,7 +1800,7 @@ function afHaisoDeleteConfirm(){
                   , function(text, status) {asDeleteConfirm_CallBack(text, status, <%=P_CON_HAISOSHIME_KBN_HAISO %>);}
                 );
         }
-    } 
+    }
 }
 
 <%
@@ -1672,12 +1812,12 @@ function afHaisoDeleteConfirm(){
 '*  更新履歴    : Rev 13.9.30 新規作成 by 内田
 '*              : Rev 14.5.19 追加配送設定機能追加 by 内田
 '*              : Rev 14.9.29 追加配送設定機能を追加(文言修正等) by 森川
-'*              : Rev 22.9.29 No.339_配送締時間設定へのアラート機能追加 by 村山
+'*              : Rev 23.3.6  No.339 配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
 %>
 function afShimejikanDeleteConfirm(){
 
-    if (afCheckShimeTimeConfirm(2,2,"#hidNohinbiCheck_","#hidJyouiShimejikan_","") && afCheckKobetsuDeleteEigyosho(2,"#hidJyouiShimejikan_","#hidHaikaLeadTime_")) {
+    if (afCheckDeleteButton("#hidShimejikanDeleteKobetuFlg_")) {
 
         if ($("#hidSTuikaHaisoKbn").val() == "<%=P_CON_TUIKA_HAISO %>" && $("#hidSKubun").val() == <%=P_CON_KBN_KIGYO %>){
             //追加配送 And 企業の場合
@@ -1714,7 +1854,7 @@ function afShimejikanDeleteConfirm(){
 		          , xDataMap
 		          , function(text, status) {asDeleteConfirm_CallBack(text, status, <%=P_CON_HAISOSHIME_KBN_SHIMEJIKAN %>);}
 		        );
-         }
+        }
     }
 }
 
@@ -1997,212 +2137,6 @@ function asSMeisaiModify(){
     return true;
 
 }
-
-<%
-'************************************************************************
-'*	JS関数名    : afCheckShimeTimeConfirm
-'*	機能概要    : リードタイムと締時間の組み合わせ確認
-'*	引数        : vHaisoKbn     : 1 = 配送設定 2 = 締時間設定
-'*              : vButtonKbn    : 1 = 更新ボタン 2 = 個別設定削除ボタン
-'*              : vLeadTime     : リードタイム(納品日)のidのプレフィックス
-'*              : vShimeTime    : 締時間のidのプレフィックス
-'*              : vFocusID      : フォーカス対象のセレクトボックスのidのプレフィックス
-'*	備考        : リードタイム「当日」かつ 締時間「24:00～28:00」となる場合のチェック
-'*  更新履歴    : Rev 22.9.29 新規作成 by 村山
-'************************************************************************
-%>
-function afCheckShimeTimeConfirm(vHaisoKbn,vButtonKbn,vLeadTime,vShimeTime,vFocusID) {
-
-    var xYoubiList = ['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'];
-    var xYoubiText = "";
-    var xCount = 0;
-    var xIdx = 0;
-    var xFocusNum = -1;
-    var xShimejikanList = [];
-
-    if (vHaisoKbn === 1) {
-        xShimejikanList.push('24:00 (00:00)','24:30 (00:30)','25:00 (01:00)','25:30 (01:30)','26:00 (02:00)','26:30 (02:30)','27:00 (03:00)','27:30 (03:30)','28:00 (04:00)');
-    } else {
-        xShimejikanList.push('00:00','00:30','01:00','01:30','02:00','02:30','03:00','03:30','04:00');
-    }
-
-    for (xIdx = 0; xIdx < 7; xIdx++) {
-        if(((xShimejikanList.indexOf($(vShimeTime + xIdx).val())) !== -1) && ($(vLeadTime + xIdx).val() === "0")) {
-            if (xCount > 0) {
-                xYoubiText += "、";
-            } else {
-                xFocusNum = xIdx;
-            }
-            xYoubiText += xYoubiList[xIdx];
-            xCount ++;
-        }
-    }   
-    
-    if (xCount > 0) {
-        alert(xYoubiText + "の締時間が日付を跨いでいるため、受注日が納品日の翌日となります。設定を見直してください。");
-        if (vButtonKbn === 1) {
-            $(vFocusID + xFocusNum).focus();
-        }
-        return false;
-    }
-
-    return true;
-}
-
-<%
-'************************************************************************
-'*	JS関数名    : afCheckHaikaUpdate
-'*	機能概要    : 更新ボタン押下時に配下のリードタイムと締時間を確認する
-'*	引数        : vKensakuKbn   : 1 = 配送設定 2 = 締時間設定
-'*              : vLeadTime     : リードタイム(納品日)のidのプレフィックス
-'*              : vShimeTime    : 締時間のidのプレフィックス
-'*	備考        : 無し
-'*  更新履歴    : Rev 22.9.29 新規作成 by 村山
-'************************************************************************
-%>
-function afCheckHaikaUpdate(vKensakuKbn, vLeadTime, vShimeTime) {
-
-    var xIdx = 0;
-    var xCount = 0;
-    var xIdNumber = 0; //idのプレフィックス後に続く数字
-    var xRecordAmount = 0;
-
-    var xHaikaErrorFlg = false;
-
-    var xYoubiList = ['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'];
-    var xYoubiText = "";
-    var xFocusNum = -1;
-    var xShimejikanList = [];
-    var xErrorNumList = [];
-
-    xShimejikanList.push('24:00 (00:00)','24:30 (00:30)','25:00 (01:00)','25:30 (01:30)','26:00 (02:00)','26:30 (02:30)','27:00 (03:00)','27:30 (03:30)','28:00 (04:00)'
-                        ,'00:00','00:30','01:00','01:30','02:00','02:30','03:00','03:30','04:00');
-
-    xRecordAmount = $("#hidHaikaTblCount").val(); //レコード数
-
-    for (xIdx = 1; xIdx <= xRecordAmount; xIdx++) {
-        for (xIdNumber = 0; xIdNumber <= 6; xIdNumber++) {
-            if (xShimejikanList.indexOf($("#hidHaikaShimeTime_" + xIdx + "_" + xIdNumber).val()) > -1 && $("#hidHaikaLeadTime_" + xIdx + "_" + xIdNumber).val() === "99") {
-                xHaikaErrorFlg = true;
-                xErrorNumList.push(xIdNumber);
-            }
-        }
-    }
-
-    xErrorNumList.forEach(function(value, index) {
-        if (vKensakuKbn === 1) {
-            if ($(vLeadTime + value).val() === "0" && xHaikaErrorFlg) {
-                if (xCount > 0) {
-                    xYoubiText += "、";
-                } else {
-                    xFocusNum = value;
-                }
-                xYoubiText += xYoubiList[value];
-                xCount ++;
-            }
-        } else {
-            if (xShimejikanList.indexOf($(vShimeTime + value).val()) > -1 && xHaikaErrorFlg) {
-                if (xCount > 0) {
-                    xYoubiText += "、";
-                } else {
-                    xFocusNum = value;
-                }
-                xYoubiText += xYoubiList[value];
-                xCount ++;
-            }
-        }
-    });
-
-    if (xCount > 0) {
-        alert(xYoubiText + "の締時間が日付を跨いでいるため、受注日が納品日の翌日となります。設定を見直してください。");
-        if (vKensakuKbn === 1) {
-            $(vLeadTime + xFocusNum).focus();
-        } else {
-            $(vShimeTime + xFocusNum).focus();
-        }
-        return false;
-    }
-
-    return true;
-}
-
-<%
-'************************************************************************
-'*	JS関数名    : afCheckKobetsuDeleteEigyosho
-'*	機能概要    : 営業所の個別設定削除時のアラートチェック
-'*	引数        : vHaisoKbn     : 1 = 配送設定 2 = 締時間設定
-'*              : vLeadTime     : リードタイム(納品日)のidのプレフィックス
-'*              : vShimeTime    : 締時間のidのプレフィックス
-'*	備考        : リードタイム「当日」かつ 締時間「24:00～28:00」となる場合のチェック
-'*  更新履歴    : Rev 22.9.29 新規作成 by 村山
-'************************************************************************
-%>
-function afCheckKobetsuDeleteEigyosho(vHaisoKbn,vJyouiID,vHaikaID) {
-
-    if ($("#hidLayerKbn").val() !== "2") {
-        return true;
-    }
-
-    var xYoubiList = ['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'];
-    var xYoubiNumList = [];
-    var xYoubiText = "";
-    var xCount = 0;
-    var xIdx = 0;
-    var xFocusNum = -1;
-    var xShimejikanList = [];
-    xShimejikanList.push('24:00 (00:00)','24:30 (00:30)','25:00 (01:00)','25:30 (01:30)','26:00 (02:00)','26:30 (02:30)','27:00 (03:00)','27:30 (03:30)','28:00 (04:00)'
-                        ,'00:00','00:30','01:00','01:30','02:00','02:30','03:00','03:30','04:00');
-    var xErrorNumList = [];
-    var xRecordAmount = $("#hidHaikaTblCount").val(); //レコード数
-
-    if (vHaisoKbn === 1) {
-        for (xIdx = 1; xIdx <= xRecordAmount; xIdx++) {
-            if ($("#hidHaikaTenpoExistFlg_" + xIdx).val() === "1") {
-                xErrorNumList.push(xIdx);
-            }
-        }
-    }
-
-    xErrorNumList.forEach(function(value, index) {
-        if (vHaisoKbn === 1) {
-            for (xIdx = 0; xIdx < 7; xIdx++) {
-                if (xShimejikanList.indexOf($("#hidHaikaShimeTime_" + value + "_" + xIdx).val()) > -1 && $("#hidJyouiLeadTime_" + xIdx).val() === "0") {
-                    xYoubiNumList.push(xIdx);
-                }
-            }
-        } else {
-            for (xIdx = 0; xIdx < 7; xIdx++) {
-                if (xShimejikanList.indexOf($("#hidJyouiShimejikan_" + xIdx).val()) > -1 && $("#hidHaikaLeadTime_" + value + "_" + xIdx).val() === "0") {
-                    xYoubiNumList.push(xIdx);
-                }
-            }
-        }
-    });
-
-    //該当曜日の番号配列の重複数字を削除
-    xYoubiNumList = xYoubiNumList.filter(function (x, i, self) {
-        return self.indexOf(x) === i;
-    });
-
-    //アラート表示曜日のテキスト化
-    xYoubiNumList.forEach(function(value, index) {
-        if (xCount > 0) {
-            xYoubiText += "、";
-        } 
-        xYoubiText += xYoubiList[value];
-        xCount ++;
-    });
-    
-    if (xCount > 0) {
-        alert(xYoubiText + "の締時間が日付を跨いでいるため、受注日が納品日の翌日となります。設定を見直してください。");
-        return false;
-    }
-
-    return true;
-}
-
-
-
 // -->
 </script>
 <%
