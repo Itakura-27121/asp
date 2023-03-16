@@ -780,8 +780,7 @@ Function afCheckKaiKobetuSQL()
         xSql = xSql & "   THEN 1 "
         xSql = xSql & "   ELSE 0 "
         xSql = xSql & "   END AS 締時間存在ﾌﾗｸﾞ "
-    End If
-    If xintKubun = P_CON_KBN_EIGYOSHO Then
+    ElseIf xintKubun = P_CON_KBN_EIGYOSHO Then
         xSql = xSql & " , CASE WHEN [TMP_店舗締時間].[企業CD] IS NOT NULL "
         xSql = xSql & "   THEN 1 "
         xSql = xSql & "   ELSE 0 "
@@ -850,41 +849,44 @@ Function afCheckKaiKobetuSQL()
     xSql = xSql & "         AND [TMP_店舗締時間].[仕入先CD] = [M_企業仕入先].[仕入先CD] "
     xSql = xSql & "         AND [TMP_店舗締時間].[店舗CD] = [M_店舗].[店舗CD] "
 
-    '営業所設定の締時間個別設定取得
-    xSql = xSql & "     LEFT JOIN ("
-    xSql = xSql & "         SELECT "
-    xSql = xSql & "             [M_発注締時間].[仕入先CD] "
-    xSql = xSql & "             , [M_発注締時間].[企業CD] "
-    xSql = xSql & "             , [M_発注締時間].[営業所CD] "
-    xSql = xSql & "             , [M_発注締時間].[店舗CD] "
-    xSql = xSql & "             , MAX(CASE WHEN [発注曜日] = 1 THEN [発注締時間] END) AS [締時間1] "
-    xSql = xSql & "             , MAX(CASE WHEN [発注曜日] = 2 THEN [発注締時間] END) AS [締時間2] "
-    xSql = xSql & "             , MAX(CASE WHEN [発注曜日] = 3 THEN [発注締時間] END) AS [締時間3] "
-    xSql = xSql & "             , MAX(CASE WHEN [発注曜日] = 4 THEN [発注締時間] END) AS [締時間4] "
-    xSql = xSql & "             , MAX(CASE WHEN [発注曜日] = 5 THEN [発注締時間] END) AS [締時間5] "
-    xSql = xSql & "             , MAX(CASE WHEN [発注曜日] = 6 THEN [発注締時間] END) AS [締時間6] "
-    xSql = xSql & "             , MAX(CASE WHEN [発注曜日] = 7 THEN [発注締時間] END) AS [締時間7] "
-    xSql = xSql & "         FROM "
-    xSql = xSql & "             [M_発注締時間" & xstrTuikaTblName & "] AS [M_発注締時間] WITH (NOLOCK) "
-    xSql = xSql & "         WHERE "
-    xSql = xSql & "             [M_発注締時間].[仕入先CD] = ? "
-    xSql = xSql & "             AND [M_発注締時間].[企業CD] = ? "
-    xSql = xSql & "             AND [M_発注締時間].[営業所CD] <> 0 "
-    xSql = xSql & "             AND [M_発注締時間].[店舗CD] = 0 "
-    xSql = xSql & "             AND [M_発注締時間].[配送ﾊﾟﾀｰﾝCD] = ? "
-    xSql = xSql & "             AND [M_発注締時間].[発注日] = '9999/99/99' "
-    xSql = xSql & "             AND [M_発注締時間].[当日納品区分] = 0 "
-    xSql = xSql & "         GROUP BY "
-    xSql = xSql & "             [M_発注締時間].[企業CD] "
-    xSql = xSql & "             , [M_発注締時間].[仕入先CD] "
-    xSql = xSql & "             , [M_発注締時間].[営業所CD] "
-    xSql = xSql & "             , [M_発注締時間].[店舗CD] " 
-    xSql = xSql & "     ) TMP_営業所締時間 "
-    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
-    Call xParameterList.AddNumeric(xlngKigyoCD, 8, 0)		        '企業CD:Numeric(8, 0)
-    Call xParameterList.AddNumeric(xintHaisoCD, 4, 0)		        '配送パターンCD:Numeric(4, 0)
-    xSql = xSql & "         ON [TMP_営業所締時間].[企業CD] = [M_企業仕入先].[企業CD] "
-    xSql = xSql & "         AND [TMP_営業所締時間].[仕入先CD] = [M_企業仕入先].[仕入先CD] "
+    If xintKubun = P_CON_KBN_KIGYO Then
+        '営業所設定の締時間個別設定取得
+        xSql = xSql & " LEFT JOIN ("
+        xSql = xSql & "     SELECT "
+        xSql = xSql & "         [M_発注締時間].[仕入先CD] "
+        xSql = xSql & "         , [M_発注締時間].[企業CD] "
+        xSql = xSql & "         , [M_発注締時間].[営業所CD] "
+        xSql = xSql & "         , [M_発注締時間].[店舗CD] "
+        xSql = xSql & "         , MAX(CASE WHEN [発注曜日] = 1 THEN [発注締時間] END) AS [締時間1] "
+        xSql = xSql & "         , MAX(CASE WHEN [発注曜日] = 2 THEN [発注締時間] END) AS [締時間2] "
+        xSql = xSql & "         , MAX(CASE WHEN [発注曜日] = 3 THEN [発注締時間] END) AS [締時間3] "
+        xSql = xSql & "         , MAX(CASE WHEN [発注曜日] = 4 THEN [発注締時間] END) AS [締時間4] "
+        xSql = xSql & "         , MAX(CASE WHEN [発注曜日] = 5 THEN [発注締時間] END) AS [締時間5] "
+        xSql = xSql & "         , MAX(CASE WHEN [発注曜日] = 6 THEN [発注締時間] END) AS [締時間6] "
+        xSql = xSql & "         , MAX(CASE WHEN [発注曜日] = 7 THEN [発注締時間] END) AS [締時間7] "
+        xSql = xSql & "     FROM "
+        xSql = xSql & "         [M_発注締時間" & xstrTuikaTblName & "] AS [M_発注締時間] WITH (NOLOCK) "
+        xSql = xSql & "     WHERE "
+        xSql = xSql & "         [M_発注締時間].[仕入先CD] = ? "
+        xSql = xSql & "         AND [M_発注締時間].[企業CD] = ? "
+        xSql = xSql & "         AND [M_発注締時間].[営業所CD] <> 0 "
+        xSql = xSql & "         AND [M_発注締時間].[店舗CD] = 0 "
+        xSql = xSql & "         AND [M_発注締時間].[配送ﾊﾟﾀｰﾝCD] = ? "
+        xSql = xSql & "         AND [M_発注締時間].[発注日] = '9999/99/99' "
+        xSql = xSql & "         AND [M_発注締時間].[当日納品区分] = 0 "
+        xSql = xSql & "     GROUP BY "
+        xSql = xSql & "         [M_発注締時間].[企業CD] "
+        xSql = xSql & "         , [M_発注締時間].[仕入先CD] "
+        xSql = xSql & "         , [M_発注締時間].[営業所CD] "
+        xSql = xSql & "         , [M_発注締時間].[店舗CD] " 
+        xSql = xSql & " ) TMP_営業所締時間 "
+        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
+        Call xParameterList.AddNumeric(xlngKigyoCD, 8, 0)		        '企業CD:Numeric(8, 0)
+        Call xParameterList.AddNumeric(xintHaisoCD, 4, 0)		        '配送パターンCD:Numeric(4, 0)
+        xSql = xSql & "     ON [TMP_営業所締時間].[企業CD] = [M_企業仕入先].[企業CD] "
+        xSql = xSql & "     AND [TMP_営業所締時間].[仕入先CD] = [M_企業仕入先].[仕入先CD] "
+        xSql = xSql & "     AND TMP_営業所納品日.[営業所CD] = [M_仕入先営業所設定].[営業所CD] "
+    End If
 
     '店舗設定の納品日個別設定取得
     xSql = xSql & "     LEFT JOIN ("  
@@ -978,6 +980,11 @@ Function afCheckKaiKobetuSQL()
     xSql = xSql & "     AND [M_企業仕入先].[企業CD] = ? "
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
     Call xParameterList.AddNumeric(xlngKigyoCD, 8, 0)		        '企業CD:Numeric(8, 0)
+
+    If xintKubun = P_CON_KBN_EIGYOSHO Then
+        xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] = ? "
+        Call xParameterList.AddNumeric(xlngSEigyoshoCD, 4, 0)		'営業所CD:Numeric(4, 0)
+    End If
 
     If xintKubun = P_CON_KBN_KIGYO Then
         xSql = xSql & " UNION ALL "

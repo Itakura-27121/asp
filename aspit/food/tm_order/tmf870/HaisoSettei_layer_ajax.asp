@@ -1314,8 +1314,7 @@ Function afCheckKaiKobetuSQL()
         xSql = xSql & "   THEN 1 "
         xSql = xSql & "   ELSE 0 "
         xSql = xSql & "   END AS ﾘｰﾄﾞﾀｲﾑ存在ﾌﾗｸﾞ "
-    End If
-    If xintKubun = P_CON_KBN_EIGYOSHO Then
+    ElseIf xintKubun = P_CON_KBN_EIGYOSHO Then
         xSql = xSql & " , CASE WHEN [TMP_店舗納品日].[企業CD] IS NOT NULL "
         xSql = xSql & "   THEN 1 "
         xSql = xSql & "   ELSE 0 "
@@ -1376,32 +1375,36 @@ Function afCheckKaiKobetuSQL()
     xSql = xSql & "         AND [TMP_店舗納品日].[仕入先CD] = [M_企業仕入先].[仕入先CD] "
     xSql = xSql & "         AND [TMP_店舗納品日].[店舗CD] = [M_店舗].[店舗CD] "
 
-    xSql = xSql & "     LEFT JOIN ( "
-    xSql = xSql & "         SELECT "
-    xSql = xSql & "             [M_配送基本2014].[企業CD] "
-    xSql = xSql & "             , [M_配送基本2014].[仕入先CD] "
-    xSql = xSql & "             , [M_配送基本2014].[営業所CD] "
-    xSql = xSql & "             , [M_配送基本2014].[納品日1] "
-    xSql = xSql & "             , [M_配送基本2014].[納品日2] "
-    xSql = xSql & "             , [M_配送基本2014].[納品日3] "
-    xSql = xSql & "             , [M_配送基本2014].[納品日4] "
-    xSql = xSql & "             , [M_配送基本2014].[納品日5] "
-    xSql = xSql & "             , [M_配送基本2014].[納品日6] "
-    xSql = xSql & "             , [M_配送基本2014].[納品日7] "
-    xSql = xSql & "         FROM "
-    xSql = xSql & "             [M_配送基本2014] AS [M_配送基本2014] WITH (NOLOCK) "
-    xSql = xSql & "         WHERE "
-    xSql = xSql & "             [M_配送基本2014].[仕入先CD] = ? "
-    xSql = xSql & "             AND [M_配送基本2014].[企業CD] = ? "
-    xSql = xSql & "             AND [M_配送基本2014].[営業所CD] <> 0 "
-    xSql = xSql & "             AND [M_配送基本2014].[店舗CD] = 0 "
-    xSql = xSql & "             AND [M_配送基本2014].[配送ﾊﾟﾀｰﾝCD] = ? "
-    xSql = xSql & "     ) TMP_営業所納品日 "
-    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
-    Call xParameterList.AddNumeric(xlngKigyoCD, 8, 0)		        '企業CD:Numeric(8, 0)
-    Call xParameterList.AddNumeric(xintHaisoCD, 4, 0)		        '配送パターンCD:Numeric(4, 0)
-    xSql = xSql & "         ON TMP_営業所納品日.[企業CD] = [M_企業仕入先].[企業CD] "
-    xSql = xSql & "         AND TMP_営業所納品日.[仕入先CD] = [M_企業仕入先].[仕入先CD] "
+    If xintKubun = P_CON_KBN_KIGYO Then
+        '営業所設定の納品日個別設定取得
+        xSql = xSql & " LEFT JOIN ( "
+        xSql = xSql & "     SELECT "
+        xSql = xSql & "         [M_配送基本2014].[企業CD] "
+        xSql = xSql & "         , [M_配送基本2014].[仕入先CD] "
+        xSql = xSql & "         , [M_配送基本2014].[営業所CD] "
+        xSql = xSql & "         , [M_配送基本2014].[納品日1] "
+        xSql = xSql & "         , [M_配送基本2014].[納品日2] "
+        xSql = xSql & "         , [M_配送基本2014].[納品日3] "
+        xSql = xSql & "         , [M_配送基本2014].[納品日4] "
+        xSql = xSql & "         , [M_配送基本2014].[納品日5] "
+        xSql = xSql & "         , [M_配送基本2014].[納品日6] "
+        xSql = xSql & "         , [M_配送基本2014].[納品日7] "
+        xSql = xSql & "     FROM "
+        xSql = xSql & "         [M_配送基本2014] AS [M_配送基本2014] WITH (NOLOCK) "
+        xSql = xSql & "     WHERE "
+        xSql = xSql & "         [M_配送基本2014].[仕入先CD] = ? "
+        xSql = xSql & "         AND [M_配送基本2014].[企業CD] = ? "
+        xSql = xSql & "         AND [M_配送基本2014].[営業所CD] <> 0 "
+        xSql = xSql & "         AND [M_配送基本2014].[店舗CD] = 0 "
+        xSql = xSql & "         AND [M_配送基本2014].[配送ﾊﾟﾀｰﾝCD] = ? "
+        xSql = xSql & " ) TMP_営業所納品日 "
+        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
+        Call xParameterList.AddNumeric(xlngKigyoCD, 8, 0)		        '企業CD:Numeric(8, 0)
+        Call xParameterList.AddNumeric(xintHaisoCD, 4, 0)		        '配送パターンCD:Numeric(4, 0)
+        xSql = xSql & "     ON TMP_営業所納品日.[企業CD] = [M_企業仕入先].[企業CD] "
+        xSql = xSql & "     AND TMP_営業所納品日.[仕入先CD] = [M_企業仕入先].[仕入先CD] "
+        xSql = xSql & "     AND TMP_営業所納品日.[営業所CD] = [M_仕入先営業所設定].[営業所CD] "
+    End If
 
     '店舗設定の締時間個別設定取得
     xSql = xSql & "     LEFT JOIN ("  
@@ -1514,6 +1517,11 @@ Function afCheckKaiKobetuSQL()
     xSql = xSql & "     AND [M_企業仕入先].[企業CD] = ? "
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
     Call xParameterList.AddNumeric(xlngKigyoCD, 8, 0)		        '企業CD:Numeric(8, 0)
+
+    If xintKubun = P_CON_KBN_EIGYOSHO Then
+        xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] = ? "
+        Call xParameterList.AddNumeric(xlngSEigyoshoCD, 4, 0)		'営業所CD:Numeric(4, 0)
+    End If
 
     If xintKubun = P_CON_KBN_KIGYO Then
         xSql = xSql & " UNION ALL "
