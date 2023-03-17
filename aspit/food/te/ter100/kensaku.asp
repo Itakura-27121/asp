@@ -9,6 +9,7 @@
 '*              : Rev 15.1.16  勤怠シフト改修５次 by 内田
 '*              : Rev 15.9.1   自動チェックツールの判定箇所を修正 by 力久
 '*              : Rev 15.10.5  部署管理単位が１つ以上店舗単位管理の場合、従業員検索の部署セレクトが店舗連動するように修正 by 吉村
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 '■変数宣言
 ' --- 検索条件 ---
@@ -282,7 +283,7 @@ Dim xColWidth_B
 		</tr>
 	    <!-- 年月日 -->
 		<tr>
-			<td class="cell_field cell_select_field" colspan="3">
+			<td class="cell_field cell_select_field" colspan="3" style="white-space:nowrap">
 				<!-- ■FROM■ -->
 				<span id="idTargetKikanArea_From">
 					<!-- 年 -->
@@ -491,7 +492,7 @@ Dim xColWidth_B
                     <img src="<%= G_CON_IMG_BTN_NARROW%>" id="imgNarrow" class="img_button"　width="30px" height="20px" style="display: none;">
                     <img src="<%= G_CON_IMG_BTN_ALL_DISP%>" id="imgAllDisp" class="img_button"　width="30px" height="20px" style="display: none;">
                 </span>
-                <span>部署名</span>
+                <span><br>部署名</span>
 			</td>
 			<td class="cell_field cell_select_field" colspan="3">
 				<select id="idBushoSelector" name="selBushoList" class="sel_100per"></select>

@@ -14,6 +14,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*              : Rev 15.12.1  遷移時各リスト作成完了チェック追加 by tamura
 '*              : Rev 16.11.25 発注分類セレクトの初期値取得方法を修正 by 吉村
 '*              : Rev 18.5.21  No.18_027 【ウオクニ】小分け可否設定、発注入力画面のPHP対応(s-845、s-857) by 鈴木
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 	Dim xIdx
 	'共通使用DIV
@@ -229,13 +230,13 @@ function asCheckInput( afjCheckFlag ){
 		
 		//日付の妥当性チェック
 		if (!cfValidateIsDate_ById("idFromYear","idFromMonth","idFromDay")) {return false;}
-		
-		//過去日チェック
-		if( $("#idFromYear").val() + "/" + $("#idFromMonth").val() + "/" + $("#idFromDay").val() < $("#idSysDate").val()){
-			alert("過去日は入力できません。");
-			$("#idFromYear").focus();
-			return false;
-		}
+	}
+
+    //過去日チェック
+	if( $("#idFromYear").val() + "/" + $("#idFromMonth").val() + "/" + $("#idFromDay").val() < $("#idSysDate").val()){
+	    alert("過去日は入力できません。");
+	    $("#idFromYear").focus();
+	    return false;
 	}
 	return true;
 }
