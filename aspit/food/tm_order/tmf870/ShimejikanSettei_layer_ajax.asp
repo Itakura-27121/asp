@@ -1006,7 +1006,7 @@ Function afCheckKaiKobetuSQL()
             xSql = xSql & "                 THEN [TMP_âcã∆èäî[ïiì˙].[î[ïiì˙" & xIdx & "] "
             xSql = xSql & "             ELSE [TMP_äÈã∆î[ïiì˙].[î[ïiì˙" & xIdx & "] "
             xSql = xSql & "             END "
-            xSql = xSql & "     ) = 1 "
+            xSql = xSql & "     ) = 0 "
             xSql = xSql & "         THEN 1 "
             xSql = xSql & "     ELSE 0 "
             xSql = xSql & "     END AS [î[ïiì˙" & xIdx & "] "
