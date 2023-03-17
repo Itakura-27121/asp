@@ -885,7 +885,7 @@ Function afCheckKaiKobetuSQL()
         Call xParameterList.AddNumeric(xintHaisoCD, 4, 0)		        '配送パターンCD:Numeric(4, 0)
         xSql = xSql & "     ON [TMP_営業所締時間].[企業CD] = [M_企業仕入先].[企業CD] "
         xSql = xSql & "     AND [TMP_営業所締時間].[仕入先CD] = [M_企業仕入先].[仕入先CD] "
-        xSql = xSql & "     AND TMP_営業所納品日.[営業所CD] = [M_仕入先営業所設定].[営業所CD] "
+        xSql = xSql & "     AND [TMP_営業所締時間].[営業所CD] = [M_仕入先営業所設定].[営業所CD] "
     End If
 
     '店舗設定の納品日個別設定取得
