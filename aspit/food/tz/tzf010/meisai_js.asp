@@ -276,7 +276,7 @@ $("#idUribiFromCal").click(function(){
 				//新売上日未来日チェック
 				if ((xYear + "/" + xMonth + "/" + xDay) > "<%=Format(now,"yyyy/mm/dd")%>"){
 				    alert("新売上日に未来日は指定できません。");
-				    $("#idSelYY" + xLoop).focus();
+				    csFocus($("#idSelYY" + xLoop));
 					return false;
 				}
 				<%end if%>

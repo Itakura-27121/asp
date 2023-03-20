@@ -517,18 +517,14 @@ function csjInputCheck() {
 	//企業名必須
 	if ($("#idSKigyoSelector").val()==null) {
 	    alert( MSG_ERR001.replace("{0}","企業名"));
-	    setTimeout(function(){
-	        $("#idSKigyoSelector").focus();
-	    },300);
+	    csFocus($("#idSKigyoSelector"));
 		return false;
 	}
 
 	//配送パターン名必須
 	if ($("#idShiiresakiHaisouPatternSelector").val()==null) {
 	    alert( MSG_ERR001.replace("{0}","配送パターン名"));
-	    setTimeout(function(){
-	        $("#idShiiresakiHaisouPatternSelector").focus();
-	    },300);
+	    csFocus($("#idShiiresakiHaisouPatternSelector"));
 		return false;
 	}
 
@@ -559,7 +555,7 @@ function csjCheckDateRange(){
 	jTo = new Date(parseInt($("#idToYear").val()), $("#idToMonth").val()-1, $("#idToDay").val());
 	if (jFrom <= jTo){
 	    alert(MSG_ERR019);
-	    $("#idFromYear").focus();
+	    csFocus($("#idFromYear"));
 		return false;
 	}
 

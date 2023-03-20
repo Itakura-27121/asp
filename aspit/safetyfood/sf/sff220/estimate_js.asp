@@ -953,7 +953,7 @@ End If
 	if ($("#txtShomiKigen").val() != "") {
 		if ($("#selShomiKigenTani").val() == "0") {
 			alert("Ü–¡ŠúŠÔ’PˆÊ‚ª–¢‘I‘ğ‚Å‚·");
-			$("#selShomiKigenTani").focus();
+            csFocus($("#selShomiKigenTani"));
 			return false;
 		}
 	}
