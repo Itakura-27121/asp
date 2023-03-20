@@ -10,6 +10,7 @@ Sub asCreateHtml_Meisai()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 15.2.6 新在庫棚卸管理システム対応 新規作成 by 森川
+'*              : Rev 23.3.20 V2A9-419 iOS16-Android12対応(s-1161) by 鷺山
 '************************************************************************
 Dim xTenpoRowspan
 Dim xTenpoSelectSize
@@ -50,7 +51,7 @@ Dim xKigyoNm
 		<td class="cell_header" rowspan="3">
 			対象期間
 		</td>
-		<td class="cell_field">
+		<td class="cell_field" colspan="<% = cfIIf(apintTenpoKbn = 1, 1, 3) %>">
 			<label for="rdoKikan_<%=P_CON_KIKAN_GATSUDO%>">
 				<input type="radio" name="rdoKikan"
 				 id="rdoKikan_<%=P_CON_KIKAN_GATSUDO%>"
@@ -124,7 +125,7 @@ Dim xKigyoNm
 		%>
 	</tr>
 	<tr>
-		<td style="padding:0px;border:0px;">
+		<td colspan="<% = cfIIf(apintTenpoKbn = 1, 1, 3) %>" style="padding:0px;border:0px;">
 			<!-- ■FROM■ -->
 			<table width="100%">
 			<tr id="idTargetKikanArea_From_Gatsudo">
@@ -205,7 +206,7 @@ Dim xKigyoNm
 		
 	</tr>
 	<tr>
-		<td style="padding:0px;border:0px;">
+		<td colspan="<% = cfIIf(apintTenpoKbn = 1, 1, 3) %>" style="padding:0px;border:0px;">
 			<!-- ■TO■ -->
 			<table width="100%">
 			<tr id="idTargetKikanArea_To_Gatsudo">
@@ -253,7 +254,7 @@ Dim xKigyoNm
             <input type="hidden" class="LayerTop"  value="100" />
             <input type="hidden" class="LayerLeft" value="100" />
 		</td>
-		<td class="cell_field">
+		<td class="cell_field" colspan="<% = cfIIf(apintTenpoKbn = 1, 1, 3) %>">
 			<select id="idShiiresakiSelector" name="selShiiresaki" class="sel_100per">
 			</select>
 			<input type="hidden" id="idShiiresakiSelector_InitValue"     value="<% = 0 %>">
@@ -271,7 +272,7 @@ Dim xKigyoNm
             <input type="hidden" class="LayerTop"  value="100" />
             <input type="hidden" class="LayerLeft" value="100" />
 		</td>
-		<td class="cell_field">
+		<td class="cell_field" colspan="<% = cfIIf(apintTenpoKbn = 1, 1, 3) %>">
 		    <select id="idDaiBunruiSelector" name="selDaiBunruiList" class="sel_100per" >
 		    </select>
 		    <input type="hidden" id="idDaiBunruiSelector_InitValue"     value="0">
@@ -288,7 +289,7 @@ Dim xKigyoNm
             <input type="hidden" class="LayerTop"  value="100" />
             <input type="hidden" class="LayerLeft" value="100" />
 		</td>
-		<td class="cell_field">
+		<td class="cell_field" colspan="<% = cfIIf(apintTenpoKbn = 1, 1, 3) %>">
 		    <select id="idChuBunruiSelector" name="selChuBunruiList" class="sel_100per" >
 		    </select>
 			<input type="hidden" id="idChuBunruiSelector_InitValue"     value="0">
@@ -302,7 +303,7 @@ Dim xKigyoNm
 		<td class="cell_header" rowspan="2">
 			食材コード
 		</td>
-		<td class="cell_field">
+		<td class="cell_field" colspan="<% = cfIIf(apintTenpoKbn = 1, 1, 3) %>">
 			<span style="width:150px;">
 				<textarea name="txtSyokuzaiCode" id="txtSyokuzaiCode" rows="3" style="display:none;width:140px; ime-mode:disabled;"></textarea>
 				<input type="text" name="txtSyokuzaiCode_From" id="txtSyokuzaiCode_From" value="" maxlength="13" style="width:140px; ime-mode:disabled;">
@@ -314,7 +315,7 @@ Dim xKigyoNm
 		</td>
 	</tr>
 	<tr>
-		<td class="cell_field">
+		<td class="cell_field" colspan="<% = cfIIf(apintTenpoKbn = 1, 1, 3) %>">
 			<input type="radio" value="0" name="rdoShokuzai" id="rdoShokuzai_0" checked>
 			<label for="rdoShokuzai_0">値指定</label>
 			<input type="radio" value="1" name="rdoShokuzai" id="rdoShokuzai_1">
@@ -329,7 +330,7 @@ Dim xKigyoNm
 		<td class="cell_header">
 			食材名称
 		</td>
-		<td class="cell_field">
+		<td class="cell_field" colspan="<% = cfIIf(apintTenpoKbn = 1, 1, 3) %>">
 			＊&nbsp;<input type="text" id="txtSyokuzaiNm" name="txtSyokuzaiNm" value="" maxlength="50" style="width:200px;" />&nbsp;＊
 		</td>
 	</tr>
@@ -337,7 +338,7 @@ Dim xKigyoNm
 		<td class="cell_header" rowspan="<%= cfIIf(apblnTheoreticalValueFlg, 4, 3) %>">
 			 絞込条件
 		</td>
-		<td class="cell_field" colspan="<% = cfIIf(apintTenpoKbn = 1, 3, 1) %>">
+		<td class="cell_field" colspan="3">
 			<label for="blnShowOnlyNotInput">
 				<input type="checkbox" id="blnShowOnlyNotInput" value="1"
 				 />今回棚卸未入力の食材のみ表示
@@ -346,7 +347,7 @@ Dim xKigyoNm
 	</tr>
 	<%If apblnTheoreticalValueFlg Then %>
 	<tr>
-	    <td class="cell_field" colspan="<% = cfIIf(apintTenpoKbn = 1, 3, 1) %>">
+	    <td class="cell_field" colspan="3">
 			<label for="blnShowOnlyInputted">
 				<input type="checkbox" id="blnShowOnlyInputted" value="1"
 				 />今回未入力の食材を含まない
@@ -355,7 +356,7 @@ Dim xKigyoNm
 	</tr>
 	<%End If %>
 	<tr>
-	    <td class="cell_field" colspan="<% = cfIIf(apintTenpoKbn = 1, 3, 1) %>">
+	    <td class="cell_field" colspan="3">
 			<label for="blnShowOnlyNumMinus">
 				<input type="checkbox" id="blnShowOnlyNumMinus" value="1"
 				 />使用数量がマイナスの食材のみ表示
@@ -363,7 +364,7 @@ Dim xKigyoNm
 		</td>
 	</tr>
 	<tr>
-		<td class="cell_field" colspan="<% = cfIIf(apintTenpoKbn = 1, 3, 1) %>">
+		<td class="cell_field" colspan="3">
 			<label for="blnShowOnlyDiffTanka">
 				<input type="checkbox" id="blnShowOnlyDiffTanka" value="1"
 				 />前回評価単価と今回評価単価の差が<input type="text" id="intDiffRate" class="txtNum3" maxlength="3"
@@ -376,7 +377,7 @@ Dim xKigyoNm
 	    <td class="cell_header">
 			未入力食材表示
 		</td>
-	    <td class="cell_field" colspan="<% = cfIIf(apintTenpoKbn = 1, 3, 1) %>">
+	    <td class="cell_field" colspan="3">
 			今回棚卸未入力の食材を
 			<label for="rdoNotInputDisplay_<%=P_CON_DISPLAY_NOT_INPUTTED%>">
 			    <input type="radio" name="rdoNotInputDisplay"
@@ -399,7 +400,7 @@ Dim xKigyoNm
 		<td class="cell_header">
 			出力条件
 		</td>
-		<td class="cell_field" colspan="<% = cfIIf(apintTenpoKbn = 1, 3, 1) %>">
+		<td class="cell_field" colspan="3">
 			<label for="chkHaiki">
 				<input type="checkbox" id="chkHaiki" value="1"
 				 />入出庫数量から廃棄数量を差し引く
@@ -411,7 +412,7 @@ Dim xKigyoNm
 		<td class="cell_header">
 			出力明細
 		</td>
-		<td class="cell_field" colspan="<% = cfIIf(apintTenpoKbn = 1, 3, 1) %>">
+		<td class="cell_field" colspan="3">
 			<% If apblnBumonFlg Then %>
 			<label for="blnOutputBumon">
 				<input type="checkbox" id="blnOutputBumon" value="1"
@@ -438,7 +439,7 @@ Dim xKigyoNm
 		<td class="cell_header">
 			表示順
 		</td>
-		<td class="cell_field" colspan="<% = cfIIf(apintTenpoKbn = 1, 3, 1) %>">
+		<td class="cell_field" colspan="3">
 			<table style="width:100%; height:100%;">
 			<colgroup>
 		        <col width="70%">
