@@ -18,6 +18,7 @@
 '*					: 旧：common_js.asp、command_js.asp、kensaku_js.asp、title_js.aspを集約
 '*	更新履歴		: Rev 13.1.24  No.12_043 虎コーポレーション 新規作成 by 吉村
 '*                  : Rev 15.4.16  対象期間の日付範囲指定を追加  by 森川
+'*                  : Rev 23.3.9  V2A9-419 iOS16・Android12対応(s-1161) by 川上
 '************************************************************************
 
 
@@ -569,8 +570,8 @@ function asChkKensaku(vPhase){
 	    jTo = new Date($xToY.val()*1, $xToM.val()*1-1, $xToD.val()*1);
 	    jTo_chk = new Date($xFromY.val()*1, $xFromM.val()*1-1, $xFromD.val()*1+31);
 	    if (jTo_chk <= jTo){
-		    csFocus($xFromY);
-		    alert('対象期間は31日以内で入力してください');
+	        alert('対象期間は31日以内で入力してください');
+	        csFocus($xFromY);
 		    return false;
 	    }
 	}else{

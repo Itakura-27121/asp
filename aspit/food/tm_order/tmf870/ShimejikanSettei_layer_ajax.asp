@@ -885,7 +885,7 @@ Function afCheckKaiKobetuSQL()
         Call xParameterList.AddNumeric(xintHaisoCD, 4, 0)		        '配送パターンCD:Numeric(4, 0)
         xSql = xSql & "     ON [TMP_営業所締時間].[企業CD] = [M_企業仕入先].[企業CD] "
         xSql = xSql & "     AND [TMP_営業所締時間].[仕入先CD] = [M_企業仕入先].[仕入先CD] "
-        xSql = xSql & "     AND TMP_営業所納品日.[営業所CD] = [M_仕入先営業所設定].[営業所CD] "
+        xSql = xSql & "     AND [TMP_営業所締時間].[営業所CD] = [M_仕入先営業所設定].[営業所CD] "
     End If
 
     '店舗設定の納品日個別設定取得
@@ -936,8 +936,8 @@ Function afCheckKaiKobetuSQL()
     xSql = xSql & "         WHERE "
     xSql = xSql & "             [M_配送基本2014].[仕入先CD] = ?"
     xSql = xSql & "             AND [M_配送基本2014].[企業CD] = ?"
-    xSql = xSql & "             AND [M_配送基本2014].[営業所CD] = 0 "
-    xSql = xSql & "             AND [M_配送基本2014].[店舗CD] <> 0 "
+    xSql = xSql & "             AND [M_配送基本2014].[営業所CD] <> 0 "
+    xSql = xSql & "             AND [M_配送基本2014].[店舗CD] = 0 "
     xSql = xSql & "             AND [M_配送基本2014].[配送ﾊﾟﾀｰﾝCD] = ? "
     xSql = xSql & "     ) TMP_営業所納品日 "
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
@@ -965,7 +965,7 @@ Function afCheckKaiKobetuSQL()
     xSql = xSql & "         WHERE "
     xSql = xSql & "             [M_配送基本2014].[仕入先CD] = ?"
     xSql = xSql & "             AND [M_配送基本2014].[企業CD] = ?"
-    xSql = xSql & "             AND [M_配送基本2014].[営業所CD] <> 0 "
+    xSql = xSql & "             AND [M_配送基本2014].[営業所CD] = 0 "
     xSql = xSql & "             AND [M_配送基本2014].[店舗CD] = 0 "
     xSql = xSql & "             AND [M_配送基本2014].[配送ﾊﾟﾀｰﾝCD] = ? "
     xSql = xSql & "     ) TMP_企業納品日 "
@@ -1006,7 +1006,7 @@ Function afCheckKaiKobetuSQL()
             xSql = xSql & "                 THEN [TMP_営業所納品日].[納品日" & xIdx & "] "
             xSql = xSql & "             ELSE [TMP_企業納品日].[納品日" & xIdx & "] "
             xSql = xSql & "             END "
-            xSql = xSql & "     ) = 1 "
+            xSql = xSql & "     ) = 0 "
             xSql = xSql & "         THEN 1 "
             xSql = xSql & "     ELSE 0 "
             xSql = xSql & "     END AS [納品日" & xIdx & "] "
@@ -1098,7 +1098,7 @@ Function afCheckKaiKobetuSQL()
         xSql = xSql & "         WHERE "
         xSql = xSql & "             [M_配送基本2014].[仕入先CD] = ?"
         xSql = xSql & "             AND [M_配送基本2014].[企業CD] = ?"
-        xSql = xSql & "             AND [M_配送基本2014].[営業所CD] <> 0 "
+        xSql = xSql & "             AND [M_配送基本2014].[営業所CD] = 0 "
         xSql = xSql & "             AND [M_配送基本2014].[店舗CD] = 0 "
         xSql = xSql & "             AND [M_配送基本2014].[配送ﾊﾟﾀｰﾝCD] = ? " 
         xSql = xSql & "     ) TMP_企業納品日 "

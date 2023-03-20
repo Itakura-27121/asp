@@ -11,6 +11,7 @@
 '*	 　　　　 : Rev 14.8.12  DLフォーマット(配送パターン項目)選択機能追加 by 福岡
 '*            : Rev 18.10.31 全営業所の受注予定照会DL機能(s-895) by 石川
 '*            : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*            : Rev 23.3.9  V2A9-419 iOS16・Android12対応(s-1161) by 川上
 '************************************************************************
 %>
 <script type="text/javascript">
@@ -515,15 +516,15 @@ function csjInputCheck() {
 
 	//企業名必須
 	if ($("#idSKigyoSelector").val()==null) {
-		$("#idSKigyoSelector").focus();
-		alert( MSG_ERR001.replace("{0}","企業名"));
+	    alert( MSG_ERR001.replace("{0}","企業名"));
+	    csFocus($("#idSKigyoSelector"));
 		return false;
 	}
 
 	//配送パターン名必須
 	if ($("#idShiiresakiHaisouPatternSelector").val()==null) {
-		$("#idShiiresakiHaisouPatternSelector").focus();
-		alert( MSG_ERR001.replace("{0}","配送パターン名"));
+	    alert( MSG_ERR001.replace("{0}","配送パターン名"));
+	    csFocus($("#idShiiresakiHaisouPatternSelector"));
 		return false;
 	}
 
@@ -553,8 +554,8 @@ function csjCheckDateRange(){
 	jFrom = new Date(parseInt($("#idFromYear").val()), $("#idFromMonth").val(), $("#idFromDay").val());
 	jTo = new Date(parseInt($("#idToYear").val()), $("#idToMonth").val()-1, $("#idToDay").val());
 	if (jFrom <= jTo){
-		$("#idFromYear").focus();
-		alert(MSG_ERR019);
+	    alert(MSG_ERR019);
+	    csFocus($("#idFromYear"));
 		return false;
 	}
 
