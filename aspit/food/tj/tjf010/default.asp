@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Revision 20.1.20 -->
+<!-- Revision 23.3.9 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -48,6 +48,7 @@
 '*            : Rev 19.4.11 【保守対応】ダウンロード時タイムアウト対応(OPTION(RECOMPILE) 追加)  by tamura
 '*            : Rev 19.6.11 【保守対応】ダウンロード時タイムアウト対応(VJ_受注データDL2廃止 食材共通関数使用)  by tamura
 '*            : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*            : Rev 23.3.9  V2A9-419 iOS16・Android12対応(s-1161) by 川上
 '************************************************************************
 	SESSION("PROCID") = P_CON_PROGRAM_ID
 	

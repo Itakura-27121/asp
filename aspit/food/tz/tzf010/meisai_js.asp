@@ -6,6 +6,7 @@
 '*  更新履歴      : Rev 13.3.19 新規作成 by tamura
 '*          　    : Rev 16.12.19 No.16_063 TECPOSでメニュー設定区分正常化対応 by 佐藤
 '*          　    : Rev 17.6.8 No.17_006 売上日更新機能の完全削除対応(s-686) by ishikawa
+'*                : Rev 23.3.9  V2A9-419 iOS16・Android12対応(s-1161) by 川上
 '************************************************************************
 
 Sub asCreateMeisaiJavascript()
@@ -274,8 +275,8 @@ $("#idUribiFromCal").click(function(){
 				<%if apMenuStrPhase = P_CON_EIGYOUBI_PHASE then%>
 				//新売上日未来日チェック
 				if ((xYear + "/" + xMonth + "/" + xDay) > "<%=Format(now,"yyyy/mm/dd")%>"){
-					$("#idSelYY" + xLoop).focus();
-					alert("新売上日に未来日は指定できません。");
+				    alert("新売上日に未来日は指定できません。");
+				    csFocus($("#idSelYY" + xLoop));
 					return false;
 				}
 				<%end if%>
