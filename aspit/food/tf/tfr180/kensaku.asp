@@ -17,6 +17,7 @@ Function afMain_Kensaku()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.12.3 新規作成 by 福岡
+'*  　　　　　　: Rev 23.3.20 V2A9-419 iOS16-Android12対応(s-1161) by 鷺山
 '************************************************************************
 
 	afMain_Kensaku = False
@@ -352,7 +353,7 @@ Dim xFieldColCount
 		<td class="cell_header">
 			科目名
 		</td>
-		<td class="cell_field">
+		<td class="cell_field" colspan="3">
 			<select id="idKoguchiGenkinKamokuSelector" name="selKamoku" class="sel_100per" size="5" multiple onchange="asChangeKamoku()">
 				<% Call csMakeTblList3(apKamokuListTbl, apKamokuListCnt, 0, 1, apstrKamoku, "0", "選択無し") %>
 			</select>
