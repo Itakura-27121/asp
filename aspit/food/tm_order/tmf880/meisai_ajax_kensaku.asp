@@ -1987,16 +1987,15 @@ if apintSetteiKubun = 1 then
     xSql = xSql & " 店舗配送.発注日 AS 受注日_店舗, "
     xSql = xSql & " 店舗締時間.発注締時間 AS 締時間_店舗, "
 
-    '(22.12.19 add)
     xSql = xSql & "  CASE "
-    xSql = xSql & "     WHEN 店舗設定_締時間.発注締時間 IS NOT NULL "
+    xSql = xSql & "     WHEN 店舗設定_締時間.企業CD IS NOT NULL "
     xSql = xSql & "         THEN CASE "
     xSql = xSql & "         WHEN 店舗設定_締時間.発注締時間 BETWEEN '00:00' AND '04:00' "
     xSql = xSql & "             THEN 1 "
     xSql = xSql & "         ELSE 0 "
     xSql = xSql & "         END "
     xSql = xSql & "     ELSE CASE "
-    xSql = xSql & "         WHEN 営業所設定_締時間.発注締時間 IS NOT NULL "
+    xSql = xSql & "         WHEN 営業所設定_締時間.企業CD IS NOT NULL "
     xSql = xSql & "             THEN CASE "
     xSql = xSql & "             WHEN 営業所設定_締時間.発注締時間 BETWEEN '00:00' AND '04:00' "
     xSql = xSql & "                 THEN 1 "
@@ -2267,7 +2266,11 @@ if apintSetteiKubun = 1 then
     xSql = xSql & "             [M_発注締時間] WITH (NOLOCK) "
     xSql = xSql & "         WHERE "
     xSql = xSql & "             [営業所CD] = 0 "
-    xSql = xSql & "             AND [配送ﾊﾟﾀｰﾝCD] = 0 "
+    xSql = xSql & "             AND [店舗CD] <> 0 "
+    xSql = xSql & "             AND [仕入先CD] = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)
+    xSql = xSql & "             AND [配送ﾊﾟﾀｰﾝCD] = ? "
+    Call xParameterList.AddNumeric(xReqHaisoCD, 8, 0)
     xSql = xSql & "             AND [発注日] = '9999/99/99' "
     xSql = xSql & "             AND [当日納品区分] = 0 "
     xSql = xSql & "         GROUP BY "
@@ -2287,8 +2290,12 @@ if apintSetteiKubun = 1 then
     xSql = xSql & "         FROM "
     xSql = xSql & "             [M_発注締時間] WITH (NOLOCK) "
     xSql = xSql & "         WHERE "
-    xSql = xSql & "             [店舗CD] = 0 "
-    xSql = xSql & "             AND [配送ﾊﾟﾀｰﾝCD] = 0 "
+    xSql = xSql & "             [営業所CD] <> 0 "
+    xSql = xSql & "             AND [店舗CD] = 0 "
+    xSql = xSql & "             AND [仕入先CD] = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)
+    xSql = xSql & "             AND [配送ﾊﾟﾀｰﾝCD] = ? "
+    Call xParameterList.AddNumeric(xReqHaisoCD, 8, 0)
     xSql = xSql & "             AND [発注日] = '9999/99/99' "
     xSql = xSql & "             AND [当日納品区分] = 0 "
     xSql = xSql & "         GROUP BY "
@@ -2309,7 +2316,10 @@ if apintSetteiKubun = 1 then
     xSql = xSql & "         WHERE "
     xSql = xSql & "             [営業所CD] = 0 "
     xSql = xSql & "             AND [店舗CD] = 0 "
-    xSql = xSql & "             AND [配送ﾊﾟﾀｰﾝCD] = 0 "
+    xSql = xSql & "             AND [仕入先CD] = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)
+    xSql = xSql & "             AND [配送ﾊﾟﾀｰﾝCD] = ? "
+    Call xParameterList.AddNumeric(xReqHaisoCD, 8, 0)
     xSql = xSql & "             AND [発注日] = '9999/99/99' "
     xSql = xSql & "             AND [当日納品区分] = 0 "
     xSql = xSql & "         GROUP BY "
@@ -2530,14 +2540,14 @@ if apintSetteiKubun = 2 then
     xSql = xSql & " 店舗締時間.発注締時間 AS 締時間_店舗 "
 
     xSql = xSql & " , CASE "
-    xSql = xSql & "     WHEN 店舗設定_納品日.納品日 IS NOT NULL "
+    xSql = xSql & "     WHEN 店舗設定_納品日.企業CD IS NOT NULL "
     xSql = xSql & "         THEN CASE "
     xSql = xSql & "         WHEN 店舗設定_納品日.納品日 = 0 "
     xSql = xSql & "             THEN 2 "
     xSql = xSql & "         ELSE 0 "
     xSql = xSql & "         END "
     xSql = xSql & "     ELSE CASE "
-    xSql = xSql & "         WHEN 営業所設定_納品日.納品日 IS NOT NULL "
+    xSql = xSql & "         WHEN 営業所設定_納品日.企業CD IS NOT NULL "
     xSql = xSql & "             THEN CASE "
     xSql = xSql & "             WHEN 営業所設定_納品日.納品日 = 0 "
     xSql = xSql & "                 THEN 2 "
@@ -2701,7 +2711,11 @@ if apintSetteiKubun = 2 then
     xSql = xSql & "             [M_配送基本2014] WITH (NOLOCK) "
     xSql = xSql & "         WHERE "
     xSql = xSql & "             営業所CD = 0 "
-    xSql = xSql & "             AND 配送ﾊﾟﾀｰﾝCD = 0 "
+    xSql = xSql & "             AND 店舗CD <> 0 "
+    xSql = xSql & "             AND 仕入先CD = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)
+    xSql = xSql & "             AND 配送ﾊﾟﾀｰﾝCD = ? "
+    Call xParameterList.AddNumeric(xReqHaisoCD, 8, 0)
     xSql = xSql & "     ) AS 店舗設定_納品日 "
     xSql = xSql & "         ON MKS.企業CD = 店舗設定_納品日.企業CD "
     xSql = xSql & "         AND MKS.仕入先CD = 店舗設定_納品日.仕入先CD "
@@ -2715,8 +2729,12 @@ if apintSetteiKubun = 2 then
     xSql = xSql & "         FROM "
     xSql = xSql & "             [M_配送基本2014] WITH (NOLOCK) "
     xSql = xSql & "         WHERE "
-    xSql = xSql & "             配送ﾊﾟﾀｰﾝCD = 0 "
+    xSql = xSql & "             営業所CD <> 0 "
     xSql = xSql & "             AND 店舗CD = 0 "
+    xSql = xSql & "             AND 仕入先CD = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)
+    xSql = xSql & "             AND 配送ﾊﾟﾀｰﾝCD = ? "
+    Call xParameterList.AddNumeric(xReqHaisoCD, 8, 0)
     xSql = xSql & "     ) AS 営業所設定_納品日 "
     xSql = xSql & "         ON MS.営業所CD = 営業所設定_納品日.営業所CD "
     xSql = xSql & "         AND MKS.企業CD = 営業所設定_納品日.企業CD "
@@ -2732,7 +2750,10 @@ if apintSetteiKubun = 2 then
     xSql = xSql & "         WHERE "
     xSql = xSql & "             営業所CD = 0 "
     xSql = xSql & "             AND 店舗CD = 0 "
-    xSql = xSql & "             AND 配送ﾊﾟﾀｰﾝCD = 0 "
+    xSql = xSql & "             AND 仕入先CD = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)
+    xSql = xSql & "             AND 配送ﾊﾟﾀｰﾝCD = ? "
+    Call xParameterList.AddNumeric(xReqHaisoCD, 8, 0)
     xSql = xSql & "     ) AS 企業設定_納品日 "
     xSql = xSql & "         ON MKS.企業CD = 企業設定_納品日.企業CD "
     xSql = xSql & "         AND MKS.仕入先CD = 企業設定_納品日.仕入先CD "
