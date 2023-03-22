@@ -487,12 +487,12 @@ Dim xColWidth_B
 
 	    <!-- ïîèêñº -->
 		<tr>
-			<td class="cell_header">
-                <span class="BushoNarrowArea" id ="idBushoNarrowArea">
+			<td class="cell_header" style="height:50px;">
+                <div class="BushoNarrowArea" id ="idBushoNarrowArea">
                     <img src="<%= G_CON_IMG_BTN_NARROW%>" id="imgNarrow" class="img_button"Å@width="30px" height="20px" style="display: none;">
                     <img src="<%= G_CON_IMG_BTN_ALL_DISP%>" id="imgAllDisp" class="img_button"Å@width="30px" height="20px" style="display: none;">
-                </span>
-                <span><br>ïîèêñº</span>
+                </div>
+                <div>ïîèêñº</div>
 			</td>
 			<td class="cell_field cell_select_field" colspan="3">
 				<select id="idBushoSelector" name="selBushoList" class="sel_100per"></select>

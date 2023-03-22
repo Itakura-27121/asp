@@ -15,6 +15,7 @@ Sub asCreateHtml_Kensaku()
 '*              : Rev 17.7.31  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) 請求書・売掛元帳の機能改修 by 力久
 '*              : Rev 17.10.31 【保守対応】店舗小計表示選択時のみ部門小計表示選択可能に対応（help-1566） by 力久
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
     Dim xIdx
     Dim xEigyoshoCd
@@ -33,7 +34,7 @@ Sub asCreateHtml_Kensaku()
 '--------------------------------------------------
 %>
 <form id="frmKensaku" name="frmKensaku">
-<div id="divKensaku" class="divKensakuFrame" style="height:auto; width:650px">
+<div id="divKensaku" class="divKensakuFrame" style="height:auto; width:675px">
     <table width="100%" class="tbl_radius tbl_shadow tbl_border">
     <tr>
         <td class="cell_header" style="width:135px;">
