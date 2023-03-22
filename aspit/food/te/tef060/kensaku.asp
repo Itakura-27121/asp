@@ -11,6 +11,7 @@
 '*              : Rev 14.9.22 勤怠シフト改修三次 by 内田
 '*              : Rev 15.1.16 勤怠シフト改修５次 by 内田
 '*              : Rev 21.10.14 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 
 Dim apstrUserId		'ユーザID
@@ -722,19 +723,19 @@ Dim xIdx
 		<td nowrap class="cell_header">警告条件</td>
 		<td nowrap class="cell_field" colspan="3" id="tdKeikoku">
 			<b>時間指定</b>
-			<input type="text" name="txtTimeFrom" style="width:40px; ime-mode:disabled; text-align:left;" maxlength="5" value="<%= apstrDefaultTimeFrom %>"
+			<input type="text" name="txtTimeFrom" style="width:45px; ime-mode:disabled; text-align:left;" maxlength="5" value="<%= apstrDefaultTimeFrom %>"
 			 onblur="afTimeRound(this,<%=P_CON_SHUKKIN%>,<%=P_CON_KIRIAGE%>)">
 			～
-			<input type="text" name="txtTimeTo" style="width:40px; ime-mode:disabled; text-align:left;" maxlength="5" value="<%= apstrDefaultTimeTo %>"
+			<input type="text" name="txtTimeTo" style="width:45px; ime-mode:disabled; text-align:left;" maxlength="5" value="<%= apstrDefaultTimeTo %>"
 			 onblur="afTimeRound(this,<%=P_CON_SHUKKIN%>,<%=P_CON_KIRISUTE%>)">
 			<br>
 			&nbsp;または&nbsp;
 			<br>
 			<b>労働時間</b>
-			<input type="text" name="txtWorkTimeFrom" style="width:40px; ime-mode:disabled; text-align:left;" maxlength="5" value="<%= apstrDefaultWorkTimeFrom %>">時間超
-			<input type="text" name="txtWorkTimeTo" style="width:40px; ime-mode:disabled; text-align:left;" maxlength="5" value="<%= apstrDefaultWorkTimeTo %>">時間以下、
+			<input type="text" name="txtWorkTimeFrom" style="width:45px; ime-mode:disabled; text-align:left;" maxlength="5" value="<%= apstrDefaultWorkTimeFrom %>">時間超
+			<input type="text" name="txtWorkTimeTo" style="width:45px; ime-mode:disabled; text-align:left;" maxlength="5" value="<%= apstrDefaultWorkTimeTo %>">時間以下、
 			<b>休憩時間</b>
-			<input type="text" name="txtRestTime" style="width:40px; ime-mode:disabled; text-align:left;" maxlength="4" value="<%= apstrDefaultRestTime %>">分未満
+			<input type="text" name="txtRestTime" style="width:45px; ime-mode:disabled; text-align:left;" maxlength="4" value="<%= apstrDefaultRestTime %>">分未満
 		</td>
 	</tr>
 	<!--表示内容-->

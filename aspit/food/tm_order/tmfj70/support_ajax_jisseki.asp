@@ -28,6 +28,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : パターン設定画面の再表示ajax処理
 '*  備考        : tmfi50をもとに新規作成 (tmfj70が標準。tmfi50はアメイズ専用)
 '*  更新履歴    : Rev 15.1.6 新規作成  by 藤本
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 	'■変数宣言
 	Dim apintResultCode				'結果コード
@@ -2261,7 +2262,7 @@ Sub asCreateHtml_MeisaiSearch()
 		            <td class="cell_header" nowrap>
 			            現在設定値
 			        </td>
-                     <td class="cell_field">
+                     <td class="cell_field" style="white-space:nowrap">
 		                <input type="checkbox" id="chkSetteiSa" value="1">
 		                <label for="chkSetteiSa">【計算値】と【現在設定値】に差がある食材のみ</label>
                     </td>  
@@ -2320,7 +2321,7 @@ Sub asCreateHtml_PageMeisai()
 %>
 
     <table>
-    <tr>
+    <tr style="white-space:nowrap">
 	    <td width="90px">
 
 	    </td>
