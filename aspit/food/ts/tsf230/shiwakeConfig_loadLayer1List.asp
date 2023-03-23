@@ -411,7 +411,10 @@ Dim xIdx
     xSql = xSql & " END AS ŽØ•û_Å‹æ•ª‹æ•ª–¼Ì"         '15
     xSql = xSql & ",[ŽØ•û_Å‹æ•ª–¼Ì]"                  '16
     xSql = xSql & ",[‘Ý•û_‰È–ÚCD]"                      '17
-    xSql = xSql & ",‘Ý•û‰È–Ú_¬ŒûŒ»‹à‰È–Ú.[‰È–Ú–¼Ì] AS ‘Ý•û_‰È–Ú–¼Ì"  '18
+    xSql = xSql & ",CASE WHEN [‘Ý•û_‰È–ÚCD] = 0"
+    xSql = xSql & " THEN '‹ó'"
+    xSql = xSql & " ELSE ‘Ý•û‰È–Ú_¬ŒûŒ»‹à‰È–Ú.[‰È–Ú–¼Ì]"
+    xSql = xSql & " END AS ‘Ý•û_‰È–Ú–¼Ì"               '18
     xSql = xSql & ",[‘Ý•û_•â•‰È–Ú]"                    '19
     xSql = xSql & ",CASE [‘Ý•û_•â•‰È–Ú]"
     xSql = xSql & " WHEN 1 THEN 'Ž©—R“ü—Í'"

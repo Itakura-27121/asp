@@ -2538,37 +2538,44 @@ function afCheckExistOverShimeTime(){
         xTenpoJuchubi.push($(object).text());
     });
 
-    //締時間を取得
-    $("#idSettingTable .tenpo_ShimeTime").each(function(i, object){
+    if ($("input[name='rdoSetting_Ajax']:checked").val() === "1") {
         //【配送設定】締時間が空白 かつ 基本の締時間が24時以降の場合は1を入れておく
-        if ($(object).text() === "" && $(object).hasClass("shimeTime_Over") && afCheckSelectedShimeTime(object)) {
-            xHaisoTenpoShimeTime.push("1");
-        } else {
-            xHaisoTenpoShimeTime.push($(object).text());
-        }
+        $("#idSettingTable .tenpo_ShimeTime").each(function(i, object){
+            //【配送設定】締時間が空白 かつ 基本の締時間が24時以降の場合は1を入れておく
+            if ($(object).text() === "" && $(object).hasClass("shimeTime_Over") && afCheckSelectedShimeTime(object)) {
+                xHaisoTenpoShimeTime.push("1");
+            } else {
+                xHaisoTenpoShimeTime.push($(object).text());
+            }
+        });
+
+        //アラート表示判断(配送設定)
+        xHaisoTenpoShimeTime.forEach(function(value, index) {
+            if ((xStrShimejikanList.indexOf(value) > -1 && xTenpoJuchubi[index] === xNohinbiFormat) || (value === "1" && xTenpoJuchubi[index] === xNohinbiFormat)) {
+                xIsAlert = true;
+                xErrorIdx.push(index); //アラート該当店舗
+            }
+        });
+
+
+    } else {
         //【締時間設定】 締時間が24時以降 かつ リードタイムが当日の場合は2を入れておく
-        if (xStrShimejikanList.indexOf($(object).text()) > -1 && $(object).hasClass("shime_TouJitsu") && afCheckSelectedShimeTime(object)) {
-            xShimeTenpoShimeTime.push("2");
-        } else {
-            xShimeTenpoShimeTime.push($(object).text());
-        }
-    });
+        $("#idSettingTable .tenpo_ShimeTime").each(function(i, object){
+            if (xStrShimejikanList.indexOf($(object).text()) > -1 && $(object).hasClass("shime_TouJitsu") && afCheckSelectedShimeTime(object)) {
+                xShimeTenpoShimeTime.push("2");
+            } else {
+                xShimeTenpoShimeTime.push($(object).text());
+            }
+        });
 
-    //アラート表示判断(配送設定)
-    xHaisoTenpoShimeTime.forEach(function(value, index) {
-        if ((xStrShimejikanList.indexOf(value) > -1 && xTenpoJuchubi[index] === xNohinbiFormat) || (value === "1" && xTenpoJuchubi[index] === xNohinbiFormat)) {
-            xIsAlert = true;
-            xErrorIdx.push(index); //アラート該当店舗
-        }
-    });
-
-    //アラート表示判断(締時間設定)
-    xShimeTenpoShimeTime.forEach(function(value, index) {
-        if (value === "2") {
-            xIsAlert = true;
-            xErrorIdx.push(index); //アラート該当店舗
-        }
-    });
+        //アラート表示判断(締時間設定)
+        xShimeTenpoShimeTime.forEach(function(value, index) {
+            if (value === "2") {
+                xIsAlert = true;
+                xErrorIdx.push(index); //アラート該当店舗
+            }
+        });
+    }
 
     if (xIsAlert === true) {
         //アラート用文章作成
