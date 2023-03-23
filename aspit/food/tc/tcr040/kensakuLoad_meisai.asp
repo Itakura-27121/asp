@@ -14,6 +14,7 @@ Response.Clear()
 '*  機能概要    : 検索処理時のajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.25  No.15_021 生産管理(ベーカリー店舗内向け) 新規作成 by 末永
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
     Dim xTempFrom
     Dim xTempTo
@@ -556,67 +557,67 @@ Sub asCreateHtml_MeisaiSearch_TableHeader()
 '************************************************************************
 %>
 <tr>
-    <td class="cell_header cell_center" width="80px" nowrap>メニューコード</td>
-    <td class="cell_header cell_center" width="80px" nowrap>生地</td>
-    <td class="cell_header cell_center" width="80px" nowrap>メニュー部門</td>
-    <td class="cell_header cell_center" width="120px" nowrap>メニュー名</td>
-    <td class="cell_header cell_center" width="70px" nowrap>
+    <td class="cell_header cell_center" style="white-space:nowrap; width:80px;">メニューコード</td>
+    <td class="cell_header cell_center" style="white-space:nowrap; width:80px;">生地</td>
+    <td class="cell_header cell_center" style="white-space:nowrap; width:80px;">メニュー部門</td>
+    <td class="cell_header cell_center" style="white-space:nowrap; width:120px;">メニュー名</td>
+    <td class="cell_header cell_center" style="white-space:nowrap; width:70px;">
         <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TCR040_Baika')">
             売価
         </span>
     </td>
-    <td class="cell_header cell_center" width="70px" nowrap>
+    <td class="cell_header cell_center" style="white-space:nowrap; width:70px;">
         <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TCR040_SeisanGenka')">
             生産原価
         </span>
     </td>
-    <td class="cell_header cell_center" width="70px" nowrap>
+    <td class="cell_header cell_center" style="white-space:nowrap; width:70px;">
         <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TCR040_MochikomiGenka')">
             持込み原価
         </span>
     </td>
-    <td class="cell_header cell_center" width="70px" nowrap>持込み数</td>
-    <td class="cell_header cell_center" width="70px" nowrap>店内生産数</td>
-    <td class="cell_header cell_center" width="70px" nowrap>持出し数</td>
-    <td class="cell_header cell_center" width="70px" nowrap>
+    <td class="cell_header cell_center" style="white-space:nowrap; width:70px;">持込み数</td>
+    <td class="cell_header cell_center" style="white-space:nowrap; width:70px;">店内生産数</td>
+    <td class="cell_header cell_center" style="white-space:nowrap; width:70px;">持出し数</td>
+    <td class="cell_header cell_center" style="white-space:nowrap; width:70px;">
         <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TCR040_GoukeiSuu')">
             合計数
         </span>
     </td>
-    <td class="cell_header cell_center" width="70px" nowrap>
+    <td class="cell_header cell_center" style="white-space:nowrap; width:70px;">
         <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TCR040_GoukeiKingaku')">
             合計金額
         </span>
     </td>
-    <td class="cell_header cell_center" width="70px" nowrap><% cwStr(apMeisaiDBResult.RecordTbl(21,0)) %></td>
-    <td class="cell_header cell_center" width="70px" nowrap><% cwStr(apMeisaiDBResult.RecordTbl(22,0)) %></td>
-    <td class="cell_header cell_center" width="70px" nowrap><% cwStr(apMeisaiDBResult.RecordTbl(23,0)) %></td>
-    <td class="cell_header cell_center" width="70px" nowrap>
+    <td class="cell_header cell_center" style="white-space:nowrap; width:70px;"><% cwStr(apMeisaiDBResult.RecordTbl(21,0)) %></td>
+    <td class="cell_header cell_center" style="white-space:nowrap; width:70px;"><% cwStr(apMeisaiDBResult.RecordTbl(22,0)) %></td>
+    <td class="cell_header cell_center" style="white-space:nowrap; width:70px;"><% cwStr(apMeisaiDBResult.RecordTbl(23,0)) %></td>
+    <td class="cell_header cell_center" style="white-space:nowrap; width:70px;">
         <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TCR040_LossKingaku')">
             ロス金額
         </span>
     </td>
-    <td class="cell_header cell_center" width="70px" nowrap>
+    <td class="cell_header cell_center" style="white-space:nowrap; width:70px;">
         <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TCR040_LossRate')">
             ロス率
         </span>
     </td>
-    <td class="cell_header cell_center" width="70px" nowrap>
+    <td class="cell_header cell_center" style="white-space:nowrap; width:70px;">
         <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TCR040_HanbaiSuu')">
             販売数量
         </span>
     </td>
-    <td class="cell_header cell_center" width="70px" nowrap>
+    <td class="cell_header cell_center" style="white-space:nowrap; width:70px;">
         <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TCR040_UriageKingaku')">
             売上金額
         </span>
     </td>
-    <td class="cell_header cell_center" width="70px" nowrap>
+    <td class="cell_header cell_center" style="white-space:nowrap; width:70px;">
         <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TCR040_GenkaKingaku')">
             原価金額
         </span>
     </td>
-    <td class="cell_header cell_center" width="70px" nowrap>
+    <td class="cell_header cell_center" style="white-space:nowrap; width:70px;">
         <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TCR040_GenkaRate')">
             原価率
         </span>

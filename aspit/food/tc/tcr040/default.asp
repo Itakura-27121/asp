@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 22.1.17 default.asp -->
+<!-- Rev 23.2.28 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.25  No.15_021 生産管理(ベーカリー店舗内向け) 新規作成 by 末永
 '*              : Rev 22.1.17  No.268 生産計画発注リスト出力条件の追加 by 鈴木
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tcr040/include_default.asp"-->
