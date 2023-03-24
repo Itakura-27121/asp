@@ -10,6 +10,7 @@ Sub asCreateHtml_Meisai()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 15.2.6 新在庫棚卸管理システム対応 新規作成 by 森川
+'*              : Rev 23.3.20 V2A9-419 iOS16-Android12対応(s-1161) by 鷺山
 '************************************************************************
 Dim xTenpoRowspan
 Dim xTenpoSelectSize
@@ -43,8 +44,14 @@ Dim xKigyoNm
 	<colgroup>
 		<col width="120px">
 		<col width="430px">
+        <%
+        If (apintTenpoKbn = "1") Then
+        %>
 		<col width="80px">
 		<col width="250px">
+        <%
+        End If
+        %>
 	</colgroup>
 	<tr>
 		<td class="cell_header" rowspan="3">
