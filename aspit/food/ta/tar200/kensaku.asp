@@ -13,6 +13,7 @@
 '*  更新履歴　      : Rev 11.8.6 新規作成 by T.Yamamura
 '*			　　	: Rev 12.11.16 iOS6,Android4対応 by 高木
 '*                  : Rev 18.8.21 売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
+'*                  : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 %>
 <%
@@ -404,8 +405,14 @@ Dim xReset          'リセット判定用
 		<colgroup>
 		<col width="10%" />
 		<col width="40%" />
+        <%
+        If (apintTenpoKbn = "1") Then
+        %>
 		<col width="15%" />
 		<col width="35%" />
+        <%
+        End If
+        %>
 		</colgroup>
 <!-- 客数順・金額順・時間順 -->
 		<tr>
