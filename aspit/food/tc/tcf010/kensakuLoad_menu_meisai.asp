@@ -1904,7 +1904,7 @@ Sub asCreateHtml_MenuMeisaiSearch_Result()
          style="margin: 15px 5px" />
     </div>
     <%'ページ制御ボタン群'%>
-    <table id="tblPageButtons" style="margin: 5px;">
+    <table id="tblPageButtons" style="margin: 5px; white-space:nowrap;">
     <tr>
         <td width="45px">
             <img src="<% cwStr(G_CON_IMG_BTN_PAGE_PREV2) %>" id="imgPagePrev2_MenuMeisai" class="img_button" style="visibility:<% cwStr(xVisibleBtnPrev) %>;" alt="先頭ページに戻る" title="先頭ページに戻る"
