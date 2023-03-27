@@ -984,20 +984,16 @@ Dim xDispPDFTenpo'PDF(店舗ログイン用)ﾎﾞﾀﾝ表示切替
 	<table style="<%=xDispPDFTbl%>">
 		<tr>
 			<!-- 全データ出力 -->
-			<td style="<%=xDispPDFAll%>">
-				<img src="<%=G_CON_IMG_BTN_ALLDATA_PDF%>" class="img_button" id="btnOutPDFAll" alt="全店舗PDF出力"
-				onclick="asjOutPDFAllOnClick();" />&nbsp;&nbsp;&nbsp;
+			<td>
+				<div style="<%=xDispPDFAll%>float:left;"><img src="<%=G_CON_IMG_BTN_ALLDATA_PDF%>" class="img_button" id="btnOutPDFAll" alt="全店舗PDF出力"
+				onclick="asjOutPDFAllOnClick();" />&nbsp;&nbsp;&nbsp;</div>
+
+                <div style="<%=xDispPDF%>float:left;"><img src="<%=G_CON_IMG_BTN_SELECTDATA_PDF%>" class="img_button" id="btnOutPDF" alt="選択店舗PDF出力"
+				onclick="asjOutPDFOnClick();" /></div>
+
+                <div style="<%=xDispPDFTenpo%>float:left;"><img src="<%=G_CON_IMG_BTN_DATA_PDF%>" class="img_button" id="btnOutPDFTenpo" alt="店舗PDF出力"
+				onclick="asjOutPDFOnClick();" /></div>
 			</td>
-			<!-- 選択データ出力 -->
-			<td style="<%=xDispPDF%>">
-				<img src="<%=G_CON_IMG_BTN_SELECTDATA_PDF%>" class="img_button" id="btnOutPDF" alt="選択店舗PDF出力"
-				onclick="asjOutPDFOnClick();" />
-			</td>
-			<!-- データ出力 -->
-			<td style="<%=xDispPDFTenpo%>">
-				<img src="<%=G_CON_IMG_BTN_DATA_PDF%>" class="img_button" id="btnOutPDFTenpo" alt="店舗PDF出力"
-				onclick="asjOutPDFOnClick();" />
-			</td>	      
 		</tr>
 	</table>
 	<!-- 引継用隠し項目 -->
