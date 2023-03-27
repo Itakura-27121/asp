@@ -874,7 +874,7 @@ Dim xDispPDFTenpo'PDF(店舗ログイン用)ﾎﾞﾀﾝ表示切替
 	
 	'いずれかのボタンが表示されている場合はボタン領域を表示
 	if apblnBackBtn = "visible" or apblnNextBtn = "visible" then
-		apblnBtnTable = "display:block;"
+		apblnBtnTable = "display:table-cell;"
 	end if
 	
 	'セレクトボックスタイトルを設定
@@ -889,24 +889,24 @@ Dim xDispPDFTenpo'PDF(店舗ログイン用)ﾎﾞﾀﾝ表示切替
 	'本部ﾛｸﾞｲﾝ時または、対象が2店舗以上の場合、「全店舗」ﾎﾞﾀﾝを表示
 	if CLng(apintTenpoKbn) = 1 then
 	    if apintTenpoCnt > 0 then
-		    xDispPDFAll = "display:block;"
+		    xDispPDFAll = "table-cell;"
 	    end if
 	end if
 
 	if (apintTenpoCnt >= 0) then
-		xDispPDF = "display:block;"
+		xDispPDF = "display:table-cell;"
 	end if
 	
 	'店舗ﾛｸﾞｲﾝ時はデータ出力ボタンのみ
 	if (apintTenpoKbn = 0) then
-		xDispPDFTenpo = "display:block;"
+		xDispPDFTenpo = "table-cell;"
 		xDispPDFAll = "display:none;"
 		xDispPDF = "display:none;"
 	end if
 	
 	
-	if xDispPDFAll = "display:block;" or xDispPDF = "display:block;" or xDispPDFTenpo = "display:block;" then
-		xDispPDFTbl = "display:block;"
+	if xDispPDFAll = "display:table-cell;" or xDispPDF = "display:table-cell;" or xDispPDFTenpo = "display:table-cell;" then
+		xDispPDFTbl = "display:table-cell;"
 	end if
 	
 %>
@@ -984,15 +984,17 @@ Dim xDispPDFTenpo'PDF(店舗ログイン用)ﾎﾞﾀﾝ表示切替
 	<table style="<%=xDispPDFTbl%>">
 		<tr>
 			<!-- 全データ出力 -->
-			<td>
-				<div style="<%=xDispPDFAll%>float:left;"><img src="<%=G_CON_IMG_BTN_ALLDATA_PDF%>" class="img_button" id="btnOutPDFAll" alt="全店舗PDF出力"
-				onclick="asjOutPDFAllOnClick();" />&nbsp;&nbsp;&nbsp;</div>
-
-                <div style="<%=xDispPDF%>float:left;"><img src="<%=G_CON_IMG_BTN_SELECTDATA_PDF%>" class="img_button" id="btnOutPDF" alt="選択店舗PDF出力"
-				onclick="asjOutPDFOnClick();" /></div>
-
-                <div style="<%=xDispPDFTenpo%>float:left;"><img src="<%=G_CON_IMG_BTN_DATA_PDF%>" class="img_button" id="btnOutPDFTenpo" alt="店舗PDF出力"
-				onclick="asjOutPDFOnClick();" /></div>
+			<td style="<%=xDispPDFAll%>">
+				<img src="<%=G_CON_IMG_BTN_ALLDATA_PDF%>" class="img_button" id="btnOutPDFAll" alt="全店舗PDF出力"
+				onclick="asjOutPDFAllOnClick();" />&nbsp;&nbsp;&nbsp;
+            </td>
+            <td style="<%=xDispPDF%>">
+                <img src="<%=G_CON_IMG_BTN_SELECTDATA_PDF%>" class="img_button" id="btnOutPDF" alt="選択店舗PDF出力"
+				onclick="asjOutPDFOnClick();" />
+            </td>
+            <td style="<%=xDispPDFTenpo%>">
+                <img src="<%=G_CON_IMG_BTN_DATA_PDF%>" class="img_button" id="btnOutPDFTenpo" alt="店舗PDF出力"
+				onclick="asjOutPDFOnClick();" />
 			</td>
 		</tr>
 	</table>
