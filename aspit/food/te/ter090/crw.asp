@@ -10,6 +10,7 @@
 '*  　　　　　　    : Rev 14.11.25 HTTP500エラー対応(include見直し) by 江崎
 '*  　　　　　　    : Rev 15.8.21 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*                  : Rev 18.2.9  No.18_004 ASPITサーバー移行に伴うプログラム改修(s-826) SQLNCLI使用停止 by tamura
+'*                  : Rev 23.3.20 V2A9-419 iOS16-Android12対応(s-1161) by  by 鷺山
 '************************************************************************
 %>
 Response.Charset = "Shift_JIS"
@@ -874,7 +875,7 @@ Dim xDispPDFTenpo'PDF(店舗ログイン用)ﾎﾞﾀﾝ表示切替
 	
 	'いずれかのボタンが表示されている場合はボタン領域を表示
 	if apblnBackBtn = "visible" or apblnNextBtn = "visible" then
-		apblnBtnTable = "display:table-cell;"
+		apblnBtnTable = "display:block;"
 	end if
 	
 	'セレクトボックスタイトルを設定
