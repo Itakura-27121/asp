@@ -7,6 +7,7 @@
 '*  更新履歴　　　: Rev 12.4.3   新勤怠管理3次フェーズ対応 by 池松
 '*                : Rev 18.8.21  売上カレンダーと売上比較分析の対象曜日に祝日項目の追加 by 川村
 '*                : Rev 21.4.12  No.209 売上管理　FL管理表の機能追加（s-1086） by 松尾
+'*                : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 %>
 
@@ -528,8 +529,8 @@ function csjEstimateDateChk()
 		xStartDate.setMonth(xStartDate.getMonth() + 6);
 		xStartDate.setDate(xStartDate.getDate() - 1);
 		if ((xStartDate < xEndDate) == true){
-			frmKensaku.selFromYear.focus();
-			alert("予測期間は6カ月以内を設定してください。");
+		    alert("予測期間は6カ月以内を設定してください。");
+		    frmKensaku.selFromYear.focus();
 			return false;
 		}
 	}

@@ -10,6 +10,7 @@ Sub asCreateHtml_Tablet()
 '*  備考        : 
 '*  更新履歴    :  Rev 13.11.13 新規作成 by安田
 '*              :  Rev 15.5.19  No.15_014 全部門発注タブレット対応
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 
 	Dim xIdx
@@ -105,7 +106,7 @@ Call asCreateHtml_Common_Message_Tablet
             <%End If%>
 
 		</td>
-		<td class="cell_header">
+		<td class="cell_header"style="white-space: nowrap;">
 			科目指定
 		</td>
 		<td class="cell_field">
@@ -120,10 +121,10 @@ Call asCreateHtml_Common_Message_Tablet
 		</td>
 	</tr>
 	<tr>
-		<td class="cell_header">
+		<td class="cell_header"style="white-space: nowrap;">
 			発注想定日
 		</td>
-		<td class="cell_field">
+		<td class="cell_field"style="white-space: nowrap;">
 			<!-- 年 -->
 			<select size="1" id="idFromYear" name="selFromYear" width="20px" onchange="afGetYoubi();">
 			<%

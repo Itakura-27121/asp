@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 15.8.27  No.15_050 エラー検知、操作ログ取得 コードチェックツール反映 by 吉村
 '*              : Rev 16.9.8   No.16_028 スマホ一発発注　他 レスポンス改善対応等 by 吉村
 '*              : Rev 21.12.1  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No20 by 吉村
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 
 Sub asCreateHtml_Meisai_Search()
@@ -413,7 +414,7 @@ For xMeisaiIndex = 0 To Ubound(aparrMeisaiData,2)
 			<tr>
 				<td class="pattern">			
 					<table width="100%" class="tbl_radius DateTbl" align="center" border="1" bordercolor="dimgray" cellspacing="0" cellpadding="0">
-					<tr class="DateTitle" style="color:white;" align="center" valign="middle">
+					<tr class="DateTitle" style="color:white; white-space:nowrap;" align="center" valign="middle" >
 						<td width='<%=xSentakuWidth%>'>選択</td>
 						<td width='<%=xHaisoPatternWidth%>'>配送パターン名</td>
 						<td width='<%=xShimeJikanWidth%>'>締時間</td>

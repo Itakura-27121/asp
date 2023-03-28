@@ -13,6 +13,7 @@ Sub asCreateHtml_Meisai()
 '*              : Rev 16.9.8   No.16_028 スマホ一発発注　他 変数の整理・処理の整理と仕入先グループマスタ遷移対応、仕入先グループセレクト追加対応、部門選択対応 by 吉村
 '*              : Rev 18.5.21 No.18_027 【ウオクニ】小分け可否設定、発注入力画面のPHP対応(s-845、s-857) by 鈴木
 '*              : Rev 21.12.1  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No20 by 吉村
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 Dim X_CON_MIN_YEAR
 Dim X_CON_MAX_YEAR
@@ -205,13 +206,13 @@ Dim xIdx
 								</tr>
 								<tr>
 									<td align="center" colspan="2">
-									<table align="center" class="tbl_radius tbl_border" width="100%" cellpadding="0" cellspacing="0">
+									<table align="center" class="tbl_radius tbl_border" width="100%" cellpadding="0" cellspacing="0" style="white-space:nowrap;">
 									<tr>
 									    <td class="cell_header" width="90px">
 									        表示件数
 									    </td>
 									    <td class="cell_field" width="34%">
-									        <select style="width:50%;" id="selMeisai_MaxCount">
+									        <select style="width:60%;" id="selMeisai_MaxCount">
 									        <% For xIdx = 0 To UBound(aparrMaxCount) %>
 										        <option value="<% = aparrMaxCount(xIdx) %>" <% = cfCompareToSelected(cfRequestToCLng("selMeisai_MaxCount",10), aparrMaxCount(xIdx)) %>><% = aparrMaxCount(xIdx) %></option>
 									        <% Next %>

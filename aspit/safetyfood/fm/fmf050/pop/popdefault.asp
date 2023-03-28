@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!--Revision 22.1.13 -->
+<!--Revision 23.3.27 -->
 <%
 '************************************************************************
 '*  ファイル名  : popdefault.asp
@@ -12,6 +12,7 @@
 '*              : 2010/09/09 Ver 10.9.9 新規メール区分設定条件変更 by 樋野
 '*              : Rev 20.11.16 No.165 食の安心情報サービスへのアレルゲン一覧表の機能追加（s-1037） by 鈴木
 '*              : Rev 22.1.13  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 23.3.27  V2A9-564 【保守対応】商品情報登録依頼の食材抽出条件が正しくない不具合 by 松尾
 '************************************************************************
 %>
 <%
@@ -54,7 +55,6 @@ Sub Main()
     Dim xMeisaiUrl
     xMeisaiUrl = "popmeisai.asp"
     xMeisaiUrl = xMeisaiUrl & "?ShokuzaiCDFr="         & request("ShokuzaiCDFr")
-    xMeisaiUrl = xMeisaiUrl & "&ShokuzaiName="         & request("ShokuzaiName")
     xMeisaiUrl = xMeisaiUrl & "&ShokuzaiName="         & request("ShokuzaiName")
     xMeisaiUrl = xMeisaiUrl & "&ShokuzaiCDTo="         & request("ShokuzaiCDTo")
     xMeisaiUrl = xMeisaiUrl & "&selSiire="             & request("selSiire")

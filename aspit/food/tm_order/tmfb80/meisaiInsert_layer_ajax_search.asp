@@ -1608,8 +1608,15 @@ Function afGetKihonChikuCD()
     xSql = xSql & "             M_発注締時間配送 WITH (NOLOCK) "
     xSql = xSql & "         WHERE "
     xSql = xSql & "             地区CD = 0 "
+    xSql = xSql & "             AND 店舗CD <> 0 "
     xSql = xSql & "             AND 発注曜日 = ? "
+    xSql = xSql & "             AND 企業CD = ? "
+    xSql = xSql & "             AND 配送部門CD = ? "
+    xSql = xSql & "             AND 配送ﾊﾟﾀｰﾝCD = ? "
     Call xParameterList.AddNumeric(xYoubiNumber, 8, 0)          '発注曜日
+    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)		'企業CD:Numeric(8, 0)
+    Call xParameterList.AddNumeric(apIntHaisoBumonCD_Layer, 4, 0)	'配送部門CD:Numeric(4, 0)
+    Call xParameterList.AddNumeric(apIntHaisoPatternCD_Layer, 4, 0)	'配送ﾊﾟﾀｰﾝCD:Numeric(4, 0)
     xSql = xSql & "     ) AS 締時間_店舗設定 "
     xSql = xSql & "         ON 締時間_店舗設定.企業CD = WM_配送ｶﾚﾝﾀﾞ.企業CD "
     xSql = xSql & "         AND 締時間_店舗設定.店舗CD = WM_配送ｶﾚﾝﾀﾞ.店舗CD "
@@ -1625,9 +1632,16 @@ Function afGetKihonChikuCD()
     xSql = xSql & "         FROM "
     xSql = xSql & "             M_発注締時間配送 WITH (NOLOCK) "
     xSql = xSql & "         WHERE "
-    xSql = xSql & "             店舗CD = 0 "
+    xSql = xSql & "             地区CD <> 0 "
+    xSql = xSql & "             AND 店舗CD = 0 "
     xSql = xSql & "             AND 発注曜日 = ? "
+    xSql = xSql & "             AND 企業CD = ? "
+    xSql = xSql & "             AND 配送部門CD = ? "
+    xSql = xSql & "             AND 配送ﾊﾟﾀｰﾝCD = ? "
     Call xParameterList.AddNumeric(xYoubiNumber, 8, 0)          '発注曜日
+    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)		'企業CD:Numeric(8, 0)
+    Call xParameterList.AddNumeric(apIntHaisoBumonCD_Layer, 4, 0)	'配送部門CD:Numeric(4, 0)
+    Call xParameterList.AddNumeric(apIntHaisoPatternCD_Layer, 4, 0)	'配送ﾊﾟﾀｰﾝCD:Numeric(4, 0)
     xSql = xSql & "     ) AS 締時間_地区設定 "
     xSql = xSql & "         ON 締時間_地区設定.企業CD = WM_配送ｶﾚﾝﾀﾞ.企業CD "
     xSql = xSql & "         AND 締時間_地区設定.地区CD = WM_配送ｶﾚﾝﾀﾞ.地区CD "
@@ -1642,10 +1656,16 @@ Function afGetKihonChikuCD()
     xSql = xSql & "         FROM "
     xSql = xSql & "             M_発注締時間配送 WITH (NOLOCK) "
     xSql = xSql & "         WHERE "
-    xSql = xSql & "             店舗CD = 0 "
-    xSql = xSql & "             AND 地区CD = 0 "
+    xSql = xSql & "             地区CD = 0 "
+    xSql = xSql & "             AND 店舗CD = 0 "
     xSql = xSql & "             AND 発注曜日 = ? "
+    xSql = xSql & "             AND 企業CD = ? "
+    xSql = xSql & "             AND 配送部門CD = ? "
+    xSql = xSql & "             AND 配送ﾊﾟﾀｰﾝCD = ? "
     Call xParameterList.AddNumeric(xYoubiNumber, 8, 0)          '発注曜日
+    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)		'企業CD:Numeric(8, 0)
+    Call xParameterList.AddNumeric(apIntHaisoBumonCD_Layer, 4, 0)	'配送部門CD:Numeric(4, 0)
+    Call xParameterList.AddNumeric(apIntHaisoPatternCD_Layer, 4, 0)	'配送ﾊﾟﾀｰﾝCD:Numeric(4, 0)
     xSql = xSql & "     ) AS 締時間_基本設定 "
     xSql = xSql & "         ON 締時間_基本設定.企業CD = WM_配送ｶﾚﾝﾀﾞ.企業CD "
     xSql = xSql & "         AND 締時間_基本設定.配送部門CD = WM_配送ｶﾚﾝﾀﾞ.配送部門CD "
@@ -1661,6 +1681,13 @@ Function afGetKihonChikuCD()
     xSql = xSql & "             M_配送部門用配送基本2014 WITH (NOLOCK) "
     xSql = xSql & "         WHERE "
     xSql = xSql & "             地区CD = 0 "
+    xSql = xSql & "             AND 店舗CD <> 0 "
+    xSql = xSql & "             AND 企業CD = ? "
+    xSql = xSql & "             AND 配送部門CD = ? "
+    xSql = xSql & "             AND 配送ﾊﾟﾀｰﾝCD = ? "
+    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)		'企業CD:Numeric(8, 0)
+    Call xParameterList.AddNumeric(apIntHaisoBumonCD_Layer, 4, 0)	'配送部門CD:Numeric(4, 0)
+    Call xParameterList.AddNumeric(apIntHaisoPatternCD_Layer, 4, 0)	'配送ﾊﾟﾀｰﾝCD:Numeric(4, 0)
     xSql = xSql & "     ) AS 納品日_店舗設定 "
     xSql = xSql & "         ON 納品日_店舗設定.企業CD = WM_配送ｶﾚﾝﾀﾞ.企業CD "
     xSql = xSql & "         AND 納品日_店舗設定.店舗CD = WM_配送ｶﾚﾝﾀﾞ.店舗CD "
@@ -1676,7 +1703,14 @@ Function afGetKihonChikuCD()
     xSql = xSql & "         FROM "
     xSql = xSql & "             M_配送部門用配送基本2014 WITH (NOLOCK) "
     xSql = xSql & "         WHERE "
-    xSql = xSql & "             店舗CD = 0 "
+    xSql = xSql & "             地区CD <> 0 "
+    xSql = xSql & "             AND 店舗CD = 0 "
+    xSql = xSql & "             AND 企業CD = ? "
+    xSql = xSql & "             AND 配送部門CD = ? "
+    xSql = xSql & "             AND 配送ﾊﾟﾀｰﾝCD = ? "
+    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)		'企業CD:Numeric(8, 0)
+    Call xParameterList.AddNumeric(apIntHaisoBumonCD_Layer, 4, 0)	'配送部門CD:Numeric(4, 0)
+    Call xParameterList.AddNumeric(apIntHaisoPatternCD_Layer, 4, 0)	'配送ﾊﾟﾀｰﾝCD:Numeric(4, 0)
     xSql = xSql & "     ) AS 納品日_地区設定 "
     xSql = xSql & "         ON 納品日_地区設定.企業CD = WM_配送ｶﾚﾝﾀﾞ.企業CD "
     xSql = xSql & "         AND 納品日_地区設定.地区CD = WM_配送ｶﾚﾝﾀﾞ.地区CD "
@@ -1691,8 +1725,14 @@ Function afGetKihonChikuCD()
     xSql = xSql & "         FROM "
     xSql = xSql & "             M_配送部門用配送基本2014 WITH (NOLOCK) "
     xSql = xSql & "         WHERE "
-    xSql = xSql & "             店舗CD = 0 "
-    xSql = xSql & "             AND 地区CD = 0 "
+    xSql = xSql & "             地区CD = 0 "
+    xSql = xSql & "             AND 店舗CD = 0 "
+    xSql = xSql & "             AND 企業CD = ? "
+    xSql = xSql & "             AND 配送部門CD = ? "
+    xSql = xSql & "             AND 配送ﾊﾟﾀｰﾝCD = ? "
+    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)		'企業CD:Numeric(8, 0)
+    Call xParameterList.AddNumeric(apIntHaisoBumonCD_Layer, 4, 0)	'配送部門CD:Numeric(4, 0)
+    Call xParameterList.AddNumeric(apIntHaisoPatternCD_Layer, 4, 0)	'配送ﾊﾟﾀｰﾝCD:Numeric(4, 0)
     xSql = xSql & "     ) AS 納品日_基本設定 "
     xSql = xSql & "         ON 納品日_基本設定.企業CD = WM_配送ｶﾚﾝﾀﾞ.企業CD "
     xSql = xSql & "         AND 納品日_基本設定.配送部門CD = WM_配送ｶﾚﾝﾀﾞ.配送部門CD "

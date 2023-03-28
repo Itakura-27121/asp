@@ -123,6 +123,10 @@ Const P_CON_PICKING_SETTEI_NONE         = 0     'ピッキング設定無し
 Const P_CON_PICKING_SETTEI_EXIST        = 1     'ピッキング設定有り
 Const P_CON_PICKING_DATA_NONE           = 2     '配送データ無し（チェックは行わない）
 
+'更新ボタン押下時チェック＆個別設定削除ボタン押下時チェック用のインデックス
+Const P_CON_CHECK_DATA_SUNDAY       = 0     '-- 日曜日
+Const P_CON_CHECK_DATA_SATURDAY     = 6     '-- 土曜日
+
 '【列INDEX】
 '-- 明細結果一覧データ
 Const P_CON_COL_KBN 			    = 0		    '-- 区分
