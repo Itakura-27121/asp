@@ -391,7 +391,8 @@ Call asCreateHtml_Common_Message
 				<label for="chkShukanHituyouHacchu">週間必要数量発注方式</label>
 			</td>
 		</tr>
-		<% If CInt(aparrHatyuControlList(P_CON_HACCHU_SHIEN_CALCULATE_KUBUN,P_CON_FIRST_DATA)) = 1 Then '発注支援計算区分=1:在庫数参照の場合のみ表示 %>
+		<% If aparrHatyuControlListCnt > 0 Then %>
+		<%  If CInt(aparrHatyuControlList(P_CON_HACCHU_SHIEN_CALCULATE_KUBUN,P_CON_FIRST_DATA)) = 1 Then '発注支援計算区分=1:在庫数参照の場合のみ表示 %>
 		<tr>
 			<td class="cell_header2">
 				<span class="spanDescriptionLink" onclick="cfShowDescription(this, 'HK_HacchuShienUriageShukkoMishoriKamiKubun')">
@@ -401,11 +402,7 @@ Call asCreateHtml_Common_Message
 			<td class="cell_field" style="padding: 3px;">
 				<%
 				Dim xintHacchuShienUriageShukkoMishoriKamiKubun
-				If aparrHatyuControlListCnt > 0 Then
 				    xintHacchuShienUriageShukkoMishoriKamiKubun = cfIIf(aparrHatyuControlList(P_CON_HACCHU_SHIEN_URIAGE_SHUKKO_MISHORI_KAMI_KUBUN,P_CON_FIRST_DATA), 1, 0)
-				Else
-				    xintHacchuShienUriageShukkoMishoriKamiKubun = 0
-				End If
 				%>
 				<input type="radio" value="0" name="intHacchuShienUriageShukkoMishoriKamiKubun" id="intHacchuShienUriageShukkoMishoriKamiKubun_0" 
 					<% = cfCompareToChecked(xintHacchuShienUriageShukkoMishoriKamiKubun, 0) %> <%= cfIIf(apstrComType = CON_ASPIT, "", " disabled") %>>
@@ -416,6 +413,7 @@ Call asCreateHtml_Common_Message
 				<label for="intHacchuShienUriageShukkoMishoriKamiKubun_1">加味する</label>
 			</td>
 		</tr>
+		<%  End If %>
 		<% End If %>
 		</table>
 		
