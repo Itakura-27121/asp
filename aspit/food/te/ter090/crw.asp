@@ -875,7 +875,7 @@ Dim xDispPDFTenpo'PDF(店舗ログイン用)ﾎﾞﾀﾝ表示切替
 	
 	'いずれかのボタンが表示されている場合はボタン領域を表示
 	if apblnBackBtn = "visible" or apblnNextBtn = "visible" then
-		apblnBtnTable = "display:block;"
+		apblnBtnTable = ""
 	end if
 	
 	'セレクトボックスタイトルを設定
@@ -890,24 +890,24 @@ Dim xDispPDFTenpo'PDF(店舗ログイン用)ﾎﾞﾀﾝ表示切替
 	'本部ﾛｸﾞｲﾝ時または、対象が2店舗以上の場合、「全店舗」ﾎﾞﾀﾝを表示
 	if CLng(apintTenpoKbn) = 1 then
 	    if apintTenpoCnt > 0 then
-		    xDispPDFAll = "table-cell;"
+		    xDispPDFAll = ""
 	    end if
 	end if
 
 	if (apintTenpoCnt >= 0) then
-		xDispPDF = "display:table-cell;"
+		xDispPDF = ""
 	end if
 	
 	'店舗ﾛｸﾞｲﾝ時はデータ出力ボタンのみ
 	if (apintTenpoKbn = 0) then
-		xDispPDFTenpo = "table-cell;"
+		xDispPDFTenpo = ""
 		xDispPDFAll = "display:none;"
 		xDispPDF = "display:none;"
 	end if
 	
 	
-	if xDispPDFAll = "display:table-cell;" or xDispPDF = "display:table-cell;" or xDispPDFTenpo = "display:table-cell;" then
-		xDispPDFTbl = "display:table-cell;"
+	if xDispPDFAll = "" or xDispPDF = "" or xDispPDFTenpo = "" then
+		xDispPDFTbl = ""
 	end if
 	
 %>
