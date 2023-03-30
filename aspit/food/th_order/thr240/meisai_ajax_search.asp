@@ -37,6 +37,7 @@ Response.Buffer = TRUE
 '*  機能概要    : 検索処理時のajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 13.8.27 新規作成 by森川
+'*              : Rev 23.3.28 V2A9-534 ピッキングリスト　検索実行時エラー対応(help-9176) by 末永
 '************************************************************************
 	'■変数宣言
 	Dim xstrSystemdate              'システム日付
@@ -205,6 +206,7 @@ Function afInsertWorkData()
 '*	戻り値		: True:成功、False:失敗
 '*	備考		:
 '*  更新履歴    : Rev 13.8.27 新規作成 by森川
+'*              : Rev 23.3.28 V2A9-534 ピッキングリスト　検索実行時エラー対応(help-9176) by 末永
 '************************************************************************
     Dim xObjSelectItem
     Dim xSql
@@ -231,7 +233,7 @@ Function afInsertWorkData()
 	xSql = xSql & "店舗CD,店舗名称, "
 	xSql = xSql & "部門CD,部門名称, "
 	xSql = xSql & "科目CD,科目名称, "
-	xSql = xSql & "納品日,管理番号,受注日, "
+	xSql = xSql & "納品日,管理番号, "
 	xSql = xSql & "棚番CD,棚番名称, "
 	xSql = xSql & "食材CD,食材名称, "
 	xSql = xSql & "規格,入数,数量, "
@@ -255,7 +257,6 @@ Function afInsertWorkData()
 	Else                                            '出力ﾊﾟﾀｰﾝが食材別の場合
 	    xSql = xSql & "0 AS 管理番号,"
 	End If
-	xSql = xSql & "'' 受注日, "
 	xSql = xSql & "F_企業店舗食材.棚番CD,M_棚番.棚番名称, "
 
 	xSql = xSql & "F_企業店舗食材.企業食材CD,F_企業店舗食材.企業食材名称, "
@@ -428,7 +429,7 @@ Function afInsertWorkData()
 	xSql = xSql & "G_入荷予定F.店舗CD 振替先店舗CD,M_店舗.店舗名称 振替先店舗名称, "
 	xSql = xSql & "G_入荷予定F.部門CD 振替先部門CD,M_部門.部門名称 振替先部門名称, "
 	xSql = xSql & "G_入荷予定F.科目CD,M_科目.科目名称, "
-	xSql = xSql & "G_入荷予定F.納品日,0 AS 管理番号,G_入荷予定F.受注日, "
+	xSql = xSql & "G_入荷予定F.納品日,0 AS 管理番号, "
 	xSql = xSql & "F_企業店舗食材.棚番CD,M_棚番.棚番名称, "
 
 	xSql = xSql & "F_企業店舗食材.企業食材CD,F_企業店舗食材.企業食材名称, "
@@ -555,7 +556,7 @@ Function afInsertWorkData()
 	xSql = xSql & "G_入荷予定F.店舗CD,M_店舗.店舗名称, "
 	xSql = xSql & "G_入荷予定F.部門CD,M_部門.部門名称, "
 	xSql = xSql & "G_入荷予定F.科目CD,M_科目.科目名称, "
-	xSql = xSql & "G_入荷予定F.納品日,G_入荷予定F.受注日, "
+	xSql = xSql & "G_入荷予定F.納品日, "
 	xSql = xSql & "F_企業店舗食材.棚番CD,M_棚番.棚番名称, "
 	xSql = xSql & "F_企業店舗食材.企業食材CD,F_企業店舗食材.企業食材名称, "
 	xSql = xSql & "F_企業店舗食材.規格, "
