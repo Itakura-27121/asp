@@ -1631,7 +1631,9 @@ Sub asCreateHtml_DescriptionContent()
                 科目
             </td>
             <td class="cell_field cell_left">
-                小口現金科目がリスト表示されます<br><br><br><br><br><br>
+                空<br>
+                小口現金科目（リスト表示）<br>
+                が選択可能<br><br><br><br>
             </td>
         </tr>
         <tr>

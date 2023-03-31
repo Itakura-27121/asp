@@ -10,7 +10,7 @@ Sub asCreateJavascriptHtml_MeisaiInsert_Layer()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 14.05.09 新規作成 by 内田
-'*  　　　　    : Rev 22.12.19  No.339 配送締時間設定へのアラート機能追加 by 村山
+'*  		    : Rev 22.12.19  No.339 配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -360,33 +360,42 @@ function asCheckExistOverShimeTime(){
 
     //締時間を取得
     $("#idSettingTable .SHIME_TIME").each(function(index, object){
-        if ($(object).text() === "" && $(object).hasClass("SHIMETIME_OVER") === true) {
-            xHaisoTenpoShimeTime.push("1");
+
+        if ($("input[name='rdoSettei']:checked").val() === "0") {
+            //配送検索
+            if ($(object).text() === "" && $(object).hasClass("SHIMETIME_OVER") === true && afCheckSelectedShimeTime(object)) {
+                xHaisoTenpoShimeTime.push("1");
+            } else {
+                xHaisoTenpoShimeTime.push($(object).text());
+            }       
         } else {
-            xHaisoTenpoShimeTime.push($(object).text());
-        }       
-        if (xStrShimejikanList.indexOf($(object).text()) > -1 && $(object).hasClass("SHIME_TOUJITSU") === true) {
-            xShimeTenpoShimeTime.push("2");
-        } else {
-            xHaisoTenpoShimeTime.push($(object).text());
+            //締時間検索
+            if (xStrShimejikanList.indexOf($(object).text()) > -1 && $(object).hasClass("SHIME_TOUJITSU") === true && afCheckSelectedShimeTime(object)) {
+                xShimeTenpoShimeTime.push("2");
+            } else {
+                xShimeTenpoShimeTime.push($(object).text());
+            }
         }
     });
 
-    //アラート表示判断(配送設定)
-    xHaisoTenpoShimeTime.forEach(function(value, index) {
-        if ((xStrShimejikanList.indexOf(value) > -1 && xTenpoJuchubi[index] === xNohinbi) || (value === "1" && xTenpoJuchubi[index] === xNohinbi)) {
-            xIsAlert = true;
-            xErrorIdx.push(index); //アラート該当店舗
-        }
-    });
+    if ($("input[name='rdoSettei']:checked").val() === "0") {
+        //アラート表示判断(配送設定)
+        xHaisoTenpoShimeTime.forEach(function(value, index) {
+            if ((xStrShimejikanList.indexOf(value) > -1 && xTenpoJuchubi[index] === xNohinbi) || (value === "1" && xTenpoJuchubi[index] === xNohinbi)) {
+                xIsAlert = true;
+                xErrorIdx.push(index); //アラート該当店舗
+            }
+        });
+    } else {
+        //アラート表示判断(締時間設定)
+        xShimeTenpoShimeTime.forEach(function(value, index) {
+            if (value === "2") {
+                xIsAlert = true;
+                xErrorIdx.push(index); //アラート該当店舗
+            }
+        });
+    }
 
-    //アラート表示判断(締時間設定)
-    xShimeTenpoShimeTime.forEach(function(value, index) {
-        if (value === "2") {
-            xIsAlert = true;
-            xErrorIdx.push(index); //アラート該当店舗
-        }
-    });
 
     if (xIsAlert === true) {
         //アラート用文章作成
@@ -410,6 +419,22 @@ function asCheckExistOverShimeTime(){
     }
     return xStrAlert;
 
+}
+
+<%
+'************************************************************************
+'*	JS関数名    : afCheckSelectedShimeTime
+'*	機能概要    : 明細上で締時間が選択済みのものであるかをチェックする
+'*	引数        : vObject : 明細上で締時間の列のオブジェクト
+'*	備考        : いずれかのクラスが付与されている状態であれば締時間が選択済みとなっている
+'*  更新履歴    : Rev 22.12.19 新規作成 by 村山
+'************************************************************************
+%>
+function afCheckSelectedShimeTime(vObject) {
+    if ($(vObject).hasClass("cell_field_zen_chiku") || $(vObject).hasClass("cell_field_chiku") || $(vObject).hasClass("cell_field_Light_Yellow")) {
+        return true;
+    }
+    return false;
 }
 
 
@@ -898,7 +923,7 @@ function asKyujituSetteiCheck(){
 '*  引数        : 無し
 '*  備考        : 無し
 '*  更新履歴    : Rev 14.05.09 新規作成 by 内田
-'*  　　　　    : Rev 22.12.19  No.339 配送締時間設定へのアラート機能追加 by 村山
+'*  		    : Rev 22.12.19  No.339 配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
 %>
 function afKensakuUpdate() {
