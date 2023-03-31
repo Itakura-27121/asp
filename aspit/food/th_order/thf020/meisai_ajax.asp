@@ -58,6 +58,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 22.2.18  No.318 レスポンス改善対応（s-1144） by 西野
 '*              : Rev 22.4.7   No.321 発注支援機能の強化（s-1149） by 川上
 '*              : Rev 23.3.3   V2A9-447 発注支援システムにおける発注入力自動更新機能（s-1204） by 吉村
+'*              : Rev 23.3.31  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 	'■変数宣言
 	Dim apProcessingResult	                                    '処理結果(P_CON_AJAX_RESULT_～～が格納される)
@@ -4298,6 +4299,7 @@ If apblnAllBumon_Tab Then%>
 <%End If%>
 <!--明細-->
     <tbody id='idMeisaitbody'>
+        <%xClassRowColor = "cell_field_odd"%>
         <%For xIdx_Y = 0 To UBound(aparrMeisaiData,2)%>
             <tr>
             <%
