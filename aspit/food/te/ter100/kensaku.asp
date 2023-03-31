@@ -307,7 +307,7 @@ Dim xColWidth_B
 					”N
 				
 					<!--ŒŽ-->
-					<select size="1" id="idFromMonth" name="selFromMonth" style="HEIGHT: 20px; WIDTH: 50px" onchange="afGetYoubi_F();">
+					<select size="1" id="idFromMonth" name="selFromMonth" style="HEIGHT: 20px; WIDTH: 45px" onchange="afGetYoubi_F();">
 					<%
 					for xIdx = 1 to  12
 						if xIdx = aplngDefaultMonth then%>
@@ -321,7 +321,7 @@ Dim xColWidth_B
 					ŒŽ
 				
 					<!--“ú-->
-					<select size="1" id="idFromDay" name="selFromDay" style="HEIGHT: 20px; WIDTH: 50px" onchange="afGetYoubi_F();">
+					<select size="1" id="idFromDay" name="selFromDay" style="HEIGHT: 20px; WIDTH: 45px" onchange="afGetYoubi_F();">
 					<%
 					for xIdx = 1 to 31
 						if xIdx = aplngDefaultDay then%>
@@ -368,7 +368,7 @@ Dim xColWidth_B
 					”N				
 				
 					<!--ŒŽ-->
-					<select size="1" id="idToMonth" name="selToMonth" style="HEIGHT: 20px; WIDTH: 50px" onchange="afGetYoubi_T();">
+					<select size="1" id="idToMonth" name="selToMonth" style="HEIGHT: 20px; WIDTH: 45px" onchange="afGetYoubi_T();">
 					<%
 		
 					for xIdx = 1 to  12
@@ -382,7 +382,7 @@ Dim xColWidth_B
 					</select>
 					ŒŽ
 					<!--“ú-->
-					<select size="1" id="idToDay" name="selToDay" style="HEIGHT: 20px; WIDTH: 50px" onchange="afGetYoubi_T();">
+					<select size="1" id="idToDay" name="selToDay" style="HEIGHT: 20px; WIDTH: 45px" onchange="afGetYoubi_T();">
 					<%
 					for xIdx = 1 to 31
 						if xIdx = aplngDefToDay then%>
