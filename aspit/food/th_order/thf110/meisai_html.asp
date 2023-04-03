@@ -14,6 +14,7 @@ Sub asCreateHtml_Meisai()
 '*              : Rev 16.9.7   No.16_028 スマホ一発発注　他（Tab部門、発注ﾚｽﾎﾟﾝｽ)by 力久
 '*              : Rev 16.11.9  発注分類の連動設定を修正 by 吉村
 '*              : Rev 16.11.25 発注分類セレクトの初期値指定処理を修正 by 吉村
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 	Dim xIdx
     Dim xColSpan
@@ -159,7 +160,7 @@ Sub asCreateHtml_Meisai()
 		                <td class="cell_header" <%cwStr(xWidth1)%>>
 			                発注想定日
 		                </td>
-		                <td class="cell_field" <%cwStr(xWidth2)%>>
+		                <td class="cell_field" style="white-space:nowrap;" <%cwStr(xWidth2)%>>
                             <%=apHatchuSoteibiForDisplay %>
 		                </td>
                         <%If cfGetDeviceTypeWithoutOS() = G_CON_DEVICE_SMARTPHONE Then%>
@@ -243,10 +244,10 @@ Sub asCreateHtml_Meisai()
 	                    <tr class="HideSearchCondition">
                     <%End If%>
                         <!--表示件数-->
-		                <td class="cell_header">
+		                <td class="cell_header" style="white-space:nowrap;">
 			                表示件数/条件
 		                </td>
-		                <td class="cell_field">
+		                <td class="cell_field" style="white-space:nowrap;">
 			                <select id="idHyojiKensu" class="selNum3">
 			                <% For xIdx = 0 To UBound(aparrMaxCount)
                                 If aparrMaxCount(xIdx) = P_CON_MAX_COUNT_DEFAULT Then%>
@@ -255,7 +256,7 @@ Sub asCreateHtml_Meisai()
 				                <option value="<% = aparrMaxCount(xIdx) %>"><% = aparrMaxCount(xIdx) %></option>
                               <%End If
 			                   Next %>
-			                </select> 件
+			                </select> 件<br>
                             <input type="radio" name="rdoHyojiJoken" value="<%=P_CON_HYOJIJOKEN_SHUKAN%>" id="rdoHyojiJoken_" checked/>
                             <label for="rdoHyojiJoken_<%=P_CON_HYOJIJOKEN_SHUKAN%>">週間入力</label>
                             <input type="radio" name="rdoHyojiJoken" value="<%=P_CON_HYOJIJOKEN_KAKUTEI%>" id="rdoHyojiJoken_"/>
@@ -359,7 +360,7 @@ Sub asCreateHtml_Meisai()
                 <%Else %>
 	                <tr class="HideSearchCondition">
                 <%End If %>
-		            <td class="cell_header">
+		            <td class="cell_header"style="white-space:nowrap;">
 			            配送パターン
 		            </td>
 		            <td <%=xColSpan%> class="cell_field" style="padding: 3px;">
@@ -449,7 +450,7 @@ Sub asCreateHtml_Meisai()
                         <%If cfGetDeviceTypeWithoutOS() = G_CON_DEVICE_SMARTPHONE Then%>
                             <br />
                         <%End If%>
-                        <span style="vertical-align: top;">
+                        <span style="vertical-align: top; white-space:nowrap;">
 			            <input type="radio" value="0" name="rdoShokuzai" id="rdoShokuzai_0" checked>
 			            <label for="rdoShokuzai_0">値指定</label>
 			            <input type="radio" value="1" name="rdoShokuzai" id="rdoShokuzai_1">

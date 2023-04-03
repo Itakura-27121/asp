@@ -28,6 +28,7 @@
 '*              : Rev 18.8.31  No.18_039 レシピ展開DLL・各テーブルの項目に「サーバー名」を追加 by 松尾
 '*              : Rev 19.10.19 サーバ名変更 by 末永
 '*              : Rev 19.11.13 バージョン管理ファイル名を「config-default.asp」に変更・初期値を再変更・コメントを見直し by 吉村
+'*              : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '**************************************************************
 
 'DB 設定
@@ -37,6 +38,8 @@
     Const DB_CONNECTSTRING_MSSQL_FOR_ORDER = "User ID=sa;Password=sa;Database=aspit;Server=ASPITDBDEV2012"
     '(追加接続(国分機能用DB接続))
     Const DB_CONNECTSTRING_MSSQL_2ND       = "User ID=sa;Password=sa;Database=aspitdb;Server=ASPITDBEXT2012"
+    '(追加接続(請求用接続DB接続))
+    Const DB_CONNECTSTRING_MSSQL_SEIKYU    = "User ID=sa;Password=sa;Database=aspit_seikyu;Server=ASPITDBEXT2012"
     'リンクサーバ設定(国分機能用)
     Const LINK_SERVER_PREFIX_2ND = "[ASPITDBEXT2012].[aspitdb].[dbo]."
 

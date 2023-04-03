@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 17.2.6 No.16_059 レシピPJ(調理工程表) 新規作成 by 森川
 '*              : Rev 22.1.7   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 
 
@@ -440,7 +441,7 @@ function afValidateInput(){
             $xObj = $("#arrMultiGyotai");
             if ($xObj.val() == null) {
                 alert("業態を選択してください。");
-                $xObj.focus();
+                csFocus($xObj);
                 return false;
             }
         <%End If%>
@@ -452,7 +453,7 @@ function afValidateInput(){
             $xObj = $("#arrMultiTenpo");
             if ($xObj.val() == null) {
                 alert("店舗を選択してください。");
-                $xObj.focus();
+                csFocus($xObj);
                 return false;
             }
         <%End If%>
@@ -462,7 +463,7 @@ function afValidateInput(){
         $xObj = $("#arrMultiDaiChuBunrui");
         if ($xObj.val() == null) {
             alert("食材大分類【中分類】を選択してください。");
-            $xObj.focus();
+            csFocus($xObj);
             return false;
         }
         break;
@@ -475,28 +476,28 @@ function afValidateInput(){
         $xObj = $("#strMenuGroup");
         if ($xObj.val() == null) {
             alert("メニューグループを選択してください。");
-            $xObj.focus();
+            csFocus($xObj);
             return false;
         }
         <%'■メニュー部門セレクト：必須チェック'%>
         $xObj = $("#strMenuBumon");
         if ($xObj.val() == null) {
             alert("メニュー部門を選択してください。");
-            $xObj.focus();
+            csFocus($xObj);
             return false;
         }
         <%'■メニュー分類１：必須チェック'%>
         $xObj = $("#strMenuBunrui1");
         if ($xObj.val() == null) {
             alert("メニュー分類１を選択してください。");
-            $xObj.focus();
+            csFocus($xObj);
             return false;
         }
         <%'■メニュー分類２：必須チェック'%>
         $xObj = $("#strMenuBunrui2");
         if ($xObj.val() == null) {
             alert("メニュー分類２を選択してください。");
-            $xObj.focus();
+            csFocus($xObj);
             return false;
         }
         <%'■メニューコード：食材コードチェック・半角文字数チェック(14)・大小比較チェック '%>

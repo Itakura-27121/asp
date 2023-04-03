@@ -16,6 +16,7 @@ Sub asCreateHtml_Kihon()
 '*              : Rev 16.05.12 No.16_007 ホンダ開発対応 by 佐藤
 '*              : Rev 18.2.22  No.17_082 未検品一覧、棚卸一覧表、棚卸記入表のタイムアウトエラー改善 (s-814) By 矢俣
 '*              : Rev 21.8.27  No.261 発注支援機能の強化（s-1122）By 川上
+'*              : Rev 23.3.2   V2A9-447 発注支援システムにおける発注入力自動更新機能（s-1204） by 吉村
 '************************************************************************
 	Dim xIdx
 	Dim xintHacchuULJidoRenkeiFlag         '自動連携フラグ
@@ -98,7 +99,7 @@ Call asCreateHtml_Common_Message
 	    <% If Trim(Session("ComType")) = CON_ASPIT Then %>
 			<table width="100%" class="tbl_radius tbl_shadow tbl_border">
 			<colgroup>
-				<col width="200px">
+				<col width="210px">
 				<col width="*">
 			</colgroup>
 			<tr>
@@ -140,7 +141,7 @@ Call asCreateHtml_Common_Message
 
 		<table width="100%" class="tbl_radius tbl_shadow tbl_border">
 		<colgroup>
-			<col width="200px">
+			<col width="210px">
 			<col width="*">
 		</colgroup>
 		<tr>
@@ -259,7 +260,7 @@ Call asCreateHtml_Common_Message
 		
 		<table style="margin-top:10px;width:100%;" class="tbl_radius tbl_shadow tbl_border">
 		<colgroup>
-			<col width="200px">
+			<col width="210px">
 			<col width="*">
 		</colgroup>
 		<tr>
@@ -390,11 +391,35 @@ Call asCreateHtml_Common_Message
 				<label for="chkShukanHituyouHacchu">週間必要数量発注方式</label>
 			</td>
 		</tr>
+		<% If aparrHatyuControlListCnt > 0 Then %>
+		<%  If CInt(aparrHatyuControlList(P_CON_HACCHU_SHIEN_CALCULATE_KUBUN,P_CON_FIRST_DATA)) = 1 Then '発注支援計算区分=1:在庫数参照の場合のみ表示 %>
+		<tr>
+			<td class="cell_header2">
+				<span class="spanDescriptionLink" onclick="cfShowDescription(this, 'HK_HacchuShienUriageShukkoMishoriKamiKubun')">
+					発注支援売上出庫未処理加味区分
+				</span>
+			</td>
+			<td class="cell_field" style="padding: 3px;">
+				<%
+				Dim xintHacchuShienUriageShukkoMishoriKamiKubun
+				    xintHacchuShienUriageShukkoMishoriKamiKubun = cfIIf(aparrHatyuControlList(P_CON_HACCHU_SHIEN_URIAGE_SHUKKO_MISHORI_KAMI_KUBUN,P_CON_FIRST_DATA), 1, 0)
+				%>
+				<input type="radio" value="0" name="intHacchuShienUriageShukkoMishoriKamiKubun" id="intHacchuShienUriageShukkoMishoriKamiKubun_0" 
+					<% = cfCompareToChecked(xintHacchuShienUriageShukkoMishoriKamiKubun, 0) %> <%= cfIIf(apstrComType = CON_ASPIT, "", " disabled") %>>
+				<label for="intHacchuShienUriageShukkoMishoriKamiKubun_0">加味しない</label>
+				&nbsp;
+				<input type="radio" value="1" name="intHacchuShienUriageShukkoMishoriKamiKubun" id="intHacchuShienUriageShukkoMishoriKamiKubun_1" 
+					<% = cfCompareToChecked(xintHacchuShienUriageShukkoMishoriKamiKubun, 1) %> <%= cfIIf(apstrComType = CON_ASPIT, "", " disabled") %>>
+				<label for="intHacchuShienUriageShukkoMishoriKamiKubun_1">加味する</label>
+			</td>
+		</tr>
+		<%  End If %>
+		<% End If %>
 		</table>
 		
 		<table style="margin-top:15px;width:100%;" class="tbl_radius tbl_shadow tbl_border">
 		<colgroup>
-			<col width="200px">
+			<col width="210px">
 			<col width="*">
 		</colgroup>
 		<tr>
@@ -543,7 +568,7 @@ Call asCreateHtml_Common_Message
 
 		<table style="margin-top:15px;width:100%;" class="tbl_radius tbl_shadow tbl_border">
 		<colgroup>
-			<col width="200px">
+			<col width="210px">
 			<col width="*">
 		</colgroup>
 		<tr>
@@ -574,7 +599,7 @@ Call asCreateHtml_Common_Message
 
 		<table style="margin-top:15px;width:100%;" class="tbl_radius tbl_shadow tbl_border">
 		<colgroup>
-		 <col width="200px">
+		 <col width="210px">
 		 <col width="*">
 		</colgroup>
 		<tr>
@@ -657,7 +682,7 @@ Call asCreateHtml_Common_Message
         <%If apstrComType = CON_ASPIT Then%>
 		    <table style="margin-top:15px;width:100%;" class="tbl_radius tbl_shadow tbl_border">
 		    <colgroup>
-			    <col width="200px">
+			    <col width="210px">
 			    <col width="*">
 		    </colgroup>
 		    <tr>

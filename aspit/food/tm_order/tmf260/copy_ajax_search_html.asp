@@ -3,6 +3,14 @@
 <%
 Response.Charset = "Shift_JIS"
 
+'************************************************************************
+'*  ファイル名  : copy_ajax_search_html.asp
+'*  機能概要    : 検索画面の処理
+'*  備考        : 
+'*  更新履歴    : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
+'************************************************************************
+<%
+
 Sub asCreateHtml_Copy_Search()
 '************************************************************************
 '*  関数名      : Sub asCreateHtml_Copy_Search()
@@ -171,7 +179,7 @@ Dim xIdx
 <table cellpadding="0">
 <tr><td>
     <div>
-     <table class="tbl_radius tbl_shadow tbl_border" style="width:800;">
+     <table class="tbl_radius tbl_shadow tbl_border" style="width:800; white-space:nowrap;">
 	    <!-- ヘッダ部 -->
 	    <tr>
 		    <td class="common_search_cell_header cell_center" colspan="7" id="hukushaHead">複写先</td></tr>

@@ -1614,7 +1614,7 @@ End If
 			        
 			        <td class="cell_center  <%=xSetteiKubunClass%> ZEN_Q <%=xBackClass_Tenpo_over%>" id="idKensaku-<%=xSettingID%>-7" name="idKensaku-<%=xSettingID%>-7" value="<%=xUpdateFlag_NON_ZEN_TENPO%>"><%=xstrK_Tenpo%></td>
 			        <td class="cell_center  <%=xSetteiKubunClass%> ZEN_T <%=xBackClass_Tenpo_over%>  tenpo_Juchubi " id="idKensaku-<%=xSettingID%>-8" name="idKensaku-<%=xSettingID%>-8" value="<%=xUpdateFlag_NON_ZEN_TENPO%>"><%=xstrJ_TenpoLabel%></td>
-			        <td class="cell_center  ZEN_S <%=xBackClass_Tenpo_over%>  tenpo_ShimeTime  <%If apvalTblData(18,xIdx) = 2 Then%>  shime_TouJitsu<%End If%>"
+			        <td class="cell_center  ZEN_S <%=xBackClass_Tenpo_over%>  tenpo_ShimeTime <%If apvalTblData(18,xIdx) = 1 Then%>  shimeTime_Over<%End If%> <%If apvalTblData(18,xIdx) = 2 Then%>  shime_TouJitsu<%End If%>"
                         id="idKensaku-<%=xSettingID%>-9"name="idKensaku-<%=xSettingID%>-9" value="<%=xUpdateFlag_NON_ZEN_TENPO%>"><%=xstrS_TenpoLabel%></td>
 			        
 			        <td class="<%=xSetteiKubunClass%> ZEN_Q <%=xBackClass_Kigyo_over%>" style="display:none;" id="idKensaku-<%=xSettingKigyoID%>-22" name="idKensaku-<%=xSettingKigyoID%>-22" value="<%=xUpdateFlag_Kigyo%>"><%=xstrK_Kigyo%></td>
@@ -1820,7 +1820,7 @@ End If
 			        </td>
 			        <td class="cell_center <%=xSetteiKubunClass%> ZEN_Q <%=xBackClass_Tenpo_over%>" id="idKensaku-<%=xSettingID%>-7" name="idKensaku-<%=xSettingID%>-7" value="<%=xUpdateFlag_Tenpo%>"><%=xstrK_Tenpo%></td>
 			        <td class="cell_center <%=xSetteiKubunClass%> ZEN_T  <%=xBackClass_Tenpo_over%>  tenpo_Juchubi " id="idKensaku-<%=xSettingID%>-8" name="idKensaku-<%=xSettingID%>-8" value="<%=xUpdateFlag_Tenpo%>"><%=xstrJ_TenpoLabel%></td>
-			        <td class="cell_center ZEN_S <%=xBackClass_Tenpo_over%>  tenpo_ShimeTime   <%If apvalTblData(18,xIdx) = 1 Then%>  shimeTime_Over<%End If%>"
+			        <td class="cell_center ZEN_S <%=xBackClass_Tenpo_over%>  tenpo_ShimeTime   <%If apvalTblData(18,xIdx) = 1 Then%>  shimeTime_Over<%End If%> <%If apvalTblData(18,xIdx) = 2 Then%>  shime_TouJitsu<%End If%>"
                         id="idKensaku-<%=xSettingID%>-9" name="idKensaku-<%=xSettingID%>-9" value="<%=xUpdateFlag_Tenpo%>"><%=xstrS_TenpoLabel%></td>
 			        
 			        <td class="<%=xSetteiKubunClass%> ZEN_Q <%=xBackClass_Kigyo_over%>" style="display:none;" id="idKensaku-<%=xSettingKigyoID%>-22" name="idKensaku-<%=xSettingKigyoID%>-22" value="<%=xUpdateFlag_Kigyo%>"><%=xstrK_Kigyo%></td>
@@ -1987,16 +1987,15 @@ if apintSetteiKubun = 1 then
     xSql = xSql & " “X•Ü”z‘—.”­’“ú AS ó’“ú_“X•Ü, "
     xSql = xSql & " “X•Ü’÷ŠÔ.”­’’÷ŠÔ AS ’÷ŠÔ_“X•Ü, "
 
-    '(22.12.19 add)
     xSql = xSql & "  CASE "
-    xSql = xSql & "     WHEN “X•Üİ’è_’÷ŠÔ.”­’’÷ŠÔ IS NOT NULL "
+    xSql = xSql & "     WHEN “X•Üİ’è_’÷ŠÔ.Šé‹ÆCD IS NOT NULL "
     xSql = xSql & "         THEN CASE "
     xSql = xSql & "         WHEN “X•Üİ’è_’÷ŠÔ.”­’’÷ŠÔ BETWEEN '00:00' AND '04:00' "
     xSql = xSql & "             THEN 1 "
     xSql = xSql & "         ELSE 0 "
     xSql = xSql & "         END "
     xSql = xSql & "     ELSE CASE "
-    xSql = xSql & "         WHEN ‰c‹ÆŠİ’è_’÷ŠÔ.”­’’÷ŠÔ IS NOT NULL "
+    xSql = xSql & "         WHEN ‰c‹ÆŠİ’è_’÷ŠÔ.Šé‹ÆCD IS NOT NULL "
     xSql = xSql & "             THEN CASE "
     xSql = xSql & "             WHEN ‰c‹ÆŠİ’è_’÷ŠÔ.”­’’÷ŠÔ BETWEEN '00:00' AND '04:00' "
     xSql = xSql & "                 THEN 1 "
@@ -2267,7 +2266,11 @@ if apintSetteiKubun = 1 then
     xSql = xSql & "             [M_”­’’÷ŠÔ] WITH (NOLOCK) "
     xSql = xSql & "         WHERE "
     xSql = xSql & "             [‰c‹ÆŠCD] = 0 "
-    xSql = xSql & "             AND [”z‘—ÊßÀ°İCD] = 0 "
+    xSql = xSql & "             AND [“X•ÜCD] <> 0 "
+    xSql = xSql & "             AND [d“üæCD] = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)
+    xSql = xSql & "             AND [”z‘—ÊßÀ°İCD] = ? "
+    Call xParameterList.AddNumeric(xReqHaisoCD, 8, 0)
     xSql = xSql & "             AND [”­’“ú] = '9999/99/99' "
     xSql = xSql & "             AND [“–“ú”[•i‹æ•ª] = 0 "
     xSql = xSql & "         GROUP BY "
@@ -2287,8 +2290,12 @@ if apintSetteiKubun = 1 then
     xSql = xSql & "         FROM "
     xSql = xSql & "             [M_”­’’÷ŠÔ] WITH (NOLOCK) "
     xSql = xSql & "         WHERE "
-    xSql = xSql & "             [“X•ÜCD] = 0 "
-    xSql = xSql & "             AND [”z‘—ÊßÀ°İCD] = 0 "
+    xSql = xSql & "             [‰c‹ÆŠCD] <> 0 "
+    xSql = xSql & "             AND [“X•ÜCD] = 0 "
+    xSql = xSql & "             AND [d“üæCD] = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)
+    xSql = xSql & "             AND [”z‘—ÊßÀ°İCD] = ? "
+    Call xParameterList.AddNumeric(xReqHaisoCD, 8, 0)
     xSql = xSql & "             AND [”­’“ú] = '9999/99/99' "
     xSql = xSql & "             AND [“–“ú”[•i‹æ•ª] = 0 "
     xSql = xSql & "         GROUP BY "
@@ -2309,7 +2316,10 @@ if apintSetteiKubun = 1 then
     xSql = xSql & "         WHERE "
     xSql = xSql & "             [‰c‹ÆŠCD] = 0 "
     xSql = xSql & "             AND [“X•ÜCD] = 0 "
-    xSql = xSql & "             AND [”z‘—ÊßÀ°İCD] = 0 "
+    xSql = xSql & "             AND [d“üæCD] = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)
+    xSql = xSql & "             AND [”z‘—ÊßÀ°İCD] = ? "
+    Call xParameterList.AddNumeric(xReqHaisoCD, 8, 0)
     xSql = xSql & "             AND [”­’“ú] = '9999/99/99' "
     xSql = xSql & "             AND [“–“ú”[•i‹æ•ª] = 0 "
     xSql = xSql & "         GROUP BY "
@@ -2530,14 +2540,14 @@ if apintSetteiKubun = 2 then
     xSql = xSql & " “X•Ü’÷ŠÔ.”­’’÷ŠÔ AS ’÷ŠÔ_“X•Ü "
 
     xSql = xSql & " , CASE "
-    xSql = xSql & "     WHEN “X•Üİ’è_”[•i“ú.”[•i“ú IS NOT NULL "
+    xSql = xSql & "     WHEN “X•Üİ’è_”[•i“ú.Šé‹ÆCD IS NOT NULL "
     xSql = xSql & "         THEN CASE "
     xSql = xSql & "         WHEN “X•Üİ’è_”[•i“ú.”[•i“ú = 0 "
     xSql = xSql & "             THEN 2 "
     xSql = xSql & "         ELSE 0 "
     xSql = xSql & "         END "
     xSql = xSql & "     ELSE CASE "
-    xSql = xSql & "         WHEN ‰c‹ÆŠİ’è_”[•i“ú.”[•i“ú IS NOT NULL "
+    xSql = xSql & "         WHEN ‰c‹ÆŠİ’è_”[•i“ú.Šé‹ÆCD IS NOT NULL "
     xSql = xSql & "             THEN CASE "
     xSql = xSql & "             WHEN ‰c‹ÆŠİ’è_”[•i“ú.”[•i“ú = 0 "
     xSql = xSql & "                 THEN 2 "
@@ -2701,7 +2711,11 @@ if apintSetteiKubun = 2 then
     xSql = xSql & "             [M_”z‘—Šî–{2014] WITH (NOLOCK) "
     xSql = xSql & "         WHERE "
     xSql = xSql & "             ‰c‹ÆŠCD = 0 "
-    xSql = xSql & "             AND ”z‘—ÊßÀ°İCD = 0 "
+    xSql = xSql & "             AND “X•ÜCD <> 0 "
+    xSql = xSql & "             AND d“üæCD = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)
+    xSql = xSql & "             AND ”z‘—ÊßÀ°İCD = ? "
+    Call xParameterList.AddNumeric(xReqHaisoCD, 8, 0)
     xSql = xSql & "     ) AS “X•Üİ’è_”[•i“ú "
     xSql = xSql & "         ON MKS.Šé‹ÆCD = “X•Üİ’è_”[•i“ú.Šé‹ÆCD "
     xSql = xSql & "         AND MKS.d“üæCD = “X•Üİ’è_”[•i“ú.d“üæCD "
@@ -2715,8 +2729,12 @@ if apintSetteiKubun = 2 then
     xSql = xSql & "         FROM "
     xSql = xSql & "             [M_”z‘—Šî–{2014] WITH (NOLOCK) "
     xSql = xSql & "         WHERE "
-    xSql = xSql & "             ”z‘—ÊßÀ°İCD = 0 "
+    xSql = xSql & "             ‰c‹ÆŠCD <> 0 "
     xSql = xSql & "             AND “X•ÜCD = 0 "
+    xSql = xSql & "             AND d“üæCD = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)
+    xSql = xSql & "             AND ”z‘—ÊßÀ°İCD = ? "
+    Call xParameterList.AddNumeric(xReqHaisoCD, 8, 0)
     xSql = xSql & "     ) AS ‰c‹ÆŠİ’è_”[•i“ú "
     xSql = xSql & "         ON MS.‰c‹ÆŠCD = ‰c‹ÆŠİ’è_”[•i“ú.‰c‹ÆŠCD "
     xSql = xSql & "         AND MKS.Šé‹ÆCD = ‰c‹ÆŠİ’è_”[•i“ú.Šé‹ÆCD "
@@ -2732,7 +2750,10 @@ if apintSetteiKubun = 2 then
     xSql = xSql & "         WHERE "
     xSql = xSql & "             ‰c‹ÆŠCD = 0 "
     xSql = xSql & "             AND “X•ÜCD = 0 "
-    xSql = xSql & "             AND ”z‘—ÊßÀ°İCD = 0 "
+    xSql = xSql & "             AND d“üæCD = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)
+    xSql = xSql & "             AND ”z‘—ÊßÀ°İCD = ? "
+    Call xParameterList.AddNumeric(xReqHaisoCD, 8, 0)
     xSql = xSql & "     ) AS Šé‹Æİ’è_”[•i“ú "
     xSql = xSql & "         ON MKS.Šé‹ÆCD = Šé‹Æİ’è_”[•i“ú.Šé‹ÆCD "
     xSql = xSql & "         AND MKS.d“üæCD = Šé‹Æİ’è_”[•i“ú.d“üæCD "

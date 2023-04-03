@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 17.7.31  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) 請求書・売掛元帳の機能改修 by 力久
 '*              : Rev 17.10.31 【保守対応】店舗小計表示選択時のみ部門小計表示選択可能に対応（help-1566） by 力久
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 
 
@@ -163,7 +164,7 @@ $(function(){
             //マルチセレクトの未選択チェック（企業）
             if ($("#lngKigyo").val() == null) {
                 alert("企業を一つ以上選択してください。");
-                $("#lngKigyo").focus();
+                csFocus($("#lngKigyo"));
                 break;
             }
                         
@@ -353,14 +354,14 @@ function afValidateInput(){
     $xObj = $("#lngKigyo");
     if ($("#lngKigyo").val() == null) {
         alert("企業を一つ以上選択してください。");
-        $xObj.focus();
+        csFocus($xObj);
         return false;
     }
 
     $xObj = $("#lngTenpo");
     if ($("#lngTenpo").val() == null) {
         alert("店舗を一つ以上選択してください。");
-        $xObj.focus();
+        csFocus($xObj);
         return false;
     }
 

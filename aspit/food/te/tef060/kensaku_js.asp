@@ -12,6 +12,7 @@
 '*  　　　　　  : Rev 15.1.16 勤怠シフト改修５次 by 内田
 '*  　　　　    : Rev 15.9.2 コードチェック対応 by 佐藤
 '*              : Rev 18.9.20  No.18_037 レスポンス改善(s-867) by 松尾み
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 %>
 
@@ -344,6 +345,7 @@ function asSetDisabled_KensakuJouken(){
         document.frmSearch.rdoCopyToDisplay[3].disabled = true;
 	    //表示順-disabled解除
         document.frmSearch.rdoSort[0].disabled = false;
+        document.frmSearch.rdoSort[1].disabled = false;
 
 	}else if (document.frmSearch.radKensakuJyouken[3].checked){
 	//メールを送信する
@@ -378,9 +380,10 @@ function asSetDisabled_KensakuJouken(){
         document.frmSearch.rdoCopyToDisplay[2].disabled = true;
         document.frmSearch.rdoCopyToDisplay[3].disabled = true;
 	    //表示順-部署順を選択してdisabled
-	    document.frmSearch.rdoSort[0].disabled = true;
+        document.frmSearch.rdoSort[0].disabled = true;
+        document.frmSearch.rdoSort[1].disabled = true;
         if(document.frmSearch.rdoSort[0].checked == true){
-            document.frmSearch.rdoSort[1].checked = true;
+            document.frmSearch.rdoSort[2].checked = true;
         }
 
     }else{
@@ -449,6 +452,7 @@ function asSetDisabled_KensakuJouken(){
         document.frmSearch.rdoNyuryoku[2].disabled = false;
 	    //表示順-disabled解除
         document.frmSearch.rdoSort[0].disabled = false;
+        document.frmSearch.rdoSort[1].disabled = false;
 	}
 }
 

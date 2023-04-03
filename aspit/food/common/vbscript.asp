@@ -1,4 +1,4 @@
-<!-- Rev 21.12.28 vbscript.asp -->
+<!-- Rev 23.2.15 vbscript.asp -->
 <%
 '************************************************************************
 '*  モジュール名    : vbScript汎用関数
@@ -67,6 +67,7 @@
 '*                  : Rev 20.10.27 No.33 【インテック様案件】メニュー刷新に伴うリダイレクト処理追加（s-982） by 鈴木
 '*                  : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '*                  : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'*                  : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '************************************************************************
 
 function cfSessionChk()
@@ -588,6 +589,7 @@ Function cfUpdateSessionValues(ByVal vobjConn)
 '*              : DB自動接続あり（ローカル変数を利用して接続）
 '*  更新履歴    : Rev 17.11.27 No.17_034 PHPログオン対応 by 吉村
 '*              : Rev 18.4.12  No.17_081 新サーバー移行作業 (s-823) [Z_ログオン情報].[Session_UserName]のデータ型をnvarchar(255)に修正対応 by 吉村
+'*              : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '************************************************************************
     Dim xobjConn
     Dim xblnRequireDisConnect
@@ -680,7 +682,7 @@ On Error Resume Next
     xobjCommand.Parameters.Append xobjParameter
     Set xobjParameter = xobjCommand.CreateParameter("Param16", 200, 1, 50, SESSION("Admin_ComName"))
     xobjCommand.Parameters.Append xobjParameter
-    Set xobjParameter = xobjCommand.CreateParameter("Param17", 200, 1, 4, SESSION("Admin_BrcCD"))
+    Set xobjParameter = xobjCommand.CreateParameter("Param17", 200, 1, 8, SESSION("Admin_BrcCD"))
     xobjCommand.Parameters.Append xobjParameter
     Set xobjParameter = xobjCommand.CreateParameter("Param18", 200, 1, 50, SESSION("Admin_BrcName"))
     xobjCommand.Parameters.Append xobjParameter
@@ -690,7 +692,7 @@ On Error Resume Next
     xobjCommand.Parameters.Append xobjParameter
     Set xobjParameter = xobjCommand.CreateParameter("Param23", 200, 1, 50, SESSION("WK_ComName"))
     xobjCommand.Parameters.Append xobjParameter
-    Set xobjParameter = xobjCommand.CreateParameter("Param24", 200, 1, 4, SESSION("WK_BrcCD"))
+    Set xobjParameter = xobjCommand.CreateParameter("Param24", 200, 1, 8, SESSION("WK_BrcCD"))
     xobjCommand.Parameters.Append xobjParameter
     Set xobjParameter = xobjCommand.CreateParameter("Param25", 200, 1, 50, SESSION("WK_BrcName"))
     xobjCommand.Parameters.Append xobjParameter

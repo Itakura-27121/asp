@@ -7,6 +7,7 @@
 '*  更新履歴　　　: Rev 11.7.20 新規作成 by 神田
 '*                : Rev 15.8.26 内税消費税の減算を削除  by 樋野
 '*                : Rev 22.6.3   V2A9-386 売上日報入力の入力欄移動でEnterキーが使えない件（help-7873） by 松尾
+'*                : Rev 23.1.20 V2A9-428 NECﾓﾊﾞｲﾙの時間別売上ｴﾗｰの対応（s-1193）by メーダーヴィ
 '************************************************************************
 %>
 
@@ -24,6 +25,7 @@ Dim xIdx
 Dim xIdx_2
 Dim xTime
 Dim xTbletc()
+Dim xMindata
 
 	afMeisaiMain = False
 
@@ -105,6 +107,7 @@ Dim xTbletc()
 	
 	'⑥見出し用に日報情報を取得(A_日別売上F)
 	If Not afGetNippouData() Then Exit Function
+    'If Not afCheck30MinData() Then Exit Function
 
 
 	'⑦入力制御要否を取得
@@ -221,6 +224,46 @@ Dim xData()
 End Function
 %>
 
+
+<%
+Function afCheck30MinData()
+'************************************************************************
+'*  関数名　　　: Function afCheck30MinData()
+'*  機能概要　　: A_日別時間売上Fの分データチェック
+'*  引数　　　　: 無し
+'*  戻り値　　　: True:成功 / False:失敗
+'*  備考　　　　: 
+'*  更新履歴　　: Rev 20.1.23 新規作成 by メーダーヴィ
+'************************************************************************
+Dim xSql
+Dim xCnt
+Dim xData()
+
+	afCheck30MinData = False
+
+	xSql = ""
+	xSql = xSql & "SELECT TOP 1 * FROM A_日別時間売上F"
+    xSql = xSql & "  WHERE 企業CD = " & aplngKigyoCd
+    xSql = xSql & "  AND 店舗CD = " & aplngSelTenpo
+	xSql = xSql & "  AND 売上日 = '" & apstrSelUriage & "'"
+	xSql = xSql & "  AND 分= 30"
+
+	Select Case cfMkArraySearchData(xSql, xCnt, xData, false)
+		Case SQL_NG
+		'ｴﾗｰ
+			Call csOutputLogTxt(err.number, "afCheck30MinData(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
+			apintErrCd = 99
+			Exit Function
+		Case SQL_DATA_NONE
+			Exit Function
+    End Select
+
+	afCheck30MinData = True
+
+End Function
+%>
+
+
 <%
 Function afGetUriageKihon
 '************************************************************************
@@ -234,19 +277,45 @@ Function afGetUriageKihon
 Dim xSql
 Dim xIdx
 Dim xCnt
+Dim xExists30MinData
 
 	afGetUriageKihon = False
-
+	
+	'30分毎の実績データ存在チェック
+	xExists30MinData = afCheck30MinData()
+	'エラーの場合は処理終了
+	If xExists30MinData = False And apintErrCd = 99 Then Exit Function
+	
 	xSql = ""
 	xSql = xSql & " SELECT"
 	xSql = xSql & "  M_売上基本.企業CD"
 	xSql = xSql & " ,M_売上基本.ABCﾗﾝｸ_A"
 	xSql = xSql & " ,M_売上基本.ABCﾗﾝｸ_B"
 	xSql = xSql & " ,IsNull(M_売上業態基本.出力時間区分,M_売上基本.出力時間区分)"
-	xSql = xSql & " ,IsNull(M_売上業態基本.分析時間単位,M_売上基本.分析時間単位)"
-	For xIdx = 0 To 47
-		xSql = xSql & " ,IsNull(M_売上業態基本.出力順" & xIdx & ",M_売上基本.出力順" & xIdx & ")"
-	Next
+	If xExists30MinData = True Then
+		'30分毎の実績データが存在する場合、分析単位は固定で時分単位
+		xSql = xSql & " ,1"
+		For xIdx = 0 To 47
+			xSql = xSql & " , CASE WHEN IsNull(M_売上業態基本.分析時間単位,M_売上基本.分析時間単位) = 1 "
+			'                      マスタ設定が時分単位であれば、そのままでＯＫ
+			xSql = xSql & "        THEN IsNull(M_売上業態基本.出力順" & xIdx & ",M_売上基本.出力順" & xIdx & ")"
+			'                      マスタ設定が時間単位であれば、出力順を時分単位の場合の設定に無理やり変換
+			If xIdx Mod 2 = 0 Then
+				'00分の場合、出力順×２－１
+				xSql = xSql & "        ELSE (IsNull(M_売上業態基本.出力順" & xIdx & ",M_売上基本.出力順" & xIdx & ") * 2) - 1"
+			Else
+				'30分の場合、一つ前の出力順×２
+				xSql = xSql & "        ELSE (IsNull(M_売上業態基本.出力順" & xIdx-1 & ",M_売上基本.出力順" & xIdx-1 & ") * 2)"
+			End If
+			xSql = xSql & "    END "
+		Next
+	Else
+		'上記以外の場合、マスタ設定を取得
+		xSql = xSql & " ,IsNull(M_売上業態基本.分析時間単位,M_売上基本.分析時間単位)"
+		For xIdx = 0 To 47
+			xSql = xSql & " ,IsNull(M_売上業態基本.出力順" & xIdx & ",M_売上基本.出力順" & xIdx & ")"
+		Next
+	End If
 	xSql = xSql & "   FROM M_売上基本"
 	xSql = xSql & "   LEFT JOIN ("
 	xSql = xSql & "              SELECT M_売上業態基本.* "
@@ -671,7 +740,7 @@ Next
 		<td nowrap class="cell_field cell_right">
 			<%If apblnIsInputable Then%>
 			<input type=text maxlength=7 class="txtNum7 txt_right" name="txtSkumi<%=xCount%>" value="<%= apstrTimeData(2,xIdx) %>"
-			       onchange="afSkumi();"
+			       onchange="afSkumi();" 
 			       onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xSeisanTabIndex) %>"></input>
 			<%Else%>
 			<input type="hidden" name="txtSkumi<%=xCount%>" value="<%= apstrTimeData(2,xIdx) %>">
@@ -682,7 +751,7 @@ Next
 		<td nowrap class="cell_field cell_right">
 			<%If apblnIsInputable Then%>
 			<input type=text maxlength=7 class="txtNum7 txt_right" name="txtSkyaku<%=xCount%>" value="<%= apstrTimeData(3,xIdx) %>"
-			       onchange="if (afSkyaku(<%=xCount%>)){afSkyakuTan();}"
+			       onchange="if (afSkyaku(<%=xCount%>)){afSkyakuTan();}" 
 			       onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xSeisanTabIndex) %>"></input>
 			<%Else%>
 			<input type="hidden" name="txtSkyaku<%=xCount%>" value="<%= apstrTimeData(3,xIdx) %>">
@@ -719,7 +788,7 @@ Next
 		<td nowrap class="cell_field cell_right">
 			<%If apblnIsInputable Then%>
 			<input type=text maxlength=7 class="txtNum7 txt_right" name="txtOkyaku<%=xCount%>" value="<%= apstrTimeData(7,xIdx) %>"
-			       onchange="if (afOkyaku(<%=xCount%>)){afOkyakuTan();}"
+			       onchange="if (afOkyaku(<%=xCount%>)){afOkyakuTan();}" 
 			       onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xOrderTabIndex) %>"></input>
 			<%Else%>
 			<input type="hidden" name="txtOkyaku<%=xCount%>" value="<%= apstrTimeData(7,xIdx) %>">
@@ -730,7 +799,7 @@ Next
 		<td nowrap class="cell_field cell_right">
 			<%If apblnIsInputable Then%>
 			<input type=text maxlength=11 class="txtNum11 txt_right" name="txtOkin<%=xCount%>" value="<%= apstrTimeData(8,xIdx) %>"
-			       onchange="if (afOkyaku(<%=xCount%>)){afOkyakuTan();}"
+			       onchange="if (afOkyaku(<%=xCount%>)){afOkyakuTan();}" 
 			       onKeyDown="if(event.keyCode==13){afEnterToTab(this)};" tabindex="<%= afIncrement(xOrderTabIndex) %>"></input>
 			<%Else%>
 			<input type="hidden" name="txtOkin<%=xCount%>" value="<%= apstrTimeData(8,xIdx) %>">

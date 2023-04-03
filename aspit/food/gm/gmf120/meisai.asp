@@ -31,6 +31,7 @@ Const NAME_MAXLENGTH = "50"
 '*                : Rev 17.6.6 【保守対応】受注データサーバーパスの初期値不具合修正 by 末永
 '*                : Rev 18.7.20 No.18_040  営業所マスタのデータサーバパス初期値変更(s-700) by 末永
 '*                : Rev 22.6.14　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
+'*                : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
 '************************************************************************
 Const CON_DEBUG="Debug"
     
@@ -1483,9 +1484,11 @@ on error resume next
 		end if
 		objRS.close
 
-       
-
-		
+        'PM_請求システム連携_請求階層2プロシージャ実行
+        If Not(afProcedureSeikyuKaiso2()) Then
+            call asDisplayMsg(99)
+            Exit sub
+	    End If
 		
 		'■MP_お知らせ
 		if agintAspitInfoChk = "on" then
@@ -1512,6 +1515,50 @@ on error resume next
 	
 	call cfCloseDatabase
 End sub
+%>
+
+<%
+function afProcedureSeikyuKaiso2()
+'************************************************************************
+'*  関数名      : function afProcedureSeikyuKaiso2()
+'*  機能概要    : プロシージャ実行して(aspitdbext2012.aspit_seikyu.dbo.M_請求階層2)データ更新
+'*  引数        : 無し
+'*  戻り値      : True : 成功  ,  False : 失敗
+'*  備考        :
+'*  更新履歴    : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
+'************************************************************************
+	Dim xSql
+	Dim apstrDetail
+	Dim apstrMessage
+
+    afProcedureSeikyuKaiso2 = false
+
+    On Error Resume Next
+
+    'プロシージャを実行
+    xSql = ""
+	xSql = xSql & "EXEC [dbo].[PM_請求システム連携_請求階層2] "
+	xSql = xSql & " @numUserKbn=2"
+	xSql = xSql & ",@numKaisou1Cd=" &aglngShiiresakiCd 
+    xSql = xSql & ",@numKaisou2Cd=" &aglngEigyosyoCd 
+    xSql = xSql & ",@numInsertFlg=1"
+
+    'クエリ実行
+	objConn.execute xSql
+
+    'DBエラー発生時処理
+	If err<>0 Then
+		apstrMessage = MSG_ERR001
+		apstrDetail = "afProcedureSeikyuKaiso2(meisai.asp):" & err.Description & "【SQL】" & xSql
+		Call csOutputLogTxt(err.number, apstrDetail, "Error", Session("PROCID"))
+        Call csInsErrLog(2, "請求システムマスタ連携_異常終了。[PM_請求システム連携_請求階層2]の再実行が必要です。【SQL】："& xSql)
+		apintErrCd = 99
+		Exit Function
+	End If
+
+    afProcedureSeikyuKaiso2 = true
+
+End function
 %>
 
 <%
@@ -2147,6 +2194,12 @@ on error resume next
 
 	objRS.Close
 	
+    'PM_請求システム連携_請求階層2プロシージャ実行
+    If Not(afProcedureSeikyuKaiso2()) Then
+        call asDisplayMsg(99)
+        Exit sub
+	End If
+
 	'■MP_お知らせ
 	if agintAspitInfoChk = "on" then
 		'--- aspitinfo(引数：変更ﾏｽﾀ,企業CD,企業名称,店舗CD,店舗名称,FAX番号,担当窓口,電話番号,ﾒｰﾙｱﾄﾞﾚｽ,請求情報判断ﾌﾗｸ)

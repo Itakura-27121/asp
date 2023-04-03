@@ -22,6 +22,8 @@
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
 '*              : Rev 18.8.31 No.18_039 レシピ原価更新時のレスポンス改善(s-871) by 松尾
 '*              : Rev 18.11.30 食材指定変更を業態側で更新後、店舗側で原価更新を実施しても更新されない不具合を修正 by 末永
+'*              : Rev 23.1.23  V2A9-490【保守対応】新メニュー部門選択時の不具合対応 help-8928 by 西野
+'*              : Rev 23.3.17  V2A9-557【保守対応】レシピマスタでエラーが表示される(help-9210) by 末永
 '************************************************************************
 
 	Dim aplngRecNum
@@ -2882,6 +2884,7 @@ function afCreateWkGyotaiTenpo
 '*	              (レシピダウンロード)
 '*	                recipe_csvDownload.asp afSelectMeisai_SHORI_MODE_MEISAI_GYOTAITENPO
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 23.3.17  V2A9-557【保守対応】レシピマスタでエラーが表示される(help-9210) by 末永
 '************************************************************************
 Dim xSql
 Dim xParameterList
@@ -2980,7 +2983,15 @@ Dim xWhere
 	xSql = xSql & " GROUP BY M_業態.企業CD,M_業態.業態CD,M_業態.業態名称 "
 	xSql = xSql & " ) M_業態 "
 	
-	xSql = xSql & " LEFT JOIN M_ﾒﾆｭｰ as ﾒﾆｭｰﾏｽﾀ "
+	xSql = xSql & " LEFT JOIN "
+	xSql = xSql & " (SELECT 企業CD,業態CD,ﾒﾆｭｰCD, "
+	xSql = xSql & "  CASE WHEN ? >= 新予約日 THEN 新ﾒﾆｭｰ名称 ELSE ﾒﾆｭｰ名称 END AS ﾒﾆｭｰ名称, "
+	Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
+	xSql = xSql & "  CASE WHEN ? >= 新予約日 THEN 新ﾒﾆｭｰ部門CD ELSE ﾒﾆｭｰ部門CD END AS ﾒﾆｭｰ部門CD, "
+    Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
+	xSql = xSql & "  予約日,終了日"
+    xSql = xSql & " FROM M_ﾒﾆｭｰ "
+	xSql = xSql & " )as ﾒﾆｭｰﾏｽﾀ "
 	xSql = xSql & " ON M_業態.企業CD=ﾒﾆｭｰﾏｽﾀ.企業CD "
 	xSql = xSql & " AND M_業態.業態CD=ﾒﾆｭｰﾏｽﾀ.業態CD "
 	xSql = xSql & afMeisaiSyokuzaiSqlWhere2(xParameterList,P_CON_GYOTAIMENU,"ﾒﾆｭｰﾏｽﾀ",1)
@@ -3055,7 +3066,15 @@ Dim xWhere
 	xSql = xSql & ",1 AS ﾒﾆｭｰ使用判断ﾌﾗｸﾞ"
 	xSql = xSql & " "
 	xSql = xSql & " FROM M_店舗 "
-	xSql = xSql & " LEFT JOIN M_店舗ﾒﾆｭｰ as ﾒﾆｭｰﾏｽﾀ "
+     xSql = xSql & " LEFT JOIN "
+	xSql = xSql & " (SELECT 企業CD,店舗CD,ﾒﾆｭｰCD, "
+	xSql = xSql & "  CASE WHEN ? >= 新予約日 THEN 新ﾒﾆｭｰ名称 ELSE ﾒﾆｭｰ名称 END AS ﾒﾆｭｰ名称, "
+	Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
+	xSql = xSql & "  CASE WHEN ? >= 新予約日 THEN 新ﾒﾆｭｰ部門CD ELSE ﾒﾆｭｰ部門CD END AS ﾒﾆｭｰ部門CD, "
+    Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
+	xSql = xSql & "  予約日,終了日"
+    xSql = xSql & " FROM M_店舗ﾒﾆｭｰ "
+	xSql = xSql & " )as ﾒﾆｭｰﾏｽﾀ "
 	xSql = xSql & " ON M_店舗.企業CD = ﾒﾆｭｰﾏｽﾀ.企業CD "
 	xSql = xSql & " AND M_店舗.店舗CD = ﾒﾆｭｰﾏｽﾀ.店舗CD "
 	xSql = xSql & " INNER JOIN MT_店舗選択表示 "

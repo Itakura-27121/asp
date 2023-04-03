@@ -11,6 +11,7 @@
 '*  更新履歴　　　　: 2009/04/15 Ver 001 版数を001とする  by 田中
 '*  更新履歴        : 2011/05/18 Rev 11.05.18 申請項目・緊急連絡先追加対応、お知らせ自動登録機能追加 by 佐藤
 '*                  : Rev 17.3.30 No.17_008 会員様個人情報の名称(企業・店舗・仕入先・営業所・メーカー)自動変更機能（s-54） by チュン
+'*                  : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
 '************************************************************************
 %>
 <%
@@ -21,7 +22,7 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 
 <html>
-<!--Reivision 17.3.30-->
+<!--Reivision 23.2.7-->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

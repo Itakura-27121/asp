@@ -10,6 +10,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 14.10.3 新規作成 by 安田
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -377,6 +378,11 @@ function asPreview() {
 	<%' 帳票Divをクリア・非表示 '%>
 	$("#divReport").html("");
 	$("#divReport").hide();
+
+    <%'帳票設定 '%>
+	$("#hidPage").val(csLoadCookie('hidPage'));
+    $("#hidDate").val(csLoadCookie('hidDate'));
+    $("#hidTime").val(csLoadCookie('hidTime'));
 
 	<%' ajaxWait画像を表示 '%>
 	afAjaxWaitShow()

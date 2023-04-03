@@ -1381,6 +1381,7 @@ Dim xIdx
                 </td>
                 <td class="cell_field cell_left">
                     <select id="selShiwakeConfigLayer2Edit_CreditKamoku" class="sel_100per">
+                        <option value="0" <% cwStr(cfCompareToSelected(aplngCreditKamokuCode, 0)) %>>空</option>
                     <% If apKoguchiGenkinDBResult.Code = SQL_SUCCESS Then %>
                     <%  For xIdx = 0 To UBound(apKoguchiGenkinDBResult.RecordTbl, 2) %>
                         <option value="<% cwStr(apKoguchiGenkinDBResult.RecordTbl(0, xIdx)) %>" <% cwStr(cfCompareToSelected(aplngCreditKamokuCode, apKoguchiGenkinDBResult.RecordTbl(0, xIdx))) %>>
@@ -1630,7 +1631,9 @@ Sub asCreateHtml_DescriptionContent()
                 科目
             </td>
             <td class="cell_field cell_left">
-                小口現金科目がリスト表示されます<br><br><br><br><br><br>
+                空<br>
+                小口現金科目（リスト表示）<br>
+                が選択可能<br><br><br><br>
             </td>
         </tr>
         <tr>

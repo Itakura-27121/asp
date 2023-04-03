@@ -7,6 +7,7 @@
  * 改修時の変更ファイル検出用（リリース済のものは時々消すこと）
  *
  * @version  Rev 21.12.20 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
+ * @version  Rev 23.3.9  V2A9-419 iOS16・Android12対応(s-1161)  by 川上
  *
  ************************************************************************/
 
@@ -934,8 +935,9 @@ function cfGetCharactorLength(xChar) {
 // フォーカス設定
 function csFocus($Obj) {
 	if(!$Obj.prop("disabled")){
-		if (cfEqDeviceType(G_CON_DEVICE_ANDROID)){
+		if (!cfEqDeviceType(G_CON_DEVICE_PC)){
 			//Android無限ループ対応
+			//iOSタブレットのアラートを閉じる操作でフォーカスをあてたセレクトボックスが閉じる現象に対応
 			setTimeout(function(){$Obj.focus();}, 600);
 		}else{
 			$Obj.focus();

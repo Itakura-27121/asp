@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!--Revision 22.6.3-->
+<!--Revision 23.2.28-->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -39,6 +39,7 @@
 '*                : Rev 14.10.21 includeファイルの変更  by 末永
 '*                : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '*                : Rev 22.6.3   V2A9-386 売上日報入力の入力欄移動でEnterキーが使えない件（help-7873） by 松尾
+'*                : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 	Response.Charset = "Shift_JIS"
 	SESSION("PROCID") = P_CON_PROGRAM_ID

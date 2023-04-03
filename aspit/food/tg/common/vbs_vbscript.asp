@@ -73,132 +73,132 @@
     apblnRetryPossible_tg = False
 %>
 
-<%
-Function cfGetSqlMasterTanka(ByVal vHuriKbn, ByVal vTenpoKbn, ByVal vTankaKbn, ByVal vHurikaebi)
-'************************************************************************
-'*  関数名　　: Function cfGetSqlMasterTanka() 
-'*  版数　　　: 001
-'*  機能概要　: マスタ単価取得取得
-'*  引数　　　: vHuriKbn   ： 0 (本部振替)    / 1 (店舗振替)
-'*  　　　　　: vTenpoKbn  ： 0 (本部)        / 1 (店舗)
-'*  　　　　　: vTankaKbn  ： 0 (マスタ単価)  / 1 (振替単価)
-'*  　　　　　: vHurikaebi ： 振替日
-'*  戻り値　　: マスタ単価取得取得SQL (SELECT部)
-'*  備考　　　:
-'*  更新履歴　: 2013/06/19 Rev 13.6.19 新規作成 by 福岡
-'************************************************************************
-	Dim xSql				'SQL文字列
-	Dim xHonbuTenpo			'"本部"/"店舗"
-	
-	If CInt(vTenpoKbn) = 0 Then
-		xHonbuTenpo = "本部"
-	Else
-		xHonbuTenpo = "店舗"
-	End If
-
-	xSql = ""
-
-	'店舗/本部 単価
-	If vHuriKbn = 0 Then	'本部振替時
-'		xSql = xSql & "(CASE WHEN VM_店舗使用食材一覧.配送部門CD = 0 AND "
-'		xSql = xSql & "            VM_店舗使用食材一覧.配送区分 = 0 THEN "
-		xSql = xSql & "(CASE WHEN VM_店舗使用食材一覧.配送部門CD = 0 THEN "
-	Else
-		xSql = xSql & ""
-	End If
-	xSql = xSql & "    (CASE WHEN VM_店舗使用食材一覧.半製品区分 = 1 THEN "
-	xSql = xSql & "      (CASE WHEN ISNULL(WK." & xHonbuTenpo & "単価, 0) = 0 THEN "
-	xSql = xSql & "        (CASE WHEN VM_店舗使用食材一覧.新半製品開始日>'" & vHurikaebi & "'" 
-	xSql = xSql & "                    THEN VM_店舗使用食材一覧.半製品原価 ELSE VM_店舗使用食材一覧.新半製品原価 END)"
-	xSql = xSql & "       ELSE WK." & xHonbuTenpo & "単価 END) "
-	xSql = xSql & "     ELSE "
-	If vTankaKbn = 1 Then	'振替の場合→G_在庫Fの最終仕入単価優先
-'		xSql = xSql & "      (CASE WHEN WK." & xHonbuTenpo & "単価 IS NULL THEN "
-		xSql = xSql & "      (CASE WHEN ISNULL(WK." & xHonbuTenpo & "単価, 0) = 0 THEN "
-	End If
-	xSql = xSql & "              (CASE WHEN VM_店舗使用食材一覧.新単価開始日>'" & vHurikaebi & "'" 
-	xSql = xSql & "                    THEN VM_店舗使用食材一覧." & xHonbuTenpo & "旧売価 ELSE VM_店舗使用食材一覧." & xHonbuTenpo & "新売価 END)"
-	If vTankaKbn = 1 Then	'振替の場合→G_在庫Fの最終仕入単価優先
-		xSql = xSql & "       ELSE WK." & xHonbuTenpo & "単価 END) "
-	End If
-	If vHuriKbn <> 0 Then	'本部振替時以外
-		xSql = xSql & " END)"
-	Else 	'本部振替時
-		xSql = xSql & " END) "
-		xSql = xSql & " ELSE "
-		'半製品
-		xSql = xSql & "(CASE WHEN VM_店舗使用食材一覧.半製品区分 = 1 THEN "
-		xSql = xSql & " (CASE "			'振替単価適用区分による振替単価算出
-		xSql = xSql & "   (CASE WHEN VM_店舗使用食材一覧.新振替単価開始日>'" & vHurikaebi & "' "
-		xSql = xSql & "         THEN VM_店舗使用食材一覧.振替単価適用区分 "
-		xSql = xSql & "         ELSE VM_店舗使用食材一覧.新振替単価適用区分 END) "
-		xSql = xSql & "  WHEN 0 THEN "	'0：UP率 ⇒ 本部単価×振替単価(率)
-		xSql = xSql & "   ROUND( "		'小数3位で丸め
-		xSql = xSql & "       (CASE WHEN VM_店舗使用食材一覧.新半製品開始日>'" & vHurikaebi & "'" 
-		xSql = xSql & "             THEN VM_店舗使用食材一覧.半製品原価 ELSE VM_店舗使用食材一覧.新半製品原価 END)"
-		xSql = xSql & "     * (100 + "
-		xSql = xSql & "       (CASE WHEN VM_店舗使用食材一覧.新振替単価開始日>'" & vHurikaebi & "' "
-		xSql = xSql & "             THEN VM_店舗使用食材一覧.振替単価 "
-		xSql = xSql & "             ELSE VM_店舗使用食材一覧.新振替単価 END) "
-		xSql = xSql & "    )/ 100,3) "
-		xSql = xSql & "  WHEN 1 THEN "	'1：UP額 ⇒ 本部単価＋振替単価(額)
-		xSql = xSql & "   ROUND( "		'小数3位で丸め
-		xSql = xSql & "       (CASE WHEN VM_店舗使用食材一覧.新半製品開始日>'" & vHurikaebi & "'" 
-		xSql = xSql & "             THEN VM_店舗使用食材一覧.半製品原価 ELSE VM_店舗使用食材一覧.新半製品原価 END)"
-		xSql = xSql & "     + "
-		xSql = xSql & "       (CASE WHEN VM_店舗使用食材一覧.新振替単価開始日>'" & vHurikaebi & "' "
-		xSql = xSql & "             THEN VM_店舗使用食材一覧.振替単価 "
-		xSql = xSql & "             ELSE VM_店舗使用食材一覧.新振替単価 END) "
-		xSql = xSql & "    ,3) "
-		xSql = xSql & "  WHEN 2 THEN "	'2：固定額 ⇒ 振替単価(額) or 新振替単価(額)
-		xSql = xSql & "       (CASE WHEN VM_店舗使用食材一覧.新振替単価開始日>'" & vHurikaebi & "' "
-		xSql = xSql & "             THEN VM_店舗使用食材一覧.振替単価 "
-		xSql = xSql & "             ELSE VM_店舗使用食材一覧.新振替単価 END) "
-		xSql = xSql & "  END) "
-		'食材 ・・・(新/旧)売価は店舗(新/旧)売価を使用する
-		'　●VM_店舗使用食材一覧
-		'　　店舗売価を使用する場合・・・店舗(新/旧)売価に店舗(新/旧)売価がセットされる
-		'　　本部売価を使用する場合・・・店舗(新/旧)売価に本部(新/旧)売価がセットされる
-		xSql = xSql & " ELSE "
-		xSql = xSql & " (CASE "			'振替単価適用区分による振替単価算出
-		xSql = xSql & "   (CASE WHEN VM_店舗使用食材一覧.新振替単価開始日>'" & vHurikaebi & "' "
-		xSql = xSql & "         THEN VM_店舗使用食材一覧.振替単価適用区分 "
-		xSql = xSql & "         ELSE VM_店舗使用食材一覧.新振替単価適用区分 END) "
-		xSql = xSql & "  WHEN 0 THEN "	'0：UP率 ⇒ 店舗単価×振替単価(率)
-		xSql = xSql & "   ROUND( "		'小数3位で丸め
-		xSql = xSql & "       (CASE WHEN VM_店舗使用食材一覧.新単価開始日>'" & vHurikaebi & "'" 
-		xSql = xSql & "             THEN VM_店舗使用食材一覧.店舗旧売価 ELSE VM_店舗使用食材一覧.店舗新売価 END)"
-		xSql = xSql & "     * (100 + "
-		xSql = xSql & "       (CASE WHEN VM_店舗使用食材一覧.新振替単価開始日>'" & vHurikaebi & "' "
-		xSql = xSql & "             THEN VM_店舗使用食材一覧.振替単価 "
-		xSql = xSql & "             ELSE VM_店舗使用食材一覧.新振替単価 END) "
-		xSql = xSql & "    )/ 100,3) "
-		xSql = xSql & "  WHEN 1 THEN "	'1：UP額 ⇒ 店舗単価＋振替単価(額)
-		xSql = xSql & "   ROUND( "		'小数3位で丸め
-		xSql = xSql & "       (CASE WHEN VM_店舗使用食材一覧.新単価開始日>'" & vHurikaebi & "'" 
-		xSql = xSql & "             THEN VM_店舗使用食材一覧.店舗旧売価 ELSE VM_店舗使用食材一覧.店舗新売価 END)"
-		xSql = xSql & "     + "
-		xSql = xSql & "       (CASE WHEN VM_店舗使用食材一覧.新振替単価開始日>'" & vHurikaebi & "' "
-		xSql = xSql & "             THEN VM_店舗使用食材一覧.振替単価 "
-		xSql = xSql & "             ELSE VM_店舗使用食材一覧.新振替単価 END) "
-		xSql = xSql & "    ,3) "
-		xSql = xSql & "  WHEN 2 THEN "	'2：固定額 ⇒ 振替単価(額) or 新振替単価(額)
-		xSql = xSql & "       (CASE WHEN VM_店舗使用食材一覧.新振替単価開始日>'" & vHurikaebi & "' "
-		xSql = xSql & "             THEN VM_店舗使用食材一覧.振替単価 "
-		xSql = xSql & "             ELSE VM_店舗使用食材一覧.新振替単価 END) "
-		xSql = xSql & "  END) "
-		xSql = xSql & " END) "
-		xSql = xSql & "END)"
-	End If
-	
-	cfGetSqlMasterTanka = xSql
-End Function
+<%'※使用箇所がないのでコメントアウトする
+'Function cfGetSqlMasterTanka(ByVal vHuriKbn, ByVal vTenpoKbn, ByVal vTankaKbn, ByVal vHurikaebi)
+''************************************************************************
+''*  関数名　　: Function cfGetSqlMasterTanka() 
+''*  版数　　　: 001
+''*  機能概要　: マスタ単価取得取得
+''*  引数　　　: vHuriKbn   ： 0 (本部振替)    / 1 (店舗振替)
+''*  　　　　　: vTenpoKbn  ： 0 (本部)        / 1 (店舗)
+''*  　　　　　: vTankaKbn  ： 0 (マスタ単価)  / 1 (振替単価)
+''*  　　　　　: vHurikaebi ： 振替日
+''*  戻り値　　: マスタ単価取得取得SQL (SELECT部)
+''*  備考　　　:
+''*  更新履歴　: 2013/06/19 Rev 13.6.19 新規作成 by 福岡
+''************************************************************************
+'	Dim xSql				'SQL文字列
+'	Dim xHonbuTenpo			'"本部"/"店舗"
+'	
+'	If CInt(vTenpoKbn) = 0 Then
+'		xHonbuTenpo = "本部"
+'	Else
+'		xHonbuTenpo = "店舗"
+'	End If
+'
+'	xSql = ""
+'
+'	'店舗/本部 単価
+'	If vHuriKbn = 0 Then	'本部振替時
+''		xSql = xSql & "(CASE WHEN VM_店舗使用食材一覧.配送部門CD = 0 AND "
+''		xSql = xSql & "            VM_店舗使用食材一覧.配送区分 = 0 THEN "
+'		xSql = xSql & "(CASE WHEN VM_店舗使用食材一覧.配送部門CD = 0 THEN "
+'	Else
+'		xSql = xSql & ""
+'	End If
+'	xSql = xSql & "    (CASE WHEN VM_店舗使用食材一覧.半製品区分 = 1 THEN "
+'	xSql = xSql & "      (CASE WHEN ISNULL(WK." & xHonbuTenpo & "単価, 0) = 0 THEN "
+'	xSql = xSql & "        (CASE WHEN VM_店舗使用食材一覧.新半製品開始日>'" & vHurikaebi & "'" 
+'	xSql = xSql & "                    THEN VM_店舗使用食材一覧.半製品原価 ELSE VM_店舗使用食材一覧.新半製品原価 END)"
+'	xSql = xSql & "       ELSE WK." & xHonbuTenpo & "単価 END) "
+'	xSql = xSql & "     ELSE "
+'	If vTankaKbn = 1 Then	'振替の場合→G_在庫Fの最終仕入単価優先
+''		xSql = xSql & "      (CASE WHEN WK." & xHonbuTenpo & "単価 IS NULL THEN "
+'		xSql = xSql & "      (CASE WHEN ISNULL(WK." & xHonbuTenpo & "単価, 0) = 0 THEN "
+'	End If
+'	xSql = xSql & "              (CASE WHEN VM_店舗使用食材一覧.新単価開始日>'" & vHurikaebi & "'" 
+'	xSql = xSql & "                    THEN VM_店舗使用食材一覧." & xHonbuTenpo & "旧売価 ELSE VM_店舗使用食材一覧." & xHonbuTenpo & "新売価 END)"
+'	If vTankaKbn = 1 Then	'振替の場合→G_在庫Fの最終仕入単価優先
+'		xSql = xSql & "       ELSE WK." & xHonbuTenpo & "単価 END) "
+'	End If
+'	If vHuriKbn <> 0 Then	'本部振替時以外
+'		xSql = xSql & " END)"
+'	Else 	'本部振替時
+'		xSql = xSql & " END) "
+'		xSql = xSql & " ELSE "
+'		'半製品
+'		xSql = xSql & "(CASE WHEN VM_店舗使用食材一覧.半製品区分 = 1 THEN "
+'		xSql = xSql & " (CASE "			'振替単価適用区分による振替単価算出
+'		xSql = xSql & "   (CASE WHEN VM_店舗使用食材一覧.新振替単価開始日>'" & vHurikaebi & "' "
+'		xSql = xSql & "         THEN VM_店舗使用食材一覧.振替単価適用区分 "
+'		xSql = xSql & "         ELSE VM_店舗使用食材一覧.新振替単価適用区分 END) "
+'		xSql = xSql & "  WHEN 0 THEN "	'0：UP率 ⇒ 本部単価×振替単価(率)
+'		xSql = xSql & "   ROUND( "		'小数3位で丸め
+'		xSql = xSql & "       (CASE WHEN VM_店舗使用食材一覧.新半製品開始日>'" & vHurikaebi & "'" 
+'		xSql = xSql & "             THEN VM_店舗使用食材一覧.半製品原価 ELSE VM_店舗使用食材一覧.新半製品原価 END)"
+'		xSql = xSql & "     * (100 + "
+'		xSql = xSql & "       (CASE WHEN VM_店舗使用食材一覧.新振替単価開始日>'" & vHurikaebi & "' "
+'		xSql = xSql & "             THEN VM_店舗使用食材一覧.振替単価 "
+'		xSql = xSql & "             ELSE VM_店舗使用食材一覧.新振替単価 END) "
+'		xSql = xSql & "    )/ 100,3) "
+'		xSql = xSql & "  WHEN 1 THEN "	'1：UP額 ⇒ 本部単価＋振替単価(額)
+'		xSql = xSql & "   ROUND( "		'小数3位で丸め
+'		xSql = xSql & "       (CASE WHEN VM_店舗使用食材一覧.新半製品開始日>'" & vHurikaebi & "'" 
+'		xSql = xSql & "             THEN VM_店舗使用食材一覧.半製品原価 ELSE VM_店舗使用食材一覧.新半製品原価 END)"
+'		xSql = xSql & "     + "
+'		xSql = xSql & "       (CASE WHEN VM_店舗使用食材一覧.新振替単価開始日>'" & vHurikaebi & "' "
+'		xSql = xSql & "             THEN VM_店舗使用食材一覧.振替単価 "
+'		xSql = xSql & "             ELSE VM_店舗使用食材一覧.新振替単価 END) "
+'		xSql = xSql & "    ,3) "
+'		xSql = xSql & "  WHEN 2 THEN "	'2：固定額 ⇒ 振替単価(額) or 新振替単価(額)
+'		xSql = xSql & "       (CASE WHEN VM_店舗使用食材一覧.新振替単価開始日>'" & vHurikaebi & "' "
+'		xSql = xSql & "             THEN VM_店舗使用食材一覧.振替単価 "
+'		xSql = xSql & "             ELSE VM_店舗使用食材一覧.新振替単価 END) "
+'		xSql = xSql & "  END) "
+'		'食材 ・・・(新/旧)売価は店舗(新/旧)売価を使用する
+'		'　●VM_店舗使用食材一覧
+'		'　　店舗売価を使用する場合・・・店舗(新/旧)売価に店舗(新/旧)売価がセットされる
+'		'　　本部売価を使用する場合・・・店舗(新/旧)売価に本部(新/旧)売価がセットされる
+'		xSql = xSql & " ELSE "
+'		xSql = xSql & " (CASE "			'振替単価適用区分による振替単価算出
+'		xSql = xSql & "   (CASE WHEN VM_店舗使用食材一覧.新振替単価開始日>'" & vHurikaebi & "' "
+'		xSql = xSql & "         THEN VM_店舗使用食材一覧.振替単価適用区分 "
+'		xSql = xSql & "         ELSE VM_店舗使用食材一覧.新振替単価適用区分 END) "
+'		xSql = xSql & "  WHEN 0 THEN "	'0：UP率 ⇒ 店舗単価×振替単価(率)
+'		xSql = xSql & "   ROUND( "		'小数3位で丸め
+'		xSql = xSql & "       (CASE WHEN VM_店舗使用食材一覧.新単価開始日>'" & vHurikaebi & "'" 
+'		xSql = xSql & "             THEN VM_店舗使用食材一覧.店舗旧売価 ELSE VM_店舗使用食材一覧.店舗新売価 END)"
+'		xSql = xSql & "     * (100 + "
+'		xSql = xSql & "       (CASE WHEN VM_店舗使用食材一覧.新振替単価開始日>'" & vHurikaebi & "' "
+'		xSql = xSql & "             THEN VM_店舗使用食材一覧.振替単価 "
+'		xSql = xSql & "             ELSE VM_店舗使用食材一覧.新振替単価 END) "
+'		xSql = xSql & "    )/ 100,3) "
+'		xSql = xSql & "  WHEN 1 THEN "	'1：UP額 ⇒ 店舗単価＋振替単価(額)
+'		xSql = xSql & "   ROUND( "		'小数3位で丸め
+'		xSql = xSql & "       (CASE WHEN VM_店舗使用食材一覧.新単価開始日>'" & vHurikaebi & "'" 
+'		xSql = xSql & "             THEN VM_店舗使用食材一覧.店舗旧売価 ELSE VM_店舗使用食材一覧.店舗新売価 END)"
+'		xSql = xSql & "     + "
+'		xSql = xSql & "       (CASE WHEN VM_店舗使用食材一覧.新振替単価開始日>'" & vHurikaebi & "' "
+'		xSql = xSql & "             THEN VM_店舗使用食材一覧.振替単価 "
+'		xSql = xSql & "             ELSE VM_店舗使用食材一覧.新振替単価 END) "
+'		xSql = xSql & "    ,3) "
+'		xSql = xSql & "  WHEN 2 THEN "	'2：固定額 ⇒ 振替単価(額) or 新振替単価(額)
+'		xSql = xSql & "       (CASE WHEN VM_店舗使用食材一覧.新振替単価開始日>'" & vHurikaebi & "' "
+'		xSql = xSql & "             THEN VM_店舗使用食材一覧.振替単価 "
+'		xSql = xSql & "             ELSE VM_店舗使用食材一覧.新振替単価 END) "
+'		xSql = xSql & "  END) "
+'		xSql = xSql & " END) "
+'		xSql = xSql & "END)"
+'	End If
+'	
+'	cfGetSqlMasterTanka = xSql
+'End Function
 %>
 
 <%
 Function cfGetSqlJidousesanMasterTanka(ByVal vDate, ByVal vYusenTanka, ByVal vTenpoKbn)
 '************************************************************************
-'*  関数名　　: Function cfGetSqlMasterTanka() 
+'*  関数名　　: Function cfGetSqlJidousesanMasterTanka() 
 '*  版数　　　: 001
 '*  機能概要　: 自動生産時マスタ単価取得取得
 '*  引数　　　: vDate      ： 処理日
@@ -322,7 +322,7 @@ End Function
 <%
 Function cfGetSqlJissekiTanka(ByVal vDate, ByVal vYusenTanka, ByVal vTenpoKbn)
 '************************************************************************
-'*  関数名　　: Function cfGetSqlMasterTanka() 
+'*  関数名　　: Function cfGetSqlJissekiTanka() 
 '*  版数　　　: 001
 '*  機能概要　: 自動生産時マスタ単価取得取得
 '*  引数　　　: vDate      ： 処理日

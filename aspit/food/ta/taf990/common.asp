@@ -6,6 +6,7 @@
 '*  備考　　　:
 '*  更新履歴　: Rev.13.3.25 新規作成 by 田坂
 '*            : Rev 22.6.3   V2A9-386 売上日報入力の入力欄移動でEnterキーが使えない件（help-7873） by 松尾
+'*            : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 '************************************************************************
 ' 定数定義
@@ -70,7 +71,7 @@ End Sub
 
     //数値チェック & カンマ編集　※入力チェックは行わない
     function afCanmaFormat(vObjct) {
-
+       
         if (afDeleteCanma(vObjct) == false) { return false; }
         vObjct.value = cfChgNumToStr(vObjct.value, 1);
         return true;
@@ -86,7 +87,7 @@ End Sub
     }
 
     function afDeleteCanma(vObjct) {
-
+        vObjct.value = vObjct.value.split(",").join("");
         //入力が無い場合、処理を抜ける
 	    if (vObjct.value == ''){
             return true;

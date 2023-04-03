@@ -563,7 +563,7 @@ On Error Resume Next
 	end if
 	
 	objConn.CommitTrans
-	
+
 	'データベース接続解除
 	call cfCloseDatabase
 End sub

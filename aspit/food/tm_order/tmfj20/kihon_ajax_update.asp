@@ -26,6 +26,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 16.05.12 No.16_007 ホンダ開発対応 by 佐藤
 '*              : Rev 18.2.22  No.17_082 未検品一覧、棚卸一覧表、棚卸記入表のタイムアウトエラー改善 (s-814) By 矢俣
 '*              : Rev 21.8.27  No.261 発注支援機能の強化（s-1122）By 川上
+'*              : Rev 23.3.2   V2A9-447 発注支援システムにおける発注入力自動更新機能（s-1204） by 吉村
 '************************************************************************
 	'■変数宣言
 	Dim apstrResult
@@ -78,6 +79,7 @@ Response.Charset = "Shift_JIS"
 
 	Dim xintSoftMeritFlg
     Dim xintMikenpinJidouKensakuFlag
+    Dim xintHacchuShienUriageShukkoMishoriKamiKubun
 	
 	Dim objBASP	
 	
@@ -113,6 +115,7 @@ On Error Resume Next
 	xintKensaku_SyokuzaiCd         		= cfRequestToCInt("intKensaku_SyokuzaiCd", 0)
 	xintKensaku_SyokuzaiName         	= cfRequestToCInt("intKensaku_SyokuzaiName", 0)
 	xintMikenpinJidouKensakuFlag        = cfRequestToCInt("intMikenpinJidouKensakuFlag", 0)
+	xintHacchuShienUriageShukkoMishoriKamiKubun = cfRequestToCInt("intHacchuShienUriageShukkoMishoriKamiKubun", 0)
 	xintUL_JidouRenkeiFlag 				= cfRequestToCInt("intUL_JidouRenkeiFlag", 0)
 	xstrUL_JidoRenkeiFolder				= cfRequestToCStr("strUL_JidoRenkeiFolder")
 	xintUL_MailSendSetting				= cfRequestToCInt("intUL_MailSendSetting", 0)
@@ -271,6 +274,7 @@ function afInsertTb()
 '*              : Rev 15.05.08 No.15_001 カクヤス対応 by 安田
 '*              : Rev 16.05.12 No.16_007 ホンダ開発対応 by 佐藤
 '*              : Rev 18.2.22  No.17_082 未検品一覧、棚卸一覧表、棚卸記入表のタイムアウトエラー改善 (s-814) By 矢俣
+'*              : Rev 23.3.2   V2A9-447 発注支援システムにおける発注入力自動更新機能（s-1204） by 吉村
 '************************************************************************	
 	
 	afInsertTb = false
@@ -326,6 +330,9 @@ function afInsertTb()
 	xSql = xSql & "				,発注UL_更新結果ファイル作成設定"
 	xSql = xSql & "				,ｿﾌﾒﾘ使用ﾌﾗｸﾞ"
     xSql = xSql & "				,未検品一覧機能制御_本部ユーザ自動検索フラグ "
+    If apstrComType = CON_ASPIT Then
+        xSql = xSql & ", 発注支援売上出庫未処理加味有無 "
+    End If
 	xSql = xSql & "				,ﾕｰｻﾞID "
 	xSql = xSql & "				,更新日付) "
 
@@ -406,6 +413,10 @@ function afInsertTb()
 	    Call xParameterList.AddNumeric(xintSoftMeritFlg, 1, 0)
 	xSql = xSql & "				, ? "
 	    Call xParameterList.AddNumeric(xintMikenpinJidouKensakuFlag, 1, 0)
+    If apstrComType = CON_ASPIT Then
+        xSql = xSql & ", ? "
+        Call xParameterList.AddNumeric(xintHacchuShienUriageShukkoMishoriKamiKubun, 1, 0)
+    End If
 	xSql = xSql & "				, ?  "
 	    Call xParameterList.AddVarchar(apstrLogonUserId, 8)
 	xSql = xSql & "				, ?  )"
@@ -432,6 +443,7 @@ function afUpdateTb(StartDateUpdFlag)
 '*  更新履歴    : Rev 13.10.25 新規作成 by 安田
 '*              : Rev 16.05.12 No.16_007 ホンダ開発対応 by 佐藤
 '*              : Rev 18.2.22  No.17_082 未検品一覧、棚卸一覧表、棚卸記入表のタイムアウトエラー改善 (s-814) By 矢俣
+'*              : Rev 23.3.2   V2A9-447 発注支援システムにおける発注入力自動更新機能（s-1204） by 吉村
 '************************************************************************	
 	
 	afUpdateTb = false
@@ -526,6 +538,10 @@ function afUpdateTb(StartDateUpdFlag)
 	    Call xParameterList.AddNumeric(xintSoftMeritFlg, 1, 0)
 	xSql = xSql & "		,未検品一覧機能制御_本部ユーザ自動検索フラグ = ? "
 	    Call xParameterList.AddNumeric(xintMikenpinJidouKensakuFlag, 1, 0)
+    If apstrComType = CON_ASPIT Then
+        xSql = xSql & " ,発注支援売上出庫未処理加味有無 = ? "
+        Call xParameterList.AddNumeric(xintHacchuShienUriageShukkoMishoriKamiKubun, 1, 0)
+    End If
 	xSql = xSql & "		, ユーザID = ?  "
 	    Call xParameterList.AddVarchar(apstrLogonUserId, 8)
 	xSql = xSql & "		, 更新日付 = ?  "

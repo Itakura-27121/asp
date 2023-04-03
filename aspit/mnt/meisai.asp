@@ -12,7 +12,10 @@
 '************************************************************************
 '*  ファイル名　  : meisai.asp
 '*  機能概要　　　: 会員情報確認画面を表示&ユーザ削除処理
-'*  備考　　　　　: 
+'*  備考　　　　　: hidPhase="new"   :ﾕｰｻﾞ新規登録
+'*                : hidPhase="edit"  :ﾕｰｻﾞ情報変更
+'*                : hidPhase="delete":ﾕｰｻﾞ削除
+'*                : hidPhase="else"  :ﾕｰｻﾞ情報表示(会員ｺｰﾄﾞからのﾘﾝｸ)
 '*  更新履歴　　  : 2009/04/16 Rev 9.4.16 新規作成  by 土井
 '*          　　  : 2009/04/16 Rev 9.9.1  項目追加  by Seike
 '*				  : 2010/09/02 Rev 10.9.2 URLチェック追加 by M.Iiduka
@@ -23,6 +26,7 @@
 '*　　　　　　　　: Rev 14.7.29  「CXDネクストSSO使用」項目追加　by 森川
 '*　　　　　　　　: Rev 16.5.25 脆弱性対応 by 八太
 '*                : Rev 18.7.23  No.18_014 ポータル機能強化 ポータルURLを定数に置換 by 鈴木
+'*                : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '************************************************************************
 %>
 <html>
@@ -124,6 +128,16 @@ Dim xdisabledflg
 	call cfCloseDatabase
 	
 Sub asMain()
+'************************************************************************
+'*  関数名　　: Sub asMain() 
+'*  版数　　　: 001
+'*  機能概要　: メイン処理
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2009/04/16 Ver 001 版数を001とする  by 土井
+'*            : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
+'************************************************************************
 
 Dim xsql
 
@@ -274,6 +288,7 @@ Function afGetMenuData(apKbn)
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2009/04/16 Ver 001 版数を001とする  by 土井
+'*            : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '************************************************************************
 Dim xSql
 Dim xTemp
@@ -301,6 +316,7 @@ Dim xCnt
 	case CON_TENPO		'企業店舗	
 	case CON_SV			'ｽｰﾊﾟｰﾊﾞｲｻﾞｰ
 	case CON_MAKERKBN	'ﾒｰｶｰ
+	case CON_SEIKYU_ONLY	'請求のみ利用
 	end select
 
 	if Request("hidPhase") = "new" then	'新規登録時
@@ -436,6 +452,7 @@ Function afGetKigyoTenpoData(apKbn)
 '*  備考　　　:
 '*  更新履歴　: 2009/04/16 Ver 001 版数を001とする  by 土井
 '*			  : 2010/02/16 Ver 002 スーパーバイザーの場合、全企業を表示 by 鈴木
+'*            : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '************************************************************************
 	Dim xSql
 	
@@ -533,6 +550,26 @@ On Error Resume Next
 				Exit Function		
 			End Select
 			agintTenpoCnt = -1
+			
+		Case CON_SEIKYU_ONLY		'請求のみ利用
+		    '請求階層1取得
+			xSql = "SELECT [階層1CD], '（' + CONVERT(VARCHAR,[階層1CD]) + '） ' + [名称] FROM [M_請求階層1] WITH(NOLOCK) WHERE [利用者区分] = 7 ORDER BY 1"
+			agblnKigyoResultFlg = cfMkArraySearchData(xSql,agintKigyoCnt,agstrKigyoData,false)
+			Select Case agblnKigyoResultFlg
+			Case SQL_NG
+				Call csOutputLogTxt(err.number, "afGetKigyoTenpoData(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error","MNT")
+				Call asErrorHTML(99)
+				Exit Function		
+			End Select
+			'請求階層2取得
+			xSql = "SELECT [階層1CD],[階層2CD], '（' + CONVERT(VARCHAR,[階層2CD]) + '） ' + [名称] FROM [M_請求階層2] WITH(NOLOCK) WHERE [利用者区分] = 7 ORDER BY 1, 2"
+			agblnTenpoResultFlg = cfMkArraySearchData(xSql,agintTenpoCnt,agstrTenpoData,false)
+			Select Case agblnTenpoResultFlg
+			Case SQL_NG
+				Call csOutputLogTxt(err.number, "afGetKigyoTenpoData(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error","MNT")
+				call asErrorHTML(99)
+				Exit Function		
+			End Select
 
 	End Select
 
@@ -688,6 +725,7 @@ Sub asHTML()
 '*　　　　　　: 2010/11/08 Rev 10.11.8 お客様情報更新を追加　by 神田
 '*　　　　　　: 2011/01/26 Rev 11.1.26 利用者がSVR時の対応　by 神田
 '*　　　　　　: Rev 14.7.29  「CXDネクストSSO使用」項目追加　by 森川
+'*            : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '************************************************************************
 %>
 <script language="JavaScript">
@@ -762,6 +800,7 @@ function afDelete() {
 				<input type="hidden" name="hidSTenpo"       value="<%=Request("hidSTenpo")%>">
 				<input type="hidden" name="hidSEigyo"       value="<%=Request("hidSEigyo")%>">
 				<input type="hidden" name="hidSUser"        value="<%=Request("hidSUser")%>">
+				<input type="hidden" name="hidSSeikyu"      value="<%=Request("hidSSeikyu")%>">
 			</form>
 			<form action="meisai.asp" method="post" name="frmUserEdit" target="_parent">
 				<td width="65%&quot;" align="right">
@@ -790,6 +829,7 @@ function afDelete() {
 				<input type="hidden" name="hidSTenpo"       value="<%=Request("hidSTenpo")%>">
 				<input type="hidden" name="hidSEigyo"       value="<%=Request("hidSEigyo")%>">
 				<input type="hidden" name="hidSUser"        value="<%=Request("hidSUser")%>">
+				<input type="hidden" name="hidSSeikyu"      value="<%=Request("hidSSeikyu")%>">
 			</form>
 			<form action="meisai.asp?hidKigyoCD=<%=agstrKigyoCD%>&amp;hidTenpoCD=<%=agstrTenpoCD%>&amp;hidUserID=<%=agstrUserID%>&amp;hidSiyoKbn=<%=agstrSiyoKbn%>" method="post" name="frmUserDelete" target="_parent">
 				<td width="20%" align="center">
@@ -814,6 +854,7 @@ function afDelete() {
 				<input type="hidden" name="hidSTenpo"       value="<%=Request("hidSTenpo")%>">
 				<input type="hidden" name="hidSEigyo"       value="<%=Request("hidSEigyo")%>">
 				<input type="hidden" name="hidSUser"        value="<%=Request("hidSUser")%>">
+				<input type="hidden" name="hidSSeikyu"      value="<%=Request("hidSSeikyu")%>">
 			</form>
 		</tr>
 		</table>
@@ -941,6 +982,7 @@ End Select
 		</table>
     </td>
 </tr>
+<%If CStr(agstrUserData(0,0)) <> CON_SEIKYU_ONLY Then%>
 <tr>
 	<td>
 		<!-- IPアドレス -->
@@ -973,6 +1015,7 @@ End Select
 		</table>
     </td>
 </tr>
+<%End If%>
 <tr>
 	<td>
 		<!-- ﾛｸﾞｲﾝ履歴 -->
@@ -991,6 +1034,7 @@ End Select
 		</table>
     </td>
 </tr>
+<%If CStr(agstrUserData(0,0)) <> CON_SEIKYU_ONLY Then%>
 <tr>
 	<td>
 		<!-- Email公開 -->
@@ -1009,7 +1053,8 @@ End Select
 		</table>
     </td>
 </tr>
-<%If CStr(agstrUserData(0,0)) <> CON_ASPIT and CStr(agstrUserData(0,0)) <> CON_SV Then	'管理者/SVR時はお客様情報更新使用不可%>
+<%End If%>
+<%If CStr(agstrUserData(0,0)) <> CON_ASPIT and CStr(agstrUserData(0,0)) <> CON_SV And CStr(agstrUserData(0,0)) <> CON_SEIKYU_ONLY Then	'管理者/SVR時はお客様情報更新使用不可%>
 <!--add sta Rev 10.11.8-->
 <tr>
 	<td>
@@ -1034,6 +1079,7 @@ End Select
 </tr>
 <!--add end Rev 10.11.8-->
 <%End If%>
+<%If CStr(agstrUserData(0,0)) <> CON_SEIKYU_ONLY Then%>
 <tr>
 	<td>
 		<!-- URLチェック -->
@@ -1050,6 +1096,7 @@ End Select
 		</table>
     </td>
 </tr>
+<%End If%>
 <%Select Case CStr(agstrUserData(0,0))%>
 <%Case CON_HONBU, CON_TENPO
 '--*本部・店舗の場合は CXDNEXT社SSO関連の項目を表示する
@@ -1123,6 +1170,7 @@ Sub asEditHTML()
 '*			  : 2010/09/02 Rev 10.9.2 URLチェック追加 by M.Iiduka
 '*　　　　　　: 2011/01/26 Rev 11.1.26 利用者がSVR時の対応　by 神田
 '*　　　　　　: Rev 14.7.29  「CXDネクストSSO使用」項目追加　by 森川
+'*            : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '************************************************************************
 	Dim xIdx
 	Dim xIdx2
@@ -1228,6 +1276,7 @@ function afChkEditData(apMenuCnt)
 	}
 	}
 
+<%If CStr(agstrUserData(0,0)) <> CON_SEIKYU_ONLY Then%>
 	//IPアドレス入力チェック
 	moto = frmEdit.ip.value
 	moto = new String(moto)
@@ -1253,6 +1302,7 @@ function afChkEditData(apMenuCnt)
 		return false;
 	}
 	}
+<%End If%>
 	
 	<%
 	Select Case CStr(agstrUserData(0,0))
@@ -1310,8 +1360,10 @@ function afChkEditData(apMenuCnt)
 	document.frmEdit.hidUserName.value = document.frmEdit.uesrname.value
 	document.frmEdit.hidPass.value = document.frmEdit.newpass.value
 	document.frmEdit.hidMail.value = document.frmEdit.mail.value
+<%If CStr(agstrUserData(0,0)) <> CON_SEIKYU_ONLY Then%>
 	document.frmEdit.hidIPAdd.value = document.frmEdit.ip.value
 	document.frmEdit.hidUrlCheck.value = document.frmEdit.urlCheck.value
+<%End If%>
 	document.frmEdit.hidYukokigen.value = document.frmEdit.Yukokigen.value
 	<%
 	Select Case CStr(agstrUserData(0,0))
@@ -1520,7 +1572,7 @@ Select Case CStr(agstrUserData(0,0))
 		    </table>
 		</td>
 	</tr>
-	<%Case CON_HONBU, CON_TENPO%>
+	<%Case CON_HONBU, CON_TENPO, CON_SEIKYU_ONLY%>
 	<tr>
 		<td>
 			<!-- 店舗名 -->
@@ -1605,13 +1657,13 @@ End Select
 				End If
 				%>	
 				<td width="3%" align="right">
-					<input type="radio" name="Kigensettei" onclick="afSetKigensetteiM(0);" <%=xChk1%>>
+					<input type="radio" name="Kigensettei" id="id_Kigensettei_0" onclick="afSetKigensetteiM(0);" <%=xChk1%>>
 				</td>
-				<td width="6%" align="left">無期限</td>
+				<td width="6%" align="left"><label for="id_Kigensettei_0">無期限</label></td>
 				<td width="3%" align="right">
-					<input type="radio" name="Kigensettei" onclick="afSetKigensetteiY(1);" <%=xChk2%>>
+					<input type="radio" name="Kigensettei" id="id_Kigensettei_1" onclick="afSetKigensetteiY(1);" <%=xChk2%>>
 				</td>
-				<td width="12%" align="left">有効期限設定</td>
+				<td width="12%" align="left"><label for="id_Kigensettei_1">有効期限設定</label></td>
 				<td width="9%" align="left">
 				<%If Request("hidKigensettei") = "" Then%>
 					<%If agpassflg = 0 Then%>
@@ -1688,6 +1740,7 @@ End Select
 			<input type="hidden" name="hidMail" value="<%=agstrUserData(6,0)%>">
 		</td>
     </tr>
+<%If CStr(agstrUserData(0,0)) <> CON_SEIKYU_ONLY Then%>
     <tr>
 		<td>
 			<!-- IPアドレス -->
@@ -1710,7 +1763,8 @@ End Select
 			<input type="hidden" name="hidIPAdd" value="<%=agstrUserData(8,0)%>">
 		</td>
     </tr>
-    <%If CStr(agstrUserData(0,0)) <> CON_ASPIT Then%>
+<%End If%>
+    <%If CStr(agstrUserData(0,0)) <> CON_ASPIT And CStr(agstrUserData(0,0)) <> CON_SEIKYU_ONLY Then%>
     <tr>
 		<td>
 			<!-- マイメニュー設定 -->
@@ -1751,18 +1805,18 @@ End Select
 				End If
 				%>
 				<td width="4%" align="right">
-					<input type="radio" name="Mymenu" value="0" size="40" <%=xChk1%> onclick="afSetMymenu(0);">
+					<input type="radio" name="Mymenu" value="0" size="40" <%=xChk1%> id="id_Mymenu_0" onclick="afSetMymenu(0);">
 				</td>
-				<td width="10%" align="left">使用する</td>
+				<td width="10%" align="left"><label for="id_Mymenu_0">使用する</label></td>
 				<td width="4%" align="right">
-					<input type="radio" name="Mymenu" value="1" size="40" <%=xChk2%> onclick="afSetMymenu(1);">
+					<input type="radio" name="Mymenu" value="1" size="40" <%=xChk2%> id="id_Mymenu_1" onclick="afSetMymenu(1);">
 				</td>
-				<td width="10%" align="left">使用しない</td>
+				<td width="10%" align="left"><label for="id_Mymenu_1">使用しない</label></td>
 				<%If CStr(agstrUserData(0,0)) = CON_HONBU Then%>
 				<td width="5%" align="right">
-					<input type="radio" name="Mymenu" value="2" size="40" <%=xChk3%> onclick="afSetMymenu(2);">
+					<input type="radio" name="Mymenu" value="2" size="40" <%=xChk3%> id="id_Mymenu_2" onclick="afSetMymenu(2);">
 				</td>
-				<td width="34%" align="left">ﾏｲﾒﾆｭｰ + 本部統制ﾒﾆｭｰ</td>
+				<td width="34%" align="left"><label for="id_Mymenu_2">ﾏｲﾒﾆｭｰ + 本部統制ﾒﾆｭｰ</label></td>
 				<%Else%>
 				<td width="40%"></td>
 				<%End If%>
@@ -1804,13 +1858,13 @@ End Select
 				End If
 				%>
 				<td width="4%" align="right">
-					<input type="radio" name="Loginrireki" value="0" size="40" <%=xChk1%> onclick="afSetLoginrireki(0);">
+					<input type="radio" name="Loginrireki" value="0" size="40" <%=xChk1%> id="id_Loginrireki_0" onclick="afSetLoginrireki(0);">
 				</td>
-				<td width="10%" align="left">表示する</td>
+				<td width="10%" align="left"><label for="id_Loginrireki_0">表示する</label></td>
 				<td width="4%" align="right">
-					<input type="radio" name="Loginrireki" value="1" size="40" <%=xChk2%> onclick="afSetLoginrireki(1);">
+					<input type="radio" name="Loginrireki" value="1" size="40" <%=xChk2%> id="id_Loginrireki_1" onclick="afSetLoginrireki(1);">
 				</td>
-				<td width="10%" align="left">表示しない</td>
+				<td width="10%" align="left"><label for="id_Loginrireki_1">表示しない</label></td>
 				<td width="40%" align="left"></td>
 				<%If Request("hidLoginrireki") = "" Then%>
 				<input type="hidden" name="hidLoginrireki" value="<%=agstrUserData(10,0)%>">
@@ -1821,6 +1875,7 @@ End Select
 			</table>
 		</td>
     </tr>
+<%If CStr(agstrUserData(0,0)) <> CON_SEIKYU_ONLY Then%>
     <tr>
 		<td>
 			<!-- Email公開 -->
@@ -1849,13 +1904,13 @@ End Select
 				End If
 				%>
 				<td width="4%" align="right">
-					<input type="radio" name="Emailopen" value="0" size="40" <%=xChk1%> onclick="afSetEmailopen(0);">
+					<input type="radio" name="Emailopen" value="0" size="40" <%=xChk1%> id="id_Emailopen_0" onclick="afSetEmailopen(0);">
 				</td>
-				<td width="10%" align="left">公開する</td>
+				<td width="10%" align="left"><label for="id_Emailopen_0">公開する</label></td>
 				<td width="4%" align="right">
-					<input type="radio" name="Emailopen" value="1" size="40" <%=xChk2%> onclick="afSetEmailopen(1);">
+					<input type="radio" name="Emailopen" value="1" size="40" <%=xChk2%> id="id_Emailopen_1" onclick="afSetEmailopen(1);">
 				</td>
-				<td width="10%" align="left">公開しない</td>
+				<td width="10%" align="left"><label for="id_Emailopen_1">公開しない</label></td>
 				<td width="40%" align="left"></td>
 				<%If Request("hidEmailopen") = "" Then%>
 				<input type="hidden" name="hidEmailopen" value="<%=agstrUserData(11,0)%>">
@@ -1866,7 +1921,8 @@ End Select
 			</table>
 		</td>
     </tr>
-<%If CStr(agstrUserData(0,0)) <> CON_ASPIT and CStr(agstrUserData(0,0)) <> CON_SV Then	'管理者/SVR時はお客様情報更新使用不可%>
+<%End If%>
+<%If CStr(agstrUserData(0,0)) <> CON_ASPIT and CStr(agstrUserData(0,0)) <> CON_SV And CStr(agstrUserData(0,0)) <> CON_SEIKYU_ONLY Then	'管理者/SVR時はお客様情報更新使用不可%>
 <!--add sta Rev 10.11.8-->
     <tr>
 		<td>
@@ -1910,17 +1966,17 @@ End Select
 				End If
 				%>
 				<td width="4%" align="right">
-					<input type="radio" name="rdoCustomerInfo" value="1" size="40" <%=xChk1%> onclick="asjSetCustomerInfo(1);">
+					<input type="radio" name="rdoCustomerInfo" value="1" size="40" <%=xChk1%> id="id_rdoCustomerInfo_1" onclick="asjSetCustomerInfo(1);">
 				</td>
-				<td width="10%" align="left">可</td>
+				<td width="10%" align="left"><label for="id_rdoCustomerInfo_1">可</label></td>
 				<td width="4%" align="right">
-					<input type="radio" name="rdoCustomerInfo" value="2" size="40" <%=xChk2%> onclick="asjSetCustomerInfo(2);">
+					<input type="radio" name="rdoCustomerInfo" value="2" size="40" <%=xChk2%> id="id_rdoCustomerInfo_2" onclick="asjSetCustomerInfo(2);">
 				</td>
-				<td width="15%" align="left">可(請求情報含む)</td>
+				<td width="15%" align="left"><label for="id_rdoCustomerInfo_2">可(請求情報含む)</label></td>
 				<td width="4%" align="right">
-					<input type="radio" name="rdoCustomerInfo" value="0" size="40" <%=xChk3%> onclick="asjSetCustomerInfo(0);">
+					<input type="radio" name="rdoCustomerInfo" value="0" size="40" <%=xChk3%> id="id_rdoCustomerInfo_0" onclick="asjSetCustomerInfo(0);">
 				</td>
-				<td width="10%" align="left">不可</td>
+				<td width="10%" align="left"><label for="id_rdoCustomerInfo_0">不可</label></td>
 				<td width="19%" align="left"></td>
 				<%If Request("hidCustomerInfo") <> "" Then%>
 				<input type="hidden" name="hidCustomerInfo" value="<%=Request("hidCustomerInfo")%>">
@@ -1933,6 +1989,7 @@ End Select
     </tr>
 <!--add end Rev 10.11.8-->
 <%End If%>
+<%If CStr(agstrUserData(0,0)) <> CON_SEIKYU_ONLY Then%>
     <tr>
 		<td>
 			<!-- URLチェック -->
@@ -1967,6 +2024,7 @@ End Select
 			<input type="hidden" name="hidUrlCheck" value="<%=agstrUserData(12,0)%>">
 		</td>
     </tr>
+<%End If%>
 <%Select Case CStr(agstrUserData(0,0))%>
 <%Case CON_HONBU, CON_TENPO
 '--*本部・店舗の場合は CXDNEXT社SSO関連の項目を表示する
@@ -2009,13 +2067,13 @@ End Select
 				End If
 				%>
 				<td width="4%" align="right">
-					<input type="radio" name="rdoCXDNEXTKbn" value="0" size="40" <%=xChk1%> onclick="asjSetCXDNEXTKbn(0);">
+					<input type="radio" name="rdoCXDNEXTKbn" value="0" size="40" <%=xChk1%> id="id_rdoCXDNEXTKbn_0" onclick="asjSetCXDNEXTKbn(0);">
 				</td>
-				<td width="10%" align="left">使用する</td>
+				<td width="10%" align="left"><label for="id_rdoCXDNEXTKbn_0">使用する</label></td>
 				<td width="4%" align="right">
-					<input type="radio" name="rdoCXDNEXTKbn" value="1" size="40" <%=xChk2%> onclick="asjSetCXDNEXTKbn(1);">
+					<input type="radio" name="rdoCXDNEXTKbn" value="1" size="40" <%=xChk2%> id="id_rdoCXDNEXTKbn_1" onclick="asjSetCXDNEXTKbn(1);">
 				</td>
-				<td width="10%" align="left">使用しない</td>
+				<td width="10%" align="left"><label for="id_rdoCXDNEXTKbn_1">使用しない</label></td>
 				<td width="40%" align="left"></td>
 				<%If Request("hidCXDNEXTKbn") <> "" Then%>
 				<input type="hidden" name="hidCXDNEXTKbn" value="<%=Request("hidCXDNEXTKbn")%>">
@@ -2196,6 +2254,7 @@ End Select
 	<input type="hidden" name="hidSTenpo"       value="<%= Request("hidSTenpo")%>">
 	<input type="hidden" name="hidSEigyo"       value="<%= Request("hidSEigyo")%>">
 	<input type="hidden" name="hidSUser"        value="<%= Request("hidSUser")%>">
+	<input type="hidden" name="hidSSeikyu"      value="<%=Request("hidSSeikyu")%>">
 </form>
 	<tr>
 		<td>
@@ -2249,6 +2308,7 @@ End Select
 	<input type="hidden" name="hidSTenpo"       value="<%= Request("hidSTenpo")%>">
 	<input type="hidden" name="hidSEigyo"       value="<%= Request("hidSEigyo")%>">
 	<input type="hidden" name="hidSUser"        value="<%= Request("hidSUser")%>">
+	<input type="hidden" name="hidSSeikyu"      value="<%=Request("hidSSeikyu")%>">
 </form>
 </body>
 </html>
@@ -2270,6 +2330,7 @@ Sub asNewHTML()
 '*　　　　　　: 2010/11/08 Rev 10.11.8 お客様情報更新を追加　by 神田
 '*　　　　　　: 2011/01/26 Rev 11.1.26 利用者がSVR時の対応　by 神田
 '*　　　　　　: Rev 14.7.29  「CXDネクストSSO使用」項目追加　by 森川
+'*            : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '************************************************************************
 	Dim xIdx
 	Dim xIdx2
@@ -2344,11 +2405,16 @@ function afChkNewData(apRiyoKbn,apMenuCnt)
 			document.frmNew.hidTenpoName.value = frmNew.selTenpo.options[frmNew.selTenpo.selectedIndex].text
 		}
 	}
-	if (apRiyoKbn==3 || apRiyoKbn==4) {						//本部、店舗
+	if (apRiyoKbn==3 || apRiyoKbn==4 || apRiyoKbn==7) {		//本部、店舗、請求のみ利用
 		if (frmNew.selTenpo.value=='NOSELECT') {
-			alert('店舗を選択してください。')
-			frmNew.selTenpo.focus()
-			return false;
+			if (apRiyoKbn==7) {		//請求のみ利用
+				document.frmNew.hidTenpoCD.value = 0;
+				document.frmNew.hidTenpoName.value = "";
+			} else {
+				alert('店舗を選択してください。')
+				frmNew.selTenpo.focus()
+				return false;
+			}
 		} else {
 			document.frmNew.hidTenpoCD.value = frmNew.selTenpo.value		
 			document.frmNew.hidTenpoName.value = frmNew.selTenpo.options[frmNew.selTenpo.selectedIndex].text
@@ -2439,7 +2505,7 @@ function afChkNewData(apRiyoKbn,apMenuCnt)
 		return false;
 	}
 	}
-
+<%If CStr(agstrRiyoCD) <> CON_SEIKYU_ONLY Then%>
 	//IPアドレス入力チェック
 	moto = frmNew.ip.value
 	moto = new String(moto)
@@ -2465,6 +2531,7 @@ function afChkNewData(apRiyoKbn,apMenuCnt)
 		return false;
 	}
 	}
+<%End If%>
 	
 	<%
 	Select Case CStr(agstrRiyoCD)
@@ -2527,8 +2594,10 @@ function afChkNewData(apRiyoKbn,apMenuCnt)
 	document.frmNew.hidUserName.value = document.frmNew.uesrname.value
 	document.frmNew.hidPass.value = document.frmNew.pass.value
 	document.frmNew.hidMail.value = document.frmNew.mail.value
+<%If CStr(agstrRiyoCD) <> CON_SEIKYU_ONLY Then%>
 	document.frmNew.hidIPAdd.value = document.frmNew.ip.value
 	document.frmNew.hidUrlCheck.value = document.frmNew.urlCheck.value
+<%End If%>
 	<%
 	Select Case CStr(agstrRiyoCD)
     Case CON_HONBU, CON_TENPO
@@ -2617,12 +2686,14 @@ function afSetCode(apControl)
 }
 function asSetCXDNEXTCode()
 {
+<% If CStr(agstrRiyoCD) = CON_HONBU Or CStr(agstrRiyoCD) = CON_TENPO Then %>
     if (document.frmNew.txtCXDNEXT_CustomerCD.disabled == false){
         var xDefaultCustomerCD = document.getElementById("hidDefaultCXDCustomerCD_" + document.frmNew.selKigyo.value);
         if (xDefaultCustomerCD != null) {
             document.frmNew.txtCXDNEXT_CustomerCD.value = xDefaultCustomerCD.value;
         }
     }
+<% End If %>
 }
 //店舗コードセット
 function afSetCode2(apControl)
@@ -2646,7 +2717,7 @@ function afLoad(xTenpo,xRiyoCD)
 	if (xTenpo=='null') {
 		return false;
 	}
-	if (xRiyoCD=='1' || xRiyoCD>='5') {
+	if (xRiyoCD=='1' || xRiyoCD=='5' || xRiyoCD=='6') {
 		return false;
 	}
 	return true;
@@ -2820,7 +2891,7 @@ Select Case CStr(agstrRiyoCD)
 			</td>
 		</tr>
 		</table>
-	<%Case CON_HONBU, CON_TENPO%>
+	<%Case CON_HONBU, CON_TENPO, CON_SEIKYU_ONLY%>
 	<!-- 企業名 -->
 		<table width="100%" cellspacing="10" border="0" align="center">
 		<tr>
@@ -2916,16 +2987,16 @@ Select Case CStr(agstrRiyoCD)
 			    <img src="../image/mark/Hs-8pt.gif" WIDTH="30" HEIGHT="15">
 			</td>
 			<%If Request("hidKigensettei") = "1" Then%>
-			<td width="5%" align="right"><input type="radio" name="Kigensettei" value="0" onclick="afSetKigensetteiM(0);"></td>
-			<td width="15%" align="left">無期限</td>
-			<td width="5%" align="right"><input type="radio" name="Kigensettei" value="1" onclick="afSetKigensetteiY(1);" checked></td>
-			<td width="15%" align="left">有効期限設定</td>
+			<td width="5%" align="right"><input type="radio" name="Kigensettei" value="0" id="id_Kigensettei_0" onclick="afSetKigensetteiM(0);"></td>
+			<td width="15%" align="left"><label for="id_Kigensettei_0">無期限</label></td>
+			<td width="5%" align="right"><input type="radio" name="Kigensettei" value="1" id="id_Kigensettei_1" onclick="afSetKigensetteiY(1);" checked></td>
+			<td width="15%" align="left"><label for="id_Kigensettei_1">有効期限設定</label></td>
 			<td width="10%" align="left"><input type="text" name="Yukokigen" size="10" maxlength="3" value="<%=Request("hidYukokigen")%>" style = "ime-mode :disabled;"></td>
 			<%Else%>
-			<td width="5%" align="right"><input type="radio" name="Kigensettei" value="0" onclick="afSetKigensetteiM(0);" checked></td>
-			<td width="15%" align="left">無期限</td>
-			<td width="5%" align="right"><input type="radio" name="Kigensettei" value="1" onclick="afSetKigensetteiY(1);"></td>
-			<td width="15%" align="left">有効期限設定</td>
+			<td width="5%" align="right"><input type="radio" name="Kigensettei" value="0" id="id_Kigensettei_0" onclick="afSetKigensetteiM(0);" checked></td>
+			<td width="15%" align="left"><label for="id_Kigensettei_0">無期限</label></td>
+			<td width="5%" align="right"><input type="radio" name="Kigensettei" value="1" id="id_Kigensettei_1" onclick="afSetKigensetteiY(1);"></td>
+			<td width="15%" align="left"><label for="id_Kigensettei_1">有効期限設定</label></td>
 			<td width="10%" align="left"><input type="text" name="Yukokigen" size="10" maxlength="3" disabled="false" value="<%=agPassShokiti%>" style = "ime-mode :disabled;"></td>
 			<%End If%>
 			<td width="4%" align="left">日</td>
@@ -2958,6 +3029,7 @@ Select Case CStr(agstrRiyoCD)
 		</table>
     </td>
 </tr>
+<%If CStr(agstrRiyoCD) <> CON_SEIKYU_ONLY Then%>
 <tr>
 	<td>
 		<!-- IPアドレス -->
@@ -2970,7 +3042,8 @@ Select Case CStr(agstrRiyoCD)
 		</table>
     </td>
 </tr>
-<%If CStr(agstrRiyoCD) <> CON_ASPIT Then%>
+<%End If%>
+<%If CStr(agstrRiyoCD) <> CON_ASPIT And CStr(agstrRiyoCD) <> CON_SEIKYU_ONLY Then%>
 <tr>
 	<td>
 		<!-- マイメニュー設定 -->
@@ -2993,13 +3066,13 @@ Select Case CStr(agstrRiyoCD)
 					xChk3=" "
 		    End Select
 			%>
-		    <td width="4%" align="right"><input type="radio" name="Mymenu" value="0" size="40" <%=xChk1%> onclick="afSetMymenu(0);"></td>
-		    <td width="10%" align="left">使用する</td>
-		    <td width="4%" align="right"><input type="radio" name="Mymenu" value="1" size="40" <%=xChk2%> onclick="afSetMymenu(1);"></td>
-		    <td width="10%" align="left">使用しない</td>
+		    <td width="4%" align="right"><input type="radio" name="Mymenu" value="0" size="40" <%=xChk1%> id="id_Mymenu_0" onclick="afSetMymenu(0);"></td>
+		    <td width="10%" align="left"><label for="id_Mymenu_0">使用する</label></td>
+		    <td width="4%" align="right"><input type="radio" name="Mymenu" value="1" size="40" <%=xChk2%> id="id_Mymenu_1" onclick="afSetMymenu(1);"></td>
+		    <td width="10%" align="left"><label for="id_Mymenu_1">使用しない</label></td>
 			<%If CStr(agstrRiyoCD) = CON_HONBU Then%>
-		    <td width="5%" align="right"><input type="radio" name="Mymenu" value="2" size="40" <%=xChk3%> onclick="afSetMymenu(2);"></td>
-		    <td width="41%" align="left">ﾏｲﾒﾆｭｰ + 本部統制ﾒﾆｭｰ</td>
+		    <td width="5%" align="right"><input type="radio" name="Mymenu" value="2" size="40" <%=xChk3%> id="id_Mymenu_2" onclick="afSetMymenu(2);"></td>
+		    <td width="41%" align="left"><label for="id_Mymenu_2">ﾏｲﾒﾆｭｰ + 本部統制ﾒﾆｭｰ</label></td>
 		    <%Else%>
 		    <td width="47%"></td>
 		    <%End If%>
@@ -3023,15 +3096,16 @@ Select Case CStr(agstrRiyoCD)
 				xChk2="checked"
 			End If
 			%>
-		    <td width="4%" align="right"><input type="radio" name="Loginrireki" value="0" size="40" <%=xChk1%> onclick="afSetLoginrireki(0);"></td>
-		    <td width="10%" align="left">表示する</td>
-		    <td width="4%" align="right"><input type="radio" name="Loginrireki" value="1" size="40" <%=xChk2%> onclick="afSetLoginrireki(1);"></td>
-		    <td width="10%" align="left">表示しない</td>
+		    <td width="4%" align="right"><input type="radio" name="Loginrireki" value="0" size="40" <%=xChk1%> id="id_Loginrireki_0" onclick="afSetLoginrireki(0);"></td>
+		    <td width="10%" align="left"><label for="id_Loginrireki_0">表示する</label></td>
+		    <td width="4%" align="right"><input type="radio" name="Loginrireki" value="1" size="40" <%=xChk2%> id="id_Loginrireki_1" onclick="afSetLoginrireki(1);"></td>
+		    <td width="10%" align="left"><label for="id_Loginrireki_1">表示しない</label></td>
 		    <td width="47%" align="left"></td>
 		</tr>
 		</table>
     </td>
 </tr>
+<%If CStr(agstrRiyoCD) <> CON_SEIKYU_ONLY Then%>
 <tr>
 	<td>
 		<!-- Email公開 -->
@@ -3047,16 +3121,17 @@ Select Case CStr(agstrRiyoCD)
 				xChk2="checked"
 			End If
 			%>
-		    <td width="4%" align="right"><input type="radio" name="Emailopen" value="0" size="40" <%=xChk1%> onclick="afSetEmailopen(0);"></td>
-		    <td width="10%" align="left">公開する</td>
-		    <td width="4%" align="right"><input type="radio" name="Emailopen" value="1" size="40" <%=xChk2%> onclick="afSetEmailopen(1);"></td>
-		    <td width="10%" align="left">公開しない</td>
+		    <td width="4%" align="right"><input type="radio" name="Emailopen" value="0" size="40" <%=xChk1%> id="id_Emailopen_0" onclick="afSetEmailopen(0);"></td>
+		    <td width="10%" align="left"><label for="id_Emailopen_0">公開する</label></td>
+		    <td width="4%" align="right"><input type="radio" name="Emailopen" value="1" size="40" <%=xChk2%> id="id_Emailopen_1" onclick="afSetEmailopen(1);"></td>
+		    <td width="10%" align="left"><label for="id_Emailopen_1">公開しない</label></td>
 		    <td width="47%" align="left"></td>
 		</tr>
 		</table>
     </td>
 </tr>
-<%If CStr(agstrRiyoCD) <> CON_ASPIT and CStr(agstrRiyoCD) <> CON_SV Then	'管理者/SVR時はお客様情報更新使用不可%>
+<%End If%>
+<%If CStr(agstrRiyoCD) <> CON_ASPIT and CStr(agstrRiyoCD) <> CON_SV And CStr(agstrRiyoCD) <> CON_SEIKYU_ONLY Then	'管理者/SVR時はお客様情報更新使用不可%>
 <!--add sta Rev 10.11.8-->
 <tr>
 	<td>
@@ -3106,12 +3181,12 @@ Select Case CStr(agstrRiyoCD)
 				End Select
 			end if
 			%>
-		    <td width="4%" align="right"><input type="radio" name="rdoCustomerInfo" value="1" size="40" <%=xChk1%> onclick="asjSetCustomerInfo(1);"></td>
-		    <td width="5%" align="left">可</td>
-		    <td width="4%" align="right"><input type="radio" name="rdoCustomerInfo" value="2" size="40" <%=xChk2%> onclick="asjSetCustomerInfo(2);"></td>
-		    <td width="15%" align="left">可(請求情報含む)</td>
-		    <td width="4%" align="right"><input type="radio" name="rdoCustomerInfo" value="0" size="40" <%=xChk3%> onclick="asjSetCustomerInfo(0);"></td>
-		    <td width="10%" align="left">不可</td>
+		    <td width="4%" align="right"><input type="radio" name="rdoCustomerInfo" value="1" size="40" <%=xChk1%> id="id_rdoCustomerInfo_1" onclick="asjSetCustomerInfo(1);"></td>
+		    <td width="5%" align="left" ><label for="id_rdoCustomerInfo_1">可</label></td>
+		    <td width="4%" align="right"><input type="radio" name="rdoCustomerInfo" value="2" size="40" <%=xChk2%> id="id_rdoCustomerInfo_2" onclick="asjSetCustomerInfo(2);"></td>
+		    <td width="15%" align="left"><label for="id_rdoCustomerInfo_2">可(請求情報含む)</label></td>
+		    <td width="4%" align="right"><input type="radio" name="rdoCustomerInfo" value="0" size="40" <%=xChk3%> id="id_rdoCustomerInfo_0" onclick="asjSetCustomerInfo(0);"></td>
+		    <td width="10%" align="left"><label for="id_rdoCustomerInfo_0">不可</label></td>
 		    <td width="30%" align="left"></td>
 		</tr>
 		</table>
@@ -3119,6 +3194,7 @@ Select Case CStr(agstrRiyoCD)
 </tr>
 <!--add end Rev 10.11.8-->
 <%End If%>
+<%If CStr(agstrRiyoCD) <> CON_SEIKYU_ONLY Then%>
 <tr>
 	<td>
 		<!-- URLチェック -->
@@ -3146,6 +3222,7 @@ Select Case CStr(agstrRiyoCD)
 		</table>
     </td>
 </tr>
+<%End If%>
 <%Select Case CStr(agstrRiyoCD)%>
 <%Case CON_HONBU, CON_TENPO
 '--*本部・店舗の場合は CXDNEXT社SSO関連の項目を表示する
@@ -3181,13 +3258,13 @@ Select Case CStr(agstrRiyoCD)
 			End If
 			%>
 			<td width="4%" align="right">
-				<input type="radio" name="rdoCXDNEXTKbn" value="0" size="40" <%=xChk1%> onclick="asjSetCXDNEXTKbn(0);">
+				<input type="radio" name="rdoCXDNEXTKbn" value="0" size="40" <%=xChk1%> id="id_rdoCXDNEXTKbn_0" onclick="asjSetCXDNEXTKbn(0);">
 			</td>
-			<td width="10%" align="left">使用する</td>
+			<td width="10%" align="left"><label for="id_rdoCXDNEXTKbn_0">使用する</label></td>
 			<td width="4%" align="right">
-				<input type="radio" name="rdoCXDNEXTKbn" value="1" size="40" <%=xChk2%> onclick="asjSetCXDNEXTKbn(1);">
+				<input type="radio" name="rdoCXDNEXTKbn" value="1" size="40" <%=xChk2%> id="id_rdoCXDNEXTKbn_1" onclick="asjSetCXDNEXTKbn(1);">
 			</td>
-			<td width="10%" align="left">使用しない</td>
+			<td width="10%" align="left"><label for="id_rdoCXDNEXTKbn_1">使用しない</label></td>
 			<td width="47%" align="left"></td>
 		</tr>
 		</table>
@@ -3381,6 +3458,7 @@ Select Case CStr(agstrRiyoCD)
 <input type="hidden" name="hidSTenpo"       value="<%= Request("hidSTenpo")%>">
 <input type="hidden" name="hidSEigyo"       value="<%= Request("hidSEigyo")%>">
 <input type="hidden" name="hidSUser"        value="<%= Request("hidSUser")%>">
+<input type="hidden" name="hidSSeikyu"      value="<%=Request("hidSSeikyu")%>">
 
 <%if CStr(Request("hidCustomerInfo")) = "" then
 '初期表示時は初期値をそれぞれ設定
@@ -3463,6 +3541,7 @@ End Select
 	<input type="hidden" name="hidSTenpo"       value="<%= Request("hidSTenpo")%>">
 	<input type="hidden" name="hidSEigyo"       value="<%= Request("hidSEigyo")%>">
 	<input type="hidden" name="hidSUser"        value="<%= Request("hidSUser")%>">
+	<input type="hidden" name="hidSSeikyu"      value="<%= Request("hidSSeikyu")%>">
 </form>
 <form action="default.asp" method="post" name="frmBack" target="_parent">
 	<!-- 検索条件 -->
@@ -3482,6 +3561,7 @@ End Select
 	<input type="hidden" name="hidSTenpo"       value="<%= Request("hidSTenpo")%>">
 	<input type="hidden" name="hidSEigyo"       value="<%= Request("hidSEigyo")%>">
 	<input type="hidden" name="hidSUser"        value="<%= Request("hidSUser")%>">
+	<input type="hidden" name="hidSSeikyu"      value="<%= Request("hidSSeikyu")%>">
 </form>
 </body>
 </html>

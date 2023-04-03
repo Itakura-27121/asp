@@ -9,6 +9,7 @@
 '*              : Rev 15.1.16  勤怠シフト改修５次 by 内田
 '*              : Rev 15.9.1   自動チェックツールの判定箇所を修正 by 力久
 '*              : Rev 15.10.5  部署管理単位が１つ以上店舗単位管理の場合、従業員検索の部署セレクトが店舗連動するように修正 by 吉村
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 
 Sub asCreateJavascriptForSearch()
@@ -762,8 +763,8 @@ function asjDateChk(){
 			jFrom = new Date(parseInt($("#idFromYear").val()), $("#idFromMonth").val(), $("#idFromDay").val());
 			jTo = new Date(parseInt($("#idToYear").val()), $("#idToMonth").val()-1, $("#idToDay").val());
 			if (jFrom <= jTo){
-				$("#idFromYear").focus();
-				alert(MSG_ERR019);
+			    alert(MSG_ERR019);
+			    $("#idFromYear").focus();
 				return false;
 			}
 		}

@@ -13,6 +13,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*  更新履歴    : Rev 13.8.5  新規作成 by 森川
 '*              : Rev 14.2.24 総売/純売空入力可能対応 by tamura
 '*              : Rev 19.8.22 No.18_015 軽減税率対応⑥売上管理 by 廣瀬
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 	
 	
@@ -35,6 +36,7 @@ Sub asCreateJavascriptHtml_Meisai()
 
 <script type="text/javascript">
 <!--
+    <% Call csFuncIsNumeric2()%>
 
 <%'▼▼▼▼▼ 画面表示時に自動で実行する処理はここに記載して下さい ▼▼▼▼▼%>
 
@@ -132,7 +134,7 @@ $(function(){
 		var index = $(this).attr("id").substring(J_CON_TEXT_IDX);	//インデックスを切り出し
 		var tax;		//消費税
 		var taxrate = $("#idTaxRate"+index).val()	//消費税率の読み取り
-		var uriage = $(this).val().replace(/,/g,'');    //総売上からカンマを外したもの
+		var uriage = $(this).val().replace(/,/g,'')- 0;    //総売上からカンマを外したもの
 		
 		if(uriage == ""){
 			$("#idJunUriage"+index).text('');						//純売上にセット
@@ -142,8 +144,8 @@ $(function(){
 		        $("#idJunUriage"+index).text(0);			//純売上にセット
 		        $("#idHidJunUriage"+index).val(0);			//純売上(hidden)にセット
 		    } else {
-		        $("#idJunUriage"+index).text($(this).val());			//純売上にセット
-		        $("#idHidJunUriage"+index).val($(this).val());			//純売上(hidden)にセット
+		        $("#idJunUriage"+index).text(cfNumericToCommaString(uriage));			//純売上にセット
+		        $("#idHidJunUriage"+index).val(cfNumericToCommaString(uriage));			//純売上(hidden)にセット
 		    }
 		}
 
@@ -178,7 +180,6 @@ $(function(){
 
     // --標準税率分・軽減税率分入力時の処理
 	$(".ReducedTaxRate").live("change", function(){
-        
 	    var id = $(this).attr("id").split("_"); //id名を分割
 	    var index = id[1];                      //インデックスを切り出し
         
@@ -216,9 +217,11 @@ $(function(){
 		
         $(".CanmaFormat").live("change",function () {
 			if($(this).val() != "" || ($(this).hasClass("SouUriage") == false)){
-            	afCanmaFormat(this);
+			    csFuncIsNumeric2(this,this.maxLength,0);
+			    afCanmaFormat(this);
+			    
             }
-		}); 
+        }); 
 
 })
 

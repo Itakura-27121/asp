@@ -16,6 +16,7 @@ const NAME_MAXLENGTH=20
 '*                  : 2010/12/01 Rev 10.12.1 終了日付を追加　by 神田
 '*                  : 2015/04/14 Rev 15.4.14 "部門名称"における禁則文字種の追加 by 藤本
 '*            　　　: Rev 17.9.5 No.17_020 発注締不正データ防止完全対応(s-14) by 吉村み
+'*                  : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
 '************************************************************************
 
 
@@ -702,12 +703,20 @@ on error resume next
 		'ﾒｯｾｰｼﾞ表示
 			CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 			call asDisplayMsg(99)
-		else
-			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-			call asDisplayMsg(6)
 		end if
 	
 	end if
+
+    'PM_請求システム連携_請求階層3プロシージャ実行
+    If Not(afProcedureSeikyuKaiso3()) Then
+		Call asDisplayMsg(99)
+        Exit sub
+    else
+        CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+		call asDisplayMsg(6)
+	End If
+
+
 	'データベース接続解除
 	call cfCloseDatabase
 End sub
@@ -895,15 +904,66 @@ on error resume next
 	'ﾒｯｾｰｼﾞ表示
 		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 		call asDisplayMsg(99)
-	else
-		CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-		call asDisplayMsg(4)
 	end if
+
+    'PM_請求システム連携_請求階層3プロシージャ実行
+    If Not(afProcedureSeikyuKaiso3()) Then
+        call asDisplayMsg(99)
+        Exit sub
+    else
+        CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+		call asDisplayMsg(4)
+	End If
 	
 	'データベース接続解除
 	call cfCloseDatabase
 	
 End sub
+%>
+
+<%
+function afProcedureSeikyuKaiso3()
+'************************************************************************
+'*  関数名      : function afProcedureSeikyuKaiso3()
+'*  機能概要    : プロシージャ実行して(aspitdbext2012.aspit_seikyu.dbo.M_請求階層3)データ更新
+'*  引数        : 無し
+'*  戻り値      : True : 成功  ,  False : 失敗
+'*  備考        :
+'*  更新履歴    : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
+'************************************************************************
+	Dim xSql
+	Dim apstrDetail
+	Dim apstrMessage
+
+    afProcedureSeikyuKaiso3 = false
+
+    On Error Resume Next
+
+    'プロシージャを実行
+    xSql = ""
+	xSql = xSql & "EXEC [dbo].[PM_請求システム連携_請求階層3] "
+	xSql = xSql & " @numUserKbn=3"
+	xSql = xSql & ",@numKaisou1Cd=" &aglngKigyoCd 
+    xSql = xSql & ",@numKaisou2Cd=" &aglngTenpoCd 
+    xSql = xSql & ",@numKaisou3Cd=" &aglngBumonCd
+    xSql = xSql & ",@numInsertFlg=1"
+
+    'クエリ実行
+	objConn.execute xSql
+
+    'DBエラー発生時処理
+	If err<>0 Then
+		apstrMessage = MSG_ERR001
+		apstrDetail = "afProcedureSeikyuKaiso3(meisai.asp):" & err.Description & "【SQL】" & xSql
+		Call csOutputLogTxt(err.number, apstrDetail, "Error", Session("PROCID"))
+        Call csInsErrLog(2, "請求システムマスタ連携_異常終了。[PM_請求システム連携_請求階層3]の再実行が必要です。【SQL】："& xSql)
+		apintErrCd = 99
+		Exit Function
+	End If
+
+    afProcedureSeikyuKaiso3 = true
+
+End function
 %>
 
 <%

@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 16.3.28  大分類、中分類ヘッダ表示対応 by 末永
 '*              : Rev 18.11.14 No.18_006 同一食材の棚卸入力同時更新(s-784) by 石川
 '*              : Rev 19.11.19 No.19_035  ios12,android9対応(s-978) by 川浪
+'*              : Rev 23.2.8   V2A9-398 棚卸関連機能の改修（先行着手分) by 村山
 '************************************************************************
 
 
@@ -187,6 +188,7 @@ Sub asCreateHtml_MeisaiSearch_Result_smartp()
 '*  更新履歴    : Rev 15.2.4   No.14_045 新在庫棚卸管理システム 新規作成 by 吉村
 '*              : Rev 18.11.14 No.18_006 同一食材の棚卸入力同時更新(s-784) by 石川
 '*              : Rev 19.11.19 No.19_035  ios12,android9対応(s-978) by 川浪
+'*              : Rev 23.2.8   V2A9-398 棚卸関連機能の改修（先行着手分) by 村山
 '************************************************************************
     Dim xMaxPage            '総ページ数
     Dim xstrZenTanaoroshiDateText
@@ -212,12 +214,12 @@ Sub asCreateHtml_MeisaiSearch_Result_smartp()
     </div>
     <div class="clearfix">
         <span class="right forLinkText" onclick="asShowDescription(this, 'TGF200_TanaKingakuTotal_smartphone')">
-            <% cwStr(cfIIf(apblnIsEndDate, "前月末棚卸金額", "前回棚卸金額")) %>：<span id="idTextZenTanaKingaku"><% awFormatKingaku(apcurZenTanaKingakuText) %></span>円
+            <% cwStr(cfIIf(apblnIsEndDate, "前月末棚卸金額", "前回棚卸金額")) %>：<span id="idTextZenTanaKingaku"><% awFormatKingaku(apcurOutputZenTanaKingakuText) %></span>円
         </span>
     </div>
     <div class="clearfix">
         <span class="right forLinkText" onclick="asShowDescription(this, 'TGF200_TanaKingakuTotal_smartphone')">
-            今回棚卸金額：<span id="idTextKonTanaKingaku"><% awFormatKingaku(apcurKonTanaKingakuText) %></span>円
+            今回棚卸金額：<span id="idTextKonTanaKingaku"><% awFormatKingaku(apcurOutputKonTanaKingakuText) %></span>円
         </span>
     </div>
 </div>
@@ -356,6 +358,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_smartp(ByRef rIdx)
 '*  備考        : 
 '*  更新履歴    : Rev 15.2.4   No.14_045 新在庫棚卸管理システム 新規作成 by 吉村
 '*              : Rev 15.9.15  No.15_050 エラー検知、操作ログ取得 取扱終了分表示対応 by 吉村
+'*              : Rev 23.2.8   V2A9-398 棚卸関連機能の改修（先行着手分) by 村山
 '************************************************************************
     Const IDX_ROW_NUMBER            = 0
     Const IDX_HACCHU_BUNRUI         = 2
@@ -382,6 +385,8 @@ Sub asCreateHtml_MeisaiSearch_TableField_smartp(ByRef rIdx)
     Const IDX_T_ZEN_TANA_AMOUNT     = 23
     Const IDX_T_NYUKO_AMOUNT        = 24
     Const IDX_T_SHUKKO_AMOUNT       = 25
+    Const IDX_OUTPUT_TANA_TANKA     = 32
+    Const IDX_OUTPUT_TANA_KINGAKU   = 33
     Dim xRowNumber
     Dim xRowNumber2
     Dim xRowSpan
@@ -518,10 +523,10 @@ Sub asCreateHtml_MeisaiSearch_TableField_smartp(ByRef rIdx)
             <% cwStr(aparrRecordTbl(IDX_TANA_TANI_NAME, rIdx + xRow - 1)) %>
         </td>
         <td>
-            ［評価単価］<% awFormatTanka(aparrRecordTbl(IDX_TANA_TANKA, rIdx + xRow - 1)) %>
+            ［評価単価］<% awFormatTanka(aparrRecordTbl(IDX_OUTPUT_TANA_TANKA, rIdx + xRow - 1)) %>
             <input type="hidden" id="curConvertRate_<% cwStr(xRowNumber) %>_<% cwStr(xRowNumber2) %>" value="<% cwStr(aparrRecordTbl(IDX_CONVERT_RATE, rIdx + xRow - 1)) %>" />
-            <input type="hidden" id="curTanaTanka_<% cwStr(xRowNumber) %>_<% cwStr(xRowNumber2) %>" value="<% cwStr(aparrRecordTbl(IDX_TANA_TANKA, rIdx + xRow - 1)) %>" />
-            <input type="hidden" id="curTanaKingaku_<% cwStr(xRowNumber) %>_<% cwStr(xRowNumber2) %>" value="<% cwStr(aparrRecordTbl(IDX_TANA_KINGAKU, rIdx + xRow - 1)) %>" />
+            <input type="hidden" id="curTanaTanka_<% cwStr(xRowNumber) %>_<% cwStr(xRowNumber2) %>" value="<% cwStr(aparrRecordTbl(IDX_OUTPUT_TANA_TANKA, rIdx + xRow - 1)) %>" />
+            <input type="hidden" id="curTanaKingaku_<% cwStr(xRowNumber) %>_<% cwStr(xRowNumber2) %>" value="<% cwStr(aparrRecordTbl(IDX_OUTPUT_TANA_KINGAKU, rIdx + xRow - 1)) %>" />
         </td>
     </tr>
     <% If apblnShowSupportButton Then %>

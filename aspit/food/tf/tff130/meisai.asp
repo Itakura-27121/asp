@@ -14,6 +14,7 @@
 '*  機能概要　　　: 明細画面を表示
 '*  備考　　　　　: 
 '*  更新履歴　　　: Rev 12.12.6 新規作成 by 神田
+'*                : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 %>
 
@@ -1006,7 +1007,7 @@ Dim xMeisaiStartFlag
 <table width="100%">
 	<tr>
 		<td class="cell_header cell_center" width="65px" nowrap rowspan="2">伝票番号</td>
-		<td class="cell_header cell_center" width="70px" nowrap>購入日</td>
+		<td class="cell_header cell_center" width="85px" nowrap>購入日</td>
 		<td class="cell_header cell_center" width="auto" nowrap>購入金額計</td>
 		<td class="cell_header cell_center" width="40px" nowrap>確認</td>
 	</tr>

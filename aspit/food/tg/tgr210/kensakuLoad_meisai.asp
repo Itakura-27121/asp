@@ -16,6 +16,7 @@ Response.Clear()
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*      		: Rev 15.10.6 発注分類の開始日終了日の絞り込み判断を修正 by 森川
 '*              : Rev 18.2.22 No.17_082 未検品一覧、棚卸一覧表、棚卸記入表のタイムアウトエラー改善 (s-814) By 矢俣
+'*              : Rev 23.2.8 V2A9-398 棚卸関連機能の改修（先行着手分） by 村山
 '************************************************************************
 	Dim aplngTanaoroshiKinSum_DaiBunrui
 	Dim aplngTanaoroshiKinSum_ChuBunrui
@@ -432,6 +433,7 @@ Function afGetWorkDataList()
 '*  更新履歴    : Rev 15.2.4 新規作成 by 藤本
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 21.10.26 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
+'*              : Rev 23.2.8 V2A9-398 棚卸関連機能の改修（先行着手分） By 村山
 '************************************************************************
     Dim xSql
     Dim xSql_HyojiMeisai
@@ -517,6 +519,9 @@ Function afGetWorkDataList()
 	xSql = xSql & "  , ISNULL([合計用棚卸金額],0) AS 合計用棚卸金額"
 	xSql = xSql & "  , ISNULL([合計用実棚卸金額],0) AS 合計用実棚卸金額"
 	xSql = xSql & "  , M_企業.企業略称"
+    xSql = xSql & "  , [棚卸単価_出力用]"
+	xSql = xSql & "  , [合計用棚卸金額_出力用]"
+	xSql = xSql & "  , [合計用実棚卸金額_出力用]"
 	xSql = xSql & " FROM [SVG_棚卸一覧表2015]  WITH(NOLOCK)"
 	xSql = xSql & " INNER JOIN M_企業 "
 	xSql = xSql & "    ON M_企業.企業CD = [SVG_棚卸一覧表2015].企業CD "
@@ -1022,14 +1027,15 @@ Sub asCreateHtml_MeisaiSearch_TableField_HyojijunFooter(ByVal vIdx)
 '*  引数        : ByVal vIdx : インデックス
 '*  備考        : 
 '*  更新履歴    : Rev 15.2.4 新規作成 by 藤本
+'*              : Rev 23.2.8 V2A9-398 棚卸関連機能の改修（先行着手分） By 村山
 '************************************************************************
-	aplngTanaoroshiKinSum_SyuturyokuTanni = aplngTanaoroshiKinSum_SyuturyokuTanni + CDbl(aparrRecordTbl(P_CON_COL_TANAOROSHI_GOKEI_KIN,vIdx))
-	aplngTanaoroshiKinSum_SyuturyokuTanni_Jittana = aplngTanaoroshiKinSum_SyuturyokuTanni_Jittana + CDbl(aparrRecordTbl(P_CON_COL_TANAOROSHI_JITTANA_GOKEI_KIN,vIdx))
+	aplngTanaoroshiKinSum_SyuturyokuTanni = aplngTanaoroshiKinSum_SyuturyokuTanni + CCur(aparrRecordTbl(P_CON_COL_SHUTSURYOKU_TANAOROSHI_KIN,vIdx))
+	aplngTanaoroshiKinSum_SyuturyokuTanni_Jittana = aplngTanaoroshiKinSum_SyuturyokuTanni_Jittana + CCur(aparrRecordTbl(P_CON_COL_SHUTSURYOKU_JITTANA_KIN,vIdx))
 	
 	If( apintHyojijun = P_CON_HYOJIJUN_SHOKUZAI_DAI_CHU )Then
 	'食材大分類/中分類順におけるヘッダ・フッタ出力・集計変数への足し込み・初期化
-        aplngTanaoroshiKinSum_DaiBunrui       = aplngTanaoroshiKinSum_DaiBunrui   + CDbl(aparrRecordTbl(P_CON_COL_TANAOROSHI_GOKEI_KIN,vIdx))
-        aplngTanaoroshiKinSum_ChuBunrui       = aplngTanaoroshiKinSum_ChuBunrui   + CDbl(aparrRecordTbl(P_CON_COL_TANAOROSHI_GOKEI_KIN,vIdx))
+        aplngTanaoroshiKinSum_DaiBunrui       = aplngTanaoroshiKinSum_DaiBunrui   + CCur(aparrRecordTbl(P_CON_COL_SHUTSURYOKU_TANAOROSHI_KIN,vIdx))
+        aplngTanaoroshiKinSum_ChuBunrui       = aplngTanaoroshiKinSum_ChuBunrui   + CCur(aparrRecordTbl(P_CON_COL_SHUTSURYOKU_TANAOROSHI_KIN,vIdx))
 		If( vIdx = aplngRecordCnt - 1 )Then
 			Call asCreateHtml_MeisaiSearch_TableField_DaiAndChuBunruiFooter(vIdx)
 			aplngTanaoroshiKinSum_DaiBunrui = 0
@@ -1049,8 +1055,8 @@ Sub asCreateHtml_MeisaiSearch_TableField_HyojijunFooter(ByVal vIdx)
 	
 	If( apintShuturyokuTanni = P_CON_SHUTURYOKU_TANNI_TENPO_HACCHU )Then
 	'店舗単位(発注分類単位)におけるヘッダ・フッタ出力・集計変数への足し込み・初期化
-        aplngTanaoroshiKinSum_HacchuBunrui         = aplngTanaoroshiKinSum_HacchuBunrui         + CDbl(aparrRecordTbl(P_CON_COL_TANAOROSHI_GOKEI_KIN,vIdx))
-        aplngTanaoroshiKinSum_HacchuBunrui_Jittana = aplngTanaoroshiKinSum_HacchuBunrui_Jittana + CDbl(aparrRecordTbl(P_CON_COL_TANAOROSHI_JITTANA_GOKEI_KIN,vIdx))
+        aplngTanaoroshiKinSum_HacchuBunrui         = aplngTanaoroshiKinSum_HacchuBunrui         + CCur(aparrRecordTbl(P_CON_COL_SHUTSURYOKU_TANAOROSHI_KIN,vIdx))
+        aplngTanaoroshiKinSum_HacchuBunrui_Jittana = aplngTanaoroshiKinSum_HacchuBunrui_Jittana + CCur(aparrRecordTbl(P_CON_COL_SHUTSURYOKU_JITTANA_KIN,vIdx))
 		If( vIdx = aplngRecordCnt - 1 )Then
 			Call asCreateHtml_MeisaiSearch_TableField_HacchuBunruiFooter(vIdx)
 			aplngTanaoroshiKinSum_HacchuBunrui = 0
@@ -1196,6 +1202,7 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
 '*  備考        : 
 '*  更新履歴    : Rev 15.2.4 新規作成 by 藤本
 '*              : Rev 21.11.11 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
+'*              : Rev 23.2.8 V2A9-398 棚卸関連機能の改修（先行着手分） by 村山
 '************************************************************************
     Const IDX_SHOKUZAI_CODE     = 19
     Const IDX_SHOKUZAI_NAME     = 20
@@ -1205,6 +1212,8 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
     Const IDX_TANAOROSHI_TANNI  = 27
     Const IDX_TANKA             = 25
     Const IDX_TANAOROSHI_KIN    = 30
+    Const IDX_SHUTSURYOKU_TANKA = 33
+    Const IDX_SHUTSURYOKU_TANAOROSHI_KIN  = 34
     
     'RowSpanの計算
     Dim xShokuzaiMeiOutputFlg
@@ -1255,25 +1264,25 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
 <% End If %>
     <% If( apintJittanaMinyuryokuHyojiKubun = P_CON_JITTANA_MINYURYOKU_HYOJI_KUBUN_YES )Then %>
 	    <td class="<% cwStr(apstrCellBGColor) %> cell_right" nowrap>
-	         <% cwStr(FormatNumber(CDbl(aparrRecordTbl(IDX_TANAOROSHI_SU, vIdx)),3,True,False,True)) %>
+	         <% cwStr(FormatNumber(CCur(aparrRecordTbl(IDX_TANAOROSHI_SU, vIdx)),3,True,False,True)) %>
 	    </td>
 	    <td class="<% cwStr(apstrCellBGColor) %> cell_left" nowrap>
 	         <span style="color:red;"><% = cfIIf( CDbl(aparrRecordTbl(IDX_RIRONCHI_FLG, vIdx)) = 1 , "*" , "") %></span>
 	    </td>
 	<% Else %>
 	    <td class="<% cwStr(apstrCellBGColor) %> cell_right" colspan="2" nowrap>
-	         <% cwStr(FormatNumber(CDbl(aparrRecordTbl(IDX_TANAOROSHI_SU, vIdx)),3,True,False,True)) %>
+	         <% cwStr(FormatNumber(CCur(aparrRecordTbl(IDX_TANAOROSHI_SU, vIdx)),3,True,False,True)) %>
 	    </td>
 	<% End If %>
     <td class="<% cwStr(apstrCellBGColor) %> cell_center" nowrap>
          <% cwStr(aparrRecordTbl(IDX_TANAOROSHI_TANNI, vIdx)) %>
     </td>
     <td class="<% cwStr(apstrCellBGColor) %> cell_right" nowrap>
-         <% cwStr(FormatNumber(CDbl(aparrRecordTbl(IDX_TANKA, vIdx)),2,True,False,True)) %>
+         <% cwStr(FormatNumber(CCur(aparrRecordTbl(IDX_SHUTSURYOKU_TANKA, vIdx)),2,True,False,True)) %>
     </td>
 <% If( xShokuzaiMeiOutputFlg = 1 )Then %>
     <td class="<% cwStr(apstrCellBGColor) %> cell_right" rowspan="<% cwStr(xShokuzaiMeiRowSpan) %>" nowrap>
-         <% cwStr(FormatNumber(CDbl(aparrRecordTbl(IDX_TANAOROSHI_KIN, vIdx)),False,True,False,True)) %>
+         <% cwStr(FormatNumber(CCur(aparrRecordTbl(IDX_SHUTSURYOKU_TANAOROSHI_KIN, vIdx)),False,True,False,True)) %>
     </td>
 <% End If %>
 </tr>

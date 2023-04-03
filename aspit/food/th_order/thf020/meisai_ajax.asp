@@ -57,6 +57,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 21.12.9  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '*              : Rev 22.2.18  No.318 レスポンス改善対応（s-1144） by 西野
 '*              : Rev 22.4.7   No.321 発注支援機能の強化（s-1149） by 川上
+'*              : Rev 23.3.3   V2A9-447 発注支援システムにおける発注入力自動更新機能（s-1204） by 吉村
 '************************************************************************
 	'■変数宣言
 	Dim apProcessingResult	                                    '処理結果(P_CON_AJAX_RESULT_～～が格納される)
@@ -162,6 +163,7 @@ Response.Charset = "Shift_JIS"
     apintHatchuSupportCalculateKubun = cfRequestToCLng("intHatchuSupportCalculateKubun", 0)
     apintHatchuSupportFloorFlag = cfRequestToCLng("intHatchuSupportFloorFlag", 1)
     apintHatchuSupportYouhiKubun = cfRequestToCLng("intHatchuSupportYouhiKubun", 1)
+    apintHacchuSupportUriageShukkoMishoriKamiKubun = cfRequestToCLng("intHacchuSupportUriageShukkoMishoriKamiKubun", 0)
     apstrTanaoroshiDate = cfRequestToCStr("strTanaoroshiDate")
     apstrUriageShukkoDate = cfRequestToCStr("strUriageShukkoDate")
     apintHatchuAmountPatternKubun = cfRequestToCLng("intHatchuAmountPatternKubun", P_CON_HATCHU_AMOUNT_PATTERN_KUBUN_NONE) 
@@ -2530,6 +2532,7 @@ Function afUpdateHatchuSupportColumn()
 '*              : Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 19.6.18  No.19_007 イートアンド新受発注対応 by 松尾
 '*              : Rev 21.8.5   No.253 SESSIONID削除 AspitID追加 by 横尾  
+'*              : Rev 23.3.3   V2A9-447 発注支援システムにおける発注入力自動更新機能（s-1204） by 吉村
 '************************************************************************
     Dim xSql
     Dim xTempCnt
@@ -2698,6 +2701,10 @@ Function afUpdateHatchuSupportColumn()
     xCalculateSqlParts = xCalculateSqlParts & "    - (ISNULL(wk_仕入伝票.発注想定日後の仕入数量, 0) + ISNULL(wk_振替入庫.発注想定日後の振替数量, 0)) "
     xCalculateSqlParts = xCalculateSqlParts & "    + (ISNULL(wk_出庫.発注想定日後の出庫数量, 0) + ISNULL(wk_返品伝票.発注想定日後の返品数量, 0) + ISNULL(wk_振替出庫.発注想定日後の振替数量, 0)) "
     xCalculateSqlParts = xCalculateSqlParts & "    + ISNULL(wk_入出荷予定伝票.発注想定日までの未検品_入庫, 0) - ISNULL(wk_入出荷予定伝票.発注想定日までの未検品_返品, 0)"
+    If apintHacchuSupportUriageShukkoMishoriKamiKubun = 1 Then
+        '発注支援売上出庫未処理加味する
+        xCalculateSqlParts = xCalculateSqlParts & " - ISNULL(wk_売上出庫未処理.売上数量, ISNULL(wk_速報売上出庫未処理.売上数量, 0))"
+    End If
     xSql = xSql & "      LEFT JOIN ( "
     xSql = xSql & "        SELECT [G_在庫F].[企業CD] "
     xSql = xSql & "              ,[G_在庫F].[店舗CD] "
@@ -2859,6 +2866,86 @@ Function afUpdateHatchuSupportColumn()
     Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0)         '部門CD
     Call xParameterList.AddVarchar(Left(apstrCreateDateTime, 10), 10)   '作成日時
     Call xParameterList.AddVarchar(xHatchuSoteibi, 10)                  '発注想定日
+    If apintHacchuSupportUriageShukkoMishoriKamiKubun = 1 Then
+        '発注支援売上出庫未処理加味する
+        '・メニュー別売上数×レシピ展開数
+        xSql = xSql & " LEFT JOIN ("
+        xSql = xSql & "     SELECT "
+        xSql = xSql & "      [A_日別ﾒﾆｭｰF].[企業CD]"
+        xSql = xSql & "     ,[A_日別ﾒﾆｭｰF].[店舗CD]"
+        xSql = xSql & "     ,[TMP_レシピ展開_メニュー].[企業食材CD]"
+        xSql = xSql & "     ,Convert(Money, SUM(ROUND([A_日別ﾒﾆｭｰF].[数量] * [TMP_レシピ展開_メニュー].[食材利用量], 3))) AS 売上数量"
+        xSql = xSql & "      FROM [A_日別ﾒﾆｭｰF] WITH(NOLOCK)"
+        xSql = xSql & "      LEFT JOIN [M_店舗] WITH(NOLOCK)"
+        xSql = xSql & "      ON [M_店舗].[企業CD] = [A_日別ﾒﾆｭｰF].[企業CD]"
+        xSql = xSql & "      AND [M_店舗].[店舗CD] = [A_日別ﾒﾆｭｰF].[店舗CD]"
+        xSql = xSql & "      LEFT JOIN [TMP_レシピ展開_メニュー]"
+        xSql = xSql & "      ON [TMP_レシピ展開_メニュー].[企業CD] = [M_店舗].[企業CD]"
+        xSql = xSql & "      AND [TMP_レシピ展開_メニュー].[業態CD] = [M_店舗].[業態CD]"
+        xSql = xSql & "      AND [TMP_レシピ展開_メニュー].[店舗CD] = [M_店舗].[店舗CD]"
+        xSql = xSql & "      AND [TMP_レシピ展開_メニュー].[ﾒﾆｭｰCD] = [A_日別ﾒﾆｭｰF].[ﾒﾆｭｰCD]"
+        xSql = xSql & "      AND [TMP_レシピ展開_メニュー].[開始日] <= [A_日別ﾒﾆｭｰF].[売上日]"
+        xSql = xSql & "      AND [TMP_レシピ展開_メニュー].[終了日] > [A_日別ﾒﾆｭｰF].[売上日]"
+        xSql = xSql & "      WHERE [A_日別ﾒﾆｭｰF].[企業CD] = ?"
+        xSql = xSql & "      AND [A_日別ﾒﾆｭｰF].[店舗CD] = ?"
+        xSql = xSql & "      AND [A_日別ﾒﾆｭｰF].[売上日] IN (FORMAT(DATEADD(DAY, -1, GETDATE()), 'yyyy/MM/dd'), FORMAT(GETDATE(), 'yyyy/MM/dd'))"
+        xSql = xSql & "      AND [TMP_レシピ展開_メニュー].[自動生産入庫対象フラグ] = 0"
+        xSql = xSql & "      AND ([TMP_レシピ展開_メニュー].[出庫対象フラグ] = 1 OR [TMP_レシピ展開_メニュー].[自動生産出庫対象フラグ] = 1)"
+        xSql = xSql & "      AND EXISTS (SELECT * FROM [G_売上出庫対象F] WITH(NOLOCK)"
+        xSql = xSql & "      WHERE [G_売上出庫対象F].[企業CD] = [A_日別ﾒﾆｭｰF].[企業CD]"
+        xSql = xSql & "      AND [G_売上出庫対象F].[店舗CD] = [A_日別ﾒﾆｭｰF].[店舗CD]"
+        xSql = xSql & "      AND [G_売上出庫対象F].[売上日] = [A_日別ﾒﾆｭｰF].[売上日]"
+        xSql = xSql & "     )"
+        xSql = xSql & "      GROUP BY"
+        xSql = xSql & "      [A_日別ﾒﾆｭｰF].[企業CD]"
+        xSql = xSql & "     ,[A_日別ﾒﾆｭｰF].[店舗CD]"
+        xSql = xSql & "     ,[TMP_レシピ展開_メニュー].[企業食材CD]"
+        xSql = xSql & ") AS wk_売上出庫未処理 "
+        xSql = xSql & "  ON wk_売上出庫未処理.[企業CD]     = [G_在庫F].[企業CD] "
+        xSql = xSql & " AND wk_売上出庫未処理.[店舗CD]     = [G_在庫F].[店舗CD] "
+        xSql = xSql & " AND wk_売上出庫未処理.[企業食材CD] = [G_在庫F].[企業食材CD] "
+        '・速報メニュー別売上数×レシピ展開数 (※該当日の通常売上がない場合のみ)
+        xSql = xSql & " LEFT JOIN ("
+        xSql = xSql & "     SELECT "
+        xSql = xSql & "      [A_速報_日別ﾒﾆｭｰF].[企業CD]"
+        xSql = xSql & "     ,[A_速報_日別ﾒﾆｭｰF].[店舗CD]"
+        xSql = xSql & "     ,[TMP_レシピ展開_メニュー].[企業食材CD]"
+        xSql = xSql & "     ,Convert(Money, SUM(ROUND([A_速報_日別ﾒﾆｭｰF].[数量] * [TMP_レシピ展開_メニュー].[食材利用量], 3))) AS 売上数量"
+        xSql = xSql & "      FROM [A_速報_日別ﾒﾆｭｰF] WITH(NOLOCK)"
+        xSql = xSql & "      LEFT JOIN [M_店舗] WITH(NOLOCK)"
+        xSql = xSql & "      ON [M_店舗].[企業CD] = [A_速報_日別ﾒﾆｭｰF].[企業CD]"
+        xSql = xSql & "      AND [M_店舗].[店舗CD] = [A_速報_日別ﾒﾆｭｰF].[店舗CD]"
+        xSql = xSql & "      LEFT JOIN [TMP_レシピ展開_メニュー]"
+        xSql = xSql & "      ON [TMP_レシピ展開_メニュー].[企業CD] = [M_店舗].[企業CD]"
+        xSql = xSql & "      AND [TMP_レシピ展開_メニュー].[業態CD] = [M_店舗].[業態CD]"
+        xSql = xSql & "      AND [TMP_レシピ展開_メニュー].[店舗CD] = [M_店舗].[店舗CD]"
+        xSql = xSql & "      AND [TMP_レシピ展開_メニュー].[ﾒﾆｭｰCD] = [A_速報_日別ﾒﾆｭｰF].[ﾒﾆｭｰCD]"
+        xSql = xSql & "      AND [TMP_レシピ展開_メニュー].[開始日] <= [A_速報_日別ﾒﾆｭｰF].[売上日]"
+        xSql = xSql & "      AND [TMP_レシピ展開_メニュー].[終了日] > [A_速報_日別ﾒﾆｭｰF].[売上日]"
+        xSql = xSql & "      WHERE [A_速報_日別ﾒﾆｭｰF].[企業CD] = ?"
+        xSql = xSql & "      AND [A_速報_日別ﾒﾆｭｰF].[店舗CD] = ?"
+        xSql = xSql & "      AND [A_速報_日別ﾒﾆｭｰF].[売上日] IN (FORMAT(DATEADD(DAY, -1, GETDATE()), 'yyyy/MM/dd'), FORMAT(GETDATE(), 'yyyy/MM/dd'))"
+        xSql = xSql & "      AND NOT EXISTS "
+        xSql = xSql & "      (SELECT * FROM [A_日別ﾒﾆｭｰF] WITH(NOLOCK) "
+        xSql = xSql & "       WHERE [A_日別ﾒﾆｭｰF].[企業CD] = [A_速報_日別ﾒﾆｭｰF].[企業CD]"
+        xSql = xSql & "       AND [A_日別ﾒﾆｭｰF].[店舗CD] = [A_速報_日別ﾒﾆｭｰF].[店舗CD]"
+        xSql = xSql & "       AND [A_日別ﾒﾆｭｰF].[売上日] = [A_速報_日別ﾒﾆｭｰF].[売上日]"
+        xSql = xSql & "      )"
+        xSql = xSql & "      AND [TMP_レシピ展開_メニュー].[自動生産入庫対象フラグ] = 0"
+        xSql = xSql & "      AND ([TMP_レシピ展開_メニュー].[出庫対象フラグ] = 1 OR [TMP_レシピ展開_メニュー].[自動生産出庫対象フラグ] = 1)"
+        xSql = xSql & "      GROUP BY"
+        xSql = xSql & "      [A_速報_日別ﾒﾆｭｰF].[企業CD]"
+        xSql = xSql & "     ,[A_速報_日別ﾒﾆｭｰF].[店舗CD]"
+        xSql = xSql & "     ,[TMP_レシピ展開_メニュー].[企業食材CD]"
+        xSql = xSql & ") AS wk_速報売上出庫未処理 "
+        xSql = xSql & "  ON wk_速報売上出庫未処理.[企業CD]     = [G_在庫F].[企業CD] "
+        xSql = xSql & " AND wk_速報売上出庫未処理.[店舗CD]     = [G_在庫F].[店舗CD] "
+        xSql = xSql & " AND wk_速報売上出庫未処理.[企業食材CD] = [G_在庫F].[企業食材CD] "
+        Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)           '企業CD
+        Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)         '店舗CD
+        Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)           '企業CD
+        Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)         '店舗CD
+    End If
     xSql = xSql & "      ) AS TMP_在庫 "
     xSql = xSql & "        ON TMP_在庫.[企業CD]     = TMP_発注入力.[企業CD] "
     xSql = xSql & "       AND TMP_在庫.[店舗CD]     = TMP_発注入力.[店舗CD] "

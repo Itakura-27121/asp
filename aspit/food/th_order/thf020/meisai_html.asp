@@ -19,6 +19,8 @@ Sub asCreateHtml_Meisai()
 '*              : Rev 21.9.3   No.261 発注支援機能の強化（s-1122） by 鈴木
 '*              : Rev 22.4.7   No.321 発注支援機能の強化（s-1149） by 川上
 '*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
+'*              : Rev 23.3.3   V2A9-447 発注支援システムにおける発注入力自動更新機能（s-1204） by 吉村
 '************************************************************************
 	Dim xIdx
     Dim xColSpan
@@ -357,7 +359,7 @@ Sub asCreateHtml_Meisai()
                 <%Else %>
 	                <tr class="HideSearchCondition HideSearchConditionNotPC">
                 <%End If %>
-		            <td class="cell_header">
+		            <td class="cell_header"style="white-space: nowrap;">
 			            配送パターン
 		            </td>
 		            <td <%=xColSpan%> class="cell_field" style="padding: 3px;">
@@ -453,7 +455,7 @@ Sub asCreateHtml_Meisai()
                         <%If cfGetDeviceTypeWithoutOS() = G_CON_DEVICE_SMARTPHONE Then%>
                             <br />
                         <%End If%>
-                        <span style="vertical-align: top;">
+                        <span style="vertical-align: top; white-space: nowrap;">
 			            <input type="radio" value="0" name="rdoShokuzai" id="rdoShokuzai_0" checked>
 			            <label for="rdoShokuzai_0">値指定</label>
 			            <input type="radio" value="1" name="rdoShokuzai" id="rdoShokuzai_1">
@@ -485,7 +487,7 @@ Sub asCreateHtml_Meisai()
 	            </tr>
 	            <%If apUseHatchuSupportFlag Then%>
 	                <tr>
-	                    <td class="cell_header">
+	                    <td class="cell_header" style="white-space:nowrap;">
 			                発注点数量パターン
 		                </td>
 		                <td <%=xColSpan%> class="cell_field">
@@ -605,6 +607,7 @@ Sub asCreateHtml_Meisai()
     <input type="hidden" id='hidHatchuSupportCalculateKubun' value='<%=apintHatchuSupportCalculateKubun %>' />
     <input type="hidden" id='hidHatchuSupportFloorFlag'      value='<%=apintHatchuSupportFloorFlag %>' />
     <input type="hidden" id='hidHatchuSupportYouhiKubun'     value='<%=apintHatchuSupportYouhiKubun %>' />
+    <input type="hidden" id='hidHacchuSupportUriageShukkoMishoriKamiKubun' value='<%=apintHacchuSupportUriageShukkoMishoriKamiKubun %>' />
 </div>
 </form>
 

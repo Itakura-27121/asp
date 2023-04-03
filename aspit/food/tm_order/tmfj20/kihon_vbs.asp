@@ -20,6 +20,7 @@ Sub asInitialize_Kihon()
 '*              : Rev 16.05.12 No.16_007 ホンダ開発対応 by 佐藤
 '*              : Rev 18.2.22  No.17_082 未検品一覧、棚卸一覧表、棚卸記入表のタイムアウトエラー改善 (s-814) By 矢俣
 '*              : Rev 21.8.27  No.261 発注支援機能の強化（s-1122）By 川上
+'*              : Rev 23.3.2   V2A9-447 発注支援システムにおける発注入力自動更新機能（s-1204） by 吉村
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -69,8 +70,8 @@ Sub asInitialize_Kihon()
 	xSql = xSql & " , 発注UL_更新結果ファイル作成設定"
 	xSql = xSql & " , ｿﾌﾒﾘ使用ﾌﾗｸﾞ"
 	xSql = xSql & " , 未検品一覧機能制御_本部ユーザ自動検索フラグ"
-	xSql = xSql & " , ﾕｰｻﾞID"
-	xSql = xSql & " , 更新日付"
+	xSql = xSql & " , 発注支援売上出庫未処理加味有無"
+	xSql = xSql & " , 発注支援計算区分"
 	xSql = xSql & " FROM [M_発注ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
 	xSql = xSql & " WHERE [企業CD] = ?"
 		Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)			'企業CD:Numeric(8, 0)
