@@ -367,7 +367,13 @@ Dim xHoho			'検索方法変数
 					xOrflg=1
 				end if
 				xSql = xSql & ") "
+			else
+				'さらに絞り込み検索ができるようにダミーのWHEREを用意しておく
+				xSql = xSql & " Where 1=1 "
 			end if
+		else
+			'さらに絞り込み検索ができるようにダミーのWHEREを用意しておく
+			xSql = xSql & " Where 1=1 "
 		end if		
 		agstrSQL1 = xSql
 '■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■キーワード検索部end■■■■■■■■■■■■■■■■■■■■■■■■■■■■
