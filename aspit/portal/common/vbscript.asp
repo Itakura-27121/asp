@@ -441,39 +441,7 @@ Function cfGetSqlInlineTable_RelationalClient(vstrKigyoKbn, vstrKigyoCd, vstrTen
 				xSqlSeikyu = xSqlSeikyu & "       [M_¿‹ŠK‘w2]"
 				xSqlSeikyu = xSqlSeikyu & "    ON [M_¿‹ŠK‘w2].[—˜—pÒ‹æ•ª] = [M_¿‹ŠK‘w1].[—˜—pÒ‹æ•ª]"
 				xSqlSeikyu = xSqlSeikyu & "   AND [M_¿‹ŠK‘w2].[ŠK‘w1CD] = [M_¿‹ŠK‘w1].[ŠK‘w1CD]"
-				xSqlSeikyu = xSqlSeikyu & " WHERE [M_¿‹ŠK‘w1].[—˜—pÒ‹æ•ª] = 2"
-				xSqlSeikyu = xSqlSeikyu & "   AND [M_¿‹ŠK‘w1].[ŠK‘w1CD] = " & vstrKigyoCd
-				If vintGetPgKbn <> 0 Then
-					xSqlSeikyu = xSqlSeikyu & " AND [M_¿‹ŠK‘w2].[ŠK‘w2CD] <> " & vstrTenpoCd
-				End If
-				xSqlSeikyu = xSqlSeikyu & " UNION "
-				xSqlSeikyu = xSqlSeikyu & "SELECT 7                       AS Šé‹Æ‹æ•ª"
-				xSqlSeikyu = xSqlSeikyu & "     , [M_¿‹ŠK‘w1].[ŠK‘w1CD] AS Šé‹ÆCD"
-				xSqlSeikyu = xSqlSeikyu & "     , [M_¿‹ŠK‘w2].[ŠK‘w2CD] AS “X•ÜCD"
-				xSqlSeikyu = xSqlSeikyu & "     , [M_¿‹ŠK‘w1].[–¼Ì]    AS Šé‹Æ–¼Ì"
-				xSqlSeikyu = xSqlSeikyu & "     , [M_¿‹ŠK‘w2].[–¼Ì]    AS “X•Ü–¼Ì"
-				xSqlSeikyu = xSqlSeikyu & "  FROM [M_¿‹ŠK‘w1]"
-				xSqlSeikyu = xSqlSeikyu & " INNER JOIN"
-				xSqlSeikyu = xSqlSeikyu & "       [M_¿‹ŠK‘w2]"
-				xSqlSeikyu = xSqlSeikyu & "    ON [M_¿‹ŠK‘w2].[—˜—pÒ‹æ•ª] = [M_¿‹ŠK‘w1].[—˜—pÒ‹æ•ª]"
-				xSqlSeikyu = xSqlSeikyu & "   AND [M_¿‹ŠK‘w2].[ŠK‘w1CD] = [M_¿‹ŠK‘w1].[ŠK‘w1CD]"
-				xSqlSeikyu = xSqlSeikyu & " WHERE [M_¿‹ŠK‘w1].[—˜—pÒ‹æ•ª] = 3"
-				xSqlSeikyu = xSqlSeikyu & "   AND [M_¿‹ŠK‘w1].[ŠK‘w1CD] = " & vstrKigyoCd
-				If vintGetPgKbn <> 0 Then
-					xSqlSeikyu = xSqlSeikyu & " AND [M_¿‹ŠK‘w2].[ŠK‘w2CD] <> " & vstrTenpoCd
-				End If
-				xSqlSeikyu = xSqlSeikyu & " UNION "
-				xSqlSeikyu = xSqlSeikyu & "SELECT 7                       AS Šé‹Æ‹æ•ª"
-				xSqlSeikyu = xSqlSeikyu & "     , [M_¿‹ŠK‘w1].[ŠK‘w1CD] AS Šé‹ÆCD"
-				xSqlSeikyu = xSqlSeikyu & "     , [M_¿‹ŠK‘w2].[ŠK‘w2CD] AS “X•ÜCD"
-				xSqlSeikyu = xSqlSeikyu & "     , [M_¿‹ŠK‘w1].[–¼Ì]    AS Šé‹Æ–¼Ì"
-				xSqlSeikyu = xSqlSeikyu & "     , [M_¿‹ŠK‘w2].[–¼Ì]    AS “X•Ü–¼Ì"
-				xSqlSeikyu = xSqlSeikyu & "  FROM [M_¿‹ŠK‘w1]"
-				xSqlSeikyu = xSqlSeikyu & " INNER JOIN"
-				xSqlSeikyu = xSqlSeikyu & "       [M_¿‹ŠK‘w2]"
-				xSqlSeikyu = xSqlSeikyu & "    ON [M_¿‹ŠK‘w2].[—˜—pÒ‹æ•ª] = [M_¿‹ŠK‘w1].[—˜—pÒ‹æ•ª]"
-				xSqlSeikyu = xSqlSeikyu & "   AND [M_¿‹ŠK‘w2].[ŠK‘w1CD] = [M_¿‹ŠK‘w1].[ŠK‘w1CD]"
-				xSqlSeikyu = xSqlSeikyu & " WHERE [M_¿‹ŠK‘w1].[—˜—pÒ‹æ•ª] = 6"
+				xSqlSeikyu = xSqlSeikyu & " WHERE [M_¿‹ŠK‘w1].[—˜—pÒ‹æ•ª] = 7"
 				xSqlSeikyu = xSqlSeikyu & "   AND [M_¿‹ŠK‘w1].[ŠK‘w1CD] = " & vstrKigyoCd
 				If vintGetPgKbn <> 0 Then
 					xSqlSeikyu = xSqlSeikyu & " AND [M_¿‹ŠK‘w2].[ŠK‘w2CD] <> " & vstrTenpoCd
