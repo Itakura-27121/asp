@@ -18,6 +18,7 @@
 '*　　　　　　　　: 2011/01/26 Rev 11.1.26 iPad/iPhone対応を追加  by 神田
 '*　　　　　　　　: Rev 11.8.9 Android端末対応(Includeするﾌｧｲﾙをcommon_t以下に変更) by 神田
 '*                : Rev 16.4.4  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 佐藤
+'*                : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '************************************************************************
 %>
 <html>
@@ -191,6 +192,7 @@ Function afGetUserData()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2009/09/01 Ver 001 版数を001とする  by Seike
+'*            : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '************************************************************************
 Dim xSql			'SQL文
 Dim xIdx			'Index用変数
@@ -233,14 +235,12 @@ Dim xHoho			'検索方法変数
 		xSql = xSql & " AND case when M_ユーザ.利用者区分 = 4 then 3 else M_ユーザ.利用者区分 end = TBL_取引先.企業区分 "
 		xSql = xSql & " Where M_ユーザ.Email公開 = case when TBL_取引先.企業CD = " & Session("ComCD")
 		Select Case CInt(Session("ComType"))	'ComTypeによって抽出する企業を選択
-			Case CInt(CON_SIIRE)
-				xSql = xSql & " AND 利用者区分 = " & CInt(CON_SIIRE)
 			Case CInt(CON_HONBU)
 				xSql = xSql & " AND 利用者区分 IN (" & CInt(CON_HONBU) & "," & CInt(CON_TENPO) & ")"
 			Case CInt(CON_TENPO)
 				xSql = xSql & " AND 利用者区分 IN (" & CInt(CON_HONBU) & "," & CInt(CON_TENPO) & ")"
-			Case CInt(CON_MAKERKBN)
-				xSql = xSql & " AND 利用者区分 = " & CInt(CON_MAKERKBN)
+			Case Else
+				xSql = xSql & " AND 利用者区分 = " & CInt(Session("ComType"))
 		End select
 		xSql = xSql & " Then M_ユーザ.Email公開 else 0 end "
 		xSql = xSql & " AND isnull(M_ユーザ.SPﾕｰｻﾞ区分,0) = case when M_ユーザ.企業CD = " & Session("ComCD")
@@ -388,7 +388,7 @@ Dim xHoho			'検索方法変数
 	case SQL_NG
 	'DBエラー時の処理
 		call asErrorHTML(99)
-		Call csOutputLogTxt(err.number, "afGetUserData(ichiranmeisai.asp):" & err.Description & "【SQL】" & xSql, "Error","MNT")
+		Call csOutputLogTxt(err.number, "afGetUserData(addressmeisai.asp):" & err.Description & "【SQL】" & xSql, "Error","MNT")
 		exit function
 	end select
 
