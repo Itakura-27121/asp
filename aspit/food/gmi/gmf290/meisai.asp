@@ -7,6 +7,7 @@
 %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
 <!--#INCLUDE FILE="../../common/putlog.asp"-->
+<!--#INCLUDE FILE="../../gm/common/getChannel.asp"-->
 <%
 '************************************************************************
 '*  ファイル名　  : meisai.asp
@@ -15,6 +16,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/01/10 Ver 001 版数を001とする  by 山村
 '				  : Rev 13.7.18 部門追加対応(アイビー) by 森川
+'*                : Rev 23.4.3 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 
 Const NAME_MAXLENGTH = "30"		
@@ -28,6 +30,8 @@ Const NAME_MAXLENGTH = "30"
 	Dim agintBumonxCnt		'検索データ総数
 	Dim agblnResultFlg		'検索結果
 	Dim aglngKigyoCd		'企業コード
+	Dim agstrHanbaichData()	        '検索結果データ(販売チャネル)
+	Dim agintHanbaichTotalData		'検索データ総数(販売チャネル)
 
 	'ﾌｨｰﾙﾄﾞ用変数
 	Dim agintGyotaiCd		'業態CD
@@ -39,6 +43,8 @@ Const NAME_MAXLENGTH = "30"
 	Dim agintBumonxCd		'部門CD		
 	Dim agstrBumonxNm		'部門名称
 	dim apintRecCont
+	Dim agintHanbaichCd	  '販売チャネルCD
+    Dim agintHanbaichNm   '販売チャネル名称
 	
 	Dim agblnBumonxDp		'部門ｾﾚｸﾄﾎﾞｯｸｽ表示判別
 	'メイン
@@ -62,6 +68,8 @@ sub asMain()
 	agintGroupNm = Request("hidGroupNm")	'ﾒﾆｭｰｸﾞﾙｰﾌﾟ名称
 	agintBumonxCd = Request("selBumonxCd")	'部門CD
 	agstrBumonxNm = Request("hidBumonxNm")	'部門名称
+	agintHanbaichCd = Request("hidHanbaichCd")	    '販売チャネルCD
+    agintHanbaichNm = Request("agintHanbaichNm")	'販売チャネル名称
 	
 	'フェイズ設定
 	apintPhase = Request("hidPhase")
@@ -105,6 +113,7 @@ Sub asHTML_HEADDER()
 '*  備考　　　:
 '*  更新履歴　: 2001/02/28 Ver 001 版数を001とする  by 山村
 '*            : Rev 13.7.18 部門追加対応(アイビー) by 森川
+'*            : Rev 23.4.3 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 
 %>
@@ -150,6 +159,8 @@ Sub asHTML_HEADDER()
 	function ClickTouroku()
 	{
 	frmKakunin.hidPhase.value=8;
+	frmKakunin.hidHanbaichCd.value=frmKakunin.selHanbaichCd.value;
+	frmKakunin.hidHanbaichNm.value=frmKakunin.selHanbaichCd[frmKakunin.selHanbaichCd.selectedIndex].text;
 	frmKakunin.hidGyotaiNm.value=frmKakunin.selGyotaiCd[frmKakunin.selGyotaiCd.selectedIndex].text;
 	frmKakunin.hidGroupNm.value=frmKakunin.selGroupCd[frmKakunin.selGroupCd.selectedIndex].text;
 	//部門ｾﾚｸﾄﾎﾞｯｸｽ表示時処理
@@ -162,6 +173,8 @@ Sub asHTML_HEADDER()
 	function ClickKoushin()
 	{
 	frmKakunin.hidPhase.value=9;
+	frmKakunin.hidHanbaichCd.value=frmKakunin.selHanbaichCd.value;
+	frmKakunin.hidHanbaichNm.value=frmKakunin.selHanbaichCd[frmKakunin.selHanbaichCd.selectedIndex].text;
 	frmKakunin.hidGroupNm.value=frmKakunin.selGroupCd[frmKakunin.selGroupCd.selectedIndex].text;
 	//部門ｾﾚｸﾄﾎﾞｯｸｽ表示時処理
 	<% if agblnBumonxDp = True then %>
@@ -173,6 +186,8 @@ Sub asHTML_HEADDER()
 	function ClickDelete()
 	{
 	frmKakunin.hidPhase.value=7;
+	frmKakunin.hidHanbaichCd.value=frmKakunin.selHanbaichCd.value;
+	frmKakunin.hidHanbaichNm.value=frmKakunin.selHanbaichCd[frmKakunin.selHanbaichCd.selectedIndex].text;
 	frmKakunin.hidGroupNm.value=frmKakunin.selGroupCd[frmKakunin.selGroupCd.selectedIndex].text;
 	<% if agblnBumonxDp = True then %>
 		frmKakunin.hidBumonxNm.value=frmKakunin.selBumonxCd[frmKakunin.selBumonxCd.selectedIndex].text;
@@ -196,6 +211,7 @@ Sub asGetMeisai()
 '*  備考　　　:
 '*  更新履歴　: 2001/03/14 Ver 001 版数を001とする  by 山村
 '*            : Rev 13.7.18 部門追加対応(アイビー) by 森川
+'*            : Rev 23.4.3 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 dim xTemp
 
@@ -227,8 +243,8 @@ on error resume next
 	objRS.close
 
 	'SQL文作成
-	xStr ="SELECT M_業態.業態CD, M_業態.業態名称, M_ﾒﾆｭｰ部門.ﾒﾆｭｰ部門CD, M_ﾒﾆｭｰ部門.ﾒﾆｭｰ部門名称,M_ﾒﾆｭｰ部門.ﾒﾆｭｰｸﾞﾙｰﾌﾟCD"
-	xStr = xStr & " FROM M_ﾒﾆｭｰ部門,M_業態"
+	xStr ="SELECT M_業態.業態CD, M_業態.業態名称, M_ﾒﾆｭｰ部門.ﾒﾆｭｰ部門CD, M_ﾒﾆｭｰ部門.ﾒﾆｭｰ部門名称,M_ﾒﾆｭｰ部門.ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,ISNULL(M_ﾒﾆｭｰ部門.販売チャネルCD ,0) AS 販売チャネルCD"
+	xStr = xStr & " FROM VM_ﾒﾆｭｰ部門_項目追加 AS M_ﾒﾆｭｰ部門,M_業態"
 	xStr = xStr & " WHERE M_ﾒﾆｭｰ部門.業態CD = M_業態.業態CD AND M_ﾒﾆｭｰ部門.企業CD = M_業態.企業CD " 
 	xStr = xStr & " AND M_ﾒﾆｭｰ部門.企業CD = " & aglngKigyoCd & " AND M_ﾒﾆｭｰ部門.業態CD = " & agintGyotaiCd  & " AND M_ﾒﾆｭｰ部門.ﾒﾆｭｰ部門CD = " & agintBumonCd
 
@@ -247,7 +263,7 @@ on error resume next
 			agintBumonCd = objRS("ﾒﾆｭｰ部門CD")
 			agstrBumonNm = objRS("ﾒﾆｭｰ部門名称")
 			agintGroupCd = objRS("ﾒﾆｭｰｸﾞﾙｰﾌﾟCD")
-			
+			agintHanbaichCd = objRS("販売チャネルCD")
 
 			objRS.close
 			'データベース接続解除
@@ -295,6 +311,7 @@ Sub asMeisaiHTML()
 '*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
 '*　　　　　　: 2001/02/28 Ver 002 複写登録ﾎﾞﾀﾝ追加 by 山村
 '*            : Rev 13.7.18 部門追加対応(アイビー) by 森川
+'*            : Rev 23.4.3 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 Dim apstrEnable
 	
@@ -367,6 +384,10 @@ Dim apstrEnable
 		end select
 	end if
 
+    'M_販売チャネル　データ取得
+    if cfGetHanbaichData(aglngKigyoCd,agintHanbaichTotalData,agstrHanbaichData) = false then
+    exit sub
+    end if
 
 	'HTML作成
 	call asHTML_HEADDER
@@ -419,6 +440,18 @@ Dim apstrEnable
 							</select>
 							<input type="hidden" name="hidBumonxNm" value="<% = agstrBumonxNm %>"></td></tr>
 				<% end if %>	
+				<tr>  
+					<td width="110px" bgcolor="<% = MASTER_TABLE_TITLE %>">
+						<font color="white">販売チャネル</font></td>
+					<td noWrap width="260px" HEIGHT="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">
+						<select size="1" id="Select1" name="selHanbaichCd" style="WIDTH:215px">
+<%
+					call csMakeList(agstrHanbaichData,0,1,agintHanbaichCd,true,agintHanbaichTotalData)
+%>
+						</select>
+                        <input type="hidden" name="hidHanbaichNm" value="<%= agintHanbaichNm %>">
+                        <input type="hidden" name="hidHanbaichCd" value="<%= agintHanbaichCd %>">
+						</td></tr>        
 
 				</table>
 			<p>
@@ -454,6 +487,7 @@ Sub asShinkiHTML()
 '*  備考　　　:
 '*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
 '*            : Rev 13.7.18 部門追加対応(アイビー) by 森川
+'*            : Rev 23.4.3 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 'HTML作成
 
@@ -525,6 +559,11 @@ Sub asShinkiHTML()
 	call csMakeSecondArray(agblnResultFlg,agintGyotaiCnt,0,2,0,1)	'Java配列セット
 	call csChgSecondListValue
 
+    'M_販売チャネル　データ取得
+    if cfGetHanbaichData(aglngKigyoCd,agintHanbaichTotalData,agstrHanbaichData) = false then
+    exit sub
+    end if
+
 	call asHTML_HEADDER
 
 %>
@@ -574,6 +613,18 @@ Sub asShinkiHTML()
 						</select>
 						<input type="hidden" name="hidBumonxNm" value="<%= agstrBumonxNm %>"></td></tr>
 				<% end if %>
+                <tr>
+					<td width="80px" bgcolor="<% = MASTER_TABLE_TITLE %>">
+						<font color="white">販売チャネル</font></td>
+					<td noWrap width="260px" HEIGHT="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">
+						<select size="1" id="HanbaichList" name="selHanbaichCd" style="WIDTH:215px">
+<%
+					call csMakeList(agstrHanbaichData,0,1,agintHanbaichCd,true,agintHanbaichTotalData)
+%>
+						</select>
+                        <input type="hidden" name="hidHanbaichNm" value="<%= agintHanbaichNm %>">
+                        <input type="hidden" name="hidHanbaichCd" value="<%= agintHanbaichCd %>">
+                    </td></tr>
 				
 				</table>
 			<p>
@@ -604,6 +655,7 @@ Sub asKoushinHTML()
 '*  備考　　　:
 '*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
 '*            : Rev 13.7.18 部門追加対応(アイビー) by 森川
+'*            : Rev 23.4.3 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 	dim xTemp
 
@@ -637,7 +689,7 @@ on error resume next
 	end if
 
 	'SQL文作成
-	xStr ="SELECT ﾒﾆｭｰ部門名称,ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,ﾕｰｻﾞID,更新日付 FROM M_ﾒﾆｭｰ部門"
+	xStr ="SELECT ﾒﾆｭｰ部門名称,ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,ISNULL(販売チャネルCD ,0) AS 販売チャネルCD,ﾕｰｻﾞID,更新日付 FROM VM_ﾒﾆｭｰ部門_項目追加 "
 	xStr = xStr & " WHERE 企業CD = " & aglngKigyoCd & " AND 業態CD = " & agintGyotaiCd  & " AND ﾒﾆｭｰ部門CD = " & agintBumonCd
 
 	objRS.Open xStr,objConn,3,3
@@ -654,12 +706,14 @@ on error resume next
 			'データ更新
 			'objRS("ﾒﾆｭｰ部門名称") = agstrBumonNm
 			'objRS("ﾒﾆｭｰｸﾞﾙｰﾌﾟCD") = agintGroupCd 
+			'objRS("販売チャネルCD") = agintHanbaichCd
 			'objRS("ﾕｰｻﾞID") = Session("LogonID")
 			'objRS("更新日付") = cfSetDatetime() 
 			'objRS.Update 
 			
 			objConn.BeginTrans	'トランザクション開始
 			
+			'M_ﾒﾆｭｰ部門
 			xStr = " UPDATE M_ﾒﾆｭｰ部門 SET" & _
 				   " ﾒﾆｭｰ部門名称 = '" & agstrBumonNm & "'" & _
 				   ",ﾒﾆｭｰｸﾞﾙｰﾌﾟCD = " & agintGroupCd & _
@@ -682,6 +736,60 @@ on error resume next
 				CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 			end if
 			
+			'M_ﾒﾆｭｰ部門_販売チャネル
+			xStr = " MERGE INTO M_ﾒﾆｭｰ部門_販売チャネル AS A " & _
+                   "    USING " & _
+                   "    (SELECT " & _
+                   "         " & aglngKigyoCd & " AS 企業CD " & _
+                   "        ," & agintGyotaiCd & " AS 業態CD " & _
+                   "        ," & agintBumonCd & " AS ﾒﾆｭｰ部門CD " & _
+                   "        ," & agintHanbaichCd & " AS 販売チャネルCD " & _
+                   "        ,'" & Session("LogonID") & "' AS ﾕｰｻﾞID "& _
+                   "        ,'" & cfSetDatetime() & "' AS 更新日付 " & _
+                   "    ) AS B " & _
+                   "    ON " & _
+                   "    ( " & _
+                   "       A.企業CD = B.企業CD " & _
+                   "       AND A.業態CD = B.業態CD " & _
+                   "       AND A.ﾒﾆｭｰ部門CD = B.ﾒﾆｭｰ部門CD " & _
+                   "    ) " & _
+                   "    WHEN MATCHED THEN " & _
+                   "        UPDATE SET " & _
+                   "             販売チャネルCD = B.販売チャネルCD " & _
+                   "            ,ﾕｰｻﾞID = B.ﾕｰｻﾞID " & _
+                   "            ,更新日付 = B.更新日付 " & _
+                   "    WHEN NOT MATCHED THEN " & _
+                   "        INSERT ( " & _
+                   "            企業CD " & _
+                   "            , 業態CD " & _
+                   "            , ﾒﾆｭｰ部門CD " & _
+                   "            , 販売チャネルCD " & _
+                   "            , ﾕｰｻﾞID " & _
+                   "            , 更新日付 " & _
+                   "        ) " & _
+                   "        VALUES " & _
+                   "        ( " & _
+                   "             B.企業CD " & _
+                   "            ,B.業態CD " & _
+                   "            ,B.ﾒﾆｭｰ部門CD " & _
+                   "            ,B.販売チャネルCD " & _
+                   "            ,B.ﾕｰｻﾞID " & _
+                   "            ,B.更新日付 " & _
+                   "        ); "
+			
+			'SQL実行
+			objConn.EXECUTE xStr,apintRecCont
+			
+			'ログの発行
+			if err<>0 then
+				call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf290")
+				call asDisplayMsg(99)
+				objConn.RollbackTrans 'ロールバック
+				exit sub
+			else
+				CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+			end if
+
 			if agblnBumonxDp =True then
 				xStr =" DELETE FROM M_部門別売上設定"
 				xStr = xStr & " WHERE M_部門別売上設定.企業CD = " & aglngKigyoCd
@@ -748,6 +856,7 @@ Sub asDelHTML()
 '*  備考　　　:
 '*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
 '*            : Rev 13.7.18 部門追加対応(アイビー) by 森川
+'*            : Rev 23.4.3 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 	dim xTemp
 
@@ -761,7 +870,7 @@ on error resume next
 	
 	objConn.BeginTrans	'トランザクション開始
 
-	'SQL文作成
+	'SQL文作成(M_ﾒﾆｭｰ部門)
 	xStr ="DELETE FROM M_ﾒﾆｭｰ部門 WHERE 企業CD = " & aglngKigyoCd & " AND 業態CD = " & agintGyotaiCd & " AND ﾒﾆｭｰ部門CD = " & agintBumonCd
 
 	'データ削除
@@ -777,6 +886,21 @@ on error resume next
 		CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 	end if
 	
+	'SQL文作成(M_ﾒﾆｭｰ部門_販売チャネル)
+	xStr ="DELETE FROM M_ﾒﾆｭｰ部門_販売チャネル WHERE 企業CD = " & aglngKigyoCd & " AND 業態CD = " & agintGyotaiCd & " AND ﾒﾆｭｰ部門CD = " & agintBumonCd
+
+	'データ削除
+	objConn.EXECUTE xStr,apintRecCont
+	
+	'ログの発行
+	if err<>0 then
+		call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf290")
+		call asDisplayMsg(99)
+		objConn.RollbackTrans 'ロールバック
+		exit sub
+	else
+		CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+	end if
 	
 	xStr =" DELETE FROM M_部門別売上設定"
 	xStr = xStr & " WHERE M_部門別売上設定.企業CD = " & aglngKigyoCd
@@ -815,6 +939,7 @@ Sub asTourokuHTML()
 '*  備考　　　:
 '*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
 '*            : Rev 13.7.18 部門追加対応(アイビー) by 森川
+'*            : Rev 23.4.3 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 	dim xTemp
 
@@ -868,7 +993,7 @@ on error resume next
 	
 	objRS.Close
 	
-	xStr ="SELECT 企業CD,業態CD,ﾒﾆｭｰ部門CD,ﾒﾆｭｰ部門名称,ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,ﾕｰｻﾞID,更新日付 FROM M_ﾒﾆｭｰ部門"
+	xStr ="SELECT 企業CD,業態CD,ﾒﾆｭｰ部門CD,ﾒﾆｭｰ部門名称,ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,ISNULL(販売チャネルCD ,0) AS 販売チャネルCD,ﾕｰｻﾞID,更新日付 FROM VM_ﾒﾆｭｰ部門_項目追加 M_ﾒﾆｭｰ部門"
 
 	objRS.Open xStr,objConn,3,3
 	
@@ -884,6 +1009,7 @@ on error resume next
 		'objRS("ﾒﾆｭｰ部門CD") = agintBumonCd
 		'objRS("ﾒﾆｭｰ部門名称") = agstrBumonNm
 		'objRS("ﾒﾆｭｰｸﾞﾙｰﾌﾟCD") = agintGroupCd 
+        'objRS("販売チャネルCD") = agintHanbaichCd
 		'objRS("ﾕｰｻﾞID") = Session("LogonID")
 		'objRS("更新日付") = cfSetDatetime() 
 		'objRS.Update
@@ -891,6 +1017,7 @@ on error resume next
 		
 		objConn.BeginTrans	'トランザクション開始
 		
+		'SQL実行(M_ﾒﾆｭｰ部門)
 		xStr=" INSERT INTO M_ﾒﾆｭｰ部門 (企業CD,業態CD,ﾒﾆｭｰ部門CD,ﾒﾆｭｰ部門名称," & _
 			 " ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,ﾕｰｻﾞID,更新日付) VALUES ( " & aglngKigyoCd & _
 			 "," & agintGyotaiCd & "," & agintBumonCd & ",'" & agstrBumonNm & "'" & _
@@ -910,6 +1037,25 @@ on error resume next
 			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 		end if
 		
+		'SQL実行(M_ﾒﾆｭｰ部門_販売チャネル)
+		xStr=" INSERT INTO M_ﾒﾆｭｰ部門_販売チャネル (企業CD,業態CD,ﾒﾆｭｰ部門CD," & _
+			 " 販売チャネルCD,ﾕｰｻﾞID,更新日付) VALUES ( " & aglngKigyoCd & _
+			 "," & agintGyotaiCd & "," & agintBumonCd & _
+			 "," & agintHanbaichCd & ",'" & Session("LogonID") & "'" & _
+			 ",'" & cfSetDatetime() & "'" & ")"
+		
+		'SQL実行
+		objConn.EXECUTE xStr,apintRecCont
+		
+		'ログの発行
+		if err<>0 then
+			call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf290")
+			call asDisplayMsg(99)
+			objConn.RollbackTrans 'ロールバック
+			exit sub
+		else
+			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+		end if
 		
 		if agblnBumonxDp = True then
 			xStr =" DELETE FROM M_部門別売上設定"
@@ -977,6 +1123,7 @@ Sub asDisplayMsg(apintMsgCd)
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/03/13 Ver 001 版数を001とする  by 山村
+'*            : Rev 23.4.3 V2A9-293 販売チャネル別利益管理機能の作成について  by 白水
 '************************************************************************
 Dim apstrMsg
 
@@ -1021,6 +1168,7 @@ Dim apstrMsg
 					<input type="hidden" name="txtBumonCd" value="<% = agintBumonCd %>">
 					<input type="hidden" name="selGyotaiCd" value="<% = agintGyotaiCd %>">
 					<input type="hidden" name="hidBumonNm" value="<% = agstrBumonNm %>">
+                    <input type="hidden" name="hidHanbaichCd" value="<% = agintHanbaichCd %>">
 					<input type="submit" value="戻る" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="reset1"></form>
 <%
 	end if
