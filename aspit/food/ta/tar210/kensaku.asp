@@ -12,6 +12,7 @@
 '*  備考            :
 '*  更新履歴　      : Rev 11.7.18 新規作成 by T.Yamamura
 '*          　      : Rev.17.1.13 年度表示修正 by 佐藤
+'*                : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 %>
 <%
@@ -410,8 +411,14 @@ Dim xReset          'リセット判定用
 		<colgroup>
 		<col width="7%" />
 		<col width="25%" />
+        <%
+        If (apintTenpoKbn = "1") Then
+        %>
 		<col width="7%" />
 		<col width="25%" />
+        <%
+        End If
+        %>
 		</colgroup>
 <!-- 客数順・金額順・時間順 -->
 		<tr>

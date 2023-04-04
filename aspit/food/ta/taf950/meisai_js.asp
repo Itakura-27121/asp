@@ -8,6 +8,7 @@
 '*              : Rev 12.11.16 iOS6,Android4対応 by 高木
 '*              : Rev 15.1.8   1日が祝日だとJSエラーとなるバグ修正 by 鈴木
 '*              : Rev 21.12.7  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 %>
 
@@ -126,7 +127,7 @@ Sub asCreateMeisaiJavascript()
 		
 		//Cookieの削除(全て「表示」で登録し直す)
 		jInitVal = "000000000000"
-		csSetCookie("HideDetail_TAR950", jInitVal);
+		csSetCookie("HideDetail_TAF950", jInitVal);
 	}
 
 	//明細開閉用Cookie値登録

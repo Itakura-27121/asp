@@ -24,6 +24,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 14.2.24 総売/純売空入力可能対応 by tamura
 '*              : Rev 14.10.21 includeファイルの変更  by 末永
 '*              : Rev 19.8.22 No.18_015 軽減税率対応⑥売上管理 by 廣瀬
+'*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 	'■変数宣言
 	Dim apintWStartDay			'週初曜日
@@ -507,7 +508,7 @@ Response.Charset = "Shift_JIS"
 		<%If xTemp(12,xIdx) = P_CON_INPUT_CONTROL_ON or Datediff("d",left(now,10),xTemp(0,xIdx)) > 0 then %>
 			<span id = "idGroupNumb<%=xIdx%>" name = "GroupNumb<%=xIdx%>" class ="txtNum7 InputColum" maxlength = "7"><%=FormatNumber(xTemp(9,xIdx),0,-1,0,-1)%></span>&nbsp;組
 		<%Else%>
-			<input type ="text" id = "idGroupNumb<%=xIdx%>" name = "GroupNumb<%=xIdx%>" class ="txtNum7 InputColum CanmaFormat" onkeydown="if(event.keyCode==13){event.keyCode=9};" maxlength = "7" value="<%=FormatNumber(xTemp(9,xIdx),0,-1,0,-1)%>">&nbsp;&nbsp;組			
+			<input type ="text" id = "idGroupNumb<%=xIdx%>" name = "GroupNumb<%=xIdx%>" class ="txtNum7 GroupNumb InputColum CanmaFormat" onkeydown="if(event.keyCode==13){event.keyCode=9};" maxlength = "7" value="<%=FormatNumber(xTemp(9,xIdx),0,-1,0,-1)%>">&nbsp;&nbsp;組			
 		<%End If%>
 		</td>
 		<%'客数%>
@@ -515,7 +516,7 @@ Response.Charset = "Shift_JIS"
 		<%If xTemp(12,xIdx) = P_CON_INPUT_CONTROL_ON or Datediff("d",left(now,10),xTemp(0,xIdx)) > 0 then %>
 			<span id = "idKyakuNumb<%=xIdx%>" name = "KyakuNumb<%=xIdx%>" class ="txtNum7 InputColum" maxlength = "7"><%=FormatNumber(xTemp(10,xIdx),0,-1,0,-1)%></span>&nbsp;名
 		<%Else%>
-			<input type ="text" id = "idKyakuNumb<%=xIdx%>" name = "KyakuNumb<%=xIdx%>" class ="txtNum7 InputColum CanmaFormat" onkeydown="if(event.keyCode==13){event.keyCode=9};" maxlength = "7" value="<%=FormatNumber(xTemp(10,xIdx),0,-1,0,-1)%>">&nbsp;&nbsp;名
+			<input type ="text" id = "idKyakuNumb<%=xIdx%>" name = "KyakuNumb<%=xIdx%>" class ="txtNum7 KyakuNumb InputColum CanmaFormat" onkeydown="if(event.keyCode==13){event.keyCode=9};" maxlength = "7" value="<%=FormatNumber(xTemp(10,xIdx),0,-1,0,-1)%>">&nbsp;&nbsp;名
 		<%End If%>
 		</td>
 		

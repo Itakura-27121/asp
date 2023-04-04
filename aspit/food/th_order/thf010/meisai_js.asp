@@ -227,17 +227,17 @@ function asCheckInput( afjCheckFlag ){
 				return false;
 			}
 		}
-		
-		//日付の妥当性チェック
+	    //日付の妥当性チェック
 		if (!cfValidateIsDate_ById("idFromYear","idFromMonth","idFromDay")) {return false;}
+
+	    //過去日チェック
+		if( $("#idFromYear").val() + "/" + $("#idFromMonth").val() + "/" + $("#idFromDay").val() < $("#idSysDate").val()){
+		    alert("過去日は入力できません。");
+		    $("#idFromYear").focus();
+		    return false;
+		}
 	}
 
-    //過去日チェック
-	if( $("#idFromYear").val() + "/" + $("#idFromMonth").val() + "/" + $("#idFromDay").val() < $("#idSysDate").val()){
-	    alert("過去日は入力できません。");
-	    $("#idFromYear").focus();
-	    return false;
-	}
 	return true;
 }
 
