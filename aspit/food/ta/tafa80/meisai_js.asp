@@ -36,7 +36,6 @@ Sub asCreateJavascriptHtml_Meisai()
 
 <script type="text/javascript">
 <!--
-    <% Call csFuncIsNumeric2()%>
 
 <%'▼▼▼▼▼ 画面表示時に自動で実行する処理はここに記載して下さい ▼▼▼▼▼%>
 
@@ -146,6 +145,7 @@ $(function(){
 		    } else {
 		        $("#idJunUriage"+index).text(cfNumericToCommaString(uriage));			//純売上にセット
 		        $("#idHidJunUriage"+index).val(cfNumericToCommaString(uriage));			//純売上(hidden)にセット
+		        $("#idSouUriage"+index).val(cfNumericToCommaString(uriage));	
 		    }
 		}
 
@@ -186,9 +186,11 @@ $(function(){
 	    var standardTaxRate = $("#idStandardTaxRate_"+index).val().replace(/,/g,'') - 0;    //消費税計算用に標準税率分からカンマを外す
 	    var reducedTaxRate  = $("#idReducedTaxRate_"+index).val().replace(/,/g,'') - 0;     //消費税計算用に軽減税率分からカンマを外す
 	    var tax = standardTaxRate + reducedTaxRate;
-        
+	   
 	    $("#idHidStandardTaxRate"+index).val(standardTaxRate);						//標準税率分(hidden)にセット
 	    $("#idHidReducedTaxRate"+index).val(reducedTaxRate);						//軽減税率分(hidden)にセット
+	    $("#idStandardTaxRate_"+index).val(cfNumericToCommaString(standardTaxRate));
+	    $("#idReducedTaxRate_"+index).val(cfNumericToCommaString(reducedTaxRate));
 
 	    if (isNaN(tax)) {
 	        $("#idHidSyouhizei"+index).val(0);						//消費税(hidden)にセット
@@ -197,8 +199,29 @@ $(function(){
 	        tax = Math.floor(tax);                                      //小数点以下切り捨て 
 	        $("#idHidSyouhizei"+index).val(tax);						//消費税(hidden)にセット
 	        $("#idSyouhizei"+index).text(cfNumericToCommaString(tax));	//カンマ編集をして消費税にセット
+	        
 	    }
 	    
+	    $("#idChgFlg"+index).val(1);	//変更フラグを1:Trueにする
+	})
+
+	$(".GroupNumb").live("change", function(){
+	    var J_CON_TEXT_IDX  = 11 //テキストボックスのidのインデックス部分
+	    var index = $(this).attr("id").substring(J_CON_TEXT_IDX);	//インデックスを切り出し
+
+	    var groupNumb = $("#idGroupNumb"+index).val().replace(/,/g,'')- 0;
+	    $("#idGroupNumb"+index).val(cfNumericToCommaString(groupNumb));
+	   
+	    $("#idChgFlg"+index).val(1);	//変更フラグを1:Trueにする
+	})
+
+	$(".KyakuNumb").live("change", function(){
+	    var J_CON_TEXT_IDX  = 11 //テキストボックスのidのインデックス部分
+	    var index = $(this).attr("id").substring(J_CON_TEXT_IDX);	//インデックスを切り出し
+
+	    var kyakuNumb = $("#idKyakuNumb"+index).val().replace(/,/g,'')- 0;
+	    $("#idKyakuNumb"+index).val(cfNumericToCommaString(kyakuNumb));
+
 	    $("#idChgFlg"+index).val(1);	//変更フラグを1:Trueにする
 	})
 	
@@ -217,7 +240,6 @@ $(function(){
 		
         $(".CanmaFormat").live("change",function () {
 			if($(this).val() != "" || ($(this).hasClass("SouUriage") == false)){
-			    csFuncIsNumeric2(this,this.maxLength,0);
 			    afCanmaFormat(this);
 			    
             }

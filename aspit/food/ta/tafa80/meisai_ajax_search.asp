@@ -507,7 +507,7 @@ Response.Charset = "Shift_JIS"
 		<%If xTemp(12,xIdx) = P_CON_INPUT_CONTROL_ON or Datediff("d",left(now,10),xTemp(0,xIdx)) > 0 then %>
 			<span id = "idGroupNumb<%=xIdx%>" name = "GroupNumb<%=xIdx%>" class ="txtNum7 InputColum" maxlength = "7"><%=FormatNumber(xTemp(9,xIdx),0,-1,0,-1)%></span>&nbsp;‘g
 		<%Else%>
-			<input type ="text" id = "idGroupNumb<%=xIdx%>" name = "GroupNumb<%=xIdx%>" class ="txtNum7 InputColum CanmaFormat" onkeydown="if(event.keyCode==13){event.keyCode=9};" maxlength = "7" value="<%=FormatNumber(xTemp(9,xIdx),0,-1,0,-1)%>">&nbsp;&nbsp;‘g			
+			<input type ="text" id = "idGroupNumb<%=xIdx%>" name = "GroupNumb<%=xIdx%>" class ="txtNum7 GroupNumb InputColum CanmaFormat" onkeydown="if(event.keyCode==13){event.keyCode=9};" maxlength = "7" value="<%=FormatNumber(xTemp(9,xIdx),0,-1,0,-1)%>">&nbsp;&nbsp;‘g			
 		<%End If%>
 		</td>
 		<%'‹q”%>
@@ -515,7 +515,7 @@ Response.Charset = "Shift_JIS"
 		<%If xTemp(12,xIdx) = P_CON_INPUT_CONTROL_ON or Datediff("d",left(now,10),xTemp(0,xIdx)) > 0 then %>
 			<span id = "idKyakuNumb<%=xIdx%>" name = "KyakuNumb<%=xIdx%>" class ="txtNum7 InputColum" maxlength = "7"><%=FormatNumber(xTemp(10,xIdx),0,-1,0,-1)%></span>&nbsp;–¼
 		<%Else%>
-			<input type ="text" id = "idKyakuNumb<%=xIdx%>" name = "KyakuNumb<%=xIdx%>" class ="txtNum7 InputColum CanmaFormat" onkeydown="if(event.keyCode==13){event.keyCode=9};" maxlength = "7" value="<%=FormatNumber(xTemp(10,xIdx),0,-1,0,-1)%>">&nbsp;&nbsp;–¼
+			<input type ="text" id = "idKyakuNumb<%=xIdx%>" name = "KyakuNumb<%=xIdx%>" class ="txtNum7 KyakuNumb InputColum CanmaFormat" onkeydown="if(event.keyCode==13){event.keyCode=9};" maxlength = "7" value="<%=FormatNumber(xTemp(10,xIdx),0,-1,0,-1)%>">&nbsp;&nbsp;–¼
 		<%End If%>
 		</td>
 		
