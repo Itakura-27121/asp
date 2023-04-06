@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*              : ・food/common_t/include_core.asp
 '*              : ・food/common_t/selectbox_param/common.asp
 '*  更新履歴    : Rev 17.4.28  No.16_083 TECPOS 客層別売上集信対応 新規作成 by 吉村
+'*              : Rev 23.4.6   V2A9-453 納品明細書の保持期間の延長対応(s-1207)・[MNT_プログラム別参照テーブル管理]を参照するように機能強化 by 吉村
 '************************************************************************
 
 
@@ -15,9 +16,12 @@ Response.Charset = "Shift_JIS"
 '*  クラス名    : Class ReferLimitDate
 '*  機能概要    : テーブル参照下限日付オブジェクト用クラス
 '*  備考        : 後述の以下の関数の戻り値用。
+'*              : ・cfGetReferLimitDateByKey_ForKigyoUser
+'*              : ・cfGetReferLimitDateByKey_ByWorkTable
 '*              : ・cfGetReferLimitDate_ForKigyoUser
 '*              : ・cfGetReferLimitDate_ByWorkTable
 '*  更新履歴    : Rev 17.4.28  No.16_083 TECPOS 客層別売上集信対応 新規作成 by 吉村
+'*              : Rev 23.4.6   V2A9-453 納品明細書の保持期間の延長対応(s-1207) by 吉村
 '************************************************************************
 Class ReferLimitDate
     Private m_strLimitDate       '下限日付（yyyy/MM/dd形式文字列） 
@@ -113,7 +117,261 @@ Class ReferLimitDate
             LimitText = "年度：" & m_strLimitNendo & "、月度：" & m_strLimitGatsudo & "、日：" & m_strLimitDate & "以降のデータが参照可能です。"
         End If
     End Property
+    
+    '************************************************************************
+    '*  関数名      : Public Property Get LimitDateText
+    '*  機能概要    : 参照下限期間表示用テキスト(日)の取得
+    '*  引数        : 無し
+    '*  戻り値      : 参照下限期間表示用テキスト(日) ※下限なしの場合空文字
+    '************************************************************************
+    Public Property Get LimitDateText()
+        If m_strLimitDate = "" Then
+            LimitDateText = ""
+        Else
+            LimitDateText = m_strLimitDate & "以降のデータが参照可能です。"
+        End If
+    End Property
+    
+    '************************************************************************
+    '*  関数名      : Public Property Get LimitGatsudoText
+    '*  機能概要    : 参照下限期間表示用テキスト(月度)の取得
+    '*  引数        : 無し
+    '*  戻り値      : 参照下限期間表示用テキスト(月度) ※下限なしの場合空文字
+    '************************************************************************
+    Public Property Get LimitGatsudoText()
+        If m_strLimitGatsudo = "" Then
+            LimitGatsudoText = ""
+        Else
+            LimitGatsudoText = m_strLimitGatsudo & "月度以降のデータが参照可能です。"
+        End If
+    End Property
+    
+    '************************************************************************
+    '*  関数名      : Public Property Get LimitNendoText
+    '*  機能概要    : 参照下限期間表示用テキスト(年度)の取得
+    '*  引数        : 無し
+    '*  戻り値      : 参照下限期間表示用テキスト(年度) ※下限なしの場合空文字
+    '************************************************************************
+    Public Property Get LimitNendoText()
+        If m_strLimitNendo = "" Then
+            LimitNendoText = ""
+        Else
+            LimitNendoText = m_strLimitNendo & "年度以降のデータが参照可能です。"
+        End If
+    End Property
 End Class
+
+
+'************************************************************************
+'*  関数名      : Function cfGetReferLimitDateByKey_ForKigyoUser
+'*  機能概要    : テーブル参照下限日付オブジェクト取得処理（企業ユーザ用）
+'*  引数        : ByVal vstrProgramKey  : プログラム識別キー(IN)
+'*              : ByRef rReferLimitDate : テーブル参照下限日付オブジェクト(OUT)
+'*  戻り値      : 処理中のＤＢアクセスの結果コード
+'*              : SQL_SUCCESS     : 成功(テーブル参照下限日付をrReferLimitDateで返却)
+'*              : SQL_NG_TIMEOUT  : 異常終了(タイムアウト)
+'*              : SQL_NG_DEADLOCK : 異常終了(デッドロック)
+'*              : SQL_NG          : 異常終了(その他のエラー)
+'*  備考        : 事前にDB接続を行うこと
+'*              : 
+'*              : 呼び出し例）
+'*              : Dim xResultCode
+'*              : Dim xReferLimitDate
+'*              : xResultCode = cfGetReferLimitDateByKey_ForKigyoUser("SAMPLE", xReferLimitDate)
+'*              : Select Case xResultCode
+'*              : Case SQL_SUCCESS
+'*              :     'ＯＫ
+'*              :     Call csWriteDebugLog("sample", "参照下限期間表示用テキスト＝" & xReferLimitDate.LimitText)
+'*              : Case Else
+'*              :     'SQL_NG
+'*              :     If cfSystemRetryPossible(xResultCode) Then
+'*              :         aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+'*              :     Else
+'*              :         aplngResultCode = G_CON_RESULT_CODE_NG
+'*              :     End If
+'*              :     Exit Sub
+'*              : End Select
+'*              : 
+'*  更新履歴    : Rev 23.4.6   V2A9-453 納品明細書の保持期間の延長対応(s-1207) by 吉村
+'************************************************************************
+Function cfGetReferLimitDateByKey_ForKigyoUser(ByVal vstrProgramKey, ByRef rReferLimitDate)
+    Dim xstrTableNames
+    Dim xDBResultCode
+    
+    cfGetReferLimitDateByKey_ForKigyoUser = SQL_NG
+    
+    xDBResultCode = cfGetTableNamesByProgramKey(vstrProgramKey, xstrTableNames)
+    Select Case xDBResultCode
+    Case SQL_SUCCESS
+        cfGetReferLimitDateByKey_ForKigyoUser = cfGetReferLimitDate_ForKigyoUser(xstrTableNames, rReferLimitDate)
+    Case SQL_DATA_NONE
+        Call csWriteErrorLog("cfGetReferLimitDateByKey_ForKigyoUser(vbs_ReferLimitDate.asp)", Replace(MSG_INF005, "{0}", "プログラム別参照テーブル管理"))
+        Exit Function
+    Case Else
+        'SQL_NG
+        cfGetReferLimitDateByKey_ForKigyoUser = xDBResultCode
+    End Select
+    
+End Function
+
+
+'************************************************************************
+'*  関数名      : Function cfInitializeReferLimitDateWorkTableByKey
+'*  機能概要    : テーブル参照下限日付のワークテーブル初期化処理（主にFCジー・FCザー・SVRユーザ用）
+'*  引数        : ByVal vstrProgramKey       : プログラム識別キー(IN)
+'*              : ByVal vstrWorkCreateDate   : ワーク作成日時(IN)
+'*              : ByVal vlngFcMode           : 0:通常、1:FCジー、2:FCザー、3:SVR(IN)
+'*              : ByVal vlngTenpoKbn         : 0:店舗、1:店舗+本部、2:店舗+配送、3:本部+配送、4:配送、9:全て(IN)
+'*              : ByVal vstrKitenDate        : 閉店基点日(IN)
+'*              : ByVal vstrFilterParameters : 追加のデータ絞込み指定情報（形式は後述）(IN)
+'*  戻り値      : 処理中のＤＢアクセスの結果コード
+'*              : SQL_SUCCESS     : 成功
+'*              : SQL_NG_TIMEOUT  : 異常終了(タイムアウト)
+'*              : SQL_NG_DEADLOCK : 異常終了(デッドロック)
+'*              : SQL_NG          : 異常終了(その他のエラー)
+'*  備考        : 事前にDB接続を行うこと
+'*              : 
+'*              : 年度締月、月度締日には当面の所[M_企業]の[決算月]、[決算日]を使用する。
+'*              : 
+'*              : ★「vstrFilterParameters」の指定方法について
+'*              :   この引数は企業絞込みのためのパラメータとして作用する。
+'*              :   特に絞り込みなしの場合は「""（空文字）」でよい。
+'*              :   形式は「key=value,key=value,…」とする。
+'*              :   現在はkeyとして以下の1つだけが有効
+'*              :   ・DataFilterKubun:データ絞込区分（0:絞込なし、1:[M_在庫ｺﾝﾄﾛｰﾙ]の存在する企業のみに絞り込み、2:[M_在庫コントロール].[データ移行済フラグ]=1の企業のみに絞り込み）
+'*              :   現時点の指定例）
+'*              :     "DataFilterKubun=1"
+'*              :   ※「vstrFilterParameters」将来の拡張に備えて文字列としている。
+'*              : 
+'*  更新履歴    : Rev 23.4.6   V2A9-453 納品明細書の保持期間の延長対応(s-1207) by 吉村
+'************************************************************************
+Function cfInitializeReferLimitDateWorkTableByKey(ByVal vstrProgramKey, ByVal vstrWorkCreateDate, ByVal vlngFcMode, ByVal vlngTenpoKbn, ByVal vstrKitenDate, ByVal vstrFilterParameters)
+    Dim xstrTableNames
+    Dim xDBResultCode
+    
+    cfInitializeReferLimitDateWorkTableByKey = SQL_NG
+    
+    xDBResultCode = cfGetTableNamesByProgramKey(vstrProgramKey, xstrTableNames)
+    Select Case xDBResultCode
+    Case SQL_SUCCESS
+        cfInitializeReferLimitDateWorkTableByKey = cfInitializeReferLimitDateWorkTable(xstrTableNames, vstrWorkCreateDate, vlngFcMode, vlngTenpoKbn, vstrKitenDate, vstrFilterParameters)
+    Case SQL_DATA_NONE
+        Call csWriteErrorLog("cfInitializeReferLimitDateWorkTableByKey(vbs_ReferLimitDate.asp)", Replace(MSG_INF005, "{0}", "プログラム別参照テーブル管理"))
+        Exit Function
+    Case Else
+        'SQL_NG
+        cfInitializeReferLimitDateWorkTableByKey = xDBResultCode
+    End Select
+    
+End Function
+
+
+'************************************************************************
+'*  関数名      : Function cfGetReferLimitDateByKey_ByWorkTable
+'*  機能概要    : ワークテーブルを使用したテーブル参照下限日付オブジェクト取得処理（主にFCジー・FCザー・SVRユーザ用）
+'*  引数        : ByVal vstrProgramKey     : プログラム識別キー(IN)
+'*              : ByVal vstrKigyoCodes     : 企業CD（カンマ区切り文字列・省略時空文字）(IN)
+'*              : ByVal vstrWorkCreateDate : ワーク作成日時(IN)
+'*              : ByRef rReferLimitDate    : テーブル参照下限日付オブジェクト(OUT)
+'*  戻り値      : 処理中のＤＢアクセスの結果コード
+'*              : SQL_SUCCESS     : 成功(テーブル参照下限日付をrReferLimitDateで返却)
+'*              : SQL_NG_TIMEOUT  : 異常終了(タイムアウト)
+'*              : SQL_NG_DEADLOCK : 異常終了(デッドロック)
+'*              : SQL_NG          : 異常終了(その他のエラー)
+'*  備考        : 事前にDB接続を行うこと
+'*              : 
+'*              : 呼び出し例）
+'*              : Dim xResultCode
+'*              : Dim xReferLimitDate
+'*              : xResultCode = cfGetReferLimitDateByKey_ByWorkTable("SAMPLE", "12340001", xstrWorkCreateDate, xReferLimitDate)
+'*              : Select Case xResultCode
+'*              : Case SQL_SUCCESS
+'*              :     'ＯＫ
+'*              :     Call csWriteDebugLog("sample", "参照下限期間表示用テキスト＝" & xReferLimitDate.LimitText)
+'*              : Case Else
+'*              :     'SQL_NG
+'*              :     If cfSystemRetryPossible(xResultCode) Then
+'*              :         aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+'*              :     Else
+'*              :         aplngResultCode = G_CON_RESULT_CODE_NG
+'*              :     End If
+'*              :     Exit Sub
+'*              : End Select
+'*              : 
+'*  更新履歴    : Rev 23.4.6   V2A9-453 納品明細書の保持期間の延長対応(s-1207) by 吉村
+'************************************************************************
+Function cfGetReferLimitDateByKey_ByWorkTable(ByVal vstrProgramKey, ByVal vstrKigyoCodes, ByVal vstrWorkCreateDate, ByRef rReferLimitDate)
+    Dim xstrTableNames
+    Dim xDBResultCode
+    
+    cfGetReferLimitDateByKey_ByWorkTable = SQL_NG
+    
+    xDBResultCode = cfGetTableNamesByProgramKey(vstrProgramKey, xstrTableNames)
+    Select Case xDBResultCode
+    Case SQL_SUCCESS
+        cfGetReferLimitDateByKey_ByWorkTable = cfGetReferLimitDate_ByWorkTable(xstrTableNames, vstrKigyoCodes, vstrWorkCreateDate, rReferLimitDate)
+    Case SQL_DATA_NONE
+        Call csWriteErrorLog("cfGetReferLimitDateByKey_ByWorkTable(vbs_ReferLimitDate.asp)", Replace(MSG_INF005, "{0}", "プログラム別参照テーブル管理"))
+        Exit Function
+    Case Else
+        'SQL_NG
+        cfGetReferLimitDateByKey_ByWorkTable = xDBResultCode
+    End Select
+    
+End Function
+
+
+'************************************************************************
+'*  関数名      : Function cfGetTableNamesByProgramKey
+'*  機能概要    : テーブル名取得処理（内部用関数）
+'*  引数        : ByVal vstrProgramKey : プログラム識別キー(IN)
+'*              : ByRef rstrTableNames : テーブル名（カンマ区切り文字列）(OUT)
+'*  戻り値      : 処理中のＤＢアクセスの結果コード
+'*              : SQL_SUCCESS     : 成功(テーブル名をrstrTableNamesで返却)
+'*              : SQL_NG_TIMEOUT  : 異常終了(タイムアウト)
+'*              : SQL_NG_DEADLOCK : 異常終了(デッドロック)
+'*              : SQL_NG          : 異常終了(その他のエラー)
+'*  備考        : 以下の３つの関数用
+'*              : ・cfGetReferLimitDateByKey_ForKigyoUser
+'*              : ・cfInitializeReferLimitDateWorkTableByKey
+'*              : ・cfGetReferLimitDateByKey_ByWorkTable
+'*  更新履歴    : Rev 23.4.6   V2A9-453 納品明細書の保持期間の延長対応(s-1207) by 吉村
+'************************************************************************
+Function cfGetTableNamesByProgramKey(ByVal vstrProgramKey, ByRef rstrTableNames)
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+    Dim xIdx
+    
+    cfGetTableNamesByProgramKey = SQL_NG
+    
+    Set xParameterList = New ParameterList
+    xSql = "SELECT [参照テーブル] FROM [MNT_プログラム別参照テーブル管理] WHERE [プログラム識別キー] = ? ORDER BY [参照テーブル]"
+    Call xParameterList.AddVarchar(vstrProgramKey, 10) 'プログラム識別キー:varchar(10)
+    
+    Set xDBResult = cfSelectArrayData(xSql, xParameterList, "cfGetTableNamesByProgramKey(vbs_ReferLimitDate.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        rstrTableNames = ""
+        For xIdx = 0 To xDBResult.RecordCnt - 1
+            If xIdx > 0 Then
+                rstrTableNames = rstrTableNames & ","
+            End If
+            rstrTableNames = rstrTableNames & CStr(xDBResult.RecordTbl(0, xIdx))
+        Next
+    Case SQL_DATA_NONE
+        rstrTableNames = ""
+    Case Else
+        'SQL_NG
+        cfGetTableNamesByProgramKey = xDBResult.Code
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
+    
+    cfGetTableNamesByProgramKey = SQL_SUCCESS
+    
+End Function
 
 
 '************************************************************************
@@ -290,6 +548,7 @@ End Function
 '*  引数        : ByVal vstrTableNames       : テーブル名（カンマ区切り文字列）(IN)
 '*              : ByVal vstrWorkCreateDate   : ワーク作成日時(IN)
 '*              : ByVal vlngFcMode           : 0:通常、1:FCジー、2:FCザー、3:SVR(IN)
+'*              : ByVal vlngTenpoKbn         : 0:店舗、1:店舗+本部、2:店舗+配送、3:本部+配送、4:配送、9:全て(IN)
 '*              : ByVal vstrKitenDate        : 閉店基点日(IN)
 '*              : ByVal vstrFilterParameters : 追加のデータ絞込み指定情報（形式は後述）(IN)
 '*  戻り値      : 処理中のＤＢアクセスの結果コード
@@ -526,7 +785,6 @@ End Function
 '*              : ByRef rReferLimitDate    : テーブル参照下限日付オブジェクト(OUT)
 '*  戻り値      : 処理中のＤＢアクセスの結果コード
 '*              : SQL_SUCCESS     : 成功(テーブル参照下限日付をrReferLimitDateで返却)
-'*              : SQL_DATA_NONE   : データ無し(ワークテーブル初期化未実施)
 '*              : SQL_NG_TIMEOUT  : 異常終了(タイムアウト)
 '*              : SQL_NG_DEADLOCK : 異常終了(デッドロック)
 '*              : SQL_NG          : 異常終了(その他のエラー)
