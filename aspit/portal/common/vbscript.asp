@@ -1,5 +1,5 @@
 
-<!-- Revision 13.11.29 vbscript -->
+<!-- Revision 23.2.15 vbscript -->
 <%
 '************************************************************************
 '*  ƒ‚ƒWƒ…[ƒ‹–¼@: vbScript”Ä—pŠÖ”(ƒ|[ƒ^ƒ‹ê—p)
@@ -9,6 +9,7 @@
 '*  XV—š—ğ@@@: Revision 9.9.16 2009/09/16 V‹Kì¬ by —é–Ø
 '*  XV—š—ğ@@@: Revision 12.10.24 cfGetSqlInlineTable_RelationalClient()‚Ì“X•Ü‚Ìæˆøæ‚ğC³ by _“c
 '*  XV—š—ğ@@@: Revision 13.11.29 cfGetSqlInlineTable_RelationalClient()‚Ì“X•Ü‚Ìæˆøæ‚ğC³ by “yˆä
+'*                : Rev 23.2.15  V2A9-458 ¿‹ƒVƒXƒeƒ€ID”­sE•R•t‚¯‹@”\‚ÌŠJ”­is-1203j by ‹g‘º
 '************************************************************************
 
 Function cfPortalSessionChk()
@@ -56,17 +57,20 @@ Function cfGetSqlInlineTable_RelationalClient(vstrKigyoKbn, vstrKigyoCd, vstrTen
 '*        @@:     €–Ú–¼:Šé‹Æ‹æ•ªAŠé‹ÆCDAŠé‹Æ–¼ÌA“X•ÜCDA“X•Ü–¼Ì
 '*  ”õl@@@: 
 '*  XV—š—ğ@: 2009/10/01 Ver 001 ”Å”‚ğ001‚Æ‚·‚é  by —é–Ø
+'*            : Rev 23.2.15  V2A9-458 ¿‹ƒVƒXƒeƒ€ID”­sE•R•t‚¯‹@”\‚ÌŠJ”­is-1203j by ‹g‘º
 '************************************************************************
 	Dim xSql
 	Dim xSqlKigyo
 	Dim xSqlShiire
 	Dim xSqlMaker
+	Dim xSqlSeikyu
 	
 	'‰Šú‰»
 	xSql       = ""
 	xSqlKigyo  = ""
 	xSqlShiire = ""
 	xSqlMaker  = ""
+	xSqlSeikyu = ""
 	
 	'Ÿ ŠÖ˜Aæˆøææ“¾ Ÿ
 	If (vintGetPgKbn = 0) Or (vintGetPgKbn = 1) Then
@@ -328,6 +332,8 @@ Function cfGetSqlInlineTable_RelationalClient(vstrKigyoKbn, vstrKigyoCd, vstrTen
 				xSqlShiire = xSqlShiire & "    ON M_d“üæ‰c‹ÆŠ.d“üæCD = M_d“üæ.d“üæCD"
 				xSqlShiire = xSqlShiire & " WHERE M_Ò°¶°d“üæ.AspitÒ°¶°CD = " & vstrKigyoCd
 				
+			Case CInt(CON_SEIKYU_ONLY)	'™ ¿‹‚Ì‚İ—˜—p‚Ìê‡
+				
 		End Select
 		
 	End If
@@ -421,6 +427,25 @@ Function cfGetSqlInlineTable_RelationalClient(vstrKigyoKbn, vstrKigyoCd, vstrTen
 				xSqlKigyo = xSqlKigyo & "            )"
 				xSqlKigyo = xSqlKigyo & "       )"
 				
+			Case CInt(CON_SEIKYU_ONLY)	'™ ¿‹‚Ì‚İ—˜—p‚Ìê‡
+				If xSqlSeikyu <> "" Then
+					xSqlSeikyu = xSqlSeikyu & " UNION "
+				End If
+				xSqlSeikyu = xSqlSeikyu & "SELECT 7                       AS Šé‹Æ‹æ•ª"
+				xSqlSeikyu = xSqlSeikyu & "     , [M_¿‹ŠK‘w1].[ŠK‘w1CD] AS Šé‹ÆCD"
+				xSqlSeikyu = xSqlSeikyu & "     , [M_¿‹ŠK‘w2].[ŠK‘w2CD] AS “X•ÜCD"
+				xSqlSeikyu = xSqlSeikyu & "     , [M_¿‹ŠK‘w1].[–¼Ì]    AS Šé‹Æ–¼Ì"
+				xSqlSeikyu = xSqlSeikyu & "     , [M_¿‹ŠK‘w2].[–¼Ì]    AS “X•Ü–¼Ì"
+				xSqlSeikyu = xSqlSeikyu & "  FROM [M_¿‹ŠK‘w1]"
+				xSqlSeikyu = xSqlSeikyu & " INNER JOIN"
+				xSqlSeikyu = xSqlSeikyu & "       [M_¿‹ŠK‘w2]"
+				xSqlSeikyu = xSqlSeikyu & "    ON [M_¿‹ŠK‘w2].[—˜—pÒ‹æ•ª] = [M_¿‹ŠK‘w1].[—˜—pÒ‹æ•ª]"
+				xSqlSeikyu = xSqlSeikyu & "   AND [M_¿‹ŠK‘w2].[ŠK‘w1CD] = [M_¿‹ŠK‘w1].[ŠK‘w1CD]"
+				xSqlSeikyu = xSqlSeikyu & " WHERE [M_¿‹ŠK‘w1].[—˜—pÒ‹æ•ª] = 7"
+				xSqlSeikyu = xSqlSeikyu & "   AND [M_¿‹ŠK‘w1].[ŠK‘w1CD] = " & vstrKigyoCd
+				If vintGetPgKbn <> 0 Then
+					xSqlSeikyu = xSqlSeikyu & " AND [M_¿‹ŠK‘w2].[ŠK‘w2CD] <> " & vstrTenpoCd
+				End If
 		End Select
 		
 	End If
@@ -434,6 +459,8 @@ Function cfGetSqlInlineTable_RelationalClient(vstrKigyoKbn, vstrKigyoCd, vstrTen
 			xSql = xSqlKigyo
 		Case 6
 			xSql = xSqlMaker
+		Case CInt(CON_SEIKYU_ONLY)
+			xSql = xSqlSeikyu
 		Case Else
 			xSql = xSqlKigyo
 			If (xSqlShiire <> "") Then
@@ -447,6 +474,12 @@ Function cfGetSqlInlineTable_RelationalClient(vstrKigyoKbn, vstrKigyoCd, vstrTen
 					xSql = xSql & " UNION "
 				End If
 				xSql = xSql & xSqlMaker
+			End If
+			If (xSqlSeikyu <> "") Then
+				If (xSql <> "") Then
+					xSql = xSql & " UNION "
+				End If
+				xSql = xSql & xSqlSeikyu
 			End If
 	End Select
 	
