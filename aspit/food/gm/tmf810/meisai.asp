@@ -465,7 +465,7 @@ Sub asShinkiHTML()
 					<td width="110px" bgcolor="<% = MASTER_TABLE_TITLE %>">
 						<font color="white">販売チャネル</font></td>
 					<td noWrap width="260px" HEIGHT="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">
-						<select size="1" id="Select1" name="selHanbaichCd" style="WIDTH:215px">
+						<select size="1" id="HanbaichList" name="selHanbaichCd" style="WIDTH:215px">
 <%
 					call csMakeList(agstrHanbaichData,0,1,agintHanbaichCd,true,agintHanbaichTotalData)
 %>
@@ -691,7 +691,7 @@ on error resume next
 		call asDisplayMsg(99)
         objConn.RollbackTrans 'ロールバック
         exit sub
-		call asDisplayMsg(9)
+		call asDisplayMsg(99)
 	else	
 		call asDisplayMsg(5)
         objConn.CommitTrans 'コミット
