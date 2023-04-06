@@ -4,6 +4,7 @@
 '*  備考        :
 '*  更新履歴    : Rev XX.XX.XX 新規作成 by XXXX
 '*              : Rev 20.1.20  No.19_035 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+                : Rev 23.4.06  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************/
 body {
 	background: url(null) fixed;
@@ -59,11 +60,11 @@ div.divMeisaiMain {
 	background-color:black;
 	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
 	filter:alpha( opacity=0 );			/*IE7以前用*/
-	opacity:0;							/*IE以外用*/
+	opacity:0.4;							/*IE以外用*/
 }
 #idAjaxWaitBlockIFrame {
 	z-index:50;
-	position:absolute;
+	position:fixed;
 	top:0px; left:0px;
 	width:100%;
 	height:100%;
