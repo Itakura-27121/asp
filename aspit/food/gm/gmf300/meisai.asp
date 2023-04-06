@@ -250,7 +250,6 @@ Sub asHTML_HEADDER()
 '*  更新履歴　: 2001/02/28 Ver 001 版数を001とする  by 山村
 '*  更新履歴　: 2001/07/13 Ver 002 項目追加による修正  by 山村
 '*  更新履歴　: 2012/04/18 Rev 12.4.18 ﾒﾆｭｰCD型・桁数変更対応 by tamura
-'*  更新履歴　: 2013/07/16 Rev 13.7.16 原価・桁数変更対応 by 原田
 '*            : Rev 22.7.22  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水       
 '************************************************************************
 
@@ -315,12 +314,8 @@ function ChkKakunin()
 	//原価ブランクチェック
 	<% csIsBlank "document.frmKakunin.txtGenkaOld","原価" %>
 	//原価数値チェック
-	<% csIsNumeric "document.frmKakunin.txtGenkaOld" %>
-	if (Number(document.frmKakunin.txtGenkaOld.value)>999999.99 || Number(document.frmKakunin.txtGenkaOld.value)<0){
-		alert("原価は0～999999.99の範囲内で入力してください");
-		document.frmKakunin.txtGenkaOld.focus();
-		return false;}
-	//原価率ブランクチェック
+	if (csFuncIsCode(document.frmKakunin.txtGenkaOld,0)==false){return false};					
+    //原価率ブランクチェック
 	<% csIsBlank "document.frmKakunin.txtGenkaRateOld","原価率" %>
 	//原価率数値チェック
 	<% csIsNumeric "document.frmKakunin.txtGenkaRateOld" %>
@@ -407,12 +402,8 @@ function ChkKakunin()
 		//新発注ﾘｰﾄﾞﾀｲﾑ数値チェック
 		if (csFuncIsCode(document.frmKakunin.txtTimeNew,0)==false){return false};
 		//新原価数値チェック
-		<% csIsNumeric "document.frmKakunin.txtGenkaNew" %>
-		if (Number(document.frmKakunin.txtGenkaNew.value)>999999.99 || Number(document.frmKakunin.txtGenkaNew.value)<0){
-			alert("新原価は0～999999.99の範囲内で入力してください");
-			document.frmKakunin.txtGenkaNew.focus();
-			return false;}
-		//新原価率数値チェック
+		if (csFuncIsCode(document.frmKakunin.txtGenkaNew,0)==false){return false};
+	    //新原価率数値チェック
 		<% csIsNumeric "document.frmKakunin.txtGenkaRateNew" %>
 		if (Number(document.frmKakunin.txtGenkaRateNew.value)>999.99 || Number(document.frmKakunin.txtGenkaRateNew.value)<0){
 			alert("新原価率は0～999.99の範囲内で入力してください");
@@ -601,10 +592,10 @@ function afKeisan(apIdx,apZeiKbn)
 	else{
 		//原価計算
 		if (frmKakunin.txtGenkaRateOld.value!="" && (Number(frmKakunin.txtGenkaOld.value)==0 || frmKakunin.txtGenkaOld.value=="")){
-			apNumber=apBaika*frmKakunin.txtGenkaRateOld.value;
-			frmKakunin.txtGenkaOld.value=csRoundNumber(apNumber,1,1)/100;
-			if (frmKakunin.txtGenkaOld.value=="NaN"){
-				frmKakunin.txtGenkaOld.value=0;}}}
+		    apNumber=apBaika*frmKakunin.txtGenkaRateOld.value/100;
+		    frmKakunin.txtGenkaOld.value=csRoundNumber(apNumber,1,1);
+		    if (frmKakunin.txtGenkaOld.value=="NaN"){
+		        frmKakunin.txtGenkaOld.value=0;}}}
 }
 
 /************************************************************************
@@ -1409,7 +1400,6 @@ Sub asCommonHTML()
 '*  更新履歴　: 2002/10/23 Ver 003 新・旧追加  by 宮城
 '*  更新履歴　: 2010/02/12 Rev 10.2.12 原価/原価率税抜き計算機能追加 by M.Iiduka
 '*  更新履歴　: 2012/04/18 Rev 12.4.18 ﾒﾆｭｰCD型・桁数変更対応 by tamura
-'*  更新履歴　: 2013/07/16 Rev 13.7.16 原価・桁数変更対応 by 原田
 '*            : Rev 19.9.2   No.18_015 軽減税率対応⑥売上管理 by 廣瀬
 '*            : Rev 19.10.17 No.18_015 軽減税率対応⑥売上管理 by 八太
 '*            : Rev 22.7.20  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水       
@@ -1672,16 +1662,11 @@ Dim xZeiRitsuKbnNewChecked(1)
 			</select>
 		</td>
 		<td noWrap bgcolor="<% = MASTER_TABLE_FIELD %>">
-			<input name="txtGenkaOld" value="<% = formatnumber(aglngGenka,2,-1,0,0) %>" style="HEIGHT: 22px; WIDTH: 80px;text-align:right" maxlength="9" onblur="afToHankaku();">
-			<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17">
+			<input name="txtGenkaOld" value="<% = aglngGenka %>" style="HEIGHT: 22px; WIDTH: 80px;text-align:right" maxlength="6" onblur="afToHankaku();">			<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17">
 			<input type="button" name="btnGenkaOld" value="再計算" onclick="afKeisan(0,selZeiKbnOld.value);asjSetCookie();" style="FONT-SIZE: 8pt; HEIGHT: 22px; WIDTH: 50px;"></td>
 		<td bgcolor="<% = MASTER_TABLE_FIELD %>" align="right">&nbsp;<%=apRecipe%></td>
 		<td noWrap bgcolor="<% = MASTER_TABLE_FIELD %>">
-			<%if aglngGenkaNew = "" then%>
-			<input <%=agstrDisable%> name="txtGenkaNew" onchange="setImage();" value="" style="HEIGHT: 22px; WIDTH: 80px;text-align:right" maxlength="9" onblur="afToHankaku();">
-			<%else%>
-			<input <%=agstrDisable%> name="txtGenkaNew" onchange="setImage();" value="<% = formatnumber(aglngGenkaNew,2,-1,0,0) %>" style="HEIGHT: 22px; WIDTH: 80px;text-align:right" maxlength="9" onblur="afToHankaku();">
-			<%end if%>
+			<input <%=agstrDisable%> name="txtGenkaNew"  onchange="setImage();" value="<% = aglngGenkaNew %>" style="HEIGHT: 22px; WIDTH: 80px;text-align:right" maxlength="6" onblur="afToHankaku();">
 			<a id="divGenkaNM"></a>
 			<input type="button" name="btnGenkaNew" value="再計算" onclick="afKeisanNew(0,selZeiKbnNew.value);asjSetCookie();" style="FONT-SIZE: 8pt; HEIGHT: 22px; WIDTH: 50px;"></td>
 		<td bgcolor="<% = MASTER_TABLE_FIELD %>" align="right">&nbsp;<%=apRecipeNew%></td>

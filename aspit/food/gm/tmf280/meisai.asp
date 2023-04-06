@@ -6,6 +6,8 @@
 '************************************************************************	
 %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
+<!--#INCLUDE FILE="../../common/putlog.asp"-->
+<!--#INCLUDE FILE="../common/getChannel.asp"-->
 <%
 '************************************************************************
 '*  ファイル名　  : meisai.asp
@@ -13,6 +15,7 @@
 '*  機能概要　　　: メニューグループマスタの明細表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/01/10 Ver 001 版数を001とする  by 山村
+'*                : Rev 23.4.3  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水   
 '************************************************************************
 Const NAME_MAXLENGTH = "30"		
 
@@ -21,6 +24,8 @@ Const NAME_MAXLENGTH = "30"
 	Dim agstrGyotaiData()	'検索結果データ
 	Dim agintTotalData		'検索データ総数
 	Dim agblnResultFlg		'検索結果
+	Dim agstrHanbaichData()	        '検索結果データ(販売チャネル)
+	Dim agintHanbaichTotalData		'検索データ総数(販売チャネル)
 	Dim aglngKigyoCd		'企業コード
 	dim apintRecCont
 	
@@ -29,6 +34,8 @@ Const NAME_MAXLENGTH = "30"
 	Dim agintGroupCd		'ﾒﾆｭｰｸﾞﾙｰﾌﾟCD
 	Dim agstrGyotaiNm		'業態名称
 	Dim agstrGroupNm		'ﾒﾆｭｰｸﾞﾙｰﾌﾟ名称
+	Dim agintHanbaichCd	    '販売チャネルCD
+    Dim agintHanbaichNm     '販売チャネル名称
 	
 	'メイン
 	call asMain
@@ -47,6 +54,8 @@ sub asMain()
 	agintGroupCd = Request("txtGroupCd")	'ﾒﾆｭｰｸﾞﾙｰﾌﾟCD
 	agstrGyotaiNm = Request("hidGyotaiNm")	'業態名称
 	agstrGroupNm = Request("hidGroupNm")	'ﾒﾆｭｰｸﾞﾙｰﾌﾟ名称
+	agintHanbaichCd = Request("hidHanbaichCd")	'販売チャネルCD(M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ)
+    agintHanbaichNm = Request("agintHanbaichNm")	'販売チャネル名称
 	
 	'フェイズ設定
 	apintPhase = Request("hidPhase")
@@ -136,6 +145,7 @@ Sub asGetMeisai()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/03/14 Ver 001 版数を001とする  by 山村
+'*            : Rev 23.4.3  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水   
 '************************************************************************
 
 on error resume next
@@ -163,8 +173,8 @@ on error resume next
 	objRS.close
 
 	'SQL文作成
-	xStr ="SELECT M_業態.業態CD, M_業態.業態名称, M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ.ﾒﾆｭｰｸﾞﾙｰﾌﾟCD, M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ.ﾒﾆｭｰｸﾞﾙｰﾌﾟ名称"
-	xStr = xStr & " FROM M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ,M_業態 "
+	xStr ="SELECT M_業態.業態CD, M_業態.業態名称, M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ.ﾒﾆｭｰｸﾞﾙｰﾌﾟCD, M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ.ﾒﾆｭｰｸﾞﾙｰﾌﾟ名称, ISNULL(M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ.販売チャネルCD ,0) AS 販売チャネルCD"
+	xStr = xStr & " FROM VM_ﾒﾆｭｰｸﾞﾙｰﾌﾟ_項目追加 AS M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ,M_業態 "
 	xStr = xStr & " WHERE M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ.業態CD = M_業態.業態CD AND M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ.企業CD = M_業態.企業CD " 
 	xStr = xStr & " AND M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ.企業CD = " & aglngKigyoCd & " AND M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ.業態CD = " & agintGyotaiCd & " AND M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ.ﾒﾆｭｰｸﾞﾙｰﾌﾟCD = " & agintGroupCd
 
@@ -180,6 +190,7 @@ on error resume next
 			agintGyotaiCd = objRS("業態CD") 
 			agintGroupCd = objRS("ﾒﾆｭｰｸﾞﾙｰﾌﾟCD")
 			agstrGroupNm = objRS("ﾒﾆｭｰｸﾞﾙｰﾌﾟ名称")
+	        agintHanbaichCd = objRS("販売チャネルCD")
 	
 			call asMeisaiHTML
 		end if
@@ -202,6 +213,7 @@ Sub asMeisaiHTML()
 '*  備考　　　:
 '*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
 '*　　　　　　: 2001/02/28 Ver 002 複写登録ﾎﾞﾀﾝ追加 by 山村
+'*            : Rev 23.4.3  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水   
 '************************************************************************
 Dim apstrEnable
 	
@@ -210,6 +222,11 @@ Dim apstrEnable
 	else
 		apstrEnable="disabled"
 	end if	
+
+    'M_販売チャネル　データ取得
+    if cfGetHanbaichData(aglngKigyoCd,agintHanbaichTotalData,agstrHanbaichData) = false then
+    exit sub
+    end if
 
 	'HTML作成
 	call asHTML_HEADDER
@@ -238,18 +255,39 @@ Dim apstrEnable
 					<td noWrap width="260px" bgcolor="<% = MASTER_TABLE_FIELD %>">
 					   <input name="hidGroupNm" value="<% = agstrGroupNm %>" style="HEIGHT: 22px; WIDTH:215px" maxlength="30">
 					   <img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>    
+                <tr HEIGHT="26px">
+					<td width="80px" bgcolor="<% = MASTER_TABLE_TITLE %>">
+						<font color="white">販売チャネル</font></td>
+					<td noWrap width="260px" bgcolor="<% = MASTER_TABLE_FIELD %>">
+						<select size="1" id="Select1" name="selHanbaichCd" style="WIDTH:215px">
+<%
+					call csMakeList(agstrHanbaichData,0,1,agintHanbaichCd,true,agintHanbaichTotalData)
+%>
+						</select>
+                        <input type="hidden" name="hidHanbaichNm" value="<%= agintHanbaichNm %>">
+                        <input type="hidden" name="hidHanbaichCd" value="<%= agintHanbaichCd %>">
+						</td></tr>        
 				</table>
 			<p>
 				<table align="center" border="0" cellPadding="0" cellSpacing="2" width="370px" HEIGHT="26px">
 				<tr>
 					<td align="center">
-						<input type="button" value="更新" name="btnKoushin" style="HEIGHT: 25px; WIDTH: 110px" onclick="frmKakunin.hidPhase.value=9;if (ChkKakunin()){frmKakunin.submit();}" id="button1" name="btnKoushin"></td>
+						<input type="button" value="更新" name="btnKoushin" style="HEIGHT: 25px; WIDTH: 110px" onclick="frmKakunin.hidPhase.value=9;
+                                                                                                                        frmKakunin.hidHanbaichCd.value=frmKakunin.selHanbaichCd.value;
+                                                                                                                        frmKakunin.hidHanbaichNm.value=frmKakunin.selHanbaichCd[frmKakunin.selHanbaichCd.selectedIndex].text;
+                                                                                                                        if (ChkKakunin()){frmKakunin.submit();}" id="button1" name="btnKoushin"></td>
 					<td align="center">
 						<input type="reset" value="入力リセット" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="resReset"></td>
 					<td align="center">
-						<input type="button" value="削除" style="HEIGHT: 25px; WIDTH: 110px" onclick="frmKakunin.hidPhase.value=7; frmKakunin.submit();" id="button2" name="btnDelete" <%=apstrEnable%>></td>
+						<input type="button" value="削除" style="HEIGHT: 25px; WIDTH: 110px" onclick="frmKakunin.hidPhase.value=7;
+                                                                                                      frmKakunin.hidHanbaichCd.value=frmKakunin.selHanbaichCd.value;
+                                                                                                      frmKakunin.hidHanbaichNm.value=frmKakunin.selHanbaichCd[frmKakunin.selHanbaichCd.selectedIndex].text;
+                                                                                                      frmKakunin.submit();" id="button2" name="btnDelete" <%=apstrEnable%>></td>
 					<td align="center">
-						<input type="button" value="複写登録" style="HEIGHT: 25px; WIDTH: 110px" onclick="frmKakunin.action='meisai.asp';frmKakunin.hidPhase.value=4;frmKakunin.submit();" id="button2" name="btnCopyAdd"></td></tr>
+						<input type="button" value="複写登録" style="HEIGHT: 25px; WIDTH: 110px" onclick="frmKakunin.action='meisai.asp';
+                                                                                                          frmKakunin.hidHanbaichCd.value=frmKakunin.selHanbaichCd.value;
+                                                                                                          frmKakunin.hidHanbaichNm.value=frmKakunin.selHanbaichCd[frmKakunin.selHanbaichCd.selectedIndex].text;
+                                                                                                          frmKakunin.hidPhase.value=4;frmKakunin.submit();" id="button2" name="btnCopyAdd"></td></tr>
 				</table>
 			</form></td></tr>
 		</table>
@@ -269,6 +307,7 @@ Sub asShinkiHTML()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
+'*            : Rev 23.4.3  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水   
 '************************************************************************
 'HTML作成
 
@@ -290,6 +329,11 @@ Sub asShinkiHTML()
 		call asDisplayMsg(99)
 		exit sub
 	end select
+
+    'M_販売チャネル　データ取得
+    if cfGetHanbaichData(aglngKigyoCd,agintHanbaichTotalData,agstrHanbaichData) = false then
+    exit sub
+    end if
 
 	call asHTML_HEADDER
 
@@ -321,12 +365,28 @@ Sub asShinkiHTML()
 					<td noWrap width="260px" bgcolor="<% = MASTER_TABLE_FIELD %>">
 						<input name="hidGroupNm" style="HEIGHT: 22px; WIDTH:215px" value="<%=agstrGroupNm%>" maxlength="30">
 						<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17"></td></tr>    
+                <tr HEIGHT="26px">
+					<td width="80px" bgcolor="<% = MASTER_TABLE_TITLE %>">
+						<font color="white">販売チャネル</font></td>
+					<td noWrap width="260px" bgcolor="<% = MASTER_TABLE_FIELD %>">
+						<select size="1" id="Select2" name="selHanbaichCd" style="WIDTH:215px">
+<%
+					call csMakeList(agstrHanbaichData,0,1,agintHanbaichCd,true,agintHanbaichTotalData)
+%>
+						</select>
+                        <input type="hidden" name="hidHanbaichNm" value="<%= agintHanbaichNm %>">
+                        <input type="hidden" name="hidHanbaichCd" value="<%= agintHanbaichCd %>">
+						</td></tr>        
 				</table>
 			<p>
 				<table align="center" border="0" cellPadding="0" cellSpacing="2" width="350px" HEIGHT="26px">
 				<tr>
 					<td NOWRAP align="center">
-						<input type="button" value="登録" style="HEIGHT: 25px; WIDTH: 110px" onclick="frmKakunin.hidPhase.value=8;frmKakunin.hidGyotaiNm.value=frmKakunin.selGyotaiCd[frmKakunin.selGyotaiCd.selectedIndex].text;if (ChkShinki()){frmKakunin.submit();}" id="button1" name="btnTouroku"></td>
+						<input type="button" value="登録" style="HEIGHT: 25px; WIDTH: 110px" onclick="frmKakunin.hidPhase.value=8;
+                                                                                                      frmKakunin.hidHanbaichCd.value=frmKakunin.selHanbaichCd.value;
+                                                                                                      frmKakunin.hidHanbaichNm.value=frmKakunin.selHanbaichCd[frmKakunin.selHanbaichCd.selectedIndex].text;
+                                                                                                      frmKakunin.hidGyotaiNm.value=frmKakunin.selGyotaiCd[frmKakunin.selGyotaiCd.selectedIndex].text;
+                                                                                                      if (ChkShinki()){frmKakunin.submit();}" id="button1" name="btnTouroku"></td>
 					<td NOWRAP align="center">
 					    <input type="reset" value="入力リセット" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="resReset"></td></tr>
 				</table>
@@ -348,6 +408,7 @@ Sub asKoushinHTML()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
+'*            : Rev 23.4.3  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水   
 '************************************************************************
 	dim xTemp
 on error resume next
@@ -373,7 +434,7 @@ on error resume next
 	end if
 
 	'SQL文作成
-	xStr ="SELECT ﾒﾆｭｰｸﾞﾙｰﾌﾟ名称,ﾕｰｻﾞID,更新日付 FROM M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ"
+	xStr ="SELECT ﾒﾆｭｰｸﾞﾙｰﾌﾟ名称,ISNULL(販売チャネルCD ,0) AS 販売チャネルCD,ﾕｰｻﾞID,更新日付 FROM VM_ﾒﾆｭｰｸﾞﾙｰﾌﾟ_項目追加"
 	xStr = xStr & " WHERE 企業CD = " & aglngKigyoCd & " AND 業態CD = " & agintGyotaiCd  & " AND ﾒﾆｭｰｸﾞﾙｰﾌﾟCD = " & agintGroupCd
 
 	objRS.Open xStr,objConn,3,3
@@ -387,10 +448,14 @@ on error resume next
 		else
 			'データ更新
 			'objRS("ﾒﾆｭｰｸﾞﾙｰﾌﾟ名称") = agstrGroupNm
+            'objRS("販売チャネルCD") = agintHanbaichCd
 			'objRS("ﾕｰｻﾞID") = Session("LogonID")
 			'objRS("更新日付") = cfSetDatetime()
 			'objRS.Update
 			
+    	    objConn.BeginTrans
+
+    		'SQL文(M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ)
 			xStr = " UPDATE M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ SET" & _
 				   " ﾒﾆｭｰｸﾞﾙｰﾌﾟ名称 = '" & agstrGroupNm & "'" & _
 				   ",ﾕｰｻﾞID = '" & Session("LogonID") & "'" & _
@@ -402,14 +467,73 @@ on error resume next
 			objConn.EXECUTE xStr,apintRecCont
 
 			'HTML作成
-			if err<>0 then
-			'ﾒｯｾｰｼﾞ表示
-				CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-				call asDisplayMsg(99)
-			else
+	    	if err<>0 then
+        		objConn.RollbackTrans
+		        'ﾒｯｾｰｼﾞ表示
+    			CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+	    		call asDisplayMsg(99)
+		    	'データベース接続解除
+			    call cfCloseDatabase
+			    exit sub
+    	    end if
+
+    		'SQL文(M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ_販売チャネル)
+			xStr = " MERGE INTO M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ_販売チャネル AS A " & _
+                   "    USING " & _
+                   "    (SELECT " & _
+                   "         " & aglngKigyoCd & " AS 企業CD " & _
+                   "        ," & agintGyotaiCd & " AS 業態CD " & _
+                   "        ," & agintGroupCd & " AS ﾒﾆｭｰｸﾞﾙｰﾌﾟCD " & _
+                   "        ," & agintHanbaichCd & " AS 販売チャネルCD " & _
+                   "        ,'" & Session("LogonID") & "' AS ﾕｰｻﾞID "& _
+                   "        ,'" & cfSetDatetime() & "' AS 更新日付 " & _
+                   "    ) AS B " & _
+                   "    ON " & _
+                   "    ( " & _
+                   "       A.企業CD = B.企業CD " & _
+                   "       AND A.業態CD = B.業態CD " & _
+                   "       AND A.ﾒﾆｭｰｸﾞﾙｰﾌﾟCD = B.ﾒﾆｭｰｸﾞﾙｰﾌﾟCD " & _
+                   "    ) " & _
+                   "    WHEN MATCHED THEN " & _
+                   "        UPDATE SET " & _
+                   "             販売チャネルCD = B.販売チャネルCD " & _
+                   "            ,ﾕｰｻﾞID = B.ﾕｰｻﾞID " & _
+                   "            ,更新日付 = B.更新日付 " & _
+                   "    WHEN NOT MATCHED THEN " & _
+                   "        INSERT ( " & _
+                   "            企業CD " & _
+                   "            , 業態CD " & _
+                   "            , ﾒﾆｭｰｸﾞﾙｰﾌﾟCD " & _
+                   "            , 販売チャネルCD " & _
+                   "            , ﾕｰｻﾞID " & _
+                   "            , 更新日付 " & _
+                   "        ) " & _
+                   "        VALUES " & _
+                   "        ( " & _
+                   "             B.企業CD " & _
+                   "            ,B.業態CD " & _
+                   "            ,B.ﾒﾆｭｰｸﾞﾙｰﾌﾟCD " & _
+                   "            ,B.販売チャネルCD " & _
+                   "            ,B.ﾕｰｻﾞID " & _
+                   "            ,B.更新日付 " & _
+                   "        ); "
+
+			objConn.EXECUTE xStr,apintRecCont
+		
+		    if err<>0 then
+   		        objConn.RollbackTrans
+    		    'ﾒｯｾｰｼﾞ表示
+	    		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+		    	call asDisplayMsg(99)
+			    'データベース接続解除
+	    		call cfCloseDatabase
+		    	exit sub
+		    else
 				CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 				call asDisplayMsg(6)
 			end if
+
+    	    objConn.CommitTrans
 		end if
 	end if
 	
@@ -431,6 +555,7 @@ Sub asDelHTML()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
+'*            : Rev 23.4.3  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水   
 '************************************************************************
 	dim xTemp
 
@@ -442,18 +567,42 @@ on error resume next
 		exit sub
 	end if
 
-	'SQL文作成
+	objConn.BeginTrans
+
+	'SQL文(M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ)
 	xStr ="DELETE FROM M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ WHERE 企業CD = " & aglngKigyoCd & " AND 業態CD = " & agintGyotaiCd & " AND ﾒﾆｭｰｸﾞﾙｰﾌﾟCD = " & agintGroupCd
 
 	'データ削除
 	objConn.execute xStr
 	
 	if err<>0 then
-		call asDisplayMsg(9)
-	else	
+   	    objConn.RollbackTrans
+		'ﾒｯｾｰｼﾞ表示
+		call asDisplayMsg(99)
+		'データベース接続解除
+		call cfCloseDatabase
+		exit sub
+	end if
+
+	'SQL文(M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ_販売チャネル)
+	xStr ="DELETE FROM M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ_販売チャネル WHERE 企業CD = " & aglngKigyoCd & " AND 業態CD = " & agintGyotaiCd & " AND ﾒﾆｭｰｸﾞﾙｰﾌﾟCD = " & agintGroupCd
+
+	'データ削除
+	objConn.execute xStr
+
+	if err<>0 then
+   	    objConn.RollbackTrans
+		'ﾒｯｾｰｼﾞ表示
+		call asDisplayMsg(99)
+		'データベース接続解除
+		call cfCloseDatabase
+		exit sub
+	else
 		call asDisplayMsg(5)
 	end if
 	
+	objConn.CommitTrans
+
 	'データベース接続解除
 	call cfCloseDatabase
 	
@@ -470,6 +619,7 @@ Sub asTourokuHTML()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/01/10 Ver 001 版数を001とする  by 山村
+'*            : Rev 23.4.3  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水   
 '************************************************************************
 	dim xTemp
 on error resume next
@@ -513,7 +663,7 @@ on error resume next
 	
 	objRS.Close
 	
-	xStr ="SELECT 企業CD,業態CD,ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,ﾒﾆｭｰｸﾞﾙｰﾌﾟ名称,ﾕｰｻﾞID,更新日付 FROM M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ"
+	xStr ="SELECT 企業CD,業態CD,ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,ISNULL(販売チャネルCD ,0) AS 販売チャネルCD,ﾒﾆｭｰｸﾞﾙｰﾌﾟ名称,ﾕｰｻﾞID,更新日付 FROM VM_ﾒﾆｭｰｸﾞﾙｰﾌﾟ_項目追加"
 
 	objRS.Open xStr,objConn,3,3
 	
@@ -525,13 +675,16 @@ on error resume next
 		'objRS("企業CD") = aglngKigyoCd
 		'objRS("業態CD") = agintGyotaiCd
 		'objRS("ﾒﾆｭｰｸﾞﾙｰﾌﾟCD") = agintGroupCd
+        'objRS("販売チャネルCD") = agintHanbaichCd
 		'objRS("ﾒﾆｭｰｸﾞﾙｰﾌﾟ名称") = agstrGroupNm
 		'objRS("ﾕｰｻﾞID") = Session("LogonID")
 		'objRS("更新日付") = cfSetDatetime() 
 		'objRS.Update
 		'call asDisplayMsg(4)
 	
-		'SQL文
+	    objConn.BeginTrans
+
+		'SQL文(M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ)
 		xStr=" INSERT INTO M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ (企業CD,業態CD,ﾒﾆｭｰｸﾞﾙｰﾌﾟCD," & _
 			 " ﾒﾆｭｰｸﾞﾙｰﾌﾟ名称,ﾕｰｻﾞID,更新日付) VALUES ( " & aglngKigyoCd & _
 			 "," & agintGyotaiCd & "," & agintGroupCd & _
@@ -542,14 +695,39 @@ on error resume next
 		objConn.EXECUTE xStr,apintRecCont
 		
 		if err<>0 then
-		'ﾒｯｾｰｼﾞ表示
+    		objConn.RollbackTrans
+		    'ﾒｯｾｰｼﾞ表示
 			CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 			call asDisplayMsg(99)
+			'データベース接続解除
+			call cfCloseDatabase
+			exit sub
+    	end if
+
+		'SQL文(M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ_販売チャネル)
+		xStr=" INSERT INTO M_ﾒﾆｭｰｸﾞﾙｰﾌﾟ_販売チャネル (企業CD,業態CD,ﾒﾆｭｰｸﾞﾙｰﾌﾟCD,販売チャネルCD," & _
+			 " ﾕｰｻﾞID,更新日付) VALUES ( " & aglngKigyoCd & _
+			 "," & agintGyotaiCd & "," & agintGroupCd & "," & agintHanbaichCd & _
+			 ",'" & Session("LogonID") & "'" & _
+			 ",'" & cfSetDatetime() & "'" & ")"
+		
+		'SQL実行
+		objConn.EXECUTE xStr,apintRecCont
+
+		if err<>0 then
+    		objConn.RollbackTrans
+		    'ﾒｯｾｰｼﾞ表示
+			CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+			call asDisplayMsg(99)
+			'データベース接続解除
+			call cfCloseDatabase
+			exit sub
 		else
 			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 			call asDisplayMsg(4)
 		end if
-	
+
+	    objConn.CommitTrans	
 	end if
 
 	'データベース接続解除
@@ -568,6 +746,7 @@ Sub asDisplayMsg(apintMsgCd)
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2001/03/13 Ver 001 版数を001とする  by 山村
+'*            : Rev 23.4.3  V2A9-293 販売チャネル別利益管理機能の作成について  by 白水   
 '************************************************************************
 Dim apstrMsg
 
@@ -610,6 +789,7 @@ Dim apstrMsg
 					<input type="hidden" name="txtGroupCd" value="<% = agintGroupCd %>">
 					<input type="hidden" name="selGyotaiCd" value="<% = agintGyotaiCd %>">
 					<input type="hidden" name="hidGroupNm" value="<% = agstrGroupNm %>">
+                    <input type="hidden" name="hidHanbaichCd" value="<% = agintHanbaichCd %>">
 					<input type="submit" value="戻る" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="reset1"></form>
 <%
 	end if
