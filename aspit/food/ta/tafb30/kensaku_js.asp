@@ -746,7 +746,7 @@ function asMeisaiSearch_CallBack(text, status, sourceid) {
             $("#divMeisai").show();
             $("#strCommentCheckDate").val($("#strWorkCreateDate").val());
             
-            if ($("#hidDispPosition").val() == "2" && $("#hidNipoInputFlg").val()){
+            if ($("#hidDispPosition").val() == "2" && $("#hidblnNipoInputFlg").val() === "1"){
                 //ƒRƒƒ“ƒgî•ñ•”•\¦
                 var jTop = $("#CommnetInfoBlock").position().top - 80;
                 $(window).scrollTop(jTop);

@@ -10,7 +10,6 @@ Sub asCreateHtml_Kensaku()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 15.1.20  新規作成 by 安田
-'*              : Rev 23.3.9  V2A9-419 iOS16・Android12対応(s-1161)ランクAB_No.28  by 川上
 '************************************************************************
 
 '--------------------------------------------------
@@ -132,7 +131,6 @@ Sub asCreateHtml_Kensaku()
         <input type="hidden" name="hidTenpoIdx"      id="hidTenpoIdx"     value="<%= apintMoveFrom_TenpoIdx%>"/>
         <input type="hidden" name="hidTenpoCD"       id="hidTenpoCD"      value="<%= apintMoveFrom_TenpoCD%>"/>
         <input type="hidden" name="hidDispPosition"  id="hidDispPosition" value="<%= apintMoveFrom_DispPosition%>"/>
-        <input type="hidden" name="hidNipoInputFlg"  id="hidNipoInputFlg" value="<%= apblnNipoInputFlg%>"/>
         <input type="hidden" name="hidTaishoKikanFrom"  id="hidTaishoKikanFrom" value="<%= apstrMoveFrom_TaishoKikanFrom%>"/>
         <input type="hidden" name="hidTaishoKikanTo"    id="hidTaishoKikanTo"   value="<%= apstrMoveFrom_TaishoKikanTo%>"/>
         <input type="hidden" name="hidSelTenpoCd"    id="hidSelTenpoCd"         value="<%= apstrMoveFrom_SelTenpoCD%>"/>
