@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 15.6.11 店舗ﾛｸﾞｲﾝ時に発注分類セレクトが動かなくなるバグの修正 by 藤本
 '*              : Rev 18.2.22 No.17_082 未検品一覧、棚卸一覧表、棚卸記入表のタイムアウトエラー改善 (s-814) By 矢俣
 '*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by 川上
+'*              : Rev 23.3.20 V2A9-419 iOS16-Android12対応(s-1161) by 鷺山
 '************************************************************************
 
 
@@ -681,6 +682,9 @@ function asPreview(vObj) {
     case "imgSelectDataPdf": <%'選択データ出力'%>
 	    <%'パラメータ取得 '%>
 	    var xDataMap = apMeisaiParameter.getDataMap();
+        xDataMap["hidPage"] = csLoadCookie('hidPage');
+        xDataMap["hidDate"] = csLoadCookie('hidDate');
+        xDataMap["hidTime"] = csLoadCookie('hidTime');
 	    asDebugShowMap(xDataMap, "asPreview");
     	break;
     } 
