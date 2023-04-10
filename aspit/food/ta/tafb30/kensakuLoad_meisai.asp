@@ -14,6 +14,7 @@ Response.Clear()
 '*  機能概要    : 検索処理時のajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 15.1.20  新規作成 by 安田
+'*              : Rev 23.3.9  V2A9-419 iOS16・Android12対応(s-1161)ランクAB_No.28  by 川上
 '************************************************************************
 
     '--------------------------------------------------------
@@ -1156,7 +1157,7 @@ Sub asCreateHtml_UriageInfo_MeisaiSearch_Result()
             
             </td>
             <td>
-              <%If apintCommentInfoInsertCnt <> 0 And cfEqDeviceType(G_CON_DEVICE_PC) Then%>
+              <%If apintCommentInfoInsertCnt <> 0 And cfEqDeviceType(G_CON_DEVICE_PC) And apblnNipoInputFlg Then%>
                   <span id="idLinkCommentInfo" class="forLinkText right">コメント情報部へ</span>
               <%End If%>
             </td>

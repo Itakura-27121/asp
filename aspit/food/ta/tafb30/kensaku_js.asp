@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        :
 '*  更新履歴    : Rev 15.1.20  新規作成 by 安田
 '*              : Rev 19.1.9  No.18_057  Be BLOOM様開発案件(s-900) by 松尾み
+'*              : Rev 23.3.9  V2A9-419 iOS16・Android12対応(s-1161)ランクAB_No.28  by 川上
 '************************************************************************
 
 
@@ -745,7 +746,7 @@ function asMeisaiSearch_CallBack(text, status, sourceid) {
             $("#divMeisai").show();
             $("#strCommentCheckDate").val($("#strWorkCreateDate").val());
             
-            if ($("#hidDispPosition").val() == "2"){
+            if ($("#hidDispPosition").val() == "2" && $("#hidblnNipoInputFlg").val() === "1"){
                 //コメント情報部表示
                 var jTop = $("#CommnetInfoBlock").position().top - 80;
                 $(window).scrollTop(jTop);
