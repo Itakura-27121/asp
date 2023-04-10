@@ -11,6 +11,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*  備考        : 
 '*  更新履歴    : Rev 14.8.6 新規作成 by森川
 '*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by 川上
+'*              : Rev 23.3.20 V2A9-419 iOS16-Android12対応(s-1161) by 鷺山
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -896,6 +897,9 @@ function asReDisplay_MeisaiSearch(vObj_Id) {
     xDataMap["blnIsKaiPage"] = xDataMap["hidMeisaiIsKaiPage"];
     xDataMap["intKikanShiteiKubun"] = xDataMap["hidKikanShiteiKubun"];
     xDataMap["idTenpoSelector"] = xDataMap["hidselTenpoIndex"];
+    xDataMap["hidPage"] = csLoadCookie('hidPage');
+    xDataMap["hidDate"] = csLoadCookie('hidDate');
+    xDataMap["hidTime"] = csLoadCookie('hidTime');
     asDebugShowMap(xDataMap, "asReDisplay_MeisaiSearch");
 
     <%' Ajax実行 '%>
