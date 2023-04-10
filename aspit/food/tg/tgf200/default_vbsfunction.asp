@@ -63,11 +63,8 @@ Sub asCreateHtml_Common_Message()
 '*  更新履歴    : Rev 15.2.4   No.14_045 新在庫棚卸管理システム 新規作成 by 吉村
 '************************************************************************
 Dim xWidth
-    If cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then
-        xWidth = "100%"
-    Else
-        xWidth = "100%"
-    End If
+     xWidth = "100%"
+
 %>
 <div id="idCommonMessageBlock" class="nodisp messageBlock" style="margin-top:20px; margin-bottom:20px;">
     <div class="forMessage" id="spanJyokenMessage" style="width:<% cwStr(xWidth) %>; text-align:center;"></div>
