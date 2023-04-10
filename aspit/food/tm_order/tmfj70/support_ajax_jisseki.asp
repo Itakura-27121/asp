@@ -2243,7 +2243,7 @@ Sub asCreateHtml_MeisaiSearch()
 		    <td>
 		        <table width="400px" class="tbl_radius tbl_shadow tbl_border">
 		        <tr>
-		            <td width="70px" class="cell_header" nowrap>
+		            <td width="70px" class="cell_header" style="white-space:nowrap">
 			            ”­’x‰‡•û®
 			        </td>
                      <td width="330px" class="cell_field">

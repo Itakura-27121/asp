@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 23.2.20 default.asp -->
+<!-- Rev 23.4.06 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -55,6 +55,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
 '*              : Rev 23.2.8   V2A9-398 棚卸関連機能の改修（先行着手分) by 村山
 '*              : Rev 23.2.20   V2A9-104 食材マスタ自動削除プログラム構築 削除予定食材を非表示とする by 川上
+'*              : Rev 23.4.06  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tgf200/include_default.asp"-->
