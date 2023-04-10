@@ -481,7 +481,7 @@ Function afGetChohyoKoumokuAllergen()
     xSql = xSql & "  [帳票項目ID] "
 
     Call xParameterList.AddVarchar("R11_A01", 7)     '帳票項目ID:varchar(7)
-    Call xParameterList.AddVarchar("R11_A28", 7)     '帳票項目ID:varchar(7)
+    Call xParameterList.AddVarchar("R11_A29", 7)     '帳票項目ID:varchar(7)
     
     Set apDBResult_ChohyoKoumokuAllergen = cfSelectArrayData(xSql, xParameterList, "afGetChohyoKoumokuAllergen(makeKouteihyo_vbs.asp)")
     Select Case apDBResult_ChohyoKoumokuAllergen.Code
@@ -575,8 +575,10 @@ Function afGetFDBAllergenInformation(ByVal vstrBaseDate)
     xSql = ""
 
     xSql = xSql & "SELECT "
-    xSql = xSql & "  ISNULL(CASE WHEN SUM(未入力あり) > 0 THEN -1 ELSE SUM(実カロリー) END, -1) AS カロリー集計 "
-    For xIdx = 1 To 28
+    'aparrNutritionName(1) = 「熱量」
+    xSql = xSql & "  ISNULL(CASE WHEN SUM(" & aparrNutritionName(1) & "未入力あり) > 0 THEN -1 ELSE SUM(実" & aparrNutritionName(1) &  ") END, -1) AS " & aparrNutritionName(1) & "集計 "
+
+    For xIdx = 1 To 29
         'aparrAllergenName(xIdx) = 「小麦」や「えび」などの名称
         xSql = xSql & "  , CASE WHEN COUNT(アレルゲン_" & xIdx & "_1) = 0 THEN '0' "   'HIT0件（レシピ組の食材が０）の場合は、0：未定義
         xSql = xSql & "         WHEN SUM(アレルゲン_" & xIdx & "_1) > 0 THEN '1' "     'アレルゲン_＊＊_1（含む）が１つ以上の場合、1：含む
@@ -585,6 +587,12 @@ Function afGetFDBAllergenInformation(ByVal vstrBaseDate)
         xSql = xSql & "         ELSE '2' "                                             '上記以外：2：含まない
         xSql = xSql & "    END AS " & aparrAllergenName(xIdx)
     Next
+
+    'aparrNutritionName(xIdx) = 「たんぱく質」などの栄養成分の名称
+    For xIdx = 2 To 6
+            xSql = xSql & " , ISNULL(CASE WHEN SUM(" & aparrNutritionName(xIdx) & "未入力あり) > 0 THEN -1 ELSE SUM(実" & aparrNutritionName(xIdx) &  ") END, -1) AS " & aparrNutritionName(xIdx) & "集計 "
+    Next
+
     xSql = xSql & "  FROM ( "
 
     '集計前のSELECT状態　ここから
@@ -596,20 +604,22 @@ Function afGetFDBAllergenInformation(ByVal vstrBaseDate)
     xSql = xSql & "     , 商品関連JOIN.食材調理利用量 "
     xSql = xSql & "     , 商品関連JOIN.業者CD "
     xSql = xSql & "     , 商品関連JOIN.業者食材CD "
-    xSql = xSql & "     , M_ｶﾛﾘｰ.ｶﾛﾘｰ "
-    xSql = xSql & "     , M_ｶﾛﾘｰ.換算係数 "
-    xSql = xSql & "     , ISNULL(食材使用量,0) * ISNULL(M_ｶﾛﾘｰ.ｶﾛﾘｰ,0) * ? / ISNULL(M_ｶﾛﾘｰ.換算係数, 1)  AS 実カロリー  "
-    Call xParameterList.AddNumeric(apcurMasterAmount, 9, 3)               'レシピ登録量:numeric(9, 3)
-    xSql = xSql & "     , CASE WHEN "
-    xSql = xSql & "         CASE WHEN 商品関連JOIN.TBLFLG = 1 THEN M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_企業.共通商品コード "
-    xSql = xSql & "              ELSE M_FDB商品情報_ｱﾚﾙｹﾞﾝ他.共通商品コード "
-    xSql = xSql & "         END IS NULL "
-    xSql = xSql & "           OR "
-    xSql = xSql & "         M_ｶﾛﾘｰ.ｶﾛﾘｰ IS NULL "
-    xSql = xSql & "         THEN 1 ELSE 0 "
-    xSql = xSql & "       END AS 未入力あり "
+    xSql = xSql & "     , M_栄養成分計算.換算係数 "
+    For xIdx = 1 To 6
+        xSql = xSql & "     , M_栄養成分計算." & aparrNutritionName(xIdx)
+        xSql = xSql & "     , ISNULL(食材使用量,0) * ISNULL(M_栄養成分計算." & aparrNutritionName(xIdx) & ",0) * ? / ISNULL(M_栄養成分計算.換算係数, 1)  AS 実" & aparrNutritionName(xIdx)
+        Call xParameterList.AddNumeric(apcurMasterAmount, 9, 3)               'レシピ登録量:numeric(9, 3)
+        xSql = xSql & "     , CASE WHEN "
+        xSql = xSql & "         CASE WHEN 商品関連JOIN.TBLFLG = 1 THEN M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_企業.共通商品コード "
+        xSql = xSql & "              ELSE M_FDB商品情報_ｱﾚﾙｹﾞﾝ他.共通商品コード "
+        xSql = xSql & "         END IS NULL "
+        xSql = xSql & "           OR "
+        xSql = xSql & "         M_栄養成分計算." & aparrNutritionName(xIdx) & " IS NULL "
+        xSql = xSql & "         THEN 1 ELSE 0 "
+        xSql = xSql & "       END AS " & aparrNutritionName(xIdx) & "未入力あり "
+    Next
 
-    For xIdx = 1 To 28
+    For xIdx = 1 To 29
         xSql = xSql & "     , CASE WHEN "
         xSql = xSql & "         CASE WHEN 商品関連JOIN.TBLFLG = 1 THEN M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_企業.[アレルギー物質：" & aparrAllergenName(xIdx) & "] "
         xSql = xSql & "              ELSE  M_FDB商品情報_ｱﾚﾙｹﾞﾝ他.[アレルギー物質：" & aparrAllergenName(xIdx) & "] "
@@ -805,11 +815,11 @@ Function afGetFDBAllergenInformation(ByVal vstrBaseDate)
     xSql = xSql & "       AND M_FDB商品情報_ｱﾚﾙｹﾞﾝ他.メーカーコード = 商品関連JOIN.メーカーコード "
     xSql = xSql & "       AND M_FDB商品情報_ｱﾚﾙｹﾞﾝ他.メーカープライベートコード = 商品関連JOIN.メーカープライベートコード "
     xSql = xSql & "       AND M_FDB商品情報_ｱﾚﾙｹﾞﾝ他.共通商品コード = 商品関連JOIN.共通商品コード "
-    xSql = xSql & "     LEFT JOIN M_ｶﾛﾘｰ WITH(NOLOCK) "
-    xSql = xSql & "       ON  M_ｶﾛﾘｰ.企業CD = 商品関連JOIN.企業CD "
-    xSql = xSql & "       AND M_ｶﾛﾘｰ.企業食材CD = 商品関連JOIN.企業食材CD "
-    xSql = xSql & "       AND M_ｶﾛﾘｰ.業者CD = 商品関連JOIN.業者CD "
-    xSql = xSql & "       AND M_ｶﾛﾘｰ.業者食材CD = 商品関連JOIN.業者食材CD "
+    xSql = xSql & "     LEFT JOIN M_栄養成分計算 WITH(NOLOCK) "
+    xSql = xSql & "       ON  M_栄養成分計算.企業CD = 商品関連JOIN.企業CD "
+    xSql = xSql & "       AND M_栄養成分計算.企業食材CD = 商品関連JOIN.企業食材CD "
+    xSql = xSql & "       AND M_栄養成分計算.業者CD = 商品関連JOIN.業者CD "
+    xSql = xSql & "       AND M_栄養成分計算.業者食材CD = 商品関連JOIN.業者食材CD "
     '集計前のSELECT状態　ここまで
 
     xSql = xSql & "  ) 集計TABLE "
@@ -822,7 +832,10 @@ Function afGetFDBAllergenInformation(ByVal vstrBaseDate)
         Call csOutputLogDebug("afGetFDBAllergenInformation(makeKouteihyo_vbs.asp)", "FDBのアレルゲン情報詳細【NOTFOUND】", agblnDebugMode)
         'NOTFOUND時は、Dictionaryをデータ無し状態にして終了
         Set apDicInitialValuesFDBAllergen = CreateObject("Scripting.Dictionary")
-        apDicInitialValuesFDBAllergen.Add "カロリー", -1
+        '栄養成分の値を-1にセット（未入力あり）
+        For xIdx = 1 To 6
+            apDicInitialValuesFDBAllergen.Add aparrNutritionName(xIdx), -1
+        Next
         afGetFDBAllergenInformation = True
         Exit Function
     Case Else
@@ -838,10 +851,18 @@ Function afGetFDBAllergenInformation(ByVal vstrBaseDate)
     '取得結果をDictionaryで保持
 
     Set apDicInitialValuesFDBAllergen = CreateObject("Scripting.Dictionary")
-    apDicInitialValuesFDBAllergen.Add "カロリー", xDBResult.RecordTbl(0, 0)
-    For xIdx = 1 To 28
+    apDicInitialValuesFDBAllergen.Add aparrNutritionName(1), xDBResult.RecordTbl(0, 0)
+    For xIdx = 1 To 29
         apDicInitialValuesFDBAllergen.Add aparrAllergenName(xIdx), xDBResult.RecordTbl(xIdx, 0)
     Next
+
+    '栄養成分の値をセット
+    apDicInitialValuesFDBAllergen.Add aparrNutritionName(2), xDBResult.RecordTbl(30, 0)
+    apDicInitialValuesFDBAllergen.Add aparrNutritionName(3), xDBResult.RecordTbl(31, 0)
+    apDicInitialValuesFDBAllergen.Add aparrNutritionName(4), xDBResult.RecordTbl(32, 0)
+    apDicInitialValuesFDBAllergen.Add aparrNutritionName(5), xDBResult.RecordTbl(33, 0)
+    apDicInitialValuesFDBAllergen.Add aparrNutritionName(6), xDBResult.RecordTbl(34, 0)
+
     afGetFDBAllergenInformation = True
 
 End Function

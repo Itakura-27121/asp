@@ -2255,7 +2255,7 @@ Sub asGetGamenInputValues()
                 If xstrNaiyoId = X_CON_NAIYO_ALLERGEN_7 Then
                     xlngAllergenMax = 7
                 Else
-                    xlngAllergenMax = 28
+                    xlngAllergenMax = 29
                 End If
                 xstrIdName  = afNamingByNaiyoId(xstrNaiyoId, 0)
                 apDicInputValues.add     xstrNaiyoId, apRequestDataMap.GetStrNullToDefault(xstrIdName, "")

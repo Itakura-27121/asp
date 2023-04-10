@@ -156,7 +156,7 @@ Const P_CON_LAYOUT_FORMAT_YMDHM_NENGETSU    = 4 'YYYY年MM月DD日 HH:mm
 
 '**アレルゲン区分（7品目／28品目）**
 Const P_CON_ALLERGEN_TYPE_7     = 1     '特定7品目（表示内容IDの末尾が「1」なので「1」で採番）
-Const P_CON_ALLERGEN_TYPE_28    = 2     '28品目   （表示内容IDの末尾が「2」なので「2」で採番）
+Const P_CON_ALLERGEN_TYPE_29    = 2     '29品目   （表示内容IDの末尾が「2」なので「2」で採番）※未使用
 
 '**カロリー桁数（4桁、4桁＋小数1桁）**
 Const P_CON_CALORY_4KETA     = 1     '整数4桁
@@ -198,7 +198,7 @@ Dim P_CON_IMG_BTN_OPEN_SEARCH_LAYER
 
 '【固定文字列】
 '**アレルゲン項目名**
-Dim aparrAllergenName(28)
+Dim aparrAllergenName(29)
     aparrAllergenName(0) = ""        '未使用
     aparrAllergenName(1) = "えび"
     aparrAllergenName(2) = "かに"
@@ -228,7 +228,49 @@ Dim aparrAllergenName(28)
     aparrAllergenName(26) = "りんご"
     aparrAllergenName(27) = "ゼラチン"
     aparrAllergenName(28) = "魚介類"
+    aparrAllergenName(29) = "アーモンド"
 
+'**表示項目順**
+Dim aparrDisplayOrder(29)
+    aparrDisplayOrder(1) = 1
+    aparrDisplayOrder(2) = 2
+    aparrDisplayOrder(3) = 3
+    aparrDisplayOrder(4) = 4
+    aparrDisplayOrder(5) = 5
+    aparrDisplayOrder(6) = 6
+    aparrDisplayOrder(7) = 7
+    aparrDisplayOrder(8) = 29
+    aparrDisplayOrder(9) = 8
+    aparrDisplayOrder(10) = 9
+    aparrDisplayOrder(11) = 10
+    aparrDisplayOrder(12) = 11
+    aparrDisplayOrder(13) = 12
+    aparrDisplayOrder(14) = 13
+    aparrDisplayOrder(15) = 14
+    aparrDisplayOrder(16) = 15
+    aparrDisplayOrder(17) = 16
+    aparrDisplayOrder(18) = 17
+    aparrDisplayOrder(19) = 18
+    aparrDisplayOrder(20) = 19
+    aparrDisplayOrder(21) = 20
+    aparrDisplayOrder(22) = 21
+    aparrDisplayOrder(23) = 22
+    aparrDisplayOrder(24) = 23
+    aparrDisplayOrder(25) = 24
+    aparrDisplayOrder(26) = 25
+    aparrDisplayOrder(27) = 26
+    aparrDisplayOrder(28) = 27
+    aparrDisplayOrder(29) = 28
+
+'**栄養成分項目名**
+Dim aparrNutritionName(6)
+    aparrNutritionName(0) = ""        '未使用
+    aparrNutritionName(1) = "ｶﾛﾘｰ"
+    aparrNutritionName(2) = "たんぱく質"
+    aparrNutritionName(3) = "脂質"
+    aparrNutritionName(4) = "炭水化物"
+    aparrNutritionName(5) = "ナトリウム"
+    aparrNutritionName(6) = "食塩相当量"
 
 '【DB項目番号】
 '**C_調理工程表**
