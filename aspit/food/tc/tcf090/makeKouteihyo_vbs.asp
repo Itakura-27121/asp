@@ -483,7 +483,7 @@ Function afGetChohyoKoumokuAllergen()
     xSql = xSql & "  [帳票項目ID] "
 
     Call xParameterList.AddVarchar("R11_A01", 7)     '帳票項目ID:varchar(7)
-    Call xParameterList.AddVarchar("R11_A29", 7)     '帳票項目ID:varchar(7)
+    Call xParameterList.AddVarchar("R11_A" & P_CON_ALLERGEN_COUNT_MAX, 7)     '帳票項目ID:varchar(7)
     
     Set apDBResult_ChohyoKoumokuAllergen = cfSelectArrayData(xSql, xParameterList, "afGetChohyoKoumokuAllergen(makeKouteihyo_vbs.asp)")
     Select Case apDBResult_ChohyoKoumokuAllergen.Code
@@ -581,7 +581,7 @@ Function afGetFDBAllergenInformation(ByVal vstrBaseDate)
     'aparrNutritionName(1) = 「熱量」
     xSql = xSql & "  ISNULL(CASE WHEN SUM(" & aparrNutritionName(1) & "未入力あり) > 0 THEN -1 ELSE SUM(実" & aparrNutritionName(1) &  ") END, -1) AS " & aparrNutritionName(1) & "集計 "
 
-    For xIdx = 1 To 29
+    For xIdx = 1 To P_CON_ALLERGEN_COUNT_MAX
         'aparrAllergenName(xIdx) = 「小麦」や「えび」などの名称
         xSql = xSql & "  , CASE WHEN COUNT(アレルゲン_" & xIdx & "_1) = 0 THEN '0' "   'HIT0件（レシピ組の食材が０）の場合は、0：未定義
         xSql = xSql & "         WHEN SUM(アレルゲン_" & xIdx & "_1) > 0 THEN '1' "     'アレルゲン_＊＊_1（含む）が１つ以上の場合、1：含む
@@ -592,7 +592,7 @@ Function afGetFDBAllergenInformation(ByVal vstrBaseDate)
     Next
 
     'aparrNutritionName(xIdx) = 「たんぱく質」などの栄養成分の名称
-    For xIdx = 2 To 6
+    For xIdx = 2 To P_CON_CALORY_COUNT_MAX
             xSql = xSql & " , ISNULL(CASE WHEN SUM(" & aparrNutritionName(xIdx) & "未入力あり) > 0 THEN -1 ELSE SUM(実" & aparrNutritionName(xIdx) &  ") END, -1) AS " & aparrNutritionName(xIdx) & "集計 "
     Next
 
@@ -608,7 +608,7 @@ Function afGetFDBAllergenInformation(ByVal vstrBaseDate)
     xSql = xSql & "     , 商品関連JOIN.業者CD "
     xSql = xSql & "     , 商品関連JOIN.業者食材CD "
     xSql = xSql & "     , M_栄養成分計算.換算係数 "
-    For xIdx = 1 To 6
+    For xIdx = 1 To P_CON_CALORY_COUNT_MAX
         xSql = xSql & "     , M_栄養成分計算." & aparrNutritionName(xIdx)
         xSql = xSql & "     , ISNULL(食材使用量,0) * ISNULL(M_栄養成分計算." & aparrNutritionName(xIdx) & ",0) * ? / ISNULL(M_栄養成分計算.換算係数, 1)  AS 実" & aparrNutritionName(xIdx)
         Call xParameterList.AddNumeric(apcurMasterAmount, 9, 3)               'レシピ登録量:numeric(9, 3)
@@ -622,7 +622,7 @@ Function afGetFDBAllergenInformation(ByVal vstrBaseDate)
         xSql = xSql & "       END AS " & aparrNutritionName(xIdx) & "未入力あり "
     Next
 
-    For xIdx = 1 To 29
+    For xIdx = 1 To P_CON_ALLERGEN_COUNT_MAX
         xSql = xSql & "     , CASE WHEN "
         xSql = xSql & "         CASE WHEN 商品関連JOIN.TBLFLG = 1 THEN M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_企業.[アレルギー物質：" & aparrAllergenName(xIdx) & "] "
         xSql = xSql & "              ELSE  M_FDB商品情報_ｱﾚﾙｹﾞﾝ他.[アレルギー物質：" & aparrAllergenName(xIdx) & "] "
@@ -836,7 +836,7 @@ Function afGetFDBAllergenInformation(ByVal vstrBaseDate)
         'NOTFOUND時は、Dictionaryをデータ無し状態にして終了
         Set apDicInitialValuesFDBAllergen = CreateObject("Scripting.Dictionary")
         '栄養成分の値を-1にセット（未入力あり）
-        For xIdx = 1 To 6
+        For xIdx = 1 To P_CON_CALORY_COUNT_MAX
             apDicInitialValuesFDBAllergen.Add aparrNutritionName(xIdx), -1
         Next
         afGetFDBAllergenInformation = True
@@ -854,17 +854,18 @@ Function afGetFDBAllergenInformation(ByVal vstrBaseDate)
     '取得結果をDictionaryで保持
 
     Set apDicInitialValuesFDBAllergen = CreateObject("Scripting.Dictionary")
-    apDicInitialValuesFDBAllergen.Add aparrNutritionName(1), xDBResult.RecordTbl(0, 0)
-    For xIdx = 1 To 29
-        apDicInitialValuesFDBAllergen.Add aparrAllergenName(xIdx), xDBResult.RecordTbl(xIdx, 0)
+    '熱量をセット
+     apDicInitialValuesFDBAllergen.Add aparrNutritionName(1), xDBResult.RecordTbl(0, 0)
+    
+    'アレルゲン項目の値をセット
+    For xIdx = 1 To P_CON_ALLERGEN_COUNT_MAX
+        apDicInitialValuesFDBAllergen.Add aparrAllergenName(xIdx), xDBResult.RecordTbl(xIdx, 0) 
     Next
 
     '栄養成分の値をセット
-    apDicInitialValuesFDBAllergen.Add aparrNutritionName(2), xDBResult.RecordTbl(30, 0)
-    apDicInitialValuesFDBAllergen.Add aparrNutritionName(3), xDBResult.RecordTbl(31, 0)
-    apDicInitialValuesFDBAllergen.Add aparrNutritionName(4), xDBResult.RecordTbl(32, 0)
-    apDicInitialValuesFDBAllergen.Add aparrNutritionName(5), xDBResult.RecordTbl(33, 0)
-    apDicInitialValuesFDBAllergen.Add aparrNutritionName(6), xDBResult.RecordTbl(34, 0)
+    For xIdx = 2 To P_CON_CALORY_COUNT_MAX
+        apDicInitialValuesFDBAllergen.Add aparrNutritionName(xIdx), xDBResult.RecordTbl(P_CON_ALLERGEN_COUNT_MAX + xIdx - 1, 0) 'アレルゲン項目の次の値からになる
+    Next
 
     afGetFDBAllergenInformation = True
 

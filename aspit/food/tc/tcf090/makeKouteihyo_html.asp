@@ -1885,7 +1885,6 @@ Sub asCreateHtmlAllergenTable(ByVal vstrNaiyoId)
 '*              : Rev 23.4.11  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '************************************************************************
     Const X_CON_NAIYO_ALLERGEN_7     = "R11_A001"
-    Const X_CON_NAIYO_ALLERGEN_28    = "R11_A002"
 
     Const X_CON_IDX_ALLERGEN_CHOHYO_KOUMOKUID      = 0
     Const X_CON_IDX_ALLERGEN_NUMBEROF_COLUMUN_BYTE = 1
@@ -1905,7 +1904,7 @@ Sub asCreateHtmlAllergenTable(ByVal vstrNaiyoId)
     If vstrNaiyoId = X_CON_NAIYO_ALLERGEN_7 Then
         xlngLoopMax = 7
     Else
-        xlngLoopMax = 29
+        xlngLoopMax = P_CON_ALLERGEN_COUNT_MAX
     End If
 
     'タイトル取得
@@ -2042,9 +2041,9 @@ Sub asCreateHtmlCaloryTable(ByVal vstrNaiyoId)
     Dim xstrFDBCaloryDisp
     Dim xstrTitle
 
-    Dim xarrCaloryTitle(6)
-    Dim xarrCaloryTani(6)
-    Dim xarrFDBCaloryTani(6)
+    ReDim xarrCaloryTitle(P_CON_CALORY_COUNT_MAX)
+    ReDim xarrCaloryTani(P_CON_CALORY_COUNT_MAX)
+    ReDim xarrFDBCaloryTani(P_CON_CALORY_COUNT_MAX)
 
     xarrCaloryTitle(1) = "熱量"
     xarrCaloryTitle(2) = "たんぱく質"
@@ -2079,7 +2078,7 @@ Sub asCreateHtmlCaloryTable(ByVal vstrNaiyoId)
             <td class="cell_header cell_center " style="width:270px" colspan="2">
                 <% cwStr(xstrTitle) %>
                 <input type="hidden" id="id_CalloryType" value="<% cwStr(vstrNaiyoId) %>" />
-                <input type="hidden" id="id_CalloryCount" value="<% cwStr(UBound(xarrCaloryTitle)) %>" />
+                <input type="hidden" id="id_CalloryCount" value="<% cwStr(P_CON_CALORY_COUNT_MAX) %>" />
            </td>
             <% If apblnUseFDB Then %>
             <td class="cell_header cell_center " style="width:150px">
@@ -2088,7 +2087,7 @@ Sub asCreateHtmlCaloryTable(ByVal vstrNaiyoId)
             <% End If %>
         </tr>
         <% 
-        For xIdx = 1 To 6
+        For xIdx = 1 To P_CON_CALORY_COUNT_MAX
             xstrId = afNamingByNaiyoId(vstrNaiyoId, xIdx)
             'R11_NXXXの入力チェックはすべて「整数４、小数２」桁で行うため、サイズは小数点合わせて7桁
             xlngCol = 7

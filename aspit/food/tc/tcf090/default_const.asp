@@ -155,6 +155,10 @@ Const P_CON_LAYOUT_FORMAT_YMDHM_NENGETSU    = 4 'YYYY年MM月DD日 HH:mm
 '**M_調理工程帳票レイアウト詳細.端数処理区分**
 'G_CON_HASU_SHORI_METHOD_XXXXX　を使用
 
+'**アレルゲン情報タブの項目数**
+Const P_CON_ALLERGEN_COUNT_MAX  = 29    'アレルゲン情報
+Const P_CON_CALORY_COUNT_MAX    = 6     '栄養成分表示	
+
 '**カロリー桁数（4桁、4桁＋小数1桁）**
 Const P_CON_CALORY_4KETA     = 1     '整数4桁
 Const P_CON_CALORY_DECIMAL   = 2     '4桁＋小数1桁
@@ -195,7 +199,7 @@ Dim P_CON_IMG_BTN_OPEN_SEARCH_LAYER
 
 '【固定文字列】
 '**アレルゲン項目名**
-Dim aparrAllergenName(29)
+ReDim aparrAllergenName(P_CON_ALLERGEN_COUNT_MAX)
     aparrAllergenName(0) = ""        '未使用
     aparrAllergenName(1) = "えび"
     aparrAllergenName(2) = "かに"
@@ -228,7 +232,7 @@ Dim aparrAllergenName(29)
     aparrAllergenName(29) = "アーモンド"
 
 '**表示項目順**
-Dim aparrDisplayOrder(29)
+ReDim aparrDisplayOrder(P_CON_ALLERGEN_COUNT_MAX)
     aparrDisplayOrder(1) = 1
     aparrDisplayOrder(2) = 2
     aparrDisplayOrder(3) = 3
@@ -260,7 +264,7 @@ Dim aparrDisplayOrder(29)
     aparrDisplayOrder(29) = 28
 
 '**栄養成分項目名**
-Dim aparrNutritionName(6)
+ReDim aparrNutritionName(P_CON_CALORY_COUNT_MAX)
     aparrNutritionName(0) = ""        '未使用
     aparrNutritionName(1) = "ｶﾛﾘｰ"
     aparrNutritionName(2) = "たんぱく質"

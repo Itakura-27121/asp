@@ -2163,7 +2163,6 @@ Sub asGetGamenInputValues()
     Const X_CON_NAIYO_KOUTEI_TEXT    = "R09_TXT"        '調理工程の工程順テキストボックスID名
     Const X_CON_NAIYO_KOUTEI_HIDDEN  = "R09_HID"        '調理工程の表示有無（非表示時は）保持ID名
     Const X_CON_NAIYO_ALLERGEN_7     = "R11_A001"       'アレルゲン（特定7品目）の表示内容ID
-    Const X_CON_NAIYO_ALLERGEN_28    = "R11_A002"       'アレルゲン（28品目）の表示内容ID
 
     '全般使用変数
     Dim xIdx
@@ -2257,7 +2256,7 @@ Sub asGetGamenInputValues()
                 If xstrNaiyoId = X_CON_NAIYO_ALLERGEN_7 Then
                     xlngAllergenMax = 7
                 Else
-                    xlngAllergenMax = 29
+                    xlngAllergenMax = P_CON_ALLERGEN_COUNT_MAX  'アレルゲン 項目数
                 End If
                 xstrIdName  = afNamingByNaiyoId(xstrNaiyoId, 0)
                 apDicInputValues.add     xstrNaiyoId, apRequestDataMap.GetStrNullToDefault(xstrIdName, "")
@@ -2269,8 +2268,8 @@ Sub asGetGamenInputValues()
                 Next
 
             Case X_CON_CALORY_PREFIX
-                'カロリーの場合
-                xlngCaloryMax = 6       'カロリー表示は６項目
+                '栄養成分の場合
+                xlngCaloryMax = P_CON_CALORY_COUNT_MAX  '栄養成分 項目数
                 xstrIdName  = afNamingByNaiyoId(xstrNaiyoId, 0)
                 apDicInputValues.add     xstrNaiyoId, apRequestDataMap.GetStrNullToDefault(xstrIdName, "")
                 apDicChohyoKoumokuId.add xstrNaiyoId, X_CON_CALORY_PREFIX & "00"
