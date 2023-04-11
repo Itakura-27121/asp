@@ -2618,17 +2618,17 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
 	        '                  ：振替単価適用区分 = 1(UP金額)   ：半製品原価 + 振替単価
 	        '                  ：振替単価適用区分 = 2(固定金額) ：振替単価
 	        xSql = xSql & "                                                THEN CASE WK_食材マスタ単価.[振替単価適用区分]"
-	        xSql = xSql & "                                                         WHEN 0 THEN WK_食材マスタ単価.[半製品原価] * (1 + WK_食材マスタ単価.[振替単価] * 0.01)"
-	        xSql = xSql & "                                                         WHEN 1 THEN WK_食材マスタ単価.[半製品原価] + WK_食材マスタ単価.[振替単価]"
-	        xSql = xSql & "                                                         WHEN 2 THEN WK_食材マスタ単価.[振替単価]"
+	        xSql = xSql & "                                                         WHEN 0 THEN WK_食材マスタ単価.[半製品原価] * (1 + WK_食材マスタ単価.[振替単価_出力用] * 0.01)"
+	        xSql = xSql & "                                                         WHEN 1 THEN WK_食材マスタ単価.[半製品原価] + WK_食材マスタ単価.[振替単価_出力用]"
+	        xSql = xSql & "                                                         WHEN 2 THEN WK_食材マスタ単価.[振替単価_出力用]"
 	        xSql = xSql & "                                                     END"
 	        '----新振替単価使用時：新振替単価適用区分 = 0(UP率)     ：半製品原価 * (1 + 新振替単価 * 0.01)
 	        '                    ：新振替単価適用区分 = 1(UP金額)   ：半製品原価 + 新振替単価
 	        '                    ：新振替単価適用区分 = 2(固定金額) ：振替単価
 	        xSql = xSql & "                                                ELSE CASE WK_食材マスタ単価.[新振替単価適用区分]"
-	        xSql = xSql & "                                                         WHEN 0 THEN WK_食材マスタ単価.[半製品原価] * (1 + WK_食材マスタ単価.[新振替単価] * 0.01)"
-	        xSql = xSql & "                                                         WHEN 1 THEN WK_食材マスタ単価.[半製品原価] + WK_食材マスタ単価.[新振替単価]"
-	        xSql = xSql & "                                                         WHEN 2 THEN WK_食材マスタ単価.[新振替単価]"
+	        xSql = xSql & "                                                         WHEN 0 THEN WK_食材マスタ単価.[半製品原価] * (1 + WK_食材マスタ単価.[新振替単価_出力用] * 0.01)"
+	        xSql = xSql & "                                                         WHEN 1 THEN WK_食材マスタ単価.[半製品原価] + WK_食材マスタ単価.[新振替単価_出力用]"
+	        xSql = xSql & "                                                         WHEN 2 THEN WK_食材マスタ単価.[新振替単価_出力用]"
 	        xSql = xSql & "                                                     END"
 	        xSql = xSql & "                                                END"
 	        xSql = xSql & "                                      ELSE"
@@ -2639,17 +2639,17 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
 	        '                  ：振替単価適用区分 = 1(UP金額)   ：新半製品原価 + 振替単価
 	        '                  ：振替単価適用区分 = 2(固定金額) ：振替単価
 	        xSql = xSql & "                                                THEN CASE WK_食材マスタ単価.[振替単価適用区分]"
-	        xSql = xSql & "                                                         WHEN 0 THEN WK_食材マスタ単価.[新半製品原価] * (1 + WK_食材マスタ単価.[振替単価] * 0.01)"
-	        xSql = xSql & "                                                         WHEN 1 THEN WK_食材マスタ単価.[新半製品原価] + WK_食材マスタ単価.[振替単価]"
-	        xSql = xSql & "                                                         WHEN 2 THEN WK_食材マスタ単価.[振替単価]"
+	        xSql = xSql & "                                                         WHEN 0 THEN WK_食材マスタ単価.[新半製品原価] * (1 + WK_食材マスタ単価.[振替単価_出力用] * 0.01)"
+	        xSql = xSql & "                                                         WHEN 1 THEN WK_食材マスタ単価.[新半製品原価] + WK_食材マスタ単価.[振替単価_出力用]"
+	        xSql = xSql & "                                                         WHEN 2 THEN WK_食材マスタ単価.[振替単価_出力用]"
 	        xSql = xSql & "                                                     END"
 	        '----新振替単価使用時：新振替単価適用区分 = 0(UP率)     ：新半製品原価 * (1 + 新振替単価 * 0.01)
 	        '                    ：新振替単価適用区分 = 1(UP金額)   ：新半製品原価 + 新振替単価
 	        '                    ：新振替単価適用区分 = 2(固定金額) ：新振替単価
 	        xSql = xSql & "                                                ELSE CASE WK_食材マスタ単価.[新振替単価適用区分]"
-	        xSql = xSql & "                                                         WHEN 0 THEN WK_食材マスタ単価.[新半製品原価] * (1 + WK_食材マスタ単価.[新振替単価] * 0.01)"
-	        xSql = xSql & "                                                         WHEN 1 THEN WK_食材マスタ単価.[新半製品原価] + WK_食材マスタ単価.[新振替単価]"
-	        xSql = xSql & "                                                         WHEN 2 THEN WK_食材マスタ単価.[新振替単価]"
+	        xSql = xSql & "                                                         WHEN 0 THEN WK_食材マスタ単価.[新半製品原価] * (1 + WK_食材マスタ単価.[新振替単価_出力用] * 0.01)"
+	        xSql = xSql & "                                                         WHEN 1 THEN WK_食材マスタ単価.[新半製品原価] + WK_食材マスタ単価.[新振替単価_出力用]"
+	        xSql = xSql & "                                                         WHEN 2 THEN WK_食材マスタ単価.[新振替単価_出力用]"
 	        xSql = xSql & "                                                     END"
 	        xSql = xSql & "                                                END"
 	        xSql = xSql & "                                      END"
@@ -2670,17 +2670,17 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
 	        '                  ：振替単価適用区分 = 1(UP金額)   ：店舗売価 + 振替単価
 	        '                  ：振替単価適用区分 = 2(固定金額) ：振替単価
 	        xSql = xSql & "                                     THEN CASE WK_食材マスタ単価.[振替単価適用区分]"
-	        xSql = xSql & "                                              WHEN 0 THEN WK_食材マスタ単価.[店舗売価] * (1 + WK_食材マスタ単価.[振替単価] * 0.01)"
-	        xSql = xSql & "                                              WHEN 1 THEN WK_食材マスタ単価.[店舗売価] + WK_食材マスタ単価.[振替単価]"
-	        xSql = xSql & "                                              WHEN 2 THEN WK_食材マスタ単価.[振替単価]"
+	        xSql = xSql & "                                              WHEN 0 THEN WK_食材マスタ単価.[店舗売価] * (1 + WK_食材マスタ単価.[振替単価_出力用] * 0.01)"
+	        xSql = xSql & "                                              WHEN 1 THEN WK_食材マスタ単価.[店舗売価] + WK_食材マスタ単価.[振替単価_出力用]"
+	        xSql = xSql & "                                              WHEN 2 THEN WK_食材マスタ単価.[振替単価_出力用]"
 	        xSql = xSql & "                                          END"
 	        '----新振替単価使用時：新振替単価適用区分 = 0(UP率)     ：店舗売価 * (1 + 新振替単価 * 0.01)
 	        '                    ：新振替単価適用区分 = 1(UP金額)   ：店舗売価 + 新振替単価
 	        '                    ：新振替単価適用区分 = 2(固定金額) ：新振替単価
 	        xSql = xSql & "                                     ELSE CASE WK_食材マスタ単価.[新振替単価適用区分]"
-	        xSql = xSql & "                                              WHEN 0 THEN WK_食材マスタ単価.[店舗売価] * (1 + WK_食材マスタ単価.[新振替単価] * 0.01)"
-	        xSql = xSql & "                                              WHEN 1 THEN WK_食材マスタ単価.[店舗売価] + WK_食材マスタ単価.[新振替単価]"
-	        xSql = xSql & "                                              WHEN 2 THEN WK_食材マスタ単価.[新振替単価]"
+	        xSql = xSql & "                                              WHEN 0 THEN WK_食材マスタ単価.[店舗売価] * (1 + WK_食材マスタ単価.[新振替単価_出力用] * 0.01)"
+	        xSql = xSql & "                                              WHEN 1 THEN WK_食材マスタ単価.[店舗売価] + WK_食材マスタ単価.[新振替単価_出力用]"
+	        xSql = xSql & "                                              WHEN 2 THEN WK_食材マスタ単価.[新振替単価_出力用]"
 	        xSql = xSql & "                                          END"
 	        xSql = xSql & "                                     END"
 	        xSql = xSql & "                            END"
@@ -2829,6 +2829,46 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
 	If vintTankaCalcKubun = P_CON_TANKA_CALC_MASTER Then
 	'*単価計算区分が【マスタ単価】の場合
 
+        xSql = xSql & " INNER JOIN ( "
+
+        xSql = xSql & " SELECT "
+        xSql = xSql & "     TMP_食材マスタ単価.* "
+        xSql = xSql & "     , CASE WHEN [M_在庫ｺﾝﾄﾛｰﾙ].[税込食材単価金額表示区分] = 2 "
+        xSql = xSql & "         AND ( CASE WHEN ? >= [新消費税区分開始日] "
+        xSql = xSql & "             THEN ISNULL([TMP_食材マスタ単価].[新消費税区分], 0) "
+        xSql = xSql & "             ELSE ISNULL([TMP_食材マスタ単価].[消費税区分], 0) "
+        xSql = xSql & "             END "
+        xSql = xSql & "         ) = 1 "
+        xSql = xSql & "             THEN ROUND( "
+        xSql = xSql & "             CASE WHEN [消費税率区分] = 1 "
+        xSql = xSql & "                 THEN dbo.fn_金額計算_小数端数処理(([振替単価] * 100) / (100 + (CASE WHEN ? >= [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] THEN [M_ｺﾝﾄﾛｰﾙ].[新消費税率] ELSE [M_ｺﾝﾄﾛｰﾙ].[旧消費税率] END)), 3, [M_企業仕入先].[消費税端数処理区分]) "
+        xSql = xSql & "                 ELSE dbo.fn_金額計算_小数端数処理(([振替単価] * 100) / (100 + (CASE WHEN ? >= [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] THEN [M_ｺﾝﾄﾛｰﾙ].[新軽減税率] ELSE [M_ｺﾝﾄﾛｰﾙ].[旧軽減税率] END)), 3, [M_企業仕入先].[消費税端数処理区分]) END, 0) "
+        xSql = xSql & "         ELSE [振替単価] "
+        xSql = xSql & "         END AS 振替単価_出力用 "
+
+        Call rParameterList.AddVarchar(vstrTanaoroshiDate, 10)
+        Call rParameterList.AddVarchar(vstrTanaoroshiDate, 10)
+        Call rParameterList.AddVarchar(vstrTanaoroshiDate, 10)
+
+        xSql = xSql & "     , CASE WHEN [M_在庫ｺﾝﾄﾛｰﾙ].[税込食材単価金額表示区分] = 2 "
+        xSql = xSql & "         AND ( CASE WHEN ? >= [新消費税区分開始日] "
+        xSql = xSql & "             THEN ISNULL([TMP_食材マスタ単価].[新消費税区分], 0) "
+        xSql = xSql & "             ELSE ISNULL([TMP_食材マスタ単価].[消費税区分], 0) "
+        xSql = xSql & "             END "
+        xSql = xSql & "         ) = 1 "
+        xSql = xSql & "             THEN ROUND( "
+        xSql = xSql & "             CASE WHEN [消費税率区分] = 1 "
+        xSql = xSql & "                 THEN dbo.fn_金額計算_小数端数処理(([新振替単価] * 100) / (100 + (CASE WHEN ? >= [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] THEN [M_ｺﾝﾄﾛｰﾙ].[新消費税率] ELSE [M_ｺﾝﾄﾛｰﾙ].[旧消費税率] END)), 3, [M_企業仕入先].[消費税端数処理区分]) "
+        xSql = xSql & "                 ELSE dbo.fn_金額計算_小数端数処理(([新振替単価] * 100) / (100 + (CASE WHEN ? >= [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] THEN [M_ｺﾝﾄﾛｰﾙ].[新軽減税率] ELSE [M_ｺﾝﾄﾛｰﾙ].[旧軽減税率] END)), 3, [M_企業仕入先].[消費税端数処理区分]) END, 0) "
+        xSql = xSql & "         ELSE [新振替単価] "
+        xSql = xSql & "         END AS 新振替単価_出力用 "
+
+        Call rParameterList.AddVarchar(vstrTanaoroshiDate, 10)
+        Call rParameterList.AddVarchar(vstrTanaoroshiDate, 10)
+        Call rParameterList.AddVarchar(vstrTanaoroshiDate, 10)
+
+        xSql = xSql & " FROM "
+
         '共通SQL関数用オブジェクト生成
         Set xObjArgument = New Argument_TenpoShiyoShokuzai	
 
@@ -2836,7 +2876,17 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
         xObjArgument.Select_KigyoItem = True
         xObjArgument.Select_ShiiresakiItem = True
 	
-	    xSql = xSql & " INNER JOIN ( " & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS WK_食材マスタ単価"
+	    xSql = xSql & "     (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS TMP_食材マスタ単価"	    
+        
+        xSql = xSql & "     LEFT JOIN [M_在庫ｺﾝﾄﾛｰﾙ] WITH (NOLOCK) "
+        xSql = xSql & "         ON [TMP_食材マスタ単価].[企業CD] = [M_在庫ｺﾝﾄﾛｰﾙ].[企業CD] "
+        xSql = xSql & "     LEFT JOIN [M_企業仕入先] WITH (NOLOCK) "
+        xSql = xSql & "         ON [TMP_食材マスタ単価].[企業CD] = [M_企業仕入先].[企業CD] "
+        xSql = xSql & "         AND TMP_食材マスタ単価.[仕入先CD] = [M_企業仕入先].[仕入先CD] "
+        xSql = xSql & "     LEFT JOIN [M_ｺﾝﾄﾛｰﾙ] WITH (NOLOCK) "
+        xSql = xSql & "         ON [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
+
+    	xSql = xSql & " ) AS WK_食材マスタ単価"
 	    xSql = xSql & " ON  WK_食材マスタ単価.[企業CD] = TEMP_在庫.[企業CD] "
 	    xSql = xSql & " AND WK_食材マスタ単価.[店舗CD] = TEMP_在庫.[店舗CD]  "
 	    xSql = xSql & " AND WK_食材マスタ単価.[企業食材CD] = TEMP_在庫.[企業食材CD] "   
@@ -2845,7 +2895,6 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
 	    
         Call rParameterList.AddVarchar(vstrTanaoroshiDate, 10)
         Call rParameterList.AddVarchar(vstrTanaoroshiDate, 10)
-        
         	
 	    Set xObjArgument = Nothing
 	    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreate_TanaoroshiInfoSubQuery12")
