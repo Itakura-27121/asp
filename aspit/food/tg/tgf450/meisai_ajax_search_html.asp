@@ -39,6 +39,7 @@ Sub asCreateHtml_Meisai_Search_Jyoken()
 '*              : Rev 14.3.18 検索条件『入力単位』追加対応 by 内田
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 21.12.23 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'*              : Rev 23.3.20 V2A9-419 iOS16-Android12対応(s-1161) by 鷺山
 '************************************************************************
 	Dim xDate
 	Dim xHTaishoNm
@@ -67,7 +68,7 @@ Sub asCreateHtml_Meisai_Search_Jyoken()
 
 	%>
 	<div style="width: 900px; display: flex;justify-content: space-between; align-items: flex-start;">
-        <div id="divInfo" class="divKensakuFrame" style="height:auto; width:600px; padding:10px;">
+        <div id="divInfo" class="divKensakuFrame" style="height:auto; width:720px; padding:10px;">
             <table width="100%">
 
             <tr>
