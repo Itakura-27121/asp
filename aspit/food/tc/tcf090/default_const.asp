@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 定数および、実質的に定数であるモジュールグローバル変数の宣言
 '*  備考        : 
 '*  更新履歴    : Rev 16.12.16 新規作成 by 八太
+'*              : Rev 23.4.11  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '************************************************************************
 
 '【画面別固有情報のSpecificInfoオブジェクト】
@@ -153,10 +154,6 @@ Const P_CON_LAYOUT_FORMAT_YMDHM_NENGETSU    = 4 'YYYY年MM月DD日 HH:mm
 
 '**M_調理工程帳票レイアウト詳細.端数処理区分**
 'G_CON_HASU_SHORI_METHOD_XXXXX　を使用
-
-'**アレルゲン区分（7品目／28品目）**
-Const P_CON_ALLERGEN_TYPE_7     = 1     '特定7品目（表示内容IDの末尾が「1」なので「1」で採番）
-Const P_CON_ALLERGEN_TYPE_29    = 2     '29品目   （表示内容IDの末尾が「2」なので「2」で採番）※未使用
 
 '**カロリー桁数（4桁、4桁＋小数1桁）**
 Const P_CON_CALORY_4KETA     = 1     '整数4桁

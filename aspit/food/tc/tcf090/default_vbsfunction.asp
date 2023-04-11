@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : プログラム固有の画面共通関数VBScript
 '*  備考        : 
 '*  更新履歴    : Rev 16.12.16 新規作成 by 八太
+'*              : Rev 23.4.11  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '************************************************************************
 
 Function afGetMessage(ByVal vErrorCode)
@@ -2148,6 +2149,7 @@ Sub asGetGamenInputValues()
 '*                apDicInputValues    ：画面入力値を保持
 '*                apDicChohyoKoumokuId：画面入力値と同一のキーを持った帳票項目IDを保持
 '*  更新履歴    : Rev 16.12.16 新規作成 by 八太
+'*              : Rev 23.4.11  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '************************************************************************
 
     Const X_CON_RECIPE_PREFIX   = "R06_0"               'レシピの接頭文字列

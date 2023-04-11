@@ -1882,6 +1882,7 @@ Sub asCreateHtmlAllergenTable(ByVal vstrNaiyoId)
 '*  備考        :
 '*  更新履歴    : Rev 16.12.16 新規作成 by 八太
 '*              : Rev 19.1.25 No.18_058 食の安心の改善要件(s-902) ｱﾚﾙｹﾞﾝ情報に[*:後日登録]追加 by 酒匂
+'*              : Rev 23.4.11  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '************************************************************************
     Const X_CON_NAIYO_ALLERGEN_7     = "R11_A001"
     Const X_CON_NAIYO_ALLERGEN_28    = "R11_A002"
@@ -1964,7 +1965,7 @@ Sub asCreateHtmlAllergenTable(ByVal vstrNaiyoId)
                     <span id="<% cwStr(xstrId) %>_SPAN"><% cwStr(aparrAllergenName(xDisplayOrderIdx)) %></span>
                 </td>
                 <td class="cell_field cell_center" >
-                    <input type="radio" name="<% cwStr(xstrId) %>" class="<% cwStr(xstrRadioKey) %>" id="<% cwStr(xstrId) %>_0" value="0" <% cwStr(cfCompareToChecked(xstrRadioValue, "0")) %>/><label for="<% cwStr(xstrId) %>_0">未入力</label>
+                    <input type="radio" name="<% cwStr(xstrId) %>" id="<% cwStr(xstrId) %>_0" value="0" <% cwStr(cfCompareToChecked(xstrRadioValue, "0")) %>/><label for="<% cwStr(xstrId) %>_0">未入力</label>
                     <input type="radio" name="<% cwStr(xstrId) %>" id="<% cwStr(xstrId) %>_1" value="1" <% cwStr(cfCompareToChecked(xstrRadioValue, "1")) %>/><label for="<% cwStr(xstrId) %>_1">含む</label>
                     <input type="radio" name="<% cwStr(xstrId) %>" id="<% cwStr(xstrId) %>_2" value="2" <% cwStr(cfCompareToChecked(xstrRadioValue, "2")) %>/><label for="<% cwStr(xstrId) %>_2">含まない</label>
                     <% '魚介類の場合は「後日登録」不要 %>
@@ -2023,6 +2024,7 @@ Sub asCreateHtmlCaloryTable(ByVal vstrNaiyoId)
 '*  備考        :
 '*  更新履歴    : Rev 16.12.16 新規作成 by 八太
 '*              : Rev 19.8.6  No.19_020 調理工程表の栄養成分値表示不具合の対応 by tamura
+'*              : Rev 23.4.11  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '************************************************************************
 
     Const X_CON_IDX_CALORY_CHOHYO_KOUMOKUID      = 0
@@ -2039,9 +2041,6 @@ Sub asCreateHtmlCaloryTable(ByVal vstrNaiyoId)
     Dim xcurFDBCaloryValue
     Dim xstrFDBCaloryDisp
     Dim xstrTitle
-
-    Dim xlngCaloryLoopMax
-    xlngCaloryLoopMax = 6
 
     Dim xarrCaloryTitle(6)
     Dim xarrCaloryTani(6)
@@ -2080,7 +2079,7 @@ Sub asCreateHtmlCaloryTable(ByVal vstrNaiyoId)
             <td class="cell_header cell_center " style="width:270px" colspan="2">
                 <% cwStr(xstrTitle) %>
                 <input type="hidden" id="id_CalloryType" value="<% cwStr(vstrNaiyoId) %>" />
-                <input type="hidden" id="id_CalloryCount" value="<% cwStr(xlngCaloryLoopMax) %>" />
+                <input type="hidden" id="id_CalloryCount" value="<% cwStr(UBound(xarrCaloryTitle)) %>" />
            </td>
             <% If apblnUseFDB Then %>
             <td class="cell_header cell_center " style="width:150px">
