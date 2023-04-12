@@ -2688,6 +2688,11 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
 	        xTankaSql = xTankaSql & "           END"
 	        xTankaSql = xTankaSql & "   END "
 
+            'xTankaSqlで使用するパラメータ
+            Call rParameterList.AddVarchar(vstrTanaoroshiDate, 10)    '棚卸日
+            Call rParameterList.AddVarchar(vstrTanaoroshiDate, 10)    '棚卸日
+            Call rParameterList.AddVarchar(vstrTanaoroshiDate, 10)    '棚卸日
+
             xSql = xSql & "                       CASE WHEN M_在庫ｺﾝﾄﾛｰﾙ.[税込食材単価金額表示区分] = 2 "
             xSql = xSql & "                       AND ( CASE WHEN ? >= ISNULL(WK_食材マスタ単価.[新消費税区分開始日], '9999/99/99') "
             xSql = xSql & "                             THEN ISNULL(WK_食材マスタ単価.[新消費税区分], 0) "
