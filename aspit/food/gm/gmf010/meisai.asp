@@ -3107,6 +3107,42 @@ on error resume next
 	else
 		CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 	end if
+
+    '☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
+	'☆  M_FTP企業管理_新からの削除    ☆
+	'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
+	xStr ="delete from M_FTP企業管理_新 where 企業CD = " & aglngKigyoCd
+	objConn.execute xStr,apintRecCont
+	if err<>0 then
+		call csOutputLogTxt(Err.Number, "asDelHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
+		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+		call asDisplayMsg(99)
+'2006/06/26 Ver 6.6.26 by T.Yoshimura----BEGIN
+		objConn.RollbackTrans
+'2006/06/26 Ver 6.6.26 by T.Yoshimura----END
+		call cfCloseDatabase
+		exit sub
+	else
+		CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+	end if
+	
+	'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
+	'☆  M_FTP抽出企業管理_新からの削除   ☆
+	'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
+	xStr ="delete from M_FTP抽出企業管理_新 where 企業CD = " & aglngKigyoCd
+	objConn.execute xStr,apintRecCont
+	if err<>0 then
+		call csOutputLogTxt(Err.Number, "asDelHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
+		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+		call asDisplayMsg(99)
+'2006/06/26 Ver 6.6.26 by T.Yoshimura----BEGIN
+		objConn.RollbackTrans
+'2006/06/26 Ver 6.6.26 by T.Yoshimura----END
+		call cfCloseDatabase
+		exit sub
+	else
+		CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+	end if
 	
 	'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
 	'☆  M_FTP抽出条件個別管理からの削除 ☆
@@ -4143,16 +4179,55 @@ on error resume next
 		
 	end if
 
-    '対象IDのレコード削除
+    'M_FTP企業管理：対象IDのレコード削除
     xStr ="delete from M_FTP企業管理 where 企業CD = " & aglngKigyoCd
     objConn.EXECUTE xStr,apintRecCont
 
+    if err<>0 then
+		'メッセージ表示
+		call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
+		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+		call asDisplayMsg(99)
+		objConn.RollbackTrans
+		call cfCloseDatabase
+		exit sub
+	else
+		CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+	end if
+
+    'M_FTP抽出企業管理：対象IDのレコード削除
     xStr ="delete from M_FTP抽出企業管理 where 企業CD = " & aglngKigyoCd
     objConn.EXECUTE xStr,apintRecCont
 
+    if err<>0 then
+		'メッセージ表示
+		call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
+		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+		call asDisplayMsg(99)
+		objConn.RollbackTrans
+		call cfCloseDatabase
+		exit sub
+	else
+		CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+	end if
+
+    'M_FTP企業管理_新：対象IDのレコード削除
     xStr ="delete from M_FTP企業管理_新 where 企業CD = " & aglngKigyoCd
 	objConn.EXECUTE xStr,apintRecCont
 
+    if err<>0 then
+		'メッセージ表示
+		call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
+		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+		call asDisplayMsg(99)
+		objConn.RollbackTrans
+		call cfCloseDatabase
+		exit sub
+	else
+		CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+	end if
+
+    'M_FTP抽出企業管理_新：対象IDのレコード削除
     xStr ="delete from M_FTP抽出企業管理_新 where 企業CD = " & aglngKigyoCd
 	objConn.EXECUTE xStr,apintRecCont
 
