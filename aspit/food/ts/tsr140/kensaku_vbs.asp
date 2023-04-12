@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 検索画面のVBScript
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
+'*              : Rev 23.4.11  No.453 納品明細書の保持期間の延長対応 by 吉田
 '************************************************************************
 
 Sub asInitialize_Kensaku()
@@ -16,6 +17,7 @@ Sub asInitialize_Kensaku()
 '*  備考        :
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 23.4.11  No.453 納品明細書の保持期間の延長対応 by 吉田
 '************************************************************************
     
     Call csCollectOperationLog("初期表示")
@@ -78,5 +80,24 @@ Sub asInitialize_Kensaku()
         aplngErrorCode = P_CON_RESULT_CODE_SHIIRESAKI_MASTER_NONE
         Exit Sub
     End If   
+
+    'TODO:2023/04/11 以下16行追加（このコメントは削除します）【処理内容：参照日付をここで取得。詳細設計書シート6.処理仕様におけるCTRL00(3)の処理】
+    '参照日を取得
+    Dim xResultCode
+    Dim xReferLimitDate
+    xResultCode = cfGetReferLimitDateByKey_ForKigyoUser("SAMPLE", xReferLimitDate)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+        Call csWriteDebugLog("tsr140_asInitialize_Kensaku", "参照下限期間表示用テキスト＝" & xReferLimitDate.LimitDateText)
+    Case Else
+        'SQL_NG
+        If cfSystemRetryPossible(xResultCode) Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
+        End If
+        Exit Sub
+    End Select
+
 End Sub
 %>

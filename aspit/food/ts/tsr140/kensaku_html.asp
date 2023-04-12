@@ -11,6 +11,7 @@ Sub asCreateHtml_Kensaku()
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
+'*              : Rev 23.4.12  No.453 納品明細書の保持期間の延長対応 by 吉田
 '************************************************************************
     Dim xIdx
 
@@ -339,6 +340,14 @@ Sub asCreateHtml_Kensaku()
 	<table width="100%">
 	<tr>
 		<td>
+            <%'TODO:管理者以外ログオン時に参照可能期間のメッセージを表示する処理【8行追加】（このコメントは削除します） %>
+            <%'TODO:ここでkensaku_vbs.aspに記述した参照日取得の処理で取得した参照日コメントを表示するようにしたいが、再度共通関数の処理に飛んでしまい、SQLNGとなってしまう（このコメントは削除します） %>
+                <%If Trim(Session("ComType")) <> CON_ASPIT Then%>
+                    <!-- 参照期間 -->
+                    <div id="divSanshou">
+                    <%xReferLimitDate.LimitDateText)%>
+                    </div>
+                <%End If%>
             <img src="<% cwStr(G_CON_IMG_BTN_SUB_RESET) %>" name="imgReset" class="img_button right" style="margin-top: 10px;" alt="入力リセット" title="入力リセット" />
 		</td>
 	</tr>
