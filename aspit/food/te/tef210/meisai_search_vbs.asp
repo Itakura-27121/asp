@@ -20,6 +20,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 17.9.27  No.17_055 シフト休憩対応（s-759） 休憩時間入力対応 by 吉村
 '*              : Rev 20.6.15  No.159 シフト入力で2桁の勤務区分を対応（s-1068） by 吉村み
 '*              : Rev 21.10.6  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 松尾
+'*              : Rev 23.4.6  V2A9-616 期間シフト入力の社員シフト人件費修正対応(help-9199) by 末永
 '************************************************************************
 
 
@@ -2791,6 +2792,7 @@ Function afInsert_WE_GekkyuJinkenhiF()
 '*  備考        : 
 '*  更新履歴    : Rev 14.9.17  No.14_003 勤怠シフト改修 新規作成 by 吉村
 '*              : Rev 15.1.15  No.14_003 勤怠シフト改修５次 時間入力・バグ修正 by 吉村
+'*              : Rev 23.4.6  V2A9-616 期間シフト入力の社員シフト人件費修正対応(help-9199) by 末永
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -2942,6 +2944,9 @@ Function afInsert_WE_GekkyuJinkenhiF()
     xSql = xSql & "  ELSE dbo.fn_GetGetsudo([WE_ｼﾌﾄﾃﾞｰﾀ更新F].[年月日], WK_勤怠設定_店舗.[締日PA], WK_勤怠設定_店舗.[月度ﾌﾗｸﾞPA])"
     xSql = xSql & "  END"
     xSql = xSql & " END"
+    xSql = xSql & " AND NOT (    E_人員配置F.年月日 >= '" & apdateTargetKikanFrom & "'"
+    xSql = xSql & "          AND E_人員配置F.年月日 <= '" & apdateTargetKikanTo & "') "
+    xSql = xSql & " AND [E_人員配置F].[勤務区分] <> 2 "
     xSql = xSql & " WHERE [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[作成日時] = ?"
     xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[SESSIONID] = ?"
     xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[サーバー名] = ?"
