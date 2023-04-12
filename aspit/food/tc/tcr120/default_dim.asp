@@ -50,6 +50,9 @@ Dim apRequestDataMap
 Const P_CON_MAX_RETRY_COUNT = 3     'リトライ最大数
 Const P_CON_RESULT_CODE_RETRY = 100 'リトライ要求
 
+'**アレルゲン情報タブの項目数**
+Const P_CON_ALLERGEN_COUNT_MAX  = 29    'アレルゲン情報
+
 '【帳票出力用】
 Dim bHeaderAdded            'SendHTMLHeader内で使用するグローバル変数（※変数名固定）
 Dim apstrPdfType            '帳票種別（"tcr120_1":標準レイアウト１、"tcr120_2":標準レイアウト２）

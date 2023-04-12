@@ -409,7 +409,7 @@ Function afGetLayoutInfo()
     xSql = xSql & ",ISNULL(CASE"
     xSql = xSql & " WHEN 帳票項目.[帳票項目ID] = 'R02_01'"
     xSql = xSql & " THEN アップロード.[ファイルパス]"
-    xSql = xSql & " WHEN 帳票項目.[帳票項目ID] BETWEEN 'R11_A01' AND 'R11_A28'"
+    xSql = xSql & " WHEN 帳票項目.[帳票項目ID] BETWEEN 'R11_A01' AND 'R11_A" & P_CON_ALLERGEN_COUNT_MAX & "'"
     xSql = xSql & " THEN アレルゲン.[入力値]"
     xSql = xSql & " WHEN 帳票項目.[帳票項目ID] BETWEEN 'R11_N01' AND 'R11_N06'"
     xSql = xSql & " THEN 栄養成分.[入力値]"
@@ -444,7 +444,7 @@ Function afGetLayoutInfo()
         xSql = xSql & " AND 調理工程詳細.[枝番] = 0"
         xSql = xSql & " LEFT JOIN [MNT_調理工程サンプル詳細] AS アレルゲン WITH(NOLOCK)"
         xSql = xSql & " ON アレルゲン.[表示内容ID] = 帳票項目.[帳票項目ID]"
-        xSql = xSql & " AND アレルゲン.[表示内容ID] BETWEEN 'R11_A01' AND 'R11_A28'"
+        xSql = xSql & " AND アレルゲン.[表示内容ID] BETWEEN 'R11_A01' AND 'R11_A" & P_CON_ALLERGEN_COUNT_MAX & "'"
         xSql = xSql & " AND アレルゲン.[枝番] = 0"
         xSql = xSql & " LEFT JOIN [MNT_調理工程サンプル詳細] AS 栄養成分 WITH(NOLOCK)"
         xSql = xSql & " ON 栄養成分.[表示内容ID] = 帳票項目.[帳票項目ID]"
@@ -467,7 +467,7 @@ Function afGetLayoutInfo()
             xSql = xSql & " LEFT JOIN [C_調理工程表詳細] AS アレルゲン WITH(NOLOCK)"
             xSql = xSql & " ON アレルゲン.[調理工程表ID] = 調理工程.[調理工程表ID]"
             xSql = xSql & " AND アレルゲン.[表示内容ID] = 帳票項目.[帳票項目ID]"
-            xSql = xSql & " AND アレルゲン.[表示内容ID] BETWEEN 'R11_A01' AND 'R11_A28'"
+            xSql = xSql & " AND アレルゲン.[表示内容ID] BETWEEN 'R11_A01' AND 'R11_A" & P_CON_ALLERGEN_COUNT_MAX & "'"
             xSql = xSql & " AND アレルゲン.[枝番] = 0"
             xSql = xSql & " LEFT JOIN [C_調理工程表詳細] AS 栄養成分 WITH(NOLOCK)"
             xSql = xSql & " ON 栄養成分.[調理工程表ID] = 調理工程.[調理工程表ID]"
@@ -489,7 +489,7 @@ Function afGetLayoutInfo()
             xSql = xSql & " LEFT JOIN [C_履歴_調理工程表詳細] AS アレルゲン WITH(NOLOCK)"
             xSql = xSql & " ON アレルゲン.[調理工程表履歴ID] = 調理工程.[調理工程表履歴ID]"
             xSql = xSql & " AND アレルゲン.[表示内容ID] = 帳票項目.[帳票項目ID]"
-            xSql = xSql & " AND アレルゲン.[表示内容ID] BETWEEN 'R11_A01' AND 'R11_A28'"
+            xSql = xSql & " AND アレルゲン.[表示内容ID] BETWEEN 'R11_A01' AND 'R11_A" & P_CON_ALLERGEN_COUNT_MAX & "'"
             xSql = xSql & " AND アレルゲン.[枝番] = 0"
             xSql = xSql & " LEFT JOIN [C_履歴_調理工程表詳細] AS 栄養成分 WITH(NOLOCK)"
             xSql = xSql & " ON 栄養成分.[調理工程表履歴ID] = 調理工程.[調理工程表履歴ID]"
@@ -519,7 +519,7 @@ Function afGetLayoutInfo()
         xSql = xSql & " AND アレルゲン.[作成日時] = 調理工程.[作成日時]"
         xSql = xSql & " AND アレルゲン.[サーバー名] = 調理工程.[サーバー名]"
         xSql = xSql & " AND アレルゲン.[表示内容ID] = 帳票項目.[帳票項目ID]"
-        xSql = xSql & " AND アレルゲン.[表示内容ID] BETWEEN 'R11_A01' AND 'R11_A28'"
+        xSql = xSql & " AND アレルゲン.[表示内容ID] BETWEEN 'R11_A01' AND 'R11_A" & P_CON_ALLERGEN_COUNT_MAX & "'"
         xSql = xSql & " AND アレルゲン.[枝番] = 0"
         xSql = xSql & " LEFT JOIN [WC_調理工程表詳細] AS 栄養成分 WITH(NOLOCK)"
         xSql = xSql & " ON 栄養成分.[SESSIONID] = 調理工程.[SESSIONID]"
@@ -842,6 +842,7 @@ Function afCreateWork_Temporary()
     xSql = xSql & ",[R11_A26_label]"
     xSql = xSql & ",[R11_A27_label]"
     xSql = xSql & ",[R11_A28_label]"
+    xSql = xSql & ",[R11_A29_label]"
     xSql = xSql & ",[R11_A99_label]"
     xSql = xSql & ",[R11_N00_label]"
     xSql = xSql & ",[R11_N01_label]"
@@ -884,6 +885,7 @@ Function afCreateWork_Temporary()
     xSql = xSql & ",[R11_A26]"
     xSql = xSql & ",[R11_A27]"
     xSql = xSql & ",[R11_A28]"
+    xSql = xSql & ",[R11_A29]"
     xSql = xSql & ",[R11_N01]"
     xSql = xSql & ",[R11_N02]"
     xSql = xSql & ",[R11_N03]"
@@ -1181,7 +1183,7 @@ Function afCreateWork_Temporary()
         
         Select Case apLayoutInfoDict("R11_A00").ContentsId
         Case "R11_A001"
-            'R11_A08_label～R11_A28_label, varchar(8)・・・（アレルゲン28品目）
+            'R11_A08_label～R11_A29_label, varchar(8)・・・（アレルゲン29品目）
             xSql = xSql & ",NULL"   'A08
             xSql = xSql & ",NULL"   'A09
             xSql = xSql & ",NULL"   'A10
@@ -1203,11 +1205,12 @@ Function afCreateWork_Temporary()
             xSql = xSql & ",NULL"   'A26
             xSql = xSql & ",NULL"   'A27
             xSql = xSql & ",NULL"   'A28
+            xSql = xSql & ",NULL"   'A29
             
             '<R11_A99_label, varchar(50),>
             xSql = xSql & ",'※7品目　(○：含む、×：含まない、－：未入力、＊：後日登録)'"
         Case "R11_A002"
-            'R11_A08_label～R11_A28_label, varchar(8)・・・（アレルゲン28品目）
+            'R11_A08_label～R11_A29_label, varchar(8)・・・（アレルゲン29品目）
             xSql = xSql & ",'あわび'"   'A08
             xSql = xSql & ",'いか'"     'A09
             xSql = xSql & ",'いくら'"   'A10
@@ -1229,9 +1232,10 @@ Function afCreateWork_Temporary()
             xSql = xSql & ",'りんご'"   'A26
             xSql = xSql & ",'ゼラチン'" 'A27
             xSql = xSql & ",'魚介類'"   'A28
+            xSql = xSql & ",'ｱｰﾓﾝﾄﾞ'"   'A29
             
             '<R11_A99_label, varchar(50),>
-            xSql = xSql & ",'※28品目　(○：含む、×：含まない、－：未入力、＊：後日登録)'"
+            xSql = xSql & ",'※" & P_CON_ALLERGEN_COUNT_MAX & "品目　(○：含む、×：含まない、－：未入力、＊：後日登録)'"
         End Select
     Else
         'R11_A00_label～R11_A99_label
@@ -1264,6 +1268,7 @@ Function afCreateWork_Temporary()
         xSql = xSql & ",NULL"   'A26
         xSql = xSql & ",NULL"   'A27
         xSql = xSql & ",NULL"   'A28
+        xSql = xSql & ",NULL"   'A29
         xSql = xSql & ",NULL"   'A99
     End If
     If apLayoutInfoDict("R11_N00").IsDisplay Then
@@ -1321,7 +1326,7 @@ Function afCreateWork_Temporary()
         
         Select Case apLayoutInfoDict("R11_A00").ContentsId
         Case "R11_A001"
-            'R11_A08～R11_A28, varchar(2)・・・（アレルゲン28品目）
+            'R11_A08～R11_A29, varchar(2)・・・（アレルゲン29品目）
             xSql = xSql & ",NULL"   'A08
             xSql = xSql & ",NULL"   'A09
             xSql = xSql & ",NULL"   'A10
@@ -1343,8 +1348,9 @@ Function afCreateWork_Temporary()
             xSql = xSql & ",NULL"   'A26
             xSql = xSql & ",NULL"   'A27
             xSql = xSql & ",NULL"   'A28
+            xSql = xSql & ",NULL"   'A29
         Case "R11_A002"
-            'R11_A08～R11_A28, varchar(2)・・・（アレルゲン28品目）
+            'R11_A08～R11_A29, varchar(2)・・・（アレルゲン29品目）
             xSql = xSql & ",?"
             Call xParameterList.AddVarchar(apLayoutInfoDict("R11_A08").OutputValue, 2)
             xSql = xSql & ",?"
@@ -1387,9 +1393,11 @@ Function afCreateWork_Temporary()
             Call xParameterList.AddVarchar(apLayoutInfoDict("R11_A27").OutputValue, 2)
             xSql = xSql & ",?"
             Call xParameterList.AddVarchar(apLayoutInfoDict("R11_A28").OutputValue, 2)
+            xSql = xSql & ",?"
+            Call xParameterList.AddVarchar(apLayoutInfoDict("R11_A29").OutputValue, 2)
         End Select
     Else
-        'R11_A01～R11_A28
+        'R11_A01～R11_A29
         xSql = xSql & ",NULL"   'A01
         xSql = xSql & ",NULL"   'A02
         xSql = xSql & ",NULL"   'A03
@@ -1418,6 +1426,7 @@ Function afCreateWork_Temporary()
         xSql = xSql & ",NULL"   'A26
         xSql = xSql & ",NULL"   'A27
         xSql = xSql & ",NULL"   'A28
+        xSql = xSql & ",NULL"   'A29
     End If
     If apLayoutInfoDict("R11_N00").IsDisplay Then
         'R11_N01～R11_N06, varchar(7)・・・（栄養成分）
@@ -3275,6 +3284,7 @@ Function afCreateWork_ForSVFWork()
         xSql = xSql & ",[R11_A26_label]"
         xSql = xSql & ",[R11_A27_label]"
         xSql = xSql & ",[R11_A28_label]"
+        xSql = xSql & ",[R11_A29_label]"
         xSql = xSql & ",[R11_A99_label]"
         xSql = xSql & ",[R11_N00_label]"
         xSql = xSql & ",[R11_N01_label]"
@@ -3317,6 +3327,7 @@ Function afCreateWork_ForSVFWork()
         xSql = xSql & ",[R11_A26]"
         xSql = xSql & ",[R11_A27]"
         xSql = xSql & ",[R11_A28]"
+        xSql = xSql & ",[R11_A29]"
         xSql = xSql & ",[R11_N01]"
         xSql = xSql & ",[R11_N02]"
         xSql = xSql & ",[R11_N03]"
@@ -3382,6 +3393,7 @@ Function afCreateWork_ForSVFWork()
         xSql = xSql & ",ワークメイン.[R11_A26_label]"
         xSql = xSql & ",ワークメイン.[R11_A27_label]"
         xSql = xSql & ",ワークメイン.[R11_A28_label]"
+        xSql = xSql & ",ワークメイン.[R11_A29_label]"
         xSql = xSql & ",ワークメイン.[R11_A99_label]"
         xSql = xSql & ",ワークメイン.[R11_N00_label]"
         xSql = xSql & ",ワークメイン.[R11_N01_label]"
@@ -3424,6 +3436,7 @@ Function afCreateWork_ForSVFWork()
         xSql = xSql & ",ワークメイン.[R11_A26]"
         xSql = xSql & ",ワークメイン.[R11_A27]"
         xSql = xSql & ",ワークメイン.[R11_A28]"
+        xSql = xSql & ",ワークメイン.[R11_A29]"
         xSql = xSql & ",ワークメイン.[R11_N01]"
         xSql = xSql & ",ワークメイン.[R11_N02]"
         xSql = xSql & ",ワークメイン.[R11_N03]"
@@ -3587,6 +3600,7 @@ Function afCreateWork_ForSVFWork()
         xSql = xSql & ",[R11_A26_label]"
         xSql = xSql & ",[R11_A27_label]"
         xSql = xSql & ",[R11_A28_label]"
+        xSql = xSql & ",[R11_A29_label]"
         xSql = xSql & ",[R11_A99_label]"
         xSql = xSql & ",[R11_N00_label]"
         xSql = xSql & ",[R11_N01_label]"
@@ -3629,6 +3643,7 @@ Function afCreateWork_ForSVFWork()
         xSql = xSql & ",[R11_A26]"
         xSql = xSql & ",[R11_A27]"
         xSql = xSql & ",[R11_A28]"
+        xSql = xSql & ",[R11_A29]"
         xSql = xSql & ",[R11_N01]"
         xSql = xSql & ",[R11_N02]"
         xSql = xSql & ",[R11_N03]"
@@ -3682,6 +3697,7 @@ Function afCreateWork_ForSVFWork()
         xSql = xSql & ",ワークメイン.[R11_A26_label]"
         xSql = xSql & ",ワークメイン.[R11_A27_label]"
         xSql = xSql & ",ワークメイン.[R11_A28_label]"
+        xSql = xSql & ",ワークメイン.[R11_A29_label]"
         xSql = xSql & ",ワークメイン.[R11_A99_label]"
         xSql = xSql & ",ワークメイン.[R11_N00_label]"
         xSql = xSql & ",ワークメイン.[R11_N01_label]"
@@ -3724,6 +3740,7 @@ Function afCreateWork_ForSVFWork()
         xSql = xSql & ",ワークメイン.[R11_A26]"
         xSql = xSql & ",ワークメイン.[R11_A27]"
         xSql = xSql & ",ワークメイン.[R11_A28]"
+        xSql = xSql & ",ワークメイン.[R11_A29]"
         xSql = xSql & ",ワークメイン.[R11_N01]"
         xSql = xSql & ",ワークメイン.[R11_N02]"
         xSql = xSql & ",ワークメイン.[R11_N03]"
