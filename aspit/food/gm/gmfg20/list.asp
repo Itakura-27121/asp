@@ -8,7 +8,8 @@
 '*  機能概要        : 検索画面（左上）を表示
 '*  備考            :
 '*  更新履歴        : 2009/04/15 Ver 001 版数を001とする by 田中
-'*  更新履歴        : 2011/05/18 Rev 11.05.18 申請項目追加 by 佐藤
+'*                  : 2011/05/18 Rev 11.05.18 申請項目追加 by 佐藤
+'*                  : 2023/04/11 V2A9-98 食の安心情報サービスリニューアル by 村山
 '************************************************************************
 %>
 <%
@@ -122,7 +123,7 @@ Dim xSql			'SQL文
 		aglngMakerCdFrom = Request("txtMakerFrom")
 	end if
 	if Request("txtMakerTo")="" then
-		aglngMakerCdTo = 999999999
+		aglngMakerCdTo = 9999999999
 	else
 		aglngMakerCdTo = Request("txtMakerTo")
 	end if
@@ -248,13 +249,13 @@ function afChkSearch()
 	//数値チェック(MakerFrom)
 	<% csIsCode "document.frmSearch.txtMakerFrom" %>
 	//桁数チェック
-	<% csChkLength "document.frmSearch.txtMakerFrom","9" %>
+	<% csChkLength "document.frmSearch.txtMakerFrom","10" %>
 	//全角から半角へ変更(MakerTo)
 	<% csToHankaku "document.frmSearch.txtMakerTo" %>
 	//数値チェック(MakerTo)
 	<% csIsCode "document.frmSearch.txtMakerTo" %>
 	//桁数チェック
-	<% csChkLength "document.frmSearch.txtMakerTo","9" %>
+	<% csChkLength "document.frmSearch.txtMakerTo","10" %>
 	//大小比較チェック(Maker)
 	<% csNumcompare "document.frmSearch.txtMakerFrom","document.frmSearch.txtMakerTo" %>
 	
@@ -331,9 +332,9 @@ function afKensaku()
 	<tr>
 		<td nowrap><font color="white">ﾒｰｶｰｺｰﾄﾞ</font></td>
 		<td nowrap>
-			<input type="text" name="txtMakerFrom" style="HEIGHT: 22px; WIDTH: 70px" maxlength="9" style="text-align:right">
+			<input type="text" name="txtMakerFrom" style="HEIGHT: 22px; WIDTH: 70px" maxlength="10" style="text-align:right">
 			～
-			<input type="text" name="txtMakerTo" style="HEIGHT: 22px; WIDTH: 70px" maxlength="9" style="text-align:right">
+			<input type="text" name="txtMakerTo" style="HEIGHT: 22px; WIDTH: 70px" maxlength="10" style="text-align:right">
 		</td>
 	</tr>
 	<tr>

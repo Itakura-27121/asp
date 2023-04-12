@@ -11,6 +11,7 @@
 '*  更新履歴        : 2011/05/18 Rev 11.05.18 申請項目・緊急連絡先追加対応、お知らせ自動登録機能追加 by 佐藤
 '*                  : Rev 17.3.30 No.17_008 会員様個人情報の名称(企業・店舗・仕入先・営業所・メーカー)自動変更機能（s-54） by チュン
 '*                  : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
+'*                  : Rev 23.4.11 V2A9-98 食の安心情報サービスリニューアル by 村山
 '************************************************************************
 %>
 <%
@@ -33,6 +34,7 @@ Const NAME_MAXLENGTH = "50"
 Const MAKER_CD_KBN_LIST_7 = "7桁JANﾒｰｶｰｺｰﾄﾞ"
 Const MAKER_CD_KBN_LIST_9 = "9桁JANﾒｰｶｰｺｰﾄﾞ"
 Const MAKER_CD_KBN_LIST_NONE = "JANﾒｰｶｰｺｰﾄﾞなし"
+Const MAKER_CD_KBN_LIST_10 = "10桁JANﾒｰｶｰｺｰﾄﾞ"
 
 	Dim aglngAspitMakerCd		'ASPITﾒｰｶｰCD
 	Dim aglngMakerCdKbnList		'ﾒｰｶｰｺｰﾄﾞ区分
@@ -286,6 +288,7 @@ Sub asMeisaiHTML()
 '*  備考        :
 '*  更新履歴    : 2009/04/15 Ver 001 版数を001とする by 田中
 '*  更新履歴    : 2011/05/18 Rev 11.05.18 申請・緊急連絡先項目の追加 by 佐藤
+'*              : 2023/04/10 Rev 23.4.11 V2A9-98 食の安心情報サービスリニューアル by 村山
 '************************************************************************
 	Dim apstrEnable
 	Dim apstrAspitMakerCd
@@ -311,6 +314,9 @@ Sub asMeisaiHTML()
 		apstrAspitMakerCd=MAKER_CD_KBN_LIST_9
 	case "3"
 		apstrAspitMakerCd=MAKER_CD_KBN_LIST_NONE
+    case "4"
+		apstrAspitMakerCd=MAKER_CD_KBN_LIST_10
+
 	end select
 %>
 <body>
@@ -408,6 +414,7 @@ Sub asShinkiHTML()
 '*  戻り値      : 無し
 '*  備考        :
 '*  更新履歴    : 2009/04/15 Ver 001 版数を001とする by 田中
+'*              : Rev 23.4.11 V2A9-98 食の安心情報サービスリニューアル by 村山
 '************************************************************************
 Dim apstrSelected(31)	'選択用配列
 	'HTML文作成
@@ -449,6 +456,7 @@ Dim apstrSelected(31)	'選択用配列
 	apstrSelected(aglngMakerCdKbnList)="selected"
 %>					<option value="1" <%=apstrSelected(1)%>><% = MAKER_CD_KBN_LIST_7 %></option>
 					<option value="2" <%=apstrSelected(2)%>><% = MAKER_CD_KBN_LIST_9 %></option>
+                    <option value="4" <%=apstrSelected(4)%>><% = MAKER_CD_KBN_LIST_10 %></option>
 					<option value="3" <%=apstrSelected(3)%>><% = MAKER_CD_KBN_LIST_NONE %></option>
 				</select>
 				<input type="hidden" name="hidMakerCdKbnNm">
@@ -457,7 +465,7 @@ Dim apstrSelected(31)	'選択用配列
 			<td><font color="white">メーカーコード</font></td>
 			<td nowrap>
 				<input name="txtMakerCd" value="<% = aglngMakerCd %>"
-				 style="HEIGHT: 22px; WIDTH: 80px;text-align:right" maxlength="9">
+				 style="HEIGHT: 22px; WIDTH: 80px;text-align:right" maxlength="10">
 				<img src="../../common/images/necessary.gif" WIDTH="41" HEIGHT="17">
 			</td>
 		</tr> 
@@ -507,6 +515,7 @@ Sub asHTML_HEADDER()
 '*  備考        :
 '*  更新履歴    : 2009/04/15 Ver 001 版数を001とする by 田中
 '*  更新履歴    : 2011/05/18 Rev 11.05.18 入力リセットの関数追加 by 佐藤
+'*              : Rev 23.4.11 V2A9-98 食の安心情報サービスリニューアル by 村山
 '************************************************************************
 
 %>
@@ -537,17 +546,25 @@ function asKetasuChkCD(intKubun, txtBox, strName)
 				txtBox.focus();
 				return false;
 			}
-		}
-		
+		}	
+	} else if (intKubun==4) {
+	    if (txtBox.value.length==10) {
+	    } else {
+	        if(txtBox.disabled == false){
+	            alert(strName + "は、10桁の数字を入力してください。")
+	            txtBox.focus();
+	            return false;
+	        }
+	    }	
 	} else {
-		if (txtBox.value.length==9) {
-		} else {
-			if(txtBox.disabled == false){
-				alert(strName + "は、9桁の数字を入力してください。")
-				txtBox.focus();
-				return false;
-			}
-		}
+	    if (txtBox.value.length==9) {
+	    } else {
+	        if(txtBox.disabled == false){
+	            alert(strName + "は、9桁の数字を入力してください。")
+	            txtBox.focus();
+	            return false;
+	        }
+	    }
 	}
 	return true;
 }
@@ -677,7 +694,7 @@ function afChkShinki()
 		return false;
 	}
 	//ﾒｰｶｰCDチェック
-	if (afChkCode(frmKakunin.txtMakerCd,'ﾒｰｶｰｺｰﾄﾞ',9,true,1)==false){
+	if (afChkCode(frmKakunin.txtMakerCd,'ﾒｰｶｰｺｰﾄﾞ',10,true,1)==false){
 		return false;
 	}
 	if (asKetasuChkCD(frmKakunin.selMakerCdKbnList.value,frmKakunin.txtMakerCd,'ﾒｰｶｰｺｰﾄﾞ')==false){
@@ -699,7 +716,10 @@ function afSendMeisyou()
 		document.frmKakunin.hidMakerCdKbnNm.value = '<%=MAKER_CD_KBN_LIST_7%>';
 	}else if (frmKakunin.selMakerCdKbnList.value==2){
 		document.frmKakunin.hidMakerCdKbnNm.value = '<%=MAKER_CD_KBN_LIST_9%>';
-	}else if (frmKakunin.selMakerCdKbnList.value==3){
+	}else if (frmKakunin.selMakerCdKbnList.value==4){
+	    document.frmKakunin.hidMakerCdKbnNm.value = '<%=MAKER_CD_KBN_LIST_10%>';
+	}	
+	else if (frmKakunin.selMakerCdKbnList.value==3){
 		document.frmKakunin.hidMakerCdKbnNm.value = '<%=MAKER_CD_KBN_LIST_NONE%>';
 	}
 	//FDB使用区分の取得

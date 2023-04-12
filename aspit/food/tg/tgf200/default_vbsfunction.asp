@@ -18,6 +18,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '*              : Rev 22.2.18  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
 '*              : Rev 22.6.7   V2A9-390 棚卸入力画面 金額が開くたびに変わる(help-7937) by 鈴木
+'*              : Rev 23.4.06  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 
 Function afGetMessage(ByVal vErrorCode)
@@ -62,11 +63,8 @@ Sub asCreateHtml_Common_Message()
 '*  更新履歴    : Rev 15.2.4   No.14_045 新在庫棚卸管理システム 新規作成 by 吉村
 '************************************************************************
 Dim xWidth
-    If cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then
-        xWidth = "100%"
-    Else
-        xWidth = "900px"
-    End If
+     xWidth = "100%"
+
 %>
 <div id="idCommonMessageBlock" class="nodisp messageBlock" style="margin-top:20px; margin-bottom:20px;">
     <div class="forMessage" id="spanJyokenMessage" style="width:<% cwStr(xWidth) %>; text-align:center;"></div>

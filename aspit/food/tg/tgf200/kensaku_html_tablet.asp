@@ -12,6 +12,7 @@ Sub asCreateHtml_Kensaku_tablet()
 '*  更新履歴    : Rev 15.2.4   No.14_045 新在庫棚卸管理システム 新規作成 by 吉村
 '*              : Rev 18.9.19 No.18_048  【ウオクニ様対応含】棚卸入力画面の発注分類表示制御(s-880) 新規作成 by 藤本
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*              : Rev 23.4.06  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
     Dim xIdx
 %>
@@ -51,7 +52,7 @@ Sub asCreateHtml_Kensaku_tablet()
         <td class="cell_header">
             表示順
         </td>
-        <td class="cell_field" colspan="3">
+        <td class="cell_field" colspan="3" style="white-space:nowrap;>
             <label for="intSortOrder_<% cwStr(P_CON_SORT_ORDER_HACCHU_BUNRUI) %>">
                 <input type="radio" name="intSortOrder"
                  id="intSortOrder_<% cwStr(P_CON_SORT_ORDER_HACCHU_BUNRUI) %>"
