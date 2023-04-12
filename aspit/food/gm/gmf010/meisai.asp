@@ -3490,100 +3490,64 @@ on error resume next
 			exit sub
 		end if
 	end if
-	
-    '管理パターン：トーホー
-	if CInt(aglngShiireKbn) = 1 and CInt(agintKanriPattern) = 1 then
-		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-		'☆  M_FTP企業管理への登録         ☆
-		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-		xStr = "INSERT INTO M_FTP企業管理 (企業CD,FTPﾊﾟｽ,ﾒｰﾙｱﾄﾞﾚｽ,ユーザID,更新日付"
-		xStr = xStr & ") VALUES ("
-		xStr = xStr & aglngKigyoCd
-		xStr = xStr & ",'" & agstrFtpPath & "'"
-		xStr = xStr & ",'" & agstrMailAddr & "'"
-		xStr = xStr & ",'" & aglngUserCd & "'"
-		xStr = xStr & ",'" & apstrSysDate & "')"
-		
-		objConn.EXECUTE xStr,apintRecCont
-		if err<>0 then
-			'メッセージ表示
-			call csOutputLogTxt(Err.Number, "asTourokuHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
-			CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-			call asDisplayMsg(99)
-			objConn.RollbackTrans
-			call cfCloseDatabase
-			exit sub
-		else
-			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-		end if
-		
-		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-		'☆  M_FTP抽出企業管理への登録     ☆
-		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-		xStr = "INSERT INTO M_FTP抽出企業管理 (企業CD,未承認FTPﾊﾟｽ,ｱﾝﾏｯﾁFTPﾊﾟｽ,出荷FTPﾊﾟｽ,ユーザID,更新日付"
-		xStr = xStr & ") VALUES ("
-		xStr = xStr & aglngKigyoCd
-		xStr = xStr & ",'" & agstrFtpPath & "'"
-		xStr = xStr & ",'" & agstrFtpPath & "'"
-		xStr = xStr & ",'" & agstrFtpPath & "'"
-		xStr = xStr & ",'" & aglngUserCd & "'"
-		xStr = xStr & ",'" & apstrSysDate & "')"
-		
-		objConn.EXECUTE xStr,apintRecCont
-		if err<>0 then
-			'メッセージ表示
-			call csOutputLogTxt(Err.Number, "asTourokuHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
-			CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-			call asDisplayMsg(99)
-			objConn.RollbackTrans
-			call cfCloseDatabase
-			exit sub
-		else
-			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-		end if
+    
 
+    if CInt(aglngShiireKbn) = 1 and (CInt(agintKanriPattern) = 1 Or CInt(agintKanriPattern) = 2) then
+        
+        '管理パターン：トーホー
+        if CInt(agintKanriPattern) = 1 then
 
-
-		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-		'☆  ディレクトリ作成（受信＆送信）☆
-		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-		if not(asDriveChk(apstrJusinSVPath, apstrSousinSVPath, agstrFtpPath)) then 
-			objConn.RollbackTrans
-			call cfCloseDatabase
-			exit sub
-		end if
-	end if
-
-    '管理パターン：トーホー新
-    if CInt(aglngShiireKbn) = 1 and CInt(agintKanriPattern) = 2 then
-		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-		'☆  M_FTP企業管理_新への登録         ☆
-		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-		xStr = "INSERT INTO M_FTP企業管理_新 (企業CD,FTPﾊﾟｽ,ﾒｰﾙｱﾄﾞﾚｽ,ユーザID,更新日付"
-		xStr = xStr & ") VALUES ("
-		xStr = xStr & aglngKigyoCd
-		xStr = xStr & ",'" & agstrFtpPath & "'"
-		xStr = xStr & ",'" & agstrMailAddr & "'"
-		xStr = xStr & ",'" & aglngUserCd & "'"
-		xStr = xStr & ",'" & apstrSysDate & "')"
+            'M_FTP企業管理の登録
+            xStr = "INSERT INTO M_FTP企業管理 (企業CD,FTPﾊﾟｽ,ﾒｰﾙｱﾄﾞﾚｽ,ユーザID,更新日付"
+		    xStr = xStr & ") VALUES ("
+		    xStr = xStr & aglngKigyoCd
+		    xStr = xStr & ",'" & agstrFtpPath & "'"
+		    xStr = xStr & ",'" & agstrMailAddr & "'"
+		    xStr = xStr & ",'" & aglngUserCd & "'"
+		    xStr = xStr & ",'" & apstrSysDate & "')"
 		
-		objConn.EXECUTE xStr,apintRecCont
-		if err<>0 then
-			'メッセージ表示
-			call csOutputLogTxt(Err.Number, "asTourokuHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
-			CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-			call asDisplayMsg(99)
-			objConn.RollbackTrans
-			call cfCloseDatabase
-			exit sub
-		else
-			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-		end if
+		    objConn.EXECUTE xStr,apintRecCont
+		    if err<>0 then
+			    'メッセージ表示
+			    call csOutputLogTxt(Err.Number, "asTourokuHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
+			    CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+			    call asDisplayMsg(99)
+			    objConn.RollbackTrans
+			    call cfCloseDatabase
+			    exit sub
+		    else
+			    CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+		    end if
+        
+        '管理パターン：トーホー新
+        elseif CInt(agintKanriPattern) = 2 then
+            
+            'M_FTP企業管理_新の登録
+            xStr = "INSERT INTO M_FTP企業管理_新 (企業CD,FTPﾊﾟｽ,ﾒｰﾙｱﾄﾞﾚｽ,ユーザID,更新日付"
+		    xStr = xStr & ") VALUES ("
+		    xStr = xStr & aglngKigyoCd
+		    xStr = xStr & ",'" & agstrFtpPath & "'"
+		    xStr = xStr & ",'" & agstrMailAddr & "'"
+		    xStr = xStr & ",'" & aglngUserCd & "'"
+		    xStr = xStr & ",'" & apstrSysDate & "')"
 		
-		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-		'☆  M_FTP抽出企業管理への登録     ☆
-		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-		xStr = "INSERT INTO M_FTP抽出企業管理 (企業CD,未承認FTPﾊﾟｽ,ｱﾝﾏｯﾁFTPﾊﾟｽ,出荷FTPﾊﾟｽ,ユーザID,更新日付"
+		    objConn.EXECUTE xStr,apintRecCont
+		    if err<>0 then
+			    'メッセージ表示
+			    call csOutputLogTxt(Err.Number, "asTourokuHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
+			    CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+			    call asDisplayMsg(99)
+			    objConn.RollbackTrans
+			    call cfCloseDatabase
+			    exit sub
+		    else
+			    CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+		    end if
+
+        end if
+        
+        'M_FTP抽出企業管理への登録
+        xStr = "INSERT INTO M_FTP抽出企業管理 (企業CD,未承認FTPﾊﾟｽ,ｱﾝﾏｯﾁFTPﾊﾟｽ,出荷FTPﾊﾟｽ,ユーザID,更新日付"
 		xStr = xStr & ") VALUES ("
 		xStr = xStr & aglngKigyoCd
 		xStr = xStr & ",'" & agstrFtpPath & "'"
@@ -3604,19 +3568,16 @@ on error resume next
 		else
 			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 		end if
-
-
-
-		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-		'☆  ディレクトリ作成（受信＆送信）☆
-		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-		if not(asDriveChk(apstrJusinSVPath, apstrSousinSVPath, agstrFtpPath)) then 
+        
+        'ディレクトリ作成（受信＆送信）
+        if not(asDriveChk(apstrJusinSVPath, apstrSousinSVPath, agstrFtpPath)) then 
 			objConn.RollbackTrans
 			call cfCloseDatabase
 			exit sub
 		end if
-	end if
-	
+
+    end if
+    
 	'登録終了メッセージ表示
 	if agblnFolda=true then
 		call asDisplayMsg(24)
@@ -4254,22 +4215,6 @@ on error resume next
 		CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 	end if
 
-    'M_FTP抽出企業管理：対象IDのレコード削除
-    xStr ="delete from M_FTP抽出企業管理 where 企業CD = " & aglngKigyoCd
-    objConn.EXECUTE xStr,apintRecCont
-
-    if err<>0 then
-		'メッセージ表示
-		call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
-		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-		call asDisplayMsg(99)
-		objConn.RollbackTrans
-		call cfCloseDatabase
-		exit sub
-	else
-		CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-	end if
-
     'M_FTP企業管理_新：対象IDのレコード削除
     xStr ="delete from M_FTP企業管理_新 where 企業CD = " & aglngKigyoCd
 	objConn.EXECUTE xStr,apintRecCont
@@ -4288,7 +4233,7 @@ on error resume next
 
     'M_FTP抽出企業管理：対象IDのレコード削除
     xStr ="delete from M_FTP抽出企業管理 where 企業CD = " & aglngKigyoCd
-	objConn.EXECUTE xStr,apintRecCont
+    objConn.EXECUTE xStr,apintRecCont
 
     if err<>0 then
 		'メッセージ表示
@@ -4302,17 +4247,71 @@ on error resume next
 		CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 	end if
 
-    '管理パターン、トーホーの場合
-	if CInt(aglngShiireKbn) = 1 and CInt(agintKanriPattern) = 1 then
+
+    '管理パターン：トーホー、トーホー新
+    if CInt(aglngShiireKbn) = 1 and (CInt(agintKanriPattern) = 1 Or CInt(agintKanriPattern) = 2) then
         
-		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-		'☆  M_FTP企業管理の挿入           ☆
-		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-		xStr = "INSERT INTO M_FTP企業管理 (企業CD,FTPﾊﾟｽ,ﾒｰﾙｱﾄﾞﾚｽ,ユーザID,更新日付"
+        '管理パターン：トーホー
+        if CInt(agintKanriPattern) = 1 then
+
+            'M_FTP企業管理の挿入
+            xStr = "INSERT INTO M_FTP企業管理 (企業CD,FTPﾊﾟｽ,ﾒｰﾙｱﾄﾞﾚｽ,ユーザID,更新日付"
+		    xStr = xStr & ") VALUES ("
+		    xStr = xStr & aglngKigyoCd
+		    xStr = xStr & ",'" & agstrFtpPath & "'"
+		    xStr = xStr & ",'" & agstrMailAddr & "'"
+		    xStr = xStr & ",'" & aglngUserCd & "'"
+		    xStr = xStr & ",'" & apstrSysDate & "')"
+			
+		    objConn.EXECUTE xStr,apintRecCont
+
+		    if err<>0 then
+			    'メッセージ表示
+			    call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
+			    CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+			    call asDisplayMsg(99)
+			    objConn.RollbackTrans
+			    call cfCloseDatabase
+			    exit sub
+		    else
+			    CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+		    end if
+        
+        '管理パターン：トーホー新
+        elseif CInt(agintKanriPattern) = 2 then
+
+            'M_FTP企業管理_新の挿入
+            xStr = "INSERT INTO M_FTP企業管理_新 (企業CD,FTPﾊﾟｽ,ﾒｰﾙｱﾄﾞﾚｽ,ユーザID,更新日付"
+		    xStr = xStr & ") VALUES ("
+		    xStr = xStr & aglngKigyoCd
+		    xStr = xStr & ",'" & agstrFtpPath & "'"
+		    xStr = xStr & ",'" & agstrMailAddr & "'"
+		    xStr = xStr & ",'" & aglngUserCd & "'"
+		    xStr = xStr & ",'" & apstrSysDate & "')"
+			
+		    objConn.EXECUTE xStr,apintRecCont
+
+		    if err<>0 then
+			    'メッセージ表示
+			    call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
+			    CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+			    call asDisplayMsg(99)
+			    objConn.RollbackTrans
+			    call cfCloseDatabase
+			    exit sub
+		    else
+			    CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+		    end if
+
+        end if
+    
+        'M_FTP抽出企業管理の登録
+        xStr = "INSERT INTO M_FTP抽出企業管理 (企業CD,未承認FTPﾊﾟｽ,ｱﾝﾏｯﾁFTPﾊﾟｽ,出荷FTPﾊﾟｽ,ユーザID,更新日付"
 		xStr = xStr & ") VALUES ("
 		xStr = xStr & aglngKigyoCd
 		xStr = xStr & ",'" & agstrFtpPath & "'"
-		xStr = xStr & ",'" & agstrMailAddr & "'"
+		xStr = xStr & ",'" & agstrFtpPath & "'"
+		xStr = xStr & ",'" & agstrFtpPath & "'"
 		xStr = xStr & ",'" & aglngUserCd & "'"
 		xStr = xStr & ",'" & apstrSysDate & "')"
 			
@@ -4330,32 +4329,7 @@ on error resume next
 			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 		end if
 		
-		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-		'☆  M_FTP抽出企業管理の挿入       ☆
-		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-		xStr = "INSERT INTO M_FTP抽出企業管理 (企業CD,未承認FTPﾊﾟｽ,ｱﾝﾏｯﾁFTPﾊﾟｽ,出荷FTPﾊﾟｽ,ユーザID,更新日付"
-		xStr = xStr & ") VALUES ("
-		xStr = xStr & aglngKigyoCd
-		xStr = xStr & ",'" & agstrFtpPath & "'"
-		xStr = xStr & ",'" & agstrFtpPath & "'"
-		xStr = xStr & ",'" & agstrFtpPath & "'"
-		xStr = xStr & ",'" & aglngUserCd & "'"
-		xStr = xStr & ",'" & apstrSysDate & "')"
-			
-		objConn.EXECUTE xStr,apintRecCont
-
-		if err<>0 then
-			'メッセージ表示
-			call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
-			CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-			call asDisplayMsg(99)
-			objConn.RollbackTrans
-			call cfCloseDatabase
-			exit sub
-		else
-			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-		end if
-		
+        'M_FTP抽出条件管理の削除
 		xStr ="delete from M_FTP抽出条件管理 where 企業CD = " & aglngKigyoCd
 		objConn.execute xStr,apintRecCont
 		if err<>0 then
@@ -4368,97 +4342,8 @@ on error resume next
 		else
 			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 		end if
-
-		xStr ="delete from M_FTP抽出条件個別管理 where 企業CD = " & aglngKigyoCd
-		objConn.execute xStr,apintRecCont
-		if err<>0 then
-			call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
-			CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-			call asDisplayMsg(99)
-			objConn.RollbackTrans
-			call cfCloseDatabase
-			exit sub
-		else
-			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-		end if
-		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-		'☆  ディレクトリ作成（受信＆送信）☆
-		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-		if not(asDriveChk(apstrJusinSVPath, apstrSousinSVPath, agstrFtpPath)) then 
-			objConn.RollbackTrans
-			call cfCloseDatabase
-			exit sub
-		end if
-	end if
-
-    '管理パターン、トーホー新の場合
-	if CInt(aglngShiireKbn) = 1 and CInt(agintKanriPattern) = 2 then
         
-		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-		'☆  M_FTP企業管理_新の挿入        ☆
-		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-		xStr = "INSERT INTO M_FTP企業管理_新 (企業CD,FTPﾊﾟｽ,ﾒｰﾙｱﾄﾞﾚｽ,ユーザID,更新日付"
-		xStr = xStr & ") VALUES ("
-		xStr = xStr & aglngKigyoCd
-		xStr = xStr & ",'" & agstrFtpPath & "'"
-		xStr = xStr & ",'" & agstrMailAddr & "'"
-		xStr = xStr & ",'" & aglngUserCd & "'"
-		xStr = xStr & ",'" & apstrSysDate & "')"
-			
-		objConn.EXECUTE xStr,apintRecCont
-
-		if err<>0 then
-			'メッセージ表示
-			call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
-			CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-			call asDisplayMsg(99)
-			objConn.RollbackTrans
-			call cfCloseDatabase
-			exit sub
-		else
-			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-		end if
-		
-		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-		'☆  M_FTP抽出企業管理の挿入    ☆
-		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-
-		xStr = "INSERT INTO M_FTP抽出企業管理 (企業CD,未承認FTPﾊﾟｽ,ｱﾝﾏｯﾁFTPﾊﾟｽ,出荷FTPﾊﾟｽ,ユーザID,更新日付"
-		xStr = xStr & ") VALUES ("
-		xStr = xStr & aglngKigyoCd
-		xStr = xStr & ",'" & agstrFtpPath & "'"
-		xStr = xStr & ",'" & agstrFtpPath & "'"
-		xStr = xStr & ",'" & agstrFtpPath & "'"
-		xStr = xStr & ",'" & aglngUserCd & "'"
-		xStr = xStr & ",'" & apstrSysDate & "')"
-			
-		objConn.EXECUTE xStr,apintRecCont
-
-		if err<>0 then
-			'メッセージ表示
-			call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
-			CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-			call asDisplayMsg(99)
-			objConn.RollbackTrans
-			call cfCloseDatabase
-			exit sub
-		else
-			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-		end if
-
-		xStr ="delete from M_FTP抽出条件管理 where 企業CD = " & aglngKigyoCd
-		objConn.execute xStr,apintRecCont
-		if err<>0 then
-			call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
-			CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-			call asDisplayMsg(99)
-			objConn.RollbackTrans
-			call cfCloseDatabase
-			exit sub
-		else
-			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-		end if
-
+        'M_FTP抽出条件個別管理の削除
 		xStr ="delete from M_FTP抽出条件個別管理 where 企業CD = " & aglngKigyoCd
 		objConn.execute xStr,apintRecCont
 		if err<>0 then
@@ -4471,16 +4356,16 @@ on error resume next
 		else
 			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 		end if
-		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-		'☆  ディレクトリ作成（受信＆送信）☆
-		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
+
+		'ディレクトリ作成（受信＆送信）
 		if not(asDriveChk(apstrJusinSVPath, apstrSousinSVPath, agstrFtpPath)) then 
 			objConn.RollbackTrans
 			call cfCloseDatabase
 			exit sub
 		end if
-	end if
-	
+         
+    end if
+
 	'FTP管理区分→しない
 	if request("selShiireKbn")=0 then
 		'M_FTP抽出条件管理削除
@@ -4509,45 +4394,7 @@ on error resume next
 		else
 			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 		end if
-		' M_FTP企業管理削除
-		xStr ="delete from M_FTP企業管理 where 企業CD = " & aglngKigyoCd
-		objConn.execute xStr,apintRecCont
-		if err<>0 then
-			call csOutputLogTxt(Err.Number, "asDelHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
-			CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-			call asDisplayMsg(99)
-			objConn.RollbackTrans
-			call cfCloseDatabase
-			exit sub
-		else
-			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-		end if
-        ' M_FTP企業管理_新 削除
-		xStr ="delete from M_FTP企業管理_新 where 企業CD = " & aglngKigyoCd
-		objConn.execute xStr,apintRecCont
-		if err<>0 then
-			call csOutputLogTxt(Err.Number, "asDelHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
-			CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-			call asDisplayMsg(99)
-			objConn.RollbackTrans
-			call cfCloseDatabase
-			exit sub
-		else
-			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-		end if
-		'M_FTP抽出企業管理削除 
-		xStr ="delete from M_FTP抽出企業管理 where 企業CD = " & aglngKigyoCd
-		objConn.execute xStr,apintRecCont
-		if err<>0 then
-			call csOutputLogTxt(Err.Number, "asDelHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
-			CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-			call asDisplayMsg(99)
-			objConn.RollbackTrans
-			call cfCloseDatabase
-			exit sub
-		else
-			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-		end if
+
 	end if
     if request("hidHanei")="1" then	
 		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
