@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
+'*              : Rev 23.4.11  No.453 納品明細書の保持期間の延長対応 by 吉田
 '************************************************************************
 
 '【ポータルシステムID】
@@ -76,7 +77,8 @@ Const P_CON_COL_KIGYO_DENPYO_NO   = 2    '-- 企業伝票番号
 Const P_CON_RESULT_CODE_KIGYO_MASTER_NONE           = 101       '企業マスタが登録されていません。
 Const P_CON_RESULT_CODE_TENPO_MASTER_NONE           = 102       '店舗マスタが登録されていません。
 Const P_CON_RESULT_CODE_SHIIRESAKI_MASTER_NONE      = 103       '仕入先マスタが登録されていません。
-
+'TODO: 2023/04/11 以下1行追加（このコメントは削除します）　【処理内容：結果コードの設定】？？？数値は必要？？？
+Const P_CON_RESULT_CODE_SANSHOUKIKAN_GAI            = 104       '参照期間外です。<br>yyyy/mm/dd以降のデータが参照可能です。
 
 '【区分値】
 Const P_CON_SEISIKI_MEISHO     = 1  '正式名称 
@@ -111,7 +113,27 @@ Const P_CON_MAX_COUNT_DEFAULT = 10
 '年最小値・最大値
 Dim P_CON_MIN_YEAR
 Dim P_CON_MAX_YEAR
-P_CON_MIN_YEAR = (Year(Now)-1)
+'TODO:★P_CON_MIN_YEARに対し、共通関数を用いて参照期間の年を設定する。【17行追加】（このコメントは削除します）
+'TODO:kensaku_vbs.aspに記述した参照日取得の処理で取得した参照年度を代入したいが、kensaku_vbs.aspより先に処理が走ってしまうため処理を記述。※ここはSQLNG（このコメントは削除します）
+Dim xResultCode
+Dim xReferLimitDate
+xResultCode = cfGetReferLimitDateByKey_ForKigyoUser("SAMPLE", xReferLimitDate)
+Select Case xResultCode
+Case SQL_SUCCESS
+    'ＯＫ
+    P_CON_MIN_YEAR = xReferLimitDate.LimitNendo
+    Call csWriteDebugLog("sample", "参照下限期間年度＝" & xReferLimitDate.LimitNendo)
+Case Else
+    'SQL_NG
+    If cfSystemRetryPossible(xResultCode) Then
+        aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+    Else
+        aplngResultCode = G_CON_RESULT_CODE_NG
+    End If
+End Select
+
+'TODO:P_CON_MIN_YEARに対するコメントアウトは最終的に処理ごと削除します（このコメントは削除します）
+'P_CON_MIN_YEAR = (Year(Now)-1)
 P_CON_MAX_YEAR = (Year(Now)+1)
 
 '【表示件数リスト】
