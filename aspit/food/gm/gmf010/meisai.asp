@@ -4120,7 +4120,33 @@ on error resume next
 		
 	end if
 	
+    '管理パターン、トーホーの場合
 	if CInt(aglngShiireKbn) = 1 and CInt(agintKanriPattern) = 1 then
+        
+        '件数確認(M_FTP企業管理_新)
+        xStr = "SELECT * FROM M_FTP企業管理_新 WITH(NOLOCK) "
+	    xStr = xStr & " WHERE 企業CD = " & aglngKigyoCd
+	    objRS.Open xStr,objConn
+        
+        if objRS.RecordCount >= 1 then
+            xStr ="delete from M_FTP企業管理_新 where 企業CD = " & aglngKigyoCd
+		    objConn.EXECUTE xStr,apintRecCont
+        end if
+
+        objRS.Close
+
+        '件数確認(M_FTP抽出企業管理_新)
+        xStr = "SELECT * FROM M_FTP抽出企業管理_新 WITH(NOLOCK) "
+	    xStr = xStr & " WHERE 企業CD = " & aglngKigyoCd
+	    objRS.Open xStr,objConn
+        
+        if objRS.RecordCount >= 1 then
+            xStr ="delete from M_FTP抽出企業管理_新 where 企業CD = " & aglngKigyoCd
+		    objConn.EXECUTE xStr,apintRecCont
+        end if
+
+        objRS.Close
+
 		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
 		'☆  M_FTP企業管理の更新           ☆
 		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
@@ -4171,6 +4197,142 @@ on error resume next
 		
 		if apintRecCont = 0 then
 			xStr = "INSERT INTO M_FTP抽出企業管理 (企業CD,未承認FTPﾊﾟｽ,ｱﾝﾏｯﾁFTPﾊﾟｽ,出荷FTPﾊﾟｽ,ユーザID,更新日付"
+			xStr = xStr & ") VALUES ("
+			xStr = xStr & aglngKigyoCd
+			xStr = xStr & ",'" & agstrFtpPath & "'"
+			xStr = xStr & ",'" & agstrFtpPath & "'"
+			xStr = xStr & ",'" & agstrFtpPath & "'"
+			xStr = xStr & ",'" & aglngUserCd & "'"
+			xStr = xStr & ",'" & apstrSysDate & "')"
+			
+			objConn.EXECUTE xStr,apintRecCont
+		end if
+		if err<>0 then
+			'メッセージ表示
+			call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
+			CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+			call asDisplayMsg(99)
+			objConn.RollbackTrans
+			call cfCloseDatabase
+			exit sub
+		else
+			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+		end if
+		
+
+		
+		xStr ="delete from M_FTP抽出条件管理 where 企業CD = " & aglngKigyoCd
+		objConn.execute xStr,apintRecCont
+		if err<>0 then
+			call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
+			CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+			call asDisplayMsg(99)
+			objConn.RollbackTrans
+			call cfCloseDatabase
+			exit sub
+		else
+			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+		end if
+
+		xStr ="delete from M_FTP抽出条件個別管理 where 企業CD = " & aglngKigyoCd
+		objConn.execute xStr,apintRecCont
+		if err<>0 then
+			call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
+			CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+			call asDisplayMsg(99)
+			objConn.RollbackTrans
+			call cfCloseDatabase
+			exit sub
+		else
+			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+		end if
+		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
+		'☆  ディレクトリ作成（受信＆送信）☆
+		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
+		if not(asDriveChk(apstrJusinSVPath, apstrSousinSVPath, agstrFtpPath)) then 
+			objConn.RollbackTrans
+			call cfCloseDatabase
+			exit sub
+		end if
+	end if
+
+    '管理パターン、トーホー新の場合
+	if CInt(aglngShiireKbn) = 1 and CInt(agintKanriPattern) = 2 then
+        
+        '件数確認(M_FTP企業管理)
+        xStr = "SELECT * FROM M_FTP企業管理 WITH(NOLOCK) "
+	    xStr = xStr & " WHERE 企業CD = " & aglngKigyoCd
+	    objRS.Open xStr,objConn
+        
+        if objRS.RecordCount >= 1 then
+            xStr ="delete from M_FTP企業管理 where 企業CD = " & aglngKigyoCd
+		    objConn.EXECUTE xStr,apintRecCont
+        end if
+
+        objRS.Close
+
+        '件数確認(M_FTP抽出企業管理)
+        xStr = "SELECT * FROM M_FTP抽出企業管理 WITH(NOLOCK) "
+	    xStr = xStr & " WHERE 企業CD = " & aglngKigyoCd
+	    objRS.Open xStr,objConn
+        
+        if objRS.RecordCount >= 0 then
+            xStr ="delete from M_FTP抽出企業管理 where 企業CD = " & aglngKigyoCd
+		    objConn.EXECUTE xStr,apintRecCont
+        end if
+
+        objRS.Close
+
+		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
+		'☆  M_FTP企業管理_新の更新           ☆
+		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
+		xStr = "UPDATE M_FTP企業管理_新 SET"
+		xStr = xStr & " FTPﾊﾟｽ = '" & agstrFtpPath & "'"
+		xStr = xStr & ",ﾒｰﾙｱﾄﾞﾚｽ = '" & agstrMailAddr & "'"
+		xStr = xStr & ",ユーザID = '" & aglngUserCd & "'"
+		xStr = xStr & ",更新日付 = '" & apstrSysDate & "'"
+		xStr = xStr & " WHERE 企業CD = " & aglngKigyoCd
+		
+		objConn.EXECUTE xStr,apintRecCont
+		
+		if apintRecCont = 0 then
+			xStr = "INSERT INTO M_FTP企業管理_新 (企業CD,FTPﾊﾟｽ,ﾒｰﾙｱﾄﾞﾚｽ,ユーザID,更新日付"
+			xStr = xStr & ") VALUES ("
+			xStr = xStr & aglngKigyoCd
+			xStr = xStr & ",'" & agstrFtpPath & "'"
+			xStr = xStr & ",'" & agstrMailAddr & "'"
+			xStr = xStr & ",'" & aglngUserCd & "'"
+			xStr = xStr & ",'" & apstrSysDate & "')"
+			
+			objConn.EXECUTE xStr,apintRecCont
+		end if
+		if err<>0 then
+			'メッセージ表示
+			call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
+			CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+			call asDisplayMsg(99)
+			objConn.RollbackTrans
+			call cfCloseDatabase
+			exit sub
+		else
+			CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+		end if
+		
+		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
+		'☆  M_FTP抽出企業管理の更新       ☆
+		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
+		xStr = "UPDATE M_FTP抽出企業管理_新 SET"
+		xStr = xStr & " 未承認FTPﾊﾟｽ = '" & agstrFtpPath & "'"
+		xStr = xStr & ",ｱﾝﾏｯﾁFTPﾊﾟｽ = '" & agstrFtpPath & "'"
+		xStr = xStr & ",出荷FTPﾊﾟｽ = '" & agstrFtpPath & "'"
+		xStr = xStr & ",ユーザID = '" & aglngUserCd & "'"
+		xStr = xStr & ",更新日付 = '" & apstrSysDate & "'"
+		xStr = xStr & " WHERE 企業CD = " & aglngKigyoCd
+		
+		objConn.EXECUTE xStr,apintRecCont
+		
+		if apintRecCont = 0 then
+			xStr = "INSERT INTO M_FTP抽出企業管理_新 (企業CD,未承認FTPﾊﾟｽ,ｱﾝﾏｯﾁFTPﾊﾟｽ,出荷FTPﾊﾟｽ,ユーザID,更新日付"
 			xStr = xStr & ") VALUES ("
 			xStr = xStr & aglngKigyoCd
 			xStr = xStr & ",'" & agstrFtpPath & "'"

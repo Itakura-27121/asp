@@ -127,6 +127,7 @@ Dim apintKanriPattern		'管理パターン
 Dim apstrKanriPattern(9)
 apstrKanriPattern(0) = "通常"
 apstrKanriPattern(1) = "専用（トーホー）"
+apstrKanriPattern(2) = "専用（トーホー新）"
 apstrKanriPattern(9) = "未設定"
 Dim apselSetteiTsyKigyo
 Dim apintShiireCstKbn		'仕入抽出区分
@@ -841,8 +842,8 @@ Const INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO = "T"
 	
 <%
 	end if
-	' 管理パターンが「専用（トーホー）」の場合のみ表示
-	if CInt(aplngShiireKbn) = 1 and CInt(apintKanriPattern) = 1 then
+	' 管理パターンが「専用（トーホー）」「専用（トーホー新）」の場合のみ表示
+	if ((Int(aplngShiireKbn) = 1 and CInt(apintKanriPattern) = 1) or (Int(aplngShiireKbn) = 1 and CInt(apintKanriPattern) = 2)) then
 %>	<tr height="27px">
 		<td nowrap><font color="white">FTPパス</font></td>
 		<td nowrap>

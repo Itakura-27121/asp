@@ -38,9 +38,10 @@ history.forward();
 <% 
 Dim agintNewFlg             '新規フラグ
 Dim agintKanriPattern		'管理パターン
-Dim agstrKanriPattern(1)
+Dim agstrKanriPattern(2)
 agstrKanriPattern(0) = "通常"
 agstrKanriPattern(1) = "専用（トーホー）"
+agstrKanriPattern(2) = "専用（トーホー新）"
 Dim agintShiireCstKbn		'仕入抽出区分
 Dim agstrShiireCstKbn(4)
 agstrShiireCstKbn(0) = "抽出なし"
@@ -139,7 +140,7 @@ Sub asMain()
 	
 	agintNewFlg = 0
 	agintKanriPattern        = afRequestToInt("rdoKanriPattern", 0)					'管理パターン
-	If agintKanriPattern <> 0 And agintKanriPattern <> 1 Then
+	If agintKanriPattern <> 0 And agintKanriPattern <> 1 And agintKanriPattern <> 2 Then
 		agintKanriPattern = 0
 		agintNewFlg = 1 '初期
 	End If
@@ -208,7 +209,7 @@ Sub asSetteiHTML(apintFtpPhase)
 '************************************************************************
 	Dim xIdx
 	Dim apintNextPhase
-	Dim apstrKanriPatternChecked(1)
+	Dim apstrKanriPatternChecked(2)
 	Dim apstrShiireCstKbnChecked(4)
 	Dim apstrShokuzaiKeishikiChecked(1)
 	Dim apstrShokuzaiCstKbnChecked(9)
@@ -263,7 +264,7 @@ $(function () {
 //表示の切り替え
 function asChgKanriPattern(intPatern)
 {
-	if (intPatern==1) {
+    if (intPatern == 1 || intPatern == 2) {
 	// トーホー時
 		// 通常用：非表示
 		rowNormal1.style.display="none"
@@ -293,15 +294,29 @@ function asChgKanriPattern(intPatern)
 		rowNormal13.style.display="none"
 	    rowNormal13.style.visibility="collapse"
 		rowNormal14.style.display="none"
-	    rowNormal14.style.visibility="collapse"
-		// トーホー用：表示
-		rowToho1.style.display=""
-		rowToho1.style.visibility="visible"
-		rowToho2.style.display=""
-		rowToho2.style.visibility="visible"
-		rowToho3.style.display=""
-		rowToho3.style.visibility="visible"
-		<% if apintFtpPhase = 1 then	%>
+		rowNormal14.style.visibility="collapse"
+
+        // トーホー用：表示
+	    if (intPatern == 1) {
+	        rowToho1.style.display=""
+	        rowToho1.style.visibility="visible"
+	        rowTohoNew1.style.display="none"
+	        rowTohoNew1.style.visibility="collapse"
+
+	    // トーホー新用：表示
+	    }else{
+	        rowToho1.style.display="none"
+	        rowToho1.style.visibility="collapse"
+	        rowTohoNew1.style.display=""
+	        rowTohoNew1.style.visibility="visible"
+	    }
+
+	    rowToho2.style.display=""
+	    rowToho2.style.visibility="visible"
+	    rowToho3.style.display=""
+	    rowToho3.style.visibility="visible"
+
+		<% if apintFtpPhase = 1 then %>
 			if ("<%=agstrFtpPath%>"==""){
 				frmFtpKanri.txtFtpPath.value="FTP<%=right("00000000" + request("hidKigyoCd"),8)%>"
 			}
@@ -373,6 +388,8 @@ function asChgKanriPattern(intPatern)
 		// トーホー用：非表示
 		rowToho1.style.display="none"
 		rowToho1.style.visibility="collapse"
+		rowTohoNew1.style.display="none"
+		rowTohoNew1.style.visibility="collapse"
 		rowToho2.style.display="none"
 		rowToho2.style.visibility="collapse"
 		rowToho3.style.display="none"
@@ -526,7 +543,7 @@ function afUpdateFtp()
 {
     
 	//禁則文字チェック
-    <% if apintFtpPhase = 1 then	%>	//更新時
+    <% if apintFtpPhase = 1 then %>	//更新時
         if (selectcntK>0){		//選択企業有
 		    //FTP出力先パス(企業)のテキfrmFtpKanri.txtSelFtpOutPathKストが１つなのか複数なのかで単一処理かループ処理かを分ける
             if (frmFtpKanri.txtSelFtpOutPathK.length==null){
@@ -550,7 +567,8 @@ function afUpdateFtp()
 	    }
 	
 		csFuncChkSQL(frmFtpKanri.txtFtpPath);
-	<% else %>							//新規時
+    <% else %>
+        //新規時
 		csFuncChkSQL(frmFtpKanri.txtShinkiFtpPath);
 		csFuncChkSQL(frmFtpKanri.txtShinkiFtpOutPath);
 	<% end if %>
@@ -713,8 +731,8 @@ function afUpdateFtp()
 			}
 		<%end if%>
 	}
-	//トーホー時
-	if (afGetRadioSelectedValue(frmFtpKanri.rdoKanriPattern, 0) == 1) {
+	//トーホー、トーホー新時
+	if (afGetRadioSelectedValue(frmFtpKanri.rdoKanriPattern, 0) == 1 || afGetRadioSelectedValue(frmFtpKanri.rdoKanriPattern, 0) == 2) {
 		//桁数チェック
 		<% if apintFtpPhase = 1 then	%>	//更新時
 			if (csFuncChkLength(frmFtpKanri.txtFtpPath,50)==false){
@@ -1068,8 +1086,9 @@ function asChgKosinDisabled(apBool){
 			</td>
 			<td noWrap>
 				<table width="100%" style="border-collapse: collapse;">
-				<colgroup width="50%"></colgroup>
-				<colgroup width="50%"></colgroup>
+				<colgroup width="25%"></colgroup>
+				<colgroup width="35%"></colgroup>
+                <colgroup width="45%"></colgroup>
 				<tr>
 					<td>
 						<label for="rdoKanriPattern1">
@@ -1081,6 +1100,12 @@ function asChgKosinDisabled(apBool){
 						<label for="rdoKanriPattern2">
 					　		<input type="radio" name="rdoKanriPattern" id="rdoKanriPattern2" value="1" <% =apstrKanriPatternChecked(1) %>
 							 onclick="asChgKanriPattern(1)"><% =agstrKanriPattern(1) %>
+						</label>
+					</td>
+                    <td>
+						<label for="rdoKanriPattern3">
+					　		<input type="radio" name="rdoKanriPattern" id="rdoKanriPattern3" value="2" <% =apstrKanriPatternChecked(2) %>
+							 onclick="asChgKanriPattern(2)"><% =agstrKanriPattern(2) %>
 						</label>
 					</td>
 				</tr>
@@ -1472,6 +1497,11 @@ function asChgKosinDisabled(apBool){
 				<font color="white">管理パターン（トーホー）</font>
 			</td>
 		</tr>
+        <tr height="27px" id="rowTohoNew1">
+			<td colspan="2">
+				<font color="white">管理パターン（トーホー新）</font>
+			</td>
+		</tr>
 		<tr height="27px" id="rowToho2">
 			<td>
 				<font color="white">FTPパス</font>
@@ -1574,7 +1604,7 @@ function afSendFtpData()
 			}
 		}
 	<% else %>							//新規登録時
-		<%if (agintKanriPattern =1) then	%>
+		<%if (agintKanriPattern = 1 or agintKanriPattern = 2) then	%>
 			window.opener.frmKakunin.hidFtpPath.value = frmFtpKanri.txtShinkiFtpPath.value;
 		<%else	%>
 			window.opener.frmKakunin.hidFtpOutPath.value = frmFtpKanri.txtShinkiFtpOutPath.value;
@@ -1754,7 +1784,7 @@ function afSendFtpData()
 		</tr>
 		
 <%
-	elseif agintKanriPattern = 1 then	'管理パターン：トーホー
+	elseif agintKanriPattern = 1 or agintKanriPattern = 2 then	'管理パターン：トーホー、トーホー新
 %>		<tr height="27px">
 			<td>
 				<font color="white">FTPパス</font>
