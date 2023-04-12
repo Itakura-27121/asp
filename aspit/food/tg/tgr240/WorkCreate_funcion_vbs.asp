@@ -2880,7 +2880,7 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
 	    Set xObjArgument = Nothing
 
         xSql = xSql & " LEFT JOIN [M_在庫ｺﾝﾄﾛｰﾙ] AS [M_在庫ｺﾝﾄﾛｰﾙ_ﾏｽﾀ単価] WITH (NOLOCK) "
-        xSql = xSql & "     ON [TEMP_在庫].[企業CD] = [M_在庫ｺﾝﾄﾛｰﾙ].[企業CD] "
+        xSql = xSql & "     ON [TEMP_在庫].[企業CD] = [M_在庫ｺﾝﾄﾛｰﾙ_ﾏｽﾀ単価].[企業CD] "
         xSql = xSql & " LEFT JOIN [M_企業仕入先] AS [M_企業仕入先_ﾏｽﾀ単価] WITH (NOLOCK) "
         xSql = xSql & "     ON [TEMP_在庫].[企業CD] = [M_企業仕入先_ﾏｽﾀ単価].[企業CD] "
         xSql = xSql & "     AND [WK_食材マスタ単価].[仕入先CD] = [M_企業仕入先_ﾏｽﾀ単価].[仕入先CD] "
