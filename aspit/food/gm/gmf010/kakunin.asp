@@ -20,6 +20,7 @@
 '*                  : Rev 18.10.29 No.18_041 食材マスタ関連機能改修 by松尾み
 '*                  : Rev 19.3.13 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号追加 by田原
 '*                  : Rev 23.2.17 V2A9-104 食材マスタ自動削除プログラム構築(s-859) by 川上
+'*                  : Rev 23.4.12 V2A9-448 管理パターン（トーホー新）の追加 by 徳永
 '************************************************************************
 %>
 <%
@@ -843,7 +844,7 @@ Const INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO = "T"
 <%
 	end if
 	' 管理パターンが「専用（トーホー）」「専用（トーホー新）」の場合のみ表示
-	if ((Int(aplngShiireKbn) = 1 and CInt(apintKanriPattern) = 1) or (Int(aplngShiireKbn) = 1 and CInt(apintKanriPattern) = 2)) then
+	if CInt(aplngShiireKbn) = 1 and (CInt(apintKanriPattern) = 1 or CInt(apintKanriPattern) = 2) then
 %>	<tr height="27px">
 		<td nowrap><font color="white">FTPパス</font></td>
 		<td nowrap>
