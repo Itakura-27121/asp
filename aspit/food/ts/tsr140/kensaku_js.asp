@@ -8,7 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
-'*              : Rev 23.4.11  No.453 納品明細書の保持期間の延長対応 by 吉田
+'*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '************************************************************************
 
 
@@ -21,6 +21,7 @@ Sub asCreateJavascriptHtml_Kensaku()
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
+'*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '************************************************************************
     
     '-----------------------------------------------------------------------------------
@@ -85,10 +86,16 @@ $(function(){
     apMeisaiParameter = cfCreateParameterObj();
     <%'DateObj取得'%>
     apUpdateDateFrom = cfCreateDateObj("dateSeisanShiireFrom", "精算仕入日(From)");
-    apUpdateDateFrom.minYear = "<% cwStr(P_CON_MIN_YEAR) %>";
+    'TODO:P_CON_MIN_YEARのかわりにaplngLimitMinYearを使用するよう処理を修正。（このコメントは削除します）'
+    apUpdateDateFrom.minYear = "<% cwStr(aplngLimitMinYear) %>";
+    'TODO:以下1行のコメントアウト部分は最終的に削除すること！（このコメントは削除します）'
+    'apUpdateDateFrom.minYear = "<% cwStr(P_CON_MIN_YEAR) %>";'
     apUpdateDateFrom.maxYear = "<% cwStr(P_CON_MAX_YEAR) %>";
     apUpdateDateTo = cfCreateDateObj("dateSeisanShiireTo", "精算仕入日(To)");
-    apUpdateDateTo.minYear = "<% cwStr(P_CON_MIN_YEAR) %>";
+    'TODO:P_CON_MIN_YEARのかわりにaplngLimitMinYearを使用するよう処理を修正。（このコメントは削除します）'
+    apUpdateDateTo.minYear = "<% cwStr(aplngLimitMinYear) %>";
+    'TODO:以下1行のコメントアウト部分は最終的に削除すること！（このコメントは削除します）'
+    'apUpdateDateTo.minYear = "<% cwStr(P_CON_MIN_YEAR) %>";'
     apUpdateDateTo.maxYear = "<% cwStr(P_CON_MAX_YEAR) %>";
 
 
@@ -502,7 +509,7 @@ function asChangeCodeShiteiMethod() {
 '*  備考        : 無し
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
-'*              : Rev 23.4.11  No.453 納品明細書の保持期間の延長対応 by 吉田
+'*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '************************************************************************
 %>
 function asMeisaiSearch() {
