@@ -99,7 +99,8 @@ Dim aplngOutputTarget_Report        '出力対象:納品明細書
 Dim aplngOutputTarget_Ahead         '出力対象:納品明細書(控)
 Dim aplngPushSelectAll              '全選択ボタン押下ﾌﾗｸﾞ
 Dim aplngIsSelectAll                '1:全選択, 0:全選択解除
-Dim aplngLimitMinYear               '参照期間年度
+Dim aplngLimitMinYear               '参照期間年度(yyyy)
+Dim apstrLimitDate                  '参照期間の開始日付(yyyy/MM/dd)
 Dim apstrLimitDateMessage           '参照期間メッセージ
 
 '【帳票出力用】

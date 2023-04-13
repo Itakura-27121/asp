@@ -345,7 +345,7 @@ Sub asCreateHtml_Kensaku()
 	<tr>
 		<td>
             <%'TODO:管理者以外ログオン時に参照可能期間のメッセージを表示する処理【6行追加】（このコメントは削除します） %>
-            <%'TODO:フォントや色、文字の大きさを調整すること！（cssファイル？）（このコメントは削除します） %>
+            <%'TODO:フォントや色、文字の大きさを調整すること！（このコメントは削除します） %>
              <%If Trim(Session("ComType")) <> CON_ASPIT Then%>
                     <!-- 参照期間メッセージ -->
                     <div id="divSanshou">
@@ -372,7 +372,7 @@ Sub asCreateHtml_Kensaku()
         <input type="hidden" id="hidSenniProgramID" value="<% cwStr(Request("hidSenniProgramID"))%>"   />
         <input type="hidden" id="hid1DenpyoHyoji" value=""   />
 	    <%'画面表示時取得値用hidden項目 %>
-	    <input type="hidden" id="hidReducedTaxStartDate"		        name="hidReducedTaxStartDate"			value="<%cwStr(apstrReducedTaxStartDate) %>"> <%'[M_ｺﾝﾄﾛｰﾙ].[軽減税率開始日] %>
+	    <input type="hidden" id="hidReducedTaxStartDate"		        name="hidReducedTaxStartDate"			value="<%cwStr(apstrReducedTaxStartDate) %>"> <%'[M_ｺﾝﾄﾛｰﾙ].[軽減税率開始日] %>            
 </form>
 </div>
 
