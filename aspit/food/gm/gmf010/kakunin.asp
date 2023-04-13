@@ -119,7 +119,6 @@ Sub asEditHTML()
 '*				: Rev 17.12.12 項目[電子帳簿利用設定][電子帳簿利用開始年月][買掛残高管理]追加 by 矢俣
 '*              : Rev 19.3.13 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号追加 by田原
 '************************************************************************
-'2006/06/23 Ver 6.6.26 by T.Yoshimura----BEGIN
 Dim apstrShihon				'資本金
 Dim apstrNensyo				'年商
 Dim apstrJyugyoin			'従業員数
@@ -180,8 +179,6 @@ Const INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO = "T"
 	apintShiiresakiYusenKbn = afRequestToInt("hidShiiresakiYusenKbn", 0)
 	apintKintaiCstKbn = afRequestToInt("hidKintaiCstKbn", 0)
 	
-'2006/06/23 Ver 6.6.26 by T.Yoshimura----END
-
 	'HTML作成
 	%>
 	<table width="520px" align="center" border="1" CELLSPACING="1" CELLPADDING="1"
@@ -559,7 +556,7 @@ Const INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO = "T"
 		</td>
 	</tr>
 	<tr height="27px">	
-<% '2006/06/23 Ver 6.6.26 by T.Yoshimura----MODIFY 仕入ﾃﾞｰﾀ(FTP)作成区分 => FTP管理区分
+<% '仕入ﾃﾞｰﾀ(FTP)作成区分 => FTP管理区分
 %>		<td nowrap><font color="white">FTP管理区分</font></td>
 		<td nowrap>
 			&nbsp;<label><% = Request("hidShiireKbnNm") %></label>
@@ -573,8 +570,6 @@ Const INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO = "T"
 			<input type="hidden" name="selSyokuzaiKbn" value="<% = Request("selSyokuzaiKbn") %>">
 		</td>
 	</tr>
-<% '2006/06/23 Ver 6.6.26 by T.Yoshimura----BEGIN%>
-<%'■Rev9.10.22	add-sta■%>
 	<tr height="27px">	
 		<td nowrap><font color="white">食の安心情報サービス使用区分</font></td>
 		<td nowrap>
@@ -919,8 +914,7 @@ Const INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO = "T"
 	<input type="hidden" name="hidKigyoCdSin" value="<%=Request("hidKigyoCdSin")%>">
 	<input type="hidden" name="hidBackflg" value="1">
 		
-<% '2006/06/23 Ver 6.6.26 by T.Yoshimura----END
-%>	</table>
+    </table>
 	<p>
 	<table align="center" border="0" CELLPADDING="0" CELLSPACING="2" width="340px">
 		<td align=center>
@@ -1286,7 +1280,6 @@ Sub asErrorHTML()
 <%
 end sub
 
-'2006/06/23 Ver 6.6.26 by T.Yoshimura----BEGIN
 Function afRequestToInt(apstrRequest, apintDefault)
 '************************************************************************
 '*  関数名      : Function afRequestToInt()
@@ -1309,8 +1302,6 @@ On Error Resume Next
 		afRequestToInt = CInt(xTemp)
 	end if
 End Function
-'2006/06/23 Ver 6.6.26 by T.Yoshimura----END
-
 
 Function afRequestToStr(apstrRequest, apstrDefault)
 '************************************************************************
