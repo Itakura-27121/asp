@@ -456,6 +456,9 @@ Sub asCreateJSON_Preview()
     Case G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
         '"処理がタイムアウトになりました。<br>時間をおいて再度実行してください。"
         xMessage = MSG_ERR001
+    Case P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
+        '"参照期間外です。yyyy/mm/dd 以降のデータが参照可能です。"
+        xMessage = "参照期間外です。" & apstrLimitDate & "以降のデータが参照可能です。"
     Case Else
         '"サーバーエラーです。"
         xMessage = MSG_ERR057

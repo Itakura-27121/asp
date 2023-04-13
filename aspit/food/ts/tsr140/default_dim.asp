@@ -102,7 +102,6 @@ Dim aplngIsSelectAll                '1:全選択, 0:全選択解除
 Dim aplngLimitMinYear               '参照期間年度(yyyy)
 Dim apstrLimitDate                  '参照期間の開始日付(yyyy/MM/dd)
 Dim apstrLimitDateMessage           '参照期間メッセージ
-Dim apblnSanshoChkFlg               '参照期間チェックフラグ(True:チェックする,False:チェックしない)
 
 '【帳票出力用】
 Dim bHeaderAdded                   'SendHTMLHeader内で使用するグローバル変数（※変数名固定）

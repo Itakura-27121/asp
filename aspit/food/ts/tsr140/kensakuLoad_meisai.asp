@@ -145,10 +145,21 @@ Sub asAjaxMain()
         Exit Sub
     End If
 
+    'TODO:参照日取得処理（このコメントは削除します）
+    If Trim(Session("ComType")) <> CON_ASPIT Then
+        '管理者以外ログインの場合、参照日を取得
+        If Not afGetLimitDate() Then
+            Exit Sub
+        End If
+    End If
+
     'TODO:参照期間外の判定（このコメントは削除します）
-    If Not afGetLimitDateExcluded() Then
-        '参照期間外の判定
-        Exit Sub
+    If Trim(Session("ComType")) <> CON_ASPIT Then
+        If Not afGetLimitDateExcluded() Then
+            '管理者以外ログインの場合、参照期間外の判定
+            aplngResultCode = P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
+            Exit Sub
+        End If
     End If
 
     '情報のセット(ループ数など)

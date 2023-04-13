@@ -372,15 +372,7 @@ Sub asCreateHtml_Kensaku()
         <input type="hidden" id="hidSenniProgramID" value="<% cwStr(Request("hidSenniProgramID"))%>"   />
         <input type="hidden" id="hid1DenpyoHyoji" value=""   />
 	    <%'画面表示時取得値用hidden項目 %>
-	    <input type="hidden" id="hidReducedTaxStartDate"		        name="hidReducedTaxStartDate"			value="<%cwStr(apstrReducedTaxStartDate) %>"> <%'[M_ｺﾝﾄﾛｰﾙ].[軽減税率開始日] %>    
-        <%'TODO:参照日付を取得した際に空であるときはFalseとし、参照期間外の判定を行わないよう事前準備【以下６行追加】（このコメントは削除します） %>    
-        <%'参照期間チェック用フラグ %>
-        <%If aplngLimitMinYear = ""Then%>
-            <input type="hidden" id="idSanshoChkFlg" value="False">
-        <%Else%>
-            <input type="hidden" id="idSanshoChkFlg" value="True">
-        <%End If%>
-
+	    <input type="hidden" id="hidReducedTaxStartDate"		        name="hidReducedTaxStartDate"			value="<%cwStr(apstrReducedTaxStartDate) %>"> <%'[M_ｺﾝﾄﾛｰﾙ].[軽減税率開始日] %>            
 </form>
 </div>
 

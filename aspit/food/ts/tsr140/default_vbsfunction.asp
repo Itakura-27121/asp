@@ -3584,18 +3584,12 @@ Function afGetLimitDateExcluded()
 '*  更新履歴　  : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '************************************************************************
     afGetLimitDateExcluded = False
-    If apblnSanshoChkFlg = "True" Then
-        '参照期間が空でない場合
-        If Trim(Session("ComType")) <> CON_ASPIT Then
-            '管理者以外ログインの場合
-            '参照日付と精算仕入日(from)の大小比較
-            If DateDiff("d", apstrLimitDate, apdateSeisanShiireFrom) < 0 Then
-                '参照期間外エラー
-                aplngResultCode = P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
-            Else
-                'OK 
-            End If
-        End If
+    '参照日付と精算仕入日(from)の大小比較
+    If DateDiff("d", apstrLimitDate, apdateSeisanShiireFrom) < 0 Then
+        '参照期間外エラー    
+        Exit Function            
+    Else
+        'OK 
     End If
     afGetLimitDateExcluded = True
 End Function
