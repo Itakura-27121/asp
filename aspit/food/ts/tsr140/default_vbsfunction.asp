@@ -41,7 +41,7 @@ Function afGetMessage(ByVal vErrorCode)
         xMessage = MSG_ERR001
     'TODO: 2023/04/11 以下2行追加（このコメントは削除します）。【処理内容：エラーメッセージを設定】
 	Case P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
-		xMessage = "参照期間外です。<br>{0}/{1}/{2}以降のデータが参照可能です。"
+        xMessage = "参照期間外です。<br>" & apstrLimitDate & "以降のデータが参照可能です。"    
     Case Else
         '"内部的なエラーが発生しているため<br>データベースサーバーに接続できません。<br>大変申し訳ありませんが、しばらく時間をあけて頂くか<br>ヘルプデスク（0120-453-016）までご連絡ください。"
         xMessage = MSG_ERR057
@@ -3541,7 +3541,7 @@ Sub asSetShiirebiSearchMode(ByVal vTargetTable)
 End Sub
 
 'TODO:参照日取得の関数追加（このコメントは削除します）
-function afGetLimitDate()
+Function afGetLimitDate()
 '************************************************************************
 '*  関数名      : Sub afGetLimitDate
 '*  機能概要    : 参照期間の取得処理
@@ -3558,6 +3558,8 @@ function afGetLimitDate()
         'OK
         '参照期間の開始年度を取得（yyyy）
         aplngLimitMinYear = xReferLimitDate.LimitNendo
+        '参照期間の開始日付を取得(yyyy/MM/dd)
+        apstrLimitDate = xReferLimitDate.LimitDate
         '参照期間メッセージを取得
         apstrLimitDateMessage = xReferLimitDate.LimitDateText
     Case Else
@@ -3570,6 +3572,32 @@ function afGetLimitDate()
         Exit function
     End Select
     afGetLimitDate = True
-End function
+End Function
+
+'TODO:参照期間外判定の関数追加（このコメントは削除します）
+Function afGetLimitDateExcluded()
+'************************************************************************
+'*  関数名      : Sub afGetLimitDateExcluded
+'*  機能概要    : 参照期間外の判定処理
+'*  引数        : 
+'*  備考        : 
+'*  更新履歴　  : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
+'************************************************************************
+    afGetLimitDateExcluded = False
+    If apblnSanshoChkFlg = "True" Then
+        '参照期間が空でない場合
+        If Trim(Session("ComType")) <> CON_ASPIT Then
+            '管理者以外ログインの場合
+            '参照日付と精算仕入日(from)の大小比較
+            If DateDiff("d", apstrLimitDate, apdateSeisanShiireFrom) < 0 Then
+                '参照期間外エラー
+                aplngResultCode = P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
+            Else
+                'OK 
+            End If
+        End If
+    End If
+    afGetLimitDateExcluded = True
+End Function
 
 %>

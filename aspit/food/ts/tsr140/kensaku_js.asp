@@ -85,17 +85,11 @@ $(function(){
     apKensakuParameter.addCookieDef("OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>");
     apMeisaiParameter = cfCreateParameterObj();
     <%'DateObj取得'%>
-    apUpdateDateFrom = cfCreateDateObj("dateSeisanShiireFrom", "精算仕入日(From)");
-    'TODO:P_CON_MIN_YEARのかわりにaplngLimitMinYearを使用するよう処理を修正。（このコメントは削除します）'
+    apUpdateDateFrom = cfCreateDateObj("dateSeisanShiireFrom", "精算仕入日(From)");   
     apUpdateDateFrom.minYear = "<% cwStr(aplngLimitMinYear) %>";
-    'TODO:以下1行のコメントアウト部分は最終的に削除すること！（このコメントは削除します）'
-    'apUpdateDateFrom.minYear = "<% cwStr(P_CON_MIN_YEAR) %>";'
     apUpdateDateFrom.maxYear = "<% cwStr(P_CON_MAX_YEAR) %>";
     apUpdateDateTo = cfCreateDateObj("dateSeisanShiireTo", "精算仕入日(To)");
-    'TODO:P_CON_MIN_YEARのかわりにaplngLimitMinYearを使用するよう処理を修正。（このコメントは削除します）'
     apUpdateDateTo.minYear = "<% cwStr(aplngLimitMinYear) %>";
-    'TODO:以下1行のコメントアウト部分は最終的に削除すること！（このコメントは削除します）'
-    'apUpdateDateTo.minYear = "<% cwStr(P_CON_MIN_YEAR) %>";'
     apUpdateDateTo.maxYear = "<% cwStr(P_CON_MAX_YEAR) %>";
 
 
@@ -177,8 +171,6 @@ $(function(){
                 <%' 入力検索条件をチェック  '%>
                 if (asCheckInput(1) == false) {break;};
             
-                <%'TODO:2023/04/11　ここに参照期間外の伝票かどうかのチェック処理を入れる？共通関数ではない？'%>
-
 			    <%'クッキー値保存 '%>
                 apKensakuParameter.saveCookie();
 			    
@@ -572,15 +564,10 @@ function asMeisaiSearch_success(responseText, textStatus, jqXHR) {
         <%' エラー（リトライ可能） '%>
         asShowMessage("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG_RETRY_POSSIBLE) %>");
         break;
-
-        <%'TODO:2023/04/11 以下8行追加（このコメントは削除します）【処理内容：エラーメッセージの中身をここで設定】'%>
+        <%'TODO:参照期間外のエラーの場合、アラートを表示する処理（検索と発行）【以下４行追加】（このコメントは削除します）%>
     case <% cwStr(P_CON_RESULT_CODE_SANSHOUKIKAN_GAI) %>:
         <%' 参照期間外 '%>
-        var xStr = "<% Response.Write afGetMessage(P_CON_RESULT_CODE_SANSHOUKIKAN_GAI) %>";
-        xStr = xStr.replace("{0}",$("#hidSanshoNendo").val());
-        xStr = xStr.replace("{1}",$("#hidSanshoGatudo").val());
-        xStr = xStr.replace("{2}",$("#hidSanshoDay").val());
-        asShowMessage(xStr);
+        asShowMessage("<% Response.Write afGetMessage(P_CON_RESULT_CODE_SANSHOUKIKAN_GAI) %>");
         break;
     default:
         <%' エラー '%>

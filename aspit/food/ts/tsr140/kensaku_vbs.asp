@@ -84,7 +84,6 @@ Sub asInitialize_Kensaku()
     'TODO:参照日取得処理（このコメントは削除します）
     '参照日を取得
     If Not afGetLimitDate() Then
-        aplngErrorCode = P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
         Exit Sub
     End If
 

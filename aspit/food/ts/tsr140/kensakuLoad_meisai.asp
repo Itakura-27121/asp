@@ -16,6 +16,7 @@ Response.Clear()
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
+'*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '************************************************************************
     Const IDX_HAKKOU_KUBUN           = 0
     Const IDX_DENPYO_BANGOU          = 1
@@ -135,11 +136,18 @@ Sub asAjaxMain()
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
+'*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '************************************************************************
     
     If apblnIsError Then
         'エラー動作の確認
         aplngResultCode = G_CON_RESULT_CODE_NG
+        Exit Sub
+    End If
+
+    'TODO:参照期間外の判定（このコメントは削除します）
+    If Not afGetLimitDateExcluded() Then
+        '参照期間外の判定
         Exit Sub
     End If
 
