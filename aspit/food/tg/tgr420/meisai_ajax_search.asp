@@ -2638,9 +2638,9 @@ Dim xIdx
 	If apintTenpoKbn = 1 Then
 		'–{•”ƒƒOƒCƒ“Žž
 		If apintTenpoCnt > 0 Then
-			xDisplayPdfButtonAll	= "inline"
+			xDisplayPdfButtonAll	= "table-cell"
 			If apintTenpoCnt > 1 Then
-				xDisplayPdfButtonSelect	= "inline"
+				xDisplayPdfButtonSelect	= "table-cell"
 			End If
 			xDisplayPdfButtonTable	= "block"
 		End If
