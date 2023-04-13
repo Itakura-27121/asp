@@ -29,6 +29,7 @@
 '*              : Rev 14.10.20 ログインユーザーがアメイズの場合、月別総平均単価の計算方法をアメイズ仕様に変更 by 佐藤
 '*              : Rev 14.11.07 ログインユーザーがアメイズの場合、翌月棚卸単価計算時の不具合を修正 by 佐藤
 '*              : Rev 22.2.21  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
+'*              : Rev 23.4.13  V2A9-419 iOS16-Android12対応(s-1161) by メーダーヴィ
 '************************************************************************
 
 Dim apintErrCd				'エラーコード
@@ -2637,9 +2638,9 @@ Dim xIdx
 	If apintTenpoKbn = 1 Then
 		'本部ログイン時
 		If apintTenpoCnt > 0 Then
-			xDisplayPdfButtonAll	= "block"
+			xDisplayPdfButtonAll	= "inline"
 			If apintTenpoCnt > 1 Then
-				xDisplayPdfButtonSelect	= "block"
+				xDisplayPdfButtonSelect	= "inline"
 			End If
 			xDisplayPdfButtonTable	= "block"
 		End If
@@ -2765,7 +2766,7 @@ Dim xIdx
 			<!-- 全データ出力 -->
 			<td style="display:<% = xDisplayPdfButtonAll %>">
 				<img src="<% = G_CON_IMG_BTN_ALLDATA_PDF%>" class="img_button" id="btnOutPDFAll" alt="全店舗PDF出力"
-				onclick="asjOutPDFAllOnClick();" />&nbsp;&nbsp;&nbsp;
+				onclick="asjOutPDFAllOnClick();" />&nbsp;
 			</td>
 			<!-- 選択データ出力 -->
 			<td style="display:<% = xDisplayPdfButtonSelect %>">
