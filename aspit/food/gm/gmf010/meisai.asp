@@ -3210,7 +3210,7 @@ on error resume next
 	objRS.Close
 	
 	if CInt(aglngShiireKbn) = 1 then
-		if CInt(agintKanriPattern) = 0 or CInt(agintKanriPattern) = 1 then
+		if CInt(agintKanriPattern) = 0 or CInt(agintKanriPattern) = 1 or CInt(agintKanriPattern) = 2 then
 			'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
 			'☆  M_ｺﾝﾄﾛｰﾙからﾃﾞｰﾀ受信ﾌｧｲﾙﾊﾟｽ,ﾃﾞｰﾀ送信ﾌｧｲﾙﾊﾟｽを取得   ☆
 			'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
@@ -3623,7 +3623,7 @@ on error resume next
 	objRS.Close
 	
 	if CInt(aglngShiireKbn) = 1 then
-		if CInt(agintKanriPattern) = 0 or CInt(agintKanriPattern) = 1 then
+		if CInt(agintKanriPattern) = 0 or CInt(agintKanriPattern) = 1 or CInt(agintKanriPattern) = 2 then
 			'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
 			'☆  M_ｺﾝﾄﾛｰﾙからﾃﾞｰﾀ受信ﾌｧｲﾙﾊﾟｽ,ﾃﾞｰﾀ送信ﾌｧｲﾙﾊﾟｽを取得   ☆
 			'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
